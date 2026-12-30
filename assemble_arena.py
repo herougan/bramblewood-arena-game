@@ -31,13 +31,13 @@ engine_src = open(SCRATCH + "bramblewood-budget.js", encoding="utf-8").read() + 
 # 2026-11-27 (package VFX1): + bramblewood-fx-v.js (FX.V: skill, field and boss looks), after fx-h. 2026-12-24 (TESTDEBT5): moved to the end of the app script below (engine ceiling, as FXMOVE1).
 # 2026-10-15: the six effect batches (bramblewood-fx-a.js … -f.js, window.FX.A…F) load right after unitfx; see
 # docs/effects-lab-contract.md. They only define functions, so the order among them doesn't matter.
-ghosts_src = open(SCRATCH + "bramblewood-ghosts.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-autobattle.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-raid.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-trench.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-coop.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-integrity.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-shaders.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-skillfx.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-procfx.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-unitfx.js", encoding="utf-8").read() + "\n" + "".join(open(SCRATCH + "bramblewood-fx-%s.js" % _b, encoding="utf-8").read() + "\n" for _b in "abcdefgh") + open(SCRATCH + "bramblewood-splash.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-i18n.js", encoding="utf-8").read()
+ghosts_src = open(SCRATCH + "bramblewood-ghosts.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-autobattle.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-raid.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-trench.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-coop.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-integrity.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-shaders.js", encoding="utf-8").read() + "\n" + "/*BW-PART:fx*/\n" + open(SCRATCH + "bramblewood-skillfx.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-procfx.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-unitfx.js", encoding="utf-8").read() + "\n" + "".join(open(SCRATCH + "bramblewood-fx-%s.js" % _b, encoding="utf-8").read() + "\n" for _b in "abcdefgh") + "/*BW-PART:ui*/\n" + open(SCRATCH + "bramblewood-splash.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-i18n.js", encoding="utf-8").read()
 # Game texts (2026-10-15, user: "offload it into a excel so I can edit the text from there"): the TEXT table and TX(), after the
 # translation layer it hands its strings to. Edited through docs/game-texts.xlsx (tools/text/import_texts.py).
-ghosts_src += "\n" + open(SCRATCH + "bramblewood-texts.js", encoding="utf-8").read()
+ghosts_src += "\n/*BW-PART:texts*/\n" + open(SCRATCH + "bramblewood-texts.js", encoding="utf-8").read()
 # 2026-10-18 (R3-WP5 accessibility): modal focus management (aria-modal, focus in / Tab trap / Escape / focus back) for every
 # role=dialog overlay, by one MutationObserver. DOM-only and self-guarding, so it rides in the same script block.
-ghosts_src += "\n" + open(SCRATCH + "bramblewood-a11y.js", encoding="utf-8").read()
+ghosts_src += "\n/*BW-PART:screens*/\n" + open(SCRATCH + "bramblewood-a11y.js", encoding="utf-8").read()
 # 2026-10-19 (package G, guild skills): the skill list, costs and the Rooted Walls bramble Health math (BramblewoodGuild), DOM-free.
 ghosts_src += "\n" + open(SCRATCH + "bramblewood-guild.js", encoding="utf-8").read()
 # 2026-12-02 (package PERSONAL2): the cosmetics catalogue (canonical/cosmetics.json) and its DOM-free rules (BramblewoodCosmetics)
@@ -81,7 +81,7 @@ app_src += "\n" + open(SCRATCH + "bramblewood-expedition-ui.js", encoding="utf-8
 app_src += "\n" + open(SCRATCH + "bramblewood-deckcheck.js", encoding="utf-8").read()
 app_src += "\n" + open(SCRATCH + "bramblewood-ui-story.js", encoding="utf-8").read()  # 2026-12-17 (STORY1-STAGE): StoryUI (defines functions only; the dialogue code calls it at run time)
 app_src += "\n" + open(SCRATCH + "bramblewood-village.js", encoding="utf-8").read()  # 2026-12-25 (UISWARM1-VILLAGE): leaves the app script again as group "village" (tools/build/load_groups.json)
-app_src += "\n" + open(SCRATCH + "bramblewood-cinematic.js", encoding="utf-8").read()  # 2026-12-24 (FXMOVE1): only fights call it (AV1CINE block, typeof guard), at run time
+app_src += "\n/*BW-TAIL*/\n" + open(SCRATCH + "bramblewood-cinematic.js", encoding="utf-8").read()  # 2026-12-24 (FXMOVE1): only fights call it (AV1CINE block, typeof guard), at run time
 app_src += "\n" + open(SCRATCH + "bramblewood-fx-v.js", encoding="utf-8").read()  # 2026-12-24 (TESTDEBT5): FX.V (VFX1 looks, the DOPA moments) is called at run time only (fights, rewards; fx-a / b / d / f guard FX.V), so it rides here: the engine script was 3.47 MB, over perf1205d's 3.4 MB
 if os.environ.get("BW_INLINE") == "1": app_src += "\n" + _story2_src
 # GSAP (2026-09-16, "GSAP-quality" animation pass): a page published via the Artifact tool is
@@ -750,6 +750,7 @@ def _js_asset(name, text):
     _written.add(path)
     return "assets/" + rel
 if not INLINE:
+    import sys as _syspc; _syspc.path.insert(0, SCRATCH + "tools/build"); import pieces
     # 2026-12-07 (package AUDIT2): the two big tables as hashed data files fetched on first use (bwData in arena_app.js); the source keeps REF_DECK_SETS
     # between its markers (the balance tools bake and read it there), so it is cut out here, not moved
     _RS, _RE = "/*REF-DECK-SETS-START*/", "/*REF-DECK-SETS-END*/"
@@ -781,10 +782,13 @@ if not INLINE:
     _EB, _EE = '<script id="bwEngineBlock">', "</script>"
     _a = out.index(_EB) + len(_EB); _b = out.index(_EE, _a)
     _blk = out[_a:_b]; _k = _blk.index("/*BW_ENGINE_END*/")
-    _eng, _gh = _minify(_blk[:_k], "js"), _minify(_blk[_k + len("/*BW_ENGINE_END*/"):], "js")
-    _eng_url = _js_asset("engine", _eng + "\n" + _gh)
+    # 2026-12-30 (package OPT1): the engine block is several files, cut where one source file ends and the next begins (tools/build/pieces.py)
+    _eng = _minify(_blk[:_k], "js")
+    _parts = _re.split(r"/\*BW-PART:(\w+)\*/\n", _blk[_k + len("/*BW_ENGINE_END*/"):])
+    _parts = [("core", _parts[0])] + list(zip(_parts[1::2], _parts[2::2]))
+    _eng_tags = "\n".join([pieces.tag(_js_asset("engine", _eng), "bwEngineBlock")] + [pieces.tag(_js_asset(_pn, _minify(_pt, "js"))) for _pn, _pt in _parts])
     _txt_url = _js_asset("engine-text", "window.__BW_ENGINE_TEXT=" + json.dumps(_eng + "\n", ensure_ascii=False).replace("</", "<\\/") + ";\n")
-    out = out[:_a - len(_EB)] + '<script id="bwEngineBlock" src="%s"></script>' % _eng_url + out[_b + len(_EE):]
+    out = out[:_a - len(_EB)] + _eng_tags + out[_b + len(_EE):]
     out = out.replace("__ENGINE_TEXT_URL__", _txt_url, 1)
     _AB = '<script id="bwAppBlock">\n'
     _a = out.index(_AB); _b = out.index("\n</script>\n</body>", _a)
@@ -814,10 +818,31 @@ if not INLINE:
     _G0, _G1 = "/*BW-GROUP-URLS*/", "/*BW-GROUP-URLS-END*/"
     _app_text = _sp["app"]; _ga = _app_text.index(_G0) + len(_G0); _gb = _app_text.index(_G1, _ga)
     _app_text = _app_text[:_ga] + json.dumps(_group_urls) + _app_text[_gb:]
-    out = out[:_a] + '<script id="bwAppBlock" src="%s"></script>' % _js_asset("app", _minify(_app_text, "js")) + out[_b + len("\n</script>"):]
+    _app_text, _build_tag = pieces.lift(_app_text)
+    # 2026-12-30 (OPT1): the board effects written as modules at the end of the app script are a file of their own, read after it as before
+    _app_text, _tail = _app_text.split("/*BW-TAIL*/\n")
+    _app_text, _tables = pieces.data_out(_app_text)
+    _app_tags = "\n".join([_build_tag, pieces.data_tags(_tables, _js_asset), pieces.app_tags(_minify(_app_text, "js"), _js_asset, SCRATCH), pieces.tag(_js_asset("boardfx", _minify(_tail, "js")))])
+    out = out[:_a] + _app_tags + out[_b + len("\n</script>"):]
     # the stylesheets (all ahead of the first script): same stripping
     _h = out.index('<script id="bwEngineBlock"')
     out = _re.sub(r"(<style[^>]*>)(.*?)(</style>)", lambda m: m.group(1) + _minify(m.group(2), "css").strip() + m.group(3), out[:_h], flags=_re.S) + out[_h:]
+    # 2026-12-30 (package OPT1): the style blocks and the libraries are files of their own
+    def _css_asset(rel, data):
+        rel = rel % hashlib.sha256(data).hexdigest()[:10]; path = ASSETS + rel
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        if not os.path.exists(path) or open(path, "rb").read() != data:
+            with open(path, "wb") as fh: fh.write(data)
+        _written.add(path); return "assets/" + rel
+    _h = out.index('<script id="bwEngineBlock"')
+    _head = pieces.styles_out(out[:_h], _css_asset)
+    out = _head + out[_h:]
+    for _ln, _lt in (("lib-gsap", gsap_src), ("lib-flip", gsap_flip_src), ("lib-supabase", supabase_src)):
+        _whole = "<script>\n%s\n</script>" % _lt
+        if out.count(_whole) != 1: raise SystemExit("OPT1: the %s script block is not where it was" % _ln)
+        out = out.replace(_whole, pieces.tag(_js_asset(_ln, _lt)))
+    if out.count("<head>") != 1: raise SystemExit("OPT1: no <head>")
+    out = out.replace("<head>", "<head>\n" + pieces.NOTE, 1)
 else:
     out = out.replace("__ENGINE_TEXT_URL__", "", 1)
 with open(SCRATCH + "bramblewood-arena.html", "w", encoding="utf-8") as f:

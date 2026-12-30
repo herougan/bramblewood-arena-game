@@ -8,7 +8,7 @@
 const path = require('path'), L = require('../tools/audit/lib');
 const ROOT = L.ROOT, fs = L.fs, rd = f=> L.rawRead.call(fs, path.join(ROOT, f), 'utf8');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } else if(process.env.FX_VERBOSE) console.log('  ok', m); };
-const js = fs.readdirSync(path.join(ROOT, 'assets/js')), app = rd('assets/js/' + js.find(f=> /^app\./.test(f))), grp = rd('assets/js/' + js.find(f=> /^grp-puzzle\./.test(f)));
+const js = fs.readdirSync(path.join(ROOT, 'assets/js')), app = require('./lib/built-page.js').appText({raw: true}), grp = rd('assets/js/' + js.find(f=> /^grp-puzzle\./.test(f)));
 ok(/function wayScene\(/.test(grp) && !/function wayScene\(/.test(app), 'the scene ships in the lazy group only');
 
 (async()=>{

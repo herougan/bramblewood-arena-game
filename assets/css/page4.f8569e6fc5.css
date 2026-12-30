@@ -1,0 +1,60 @@
+.board-card .card-tile .badges-bottom.status-chips{--sc-h:clamp(11px, calc(var(--cw, 120px) * .15), 18px);
+  top:0 !important; bottom:auto !important; left:-3px !important; right:auto !important; transform:translateY(-50%) !important;
+  display:flex; flex-wrap:nowrap; justify-content:flex-start; align-items:center; gap:2px; width:max-content;
+  max-width:calc(100% + 3px - 4px) !important; overflow:visible; z-index:6; pointer-events:none;}
+.board-card .card-tile > .waitbadge ~ .badges-bottom.status-chips{max-width:calc(100% + 3px - 2 * max(16px, 22cqw) - 8px) !important; gap:1px;  }
+.board-card .card-tile .status-chips > .abadge, .board-card .card-tile .status-chips > .sc-more{
+  display:inline-flex; align-items:center; justify-content:center; gap:1px; flex:none; box-sizing:border-box;
+  height:var(--sc-h); min-width:var(--sc-h); padding:0 calc(var(--sc-h) * .2) !important; border-radius:999px !important;
+  font-family:'Baloo 2', system-ui, sans-serif; font-weight:800; font-size:calc(var(--sc-h) * .7) !important; line-height:1 !important;
+  color:#fff; background:linear-gradient(180deg, rgba(48,36,24,.96), rgba(22,16,10,.96)) !important;
+  box-shadow:0 0 0 1px var(--sc-ring, rgba(201,162,90,.85)), 0 1px 3px rgba(0,0,0,.55) !important; filter:none !important;
+  text-shadow:0 1px 0 rgba(0,0,0,.7); white-space:nowrap; letter-spacing:0;}
+.board-card .card-tile .status-chips > .abadge img.tw-emoji{width:1.05em !important; height:1.05em !important; margin:0 !important; vertical-align:0 !important;}
+.board-card .card-tile .status-chips > .abadge{gap:0 !important;}
+.board-card .card-tile .status-chips > .abadge.poison{padding:0 calc(var(--sc-h) * .16) !important; width:auto; min-width:var(--sc-h);}
+.board-card .card-tile .badges .abadge img.tw-emoji{margin-right:-.16em !important;}
+.board-card .card-tile .badges .abadge.is-icon-only img.tw-emoji{margin-right:0 !important;}
+.card-tile .badges .abadge .ab-sk[data-sk="diurnal"] img.tw-emoji, .card-tile .badges .abadge.eng21-insp img.tw-emoji{margin-right:calc(.02em - 1px);}
+.board-card .card-tile .badges .abadge .ab-sk[data-sk="diurnal"] img.tw-emoji, .board-card .card-tile .badges .abadge.eng21-insp img.tw-emoji{margin-right:calc(-.16em - 1px) !important;}
+.board-card .card-tile .badges .abadge .ab-poison img.tw-emoji:last-child, .board-card .card-tile .badges .abadge .ab-sk[data-sk="regen"] img.tw-emoji:last-child{margin-right:0 !important;}
+.board-card .card-tile .status-chips > .abadge.poison{--sc-ring:var(--poison, #7ac943); color:#c9f59a;}
+.board-card .card-tile .status-chips > .abadge.toxin{--sc-ring:#9bd64a; color:#d8ff9a;}
+.board-card .card-tile .status-chips > .abadge.bleed{--sc-ring:#e0413a; color:#ffb3ad;}
+.board-card .card-tile .status-chips > .abadge.sleep{--sc-ring:#9a8cff; color:#ddd6ff;}
+.board-card .card-tile .status-chips > .abadge.paralyze, .board-card .card-tile .status-chips > .abadge.shock{--sc-ring:#f2c94c; color:#ffeaa0;}
+.board-card .card-tile .status-chips > .abadge.blind, .board-card .card-tile .status-chips > .abadge.smoke{--sc-ring:#a9b0bb; color:#eef1f5;}
+.board-card.is-attacking .card-tile .status-chips > .abadge.blind, .board-card.is-attacking .ab-blindnow{animation:eng30BlindGlow .5s ease-in-out infinite alternate; box-shadow:0 0 0 2px #fff6c8, 0 0 12px 4px rgba(255,236,150,.85); filter:brightness(1.25);}
+@keyframes eng30BlindGlow{from{box-shadow:0 0 0 1px #fff6c8, 0 0 6px 2px rgba(255,236,150,.55);} to{box-shadow:0 0 0 2px #fff6c8, 0 0 14px 5px rgba(255,236,150,.95);}}
+html[data-fx="low"] .board-card.is-attacking .card-tile .status-chips > .abadge.blind, html[data-fx="low"] .board-card.is-attacking .ab-blindnow{animation:none;}
+html[data-fx="none"] .board-card.is-attacking .card-tile .status-chips > .abadge.blind, html[data-fx="none"] .board-card.is-attacking .ab-blindnow{animation:none; box-shadow:none; filter:none;}
+@media (prefers-reduced-motion: reduce){ .board-card.is-attacking .card-tile .status-chips > .abadge.blind, .board-card.is-attacking .ab-blindnow{animation:none;} }
+.board-card .card-tile .status-chips > .abadge.exposed, .board-card .card-tile .status-chips > .abadge.scar{--sc-ring:#e0663f; color:#ffc2ae;}
+.board-card .card-tile .status-chips > .abadge.corrode, .board-card .card-tile .status-chips > .abadge.irradiation{--sc-ring:#8fd14f; color:#d9ffa8;}
+.board-card .card-tile .status-chips > .abadge.unit-shield, .board-card .card-tile .status-chips > .abadge.freeze{--sc-ring:#5ab0ff; color:#cfe8ff;}
+.board-card .card-tile .status-chips > .abadge.prayer, .board-card .card-tile .status-chips > .abadge.prayer-ward{--sc-ring:#e3c26a; color:#fff0c2;}
+.board-card.is-frozen:has(.status-chips)::after, .board-card.is-frozen:has(.status-chips) > .fly-body::after{
+  -webkit-mask:radial-gradient(circle 15px at calc(100% - 6px) 6px, transparent 14px, #000 15px), linear-gradient(180deg, transparent 0 10px, #000 10px); -webkit-mask-composite:source-in;
+  mask:radial-gradient(circle 15px at calc(100% - 6px) 6px, transparent 14px, #000 15px), linear-gradient(180deg, transparent 0 10px, #000 10px); mask-composite:intersect;}
+.board-card .card-tile .status-chips > .sc-more{display:none; color:#f3e6cc;}
+.board-card .card-tile .status-chips > .sc-more::after{content:attr(data-m3);}
+@container (max-width: 47px){
+  .board-card .card-tile .status-chips.o2 > .abadge:nth-child(n+2){display:none !important;}
+  .board-card .card-tile .status-chips.o2 > .sc-more{display:inline-flex;}
+  .board-card .card-tile .status-chips > .sc-more::after{content:attr(data-m2);}
+}
+@container (min-width: 48px) and (max-width: 133px){
+  .board-card .card-tile .status-chips.o3 > .abadge:nth-child(n+3){display:none !important;}
+  .board-card .card-tile .status-chips.o3 > .sc-more{display:inline-flex;}
+}
+@container (min-width: 134px){
+  .board-card .card-tile .status-chips.o4 > .abadge:nth-child(n+4){display:none !important;}
+  .board-card .card-tile .status-chips.o4 > .sc-more{display:inline-flex;}
+  .board-card .card-tile .status-chips > .sc-more::after{content:attr(data-m4);}
+}
+.board-card .card-tile .status-overlay:not(.stun-overlay):not(.smoke-overlay){font-size:clamp(11px, calc(var(--cw, 120px) * .2), 22px) !important;}
+.board-row:has(> .board-card:nth-child(9 of :not(.empty-slot))){--eng26-many:1;}
+@container (max-width: 100px){ @container style(--eng26-many: 1){
+  .board-row > .board-card .card-tile .nm{display:none !important;}
+} }
+.badge-cycle:not(:last-child)::after{display:none;}

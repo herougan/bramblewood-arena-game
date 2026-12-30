@@ -10,11 +10,11 @@ const ROOT = L.ROOT, rd = f=> L.rawRead.call(fs, path.join(ROOT, f), 'utf8');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } else if(process.env.FX_VERBOSE) console.log('  ok', m); };
 const js = fs.readdirSync(path.join(ROOT, 'assets/js')), one = re=> js.find(f=> re.test(f));
 const appF = one(/^app\.[0-9a-f]+\.js$/), GROUPS = {admin: ['renderEditorInner', 'openSkirmishEditor', 'openRaidEditor', 'renderAdmin', 'readEditorFormIntoCard'], pack: ['openPackAnimation']};
-const app = rd('assets/js/' + appF), cfg = JSON.parse(rd('tools/build/load_groups.json'));
+const app = require('./lib/built-page.js').appText({raw: true}), cfg = JSON.parse(rd('tools/build/load_groups.json'));
 for(const [g, names] of Object.entries(GROUPS)){
   const f = one(new RegExp('^grp-' + g + '\\.[0-9a-f]+\\.js$')); ok(!!f, g + ': group file exists');
   const body = f ? rd('assets/js/' + f) : '';
-  ok(app.includes('assets/js/' + f), g + ': the app script names the group file');
+  ok(rd('index.html').includes('assets/js/' + f), g + ': the page names the group file');
   for(const nm of names){ ok(!new RegExp('function ' + nm + '\\([^)]*\\)\\{ *(?!return ensureGroup)').test(app.replace(/function [A-Za-z0-9_]+\(\)\{ return ensureGroup\([^)]*\)\.then\(\(\)=> [A-Za-z0-9_]+\.apply\(this, arguments\)\); \}/g, '')), g + ': ' + nm + ' has no body in the app script'); ok(new RegExp('function ' + nm + '\\(').test(body), g + ': ' + nm + ' is in the group file'); }
   ok(cfg.groups[g] && cfg.groups[g].length, g + ': listed in tools/build/load_groups.json');
 }

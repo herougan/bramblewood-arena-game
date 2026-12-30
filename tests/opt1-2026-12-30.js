@@ -10,7 +10,7 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x 
 const js = fs.readdirSync(path.join(ROOT, 'assets/js')), one = re=> js.find(f=> re.test(f)) || '';
 const appF = one(/^app\./), admF = one(/^admin-data\./), proF = one(/^pro-fights\./), grpF = one(/^grp-admin\./);
 ok(appF && admF && proF && grpF, 'app, admin-data, pro-fights and grp-admin are built');
-const app = rd('assets/js/' + appF), grp = rd('assets/js/' + grpF);
+const app = require('./lib/built-page.js').appText({raw: true}), grp = rd('assets/js/' + grpF);
 const data = f=>{ const w = {}; new Function('window', rd('assets/js/' + f))(w); return w.__BW_DATA; };
 const adm = data(admF)['admin-data'], pro = data(proF)['pro-fights'];
 for(const [file, tables] of [['admin-data', adm], ['pro-fights', pro]]) for(const k of Object.keys(tables)){

@@ -10,8 +10,8 @@ const ROOT = L.ROOT, fs = L.fs, rd = f=> L.rawRead.call(fs, path.join(ROOT, f), 
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } else if(process.env.FX_VERBOSE) console.log('  ok', m); };
 
 const js = fs.readdirSync(path.join(ROOT, 'assets/js')), appF = js.find(f=> /^app\./.test(f)), grpF = js.find(f=> /^grp-vfxreel\./.test(f));
-ok(!!grpF, 'the reel is its own script'); const app = rd('assets/js/' + appF), grp = grpF ? rd('assets/js/' + grpF) : '';
-ok(app.includes('assets/js/' + grpF) && !/FXLAB_INVENTORY|BwVfxReel = \{/.test(app), 'the app names the script and holds none of it');
+ok(!!grpF, 'the reel is its own script'); const app = require('./lib/built-page.js').appText({raw: true}), grp = grpF ? rd('assets/js/' + grpF) : '';
+ok(rd('index.html').includes('assets/js/' + grpF) && !/FXLAB_INVENTORY|BwVfxReel = \{/.test(app), 'the app names the script and holds none of it');
 { const src = rd('arena_app.js'), a = src.indexOf('function adminReelBtn('), b = src.indexOf('function renderHome()', a); ok(a > 0 && b - a < 3000, 'the app script grows by under 3,000 characters (' + (b - a) + ')'); }
 const inv = JSON.parse(rd('docs/effects-inventory-2026-10-15.json')).filter(e=> e.status === 'live').map(e=> e.id);
 
