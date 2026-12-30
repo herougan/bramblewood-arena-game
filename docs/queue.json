@@ -3682,6 +3682,48 @@
    "updated": "2026-12-30T23:14:21",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "OPT2",
+   "kind": "package",
+   "branch": "opt2",
+   "worktree": "/home/claude/wt-opt2",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "queued",
+   "started": "",
+   "updated": "2026-12-30T23:15:09",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "PACKHOLD1",
+   "kind": "package",
+   "branch": "batch-1023e",
+   "worktree": "/home/claude/bramblewood-arena-game",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "done",
+   "started": "",
+   "updated": "2026-12-30T23:24:39",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "CARDFACE1",
+   "kind": "package",
+   "branch": "cardface1",
+   "worktree": "/home/claude/wt-cardface1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "queued",
+   "started": "",
+   "updated": "2026-12-30T23:24:41",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }

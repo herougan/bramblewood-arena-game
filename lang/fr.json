@@ -7517,5 +7517,8 @@
  "Full Ranks": "Rangs pleins",
  "as it comes onto the field: played, mustered, hatched from an egg or summoned as a leader; not a unit an ability spawns or revives": "à son arrivée sur le terrain : jouée, mobilisée, éclose d’un œuf ou invoquée comme chef ; pas une unité générée ou ranimée par une capacité",
  "{by} makes the other side muster {name}.": "{by} fait mobiliser {name} par l’autre camp.",
- "Armor": "Armure"
+ "Armor": "Armure",
+ "hold": "maintenir",
+ "Hold to skip the other packs and see every card.": "Maintenez pour passer les autres packs et voir toutes les cartes.",
+ "{n} to go": "{n} restants"
 }

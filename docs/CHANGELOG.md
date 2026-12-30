@@ -4,6 +4,12 @@
 - **Plans:** card edits from a file made at each release; saves that send less and survive a closed tab; the move to Singapore as a step list (OPT10X-1). `docs/design/opt2-2026-12-30.md`, `docs/design/opt2-region-move.md`.
 - **Found on the way:** an account with more than 1,000 different cards would lose sight of the rest on a load (the largest has 902); a win's Leaves are lost if the tab closes within 10 s. Both are part B. `perf_events` has been live since 12-17 without a sender.
 - **Code:** `bramblewood-start.js` (the versions, not in the build yet); test `tests/opt2-2026-12-30.js`.
+## 2026-12-30 Package PACKHOLD1: Done is held, Next goes on (owner 23:14)
+- **Players:** after a pack, "Next" opens the next one (with "3 to go" under it). "Done" must be held for two thirds of a second while its border fills with gold; it then skips to one page with every card of every pack, the ones still waiting too. A short tap skips nothing. On a phone that page shows three cards in a row (was two).
+- **Fixed:** between two kinds of packs "Done" and "Next pack" did the same thing, so the packs could not be skipped. On a phone a message ("Level 2!") no longer sits on the closing buttons.
+- **Refers to:** (a) Hearthstone, mass opening: hold to charge, then one summary · (b) Error prevention and Visibility of system status (Nielsen). Read first: `docs/knowledge/pack-opening.md`.
+- **Code:** `holdToDo` (press, Enter or Space held; a click without a press goes at once), `skipAll` / `takeRest` in the opener. Texts in 12 languages. Test: `tests/packhold1-2026-12-30.js`.
+
 ## 2026-12-30 Package SKILLS3: Muster and Unleash (owner 11:47, 17:40)
 - **New for card design, on no card yet:** Muster brings a random unit card from your hand onto the field, unpaid: any unit, or one that fits what you ask (Wait, cost, Attack, Health, Armor, an archetype or species, a skill). "The enemy musters" does it from the enemy's hand onto its side. Unleash goes off only when the card is played from the hand; a mustered card, a hatched egg or a summoned leader has On Emerge, never Unleash; a revived unit has neither. The help of all three says so.
 - **One rule in every mode:** Muster takes only from the hand of the player who owns the unit: in co-op that player's hand and row, for a raid ally (no hand) nothing.

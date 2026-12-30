@@ -7517,5 +7517,8 @@
  "Full Ranks": "Fileiras cheias",
  "as it comes onto the field: played, mustered, hatched from an egg or summoned as a leader; not a unit an ability spawns or revives": "ao chegar ao campo: jogada, convocada, nascida de um ovo ou invocada como líder; não uma unidade gerada ou reanimada por uma habilidade",
  "{by} makes the other side muster {name}.": "{by} faz o outro lado convocar {name}.",
- "Armor": "Armadura"
+ "Armor": "Armadura",
+ "hold": "mantém premido",
+ "Hold to skip the other packs and see every card.": "Mantém premido para saltar os outros pacotes e ver todas as cartas.",
+ "{n} to go": "faltam {n}"
 }

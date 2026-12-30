@@ -7517,5 +7517,8 @@
  "Full Ranks": "滿員",
  "as it comes onto the field: played, mustered, hatched from an egg or summoned as a leader; not a unit an ability spawns or revives": "登場時：被打出、集結、從蛋中孵化或作為首領召喚；能力生成或復活的單位不算",
  "{by} makes the other side muster {name}.": "{by}讓對方集結了{name}。",
- "Armor": "護甲"
+ "Armor": "護甲",
+ "hold": "按住",
+ "Hold to skip the other packs and see every card.": "按住可跳過其餘卡包，查看所有卡牌。",
+ "{n} to go": "還剩 {n} 包"
 }

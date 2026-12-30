@@ -7516,5 +7516,8 @@
  "Full Ranks": "Punong Hanay",
  "as it comes onto the field: played, mustered, hatched from an egg or summoned as a leader; not a unit an ability spawns or revives": "pagdating nito sa field: nilaro, tinipon, napisa mula sa itlog o ipinatawag bilang pinuno; hindi ang yunit na nilikha o binuhay ng kakayahan",
  "{by} makes the other side muster {name}.": "Pinatipon ni {by} sa kabilang panig si {name}.",
- "Armor": "Baluti"
+ "Armor": "Baluti",
+ "hold": "pindutin nang matagal",
+ "Hold to skip the other packs and see every card.": "Pindutin nang matagal para laktawan ang ibang pack at makita ang lahat ng kard.",
+ "{n} to go": "{n} pa"
 }

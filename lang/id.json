@@ -7517,5 +7517,8 @@
  "Full Ranks": "Barisan Penuh",
  "as it comes onto the field: played, mustered, hatched from an egg or summoned as a leader; not a unit an ability spawns or revives": "saat ia tiba di arena: dimainkan, dikerahkan, menetas dari telur, atau dipanggil sebagai pemimpin; bukan unit yang dimunculkan atau dihidupkan kemampuan",
  "{by} makes the other side muster {name}.": "{by} membuat pihak lain mengerahkan {name}.",
- "Armor": "Zirah"
+ "Armor": "Zirah",
+ "hold": "tahan",
+ "Hold to skip the other packs and see every card.": "Tahan untuk melewati paket lain dan melihat semua kartu.",
+ "{n} to go": "sisa {n}"
 }

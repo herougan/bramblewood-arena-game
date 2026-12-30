@@ -7517,5 +7517,8 @@
  "Full Ranks": "Ranghi pieni",
  "as it comes onto the field: played, mustered, hatched from an egg or summoned as a leader; not a unit an ability spawns or revives": "quando arriva in campo: giocata, radunata, nata da un uovo o evocata come capo; non un’unità generata o rianimata da un’abilità",
  "{by} makes the other side muster {name}.": "{by} fa radunare {name} all’altra parte.",
- "Armor": "Armatura"
+ "Armor": "Armatura",
+ "hold": "tieni premuto",
+ "Hold to skip the other packs and see every card.": "Tieni premuto per saltare le altre bustine e vedere tutte le carte.",
+ "{n} to go": "ne restano {n}"
 }
