@@ -249,7 +249,7 @@
   "group": "lighthouse",
   "sheet": "074abaeefc",
   "cell": 4,
-  "map": 31
+  "map": null
  },
  "gate": {
   "w": 55,
@@ -405,7 +405,7 @@
   "group": "plinth",
   "sheet": "5c33f9009d",
   "cell": 2,
-  "map": 31
+  "map": null
  },
  "signpost": {
   "w": 43,
@@ -496,7 +496,7 @@
   "group": "boat",
   "sheet": "8646fb076e",
   "cell": 0,
-  "map": 16
+  "map": null
  },
  "boat-sail": {
   "w": 51,
@@ -756,7 +756,7 @@
   "group": "stall",
   "sheet": "0bc369b889",
   "cell": 10,
-  "map": 7
+  "map": null
  },
  "stall-c": {
   "w": 56,
@@ -848,5 +848,33 @@
   "sheet": "f3dbdb028d",
   "cell": 56,
   "map": null
+ },
+ "lighthouse-tall": {
+  "w": 33,
+  "h": 93,
+  "foot": [
+   16,
+   92
+  ],
+  "layer": 2,
+  "group": "lighthouse",
+  "sheet": "074abaeefc",
+  "cell": 4,
+  "map": 31,
+  "made_from": "lighthouse"
+ },
+ "plinth-small": {
+  "w": 24,
+  "h": 26,
+  "foot": [
+   12,
+   25
+  ],
+  "layer": 2,
+  "group": "plinth",
+  "sheet": "5c33f9009d",
+  "cell": 2,
+  "map": 31,
+  "made_from": "plinth"
  }
 }

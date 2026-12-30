@@ -20,5 +20,5 @@ small = lambda src, dst: Image.open(f'{ROOT}/art/{src}.png').convert('RGBA').res
 for dst, src in dict(p0='earthworm', p3='jay-pilferer', p9='cave-cricket', p12='badger-lumberjack', p25='reef-manta-glider', p31='badger-trench-digger').items(): small('cards/' + src, dst)
 small('portraits/traveller', 'traveller')
 size = {g: Image.open(f'{KIT}/ground-{g}.png').size for g in ('wide', 'tall')}
-open(HERE + '/kit.js', 'w').write('// made by prep.py from art/village/kit/kit.json and layouts.json: change those, then run it. pieces: [width, height, foot x, foot y, from map, group]\nwindow.KIT = ' + json.dumps({'pieces': pieces, 'size': size, 'lay': {k: vc.LAY[k] for k in size}}, separators=(',', ':')) + ';\n')
+open(HERE + '/kit.js', 'w').write('// made by prep.py from art/village/kit/kit.json and layouts.json: change those, then run it. pieces: [width, height, foot x, foot y, from map, group]; spans: the outline of each piece, row by row [left, right]\nwindow.KIT = ' + json.dumps({'spans': {n: [s or 0 for s in vc.spans(n)] for n in pieces}, 'pieces': pieces, 'size': size, 'lay': {k: vc.LAY[k] for k in size}}, separators=(',', ':')) + ';\n')
 print(len(pieces), 'pieces')

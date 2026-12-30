@@ -22,13 +22,13 @@ if not A.only_sheet:
       if A.measure:
           for w, h, d in ((390, 844, 3), (412, 915, 2.625), (360, 640, 3), (1280, 720, 1), (1440, 789, 1), (1920, 940, 1)):
               pg = b.new_page(viewport={'width': w, 'height': h}, device_scale_factor=d); pg.on('pageerror', lambda e: errs.append(str(e)))
-              for s in (1, 2, 3, 5): pg.goto(f'{U}&s={s}', wait_until='load'); print(w, h, d, s, pg.evaluate('K'), pg.evaluate(BOXES) or 'clear')
+              for s in (1, 2, 3, 5): pg.goto(f'{U}&s={s}', wait_until='load'); pg.wait_for_selector('body[data-ready]'); print(w, h, d, s, pg.evaluate("getComputedStyle(document.getElementById('game')).getPropertyValue('--k')"), pg.evaluate(BOXES) or 'clear')
               pg.close()
       for w, h, d in () if A.measure else ((390, 844, 2), (1366, 768, 1)):
           for bars in A.bars.split(','):
               pg = b.new_page(viewport={'width': w, 'height': h}, device_scale_factor=d); pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: m.type == 'error' and errs.append(m.text))
               for s in map(int, A.states.split(',')):
-                  pg.goto(f'{U}&s={s}&bars={bars}', wait_until='networkidle'); over = pg.evaluate(BOXES)
+                  pg.goto(f'{U}&s={s}&bars={bars}', wait_until='networkidle'); pg.wait_for_selector('body[data-ready]'); over = pg.evaluate(BOXES)
                   if s == 2: pg.wait_for_timeout(300); pg.screenshot(path=f'{A.out}/{s}a-{w}-{bars}.png'); pg.evaluate("MOCK.tap('market')"); pg.wait_for_timeout(1500)
                   elif s == 4: pg.evaluate('MOCK.show(3)'); pg.wait_for_timeout(4300)
                   elif s == 7: pg.evaluate('MOCK.show(6)'); pg.wait_for_timeout(1400)
@@ -47,3 +47,9 @@ if A.sheet or A.only_sheet:
             y = 60 + i * (PH + 44); dr.text((c * cw + G, y), f'{i + 1}  {n}', fill=(242, 201, 76), font=f)
             for k, (w, W2) in enumerate(((390, PW), (1366, DW))): S.paste(Image.open(f'{A.out}/{i + 1}-{w}-{bars}.png').convert('RGB').resize((W2, PH), Image.LANCZOS), (c * cw + G + k * (PW + G), y + 32))
     S.save(os.path.join(HERE, 'sheet.webp'), quality=86, method=6); print('sheet', S.size)
+    # the two kinds of bar side by side, everything open and by night: bars.webp
+    f = ImageFont.load_default(34); w = 390 + 1366 * 844 // 768 + 24; B = Image.new('RGB', (w * 2 + 48, (844 + 64) * 2), (30, 22, 14)); dr = ImageDraw.Draw(B)
+    for c, (bars, t) in enumerate((('cream', 'A  Cream bars, as on every page (my pick)'), ('wood', 'B  Wooden bars, on this page only'))):
+        for r, s in enumerate((5, 6)):
+            x, y = 12 + c * (w + 24), r * 908; dr.text((x, y + 12), t if r == 0 else 'The same by night', fill=(255, 246, 228), font=f); a = Image.open(f'{A.out}/{s}-390-{bars}.png').convert('RGB').resize((390, 844), Image.LANCZOS); b = Image.open(f'{A.out}/{s}-1366-{bars}.png').convert('RGB').resize((1366 * 844 // 768, 844), Image.LANCZOS); B.paste(a, (x, y + 60)); B.paste(b, (x + 402, y + 60))
+    B.save(os.path.join(HERE, 'bars.webp'), quality=88, method=6); print('bars', B.size)
