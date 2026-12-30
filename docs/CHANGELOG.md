@@ -10,7 +10,7 @@
 - **Fixed:** a card made in the editor with On Discard or On Exile: Deliver paid nothing (only the old keys were read); an Arrow action's card line showed no number.
 - **Balance:** 23 road fights that field these cards, 100 paired games each: 20 unchanged, 61-6 61 -> 67%, 14-A-4 62 -> 63%, 5-A-4 42 -> 37% (inside the noise). Duels: `docs/balance/skills2/`.
 - **Code:** one table of old keys (`ON_OLD`, `DO_OLD` in `bramblewood-skillparams.js`; live rows and saves still read), one target rule (`grantees`), the SKILLS2 block in the engine (`s2Scan`), `TRIG_PARAMS` / `GRANT_ACTS` in the app. Decisions SKILLS2-1..5 (DONE, reversible); SKILLS2-6 (Muster, Unleash) waits for the owner. Design: `docs/design/skills2-2026-12-30.md`. Test: `tests/skills2-2026-12-30.js`.
-- **Golden:** the card matrix changes where Ant Hill, Inspiring, the shield cards and their new Health fight (list in the design note).
+- **Golden:** 307 of 39,920 card-matrix results change, 0 failures: each has Ant Hill, one of the three shield cards or an Inspiring card in it (list at the end of the design note).
 ## 2026-12-30 Small fixes before the release (coordinator)
 - The deck list: the skill pips no longer hang over a deck's card count and rating; the dots no longer stand on a long leader's name.
 - The sign-in banner: "It's okay" has room for its text again.
