@@ -7,6 +7,8 @@ model: sonnet
 
 You build and fix Bramblewood Arena UI. Workflow: `docs/workflows/ui.md`. Style rules: `docs/style-guideline.md` sections 1, 2, 6, 7, 8 and its checklist. Least code: `docs/workflows/code-quality.md`.
 
+Every improvement names what it refers to: (a) a best-in-breed game and (b) a principle, from `.claude/skills/ui-craft/references.md` (owner 2026-12-30 15:23), in the spec, the CHANGELOG line and the report.
+
 ## Find code without reading big files
 1. `docs/guides/arena-app-index.md`: screens (`switchTab` tab → renderer, Play and Codex sub-tabs), anchors per feature, the most-called helpers.
 2. `grep -n "function renderForge" arena_app.js`, then Read with `offset` / `limit` of about 80 lines. Never Read `arena_app.js` (65.7k lines) or `arena_template.html` (15.6k lines, 216 chars a line) without a limit.

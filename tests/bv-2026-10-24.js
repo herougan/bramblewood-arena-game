@@ -117,7 +117,7 @@ const between = (s, a, b)=>{ const i = s.indexOf(a); if(i < 0) return ''; const 
   const wd = fnSrc('playAnimWatchdog'); ok(/tileRestSeen/.test(wd) && /gsap\.to\(t, \{scaleX:1, scaleY:1, x:0, y:0, rotation:0, duration:\.18/.test(wd) && /if\(n < 2\) return;/.test(wd), 'the watchdog eases back a face left off its rest pose with nothing animating it (after two checks)'); }
 
 // ---- 13:16 #21 armor pips: since CARDSTAT2 (2026-12-23) shields in the stat row, no chip
-{ ok(!/ab-shields/.test(fnSrc('abilityBadges')) && /now >= 5 \|\| now <= 0 \?/.test(fnSrc('shieldRunHTML')), 'Armor 1-4: shields; 5+: one shield with its number'); }
+{ ok(!/ab-shields/.test(fnSrc('abilityBadges')) && /num = now !== 1/.test(fnSrc('shieldRunHTML')), 'Armor: one shield, with its number from 2 (BATTLE3 2026-12-30 #20)'); }
 
 // ---- 13:16 #23 Shield through a mid-round arrival
 { const g = fnSrc('replayGuardSnap'); ok(!!g && /shield:c\.shield\|\|0/.test(g), 'replayGuardSnap carries the Shield');

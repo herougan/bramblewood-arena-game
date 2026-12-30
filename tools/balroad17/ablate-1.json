@@ -1,0 +1,2 @@
+{"about":"BALROAD17: which rule makes Maps 25-38 too easy (the reference seat's free Big Bees, Fortify's Armor adding up)","maps":[0,40],"base":"docs/balance/skirmish-pass-live-1225B.jsonl","sets":[
+{"id":"base"},{"id":"nobees","bees":0},{"id":"nb-cap1","bees":0,"armorCap":1},{"id":"nb-cap2","bees":0,"armorCap":2},{"id":"nb-floor1","bees":0,"armorFloor":1},{"id":"cap2","armorCap":2}]}

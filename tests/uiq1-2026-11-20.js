@@ -6,13 +6,13 @@ const ROOT = path.join(__dirname, '..'), rd = f=> fs.readFileSync(path.join(ROOT
 const app = rd('arena_app.js'), tx = rd('bramblewood-texts.js');
 let fail = 0; const ok = (c, m)=>{ if(!c){ fail++; console.log('  x', m); } };
 ok(/card-pop-visual-tile/.test(app) && !/noQ/.test(app), 'no "?" pip anywhere on a card face (UIQ2 2026-11-21 replaced the hover-only noQ)');
-ok(/uiq1-q-text">\$\{escapeHtml\(say\)\}/.test(app) && /TX\('ui\.uiq1-learns'\)/.test(app), 'the later-skill line says "Learns a skill at a higher level" (UIQ2: no level number)');
+ok(/uiq1-q-text">\$\{escapeHtml\(say\)\}/.test(app) && /TX\('ui\.bt3-learns-level'/.test(app), 'the later-skill line says "Learns a skill at Level N" (BATTLE3, owner 12-30 #22)');
 ok(/TX\('ui\.uiq1-locked'\)/.test(app), 'the not-yet line says "Not unlocked yet"');
-for(const k of ['ui.uiq1-learns', 'ui.uiq1-locked']){
+for(const k of ['ui.bt3-learns-level', 'ui.uiq1-locked']){
   ok(tx.includes(`"${k}"`), k + ' in the texts');
   for(const c of 'fr de es it pt tl ta id zh-Hans zh-Hant ja ko'.split(' ')){
     const en = JSON.parse(rd('lang/' + c + '.json'));
-    ok(en[k === 'ui.uiq1-learns' ? 'Learns a skill at a higher level' : 'Not unlocked yet'], c + ' has ' + k);
+    ok(en[k === 'ui.bt3-learns-level' ? 'Learns a skill at Level {n}' : 'Not unlocked yet'], c + ' has ' + k);
   }
 }
 ok(/\.uiq1-q-text\{/.test(rd('arena_template.html')), 'the text style exists');

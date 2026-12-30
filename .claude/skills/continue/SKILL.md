@@ -19,8 +19,15 @@ Each track works in layers: a strategy pass first (a short design doc + owner de
 2. **Skills (gameplay):** the ladder, On Death, reactive "protect this turn" answers, archetypes and the roles cards fill (engines, value over time, immediate pressure).
 3. **Personalisation:** foil treatments, special animations, skins (static / moving lines / animated), tribe flourishes (a Swarm of Ants makes this, a Swarm of birds makes that).
 4. **Card design passes:** cards that are dull, duplicate, or a glass cannon / wall only by stat fit.
-5. **Also:** CPU play quality, onboarding and tutorial clarity, performance, test robustness, accessibility and translations, new species (art when PixelLab downloads work), open owner decisions waiting on a build.
+5. **Also:** CPU play quality, onboarding and tutorial clarity, performance, test robustness, accessibility and translations, new species (art through the `pixellab-pull` skill), open owner decisions waiting on a build.
 Never: purchases; live database writes without "apply it". (The 11-27 11:22 pause on map-list, pack, Special and reward changes was lifted 2026-12-17 08:22: "27 Nov - no pause -> continue".)
+
+## Always: one look at the game's visuals and one at a page (owner 2026-12-30 15:23)
+"When continuing, by default, always consider possible gameplay visual improvements and overall UI improvements (of any page) ... develop and improve skills, then always show that you refer to (a) best-in-bred examples and (b) top principles, explicitly labelled with names."
+- **Each "continue"** picks one gameplay visual (hits, spawns, fields, bosses, card looks) and one page that has waited longest since its last look, and puts them in the work list beside the current packages. Small ones are built at once, big ones become a package.
+- **Judge with evidence:** `tools/shot.py` pictures at 390 and 1366, `tools/ui/squint.py`, `tools/ui/detect.py`, `tools/ui/polish_check.py`, a frame-rate check for effects. Score before and after with the ui-craft rubric.
+- **Name the references:** `.claude/skills/ui-craft/references.md`. Every such change carries `Refers to: (a) <game> · (b) <principle>` in its brief, CHANGELOG line and report.
+- **Improve the skill** that was used: one dated lesson or a new reference row per package.
 
 ## When everything is clear: bigger items, and items that waited on the owner (owner 2026-12-16 23:51)
 "if everything's clear, start working on bigger items, or items you thought needed me, but after processing, you decide, can be worked on, on you alone. I can make certain decisions or calls, or even do "apply its". But actually, you can change almost everything. It will go by me in the end anyway. For example, the cards - i will reject the art, or I will redesign a card to suit my tastes, or change out a card if I really dont like a card. (something about the name or the art for example)"

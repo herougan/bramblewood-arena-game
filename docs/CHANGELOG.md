@@ -14,11 +14,37 @@
 - **Fixed:** opening the map no longer makes it jump for 0.2 s (the page-in animation moved the full-screen map).
 - **Design, not built:** the main menu inside the map (`docs/design/navmap2-2026-12-30.md`, a mock-up of the village; decision NAVMAP2-1).
 - **Code:** `mapGate*`, `mapPaid*`, `mapStageClass` in `arena_app.js`; `fxg-paid` in `bramblewood-fx-g.js`. Gone: `conquestAutoAdvanceTo`, FX.E's `nextMapUnlocked`, the map's Tier 2 row, each page's own bar width. Test: `tests/navmap2-2026-12-30.js`.
+## 2026-12-25 Package FIRSTHOUR1: the first hour, after the simulated playtest (PT1-2, 3, 5-10)
+- **Dropping a card:** let go anywhere on the board and the card goes to the nearest free slot (before: only your row's own band took it; 416 drops bounced back unsaid). On a phone the board pulls back while you hold a card, so both open ends are in view. A drop that cannot count says why in one line. The leader too.
+- **Defeat:** "Rework my deck" is there as soon as the Camp can be opened, and opens it. Before that the tip is about play, not decks. The Camp opens after 0-1 and 0-2, as the Map 0 hint says (the layout file made it wait for 0-3; decision FIRSTHOUR1-2).
+- **Free retries on Maps 0-1:** a fight you lost costs no Energy until you win it or Map 1's boss falls. A lost free try pays nothing (decision FIRSTHOUR1-1).
+- **Keyboard:** the leader has a Tab stop (Enter summons it), and Enter on a slot plays into that slot, so Tutorial II can be finished without a mouse.
+- **Speed button:** looks closed and says when it opens. **Camp:** its button lights up together with "unlocked". **Coming back to a fight** names the round.
+- **Language:** a new player starts in the browser's language (12 packs); a language button on the title. Anyone with a save keeps his.
+- **Code:** `boardDrag` / `dragToRow`, `holdFrameIn`, `freeRetry`, `browserLang`. Texts: `tools/i18n_2026_12_25_firsthour1.py` (tl, ta, ja, ko are drafts). Test: `tests/firsthour1-2026-12-25.js`.
+## 2026-12-30 Package BALROAD17 (part 1): the first hour for a guest's own deck; no free bees on Auto-play
+- **Players, Maps 0-2:** a starting deck can now win its way through. Spring Rain is off 0-4, 1-3 and 1-4 (it healed the enemy faster than a starting deck hits); the Old Shell (2-5) plays Tide-spout for Tide; easier enemy decks on 0-2, 0-3, 0-4, 1-5 and 2-4; Health 1-3 7 -> 6, the Thistle Baron 12 -> 6 (no Shield), the Old Shell 15 -> 12. The Traveller's line at 0-4 tells of the Timber Fair (12 packs).
+- **Beginner deck** (decision BALROAD17-3): `tools/balroad17/beginner.js build` -> `docs/balance/ref/beginner.json`. Every road measure plays it on Maps 0-2 (row `bg`); `tools/ci/road_summary.js` prints the table and marks a wall.
+- **Numbers** (BALROAD17-4; `docs/balance/balroad17/firsthour-*.jsonl`, measured on the branch with Fortify's cap): the beginner deck wins 60% of every target for both factions on both seeds, within noise at 2-3 (40.3 / 44.5, wanted 42).
+- **Fix** (BALROAD17-2): Auto-play, and the road's reference player, got a free Big Bee every turn once out of cards.
+- **Not in it** (branch balroad17, part 2): Fortify's cap (BALROAD17-1), the reference decks of Maps 23-40 and the retune of Maps 9-40.
+## 2026-12-30 Package BATTLE3: the battle screen and the card face (owner 8, 9, 14, 16, 20, 21, 22, 27)
+- **Players:** the You / Enemy pills are gone from the middle: each deck pile shows its card count, Lumber and other resources above it, the enemy's hand (✋) on top of theirs; the middle line is 5% visible. A card that costs nothing has no cost pip (a cost brought to 0 is struck through in the hand). A pip pill is always one height, its count tucked under the icon. Armor is one bigger two-tone shield with its number. Attack is coral and Health green again; a number a fight changed sits on a green or red chip. On enemy cards a skill not premiered on this map shows no pip and reads "?" (triggers from Map 2); "Learns a skill at Level N" says which level. Shift no longer needed to see the enemy's Lumber.
+- **Code:** `premiereMapOf` / `bt3Foe` (one rule, `MAP_FOCUS_SKILLS`), `deckFaceHTML`; middle strip and `pl2ShiftWatch` removed. Design: `docs/design/battle3-2026-12-30.md`. Test `tests/battle3-2026-12-30.js`.
+
 ## 2026-12-25 Package MAPS2238: Maps 22-38 have something to stop for
 - **Players:** one new discovery on each of Maps 22-38, each with its own thing to do: stand still for a seal pup, carry a letter to the Watchtowers, walk after a mirage that moves over the map, lay down ten Leaves for a beetle that pays you back later. What you chose shows when you come back. Small gifts, once (at most 25 Leaves, 40 Dust or 3 Kibble).
 - **Players:** the bosses of Maps 25, 30, 35 and 40 pay a free pack on the first clear (Rimefire Coffer, Gloomroot Trunk). If you beat them before, the packs open on your next visit to the map.
 - Decisions MAPS2238-1, SPREAD1-PACK (DONE, reversible). Table and numbers: `docs/design/maps2238-2026-12-25.md`.
 - **Code:** the scripts are data (`DIALOGUES`, `MAP_CURIOSITIES`); `wayTalk` in `bramblewood-wayside-ui.js` reads their new fields; `freePacksPayOwed`; `tools/econ/free_packs_2026_12_25.js`. Test: `tests/maps2238-2026-12-25.js`.
+## 2026-12-30 Package MAPCARDS3 (admin Map cards window; owner items 19, 26, 28, C-4, A15, A18)
+- Every prospect tile is one size: card, then where it comes from / small facts / Yes, No and Reward.
+- New section T (before Map 0): Tutorial and starter deck cards, from the live tutorial config. Map 0 carries them with a "T" pill; they read Yes there until a No.
+- A map dropdown replaces the arrows ("0 · symbol name", side maps under their map).
+- No now stores No and moves the card to a closed "Not on this map (n)" fold; one tap on Yes brings it back. "+ Carry a card" in Carried. One line each says what grey, Yes and No do.
+- A skill a listed card has at the shown level, new here and not in the map's row, reads "To remove" (carriers in the hover), with "Shows as ? until Map N" when it comes later. The Diurnal miss: its "?" gate (from Map 1) made it a grey carried tile.
+- Facts row at 11 px (📋 list, numbers); source words in row 1 as marks; the Admin's "Side maps: Tutorial" button is gone.
+
 ## 2026-12-25 Package STORY2: "Where did the river go?", a story along the road
 - **Players:** the road has a story now. Both armies swear the other stole the border river; Captain Swiftpaw and Warlord Vesper go looking for it. A line or two on every 3rd map after your second win, a big scene over a picture of the place on every 7th once its last fight is cleared (Maps 3-49, 60 lines). It never plays before a fight, and Codex, Maps has "Story so far" to see any beat again.
 - **Setting:** Story scenes: All lines, Short scenes (was "First line": big scenes only, 2 lines) or Off. An older save gets only the next beat ahead; the ones behind are in the list.
@@ -53,6 +79,10 @@
 - **Fight:** the field card's label and the enemy hand count are no longer cut off at the top; on a phone the first hand card and its cost pip are no longer clipped; the free '0' cost is full strength.
 - **Deck editor:** 'Wandering Traveller' shows in full, the card count no longer squeezes into a blob. **Codex:** skill names wrap instead of 'Swar...'; the German bramble filters show whole words.
 - **Toast:** placed with room for its 10 px slide-in, so a slow frame no longer leaves it over a card (extour1).
+## 2026-12-25 Package PLAYTEST1: ten simulated players (tools only)
+- **Players:** nothing changes.
+- **Tools:** `tools/playtest/play.js` plays the built page as one of ten scripted players (`personas.json`) with real taps, drags or keys; `.github/workflows/playtest.yml` runs all ten when `tools/playtest/run.json` changes on the branch `playtest1`. A simulation, not real feedback.
+- **Report:** `docs/design/playtest1-2026-12-25.md`; fixes PT1-1 to PT1-10 in the action items. Known script faults: it hardly edits decks after a loss, and its German / Chinese players stayed in English.
 
 ## 2026-12-25 RELEASE1225B (owner 16:53: release after 18:00)
 - **Shipped:** MAPUI1, BATTLE1, EXLOOP1 + EXSHELL1, PROFILE2, UISWARM1 (home, codex, detail, deck list, editor, forge, nest, village, shop, inventory, ranking, achievements, raid, tutorial), RAIDPOLISH1, PUZZLE2, VFXREEL1 (Admin), CLEANUP1-P1, BATCHFIX1, BATCHFIX2, TESTDEBT7, TESTFIX-NIGHT.

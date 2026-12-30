@@ -43,8 +43,7 @@ ok(/\.card-tile\.no-art > \.ico, \.card-tile\.no-art \.ico\{opacity:1;\}/.test(t
 ok(/function pl2RibbonFill\(/.test(app) && /duration: easeMs, easing: 'cubic-bezier\(\.22,\.8,\.3,1\)'/.test(app) && /pl2-hp-chip/.test(tpl) && /pl2RibbonFromAttr\(m, side, pct\)/.test(app), 'A 22:28 #7: the bramble bars ease (also across a redraw), with a drain chip on damage');
 ok(/pl2BrambleHitFx\(el, tier\)/.test(app) && /pl2BrambleMendFx\(tile\)/.test(app) && /const PL2_CHIP_COLOURS = \['#6b5a44', '#8a7556', '#4e4234'/.test(app), 'A 21:54: the bramble\'s hit and repair throw the fall\'s bark / stone chips');
 ok(T.TEXT['ui.en7-float-poison'] === '☠{n}', 'A 00:02 #4: the applied-Poison float is ☠N');
-ok(/\.field-res\.enemy\{opacity:0; transition:opacity \.16s ease; visibility:hidden;\}/.test(tpl) && /html\.pl2-shift \.field-res\.enemy\{opacity:1; visibility:visible;\}/.test(tpl) && /pl2ShiftWatch/.test(app) && /pl2-tip-res/.test(app),
-  'A 00:02 #8: the enemy\'s pills show only while Shift is held; its deck tooltip shows them');
+ok(!/pl2-shift/.test(tpl + app) && /pl2-tip-res/.test(app), 'the enemy\'s pills sit on its deck (BATTLE3, 12-30 #8); its deck tooltip shows them too');
 
 // ---- B. rewards and UI
 ok(/function pl1XpOnMap\(m\)\{ return !!m && !ARENA_FIGHT_MODES\.has\(m\.mode\); \}/.test(app) /* 2026-10-26 (RES3, R8): the Arena's XP fills on its results; the rest waits for the first screen after the fight */ && /const PL2_XP_KEY = 'bramblewood_pl2_xp_pending_v1'/.test(app) && /pl2MapViewed\(\); \/\/ PL2/.test(app), 'B #8 / PL1-1: every fight\'s XP waits (stored) for the Conquest map');

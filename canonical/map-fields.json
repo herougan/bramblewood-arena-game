@@ -153,7 +153,6 @@
     "0-4": {
      "fields": [
       "misty",
-      "rain",
       "timberFair"
      ],
      "tuned": [
@@ -161,7 +160,6 @@
      ],
      "rules": {
       "misty": true,
-      "field": "rain",
       "lumberEvery": 2,
       "dark": false,
       "wind": false,
@@ -221,10 +219,11 @@
     },
     "1-3": {
      "fields": [
-      "rain"
+      "restless"
      ],
      "rules": {
-      "field": "rain",
+      "phase": "cycle",
+      "phaseLen": 1,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -239,13 +238,10 @@
     },
     "1-4": {
      "fields": [
-      "restless",
-      "rain"
+      "midsummer"
      ],
      "rules": {
-      "phase": "cycle",
-      "phaseLen": 1,
-      "field": "rain",
+      "phase": "day",
       "misty": false,
       "dark": false,
       "wind": false,
@@ -354,22 +350,19 @@
     },
     "2-5": {
      "fields": [
-      "tide",
+      "tideSpout",
       "fog"
      ],
-     "tuned": [
-      "tide"
-     ],
+     "tuned": [],
      "rules": {
-      "tide": true,
-      "highTide": true,
+      "tideSpout": true,
       "field": "fog",
       "misty": false,
       "dark": false,
       "wind": false,
       "permaTide": false,
       "rapids": false,
-      "tideSpout": false,
+      "highTide": false,
       "fieldKinds": [
        "crabShell"
       ]

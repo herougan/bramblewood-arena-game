@@ -26,7 +26,7 @@ Package ARTSKILL1, 2026-12-09. The board shows a wide strip of a square picture,
 - **Grounds:** flat top-down texture, even light, no horizon, no single focal object in the middle; slot glows must read on it.
 
 ## Generator route (no purchase, the owner's session)
-PixelLab Pro in the owner's Chrome: **256 x 256 gives one picture per 10 generations** (ART26 route); 128 x 128 gives a 4-up sheet if a cheaper look is fine. Background removal off. Download from the gallery; never print the token, never buy.
+PixelLab Pro in the owner's Chrome: **256 x 256 gives one picture per 10 generations** (ART26 route); 128 x 128 gives a 4-up sheet if a cheaper look is fine. Background removal off. Bring pictures in with the `pixellab-pull` skill (no download, no Save click); never print the token, never buy.
 
 ## Prompt template
 ```
@@ -43,7 +43,7 @@ For a ground: `Pixel art flat top-down ground texture of <GROUND>, seen straight
 - Lint: `python3 tools/art/qa.py --type battlefield --prompt "<prompt>"`.
 
 ## Steps
-1. Prompt from the template, lint, generate, download to `art/staging/<pkg>/raw/`.
+1. Prompt from the template, lint, generate, bring in with the `pixellab-pull` skill to `art/staging/<pkg>/raw/`.
 2. **Crop off any gutter first** (the sheet's grey border), then finish: box to 128, 64 colours, nearest x2 to 256, palette PNG. Save `art/staging/<pkg>/<map>.png`.
 3. **QA gate:** `python3 tools/art/qa.py --type battlefield art/staging/<pkg>/*.png --sheet art/staging/<pkg>/qa-sheet.png` (or `--type ground`). The sheet shows the picture as the board crops and darkens it.
    - Fail: regenerate or re-crop.

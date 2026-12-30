@@ -21724,11 +21724,11 @@ async function playReturn(mapId, d, progress){
   const showNew = (cv, k)=>{ trailsTo(cv, k).forEach(l=>{ l.style.opacity = ''; }); const n = q(cv, k); if(n){ n.style.transition = 'opacity .3s ease-out'; n.style.opacity = ''; } };
   whenMapVisible(async cv=>{
     if(!cv.isConnected) return;
-    let queued = []; try{ queued = typeof pl2TakeMapMoments === 'function' ? pl2TakeMapMoments(mapId) : []; }catch(e){}
-    const doneKeys = [...new Set(d.newDone.concat(queued.map(x=> x.key)))].slice(0, 8), qRank = Object.fromEntries(queued.map(x=> [x.key, x.rank]));
     window.__pl2MapReturnBusy = true;
     try{
-    { const gate = cv.querySelector('.map-gate.is-opening'); if(gate) await mapGateUnlock(gate); }
+    for(let gate; (gate = cv.querySelector('.map-gate.is-opening'));){ await mapGateUnlock(gate); cv = document.getElementById('conquestCanvas'); if(!cv || conquestSelectedMap !== mapId) return; }
+    let queued = []; try{ queued = typeof pl2TakeMapMoments === 'function' ? pl2TakeMapMoments(mapId) : []; }catch(e){}
+    const doneKeys = [...new Set(d.newDone.concat(queued.map(x=> x.key)))].slice(0, 8), qRank = Object.fromEntries(queued.map(x=> [x.key, x.rank]));
     hideNew(cv, pend);
     for(const k of doneKeys){ const n = q(cv, k); if(!n) continue; const rank = (progress && progress.ranks ? progress.ranks[conquestIdOf(mapId, k)] : null) || qRank[k] || null;
       if(rank && /^[A-Z]+$/.test(rank)) await M.nodeRankEmblem(n, rank); else await M.nodeCleared(n, {rank: rank || '✓'}); }
@@ -21741,7 +21741,7 @@ async function playReturn(mapId, d, progress){
       else { showNew(cur, k); popNode(n, G()); } }
     for(const k of d.newScales){ const cur = document.getElementById('conquestCanvas'), n = cur && q(cur, k); if(n){ const c = centre(n); ring(c.x, c.y, '#ff6a3a', 100, .7); burst(c.x, c.y, ['🐉','✨','✨'], {dist:34, dur:.6}); await wait(500); } }
     for(const k of d.newSubs){ const cur = document.getElementById('conquestCanvas'), e = cur && cur.querySelector(`[data-lkey="${k}"]`); if(e) await M.lateSideMap(e); }
-    if(d.cleared){ const cur = document.getElementById('conquestCanvas'); if(cur){ const b = biomeOf({id:mapId}), mv = (typeof MAP_BIOMES !== 'undefined' && b && MAP_BIOMES[b]) ? MAP_BIOMES[b].mover.emoji : null;
+    if(d.cleared){ const cur = document.getElementById('conquestCanvas'); if(cur && conquestSelectedMap === mapId){ const b = biomeOf({id:mapId}), mv = (typeof MAP_BIOMES !== 'undefined' && b && MAP_BIOMES[b]) ? MAP_BIOMES[b].mover.emoji : null;
       let name = ''; try{ const m = CONQUEST_MAPS.find(x=> x.id === mapId); name = m ? m.name : ''; }catch(e){}
       await M.mapCleared(cur, {name, critters: mv ? [mv, mv, '🐿️', mv, '🦔', mv] : null}); } }
     } finally { window.__pl2MapReturnBusy = false; }
@@ -25676,14 +25676,19 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=9b93e3c33a", "es": "assets/lang/es.js?v=3616e61ed3", "fr": "assets/lang/fr.js?v=3ca7d37207", "id": "assets/lang/id.js?v=cc528c4867", "it": "assets/lang/it.js?v=0d45292d75", "ja": "assets/lang/ja.js?v=863dc07deb", "ko": "assets/lang/ko.js?v=04db7f0df2", "pt": "assets/lang/pt.js?v=2a4e025956", "ta": "assets/lang/ta.js?v=04c188627e", "tl": "assets/lang/tl.js?v=907ebf21b4", "zh-Hans": "assets/lang/zh-Hans.js?v=412aac3edf", "zh-Hant": "assets/lang/zh-Hant.js?v=bcf11cafd8"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=8abb39ed51", "es": "assets/lang/es.js?v=2e1f0c5ac1", "fr": "assets/lang/fr.js?v=3d9d56614e", "id": "assets/lang/id.js?v=ebd2174180", "it": "assets/lang/it.js?v=214e258e09", "ja": "assets/lang/ja.js?v=28c5810b9d", "ko": "assets/lang/ko.js?v=476293202c", "pt": "assets/lang/pt.js?v=4036450de0", "ta": "assets/lang/ta.js?v=d2f972171b", "tl": "assets/lang/tl.js?v=5fb74d513b", "zh-Hans": "assets/lang/zh-Hans.js?v=6549434bf3", "zh-Hant": "assets/lang/zh-Hant.js?v=52a60d2d0a"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
 const originals = new WeakMap();
 const wroteAttr = new WeakMap();
 const wrote = new WeakMap();
-function load(){ try{ const v = localStorage.getItem(KEY); return LANGS.some(l=> l.code===v) ? v : 'en'; }catch(e){ return 'en'; } }
+const FRESH = (()=>{ try{ return !Object.keys(localStorage).some(k=> /^bramblewood_/.test(k)); }catch(e){ return false; } })();
+function browserLang(list){
+  for(const t of list || []){ const x = String(t).toLowerCase(), c = /^zh/.test(x) ? (/hant|tw|hk|mo/.test(x) ? 'zh-Hant' : 'zh-Hans') : x.split('-')[0].replace(/^fil$/, 'tl').replace(/^in$/, 'id'); if(LANGS.some(l=> l.code === c)) return c; }
+  return 'en';
+}
+function load(){ try{ const v = localStorage.getItem(KEY); return LANGS.some(l=> l.code===v) ? v : FRESH ? browserLang(navigator.languages || [navigator.language]) : 'en'; }catch(e){ return 'en'; } }
 function fill(s, vars){ return vars ? String(s).replace(/\{(\w+)\}/g, (m, k)=> vars[k] != null ? vars[k] : m) : s; }
 function i18(english, vars){
   if(lang !== 'en' && pack){
@@ -26472,7 +26477,7 @@ const TEXT =  {
   "results.mvp-damage": "· MVP {v1} {v2} ({mvpDamage} damage)",
   "results.watch-the-fight": "▶ Watch the fight",
   "dialog.no-saved-async-arena-match-found": "No saved Async Arena match found.",
-  "toast.picking-up-your-unfinished-match-where": "▶️ Picking up your unfinished match where you left off.",
+  "toast.picking-up-your-unfinished-match-where": "▶️ Back in your fight, at round {n}. A round you left midway starts over.",
   "toast.the-tutorial-marker-can-t-require": "The tutorial marker can’t require anything.",
   "toast.that-would-make-a-loop-already": "That would make a loop: {name} already comes after {name2}.",
   "toast.no-longer-unlocks": "✂ no longer unlocks",
@@ -29564,7 +29569,9 @@ const TEXT =  {
   "ui.rel3-xp": "+{n} XP",
   "ui.rel3-level": "Level {n}!",
   "ui.uifin2-pile-split": "{a} more in this set, {b} after",
-  "ui.uiq1-learns": "Learns a skill at a higher level",
+  "ui.bt3-learns-level": "Learns a skill at Level {n}",
+  "ui.bt3-deck-n": "Deck: {n} cards",
+  "ui.bt3-cost-waived": "Costs nothing this fight",
   "ui.uiq1-locked": "Not unlocked yet",
   "ui.uiq2-pill-intro": "Intro",
   "ui.uiq2-pill-intro-tip": "This map's keyword skill",
@@ -30351,7 +30358,7 @@ const TEXT =  {
   "ui.sliptxt1-short": "Swings and triggers fail {n}%",
   "ui.brunlock2-new": "New bramble: {name}",
   "ui.brunlock2-lock": "Beat Map {n}'s last fight to unlock",
-  "ui.s1l-m0e": "Shrike's Vanguard fights in Spring Rain. Every unit heals 2 a round. Small cuts mend free.",
+  "ui.s1l-m0e": "Payday at Shrike's Vanguard! 1 Lumber a side every 2 rounds. Spend yours before they do.",
   "ui.s1l-m1a": "Thistlewood keeps odd hours. Day, night, day, night, then Twilight, and everyone's awake.",
   "ui.s1l-m2a": "Lovely clover, terrible sky. From round 2, lightning strikes one unit on each side.",
   "ui.s1l-m3a": "Every crab here wears its savings. Armor trims swings, arrows and spits. Magic walks past.",
@@ -31586,7 +31593,22 @@ const TEXT =  {
   "ui.rank2-month": "New month: {a} to {b}",
   "ui.rank2-month-place": "New month: {a} to new placement",
   "ui.rank2-live": "Ranked Live does not change your rank yet",
-  "ui.rb2-how-turns": "Each part has a turn limit. Run out and the run ends."
+  "ui.rb2-how-turns": "Each part has a turn limit. Run out and the run ends.",
+  "ui.mc3-map": "Map",
+  "ui.mc3-new-line": "Greyed: not picked yet. Yes: on this map. No: moves to Not on this map.",
+  "ui.mc3-car-line": "Greyed: not picked yet. Yes: stays on this map. No: not carried to this map.",
+  "ui.mc3-off": "Not on this map ({n})",
+  "ui.mc3-carry": "+ Carry a card",
+  "ui.mc3-on": "On: {cards}",
+  "ui.mc3-tut-line": "Your Tutorial and starter deck cards. Map 0 carries them over.",
+  "ui.fh1-drop-board": "Let go over the board to play this card.",
+  "ui.fh1-drop-wait": "The round is still playing. Try again in a moment.",
+  "ui.fh1-row-full": "No free slot for this card in your row.",
+  "results.fh1-early": "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.",
+  "results.fh1-close": "So close! Bring out your leader early: it fights every round it is on the field.",
+  "results.fh1-far": "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.",
+  "ui.fh1-speed-when": "⏩ Faster play opens when you win a skirmish on Map 1.",
+  "ui.mc3-until": "Shows as ? until Map {n}"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){

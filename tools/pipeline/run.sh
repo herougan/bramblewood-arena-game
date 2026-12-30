@@ -26,6 +26,8 @@ fi
 COMMON="$(git rev-parse --git-common-dir 2>/dev/null || echo "$ROOT/.git")"
 case "$COMMON" in /*) ;; *) COMMON="$ROOT/$COMMON" ;; esac
 LOCK="${PIPELINE_LOCK:-$COMMON/bramble-pipeline.lock}"
+# 2026-12-30: pure simulations wait on the simulations' own lock (as locked.sh --class sim): a 25-minute measure had held up seven browser jobs
+if [[ -z "${PIPELINE_LOCK:-}" && " measure bake tournament " == *" $STEP "* ]]; then LOCK="$COMMON/bramble-sim.lock"; renice -n 10 -p $$ >/dev/null 2>&1; fi
 exec 9>>"$LOCK"
 if [[ -z "$WAIT" ]]; then
   if ! flock -n 9; then

@@ -19,7 +19,7 @@ ok((rw.match(/vis4-mc-row/g) || []).length === 1 && !/ui22-cap/.test(rw), '3. Sk
 ok(/ui47SuggestedOf\(subId\)\.forEach\(id=> (add|prop)\(id, 'suggest'\)\)/.test(fn('ui44Split')) /* 2026-11-13 (LIST1): prop = add unless a later main map's card */ && /ui47SuggestFirst\(subId/.test(fn('ui44Split')), '4. ui44Split adds Suggested cards and sorts them first');
 ok(/own: 3, carried: 8/.test(fn('ui37Targets')), '4. side map default target 3 / 8');
 // 6 stepping
-ok(/ui44Ordered\(\)/.test(fn('ui44HeadHTML')) && /data-ui37-go/.test(fn('ui44HeadHTML')) && /ui44After\(m\.id\)/.test(fn('ui44Ordered')), '6. side-map head has the previous / next buttons in unlock-map order');
+ok(/mc3MapSelectHTML\(subId\)/.test(fn('ui44HeadHTML')), '6. side-map head has the map dropdown (MAPCARDS3, C-4)');
 // 5 the No click reads the submap's own flag
-ok(/cur = ui42Shown\(key, id\)/.test(app), '5. the Yes / No click reads the flag of the map in the window (key)');
+ok(/mc3Flag\(key, id\) !== want/.test(app), '5. the Yes / No click reads the flag of the map in the window (key)');
 console.log(fail ? 'FAIL ' + fail : 'PASS ' + pass); process.exit(fail ? 1 : 0);
