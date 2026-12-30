@@ -138,17 +138,18 @@ try {
 
   // ---- 6. tests/run.js: browser tests take the lock, unit tests do not; the limit counts from the lock ----
   fs.mkdirSync(path.join(S, 'tests'), {recursive: true});
-  fs.writeFileSync(path.join(S, 'tests/fake-browser.js'), "// drives play" + "wright (fake; split so run.js does not lock this file)\nprocess.exit(process.env.PIPELINE_LOCK_CLASS === 'ui' ? 0 : 1);\n");
+  fs.writeFileSync(path.join(S, 'tests/fake-browser.js'), "// drives play" + "wright (fake; split so run.js does not lock this file)\nprocess.exit(process.env.PIPELINE_LOCK_CLASS === 'test' ? 0 : 1);\n");
+  fs.writeFileSync(path.join(S, 'tests/fake-perf.js'), "// times play" + "wright (fake)\nprocess.exit(process.env.PIPELINE_LOCK_CLASS === 'ui' ? 0 : 1);\n"); // 2026-12-31 (LAG4): two lanes; a timing test takes both
   fs.writeFileSync(path.join(S, 'tests/fake-unit.js'), "process.exit(process.env.PIPELINE_LOCK_CLASS ? 1 : 0);\n");
-  fs.writeFileSync(path.join(S, 'tests/run-all.sh'), 'run node tests/fake-browser.js\nrun node tests/fake-unit.js\n');
+  fs.writeFileSync(path.join(S, 'tests/run-all.sh'), 'run node tests/fake-browser.js\nrun node tests/fake-perf.js\nrun node tests/fake-unit.js\n');
   const t0 = Date.now();
-  o = run('node', [path.join(S, 'tests/run.js'), '--no-cache', '-j', '2'], {cwd: S, env: {BW_TEST_CACHE_DIR: path.join(T, 'cache')}});
+  o = run('node', [path.join(S, 'tests/run.js'), '--no-cache', '-j', '3'], {cwd: S, env: {BW_TEST_CACHE_DIR: path.join(T, 'cache')}});
   const waited = (Date.now() - t0) / 1000, tm = JSON.parse(fs.readFileSync(path.join(S, 'tests/out/test-timings.json'), 'utf8'));
-  ok(o.status === 0 && /2 passed, 0 failed/.test(o.stdout), 'run.js: the browser test ran under the lock with class ui, the unit test without it');
-  ok(waited > 20 && tm['fake-browser'] < 10, `the browser test waited for the held lock (${waited.toFixed(0)}s) and its time counts from the lock (${(tm['fake-browser'] || 0).toFixed(1)}s)`);
+  ok(o.status === 0 && /3 passed, 0 failed/.test(o.stdout), 'run.js: the browser test ran under the lock with class test, the timing test with class ui, the unit test without it');
+  ok(waited > 20 && tm['fake-perf'] < 10 && tm['fake-browser'] < 10, `the timing test waited for the held lane (${waited.toFixed(0)}s) and its time counts from the lock (${(tm['fake-perf'] || 0).toFixed(1)}s); the browser test took the other lane`);
   hold.kill('SIGKILL');
   o = run('node', [path.join(S, 'tests/run.js'), '--no-cache'], {cwd: S, env: {CI: 'true', BW_TEST_CACHE_DIR: path.join(T, 'cache')}});
-  ok(/1 passed, 1 failed/.test(o.stdout) && /fake-browser/.test(o.stdout), 'on GitHub (CI=true) no lock is taken');
+  ok(/1 passed, 2 failed/.test(o.stdout) && /fake-browser/.test(o.stdout), 'on GitHub (CI=true) no lock is taken');
 } finally { cleanup(); }
 console.log(`agent2: ${n - fail}/${n} passed`);
 process.exit(fail ? 1 : 0);
