@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '111117f23b6e', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = '7a167e04318c', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -21784,8 +21784,8 @@ function cqMapPillMount(mainEl, label, map){
 function cqBarPlace(mainEl, row){
   if(!row.isConnected) return;
   const rect = q=>{ const e = document.querySelector(q), r = e && e.getClientRects()[0]; return r && r.height && r.top < 240 ? r : null; };
-  const lay = mainEl.parentElement.getBoundingClientRect(), n5 = rect('#n5Ctrls'), ctr = n5 || rect('.topbar-wrap'), wide = innerWidth >= 900 && !!n5;
-  const left = lay.left + 10, right = wide ? n5.left - 12 : lay.right - 10;
+  const lay = mainEl.parentElement, n5 = rect('#n5Ctrls'), ctr = n5 || rect('.topbar-wrap'), wide = innerWidth >= 900 && !!n5;
+  const left = lay.offsetLeft + 10, right = wide ? n5.left - 12 : lay.offsetLeft + lay.offsetWidth - 10;
   Object.assign(row.style, {left: left + 'px', width: Math.max(0, right - left) + 'px', top: (wide ? 6 : (ctr ? ctr.bottom : 0) + 6) + 'px'});
   row.classList.toggle('is-tight', wide && right - left < 500);
   mainEl.style.setProperty('--cq-head', Math.round(Math.max(row.getBoundingClientRect().bottom - mainEl.getBoundingClientRect().top, wide ? 52 : 0) + 8) + 'px');
@@ -30585,7 +30585,7 @@ function renderMatchUI(){
         <div class="winloss-actions">
           ${nextBattleButtonHTML(m)}
           <button class="btn ${(m.nextBattle || m.openedMap) && m.winner===1 && !isTutorial ? '' : 'primary'} big" id="wlPrimaryBtn" ${playAgainEnergyAttrs(m)}>${isTutorial?(m.winner===1?((m.tutorialStage||1)>=2 ? 'Claim Rewards' : (m.tutorialReplay || m.adminTest) ? 'Part 2 ▶' : loadTutorialDone() ? 'Back to the map' : 'Claim Rewards'):'Try Again'):m.mode==='rogue'?escapeHtml(TX('ui.ui27-continue'))  :isDungeon?(m.dungeonRunComplete?'Claim Rewards':(m.dungeonRunFailed?'Return to Arena':'Next Fight')):((!isPc && m.winner===2)?'↻ Try again':'↻ Play again') + (m.mode==='pvp' ? ' <small class="wl-cost wl-ticket" title="Costs one PvP ticket">−1 🎟️</small>' : '')}</button>
-          ${m.mode==='conquest' && !isTutorial ? `<button class="btn ghost" id="uxgMapBtn">${escapeHtml(_t('Back to the map'))}</button>`   : ''}
+          ${m.mode==='conquest' && !isTutorial && !(m.openedMap && m.winner===1)   ? `<button class="btn ghost" id="uxgMapBtn">${escapeHtml(_t('Back to the map'))}</button>`   : ''}
           ${isTutorial && m.winner===1 && (m.tutorialStage||1) < 2 && (m.tutorialReplay || m.adminTest) ? `<button class="btn big" id="wlTutMapBtn" title="Back to the map (your rewards are kept)">🗺️ Back to the map</button>` : ''}
           ${isTutorial && m.winner!==1 && !m.adminTest ? `<div class="winloss-secondary"><button class="btn ghost" id="wlSkipTutBtn" title="Finish the tutorial now with the starter deck">Skip the tutorial</button></div>` : ''}
 
@@ -38094,7 +38094,7 @@ function rewardsPanelHTML(m){
   return `<div class="rw-panel winloss-conquest-rewards">${secs.join('')}</div>`;
 }
 function nextBattleButtonHTML(m){
-  if(m.openedMap && m.winner === 1) return `<button class="btn primary big" id="wlNextMapBtn">${TX('results.next', {name: escapeHtml(CONQUEST_MAPS.find(x=> x.id === m.openedMap).name)})}</button>`;
+  if(m.openedMap && m.winner === 1) return `<button class="btn primary big" id="wlNextMapBtn">${TX('results.next', {name: escapeHtml(CONQUEST_MAPS.find(x=> x.id === m.openedMap).name)}).replace(/\s*⚔️/, '')}</button>`;
   const nb = m.nextBattle; if(!nb || m.winner!==1) return '';
   const e = fightEnergyCost(nb.mapId, nb.node);
   if(m.mode==='tutorial') return '';

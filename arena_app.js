@@ -32088,8 +32088,8 @@ function cqMapPillMount(mainEl, label, map){
 function cqBarPlace(mainEl, row){
   if(!row.isConnected) return;
   const rect = q=>{ const e = document.querySelector(q), r = e && e.getClientRects()[0]; return r && r.height && r.top < 240 ? r : null; };
-  const lay = mainEl.parentElement.getBoundingClientRect(), n5 = rect('#n5Ctrls'), ctr = n5 || rect('.topbar-wrap'), wide = innerWidth >= 900 && !!n5; // no corner controls (layout B): the top bar spans, the row goes under it
-  const left = lay.left + 10, right = wide ? n5.left - 12 : lay.right - 10;
+  const lay = mainEl.parentElement, n5 = rect('#n5Ctrls'), ctr = n5 || rect('.topbar-wrap'), wide = innerWidth >= 900 && !!n5; // no corner controls (layout B): the top bar spans, the row goes under it
+  const left = lay.offsetLeft + 10, right = wide ? n5.left - 12 : lay.offsetLeft + lay.offsetWidth - 10; // offsets: a map still travelling in is drawn off to the side (2026-12-30: its row stayed there)
   Object.assign(row.style, {left: left + 'px', width: Math.max(0, right - left) + 'px', top: (wide ? 6 : (ctr ? ctr.bottom : 0) + 6) + 'px'});
   row.classList.toggle('is-tight', wide && right - left < 500);
   // 2026-12-25 (BATCHFIX2): at 900 px+ the pane is the whole screen, so the floor ignores its top, which an entrance animation can move
@@ -44560,7 +44560,7 @@ function renderMatchUI(){
         <div class="winloss-actions">
           ${nextBattleButtonHTML(m)}
           <button class="btn ${(m.nextBattle || m.openedMap) && m.winner===1 && !isTutorial ? '' : 'primary'} big" id="wlPrimaryBtn" ${playAgainEnergyAttrs(m)}>${isTutorial?(m.winner===1?((m.tutorialStage||1)>=2 ? 'Claim Rewards' : (m.tutorialReplay || m.adminTest) ? 'Part 2 ▶' : loadTutorialDone() ? 'Back to the map' : 'Claim Rewards'):'Try Again'):m.mode==='rogue'?escapeHtml(TX('ui.ui27-continue')) /* ROGUE4: back to the run, never the same fight again */:isDungeon?(m.dungeonRunComplete?'Claim Rewards':(m.dungeonRunFailed?'Return to Arena':'Next Fight')):((!isPc && m.winner===2)?'↻ Try again':'↻ Play again') + (m.mode==='pvp' ? ' <small class="wl-cost wl-ticket" title="Costs one PvP ticket">−1 🎟️</small>' : '')}</button>
-          ${m.mode==='conquest' && !isTutorial ? `<button class="btn ghost" id="uxgMapBtn">${escapeHtml(_t('Back to the map'))}</button>` /* 2026-12-08 (UXG): the only way back was the corner ✕ */ : ''}
+          ${m.mode==='conquest' && !isTutorial && !(m.openedMap && m.winner===1) /* 2026-12-30 (NAVMAP2): Next is that button then */ ? `<button class="btn ghost" id="uxgMapBtn">${escapeHtml(_t('Back to the map'))}</button>` /* 2026-12-08 (UXG): the only way back was the corner ✕ */ : ''}
           ${isTutorial && m.winner===1 && (m.tutorialStage||1) < 2 && (m.tutorialReplay || m.adminTest) ? `<button class="btn big" id="wlTutMapBtn" title="Back to the map (your rewards are kept)">🗺️ Back to the map</button>` : ''}
           ${isTutorial && m.winner!==1 && !m.adminTest ? `<div class="winloss-secondary"><button class="btn ghost" id="wlSkipTutBtn" title="Finish the tutorial now with the starter deck">Skip the tutorial</button></div>` : ''}
 
@@ -55587,7 +55587,7 @@ function rewardsPanelHTML(m){
   return `<div class="rw-panel winloss-conquest-rewards">${secs.join('')}</div>`;
 }
 function nextBattleButtonHTML(m){
-  if(m.openedMap && m.winner === 1) return `<button class="btn primary big" id="wlNextMapBtn">${TX('results.next', {name: escapeHtml(CONQUEST_MAPS.find(x=> x.id === m.openedMap).name)})}</button>`; // 2026-12-30 (NAVMAP2, A3): the win that opened a map: Next goes back to the map, where its lock opens
+  if(m.openedMap && m.winner === 1) return `<button class="btn primary big" id="wlNextMapBtn">${TX('results.next', {name: escapeHtml(CONQUEST_MAPS.find(x=> x.id === m.openedMap).name)}).replace(/\s*⚔️/, '')}</button>`; // 2026-12-30 (NAVMAP2, A3): the win that opened a map: Next goes back to the map, where its lock opens
   const nb = m.nextBattle; if(!nb || m.winner!==1) return '';
   const e = fightEnergyCost(nb.mapId, nb.node); // 2026-10-18 (package Z)
   if(m.mode==='tutorial') return ''; // 2026-10-13 (user: "On the buttons below only have the button 'Claim Rewards'"), both parts

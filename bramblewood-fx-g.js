@@ -553,13 +553,14 @@ M.mapTitle = function(host, opts){ opts = opts || {}; const g = G(); if(!g) retu
     if(T.veil){ const v = part(L, `left:0; top:0; width:100%; height:100%; background:${T.veil};`); v.classList.add('fxg-veil'); g.fromTo(v, {opacity:0}, {opacity:1, duration:.8}); }
     (PARTICLES[T.p] || PARTICLES.leaves)(L, opts.lite ? 14 : 28, 2800);
     if(opts.grand !== false) (opts.extra || []).concat(T.grand).forEach(n=> GRAND[n] && call(()=> GRAND[n](L, T, {ms:4400, lite:!!opts.lite, delay:n === 'dragonShadow' ? 1200 : 0})));
+    const tag = host && host.querySelector('.map-fog-tag'); if(tag) tag.style.visibility = 'hidden'; // 2026-12-30 (NAVMAP2): "Clear X to reveal more" lay over the card's second line on a phone
     const {tl} = TITLES[style](L, T, Object.assign({name:'Bramblewood'}, opts, {variant: opts.variant !== undefined ? opts.variant : T.variant}));
     // 2026-12-30 (NAVMAP2, A3): what opening this map paid, on the ribbon's own line
     if((opts.paid || []).length){ const tt = L.querySelector('.fxg-tt'); tt.insertAdjacentHTML('beforeend', `<div class="fxg-paid">${opts.paid.map(x=> `<span>${x}</span>`).join('')}</div>`);
       tl.from(tt.querySelectorAll('.fxg-paid span'), {opacity:0, y:12, scale:.6, duration:.4, stagger:.14, ease:'back.out(2.2)'}, 1.1); }
     // a tap anywhere on the host hurries it along (the layer itself never takes the pointer)
     const hurry = ()=> tl.timeScale(14) /* 2026-11-19 (package REL3): a tap skips the card (was x3) */; try{ host && host.addEventListener && host.addEventListener('pointerdown', hurry, {once:true}); }catch(e){}
-    return new Promise(res=>{ tl.eventCallback('onComplete', ()=>{ g.to(L, {opacity:0, duration:.6, onComplete:()=>{ try{ host.removeEventListener('pointerdown', hurry); }catch(e){} done(L); opts.onDone && call(opts.onDone); res(); }}); }); }); };
+    return new Promise(res=>{ tl.eventCallback('onComplete', ()=>{ g.to(L, {opacity:0, duration:.6, onComplete:()=>{ try{ host.removeEventListener('pointerdown', hurry); }catch(e){} if(tag) tag.style.visibility = ''; done(L); opts.onDone && call(opts.onDone); res(); }}); }); }); };
   return opts.delay ? wait(opts.delay).then(go) : go(); };
 // Game hook (2026-10-16): arena_app.js renderConquestSubTab → fxHook('mapTitle', layoutEl, info). Once per map per session,
 // never during a fight; Medium effects and up (High adds the full particle count). Volcano Lair gets the dragon.

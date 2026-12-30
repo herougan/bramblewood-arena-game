@@ -41,7 +41,7 @@ document.getElementById('home').textContent = wide ? 'Bramblewood' : '🌰';
 // the scene is 1600 x 900; [name, sprite, x, y, width] in scene px. b: a cut-out of buildings.webp [x, y, w, h]; else a sprite of art/areas
 const S = wide ? .955 : .87, W = document.getElementById('world'), ox = wide ? -130 : 195 - 850 * S, oy = 0;
 W.style.cssText = `width:${1600 * S}px;height:${900 * S}px;left:${ox}px;top:${oy}px`;
-const P = wide ? [['Library',{b:[755,265,182,258]},755,262,196],['Tavern',{b:[1072,365,160,170]},1072,362,166],['Market',{b:[645,575,125,130]},600,560,150],['Camp',{b:[445,635,112,115]},395,585,140],['Notice Board','daily',800,540,130,3],['Arena','arena',1000,500,200]]
+const P = wide ? [['Library',{b:[755,265,182,258]},755,262,196],['Tavern',{b:[1072,365,160,170]},1072,362,166],['Market',{b:[645,575,125,130]},600,560,150],['Camp',{b:[445,635,112,115]},395,585,140],['Notice Board','daily',800,570,130,3],['Arena','arena',1110,560,180]]
  : [['Library',{b:[755,265,182,258]},735,215,175],['Tavern',{b:[1072,365,160,170]},930,370,140],['Market',{b:[645,575,125,130]},632,585,130],['Camp',{b:[445,635,112,115]},640,415,115],['Notice Board','daily',790,590,120,3],['Arena','arena',925,610,150]];
 W.innerHTML += P.map(([n, s, x, y, w, c])=>{ const b = s.b, h = b ? w * b[3] / b[2] : w, k = b ? w / b[2] * S : 1;
   return `<button class="bld" style="left:${x * S}px;top:${y * S}px;width:${w * S}px;height:${h * S}px"><i style="${b ? `background:url(${A}village/buildings.webp) ${-b[0] * k}px ${-b[1] * k}px / ${1600 * k}px ${900 * k}px` : `background:url(${A}areas/${s}.png) center / contain no-repeat`}"></i><span class="lb">${n}${c ? `<em>${c}</em>` : ''}</span></button>`; }).join('')
