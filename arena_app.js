@@ -4665,7 +4665,7 @@ async function checkGameVersion(force){
   if(typeof location === 'undefined' || !/^https?:/.test(location.protocol) || BUILD_ID.startsWith('__')) return null;
   if(_baselineHash === null && IntegrityM && IntegrityM.cardDataHashAsync){ try{ const h = await IntegrityM.cardDataHashAsync(CARD_DEFS_BASELINE); if(_baselineHash === null) _baselineHash = h; }catch(e){} } // 2026-12-15 (package LAG1): the first hash natively (SubtleCrypto), not the 250 ms JS sha256 at 4x
   if(!cardDataIntact()){
-    versionBanner('bad', 'This copy of the game’s card data is damaged. Reload to get a clean copy.', 'Reload', ()=> location.reload());
+    versionBanner('bad', 'This copy of the game’s card data is damaged. Reload to get a clean copy.', 'Reload', bwCleanReload);
     try{ if(typeof cheat2Flag === 'function') cheat2Flag('card-hash', {where: 'page'}); }catch(e){} // CHEAT2 (2026-11-16): noted, the banner is as before
     return 'corrupt-local';
   }
@@ -4694,16 +4694,18 @@ async function checkGameVersion(force){
     return 'outdated';
   }
   if(v.cardHash && v.cardHash !== baselineCardHash()){
-    versionBanner('bad', 'The card data for this version doesn’t check out. Reload, and tell us if this keeps happening.', 'Reload', ()=> location.reload());
+    versionBanner('bad', 'The card data for this version doesn’t check out. Reload, and tell us if this keeps happening.', 'Reload', bwCleanReload);
     try{ if(typeof cheat2Flag === 'function') cheat2Flag('card-hash', {where: 'version.json'}); }catch(e){} // CHEAT2 (2026-11-16)
     return 'corrupt';
   }
   return 'ok';
 }
 // 2026-12-31 (package OPT6): the service worker (sw.js, from bramblewood-sw.js) goes on once the game has started and rested, so its own fetches never compete with the first screen;
-// the website only (https, not in a frame). "?nosw" in the address or "sw": false in version.json takes it off again.
-function bwSwOff(){ try{ navigator.serviceWorker.getRegistrations().then(l=> l.forEach(r=> r.unregister())); caches.keys().then(k=> k.forEach(n=>{ if(n.startsWith('bw-')) caches.delete(n); })); }catch(e){} }
-function bwSwOn(){ try{ if(!navigator.serviceWorker || location.protocol !== 'https:' || window.top !== window) return; if(/[?&]nosw\b/.test(location.search)) return bwSwOff(); navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(()=>{}); }catch(e){} }
+// the website only (https, not in a frame), and not on a line set to save data. "?nosw" in the address or "sw": false in version.json takes it off again.
+let bwSwStop = false;
+async function bwSwOff(){ bwSwStop = true; try{ for(const r of await navigator.serviceWorker.getRegistrations()){ if(r.active) r.active.postMessage('off'); await r.unregister(); } for(const n of await caches.keys()) if(n.startsWith('bw-')) await caches.delete(n); }catch(e){} }
+function bwCleanReload(){ let went = false; const go = ()=>{ if(!went){ went = true; location.reload(); } }; bwSwOff().then(go, go); setTimeout(go, 1500); } // the device's own copy of the damaged file goes first
+function bwSwOn(){ try{ if(bwSwStop || !navigator.serviceWorker || location.protocol !== 'https:' || window.top !== window || (navigator.connection || {}).saveData) return; if(/[?&]nosw\b/.test(location.search)) return bwSwOff(); navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(()=>{}); }catch(e){} }
 // 2026-11-07 (package UI27 #5): the Update button's record ({to, from, at, tries} in sessionStorage) and the cache-busting load.
 const UI27_UPDATE_KEY = 'bramblewood_update_to_v1', UI27_UPDATE_IGNORE = 'bramblewood_update_ignore_v1';
 function ui27UpdateRec(){ try{ return JSON.parse(sessionStorage.getItem(UI27_UPDATE_KEY) || 'null'); }catch(e){ return null; } }

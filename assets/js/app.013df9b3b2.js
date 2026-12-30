@@ -3013,7 +3013,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'e5a17a822bac', BUILD_CARD_HASH = '5115df05c904fe28ddf75e17797591f9beb5e8d01e1884921a5038820bea31ba';
+const BUILD_ID = 'aefd52f24b8a', BUILD_CARD_HASH = '5115df05c904fe28ddf75e17797591f9beb5e8d01e1884921a5038820bea31ba';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -3054,7 +3054,7 @@ async function checkGameVersion(force){
   if(typeof location === 'undefined' || !/^https?:/.test(location.protocol) || BUILD_ID.startsWith('__')) return null;
   if(_baselineHash === null && IntegrityM && IntegrityM.cardDataHashAsync){ try{ const h = await IntegrityM.cardDataHashAsync(CARD_DEFS_BASELINE); if(_baselineHash === null) _baselineHash = h; }catch(e){} }
   if(!cardDataIntact()){
-    versionBanner('bad', 'This copy of the game’s card data is damaged. Reload to get a clean copy.', 'Reload', ()=> location.reload());
+    versionBanner('bad', 'This copy of the game’s card data is damaged. Reload to get a clean copy.', 'Reload', bwCleanReload);
     try{ if(typeof cheat2Flag === 'function') cheat2Flag('card-hash', {where: 'page'}); }catch(e){}
     return 'corrupt-local';
   }
@@ -3076,14 +3076,16 @@ async function checkGameVersion(force){
     return 'outdated';
   }
   if(v.cardHash && v.cardHash !== baselineCardHash()){
-    versionBanner('bad', 'The card data for this version doesn’t check out. Reload, and tell us if this keeps happening.', 'Reload', ()=> location.reload());
+    versionBanner('bad', 'The card data for this version doesn’t check out. Reload, and tell us if this keeps happening.', 'Reload', bwCleanReload);
     try{ if(typeof cheat2Flag === 'function') cheat2Flag('card-hash', {where: 'version.json'}); }catch(e){}
     return 'corrupt';
   }
   return 'ok';
 }
-function bwSwOff(){ try{ navigator.serviceWorker.getRegistrations().then(l=> l.forEach(r=> r.unregister())); caches.keys().then(k=> k.forEach(n=>{ if(n.startsWith('bw-')) caches.delete(n); })); }catch(e){} }
-function bwSwOn(){ try{ if(!navigator.serviceWorker || location.protocol !== 'https:' || window.top !== window) return; if(/[?&]nosw\b/.test(location.search)) return bwSwOff(); navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(()=>{}); }catch(e){} }
+let bwSwStop = false;
+async function bwSwOff(){ bwSwStop = true; try{ for(const r of await navigator.serviceWorker.getRegistrations()){ if(r.active) r.active.postMessage('off'); await r.unregister(); } for(const n of await caches.keys()) if(n.startsWith('bw-')) await caches.delete(n); }catch(e){} }
+function bwCleanReload(){ let went = false; const go = ()=>{ if(!went){ went = true; location.reload(); } }; bwSwOff().then(go, go); setTimeout(go, 1500); }
+function bwSwOn(){ try{ if(bwSwStop || !navigator.serviceWorker || location.protocol !== 'https:' || window.top !== window || (navigator.connection || {}).saveData) return; if(/[?&]nosw\b/.test(location.search)) return bwSwOff(); navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(()=>{}); }catch(e){} }
 const UI27_UPDATE_KEY = 'bramblewood_update_to_v1', UI27_UPDATE_IGNORE = 'bramblewood_update_ignore_v1';
 function ui27UpdateRec(){ try{ return JSON.parse(sessionStorage.getItem(UI27_UPDATE_KEY) || 'null'); }catch(e){ return null; } }
 function ui27UpdateSettled(serverBuild){

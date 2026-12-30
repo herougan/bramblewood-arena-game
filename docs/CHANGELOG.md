@@ -1,7 +1,7 @@
 ## 2026-12-31 Package OPT6: the game starts from the device (owner 12-30 23:58)
 - **Players:** from the second visit on, the game opens from the device: about 1 second without any connection (with its fonts and pictures seen before), and on a line whose first answer takes 9 seconds it no longer waits for it. A new release still shows at the next visit on a normal line; its pieces come behind the player's back, and "Update" always waits for the new version.
 - **How:** `bramblewood-sw.js` (built to `sw.js` with this release's pieces). The page asks the network first, for at most 0.7 s; files whose name changes with their content come from the device. It registers 8 s after the start. The pieces of the release before stay, so a tab left open keeps working after a deploy.
-- **Off switch:** `BW_SW=0 python3 assemble_arena.py`, or `?nosw` in the address for one device.
+- **Off switch:** commit an empty file `tools/build/sw-off` and release, or `?nosw` in the address for one device.
 - **Refers to:** (a) Google's Workbox guide on service worker deployment · (b) never serve the page itself from the cache first.
 - Tests: tests/opt6-2026-12-31.js (14, a real browser with HTTPS).
 
