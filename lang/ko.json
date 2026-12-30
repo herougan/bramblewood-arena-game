@@ -7521,5 +7521,16 @@
  "Armor": "방어구",
  "hold": "길게 누르기",
  "Hold to skip the other packs and see every card.": "길게 누르면 남은 팩을 건너뛰고 모든 카드를 볼 수 있어요.",
- "{n} to go": "{n}개 남음"
+ "{n} to go": "{n}개 남음",
+ "+{n} Attack for every ally with {skill}.": "{skill}을(를) 가진 아군 하나당 공격 +{n}.",
+ "Allies of a Type": "한 유형의 아군",
+ "New on this map": "이 맵의 새 기술",
+ "Suggested carry": "이어 쓰기 추천",
+ "Not suggested": "추천 안 함",
+ "Not unlocked here yet": "여기서는 아직 잠김",
+ "Only skills unlocked on": "해금된 기술만:",
+ "The skill lists show this map's new skills and the ones carried from earlier maps. Off: every skill.": "목록에 이 맵의 새 기술과 이전 맵에서 이어진 기술이 나옵니다. 끄면: 모든 기술.",
+ "A card here carries this skill, but it does not belong on this map.": "이곳의 카드가 이 기술을 갖고 있지만 이 맵에는 어울리지 않습니다.",
+ "Parts: +N Health, Thorns N, Regen N, Bolt N, +N Shield, Armor N. Several add up (Armor: 2 at most).": "구성: 체력 +N, 가시 N, 재생 N, 볼트 N, 보호막 +N, 방어구 N. 합산됩니다 (방어구는 최대 2).",
+ "Your bramble gets the parts named on it for the rest of the fight, even after this unit dies: +Health, Thorns, Regen, Bolt, Shield or Armor. Several add up (Armor: 2 at most).": "이 유닛이 죽어도 전투가 끝날 때까지 가시덤불이 카드에 적힌 요소를 얻어요: 체력+, 가시, 재생, 탄, 보호막, 방어구. 여러 개는 더해져요 (방어구는 최대 2)."
 }

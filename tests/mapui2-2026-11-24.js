@@ -41,6 +41,7 @@ async function browser() {
     await pg.waitForFunction("typeof switchTab === 'function' && typeof mpEntry === 'function'", null, { timeout: 180000 }); await pg.waitForTimeout(1500); await pg.evaluate("Promise.all([ensureGroup('admin'), ensureGroup('pack')])"); // 2026-12-09 (package LOAD2): these calls read a result at once, so the deferred screen groups load first
 
     // emoji and the picker
+    await pg.evaluate(() => { emOnly = false; }); // EDITMAP1 (2026-12-31): every skill in the picker
     const E = await pg.evaluate(() => ({ c: SKILL_ICON.constrict, s: SKILL_ICON.swift, p: SKILL_ICON.onDeathSpawn, pick: /value="swift"/.test(skillRowHTML({ key: 'daunt' }, 0, 'passive', null)) }));
     ok(E.c === '⛓️' && E.s === '🥾' && E.p === '🐛', '2. the three skill emoji: ' + JSON.stringify(E));
     ok(E.pick, '2. Swift is an option of the card editor\'s ability picker');

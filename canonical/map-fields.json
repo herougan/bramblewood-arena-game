@@ -2663,11 +2663,8 @@
    ],
    "fights": {
     "18-1": {
-     "fields": [
-      "sandstorm"
-     ],
+     "fields": [],
      "rules": {
-      "sandstorm": true,
       "misty": false,
       "dark": false,
       "permaTide": false,
@@ -3348,10 +3345,7 @@
       "permaTide": false,
       "rapids": false,
       "highTide": false,
-      "tideSpout": false,
-      "fieldKinds": [
-       "awayChill"
-      ]
+      "tideSpout": false
      }
     },
     "62-6": {
@@ -3484,10 +3478,7 @@
       "permaTide": false,
       "rapids": false,
       "highTide": false,
-      "tideSpout": false,
-      "fieldKinds": [
-       "stormFlyers"
-      ]
+      "tideSpout": false
      }
     }
    }
@@ -3552,7 +3543,8 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "awayWet"
+       "awayWet",
+       "awayChill"
       ]
      }
     },
@@ -3569,7 +3561,10 @@
       "permaTide": false,
       "rapids": false,
       "highTide": false,
-      "tideSpout": false
+      "tideSpout": false,
+      "fieldKinds": [
+       "homeTithe"
+      ]
      }
     },
     "63-5": {
@@ -3604,7 +3599,10 @@
       "permaTide": false,
       "rapids": false,
       "highTide": false,
-      "tideSpout": false
+      "tideSpout": false,
+      "fieldKinds": [
+       "homeTithe"
+      ]
      }
     },
     "63-7": {
@@ -3626,7 +3624,8 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor"
+       "homeArmor",
+       "awayChill"
       ]
      }
     }
@@ -3656,7 +3655,10 @@
       "permaTide": false,
       "rapids": false,
       "highTide": false,
-      "tideSpout": false
+      "tideSpout": false,
+      "fieldKinds": [
+       "homeArmor"
+      ]
      }
     },
     "64-2": {
@@ -3693,7 +3695,6 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "caveArmor",
        "tunnelers"
       ]
      }
@@ -3728,7 +3729,10 @@
       "permaTide": false,
       "rapids": false,
       "highTide": false,
-      "tideSpout": false
+      "tideSpout": false,
+      "fieldKinds": [
+       "homeTithe"
+      ]
      }
     },
     "64-6": {
@@ -3800,7 +3804,10 @@
       "permaTide": false,
       "rapids": false,
       "highTide": false,
-      "tideSpout": false
+      "tideSpout": false,
+      "fieldKinds": [
+       "homeTithe"
+      ]
      }
     },
     "65-2": {
@@ -3816,7 +3823,8 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor"
+       "homeArmor",
+       "homeTithe"
       ]
      }
     },
@@ -3836,7 +3844,8 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeTithe"
+       "homeTithe",
+       "homeArmor"
       ]
      }
     },
@@ -3852,7 +3861,10 @@
       "permaTide": false,
       "rapids": false,
       "highTide": false,
-      "tideSpout": false
+      "tideSpout": false,
+      "fieldKinds": [
+       "homeTithe"
+      ]
      }
     },
     "65-5": {
@@ -3887,7 +3899,10 @@
       "permaTide": false,
       "rapids": false,
       "highTide": false,
-      "tideSpout": false
+      "tideSpout": false,
+      "fieldKinds": [
+       "homeTithe"
+      ]
      }
     },
     "65-7": {
@@ -3908,7 +3923,8 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor"
+       "homeArmor",
+       "awayChill"
       ]
      }
     }
@@ -3955,7 +3971,10 @@
       "permaTide": false,
       "rapids": false,
       "highTide": false,
-      "tideSpout": false
+      "tideSpout": false,
+      "fieldKinds": [
+       "awayChill"
+      ]
      }
     },
     "66-3": {
@@ -3972,7 +3991,10 @@
       "permaTide": false,
       "rapids": false,
       "highTide": false,
-      "tideSpout": false
+      "tideSpout": false,
+      "fieldKinds": [
+       "homeMend"
+      ]
      }
     },
     "66-4": {
@@ -4009,7 +4031,10 @@
       "permaTide": false,
       "rapids": false,
       "highTide": false,
-      "tideSpout": false
+      "tideSpout": false,
+      "fieldKinds": [
+       "homeArmor"
+      ]
      }
     },
     "66-6": {
@@ -4231,7 +4256,8 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeRaptors"
+       "homeRaptors",
+       "homeArmor"
       ]
      }
     },
@@ -4250,7 +4276,10 @@
       "permaTide": false,
       "rapids": false,
       "highTide": false,
-      "tideSpout": false
+      "tideSpout": false,
+      "fieldKinds": [
+       "homeRaptors"
+      ]
      }
     },
     "68-3": {
@@ -4269,7 +4298,8 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "awayChill"
+       "awayChill",
+       "homeArmor"
       ]
      }
     },
@@ -4287,7 +4317,8 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeMend"
+       "homeMend",
+       "homeArmor"
       ]
      }
     },
@@ -4306,7 +4337,11 @@
       "permaTide": false,
       "rapids": false,
       "highTide": false,
-      "tideSpout": false
+      "tideSpout": false,
+      "fieldKinds": [
+       "homeMend",
+       "homeArmor"
+      ]
      }
     },
     "68-6": {
@@ -4381,7 +4416,8 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeTithe"
+       "homeTithe",
+       "homeArmor"
       ]
      }
     },
@@ -4474,7 +4510,10 @@
       "permaTide": false,
       "rapids": false,
       "highTide": false,
-      "tideSpout": false
+      "tideSpout": false,
+      "fieldKinds": [
+       "homeArmor"
+      ]
      }
     },
     "69-7": {
@@ -4528,7 +4567,8 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeTithe"
+       "homeTithe",
+       "homeArmor"
       ]
      }
     },
@@ -4566,7 +4606,10 @@
       "permaTide": false,
       "rapids": false,
       "highTide": false,
-      "tideSpout": false
+      "tideSpout": false,
+      "fieldKinds": [
+       "homeTithe"
+      ]
      }
     },
     "27-4": {
@@ -4641,7 +4684,10 @@
       "permaTide": false,
       "rapids": false,
       "highTide": false,
-      "tideSpout": false
+      "tideSpout": false,
+      "fieldKinds": [
+       "homeArmor"
+      ]
      }
     }
    }
@@ -4708,7 +4754,8 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "kelpCover"
+       "kelpCover",
+       "homeArmor"
       ]
      }
     },
@@ -5043,7 +5090,8 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "nightFangs"
+       "nightFangs",
+       "homeArmor"
       ]
      }
     },
@@ -5138,7 +5186,11 @@
       "permaTide": false,
       "rapids": false,
       "highTide": false,
-      "tideSpout": false
+      "tideSpout": false,
+      "fieldKinds": [
+       "awayChill",
+       "homeTithe"
+      ]
      }
     },
     "71-4": {
@@ -5153,7 +5205,10 @@
       "permaTide": false,
       "rapids": false,
       "highTide": false,
-      "tideSpout": false
+      "tideSpout": false,
+      "fieldKinds": [
+       "awayChill"
+      ]
      }
     },
     "71-5": {
@@ -5260,7 +5315,10 @@
       "permaTide": false,
       "rapids": false,
       "highTide": false,
-      "tideSpout": false
+      "tideSpout": false,
+      "fieldKinds": [
+       "awayChill"
+      ]
      }
     },
     "72-3": {
@@ -5397,7 +5455,8 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeTithe"
+       "homeTithe",
+       "homeArmor"
       ]
      }
     },
@@ -5417,7 +5476,8 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor"
+       "homeArmor",
+       "homeTithe"
       ]
      }
     },
@@ -5433,7 +5493,10 @@
       "permaTide": false,
       "rapids": false,
       "highTide": false,
-      "tideSpout": false
+      "tideSpout": false,
+      "fieldKinds": [
+       "homeTithe"
+      ]
      }
     },
     "21-5": {
@@ -5585,10 +5648,7 @@
       "permaTide": false,
       "rapids": false,
       "highTide": false,
-      "tideSpout": false,
-      "fieldKinds": [
-       "homeTithe"
-      ]
+      "tideSpout": false
      }
     },
     "19-6": {
@@ -5706,8 +5766,8 @@
       "tideSpout": false,
       "eruption": 0,
       "fieldKinds": [
-       "emberKin",
-       "homeTithe"
+       "homeTithe",
+       "awayChill"
       ]
      }
     },
@@ -5769,7 +5829,8 @@
       "tideSpout": false,
       "eruption": 0,
       "fieldKinds": [
-       "emberKin"
+       "emberKin",
+       "homeArmor"
       ]
      }
     },

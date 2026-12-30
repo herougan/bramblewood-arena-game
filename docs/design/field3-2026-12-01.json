@@ -1668,9 +1668,7 @@
    "glassStorm"
   ],
   "fights": {
-   "18-1": [
-    "sandstorm"
-   ],
+   "18-1": [],
    "18-2": [
     "quicksand",
     "heatwave"
@@ -1704,6 +1702,9 @@
      "quicksand": 3
     }
    }
+  },
+  "balroad17": {
+   "19-1": "2026-12-31: Sandstorm off the map's first fight, 74 / 66% -> 83 / 83% (target 90); 19-3, 19-4, 19-6 and 19-7 keep it"
   }
  },
  "20": {

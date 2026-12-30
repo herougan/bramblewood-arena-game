@@ -1,0 +1,7 @@
+raid_full_sim: n=10 per cell, minDamage 40 (the first paying tier)
+deck   lvl  part   stage      dealt  >=min%  overwhelm%  survived  contribution  ranks
+20     3.9  left   fresh        450    100         70        20         1232  SS:10
+20     3.9  core   fresh          0      0          0        20            0  S:7 A:3
+39     7.32 left   fresh        457    100         90        20         1402  SS:10
+39     7.32 core   fresh          4     10          0        20            5  S:10
+(41.9s)

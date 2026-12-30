@@ -1,0 +1,30 @@
+# Pacing a road of fights and measuring win rates
+
+**Question:** how do card games and roguelikes pace bosses, and how do they measure whether a fight is too hard or too easy?
+
+**Read status (2026-12-30):** seven web searches by an agent, which sees titles and links only. **None of the pages below has been read yet.** They are listed with the question each should answer; the coordinator fills in the extracts. Nothing in "What it means for us" rests on them.
+
+## Pages to read, best first
+- How the Slay the Spire team balances from run data (talk and article). *Which numbers do they track per enemy: win rate, or Health lost? What sample before they change one?* https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder · https://gamedesign.gg/watch/slay-the-spire-metrics/
+- Hearthstone Dungeon Runs, designers on boss difficulty. *How does boss strength climb over the run, and how often should a run be won?* https://hearthstone.blizzard.com/en-us/news/21183937/hearthside-chat-with-dave-kosak-dungeon-runs · https://www.gamesradar.com/in-hearthstones-kobolds-catacombs-dungeon-runs-play-so-fast-it-doesnt-feel-bad-to-lose-says-blizzard
+- Predicting difficulty from AI players. *How well does a bot's win rate order levels by human difficulty, and which bot figure predicts best?* https://arxiv.org/pdf/2107.12061 · https://arxiv.org/pdf/2306.14626
+- Statistical modelling of level difficulty in puzzle games. *How is noise in a level's pass rate handled?* https://arxiv.org/pdf/2107.03305
+- Boundary discovery for balance tests under a finite simulation budget. *How should a fixed number of games be spread over candidates?* https://arxiv.org/pdf/2608.28364
+- Difficulty curves. *Steady climb or a saw-tooth that eases after each boss?* https://www.gamedeveloper.com/design/difficulty-curves-how-to-get-the-right-balance- · https://gamedeveloper.com/design/difficulty-curves-start-at-their-peak
+
+## What our own measures say (Maps 0-40, 304 fights, 400 games a fight)
+- **The yardstick moves the road more than the fights do.** The same enemy decks read 76 of 139 in band with one set of reference decks and 60-68 with better-searched ones (`docs/balance/balroad17/p2-base-*.jsonl`). State which one changed in every report.
+- **Two seeds disagree by about 5 points a fight**, so a fight near its band's edge flips in and out. Tune on one seed, accept on another.
+- **A map's fights are linked.** Each strong card may be in a set number of the map's fights, so one fight's deck decides what the next can hold. Tuning fights one at a time stalled there; solving the map together did not.
+
+## What it means for us
+- Keep the saw-tooth already in the road curve (first fight 90%, last 60%, boss 40%, then up again on the next map).
+- Fix the yardstick first, then the fights, and measure after each.
+- Fit card values from many varied decks at few games each, then spend the games on the few best sets.
+
+## Not found
+- No published win-rate target per fight for a card-game campaign turned up among the titles. Ours are the owner's.
+
+## What we learned (12-31)
+- Solving a map's fights together took Maps 21-40 from 61 to 137 of 139 in band on the tuning seed and 128 / 129 on two fresh ones: expect to lose about 8 fights of 139 to seed noise.
+- A road tuned to one optimised deck gets harder for decks built for fun: 19 -> 13% on Maps 21-30, 11 -> 7% on Maps 31-40. Read both.
