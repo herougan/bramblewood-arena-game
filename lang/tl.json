@@ -7455,5 +7455,19 @@
  "+{a} Attack and +{h} Health": "+{a} Atake at +{h} Buhay",
  "{n} Shield": "{n} Kalasag",
  "right after each of its attacks, hit or miss; an action can aim at the unit it hit": "pagkatapos mismo ng bawat atake nito, tumama man o hindi; puwedeng itutok ng aksyon ang yunit na tinamaan",
- "the start of every turn (or every 2 or 3 turns) while it is Ready (Wait 0, not Stunned, Frozen, Asleep or Paralyzed)": "ang simula ng bawat turn (o bawat 2 o 3 turn) habang Handa ito (Wait 0, hindi Tulala, Nagyelo, Tulog o Paralisado)"
+ "the start of every turn (or every 2 or 3 turns) while it is Ready (Wait 0, not Stunned, Frozen, Asleep or Paralyzed)": "ang simula ng bawat turn (o bawat 2 o 3 turn) habang Handa ito (Wait 0, hindi Tulala, Nagyelo, Tulog o Paralisado)",
+ "Unleash": "Pakawalan",
+ "as it is played from your hand; not when an ability brings it onto the field (then only On Emerge goes off)": "kapag nilaro mula sa kamay mo; hindi kapag dinala ito ng kakayahan sa field (Sa Paglitaw lang ang gagana noon)",
+ "as it comes onto the field: played, mustered, revived or summoned as a leader; not a unit an ability spawns": "pagdating nito sa field: nilaro, tinipon, binuhay o ipinatawag bilang pinuno; hindi ang yunit na nilikha ng kakayahan",
+ "A random unit card that fits, from your hand (or the enemy's, onto its own side), comes onto the field unpaid. Its Wait still counts down. On Emerge goes off, Unleash doesn't. None fits, or no free slot: nothing happens.": "Isang random na unit card na tugma, mula sa kamay mo (o sa kalaban, sa panig niya), ang papasok sa field nang walang bayad. Bibilang pa rin ang Wait nito. Gagana ang Sa Paglitaw, hindi ang Pakawalan. Walang tugma o bakanteng slot: walang mangyayari.",
+ "muster {what}": "tipunin ang {what}",
+ "the enemy musters {what}": "titipunin ng kalaban ang {what}",
+ "any unit": "kahit anong yunit",
+ "a unit": "isang yunit",
+ "a {type} unit": "isang yunit na {type}",
+ "{n} units": "{n} yunit",
+ "{n} {type} units": "{n} yunit na {type}",
+ "from your hand": "mula sa kamay mo",
+ "the enemy, from its hand": "ang kalaban, mula sa kamay niya",
+ "{by} musters {name}.": "Tinipon ni {by} si {name}."
 }

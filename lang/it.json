@@ -7456,5 +7456,19 @@
  "+{a} Attack and +{h} Health": "+{a} Attacco e +{h} Salute",
  "{n} Shield": "{n} Scudo",
  "right after each of its attacks, hit or miss; an action can aim at the unit it hit": "subito dopo ogni suo attacco, a segno o no; un’azione può mirare all’unità colpita",
- "the start of every turn (or every 2 or 3 turns) while it is Ready (Wait 0, not Stunned, Frozen, Asleep or Paralyzed)": "l’inizio di ogni turno (o ogni 2 o 3 turni) finché è Pronta (Attesa 0, non Stordita, Congelata, Addormentata o Paralizzata)"
+ "the start of every turn (or every 2 or 3 turns) while it is Ready (Wait 0, not Stunned, Frozen, Asleep or Paralyzed)": "l’inizio di ogni turno (o ogni 2 o 3 turni) finché è Pronta (Attesa 0, non Stordita, Congelata, Addormentata o Paralizzata)",
+ "Unleash": "Scatenare",
+ "as it is played from your hand; not when an ability brings it onto the field (then only On Emerge goes off)": "quando è giocata dalla tua mano; non quando un’abilità la porta in campo (allora scatta solo All’emergere)",
+ "as it comes onto the field: played, mustered, revived or summoned as a leader; not a unit an ability spawns": "quando arriva in campo: giocata, radunata, rianimata o evocata come capo; non un’unità generata da un’abilità",
+ "A random unit card that fits, from your hand (or the enemy's, onto its own side), comes onto the field unpaid. Its Wait still counts down. On Emerge goes off, Unleash doesn't. None fits, or no free slot: nothing happens.": "Una carta unità a caso che va bene, dalla tua mano (o da quella nemica, dalla sua parte), arriva in campo senza pagarla. La sua Attesa conta ancora. All’emergere scatta, Scatenare no. Nessuna va bene o nessun posto: niente.",
+ "muster {what}": "raduna {what}",
+ "the enemy musters {what}": "il nemico raduna {what}",
+ "any unit": "un’unità qualsiasi",
+ "a unit": "un’unità",
+ "a {type} unit": "un’unità {type}",
+ "{n} units": "{n} unità",
+ "{n} {type} units": "{n} unità {type}",
+ "from your hand": "dalla tua mano",
+ "the enemy, from its hand": "il nemico, dalla sua mano",
+ "{by} musters {name}.": "{by} raduna {name}."
 }

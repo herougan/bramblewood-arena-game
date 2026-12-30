@@ -7455,5 +7455,19 @@
  "+{a} Attack and +{h} Health": "+{a} Angriff und +{h} Leben",
  "{n} Shield": "{n} Schild",
  "right after each of its attacks, hit or miss; an action can aim at the unit it hit": "direkt nach jedem ihrer Angriffe, Treffer oder nicht; eine Aktion kann die getroffene Einheit wählen",
- "the start of every turn (or every 2 or 3 turns) while it is Ready (Wait 0, not Stunned, Frozen, Asleep or Paralyzed)": "der Beginn jedes Zugs (oder alle 2 oder 3 Züge), solange sie bereit ist (Warten 0, nicht betäubt, gefroren, schlafend oder gelähmt)"
+ "the start of every turn (or every 2 or 3 turns) while it is Ready (Wait 0, not Stunned, Frozen, Asleep or Paralyzed)": "der Beginn jedes Zugs (oder alle 2 oder 3 Züge), solange sie bereit ist (Warten 0, nicht betäubt, gefroren, schlafend oder gelähmt)",
+ "Unleash": "Entfesseln",
+ "as it is played from your hand; not when an ability brings it onto the field (then only On Emerge goes off)": "wenn sie aus deiner Hand gespielt wird; nicht, wenn eine Fähigkeit sie aufs Feld bringt (dann löst nur Beim Erscheinen aus)",
+ "as it comes onto the field: played, mustered, revived or summoned as a leader; not a unit an ability spawns": "wenn sie aufs Feld kommt: gespielt, gemustert, wiederbelebt oder als Anführer beschworen; nicht bei einer von einer Fähigkeit erzeugten Einheit",
+ "A random unit card that fits, from your hand (or the enemy's, onto its own side), comes onto the field unpaid. Its Wait still counts down. On Emerge goes off, Unleash doesn't. None fits, or no free slot: nothing happens.": "Eine zufällige passende Einheitenkarte aus deiner Hand (oder der des Gegners, auf seine Seite) kommt unbezahlt aufs Feld. Ihr Warten zählt weiter. Beim Erscheinen löst aus, Entfesseln nicht. Passt keine oder ist kein Platz frei: nichts.",
+ "muster {what}": "mustert {what}",
+ "the enemy musters {what}": "der Gegner mustert {what}",
+ "any unit": "eine beliebige Einheit",
+ "a unit": "eine Einheit",
+ "a {type} unit": "eine {type}-Einheit",
+ "{n} units": "{n} Einheiten",
+ "{n} {type} units": "{n} {type}-Einheiten",
+ "from your hand": "aus deiner Hand",
+ "the enemy, from its hand": "der Gegner, aus seiner Hand",
+ "{by} musters {name}.": "{by} mustert {name}."
 }

@@ -7456,5 +7456,19 @@
  "+{a} Attack and +{h} Health": "+{a}攻击和+{h}生命",
  "{n} Shield": "{n}护盾",
  "right after each of its attacks, hit or miss; an action can aim at the unit it hit": "每次攻击之后立即触发，无论是否命中；行动可以指向被它打中的单位",
- "the start of every turn (or every 2 or 3 turns) while it is Ready (Wait 0, not Stunned, Frozen, Asleep or Paralyzed)": "准备就绪时（等待0，未眩晕、冰冻、睡眠或麻痹）每回合开始（或每2、3回合）"
+ "the start of every turn (or every 2 or 3 turns) while it is Ready (Wait 0, not Stunned, Frozen, Asleep or Paralyzed)": "准备就绪时（等待0，未眩晕、冰冻、睡眠或麻痹）每回合开始（或每2、3回合）",
+ "Unleash": "释放",
+ "as it is played from your hand; not when an ability brings it onto the field (then only On Emerge goes off)": "从你的手牌打出时；被能力带上场时不触发（那时只触发登场时）",
+ "as it comes onto the field: played, mustered, revived or summoned as a leader; not a unit an ability spawns": "登场时：被打出、集结、复活或作为首领召唤；能力生成的单位不算",
+ "A random unit card that fits, from your hand (or the enemy's, onto its own side), comes onto the field unpaid. Its Wait still counts down. On Emerge goes off, Unleash doesn't. None fits, or no free slot: nothing happens.": "从你的手牌（或敌人的手牌，到他那一侧）随机让一张符合的单位牌免费上场。它的等待照常计算。会触发登场时，不触发释放。没有符合的牌或没有空位：什么都不发生。",
+ "muster {what}": "集结{what}",
+ "the enemy musters {what}": "敌人集结{what}",
+ "any unit": "任意单位",
+ "a unit": "一个单位",
+ "a {type} unit": "一个{type}单位",
+ "{n} units": "{n}个单位",
+ "{n} {type} units": "{n}个{type}单位",
+ "from your hand": "从你的手牌",
+ "the enemy, from its hand": "敌人，从他的手牌",
+ "{by} musters {name}.": "{by}集结了{name}。"
 }

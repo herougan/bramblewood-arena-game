@@ -7456,5 +7456,19 @@
  "+{a} Attack and +{h} Health": "+{a} de Ataque e +{h} de Vida",
  "{n} Shield": "{n} de Escudo",
  "right after each of its attacks, hit or miss; an action can aim at the unit it hit": "logo após cada um dos seus ataques, acerte ou não; uma ação pode mirar a unidade atingida",
- "the start of every turn (or every 2 or 3 turns) while it is Ready (Wait 0, not Stunned, Frozen, Asleep or Paralyzed)": "o início de cada turno (ou a cada 2 ou 3 turnos) enquanto está Pronta (Espera 0, sem Atordoar, Congelar, Dormir nem Paralisar)"
+ "the start of every turn (or every 2 or 3 turns) while it is Ready (Wait 0, not Stunned, Frozen, Asleep or Paralyzed)": "o início de cada turno (ou a cada 2 ou 3 turnos) enquanto está Pronta (Espera 0, sem Atordoar, Congelar, Dormir nem Paralisar)",
+ "Unleash": "Libertar",
+ "as it is played from your hand; not when an ability brings it onto the field (then only On Emerge goes off)": "quando é jogada da tua mão; não quando uma habilidade a traz para o campo (então só dispara Ao surgir)",
+ "as it comes onto the field: played, mustered, revived or summoned as a leader; not a unit an ability spawns": "ao chegar ao campo: jogada, convocada, reanimada ou invocada como líder; não uma unidade gerada por uma habilidade",
+ "A random unit card that fits, from your hand (or the enemy's, onto its own side), comes onto the field unpaid. Its Wait still counts down. On Emerge goes off, Unleash doesn't. None fits, or no free slot: nothing happens.": "Uma carta de unidade ao acaso que sirva, da tua mão (ou da do inimigo, no lado dele), chega ao campo sem ser paga. A sua Espera continua a contar. Ao surgir dispara, Libertar não. Nenhuma serve ou sem lugar: nada.",
+ "muster {what}": "convoca {what}",
+ "the enemy musters {what}": "o inimigo convoca {what}",
+ "any unit": "qualquer unidade",
+ "a unit": "uma unidade",
+ "a {type} unit": "uma unidade {type}",
+ "{n} units": "{n} unidades",
+ "{n} {type} units": "{n} unidades {type}",
+ "from your hand": "da tua mão",
+ "the enemy, from its hand": "o inimigo, da mão dele",
+ "{by} musters {name}.": "{by} convoca {name}."
 }

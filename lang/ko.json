@@ -7457,5 +7457,19 @@
  "+{a} Attack and +{h} Health": "공격 +{a}, 체력 +{h}",
  "{n} Shield": "보호막 {n}",
  "right after each of its attacks, hit or miss; an action can aim at the unit it hit": "공격할 때마다 맞든 빗나가든 바로 뒤에; 행동이 맞은 유닛을 겨눌 수 있어요",
- "the start of every turn (or every 2 or 3 turns) while it is Ready (Wait 0, not Stunned, Frozen, Asleep or Paralyzed)": "준비된 동안(대기 0, 기절·빙결·수면·마비 아님) 매 턴(또는 2턴, 3턴마다)의 시작"
+ "the start of every turn (or every 2 or 3 turns) while it is Ready (Wait 0, not Stunned, Frozen, Asleep or Paralyzed)": "준비된 동안(대기 0, 기절·빙결·수면·마비 아님) 매 턴(또는 2턴, 3턴마다)의 시작",
+ "Unleash": "풀어놓기",
+ "as it is played from your hand; not when an ability brings it onto the field (then only On Emerge goes off)": "내 손패에서 낼 때; 능력으로 필드에 나올 때는 아니에요(그때는 등장 시만 발동)",
+ "as it comes onto the field: played, mustered, revived or summoned as a leader; not a unit an ability spawns": "필드에 나올 때: 내거나, 소집되거나, 부활하거나, 리더로 소환될 때; 능력이 만든 유닛은 아니에요",
+ "A random unit card that fits, from your hand (or the enemy's, onto its own side), comes onto the field unpaid. Its Wait still counts down. On Emerge goes off, Unleash doesn't. None fits, or no free slot: nothing happens.": "내 손패(또는 적의 손패, 적 쪽으로)에서 맞는 유닛 카드 하나가 무작위로 비용 없이 필드에 나와요. 대기는 그대로 세요. 등장 시는 발동하고 풀어놓기는 아니에요. 맞는 카드나 빈 칸이 없으면 아무 일도 없어요.",
+ "muster {what}": "{what} 소집",
+ "the enemy musters {what}": "적이 {what} 소집",
+ "any unit": "아무 유닛",
+ "a unit": "유닛 하나",
+ "a {type} unit": "{type} 유닛 하나",
+ "{n} units": "유닛 {n}기",
+ "{n} {type} units": "{type} 유닛 {n}기",
+ "from your hand": "내 손패에서",
+ "the enemy, from its hand": "적이, 자기 손패에서",
+ "{by} musters {name}.": "{by}이(가) {name}을(를) 소집했어요."
 }

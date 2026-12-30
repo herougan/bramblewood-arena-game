@@ -44,4 +44,9 @@ const on = (P, pid)=> all(P[pid]).filter(c=> !c.gap && c.hp > 0).map(c=> c.defId
 // ---- 5. registry and prices
 ok(E.TRIGGER_KEYS.includes('onPlay') && E.ACTION_KEYS.includes('muster'), '5. the engine lists both');
 { const K = SC.make(J('canonical/skill-costs.json')), S = (fit, x)=> K.cardS(M(fit, x)); ok(!S().missing.length && !K.cardS(T({on:'onPlay', do:'drawCard', count:1})).missing.length, '5. both have a price'); ok(S().S > S({wait:'<=2'}).S && S().S > S({type:'Wolf'}).S && S(null, {who:'enemy'}).S < 0, `5. Any is the dearest, the enemy's is a drawback (${[S(), S({wait:'<=2'}), S({type:'Wolf'}), S(null, {who:'enemy'})].map(x=> x.S)})`); }
+// ---- 6. what a player reads
+{ const G = require('./lib/app-registry.js'), say = t=> G.triggerPreviewText(Object.assign({on:'onKill', do:'muster'}, t));
+  const want = [[{}, 'On Kill, muster any unit.'], [{fit:{type:'Wolf'}}, 'On Kill, muster a Wolf unit.'], [{fit:{wait:'<=2'}}, 'On Kill, muster a unit (Wait ≤ 2).'], [{on:'onPlay', count:2, fit:{type:'Bird', cost:'==0', skill:'flying'}}, 'Unleash, muster 2 Bird units (Cost = 0, Flying).'], [{who:'enemy'}, 'On Kill, the enemy musters any unit.'], [{who:'enemy', fit:{health:'<=4', attack:'>=1', armor:'==0'}}, 'On Kill, the enemy musters a unit (Attack ≥ 1, Health ≤ 4, Armor = 0).']];
+  want.forEach(([t, w])=> ok(say(t) === w, `6. "${w}" (${say(t)})`));
+  const u = G.TRIGGER_DEFS.find(t=> t.key === 'onPlay'), e = G.TRIGGER_DEFS.find(t=> t.key === 'onSpawn'); ok(/not when an ability brings it/.test(u.desc) && /mustered/.test(e.desc) && /Unleash doesn't/.test(G.ACTION_DEFS.find(a=> a.key === 'muster').desc), '6. the help of all three says who fires when'); }
 console.log(`skills3-2026-12-30: ${n - fail}/${n} passed`); process.exit(fail ? 1 : 0);

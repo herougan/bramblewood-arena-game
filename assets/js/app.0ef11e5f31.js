@@ -988,7 +988,8 @@ const ACTIVE_PRESETS = [
   {key:'thanatosis', category:'passive', label:TX('ui.eng33-thanatosis-name'), kind:'none', build:()=>({thanatosis:true}), desc:()=> TX('ui.eng33-thanatosis'), codexNote:TX('ui.eng33-thanatosis-codex')},
 ];
 const TRIGGER_DEFS = [
-  {key:'onSpawn', label:'On Emerge', desc:'the moment this card is played'},
+  {key:'onSpawn', label:'On Emerge', get desc(){ return TX('ui.trg-emerge-desc'); }},
+  {key:'onPlay', get label(){ return TX('ui.trg-unleash'); }, get desc(){ return TX('ui.trg-unleash-desc'); }},
   {key:'onReady', label:'On Ready', desc:'the moment this card\'s Wait first reaches 0 — fires ONCE, not every round. For an effect that repeats every round this card is Ready, use "Every Turn" instead.'},
   {key:'onDeath', label:'On Perish', desc:'the moment this card dies'},
   {key:'onAttacked', label:'On Struck', desc:'every time this card is hit (melee or ranged/skill) and survives'},
@@ -1050,7 +1051,14 @@ function topLevelTriggerOptions(cur){
 const GRANT_SUBS = ['adjacent', 'random', 'furthest', 'beside', 'around', 'all'];
 const GRANT_ACTS = {buff:'stats', shield:'shield', grant:'skill', harden:'sturdy', embolden:'mighty', grantFastForward:'turns'};
 function whoOfAction(t){ return t.who || ({buff:'self', shield:'self', grantFastForward:'self', exile:'self', harden:'ally', embolden:'ally', grant:'ally'})[t.do] || 'enemy'; }
+const MUSTER_NUMS = {wait:'Wait', cost:'Cost', attack:'Attack', health:'Health', armor:'Armor'}, MUSTER_OPS = {'<=':'≤', '>=':'≥', '==':'='};
+function musterWhat(t){ const f = t.fit || {}, n = Math.max(1, t.count | 0), any = !Object.keys(f).length;
+  const conds = Object.keys(MUSTER_NUMS).filter(k=> f[k]).map(k=>{ const m = /^(<=|>=|==)(\d+)$/.exec(f[k]) || []; return `${MUSTER_NUMS[k]} ${MUSTER_OPS[m[1]] || ''} ${m[2] || ''}`; });
+  if(f.skill) conds.push((PASSIVE_DEFS.find(p=> p.key === f.skill) || {}).label || f.skill);
+  const unit = n > 1 ? (f.type ? TX('ui.muster-n-type', {n, type: f.type}) : TX('ui.muster-n', {n})) : any ? TX('ui.muster-any') : f.type ? TX('ui.muster-type', {type: f.type}) : TX('ui.muster-unit');
+  return unit + (conds.length ? ` (${conds.join(', ')})` : ''); }
 const ACTION_DEFS = [
+  {key:'muster', get label(){ return TX('ui.act-muster'); }, fields:['count', 'musterFit'], get desc(){ return TX('ui.act-muster-desc'); }},
   {key:'damage', label:'Deal damage', fields:['amount','dmgType','who','sub','targets'], subOptions:['adjacent','random','furthest','all'], desc:'Deal damage to a chosen target — self, an ally, your Kin or an enemy — picked by Adjacent/Random/Furthest (or every card on that side, with "all").'},
   {key:'gain', label:'Deliver', fields:['resource','amount'], desc:"This card's owner gains the chosen resource — Lumber, Grace, Stone, or Dark Points."},
   {key:'refine', label:'Refine', fields:['amount'], desc:"Pair with Every Turn. Consumes 1 Lumber from this card's owner (no-op if they have none) and produces Amount Elemental Energy — the advanced resource."},
@@ -2777,7 +2785,7 @@ function describeEffects(def, liveCard, opt){
     }
     if(t.count!=null && t.do!=='spawnCard' && t.do!=='drawCard' && !/×\d/.test(detail)) detail = detail.replace(/\.$/, '') + ` ×${t.count}.`;
     if(t.nameMatch) detail = detail.replace(/\.$/, '') + ` — only when the triggering card is named "${t.nameMatch}" (${t.matchMode==='exact'?'exact match':'contains'}).`;
-    lines.push(t.on === 'onSacrifice' ? `🦷 Sacrifice - ${detail}` : t.on === 'onPitch' ? `🃏 Scavenge - ${detail}` : (t.on === 'onSpawn' || eng28DeathTrig(t)) ? `${trigLeadIcon(t)} ${triggerName(t)}: ${detail}` : `${triggerName(t)}: ${detail}`);
+    lines.push(t.on === 'onSacrifice' ? `🦷 Sacrifice - ${detail}` : t.on === 'onPitch' ? `🃏 Scavenge - ${detail}` : (t.on === 'onSpawn' || t.on === 'onPlay' || eng28DeathTrig(t)) ? `${trigLeadIcon(t)} ${triggerName(t)}: ${detail}` : `${triggerName(t)}: ${detail}`);
   });
   if(def.dmgType && def.dmgType!=='physical' && !terse) lines.push(`Its attacks deal ${dmgWord(def.dmgType)}damage.`);
   const resistCombined = [...new Set([...(def.resist||[]), ...(e.resist||[])])];
@@ -2993,7 +3001,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '9c4633fa1ae8', BUILD_CARD_HASH = '5115df05c904fe28ddf75e17797591f9beb5e8d01e1884921a5038820bea31ba';
+const BUILD_ID = '66d6c29401ff', BUILD_CARD_HASH = '5115df05c904fe28ddf75e17797591f9beb5e8d01e1884921a5038820bea31ba';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -4229,7 +4237,7 @@ const SoundKit = (()=>{
     return true;
   }
   const SX_MARK_DELAY = 0.075;
-  const HOOK_CUE = {onSpawn:'trigRise', onDeath:'trigWisp', onAttack:'trigClash', onAttacked:'trigStruck', onKill:'killSnap', onKillCreature:'killSnap'};
+  const HOOK_CUE = {onSpawn:'trigRise', onPlay:'trigRise', onDeath:'trigWisp', onAttack:'trigClash', onAttacked:'trigStruck', onKill:'killSnap', onKillCreature:'killSnap'};
   let hookAt = -1e9;
   const K = {
     isMuted(){ return sfxVolume<=0; },
@@ -7542,7 +7550,7 @@ function poisonTagHTML(d){
   return p ? `<span class="poison-tag" title="Venomous: its hits add Poison">☠${p}</span>` : '';
 }
 const TRIGGER_ALWAYS_ON = new Set(['onSpawn','onReady','onDeath','onExile','onAttack','onKill','onDiscard','onSacrifice','onCharge']);
-TRIGGER_ALWAYS_ON.add('onLow');
+TRIGGER_ALWAYS_ON.add('onLow').add('onPlay');
 TRIGGER_ALWAYS_ON.add('onAction');
 function triggerActionEmoji(t){
   const defs = getCardDefs();
@@ -7550,6 +7558,7 @@ function triggerActionEmoji(t){
     case 'spawnCard': return (defs[t.defId] && defs[t.defId].icon) || '🐣';
     case 'damage': return (t.who==='enemy' && t.sub==='random') ? '🏹' : '💥';
     case 'missile': case 'arrow': return '🏹';
+    case 'muster': return '🎺';
     case 'positionBeam': return '🌈';
     case 'gain': return ({lumber:'🪵', grace:'🕊️', stone:'🪨', devilry:'★'})[t.resource||'lumber'] || '🪵';
     case 'exileGrave': return '🪦';
@@ -7580,13 +7589,13 @@ function triggerIsOff(t, live, d){ return !!(live && (live.wait>0 || live.stunne
 const SPENT_TRIG_MS = 1600;
 function triggerSpent(t, live, trs){
   if(!live) return false;
-  if(t.on === 'onSpawn' || t.on === 'onDiscard') return true;
+  if(t.on === 'onSpawn' || t.on === 'onPlay' || t.on === 'onDiscard') return true;
   if(t.on === 'onReady') return (live.wait|0) <= 0;
   if(t.once){ const i = trs.filter(x=> x.on === t.on).indexOf(t); return !!(live.firedOnce && live.firedOnce['once:' + t.on + ':' + i]); }
   return false;
 }
 function eng28DeathTrig(t){ return !!(t && typeof t.on === 'string' && /^onDeath/.test(t.on)); }
-function trigLeadIcon(t){ const on = t && t.on; return on === 'perTurn' ? '🕐' : on === 'onSacrifice' ? '🦷' : on === 'onPitch' ? '🃏' : eng28DeathTrig(t) ? '💀' : on === 'onSpawn' ? '⬆️' : '⚡'; }
+function trigLeadIcon(t){ const on = t && t.on; return on === 'perTurn' ? '🕐' : on === 'onSacrifice' ? '🦷' : on === 'onPitch' ? '🃏' : eng28DeathTrig(t) ? '💀' : on === 'onSpawn' ? '⬆️' : on === 'onPlay' ? '🐾'   : '⚡'; }
 function triggerBadges(d, live){
   const trs = (d && d.effects && Array.isArray(d.effects.triggers)) ? d.effects.triggers : [];
   const m = typeof matchState !== 'undefined' ? matchState : null;
@@ -9579,6 +9588,9 @@ function readTriggerRow(row){
   if(countEl && countEl.value!=='') t.count = Number(countEl.value)||1;
   const dmgEl = row.querySelector('[data-t="dmgType"]');
   if(dmgEl) t.dmgType = dmgEl.value;
+  if(row.querySelector('[data-t="musterWho"]')){ const g = f=>{ const x = row.querySelector(`[data-t="${f}"]`); return x ? x.value : ''; }, fit = {}; if(g('musterWho')) t.who = 'enemy';
+    Object.keys(MUSTER_NUMS).forEach(k=>{ const op = g('fit-' + k); if(op) fit[k] = op + Math.max(0, Math.floor(Number(g('fitn-' + k)) || 0)); }); ['type', 'skill'].forEach(k=>{ if(g('fit-' + k)) fit[k] = g('fit-' + k); });
+    if(Object.keys(fit).length) t.fit = fit; if(t.count === 1) delete t.count; }
   const resourceEl = row.querySelector('[data-t="resource"]');
   if(resourceEl) t.resource = resourceEl.value;
   { const tk = row.querySelector('[data-t="tileKind"]'); if(tk) t.kind = tk.value; }
@@ -9629,6 +9641,7 @@ function triggerPreviewText(t){
   switch(t.do){
     case 'damage': doText = `deal ${amt} ${dmgType===FILL ? FILL + ' ' : dmgWord(dmgType)}damage to ${whoTarget}`; break;
     case 'gain': doText = TX('ui.act-deliver-text', {n: amt, res: resourceLabel + (t.resource === 'devilry' && amt !== 1 ? 's' : '')}); break;
+    case 'muster': doText = TX(t.who === 'enemy' ? 'ui.act-muster-foe' : 'ui.act-muster-text', {what: musterWhat(t)}); break;
     case 'refine': doText = `consume 1 lumber (if any) to produce ${amt} Elemental Energy`; break;
     case 'drawCard': doText = `draw ${count} card${count===1?'':'s'}`; break;
     case 'exileGrave': doText = `exile ${count} card${count===1?'':'s'} from your graveyard (+${count} Echo${count===1?'':'es'})`; break;
@@ -9696,6 +9709,10 @@ function actionFieldsHTML(t,i){
   if(aDef.fields.includes('grantSkill')){ const ks = eng50GrantChoices(), cur = t.skill && ks.includes(t.skill) ? t.skill : '', pd = PASSIVE_DEFS.find(p=> p.key === cur);
     html += `<select data-t="grantSkill" data-i="${i}"><option value="">${escapeHtml(TX('ui.act-grant-pick'))}</option>${ks.map(k=> `<option value="${k}" ${cur===k?'selected':''}>${escapeHtml((PASSIVE_DEFS.find(p=> p.key === k) || {}).label || k)}</option>`).join('')}</select>`;
     if(pd && pd.kind !== 'boolean') html += `<input type="number" min="1" placeholder="N" class="w-56" data-t="grantN" data-i="${i}" value="${typeof t[cur] === 'number' ? t[cur] : 1}">`; }
+  if(aDef.fields.includes('musterFit')){ const f = t.fit || {}, sel = (k, opts, cur, title)=> `<select data-t="${k}" data-i="${i}" title="${escapeAttr(title || '')}">${opts.map(([v, l])=> `<option value="${escapeAttr(v)}" ${String(cur || '') === v ? 'selected' : ''}>${escapeHtml(l)}</option>`).join('')}</select>`;
+    html += sel('musterWho', [['', TX('ui.muster-mine')], ['enemy', TX('ui.muster-theirs')]], t.who === 'enemy' ? 'enemy' : '');
+    html += Object.keys(MUSTER_NUMS).map(k=>{ const m = /^(<=|>=|==)(\d+)$/.exec(f[k] || '') || []; return `<span class="t-unit">${escapeHtml(MUSTER_NUMS[k])}</span>` + sel('fit-' + k, [['', '–'], ...Object.entries(MUSTER_OPS)], m[1], MUSTER_NUMS[k]) + (m[1] ? `<input type="number" min="0" class="w-56" data-t="fitn-${k}" data-i="${i}" value="${m[2]}">` : ''); }).join('');
+    html += sel('fit-type', [['', '(any type)'], ...Object.keys(ARCHETYPE_ICON).sort().map(a=> [a, a])], f.type) + sel('fit-skill', [['', '(any skill)'], ...PASSIVE_DEFS.filter(p=> !p.hidden && !p.retired && p.label).map(p=> [p.key, String(p.label)]).sort((a, b)=> a[1].localeCompare(b[1]))], f.skill); }
   if(aDef.fields.includes('dmgType')) html += `<select data-t="dmgType" data-i="${i}">${[...DMG_TYPES].sort().map(dt=>`<option value="${dt}" ${(t.dmgType===dt||(!t.dmgType&&dt==='physical'))?'selected':''}>${dmgTypeOptLabel(dt)}</option>`).join('')}</select>`;
   if(aDef.fields.includes('resource')){
     const opts = [
@@ -16424,7 +16441,7 @@ function playReferenceGame(ctx, g, maxMs){
   return {win: !!(over && b && !a), loss: !!(over && a && !b), rounds: r, hpLeft: Math.max(0, P[1].hq.hp) / P[1].hq.maxHp, timedOut};
 }
 function simulateReferenceFight(){ return ensureGroup("admin").then(()=> simulateReferenceFight.apply(this, arguments)); }
-const BW_DATA_URLS =  {"ref-decks": "assets/js/ref-decks.2fadad16b5.js", "skill-costs": "assets/js/skill-costs.66d0ad8361.js", "card-notes": "assets/js/card-notes.1e54c02f5c.js"} ;
+const BW_DATA_URLS =  {"ref-decks": "assets/js/ref-decks.2fadad16b5.js", "skill-costs": "assets/js/skill-costs.ccef1fbd70.js", "card-notes": "assets/js/card-notes.1e54c02f5c.js"} ;
 const BW_DATA_LOADED = {}, BW_DATA_PENDING = {};
 function bwDataInit(name){ const d = typeof __BW_DATA !== 'undefined' ? __BW_DATA[name] : null; if(d) BW_DATA_LOADED[name] = true; return Object.assign({}, d || {}); }
 function bwDataReady(name){ return !BW_DATA_URLS[name] || !!BW_DATA_LOADED[name]; }
@@ -28535,6 +28552,7 @@ const FXL_SKILL_SETUPS = {
 const FXL_TRIGGER_SETUPS = {
   onSpawn: {withhold:'subject'},
   onReady: {wait:{subject:1}, note:'The Specimen starts on Wait 1.'},
+  onPlay: {fire:true, why:'It needs a card played from a hand.'},
   onDeath: {steps:[{kill:'subject'}]},
   onAttacked: {steps:[{attack:'foe'}], note:'The dummy in front swings at it once.'},
   onAttack: {steps:[{attack:'subject'}]},
@@ -28563,6 +28581,7 @@ const FXL_ACTION_SETUPS = {
   drawCard: {t:{count:2}, decks:true, note:'Its owner draws into the hand below the field.'},
   exileGrave: {t:{count:1}, steps:[{kill:'ally'}, {spawn:'subject'}], note:'The Sparring Partner dies first, so the graveyard has a card.'},
   spawnCard: {t:{defId:FXL_IDS.ally2, count:2}},
+  muster: {t:{}, decks:true, note:'A unit card of the hand below comes onto the field, unpaid.'},
   buff: {t:{who:'ally', sub:'adjacent', amount:2, amount2:2}},
   debuff: {t:{who:'enemy', sub:'adjacent', amount:2, amount2:2}},
   poison: {t:{amount:3, who:'enemy', sub:'adjacent'}}, bleed: {t:{amount:3, who:'enemy', sub:'adjacent'}}, expose: {t:{amount:3, who:'enemy', sub:'adjacent'}},
@@ -38697,7 +38716,7 @@ function logText(ev){
     case 'quiet': return ev.defId ? {cls:'', text:TX('ui.log-quiet-stills', {name: nm(ev.defId)})} : null;
     case 'collapseIn': return {cls:'', text:`${nm(ev.defId)} falls into the center from the ${ev.fromSide}. ➡`};
     case 'death': return {cls:'', text:`${nm(ev.defId)} died.`};
-    case 'spawn': return ev.cause==='shieldCall' ? {cls:'', text:`A ${nm(ev.defId)} drops into place. 🛡️`} : {cls:'', text:`${nm(ev.defId)} ×${ev.count} spawned. 🐝`};
+    case 'spawn': return ev.cause==='shieldCall' ? {cls:'', text:`A ${nm(ev.defId)} drops into place. 🛡️`} : ev.kind === 'muster' ? {cls:'', text:TX('ui.log-muster', {by: ev.byDefId ? nm(ev.byDefId) : '', name: nm(ev.defId)}) + ' 🎺'} : {cls:'', text:`${nm(ev.defId)} ×${ev.count} spawned. 🐝`};
     case 'gold': return {cls:'gold', text:`${nm(ev.defId)} generated +${ev.amount} 🪙.`};
     case 'grace': return {cls:'grace', text:`${nm(ev.defId)} generated +${ev.amount} 🕊️.`};
     case 'devilry': return {cls:'devilry', text:`${nm(ev.defId)} generated +${ev.amount} ★.`};
@@ -40349,7 +40368,7 @@ function keywordCuesForHit(ev, attEl, targetEl){
   }
 }
 const TRIGGER_GLYPH = {onDeath:'💀', onSpawn:'⬆️'  , onAttack:'⚔️', onAttacked:'🛡️', onKill:'🗡️', perTurn:'🕐',   onReady:'⚡', onExile:'🌀',
-  onEnemyPlayed:'👁️', onEnemySpawn:'👁️', onEnemyReady:'👁️', onAllyPlayed:'🤝', onAllySpawn:'🤝', onAllyReady:'🤝', onAllyDie:'🕯️', onColumnSpawn:'👁️', onHeal:'💚', onHealed:'💚', onAllyHealed:'💚', onDiscard:'🍂', onMove:'↔️', onSacrifice:'🦷', onCharge:'⏲️', onPitch:'🃏'  , onBramble:'💢', onAfflict:'🧪', onLow:'💔'  };
+  onEnemyPlayed:'👁️', onEnemySpawn:'👁️', onEnemyReady:'👁️', onAllyPlayed:'🤝', onAllySpawn:'🤝', onAllyReady:'🤝', onAllyDie:'🕯️', onColumnSpawn:'👁️', onHeal:'💚', onHealed:'💚', onAllyHealed:'💚', onDiscard:'🍂', onMove:'↔️', onSacrifice:'🦷', onCharge:'⏲️', onPitch:'🃏'  , onBramble:'💢', onAfflict:'🧪', onLow:'💔'  , onPlay:'🐾'  };
 function armorBadgeGlow(el, ev){
   if(!el || !ev) return;
   const te = ((getCardDefs()[ev.targetDefId] || {}).effects) || {}, rc = matchState && matchState.replayCards && matchState.replayCards[ev.targetUid];
@@ -44021,6 +44040,7 @@ function overlayDelegateChanges(){
     const t = editingCard.effects.triggers[idx];
     if(key==='on') t.on = e.target.value;
     if(['times', 'every', 'at'].includes(key)){ if(Number(e.target.value) > 0) t[key] = Number(e.target.value); else delete t[key]; }
+    if(/^(musterWho|fitn?-)/.test(key || '')){ const row = e.target.closest('.trigger-row'), now = row && readTriggerRow(row); if(now){ ['who', 'fit'].forEach(k=>{ if(now[k]) t[k] = now[k]; else delete t[k]; }); renderEditor(); } return; }
     if(['whose', 'status'].includes(key)){ if(e.target.value) t[key] = e.target.value; else delete t[key]; }
     if(key==='amount') t.amount = e.target.value===''?undefined:Number(e.target.value);
     if(key==='amtMode') t.amount = e.target.value==='custom' ? undefined : e.target.value;

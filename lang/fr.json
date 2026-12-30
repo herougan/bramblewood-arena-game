@@ -7456,5 +7456,19 @@
  "+{a} Attack and +{h} Health": "+{a} Attaque et +{h} Santé",
  "{n} Shield": "{n} Bouclier",
  "right after each of its attacks, hit or miss; an action can aim at the unit it hit": "juste après chacune de ses attaques, touchée ou manquée ; une action peut viser l’unité touchée",
- "the start of every turn (or every 2 or 3 turns) while it is Ready (Wait 0, not Stunned, Frozen, Asleep or Paralyzed)": "le début de chaque tour (ou tous les 2 ou 3 tours) tant qu’elle est prête (Attente 0, ni Étourdie, ni Gelée, ni Endormie, ni Paralysée)"
+ "the start of every turn (or every 2 or 3 turns) while it is Ready (Wait 0, not Stunned, Frozen, Asleep or Paralyzed)": "le début de chaque tour (ou tous les 2 ou 3 tours) tant qu’elle est prête (Attente 0, ni Étourdie, ni Gelée, ni Endormie, ni Paralysée)",
+ "Unleash": "Lâcher",
+ "as it is played from your hand; not when an ability brings it onto the field (then only On Emerge goes off)": "quand elle est jouée depuis votre main ; pas quand une capacité l’amène sur le terrain (seul À l’émergence se déclenche alors)",
+ "as it comes onto the field: played, mustered, revived or summoned as a leader; not a unit an ability spawns": "à son arrivée sur le terrain : jouée, mobilisée, ranimée ou invoquée comme chef ; pas une unité générée par une capacité",
+ "A random unit card that fits, from your hand (or the enemy's, onto its own side), comes onto the field unpaid. Its Wait still counts down. On Emerge goes off, Unleash doesn't. None fits, or no free slot: nothing happens.": "Une carte unité au hasard qui convient, de votre main (ou de celle de l’ennemi, de son côté), arrive sur le terrain sans être payée. Son Attente compte toujours. À l’émergence se déclenche, pas Lâcher. Aucune ne convient, ou pas de place : rien ne se passe.",
+ "muster {what}": "mobilise {what}",
+ "the enemy musters {what}": "l’ennemi mobilise {what}",
+ "any unit": "n’importe quelle unité",
+ "a unit": "une unité",
+ "a {type} unit": "une unité {type}",
+ "{n} units": "{n} unités",
+ "{n} {type} units": "{n} unités {type}",
+ "from your hand": "de votre main",
+ "the enemy, from its hand": "l’ennemi, de sa main",
+ "{by} musters {name}.": "{by} mobilise {name}."
 }
