@@ -42,7 +42,7 @@ async function browser(){
       await pg.addInitScript(INIT); await pg.goto(URL, {waitUntil:'domcontentloaded', timeout:90000}); await pg.waitForTimeout(2500);
       await pg.addStyleTag({content: '.toast, .toast-host, #toastHost, .xp-float, #signInBanner{display:none !important;}'});
       await pg.evaluate("adminModeEnabled = true; document.body.classList.toggle('is-admin', true); 1");
-      const open = async id=>{ await pg.evaluate(`closeCardEditor(); openCardEditor('${id}')`); await pg.waitForTimeout(500); };
+      const open = async id=>{ await pg.evaluate(`emOnly = false; closeCardEditor(); openCardEditor('${id}')`); /* EDITMAP1: every skill in the lists */ await pg.waitForTimeout(500); };
       const rows = ()=> pg.evaluate("document.querySelectorAll('#skillRows .skill-row, #evergreenRows .skill-row').length");
       const shot = async (name, sel)=>{ const el = await pg.$(sel); if(!el) return; await el.evaluate(e=> e.scrollIntoView({block:'center'})); await pg.waitForTimeout(150); await el.screenshot({path: path.join(OUT, `${name}-${w}.png`)}); };
 
