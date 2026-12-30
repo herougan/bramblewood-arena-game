@@ -13,7 +13,7 @@
 - Difficulty curves. *Steady climb or a saw-tooth that eases after each boss?* https://www.gamedeveloper.com/design/difficulty-curves-how-to-get-the-right-balance- · https://gamedeveloper.com/design/difficulty-curves-start-at-their-peak
 
 ## What our own measures say (Maps 0-40, 304 fights, 400 games a fight)
-- **The yardstick moves the road more than the fights do.** The same enemy decks read 76 of 139 in band with one set of reference decks and 66-68 with a better-searched set (`docs/balance/balroad17/p2-base-*.jsonl`). State which one changed in every report.
+- **The yardstick moves the road more than the fights do.** The same enemy decks read 76 of 139 in band with one set of reference decks and 60-68 with better-searched ones (`docs/balance/balroad17/p2-base-*.jsonl`). State which one changed in every report.
 - **Two seeds disagree by about 5 points a fight**, so a fight near its band's edge flips in and out. Tune on one seed, accept on another.
 - **A map's fights are linked.** Each strong card may be in a set number of the map's fights, so one fight's deck decides what the next can hold. Tuning fights one at a time stalled there; solving the map together did not.
 
@@ -24,3 +24,7 @@
 
 ## Not found
 - No published win-rate target per fight for a card-game campaign turned up among the titles. Ours are the owner's.
+
+## What we learned (12-31)
+- Solving a map's fights together took Maps 21-40 from 61 to 137 of 139 in band on the tuning seed and 128 / 129 on two fresh ones: expect to lose about 8 fights of 139 to seed noise.
+- A road tuned to one optimised deck gets harder for decks built for fun: 19 -> 13% on Maps 21-30, 11 -> 7% on Maps 31-40. Read both.
