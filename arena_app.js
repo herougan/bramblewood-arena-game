@@ -37586,7 +37586,7 @@ function expeditionV4Setup(run){
   invalidateCardDefs();
   const hpOf = (fm, other)=> Math.max(1, Math.round((p.hp + (fm.hp || 0)) * (1 - Math.min(R.EX.FOE_HP_CAP, other.foeHp || 0) / 100)));
   const castle = hp=> Object.assign({}, CHARACTER_DEFS.castle || {id: 'castle', name: 'Bramble'}, {health: hp, effects: {}});
-  return {A, B, fmA, fmB, me, foe, rules, mode, hqB, node, mapId, boss, cpu, hpA: hpOf(fmA, fmB), hpB: hpOf(fmB, fmA), castle, kind: p.kind,
+  return {A, B, fmA, fmB, me, foe, rules, mode, hqB, node, mapId, boss, cpu, hpA: hpOf(fmA, fmB), hpB: boss ? hpOf(fmB, fmA) : R.aidIn(p.foe, false, hpOf(fmB, fmA), ov[B.leader]), castle, kind: p.kind, first: R.coinOf(p),
     name: boss ? node.name : expFoeName(p.foe), seed: ((p.seed >>> 0) ^ hashStr(String(boss ? 'boss' : p.foe.owner || 'foe'))) >>> 0};
 }
 // Both sides dealt as fight.js deals them: Armour, Shield, Lumber, opening hands (less the other side's smaller hand), perk artefacts; the boss's own bramble.
@@ -37607,9 +37607,9 @@ function expeditionStartV4(runId){
   if(run.pending.kind === 'fight' && !run.pending.foe){ if(!expeditionV4Foe(runId)) return false; run = expeditionLoad().run; }
   const f = expeditionV4Setup(run); if(!f) return false;
   rankOpen('expedition', run.id, null, run.wins); // 2026-12-25 (RANK2)
-  const rogue = {run: run.id, kind: f.kind, seed: f.seed, rules: f.rules, v4: true, dl: []}, rng = expeditionRng(rogue);
+  const rogue = {run: run.id, kind: f.kind, seed: f.seed, rules: f.rules, v4: true, dl: [], first: f.first}, rng = expeditionRng(rogue);
   const engine = makeSimEngine(getCardDefs(), rng, {recordEvents: true, battleMode: f.mode, rules: f.rules, aiLevel: f.cpu}), stats = {};
-  const players = expeditionV4Deal(engine, f, stats, []), count = d=> Object.values(d).reduce((a, b)=> a + b, 0);
+  const players = expeditionV4Deal(engine, f, stats, []); engine.setCoin(f.first); const count = d=> Object.values(d).reduce((a, b)=> a + b, 0);
   rng.round(1); currentMatchSeed = f.seed;
   storyBeforeFight();
   matchState = {engine, players, sideOf: id=> id === 1 ? 'A' : 'B', stats, over: false, winner: 0, selectedUid: null, log: [], round: 1, resolving: false,
@@ -45515,7 +45515,9 @@ function syncFightBackdrop(m){
   const cssPal = fightPaletteFromCss(bf); _fightPal.set(key, cssPal); apply(cssPal);
   if(art) fightPaletteFromArt(art).then(p=>{ if(p){ _fightPal.set(key, p); if(matchState === m) apply(p); } });
 }
-function initiativeSideOf(m){ if(!m) return null; return m.round%2===0 ? 'A' : 'B'; } // MP1-3 (2026-11-23): PvP alternates as every mode (was 'B' every round)
+// EXLOOK2 (2026-12-30, owner 12-27 21:45 A7): who strikes first in a round: the foe in odd rounds, unless an Expedition match's coin flip gave you round 1 (rogue.first).
+function firstPidOf(m, round){ return ((round == null ? m.round : round) % 2 === 0) === !(m.rogue && m.rogue.first === 1) ? 1 : 2; }
+function initiativeSideOf(m){ if(!m) return null; return firstPidOf(m) === 1 ? 'A' : 'B'; } // MP1-3 (2026-11-23): PvP alternates as every mode (was 'B' every round)
 function syncInitiativeCoin(){
   const m = matchState, bf = document.getElementById('battlefieldEl');
   if(!bf){ return; }
@@ -51638,7 +51640,7 @@ async function resolveRoundCore(opts){
   // so it lands in your hand as it is drawn; before, the hand only redrew after the round, beside the next turn's draw.
   const eng19HandPid = viewerHandPid(m), eng19Before = new Set(((m.players[eng19HandPid] || {}).hand || []).map(h=> h.uid));
   m._coinRound = m.engine.coinHolder ? m.engine.coinHolder() : null; // COIN1: the coin shown while this round replays
-  let over = (m.forcedWinner!=null) ? true : (opts && opts.run) ? !!opts.run(events) : m.engine.resolveCombat(m.players, m.sideOf, m.stats, events, m.round%2===0 ? 1 : 2); // 2026-11-23 (package MP1, decision MP1-3 a): PvP vs a stranger alternates too (was: the stranger, side 2, every round; you scored 36% in mirrors, now 50%)
+  let over = (m.forcedWinner!=null) ? true : (opts && opts.run) ? !!opts.run(events) : m.engine.resolveCombat(m.players, m.sideOf, m.stats, events, firstPidOf(m)); // 2026-11-23 (package MP1, decision MP1-3 a): PvP vs a stranger alternates too (was: the stranger, side 2, every round; you scored 36% in mirrors, now 50%)
   if(over && m.mode === 'rogue') expeditionDecideNow(m); // ROGUE4 review (2026-12-16): the run's result before the replay
   m._eng19HandHold = new Set(((m.players[eng19HandPid] || {}).hand || []).map(h=> h.uid).filter(u=> !eng19Before.has(u))); // ENG19 (#12)
   m._rrCombatDone = true; m._needsCommit = false; m._rrFails = 0; // 2026-10-16: the round is fought (see resolveRound's recovery)
@@ -62077,7 +62079,7 @@ function renderVfxForEvent(ev){
   // resolves first this round, rather than introducing a second, possibly-drifting source of
   // truth for the same fact.
   if(ev.type==='roundStart'){
-    const firstSide = (ev.round%2===0) ? 'A' : 'B';
+    const firstSide = firstPidOf(matchState || {}, ev.round) === 1 ? 'A' : 'B'; // EXLOOK2 (2026-12-30): an Expedition match's coin flip too
     flagFirstFieldFlash(firstSide);
   }
   if(ev.type==='triggerFired'){ triggerFiredVfx(ev); return; }

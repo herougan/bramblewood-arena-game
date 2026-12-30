@@ -56,7 +56,8 @@ function setup(ctx, run, opts){
     const m = roadMap(p.map); rules = rulesOf(m ? G.fightRules(m.id, {key: 'expedition', kind: 'skirmish'}) : {}, me, foe); }
   const hpOf = (fm, other)=> Math.max(1, Math.round((p.hp + (fm.hp || 0)) * (1 - Math.min(R.EX.FOE_HP_CAP, other.foeHp || 0) / 100)));
   const castle = hp=> Object.assign({}, B.CHARACTER_DEFS.castle || {id: 'castle', name: 'Bramble'}, {health: hp, effects: {}});
-  return {A, B: Bd, fmA, fmB, me, foe, rules, mode, hqB, node, boss, cpuA: opts.aiA == null ? 2 : opts.aiA, cpuB, hpA: hpOf(fmA, fmB), hpB: hpOf(fmB, fmA), castle,
+  return {A, B: Bd, fmA, fmB, me, foe, rules, mode, hqB, node, boss, cpuA: opts.aiA == null ? 2 : opts.aiA, cpuB, hpA: hpOf(fmA, fmB), hpB: boss ? hpOf(fmB, fmA) : R.aidIn(p.foe, opts.aid, hpOf(fmB, fmA), ov[Bd.leader]), castle,
+    first: R.coinOf(p), // EXLOOK2 (2026-12-30): who strikes first in round 1; opts.aid: a league's bots stand in for players' decks (EX.L5.AID)
     seed: ((p.seed >>> 0) ^ Gh.hashStr(String(boss ? 'boss' : p.foe.owner || 'foe') + '|' + (opts.seed || 0))) >>> 0};
 }
 function fight(ctx, run, opts){
@@ -71,6 +72,7 @@ function fight(ctx, run, opts){
     engine.draw(pl, Math.max(1, 3 + (fm.draw || 0) - (other.foeHand || 0)), side(id), stats, events);
     if(s) G.applyPerkRanks(R.relicRanks(s), engine, pl, stats); });
   if(f.boss && f.node.rules && f.node.rules.actions > 1 && engine.applySecondPlayerBonus) engine.applySecondPlayerBonus(P[2], 'B', stats, events);
+  engine.setCoin(f.first); // EXLOOK2 (2026-12-30): the run's coin flip, then in turns (was: the foe first, always)
   const hp0 = P[1].hq.hp; let r = 1, over = false, lastSig = null, stalled = 0;
   for(; r <= E.DRAW_ROUND_CAP && !over; r++){
     engine.setSuddenDeath(r >= E.SUDDEN_DEATH_ROUND, r >= E.SUDDEN_DEATH_CASTLE_ROUND ? 2 : 1);
@@ -78,7 +80,7 @@ function fight(ctx, run, opts){
     events.push({type: 'roundStart', round: r}); if(r > 1) engine.roundStart(P, r, side, stats, events);
     engine.setAiLevel(f.cpuA); engine.aiTakeTurn(P, side, 1, stats, events);
     engine.setAiLevel(f.cpuB); engine.aiTakeTurn(P, side, 2, stats, events);
-    over = engine.resolveCombat(P, side, stats, events, r % 2 === 0 ? 1 : 2); if(over) break;
+    over = engine.resolveCombat(P, side, stats, events, r % 2 ? f.first : 3 - f.first); if(over) break;
     const sig = E.boardSignature(P); stalled = (sig === lastSig && E.noActionsLeft(P)) ? stalled + 1 : 0; lastSig = sig; if(stalled >= 2 && r >= E.STALL_DRAW_FROM_ROUND) break;
     engine.draw(P[1], 1, 'A', stats, events); engine.draw(P[2], 1, 'B', stats, events);
   }

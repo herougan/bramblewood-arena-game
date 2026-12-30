@@ -7,6 +7,8 @@
 // A v 3 save (EXPASYNC2's, never shipped) loads as no run.
 // 2026-12-25 (package EXLOOP1, owner 12-25 10:58; docs/design/exloop1-2026-12-25.md): a round run started with LOOP_V is v 4 with run.loop 5: a fight, take a
 // card or cash out, the Shop after every fight, the round's system entered from it, two ways out (the system after the next fight). Without loop: v 4 as it was.
+// 2026-12-30 (package EXLOOK2, owner 12-27 21:45 A7 and A10; docs/design/exlook2-2026-12-30.md): the loop walks a path map, which picks the
+// power (the system) before every fight, round 1 too; a win opens it at once, a loss or a draw closes it (EX.L5.POWER); an artefact's copies are chosen (run.twin).
 (function(root){
 'use strict';
 
@@ -58,6 +60,10 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
     HP:{'wandering-traveller':-4, 'wandering-mage':7, 'yeti-chieftain':-3, 'wolfsbane-alpha':-6, 'legate-of-rivergate':4, 'gold-throat-elder':4}, BOSS:[24, 30, 34, 36, 37, 38, 39], BOSS_UP:0, HEAL:[3], START_SPAN:2, FLOOR:[10, 8], BOTS:6, EARLY:3, LONE:2, FOES:[[0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 1], [1, 2, 0, 2, 1, 0], [3, 3, 3, 2, 3, 3]], RECORD:[0.5, 0.7],
     FX:{mossyStone:{winHeal:0, hp:5}, herbPouch:{winHeal:0, hp:8}, hearthstone:{winHeal:0, hp:13, rest:10}, barkCup:{heal:0, hp:5, rest:5}, dewdrop:{heal:0, winHeal:0, hp:5, rest:5}, kettle:{hp:3, rest:10}, everspring:{winHeal:0, hp:35},
       worldSeed:{winHeal:0}, acorn:{shells:20, hp:4}, seedPouch:{hp:10}, glowJar:{hp:5}, windVane:{hp:5}, moonstone:{hp:8}, sunstone:{hp:8}, waxSeal:{hp:4}, scoutsCompass:{hp:5}, royalCharter:{shells:30}, twinFigurine:{hp:9}, oldMap:{hp:2}, oakHeart:{hp:8}, pinecone:{hp:3}, copperBell:{hp:3}, antlerCrown:{hp:9}, cartographerSet:{hp:9}, hornbeam:{hp:4}, riverPearl:{hp:5}, twine:{hp:5}, sling:{hp:4}, bleedingMoss:{hp:6}, venomGland:{hp:4}, pricklyBur:{hp:4}, tortoiseComb:{hp:7}, mirrorShard:{hp:12}, heraldHorn:{hp:9}, briarMoat:{hp:5}, amberHeart:{hp:15}, elderBark:{hp:12}},
+    // EXLOOK2 (2026-12-30, owner 12-27 21:45 A7): POWER 'win': a fight pays its power only when won ('any': won or lost, as EXBAL2 was balanced).
+    // AID, one small help for a player's deck in the CPU's hands ("choose between improving HP of leader by 10% or attack by 6%"), off until live decks are measured:
+    // on 'hp' (its bramble's Health, hp %) or 'atk' (its leader's Attack, atk %, at least 1).
+    POWER:'win', AID:{on:null, hp:10, atk:6},
     ACT_N:{lab:3, altar:3}, ART_OUT:['t2', 't5', 't6', 'b4', 'b5', 'b6', 'r3', 'r5', 't3', 'r2'],
     BANDS:[[[0, 2], [0, 2], [1, 3]], [[0, 2], [2, 3], [2, 4]], [[2, 3], [2, 4], [3, 5]], [[2, 4], [3, 5], [3, 6]]]}};
 const ROUND_V = 4, LOOP_V = 5;
@@ -271,7 +277,7 @@ function priceOf(run, base){ return Math.max(1, Math.round(base * (1 - Math.min(
 // An artefact's once-effects land when it is gained, seeded by the stop and the artefact (no re-roll).
 function gainArt(ctx, run, id){
   if(!own(ARTS, id) || has(run, id)) return false;
-  run.relics.push(id); applyOnce(ctx, run, fxOf(run, ARTS[id].fx), rngFor(run.seed, ...here(run), 'gain:' + id)); return true;
+  const f = fxOf(run, ARTS[id].fx); run.relics.push(id); applyOnce(ctx, run, f, rngFor(run.seed, ...here(run), 'gain:' + id)); shopNow(run, f); return true;
 }
 function applyOnce(ctx, run, f, r){
   if(f.hp){ run.maxHp += f.hp; run.hp = Math.min(run.maxHp, run.hp + f.hp); }
@@ -280,9 +286,16 @@ function applyOnce(ctx, run, f, r){
   if(f.floor) run.floor = Math.max(minFloor(run), run.floor + f.floor);
   if(f.lvAll) Object.keys(run.levels).forEach(k=> run.levels[k] += f.lvAll);
   if(f.lvRand && run.v !== ROUND_V) shuffle(cardsOf(run), r).slice(0, f.lvRand).forEach(k=> run.levels[k]++);
-  for(let i = 0; i < (f.twin | 0); i++){ const ok = cardsOf(run).filter(k=> canAdd(ctx, run, k)); if(ok.length) run.army[pickOf(ok, r)]++; }
+  // EXLOOK2 (2026-12-30, owner A10 "twin copies => show UI to choose 2 cards immediately"): a loop run owes the copies and takes nothing else until they are chosen
+  if(f.twin && isLoop(run)){ run.twin = (run.twin | 0) + f.twin; twinLeft(ctx, run); }
+  else for(let i = 0; i < (f.twin | 0); i++){ const ok = cardsOf(run).filter(k=> canAdd(ctx, run, k)); if(ok.length) run.army[pickOf(ok, r)]++; }
   for(let i = 0; i < (f.addCard | 0); i++){ const ok = cardPool(ctx, run.act, run).filter(k=> rk(ctx, k) <= 2 && canAdd(ctx, run, k)); if(ok.length) addCard(run, pickOf(ok, r)); }
 }
+// EXLOOK2 (2026-12-30): what an artefact says of the Shop holds in the Shop it is bought in: its Shells off and its extra way out.
+function shopNow(run, f){ const q = run.pending, p = q && (q.k === 'shop' ? q : q.next); if(!isLoop(run) || !p || p.k !== 'shop') return;
+  if(f.off) p.off = Math.min(EX.L5.OFF_CAP, (p.off || 0) + f.off); if(f.scout) p.path = pathFor(run); }
+const twinIds = (ctx, run)=> cardsOf(run).filter(id=> canAdd(ctx, run, id));
+const twinLeft = (ctx, run)=>{ if(run.twin && !twinIds(ctx, run).length) run.twin = 0; }; // nothing left to copy: the rest lapses
 // A card's run add-ons beyond its boons (which stay in patches.atk / hp / add): army-wide fx, the Forge's enhancements (enh), its Tech, gained triggers.
 function effOf(defs, run, id){ const d = defs[id] || {}, p = (run.patches || {})[id] || {}; return Object.assign({}, d.effects || {}, p.add || {}, p.enh || {}, own(TECH, p.tech) ? TECH[p.tech] : {}); }
 function fits(defs, run, id, f){ const d = defs[id] || {}, cost = Number(d.cost) || 0; if(f === 'all') return true; if(f === 'cheap') return cost <= 0; if(f === 'big') return cost >= 2; const e = effOf(defs, run, id); // EXLOOP1: the skills are read only when asked
@@ -471,7 +484,7 @@ function newRun(seed, starter, now, v, day, opts){
   const run = {v: round ? ROUND_V : 2, id: String(seed) + '@' + (Number(now) || 0), seed: String(seed), starter: round ? null : starter, army, floor: loop ? EX.L5.FLOOR[0] : round ? EX.MIN_FLOOR : EX.FLOOR, levels, patches:{}, boons:[], leader:null, relics:[], field:[], fx:[], br:{arm:0, sh:0, mend:0}, shells:0, hp: EX.HP, maxHp: EX.HP,
     act:1, row:0, lane:-1, path:'', bosses:0, done:0, pending:null, over:null, daily:null, counted:false, updatedAt: Number(now) || 0};
   if(round){ const d = dayOf(day = Number(day) || 0), U = unlockedOf(opts && opts.unlocked), lead = U && U.leaders ? d.order.filter(id=> U.leaders.includes(id)).slice(0, EX.START.CHARS) : d.leaders;
-    Object.assign(run, {day, twist: d.twist, unlocked: U, ranked: !!(opts && opts.ranked), opps: [], round: 1, wins: 0, losses: 0, draws: 0, hearts: EX.HEARTS, fights: 0, missions: [], given: 0, mdone: 0, owed: 0, rest: 0, boss: null, log: []}, loop ? {loop: LOOP_V, nums: NUMS, sys: systemsFor(day, 1)[0], held: null} : {});
+    Object.assign(run, {day, twist: d.twist, unlocked: U, ranked: !!(opts && opts.ranked), opps: [], round: 1, wins: 0, losses: 0, draws: 0, hearts: EX.HEARTS, fights: 0, missions: [], given: 0, mdone: 0, owed: 0, rest: 0, boss: null, log: []}, loop ? {loop: LOOP_V, nums: NUMS, sys: systemsFor(day, 1)[0], held: null, trail: []} : {});
     giveMission(run, true); giveMission(run, false); run.pending = {k:'leader', o: lead.length ? lead : d.leaders}; } // the day's order among the unlocked leaders
   return run;
 }
@@ -595,8 +608,16 @@ function systemsFor(day, b){
     prev = pair; }
   return prev; }
 // The ways out of this Shop: the day's pair for after the next fight, never the system just here; one more with the run's scout.
-function pathFor(run){ const b = run.fights + 1, n = EX.L5.WAYS + (fxSum(run, 'scout') ? 1 : 0), pair = systemsFor(run.day, b).filter(x=> x !== run.sys);
-  return pair.concat(shuffle(SYSTEMS, rngFor('expedition-day', run.day, 'way', b)).filter(x=> x !== run.sys && !pair.includes(x))).slice(0, n); }
+// EXLOOK2: the ways after fight b, the same however it got there, so what the map shows ahead stays true.
+function waysAt(run, b){ const pair = systemsFor(run.day, b);
+  return pair.concat(shuffle(SYSTEMS, rngFor('expedition-day', run.day, 'way', b)).filter(x=> !pair.includes(x))).slice(0, EX.L5.WAYS + (fxSum(run, 'scout') ? 1 : 0)); }
+// The path map (the page draws it): {past: [{sys, res, boss}], rows: [{b, boss, ways, now}]}: the ways of the fight to come (now: it can be chosen), then ahead rows more.
+function mapView(run, ahead){ if(!isLoop(run)) return null; const p = run.pending || {}, now = p.k === 'way' || p.k === 'shop' ? p : p.next && p.next.k === 'shop' ? p.next : null;
+  const past = (Array.isArray(run.trail) ? run.trail : []).filter(t=> Array.isArray(t) && SYSTEMS.includes(t[0])).map(t=> ({sys: t[0], res: t[1], boss: !!t[2]})), from = run.fights + 1, rows = [];
+  for(let i = 0; i <= ahead; i++) rows.push({b: from + i, boss: from + i === EX.BOSS.AFTER + 1, now: i === 0 && !!now, ways: i || !(now || p.k === 'fight') ? waysAt(run, from + i) : now ? now.path.slice() : [run.sys]});
+  return {past, rows}; }
+function chooseWay(run, p, c){ const to = c.leave ? item(p.path, c.path) : null; if(!to) return false; run.sys = to; run.pending = roundFight(run); return true; }
+function pathFor(run){ return waysAt(run, run.fights + 1); }
 // A card taken or bought may take another's place (out: one copy leaves), so an army can grow better without growing (EXLOOP1-2: 40,000 bot fights, a new card
 // added to 12 is worth 0.00 log odds on average, in the worst one's place 0.13-0.5; with adding alone the best of 3 gained nothing in 4 of 5 picks).
 function swapTargets(ctx, run, id){ if(canAdd(ctx, run, id)) return cardsOf(run).filter(out=> out !== id); /* one leaving never closes a cap */ return cardsOf(run).filter(out=>{ if(out === id) return false; const army = Object.assign({}, run.army); if(!--army[out]) delete army[out]; return canAdd(ctx, Object.assign({}, run, {army}), id); }); }
@@ -616,12 +637,17 @@ function openShop(ctx, run){
     held = stock.findIndex(x=> x.t === h.t); if(held < 0) held = stock.push(h) - 1; else stock[held] = h; }
   const boss = run.round === EX.BOSS.AFTER && !run.boss;
   return {k:'shop', stock: stock.concat([{t:'trim', price: EX.L5.TRIM}]), sold: [], held, rolls: 0, off: Math.min(EX.L5.OFF_CAP, fxSum(run, 'off')), sys: run.sys, used: false, path: pathFor(run), next: boss ? bossFight(ctx, run) : null}; }
+// EXLOOK2 (2026-12-30, owner A7 "pathways to different powers (activities), but every one triggers a fight"): the fight won, its power opens before the Shop
+// (every bot entered it first already); else the Shop says it stayed closed (lost).
+function openPower(ctx, run){ const shop = openShop(ctx, run), last = run.trail[run.trail.length - 1]; shop.used = true;
+  if(EX.L5.POWER !== 'any' && !(last && last[1] === 'w')) return Object.assign(shop, {lost: 1});
+  return Object.assign(openStop(ctx, run, run.sys), {next: shop}); }
 function canBuy(ctx, run, p, i){ const it = item(p.stock, i); if(!it || p.sold.includes(i) || run.shells < priceNow(p, it)) return false;
   return it.t === 'card' ? canTake(ctx, run, it.id) : it.t === 'relic' ? !has(run, it.id) : it.t === 'boon' ? own(run.army, it.o.card) : above(run); }
 // What the Shop screen draws (the Shop waiting, or the one behind the system being visited).
 function shopView(ctx, run){ const q = run && run.pending, p = !isLoop(run) || !q ? null : q.k === 'shop' ? q : q.next; if(!p || p.k !== 'shop') return null;
   return {shells: run.shells, items: p.stock.map((it, i)=> Object.assign({i}, it, {price: priceNow(p, it), full: it.price, sold: p.sold.includes(i), held: p.held === i, ok: canBuy(ctx, run, p, i)})),
-    reroll: {price: EX.L5.REROLL, ok: canRoll(run, p)}, sys: p.sys, used: p.used, path: p.path.slice(), boss: !!p.next}; }
+    reroll: {price: EX.L5.REROLL, ok: canRoll(run, p)}, sys: p.sys, used: p.used, lost: !!p.lost, path: p.path.slice(), boss: !!p.next}; }
 const canRoll = (run, p)=> run.shells >= EX.L5.REROLL && p.stock.some((it, i)=> it.t !== 'trim' && i !== p.held && !p.sold.includes(i));
 function chooseLoopShop(ctx, run, p, c){
   if(c.leave){ const to = item(p.path, c.path); if(!to) return false;
@@ -653,7 +679,7 @@ function chooseLeader(ctx, run, p, c){
 function chooseStart(ctx, run, p, c){
   const ids = Array.isArray(c.cards) ? c.cards : [];
   if(ids.length !== EX.START.PICK || new Set(ids).size !== ids.length || !ids.every(id=> p.o.includes(id) && canAdd(ctx, run, id))) return false;
-  ids.forEach(id=> addCard(run, id)); run.pending = roundFight(run); return true;
+  ids.forEach(id=> addCard(run, id)); run.pending = isLoop(run) ? {k:'way', path: waysAt(run, 1)} : roundFight(run); return true;
 }
 function roundFight(run){ const r = run.round;
   return {k:'fight', r, kind:'fight', seed: Gh().hashStr([run.seed, 'r', r, 'fight'].join('|')), hp: fightHp(r), map: EX.RD.ROAD[actOf(r) - 1], foe: null}; }
@@ -681,12 +707,18 @@ function missionsAfter(run, F, facts, steps){
 }
 // A fight's end (res: true won, 'draw', else lost; facts: fightFacts). Logged with its facts, so the replay meets the same goals.
 const RES = {w: true, l: false, d: 'draw'};
+// EXLOOK2 (2026-12-30, owner A7 "Who's first depends on coin flip"): the seat that strikes first in a waiting fight's round 1 (then in turns): 1 you, 2 the foe.
+const coinOf = p=> rngFor(p.seed, 'coin')() < 0.5 ? 1 : 2;
+const aidFor = (foe, all)=> foe && (all || !foe.bot) && EX.L5.AID.on ? EX.L5.AID : null; // a player's deck only (all: a league's bots stand in for one)
+function aidIn(foe, all, hp, leaderDef){ const a = aidFor(foe, all); if(a && a.on === 'atk' && leaderDef) leaderDef.attack = Math.max(leaderDef.attack + 1, Math.round(leaderDef.attack * (1 + a.atk / 100))); return a && a.on === 'hp' ? Math.round(hp * (1 + a.hp / 100)) : hp; } // the foe's bramble Health with it
+const onDay = (run, day)=> !!run && run.v === ROUND_V && run.day === day; // A12: a run finished on another day than it began earns no place on that day's leaderboard
+const bestDay = (a, b)=>{ const ok = x=> isObj(x) && Number.isFinite(x.d) && Number.isFinite(x.w); return !ok(a) ? ok(b) ? {d: b.d, w: b.w} : null : !ok(b) || a.d > b.d || (a.d === b.d && a.w >= b.w) ? {d: a.d, w: a.w} : {d: b.d, w: b.w}; }; // the later day's, then the larger
 const healsAt = (run, w)=> isLoop(run) ? EX.L5.HEAL.includes(w) : EX.HEAL_EVERY ? w % EX.HEAL_EVERY === 0 : w === EX.HEAL_AT; // the match win that gives a heart back
 const healsNext = run=> healsAt(run, run.wins + 1) && run.hearts < EX.HEARTS; // for the screens: the match ahead is one (EXBAL2)
 function roundDone(ctx, run, res, now, facts){
   const p = run.pending, won = res === true, draw = res === 'draw', boss = p.kind === 'boss', steps = [], c = won ? 'w' : draw ? 'd' : 'l';
   facts = factsOf(facts); const F = Object.assign({}, facts || {}, {won: won ? 1 : 0}), counts = !boss || EX.BOSS.COUNTS;
-  run.log.push(facts ? {fight: c, facts} : c); run.fights++; run.rest = 0; // a Rest lasts one fight
+  run.log.push(facts ? {fight: c, facts} : c); if(isLoop(run)) run.trail.push(boss ? [run.sys, c, 1] : [run.sys, c]); run.fights++; run.rest = 0; // a Rest lasts one fight
   Object.keys(run.patches).forEach(id=>{ delete run.patches[id].drill; }); // and a Drill (EXRULES1)
   run.shells += shellsFor(run) + (won ? fxSum(run, 'winShells') : 0);
   if(won) run.hp = Math.min(run.maxHp, run.hp + fxSum(run, 'winHeal') + brOf(run).mend);
@@ -728,7 +760,7 @@ function mergeCard(run, p, id){
   run.army[id]--; pt.atk++; pt.hp++; pt.merged = (pt.merged | 0) + 1; return true;
 }
 // A logged answer keeps only the answer's own keys and plain values, so a save never carries a caller's extras.
-const LOG_KEYS = ['pick', 'card', 'cards', 'skip', 'leave', 'buy', 'merge', 'reroll', 'hold', 'enter', 'path'];
+const LOG_KEYS = ['twin', 'pick', 'card', 'cards', 'skip', 'leave', 'buy', 'merge', 'reroll', 'hold', 'enter', 'path'];
 function logged(c){ const out = {}; LOG_KEYS.forEach(k=>{ const v = c[k];
   if(['string', 'number', 'boolean'].includes(typeof v) || (Array.isArray(v) && v.every(x=> typeof x === 'string'))) out[k] = Array.isArray(v) ? v.slice() : v; }); return out; }
 // The log played again from (seed, day, unlocked): the same run, or null at the first entry the model refuses (every offer is seeded).
@@ -742,12 +774,13 @@ function replay(ctx, seed, day, log, unlocked, v){ // v: ROUND_V (none given) or
 // collection of pools of recent decks at that stage)"): snapshots, the log-replay check, bots, the stage's pool and the pick (the league of bot runs: tools/rogue/sim.js).
 // A snapshot is what a v 4 run uploads as a round's match starts (stage = round): (seed, day, log) to replay, and its fighting state to read cheaply.
 // RV: the rules version; any change that makes an old log replay differently bumps it, so old rows drop out of the pool.
-const RV = 7, RV4 = 6, SNAP = {MAX: 12000, POOL: 12, NEAR: 2, DAYS: 14, RECENCY: 0.8}; // RV 2 (EXPLEAD1, 2026-12-24): leaders bring their own bases and Health; RV 3 (LABDOD1-SIM, 2026-12-25): the activity bag (EXA-40) and the activities' numbers
+const RV = 8, RV4 = 6, SNAP = {MAX: 12000, POOL: 12, NEAR: 2, DAYS: 14, RECENCY: 0.8}; // RV 2 (EXPLEAD1, 2026-12-24): leaders bring their own bases and Health; RV 3 (LABDOD1-SIM, 2026-12-25): the activity bag (EXA-40) and the activities' numbers
 // RV 4 (EXRULES1, 2026-12-25): Devour halves the card as its tile shows it (Level 10); the Campfire's Drill and Tales (EXA-CAMP)
 // RV 5 (EXLOOP1, 2026-12-25): loop 5; a run without a loop kept RV 4.
 // EXBAL2 (2026-12-25): RV 7 a loop 5 run (EX.L5's numbers and starting cards), RV4 = 6 a run without a loop: what both share moved too (artefact tiers and effects,
 // the Temple, Mutate, the Poison boon, Blood Price, Drain). A loop 5 run's starting offers are sorted by the bots' worth: a change of BOT.W or of a card's stats
 // changes them, so it bumps RV as well.
+// EXLOOK2 (2026-12-30): RV 8, the path map (round 1's power chosen, a win opens it, chosen copies).
 const rvOf = run=> isLoop(run) ? RV : RV4;
 const SNAP_KEYS = ['round', 'wins', 'losses', 'draws', 'hearts', 'leader', 'army', 'patches', 'relics', 'field', 'fx', 'br', 'hp', 'maxHp', 'rest', 'twist'];
 function snapshotOf(run){ const p = run && run.pending; if(!run || run.v !== ROUND_V || run.over || !p || p.k !== 'fight' || p.kind !== 'fight') return null;
@@ -856,13 +889,19 @@ function answersOf(ctx, run){
   else if(p.k === 'shop') p.stock.forEach((it, i)=>{ if(!canBuy(ctx, run, p, i)) return; if(it.t === 'trim') cardsOf(run).forEach(id=> out.push({buy: i, card: id})); else if(it.t === 'card') card(it.id, {buy: i}); else out.push({buy: i}); });
   return out; }
 // An answer's worth: the run after it, against the run now. null: the model refuses it.
-function gainOf(ctx, run, c, v0){ if(c.pick === 'tales') return misOf(run, true) - misOf(run) + BOT.SH * actNum(run, 'tales'); const x = lite(run); return choose(ctx, x, c, 0) ? worth(ctx, x) - v0 : null; }
+function gainOf(ctx, run, c, v0){ if(c.pick === 'tales') return misOf(run, true) - misOf(run) + BOT.SH * actNum(run, 'tales'); const x = lite(run); if(!choose(ctx, x, c, 0)) return null; while(x.twin) choose(ctx, x, {twin: bestTwin(ctx, x, 3)}, 0); return worth(ctx, x) - v0; }
+// EXLOOK2: the copy an artefact owes: any card (0), the biggest on its tile (1), the one that helps most
+function bestTwin(ctx, run, skill, r){ const ids = twinIds(ctx, run); if(skill < 1) return shuffle(ids, r)[0];
+  const v = id=>{ if(skill < 2){ const f = form10(ctx, id); return f.unit ? f.atk + f.hp - 2 * f.cost - f.wait : 4; } const x = lite(run); x.army[id]++; return worth(ctx, x); };
+  return ids.map(id=> [v(id), id]).sort((a, b)=> b[0] - a[0] || (a[1] < b[1] ? -1 : 1))[0][1]; }
 function bestOf(ctx, run, list, v0, blur){ let best = null; list.forEach(c=>{ let v = gainOf(ctx, run, c, v0); if(v == null) return; if(blur) v += blur(); if(!best || v > best.v + 1e-9) best = {c, v}; }); return best; }
 function loopAnswer(ctx, run, skill){
   const p = run.pending, r = rngFor(run.seed, 'bot5', skill, run.log.length), ch = c=> choose(ctx, run, c, 0), any = ()=> ch({skip: true}) || ch({leave: true, path: 0}) || ch({leave: true}) || ch({pick: 'rest'}) || ch({pick: 0});
   if(p.k === 'end') return ch({pick: 'endless'});
+  if(run.twin) return ch({twin: bestTwin(ctx, run, skill, r)});
   if(skill < 2){
     const way = ()=> ch({leave: true, path: Math.floor(r() * p.path.length)});
+    if(p.k === 'way') return way();
     if(skill < 1){ if(p.k === 'start') return ch({cards: shuffle(p.o, r).slice(0, EX.START.PICK)}); if(p.k === 'shop'){ const x = r(); if(!p.used && x < 0.5) return ch({enter: true}); if(x > 0.85 && p.rolls < 2 && ch({reroll: true})) return true; if(x > 0.6) return way(); }
       return shuffle(answersOf(ctx, run), r).some(ch) || (p.k === 'shop' ? way() : any()); }
     // EXBAL2 (2026-12-25): plain, a sensible beginner: goes by rarity and by the numbers on the tile, keeps the army near PLAIN cards, spends as it goes, puts a
@@ -882,6 +921,7 @@ function loopAnswer(ctx, run, skill){
   const strong = skill > 2, v0 = worth(ctx, run), blur = strong ? (p.k === 'leader' ? ()=> BOT.LEAD * r() : null) : ()=> BOT.NOISE * (p.k === 'leader' ? 3 : 1) * (r() + r() - 1); // the leaders of a day's bots stay mixed
   if(p.k === 'start'){ const one = p.o.map(id=>{ const x = lite(run); addCard(x, id); return [id, worth(ctx, x) + (blur ? blur() : 0)]; }).sort((a, b)=> b[1] - a[1] || (a[0] < b[0] ? -1 : 1)); return ch({cards: one.slice(0, EX.START.PICK).map(x=> x[0])}); }
   if(strong && p.k !== 'leader'){ const m = bestOf(ctx, run, cardsOf(run).filter(id=> run.army[id] > 1).map(id=> ({merge: id})), v0); if(m && m.v > BOT.MERGE && ch(m.c)) return true; }
+  if(p.k === 'way') return strong ? ch({leave: true, path: bestWay(ctx, run, p)}) : ch({leave: true, path: Math.floor(r() * p.path.length)});
   if(p.k !== 'shop'){ const b = bestOf(ctx, run, answersOf(ctx, run), v0, blur); return (b && ch(b.c)) || any(); }
   if(!p.used && ch({enter: true})) return true;
   const b = bestOf(ctx, run, answersOf(ctx, run), v0, blur); if(b && b.v > 0 && ch(b.c)) return true;
@@ -890,11 +930,12 @@ function loopAnswer(ctx, run, skill){
   const x0 = lite(run), g = p.stock.map((it, i)=>{ if(it.t === 'trim' || p.sold.includes(i)) return null; x0.shells = 99; const w0 = worth(ctx, x0), vs = (it.t === 'card' ? answersOf(ctx, x0).filter(c=> c.buy === i) : [{buy: i}]).map(c=> gainOf(ctx, x0, c, w0)).filter(v=> v != null); const v = vs.length ? Math.max(...vs) : null; return v == null ? null : {i, v: v + BOT.SH2 * priceNow(p, it) - BOT.SH * priceNow(p, it)}; }).filter(Boolean).sort((a, z)=> z.v - a.v || a.i - z.i)[0];
   if(g && g.v > BOT.HOLD && p.held !== g.i && ch({hold: g.i})) return true;
   if(p.rolls < BOT.ROLL && run.shells >= BOT.KEEP + EX.L5.REROLL && !(g && g.v > BOT.HOLD) && ch({reroll: true})) return true;
-  // the way out: LOOK visits imagined of each system (rolls of its own, never the run's), the better one on average
-  const looks = p.path.map((s, i)=>{ let t = 0; for(let k = 0; k < BOT.LOOK; k++){ const y = lite(run); y.seed = run.seed + '|look' + k; y.pending = s === 'camp' ? {k:'camp', o: actOffers(ctx, y, s)} : {k:'act', a: s, o: actOffers(ctx, y, s)};
-      const l = bestOf(ctx, y, answersOf(ctx, y), worth(ctx, y)); t += l ? Math.max(0, l.v) : 0; } return [t, i]; }).sort((a, z)=> z[0] - a[0] || a[1] - z[1]);
-  return ch({leave: true, path: looks[0][1]});
+  return ch({leave: true, path: bestWay(ctx, run, p)});
 }
+// The way out: LOOK visits imagined of each system (rolls of its own, never the run's), the better one on average
+function bestWay(ctx, run, p){
+  return p.path.map((s, i)=>{ let t = 0; for(let k = 0; k < BOT.LOOK; k++){ const y = lite(run); y.seed = run.seed + '|look' + k; y.pending = s === 'camp' ? {k:'camp', o: actOffers(ctx, y, s)} : {k:'act', a: s, o: actOffers(ctx, y, s)};
+      const l = bestOf(ctx, y, answersOf(ctx, y), worth(ctx, y)); t += l ? Math.max(0, l.v) : 0; } return [t, i]; }).sort((a, z)=> z[0] - a[0] || a[1] - z[1])[0][1]; }
 // A bot's fight facts, seeded by its run and fight count (a bot meets some goals and missions as a player would).
 function botFacts(run, won){ const r = rngFor(run.seed, 'facts', run.fights), n = k=> Math.floor(r() * k);
   return {turns: 4 + n(8), alive: n(won ? 6 : 3), lost: n(4), kills: n(won ? 8 : 4), firstKill: n(4), hqLost: won ? n(14) : 14 + n(20), played: 3 + n(6)}; }
@@ -970,7 +1011,7 @@ function fightDone(ctx, run, won, hp, now, facts){
 }
 function stopDone(run, ctx){
   const next = run.pending && run.pending.next; run.pending = null; run.done++;
-  if(run.v === ROUND_V){ run.pending = isObj(next) && next.k === 'open' ? (own(EX.RD.ACTS, next.a) ? openStop(ctx, run, next.a) : null) : next || null; if(!run.pending) nextRound(run); // an activity opens once the picks are made
+  if(run.v === ROUND_V){ run.pending = isObj(next) && next.k === 'open' ? (own(EX.RD.ACTS, next.a) ? isLoop(run) && next.a === 'shop' ? openPower(ctx, run) : openStop(ctx, run, next.a) : null) : next || null; if(!run.pending) nextRound(run); // an activity opens once the picks are made
     if(run.pending && run.pending.k === 'fight') owedIn(run); return; } // a met mission is replaced as the next fight starts
   if(run.row < EX.ROWS) return;
   run.row = 0; run.lane = -1;
@@ -982,7 +1023,8 @@ function stopDone(run, ctx){
 function choose(ctx, run, c, now){
   const p = run.pending; if(run.over || !p || !c || typeof c !== 'object') return false;
   const rr = run.v === ROUND_V; if(rr) c = logged(c); // a round run's answer acts as it is logged, so play and replay match by construction
-  const ok = rr && c.merge != null ? mergeCard(run, p, c.merge) : p.k === 'steps' ? chooseStep(ctx, run, p, c) : p.k === 'camp' ? chooseCamp(ctx, run, p, c) : p.k === 'event' ? chooseEvent(ctx, run, c)
+  if(run.twin && c.twin == null && c.merge == null) return false; // EXLOOK2: the copies first
+  const ok = rr && c.twin != null ? run.twin > 0 && twinIds(ctx, run).includes(c.twin) && (run.army[c.twin]++, run.twin--, twinLeft(ctx, run), true) : rr && c.merge != null ? mergeCard(run, p, c.merge) : p.k === 'way' ? chooseWay(run, p, c) : p.k === 'steps' ? chooseStep(ctx, run, p, c) : p.k === 'camp' ? chooseCamp(ctx, run, p, c) : p.k === 'event' ? chooseEvent(ctx, run, c)
     : p.k === 'shop' ? chooseShop(ctx, run, p, c) : p.k === 'act' ? chooseAct(ctx, run, p, c) : !rr ? false : p.k === 'leader' ? chooseLeader(ctx, run, p, c) : p.k === 'start' ? chooseStart(ctx, run, p, c) : p.k === 'end' ? chooseEnd(ctx, run, p, c) : false;
   if(ok && rr) run.log.push(c);
   return ok && touch(run, now);
@@ -1052,7 +1094,7 @@ function mastery(meta, leader){ const L = (meta && meta.leaders && own(meta.lead
   return {rarity: MASTERY.LADDER.filter(([at])=> pts >= at).pop()[1], pts, runs: L.runs, medals: L.medals}; }
 
 // The save (spec 7): {meta, run} under KEY, a guest's as well. meta.n are counters (the larger wins on a merge, lastDay and the weeks too).
-function newMeta(){ return {v:1, unlocks:[], ledger:{boons:[], relics:[]}, n:{runs:0, clears:0, best:0, streak:0, lastDay:0, clearWeek:0, pickWeek:0, lastPlay:0}, daily:{}, pick:null, leaders:{}}; }
+function newMeta(){ return {v:1, unlocks:[], ledger:{boons:[], relics:[]}, n:{runs:0, clears:0, best:0, streak:0, lastDay:0, clearWeek:0, pickWeek:0, lastPlay:0}, daily:{}, pick:null, leaders:{}, best:null}; }
 // EXPASYNC2B (owner 17:09, for the rank and progress modules): a finished v 4 run's record. wentOutAt: the fight it ended on; opponents as met (bots: tier null).
 function runRecord(run, first){ return {kind:'expedition', ranked: !!run.ranked, wins: run.wins, losses: run.losses, opponents: (run.opps || []).map(o=> ({snapshotId: o.snapshotId, tier: o.tier, step: o.step})),
   wentOutAt: run.fights, leader: run.leader, firstPlayOfDay: !!first}; }
@@ -1069,6 +1111,7 @@ function finishRun(meta, run, day){
   run.relics.forEach(r=>{ if(!meta.ledger.relics.includes(r)) meta.ledger.relics.push(r); });
   // 2026-12-24 (TESTFIX1224): the leader id is saved data: the id shape keeps out "__proto__", own() keeps "constructor" off the shared Object
   if(run.v === ROUND_V && typeof run.leader === 'string' && /^[a-z0-9-]{1,60}$/.test(run.leader)){ const L = own(meta.leaders, run.leader) ? meta.leaders[run.leader] : (meta.leaders[run.leader] = {runs: 0, medals: 0}); L.runs++; if(run.over === 'cleared') L.medals++; }
+  if(onDay(run, day)) meta.best = bestDay(meta.best, {d: day, w: run.wins}); // EXLOOK2: the day's best, in match wins
   if(run.daily != null && !meta.daily[run.daily]){
     meta.daily[run.daily] = {s, at: run.updatedAt};
     n.streak = n.lastDay === run.daily - 1 ? n.streak + 1 : 1; n.lastDay = Math.max(n.lastDay, run.daily);
@@ -1079,7 +1122,7 @@ function finishRun(meta, run, day){
 function normMeta(m){
   const z = newMeta(), strs = a=> Array.isArray(a) ? a.filter(x=> typeof x === 'string') : [];
   if(!m || typeof m !== 'object') return z;
-  z.unlocks = strs(m.unlocks); z.ledger.boons = strs(m.ledger && m.ledger.boons); z.ledger.relics = strs(m.ledger && m.ledger.relics);
+  z.best = bestDay(m.best); z.unlocks = strs(m.unlocks); z.ledger.boons = strs(m.ledger && m.ledger.boons); z.ledger.relics = strs(m.ledger && m.ledger.relics);
   Object.keys(z.n).forEach(k=> z.n[k] = Math.max(0, Number(m.n && m.n[k]) || 0));
   Object.keys((m.daily && typeof m.daily === 'object') ? m.daily : {}).forEach(d=>{ const e = m.daily[d]; if(/^\d+$/.test(d) && e && typeof e === 'object') z.daily[d] = {s: Number(e.s) || 0, at: Number(e.at) || 0}; });
   const p = m.pick; if(isObj(p) && Number.isFinite(p.week) && p.week > z.n.pickWeek && strs(p.o).length) z.pick = {week: p.week, o: strs(p.o).slice(0, 3)};
@@ -1089,12 +1132,12 @@ function normMeta(m){
 const isObj = o=> !!o && typeof o === 'object' && !Array.isArray(o);
 function okRun(r){ return isObj(r) && typeof r.id === 'string' && typeof r.seed === 'string' && typeof r.path === 'string' && [r.army, r.levels, r.patches].every(isObj) && [r.relics, r.boons].every(Array.isArray)
   && ['act', 'row', 'lane', 'hp', 'maxHp', 'shells', 'floor', 'bosses', 'done'].every(k=> Number.isFinite(r[k])) && (r.pending === null || isObj(r.pending))
-  && r.v !== 3 && (r.loop === undefined || (isLoop(r) && r.v === ROUND_V && SYSTEMS.includes(r.sys))) && (r.v !== ROUND_V || (['round', 'wins', 'losses', 'draws', 'hearts', 'fights', 'given', 'mdone', 'owed', 'rest', 'day'].every(k=> Number.isFinite(r[k])) && [r.log, r.missions].every(Array.isArray)
+  && r.v !== 3 && (r.loop === undefined || (isLoop(r) && r.v === ROUND_V && SYSTEMS.includes(r.sys) && (r.twin === undefined || Number.isInteger(r.twin)))) && (r.v !== ROUND_V || (['round', 'wins', 'losses', 'draws', 'hearts', 'fights', 'given', 'mdone', 'owed', 'rest', 'day'].every(k=> Number.isFinite(r[k])) && [r.log, r.missions].every(Array.isArray)
     && (r.boss === null || (isObj(r.boss) && Array.isArray(r.boss.met))))); } // EXPASYNC2B: a v 3 save (never shipped) loads as no run
 // EXBAL2 (2026-12-25): a loop 5 run saved before these numbers (no run.nums) holds artefacts that now also bring Health (EX.L5.FX): it gets that Health once, so what
 // the artefact says is true. What it had more of (Amber Heart, Acorn) it keeps; its floor of 12 stays its own.
 const NUMS = 2;
-function upNums(run){ if(!isLoop(run) || run.nums >= NUMS) return run; run.nums = NUMS;
+function upNums(run){ if(!isLoop(run)) return run; if(!Array.isArray(run.trail)) run.trail = []; /* EXLOOK2 (2026-12-30): a run started before the map goes on with it; its open Shop keeps its system to enter */ if(run.nums >= NUMS) return run; run.nums = NUMS;
   const hp = [...new Set(run.relics)].filter(id=> own(ARTS, id) && own(EX.L5.FX, id)).reduce((t, id)=> t + Math.max(0, (EX.L5.FX[id].hp || 0) - (ARTS[id].fx.hp || 0)), 0); run.maxHp += hp; run.hp += hp; return run; }
 function parseSave(x){ let o = null; try{ o = typeof x === 'string' ? JSON.parse(x) : x; }catch(e){} o = isObj(o) ? o : {};
   return {meta: normMeta(o.meta), run: okRun(o.run) ? upNums(o.run) : null}; }
@@ -1103,7 +1146,7 @@ function mergeSave(a, b){
   const A = parseSave(a), B = parseSave(b), m = newMeta(), u = (x, y)=> [...new Set(x.concat(y))].sort();
   m.unlocks = u(A.meta.unlocks, B.meta.unlocks); m.ledger.boons = u(A.meta.ledger.boons, B.meta.ledger.boons); m.ledger.relics = u(A.meta.ledger.relics, B.meta.ledger.relics);
   Object.keys(m.n).forEach(k=> m.n[k] = Math.max(A.meta.n[k], B.meta.n[k]));
-  m.daily = Object.assign({}, B.meta.daily); Object.keys(A.meta.daily).forEach(d=>{ if(!m.daily[d] || A.meta.daily[d].at <= m.daily[d].at) m.daily[d] = A.meta.daily[d]; });
+  m.best = bestDay(A.meta.best, B.meta.best); m.daily = Object.assign({}, B.meta.daily); Object.keys(A.meta.daily).forEach(d=>{ if(!m.daily[d] || A.meta.daily[d].at <= m.daily[d].at) m.daily[d] = A.meta.daily[d]; });
   u(Object.keys(A.meta.leaders), Object.keys(B.meta.leaders)).forEach(id=>{ const x = A.meta.leaders[id] || {runs: 0, medals: 0}, y = B.meta.leaders[id] || x;
     m.leaders[id] = {runs: Math.max(x.runs, y.runs), medals: Math.max(x.medals, y.medals)}; }); // EXPASYNC2B: each leader's counters, the larger
   m.pick = [A.meta.pick, B.meta.pick].filter(p=> p && p.week > m.n.pickWeek).sort((x, y)=> x.week - y.week)[0] || null; // a week claimed on either device is gone
@@ -1125,7 +1168,7 @@ if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodRogue = api;
 Object.assign(api, {LEADER_BASE, LEADER_HP}); // EXPLEAD1 (2026-12-24): the leaders' own bases and Health, apart from the list above (another package edits it)
 Object.assign(api, {V4_ONLY, shown}); // EXRULES1 (2026-12-25): the v 4 Campfire's own options, a card as its v 4 tile shows it
-Object.assign(api, {fightRound, LOOP_V, isLoop, SYSTEMS, systemsFor, pathFor, shopView, fxOf, actNum, shellsFor, cashOut, restFor, LOOP_OUT, missionOf, swapTargets, BOT, feats, worth, answersOf, gainOf, form10, rvOf}); // EXLOOP1 (2026-12-25)
+Object.assign(api, {mapView, coinOf, aidIn, onDay, twinIds, fightRound, LOOP_V, isLoop, SYSTEMS, systemsFor, pathFor, shopView, fxOf, actNum, shellsFor, cashOut, restFor, LOOP_OUT, missionOf, swapTargets, BOT, feats, worth, answersOf, gainOf, form10, rvOf}); // EXLOOP1 (2026-12-25)
 Object.assign(api, {bossFight, meets, healsNext, foeSkills}); // EXBAL2 (2026-12-25): tools/rogue/loop5.js's boss probe
 Object.assign(api, {openStop, bagFor, V4_OUT}); // LABDOD1-SIM (2026-12-25): a stop's offers made at any state (tools/rogue/labdod.js opens a Shop there), the activity bag
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));

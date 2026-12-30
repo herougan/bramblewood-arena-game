@@ -115,8 +115,29 @@ function treeView(p, day){ const key = monthOf(day), T = D.tree, m = p.month && 
       have: Math.min(t.rule.n, num(m.t[t.id])), need: t.rule.n, done: m.nodes.includes('task:' + t.id)})),
     crown: {item: (M.items || {}).crown || null, done: m.nodes.includes('crown')}}; }
 
+// ---- 2026-12-30 (package EXLOOK2, owner 12-27 21:45 A12 "today's quest list"): three quests a day (D.quests, a different three each day of nine), paid
+// in Expedition XP. What is done counts for the day it is done on (questAdd's day), whatever day the run began. On a new day a quest already met is kept in
+// owed until claimed; an unfinished one is gone and the day's own three start at 0. A count is {matches, wins, kills, cards, powers, arts, clean, quick}.
+const questsOf = day=> [0, 1, 2].map(i=> D.quests[(((day | 0) * 4 + i) % D.quests.length + D.quests.length) % D.quests.length]);
+const questId = (day, id)=> (day | 0) + ':' + id;
+function questDay(p, day){ const q = p.q; if(q && q.day >= day) return q; // a clock set back never reopens a day
+  if(q) questsOf(q.day).forEach(x=>{ const id = questId(q.day, x.id); if(num(q.n[x.k]) >= x.n && !q.paid.includes(id) && !q.owed.includes(id)) q.owed.push(id); });
+  p.q = {day, n: {}, paid: q ? q.paid.slice(-QUEST_KEEP) : [], owed: q ? q.owed.slice(-QUEST_KEEP) : []}; return p.q; }
+function questAdd(p, day, add){ const q = questDay(p, day), met = questsView(p, day).filter(x=> x.done).map(x=> x.key); Object.keys(add || {}).forEach(k=>{ if(num(add[k])) q.n[k] = num(q.n[k]) + num(add[k]); });
+  return questsView(p, day).filter(x=> x.done && !met.includes(x.key)); } // the quests this finished
+// The day's three, then finished ones of earlier days still to claim: [{key, id, n, have, xp, done, paid, old}]
+function questsView(p, day){ const q = questDay(p, day), row = (d, x, old)=>{ const key = questId(d, x.id), have = old ? x.n : Math.min(x.n, num(q.n[x.k])); return {key, id: x.id, n: x.n, have, xp: x.xp, done: have >= x.n, paid: q.paid.includes(key), old}; };
+  return questsOf(q.day).map(x=> row(q.day, x, false)).concat(q.owed.filter(id=> !q.paid.includes(id)).map(id=>{ const [d, k] = id.split(':'), x = D.quests.find(y=> y.id === k); return x ? row(Number(d), x, true) : null; }).filter(Boolean)); }
+// Paid once: null, or addXp's result.
+function questClaim(p, day, key){ const x = questsView(p, day).find(y=> y.key === key); if(!x || !x.done || x.paid) return null; p.q.paid.push(key); p.q.owed = p.q.owed.filter(id=> id !== key); return addXp(p, x.xp); }
+const QUEST_KEEP = 30, QKEY = /^\d{1,6}:[a-z0-9-]{1,30}$/;
+function cleanQuests(q){ if(!isObj(q) || !Number.isFinite(q.day)) return null; const n = {}, ids = a=> uniq(strs(a, 60).filter(x=> QKEY.test(x))); D.quests.forEach(x=>{ if(isObj(q.n) && num(q.n[x.k])) n[x.k] = num(q.n[x.k]); }); return {day: num(q.day), n, paid: ids(q.paid), owed: ids(q.owed)}; }
+// Two devices: the later day's counts (the same day: each the larger), a claim on either is a claim.
+function mergeQuests(a, b){ if(!a || !b) return a || b; const [x, y] = a.day >= b.day ? [a, b] : [b, a]; if(y.day < x.day) questDay({q: y}, x.day); const z = {day: x.day, n: Object.assign({}, x.n), paid: uniq(x.paid.concat(y.paid)), owed: []};
+  if(y.day === x.day) Object.keys(y.n).forEach(k=> z.n[k] = Math.max(num(z.n[k]), y.n[k])); z.owed = uniq(x.owed.concat(y.owed)).filter(id=> !z.paid.includes(id)); return z; }
+
 // ---- the save (KEY): counters, XP, the day Fresh Tracks was last used, per-leader record, twists finished, achievements, history, the month
-function newProgress(){ const n = {}; N_KEYS.forEach(k=> n[k] = 0); return {v: 1, xp: 0, n, freshDay: -1, leaders: {}, twists: [], ach: {}, hist: [], done: [], month: null, treeItems: []}; }
+function newProgress(){ const n = {}; N_KEYS.forEach(k=> n[k] = 0); return {v: 1, xp: 0, n, freshDay: -1, leaders: {}, twists: [], ach: {}, hist: [], done: [], month: null, treeItems: [], q: null}; }
 const ID = /^[a-z0-9-]{1,60}$/; // a leader id: the key of p.leaders, so never a prototype name with underscores
 function cleanRec(r){ if(!isObj(r) || !str(r.id, 120)) return null; const o = {id: r.id, leader: ID.test(r.leader) ? r.leader : null, twist: str(r.twist), over: str(r.over, 12)}; REC_NUM.forEach(k=> o[k] = num(r[k])); return o; }
 function normProgress(o){
@@ -126,6 +147,7 @@ function normProgress(o){
   z.twists = uniq(strs(o.twists, 50)); z.treeItems = uniq(strs(o.treeItems, 400)); z.done = strs(o.done, DONE_KEEP);
   Object.keys(isObj(o.ach) ? o.ach : {}).forEach(id=>{ if(D.achievements.some(a=> a.id === id)) z.ach[id] = num(o.ach[id]) || 1; });
   z.hist = (Array.isArray(o.hist) ? o.hist : []).map(cleanRec).filter(Boolean).slice(0, D.history.keep);
+  z.q = cleanQuests(o.q);
   const m = o.month; if(isObj(m) && /^\d{4}-\d{2}$/.test(m.key)){ const t = {}, d = {};
     const known = tasksOf(m.key).map(x=> x.id); Object.keys(isObj(m.t) ? m.t : {}).forEach(k=>{ if(known.includes(k)) t[k] = num(m.t[k]); });
     ['leader', 'twist'].forEach(k=>{ if(isObj(m.d) && Array.isArray(m.d[k])) d[k] = uniq(strs(m.d[k], 50)); });
@@ -178,11 +200,12 @@ function mergeProgress(a, b){
     u(Object.keys(ma.d), Object.keys(mb.d)).forEach(k=> d[k] = u(ma.d[k] || [], mb.d[k] || []));
     z.month = {key: ma.key, marks: Math.max(ma.marks, mb.marks), t, d, nodes: u(ma.nodes, mb.nodes)}; }
   else z.month = !ma || (mb && mb.key > ma.key) ? mb : ma;
+  z.q = mergeQuests(A.q, B.q);
   return JSON.stringify(z);
 }
 
 const api = {KEY, DATA: D, needOf, levelOf, recordOf, runXp, meets, leaderRoster, lockedCards, filterPool, unlockedFor, bundlesView, achievementsView,
-  monthOf, tasksOf, treeView, newProgress, normProgress, parse, apply, addXp, itemsEarned, catchUp, mergeProgress, merge: {[KEY]: mergeProgress}};
+  monthOf, tasksOf, treeView, newProgress, normProgress, parse, apply, addXp, questsOf, questAdd, questsView, questClaim, itemsEarned, catchUp, mergeProgress, merge: {[KEY]: mergeProgress}};
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodExProgress = api;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));
