@@ -178,7 +178,7 @@ ok(/STATUS_KEYWORDS\.push\(\{k:'exploit', re:\/\\b\(exploit/.test(app) && !/\{k:
   const ctx = {eng35Lib: ()=> SPL, SKILL_DEFS: DEFS, TX: k=> k === 'ui.eng39-version' ? 'Version' : k, escapeHtml: s=> String(s), escapeAttr: s=> String(s)};
   ctx.emStateOf = ()=> 'car'; /* EDITMAP1: the colour by map */ vm.createContext(ctx); vm.runInContext(src + '\nthis.api = {eng39KindSelectHTML, eng39KindOf};', ctx);
   const h1 = ctx.api.eng39KindSelectHTML({key: 'weaken'}, 3), h2 = ctx.api.eng39KindSelectHTML({key: 'speed'}, 0), h3 = ctx.api.eng39KindSelectHTML({key: 'flying'}, 0);
-  ok(/data-sk="twin" data-i="3"/.test(h1) && /<option [^>]*value="daunt" >Daunt<\/option>/.test(h1) && /<option [^>]*value="weaken" selected>Weaken \(lasts lasting\)<\/option>/.test(h1) && /Stench \(lasts washed\)/.test(h1), 'a Weaken row: Version Daunt / Weaken (lasts lasting) / Stench (lasts washed), Weaken picked');
+  ok(/data-sk="twin"[^>]* data-i="3"/.test(h1) && /<option [^>]*value="daunt" >Daunt<\/option>/.test(h1) && /<option [^>]*value="weaken" selected>Weaken \(lasts lasting\)<\/option>/.test(h1) && /Stench \(lasts washed\)/.test(h1), 'a Weaken row: Version Daunt / Weaken (lasts lasting) / Stench (lasts washed), Weaken picked');
   ok(/Blitz \(kind blitz\)/.test(h2) && !/swift/.test(h2) && h3 === '', 'Speed offers Blitz, not the hidden Swift; a plain skill has no Version field');
   ctx.SKILL_DEFS.push({key: 'arrow', label: 'Arrow'}, {key: 'fireBolt', label: 'Fire Bolt'}, {key: 'fireArrow', label: 'Fire Arrow'});
   const h4 = ctx.api.eng39KindSelectHTML({key: 'fireBolt'}, 1);
