@@ -25698,7 +25698,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=3eda25effe", "es": "assets/lang/es.js?v=85e00c0f85", "fr": "assets/lang/fr.js?v=91b9f7903c", "id": "assets/lang/id.js?v=53fbeb0982", "it": "assets/lang/it.js?v=7f5bc14fa9", "ja": "assets/lang/ja.js?v=51fc29f8b9", "ko": "assets/lang/ko.js?v=125bf66bf4", "pt": "assets/lang/pt.js?v=be0e74d97c", "ta": "assets/lang/ta.js?v=aa9efddb09", "tl": "assets/lang/tl.js?v=5e6178b8a7", "zh-Hans": "assets/lang/zh-Hans.js?v=b1bb51f460", "zh-Hant": "assets/lang/zh-Hant.js?v=cdde12d461"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=d9994b447a", "es": "assets/lang/es.js?v=c4c4a7e085", "fr": "assets/lang/fr.js?v=81a9707e50", "id": "assets/lang/id.js?v=8d42710de5", "it": "assets/lang/it.js?v=b4ea33322f", "ja": "assets/lang/ja.js?v=fd260110f7", "ko": "assets/lang/ko.js?v=846e4c0f0c", "pt": "assets/lang/pt.js?v=25f86818a9", "ta": "assets/lang/ta.js?v=60ce5655c1", "tl": "assets/lang/tl.js?v=ad701639bf", "zh-Hans": "assets/lang/zh-Hans.js?v=7bb9f215aa", "zh-Hant": "assets/lang/zh-Hant.js?v=8853301421"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -28683,7 +28683,7 @@ const TEXT =  {
   "ui.skn-e10-requiem": "Requiem",
   "ui.skn-e10-dirge": "Dirge",
   "ui.skn-e10-carnage": "Carnage",
-  "ui.skn-e10-muster": "Muster",
+  "ui.skn-e10-muster": "Full Ranks",
   "ui.skn-e10-beset": "Beset",
   "ui.skn-e10-throng": "Throng",
   "ui.sk-e10-requiem": "While {n} or more units have died this fight: {skills}.",
@@ -32988,7 +32988,7 @@ if(typeof module !== 'undefined' && module.exports) module.exports = root.Brambl
         v += (+a.value || 0) * x; });
       if(t.who && t.who !== 'self' && t.sub !== 'all' && (t.targets | 0) > 1) v *= Math.min(8, t.targets | 0);
       if(id === 'spawnCard' && t.defId) v *= tokenGrowth(t.defId, card && card.formLevel);
-      if(id === 'muster') v *= (t.who === 'enemy' ? mod('musterFoe', -0.7) : 1) * Math.pow(mod('musterFit', 0.8), Object.keys(t.fit || {}).length);
+      if(id === 'muster') v *= (t.who === 'enemy' ? mod('musterFoe', -0.7) : 1) * Math.pow(mod('musterFit', 0.75), Object.values(t.fit || {}).filter(x=> !/^>=/.test(x)).length);
       if(t.sub === 'all') v *= mod('subAll', 2);
       if(['arrow', 'missile', 'damage'].includes(id) && t.times > 1) v *= Math.min(8, t.times | 0);
       if(t.everyone) v *= mod('everyone', 1);
