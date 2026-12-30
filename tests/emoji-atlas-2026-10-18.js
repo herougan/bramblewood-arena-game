@@ -44,7 +44,7 @@ for(const set of ['fluent', 'twemoji', 'noto']){
   ok(a.pitch === a.cell + 2 * a.pad && a.parts.every(p=> p.w === p.cols * a.pitch && p.h === Math.ceil(p.keys.length / p.cols) * a.pitch), `${set}: geometry adds up`);
   ok(a.cell >= 64, `${set}: cells are at least 64 px (2x of a 32 px emoji): ${a.cell}`);
   a.parts.forEach((p, n)=>{ const file = path.join(ROOT, String(p.url).split('?')[0]);
-    ok(/^assets\/emoji\/[a-z]+-atlas-\d+\.webp\?v=/.test(p.url) && fs.existsSync(file), `${set}: part ${n} exists: ${p.url}`);
+    ok(/^assets\/emoji\/[a-z]+-atlas-\d+-[0-9a-f]{8}\.webp\?v=/.test(p.url) && fs.existsSync(file), `${set}: part ${n} exists: ${p.url}`);
     if(fs.existsSync(file)){ const wh = webpSize(fs.readFileSync(file)); ok(wh && wh[0] === p.w && wh[1] === p.h, `${set}: part ${n} is ${p.w}x${p.h}: ${wh}`); if(n === 0 && set === 'fluent') ok(fs.statSync(file).size < 250000, `the first screens' part is small: ${fs.statSync(file).size} bytes (the whole sheet was 703,612)`); } });
   const meta = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/emoji/atlas', set + '.json'), 'utf8'));
   let cur = null;
@@ -68,7 +68,7 @@ function makeCtx(opts){
     window: {}, console, setTimeout, clearTimeout, Promise, Blob: class { constructor(p){ this.p = p; } },
     URL: {createObjectURL: ()=> 'blob:svg-' + (++ctx.__n), revokeObjectURL(){}}, __n: 0,
     localStorage: {getItem: k=> (k in store ? store[k] : null), setItem: (k, v)=>{ store[k] = String(v); }},
-    Image: class { set src(v){ this._s = v; setTimeout(()=> opts.sheetLoads ? this.onload && this.onload() : this.onerror && this.onerror(), 0); } get src(){ return this._s; } decode(){ return Promise.resolve(); } },
+    Image: class { set src(v){ this._s = v; setTimeout(()=> opts.sheetLoads && !(opts.fail && v.includes('-atlas-' + opts.fail + '-')) ? this.onload && this.onload() : this.onerror && this.onerror(), 0); } get src(){ return this._s; } decode(){ return Promise.resolve(); } },
     document: {documentElement: {dataset: {}}, head, body: null, getElementById: id=> els[id] || null, createElement: mk, querySelectorAll: ()=> []},
     MutationObserver: undefined, NodeFilter: {SHOW_TEXT: 4},
   };
@@ -92,7 +92,7 @@ function makeCtx(opts){
     ok(blk.includes('<b>↔ <img') && blk.includes('alt="↔️"'), 'htmlBlock(): ↔ alone stays text, ↔️ becomes a picture');
     ok((blk.match(/src="data:image\/gif/g) || []).length === 3, 'all sheet pictures share the same 1x1 src');
     const css = els.bwEmojiAtlas && els.bwEmojiAtlas.textContent;
-    ok(!!css && css.startsWith('img.emo{background-image:url("assets/emoji/fluent-atlas-0.webp'), 'the sheet stylesheet is in <head>');
+    ok(!!css && css.startsWith('img.emo{background-image:url("assets/emoji/fluent-atlas-0-'), 'the sheet stylesheet is in <head>');
     // every emoji's cell lands exactly in the box, for any box size: offset = (B - Wr) * p, Wr = B * W / cell
     const a = ctx.EMOJI_ATLAS.fluent; let worst = 0, missing = 0;
     a.parts.forEach((p, n)=>{ const head = n ? p.keys.map(k=> 'img.e-' + k).join() : 'img.emo', at = css.indexOf(head + '{background-image:url("' + p.url + '")'), size = at < 0 ? null : /background-size:([\d.]+)% ([\d.]+)%/.exec(css.slice(at)); if(!size){ missing += p.keys.length; return; }
@@ -109,6 +109,10 @@ function makeCtx(opts){
     await E.set('system');
     ok(!E.usesSheet() && !els.bwEmojiAtlas && E.html('🦦') === '🦦', 'System: no sheet, no stylesheet, plain emoji');
   }
+  // OPT3 (2026-12-31): a later part that cannot be had: its emoji come from the SVG file, the others stay on the sheet
+  { const {ctx} = makeCtx({sheetLoads: true, fail: 1}), E = ctx.EmojiStyle; await E.apply(); const ch = k=> String.fromCodePoint(...k.split('-').map(h=> parseInt(h, 16))), P = ctx.EMOJI_ATLAS.fluent.parts, k1 = P[1].keys.find(k=> !k.includes('-')), k0 = P[0].keys.find(k=> !k.includes('-'));
+    const a = E.html(ch(k1)); await new Promise(r=> setTimeout(r, 60)); const b = E.html(ch(k1));
+    ok(/ emo e-/.test(a) && !/ emo e-/.test(b) && /blob:svg/.test(b) && / emo e-/.test(E.html(ch(k0))), `part 1 fails: ${k1} is drawn from its SVG, ${k0} stays on the sheet`); }
   // no sheet in the build: the old SVG path
   for(const how of ['no sheet', 'sheet fails to load']){
     const {ctx} = makeCtx({sheetLoads: how !== 'sheet fails to load'}), E = ctx.EmojiStyle;

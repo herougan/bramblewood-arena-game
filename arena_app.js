@@ -450,14 +450,11 @@ function i18nHtmlText(seg){
 // textareas, selects, <svg>/<canvas>, contenteditable or .no-emoji. An emoji the set doesn't have stays the system one. Tooltips,
 // title= and SKILL_ICON text stay plain emoji (screen readers need text); the <img>'s alt holds the emoji, so restore() and
 // EmojiStyle.textOf(el) give the text back.
-// 2026-10-18 (Codex profiling: each emoji <img> was its own small SVG document, about 8 per card, laid out, painted and
-// re-rasterised on every frame; the biggest render cost left in the Codex and on the board and hand): each set also ships as
-// ONE sprite sheet, assets/emoji/<set>-atlas.webp (64 px cells, drawn from the same SVGs by tools/emoji/build_atlas.py at
-// assemble time). An emoji in the sheet is still an <img class="emoji tw-emoji emo e-<key>" alt="<emoji>">, so screen readers,
-// copy, restore(), textOf() and the translator see what they did, but its src is one shared 1x1 transparent GIF and the picture
-// is the sheet as its background (one decoded bitmap for the whole game, no SVG to lay out or rasterise). The sheet's
-// positions come from one generated stylesheet (#bwEmojiAtlas). With no sheet, a sheet that fails to load, or an emoji the
-// sheet lacks ("miss"), that emoji is drawn the old way from the SVG set file. EMOJI_ATLAS is filled by assemble_arena.py.
+// 2026-10-18 (Codex profiling: each emoji <img> was its own small SVG document, the biggest render cost in the Codex, the board and the hand): each set also ships as a sprite
+// sheet (64 px cells, tools/emoji/build_atlas.py), since 2026-12-31 (OPT3) cut in parts, the first screens' emoji first (tools/emoji/order.json). An emoji in it is still an
+// <img class="emoji tw-emoji emo e-<key>" alt="<emoji>"> (screen readers, copy, restore(), textOf() and the translator see what they did); its src is one shared 1x1 GIF and the
+// picture is its part of the sheet as the background, placed by the generated stylesheet #bwEmojiAtlas; the browser fetches a part when an emoji of it is drawn. No sheet, a part
+// that fails to load, or an emoji the sheet lacks ("miss"): that emoji is drawn from the SVG set file. EMOJI_ATLAS is filled by assemble_arena.py.
 var EMOJI_ATLAS = __EMOJI_ATLAS__;
 var EMOJI_STYLE_KEY = 'bramblewood_emoji_style';
 var EMOJI_SET_URLS = __EMOJI_SET_URLS__;
@@ -475,7 +472,10 @@ var EmojiStyle = (function(){
   let active = false, data = null, re = null, urls = {}, observer = null, loading = {};
   // 2026-10-18 (sprite sheet, see EMOJI_ATLAS): sheet = {idx: {key: cell}} of the active set, or null (every emoji its SVG).
   const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-  let sheet = null, sheetLoading = {}, sheetImgs = {};
+  let sheet = null, sheetLoading = {}, sheetImgs = {}, asked = null;
+  // OPT3 (2026-12-31): the first emoji of a later part asks for its picture; if it cannot be had, that part's emoji are drawn from the SVG file, as without a sheet
+  const need = k=>{ const n = sheet.part[k]; if(!n || asked.has(n)) return; asked.add(n); const a = EMOJI_ATLAS[active], i = new Image();
+    i.onerror = ()=>{ const p = a.parts[n]; if(!p || !p.keys.length) return; a.miss = (a.miss || []).concat(p.keys); unwatch(); restore(); active = false; drop(); setSheet(null); apply(); }; i.src = a.parts[n].url; };
   const loadSheet = set=>{
     const a = EMOJI_ATLAS && EMOJI_ATLAS[set];
     if(!a || !a.parts || !a.parts.length) return Promise.reject(new Error('no sheet'));
@@ -502,9 +502,9 @@ var EmojiStyle = (function(){
     if(!a){ if(st) st.remove(); sheet = null; return; }
     if(!st){ st = document.createElement('style'); st.id = 'bwEmojiAtlas'; document.head.appendChild(st); }
     st.textContent = sheetCss(a);
-    const miss = new Set(a.miss || []), idx = {};
-    a.parts.forEach(p=> p.keys.forEach((k, i)=>{ if(!miss.has(k)) idx[k] = i; }));
-    sheet = {idx};
+    const miss = new Set(a.miss || []), idx = {}, part = {}; asked = new Set();
+    a.parts.forEach((p, n)=> p.keys.forEach((k, i)=>{ if(!miss.has(k)){ idx[k] = i; part[k] = n; } }));
+    sheet = {idx, part};
   };
   // The set to draw: the sheet when there is one (plus the SVG file only for emoji the sheet missed), else the SVG file.
   const loadStyle = set=> loadSheet(set).then(a=>{
@@ -544,13 +544,13 @@ var EmojiStyle = (function(){
   };
   const imgFor = m=>{
     const k = keyOf(m), img = document.createElement('img'); img.alt = m; img.draggable = false;
-    if(sheet && sheet.idx[k] != null){ img.className = 'emoji tw-emoji emoji-' + active + ' emo e-' + k; img.src = BLANK; return img; } // 2026-10-18: from the sprite sheet
+    if(sheet && sheet.idx[k] != null){ need(k); img.className = 'emoji tw-emoji emoji-' + active + ' emo e-' + k; img.src = BLANK; return img; } // 2026-10-18: from the sprite sheet
     img.className = 'emoji tw-emoji emoji-' + active; img.decoding = 'sync'; img.src = srcOf(k); return img;
   };
   // The same as a string, for html() / htmlBlock().
   const imgHTML = m=>{
     const k = keyOf(m);
-    if(sheet && sheet.idx[k] != null) return `<img class="emoji tw-emoji emoji-${active} emo e-${k}" alt="${m}" draggable="false" src="${BLANK}">`;
+    if(sheet && sheet.idx[k] != null){ need(k); return `<img class="emoji tw-emoji emoji-${active} emo e-${k}" alt="${m}" draggable="false" src="${BLANK}">`; }
     return `<img class="emoji tw-emoji emoji-${active}" alt="${m}" draggable="false" decoding="sync" src="${srcOf(k)}">`;
   };
   const swapText = t=>{
@@ -10189,15 +10189,10 @@ function hallOfFameTabHTML(){
 // the browser's own native image-drag gesture from competing with the card-tile's own HTML5
 // drag-and-drop — without it, grabbing exactly on the art started an image drag instead of
 // (or on top of) picking the card up.
-// Art warm-up (2026-10-05 asset split): card art now loads from assets/ instead of living inside
-// the page. Board and hand tiles are rebuilt constantly, so once the page is idle every card's art
-// is fetched and decoded in the background; later tiles then paint from the warm cache instead of
-// flashing their plain background the first time a card shows up.
+// Art warm-up: card art loads from assets/; what the player is about to see is fetched and decoded once the page is idle, so a tile built later paints from the cache instead of
+// flashing its plain background (what: nearMapIds / warmCardArt below).
 const warmedArt = new Set();
-// 2026-11-19 (package PERF6): this used to fetch and decode all ~900 card paintings (13 MB) 1.5 s after load, whatever the connection: on a
-// phone it fought the first seconds of the game for bandwidth and decode time. Now the cards the player holds (collection, deck) warm first,
-// as before; the other cards warm 8 s later, and only on a connection that can afford them (no data-saver, not cellular, not 2g / 3g),
-// not while the tab is hidden. A card the warm-up skipped still paints from the network the first time a tile shows it.
+// false on a line that should not fetch ahead: data-saver, cellular, 2g / 3g
 function artWarmAffordsAll(){
   // no Network Information API (Safari, Firefox): a touch-first device is taken for a phone on mobile data, a mouse-first one for a desktop
   try{ const c = navigator.connection; if(!c) return !(window.matchMedia && matchMedia('(pointer: coarse)').matches); return !(c.saveData || c.type === 'cellular' || /(^|-)(2g|3g)$/.test(c.effectiveType || '')); }catch(e){ return true; }
@@ -10218,7 +10213,7 @@ function warmCardArt(){
       if(document.hidden){ setTimeout(()=> step(null), 5000); return; }
       if(typeof matchState !== 'undefined' && matchState && !matchState.over){ setTimeout(()=> step(null), 3000); return; } // 2026-12-05 (package PERF1205): no warm-up decoding during a fight (the fight preload has loaded what it shows; the trace showed about 300 image decodes a second beside the board)
       // 2026-12-05 (package PERF1205b, owner: "the lag starts the moment you enter the game"): the pass used to start every image the idle slice allowed (hundreds at once: 1.2 s of main-thread work in one second at 4x, ~9.5 s after load);
-      // now at most 6 decodes are in flight, 3-4 images a slice (the all-cards pass rests 160 ms between slices), and it stands still for 2 s after any tap / key / scroll, so a phone answers the player first
+      // now at most 6 decodes are in flight, 3-4 images a slice (the near maps' pass rests 160 ms between slices), and it stands still for 2 s after any tap / key / scroll, so a phone answers the player first
       if(performance.now() - warmLastInput < 2000){ setTimeout(()=> step(null), 700); return; }
       let n = 0;
       while(i < urls.length && warmInflight < 6 && n < (low ? 3 : 4) && (!deadline || deadline.timeRemaining() > 4)){
@@ -10226,7 +10221,7 @@ function warmCardArt(){
         const img = new Image(); img.decoding = 'async'; if(low) img.fetchPriority = 'low'; img.src = u;
         if(img.decode){ warmInflight++; img.decode().catch(()=>{}).then(()=>{ warmInflight--; }); }
       }
-      if(i < urls.length) (warmInflight >= 6 || low ? (f=> setTimeout(()=> idle(f), low ? 160 : 120)) : idle)(step); // the all-cards pass: 3 images, then 160 ms rest, then wait for an idle slice (about a 25% duty at 4x, ~70 s for 900)
+      if(i < urls.length) (warmInflight >= 6 || low ? (f=> setTimeout(()=> idle(f), low ? 160 : 120)) : idle)(step); // the near maps' pass: 3 images, then 160 ms rest, then wait for an idle slice
     };
     (window.requestIdleCallback || (f=> setTimeout(()=> f(null), 800)))(step);
   };

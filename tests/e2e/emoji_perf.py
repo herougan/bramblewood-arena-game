@@ -151,6 +151,7 @@ async def timing(b, rate):
 # text sizes on a blank page, drawn the old way (blob SVG <img>) and from the sheet, alternating; the renderer's own CPU time
 # (thread time in a trace: style, layout, paint, raster, image decode) for inserting them plus six repaints.
 ISO_SETUP = """async ({atlas, setUrl, BLANK})=>{
+  atlas = Object.assign({}, atlas, atlas.parts[0]); // OPT3 (2026-12-31): the sheet comes in parts
   await new Promise((r, j)=>{ const s = document.createElement('script'); s.src = setUrl; s.onload = r; s.onerror = j; document.head.appendChild(s); });
   const svgs = window.BW_EMOJI_SETS.fluent.emoji;
   const img = new Image(); img.src = atlas.url; await img.decode(); window.__keep = img;

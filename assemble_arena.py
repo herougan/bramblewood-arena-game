@@ -120,9 +120,7 @@ def _lossless(data):
 def asset_url(rel, data, mime="image/png"):
     if INLINE:
         return "data:%s;base64,%s" % (mime, base64.b64encode(data).decode("ascii"))
-    if rel.endswith(".png"):  # 2026-12-31 (OPT3): the same pixels as lossless WebP, about half the bytes for pixel art
-        w = _lossless(data)
-        if w: rel, data = rel[:-4] + ".webp", w
+    if rel.endswith(".png"): data = _lossless(data) or data  # 2026-12-31 (OPT3): the same pixels in WebP's lossless coding, about a quarter less. The name stays .png (a browser and PIL read the content, not the name), so saved art paths, open tabs and tools keep working
     path = ASSETS + rel
     os.makedirs(os.path.dirname(path), exist_ok=True)
     if not os.path.exists(path) or open(path, "rb").read() != data:
@@ -236,7 +234,7 @@ def emoji_atlases():
             for i, k in enumerate(keys):
                 j = ks.index(k); x, y = j % meta["cols"] * pt, j // meta["cols"] * pt; im.paste(sheet.crop((x, y, x + pt, y + pt)), (i % cols * pt, i // cols * pt))
             buf = io.BytesIO(); im.save(buf, "WEBP", lossless=True, quality=90, method=4)
-            meta["parts"].append({"url": asset_url("emoji/%s-atlas-%d.webp" % (name, n), buf.getvalue(), "image/webp"), "w": im.width, "h": im.height, "cols": cols, "keys": keys})
+            meta["parts"].append({"url": asset_url("emoji/%s-atlas-%d-%s.webp" % (name, n, hashlib.sha256(buf.getvalue()).hexdigest()[:8]), buf.getvalue(), "image/webp"), "w": im.width, "h": im.height, "cols": cols, "keys": keys})
         for k in ("hash", "set", "w", "h", "cols", "rows", "keys"): meta.pop(k, None)
         try:  # 2026-11-18 (UI60): per-emoji centring offsets, tools/emoji/offsets.json (tools/emoji/offsets.py); rebuilt when the sheet is newer
             _of = SCRATCH + "tools/emoji/offsets.json"

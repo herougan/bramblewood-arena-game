@@ -30,3 +30,4 @@ docs/queue.json.lock
 tools/agent/tmp-manifest.json
 tools/agent/tmp-manifest.json.lock
 .cache/
+/node_modules
