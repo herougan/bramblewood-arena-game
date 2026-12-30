@@ -42,6 +42,11 @@
 - 31 page pictures with numbered pins and a legend (`tools/ui/label.py`, one table per page in `tools/ui/label_pages.py`); the numbers of 12-24 kept. Nine comparison boards with our own grey wireframes, twenty card faces at 240 / 120 / 64 px, five changes before and after. Index: `docs/design/designs5-2026-12-30.md`.
   - Refers to: (a) Clash Royale, one Battle button and the timers on one screen · Magic, numbers in their own box · (b) Recognition rather than recall (Nielsen, 6) · Never colour alone (WCAG 1.4.1)
 - Measured: digits on a phone's board are about 9 px high, and a number a fight has changed is still white. Knowledge: `docs/knowledge/card-frame-design.md`, `ui-screens-card-games.md`.
+## 2026-12-30 Package VILLAGE1: the village as main menu (design, not built)
+- **Players:** nothing changes yet. A design (`docs/design/village1-2026-12-30.md`) and a clickable mock-up (`docs/design/village1-mock/index.html`): six places that open one by one from fights, four ages of the village, every celebration with its size and what gets none, a lantern where something can be collected.
+- **Refers to:** (a) Hearthstone Mercenaries, plots built one by one; Darkest Dungeon, home repaired by what you bring back · (b) Visibility of system status (Nielsen 1), Peak-end rule.
+- **Art and tools:** the kit's layout as small lists (`art/village/kit/layouts.json`), checked by `python3 tools/art/village_compose.py --check`.
+
 ## 2026-12-30 Package NAVMAP2: the way to the next map, one stage, a simpler bar
 - **Players, after the win that opens a map:** "Next: <map>" is back among the results' buttons and leads to the map. There, before anything else, it darkens and a lock opens over the next map's stop, which is the size of a fight. Tap it to travel. The new map's ribbon now also says what that win paid (its XP and Leaves, Gold Leaves if there were any). With reduced motion the stop is simply open and a message says the same.
   - Refers to: (a) Legends of Runeterra, one event as a short cinematic moment · (b) Staging and anticipation (Disney's 12 principles)
@@ -58,6 +63,9 @@
 - **Fixed:** opening the map no longer makes it jump for 0.2 s (the page-in animation moved the full-screen map).
 - **Design, not built:** the main menu inside the map (`docs/design/navmap2-2026-12-30.md`, a mock-up of the village; decision NAVMAP2-1).
 - **Code:** `mapGate*`, `mapPaid*`, `mapStageClass` in `arena_app.js`; `fxg-paid` in `bramblewood-fx-g.js`. Gone: `conquestAutoAdvanceTo`, FX.E's `nextMapUnlocked`, the map's Tier 2 row, each page's own bar width. Test: `tests/navmap2-2026-12-30.js`.
+## 2026-12-30 Package VILLAGEART1 - the village kit (owner 17:42: seams, cut-off pictures, colours)
+- Two ground pictures (wide 512x288, tall 384x688), 62 cut-out pieces (six places as plot, simple and grown; port, lighthouse, gate, well, stone circle and the rest), one 48-colour palette with the bars' creams and browns. Not wired into the game yet (`art/village/kit/README.md`).
+
 ## 2026-12-30 Package ART33 batch 1 - new PixelLab floors, backgrounds and the River Dolphin (owner item 25)
 - **Battle floors (top-down, wide):** Bramblewood Outskirts, Thistlewood, Pebble Beach, Gannet Cliffs, Caves & Alcoves, Savanna Reaches (Maps 0, 1, 2, 5, 9, 17).
 - **Backgrounds around the board:** new eye-level pictures for the same six maps.

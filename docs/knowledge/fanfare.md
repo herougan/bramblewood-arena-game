@@ -28,3 +28,7 @@
 
 ## Not found
 - No measured best length for such scenes. We time ours and watch skips once telemetry is on.
+
+## To read (found by search 2026-12-30, titles only, the text did not load: not findings yet)
+- How long is too long? Threads by players of Monster Hunter Now whose titles ask for faster or skippable after-hunt scenes ("15+ seconds total"): https://community.monsterhunternow.com/t/end-hunt-animations-and-rewards-screen-are-slow-15-seconds-total/27468 · https://community.monsterhunternow.com/t/after-hunt-animations-allow-skipping-improve-speed/74764
+- Is a mark without a number noticed? "Driven by notifications", a study of badge notifications: https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0270888 · "Beware Red Dot Blindness": https://www.braze.com/resources/articles/beware-red-dot-badging
