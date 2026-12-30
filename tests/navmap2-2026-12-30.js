@@ -76,7 +76,7 @@ async function browser(){
       ok(emb && Math.abs(emb[0]) < 60 && Math.abs(emb[1]) < 110, t + 'then the rank emblem pops out of the fight just won, not in a corner ' + JSON.stringify(emb));
       await pg.evaluate(()=>{ const o = document.getElementById('packOpenOverlay'); if(o) o.hidden = true; document.getElementById('mapGate').focus(); }); await pg.keyboard.press('Enter');
       await pg.waitForSelector('.fxg-paid', {state: 'attached', timeout: 15000}).catch(()=>{});
-      const arr = await pg.evaluate(()=> ({map: conquestSelectedMap === T.next, paid: [...document.querySelectorAll('.fxg-paid span')].map(x=> x.textContent.trim()), left: localStorage.getItem('bramblewood_map_paid_v1')}));
+      const arr = await pg.evaluate(()=> ({map: conquestSelectedMap === T.next && !document.querySelector('.fxe-banner, .res3-rank-fly') /* the old map's moments stay there */, paid: [...document.querySelectorAll('.fxg-paid span')].map(x=> x.textContent.trim()), left: localStorage.getItem('bramblewood_map_paid_v1')}));
       ok(arr.map && !arr.left && arr.paid.length === 2 && arr.paid[0].includes(String(paidReal.xp)) && arr.paid[1] === '+' + paidReal.gold, t + 'Enter on the stop travels there; the ribbon has the XP and Leaves really paid ' + JSON.stringify([arr, paidReal]));
       ok(!pg.errs.length, t + 'no page errors ' + pg.errs.slice(0, 2).join(' | ')); await pg.context().close();
     }

@@ -2994,7 +2994,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'e894913b79fc', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = '65f1d2d386e0', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -20033,7 +20033,7 @@ function mapGateUnlock(el){
     go(lock.querySelector('.mgl-shackle'), [{transform: 'none'}, {transform: 'translateY(-6px)', offset: .4}, {transform: 'translateY(-6px) rotate(38deg)'}], {duration: 380, delay: 940, easing: 'cubic-bezier(.3,1.6,.5,1)'}); snd('nodeUnlock', 940);
     go(lock, [{translate: '0 0', opacity: 1}, {translate: '0 34px', opacity: 0}], {duration: 380, delay: 1420, easing: 'ease-in'});
     go(el, [{scale: 1}, {scale: 1.28}, {scale: 1}], {duration: 460, delay: 1420, easing: 'ease-out'}); snd('unlockChime', 1420);
-    const skip = ()=> all.forEach(a=>{ try{ a.finish(); }catch(e){} }); lay.addEventListener('pointerdown', skip, {once: true, capture: true});
+    const skip = e=>{ if(!e.target.closest('.map-gate')) all.forEach(a=>{ try{ a.finish(); }catch(_){} }); };   lay.addEventListener('pointerdown', skip, {once: true, capture: true});
     await Promise.race([Promise.allSettled(all.map(a=> a.finished)), sleep(2600)]);
     lay.removeEventListener('pointerdown', skip, true); dark.remove(); lock.remove(); el.classList.remove('is-opening'); setDialogueFlag('gate:' + el.dataset.gate, true);
   })());
@@ -20043,6 +20043,7 @@ function mapGateWire(map, body, progress){
   el.addEventListener('click', ()=>{
     if(el.classList.contains('is-shut')){ denyShake(el); showToast(el.title, 'warn'); return; }
     if(document.querySelector('.rw-pack-fly')) return;
+    document.querySelectorAll('.fxe-banner, .res3-rank-fly').forEach(e=> e.remove());
     storyClearDock();
     setDialogueFlag('gate:' + id, true); let seen = []; try{ seen = JSON.parse(localStorage.getItem('bramblewood_maps_opened') || '[]'); }catch(e){}
     if(seen.includes(id)){ conquestPanTo(id, body, progress); return; }
