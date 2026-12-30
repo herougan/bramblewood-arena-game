@@ -11,6 +11,9 @@ const PIECES = __PIECES__, FILES = 'bw-files-v1', PAGE = 'bw-page-v1', WAIT_MS =
 const isPiece = p=> /^\/assets\/js\/|^\/page\d+\.[0-9a-f]+\.css$/.test(p);
 // The downloads happen at install, which holds nothing up; while a worker is activating the browser keeps the page's requests waiting, so activate only tidies.
 // A piece that cannot be had fails the install: the worker before it, its page and its pieces stay.
+// Writes and the game's server never pass through the worker (Chrome 123+): a save sent while the player goes to another page was lost on its way through it, and every
+// answer waited for the worker to wake. Other browsers: the fetch handler leaves them alone, and an unsent save goes out at the next start.
+self.addEventListener('install', e=>{ if(e.addRoutes) e.waitUntil(e.addRoutes([...['post', 'patch', 'put', 'delete'].map(m=> ({condition: {requestMethod: m}, source: 'network'})), {condition: {urlPattern: 'https://*.supabase.co/*'}, source: 'network'}]).catch(()=>{})); });
 self.addEventListener('install', e=> e.waitUntil((async()=>{ await take(PIECES); await keepPage(await fetch('/', {cache: 'no-cache'})); await self.skipWaiting(); })()));
 self.addEventListener('activate', e=> e.waitUntil((async()=>{
   if(self.registration.navigationPreload) await self.registration.navigationPreload.enable();
