@@ -12,8 +12,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 #fx{z-index:700}#dim{position:absolute;inset:0;z-index:690;background:#1a1420;opacity:0;pointer-events:none;transition:opacity .5s}#dim.on{opacity:.38}
 /* a place: the picture stands in the scene by its foot, its button and sign lie above every picture */
 .hit{position:absolute;z-index:800;left:calc(var(--x)*var(--k));top:calc(var(--y)*var(--k));width:calc(var(--w)*var(--k));height:calc(var(--h)*var(--k));padding:0}
-.sg{position:absolute;left:50%;top:calc(100% + 1px);height:32px;margin-left:-100px;width:200px;display:flex;justify-content:center;transform-origin:50% -10px}
-.sg>span{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:0 0 0 2px rgba(47,32,19,.55),0 3px 5px rgba(47,32,19,.45);font-size:15px;white-space:nowrap}
+.sg{position:absolute;left:50%;top:calc(100% + 1px);height:32px;margin-left:-100px;width:200px;display:flex;justify-content:center;transform-origin:50% -10px;pointer-events:none}
+.sg>span{pointer-events:auto;display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:0 0 0 2px rgba(47,32,19,.55),0 3px 5px rgba(47,32,19,.45);font-size:15px;white-space:nowrap}
 .hit:active .sg>span{transform:translateY(2px)}.is-plot .sg>span{background:#d8cdb8;color:#4d3a26;font-size:13px;height:28px}
 .lan{width:22px;height:26px;margin:-10px -6px 0 0;transform-origin:50% 0}
 .wood .sg>span{border-radius:6px;background:var(--wood);color:#fff6e4;box-shadow:inset 0 2px 0 #7d5a35,0 0 0 2px #2f2013,0 4px 5px rgba(47,32,19,.45)}.wood .is-plot .sg>span{background:#6b5236;color:#fff6e4}
@@ -104,7 +104,7 @@ const placePic = (k, v)=> k === 'gate' ? 'gate' : k === 'road' ? 'sign' : v === 
 const glow = (x, y, r, c = '')=> `<i class="at lt ${c}" style="--x:${x - r};--y:${y - r * .7};--w:${r * 2};--h:${r * 1.4};z-index:699"></i>`;
 function draw(o = {}){ // the scene from the state: a list of pictures, nothing else
   const v = $('#view'), wide = v.clientWidth > v.clientHeight, dpr = devicePixelRatio || 1; L = LAY[wide ? 'wide' : 'tall'];
-  K = Math.ceil(Math.max(v.clientWidth / L.w, v.clientHeight / L.h) * dpr - .02) / dpr; // a whole number of screen pixels for each art pixel, and always the whole window covered
+  K = Math.ceil(Math.max(v.clientWidth / L.w, v.clientHeight / L.h) * dpr - 1e-6) / dpr; // a whole number of screen pixels for each art pixel, and always the whole window covered
   const cl = (a, lo, hi)=> Math.max(lo, Math.min(hi, a)), dockTop = $('#dock').getBoundingClientRect().top - v.getBoundingClientRect().top;
   G.style.setProperty('--k', K + 'px'); W.style.cssText = `width:${L.w * K}px;height:${L.h * K}px;left:${Math.round(cl(v.clientWidth / 2 - L.focus * K, v.clientWidth - L.w * K, 0))}px;top:${Math.round(cl(dockTop - L.base * K, v.clientHeight - L.h * K, 0))}px`;
   let h = `<img class="at" alt="" src="${art(wide ? 'ground-wide' : 'ground-tall', S.night)}" style="--x:0;--y:0;--w:${L.w};--h:${L.h}">`, age = o.age ?? S.age;
@@ -137,7 +137,7 @@ function sheet(k){ const P = k === 'ages' ? null : PL[k], rows = P ? P.rows : AG
     return `<button class="row${off ? ' off' : ''}"${off ? ' aria-disabled="true"' : ''}><i>${off ? '🔒' : i}</i><span><b>${n}</b><small>${l}</small></span><em class="${lit ? 'lit' : ''}">${off ? 'Map ' + m : lit ? w + LAN : ''}</em></button>`; }).join(''); G.classList.add('open');
   $('.sheet').querySelectorAll('.cl').forEach(b=> b.onclick = ()=>{ (S.got ||= {})[b.dataset.j] = 1; cue('gold'); if(Object.keys(S.got).length === 2){ S.lit = S.lit.filter(x=> x !== k); bars(); draw(); } sheet(k); again($('.sheet').querySelectorAll('.job')[b.dataset.j].querySelector('i'), 'pop'); }); }
 $('#shade').onclick = ()=>{ G.classList.remove('open'); cue('uiBack'); }; $('#age').onclick = ()=> sheet('ages');
-function tap(k){ if(playing) return skip(); cue('woodKnock'); if(S.at[k] === 1) return S.ready === k ? opening(k) : 0; sheet(k); }
+function tap(k){ skip(); cue('woodKnock'); if(S.at[k] === 1) return S.ready === k ? opening(k) : 0; sheet(k); }
 // ---- moments: a list of [ms, step]; a tap ends it at once and the tap still does what it hit
 function run(steps, end){ skip(); const fin = ()=>{ timers.forEach(clearTimeout); timers = []; playing = null; end(); }; if(calm || Q.has('still')){ steps.filter(s=> s[2]).forEach(s=> cue(s[2])); end(true); return; } playing = fin; steps.forEach(([ms, f, c])=> timers.push(setTimeout(()=>{ if(c) cue(c); f && f(); }, ms))); timers.push(setTimeout(fin, steps.at(-1)[0])); }
 function skip(){ if(playing) playing(); } $('#view').onclick = skip;
