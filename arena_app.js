@@ -12264,11 +12264,23 @@ function noteSpawnOrigins(events){
 function ui14NoteArrivalSpawns(events){
   const per = {}; // the k-th Brood token of one parent: its egg hops a beat later
   (events || []).forEach(ev=>{
+    if(musterFromHand(ev)) return; // SKILLS3
     if(!ev || ev.type !== 'spawn' || ev.cause !== 'triggerSpawn' || ev.nearUid == null) return;
     (ev.uids || []).forEach(u=>{ if(u == null) return; const key = String(u), cur = pendingEntranceOrigins.get(key);
       if(ev.kind === 'brood'){ const k = per[ev.nearUid] = (per[ev.nearUid] == null ? 0 : per[ev.nearUid] + 1); pendingEntranceOrigins.set(key, {kind: 'brood', lazyFrom: ev.nearUid, rotate: 0, n: k}); }
       else if(!cur || (ev.kind === 'bulwark' && cur.kind !== 'rise')) pendingEntranceOrigins.set(key, {kind: ev.kind === 'bulwark' ? 'rise' : 'spawn' /* 2026-11-12 (FX6) */, lazyFrom: ev.nearUid, rotate: Math.random()*16 - 8}); });
   });
+}
+// SKILLS3 (2026-12-30, owner: "Muster - bring card from hand"): a mustered card flies up from its place in your hand as a played one, keeping its look; one from
+// the enemy's hand (not on the screen) comes out of its bramble. True for a muster: the callers skip the jump out of the spawner.
+function musterFromHand(ev){
+  const m = matchState, u = ev && ev.type === 'spawn' && ev.kind === 'muster' ? (ev.uids || [])[0] : null; if(!m || u == null) return false;
+  if((ev.side === 'A' ? 1 : 2) === localPid(m)) try{ carryCardLook(m, ev.handUid, u, ev.defId); }catch(e){}
+  const t = document.querySelector(`.card-tile[data-handuid="${ev.handUid}"]`), r = t && t.getBoundingClientRect();
+  const o = r && r.width ? {x: r.left + r.width/2, y: r.top + r.height/2, kind: 'hand', fromTile: true, w: r.width} : spawnerOrigin({side: ev.side});
+  if(o) pendingEntranceOrigins.set(String(u), o);
+  if(t) try{ renderHand(); }catch(e){}
+  return true;
 }
 function resolveLazyOrigin(o){
   if(!o || o.lazyFrom == null || o.x != null) return o;
@@ -47948,7 +47960,7 @@ function isShinyUnit(m, c, pid){
   return !!(d && !d.token && cardLookOf(m, c.uid, c.defId) === 'shiny'); // 2026-10-16: only the copy that is Shiny (was: any Shiny copy owned)
 }
 function noteShinySpawn(m, ev){
-  if(!m) return;
+  if(!m || ev.kind === 'muster') return; // SKILLS3: a mustered card has its own look
   const src = ev.nearUid != null ? ev.nearUid : ev.fromUid;
   if(src == null) return;
   const mine = ev.side === (localPid(m)===1 ? 'A' : 'B');
@@ -52044,7 +52056,8 @@ async function resolveRoundCore(opts){
         // before renderBoard() below wipes and rebuilds this row's whole innerHTML (destroying
         // that element) — as each new token's entrance origin. See pendingEntranceOrigins' own
         // declaration comment for how the entrance timeline consumes this.
-        if((ev.cause==='onAttackedSpawn' || ev.cause==='triggerSpawn') && ev.nearUid!=null){
+        if(musterFromHand(ev)){ /* SKILLS3: out of the hand, not of the unit that called it */ }
+        else if((ev.cause==='onAttackedSpawn' || ev.cause==='triggerSpawn') && ev.nearUid!=null){
           const originEl = boardCardEl(ev.nearUid);
           if(originEl){
             const r = originEl.getBoundingClientRect();
@@ -59503,7 +59516,7 @@ function eighthPassVfx(ev){
   if(ev.type === 'curseTick' && skillFxOnce('curse' + ev.uid)){ const t = el(ev.uid); if(t) F.curseDrain(t); }
   if(ev.type === 'frenzy' && !(ev.desperado && window.FX && FX.V && FX.V.lastStand) /* 2026-12-09 (package VFXG): Desperado's last stand replaces Frenzy's 💢 (and its tile filter) */ && !(ev.coffee && window.FX && FX.V && FX.V.coffeeJolt) /* VFXH: Coffee's cup */ && skillFxOnce('frenzy' + ev.attUid)){ const t = el(ev.attUid); if(t) F.rageFlare(t); }
   if(ev.type === 'gash' && F.bleedDrip && !(window.FX && FX.V && FX.V.owns && FX.V.owns(ev))){ const t = el(ev.targetUid); if(t) F.bleedDrip(t); }           // reused: Gash's opening cut; 2026-11-27 (VFX2): FX.V.gashBleed instead
-  if(ev.type === 'spawn' && ev.cause !== 'shieldCall' && ev.kind !== 'bloom' /* BL: its own bloom */ && ev.kind !== 'bulwark' /* FX6: it rises, no portal */ && ev.kind !== 'brood' /* FX10: silk (SkillFX.broodDrop) */ && !(ev.fossil && fx1206Draws()) /* FX1206: a Fossil is dug up, no portal */ && !(window.FX && FX.C && FX.C.ownsSpawn && FX.C.ownsSpawn(ev)) && !(window.FX && FX.V && FX.V.owns && FX.V.owns(ev)) /* 2026-11-27 (VFX2): Progeny / Offspring burst from a brood pod (FX.V.broodBurst) */){ const uids = (ev.uids || (ev.placements||[]).map(p=> p.uid) || []).slice(0, 4);
+  if(ev.type === 'spawn' && ev.cause !== 'shieldCall' && ev.kind !== 'bloom' /* BL: its own bloom */ && ev.kind !== 'bulwark' /* FX6: it rises, no portal */ && ev.kind !== 'brood' /* FX10: silk (SkillFX.broodDrop) */ && ev.kind !== 'muster' /* SKILLS3: it comes from the hand */ && !(ev.fossil && fx1206Draws()) /* FX1206: a Fossil is dug up, no portal */ && !(window.FX && FX.C && FX.C.ownsSpawn && FX.C.ownsSpawn(ev)) && !(window.FX && FX.V && FX.V.owns && FX.V.owns(ev)) /* 2026-11-27 (VFX2): Progeny / Offspring burst from a brood pod (FX.V.broodBurst) */){ const uids = (ev.uids || (ev.placements||[]).map(p=> p.uid) || []).slice(0, 4);
     // 2026-10-25 (package FIX3, F5, owner #17: "cards played disappear then appear again at the end of the round - no it's just tokens"): the
     // portal pops the new token's tile from 30% opacity, 140 ms (+60 per token) after the spawn, when the token has already landed at full
     // opacity: it showed, dropped to 30% and faded back in (seen headless: a 145-170 ms dip on a Brood token). The portal now plays over the
@@ -63052,7 +63065,7 @@ function renderVfxForEvent(ev){
   // that changed slot, including this one — so this just needs its own light cue.
   if(ev.type==='collapseIn'){ SoundKit.shift(); }
   if(ev.type==='spawn' && ev.kind==='bloom'){ try{ bloomCopyVfx(ev.nearUid, ev.uids && ev.uids[0]); }catch(e){} } // BL (2026-10-23): the copy blooms in (no summon portal)
-  if(ev.type==='spawn'){ if(ev.cause==='shieldCall'){ try{ SoundKit.shieldDrop(); }catch(e){} setTimeout(()=>{ const el = boardCardEl(ev.uids && ev.uids[0]); if(el){ try{ if(window.SkillFX && SkillFX.shieldDrop) SkillFX.shieldDrop(el); }catch(e){} try{ floatText(el, '🛡️ Shield Call', 'buff'); }catch(e){} } }, 60); } else if(ev.kind === 'bulwark') SoundKit.constructTone(); /* 2026-11-12 (FX6) */ else if(ev.kind === 'brood') SoundKit.silkDrop(); /* 2026-11-13 (FX10) */ else SoundKit.buzz();
+  if(ev.type==='spawn'){ if(ev.cause==='shieldCall'){ try{ SoundKit.shieldDrop(); }catch(e){} setTimeout(()=>{ const el = boardCardEl(ev.uids && ev.uids[0]); if(el){ try{ if(window.SkillFX && SkillFX.shieldDrop) SkillFX.shieldDrop(el); }catch(e){} try{ floatText(el, '🛡️ Shield Call', 'buff'); }catch(e){} } }, 60); } else if(ev.kind === 'bulwark') SoundKit.constructTone(); /* 2026-11-12 (FX6) */ else if(ev.kind === 'brood') SoundKit.silkDrop(); /* 2026-11-13 (FX10) */ else if(ev.kind === 'muster'){ SoundKit.play(); const el = ev.byUid != null && boardCardEl(ev.byUid); if(el) try{ floatText(el, '🎺 ' + TX('ui.act-muster'), 'buff'); }catch(e){} } /* SKILLS3 */ else SoundKit.buzz();
     if(ev.cause === 'onDeathSpawn' && ev.kind !== 'crystal' && ev.kind !== 'relic'){ const u0 = (ev.placements && ev.placements[0] && ev.placements[0].uid) != null ? ev.placements[0].uid : (ev.uids || [])[0]; /* FX6: Spawn on death: bugs crawl out of the first token */ if(u0 != null) setTimeout(()=>{ try{ bugCrawlVfx(boardCardEl(u0)); }catch(e){} }, 200); } }
   // Floating-number coverage audit (2026-09-18, "every action that changes a number... should
   // get a floating number"): Gold/Grace generation from a card's passive effect (onSpawnGold,
