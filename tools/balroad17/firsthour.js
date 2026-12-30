@@ -4,6 +4,7 @@
 // (tools/road4160c/trials.js' rules), Shield down, the bramble's Health down to 55% of its own (the story floor of GUESTDECK2). Seed 7300; accept on 9100.
 //   node tools/balroad17/firsthour.js --picks picks.json --fights 1-5,1-4 [--rounds 4] [--secs 420] [--worker i/n]
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
 const T = require('../road4160c/trials.js'), R = T.rules(), G = R.G, BG = require('./beginner.js').set(), PF = path.resolve(arg('picks')), SEED = 7300, [wi, wn] = arg('worker', '0/1').split('/').map(Number), end = Date.now() + 1000 * +arg('secs', 420);
 const load = () => (fs.existsSync(PF) ? JSON.parse(fs.readFileSync(PF, 'utf8')) : {}), save = (k, v) => { const o = load(); o[k] = v; fs.writeFileSync(PF + '.' + wi, JSON.stringify(o, null, 1)); fs.renameSync(PF + '.' + wi, PF); };

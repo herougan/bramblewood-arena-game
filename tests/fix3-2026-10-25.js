@@ -89,7 +89,7 @@ function literal(decl){ const a = src.indexOf('\n' + decl); let i = src.indexOf(
 { const f = fnSrc('proMapNodesHTML'); ok(/perRow = Math\.max\(3, /.test(f) && /const col = i % perRow, row = Math\.floor\(i \/ perRow\);/.test(f), 'Admin\'s PRO nodes wrap onto more lines inside the map'); }
 
 // ---------------- F4: a loss or draw gives 1 XP ----------------
-{ ok(/if\(m\.winner!==1 && QUEST_COUNTING_MODES\.has\(m\.mode\) && !m\.towerReplay && !m\.rewardDuplicate && !m\.proFight && !m\.adminTest\) awardXp\(1\);/.test(src), 'F4. a lost or drawn fight gives 1 XP, never on a free replay, a paid-out fight, a PRO fight or an admin test');
+{ ok(/if\(m\.winner!==1 && QUEST_COUNTING_MODES\.has\(m\.mode\) && !m\.towerReplay && !m\.rewardDuplicate && !m\.proFight && !m\.adminTest(?: && !m\.freeRetry \/\*[^*]*\*\/)?\) awardXp\(1\);/ /* 2026-12-30: FIRSTHOUR1's free second try pays nothing when lost */.test(src), 'F4. a lost or drawn fight gives 1 XP, never on a free replay, a paid-out fight, a PRO fight or an admin test');
   ok(/if\(res\.winner===1\)\{ bumpQuestCounter\('wins', 1\); awardXp\(3\); \} else awardXp\(1\);/.test(fnSrc('abFight')), 'F4. the auto-battler too'); }
 
 // ---------------- F6 / texts ----------------

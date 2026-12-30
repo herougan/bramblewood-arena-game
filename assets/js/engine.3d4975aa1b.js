@@ -25698,7 +25698,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=d6616cd012", "es": "assets/lang/es.js?v=eaf30dfae9", "fr": "assets/lang/fr.js?v=36b6439675", "id": "assets/lang/id.js?v=2a483df090", "it": "assets/lang/it.js?v=29ad5a6070", "ja": "assets/lang/ja.js?v=21ed394650", "ko": "assets/lang/ko.js?v=dbed3746e9", "pt": "assets/lang/pt.js?v=45a95a4797", "ta": "assets/lang/ta.js?v=06f3a38278", "tl": "assets/lang/tl.js?v=2e8c235b8f", "zh-Hans": "assets/lang/zh-Hans.js?v=a0212dbe6c", "zh-Hant": "assets/lang/zh-Hant.js?v=e29f31c062"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=6c4bf71cc2", "es": "assets/lang/es.js?v=c65c98afd7", "fr": "assets/lang/fr.js?v=6d363c46da", "id": "assets/lang/id.js?v=5d74a446c2", "it": "assets/lang/it.js?v=16a316a3d5", "ja": "assets/lang/ja.js?v=62614a3122", "ko": "assets/lang/ko.js?v=d209f0a41c", "pt": "assets/lang/pt.js?v=8895efb947", "ta": "assets/lang/ta.js?v=97f5d3a972", "tl": "assets/lang/tl.js?v=41e8a78f7c", "zh-Hans": "assets/lang/zh-Hans.js?v=2f0046617c", "zh-Hant": "assets/lang/zh-Hant.js?v=62e8161af6"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31610,7 +31610,7 @@ const TEXT =  {
   "results.fh1-early": "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.",
   "results.fh1-close": "So close! Bring out your leader early: it fights every round it is on the field.",
   "results.fh1-far": "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.",
-  "ui.fh1-speed-when": "⏩ Faster play opens when you win a skirmish on Map 1.",
+  "ui.fh1-speed-when": "⏩ Faster play opens when you win a fight on Map 1.",
   "ui.exl-choose": "Choose a power",
   "ui.exl-choose-d": "Fight for it. It is yours, win or lose.",
   "ui.exl-d-lab": "Experiments that change your cards.",

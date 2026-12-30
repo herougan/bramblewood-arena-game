@@ -1,5 +1,5 @@
 function expQuestClaim(key){ const P = BramblewoodExProgress, p = P.parse((()=>{ try{ return localStorage.getItem(P.KEY); }catch(e){ return null; } })()), got = P.questClaim(p, dungeonDayIndex(), key); if(!got) return null;
-  try{ localStorage.setItem(P.KEY, JSON.stringify(p)); }catch(e){} expCosSync(p); try{ SoundKit.rewardClaim(); }catch(e){} showToast('+' + got.xp + ' XP' + (got.levelTo > got.levelFrom ? ' · ' + TX('ui.ex5-lv', {n: got.levelTo}) : ''), 'good'); return got; }
+  try{ localStorage.setItem(P.KEY, JSON.stringify(p)); }catch(e){} expCosSync(p); try{ SoundKit.rewardClaim(); }catch(e){} showToast('+' + got.xp + (' ' + TX('results.raid-claim-xp')) + (got.levelTo > got.levelFrom ? ' · ' + TX('ui.ex5-lv', {n: got.levelTo}) : ''), 'good'); return got; }
 function expeditionPickOk(id){ const base = referenceBaseDefs(); return typeof id === 'string' && id !== HERO_ID && Object.prototype.hasOwnProperty.call(base, id) && BramblewoodRogue.offerable(base[id]); }
 function expeditionClaimPick(i){
   let id = null;

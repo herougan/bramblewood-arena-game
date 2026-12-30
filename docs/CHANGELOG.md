@@ -3,6 +3,11 @@
 - **Renamed:** the old skill Muster ("your side has N or more units", on no card) is Full Ranks.
 - **Prices:** On Emerge, any unit 5.7 (measured 4.7, range 3.7 to 5.6; it helps a deck of big cards twice as much), any one narrowing condition 3.7 (measured: Wait at most 2 4.3, Cost at most 1 3.1, a Bird 2.1), the enemy musters -2.4 (measured -2.4). The last two are still wide.
 - **Code:** `musterOne`, `musterFits`, trigger `onPlay` in the engine; `musterWhat` and the condition fields in the editor; `tests/lib/app-registry.js` builds the page's trigger and action tables for tests. No road fight and no golden result moves. Decisions SKILLS2-6, MUSTER-1 (DONE), MUSTER-2 (three cards, waiting). Design: `docs/design/skills3-2026-12-30.md`. Test: `tests/skills3-2026-12-30.js`.
+## 2026-12-30 Release check fixes
+- The sign-in banner's two buttons sit side by side on a phone, and stack in a language whose words are too long.
+- "Faster play opens when you win a fight on Map 1" (was "a skirmish"), in 12 languages.
+- Tests: 10 pins moved to FIRSTHOUR1's free second try, SKILLS2's folded actions and MAPCARDS3's pills; the reference check skips the beginner deck; the Lab entry of the removed "next map" trail is gone; 11 playtest pictures are WebP.
+
 ## 2026-12-30 Package EXLOOK2: the Expedition as its own game (your 12-27 points A7, A10, A11, A12)
 - **The path map:** centred at every size, only powers and the boss on it, no Fight icon and no legend under it. Hover, focus or a first tap says in a few words what a stop is; hold Shift (or "?" on touch) for the legend. Every stop is a fight against another saved army; its power is yours, won or lost, right after it.
 - **Before a match:** the rival's army and the power that waits, then a coin flip with both leaders' faces: that side strikes first in round 1.
