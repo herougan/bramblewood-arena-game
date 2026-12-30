@@ -78,7 +78,7 @@ const PAGES = [
     await pg.evaluate(()=> homeGo('play', 'expedition')); await pg.waitForTimeout(700);
     for(const [name, js, wait, keep] of PAGES){ if(!ONLY.test(name)) continue;
       try{ await pg.emulateMedia({reducedMotion: keep === 2 ? 'no-preference' : 'reduce'}); if(keep !== 1) await pg.evaluate(()=>{ if(matchState){ matchState = null; try{ clearResumeSnapshot(); }catch(e){} document.querySelectorAll('.winloss-overlay').forEach(x=> x.remove()); currentTab = 'play'; renderPlay(); } });
-        const ok = await pg.evaluate(js); if(!ok){ console.log(w, name, '- not in this build'); continue; }
+        const ok = await pg.evaluate(js); if(!ok){ console.log(w, name, '- not in this build (on screen: ' + await pg.evaluate(()=>{ const e = document.querySelector('#playSubBody .ex'); return e ? e.dataset.screen + ' ' + e.innerText.replace(/\s+/g, ' ').slice(0, 160) : 'none'; }) + ')'); continue; }
         await pg.waitForTimeout(wait || 350); await pg.evaluate(()=> window.scrollTo(0, 0)); await pg.screenshot({path: path.join(OUT, w + '-' + name.replace(/[^a-z0-9]+/gi, '-') + '.png')});
       }catch(e){ bad++; console.log(w, name, '! ' + String(e).split('\n')[0].slice(0, 220)); } }
     await pg.close(); }
