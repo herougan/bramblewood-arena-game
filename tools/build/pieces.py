@@ -4,7 +4,7 @@ named by their content:
   page<i>.<hash>.css              the style blocks, beside index.html: a relative url() passed through a custom property resolves against the
                                   sheet that uses it, so a sheet in a folder loses the picture. Rules whose custom properties hold a url() stay
                                   inline: ui preload reads them through cssRules, which file:// refuses for a linked sheet
-  assets/js/lib-*.<hash>.js       GSAP, Flip, Supabase
+  assets/js/lib-*.<hash>.js       GSAP, Flip, the database library ("lib-cloud": no vendor word a blocker would match)
   assets/js/engine / core / fx / ui / texts / screens.<hash>.js   the engine block, cut where one source file ends and the next begins
   assets/js/cards / tables.<hash>.js   the app's baked JSON, read with JSON.parse (cheaper than script)
   assets/js/appf<nn>.<hash>.js    the app's top-level functions, a file per hash of the name (tools/build/chunk_app.js): one changed function, one file

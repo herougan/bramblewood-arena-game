@@ -860,7 +860,7 @@ if not INLINE:
     _h = out.index('<script id="bwEngineBlock"')
     _head = pieces.styles_out(out[:_h], _css_asset)
     out = _head + out[_h:]
-    for _ln, _lt in (("lib-gsap", gsap_src), ("lib-flip", gsap_flip_src), ("lib-supabase", supabase_src)):
+    for _ln, _lt in (("lib-gsap", gsap_src), ("lib-flip", gsap_flip_src), ("lib-cloud", supabase_src)):  # 2026-12-31 (OPT1): not "supabase" in the file name: a filter or a test that blocks that word must not lose the library
         _whole = "<script>\n%s\n</script>" % _lt
         if out.count(_whole) != 1: raise SystemExit("OPT1: the %s script block is not where it was" % _ln)
         out = out.replace(_whole, pieces.tag(_js_asset(_ln, _lt)))

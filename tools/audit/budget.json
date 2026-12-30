@@ -31,7 +31,7 @@
   "assets/js/ui": 21530,
   "assets/js/lib-gsap": 72435,
   "assets/js/lib-flip": 25013,
-  "assets/js/lib-supabase": 218318
+  "assets/js/lib-cloud": 218318
  },
  "appMovedIn": {
   "_about": "2026-12-24 (TESTDEBT5): bytes of engine-script code that later packages moved to the end of the app script (each the engine's shrink at its move); audit2's 'app is lowered' check takes them off",
