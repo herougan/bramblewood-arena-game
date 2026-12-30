@@ -1952,7 +1952,6 @@
  "Picked both": "両方を選んだ場合",
  "Picked Hummingbirds": "ハチドリを選んだ場合",
  "Picked Otters": "カワウソを選んだ場合",
- "Picking up your unfinished match where you left off.": "中断した試合を続きから再開します。",
  "Pickpocket": "スリ",
  "Pike Lancer": "カワカマス槍兵",
  "Pill Bug": "ダンゴムシ",
@@ -7409,5 +7408,13 @@
  "And that light over the desert? That's not the moon. The moon's behind us.": "砂漠の上のあの光？　月じゃないよ。月なら、うしろにある。",
  "Story so far": "これまでの物語",
  "Tap a moment to see it again.": "場面をタップすると、もう一度見られます。",
- "Short scenes": "短い場面"
+ "Short scenes": "短い場面",
+ "Let go over the board to play this card.": "盤の上で離すとこのカードを出せます。",
+ "The round is still playing. Try again in a moment.": "ラウンドの途中です。少し待ってからもう一度。",
+ "No free slot for this card in your row.": "あなたの列にこのカードを置ける空きがありません。",
+ "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.": "序盤で押し切られました。毎ラウンド1枚出し、いちばん丈夫なカードを相手の最強の正面に置こう。",
+ "So close! Bring out your leader early: it fights every round it is on the field.": "あと少し！リーダーは早めに出そう。場にいる間、毎ラウンド戦います。",
+ "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "カードは相手のいばらにほとんど届かなかった。正面に敵がいないユニットはいばらを攻撃します。列の端を試そう。",
+ "Faster play opens when you win a skirmish on Map 1.": "マップ1の小競り合いに勝つと、早送りが使えます。",
+ "Back in your fight, at round {n}. A round you left midway starts over.": "戦闘に戻りました（ラウンド {n}）。途中で離れたラウンドは最初からです。"
 }

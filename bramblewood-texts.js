@@ -691,7 +691,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "results.mvp-damage": "· MVP {v1} {v2} ({mvpDamage} damage)",
   "results.watch-the-fight": "▶ Watch the fight",
   "dialog.no-saved-async-arena-match-found": "No saved Async Arena match found.",
-  "toast.picking-up-your-unfinished-match-where": "▶️ Picking up your unfinished match where you left off.",
+  "toast.picking-up-your-unfinished-match-where": "▶️ Back in your fight, at round {n}. A round you left midway starts over.",
   "toast.the-tutorial-marker-can-t-require": "The tutorial marker can’t require anything.",
   "toast.that-would-make-a-loop-already": "That would make a loop: {name} already comes after {name2}.",
   "toast.no-longer-unlocks": "✂ no longer unlocks",
@@ -5808,7 +5808,14 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.rank2-month": "New month: {a} to {b}",
   "ui.rank2-month-place": "New month: {a} to new placement",
   "ui.rank2-live": "Ranked Live does not change your rank yet",
-  "ui.rb2-how-turns": "Each part has a turn limit. Run out and the run ends."
+  "ui.rb2-how-turns": "Each part has a turn limit. Run out and the run ends.",
+  "ui.fh1-drop-board": "Let go over the board to play this card.",
+  "ui.fh1-drop-wait": "The round is still playing. Try again in a moment.",
+  "ui.fh1-row-full": "No free slot for this card in your row.",
+  "results.fh1-early": "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.",
+  "results.fh1-close": "So close! Bring out your leader early: it fights every round it is on the field.",
+  "results.fh1-far": "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.",
+  "ui.fh1-speed-when": "⏩ Faster play opens when you win a skirmish on Map 1."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 function TX(key, vars){

@@ -1,3 +1,11 @@
+## 2026-12-25 Package FIRSTHOUR1: the first hour, after the simulated playtest (PT1-2, 3, 5-10)
+- **Dropping a card:** let go anywhere on the board and the card goes to the nearest free slot (before: only your row's own band took it; 416 drops bounced back unsaid). On a phone the board pulls back while you hold a card, so both open ends are in view. A drop that cannot count says why in one line. The leader too.
+- **Defeat:** "Rework my deck" is there as soon as the Camp can be opened, and opens it. Before that the tip is about play, not decks. The Camp opens after 0-1 and 0-2, as the Map 0 hint says (the layout file made it wait for 0-3; decision FIRSTHOUR1-2).
+- **Free retries on Maps 0-1:** a fight you lost costs no Energy until you win it or Map 1's boss falls. A lost free try pays nothing (decision FIRSTHOUR1-1).
+- **Keyboard:** the leader has a Tab stop (Enter summons it), and Enter on a slot plays into that slot, so Tutorial II can be finished without a mouse.
+- **Speed button:** looks closed and says when it opens. **Camp:** its button lights up together with "unlocked". **Coming back to a fight** names the round.
+- **Language:** a new player starts in the browser's language (12 packs); a language button on the title. Anyone with a save keeps his.
+- **Code:** `boardDrag` / `dragToRow`, `holdFrameIn`, `freeRetry`, `browserLang`. Texts: `tools/i18n_2026_12_25_firsthour1.py` (tl, ta, ja, ko are drafts). Test: `tests/firsthour1-2026-12-25.js`.
 ## 2026-12-25 Package STORY2: "Where did the river go?", a story along the road
 - **Players:** the road has a story now. Both armies swear the other stole the border river; Captain Swiftpaw and Warlord Vesper go looking for it. A line or two on every 3rd map after your second win, a big scene over a picture of the place on every 7th once its last fight is cleared (Maps 3-49, 60 lines). It never plays before a fight, and Codex, Maps has "Story so far" to see any beat again.
 - **Setting:** Story scenes: All lines, Short scenes (was "First line": big scenes only, 2 lines) or Off. An older save gets only the next beat ahead; the ones behind are in the list.
