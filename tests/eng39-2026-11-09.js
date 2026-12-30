@@ -178,11 +178,11 @@ ok(/STATUS_KEYWORDS\.push\(\{k:'exploit', re:\/\\b\(exploit/.test(app) && !/\{k:
   const ctx = {eng35Lib: ()=> SPL, SKILL_DEFS: DEFS, TX: k=> k === 'ui.eng39-version' ? 'Version' : k, escapeHtml: s=> String(s), escapeAttr: s=> String(s)};
   ctx.emStateOf = ()=> 'car'; /* EDITMAP1: the colour by map */ vm.createContext(ctx); vm.runInContext(src + '\nthis.api = {eng39KindSelectHTML, eng39KindOf};', ctx);
   const h1 = ctx.api.eng39KindSelectHTML({key: 'weaken'}, 3), h2 = ctx.api.eng39KindSelectHTML({key: 'speed'}, 0), h3 = ctx.api.eng39KindSelectHTML({key: 'flying'}, 0);
-  ok(/data-sk="twin" data-i="3"/.test(h1) && /<option value="daunt" >Daunt<\/option>/.test(h1) && /<option value="weaken" selected>Weaken \(lasts lasting\)<\/option>/.test(h1) && /Stench \(lasts washed\)/.test(h1), 'a Weaken row: Version Daunt / Weaken (lasts lasting) / Stench (lasts washed), Weaken picked');
+  ok(/data-sk="twin" data-i="3"/.test(h1) && /<option [^>]*value="daunt" >Daunt<\/option>/.test(h1) && /<option [^>]*value="weaken" selected>Weaken \(lasts lasting\)<\/option>/.test(h1) && /Stench \(lasts washed\)/.test(h1), 'a Weaken row: Version Daunt / Weaken (lasts lasting) / Stench (lasts washed), Weaken picked');
   ok(/Blitz \(kind blitz\)/.test(h2) && !/swift/.test(h2) && h3 === '', 'Speed offers Blitz, not the hidden Swift; a plain skill has no Version field');
   ctx.SKILL_DEFS.push({key: 'arrow', label: 'Arrow'}, {key: 'fireBolt', label: 'Fire Bolt'}, {key: 'fireArrow', label: 'Fire Arrow'});
   const h4 = ctx.api.eng39KindSelectHTML({key: 'fireBolt'}, 1);
-  ok(/<option value="fireBolt" selected>Fire Bolt \(type fire · form bolt\)<\/option>/.test(h4) && /Fire Arrow \(type fire\)/.test(h4) && /<option value="arrow" >Arrow/.test(h4), 'a Fire Bolt row: Version Arrow / Fire Arrow (type fire) / Fire Bolt (type fire · form bolt)'); }
+  ok(/<option [^>]*value="fireBolt" selected>Fire Bolt \(type fire · form bolt\)<\/option>/.test(h4) && /Fire Arrow \(type fire\)/.test(h4) && /<option [^>]*value="arrow" >Arrow/.test(h4), 'a Fire Bolt row: Version Arrow / Fire Arrow (type fire) / Fire Bolt (type fire · form bolt)'); }
 { const i = app.indexOf('// ENG39 (owner 2026-11-09 23:05 on ENG35-4'), j = app.indexOf('function skillRowHTML(', i); const src = app.slice(i, j);
   ok(i > 0 && /function eng39BrambleBoxHTML/.test(src), 'the Bramble box block sits before skillRowHTML');
   const ctx = {EN6_BRAMBLE_APP: {arrowBramble: {base: 'arrow'}, fireArrowBramble: {base: 'fireArrow'}, fireBoltBramble: {base: 'fireBolt'}}, editingCard: {effects: {flying: true, arrowBramble: true, arrow: 2}}, TX: k=> k === 'ui.eng39-bramble' ? 'Bramble' : k, escapeHtml: s=> String(s), escapeAttr: s=> String(s)};
