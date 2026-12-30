@@ -1572,7 +1572,9 @@ const ACTIVE_PRESETS = [
 // SKILLS2 (2026-12-30, owner item 24: "Remove unecessary triggers"; docs/design/skills2-2026-12-30.md a): retired ones no card uses are off the editor, the Codex
 // and the hub; an old card with one still reads and plays. On Hit, On Round Start and On Kill (Creature) read as their survivors (bramblewood-skillparams.js).
 const TRIGGER_DEFS = [
-  {key:'onSpawn', label:'On Emerge', desc:'the moment this card is played'},
+  {key:'onSpawn', label:'On Emerge', get desc(){ return TX('ui.trg-emerge-desc'); }},
+  // SKILLS3 (2026-12-30, owner 11:47 "Unleash - for spawn from hand", 17:40 "Yes."): only when it is played from the hand (docs/knowledge/muster-unleash.md)
+  {key:'onPlay', get label(){ return TX('ui.trg-unleash'); }, get desc(){ return TX('ui.trg-unleash-desc'); }},
   // 2026-09-20 correction (found while building Dark Points' "generates N every turn" ability):
   // this description previously claimed "recurring, not just once," but the engine only ever
   // calls runCustomTriggers(...,'onReady',...) the one round a card's Wait counter first ticks
@@ -1709,7 +1711,17 @@ function topLevelTriggerOptions(cur){
 const GRANT_SUBS = ['adjacent', 'random', 'furthest', 'beside', 'around', 'all'];
 const GRANT_ACTS = {buff:'stats', shield:'shield', grant:'skill', harden:'sturdy', embolden:'mighty', grantFastForward:'turns'};
 function whoOfAction(t){ return t.who || ({buff:'self', shield:'self', grantFastForward:'self', exile:'self', harden:'ally', embolden:'ally', grant:'ally'})[t.do] || 'enemy'; }
+// SKILLS3 (2026-12-30, owner 11:47 "Muster - bring card from hand", 17:40 "Muster can choose <Any> as well. Or even let the enemy muster something. Other parameters are by
+// Wait timing (<=, >=, ==), cost, attack, defence, archetype, type, holding a skill."): t.fit = {wait: '<=2', cost, attack, health, armor, type, skill}, none = Any; who 'enemy':
+// the enemy, from its own hand. "Defence" is offered as Health and as Armor.
+const MUSTER_NUMS = {get wait(){ return TX('ui.mp-wait'); }, get cost(){ return TX('ui.muster-cost'); }, get attack(){ return TX('ui.edit1-attack'); }, get health(){ return TX('ui.edit1-health'); }, get armor(){ return TX('ui.muster-armor'); }}, MUSTER_OPS = {'<=':'≤', '>=':'≥', '==':'='};
+function musterWhat(t){ const f = t.fit || {}, n = Math.max(1, t.count | 0), any = !Object.keys(f).length;
+  const conds = Object.keys(MUSTER_NUMS).filter(k=> f[k]).map(k=>{ const m = /^(<=|>=|==)(\d+)$/.exec(f[k]) || []; return `${MUSTER_NUMS[k]} ${MUSTER_OPS[m[1]] || ''} ${m[2] || ''}`; });
+  if(f.skill) conds.push((PASSIVE_DEFS.find(p=> p.key === f.skill) || {}).label || f.skill);
+  const unit = n > 1 ? (f.type ? TX('ui.muster-n-type', {n, type: f.type}) : TX('ui.muster-n', {n})) : any ? TX('ui.muster-any') : f.type ? TX('ui.muster-type', {type: f.type}) : TX('ui.muster-unit');
+  return unit + (conds.length ? ` (${conds.join(', ')})` : ''); }
 const ACTION_DEFS = [
+  {key:'muster', get label(){ return TX('ui.act-muster'); }, fields:['count', 'musterFit'], get desc(){ return TX('ui.act-muster-desc'); }},
   // 'target' generalized to who/sub (was: random enemy / opposite creature / all enemies only —
   // now also Self/Ally, so e.g. a card can genuinely hit its own HQ... no, itself, or an ally,
   // for a self-damage or friendly-fire archetype, not just ever the opponent).
@@ -4300,7 +4312,7 @@ function describeEffects(def, liveCard, opt){
     if(t.count!=null && t.do!=='spawnCard' && t.do!=='drawCard' && !/×\d/.test(detail)) detail = detail.replace(/\.$/, '') + ` ×${t.count}.`;
     if(t.nameMatch) detail = detail.replace(/\.$/, '') + ` — only when the triggering card is named "${t.nameMatch}" (${t.matchMode==='exact'?'exact match':'contains'}).`;
     // 2026-11-27 (SKILLS3-B, SKILLS3-1): On Play, On Death and On Pitch lines lead with their icon (trigLeadIcon); Sacrifice - {} and Scavenge - {} keep their framing
-    lines.push(t.on === 'onSacrifice' ? `🦷 Sacrifice - ${detail}` : t.on === 'onPitch' ? `🃏 Scavenge - ${detail}` : (t.on === 'onSpawn' || eng28DeathTrig(t)) ? `${trigLeadIcon(t)} ${triggerName(t)}: ${detail}` : `${triggerName(t)}: ${detail}`);
+    lines.push(t.on === 'onSacrifice' ? `🦷 Sacrifice - ${detail}` : t.on === 'onPitch' ? `🃏 Scavenge - ${detail}` : (t.on === 'onSpawn' || t.on === 'onPlay' || eng28DeathTrig(t)) ? `${trigLeadIcon(t)} ${triggerName(t)}: ${detail}` : `${triggerName(t)}: ${detail}`);
   });
   if(def.dmgType && def.dmgType!=='physical' && !terse) lines.push(`Its attacks deal ${dmgWord(def.dmgType)}damage.`);
   // Resist can live in the legacy top-level array or the new effects.resist box (see
@@ -6299,7 +6311,7 @@ const SoundKit = (()=>{
   }
   // 2026-10-23 (package SX): how long a damage-mark cue (markArmor ... markImmune) waits after the hit, so the source's cue reads first.
   const SX_MARK_DELAY = 0.075;
-  const HOOK_CUE = {onSpawn:'trigRise', onDeath:'trigWisp', onAttack:'trigClash', onAttacked:'trigStruck', onKill:'killSnap', onKillCreature:'killSnap'}; // 2026-12-07 (package UXE): the same table as FX.V's TRIG_SND, for Effects None (On Ready has no cue of its own); 2026-12-08 (package SFX4): On Kill's snap at every level (it had the generic chime)
+  const HOOK_CUE = {onSpawn:'trigRise', onPlay:'trigRise', onDeath:'trigWisp', onAttack:'trigClash', onAttacked:'trigStruck', onKill:'killSnap', onKillCreature:'killSnap'}; // 2026-12-07 (package UXE): the same table as FX.V's TRIG_SND, for Effects None (On Ready has no cue of its own); 2026-12-08 (package SFX4): On Kill's snap at every level (it had the generic chime)
   let hookAt = -1e9; // 2026-12-07 (package SFX2): when a trigger last played its own cue (hookCue)
   const K = {
     // Back-compat shims — nothing in this codebase calls these anymore (the settings panel
@@ -10878,7 +10890,7 @@ function poisonTagHTML(d){
 // greyed out"): one ⚡→X chip per custom trigger, X being what it does (🪦 for anything that works the graveyard). On the
 // board, a reactive trigger is off while its card is still Waiting (the engine's rule), and its ⚡ greys out.
 const TRIGGER_ALWAYS_ON = new Set(['onSpawn','onReady','onDeath','onExile','onAttack','onKill','onDiscard','onSacrifice','onCharge']); // + Sacrifice and Charge (2026-10-14)
-TRIGGER_ALWAYS_ON.add('onLow'); // SKILLS2 (2026-12-30): once a fight, Waiting too
+TRIGGER_ALWAYS_ON.add('onLow').add('onPlay'); // SKILLS2 (2026-12-30): once a fight, Waiting too
 TRIGGER_ALWAYS_ON.add('onAction'); // Package BX (2026-10-21): it only fires on a unit that is acting (the engine's ALWAYS_ON_HOOKS)
 function triggerActionEmoji(t){
   const defs = getCardDefs();
@@ -10886,6 +10898,7 @@ function triggerActionEmoji(t){
     case 'spawnCard': return (defs[t.defId] && defs[t.defId].icon) || '🐣';
     case 'damage': return (t.who==='enemy' && t.sub==='random') ? '🏹' : '💥';
     case 'missile': case 'arrow': return '🏹';
+    case 'muster': return '🎺'; // SKILLS3 (2026-12-30)
     case 'positionBeam': return '🌈'; // 2026-10-19 (package EE)
     case 'gain': return ({lumber:'🪵', grace:'🕊️', stone:'🪨', devilry:'★'})[t.resource||'lumber'] || '🪵';
     case 'exileGrave': return '🪦';
@@ -10920,7 +10933,7 @@ function triggerIsOff(t, live, d){ return !!(live && (live.wait>0 || live.stunne
 const SPENT_TRIG_MS = 1600;
 function triggerSpent(t, live, trs){
   if(!live) return false;
-  if(t.on === 'onSpawn' || t.on === 'onDiscard') return true; // 2026-11-25 (TESTFIX11): a unit on the board can never be discarded again (UIQ2); onPitch is its live reaction to your pitches (SKILLS3)
+  if(t.on === 'onSpawn' || t.on === 'onPlay' || t.on === 'onDiscard') return true; // 2026-11-25 (TESTFIX11): a unit on the board can never be discarded again (UIQ2); onPitch is its live reaction to your pitches (SKILLS3)
   if(t.on === 'onReady') return (live.wait|0) <= 0;
   if(t.once){ const i = trs.filter(x=> x.on === t.on).indexOf(t); return !!(live.firedOnce && live.firedOnce['once:' + t.on + ':' + i]); }
   return false;
@@ -10929,7 +10942,7 @@ function triggerSpent(t, live, trs){
 // leads its chip with the skull, as the trigger's own ring glyph already does (TRIGGER_GLYPH.onDeath).
 function eng28DeathTrig(t){ return !!(t && typeof t.on === 'string' && /^onDeath/.test(t.on)); }
 // 2026-11-27 (SKILLS3-B, SKILLS3-1): a trigger's lead icon on chips and card lines: ⬆️ On Play, 💀 On Death, 🃏 On Pitch, 🕐 each round, 🦷 Sacrifice, else ⚡.
-function trigLeadIcon(t){ const on = t && t.on; return on === 'perTurn' ? '🕐' : on === 'onSacrifice' ? '🦷' : on === 'onPitch' ? '🃏' : eng28DeathTrig(t) ? '💀' : on === 'onSpawn' ? '⬆️' : '⚡'; }
+function trigLeadIcon(t){ const on = t && t.on; return on === 'perTurn' ? '🕐' : on === 'onSacrifice' ? '🦷' : on === 'onPitch' ? '🃏' : eng28DeathTrig(t) ? '💀' : on === 'onSpawn' ? '⬆️' : on === 'onPlay' ? '🐾' /* SKILLS3 */ : '⚡'; }
 function triggerBadges(d, live){
   const trs = (d && d.effects && Array.isArray(d.effects.triggers)) ? d.effects.triggers : [];
   const m = typeof matchState !== 'undefined' ? matchState : null;
@@ -12254,11 +12267,24 @@ function noteSpawnOrigins(events){
 function ui14NoteArrivalSpawns(events){
   const per = {}; // the k-th Brood token of one parent: its egg hops a beat later
   (events || []).forEach(ev=>{
+    if(musterFromHand(ev)) return; // SKILLS3
     if(!ev || ev.type !== 'spawn' || ev.cause !== 'triggerSpawn' || ev.nearUid == null) return;
     (ev.uids || []).forEach(u=>{ if(u == null) return; const key = String(u), cur = pendingEntranceOrigins.get(key);
       if(ev.kind === 'brood'){ const k = per[ev.nearUid] = (per[ev.nearUid] == null ? 0 : per[ev.nearUid] + 1); pendingEntranceOrigins.set(key, {kind: 'brood', lazyFrom: ev.nearUid, rotate: 0, n: k}); }
       else if(!cur || (ev.kind === 'bulwark' && cur.kind !== 'rise')) pendingEntranceOrigins.set(key, {kind: ev.kind === 'bulwark' ? 'rise' : 'spawn' /* 2026-11-12 (FX6) */, lazyFrom: ev.nearUid, rotate: Math.random()*16 - 8}); });
   });
+}
+// SKILLS3 (2026-12-30, owner: "Muster - bring card from hand"): a mustered card flies up from its place in your hand as a played one, keeping its look; one from
+// the enemy's hand (not on the screen) comes out of its bramble. True for a muster: the callers skip the jump out of the spawner.
+function musterFromHand(ev){
+  const m = matchState, u = ev && ev.type === 'spawn' && ev.kind === 'muster' ? (ev.uids || [])[0] : null; if(!m || u == null) return false;
+  if((ev.side === 'A' ? 1 : 2) === localPid(m)) try{ carryCardLook(m, ev.handUid, u, ev.defId); }catch(e){}
+  const t = document.querySelector(`.card-tile[data-handuid="${ev.handUid}"]`), r = t && t.getBoundingClientRect();
+  const o = r && r.width ? {x: r.left + r.width/2, y: r.top + r.height/2, kind: 'hand', fromTile: true, w: r.width} : spawnerOrigin({side: ev.side});
+  if(o) pendingEntranceOrigins.set(String(u), o);
+  if(m.selectedUid === ev.handUid) m.selectedUid = null; // it was armed for a play: it is on the field now
+  if(t) t.remove(); // only its own tile: a redraw would also take the next mustered card's away before it flies
+  return true;
 }
 function resolveLazyOrigin(o){
   if(!o || o.lazyFrom == null || o.x != null) return o;
@@ -14574,6 +14600,9 @@ function readTriggerRow(row){
   if(dmgEl) t.dmgType = dmgEl.value;
   // General who/sub target picker + Gain's resource picker (2026-09-30) — replaces the old
   // single 'target' field read here (see the long comment above ACTION_DEFS).
+  if(row.querySelector('[data-t="musterWho"]')){ const g = f=>{ const x = row.querySelector(`[data-t="${f}"]`); return x ? x.value : ''; }, fit = {}; if(g('musterWho')) t.who = 'enemy'; // SKILLS3 (2026-12-30)
+    Object.keys(MUSTER_NUMS).forEach(k=>{ const op = g('fit-' + k); if(op) fit[k] = op + Math.max(0, Math.floor(Number(g('fitn-' + k)) || 0)); }); ['type', 'skill'].forEach(k=>{ if(g('fit-' + k)) fit[k] = g('fit-' + k); });
+    if(Object.keys(fit).length) t.fit = fit; if(t.count === 1) delete t.count; }
   const resourceEl = row.querySelector('[data-t="resource"]');
   if(resourceEl) t.resource = resourceEl.value;
   { const tk = row.querySelector('[data-t="tileKind"]'); if(tk) t.kind = tk.value; } // TILES1-CORE: Lay Tile's kind
@@ -14636,6 +14665,7 @@ function triggerPreviewText(t){
   switch(t.do){
     case 'damage': doText = `deal ${amt} ${dmgType===FILL ? FILL + ' ' : dmgWord(dmgType)}damage to ${whoTarget}`; break;
     case 'gain': doText = TX('ui.act-deliver-text', {n: amt, res: resourceLabel + (t.resource === 'devilry' && amt !== 1 ? 's' : '')}); break; // SKILLS2 (2026-12-30): the player's, so never "gain" (Gain is the unit itself)
+    case 'muster': doText = TX(t.who === 'enemy' ? 'ui.act-muster-foe' : 'ui.act-muster-text', {what: musterWhat(t)}); break; // SKILLS3 (2026-12-30)
     case 'refine': doText = `consume 1 lumber (if any) to produce ${amt} Elemental Energy`; break;
     case 'drawCard': doText = `draw ${count} card${count===1?'':'s'}`; break;
     case 'exileGrave': doText = `exile ${count} card${count===1?'':'s'} from your graveyard (+${count} Echo${count===1?'':'es'})`; break;
@@ -14724,6 +14754,11 @@ function actionFieldsHTML(t,i){
   if(aDef.fields.includes('grantSkill')){ const ks = eng50GrantChoices(), cur = t.skill && ks.includes(t.skill) ? t.skill : '', pd = PASSIVE_DEFS.find(p=> p.key === cur);
     html += `<select data-t="grantSkill" data-i="${i}"><option value="">${escapeHtml(TX('ui.act-grant-pick'))}</option>${ks.map(k=> `<option value="${k}" ${cur===k?'selected':''}>${escapeHtml((PASSIVE_DEFS.find(p=> p.key === k) || {}).label || k)}</option>`).join('')}</select>`;
     if(pd && pd.kind !== 'boolean') html += `<input type="number" min="1" placeholder="N" class="w-56" data-t="grantN" data-i="${i}" value="${typeof t[cur] === 'number' ? t[cur] : 1}">`; }
+  // SKILLS3 (2026-12-30): whose hand, then what fits (nothing picked: Any)
+  if(aDef.fields.includes('musterFit')){ const f = t.fit || {}, sel = (k, opts, cur, title)=> `<select data-t="${k}" data-i="${i}" title="${escapeAttr(title || '')}">${opts.map(([v, l])=> `<option value="${escapeAttr(v)}" ${String(cur || '') === v ? 'selected' : ''}>${escapeHtml(l)}</option>`).join('')}</select>`;
+    html += sel('musterWho', [['', TX('ui.muster-mine')], ['enemy', TX('ui.muster-theirs')]], t.who === 'enemy' ? 'enemy' : '');
+    html += Object.keys(MUSTER_NUMS).map(k=>{ const m = /^(<=|>=|==)(\d+)$/.exec(f[k] || '') || []; return `<span style="display:inline-flex; align-items:center; gap:6px"><span class="t-unit">${escapeHtml(MUSTER_NUMS[k])}</span>` + sel('fit-' + k, [['', '–'], ...Object.entries(MUSTER_OPS)], m[1], MUSTER_NUMS[k]) + (m[1] ? `<input type="number" min="0" class="w-56" data-t="fitn-${k}" data-i="${i}" value="${m[2]}">` : '') + '</span>'; }).join('');
+    html += sel('fit-type', [['', '(any type)'], ...Object.keys(ARCHETYPE_ICON).sort().map(a=> [a, a])], f.type) + sel('fit-skill', [['', '(any skill)'], ...PASSIVE_DEFS.filter(p=> !p.hidden && !p.retired && p.label).map(p=> [p.key, String(p.label)]).sort((a, b)=> a[1].localeCompare(b[1]))], f.skill); }
   if(aDef.fields.includes('dmgType')) html += `<select data-t="dmgType" data-i="${i}">${[...DMG_TYPES].sort().map(dt=>`<option value="${dt}" ${(t.dmgType===dt||(!t.dmgType&&dt==='physical'))?'selected':''}>${dmgTypeOptLabel(dt)}</option>`).join('')}</select>`;
   // Gain's resource picker (2026-09-30, new — see the 'gain' ACTION_DEFS entry's own comment).
   if(aDef.fields.includes('resource')){
@@ -41399,6 +41434,7 @@ const FXL_SKILL_SETUPS = {
 const FXL_TRIGGER_SETUPS = {
   onSpawn: {withhold:'subject'},
   onReady: {wait:{subject:1}, note:'The Specimen starts on Wait 1.'},
+  onPlay: {fire:true, why:'It needs a card played from a hand.'},
   onDeath: {steps:[{kill:'subject'}]},
   onAttacked: {steps:[{attack:'foe'}], note:'The dummy in front swings at it once.'},
   onAttack: {steps:[{attack:'subject'}]},
@@ -41429,6 +41465,7 @@ const FXL_ACTION_SETUPS = {
   drawCard: {t:{count:2}, decks:true, note:'Its owner draws into the hand below the field.'},
   exileGrave: {t:{count:1}, steps:[{kill:'ally'}, {spawn:'subject'}], note:'The Sparring Partner dies first, so the graveyard has a card.'},
   spawnCard: {t:{defId:FXL_IDS.ally2, count:2}},
+  muster: {t:{}, decks:true, note:'A unit card of the hand below comes onto the field, unpaid.'},
   buff: {t:{who:'ally', sub:'adjacent', amount:2, amount2:2}},
   debuff: {t:{who:'enemy', sub:'adjacent', amount:2, amount2:2}},
   poison: {t:{amount:3, who:'enemy', sub:'adjacent'}}, bleed: {t:{amount:3, who:'enemy', sub:'adjacent'}}, expose: {t:{amount:3, who:'enemy', sub:'adjacent'}},
@@ -47950,7 +47987,7 @@ function isShinyUnit(m, c, pid){
   return !!(d && !d.token && cardLookOf(m, c.uid, c.defId) === 'shiny'); // 2026-10-16: only the copy that is Shiny (was: any Shiny copy owned)
 }
 function noteShinySpawn(m, ev){
-  if(!m) return;
+  if(!m || ev.kind === 'muster') return; // SKILLS3: a mustered card has its own look
   const src = ev.nearUid != null ? ev.nearUid : ev.fromUid;
   if(src == null) return;
   const mine = ev.side === (localPid(m)===1 ? 'A' : 'B');
@@ -52046,7 +52083,8 @@ async function resolveRoundCore(opts){
         // before renderBoard() below wipes and rebuilds this row's whole innerHTML (destroying
         // that element) — as each new token's entrance origin. See pendingEntranceOrigins' own
         // declaration comment for how the entrance timeline consumes this.
-        if((ev.cause==='onAttackedSpawn' || ev.cause==='triggerSpawn') && ev.nearUid!=null){
+        if(musterFromHand(ev)){ /* SKILLS3: out of the hand, not of the unit that called it */ }
+        else if((ev.cause==='onAttackedSpawn' || ev.cause==='triggerSpawn') && ev.nearUid!=null){
           const originEl = boardCardEl(ev.nearUid);
           if(originEl){
             const r = originEl.getBoundingClientRect();
@@ -56391,7 +56429,7 @@ function logText(ev){
     case 'quiet': return ev.defId ? {cls:'', text:TX('ui.log-quiet-stills', {name: nm(ev.defId)})} : null; // 2026-10-19 (package RV): Quiet Contemplation stopped a doubling or an extra go
     case 'collapseIn': return {cls:'', text:`${nm(ev.defId)} falls into the center from the ${ev.fromSide}. ➡`};
     case 'death': return {cls:'', text:`${nm(ev.defId)} died.`};
-    case 'spawn': return ev.cause==='shieldCall' ? {cls:'', text:`A ${nm(ev.defId)} drops into place. 🛡️`} : {cls:'', text:`${nm(ev.defId)} ×${ev.count} spawned. 🐝`};
+    case 'spawn': return ev.cause==='shieldCall' ? {cls:'', text:`A ${nm(ev.defId)} drops into place. 🛡️`} : ev.kind === 'muster' ? {cls:'', text:TX(ev.nearUid == null ? 'ui.log-muster-foe' : 'ui.log-muster', {by: ev.byDefId ? nm(ev.byDefId) : '', name: nm(ev.defId)}) + ' 🎺'} : {cls:'', text:`${nm(ev.defId)} ×${ev.count} spawned. 🐝`};
     case 'gold': return {cls:'gold', text:`${nm(ev.defId)} generated +${ev.amount} 🪙.`};
     case 'grace': return {cls:'grace', text:`${nm(ev.defId)} generated +${ev.amount} 🕊️.`};
     case 'devilry': return {cls:'devilry', text:`${nm(ev.defId)} generated +${ev.amount} ★.`};
@@ -58630,7 +58668,7 @@ function keywordCuesForHit(ev, attEl, targetEl){
 // triggered ability triggers, like On Death or On Enemy Play"): a gold rune ring opens on the card
 // with the trigger's symbol above it, and a soft two-note chime.
 const TRIGGER_GLYPH = {onDeath:'💀', onSpawn:'⬆️' /* SKILLS3-1 (2026-11-27) */, onAttack:'⚔️', onAttacked:'🛡️', onKill:'🗡️', perTurn:'🕐', /* 2026-10-12: turn-based triggers wear a clock */ onReady:'⚡', onExile:'🌀',
-  onEnemyPlayed:'👁️', onEnemySpawn:'👁️', onEnemyReady:'👁️', onAllyPlayed:'🤝', onAllySpawn:'🤝', onAllyReady:'🤝', onAllyDie:'🕯️', onColumnSpawn:'👁️', onHeal:'💚', onHealed:'💚', onAllyHealed:'💚', onDiscard:'🍂', onMove:'↔️', onSacrifice:'🦷', onCharge:'⏲️', onPitch:'🃏' /* SKILLS3-1 (2026-11-27) */, onBramble:'💢', onAfflict:'🧪', onLow:'💔' /* SKILLS2 (2026-12-30) */}; // 2026-10-14: Sacrifice's teeth, Charge's clock
+  onEnemyPlayed:'👁️', onEnemySpawn:'👁️', onEnemyReady:'👁️', onAllyPlayed:'🤝', onAllySpawn:'🤝', onAllyReady:'🤝', onAllyDie:'🕯️', onColumnSpawn:'👁️', onHeal:'💚', onHealed:'💚', onAllyHealed:'💚', onDiscard:'🍂', onMove:'↔️', onSacrifice:'🦷', onCharge:'⏲️', onPitch:'🃏' /* SKILLS3-1 (2026-11-27) */, onBramble:'💢', onAfflict:'🧪', onLow:'💔' /* SKILLS2 (2026-12-30) */, onPlay:'🐾' /* SKILLS3 */}; // 2026-10-14: Sacrifice's teeth, Charge's clock
 // Stat changes (2026-10-10, user: "The improvement of stats should be clear! like esprit. The deprovement of skills
 // also."): a big gold "+N⚔ +N❤" (or a cold violet "−N⚔") over the card, and the stat pill itself swells green or
 // shrinks red. The replay snapshot is kept in step so the number on the card doesn't jump back.
@@ -59505,7 +59543,7 @@ function eighthPassVfx(ev){
   if(ev.type === 'curseTick' && skillFxOnce('curse' + ev.uid)){ const t = el(ev.uid); if(t) F.curseDrain(t); }
   if(ev.type === 'frenzy' && !(ev.desperado && window.FX && FX.V && FX.V.lastStand) /* 2026-12-09 (package VFXG): Desperado's last stand replaces Frenzy's 💢 (and its tile filter) */ && !(ev.coffee && window.FX && FX.V && FX.V.coffeeJolt) /* VFXH: Coffee's cup */ && skillFxOnce('frenzy' + ev.attUid)){ const t = el(ev.attUid); if(t) F.rageFlare(t); }
   if(ev.type === 'gash' && F.bleedDrip && !(window.FX && FX.V && FX.V.owns && FX.V.owns(ev))){ const t = el(ev.targetUid); if(t) F.bleedDrip(t); }           // reused: Gash's opening cut; 2026-11-27 (VFX2): FX.V.gashBleed instead
-  if(ev.type === 'spawn' && ev.cause !== 'shieldCall' && ev.kind !== 'bloom' /* BL: its own bloom */ && ev.kind !== 'bulwark' /* FX6: it rises, no portal */ && ev.kind !== 'brood' /* FX10: silk (SkillFX.broodDrop) */ && !(ev.fossil && fx1206Draws()) /* FX1206: a Fossil is dug up, no portal */ && !(window.FX && FX.C && FX.C.ownsSpawn && FX.C.ownsSpawn(ev)) && !(window.FX && FX.V && FX.V.owns && FX.V.owns(ev)) /* 2026-11-27 (VFX2): Progeny / Offspring burst from a brood pod (FX.V.broodBurst) */){ const uids = (ev.uids || (ev.placements||[]).map(p=> p.uid) || []).slice(0, 4);
+  if(ev.type === 'spawn' && ev.cause !== 'shieldCall' && ev.kind !== 'bloom' /* BL: its own bloom */ && ev.kind !== 'bulwark' /* FX6: it rises, no portal */ && ev.kind !== 'brood' /* FX10: silk (SkillFX.broodDrop) */ && ev.kind !== 'muster' /* SKILLS3: it comes from the hand */ && !(ev.fossil && fx1206Draws()) /* FX1206: a Fossil is dug up, no portal */ && !(window.FX && FX.C && FX.C.ownsSpawn && FX.C.ownsSpawn(ev)) && !(window.FX && FX.V && FX.V.owns && FX.V.owns(ev)) /* 2026-11-27 (VFX2): Progeny / Offspring burst from a brood pod (FX.V.broodBurst) */){ const uids = (ev.uids || (ev.placements||[]).map(p=> p.uid) || []).slice(0, 4);
     // 2026-10-25 (package FIX3, F5, owner #17: "cards played disappear then appear again at the end of the round - no it's just tokens"): the
     // portal pops the new token's tile from 30% opacity, 140 ms (+60 per token) after the spawn, when the token has already landed at full
     // opacity: it showed, dropped to 30% and faded back in (seen headless: a 145-170 ms dip on a Brood token). The portal now plays over the
@@ -63054,7 +63092,7 @@ function renderVfxForEvent(ev){
   // that changed slot, including this one — so this just needs its own light cue.
   if(ev.type==='collapseIn'){ SoundKit.shift(); }
   if(ev.type==='spawn' && ev.kind==='bloom'){ try{ bloomCopyVfx(ev.nearUid, ev.uids && ev.uids[0]); }catch(e){} } // BL (2026-10-23): the copy blooms in (no summon portal)
-  if(ev.type==='spawn'){ if(ev.cause==='shieldCall'){ try{ SoundKit.shieldDrop(); }catch(e){} setTimeout(()=>{ const el = boardCardEl(ev.uids && ev.uids[0]); if(el){ try{ if(window.SkillFX && SkillFX.shieldDrop) SkillFX.shieldDrop(el); }catch(e){} try{ floatText(el, '🛡️ Shield Call', 'buff'); }catch(e){} } }, 60); } else if(ev.kind === 'bulwark') SoundKit.constructTone(); /* 2026-11-12 (FX6) */ else if(ev.kind === 'brood') SoundKit.silkDrop(); /* 2026-11-13 (FX10) */ else SoundKit.buzz();
+  if(ev.type==='spawn'){ if(ev.cause==='shieldCall'){ try{ SoundKit.shieldDrop(); }catch(e){} setTimeout(()=>{ const el = boardCardEl(ev.uids && ev.uids[0]); if(el){ try{ if(window.SkillFX && SkillFX.shieldDrop) SkillFX.shieldDrop(el); }catch(e){} try{ floatText(el, '🛡️ Shield Call', 'buff'); }catch(e){} } }, 60); } else if(ev.kind === 'bulwark') SoundKit.constructTone(); /* 2026-11-12 (FX6) */ else if(ev.kind === 'brood') SoundKit.silkDrop(); /* 2026-11-13 (FX10) */ else if(ev.kind === 'muster'){ SoundKit.play(); const el = ev.byUid != null && boardCardEl(ev.byUid); if(el) try{ floatText(el, '🎺 ' + TX('ui.act-muster'), 'buff'); }catch(e){} } /* SKILLS3 */ else SoundKit.buzz();
     if(ev.cause === 'onDeathSpawn' && ev.kind !== 'crystal' && ev.kind !== 'relic'){ const u0 = (ev.placements && ev.placements[0] && ev.placements[0].uid) != null ? ev.placements[0].uid : (ev.uids || [])[0]; /* FX6: Spawn on death: bugs crawl out of the first token */ if(u0 != null) setTimeout(()=>{ try{ bugCrawlVfx(boardCardEl(u0)); }catch(e){} }, 200); } }
   // Floating-number coverage audit (2026-09-18, "every action that changes a number... should
   // get a floating number"): Gold/Grace generation from a card's passive effect (onSpawnGold,
@@ -63270,6 +63308,7 @@ function overlayDelegateChanges(){
     const t = editingCard.effects.triggers[idx];
     if(key==='on') t.on = e.target.value;
     if(['times', 'every', 'at'].includes(key)){ if(Number(e.target.value) > 0) t[key] = Number(e.target.value); else delete t[key]; } // SKILLS2 (2026-12-30); Do and its Gain / Grant pick redraw the row themselves (renderEditor)
+    if(/^(musterWho|fitn?-)/.test(key || '')){ const row = e.target.closest('.trigger-row'), now = row && readTriggerRow(row); if(now){ ['who', 'fit'].forEach(k=>{ if(now[k]) t[k] = now[k]; else delete t[k]; }); renderEditor(); } return; } // SKILLS3 (2026-12-30): an operator shows its number
     if(['whose', 'status'].includes(key)){ if(e.target.value) t[key] = e.target.value; else delete t[key]; }
     if(key==='amount') t.amount = e.target.value===''?undefined:Number(e.target.value);
     if(key==='amtMode') t.amount = e.target.value==='custom' ? undefined : e.target.value;

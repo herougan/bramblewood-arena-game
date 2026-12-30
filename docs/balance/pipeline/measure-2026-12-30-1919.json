@@ -1,0 +1,86 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-30T11:19:46.941Z",
+ "finished": "2026-12-30T11:53:08.396Z",
+ "durationSec": 2001.5,
+ "args": [
+  "--only-file",
+  "/tmp/m_items2.json",
+  "--fights",
+  "400,800",
+  "--minutes",
+  "60"
+ ],
+ "head": "d1113eccc",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "f7f01873eeaf",
+  "stages": [
+   400,
+   800
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 800,
+  "items": [
+   "T:onSpawn>muster Bird",
+   "T:onSpawn>muster cost<=1",
+   "T:onSpawn>muster enemy"
+  ]
+ },
+ "counts": {
+  "items": 3,
+  "measured": 3,
+  "reused": 0,
+  "stopped early": 1,
+  "fights saved": 400,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "T:onSpawn>muster Bird",
+   "field": "worth",
+   "old": "2.2958",
+   "new": "2.1168 [0.7398, 2.5827] at 800 fights, price on carriers 4.25"
+  },
+  {
+   "id": "T:onSpawn>muster cost<=1",
+   "field": "worth",
+   "old": "-",
+   "new": "3.1375 [2.8702, 3.9241] at 400 fights, price on carriers 4.25"
+  },
+  {
+   "id": "T:onSpawn>muster enemy",
+   "field": "worth",
+   "old": "-",
+   "new": "-2.3946 [-3.4796, -1.8502] at 800 fights, price on carriers -5.1"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "T:onSpawn>muster Bird",
+   "why": "interval still wide at 800 fights (se 0.47); measure again with --fights 800,1600"
+  },
+  {
+   "id": "T:onSpawn>muster cost<=1",
+   "why": "over-priced: worth 3.1375 against 4.25 on the carriers"
+  },
+  {
+   "id": "T:onSpawn>muster enemy",
+   "why": "interval still wide at 800 fights (se 0.42); measure again with --fights 800,1600"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 3
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-30-1919.json"
+}

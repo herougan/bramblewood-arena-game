@@ -5,6 +5,13 @@
 - **Budgets (O23):** `tools/audit/budget.json` "start" (script at start, first download, one-line fix), checked by audit1; `node tools/perf/weight.js` prints them.
 - **Not done (O5):** effects still load at start (patches that run at load and 17 places that start a fight need gating first); they are files of their own, so a release no longer downloads them again unless they changed.
 - **Code:** `assets/js/admin-data.*.js`, `pro-fights.*.js` (`bwData`), the Map cards window and pack editor in `grp-admin`. A new admin table goes in `_OPT1` (assemble_arena.py).
+## 2026-12-30 Package SKILLS3: Muster and Unleash (owner 11:47, 17:40)
+- **New for card design, on no card yet:** Muster brings a random unit card from your hand onto the field, unpaid: any unit, or one that fits what you ask (Wait, cost, Attack, Health, Armor, an archetype or species, a skill). "The enemy musters" does it from the enemy's hand onto its side. Unleash goes off only when the card is played from the hand; a mustered card, a hatched egg or a summoned leader has On Emerge, never Unleash; a revived unit has neither. The help of all three says so.
+- **One rule in every mode:** Muster takes only from the hand of the player who owns the unit: in co-op that player's hand and row, for a raid ally (no hand) nothing.
+- **Renamed:** the old skill Muster ("your side has N or more units", on no card) is Full Ranks.
+- **Prices:** On Emerge, any unit 5.7 (measured 4.7, range 3.7 to 5.6; it helps a deck of big cards twice as much), any one narrowing condition 3.7 (measured: Wait at most 2 4.3, Cost at most 1 3.1, a Bird 2.1), the enemy musters -2.4 (measured -2.4). The last two are still wide.
+- **Code:** `musterOne`, `musterFits`, trigger `onPlay` in the engine; `musterWhat` and the condition fields in the editor; `tests/lib/app-registry.js` builds the page's trigger and action tables for tests. No road fight and no golden result moves. Decisions SKILLS2-6, MUSTER-1 (DONE), MUSTER-2 (three cards, waiting). Design: `docs/design/skills3-2026-12-30.md`. Tests: `tests/skills3-2026-12-30.js`, `tests/e2e/skills3_2026_12_30.py`; the numbers again: `tools/muster/decks.js`, `tools/muster/stress.js`.
+- **After the review:** a mustered Wait-0 unit fired Fireball or Meteor twice (now once, at the round's end); a co-op partner's Muster took a card from the leading player's hand, a raid ally's from yours; a card armed for a play and then mustered stayed armed; the log now says when the other side is made to muster.
 ## 2026-12-30 RELEASE1230 (owner 15:06: "only release at the end of today")
 - **Shipped:** NAVMAP2, ART33 (and the 42 map pictures), PERFPACK1 + NETSTAY1, EXLOOK2 + EXBAL2, SKILLS2, BATTLE3, MAPCARDS3, FIRSTHOUR1, BALROAD17 part 1, MAPS2238, STORY2, MAPACT1, RAIDBAL2, RANK2 (the screens; the server part waits for the owner's "apply it"), POLISHBAR1, POLISH5, PLAYTEST1 (tools), TESTDEBT8.
 - **Not in it:** SKILLS3 (Muster, Unleash), VILLAGE1, DESIGNS5, OPT1.
@@ -45,6 +52,15 @@
 - The deck list: the skill pips no longer hang over a deck's card count and rating; the dots no longer stand on a long leader's name.
 - The sign-in banner: "It's okay" has room for its text again.
 
+## 2026-12-30 Package DESIGNS5: our pages with names, other games beside them, twenty card faces (design only, nothing in the game)
+- 31 page pictures with numbered pins and a legend (`tools/ui/label.py`, one table per page in `tools/ui/label_pages.py`); the numbers of 12-24 kept. Nine comparison boards with our own grey wireframes, twenty card faces at 240 / 120 / 64 px, five changes before and after. Index: `docs/design/designs5-2026-12-30.md`.
+  - Refers to: (a) Clash Royale, one Battle button and the timers on one screen · Magic, numbers in their own box · (b) Recognition rather than recall (Nielsen, 6) · Never colour alone (WCAG 1.4.1)
+- Measured: digits on a phone's board are about 9 px high, and a number a fight has changed is still white. Knowledge: `docs/knowledge/card-frame-design.md`, `ui-screens-card-games.md`.
+## 2026-12-30 Package VILLAGE1: the village as main menu (design, not built)
+- **Players:** nothing changes yet. A design (`docs/design/village1-2026-12-30.md`) and a clickable mock-up (`docs/design/village1-mock/index.html`): six places that open one by one from fights, four ages of the village, every celebration with its size and what gets none, a lantern where something can be collected.
+- **Refers to:** (a) Hearthstone Mercenaries, plots built one by one; Darkest Dungeon, home repaired by what you bring back · (b) Visibility of system status (Nielsen 1), Peak-end rule.
+- **Art and tools:** the kit's layout as small lists (`art/village/kit/layouts.json`), checked by `python3 tools/art/village_compose.py --check`.
+
 ## 2026-12-30 Package NAVMAP2: the way to the next map, one stage, a simpler bar
 - **Players, after the win that opens a map:** "Next: <map>" is back among the results' buttons and leads to the map. There, before anything else, it darkens and a lock opens over the next map's stop, which is the size of a fight. Tap it to travel. The new map's ribbon now also says what that win paid (its XP and Leaves, Gold Leaves if there were any). With reduced motion the stop is simply open and a message says the same.
   - Refers to: (a) Legends of Runeterra, one event as a short cinematic moment · (b) Staging and anticipation (Disney's 12 principles)
@@ -61,6 +77,9 @@
 - **Fixed:** opening the map no longer makes it jump for 0.2 s (the page-in animation moved the full-screen map).
 - **Design, not built:** the main menu inside the map (`docs/design/navmap2-2026-12-30.md`, a mock-up of the village; decision NAVMAP2-1).
 - **Code:** `mapGate*`, `mapPaid*`, `mapStageClass` in `arena_app.js`; `fxg-paid` in `bramblewood-fx-g.js`. Gone: `conquestAutoAdvanceTo`, FX.E's `nextMapUnlocked`, the map's Tier 2 row, each page's own bar width. Test: `tests/navmap2-2026-12-30.js`.
+## 2026-12-30 Package VILLAGEART1 - the village kit (owner 17:42: seams, cut-off pictures, colours)
+- Two ground pictures (wide 512x288, tall 384x688), 62 cut-out pieces (six places as plot, simple and grown; port, lighthouse, gate, well, stone circle and the rest), one 48-colour palette with the bars' creams and browns. Not wired into the game yet (`art/village/kit/README.md`).
+
 ## 2026-12-30 Package ART33 batch 1 - new PixelLab floors, backgrounds and the River Dolphin (owner item 25)
 - **Battle floors (top-down, wide):** Bramblewood Outskirts, Thistlewood, Pebble Beach, Gannet Cliffs, Caves & Alcoves, Savanna Reaches (Maps 0, 1, 2, 5, 9, 17).
 - **Backgrounds around the board:** new eye-level pictures for the same six maps.

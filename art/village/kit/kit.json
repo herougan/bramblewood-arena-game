@@ -1,0 +1,880 @@
+{
+ "plot": {
+  "w": 60,
+  "h": 54,
+  "foot": [
+   30,
+   53
+  ],
+  "layer": 1,
+  "group": "plot",
+  "sheet": "78528f4022",
+  "cell": 0,
+  "map": 0,
+  "ages": {
+   "notice": 0,
+   "camp": 0,
+   "market": 0,
+   "arena": 0,
+   "library": 0,
+   "tavern": 0
+  }
+ },
+ "plot-b": {
+  "w": 62,
+  "h": 58,
+  "foot": [
+   31,
+   57
+  ],
+  "layer": 1,
+  "group": "plot",
+  "sheet": "78528f4022",
+  "cell": 3,
+  "map": 0
+ },
+ "notice-1": {
+  "w": 54,
+  "h": 61,
+  "foot": [
+   27,
+   60
+  ],
+  "layer": 2,
+  "group": "notice",
+  "sheet": "26470fbb4a",
+  "cell": 0,
+  "map": 4,
+  "ages": {
+   "notice": 1
+  }
+ },
+ "notice-2": {
+  "w": 68,
+  "h": 68,
+  "foot": [
+   34,
+   67
+  ],
+  "layer": 2,
+  "group": "notice",
+  "sheet": "6cb9ef0162",
+  "cell": 0,
+  "map": 8,
+  "ages": {
+   "notice": 2
+  }
+ },
+ "camp-1": {
+  "w": 58,
+  "h": 51,
+  "foot": [
+   29,
+   50
+  ],
+  "layer": 2,
+  "group": "camp",
+  "sheet": "138007700e",
+  "cell": 0,
+  "map": 0,
+  "ages": {
+   "camp": 1
+  }
+ },
+ "camp-2": {
+  "w": 66,
+  "h": 67,
+  "foot": [
+   33,
+   66
+  ],
+  "layer": 2,
+  "group": "camp",
+  "sheet": "fd0c717754",
+  "cell": 2,
+  "map": 5,
+  "ages": {
+   "camp": 2
+  }
+ },
+ "market-1": {
+  "w": 60,
+  "h": 61,
+  "foot": [
+   30,
+   60
+  ],
+  "layer": 2,
+  "group": "market",
+  "sheet": "0bc369b889",
+  "cell": 0,
+  "map": 3,
+  "ages": {
+   "market": 1
+  }
+ },
+ "market-2": {
+  "w": 70,
+  "h": 65,
+  "foot": [
+   35,
+   64
+  ],
+  "layer": 2,
+  "group": "market",
+  "sheet": "284eeada0a",
+  "cell": 0,
+  "map": 13,
+  "ages": {
+   "market": 2
+  }
+ },
+ "arena-1": {
+  "w": 49,
+  "h": 45,
+  "foot": [
+   24,
+   44
+  ],
+  "layer": 2,
+  "group": "arena",
+  "sheet": "7a9a66dfd9",
+  "cell": 1,
+  "map": 11,
+  "ages": {
+   "arena": 1
+  }
+ },
+ "arena-2": {
+  "w": 64,
+  "h": 66,
+  "foot": [
+   32,
+   65
+  ],
+  "layer": 2,
+  "group": "arena",
+  "sheet": "0800ee026c",
+  "cell": 0,
+  "map": 16,
+  "ages": {
+   "arena": 2
+  }
+ },
+ "library-1": {
+  "w": 41,
+  "h": 57,
+  "foot": [
+   20,
+   56
+  ],
+  "layer": 2,
+  "group": "library",
+  "sheet": "b87ca5e411",
+  "cell": 2,
+  "map": 7,
+  "ages": {
+   "library": 1
+  }
+ },
+ "library-2": {
+  "w": 50,
+  "h": 67,
+  "foot": [
+   25,
+   66
+  ],
+  "layer": 2,
+  "group": "library",
+  "sheet": "e71c7da40a",
+  "cell": 0,
+  "map": 11,
+  "ages": {
+   "library": 2
+  }
+ },
+ "tavern-1": {
+  "w": 59,
+  "h": 57,
+  "foot": [
+   29,
+   56
+  ],
+  "layer": 2,
+  "group": "tavern",
+  "sheet": "a1a58e14b0",
+  "cell": 2,
+  "map": 14,
+  "ages": {
+   "tavern": 1
+  }
+ },
+ "tavern-2": {
+  "w": 65,
+  "h": 68,
+  "foot": [
+   32,
+   67
+  ],
+  "layer": 2,
+  "group": "tavern",
+  "sheet": "82fab07019",
+  "cell": 4,
+  "map": 15,
+  "ages": {
+   "tavern": 2
+  }
+ },
+ "port": {
+  "w": 104,
+  "h": 101,
+  "foot": [
+   52,
+   100
+  ],
+  "layer": 1,
+  "group": "port",
+  "sheet": "288db79d91",
+  "cell": 2,
+  "map": 16
+ },
+ "lighthouse": {
+  "w": 33,
+  "h": 67,
+  "foot": [
+   16,
+   66
+  ],
+  "layer": 2,
+  "group": "lighthouse",
+  "sheet": "074abaeefc",
+  "cell": 4,
+  "map": null
+ },
+ "gate": {
+  "w": 55,
+  "h": 68,
+  "foot": [
+   27,
+   67
+  ],
+  "layer": 2,
+  "group": "gate",
+  "sheet": "e244f45371",
+  "cell": 0,
+  "map": 0
+ },
+ "well": {
+  "w": 44,
+  "h": 61,
+  "foot": [
+   22,
+   60
+  ],
+  "layer": 2,
+  "group": "well",
+  "sheet": "fba044071b",
+  "cell": 0,
+  "map": null
+ },
+ "circle": {
+  "w": 61,
+  "h": 59,
+  "foot": [
+   30,
+   58
+  ],
+  "layer": 2,
+  "group": "circle",
+  "sheet": "522d9b36a9",
+  "cell": 0,
+  "map": null
+ },
+ "windmill": {
+  "w": 45,
+  "h": 63,
+  "foot": [
+   22,
+   62
+  ],
+  "layer": 2,
+  "group": "windmill",
+  "sheet": "4713214c81",
+  "cell": 0,
+  "map": 21
+ },
+ "bridge": {
+  "w": 68,
+  "h": 55,
+  "foot": [
+   34,
+   54
+  ],
+  "layer": 1,
+  "group": "bridge",
+  "sheet": "9d414fefe7",
+  "cell": 0,
+  "map": null
+ },
+ "watchtower": {
+  "w": 37,
+  "h": 66,
+  "foot": [
+   18,
+   65
+  ],
+  "layer": 2,
+  "group": "watchtower",
+  "sheet": "a71c9e13f1",
+  "cell": 4,
+  "map": null
+ },
+ "shrine": {
+  "w": 42,
+  "h": 52,
+  "foot": [
+   21,
+   51
+  ],
+  "layer": 2,
+  "group": "shrine",
+  "sheet": "cb60fbda5e",
+  "cell": 5,
+  "map": null
+ },
+ "beehives": {
+  "w": 60,
+  "h": 55,
+  "foot": [
+   30,
+   54
+  ],
+  "layer": 2,
+  "group": "beehives",
+  "sheet": "75c39698d9",
+  "cell": 0,
+  "map": null
+ },
+ "nest-tree": {
+  "w": 68,
+  "h": 67,
+  "foot": [
+   34,
+   66
+  ],
+  "layer": 2,
+  "group": "nest-tree",
+  "sheet": "2cb2485caa",
+  "cell": 4,
+  "map": 5
+ },
+ "forge": {
+  "w": 55,
+  "h": 53,
+  "foot": [
+   27,
+   52
+  ],
+  "layer": 2,
+  "group": "forge",
+  "sheet": "ccee45e29d",
+  "cell": 0,
+  "map": 11
+ },
+ "greenhouse": {
+  "w": 58,
+  "h": 65,
+  "foot": [
+   29,
+   64
+  ],
+  "layer": 2,
+  "group": "greenhouse",
+  "sheet": "226b143afc",
+  "cell": 0,
+  "map": null
+ },
+ "plinth": {
+  "w": 44,
+  "h": 54,
+  "foot": [
+   22,
+   53
+  ],
+  "layer": 2,
+  "group": "plinth",
+  "sheet": "5c33f9009d",
+  "cell": 2,
+  "map": null
+ },
+ "signpost": {
+  "w": 43,
+  "h": 59,
+  "foot": [
+   21,
+   58
+  ],
+  "layer": 2,
+  "group": "signpost",
+  "sheet": "a5dafddfef",
+  "cell": 5,
+  "map": 0
+ },
+ "lamp-lit": {
+  "w": 27,
+  "h": 60,
+  "foot": [
+   13,
+   59
+  ],
+  "layer": 2,
+  "group": "lamp",
+  "sheet": "17af53f0f4",
+  "cell": 0,
+  "map": 12
+ },
+ "lamp-unlit": {
+  "w": 40,
+  "h": 62,
+  "foot": [
+   20,
+   61
+  ],
+  "layer": 2,
+  "group": "lamp",
+  "sheet": "ea3574d765",
+  "cell": 8,
+  "map": null
+ },
+ "cart": {
+  "w": 58,
+  "h": 56,
+  "foot": [
+   29,
+   55
+  ],
+  "layer": 2,
+  "group": "cart",
+  "sheet": "f0c3e3c707",
+  "cell": 0,
+  "map": null
+ },
+ "crates": {
+  "w": 58,
+  "h": 47,
+  "foot": [
+   29,
+   46
+  ],
+  "layer": 2,
+  "group": "crates",
+  "sheet": "ec8221a12c",
+  "cell": 0,
+  "map": 16
+ },
+ "nets": {
+  "w": 58,
+  "h": 60,
+  "foot": [
+   29,
+   59
+  ],
+  "layer": 2,
+  "group": "nets",
+  "sheet": "0728e1b034",
+  "cell": 0,
+  "map": null
+ },
+ "boat-row": {
+  "w": 54,
+  "h": 39,
+  "foot": [
+   27,
+   38
+  ],
+  "layer": 2,
+  "group": "boat",
+  "sheet": "8646fb076e",
+  "cell": 0,
+  "map": null
+ },
+ "boat-sail": {
+  "w": 51,
+  "h": 56,
+  "foot": [
+   25,
+   55
+  ],
+  "layer": 2,
+  "group": "boat",
+  "sheet": "8646fb076e",
+  "cell": 1,
+  "map": 16
+ },
+ "boat-awning": {
+  "w": 55,
+  "h": 49,
+  "foot": [
+   27,
+   48
+  ],
+  "layer": 2,
+  "group": "boat",
+  "sheet": "8646fb076e",
+  "cell": 10,
+  "map": null
+ },
+ "tree-a": {
+  "w": 54,
+  "h": 60,
+  "foot": [
+   27,
+   59
+  ],
+  "layer": 2,
+  "group": "tree",
+  "sheet": "97aa326916",
+  "cell": 1,
+  "map": null
+ },
+ "tree-b": {
+  "w": 54,
+  "h": 60,
+  "foot": [
+   27,
+   59
+  ],
+  "layer": 2,
+  "group": "tree",
+  "sheet": "97aa326916",
+  "cell": 5,
+  "map": null
+ },
+ "tree-c": {
+  "w": 48,
+  "h": 60,
+  "foot": [
+   24,
+   59
+  ],
+  "layer": 2,
+  "group": "tree",
+  "sheet": "97aa326916",
+  "cell": 9,
+  "map": null
+ },
+ "pine-a": {
+  "w": 30,
+  "h": 61,
+  "foot": [
+   15,
+   60
+  ],
+  "layer": 2,
+  "group": "tree",
+  "sheet": "a3f4f93664",
+  "cell": 0,
+  "map": null
+ },
+ "pine-b": {
+  "w": 46,
+  "h": 60,
+  "foot": [
+   23,
+   59
+  ],
+  "layer": 2,
+  "group": "tree",
+  "sheet": "a3f4f93664",
+  "cell": 1,
+  "map": null
+ },
+ "pine-c": {
+  "w": 38,
+  "h": 60,
+  "foot": [
+   19,
+   59
+  ],
+  "layer": 2,
+  "group": "tree",
+  "sheet": "a3f4f93664",
+  "cell": 5,
+  "map": null
+ },
+ "rock-a": {
+  "w": 24,
+  "h": 20,
+  "foot": [
+   12,
+   19
+  ],
+  "layer": 2,
+  "group": "rock",
+  "sheet": "7e5a73cd00",
+  "cell": 0,
+  "map": null
+ },
+ "rock-b": {
+  "w": 24,
+  "h": 18,
+  "foot": [
+   12,
+   17
+  ],
+  "layer": 2,
+  "group": "rock",
+  "sheet": "7e5a73cd00",
+  "cell": 8,
+  "map": null
+ },
+ "rock-c": {
+  "w": 26,
+  "h": 28,
+  "foot": [
+   13,
+   27
+  ],
+  "layer": 2,
+  "group": "rock",
+  "sheet": "7e5a73cd00",
+  "cell": 40,
+  "map": null
+ },
+ "rock-d": {
+  "w": 25,
+  "h": 20,
+  "foot": [
+   12,
+   19
+  ],
+  "layer": 2,
+  "group": "rock",
+  "sheet": "7e5a73cd00",
+  "cell": 32,
+  "map": null
+ },
+ "fence": {
+  "w": 22,
+  "h": 28,
+  "foot": [
+   11,
+   27
+  ],
+  "layer": 2,
+  "group": "fence",
+  "sheet": "7bfbd1d1bb",
+  "cell": 0,
+  "map": null
+ },
+ "flowers-a": {
+  "w": 28,
+  "h": 25,
+  "foot": [
+   14,
+   24
+  ],
+  "layer": 1,
+  "group": "flowers",
+  "sheet": "4d4b1ad587",
+  "cell": 0,
+  "map": 12
+ },
+ "flowers-b": {
+  "w": 28,
+  "h": 26,
+  "foot": [
+   14,
+   25
+  ],
+  "layer": 1,
+  "group": "flowers",
+  "sheet": "4d4b1ad587",
+  "cell": 2,
+  "map": 12
+ },
+ "bush-a": {
+  "w": 23,
+  "h": 23,
+  "foot": [
+   11,
+   22
+  ],
+  "layer": 2,
+  "group": "bush",
+  "sheet": "b2fe080a4d",
+  "cell": 0,
+  "map": null
+ },
+ "bush-b": {
+  "w": 28,
+  "h": 23,
+  "foot": [
+   14,
+   22
+  ],
+  "layer": 2,
+  "group": "bush",
+  "sheet": "b2fe080a4d",
+  "cell": 8,
+  "map": null
+ },
+ "bunting": {
+  "w": 48,
+  "h": 50,
+  "foot": [
+   24,
+   49
+  ],
+  "layer": 2,
+  "group": "bunting",
+  "sheet": "b2be89056c",
+  "cell": 0,
+  "map": 21
+ },
+ "stall-a": {
+  "w": 58,
+  "h": 59,
+  "foot": [
+   29,
+   58
+  ],
+  "layer": 2,
+  "group": "stall",
+  "sheet": "0bc369b889",
+  "cell": 1,
+  "map": null
+ },
+ "stall-b": {
+  "w": 54,
+  "h": 62,
+  "foot": [
+   27,
+   61
+  ],
+  "layer": 2,
+  "group": "stall",
+  "sheet": "0bc369b889",
+  "cell": 10,
+  "map": null
+ },
+ "stall-c": {
+  "w": 56,
+  "h": 62,
+  "foot": [
+   28,
+   61
+  ],
+  "layer": 2,
+  "group": "stall",
+  "sheet": "0bc369b889",
+  "cell": 14,
+  "map": null
+ },
+ "campfire-1": {
+  "w": 26,
+  "h": 25,
+  "foot": [
+   13,
+   24
+  ],
+  "layer": 2,
+  "group": "campfire",
+  "sheet": "73b235f1f4",
+  "cell": 0,
+  "map": 0
+ },
+ "campfire-2": {
+  "w": 26,
+  "h": 28,
+  "foot": [
+   13,
+   27
+  ],
+  "layer": 2,
+  "group": "campfire",
+  "sheet": "73b235f1f4",
+  "cell": 6,
+  "map": null
+ },
+ "campfire-3": {
+  "w": 24,
+  "h": 26,
+  "foot": [
+   12,
+   25
+  ],
+  "layer": 2,
+  "group": "campfire",
+  "sheet": "73b235f1f4",
+  "cell": 39,
+  "map": null
+ },
+ "bird-1": {
+  "w": 28,
+  "h": 22,
+  "foot": [
+   14,
+   21
+  ],
+  "layer": 3,
+  "group": "bird",
+  "sheet": "f3dbdb028d",
+  "cell": 1,
+  "map": null
+ },
+ "bird-2": {
+  "w": 27,
+  "h": 14,
+  "foot": [
+   13,
+   13
+  ],
+  "layer": 3,
+  "group": "bird",
+  "sheet": "f3dbdb028d",
+  "cell": 40,
+  "map": null
+ },
+ "bird-3": {
+  "w": 30,
+  "h": 21,
+  "foot": [
+   15,
+   20
+  ],
+  "layer": 3,
+  "group": "bird",
+  "sheet": "f3dbdb028d",
+  "cell": 56,
+  "map": null
+ },
+ "lighthouse-tall": {
+  "w": 33,
+  "h": 93,
+  "foot": [
+   16,
+   92
+  ],
+  "layer": 2,
+  "group": "lighthouse",
+  "sheet": "074abaeefc",
+  "cell": 4,
+  "map": 31,
+  "made_from": "lighthouse"
+ },
+ "plinth-small": {
+  "w": 24,
+  "h": 26,
+  "foot": [
+   12,
+   25
+  ],
+  "layer": 2,
+  "group": "plinth",
+  "sheet": "5c33f9009d",
+  "cell": 2,
+  "map": 31,
+  "made_from": "plinth"
+ }
+}
