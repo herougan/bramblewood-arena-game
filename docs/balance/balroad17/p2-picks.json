@@ -25,7 +25,9 @@
    "sea-cucumber": 4,
    "sea-hare": 3,
    "limpet-clinger": 3
-  }
+  },
+  "b0": 43.8,
+  "b": 70.3
  },
  "mtp:62-6": {
   "code": "23-6",
@@ -54,7 +56,9 @@
    "cleaner-wrasse": 1,
    "shingle-urchin": 1,
    "rock-pool-starfish": 1
-  }
+  },
+  "b0": 37.8,
+  "b": 54.8
  },
  "mtp:62-2": {
   "code": "23-2",
@@ -80,7 +84,9 @@
    "shingle-urchin": 4,
    "limpet-clinger": 1,
    "rock-pool-starfish": 2
-  }
+  },
+  "b0": 73.3,
+  "b": 84.3
  },
  "mtp:62-3": {
   "code": "23-3",
@@ -106,7 +112,9 @@
    "limpet-clinger": 2,
    "moon-jelly": 1,
    "shingle-urchin": 1
-  }
+  },
+  "b0": 65.3,
+  "b": 74.8
  },
  "mtp:62-4": {
   "code": "23-4",
@@ -132,35 +140,9 @@
    "tide-pool-crab": 2,
    "giant-clam": 1,
    "beluga": 1
-  }
- },
- "mtp:62-7": {
-  "code": "23-7",
-  "map": "mtp",
-  "key": "62-7",
-  "deck": {
-   "beluga": 3,
-   "cleaner-wrasse": 4,
-   "shingle-urchin": 4,
-   "sea-hare": 4,
-   "rock-pool-starfish": 4,
-   "tide-pool-crab": 1
   },
-  "why": "rock-pool-starfish +3, moon-jelly -2, tide-pool-crab -1",
-  "a0": 31.5,
-  "a": 38,
-  "target": 36.3,
-  "lo": 28.3,
-  "hi": 44.3,
-  "deck0": {
-   "beluga": 3,
-   "rock-pool-starfish": 1,
-   "sea-hare": 4,
-   "shingle-urchin": 4,
-   "cleaner-wrasse": 4,
-   "moon-jelly": 2,
-   "tide-pool-crab": 2
-  }
+  "b0": 60.8,
+  "b": 67.5
  },
  "mcq:64-1": {
   "code": "26-1",
@@ -186,7 +168,9 @@
    "marmot-stonecutter": 4,
    "pika-hoarder": 4,
    "badger-sapper": 3
-  }
+  },
+  "b0": 96,
+  "b": 79.8
  },
  "mcq:64-3": {
   "code": "26-3",
@@ -216,7 +200,9 @@
    "gravel-mole": 5,
    "badger-stonemason": 4,
    "pika-hoarder": 4
-  }
+  },
+  "b0": 40.5,
+  "b": 63
  },
  "mcq:64-5": {
   "code": "26-5",
@@ -246,7 +232,9 @@
    "honey-badger-fury": 2,
    "marmot-stonecutter": 2,
    "badger-sapper": 3
-  }
+  },
+  "b0": 65.3,
+  "b": 57
  },
  "mdv:67-6": {
   "code": "29-6",
@@ -273,7 +261,9 @@
    "caustic-scorpion": 4,
    "thorny-devil": 3,
    "ashwing-ptarmigan": 2
-  }
+  },
+  "b0": 50.5,
+  "b": 40.5
  },
  "mdv:67-7": {
   "code": "29-7",
@@ -302,7 +292,9 @@
    "fennec-fox": 3,
    "bramblewood-macaque": 2,
    "ember-jackal": 1
-  }
+  },
+  "b0": 38.5,
+  "b": 29.8
  },
  "mdv:67-1": {
   "code": "29-1",
@@ -327,7 +319,10 @@
    "fennec-fox": 3,
    "caustic-scorpion": 4,
    "bramblewood-macaque": 3
-  }
+  },
+  "b0": 81.8,
+  "b": 81.5,
+  "kept": "no gain on B itself; the map's other decks need it (67-6: fennec-fox in 5 of the map's fights (at most 4))"
  },
  "mdv:67-2": {
   "code": "29-2",
@@ -353,7 +348,9 @@
    "porcupine-roller": 2,
    "bramblewood-macaque": 1,
    "fennec-fox": 4
-  }
+  },
+  "b0": 88,
+  "b": 70
  },
  "mdv:67-4": {
   "code": "29-4",
@@ -380,7 +377,9 @@
    "thorny-devil": 4,
    "dromedary": 3,
    "fennec-fox": 3
-  }
+  },
+  "b0": 60.3,
+  "b": 54
  },
  "mrf:27-6": {
   "code": "32-6",
@@ -409,7 +408,9 @@
    "marching-elephant": 3,
    "armored-mastiff": 2,
    "ember-centipede": 1
-  }
+  },
+  "b0": 68.3,
+  "b": 44
  },
  "mrf:27-1": {
   "code": "32-1",
@@ -440,7 +441,9 @@
    "otter-riverguard": 3,
    "shieldbearer-hound": 1,
    "snow-owl-sentinel": 1
-  }
+  },
+  "b0": 90,
+  "b": 76.3
  },
  "mrf:27-2": {
   "code": "32-2",
@@ -466,7 +469,9 @@
    "turtle-bastion": 4,
    "war-hound": 3,
    "armored-mastiff": 4
-  }
+  },
+  "b0": 88.5,
+  "b": 74.5
  },
  "mrf:27-3": {
   "code": "32-3",
@@ -495,7 +500,9 @@
    "beaver-builder": 5,
    "ember-centipede": 4,
    "marching-elephant": 3
-  }
+  },
+  "b0": 83.5,
+  "b": 63.8
  },
  "mrf:27-4": {
   "code": "32-4",
@@ -520,7 +527,9 @@
    "turtle-bastion": 3,
    "moat-snapper": 3,
    "muskrat-lodgekeeper": 3
-  }
+  },
+  "b0": 86,
+  "b": 55.5
  },
  "mrf:27-7": {
   "code": "32-7",
@@ -550,7 +559,9 @@
    "moat-snapper": 4,
    "turtle-bastion": 4,
    "ember-centipede": 4
-  }
+  },
+  "b0": 48,
+  "b": 29.5
  },
  "msf:29-5": {
   "code": "35-5",
@@ -576,7 +587,9 @@
    "fruit-bat": 2,
    "slow-loris": 5,
    "paper-wasp": 4
-  }
+  },
+  "b0": 33,
+  "b": 48.3
  },
  "msf:29-3": {
   "code": "35-3",
@@ -603,7 +616,9 @@
    "strangler-fig-sapling": 3,
    "mayfly-dancer": 3,
    "paper-wasp": 2
-  }
+  },
+  "b0": 67.5,
+  "b": 59
  },
  "msf:29-6": {
   "code": "35-6",
@@ -634,7 +649,9 @@
    "aye-aye-prowler": 3,
    "margay": 3,
    "hooded-pitohui": 3
-  }
+  },
+  "b0": 59.5,
+  "b": 48.3
  },
  "msf:29-7": {
   "code": "35-7",
@@ -661,7 +678,9 @@
    "kinkajou-lurker": 3,
    "mayfly-dancer": 1,
    "night-monkey-lookout": 4
-  }
+  },
+  "b0": 29.3,
+  "b": 21.5
  },
  "mfj:72-2": {
   "code": "37-2",
@@ -690,7 +709,9 @@
    "ice-worm": 4,
    "arctic-fox-raider": 3,
    "mammoth-fossil": 1
-  }
+  },
+  "b0": 68.3,
+  "b": 65.8
  },
  "mfj:72-1": {
   "code": "37-1",
@@ -717,7 +738,9 @@
    "beluga": 3,
    "old-sturgeon": 1,
    "glasswing-moth": 4
-  }
+  },
+  "b0": 54,
+  "b": 60
  },
  "mfj:72-4": {
   "code": "37-4",
@@ -742,7 +765,9 @@
    "ice-worm": 4,
    "arctic-fox-raider": 3,
    "glasswing-moth": 4
-  }
+  },
+  "b0": 56.8,
+  "b": 47.3
  },
  "mfj:72-5": {
   "code": "37-5",
@@ -768,7 +793,9 @@
    "snow-ermine": 4,
    "ice-crawler": 4,
    "old-sturgeon": 4
-  }
+  },
+  "b0": 71.5,
+  "b": 37.5
  },
  "mfj:72-7": {
   "code": "37-7",
@@ -796,7 +823,9 @@
    "snow-ermine": 4,
    "glacier-wolf-pack": 4,
    "walrus-icebreaker": 1
-  }
+  },
+  "b0": 53.8,
+  "b": 24
  },
  "m11:20-2": {
   "code": "40-2",
@@ -823,33 +852,9 @@
    "alpha-howler": 2,
    "obsidian-scorpion": 1,
    "bogfire-newt": 4
-  }
- },
- "m11:20-3": {
-  "code": "40-3",
-  "map": "m11",
-  "key": "20-3",
-  "deck": {
-   "fire-chaser-beetle": 1,
-   "obsidian-scorpion": 3,
-   "basalt-boar": 4,
-   "mountain-hare": 2,
-   "bogfire-newt": 3,
-   "salamander-pyromancer": 1
   },
-  "why": "fire-chaser-beetle -2, mountain-hare -1, bogfire-newt -1, basalt-boar +4",
-  "a0": 51.75,
-  "a": 47.5,
-  "target": 47.6,
-  "lo": 39.6,
-  "hi": 55.6,
-  "deck0": {
-   "fire-chaser-beetle": 3,
-   "obsidian-scorpion": 3,
-   "mountain-hare": 3,
-   "bogfire-newt": 4,
-   "salamander-pyromancer": 1
-  }
+  "b0": 58.5,
+  "b": 55.8
  },
  "m11:20-1": {
   "code": "40-1",
@@ -876,7 +881,9 @@
    "salamander-pyromancer": 1,
    "berserker-boar": 1,
    "scree-goat": 1
-  }
+  },
+  "b0": 69.3,
+  "b": 60.8
  },
  "m11:20-4": {
   "code": "40-4",
@@ -907,7 +914,9 @@
    "glacial-ape-king": 1,
    "stalactite-golem": 5,
    "salamander-pyromancer": 1
-  }
+  },
+  "b0": 62.5,
+  "b": 44.8
  },
  "m11:20-7": {
   "code": "40-7",
@@ -940,7 +949,9 @@
    "scree-goat": 1,
    "snow-owl-sentinel": 1,
    "stalactite-golem": 2
-  }
+  },
+  "b0": 52.5,
+  "b": 36.5
  },
  "m11:20-8": {
   "code": "40-8",
@@ -968,7 +979,9 @@
    "bogfire-newt": 3,
    "ember-revenant": 1,
    "basalt-boar": 4
-  }
+  },
+  "b0": 21,
+  "b": 28
  },
  "m11:20-9": {
   "code": "40-9",
@@ -999,7 +1012,9 @@
    "rockslide-ram": 3,
    "snow-owl-sentinel": 1,
    "scree-goat": 1
-  }
+  },
+  "b0": 39.5,
+  "b": 23
  },
  "mbs:65-1": {
   "code": "27-1",
@@ -1027,7 +1042,9 @@
    "trebuchet-crew": 1,
    "woodpecker-sapper": 4,
    "beetle-battering-ram": 2
-  }
+  },
+  "b0": 91.5,
+  "b": 85.5
  },
  "mbs:65-2": {
   "code": "27-2",
@@ -1057,7 +1074,9 @@
    "dhole-runner": 5,
    "golden-pheasant": 3,
    "woodpecker-sapper": 3
-  }
+  },
+  "b0": 89,
+  "b": 75.8
  },
  "mbs:65-3": {
   "code": "27-3",
@@ -1088,7 +1107,9 @@
    "squires-mount": 3,
    "beetle-battering-ram": 2,
    "cape-buffalo-bulwark": 3
-  }
+  },
+  "b0": 80.8,
+  "b": 63.8
  },
  "mbs:65-4": {
   "code": "27-4",
@@ -1119,7 +1140,9 @@
    "dhole-runner": 4,
    "woodpecker-sapper": 4,
    "war-hound": 1
-  }
+  },
+  "b0": 77.5,
+  "b": 63.3
  },
  "mbs:65-5": {
   "code": "27-5",
@@ -1145,7 +1168,9 @@
    "beetle-battering-ram": 2,
    "rockslide-ram": 4,
    "trebuchet-crew": 4
-  }
+  },
+  "b0": 76,
+  "b": 65.5
  },
  "mbs:65-6": {
   "code": "27-6",
@@ -1177,7 +1202,9 @@
    "ur-elk": 2,
    "armored-mastiff": 3,
    "squires-mount": 2
-  }
+  },
+  "b0": 76,
+  "b": 41
  },
  "mbs:65-7": {
   "code": "27-7",
@@ -1210,7 +1237,9 @@
    "rockslide-ram": 4,
    "woodpecker-sapper": 2,
    "war-hound": 3
-  }
+  },
+  "b0": 44,
+  "b": 34
  },
  "msr:63-4": {
   "code": "25-4",
@@ -1239,7 +1268,9 @@
    "hammerhead-shark": 5,
    "whale-shark": 1,
    "coral-reef-shark": 4
-  }
+  },
+  "b0": 82.5,
+  "b": 66.3
  },
  "msr:63-6": {
   "code": "25-6",
@@ -1271,7 +1302,9 @@
    "electric-ray": 4,
    "reef-shark": 1,
    "leopard-seal": 3
-  }
+  },
+  "b0": 67.5,
+  "b": 58.5
  },
  "msr:63-7": {
   "code": "25-7",
@@ -1302,7 +1335,9 @@
    "leopard-seal": 3,
    "narwhal-lancer": 4,
    "coral-current-eel": 3
-  }
+  },
+  "b0": 60.3,
+  "b": 32
  },
  "msr:63-2": {
   "code": "25-2",
@@ -1328,7 +1363,9 @@
    "sea-turtle-elder": 3,
    "reef-shark": 2,
    "leopard-seal": 3
-  }
+  },
+  "b0": 96,
+  "b": 78
  },
  "msr:63-3": {
   "code": "25-3",
@@ -1358,7 +1395,9 @@
    "reef-manta-glider": 4,
    "leopard-seal": 3,
    "narwhal-lancer": 4
-  }
+  },
+  "b0": 87,
+  "b": 76.8
  },
  "mpc:66-3": {
   "code": "28-3",
@@ -1386,7 +1425,9 @@
    "himalayan-jumping-spider": 4,
    "golden-eagle-diver": 3,
    "skull-vulture": 4
-  }
+  },
+  "b0": 85.5,
+  "b": 70
  },
  "mpc:66-4": {
   "code": "28-4",
@@ -1410,7 +1451,9 @@
    "nightshade-moth": 4,
    "skull-vulture": 4,
    "apollo-butterfly": 4
-  }
+  },
+  "b0": 47.5,
+  "b": 65.3
  },
  "mpc:66-5": {
   "code": "28-5",
@@ -1439,7 +1482,9 @@
    "golden-eagle-diver": 3,
    "himalayan-jumping-spider": 5,
    "mud-dauber-wasp": 5
-  }
+  },
+  "b0": 64.8,
+  "b": 49.8
  },
  "mpc:66-6": {
   "code": "28-6",
@@ -1464,31 +1509,9 @@
    "himalayan-jumping-spider": 5,
    "skull-vulture": 1,
    "scree-goat": 4
-  }
- },
- "mpc:66-1": {
-  "code": "28-1",
-  "map": "mpc",
-  "key": "66-1",
-  "deck": {
-   "chamois-leaper": 4,
-   "cliff-swallow": 4,
-   "himalayan-jumping-spider": 4,
-   "mud-dauber-wasp": 1,
-   "scree-goat": 1
   },
-  "why": "himalayan-jumping-spider -1, mud-dauber-wasp +1",
-  "a0": 72.8,
-  "a": 77.3,
-  "target": 80,
-  "lo": 72,
-  "hi": 88,
-  "deck0": {
-   "chamois-leaper": 4,
-   "cliff-swallow": 4,
-   "himalayan-jumping-spider": 5,
-   "scree-goat": 1
-  }
+  "b0": 25.5,
+  "b": 47.8
  },
  "mpc:66-2": {
   "code": "28-2",
@@ -1518,7 +1541,9 @@
    "skull-vulture": 1,
    "nightshade-moth": 1,
    "golden-eagle-diver": 3
-  }
+  },
+  "b0": 92.5,
+  "b": 70.5
  },
  "mbc:69-2": {
   "code": "31-2",
@@ -1544,7 +1569,9 @@
    "trilobite-fossil": 2,
    "skull-vulture": 1,
    "tasmanian-devil": 2
-  }
+  },
+  "b0": 81.8,
+  "b": 74.5
  },
  "mbc:69-3": {
   "code": "31-3",
@@ -1571,7 +1598,9 @@
    "skull-vulture": 4,
    "ravenous-wolverine": 3,
    "pangolin-roller": 3
-  }
+  },
+  "b0": 77.8,
+  "b": 72.3
  },
  "mbc:69-4": {
   "code": "31-4",
@@ -1597,7 +1626,9 @@
    "skull-vulture": 3,
    "flagellant-vulture": 4,
    "ammonite-fossil": 3
-  }
+  },
+  "b0": 84,
+  "b": 55.3
  },
  "mbc:69-5": {
   "code": "31-5",
@@ -1626,7 +1657,10 @@
    "raptor-fossil": 2,
    "dire-wolf-fossil": 1,
    "trilobite-fossil": 2
-  }
+  },
+  "b0": 53.8,
+  "b": 43.3,
+  "kept": "no gain on B itself; the map's other decks need it (69-1: trilobite-fossil in 5 of the map's fights (at most 4))"
  },
  "mbc:69-6": {
   "code": "31-6",
@@ -1658,7 +1692,9 @@
    "night-watchman": 3,
    "trilobite-fossil": 1,
    "raptor-fossil": 2
-  }
+  },
+  "b0": 68.5,
+  "b": 42.8
  },
  "mbc:69-1": {
   "code": "31-1",
@@ -1687,7 +1723,9 @@
    "badger-trench-digger": 4,
    "skull-vulture": 3,
    "pangolin-roller": 3
-  }
+  },
+  "b0": 92.3,
+  "b": 74.5
  },
  "mdd:28-1": {
   "code": "34-1",
@@ -1713,7 +1751,9 @@
    "kakapo": 2,
    "tapir": 3,
    "goliath-birdeater": 3
-  }
+  },
+  "b0": 64,
+  "b": 66.3
  },
  "mdd:28-2": {
   "code": "34-2",
@@ -1739,7 +1779,9 @@
    "spectral-tarsier": 5,
    "kakapo": 3,
    "webspire-sentinel": 3
-  }
+  },
+  "b0": 74.8,
+  "b": 65.8
  },
  "mdd:28-3": {
   "code": "34-3",
@@ -1764,7 +1806,9 @@
    "spectral-tarsier": 4,
    "kakapo": 2,
    "tapir": 4
-  }
+  },
+  "b0": 50.5,
+  "b": 56.8
  },
  "mdd:28-7": {
   "code": "34-7",
@@ -1793,7 +1837,9 @@
    "kakapo": 3,
    "mirrorhide-mutant": 2,
    "nightgrazer-tapir": 4
-  }
+  },
+  "b0": 44,
+  "b": 32
  },
  "mbk:71-1": {
   "code": "36-1",
@@ -1816,7 +1862,9 @@
    "marsh-gas-toad": 4,
    "dynamite-packrat": 3,
    "mouse-sapper": 4
-  }
+  },
+  "b0": 54.8,
+  "b": 70.5
  },
  "mbk:71-2": {
   "code": "36-2",
@@ -1840,7 +1888,9 @@
    "chilli-parrot": 4,
    "hollow-belly-rat": 4,
    "cinder-hornet": 4
-  }
+  },
+  "b0": 78.8,
+  "b": 58.8
  },
  "mbk:71-3": {
   "code": "36-3",
@@ -1868,7 +1918,9 @@
    "woodpecker-finch": 4,
    "badger-sapper": 4,
    "stag-beetle": 3
-  }
+  },
+  "b0": 100,
+  "b": 64.8
  },
  "mbk:71-4": {
   "code": "36-4",
@@ -1897,7 +1949,9 @@
    "dynamite-packrat": 4,
    "mouse-sapper": 3,
    "woodpecker-finch": 3
-  }
+  },
+  "b0": 50,
+  "b": 47.8
  },
  "m21:21-6": {
   "code": "38-6",
@@ -1924,34 +1978,9 @@
    "glacier-yak": 5,
    "scree-goat": 1,
    "alpine-marmot": 4
-  }
- },
- "m21:21-1": {
-  "code": "38-1",
-  "map": "m21",
-  "key": "21-1",
-  "deck": {
-   "mountain-goat-climber": 4,
-   "himalayan-jumping-spider": 4,
-   "snowcock": 4,
-   "frost-thistle-lynx": 2,
-   "scree-goat": 1,
-   "musk-ox-matriarch": 1
   },
-  "why": "himalayan-jumping-spider -1, bar-headed-goose-leader -1, eyrie-warden -1, frost-thistle-lynx +2, musk-ox-matriarch +1",
-  "a0": 63.55,
-  "a": 60,
-  "target": 59.2,
-  "lo": 51.2,
-  "hi": 67.2,
-  "deck0": {
-   "mountain-goat-climber": 4,
-   "scree-goat": 1,
-   "himalayan-jumping-spider": 5,
-   "snowcock": 4,
-   "bar-headed-goose-leader": 1,
-   "eyrie-warden": 1
-  }
+  "b0": 32,
+  "b": 14.5
  },
  "m21:21-2": {
   "code": "38-2",
@@ -1981,7 +2010,9 @@
    "glacier-yak": 5,
    "snowcock": 5,
    "alpine-avalanche": 1
-  }
+  },
+  "b0": 70.3,
+  "b": 56.8
  },
  "m21:21-3": {
   "code": "38-3",
@@ -2012,7 +2043,9 @@
    "himalayan-jumping-spider": 2,
    "scree-goat": 1,
    "eyrie-warden": 1
-  }
+  },
+  "b0": 68.8,
+  "b": 39.8
  },
  "m21:21-4": {
   "code": "38-4",
@@ -2044,7 +2077,9 @@
    "snowcock": 5,
    "frost-thistle-lynx": 1,
    "peak-condor": 3
-  }
+  },
+  "b0": 60.5,
+  "b": 38.5
  },
  "m3:19-3": {
   "code": "39-3",
@@ -2072,7 +2107,9 @@
    "glacier-yak": 2,
    "armadillo-guard": 1,
    "magma-titan": 2
-  }
+  },
+  "b0": 70.5,
+  "b": 52
  },
  "m3:19-5": {
   "code": "39-5",
@@ -2098,34 +2135,9 @@
    "cinder-hornet": 4,
    "pinecone-sapper": 4,
    "chilli-parrot": 4
-  }
- },
- "m3:m3-c1": {
-  "code": "39-7",
-  "map": "m3",
-  "key": "m3-c1",
-  "deck": {
-   "grindstone-boar": 3,
-   "basalt-boar": 4,
-   "caldera-snow-leopard": 2,
-   "marsh-gas-toad": 4,
-   "geode-scorpion": 3,
-   "cinder-hornet": 4
   },
-  "why": "grindstone-boar +1, basalt-boar +3, ember-wisp -2, cinder-hornet +4",
-  "a0": 50.45,
-  "a": 45,
-  "target": 32.5,
-  "lo": 24.5,
-  "hi": 40.5,
-  "deck0": {
-   "grindstone-boar": 2,
-   "basalt-boar": 1,
-   "marsh-gas-toad": 4,
-   "geode-scorpion": 3,
-   "caldera-snow-leopard": 2,
-   "ember-wisp": 2
-  }
+  "b0": 29,
+  "b": 41.8
  },
  "mtr:68-1": {
   "code": "30-1",
@@ -2154,7 +2166,9 @@
    "sabretooth-fossil": 4,
    "dire-wolf-fossil": 3,
    "corpse-flower-beetle": 1
-  }
+  },
+  "b0": 97.8,
+  "b": 80.8
  },
  "mtr:68-2": {
   "code": "30-2",
@@ -2182,7 +2196,9 @@
    "skull-vulture": 4,
    "sabretooth-fossil": 2,
    "carrion-crow": 3
-  }
+  },
+  "b0": 82.8,
+  "b": 71
  },
  "mtr:68-3": {
   "code": "30-3",
@@ -2211,7 +2227,9 @@
    "corpse-flower-beetle": 1,
    "basalt-boar": 4,
    "dire-wolf-fossil": 5
-  }
+  },
+  "b0": 78,
+  "b": 66.8
  },
  "mtr:68-4": {
   "code": "30-4",
@@ -2242,7 +2260,9 @@
    "barrow-leech-bat": 1,
    "basalt-boar": 1,
    "dire-wolf-fossil": 3
-  }
+  },
+  "b0": 89.3,
+  "b": 59.5
  },
  "mtr:68-5": {
   "code": "30-5",
@@ -2272,7 +2292,9 @@
    "bison-bulldozer": 4,
    "sandstorm-roc": 3,
    "corpse-flower-beetle": 3
-  }
+  },
+  "b0": 70,
+  "b": 59.5
  },
  "mv:11-A-2": {
   "code": "24-2",
@@ -2298,7 +2320,9 @@
    "pinecone-crossbill": 4,
    "acorn-pelter-squirrel": 4,
    "quill-flinger-porcupine": 1
-  }
+  },
+  "b0": 50.7,
+  "b": 67.8
  },
  "mv:11-A-4": {
   "code": "24-4",
@@ -2327,7 +2351,9 @@
    "gangrenous-leech": 4,
    "quill-flinger-porcupine": 2,
    "acorn-pelter-squirrel": 1
-  }
+  },
+  "b0": 14.8,
+  "b": 35.5
  },
  "mkf:70-2": {
   "code": "33-2",
@@ -2354,7 +2380,9 @@
    "river-mink": 4,
    "glass-octopus": 3,
    "harbor-seal": 1
-  }
+  },
+  "b0": 80.3,
+  "b": 66
  },
  "mkf:70-3": {
   "code": "33-3",
@@ -2384,7 +2412,9 @@
    "harbor-seal": 1,
    "sea-bass": 4,
    "river-mink": 1
-  }
+  },
+  "b0": 70,
+  "b": 54
  },
  "mkf:70-6": {
   "code": "33-6",
@@ -2410,7 +2440,9 @@
    "harbor-seal": 5,
    "glass-octopus": 2,
    "river-mink": 3
-  }
+  },
+  "b0": 72.8,
+  "b": 41.8
  },
  "mkf:70-7": {
   "code": "33-7",
@@ -2437,7 +2469,9 @@
    "leopard-seal": 3,
    "moray-ambusher": 3,
    "megalodon-fossil": 4
-  }
+  },
+  "b0": 35.5,
+  "b": 20.3
  },
  "mt:16-1": {
   "code": "21-1",
@@ -2463,7 +2497,9 @@
    "mallard-halberdier": 3,
    "snow-bunting-archer": 4,
    "grizzly-vanguard": 3
-  }
+  },
+  "b0": 97,
+  "b": 92.5
  },
  "mt:16-2": {
   "code": "21-2",
@@ -2490,7 +2526,9 @@
    "icefletch-fox": 2,
    "dam-keeper-beaver": 4,
    "mallard-halberdier": 3
-  }
+  },
+  "b0": 94.3,
+  "b": 83.8
  },
  "mt:16-3": {
   "code": "21-3",
@@ -2516,7 +2554,9 @@
    "snow-bunting-archer": 4,
    "dam-keeper-beaver": 4,
    "snowshoe-hare": 4
-  }
+  },
+  "b0": 89.8,
+  "b": 70.5
  },
  "mt:16-4": {
   "code": "21-4",
@@ -2543,7 +2583,9 @@
    "grizzly-vanguard": 4,
    "raft-spider": 1,
    "snow-bunting-archer": 3
-  }
+  },
+  "b0": 89.3,
+  "b": 62.8
  },
  "mt:16-5": {
   "code": "21-5",
@@ -2572,7 +2614,9 @@
    "dam-keeper-beaver": 4,
    "timber-wolf-pack": 4,
    "wolfsbane-harrier": 1
-  }
+  },
+  "b0": 81,
+  "b": 57.8
  },
  "mt:16-6": {
   "code": "21-6",
@@ -2599,7 +2643,9 @@
    "puffin-diver": 1,
    "raft-spider": 1,
    "icefletch-fox": 4
-  }
+  },
+  "b0": 83.8,
+  "b": 54
  },
  "mt:16-7": {
   "code": "21-7",
@@ -2628,33 +2674,9 @@
    "dam-keeper-beaver": 4,
    "puffin-diver": 1,
    "mallard-halberdier": 1
-  }
- },
- "mtg:25-4": {
-  "code": "11-4",
-  "map": "mtg",
-  "key": "25-4",
-  "deck": {
-   "fox-kit": 4,
-   "fawn-scout": 3,
-   "common-wasp": 3,
-   "swamp-rabbit": 4,
-   "stag-knight": 3
   },
-  "why": "fox-kit +1, jackrabbit-sprinter -2, swamp-rabbit +1",
-  "a0": 68.05,
-  "a": 72.8,
-  "target": 72,
-  "lo": 64,
-  "hi": 80,
-  "deck0": {
-   "fox-kit": 3,
-   "jackrabbit-sprinter": 2,
-   "swamp-rabbit": 3,
-   "stag-knight": 3,
-   "common-wasp": 3,
-   "fawn-scout": 3
-  }
+  "b0": 53.3,
+  "b": 43.8
  },
  "mtg:25-5": {
   "code": "11-5",
@@ -2682,7 +2704,9 @@
    "roe-deer": 3,
    "seed-cache-squirrel": 4,
    "bee-forager": 4
-  }
+  },
+  "b0": 56.8,
+  "b": 61.3
  },
  "mtg:25-7": {
   "code": "11-7",
@@ -2711,6 +2735,8 @@
    "common-wasp": 4,
    "bee-sentry": 3,
    "nectar-vintner": 4
-  }
+  },
+  "b0": 22.3,
+  "b": 32.5
  }
 }
