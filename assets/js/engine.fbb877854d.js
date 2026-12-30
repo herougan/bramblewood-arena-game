@@ -25686,7 +25686,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=562d754867", "es": "assets/lang/es.js?v=80d49a8e77", "fr": "assets/lang/fr.js?v=ec129c6b90", "id": "assets/lang/id.js?v=1dd645addd", "it": "assets/lang/it.js?v=9281562a8b", "ja": "assets/lang/ja.js?v=893ee5a42e", "ko": "assets/lang/ko.js?v=a62979f2a0", "pt": "assets/lang/pt.js?v=3890636c8f", "ta": "assets/lang/ta.js?v=16a058f54f", "tl": "assets/lang/tl.js?v=8977afa823", "zh-Hans": "assets/lang/zh-Hans.js?v=eca61839b4", "zh-Hant": "assets/lang/zh-Hant.js?v=297a7e46b0"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=b367df9956", "es": "assets/lang/es.js?v=c5c01171bc", "fr": "assets/lang/fr.js?v=5ed1d68ce0", "id": "assets/lang/id.js?v=4e7fab3b5f", "it": "assets/lang/it.js?v=cdc4e61312", "ja": "assets/lang/ja.js?v=c7d0c55bd0", "ko": "assets/lang/ko.js?v=932bbaf12e", "pt": "assets/lang/pt.js?v=f97b71e5a0", "ta": "assets/lang/ta.js?v=1b14a9441f", "tl": "assets/lang/tl.js?v=cf2274f41c", "zh-Hans": "assets/lang/zh-Hans.js?v=4b9f74dec4", "zh-Hant": "assets/lang/zh-Hant.js?v=6543f02013"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -29580,7 +29580,9 @@ const TEXT =  {
   "ui.rel3-xp": "+{n} XP",
   "ui.rel3-level": "Level {n}!",
   "ui.uifin2-pile-split": "{a} more in this set, {b} after",
-  "ui.uiq1-learns": "Learns a skill at a higher level",
+  "ui.bt3-learns-level": "Learns a skill at Level {n}",
+  "ui.bt3-deck-n": "Deck: {n} cards",
+  "ui.bt3-cost-waived": "Costs nothing this fight",
   "ui.uiq1-locked": "Not unlocked yet",
   "ui.uiq2-pill-intro": "Intro",
   "ui.uiq2-pill-intro-tip": "This map's keyword skill",
@@ -31606,6 +31608,13 @@ const TEXT =  {
   "ui.rank2-month-place": "New month: {a} to new placement",
   "ui.rank2-live": "Ranked Live does not change your rank yet",
   "ui.rb2-how-turns": "Each part has a turn limit. Run out and the run ends.",
+  "ui.mc3-map": "Map",
+  "ui.mc3-new-line": "Greyed: not picked yet. Yes: on this map. No: moves to Not on this map.",
+  "ui.mc3-car-line": "Greyed: not picked yet. Yes: stays on this map. No: not carried to this map.",
+  "ui.mc3-off": "Not on this map ({n})",
+  "ui.mc3-carry": "+ Carry a card",
+  "ui.mc3-on": "On: {cards}",
+  "ui.mc3-tut-line": "Your Tutorial and starter deck cards. Map 0 carries them over.",
   "ui.fh1-drop-board": "Let go over the board to play this card.",
   "ui.fh1-drop-wait": "The round is still playing. Try again in a moment.",
   "ui.fh1-row-full": "No free slot for this card in your row.",
@@ -31654,7 +31663,8 @@ const TEXT =  {
   "ui.exl-q-old": "from an earlier day",
   "ui.exl-q-met": "Quest done: {name}",
   "ui.exl-q-claim": "Claim {n} XP",
-  "ui.ex-tut-way": "Choose a power and fight. It is yours, win or lose."
+  "ui.ex-tut-way": "Choose a power and fight. It is yours, win or lose.",
+  "ui.mc3-until": "Shows as ? until Map {n}"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){

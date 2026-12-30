@@ -7,6 +7,8 @@ description: Use when adding or changing a Bramblewood Arena visual effect, anim
 
 How effects reach the lab: `docs/effects-lab-contract.md`. Style: `docs/style-guideline.md` sections 3 to 5 (motion, skill VFX, sound).
 
+Every improvement names what it refers to: (a) a best-in-breed game and (b) a principle, from `.claude/skills/ui-craft/references.md` (owner 2026-12-30 15:23), in the spec, the CHANGELOG line and the report.
+
 ## Design
 - Effects are bubbly, obvious and distinct per mechanic. They queue; they never play at the same time.
 - Every new mechanic gets its own `SoundKit` cue, built only from `tone()`, `noise()` and the sweep primitives.

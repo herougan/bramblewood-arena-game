@@ -2610,9 +2610,17 @@ function undiscoveredSkillsOf(d){ const e = d && d.effects; if(!e || (typeof adm
 let plainDefMemo = null;
 function plainSkillDefKeys(){ const n = SKILL_DEFS.length + PASSIVE_DEFS.length; if(plainDefMemo && plainDefMemo.n === n) return plainDefMemo.set;
   const set = new Set(); SKILL_DEFS.concat(PASSIVE_DEFS).forEach(p=>{ if(p && p.key && p.label && !p.retired && !p.get) set.add(p.key); }); plainDefMemo = {n, set}; return set; }
+const BT3_TRIGGER_KEY = /^(triggers|on(Death|Attacked|Spawn|Ready)\w*)$/;
+function premiereMapOf(k){ if(BT3_TRIGGER_KEY.test(k)) return 2; const base = k.replace(/(Grant|Hp)$/, '');
+  for(let n = 0; n < 60; n++){ const row = (mapFocusCfg && mapFocusCfg[n]) || MAP_FOCUS_SKILLS[n]; if(row && row.includes(base)) return n; }
+  return SKILL_REVEAL_MAP[base] ? SKILL_REVEAL_MAP[base].from : 0; }
+const bt3Foe = d=> d && Object.assign({}, d, {_foe: true});
+function bt3Unpremiered(d){ const m = typeof matchState !== 'undefined' ? matchState : null;
+  if(!d._foe || !m || !m.conquestNode || (typeof adminModeEnabled !== 'undefined' && adminModeEnabled)) return [];
+  const n = mapNumberOf(m.conquestNode.mapId); return n == null ? [] : Object.keys(d.effects).filter(k=> skillValOn(d.effects[k]) && premiereMapOf(k) > n); }
 function hiddenSkillsOf(d){ const e = d && d.effects; if(!e) return []; const h = hiddenSkillSet();
   const out = h.size ? [...h].filter(k=> skillValOn(e[k]) || (SKILL_REVEAL_PARTS[k]||[]).some(x=> skillValOn(e[x]))) : [];
-  undiscoveredSkillsOf(d).forEach(k=>{ if(!out.includes(k)) out.push(k); }); return out; }
+  undiscoveredSkillsOf(d).concat(bt3Unpremiered(d)).forEach(k=>{ if(!out.includes(k)) out.push(k); }); return out; }
 function revealAfterMet(ra){ if(!ra) return true; if(typeof adminModeEnabled !== 'undefined' && adminModeEnabled) return true;
   try{
     if(ra.map && !(typeof conquestMapCleared === 'function' && conquestMapCleared(ra.map))) return false;
@@ -2986,7 +2994,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'bec4734824ce', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = '34820a734353', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -5588,14 +5596,15 @@ function lvl11LaterRows(d){ const b = (typeof copyBaseDef === 'function' && copy
 function eng28LaterSkillsHTML(d){
   try{ const tip = TX('ui.lvl11-grows');
     const rows = lvl11LaterRows(d); if(!rows.length) return '';
-    const say = TX('ui.uiq1-learns'), t = adminModeEnabled ? `${tip} (${rows.map(x=> `${(skillDefOf(x.key) || {}).label || x.key}, ${TX('ui.codex-skill-lvl', {n: x.lvl})}`).join('; ')})` : tip;
+    const say = TX('ui.bt3-learns-level', {n: Math.min(...rows.map(x=> x.lvl))}), t =   adminModeEnabled ? `${tip} (${rows.map(x=> `${(skillDefOf(x.key) || {}).label || x.key}, ${TX('ui.codex-skill-lvl', {n: x.lvl})}`).join('; ')})` : tip;
     return `<div class="eng28-later-row"><span class="skill-q eng28-later" title="${escapeAttr(t)}" aria-label="${escapeAttr(say)}">?</span><span class="uiq1-q-text">${escapeHtml(say)}</span></div>`;
   }catch(e){ return ''; }
 }
 function fullCardHTML(defId, liveCard, opts){
   opts = opts || {};
-  const d = opts.draftDef ? opts.draftDef : opts.shownLevel != null && isFinite(opts.shownLevel) ? defAtShownLevel(defId, opts.shownLevel) : getCardDefs()[defId];
+  let d = opts.draftDef ? opts.draftDef : opts.shownLevel != null && isFinite(opts.shownLevel) ? defAtShownLevel(defId, opts.shownLevel) : getCardDefs()[defId];
   if(!d) return '';
+  if(opts.foe) d = maskHiddenSkills(bt3Foe(d));
   const hv = liveCard ? eng28HoverDef(d, liveCard) : null;
   const lines = describeEffects(hv ? hv.def : d, liveCard, {terse:true});
   if(hv) hv.spentLines.forEach(l=> lines.push(l));
@@ -5794,7 +5803,7 @@ function castleHoverHTML(hqSide){
         if(st){ lookClass = [st.classList.contains('is-shiny') ? 'is-shiny' : '', st.classList.contains('has-skin') && st.dataset.skin ? lookTileClass(null, 'skin:' + st.dataset.skin) : ''].filter(Boolean).join(' '); } }
       const fogEl = matchState && el.closest ? el.closest('.board-card.is-fogged') : null;
       const liveForLog = liveCardFromHoverEl(el);
-      const html = fogEl ? fogPopHTML(fogEl) : /^cond/.test(el.dataset.fieldhover || '') ? fieldCondHoverHTML(el.dataset.fieldhover.slice(5)) : el.dataset.fieldhover ? fieldHoverHTML() : hqSide ? castleHoverHTML(hqSide) : fullCardHTML(el.getAttribute('data-defid'), null, {draftDef: (typeof editorPreviewDraft !== 'undefined' && editorPreviewDraft && el.closest && el.closest('#cePreview')) ? editorPreviewDraft : null  , logUid: liveForLog ? liveForLog.uid : null, sklead: !!((el.closest('.board-card') || el).querySelector && (el.closest('.board-card') || el).querySelector('.ab-sklead'))  , showPitchYield: isHandTile, showLevel: !!matchState || !!el.closest('#myDeckPool, #myDeckList')  , lookClass, shownLevel: el.dataset.shownLevel != null && el.dataset.shownLevel !== '' ? +el.dataset.shownLevel : null  , line: (el.closest('[data-pop-line]') || {dataset:{}}).dataset.popLine || ''  });
+      const html = fogEl ? fogPopHTML(fogEl) : /^cond/.test(el.dataset.fieldhover || '') ? fieldCondHoverHTML(el.dataset.fieldhover.slice(5)) : el.dataset.fieldhover ? fieldHoverHTML() : hqSide ? castleHoverHTML(hqSide) : fullCardHTML(el.getAttribute('data-defid'), null, {draftDef: (typeof editorPreviewDraft !== 'undefined' && editorPreviewDraft && el.closest && el.closest('#cePreview')) ? editorPreviewDraft : null  , logUid: liveForLog ? liveForLog.uid : null, foe: !!(matchState && el.closest('.board-row.enemy, .grave-peek.is-theirs')), sklead: !!((el.closest('.board-card') || el).querySelector && (el.closest('.board-card') || el).querySelector('.ab-sklead'))  , showPitchYield: isHandTile, showLevel: !!matchState || !!el.closest('#myDeckPool, #myDeckList')  , lookClass, shownLevel: el.dataset.shownLevel != null && el.dataset.shownLevel !== '' ? +el.dataset.shownLevel : null  , line: (el.closest('[data-pop-line]') || {dataset:{}}).dataset.popLine || ''  });
       if(!html) return;
       pop.innerHTML = html;
       pop.classList.toggle('show-levels', !!el.closest('.show-levels, #nestGrid, #forgePool'));
@@ -7209,7 +7218,7 @@ function pipsHTML(glyph, n, kind){
 }
 function costBadgeParts(d){
   const parts = [];
-  if(d.cost>0) parts.push(pipsHTML('🪵', d.cost, 'lumber'));
+  if(d.cost>0 && !(d.effects||{}).gorge) parts.push(pipsHTML('🪵', d.cost, 'lumber'));
   if(d.graceCost>0) parts.push(`🕊️${d.graceCost}`);
   if(d.prayerReq>0) parts.push(`🙏${d.prayerReq}`);
   if(d.devilryCost>0) parts.push(`★${d.devilryCost}`);
@@ -7444,17 +7453,17 @@ function hpStatHTML(n, hp, max, own){ const c = hp < max ? 'amend-down' : amendC
 function armorN(v){ return v === true ? 1 : Math.max(0, Math.round(Number(v)||0)); }
 const SHIELD_MARK = {up:'<path class="mk" d="M10 6.5v8M6 10.5h8"/>', down:'<path class="mk" d="M11.5 2 8 9.5l4 2.5-3 8.5"/>', magic:'<path class="mk fill" d="M10 5.5 14 10.5l-4 5-4-5z"/>'};
 function shieldSVG(cls, magic){ const mark = (cls === 'amend-up' ? SHIELD_MARK.up : cls === 'amend-down' ? SHIELD_MARK.down : '') || (magic ? SHIELD_MARK.magic : '');
-  return `<svg class="sh${cls ? ' ' + cls : ''}" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 1.3 18.7 4v6.5c0 5.2-3.6 8.7-8.7 10.3C4.9 19.2 1.3 15.7 1.3 10.5V4z"/>${mark}</svg>`; }
+  return `<svg class="sh${cls ? ' ' + cls : ''}" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 1.2 18.8 3.6V11c0 4.9-3.7 8.2-8.8 10-5.1-1.8-8.8-5.1-8.8-10V3.6z"/><path class="half" d="M10 1.2 18.8 3.6V11c0 4.9-3.700 8.200-8.800 10z"/>${mark}</svg>`; }
 function shieldRunHTML(now, own, magic){
   if(!(now > 0) && !(own > 0)) return '';
-  const c = amendCls(now, own);
+  const c = amendCls(now, own), num = now !== 1;
   const label = magic ? `${TX('ui.skn-magic-armor')} ${now}: ${TX('ui.eng9-magic-armor', {n: now})}` : `${skillDefOf('armor').label} ${now}: ${TX('ui.eng9-armor', {n: now})}`;
-  const body = now >= 5 || now <= 0 ? shieldSVG(c, magic) + `<b class="ar-n${c ? ' ' + c : ''}">${now}</b>` : Array.from({length: now}, (_, i)=> shieldSVG(now < own ? c : i >= own ? 'amend-up' : '', magic)).join('');
-  return `<span class="ar-run${magic ? ' ar-magic' : ''}${now >= 5 || now <= 0 ? ' is-num' : ''}" data-n="${now}" title="${escapeAttr(label)}" aria-label="${escapeAttr(label)}" role="img">${body}</span>`;
+  return `<span class="ar-run${magic ? ' ar-magic' : ''}${num ? ' is-num' : ''}" data-n="${now}" title="${escapeAttr(label)}" aria-label="${escapeAttr(label)}" role="img">${shieldSVG(c, num ? false : magic)}${num ? `<b class="ar-n">${now}</b>` : ''}</span>`;
 }
 function armorRowHTML(now, own, magic, ownMagic){ const h = shieldRunHTML(now, own, false) + shieldRunHTML(magic, ownMagic, true); return h ? `<span class="armor-row">${h}</span>` : ''; }
 function armorRowOf(d, live){
   const e = (maskHiddenSkills(d).effects) || {}, o = (ownDefOf(d).effects) || {};
+  if(d._foe && ['armor', 'magicArmor'].some(k=> (d.effects||{})[k] && !e[k])) return '';
   const own = armorN(o.armor), ownM = armorN(o.magicArmor);
   return armorRowHTML(live ? live.armor : armorN(e.armor), e.armor === undefined && !live ? 0 : own, live ? live.magic : armorN(e.magicArmor), e.magicArmor === undefined && !live ? 0 : ownM);
 }
@@ -7840,7 +7849,7 @@ function abilityBadges(d, bopts){
   if(e.banana) put('banana', `<span title="Banana ${numOr(e.banana, 3)}: every round, last, it eats it (if hurt) or throws it">${iconHTML('banana', '🍌')}${n1(numOr(e.banana, 3))}</span>`);
   if(e.bananarang) put('bananarang', `<span class="ab-pair" title="Bananarang ${numOr(e.bananarang, 3)}: a boomerang it may eat when it comes home">${iconHTML('bananarang', '🍌')}<i>🪃</i></span>`);
   if(e.durian){ const db = bopts && bopts.live ? (Number(bopts.live.thornsBonus)||0) : 0; put('durian', `<span class="ab-durian" title="Durian${numOr(e.durian, 1) > 1 ? ' ' + numOr(e.durian, 1) : ''}: 1 in 2 each round it eats one for Thorns +${numOr(e.durian, 1)}${db ? ` (Thorns +${db} so far)` : ''}">${iconHTML('durian', '🌰')}${db ? '+' + db : ''}</span>`); }
-  if(bopts && bopts.live){ const sa = Number(bopts.live.shieldAmt) || 0; if(sa > 0) put('shield', vis3ShieldHTML(null, sa)); }
+  if(bopts && bopts.live){ const sa = d._foe && d._hiddenSkills && !e.shield ? 0 : Number(bopts.live.shieldAmt) || 0; if(sa > 0) put('shield', vis3ShieldHTML(null, sa)); }
   else if(e.shield && Number(e.shieldArmor) > 0) put('shield', `<span class="ab-unit-shield" title="${escapeAttr(TX('ui.skn-shield-armor') + ' ' + numOr(e.shield, 1) + ': ' + TX('ui.sk-shield-armor', {n: numOr(e.shield, 1), m: Number(e.shieldArmor)}))}">${iconHTML('shieldArmor', SKILL_ICON.shieldArmor)}${n1(numOr(e.shield, 1))}</span>`);
   else if(e.shield) put('shield', `<span class="ab-unit-shield" title="Shield ${numOr(e.shield, 1)}: arrives with temporary Health that soaks damage first">${iconHTML('shield', '💠')}${n1(numOr(e.shield, 1))}</span>`);
   ['delivery', 'deliveryEvery', 'tribeDelivery'].forEach(k=>{ if(!e[k]) return; const t = e22Head(k, e[k], e) || k, n = k === 'tribeDelivery' ? '' : n1(numOr(e[k], 1));
@@ -8777,7 +8786,7 @@ if(typeof document !== 'undefined') document.addEventListener('click', e=>{
 function openCardDetail(defId, opts){
   opts = opts || {};
   const fromCodex = !!opts.codex, v = card2View(defId, opts), d0 = getCardDefs()[defId];
-  const d = v && v.d, overlay = document.getElementById('cardDetailOverlay');
+  const d = v && v.d && (v.kind === 'unit'   ? maskHiddenSkills(bt3Foe(v.d)) : v.d), overlay = document.getElementById('cardDetailOverlay');
   if(!d || !overlay) return;
   if(cardDetailCtl){ try{ cardDetailCtl.destroy(); }catch(e){} cardDetailCtl = null; }
   cardDetailOpenId = defId;
@@ -25973,7 +25982,7 @@ function ui13EditFromGallery(ov, tile){
   if(order.length > 1) ceNavSet(order, 'mapcards');
   const nav = ceNav;
   ceSavedIds = new Set();
-  edOpenCardEditor(id, ov, ()=>{ const seen = [...new Set([id, ...(nav ? [...nav.visited] : []), ...ceSavedIds])]; seen.forEach(v=>{ ov.querySelectorAll('.rv1-tile[data-rv-id]').forEach(t=>{ if(t.dataset.rvId === v) try{ ui13RefreshTile(ov, t); }catch(e){} }); }); ui32McRefreshSkills(ov);   if(box) box.scrollTop = keep; });
+  edOpenCardEditor(id, ov, ()=>{ const seen = [...new Set([id, ...(nav ? [...nav.visited] : []), ...ceSavedIds])]; seen.forEach(v=>{ ov.querySelectorAll('.rv1-tile[data-rv-id]').forEach(t=>{ if(t.dataset.rvId === v) try{ ui13RefreshTile(ov, t); }catch(e){} }); }); try{ ui37Notify(); }catch(e){}   ui32McRefreshSkills(ov);   if(box) box.scrollTop = keep; });
 }
 function ui13RefreshTile(ov, tile){
   if(!tile || !tile.isConnected) return;
@@ -26193,7 +26202,7 @@ function ui32McSkillIds(top, mapId, ok){
 function ui47YesIds(top, mapId, ok){
   try{ if(!adminModeEnabled) return null; const isSub = ui44IsSub(mapId);
     if(!isSub && (mpIsSub(mapId) || !ui37MapsData().some(m=> m.id === top))) return null;
-    const defs = getCardDefs(); return ui47YesList(isSub ? mapId : top).filter(id=> defs[id] && ok(id));
+    const defs = getCardDefs(); return [...new Set(ui47YesList(isSub ? mapId : top).concat(!isSub && mapNumberOf(top) === 0 ? [...mc3TutSet()].filter(id=> mc3Flag(top, id) === 'yes') : []))].filter(id=> defs[id] && ok(id));
   }catch(e){ return null; }
 }
 function ui32McRefreshSkills(ov){
@@ -26292,12 +26301,15 @@ function ui19McSkillsHTML(top, ids, defs, ok, mapId, otherIds){
   const pill = (cls, key, tipKey, tipArgs)=> ` <i class="ui35-pill is-${cls}" title="${escapeAttr(TX(tipKey, tipArgs))}">${escapeHtml(TX(key))}</i>`;
   const cxo = typeof ui35CodexOf === 'function' ? ui35CodexOf(mapId || top) : null, cx = k=> cxo && cxo.map.has(k) ? pill('cx', 'ui.mapui2-pill-codex', 'ui.ui35-pill-cx' + cxo.map.get(k) + '-tip') : '';
   const sugNew = k=> !early.has(k), sugCls = k=> sugNew(k) ? ' is-sug-new' : '';
-  try{ mapskPrem = typeof mapskPremiere === 'function' ? mapskPremiere(defs, ok) : null; }catch(e){ mapskPrem = null; }
   const sugPill = (tip, k)=> typeof ui28SugPillHTML === 'function' ? ui28SugPillHTML(tip, sugNew(k)) : ` <i class="ui28-sug" title="${escapeAttr(tip)}">${escapeHtml(TX('ui.ui28-suggested'))}</i>`;
   const rmTbl = tbl0, rmSp = new Set((((typeof MAP_SPECIAL_SKILL_NAMES !== 'undefined' ? MAP_SPECIAL_SKILL_NAMES : {})[mapNumberOf(mapId || top)]) || []).map(x=> x.toLowerCase()));
   const isRm = r=> !!(rmTbl.size && r.isNew && !r.outside && !rmTbl.has(r.key) && !rmSp.has(String(r.p && r.p.label || '').toLowerCase()));
+  try{ mapskPrem = typeof mapskPremiere === 'function' ? mapskPremiere(defs, ok) : null; }catch(e){ mapskPrem = null; }
+  flaggedMain.forEach(r=>{ if(!rmTbl.size || mapN == null || r.late || rmTbl.has(r.key) || early.has(r.key) || rmSp.has(String(r.p.label).toLowerCase()) || !(r.isNew || r.grey)) return;
+    const gate = typeof SKILL_REVEAL !== 'undefined' ? Number(SKILL_REVEAL[r.key]) : NaN, plan = mapskPrem && mapskPrem.plan.get(r.key);
+    r.isNew = true; r.grey = false; r.until = plan > mapN ? plan : gate > mapN ? gate : null; });
   const li = r=>{ const rm = isRm(r), why = r.grey ? (r.greyLvl > 0 ? TX('ui.ui28-grey-lvl', {n: r.greyLvl}) : TX('ui.ui28-grey-hidden')) : '';
-    return `<li class="ui19-sk${r.grey ? ' is-grey' : r.isNew ? ' is-new' + (rm ? ' is-focus-remove' : '') : r.outside ? ' is-other' : ' is-carried'}${r.isFocus ? ' is-focus' : ''}${r.late ? ' is-late' : ''}" data-ui19-skill="${escapeAttr(r.key)}" ${tipA(r.key, r.p.label, ui19McSkillText(r), TX('ui.ui19-mc-count', {n: r.ids.length, total: uniq.length}) + (why ? ' - ' + why : ''))}><span class="ui19-sk-ico" aria-hidden="true">${escapeHtml(SKILL_ICON[r.key] || '•')}</span><span class="ui19-sk-main"><b>${escapeHtml(r.p.label)}</b>${r.grey && typeof ui31GreyQHTML === 'function' ? ui31GreyQHTML(r.greyLvl) : ''}${r.lateBaby ? pill('baby', 'ui.ui13-tag-baby', 'ui.ux8-late-baby-tip') : rm ? ` <i class="ui35-pill is-remove" title="${escapeAttr(TX('ui.ux7-focus-remove-tip'))}">${escapeHtml(TX('ui.ux7-focus-remove'))}</i>` : r.isNew ? ` <i class="ui19-new" title="${escapeAttr(TX('ui.ui19-mc-new-tip'))}">${escapeHtml(TX('ui.ui19-mc-new'))}</i>` : ''}</span></li>`; };
+    return `<li class="ui19-sk${r.grey ? ' is-grey' : r.isNew ? ' is-new' + (rm ? ' is-focus-remove' : '') : r.outside ? ' is-other' : ' is-carried'}${r.isFocus ? ' is-focus' : ''}${r.late ? ' is-late' : ''}" data-ui19-skill="${escapeAttr(r.key)}" ${tipA(r.key, r.p.label, ui19McSkillText(r), TX('ui.ui19-mc-count', {n: r.ids.length, total: uniq.length}) + (rm ? ' - ' + TX('ui.mc3-on', {cards: r.ids.map(id=> defs[id].name).join(', ')}) : '') + (why ? ' - ' + why : ''))}><span class="ui19-sk-ico" aria-hidden="true">${escapeHtml(SKILL_ICON[r.key] || '•')}</span><span class="ui19-sk-main"><b>${escapeHtml(r.p.label)}</b>${r.grey && typeof ui31GreyQHTML === 'function' ? ui31GreyQHTML(r.greyLvl) : ''}${r.lateBaby ? pill('baby', 'ui.ui13-tag-baby', 'ui.ux8-late-baby-tip') : rm ? ` <i class="ui35-pill is-remove" title="${escapeAttr(TX('ui.ux7-focus-remove-tip'))}">${escapeHtml(TX('ui.ux7-focus-remove'))}</i>` : r.isNew ? ` <i class="ui19-new" title="${escapeAttr(TX('ui.ui19-mc-new-tip'))}">${escapeHtml(TX('ui.ui19-mc-new'))}</i>` : ''}${rm && r.until ? `<small class="mc3-until">${escapeHtml(TX('ui.mc3-until', {n: r.until}))}</small>` : ''}</span></li>`; };
   const focusAdd = [...new Set([...focus, ...(typeof mapTableSet === 'function' ? mapTableSet(mapId || top) : [])])].filter(k=> !mainKeys.has(k) && skillDefOf(k));
   const have = new Set(rows.concat(rowsO).map(r=> r.key).concat(focusAdd)), seenRec = new Set();
   let ctr = []; try{ ctr = typeof ui34CounterRows === 'function' ? ui34CounterRows(flaggedMain, defs, have) : []; }catch(e){ ctr = []; }
@@ -26455,7 +26467,7 @@ function ui40Css(){
 function ui51MapLinksHTML(mapId, top){
   const btn = (m, pre)=> `<button type="button" class="btn small ghost" data-ui51-go="${escapeAttr(m.id)}">${escapeHtml(pre + (m.icon ? m.icon + ' ' : '') + m.name)}</button>`;
   if(mapId !== top){ const t = mpMapById(top); return t ? `<div class="ui51-maps" role="group" aria-label="${escapeAttr(TX('ui.ui51-main-map'))}">${btn(t, '↩ ')}</div>` : ''; }
-  const subs = mpSubsOf(top);
+  const subs = mpSubsOf(top).filter(m=> !adminModeEnabled || m.id !== 'mtut');
   return subs.length ? `<div class="ui51-maps" role="group" aria-label="${escapeAttr(TX('ui.ui51-side-maps'))}"><span class="panel-sub">${escapeHtml(TX('ui.ui51-side-maps'))}</span>${subs.map(m=> btn(m, '')).join('')}</div>` : '';
 }
 function pk1OpenMapCards(mapId){
@@ -26695,10 +26707,40 @@ function ui37Ent(top){ const e = ui37Picks[top] || {}; return {yes: ui37Arr(e.ye
 function ui37FlagOf(top, id){ const e = ui37Ent(top); return e.yes.includes(id) ? 'yes' : e.no.includes(id) ? 'no' : ui47IsAdminAdded(top, id) ? 'yes' : ''; }
 function ui42Shown(top, id){ return ui37FlagOf(top, id) === 'yes' ? 'yes' : 'no'; }
 function ui43TutorialCards(){ const s = new Set(); try{ const sec = mapPoolSections(mpTopOf('mtut')).find(x=> x.sub === 'mtut12'); ((sec && sec.ids) || []).forEach(id=> s.add(id)); }catch(e){} return [...s]; }
+function mc3DeckCards(){
+  const out = new Map(), add = (id, l)=>{ if(!out.has(id)) out.set(id, new Set()); out.get(id).add(l); };
+  ['otters', 'hummingbirds', 'both'].forEach(f=>{ [1, 2].forEach(st=>{ try{ Object.keys(tutorialDecksFor(st, f).mine || {}).forEach(id=> add(id, 'T-' + st)); }catch(e){} }); try{ Object.keys(starterDeckParts(f).all).forEach(id=> add(id, TX('ui.ux8-tag-starter'))); }catch(e){} });
+  return out;
+}
+let mc3TutMemo = null;
+function mc3TutList(){ return [...new Set(ui43TutorialCards().concat([...mc3DeckCards().keys()]))]; }
+function mc3TutSet(){ if(!mc3TutMemo || Date.now() - mc3TutMemo.at > 400) mc3TutMemo = {at: Date.now(), set: new Set(mc3TutList())}; return mc3TutMemo.set; }
+function mc3Flag(top, id){ return ui37FlagOf(top, id) || (mapNumberOf(top) === 0 && mc3TutSet().has(id) ? 'yes' : ''); }
+function mc3MapSelectHTML(cur){
+  const opt = (v, t)=> `<option value="${escapeAttr(v)}"${v === cur ? ' selected' : ''}>${escapeHtml(t)}</option>`, label = m=> (m.icon ? m.icon + ' ' : '') + m.name, seen = new Set();
+  const mains = mainConquestMaps().filter(m=> !m.reserved && mapNumberOf(m.id) != null).sort((a, b)=> mapNumberOf(a.id) - mapNumberOf(b.id)).map(m=> opt(m.id, mapNumberOf(m.id) + ' · ' + label(m)) + mpSubsOf(m.id).filter(x=> ui44IsSub(x.id)).map(x=>{ seen.add(x.id); return opt(x.id, '\u00a0\u00a0\u00a0↳ ' + label(x)); }).join('')).join('');
+  return `<select class="mc3-map" data-mc3-map aria-label="${escapeAttr(TX('ui.mc3-map'))}">${opt('T', 'T · ' + TX('tutorial.tutorial'))}${mains}${ui44ProsSubs().filter(x=> !seen.has(x.id)).map(x=> opt(x.id, label(x))).join('')}</select>`;
+}
+function mc3Go(v){ if(v === 'T') mc3OpenTutorial(); else pk1OpenMapCards(v); }
+function mc3OpenTutorial(){
+  const ov = document.getElementById('pk1MapCardsOverlay'); if(!ov || !adminModeEnabled) return;
+  const defs = getCardDefs(), decks = mc3DeckCards(), ids = mc3TutList().filter(id=> defs[id] && !defs[id].token && !defs[id].test);
+  ids.sort((a, b)=> roadRarityStep(defs[a].rarity) - roadRarityStep(defs[b].rarity) || String(defs[a].name).localeCompare(String(defs[b].name)));
+  ui38Css(); ui47Css(); ui37Live = null; mapui2Show = null; ov._ui32Skills = null; ov.oncontextmenu = null;
+  const tile = id=> `<div class="ui37-tile ui39-tile" data-ui37-id="${escapeAttr(id)}">${ui39PlainTileHTML(id, defs, '')}<span class="ui37-pills">${[...(decks.get(id) || [])].filter(l=> l.startsWith('T-')).map(l=> `<b class="ui37-from">${l}</b>`).join('')}</span></div>`;
+  ov.innerHTML = `<div class="modal pk1-mc-modal" data-ui39="1" role="dialog" aria-modal="true" aria-labelledby="pk1McTitle"><div class="modal-head-row"><h2 id="pk1McTitle">${escapeHtml(TX('ui.pk1-map-cards-title', {name: 'T · ' + TX('tutorial.tutorial')}))}</h2><button type="button" class="modal-close-btn" id="pk1McClose" aria-label="Close">✕</button></div>`
+    + `<div class="ui37-head">${mc3MapSelectHTML('T')}</div><p class="mc3-line">${escapeHtml(TX('ui.mc3-tut-line'))}</p><section class="pk1-mc-sec ui39-list"><div class="vis4-mc-row rv1-row ui37-row">${ids.map(tile).join('')}</div></section></div>`;
+  ov.hidden = false;
+  const close = ()=>{ ov.hidden = true; ov.innerHTML = ''; };
+  ov.onchange = e=>{ if(e.target.matches('[data-mc3-map]')) mc3Go(e.target.value); };
+  ov.onclick = e=>{ if(e.target === ov || e.target.closest('#pk1McClose')) return close(); const c = e.target.closest('.rv1-tile .vis4-mc-card'); if(c){ e.stopPropagation(); ui13EditFromGallery(ov, c.closest('.rv1-tile')); } };
+  try{ wireRewardZoom(ov); }catch(e){}
+}
 const UI47_TUT = -1;
 function ui37CarriedIndex(n, maps){
   const out = new Map();
   if(n != null && n >= 0 && n <= 1) ui43TutorialCards().forEach(id=>{ if(!out.has(id)) out.set(id, UI47_TUT); });
+  if(n != null && n >= 0 && n <= 1 && typeof mc3DeckCards === 'function') mc3DeckCards().forEach((v, id)=>{ if(!out.has(id)) out.set(id, UI47_TUT); });
   (maps || []).filter(m=> m && m.n != null && m.n < n).sort((a, b)=> a.n - b.n).forEach(m=>{ (m.yes || []).forEach(id=>{ if(!out.has(id)) out.set(id, m.n); }); });
   return out;
 }
@@ -26730,6 +26772,7 @@ function ui37Prospects(top, defs, ok){
   ui47AdminOf(top).forEach(id=> add(id, 'flag'));
   ui47SuggestedOf(top).forEach(id=> add(id, 'suggest'));
   if(n != null && n >= 0 && n <= 1) ui43TutorialCards().forEach(id=> add(id, 'tut'));
+  if(n != null && n >= 0 && n <= 1 && typeof mc3DeckCards === 'function') mc3DeckCards().forEach((v, id)=> add(id, 'tut'));
   return out;
 }
 function ui41YesAnywhere(id){ try{ return ui37MapsData().some(m=> m.yes.includes(id)); }catch(e){ return false; } }
@@ -26803,15 +26846,27 @@ function ui37ExportFile(kind){
 }
 const UI37_SRC_TX = {tut: ()=> TX('tutorial.tutorial'), list: ()=> TX('ui.ui37-src-list'), maybe: ()=> TX('ui.ui37-src-maybe'), claude: ()=> TX('ui.ui37-src-claude'), newcard: ()=> TX('ui.ui37-src-newcard'), flag: ()=> TX('ui.ui37-src-flag'), earlier: ()=> TX('ui.ui37-src-earlier'), fit: ()=> TX('ui.ui38-src-fit'), concept: ()=> TX('ui.ui38-src-concept'), list1: ()=> TX('ui.ui37-src-claude')};
 function ui37TileHTML(top, p, kind, defs, idx, rvMap){
-  const f = ui37FlagOf(top, p.id), fs = f === 'yes' ? 'yes' : 'no'  , c = ui38Concept(p.id), d = c || defs[p.id], from = idx.get(p.id), rv = rvMap && rvMap.get(p.id);
-  const src = [...p.src].filter(s=> (s !== 'flag' || p.src.size === 1) && s !== 'tut' && s !== 'suggest'  ).map(s=> `<b class="ui37-src is-${s}"${s === 'earlier' && p.why ? ` title="${escapeAttr(p.why)}"`   : ''}>${escapeHtml(UI37_SRC_TX[s] ? UI37_SRC_TX[s]() : s)}</b>`).join('');
-  const fromPill = kind !== 'new' && from != null ? (from === UI47_TUT ? `<b class="ui37-from is-tut" title="${escapeAttr(TX('ui.ui47-from-tut-tip'))}">${escapeHtml(TX('tutorial.tutorial'))}</b>` : `<b class="ui37-from" title="${escapeAttr(TX('ui.ui47-from-tip', {n: from}))}">${escapeHtml(TX('ui.ui37-from', {n: from}))}</b>`) : '';
-  const admPill = ui47IsAdminAdded(top, p.id) ? `<b class="ui47-adm">${escapeHtml(TX('ui.ui47-admin-added'))}</b>` : '', usedChip = ui47UsedChipHTML(p.id);
-  const sugPill = ui47IsSuggested(top, p.id) ? `<b class="ui47-sug" title="${escapeAttr(TX('ui.ui47-suggested'))}">${escapeHtml(TX('ui.ui47-suggested'))}</b>` : '';
-  const btn = (k, lab)=> `<button type="button" class="ui37-yn-b is-${k}${fs === k ? ' on' : ''}" data-ui37-flag="${k}" aria-pressed="${fs === k ? 'true' : 'false'}">${escapeHtml(lab)}</button>`;
+  const f = mc3Flag(top, p.id), fs = f === 'yes' ? 'yes' : 'no'  , c = ui38Concept(p.id), d = c || defs[p.id], from = idx.get(p.id), rv = rvMap && rvMap.get(p.id);
+  const names = [...p.src].filter(s=> (s !== 'flag' || p.src.size === 1) && s !== 'tut' && s !== 'suggest'  );
+  const short = (cls, mark, full, why)=> `<b class="${cls}" title="${escapeAttr(why || full)}" aria-label="${escapeAttr(full)}">${escapeHtml(mark)}</b>`;
+  const srcText = s=> UI37_SRC_TX[s] ? UI37_SRC_TX[s]() : s, SHORT = {claude: 'AI', list1: 'AI', flag: '★', newcard: '🆕', earlier: '↩'};
+  const listed = names.includes('list') ? short('ui37-src is-list', '📋', srcText('list')) : '';
+  const src = [...new Set(names.filter(s=> s !== 'list').map(s=> short('ui37-src is-' + s, SHORT[s] || srcText(s), srcText(s), s === 'earlier' ? p.why : '')))].join('');
+  const fromPill = kind !== 'new' && from != null ? (from === UI47_TUT ? `<b class="ui37-from is-tut" title="${escapeAttr(TX('ui.ui47-from-tut-tip'))}" aria-label="${escapeAttr(TX('tutorial.tutorial'))}">T</b>` : `<b class="ui37-from" title="${escapeAttr(TX('ui.ui47-from-tip', {n: from}))}">${escapeHtml(TX('ui.ui37-from', {n: from}))}</b>`) : '';
+  const admPill = ui47IsAdminAdded(top, p.id) ? short('ui47-adm', 'AI', TX('ui.ui47-admin-added')) : '', usedChip = ui47UsedChipHTML(p.id);
+  const sugPill = ui47IsSuggested(top, p.id) ? short('ui47-sug', '💡', TX('ui.ui47-suggested')) : '';
+  const btn = (k, lab)=> `<button type="button" class="ui37-yn-b is-${k}${f === k ? ' on' : ''}" data-ui37-flag="${k}" aria-pressed="${f === k ? 'true' : 'false'}">${escapeHtml(lab)}</button>`;
   const card = c ? ui39ConceptCardHTML(c) : rv ? rv1TileHTML(rv.e, rv.kind, defs, 'cards') : ui39PlainTileHTML(p.id, defs, p.why || '');
-  return `<div class="ui37-tile ui39-tile is-${f || 'none'}${fs === 'no' ? ' ui43-no' : ''}${c ? ' is-concept' : ''}" data-ui37-id="${escapeAttr(p.id)}" data-ui37-kind="${kind}">${card}<span class="ui37-pills">${sugPill}${admPill}${src}${fromPill}${usedChip}${c ? '' : (rv ? rw3PillHTML(p.id, d) : '') + rw3LabelsHTML(top, p.id, d)}</span>`
-    + `<span class="ui37-yn" role="group" aria-label="${escapeAttr(TX('ui.ui37-flag-label', {name: d.name}))}">${btn('yes', '↩ ' + TX('ui.ui37-yes'))}${btn('no', '✂ ' + TX('ui.ui37-no'))}</span>${!c && (fs === 'yes' || rw3IsBaby(d)) ? rw3CtlHTML(top, p.id, d) : ''}</div>`;
+  let facts = c ? '' : rw3LabelsHTML(top, p.id, d), fac = ''; facts = facts.replace(/<b class="ui47-used rw3-lab is-fac"[^>]*>[^<]*<\/b>/, m=>{ fac = m; return ''; });
+  const from1 = fromPill + (rv && !c ? rw3PillHTML(p.id, d) : '') + sugPill + admPill + src + fac;
+  const row1 = card.includes('<span class="rv2-pills">') ? card.replace('<span class="rv2-pills">', ()=> '<span class="rv2-pills">' + from1) : card + `<span class="rv2-pills">${from1}</span>`;
+  return `<div class="ui37-tile ui39-tile is-${f || 'none'}${fs === 'no' ? ' ui43-no' : ''}${c ? ' is-concept' : ''}" data-ui37-id="${escapeAttr(p.id)}" data-ui37-kind="${kind}">${mc3Short(row1)}<span class="ui37-pills">${listed}${usedChip}${facts}</span>`
+    + `<span class="mc3-row3"><span class="ui37-yn" role="group" aria-label="${escapeAttr(TX('ui.ui37-flag-label', {name: d.name}))}">${btn('yes', '↩ ' + TX('ui.ui37-yes'))}${btn('no', '✂ ' + TX('ui.ui37-no'))}</span>${!c && (fs === 'yes' || rw3IsBaby(d)) ? rw3CtlHTML(top, p.id, d) : ''}</span></div>`;
+}
+function mc3Short(html){
+  const M = {starter: '🌱', baby: '👶', rw3: '🎁', claude: 'AI', owner: '★'};
+  return html.replace(/<b class="rv2-pill is-(starter|baby|pack|rw3|claude|owner)"([^>]*)>([^<]*)<\/b>/g, (m, k, attrs, txt)=> `<b class="rv2-pill is-${k}"${attrs} aria-label="${txt.replace(/"/g, '&quot;')}">${k === 'pack' ? '📦' + ((/\d+/.exec(txt) || [''])[0]) : M[k]}</b>`)
+    .replace(/(<b class="(?:ui37-src is-claude|ui47-adm|rv2-pill is-claude)"[^>]*>AI<\/b>)([\s\S]*?)<b class="(?:ui37-src is-(?:claude|list1)|ui47-adm)"[^>]*>AI<\/b>/, '$1$2');
 }
 function ui39PlainTileHTML(id, defs, why, x){
   const dd = defs[id], pt = dd ? basicPackTierOf(dd) : 0; x = x || {};
@@ -26827,11 +26882,10 @@ function ui39ConceptCardHTML(c){
     + `<span class="ui39-cc-role">${escapeHtml(c.role || '')}</span></span></span>`;
 }
 function ui37HeadHTML(top, sp){
-  const m = mpMapById(top), tg = ui37Targets(top), yes = l=> l.filter(p=> ui37FlagOf(top, p.id) === 'yes').length;
-  const xn = yes(ui47Counted(sp.neu, getCardDefs()))  , yc = yes(sp.car), mains = ui37MapsData(), i = mains.findIndex(x=> x.id === top), prev = mains[i - 1], next = mains[i + 1];
+  const tg = ui37Targets(top), yes = l=> l.filter(p=> mc3Flag(top, p.id) === 'yes').length;
+  const xn = yes(ui47Counted(sp.neu, getCardDefs()))  , yc = yes(sp.car);
   const ct = (k, x, t, dflt, lab, cls)=> `<span class="ui37-ct ${cls}${x === t ? ' is-met' : x > t ? ' is-over' : ''}" data-ui37-ct="${k}">${escapeHtml(lab)} <b class="ui37-x">${x}</b> / <input type="number" min="0" max="99" inputmode="numeric" data-ui37-target="${k}" value="${t}" title="${escapeAttr(TX('ui.ui37-target-tip', {n: sp.n, t: dflt}))}" aria-label="${escapeAttr(TX('ui.ui37-target-tip', {n: sp.n, t: dflt}))}"></span>`;
-  const nav = (mm, dir, lab)=> mm ? `<button type="button" class="btn small ghost ui37-go" data-ui37-go="${escapeAttr(mm.id)}" title="${escapeAttr(lab + ': ' + TX('ui.ui37-from', {n: mm.n}) + ' ' + mm.name)}" aria-label="${escapeAttr(lab)}">${dir}</button>` : `<button type="button" class="btn small ghost ui37-go" disabled aria-label="${escapeAttr(lab)}">${dir}</button>`;
-  return `<div class="ui37-head"><span class="ui37-nav">${nav(prev, '‹', TX('ui.ui37-prev'))}<b class="ui37-map">${escapeHtml(TX('ui.ui37-from', {n: sp.n}) + ' · ' + ((m && m.icon) ? m.icon + ' ' : '') + (m ? m.name : top))}</b>${nav(next, '›', TX('ui.ui37-next'))}</span>`
+  return `<div class="ui37-head">${mc3MapSelectHTML(top)}`
     + ct('n', xn, tg.n, tg.dn, TX('ui.ui37-flagged-new'), 'is-new') + ct('c', yc, tg.c, tg.dc, TX('ui.ui37-flagged-carried'), 'is-car')
     + `<span class="ui37-exp" title="${escapeAttr(TX('ui.ui37-export-tip'))}"><button type="button" class="btn small" data-ui37-export="json">⬇ ${escapeHtml(TX('ui.ui37-export'))} .json</button><button type="button" class="btn small" data-ui37-export="csv">.csv</button></span><span class="panel-sub ui37-status" id="ui37Status" role="status">${escapeHtml(ui37StatusText())}</span></div>`
     + `<p class="panel-sub ui37-sub">${escapeHtml(TX('ui.ui38-sub'))}</p>`;
@@ -26841,15 +26895,25 @@ function ui39ReviewMap(top, ok, sec){
   [['chosen', rv.chosen], ['maybe', rv.maybe], ['cut', rv.cut]].forEach(([kind, l])=> (l || []).forEach(e=>{ if(e && ok(e.id) && !out.has(e.id)) out.set(e.id, {e, kind}); }));
   return out;
 }
+let mc3OffOpen = false;
+function mc3Earlier(top, sp){
+  const n = ui44IsSub(top) ? (sp.n == null ? 0 : sp.n + 1) : sp.n, out = ui37CarriedIndex(n, ui37MapsData());
+  if(!ui44IsSub(top)) list1SideOwnIndex(n, ui37MapsData()).forEach((u, id)=>{ if(!out.has(id)) out.set(id, u); });
+  return out;
+}
 function ui37GroupsHTML(top, defs, sp, rvMap, secKey){ ui47UsageCache = ui47Usage(); rw3Ctx = rw3MakeCtx(top, defs); try{ return ui37GroupsHTML0(top, defs, sp, rvMap, secKey); } finally { ui47UsageCache = null; rw3Ctx = null; } }
 function ui37GroupsHTML0(top, defs, sp, rvMap, secKey){ secKey = secKey || 'cards';
   const rl = (UI38_PROS && UI38_PROS.rules) || {}, mn = {new: rl.newTarget || 45};
-  const grp = (cls, title, list, kind)=> `<section class="pk1-mc-sec rv2-panel ui37-grp ${cls}" data-ui37-grp="${kind}"><h3>${escapeHtml(title)} <small data-ui38-n="${list.length}"${kind === 'new' ? ` title="${escapeAttr(TX('ui.ui47-baby-note'))}"` : ''}>${kind === 'new' ? ui47Counted(list, defs).length : list.length}</small> ${kind === 'new' && !ui44IsSub(top) ? `<small class="ui38-min">${escapeHtml(TX('ui.ui38-min', {n: mn.new}))}</small>` : ''}</h3><div class="vis4-mc-row rv1-row ui37-row">${list.length ? list.map(p=> ui37TileHTML(top, p, kind, defs, sp.idx, rvMap)).join('') : '<span class="panel-sub">–</span>'}</div></section>`;
-  const shown = new Set(sp.neu.concat(sp.car).map(p=> p.id)), rest = {chosen: [], maybe: [], cut: []};
+  const offIds = ui37Ent(top).no.filter(id=> ui38Concept(id) || defs[id]), off = new Set(offIds), may = mc3Earlier(top, sp);
+  const tileOf = (p, kind)=> ui37TileHTML(top, p, kind, defs, sp.idx, rvMap);
+  const carry = `<input type="search" class="mc3-carry" data-mc3-carry list="mc3Cards" autocomplete="off" placeholder="${escapeAttr(TX('ui.mc3-carry'))}" aria-label="${escapeAttr(TX('ui.mc3-carry'))}"><datalist id="mc3Cards">${[...may].filter(([id])=> defs[id] && mc3Flag(top, id) !== 'yes').map(([id, n])=> `<option value="${escapeAttr(defs[id].name)}" data-id="${escapeAttr(id)}">${escapeHtml(n === UI47_TUT ? 'T' : TX('ui.ui37-from', {n}))}</option>`).sort().join('')}</datalist>`;
+  const grp = (cls, title, all, kind)=>{ const list = all.filter(p=> !off.has(p.id)); return `<section class="pk1-mc-sec rv2-panel ui37-grp ${cls}" data-ui37-grp="${kind}"><h3>${escapeHtml(title)} <small data-ui38-n="${list.length}"${kind === 'new' ? ` title="${escapeAttr(TX('ui.ui47-baby-note'))}"` : ''}>${kind === 'new' ? ui47Counted(list, defs).length : list.length}</small> ${kind === 'new' && !ui44IsSub(top) ? `<small class="ui38-min">${escapeHtml(TX('ui.ui38-min', {n: mn.new}))}</small>` : ''}</h3><p class="mc3-line">${escapeHtml(TX(kind === 'new' ? 'ui.mc3-new-line' : 'ui.mc3-car-line'))}</p>${kind === 'carried' ? carry : ''}<div class="vis4-mc-row rv1-row ui37-row">${list.length ? list.map(p=> tileOf(p, kind)).join('') : '<span class="panel-sub">–</span>'}</div></section>`; };
+  const shown = new Set(sp.neu.concat(sp.car).map(p=> p.id).concat(offIds)), rest = {chosen: [], maybe: [], cut: []};
   rvMap.forEach((v, id)=>{ if(!shown.has(id)) rest[v.kind].push(v.e); });
   const part = (kind, label)=> rest[kind].length ? `<div class="rv1-part is-${kind}" data-ui39-rest="${kind}"><h4>${escapeHtml(label)} <small>${rest[kind].length}</small></h4><div class="vis4-mc-row rv1-row">${rv1TilesHTML(rest[kind], kind, defs, secKey)}</div></div>` : '';
+  const fold = offIds.length ? `<details class="pk1-mc-sec rv2-panel mc3-off"${mc3OffOpen ? ' open' : ''}><summary>${escapeHtml(TX('ui.mc3-off', {n: offIds.length}))}</summary><div class="vis4-mc-row rv1-row ui37-row">${offIds.map(id=> tileOf({id, src: new Set(['flag']), why: ''}, sp.idx.has(id) ? 'carried' : 'new')).join('')}</div></details>` : '';
   return grp('is-new', TX('ui.ui37-new'), sp.neu, 'new') + grp('is-car', TX('ui.ui37-carried'), sp.car, 'carried')
-    + part('chosen', TX('ui.rv1-chosen')) + part('maybe', TX('ui.rv1-maybe')) + part('cut', TX('ui.rv1-cut'));
+    + part('chosen', TX('ui.rv1-chosen')) + part('maybe', TX('ui.rv1-maybe')) + part('cut', TX('ui.rv1-cut')) + fold;
 }
 const AR1_KEY = 'bw_adminreq1_wants_v1', ar1Local = (()=>{ let o = {}; try{ const v = JSON.parse(localStorage.getItem(AR1_KEY) || '{}'); if(v && typeof v === 'object' && !Array.isArray(v)) o = v; }catch(e){} return o; })();
 let ar1ShowMet = false; const ar1Timers = {};
@@ -26962,7 +27026,7 @@ function ui37Mount(ov, top, mapId, ok){
   const aShow = ()=>{ const defs = getCardDefs(); aRes = ui47Search(aIn.value, defs, ok); aAct = Math.min(aAct, Math.max(0, aRes.length - 1));
     aList.innerHTML = aIn.value.trim() ? (aRes.length ? aRes.map((id, i)=>{ const d = defs[id], yes = ui42Shown(key, id) === 'yes'; return `<li role="option" id="ui47Opt${i}" data-ui47-pick="${escapeAttr(id)}" aria-selected="${i === aAct}" class="${i === aAct ? 'on' : ''}"><b>${escapeHtml(d.name)}</b> <small>${escapeHtml([d.rarity, d.animal].filter(Boolean).join(' · '))}${yes ? ' · ' + escapeHtml(TX('ui.ui47-add-yes')) : ''}</small></li>`; }).join('') : `<li class="ui47-none" role="presentation">${escapeHtml(TX('ui.ui47-add-none'))}</li>`) : '';
     aIn.setAttribute('aria-expanded', aRes.length ? 'true' : 'false'); if(aRes.length) aIn.setAttribute('aria-activedescendant', 'ui47Opt' + aAct); else aIn.removeAttribute('aria-activedescendant'); };
-  const aPick = id=>{ const defs = getCardDefs(); if(!id || !defs[id]) return; if(ui42Shown(key, id) !== 'yes') ui37SetFlag(key, id, 'yes'); aClose(); draw();
+  const aPick = id=>{ const defs = getCardDefs(); if(!id || !defs[id]) return; if(mc3Flag(key, id) !== 'yes') ui37SetFlag(key, id, 'yes'); aClose(); draw();
     const tile = wrap.querySelector(`.ui37-tile[data-ui37-id="${CSS.escape(id)}"]`), g = tile && tile.closest('[data-ui37-grp]'), grp = g ? g.dataset.ui37Grp : '';
     aMsg.textContent = grp ? TX('ui.ui47-added', {name: defs[id].name, group: grp === 'new' ? TX('ui.ui37-new') : TX('ui.ui37-carried')}) : '';
     if(tile){ try{ tile.scrollIntoView({block: 'center'}); }catch(e){} tile.classList.add('ui47-hl'); setTimeout(()=> tile.classList.remove('ui47-hl'), 2500); }
@@ -26974,18 +27038,20 @@ function ui37Mount(ov, top, mapId, ok){
     else if(e.key === 'Enter'){ e.preventDefault(); if(aRes[aAct]) aPick(aRes[aAct]); }
     else if(e.key === 'Escape'){ e.stopPropagation(); aClose(); try{ aBtn.focus(); }catch(x){} } });
   aList.addEventListener('click', e=>{ const li = e.target.closest('[data-ui47-pick]'); if(li){ e.stopPropagation(); aPick(li.dataset.ui47Pick); } });
-  const draw = ()=>{ const keep = modal.scrollTop, defs = getCardDefs(), ok2 = id=> ok(id) && ui41Allowed(id, defs)  ;
+  const draw = ()=>{ const keep = modal.scrollTop, defs = getCardDefs(), ok2 = id=> ok(id) && (ui41Allowed(id, defs) || ui37Ent(key).no.includes(id))  ;
     if(isSub){ const sp = ui37ChosenFirst(ui44Split(mapId, defs, ok2), yes0, key); head.innerHTML = ui44HeadHTML(mapId, sp) + mapui2BarHTML(mapId); wrap.innerHTML = ui37GroupsHTML(mapId, defs, sp, ui39ReviewMap(top, ok2, subSec), 'sub:' + mapId); }
     else { const sp = ui37ChosenFirst(ui37Split(top, defs, ok2), yes0, key); head.innerHTML = ui37HeadHTML(top, sp) + mapui2BarHTML(mapId); wrap.innerHTML = ui37GroupsHTML(top, defs, sp, ui39ReviewMap(top, ok2)); }
     try{ wireRewardZoom(wrap); }catch(e){} try{ wantsBox.draw(); }catch(e){} rv2Update(ov); ui32McRefreshSkills(ov);   modal.scrollTop = keep; };
   const onClick = e=>{
     const t = e.target; let b;
-    if((b = t.closest('[data-ui37-flag]'))){ e.stopPropagation(); const tile = b.closest('.ui37-tile'), id = tile.dataset.ui37Id, cur = ui42Shown(key, id), want = b.dataset.ui37Flag; if(cur !== want) ui37SetFlag(key, id, want === 'yes' ? 'yes' : ui47IsAdminAdded(key, id) ? 'no' : ''); draw(); return; }
-    if((b = t.closest('[data-ui37-go]'))){ e.stopPropagation(); pk1OpenMapCards(b.dataset.ui37Go); return; }
+    if((b = t.closest('[data-ui37-flag]'))){ e.stopPropagation(); const tile = b.closest('.ui37-tile'), id = tile.dataset.ui37Id, want = b.dataset.ui37Flag === 'yes' ? 'yes' : 'no'; if(mc3Flag(key, id) !== want) ui37SetFlag(key, id, want); draw(); return; }
     if((b = t.closest('[data-ui37-export]'))){ e.stopPropagation(); ui37ExportFile(b.dataset.ui37Export); return; }
   };
   head.addEventListener('click', onClick); wrap.addEventListener('click', onClick);
+  wrap.addEventListener('toggle', e=>{ if(e.target.matches && e.target.matches('.mc3-off')) mc3OffOpen = e.target.open; }, true);
+  wrap.addEventListener('change', e=>{ const inp = e.target.closest && e.target.closest('[data-mc3-carry]'); if(!inp) return; const o = [...wrap.querySelectorAll('#mc3Cards option')].find(x=> x.value.toLowerCase() === inp.value.trim().toLowerCase()); if(o) aPick(o.dataset.id); });
   head.addEventListener('change', e=>{
+    if(e.target.matches && e.target.matches('[data-mc3-map]')){ mc3Go(e.target.value); return; }
     const sel = e.target.closest && e.target.closest('[data-ui44-after]'); if(sel){ ui44SetAfter(key, sel.value); draw(); return; }
     const inp = e.target.closest && e.target.closest('[data-ui37-target]'); if(!inp) return; ui37SetTarget(key, inp.dataset.ui37Target, inp.value); draw(); });
   ui37Live = {ov, top, draw};
@@ -27024,14 +27090,12 @@ function ui44Split(subId, defs, ok){
   car.sort((a, b)=> idx.get(a.id) - idx.get(b.id) || rs(a.id) - rs(b.id) || nm(a.id).localeCompare(nm(b.id)));
   return {n: un, afterId, neu: ui47SuggestFirst(subId, ui41Cap(subId, neu, defs)), car, extra: [], idx};
 }
-function ui44Ordered(){ return ui44ProsSubs().map((m, i)=> ({m, i, n: mapNumberOf(ui44After(m.id))})).sort((a, b)=> (a.n == null ? 99 : a.n) - (b.n == null ? 99 : b.n) || a.i - b.i).map(x=> x.m); }
 function ui44HeadHTML(subId, sp){
-  const ord = ui44Ordered(), oi = ord.findIndex(x=> x.id === subId), nav = (mm, dir, lab)=> `<button type="button" class="btn small ghost ui37-go" ${mm ? `data-ui37-go="${escapeAttr(mm.id)}" title="${escapeAttr(lab + ': ' + mm.name)}"` : 'disabled'} aria-label="${escapeAttr(lab)}">${dir}</button>`;
-  const m = mpMapById(subId), tg = ui37Targets(subId), yes = l=> l.filter(p=> ui37FlagOf(subId, p.id) === 'yes').length, cur = ui44CurrentAfter(subId);
+  const tg = ui37Targets(subId), yes = l=> l.filter(p=> ui37FlagOf(subId, p.id) === 'yes').length, cur = ui44CurrentAfter(subId);
   const mains = mainConquestMaps().filter(x=> !x.reserved && mapNumberOf(x.id) != null && (mapNumberOf(x.id) <= 20 || x.id === cur || x.id === sp.afterId));
   const opts = mains.map(x=> `<option value="${escapeAttr(x.id)}"${x.id === sp.afterId ? ' selected' : ''}>${escapeHtml(TX('ui.ui37-from', {n: mapNumberOf(x.id)}) + ' · ' + (x.icon ? x.icon + ' ' : '') + x.name + (x.id === cur ? ' ' + TX('ui.ui44-current') : ''))}</option>`).join('');
   const ct = (k, x, t, dflt, lab, cls)=> { const tt = TX('ui.ui44-target-tip', {t: dflt}), lo = k === 'n' && tg.lo != null ? tg.lo : t;   return `<span class="ui37-ct ${cls}${x >= lo && x <= t ? ' is-met' : x > t ? ' is-over' : ''}" data-ui37-ct="${k}">${escapeHtml(lab)} <b class="ui37-x">${x}</b> / <input type="number" min="0" max="99" inputmode="numeric" data-ui37-target="${k}" value="${t}" title="${escapeAttr(tt)}" aria-label="${escapeAttr(tt)}"></span>`; };
-  return `<div class="ui37-head ui44-head"><span class="ui44-sel"><label class="ui44-after"><span>${escapeHtml(TX('ui.ui44-unlocks-after'))}</span> <select data-ui44-after aria-label="${escapeAttr(TX('ui.ui44-unlocks-after'))}">${opts}</select></label><span class="panel-sub ui44-note">${escapeHtml(TX('ui.ui44-after-note'))}</span></span><span class="ui37-nav">${nav(ord[oi - 1], '‹', TX('ui.ui37-prev'))}<b class="ui37-map">${escapeHtml(((m && m.icon) ? m.icon + ' ' : '') + (m ? m.name : subId))}</b>${nav(ord[oi + 1], '›', TX('ui.ui37-next'))}</span>`
+  return `<div class="ui37-head ui44-head"><span class="ui44-sel"><label class="ui44-after"><span>${escapeHtml(TX('ui.ui44-unlocks-after'))}</span> <select data-ui44-after aria-label="${escapeAttr(TX('ui.ui44-unlocks-after'))}">${opts}</select></label><span class="panel-sub ui44-note">${escapeHtml(TX('ui.ui44-after-note'))}</span></span>${mc3MapSelectHTML(subId)}`
     + ct('n', yes(ui47Counted(sp.neu, getCardDefs())), tg.n, tg.dn, TX('ui.ui37-flagged-new'), 'is-new') + ct('c', yes(sp.car), tg.c, tg.dc, TX('ui.ui37-flagged-carried'), 'is-car')
     + `<span class="ui37-exp" title="${escapeAttr(TX('ui.ui37-export-tip'))}"><button type="button" class="btn small" data-ui37-export="json">⬇ ${escapeHtml(TX('ui.ui37-export'))} .json</button><button type="button" class="btn small" data-ui37-export="csv">.csv</button></span><span class="panel-sub ui37-status" id="ui37Status" role="status">${escapeHtml(ui37StatusText())}</span></div>`
     + `<p class="panel-sub ui37-sub">${escapeHtml(TX('ui.ui44-sub'))}</p>`;
@@ -30432,7 +30496,7 @@ function renderMatchUI(){
     <div class="top-play-row">
       ${matchCastleTileHTML(castleCharOf(m, 2), (m.resolving && m.displayHqHp && m.displayHqHp.B != null) ? m.displayHqHp.B : p2.hq.hp, p2.hq.maxHp, 'B', topLabel)}
       <div class="deck-widget hq-tile ${(p2.deck||[]).length ? cardBackClass('unit', 2)   : 'is-empty'}" id="deckWidgetTop" style="${deckPileStyle((p2.deck||[]).length)}">
-        ${(p2.deck||[]).length ? `<div class="castle-label">Deck</div><div class="ico deck-back-mark">🌰</div>` : `<div class="deck-empty-label">Deck<br>Empty</div>`}
+        ${deckFaceHTML(p2)}${fieldResSideHTML(m, false)}
         ${enemyHandCountHTML(p2)  }
         ${(p2.graveyard||[]).length ? `<button type="button" class="grave-peek-badge" data-grave-peek="2" title="Enemy Graveyard: ${p2.graveyard.length} card${p2.graveyard.length===1?'':'s'}. Tap to see them." aria-label="Enemy Graveyard, ${p2.graveyard.length} cards">💀 ${p2.graveyard.length}</button>` : ''  }
         ${(p2.exile.length>0||p2.echoes>0)?`<div class="removal-badge" role="button" tabindex="0" data-grave-peek="2" title="Removal Zone: ${p2.exile.length} card${p2.exile.length===1?'':'s'}. Echoes: ${p2.echoes||0}.">🌫 ${p2.exile.length}${p2.echoes?` · 🕯️ ${p2.echoes}`:''}</div>`:''}
@@ -30467,13 +30531,12 @@ function renderMatchUI(){
       <svg class="facing-svg" id="facingSvg" aria-hidden="true"></svg>
       ${ ''}${fieldEffectOf(m)==='frozen' && fxAtLeast('low') ? `<div class="field-snow frost-lv${frostLevelOf(m)}" aria-hidden="true">${'<i></i>'.repeat((fxAtLeast('high') ? 2 : 1) + (frostLevelOf(m) >= 2 ? 1 : 0))}</div>` : ''}
       ${fieldOverlayHTML(fieldEffectOf(m))}
-      ${fieldResSideHTML(m, true)}${fieldResSideHTML(m, false)}
     </div>
     <div class="hud">${resourcePillsHTML}${eng23BrambleActsHTML(m)  }</div>
     <div class="bottom-play-row${document.querySelector('.bottom-play-row.is-turn-played') ? ' is-turn-played' : ''}">
       ${matchCastleTileHTML(castleCharOf(m, 1), (m.resolving && m.displayHqHp && m.displayHqHp.A != null) ? m.displayHqHp.A : p1.hq.hp, p1.hq.maxHp, 'A', bottomLabel)}
       <div class="deck-widget hq-tile ${(p1.deck||[]).length ? cardBackClass('unit', 1) : 'is-empty'}" id="deckWidgetBottom" style="${deckPileStyle((p1.deck||[]).length)}">
-        ${(p1.deck||[]).length ? `<div class="castle-label">Deck</div><div class="ico deck-back-mark">🌰</div>` : `<div class="deck-empty-label">Deck<br>Empty</div>`}
+        ${deckFaceHTML(p1)}${fieldResSideHTML(m, true)}
         ${(p1.exile.length>0||p1.echoes>0)?`<div class="removal-badge is-mine" role="button" tabindex="0" data-open-exile="1" data-can-cast="${p1.exile.some(e=> m.engine.canCastFromExile && m.engine.canCastFromExile(p1, e.defId)) ? 1 : 0}" title="Removal Zone: ${p1.exile.length} card${p1.exile.length===1?'':'s'}. Echoes: ${p1.echoes||0}.">🌫 ${p1.exile.length}${p1.echoes?` · 🕯️ ${p1.echoes}`:''}</div>`:''}
       </div>
       <div id="leaderWidgetWrap">${leaderWidgetHTML(m)}</div>
@@ -32647,7 +32710,7 @@ function boardCardHTML(c, defs, opts){
   { const disg = changelingDisguiseFor(c, defs, opts.pid); if(disg) c = Object.assign({}, c, {defId: disg, disguised: true}); }
   const shinyU = isShinyUnit(matchState, c, opts.pid);
   const caged = !!c.cageOf; const cagedDef = caged ? (defs[c.cageOf]||{}) : null;
-  const d = caged ? Object.assign({}, cagedDef, {id: c.cageOf, name: (cagedDef.name||'Leader'), effects:{}, wait:0}) : (defs[c.defId]||{}); const raging = (d.effects&&d.effects.rage) && (c.hp/c.maxHp)<0.5;
+  const d0 = caged ? Object.assign({}, cagedDef, {id: c.cageOf, name: (cagedDef.name||'Leader'), effects:{}, wait:0}) : (defs[c.defId]||{}), d = matchState && opts.pid != null && opts.pid !== viewerHandPid(matchState) ? bt3Foe(d0) : d0;   const raging = (d.effects&&d.effects.rage) && (c.hp/c.maxHp)<0.5;
   const [rA, rB] = rarityStops(d.rarity||'common');
   const fogC = caged ? null : fogCardState(matchState, c, d, opts.pid), fog = fogC && fogC.hidden ? fogC : null;
   const statusClasses = [
@@ -33125,8 +33188,9 @@ function renderHand(){
     return cardTileHTML(d, {inPlay:true, size:'compact'  , hand:{whyNot}, extraClass:`${can?'playable':'unplayable'} ${m.selectedUid===hc.uid?'armed':''} ${canDrag?'draggable-card':''} ${hl}${lookModeOk(m) ? p3TileCls(hc.defId, 'tile') : ''  }`,
       extraAttrs:`tabindex="0" role="button" aria-label="${escapeAttr(d.name+', '+d.attack+' attack, '+d.health+' health'+(whyNot?' — '+whyNot:''))}" draggable="${canDrag}" data-handuid="${hc.uid}"${whyNot?` data-whynot="${escapeAttr(whyNot)}"`:''}`});
   }).join('');
-  { const cs = [...strip.querySelectorAll(':scope > .card-tile[data-handuid]')], n = cs.length;
-    cs.forEach((el, i)=>{ el.style.setProperty('--fan', n > 1 ? ((i - (n - 1) / 2) / ((n - 1) / 2)).toFixed(2) : '0'); if(!el.querySelector(':scope > .costbadge')) el.insertAdjacentHTML('afterbegin', '<div class="costbadge is-free" aria-hidden="true">0</div>'); }); }
+  { const cs = [...strip.querySelectorAll(':scope > .card-tile[data-handuid]')], n = cs.length, defs = getCardDefs();
+    cs.forEach((el, i)=>{ el.style.setProperty('--fan', n > 1 ? ((i - (n - 1) / 2) / ((n - 1) / 2)).toFixed(2) : '0'); const d = defs[el.dataset.defid];
+      if(d && d.cost > 0 && m.engine.costOfCard(el.dataset.defid) === 0) el.insertAdjacentHTML('afterbegin', `<div class="costbadge is-waived" title="${escapeAttr(TX('ui.bt3-cost-waived'))}" aria-label="${escapeAttr(TX('ui.bt3-cost-waived'))}">${pipsHTML('🪵', d.cost, 'lumber')}</div>`); }); }
   try{ handCentre(); }catch(e){}
   ui5TideHandFx(m, strip);
   applyHandPreviewStats(m, me, strip);
@@ -34083,6 +34147,8 @@ function sideResourcePillsHTML(m, p, mine){
   if((p.elementalEnergy||0) > 0) out.push(pill('elementalenergy', 'hudElementalEnergyPill', RESOURCE_TOOLTIP.elementalenergy, `${iconHTML('elemental-energy', '✨')} ${p.elementalEnergy}`));
   return out.join('');
 }
+function deckFaceHTML(p){ const n = (p.deck||[]).length, t = escapeAttr(TX('ui.bt3-deck-n', {n}));
+  return n ? `<div class="ico deck-back-mark">🌰</div><b class="deck-n" title="${t}" aria-label="${t}">${n}</b>` : `<div class="deck-empty-label">Deck<br>Empty</div>`; }
 function fieldResSideHTML(m, mine){
   if(!m || !m.players) return '';
   const mePid = viewerHandPid(m), pid = mine ? mePid : (mePid === 1 ? 2 : 1);
@@ -39138,13 +39204,6 @@ function hqHitBigVfx(el, dmg){
   pl2BrambleHitFx(el, tier);
   if(tier >= 3) playEarthquake(tier);
 }
-(function pl2ShiftWatch(){
-  if(typeof window === 'undefined' || !window.addEventListener) return;
-  const set = on=>{ try{ document.documentElement.classList.toggle('pl2-shift', !!on); }catch(e){} };
-  window.addEventListener('keydown', e=>{ if(e.key === 'Shift') set(true); });
-  window.addEventListener('keyup', e=>{ if(e.key === 'Shift') set(false); });
-  window.addEventListener('blur', ()=> set(false));
-})();
 const PL2_CHIP_COLOURS = ['#6b5a44', '#8a7556', '#4e4234', '#a08a62'];
 function pl2BrambleTile(el){ return el && (el.classList.contains('card-tile') ? el : (el.querySelector('.card-tile') || el)); }
 function pl2BrambleChips(tile, opts){
@@ -39774,7 +39833,7 @@ function pitchCallout(gains, def){
 }
 function enemyHandCountHTML(p){
   if(!p) return ''; const n = (p.hand || []).length;
-  return `<span class="enemy-hand-count${n ? '' : ' is-zero'}" id="enemyHandCount" title="Cards in the enemy's hand: ${n}" aria-label="Enemy hand: ${n} card${n===1?'':'s'}">${n} 🃏</span>`;
+  return `<span class="enemy-hand-count${n ? '' : ' is-zero'}" id="enemyHandCount" title="Cards in the enemy's hand: ${n}" aria-label="Enemy hand: ${n} card${n===1?'':'s'}">${n} ✋</span>`;
 }
 function updateEnemyHandCount(m){
   const el = document.getElementById('enemyHandCount'); if(!el || !m || !m.players || !m.players[2]) return;
@@ -47479,14 +47538,8 @@ function nav3Mount(){
 const NAV3_MORE_ICO = {fsBtn: '🖥️', settingsBtnHud: '⚙️', forfeitMatchBtn: '🏳️', adminWinBtn: '🏆', adminEditModeBtn: '✏️', autoplayBtn: '🤖', quitMatchBtn: '🚪'};
 function fightPassEl(){ const b = document.getElementById('n3fPass'); return (b && !b.hidden && document.documentElement.dataset.layout !== 'B') ? b : document.getElementById('skipZone'); }
 function fightRailSync(){
-  const m = (typeof matchState !== 'undefined') ? matchState : null, dv = document.querySelector('#battlefieldEl .battlefield-divider');
-  if(!(m && m.players && dv && document.body.classList.contains('bw-in-match') && !m.over && currentTab === 'play')) return;
-  const me = viewerHandPid(m), chip = (cls, ico, n, label)=> `<span class="fr-chip ${cls}" aria-label="${escapeAttr(label + ': ' + n)}"><i aria-hidden="true">${ico}</i><b>${n}</b></span>`;
-  const side = (pid, who, label)=>{ const p = m.players[pid], nm = label + ' ', c = [chip('fr-lumber', '🪵', p.lumber || 0, nm + _t('Lumber')), (p.elementalEnergy || 0) > 0 ? chip('fr-energy', '✨', p.elementalEnergy, nm + _t('Energy')) : '', chip('fr-hand', '✋', p.hand.length, nm + _t('Hand')), chip('fr-deck', '🃏', p.deck.length, nm + _t('Deck'))];
-    return `<div class="fr-side fr-${who}"><em>${escapeHtml(label)}</em>${(who === 'me' ? c.reverse() : c).join('')}</div>`; };
-  const h = side(me, 'me', _t('You')) + side(me === 1 ? 2 : 1, 'foe', _t('Enemy'));
-  let r = dv.querySelector(':scope > #fightRailL'); if(!r){ r = document.createElement('div'); r.id = 'fightRailL'; r.setAttribute('role', 'group'); dv.appendChild(r); }
-  if(r.dataset.h !== h){ r.dataset.h = h; r.innerHTML = h; }
+  const m = (typeof matchState !== 'undefined') ? matchState : null;
+  if(!(m && m.players && document.querySelector('#battlefieldEl') && document.body.classList.contains('bw-in-match') && !m.over && currentTab === 'play')) return;
   handCentre();
   const bf = document.getElementById('battlefieldEl');
   if(bf && !bf._bwRO && window.ResizeObserver){ bf._bwRO = new ResizeObserver(()=>{ try{ fightRailSync(); }catch(e){} }); bf._bwRO.observe(bf); }

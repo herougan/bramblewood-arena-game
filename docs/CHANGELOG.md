@@ -29,12 +29,23 @@
 - **Numbers** (BALROAD17-4; `docs/balance/balroad17/firsthour-*.jsonl`, measured on the branch with Fortify's cap): the beginner deck wins 60% of every target for both factions on both seeds, within noise at 2-3 (40.3 / 44.5, wanted 42).
 - **Fix** (BALROAD17-2): Auto-play, and the road's reference player, got a free Big Bee every turn once out of cards.
 - **Not in it** (branch balroad17, part 2): Fortify's cap (BALROAD17-1), the reference decks of Maps 23-40 and the retune of Maps 9-40.
+## 2026-12-30 Package BATTLE3: the battle screen and the card face (owner 8, 9, 14, 16, 20, 21, 22, 27)
+- **Players:** the You / Enemy pills are gone from the middle: each deck pile shows its card count, Lumber and other resources above it, the enemy's hand (✋) on top of theirs; the middle line is 5% visible. A card that costs nothing has no cost pip (a cost brought to 0 is struck through in the hand). A pip pill is always one height, its count tucked under the icon. Armor is one bigger two-tone shield with its number. Attack is coral and Health green again; a number a fight changed sits on a green or red chip. On enemy cards a skill not premiered on this map shows no pip and reads "?" (triggers from Map 2); "Learns a skill at Level N" says which level. Shift no longer needed to see the enemy's Lumber.
+- **Code:** `premiereMapOf` / `bt3Foe` (one rule, `MAP_FOCUS_SKILLS`), `deckFaceHTML`; middle strip and `pl2ShiftWatch` removed. Design: `docs/design/battle3-2026-12-30.md`. Test `tests/battle3-2026-12-30.js`.
 
 ## 2026-12-25 Package MAPS2238: Maps 22-38 have something to stop for
 - **Players:** one new discovery on each of Maps 22-38, each with its own thing to do: stand still for a seal pup, carry a letter to the Watchtowers, walk after a mirage that moves over the map, lay down ten Leaves for a beetle that pays you back later. What you chose shows when you come back. Small gifts, once (at most 25 Leaves, 40 Dust or 3 Kibble).
 - **Players:** the bosses of Maps 25, 30, 35 and 40 pay a free pack on the first clear (Rimefire Coffer, Gloomroot Trunk). If you beat them before, the packs open on your next visit to the map.
 - Decisions MAPS2238-1, SPREAD1-PACK (DONE, reversible). Table and numbers: `docs/design/maps2238-2026-12-25.md`.
 - **Code:** the scripts are data (`DIALOGUES`, `MAP_CURIOSITIES`); `wayTalk` in `bramblewood-wayside-ui.js` reads their new fields; `freePacksPayOwed`; `tools/econ/free_packs_2026_12_25.js`. Test: `tests/maps2238-2026-12-25.js`.
+## 2026-12-30 Package MAPCARDS3 (admin Map cards window; owner items 19, 26, 28, C-4, A15, A18)
+- Every prospect tile is one size: card, then where it comes from / small facts / Yes, No and Reward.
+- New section T (before Map 0): Tutorial and starter deck cards, from the live tutorial config. Map 0 carries them with a "T" pill; they read Yes there until a No.
+- A map dropdown replaces the arrows ("0 · symbol name", side maps under their map).
+- No now stores No and moves the card to a closed "Not on this map (n)" fold; one tap on Yes brings it back. "+ Carry a card" in Carried. One line each says what grey, Yes and No do.
+- A skill a listed card has at the shown level, new here and not in the map's row, reads "To remove" (carriers in the hover), with "Shows as ? until Map N" when it comes later. The Diurnal miss: its "?" gate (from Map 1) made it a grey carried tile.
+- Facts row at 11 px (📋 list, numbers); source words in row 1 as marks; the Admin's "Side maps: Tutorial" button is gone.
+
 ## 2026-12-25 Package STORY2: "Where did the river go?", a story along the road
 - **Players:** the road has a story now. Both armies swear the other stole the border river; Captain Swiftpaw and Warlord Vesper go looking for it. A line or two on every 3rd map after your second win, a big scene over a picture of the place on every 7th once its last fight is cleared (Maps 3-49, 60 lines). It never plays before a fight, and Codex, Maps has "Story so far" to see any beat again.
 - **Setting:** Story scenes: All lines, Short scenes (was "First line": big scenes only, 2 lines) or Off. An older save gets only the next beat ahead; the ones behind are in the list.

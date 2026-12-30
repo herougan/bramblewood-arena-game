@@ -53,7 +53,7 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
       return o; });
     ok(st.swarmGrey, W + ': Swarm with no ally of its kind is greyed at full opacity, outside the pill ' + JSON.stringify(st));
     ok(st.swarmOn && st.onePill, W + ': Swarm with allies is lit inside one pill');
-    ok(st.cnt && st.cnt.n === '2' && st.cnt.pos === 'static' && st.cnt.below > 0 && Math.abs(st.cnt.below / st.cnt.glyph - 0.5) < 0.12, W + ': the count sits under the glyph at about half size ' + JSON.stringify(st.cnt));
+    ok(st.cnt && st.cnt.n === '2' && st.cnt.pos === 'absolute' /* BATTLE3 (owner 12-30 #14): inside the pill, which keeps its height */ && st.cnt.below > 0 && Math.abs(st.cnt.below / st.cnt.glyph - 0.5) < 0.12, W + ': the count sits low on the glyph at about half size ' + JSON.stringify(st.cnt));
     ok(st.pillHasOnlyActive, W + ': the active pip is in the pill, the inactive one outside');
     ok(st.cx != null && st.cx <= 1 && st.cy <= 1.5, W + ': the glyph is centred in its pill (' + st.cx + ', ' + st.cy + ')');
     ok(st.orderOk, W + ': two lit pips sit in one pill in order (' + st.order + ')');
