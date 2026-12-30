@@ -9,5 +9,6 @@
  {"id": "boss18", "mode": "league", "runs": 6, "ex": {"L5": {"BOSS": [18, 19, 20, 21, 22, 23, 24]}}, "who": [{"n": "strong", "skill": 3}, {"n": "good", "skill": 2}]},
  {"id": "walk", "mode": "league", "coin": true, "runs": 4, "who": [{"n": "strong", "skill": 3}, {"n": "good", "skill": 2}, {"n": "plain", "skill": 1}]},
  {"id": "boss", "mode": "boss", "sets": [{"n": "now", "ex": {}}]},
- {"id": "probe", "mode": "probe"}
+ {"id": "probe", "mode": "probe"},
+ {"id": "solo", "mode": "league", "solo": true, "runs": 6, "who": [{"n": "strong", "skill": 3}, {"n": "good", "skill": 2}, {"n": "plain", "skill": 1}, {"n": "random", "skill": 0}]}
 ]
