@@ -25,5 +25,5 @@ ok(/AI pick/.test(T['ui.rv2-tag-claude']) && !/Claude|Codex/.test(T['ui.ui37-src
 ok(!/rv2-tag-owner/.test(fnSrc('rv2TagsOf')) && /ux8-tag-starter/.test(fnSrc('rv2TagsOf')), 'Starter tag in, Your note out');
 // 2026-12-07 (TESTFIX33): MAPSKILL (owner 12-06 21:44) sorts the list by category (carried 5, Suggested 6, Lord / Signature 7); a late skill is a grey
 // carried tile and goes last of the main and other cards' skills (category 5.5); re-pointed from the old template's flagged.filter(r=> r.late) tail
-ok(/lateBaby/.test(app) && /flaggedMain\.forEach\(r=> put\(r\.soon != null \? 8 \+ r\.soon \/ 1000 : r\.late \? 5\.5 :/.test(app) && /flaggedOther\.forEach\(r=> put\(r\.late \? 5\.5 : 5,/.test(app), 'late (Baby-only) skills go last');
+ok(/lateBaby/.test(app) && /flaggedMain\.forEach\(r=> put\(r\.late \? 5\.5 :/.test(app) && /flaggedOther\.forEach\(r=> put\(r\.late \? 5\.5 : 5,/.test(app), 'late (Baby-only) skills go last');
 console.log(fail ? 'FAIL ' + fail : 'ok: ux8'); process.exit(fail ? 1 : 0);

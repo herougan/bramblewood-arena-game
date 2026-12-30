@@ -70,9 +70,9 @@ async function browser() {
         regenLo: !!tile(d3lo, 'armor'), regenHi: !!tile(d3hi, 'armor'), m4venom: cls(d4, 'poison'), m4venomPills: ['poison', 'decay'].map(k => tile(d4, k) ? tile(d4, k).querySelectorAll('.ui28-sug, .ui30-sugg, .ui35-pill.is-intro').length : -1).join(), m4decay: cls(d4, 'decay'), heads: d1.querySelectorAll('.ui32-sk-head').length,
         legend: [...d1.querySelectorAll('.uiq2-legend span')].map(x => x.className).join() }; });
     ok(/is-new/.test(C.thorns) && !/is-focus-remove/.test(C.thorns), '2. Thorns (in the Map 1 row, new here) is red: ' + C.thorns);
-    ok(/is-soon/.test(C.venom), '2. Venomous (poison; premieres on a later map) reads "?, premieres on Map N", not To remove (MAPCARDS3, owner A15): ' + C.venom);
+    ok(/is-new/.test(C.venom) && /is-focus-remove/.test(C.venom), '2. Venomous (poison; new, in no row) is To remove: ' + C.venom);
     // 2026-12-05 (SKDIST3, owner 01:43: the Map 0 bee has "no flying at lvl 0", the other two bees are on Map 1): no Map 0 card carries Flying on its card any more (Honey Bee learns it at Level 1), so on Map 1 it is the new tile
-    ok(/is-soon/.test(C.flying), '2. Flying on Map 1 premieres on a later map (MAPCARDS3, owner A15): ' + C.flying);
+    ok(/is-new/.test(C.flying), '2. Flying (the Map 1 bees carry it; the Map 0 Honey Bee learns it at Level 1) is a New! tile: ' + C.flying);
     ok(/is-focus-add/.test(C.guardian), '2. Inspiring (in the row, on no card; was Guardian before the 12-12 plan) is To add: ' + C.guardian);
     ok(C.venomPills === 0 && C.thornsPills === 0, '2. a New! or To remove tile wears no Suggested / Sugg. Intro / Intro / Main pill');
     ok(!C.regenLo && C.regenHi, '2. a skill a card learns at level 3 is in the list at 3 and not at 1');

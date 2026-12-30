@@ -7423,7 +7423,7 @@
  "Greyed: not picked yet. Yes: stays on this map. No: not carried to this map.": "Cinza: ainda não escolhida. Sim: fica neste mapa. Não: não é trazida para este mapa.",
  "Not on this map ({n})": "Fora deste mapa ({n})",
  "+ Carry a card": "+ Trazer uma carta",
- "?, premieres on Map {n}": "?, estreia no mapa {n}",
  "On: {cards}": "Em: {cards}",
- "Your Tutorial and starter deck cards. Map 0 carries them over.": "Suas cartas do tutorial e dos baralhos iniciais. O mapa 0 as herda."
+ "Your Tutorial and starter deck cards. Map 0 carries them over.": "Suas cartas do tutorial e dos baralhos iniciais. O mapa 0 as herda.",
+ "Shows as ? until Map {n}": "Aparece como ? até o mapa {n}"
 }

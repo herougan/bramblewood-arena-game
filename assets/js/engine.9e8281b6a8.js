@@ -25686,7 +25686,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=2e30b09390", "es": "assets/lang/es.js?v=5e4ee55342", "fr": "assets/lang/fr.js?v=03545d8e62", "id": "assets/lang/id.js?v=6e04e6b3d1", "it": "assets/lang/it.js?v=60c2d8d73a", "ja": "assets/lang/ja.js?v=7192c4e186", "ko": "assets/lang/ko.js?v=4f756b9d25", "pt": "assets/lang/pt.js?v=b89159cb9b", "ta": "assets/lang/ta.js?v=11ca4c6c21", "tl": "assets/lang/tl.js?v=951ff7363a", "zh-Hans": "assets/lang/zh-Hans.js?v=46cb3ee6fa", "zh-Hant": "assets/lang/zh-Hant.js?v=03137173d8"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=7cb0f76a68", "es": "assets/lang/es.js?v=37901b7417", "fr": "assets/lang/fr.js?v=16a96f4025", "id": "assets/lang/id.js?v=36af6a6758", "it": "assets/lang/it.js?v=a167c1e4a4", "ja": "assets/lang/ja.js?v=6ca070bff2", "ko": "assets/lang/ko.js?v=2297030696", "pt": "assets/lang/pt.js?v=5e2ac72dbd", "ta": "assets/lang/ta.js?v=8d3db2aef5", "tl": "assets/lang/tl.js?v=22d020c10b", "zh-Hans": "assets/lang/zh-Hans.js?v=afb22b3022", "zh-Hant": "assets/lang/zh-Hant.js?v=1026429f8d"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31610,7 +31610,6 @@ const TEXT =  {
   "ui.mc3-car-line": "Greyed: not picked yet. Yes: stays on this map. No: not carried to this map.",
   "ui.mc3-off": "Not on this map ({n})",
   "ui.mc3-carry": "+ Carry a card",
-  "ui.mc3-soon": "?, premieres on Map {n}",
   "ui.mc3-on": "On: {cards}",
   "ui.mc3-tut-line": "Your Tutorial and starter deck cards. Map 0 carries them over.",
   "ui.fh1-drop-board": "Let go over the board to play this card.",
@@ -31619,7 +31618,8 @@ const TEXT =  {
   "results.fh1-early": "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.",
   "results.fh1-close": "So close! Bring out your leader early: it fights every round it is on the field.",
   "results.fh1-far": "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.",
-  "ui.fh1-speed-when": "⏩ Faster play opens when you win a skirmish on Map 1."
+  "ui.fh1-speed-when": "⏩ Faster play opens when you win a skirmish on Map 1.",
+  "ui.mc3-until": "Shows as ? until Map {n}"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){

@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '5bb1d09dba4e', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = '5e1cf9aa4f9b', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -26293,11 +26293,10 @@ function ui19McSkillsHTML(top, ids, defs, ok, mapId, otherIds){
   const isRm = r=> !!(rmTbl.size && r.isNew && !r.outside && !rmTbl.has(r.key) && !rmSp.has(String(r.p && r.p.label || '').toLowerCase()));
   try{ mapskPrem = typeof mapskPremiere === 'function' ? mapskPremiere(defs, ok) : null; }catch(e){ mapskPrem = null; }
   flaggedMain.forEach(r=>{ if(!rmTbl.size || mapN == null || r.late || rmTbl.has(r.key) || early.has(r.key) || rmSp.has(String(r.p.label).toLowerCase()) || !(r.isNew || r.grey)) return;
-    const gate = typeof SKILL_REVEAL !== 'undefined' ? Number(SKILL_REVEAL[r.key]) : NaN, plan = mapskPrem && mapskPrem.plan.get(r.key), at = plan > mapN ? plan : gate > mapN ? gate : null;
-    if(at != null){ r.soon = at; r.isNew = false; } });
-  const sli = r=> `<li class="ui19-sk is-soon" data-ui19-skill="${escapeAttr(r.key)}" data-mc3-soon="${r.soon}" ${tipA(r.key, r.p.label, ui19McSkillText(r), TX('ui.mc3-on', {cards: r.ids.map(id=> defs[id].name).join(', ')}))}><span class="ui19-sk-main"><b>${escapeHtml(TX('ui.mc3-soon', {n: r.soon}))}</b></span></li>`;
+    const gate = typeof SKILL_REVEAL !== 'undefined' ? Number(SKILL_REVEAL[r.key]) : NaN, plan = mapskPrem && mapskPrem.plan.get(r.key);
+    r.isNew = true; r.grey = false; r.until = plan > mapN ? plan : gate > mapN ? gate : null; });
   const li = r=>{ const rm = isRm(r), why = r.grey ? (r.greyLvl > 0 ? TX('ui.ui28-grey-lvl', {n: r.greyLvl}) : TX('ui.ui28-grey-hidden')) : '';
-    return `<li class="ui19-sk${r.grey ? ' is-grey' : r.isNew ? ' is-new' + (rm ? ' is-focus-remove' : '') : r.outside ? ' is-other' : ' is-carried'}${r.isFocus ? ' is-focus' : ''}${r.late ? ' is-late' : ''}" data-ui19-skill="${escapeAttr(r.key)}" ${tipA(r.key, r.p.label, ui19McSkillText(r), TX('ui.ui19-mc-count', {n: r.ids.length, total: uniq.length}) + (why ? ' - ' + why : ''))}><span class="ui19-sk-ico" aria-hidden="true">${escapeHtml(SKILL_ICON[r.key] || '•')}</span><span class="ui19-sk-main"><b>${escapeHtml(r.p.label)}</b>${r.grey && typeof ui31GreyQHTML === 'function' ? ui31GreyQHTML(r.greyLvl) : ''}${r.lateBaby ? pill('baby', 'ui.ui13-tag-baby', 'ui.ux8-late-baby-tip') : rm ? ` <i class="ui35-pill is-remove" title="${escapeAttr(TX('ui.ux7-focus-remove-tip'))}">${escapeHtml(TX('ui.ux7-focus-remove'))}</i>` : r.isNew ? ` <i class="ui19-new" title="${escapeAttr(TX('ui.ui19-mc-new-tip'))}">${escapeHtml(TX('ui.ui19-mc-new'))}</i>` : ''}</span></li>`; };
+    return `<li class="ui19-sk${r.grey ? ' is-grey' : r.isNew ? ' is-new' + (rm ? ' is-focus-remove' : '') : r.outside ? ' is-other' : ' is-carried'}${r.isFocus ? ' is-focus' : ''}${r.late ? ' is-late' : ''}" data-ui19-skill="${escapeAttr(r.key)}" ${tipA(r.key, r.p.label, ui19McSkillText(r), TX('ui.ui19-mc-count', {n: r.ids.length, total: uniq.length}) + (rm ? ' - ' + TX('ui.mc3-on', {cards: r.ids.map(id=> defs[id].name).join(', ')}) : '') + (why ? ' - ' + why : ''))}><span class="ui19-sk-ico" aria-hidden="true">${escapeHtml(SKILL_ICON[r.key] || '•')}</span><span class="ui19-sk-main"><b>${escapeHtml(r.p.label)}</b>${r.grey && typeof ui31GreyQHTML === 'function' ? ui31GreyQHTML(r.greyLvl) : ''}${r.lateBaby ? pill('baby', 'ui.ui13-tag-baby', 'ui.ux8-late-baby-tip') : rm ? ` <i class="ui35-pill is-remove" title="${escapeAttr(TX('ui.ux7-focus-remove-tip'))}">${escapeHtml(TX('ui.ux7-focus-remove'))}</i>` : r.isNew ? ` <i class="ui19-new" title="${escapeAttr(TX('ui.ui19-mc-new-tip'))}">${escapeHtml(TX('ui.ui19-mc-new'))}</i>` : ''}${rm && r.until ? `<small class="mc3-until">${escapeHtml(TX('ui.mc3-until', {n: r.until}))}</small>` : ''}</span></li>`; };
   const focusAdd = [...new Set([...focus, ...(typeof mapTableSet === 'function' ? mapTableSet(mapId || top) : [])])].filter(k=> !mainKeys.has(k) && skillDefOf(k));
   const have = new Set(rows.concat(rowsO).map(r=> r.key).concat(focusAdd)), seenRec = new Set();
   let ctr = []; try{ ctr = typeof ui34CounterRows === 'function' ? ui34CounterRows(flaggedMain, defs, have) : []; }catch(e){ ctr = []; }
@@ -26321,7 +26320,7 @@ function ui19McSkillsHTML(top, ids, defs, ok, mapId, otherIds){
   ;
   const T = [], put = (cat, key, html, own)=>{ T.push({cat, key, html, own: own || 0}); }, sc = k=> sugNew(k) ? 1 : 6;
   const xp = (cls, label, tip)=> ` <i class="ui35-pill is-${cls}" title="${escapeAttr(tip)}">${escapeHtml(label)}</i>`;
-  flaggedMain.forEach(r=> put(r.soon != null ? 8 + r.soon / 1000 : r.late ? 5.5 : r.isNew ? (isRm(r) ? 3 : 0) : 5, r.key, r.soon != null ? sli(r) : li(r), r.ids.length));
+  flaggedMain.forEach(r=> put(r.late ? 5.5 : r.isNew ? (isRm(r) ? 3 : 0) : 5, r.key, li(r), r.ids.length));
   flaggedOther.forEach(r=> put(r.late ? 5.5 : 5, r.key, li(r), r.ids.length));
   focusAdd.forEach((k, i)=> put(2, k, addTiles[i]));
   const sheetOnly = tbl0.size > 0, ideaFrom = T.length;
@@ -26338,7 +26337,7 @@ function ui19McSkillsHTML(top, ids, defs, ok, mapId, otherIds){
   T.forEach(t=>{ const dni = dniOf(t.key), u = hasMs ? mapskUnique(t.key) : '', sl = sugLord.has(t.key) ? xp('sug-lord', TX('ui.mapsk-sug-lord'), TX('ui.mapsk-sug-lord')) : '';
     if(dni){ t.cat = 4; t.html = dec(t.html, 'is-dni', xp('dni', TX('ui.mapsk-dni'), TX(dni))); return; }
     if(t.cat === 1 && !/^<li class="[^"]*is-sug-new/.test(t.html)) t.html = dec(t.html, 'is-sug-new', '');
-    if((u || sl) && t.cat < 8){ t.cat = 7; t.html = dec(t.html, 'is-' + (u || 'lord'), sl); } });
+    if(u || sl){ t.cat = 7; t.html = dec(t.html, 'is-' + (u || 'lord'), sl); } });
   const aff = hasMs ? mapskAff(top) : new Map(), lab = k=>{ try{ return String(skillDefOf(k).label); }catch(e){ return k; } };
   const lr = k=> hasMs ? mapskLordRank(k) : 0;
   T.sort((a, b)=> (a.cat - b.cat) || (a.cat === 7 ? lr(a.key) - lr(b.key) : 0) || ((aff.get(b.key) || 0) - (aff.get(a.key) || 0)) || (b.own - a.own) || lab(a.key).localeCompare(lab(b.key)));
@@ -26455,7 +26454,7 @@ function ui40Css(){
 function ui51MapLinksHTML(mapId, top){
   const btn = (m, pre)=> `<button type="button" class="btn small ghost" data-ui51-go="${escapeAttr(m.id)}">${escapeHtml(pre + (m.icon ? m.icon + ' ' : '') + m.name)}</button>`;
   if(mapId !== top){ const t = mpMapById(top); return t ? `<div class="ui51-maps" role="group" aria-label="${escapeAttr(TX('ui.ui51-main-map'))}">${btn(t, '↩ ')}</div>` : ''; }
-  const subs = mpSubsOf(top);
+  const subs = mpSubsOf(top).filter(m=> !adminModeEnabled || m.id !== 'mtut');
   return subs.length ? `<div class="ui51-maps" role="group" aria-label="${escapeAttr(TX('ui.ui51-side-maps'))}"><span class="panel-sub">${escapeHtml(TX('ui.ui51-side-maps'))}</span>${subs.map(m=> btn(m, '')).join('')}</div>` : '';
 }
 function pk1OpenMapCards(mapId){
@@ -26835,14 +26834,26 @@ function ui37ExportFile(kind){
 const UI37_SRC_TX = {tut: ()=> TX('tutorial.tutorial'), list: ()=> TX('ui.ui37-src-list'), maybe: ()=> TX('ui.ui37-src-maybe'), claude: ()=> TX('ui.ui37-src-claude'), newcard: ()=> TX('ui.ui37-src-newcard'), flag: ()=> TX('ui.ui37-src-flag'), earlier: ()=> TX('ui.ui37-src-earlier'), fit: ()=> TX('ui.ui38-src-fit'), concept: ()=> TX('ui.ui38-src-concept'), list1: ()=> TX('ui.ui37-src-claude')};
 function ui37TileHTML(top, p, kind, defs, idx, rvMap){
   const f = mc3Flag(top, p.id), fs = f === 'yes' ? 'yes' : 'no'  , c = ui38Concept(p.id), d = c || defs[p.id], from = idx.get(p.id), rv = rvMap && rvMap.get(p.id);
-  const src = [...p.src].filter(s=> (s !== 'flag' || p.src.size === 1) && s !== 'tut' && s !== 'suggest'  ).map(s=> `<b class="ui37-src is-${s}"${s === 'earlier' && p.why ? ` title="${escapeAttr(p.why)}"`   : ''}>${escapeHtml(UI37_SRC_TX[s] ? UI37_SRC_TX[s]() : s)}</b>`).join('');
+  const names = [...p.src].filter(s=> (s !== 'flag' || p.src.size === 1) && s !== 'tut' && s !== 'suggest'  );
+  const short = (cls, mark, full, why)=> `<b class="${cls}" title="${escapeAttr(why || full)}" aria-label="${escapeAttr(full)}">${escapeHtml(mark)}</b>`;
+  const srcText = s=> UI37_SRC_TX[s] ? UI37_SRC_TX[s]() : s, SHORT = {claude: 'AI', list1: 'AI', flag: '★', newcard: '🆕', earlier: '↩'};
+  const listed = names.includes('list') ? short('ui37-src is-list', '📋', srcText('list')) : '';
+  const src = [...new Set(names.filter(s=> s !== 'list').map(s=> short('ui37-src is-' + s, SHORT[s] || srcText(s), srcText(s), s === 'earlier' ? p.why : '')))].join('');
   const fromPill = kind !== 'new' && from != null ? (from === UI47_TUT ? `<b class="ui37-from is-tut" title="${escapeAttr(TX('ui.ui47-from-tut-tip'))}" aria-label="${escapeAttr(TX('tutorial.tutorial'))}">T</b>` : `<b class="ui37-from" title="${escapeAttr(TX('ui.ui47-from-tip', {n: from}))}">${escapeHtml(TX('ui.ui37-from', {n: from}))}</b>`) : '';
-  const admPill = ui47IsAdminAdded(top, p.id) ? `<b class="ui47-adm">${escapeHtml(TX('ui.ui47-admin-added'))}</b>` : '', usedChip = ui47UsedChipHTML(p.id);
-  const sugPill = ui47IsSuggested(top, p.id) ? `<b class="ui47-sug" title="${escapeAttr(TX('ui.ui47-suggested'))}">${escapeHtml(TX('ui.ui47-suggested'))}</b>` : '';
+  const admPill = ui47IsAdminAdded(top, p.id) ? short('ui47-adm', 'AI', TX('ui.ui47-admin-added')) : '', usedChip = ui47UsedChipHTML(p.id);
+  const sugPill = ui47IsSuggested(top, p.id) ? short('ui47-sug', '💡', TX('ui.ui47-suggested')) : '';
   const btn = (k, lab)=> `<button type="button" class="ui37-yn-b is-${k}${f === k ? ' on' : ''}" data-ui37-flag="${k}" aria-pressed="${f === k ? 'true' : 'false'}">${escapeHtml(lab)}</button>`;
   const card = c ? ui39ConceptCardHTML(c) : rv ? rv1TileHTML(rv.e, rv.kind, defs, 'cards') : ui39PlainTileHTML(p.id, defs, p.why || '');
-  return `<div class="ui37-tile ui39-tile is-${f || 'none'}${fs === 'no' ? ' ui43-no' : ''}${c ? ' is-concept' : ''}" data-ui37-id="${escapeAttr(p.id)}" data-ui37-kind="${kind}">${card.includes('<span class="rv2-pills">') ? card.replace('<span class="rv2-pills">', ()=> '<span class="rv2-pills">' + fromPill) : card + `<span class="rv2-pills">${fromPill}</span>`}<span class="ui37-pills">${sugPill}${admPill}${src}${usedChip}${c ? '' : (rv ? rw3PillHTML(p.id, d) : '') + rw3LabelsHTML(top, p.id, d)}</span>`
+  let facts = c ? '' : rw3LabelsHTML(top, p.id, d), fac = ''; facts = facts.replace(/<b class="ui47-used rw3-lab is-fac"[^>]*>[^<]*<\/b>/, m=>{ fac = m; return ''; });
+  const from1 = fromPill + (rv && !c ? rw3PillHTML(p.id, d) : '') + sugPill + admPill + src + fac;
+  const row1 = card.includes('<span class="rv2-pills">') ? card.replace('<span class="rv2-pills">', ()=> '<span class="rv2-pills">' + from1) : card + `<span class="rv2-pills">${from1}</span>`;
+  return `<div class="ui37-tile ui39-tile is-${f || 'none'}${fs === 'no' ? ' ui43-no' : ''}${c ? ' is-concept' : ''}" data-ui37-id="${escapeAttr(p.id)}" data-ui37-kind="${kind}">${mc3Short(row1)}<span class="ui37-pills">${listed}${usedChip}${facts}</span>`
     + `<span class="mc3-row3"><span class="ui37-yn" role="group" aria-label="${escapeAttr(TX('ui.ui37-flag-label', {name: d.name}))}">${btn('yes', '↩ ' + TX('ui.ui37-yes'))}${btn('no', '✂ ' + TX('ui.ui37-no'))}</span>${!c && (fs === 'yes' || rw3IsBaby(d)) ? rw3CtlHTML(top, p.id, d) : ''}</span></div>`;
+}
+function mc3Short(html){
+  const M = {starter: '🌱', baby: '👶', rw3: '🎁', claude: 'AI', owner: '★'};
+  return html.replace(/<b class="rv2-pill is-(starter|baby|pack|rw3|claude|owner)"([^>]*)>([^<]*)<\/b>/g, (m, k, attrs, txt)=> `<b class="rv2-pill is-${k}"${attrs} aria-label="${txt.replace(/"/g, '&quot;')}">${k === 'pack' ? '📦' + ((/\d+/.exec(txt) || [''])[0]) : M[k]}</b>`)
+    .replace(/(<b class="(?:ui37-src is-claude|ui47-adm|rv2-pill is-claude)"[^>]*>AI<\/b>)([\s\S]*?)<b class="(?:ui37-src is-(?:claude|list1)|ui47-adm)"[^>]*>AI<\/b>/, '$1$2');
 }
 function ui39PlainTileHTML(id, defs, why, x){
   const dd = defs[id], pt = dd ? basicPackTierOf(dd) : 0; x = x || {};

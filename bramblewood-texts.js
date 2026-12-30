@@ -5814,7 +5814,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.mc3-car-line": "Greyed: not picked yet. Yes: stays on this map. No: not carried to this map.",
   "ui.mc3-off": "Not on this map ({n})",
   "ui.mc3-carry": "+ Carry a card",
-  "ui.mc3-soon": "?, premieres on Map {n}",
   "ui.mc3-on": "On: {cards}",
   "ui.mc3-tut-line": "Your Tutorial and starter deck cards. Map 0 carries them over.",
   "ui.fh1-drop-board": "Let go over the board to play this card.",
@@ -5823,7 +5822,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "results.fh1-early": "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.",
   "results.fh1-close": "So close! Bring out your leader early: it fights every round it is on the field.",
   "results.fh1-far": "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.",
-  "ui.fh1-speed-when": "⏩ Faster play opens when you win a skirmish on Map 1."
+  "ui.fh1-speed-when": "⏩ Faster play opens when you win a skirmish on Map 1.",
+  "ui.mc3-until": "Shows as ? until Map {n}"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 function TX(key, vars){

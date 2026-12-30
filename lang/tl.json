@@ -7422,7 +7422,7 @@
  "Greyed: not picked yet. Yes: stays on this map. No: not carried to this map.": "Abo: hindi pa napili. Oo: mananatili sa mapang ito. Hindi: hindi dadalhin dito.",
  "Not on this map ({n})": "Wala sa mapang ito ({n})",
  "+ Carry a card": "+ Magdala ng baraha",
- "?, premieres on Map {n}": "?, unang lalabas sa Mapa {n}",
  "On: {cards}": "Nasa: {cards}",
- "Your Tutorial and starter deck cards. Map 0 carries them over.": "Mga baraha ng tutorial at panimulang deck. Dinadala ito ng Mapa 0."
+ "Your Tutorial and starter deck cards. Map 0 carries them over.": "Mga baraha ng tutorial at panimulang deck. Dinadala ito ng Mapa 0.",
+ "Shows as ? until Map {n}": "Lalabas na ? hanggang Mapa {n}"
 }

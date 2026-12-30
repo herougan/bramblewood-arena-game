@@ -7422,7 +7422,7 @@
  "Greyed: not picked yet. Yes: stays on this map. No: not carried to this map.": "Grau: noch nicht gewählt. Ja: bleibt auf dieser Karte. Nein: nicht übernommen.",
  "Not on this map ({n})": "Nicht auf dieser Karte ({n})",
  "+ Carry a card": "+ Karte übernehmen",
- "?, premieres on Map {n}": "?, erstmals auf Karte {n}",
  "On: {cards}": "Auf: {cards}",
- "Your Tutorial and starter deck cards. Map 0 carries them over.": "Deine Tutorial- und Startdeck-Karten. Karte 0 übernimmt sie."
+ "Your Tutorial and starter deck cards. Map 0 carries them over.": "Deine Tutorial- und Startdeck-Karten. Karte 0 übernimmt sie.",
+ "Shows as ? until Map {n}": "Bis Karte {n} als „?“ gezeigt"
 }

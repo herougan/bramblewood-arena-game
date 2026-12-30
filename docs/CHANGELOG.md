@@ -23,7 +23,8 @@
 - New section T (before Map 0): Tutorial and starter deck cards, from the live tutorial config. Map 0 carries them with a "T" pill; they read Yes there until a No.
 - A map dropdown replaces the arrows ("0 · symbol name", side maps under their map).
 - No now stores No and moves the card to a closed "Not on this map (n)" fold; one tap on Yes brings it back. "+ Carry a card" in Carried. One line each says what grey, Yes and No do.
-- A skill that premieres later reads "?, premieres on Map N", last, carriers in the hover. The Diurnal miss: its "?" gate (from Map 1) made it a grey carried tile.
+- A skill a listed card has at the shown level, new here and not in the map's row, reads "To remove" (carriers in the hover), with "Shows as ? until Map N" when it comes later. The Diurnal miss: its "?" gate (from Map 1) made it a grey carried tile.
+- Facts row at 11 px (📋 list, numbers); source words in row 1 as marks; the Admin's "Side maps: Tutorial" button is gone.
 
 ## 2026-12-25 Package STORY2: "Where did the river go?", a story along the road
 - **Players:** the road has a story now. Both armies swear the other stole the border river; Captain Swiftpaw and Warlord Vesper go looking for it. A line or two on every 3rd map after your second win, a big scene over a picture of the place on every 7th once its last fight is cleared (Maps 3-49, 60 lines). It never plays before a fight, and Codex, Maps has "Story so far" to see any beat again.

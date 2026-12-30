@@ -16327,7 +16327,7 @@ html .fxb.fxb-dk > .fxb-spill{background:radial-gradient(ellipse at 50% 30%, var
 .ui37-yn-b:focus-visible{outline:2px solid #ffd98a; outline-offset:-2px;}
 /* 2026-12-30 (package MAPCARDS3, owner 19): every prospect tile one size: card, then three rows (where it comes from / small facts / Yes, No, Reward) */
 .pk1-mc-overlay .ui39-list .ui37-row, .pk1-mc-overlay .mc3-off .ui37-row{display:flex; flex-wrap:wrap; gap:10px; align-items:stretch;}
-.pk1-mc-overlay .ui37-tile.ui39-tile{width:190px; position:relative; justify-content:flex-start;}
+.pk1-mc-overlay .ui37-tile.ui39-tile{width:148px; position:relative; justify-content:flex-start;}
 .pk1-mc-overlay .ui37-tile > .rv1-tile, .pk1-mc-overlay .ui37-tile > .ui39-ctile{width:100%; align-items:center;}
 .pk1-mc-overlay .ui37-tile .vis4-mc-card.is-large, .pk1-mc-overlay .ui37-tile .vis4-mc-card.ui39-cc{width:var(--card-full-w) !important; height:calc(var(--card-full-w) * 1.25) !important; min-height:0; flex:none; margin:0 auto 14px; overflow:visible;}
 .pk1-mc-overlay .ui37-tile .vis4-mc-card.ui39-cc{overflow:hidden;}
@@ -16337,7 +16337,9 @@ html .fxb.fxb-dk > .fxb-spill{background:radial-gradient(ellipse at 50% 30%, var
 .mc3-row3 .ui37-yn{flex:none;}
 .mc3-row3 .ui37-yn-b{padding:4px 7px; white-space:nowrap;}
 .pk1-mc-overlay .ui37-tile .ui13-acts{display:none;}
-.pk1-mc-overlay .ui37-tile .ui37-pills > *{font-size:9px; padding:2px 3px; line-height:1.1;}
+.pk1-mc-overlay .ui37-tile .ui37-pills > *, .pk1-mc-overlay .ui37-tile .rv2-pills > *{font-size:11px; line-height:1.2; padding:2px 3px;}
+.mc3-row3 .rw3-chk{font-size:0; gap:0;} .mc3-row3 .rw3-chk::after{content:'🎁'; font-size:14px;}
+.ui19-sk .mc3-until{display:block; font-size:11px; font-weight:600; opacity:.9;}
 .mc3-row3 .rw3-ctl{display:flex; flex-wrap:nowrap; margin:0; gap:3px; white-space:nowrap;}
 .mc3-row3 .rw3-ctl select, .mc3-row3 .rw3-ctl .rw3-n{position:absolute; left:8px; top:calc(var(--card-full-w) * 1.25 - 54px); z-index:2; max-width:70px; height:22px !important; min-height:0 !important; background:var(--surface-2); border-radius:6px;}
 #pk1MapCardsOverlay .mc3-row3 .rw3-ctl .rw3-n input{height:18px !important; min-height:0 !important; padding:0 2px !important; width:2.6em; margin:0;}
@@ -16347,8 +16349,7 @@ html .fxb.fxb-dk > .fxb-spill{background:radial-gradient(ellipse at 50% 30%, var
 .mc3-carry{margin:0 0 8px; width:260px;}
 .mc3-off > summary{cursor:pointer; font-weight:800; min-height:28px;}
 .mc3-off[open] > summary{margin-bottom:8px;}
-.ui19-sk.is-soon{border-style:dashed; opacity:.85;}
-@media (max-width:560px){ .mc3-row3 .rw3-chk{font-size:0; gap:0;} .mc3-row3 .rw3-chk::after{content:'🎁'; font-size:14px;} .mc3-row3 .ui37-yn-b{padding:4px 5px;} .pk1-mc-overlay .ui37-tile .ui37-pills, .pk1-mc-overlay .ui37-tile .rv2-pills{gap:1px;} .pk1-mc-overlay .ui37-tile .rv2-pills > *{padding-left:3px; padding-right:3px;} .pk1-mc-overlay .ui37-tile .ui37-pills > *{font-size:8.5px; padding:2px 1px; min-width:0; letter-spacing:-.2px;}
+@media (max-width:560px){ .mc3-row3 .ui37-yn-b{padding:4px 5px;} .pk1-mc-overlay .ui37-tile .ui37-pills, .pk1-mc-overlay .ui37-tile .rv2-pills{gap:1px;} .pk1-mc-overlay .ui37-tile .ui37-pills > *, .pk1-mc-overlay .ui37-tile .rv2-pills > *{min-width:0; padding-left:2px; padding-right:2px;}
   .pk1-mc-overlay .ui37-tile.ui39-tile{width:calc(50% - 5px); padding-left:2px; padding-right:2px;} .pk1-mc-overlay .ui39-list .ui37-row, .pk1-mc-overlay .mc3-off .ui37-row{gap:8px 10px;} }
 @media (max-width:560px){ .ui37-head{gap:6px 8px;} .ui37-map{white-space:normal;} .ui37-tile{border-radius:12px;} }
 /* #8 the fight's settings panel on a phone: a sheet under the top row, inside the screen (it opened off the left edge), scrolling */

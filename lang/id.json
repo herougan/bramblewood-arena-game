@@ -7423,7 +7423,7 @@
  "Greyed: not picked yet. Yes: stays on this map. No: not carried to this map.": "Abu-abu: belum dipilih. Ya: tetap di peta ini. Tidak: tidak dibawa ke peta ini.",
  "Not on this map ({n})": "Tidak di peta ini ({n})",
  "+ Carry a card": "+ Bawa kartu",
- "?, premieres on Map {n}": "?, tampil di Peta {n}",
  "On: {cards}": "Pada: {cards}",
- "Your Tutorial and starter deck cards. Map 0 carries them over.": "Kartu tutorial dan dek awal. Peta 0 membawanya."
+ "Your Tutorial and starter deck cards. Map 0 carries them over.": "Kartu tutorial dan dek awal. Peta 0 membawanya.",
+ "Shows as ? until Map {n}": "Tampil sebagai ? sampai Peta {n}"
 }

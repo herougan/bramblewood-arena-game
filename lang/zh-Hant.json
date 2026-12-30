@@ -7423,7 +7423,7 @@
  "Greyed: not picked yet. Yes: stays on this map. No: not carried to this map.": "灰色：尚未挑選。是：留在此地圖。否：不帶到此地圖。",
  "Not on this map ({n})": "不在此地圖（{n}）",
  "+ Carry a card": "+ 帶入一張卡",
- "?, premieres on Map {n}": "?，在地圖 {n} 首次登場",
  "On: {cards}": "所在卡牌：{cards}",
- "Your Tutorial and starter deck cards. Map 0 carries them over.": "教學與起始牌組的卡牌。地圖 0 會沿用它們。"
+ "Your Tutorial and starter deck cards. Map 0 carries them over.": "教學與起始牌組的卡牌。地圖 0 會沿用它們。",
+ "Shows as ? until Map {n}": "到地圖 {n} 前顯示為 ?"
 }
