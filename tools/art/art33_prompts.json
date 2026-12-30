@@ -1,12 +1,25 @@
 {
  "bg-m1": {
+  "note": "redo after review: a of two tries (morning, poppies)",
   "pick": true,
-  "prompt": "Pixel art eye-level landscape of a forest edge at early morning, old oaks and bramble hedges, a distant mossy castle wall and soft rolling woods. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, moss green and bark brown with berry red, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
+  "prompt": "Pixel art eye-level landscape of a sunny forest edge in bright morning light, two framing old oaks, a mossy ruined castle tower in the distance, open green meadow with a few red poppies, pale blue sky. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, fresh bright leaf green and warm cream with poppy red, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "size": "344x192"
  },
  "bg-m11": {
   "pick": true,
   "prompt": "Pixel art eye-level landscape of the broken crown of a volcanic peak, lava streams, black crags and a smoky crimson sky. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, black basalt and crimson with lava orange, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
+  "pulled": true,
+  "size": "344x192"
+ },
+ "bg-m1_a": {
+  "pick": false,
+  "prompt": "Pixel art eye-level landscape of a sunny forest edge in bright morning light, two framing old oaks, a mossy ruined castle tower in the distance, open green meadow with a few red poppies, pale blue sky. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, fresh bright leaf green and warm cream with poppy red, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
+  "pulled": true,
+  "size": "344x192"
+ },
+ "bg-m1_b": {
+  "pick": false,
+  "prompt": "Pixel art eye-level landscape of a cheerful open meadow on a bright sunny morning, leafy oak trees framing both sides, a small mossy stone ruin ahead, red poppies in light green grass, clear blue sky with white clouds. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, light spring green and sky blue with poppy red, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
@@ -338,6 +351,12 @@
  "floor-m4_a": {
   "pick": false,
   "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, flat cracked cave stone with irregular natural fissures across it. Faintly glowing blue crystals and small stalagmites casting soft light only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, deep slate grey and blue with cyan glow, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
+  "pulled": true,
+  "size": "344x192"
+ },
+ "floor-m4_b": {
+  "pick": false,
+  "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, rough natural bedrock of a cavern, irregular cracks and worn patches. Low crystal clusters with faint cyan light and broken rocks only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, stone grey and slate blue with cyan glow, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
   "pulled": true,
   "size": "344x192"
  },
