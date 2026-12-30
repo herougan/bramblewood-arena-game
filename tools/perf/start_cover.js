@@ -25,6 +25,9 @@ const PATHS = {
   low: {w: 1366, init: DONE + "localStorage.setItem('bramblewood_fx_level','low');", go: returning},
   dark: {w: 390, init: DONE, dark: true, go: returning},
   resume: {w: 390, init: DONE, go: async (pg, cdp)=>{ await wait(pg, 6000); await pg.evaluate("switchTab('play'); startConquestMatch('m1','0-2')"); await wait(pg, 5000); await cdp.send('Profiler.takePreciseCoverage'); await pg.reload(); await wait(pg, 8000); }}, // only what the reload runs counts
+  // data-dependent: whatever card is on a start screen (the splash's fan, Home's next fight, the hand) must draw from hot functions
+  tiles: {w: 390, init: DONE, go: async pg=>{ await wait(pg, 7000); await pg.evaluate("Object.values(getCardDefs()).forEach(d=>{ if(!d) return; for(const o of [{}, {inPlay: true}]) cardTileHTML(d, o); try{ detailCardHTML(d, {}); }catch(e){} holoClass(d); })"); }},
+  veteran: {w: 390, init: DONE, go: async pg=>{ await wait(pg, 6000); await pg.evaluate("FEATURE_SPOTS.forEach(s=>{ try{ unlockFeature(s.key); }catch(e){} })"); await pg.reload(); await returning(pg); }},
   signed: {w: 390, signed: true, go: returning}, signedDesk: {w: 1366, signed: true, go: returning},
 };
 (async()=>{

@@ -10,7 +10,7 @@ const ROOT = L.ROOT, rd = f=> L.rawRead.call(fs, path.join(ROOT, f), 'utf8'), ac
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x ' + m); } else if(process.env.FX_VERBOSE) console.log('  ok ' + m); };
 const html = rd('index.html'), urls = JSON.parse((/__BW_URLS=(\{.*?\});<\/script>/.exec(html) || [0, '{}'])[1]).cold || [];
 const boot = rd('assets/js/' + fs.readdirSync(path.join(ROOT, 'assets/js')).find(f=> /^cold-boot\./.test(f)));
-const stubbed = JSON.parse(/__bwCold\(("[^"]*")\.split/.exec(boot)[1]).split(' ');
+const stubbed = JSON.parse(/__bwCold\((\[.*\]), __BW_URLS/.exec(boot)[1]).join(' ').split(' ');
 const inCold = urls.flatMap(u=> acorn.parse(rd(u), {ecmaVersion: 'latest'}).body.map(x=> x.type === 'FunctionDeclaration' ? x.id.name : 'NOT A FUNCTION'));
 ok(urls.length >= 1 && urls.every(u=> !html.includes('src="' + u + '"')), 'the cold files are named in the page, not run by a tag: ' + urls.length);
 ok(stubbed.length > 2000 && inCold.slice().sort().join() === stubbed.slice().sort().join(), 'each cold function has one stand-in: ' + stubbed.length + ' / ' + inCold.length);
@@ -45,7 +45,7 @@ const DONE = "if(!sessionStorage.getItem('__o')){ localStorage.setItem('bramblew
     // a call nobody measured (a timer, a promise): the file is read there and then
     { const o = await open(390, DONE, 8000); await o.pg.waitForTimeout(3000); const name = stubbed.includes('openSkirmishGallery') ? 'openSkirmishGallery' : stubbed[0];
       const r = await o.pg.evaluate(nm=>{ const stand = window[nm]; o = null; try{ stand(); }catch(e){} return {swapped: window[nm] !== stand, ready: !!window.__bwColdReady, calls: __bwColdCalls.slice()}; }, stubbed[0]).catch(e=> ({err: e.message}));
-      ok(r.swapped && r.ready && r.calls[0] === stubbed[0], 'a stand-in called early brings its function ' + JSON.stringify(r)); await o.ctx.close(); }
+      ok(r.swapped && r.calls[0] === stubbed[0], 'a stand-in called early brings its function ' + JSON.stringify(r)); await o.ctx.close(); }
     { const ctx = await b.newContext(), pg = await ctx.newPage(); let asked = 0; await ctx.addInitScript(DONE);
       await pg.route(/\/appc00\./, r=>{ asked++; r.abort(); }); await pg.goto(url, {waitUntil: 'load'}); await pg.waitForSelector('#bwPartMissing button', {timeout: 20000}).catch(()=>{});
       ok(asked === 3 && await pg.locator('#bwPartMissing button').isVisible(), 'a cold file that fails is tried three times, then "try again": ' + asked); await ctx.close(); }

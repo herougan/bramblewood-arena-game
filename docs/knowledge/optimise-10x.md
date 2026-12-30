@@ -44,3 +44,13 @@ Owner 12-30 19:06. Read 2026-12-30 (search extracts).
 - **New tables are not reachable by the game until they get an explicit grant**: the default for new projects since 2026-05-30, enforced on existing ones on 2026-10-30. So every proposal states its grants, and a dump must keep them (no `--no-acl` for public). https://supabase.com/changelog/45329
 - A free project with little activity over 7 days is paused; a paused one can be restored for 90 days, afterwards only its backup file. https://supabase.com/docs/guides/platform/free-project-pausing
 
+
+## Start part first, the rest behind it (searched 2026-12-31, OPT5; titles and links only, pages not read)
+- Code splitting: https://web.dev/articles/reduce-javascript-payloads-with-code-splitting · V8 code caching: https://v8.dev/blog/code-caching-for-devs
+- Deferring CSS: https://web.dev/articles/defer-non-critical-css · fetch priority: https://web.dev/articles/fetch-priority
+- Not found: a source for holding and replaying taps in a page without a framework; the design below rests on our own tests (tests/opt5).
+
+## Measured here (OPT5 step 1-2)
+- Start paths (tools/perf/start_cover.js: first visit, return, resume, signed in, 390 / 1366, zh, reduced motion, effects low, every card tile) leave about 3,700 top-level app functions unrun: about 2.8 of 3.7 MB of function text. Inside the effect modules and engine much is unrun too, but they are whole modules.
+- A stand-in that reads its file synchronously keeps return values right; a queue would not. It costs a long task (up to seconds on a slow line), so coverage has to include data-dependent drawing (every card) and a veteran save.
+- Cold files: 4 put a one-line fix at 238 kB (brotli), over the 200 kB budget; 6 give 189 kB.

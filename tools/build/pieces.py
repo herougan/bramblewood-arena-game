@@ -92,11 +92,11 @@ def app_tags(app_min, build_tag, others, js_asset, root):
     with open(root + "tests/lib/built-order.json", "w", encoding="utf-8") as f:
         f.write('{"files":%s,"order":[\n' % json.dumps(names))
         f.write(",\n".join(json.dumps(x) for x in d["order"]) + "\n]}\n")
-    if d["cold"]:
-        boot = js_asset("cold-boot", open(root + "tools/build/cold_boot.js", encoding="utf-8").read() + "__bwCold(%s.split(' '), __BW_URLS.cold);\n" % json.dumps(" ".join(d["cold"])))
+    if cold:
+        boot = js_asset("cold-boot", open(root + "tools/build/cold_boot.js", encoding="utf-8").read() + "__bwCold(%s, __BW_URLS.cold);\n" % json.dumps([" ".join(x) for x in d["cold"] if x], separators=(",", ":")))
         build_tag = build_tag.replace('};</script>', ',"cold":%s};</script><style>.bw-held{opacity:.65;cursor:progress}</style>' % json.dumps(cold))
         tags.insert(0, tag(boot))
-    print("cold functions: %d in %d files" % (len(d["cold"]), len(cold)))
+    print("cold functions: %d in %d files" % (sum(len(x) for x in d["cold"]), len(cold)))
     return build_tag, tags
 
 

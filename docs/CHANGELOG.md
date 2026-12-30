@@ -1,3 +1,7 @@
+## 2026-12-31 Package OPT5 (steps 1-2): the start part first
+- **Players:** the functions no start screen runs (3,700, about 2.8 MB of script) arrive after the first screen. A tap outside the front screen made before they are in is shown pressed and happens when they are.
+- **Numbers:** script read at start 10.15 -> 7.42 MB; first download 3.23 MB (same); one-line fix at most 189 kB (brotli).
+- **Code:** `tools/build/cold.json` (measured by `tools/perf/start_cover.js --merge`), `chunk_app.js` writes `appc*` files, `cold_boot.js` loads them and stands in for them; test `tests/opt5-2026-12-31.js`.
 ## 2026-12-30 Package OPT1: a lighter start (owner 19:06, optimisation)
 - **Players:** nothing looks or plays differently; admin review tables, the PRO fights and the Effects library are no longer in your download (app script 7.37 MB -> 6.56 MB).
 - **Pieces (O3, O7):** cards and large tables are data files read as JSON; engine, effects, texts, screens, styles and libraries are files of their own, the app's functions spread over 12. A one-line fix in an app function now downloads about 145 kB (brotli) instead of about 2.2 MB. Script read at start 10.96 -> 10.15 MB; the very first download grew 3.12 -> 3.23 MB and asks for about 40 more files (many small files compress a little worse). A missing piece shows "Part of the game did not load." with Try again.
