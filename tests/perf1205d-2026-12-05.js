@@ -14,7 +14,7 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x'
 
 const A = rd('arena_app.js'), E = rd('bramblewood-fx-e.js'), ASM = rd('assemble_arena.py'), T = rd('arena_template.html');
 ok(/PERF1205d/.test(ASM) && /assets\/js\//.test(ASM) && /strip_js.js/.test(ASM) && !/minify-identifiers/.test(ASM), 'the assembler strips and externalises, without renaming');
-ok(/function mapCanvasGap\(\)/.test(A) && /mapCanvasGap\(\) - 3/.test(A) && /mapCanvasGap/.test(E) && /mapCovered\(\)/.test(E), 'both canvases ask mapCanvasGap / mapCovered');
+ok(/function mapCanvasGap\(\)/.test(A) && /mapCanvasGap\(\) - 14/.test(A) /* bwDrawSoon, one frame for both (2026-12-31, LAG5) */ && /mapCanvasGap/.test(E) && /mapCovered\(\)/.test(E), 'both canvases ask mapCanvasGap / mapCovered');
 ok(/__bwEngineText/.test(T) && /await buildWorkerBlobURL\(\)/.test(A), 'the simulator asks for its engine text through the lazy loader');
 ok(/assets\/js\/\(\.\*\)/.test(rd('vercel.json')) && /assets\/js/.test(rd('tools/merge/check_build_pair.sh')), 'vercel.json caches assets/js forever; check_build_pair names it');
 ok(/Package PERF1205d/.test(rd('docs/CHANGELOG.md')) && /tests\/perf1205d-2026-12-05\.js/.test(rd('tests/run-all.sh')) && /PERF1205d/.test(rd('docs/perf-2026-12-05.md')), 'CHANGELOG, run-all.sh, the record');
