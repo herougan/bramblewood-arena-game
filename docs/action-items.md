@@ -12,6 +12,7 @@ Open items only: one short line each, with its package id, under the roadmap mil
 - [ ] Wave 1 (running): NAVMAP2, MAPCARDS3, FIRSTHOUR1, BALROAD17 part 1. Wave 2: BATTLE3, EXBAL2 -> EXLOOK2, SKILLS2, DESIGNS5. Wave 3: TRANSIT1, MATERIA2, ART33, PERFPACK1, NETSTAY1, COLLECT1, JOURNEY1, NAMES2, DUNGEONQ1.
 - [x] PERFLOAD1 (12-25, 4 rounds each, previous live / live now / next release, median ms): reload at normal speed 390: 2074 / 1996 / 1954, 1366: 2326 / 2322 / 1882; at 4x slowdown 390: 6264 / 6766 / 5076, 1366: 8050 / 7925 / 8091. Loading did not get slower.
 - [x] FACTIONKIT1-2: applied to the live row 12-30 11:49 with the owner's yes (12-25 23:41); backup card_overrides_backup_factionkit1_20261225.
+- [ ] BATTLE3-a (seen on the BATTLE3 sheet, older than it): the poison goo at a unit's foot covers its attack and health numbers; it should stay behind the plates.
 - [ ] BATCHFIX3 (joint run 12-25 23:10 on the batch): keywords-2026-10-14e ("wither: short text"), audit2 (budget.json app size), storysafe1 fail; fix before the release candidate.
 - [x] PLAYTEST1 (12-25, branch playtest1): ten SIMULATED players on the real page (not real feedback); nobody got past Map 1, partly the script's own fault: docs/design/playtest1-2026-12-25.md. Fixes: PT1-1 to PT1-10.
 - [ ] PT1-1 (high, balance; simulated evidence): Map 1 against an unedited starting deck: 1-5 wins 8.5% (target 40), 1-3 36.5%, 1-4 32% (targets 85, 80). Measure with a second "starting deck, no edits" reference and tune 1-3 to 1-5 to at least half the target (`CONQUEST_MAPS`).
