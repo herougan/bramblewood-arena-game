@@ -25686,14 +25686,19 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=d1900b5800", "es": "assets/lang/es.js?v=1eb7101efb", "fr": "assets/lang/fr.js?v=d91d42c40b", "id": "assets/lang/id.js?v=731a88fd80", "it": "assets/lang/it.js?v=eae57d140e", "ja": "assets/lang/ja.js?v=fa7a3979c1", "ko": "assets/lang/ko.js?v=0b104cc3cc", "pt": "assets/lang/pt.js?v=521245cd71", "ta": "assets/lang/ta.js?v=43c5dae1ce", "tl": "assets/lang/tl.js?v=81bc358ef0", "zh-Hans": "assets/lang/zh-Hans.js?v=eebbf368e9", "zh-Hant": "assets/lang/zh-Hant.js?v=44dec94731"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=026aad5445", "es": "assets/lang/es.js?v=cb4b544d8e", "fr": "assets/lang/fr.js?v=df136995d1", "id": "assets/lang/id.js?v=9ffd7c31b4", "it": "assets/lang/it.js?v=4da531b6fa", "ja": "assets/lang/ja.js?v=4e93ec745e", "ko": "assets/lang/ko.js?v=a13fe7744d", "pt": "assets/lang/pt.js?v=bf6223d9f0", "ta": "assets/lang/ta.js?v=aba9345cc4", "tl": "assets/lang/tl.js?v=de105c231f", "zh-Hans": "assets/lang/zh-Hans.js?v=a45cc1e11a", "zh-Hant": "assets/lang/zh-Hant.js?v=1594916384"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
 const originals = new WeakMap();
 const wroteAttr = new WeakMap();
 const wrote = new WeakMap();
-function load(){ try{ const v = localStorage.getItem(KEY); return LANGS.some(l=> l.code===v) ? v : 'en'; }catch(e){ return 'en'; } }
+const FRESH = (()=>{ try{ return !Object.keys(localStorage).some(k=> /^bramblewood_/.test(k)); }catch(e){ return false; } })();
+function browserLang(list){
+  for(const t of list || []){ const x = String(t).toLowerCase(), c = /^zh/.test(x) ? (/hant|tw|hk|mo/.test(x) ? 'zh-Hant' : 'zh-Hans') : x.split('-')[0].replace(/^fil$/, 'tl').replace(/^in$/, 'id'); if(LANGS.some(l=> l.code === c)) return c; }
+  return 'en';
+}
+function load(){ try{ const v = localStorage.getItem(KEY); return LANGS.some(l=> l.code===v) ? v : FRESH ? browserLang(navigator.languages || [navigator.language]) : 'en'; }catch(e){ return 'en'; } }
 function fill(s, vars){ return vars ? String(s).replace(/\{(\w+)\}/g, (m, k)=> vars[k] != null ? vars[k] : m) : s; }
 function i18(english, vars){
   if(lang !== 'en' && pack){
@@ -26482,7 +26487,7 @@ const TEXT =  {
   "results.mvp-damage": "· MVP {v1} {v2} ({mvpDamage} damage)",
   "results.watch-the-fight": "▶ Watch the fight",
   "dialog.no-saved-async-arena-match-found": "No saved Async Arena match found.",
-  "toast.picking-up-your-unfinished-match-where": "▶️ Picking up your unfinished match where you left off.",
+  "toast.picking-up-your-unfinished-match-where": "▶️ Back in your fight, at round {n}. A round you left midway starts over.",
   "toast.the-tutorial-marker-can-t-require": "The tutorial marker can’t require anything.",
   "toast.that-would-make-a-loop-already": "That would make a loop: {name} already comes after {name2}.",
   "toast.no-longer-unlocks": "✂ no longer unlocks",
@@ -30364,7 +30369,7 @@ const TEXT =  {
   "ui.sliptxt1-short": "Swings and triggers fail {n}%",
   "ui.brunlock2-new": "New bramble: {name}",
   "ui.brunlock2-lock": "Beat Map {n}'s last fight to unlock",
-  "ui.s1l-m0e": "Shrike's Vanguard fights in Spring Rain. Every unit heals 2 a round. Small cuts mend free.",
+  "ui.s1l-m0e": "Payday at Shrike's Vanguard! 1 Lumber a side every 2 rounds. Spend yours before they do.",
   "ui.s1l-m1a": "Thistlewood keeps odd hours. Day, night, day, night, then Twilight, and everyone's awake.",
   "ui.s1l-m2a": "Lovely clover, terrible sky. From round 2, lightning strikes one unit on each side.",
   "ui.s1l-m3a": "Every crab here wears its savings. Armor trims swings, arrows and spits. Magic walks past.",
@@ -31600,7 +31605,14 @@ const TEXT =  {
   "ui.rank2-month": "New month: {a} to {b}",
   "ui.rank2-month-place": "New month: {a} to new placement",
   "ui.rank2-live": "Ranked Live does not change your rank yet",
-  "ui.rb2-how-turns": "Each part has a turn limit. Run out and the run ends."
+  "ui.rb2-how-turns": "Each part has a turn limit. Run out and the run ends.",
+  "ui.fh1-drop-board": "Let go over the board to play this card.",
+  "ui.fh1-drop-wait": "The round is still playing. Try again in a moment.",
+  "ui.fh1-row-full": "No free slot for this card in your row.",
+  "results.fh1-early": "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.",
+  "results.fh1-close": "So close! Bring out your leader early: it fights every round it is on the field.",
+  "results.fh1-far": "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.",
+  "ui.fh1-speed-when": "⏩ Faster play opens when you win a skirmish on Map 1."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){

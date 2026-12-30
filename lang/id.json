@@ -1953,7 +1953,6 @@
  "Picked both": "Memilih keduanya",
  "Picked Hummingbirds": "Memilih Kolibri",
  "Picked Otters": "Memilih Berang-berang",
- "Picking up your unfinished match where you left off.": "Melanjutkan pertandinganmu yang belum selesai dari tempat terakhir.",
  "Pickpocket": "Copet",
  "Pike Lancer": "Ikan Pike Penombak",
  "Pill Bug": "Kutu bola",
@@ -7411,5 +7410,14 @@
  "Story so far": "Cerita sejauh ini",
  "Tap a moment to see it again.": "Ketuk satu momen untuk melihatnya lagi.",
  "Short scenes": "Adegan singkat",
- "It lies dark.": "Ia padam."
+ "It lies dark.": "Ia padam.",
+ "Let go over the board to play this card.": "Lepaskan di atas papan untuk memainkan kartu ini.",
+ "The round is still playing. Try again in a moment.": "Ronde masih berjalan. Coba lagi sebentar.",
+ "No free slot for this card in your row.": "Tidak ada slot kosong untuk kartu ini di barismu.",
+ "Faster play opens when you win a skirmish on Map 1.": "Permainan cepat terbuka saat kamu menang satu pertempuran kecil di Peta 1.",
+ "Back in your fight, at round {n}. A round you left midway starts over.": "Kembali bertarung, ronde {n}. Ronde yang ditinggal di tengah dimulai ulang.",
+ "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.": "Kamu kewalahan sejak awal. Mainkan satu kartu tiap ronde, dan taruh yang paling tangguh di depan kartu terkuat mereka.",
+ "So close! Bring out your leader early: it fights every round it is on the field.": "Hampir saja! Turunkan pemimpinmu lebih awal: ia bertarung tiap ronde selama di lapangan.",
+ "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "Kartumu nyaris tak sampai ke semak mereka. Unit tanpa lawan di depannya akan memukulnya: coba ujung barismu.",
+ "Payday at Shrike's Vanguard! 1 Lumber a side every 2 rounds. Spend yours before they do.": "Hari gajian di Vanguard Shrike! 1 Kayu per sisi tiap 2 ronde. Belanjakan milikmu sebelum mereka."
 }

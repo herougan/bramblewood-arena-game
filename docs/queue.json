@@ -3472,6 +3472,34 @@
    "updated": "2026-12-25T23:00:32",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "FIRSTHOUR1",
+   "kind": "package",
+   "branch": "firsthour1",
+   "worktree": "/home/claude/wt-firsthour1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-30T12:58:12",
+   "updated": "2026-12-30T12:58:12",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "BALROAD17A",
+   "kind": "package",
+   "branch": "map012",
+   "worktree": "/home/claude/wt-map012",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-30T14:05:15",
+   "updated": "2026-12-30T14:05:15",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

@@ -1952,7 +1952,6 @@
  "Picked both": "兩邊都選",
  "Picked Hummingbirds": "選了蜂鳥",
  "Picked Otters": "選了水獺",
- "Picking up your unfinished match where you left off.": "從你上次離開的地方繼續未完成的對局。",
  "Pickpocket": "扒竊",
  "Pike Lancer": "狗魚槍兵",
  "Pill Bug": "球潮蟲",
@@ -7411,5 +7410,14 @@
  "Story so far": "故事至今",
  "Tap a moment to see it again.": "點一個片段，重看一遍。",
  "Short scenes": "精簡場景",
- "It lies dark.": "牠暗著。"
+ "It lies dark.": "牠暗著。",
+ "Let go over the board to play this card.": "在戰場上放開即可打出這張牌。",
+ "The round is still playing. Try again in a moment.": "本回合還在進行，請稍後再試。",
+ "No free slot for this card in your row.": "你的這一排沒有位置放這張牌。",
+ "Faster play opens when you win a skirmish on Map 1.": "在地圖 1 贏得一場遭遇戰後，即可加速。",
+ "Back in your fight, at round {n}. A round you left midway starts over.": "回到戰鬥，第 {n} 回合。中途離開的回合會重新開始。",
+ "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.": "你很早就被壓垮了。每回合都出一張牌，並把最耐打的放在對方最強的牌對面。",
+ "So close! Bring out your leader early: it fights every round it is on the field.": "就差一點！早點讓領袖上場：只要在場上，每回合都會戰鬥。",
+ "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "你的卡牌幾乎沒能打到對方的荊棘叢。對面沒有敵人的單位會直接攻擊它：試試放在你這排的兩端。",
+ "Payday at Shrike's Vanguard! 1 Lumber a side every 2 rounds. Spend yours before they do.": "伯勞先鋒隊發薪日！每 2 回合每方得 1 木材。搶在他們前面花掉你的。"
 }

@@ -1,0 +1,108 @@
+locked.sh: waiting for the lock (locked [sim] 'bash /tmp/br17/fh.sh 0-2,0-4 4' pid 13391 since 12:45:04 in /home/claude/wt-balroad17 )...
+locked.sh: holding the lock [sim]
+1-3 base         map 75  otters-start 36  hummingbirds-start 15
+1-3 noDash       map 75  otters-start 36  hummingbirds-start 15
+1-3 noRain       map 88  otters-start 81  hummingbirds-start 72
+1-3 D1           map 79  otters-start 33  hummingbirds-start 19
+1-3 D2 noDash    map 82  otters-start 48  hummingbirds-start 26
+1-4 base         map 78  otters-start 30  hummingbirds-start 13
+1-4 noDash       map 78  otters-start 32  hummingbirds-start 14
+1-4 noRain       map 81  otters-start 65  hummingbirds-start 56
+1-4 D1           map 88  otters-start 35  hummingbirds-start 22
+1-4 D2 noDash    map 85  otters-start 51  hummingbirds-start 24
+2-5 noCrab       map 41  otters 11  hummingbirds 20
+2-5 base         map 40  otters 11  hummingbirds 20
+2-5 noShellUp    map 46  otters 14  hummingbirds 25
+2-5 noTide       map 40  otters 18  hummingbirds 18
+0-4 noSnap       map 35  otters 33  hummingbirds 18
+0-4 noLumber     map 34  otters 34  hummingbirds 22
+0-2 noRain       map 100  otters 100  hummingbirds 99
+0-2 noR hq12     map 100  otters 100  hummingbirds 99
+0-2 noR hq18     map 100  otters 100  hummingbirds 99
+0-2 noR hq24     map 100  otters 100  hummingbirds 99
+0-4 noR hq10     map 78  otters 82  hummingbirds 64
+0-4 noR hq16     map 70  otters 79  hummingbirds 62
+0-4 noR hq20     map 70  otters 79  hummingbirds 62
+0-4 noR hq30     map 70  otters 79  hummingbirds 62
+0-3 noR hq28     map 96  otters 96  hummingbirds 96
+0-3 noR hq40     map 96  otters 96  hummingbirds 96
+1-3 noR hq14     map 88  otters-start 81  hummingbirds-start 72
+1-3 noR hq20     map 94  otters-start 82  hummingbirds-start 73
+1-3 noR hq30     map 95  otters-start 87  hummingbirds-start 77
+1-4 noR hq12     map 81  otters-start 65  hummingbirds-start 56
+1-4 noR hq18     map 86  otters-start 79  hummingbirds-start 66
+1-5 h7 A         map 39  otters-start 21  hummingbirds-start 14  otters 40  hummingbirds 49
+1-5 h7 B         map 37  otters-start 21  hummingbirds-start 8  otters 43  hummingbirds 43
+1-5 h7 C         map 49  otters-start 21  hummingbirds-start 19  otters 50  hummingbirds 53
+2-5 noFog        map 26  otters 9  hummingbirds 15
+2-5 noTide noFog map 18  otters 11  hummingbirds 11
+2-5 noTide noSU  map 43  otters 17  hummingbirds 25
+0-2 E2           map 99  otters 99  hummingbirds 95
+0-2 E1           map 99  otters 97  hummingbirds 94
+0-4 F1           map 56  otters 65  hummingbirds 36
+0-4 F2           map 50  otters 48  hummingbirds 38
+0-3 G2 dry       map 92  otters 94  hummingbirds 92
+2-5 H1 noTide    map 11  otters 5  hummingbirds 13
+0-3 G1 rain      map 71  otters 68  hummingbirds 47
+2-5 H3 noTide    map 16  otters 12  hummingbirds 8
+2-5 H1           map 9  otters 2  hummingbirds 5
+1-5 C op1        map 62  otters-start 34  hummingbirds-start 22  otters 57  hummingbirds 56
+2-5 H3           map 9  otters 2  hummingbirds 7
+1-4 dry          map 81  otters-start 65  hummingbirds-start 56  otters 85  hummingbirds 83
+1-5 C sh0        map 52  otters-start 23  hummingbirds-start 21  otters 52  hummingbirds 56
+1-3 restless     map 87  otters-start 86  hummingbirds-start 61  otters 92  hummingbirds 90
+0-2 b2d2         map 93  otters 85  hummingbirds 43
+0-2 b4->mn       map 96  otters 90  hummingbirds 54
+0-2 w4->tr       map 85  otters 76  hummingbirds 36
+1-4 midsummer    map 78  otters-start 68  hummingbirds-start 56  otters 89  hummingbirds 80
+0-3 G3           map 74  otters 71  hummingbirds 42
+1-5 J2           map 39  otters-start 15  hummingbirds-start 8  otters 40  hummingbirds 42
+1-5 J1           map 36  otters-start 17  hummingbirds-start 7  otters 39  hummingbirds 36
+2-5 K1           map 33  otters 24  hummingbirds 22
+1-5 J3           map 54  otters-start 30  hummingbirds-start 18  otters 62  hummingbirds 51
+2-5 K3           map 23  otters 7  hummingbirds 16
+2-5 K2           map 32  otters 18  hummingbirds 20
+2-5 K1 noTide    map 28  otters 20  hummingbirds 17
+2-5 K4           map 25  otters 10  hummingbirds 15
+2-5 midsummer    map 38  otters 27  hummingbirds 14
+0-2 W0           map 88  otters 78  hummingbirds 37
+0-2 W1           map 93  otters 86  hummingbirds 40
+0-2 W2           map 92  otters 84  hummingbirds 41
+2-5 K1 mids      map 28  otters 25  hummingbirds 8
+2-5 K1 mids+fog  map 23  otters 18  hummingbirds 18
+2-5 K5           map 16  otters 7  hummingbirds 11
+2-5 K6           map 13  otters 6  hummingbirds 10
+2-5 K7           map 12  otters 5  hummingbirds 8
+2-5 K8           map 5  otters 2  hummingbirds 7
+1-5 C3 sh0       map 43  otters-start 21  hummingbirds-start 11  otters 51  hummingbirds 41
+0-2 S4           map 92  otters 89  hummingbirds 53
+2-5 S1           map 42  otters 11  hummingbirds 31
+1-5 C4 sh0       map 25  otters-start 8  hummingbirds-start 7  otters 26  hummingbirds 25
+2-5 S3           map 44  otters 22  hummingbirds 23
+2-5 S2           map 37  otters 12  hummingbirds 24
+2-5 S5           map 41  otters 35  hummingbirds 19
+2-5 S4           map 37  otters 25  hummingbirds 24
+0-4 F3 dry       map 61  otters 62  hummingbirds 37
+0-2 P            map 95  otters 90  hummingbirds 52
+1-5 A4 sh0 h6    map 37  otters-start 23  hummingbirds-start 15  otters 36  hummingbirds 32
+1-5 A3 sh0 h6    map 43  otters-start 27  hummingbirds-start 16  otters 39  hummingbirds 39
+2-5 L2           map 23  otters 4  hummingbirds 18
+2-5 L1           map 25  otters 9  hummingbirds 9
+2-5 L4           map 25  otters 6  hummingbirds 13
+2-5 L3           map 38  otters 9  hummingbirds 20
+2-5 L3 tideonly  map 28  otters 6  hummingbirds 21
+2-5 L3 spout+fog map 45  otters 23  hummingbirds 29
+2-5 L3 noTide    map 35  otters 14  hummingbirds 21
+0-4 F5           map 61  otters 64  hummingbirds 41
+0-4 F6           map 53  otters 49  hummingbirds 32
+0-4 F7           map 59  otters 58  hummingbirds 38
+2-5 base spout   map 47  otters 23  hummingbirds 25
+2-4 pick         map 70  otters 53  hummingbirds 37
+2-5 B0 spoutonly map 31  otters 23  hummingbirds 18
+2-5 B1 s+f       map 48  otters 30  hummingbirds 23
+2-5 B2 s+f       map 32  otters 15  hummingbirds 18
+2-5 B3 s+f       map 44  otters 22  hummingbirds 22
+2-5 B4           map 43  otters 24  hummingbirds 29
+2-5 now          map 46  otters 23  hummingbirds 25
+2-5 B5           map 45  otters 24  hummingbirds 28
+2-5 B6           map 42  otters 21  hummingbirds 21

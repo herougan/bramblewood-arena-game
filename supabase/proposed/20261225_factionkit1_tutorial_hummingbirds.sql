@@ -1,7 +1,7 @@
 -- 2026-12-25 (FACTIONKIT1, decision FACTIONKIT1-1): the Hummingbirds' three Base slots in the starting deck take their flying Base cards
 -- (Crimson Wing Duelist Cadet, Cobalt Talon Skirmisher, Violet Vane Fletcher; was Mosswing, Crimson Recruit, Cobalt Fledgling), as
 -- TUTORIAL_CFG_DEFAULT.starterHummingbirds in arena_app.js now reads. The live '__cfg:tutorial' row's cfg wins over the code default, so
--- until this runs live players keep the old slots. NOT applied: a starting-deck (reward) change waits for the owner's "apply it".
+-- until this runs live players keep the old slots. APPLIED 2026-12-30 11:49 SGT with the owner's yes (2026-12-25 23:41: "Sure to your humminbirds query"); checked: only starterHummingbirds changed.
 -- Pre-check (read-only): select data->'cfg'->'starterHummingbirds' from public.card_overrides where id = '__cfg:tutorial';
 --   expected {"mosswing-laborer": 1, "crimson-wing-recruit": 2, "cobalt-talon-fledgling": 2} (the code default before FACTIONKIT1).
 -- Rollback: update public.card_overrides o set data = b.data, updated_at = b.updated_at
