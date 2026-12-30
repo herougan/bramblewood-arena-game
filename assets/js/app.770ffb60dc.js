@@ -166,7 +166,7 @@ const IB_SVG = {
 let filterSheetCur = null;;
 var EMOJI_ATLAS = __BW_J.EMOJI_ATLAS;;
 var EMOJI_STYLE_KEY = 'bramblewood_emoji_style';;
-var EMOJI_SET_URLS = {"fluent": "assets/emoji/fluent.js?v=31d5d71269", "noto": "assets/emoji/noto.js?v=8b215d4df6", "twemoji": "assets/emoji/twemoji.js?v=8cb4b37e5b"};;
+var EMOJI_SET_URLS = {"fluent": "assets/emoji/fluent.js?v=4533df8387", "noto": "assets/emoji/noto.js?v=3474cb20f5", "twemoji": "assets/emoji/twemoji.js?v=349be93477"};;
 var EMOJI_SET_NAMES = {fluent:'Fluent', twemoji:'Twemoji', noto:'Noto Emoji', system:'System'};;
 var EMOJI_CREDITS = {
   fluent: 'Fluent Emoji graphics © Microsoft, MIT licence; flags Twemoji CC-BY 4.0.',
@@ -180,22 +180,26 @@ var EmojiStyle = (function(){
   const XHTML = 'http://www.w3.org/1999/xhtml';
   let active = false, data = null, re = null, urls = {}, observer = null, loading = {};
   const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-  let sheet = null, sheetLoading = {}, sheetImgs = {};
+  let sheet = null, sheetLoading = {}, sheetImgs = {}, asked = null;
+  const need = k=>{ const n = sheet.part[k]; if(!n || asked.has(n)) return; asked.add(n); const a = EMOJI_ATLAS[active], i = new Image();
+    i.onerror = ()=>{ const p = a.parts[n]; if(!p || !p.keys.length) return; a.miss = (a.miss || []).concat(p.keys); unwatch(); restore(); active = false; drop(); setSheet(null); apply(); }; i.src = a.parts[n].url; };
   const loadSheet = set=>{
     const a = EMOJI_ATLAS && EMOJI_ATLAS[set];
-    if(!a || !a.url || !a.keys || !a.keys.length) return Promise.reject(new Error('no sheet'));
+    if(!a || !a.parts || !a.parts.length) return Promise.reject(new Error('no sheet'));
     if(sheetLoading[set]) return sheetLoading[set];
     return (sheetLoading[set] = new Promise((res, rej)=>{
       const img = new Image(), t = setTimeout(()=> rej(new Error('timeout')), 15000);
       img.onload = ()=>{ clearTimeout(t); (img.decode ? img.decode().catch(()=>{}) : Promise.resolve()).then(()=>{ sheetImgs[set] = img; res(a); }); };
       img.onerror = ()=>{ clearTimeout(t); rej(new Error('load failed')); };
-      img.src = a.url;
+      img.src = a.parts[0].url;
+      if(a.parts[1]) setTimeout(()=>{ const i = new Image(); i.fetchPriority = 'low'; i.src = a.parts[1].url; }, 6000);
     }).catch(e=>{ sheetLoading[set] = null; throw e; }));
   };
   const sheetCss = a=>{
-    const W = a.w, H = a.h, c = a.cell, f = v=> +v.toFixed(4);
-    let css = `img.emo{background-image:url("${String(a.url).replace(/["\\\n]/g, '')}");background-size:${f(W / c * 100)}% ${f(H / c * 100)}%}`;
-    a.keys.forEach((k, i)=>{ const x = (i % a.cols) * a.pitch + a.pad, y = Math.floor(i / a.cols) * a.pitch + a.pad; css += `.e-${k}{background-position:${f(x / (W - c) * 100)}% ${H > c ? f(y / (H - c) * 100) : 0}%${a.off && a.off[k] ? `;--ox:${a.off[k][0]};--oy:${a.off[k][1]}` : ''}}`; });
+    const c = a.cell, f = v=> +v.toFixed(4); let css = '';
+    a.parts.forEach((p, n)=>{ const W = p.w, H = p.h;
+      css += `${n ? p.keys.map(k=> 'img.e-' + k).join() : 'img.emo'}{background-image:url("${String(p.url).replace(/["\\\n]/g, '')}");background-size:${f(W / c * 100)}% ${f(H / c * 100)}%}`;
+      p.keys.forEach((k, i)=>{ const x = (i % p.cols) * a.pitch + a.pad, y = Math.floor(i / p.cols) * a.pitch + a.pad; css += `.e-${k}{background-position:${f(x / (W - c) * 100)}% ${H > c ? f(y / (H - c) * 100) : 0}%${a.off && a.off[k] ? `;--ox:${a.off[k][0]};--oy:${a.off[k][1]}` : ''}}`; }); });
     return css;
   };
   const setSheet = a=>{
@@ -203,12 +207,12 @@ var EmojiStyle = (function(){
     if(!a){ if(st) st.remove(); sheet = null; return; }
     if(!st){ st = document.createElement('style'); st.id = 'bwEmojiAtlas'; document.head.appendChild(st); }
     st.textContent = sheetCss(a);
-    const miss = new Set(a.miss || []), idx = {};
-    a.keys.forEach((k, i)=>{ if(!miss.has(k)) idx[k] = i; });
-    sheet = {idx};
+    const miss = new Set(a.miss || []), idx = {}, part = {}; asked = new Set();
+    a.parts.forEach((p, n)=> p.keys.forEach((k, i)=>{ if(!miss.has(k)){ idx[k] = i; part[k] = n; } }));
+    sheet = {idx, part};
   };
   const loadStyle = set=> loadSheet(set).then(a=>{
-    const emoji = {}; a.keys.forEach(k=> emoji[k] = 1);
+    const emoji = {}; a.parts.forEach(p=> p.keys.forEach(k=> emoji[k] = 1));
     const miss = (a.miss || []).filter(k=> k in emoji);
     if(!miss.length) return {a, d: {vs: a.vs || [], emoji}};
     miss.forEach(k=> delete emoji[k]);
@@ -242,12 +246,12 @@ var EmojiStyle = (function(){
   };
   const imgFor = m=>{
     const k = keyOf(m), img = document.createElement('img'); img.alt = m; img.draggable = false;
-    if(sheet && sheet.idx[k] != null){ img.className = 'emoji tw-emoji emoji-' + active + ' emo e-' + k; img.src = BLANK; return img; }
+    if(sheet && sheet.idx[k] != null){ need(k); img.className = 'emoji tw-emoji emoji-' + active + ' emo e-' + k; img.src = BLANK; return img; }
     img.className = 'emoji tw-emoji emoji-' + active; img.decoding = 'sync'; img.src = srcOf(k); return img;
   };
   const imgHTML = m=>{
     const k = keyOf(m);
-    if(sheet && sheet.idx[k] != null) return `<img class="emoji tw-emoji emoji-${active} emo e-${k}" alt="${m}" draggable="false" src="${BLANK}">`;
+    if(sheet && sheet.idx[k] != null){ need(k); return `<img class="emoji tw-emoji emoji-${active} emo e-${k}" alt="${m}" draggable="false" src="${BLANK}">`; }
     return `<img class="emoji tw-emoji emoji-${active}" alt="${m}" draggable="false" decoding="sync" src="${srcOf(k)}">`;
   };
   const swapText = t=>{
@@ -1389,8 +1393,8 @@ const SPLASH_EFFECT_DEFS = [
 ];;
 const TYPE_HIDDEN = new Set(['Structure', 'King', 'Leader', 'Devil', 'Imp', 'Shadow', 'Misc', 'Materia', 'Equipment']);;
 const CARD_BACKINGS = {
-  unit:{art:'assets/backings/unit.png?v=abeeea9914', label:'Unit'}, structure:{art:'assets/backings/structure.png?v=fa7bb7985a', label:'Structure'},
-  castle:{art:'assets/backings/castle.png?v=370f4756c0', label:'Bramble'}, field:{art:'assets/backings/field.png?v=839bc42d48', label:'Field effect'},
+  unit:{art:'assets/backings/unit.png?v=d8f8e5b3c1', label:'Unit'}, structure:{art:'assets/backings/structure.png?v=96acb2db1d', label:'Structure'},
+  castle:{art:'assets/backings/castle.png?v=6d5e218927', label:'Bramble'}, field:{art:'assets/backings/field.png?v=1bc9b107b5', label:'Field effect'},
 };;
 window.bwCardBackClass = cardBackClass;;
 (function installCardBackings(){
@@ -1403,20 +1407,20 @@ window.bwCardBackClass = cardBackClass;;
   }catch(e){}
 })();;
 const CARD_FRAMES = {
-  unit:{art:'assets/frames/unit.png?v=c16a4a05fe'}, structure:{art:'assets/frames/structure.png?v=87dd1c4b03'},
-  castle:{art:'assets/frames/castle.png?v=7567d0f423'}, field:{art:'assets/frames/field.png?v=55c981e086'},
+  unit:{art:'assets/frames/unit.png?v=fad34cab54'}, structure:{art:'assets/frames/structure.png?v=3759cad6e4'},
+  castle:{art:'assets/frames/castle.png?v=0b752fa018'}, field:{art:'assets/frames/field.png?v=3f1f2a8df8'},
 };;
 const CARD_FRAME_HTML = '<i class="cframe-fx" aria-hidden="true"></i><i class="cframe" aria-hidden="true"></i><i class="cframe-orn" aria-hidden="true"></i>';;
 const CARD_ARCH_FRAMES = {
-  devilry:{a:{art:'assets/frames/a-devilry.png?v=2c4246b162'}, s:{art:'assets/frames/s-devilry.png?v=87f045b625'}},
-  grace:{a:{art:'assets/frames/a-grace.png?v=da3152f07c'}, s:{art:'assets/frames/s-grace.png?v=e35dbf7eca'}},
-  exile:{a:{art:'assets/frames/a-exile.png?v=024dc2b197'}, s:{art:'assets/frames/s-exile.png?v=ea24dfe0d9'}},
-  evolution:{a:{art:'assets/frames/a-evolution.png?v=bad502217b'}, s:{art:'assets/frames/s-evolution.png?v=35ad4dd1bc'}},
-  exiled:{a:{art:'assets/frames/a-exiled.png?v=547cf7e8c1'}, s:{art:'assets/frames/s-exiled.png?v=82eacde06f'}},
-  forgotten:{a:{art:'assets/frames/a-forgotten.png?v=53421e85f9'}, s:{art:'assets/frames/s-forgotten.png?v=9e9b6d4352'}},
-  ancient:{a:{art:'assets/frames/a-ancient.png?v=0af67aa942'}, s:{art:'assets/frames/s-ancient.png?v=045a4d6059'}},
-  outer:{a:{art:'assets/frames/a-outer.png?v=4baea448ae'}, s:{art:'assets/frames/s-outer.png?v=6f582542a8'}},
-  void:{a:{art:'assets/frames/a-void.png?v=b2a81d3048'}, s:{art:'assets/frames/s-void.png?v=942c074dff'}},
+  devilry:{a:{art:'assets/frames/a-devilry.png?v=26b9970422'}, s:{art:'assets/frames/s-devilry.png?v=378c9d39cb'}},
+  grace:{a:{art:'assets/frames/a-grace.png?v=7f6a03e7b1'}, s:{art:'assets/frames/s-grace.png?v=454422511d'}},
+  exile:{a:{art:'assets/frames/a-exile.png?v=ce69a00cd1'}, s:{art:'assets/frames/s-exile.png?v=a8875ae555'}},
+  evolution:{a:{art:'assets/frames/a-evolution.png?v=9fcb99de7d'}, s:{art:'assets/frames/s-evolution.png?v=a8c024c0d4'}},
+  exiled:{a:{art:'assets/frames/a-exiled.png?v=bce0333397'}, s:{art:'assets/frames/s-exiled.png?v=c8b26272fb'}},
+  forgotten:{a:{art:'assets/frames/a-forgotten.png?v=48a9ce2a42'}, s:{art:'assets/frames/s-forgotten.png?v=c6c4147529'}},
+  ancient:{a:{art:'assets/frames/a-ancient.png?v=3e3ca7b209'}, s:{art:'assets/frames/s-ancient.png?v=9cef176b71'}},
+  outer:{a:{art:'assets/frames/a-outer.png?v=930f843f9a'}, s:{art:'assets/frames/s-outer.png?v=4a231e7bb9'}},
+  void:{a:{art:'assets/frames/a-void.png?v=86c5b0a76f'}, s:{art:'assets/frames/s-void.png?v=db1de6c97d'}},
 };;
 (function installCardFrames(){
   try{
@@ -4721,17 +4725,17 @@ const DIALOGUE_SPEAKERS = {
   aurelia:    {name:'Matriarch Aurelia', card:'sunthroat-courier', icon:'🐦'},
   vesper:     {name:'Warlord Vesper', card:'crimson-wing-duelist-cadet', icon:'🐦'},
   whisper:    {name:'Whisper-of-Ash', card:'voidfeather-scout', icon:'🐦'},
-  otternarian:{name:'Brother Ripple, the otternarian', icon:'🦦', art:'assets/npc/otternarian.png?v=dbc73e7523'},
+  otternarian:{name:'Brother Ripple, the otternarian', icon:'🦦', art:'assets/npc/otternarian.png?v=3d10ea8d7e'},
   traveller:  {name:'The Wandering Traveller', card:'wandering-traveller', icon:'🧳'},
   peddler:    {name:'Old Cinder, the Ember Peddler', card:'quarry-mole', icon:'🏮'},
-  mole:       {name:'Pip, a lost mole', icon:'🐹', art:'assets/npc/mole.png?v=01647e4362'},
-  heron:      {name:'Old Heron Wade', icon:'🪶', art:'assets/npc/heron.png?v=b84651e097'},
+  mole:       {name:'Pip, a lost mole', icon:'🐹', art:'assets/npc/mole.png?v=6b5c4d4c51'},
+  heron:      {name:'Old Heron Wade', icon:'🪶', art:'assets/npc/heron.png?v=568f391633'},
   mouse:      {name:'Burdock the courier mouse',
-              icon:'🐭', art:'assets/npc/mouse.png?v=e3f60fc9db'},
-  beetle:     {name:'Sister Carapace', icon:'🪲', art:'assets/npc/beetle.png?v=f7ef8a0d37'},
-  frog:       {name:'Croaker, a pond warden', icon:'🐸', art:'assets/npc/frog.png?v=562596982e'},
-  hedgehog:   {name:'Thimble the hedgehog', icon:'🦔', art:'assets/npc/hedgehog.png?v=f4811b5832'},
-  golem:      {name:'Cobble, the Forge golem', icon:'🗿', art:'assets/npc/golem.png?v=2a1bc2b6f5'},
+              icon:'🐭', art:'assets/npc/mouse.png?v=e42aa1dd00'},
+  beetle:     {name:'Sister Carapace', icon:'🪲', art:'assets/npc/beetle.png?v=a6ceeb2a4d'},
+  frog:       {name:'Croaker, a pond warden', icon:'🐸', art:'assets/npc/frog.png?v=08b6f2cd34'},
+  hedgehog:   {name:'Thimble the hedgehog', icon:'🦔', art:'assets/npc/hedgehog.png?v=885debfbb8'},
+  golem:      {name:'Cobble, the Forge golem', icon:'🗿', art:'assets/npc/golem.png?v=5740e31454'},
 };;
 const DIALOGUES = {
   forge_cobble_intro: {lines:[
@@ -7683,27 +7687,27 @@ const BfPillTip = (()=>{
 document.addEventListener('click', e=>{ const p = e.target.closest && e.target.closest('.bf-pill, .cnp-fpill'); document.querySelectorAll('.bf-pill.open, .cnp-fpill.open').forEach(x=>{ if(x !== p){ x.classList.remove('open'); x.setAttribute('aria-expanded', 'false'); } }); if(p){ const on = !p.classList.contains('open'); p.classList.toggle('open', on); p.setAttribute('aria-expanded', String(on)); if(on) BfPillTip.show(p); else BfPillTip.hide(); } else BfPillTip.hide(); });;
 const FIELD2_BIOME = {quicksand:'desert'  , quietContemplation:'alpine'  , psychicDampener:'cave', lumberEvery:'forest', firstBlood:'ash', actions:'alpine', collapse:'alpine', midsummer:'desert', dusk:'cave', restless:'cave', awash:'water', lavaSpout:'ash', crushingDepths:'water', hail:'tundra', slippery:'tundra', canopy:'forest', undergrowth:'forest', tallGrass:'forest', glassStorm:'desert', haunted:'cave', landslide:'alpine'};;
 const FIELD_ART = {
-  darkness:{art:'assets/fields/darkness.png?v=8c2f61c840'}, pitch:{art:'assets/fields/pitch.png?v=7cb37b36e8'}, absolute:{art:'assets/fields/absolute.png?v=99bbfddcb1'},
-  gale:{art:'assets/fields/gale.png?v=459bcbdaef'}, wind:{art:'assets/fields/wind.png?v=b1f925816a'}, cloudy:{art:'assets/fields/cloudy.png?v=7b8add7e99'}, misty:{art:'assets/fields/misty.png?v=238712606c'},
-  night:{art:'assets/fields/night.png?v=e5a731f22f'}, twilight:{art:'assets/fields/twilight.png?v=60d886edbe'}, fullmoon:{art:'assets/fields/fullmoon.png?v=324a0b044b'},
-  rapids:{art:'assets/fields/rapids.png?v=fd4c9b3027'}, permatide:{art:'assets/fields/permatide.png?v=534c1c81a9'}, hightide:{art:'assets/fields/hightide.png?v=02ed2872e2'}, tidespout:{art:'assets/fields/tidespout.png?v=bec212bda8'},
-  swampfever:{art:'assets/fields/swampfever.png?v=ac34841c85'}, freezing:{art:'assets/fields/freezing.png?v=9b8ce1468d'}, frost:{art:'assets/fields/frost.png?v=79fad01121'}, frostbite:{art:'assets/fields/frostbite.png?v=8f3829558a'},
-  sandstorm:{art:'assets/fields/sandstorm.png?v=f9d6200fc8'}, scorching:{art:'assets/fields/scorching.png?v=087d94132d'}, scorched:{art:'assets/fields/scorched.png?v=8b446156d9'},
-  lavatide:{art:'assets/fields/lavatide.png?v=ca377356cc'}, petrify:{art:'assets/fields/petrify.png?v=0f0cd69b95'}, eruption:{art:'assets/fields/eruption.png?v=d4d62ef08e'},
-  surge:{art:'assets/fields/surge.png?v=a3a724ff03'}, mines:{art:'assets/fields/mines.png?v=c7be1c5030'}, rain:{art:'assets/fields/rain.png?v=3a6bd2899c'},
-  tide:{art:'assets/fields/tide.png?v=72afb122e0'}, landslide:{art:'assets/fields/landslide.png?v=349ad48245'}, consternation:{art:'assets/fields/consternation.png?v=95dee5c243'},
-  crushingdepths:{art:'assets/fields/crushingdepths.png?v=2a205a0e5b'}, rookrow:{art:'assets/fields/rookrow.png?v=6627a011d0'}, bishoppath:{art:'assets/fields/bishoppath.png?v=722ccd4bb1'},
-  mirage:{art:'assets/fields/mirage.png?v=c14404e913'}, canopy:{art:'assets/fields/canopy.png?v=b4046adf35'}, undergrowth:{art:'assets/fields/undergrowth.png?v=04f8fd0e5d'}, tallgrass:{art:'assets/fields/tallgrass.png?v=eede8aaa96'},
-  slippery:{art:'assets/fields/slippery.png?v=d4743fc10d'}, glassstorm:{art:'assets/fields/glassstorm.png?v=0c2886e48b'}, hail:{art:'assets/fields/hail.png?v=09221a4cbb'}, lavaspout:{art:'assets/fields/lavaspout.png?v=bac620256e'},
-  leylines1:{art:'assets/fields/leylines1.png?v=04c8df4dc8'}, leylines2:{art:'assets/fields/leylines2.png?v=9c5ade7e11'}, leylines3:{art:'assets/fields/leylines3.png?v=e578f99cca'}, haunted:{art:'assets/fields/haunted.png?v=9882d1fda0'},
-  sulphurfumes:{art:'assets/fields/sulphurfumes.png?v=befe627180'}, ashrain:{art:'assets/fields/ashrain.png?v=2494f69837'}, ashy:{art:'assets/fields/ashy.png?v=c7d4d3b3e1'}, arrowslits:{art:'assets/fields/arrowslits.png?v=d0d6f71d2d'},
-  awash:{art:'assets/fields/awash.png?v=09ae338c67'}, volcanoglow:{art:'assets/fields/volcanoglow.png?v=5dd2dee481'},
-  fogofwar:{art:'assets/fields/fogofwar.png?v=74f67d1653'}, wildfire:{art:'assets/fields/wildfire.png?v=682b7b0f0a'}, quicksand:{art:'assets/fields/quicksand.png?v=7d365b3760'}  , sporecloud:{art:'assets/fields/sporecloud.png?v=d72a1d3d84'}, thunderstorm:{art:'assets/fields/thunderstorm.png?v=a92bc85265'}, tangledroots:{art:'assets/fields/tangledroots.png?v=1fc41beb46'}, graspingbriars:{art:'assets/fields/graspingbriars.png?v=38b4c56b99'}, psychicdampener:{art:'assets/fields/psychicdampener.png?v=23af523fe8'}, timber:{art:'assets/fields/timberfair.png?v=84c454280d'}, lumberrush:{art:'assets/fields/lumberrush.png?v=a9a9400fac'}, midsummer:{art:'assets/fields/midsummer.png?v=07626d6f7a'},
-  dusk:{art:'assets/fields/dusk.png?v=48bfd50758'}, restless:{art:'assets/fields/restless.png?v=6378c2f445'}, firstblood:{art:'assets/fields/firstblood.png?v=43524e7a53'}, doubletime:{art:'assets/fields/doubletime.png?v=3036516831'}, collapse:{art:'assets/fields/collapse.png?v=9926305627'},
-  windfall:{art:'assets/fields/windfall.png?v=ec6e0154e7'}, seasons:{art:'assets/fields/seasons.png?v=e50f214249'}, quietcontemplation:{art:'assets/fields/quietcontemplation.png?v=4c400e9456'},
-  blindfury:{art:'assets/fields/blindfury.png?v=38763e8eec'}, hivechorus:{art:'assets/fields/hivechorus.png?v=1cf0e71671'}, risingtide:{art:'assets/fields/risingtide.png?v=8a6fae6117'}, secondburrow:{art:'assets/fields/secondburrow.png?v=b9d85c1a92'},
-  wildrage:{art:'assets/fields/wildrage.png?v=18ee6ff478'}, snowveil:{art:'assets/fields/snowveil.png?v=22f2078d6f'}, sandveil:{art:'assets/fields/sandveil.png?v=c1f7721861'}, restlessdead:{art:'assets/fields/restlessdead.png?v=3c3f3849d1'},
-  emberborn:{art:'assets/fields/emberborn.png?v=61cc89e132'}, siegetrain:{art:'assets/fields/siegetrain.png?v=7d09431748'}, venomglands:{art:'assets/fields/venomglands.png?v=32c16a6a33'}, skyambush:{art:'assets/fields/skyambush.png?v=cb89dbfdab'},
+  darkness:{art:'assets/fields/darkness.png?v=cf29adff7a'}, pitch:{art:'assets/fields/pitch.png?v=780c4fa802'}, absolute:{art:'assets/fields/absolute.png?v=545d05f10c'},
+  gale:{art:'assets/fields/gale.png?v=1844e83e30'}, wind:{art:'assets/fields/wind.png?v=9a4df2888c'}, cloudy:{art:'assets/fields/cloudy.png?v=48cf23f899'}, misty:{art:'assets/fields/misty.png?v=61309565e7'},
+  night:{art:'assets/fields/night.png?v=21f7ca6150'}, twilight:{art:'assets/fields/twilight.png?v=3a14e03155'}, fullmoon:{art:'assets/fields/fullmoon.png?v=3965988d08'},
+  rapids:{art:'assets/fields/rapids.png?v=8bdb99eecb'}, permatide:{art:'assets/fields/permatide.png?v=6ec96519ab'}, hightide:{art:'assets/fields/hightide.png?v=467585dd26'}, tidespout:{art:'assets/fields/tidespout.png?v=7b03d67912'},
+  swampfever:{art:'assets/fields/swampfever.png?v=c6464935d7'}, freezing:{art:'assets/fields/freezing.png?v=20b47c39db'}, frost:{art:'assets/fields/frost.png?v=ed6835b2c6'}, frostbite:{art:'assets/fields/frostbite.png?v=95c5e703cd'},
+  sandstorm:{art:'assets/fields/sandstorm.png?v=fa0b0aba90'}, scorching:{art:'assets/fields/scorching.png?v=85c6bf7c31'}, scorched:{art:'assets/fields/scorched.png?v=8b446156d9'},
+  lavatide:{art:'assets/fields/lavatide.png?v=0e460d28fa'}, petrify:{art:'assets/fields/petrify.png?v=cbacd8ede0'}, eruption:{art:'assets/fields/eruption.png?v=7dc0914bea'},
+  surge:{art:'assets/fields/surge.png?v=1dc83ff064'}, mines:{art:'assets/fields/mines.png?v=d3a2ca49df'}, rain:{art:'assets/fields/rain.png?v=a5e151480d'},
+  tide:{art:'assets/fields/tide.png?v=511230ca23'}, landslide:{art:'assets/fields/landslide.png?v=150f3bbf2a'}, consternation:{art:'assets/fields/consternation.png?v=bc88ea36b9'},
+  crushingdepths:{art:'assets/fields/crushingdepths.png?v=7003e073a6'}, rookrow:{art:'assets/fields/rookrow.png?v=a88fd02d17'}, bishoppath:{art:'assets/fields/bishoppath.png?v=435dfa68fe'},
+  mirage:{art:'assets/fields/mirage.png?v=6870bc1648'}, canopy:{art:'assets/fields/canopy.png?v=527b498fb0'}, undergrowth:{art:'assets/fields/undergrowth.png?v=7f5054cea4'}, tallgrass:{art:'assets/fields/tallgrass.png?v=0093d40bc7'},
+  slippery:{art:'assets/fields/slippery.png?v=fd29249619'}, glassstorm:{art:'assets/fields/glassstorm.png?v=8351d3b9ea'}, hail:{art:'assets/fields/hail.png?v=a1412b335b'}, lavaspout:{art:'assets/fields/lavaspout.png?v=54ec7fc9e7'},
+  leylines1:{art:'assets/fields/leylines1.png?v=4b5f3a8533'}, leylines2:{art:'assets/fields/leylines2.png?v=1a15587c83'}, leylines3:{art:'assets/fields/leylines3.png?v=581a659153'}, haunted:{art:'assets/fields/haunted.png?v=012ed8f566'},
+  sulphurfumes:{art:'assets/fields/sulphurfumes.png?v=8441c579fd'}, ashrain:{art:'assets/fields/ashrain.png?v=524ae0b827'}, ashy:{art:'assets/fields/ashy.png?v=503e671a6a'}, arrowslits:{art:'assets/fields/arrowslits.png?v=02b15a221c'},
+  awash:{art:'assets/fields/awash.png?v=9f299c6baa'}, volcanoglow:{art:'assets/fields/volcanoglow.png?v=d61a8f5e6d'},
+  fogofwar:{art:'assets/fields/fogofwar.png?v=74f67d1653'}, wildfire:{art:'assets/fields/wildfire.png?v=682b7b0f0a'}, quicksand:{art:'assets/fields/quicksand.png?v=b14bd7ac60'}  , sporecloud:{art:'assets/fields/sporecloud.png?v=d72a1d3d84'}, thunderstorm:{art:'assets/fields/thunderstorm.png?v=a92bc85265'}, tangledroots:{art:'assets/fields/tangledroots.png?v=59dc305d4c'}, graspingbriars:{art:'assets/fields/graspingbriars.png?v=81d0078976'}, psychicdampener:{art:'assets/fields/psychicdampener.png?v=ea931819c0'}, timber:{art:'assets/fields/timberfair.png?v=4e640e75f3'}, lumberrush:{art:'assets/fields/lumberrush.png?v=7c9b0190f8'}, midsummer:{art:'assets/fields/midsummer.png?v=07626d6f7a'},
+  dusk:{art:'assets/fields/dusk.png?v=5182748a3e'}, restless:{art:'assets/fields/restless.png?v=6378c2f445'}, firstblood:{art:'assets/fields/firstblood.png?v=43524e7a53'}, doubletime:{art:'assets/fields/doubletime.png?v=6d43c72e8d'}, collapse:{art:'assets/fields/collapse.png?v=10a1fc5ede'},
+  windfall:{art:'assets/fields/windfall.png?v=ec6e0154e7'}, seasons:{art:'assets/fields/seasons.png?v=bac0af58ab'}, quietcontemplation:{art:'assets/fields/quietcontemplation.png?v=e987467857'},
+  blindfury:{art:'assets/fields/blindfury.png?v=38763e8eec'}, hivechorus:{art:'assets/fields/hivechorus.png?v=718bc2da24'}, risingtide:{art:'assets/fields/risingtide.png?v=2be407df6a'}, secondburrow:{art:'assets/fields/secondburrow.png?v=8bc0b1c223'},
+  wildrage:{art:'assets/fields/wildrage.png?v=8ebc46ee4b'}, snowveil:{art:'assets/fields/snowveil.png?v=cd3043d650'}, sandveil:{art:'assets/fields/sandveil.png?v=c1f7721861'}, restlessdead:{art:'assets/fields/restlessdead.png?v=3c3f3849d1'},
+  emberborn:{art:'assets/fields/emberborn.png?v=8187eac0e7'}, siegetrain:{art:'assets/fields/siegetrain.png?v=ff6bf0b56a'}, venomglands:{art:'assets/fields/venomglands.png?v=e18a0d6b2d'}, skyambush:{art:'assets/fields/skyambush.png?v=d0a5170738'},
 };;
 FIELD_ART.funkyspores = FIELD_ART.sporecloud;; FIELD_ART.icefall = FIELD_ART.hail;;
 ['gatorchannels', 'stalactites', 'timberfall', 'mudflats', 'highbranches', 'desertchill'].forEach(k=>{ FIELD_ART[k] = {art:'art/fields/' + k + '.png'}; });;
@@ -9227,19 +9231,18 @@ setTimeout(function runLoader(){
   let pct = 0, shadersDone = false, closed = false;
   const add = (n, label)=>{ pct = Math.min(100, pct + n); if(fill) fill.style.width = pct.toFixed(0) + '%'; el.setAttribute('aria-valuenow', String(Math.round(pct))); if(label && stepEl) stepEl.textContent = label; maybeClose(); };
   const close = ()=>{ if(closed) return; closed = true; if(fill) fill.style.width = '100%'; el.classList.add('is-done'); setTimeout(()=> el.remove(), 500); try{ window.SplashStage && SplashStage.play(); }catch(e){} };
-  const t0 = performance.now();
-  function maybeClose(){ if(shadersDone && pct >= 50) setTimeout(close, Math.max(180, 700 - (performance.now() - t0))); }
+  let warm = false; try{ warm = localStorage.getItem('bw_loader_warm_v1') === '1'; }catch(e){}
+  function maybeClose(){ if(warm || (shadersDone && pct >= 50)) setTimeout(close, Math.max(0, 900 - performance.now())); }
+  if(warm) maybeClose();
   setTimeout(close, 8000);
   try{ (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(()=> add(10, 'Lettering the signposts…')); }catch(e){ add(10); }
   const shaderJob = (typeof shadersEnabled === 'function' && shadersEnabled() && ShaderM && ShaderM.precompile) ? ShaderM.precompile() : Promise.resolve(false);
   if(stepEl) stepEl.textContent = 'Lighting the lamps…';
-  shaderJob.then(()=>{ shadersDone = true; add(40, 'Painting the cards…'); }).catch(()=>{ shadersDone = true; add(40); });
-  const urls = [], laterMaps = [], firstMaps = new Set(['m1']);
-  try{ const last = loadLastMap(), main = mainConquestMaps(), i = main.findIndex(m=> last && m.id === last.map); if(last && last.map) firstMaps.add(last.map); if(i >= 0 && main[i + 1]) firstMaps.add(main[i + 1].id); }catch(e){}
+  shaderJob.then(ok=>{ shadersDone = true; if(ok) try{ localStorage.setItem('bw_loader_warm_v1', '1'); }catch(e){} add(40, 'Painting the cards…'); }).catch(()=>{ shadersDone = true; add(40); });
+  const urls = []; let firstMaps = new Set(['m1']); try{ firstMaps = new Set(nearMapIds()); }catch(e){}
   try{ const sp = splashArtURL(); if(sp && !/^data:/.test(sp)) urls.push(sp); }catch(e){}
-  try{ [...document.styleSheets].forEach(sh=>{ let rules = []; try{ rules = sh.cssRules || []; }catch(e){} [...rules].forEach(r=>{   let t; if(r.style && r.type === 1){ const pv = r.style.getPropertyValue('--map-art'); t = pv ? '--map-art:' + pv : ''; } else t = r.cssText || ''; if(t.indexOf('--map-art:') < 0) return; const mm = t.match(/--map-art:\s*url\(["']?([^"')]+)["']?\)/); if(!mm || /^data:/.test(mm[1])) return; const own = /\.map-theme-([a-z0-9]+)/.exec(r.selectorText || ''), to = own && !firstMaps.has(own[1]) ? laterMaps : urls; if(!to.includes(mm[1])) to.push(mm[1]); }); }); }catch(e){}
-  setTimeout(()=>{ if(!artWarmAffordsAll()) return; const next = ()=>{ const u = laterMaps.shift(); if(!u) return; if(document.hidden || (typeof matchState !== 'undefined' && matchState && !matchState.over)){ laterMaps.unshift(u); setTimeout(next, 4000); return; } const im = new Image(); im.decoding = 'async'; im.fetchPriority = 'low'; im.onload = im.onerror = ()=> setTimeout(next, 200); im.src = u; }; next(); }, 10000);
-  try{ Object.values(getCardDefs()).forEach(d=>{ if(d && d.art && !/^data:/.test(d.art) && urls.length < 40) urls.push(d.art); }); }catch(e){}
+  try{ const probe = document.createElement('i'); probe.hidden = true; document.body.appendChild(probe);
+    firstMaps.forEach(id=>{ probe.className = 'map-theme-' + id; const m = /url\(["']?([^"')]+)/.exec(getComputedStyle(probe).getPropertyValue('--map-art')); if(m && !/^data:/.test(m[1])) urls.push(m[1]); }); probe.remove(); }catch(e){}
   const per = urls.length ? 50/urls.length : 50;
   if(!urls.length) add(50);
   urls.forEach(u=>{ const img = new Image(); let counted = false; const done = ()=>{ if(counted) return; counted = true; add(per); };

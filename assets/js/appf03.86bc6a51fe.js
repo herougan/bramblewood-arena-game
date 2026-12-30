@@ -247,15 +247,10 @@ function codexLeafTurn(host, dir, draw){
   if(old.single && dest){ dest.style.visibility = 'hidden'; bits.push({remove: ()=>{ dest.style.visibility = ''; }}); }
   leaf.addEventListener('animationend', e=>{ if(e.target === leaf) end(); }); setTimeout(end, CODEX_TURN_MS + 80);
 }
+function nearMapIds(){ const main = mainConquestMaps(), last = loadLastMap(), i = main.findIndex(m=> last && m.id === last.map); return [...new Set([last && last.map, (main[Math.max(0, i)] || {}).id, (main[i + 1] || {}).id].filter(Boolean))]; }
 function warmCardArt(){
-  const defs = getCardDefs(), mine = [], rest = [];
-  try{
-    Object.keys(defs).forEach(id=>{
-      const d = defs[id]; if(!d || !d.art || /^data:/.test(d.art) || warmedArt.has(d.art)) return;
-      let held = false; try{ held = ownedCount(id) > 0 || !!(myDeckCounts && myDeckCounts[id]); }catch(e){}
-      (held ? mine : rest).push(d.art);
-    });
-  }catch(e){ return; }
+  const defs = getCardDefs(), mine = [], rest = [], add = (list, id)=>{ const d = defs[id]; if(d && d.art && !/^data:/.test(d.art) && !warmedArt.has(d.art) && !mine.includes(d.art) && !list.includes(d.art)) list.push(d.art); };
+  try{ Object.keys(myDeckCounts || {}).forEach(id=>{ if(myDeckCounts[id]) add(mine, id); }); nearMapIds().forEach(m=> mpEntry(m).cards.forEach(id=> add(rest, id))); }catch(e){ return; }
   const idle = (window.requestIdleCallback || (f=> setTimeout(()=> f(null), 60)));
   const run = (urls, low)=>{
     let i = 0;

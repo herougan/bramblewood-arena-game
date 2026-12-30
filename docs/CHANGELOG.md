@@ -14,6 +14,15 @@
 - **How** (BALROAD17-6): `tools/balroad17/mapsolve.js` sets all of a map's decks at once (`docs/workflows/balance.md`). 82 decks, 40 field lists. Cave Pseudoscorpion is not to blame and stays (BALROAD17-8).
 - **Cost:** decks built for fun win 13% on Maps 21-30 (was 19) and 7% on Maps 31-40 (was 11). By map, live -> now (100 games a fight, seed 350011, `docs/balance/balroad17/p2-fave*.jsonl.gz`): 31 19 -> 9, **32 13 -> 3**, 33 12 -> 9, 34 19 -> 16, 35 4 -> 3, 36 19 -> 8, 37 8 -> 5, 38 12 -> 9, 39 3 -> 5, 40 5 -> 4. BALROAD18 looks at these walls.
 - **Still off:** 17-2 (63%, target 85), 9-7 (40, target 60), 17-1 (72, target 90) (BALROAD17-9).
+## 2026-12-31 Package OPT3: pictures, symbols and fonts only when needed (owner 12-30 23:58)
+- **Players:** a first visit downloads 3.9 MB instead of 5.1 MB, and a minute on Wi-Fi no longer fetches 15.6 MB behind it. On a weak phone the game answers after 17.6 s instead of 20.3 s on the first visit, 4.4 s instead of 5.7 s on the next (`tools/perf/start_wait.js`; the script files are the rest, OPT5).
+- **Gone:** "the first 40 cards" of the list before the first screen (718 KB); every card picture 8 s later (1,004 files, 14.1 MB) and every map picture (1.5 MB) on Wi-Fi. Warmed now: the deck, then the cards and backgrounds of the player's map and the next one. A fight still loads its own cards first.
+- **Symbols:** the emoji sheet comes in parts, the first screens' part first (79 KB instead of 704 KB); `tools/emoji/order.py` records which. Two missing symbols (the hushing face and the curling stone) joined the sets.
+- **Fonts:** Baloo 2 and Nunito are one variable file each (3 files, 88 KB, instead of 8, 163 KB).
+- **Pictures:** the build stores small PNGs in WebP's lossless coding under their old names (same pixels, all 821 compared; cards 14.1 to 11.4 MB).
+- **Loading screen:** its shortest time counts from the page's start; a device that compiled the shaders once does not wait for them again.
+- **Refers to:** (a) Poki's web game guide, first download under 8 MB · (b) load what the player will see next, nothing else.
+
 ## 2026-12-31 Package EDITMAP1: skill lists by map, Swarm by skill (owner 00:00, 00:03)
 - **Card editor:** a tick box "Only skills unlocked on [map]" above the skills. Ticked (the start), every skill list shows this map's new skills and those carried from earlier maps; unticked, every skill. The map is the card's own and can be changed. Colours as in the map's card window: red = new, blue = suggested carry, plain = carried, red border = not suggested. "+ Add skill" starts on a skill the map offers.
 - **Map's card window:** a carried skill that does not belong on the map gets a red border and "Not suggested", only when a card there carries it. Today, on Maps 0-40: Tide on Maps 8, 11, 18 and 32.

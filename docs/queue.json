@@ -3738,6 +3738,20 @@
    "updated": "2026-12-31T01:41:50",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "OPT3",
+   "kind": "package",
+   "branch": "opt3",
+   "worktree": "/home/claude/wt-opt3",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T02:00:57",
+   "updated": "2026-12-31T02:00:57",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
