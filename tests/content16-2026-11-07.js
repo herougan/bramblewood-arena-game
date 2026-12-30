@@ -52,7 +52,8 @@ ok(plan.issues.skirmishUniqueInPack.today.length === 0 && plan.issues.skirmishUn
 { const seen = {}; ALLPACKS.forEach(k=> plan.packs[k].proposal.add.forEach(a=>{ ok(!seen[a.id], `4. ${a.id} is added once (${seen[a.id] || ''} ${k})`); seen[a.id] = k; }));
   Object.values(plan.achievements).forEach(a=>{ ok(!seen[a.card], `4. achievement card ${a.card} is in no pack add`); seen[a.card] = 'achievement'; }); }
 ok(plan.packs.hummingbirds.proposal.add.some(a=> a.id === 'crimson-wing-drumcaller'), '4. ENG27-9: the Drumcaller is added to the Sunfeather (hummingbird) faction list');
-ok((plan.sources['crimson-wing-drumcaller'].proposed || {}).source === 'faction', '4. the Drumcaller\'s proposed source is faction');
+// 2026-12-31 (TESTDEBT9): the Drumcaller is in the faction list in the game now, so the proposal changes nothing for it
+ok((plan.sources['crimson-wing-drumcaller'].proposed || plan.sources['crimson-wing-drumcaller']).source === 'faction', '4. the Drumcaller\'s proposed source is faction');
 Object.entries(plan.achievements).forEach(([a, v])=>{ ok(!!byId[v.card], `4. achievement ${a}: ${v.card} is a card`); const s = plan.sources[v.card] || {};
   ok((s.proposed || s).source === 'achievement', `4. ${v.card} is achievement-only under the proposal`); ok(v.budget && v.budget.verdict !== 'OVER', `4. ${v.card} fits the budget at Map ${v.budget && v.budget.map}`); });
 ok(Object.keys(plan.achievements).length === 17, '4. one card for each of the 17 achievements');

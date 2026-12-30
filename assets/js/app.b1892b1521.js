@@ -4006,6 +4006,7 @@ const SKIRMISH_FIRST_PACK_CARDS = {
   'm9:19-A-4': 'firefly-swarm',
   'm9:19-A-5': 'ember-centipede',
   'm9:19-A-6': 'honey-badger-fury',
+  'mjd:10-B-2': 'cave-centipede',
   'mn:8-A-2': 'sulfur-cinder-moth',
   'mc:3-1': 'puffin-diver',
   'mc:3-2': 'gannet-nestweaver',
@@ -6205,7 +6206,7 @@ const CONQUEST_MAPS = [
     nodes: [
       { key:"8-A-1", kind:"skirmish", name:"Flowstone Stair", icon:"💎", showcase:"subterraneaner"  , shieldOverride:0, leaders:["glimmer-spider"]  , deck:{"gallery-orb-weaver":1,"spitting-spider":3,"stalactite-golem":5,"static-bat":1,"subterraneaner":4}                                            , hqHp:46  , requires:[] },
       { key:"8-A-2", kind:"skirmish", name:"The Echo Pool", icon:"💎", showcase:"spitting-spider"  , leaders:["echo-screecher"], shieldOverride:0, deck:{"barrow-leech-bat":1,"gallery-orb-weaver":4,"glimmer-spider":3,"spitting-spider":3,"sulfur-cinder-moth":2,"stalactite-golem":2}                                                    , hqHp:16  , requires:["8-A-1"] },
-      { key:"8-A-3", kind:"skirmish", challenge:true, name:"Shard Gallery", icon:"💎", showcase:"static-bat"  , shieldOverride:0, leaders:["gallery-orb-weaver"], deck:{"glimmer-spider":1,"static-bat":3,"barrow-leech-bat":2,"sulfur-cinder-moth":2,"cave-olm":4,"glow-worm":2}                                              , rules:{"boon":"skyAmbush"}    , requires:["8-A-2"] },
+      { key:"8-A-3", kind:"skirmish", challenge:true, name:"Shard Gallery", icon:"💎", showcase:"static-bat"  , shieldOverride:0, leaders:["gallery-orb-weaver"], hqHp:18, deck:{"glimmer-spider":1,"static-bat":3,"barrow-leech-bat":2,"sulfur-cinder-moth":2,"cave-olm":4,"glow-worm":2}                                              , rules:{"boon":"skyAmbush"}    , requires:["8-A-2"] },
       { key:"8-A-4", kind:"boss", name:"The Gem Hoarder", icon:"👑", shieldOverride:30, showcase:"dune-packrat"  , leaders:["dune-packrat"], deck:{"cave-olm":1,"dune-packrat":3,"gallery-orb-weaver":1,"glow-worm":1,"spitting-spider":2,"stalactite-golem":4,"subterraneaner":1}                                                        , requires:["8-A-3"] },
     ]},
   { id:"mjd", sub:true, parent:"m4", shieldMap:22  , entry:{x:62, y:82, after:"8-8", afterMapCleared:"mn", label:"The Deep Dark"}, name:"The Deep Dark", icon:"🦑", blurb:"Below the burrows the caves flood with black water. Blind fish and pale crickets hunt by touch, and past the last lantern something huge stirs."  , sequential:true,
@@ -6472,14 +6473,14 @@ CONQUEST_MAPS.push(endlessDungeon({id:'mm', code:'MM', keyNo:6, mapNumber:7  , p
   flavor:'More frogs. Angrier frogs.', bossFlavor:'Every tenth floor something bigger is waiting in the reeds.',
   deck:{'anhinga-spearbird':2,'bog-leech':3,'meadow-frog':5,'pond-algae':3}    , bossAdds:{'swamp-alligator':2, 'crocodile-ambusher':1}}));;
 const LONG_BURROW_RELEASED = true;;
-CONQUEST_MAPS.push(endlessDungeon({id:'mlb', code:'LB', keyNo:22, mapNumber:33  , parent:'m4'  , axis:'x', preview:!LONG_BURROW_RELEASED || DAILY_DUNGEONS_HIDDEN  , entry:{x:50, y:50, afterMapCleared:'mjr'  , label:'The Long Burrow'},
+CONQUEST_MAPS.push(endlessDungeon({id:'mlb', code:'LB', keyNo:22, codeNo:9  , mapNumber:33  , parent:'m4'  , axis:'x', preview:!LONG_BURROW_RELEASED || DAILY_DUNGEONS_HIDDEN  , entry:{x:50, y:50, afterMapCleared:'mjr'  , label:'The Long Burrow'},
   name:'The Long Burrow', icon:'🦡', bossName:'The Sett Lord', bossIcon:'👑', floors:50, baseHq:200, mapField:{misty:true, mistyAs:'burrowDust'}  ,
   blurb:'A badger run that tunnels sideways under the high country, sett after sett, further than any map has drawn it.',
   flavor:'More diggers. Deeper setts.', bossFlavor:'Every tenth sett belongs to someone bigger, and they heard you coming.',
   deck:{'badger-berserker':3,'ur-elk':1,'ore-smelter-mole':4,'glacier-wolf-pack':5,'cinder-gecko':3,'magma-titan':1}    , bossAdds:{'magma-titan':1, 'ur-elk':1}}));;
 const UNDERCROFT_THEMES = ['m5', 'mc', 'm4', 'm3', 'mr', 'm2', 'mu', 'm7', 'mh', 'm10', 'mk', 'mt', 'md', 'ml', 'm6'];;
 { const T = (k, en)=> (typeof TX === 'function' ? TX(k) : en);
-  CONQUEST_MAPS.push(endlessDungeon({id:'muc', code:'UC', keyNo:11, mapNumber:25  , parent:'m10', preview: DAILY_DUNGEONS_HIDDEN  , entry:{x:84, y:72, label: T('map.uc-entry', 'The Undercroft')},
+  CONQUEST_MAPS.push(endlessDungeon({id:'muc', code:'UC', keyNo:11, codeNo:46  , mapNumber:25  , parent:'m10', preview: DAILY_DUNGEONS_HIDDEN  , entry:{x:84, y:72, label: T('map.uc-entry', 'The Undercroft')},
     name: T('map.uc-name', 'The Undercroft'), icon:'🏛️', bossName: T('map.uc-boss', 'The Vault Warden'), bossIcon:'👑', floors:50, baseHq:50,
     blurb: T('map.uc-blurb', 'Vaults under the Arena’s sand. Every three floors the doors open onto another land.'),
     flavor: T('map.uc-flavor', 'The next door grinds open.'), bossFlavor: T('map.uc-boss-flavor', 'Every tenth floor the warden of the vaults comes down to meet you.'),

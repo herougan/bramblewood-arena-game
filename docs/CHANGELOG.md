@@ -16,6 +16,12 @@
 - **Rules, tested:** no stylesheet may match on `[style*=...]` (every step of every tween then searches the card's inside); no endless animation outside six named ones may need the main thread (`tools/perf/idle_css.py`).
 - **Tools:** `tools/perf/loops.js` (what runs at rest), `SCAN_DEEP=1|2` for `scan.js` (which function, style rule and change cost a turn). Browser tests take two lanes, timing runs both (`tools/pipeline/locked.sh --class test|ui`).
 - **Refers to:** (a) web.dev, "Stick to compositor-only properties and manage layer count" · (b) do nothing when nothing changes.
+## 2026-12-31 Package TESTDEBT9: six content tests
+- **Players:** Muntjac, Boar Rampager and Talon Archer are fight rewards only (out of Packs 1 and 2; pulled copies stay). Common Vampire Bat loses Nocturnal (2/6). Slow-worm 2/11. Cave Centipede is also a pack card. Long Burrow floors read 9-LB-n, Undercroft floors 46-UC-n (saves unchanged). Shard Gallery 9-A-3 has less bramble Health.
+- **Admin:** the pack-plan suggestions re-seeded (11 / 9 / 13 adds, 14 achievement cards replaced).
+- **Road:** 24 fights with the two cards, 400 games, seeds 9100 / 7300, in band / within 10 / beyond 20: 19/4/1 and 21/2/1, the same before and after.
+- **Stale tests re-pointed:** Ant Hill's line, side-map layout and gates, Glowworm Cluster's exception, Giant Otter, the Drumcaller, card power rows.
+- **Still failing:** rewards-pass check 5 (four Devil cards before Map 66, TESTDEBT5-B5).
 
 ## 2026-12-31 Package OPT4 (first piece): the database connection opens while the scripts load
 - The page opened two connections to Google Fonts for every player (only the Tamil and CJK script fonts need them) and none to the database, which every start reads. Swapped: on a weak line the first answer comes about half a second sooner (three round trips of 150 ms; reckoned, not measured: this machine cannot reach the database).

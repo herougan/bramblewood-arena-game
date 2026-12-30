@@ -3761,11 +3761,11 @@
    "agent": "",
    "brief": "",
    "log": "docs/design/testdebt9-log-2026-12-31.md",
-   "status": "done",
-   "started": "",
-   "updated": "2026-12-31T07:23:42",
+   "status": "running",
+   "started": "2026-12-31T07:29:09",
+   "updated": "2026-12-31T07:29:09",
    "last_log_line": "- Open: tests/ui29 (failed before this package; TESTDEBT5-B12's re-pin).",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "LAG5",
