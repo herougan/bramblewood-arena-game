@@ -4,26 +4,29 @@
 // varied decks of its own pool (reuse left out), a card's worth in that fight is fitted from them, and one search picks all the map's decks at once
 // under the same rules as trials.js (legalSet: pool, size, kept cards, caps, reuse line, families, spread, Rare share, repeated animals).
 //   gen   --base rows.jsonl[,b] --maps 21-40 --n 48 --out v.json [--picks p.json] [--seed 1] [--fights a,b]    varied decks per fight (id code~r<i>; ~0 = its deck now)
-//   (play: gauntlet.yml with tool tools/road4160c/trials.js, 100 games, seed 7300)
+//   genKinds --base .. --maps .. --out k.json                                                                   a field kind more / less per fight 7+ off (id code~k<i>)
+//   (play: gauntlet.yml with this tool, 100-400 games, seed 7300: run / sum)
 //   solve --base rows.jsonl[,b] --rows t.jsonl[,..] --maps 21-40 --out v.json [--top 3] [--picks p.json]       the --top best sets of decks per map as trials (id code~s<i>)
 //   take  --base A[,A2] --rows s.jsonl[,..] --maps 21-40 --out picks.json [--picks p.json]                       measured trials -> the set of decks closest to target, legal together
 // picks.json is trials.js' format, so `trials.js final` / `fixes` read it (accept on seed 9100).
 'use strict';
 require('../lib/gzfs.js');
 const fs = require('fs'), path = require('path'), ROOT = path.resolve(__dirname, '..', '..'), argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
+const PR = require('../guestdeck3/probe.js'); // first: its hook on map-fields.json lets a trial change a fight's field kinds
 const T = require('../road4160c/trials.js'), R = T.rules(), G = R.G, D = R.D;
 const rowsOf = fs_ => [].concat(...fs_.split(',').map(f => fs.readFileSync(path.resolve(ROOT, f), 'utf8').split('\n').filter(l => l[0] === '{').map(l => JSON.parse(l))));
 const size = d => Object.values(d).reduce((t, k) => t + k, 0), _k = new WeakMap(), keyOf = d => { let k = _k.get(d); if (k == null) _k.set(d, k = Object.keys(d).sort().map(id => id + ':' + d[id]).join(',')); return k; }, at = r => Math.max(r.mapNo, r.unlock || 0);
 const [mLo, mHi] = arg('maps', '21-40').split('-').map(Number), only = (arg('fights', '') || '').split(',').filter(Boolean), picks = arg('picks') ? JSON.parse(fs.readFileSync(path.resolve(arg('picks')), 'utf8')) : {};
 let rs = (+arg('seed', 1) * 7919 + 13) >>> 0; const rand = () => { rs = (rs + 0x6D2B79F5) >>> 0; let t = rs; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }, pickOf = a => a[Math.floor(rand() * a.length)];
 // the fights of the range, their win rate now (the mean of the base files' seeds)
-const base = {}; rowsOf(arg('base')).forEach(r => { if (r.target == null || !r.curve || r.endless || r.map === 'mjd' || at(r) < mLo || at(r) > mHi) return; const k = r.map + ':' + r.key, o = base[k] = base[k] || Object.assign({}, r, { w: [] }); o.w.push(r.win); });
+const base = {}; if (arg('base')) rowsOf(arg('base')).forEach(r => { if (r.target == null || !r.curve || r.endless || r.map === 'mjd' || at(r) < mLo || at(r) > mHi) return; const k = r.map + ':' + r.key, o = base[k] = base[k] || Object.assign({}, r, { w: [] }); o.w.push(r.win); });
 Object.values(base).forEach(o => { o.win = o.w.reduce((a, b) => a + b, 0) / o.w.length; });
 const maps = {}; Object.entries(base).forEach(([k, b]) => { (maps[b.map] = maps[b.map] || []).push(k); });
 const nodeOf = b => { const m = G.CONQUEST_MAPS.find(x => x.id === b.map); return { m, n: m.nodes.find(x => x.key === b.key) }; };
 const reuse = s => /of the map's fights|the map's decks show/.test(s); // the rules that read the map's other fights
 // ROADFIX8-1 a (owner 12-01): a too-easy fight's deck may grow toward 20 cards from its own list; --grow: gen plays only bigger decks of the too-easy fights
 const GROW = argv.includes('--grow'), MAXN = 20, grown = x => { const z = /^(\d+) cards, not (\d+)$/.exec(x); return !!z && +z[1] > +z[2] && +z[1] <= MAXN; }, easy = b => b.win > b.target + 6;
+const kindsOf = b => { const f = PR.MFO.maps[b.map] && PR.MFO.maps[b.map].fights[b.key]; return (f && f.rules.fieldKinds) || []; }, kk = a => (a || []).slice().sort().join('+');
 const common = b => ({ map: b.map, key: b.key, code: b.code, target: b.target, lo: b.lo, hi: b.hi, start: b.win });
 
 function gen() {
@@ -39,6 +42,22 @@ function gen() {
     console.log(`${b.code.padEnd(7)} win ${b.win.toFixed(1)} t ${b.target.toFixed(1)}: ${got} decks (${tries} tries)`); }
   fs.writeFileSync(path.resolve(arg('out')), JSON.stringify({ about: 'BALROAD17 varied decks (tools/balroad17/mapsolve.js gen)', variants: out }) + '\n'); console.log(out.length, 'variants ->', arg('out'));
 }
+
+// field kinds (FIELDKINDS2-1: one-sided kinds are for the 21-40 fights above their band): each fight 7+ off plays its deck with a kind more (too easy) or
+// one less (too hard); kinds its map already uses come first, then War Chest, Fortified, Cold Welcome; two a fight at most
+const ONE_SIDED = ['homeArmor', 'homeTithe', 'awayChill', 'homeMend', 'awayWet', 'homeRaptors', 'homeNightRaid'];
+function genKinds() { const out = []; for (const [k, b] of Object.entries(base)) { if (only.length ? !only.includes(b.code) : Math.abs(b.win - b.target) < 7) continue; const now = kindsOf(b), p = picks[k] || {}, d = T.mapDecks(G, b.map, picks)[b.key], m = PR.MFO.maps[b.map]; if (!m || !m.fights[b.key]) continue;
+    const used = [...new Set([].concat(...Object.values(m.fights).map(f => f.rules.fieldKinds || [])))].filter(x => ONE_SIDED.includes(x)), cand = [...new Set(used.concat(['homeTithe', 'homeArmor', 'awayChill']))].filter(x => (x !== 'homeRaptors' || Object.keys(d).filter(id => (D[id].effects || {}).flying).length > 1) && !now.includes(x)), sets = [now];
+    if (b.win > b.target) { cand.forEach(x => { if (now.length < 2) sets.push(now.concat(x)); else now.forEach(y => { if (!ONE_SIDED.includes(y)) sets.push(now.filter(z => z !== y).concat(x)); }); }); if (!now.length) cand.forEach((x, i) => cand.slice(i + 1).forEach(y => sets.push([x, y]))); } else now.forEach(y => sets.push(now.filter(z => z !== y)));
+    if (sets.length > 1) sets.forEach((x, i) => out.push(Object.assign({ id: `${b.code}~k${i}`, why: 'kinds ' + (kk(x) || 'none'), deck: d, shieldOverride: p.shieldOverride, hqHp: p.hqHp, kinds: x }, common(b)))); }
+  fs.writeFileSync(path.resolve(arg('out')), JSON.stringify({ about: 'BALROAD17 field kinds (tools/balroad17/mapsolve.js genKinds)', variants: out }) + '\n'); console.log(out.length, 'variants of', new Set(out.map(v => v.code)).size, 'fights ->', arg('out')); }
+// the gauntlet's run / sum CLI for variants with field kinds (without them it is trials.js run)
+function run() { const V = JSON.parse(fs.readFileSync(path.resolve(ROOT, arg('variants')), 'utf8')).variants, ids = (arg('only', '') || '').split(',').filter(Boolean), games = +arg('games', 400), seed = Number(arg('seed', 7300)) || 7300, shard = +arg('shard', 0), of = +arg('of', 1), W = +arg('workers', 1), out = path.resolve(arg('out', 'part.jsonl')); fs.appendFileSync(out, '');
+  if (W > 1) { for (let w = 0; w < W; w++) { const o = out + '.w' + w; require('child_process').spawn(process.execPath, [__filename, 'run', '--variants', arg('variants'), '--games', games, '--seed', seed, '--shard', shard * W + w, '--of', of * W, '--out', o].concat(ids.length ? ['--only', ids.join(',')] : []).map(String), { stdio: 'inherit' }).on('exit', () => { if (fs.existsSync(o)) { fs.appendFileSync(out, fs.readFileSync(o)); fs.unlinkSync(o); } }); } return; }
+  V.filter(v => !ids.length || ids.includes(v.id)).filter((v, i) => i % of === shard).forEach(v => { const m = G.CONQUEST_MAPS.find(x => x.id === v.map), n = m.nodes.find(x => x.key === v.key), nn = T.trialNode(n, v), f = v.kinds && PR.MFO.maps[v.map].fights[v.key], was = f && f.rules.fieldKinds; if (f) f.rules.fieldKinds = v.kinds; G.NODE_MAP_HINT.set(nn, m.id);
+    const q = G.simulateReferenceFight(m.id, nn, games, { seed0: seed, deck: null, refSet: null }); if (f) { if (was) f.rules.fieldKinds = was; else delete f.rules.fieldKinds; }
+    fs.appendFileSync(out, JSON.stringify({ id: v.id, map: v.map, key: v.key, code: v.code, why: v.why, target: v.target, lo: v.lo, hi: v.hi, start: v.start, games, seed, win: Math.round(q.wins / games * 1000) / 10, loss: Math.round(q.losses / games * 1000) / 10, rounds: Math.round((q.avgRounds || 0) * 10) / 10, deck: v.deck, shieldOverride: v.shieldOverride, hqHp: v.hqHp, kinds: v.kinds }) + '\n'); }); }
+const sum = () => { const by = {}; rowsOf(argv[1]).forEach(r => (by[r.code] = by[r.code] || []).push(r)); Object.entries(by).sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true })).forEach(([c, rs]) => console.log(c.padEnd(6), 't', rs[0].target.toFixed(0), rs.slice(0, 12).map(r => `${r.why.slice(0, 60)} ${r.win}`).join(' | '))); };
 
 // ---------------------------------------------------------------- a card's worth per copy, in logits, fight by fight (weighted ridge toward the map's shared value)
 const lg = (w, n) => { const p = (w / 100 * n + 0.5) / (n + 1); return Math.log(p / (1 - p)); }, pct = x => 100 / (1 + Math.exp(-x));
@@ -115,4 +134,4 @@ function take() {
     console.log(`Map ${at(base[fk[0]])} ${mapId}: ` + fk.map(k => { const b = base[k], o = opt[k][best.sel[k]], g = o.w - b.target; return `${b.code} ${b.win.toFixed(0)}->${o.w.toFixed(0)}/${b.target.toFixed(0)}${o.now ? '=' : ''}${Math.abs(g) > 8 ? '!' : ''}`; }).join('  ')); }
   fs.writeFileSync(path.resolve(arg('out')), JSON.stringify(out, null, 1) + '\n'); console.log(Object.keys(out).length, 'picks ->', arg('out'));
 }
-({ gen, solve, take }[argv[0]] || (() => { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 13).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(1); }))();
+({ gen, genKinds, run, sum, solve, take }[argv[0]] || (() => { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 13).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(1); }))();
