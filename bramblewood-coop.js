@@ -271,6 +271,10 @@ function createTable(opts){
   const defs = Object.assign({}, opts.defs, allOverlays(opts.typeId, opts.defs)); // DUNGEON1: every part's boss (one engine a run)
   const rnd = mulberry32(mixSeed(seed, idx + 1, 0xF100));
   const E = opts.makeSimEngine(defs, rnd, {recordEvents: opts.recordEvents !== false, aiAim: true, aiLevel: opts.aiLevel != null ? opts.aiLevel : 1, battleMode: 'open',
+    // SKILLS3 (2026-12-30): Muster takes from the hand of the seat that owns the unit, into that seat's row; "the enemy musters" against the party: the seat loaded (the
+    // round's lead). A copy of the board (the CPU's look-ahead shares these options) never touches a real hand: another seat's is empty there.
+    musterFrom: (pl, src, r)=>{ if(pl.id !== 1) return null; const s = src ? ownerOf(T, src, r) : T.loaded;
+      return s == null ? {hand: null} : {hand: s === T.loaded ? pl.hand : pl === T.players[1] ? T.ctx[s].hand : null, row: rowOfSeat(T.typeId, s), seat: s}; },
     reserveRows: Math.max(1, n - 1) /* DUNGEON1 (note 21): the enemy side has at least 2 rows */, reserveActs: true, suddenDeathCastles: false, slotCols: COLS, rules: f.rules || {}});
   const scale = t.healthScale[Math.max(0, Math.min(3, n - 1))];
   const pc = opts.partyCastle || {}, partyHp = Math.max(10, Number(pc.health) || seats.reduce((a, s)=> a + s.castleHp, 0));
