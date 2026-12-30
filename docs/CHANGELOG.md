@@ -1,3 +1,8 @@
+## 2026-12-30 RELEASE1230 (owner 15:06: "only release at the end of today")
+- **Shipped:** NAVMAP2, ART33 (and the 42 map pictures), PERFPACK1 + NETSTAY1, EXLOOK2 + EXBAL2, SKILLS2, BATTLE3, MAPCARDS3, FIRSTHOUR1, BALROAD17 part 1, MAPS2238, STORY2, MAPACT1, RAIDBAL2, RANK2 (the screens; the server part waits for the owner's "apply it"), POLISHBAR1, POLISH5, PLAYTEST1 (tools), TESTDEBT8.
+- **Not in it:** SKILLS3 (Muster, Unleash), VILLAGE1, DESIGNS5, OPT1.
+- **Known, already on the live site before:** bal9, bal25, side1, level-curve and pref row coverage (balance records behind the card lists), tools1 (a skill names a missing file).
+
 ## 2026-12-30 Release check fixes
 - The sign-in banner's two buttons sit side by side on a phone, and stack in a language whose words are too long.
 - "Faster play opens when you win a fight on Map 1" (was "a skirmish"), in 12 languages.

@@ -283,7 +283,7 @@ HB_DATA = {'cards': {x['id']: (_om.get(x['id']) if _om else _cd_om.get(x['id']))
            'monstersGenerated': (_sm or {}).get('generated'), 'obtainMaps': bool(_om),
            'ratingWeight': json.loads(re.sub(r'(\w+):', r'"\1":', _rw.group(1))) if _rw else {}, 'maps': [[m['num'], m['name']] for m in _maps_list if not m['side']]}
 open(os.path.join(OUT, 'lazy', 'monsters.json'), 'w', encoding='utf-8').write(_js(_hb_monsters()))
-EDIT_INLINE = (f'const SC_SEED = {_js(_sc_seed)};\nconst SC_CARDS = {_js(_sc_cards)};\nconst SC_OBTAIN_MAPS = {_js(_om)};\nconst HB_DATA = {_js(HB_DATA)};\n'
+EDIT_INLINE = (f'const SC_SEED = {_js(_sc_seed)};\nconst SC_CARDS = {_js(_sc_cards)};\nconst SC_OBTAIN_MAPS = {_js(_om)};\nconst HB_DATA = {_js({**HB_DATA, 'cards': {}} if _om else HB_DATA)};\n' + ('SC_CARDS.forEach(x=>{ HB_DATA.cards[x.id] = SC_OBTAIN_MAPS[x.id] || 0; });\n' if _om else '')  # 2026-12-30: the same numbers were sent twice (21 kB; the first page was over its 1.5 MB)
                + rd('bramblewood-budget.js') + '\n' + re.sub(r'^#!.*\n', '', rd('tools', 'skill_costs.js')) + '\n' + _hubdir('skill_costs_tab.js') + '\n' + _hubdir('balance_edit_tab.js'))
 
 # 8) 🎯 Actions: decisions (as before), the balancing line, the open backlog, the last 10 changelog entries; every action-item section in a lazy file.
