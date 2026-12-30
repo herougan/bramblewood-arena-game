@@ -11,5 +11,5 @@ ok(!/LIST_TABS = \{[^}]*(home|play)/.test(A), 'Home and Play keep the motes');
 ok(/LIST_TABS\[document\.body\.dataset\.tab\]\)\{[^]*?atmoWait = setTimeout\([^]*?return; \}/.test(A), 'a list screen waits on a timer instead of a frame');
 ok(/clearTimeout\(atmoWait\)/.test(A), 'setAtmosphere clears the wait');
 ok(/dataset\.tab !== 'play'\) return; \/\/ 2026-12-15 \(package LAG2\)/.test(A), 'sway tick skips off the Play tab');
-ok(/runningAnim = el=>/.test(A) && /!a\.effect\.pseudoElement/.test(A) && !/el\.getAnimations && el\.getAnimations\(\)\.some\(a=> a\.playState==='running'\)/.test(A), 'snap guard: one document.getAnimations, no per-tile calls');
+ok(!/document\.getAnimations\(\)/.test(A.slice(A.indexOf('(function boardSnapGuard(){'), A.indexOf('function settleStrayBoardCards'))), 'snap guard: no document.getAnimations per frame (2026-12-31, LAG4: only a tile that moved is asked)');
 console.log(fail ? fail + ' failed' : 'lag2: all passed'); process.exit(fail ? 1 : 0);

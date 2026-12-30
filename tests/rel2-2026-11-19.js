@@ -20,7 +20,7 @@ ok(/\.rw-new\{top:-14px !important; right:-12px !important;\}/.test(tpl) && /\.p
 // 3. Murgle
 ok(/function rel2MurgleOpen\(\)/.test(app) && /function rel2TellMurgle\(\)/.test(app) && app.includes("'rel2_murgle_told'"), '3. Murgle announcement is once-only (flag)');
 ok(app.includes("add('murgle'") && app.includes("conquestSelectedMap = 'm8'"), '3. Home note opens Map 6');
-ok(count(app, "' rel2-pulse'") === 2 && /\.rel2-pulse\{animation:rel2Pulse/.test(tpl), '3. both entrance variants pulse until seen');
+ok(count(app, "' rel2-pulse'") === 2 && /\.rel2-pulse::before\{[^}]*animation:bwGlow/.test(tpl), '3. both entrance variants pulse until seen');
 ok(/\.endless-map \.map-node-hidden\{background:rgba\(150,200,130/.test(tpl), '3. dungeon floors are lighter');
 // 2026-11-30 (MAPORDER1-B): REL1-3 a "opens after Map 10": Map 10 is The Briar Maze (mh) in the MAPORDER2 order (was Coral Current, m7)
 ok(/const MURGLE_RELEASED = true, MURGLE_OPENS_AFTER_MAP = 'mh';/.test(app), '3. the unlock point is unchanged: after Map 10 (owner call REL1-3)');

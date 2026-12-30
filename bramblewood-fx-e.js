@@ -120,7 +120,7 @@ function ambLoop(now){
   const dt = Math.min(0.1, (now - (ambLast || now))/1000);
   if(document.body.classList.contains('sty-staging')) ambLast = now; // 2026-12-25 (STORY2): the map's fog and fireflies hold still under a story scene (5-6 ms of its opening frames, tests/story1stage)
   else if(now - ambLast >= (typeof mapCanvasGap === 'function' ? mapCanvasGap() - 3 : 32)){ ambLast = now; const k = tscale(); AMB_LIVE.forEach(a=>{ try{ a.tick(dt*k); }catch(e){ a.stop(); } }); }
-  if(AMB_LIVE.size) ambRaf = requestAnimationFrame(ambLoop);
+  if(AMB_LIVE.size) ambRaf = setTimeout(()=> requestAnimationFrame(ambLoop), (typeof mapCanvasGap === 'function' ? mapCanvasGap() : 32) - 14); // 2026-12-31 (LAG4): a frame when the next picture is due, not 60 a second
 }
 const SPR = new Map();
 // Soft round sprites, cached by colour: 'glow' (bright core) and 'fog' (very soft).
@@ -693,7 +693,7 @@ css('nodes', `
 .fxe-bramble svg{width:100%; height:100%; overflow:visible;}
 @keyframes fxeBrSway{0%,100%{transform:translate(-50%,-50%) rotate(-4deg);} 50%{transform:translate(-50%,-50%) rotate(4deg);}}
 .map-node-hidden.fxe-locked .map-node-lock{animation:fxeLockGlint 5s ease-in-out infinite; display:inline-block;}
-@keyframes fxeLockGlint{0%,86%,100%{filter:none; transform:rotate(0);} 90%{filter:brightness(1.8) drop-shadow(0 0 4px #fff2b0); transform:rotate(-12deg);} 94%{transform:rotate(10deg);}}
+@keyframes fxeLockGlint{0%,86%,100%{filter:brightness(1); transform:rotate(0);} 90%{filter:brightness(2); transform:rotate(-12deg);} 94%{transform:rotate(10deg);}}
 .fxe-wisps{width:84px; height:60px;}
 .fxe-wisps i{position:absolute; width:44px; height:20px; border-radius:50%; background:radial-gradient(ellipse, rgba(235,240,245,.75), transparent 70%); animation:fxeWisp 7s ease-in-out infinite;}
 .fxe-wisps i:nth-child(2){left:36px; top:30px; animation-delay:-3.5s;} .fxe-wisps i:nth-child(3){left:6px; top:36px; animation-delay:-1.8s;}
@@ -1179,7 +1179,7 @@ css('curio', `
 .fxe-cu[data-curio="bottle"] .mcu-ico{animation:fxeBob 3s ease-in-out infinite;}
 .fxe-cu[data-curio="crab"] .mcu-ico{animation:fxeSide 4.4s steps(1) infinite;}
 .fxe-cu[data-curio="lantern"] .mcu-ico, .fxe-cu[data-curio="peddler"] .mcu-ico{transform-origin:50% 0; animation:fxeLamp 3.4s ease-in-out infinite, fxeGlowF .2s steps(2) infinite alternate;}
-.fxe-cu[data-curio="wisp"] .mcu-ico{animation:fxeWispB 4s ease-in-out infinite;}
+.fxe-cu[data-curio="wisp"] .mcu-ico{filter:drop-shadow(0 0 10px rgba(140,220,255,.95)); animation:fxeWispB 4s ease-in-out infinite;}
 .fxe-cu[data-curio="drum"] .mcu-ico{animation:fxeThump 3s ease-in-out infinite;}
 .fxe-cu[data-curio="eyrie"] .mcu-ico{animation:fxeTilt 7s ease-in-out infinite;}
 .fxe-cu[data-curio="ashcairn"] .mcu-ico{animation:fxeEmberG 2.6s ease-in-out infinite;}
@@ -1191,9 +1191,9 @@ css('curio', `
 @keyframes fxeSide{0%{transform:translateX(0) scaleX(1);} 25%{transform:translateX(-5px) scaleX(1);} 50%{transform:translateX(-5px) scaleX(-1);} 62%{transform:translateX(3px) scaleX(-1) rotate(-6deg);} 75%{transform:translateX(3px) scaleX(-1);}}
 @keyframes fxeLamp{0%,100%{transform:rotate(-5deg);} 50%{transform:rotate(5deg);}}
 @keyframes fxeGlowF{from{filter:drop-shadow(0 0 4px rgba(255,170,60,.7));} to{filter:drop-shadow(0 0 10px rgba(255,200,90,1));}}
-@keyframes fxeWispB{0%,100%{transform:translateY(0); opacity:.55; filter:drop-shadow(0 0 6px rgba(140,220,255,.8));} 50%{transform:translateY(-7px); opacity:1; filter:drop-shadow(0 0 14px rgba(140,220,255,1));}}
+@keyframes fxeWispB{0%,100%{transform:translateY(0); opacity:.55;} 50%{transform:translateY(-7px); opacity:1;}}
 @keyframes fxeThump{0%,70%,100%{transform:scale(1);} 74%{transform:scale(1.18,.86);} 80%{transform:scale(.95,1.06);} 86%{transform:scale(1);}}
-@keyframes fxeEmberG{0%,100%{filter:drop-shadow(0 0 2px rgba(255,90,30,.4));} 50%{filter:drop-shadow(0 0 9px rgba(255,110,40,.95));}}
+@keyframes fxeEmberG{0%,100%{filter:brightness(1);} 50%{filter:brightness(1.5);}}
 .fxe-cp.bee{font-size:9px; animation:fxeOrbit 2.4s linear infinite;} .fxe-cp.bee + .bee{animation-duration:3.1s; animation-direction:reverse;}
 @keyframes fxeOrbit{from{transform:rotate(0) translateX(20px) rotate(0);} to{transform:rotate(360deg) translateX(20px) rotate(-360deg);}}
 .fxe-cp.rip{width:30px; height:10px; margin:6px 0 0 -15px; border:1.5px solid rgba(220,245,255,.85); border-radius:50%; animation:fxeRip 2.6s ease-out infinite;}
@@ -1290,7 +1290,7 @@ css('future', `
 .fxe-hb{position:absolute; font-size:14px; line-height:1; pointer-events:none; z-index:6; transform:translate(-50%,-50%); filter:hue-rotate(var(--h, 0deg)) saturate(1.6) drop-shadow(0 0 4px rgba(255,255,255,.6));}
 .fxe-bloom{position:absolute; font-size:18px; pointer-events:none; transform:translate(-50%,-50%); z-index:4;}
 .fxe-totem{position:absolute; font-size:26px; pointer-events:none; transform:translate(-50%,-80%); z-index:5; animation:fxeTotem 2.4s ease-in-out infinite;}
-@keyframes fxeTotem{0%,100%{filter:drop-shadow(0 0 2px rgba(255,80,160,.4));} 33%{filter:drop-shadow(0 0 12px rgba(255,80,160,1));} 66%{filter:drop-shadow(0 0 12px rgba(40,220,255,1));}}
+@keyframes fxeTotem{0%,100%{filter:brightness(1) hue-rotate(0deg);} 33%{filter:brightness(1.4) hue-rotate(0deg);} 66%{filter:brightness(1.4) hue-rotate(140deg);}}
 .fxe-arena{position:absolute; inset:0; overflow:hidden; border-radius:inherit; background:radial-gradient(ellipse 80% 40% at 50% 78%, #e8cf96, #c9a565 60%, #8a6a3a 100%), #3a2a1a;}
 .fxe-arena .fa-stand{position:absolute; left:-5%; right:-5%; top:0; height:46%; background:linear-gradient(#2a1d12, #4a3420); border-bottom:6px solid #6b4a2a;}
 .fxe-arena .fa-head{position:absolute; width:12px; height:12px; border-radius:50%;}

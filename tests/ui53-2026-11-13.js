@@ -25,15 +25,13 @@ ok(/\$\{!liveCard && opts\.logUid != null \? ui53StatusHTML\(opts\.logUid\)/.tes
 ok(/const og = pop\.querySelector\('\.live-status-gloss'\), g = ui53StatusHTML\(lc\.uid\)/.test(app), 'the open hover refreshes the rows');
 
 // 2 Guardian plates follow the tile
-ok(/function ui53PlatesOn\(\)/.test(app) && /gsap\.ticker\.add/.test(app.match(/function ui53PlatesOn[\s\S]*?\n\}/)[0]) && /gp\.style\.transform = v/.test(app), 'a GSAP tick copies the tile transform onto the plates');
+ok(/function ui53PlatesOn\(\)/.test(app) && /new MutationObserver\(l=>\{ for\(const r of l\) ui53Plate\(r\.target\); \}\)/.test(app) && /gp\.style\.transform = v/.test(app), 'a change of the tile\'s style copies its transform onto the plates (2026-12-31, LAG4: was a GSAP tick)');
 ok(/if\(guards\) ui53PlatesOn\(\);/.test(app), 'the follower starts when a Guardian is drawn');
-{ const src = app.match(/function ui53PlatesOn[\s\S]*?\n\}/)[0]; let tick = null;
-  const plates = {style: {transform: ''}}, tile = {style: {transform: 'translate(0px, -15px) scale(1.06)'}};
-  // 2026-12-16 (package LAG3): ui53PlatesOn reads a live getElementsByClassName('has-guard') collection and the card's children / classList / contains, so the mock offers them
-  plates.classList = {contains: c=> c === 'guard-plates'}; const card = {classList: {contains: c=> c === 'board-card' || c === 'has-guard'}, children: [plates], contains: n=> n === tile, querySelector: s=> tile}; plates.parentNode = card;
-  const fn = new Function('hasGsap', 'gsap', 'document', 'var UI53_PLATES_ON = false;' + src + '; return ui53PlatesOn;')(()=> true, {ticker: {add: f=>{ tick = f; }}}, {getElementsByClassName: ()=> [card]});
-  fn(); tick(); ok(plates.style.transform === tile.style.transform, 'the plates take the lunge transform');
-  tile.style.transform = ''; tick(); ok(plates.style.transform === '', 'and let go when the tile rests'); }
+{ const src = app.match(/function ui53Plate\([\s\S]*?\n(?=function ui53PlatesOn)/)[0], cl = (...c)=> ({contains: x=> c.includes(x)});
+  const plates = {style: {transform: ''}, classList: cl('guard-plates')}, card = {children: [plates]}, tile = {style: {transform: 'translate(0px, -15px) scale(1.06)'}, classList: cl('card-tile'), closest: q=> q === '.board-card.has-guard' ? card : null};
+  const fn = new Function(src + '; return ui53Plate;')();
+  fn(tile); ok(plates.style.transform === tile.style.transform, 'the plates take the lunge transform');
+  tile.style.transform = ''; fn(tile); ok(plates.style.transform === '', 'and let go when the tile rests'); }
 
 // 4 Map cards: NEW! skill red
 ok(/\.pk1-mc-overlay \.ui19-sk \.ui19-new\{background:#c62828; color:#fff;/.test(tpl), 'the NEW! marker on a skill is white on red');

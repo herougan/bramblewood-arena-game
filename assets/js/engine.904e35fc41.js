@@ -13047,7 +13047,6 @@ function w2Css(){
 .board-card.is-invisible .card-tile{opacity:.42; filter:saturate(.4) contrast(.9); animation:sfxW2Shimmer 2.4s ease-in-out infinite;}
 @keyframes sfxW2Shimmer{0%,100%{opacity:.36;} 50%{opacity:.52;}}
 .board-card.is-invincible .card-tile{box-shadow:0 0 0 2px rgba(255,226,120,.95);} /* 2026-12-17 (FXLAYER1): the pulsing glow moved to .fx-under (template) */
-@keyframes sfxW2Gold{0%,100%{box-shadow:0 0 12px 3px rgba(255,210,80,.5);} 50%{box-shadow:0 0 20px 6px rgba(255,220,100,.8);}}
 .board-card.is-toxic .card-tile{box-shadow:inset 0 0 14px rgba(70,200,30,.65);}
 .board-card.is-crystal .card-tile{filter:hue-rotate(170deg) saturate(.6) brightness(1.15); box-shadow:inset 0 0 18px rgba(170,220,255,.9), 0 0 10px rgba(120,190,255,.6);}
 .abadge.bound{background:#2e6b28; color:#eaffd8;} .abadge.toxin{background:#1f3a12; color:#b8ff6a;} .abadge.invisible{background:#4a4f63; color:#eef;} .abadge.invincible{background:#a07a10; color:#fff6d0;}
@@ -13057,7 +13056,8 @@ function w2Css(){
 .w2-hazard-mark{position:absolute; left:50%; bottom:8%; transform:translateX(-50%); z-index:6; font:800 13px 'Baloo 2',system-ui,sans-serif; padding:1px 6px; border-radius:999px; white-space:nowrap; pointer-events:auto;
   background:rgba(40,28,18,.82); color:#ffe9c0; box-shadow:0 1px 3px rgba(0,0,0,.4);}
 .w2-hazard-mark.scorch{background:rgba(120,30,8,.85); color:#ffd9a0; animation:sfxW2Smoulder 1.4s ease-in-out infinite;}
-@keyframes sfxW2Smoulder{0%,100%{box-shadow:0 0 4px rgba(255,120,30,.5);} 50%{box-shadow:0 0 12px rgba(255,140,40,.95);}}
+.board-card.empty-slot.w2-hazard.w2-scorch, .w2-hazard-mark.scorch{box-shadow:0 0 10px rgba(255,135,35,.85);}
+@keyframes sfxW2Smoulder{0%,100%{opacity:.75;} 50%{opacity:1;}}
 .w2-clouds{position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:40; border-radius:inherit; mix-blend-mode:multiply;} /* 2026-12-23 (BATTLE2): a faint drift over the cards */
 .w2-clouds.is-under{z-index:3; mix-blend-mode:normal;} /* 2026-12-23 (BATTLE2): one blended, blurred cloud layer only */
 .w2-clouds i{position:absolute; display:block; border-radius:50%; background:radial-gradient(ellipse at 50% 50%, rgba(30,34,52,.14), rgba(30,34,52,.08) 45%, rgba(30,34,52,0) 70%);
@@ -19047,7 +19047,7 @@ const FOILS = {
     ${S} .fxd-ffx i{width:2.5px; height:2.5px; border-radius:50%; background:#fff; animation:fxdTwinkle var(--d) ease-in-out infinite; animation-delay:var(--dl);}`},
   bramble:{label:'Bramble vine', theme:'Thorny vines grow in from the corners and bloom, then wither back', n:5, at:[[10, 56], [86, 50], [30, 6], [70, 7], [50, 95]], css:S=>`
     ${S} .holo-layer{background-image:linear-gradient(115deg, rgba(60,120,40,0), rgba(140,210,100,.4) 40%, rgba(255,190,215,.3) 55%, rgba(60,120,40,0)); background-size:300% 300%; background-position:var(--hbx) var(--hby); mix-blend-mode:soft-light; opacity:.9;}
-    ${S} .fxd-ffx::before{background-image:${VINES}; background-size:100% 100%; ${CORNER_MASK} animation:fxdGrowCorners 9s ease-in-out infinite; filter:drop-shadow(0 1px 1px rgba(0,0,0,.6));}
+    ${S} .fxd-ffx::before{background-image:${VINES}; background-size:100% 100%; ${CORNER_MASK} animation:fxdGrowCorners 9s ease-in-out var(--sheen-n, 3) both; filter:drop-shadow(0 1px 1px rgba(0,0,0,.6));}
     ${S} .fxd-ffx i{width:11px; height:11px; margin:-5.5px; border-radius:50%; background:radial-gradient(circle, #ffe9a8 0 15%, #ff7aa0 18% 42%, #c22d5c 46% 62%, transparent 66%); filter:drop-shadow(0 0 2px rgba(255,120,160,.8)); --s:1; animation:fxdBloom 9s ease-in-out infinite;}
     ${S} .fxd-ffx i:nth-child(2){animation-delay:.3s;} ${S} .fxd-ffx i:nth-child(3){animation-delay:.6s;} ${S} .fxd-ffx i:nth-child(4){animation-delay:.5s;} ${S} .fxd-ffx i:nth-child(5){animation-delay:.2s;}`},
   pollen:{label:'Pollen drift', theme:'Meadows: warm sheen, golden pollen motes drift up through the light', n:16, d:[4, 8], y:[40, 110], css:S=>`
@@ -19103,7 +19103,7 @@ const FOILS = {
       background-size:9px 9px, 9px 9px, 300% 300%; background-position:0 0, 4.5px 4.5px, var(--hbx) var(--hby); mix-blend-mode:soft-light; opacity:.95;}
     ${S}{box-shadow:inset 0 0 0 2px #b8782e, inset 0 0 0 3.5px rgba(40,140,140,.55), 0 0 8px rgba(200,140,60,.3);}
     ${S} .fxd-ffx::before{background-image:${WAVE_EMBLEM}; background-size:38% auto; background-position:50% 42%; opacity:.4; mix-blend-mode:overlay;}
-    ${S} .fxd-ffx::after{background-image:linear-gradient(105deg, transparent 42%, rgba(255,248,220,.75) 50%, transparent 58%); background-size:300% 100%; animation:fxdSweep 5s ease-in-out infinite; mix-blend-mode:overlay;}`},
+    ${S} .fxd-ffx::after{background-image:linear-gradient(105deg, transparent 42%, rgba(255,248,220,.75) 50%, transparent 58%); background-size:300% 100%; animation:fxdSweep 5s ease-in-out var(--sheen-n, 3) both; mix-blend-mode:overlay;}`},
   filigree:{label:'Bronze filigree', theme:'Otter civilisation: scrolled bronze filigree in the frame with verdigris; the art stays clean', n:0, css:S=>`
     ${S} .holo-layer{padding:7% 7% 9%; ${BORDER_MASK} background-image:linear-gradient(115deg, #5a3214, #e8b468 28%, #fff1cc 36%, #9a5e24 50%, #3e9a90 64%, #e0a860 78%, #4a2810); background-size:300% 300%; background-position:var(--hbx) var(--hby); mix-blend-mode:hard-light; opacity:.85;}
     ${S} .fxd-ffx::before{background-image:${FILIGREE}; background-size:100% 100%; filter:drop-shadow(0 0 1px rgba(0,0,0,.8)) drop-shadow(0 0 2px rgba(255,200,120,.4));}
@@ -19112,7 +19112,7 @@ const FOILS = {
     ${S} .holo-layer{background-image:${HEX_CELLS}, linear-gradient(115deg, #7a4a00 0%, #ffc83a 25%, #fff0b0 35%, #e8961a 50%, #ffd45a 65%, #8a5200 100%); background-size:14px 24.5px, 300% 300%; background-position:0 0, var(--hbx) var(--hby); mix-blend-mode:soft-light; opacity:.95;
       -webkit-mask-image:radial-gradient(ellipse 85% 75% at var(--hx) var(--hy), #000 0%, rgba(0,0,0,.6) 50%, rgba(0,0,0,.3)); mask-image:radial-gradient(ellipse 85% 75% at var(--hx) var(--hy), #000 0%, rgba(0,0,0,.6) 50%, rgba(0,0,0,.3));}
     ${S}{box-shadow:inset 0 0 0 2.5px #e8a21a, 0 0 10px rgba(255,180,40,.4);}
-    ${S} .fxd-ffx i{top:-2px; width:6px; height:2px; margin-left:-3px; border-radius:0 0 5px 5px; transform-origin:50% 0; background:linear-gradient(90deg, #b06a00, #ffdc6a 45%, #f0a020 60%, #8a4a00); box-shadow:0 0 4px rgba(255,190,50,.7); animation:fxdHoney 6s ease-in infinite;}
+    ${S} .fxd-ffx i{top:-2px; width:6px; height:2px; margin-left:-3px; border-radius:0 0 5px 5px; transform-origin:50% 0; background:linear-gradient(90deg, #b06a00, #ffdc6a 45%, #f0a020 60%, #8a4a00); box-shadow:0 0 4px rgba(255,190,50,.7); animation:fxdHoney 6s ease-in var(--sheen-n, 3) both;}
     ${S} .fxd-ffx i:nth-child(2){animation-delay:-1.6s;} ${S} .fxd-ffx i:nth-child(3){animation-delay:-3.4s;} ${S} .fxd-ffx i:nth-child(4){animation-delay:-4.6s;}
     @keyframes fxdHoney{0%{height:2px; opacity:.95;} 70%{height:22px;} 82%{height:26px; opacity:1;} 100%{height:26px; opacity:0;}}`},
   uranium:{label:'Radioactive glow', theme:'Uranium (World 3): green pulse, geiger flicker, sickly sparks', n:9, d:[.9, 1.8], y:[8, 92], css:S=>`
@@ -19125,11 +19125,11 @@ const FOILS = {
     ${S} .fxd-ffx::before{background-image:${CIRCUIT_DIM}; background-size:100% 100%; opacity:.6; filter:drop-shadow(0 0 1px rgba(0,0,0,.6));}
     ${S} .fxd-ffx::after{background-image:${CIRCUIT_LIT}; background-size:100% 100%; filter:drop-shadow(0 0 2px #c6ff2a) drop-shadow(0 0 4px rgba(170,255,40,.6));
       -webkit-mask-image:linear-gradient(0deg, transparent 0%, #000 8%, #000 18%, transparent 30%); mask-image:linear-gradient(0deg, transparent 0%, #000 8%, #000 18%, transparent 30%);
-      -webkit-mask-size:100% 300%; mask-size:100% 300%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; animation:fxdCurrent 2.6s linear infinite; opacity:.85;}
+      -webkit-mask-size:100% 300%; mask-size:100% 300%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; animation:fxdCurrent 2.6s linear var(--sheen-n, 3) both; opacity:.85;}
     @keyframes fxdCurrent{0%{-webkit-mask-position:0 0%; mask-position:0 0%;} 100%{-webkit-mask-position:0 100%; mask-position:0 100%;}}
     ${S} .fxd-ffx i{width:9px; height:14px; margin:-7px -4.5px; border-radius:3px 3px 2px 2px; background:linear-gradient(180deg, #e8ff9a, #a8f02a 60%, #5a8a10); box-shadow:0 0 6px 2px rgba(190,255,60,.8), inset 0 2px 0 #556b1a; animation:fxdBreathe 1.3s ease-in-out infinite;}`},
   voidstatic:{label:'Void static', theme:'Void: the edges crawl with dark static and stars', n:10, d:[1.2, 2.6], y:[3, 97], css:S=>`
-    ${S} .holo-layer{background-image:${noise('.9', 1, 2, '0 0 0 0 .78  0 0 0 0 .62  0 0 0 0 1  0 0 0 -1.6 1.25', 'fractalNoise', 120)}; background-size:120px 120px; mix-blend-mode:screen; opacity:.5; animation:fxdStatic .45s steps(5) infinite;
+    ${S} .holo-layer{background-image:${noise('.9', 1, 2, '0 0 0 0 .78  0 0 0 0 .62  0 0 0 0 1  0 0 0 -1.6 1.25', 'fractalNoise', 120)}; background-size:120px 120px; mix-blend-mode:screen; opacity:.5; animation:fxdStatic .45s steps(5) var(--sheen-n, 12);
       -webkit-mask-image:radial-gradient(ellipse 70% 62% at 50% 50%, transparent 40%, #000 82%); mask-image:radial-gradient(ellipse 70% 62% at 50% 50%, transparent 40%, #000 82%);}
     @keyframes fxdStatic{0%{background-position:0 0;} 20%{background-position:-37px 21px;} 40%{background-position:53px -14px;} 60%{background-position:-11px 47px;} 80%{background-position:29px 9px;} 100%{background-position:0 0;}}
     ${S} .fxd-ffx::before{background:radial-gradient(ellipse 72% 64% at 50% 50%, transparent 52%, rgba(20,8,40,.75) 92%);}
@@ -19160,7 +19160,7 @@ const FOILS = {
     ${S} .holo-layer{background-image:linear-gradient(115deg, rgba(240,235,220,0), rgba(250,245,232,.5) 40%, rgba(240,235,220,0) 60%); background-size:300% 300%; background-position:var(--hbx) var(--hby); mix-blend-mode:soft-light; opacity:.9;}
     ${S} .fxd-ffx::before{background-image:${MOUNTAINS}; background-size:100% 100%; mix-blend-mode:multiply;}
     ${S} .fxd-ffx::after{inset:24% -6% auto; height:34%; background-image:${STROKE}; background-size:100% 100%; mix-blend-mode:multiply;
-      -webkit-mask-image:linear-gradient(90deg, #000 45%, transparent 55%); mask-image:linear-gradient(90deg, #000 45%, transparent 55%); -webkit-mask-size:240% 100%; mask-size:240% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; animation:fxdPaint 7s ease-in-out infinite;}
+      -webkit-mask-image:linear-gradient(90deg, #000 45%, transparent 55%); mask-image:linear-gradient(90deg, #000 45%, transparent 55%); -webkit-mask-size:240% 100%; mask-size:240% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; animation:fxdPaint 7s ease-in-out var(--sheen-n, 3);}
     @keyframes fxdPaint{0%{-webkit-mask-position:100% 0; mask-position:100% 0; opacity:1;} 30%,78%{-webkit-mask-position:0 0; mask-position:0 0; opacity:1;} 100%{-webkit-mask-position:0 0; mask-position:0 0; opacity:0;}}`},
   redacted:{label:'Redacted', theme:'Spy set: black bars slide off to reveal the art; point at it and they all clear', n:4, at:[[12, 18], [30, 33], [8, 49], [24, 63]], css:S=>`
     ${S} .holo-layer{background-image:linear-gradient(115deg, rgba(200,205,215,0), rgba(235,240,248,.45) 40%, rgba(200,205,215,0) 60%); background-size:300% 300%; background-position:var(--hbx) var(--hby); mix-blend-mode:soft-light; opacity:.9;}
@@ -19302,16 +19302,16 @@ const STATUS_CSS = `
   @keyframes fxdPsnTick{0%{transform:scale(1);} 35%{transform:scale(.8);} 100%{transform:scale(1);}}
   .abadge.poison.fxd-psn-tick{animation:fxdPsnTick .32s ease-out;}
   /* Bleed: blood runs from the top edge; the edges throb like a heartbeat */
-  .fxd-st-bleed{animation:fxdHeartV 1.5s ease-in-out infinite;}
-  @keyframes fxdHeartV{0%,100%{box-shadow:inset 0 0 8px rgba(160,0,10,.35);} 12%{box-shadow:inset 0 0 18px rgba(210,0,16,.8);} 24%{box-shadow:inset 0 0 10px rgba(160,0,10,.45);} 36%{box-shadow:inset 0 0 16px rgba(210,0,16,.7);}}
-  .fxd-st-bleed i{top:-1px; width:4px; margin-left:-2px; border-radius:0 0 4px 4px; background:linear-gradient(180deg, #4a0005, #c8121e); animation:fxdDrip var(--d) ease-in infinite; animation-delay:var(--dl);}
+  .fxd-st-bleed::before{content:''; position:absolute; inset:0; border-radius:inherit; box-shadow:inset 0 0 18px rgba(210,0,16,.85); animation:fxdHeartV 1.5s ease-in-out infinite;} /* 2026-12-31 (LAG4): opacity and scale only, so the graphics side plays it (arena_template.html, bwGlow) */
+  @keyframes fxdHeartV{0%,100%{opacity:.35;} 12%{opacity:1;} 24%{opacity:.5;} 36%{opacity:.85;}}
+  .fxd-st-bleed i{top:-1px; width:4px; margin-left:-2px; border-radius:0 0 4px 4px; background:linear-gradient(180deg, #4a0005, #c8121e); height:var(--len, 18cqh); transform-origin:50% 0; animation:fxdDrip var(--d) ease-in infinite; animation-delay:var(--dl);}
   .fxd-st-bleed i::after{content:''; position:absolute; left:50%; bottom:-4px; width:7px; height:8px; margin-left:-3.5px; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; background:radial-gradient(circle at 35% 35%, #ff6a6a, #b80d18 55%, #5a0008);}
-  @keyframes fxdDrip{0%{height:0; opacity:1;} 65%{height:var(--len, 18cqh);} 80%{height:calc(var(--len, 18cqh) + 3px); opacity:1;} 100%{height:calc(var(--len, 18cqh) + 3px); opacity:0;}}
+  @keyframes fxdDrip{0%{transform:scaleY(0); opacity:1;} 65%{transform:scaleY(1);} 80%{transform:scaleY(1.12); opacity:1;} 100%{transform:scaleY(1.12); opacity:0;}}
   /* Decay: grey-violet mould creeps in from the corners; spores lift off */
   .fxd-st-decay{background:radial-gradient(circle at 0 100%, rgba(150,130,170,.62), transparent 40%), radial-gradient(circle at 100% 0, rgba(150,130,170,.5), transparent 34%), radial-gradient(circle at 100% 100%, rgba(120,110,140,.45), transparent 30%);}
   .fxd-st-decay::before{background-image:${noise('.25', 3, 5, '0 0 0 0 .78  0 0 0 0 .72  0 0 0 0 .86  0 0 0 -2.4 1.15', 'fractalNoise', 90)}; background-size:90px 90px; opacity:.8; background-repeat:repeat;
     -webkit-mask-image:radial-gradient(circle at 0 100%, #000 var(--fxd-g), transparent calc(var(--fxd-g) + 12%)), radial-gradient(circle at 100% 0, #000 calc(var(--fxd-g)*.8), transparent calc(var(--fxd-g)*.8 + 12%));
-    mask-image:radial-gradient(circle at 0 100%, #000 var(--fxd-g), transparent calc(var(--fxd-g) + 12%)), radial-gradient(circle at 100% 0, #000 calc(var(--fxd-g)*.8), transparent calc(var(--fxd-g)*.8 + 12%)); animation:fxdCreep 5s ease-in-out infinite alternate;}
+    mask-image:radial-gradient(circle at 0 100%, #000 var(--fxd-g), transparent calc(var(--fxd-g) + 12%)), radial-gradient(circle at 100% 0, #000 calc(var(--fxd-g)*.8), transparent calc(var(--fxd-g)*.8 + 12%)); animation:fxdCreep 5s ease-in-out var(--sheen-n, 4) alternate both;}
   @property --fxd-g{syntax:'<percentage>'; inherits:false; initial-value:10%;}
   @keyframes fxdCreep{0%{--fxd-g:22%;} 100%{--fxd-g:40%;}}
   .fxd-st-decay i{bottom:4%; width:3px; height:3px; border-radius:50%; background:#d8cce6; box-shadow:0 0 3px #a890c8; animation:fxdSpore var(--d) ease-out infinite; animation-delay:var(--dl);}
@@ -19341,7 +19341,7 @@ const STATUS_CSS = `
   @keyframes fxdAim{to{transform:rotate(360deg);}}
   /* Daunt: a cold purple pall settles from the top; cold drops fall */
   .fxd-st-daunt{background:linear-gradient(180deg, rgba(70,40,140,.6), rgba(70,40,140,.2) 45%, rgba(70,40,140,0) 70%); animation:fxdPall 3s ease-in-out infinite;}
-  @keyframes fxdPall{50%{background-position:0 6px;} 0%,100%{background-position:0 0;}}
+  @keyframes fxdPall{0%,100%{opacity:.75;} 50%{opacity:1;}}
   .fxd-st-daunt i{top:0; width:2px; height:9px; border-radius:2px; background:linear-gradient(180deg, rgba(190,170,255,0), #c8b8ff); animation:fxdColdDrop var(--d) linear infinite; animation-delay:var(--dl);}
   @keyframes fxdColdDrop{0%{transform:translateY(-10px); opacity:0;} 20%{opacity:.85;} 100%{transform:translateY(55cqh); opacity:0;}}
   /* Wither: black smoke rolls down from the top; dark veins in the edges */
@@ -19606,8 +19606,7 @@ M.badgePop = function(badge, opts){
     .fromTo(badge, {scale:.2, rotation:-20}, {scale:1, rotation:0, duration:.45, ease:'back.out(3)', clearProps:'scale,rotation'}, 0)
     .to(ring, {scale:1.8, opacity:0, duration:.45, ease:'power2.out'}, .05));
 };
-const RK = {mythic:'#dc2626', ancient:'#1e3a8a', divine:'#f8fafc', void:'#7c6f8f', daemonic:'#111111'};
-const rSel = (k, v)=> v ? `.card-tile.rarity-tier-top.fxd-r-alt.fxd-r-${k}-${v}` : `.card-tile.rarity-tier-top:not(.fxd-r-alt):is([style*="--rarity-a:${RK[k]}"], [style*="--rarity-a: ${RK[k]}"], .fxd-r-${k})`;
+const rSel = (k, v)=> v ? `.card-tile.rarity-tier-top.fxd-r-alt.fxd-r-${k}-${v}` : `.card-tile.rarity-tier-top.fxd-r-${k}:not(.fxd-r-alt)`;
 const RUNES = svgUrl(SVG((()=>{ const r = seeded('runes'); let p = ''; const glyph = (x, y)=>{ const k = r()*6|0; const G = ['M0 -3v6M0 -3l2 2M0 0l-2 2', 'M-2 -3v6M-2 -3l4 3l-4 3', 'M0 -3v6M-2 -1l4 2', 'M-2 -3l4 6M2 -3l-4 6', 'M-2 3v-6l4 6v-6', 'M0 -3l2 3l-2 3l-2 -3z'][k]; p += `<path transform='translate(${f1(x)} ${f1(y)})' d='${G}'/>`; };
   for(let k = 0; k < 9; k++){ glyph(7, 12 + k*14.5); glyph(93, 12 + k*14.5); } for(let k = 0; k < 5; k++){ glyph(22 + k*14, 7); glyph(22 + k*14, 133); }
   return `<g fill='none' stroke='#7fb4ff' stroke-width='.9' stroke-linecap='round' stroke-linejoin='round'>${p}</g>`; })()));
@@ -19641,7 +19640,7 @@ const FRAMES_CSS = ()=> `
   ${rSel('ancient', 'c')} .cframe-fx::before{${FRAME_BAND} background-image:${RUNE_RING}; background-size:90% auto; background-position:50% 32%; opacity:.5; mix-blend-mode:screen; filter:drop-shadow(0 0 3px #4a8aff); animation:fxdRuneTurn 30s linear infinite;}
   @keyframes fxdRuneTurn{to{background-position:50% 32%; filter:drop-shadow(0 0 3px #4a8aff) hue-rotate(20deg);}}
   /* ---- Divine: A halo rays · B Ecclesia glass ring · C halo ---- */
-  ${rSel('divine')}::before{background:linear-gradient(115deg, transparent calc(var(--gold-x) - 9%), #fff calc(var(--gold-x)), transparent calc(var(--gold-x) + 9%)), linear-gradient(160deg, #fffdf0 0%, #ffe9a8 22%, #ffffff 40%, #f2d48a 60%, #fffaf0 82%, #e8c070 100%); animation:goldStreak 3.6s ease-in-out infinite;}
+  ${rSel('divine')}::before{background:linear-gradient(115deg, transparent calc(var(--gold-x) - 9%), #fff calc(var(--gold-x)), transparent calc(var(--gold-x) + 9%)), linear-gradient(160deg, #fffdf0 0%, #ffe9a8 22%, #ffffff 40%, #f2d48a 60%, #fffaf0 82%, #e8c070 100%); animation:goldStreak 3.6s ease-in-out var(--sheen-n, 3) both;}
   ${rSel('divine')} .cframe-fx::before{${FRAME_BAND} background:repeating-conic-gradient(from 160deg at 50% -8%, rgba(255,250,220,0) 0deg 5deg, rgba(255,250,220,.5) 7deg, rgba(255,250,220,0) 9deg 15deg); -webkit-mask-image:linear-gradient(180deg, #000 0%, rgba(0,0,0,.4) 45%, transparent 75%); mask-image:linear-gradient(180deg, #000 0%, rgba(0,0,0,.4) 45%, transparent 75%); mix-blend-mode:screen; animation:fxdRays 8s ease-in-out infinite alternate;}
   @keyframes fxdRays{0%{transform:rotate(-3deg); opacity:.75;} 100%{transform:rotate(3deg); opacity:1;}}
   ${rSel('divine', 'b')}::before{background:repeating-linear-gradient(90deg, #c8102e 0 14%, #1a1a1a 14% 15%, #1d4fb8 15% 29%, #1a1a1a 29% 30%, #e0a21a 30% 44%, #1a1a1a 44% 45%, #1d8a45 45% 59%, #1a1a1a 59% 60%); background-size:60% 100%; filter:saturate(1.3) brightness(1.2); animation:fxdRingFlow 14s linear infinite;}
@@ -19650,7 +19649,7 @@ const FRAMES_CSS = ()=> `
   ${rSel('divine', 'c')} .cframe-fx::before{${FRAME_BAND} background:radial-gradient(ellipse 30% 5% at 50% 7%, transparent 55%, rgba(255,245,200,.95) 70%, rgba(255,230,150,.5) 82%, transparent 100%); filter:drop-shadow(0 0 4px #fff3c0); animation:fxdHaloBob 3s ease-in-out infinite;}
   @keyframes fxdHaloBob{0%,100%{transform:translateY(0);} 50%{transform:translateY(-1.5%);}}
   /* ---- Void: A static edge · B unravelling · C hollow (inverted rim) ---- */
-  ${rSel('void')}::before{background:${noise('.8', 1, 31, '0 0 0 0 .6  0 0 0 0 .5  0 0 0 0 .8  0 0 0 0 1', 'fractalNoise', 80)}, #3a2f4a; background-size:80px 80px, 100% 100%; animation:fxdStatic .5s steps(5) infinite;}
+  ${rSel('void')}::before{background:${noise('.8', 1, 31, '0 0 0 0 .6  0 0 0 0 .5  0 0 0 0 .8  0 0 0 0 1', 'fractalNoise', 80)}, #3a2f4a; background-size:80px 80px, 100% 100%; animation:fxdStatic .5s steps(5) var(--sheen-n, 12);}
   ${rSel('void')} .cframe-fx::before{${FRAME_BAND} background:radial-gradient(circle at 6% 10%, #fff 0 .8px, transparent 1.4px), radial-gradient(circle at 94% 22%, #e6dcff 0 .8px, transparent 1.4px), radial-gradient(circle at 8% 78%, #fff 0 .7px, transparent 1.3px), radial-gradient(circle at 90% 88%, #e6dcff 0 .9px, transparent 1.5px), radial-gradient(circle at 50% 3%, #fff 0 .7px, transparent 1.3px), radial-gradient(ellipse 70% 62% at 50% 50%, transparent 58%, rgba(30,10,50,.65) 96%); animation:fxdBreathe 2.6s ease-in-out infinite;}
   ${rSel('void', 'b')}::before{background:conic-gradient(from var(--fxd-a), #7c6f8f 0 40deg, transparent 40deg 55deg, #b8a8d8 55deg 120deg, transparent 120deg 128deg, #5a4a70 128deg 230deg, transparent 230deg 250deg, #9a8ab8 250deg 360deg); animation:fxdAngle 7s linear infinite;}
   ${rSel('void', 'b')} .cframe-fx::before{${FRAME_BAND} box-shadow:inset 0 0 14px rgba(120,70,200,.55);}
@@ -19660,7 +19659,7 @@ const FRAMES_CSS = ()=> `
   ${rSel('daemonic')}::before{background:${noise('.05 .14', 3, 41, '0 0 0 0 1  0 0 0 0 .3  0 0 0 0 .05  0 0 0 -2.2 1.9', 'fractalNoise', 120)}, linear-gradient(0deg, #ff6a10, #9a0a06 50%, #120404); background-size:120px 120px, 100% 100%; animation:fxdFlame 3.9s linear infinite;}
   ${rSel('daemonic')} .cframe-fx::before{${FRAME_BAND} background:${noise('.05 .12', 3, 43, '0 0 0 0 1  0 0 0 0 .25  0 0 0 0 .04  0 0 0 -3 2', 'fractalNoise', 120)}; background-size:120px 120px; -webkit-mask-image:linear-gradient(0deg, #000 0%, rgba(0,0,0,.5) 14%, transparent 26%); mask-image:linear-gradient(0deg, #000 0%, rgba(0,0,0,.5) 14%, transparent 26%); mix-blend-mode:screen; animation:fxdFlame 4.8s linear infinite;}
   ${rSel('daemonic', 'b')}::before{background:linear-gradient(160deg, #1a0606, #000 40%, #5a0a06 70%, #000);}
-  ${rSel('daemonic', 'b')} .cframe-fx::before{${FRAME_BAND} background-image:${HORNS}; background-size:100% 100%; animation:fxdEyes 5s steps(1) infinite;}
+  ${rSel('daemonic', 'b')} .cframe-fx::before{${FRAME_BAND} background-image:${HORNS}; background-size:100% 100%; animation:fxdEyes 5s steps(1) var(--sheen-n, 3);}
   @keyframes fxdEyes{0%,46%,54%,100%{filter:drop-shadow(0 0 3px #ff1a0a);} 48%,52%{filter:drop-shadow(0 0 0 #000) brightness(.4);}}
   ${rSel('daemonic', 'c')}::before{background:linear-gradient(0deg, #ff4a10, #5a0602 35%, #0a0202 70%); animation:fxdBreathe 3s ease-in-out infinite;}
   ${rSel('daemonic', 'c')} .cframe-fx::before{${FRAME_BAND} background-image:radial-gradient(circle, #ffb060 0 1px, transparent 1.6px), radial-gradient(circle, #ff5a20 0 .8px, transparent 1.4px); background-size:23px 31px, 17px 26px; background-repeat:repeat; -webkit-mask-image:linear-gradient(0deg, #000, transparent 55%); mask-image:linear-gradient(0deg, #000, transparent 55%); animation:fxdEmbers 3s linear infinite;}
@@ -19683,7 +19682,7 @@ const FRAMES_CSS = ()=> `
   .card-tile.is-supreme.rarity-tier-top:not(.fxd-plain) .cframe-fx::after{inset:1px; padding:2px; border-radius:11px;}
   /* ---- Shiny mark (tr-shiny-mark): the ✦ cycles colour and throws a four-point flash ---- */
   .shiny-mark:not(.fxd-plain){animation:fxdShinyMark 2.4s ease-in-out infinite;}
-  @keyframes fxdShinyMark{0%,100%{transform:scale(.9) rotate(0deg); filter:hue-rotate(0deg) drop-shadow(0 0 2px #fff);} 45%{transform:scale(1.25) rotate(20deg); filter:hue-rotate(160deg) drop-shadow(0 0 6px #fff);} 55%{transform:scale(1) rotate(25deg); filter:hue-rotate(200deg) drop-shadow(0 0 3px #fff);}}
+  @keyframes fxdShinyMark{0%,100%{transform:scale(.9) rotate(0deg); filter:hue-rotate(0deg);} 45%{transform:scale(1.25) rotate(20deg); filter:hue-rotate(160deg);} 55%{transform:scale(1) rotate(25deg); filter:hue-rotate(200deg);}}
   /* ---- Antique / Classic editions (tr-antique, tr-classic) ---- */
   .card-tile.hof-antique:not(.fxd-plain) .ico{filter:sepia(.55) saturate(.85) contrast(1.05) brightness(.96);}
   .card-tile.hof-antique:not(.fxd-plain) .ico::after{content:''; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
@@ -19700,7 +19699,7 @@ const FRAMES_CSS = ()=> `
   @keyframes fxdEggWobble{0%,84%,100%{transform:rotate(0);} 88%{transform:rotate(-12deg);} 92%{transform:rotate(9deg);} 96%{transform:rotate(-4deg);}}
   /* ---- Boss tiles (tr-boss-extended): full-bleed art in a black-iron frame with a red under-glow ---- */
   .card-tile.fxd-boss::before{inset:-2px; border-radius:14px; z-index:3; pointer-events:none; padding:3px; box-sizing:border-box; ${BORDER_MASK}
-    background:linear-gradient(115deg, transparent calc(var(--gold-x) - 7%), rgba(255,120,90,.9) var(--gold-x), transparent calc(var(--gold-x) + 7%)), linear-gradient(160deg, #3a3c42, #0e0f12 35%, #4a4c54 60%, #121316); animation:goldStreak 5.5s ease-in-out infinite;}
+    background:linear-gradient(115deg, transparent calc(var(--gold-x) - 7%), rgba(255,120,90,.9) var(--gold-x), transparent calc(var(--gold-x) + 7%)), linear-gradient(160deg, #3a3c42, #0e0f12 35%, #4a4c54 60%, #121316); animation:goldStreak 5.5s ease-in-out var(--sheen-n, 3) both;}
   .card-tile.fxd-boss{box-shadow:0 6px 14px -4px rgba(200,20,10,.65), 0 0 0 1px #000;}
   .card-tile.fxd-boss .cframe-fx::after{${FRAME_BAND} z-index:3; background:radial-gradient(circle at 4% 3%, #8a8f99 0 2px, #2a2c30 2.6px, transparent 3.4px), radial-gradient(circle at 96% 3%, #8a8f99 0 2px, #2a2c30 2.6px, transparent 3.4px), radial-gradient(circle at 4% 97%, #8a8f99 0 2px, #2a2c30 2.6px, transparent 3.4px), radial-gradient(circle at 96% 97%, #8a8f99 0 2px, #2a2c30 2.6px, transparent 3.4px), linear-gradient(0deg, rgba(200,20,10,.3), transparent 22%);}
 `;
@@ -19732,7 +19731,7 @@ const BACKS_CSS = `
   .fxd-back{overflow:hidden; isolation:isolate;} .fxd-back:not(.po2-back){position:relative;} /* 2026-10-15: the opener's back is absolute (inset:0); relative collapsed it to a band */
   .fxd-back::before, .fxd-back::after{content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;}
   .fxd-back .po2-back-crest, .fxd-back .fxd-crest{position:relative; z-index:2; filter:drop-shadow(0 2px 2px rgba(0,0,0,.5));}
-  .fxd-back::after{background:linear-gradient(115deg, transparent 35%, rgba(255,255,255,.35) 48%, transparent 60%); background-size:300% 100%; animation:fxdSweep 4s ease-in-out infinite; z-index:3; mix-blend-mode:overlay;}
+  .fxd-back::after{background:linear-gradient(115deg, transparent 35%, rgba(255,255,255,.35) 48%, transparent 60%); background-size:300% 100%; animation:fxdSweep 4s ease-in-out var(--sheen-n, 3) both; z-index:3; mix-blend-mode:overlay;}
   .fxd-back-acorn{background:radial-gradient(circle at 50% 50%, #7a4e24 0 22%, transparent 23%), repeating-linear-gradient(45deg, #4a2e16 0 4px, #563619 4px 8px), #4a2e16 !important; box-shadow:inset 0 0 0 3px #c8954a, inset 0 0 0 5px #3a2410, inset 0 0 16px rgba(0,0,0,.5) !important;}
   .fxd-back-acorn::before{background:radial-gradient(circle at 50% 50%, transparent 24%, rgba(255,220,150,.5) 25%, transparent 27%, transparent 33%, rgba(255,220,150,.3) 34%, transparent 35.5%);}
   .fxd-back-otter{background:repeating-linear-gradient(45deg, #7a2a22 0 5px, #a8463c 5px 6px, #6a2018 6px 11px), repeating-linear-gradient(-45deg, rgba(200,140,70,.4) 0 5px, transparent 5px 11px), #7a2a22 !important; box-shadow:inset 0 0 0 3px #c98a3e, inset 0 0 0 5px #2a6a78, inset 0 0 16px rgba(0,0,0,.45) !important;}
@@ -19758,7 +19757,7 @@ M.cardBack = function(el, key){
 const FRAMES = {
   'otter-a':{label:'Bronze and oxblood, wave crest', css:S=>`${S}{box-shadow:inset 0 0 0 3px #c98a3e, inset 0 0 0 5px #6a1e18, inset 0 0 0 6px #2a6a78, 0 0 0 1px #3a1a0a;}
     ${S} .fxd-frx::before{inset:auto 30% auto; top:-1px; height:12%; background:${WAVE_EMBLEM} center/contain no-repeat, radial-gradient(ellipse at 50% 0, #6a1e18 0 60%, transparent 62%); filter:drop-shadow(0 1px 1px #000);}
-    ${S} .fxd-frx::after{background:linear-gradient(115deg, transparent 40%, rgba(255,230,180,.55) 50%, transparent 60%); background-size:300% 100%; padding:5px; ${BORDER_MASK} animation:fxdSweep 4.5s ease-in-out infinite;}`},
+    ${S} .fxd-frx::after{background:linear-gradient(115deg, transparent 40%, rgba(255,230,180,.55) 50%, transparent 60%); background-size:300% 100%; padding:5px; ${BORDER_MASK} animation:fxdSweep 4.5s ease-in-out var(--sheen-n, 3) both;}`},
   'otter-b':{label:'River banner', css:S=>`${S}{box-shadow:inset 0 0 0 3px #f2e6cc, inset 0 0 0 6px #2a5a8a;}
     ${S} .fxd-frx::before{top:auto; height:16%; bottom:20%; background:${WAVES} 0 50%/30px 9px repeat-x; opacity:.85; animation:fxdTide 3s linear infinite; filter:drop-shadow(0 0 2px #2a6aaa);}`},
   'hummingbird-a':{label:'Jewel studs on cliff stone', css:S=>`${S}{box-shadow:inset 0 0 0 4px #8a8478, inset 0 0 0 5px #3a3630;}
@@ -19803,7 +19802,7 @@ const FRAMES = {
     ${S} .fxd-frx::after{inset:auto 0 0; height:12%; background:repeating-linear-gradient(90deg, #8a5a28 0 8px, #6a4418 8px 9px); opacity:.85;}`},
   'living-a':{label:'Living ink border (writhes)', css:S=>`${S} .fxd-frx::before{padding:5%; ${BORDER_MASK} background:#0e0c14; filter:url(#fxdInkF);}
     ${S}{box-shadow:none;}`},
-  'living-b':{label:'Ink tendrils creep from the corners', css:S=>`${S} .fxd-frx::before{background:${svgUrl(SVG(`<path d='${threadPath('tendril', 4)}' fill='none' stroke='#0e0c14' stroke-width='1.6' stroke-linecap='round'/>`))} 0 0/100% 100% no-repeat; ${CORNER_MASK} animation:fxdGrowCorners 8s ease-in-out infinite;}`},
+  'living-b':{label:'Ink tendrils creep from the corners', css:S=>`${S} .fxd-frx::before{background:${svgUrl(SVG(`<path d='${threadPath('tendril', 4)}' fill='none' stroke='#0e0c14' stroke-width='1.6' stroke-linecap='round'/>`))} 0 0/100% 100% no-repeat; ${CORNER_MASK} animation:fxdGrowCorners 8s ease-in-out var(--sheen-n, 3) both;}`},
 };
 M.FRAMES = FRAMES;
 M.frame = function(el, key){
@@ -20589,7 +20588,7 @@ function ambLoop(now){
   const dt = Math.min(0.1, (now - (ambLast || now))/1000);
   if(document.body.classList.contains('sty-staging')) ambLast = now;
   else if(now - ambLast >= (typeof mapCanvasGap === 'function' ? mapCanvasGap() - 3 : 32)){ ambLast = now; const k = tscale(); AMB_LIVE.forEach(a=>{ try{ a.tick(dt*k); }catch(e){ a.stop(); } }); }
-  if(AMB_LIVE.size) ambRaf = requestAnimationFrame(ambLoop);
+  if(AMB_LIVE.size) ambRaf = setTimeout(()=> requestAnimationFrame(ambLoop), (typeof mapCanvasGap === 'function' ? mapCanvasGap() : 32) - 14);
 }
 const SPR = new Map();
 function sprite(kind, c){
@@ -21079,7 +21078,7 @@ css('nodes', `
 .fxe-bramble svg{width:100%; height:100%; overflow:visible;}
 @keyframes fxeBrSway{0%,100%{transform:translate(-50%,-50%) rotate(-4deg);} 50%{transform:translate(-50%,-50%) rotate(4deg);}}
 .map-node-hidden.fxe-locked .map-node-lock{animation:fxeLockGlint 5s ease-in-out infinite; display:inline-block;}
-@keyframes fxeLockGlint{0%,86%,100%{filter:none; transform:rotate(0);} 90%{filter:brightness(1.8) drop-shadow(0 0 4px #fff2b0); transform:rotate(-12deg);} 94%{transform:rotate(10deg);}}
+@keyframes fxeLockGlint{0%,86%,100%{filter:brightness(1); transform:rotate(0);} 90%{filter:brightness(2); transform:rotate(-12deg);} 94%{transform:rotate(10deg);}}
 .fxe-wisps{width:84px; height:60px;}
 .fxe-wisps i{position:absolute; width:44px; height:20px; border-radius:50%; background:radial-gradient(ellipse, rgba(235,240,245,.75), transparent 70%); animation:fxeWisp 7s ease-in-out infinite;}
 .fxe-wisps i:nth-child(2){left:36px; top:30px; animation-delay:-3.5s;} .fxe-wisps i:nth-child(3){left:6px; top:36px; animation-delay:-1.8s;}
@@ -21522,7 +21521,7 @@ css('curio', `
 .fxe-cu[data-curio="bottle"] .mcu-ico{animation:fxeBob 3s ease-in-out infinite;}
 .fxe-cu[data-curio="crab"] .mcu-ico{animation:fxeSide 4.4s steps(1) infinite;}
 .fxe-cu[data-curio="lantern"] .mcu-ico, .fxe-cu[data-curio="peddler"] .mcu-ico{transform-origin:50% 0; animation:fxeLamp 3.4s ease-in-out infinite, fxeGlowF .2s steps(2) infinite alternate;}
-.fxe-cu[data-curio="wisp"] .mcu-ico{animation:fxeWispB 4s ease-in-out infinite;}
+.fxe-cu[data-curio="wisp"] .mcu-ico{filter:drop-shadow(0 0 10px rgba(140,220,255,.95)); animation:fxeWispB 4s ease-in-out infinite;}
 .fxe-cu[data-curio="drum"] .mcu-ico{animation:fxeThump 3s ease-in-out infinite;}
 .fxe-cu[data-curio="eyrie"] .mcu-ico{animation:fxeTilt 7s ease-in-out infinite;}
 .fxe-cu[data-curio="ashcairn"] .mcu-ico{animation:fxeEmberG 2.6s ease-in-out infinite;}
@@ -21534,9 +21533,9 @@ css('curio', `
 @keyframes fxeSide{0%{transform:translateX(0) scaleX(1);} 25%{transform:translateX(-5px) scaleX(1);} 50%{transform:translateX(-5px) scaleX(-1);} 62%{transform:translateX(3px) scaleX(-1) rotate(-6deg);} 75%{transform:translateX(3px) scaleX(-1);}}
 @keyframes fxeLamp{0%,100%{transform:rotate(-5deg);} 50%{transform:rotate(5deg);}}
 @keyframes fxeGlowF{from{filter:drop-shadow(0 0 4px rgba(255,170,60,.7));} to{filter:drop-shadow(0 0 10px rgba(255,200,90,1));}}
-@keyframes fxeWispB{0%,100%{transform:translateY(0); opacity:.55; filter:drop-shadow(0 0 6px rgba(140,220,255,.8));} 50%{transform:translateY(-7px); opacity:1; filter:drop-shadow(0 0 14px rgba(140,220,255,1));}}
+@keyframes fxeWispB{0%,100%{transform:translateY(0); opacity:.55;} 50%{transform:translateY(-7px); opacity:1;}}
 @keyframes fxeThump{0%,70%,100%{transform:scale(1);} 74%{transform:scale(1.18,.86);} 80%{transform:scale(.95,1.06);} 86%{transform:scale(1);}}
-@keyframes fxeEmberG{0%,100%{filter:drop-shadow(0 0 2px rgba(255,90,30,.4));} 50%{filter:drop-shadow(0 0 9px rgba(255,110,40,.95));}}
+@keyframes fxeEmberG{0%,100%{filter:brightness(1);} 50%{filter:brightness(1.5);}}
 .fxe-cp.bee{font-size:9px; animation:fxeOrbit 2.4s linear infinite;} .fxe-cp.bee + .bee{animation-duration:3.1s; animation-direction:reverse;}
 @keyframes fxeOrbit{from{transform:rotate(0) translateX(20px) rotate(0);} to{transform:rotate(360deg) translateX(20px) rotate(-360deg);}}
 .fxe-cp.rip{width:30px; height:10px; margin:6px 0 0 -15px; border:1.5px solid rgba(220,245,255,.85); border-radius:50%; animation:fxeRip 2.6s ease-out infinite;}
@@ -21623,7 +21622,7 @@ css('future', `
 .fxe-hb{position:absolute; font-size:14px; line-height:1; pointer-events:none; z-index:6; transform:translate(-50%,-50%); filter:hue-rotate(var(--h, 0deg)) saturate(1.6) drop-shadow(0 0 4px rgba(255,255,255,.6));}
 .fxe-bloom{position:absolute; font-size:18px; pointer-events:none; transform:translate(-50%,-50%); z-index:4;}
 .fxe-totem{position:absolute; font-size:26px; pointer-events:none; transform:translate(-50%,-80%); z-index:5; animation:fxeTotem 2.4s ease-in-out infinite;}
-@keyframes fxeTotem{0%,100%{filter:drop-shadow(0 0 2px rgba(255,80,160,.4));} 33%{filter:drop-shadow(0 0 12px rgba(255,80,160,1));} 66%{filter:drop-shadow(0 0 12px rgba(40,220,255,1));}}
+@keyframes fxeTotem{0%,100%{filter:brightness(1) hue-rotate(0deg);} 33%{filter:brightness(1.4) hue-rotate(0deg);} 66%{filter:brightness(1.4) hue-rotate(140deg);}}
 .fxe-arena{position:absolute; inset:0; overflow:hidden; border-radius:inherit; background:radial-gradient(ellipse 80% 40% at 50% 78%, #e8cf96, #c9a565 60%, #8a6a3a 100%), #3a2a1a;}
 .fxe-arena .fa-stand{position:absolute; left:-5%; right:-5%; top:0; height:46%; background:linear-gradient(#2a1d12, #4a3420); border-bottom:6px solid #6b4a2a;}
 .fxe-arena .fa-head{position:absolute; width:12px; height:12px; border-radius:50%;}
