@@ -21,9 +21,11 @@
 ## 2026-12-30 Package ART33 batch 1 - new PixelLab floors, backgrounds and the River Dolphin (owner item 25)
 - **Battle floors (top-down, wide):** Bramblewood Outskirts, Thistlewood, Pebble Beach, Gannet Cliffs, Caves & Alcoves, Savanna Reaches (Maps 0, 1, 2, 5, 9, 17).
 - **Backgrounds around the board:** new eye-level pictures for the same six maps.
-- **Maps 0-40:** new battle floors and eye-level backgrounds for almost every map and submap (the floors of Maps 8 and 19 stay). Three redos after review: Map 2 shingle, Map 9 cracked cave stone, Map 0 sunny morning. Floors that came out very bright are dimmed.
+- **Maps 0-40:** new battle floors and eye-level backgrounds for almost every map and submap (the floors of Maps 8 and 19 stay), and new near-isometric map art where the old one was flat noise. Three redos after review: Map 2 shingle, Map 9 cracked cave stone, Map 0 sunny morning. Floors that came out very bright are dimmed.
 - **Card packs:** 15 wrapper pictures and a sample set of parts for an opening animation, not wired in yet (`docs/art/art33-2026-12-30.md`).
 - **River Dolphin:** new card art (a real Amazon river dolphin underwater). Prompts and picks: `tools/art/art33_prompts.json`; import `tools/art/art33_import_2026_12_30.py`.
+- The new map art is not used on the five derived maps (Murgle Mayhem, Glimmer Depths, Sunken Grove, Scout Camp, Volcano Lair: `assemble_arena.py` draws their own), so those files were dropped.
+- Maps wearing the new map art carry no sway copies and no tap spots (crystal, water, bush and tree sounds): the old spots were placed on the old pictures.
 
 ## 2026-12-30 Package PERFPACK1 + NETSTAY1: the pack screen on a Mac; the game never reloads by itself
 - **Packs:** while the opener is up, the page under it is not painted and nothing loops there (the map's water, clouds, pulses, falling leaves kept running behind every card); the foil slides by transform instead of repainting the pack each frame. 4x CPU, software raster: hovering the won cards 83 -> 17 ms a frame, hover answer 106-129 -> 69 ms. Opening steps are still over 32 ms there.

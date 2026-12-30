@@ -3570,6 +3570,20 @@
    "updated": "2026-12-30T18:52:00",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "ART33MAPS",
+   "kind": "package",
+   "branch": "art33maps",
+   "worktree": "/home/claude/wt-art33maps",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-30T19:05:19",
+   "updated": "2026-12-30T19:05:19",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
