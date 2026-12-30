@@ -614,7 +614,7 @@ function waysAt(run, b){ const pair = systemsFor(run.day, b);
   return pair.concat(shuffle(SYSTEMS, rngFor('expedition-day', run.day, 'way', b)).filter(x=> !pair.includes(x))).slice(0, EX.L5.WAYS + (fxSum(run, 'scout') ? 1 : 0)); }
 // The path map's rows (the page draws them), from the fight to come (now: it can be chosen), then ahead more: [{b, boss, now, ways}].
 function mapView(run, ahead){ if(!isLoop(run)) return null; const p = run.pending || {}, now = p.k === 'way' || p.k === 'shop' ? p : p.next && p.next.k === 'shop' ? p.next : null, from = run.fights + 1;
-  return Array.from({length: ahead + 1}, (_, i)=> ({b: from + i, boss: from + i === EX.BOSS.AFTER + 1, now: !i && !!now, ways: i || !(now || p.k === 'fight') ? waysAt(run, from + i) : now ? now.path.slice() : [run.sys]})); }
+  return Array.from({length: ahead + 1}, (_, i)=> ({b: from + i, boss: !i && now ? !!now.next : from + i === EX.BOSS.AFTER + 1, now: !i && !!now, ways: i || !(now || p.k === 'fight') ? waysAt(run, from + i) : now ? now.path.slice() : [run.sys]})); }
 function chooseWay(run, p, c){ const to = c.leave ? item(p.path, c.path) : null; if(!to) return false; run.sys = to; run.pending = roundFight(run); return true; }
 function pathFor(run){ return waysAt(run, run.fights + 1); }
 // A card taken or bought may take another's place (out: one copy leaves), so an army can grow better without growing (EXLOOP1-2: 40,000 bot fights, a new card

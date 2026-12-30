@@ -37,7 +37,7 @@ function pw(){ try{ return require('playwright'); }catch(e){ try{ return require
   // activity options: the model's amounts, and a Health price shows what the match really gets
   for(const [kind, id] of [['camp', 'cook'], ['camp', 'drill'], ['lab', 'distil'], ['forge', 'strip'], ['altar', 'drain'], ['lab', 'reagent']]){
     await set(`r.hp = 60; r.maxHp = 60; r.pending = {k: '${kind === 'camp' ? 'camp' : 'act'}', a: '${kind}', o: [{id: '${id}', art: 'purse'}], next: r.pending}`);
-    const amt = await pg.evaluate(i=> BramblewoodRogue.actNum(expeditionLoad().run, i), id), t = await pg.evaluate(()=>{ const b = document.querySelector('[data-ex="markcard"]'); if(b) b.click(); return [...document.querySelectorAll('.ex8-power .ex-line.sel, .ex8-say')].map(e=> e.innerText).join(' ').replace(/\s+/g, ' '); }); // EXLOOK2: the marked option and its effect below
+    const amt = await pg.evaluate(i=> BramblewoodRogue.actNum(expeditionLoad().run, i), id), t = await pg.evaluate(id=>{ const o = document.querySelector('.ex8-power [data-ex="mark"]:not([data-v="rest"])'); o.click(); const b = document.querySelector('[data-ex="markcard"]'); if(b) b.click(); return [...document.querySelectorAll('.ex8-power [data-ex="mark"]:not([data-v="rest"]), .ex8-say')].map(e=> e.innerText).join(' ').replace(/\s+/g, ' '); }); // EXLOOK2: the marked option and its effect below
     ok(t.includes(String(amt)), id + ' shows ' + amt + ': ' + t);
     if(['cook', 'drain', 'reagent'].includes(id)){
       const want = await pg.evaluate(i=>{ const M = BramblewoodRogue, c = expeditionCtx(), r = JSON.parse(JSON.stringify(expeditionLoad().run)), o = r.pending.o[0], a = expBramble(r);

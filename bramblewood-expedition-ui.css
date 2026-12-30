@@ -37,7 +37,7 @@
   .ex-how summary{cursor:pointer; font:700 15px 'Baloo 2';} .ex-how ol{margin:8px 0 0; padding-left:20px; font-size:14px; color:var(--ink-muted);} .ex-how li{margin:4px 0;}
   @media (max-width:560px){ .ex-title{font-size:26px;} .ex-offer{width:calc(50% - 8px); max-width:140px;} .ex-board{height:clamp(360px,58vh,520px);} }
   /* 2026-12-24 (EXPASYNC5L): the v 4 Expedition: home (your card, the day, Start), the leader pick, the start cards, the HUD's hearts and missions, the end's big number */
-  .ex4-lv{display:grid; grid-template-columns:auto 1fr; align-items:center; gap:2px 8px; font-size:12px; color:var(--ink-muted);} .ex4-lv b{color:var(--ink); font:700 13px 'Baloo 2';} .ex4-lv small{grid-column:2; font-size:11px;}
+  .ex4-lv{display:grid; grid-template-columns:auto 1fr; align-items:center; gap:2px 8px; font-size:12px; color:var(--ink-muted);} .ex4-lv b{color:var(--ink); font:700 13px 'Baloo 2';} .ex4-lv small{grid-column:2; font-size:12px;}
   .ex4-bar{display:block; height:8px; border-radius:99px; background:var(--surface); border:1px solid var(--surface-border); overflow:hidden;} .ex4-bar i{display:block; height:100%; background:var(--accent);}
   .ex4-fresh{margin:0; font:700 13px 'Baloo 2'; color:var(--ink-muted);} .ex4-fresh.on{color:var(--health);}
   .ex4-rec{display:flex; align-items:center; gap:10px; padding:6px 0; border-bottom:1px solid var(--surface-border); text-align:left;} .ex4-rec:last-child{border-bottom:0;}
