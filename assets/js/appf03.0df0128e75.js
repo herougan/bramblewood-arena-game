@@ -2408,6 +2408,8 @@ function allyPlayFx(uid, opts){
   requestAnimationFrame(go);
 }
 function hqTileEl(side){ return document.querySelector(`[data-hq="${side}"]`); }
+function ui53PlatesOn(){ if(!UI53_Q) UI53_Q = setTimeout(()=>{ UI53_Q = 0; const row = document.getElementById('battlefieldInner'); if(!row || row === UI53_ROW) return; UI53_ROW = row;
+  if(!UI53_MO) UI53_MO = new MutationObserver(l=>{ for(const r of l) ui53Plate(r.target); }); UI53_MO.disconnect(); UI53_MO.observe(row, {subtree: true, attributes: true, attributeFilter: ['style']}); row.querySelectorAll('.has-guard .card-tile').forEach(ui53Plate); }, 0); }
 function reducedMotion(){ return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
 function dnFloat(el, dmg, o){
   if(!el) return; o = o || {};
@@ -2808,12 +2810,6 @@ function matchIsRainy(m){
 function worldRaining(at){ const h = Math.floor((at || Date.now())/3600000); let x = Math.imul(h ^ 0x9e3779b9, 0x85ebca6b) >>> 0; x = (x ^ (x >>> 13)) >>> 0; x = Math.imul(x, 0xc2b2ae35) >>> 0; x = (x ^ (x >>> 16)) >>> 0; return (x % 100) < 10; }
 function voiceLinesMode(){ let v = null; try{ v = localStorage.getItem(VOICE_LINES_KEY); }catch(e){} return (v === 'on' || v === 'leaders' || v === 'off') ? v : 'leaders'; }
 function rankLoad(){ let raw = null; try{ raw = localStorage.getItem(RANK_KEY); }catch(e){} return rankParse(raw); }
-async function rankFlush(kind){
-  if(!rankOnline()) return; const s0 = rankLoad(), o = s0.open[kind];
-  if(!s0.wait[kind] && o && o.out != null && !rankStarts[o.ref]){ s0.wait[kind] = {ref: o.ref, outcome: o.out}; delete s0.open[kind]; rankSave(s0); }
-  const w = s0.wait[kind]; if(!w) return; const d = await rankCall('rank_report', {p_kind: kind, p_ref: w.ref, p_outcome: w.outcome}); if(d.err) return;
-  const s = rankLoad(); if(rankWaitDone(kind, s, w.ref)){ rankTake(kind, s, d); rankSave(s); }
-}
 function renderExpeditionSubTab(){ return ensureGroup("expedition").then(()=> renderExpeditionSubTab.apply(this, arguments)); }
 function expTwistInfo(id){ const fx = BramblewoodRogue.TWISTS[id] || {}; return {icon: EXP_TWIST_ICON[id] || '🧭', name: TX('ui.ex-op-' + id), lines: expFxLines(fx)}; }
 function renderVillage(){ return ensureGroup("village").then(()=> renderVillage.apply(this, arguments)); }

@@ -3524,8 +3524,6 @@ function fx9CamHost(cam, h, r){
 }
 function fx9GuardCls(c){ const up = fx9GuardUp(c), was = fx9GuardMem(c, up), anim = was !== up && fxLevel() !== 'none';
   return (up ? '' : 'guard-down') + (anim ? (up ? ' gp-rise' : ' gp-fall') : ''); }
-function ui53PlatesOn(){ if(!UI53_Q) UI53_Q = setTimeout(()=>{ UI53_Q = 0; const row = document.getElementById('battlefieldInner'); if(!row || row === UI53_ROW) return; UI53_ROW = row;
-  if(!UI53_MO) UI53_MO = new MutationObserver(l=>{ for(const r of l) ui53Plate(r.target); }); UI53_MO.disconnect(); UI53_MO.observe(row, {subtree: true, attributes: true, attributeFilter: ['style']}); row.querySelectorAll('.has-guard .card-tile').forEach(ui53Plate); }, 0); }
 function washSplashVfx(el){
   if(!el || reducedMotion() || !fxAtLeast('low')) return;
   const r = el.getBoundingClientRect(), g = document.createElement('div');
@@ -5032,6 +5030,12 @@ function rankLabel(kind){ return rankText(BramblewoodRank.shown(rankState(kind))
 async function rankCall(fn, args){
   try{ const {data, error} = await Promise.race([sbClient.rpc(fn, args), new Promise(r=> setTimeout(r, 15000, {error: {message: 'timeout'}}))]); if(!error) return data || {}; if(rpcMissing(error)) rankMissing = true; return {err: error}; }
   catch(e){ return {err: e}; }
+}
+async function rankFlush(kind){
+  if(!rankOnline()) return; const s0 = rankLoad(), o = s0.open[kind];
+  if(!s0.wait[kind] && o && o.out != null && !rankStarts[o.ref]){ s0.wait[kind] = {ref: o.ref, outcome: o.out}; delete s0.open[kind]; rankSave(s0); }
+  const w = s0.wait[kind]; if(!w) return; const d = await rankCall('rank_report', {p_kind: kind, p_ref: w.ref, p_outcome: w.outcome}); if(d.err) return;
+  const s = rankLoad(); if(rankWaitDone(kind, s, w.ref)){ rankTake(kind, s, d); rankSave(s); }
 }
 function rankMoment(o){
   const a = o && o.a, b = o && o.b; if(!a || !a.lv) return; const step = x=> x.lv * 20 + (x.step || 0); if(b.lv && step(a) <= step(b)) return;

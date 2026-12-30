@@ -2274,7 +2274,6 @@ function overlayDelegateChanges(){
   });
 }
 function scaleTrailClaimable(){ return scaleTrailComplete() && !scaleTrailRewarded(); }
-function ownedCount(id){ return (myCardCopies[id]||[]).length; }
 async function forgeRefine(btn){
   if(forgeBusy || !forgeSelectedId) return;
   const id = forgeSelectedId, d = getCardDefs()[id];

@@ -3774,6 +3774,7 @@ function scaleTrailJournalHTML(){
       </article>
     </section></div>`;
 }
+function ownedCount(id){ return (myCardCopies[id]||[]).length; }
 function spendableCopyIdx(id){ const a = myCardCopies[id]||[], b = copyBaseLevelOf(id), mat = (copyBaseDef(id) || {}).cardType === 'materia';
   return a.map((c, i)=> ({i, L: copyLevel(id, c), w: (c && c.shiny ? 4 : 0) + (c && c.foil ? 2 : 0)})).filter(x=> mat || x.L <= b).sort((x, y)=> x.w - y.w || x.L - y.L).map(x=> x.i); }
 function canCraftCard(id){ return !craftNeedsHeld(id); }
