@@ -1614,7 +1614,7 @@
  "Movement": "Movimento",
  "Moving water, wind and light on the maps and title screens.": "Acqua, vento e luce in movimento su mappe e schermate del titolo.",
  "Multiplayer": "Multigiocatore",
- "Muster": "Adunata",
+ "Muster": "Radunare",
  "Mutant": "Mutante",
  "MVP {v1} {v2} ({mvpDamage} damage)": "MVP {v1} {v2} ({mvpDamage} danni)",
  "My best": "Il mio migliore",
@@ -7470,5 +7470,6 @@
  "{n} {type} units": "{n} unità {type}",
  "from your hand": "dalla tua mano",
  "the enemy, from its hand": "il nemico, dalla sua mano",
- "{by} musters {name}.": "{by} raduna {name}."
+ "{by} musters {name}.": "{by} raduna {name}.",
+ "Full Ranks": "Ranghi pieni"
 }

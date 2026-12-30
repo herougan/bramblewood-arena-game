@@ -1614,7 +1614,7 @@
  "Movement": "Paggalaw",
  "Moving water, wind and light on the maps and title screens.": "Gumagalaw na tubig, hangin at liwanag sa mga mapa at title screen.",
  "Multiplayer": "Multiplayer",
- "Muster": "Tipon",
+ "Muster": "Tipunin",
  "Mutant": "Mutante",
  "MVP {v1} {v2} ({mvpDamage} damage)": "MVP {v1} {v2} ({mvpDamage} pinsala)",
  "My best": "Pinakamagaling ko",
@@ -7469,5 +7469,6 @@
  "{n} {type} units": "{n} yunit na {type}",
  "from your hand": "mula sa kamay mo",
  "the enemy, from its hand": "ang kalaban, mula sa kamay niya",
- "{by} musters {name}.": "Tinipon ni {by} si {name}."
+ "{by} musters {name}.": "Tinipon ni {by} si {name}.",
+ "Full Ranks": "Punong Hanay"
 }

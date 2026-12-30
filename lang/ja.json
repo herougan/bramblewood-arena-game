@@ -1613,7 +1613,7 @@
  "Movement": "移動",
  "Moving water, wind and light on the maps and title screens.": "マップとタイトル画面の流れる水、風、光。",
  "Multiplayer": "マルチプレイ",
- "Muster": "集結",
+ "Muster": "召集",
  "Mutant": "ミュータント",
  "MVP {v1} {v2} ({mvpDamage} damage)": "MVP {v1} {v2}（{mvpDamage}ダメージ）",
  "My best": "自分の最高",
@@ -7470,5 +7470,6 @@
  "{n} {type} units": "{type}ユニット{n}体",
  "from your hand": "自分の手札から",
  "the enemy, from its hand": "敵が、その手札から",
- "{by} musters {name}.": "{by}が{name}を召集した。"
+ "{by} musters {name}.": "{by}が{name}を召集した。",
+ "Full Ranks": "勢揃い"
 }

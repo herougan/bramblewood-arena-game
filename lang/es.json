@@ -1613,7 +1613,7 @@
  "Movement": "Movimiento",
  "Moving water, wind and light on the maps and title screens.": "Agua, viento y luz en movimiento en los mapas y pantallas de título.",
  "Multiplayer": "Multijugador",
- "Muster": "Reunión",
+ "Muster": "Reclutar",
  "Mutant": "Mutante",
  "MVP {v1} {v2} ({mvpDamage} damage)": "MVP {v1} {v2} ({mvpDamage} de daño)",
  "My best": "Mi mejor",
@@ -7469,5 +7469,6 @@
  "{n} {type} units": "{n} unidades {type}",
  "from your hand": "de tu mano",
  "the enemy, from its hand": "el enemigo, de su mano",
- "{by} musters {name}.": "{by} recluta a {name}."
+ "{by} musters {name}.": "{by} recluta a {name}.",
+ "Full Ranks": "Filas completas"
 }

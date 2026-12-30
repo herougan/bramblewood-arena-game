@@ -1614,7 +1614,7 @@
  "Movement": "Gerakan",
  "Moving water, wind and light on the maps and title screens.": "Air, angin, dan cahaya bergerak di peta dan layar judul.",
  "Multiplayer": "Multipemain",
- "Muster": "Himpun",
+ "Muster": "Kerahkan",
  "Mutant": "Mutan",
  "MVP {v1} {v2} ({mvpDamage} damage)": "MVP {v1} {v2} ({mvpDamage} kerusakan)",
  "My best": "Terbaikku",
@@ -7470,5 +7470,6 @@
  "{n} {type} units": "{n} unit {type}",
  "from your hand": "dari tanganmu",
  "the enemy, from its hand": "musuh, dari tangannya",
- "{by} musters {name}.": "{by} mengerahkan {name}."
+ "{by} musters {name}.": "{by} mengerahkan {name}.",
+ "Full Ranks": "Barisan Penuh"
 }

@@ -251737,6 +251737,267 @@
    "statBase": 27,
    "measuredAt": "2026-12-24T07:19:57.962Z",
    "seconds": 971
+  },
+  "global|T:onSpawn>muster any": {
+   "key": "T:onSpawn>muster any",
+   "ctx": "global",
+   "bramble": 15,
+   "id": "onSpawn>muster",
+   "class": "trigger",
+   "kind": "measure",
+   "nCards": 0,
+   "cards": [],
+   "fights": 200,
+   "converged": true,
+   "stages": [
+    {
+     "fights": 200,
+     "m": 4.7321,
+     "lo": 3.6649,
+     "hi": 5.6397
+    }
+   ],
+   "fingerprint": "4459475f0e73",
+   "canonRate": {
+    "m": 0.0219,
+    "lo": 0.0191,
+    "hi": 0.0274
+   },
+   "statRate": {
+    "m": 0.0177,
+    "lo": 0.0113,
+    "hi": 0.0242
+   },
+   "kappa": {
+    "m": 0.8109,
+    "lo": 0.5453,
+    "hi": 1.0744
+   },
+   "placebo": {
+    "effects": {
+     "skill2Placebo": true
+    },
+    "gain": -0.017,
+    "worthStat": {
+     "m": -0.9577,
+     "lo": -2.4225,
+     "hi": -0.1558
+    }
+   },
+   "test": {
+    "effects": {
+     "triggers": [
+      {
+       "on": "onSpawn",
+       "do": "muster"
+      }
+     ]
+    },
+    "gain": 0.11,
+    "worth": {
+     "m": 5.0255,
+     "lo": 3.8792,
+     "hi": 6.1706
+    },
+    "worthRuler": {
+     "m": 4.7321,
+     "lo": 3.6649,
+     "hi": 5.6397
+    },
+    "worthStat": {
+     "m": 6.1972,
+     "lo": 4.1176,
+     "hi": 9.4545
+    },
+    "price": 4.2,
+    "net": 0.5321,
+    "verdict": "within its interval",
+    "between": [
+     "fork (4.95)",
+     "sweep 2 (5.08)"
+    ]
+   },
+   "statBase": 16.8,
+   "measuredAt": "2026-12-30T10:25:41.771Z",
+   "seconds": 729
+  },
+  "global|T:onSpawn>muster wait<=2": {
+   "key": "T:onSpawn>muster wait<=2",
+   "ctx": "global",
+   "bramble": 15,
+   "id": "onSpawn>muster",
+   "class": "trigger",
+   "kind": "measure",
+   "nCards": 0,
+   "cards": [],
+   "fights": 200,
+   "converged": true,
+   "stages": [
+    {
+     "fights": 200,
+     "m": 4.2917,
+     "lo": 3.1455,
+     "hi": 5.0034
+    }
+   ],
+   "fingerprint": "4459475f0e73",
+   "canonRate": {
+    "m": 0.0219,
+    "lo": 0.0191,
+    "hi": 0.0274
+   },
+   "statRate": {
+    "m": 0.0177,
+    "lo": 0.0113,
+    "hi": 0.0242
+   },
+   "kappa": {
+    "m": 0.8109,
+    "lo": 0.5453,
+    "hi": 1.0744
+   },
+   "placebo": {
+    "effects": {
+     "skill2Placebo": true
+    },
+    "gain": -0.017,
+    "worthStat": {
+     "m": -0.9577,
+     "lo": -2.4225,
+     "hi": -0.1558
+    }
+   },
+   "test": {
+    "effects": {
+     "triggers": [
+      {
+       "on": "onSpawn",
+       "do": "muster",
+       "fit": {
+        "wait": "<=2"
+       }
+      }
+     ]
+    },
+    "gain": 0.095,
+    "worth": {
+     "m": 4.3402,
+     "lo": 3.2361,
+     "hi": 5.4286
+    },
+    "worthRuler": {
+     "m": 4.2917,
+     "lo": 3.1455,
+     "hi": 5.0034
+    },
+    "worthStat": {
+     "m": 5.3521,
+     "lo": 3.5844,
+     "hi": 8.3333
+    },
+    "price": 3.36,
+    "net": 0.9317,
+    "verdict": "within its interval",
+    "between": [
+     "inspiring 1 (3.96)",
+     "poison 2 (4.75)"
+    ]
+   },
+   "statBase": 16.8,
+   "measuredAt": "2026-12-30T10:26:53.040Z",
+   "seconds": 71
+  },
+  "global|T:onSpawn>muster Bird": {
+   "key": "T:onSpawn>muster Bird",
+   "ctx": "global",
+   "bramble": 15,
+   "id": "onSpawn>muster",
+   "class": "trigger",
+   "kind": "measure",
+   "nCards": 0,
+   "cards": [],
+   "fights": 400,
+   "converged": false,
+   "stages": [
+    {
+     "fights": 200,
+     "m": 2.3529,
+     "lo": 0.5377,
+     "hi": 2.9482
+    },
+    {
+     "fights": 400,
+     "m": 2.2958,
+     "lo": 0.57,
+     "hi": 2.83
+    }
+   ],
+   "fingerprint": "4459475f0e73",
+   "canonRate": {
+    "m": 0.0222,
+    "lo": 0.0194,
+    "hi": 0.0253
+   },
+   "statRate": {
+    "m": 0.0212,
+    "lo": 0.0167,
+    "hi": 0.0261
+   },
+   "kappa": {
+    "m": 0.9582,
+    "lo": 0.7209,
+    "hi": 1.2147
+   },
+   "placebo": {
+    "effects": {
+     "skill2Placebo": true
+    },
+    "gain": -0.0135,
+    "worthStat": {
+     "m": -0.6353,
+     "lo": -1.2168,
+     "hi": -0.1283
+    }
+   },
+   "test": {
+    "effects": {
+     "triggers": [
+      {
+       "on": "onSpawn",
+       "do": "muster",
+       "fit": {
+        "type": "Bird"
+       }
+      }
+     ]
+    },
+    "gain": 0.043,
+    "worth": {
+     "m": 1.939,
+     "lo": 1.4079,
+     "hi": 2.5026
+    },
+    "worthRuler": {
+     "m": 2.2958,
+     "lo": 0.57,
+     "hi": 2.83
+    },
+    "worthStat": {
+     "m": 2.0235,
+     "lo": 1.3692,
+     "hi": 2.807
+    },
+    "price": 3.36,
+    "net": -1.0642,
+    "verdict": "over-priced",
+    "between": [
+     "shell 2 (0.57)",
+     "quick (2.23)"
+    ]
+   },
+   "statBase": 16.8,
+   "measuredAt": "2026-12-30T10:41:36.085Z",
+   "seconds": 883
   }
  }
 }

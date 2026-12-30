@@ -89,7 +89,7 @@
         v += (+a.value || 0) * x; });
       if(t.who && t.who !== 'self' && t.sub !== 'all' && (t.targets | 0) > 1) v *= Math.min(8, t.targets | 0);
       if(id === 'spawnCard' && t.defId) v *= tokenGrowth(t.defId, card && card.formLevel); // LVL11 (2026-11-19): the token at the card's level
-      if(id === 'muster') v *= (t.who === 'enemy' ? mod('musterFoe', -0.7) : 1) * Math.pow(mod('musterFit', 0.8), Object.keys(t.fit || {}).length); // SKILLS3 (2026-12-30): Any is the dearest, each condition cheaper
+      if(id === 'muster') v *= (t.who === 'enemy' ? mod('musterFoe', -0.7) : 1) * Math.pow(mod('musterFit', 0.75), Object.values(t.fit || {}).filter(x=> !/^>=/.test(x)).length); // SKILLS3 (2026-12-30): priced by the best card that fits: Any is the dearest, "at least" is no cheaper
       if(t.sub === 'all') v *= mod('subAll', 2);
       if(['arrow', 'missile', 'damage'].includes(id) && t.times > 1) v *= Math.min(8, t.times | 0); // SKILLS2 (2026-12-30): Flurry, the hit N times
       if(t.everyone) v *= mod('everyone', 1); // 2026-11-22 (package SKMPRICE, SKM4-1 b): a trigger that hits everyone, its own side too (Granite Ox Golem's Stun reads -0.78): x the table's 'everyone' modifier

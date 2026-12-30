@@ -1614,7 +1614,7 @@
  "Movement": "이동",
  "Moving water, wind and light on the maps and title screens.": "맵과 타이틀 화면의 흐르는 물, 바람, 빛.",
  "Multiplayer": "멀티플레이",
- "Muster": "집결",
+ "Muster": "소집",
  "Mutant": "돌연변이",
  "MVP {v1} {v2} ({mvpDamage} damage)": "MVP {v1} {v2} (피해 {mvpDamage})",
  "My best": "내 최고",
@@ -7471,5 +7471,6 @@
  "{n} {type} units": "{type} 유닛 {n}기",
  "from your hand": "내 손패에서",
  "the enemy, from its hand": "적이, 자기 손패에서",
- "{by} musters {name}.": "{by}이(가) {name}을(를) 소집했어요."
+ "{by} musters {name}.": "{by}이(가) {name}을(를) 소집했어요.",
+ "Full Ranks": "꽉 찬 대열"
 }

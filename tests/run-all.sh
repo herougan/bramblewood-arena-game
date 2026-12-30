@@ -772,3 +772,4 @@ run node tests/mapcards3-2026-12-30.js   # 2026-12-30 (package MAPCARDS3): admin
 run node tests/balroad17-2026-12-25.js   # 2026-12-30 (package BALROAD17 part 1): no free Big Bee on Auto-play
 run node tests/firsthour1-2026-12-25.js   # 2026-12-25 (package FIRSTHOUR1; playwright): real mouse and touch drops anywhere on the board at 360 / 390 / 1366 land in the nearest free slot or say why, the defeat screen's advice and Camp button, Tutorial II by keyboard, the speed button, free retries on Maps 0-1, the browser's language, the Camp tab, the resumed round
 run node tests/skills2-2026-12-30.js   # 2026-12-30 (package SKILLS2): old trigger / action keys read by one table, Gain / Grant, On Breakthrough, On Affliction, At Half Health, Inspire's first hit, Flurry
+run node tests/skills3-2026-12-30.js   # 2026-12-30 (package SKILLS3): Muster (any, conditions, the enemy, no free slot, seeded), Unleash only from the hand, On Emerge for both, what a player reads

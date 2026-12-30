@@ -2875,7 +2875,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.skn-e10-requiem": "Requiem",
   "ui.skn-e10-dirge": "Dirge",
   "ui.skn-e10-carnage": "Carnage",
-  "ui.skn-e10-muster": "Muster",
+  "ui.skn-e10-muster": "Full Ranks",
   "ui.skn-e10-beset": "Beset",
   "ui.skn-e10-throng": "Throng",
   "ui.sk-e10-requiem": "While {n} or more units have died this fight: {skills}.",
