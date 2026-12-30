@@ -619,11 +619,39 @@
    "from": "docs/balance/guestdeck2/ref-decks-otters.json"
   },
   "9": {
-   "score": 76,
-   "level": 0,
-   "generated": "2026-12-30",
-   "from": "docs/balance/balroad17/ref-decks-p2.json",
+   "pool": 166,
+   "score": 36.4,
    "cards": [
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 1
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 1
+    },
+    {
+     "id": "cave-cricket",
+     "name": "Cave Cricket",
+     "n": 1
+    },
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "n": 1
+    },
+    {
+     "id": "star-nosed-mole",
+     "name": "Star-nosed Mole",
+     "n": 1
+    },
+    {
+     "id": "ghost-crayfish",
+     "name": "Cave Crayfish",
+     "n": 1
+    },
     {
      "id": "fleetfootd",
      "name": "Fleetfoot'd",
@@ -635,46 +663,29 @@
      "n": 3
     },
     {
-     "id": "kittiwake-flock",
-     "name": "Kittiwake",
+     "id": "river-dolphin",
+     "name": "River Dolphin",
      "n": 4
+    },
+    {
+     "id": "mist-net-otter",
+     "name": "Mist-net Otter",
+     "n": 2
     },
     {
      "id": "glintsnatch-magpie",
      "name": "Glintsnatch Magpie",
-     "n": 4
-    },
-    {
-     "id": "gull-thief",
-     "name": "Herring Gull",
-     "n": 1
-    },
-    {
-     "id": "river-dolphin",
-     "name": "River Dolphin",
-     "n": 1
-    },
-    {
-     "id": "anvil-thrush",
-     "name": "Song Thrush",
-     "n": 1
-    },
-    {
-     "id": "fen-mink",
-     "name": "Fen Mink",
-     "n": 1
-    },
-    {
-     "id": "red-backed-salamander",
-     "name": "Red-backed Salamander",
      "n": 3
     },
     {
-     "id": "cormorant",
-     "name": "Cormorant",
+     "id": "myxozoan",
+     "name": "Myxozoan",
      "n": 1
     }
-   ]
+   ],
+   "level": 0,
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck2/ref-decks-otters.json"
   },
   "10": {
    "pool": 182,
@@ -1223,15 +1234,13 @@
    "from": "docs/balance/guestdeck2/ref-decks-otters.json"
   },
   "19": {
-   "score": 72.1,
-   "level": 3.72,
-   "generated": "2026-12-30",
-   "from": "docs/balance/balroad17/ref-decks-p2.json",
+   "pool": 315,
+   "score": 46.4,
    "cards": [
     {
-     "id": "cave-pseudoscorpion",
-     "name": "Pseudoscorpion",
-     "n": 2
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 1
     },
     {
      "id": "riverstone-slinger",
@@ -1239,18 +1248,23 @@
      "n": 3
     },
     {
+     "id": "cave-cricket",
+     "name": "Cave Cricket",
+     "n": 3
+    },
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "n": 2
+    },
+    {
      "id": "ghost-crayfish",
      "name": "Cave Crayfish",
      "n": 3
     },
     {
-     "id": "fleetfootd",
-     "name": "Fleetfoot'd",
-     "n": 1
-    },
-    {
-     "id": "teatime-toad",
-     "name": "Teatime Toad",
+     "id": "tsetse-drainer",
+     "name": "Tsetse Fly",
      "n": 1
     },
     {
@@ -1259,31 +1273,29 @@
      "n": 2
     },
     {
-     "id": "cave-olm",
-     "name": "Cave Olm",
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
      "n": 2
     },
     {
-     "id": "dune-packrat",
-     "name": "Dune Packrat",
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
      "n": 1
     },
     {
-     "id": "bee-drone",
-     "name": "Bee Drone",
+     "id": "plains-zebra",
+     "name": "Plains Zebra",
      "n": 1
     },
     {
-     "id": "cave-cricket",
-     "name": "Cave Cricket",
-     "n": 3
-    },
-    {
-     "id": "tsetse-drainer",
-     "name": "Tsetse Fly",
+     "id": "feral-tomcat",
+     "name": "Tomcat",
      "n": 1
     }
-   ]
+   ],
+   "level": 3.72,
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck2/ref-decks-otters.json"
   },
   "20": {
    "pool": 317,
