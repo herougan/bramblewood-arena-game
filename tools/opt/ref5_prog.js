@@ -161,12 +161,14 @@ function walk(seed, upTo, decks, opts) {
   if (!PG) Object.keys(D).filter(id => G.cardSourceOf(D[id]).kind === 'base' && fieldable(gm, id)).forEach(id => { st.unlimited.add(id); own(id, 1, 'Base'); });
   // 2026-12-17 (BALROAD12): a starter-deck card the game now gives later is not held from the start: the Otter Centurion left the starting
   // deck for the Otter track's Map 43 (FACTION2-4, 2026-12-02); WINRATE_REF_DECKS.starter (the Map 0 reference) still lists it
+  // 2026-12-25 (BALROAD17, the beginner deck): opts.rank the first-clear ranks,
+  // opts.fight(i, m, node, st, facBy[i]) sees the collection before each fight
   if (PG) Object.keys(gm.PGF.starterDeckParts(side).all).forEach(id => own(id, 1, 'starter deck'));
   else Object.entries(G.WINRATE_REF_DECKS.starter).filter(([id]) => !(D[id] && D[id].rarity !== 'starter' && G.cardObtainMap(D[id]) > 0)).forEach(([id, k]) => { if (D[id] && D[id].rarity === 'starter') st.unlimited.add(id); own(id, k, 'starter deck'); });
   // the faction track (RW5's run, the same seed)
   const fac = gm.RW5.run({ side, seed: fnv('ref5|faction|' + seed), tutTopUp: PG }), facBy = {}, tut = x => PG && /^tutorial/.test(x.how); // GUESTDECK2: the tutorial's cards are held arriving at Map 0
   fac.log.filter(x => x.id && !tut(x)).forEach(x => (facBy[x.map] = facBy[x.map] || []).push(x.id)); fac.log.filter(x => x.id && tut(x)).forEach(x => own(x.id, 1, 'tutorial'));
-  const rankOk = (mapId, node, id) => { const need = gm.PGF.cardRewardRankFor(mapId, node, id), R = gm.PGF.RANK_ORDER; return !need || R.indexOf(need) <= R.indexOf(PG_RANK[['elite', 'boss', 'raidboss', 'finalboss'].includes(baseKind(node.kind || 'skirmish')) ? 'elite' : 'skirmish']); };
+  const rankOk = (mapId, node, id) => { const need = gm.PGF.cardRewardRankFor(mapId, node, id), R = gm.PGF.RANK_ORDER; return !need || R.indexOf(need) <= R.indexOf((opts.rank || PG_RANK)[['elite', 'boss', 'raidboss', 'finalboss'].includes(baseKind(node.kind || 'skirmish')) ? 'elite' : 'skirmish']); };
   const baseGift = () => { const ids = Object.keys(D).filter(id => { const d = D[id]; return fieldable(gm, id) && !(d.cost || 0) && G.cardSourceOf(d).kind === 'base' && !G.isUnattainable(d); }).sort();
     const lo = Math.min(...ids.map(id => st.owned[id] || 0)), few = ids.filter(id => (st.owned[id] || 0) === lo); if (few.length) own(few[Math.floor(rnd() * few.length)], 1, 'boss Base gift'); };
   const order = gm.SIM.roadOrder(), firstPack = P.SKIRMISH_FIRST_PACK_CARDS;
@@ -223,7 +225,7 @@ function walk(seed, upTo, decks, opts) {
     (facBy[i] || []).forEach(id => own(id, 1, 'faction track'));
     rt.reach = i; const doneMaps = new Set();
     fightsAt(i).forEach(({ m, n }) => {
-      const node = realNode(m.id, n.key) || n; const kind = baseKind(node.kind || 'skirmish'); if (kind === 'tutorial') return;
+      const node = realNode(m.id, n.key) || n; const kind = baseKind(node.kind || 'skirmish'); if (kind === 'tutorial') return; if (opts.fight) opts.fight(i, m, node, st, facBy[i] || []);
       const tier = P.CONQUEST_NODE_REWARDS[node.kind] || P.CONQUEST_NODE_REWARDS[kind] || P.CONQUEST_NODE_REWARDS.skirmish, o = (node.rewards || {}).first || {};
       earn({ gold: o.gold != null && o.gold !== '' ? +o.gold : tier.first.gold, dust: o.dust != null && o.dust !== '' ? +o.dust : tier.first.dust }, 'first clears');
       st.xp += 28;

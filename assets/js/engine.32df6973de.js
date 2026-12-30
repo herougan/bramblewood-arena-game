@@ -25686,7 +25686,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=d3f9611c87", "es": "assets/lang/es.js?v=87234b8ff2", "fr": "assets/lang/fr.js?v=f65aa7e85f", "id": "assets/lang/id.js?v=c6e169e598", "it": "assets/lang/it.js?v=1f59f08526", "ja": "assets/lang/ja.js?v=85f79eee3d", "ko": "assets/lang/ko.js?v=c4c6c7c08e", "pt": "assets/lang/pt.js?v=71ea2c0b94", "ta": "assets/lang/ta.js?v=0415207e55", "tl": "assets/lang/tl.js?v=a1406ebb2e", "zh-Hans": "assets/lang/zh-Hans.js?v=8e6d334a29", "zh-Hant": "assets/lang/zh-Hant.js?v=48e0c9b1d7"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=18b7f4fa6e", "es": "assets/lang/es.js?v=d56123e378", "fr": "assets/lang/fr.js?v=673e7b0689", "id": "assets/lang/id.js?v=3115bf65dc", "it": "assets/lang/it.js?v=1265653060", "ja": "assets/lang/ja.js?v=09e88a7a3d", "ko": "assets/lang/ko.js?v=93167e6c8f", "pt": "assets/lang/pt.js?v=f0f9502e15", "ta": "assets/lang/ta.js?v=8d3393102f", "tl": "assets/lang/tl.js?v=f955396965", "zh-Hans": "assets/lang/zh-Hans.js?v=e1df12b1ea", "zh-Hant": "assets/lang/zh-Hant.js?v=7b9f2d9c51"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -30369,7 +30369,7 @@ const TEXT =  {
   "ui.sliptxt1-short": "Swings and triggers fail {n}%",
   "ui.brunlock2-new": "New bramble: {name}",
   "ui.brunlock2-lock": "Beat Map {n}'s last fight to unlock",
-  "ui.s1l-m0e": "Shrike's Vanguard fights in Spring Rain. Every unit heals 2 a round. Small cuts mend free.",
+  "ui.s1l-m0e": "Payday at Shrike's Vanguard! 1 Lumber a side every 2 rounds. Spend yours before they do.",
   "ui.s1l-m1a": "Thistlewood keeps odd hours. Day, night, day, night, then Twilight, and everyone's awake.",
   "ui.s1l-m2a": "Lovely clover, terrible sky. From round 2, lightning strikes one unit on each side.",
   "ui.s1l-m3a": "Every crab here wears its savings. Armor trims swings, arrows and spits. Magic walks past.",

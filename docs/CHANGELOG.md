@@ -6,6 +6,13 @@
 - **Speed button:** looks closed and says when it opens. **Camp:** its button lights up together with "unlocked". **Coming back to a fight** names the round.
 - **Language:** a new player starts in the browser's language (12 packs); a language button on the title. Anyone with a save keeps his.
 - **Code:** `boardDrag` / `dragToRow`, `holdFrameIn`, `freeRetry`, `browserLang`. Texts: `tools/i18n_2026_12_25_firsthour1.py` (tl, ta, ja, ko are drafts). Test: `tests/firsthour1-2026-12-25.js`.
+## 2026-12-30 Package BALROAD17 (part 1): the first hour for a guest's own deck; no free bees on Auto-play
+- **Players, Maps 0-2:** a starting deck can now win its way through. Spring Rain is off 0-4, 1-3 and 1-4 (it healed the enemy faster than a starting deck hits); the Old Shell (2-5) plays Tide-spout for Tide; easier enemy decks on 0-2, 0-3, 0-4, 1-5 and 2-4; Health 1-3 7 -> 6, the Thistle Baron 12 -> 6 (no Shield), the Old Shell 15 -> 12. The Traveller's line at 0-4 tells of the Timber Fair (12 packs).
+- **Beginner deck** (decision BALROAD17-3): `tools/balroad17/beginner.js build` -> `docs/balance/ref/beginner.json`. Every road measure plays it on Maps 0-2 (row `bg`); `tools/ci/road_summary.js` prints the table and marks a wall.
+- **Numbers** (BALROAD17-4; `docs/balance/balroad17/firsthour-*.jsonl`, measured on the branch with Fortify's cap): the beginner deck wins 60% of every target for both factions on both seeds, within noise at 2-3 (40.3 / 44.5, wanted 42).
+- **Fix** (BALROAD17-2): Auto-play, and the road's reference player, got a free Big Bee every turn once out of cards.
+- **Not in it** (branch balroad17, part 2): Fortify's cap (BALROAD17-1), the reference decks of Maps 23-40 and the retune of Maps 9-40.
+
 ## 2026-12-25 Package MAPS2238: Maps 22-38 have something to stop for
 - **Players:** one new discovery on each of Maps 22-38, each with its own thing to do: stand still for a seal pup, carry a letter to the Watchtowers, walk after a mirage that moves over the map, lay down ten Leaves for a beetle that pays you back later. What you chose shows when you come back. Small gifts, once (at most 25 Leaves, 40 Dust or 3 Kibble).
 - **Players:** the bosses of Maps 25, 30, 35 and 40 pay a free pack on the first clear (Rimefire Coffer, Gloomroot Trunk). If you beat them before, the packs open on your next visit to the map.
