@@ -16,7 +16,7 @@ const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.json': 'applica
 const SPLASH = "localStorage.setItem('bramblewood_ex_tut_v1','{\"seen\":{},\"off\":1}'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));";
 const DONE = "localStorage.setItem('bramblewood_arena_tutorial_done','1');";
 const KEY = 'bramblewood_expedition_v1', PKEY = 'bramblewood_exprogress_v1';
-const OVERLAPS = `(()=>{ const els = [...document.querySelectorAll('#playSubBody button, #playSubBody .ex-pill, #playSubBody .ex-chip, #playSubBody .ex4-ms')].filter(e=>{ const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
+const OVERLAPS = `(()=>{ const els = [...document.querySelectorAll('#playSubBody button, #playSubBody .ex-pill, #playSubBody .ex-chip, #playSubBody .ex4-ms')].filter(e=>{ const r = e.getBoundingClientRect(); if(e.classList.contains('ex8-foot') && document.getElementById('playSubBody').scrollHeight > innerHeight + 1) return false; /* EXLOOK2: the main button stays at the bottom, the page scrolls under it */ return r.width > 0 && r.height > 0; });
   const bad = []; for(let i = 0; i < els.length; i++) for(let j = i + 1; j < els.length; j++){ const a = els[i], b = els[j]; if(a.contains(b) || b.contains(a)) continue;
     const p = a.getBoundingClientRect(), q = b.getBoundingClientRect(), w = Math.min(p.right, q.right) - Math.max(p.left, q.left), h = Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top);
     if(w > 2 && h > 2) bad.push((a.className || a.tagName) + ' x ' + (b.className || b.tagName) + ' ' + Math.round(w) + 'x' + Math.round(h)); }
@@ -47,13 +47,13 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
     else await pg.evaluate(()=>{ expView = 'front'; homeGo('play', 'expedition'); });
     await pg.waitForTimeout(400);
     ok(await scr() === 'front', w + ' px: the box opens the Expedition home');
-    const home = await pg.locator('#playSubBody .ex4-home').innerText();
+    const home = await pg.locator('#playSubBody .ex').innerText(); // EXLOOK2: the twist hangs above the panel
     ok(/Changes in \d+h \d+m/.test(home) && /double XP/i.test(home) && /Level 1/.test(home) && /Start a run/.test(home), w + ' px: home: the twist and when it changes, the first-play x2, the Level, Start a run');
     ok(await pg.locator('#playSubBody [data-ex="new"]').count() === 1 && await pg.locator('#playSubBody [data-ex="daily"], #playSubBody .ex-thumbs').count() === 0, w + ' px: home: one Start, no deck list, no daily');
     const tree = await pg.evaluate(()=>{ const vis = sel=>{ const e = document.querySelector(sel); if(!e) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; }; // fixed bars have no offsetParent
-      return {bar: vis('.topbar-wrap'), me: vis('#playSubBody .ex-head [data-ex="profile"]'), nav: vis('#nav3Tabs'), tabs: vis('#pageBackBar .pb-shortcuts'), energy: vis('#energyPill'), menu: !!document.querySelector('#playSubBody .ex4-top [data-ex="menu"][aria-label]'), info: (document.querySelector('#playSubBody .ex-head [data-ex="settings"]') || {}).textContent,
+      return {bar: vis('.topbar-wrap'), me: vis('#playSubBody .ex-head [data-ex="profile"]'), nav: vis('#nav3Tabs'), tabs: vis('#pageBackBar .pb-shortcuts'), energy: vis('#energyPill'), menu: !!document.querySelector('#playSubBody .ex4-top [data-ex="menu"][aria-label]'), info: (document.querySelector('#playSubBody .ex-head [data-ex="settings"]') || {title: ''}).title,
         buttons: [...document.querySelectorAll('#playSubBody .ex4-home button')].map(b=> b.dataset.ex)}; });
-    ok(!tree.nav && !tree.tabs && !tree.energy && !tree.bar && tree.me && tree.menu && /⚙/.test(tree.info || '') && JSON.stringify(tree.buttons) === '["tree","new"]' /* EXPASYNC5L-2: "tree" is the Level bar itself */, w + ' px: the Expedition is its own tree: no bar, rail, Play tabs or Energy; the title logo and ⓘ above; Start a run is the home\'s one button (' + JSON.stringify(tree) + ')');
+    ok(!tree.nav && !tree.tabs && !tree.energy && !tree.bar && tree.me && tree.menu && /Settings/.test(tree.info || '') && JSON.stringify(tree.buttons) === '["tree","new"]' /* EXPASYNC5L-2: "tree" is the Level bar itself */, w + ' px: the Expedition is its own tree: no bar, rail, Play tabs or Energy; the title logo and ⓘ above; Start a run is the home\'s one button (' + JSON.stringify(tree) + ')');
     await look('home');
     // ---- run 1
     await click('[data-ex="new"]'); await pg.waitForTimeout(300);
@@ -103,7 +103,7 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
         const ld = await pg.evaluate(run=>{ const d = getCardDefs()[matchState.leaderDefId], b = referenceBaseDefs()[d.derivedFrom], L = statsBeyondLevel(b, 10), mod = BramblewoodRogue.cardMods(referenceBaseDefs(), run, d.derivedFrom), pt = (run.patches || {})[d.derivedFrom] || {}; /* artefacts, merges and boons, added to Level 10 */ return {id: d.derivedFrom, atk: d.attack, hp: d.health, want: [Math.max(0, L.attack + (pt.atk || 0) + mod.atk), Math.max(1, L.health + (pt.hp || 0) + mod.hp)]}; }, before.run);
         ok(ld.atk === ld.want[0] && ld.hp === ld.want[1] && (before.run.round > 1 || ld.id !== 'wandering-traveller' || (ld.atk === 3 && ld.hp === 10)), w + ' px: the fight\'s leader is summoned at its Level 10 stats (' + JSON.stringify(ld) + ')');
         ok(c.mine.length && c.mine.every(x=> /~rg10$/.test(x)), w + ' px: your army fights as its Level 10 copies');
-        if(c.kind === 'fight'){ ok(c.theirs.length && c.theirs.every(x=> /~rg10~fo$/.test(x)) && c.reserve === 1, w + ' px: the foe\'s army as its own Level 10 copies, its leader in reserve');
+        if(c.kind === 'fight'){ ok(c.theirs.length && c.theirs.every(x=> /~rg10~fo$/.test(x)) && c.reserve === (await save().then(x=> x.run.pending.foe && x.run.pending.foe.leader) ? 1 : 0) /* EXBAL2: the first two foes bring no leader */, w + ' px: the foe\'s army as its own Level 10 copies, its leader in reserve');
           if(!c.perks) ok(c.hp1 === c.want1 && c.hp2 === c.want2, w + ' px: both brambles at the round\'s Health with their own effects (' + c.hp1 + '/' + c.want1 + ', ' + c.hp2 + '/' + c.want2 + ')'); }
         else ok(c.theirs.length && c.theirs.every(x=> /~boss$/.test(x)), w + ' px: the boss\'s army at Level 10 (~boss copies)');
         ok(c.body && c.badges === 0 && c.auto, w + ' px: in the match no card shows a level; Auto-play is allowed ' + JSON.stringify([c.body, c.badges, c.auto, c.kind, c.where]));

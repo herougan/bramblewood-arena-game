@@ -13,7 +13,7 @@ const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.json': 'applica
 const SPLASH = "localStorage.setItem('bramblewood_ex_tut_v1','{\"seen\":{},\"off\":1}'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));";
 const DONE = "localStorage.setItem('bramblewood_arena_tutorial_done','1');";
 const KEY = 'bramblewood_expedition_v1';
-const OVERLAPS = `(()=>{ const els = [...document.querySelectorAll('#playSubBody button, #playSubBody .ex-pill, #playSubBody .ex-n small, #playSubBody .ex-chip')].filter(e=>{ const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
+const OVERLAPS = `(()=>{ const els = [...document.querySelectorAll('#playSubBody button, #playSubBody .ex-pill, #playSubBody .ex-n small, #playSubBody .ex-chip')].filter(e=>{ const r = e.getBoundingClientRect(); if(e.classList.contains('ex8-foot') && document.getElementById('playSubBody').scrollHeight > innerHeight + 1) return false; /* EXLOOK2: the main button stays at the bottom, the page scrolls under it */ return r.width > 0 && r.height > 0; });
   const bad = []; for(let i = 0; i < els.length; i++) for(let j = i + 1; j < els.length; j++){ const a = els[i], b = els[j]; if(a.contains(b) || b.contains(a)) continue;
     const p = a.getBoundingClientRect(), q = b.getBoundingClientRect(), w = Math.min(p.right, q.right) - Math.max(p.left, q.left), h = Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top);
     if(w > 2 && h > 2) bad.push((a.className || a.tagName) + ' x ' + (b.className || b.tagName) + ' ' + Math.round(w) + 'x' + Math.round(h)); }

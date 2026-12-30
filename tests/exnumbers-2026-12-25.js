@@ -13,7 +13,7 @@ function pw(){ try{ return require('playwright'); }catch(e){ try{ return require
   await pg.goto('http://127.0.0.1:' + srv.address().port + '/'); await pg.waitForTimeout(1500);
   await pg.evaluate(()=>{ expView = 'front'; homeGo('play', 'expedition'); }); await pg.waitForTimeout(1500);
   await pg.locator('#playSubBody [data-ex="new"]').click(); await pg.waitForTimeout(500);
-  await pg.evaluate(()=>{ expeditionUpdate(s=>{ const M = BramblewoodRogue, c = expeditionCtx(), r = s.run; M.botAnswer(c, r); M.botAnswer(c, r); M.fightDone(c, r, true, 0, Date.now(), M.botFacts(r, true)); M.choose(c, r, {skip: true}, Date.now()); return true; });
+  await pg.evaluate(()=>{ expeditionUpdate(s=>{ const M = BramblewoodRogue, c = expeditionCtx(), r = s.run; while(r.pending.k !== 'fight') M.botAnswer(c, r); M.fightDone(c, r, true, 0, Date.now(), M.botFacts(r, true)); M.choose(c, r, {skip: true}, Date.now()); while(r.pending.k !== 'shop') M.botAnswer(c, r); return true; }); // EXLOOK2: the map's choice, the power before the Shop
     window.__base = JSON.stringify(expeditionLoad().run);
     window.__set = (js, args)=>{ expSelect = null; expSwap = null; expView = 'play'; expeditionUpdate(s=>{ s.run = JSON.parse(window.__base); new Function('r', 'M', 'c', js)(s.run, BramblewoodRogue, expeditionCtx()); return true; }); renderExpeditionSubTab(document.getElementById('playSubBody')); };
   });
@@ -57,7 +57,7 @@ function pw(){ try{ return require('playwright'); }catch(e){ try{ return require
   ok((await text('.ex7-cash'))[0].startsWith('+' + await pg.evaluate(()=> BramblewoodRogue.cashOut(expeditionLoad().run))), 'cash-out');
   ok(!(await text('.ex4-last span')).length, 'no heart line without a heart back');
   await set(`r.wins = M.EX.HEAL_AT - 1; r.hearts = M.EX.HEARTS - 1`);
-  await set(`r.round = M.EX.BOSS.AFTER; r.boss = null; r.pending = {k: 'act', a: 'lab', o: [], next: {k: 'open', a: 'shop'}}; M.choose(c, r, {leave: true}, Date.now())`);
+  await set(`r.round = M.EX.BOSS.AFTER; r.boss = null; r.pending = {k: 'act', a: 'lab', o: [], next: {k: 'open', a: 'shop'}}; M.choose(c, r, {leave: true}, Date.now()); while(r.pending.k !== 'shop') M.botAnswer(c, r)`);
   const boss = await pg.evaluate(()=> ({ways: BramblewoodRogue.shopView(expeditionCtx(), expeditionLoad().run), b: expBramble(expeditionLoad().run), r: expeditionLoad().run.pending.next.r, hp: expeditionLoad().run.pending.next.hp}));
   await pg.evaluate(()=> document.querySelector('[data-ex="tomap"]').click()); const ways = await text('.ex8-n.go > b');
   ok(boss.ways.boss && ways.length === boss.ways.path.length && await pg.locator('.ex8-n.boss').count() === 1, 'before the boss: every way behind it, the boss on the map: ' + ways.join(' | '));

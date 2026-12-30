@@ -43417,6 +43417,7 @@ function leaveMatchResumable(){
   // snapshot saved before the round began instead of saving now (2026-10-08 review).
   if(m && !m.over && !m.resolving) saveResumeSnapshot();
   if(m && m.coop) gdClose(true, true); else endMatch({keepResume:true});
+  if(m && m.mode === 'rogue'){ expView = 'front'; homeGo('play', 'expedition'); showToast(TX('ui.exl-saved'), 'good'); return; } // 2026-12-30 (EXLOOK2, owner A12): save and quit from a match too, to the mode's own title
   switchTab('home');
   showToast(TX('toast.fight-saved-press-continue-on-home'), 'ok');
 }
