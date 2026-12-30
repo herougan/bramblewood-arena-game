@@ -42,4 +42,12 @@ if (rows40.length) out.push('', // 2026-12-16 (BALROAD10): Maps 21-40 apart (a m
   `- **Side 21-40:** ${sum(rows40.filter(r => r.side))}`,
   `- **No curve target (21-40):** ${offCurve40.length ? offCurve40.map(r => `${r.code} ${r.name}${r.target != null ? ' (older target ' + r.target + ')' : ''}`).join(', ') : 'none'}`, '',
   `Worst ${Math.min(10, rows40.length)} of Maps 21-40:`, '', ...table(worstOf(rows40, 10)));
+// 2026-12-25 (BALROAD17, after PLAYTEST1): the first hour with the decks a new guest really plays (docs/balance/ref/beginner.json, tools/balroad17/beginner.js):
+// the Map reference read Maps 0-2 in band while the starting deck lost the Thistle Baron 9 times in 10. The beginner should win 60% of each target.
+const bg = Object.values(by).filter(r => r.bg && r.target != null).sort((a, b) => (a.code < b.code ? -1 : 1));
+if (bg.length) { const sides = Object.keys(bg[0].bg), low = (r, s) => r.bg[s] < 0.6 * r.target;
+  out.push('', '**First hour (Maps 0-2), the beginner deck** (the starting deck plus new cards that are plainly stronger; wanted: 60% of each target or more):', '',
+    ...sides.map(s => `- ${s}: ${bg.filter(r => !low(r, s)).length} of ${bg.length} fights at 60% of target or more${bg.some(r => low(r, s)) ? '; **WALL** at ' + bg.filter(r => low(r, s)).map(r => r.code).join(', ') : ''}`), '',
+    `| fight | target | wanted | ${sides.join(' | ')} | Map reference |`, `|---|---|---|${sides.map(() => '---|').join('')}---|`,
+    ...bg.map(r => `| ${r.code} ${r.name} | ${+r.target.toFixed(1)} | ${+(0.6 * r.target).toFixed(1)} | ${sides.map(s => (low(r, s) ? `**${r.bg[s]}**` : r.bg[s])).join(' | ')} | ${r.win} |`)); }
 console.log(out.join('\n'));
