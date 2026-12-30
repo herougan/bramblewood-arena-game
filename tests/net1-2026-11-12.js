@@ -196,7 +196,7 @@ function fakeDb(tables, opts){
   ok(/document\.hidden && Date\.now\(\) - net1WorldCheckAt < 9\*60\*1000\) return;/.test(fnSrc('net1WorldCheck')) && /bwLoop\(net1WorldCheck, NET1_WORLD_MS\)/.test(src), '5. the world check (POLL1 2026-11-18: every 15 minutes, none while hidden) keeps its hidden-tab guard');
   ok(/Math\.floor\(\(Date\.now\(\) - 24\*3600\*1000\) \/ 3600e3\) \* 3600e3/.test(fnSrc('checkWorldEvents')), '5. the world_events cut-off is to the hour (the same request repeats)');
   ok(/if\(Date\.now\(\) - \(LiveData\.progressPushAt \|\| 0\) < 60000\) return; livePushProgress\(false\)/.test(src) && /LiveData\.progressPushAt = now/.test(fnSrc('livePushProgress')), '5. the progress tick sends at most once a minute');
-  ok(/if\(document\.hidden\) livePushProgress\(false\)/.test(src) && /addEventListener\('pagehide', \(\)=>\{ try\{ livePushProgress\(false\)/.test(src), '5. hiding or closing the tab sends at once');
+  ok(/if\(document\.hidden\)\{ livePushProgress\(false\)/.test(src) && /addEventListener\('pagehide', \(\)=>\{ try\{ livePushProgress\(false\)/.test(src), '5. hiding or closing the tab sends at once');
   ok(/Date\.now\(\) - \(pollLiveQueue\.startedAt \|\| 0\) > 30000 \? 4000 : 2200/.test(fnSrc('pollLiveQueue')), '5. the ranked queue asks every 2.2 s, then every 4 s after 30 s');
 }
 

@@ -230,7 +230,7 @@ ok(C2.copies('c').length === 201 && !!C2.copy('c', dropped), `8. a full list (20
     '11. the copies merge before the levels; the base is written after the merge (review 5)');
   ok(!/sync2BaseHold/.test(fnSrc('net1CardSeed')), '11. NET1\'s seed no longer writes the base (review 5)');
   ok(/read\.has\(r\.card_id\)/.test(push) && /sync2BaseHold\(rows\)/.test(push), '11. the push reads first, sends only what it read, keeps the base of each landed write');
-  ok(/try\{ cloudPushCardLevels\(\); \}catch\(e\)\{\} \} \/\/ SYNC2/.test(src), '11. once the account settles, the copies made here go up');
+  ok(/try\{ cloudPushCurrencies\(\); cloudPushCardLevels\(\); \}catch\(e\)\{\} \/\/ SYNC2/.test(src), '11. once the account settles, the copies made here go up');
   ok(!/sync2TrimDecks|toast\.sync2-decks-cut/.test(src) && !('toast.sync2-decks-cut' in TEXT), '11. no deck trim, no trim toast (review 2)'); }
 
 // ======================= 12. the review round =======================

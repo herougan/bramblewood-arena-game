@@ -78,7 +78,7 @@ function makeWorld(opts){
           else { const id = r.id || r.profile_id; db[table][id] = Object.assign({}, db[table][id] || {}, r); } });
         return {error: null};
       }
-      if(st.op === 'update'){ const id = st.filters.id; if(db[table][id]) Object.assign(db[table][id], st.row); return {error: null}; }
+      if(st.op === 'update'){ const id = st.filters.id || st.filters.profile_id; if(db[table][id]) Object.assign(db[table][id], st.row); return {error: null}; }
       return {error: null};
     }
     return api; };
@@ -107,7 +107,7 @@ function makeWorld(opts){
     var cloudShardsHoldUntil = 0; // 2026-12-16 (SECREV3): the shard hold after a refusal, declared in arena_app.js beside cloudPushCurrencies
     var deckSyncDirty = false, deckSyncTimer = null, fix3AfterSignInBusy = false, fix3AuthReturn = null, playSubTab = null, conquestSelectedMap = null;
     var myRating = 1000, myCurrencies = {gold: 100, gems: 0, dust: 0, metal: 0}, myUnlockedCardIds = new Set(['otter-scout', 'basic-a']), myCardLevels = {}, myDiscoveredCardIds = new Set(), mySeenCardIds = null, myMateria = null;`;
-  vm.runInNewContext(pre + '\n' + guard + '\n' + FNS.map(fnSrc).join('\n') + `\nthis.$ = {applySessionIdentity, fix3AfterSignIn, gsiHandleCredential, livePushProgress, livePullProgress, cloudPushCurrencies, cloudSyncSettled,
+  vm.runInNewContext(pre + '\n' + guard + '\n' + FNS.map(fnSrc).join('\n') + '\n' + between('// WALLET_OPT2:BEGIN', '// WALLET_OPT2:END') + `\nfunction fightPayResume(){}\nthis.$ = {applySessionIdentity, fix3AfterSignIn, gsiHandleCredential, livePushProgress, livePullProgress, cloudPushCurrencies, cloudSyncSettled,
     get uid(){ return cloudUserId; }, get settledUid(){ return cloudSyncSettledUid; }, get cur(){ return myCurrencies; }, get levels(){ return myCardLevels; }, get job(){ return cloudIdentityJob; }, get busy(){ return cloudAuthBusy; } };`, ctx);
   const user = {id: uid, email: 'player@example.test', is_anonymous: false, user_metadata: {full_name: 'Test Player'}};
   ctx.sbClient = { from: q, auth: { async signInWithIdToken(){ await delay('auth');

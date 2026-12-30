@@ -206,11 +206,11 @@ ok(marketBlock.length > 500, '2. the SECREV3_MARKET block is there');
 // ======================================================================= 4. raid shards: a refused write
 {
   const push = fnSrc('cloudPushCurrencies');
-  const mk = (errs)=>{ const sent = []; const ctx = {sent, Promise, Date, Math, Object, cloudCurPushInFlight: null, cloudCurPushQueued: null, cloudUserId: 'p1', isSignedIn: ()=> true, cloudSyncSettled: ()=> true,
+  const mk = (errs)=>{ const sent = []; const ctx = {localStorage: {getItem: ()=> null, setItem(){}, removeItem(){}}, sent, Promise, Date, Math, Object, cloudCurPushInFlight: null, cloudCurPushQueued: null, cloudUserId: 'p1', isSignedIn: ()=> true, cloudSyncSettled: ()=> true,
     myCurrencies: {gold: 900, gems: 5, dust: 3, metal: 1, raidPoints: 2, raidShards: {goliath: 250}, blossoms: 7}, raidShardsClean: x=> Object.assign({}, x),
     sbClient: {from: ()=> ({upsert(row){ sent.push(clone(row)); const e = errs.length ? errs.shift() : null; return Promise.resolve({error: e}); }})}};
     vm.createContext(ctx); vm.runInContext('var cloudShardsColumn = null, cloudBlossomsColumn = null;\n' + fnSrc('cloudBlossomsColumnMissing') + '\n' + fnSrc('cloudShardsColumnMissing') + '\n'
-      + (src.match(/^var cloudShardsHoldUntil = .*$/m) || [''])[0] + '\n' + fnSrc('cloudShardsRefused') + '\n' + push + '\nthis.push = cloudPushCurrencies; this.st = ()=> ({col: cloudShardsColumn, hold: cloudShardsHoldUntil});', ctx); return ctx; };
+      + (src.match(/^var cloudShardsHoldUntil = .*$/m) || [''])[0] + '\n' + fnSrc('cloudShardsRefused') + '\n' + between('// WALLET_OPT2:BEGIN', '// WALLET_OPT2:END') + '\n' + push + '\nthis.push = cloudPushCurrencies; this.st = ()=> ({col: cloudShardsColumn, hold: cloudShardsHoldUntil});', ctx); return ctx; };
   for(const [label, err] of [['before (the per-write cap)', {code: 'P0001', message: 'raid_shards.goliath grew by more than 200 in one write'}], ['after (the hourly budget)', {code: 'P0001', message: 'hourly gain_raid_shards limit reached'}]]){
     const c = mk([err]); const t0 = Date.now(); await c.push(); await flush();
     ok(c.sent.length === 2 && 'raid_shards' in c.sent[0] && !('raid_shards' in c.sent[1]) && c.sent[1].gold === 900 && c.sent[1].blossoms === 7, `4. ${label}: refused, the row goes again without the shards (gold and blossoms saved)`);

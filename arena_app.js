@@ -15740,7 +15740,8 @@ async function applySessionIdentityInner(user){
       const okProgress = await livePullProgress();
       if(cloudUserId !== uid) return;
       if(okState && okProgress){ cloudSyncSettledUid = uid; ui12CloudRetryN = 0; try{ if(LiveData.progressPushPending) livePushProgress(true); }catch(e){}
-        try{ cloudPushCardLevels(); }catch(e){} } // SYNC2 (2026-12-15): copies made here since the last sync (and the merge's) go up now
+        try{ cloudPushCurrencies(); cloudPushCardLevels(); }catch(e){} // SYNC2 (2026-12-15): copies made here since the last sync (and the merge's) go up now; OPT2: and the wallet (no request when nothing changed)
+        fightPayResume(); } // OPT2: a win whose pay never arrived
       else ui12ScheduleCloudRetry(uid);
     }
   }
@@ -15891,6 +15892,72 @@ async function signOutAndSwitch(){
   if(real){ try{ Object.keys(localStorage).filter(k=> /^(bramblewood|bw_)/.test(k) && !DEVICE_SETTING_KEYS.test(k)).forEach(k=> localStorage.removeItem(k)); sessionStorage.clear(); }catch(e){} }
   location.reload();
 }
+// WALLET_OPT2:BEGIN (tests/opt2b-2026-12-31.js evaluates this block)
+// 2026-12-31 (package OPT2): every load took the server's wallet over this device's, so Leaves won (or spent) while a save had not landed, a tab closed at once or a
+// lost connection, were undone; and of two devices open at once the later save overwrote the other's gains. This device now remembers the wallet the server last had
+// (b, at = that row's updated_at) and the writes no answer came for (s). A load adds what changed here since b; a write lands only on the row it knows, else it reads,
+// adds and writes again. Bound to one account: after another account's sign-in the server's wallet counts, as before.
+const WALLET_KEY = 'bw_wallet_v1', WALLET_CAP = {gold: 2000, gems: 200, dust: 2000, metal: 50, blossoms: 2000}; // the server's limit for one write (guard_currency_write, guard_blossoms): more goes up in steps
+const WALLET_KEEP = 5; // more than this many writes' worth is no play this device forgot to send: the server's wallet counts, as before
+function walletRec(uid){ try{ const v = JSON.parse(localStorage.getItem(WALLET_KEY) || 'null'); return v && uid && v.uid === uid && v.b && Array.isArray(v.s) ? v : null; }catch(e){ return null; } }
+function walletPut(v){ try{ if(v) localStorage.setItem(WALLET_KEY, JSON.stringify(v)); else localStorage.removeItem(WALLET_KEY); }catch(e){ try{ localStorage.removeItem(WALLET_KEY); }catch(e2){} } }
+const walletText = v=> v && typeof v === 'object' ? JSON.stringify(v, Object.keys(v).sort()) : String(Number(v) || 0);
+const walletAt = t=> String(t || '').replace(/(Z|\+00(:?00)?)$/, ''); // a row's time as text: its microseconds tell two writes of one millisecond apart
+function walletSame(w, b){ return Object.keys(w).every(k=> /_at$|_id$/.test(k) || (k in b && walletText(w[k]) === walletText(b[k]))); }
+// the server's row (cur) becomes this device's wallet, with what changed here since the row this device knew
+function walletTake(cur, uid){
+  const mine = myCurrencies || {}, rec = walletRec(uid), at = walletAt(cur.updated_at), hit = rec && at && rec.s.find(x=> walletAt(x.at) === at); // hit: a write whose answer never came did land
+  const quiet = !!hit || !!(rec && at && walletAt(rec.at) === at), b = hit ? Object.assign({}, rec.b, hit.w) : rec ? rec.b : {}; // quiet: nobody else wrote since
+  myCurrencies = {gold:Number(cur.gold)||0, gems:Number(cur.gems)||0, dust:Number(cur.dust)||0, metal:Number(cur.metal)||0,
+    // Raid Points (2026-09-29): synced like the other currencies, not local-only like Energy —
+    // Online Raid is already a signed-in, cloud-backed feature, so its own gating resource
+    // should follow a player across devices the same way gold/gems/dust/metal already do.
+    raidPoints: cur.raid_points!=null ? Number(cur.raid_points) : 3, raidPointsUpdatedAt: cur.raid_points_updated_at || null,
+    kroon: Number((myCurrencies && myCurrencies.kroon) || 0), laurels: Number((myCurrencies && myCurrencies.laurels) || 0),
+    // 2026-10-15: Kibble, Food tokens and Beer are local too; a cloud load keeps them instead of dropping them
+    kibble: Number((myCurrencies && myCurrencies.kibble) || 0), food: Number((myCurrencies && myCurrencies.food) || 0), beer: Number((myCurrencies && myCurrencies.beer) || 0), // local-only until the cloud table gets a column
+    // 2026-10-19 (package RC): the raid trophy shards come from the row's raid_shards (supabase/proposed/20261019_raid_shards.sql)
+    // once that column exists and has been written; until then this browser's are kept
+    raidShards: cur.raid_shards && typeof cur.raid_shards === 'object' && Object.keys(cur.raid_shards).length ? raidShardsClean(cur.raid_shards) : raidShardsClean(myCurrencies && myCurrencies.raidShards),
+    // 2026-10-30 (ECON1): Briar Blossoms from the row's blossoms column (supabase/migrations/20261030_bramble_resource.sql, APPLIED 2026-11-03);
+    // until then (no column: undefined) this browser's are kept, like the trophy shards
+    blossoms: cur.blossoms != null ? Math.max(0, Number(cur.blossoms)||0) : Math.max(0, Number((myCurrencies && myCurrencies.blossoms) || 0))};
+  const d = {}; Object.keys(WALLET_CAP).forEach(k=>{ if(b[k] == null || cur[k] == null) return; const v = (Number(mine[k]) || 0) - Number(b[k]);
+    d[k] = v < 0 && !quiet && rec.s.length ? 0 : v; }); // an unanswered write may be inside another device's row: never take a price twice
+  if(!Object.keys(d).some(k=> d[k] > WALLET_CAP[k] * WALLET_KEEP)) Object.keys(d).forEach(k=>{ myCurrencies[k] = Math.max(0, myCurrencies[k] + d[k]); });
+  if(quiet && b.raid_points != null && Number(b.raid_points) === Number(cur.raid_points) && mine.raidPoints != null){ myCurrencies.raidPoints = mine.raidPoints; myCurrencies.raidPointsUpdatedAt = mine.raidPointsUpdatedAt; }
+  if(b.raid_shards && cur.raid_shards){ const M = raidShardsClean(mine.raidShards), B = raidShardsClean(b.raid_shards), S = raidShardsClean(cur.raid_shards);
+    Object.keys(M).concat(Object.keys(B)).forEach(id=>{ S[id] = Math.max(0, (Number(cur.raid_shards[id]) || 0) + (M[id] || 0) - (B[id] || 0)); }); myCurrencies.raidShards = S; }
+  const known = {}; ['gold', 'gems', 'dust', 'metal', 'raid_points', 'blossoms', 'raid_shards'].forEach(k=>{ if(cur[k] != null) known[k] = cur[k]; });
+  walletPut({uid, at: cur.updated_at || null, b: known, s: []});
+}
+// the wallet's fields as the row carries them
+function walletNow(){ const c = myCurrencies; return {gold: c.gold, gems: c.gems, dust: c.dust, metal: c.metal||0, raid_points: c.raidPoints||0, raid_points_updated_at: c.raidPointsUpdatedAt||new Date().toISOString(),
+  raid_shards: raidShardsClean(c.raidShards), blossoms: Math.max(0, Math.floor(c.blossoms || 0))}; }
+// the server itself changed the wallet (a sale, a purchase, a paid fight) and this device is about to do the same: the known row moves along
+function walletServerMoved(kind, n){ const rec = walletRec(cloudUserId); if(rec && rec.b[kind] != null){ rec.b[kind] = Number(rec.b[kind]) + n; walletPut(rec); } }
+// one save of the wallet. Answers {error} like the write itself
+async function walletWrite(row){
+  const uid = row.profile_id, T = ()=> sbClient.from('player_currencies');
+  for(let n = 0; n < 8; n++){
+    const rec = walletRec(uid), w = Object.assign({}, row), at = new Date().toISOString().replace('Z', String(100 + Math.floor(Math.random() * 900)).slice(0, 2) + (1 + Math.floor(Math.random() * 9)) + 'Z'); delete w.profile_id;
+    if(rec && !(typeof cloudCardAdmin !== 'undefined' && cloudCardAdmin)) Object.keys(WALLET_CAP).forEach(k=>{ if(k in w && rec.b[k] != null) w[k] = Math.min(w[k], Number(rec.b[k]) + WALLET_CAP[k]); });
+    if(rec && !rec.s.length && walletSame(w, rec.b)) return {error: null}; // the server has it
+    if(rec) walletPut(Object.assign({}, rec, {s: rec.s.concat({at, w}).slice(-6)}));
+    const out = Object.assign({profile_id: uid}, w, {updated_at: at}), known = !!(rec && rec.at);
+    const r = await (known ? T().update(out).eq('profile_id', uid).eq('updated_at', rec.at).select('updated_at') : T().upsert(out));
+    if(uid !== cloudUserId) return {error: null};
+    if(r && r.error){ if(r.error.code && rec) walletPut(rec); return r; } // refused: it is not in. No answer at all: it may be, the next load finds out
+    if(known && !(Array.isArray(r.data) && r.data.length)){ // another device or the server wrote: read, add what changed here, write again
+      walletPut(rec); const q = await T().select('*').eq('profile_id', uid).maybeSingle(); if(q.error || uid !== cloudUserId) return q;
+      if(q.data){ walletTake(q.data, uid); saveCurrencies(true); } else walletPut(null);
+      const now = walletNow(); Object.keys(row).forEach(k=>{ if(k in now) row[k] = now[k]; }); continue; }
+    walletPut({uid, at, b: Object.assign({}, rec ? rec.b : {}, w), s: []});
+    if(walletSame(w, row)) return {error: null}; // else a gain over one write's limit: the next step
+  }
+  return {error: null};
+}
+// WALLET_OPT2:END
 // 2026-10-31 (package UI12, GG2): says whether the cloud save was read (true) or a read failed (false); a failed read keeps the account
 // unsettled, so nothing from this device goes up over it
 async function cloudPullState(){
@@ -15900,20 +15967,7 @@ async function cloudPullState(){
     const { data: cur, error: curErr } = await sbClient.from('player_currencies').select('*').eq('profile_id', cloudUserId).maybeSingle();
     if(curErr) ok = false;
     if(cur){
-      myCurrencies = {gold:Number(cur.gold)||0, gems:Number(cur.gems)||0, dust:Number(cur.dust)||0, metal:Number(cur.metal)||0,
-        // Raid Points (2026-09-29): synced like the other currencies, not local-only like Energy —
-        // Online Raid is already a signed-in, cloud-backed feature, so its own gating resource
-        // should follow a player across devices the same way gold/gems/dust/metal already do.
-        raidPoints: cur.raid_points!=null ? Number(cur.raid_points) : 3, raidPointsUpdatedAt: cur.raid_points_updated_at || null,
-        kroon: Number((myCurrencies && myCurrencies.kroon) || 0), laurels: Number((myCurrencies && myCurrencies.laurels) || 0),
-        // 2026-10-15: Kibble, Food tokens and Beer are local too; a cloud load keeps them instead of dropping them
-        kibble: Number((myCurrencies && myCurrencies.kibble) || 0), food: Number((myCurrencies && myCurrencies.food) || 0), beer: Number((myCurrencies && myCurrencies.beer) || 0), // local-only until the cloud table gets a column
-        // 2026-10-19 (package RC): the raid trophy shards come from the row's raid_shards (supabase/proposed/20261019_raid_shards.sql)
-        // once that column exists and has been written; until then this browser's are kept
-        raidShards: cur.raid_shards && typeof cur.raid_shards === 'object' && Object.keys(cur.raid_shards).length ? raidShardsClean(cur.raid_shards) : raidShardsClean(myCurrencies && myCurrencies.raidShards),
-        // 2026-10-30 (ECON1): Briar Blossoms from the row's blossoms column (supabase/migrations/20261030_bramble_resource.sql, APPLIED 2026-11-03);
-        // until then (no column: undefined) this browser's are kept, like the trophy shards
-        blossoms: cur.blossoms != null ? Math.max(0, Number(cur.blossoms)||0) : Math.max(0, Number((myCurrencies && myCurrencies.blossoms) || 0))};
+      walletTake(cur, cloudUserId); // OPT2 (2026-12-31): the server's wallet, plus what changed here and never reached it
       try{ if(typeof cheat2Rebase === 'function') cheat2Rebase(myCurrencies); }catch(e){} // CHEAT2 (2026-11-16): the server's wallet is the new start, not a jump
       settleRaidPoints();
       saveCurrencies(true);
@@ -15932,7 +15986,7 @@ async function cloudPullState(){
       // Each row is now a true unlock record (card_id + level, level possibly 0 for an
       // unlocked-but-not-yet-leveled card) rather than the old level>0-only proxy — see
       // cloudPushCardLevels' own comment below for the write side of this.
-      myUnlockedCardIds = new Set(unlocks.map(row=>row.card_id));
+      myUnlockedCardIds = new Set(unlocks.map(row=>row.card_id).concat(base ? Array.from(myUnlockedCardIds).filter(id=> !(id in base)) : [])); // OPT2 (2026-12-31): a new card won here and not sent yet (not in the base) stays
       // 2026-12-15 (package SYNC2): the account's copies merge in first (cloudApplyCopyLevels); a card listed with copies then shows its best
       // copy's level, the row's own level counting only above every listed copy (a Castle's Lv 12-20) or with no list
       const byCopies = typeof copyModelOn === 'function' && copyModelOn();
@@ -15986,8 +16040,8 @@ function cloudPushCurrencies(){
       if(row.blossoms != null && cloudBlossomsColumnMissing(error)){ cloudBlossomsColumn = false; delete row.blossoms; again = true; }
       else if(row.raid_shards && cloudShardsRefused(error)){ cloudShardsHoldUntil = Date.now() + 600000; delete row.raid_shards; again = true; } // SECREV3
       else if(row.raid_shards && cloudShardsColumnMissing(error)){ cloudShardsColumn = false; delete row.raid_shards; again = true; }
-      if(!again || n > 2) return; return sbClient.from('player_currencies').upsert(row).then(r=>{ const e = r && r.error; if(e) return retry(e, n + 1); }, ()=>{}); };
-    return sbClient.from('player_currencies').upsert(row).then(r=>{ const error = r && r.error;
+      if(!again || n > 2) return; return walletWrite(row).then(r=>{ const e = r && r.error; if(e) return retry(e, n + 1); }, ()=>{}); };
+    return walletWrite(row).then(r=>{ const error = r && r.error; // OPT2 (2026-12-31): only onto the row this device knows, merged first when another device wrote
       if(error) return retry(error, 0);
       if(row.raid_shards) cloudShardsColumn = true; if(row.blossoms != null) cloudBlossomsColumn = true; }, ()=>{}); };
   const p = (cloudCurPushInFlight || Promise.resolve()).then(send);
@@ -16777,6 +16831,8 @@ function loadCurrencies(){
   return {gold:200, gems:20, dust:60, metal:0, raidPoints:5, raidPointsUpdatedAt:null, kibble:4};
 }
 let myCurrencies = loadCurrencies();
+// 2026-12-31 (package OPT2): the tabs of one browser share one wallet: what another tab won or spent is this tab's too (its next save would have undone it)
+if(typeof window !== 'undefined' && window.addEventListener) window.addEventListener('storage', e=>{ if(e.key !== 'bramblewood_arena_currencies' || !e.newValue) return; myCurrencies = loadCurrencies(); try{ cheat2Rebase(myCurrencies); }catch(x){} });
 function saveCurrencies(skipCloudPush){ let t = null; try{ const s = JSON.stringify(myCurrencies); localStorage.setItem('bramblewood_arena_currencies', s); t = s; }catch(e){}
   try{ if(typeof cheat2OnWalletSave === 'function') cheat2OnWalletSave(myCurrencies, t, !!skipCloudPush); }catch(e){} // CHEAT2 (2026-11-16): seal + flags, never blocks
   if(!skipCloudPush) cloudPushCurrencies(); }
@@ -21167,8 +21223,9 @@ function livePushProgress(force){
 // 2026-11-12 (package NET1): the blob is up to ~40 KB and went up on any change every 20 s (browsing the Codex changes the seen list); now at most
 // once a minute from the tick, and at once when the tab is hidden or closed, so nothing waits on a device that is put away
 bwLoop(()=>{ if(Date.now() - (LiveData.progressPushAt || 0) < 60000) return; livePushProgress(false); }, 20000); // 2026-11-18 (POLL1): none while hidden (the hide itself pushes, below)
-window.addEventListener('pagehide', ()=>{ try{ livePushProgress(false); }catch(e){} });
-document.addEventListener('visibilitychange', ()=>{ try{ if(document.hidden) livePushProgress(false); }catch(e){} });
+window.addEventListener('pagehide', ()=>{ try{ livePushProgress(false); cloudPushCurrencies(); }catch(e){} });
+document.addEventListener('visibilitychange', ()=>{ try{ if(document.hidden){ livePushProgress(false); cloudPushCurrencies(); } }catch(e){} }); // OPT2 (2026-12-31): + the wallet (no request when the server has it)
+window.addEventListener('online', ()=>{ try{ cloudPushCurrencies(); cloudPushCardLevels(); livePushProgress(false); }catch(e){} }); // OPT2: what was won without a connection goes up at once
 // ---- Dialogue (2026-10-03, explicit: "There is non-interrupting dialogue in the game, where
 // characters speak back-and-forth to each other, and sometimes to you! You have 30s to respond.
 // Otherwise, they will take it as you said '...' not 'yes' or 'no'."). A small stack of speech
@@ -37069,18 +37126,34 @@ let fightRewardServerMissing = false;
 function fightRewardBegin(m, isFirstClear){
   m.fightFirstClear = !!isFirstClear;
   if(!m.fightSession || !sbClient || !isSignedIn() || fightRewardServerMissing){ m.fightReward = null; return; }
-  m.fightReward = {local:{}, settled:false};
+  m.fightReward = {local:{}, settled:false}; fightPayNote(m);
   setTimeout(()=>{ try{ fightRewardPayLocal(m); }catch(e){} }, 10000); // safety net: never leave a win unpaid
 }
 function fightGrant(m, kind, amount){
   if(!(amount > 0)) return;
-  if(m && m.fightReward && !m.fightReward.settled){ m.fightReward.local[kind] = (m.fightReward.local[kind]||0) + amount; return; }
+  if(m && m.fightReward && !m.fightReward.settled){ m.fightReward.local[kind] = (m.fightReward.local[kind]||0) + amount; fightPayNote(m); return; }
   grantCurrency(kind, amount);
 }
 function fightRewardPayLocal(m){
   const fr = m && m.fightReward; if(!fr || fr.settled) return;
   fr.settled = true; fr.by = 'browser';
-  Object.entries(fr.local).forEach(([k, v])=> grantCurrency(k, v));
+  Object.entries(fr.local).forEach(([k, v])=> grantCurrency(k, v)); fightPayNote(m);
+}
+// 2026-12-31 (package OPT2): a win's Leaves wait up to 10 s for the server's answer; a tab closed in that time lost them. They are written down with the win and paid at
+// the next start unless the server paid that fight itself (then they are in its wallet already). {fight session: {uid, at, pay}}
+const FIGHT_PAY_KEY = 'bw_fight_pay_v1';
+function fightPayRead(){ try{ const v = JSON.parse(localStorage.getItem(FIGHT_PAY_KEY) || 'null'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }catch(e){ return {}; } }
+function fightPayPut(v){ try{ if(Object.keys(v).length) localStorage.setItem(FIGHT_PAY_KEY, JSON.stringify(v)); else localStorage.removeItem(FIGHT_PAY_KEY); }catch(e){} }
+function fightPayNote(m){ const fr = m.fightReward, v = fightPayRead(); if(fr.settled || !Object.keys(fr.local).length) delete v[m.fightSession]; else v[m.fightSession] = {uid: cloudUserId, at: Date.now(), pay: fr.local}; fightPayPut(v); }
+async function fightPayResume(){
+  const uid = cloudUserId;
+  for(const [id, e] of Object.entries(fightPayRead())){
+    if(!e || e.uid !== uid) continue; const wait = 15000 - (Date.now() - e.at); if(wait > 0){ setTimeout(fightPayResume, wait + 200); continue; } // so fresh that an open tab may still settle it itself (10 s)
+    let res = null; try{ const { data, error } = await sbClient.rpc('claim_fight_reward', {p_session: id}); if(error && !error.code) return; res = data; }catch(e2){ return; } // no connection: the next start
+    const v = fightPayRead(); if(uid !== cloudUserId || !v[id]) return; delete v[id]; fightPayPut(v);
+    if(!res || !res.decided) Object.entries(e.pay).forEach(([k, n])=> grantCurrency(k, Number(n) || 0));
+    else if(res.paid && !res.already) ['gold', 'gems', 'dust', 'metal'].forEach(k=>{ const n = Number(res[k]) || 0; if(n > 0){ walletServerMoved(k, n); grantCurrency(k, n); } }); // the server paid just now
+  }
 }
 async function settleFightReward(m){
   const fr = m.fightReward; if(!fr || fr.settled) return;
@@ -37094,7 +37167,7 @@ async function settleFightReward(m){
   if(!res || !res.decided){ fightRewardPayLocal(m); return; }
   fr.settled = true; fr.by = 'server'; fr.server = res;
   const paid = {gold: res.paid ? Number(res.gold)||0 : 0, gems: res.paid ? Number(res.gems)||0 : 0, dust: res.paid ? Number(res.dust)||0 : 0, metal: res.paid ? Number(res.metal)||0 : 0};
-  Object.entries(paid).forEach(([k, v])=>{ if(v > 0) grantCurrency(k, v); });
+  Object.entries(paid).forEach(([k, v])=>{ if(v > 0){ walletServerMoved(k, v); grantCurrency(k, v); } }); fightPayNote(m);
   // The results screen showed the browser's numbers; if the server paid something else, say so and keep the record straight.
   const loc = fr.local, differs = ['gold','gems','dust','metal'].some(k=> (loc[k]||0) !== paid[k]);
   if(differs){
@@ -42341,7 +42414,10 @@ function ui17CountingFetch(input, init){
   if(typeof cloudTestOffline === 'function' && cloudTestOffline()) return Promise.reject(new TypeError('Failed to fetch (automated browser: the live project is not called)')); // 2026-12-16 (TESTNET1)
   const n = ui17Net(); n.req++;
   const path = (()=>{ try{ return new URL(typeof input === 'string' ? input : input.url).pathname; }catch(e){ return ''; } })();
-  return fetch(input, init).then(r=>{ if(r && r.status >= 400){ n.err++; n.last = {status: r.status, path, at: Date.now()}; } return r; },
+  // 2026-12-31 (package OPT2): a save under way when the tab closes is still sent (Chromium dropped it after the CORS check). The browser takes 64 KB of these at a time.
+  // Not the sign-in's own calls: a renewed key whose answer nobody hears would sign the player out.
+  let size = 0; if(init && typeof init.body === 'string' && !path.startsWith('/auth/')){ size = new Blob([init.body]).size; if(size + (n.keep || 0) > 60000) size = 0; else { n.keep = (n.keep || 0) + size; init = Object.assign({}, init, {keepalive: true}); } }
+  return fetch(input, init).finally(()=>{ n.keep = (n.keep || 0) - size; }).then(r=>{ if(r && r.status >= 400){ n.err++; n.last = {status: r.status, path, at: Date.now()}; } return r; },
     e=>{ n.err++; n.last = {status: 0, path, at: Date.now()}; throw e; });
 }
 // the cut-off times for the counts, from a clock (ms) and the local midnight
@@ -71557,7 +71633,7 @@ async function marketClaimProceeds(){
     // After the migration the server credits the seller inside this same call; the browser adds the same amount, so the two
     // balances stay equal (and the next save sends no gain at all).
     const { data, error } = await sbClient.rpc('claim_market_proceeds'); if(error) throw error;
-    (data||[]).forEach(l=>{ const net = marketNet(l.price); grantCurrency(l.currency, net); const d = Registry.card(l.card_id); showToast(TX('toast.sold-for', {v1: d?d.name:'a card', net, v3: (CURRENCY_META[l.currency]||{}).label||l.currency}), 'ok'); });
+    (data||[]).forEach(l=>{ const net = marketNet(l.price); walletServerMoved(l.currency, net); grantCurrency(l.currency, net); const d = Registry.card(l.card_id); showToast(TX('toast.sold-for', {v1: d?d.name:'a card', net, v3: (CURRENCY_META[l.currency]||{}).label||l.currency}), 'ok'); });
   }catch(e){}
 }
 function marketBrowseHTML(){
@@ -71652,7 +71728,7 @@ function renderMarketInto(body){
         let { data, error } = await rpcV2('buy_listing', {p_id: l.id});
         if(error && /not enough leaves/i.test(String(error.message||''))){ await cloudPushCurrencies(); ({ data, error } = await rpcV2('buy_listing', {p_id: l.id})); }
         if(error) throw error;
-        myCurrencies[l.currency] = (myCurrencies[l.currency]||0) - l.price; saveCurrencies();
+        walletServerMoved(l.currency, -l.price); myCurrencies[l.currency] = (myCurrencies[l.currency]||0) - l.price; saveCurrencies();
         marketGrantBought(l, data); // SECREV3 (2026-12-16): with the secrev3 SQL the sale's copy, else a granted copy as before
         showToast(TX('toast.bought-it-s-in-your-nest', {v1: d?d.name:'a card'}), 'ok');
         await marketLoad(); renderMarketInto(body); { const row = document.getElementById('shopCurrencyRow'); if(row) row.innerHTML = shopCurrencyRowInnerHTML(); }

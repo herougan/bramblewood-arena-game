@@ -1,3 +1,11 @@
+## 2026-12-31 Package OPT2 part B, first two steps: nothing you win is lost
+- **Leaves, Gold, Dust, Metal, Blossoms and trophy shards** won or spent while a save had not landed now count once: a tab closed right after a win, no connection, two devices open at once. Before, the next start put the server's older numbers back, and of two devices the later save undid the other's gains.
+- **A win's pay** is written down with the win and paid at the next start if the tab closed before the server answered (10 s; SAVEFAST1-FOLLOW).
+- **A new card** won without a connection stays yours after the next start.
+- **More than 1,000 different cards:** all of them load. The read stopped at the first 1,000 (the largest account has 902, the game 1,067).
+- **Closing the tab** no longer drops the save on its way: in Chromium only the CORS check had arrived, never the save.
+- **Code:** `WALLET_OPT2` (`walletTake`, `walletWrite`: a write lands only on the row this device knows), `fightPayNote` / `fightPayResume`, `cloudCardRows`, `keepalive` in `ui17CountingFetch`. Tests: `tests/opt2b-2026-12-31.js`, `tests/e2e/opt2_leave_2026_12_31.js`.
+
 ## 2026-12-30 Package OPT2 part A: fewer waits for the server (owner 19:06)
 - **Nothing changes for players yet.** Counted from one day's log: a signed-in start sends 19 requests and is in step after 3.8 s (5.9 s with an expired sign-in); 61% of all requests had to open a new line to Virginia (three trips of 240 ms).
 - **Waits for your "apply it" (OPT2-1):** `start_up_v1`, one read-only answer for all of it, with the player's own rights; an unchanged part costs a few bytes. Local check: `bash supabase/proposed/opt2-check/check_local.sh`, 56 of 56.
