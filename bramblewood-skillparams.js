@@ -87,7 +87,7 @@
     return (Array.isArray(to) ? to : [to]).map(x=>{ const o = Object.assign({}, base, x); Object.keys(o).forEach(k=>{ if(o[k] === undefined) delete o[k]; }); return o; });
   }
   const oldTrigs = e=> Array.isArray(e.triggers) && e.triggers.some(isOldTrig);
-  function needsExpand(e){ if(!plainObj(e)) return false; if(oldTrigs(e)) return true; for(const k in e){ if(isFused(k, e[k])) return true; } return false; }
+  function needsExpand(e){ if(!plainObj(e)) return false; if(oldTrigs(e) || isOldTrig(e.carrionDo)) return true; for(const k in e){ if(isFused(k, e[k])) return true; } return false; }
   function expand(e){
     if(!needsExpand(e)) return e;
     const out = {};
@@ -96,6 +96,7 @@
       if(!isFused(k, v)){ out[k] = v; return; } // a flat key after the object (a cloud override merged in) wins: the later one counts
       expandOne(out, k, v);
     });
+    if(isOldTrig(out.carrionDo)) out.carrionDo = trigNow(out.carrionDo)[0] || out.carrionDo; // Carrion {action} (SKILLS2 review)
     return out;
   }
   function fuse(e0){

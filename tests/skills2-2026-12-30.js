@@ -20,6 +20,7 @@ const LIST = [
   U('aff', T({on:'onAfflict', do:'gain', resource:'lumber', amount:1}), {attack:0}), U('affBleed', T({on:'onAfflict', status:'bleed', do:'gain', resource:'stone', amount:1}), {attack:0}), U('venom', {poison:1}),
   U('twin', {twinStrike:true}), U('fork', {fork:true}), U('cleave', {sweep:1}), U('bow', {arrow:2, arrowCount:5}), U('statue', {arrow:{v:2, count:5, swings:'never'}}, {attack:4}), U('volley', {volley:2}),
   U('flurry', T({on:'onSpawn', do:'arrow', amount:2, times:5}), {attack:0}), U('flurryDmg', T({on:'onSpawn', do:'damage', amount:1, dmgType:'physical', who:'enemy', sub:'adjacent', times:3}), {attack:0}),
+  U('volleyer', {volley:1}, {attack:0, health:500}), U('arch', {archer:3}, {attack:0, health:500}), U('wtick', T({on:'onRoundStart', do:'gain', resource:'lumber', amount:1, whileWaiting:true}, {on:'perTurn', do:'gain', resource:'stone', amount:1}), {attack:0, wait:5}),
   U('armored', {armor:1}, {attack:0, health:500}), U('disc', T({on:'onDiscard', do:'gain', resource:'stone', amount:2})),
 ];
 const defs = Object.assign({}, H.loadCardDefs()); LIST.forEach(d=>{ defs[d.id] = d; });
@@ -72,6 +73,12 @@ const insp = (id, k, foes)=>{ const {e, P} = mk(); const a = put(e, P, 1, id, 0)
   ok(c.hits.filter(d=> d === 5).length === 1 && c.hits.filter(d=> d === 1).length === c.hits.length - 1 && c.hits.length > 1, `6. Cleave: the main hit, never its sides (${c.hits})`);
   ok(v.hits.join() === '5,2,2', `6. a swing, then a Volley (an area): the swing only (${v.hits})`); ok(s.hits.join() === '4,2,2,2,2', `6. the statue's Flurry: the first arrow (${s.hits})`); }
 { let kept = 0; for(let i = 1; i <= 30; i++){ const {e, P} = mk(i); const a = put(e, P, 1, 'hit'); put(e, P, 2, 'eva'); a.inspTokens = a.inspired = 2; const ev = swing(e, P, a); if(ev.some(x=> x.type === 'evaded') && a.inspTokens === 2) kept++; } ok(kept > 3, `6. a dodged swing keeps the tokens (${kept})`); }
+// review, 2026-12-30: a Volley as a unit's last shot left the "area" mark on, so an Archer acting after it got nothing (its arrow read 3, not 6, every other round)
+{ const got = []; const {e, P} = mk(); const v = put(e, P, 1, 'volleyer', 0), a = put(e, P, 1, 'arch', 1); put(e, P, 2, 'wall', 0); put(e, P, 2, 'wall', 1);
+  for(let r = 0; r < 4; r++){ a.inspTokens = a.inspired = 3; const ev = round(e, P); got.push(ev.filter(x=> x.type === 'hit' && x.attUid === a.uid).map(x=> x.dmg).join('+')); } ok(got.join() === '6,6,6,6' && v.hp > 0, `6. an Archer after a Volley keeps its Inspiration, every round (${got})`); }
+// ---- review: "also while Waiting" on Every Turn (an old On Round Start's), Carrion's old action
+{ const {e, P} = mk(); put(e, P, 1, 'wtick'); const l0 = P[1].lumber, s0 = P[1].stone || 0; round(e, P); ok(P[1].lumber === l0 + 1 && (P[1].stone || 0) === s0, `3. "also while Waiting" goes off at Wait 5, its other line waits (${P[1].lumber - l0}, ${(P[1].stone || 0) - s0})`);
+  ok(JSON.stringify(SP.expand({carrion:{do:{do:'buffHealth', amount:2}}})) === '{"carrion":true,"carrionDo":{"do":"buff","who":"self","amount2":2}}', '1. an old action inside Carrion {action} reads as its survivor'); }
 // ---- 7. Flurry (C-6)
 { const {e, P} = mk(); const ev = []; put(e, P, 2, 'wall', 0); put(e, P, 1, 'flurry', 0, ev); ok(ev.filter(x=> x.type === 'hit').map(x=> x.dmg).join() === '2,2,2,2,2', '7. On Emerge: Flurry of Arrows 2 (x5) is five hits of 2: ' + ev.filter(x=> x.type === 'hit').map(x=> x.dmg)); ok(!ev.some(x=> x.type === 'triggerFired' && x.hook === 'onAttack'), '7. ... no swing, no On Strike'); }
 { const {e, P} = mk(); const w = put(e, P, 2, 'armored', 0), ev = []; put(e, P, 1, 'flurry', 0, ev); ok(500 - w.hp === 5, `7. Armor 1 meets every arrow (${500 - w.hp})`); }

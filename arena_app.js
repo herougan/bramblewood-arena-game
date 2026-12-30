@@ -27215,7 +27215,7 @@ function raidResumeWire(m){
 }
 // 2026-12-15 (package MOBFIX1): the saved derived cards back; an older save's unknown ids are rebuilt (@lvN, ~cpL, ~grant, else the base card). Returns how many.
 function resumeDerivedDefs(snap){
-  matchDefsOverlay = Object.assign({}, snap.defsOverlay);
+  matchDefsOverlay = Object.assign({}, snap.defsOverlay); Object.keys(matchDefsOverlay).forEach(id=>{ matchDefsOverlay[id] = eng35ExpandDef(matchDefsOverlay[id]); }); // SKILLS2 review (2026-12-30): a fight saved with old trigger keys
   const found = snap.conquestNode && findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId), node = found && found.node;
   if(node) matchLeaderGrantMap = prepareLeaderGrants(node);
   invalidateCardDefs(); let defs = getCardDefs(), n = 0;

@@ -6843,6 +6843,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     return went; }
   // the trigger's own parameters: true = this one stays silent
   function s2Skips(boardCard, hook, t, i, extra){ const x = extra || {};
+    if(hook === 'perTurn') return !!x.notReady && !t.whileWaiting;
     if(hook === 'onBramble') return (t.whose === 'own' ? 'own' : 'enemy') !== x.whose;
     if(hook === 'onLow'){ const at = Number(t.at) || S2_LOW_AT; return !(x.low && x.low[0] <= at && x.low[1] > at); }
     if(hook === 'onAfflict'){ if(t.status && !(x.afflicted || []).includes(t.status)) return true; const v = x.subjectCard, m = v._affBy && v._affBy.r === turnNo ? v._affBy : (v._affBy = {r: turnNo}), k = boardCard.uid + ':' + i; if(m[k]) return true; m[k] = 1; }
@@ -9200,7 +9201,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       // earlier per-trigger flag) is now simply the default.
       // 2026-10-11 (16:56 list, item 9): also off while Stunned, Frozen or Asleep. Primed cards keep every trigger online.
       if(boardCard && !ALWAYS_ON_HOOKS.has(hook) && !t.whileWaiting && !(def.effects && def.effects.primed) && (boardCard.wait>0 || boardCard.stunned || boardCard.frozen>0 || dozing(boardCard))) return;
-      if(hook==='perTurn' && Number(t.every) > 1 && boardCard){ const ek = 'every:' + (t.keyword || i); boardCard._every = boardCard._every || {}; boardCard._every[ek] = (boardCard._every[ek]||0) + 1; if((boardCard._every[ek] - (t.keyword ? 0 : 1)) % Math.round(Number(t.every)) !== 0) return; } // EN8 (2026-10-24): t.every K, every K-th Ready turn (Stonecutter: 2); a card's own line starts on its first (SKILLS2, 2026-12-30: Ant Hill as before)
+      if(hook==='perTurn' && Number(t.every) > 1 && boardCard){ const ek = 'every:' + (t.keyword || i); boardCard._every = boardCard._every || {}; boardCard._every[ek] = (boardCard._every[ek]||0) + 1; if((boardCard._every[ek] - (t.keyword ? 0 : 1)) % Math.round(Number(t.every)) !== 0) return; } // EN8 (2026-10-24): t.every K, every K-th Ready turn (Stonecutter: 2); a card's own line starts on its first (SKILLS2, 2026-12-30: Ant Hill)
       if(t.keyword !== 'archer' /* its turn already rolled Confused's coin (BX, 2026-10-21) */ && confusedFumbles(boardCard, mySide, events, t.do)) return; // Confused: the trigger fumbles half the time (2026-10-19: one helper, the same coin flip)
       if(boardCard && slips()){ if(recordEvents && events) events.push({type:'slipFizzle', side:mySide, defId:boardCard.defId, uid:boardCard.uid, what:t.do}); return; } // Slippery (2026-10-16): "triggers/effects to fail" 1 in 2
       // A cost step (2026-10-16, user: "New action: On Attack, Burn 1 Lumber, Deal N extra fire damage on hit. ... So the mid-action
@@ -10733,9 +10734,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         // Paralyzed/Stunned (all of which also force wait back up or skip the round in
         // gatherAttackers), is NOT ready, so it does not fire Per Turn either — this hook is
         // meant for "stuff that happens on a card's own active turns," not a blanket timer.
-        if(c.wait===0 && !c.stunned && !(c.frozen>0) && !dozing(c) && !(c.paralyzed>0)){
-          runCustomTriggers(players, sideOf, pl.id, c, def, 'perTurn', stats, events);
-        }
+        // SKILLS2 review (2026-12-30): a line ticked "also while Waiting" goes off then too (On Round Start's did; Every Turn's tick did nothing)
+        const readyNow = c.wait===0 && !c.stunned && !(c.frozen>0) && !dozing(c) && !(c.paralyzed>0);
+        if(readyNow || trigsOf(def).some(t=> t.on === 'perTurn' && t.whileWaiting)) runCustomTriggers(players, sideOf, pl.id, c, def, 'perTurn', stats, events, readyNow ? undefined : {notReady: true});
       });
     });
     bloomCopyPass(players, sideOf, stats, events); // Bloom – {conditions} (2026-10-23, package BL), after the upkeep heals and On Round Start
@@ -12664,7 +12665,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         a.att._frozenJustSet = false;
         pending = (p1.hq.hp<=0 || p2.hq.hp<=0) ? null : pickNextAttacker(); continue; }
       if(a.shot){ // 2026-10-17: this shooter's shot action; its kills are cleared away before the next action, like a swing's
-        inspMover = a.att; const shotFired = fireShotsOf(players, sideOf, a.attId, a.att, stats, events, killCredit, a.fam); inspMover = null; // INSPIRE2 (2026-11-26): its shots carry its Inspiration
+        inspMover = a.att; const shotFired = fireShotsOf(players, sideOf, a.attId, a.att, stats, events, killCredit, a.fam); inspMover = null; inspArea = false; // INSPIRE2 (2026-11-26): its shots carry its Inspiration; SKILLS2 review: a last Volley no longer silences the next Archer's
         if(shotFired) reflowAfterKills(null); // 2026-10-18: its kills credited like a swing's (was an empty book)
         pending = (p1.hq.hp<=0 || p2.hq.hp<=0) ? null : pickNextAttacker(); continue; }
       // A middle- or back-row unit's action (2026-10-18, RESERVE_ACTS; reserveVolley's single-unit passes). 2026-10-19 (package TS, owner
