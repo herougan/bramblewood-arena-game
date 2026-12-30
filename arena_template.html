@@ -16608,7 +16608,7 @@ html[data-layout="A"] .topbar .energy-pill{height:34px !important;}
 html[data-layout="A"] #nav3Avatar{margin:2px 0; display:inline-flex; order:8; width:40px; height:40px; min-width:40px; padding:0; justify-content:center; align-items:center; border-radius:50%;}
 html[data-layout="A"] body.n3-root .topbar .pb-back{display:none;}
 /* 2026-12-30 (package NAVMAP2, owner A4 / A5): the Trek icon, and resources only where they are needed (nav3Coins sets the classes) */
-#nav3Trek{order:8; position:relative; display:inline-flex; align-items:center; justify-content:center; width:40px; min-width:40px; height:40px; padding:0; border-radius:50%; font-size:19px; cursor:pointer;} #nav3Trek[hidden]{display:none !important;}
+#nav3Trek{order:8; position:relative; display:inline-flex; align-items:center; justify-content:center; width:40px; min-width:40px; height:40px; padding:0; border-radius:50%; font-size:19px; cursor:pointer;} #nav3Trek[hidden]{display:none !important;} html:not([data-layout="A"]) #nav3Trek{order:5;} /* B, C: before the Energy count, so the rest of their bar keeps its place on every page */
 #nav3Trek::before{content:''; position:absolute; inset:-3px;} #nav3Trek.is-here{background:var(--accent); color:var(--accent-ink); box-shadow:0 0 0 2px var(--accent-strong);} #nav3Trek .home-badge{position:absolute; right:-6px; top:-6px;}
 html[data-layout="A"] body:not(.res-leaves) #nav3Coins, html[data-layout="A"] body:not(.res-energy) #energyPill{display:none !important;}
 /* the Trek stands in the road's own box, on the same map: nothing moves or changes behind it */
