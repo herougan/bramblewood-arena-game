@@ -746,10 +746,8 @@
    "from": "docs/balance/guestdeck2/ref-decks-otters.json"
   },
   "11": {
-   "score": 80.4,
-   "level": 3,
-   "generated": "2026-12-30",
-   "from": "docs/balance/balroad17/ref-decks-p2.json",
+   "pool": 194,
+   "score": 70.3,
    "cards": [
     {
      "id": "cave-bat-swarm",
@@ -757,8 +755,8 @@
      "n": 3
     },
     {
-     "id": "guano-beetle",
-     "name": "Guano Beetle",
+     "id": "cave-cricket",
+     "name": "Cave Cricket",
      "n": 2
     },
     {
@@ -772,8 +770,18 @@
      "n": 1
     },
     {
-     "id": "mist-net-otter",
-     "name": "Mist-net Otter",
+     "id": "star-nosed-mole",
+     "name": "Star-nosed Mole",
+     "n": 3
+    },
+    {
+     "id": "cinder-gecko",
+     "name": "Tokay Gecko",
+     "n": 2
+    },
+    {
+     "id": "ghost-crayfish",
+     "name": "Cave Crayfish",
      "n": 1
     },
     {
@@ -782,31 +790,24 @@
      "n": 1
     },
     {
-     "id": "ghost-crayfish",
-     "name": "Cave Crayfish",
-     "n": 3
-    },
-    {
-     "id": "glintsnatch-magpie",
-     "name": "Glintsnatch Magpie",
-     "n": 1
-    },
-    {
-     "id": "fen-mink",
-     "name": "Fen Mink",
-     "n": 3
-    },
-    {
-     "id": "cave-cricket",
-     "name": "Cave Cricket",
+     "id": "shell-drop-gull",
+     "name": "Shell-drop Gull",
      "n": 2
     },
     {
-     "id": "star-nosed-mole",
-     "name": "Star-nosed Mole",
+     "id": "fungus-gnat-cloud",
+     "name": "Fungus Gnat",
+     "n": 2
+    },
+    {
+     "id": "echo-screecher",
+     "name": "Echo Screecher",
      "n": 1
     }
-   ]
+   ],
+   "level": 3,
+   "generated": "2026-12-24",
+   "from": "docs/balance/guestdeck2/ref-decks-otters.json"
   },
   "12": {
    "pool": 199,

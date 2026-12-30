@@ -59,69 +59,6 @@
     }
    ]
   },
-  "11": {
-   "score": 80.4,
-   "level": 3,
-   "generated": "2026-12-30",
-   "from": "the Map 17 deck, cut to what the player holds at Map 11",
-   "cards": [
-    {
-     "id": "cave-bat-swarm",
-     "name": "Cave Bat Swarm",
-     "n": 3
-    },
-    {
-     "id": "guano-beetle",
-     "name": "Guano Beetle",
-     "n": 2
-    },
-    {
-     "id": "cave-pseudoscorpion",
-     "name": "Pseudoscorpion",
-     "n": 2
-    },
-    {
-     "id": "upside-down-bat",
-     "name": "Upside-Down Bat",
-     "n": 1
-    },
-    {
-     "id": "mist-net-otter",
-     "name": "Mist-net Otter",
-     "n": 1
-    },
-    {
-     "id": "bee-drone",
-     "name": "Bee Drone",
-     "n": 1
-    },
-    {
-     "id": "ghost-crayfish",
-     "name": "Cave Crayfish",
-     "n": 3
-    },
-    {
-     "id": "glintsnatch-magpie",
-     "name": "Glintsnatch Magpie",
-     "n": 1
-    },
-    {
-     "id": "fen-mink",
-     "name": "Fen Mink",
-     "n": 3
-    },
-    {
-     "id": "cave-cricket",
-     "name": "Cave Cricket",
-     "n": 2
-    },
-    {
-     "id": "star-nosed-mole",
-     "name": "Star-nosed Mole",
-     "n": 1
-    }
-   ]
-  },
   "19": {
    "score": 72.1,
    "level": 3.72,
