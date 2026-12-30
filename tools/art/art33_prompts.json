@@ -1,0 +1,75 @@
+{
+ "bg-m1": {
+  "pick": true,
+  "prompt": "Pixel art eye-level landscape of a forest edge at early morning, old oaks and bramble hedges, a distant mossy castle wall and soft rolling woods. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, moss green and bark brown with berry red, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
+  "size": "344x192"
+ },
+ "bg-m4": {
+  "pick": true,
+  "prompt": "Pixel art eye-level landscape of a huge limestone cavern, hanging stalactites and flowstone curtains, a quiet underground river, glow-worm specks and a few blue crystals. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, deep slate blue and stone grey with cyan glow, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
+  "size": "344x192"
+ },
+ "bg-m5": {
+  "pick": true,
+  "prompt": "Pixel art eye-level landscape of open African savanna at late afternoon, flat-topped acacia trees, a tall termite mound, golden grass plains and a distant blue mountain. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, ochre gold and warm brown with sunset orange, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
+  "size": "344x192"
+ },
+ "bg-mb": {
+  "pick": true,
+  "prompt": "Pixel art eye-level landscape of a pebble beach at bright midday, dark rock pool shelves, a great bleached driftwood trunk, dune grass, turquoise sea and tall clouds. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, sand cream and sea teal with coral orange, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
+  "size": "344x192"
+ },
+ "bg-mc": {
+  "pick": true,
+  "prompt": "Pixel art eye-level landscape of high white chalk sea cliffs seen from a grassy ledge, layered rock stacks in blue water, nesting ledges, windy sky. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, chalk white and slate blue with sea pink, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
+  "size": "344x192"
+ },
+ "bg-mf": {
+  "pick": true,
+  "prompt": "Pixel art eye-level landscape of a hedgerow glade under great old trees, tall purple thistles, burrow mounds, a little brook and blue hills beyond. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, fresh leaf green and earth brown with thistle purple, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
+  "size": "344x192"
+ },
+ "card-river-dolphin": {
+  "cell": 1,
+  "note": "second sheet, top right: reads as underwater, beak, domed head, low back ridge, paddle flippers",
+  "pick": true,
+  "prompt": "Pixel art naturalistic wildlife card illustration, clean dark outlines, soft light from the upper left, a real Amazon river dolphin, natural animal anatomy, not anthropomorphic, anatomically correct dolphin: long slender straight beak, rounded domed forehead, very small eye, a low long ridge along the back instead of a tall fin, two broad paddle flippers, wide flat tail flukes, soft grey skin blushed with pink, side three-quarter view, the whole body swimming just below the water surface, centred, calm restrained detail, muted natural colours, quiet Amazon backwater seen half underwater, flooded forest roots below, green canopy and water lilies above the calm surface, a full scenic background filling the whole frame, no text",
+  "size": "256x256"
+ },
+ "card-river-dolphin-alt": {
+  "note": "first sheet (not picked): no water surface, reads as flying among trees",
+  "pick": false,
+  "prompt": "Pixel art naturalistic wildlife card illustration, clean dark outlines, soft light from the upper left, a real Amazon river dolphin, natural animal anatomy, not anthropomorphic, anatomically correct dolphin: long slender straight beak, rounded domed forehead, very small eye, a low long ridge along the back instead of a tall fin, two broad paddle flippers, wide flat tail flukes, soft grey skin blushed with pink, side three-quarter view, the whole body gliding gently underwater, centred, calm restrained detail, muted natural colours, flooded Amazon rainforest, sunken tree trunks and roots in clear tea-brown water, soft shafts of light, a few tiny fish far behind, a full scenic background filling the whole frame, no text",
+  "size": "256x256"
+ },
+ "floor-m1": {
+  "pick": true,
+  "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, short meadow grass with a few worn earth patches at the edge of a forest. Ferns, bramble leaves, mossy stones and tiny red berries only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, moss green and bark brown with berry red, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
+  "size": "344x192"
+ },
+ "floor-m4": {
+  "pick": true,
+  "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, smooth grey limestone cave floor with shallow flowstone ripples. Small stalagmites, blue glow crystals and little clear water pools only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, deep slate blue and stone grey with cyan glow, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
+  "size": "344x192"
+ },
+ "floor-m5": {
+  "pick": true,
+  "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, dry savanna earth, cracked in fine lines with short golden grass stubble. Golden grass tufts, reddish rocks and a few dry seed pods only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, ochre gold and warm brown with sunset orange, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
+  "size": "344x192"
+ },
+ "floor-mb": {
+  "pick": true,
+  "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, warm pale beach sand with faint wind ripples. Round pebbles, shells, a piece of driftwood and small rock pools only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, sand cream and sea teal with coral orange, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
+  "size": "344x192"
+ },
+ "floor-mc": {
+  "pick": true,
+  "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, short wind-flattened clifftop turf over pale chalk soil. White chalk rocks, tufts of sea pinks and a few feathers only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, chalk white and slate blue with sea pink, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
+  "size": "344x192"
+ },
+ "floor-mf": {
+  "pick": true,
+  "prompt": "Pixel art top-down ground texture for a game board, seen straight from above, soft damp meadow turf under big trees. Thistle flowers, fern fronds, clover and a tiny brook corner only along the outer edges and corners. The whole middle is flat, even and calm with very little detail. Even soft light from the upper left, fresh leaf green and earth brown with thistle purple, one bright accent, no horizon, no sky, no creatures, no people, a full ground background filling the whole frame, no text",
+  "size": "344x192"
+ }
+}

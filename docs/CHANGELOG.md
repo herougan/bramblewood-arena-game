@@ -1,3 +1,8 @@
+## 2026-12-30 Package ART33 batch 1 - new PixelLab floors, backgrounds and the River Dolphin (owner item 25)
+- **Battle floors (top-down, wide):** Bramblewood Outskirts, Thistlewood, Pebble Beach, Gannet Cliffs, Caves & Alcoves, Savanna Reaches (Maps 0, 1, 2, 5, 9, 17).
+- **Backgrounds around the board:** new eye-level pictures for the same six maps.
+- **River Dolphin:** new card art (a real Amazon river dolphin underwater). Prompts and picks: `tools/art/art33_prompts.json`; import `tools/art/art33_import_2026_12_30.py`.
+
 ## 2026-12-25 Package FIRSTHOUR1: the first hour, after the simulated playtest (PT1-2, 3, 5-10)
 - **Dropping a card:** let go anywhere on the board and the card goes to the nearest free slot (before: only your row's own band took it; 416 drops bounced back unsaid). On a phone the board pulls back while you hold a card, so both open ends are in view. A drop that cannot count says why in one line. The leader too.
 - **Defeat:** "Rework my deck" is there as soon as the Camp can be opened, and opens it. Before that the tip is about play, not decks. The Camp opens after 0-1 and 0-2, as the Map 0 hint says (the layout file made it wait for 0-3; decision FIRSTHOUR1-2).
