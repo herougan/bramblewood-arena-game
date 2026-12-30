@@ -5808,7 +5808,15 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.rank2-month": "New month: {a} to {b}",
   "ui.rank2-month-place": "New month: {a} to new placement",
   "ui.rank2-live": "Ranked Live does not change your rank yet",
-  "ui.rb2-how-turns": "Each part has a turn limit. Run out and the run ends."
+  "ui.rb2-how-turns": "Each part has a turn limit. Run out and the run ends.",
+  "ui.mc3-map": "Map",
+  "ui.mc3-new-line": "Greyed: not picked yet. Yes: on this map. No: moves to Not on this map.",
+  "ui.mc3-car-line": "Greyed: not picked yet. Yes: stays on this map. No: not carried to this map.",
+  "ui.mc3-off": "Not on this map ({n})",
+  "ui.mc3-carry": "+ Carry a card",
+  "ui.mc3-soon": "?, premieres on Map {n}",
+  "ui.mc3-on": "On: {cards}",
+  "ui.mc3-tut-line": "Your Tutorial and starter deck cards. Map 0 carries them over."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 function TX(key, vars){

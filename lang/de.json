@@ -7409,5 +7409,12 @@
  "Story so far": "Die Geschichte bisher",
  "Tap a moment to see it again.": "Tippe auf eine Szene, um sie noch einmal zu sehen.",
  "Short scenes": "Kurze Szenen",
- "It lies dark.": "Er ist dunkel."
+ "It lies dark.": "Er ist dunkel.",
+ "Greyed: not picked yet. Yes: on this map. No: moves to Not on this map.": "Grau: noch nicht gewählt. Ja: auf dieser Karte. Nein: wandert zu Nicht auf dieser Karte.",
+ "Greyed: not picked yet. Yes: stays on this map. No: not carried to this map.": "Grau: noch nicht gewählt. Ja: bleibt auf dieser Karte. Nein: nicht übernommen.",
+ "Not on this map ({n})": "Nicht auf dieser Karte ({n})",
+ "+ Carry a card": "+ Karte übernehmen",
+ "?, premieres on Map {n}": "?, erstmals auf Karte {n}",
+ "On: {cards}": "Auf: {cards}",
+ "Your Tutorial and starter deck cards. Map 0 carries them over.": "Deine Tutorial- und Startdeck-Karten. Karte 0 übernimmt sie."
 }

@@ -7410,5 +7410,12 @@
  "Story so far": "故事至今",
  "Tap a moment to see it again.": "點一個片段，重看一遍。",
  "Short scenes": "精簡場景",
- "It lies dark.": "牠暗著。"
+ "It lies dark.": "牠暗著。",
+ "Greyed: not picked yet. Yes: on this map. No: moves to Not on this map.": "灰色：尚未挑選。是：在此地圖。否：移入「不在此地圖」。",
+ "Greyed: not picked yet. Yes: stays on this map. No: not carried to this map.": "灰色：尚未挑選。是：留在此地圖。否：不帶到此地圖。",
+ "Not on this map ({n})": "不在此地圖（{n}）",
+ "+ Carry a card": "+ 帶入一張卡",
+ "?, premieres on Map {n}": "?，在地圖 {n} 首次登場",
+ "On: {cards}": "所在卡牌：{cards}",
+ "Your Tutorial and starter deck cards. Map 0 carries them over.": "教學與起始牌組的卡牌。地圖 0 會沿用它們。"
 }

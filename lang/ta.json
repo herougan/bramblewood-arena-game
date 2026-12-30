@@ -7411,5 +7411,12 @@
  "Story so far": "இதுவரை கதை",
  "Tap a moment to see it again.": "மீண்டும் பார்க்க ஒரு காட்சியைத் தொடவும்.",
  "Short scenes": "சுருக்கமான காட்சிகள்",
- "It lies dark.": "அது அணைந்திருக்கிறது."
+ "It lies dark.": "அது அணைந்திருக்கிறது.",
+ "Greyed: not picked yet. Yes: on this map. No: moves to Not on this map.": "மங்கலானவை: இன்னும் தேர்வாகவில்லை. ஆம்: இந்த வரைபடத்தில். இல்லை: இதில் இல்லாதவைக்கு நகரும்.",
+ "Greyed: not picked yet. Yes: stays on this map. No: not carried to this map.": "மங்கலானவை: இன்னும் தேர்வாகவில்லை. ஆம்: இந்த வரைபடத்தில் தொடரும். இல்லை: இங்கு கொண்டுவரப்படாது.",
+ "Not on this map ({n})": "இந்த வரைபடத்தில் இல்லை ({n})",
+ "+ Carry a card": "+ அட்டையைக் கொண்டுவா",
+ "?, premieres on Map {n}": "?, வரைபடம் {n}-இல் அறிமுகம்",
+ "On: {cards}": "உள்ள அட்டைகள்: {cards}",
+ "Your Tutorial and starter deck cards. Map 0 carries them over.": "பயிற்சி மற்றும் தொடக்கக் கட்டு அட்டைகள். வரைபடம் 0 இவற்றைக் கொண்டுசெல்லும்."
 }

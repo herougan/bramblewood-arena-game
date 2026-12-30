@@ -7409,5 +7409,12 @@
  "Story so far": "Ang kuwento hanggang ngayon",
  "Tap a moment to see it again.": "I-tap ang isang eksena para mapanood muli.",
  "Short scenes": "Maiikling eksena",
- "It lies dark.": "Madilim ito."
+ "It lies dark.": "Madilim ito.",
+ "Greyed: not picked yet. Yes: on this map. No: moves to Not on this map.": "Abo: hindi pa napili. Oo: nasa mapang ito. Hindi: lilipat sa Wala sa mapang ito.",
+ "Greyed: not picked yet. Yes: stays on this map. No: not carried to this map.": "Abo: hindi pa napili. Oo: mananatili sa mapang ito. Hindi: hindi dadalhin dito.",
+ "Not on this map ({n})": "Wala sa mapang ito ({n})",
+ "+ Carry a card": "+ Magdala ng baraha",
+ "?, premieres on Map {n}": "?, unang lalabas sa Mapa {n}",
+ "On: {cards}": "Nasa: {cards}",
+ "Your Tutorial and starter deck cards. Map 0 carries them over.": "Mga baraha ng tutorial at panimulang deck. Dinadala ito ng Mapa 0."
 }

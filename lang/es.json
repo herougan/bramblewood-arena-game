@@ -7409,5 +7409,12 @@
  "Story so far": "La historia hasta ahora",
  "Tap a moment to see it again.": "Toca un momento para volver a verlo.",
  "Short scenes": "Escenas cortas",
- "It lies dark.": "Está apagada."
+ "It lies dark.": "Está apagada.",
+ "Greyed: not picked yet. Yes: on this map. No: moves to Not on this map.": "En gris: sin elegir. Sí: en este mapa. No: pasa a Fuera de este mapa.",
+ "Greyed: not picked yet. Yes: stays on this map. No: not carried to this map.": "En gris: sin elegir. Sí: sigue en este mapa. No: no pasa a este mapa.",
+ "Not on this map ({n})": "Fuera de este mapa ({n})",
+ "+ Carry a card": "+ Traer una carta",
+ "?, premieres on Map {n}": "?, debuta en el mapa {n}",
+ "On: {cards}": "En: {cards}",
+ "Your Tutorial and starter deck cards. Map 0 carries them over.": "Tus cartas del tutorial y de los mazos iniciales. El mapa 0 las hereda."
 }

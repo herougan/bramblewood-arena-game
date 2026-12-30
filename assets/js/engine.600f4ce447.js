@@ -25686,7 +25686,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=1bbb5b07a3", "es": "assets/lang/es.js?v=4b55d3d93e", "fr": "assets/lang/fr.js?v=55ee7fd238", "id": "assets/lang/id.js?v=799f3c224f", "it": "assets/lang/it.js?v=2048792065", "ja": "assets/lang/ja.js?v=36e3a22cbc", "ko": "assets/lang/ko.js?v=e570ae70ea", "pt": "assets/lang/pt.js?v=40e743d79b", "ta": "assets/lang/ta.js?v=b8e431f3ae", "tl": "assets/lang/tl.js?v=641de58530", "zh-Hans": "assets/lang/zh-Hans.js?v=af61b0cd09", "zh-Hant": "assets/lang/zh-Hant.js?v=2929c6f0c0"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=9c97bf404a", "es": "assets/lang/es.js?v=500f2be6fc", "fr": "assets/lang/fr.js?v=65619dc68a", "id": "assets/lang/id.js?v=de9f2744d8", "it": "assets/lang/it.js?v=359ce489e1", "ja": "assets/lang/ja.js?v=c5770d07bc", "ko": "assets/lang/ko.js?v=042c2d5163", "pt": "assets/lang/pt.js?v=2e3fa92ea4", "ta": "assets/lang/ta.js?v=3be2b71706", "tl": "assets/lang/tl.js?v=b937d61ae9", "zh-Hans": "assets/lang/zh-Hans.js?v=6840647f97", "zh-Hant": "assets/lang/zh-Hant.js?v=2e25cdcc4f"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31599,7 +31599,15 @@ const TEXT =  {
   "ui.rank2-month": "New month: {a} to {b}",
   "ui.rank2-month-place": "New month: {a} to new placement",
   "ui.rank2-live": "Ranked Live does not change your rank yet",
-  "ui.rb2-how-turns": "Each part has a turn limit. Run out and the run ends."
+  "ui.rb2-how-turns": "Each part has a turn limit. Run out and the run ends.",
+  "ui.mc3-map": "Map",
+  "ui.mc3-new-line": "Greyed: not picked yet. Yes: on this map. No: moves to Not on this map.",
+  "ui.mc3-car-line": "Greyed: not picked yet. Yes: stays on this map. No: not carried to this map.",
+  "ui.mc3-off": "Not on this map ({n})",
+  "ui.mc3-carry": "+ Carry a card",
+  "ui.mc3-soon": "?, premieres on Map {n}",
+  "ui.mc3-on": "On: {cards}",
+  "ui.mc3-tut-line": "Your Tutorial and starter deck cards. Map 0 carries them over."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){

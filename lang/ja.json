@@ -7410,5 +7410,12 @@
  "Story so far": "これまでの物語",
  "Tap a moment to see it again.": "場面をタップすると、もう一度見られます。",
  "Short scenes": "短い場面",
- "It lies dark.": "暗くなった。"
+ "It lies dark.": "暗くなった。",
+ "Greyed: not picked yet. Yes: on this map. No: moves to Not on this map.": "灰色：未選択。はい：このマップに入れる。いいえ：「このマップ外」へ移動。",
+ "Greyed: not picked yet. Yes: stays on this map. No: not carried to this map.": "灰色：未選択。はい：このマップに残す。いいえ：このマップに持ち越さない。",
+ "Not on this map ({n})": "このマップ外（{n}）",
+ "+ Carry a card": "+ カードを持ち越す",
+ "?, premieres on Map {n}": "?、マップ{n}で初登場",
+ "On: {cards}": "持っているカード：{cards}",
+ "Your Tutorial and starter deck cards. Map 0 carries them over.": "チュートリアルと初期デッキのカード。マップ0に持ち越されます。"
 }

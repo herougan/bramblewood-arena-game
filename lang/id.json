@@ -7410,5 +7410,12 @@
  "Story so far": "Cerita sejauh ini",
  "Tap a moment to see it again.": "Ketuk satu momen untuk melihatnya lagi.",
  "Short scenes": "Adegan singkat",
- "It lies dark.": "Ia padam."
+ "It lies dark.": "Ia padam.",
+ "Greyed: not picked yet. Yes: on this map. No: moves to Not on this map.": "Abu-abu: belum dipilih. Ya: di peta ini. Tidak: pindah ke Tidak di peta ini.",
+ "Greyed: not picked yet. Yes: stays on this map. No: not carried to this map.": "Abu-abu: belum dipilih. Ya: tetap di peta ini. Tidak: tidak dibawa ke peta ini.",
+ "Not on this map ({n})": "Tidak di peta ini ({n})",
+ "+ Carry a card": "+ Bawa kartu",
+ "?, premieres on Map {n}": "?, tampil di Peta {n}",
+ "On: {cards}": "Pada: {cards}",
+ "Your Tutorial and starter deck cards. Map 0 carries them over.": "Kartu tutorial dan dek awal. Peta 0 membawanya."
 }

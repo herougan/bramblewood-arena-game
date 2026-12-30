@@ -7411,5 +7411,12 @@
  "Story so far": "지금까지의 이야기",
  "Tap a moment to see it again.": "장면을 누르면 다시 볼 수 있어요.",
  "Short scenes": "짧은 장면",
- "It lies dark.": "어두워졌어요."
+ "It lies dark.": "어두워졌어요.",
+ "Greyed: not picked yet. Yes: on this map. No: moves to Not on this map.": "회색: 아직 안 고름. 예: 이 지도에 포함. 아니요: '이 지도에 없음'으로 이동.",
+ "Greyed: not picked yet. Yes: stays on this map. No: not carried to this map.": "회색: 아직 안 고름. 예: 이 지도에 남음. 아니요: 이 지도로 가져오지 않음.",
+ "Not on this map ({n})": "이 지도에 없음 ({n})",
+ "+ Carry a card": "+ 카드 가져오기",
+ "?, premieres on Map {n}": "?, 지도 {n}에서 첫 등장",
+ "On: {cards}": "보유 카드: {cards}",
+ "Your Tutorial and starter deck cards. Map 0 carries them over.": "튜토리얼과 시작 덱 카드. 지도 0이 이어받습니다."
 }

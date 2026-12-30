@@ -3,6 +3,13 @@
 - **Players:** the bosses of Maps 25, 30, 35 and 40 pay a free pack on the first clear (Rimefire Coffer, Gloomroot Trunk). If you beat them before, the packs open on your next visit to the map.
 - Decisions MAPS2238-1, SPREAD1-PACK (DONE, reversible). Table and numbers: `docs/design/maps2238-2026-12-25.md`.
 - **Code:** the scripts are data (`DIALOGUES`, `MAP_CURIOSITIES`); `wayTalk` in `bramblewood-wayside-ui.js` reads their new fields; `freePacksPayOwed`; `tools/econ/free_packs_2026_12_25.js`. Test: `tests/maps2238-2026-12-25.js`.
+## 2026-12-30 Package MAPCARDS3 (admin Map cards window; owner items 19, 26, 28, C-4, A15, A18)
+- Every prospect tile is one size: card, then where it comes from / small facts / Yes, No and Reward.
+- New section T (before Map 0): Tutorial and starter deck cards, from the live tutorial config. Map 0 carries them with a "T" pill; they read Yes there until a No.
+- A map dropdown replaces the arrows ("0 · symbol name", side maps under their map).
+- No now stores No and moves the card to a closed "Not on this map (n)" fold; one tap on Yes brings it back. "+ Carry a card" in Carried. One line each says what grey, Yes and No do.
+- A skill that premieres later reads "?, premieres on Map N", last, carriers in the hover. The Diurnal miss: its "?" gate (from Map 1) made it a grey carried tile.
+
 ## 2026-12-25 Package STORY2: "Where did the river go?", a story along the road
 - **Players:** the road has a story now. Both armies swear the other stole the border river; Captain Swiftpaw and Warlord Vesper go looking for it. A line or two on every 3rd map after your second win, a big scene over a picture of the place on every 7th once its last fight is cleared (Maps 3-49, 60 lines). It never plays before a fight, and Codex, Maps has "Story so far" to see any beat again.
 - **Setting:** Story scenes: All lines, Short scenes (was "First line": big scenes only, 2 lines) or Off. An older save gets only the next beat ahead; the ones behind are in the list.
