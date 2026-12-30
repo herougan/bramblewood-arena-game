@@ -3780,6 +3780,20 @@
    "updated": "2026-12-31T07:04:33",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "OPT6",
+   "kind": "package",
+   "branch": "opt6",
+   "worktree": "/home/claude/wt-opt6",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T07:39:23",
+   "updated": "2026-12-31T07:39:23",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
