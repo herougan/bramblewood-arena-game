@@ -26295,7 +26295,7 @@
     "wait": 1,
     "attack": 4,
     "flavor": "Sworn to the Rivergate throne. The throne is a log, but the oath is real.",
-    "health": 15,
+    "health": 14,
     "locked": false,
     "rarity": "superrare",
     "resist": [],
@@ -26368,7 +26368,7 @@
     "mechanicLine": "none",
     "splashEffect": "none",
     "art": "art/cards/otter-royal-guard.png",
-    "creatorNote": "2026-10-19 retune (server override folded): was 4/6 veryrare (live server version of 2026-10-12; well under: 2A+H+S 48% -> 67% of N 37.2). 2026-10-19 halve (BF5): was 6/9. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/4. 2026-10-21 human pass I (owner's hub skill costs): 4/8 -> 3/7. 2026-10-22 package DV re-fit (rarity veryrare -> superrare; tools/refit_pass_2026_10_21.js): 3/7 -> 4/8. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 4/8 -> 4/9. 2026-10-23 EN2 re-fit (Boomerang 3 -> 1.9: the throw is Speed 0): 4/9 -> 4/10. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 4/10 (cap-1 use 0.97 of N under 2A + H, 1.02 under 3A + H, now 0.98). 2026-10-31 SKILL2 re-fit: 4/9 -> 4/8, the skill re-pricing (BUDGET2-1) pushed it over (cap-1 use 0.98 of N before SKILL2, 1.02 with the new skill prices, now 0.98). 2026-11-03 DEC1: ENG19-2 (Claude's call, owner 11-03 09:39; owner 11-02 22:15 #15: \"It would be epic to have a card give +3 Shields all On Play\"): On Play +3 Shield to every ally (grantShield allies 3, S 10.21 at the bramble-15 pair price) replaces Armor 1 + Boomerang; re-fit 4/8 -> 3/6 (cap-1 use 0.98), the only line within BAL12's rule (each stat within 2, hitter kept): with Armor or Boomerang kept beside it the fit is 2/7 (a balanced body), and a third skill breaks the two-skill rule. 2026-12-01 (package FACTION2-build, owner 12-01 00:23; FACTION2-3 a): Map 30 of the faction track; Level 1 3/6 -> 3/15. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/15 -> 4/12 (Level 10 5/17 -> 5/17); use L1 96% L3 89% L10 92%. 2026-12-30 (SKILLS2): 4/12 -> 4/15: Grant is others now, so its own Shield 3 from On Emerge is 3 Health (paired duels, docs/balance/skills2/duels-2026-12-30.txt).",
+    "creatorNote": "2026-10-19 retune (server override folded): was 4/6 veryrare (live server version of 2026-10-12; well under: 2A+H+S 48% -> 67% of N 37.2). 2026-10-19 halve (BF5): was 6/9. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/4. 2026-10-21 human pass I (owner's hub skill costs): 4/8 -> 3/7. 2026-10-22 package DV re-fit (rarity veryrare -> superrare; tools/refit_pass_2026_10_21.js): 3/7 -> 4/8. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 4/8 -> 4/9. 2026-10-23 EN2 re-fit (Boomerang 3 -> 1.9: the throw is Speed 0): 4/9 -> 4/10. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 4/10 (cap-1 use 0.97 of N under 2A + H, 1.02 under 3A + H, now 0.98). 2026-10-31 SKILL2 re-fit: 4/9 -> 4/8, the skill re-pricing (BUDGET2-1) pushed it over (cap-1 use 0.98 of N before SKILL2, 1.02 with the new skill prices, now 0.98). 2026-11-03 DEC1: ENG19-2 (Claude's call, owner 11-03 09:39; owner 11-02 22:15 #15: \"It would be epic to have a card give +3 Shields all On Play\"): On Play +3 Shield to every ally (grantShield allies 3, S 10.21 at the bramble-15 pair price) replaces Armor 1 + Boomerang; re-fit 4/8 -> 3/6 (cap-1 use 0.98), the only line within BAL12's rule (each stat within 2, hitter kept): with Armor or Boomerang kept beside it the fit is 2/7 (a balanced body), and a third skill breaks the two-skill rule. 2026-12-01 (package FACTION2-build, owner 12-01 00:23; FACTION2-3 a): Map 30 of the faction track; Level 1 3/6 -> 3/15. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/15 -> 4/12 (Level 10 5/17 -> 5/17); use L1 96% L3 89% L10 92%. 2026-12-30 (SKILLS2): 4/12 -> 4/14: Grant is others now, so its own Shield 3 from On Emerge is 2 Health (what its band takes); duels in docs/balance/skills2/duels-2026-12-30.txt.",
     "levelBonus": {
       "4": {
         "health": 2
@@ -53616,7 +53616,7 @@
     "uuid": "3c8d9fb7-0fa4-5297-ab6c-29204138faba",
     "wait": 1,
     "attack": 3,
-    "health": 11,
+    "health": 10,
     "flavor": "Blue wings in a ring, and the captain in the middle.",
     "rarity": "superrare",
     "effects": {
@@ -53681,7 +53681,7 @@
       ]
     },
     "numericId": 9324,
-    "creatorNote": "2026-12-01 (package FACTION2-build, owner 12-01 00:23; FACTION2-3 a): new Hummingbird card, Map 30 of the faction track (\u2b06\ufe0f Shield every ally (H); mirror of the Royal Guard). No art yet: the emoji stands in. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/11 -> 3/11 (Level 10 4/16 -> 4/16); use L1 95% L3 89% L10 95%. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map): 3/11 -> 3/9 by the refit rule (cap-1 use 0.95 before, 1.07 with the new prices, now within the band). 2026-12-19 (LVLCAP1, level table only; LVLCAP1-1): over L1 98% L3 92% L10 101%! -> L1 98% L3 92% L10 98%; 3/9 -> 3/9; levelBonus 4:0/1 7:1/1 10:0/3 -> 7:1/1 10:0/3 (skills and their levels kept). 2026-12-30 (SKILLS2): 3/9 -> 3/11: Grant is others now, so its own Shield 3 from On Emerge is 2 Health (3 is over its band: Flying) (paired duels, docs/balance/skills2/duels-2026-12-30.txt).",
+    "creatorNote": "2026-12-01 (package FACTION2-build, owner 12-01 00:23; FACTION2-3 a): new Hummingbird card, Map 30 of the faction track (\u2b06\ufe0f Shield every ally (H); mirror of the Royal Guard). No art yet: the emoji stands in. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/11 -> 3/11 (Level 10 4/16 -> 4/16); use L1 95% L3 89% L10 95%. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map): 3/11 -> 3/9 by the refit rule (cap-1 use 0.95 before, 1.07 with the new prices, now within the band). 2026-12-19 (LVLCAP1, level table only; LVLCAP1-1): over L1 98% L3 92% L10 101%! -> L1 98% L3 92% L10 98%; 3/9 -> 3/9; levelBonus 4:0/1 7:1/1 10:0/3 -> 7:1/1 10:0/3 (skills and their levels kept). 2026-12-30 (SKILLS2): 3/9 -> 3/10: Grant is others now, so its own Shield 3 from On Emerge is 1 Health (what its band takes: Flying); duels in docs/balance/skills2/duels-2026-12-30.txt.",
     "levelBonus": {
       "7": {
         "attack": 1,

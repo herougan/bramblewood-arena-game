@@ -79,7 +79,7 @@ ok(hitBy('x-kingw') === 5, `#13: a Waiting Majesty unit does nothing (${hitBy('x
   // 2026-11-03 (package FIX7): the prices were re-fit after ENG19 (BAL14 / BAL15 measured: Majesty 3.88, Pearl 2.76 a point; On Play +3 Shield to
   // every ally 6.12, measured 6.08 [5.28, 7.25]); the test pins today's canonical prices (were 3.4, 0.9 and 3.78 by ENG19's 4-round rule)
   ok(SC.cardS({majesty:1}).S === 3.88 && SC.cardS({pearl:1}).S === 2.76, '#13 / #5: Majesty 3.88 and Pearl 2.76 a point in the budget (BAL14 / BAL15)');
-  ok(SC.cardS({triggers:[{on:'onSpawn', do:'grantShield', allies:3}]}).S === 3.4 /* 2026-12-30 (SKILLS2): others only, was 6.12 */ && !SC.cardS({triggers:[{on:'onSpawn', do:'grantShield', adjacent:1}]}).missing.length, '#15: On Play +3 Shield to every ally prices at 3.4 (6.12 before, less its own Shield); every group has a price'); }
+  ok(SC.cardS({triggers:[{on:'onSpawn', do:'grantShield', allies:3}]}).S === 5.1 /* 2026-12-30 (SKILLS2): others only, was 6.12 */ && !SC.cardS({triggers:[{on:'onSpawn', do:'grantShield', adjacent:1}]}).missing.length, '#15: On Play +3 Shield to every ally prices at 5.1 (6.12 before, with its own Shield); every group has a price'); }
 { const cards = J('canonical/cards.json'), list = Array.isArray(cards) ? cards : (cards.cards || Object.values(cards)); const s = JSON.stringify(list.map(c=> c.effects || {}));
   // 2026-11-03 (DEC1, ENG19-2): Royal Guard carries On Play +3 Shield to every ally; Majesty is still on no card (ENG19-1)
   const gs = list.filter(c=> /"do":"shield","who":"ally","sub":"(all|beside)"/.test(JSON.stringify(c.effects || {})) && c.id !== 'amber-cicada' /* its Shield was the plain action already */) /* 2026-12-30 (SKILLS2) */.map(c=> c.id);

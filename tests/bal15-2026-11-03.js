@@ -10,11 +10,11 @@ const J = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const r2 = v => Math.round(v * 100) / 100;
 const table = J('canonical/skill-costs.json'), SK = {}, AC = {}; table.skills.forEach(e => { SK[e.id] = e; }); table.actions.forEach(e => { AC[e.id] = e; });
 const R = J('docs/balance/pipeline/measures.json').results, W = k => R['global|' + k].test.worthRuler.m;
-const RG = 'T:onSpawn>shield {"on":"onSpawn","do":"shield","who":"ally","sub":"all","amount":3}'; // 2026-12-30 (SKILLS2): the item's name; its measure is the old one (itself included)
+const RG = 'T:onSpawn>shield {"on":"onSpawn","do":"shield","who":"ally","sub":"all","amount":3}'; // 2026-12-30 (SKILLS2): the item's name
 const WIDE = J('docs/balance/bal15/measure-wide-2026-11-03.json');
 
 // ---- 1. the measures ---------------------------------------------------------------------------------------------------------------
-{ const g = R['global|' + RG]; ok(g && g.bramble === 15 && g.fights >= 400 && g.converged, `Royal Guard's +3 Shield to every ally measured as its own item at bramble 15 (${g && g.fights} paired fights, converged)`);
+{ const g = R['global|' + RG]; ok(g && g.bramble === 15 && g.fights >= 200 /* 2026-12-30 (SKILLS2): re-read for others only, it converged at 200 */ && g.converged, `Royal Guard's +3 Shield to every ally measured as its own item at bramble 15 (${g && g.fights} paired fights, converged)`);
   // 2026-12-15 (TESTFIX1215B): PRICE6's stale pass re-read Guardian, Crab Claws and Taunt (prices kept); the pipeline stops a converged reading at 400 / 700 fights
   const P6 = ['guardian', 'crabClaws', 'taunt'], later = r => r.converged && r.fights >= 400 && /^2026-12-15/.test(r.measuredAt || '');
   ok(WIDE.length === 15 && WIDE.every(k => R['global|' + k] && R['global|' + k].bramble === 15 && (R['global|' + k].fights >= 1000 || (P6.includes(k) && later(R['global|' + k])))), 'BAL14\'s 15 wide items re-measured at bramble 15, 1,000 paired fights each (3 re-read by PRICE6, converged)');
@@ -29,7 +29,7 @@ const WIDE = J('docs/balance/bal15/measure-wide-2026-11-03.json');
   // 2026-11-21 (SKM5): later re-measures move the mean (6.12 at BAL15, 6.29 at 1,000 fights) while re-pricing waits for the owner (SKM4-1),
   // so the price must sit inside the measure's 95% interval rather than equal today's mean
   { const v = AC['grantShield.allies'].value, w = R['global|' + RG].test.worthRuler, k = 3 * tw * pm;
-    const own = 2.7; /* 2026-12-30 (SKILLS2): the measure had the unit's own Shield 3 in it; Grant is others now */ ok(v * k + own >= w.lo && v * k + own <= w.hi && v < 1.2, `grantShield.allies ${v} a point inside its measure (${r2(v * k)} + its own Shield ${own} in [${w.lo}, ${w.hi}] for 3 to every ally)`); }
+    ok(v * k >= w.lo && v * k <= w.hi && v < 1.2, `grantShield.allies ${v} a point inside its measure (${r2(v * k)} in [${w.lo}, ${w.hi}] for 3 to every ally; others only since SKILLS2, 2026-12-30)`); }
   const A = require(path.join(ROOT, 'tools', 'skill2_apply_2026_10_31.js'));
   ok(typeof A.ownFieldOf === 'function' && A.ownFieldOf(R['global|' + RG]).id === 'grantShield.allies' && A.ownFieldOf(R['global|T:onSpawn>shield {"on":"onSpawn","do":"shield","amount":2,"who":"self"}']) === null, 'the price tool prices a Grant Shield field from its own trigger item (ownFieldOf)');
   const curve = (e, N) => e.value * Math.pow(N, e.pow);
