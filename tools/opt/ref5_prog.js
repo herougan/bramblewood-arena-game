@@ -161,9 +161,9 @@ function walk(seed, upTo, decks, opts) {
   if (!PG) Object.keys(D).filter(id => G.cardSourceOf(D[id]).kind === 'base' && fieldable(gm, id)).forEach(id => { st.unlimited.add(id); own(id, 1, 'Base'); });
   // 2026-12-17 (BALROAD12): a starter-deck card the game now gives later is not held from the start: the Otter Centurion left the starting
   // deck for the Otter track's Map 43 (FACTION2-4, 2026-12-02); WINRATE_REF_DECKS.starter (the Map 0 reference) still lists it
-  // 2026-12-25 (BALROAD17, the beginner deck): opts.start(ids) edits the starting deck's ids (the live tutorial row's slots), opts.rank the first-clear ranks,
+  // 2026-12-25 (BALROAD17, the beginner deck): opts.rank the first-clear ranks,
   // opts.fight(i, m, node, st, facBy[i]) sees the collection before each fight
-  if (PG) (opts.start || (x => x))(Object.keys(gm.PGF.starterDeckParts(side).all)).forEach(id => own(id, 1, 'starter deck'));
+  if (PG) Object.keys(gm.PGF.starterDeckParts(side).all).forEach(id => own(id, 1, 'starter deck'));
   else Object.entries(G.WINRATE_REF_DECKS.starter).filter(([id]) => !(D[id] && D[id].rarity !== 'starter' && G.cardObtainMap(D[id]) > 0)).forEach(([id, k]) => { if (D[id] && D[id].rarity === 'starter') st.unlimited.add(id); own(id, k, 'starter deck'); });
   // the faction track (RW5's run, the same seed)
   const fac = gm.RW5.run({ side, seed: fnv('ref5|faction|' + seed), tutTopUp: PG }), facBy = {}, tut = x => PG && /^tutorial/.test(x.how); // GUESTDECK2: the tutorial's cards are held arriving at Map 0

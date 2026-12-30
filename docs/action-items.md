@@ -60,6 +60,7 @@ Open items only: one short line each, with its package id, under the roadmap mil
 - [x] PLAYTEST1 (12-25 18:30, running, branch playtest1; proposal 1 of 16:53): ten simulated new players, tutorial to Map 10 (a simulation, not real people).
 - [ ] EXFEEL1 (proposal 3 of 16:53): Expedition sound and feel; starts when EXBAL2 lands (same files).
 - [ ] BALROAD17 (12-25 19:05, running, branch balroad17): the live version measured fresh (docs/balance/skirmish-pass-live-1225B.jsonl, run 51772179530): 219 of 304 in band, 241 within 10, 14 beyond 20. Early fights of Maps 9, 17, 19 too hard; Maps 25-38 bosses too easy (closes GUESTDECK5); the Deep Dark is RAIDBAL2's.
+- [x] BALROAD17 part 1, the first hour (12-30, BALROAD17-1..4): the beginner deck wins 60% of each target on Maps 0-2 for both factions; a standing table in the road summary. Part 2 open: Maps 9-40 against the rebuilt reference decks (docs/balance/balroad17/), 36-3's Home Tithe, the Maps 41-60 series reference (all 8 decks hold 5 Shellwright Apprentices, stale since the cap).
 - [x] POLISH5 (12-25 19:35, running, branch polish5): the five worst screens to polish level 2 (deck editor, fight, Forge, Codex cards, Codex brambles) + the Profile tabs at 390.
 - [ ] EXFEEL1 also builds the settled looks: LABDOD1-ART-1 (six activity pictures), EXART1-1 wax seals, EXART1-2 twist banner, EXART1-3 unlock art, EXART1-4 hex emblems.
 - [ ] MATDROP1 (MATDROP-1 a): from Map 45 one common materia per biome on 35% of skirmish wins; currency-flow check first.

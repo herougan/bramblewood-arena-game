@@ -4573,7 +4573,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.sliptxt1-short": "Swings and triggers fail {n}%",
   "ui.brunlock2-new": "New bramble: {name}",
   "ui.brunlock2-lock": "Beat Map {n}'s last fight to unlock",
-  "ui.s1l-m0e": "Shrike's Vanguard fights in Spring Rain. Every unit heals 2 a round. Small cuts mend free.",
+  "ui.s1l-m0e": "Payday at Shrike's Vanguard! 1 Lumber a side every 2 rounds. Spend yours before they do.",
   "ui.s1l-m1a": "Thistlewood keeps odd hours. Day, night, day, night, then Twilight, and everyone's awake.",
   "ui.s1l-m2a": "Lovely clover, terrible sky. From round 2, lightning strikes one unit on each side.",
   "ui.s1l-m3a": "Every crab here wears its savings. Armor trims swings, arrows and spits. Magic walks past.",

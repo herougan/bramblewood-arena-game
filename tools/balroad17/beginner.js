@@ -3,18 +3,17 @@
 // What a new guest holds before each fight: tools/opt/ref5_prog.js' economy walk (10 players, the cards at least 6 hold, the middle copies) with the real
 // 20-card start and first clears at rank B / C (the Map reference's walk assumes A / B, whole maps, and an optimiser builds its deck). What he does with it:
 // every new card costing 0-1 Lumber with more Attack + Health than his deck's weakest card takes that card's place. Nothing else is ever moved.
-//   build                      -> docs/balance/ref/beginner.json: {decks: {<side>: {<code>: counts}}}; sides otters, hummingbirds (today's live
-//                                 tutorial row), hummingbirds-new (FACTIONKIT1-2, waiting), and <side>-start (the starting deck, never touched)
+//   build                      -> docs/balance/ref/beginner.json: {decks: {<side>: {<code>: counts}}}; sides otters, hummingbirds (the live start
+//                                 since 2026-12-30: Duelist Cadet, Talon Skirmisher, Violet Vane Fletcher) and <side>-start (the starting deck, never touched)
 //   measure --games 200 --seed 7300 [--sides a,b] [--fights 1-5,..] [--trial picks.json] [--out rows.jsonl]     the fights against each deck
 'use strict';
 const fs = require('fs'), path = require('path'), ROOT = path.resolve(__dirname, '..', '..'), argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
 const FILE = path.join(ROOT, 'docs', 'balance', 'ref', 'beginner.json'), B = require('../lib_bramble.js'), G = B.G, D = B.CARD_DEFS_BASELINE, size = d => Object.values(d).reduce((a, b) => a + b, 0);
-const LIVE_HB = { 'crimson-wing-duelist-cadet': 'mosswing-laborer', 'cobalt-talon-skirmisher': 'crimson-wing-recruit', 'violet-vane-fletcher': 'cobalt-talon-fledgling' };
-const SIDES = { otters: { side: 'otters' }, 'otters-start': { side: 'otters', still: true }, hummingbirds: { side: 'hummingbirds', start: ids => ids.map(id => LIVE_HB[id] || id) }, 'hummingbirds-start': { side: 'hummingbirds', start: ids => ids.map(id => LIVE_HB[id] || id), still: true }, 'hummingbirds-new': { side: 'hummingbirds' } };
+const SIDES = { otters: { side: 'otters' }, 'otters-start': { side: 'otters', still: true }, hummingbirds: { side: 'hummingbirds' }, 'hummingbirds-start': { side: 'hummingbirds', still: true } };
 function build() {
   const R5 = require('../opt/ref5_prog.js'), out = {}, own = {};
   for (const [name, S] of Object.entries(SIDES)) { const at = {}; // code -> [collection a player]
-    for (let k = 1; k <= 10; k++) R5.walk('bal24-' + k, 3, () => null, { pg: true, side: S.side, start: S.start, rank: { skirmish: 'B', elite: 'C' },
+    for (let k = 1; k <= 10; k++) R5.walk('bal24-' + k, 3, () => null, { pg: true, side: S.side, rank: { skirmish: 'B', elite: 'C' },
       fight: (i, m, n, st, fac) => { if (m.sub || i > 2) return; const c = Object.assign({}, st.owned); fac.forEach(id => { if (--c[id] <= 0) delete c[id]; }); (at[n.code || n.key] = at[n.code || n.key] || []).push(c); } }); // this map's faction cards come after it
     const codes = Object.keys(at).filter(c => at[c].length === 10).sort((a, b) => (a < b ? -1 : 1)), holds = {};
     codes.forEach(c => { const o = {}; new Set([].concat(...at[c].map(Object.keys))).forEach(id => { const v = at[c].map(x => x[id] || 0).sort((a, b) => a - b); if (v[4] > 0) o[id] = Math.min(v[4], G.maxCopiesForRarity(D[id].rarity)); }); holds[c] = o; });
@@ -30,7 +29,8 @@ let _set = null; const set = () => _set || (_set = JSON.parse(fs.readFileSync(FI
 const SHOW = ['otters', 'otters-start', 'hummingbirds', 'hummingbirds-start']; // the standing measure's sides
 // {side: win%} of a fight for the beginner decks, or null off Maps 0-2's main fights; node may be a trial copy
 function beginnerWins(mapId, node, games, seed, sides) { const c = node.code || node.key, o = {}; if (!set().otters[c]) return null;
-  (sides || SHOW).forEach(s => { o[s] = Math.round(G.simulateReferenceFight(mapId, node, games, { seed0: seed, deck: set()[s][c], level: 0 }).wins / games * 1000) / 10; }); return o; }
+  const seen = {}; (sides || SHOW).forEach(s => { const k = JSON.stringify(set()[s][c]); if (seen[k] != null) { o[s] = seen[k]; return; } // an untouched deck is the beginner's on Map 0
+    seen[k] = o[s] = Math.round(G.simulateReferenceFight(mapId, node, games, { seed0: seed, deck: set()[s][c], level: 0 }).wins / games * 1000) / 10; }); return o; }
 module.exports = { beginnerWins, set, SIDES };
 if (require.main === module) { if (argv[0] === 'build') build(); else if (argv[0] === 'measure') {
   const games = +arg('games', 200), seed = +arg('seed', 7300), sides = (arg('sides', '') || Object.keys(SIDES).join(',')).split(','), only = (arg('fights', '') || '').split(',').filter(Boolean), trial = arg('trial', null) ? JSON.parse(fs.readFileSync(arg('trial'), 'utf8')) : {}, tr = require('../road4160c/trials.js').trialNode;
