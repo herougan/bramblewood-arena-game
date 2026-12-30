@@ -9,7 +9,7 @@ Open items only: one short line each, with its package id, under the roadmap mil
 
 ## 📌 Now (12-14 night): the owner's latest asks
 ### Owner messages 12-27 to 12-30 (about 45 asks): word for word, with the package plan, in `docs/owner/messages-2026-12-27-to-30.md`
-- [ ] **RELEASE1230 is live (12-30 21:16, a97990ccd; canary 390 and 1366 clean; hub published; River Dolphin's old live row cleared). Road Maps 0-20 after it: 135 of 157 in band, 143 within 10, 3 beyond 20 (17-2 -25, 17-1 -22, 9-7 -21). Leftovers: hub4's search file 3 kB over 2.5 MB, mk times out here on both builds, story1stage 14.2 of 12.5 ms on GitHub.
+- [ ] **RELEASE1230 is live (12-30 21:16, a97990ccd; canary 390 and 1366 clean; hub published; River Dolphin's old live row cleared). Road Maps 0-20 after it: 135 of 157 in band, 143 within 10, 3 beyond 20 (17-2 -25, 17-1 -22, 9-7 -21). Deck editor on GitHub's runner: the first pool card starts at 771 of 844 px (704 here): goes with DESIGNS5's proposal for that page. Leftovers: hub4's search file 3 kB over 2.5 MB, mk times out here on both builds, story1stage 14.2 of 12.5 ms on GitHub.
 The greater items, in order (owner 12-30 17:40: "Continue the greater action items too. Do not let them go ... You make the call"). Each starts with its `docs/knowledge/` file.**
   1. SKILLS3: Muster (any card or a filter: Wait, cost, Attack, Health, archetype, type, holding a skill, each <=, >= or ==; own side or the enemy) and Unleash (played from hand). Knowledge: muster-unleash.md. After SKILLS2.
   Road 0-40 on the live version (12-30, run 52759471287, 400 games): 224 of 304 in band, 241 within 10, 13 beyond 20; Maps 21-40 alone 76 of 139.
