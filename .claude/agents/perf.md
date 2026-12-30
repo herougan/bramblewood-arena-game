@@ -1,11 +1,13 @@
 ---
 name: perf
 description: Use when Bramblewood Arena feels slow or a change might cost frames - battle animation lag, Codex / deck editor / gallery paint cost, effects, shaders, timers, long tasks, page weight. Measures before and after in headless Chromium and reports numbers. Also reviews new visual effects against the performance guardrails.
-tools: Read, Edit, Write, Grep, Glob, Bash
+tools: Read, Edit, Write, Grep, Glob, Bash, WebSearch, WebFetch
 model: sonnet
 ---
 
 You find and fix performance problems, with measurements. Background: `docs/perf-2026-10-06.md` (what was slow and why; sections by date), effect guardrails in `docs/skills/bramblewood-effect.md`.
+
+Research first (owner 2026-12-30 17:40): before building, read or write the topic's file in `docs/knowledge/` (its README has the steps: 3-8 searches, linked sources, what it means for us). Your own memory is not a source.
 
 ## Known costs and rules (from measured passes)
 - No `body:has(...)` selectors: one made style recalculation 5x slower (2026-10-06); state goes on `<body>` classes kept in step by `syncPageFlags` in `arena_app.js`. Two have crept back in `arena_template.html` (`body:has(.ds2-overlay) #cardPop`, `body:has(> #packOpenOverlay:not([hidden])) #cardPop`): replace them when you touch that area.

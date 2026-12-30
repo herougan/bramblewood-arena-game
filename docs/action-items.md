@@ -9,6 +9,17 @@ Open items only: one short line each, with its package id, under the roadmap mil
 
 ## 📌 Now (12-14 night): the owner's latest asks
 ### Owner messages 12-27 to 12-30 (about 45 asks): word for word, with the package plan, in `docs/owner/messages-2026-12-27-to-30.md`
+- [ ] **The greater items, in order (owner 12-30 17:40: "Continue the greater action items too. Do not let them go ... You make the call"). Each starts with its `docs/knowledge/` file.**
+  1. SKILLS3: Muster (any card or a filter: Wait, cost, Attack, Health, archetype, type, holding a skill, each <=, >= or ==; own side or the enemy) and Unleash (played from hand). Knowledge: muster-unleash.md. After SKILLS2.
+  2. BALROAD17 part 2: the road on Maps 21-40 (D1b, furthest behind its target): the reference decks of Maps 23-40, the Fortify Armor cap, bosses of Maps 25-38.
+  3. DESIGNS5: labelled screenshots of every page (numbers to point at), the same pages in other games, the principles used, 20 normal-card designs (12-27 items 1 and 16).
+  4. VILLAGE1: the painted village as main menu (NAVMAP2-1 a; 12-27 item 6).
+  5. VISUI1 + TRANSIT1: the Codex book and centre, then page transitions with sound (items 13, 17).
+  6. PACKART1: the painted packs and their 2D opening (item 25).
+  7. FACTIONKIT2 + PT1-1 / PT1-4: a fair first hour for Hummingbirds and unedited decks.
+  8. MATERIA2, COLLECT1, JOURNEY1, NAMES2, DUNGEONQ1 (items 2, 29, C-2, C-3, C-7).
+  9. MAPS50-DESIGN with LORE0100-F1..F7: Maps 41-60 as one walk.
+  10. TESTDEBT6 (A7: no known failing test; 49 on the live version), then SUBDROP1.
 - [ ] Wave 1 (running): NAVMAP2, MAPCARDS3, FIRSTHOUR1, BALROAD17 part 1. Wave 2: BATTLE3, EXBAL2 -> EXLOOK2, SKILLS2, DESIGNS5. Wave 3: TRANSIT1, MATERIA2, ART33, PERFPACK1, NETSTAY1, COLLECT1, JOURNEY1, NAMES2, DUNGEONQ1.
 - [x] PERFLOAD1 (12-25, 4 rounds each, previous live / live now / next release, median ms): reload at normal speed 390: 2074 / 1996 / 1954, 1366: 2326 / 2322 / 1882; at 4x slowdown 390: 6264 / 6766 / 5076, 1366: 8050 / 7925 / 8091. Loading did not get slower.
 - [x] FACTIONKIT1-2: applied to the live row 12-30 11:49 with the owner's yes (12-25 23:41); backup card_overrides_backup_factionkit1_20261225.
