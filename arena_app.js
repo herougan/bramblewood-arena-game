@@ -29768,7 +29768,7 @@ function mapGateWire(map, body, progress){
 // What the win that opened a map really paid (XP with its milestones, Leaves, Gold Leaves), noted when its results close and said once by the new map's ribbon.
 const MAP_PAID_KEY = 'bramblewood_map_paid_v1';
 function mapPaidNote(m){ const r = m.conquestRewardEarned || {};
-  localStorage.setItem(MAP_PAID_KEY, JSON.stringify({map: m.openedMap, xp: m.xpBefore == null ? 0 : loadXp().xp - m.xpBefore, gold: r.gold || 0, gems: m.conquestGemsEarned || 0})); }
+  try{ localStorage.setItem(MAP_PAID_KEY, JSON.stringify({map: m.openedMap, xp: m.xpBefore == null ? 0 : loadXp().xp - m.xpBefore, gold: r.gold || 0, gems: m.conquestGemsEarned || 0})); }catch(e){} } // full storage: no ribbon line, but the results still close
 function mapPaidTake(id){
   let p = null; try{ p = JSON.parse(localStorage.getItem(MAP_PAID_KEY) || 'null'); }catch(e){} if(!p || p.map !== id) return [];
   localStorage.removeItem(MAP_PAID_KEY);
@@ -67337,8 +67337,8 @@ function nav3MoreSheet(){
 // 2026-12-30 (package NAVMAP2, owner A5): layout A's bar shows a resource only where it is needed: Leaves where they are spent, Energy where a fight on the page costs some, or when it is low.
 // The avatar's menu always has the Energy count and its panel.
 function nav3Coins(){ const c = document.getElementById('nav3Coins'); if(!c) return;
-  if(!(matchState && !matchState.over)){ document.body.classList.toggle('res-leaves', nav4Of(currentTab) === 'shops' || currentTab === 'nest' || (currentTab === 'codex' && codexSubTab === 'forge'));
-    document.body.classList.toggle('res-energy', currentEnergy() < ENERGY_COST.skirmish || (currentTab === 'play' && ['raid', 'dungeons'].includes(playSubTab)) || [...document.querySelectorAll('button[data-energy-cost]')].some(b=> +b.dataset.energyCost > 0 && b.getClientRects().length)); }
+  if(!(matchState && !matchState.over)){ document.body.classList.toggle('res-leaves', nav4Of(currentTab) === 'shops' || currentTab === 'nest' || currentTab === 'guild' /* the Rename Ticket */ || (currentTab === 'codex' && codexSubTab === 'forge'));
+    document.body.classList.toggle('res-energy', currentEnergy() < mapEnergyBase(mainConquestMaps().findIndex(x=> x.id === conquestSelectedMap))[1] /* less than a fight costs on the map you are on */ || (currentTab === 'play' && ['raid', 'dungeons'].includes(playSubTab)) || [...document.querySelectorAll('button[data-energy-cost]')].some(b=> +b.dataset.energyCost > 0 && b.getClientRects().length)); }
   const h = `${mapleLeafIconHTML()} ${(myCurrencies && myCurrencies.gold) || 0}`; if(c.innerHTML !== h) c.innerHTML = h; }
 function nav3Mount(){
   if(document.getElementById('nav3Tabs')) return;

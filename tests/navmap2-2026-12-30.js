@@ -22,7 +22,8 @@ async function winEnder(pg){
   await pg.waitForFunction("!!(matchState && matchState.players)", null, {timeout: 40000}); await pg.waitForTimeout(1800);
   for(let i = 0; i < 80; i++){ if(await pg.evaluate(()=>{ const m = matchState, v = document.querySelector('.vs-screen'); if(v) v.click(); if(m.over) return true;
     if(!m.over && !m.resolving && !m.resultDecided && !m._t){ m._t = 1; m.players[2].hq.shield = 0; m.players[2].hq.hp = 0; m.forcedWinner = 1; resolveRound({manual: true, run: ()=> true}); } return false; })) break; await pg.waitForTimeout(400); }
-  for(let i = 0; i < 120; i++){ if(await pg.evaluate(()=>{ const rr = document.querySelector('.rr-stage'); if(rr){ rr.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true})); return false; } const q = document.getElementById('wlQuitBtn'); return !!(q && !q.disabled); })) break; await pg.waitForTimeout(300); } // the cards' reveal is tapped away await pg.waitForTimeout(1200); // the clear's own XP lands 0.7 s after it
+  for(let i = 0; i < 120; i++){ if(await pg.evaluate(()=>{ const rr = document.querySelector('.rr-stage'); if(rr){ rr.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true})); return false; } const q = document.getElementById('wlQuitBtn'); return !!(q && !q.disabled); })) break; await pg.waitForTimeout(300); } // the cards' reveal is tapped away
+  await pg.waitForTimeout(1200); // the clear's own XP lands 0.7 s after it
 }
 async function browser(){
   let pw; try{ pw = require('playwright'); }catch(e){ try{ pw = require('/opt/npm-tools/node_modules/playwright'); }catch(e2){ console.log('  (browser part skipped: no playwright)'); return; } }
@@ -58,7 +59,7 @@ async function browser(){
       const res = async js=>{ await pg.evaluate(js); await pg.waitForTimeout(900); return pg.evaluate(()=> ['nav3Coins', 'energyPill'].map(i=> document.getElementById(i).getClientRects().length > 0).join()); };
       const got = {road: await res("switchTab('play')"), trek: await res("switchTab('trail')"), codex: await res("codexSubTab = 'browse'; switchTab('codex')"), deck: await res("switchTab('deck')"), shop: await res("switchTab('shop')"), forge: await res("codexSubTab = 'forge'; switchTab('codex')")};
       ok(JSON.stringify(got) === JSON.stringify({road: 'false,true', trek: 'false,false', codex: 'false,false', deck: 'false,false', shop: 'true,false', forge: 'true,false'}), t + 'Leaves where they are spent, Energy where a fight costs some ' + JSON.stringify(got));
-      await pg.evaluate(()=>{ window._e = currentEnergy; window.currentEnergy = ()=> 0; switchTab('deck'); }); await pg.waitForTimeout(500); ok(await pg.evaluate(()=> document.getElementById('energyPill').getClientRects().length > 0), t + 'low Energy shows anywhere'); await pg.evaluate(()=>{ window.currentEnergy = _e; });
+      await pg.evaluate(()=>{ window._e = currentEnergy; window.currentEnergy = ()=> 1; switchTab('deck'); }); await pg.waitForTimeout(500); ok(await pg.evaluate(()=> document.getElementById('energyPill').getClientRects().length > 0), t + 'low Energy shows anywhere'); await pg.evaluate(()=>{ window.currentEnergy = _e; });
       await pg.click('#nav3Avatar'); await pg.click('#nav3Menu button:has-text("/")'); await pg.waitForTimeout(300); ok(await pg.evaluate(()=>{ const r = document.getElementById('energyPanel').getBoundingClientRect(); return r.width > 0 && r.left >= 0 && r.right <= innerWidth; }), t + 'the Energy panel opens from the avatar\'s menu'); await pg.keyboard.press('Escape');
       ok(await pg.evaluate(()=>{ homeGo('play', 'expedition'); const a = nav4Of(currentTab); homeGo('play', 'conquest'); return a; }) === 'expedition', t + 'the Expedition is no page of the map');
       // ---- the win that opens the next map (A3)
@@ -70,12 +71,23 @@ async function browser(){
           if(!g.classList.contains('is-opening')) break; const o = document.getElementById('packOpenOverlay'); if(document.querySelector('.pl1-xp-float, .res3-rank-fly, .sty-stage, #deckSwapOverlay, .fxf-lvlh, .reveal-mist') || (o && !o.hidden)) log.push(document.querySelector('.pl1-xp-float') ? 'xp' : 'other'); }
         const g = document.querySelector('.map-gate'); return {dark, early: [...new Set(log)], here: conquestSelectedMap === T.map, open: !g.classList.contains('is-shut') && !g.classList.contains('is-opening') && !g.querySelector('.mg-lock'), flag: !!loadDialogueFlags()['gate:' + T.next], left: !!document.querySelector('.mg-dark')}; });
       ok(run.dark && run.here && run.open && run.flag && !run.left && !run.early.length, t + 'back on the map it darkens and the lock opens, before every other reward ' + JSON.stringify(run));
-      await pg.evaluate(()=>{ window.packRevealReady = ()=> false; const o = document.getElementById('packOpenOverlay'); if(o) o.hidden = true; document.getElementById('mapGate').focus(); }); await pg.keyboard.press('Enter');
+      const emb = await pg.evaluate(async ()=>{ window.packRevealReady = ()=> false; for(let i = 0; i < 300; i++){ await new Promise(requestAnimationFrame); const e = document.querySelector('.res3-rank-fly'); if(!e || +getComputedStyle(e).opacity < .5) continue;
+        const a = e.getBoundingClientRect(), n = document.querySelector(`#conquestCanvas .map-node[data-lkey="${T.end}"]`).getBoundingClientRect(); return [Math.round(a.left + a.width / 2 - n.left - n.width / 2), Math.round(a.top + a.height / 2 - n.top - n.height / 2)]; } return null; });
+      ok(emb && Math.abs(emb[0]) < 60 && Math.abs(emb[1]) < 110, t + 'then the rank emblem pops out of the fight just won, not in a corner ' + JSON.stringify(emb));
+      await pg.evaluate(()=>{ const o = document.getElementById('packOpenOverlay'); if(o) o.hidden = true; document.getElementById('mapGate').focus(); }); await pg.keyboard.press('Enter');
       await pg.waitForSelector('.fxg-paid', {state: 'attached', timeout: 15000}).catch(()=>{});
       const arr = await pg.evaluate(()=> ({map: conquestSelectedMap === T.next, paid: [...document.querySelectorAll('.fxg-paid span')].map(x=> x.textContent.trim()), left: localStorage.getItem('bramblewood_map_paid_v1')}));
       ok(arr.map && !arr.left && arr.paid.length === 2 && arr.paid[0].includes(String(paidReal.xp)) && arr.paid[1] === '+' + paidReal.gold, t + 'Enter on the stop travels there; the ribbon has the XP and Leaves really paid ' + JSON.stringify([arr, paidReal]));
       ok(!pg.errs.length, t + 'no page errors ' + pg.errs.slice(0, 2).join(' | ')); await pg.context().close();
     }
+    { // a tap on the stop while its lock still opens: the old map's moments stay on the old map; full storage never holds the results' buttons
+      const pg = await open(1366, 860); await winEnder(pg);
+      await pg.evaluate(()=>{ window.packRevealReady = ()=> false; const s = Storage.prototype.setItem; Storage.prototype.setItem = function(k, v){ if(k === 'bramblewood_map_paid_v1') throw new Error('full'); return s.call(this, k, v); }; document.getElementById('wlNextMapBtn').click(); });
+      const back = await pg.waitForSelector('.mg-dark', {state: 'attached', timeout: 15000}).then(()=> true, ()=> false); ok(back, 'full storage: Next still leaves the results');
+      if(back){ await pg.waitForTimeout(300); await pg.click('#mapGate');
+        const late = await pg.evaluate(async ()=>{ const seen = new Set(), t0 = performance.now(); while(performance.now() - t0 < 7000){ await new Promise(requestAnimationFrame); if(conquestSelectedMap === T.next) ['.fxe-banner', '.res3-rank-fly', '.mg-dark'].forEach(q=>{ if(document.querySelector(q)) seen.add(q); }); } return {map: conquestSelectedMap === T.next, seen: [...seen], kept: pl2HasMapMoments(T.map)}; });
+        ok(late.map && !late.seen.length && late.kept, 'a tap while the lock opens travels at once; no banner or emblem of the old map over the new one, its emblem waits there ' + JSON.stringify(late)); }
+      ok(!pg.errs.length, 'early tap: no page errors ' + pg.errs.slice(0, 2).join(' | ')); await pg.context().close(); }
     { // reduced motion: no animation, the same information
       const pg = await open(390, 844, true); await winEnder(pg); await pg.evaluate(()=> document.getElementById('wlNextMapBtn').click()); await pg.waitForTimeout(700);
       ok(await pg.evaluate(()=>{ const g = document.getElementById('mapGate'); return !g.matches('.is-opening, .is-shut') && !document.querySelector('.mg-dark') && conquestSelectedMap === T.map; }), 'reduced motion: the stop is simply open');

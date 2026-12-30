@@ -1446,11 +1446,12 @@ async function playReturn(mapId, d, progress){
     if(!cv.isConnected) return;
     // 2026-10-25 (package PL2, owner 22:28 #8): the fights won since this map was last really in view (arena_app's queue, pl2TakeMapMoments)
     // join the ones this session's diff found; each plays its emblem once. window.__pl2MapReturnBusy holds the XP bar until they are done.
-    let queued = []; try{ queued = typeof pl2TakeMapMoments === 'function' ? pl2TakeMapMoments(mapId) : []; }catch(e){}
-    const doneKeys = [...new Set(d.newDone.concat(queued.map(x=> x.key)))].slice(0, 8), qRank = Object.fromEntries(queued.map(x=> [x.key, x.rank]));
+    // 2026-12-30 (NAVMAP2, A3): the next map's lock opens before every reward. The win draws the map twice, and a tap on the stop leaves it: go on only on this map, on the canvas now shown.
     window.__pl2MapReturnBusy = true;
     try{
-    { const gate = cv.querySelector('.map-gate.is-opening'); if(gate) await mapGateUnlock(gate); } // 2026-12-30 (NAVMAP2, A3): the next map's lock opens before every reward
+    for(let gate; (gate = cv.querySelector('.map-gate.is-opening'));){ await mapGateUnlock(gate); cv = document.getElementById('conquestCanvas'); if(!cv || conquestSelectedMap !== mapId) return; }
+    let queued = []; try{ queued = typeof pl2TakeMapMoments === 'function' ? pl2TakeMapMoments(mapId) : []; }catch(e){}
+    const doneKeys = [...new Set(d.newDone.concat(queued.map(x=> x.key)))].slice(0, 8), qRank = Object.fromEntries(queued.map(x=> [x.key, x.rank]));
     hideNew(cv, pend);
     for(const k of doneKeys){ const n = q(cv, k); if(!n) continue; const rank = (progress && progress.ranks ? progress.ranks[conquestIdOf(mapId, k)] : null) || qRank[k] || null;
       // 2026-10-24 (package PL1, owner P24-5): a ranked clear shows the normal emblem (M.nodeRankEmblem), not the red wax seal and its chip
@@ -1464,7 +1465,7 @@ async function playReturn(mapId, d, progress){
       else { showNew(cur, k); popNode(n, G()); } }
     for(const k of d.newScales){ const cur = document.getElementById('conquestCanvas'), n = cur && q(cur, k); if(n){ const c = centre(n); ring(c.x, c.y, '#ff6a3a', 100, .7); burst(c.x, c.y, ['🐉','✨','✨'], {dist:34, dur:.6}); await wait(500); } }
     for(const k of d.newSubs){ const cur = document.getElementById('conquestCanvas'), e = cur && cur.querySelector(`[data-lkey="${k}"]`); if(e) await M.lateSideMap(e); }
-    if(d.cleared){ const cur = document.getElementById('conquestCanvas'); if(cur){ const b = biomeOf({id:mapId}), mv = (typeof MAP_BIOMES !== 'undefined' && b && MAP_BIOMES[b]) ? MAP_BIOMES[b].mover.emoji : null;
+    if(d.cleared){ const cur = document.getElementById('conquestCanvas'); if(cur && conquestSelectedMap === mapId){ const b = biomeOf({id:mapId}), mv = (typeof MAP_BIOMES !== 'undefined' && b && MAP_BIOMES[b]) ? MAP_BIOMES[b].mover.emoji : null;
       let name = ''; try{ const m = CONQUEST_MAPS.find(x=> x.id === mapId); name = m ? m.name : ''; }catch(e){}
       await M.mapCleared(cur, {name, critters: mv ? [mv, mv, '🐿️', mv, '🦔', mv] : null}); } }
     } finally { window.__pl2MapReturnBusy = false; }

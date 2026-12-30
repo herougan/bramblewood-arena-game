@@ -3,11 +3,11 @@
   - Refers to: (a) Legends of Runeterra, one event as a short cinematic moment · (b) Staging and anticipation (Disney's 12 principles)
   - The ribbon refers to: (a) Balatro, small signals that stack up into an event · (b) Peak-end rule
   - "Next" stays in view under a long list of won cards. Refers to: (a) Clash Royale, a reward flow in a few taps · (b) Fitts's law
-- **Players:** the next map is a stop from the start, with a small lock; a tap says which fights still open it. The arrows at the bottom are hidden until Map 21 is open. Every open map is in the list under the map's name, with its number.
+- **Players:** once the fog is off a map's road, the next map stands on it as a stop with a small lock; a tap says which fights still open it. The arrows at the bottom are hidden until Map 21 is open. Every open map is in the list under the map's name, with its number.
   - Refers to: (a) Slay the Spire, a route map where the next stop is on the road itself · (b) Recognition rather than recall (Nielsen, 6)
 - **Players:** the road and the Trek share one stage: same size, same ground, nothing jumps or fades behind. The Road / Expedition / Trek tabs are gone: the Trek is the 🚐 at the top right (tap again for the road), the Expedition is entered from the main menu. On a computer every page's tabs start beside the left menu.
   - Refers to: (a) Hearthstone, the interface as one physical object · (b) Consistency and standards (Nielsen, 4)
-- **Players:** Leaves show at the shops, the Forge and the Nest; Energy where a fight costs some, or when it is low. Your picture's menu always has the Energy count and opens its panel.
+- **Players:** Leaves show at the shops, the Forge, the Nest and the Guild; Energy where a fight costs some, or when you have less than a fight costs on your map. Your picture's menu always has the Energy count and opens its panel.
   - Refers to: (a) Marvel Snap, made for a phone · (b) Aesthetic and minimalist design (Nielsen, 8)
 - (The references name what each change is like; the owner's notes, not the games, set the design.)
 - **Players:** a phone's Back closes the map list, and leaves the Trek for the road (it left the game).
