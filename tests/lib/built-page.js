@@ -12,7 +12,8 @@ function dataFile(re){ const w = {}; for(const f of js(re)) new Function('window
 // 2026-12-30 (package OPT1): the app script is cut into files (tools/build/pieces.py); this puts it back as one text, with its tables and build id in place
 function appText(opt){
   const O = JSON.parse(real.call(fs, path.join(ROOT, 'tests/lib/built-order.json'), 'utf8')), idx = real.call(fs, path.join(ROOT, 'index.html'), 'utf8');
-  const files = O.files.map(n=>{ const m = idx.match(new RegExp('src="assets/js/(' + n + '\\.[0-9a-f]+\\.js)"')); if(!m) throw new Error('built-page: index.html names no ' + n + ' file (rebuild)'); return text(m[1]); });
+  const files = O.files.map(n=>{ const m = idx.match(new RegExp('"assets/js/(' + n + '\\.[0-9a-f]+\\.js)"')); if(m) return text(m[1]); // a cold file (OPT5) is named in __BW_URLS, not by a tag
+    if(O.order.some(x=> O.files[x[0]] === n && x[1])) throw new Error('built-page: index.html names no ' + n + ' file (rebuild)'); return ''; });
   const at = files.map(()=> 0); let out = '';
   for(const [i, len] of O.order){ out += files[i].slice(at[i], at[i] + len); at[i] += len + (O.files[i] === 'app' ? 1 : 0); }
   if(opt && opt.raw) return out;

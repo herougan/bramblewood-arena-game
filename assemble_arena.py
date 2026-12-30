@@ -822,7 +822,8 @@ if not INLINE:
     # 2026-12-30 (OPT1): the board effects written as modules at the end of the app script are a file of their own, read after it as before
     _app_text, _tail = _app_text.split("/*BW-TAIL*/\n")
     _app_text, _tables = pieces.data_out(_app_text)
-    _app_tags = "\n".join([_build_tag, pieces.data_tags(_tables, _js_asset), pieces.app_tags(_minify(_app_text, "js"), _js_asset, SCRATCH), pieces.tag(_js_asset("boardfx", _minify(_tail, "js")))])
+    _build_tag, _fn_tags = pieces.app_tags(_minify(_app_text, "js"), _build_tag, _blk + _tail + "".join(_sp["groups"].values()) + _story2_src + _pz_text, _js_asset, SCRATCH)
+    _app_tags = "\n".join([_build_tag, pieces.data_tags(_tables, _js_asset)] + _fn_tags + [pieces.tag(_js_asset("boardfx", _minify(_tail, "js")))])
     out = out[:_a] + _app_tags + out[_b + len("\n</script>"):]
     # the stylesheets (all ahead of the first script): same stripping
     _h = out.index('<script id="bwEngineBlock"')

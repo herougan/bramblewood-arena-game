@@ -8,9 +8,10 @@ named by their content:
   assets/js/engine / core / fx / ui / texts / screens.<hash>.js   the engine block, cut where one source file ends and the next begins
   assets/js/cards / tables.<hash>.js   the app's baked JSON, read with JSON.parse (cheaper than script)
   assets/js/appf<nn>.<hash>.js    the app's top-level functions, a file per hash of the name (tools/build/chunk_app.js): one changed function, one file
+  assets/js/appc<nn>.<hash>.js    (OPT5) those of them no start path runs (tools/build/cold.json); cold-boot.<hash>.js loads them after the first screen
   assets/js/app.<hash>.js         every other top-level statement of the app, in order
 The page's test text (what it was as two inline blocks) is put back by tests/lib/built-page.js from these plus tests/lib/built-order.json."""
-import json, os, re, subprocess
+import json, os, re, subprocess, tempfile
 
 # the engine block's parts, in order: assemble_arena.py marks where each begins with /*BW-PART:<name>*/
 MARK = "/*BW-PART:%s*/"
@@ -68,22 +69,36 @@ def lift(app):
     page = '<script id="bwBuild">const BUILD_ID="%s",BUILD_CARD_HASH="%s",__BW_URLS={"data":%s,"group":%s};</script>' % (build, card, urls["data"], urls["group"])
     return app, page
 
-def app_tags(app_min, js_asset, root):
-    """The minified app script cut into function files and the rest; the order goes to tests/lib/built-order.json."""
+def app_tags(app_min, build_tag, others, js_asset, root):
+    """The minified app script cut into function files and the rest; the order goes to tests/lib/built-order.json. The "appc" files (functions no
+    start path runs, OPT5) get no tag: the page carries their URLs and tools/build/cold_boot.js loads them after the first screen."""
     env = dict(os.environ); env.setdefault("NODE_PATH", "/opt/npm-tools/node_modules")
-    r = subprocess.run(["node", root + "tools/build/chunk_app.js"], input=app_min.encode("utf-8"), capture_output=True, env=env)
+    with tempfile.TemporaryDirectory() as td:
+        open(td + "/other.txt", "w", encoding="utf-8").write(others)
+        r = subprocess.run(["node", root + "tools/build/chunk_app.js", root + "tools/build/cold.json" if os.environ.get("BW_HOT") != "0" else "", td + "/other.txt"],
+                           input=app_min.encode("utf-8"), capture_output=True, env=env)
     if r.returncode != 0:
         raise SystemExit("chunk_app failed:\n" + r.stderr.decode("utf-8", "replace")[:2000])
     d = json.loads(r.stdout.decode("utf-8"))
-    tags, names = [], []
+    tags, names, cold = [], [], []
     for name, text in d["files"]:
         url = js_asset(name, text)
         names.append(name)
-        tags.append(tag(url, "bwAppBlock" if name == "app" else ""))
+        if name.startswith("appc"):
+            if text:
+                cold.append(url)
+        else:
+            tags.append(tag(url, "bwAppBlock" if name == "app" else ""))
     with open(root + "tests/lib/built-order.json", "w", encoding="utf-8") as f:
         f.write('{"files":%s,"order":[\n' % json.dumps(names))
         f.write(",\n".join(json.dumps(x) for x in d["order"]) + "\n]}\n")
-    return "\n".join(tags)
+    if d["cold"]:
+        boot = js_asset("cold-boot", open(root + "tools/build/cold_boot.js", encoding="utf-8").read() + "__bwCold(%s.split(' '), __BW_URLS.cold);\n" % json.dumps(" ".join(d["cold"])))
+        build_tag = build_tag.replace('};</script>', ',"cold":%s};</script><style>.bw-held{opacity:.65;cursor:progress}</style>' % json.dumps(cold))
+        tags.insert(0, tag(boot))
+    print("cold functions: %d in %d files" % (len(d["cold"]), len(cold)))
+    return build_tag, tags
+
 
 def _rules(css):
     """Top-level rules of a comment-free stylesheet (braces and strings respected)."""
