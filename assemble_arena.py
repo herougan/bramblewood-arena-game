@@ -107,9 +107,22 @@ import base64, hashlib, re as _re
 INLINE = os.environ.get("BW_INLINE") == "1"
 ASSETS = SCRATCH + "assets/"
 _written = set()
+def _lossless(data):
+    """The PNG as lossless WebP when that saves 10% or more, else None. Kept in .cache/webp by content (about 11 ms a picture; quality 100 / method 6 took 1.3 s for 2% less)."""
+    fp = SCRATCH + ".cache/webp/" + hashlib.sha256(data).hexdigest()
+    if not os.path.exists(fp):
+        import io
+        from PIL import Image
+        im = Image.open(io.BytesIO(data)); alpha = im.mode in ("RGBA", "LA", "PA") or "transparency" in im.info
+        buf = io.BytesIO(); im.convert("RGBA" if alpha else "RGB").save(buf, "WEBP", lossless=True, quality=75, method=4)
+        os.makedirs(os.path.dirname(fp), exist_ok=True); open(fp, "wb").write(buf.getvalue() if buf.tell() < len(data) * .9 else b"")
+    return open(fp, "rb").read() or None
 def asset_url(rel, data, mime="image/png"):
     if INLINE:
         return "data:%s;base64,%s" % (mime, base64.b64encode(data).decode("ascii"))
+    if rel.endswith(".png"):  # 2026-12-31 (OPT3): the same pixels as lossless WebP, about half the bytes for pixel art
+        w = _lossless(data)
+        if w: rel, data = rel[:-4] + ".webp", w
     path = ASSETS + rel
     os.makedirs(os.path.dirname(path), exist_ok=True)
     if not os.path.exists(path) or open(path, "rb").read() != data:
@@ -188,7 +201,7 @@ def emoji_atlases():
     sprite sheet per emoji set, tools/emoji/atlas/<set>.webp + .json, drawn by tools/emoji/build_atlas.py from the bundled set.
     A sheet whose hash no longer matches its set is rebuilt here (needs playwright + Chromium); if that can't run, the set
     ships without a sheet and EmojiStyle draws it the old way (one SVG per emoji), so the build never breaks over it.
-    Returns {set: {url, cols, rows, pitch, cell, pad, w, h, keys, vs, miss}} for EMOJI_ATLAS in arena_app.js."""
+    Returns {set: {pitch, cell, pad, vs, miss, parts: [{url, w, h, cols, keys}]}} for EMOJI_ATLAS in arena_app.js."""
     import subprocess, sys as _sys, importlib.util as _iu
     tool = SCRATCH + "tools/emoji/build_atlas.py"
     sys_dir = SCRATCH + "tools/emoji/atlas/"
@@ -210,8 +223,21 @@ def emoji_atlases():
             except Exception as e: print("emoji atlas: rebuild failed (%s); %s stays SVG" % (e, name))
         if not current(): continue
         meta = json.load(open(meta_fp, encoding="utf-8"))
-        meta["url"] = asset_url("emoji/%s-atlas.webp" % name, open(img_fp, "rb").read(), "image/webp")
-        meta.pop("hash", None); meta.pop("set", None)
+        # 2026-12-31 (OPT3): the sheet is cut in parts by tools/emoji/order.json: what the first screens show, what a fight and the other pages show, the rest by 60.
+        # The browser fetches a part when an emoji of it is on screen (one 704 KB sheet came before the first picture could show)
+        import io
+        from PIL import Image
+        sheet, ord_, ks = Image.open(img_fp).convert("RGBA"), json.load(open(SCRATCH + "tools/emoji/order.json", encoding="utf-8")), meta["keys"]
+        groups = [[k for k in ord_[g] if k in ks] for g in ("start", "play")]; rest = [k for k in ks if k not in groups[0] and k not in groups[1]]
+        meta["parts"] = []
+        for n, keys in enumerate(groups + [rest[i:i + 60] for i in range(0, len(rest), 60)]):
+            if not keys: continue
+            cols, pt = min(16, len(keys)), meta["pitch"]; im = Image.new("RGBA", (cols * pt, -(-len(keys) // cols) * pt))
+            for i, k in enumerate(keys):
+                j = ks.index(k); x, y = j % meta["cols"] * pt, j // meta["cols"] * pt; im.paste(sheet.crop((x, y, x + pt, y + pt)), (i % cols * pt, i // cols * pt))
+            buf = io.BytesIO(); im.save(buf, "WEBP", lossless=True, quality=90, method=4)
+            meta["parts"].append({"url": asset_url("emoji/%s-atlas-%d.webp" % (name, n), buf.getvalue(), "image/webp"), "w": im.width, "h": im.height, "cols": cols, "keys": keys})
+        for k in ("hash", "set", "w", "h", "cols", "rows", "keys"): meta.pop(k, None)
         try:  # 2026-11-18 (UI60): per-emoji centring offsets, tools/emoji/offsets.json (tools/emoji/offsets.py); rebuilt when the sheet is newer
             _of = SCRATCH + "tools/emoji/offsets.json"
             if not os.path.exists(_of) or os.path.getmtime(_of) < os.path.getmtime(img_fp) or name not in json.load(open(_of, encoding="utf-8")):

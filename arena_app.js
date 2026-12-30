@@ -478,21 +478,23 @@ var EmojiStyle = (function(){
   let sheet = null, sheetLoading = {}, sheetImgs = {};
   const loadSheet = set=>{
     const a = EMOJI_ATLAS && EMOJI_ATLAS[set];
-    if(!a || !a.url || !a.keys || !a.keys.length) return Promise.reject(new Error('no sheet'));
+    if(!a || !a.parts || !a.parts.length) return Promise.reject(new Error('no sheet'));
     if(sheetLoading[set]) return sheetLoading[set];
     return (sheetLoading[set] = new Promise((res, rej)=>{
       const img = new Image(), t = setTimeout(()=> rej(new Error('timeout')), 15000);
       img.onload = ()=>{ clearTimeout(t); (img.decode ? img.decode().catch(()=>{}) : Promise.resolve()).then(()=>{ sheetImgs[set] = img; res(a); }); }; // decoded before the first swap: no blank frame
       img.onerror = ()=>{ clearTimeout(t); rej(new Error('load failed')); };
-      img.src = a.url;
+      img.src = a.parts[0].url; // OPT3 (2026-12-31): the first screens' part; the browser fetches the others when an emoji of theirs shows, the fights' part a little ahead
+      if(a.parts[1]) setTimeout(()=>{ const i = new Image(); i.fetchPriority = 'low'; i.src = a.parts[1].url; }, 6000);
     }).catch(e=>{ sheetLoading[set] = null; throw e; }));
   };
   // The sheet's stylesheet: the picture and its size once, then one background-position per emoji (percentages, so the
   // same rule fits a 12 px card chip and a 40 px shop icon: p = x / (sheetWidth - cell)).
   const sheetCss = a=>{
-    const W = a.w, H = a.h, c = a.cell, f = v=> +v.toFixed(4);
-    let css = `img.emo{background-image:url("${String(a.url).replace(/["\\\n]/g, '')}");background-size:${f(W / c * 100)}% ${f(H / c * 100)}%}`;
-    a.keys.forEach((k, i)=>{ const x = (i % a.cols) * a.pitch + a.pad, y = Math.floor(i / a.cols) * a.pitch + a.pad; css += `.e-${k}{background-position:${f(x / (W - c) * 100)}% ${H > c ? f(y / (H - c) * 100) : 0}%${a.off && a.off[k] ? `;--ox:${a.off[k][0]};--oy:${a.off[k][1]}` : ''}}`; }); // 2026-11-18 (UI60): --ox/--oy = the centring nudge from tools/emoji/offsets.json
+    const c = a.cell, f = v=> +v.toFixed(4); let css = '';
+    a.parts.forEach((p, n)=>{ const W = p.w, H = p.h;
+      css += `${n ? p.keys.map(k=> 'img.e-' + k).join() : 'img.emo'}{background-image:url("${String(p.url).replace(/["\\\n]/g, '')}");background-size:${f(W / c * 100)}% ${f(H / c * 100)}%}`;
+      p.keys.forEach((k, i)=>{ const x = (i % p.cols) * a.pitch + a.pad, y = Math.floor(i / p.cols) * a.pitch + a.pad; css += `.e-${k}{background-position:${f(x / (W - c) * 100)}% ${H > c ? f(y / (H - c) * 100) : 0}%${a.off && a.off[k] ? `;--ox:${a.off[k][0]};--oy:${a.off[k][1]}` : ''}}`; }); }); // 2026-11-18 (UI60): --ox/--oy = the emoji's centring offset
     return css;
   };
   const setSheet = a=>{
@@ -501,12 +503,12 @@ var EmojiStyle = (function(){
     if(!st){ st = document.createElement('style'); st.id = 'bwEmojiAtlas'; document.head.appendChild(st); }
     st.textContent = sheetCss(a);
     const miss = new Set(a.miss || []), idx = {};
-    a.keys.forEach((k, i)=>{ if(!miss.has(k)) idx[k] = i; });
+    a.parts.forEach(p=> p.keys.forEach((k, i)=>{ if(!miss.has(k)) idx[k] = i; }));
     sheet = {idx};
   };
   // The set to draw: the sheet when there is one (plus the SVG file only for emoji the sheet missed), else the SVG file.
   const loadStyle = set=> loadSheet(set).then(a=>{
-    const emoji = {}; a.keys.forEach(k=> emoji[k] = 1);
+    const emoji = {}; a.parts.forEach(p=> p.keys.forEach(k=> emoji[k] = 1));
     const miss = (a.miss || []).filter(k=> k in emoji);
     if(!miss.length) return {a, d: {vs: a.vs || [], emoji}};
     miss.forEach(k=> delete emoji[k]);
@@ -10195,15 +10197,13 @@ function artWarmAffordsAll(){
 }
 let warmInflight = 0, warmLastInput = 0;
 try{ ['pointerdown','keydown','wheel','touchstart'].forEach(ev=> window.addEventListener(ev, ()=>{ warmLastInput = performance.now(); }, {passive:true, capture:true})); }catch(e){}
+// 2026-12-31 (OPT3, owner 12-30 23:58 "go through every single service, every single call"): the map the player is on and the next one (Map 0 for a new player)
+function nearMapIds(){ const main = mainConquestMaps(), last = loadLastMap(), i = main.findIndex(m=> last && m.id === last.map); return [...new Set([last && last.map, (main[Math.max(0, i)] || {}).id, (main[i + 1] || {}).id].filter(Boolean))]; }
+// OPT3: warmed = the deck, then (8 s later, where the line affords it) the cards of the near maps. It was every card the player owns and then all 1,004 pictures (14 MB a new
+// player on Wi-Fi). A fight loads its own cards (preloadFightAssets), the Codex and the shop load theirs as they come into view.
 function warmCardArt(){
-  const defs = getCardDefs(), mine = [], rest = [];
-  try{
-    Object.keys(defs).forEach(id=>{
-      const d = defs[id]; if(!d || !d.art || /^data:/.test(d.art) || warmedArt.has(d.art)) return;
-      let held = false; try{ held = ownedCount(id) > 0 || !!(myDeckCounts && myDeckCounts[id]); }catch(e){}
-      (held ? mine : rest).push(d.art);
-    });
-  }catch(e){ return; }
+  const defs = getCardDefs(), mine = [], rest = [], add = (list, id)=>{ const d = defs[id]; if(d && d.art && !/^data:/.test(d.art) && !warmedArt.has(d.art) && !mine.includes(d.art) && !list.includes(d.art)) list.push(d.art); };
+  try{ Object.keys(myDeckCounts || {}).forEach(id=>{ if(myDeckCounts[id]) add(mine, id); }); nearMapIds().forEach(m=> mpEntry(m).cards.forEach(id=> add(rest, id))); }catch(e){ return; }
   const idle = (window.requestIdleCallback || (f=> setTimeout(()=> f(null), 60)));
   const run = (urls, low)=>{
     let i = 0;
@@ -72319,24 +72319,24 @@ setTimeout(function runLoader(){ // after this script finishes, so every module-
   let pct = 0, shadersDone = false, closed = false;
   const add = (n, label)=>{ pct = Math.min(100, pct + n); if(fill) fill.style.width = pct.toFixed(0) + '%'; el.setAttribute('aria-valuenow', String(Math.round(pct))); if(label && stepEl) stepEl.textContent = label; maybeClose(); };
   const close = ()=>{ if(closed) return; closed = true; if(fill) fill.style.width = '100%'; el.classList.add('is-done'); setTimeout(()=> el.remove(), 500); try{ window.SplashStage && SplashStage.play(); }catch(e){} };
-  const t0 = performance.now();
-  function maybeClose(){ if(shadersDone && pct >= 50) setTimeout(close, Math.max(180, 700 - (performance.now() - t0))); } // never a sub-second flash
+  // 2026-12-31 (OPT3): the screen has been up since the first paint, so its shortest time counts from the page's start (it was 0.7 s more after the game was ready); a device
+  // that has compiled the shaders once (its browser keeps them) does not wait for them again
+  let warm = false; try{ warm = localStorage.getItem('bw_loader_warm_v1') === '1'; }catch(e){}
+  function maybeClose(){ if(warm || (shadersDone && pct >= 50)) setTimeout(close, Math.max(0, 900 - performance.now())); }
+  if(warm) maybeClose();
   setTimeout(close, 8000);
   // fonts
   try{ (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(()=> add(10, 'Lettering the signposts…')); }catch(e){ add(10); }
   // shaders
   const shaderJob = (typeof shadersEnabled === 'function' && shadersEnabled() && ShaderM && ShaderM.precompile) ? ShaderM.precompile() : Promise.resolve(false);
   if(stepEl) stepEl.textContent = 'Lighting the lamps…';
-  shaderJob.then(()=>{ shadersDone = true; add(40, 'Painting the cards…'); }).catch(()=>{ shadersDone = true; add(40); });
-  // art: the splash, the map backgrounds and the first cards
-  // 2026-12-30 (ART33): the map pictures are three times as big now, so only the player's map and the one after it load here; the others 10 s later, one by one,
-  // where the connection affords it (artWarmAffordsAll). A map opened before that loads its own picture, as any page does.
-  const urls = [], laterMaps = [], firstMaps = new Set(['m1']);
-  try{ const last = loadLastMap(), main = mainConquestMaps(), i = main.findIndex(m=> last && m.id === last.map); if(last && last.map) firstMaps.add(last.map); if(i >= 0 && main[i + 1]) firstMaps.add(main[i + 1].id); }catch(e){}
+  shaderJob.then(ok=>{ shadersDone = true; if(ok) try{ localStorage.setItem('bw_loader_warm_v1', '1'); }catch(e){} add(40, 'Painting the cards…'); }).catch(()=>{ shadersDone = true; add(40); });
+  // art: the splash and the near maps' backgrounds
+  // 2026-12-31 (OPT3): only those near maps; the other sixty pictures and "the first 40 cards" of the list (whichever they were, 718 KB before the first screen) are not fetched any more
+  const urls = []; let firstMaps = new Set(['m1']); try{ firstMaps = new Set(nearMapIds()); }catch(e){}
   try{ const sp = splashArtURL(); if(sp && !/^data:/.test(sp)) urls.push(sp); }catch(e){}
-  try{ [...document.styleSheets].forEach(sh=>{ let rules = []; try{ rules = sh.cssRules || []; }catch(e){} [...rules].forEach(r=>{ /* 2026-11-19 (package PERF6): a style rule is asked for its one property; r.cssText wrote out every rule of the page (about 280 ms at 4x CPU) */ let t; if(r.style && r.type === 1){ const pv = r.style.getPropertyValue('--map-art'); t = pv ? '--map-art:' + pv : ''; } else t = r.cssText || ''; if(t.indexOf('--map-art:') < 0) return; const mm = t.match(/--map-art:\s*url\(["']?([^"')]+)["']?\)/); if(!mm || /^data:/.test(mm[1])) return; const own = /\.map-theme-([a-z0-9]+)/.exec(r.selectorText || ''), to = own && !firstMaps.has(own[1]) ? laterMaps : urls; if(!to.includes(mm[1])) to.push(mm[1]); }); }); }catch(e){}
-  setTimeout(()=>{ if(!artWarmAffordsAll()) return; const next = ()=>{ const u = laterMaps.shift(); if(!u) return; if(document.hidden || (typeof matchState !== 'undefined' && matchState && !matchState.over)){ laterMaps.unshift(u); setTimeout(next, 4000); return; } const im = new Image(); im.decoding = 'async'; im.fetchPriority = 'low'; im.onload = im.onerror = ()=> setTimeout(next, 200); im.src = u; }; next(); }, 10000);
-  try{ Object.values(getCardDefs()).forEach(d=>{ if(d && d.art && !/^data:/.test(d.art) && urls.length < 40) urls.push(d.art); }); }catch(e){}
+  try{ const probe = document.createElement('i'); probe.hidden = true; document.body.appendChild(probe); // the styles name each map's picture (--map-art): ask for the near maps' only (it read every rule of the page)
+    firstMaps.forEach(id=>{ probe.className = 'map-theme-' + id; const m = /url\(["']?([^"')]+)/.exec(getComputedStyle(probe).getPropertyValue('--map-art')); if(m && !/^data:/.test(m[1])) urls.push(m[1]); }); probe.remove(); }catch(e){}
   const per = urls.length ? 50/urls.length : 50;
   if(!urls.length) add(50);
   urls.forEach(u=>{ const img = new Image(); let counted = false; const done = ()=>{ if(counted) return; counted = true; add(per); };
