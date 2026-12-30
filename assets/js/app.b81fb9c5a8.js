@@ -2994,7 +2994,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '4518777c4698', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = '5d3f4b3ed90d', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -39136,13 +39136,6 @@ function hqHitBigVfx(el, dmg){
   pl2BrambleHitFx(el, tier);
   if(tier >= 3) playEarthquake(tier);
 }
-(function pl2ShiftWatch(){
-  if(typeof window === 'undefined' || !window.addEventListener) return;
-  const set = on=>{ try{ document.documentElement.classList.toggle('pl2-shift', !!on); }catch(e){} };
-  window.addEventListener('keydown', e=>{ if(e.key === 'Shift') set(true); });
-  window.addEventListener('keyup', e=>{ if(e.key === 'Shift') set(false); });
-  window.addEventListener('blur', ()=> set(false));
-})();
 const PL2_CHIP_COLOURS = ['#6b5a44', '#8a7556', '#4e4234', '#a08a62'];
 function pl2BrambleTile(el){ return el && (el.classList.contains('card-tile') ? el : (el.querySelector('.card-tile') || el)); }
 function pl2BrambleChips(tile, opts){

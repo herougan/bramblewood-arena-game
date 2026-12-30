@@ -1714,7 +1714,6 @@
   /* the enemy's resource pills: under the fight controls, top right (no longer on the board) */
   .top-right-stack{display:flex; flex-direction:column; align-items:flex-end; gap:6px; margin-left:auto; align-self:flex-start; min-width:0;}
   .top-right-stack > .top-row-controls{margin-left:0; align-self:flex-end;}
-  .top-play-row .field-res.enemy{position:static; max-width:none; justify-content:flex-end; top:auto; right:auto; bottom:auto;}
   /* field cards: the same card face as a Field card, at match-card size beside the enemy's Deck */
   .match-field-tile{width:var(--match-card-w); height:var(--match-card-h); flex-shrink:0; font-size:13.5px; cursor:help;}
   .match-field-tile .stats.field-stats .fld{font-size:calc(var(--match-card-w, 118px) * .082);}
@@ -10068,8 +10067,6 @@
   @media (max-width:560px){ #battlefieldEl #bfPills .bf-pill, #view-play .hud #hudPackBtn{height:22px; padding:0 7px; font-size:10.5px; gap:3px;} }
   /* The opponent's resources mirror yours (user: "On the opposite side of the field in the same position, I should see the enemy's
      currencies."): yours sit on the field's bottom-left, theirs on its top-left. */
-  /* 2026-10-25 (package PL2, owner 00:02 #8): the opponent's pills show only while Shift is held (html.pl2-shift) or in their deck's
-     tooltip; hidden they keep their place (a gain still floats to them). */
   /* 2026-10-25 (package PL2, PL1-3): the Arena's Modes | Co-op tabs, the Co-op pane, and the map spot's Group Dungeon card */
   .pl2-arena-tabs{display:flex; gap:6px; margin:4px 0 8px;} .pl2-arena-tabs .tab-btn{flex:0 0 auto;}
   .pl2-coop-panel{padding:10px;}
@@ -16177,7 +16174,7 @@ html:not([lang|="en"]) .card-tile > .nm .nmt{hyphens:auto; hyphenate-limit-chars
   .card-tile .amend-up{color:var(--card-up);} .card-tile .amend-down{color:var(--card-down);}
   :is(.stats .atk, .stats .hp, .statrow) :is(.amend-up, .amend-down)::after{content:'▲'; font-size:max(8px, .5em); vertical-align:top; margin-left:.05em;}
   :is(.stats .atk, .stats .hp, .statrow) .amend-down::after{content:'▼';}
-  .card-tile .armor-row{position:absolute; z-index:4; left:50%; bottom:calc(var(--cw, 120px) * .085); transform:translateX(-50%); display:flex; align-items:flex-end; gap:2px; line-height:1; white-space:nowrap;}
+  .card-tile .armor-row{position:absolute; z-index:4; left:50%; bottom:calc(var(--cw, 120px) * .11); transform:translateX(-50%); display:flex; align-items:flex-end; gap:2px; line-height:1; white-space:nowrap;}
   .card-tile .ar-run{display:inline-flex; align-items:center; position:relative;}
   .card-tile .ar-run[data-n="4"]:not(.is-num) svg + svg{margin-left:min(-3px, calc(var(--cw, 120px) * -.035));} /* four still clear the two plates */
   .card-tile.is-castle .armor-row{bottom:calc(var(--cw, 120px) * .25);} /* a narrow bramble: above its Health, not over it */
@@ -17189,11 +17186,11 @@ body.conquest-full .conquest-main > .map-layout-bar{position:relative; top:auto;
 .deck-widget .field-res{position:absolute; left:50%; right:auto; top:4px; bottom:auto; translate:-50% 0; z-index:5; flex-direction:column; flex-wrap:nowrap; gap:2px; max-width:none; justify-content:flex-start;}
 #deckWidgetTop .field-res{top:24px;}
 .deck-widget .field-res .hud-pill{padding:0 6px; font-size:11px; line-height:17px; min-height:0; white-space:nowrap; gap:2px; background:var(--surface);}
-.card-tile .badges, .card-tile .badges-2row{--pill-h:max(18px, calc(var(--cw, 120px) * .21)); height:var(--pill-h); box-sizing:border-box; flex-wrap:nowrap !important; align-items:center; padding-top:0 !important; padding-bottom:0 !important;}
+.card-tile .badges, .card-tile .badges-2row{--pill-h:max(18px, calc(var(--cw, 120px) * .21)); height:var(--pill-h); min-width:var(--pill-h); justify-content:center; box-sizing:border-box; flex-wrap:nowrap !important; align-items:center; padding-top:0 !important; padding-bottom:0 !important;}
 .card-tile .badges .badge-pill{height:calc(var(--pill-h) - 3px);}
 .card-tile .badges .p2-pip.p2-col{flex-direction:row;}
-.card-tile .badges .p2-pip.p2-col > .p2-n, .card-tile .badges .p2-pip.p2-col[data-p2n]::after{position:absolute; left:50%; bottom:-.32em; translate:-50% 0; margin:0; font-size:max(7px, .58em); line-height:1; text-shadow:0 0 2px #000, 0 0 2px #000; color:#fff;}
-.card-tile .stats :is(.atk, .hp) :is(.amend-up, .amend-down){color:#fff; border-radius:.2em; padding:0 .1em; text-shadow:0 1px 1px #000;}
+.card-tile .badges .p2-pip.p2-col > .p2-n, .card-tile .badges .p2-pip.p2-col[data-p2n]::after{position:absolute; left:50%; bottom:-.32em; translate:-50% 0; margin:0; font-size:max(7px, .5em); line-height:1; text-shadow:0 0 2px #000, 0 0 2px #000; color:#fff;}
+.card-tile .stats :is(.atk, .hp) :is(.amend-up, .amend-down){color:#fff; display:inline-block; line-height:.92; border-radius:.2em; padding:.02em .1em 0; text-shadow:0 1px 1px #000;}
 .card-tile .stats :is(.atk, .hp) .amend-up{background:#1d7a32;}
 .card-tile .stats :is(.atk, .hp) .amend-down{background:#b3231b;}
 .board-card.has-shield .stats .hp [class^="amend-"], .board-card.pl1-lethal .stats .hp [class^="amend-"]{background:none !important;}

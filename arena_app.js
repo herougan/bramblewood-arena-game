@@ -56995,15 +56995,6 @@ function hqHitBigVfx(el, dmg){
 // same chips off the top of the tile (more for a bigger hit, the tier of hqHitBigVfx) under a white impact flash that fades in 0.22 s;
 // a repair (rebuildVfx, a mending skill) pulls a few chips back in onto the tile, with a warm green rim and a little settle. The chips are
 // page-level spans with one Web Animation each (no filter, nothing per frame in script). Low effects or reduced motion: none of it.
-// 2026-10-25 (package PL2, owner 00:02 #8): Shift held shows the opponent's resource pills on the field (html.pl2-shift); they are
-// otherwise hidden (kept in place, transparent, so a gain's float still flies to them) and shown in the enemy deck's tooltip.
-(function pl2ShiftWatch(){
-  if(typeof window === 'undefined' || !window.addEventListener) return;
-  const set = on=>{ try{ document.documentElement.classList.toggle('pl2-shift', !!on); }catch(e){} };
-  window.addEventListener('keydown', e=>{ if(e.key === 'Shift') set(true); });
-  window.addEventListener('keyup', e=>{ if(e.key === 'Shift') set(false); });
-  window.addEventListener('blur', ()=> set(false));
-})();
 const PL2_CHIP_COLOURS = ['#6b5a44', '#8a7556', '#4e4234', '#a08a62'];
 function pl2BrambleTile(el){ return el && (el.classList.contains('card-tile') ? el : (el.querySelector('.card-tile') || el)); }
 function pl2BrambleChips(tile, opts){

@@ -6,6 +6,10 @@
 - **Speed button:** looks closed and says when it opens. **Camp:** its button lights up together with "unlocked". **Coming back to a fight** names the round.
 - **Language:** a new player starts in the browser's language (12 packs); a language button on the title. Anyone with a save keeps his.
 - **Code:** `boardDrag` / `dragToRow`, `holdFrameIn`, `freeRetry`, `browserLang`. Texts: `tools/i18n_2026_12_25_firsthour1.py` (tl, ta, ja, ko are drafts). Test: `tests/firsthour1-2026-12-25.js`.
+## 2026-12-30 Package BATTLE3: the battle screen and the card face (owner 8, 9, 14, 16, 20, 21, 22, 27)
+- **Players:** the You / Enemy pills are gone from the middle: each deck pile shows its card count, Lumber and other resources above it, the enemy's hand (✋) on top of theirs; the middle line is 5% visible. A card that costs nothing has no cost pip (a cost brought to 0 is struck through in the hand). A pip pill is always one height, its count tucked under the icon. Armor is one bigger two-tone shield with its number. Attack is coral and Health green again; a number a fight changed sits on a green or red chip. On enemy cards a skill not premiered on this map shows no pip and reads "?" (triggers from Map 2); "Learns a skill at Level N" says which level. Shift no longer needed to see the enemy's Lumber.
+- **Code:** `premiereMapOf` / `bt3Foe` (one rule, `MAP_FOCUS_SKILLS`), `deckFaceHTML`; middle strip and `pl2ShiftWatch` removed. Design: `docs/design/battle3-2026-12-30.md`. Test `tests/battle3-2026-12-30.js`.
+
 ## 2026-12-25 Package MAPS2238: Maps 22-38 have something to stop for
 - **Players:** one new discovery on each of Maps 22-38, each with its own thing to do: stand still for a seal pup, carry a letter to the Watchtowers, walk after a mirage that moves over the map, lay down ten Leaves for a beetle that pays you back later. What you chose shows when you come back. Small gifts, once (at most 25 Leaves, 40 Dust or 3 Kibble).
 - **Players:** the bosses of Maps 25, 30, 35 and 40 pay a free pack on the first clear (Rimefire Coffer, Gloomroot Trunk). If you beat them before, the packs open on your next visit to the map.
