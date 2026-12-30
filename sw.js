@@ -1,5 +1,5 @@
 'use strict';
-const PIECES = ["/assets/js/app.c2c778423d.js", "/assets/js/engine-text.984e015be6.js", "/assets/js/engine.bff7f90ced.js", "/assets/js/grp-expedition.39f4087ee6.js", "/assets/js/grp-pack.5419026f14.js", "/assets/js/grp-puzzle.d814264fd1.js", "/assets/js/grp-story2.e18f69eb64.js", "/assets/js/grp-village.f2c9db87b4.js", "/assets/js/skill-costs.3778933621.js"], FILES = 'bw-files-v1', PAGE = 'bw-page-v1', WAIT_MS = 700, MAX_FILES = 3000;
+const PIECES = ["/assets/js/app.9248b74a4a.js", "/assets/js/engine-text.984e015be6.js", "/assets/js/engine.bff7f90ced.js", "/assets/js/grp-expedition.39f4087ee6.js", "/assets/js/grp-pack.5419026f14.js", "/assets/js/grp-puzzle.d814264fd1.js", "/assets/js/grp-story2.e18f69eb64.js", "/assets/js/grp-village.f2c9db87b4.js", "/assets/js/skill-costs.3778933621.js"], FILES = 'bw-files-v1', PAGE = 'bw-page-v1', WAIT_MS = 700, MAX_FILES = 3000;
 const isPiece = p=> /^\/assets\/js\/|^\/page\d+\.[0-9a-f]+\.css$/.test(p);
 self.addEventListener('install', e=> e.waitUntil((async()=>{ await take(PIECES); await keepPage(await fetch('/', {cache: 'no-cache'})); await self.skipWaiting(); })()));
 self.addEventListener('activate', e=> e.waitUntil((async()=>{

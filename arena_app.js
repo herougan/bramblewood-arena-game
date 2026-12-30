@@ -4825,7 +4825,7 @@ function getCardDefs0(){
   _cardDefsCache = res; _cardDefsSig = sig;
   // 2026-10-17 (fight lag): while a round plays back, nothing edits the cards, but every replayed beat is its own task, so the defs
   // were rebuilt (~5-10 ms) on nearly every beat. During playback the copy now lives for a second.
-  if(!_cardDefsTick){ _cardDefsTick = true; let ms = 0; try{ if(matchState && (matchState.resolving || !matchState.over)) ms = 1000; }catch(e){} try{ if(!ms && currentTab === 'codex') ms = 1500; }catch(e){} try{ if(!ms && document.documentElement.classList.contains('po2-open')) ms = 1500; }catch(e){} /* 2026-12-16 (PERF2, B3): the pack opener asks for the defs on every card and flight; the signature still catches a change */ /* 2026-12-08 (package PERFCODEX): opening the Codex rebuilt the defs 8 times (about 17 ms each) as every idle slice asked again; the Codex keeps the copy 1.5 s (edits call invalidateCardDefs) */ /* 2026-11-12 (package PERF4): a fight on screen keeps the copy 1 s too: the 0 ms expiry rebuilt the defs (5-10 ms) on every render call outside a replay; _cardDefsSignature still catches edits */ /* matchState is declared further down */ setTimeout(_cardDefsExpire, ms); }
+  if(!_cardDefsTick){ _cardDefsTick = true; let ms = performance.now() < 20000 ? 1000 : 0; /* OPT4 (2026-12-31): the start asks from many tasks of its own (5 builds, 30 ms each at 4x CPU) */ try{ if(matchState && (matchState.resolving || !matchState.over)) ms = 1000; }catch(e){} try{ if(!ms && currentTab === 'codex') ms = 1500; }catch(e){} try{ if(!ms && document.documentElement.classList.contains('po2-open')) ms = 1500; }catch(e){} /* 2026-12-16 (PERF2, B3): the pack opener asks for the defs on every card and flight; the signature still catches a change */ /* 2026-12-08 (package PERFCODEX): opening the Codex rebuilt the defs 8 times (about 17 ms each) as every idle slice asked again; the Codex keeps the copy 1.5 s (edits call invalidateCardDefs) */ /* 2026-11-12 (package PERF4): a fight on screen keeps the copy 1 s too: the 0 ms expiry rebuilt the defs (5-10 ms) on every render call outside a replay; _cardDefsSignature still catches edits */ /* matchState is declared further down */ setTimeout(_cardDefsExpire, ms); }
   return res;
 }
 // 2026-11-13 (package PERF5, owner 23:47 #12 "unit death and damage numbers have a small frame drop"): the 1 s expiry rebuilt the defs (5-8 ms on
@@ -68837,10 +68837,11 @@ function schedulePackReveals(){
   packRevealTimer = setTimeout(tick, 80);
 }
 // Older saves: packs that were waiting unopened are opened silently on load and credited (2026-10-14).
+function stashedPacks(){ return Object.values(loadFactionPacks()).some(k=> k > 0) || Object.values(loadFreePacks()).some(k=> (k|0) > 0); } // OPT4 (2026-12-31): asked first; the pool below walks every card
 function openStashedPacks(){
   const names = [], defs = getCardDefs(); let n = 0;
-  const fpInv = loadFactionPacks(), had = Object.values(fpInv).some(k=> k > 0) || Object.values(loadFreePacks()).some(k=> (k|0) > 0);
-  if(!had) return 0;
+  const fpInv = loadFactionPacks();
+  if(!stashedPacks()) return 0;
   Object.keys(fpInv).forEach(id=>{ let k = fpInv[id]|0; while(k > 0){ const c = creditFactionPack(id); if(!c) break; k--; n++; c.o.results.forEach(r=> names.push(r.id)); } fpInv[id] = k; });
   saveFactionPacks(fpInv);
   const frInv = loadFreePacks();
@@ -68850,7 +68851,7 @@ function openStashedPacks(){
     showToast(TX('toast.pack-you-had-waiting-opened', {n, s: n===1?'':'s', plural_were: n===1?'was':'were', shown}), 'ok'); }
   return n;
 }
-(function openStashedPacksWhenReady(tries){ setTimeout(()=>{ try{ const defs = getCardDefs(); if(!defs || !Object.keys(defs).length || !packCardPool().length || (!cloudReady && tries < 20)){ /* after the cloud pull, so it can't overwrite them */ if(tries < 40) openStashedPacksWhenReady(tries + 1); return; } openStashedPacks(); }catch(e){ if(tries < 40) openStashedPacksWhenReady(tries + 1); } }, tries ? 1500 : 2500); })(0);
+(function openStashedPacksWhenReady(tries){ setTimeout(()=>{ try{ const defs = getCardDefs(); if(!defs || !Object.keys(defs).length || (!cloudReady && tries < 20) || (stashedPacks() && !packCardPool().length)){ /* after the cloud pull, so it can't overwrite them */ if(tries < 40) openStashedPacksWhenReady(tries + 1); return; } openStashedPacks(); }catch(e){ if(tries < 40) openStashedPacksWhenReady(tries + 1); } }, tries ? 1500 : 2500); })(0);
 function myFactionPackId(){ const f = (typeof loadFactionChoice === 'function') ? loadFactionChoice() : 'otters'; if(f === 'hummingbirds') return 'hummingbird'; if(f === 'both') return (Math.random() < 0.5 ? 'otter' : 'hummingbird'); return 'otter'; }
 // The cards a pack draws from: a faction pack's own pool; a subfaction's people across the basic pack pools, topped up
 // with that people's Common/Uncommon map rewards when the packs hold fewer than six of them; general = the basic pools.

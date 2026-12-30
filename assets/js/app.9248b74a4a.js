@@ -3013,7 +3013,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '7da1deda91c2', BUILD_CARD_HASH = '5115df05c904fe28ddf75e17797591f9beb5e8d01e1884921a5038820bea31ba';
+const BUILD_ID = 'e5a17a822bac', BUILD_CARD_HASH = '5115df05c904fe28ddf75e17797591f9beb5e8d01e1884921a5038820bea31ba';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -3189,7 +3189,7 @@ function getCardDefs0(){
   if(_cardDefsCache && sig === _cardDefsSig) return _cardDefsCache;
   const res = buildCardDefs();
   _cardDefsCache = res; _cardDefsSig = sig;
-  if(!_cardDefsTick){ _cardDefsTick = true; let ms = 0; try{ if(matchState && (matchState.resolving || !matchState.over)) ms = 1000; }catch(e){} try{ if(!ms && currentTab === 'codex') ms = 1500; }catch(e){} try{ if(!ms && document.documentElement.classList.contains('po2-open')) ms = 1500; }catch(e){}         setTimeout(_cardDefsExpire, ms); }
+  if(!_cardDefsTick){ _cardDefsTick = true; let ms = performance.now() < 20000 ? 1000 : 0;   try{ if(matchState && (matchState.resolving || !matchState.over)) ms = 1000; }catch(e){} try{ if(!ms && currentTab === 'codex') ms = 1500; }catch(e){} try{ if(!ms && document.documentElement.classList.contains('po2-open')) ms = 1500; }catch(e){}         setTimeout(_cardDefsExpire, ms); }
   return res;
 }
 function _cardDefsExpire(){
@@ -48488,10 +48488,11 @@ function schedulePackReveals(){
     floatRewardPackUp(open); };
   packRevealTimer = setTimeout(tick, 80);
 }
+function stashedPacks(){ return Object.values(loadFactionPacks()).some(k=> k > 0) || Object.values(loadFreePacks()).some(k=> (k|0) > 0); }
 function openStashedPacks(){
   const names = [], defs = getCardDefs(); let n = 0;
-  const fpInv = loadFactionPacks(), had = Object.values(fpInv).some(k=> k > 0) || Object.values(loadFreePacks()).some(k=> (k|0) > 0);
-  if(!had) return 0;
+  const fpInv = loadFactionPacks();
+  if(!stashedPacks()) return 0;
   Object.keys(fpInv).forEach(id=>{ let k = fpInv[id]|0; while(k > 0){ const c = creditFactionPack(id); if(!c) break; k--; n++; c.o.results.forEach(r=> names.push(r.id)); } fpInv[id] = k; });
   saveFactionPacks(fpInv);
   const frInv = loadFreePacks();
@@ -48501,7 +48502,7 @@ function openStashedPacks(){
     showToast(TX('toast.pack-you-had-waiting-opened', {n, s: n===1?'':'s', plural_were: n===1?'was':'were', shown}), 'ok'); }
   return n;
 }
-(function openStashedPacksWhenReady(tries){ setTimeout(()=>{ try{ const defs = getCardDefs(); if(!defs || !Object.keys(defs).length || !packCardPool().length || (!cloudReady && tries < 20)){   if(tries < 40) openStashedPacksWhenReady(tries + 1); return; } openStashedPacks(); }catch(e){ if(tries < 40) openStashedPacksWhenReady(tries + 1); } }, tries ? 1500 : 2500); })(0);
+(function openStashedPacksWhenReady(tries){ setTimeout(()=>{ try{ const defs = getCardDefs(); if(!defs || !Object.keys(defs).length || (!cloudReady && tries < 20) || (stashedPacks() && !packCardPool().length)){   if(tries < 40) openStashedPacksWhenReady(tries + 1); return; } openStashedPacks(); }catch(e){ if(tries < 40) openStashedPacksWhenReady(tries + 1); } }, tries ? 1500 : 2500); })(0);
 function myFactionPackId(){ const f = (typeof loadFactionChoice === 'function') ? loadFactionChoice() : 'otters'; if(f === 'hummingbirds') return 'hummingbird'; if(f === 'both') return (Math.random() < 0.5 ? 'otter' : 'hummingbird'); return 'otter'; }
 function factionPackPool(fp, which){
   const defs = getCardDefs();
