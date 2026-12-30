@@ -2,7 +2,12 @@
 
 **Question:** how do card games and roguelikes pace bosses, and how do they measure whether a fight is too hard or too easy?
 
-**Read status (2026-12-30):** seven web searches by an agent, which sees titles and links only. **None of the pages below has been read yet.** They are listed with the question each should answer; the coordinator fills in the extracts. Nothing in "What it means for us" rests on them.
+**Read status (2026-12-31, coordinator):** two pages read, two seen as search extracts (below); the others are still titles, listed with the question each should answer.
+
+## What the pages say
+- **Slay the Spire's team** logs, for each card, how often it is picked when offered and how often it is in winning decks, and per enemy the average damage players take; for bosses also how often they are beaten. No formula: look for a pattern, turn one knob, look again; weekly patches in Early Access. No target win rate is given. For us: our bench has win rates only; Health lost per fight would show a fight that is won but hurts. https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder
+- **Bots against people** (168 puzzle levels): the bot's pass rate over ALL its runs orders levels as people do (Spearman about 0.80); moves left matched best over the top 15% of its runs. Adding "how well the best runs went" cut the error by about a quarter. For us: the road's win rate is a fair order of difficulty; a second figure (turns left or Health left in the best games) would sharpen it. https://arxiv.org/pdf/2107.12061
+- **The curve:** a saw-tooth, not a ramp: up to a peak, a breather, then higher; a new idea comes in below the level already mastered; new idea plus peak challenge is the classic mid-game spike. https://bugnet.io/blog/difficulty-curves-how-to-get-them-right · https://webiano.digital/knowledge-base/gaming/game-design/difficulty-curve/ (search extracts)
 
 ## Pages to read, best first
 - How the Slay the Spire team balances from run data (talk and article). *Which numbers do they track per enemy: win rate, or Health lost? What sample before they change one?* https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder · https://gamedesign.gg/watch/slay-the-spire-metrics/
