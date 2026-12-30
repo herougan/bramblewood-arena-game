@@ -1002,7 +1002,7 @@
      box (a box gave the eye something to land on even at small size; without one, it needs more
      glyph to grab onto). */
   .ico-shadow{display:inline-block; filter:brightness(.18) saturate(0) drop-shadow(0 0 5px rgba(170,215,255,.85)) drop-shadow(0 0 12px rgba(120,170,255,.45)); animation:wispGlow 3.2s ease-in-out infinite;}
-  @keyframes wispGlow{50%{filter:brightness(.24) saturate(0) drop-shadow(0 0 8px rgba(190,230,255,.95)) drop-shadow(0 0 18px rgba(120,170,255,.6));}}
+  @keyframes wispGlow{50%{opacity:.78;}}
   @media (prefers-reduced-motion: reduce){ .ico-shadow{animation:none;} }
   /* Trigger badges (2026-10-11): ⚡→action. Greyed while the trigger is off (its card is still Waiting); a short spark as it switches on. */
   .ab-trig{display:inline-flex; align-items:center; gap:0; white-space:nowrap;}
@@ -2413,7 +2413,7 @@
   .board-card .card-tile{width:100%; height:100%; box-sizing:border-box; padding:9px 7px 7px; font-size:13.5px; display:flex; flex-direction:column; justify-content:flex-start;}
   .board-card .card-tile .ico{font-size:56px; display:flex; align-items:center; justify-content:center;}
   .board-card .card-tile .nm{font-size:13px; min-height:1.9em; margin:3px 0 2px;}
-  .board-card.raging > .fx-under{box-shadow:0 0 0 4px color-mix(in srgb, var(--rage) 60%, transparent); animation:bwBreathe 1.1s ease-in-out infinite;}
+  .board-card.raging > .fx-under::before{content:''; position:absolute; inset:0; border-radius:inherit; /* a layer of its own: a crowned or invincible unit's glow is the .fx-under itself */ box-shadow:0 0 0 4px color-mix(in srgb, var(--rage) 60%, transparent); animation:bwBreathe 1.1s ease-in-out infinite;}
   /* Bottom-of-page play controls (2026-09-14): the player's own Castle as a compact widget
      to the left of the hand, instead of sitting inline in the board row. The enemy's Castle
      (2026-09-14, per explicit request) is no longer inline in the enemy board row either —
@@ -4169,8 +4169,7 @@
   .ally-hand-fan > .ally-card-back{position:absolute; inset:auto; left:calc(var(--w) * -.5); top:calc(var(--w) * -.7); width:var(--w); height:calc(var(--w) * 1.4); transform-origin:50% 120%; transform:rotate(var(--r)); box-shadow:inset 0 0 0 2px #e7c27a, 0 3px 8px rgba(0,0,0,.4);}
   .ally-trail-dot{position:fixed; z-index:1290; width:9px; height:9px; margin:-4.5px 0 0 -4.5px; border-radius:50%; pointer-events:none; background:radial-gradient(circle, #fff7d6 0 30%, rgba(255,200,90,.85) 45%, transparent 70%); animation:allyTrail .5s ease-out forwards;}
   @keyframes allyTrail{to{opacity:0; transform:scale(.3) translateY(6px);}}
-  .board-card.raid-tele{box-shadow:0 0 0 2px rgba(230,60,50,.85) !important; border-radius:12px;} .board-card.raid-tele > .fx-under{box-shadow:0 0 18px 4px rgba(230,60,50,.45); animation:raidTele 1s ease-in-out infinite;} /* FXLAYER1: glow under the neighbours */
-  @keyframes raidTele{50%{box-shadow:0 0 6px 1px rgba(230,60,50,.25);}}
+  .board-card.raid-tele{box-shadow:0 0 0 2px rgba(230,60,50,.85) !important; border-radius:12px;} .board-card.raid-tele > .fx-under{box-shadow:0 0 18px 4px rgba(230,60,50,.55); animation:bwBreathe 1s ease-in-out infinite;} /* FXLAYER1: glow under the neighbours */
   .battle-log{max-height:210px; overflow-y:auto; display:flex; flex-direction:column; gap:4px; font-size:12.5px;}
   /* 2026-09-25: Battle Log now collapses by default (task #351) so the in-match screen doesn't
      have a permanent log panel eating vertical space and making the layout feel like it's
@@ -5910,17 +5909,17 @@
      request) — but the pre-summon WIDGET below now gets a plainer, explicitly-requested "red
      dotted line, larger border" slot frame instead, wrapped around the real card face rather
      than around a small icon+label box (see leaderWidgetHTML's own comment). */
-  @property --leader-angle{ syntax:'<angle>'; inherits:false; initial-value:0deg; }
-  @keyframes leaderGlowSpin{ to{ --leader-angle:360deg; } }
+  /* 2026-12-31 (LAG5): the ring's colours run round by hue (the graphics side plays that); turning the gradient's angle repainted every leader 60 times a second */
+  @keyframes leaderGlowSpin{from{filter:hue-rotate(0deg);} to{filter:hue-rotate(360deg);}}
   .board-card.is-leader{border-radius:10px;}
   .board-card.is-leader::before{
     content:''; position:absolute; inset:-3px; border-radius:inherit; padding:3px;
-    background:conic-gradient(from var(--leader-angle), #ffd75e, #ff9f4a, #ff5ea8, #b46bff, #5ec8ff, #ffd75e);
+    background:conic-gradient(#ffd75e, #ff9f4a, #ff5ea8, #b46bff, #5ec8ff, #ffd75e);
     -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite:xor; mask-composite:exclude;
     animation:leaderGlowSpin 3.2s linear infinite; pointer-events:none;
-    filter:drop-shadow(0 0 5px rgba(255,180,80,.65));
   }
+  .board-card.is-leader > .fx-under{box-shadow:0 0 9px 3px rgba(255,180,80,.5);}
   /* 2026-09-19 ("the leader itself should just be the card itself but with a red dotted line
      larger border — it's just the slot border, not the card"): the frame sits OUTSIDE the real
      card-tile (padding pushes the dashed line out past the card's own edge, "larger" than the
@@ -6440,7 +6439,7 @@
   .home-tile .home-sub{display:block; font-family:'Nunito', system-ui, sans-serif; font-size:12.5px; font-weight:700; opacity:.96; letter-spacing:0; margin-top:2px; max-width:92%; /* 2026-11-16 (A11Y2): .85 -> .96, 4.2:1 -> over 4.5:1 */ white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .home-play .home-sub{font-size:14px;}
   .home-play.is-rejoin{background:linear-gradient(180deg,#3f8f5a,#22603a) !important; border-color:#9fe0b0 !important; box-shadow:0 0 0 2px rgba(159,224,176,.35), 0 0 22px rgba(80,200,120,.35) !important; animation:rejoinPulse 2.4s ease-in-out infinite;}
-  @keyframes rejoinPulse{50%{box-shadow:0 0 0 3px rgba(159,224,176,.55), 0 0 30px rgba(80,200,120,.5);}}
+  @keyframes rejoinPulse{50%{filter:brightness(1.16);}}
   @media (max-width:560px){ .home-tile .home-sub{white-space:normal; font-size:11px; line-height:1.2;} }
   .home-note{position:absolute; z-index:3; display:flex; flex-direction:column; align-items:flex-start; gap:1px; padding:10px 14px 9px; min-width:128px; border:0; cursor:pointer; text-align:left;
     color:#3b2712; background:linear-gradient(180deg,#f6e8c6,#e7cf98); box-shadow:0 8px 16px rgba(0,0,0,.35), inset 0 0 0 1px rgba(122,86,48,.35); border-radius:4px; transition:transform .18s;}
@@ -6757,7 +6756,7 @@
   .gd-cell.is-planned{box-shadow:0 0 0 2px #ffe7a8 inset; background:rgba(255,231,168,.12);}
   .gd-cell.is-cursed{background:rgba(120,40,160,.25); box-shadow:0 0 0 1px rgba(200,120,255,.6) inset;}
   .gd-cell.is-marked{background:rgba(200,50,30,.28); box-shadow:0 0 0 2px rgba(255,90,60,.8) inset;}
-  @keyframes gdPulse{50%{background:rgba(143,211,108,.28);}}
+  @keyframes gdPulse{50%{filter:brightness(1.35);}}
   @media (prefers-reduced-motion: reduce){ .gd-cell.is-legal{animation:none;} }
   .gd-cell-tag{margin:auto; font:800 13px 'Baloo 2',system-ui,sans-serif; color:rgba(255,255,255,.18);}
   .gd-hover-hand{position:absolute; right:2px; top:1px; font-size:13px; display:none; pointer-events:none;} .gd-cell.has-hover .gd-hover-hand{display:block;}
@@ -8679,11 +8678,11 @@
   @keyframes foilSpin{to{transform:rotate(360deg);}}
 
   /* Molten gold: a warm gold sheen with a glowing rim; liquid gold drips from the top edge and swells. */
-  .card-tile.holo-molten{box-shadow:inset 0 0 0 3px #f0b63a, inset 0 0 14px rgba(255,150,40,.55), 0 0 12px rgba(255,170,60,.45); animation:foilHeat 3.2s ease-in-out infinite;}
+  .card-tile.holo-molten{box-shadow:inset 0 0 0 3px #f0b63a, inset 0 0 14px rgba(255,150,40,.55), 0 0 12px rgba(255,170,60,.45); animation:foilHeat 3.2s ease-in-out var(--sheen-n, 3);}
   .card-tile.holo-molten .holo-layer{background-image:linear-gradient(115deg, #5a2c06 0%, #ffcf5a 22%, #fff3c4 32%, #e38a18 46%, #ffd36a 60%, #fff0b8 70%, #6b360a 100%);
     background-size:300% 300%; background-position:var(--hbx) var(--hby); mix-blend-mode:soft-light; opacity:.95; filter:saturate(1.4);}
   .card-tile.holo-molten .foil-fx i{top:-2px; width:7px; border-radius:0 0 6px 6px; transform-origin:50% 0;
-    background:linear-gradient(90deg, #a35d0c, #ffe7a0 40%, #f0a92a 60%, #8a4a08); box-shadow:0 0 6px rgba(255,170,50,.8); animation:foilDrip 6s ease-in var(--sheen-n, 3) both;}
+    background:linear-gradient(90deg, #a35d0c, #ffe7a0 40%, #f0a92a 60%, #8a4a08); box-shadow:0 0 6px rgba(255,170,50,.8); animation:foilDrip 6s ease-in var(--sheen-n, 2.7) both; /* 2.7: rests while the drop hangs, not after it fell */}
   .card-tile.holo-molten .foil-fx i::after{content:''; position:absolute; left:50%; bottom:-5px; width:10px; height:11px; margin-left:-5px; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
     background:radial-gradient(circle at 35% 40%, #fff6cf, #f3b234 50%, #9a560a); box-shadow:0 0 6px rgba(255,170,50,.8);}
   @keyframes foilDrip{0%{height:2px; opacity:.9;} 70%{height:var(--len, 26px); opacity:1;} 85%{height:calc(var(--len, 26px) + 4px); opacity:1;} 100%{height:calc(var(--len, 26px) + 4px); opacity:0;}}
@@ -8699,7 +8698,7 @@
     background-size:70px 70px; background-color:rgba(200,235,255,.04); filter:drop-shadow(0 0 2px rgba(160,215,255,.95)) drop-shadow(0 0 1px #fff);
     -webkit-mask-image:radial-gradient(circle at 0 0, #000 var(--frost-r), transparent calc(var(--frost-r) + 7%)), radial-gradient(circle at 100% 0, #000 var(--frost-r), transparent calc(var(--frost-r) + 7%)), radial-gradient(circle at 0 100%, #000 var(--frost-r), transparent calc(var(--frost-r) + 7%)), radial-gradient(circle at 100% 100%, #000 var(--frost-r), transparent calc(var(--frost-r) + 7%));
             mask-image:radial-gradient(circle at 0 0, #000 var(--frost-r), transparent calc(var(--frost-r) + 7%)), radial-gradient(circle at 100% 0, #000 var(--frost-r), transparent calc(var(--frost-r) + 7%)), radial-gradient(circle at 0 100%, #000 var(--frost-r), transparent calc(var(--frost-r) + 7%)), radial-gradient(circle at 100% 100%, #000 var(--frost-r), transparent calc(var(--frost-r) + 7%));
-    animation:foilFrost 7s ease-in-out var(--sheen-n, 4) alternate both;}
+    animation:foilFrost 7s ease-in-out var(--sheen-n, 3) alternate both; /* an odd count rests on the full frost */}
   .card-tile.holo-frost{box-shadow:inset 0 0 0 2px rgba(210,235,255,.85), inset 0 0 18px rgba(170,215,255,.45);}
   @keyframes foilFrost{0%{--frost-r:3%;} 100%{--frost-r:25%;}}
 
@@ -9227,7 +9226,7 @@
   #view-stomp .hero-skill.is-locked .hk-ico{font-size:15px; filter:grayscale(1);}
   #view-stomp .hero-skill.is-choose{border:2px dashed var(--accent); background:var(--surface-2); grid-template-areas:"ico lv" "ico name" "ch ch";}
   #view-stomp .hero-skill.is-choose .hk-ico{animation:stompPick 1.8s ease-in-out infinite;}
-  @keyframes stompPick{50%{box-shadow:inset 0 0 0 2px var(--accent), 0 0 12px rgba(255,190,90,.6);}}
+  @keyframes stompPick{50%{filter:brightness(1.3);}}
   #view-stomp .hk-choices{grid-area:ch; margin-top:6px; gap:6px;}
   #view-stomp .hk-choices .btn{display:inline-flex; align-items:center; gap:4px;}
   #view-stomp .stomp-empty{padding:8px 10px; margin:0; font-size:13px; border-radius:10px; background:var(--surface-2); border:1px dashed var(--surface-border);}
@@ -9476,7 +9475,7 @@
   .forge-pips{display:inline-flex; gap:3px;}
   .forge-pips i{width:10px; height:10px; border-radius:2px; background:var(--surface-2); border:1px solid var(--surface-border); transform:rotate(45deg);}
   .forge-pips i.on{background:linear-gradient(135deg,#ffcf6b,#e0882c); border-color:#b86a1e;}
-  .forge-pips i.next{border-color:#ff9b4a; animation:pipPulse 1.2s ease-in-out infinite;}
+  .forge-pips i.next{border-color:#ff9b4a; box-shadow:0 0 6px 2px rgba(255,150,60,.7); animation:bwBreathe 1.2s ease-in-out infinite;}
   /* Limit break (2026-10-12): the 11th pip is a red-gold star-burst; the panel sits above the prestige medals. */
   .forge-pips i.lb{margin-left:6px; width:12px; height:12px; border-color:#c0392b; background:var(--surface-2);}
   .forge-pips i.lb.on{background:linear-gradient(135deg,#ffd36b,#e0452c); border-color:#8e1f12; box-shadow:0 0 8px rgba(224,69,44,.6);}
@@ -9491,7 +9490,6 @@
   .lb-dups.is-full .lb-dupboard{box-shadow:inset 0 2px 4px rgba(0,0,0,.55), 0 0 10px rgba(255,207,107,.7);}
   .lb-dups-label{font-size:.82rem; font-weight:700; color:var(--ink-muted);}
   .forge-lb-btn{background:linear-gradient(135deg,#e0452c,#ffb34a) !important; border-color:#8e1f12 !important;}
-  @keyframes pipPulse{50%{box-shadow:0 0 6px 2px rgba(255,150,60,.7);}}
   .forge-stats{display:flex; justify-content:center; gap:18px; margin-bottom:8px; font:800 18px 'Baloo 2',system-ui,sans-serif; font-variant-numeric:tabular-nums;}
   .forge-stat{display:inline-flex; align-items:baseline; gap:5px;}
   .forge-stat.atk{color:var(--attack);} .forge-stat.hp{color:var(--health);}
@@ -9837,7 +9835,7 @@
   /* Pitch preview on the graveyard (2026-10-05) */
   .discardzone{position:relative;}
   .discardzone.pitch-ready{box-shadow:0 0 0 2px #e9b44c, 0 0 18px rgba(233,180,76,.55) !important; animation:pitchReady 1.1s ease-in-out infinite;}
-  @keyframes pitchReady{50%{box-shadow:0 0 0 3px #ffd56e, 0 0 26px rgba(255,213,110,.75);}}
+  @keyframes pitchReady{50%{filter:brightness(1.22);}}
   .pitch-badge{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) scale(.95); display:flex; flex-direction:column; align-items:center; gap:0;
     padding:6px 14px 7px; border-radius:14px; background:linear-gradient(180deg,#4a3018,#24170a); border:2px solid #e9b44c; color:#ffd56e; white-space:nowrap;
     box-shadow:0 8px 20px rgba(0,0,0,.45); pointer-events:none; z-index:50; transition:transform .15s ease;}
@@ -10023,7 +10021,7 @@
   .board-row > .board-card:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe, .has-evo-stack, .is-crowned, .phase-aura, .tf-gilded, .tf-veteran, .tf-enraged, .tf-matured, .tf-championed, .evo-evolved, .is-blooming, .is-invincible, .is-gladiator-leader, .raid-tele, .tk-subject, .has-revive, .is-cursed, .has-cd1) > :is(.unit-light, .evo-stack, .cd1-tile, .fx-under){z-index:0;}
   .board-card > .fx-under{position:absolute; inset:0; border-radius:10px; pointer-events:none;} /* the glows of a crowned / phase-aura / gilded card (box-shadows on the tile itself, level 1: over the left neighbour) */
   .board-card.is-crowned > .fx-under{box-shadow:0 0 12px 2px rgba(255,200,60,.55);}
-  .board-card.phase-aura > .fx-under{box-shadow:0 0 18px 4px rgba(90,220,110,.55), 0 0 36px 8px rgba(60,200,90,.25); animation:phaseAuraPulse 2.4s ease-in-out infinite;}
+  .board-card.phase-aura > .fx-under{box-shadow:0 0 18px 4px rgba(90,220,110,.55), 0 0 36px 8px rgba(60,200,90,.25); animation:bwBreathe 2.4s ease-in-out infinite;}
   .board-card.tf-on.tf-gilded > .fx-under{box-shadow:0 0 16px 4px rgba(242,182,50,.75); animation:none;}
   .board-card.tf-on.tf-veteran > .fx-under{box-shadow:0 0 12px 3px rgba(190,205,225,.65);} .board-card.tf-on.tf-enraged > .fx-under{box-shadow:0 0 16px 4px rgba(255,60,40,.6);}
   .board-card.tf-on.tf-matured > .fx-under{box-shadow:0 0 12px 3px rgba(150,190,80,.6);} .board-card.tf-on.tf-championed > .fx-under{box-shadow:0 0 14px 3px rgba(214,70,60,.6);}
@@ -10159,7 +10157,7 @@
   /* The raid's clock (2026-10-18): the turn and the limit on the boss's ribbon all fight; the last turn glows. */
   .bf-hp .bf-turn-pill.raid-clock{background:linear-gradient(180deg, #dff4ff, #b9dcef); color:#0f3550; border-color:#4b87ad;}
   .bf-hp .bf-turn-pill.raid-clock.is-last{background:linear-gradient(180deg, #ffe3d6, #f5b49a); color:#5a1b08; border-color:#c4502a; animation:bfTurnPillIn .45s cubic-bezier(.3,1.5,.5,1) both, raidClockPulse 1.4s ease-in-out .5s infinite;}
-  @keyframes raidClockPulse{50%{box-shadow:0 0 0 3px rgba(230,90,50,.35), 0 2px 6px rgba(0,0,0,.4);}}
+  @keyframes raidClockPulse{50%{filter:brightness(1.18);}}
   @media (prefers-reduced-motion: reduce){ .bf-hp .bf-turn-pill.raid-clock.is-last{animation:none;} }
   .next-turn-sign.raid-last-turn{flex-direction:column; gap:6px; text-align:center; color:#ffe2c9; text-shadow:0 0 18px rgba(255,120,60,.75), 0 3px 0 rgba(0,0,0,.6);
     background:radial-gradient(ellipse at center, rgba(0,0,0,.5), transparent 62%);}
@@ -10826,7 +10824,7 @@
   .rank-hex.rank-SSS{filter:drop-shadow(0 0 12px rgba(255,90,60,.9)) drop-shadow(0 0 30px rgba(255,200,80,.7)); animation:sssPulse 1.6s ease-in-out infinite;}
   .rank-hex.rank-SS b, .rank-hex.rank-SSS b{color:#fff; text-shadow:0 2px 0 rgba(120,40,0,.8), 0 0 10px rgba(255,255,255,.6); letter-spacing:-.06em;}
   .rank-hex.rank-SS b{font-size:28px;} .rank-hex.rank-SSS b{font-size:21px;}
-  @keyframes sssPulse{50%{filter:drop-shadow(0 0 16px rgba(255,90,60,1)) drop-shadow(0 0 40px rgba(255,200,80,.85));}}
+  @keyframes sssPulse{50%{scale:1.05;}}
   .conquest-rank-badge.rank-SS{background:linear-gradient(135deg,#ffe27a,#ff9f43); color:#3a1c00;}
   .conquest-rank-badge.rank-SSS{background:linear-gradient(135deg,#ff6b9a,#ffd36e,#ff9f43); color:#3a1000; box-shadow:0 0 10px rgba(255,150,60,.7);}
   .rank-bonus-pill{background:linear-gradient(180deg,#4a3018,#2c1c0c) !important; color:#ffd56e !important; border:1.5px solid #e9b44c !important;}
@@ -11015,8 +11013,7 @@
   .wl-ascent-tower i{display:block; height:10px; border-radius:3px 3px 0 0; background:#62758f; box-shadow:inset 0 -2px 0 rgba(0,0,0,.28);}
   .wl-ascent-tower i:nth-child(1){width:32px;} .wl-ascent-tower i:nth-child(2){width:27px;} .wl-ascent-tower i:nth-child(3){width:22px;} .wl-ascent-tower i:nth-child(4){width:17px;} .wl-ascent-tower i:nth-child(5){width:12px;}
   .wl-ascent-tower i.is-lit{background:linear-gradient(180deg, #fff6d2, #f0c860); box-shadow:0 0 10px 2px rgba(255,214,110,.75);}
-  .wl-ascent-tower i.is-next{background:#9dbde4; animation:wlNextGlow 2.4s ease-in-out infinite;}
-  @keyframes wlNextGlow{50%{background:#d7e8ff; box-shadow:0 0 10px 2px rgba(190,220,255,.6);}}
+  .wl-ascent-tower i.is-next{background:#c9def8; box-shadow:0 0 10px 2px rgba(190,220,255,.6); animation:bwBreathe 2.4s ease-in-out infinite;}
   .wl-ascent-beam{position:absolute; left:50%; bottom:22px; width:4px; height:22px; margin-left:-2px; border-radius:2px; background:linear-gradient(0deg, rgba(255,232,160,.95), rgba(210,232,255,0));
     transform-origin:50% 100%; animation:wlBeam 2.4s ease-out infinite;}
   .wl-ascent.is-top .wl-ascent-beam{bottom:58px; height:16px;}
@@ -11153,7 +11150,6 @@
 
   /* Phase aura (2026-10-10): a unit buffed by night (or day) glows green and leaks drifting spores while it lasts. */
   .board-card.phase-aura > .card-tile, .board-card.phase-aura .fly-body > .card-tile{box-shadow:0 0 0 2px rgba(120,230,120,.85) !important;} /* 2026-12-17 (FXLAYER1): the blur and its pulse moved to .fx-under */
-  @keyframes phaseAuraPulse{50%{box-shadow:0 0 26px 7px rgba(110,240,130,.7), 0 0 48px 12px rgba(60,200,90,.32);}}
   .board-card .phase-spores{position:absolute; inset:-6px; clip-path:inset(-60px 6px -60px 6px); /* FXLAYER1: free upwards, not over the next card */ z-index:5; pointer-events:none; overflow:visible;}
   .board-card .phase-spores i{position:absolute; bottom:12%; width:6px; height:6px; border-radius:50%; background:radial-gradient(circle, #e9ffd0 0%, #7fe07a 55%, rgba(80,200,90,0) 72%); opacity:0; animation:sporeRise 2.6s ease-out infinite;}
   .board-card .phase-spores i:nth-child(1){left:12%; animation-delay:0s;} .board-card .phase-spores i:nth-child(2){left:28%; animation-delay:.4s; width:4px; height:4px;}
@@ -16265,7 +16261,7 @@ html:not([lang|="en"]) .card-tile > .nm .nmt{hyphens:auto; hyphenate-limit-chars
 [data-hq].ui23-feed-slot::after{content:'🍖'; position:absolute; left:50%; top:50%; width:58%; aspect-ratio:3 / 4; translate:-50% -50%; display:grid; place-items:center; font-size:22px; z-index:8; pointer-events:none;
   border:2.5px dashed rgba(255,226,150,.95); border-radius:10px; background:rgba(40,24,8,.45); box-shadow:0 0 14px rgba(255,200,90,.55); animation:ui23SlotIn .35s ease-out both, ui23SlotPulse 1.4s ease-in-out .35s infinite;}
 @keyframes ui23SlotIn{from{opacity:0; scale:.85;} to{opacity:1; scale:1;}}
-@keyframes ui23SlotPulse{50%{box-shadow:0 0 22px rgba(255,210,110,.85);}}
+@keyframes ui23SlotPulse{50%{filter:brightness(1.35);}}
 @media (prefers-reduced-motion: reduce){ [data-hq].ui23-feed-slot::after{animation:none;} }
 /* #27 ss5: a won card's description opened above it, inside the fan's scroll box, and was cut off; in the fan it opens over the card's lower half */
 .rw-panel .res3-fan [data-tip]:hover::after, .rw-panel .res3-fan [data-tip]:focus-visible::after{bottom:8px; max-width:calc(100% - 8px); font-size:11.5px; padding:6px 8px;}

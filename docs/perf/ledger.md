@@ -41,10 +41,10 @@ Last 24 h, edge log, one account in Admin Mode. Per-call table: `docs/perf/serve
 |---|---|---|---|---|---|
 | C1 | Script that runs in the first 9 s | 36% of 11 MB | see A1 | OPT5 | |
 | C2 | Loader walks every style rule for two addresses | about 280 ms at 4x (PERF6 note) | gone | OPT3 | gone |
-| C3 | Timers and loops when nothing moves | main thread busy per second at rest (390 px, 4x): fight 200-370 ms, Shop 378, Nest 219, Codex 184, deck 140, Home 123, village 116, map 681 | nothing may ask for frames at rest | LAG4 | fight 12-16, Shop 30, Nest 19, Codex 20, deck 19, village 65, Home 110; the map: see the row below |
+| C3 | Timers and loops when nothing moves | main thread busy per second at rest (390 px, 4x): fight 200-370 ms, Shop 378, Nest 219, Codex 184, deck 140, Home 123, village 116, map 681 | nothing may ask for frames at rest | LAG4 | fight 12-16, Shop 30, Nest 19, Codex 20, deck 19, village 65, Home 105, the map 515 (LAG5: its animations cost nothing now, the rest is two painted canvases, drawn by the processor in this test and by the graphics side on a phone) |
 | C4 | Fight: what one change restyles | a card's step 7 elements, the hand's place 590, a node added inside a card 27 | the change alone | LAG4 | 1, the hand's row, 25 (the count rules `.board-row:has(> :nth-child(n))` look at every card: open) |
 | C5 | Fight and map redraw everything | a played card redraws the match (685 elements, 740 ms at 4x) | only what changed (O14) | open | |
-| C6 | Endless animations on the main thread | 47 | opacity / transform, or three times and rest | LAG4 | 6, all of them moments |
+| C6 | Endless animations on the main thread | 63 | opacity / transform, or three times and rest | LAG4 | 6, all of them moments |
 | C7 | AVIF for the paintings | 24 paintings, equal likeness (SSIM .991): 18% smaller, 20x slower to encode, heavier to decode | not worth it | | |
 
 ## D. Database (advisors 2026-12-30)

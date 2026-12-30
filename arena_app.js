@@ -6090,12 +6090,14 @@ const SoundKit = (()=>{
       warmNext(); };
     // the long cues' buffers are baked ahead, one an idle moment, so the fight's end never waits on them
     const idle = f=> typeof requestIdleCallback === 'function' ? requestIdleCallback(f, {timeout: 4000}) : setTimeout(f, 800);
-    const warmNext = ()=>{ const fn = WARM.shift(); if(!fn || BUS !== b) return; const go = ()=> idle(()=>{ if(typeof StoryUI !== 'undefined' && StoryUI.staging && StoryUI.staging()) return void setTimeout(go, 1000); /* 2026-12-25 (STORY2): never inside a story scene: a bake of up to 25 ms fell in its opening frames */ warming = true; try{ fn(); }catch(e){} finally{ warming = false; } warmNext(); }); go(); };
+    const warmNext = ()=>{ if(BUS !== b || !bakeQ.length && !WARM.length) return; const go = ()=> idle(dl=>{ if(typeof StoryUI !== 'undefined' && StoryUI.staging && StoryUI.staging()) return void setTimeout(go, 1000); /* 2026-12-25 (STORY2): never inside a story scene: a bake of up to 25 ms fell in its opening frames */
+      do{ if(bakeQ.length){ const [k, make] = bakeQ.shift(); try{ bakedBuf(c, k, make); }catch(e){} } else { warming = true; try{ WARM.shift()(); }catch(e){} finally{ warming = false; } } }while((bakeQ.length || WARM.length) && dl && dl.timeRemaining && dl.timeRemaining() > 8);
+      warmNext(); }); go(); };
     idle(mk);
     return b;
   }
   // the big moments dip the ambience to `keep` (the music less) for holdMs, then ease back
-  function duckBus(keep, holdMs){ const b = BUS; if(!b) return; const t = b.c.currentTime, hold = (holdMs || 300) / 1000;
+  function duckBus(keep, holdMs){ const b = BUS; if(!b || warming) return; const t = b.c.currentTime, hold = (holdMs || 300) / 1000;
     [[b.amb, keep], [b.music, Math.min(1, keep + 0.3)]].forEach(([g, k])=>{ try{ g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(k, t, 0.03); g.gain.setTargetAtTime(1, t + hold, 0.3); }catch(e){} }); }
   function acRaw(){ if(!ctx){ try{ ctx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ ctx=null; } } return ctx; }
   // 2026-11-07 (package UI27 #15, owner 08:54: "No effects or sounds while the tab is out of focus (they pile up and play at once on return)"): every
@@ -6142,7 +6144,7 @@ const SoundKit = (()=>{
   // 2026-12-07 (package SFX1207): the cue being played (cueGate sets it): its pitch / timing offset, reverb send and nodes. A cue built
   // outside SoundKit (FX.H, FX.V from SoundKit.prim) gets one pitch offset per burst of calls instead.
   let cue = null, burstAt = -1e9, burstJ = 1;
-  const JITTER = 0.025;
+  const JITTER = 0.025, CUE_JITTER = {hitAt: 0.08};
   function burstJitter(){ const now = Date.now(); if(now - burstAt > 4) burstJ = 1 + (Math.random() * 2 - 1) * JITTER; burstAt = now; return burstJ; }
   const ENV_FLOOR = 0.0001;
   // the old automation's shape: 0.0001 -> peak (exponential) over `att`, then -> 0.0001 (exponential) at `dur`, silent after
@@ -6165,11 +6167,12 @@ const SoundKit = (()=>{
   function bakedBuf(c, key, make){
     let b = BAKED.get(key);
     if(b && b.sampleRate === c.sampleRate){ BAKED.delete(key); BAKED.set(key, b); return b; }
+    if(warming){ bakeQ.push([key, make]); return null; } // 2026-12-31 (LAG5): a warmed cue is baked one buffer an idle moment (warmNext); a whole cue was up to 21 ms, a long task on a weak phone
     const r = make(); b = c.createBuffer(1, r.len, c.sampleRate); b.getChannelData(0).set(r.d);
     BAKED.set(key, b); if(BAKED.size > BAKED_MAX) BAKED.delete(BAKED.keys().next().value);
     return b;
   }
-  let warming = false, WARM = []; // 2026-12-07 (SFX1207): while warming a cue only bakes its buffers (busOf)
+  let warming = false, WARM = [], bakeQ = []; // 2026-12-07 (SFX1207): while warming a cue only bakes its buffers (busOf)
   function playBuf(c, buf, gain, delay){ // one cue's buffer, played through a static gain (fire and forget)
     if(warming) return;
     const src = c.createBufferSource(); src.buffer = buf;
@@ -6221,7 +6224,9 @@ const SoundKit = (()=>{
     o = o || {};
     if(sfxVolume<=0) return;
     const c = ac(); if(!c) return;
-    const key = 'n' + dur + '|' + (o.type || 'bandpass') + '|' + (o.q || 1) + '|' + (o.freq || 1200) + '|' + (o.freqEnd || '') + '|' + o.attack + '|' + (o.crackle || 0) + '|' + (fnoiseTake = (fnoiseTake + 1) % 2);
+    const base = 'n' + dur + '|' + (o.type || 'bandpass') + '|' + (o.q || 1) + '|' + (o.freq || 1200) + '|' + (o.freqEnd || '') + '|' + o.attack + '|' + (o.crackle || 0) + '|';
+    if(warming){ [0, 1].forEach(t=> bakedBuf(c, base + t, ()=> fnoiseBuf(c, dur, o))); return; } // both takes
+    const key = base + (fnoiseTake = (fnoiseTake + 1) % 2);
     playBuf(c, bakedBuf(c, key, ()=> fnoiseBuf(c, dur, o)), Math.max(0.0002, gainPeak*sfxVolume), o.delay || 0);
   }
   function fnoiseBuf(c, dur, o){
@@ -6400,13 +6405,13 @@ const SoundKit = (()=>{
     // ≥4-damage layer had anything up high (its 2.6 kHz crackle), so only big hits were heard. Every hit now also gets a short
     // mid-range "thwack" (a 1.1-2.4 kHz band-passed snap and a quick 620→300 Hz knock), a little louder on bigger hits.
     hitAt(dmg, heavy){
-      const j = 0.92 + Math.floor(Math.random()*9)*0.02; // 2026-11-13 (package PERF5): the ±8% pitch jitter in 2% steps, so its baked buffers are reused (BAKED)
-      fnoise(0.09, 0.14, {type:'lowpass', freq:1400*j, freqEnd:260, q:1.2, attack:0.002});
-      sweep(210*j, 120*j, 0.08, 'triangle', 0.09);
-      fnoise(0.055, Math.min(0.2, 0.13 + Math.max(0, dmg||0)*0.006), {type:'bandpass', freq:2400*j, freqEnd:1100*j, q:1.4, attack:0.001});
-      sweep(620*j, 300*j, 0.05, 'triangle', 0.07);
+      // 2026-12-31 (LAG5): the ±8% pitch jitter is the cue's playback rate (CUE_JITTER), so a hit is one set of buffers, baked before the first fight; nine pitches baked one by one on impact (16 ms for a hit on the castle)
+      fnoise(0.09, 0.14, {type:'lowpass', freq:1400, freqEnd:260, q:1.2, attack:0.002});
+      sweep(210, 120, 0.08, 'triangle', 0.09);
+      fnoise(0.055, Math.min(0.2, 0.13 + Math.max(0, dmg||0)*0.006), {type:'bandpass', freq:2400, freqEnd:1100, q:1.4, attack:0.001});
+      sweep(620, 300, 0.05, 'triangle', 0.07);
       if(heavy || dmg >= 4){
-        sweep(95*j, 42, 0.26, 'sine', 0.16, 0.01);
+        sweep(95, 42, 0.26, 'sine', 0.16, 0.01);
         fnoise(0.05, 0.10, {type:'highpass', freq:2600, attack:0.001, crackle:0.08, delay:0.005});
       }
       // 2026-12-07 (package SFX1207): a castle hit is a stone thud, a dust burst and a few settling stones; heavy blows dip the ambience
@@ -7152,7 +7157,7 @@ const SoundKit = (()=>{
       const c = ctx;
       if(c){ const t = c.currentTime; for(let i = live.length - 1; i >= 0; i--) if(live[i].end <= t) live.splice(i, 1);
         while(live.length >= (reducedSound ? CUE_CAP_REDUCED : CUE_CAP)){ const old = live.shift(); old.nodes.forEach(n=>{ try{ n.stop(); }catch(e){} activeNodes.delete(n); }); stats.stolen++; } }
-      const k = cue = {name, j: 1 + (Math.random() * 2 - 1) * JITTER, dt: Math.random() * 0.008, verb: VERB[name] || 0, amb: AMB.has(name), nodes: [], end: 0};
+      const k = cue = {name, j: 1 + (Math.random() * 2 - 1) * (CUE_JITTER[name] || JITTER), dt: Math.random() * 0.008, verb: VERB[name] || 0, amb: AMB.has(name), nodes: [], end: 0};
       try{ return fn.apply(this, a); }
       finally{ cue = null;
         if(k.nodes.length){ if(!k.end && c) k.end = c.currentTime + 1; live.push(k); stats.cues++; stats.peakLive = Math.max(stats.peakLive, live.length); if(DUCK[name]) duckBus(DUCK[name][0], DUCK[name][1]); } }
@@ -7164,6 +7169,8 @@ const SoundKit = (()=>{
   WARM.push(()=>{ K.pickup(); K.cardFlip(); K.cardFlip(); }, ()=>{ K.pageTurn(); K.pageTurn(); K.newCard(); K.newCard(); }, ()=>{ K.packReveal(0); K.packReveal(5); K.packReveal(8); K.packReveal(8); },
     ()=>{ K.packReveal(12); K.packReveal(12); K.rareRise(false); K.rareRise(false); K.unlockChime(); });
   WARM.unshift(()=>{ K.storyLetterbox(false); K.storyLetterbox(false); K.storyLetterbox(true); K.storyLetterbox(true); K.bossRumble(); K.bossRumble(); K.storyArrive(); K.storyArrive(); }); // 2026-12-17 (STORY1-STAGE): the stage's cues bake their buffers while idle, so the first stage opens fast (twice each, as LAG1); 2026-12-25 (STORY2): first in line, a scene can come before any fight ends
+  // 2026-12-31 (LAG5): then what the first turns of a fight play (measured on Maps 1, 10 and 20), the castle's hit first
+  WARM.splice(1, 0, ()=>{ curHQ = true; try{ K.hitAt(4, true); }finally{ curHQ = false; } }, ()=>{ K.hitAt(2, false); K.boomerangWhirr(); K.death(); }, ()=>{ K.riffle(); K.growthSwell(); K.dodge(); K.clang(); K.gold(); K.finalBlow(); });
   Object.keys(K).forEach(n=>{ if(typeof K[n] === 'function' && !NOT_CUES.has(n)) K[n] = cueGate(n, K[n]); });
   return new Proxy(K, {set(t, n, v){ t[n] = typeof v === 'function' && !NOT_CUES.has(n) && !v.__gated ? Object.assign(cueGate(n, v), {__gated: true}) : v; return true; }});
 })();
@@ -45031,6 +45038,7 @@ function renderMatchUI(){
   { const inn = keptFx.length && document.getElementById('battlefieldInner'); if(inn) keptFx.forEach(h=> inn.appendChild(h)); } // FX9 #6
   if(m.over) battleNoticeClear(); else if(BN.cur) bnHost(); // 2026-11-16 (package UX6): the lane is cleared when the fight is decided; a redraw carries a showing notice to the new board
   renderBoard();
+  ui53PlatesOn(); // 2026-12-31 (LAG5): rows kept over a full redraw stand in a new board layer, and nothing else tells the plates
   BOARD_ROW_IDS.forEach(id=>{ const el = document.getElementById(id); if(el) el.__bwMatch = m; }); // 2026-10-23 (package UI4): which match drew these rows
   syncWindField(m); // 2026-10-15: the wind layer survives the repaint
   try{ fxHook('matchUI', m); }catch(e){} try{ rainSync(m); }catch(e){} // 2026-12-17 (RAINFX1): the one rain layer

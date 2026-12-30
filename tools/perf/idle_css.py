@@ -30,8 +30,8 @@ def scan():
                 if p not in GOOD: bad.add(p)
             vals = {}  # a property that keeps one value does not animate
             for p, v in re.findall(r"([a-z-]+)\s*:\s*([^;{}]+)", b): vals.setdefault(p, set()).add(v.strip())
-            stops = len(re.findall(r"\{", b))
-            bad = {p for p in bad if len(vals[p]) > 1 or len(re.findall(r"(?<![\w-])" + p + r"\s*:", b)) < stops}
+            stops = len(re.findall(r"\{", b)); ends = " ".join(re.findall(r"([^{}]*)\{", b)); open_ = not re.search(r"\b0%|\bfrom\b", ends) or not re.search(r"\b100%|\bto\b", ends)  # a missing first or last stop is the element's own value
+            bad = {p for p in bad if open_ or len(vals[p]) > 1 or len(re.findall(r"(?<![\w-])" + p + r"\s*:", b)) < stops}
             kf.setdefault(m.group(1), set()).update(bad)
         for m in re.finditer(r"(?<![\w-])animation(?:-name)?\s*:\s*([^;}\n]+)", s):
             a = m.group(1); o = s.rfind("{", 0, m.start()); c = s.find("}", m.start())

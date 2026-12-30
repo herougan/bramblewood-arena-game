@@ -3013,7 +3013,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '8e60921723b9', BUILD_CARD_HASH = '5115df05c904fe28ddf75e17797591f9beb5e8d01e1884921a5038820bea31ba';
+const BUILD_ID = 'b0026283f74a', BUILD_CARD_HASH = '5115df05c904fe28ddf75e17797591f9beb5e8d01e1884921a5038820bea31ba';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -4076,11 +4076,13 @@ const SoundKit = (()=>{
       const v = c.createConvolver(); v.buffer = buf; const wet = c.createGain(); wet.gain.value = 0.5; v.connect(wet); wet.connect(master); b.verb = v; }catch(e){}
       warmNext(); };
     const idle = f=> typeof requestIdleCallback === 'function' ? requestIdleCallback(f, {timeout: 4000}) : setTimeout(f, 800);
-    const warmNext = ()=>{ const fn = WARM.shift(); if(!fn || BUS !== b) return; const go = ()=> idle(()=>{ if(typeof StoryUI !== 'undefined' && StoryUI.staging && StoryUI.staging()) return void setTimeout(go, 1000);   warming = true; try{ fn(); }catch(e){} finally{ warming = false; } warmNext(); }); go(); };
+    const warmNext = ()=>{ if(BUS !== b || !bakeQ.length && !WARM.length) return; const go = ()=> idle(dl=>{ if(typeof StoryUI !== 'undefined' && StoryUI.staging && StoryUI.staging()) return void setTimeout(go, 1000);
+      do{ if(bakeQ.length){ const [k, make] = bakeQ.shift(); try{ bakedBuf(c, k, make); }catch(e){} } else { warming = true; try{ WARM.shift()(); }catch(e){} finally{ warming = false; } } }while((bakeQ.length || WARM.length) && dl && dl.timeRemaining && dl.timeRemaining() > 8);
+      warmNext(); }); go(); };
     idle(mk);
     return b;
   }
-  function duckBus(keep, holdMs){ const b = BUS; if(!b) return; const t = b.c.currentTime, hold = (holdMs || 300) / 1000;
+  function duckBus(keep, holdMs){ const b = BUS; if(!b || warming) return; const t = b.c.currentTime, hold = (holdMs || 300) / 1000;
     [[b.amb, keep], [b.music, Math.min(1, keep + 0.3)]].forEach(([g, k])=>{ try{ g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(k, t, 0.03); g.gain.setTargetAtTime(1, t + hold, 0.3); }catch(e){} }); }
   function acRaw(){ if(!ctx){ try{ ctx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ ctx=null; } } return ctx; }
   function ac(){ return ui27Away() || masterVolume <= 0 ? null : acRaw(); }
@@ -4098,7 +4100,7 @@ const SoundKit = (()=>{
     if(cue){ cue.nodes.push(node); cue.end = Math.max(cue.end, end || 0); }
   }
   let cue = null, burstAt = -1e9, burstJ = 1;
-  const JITTER = 0.025;
+  const JITTER = 0.025, CUE_JITTER = {hitAt: 0.08};
   function burstJitter(){ const now = Date.now(); if(now - burstAt > 4) burstJ = 1 + (Math.random() * 2 - 1) * JITTER; burstAt = now; return burstJ; }
   const ENV_FLOOR = 0.0001;
   function envAt(t, att, dur, peak){
@@ -4117,11 +4119,12 @@ const SoundKit = (()=>{
   function bakedBuf(c, key, make){
     let b = BAKED.get(key);
     if(b && b.sampleRate === c.sampleRate){ BAKED.delete(key); BAKED.set(key, b); return b; }
+    if(warming){ bakeQ.push([key, make]); return null; }
     const r = make(); b = c.createBuffer(1, r.len, c.sampleRate); b.getChannelData(0).set(r.d);
     BAKED.set(key, b); if(BAKED.size > BAKED_MAX) BAKED.delete(BAKED.keys().next().value);
     return b;
   }
-  let warming = false, WARM = [];
+  let warming = false, WARM = [], bakeQ = [];
   function playBuf(c, buf, gain, delay){
     if(warming) return;
     const src = c.createBufferSource(); src.buffer = buf;
@@ -4166,7 +4169,9 @@ const SoundKit = (()=>{
     o = o || {};
     if(sfxVolume<=0) return;
     const c = ac(); if(!c) return;
-    const key = 'n' + dur + '|' + (o.type || 'bandpass') + '|' + (o.q || 1) + '|' + (o.freq || 1200) + '|' + (o.freqEnd || '') + '|' + o.attack + '|' + (o.crackle || 0) + '|' + (fnoiseTake = (fnoiseTake + 1) % 2);
+    const base = 'n' + dur + '|' + (o.type || 'bandpass') + '|' + (o.q || 1) + '|' + (o.freq || 1200) + '|' + (o.freqEnd || '') + '|' + o.attack + '|' + (o.crackle || 0) + '|';
+    if(warming){ [0, 1].forEach(t=> bakedBuf(c, base + t, ()=> fnoiseBuf(c, dur, o))); return; }
+    const key = base + (fnoiseTake = (fnoiseTake + 1) % 2);
     playBuf(c, bakedBuf(c, key, ()=> fnoiseBuf(c, dur, o)), Math.max(0.0002, gainPeak*sfxVolume), o.delay || 0);
   }
   function fnoiseBuf(c, dur, o){
@@ -4307,13 +4312,12 @@ const SoundKit = (()=>{
     defeat(){ sweep(196, 174.6, 1.4, 'triangle', 0.05); sweep(147, 131, 1.6, 'sine', 0.05, 0.1); swell(98, 1.8, 'sine', 0.05, 0.2, 0.4);
       fnoise(1.2, 0.022, {type:'lowpass', freq:600, freqEnd:200, attack:0.4}); },
     hitAt(dmg, heavy){
-      const j = 0.92 + Math.floor(Math.random()*9)*0.02;
-      fnoise(0.09, 0.14, {type:'lowpass', freq:1400*j, freqEnd:260, q:1.2, attack:0.002});
-      sweep(210*j, 120*j, 0.08, 'triangle', 0.09);
-      fnoise(0.055, Math.min(0.2, 0.13 + Math.max(0, dmg||0)*0.006), {type:'bandpass', freq:2400*j, freqEnd:1100*j, q:1.4, attack:0.001});
-      sweep(620*j, 300*j, 0.05, 'triangle', 0.07);
+      fnoise(0.09, 0.14, {type:'lowpass', freq:1400, freqEnd:260, q:1.2, attack:0.002});
+      sweep(210, 120, 0.08, 'triangle', 0.09);
+      fnoise(0.055, Math.min(0.2, 0.13 + Math.max(0, dmg||0)*0.006), {type:'bandpass', freq:2400, freqEnd:1100, q:1.4, attack:0.001});
+      sweep(620, 300, 0.05, 'triangle', 0.07);
       if(heavy || dmg >= 4){
-        sweep(95*j, 42, 0.26, 'sine', 0.16, 0.01);
+        sweep(95, 42, 0.26, 'sine', 0.16, 0.01);
         fnoise(0.05, 0.10, {type:'highpass', freq:2600, attack:0.001, crackle:0.08, delay:0.005});
       }
       if(curHQ){ fnoise(0.34, 0.12, {type:'lowpass', freq:520, freqEnd:80, attack:0.003}); sweep(78, 34, 0.38, 'sine', 0.13, 0.01);
@@ -4804,7 +4808,7 @@ const SoundKit = (()=>{
       const c = ctx;
       if(c){ const t = c.currentTime; for(let i = live.length - 1; i >= 0; i--) if(live[i].end <= t) live.splice(i, 1);
         while(live.length >= (reducedSound ? CUE_CAP_REDUCED : CUE_CAP)){ const old = live.shift(); old.nodes.forEach(n=>{ try{ n.stop(); }catch(e){} activeNodes.delete(n); }); stats.stolen++; } }
-      const k = cue = {name, j: 1 + (Math.random() * 2 - 1) * JITTER, dt: Math.random() * 0.008, verb: VERB[name] || 0, amb: AMB.has(name), nodes: [], end: 0};
+      const k = cue = {name, j: 1 + (Math.random() * 2 - 1) * (CUE_JITTER[name] || JITTER), dt: Math.random() * 0.008, verb: VERB[name] || 0, amb: AMB.has(name), nodes: [], end: 0};
       try{ return fn.apply(this, a); }
       finally{ cue = null;
         if(k.nodes.length){ if(!k.end && c) k.end = c.currentTime + 1; live.push(k); stats.cues++; stats.peakLive = Math.max(stats.peakLive, live.length); if(DUCK[name]) duckBus(DUCK[name][0], DUCK[name][1]); } }
@@ -4814,6 +4818,7 @@ const SoundKit = (()=>{
   WARM.push(()=>{ K.pickup(); K.cardFlip(); K.cardFlip(); }, ()=>{ K.pageTurn(); K.pageTurn(); K.newCard(); K.newCard(); }, ()=>{ K.packReveal(0); K.packReveal(5); K.packReveal(8); K.packReveal(8); },
     ()=>{ K.packReveal(12); K.packReveal(12); K.rareRise(false); K.rareRise(false); K.unlockChime(); });
   WARM.unshift(()=>{ K.storyLetterbox(false); K.storyLetterbox(false); K.storyLetterbox(true); K.storyLetterbox(true); K.bossRumble(); K.bossRumble(); K.storyArrive(); K.storyArrive(); });
+  WARM.splice(1, 0, ()=>{ curHQ = true; try{ K.hitAt(4, true); }finally{ curHQ = false; } }, ()=>{ K.hitAt(2, false); K.boomerangWhirr(); K.death(); }, ()=>{ K.riffle(); K.growthSwell(); K.dodge(); K.clang(); K.gold(); K.finalBlow(); });
   Object.keys(K).forEach(n=>{ if(typeof K[n] === 'function' && !NOT_CUES.has(n)) K[n] = cueGate(n, K[n]); });
   return new Proxy(K, {set(t, n, v){ t[n] = typeof v === 'function' && !NOT_CUES.has(n) && !v.__gated ? Object.assign(cueGate(n, v), {__gated: true}) : v; return true; }});
 })();
@@ -30895,6 +30900,7 @@ function renderMatchUI(){
   { const inn = keptFx.length && document.getElementById('battlefieldInner'); if(inn) keptFx.forEach(h=> inn.appendChild(h)); }
   if(m.over) battleNoticeClear(); else if(BN.cur) bnHost();
   renderBoard();
+  ui53PlatesOn();
   BOARD_ROW_IDS.forEach(id=>{ const el = document.getElementById(id); if(el) el.__bwMatch = m; });
   syncWindField(m);
   try{ fxHook('matchUI', m); }catch(e){} try{ rainSync(m); }catch(e){}

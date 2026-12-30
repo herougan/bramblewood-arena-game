@@ -40,7 +40,10 @@ ok(/bwDrawSoon\(ambLoop\)/.test(rd('bramblewood-fx-e.js')), 'the map\'s air draw
 { const OK = {ctShimmerSweep: 'only under the pointer', evoTargetPulse: 'only while an Evolve card is held', fxdStatic: 'a moment of the pack opener', rarityBandDrift: 'the band itself plays three times (its list also names foilRingShift)', sfxHaze: 'a moment of a hit', ssFrame: 'the Stomping Grounds sprites'};
   const got = require('child_process').execFileSync('python3', [path.join(__dirname, '../tools/perf/idle_css.py')], {encoding: 'utf8'}).split('\n').filter(l=> /^\w/.test(l) && !/^\d/.test(l)).map(l=> l.split(/\s/)[0]);
   const extra = got.filter(k=> !OK[k]); ok(!extra.length, 'no other endless animation runs on the main thread' + (extra.length ? ': ' + extra.join(', ') + ' (put the bright state on a ::before and animate its opacity, or play it var(--sheen-n, 3) times)' : ''));
+  ok(/\.board-card\.raging > \.fx-under::before\{/.test(T), 'the Rage ring is a layer of its own: a crowned or invincible unit keeps it');
   ok(/\.card-tile:hover, \.hero-card-big, \.card-pop-visual, \.card-detail-card\{--sheen-n:infinite;\}/.test(T), 'a card\'s shine goes on under the pointer and on the large card'); }
 // 6. the pills are written when they change, not every second
 { const f = new Function(A.slice(A.indexOf('function htmlOnce('), A.indexOf('\n', A.indexOf('function htmlOnce('))) + '; return htmlOnce;')(); let w = 0; const el = {set innerHTML(v){ w++; }}; f(el, 'a'); f(el, 'a'); f(null, 'a'); f(el, 'b'); ok(w === 2 && !/innerHTML *!== *(html|h)\b/.test(noCom(A)), 'htmlOnce writes the same markup once'); }
+// 7. sounds (LAG5): a warmed cue goes into the queue, one buffer an idle moment, both noise takes; the castle's hit is warmed
+ok(/if\(warming\)\{ bakeQ\.push\(\[key, make\]\); return null; \}/.test(A) && /if\(warming\)\{ \[0, 1\]\.forEach\(t=> bakedBuf\(c, base \+ t/.test(A) && /curHQ = true; try\{ K\.hitAt\(4, true\); \}finally\{ curHQ = false; \}/.test(A), 'the first hits of a fight find their sounds baked');
 console.log(fail ? `lag4: ${fail} of ${n} FAILED` : `lag4: all ${n} checks passed`); process.exit(fail ? 1 : 0);

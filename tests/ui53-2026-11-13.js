@@ -27,6 +27,7 @@ ok(/const og = pop\.querySelector\('\.live-status-gloss'\), g = ui53StatusHTML\(
 // 2 Guardian plates follow the tile
 ok(/function ui53PlatesOn\(\)/.test(app) && /new MutationObserver\(l=>\{ for\(const r of l\) ui53Plate\(r\.target\); \}\)/.test(app) && /gp\.style\.transform = v/.test(app), 'a change of the tile\'s style copies its transform onto the plates (2026-12-31, LAG4: was a GSAP tick)');
 ok(/if\(guards\) ui53PlatesOn\(\);/.test(app), 'the follower starts when a Guardian is drawn');
+ok(/renderBoard\(\);\n  ui53PlatesOn\(\);/.test(app.slice(app.indexOf('function renderMatchUI(){'))), 'and after a full redraw, which may keep the old rows in a new board layer (2026-12-31, LAG5)');
 { const src = app.match(/function ui53Plate\([\s\S]*?\n(?=function ui53PlatesOn)/)[0], cl = (...c)=> ({contains: x=> c.includes(x)});
   const plates = {style: {transform: ''}, classList: cl('guard-plates')}, card = {children: [plates]}, tile = {style: {transform: 'translate(0px, -15px) scale(1.06)'}, classList: cl('card-tile'), closest: q=> q === '.board-card.has-guard' ? card : null};
   const fn = new Function(src + '; return ui53Plate;')();
