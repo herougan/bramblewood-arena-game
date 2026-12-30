@@ -1,7 +1,7 @@
 ---
 name: card-data-editor
 description: Use for Bramblewood Arena card data and content edits from a clear spec - new cards, stat or skill edits, rarity moves, map card pools, skirmish rewards and decks, folding live Supabase card_overrides / hub edits back into canonical/cards.json, and the card names and texts that go with them. Not for new mechanics (engine-architect) or win-rate tuning (balance-analyst).
-tools: Read, Edit, Write, Grep, Glob, Bash, mcp__Supabase__execute_sql, WebSearch, WebFetch
+tools: Read, Edit, Write, Grep, Glob, Bash, mcp__Supabase__execute_sql, WebSearch
 model: sonnet
 ---
 

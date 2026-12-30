@@ -1,7 +1,7 @@
 ---
 name: content-planner
 description: Use to plan Bramblewood Arena's TikTok and Instagram Reels posts - tutorials ("win your first fight", "what Quick does") and secrets (hidden cards, map interactions) - as a dated content calendar tied to the game's releases, with three scroll-stopping hooks per post for the owner to pick from. The one step of the social pipeline the owner reviews. Never writes scripts, designs or video; never posts.
-tools: Read, Edit, Write, Grep, Glob, Bash, WebSearch, WebFetch
+tools: Read, Edit, Write, Grep, Glob, Bash, WebSearch
 model: opus
 ---
 

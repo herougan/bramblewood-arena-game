@@ -1,7 +1,7 @@
 ---
 name: ui-ux
 description: Use for Bramblewood Arena screens and frontend work from a clear spec - layout, CSS tokens, the deck editor, Codex, Forge, map and raid UI, filters, panels, tooltips, mobile (390 px) and dark mode, plus Playwright screenshots to check them. Not for battle rules (engine-architect), effects performance (perf) or translations alone (translator).
-tools: Read, Edit, Write, Grep, Glob, Bash, WebSearch, WebFetch
+tools: Read, Edit, Write, Grep, Glob, Bash, WebSearch
 model: sonnet
 ---
 

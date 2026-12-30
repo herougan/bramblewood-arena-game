@@ -1,0 +1,30 @@
+# A village as the main menu
+
+**Question:** how do games use a town as their menu, when do its places open, and how is a pixel scene built from pieces without seams?
+
+## What we found (read 2026-12-30, search extracts; open the pages for more)
+- Hearthstone Mercenaries: the Village is the hub and the first screen of the mode; it looks like a pop-up book. The Workshop is the only place at first, the rest are empty plots built from there. https://hearthstone.blizzard.com/en-us/blog/23707669/ · https://hearthstone.wiki.gg/wiki/Mercenaries/Village · https://hearthstone.wiki.gg/wiki/Mercenaries/Workshop
+- Its upgrades are permanent, so the player watches the village grow; an upgrade changes the building's look and what it does. https://www.hearthpwn.com/news/8527-tour-the-mercenaries-village-and-collection
+- Basic buildings are free; some gates cost Gold (PvP 100, task slots 200 and 400, Heroic 200: 900 in all). https://www.hearthstonetopdecks.com/hearthstone-mercenaries-village-guide/
+- Darkest Dungeon: the Hamlet starts squalid and is restored with things brought home from the dungeons; it is where you prepare the next trip, not only a menu. https://darkestdungeon.fandom.com (Hamlet) · https://www.theregister.com/2019/07/26/darkest_dungeon/
+- The sequel dropped the hamlet; its absence is a complaint players name. https://steamcommunity.com/app/1940340/discussions/0/3830918083267104058
+- Pixel scenes: one pixel size for everything; mixed sizes in one picture look wrong at once. https://www.moddb.com/features/guard-duty-a-development-retrospective-dev-diary-4 · https://www.sprite-ai.art/blog/pixel-art-backgrounds
+- One light source for the whole scene, chosen before any object. https://www.adobe.com/uk/products/firefly/discover/pixel-art-colour-palette.html
+- Depth: detail falls with distance; the far layer is two-tone shapes with no inner detail. https://freegamesprites.com/ar/news/pixel-art-scene-depth-composition-tricks
+- Several simple layers beat one or two very detailed ones. https://www.slynyrd.com/blog/2020/5/21/pixelblog-28-side-view-tiles
+
+## What failed for others
+- Blizzard itself wrote that the Village's buildings needed systems worth caring about after launch: a pretty place with nothing to do is not enough. https://playhearthstone.com/news/23743654
+- Hearthstone players complain of many clicks to do anything and of pop-up spam. https://us.forums.blizzard.com/en/hearthstone/t/hearthstone-ui-disorganized-and-bloated/103027
+
+## What went wrong in ours (art/village/scene.webp, 1600 x 900, made 12-25)
+- It is a collage of five older pictures. The volcano is cut by a straight edge (x 350) and its foot is a flat line on the sea: that is his "mountain where it should be ocean". The cliff and the headland dissolve in dots over the grass.
+- Three pixel sizes in one picture (volcano coarse, headland middle, cliff and waterfall fine) and two lights (sun behind, cliff lit from the left).
+- Cold violet sky and strong green beside cream and brown bars: the colours never meet.
+
+## What it means for us
+1. **The ground is one picture; everything that stands on it is a piece.** No terrain is ever joined to other terrain.
+2. One pixel grid (344 x 192 for the wide scene, shown at whole-number scale), one light (upper left, late afternoon), one palette that contains the bars' own creams and browns.
+3. Each piece is cut out with its own foot and shadow, an anchor point and a layer number, so a layout is a small list, and he can rearrange it.
+4. Places open one by one from fights, as empty plots first; opening is free; a place opens only with something to do in it.
+5. Next fight stays one tap; every place at most two taps; no pop-ups on arrival.
