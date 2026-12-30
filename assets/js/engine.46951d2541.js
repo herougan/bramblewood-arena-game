@@ -279,7 +279,7 @@ function dmgTypeS(def){ const t = def && def.dmgType; return t && DMG_TYPE_S[t] 
 return {budgetDef  , HOARD_RES_MULT, hoardResOf, hoardS, ZERO_FREE, zeroFree  , XP, SPL  , ENG30_GROUND  , OFFSPRING_COPY, offspringBodyMult  , MELD_MULT, meldS  , CREP_SHARE, crepPartsOf, SKITTER_UPTIME, SKITTER_MISS_MULT  , ZEIT_UPTIME, ZEIT_GRANT_MULT, ZEIT_DARK_SHARE, ZEIT_KEYS, zeitS, ZEIT_HOME_WEIGHT, zeitShare, zeitGrantMult, zeitDrawbackMult  ,SHOCK, shockParams, shockRounds, shockS, shockBoltShockS  , DMG_TYPE_S, dmgTypeS  , EQUIP_DUR_BY_RARITY, EQUIP_DUR_DEFAULT, EQUIP_LIFE_ROUNDS, equipDurOf, equipLifeMult  , equipLivesOf, THR_UPTIME, THR_PUSH, THR_DEFAULT_N, thrN, thrUptime, thrS  , BLOOM_ODDS, BLOOM_LIVE, BLOOM_LUMBER, bloomOdds, bloomBodyMult  , BLOOM_CHAIN_Q, bloomChainOdds, EN5_UPTIME, CANOPY_UPTIME, canopyMultOf  , CANOPY_SHARE, SLOW_S_MULT, slowSMultOf  , TRANSFORM_GAIN, transformGainOf, KINGLY_DEFAULT  , CONTEXT_MULT, CONTEXT_MULT_BY  , EN6_UPTIME, EN6_HIBERNATE_UPTIME, EN6_BRAMBLE_SHOTS, EN6_BRAMBLE_ACTIONS, EN6_BRAMBLE_MULT  , EN7_EXTRA_HIT, EN7_EXTRA_HIT_KEYS, EN7_TIP_SHOTS, EN7_TIP_MULT, EN7_TIP_ACTIONS  , CONTEXT, CONTEXT_FLAG, contextS, contextFlagCovered, rarityParts, rarityCompose, RARITY_FLAGS  , DEFAULTS, LADDER, AS, HALF_MISS, LIGHT, PARAMS, MAJOR, MINOR, LIMIT, SHARE, rankOf, DECK_RANK_CAPS  , deckRankCapOf, deckRankUsage, deckRankOver, deckRankBlock, ritualPts, baseOf, baseParts, nAt, nOf, nV3, nV4, formulaParts, missMultOf, missMultFor, cap2Limit  , TEMPO_CAP2_MULT, tempoCap2Mult, LUMBER_HOME_TABLE, LUMBER_HOME_GLOBAL, lumberHomeMult, LUMBER_MAKER_KEYS, isLumberTrigger, LUMBER_GAIN_POW, LUMBER_GAIN_MULT  , LUMBER_GAIN_ON, lumberGainS  , MISS_MULT_BY  , CAP2_S_SCALE  , cap2SOf, fragileUseOf, capScores  , shieldHealthOf  , productScore, levelKind, forgeCurve, levelBonusAt, levelEffectsAt  , abilitiesOf, nMultOf, chainedMult, CHAINED_PER_ROUND  , skillCountOf  , skillCountParts, ARROW_FAMILY, BOLT_FAMILY  , POWDER_FAMILY  ,TWO_SKILL_LIGHT  };
 });
 var __SKILL_DELIVERY__ = {"delivery":{"absoluteZero":"none","acidBolt":"ranged","action:arrow":"ranged","action:barrage":"ranged","action:damage":"ranged","action:fireHit":"melee","action:missile":"ranged","action:poisonTick":"none","action:positionBeam":"ranged","action:pulse":"none","almanac":"none","ambush":"melee","amore":"none","amplifier":"none","anadromous":"none","anchor":"none","antiAirOnly":"melee","archer":"ranged","armor":"none","arrow":"ranged","arson":"none","assault":"melee","atheist":"none","attack":"melee","avalanche":"ranged","backstab":"melee","banana":"ranged","bananarang":"ranged","banner":"none","barter":"none","bedrock":"none","berserk":"none","beset":"none","bleed":"none","blind":"none","blitz":"none","bloodTithe":"none","bloodlust":"melee","bloom":"none","bloomCopy":"none","bloomWhen":"none","bludgeon":"none","bola":"ranged","bolster":"none","boomerang":"ranged","bounty":"none","brambleArmor":"none","breach":"none","brittle":"none","brood":"none","broodkeeper":"none","bulldoze":"none","bulwark":"none","canopyCover":"none","carnage":"none","carrion":"none","castDarkness":"none","chainLightning":"ranged","chained":"none","changeling":"none","charge":"none","chilli":"none","chrysalis":"none","coffee":"none","confuse":"none","consecration":"none","converge":"none","coppice":"none","coreEvil":"none","corpsefeeder":"none","corrode":"none","counterattack":"melee","cower":"none","crabClaws":"melee","creative":"none","crepuscular":"none","crit":"none","crystallise":"none","cure":"none","darksight":"none","daunt":"none","decay":"none","defiance":"none","delivery":"none","deliveryEvery":"none","demolisher":"none","desecrate":"none","desecration":"none","detonate":"none","devour":"none","dictator":"none","dirge":"none","disarm":"none","dismantle":"none","diurnal":"none","dive":"melee","doubleTime":"melee","dragonLightning":"ranged","driftwood":"none","dropRoll":"none","drought":"none","drunk":"none","dry":"none","durian":"none","dynamite":"none","earthquake":"ranged","electricity":"ranged","encore":"melee","esprit":"none","evasive":"none","evolute":"none","evoluteAlpha":"none","evoluteOmega":"none","executioner":"none","exhaust":"none","exploit":"none","enfeeble":"none","enfeeblePlay":"none","enfeebleDeath":"none","harden":"none","hardenPlay":"none","hardenDeath":"none","embolden":"none","emboldenPlay":"none","emboldenDeath":"none","expose":"none","fastForward":"none","feeble":"none","felling":"none","fencing":"none","fester":"melee","festering":"none","fieldBreaker":"none","fireArrow":"ranged","fireBolt":"ranged","fireball":"ranged","fletcher":"none","flying":"none","foeFullHand":"none","foeLean":"none","foePlenty":"none","foeScarcity":"none","fog":"none","foraging":"none","forestry":"none","forged":"none","fork":"melee","formation":"none","fortification":"none","fortify":"none","fragile":"none","freeze":"none","frenzy":"melee","friction":"none","frost":"none","frostbite":"none","fullHand":"none","fullMoon":"none","gash":"melee","ghost":"none","glean":"none","grantSkill":"none","greaterPoison":"none","growth":"none","guardian":"none","harbinger":"none","harvest":"melee","haste":"none","hatchling":"none","healing":"none","heat":"none","heavyMetal":"none","helmet":"none","hemorrhage":"none","herald":"none","herbalist":"none","hibernate":"none","hiveMind":"none","hoard":"none","hunter":"none","hydra":"none","hype":"none","iceArrow":"ranged","iceBolt":"ranged","ichor":"none","illuminate":"none","immolation":"none","immortal":"none","immunity":"none","inherentDarkness":"none","injured":"none","ink":"none","inspiring":"none","invincible":"none","invisible":"none","ironWill":"none","irradiated":"none","isolation":"none","keenEye":"none","keenSense":"none","kinRally":"none","armourer":"none","weaponsmith":"none","guard":"none","king":"none","kingSlayer":"none","kinship":"none","landslide":"ranged","lantern":"none","lasso":"ranged","lastStand":"none","leader":"none","lean":"none","liege":"none","lightning":"ranged","loneWolf":"none","loyal":"none","lumberFeast":"none","lumberjack":"none","mach":"none","magic":"none","magicArmor":"none","majesty":"none","intimidate":"none","masonry":"none","meiosis":"none","meld":"none","metallurgy":"none","meteor":"ranged","midas":"none","mighty":"none","milling":"none","mimic":"none","mining":"none","molting":"none","momentum":"none","moonborn":"none","moonpull":"none","mountainClimber":"none","mulligan":"none","muster":"none","natureForce":"none","nightblind":"none","nocturnal":"none","nova":"ranged","nullify":"none","nursing":"none","octolash":"melee","offspring":"none","onDeathSpawn":"none","onslaught":"none","overwhelm":"none","pack":"none","packHowl":"none","packLeader":"none","paralyze":"none","parasite":"melee","pearl":"none","pearlBed":"none","penance":"none","perforate":"none","petrify":"none","pickpocket":"none","pierce":"none","pitchfork":"melee","plenty":"none","plunder":"none","poison":"none","poisonBarbs":"none","poisonBolt":"ranged","poisonPowder":"ranged","paralysisPowder":"ranged","poisonGas":"none","poisonous":"none","pounce":"melee","prayer":"none","prayerWard":"none","predator":"none","prey":"none","primed":"none","proliferate":"none","prospecting":"none","prospector":"none","pry":"none","psychic":"none","pulverise":"none","puncture":"none","punish":"none","purblind":"none","quarry":"none","quarrying":"none","quick":"none","rabid":"none","rage":"none","rageAt":"none","rain":"none","rainmaker":"none","rainrunner":"none","rally":"none","rampart":"none","reach":"melee","rebuild":"none","recoil":"none","refining":"none","reflect":"none","regen":"none","relic":"none","relict":"none","reload":"none","remember":"none","render":"melee","rend":"none","rendPlay":"none","rendDeath":"none","rendAround":"none","repair":"none","requiem":"none","restless":"none","retribution":"ranged","revive":"none","riled":"none","ritual":"none","rockSolid":"none","rocket":"ranged","rupture":"none","sabotage":"none","sacrifice":"none","salt":"none","salvage":"none","sap":"none","satiety":"none","scar":"none","scarcity":"none","scare":"none","scatterbrained":"none","scavenge":"none","season":"none","sentry":"ranged","sequestration":"none","shade":"none","shadow":"none","shapeshifter":"none","shatter":"none","shedding":"none","shell":"none","shield":"none","shieldCall":"none","shieldwall":"none","shock":"none","shockBolt":"ranged","shoreUp":"none","siege":"none","silence":"none","skitter":"none","skyfall":"ranged","slashBurn":"none","sleep":"none","sleepPowder":"ranged","slow":"none","smelter":"none","smokeBomb":"none","snipe":"ranged","sociable":"none","socket":"none","sonar":"none","spawner":"none","speed":"none","spellward":"none","spiteful":"none","spitfire":"ranged","spoils":"none","spotter":"none","sprout":"none","stagger":"none","stealth":"melee","stem":"none","stench":"none","stockpile":"none","stonecutter":"none","storm":"none","constrict":"none","strangle":"none","stunOnHit":"none","sturdy":"none","stymie":"none","sunder":"none","sunshy":"none","supreme":"none","supremeTide":"none","swarm":"none","sweep":"melee","swift":"none","swimmer":"none","swipe":"none","tally":"none","tangle":"none","taunt":"none","thanatosis":"none","thorns":"none","throng":"none","tide":"none","timber":"none","timbered":"none","tipsy":"none","tornado":"ranged","toxin":"none","transform":"none","trap":"none","tribeDelivery":"none","tribute":"none","trident":"melee","trueStrike":"none","tsunami":"ranged","twin":"none","twinShot":"ranged","twinStrike":"melee","undead":"none","unfortify":"none","usurper":"none","vanguard":"none","venomMaster":"none","venomPulse":"none","venomous":"none","volley":"ranged","wakeful":"none","warcry":"none","waterBolt":"ranged","wave":"none","weaken":"none","weaponMaster":"none","web":"none","wilting":"none","wither":"none","worship":"none","worthy":"none","attunement":"none","dogfighter":"none","warningColours":"none","wound":"none","crack":"none","excavate":"none","prepare":"none","huge":"none","tiny":"none","desperado":"none","miasma":"none","dart":"ranged","poisonDart":"ranged","iceDart":"ranged","fireDart":"ranged","serratedDart":"ranged","blast":"ranged","fireBlast":"ranged","waterBlast":"ranged","poisonBlast":"ranged","shockBlast":"ranged","serratedArrow":"ranged","poisonArrow":"ranged","endurance":"none","temper":"none","sharpen":"none","gorge":"none","hardenHit":"none","emboldenHit":"none","enfeebleHit":"none","brittleHit":"none","hasteAura":"none","wet":"none","sweepWide":"melee","unearth":"none"},"swing":["boomerang","bananarang","antiAir"],"rides":{"arson":"melee","bleed":"melee","blind":"melee","bludgeon":"melee","breach":"melee","brittle":"melee","bulldoze":"melee","chainLightning":"swing","confuse":"melee","corrode":"melee","crit":"any","daunt":"swing","decay":"melee","desecrate":"melee","detonate":"melee","disarm":"melee","dragonLightning":"swing","electricity":"swing","executioner":"any","exploit":"melee","rend":"melee","enfeeble":"melee","expose":"melee","feeble":"any","fletcher":"ranged","freeze":"melee","greaterPoison":"melee","hemorrhage":"melee","hunter":"any","kingSlayer":"any","mighty":"any","momentum":"swing","overwhelm":"swing","paralyze":"melee","perforate":"melee","pickpocket":"melee","poison":"melee","predator":"any","pry":"melee","psychic":"melee","pulverise":"melee","puncture":"melee","rabid":"melee","sabotage":"melee","sap":"melee","scar":"melee","sequestration":"melee","shatter":"any","shock":"melee","skitter":"melee","slashBurn":"swing","sleep":"melee","stagger":"melee","constrict":"melee","strangle":"melee","stunOnHit":"melee","sunder":"any","swipe":"swing","tangle":"melee","tipsy":"melee","toxin":"melee","venomPulse":"melee","venomous":"melee","wave":"swing","weaken":"melee","weaponMaster":"ranged","web":"melee","wither":"melee","dogfighter":"any","attunement":"any","wound":"melee","crack":"any","enfeebleHit":"melee","brittleHit":"melee","wet":"melee"},"against":{"armor":"any","canopyCover":"ranged","evasive":"any","flying":"any","guardian":"melee","helmet":"ranged","ichor":"melee","mach":"ranged","poisonBarbs":"melee","reflect":"ranged","shell":"any","shieldCall":"ranged","spellward":"ranged","spiteful":"any","thorns":"melee"}};
-var __SKILL_PARAMS__ = {"version":1,"fields":{"v":"the plain value","gives":"the braces: skills and/or stats it has (Name - {...})","hp":"Health beside the Attack number","day":"[Attack, Health] by day","night":"[Attack, Health] at night","who":"which units count: kin / any (Esprit); ally (Harbinger); any / yours / foes (Carnage); yours / theirs (Throng); the token skills (TOKSK1): ally / beside / self / allies / foe / foes / random","n":"amount per counted unit","species":"a brood token's Swarm parameter","res":"the resource delivered or gained (Delivery: res; Felling: metal = Prospector); the resource Hoard counts (lumber default, stone, metal; ENG40)","bramble":"aims the shot at the enemy bramble","poison":"the shot carries the unit's Poison","bleed":"the shot carries the unit's Bleed","count":"shots a round","uses":"uses a fight","vs":"the status it hunts","style":"a look, no rules effect","armor":"Armor it has while its Shield lasts","when":"when it is raised (Shell: firstHit / afterAttack); when it goes off (Rend, Enfeeble, Harden, Embolden: play = ⬆️ On Play, death = 💀 On Death; SKILLS3-B); SKNEW1 (2026-12-12, TOKSK1): hit = On Hit, the five token skills' old rule (the plain key is every turn); aura = Hasten's always-on rule","kind":"a named version of the skill: its own rule and price (the old skill it replaces)","lasts":"how long it lasts: a round (default); lasting = for good; washed = until washed off","swings":"never = it never swings, it only shoots (Archer)","sees":"what it senses through: dark = darkness only (Darksight); default also Blind, Fog, Shadow","hold":"how it holds: full = the target does nothing (Constrict); bind = Bound only, no squeeze (Tangleweed)","shots":"true = its shots act twice too (Double Time)","stat":"the stat it grows: hp = Health (Spoils); atk = Attack (Weaponsmith)","range":"how far it counts allies: 2 = within 2 slots (Sociable); default adjacent","type":"the shot's damage type: fire, ice, acid, poison, shock (default: a plain arrow, physical)","form":"bolt = a bolt (Speed 1, before the rest swing); default an arrow (Speed 0, after the swings)","every":"round = it delivers every round it is Ready (Delivery every round); default once","el":"the element it attunes: heat (fire, the default), cold (ice), acid, water, shock (lightning) (Attunement, SKILLS3-B)","do":"the action in braces (Carrion {action}): a trigger action {do, who, amount ...}, run On Any Death instead of the heal (ENGSK1208)"},"families":{"diurnal":{"params":{"hp":"diurnalHp","gives":"diurnalGrant"},"default":"+1/+0 by day","number":null,"stat":{"v":1,"hp":2},"ability":{"gives":{"evasive":true,"thorns":1}},"about":"By day (and in Twilight). v = Attack, hp = Health; gives = skills or stats it has instead of the plain bonus."},"nocturnal":{"params":{"hp":"nocturnalHp","gives":"nocturnalGrant"},"default":"+1/+0 at night","number":null,"stat":{"v":2,"hp":1},"ability":{"gives":{"evasive":true,"regen":2}},"about":"At night (and in Twilight). v = Attack, hp = Health; gives = what it has instead of the plain bonus."},"crepuscular":{"params":{"hp":"crepuscularHp","day":"crepuscularDay","night":"crepuscularNight","gives":"crepuscularGrant"},"default":"+0/+1 at night (a bare flag in the engine; the editor writes a new row as day +1/+0, night +0/+1)","number":null,"stat":{"day":[1,0],"night":[0,2]},"ability":{"gives":{"day":{"evasive":true},"night":{"regen":2}}},"about":"Day and night parts: day / night = [Attack, Health] each (an old card's v + hp still read); gives = {day: {...}, night: {...}}."},"tide":{"params":{"gives":"tideGrant"},"default":"Flood +1 Attack, Ebb +1 Armor","number":null,"stat":{"gives":{"flood":{"attack":2,"health":2},"ebb":{"armor":2}}},"ability":{"gives":{"flood":{"fireArrow":4},"ebb":{"armor":2}}},"about":"gives = {flood: {...}, ebb: {...}}, what it has in each tide instead of the plain bonus."},"fullMoon":{"params":{"gives":"fullMoonGrant"},"default":"+3/+3 from the first full moon","number":3,"stat":{"v":2},"ability":{"gives":{"regen":2,"rage":true}},"about":"v = the +N/+N; gives = what it gains at the first full moon instead."},"rainrunner":{"params":{"gives":"rainrunnerGrant"},"default":"+N/+N and unblockable while it rains","number":null,"stat":{"v":2},"ability":{"gives":{"evasive":true}},"about":"v = the +N/+N; gives = what it has while it rains instead."},"swimmer":{"params":{"gives":"swimmerGrant"},"default":"On Tide a bonus, on Ebb +1 Armor (retired)","number":null,"stat":null,"ability":{"gives":{"attack":1}},"about":"Retired skill; old cards still read."},"loyal":{"params":{"gives":"loyalGrant"},"default":"+1/+0 while one of your leaders is on the field","number":null,"stat":{"v":[1,3]},"ability":{"v":[1,2],"gives":{"armor":1}},"about":"v = [Attack, Health]; gives = skills it has as well, while your leader stands."},"usurper":{"params":{"gives":"usurperGrant"},"default":"+1/+0 while the opposing leader is on the field","number":null,"stat":{"v":[2,0]},"ability":{"gives":{"pierce":1}},"about":"v = [Attack, Health]; gives = skills it has as well, while the enemy leader stands."},"king":{"params":{"gives":"kinglyGrant"},"default":"Crowned: Kingly {Tribute 1, Armor 2}","number":null,"stat":{"gives":{"attack":2,"health":2}},"ability":{"gives":{"tribute":1,"armor":3}},"about":"gives = what the Crown gives it instead of Kingly's default."},"liege":{"params":{"gives":"liegeGrant"},"default":"Liege {Assault 2} while a King is on its side","number":null,"stat":{"gives":{"attack":2}},"ability":{"gives":{"assault":2,"armor":1}},"about":"gives = what it has while a King is on its side."},"rage":{"params":{"gives":"rageGrant"},"default":"Below half Health: double Attack, half damage taken","number":null,"stat":{"gives":{"attack":2}},"ability":{"gives":{"pierce":2}},"about":"gives = what it gains on top while its Rage is on."},"stem":{"params":{"gives":"stemGrant"},"default":"Hands +1/+2 to the evolute placed over it","number":null,"stat":{"gives":{"attack":1,"health":3}},"ability":{"gives":{"armor":1}},"about":"gives = what it hands the evolute placed over it instead of +1/+2."},"chrysalis":{"params":{"gives":"stemGrant"},"default":"Hands its default to the evolute placed over it","number":null,"stat":{"gives":{"health":3}},"ability":{"gives":{"flying":true}},"about":"gives = what it hands the evolute placed over it."},"timbered":{"params":{"gives":"timberedGrant"},"default":"+0/+2 with 3+ Lumber","number":null,"stat":{"gives":{"attack":1,"health":1}},"ability":{"gives":{"armor":1}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"bedrock":{"params":{"gives":"bedrockGrant"},"default":"Armor 1 with 2+ Stone","number":null,"stat":{"gives":{"health":3}},"ability":{"gives":{"armor":2}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"forged":{"params":{"gives":"forgedGrant"},"default":"+1/+0 with 1+ Metal","number":null,"stat":{"gives":{"attack":2}},"ability":{"gives":{"pierce":1}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"lastStand":{"params":{"gives":"lastStandGrant"},"default":"+1/+1 while your bramble is at a third of its Health or less","number":null,"stat":{"gives":{"attack":2,"health":2}},"ability":{"gives":{"rage":true}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"plenty":{"params":{"gives":"plentyGrant"},"default":"+1/+1 while you hold 4+ cards","number":null,"stat":{"gives":{"attack":2}},"ability":{"gives":{"quick":true}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"scarcity":{"params":{"gives":"scarcityGrant"},"default":"+1/+0 while you hold 1 card or none","number":null,"stat":{"gives":{"health":2}},"ability":{"gives":{"evasive":true}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"foePlenty":{"params":{"gives":"foePlentyGrant"},"default":"+0/+2 while the opponent holds 4+ cards","number":null,"stat":{"gives":{"attack":1,"health":1}},"ability":{"gives":{"armor":1}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"foeScarcity":{"params":{"gives":"foeScarcityGrant"},"default":"+1/+0 while the opponent holds 1 card or none","number":null,"stat":{"gives":{"attack":2}},"ability":{"gives":{"pierce":1}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"heat":{"params":{"gives":"heatGrant"},"default":"+1/+0 while the field is hot","number":null,"stat":{"gives":{"attack":2}},"ability":{"gives":{"fireArrow":1}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"frost":{"params":{"gives":"frostGrant"},"default":"+0/+2 while the field is cold","number":null,"stat":{"gives":{"health":3}},"ability":{"gives":{"armor":1}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"rain":{"params":{"gives":"rainGrant"},"default":"+1/+1 while it rains","number":null,"stat":{"gives":{"attack":2}},"ability":{"gives":{"evasive":true}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"storm":{"params":{"gives":"stormGrant"},"default":"+2/+0 in a storm or strong wind","number":null,"stat":{"gives":{"attack":1,"health":1}},"ability":{"gives":{"flying":true}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"fog":{"params":{"gives":"fogGrant"},"default":"Evasive in fog or mist","number":null,"stat":{"gives":{"attack":1}},"ability":{"gives":{"stealth":true}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"salt":{"params":{"gives":"saltGrant"},"default":"Armor 1 on a salt-water map while the tide is out","number":null,"stat":{"gives":{"health":2}},"ability":{"gives":{"armor":2}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"drought":{"params":{"gives":"droughtGrant"},"default":"+1/+0 after 3 dry rounds on a weather map","number":null,"stat":{"gives":{"attack":2}},"ability":{"gives":{"thorns":1}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"season":{"params":{"gives":"seasonGrant"},"default":"+1/+1 in its season (v names it; winter by default)","number":"winter","stat":{"v":"summer","gives":{"attack":2}},"ability":{"v":"spring","gives":{"regen":1}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill. v = the season."},"requiem":{"params":{"gives":"requiemGrant"},"default":"+2/+2 at 5+ units that died this fight, both sides","number":5,"stat":{"v":5,"gives":{"attack":3,"health":1}},"ability":{"v":5,"gives":{"evasive":true,"thorns":1}},"about":"Threshold skill: v = N (default 5); gives = the braces (default +2/+2) while the count is N or more."},"dirge":{"params":{"gives":"dirgeGrant"},"default":"+2/+2 at 3+ your units that died","number":3,"stat":{"v":3,"gives":{"attack":3,"health":1}},"ability":{"v":3,"gives":{"evasive":true,"thorns":1}},"about":"Threshold skill: v = N (default 3); gives = the braces (default +2/+2) while the count is N or more."},"carnage":{"params":{"gives":"carnageGrant"},"default":"+2/+2 at 3+ enemy deaths it saw","number":3,"stat":{"v":3,"gives":{"attack":3,"health":1}},"ability":{"v":3,"gives":{"evasive":true,"thorns":1}},"about":"Threshold skill: v = N (default 3); gives = the braces (default +2/+2) while the count is N or more. ENG39: who any = Requiem (any units died); who yours = Dirge (your units); who foes = Tally (enemy units); default: enemies it saw die.","kinds":{"who":{"any":"requiem","yours":"dirge","foes":"tally"}}},"muster":{"params":{"gives":"musterGrant"},"default":"+2/+2 at 6+ your units on the field","number":6,"stat":{"v":6,"gives":{"attack":3,"health":1}},"ability":{"v":6,"gives":{"evasive":true,"thorns":1}},"about":"Threshold skill: v = N (default 6); gives = the braces (default +2/+2) while the count is N or more."},"beset":{"params":{"gives":"besetGrant"},"default":"+2/+2 at 6+ enemy units on the field","number":6,"stat":{"v":6,"gives":{"attack":3,"health":1}},"ability":{"v":6,"gives":{"evasive":true,"thorns":1}},"about":"Threshold skill: v = N (default 6); gives = the braces (default +2/+2) while the count is N or more."},"throng":{"params":{"gives":"throngGrant"},"default":"+2/+2 at 10+ units on the field","number":10,"stat":{"v":10,"gives":{"attack":3,"health":1}},"ability":{"v":10,"gives":{"evasive":true,"thorns":1}},"about":"Threshold skill: v = N (default 10); gives = the braces (default +2/+2) while the count is N or more. ENG39: who yours = Muster (your side); who theirs = Beset (the enemy side); default: both sides.","kinds":{"who":{"yours":"muster","theirs":"beset"}}},"tally":{"params":{"gives":"tallyGrant"},"default":"+2/+2 at 3+ enemy units that died this fight","number":3,"stat":{"v":3,"gives":{"attack":3,"health":1}},"ability":{"v":3,"gives":{"evasive":true,"thorns":1}},"about":"Threshold skill: v = N (default 3); gives = the braces (default +2/+2) while the count is N or more."},"almanac":{"params":{"gives":"almanacGrant"},"default":"+2/+2 at 4+ cards you drew after your opening hand","number":4,"stat":{"v":4,"gives":{"attack":3,"health":1}},"ability":{"v":4,"gives":{"evasive":true,"thorns":1}},"about":"Threshold skill: v = N (default 4); gives = the braces (default +2/+2) while the count is N or more."},"riled":{"params":{"gives":"riledGrant"},"default":"+2/+2 at 3+ damage it took last round","number":3,"stat":{"v":3,"gives":{"attack":3,"health":1}},"ability":{"v":3,"gives":{"evasive":true,"thorns":1}},"about":"Threshold skill: v = N (default 3); gives = the braces (default +2/+2) while the count is N or more."},"esprit":{"params":{"hp":"espritHp","who":"espritWho"},"default":"+1/+0 whenever another Kin ally arrives","number":1,"stat":{"v":1,"hp":1},"ability":{"v":1,"who":"any"},"about":"v = Attack, hp = Health gained each time; who = kin (default) or any."},"swarm":{"params":{"n":"swarmN","species":"swarmSpecies"},"default":"+1 Attack per ally that shares a type","number":null,"stat":{"v":["Ants"],"n":2},"ability":null,"about":"v = the types counted (none: any shared type); n = Attack per ally; species = a brood token's Swarm parameter."},"defiance":{"params":{"n":"defianceN"},"default":"+1 Attack per enemy of the picked type","number":null,"stat":{"v":["Snake"],"n":1},"ability":null,"about":"v = the enemy types counted; n = Attack per enemy."},"delivery":{"params":{"res":"deliveryRes"},"default":"Delivery {Lumber x1}, once on Ready","number":1,"stat":{"v":1,"res":"stone"},"ability":null,"about":"v = how many; res = the resource (lumber by default; stone, metal, gold (ECONSK1), uranium, pearl, grace). ENG39: kind stockpile = Stockpile (Lumber once, its own price); kind pearl = Pearl (a Pearl once). ENG39: kind stockpile = Stockpile (Lumber once, its own price); kind pearl = Pearl (a Pearl once); every round = Delivery every round (owner 23:05 on ENG35-2; its res as before). SKFIN (2026-11-19, owner 11-18 23:55: \"Delivery is sufficient. The {Resource} is a parameter.\"): the card editor has one Delivery row, res picked beside N; the separate Delivery resource entry is gone from + Add Skill (deliveryRes still reads).","kinds":{"kind":{"stockpile":"stockpile","pearl":"pearl"},"every":{"round":"deliveryEvery"}}},"deliveryEvery":{"params":{"res":"deliveryRes"},"default":"Delivery {Lumber x1} every round","number":1,"stat":{"v":1,"res":"pearl"},"ability":null,"about":"v = how many a round; res = the resource (lumber by default)."},"tribeDelivery":{"params":{"res":"tribeDeliveryRes"},"default":"A delivery for each ally of its tribe","number":"Bee","stat":{"v":"Bee","res":"metal"},"ability":null,"about":"v = the tribe; res = the resource."},"arrow":{"params":{"bramble":"arrowBramble","poison":"arrowPoison","bleed":"arrowBleed","count":"arrowCount"},"default":"Arrow N: a shot each round at the enemy facing it","number":null,"stat":{"v":2,"count":2},"ability":{"v":2,"poison":true},"about":"v = damage; bramble = aim at the enemy bramble; poison / bleed = the shot carries the unit's own Poison / Bleed; count = shots a round. ENG39: swings never = Archer (Arrow N that never swings; its style part as before). ENG39: swings never = Archer (Arrow N that never swings; its style part as before). type fire / ice = Fire Arrow / Ice Arrow; type + form bolt = Fire / Ice / Acid / Poison / Shock Bolt (Speed 1). The bramble / poison / bleed riders sit beside type (owner on ENG35-4: \"Bramble can be a parameter\"). SKNEW1 (2026-12-12): type serrated = Serrated Arrow (N physical, a landed hit also leaves 1 Bleed); type poison = Poison Arrow (N poison damage: N Poison).","kinds":{"swings":{"never":"archer"},"type":{"fire":"fireArrow","ice":"iceArrow","serrated":"serratedArrow","poison":"poisonArrow"}},"kindSets":[{"match":{"type":"fire","form":"bolt"},"key":"fireBolt"},{"match":{"type":"ice","form":"bolt"},"key":"iceBolt"},{"match":{"type":"acid","form":"bolt"},"key":"acidBolt"},{"match":{"type":"poison","form":"bolt"},"key":"poisonBolt"},{"match":{"type":"shock","form":"bolt"},"key":"shockBolt"},{"match":{"type":"water","form":"bolt"},"key":"waterBolt"}]},"fireArrow":{"params":{"bramble":"fireArrowBramble","poison":"fireArrowPoison","bleed":"fireArrowBleed"},"default":"Fire Arrow N: a shot each round at the enemy facing it","number":null,"stat":{"v":3},"ability":{"v":2,"poison":true},"about":"v = damage; bramble = aim at the enemy bramble; poison / bleed = the shot carries the unit's own Poison / Bleed."},"fireBolt":{"params":{"bramble":"fireBoltBramble","poison":"fireBoltPoison","bleed":"fireBoltBleed"},"default":"Fire Bolt N: a shot each round at the enemy facing it","number":2,"stat":{"v":3},"ability":{"v":2,"poison":true},"about":"v = damage; bramble = aim at the enemy bramble; poison / bleed = the shot carries the unit's own Poison / Bleed."},"dive":{"params":{"uses":"diveUses"},"default":"Dive: one dive a fight, no bonus","number":1,"stat":{"v":2},"ability":{"v":1,"uses":2},"about":"v = the dive's bonus damage; uses = dives a fight (1 by default)."},"hunter":{"params":{"vs":"hunterVs"},"default":"+N damage against Weak foes","number":null,"stat":{"v":2,"vs":"poison"},"ability":null,"about":"v = the extra damage; vs = the status it hunts (weak, poison, bleed, wet, exposed)."},"archer":{"params":{"style":"archerStyle"},"default":"Archer N: an arrow instead of a swing","number":null,"stat":{"v":3},"ability":{"v":3,"style":"drop"},"about":"v = the arrow's damage; style = its look (drop ...), no rules effect."},"sap":{"params":{},"default":"Leech: each landed hit heals it for the damage dealt, up to its max Health","number":"blank (true) = the damage dealt; N = heal N a hit","stat":2,"ability":null,"about":"true or no number: heals the damage each hit deals (bramble hits too); a number N: heals N on each hit that lands. Capped at max Health; rides every melee hit (skill-delivery.json). Priced 2.3 plain, 1.15 x N numbered (skill-costs.json perN)."},"shield":{"params":{"armor":"shieldArmor"},"default":"Shield 1: arrives with 1 Shield","number":"N = the Shield it arrives with","stat":{"v":4,"armor":1},"ability":null,"about":"ENG37 (2026-11-08, owner 11:03, Armoured Shield): v = the Shield it arrives with; armor = +M Armor while any of its Shield remains (gone when the Shield breaks). Priced in tools/skill_costs.js (shieldArmor): Armor M's price x the rounds its Shield lasts by the 4-round rule. SKFIN (2026-11-19, owner 11-18 23:55): shown as Armoured Shield (two stacked shields), no longer Shield: Armor."},"shell":{"params":{"when":"shellWhen"},"default":"Shell 1: +1 Armor after it is first hit each round","number":"N = the Armor","stat":{"v":2,"when":"afterAttack"},"ability":null,"about":"ENG37 (2026-11-08, owner 11:03, Retreat into the shell): v = Armor N until the round ends; when = 'afterAttack': raised once its own swing is done (a foe that strikes first meets no Armor), else (default) by the first hit each round (FIX9)."},"keenSense":{"params":{},"kinds":{"sees":{"dark":"darksight"}},"default":"senses through Darkness, Pitch Black, Blind, Fog and Shadow","number":null,"stat":null,"ability":null,"about":"Keen Sense. sees dark = Darksight (darkness only). (ENG39, decision DES2-3)"},"speed":{"params":{},"kinds":{"kind":{"blitz":"blitz","swift":"swift"}},"default":"Speed 2","number":2,"stat":null,"ability":null,"about":"Speed N. kind blitz = Blitz (its swing and shots at Speed 10); kind swift = Swift (first and dodges; on no card). Quick stays its own skill (the Speed 2 name). (ENG39, decision DES2-3)"},"daunt":{"params":{},"kinds":{"lasts":{"lasting":"weaken","washed":"stench"}},"default":"-1 Attack for a round on each hit","number":1,"stat":null,"ability":null,"about":"Daunt N. lasts lasting = Weaken (for good); lasts washed = Stench (a token until washed off). (ENG39, decision DES2-3)"},"strangle":{"params":{},"kinds":{"hold":{"full":"constrict","bind":"tangle"}},"default":"Bound for a round and squeezed for 2","number":2,"stat":null,"ability":null,"about":"Strangle N. hold full = Constrict (does nothing, squeezed N); hold bind = Tangleweed (Bound N rounds, no squeeze). (ENG39, decision DES2-3)"},"exploit":{"params":{},"kinds":{"lasts":{"lasting":"scar"}},"default":"Vulnerable 2: two tokens, each later hit +1 and uses one","number":2,"stat":null,"ability":null,"about":"Vulnerable N (shown as Vulnerable since ENG39; key exploit). lasts lasting = Scar (+N for good). (ENG39, decision DES2-3)"},"carrion":{"params":{"do":"carrionDo"},"default":"On any death (another unit, either side): heal self 1","number":1,"stat":null,"ability":{"do":{"do":"buff","who":"self","amount":1,"amount2":1,"capPerRound":3}},"about":"Carrion N = On Any Death: heal self N (default 1). do = Carrion {action}: that action On Any Death instead (any trigger action: {do, who, sub, amount ...}); Harbinger N is Carrion {Empower self +N/+N, 3 a round}. (ENGSK1208, 2026-12-08, owner 23:16) SKNEW1 (2026-12-12): kind empower = Harbinger N (On Any Death: +N/+N on itself, 3 a round), a listed skill again.","kinds":{"kind":{"empower":"harbinger"}}},"harbinger":{"params":{},"kinds":{"who":{"ally":"berserk"}},"default":"+1/+1 when any unit dies","number":1,"stat":null,"ability":null,"about":"Harbinger N. who ally = Berserk (+N/+0 when an ally dies). (ENG39, decision DES2-3) Retired into Carrion {Empower self +N/+N, 3 a round} (ENGSK1208, 2026-12-08, owner 23:16: \"Carrion - takes over Harbinger's role\"); the key still plays."},"twinStrike":{"params":{},"kinds":{"shots":{"true":"doubleTime"}},"default":"swings twice","number":null,"stat":null,"ability":null,"about":"Twin Strike. shots true = Double Time (its shots twice too). (ENG39, decision DES2-3)"},"puncture":{"params":{},"kinds":{"kind":{"breach":"breach"}},"default":"1 to the enemy bramble on each landed melee hit","number":1,"stat":null,"ability":null,"about":"Puncture N. kind breach = Breach (the same rule under its own price entry). (ENG39, decision DES2-3)"},"momentum":{"params":{},"kinds":{"stat":{"hp":"spoils"}},"default":"+1/+0 on each kill","number":1,"stat":null,"ability":null,"about":"Momentum N. stat hp = Spoils (+0/+N on a creature kill). (ENG39, decision DES2-3)"},"armourer":{"params":{},"kinds":{"stat":{"atk":"weaponsmith"}},"default":"+0/+1 to a random ally every turn","number":1,"stat":null,"ability":null,"about":"Armourer N: every turn (while Ready) a random other ally gets +0/+N for good. stat atk = Weaponsmith (+N/+0). (BALDEC1 2026-12-15, the owner's rule, decision ARMOURER2-1)"},"felling":{"params":{},"kinds":{"kind":{"midas":"midas"},"res":{"metal":"prospector"}},"default":"1 Lumber on a kill","number":1,"stat":null,"ability":null,"about":"Felling N. kind midas = Midas Touch; res metal = Prospector (Metal on a kill). (ENG39, decision DES2-3)"},"hoard":{"params":{"res":"hoardRes"},"kinds":{"kind":{"timber":"timber"}},"default":"+1/+1 for every 3 Lumber you hold","number":1,"stat":{"v":2},"ability":null,"about":"Hoard N: +N/+N for every 3 Lumber you hold (ENG40, 2026-11-09, owner on ENG36-1: \"by default, Hoard N gives +N/+N per 3 lumber. For stone, per 2, for metal, per 1.\"); res stone = every 2 Stone, res metal = every Metal (rounded down). kind timber = Timber (+1/+1 a Lumber, its own price). (ENG39, decision DES2-3)"},"formation":{"params":{},"kinds":{"range":{"2":"sociable"}},"default":"+1/+0 for each adjacent ally","number":1,"stat":null,"ability":null,"about":"Formation N. range 2 = Sociable (+A/+H for each ally within 2 slots). (ENG39, decision DES2-3)"},"plunder":{"params":{"res":"plunderRes"},"default":"a landed swing steals up to N Gold","number":1,"stat":null,"ability":null,"about":"SKAUD1 (2026-11-18): v = how many it steals; res = the resource (gold by default; lumber = the old Swipe N, merged into Plunder)."},"rend":{"params":{},"kinds":{"when":{"play":"rendPlay","death":"rendDeath"}},"kindSets":[{"match":{"when":"death","who":"around"},"key":"rendAround"}],"default":"Rend 1: its hits give the target 1 Vulnerable (takes double)","number":1,"stat":null,"ability":null,"about":"Rend N (On Hit). SKILLS3-10 (2026-11-27): when play = ⬆️ the enemy facing it gets N Vulnerable (rendPlay); when death = 💀 its killer does (rendDeath); when death, who around = 💀 every unit beside or facing it, yours too (rendAround, owner 11-27 11:22)."},"enfeeble":{"params":{"who":"enfeebleWho"},"kinds":{"when":{"hit":"enfeebleHit","play":"enfeeblePlay","death":"enfeebleDeath"}},"default":"Enfeeble 1: every turn the enemy facing it gets 1 Feeble (deals half)","number":1,"stat":null,"ability":null,"about":"Enfeeble N (On Hit). SKILLS3-10 (2026-11-27): when play = ⬆️ the enemy facing it gets N Feeble (enfeeblePlay); when death = 💀 its killer does (enfeebleDeath). SKNEW1 (2026-12-12, TOKSK1, owner 12-12 01:24: \"Embrittle Harden Enfeeble Embolden Hasten: Default: Applies <1> token to <Ally> <Every Turn>\"): the plain key gives N tokens every turn (each round start while Ready) to who (ally = one ally beside it, beside, self, allies, foe = the enemy facing it, foes, random); when hit = the old On Hit rule (the cards that had it carry it explicitly)."},"harden":{"params":{"who":"hardenWho"},"kinds":{"when":{"hit":"hardenHit","play":"hardenPlay","death":"hardenDeath"}},"default":"Harden 1: every turn an ally beside it gets 1 Sturdy (takes half)","number":1,"stat":null,"ability":null,"about":"Harden N (On Hit). SKILLS3-10 (2026-11-27): when play = ⬆️ every ally beside it gets N Sturdy (hardenPlay); when death = 💀 the same as it dies (hardenDeath). SKNEW1 (2026-12-12, TOKSK1, owner 12-12 01:24: \"Embrittle Harden Enfeeble Embolden Hasten: Default: Applies <1> token to <Ally> <Every Turn>\"): the plain key gives N tokens every turn (each round start while Ready) to who (ally = one ally beside it, beside, self, allies, foe = the enemy facing it, foes, random); when hit = the old On Hit rule (the cards that had it carry it explicitly)."},"embolden":{"params":{"who":"emboldenWho"},"kinds":{"when":{"hit":"emboldenHit","play":"emboldenPlay","death":"emboldenDeath"}},"default":"Embolden 1: every turn an ally beside it gets 1 Mighty (deals double)","number":1,"stat":null,"ability":null,"about":"Embolden N (On Hit). SKILLS3-10 (2026-11-27): when play = ⬆️ every ally beside it gets N Mighty (emboldenPlay); when death = 💀 the same as it dies (emboldenDeath). SKNEW1 (2026-12-12, TOKSK1, owner 12-12 01:24: \"Embrittle Harden Enfeeble Embolden Hasten: Default: Applies <1> token to <Ally> <Every Turn>\"): the plain key gives N tokens every turn (each round start while Ready) to who (ally = one ally beside it, beside, self, allies, foe = the enemy facing it, foes, random); when hit = the old On Hit rule (the cards that had it carry it explicitly)."},"brittle":{"params":{"who":"brittleWho"},"kinds":{"when":{"hit":"brittleHit"}},"default":"Embrittle 1: every turn the enemy facing it gets 1 Fragile (takes double)","number":1,"stat":null,"ability":null,"about":"Embrittle N (key brittle; DEC20-SKILLS). SKNEW1 (2026-12-12, TOKSK1, owner 12-12 01:24: \"Embrittle Harden Enfeeble Embolden Hasten: Default: Applies <1> token to <Ally> <Every Turn>\"): the plain key gives N tokens every turn (each round start while Ready) to who (ally = one ally beside it, beside, self, allies, foe = the enemy facing it, foes, random); when hit = the old On Hit rule (the cards that had it carry it explicitly). Fragile tokens add up to 3, one off each upkeep."},"haste":{"params":{"who":"hasteWho"},"kinds":{"when":{"aura":"hasteAura"}},"default":"Hasten 1: every turn an ally beside it gets 1 Haste (Quick while it lasts)","number":1,"stat":null,"ability":null,"about":"Hasten N (key haste; ENGSK1208). SKNEW1 (2026-12-12, TOKSK1, owner 12-12 01:24: \"Embrittle Harden Enfeeble Embolden Hasten: Default: Applies <1> token to <Ally> <Every Turn>\"): the plain key gives N tokens every turn (each round start while Ready) to who (ally = one ally beside it, beside, self, allies, foe = the enemy facing it, foes, random); when hit = the old On Hit rule (the cards that had it carry it explicitly). when aura = the ENGSK1208 rule (it and the allies beside it are Quick while it lives: hasteAura)."},"attunement":{"params":{"el":"attunementEl"},"default":"Attunement 1 – Fire: while it is on the field, your units’ fire attacks deal 1 more","number":1,"stat":{"v":1,"el":"shock"},"ability":null,"about":"SKILLS3-11 (2026-11-27, package SKILLS3-B): v = N; el = the element (heat by default, cold, acid, water, shock). Your units’ swings, shots and skills of that element that land on a unit deal N more while it is on the field, Waiting too (Venom Master is poison’s)."},"stunOnHit":{"params":{},"kinds":{"kind":{"stone":"petrify"}},"default":"Stun: a landed attack stuns 1 in 3","number":1,"stat":null,"ability":null,"about":"Stun on Hit. SKNEW1 (2026-12-12): kind stone = Petrify N (On Strike: the enemy facing it turns to stone for N rounds; SK3), a listed skill again."},"dart":{"params":{},"kinds":{"type":{"poison":"poisonDart","ice":"iceDart","fire":"fireDart","serrated":"serratedDart"}},"default":"Sleep Dart 2: when played, one shot at the enemy facing it (else the nearest): Sleep 2","number":2,"stat":null,"ability":null,"about":"SKNEW1 (2026-12-12, decision SKMAP1-1 a): Dart N, Arrow's one-shot form. When played, one shot (no damage) that leaves N tokens of its kind: the plain key is Sleep Dart (Sleep N); type poison = N Poison, ice = Frozen N rounds, fire = N Burn, serrated = N Bleed. Defaults (engine SKNEW1.dartN): Sleep 2, Poison 3, Ice 2, Fire 5, Serrated 3."},"blast":{"params":{},"kinds":{"type":{"fire":"fireBlast","water":"waterBlast","poison":"poisonBlast","shock":"shockBlast"}},"default":"Ice Blast 1: every 2nd round while Ready, an Ice Bolt at the target and both units beside it","number":1,"stat":null,"ability":null,"about":"SKNEW1 (2026-12-12, decision SKMAP1-1 a): Blast N, Bolt's area form. Every 2nd round it is Ready, its bolt hits the target (the enemy facing it, else the nearest) and both units beside it, each with its Bolt kind's rule: the plain key is Ice Blast; type fire / water / poison / shock = Fire / Water / Poison / Electric Blast."},"sweep":{"params":{},"kinds":{"form":{"wide":"sweepWide"}},"default":"Cleave 1: its swing also hits the enemy units on the target's left and right for 1","number":1,"stat":null,"ability":null,"about":"Cleave N (key sweep; renamed from Sweep 2026-10-13, key kept). SKNEW2 (2026-12-13, decision SKMAP2-1 a, the owner's Maps 0-40 table: \"Cleave + Sweep\" on Map 13): form wide = Sweep N (key sweepWide), its swing also deals N (default 1) to every other enemy in the target's row."},"excavate":{"params":{},"kinds":{"kind":{"raise":"unearth"}},"default":"Excavate 1: when played, draw a Fossil card from your deck (if none, a random card from your discard)","number":1,"stat":null,"ability":null,"about":"SKNEW2 (2026-12-13, decision SKMAP2-1 a, the owner's Maps 0-40 table: Fossil and Excavate on Map 31): Excavate N, when played, N digs: a Fossil card (card tag \"Fossil\") from your deck, else a random card from your discard. kind raise = Unearth N (key unearth): MAPORDER1-E's Excavate, N graveyard creatures come back as Fossils (half stats, no skills, Wait 1, tokens)."}}};
+var __SKILL_PARAMS__ = {"version":1,"fields":{"v":"the plain value","gives":"the braces: skills and/or stats it has (Name - {...})","hp":"Health beside the Attack number","day":"[Attack, Health] by day","night":"[Attack, Health] at night","who":"which units count: kin / any (Esprit); ally (Harbinger); any / yours / foes (Carnage); yours / theirs (Throng); the token skills (TOKSK1): ally / beside / self / allies / foe / foes / random","n":"amount per counted unit","species":"a brood token's Swarm parameter","res":"the resource delivered or gained (Delivery: res; Felling: metal = Prospector); the resource Hoard counts (lumber default, stone, metal; ENG40)","bramble":"aims the shot at the enemy bramble","poison":"the shot carries the unit's Poison","bleed":"the shot carries the unit's Bleed","count":"shots a round","uses":"uses a fight","vs":"the status it hunts","style":"a look, no rules effect","armor":"Armor it has while its Shield lasts","when":"when it is raised (Shell: firstHit / afterAttack); when it goes off (Rend, Enfeeble, Harden, Embolden: play = ⬆️ On Play, death = 💀 On Death; SKILLS3-B); SKNEW1 (2026-12-12, TOKSK1): hit = On Hit, the five token skills' old rule (the plain key is every turn); aura = Hasten's always-on rule","kind":"a named version of the skill: its own rule and price (the old skill it replaces)","lasts":"how long it lasts: a round (default); lasting = for good; washed = until washed off","swings":"never = it never swings, it only shoots (Archer)","sees":"what it senses through: dark = darkness only (Darksight); default also Blind, Fog, Shadow","hold":"how it holds: full = the target does nothing (Constrict); bind = Bound only, no squeeze (Tangleweed)","shots":"true = its shots act twice too (Double Time)","stat":"the stat it grows: hp = Health (Spoils); atk = Attack (Weaponsmith)","range":"how far it counts allies: 2 = within 2 slots (Sociable); default adjacent","type":"the shot's damage type: fire, ice, acid, poison, shock (default: a plain arrow, physical)","form":"bolt = a bolt (Speed 1, before the rest swing); default an arrow (Speed 0, after the swings)","every":"round = it delivers every round it is Ready (Delivery every round); default once","el":"the element it attunes: heat (fire, the default), cold (ice), acid, water, shock (lightning) (Attunement, SKILLS3-B)","do":"the action in braces (Carrion {action}): a trigger action {do, who, amount ...}, run On Any Death instead of the heal (ENGSK1208)"},"families":{"diurnal":{"params":{"hp":"diurnalHp","gives":"diurnalGrant"},"default":"+1/+0 by day","number":null,"stat":{"v":1,"hp":2},"ability":{"gives":{"evasive":true,"thorns":1}},"about":"By day (and in Twilight). v = Attack, hp = Health; gives = skills or stats it has instead of the plain bonus."},"nocturnal":{"params":{"hp":"nocturnalHp","gives":"nocturnalGrant"},"default":"+1/+0 at night","number":null,"stat":{"v":2,"hp":1},"ability":{"gives":{"evasive":true,"regen":2}},"about":"At night (and in Twilight). v = Attack, hp = Health; gives = what it has instead of the plain bonus."},"crepuscular":{"params":{"hp":"crepuscularHp","day":"crepuscularDay","night":"crepuscularNight","gives":"crepuscularGrant"},"default":"+0/+1 at night (a bare flag in the engine; the editor writes a new row as day +1/+0, night +0/+1)","number":null,"stat":{"day":[1,0],"night":[0,2]},"ability":{"gives":{"day":{"evasive":true},"night":{"regen":2}}},"about":"Day and night parts: day / night = [Attack, Health] each (an old card's v + hp still read); gives = {day: {...}, night: {...}}."},"tide":{"params":{"gives":"tideGrant"},"default":"Flood +1 Attack, Ebb +1 Armor","number":null,"stat":{"gives":{"flood":{"attack":2,"health":2},"ebb":{"armor":2}}},"ability":{"gives":{"flood":{"fireArrow":4},"ebb":{"armor":2}}},"about":"gives = {flood: {...}, ebb: {...}}, what it has in each tide instead of the plain bonus."},"fullMoon":{"params":{"gives":"fullMoonGrant"},"default":"+3/+3 from the first full moon","number":3,"stat":{"v":2},"ability":{"gives":{"regen":2,"rage":true}},"about":"v = the +N/+N; gives = what it gains at the first full moon instead."},"rainrunner":{"params":{"gives":"rainrunnerGrant"},"default":"+N/+N and unblockable while it rains","number":null,"stat":{"v":2},"ability":{"gives":{"evasive":true}},"about":"v = the +N/+N; gives = what it has while it rains instead."},"swimmer":{"params":{"gives":"swimmerGrant"},"default":"On Tide a bonus, on Ebb +1 Armor (retired)","number":null,"stat":null,"ability":{"gives":{"attack":1}},"about":"Retired skill; old cards still read."},"loyal":{"params":{"gives":"loyalGrant"},"default":"+1/+0 while one of your leaders is on the field","number":null,"stat":{"v":[1,3]},"ability":{"v":[1,2],"gives":{"armor":1}},"about":"v = [Attack, Health]; gives = skills it has as well, while your leader stands."},"usurper":{"params":{"gives":"usurperGrant"},"default":"+1/+0 while the opposing leader is on the field","number":null,"stat":{"v":[2,0]},"ability":{"gives":{"pierce":1}},"about":"v = [Attack, Health]; gives = skills it has as well, while the enemy leader stands."},"king":{"params":{"gives":"kinglyGrant"},"default":"Crowned: Kingly {Tribute 1, Armor 2}","number":null,"stat":{"gives":{"attack":2,"health":2}},"ability":{"gives":{"tribute":1,"armor":3}},"about":"gives = what the Crown gives it instead of Kingly's default."},"liege":{"params":{"gives":"liegeGrant"},"default":"Liege {Assault 2} while a King is on its side","number":null,"stat":{"gives":{"attack":2}},"ability":{"gives":{"assault":2,"armor":1}},"about":"gives = what it has while a King is on its side."},"rage":{"params":{"gives":"rageGrant"},"default":"Below half Health: double Attack, half damage taken","number":null,"stat":{"gives":{"attack":2}},"ability":{"gives":{"pierce":2}},"about":"gives = what it gains on top while its Rage is on."},"stem":{"params":{"gives":"stemGrant"},"default":"Hands +1/+2 to the evolute placed over it","number":null,"stat":{"gives":{"attack":1,"health":3}},"ability":{"gives":{"armor":1}},"about":"gives = what it hands the evolute placed over it instead of +1/+2."},"chrysalis":{"params":{"gives":"stemGrant"},"default":"Hands its default to the evolute placed over it","number":null,"stat":{"gives":{"health":3}},"ability":{"gives":{"flying":true}},"about":"gives = what it hands the evolute placed over it."},"timbered":{"params":{"gives":"timberedGrant"},"default":"+0/+2 with 3+ Lumber","number":null,"stat":{"gives":{"attack":1,"health":1}},"ability":{"gives":{"armor":1}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"bedrock":{"params":{"gives":"bedrockGrant"},"default":"Armor 1 with 2+ Stone","number":null,"stat":{"gives":{"health":3}},"ability":{"gives":{"armor":2}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"forged":{"params":{"gives":"forgedGrant"},"default":"+1/+0 with 1+ Metal","number":null,"stat":{"gives":{"attack":2}},"ability":{"gives":{"pierce":1}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"lastStand":{"params":{"gives":"lastStandGrant"},"default":"+1/+1 while your bramble is at a third of its Health or less","number":null,"stat":{"gives":{"attack":2,"health":2}},"ability":{"gives":{"rage":true}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"plenty":{"params":{"gives":"plentyGrant"},"default":"+1/+1 while you hold 4+ cards","number":null,"stat":{"gives":{"attack":2}},"ability":{"gives":{"quick":true}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"scarcity":{"params":{"gives":"scarcityGrant"},"default":"+1/+0 while you hold 1 card or none","number":null,"stat":{"gives":{"health":2}},"ability":{"gives":{"evasive":true}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"foePlenty":{"params":{"gives":"foePlentyGrant"},"default":"+0/+2 while the opponent holds 4+ cards","number":null,"stat":{"gives":{"attack":1,"health":1}},"ability":{"gives":{"armor":1}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"foeScarcity":{"params":{"gives":"foeScarcityGrant"},"default":"+1/+0 while the opponent holds 1 card or none","number":null,"stat":{"gives":{"attack":2}},"ability":{"gives":{"pierce":1}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"heat":{"params":{"gives":"heatGrant"},"default":"+1/+0 while the field is hot","number":null,"stat":{"gives":{"attack":2}},"ability":{"gives":{"fireArrow":1}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"frost":{"params":{"gives":"frostGrant"},"default":"+0/+2 while the field is cold","number":null,"stat":{"gives":{"health":3}},"ability":{"gives":{"armor":1}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"rain":{"params":{"gives":"rainGrant"},"default":"+1/+1 while it rains","number":null,"stat":{"gives":{"attack":2}},"ability":{"gives":{"evasive":true}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"storm":{"params":{"gives":"stormGrant"},"default":"+2/+0 in a storm or strong wind","number":null,"stat":{"gives":{"attack":1,"health":1}},"ability":{"gives":{"flying":true}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"fog":{"params":{"gives":"fogGrant"},"default":"Evasive in fog or mist","number":null,"stat":{"gives":{"attack":1}},"ability":{"gives":{"stealth":true}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"salt":{"params":{"gives":"saltGrant"},"default":"Armor 1 on a salt-water map while the tide is out","number":null,"stat":{"gives":{"health":2}},"ability":{"gives":{"armor":2}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"drought":{"params":{"gives":"droughtGrant"},"default":"+1/+0 after 3 dry rounds on a weather map","number":null,"stat":{"gives":{"attack":2}},"ability":{"gives":{"thorns":1}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill."},"season":{"params":{"gives":"seasonGrant"},"default":"+1/+1 in its season (v names it; winter by default)","number":"winter","stat":{"v":"summer","gives":{"attack":2}},"ability":{"v":"spring","gives":{"regen":1}},"about":"State skill: the braces (gives) while the state holds, the default when the card prints the plain skill. v = the season."},"requiem":{"params":{"gives":"requiemGrant"},"default":"+2/+2 at 5+ units that died this fight, both sides","number":5,"stat":{"v":5,"gives":{"attack":3,"health":1}},"ability":{"v":5,"gives":{"evasive":true,"thorns":1}},"about":"Threshold skill: v = N (default 5); gives = the braces (default +2/+2) while the count is N or more."},"dirge":{"params":{"gives":"dirgeGrant"},"default":"+2/+2 at 3+ your units that died","number":3,"stat":{"v":3,"gives":{"attack":3,"health":1}},"ability":{"v":3,"gives":{"evasive":true,"thorns":1}},"about":"Threshold skill: v = N (default 3); gives = the braces (default +2/+2) while the count is N or more."},"carnage":{"params":{"gives":"carnageGrant"},"default":"+2/+2 at 3+ enemy deaths it saw","number":3,"stat":{"v":3,"gives":{"attack":3,"health":1}},"ability":{"v":3,"gives":{"evasive":true,"thorns":1}},"about":"Threshold skill: v = N (default 3); gives = the braces (default +2/+2) while the count is N or more. ENG39: who any = Requiem (any units died); who yours = Dirge (your units); who foes = Tally (enemy units); default: enemies it saw die.","kinds":{"who":{"any":"requiem","yours":"dirge","foes":"tally"}}},"muster":{"params":{"gives":"musterGrant"},"default":"+2/+2 at 6+ your units on the field","number":6,"stat":{"v":6,"gives":{"attack":3,"health":1}},"ability":{"v":6,"gives":{"evasive":true,"thorns":1}},"about":"Threshold skill: v = N (default 6); gives = the braces (default +2/+2) while the count is N or more."},"beset":{"params":{"gives":"besetGrant"},"default":"+2/+2 at 6+ enemy units on the field","number":6,"stat":{"v":6,"gives":{"attack":3,"health":1}},"ability":{"v":6,"gives":{"evasive":true,"thorns":1}},"about":"Threshold skill: v = N (default 6); gives = the braces (default +2/+2) while the count is N or more."},"throng":{"params":{"gives":"throngGrant"},"default":"+2/+2 at 10+ units on the field","number":10,"stat":{"v":10,"gives":{"attack":3,"health":1}},"ability":{"v":10,"gives":{"evasive":true,"thorns":1}},"about":"Threshold skill: v = N (default 10); gives = the braces (default +2/+2) while the count is N or more. ENG39: who yours = Muster (your side); who theirs = Beset (the enemy side); default: both sides.","kinds":{"who":{"yours":"muster","theirs":"beset"}}},"tally":{"params":{"gives":"tallyGrant"},"default":"+2/+2 at 3+ enemy units that died this fight","number":3,"stat":{"v":3,"gives":{"attack":3,"health":1}},"ability":{"v":3,"gives":{"evasive":true,"thorns":1}},"about":"Threshold skill: v = N (default 3); gives = the braces (default +2/+2) while the count is N or more."},"almanac":{"params":{"gives":"almanacGrant"},"default":"+2/+2 at 4+ cards you drew after your opening hand","number":4,"stat":{"v":4,"gives":{"attack":3,"health":1}},"ability":{"v":4,"gives":{"evasive":true,"thorns":1}},"about":"Threshold skill: v = N (default 4); gives = the braces (default +2/+2) while the count is N or more."},"riled":{"params":{"gives":"riledGrant"},"default":"+2/+2 at 3+ damage it took last round","number":3,"stat":{"v":3,"gives":{"attack":3,"health":1}},"ability":{"v":3,"gives":{"evasive":true,"thorns":1}},"about":"Threshold skill: v = N (default 3); gives = the braces (default +2/+2) while the count is N or more."},"esprit":{"params":{"hp":"espritHp","who":"espritWho"},"default":"+1/+0 whenever another Kin ally arrives","number":1,"stat":{"v":1,"hp":1},"ability":{"v":1,"who":"any"},"about":"v = Attack, hp = Health gained each time; who = kin (default) or any."},"swarm":{"params":{"n":"swarmN","species":"swarmSpecies"},"default":"+1 Attack per ally that shares a type","number":null,"stat":{"v":["Ants"],"n":2},"ability":null,"about":"v = the types counted (none: any shared type); n = Attack per ally; species = a brood token's Swarm parameter."},"defiance":{"params":{"n":"defianceN"},"default":"+1 Attack per enemy of the picked type","number":null,"stat":{"v":["Snake"],"n":1},"ability":null,"about":"v = the enemy types counted; n = Attack per enemy."},"delivery":{"params":{"res":"deliveryRes"},"default":"Delivery {Lumber x1}, once on Ready","number":1,"stat":{"v":1,"res":"stone"},"ability":null,"about":"v = how many; res = the resource (lumber by default; stone, metal, gold (ECONSK1), uranium, pearl, grace). ENG39: kind stockpile = Stockpile (Lumber once, its own price); kind pearl = Pearl (a Pearl once). ENG39: kind stockpile = Stockpile (Lumber once, its own price); kind pearl = Pearl (a Pearl once); every round = Delivery every round (owner 23:05 on ENG35-2; its res as before). SKFIN (2026-11-19, owner 11-18 23:55: \"Delivery is sufficient. The {Resource} is a parameter.\"): the card editor has one Delivery row, res picked beside N; the separate Delivery resource entry is gone from + Add Skill (deliveryRes still reads).","kinds":{"kind":{"stockpile":"stockpile","pearl":"pearl"},"every":{"round":"deliveryEvery"}}},"deliveryEvery":{"params":{"res":"deliveryRes"},"default":"Delivery {Lumber x1} every round","number":1,"stat":{"v":1,"res":"pearl"},"ability":null,"about":"v = how many a round; res = the resource (lumber by default)."},"tribeDelivery":{"params":{"res":"tribeDeliveryRes"},"default":"A delivery for each ally of its tribe","number":"Bee","stat":{"v":"Bee","res":"metal"},"ability":null,"about":"v = the tribe; res = the resource."},"arrow":{"params":{"bramble":"arrowBramble","poison":"arrowPoison","bleed":"arrowBleed","count":"arrowCount"},"default":"Arrow N: a shot each round at the enemy facing it","number":null,"stat":{"v":2,"count":2},"ability":{"v":2,"poison":true},"about":"v = damage; bramble = aim at the enemy bramble; poison / bleed = the shot carries the unit's own Poison / Bleed; count = shots a round. ENG39: swings never = Archer (Arrow N that never swings; its style part as before). ENG39: swings never = Archer (Arrow N that never swings; its style part as before). type fire / ice = Fire Arrow / Ice Arrow; type + form bolt = Fire / Ice / Acid / Poison / Shock Bolt (Speed 1). The bramble / poison / bleed riders sit beside type (owner on ENG35-4: \"Bramble can be a parameter\"). SKNEW1 (2026-12-12): type serrated = Serrated Arrow (N physical, a landed hit also leaves 1 Bleed); type poison = Poison Arrow (N poison damage: N Poison).","kinds":{"swings":{"never":"archer"},"type":{"fire":"fireArrow","ice":"iceArrow","serrated":"serratedArrow","poison":"poisonArrow"}},"kindSets":[{"match":{"type":"fire","form":"bolt"},"key":"fireBolt"},{"match":{"type":"ice","form":"bolt"},"key":"iceBolt"},{"match":{"type":"acid","form":"bolt"},"key":"acidBolt"},{"match":{"type":"poison","form":"bolt"},"key":"poisonBolt"},{"match":{"type":"shock","form":"bolt"},"key":"shockBolt"},{"match":{"type":"water","form":"bolt"},"key":"waterBolt"}]},"fireArrow":{"params":{"bramble":"fireArrowBramble","poison":"fireArrowPoison","bleed":"fireArrowBleed"},"default":"Fire Arrow N: a shot each round at the enemy facing it","number":null,"stat":{"v":3},"ability":{"v":2,"poison":true},"about":"v = damage; bramble = aim at the enemy bramble; poison / bleed = the shot carries the unit's own Poison / Bleed."},"fireBolt":{"params":{"bramble":"fireBoltBramble","poison":"fireBoltPoison","bleed":"fireBoltBleed"},"default":"Fire Bolt N: a shot each round at the enemy facing it","number":2,"stat":{"v":3},"ability":{"v":2,"poison":true},"about":"v = damage; bramble = aim at the enemy bramble; poison / bleed = the shot carries the unit's own Poison / Bleed."},"dive":{"params":{"uses":"diveUses"},"default":"Dive: one dive a fight, no bonus","number":1,"stat":{"v":2},"ability":{"v":1,"uses":2},"about":"v = the dive's bonus damage; uses = dives a fight (1 by default)."},"hunter":{"params":{"vs":"hunterVs"},"default":"+N damage against Weak foes","number":null,"stat":{"v":2,"vs":"poison"},"ability":null,"about":"v = the extra damage; vs = the status it hunts (weak, poison, bleed, wet, exposed)."},"archer":{"params":{"style":"archerStyle","count":"arrowCount"},"default":"Archer N: an arrow instead of a swing","number":null,"stat":{"v":3},"ability":{"v":3,"style":"drop"},"about":"v = the arrow's damage; style = its look (drop ...), no rules effect; count = arrows a turn (SKILLS2: Flurry of Arrows v (x count))."},"sap":{"params":{},"default":"Leech: each landed hit heals it for the damage dealt, up to its max Health","number":"blank (true) = the damage dealt; N = heal N a hit","stat":2,"ability":null,"about":"true or no number: heals the damage each hit deals (bramble hits too); a number N: heals N on each hit that lands. Capped at max Health; rides every melee hit (skill-delivery.json). Priced 2.3 plain, 1.15 x N numbered (skill-costs.json perN)."},"shield":{"params":{"armor":"shieldArmor"},"default":"Shield 1: arrives with 1 Shield","number":"N = the Shield it arrives with","stat":{"v":4,"armor":1},"ability":null,"about":"ENG37 (2026-11-08, owner 11:03, Armoured Shield): v = the Shield it arrives with; armor = +M Armor while any of its Shield remains (gone when the Shield breaks). Priced in tools/skill_costs.js (shieldArmor): Armor M's price x the rounds its Shield lasts by the 4-round rule. SKFIN (2026-11-19, owner 11-18 23:55): shown as Armoured Shield (two stacked shields), no longer Shield: Armor."},"shell":{"params":{"when":"shellWhen"},"default":"Shell 1: +1 Armor after it is first hit each round","number":"N = the Armor","stat":{"v":2,"when":"afterAttack"},"ability":null,"about":"ENG37 (2026-11-08, owner 11:03, Retreat into the shell): v = Armor N until the round ends; when = 'afterAttack': raised once its own swing is done (a foe that strikes first meets no Armor), else (default) by the first hit each round (FIX9)."},"keenSense":{"params":{},"kinds":{"sees":{"dark":"darksight"}},"default":"senses through Darkness, Pitch Black, Blind, Fog and Shadow","number":null,"stat":null,"ability":null,"about":"Keen Sense. sees dark = Darksight (darkness only). (ENG39, decision DES2-3)"},"speed":{"params":{},"kinds":{"kind":{"blitz":"blitz","swift":"swift"}},"default":"Speed 2","number":2,"stat":null,"ability":null,"about":"Speed N. kind blitz = Blitz (its swing and shots at Speed 10); kind swift = Swift (first and dodges; on no card). Quick stays its own skill (the Speed 2 name). (ENG39, decision DES2-3)"},"daunt":{"params":{},"kinds":{"lasts":{"lasting":"weaken","washed":"stench"}},"default":"-1 Attack for a round on each hit","number":1,"stat":null,"ability":null,"about":"Daunt N. lasts lasting = Weaken (for good); lasts washed = Stench (a token until washed off). (ENG39, decision DES2-3)"},"strangle":{"params":{},"kinds":{"hold":{"full":"constrict","bind":"tangle"}},"default":"Bound for a round and squeezed for 2","number":2,"stat":null,"ability":null,"about":"Strangle N. hold full = Constrict (does nothing, squeezed N); hold bind = Tangleweed (Bound N rounds, no squeeze). (ENG39, decision DES2-3)"},"exploit":{"params":{},"kinds":{"lasts":{"lasting":"scar"}},"default":"Vulnerable 2: two tokens, each later hit +1 and uses one","number":2,"stat":null,"ability":null,"about":"Vulnerable N (shown as Vulnerable since ENG39; key exploit). lasts lasting = Scar (+N for good). (ENG39, decision DES2-3)"},"carrion":{"params":{"do":"carrionDo"},"default":"On any death (another unit, either side): heal self 1","number":1,"stat":null,"ability":{"do":{"do":"buff","who":"self","amount":1,"amount2":1,"capPerRound":3}},"about":"Carrion N = On Any Death: heal self N (default 1). do = Carrion {action}: that action On Any Death instead (any trigger action: {do, who, sub, amount ...}); Harbinger N is Carrion {Empower self +N/+N, 3 a round}. (ENGSK1208, 2026-12-08, owner 23:16) SKNEW1 (2026-12-12): kind empower = Harbinger N (On Any Death: +N/+N on itself, 3 a round), a listed skill again.","kinds":{"kind":{"empower":"harbinger"}}},"harbinger":{"params":{},"kinds":{"who":{"ally":"berserk"}},"default":"+1/+1 when any unit dies","number":1,"stat":null,"ability":null,"about":"Harbinger N. who ally = Berserk (+N/+0 when an ally dies). (ENG39, decision DES2-3) Retired into Carrion {Empower self +N/+N, 3 a round} (ENGSK1208, 2026-12-08, owner 23:16: \"Carrion - takes over Harbinger's role\"); the key still plays."},"twinStrike":{"params":{},"kinds":{"shots":{"true":"doubleTime"}},"default":"swings twice","number":null,"stat":null,"ability":null,"about":"Twin Strike. shots true = Double Time (its shots twice too). (ENG39, decision DES2-3)"},"puncture":{"params":{},"kinds":{"kind":{"breach":"breach"}},"default":"1 to the enemy bramble on each landed melee hit","number":1,"stat":null,"ability":null,"about":"Puncture N. kind breach = Breach (the same rule under its own price entry). (ENG39, decision DES2-3)"},"momentum":{"params":{},"kinds":{"stat":{"hp":"spoils"}},"default":"+1/+0 on each kill","number":1,"stat":null,"ability":null,"about":"Momentum N. stat hp = Spoils (+0/+N on a creature kill). (ENG39, decision DES2-3)"},"armourer":{"params":{},"kinds":{"stat":{"atk":"weaponsmith"}},"default":"+0/+1 to a random ally every turn","number":1,"stat":null,"ability":null,"about":"Armourer N: every turn (while Ready) a random other ally gets +0/+N for good. stat atk = Weaponsmith (+N/+0). (BALDEC1 2026-12-15, the owner's rule, decision ARMOURER2-1)"},"felling":{"params":{},"kinds":{"kind":{"midas":"midas"},"res":{"metal":"prospector"}},"default":"1 Lumber on a kill","number":1,"stat":null,"ability":null,"about":"Felling N. kind midas = Midas Touch; res metal = Prospector (Metal on a kill). (ENG39, decision DES2-3)"},"hoard":{"params":{"res":"hoardRes"},"kinds":{"kind":{"timber":"timber"}},"default":"+1/+1 for every 3 Lumber you hold","number":1,"stat":{"v":2},"ability":null,"about":"Hoard N: +N/+N for every 3 Lumber you hold (ENG40, 2026-11-09, owner on ENG36-1: \"by default, Hoard N gives +N/+N per 3 lumber. For stone, per 2, for metal, per 1.\"); res stone = every 2 Stone, res metal = every Metal (rounded down). kind timber = Timber (+1/+1 a Lumber, its own price). (ENG39, decision DES2-3)"},"formation":{"params":{},"kinds":{"range":{"2":"sociable"}},"default":"+1/+0 for each adjacent ally","number":1,"stat":null,"ability":null,"about":"Formation N. range 2 = Sociable (+A/+H for each ally within 2 slots). (ENG39, decision DES2-3)"},"plunder":{"params":{"res":"plunderRes"},"default":"a landed swing steals up to N Gold","number":1,"stat":null,"ability":null,"about":"SKAUD1 (2026-11-18): v = how many it steals; res = the resource (gold by default; lumber = the old Swipe N, merged into Plunder)."},"rend":{"params":{},"kinds":{"when":{"play":"rendPlay","death":"rendDeath"}},"kindSets":[{"match":{"when":"death","who":"around"},"key":"rendAround"}],"default":"Rend 1: its hits give the target 1 Vulnerable (takes double)","number":1,"stat":null,"ability":null,"about":"Rend N (On Hit). SKILLS3-10 (2026-11-27): when play = ⬆️ the enemy facing it gets N Vulnerable (rendPlay); when death = 💀 its killer does (rendDeath); when death, who around = 💀 every unit beside or facing it, yours too (rendAround, owner 11-27 11:22)."},"enfeeble":{"params":{"who":"enfeebleWho"},"kinds":{"when":{"hit":"enfeebleHit","play":"enfeeblePlay","death":"enfeebleDeath"}},"default":"Enfeeble 1: every turn the enemy facing it gets 1 Feeble (deals half)","number":1,"stat":null,"ability":null,"about":"Enfeeble N (On Hit). SKILLS3-10 (2026-11-27): when play = ⬆️ the enemy facing it gets N Feeble (enfeeblePlay); when death = 💀 its killer does (enfeebleDeath). SKNEW1 (2026-12-12, TOKSK1, owner 12-12 01:24: \"Embrittle Harden Enfeeble Embolden Hasten: Default: Applies <1> token to <Ally> <Every Turn>\"): the plain key gives N tokens every turn (each round start while Ready) to who (ally = one ally beside it, beside, self, allies, foe = the enemy facing it, foes, random); when hit = the old On Hit rule (the cards that had it carry it explicitly)."},"harden":{"params":{"who":"hardenWho"},"kinds":{"when":{"hit":"hardenHit","play":"hardenPlay","death":"hardenDeath"}},"default":"Harden 1: every turn an ally beside it gets 1 Sturdy (takes half)","number":1,"stat":null,"ability":null,"about":"Harden N (On Hit). SKILLS3-10 (2026-11-27): when play = ⬆️ every ally beside it gets N Sturdy (hardenPlay); when death = 💀 the same as it dies (hardenDeath). SKNEW1 (2026-12-12, TOKSK1, owner 12-12 01:24: \"Embrittle Harden Enfeeble Embolden Hasten: Default: Applies <1> token to <Ally> <Every Turn>\"): the plain key gives N tokens every turn (each round start while Ready) to who (ally = one ally beside it, beside, self, allies, foe = the enemy facing it, foes, random); when hit = the old On Hit rule (the cards that had it carry it explicitly)."},"embolden":{"params":{"who":"emboldenWho"},"kinds":{"when":{"hit":"emboldenHit","play":"emboldenPlay","death":"emboldenDeath"}},"default":"Embolden 1: every turn an ally beside it gets 1 Mighty (deals double)","number":1,"stat":null,"ability":null,"about":"Embolden N (On Hit). SKILLS3-10 (2026-11-27): when play = ⬆️ every ally beside it gets N Mighty (emboldenPlay); when death = 💀 the same as it dies (emboldenDeath). SKNEW1 (2026-12-12, TOKSK1, owner 12-12 01:24: \"Embrittle Harden Enfeeble Embolden Hasten: Default: Applies <1> token to <Ally> <Every Turn>\"): the plain key gives N tokens every turn (each round start while Ready) to who (ally = one ally beside it, beside, self, allies, foe = the enemy facing it, foes, random); when hit = the old On Hit rule (the cards that had it carry it explicitly)."},"brittle":{"params":{"who":"brittleWho"},"kinds":{"when":{"hit":"brittleHit"}},"default":"Embrittle 1: every turn the enemy facing it gets 1 Fragile (takes double)","number":1,"stat":null,"ability":null,"about":"Embrittle N (key brittle; DEC20-SKILLS). SKNEW1 (2026-12-12, TOKSK1, owner 12-12 01:24: \"Embrittle Harden Enfeeble Embolden Hasten: Default: Applies <1> token to <Ally> <Every Turn>\"): the plain key gives N tokens every turn (each round start while Ready) to who (ally = one ally beside it, beside, self, allies, foe = the enemy facing it, foes, random); when hit = the old On Hit rule (the cards that had it carry it explicitly). Fragile tokens add up to 3, one off each upkeep."},"haste":{"params":{"who":"hasteWho"},"kinds":{"when":{"aura":"hasteAura"}},"default":"Hasten 1: every turn an ally beside it gets 1 Haste (Quick while it lasts)","number":1,"stat":null,"ability":null,"about":"Hasten N (key haste; ENGSK1208). SKNEW1 (2026-12-12, TOKSK1, owner 12-12 01:24: \"Embrittle Harden Enfeeble Embolden Hasten: Default: Applies <1> token to <Ally> <Every Turn>\"): the plain key gives N tokens every turn (each round start while Ready) to who (ally = one ally beside it, beside, self, allies, foe = the enemy facing it, foes, random); when hit = the old On Hit rule (the cards that had it carry it explicitly). when aura = the ENGSK1208 rule (it and the allies beside it are Quick while it lives: hasteAura)."},"attunement":{"params":{"el":"attunementEl"},"default":"Attunement 1 – Fire: while it is on the field, your units’ fire attacks deal 1 more","number":1,"stat":{"v":1,"el":"shock"},"ability":null,"about":"SKILLS3-11 (2026-11-27, package SKILLS3-B): v = N; el = the element (heat by default, cold, acid, water, shock). Your units’ swings, shots and skills of that element that land on a unit deal N more while it is on the field, Waiting too (Venom Master is poison’s)."},"stunOnHit":{"params":{},"kinds":{"kind":{"stone":"petrify"}},"default":"Stun: a landed attack stuns 1 in 3","number":1,"stat":null,"ability":null,"about":"Stun on Hit. SKNEW1 (2026-12-12): kind stone = Petrify N (On Strike: the enemy facing it turns to stone for N rounds; SK3), a listed skill again."},"dart":{"params":{},"kinds":{"type":{"poison":"poisonDart","ice":"iceDart","fire":"fireDart","serrated":"serratedDart"}},"default":"Sleep Dart 2: when played, one shot at the enemy facing it (else the nearest): Sleep 2","number":2,"stat":null,"ability":null,"about":"SKNEW1 (2026-12-12, decision SKMAP1-1 a): Dart N, Arrow's one-shot form. When played, one shot (no damage) that leaves N tokens of its kind: the plain key is Sleep Dart (Sleep N); type poison = N Poison, ice = Frozen N rounds, fire = N Burn, serrated = N Bleed. Defaults (engine SKNEW1.dartN): Sleep 2, Poison 3, Ice 2, Fire 5, Serrated 3."},"blast":{"params":{},"kinds":{"type":{"fire":"fireBlast","water":"waterBlast","poison":"poisonBlast","shock":"shockBlast"}},"default":"Ice Blast 1: every 2nd round while Ready, an Ice Bolt at the target and both units beside it","number":1,"stat":null,"ability":null,"about":"SKNEW1 (2026-12-12, decision SKMAP1-1 a): Blast N, Bolt's area form. Every 2nd round it is Ready, its bolt hits the target (the enemy facing it, else the nearest) and both units beside it, each with its Bolt kind's rule: the plain key is Ice Blast; type fire / water / poison / shock = Fire / Water / Poison / Electric Blast."},"sweep":{"params":{},"kinds":{"form":{"wide":"sweepWide"}},"default":"Cleave 1: its swing also hits the enemy units on the target's left and right for 1","number":1,"stat":null,"ability":null,"about":"Cleave N (key sweep; renamed from Sweep 2026-10-13, key kept). SKNEW2 (2026-12-13, decision SKMAP2-1 a, the owner's Maps 0-40 table: \"Cleave + Sweep\" on Map 13): form wide = Sweep N (key sweepWide), its swing also deals N (default 1) to every other enemy in the target's row."},"excavate":{"params":{},"kinds":{"kind":{"raise":"unearth"}},"default":"Excavate 1: when played, draw a Fossil card from your deck (if none, a random card from your discard)","number":1,"stat":null,"ability":null,"about":"SKNEW2 (2026-12-13, decision SKMAP2-1 a, the owner's Maps 0-40 table: Fossil and Excavate on Map 31): Excavate N, when played, N digs: a Fossil card (card tag \"Fossil\") from your deck, else a random card from your discard. kind raise = Unearth N (key unearth): MAPORDER1-E's Excavate, N graveyard creatures come back as Fossils (half stats, no skills, Wait 1, tokens)."}}};
 (function(root, factory){
   if(typeof module === 'object' && module.exports){ let P = null; try{ P = require('./canonical/skill-params.json'); }catch(e){} module.exports = factory(P); }
   else root.BramblewoodSkillParams = factory(typeof __SKILL_PARAMS__ !== 'undefined' ? __SKILL_PARAMS__ : null);
@@ -318,14 +318,38 @@ var __SKILL_PARAMS__ = {"version":1,"fields":{"v":"the plain value","gives":"the
     if(!has(v, 'v')) out[k] = true; else if(v.v !== null) out[k] = v.v;
     const ps = FAM[k].params; Object.keys(ps).forEach(f=>{ if(has(v, f)) out[ps[f]] = v[f]; });
   }
-  function needsExpand(e){ if(!plainObj(e)) return false; for(const k in e){ if(isFused(k, e[k])) return true; } return false; }
+  const ON_OLD = {onHit: 'onAttack', onRoundStart: 'perTurn', onKillCreature: 'onKill'};
+  const gains = resource=> ()=> ({do: 'gain', resource});
+  const DO_OLD = {
+    gainGold: gains('lumber'), gainLumber: gains('lumber'), gainStone: gains('stone'), gainGrace: gains('grace'), gainDevilry: gains('devilry'),
+    buffAttack: ()=> ({do: 'buff', who: 'self'}), buffHealth: t=> ({do: 'buff', who: 'self', amount: undefined, amount2: t.amount}),
+    buffAlly: t=> ({do: 'buff', who: t.target === 'randomEnemy' ? 'enemy' : 'ally', sub: /^(left|right)$/.test(t.target) ? 'adjacent' : 'random', target: undefined}),
+    buffAll: ()=> ({do: 'buff', who: 'ally', sub: 'all'}),
+    debuffAttack: t=> ({do: 'debuff', who: 'enemy', sub: t.target === 'all' ? 'all' : 'adjacent', target: undefined}),
+    exileSelf: ()=> ({do: 'exile', who: 'self'}), poisonTick: ()=> ({do: 'pulse'}),
+    grantShield: t=> [['amount', 'self'], ['adjacent', 'ally', 'beside'], ['surrounding', 'ally', 'around'], ['allies', 'ally', 'all']].filter(g=> Number(t[g[0]]) > 0)
+      .map(([f, who, sub])=> ({do: 'shield', who, sub, amount: Number(t[f]), adjacent: undefined, surrounding: undefined, allies: undefined}))
+  };
+  const isOldTrig = t=> !!t && (has(ON_OLD, t.on) || has(DO_OLD, t.do) || t.turnOf !== undefined);
+  function trigNow(t){
+    if(!isOldTrig(t)) return [t];
+    const base = Object.assign({}, t, has(ON_OLD, t.on) ? {on: ON_OLD[t.on]} : null);
+    if(base.turnOf && base.turnOf !== 'both') base.every = 2;
+    delete base.turnOf;
+    const to = has(DO_OLD, t.do) ? DO_OLD[t.do](t) : {};
+    return (Array.isArray(to) ? to : [to]).map(x=>{ const o = Object.assign({}, base, x); Object.keys(o).forEach(k=>{ if(o[k] === undefined) delete o[k]; }); return o; });
+  }
+  const oldTrigs = e=> Array.isArray(e.triggers) && e.triggers.some(isOldTrig);
+  function needsExpand(e){ if(!plainObj(e)) return false; if(oldTrigs(e) || isOldTrig(e.carrionDo)) return true; for(const k in e){ if(isFused(k, e[k])) return true; } return false; }
   function expand(e){
     if(!needsExpand(e)) return e;
     const out = {};
     Object.keys(e).forEach(k=>{ const v = e[k];
+      if(k === 'triggers' && oldTrigs(e)){ out[k] = [].concat(...v.map(trigNow)); return; }
       if(!isFused(k, v)){ out[k] = v; return; }
       expandOne(out, k, v);
     });
+    if(isOldTrig(out.carrionDo)) out.carrionDo = trigNow(out.carrionDo)[0] || out.carrionDo;
     return out;
   }
   function fuse(e0){
@@ -455,7 +479,7 @@ var __SKILL_PARAMS__ = {"version":1,"fields":{"v":"the plain value","gives":"the
   function kindOf(k){ return has(KIND, k) ? [KIND[k][0], typedMatch(KIND[k][1])] : null; }
   function rootOf(k){ const b = fusedKey(k); return has(KIND, b) ? KIND[b][0] : b; }
   function kindsOf(k){ return (has(FK, k) ? FK[k] : []).map(e=> ({match: typedMatch(e.match), key: e.key})); }
-  return {PARAMS: P, FAMILIES: FAM, ALIAS, KIND, isFused, needsExpand, expand, fuse, expandDef, fuseDef, expandDefsInPlace, aliasOf, familyOf, fusedKey, kindOf, rootOf, kindsOf, retire, retireDef, needsRetire, RETIRED};
+  return {PARAMS: P, FAMILIES: FAM, ALIAS, KIND, isFused, needsExpand, expand, fuse, expandDef, fuseDef, expandDefsInPlace, aliasOf, familyOf, fusedKey, kindOf, rootOf, kindsOf, retire, retireDef, needsRetire, RETIRED, trigNow, ON_OLD, DO_OLD};
 });
 (function(root){
   'use strict';
@@ -679,7 +703,7 @@ function ensureStat(stats, side, defId){
   };
   return stats[k];
 }
-const TRIGGER_KEYS = ['onSpawn','onReady','onDeath','onAttacked','onAttack','onKill','onRoundStart','onExile',
+const TRIGGER_KEYS = ['onSpawn','onReady','onDeath','onAttacked','onAttack','onKill','onExile',
   'onAllySpawn','onEnemySpawn','onColumnSpawn','onAllyDie','onHeal','onHealed','onAllyHealed','onDiscard',
   'onAllyPlayed','onEnemyPlayed','onAllyReady','onEnemyReady','onMove',
   'onSacrifice',
@@ -687,13 +711,14 @@ const TRIGGER_KEYS = ['onSpawn','onReady','onDeath','onAttacked','onAttack','onK
   'onEnterSlot',
   'onAnyDeath'];
 const ALWAYS_ON_HOOKS = new Set(['onSpawn','onReady','onDeath','onExile','onAttack','onKill','onDiscard','onSacrifice','onCharge','onEnterSlot'  ]);
-TRIGGER_KEYS.push('onEnemyEnter', 'onHit', 'onKillCreature');
+TRIGGER_KEYS.push('onEnemyEnter', 'perTurn', 'onCharge');
+TRIGGER_KEYS.push('onBramble', 'onAfflict', 'onLow'); ALWAYS_ON_HOOKS.add('onLow');
 ALWAYS_ON_HOOKS.add('onHit'); ALWAYS_ON_HOOKS.add('onKillCreature');
 TRIGGER_KEYS.push('onAction'); ALWAYS_ON_HOOKS.add('onAction');
 const TRIGGER_LAYER_CAP = 5;
-const ACTION_KEYS = ['damage','gainGold','gainGrace','gainDevilry','gainStone','gainLumber','gain','refine','drawCard','exileGrave','spawnCard','buffAttack','debuffAttack','buffHealth','buff','debuff','poison','bleed','exile','exileSelf','expose','reduceWaitOfSpawned','stun','buffAlly','swapPositions','heal','cleanse','addWait','missile','mindControl','stunPlayer','shield','fireHit','rebuild','positionBeam','duplicate','devourGrave','buffAll','stench','silence','stymie','exhaust','petrify','vulnerable','barrage','smokeScreen','magnet'];
+const ACTION_KEYS = ['damage','gain','refine','drawCard','exileGrave','spawnCard','buff','debuff','poison','bleed','exile','expose','reduceWaitOfSpawned','stun','swapPositions','heal','cleanse','addWait','missile','mindControl','stunPlayer','shield','fireHit','rebuild','positionBeam','duplicate','devourGrave','stench','silence','stymie','exhaust','petrify','vulnerable','barrage','smokeScreen','magnet'];
 ACTION_KEYS.push('forgeWeapon', 'disarm', 'revive'  );
-ACTION_KEYS.push('exploit', 'poisonTick', 'pulse');
+ACTION_KEYS.push('exploit', 'pulse');
 ACTION_KEYS.push('arrow');
 ACTION_KEYS.push('strangle', 'constrict');
 ACTION_KEYS.push('rend', 'enfeeble', 'weaken', 'grant');
@@ -710,7 +735,8 @@ const ENG36_STATUS = {
 ACTION_KEYS.push('grantFastForward');
 ACTION_KEYS.push('forage');
 ACTION_KEYS.push('layTile');
-ACTION_KEYS.push('grantShield');
+const FLURRY_ACTS = ['arrow', 'missile', 'damage'], FLURRY_MAX = 8;
+function flurryN(v){ return Math.max(1, Math.min(FLURRY_MAX, Math.round(Number(v) || 1))); }
 function makeSimEngine(CARD_DEFS, rnd, opts){
   if(SKILL_PARAMS_LIB && CARD_DEFS) SKILL_PARAMS_LIB.expandDefsInPlace(CARD_DEFS);
   rnd = rnd || Math.random;
@@ -898,13 +924,12 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(rw) Object.keys(rw).forEach(sl=>{ const c = rw[sl]; if(c) map[Number(sl)] = {kind:'card', card:c, dir:0, reserveRow:r}; }); return map; }
   const ROW_SWING_SHARE = 0.5;
   const INSPIRE_TOKEN_ATK = 1;
-  let inspPassNo = 0, inspMover = null;
-  function inspMark(c){ if(c && ((c.inspired||0) > 0 || (c.inspTokens||0) > 0)) c._inspSpend = {p: inspPassNo, tok: c.inspTokens||0, atk: c.inspired||0}; }
+  let inspMover = null, inspArea = false;
+  function inspMark(c){ if(!c || !((c.inspired||0) > 0 || (c.inspTokens||0) > 0)) return;
+    const s = c._inspSpend || (c._inspSpend = {tok: 0, atk: 0}); s.tok += c.inspTokens||0; s.atk += c.inspired||0; c.inspTokens = 0; c.inspired = 0; }
   function inspSpendPass(players, sideOf, events){
-    [1, 2].forEach(pid=>{ const pl = players[pid]; if(pl) rowsUnitsOf(pl).forEach(c=>{ const s = c && c._inspSpend; if(!s) return; c._inspSpend = null; if(s.p !== inspPassNo) return;
-      const tok = Math.min(s.tok, c.inspTokens||0), atk = Math.min(s.atk, c.inspired||0); if(!(tok > 0 || atk > 0)) return;
-      c.inspTokens = (c.inspTokens||0) - tok; c.inspired = (c.inspired||0) - atk;
-      if(recordEvents && events) events.push({type:'statusFx', kind:'inspiredSpent', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetUid:c.uid, targetDefId:c.defId, amount:atk, tokens:tok, left: c.inspTokens || undefined}); }); });
+    [1, 2].forEach(pid=>{ const pl = players[pid]; if(pl) rowsUnitsOf(pl).forEach(c=>{ const s = c && c._inspSpend; if(!s) return; c._inspSpend = null;
+      if(recordEvents && events) events.push({type:'statusFx', kind:'inspiredSpent', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetUid:c.uid, targetDefId:c.defId, amount:s.atk, tokens:s.tok, left: c.inspTokens || undefined}); }); });
   }
   function rowShareOf(n){ return n > 0 ? n * ROW_SWING_SHARE : n; }
   function rowFreeSlotNear(pl, r, s0, selfOk){ const rw = pl && pl.reserve && pl.reserve[r - 1]; if(!rw) return null; s0 = Number.isInteger(s0) ? s0 : 0;
@@ -2451,7 +2476,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const ids = rowsUnitsOf(pl).filter(c=> c && !c.gap && c.hp > 0 && !c.cageOf).map(c=> c.defId).concat((pl.hand || []).map(h=> h && h.defId), pl.deck || []);
     ids.forEach(id=>{ const d = CARD_DEFS[id]; if(!d) return; const e = d.effects || {}, ts = trigsOf(d);
       if(PIPS4_MAKE[res].some(k=> e[k]) || (e.deliveryEvery && deliveryResOf(e) === res) || (e.plunder && (PLUNDER_RES.includes(e.plunderRes) ? e.plunderRes : 'gold') === res)
-        || ts.some(t=> (t.do === 'gain' && t.resource === res) || (res === 'stone' && t.do === 'gainStone'))) out.have = true;
+        || ts.some(t=> (t.do === 'gain' && t.resource === res) )) out.have = true;
       if(Number(d[res + 'Cost']) > 0 || PIPS4_READ[res].some(k=> e[k]) || (e.hoard && hoardResOf(e) === res) || ts.some(t=> t.pay && t.pay[res] > 0)
         || (res !== 'pearl' && e.transform && typeof e.transform === 'object' && transformConds(e.transform).includes('rich'))) out.use = true; });
     return out;
@@ -3134,6 +3159,14 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(targetExclude && r && r.card) targetExclude.add(r.card.uid);
     return r;
   }
+  function grantees(players, playerId, boardCard, who, sub){
+    const pl = players[playerId], ok = c=> c && !c.gap && c.hp > 0 && !c.cageOf; let list;
+    if(who === 'self') list = [boardCard];
+    else if(who !== 'enemy' && sub === 'all') list = rowsUnitsOf(pl).filter(c=> c !== boardCard && kinOk(boardCard, c));
+    else if(who !== 'enemy' && (sub === 'beside' || sub === 'around')) list = (sub === 'around' && slotMode && Number.isInteger(boardCard.slot) ? surroundingOwnOf(pl, boardCard) : adjacentOf(pl, boardCard)).filter(c=> c !== boardCard && kinOk(boardCard, c));
+    else { const tg = resolveGeneralTarget(players, playerId, boardCard, who, sub); list = tg ? [tg.card] : []; }
+    return list.filter((c, i)=> ok(c) && list.indexOf(c) === i);
+  }
   let forcedTarget = null;
   function resolveGeneralTarget0(players, playerId, boardCard, who, sub){
     const pl = players[playerId], enemy = players[otherId(playerId)];
@@ -3687,15 +3720,15 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const zoneArr = exileCost.zone==='graveyard' ? pl.graveyard : pl.hand.filter(h=>h.uid!==excludeUid);
     return zoneArr.length >= exileCost.count;
   }
+  function handGain(pl, t){ const amount = Math.max(0, Number(t.amount)||0), resource = t.resource || 'lumber', k = resource === 'pearl' ? 'pearls' : resource; if(!amount) return null;
+    pl[k] = (pl[k]||0) + amount; return {resource, amount}; }
   function fireOnExile(players, sideOf, playerId, defId, stats, events){
     const def = CARD_DEFS[defId];
     if(!def || !def.effects || !Array.isArray(def.effects.triggers)) return;
     if(!def.effects.triggers.some(t=>t.on==='onExile')) return;
     const pl = players[playerId], mySide = sideOf(playerId);
     def.effects.triggers.filter(t=>t.on==='onExile').forEach(t=>{
-      if(t.do==='gainGold'){ pl.lumber += (t.amount||0); ensureStat(stats,mySide,defId).lumberGenerated += (t.amount||0); if(recordEvents&&events) events.push({type:'lumber', side:mySide, defId, amount:t.amount||0}); }
-      else if(t.do==='gainGrace'){ pl.grace += (t.amount||0); ensureStat(stats,mySide,defId).graceGenerated += (t.amount||0); if(recordEvents&&events) events.push({type:'grace', side:mySide, defId, amount:t.amount||0}); }
-      else if(t.do==='gainDevilry'){ pl.devilry += (t.amount||0); ensureStat(stats,mySide,defId).devilryGenerated += (t.amount||0); if(recordEvents&&events) events.push({type:'devilry', side:mySide, defId, amount:t.amount||0}); }
+      if(t.do==='gain'){ const g = handGain(pl, t); if(g && recordEvents && events) events.push({type:g.resource, side:mySide, defId, amount:g.amount}); }
       else if(t.do==='drawCard'){ draw(pl, t.count||1, mySide, stats, events); }
     });
   }
@@ -4296,7 +4329,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const e40Arrow = eng40ArrowNow; eng40ArrowNow = false;
     if(shot && e40Arrow && attUid != null && typeof amount === 'number' && amount > 0) amount += eng34FletchOf(players[ownerId]);
     if(shot && attUid != null && typeof amount === 'number' && amount > 0 && players[ownerId]){ const hg = allBoardCards(players[ownerId]).find(x=> x && x.uid === attUid); if(hg) amount += tileN(ownerId, hg, 'highGround'); }
-    const inspA = (shot && inspMover && attUid != null && attUid === inspMover.uid && typeof amount === 'number' && amount > 0) ? (inspMover.inspired||0) : 0; if(inspA > 0) amount += inspA;
+    const inspA = (shot && inspMover && !inspArea && attUid != null && attUid === inspMover.uid && typeof amount === 'number' && amount > 0) ? (inspMover.inspired||0) : 0; if(inspA > 0) amount += inspA;
     if(shot && target && target.kind === 'card' && target.card){ const rf = reflectShotOf(players, sideOf, ownerId, target.card, events);
       if(rf) return fireDamageAction(players, sideOf, rf.pid, rf.src.defId, amount, dmgType, rf.target, stats, events, killCredit, rf.src.uid, false, armored); }
     const owner = players[ownerId], enemy = players[otherId(ownerId)];
@@ -4336,6 +4369,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       const dmg = damageHQ(enemy, realAmount);
       aStat.dealt += dmg; aStat.faceDamage += dmg;
       if(recordEvents && events) events.push({type:'hitHQ', side:sideOf(ownerId), attDefId, attUid, targetSide:sideOf(otherId(ownerId)), dmg, ranged:true, bulwark:Math.min(bulwarkBlocked, realAmount)});
+      if(attUid != null) s2BrambleHurt(players, sideOf, otherId(ownerId), allBoardCards(owner).find(x=> x && x.uid === attUid), dmg, stats, events);
     }
   }
   const numN = (v, d)=> v === true ? (d||1) : Math.max(0, Number(v)||0);
@@ -4697,9 +4731,35 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     let opp = null; try{ opp = opposingCardOf(players, pid, a); }catch(e){ opp = null; } if(!opp || !opp.card) return false;
     return opp.card === x || besideOf(players[otherId(pid)], opp.card).includes(x);
   }
+  const S2_AFFLICT = {poison: c=> (c.poison|0) + (c.gpoison|0), bleed: c=> c.bleed|0, burn: c=> c.burn|0, decay: c=> c.decay|0, freeze: c=> c.frozen|0, sleep: c=> c.asleep|0, paralyze: c=> c.paralyzed|0,
+    stun: c=> c.stunned|0, blind: c=> c.blind|0, confuse: c=> c.confused|0, shock: c=> c.shocked|0, fragile: c=> c.brittle|0, feeble: c=> c.feeble|0};
+  const S2_SOURCES = ['poison', 'greaterPoison', 'bleed', 'poisonPowder', 'sleepPowder', 'paralysisPowder', 'fireArrow', 'iceArrow', 'poisonArrow', 'serratedArrow', 'fireBolt', 'iceBolt', 'poisonBolt', 'shockBolt', 'freeze', 'stunOnHit', 'shock', 'decay', 'confuse', 'blind', 'rend', 'enfeeble', 'brittle', 'miasma'];
+  const s2Hooks = new WeakMap(), S2_LOW_AT = 50; let s2InBramble = false, s2ScanNo = 0;
+  function s2Has(c, hook){ const d = c && CARD_DEFS[c.defId]; if(!d) return false; let m = s2Hooks.get(d); if(!m) s2Hooks.set(d, m = {}); return m[hook] === undefined ? (m[hook] = trigsOf(d).some(t=> t.on === hook)) : m[hook]; }
+  function s2BrambleHurt(players, sideOf, pid, src, dmg, stats, events){
+    if(!(dmg > 0) || s2InBramble || !players[pid]) return; s2InBramble = true;
+    const fire = (owner, c, whose)=>{ if(c && c.hp > 0 && !c.gap && s2Has(c, 'onBramble')) runCustomTriggers(players, sideOf, owner, c, CARD_DEFS[c.defId], 'onBramble', stats, events, {whose}); };
+    try{ fire(otherId(pid), src, 'enemy'); if(src) upkeepUnitsOf(players[pid]).forEach(c=> fire(pid, c, 'own')); } finally{ s2InBramble = false; } }
+  function s2Scan(players, sideOf, stats, events){ s2ScanNo++;
+    const live = pid=> upkeepUnitsOf(players[pid]).filter(c=> c && !c.gap && c.hp > 0 && !c.cageOf); let went = false;
+    [1, 2].forEach(pid=> live(pid).forEach(c=>{ if(!s2Has(c, 'onLow')) return; const pct = 100 * c.hp / Math.max(1, c.maxHp || c.hp), was = c._lowAt === undefined ? 101 : c._lowAt;
+      if(pct < was && pct <= 99){ c._lowAt = pct; went = true; runCustomTriggers(players, sideOf, pid, c, CARD_DEFS[c.defId], 'onLow', stats, events, {low:[pct, was]}); } }));
+    [1, 2].forEach(pid=>{ const hs = live(pid).filter(c=> s2Has(c, 'onAfflict')); if(!hs.length) return;
+      live(otherId(pid)).forEach(v=>{ const now = {}; Object.keys(S2_AFFLICT).forEach(k=>{ const x = S2_AFFLICT[k](v); if(x > 0) now[k] = x; });
+        const was = v._aff && v._aff.at === s2ScanNo - 1 ? v._aff.on : null; v._aff = {at: s2ScanNo, on: now};
+        const got = was ? Object.keys(now).filter(k=> now[k] > (was[k] || 0)) : []; if(!got.length) return; went = true;
+        hs.forEach(h=>{ if(h.hp > 0) runCustomTriggers(players, sideOf, pid, h, CARD_DEFS[h.defId], 'onAfflict', stats, events, {subjectCard:v, afflicted:got}); }); }); });
+    return went; }
+  function s2Skips(boardCard, hook, t, i, extra){ const x = extra || {};
+    if(hook === 'perTurn') return !!x.notReady && !t.whileWaiting;
+    if(hook === 'onBramble') return (t.whose === 'own' ? 'own' : 'enemy') !== x.whose;
+    if(hook === 'onLow'){ const at = Number(t.at) || S2_LOW_AT; return !(x.low && x.low[0] <= at && x.low[1] > at); }
+    if(hook === 'onAfflict'){ if(t.status && !(x.afflicted || []).includes(t.status)) return true; const v = x.subjectCard, m = v._affBy && v._affBy.r === turnNo ? v._affBy : (v._affBy = {r: turnNo}), k = boardCard.uid + ':' + i; if(m[k]) return true; m[k] = 1; }
+    return false; }
   function watchScan(players, sideOf, stats, events){
     if(!players || !players[1] || !players[2]) return;
     floorScan(players, sideOf, stats, events);
+    if(s2Scan(players, sideOf, stats, events) && [1,2].some(pid=> allBoardCards(players[pid]).some(c=> c && !c.gap && c.hp <= 0))) removeDeadCards(players, sideOf, {}, stats, events);
     const live = pid=> allBoardCards(players[pid]).filter(c=> c && !c.gap && c.hp > 0);
     if(slotMode){ syncSlots(players[1]); syncSlots(players[2]); }
     const posOf = c=> slotMode ? c.slot : 0;
@@ -5142,7 +5202,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     'executioner', 'hunter', 'venomous', 'toxin', 'arrow', 'fireArrow', 'iceArrow', 'fireBolt', 'iceBolt', 'acidBolt', 'poisonBolt', 'shockBolt', 'waterBolt'  , 'snipe', 'healing',
     'nursing', 'cure', 'kingSlayer', 'demolisher', 'predator', 'brittle', 'web', 'prayerWard', 'shieldwall', 'banner', 'herald', 'harbinger', 'corpsefeeder', 'stench',
     'proliferate', 'carrion', 'venomMaster', 'fletcher', 'herbalist', 'spiteful', 'retribution'];
-  const SK3_ACTIONS = ['duplicate', 'devourGrave', 'buffAll', 'stench', 'silence', 'stymie', 'exhaust', 'petrify', 'vulnerable', 'barrage', 'smokeScreen', 'magnet', 'graveCall'];
+  const SK3_ACTIONS = ['duplicate', 'devourGrave', 'stench', 'silence', 'stymie', 'exhaust', 'petrify', 'vulnerable', 'barrage', 'smokeScreen', 'magnet', 'graveCall'];
   const SK3_KW = ['spawner', 'harbinger', 'corpsefeeder', 'warcry', 'stench', 'silence', 'stymie', 'exhaust', 'petrify', 'prepare'  , 'carrionDo'  ];
   const sk3N = (e, k)=> numN(e && e[k], SK3_DEF[k]);
   function sk3Sig(e){ let s = ''; for(const k of SK3_KW) if(e[k]) s += k + ':' + JSON.stringify(e[k]) + ';'; return s; }
@@ -5151,7 +5211,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(e.harbinger){ const n = sk3N(e, 'harbinger'); list.push({on:'onAnyDeath', do:'buff', who:'self', amount:n, amount2:n, capPerRound: SK3_DEF.harbingerCap, keyword:'harbinger'}); }
     { const ca = carrionAct(e); if(ca) list.push(Object.assign({}, ca, {on:'onAnyDeath', keyword:'carrion'})); }
     if(e.corpsefeeder){ const n = sk3N(e, 'corpsefeeder'); list.push({on:'perTurn', do:'devourGrave', amount:n, amount2:n, keyword:'corpsefeeder'}); }
-    if(e.warcry){ const n = sk3N(e, 'warcry'); list.push({on:'onSpawn', do:'buffAll', who:'ally', amount:n, amount2:n, keyword:'warcry'}); }
+    if(e.warcry){ const n = sk3N(e, 'warcry'); list.push({on:'onSpawn', do:'buff', who:'ally', sub:'all', amount:n, amount2:n, keyword:'warcry'}); }
     if(e.stench) list.push({on:'onSpawn', do:'stench', who:'enemy', sub:'area', amount: sk3N(e, 'stench'), keyword:'stench'});
     if(e.prepare) list.push({on:'onSpawn', do:'prepare', amount: numN(e.prepare, 1), keyword:'prepare'});
     ['silence', 'stymie', 'exhaust', 'petrify'].forEach(k=>{ if(e[k]) list.push({on:'onAttack', do:k, who:'enemy', sub:'adjacent', amount: sk3N(e, k), keyword:k}); });
@@ -5300,13 +5360,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       const a = n, h = Math.max(0, Number(t.amount2)||0); src.atk += a; src.baseAtk += a; src.hp += h; src.maxHp += h;
       ev({type:'statusFx', kind:'corpsefeed', side, attDefId:src.defId, attUid:src.uid, targetSide:side, targetDefId:src.defId, targetUid:src.uid, amount:a, amount2:h, eatenDefId:g.defId});
       return true; }
-    if(t.do === 'buffAll'){ const a = n, h = Math.max(0, Number(t.amount2)||0);
-      sk3Targets(players, pid, src, {who:'ally', sub:'all'}).forEach(({c})=>{ c.atk += a; c.baseAtk += a; c.hp += h; c.maxHp += h;
-        ev({type:'namedBuff', side, attDefId:src.defId, attUid:src.uid, targetDefId:c.defId, targetUid:c.uid, amount:a, amount2:h, warcry:true}); });
-      return true; }
     if(t.do === 'barrage'){ const dt = t.dmgType || 'physical', plus = 0;
       ev({type:'statusFx', kind:'barrage', side, attDefId:src.defId, attUid:src.uid, targetSide:sideOf(otherId(pid)), amount:n, dmgType:dt});
-      allBoardCards(players[otherId(pid)]).filter(sk3Live).forEach(c=>{ const fd = ()=> fireDamageAction(players, sideOf, pid, src.defId, n + plus, dt, {kind:'card', card:c}, stats, events, null, src.uid, true); if(dt === 'physical') eng40ArrowShot(fd); else fd(); });
+      inspArea = true; allBoardCards(players[otherId(pid)]).filter(sk3Live).forEach(c=>{ const fd = ()=> fireDamageAction(players, sideOf, pid, src.defId, n + plus, dt, {kind:'card', card:c}, stats, events, null, src.uid, true); if(dt === 'physical') eng40ArrowShot(fd); else fd(); }); inspArea = false;
       return true; }
     if(t.do === 'graveCall'){ return sk3GraveCall(players, sideOf, pid, src, t, stats, events), true; }
     const kind = t.do, setter = SK3_STATUS[kind]; if(!setter) return true;
@@ -5433,10 +5489,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const discardGains = [], rebuild = [];
     if(def && def.effects && Array.isArray(def.effects.triggers)) def.effects.triggers.filter(t=> t && t.on === 'onDiscard').forEach(t=>{
       const amt = t.amount||0; if(amt <= 0) return;
-      if(t.do === 'gainLumber' || t.do === 'gainGold'){ pl.lumber = (pl.lumber||0) + amt; discardGains.push({resource:'lumber', amount:amt}); }
-      else if(t.do === 'gainGrace'){ pl.grace = (pl.grace||0) + amt; discardGains.push({resource:'grace', amount:amt}); }
-      else if(t.do === 'gainStone'){ pl.stone = (pl.stone||0) + amt; discardGains.push({resource:'stone', amount:amt}); }
-      else if(t.do === 'gainDevilry'){ pl.devilry = (pl.devilry||0) + amt; discardGains.push({resource:'devilry', amount:amt}); }
+      if(t.do === 'gain'){ const g = handGain(pl, t); if(g) discardGains.push(g); }
       else if(t.do === 'rebuild' && pl.hq && pl.hq.hp > 0){ const h = Math.min(Math.max(0, Math.floor(Number(amt)||0)), pl.hq.maxHp - pl.hq.hp);
         if(h > 0){ pl.hq.hp += h; rebuild.push({type:'rebuild', side:sideOf(pid), defId:card.defId, uid:null, amount:h, n:Math.floor(Number(amt)||0), trigger:true, hp:pl.hq.hp, maxHp:pl.hq.maxHp}); } }
     });
@@ -6138,7 +6191,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         const fletch = (pl.perks && pl.perks.fletcher) ? 1 : 0;
         const eng40IsArrow = sh=> !sh.bolt && !sh.bola && !sh.lasso && !sh.spitfire && !sh.powder  ;
         const fl17 = eng34FletchOf(pl);
-        if(wantA && fx.arrow > 0){ const nA = Math.max(1, Math.min(4, Math.round(Number(fx.arrowCount)||1))); for(let k = 0; k < nA; k++) shots.push({amount: fx.arrow + fletch, dmgType: 'physical', fire: false, nth: k || undefined, at: fx.arrowBramble ? 'hq' : undefined  , tip: en7ShotTip(fx, 'arrow')  }); }
+        if(wantA && fx.arrow > 0){ const nA = flurryN(fx.arrowCount)  ; for(let k = 0; k < nA; k++) shots.push({amount: fx.arrow + fletch, dmgType: 'physical', fire: false, nth: k || undefined, at: fx.arrowBramble ? 'hq' : undefined  , tip: en7ShotTip(fx, 'arrow')  }); }
         if(wantA && fx.fireArrow > 0) shots.push({amount: fx.fireArrow, dmgType: 'heat', fire: true, at: fx.fireArrowBramble ? 'hq' : undefined  , tip: en7ShotTip(fx, 'fireArrow')  });
         if(wantA && Number(fx.iceArrow) > 0) shots.push({amount: Number(fx.iceArrow), dmgType: 'cold', ice: true, status: 'freezeCounter'});
         if(wantA && Number(fx.serratedArrow) > 0) shots.push({amount: Number(fx.serratedArrow), n: 1, dmgType: 'physical', serrated: true, status: 'bleed'});
@@ -6178,7 +6231,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(shots.length && hwTwice()) shots.push(...shots.map(x=> Object.assign({}, x)));
         if(shots.length && fx.doubleTime && !quietStills(c, sideOf(pid), events, 'doubleTime')) shots.push(...shots.map(x=> Object.assign({}, x)));
         if(shots.length && fx.coffee && c._coffeeShot !== combatNo && coffeeRound(c, sideOf(pid), events)){ c._coffeeShot = combatNo; if(!coffeeStill(c, sideOf(pid), events)) shots.push(...shots.map(x=> Object.assign({}, x))); }
-        shots.forEach((shot, si)=>{
+        shots.forEach((shot, si)=>{ inspArea = !!(shot.volley || shot.blast || shot.powder);
           if(!(c.hp > 0)) return;
           let target;
           if(shot.at === 'hq') target = {kind:'hq'};
@@ -6284,14 +6337,14 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     nb.forEach(c=> grantShield(pid, boardCard, c, 1, sideOf, events));
   }
   let onAttackPhase = null;
-  const ON_ATTACK_SELF = [  'buff', 'buffAttack', 'buffHealth', 'shield', 'grantShield', 'cleanse', 'forage'  ];
+  const ON_ATTACK_SELF = [  'buff', 'shield', 'grant', 'harden', 'embolden', 'cleanse', 'forage'  ];
   function onAttackGoes(t){ const pre = t.do === 'fireHit'; if(onAttackPhase === 'pre') return pre; if(pre) return false;
-    if(onAttackPhase === 'postDead') return !(ON_ATTACK_SELF.includes(t.do) && (!t.who || t.who === 'self') && !t.adjacent && !t.surrounding && !t.allies);
+    if(onAttackPhase === 'postDead') return !(ON_ATTACK_SELF.includes(t.do) && (t.who || (['grant', 'harden', 'embolden'].includes(t.do) ? 'ally' : 'self')) === 'self');
     return true; }
   function runOnAttackPost(players, sideOf, a, attDef, stats, events){
     eng37ShellAfterAttack(a.att);
     const prev = onAttackPhase; onAttackPhase = a.att.hp > 0 ? 'post' : 'postDead';
-    try{ runCustomTriggers(players, sideOf, a.attId, a.att, attDef, 'onAttack', stats, events); } finally { onAttackPhase = prev; }
+    try{ runCustomTriggers(players, sideOf, a.attId, a.att, attDef, 'onAttack', stats, events, a.struck ? {subjectCard: a.struck} : undefined); } finally { onAttackPhase = prev; a.struck = null; }
     onslaughtAfterAllyAttack(players, sideOf, a, events); }
   function onslaughtAfterAllyAttack(players, sideOf, a, events){ const pl = players[a.attId]; if(!pl || isStructureCard(a.att)) return;
     allBoardCards(pl).forEach(c=>{ if(!c || c === a.att || c.gap || !(c.hp > 0)) return; const n = numN(effectsOf(c).onslaught, 1); if(!(n > 0)) return;
@@ -6319,9 +6372,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     for(let rep0 = 0; rep0 < reps0; rep0++) trigs.filter(t=>t.on===hook).forEach((t, i)=>{
       if(boardCard && boardCard._bledOut && hook !== 'onDeath' && hook !== 'onExile') return;
       if(hook === 'onAttack' && onAttackPhase && !onAttackGoes(t)) return;
-      if(hook==='perTurn' && t.turnOf && t.turnOf!=='both' && ((t.turnOf==='self') !== (curInitiative===playerId))) return;
+      if(s2Skips(boardCard, hook, t, i, extra)) return;
       if(boardCard && !ALWAYS_ON_HOOKS.has(hook) && !t.whileWaiting && !(def.effects && def.effects.primed) && (boardCard.wait>0 || boardCard.stunned || boardCard.frozen>0 || dozing(boardCard))) return;
-      if(hook==='perTurn' && Number(t.every) > 1 && boardCard){ const ek = 'every:' + (t.keyword || i); boardCard._every = boardCard._every || {}; boardCard._every[ek] = (boardCard._every[ek]||0) + 1; if(boardCard._every[ek] % Math.round(Number(t.every)) !== 0) return; }
+      if(hook==='perTurn' && Number(t.every) > 1 && boardCard){ const ek = 'every:' + (t.keyword || i); boardCard._every = boardCard._every || {}; boardCard._every[ek] = (boardCard._every[ek]||0) + 1; if((boardCard._every[ek] - (t.keyword ? 0 : 1)) % Math.round(Number(t.every)) !== 0) return; }
       if(t.keyword !== 'archer'   && confusedFumbles(boardCard, mySide, events, t.do)) return;
       if(boardCard && slips()){ if(recordEvents && events) events.push({type:'slipFizzle', side:mySide, defId:boardCard.defId, uid:boardCard.uid, what:t.do}); return; }
       if(t.cost === 'burnLumber'){ if(t.once && boardCard && boardCard.firedOnce['once:'+hook+':'+i]) return; if(!pl || !((pl.lumber||0) >= 1)) return; pl.lumber -= 1;
@@ -6339,16 +6392,13 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(t.filterKin){ const sj = trigSubject, sd = sj ? CARD_DEFS[sj.defId] : null; if(!sj || !(isKinOf(boardCard, sj) || (sd && sd.effects && sd.effects.changeling))) return; }
       if(sk3TrigGate(boardCard, hook, t, i, mySide, events)) return;
       if(t.pay && !sk2PayFor(pl, boardCard, t, mySide, events)){ if(t.once && boardCard && boardCard.firedOnce) delete boardCard.firedOnce['once:'+hook+':'+i]; return; }
-      const tfEv = {type:'triggerFired', side:mySide, defId:boardCard.defId, uid:boardCard.uid, hook, action:t.do};
+      const tfEv = {type:'triggerFired', side:mySide, defId:boardCard.defId, uid:boardCard.uid, hook, action:t.do, self: (t.do === 'exile' && (t.who || 'self') === 'self') || undefined};
       if(recordEvents && events) events.push(tfEv);
       const healLike = (t.do === 'heal' || t.do === 'rebuild') && !t.cost, work0 = healWork, onceKey = 'once:'+hook+':'+i;
       const healNoop = ()=>{ if(!healLike || healWork !== work0) return;
         if(recordEvents && events){ const k = events.lastIndexOf(tfEv); if(k >= 0) events.splice(k, 1); }
         if(t.once && boardCard && boardCard.firedOnce) delete boardCard.firedOnce[onceKey]; };
       const runAction = t=>{ if(boardCard) boardCard._en8Acted = true;   switch(t.do){
-        case 'gainGold': addLumber(pl, t.amount||0); ensureStat(stats,mySide,boardCard.defId).lumberGenerated += (t.amount||0); if(recordEvents&&events) events.push({type:'lumber', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:t.amount||0}); break;
-        case 'gainGrace': pl.grace += (t.amount||0); ensureStat(stats,mySide,boardCard.defId).graceGenerated += (t.amount||0); if(recordEvents&&events) events.push({type:'grace', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:t.amount||0}); break;
-        case 'gainDevilry': pl.devilry += (t.amount||0); ensureStat(stats,mySide,boardCard.defId).devilryGenerated += (t.amount||0); if(recordEvents&&events) events.push({type:'devilry', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:t.amount||0}); break;
         case 'gain': {
           const amt = t.amount||0;
           if(t.resource==='grace'){ pl.grace += amt; ensureStat(stats,mySide,boardCard.defId).graceGenerated += amt; if(recordEvents&&events) events.push({type:'grace', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:amt}); }
@@ -6362,8 +6412,6 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           else { addLumber(pl, amt); if(recordEvents&&events) events.push({type:'lumber', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:amt}); }
           break;
         }
-        case 'gainStone': { const got = addOre(pl, 'stone', t.amount||0); if(recordEvents&&events) events.push({type:'stone', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:t.amount||0, bonus:(got - (t.amount||0)) || undefined}); break; }
-        case 'gainLumber': addLumber(pl, t.amount||0); if(recordEvents&&events) events.push({type:'lumber', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:t.amount||0}); break;
         case 'refine': {
           if((pl.lumber||0) >= 1){
             pl.lumber -= 1;
@@ -6413,33 +6461,23 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         case 'positionBeam': firePositionBeam(players, sideOf, playerId, boardCard, t.amount, t.dmgType, stats, events); break;
         case 'fireHit': if(boardCard && (Number(t.amount)||0) > 0){ boardCard._fireHit = (boardCard._fireHit||0) + (Number(t.amount)||0);
           if(recordEvents && events) events.push({type:'statusFx', kind:'fireHitReady', side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetSide:mySide, targetDefId:boardCard.defId, targetUid:boardCard.uid, amount:Number(t.amount)||0}); } break;
-        case 'buffAttack': boardCard.atk += (t.amount||0); if(recordEvents && events && t.amount) events.push({type:'namedBuff', side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetDefId:boardCard.defId, targetUid:boardCard.uid, amount:t.amount||0, amount2:0}); break;
         case 'buff': {
-          const who = t.who || 'self';
-          const target = resolveGeneralTarget(players, playerId, boardCard, who, t.sub);
-          if(!target || !target.card || !(target.card.hp > 0)) break;
-          const c = target.card;
-          const atkAmt = t.amount||0, hpAmt = t.amount2||0;
-          if(atkAmt){ c.atk += atkAmt; c.baseAtk += atkAmt; }
-          if(hpAmt){ c.hp += hpAmt; c.maxHp += hpAmt; }
-          if(recordEvents && events) events.push({type:'namedBuff', side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetDefId:c.defId, targetUid:c.uid, amount:atkAmt, amount2:hpAmt});
+          const who = t.who || 'self', atkAmt = t.amount||0, hpAmt = t.amount2||0;
+          grantees(players, playerId, boardCard, who, t.sub).forEach(c=>{
+            if(atkAmt){ c.atk += atkAmt; c.baseAtk += atkAmt; }
+            if(hpAmt){ c.hp += hpAmt; c.maxHp += hpAmt; }
+            if(recordEvents && events) events.push({type:'namedBuff', side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetDefId:c.defId, targetUid:c.uid, amount:atkAmt, amount2:hpAmt, warcry: t.sub === 'all' || undefined}); });
           break;
-        }
-        case 'debuffAttack': {
-          if(bleedTick(sideOf, playerId, boardCard, stats, events, 'skill')) break;
-          const apply = c=>{ c.atk = Math.max(0, c.atk-(t.amount||0)); if(recordEvents&&events) events.push({type:'statusFx', kind:'debuffAttack', side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetSide:sideOf(otherId(playerId)), targetDefId:c.defId, targetUid:c.uid, amount:t.amount||0}); if(c.hp>0){ bleedTick(sideOf, otherId(playerId), c, stats, events, 'defend'); runCustomTriggers(players, sideOf, otherId(playerId), c, CARD_DEFS[c.defId], 'onAttacked', stats, events); } };
-          const dodge = c=>{ if(recordEvents&&events) events.push({type:'evaded', reason:lastMissReason, side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetSide:sideOf(otherId(playerId)), targetDefId:c.defId, targetUid:c.uid}); };
-          if(t.target==='all'){ ['left','center','right'].forEach(side=> enemy.row[side].forEach(c=>{ if(c.hp>0) apply(c); })); break; }
-          const opp = opposingCardOf(players, playerId, boardCard); if(opp){ if(dodgeCheck(opp.card)) apply(opp.card); else dodge(opp.card); } break;
         }
         case 'debuff': {
           const who = t.who || 'enemy';
+          if(t.sub === 'all' && who === 'enemy'){ liveFoesOf(enemy).forEach(c=>{ forcedTarget = c; try{ runAction(Object.assign({}, t, {sub:'killer', area:true})); } finally{ forcedTarget = null; } }); break; }
           const target = resolveGeneralTarget(players, playerId, boardCard, who, t.sub);
           if(!target || !target.card) break;
           const c = target.card;
           if(who!=='self'){
             if(bleedTick(sideOf, playerId, boardCard, stats, events, 'skill')) break;
-            if(!dodgeCheck(c)){ if(recordEvents&&events) events.push({type:'evaded', reason:lastMissReason, side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetSide:sideOf(who==='ally'?playerId:otherId(playerId)), targetDefId:c.defId, targetUid:c.uid}); break; }
+            if(!t.area && !dodgeCheck(c)){ if(recordEvents&&events) events.push({type:'evaded', reason:lastMissReason, side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetSide:sideOf(who==='ally'?playerId:otherId(playerId)), targetDefId:c.defId, targetUid:c.uid}); break; }
           }
           const atkAmt = t.amount||0, hpAmt = t.amount2||0;
           if(atkAmt){ c.atk = Math.max(0, c.atk-atkAmt); c.baseAtk = Math.max(0, c.baseAtk-atkAmt); }
@@ -6448,25 +6486,12 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           if(who!=='self' && c.hp>0){ bleedTick(sideOf, who==='ally'?playerId:otherId(playerId), c, stats, events, 'defend'); runCustomTriggers(players, sideOf, who==='ally'?playerId:otherId(playerId), c, CARD_DEFS[c.defId], 'onAttacked', stats, events); }
           break;
         }
-        case 'buffHealth': if(!(boardCard.hp > 0)) break;   boardCard.hp +=(t.amount||0); boardCard.maxHp += (t.amount||0); if(recordEvents && events && t.amount) events.push({type:'namedBuff', side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetDefId:boardCard.defId, targetUid:boardCard.uid, amount:0, amount2:t.amount||0}); break;
         case 'shield': {
           const n = (t.amount==='attack') ? boardCard.atk : (t.amount==='health') ? boardCard.hp : Math.max(0, Number(t.amount)||0);
-          const who = t.who === 'allies' ? 'ally' : (t.who || 'self'), sub = t.who === 'allies' ? 'all' : (t.sub || 'random');
-          if(who === 'ally' && sub === 'all') physicalRowOrder(pl).filter(c=> c && !c.gap && c.hp > 0 && c.uid !== boardCard.uid && kinOk(boardCard, c)).forEach(c=> grantShield(playerId, boardCard, c, n, sideOf, events));
-          else { const tg = who === 'self' ? {card:boardCard} : resolveGeneralTarget(players, playerId, boardCard, who === 'enemy' ? 'ally' : who, sub); if(tg && tg.card) grantShield(playerId, boardCard, tg.card, n, sideOf, events); }
+          grantees(players, playerId, boardCard, t.who === 'allies' ? 'ally' : (t.who || 'self'), t.who === 'allies' ? 'all' : (t.sub || 'random')).forEach(c=> grantShield(playerId, boardCard, c, n, sideOf, events));
           break;
         }
         case 'forage': { if(boardCard && boardCard.kind !== 'hq' && pl) sk2BerryGather(players, sideOf, pl, boardCard, Math.max(1, Math.round(Number(t.amount) || 1)), stats, events); break; }
-        case 'grantShield': {
-          const want = new Map(), give = (c, n)=>{ if(c && !c.gap && c.hp > 0 && !c.cageOf && n > 0) want.set(c, Math.max(want.get(c) || 0, n)); };
-          const n0 = Math.max(0, Number(t.amount)||0), nA = Math.max(0, Number(t.adjacent)||0), nS = Math.max(0, Number(t.surrounding)||0), nAll = Math.max(0, Number(t.allies)||0);
-          if(boardCard && boardCard.kind !== 'hq'){ if(n0) give(boardCard, n0);
-            if(nA) adjacentOf(pl, boardCard).forEach(c=> give(c, nA));
-            if(nS){ const ring = slotMode && Number.isInteger(boardCard.slot) ? surroundingOwnOf(pl, boardCard) : adjacentOf(pl, boardCard); ring.forEach(c=> { if(c !== boardCard) give(c, nS); }); } }
-          if(nAll && pl) liveRowsOf(pl).forEach(c=> give(c, nAll));
-          want.forEach((n, c)=> grantShield(playerId, boardCard, c, n, sideOf, events));
-          break;
-        }
         case 'rebuild': { const n = (t.amount==='attack') ? (boardCard ? boardCard.atk : 0) : (t.amount==='health') ? (boardCard ? boardCard.hp : 0) : (Number(t.amount)||0);
           rebuildCastle(players, sideOf, playerId, boardCard, n, stats, events, 'trigger'); break; }
         case 'heal': {
@@ -6508,11 +6533,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         }
         case 'harden': case 'embolden': case 'haste': {
           const fld = t.do === 'harden' ? 'hardened' : t.do === 'haste' ? 'hastened' : 'emboldened', n = numN(t.amount, 1), who = t.who || 'ally', got = [];
-          const give = c=>{ if(!c || c.gap || !(c.hp > 0) || c.cageOf || isStructureCard(c) || got.includes(c)) return; addTokens(c, fld, n); got.push(c); };
-          if(who === 'self') give(boardCard);
-          else if(t.sub === 'all') rowsUnitsOf(pl).forEach(c=>{ if(c && c !== boardCard && kinOk(boardCard, c)) give(c); });
-          else if(t.sub === 'beside') adjacentOf(pl, boardCard).forEach(give);
-          else { const tg = resolveGeneralTarget(players, playerId, boardCard, 'ally', t.sub || 'adjacent'); if(tg) give(tg.card); }
+          grantees(players, playerId, boardCard, who, t.sub || 'adjacent').forEach(c=>{ if(isStructureCard(c)) return; addTokens(c, fld, n); got.push(c); });
           if(recordEvents && events) got.forEach(c=> events.push({type:'statusFx', kind:t.do, side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetSide:mySide, targetDefId:c.defId, targetUid:c.uid, amount:n, total:c[fld]}));
           break;
         }
@@ -6526,18 +6547,14 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           break;
         }
         case 'grant': {
-          const g = eng50GrantOf(t); if(!g) break; const who = t.who || 'ally', got = [];
-          const give = c=>{ if(!c || c.gap || !(c.hp > 0) || c.cageOf || got.includes(c)) return; c.eng27Granted = Object.assign(c.eng27Granted || {}, g); got.push(c); };
-          if(who === 'self') give(boardCard);
-          else if(t.sub === 'all') rowsUnitsOf(pl).forEach(c=>{ if(c && c !== boardCard && kinOk(boardCard, c)) give(c); });
-          else { const tg = resolveGeneralTarget(players, playerId, boardCard, 'ally', t.sub || 'adjacent'); if(tg) give(tg.card); }
-          if(!got.length) break;
+          const g = eng50GrantOf(t); if(!g) break;
+          const got = grantees(players, playerId, boardCard, t.who || 'ally', t.sub || 'adjacent'); if(!got.length) break;
+          got.forEach(c=>{ c.eng27Granted = Object.assign(c.eng27Granted || {}, g); });
           syncPhaseStats(players, sideOf, events);
           if(recordEvents && events) got.forEach(c=> events.push({type:'statusFx', kind:'grant', side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetSide:mySide, targetDefId:c.defId, targetUid:c.uid, skills:Object.keys(g), amount:g[t.skill] === true ? 1 : g[t.skill]}));
           break;
         }
-        case 'pulse':
-        case 'poisonTick': {
+        case 'pulse': {
           const who = t.who || 'enemy', sub = t.sub || (t.target==='all'?'all':t.target==='random'?'random':'adjacent'), pn = numN(t.amount, SK1_DEF.venomPulse);
           const tpid = who==='enemy' ? otherId(playerId) : playerId;
           applyTargetedStatus(players, sideOf, playerId, boardCard, who, sub, pn, stats, events, mySide, 'poisonPulse', c=>{ sk1PoisonPulse(boardCard, c, pn, mySide, sideOf(tpid), stats, events); });
@@ -6581,30 +6598,6 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           applyTargetedStatus(players, sideOf, playerId, boardCard, who, sub, t.amount||0, stats, events, mySide, 'addWait', c=>{ c.wait = (c.wait||0)+(t.amount||0); });
           break;
         }
-        case 'buffAlly': {
-          const atkAmt = t.amount||0, hpAmt = t.amount2||0;
-          let target = null;
-          if(t.target==='left' || t.target==='right'){
-            const order = physicalRowOrder(pl);
-            const idx = order.findIndex(c=>c.uid===boardCard.uid);
-            if(idx!==-1){
-              const cand = order[t.target==='left' ? idx-1 : idx+1];
-              if(cand && cand.hp>0) target = cand;
-            }
-          } else if(t.target==='randomEnemy'){
-            const pool = [...enemy.row.left, ...enemy.row.center, ...enemy.row.right].filter(c=>c.hp>0);
-            if(pool.length) target = pool[Math.floor(rnd()*pool.length)];
-          } else {
-            const pool = [...pl.row.left, ...pl.row.center, ...pl.row.right].filter(c=>c.hp>0);
-            if(pool.length) target = pool[Math.floor(rnd()*pool.length)];
-          }
-          if(target){
-            target.atk += atkAmt; target.baseAtk += atkAmt;
-            if(hpAmt){ target.hp += hpAmt; target.maxHp += hpAmt; }
-            if(recordEvents && events) events.push({type:'namedBuff', side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetDefId:target.defId, targetUid:target.uid, amount:atkAmt, amount2:hpAmt});
-          }
-          break;
-        }
         case 'reduceWaitOfSpawned': { if(extra && extra.spawnedCard && extra.spawnedCard.wait>0){ extra.spawnedCard.wait = Math.max(0, extra.spawnedCard.wait-(t.amount||1)); } break; }
         case 'spawnCard': {
           if(t.near){ for(let i = 0; i < (t.count||1); i++){ if(!sk3SpawnAdjacent(players, sideOf, playerId, boardCard, t.defId, stats, events, t.keyword || 'spawner')) break; } break; }
@@ -6621,7 +6614,6 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           newCards.forEach(nc=> fireSpawnFamilyTriggers(players, sideOf, playerId, nc, stats, events, 'spawned'));
           break;
         }
-        case 'exileSelf':   break;
         case 'exile': {
           if(!t.who || t.who==='self') break;
           if(bleedTick(sideOf, playerId, boardCard, stats, events, 'skill')) break;
@@ -6694,7 +6686,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       const reps = (t.who && t.who!=='self' && t.sub!=='all' && (t.targets|0) > 1) ? Math.min(8, t.targets|0) : 1;
       targetExclude = reps > 1 ? new Set() : null;
       const kinT = t.who === 'kin', kinPrev = kinSrc; kinSrc = kinT ? boardCard : null;
-      try{ for(let k=0; k<reps; k++) runAction(t.who==='any' ? Object.assign({}, t, {who: anySide(players, playerId, boardCard)}) : kinT ? Object.assign({}, t, {who:'ally'}) : t); }
+      const flurry = FLURRY_ACTS.includes(t.do) ? flurryN(t.times) : 1;
+      try{ for(let k=0; k<reps * flurry; k++){ if(k && flurry > 1 && !(boardCard && boardCard.hp > 0)) break; runAction(t.who==='any' ? Object.assign({}, t, {who: anySide(players, playerId, boardCard)}) : kinT ? Object.assign({}, t, {who:'ally'}) : t); } }
       finally{ targetExclude = null; kinSrc = kinPrev; }
       healNoop();
     });
@@ -6834,6 +6827,12 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(e.excavate) v += (ai.deck.some(id=> isFossilDef(CARD_DEFS[id])) ? 1 : (ai.graveyard || []).length ? 0.6 : -0.5) * numN(e.excavate, 1);
     if(e.counterattack) v += Math.min(3, foes.filter(c=> (c.atk || 0) > 0 && !rangedSwingOf(effectsOf(c))).length) * 0.3;
     if(typeof e.blind === 'number' || e.blind === true) v += Math.min(8, foes.reduce((m, c)=> Math.max(m, c.atk || 0), 0)) * 0.1;
+    if(Array.isArray(e.triggers)) e.triggers.forEach(t=>{
+      if(t.on === 'onBramble') v += t.whose === 'own' ? (ai.hq && ai.hq.hp < ai.hq.maxHp / 2 ? 1.5 : 0.5) : foes.length < mine.length ? 1.5 : e.flying || e.stealth || e.arrowBramble ? 1 : 0.25;
+      if(t.on === 'onAfflict') v += Math.min(3, mine.filter(c=> S2_SOURCES.some(k=> effectsOf(c)[k])).length + (S2_SOURCES.some(k=> e[k]) ? 1 : 0)) * 0.6;
+      if(t.on === 'onLow') v += Math.min(1, (d.health || 0) / 12);
+      if(FLURRY_ACTS.includes(t.do) && t.times > 1) v += (flurryN(t.times) - 1) * (Number(t.amount) || 1) * 0.4; });
+    if(e.arrowCount > 1) v += (flurryN(e.arrowCount) - 1) * numN(e.arrow || e.archer, 1) * 0.4;
     return v; }
   function aiCanSwing(c){ return !!c && (c.atk || 0) > 0 && !(c.wait > 0) && !c.chained && !inRitual(c)   && !c.stunned && !(c.frozen > 0) && !dozing(c) && !(c.paralyzed > 0) && !c.cageOf; }
   function aiSwingOdds(c){ return aiCanSwing(c) ? (c.confused > 0 ? 0.5 : 1) : 0; }
@@ -7391,10 +7390,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           const n = Number(def.effects.satiety)||0; c.maxHp += n; c.hp += n;
           if(recordEvents && events) events.push({type:'statusFx', kind:'satiety', side:sideOf(pl.id), attDefId:c.defId, attUid:c.uid, amount:n});
         }
-        runCustomTriggers(players, sideOf, pl.id, c, def, 'onRoundStart', stats, events);
-        if(c.wait===0 && !c.stunned && !(c.frozen>0) && !dozing(c) && !(c.paralyzed>0)){
-          runCustomTriggers(players, sideOf, pl.id, c, def, 'perTurn', stats, events);
-        }
+        const readyNow = c.wait===0 && !c.stunned && !(c.frozen>0) && !dozing(c) && !(c.paralyzed>0);
+        if(readyNow || trigsOf(def).some(t=> t.on === 'perTurn' && t.whileWaiting)) runCustomTriggers(players, sideOf, pl.id, c, def, 'perTurn', stats, events, readyNow ? undefined : {notReady: true});
       });
     });
     bloomCopyPass(players, sideOf, stats, events);
@@ -7492,9 +7489,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   var bxTrigMemo = null;
   function bxTrigs(e, list){
     if(!e || !e.archer || Number(e.archer) < 0) return list;
-    if(!bxTrigMemo) bxTrigMemo = new WeakMap(); const m = bxTrigMemo.get(e); if(m && m.src === list && m.n === e.archer) return m.out;
-    const out = list.concat([{on:'onAction', do:'arrow', amount:numN(e.archer, 1), keyword:'archer'}]);
-    bxTrigMemo.set(e, {src:list, n:e.archer, out}); return out;
+    if(!bxTrigMemo) bxTrigMemo = new WeakMap(); const m = bxTrigMemo.get(e), n = e.archer + 'x' + flurryN(e.arrowCount); if(m && m.src === list && m.n === n) return m.out;
+    const out = list.concat([{on:'onAction', do:'arrow', amount:numN(e.archer, 1), times:flurryN(e.arrowCount), keyword:'archer'}]);
+    bxTrigMemo.set(e, {src:list, n, out}); return out;
   }
   var bxBook = null;
   function bxArrowShot(players, sideOf, pid, c, n, stats, events, how, bramble, tip){
@@ -8063,7 +8060,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         spawns.push({pl, side, res, src:card, slot: rv ? null : card.slot, near: card.slot, beside: !!rv  , fromUid:card.uid, defId:cdef.effects.onDeathSpawn.defId, count:cdef.effects.onDeathSpawn.count||1});
         ensureStat(stats, mySide, card.defId).spawnedTokens += (cdef.effects.onDeathSpawn.count||1);
       }
-      const hasExileOnDeath = cdef.effects && Array.isArray(cdef.effects.triggers) && cdef.effects.triggers.some(t=>t.on==='onDeath' && (t.do==='exileSelf' || (t.do==='exile' && (!t.who || t.who==='self'))));
+      const hasExileOnDeath = cdef.effects && Array.isArray(cdef.effects.triggers) && cdef.effects.triggers.some(t=>t.on==='onDeath' && t.do==='exile' && (!t.who || t.who==='self'));
       const zoneEntry = {defId: card.evoStack ? evoStackId(card.defId) : card.defId}; if(card.rememberSpent) zoneEntry.rememberSpent = true;   if(rv) rv.entry = zoneEntry;
       if(card.undeadToken && !rv){ deathEv.token = true; }
       else if(hasExileOnDeath || card.hasRemovalCounter || card.forceExileZone){
@@ -8515,7 +8512,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   }
   function resolveCombatInner(players, sideOf, stats, events, firstAttackerSide){
     curInitiative = firstAttackerSide || 2;
-    inspPassNo += 1; inspMover = null;
+    inspMover = null; inspArea = false;
     const stBefore = statusSnap(players);
     if(!passOnlyUid){ eng33Pass += 1; eng33Wake(players, sideOf, events); }
     applyPoisonTicks(players, sideOf, stats, events);
@@ -8658,7 +8655,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         a.att._frozenJustSet = false;
         pending = (p1.hq.hp<=0 || p2.hq.hp<=0) ? null : pickNextAttacker(); continue; }
       if(a.shot){
-        inspMover = a.att; const shotFired = fireShotsOf(players, sideOf, a.attId, a.att, stats, events, killCredit, a.fam); inspMover = null;
+        inspMover = a.att; const shotFired = fireShotsOf(players, sideOf, a.attId, a.att, stats, events, killCredit, a.fam); inspMover = null; inspArea = false;
         if(shotFired) reflowAfterKills(null);
         pending = (p1.hq.hp<=0 || p2.hq.hp<=0) ? null : pickNextAttacker(); continue; }
       if(a.reserve && !rowSwingReady(a.att, a.attId)){ pending = (p1.hq.hp<=0 || p2.hq.hp<=0) ? null : pickNextAttacker(); continue; }
@@ -8738,10 +8735,10 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           if(recordEvents && events) events.push({type:'evaded', reason:lastMissReason, side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetSide:sideOf(a.enemyId), targetDefId:side.defId, targetUid:side.uid, sweep:true});
           return;
         }
-        const r2 = damageCard(side, sweepN + (a.att.inspired||0), dmgType, null);
+        const r2 = damageCard(side, sweepN, dmgType, null);
         aStat.dealt += r2.dmg;
         ensureStat(stats, sideOf(a.enemyId), side.defId).taken += r2.dmg;
-        inspMark(a.att); if(recordEvents && events) events.push({type:'hit', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetSide:sideOf(a.enemyId), targetDefId:side.defId, targetUid:side.uid, mods:dnModsFor(side.uid), dmg:r2.dmg, dmgType, armorBlocked:r2.armorBlocked, armorSoaked:r2.armorSoaked||0, sweep:true, sweepDir:dir});
+        if(recordEvents && events) events.push({type:'hit', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetSide:sideOf(a.enemyId), targetDefId:side.defId, targetUid:side.uid, mods:dnModsFor(side.uid), dmg:r2.dmg, dmgType, armorBlocked:r2.armorBlocked, armorSoaked:r2.armorSoaked||0, sweep:true, sweepDir:dir});
         maybeBreakChain(players, sideOf, a.enemyId, side, stats, events, {kind:'damage', amount:r2.dmg + (r2.armorSoaked||0)});
         eng34MeleeHit(players, sideOf, otherId(a.enemyId), a.att, side, r2.dmg, events, killCredit, 'cleave', null, {stats, elemental: r2.elementalAmount > 0});
         if(!killCredit[side.uid]) killCredit[side.uid] = new Set();
@@ -8825,7 +8822,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         const swingAmt0 = ((mainHalf ? halfAtk(atkThisRound) : atkThisRound) + backstabBonus + laneBonus + diveBonus  ) * (tallGrassStab ? 2 : 1);
         const swingAmt = rowHalf(bloodlustHalves(a.att, defCard) ? swingAmt0 / 2 : swingAmt0);
         const {dmg, armorBlocked, armorSoaked, rendBypass, kingSlayerBonus, elementalConvert, elementalAmount, exposedCrit} = damageCard(defCard, swingAmt, dmgType, a.att);
-        swingLanded = true;
+        swingLanded = true; a.struck = defCard;
         aStat.dealt += dmg;
         ensureStat(stats, sideOf(a.enemyId), defCard.defId).taken += dmg;
         if(rowSwing) rowStrikeTally += dmg;
@@ -8978,6 +8975,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         inspMark(a.att); if(recordEvents && events) events.push(rowEv(fkTag({type:'hitHQ', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetSide:sideOf(a.enemyId), dmg, crit:critLanded, siege:siegeBonus>0, bulwark:Math.min(bulwarkBlocked, atkThisRound+siegeBonus), festerBonus, ruptureBonus, shielded: (rowSwing && dmg < castleAmt) || undefined})));
         fireHitLands(a.att, null, mySide, sideOf(a.enemyId), players[a.enemyId], aStat, stats, events);
         if(dmg > 0 && attDef.effects && attDef.effects.skitter) eng23SkitterMark(a.att, a.attId, sideOf, events);
+        s2BrambleHurt(players, sideOf, a.enemyId, a.att, dmg, stats, events);
         { const th = players[a.enemyId].castleThorns; if(th > 0 && dmg > 0 && a.att.hp > 0){ const td = damageCardFlat(a.att, th, 'thorns'); aStat.taken = (aStat.taken||0) + td;
           if(recordEvents && events) events.push({type:'statusFx', kind:'castleThorns', side:sideOf(a.enemyId), targetSide:mySide, targetDefId:a.att.defId, targetUid:a.att.uid, amount:td}); } }
         if(attDef.effects && attDef.effects.sap && dmg>0 && a.att.hp > 0  ){
@@ -8996,7 +8994,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
             if(extraHitBlind(c)){ if(recordEvents && events) events.push({type:'blindMiss', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetKind:'sweep', targetUid:c.uid, sweepDir:'wide', sweepWide:true}); return; }
             if(!combatHitLands(a.att, c, true)){ if(recordEvents && events) events.push(tag({type:'evaded', reason:lastMissReason, side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetSide:tSide, targetDefId:c.defId, targetUid:c.uid})); return; }
             const r2 = damageCard(c, swN, dmgType, null); aStat.dealt += r2.dmg; ensureStat(stats, tSide, c.defId).taken += r2.dmg;
-            inspMark(a.att); if(recordEvents && events) events.push(tag({type:'hit', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetSide:tSide, targetDefId:c.defId, targetUid:c.uid, mods:dnModsFor(c.uid), dmg:r2.dmg, dmgType, armorBlocked:r2.armorBlocked, armorSoaked:r2.armorSoaked||0}));
+            if(recordEvents && events) events.push(tag({type:'hit', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetSide:tSide, targetDefId:c.defId, targetUid:c.uid, mods:dnModsFor(c.uid), dmg:r2.dmg, dmgType, armorBlocked:r2.armorBlocked, armorSoaked:r2.armorSoaked||0}));
             maybeBreakChain(players, sideOf, a.enemyId, c, stats, events, {kind:'damage', amount:r2.dmg + (r2.armorSoaked||0)});
             eng34MeleeHit(players, sideOf, otherId(a.enemyId), a.att, c, r2.dmg, events, killCredit, 'sweep', null, {stats, elemental: r2.elementalAmount > 0});
             if(!killCredit[c.uid]) killCredit[c.uid] = new Set(); killCredit[c.uid].add(statKey(mySide, a.att.defId)); }); } }
@@ -9094,6 +9092,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     return n;
   }
   function debugFireTrigger(players, sideOf, uid, hook, stats, events){
+    hook = (SKILL_PARAMS_LIB && SKILL_PARAMS_LIB.ON_OLD[hook]) || hook;
     const f = findBoardCard(players, uid); if(!f) return false;
     runCustomTriggers(players, sideOf, f.pid, f.card, CARD_DEFS[f.card.defId], hook, stats, events);
     removeDeadCards(players, sideOf, {}, stats, events);
@@ -25676,7 +25675,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=e071b5bb69", "es": "assets/lang/es.js?v=7263f997bf", "fr": "assets/lang/fr.js?v=49a9770da9", "id": "assets/lang/id.js?v=337947d524", "it": "assets/lang/it.js?v=59a24c0e87", "ja": "assets/lang/ja.js?v=d6193a5e62", "ko": "assets/lang/ko.js?v=a12b618c78", "pt": "assets/lang/pt.js?v=a1ad8bbebb", "ta": "assets/lang/ta.js?v=fa1f638594", "tl": "assets/lang/tl.js?v=02b729cb21", "zh-Hans": "assets/lang/zh-Hans.js?v=055ae7f338", "zh-Hant": "assets/lang/zh-Hant.js?v=c74adeef10"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=2a848f021c", "es": "assets/lang/es.js?v=fb4fa796d6", "fr": "assets/lang/fr.js?v=c933788b34", "id": "assets/lang/id.js?v=7b2b01daa7", "it": "assets/lang/it.js?v=e08195e09e", "ja": "assets/lang/ja.js?v=3ef2043106", "ko": "assets/lang/ko.js?v=95ff7ed4c6", "pt": "assets/lang/pt.js?v=31f37de3dc", "ta": "assets/lang/ta.js?v=0d6b5f04a1", "tl": "assets/lang/tl.js?v=a6edcb95e0", "zh-Hans": "assets/lang/zh-Hans.js?v=285c0cccd0", "zh-Hant": "assets/lang/zh-Hant.js?v=27108228f8"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -26175,7 +26174,7 @@ const TEXT =  {
   "ui.creativity-tip": "Creativity {n}: no effect yet (reserved).",
   "ui.creativity-log": "🎨 {who} inspires {target}: +{n} Creativity.",
   "ui.prayer-desc": "Gains {n} 📿 Prayer a turn as tokens, none on arrival. They go when it leaves the field.",
-  "ui.prayer-codex-note": "Your Prayer is every 📿 Prayer token you have: those on your units on the field plus your own. A unit with Prayer N gains N tokens at the start of each of your turns (from the turn after it arrives); when it dies or leaves the field, its tokens are gone. Once a turn, when you summon an Ecclesia card, you may offer a hand card instead of pitching: it goes to your Removal Zone and you gain 1 Prayer token of your own, which no death can take. Prayer is never spent.",
+  "ui.prayer-codex-note": "Your Prayer is every 📿 Prayer token you have: those on your units on the field plus your own. A unit with Prayer N gains N tokens at the start of every turn (from the turn after it arrives); when it dies or leaves the field, its tokens are gone. Once a turn, when you summon an Ecclesia card, you may offer a hand card instead of pitching: it goes to your Removal Zone and you gain 1 Prayer token of your own, which no death can take. Prayer is never spent.",
   "ui.prayer-text": "Gains {n} 📿 Prayer a turn as tokens; they go if it leaves the field.",
   "ui.prayer-req": "Needs Prayer {n} 🙏 to play (not spent).",
   "ui.prayer-hud-tip": "Prayer 🙏: tokens on your units and your own. Ecclesia cards need it; it is never spent.",
@@ -27230,7 +27229,7 @@ const TEXT =  {
   "ui.sk2-act-forge": "Forge Weapon",
   "ui.sk2-act-forge-desc": "Lays a +N/+0 Forged Blade (equipment) in your empty slot nearest this unit. A unit that comes onto it picks it up.",
   "ui.sk2-act-forge-text": "lay a +{n}/+0 Forged Blade in your empty slot nearest it",
-  "ui.sk2-act-disarm-desc": "Takes a weapon onto this unit, unless it carries one: the hit unit's (On Hit) or the enemy's nearest lying one.",
+  "ui.sk2-act-disarm-desc": "Takes a weapon onto this unit, unless it carries one: the hit unit's (On Strike) or the enemy's nearest lying one.",
   "ui.sk2-act-pay-then": "pay {list}, then {what}",
   "ui.sk2-term-berry": "a Foraging unit's token; a full basket heals an ally.",
   "ui.skn-hunter": "Cull",
@@ -27460,8 +27459,6 @@ const TEXT =  {
   "ui.act3-duplicate-desc": "The target gets an Illusion copy beside it: its Attack and skills, Health 1, Illusory.",
   "ui.act3-devour-grave": "Feed on the graveyard",
   "ui.act3-devour-grave-desc": "Exile the oldest card in your graveyard; if one went, this unit gets +N/+N.",
-  "ui.act3-buff-all": "Empower all allies",
-  "ui.act3-buff-all-desc": "Your other units get +N Attack and +N Health.",
   "ui.act3-stench-desc": "N Stench tokens on the targets: −1 Attack each, up to −3, until washed off.",
   "ui.act3-silence-desc": "The target's skills and triggers are off for N rounds.",
   "ui.act3-stymie-desc": "The target's Wait is frozen for N rounds; a Ready unit goes back to Wait 1.",
@@ -27572,9 +27569,9 @@ const TEXT =  {
   "ui.sk-sentry": "When an enemy enters one of the 3 slots facing it, deal {n} damage to it.",
   "ui.sk-sentry-codex": "On Enemy Enters (Facing): Damage N. Played, spawned, stepping up or moved in. Off while Waiting, Stunned, Frozen or Asleep.",
   "ui.sk-expose": "Its hits strip the target's hiding for {n} round{s}: Invisible, Evasive, Smoke and Shadow stop working.",
-  "ui.sk-expose-codex": "On Hit: Expose N. A Stealth unit is blocked as anyone is. Flying and Swift still dodge.",
+  "ui.sk-expose-codex": "On Strike: Expose N. A Stealth unit is blocked as anyone is. Flying and Swift still dodge.",
   "ui.sk-exploit": "Its hits put {n} Exploit token{s} on the target: each later hit uses one for +1 damage.",
-  "ui.sk-exploit-codex": "On Hit: Exploit N. Each hit uses one token, shots too; Poison and Bleed ticks don't. Armor still counts.",
+  "ui.sk-exploit-codex": "On Strike: Exploit N. Each hit uses one token, shots too; Poison and Bleed ticks don't. Armor still counts.",
   "ui.sk-siege": "Deals {n} more damage to Structures and to the enemy bramble.",
   "ui.sk-siege-codex": "Demolisher (Structures) and the old Siege (the bramble) are one skill now. An old Demolisher card reads as Siege.",
   "ui.sk-formation": "+{n}/+{n} for each adjacent ally, up to 2.",
@@ -27743,7 +27740,7 @@ const TEXT =  {
   "ui.sk-spoils-codex": "On Kill (Creature): Buff itself +0/+N. Structures and the bramble are not creatures.",
   "ui.sk-venom-pulse": "Its hits make the target's Poison and Bleed tick once more, at once.",
   "ui.sk-venom-pulse-n": "Its hits make the target's Poison and Bleed tick {n} more times, at once.",
-  "ui.sk-venom-pulse-codex": "On Hit: Pulse. Each tick deals the target's whole Poison (and Deadly Poison) and its whole Bleed; no stack wears down.",
+  "ui.sk-venom-pulse-codex": "On Strike: Pulse. Each tick deals the target's whole Poison (and Deadly Poison) and its whole Bleed; no stack wears down.",
   "ui.sk-punish": "At the end of the round, each enemy that hit it this round takes {n}.",
   "ui.sk-punish-codex": "Being tried: off unless the Punish flag is on, and on no card yet.",
   "ui.sk-cure": "Every upkeep, cure up to {n} Poison from your most poisoned unit. Poison only.",
@@ -27766,16 +27763,10 @@ const TEXT =  {
   "ui.float-punish": "⚖️ Punished",
   "ui.trg-on-enemy-enter": "On Enemy Enters (Facing)",
   "ui.trg-on-enemy-enter-desc": "an enemy unit enters one of the 3 slots facing this card (played, spawned or moved in)",
-  "ui.trg-on-hit": "On Hit",
-  "ui.trg-on-hit-desc": "each time this card's melee hit lands (the unit hit is the subject)",
-  "ui.trg-on-kill-creature": "On Kill (Creature)",
-  "ui.trg-on-kill-creature-desc": "each time this card's blow kills an enemy creature (not a Structure or the bramble)",
   "ui.act-exploit": "Exploit",
   "ui.act-exploit-desc": "Put N Exploit tokens on a chosen target: each later hit on it deals 1 more and uses one.",
-  "ui.act-poison-tick": "Poison Tick",
   "ui.act-pulse": "Pulse",
   "ui.act-pulse-desc": "The chosen target's Poison (and Deadly Poison) and Bleed tick N times now, each its whole stack; no stack wears down.",
-  "ui.act-poison-tick-desc": "The chosen target's Poison ticks N times now, its whole stack each; the stack doesn't wear down.",
   "ui.act-expose-desc": "Expose a chosen target for N rounds: its hiding is stripped (Invisible, Evasive, Smoke, Shadow, Stealth).",
   "ui.act-cleanse-desc": "Remove up to N physical debuffs from a chosen target (this card by default): Bleed, Scar, Corrosion, Fragile (Embrittle, Rend), Exposed, Exploit, Feeble, Shocked, Staggered, shredded Armor, Daunt. Empty: all. Not Poison, Freeze or Stun.",
   "ui.ed-art-rejected": "Art rejected",
@@ -28487,12 +28478,6 @@ const TEXT =  {
   "ui.skn-majesty": "Majesty",
   "ui.eng19-majesty": "While Ready, enemy units facing it (its column and the next ones) attack with {n} less Attack.",
   "ui.eng19-majesty-codex": "Several Majesty units don't add up on one enemy: the biggest counts. It weakens their attacks only, not their skills or Thorns.",
-  "ui.eng19-act-grant-shield": "Grant Shield",
-  "ui.eng19-act-grant-shield-desc": "Give Shield (temporary Health that soaks damage first and never comes back): N to itself, N to each adjacent ally (in front, behind, left, right), N to each ally around it (corners too), or N to every ally. Fill in any of the four.",
-  "ui.eng19-gs-self": "give itself {n} Shield",
-  "ui.eng19-gs-adjacent": "give each adjacent ally {n} Shield",
-  "ui.eng19-gs-surrounding": "give each ally around it {n} Shield",
-  "ui.eng19-gs-allies": "give every ally {n} Shield",
   "ui.eng19-bloom-all": "Blooms when all of these hold: {list}.",
   "ui.eng19-bloom-any": "Blooms when any of these holds: {list}.",
   "ui.eng19-bloom-lumber": "you have {n} Lumber to pay",
@@ -28956,10 +28941,10 @@ const TEXT =  {
   "ui.eng20-float-roll": "Stop, drop and roll!",
   "ui.eng20-log-burn": "{name} burns for {n}.",
   "ui.eng20-float-heavy-tail": "Heavy Tailwind!",
-  "ui.eng21-sk-inspiring": "Attacking gives adjacent allies {n} Inspiration: +1 Attack each on every hit of their next turn.",
-  "ui.eng21-insp-tip": "Inspiration {n}: +{atk} Attack on every hit of its next turn; kept if it lands none.",
+  "ui.eng21-sk-inspiring": "Attacking gives adjacent allies {n} Inspiration: +1 Attack each on the first hit they land next.",
+  "ui.eng21-insp-tip": "Inspiration {n}: +{atk} Attack on the next hit it lands (not on area hits).",
   "ui.eng21-log-inspired": "inspired {target}: +{n} Inspiration (+{atk}⚔ until it hits) 📯",
-  "ui.eng21-log-insp-spent": "spent its Inspiration: +{atk}⚔ on every hit that turn 📯",
+  "ui.eng21-log-insp-spent": "spent its Inspiration: +{atk}⚔ on that hit 📯",
   "ui.eng21-pounce-used": "Already used: it pounced as it landed.",
   "ui.e22-build-head": "Build { {a}/{h} Palisade }",
   "ui.e22-fortify-name": "Fortify",
@@ -29012,8 +28997,6 @@ const TEXT =  {
   "ui.eng23-skitter-codex": "Haste: Speed +2 for itself and +1 for the allies beside it. Evasive: a 1-in-2 chance to dodge each single-target attack or ability. Both last for the round after the hit; another hit renews them.",
   "ui.eng23-act-ff": "Grant Fast-forward",
   "ui.eng23-act-ff-desc": "Put N fast-forward tokens on a target (itself by default, an ally or every ally). At the start of the next combat, each token is one extra turn for that unit on its own: a Waiting unit counts its Wait down by 1, a Ready one swings.",
-  "ui.eng23-act-ff-text": "give {who} ⏩ ×{n} fast-forward",
-  "ui.eng23-itself": "itself",
   "ui.eng23-ff-tip": "Fast-forward ⏩ ×{n}: at the next combat's start it takes {n} extra turns before everyone else.",
   "ui.eng23-log-ff": "⏩ {name} gets fast-forward ×{n}.",
   "ui.eng23-log-skitter": "🐾 {name} skitters: Haste and Evasive next turn.",
@@ -29023,7 +29006,7 @@ const TEXT =  {
   "ui.eng23-feed-how": "Pick a card in your hand first, then tap Feed (or drag the card onto Feed or your bramble).",
   "ui.eng23-log-feed": "🍖 The bramble eats {name}: Repair {n}, your units on the field +{a} Attack ({left} feeds left).",
   "ui.eng23-bolt-name": "Aimed Bolt",
-  "ui.eng23-bolt-desc": "Aimed Bolt: once a fight, on your turn, pick an enemy column: {n} damage to the unit there (their bramble if it is empty). It doesn't use your play.",
+  "ui.eng23-bolt-desc": "Aimed Bolt: once a fight, pick an enemy column: {n} damage to the unit there (their bramble if it is empty). It doesn't use your play.",
   "ui.eng23-bolt-tip": "Aimed Bolt {n}: once a fight. Pick an enemy column; it doesn't use your play.",
   "ui.eng23-bolt-pick": "Pick a column for the Aimed Bolt",
   "ui.eng23-bolt-bramble": "Their bramble (an empty column)",
@@ -29490,10 +29473,10 @@ const TEXT =  {
   "ui.powder-log-paralysis": "{name} puffs Paralysis Powder at {target}. 💫",
   "ui.skn-rend": "Rend",
   "ui.sk-rend": "Its hits make the target Fragile (takes double) for {n} round{s}.",
-  "ui.sk-rend-codex": "On Hit: Rend N. Its tokens are Embrittle's Fragile: every hit on it deals double, ticks too. Repeats add, up to 3 rounds. Cleanse removes it.",
+  "ui.sk-rend-codex": "On Strike: Rend N. Its tokens are Embrittle's Fragile: every hit on it deals double, ticks too. Repeats add, up to 3 rounds. Cleanse removes it.",
   "ui.skn-enfeeble": "Enfeeble",
   "ui.sk-enfeeble": "Its hits make the target Feeble (deals half) for {n} rounds.",
-  "ui.sk-enfeeble-codex": "On Hit: Enfeeble N. Repeats add, up to 3 rounds. Feeble itself adds nothing more. Cleanse removes it.",
+  "ui.sk-enfeeble-codex": "On Strike: Enfeeble N. Repeats add, up to 3 rounds. Feeble itself adds nothing more. Cleanse removes it.",
   "ui.skn-armourer": "Armourer",
   "ui.sk-armourer": "Each turn, a random ally gains +{n} Health.",
   "ui.sk-armourer-codex": "Only while Ready (not Waiting, Stunned, Frozen or Asleep). The gain stays all fight.",
@@ -29507,7 +29490,7 @@ const TEXT =  {
   "ui.act-weaken-desc": "Take N Attack from a chosen target for good, never below 1.",
   "ui.act-weaken-text": "take {n} Attack from {who} for good",
   "ui.act-grant": "Grant",
-  "ui.act-grant-desc": "Give a skill to itself, an ally or every ally for the rest of the fight.",
+  "ui.act-grant-desc": "Others get it: Attack / Health, Shield, a skill or tokens, for an ally, each ally beside it, every ally or your Kin.",
   "ui.act-grant-text": "grant {who} {skill}",
   "ui.act-grant-pick": "— pick a skill —",
   "ui.stn-vulnerable": "Vulnerable",
@@ -29582,18 +29565,16 @@ const TEXT =  {
   "ui.skn-harden": "Harden",
   "ui.sk-harden": "Its hits make an ally beside it Sturdy (takes half) for {n} rounds.",
   "ui.sk-harden-1": "Its hits make an ally beside it Sturdy (takes half) for a round.",
-  "ui.sk-harden-codex": "On Hit: a random ally beside it. Repeats add, up to 3 rounds. Sturdy itself adds nothing more.",
+  "ui.sk-harden-codex": "On Strike: a random ally beside it. Repeats add, up to 3 rounds. Sturdy itself adds nothing more.",
   "ui.skn-embolden": "Embolden",
   "ui.sk-embolden": "Its hits make an ally beside it Mighty (deals double) for {n} rounds.",
   "ui.sk-embolden-1": "Its hits make an ally beside it Mighty (deals double) for a round.",
-  "ui.sk-embolden-codex": "On Hit: a random ally beside it. Repeats add, up to 3 rounds. Mighty itself adds nothing more.",
+  "ui.sk-embolden-codex": "On Strike: a random ally beside it. Repeats add, up to 3 rounds. Mighty itself adds nothing more.",
   "ui.sk-enfeeble-1": "Its hits make the target Feeble (deals half) for a round.",
   "ui.act-harden": "Harden",
   "ui.act-harden-desc": "Make a chosen ally Sturdy (takes half) for N rounds.",
-  "ui.act-harden-text": "make {who} Sturdy for {n} rounds",
   "ui.act-embolden": "Embolden",
   "ui.act-embolden-desc": "Make a chosen ally Mighty (deals double) for N rounds.",
-  "ui.act-embolden-text": "make {who} Mighty for {n} rounds",
   "ui.focus2-hardened-tip": "Sturdy for {n}: takes half damage",
   "ui.focus2-emboldened-tip": "Mighty for {n}: deals double damage",
   "ui.focus2-log-harden": "🗻 {att} makes {name} Sturdy ({n}).",
@@ -30995,7 +30976,7 @@ const TEXT =  {
   "ui.sklong-reflect": "Shots aimed at it (arrows, bolts, missiles, fireballs) bounce off and hit a random enemy unit instead, or the enemy bramble if they have none.",
   "ui.sklong-helmet": "Half the time, an arrow, missile or single bolt aimed at it glances off the helmet. After one block the helmet is gone.",
   "ui.skweak-arrow": "Guardian and Taunt pull its shots; Armor stops arrows; in the dark they can miss.",
-  "ui.skcombo-arrow": "Fletcher adds to every arrow; Inspiring adds to its next arrows.",
+  "ui.skcombo-arrow": "Fletcher adds to every arrow; Inspiring adds to the next one.",
   "ui.skcombo-fletcher": "Arrow, Fire Arrow, Twin Shot and Volley units: every arrow of yours hits harder.",
   "ui.skcombo-paralysisPowder": "Venomous and Poison Powder: Poison keeps ticking on the Stunned units.",
   "ui.skcombo-shockBolt": "Water hits, rain and the Tide make targets Wet: lightning deals 1 more and runs on.",
@@ -31128,7 +31109,7 @@ const TEXT =  {
   "ui.sklong-kinRally": "When you play one of its Kin (a unit that shares a Type with it), that unit gets +{n}/+{n}. Off while this unit is Waiting, Stunned, Frozen or Asleep.",
   "ui.sklong-swarm": "It has +{n} Attack for every ally that shares a Type with it. Types count, not species; Growth sprouts count for every Swarm.",
   "ui.sklong-king": "The first King in play takes the Crown. While it holds it: {skills}. There is one Crown in play; when its holder falls, it passes to another King, or fades into +1 Gold.",
-  "ui.sklong-inspiring": "When it attacks, each ally beside it gets {n} Inspiration token{s} (they stack). Each token is +1 Attack on every hit of that ally's next move: its swings, shots and Cleave side hits. The tokens are spent once that move lands a hit.",
+  "ui.sklong-inspiring": "When it attacks, each ally beside it gets {n} Inspiration token{s} (they stack). Each token is +1 Attack on the first hit that ally lands next, a swing or a shot; that hit spends them all. Of a Twin Strike or a Fork only the first hit gets it; Cleave's sides, Volley and other area hits never do. A miss keeps the tokens.",
   "ui.sklong-hype": "When it arrives, your Ready allies with the most Attack act again right away, up to {n} of them.",
   "ui.sklong-amplifier": "The allies beside it have +{n} on each of their skill numbers: Poisonous 2 becomes 3, Thorns 1 becomes 2. Not itself and not triggers; several Amplifiers together add at most +{cap}.",
   "ui.sklong-broodkeeper": "Every unit your abilities make (Meiosis halves, Bloom copies, Offspring copies, Progeny tokens, Log Walls and the like) arrives with +{n}/+{n}.",
@@ -31140,11 +31121,11 @@ const TEXT =  {
   "ui.sklong-carnage": "While it has seen {n} or more enemy units die since it came onto the field, it has {skills}. Token deaths count; Structures don't.",
   "ui.sklong-throng": "While the field holds {n} or more units (both sides, every row; not Structures or a riding Parasite), it has {skills}. It turns on and off as the count changes.",
   "ui.sklong-onslaught": "While it is Ready, it gains +{n} Attack each time another creature on your side swings. The Attack stays for the fight.",
-  "ui.sklong-prayer": "It gains {n} Prayer token{s} at the start of each of your turns, from the turn after it arrives; they are gone when it dies or leaves the field. Your Prayer is every token on your units plus your own. Prayer is never spent.",
+  "ui.sklong-prayer": "It gains {n} Prayer token{s} at the start of every turn, from the turn after it arrives; they are gone when it dies or leaves the field. Your Prayer is every token on your units plus your own. Prayer is never spent.",
   "ui.sklong-relic": "When it dies, it leaves a 1/1 Relic in its slot with its plain keywords (Flying, Guardian, Swimmer, Pierce, Reach, Evasive, Stealth, Nocturnal and the like), but none of its other skills, Prayer, tokens or buffs. A Relic never leaves a Relic.",
   "ui.sklong-ritual": "It can't act or be attacked until all three counts are met, counted from when it arrives: deaths on either side ({p}), cards you draw ({d}) and damage to the enemy bramble ({c}).",
   "ui.sklong-revive": "When you play it, it brings back {n} random creature card{s} from your graveyard beside it as real card{s}.",
-  "ui.skcombo-inspiring": "Twin Strike, Cleave and archers: every hit of their move gets the bonus.",
+  "ui.skcombo-inspiring": "One big hit makes the most of it; stack it before the swing.",
   "ui.skweak-inspiring": "Kill the inspirer first; Armor and Thorns still count per hit.",
   "ui.skcombo-swarm": "Growth sprouts count for every Swarm; fill the board with one Type.",
   "ui.skweak-swarm": "Cleave, Fork and Defiance punish a crowd of one Type.",
@@ -31649,6 +31630,42 @@ const TEXT =  {
   "ui.exl-q-met": "Quest done: {name}",
   "ui.exl-q-claim": "Claim {n} XP",
   "ui.ex-tut-way": "Choose a power and fight. It is yours, win or lose.",
+  "ui.trg-bramble": "On Breakthrough",
+  "ui.trg-bramble-own": "On Bramble Struck",
+  "ui.trg-bramble-desc": "each time its attack or shot hurts the enemy bramble (or, if you pick yours, each time an enemy unit hurts yours)",
+  "ui.trg-afflict": "On Affliction",
+  "ui.trg-afflict-of": "On Affliction ({status})",
+  "ui.trg-afflict-desc": "each time an enemy gains a status (any, or the one you pick), once a turn for each enemy",
+  "ui.trg-low": "At Half Health",
+  "ui.trg-low-at": "At {n}% Health",
+  "ui.trg-low-desc": "the first time its Health falls to half or less (or the share you pick) and it lives; once a fight",
+  "ui.trg-every-n": "Every {n} Turns",
+  "ui.act-gain": "Gain",
+  "ui.act-gain-desc": "This unit gets it: Attack / Health, Shield, a skill or tokens.",
+  "ui.act-grant-skill-desc": "A skill for the rest of the fight.",
+  "ui.act-gain-text": "gain {what}",
+  "ui.act-what-stats": "Attack / Health",
+  "ui.act-what-shield": "Shield",
+  "ui.act-what-skill": "A skill",
+  "ui.act-what-sturdy": "Sturdy",
+  "ui.act-what-mighty": "Mighty",
+  "ui.act-what-turns": "Extra turns",
+  "ui.act-what-rounds": "{skill} for {n} rounds",
+  "ui.act-what-ff": "⏩ ×{n} fast-forward",
+  "ui.skn-flurry": "Flurry",
+  "ui.flurry-arrows": "Flurry of Arrows {n} (x{k})",
+  "ui.flurry-text": "{text} (x{k})",
+  "ui.sk-flurry": "Each turn, {k} arrows of {n}, each aimed on its own.",
+  "ui.sk-flurry-archer": "Never attacks; each turn, {k} arrows of {n}, each aimed on its own.",
+  "ui.sk-flurry-count": "Its Arrow fires {k} times a turn.",
+  "ui.sk-flurry-codex": "The same hit, many times (8 at most): each one aims, misses and meets Armor on its own. It is no attack: On Strike doesn't fire. Inspiration helps the first only.",
+  "ui.act-deliver-text": "deliver {n} {res}",
+  "ui.act-what-atk": "+{n} Attack",
+  "ui.act-what-hp": "+{n} Health",
+  "ui.act-what-both": "+{a} Attack and +{h} Health",
+  "ui.act-what-shield-n": "{n} Shield",
+  "ui.trg-strike-desc": "right after each of its attacks, hit or miss; an action can aim at the unit it hit",
+  "ui.trg-every-desc": "the start of every turn (or every 2 or 3 turns) while it is Ready (Wait 0, not Stunned, Frozen, Asleep or Paralyzed)",
   "ui.mc3-until": "Shows as ? until Map {n}"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
@@ -32929,6 +32946,11 @@ if(typeof module !== 'undefined' && module.exports) module.exports = root.Brambl
   else root.SkillCosts = factory(root.BramblewoodBudget, typeof SC_OBTAIN_MAPS !== 'undefined' ? SC_OBTAIN_MAPS : (root.SC_OBTAIN_MAPS || {})); })(typeof self !== 'undefined' ? self : this, function(BB, OBTAIN){
   'use strict';
   const LADDER = BB.LADDER;
+  const SHIELD_ROW = {all: 'allies', beside: 'adjacent', around: 'surrounding'};
+  function groupPriced(t){ if(!t || t.who !== 'ally') return t;
+    if(t.do === 'shield' && SHIELD_ROW[t.sub]) return {on: t.on, do: 'grantShield', [SHIELD_ROW[t.sub]]: t.amount, once: t.once};
+    if(t.do === 'buff' && t.sub === 'all') return Object.assign({}, t, {do: 'buffAll', sub: undefined});
+    return t; }
   const r2 = v=> Math.round(v * 100) / 100;
   const COWER_ARMOR_UPTIME = 0.4;
   const ONE_SHOT = ['onSpawn', 'onDeath', 'onReady'];
@@ -32960,7 +32982,7 @@ if(typeof module !== 'undefined' && module.exports) module.exports = root.Brambl
       return val;
     }
     function actionValue(t, card){
-      let id = ALIAS[t.do] || t.do; if(id === 'exile' && (!t.who || t.who === 'self')) id = 'exileSelf';
+      t = groupPriced(t); let id = ALIAS[t.do] || t.do; if(id === 'exile' && (!t.who || t.who === 'self')) id = 'exileSelf';
       const list = actEntries[id]; if(!list) return {value:1, missing:'action:' + t.do};
       const fields = list.map(a=> a.per).filter(Boolean), has = f=> t[f] != null && t[f] !== '';
       let v = 0;
@@ -32970,6 +32992,7 @@ if(typeof module !== 'undefined' && module.exports) module.exports = root.Brambl
       if(t.who && t.who !== 'self' && t.sub !== 'all' && (t.targets | 0) > 1) v *= Math.min(8, t.targets | 0);
       if(id === 'spawnCard' && t.defId) v *= tokenGrowth(t.defId, card && card.formLevel);
       if(t.sub === 'all') v *= mod('subAll', 2);
+      if(['arrow', 'missile', 'damage'].includes(id) && t.times > 1) v *= Math.min(8, t.times | 0);
       if(t.everyone) v *= mod('everyone', 1);
       if(t.bramble && (BB.EN6_BRAMBLE_ACTIONS || []).includes(id) && t.sub !== 'all') v *= mod('bramble', BB.EN6_BRAMBLE_MULT || 0.9);
       if((t.withPoison || t.withBleed) && (BB.EN7_TIP_ACTIONS || []).includes(id) && t.sub !== 'all'){ const ce = (card && card.effects) || {}, tip = mod('tip', BB.EN7_TIP_MULT || 0.9);
@@ -32987,12 +33010,12 @@ if(typeof module !== 'undefined' && module.exports) module.exports = root.Brambl
     function triggerWeight(t){
       const e = TR[t.on]; if(!e) return {w:1, missing:'trigger:' + t.on};
       let w = +e.value || 0;
-      if(t.on === 'perTurn' && t.turnOf && t.turnOf !== 'both') w *= mod('turnOfOne', 0.5);
+      if(t.on === 'perTurn' && t.every > 1) w *= t.every == 2 ? mod('every2', 0.5) : 1 / t.every;
       if(t.once && !ONE_SHOT.includes(t.on)) w = Math.min(w, mod('onceCap', 1));
       return {w, missing:null};
     }
     const PAIRS = table.pairs || {};
-    function pairMult(t){ const p = PAIRS[t.on + '>' + (ALIAS[t.do] || t.do)]; return p && typeof p.mult === 'number' ? p.mult : 1; }
+    function pairMult(t){ t = groupPriced(t); const p = PAIRS[t.on + '>' + (ALIAS[t.do] || t.do)]; return p && typeof p.mult === 'number' ? p.mult : 1; }
     function triggerCost(t, card){ const a = triggerWeight(t), b = actionValue(t, card), pm = pairMult(t);
       return {cost:r2(a.w * b.value * pm), weight:r2(a.w * pm), value:r2(b.value), missing:[a.missing, b.missing].filter(Boolean)}; }
     function cardS(effects, card){
@@ -33003,6 +33026,8 @@ if(typeof module !== 'undefined' && module.exports) module.exports = root.Brambl
       const lm = BB.lumberHomeMult && card && card.id ? BB.lumberHomeMult(LH[String(card.id).split('@')[0]]) : 1;
       Object.entries(effects || {}).forEach(([k, v])=>{
         if(k === 'triggers'){ (Array.isArray(v) ? v : []).forEach(t=>{ if(!t) return; const c = triggerCost(t, card); missing.push(...c.missing); const lg = BB.lumberGainS ? BB.lumberGainS(skillCost('onReadyGold', 1), t) : null  , c0 = lg != null ? lg : c.cost; const x = lm !== 1 && BB.isLumberTrigger && BB.isLumberTrigger(t) ? r2(c0 * lm) : c0; S += x; parts.push(['trigger', t.on + ' → ' + t.do, x, (lg != null ? 'onReadyGold x ' + (Math.max(1, +t.amount || 1)) + '^' + BB.LUMBER_GAIN_POW : c.weight + ' × ' + c.value) + (x !== c0 ? ' x' + lm + ' at home (BAL12)' : '')]); }); return; }
+        if(k === 'arrowCount'){ const one = effects.arrow != null ? {arrow: effects.arrow} : effects.archer != null ? {archer: effects.archer} : null, c = one ? r2(cardS(one, null).S * (Math.min(8, Math.max(1, Math.round(+v || 1))) - 1)) : 0;
+          S += c; parts.push(['skill', k, c, 'its arrow, once more each']); return; }
         if(k === 'carrion' && effects.carrionDo && typeof effects.carrionDo === 'object'){ parts.push(['skill', k, 0, 'its braces carry the cost']); return; }
         if(k === 'carrionDo' && v && typeof v === 'object'){ const t = Object.assign({}, v, {on: 'onAnyDeath'}), act = ALIAS[t.do] || t.do, w = triggerWeight(t), a = actionValue(t, card);
           const sh = PAIRS['onAnyDeath>' + act] ? null : Object.values(SH).find(s=> s.trigger === 'onAnyDeath' && s.action === act && typeof s.mult === 'number'), m = sh ? sh.mult : pairMult(t), c = r2(w.w * a.value * m);
@@ -33081,7 +33106,7 @@ if(typeof module !== 'undefined' && module.exports) module.exports = root.Brambl
     if(rule === 'v') S += Math.max(1, num); else if(rule === '-v') S -= Math.max(1, v === true ? (LEGACY_PAY[k] || 1) : num); else if(typeof rule === 'number') S += rule; else S += 1 + (num > 1 ? Math.floor(num / 2) : 0); });
     return S; }
   const measured = c=> !c.token && !c.test && !c.hallOfFame && !c.baseId && !c.field;
-  return {make, legacyS, levelOf, rankOf, ritualPts, measured, LADDER};
+  return {make, groupPriced, legacyS, levelOf, rankOf, ritualPts, measured, LADDER};
 });
 if(typeof require !== 'undefined' && typeof module !== 'undefined' && require.main === module){
   const fs = require('fs'), path = require('path'), SC = module.exports, ROOT = path.join(__dirname, '..');

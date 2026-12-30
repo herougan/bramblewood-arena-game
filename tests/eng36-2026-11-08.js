@@ -110,7 +110,7 @@ function wallsOf(id){ const {e, P} = mk(); const h = {uid: 9500, defId:id}; P[1]
   ok(t.thanatosisUsed === true, 'Thanatosis is spent (shown grey)'); }
 // a random shot can still hit it
 { let hit = 0; for(let s = 1; s <= 30 && !hit; s++){ const {e, P} = mk(5000 + s); const t = put(e, P, 2, 'e36-than', 0); e.debugDamage(P, so, t.uid, 9, {}, []);
-    defs['e36-hit1'].effects = {triggers:[{on:'onRoundStart', do:'damage', amount:5, who:'enemy', sub:'random'}]}; const a = put(e, P, 1, 'e36-hit1', 3); const ev = [];
+    defs['e36-hit1'].effects = {triggers:[{on:'perTurn' /* SKILLS2 (12-30) */, do:'damage', amount:5, who:'enemy', sub:'random'}]}; const a = put(e, P, 1, 'e36-hit1', 3); const ev = [];
     e.debugFireTrigger(P, so, a.uid, 'onRoundStart', {}, ev); defs['e36-hit1'].effects = {}; if(!onBoard(P, 2, t.uid)) hit++; }
   ok(hit > 0, 'a random-target shot can land on a unit playing dead (and at 0 again it dies)'); }
 { const src = rd('bramblewood-engine.js'); ok(/e\.card\.playingDead == null \/\* ENG36/.test(src), 'resolveLiveTarget: a unit playing dead blocks no swing'); }

@@ -2133,7 +2133,7 @@ function vfx6Event(ev, env, o){
     return; }
   if(T === 'triggerFired'){ const a = ev.action;
     s.dmgUid = a === 'damage' ? ev.uid : null; s.drawSide = a === 'drawCard' ? ev.side : null;
-    if(a === 'exileSelf' && ev.hook === 'onDeath'){ const t = el(ev.uid); if(t) now('exileWhoosh', ()=> M.exilePuff(t, o)); }
+    if(a === 'exile' && ev.self && ev.hook === 'onDeath'){ const t = el(ev.uid); if(t) now('exileWhoosh', ()=> M.exilePuff(t, o)); }
     if(ev.hook === 'onAllyPlayed' && fx(ev.defId).packHowl && env.once('fxv-howl' + ev.uid)){ const t = el(ev.uid); if(t) now('howlRing', ()=> M.packHowlWave(t, o)); }
     return; }
   if(T === 'draw'){ if(s.drawSide !== ev.side || !isMine(ev.side) || !env.once('fxv-draw' + ev.uid)) return;

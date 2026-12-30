@@ -56,7 +56,7 @@ const hitsOn = (ev, uid)=> ev.filter(x=> x.type === 'hit' && x.targetUid === uid
 // 4. names and texts
 { const tx = fs.readFileSync(path.join(ROOT, 'bramblewood-texts.js'), 'utf8'), app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');
   const T = k=> { const m = tx.match(new RegExp('"' + k.replace(/[.]/g, '\\.') + '":\\s*"((?:[^"\\\\]|\\\\.)*)"')); return m ? m[1] : null; };
-  ok(T('ui.skn-empower') === 'Empower' && /\{key:'buff', label:TX\('ui\.skn-empower'\)/.test(app) && T('ui.act3-buff-all') === 'Empower all allies', '4. SKN1-11: the stat action reads Empower (key buff kept)');
+  ok(T('ui.skn-empower') === 'Empower' && /\{key:'buff', label:TX\('ui\.skn-empower'\)/.test(app) /* 2026-12-30 (SKILLS2): "Empower all allies" is Grant every ally */, '4. SKN1-11: the stat action keeps its Empower label (key buff kept)');
   ok(T('ui.skn-brittle') === 'Embrittle' && /Fragile/.test(T('ui.sk-brittle')) && /Fragile/.test(T('ui.sk-brittle-1')) && T('ui.eng36-st-brittle') === 'Fragile', '4. SKN1-13: Embrittle N, it makes the target Fragile');
   ok(!/Brittle/.test(T('ui.sk3-shatter')), '4. Shatter no longer names Brittle');
   ok(T('ui.skn-fog') === 'Mistwalker' && T('ui.skn1-fog') === 'Fog', '4. SKN1-19: Mistwalker – {…}; the field pill stays Fog');

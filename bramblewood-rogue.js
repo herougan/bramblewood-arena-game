@@ -773,7 +773,7 @@ function replay(ctx, seed, day, log, unlocked, v){ // v: ROUND_V (none given) or
 // collection of pools of recent decks at that stage)"): snapshots, the log-replay check, bots, the stage's pool and the pick (the league of bot runs: tools/rogue/sim.js).
 // A snapshot is what a v 4 run uploads as a round's match starts (stage = round): (seed, day, log) to replay, and its fighting state to read cheaply.
 // RV: the rules version; any change that makes an old log replay differently bumps it, so old rows drop out of the pool.
-const RV = 8, RV4 = 6, SNAP = {MAX: 12000, POOL: 12, NEAR: 2, DAYS: 14, RECENCY: 0.8}; // RV 2 (EXPLEAD1, 2026-12-24): leaders bring their own bases and Health; RV 3 (LABDOD1-SIM, 2026-12-25): the activity bag (EXA-40) and the activities' numbers
+const RV = 9, RV4 = 6, SNAP = {MAX: 12000, POOL: 12, NEAR: 2, DAYS: 14, RECENCY: 0.8}; // RV 9 (SKILLS2, 2026-12-30): triggers, Inspire and three cards changed; RV 2 (EXPLEAD1, 2026-12-24): leaders bring their own bases and Health; RV 3 (LABDOD1-SIM, 2026-12-25): the activity bag (EXA-40) and the activities' numbers
 // RV 4 (EXRULES1, 2026-12-25): Devour halves the card as its tile shows it (Level 10); the Campfire's Drill and Tales (EXA-CAMP)
 // RV 5 (EXLOOP1, 2026-12-25): loop 5; a run without a loop kept RV 4.
 // EXBAL2 (2026-12-25): RV 7 a loop 5 run (EX.L5's numbers and starting cards), RV4 = 6 a run without a loop: what both share moved too (artefact tiers and effects,

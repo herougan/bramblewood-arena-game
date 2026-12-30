@@ -3598,6 +3598,20 @@
    "updated": "2026-12-30T19:07:03",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "SKILLS2",
+   "kind": "package",
+   "branch": "skills2",
+   "worktree": "/home/claude/wt-skills2",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-30T19:08:52",
+   "updated": "2026-12-30T19:08:52",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

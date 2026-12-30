@@ -661,9 +661,6 @@ function eng19BloomFillText(bc){ bc = bc || {}; const w = (Array.isArray(bc.when
   const L = Math.max(0, Math.round(Number(bc.lumber) || 0)); if(L) parts.push(TX('ui.eng19-bloom-lumber', {n: L}));
   return TX(bc.mode === 'or' && !L ? 'ui.eng19-bloom-any' : 'ui.eng19-bloom-all', {list: parts.join('; ')}); }
 // ENG19 (2026-11-02, owner #15): Grant Shield's line, its groups in order
-function eng19GrantShieldText(t){ t = t || {}; const out = [];
-  [['amount', 'self'], ['adjacent', 'adjacent'], ['surrounding', 'surrounding'], ['allies', 'allies']].forEach(([f, k])=>{ const n = Number(t[f]); if(n > 0) out.push(TX('ui.eng19-gs-' + k, {n})); });
-  return out.join(', '); }
 function bloomCopyToText(bc){ bc = bc || {}; const w = (Array.isArray(bc.when) ? bc.when : [bc.when]).filter(Boolean).map(k=> k === 'kill' ? 'Kill' : k === 'poisonkill' ? 'Poison kill' /* DAUNT2 */ : k === 'death' ? 'Death' /* CARDNEW3 */ : (BLOOM_COND_NAMES[k] || k)); const L = Math.max(0, Math.round(Number(bc.lumber) || 0));
   return (w.join(bc.mode === 'or' ? ' or ' : ' & ')) + (L ? ` + ${L} Lumber` : ''); }
 function parseBloomCopyText(v){ if(v && typeof v === 'object' && !Array.isArray(v)) return v.when ? v : null;
@@ -1310,7 +1307,7 @@ const PASSIVE_DEFS = [
   {key:'iceArrow', category:'evergreen', label:'Ice Arrow', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 0 (after the swings): shoots an icy arrow for ${v||2} cold damage at the enemy facing it (or the nearest). A 1 in 2 chance it freezes a unit that isn't already frozen (1 Freeze counter). Never misses Flying units.`}, /* ENG27 (2026-11-06, item 11): arrows act at Speed 0, after the swings */
   // 2026-10-17 (user: "First creature to have 2x Arrow 2."): how many Arrow shots the card looses (a skill can't be on a card twice).
   // No line of its own: the Arrow line repeats (War Elephant reads "Arrow 2" twice). Set in the card editor as a number.
-  {key:'arrowCount', category:'evergreen', hidden:true, label:'Arrow Count', kind:'number', min:1, defaultValue:2, desc:v=>`Its Arrow fires ${v||2} times a round, each arrow aimed on its own.`},
+  {key:'arrowCount', category:'evergreen', label:TX('ui.skn-flurry'), kind:'number', min:2, defaultValue:2, desc:v=> TX('ui.sk-flurry-count', {k: numOr(v, 2)}), codexNote:TX('ui.sk-flurry-codex')}, // SKILLS2 (2026-12-30): Flurry, was hidden as Arrow Count
   {key:'twinShot', category:'evergreen', label:'Twin Shot', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 0 (after the swings): shoots two arrows for ${v||2} damage each, at two different random enemy units (both at one if there is only one; the bramble if the board is empty). Never misses Flying units.`}, /* ENG27 (2026-11-06, item 11): arrows act at Speed 0, after the swings */
   {key:'volley', category:'evergreen', label:'Volley', kind:'number', min:1, defaultValue:1, desc:v=>`Every other round while Ready (its first Ready round, then every 2nd), at Speed 0 (after the swings): looses a volley, an arrow for ${v||1} damage at every enemy unit (the bramble if the board is empty). Never misses Flying units.`}, /* ENG27 (2026-11-06, item 11): arrows act at Speed 0, after the swings */
   // The Bolts (2026-10-15, user: "We need bolts - these might be quite creature-specific. All elemental or status-y. They just
@@ -1572,6 +1569,8 @@ const ACTIVE_PRESETS = [
   {key:'undead', category:'passive', label:TX('ui.eng9-undead-name'), kind:'none', build:()=>({undead:true}), desc:()=> TX('ui.eng9-undead')},
   {key:'thanatosis', category:'passive', label:TX('ui.eng33-thanatosis-name'), kind:'none', build:()=>({thanatosis:true}), desc:()=> TX('ui.eng33-thanatosis'), codexNote:TX('ui.eng33-thanatosis-codex')}, // ENG33 (2026-11-07, owner 11-07 10:25 #12): plays dead once (no death); the ordinary animals that had Undead // 2026-10-19 (package RV, owner 00:19): a true death, then it comes back; ENG9 (2026-10-26, owner #20): it is Undead now (back once, as a token), and Revive N is the graveyard action
 ];
+// SKILLS2 (2026-12-30, owner item 24: "Remove unecessary triggers"; docs/design/skills2-2026-12-30.md a): retired ones no card uses are off the editor, the Codex
+// and the hub; an old card with one still reads and plays. On Hit, On Round Start and On Kill (Creature) read as their survivors (bramblewood-skillparams.js).
 const TRIGGER_DEFS = [
   {key:'onSpawn', label:'On Emerge', desc:'the moment this card is played'},
   // 2026-09-20 correction (found while building Dark Points' "generates N every turn" ability):
@@ -1584,10 +1583,9 @@ const TRIGGER_DEFS = [
   {key:'onReady', label:'On Ready', desc:'the moment this card\'s Wait first reaches 0 — fires ONCE, not every round. For an effect that repeats every round this card is Ready, use "Every Turn" instead.'},
   {key:'onDeath', label:'On Perish', desc:'the moment this card dies'},
   {key:'onAttacked', label:'On Struck', desc:'every time this card is hit (melee or ranged/skill) and survives'},
-  {key:'onAttack', label:'On Strike', desc:'every time this card commits to attacking this round (before its target resolves)'},
+  {key:'onAttack', label:'On Strike', get desc(){ return TX('ui.trg-strike-desc'); }},
   {key:'onKill', label:'On Kill', desc:'every time this card lands a killing blow in melee combat'},
-  {key:'onRoundStart', label:'On Round Start', desc:'the very start of every round, for as long as this card is on the board'},
-  {key:'onExile', label:'On Exile', desc:'the moment this card is moved to the Removal Zone (only lumber/grace/draw actions apply here — the card has no board presence to buff)'},
+  {key:'onExile', retired:true, label:'On Exile', desc:'the moment this card is moved to the Removal Zone (only lumber/grace/draw actions apply here — the card has no board presence to buff)'},
   // onAllySpawn/onEnemySpawn re-scoped (2026-09-27, "Spawn triggers now refer to those spawned
   // from units"): these used to fire whenever a card was played from hand too — now they ONLY
   // fire when another card's ABILITY put a card on the board (the Spawn action, On Death:
@@ -1602,8 +1600,8 @@ const TRIGGER_DEFS = [
   // On Ally/Enemy Ready (2026-09-27, per explicit request: "Then On Ally Ready, On Enemy
   // Ready") — cross-side mirrors of On Ready: fires on every OTHER card (Ally) or every card
   // the opponent controls (Enemy) the moment the READYING card's own Wait first reaches 0.
-  {key:'onAllyReady', label:'On Ally Ready', desc:"every time ANY OTHER card this player controls has its Wait first reach 0 — doesn't fire for this card's own Ready (see On Ready)"},
-  {key:'onEnemyReady', label:'On Enemy Ready', desc:'every time a card the OPPONENT controls has its Wait first reach 0 — the cross-side mirror of On Ally Ready'},
+  {key:'onAllyReady', retired:true, label:'On Ally Ready', desc:"every time ANY OTHER card this player controls has its Wait first reach 0 — doesn't fire for this card's own Ready (see On Ready)"},
+  {key:'onEnemyReady', retired:true, label:'On Enemy Ready', desc:'every time a card the OPPONENT controls has its Wait first reach 0 — the cross-side mirror of On Ally Ready'},
   // On Move (2026-09-27, per explicit request: "Add On Move") — fires on a card the moment
   // its own board position changes because of another card's ability (today: the Swap
   // action repositioning two enemy creatures). Doesn't fire from ordinary board reflow
@@ -1612,16 +1610,15 @@ const TRIGGER_DEFS = [
   // 2026-09-16 batch: seven new hooks. All seven support the optional archetype/type-tag
   // filter (see the card editor's custom-trigger row) — "On Ally Spawn, filtered to Ant" reads
   // as its own trigger in practice even though it's really On Ally Spawn + a condition.
-  // Renamed "Per Turn" -> "On Turn Start" (2026-10-10, user). Its first parameter picks whose turn: both (every
-  // round, the old behaviour), yours or the opponent's. Both sides plan and then resolve together, so "your turn" is
-  // the round where you strike first (initiative alternates every round).
-  {key:'perTurn', label:'Every Turn', desc:"the start of a turn while this card is Ready (Wait 0, not Stunned/Frozen/Asleep/Paralyzed). Pick whose turn: both (every round), yours (the rounds you strike first) or the opponent's (the rounds they strike first)"},
-  {key:'onEnemySpawn', label:'On Enemy Spawn', desc:"every time a card the OPPONENT controls is put into play by a card's ABILITY (the Spawn action, On Perish: Spawn) — not a hand play. For a hand play, use \"On Enemy Played\" instead"},
-  {key:'onColumnSpawn', label:'On Column Spawn', desc:'every time ANY card (either side) is spawned into this card\'s own lane/column'},
+  // SKILLS2 (2026-12-30, owner item 23: "'On every turn' doesn't have a on your turn vs opposing turn since both turns happen at the same time"): every N
+  // turns (t.every) took the place of the old whose-turn pick.
+  {key:'perTurn', label:'Every Turn', get desc(){ return TX('ui.trg-every-desc'); }},
+  {key:'onEnemySpawn', retired:true, label:'On Enemy Spawn', desc:"every time a card the OPPONENT controls is put into play by a card's ABILITY (the Spawn action, On Perish: Spawn) — not a hand play. For a hand play, use \"On Enemy Played\" instead"},
+  {key:'onColumnSpawn', retired:true, label:'On Column Spawn', desc:'every time ANY card (either side) is spawned into this card\'s own lane/column'},
   {key:'onAllyDie', label:'On Ally Die', desc:"every time a DIFFERENT card this player controls dies — the flip side of On Perish, which only fires for this card's own death"},
   {key:'onHeal', label:'On Nurse' /* SKFIN (2026-11-19, owner 11-18 23:55: "On Healed / On Heal -> On Nursed / On Nurse"): key unchanged */, desc:'every time this card heals something (including itself, e.g. via Regeneration)'},
   {key:'onHealed', label:'On Nursed' /* SKFIN */, desc:'every time this card is healed, by any source'},
-  {key:'onAllyHealed', label:'On Ally Nursed' /* SKFIN: the same rename, so the three read alike */, desc:'every time a DIFFERENT card this player controls is healed'},
+  {key:'onAllyHealed', retired:true, label:'On Ally Nursed' /* SKFIN: the same rename, so the three read alike */, desc:'every time a DIFFERENT card this player controls is healed'},
   // onDiscard (2026-09-26, "add a new set of basic abilities, triggers, and actions"): the
   // mirror of On Exile for the OTHER way a card leaves the hand without ever touching the
   // board — being pitched/discarded for its resource. Handled entirely client-side inside
@@ -1654,24 +1651,38 @@ const TRIGGER_FAMILIES = [
   {familyKey:'onAlly', label:'On Ally', desc:'something happens to another card THIS PLAYER controls', subs:[
     {key:'onAllyPlayed', sub:'Played'},
     {key:'onAllySpawn', sub:'Spawned'},
-    {key:'onAllyReady', sub:'Ready'},
     {key:'onAllyDie', sub:'Died'},
-    {key:'onAllyHealed', sub:'Nursed'}, // SKFIN (2026-11-19)
   ]},
   {familyKey:'onEnemy', label:'On Enemy', desc:'something happens to a card the OPPONENT controls', subs:[
     {key:'onEnemyPlayed', sub:'Played'},
-    {key:'onEnemySpawn', sub:'Spawned'},
-    {key:'onEnemyReady', sub:'Ready'},
+    {key:'onEnemyEnter', sub:'Enters a slot facing it'},
   ]},
 ];
 function familyOfTriggerKey(key){
   return TRIGGER_FAMILIES.find(f=> f.subs.some(s=>s.key===key));
 }
+const FLURRY_ACTS_APP = ['arrow', 'missile', 'damage']; // the actions a Flurry can repeat (the engine's FLURRY_ACTS)
+// SKILLS2 (2026-12-30): a trigger's own parameters: its pickers (field -> [value, label]) and how its name reads with them ("Every 2 Turns", "On Bramble Struck",
+// "On Affliction (Poison)", "At 25% Health"). One place for the editor, the card line and the tooltip.
+const TRIG_PARAMS = {
+  perTurn: {every: ()=> [['', 'every turn'], ['2', 'every 2 turns'], ['3', 'every 3 turns']]},
+  onBramble: {whose: ()=> [['', "the enemy's"], ['own', 'yours']]},
+  onLow: {at: ()=> [['75', '75%'], ['', '50%'], ['25', '25%']]},
+  onAfflict: {status: ()=> [['', 'any status'], ...['poison', 'bleed', 'burn', 'decay', 'freeze', 'sleep', 'paralyze', 'stun', 'blind', 'confuse', 'shock', 'fragile', 'feeble'].map(k=> [k, trigStatusName(k)])]},
+};
+function trigStatusName(k){ return TX('ui.eng36-st-' + ({poison:'venom', fragile:'brittle'}[k] || k)); }
+function triggerName(t){ const d = TRIGGER_DEFS.find(x=> x.key === (t && t.on)); if(!d) return '';
+  if(t.on === 'onCharge') return `${d.label} ${Math.max(1, Math.floor(Number(t.n) || 1))}`; // SKAUD1: Charge N
+  if(t.on === 'perTurn' && t.every > 1) return TX('ui.trg-every-n', {n: t.every});
+  if(t.on === 'onBramble' && t.whose === 'own') return TX('ui.trg-bramble-own');
+  if(t.on === 'onLow' && t.at && Number(t.at) !== 50) return TX('ui.trg-low-at', {n: t.at});
+  if(t.on === 'onAfflict' && t.status) return TX('ui.trg-afflict-of', {status: trigStatusName(t.status)});
+  return t.filterArchetype ? `${d.label} (${t.filterArchetype} only)` : d.label; }
 // The top-level "On" dropdown's own option list: every family (once each) plus every
 // TRIGGER_DEFS entry that ISN'T inside a family (those stay single, standalone picks).
-function topLevelTriggerOptions(){
+function topLevelTriggerOptions(cur){
   const familyKeys = new Set(TRIGGER_FAMILIES.flatMap(f=>f.subs.map(s=>s.key)));
-  const standalone = TRIGGER_DEFS.filter(t=>!familyKeys.has(t.key)).map(t=>({value:t.key, label:t.label, desc:t.desc}));
+  const standalone = TRIGGER_DEFS.filter(t=>!familyKeys.has(t.key) && (!t.retired || t.key === cur)).map(t=>({value:t.key, label:t.label, desc:t.desc}));
   const families = TRIGGER_FAMILIES.map(f=>({value:f.familyKey, label:f.label, desc:f.desc}));
   return [...standalone, ...families];
 }
@@ -1692,6 +1703,12 @@ function topLevelTriggerOptions(){
 // (e.g. adding 'all') to widen it per-action. whoOptions defaults to ['self','ally','enemy'].
 // 2026-10-18 (user: "Targets: Ally, Enemy, Kin, Any"): the default is now Self / Ally / Opponent / Kin / Any. Kin = your own units
 // that share a Type with this card (never the card itself), the rule Esprit uses; the engine reads it as Ally narrowed to Kin.
+// SKILLS2 (2026-12-30, owner item 24: "differentiate grant and gain. Gain is only ever self. Otherwise, its the same thing - you gain a passive skill w/ selectable
+// params"): the editor's Do list shows Gain (this unit) and Grant (others), then what: stats, Shield, a skill, Sturdy / Mighty for N rounds, extra turns. The stored
+// action keys stay (buff, shield, grant, harden, embolden, grantFastForward); who 'self' is what makes it a Gain.
+const GRANT_SUBS = ['adjacent', 'random', 'furthest', 'beside', 'around', 'all'];
+const GRANT_ACTS = {buff:'stats', shield:'shield', grant:'skill', harden:'sturdy', embolden:'mighty', grantFastForward:'turns'};
+function whoOfAction(t){ return t.who || ({buff:'self', shield:'self', grantFastForward:'self', exile:'self', harden:'ally', embolden:'ally', grant:'ally'})[t.do] || 'enemy'; }
 const ACTION_DEFS = [
   // 'target' generalized to who/sub (was: random enemy / opposite creature / all enemies only —
   // now also Self/Ally, so e.g. a card can genuinely hit its own HQ... no, itself, or an ally,
@@ -1721,7 +1738,7 @@ const ACTION_DEFS = [
   // single-stat buff, same as before. The 3 canonical cards that used the old self-only actions
   // were migrated to who:'self' with the matching amount field; the 0 that used buffAlly needed
   // no migration.
-  {key:'buff', label:TX('ui.skn-empower') /* DEC20-SKILLS (2026-11-19, owner SKN1-11 a): Empower: {who} {what}; the key stays buff */, fields:['who','sub','targets','amount','amount2'], desc:'Give +Attack/+Health to a target: yourself, an ally, your Kin or an enemy. Effects last for good unless they say "until end of turn".'},
+  {key:'buff', label:TX('ui.skn-empower') /* DEC20-SKILLS (2026-11-19, owner SKN1-11 a): Empower: {who} {what}; the key stays buff */, fields:['who','sub','targets','amount','amount2'], subOptions:GRANT_SUBS, desc:'+Attack / +Health for good.'},
   // Debuff (2026-09-30, generalizes the old Debuff Attack the same way, now also lowering Health
   // — floored at 1, it weakens rather than kills; pair with Deal damage or Exile for an actual
   // kill) so Buff and Debuff are exact mirrors of each other. Self-targeting a debuff always lands
@@ -1757,10 +1774,7 @@ const ACTION_DEFS = [
   {key:'stunPlayer', label:'Player Stun', fields:['count'], desc:"The enemy player skips their turn: they can't play cards until the next round."},
   {key:'cleanse', label:'Cleanse', fields:['amount','who','sub','targets'], desc:"Cleanse N: remove up to N harmful counters from the chosen target (this card by default): a curse on its cell first, then Poison, Bleed, Decay, Corrosion, Scar, Expose and the skip-a-turn statuses. Leave the amount empty to remove everything."},
   // Shield (2026-10-14, user: "As an action - On X, Shield N"): N Shield (temporary Health) on itself, an ally, or every ally (sub All).
-  {key:'shield', label:'Shield', fields:['amount','who','sub','targets'], whoOptions:['self','ally','kin'], subOptions:['adjacent','random','furthest','all'], desc:'Give Shield N: temporary Health that soaks damage before Health does and never comes back once spent (not Armor). This card by default; Ally + All shields every ally, Kin + All every one of your Kin.'},
-  // Grant Shield (ENG19, 2026-11-02, owner 22:15 #15): one number per group (itself / adjacent / around it / every ally), any together. Engine:
-  // the 'grantShield' action; prices: canonical/skill-costs.json grantShield(.adjacent / .surrounding / .allies). On no card yet (decision ENG19-2).
-  {key:'grantShield', get label(){ return TX('ui.eng19-act-grant-shield'); }, fields:['amount', 'gsAdjacent', 'gsSurrounding', 'gsAllies'], get desc(){ return TX('ui.eng19-act-grant-shield-desc'); }},
+  {key:'shield', label:'Shield', fields:['amount','who','sub','targets'], whoOptions:['self','ally','kin'], subOptions:GRANT_SUBS, desc:'Shield N: temporary Health that soaks damage before Health does and never comes back once spent (not Armor).'},
   // Fire on hit (2026-10-16, user: "New action: On Attack, Burn 1 Lumber, Deal N extra fire damage on hit. (Meant for Map 20)").
   // The Burn 1 Lumber step is the trigger's "Pay" field (t.cost = 'burnLumber'), open to every action ("Burn 1 Lumber, Heal ally N").
   {key:'fireHit', label:'Fire on hit', fields:['amount'], desc:"Pair with On Strike: this attack's hit also deals N fire damage to what it hits (a unit, or the bramble)."},
@@ -1772,7 +1786,6 @@ const ACTION_DEFS = [
 ACTION_DEFS.push(
   {key:'duplicate', get label(){ return TX('ui.act3-duplicate'); }, fields:['who','sub'], whoOptions:['self','ally','enemy'], subOptions:['adjacent','random','furthest'], get desc(){ return TX('ui.act3-duplicate-desc'); }},
   {key:'devourGrave', get label(){ return TX('ui.act3-devour-grave'); }, fields:['amount','amount2'], get desc(){ return TX('ui.act3-devour-grave-desc'); }},
-  {key:'buffAll', get label(){ return TX('ui.act3-buff-all'); }, fields:['amount','amount2'], get desc(){ return TX('ui.act3-buff-all-desc'); }},
   {key:'stench', get label(){ return TX('ui.skn-stench'); }, fields:['amount','who','sub'], subOptions:['adjacent','random','all','area'], get desc(){ return TX('ui.act3-stench-desc'); }},
   {key:'silence', get label(){ return TX('ui.skn-silence'); }, fields:['amount','who','sub','targets'], subOptions:['adjacent','random','furthest','all'], get desc(){ return TX('ui.act3-silence-desc'); }},
   {key:'stymie', get label(){ return TX('ui.skn-stymie'); }, fields:['amount','who','sub','targets'], subOptions:['adjacent','random','furthest','all'], get desc(){ return TX('ui.act3-stymie-desc'); }},
@@ -1830,12 +1843,13 @@ PASSIVE_DEFS.push(
 );
 TRIGGER_DEFS.push(
   {key:'onEnemyEnter', label:TX('ui.trg-on-enemy-enter'), desc:TX('ui.trg-on-enemy-enter-desc')},
-  {key:'onHit', label:TX('ui.trg-on-hit'), desc:TX('ui.trg-on-hit-desc')},
-  {key:'onKillCreature', label:TX('ui.trg-on-kill-creature'), desc:TX('ui.trg-on-kill-creature-desc')},
+  // SKILLS2 (2026-12-30, owner item 24: "help me think of 1-3 more useful triggers"; rules in bramblewood-engine.js, the SKILLS2 block; names are proposals)
+  {key:'onBramble', label:TX('ui.trg-bramble'), desc:TX('ui.trg-bramble-desc')},
+  {key:'onAfflict', label:TX('ui.trg-afflict'), desc:TX('ui.trg-afflict-desc')},
+  {key:'onLow', label:TX('ui.trg-low'), desc:TX('ui.trg-low-desc')},
 );
 ACTION_DEFS.push(
   {key:'exploit', label:TX('ui.act-exploit'), fields:['amount','who','sub','targets'], subOptions:['adjacent','random','furthest','all'], desc:TX('ui.act-exploit-desc')},
-  {key:'poisonTick', hidden:true, retired:true /* EN4 (2026-10-23, owner 23:45: "No need for Poison Tick, cause you can just do Pulse N"): reads as Pulse; en4MigrateCard moves a card off it */, label:TX('ui.act-poison-tick'), fields:['amount','who','sub','targets'], subOptions:['adjacent','random','furthest','all'], desc:TX('ui.act-poison-tick-desc')},
   {key:'pulse', label:TX('ui.act-pulse'), fields:['amount','who','sub','targets'], subOptions:['adjacent','random','furthest','all'], desc:TX('ui.act-pulse-desc')}, // EN4 (2026-10-23, owner 23:45): Poison and Bleed tick N times
 );
 sk1Patch(ACTION_DEFS, 'expose', {desc:TX('ui.act-expose-desc')});
@@ -2267,7 +2281,7 @@ ACTION_DEFS.push(
   {key:'rend', label:TX('ui.act-rend'), fields:['amount','who','sub','targets'], subOptions:['adjacent','random','furthest','all'], desc:TX('ui.act-rend-desc')},
   {key:'enfeeble', label:TX('ui.act-enfeeble'), fields:['amount','who','sub','targets'], subOptions:['adjacent','random','furthest','all'], desc:TX('ui.act-enfeeble-desc')},
   {key:'weaken', label:TX('ui.act-weaken'), fields:['amount','who','sub','targets'], subOptions:['adjacent','random','furthest','all'], desc:TX('ui.act-weaken-desc')},
-  {key:'grant', label:TX('ui.act-grant'), fields:['grantSkill','who','sub','targets'], whoOptions:['ally','self','kin'], subOptions:['adjacent','random','furthest','all'], desc:TX('ui.act-grant-desc')});
+  {key:'grant', label:TX('ui.act-grant'), fields:['grantSkill','who','sub','targets'], whoOptions:['ally','self','kin'], subOptions:GRANT_SUBS, desc:TX('ui.act-grant-skill-desc')});
 Object.assign(SKILL_ICON, {paralysisPowder:'⚡', rend:'💔', enfeeble:'🪶', armourer:'⚒️', weaponsmith:'🛠️', guard:'⛑️' /* BALDEC1 */});
 sk1Patch(PASSIVE_DEFS, 'weaken', {codexNote:TX('ui.sk-weaken-codex')}); // BALDEC1 (2026-12-15, decision WEAKEN1-1 a): never below 1 Attack
 // ==== FOCUS2 (2026-11-20, owner 00:39: "regarding our 2x and halvers (4 skills total) - we need 4 skills to apply them"; rules in bramblewood-engine.js
@@ -2279,8 +2293,8 @@ PASSIVE_DEFS.push(
   {key:'embolden', category:'evergreen', label:TX('ui.skn-embolden'), kind:'number', min:1, defaultValue:1, desc:v=> focus2Line('embolden', v), codexNote:TX('ui.sk-embolden-codex')});
 // (SKNEW1, 2026-12-12: Enfeeble's On Hit line is its {when: hit} kind's now, enfeebleHit, in the SKNEW1 block)
 ACTION_DEFS.push(
-  {key:'harden', label:TX('ui.act-harden'), fields:['amount','who','sub'], whoOptions:['ally','self'], subOptions:['adjacent','random','furthest','all'], desc:TX('ui.act-harden-desc')},
-  {key:'embolden', label:TX('ui.act-embolden'), fields:['amount','who','sub'], whoOptions:['ally','self'], subOptions:['adjacent','random','furthest','all'], desc:TX('ui.act-embolden-desc')});
+  {key:'harden', label:TX('ui.act-harden'), fields:['amount','who','sub'], whoOptions:['ally','self'], subOptions:GRANT_SUBS, desc:TX('ui.act-harden-desc')},
+  {key:'embolden', label:TX('ui.act-embolden'), fields:['amount','who','sub'], whoOptions:['ally','self'], subOptions:GRANT_SUBS, desc:TX('ui.act-embolden-desc')});
 Object.assign(SKILL_ICON, {harden:'🗻', embolden:'💪'}); // neither shared with another skill
 // 2026-11-27 (SKILLS3-B, SKILLS3-10; rules in bramblewood-engine.js SK3B_FORMS, prices in canonical/skill-costs.json): the ⬆️ On Play and 💀 On Death
 // forms of the four status skills, kinds "when" of their family (the label is the skill's name after the trigger's icon). On no card.
@@ -2451,21 +2465,7 @@ function sk1MigrateSiege(c){
 //   GD2-1 (owner: "Spellward."): effects.spellshield -> effects.spellward;
 //   TR-6 (owner: "remove Enraged ... Rage - {...} means the typical effects of Rage, PLUS {...}"): a transform {name:'enraged', gain} ->
 //   Rage plus effects.rageGrant = gain (no gain: plain Rage).
-// EN4 (2026-10-23, owner 23:45: "No need for Poison Tick, cause you can just do Pulse N, default 1."): a card with the retired Poison Tick
-// action moves to Pulse with the same N: an On Hit trigger aimed at the unit it hit becomes the Pulse N keyword, any other becomes the Pulse
-// action (the engine reads an unmoved one as Pulse too).
-function en4MigrateCard(c){
-  const e = c && c.effects, ts = e && Array.isArray(e.triggers) ? e.triggers : null; if(!ts || !ts.some(t=> t && t.do === 'poisonTick')) return c;
-  const ne = Object.assign({}, e), keep = [];
-  ts.forEach(t=>{ if(!t || t.do !== 'poisonTick'){ keep.push(t); return; }
-    const n = Math.max(1, Number(t.amount) || 1);
-    if(t.on === 'onHit' && (t.who || 'enemy') === 'enemy' && t.sub === 'subject' && !t.keyword && ne.venomPulse == null) ne.venomPulse = n;
-    else keep.push(Object.assign({}, t, {do:'pulse'})); });
-  ne.triggers = keep; if(!keep.length) delete ne.triggers;
-  return Object.assign({}, c, {effects: ne});
-}
 function enMigrateCard(c){
-  c = typeof en4MigrateCard === 'function' ? en4MigrateCard(c) : c; // EN4 (2026-10-23)
   const e = c && c.effects; if(!e || !(e.spellshield != null || (e.transform && typeof e.transform === 'object' && e.transform.name === 'enraged'))) return c;
   const ne = Object.assign({}, e);
   if(ne.spellshield != null){ if(ne.spellshield && ne.spellward == null) ne.spellward = ne.spellshield; delete ne.spellshield; }
@@ -2749,7 +2749,7 @@ const ELEMENTAL_STATUS_MAP = [
 // maybeSpeak's card-speech branch) so the two can never drift on trigger names or slot count.
 const CUSTOM_SPEECH_TRIGGERS = [
   {key:'onSpawn', label:'On Emerge'},
-  {key:'onHit', label:'On Hit'},
+  {key:'onHit', label:'On Struck'}, // SKILLS2 (2026-12-30): it is hit, the trigger's word for it
   {key:'onAttack', label:'On Strike'},
   {key:'onDeath', label:'On Perish'},
   {key:'onSkill', label:'On Skill'},
@@ -3393,7 +3393,7 @@ function ui33TriggerGloss(eff, usedFn){
     ts.forEach(t=>{ const tDef = t && TRIGGER_DEFS.find(x=> x.key === t.on); if(!tDef || t.on === 'onSacrifice' || t.on === 'onPitch') return;
       const pv = (()=>{ try{ return triggerPreviewText(t); }catch(e){ return ''; } })(), ci = pv.indexOf(', '), det = ci >= 0 ? pv.slice(ci + 2) : pv; if(!det) return;
       const used = !!(usedFn && usedFn(t)), body = `${escapeHtml(i18nHtmlText(tDef.desc))} — ${escapeHtml(i18nHtmlText(det.replace(/\.$/, '')))}.`;
-      rows.push(`<div class="ui33-trg"><b class="kw kw-term">${escapeHtml(i18nHtmlText(tDef.label))}</b>: ${used ? `<span class="sk-used">${body}</span> <b class="sk-used-tag">${escapeHtml(TX('ui.eng20-used'))}</b>` : body}</div>`); });
+      rows.push(`<div class="ui33-trg"><b class="kw kw-term">${escapeHtml(i18nHtmlText(triggerName(t)))}</b>: ${used ? `<span class="sk-used">${body}</span> <b class="sk-used-tag">${escapeHtml(TX('ui.eng20-used'))}</b>` : body}</div>`); });
     return rows;
   }catch(e){ return []; }
 }
@@ -3877,7 +3877,7 @@ Object.assign(SKILL_TEXT, {king: (v, n, e)=> TX('ui.sk-king', {skills: grantText
   tribute: v=> TX('ui.sk-tribute', {n: numOr(v, 1)}), kingSlayer: v=> TX('ui.sk-king-slayer', {n: numOr(v, 1)})});
 { const u0 = SKILL_TEXT.usurper; if(u0) SKILL_TEXT.usurper = (v, n, e)=> u0(v, n, e) + ' ' + TX('ui.sk-usurper-crown'); }
 TRIGGER_DEFS.push({key:'onCharge', label:TX('ui.trg-charge'), desc:TX('ui.sk-charge-clock')}); // SKAUD1 (2026-11-18, owner note "Move it to triggers instead"): Charge N is a trigger line ({on:'onCharge', n})
-TRIGGER_DEFS.push({key:'onEnterSlot', label:TX('ui.trg-enter-slot'), desc:TX('ui.trg-enter-slot-desc')});
+TRIGGER_DEFS.push({key:'onEnterSlot', retired:true, label:TX('ui.trg-enter-slot'), desc:TX('ui.trg-enter-slot-desc')});
 Object.assign(SKILL_TEXT, SK2_LINE); // Package SK2 (2026-10-19): the short card lines (each under 20 words; the rest is the Codex note)
 function numOr(v, d){ return v === true || v == null ? d : (Number(v) || d); }
 // Pounce's amount in words (2026-10-16): "5", "<Att>" (its Attack) or "<Hp>" (its Health); an editor row value [mode, n] too.
@@ -4193,7 +4193,8 @@ function describeEffects(def, liveCard, opt){
         lines.push(`${ic(p.key)}${p.label}${valSuffix(v)}${br ? ` – ${escapeHtml(TX('ui.en6-bramble'))}` : ''}${tips.map(t=> ` – ${escapeHtml(TX('ui.en7-' + t))}`).join('')} — ${br ? escapeHtml(TX('ui.en6-shot-bramble-line', {n: numOr(v, 1)})) : skillText(p, v, e)}${tips.map(t=> ' ' + escapeHtml(TX('ui.en7-shot-' + t + '-line', {n: Math.max(1, numOr(e[t], 0))}))).join('')}`); return; } }
     if(p.key==='arrowCount') return; // 2026-10-17: read on the Arrow line, which repeats
     if(p.key==='devour') return; // ENG28 (2026-11-07): its editor row is new; its line is the Devour line above
-    if(p.key==='arrow' && Number(e.arrowCount) > 1){ const nA = Math.min(4, Math.round(Number(e.arrowCount))); for(let k = 0; k < nA; k++) lines.push(`${ic('arrow')}${p.label}${valSuffix(v)} — ${k ? 'A second bow on the same back: another arrow, aimed on its own.' : skillText(p, v, e)}`); return; } // "2x Arrow 2" (2026-10-17)
+    if((p.key==='arrow' || p.key==='archer') && Number(e.arrowCount) > 1){ const f = {n: numOr(v, 1), k: Math.min(8, Math.round(Number(e.arrowCount)))}; // SKILLS2 (2026-12-30, owner C-6: "Flurry of Arrows 2 (x5)"); was the Arrow line, repeated
+      lines.push(`${ic(p.key)}${escapeHtml(TX('ui.flurry-arrows', f))} — ${p.key === 'archer' ? escapeHtml(TX('ui.sk-flurry-archer', f)) : escapeHtml(TX('ui.sk-flurry', f))}`); return; }
     // Zeitgeber advanced forms (2026-10-15): "Diurnal – {Evasive, Thorns 1}", "Tide – {+5/+5, Evasive}, {Armor 2}", "Full Moon – {…}".
     if(p.key==='diurnalGrant' || p.key==='nocturnalGrant' || p.key==='fullMoonGrant'){ const g = e[p.key]; const nmZ = p.key==='diurnalGrant' ? 'Diurnal' : p.key==='nocturnalGrant' ? 'Nocturnal' : 'Full Moon';
       const gl = escapeHtml(grantText(g) || 'nothing'); // 2026-10-16 (user: "Don't put {} ... inside"): the picks read in the sentence
@@ -4265,7 +4266,7 @@ function describeEffects(def, liveCard, opt){
   }
   if(e.render) lines.push(e.render.trigger==='onReady' ? `On Ready: lowers the opposing creature's Attack by ${e.render.amount}.` : `${ic('render')}Render${valSuffix(e.render.amount)} — ${SKILL_TEXT.render(e.render.amount)}`); // 2026-10-16 skill audit
   if(Array.isArray(e.triggers)) e.triggers.forEach(t=>{
-    const tDef = TRIGGER_DEFS.find(x=>x.key===t.on), aDef = ACTION_DEFS.find(x=>x.key===t.do) || (t.do === 'exileSelf' ? ACTION_DEFS.find(x=>x.key==='exile') : null); // 2026-11-07 (package UI33, owner 23:22): exileSelf (Unremembered Heron) has no ACTION_DEFS row of its own, so its line was dropped
+    const tDef = TRIGGER_DEFS.find(x=>x.key===t.on), aDef = ACTION_DEFS.find(x=>x.key===t.do);
     if(!tDef||!aDef) return;
     // Bugfix 2026-09-30 (explicit report: "(1)/1 should be displayed simply as 1/1"): this used
     // to hand-build its own cruder "Label (amt)/amt2" string here, completely unaware of the
@@ -4296,7 +4297,7 @@ function describeEffects(def, liveCard, opt){
     if(t.count!=null && t.do!=='spawnCard' && t.do!=='drawCard' && !/×\d/.test(detail)) detail = detail.replace(/\.$/, '') + ` ×${t.count}.`;
     if(t.nameMatch) detail = detail.replace(/\.$/, '') + ` — only when the triggering card is named "${t.nameMatch}" (${t.matchMode==='exact'?'exact match':'contains'}).`;
     // 2026-11-27 (SKILLS3-B, SKILLS3-1): On Play, On Death and On Pitch lines lead with their icon (trigLeadIcon); Sacrifice - {} and Scavenge - {} keep their framing
-    lines.push(t.on === 'onSacrifice' ? `🦷 Sacrifice - ${detail}` : t.on === 'onPitch' ? `🃏 Scavenge - ${detail}` : (t.on === 'onSpawn' || eng28DeathTrig(t)) ? `${trigLeadIcon(t)} ${tDef.label}: ${detail}` : `${tDef.label}: ${detail}`);
+    lines.push(t.on === 'onSacrifice' ? `🦷 Sacrifice - ${detail}` : t.on === 'onPitch' ? `🃏 Scavenge - ${detail}` : (t.on === 'onSpawn' || eng28DeathTrig(t)) ? `${trigLeadIcon(t)} ${triggerName(t)}: ${detail}` : `${triggerName(t)}: ${detail}`);
   });
   if(def.dmgType && def.dmgType!=='physical' && !terse) lines.push(`Its attacks deal ${dmgWord(def.dmgType)}damage.`);
   // Resist can live in the legacy top-level array or the new effects.resist box (see
@@ -10874,32 +10875,28 @@ function poisonTagHTML(d){
 // greyed out"): one ⚡→X chip per custom trigger, X being what it does (🪦 for anything that works the graveyard). On the
 // board, a reactive trigger is off while its card is still Waiting (the engine's rule), and its ⚡ greys out.
 const TRIGGER_ALWAYS_ON = new Set(['onSpawn','onReady','onDeath','onExile','onAttack','onKill','onDiscard','onSacrifice','onCharge']); // + Sacrifice and Charge (2026-10-14)
+TRIGGER_ALWAYS_ON.add('onLow'); // SKILLS2 (2026-12-30): once a fight, Waiting too
 TRIGGER_ALWAYS_ON.add('onAction'); // Package BX (2026-10-21): it only fires on a unit that is acting (the engine's ALWAYS_ON_HOOKS)
 function triggerActionEmoji(t){
   const defs = getCardDefs();
   switch(t.do){
     case 'spawnCard': return (defs[t.defId] && defs[t.defId].icon) || '🐣';
     case 'damage': return (t.who==='enemy' && t.sub==='random') ? '🏹' : '💥';
-    case 'missile': return '🏹';
+    case 'missile': case 'arrow': return '🏹';
     case 'positionBeam': return '🌈'; // 2026-10-19 (package EE)
     case 'gain': return ({lumber:'🪵', grace:'🕊️', stone:'🪨', devilry:'★'})[t.resource||'lumber'] || '🪵';
-    case 'gainGold': case 'gainLumber': return '🪵';
-    case 'gainGrace': return '🕊️';
-    case 'gainDevilry': return '★';
-    case 'gainStone': return '🪨';
     case 'exileGrave': return '🪦';
-    case 'exileSelf': return '🪦';
-    case 'exile': return t.who==='self' ? '🪦' : '🌫';
+    case 'exile': return whoOfAction(t)==='self' ? '🪦' : '🌫';
     case 'drawCard': return '🂠';
-    case 'buff': case 'buffAttack': case 'buffHealth': case 'buffAlly': return '💪';
-    case 'debuff': case 'debuffAttack': return '🔻';
+    case 'buff': return '💪';
+    case 'debuff': return '🔻';
     case 'poison': return '☠';
     case 'bleed': return '🩸';
     case 'expose': return '🎯';
     case 'stun': return '💫';
     case 'stunPlayer': return '🚫';
     case 'heal': return '💚';
-    case 'shield': case 'grantShield': return '💠'; // + Grant Shield (ENG19)
+    case 'shield': return '💠';
     case 'rebuild': return '🔨'; // Rebuild castle (2026-10-17)
     case 'cleanse': return '🫧';
     case 'addWait': return '⏳';
@@ -10929,7 +10926,7 @@ function triggerSpent(t, live, trs){
 // leads its chip with the skull, as the trigger's own ring glyph already does (TRIGGER_GLYPH.onDeath).
 function eng28DeathTrig(t){ return !!(t && typeof t.on === 'string' && /^onDeath/.test(t.on)); }
 // 2026-11-27 (SKILLS3-B, SKILLS3-1): a trigger's lead icon on chips and card lines: ⬆️ On Play, 💀 On Death, 🃏 On Pitch, 🕐 each round, 🦷 Sacrifice, else ⚡.
-function trigLeadIcon(t){ const on = t && t.on; return (on === 'onRoundStart' || on === 'perTurn') ? '🕐' : on === 'onSacrifice' ? '🦷' : on === 'onPitch' ? '🃏' : eng28DeathTrig(t) ? '💀' : on === 'onSpawn' ? '⬆️' : '⚡'; }
+function trigLeadIcon(t){ const on = t && t.on; return on === 'perTurn' ? '🕐' : on === 'onSacrifice' ? '🦷' : on === 'onPitch' ? '🃏' : eng28DeathTrig(t) ? '💀' : on === 'onSpawn' ? '⬆️' : '⚡'; }
 function triggerBadges(d, live){
   const trs = (d && d.effects && Array.isArray(d.effects.triggers)) ? d.effects.triggers : [];
   const m = typeof matchState !== 'undefined' ? matchState : null;
@@ -10945,7 +10942,7 @@ function triggerBadges(d, live){
     const tip = trigLeadIcon(t) + ' ' + (()=>{ try{ return triggerPreviewText(t); }catch(e){ return ''; } })() + (off ? ' (off for now: it is Waiting, Stunned, Frozen or Asleep)' : '');
     // a trigger that fires every round leads with a clock instead of the bolt (2026-10-12, user: "Cards that have triggers
     // that depend on turns like every turn, should use the clock emoji instead")
-    const clock = t.on === 'onRoundStart' || t.on === 'perTurn', lead = trigLeadIcon(t);
+    const clock = t.on === 'perTurn', lead = trigLeadIcon(t);
     return `<span class="ab-trig${off ? ' is-off' : ''}${clock ? ' is-clock' : ''}" data-hook="${escapeAttr(t.on || '')}" title="${escapeAttr(tip)}"><i class="ab-bolt">${lead}</i><i class="ab-arrow">→</i>${triggerActionEmoji(t)}</span>`;
   });
 }
@@ -12106,8 +12103,8 @@ function referenceHTML(){
     <div class="ref-card"><span class="kind">Resistance</span><b>Resistance</b><p>Takes half damage (min 1) from anything matching an entry in this box.</p></div>
     <div class="ref-card"><span class="kind">Weakness</span><b>Weakness</b><p>Takes DOUBLE damage from anything matching an entry in this box — the mirror of Resistance, same matching rules. Putting the same match-key in both boxes multiplies out to a net 1x (self-cancelling).</p></div>
   </div></div>
-  <div class="panel"><h3 class="ref-heading">Triggers — the "On" half of a custom trigger</h3><div class="ref-grid">${TRIGGER_DEFS.map(t=>`<div class="ref-card"><span class="kind">Trigger</span><b>${trigLeadIcon({on: t.key})} ${t.label}</b><p>Fires ${t.desc}.</p></div>`).join('')}</div></div>
-  <div class="panel"><h3 class="ref-heading">Actions — the "Do" half of a custom trigger</h3><div class="ref-grid">${ACTION_DEFS.filter(a=> !a.retired).map(a=>`<div class="ref-card"><span class="kind">Action</span><b>${a.label}</b><p>${a.desc}</p></div>`).join('')}</div></div>
+  <div class="panel"><h3 class="ref-heading">Triggers — the "On" half of a custom trigger</h3><div class="ref-grid">${TRIGGER_DEFS.filter(t=> !t.retired).map(t=>`<div class="ref-card"><span class="kind">Trigger</span><b>${trigLeadIcon({on: t.key})} ${t.label}</b><p>Fires ${t.desc}.</p></div>`).join('')}</div></div>
+  <div class="panel"><h3 class="ref-heading">Actions — the "Do" half of a custom trigger</h3><div class="ref-grid">${[{label:TX('ui.act-gain'), desc:TX('ui.act-gain-desc')}, {label:TX('ui.act-grant'), desc:TX('ui.act-grant-desc')}, ...ACTION_DEFS.filter(a=> !a.retired && !GRANT_ACTS[a.key])].map(a=>`<div class="ref-card"><span class="kind">Action</span><b>${a.label}</b><p>${a.desc}</p></div>`).join('')}</div></div>
   <div class="panel"><h3 class="ref-heading">New zones &amp; resources</h3><div class="ref-grid">
     <div class="ref-card"><span class="kind">Zone</span><b>🌫 Removal Zone</b><p>Cards here can't be drawn again. Each card sent here gives its owner 1 Echo 🕯️; a Remember card here returns to the board once you have enough Echoes.</p></div>
     <div class="ref-card"><span class="kind">Resource</span><b>🕊️ Grace</b><p>A second currency. On Emerge/Ready → Gain Grace generates it; Grace Cost spends it.</p></div>
@@ -13557,15 +13554,18 @@ function closeCardEditor(){ editingCard=null; editorPreviewDraft = null; ceNav =
 // values back afterwards (fields by id; skill and trigger rows by position, when rows were only
 // added). It also makes the editor a proper dialog: labelled fields, Escape to close, focus on Name.
 let editorMoreOpen = false;
+// SKILLS2 (2026-12-30): a row's values go back only to the same controls. By count alone, a row redrawn for another action got the old row's values: a number landed
+// on a tick box and ticked it (an Arrow came up "– bramble – poison – bleed").
+const editorCtl = el=> el.getAttribute('data-t') || el.getAttribute('data-sk') || el.type;
 function snapshotEditorForm(overlay){
   const ids = {}; overlay.querySelectorAll('input[id], select[id], textarea[id]').forEach(el=>{ if(el.id!=='fCardId') ids[el.id] = el.type==='checkbox' ? el.checked : el.value; });
-  const rows = sel=> [...overlay.querySelectorAll(sel)].map(r=> r.hasAttribute('data-kc') ? null /* EDIT1 (2026-11-05): a row whose skill was just changed is a new row: nothing of the old one is put back */ : [...r.querySelectorAll('input,select,textarea')].map(el=> el.type==='checkbox' ? el.checked : el.value));
+  const rows = sel=> [...overlay.querySelectorAll(sel)].map(r=> r.hasAttribute('data-kc') ? null /* EDIT1 (2026-11-05): a row whose skill was just changed is a new row: nothing of the old one is put back */ : [...r.querySelectorAll('input,select,textarea')].map(el=> [editorCtl(el), el.type==='checkbox' ? el.checked : el.value]));
   return {ids, skills: rows('#skillRows .skill-row'), evergreen: rows('#evergreenRows .skill-row'), triggers: rows('#triggerRows .trigger-row')};
 }
 function restoreEditorForm(overlay, snap){
   Object.entries(snap.ids).forEach(([id, v])=>{ const el = document.getElementById(id); if(!el || !overlay.contains(el)) return; if(el.type==='checkbox') el.checked = v; else if(el.value !== v && (el.tagName!=='SELECT' || [...el.options].some(o=> o.value===v))) el.value = v; });
-  const put = (sel, list)=>{ const rows = [...overlay.querySelectorAll(sel)]; if(rows.length < list.length) return; list.forEach((vals, i)=>{ if(!vals) return; const els = [...rows[i].querySelectorAll('input,select,textarea')]; if(els.length !== vals.length) return;
-    els.forEach((el, k)=>{ const v = vals[k]; if(el.type==='checkbox') el.checked = v; else if(el.tagName!=='SELECT' || [...el.options].some(o=> o.value===v)) el.value = v; el.dispatchEvent(new Event('input', {bubbles:true})); }); }); };
+  const put = (sel, list)=>{ const rows = [...overlay.querySelectorAll(sel)]; if(rows.length < list.length) return; list.forEach((vals, i)=>{ if(!vals) return; const els = [...rows[i].querySelectorAll('input,select,textarea')]; if(els.length !== vals.length || els.some((el, k)=> editorCtl(el) !== vals[k][0])) return;
+    els.forEach((el, k)=>{ const v = vals[k][1]; if(el.type==='checkbox') el.checked = v; else if(el.tagName!=='SELECT' || [...el.options].some(o=> o.value===v)) el.value = v; el.dispatchEvent(new Event('input', {bubbles:true})); }); }); };
   put('#skillRows .skill-row', snap.skills); put('#evergreenRows .skill-row', snap.evergreen); put('#triggerRows .trigger-row', snap.triggers);
 }
 function renderEditor(){
@@ -14227,10 +14227,15 @@ function renderEditorInner(){
     c.effects.triggers[i] = {...cur, on: sel.value};
     renderEditor();
   }));
-  overlay.querySelectorAll('.trigger-row select[data-t="do"]').forEach(sel=> sel.addEventListener('change', ()=>{
+  overlay.querySelectorAll('.trigger-row select[data-t="do"], .trigger-row select[data-t="doWhat"]').forEach(sel=> sel.addEventListener('change', ()=>{
     const i = Number(sel.getAttribute('data-i'));
     const row = sel.closest('.trigger-row');
-    c.effects.triggers[i] = Object.assign({on: readOnValue(row), do: sel.value}, c.effects.triggers[i] && c.effects.triggers[i].lv != null ? {lv: c.effects.triggers[i].lv} : {}); // UX8: a level stays
+    // SKILLS2 (2026-12-30): the trigger's own parameters stay; Gain <-> Grant of the same thing keeps what it gives; UX8: a level stays
+    const now = readTriggerRow(row), was = c.effects.triggers[i] || {}, keep = {on: now.on, do: now.do}; if(was.lv != null) keep.lv = was.lv;
+    Object.keys(TRIG_PARAMS[now.on] || {}).forEach(f=>{ if(now[f] != null) keep[f] = now[f]; });
+    if(GRANT_ACTS[now.do]) keep.who = now.who;
+    if(was.do === now.do){ ['amount', 'amount2', 'skill', was.skill].forEach(f=>{ if(f && was[f] != null) keep[f] = was[f]; }); }
+    c.effects.triggers[i] = keep;
     renderEditor();
   }));
   // 2026-10-12: changing Target or Distance redraws the row, so the distance and "how many" pickers appear as they apply.
@@ -14502,18 +14507,18 @@ function triggerRowHTML(t,i,withLv){ // 2026-11-16 (UX8, owner 23:35 #5): withLv
   // to one, otherwise t.on itself (a standalone trigger, unaffected by the collapse).
   const family = familyOfTriggerKey(t.on);
   const familyVal = family ? family.familyKey : t.on;
-  const topOptions = topLevelTriggerOptions();
+  const topOptions = topLevelTriggerOptions(t.on);
   const onFamilyHtml = `<select data-t="onFamily" data-i="${i}" title="${escapeAttr(family ? family.desc : ((TRIGGER_DEFS.find(x=>x.key===t.on)||{}).desc||''))}">${[...topOptions].sort((a,b)=>a.label.localeCompare(b.label)).map(x=>`<option value="${x.value}" title="${escapeAttr(x.desc)}" ${familyVal===x.value?'selected':''}>${x.label}</option>`).join('')}</select>`;
-  const TURN_OF = [['both','both turns'],['self','your turn'],['enemy',"opponent's turn"]];
-  const turnOfHtml = t.on==='perTurn' ? `<select data-t="turnOf" data-i="${i}" title="Whose turn: both = every round; yours = rounds you strike first; opponent's = rounds they strike first">${TURN_OF.map(([v,l])=> `<option value="${v}" ${(t.turnOf||'both')===v?'selected':''}>${l}</option>`).join('')}</select>` : '';
+  const trigParamHtml = Object.entries(TRIG_PARAMS[t.on] || {}).map(([f, opts])=> `<select data-t="${f}" data-i="${i}">${opts().map(([v, l])=> `<option value="${v}" ${String(t[f] == null ? '' : t[f]) === v ? 'selected' : ''}>${escapeHtml(l)}</option>`).join('')}</select>`).join('');
   const onSubHtml = family ? `<select data-t="onSub" data-i="${i}" title="${escapeAttr((TRIGGER_DEFS.find(x=>x.key===t.on)||{}).desc||'')}">${family.subs.map(s=>`<option value="${s.key}" title="${escapeAttr((TRIGGER_DEFS.find(x=>x.key===s.key)||{}).desc||'')}" ${t.on===s.key?'selected':''}>${s.sub}</option>`).join('')}</select>` : '';
   return `<div class="trigger-block">
   <div class="trigger-row">
-    <span>On</span>${onFamilyHtml}${onSubHtml}${turnOfHtml}
+    <span>On</span>${onFamilyHtml}${onSubHtml}${trigParamHtml}
     ${filterHtml}
     ${!TRIGGER_ALWAYS_ON.has(t.on) ? `<label class="trig-ready" title="Tick to let this trigger fire while the card is Waiting."><input type="checkbox" data-t="whileWaiting" data-i="${i}" ${t.whileWaiting?'checked':''}> also while Waiting</label>` : ''}
     <span>Pay</span><select data-t="cost" data-i="${i}" title="A cost paid first. With nothing to pay, the trigger doesn't go off."><option value="" ${!t.cost?'selected':''}>nothing</option><option value="burnLumber" ${t.cost==='burnLumber'?'selected':''}>Burn 1 Lumber</option></select>
-    <span>Do</span><select data-t="do" data-i="${i}" title="${escapeAttr((ACTION_DEFS.find(x=>x.key===t.do)||{}).desc||'')}">${[...ACTION_DEFS].filter(x=> !x.retired || x.key === t.do /* EN4 (2026-10-23): retired actions only on a card that still has one */).sort((a,b)=>a.label.localeCompare(b.label)).map(x=>`<option value="${x.key}" title="${escapeAttr(x.desc)}" ${t.do===x.key?'selected':''}>${x.label}</option>`).join('')}${t.do && !ACTION_DEFS.some(x=> x.key===t.do) ? `<option value="${escapeAttr(t.do)}" selected>${escapeHtml(t.do)}</option>` /* FIN2-b (2026-10-26): an action the list lacks (exileSelf) stays as it is, not the first option */ : ''}</select>
+    <span>Do</span><select data-t="do" data-i="${i}" title="${escapeAttr(GRANT_ACTS[t.do] ? TX(whoOfAction(t) === 'self' ? 'ui.act-gain-desc' : 'ui.act-grant-desc') : (ACTION_DEFS.find(x=>x.key===t.do)||{}).desc||'')}">${[{key:'@gain', label:TX('ui.act-gain'), desc:TX('ui.act-gain-desc')}, {key:'@grant', label:TX('ui.act-grant'), desc:TX('ui.act-grant-desc')}, ...ACTION_DEFS].filter(x=> !GRANT_ACTS[x.key] && (!x.retired || x.key === t.do) /* EN4 (2026-10-23): retired actions only on a card that still has one */).sort((a,b)=>a.label.localeCompare(b.label)).map(x=>`<option value="${x.key}" title="${escapeAttr(x.desc)}" ${(GRANT_ACTS[t.do] ? (whoOfAction(t) === 'self' ? '@gain' : '@grant') : t.do)===x.key?'selected':''}>${x.label}</option>`).join('')}${t.do && !ACTION_DEFS.some(x=> x.key===t.do) ? `<option value="${escapeAttr(t.do)}" selected>${escapeHtml(t.do)}</option>` /* FIN2-b (2026-10-26): an action the list lacks stays as it is, not the first option */ : ''}</select>
+    ${GRANT_ACTS[t.do] ? `<select data-t="doWhat" data-i="${i}">${Object.keys(GRANT_ACTS).map(k=> `<option value="${k}" title="${escapeAttr((ACTION_DEFS.find(x=> x.key === k) || {}).desc || '')}" ${t.do === k ? 'selected' : ''}>${escapeHtml(TX('ui.act-what-' + GRANT_ACTS[k]))}</option>`).join('')}</select>` : ''}
     ${actionFieldsHTML(t,i)}
     ${withLv ? `<span class="sk-lv" ${t.lv != null ? '' : 'hidden'} title="This skill arrives at this level"><span class="sk-lv-t">Lv</span> <select data-tlv="${i}" aria-label="Lv">${Array.from({length:12}, (_, k)=> k).filter(L=> L >= 1 || t.lv === 0).map(L=> `<option value="${L}" ${(t.lv != null ? t.lv : edit1DefaultLv())===L?'selected':''}>${L}</option>`).join('')}</select>${t.lv != null && t.lv > 0 ? `<button type="button" class="btn small ghost sk-rm-lv" data-tlvrm="${i}" aria-label="${escapeAttr(TX('ui.edit1-rm-lv'))}" title="${escapeAttr(TX('ui.edit1-rm-lv'))}">✕</button>` : ''}</span>${t.lv != null ? '' : `<button type="button" class="btn small ghost sk-add-lv" data-tlvadd="${i}" aria-label="${escapeAttr(TX('ui.edit1-add-lv'))}" title="${escapeAttr(TX('ui.edit1-add-lv'))}">${escapeHtml(TX('ui.ux8-lvl-btn'))}</button>`}` : ''}
     <button class="btn small danger rm" data-rm="${i}" aria-label="Remove this trigger" title="Remove this trigger">✕</button>
@@ -14539,8 +14544,9 @@ function readOnValue(row){
 // parser (readEditorFormIntoCard) and the live human-readable preview below each row.
 function readTriggerRow(row){
   const on = readOnValue(row);
-  const doKey = row.querySelector('[data-t="do"]').value;
-  const t = {on, do:doKey};
+  const pick = row.querySelector('[data-t="do"]').value, whatEl = row.querySelector('[data-t="doWhat"]');
+  const t = {on, do: pick[0] === '@' ? (whatEl ? whatEl.value : 'buff') : pick}; // SKILLS2 (2026-12-30): Gain / Grant, then what
+  if(pick === '@gain') t.who = 'self'; else if(pick === '@grant') t.who = 'ally';
   const amountEl = row.querySelector('[data-t="amount"]');
   if(amountEl && amountEl.value!=='') t.amount = Number(amountEl.value);
   // Custom/My-Attack/My-Health selector wins over the numeric Amount field whenever it's not set
@@ -14555,11 +14561,10 @@ function readTriggerRow(row){
   if(matchModeEl) t.matchMode = matchModeEl.value;
   const filterArchEl = row.querySelector('[data-t="filterArchetype"]');
   if(filterArchEl && filterArchEl.value) t.filterArchetype = filterArchEl.value;
-  const turnOfEl = row.querySelector('[data-t="turnOf"]');
-  if(on==='perTurn' && turnOfEl && turnOfEl.value!=='both') t.turnOf = turnOfEl.value;
+  Object.keys(TRIG_PARAMS[on] || {}).forEach(f=>{ const el = row.querySelector(`[data-t="${f}"]`); if(el && el.value) t[f] = /^\d+$/.test(el.value) ? Number(el.value) : el.value; }); // SKILLS2 (2026-12-30)
   const whileWaitingEl = row.querySelector('[data-t="whileWaiting"]');
   if(whileWaitingEl && whileWaitingEl.checked) t.whileWaiting = true;
-  ['adjacent', 'surrounding', 'allies'].forEach(k=>{ const el = row.querySelector(`[data-t="${k}"]`); if(el && el.value !== '' && Number(el.value) > 0) t[k] = Number(el.value); }); // ENG19: Grant Shield's groups
+  { const x = row.querySelector('[data-t="times"]'); if(x && Number(x.value) > 1) t.times = Math.min(8, Math.floor(Number(x.value))); } // Flurry
   const countEl = row.querySelector('[data-t="count"]');
   if(countEl && countEl.value!=='') t.count = Number(countEl.value)||1;
   const dmgEl = row.querySelector('[data-t="dmgType"]');
@@ -14569,12 +14574,13 @@ function readTriggerRow(row){
   const resourceEl = row.querySelector('[data-t="resource"]');
   if(resourceEl) t.resource = resourceEl.value;
   { const tk = row.querySelector('[data-t="tileKind"]'); if(tk) t.kind = tk.value; } // TILES1-CORE: Lay Tile's kind
-  const whoEl = row.querySelector('[data-t="who"]');
+  const whoEl = pick === '@gain' ? null : row.querySelector('[data-t="who"]'); // a Gain has no target
   if(whoEl) t.who = whoEl.value;
-  const subEl = row.querySelector('[data-t="sub"]');
+  const subEl = pick === '@gain' ? null : row.querySelector('[data-t="sub"]');
   if(subEl) t.sub = subEl.value;
   const targetsEl = row.querySelector('[data-t="targets"]');
   if(targetsEl && Number(targetsEl.value) > 1 && t.who !== 'self' && t.sub !== 'all') t.targets = Math.min(8, Math.floor(Number(targetsEl.value)));
+  { const g = row.querySelector('[data-t="grantSkill"]'), n = row.querySelector('[data-t="grantN"]'); if(g && g.value){ t.skill = g.value; t[g.value] = n ? Math.max(1, Number(n.value) || 1) : true; } } // SKILLS2 (2026-12-30): the row's preview lost the granted skill
   const defIdEl = row.querySelector('[data-t="defId"]');
   if(defIdEl && defIdEl.value.trim()) t.defId = defIdEl.value.trim();
   { const brEl = row.querySelector('[data-t="bramble"]'); if(brEl && brEl.checked && EN6_BRAMBLE_ACTS.includes(t.do)) t.bramble = true; } // EN6 (2026-10-24): – bramble
@@ -14590,9 +14596,9 @@ function readTriggerRow(row){
 function triggerPreviewText(t){
   const FILL = '<<>>';
   const trig = TRIGGER_DEFS.find(x=>x.key===t.on);
-  const trigLabel0 = trig ? (t.on === 'onCharge' ? `${trig.label} ${Math.max(1, Math.floor(Number(t.n) || 1))}` /* SKAUD1: Charge N */ : t.filterArchetype ? `${trig.label} (${t.filterArchetype} only)` : (t.on==='perTurn' && t.turnOf && t.turnOf!=='both') ? `${trig.label} (${t.turnOf==='self'?'your turn':"opponent's turn"})` : trig.label) : FILL;
+  const trigLabel0 = trig ? triggerName(t) : FILL;
   const trigLabel = trigLabel0===FILL || TRIGGER_ALWAYS_ON.has(t.on) ? trigLabel0 : (t.whileWaiting ? trigLabel0+' (even while Waiting)' : trigLabel0+' (once Ready)');
-  const aDef = ACTION_DEFS.find(x=>x.key===t.do) || (t.do === 'exileSelf' ? ACTION_DEFS.find(x=>x.key==='exile') : null); // 2026-11-07 (package UI33): the legacy exileSelf reads as Exile: itself
+  const aDef = ACTION_DEFS.find(x=>x.key===t.do);
   if(!aDef) return `${trigLabel}, ${FILL}.`;
   const amt = t.amount==='attack' ? 'its own Attack' : t.amount==='health' ? 'its own Health' : ((t.amount!=null && t.amount!=='' && !Number.isNaN(t.amount)) ? t.amount : FILL);
   const amt2 = (t.amount2!=null && t.amount2!=='' && !Number.isNaN(t.amount2)) ? t.amount2 : FILL;
@@ -14606,9 +14612,12 @@ function triggerPreviewText(t){
   // 2026-11-26 (TEXTFIX1): a trigger saved without who / sub (Great Horned Owl's and Cave Warlord's On Ready damage) read "to <<>>"; the
   // engine's own defaults fill them now: who enemy (itself for Buff / Shield / Grant Fast-forward / Exile, an ally for Harden / Embolden /
   // Grant), sub from the old target field, else adjacent (Buff, Debuff, Shield, Cleanse, Mind Control keep their own).
-  const who = t.who || ({buff:'self', shield:'self', grantFastForward:'self', exile:'self', harden:'ally', embolden:'ally', grant:'ally'})[t.do] || 'enemy';
+  const who = whoOfAction(t);
   const sub = t.sub || (t.target === 'all' ? 'all' : t.target === 'random' ? 'random' : ['buff', 'debuff', 'shield', 'cleanse', 'mindControl'].includes(t.do) ? t.sub : 'adjacent');
   const whoTarget = (()=>{ if(who==='self') return 'itself'; if(t.who==='killer') return 'the unit that killed it';
+    if(sub === 'subject') return t.on === 'onAttack' ? 'the unit it hit' : 'it'; // SKILLS2 (2026-12-30): On Strike's own target; "On Ally Played: grant it Sturdy"
+    if(sub === 'beside' || sub === 'around') return sub === 'beside' ? 'each adjacent ally' : 'each ally around it';
+    if(sub === 'all' && GRANT_ACTS[t.do]) return who === 'kin' ? 'all your Kin' : 'every ally';
     const n = t.targets > 1 && sub !== 'all' ? t.targets : 1;
     // Kin (2026-10-18): "a random Kin unit", "an adjacent Kin unit", "2 random Kin units", "all your Kin".
     const noun = {ally: n>1 ? 'allies' : 'ally', enemy: n>1 ? 'opponents' : 'opponent', kin: n>1 ? 'Kin units' : 'Kin unit', any: n>1 ? 'units' : 'unit'}[who];
@@ -14619,19 +14628,11 @@ function triggerPreviewText(t){
     return (lead + adj + noun).replace(/^a (adjacent|opponent|ally)/, 'an $1'); })();
   const resourceLabel = {lumber:'lumber', grace:'grace', stone:'stone', devilry:'Dark Point'}[t.resource] || 'lumber';
   const dmgType = t.dmgType || FILL;
+  const giveOf = what=> who === 'self' ? TX('ui.act-gain-text', {what}) : TX('ui.act-grant-text', {who: whoTarget, skill: what}); // SKILLS2: gain / grant
   let doText;
   switch(t.do){
     case 'damage': doText = `deal ${amt} ${dmgType===FILL ? FILL + ' ' : dmgWord(dmgType)}damage to ${whoTarget}`; break;
-    case 'gain': doText = `gain ${amt} ${resourceLabel}${(t.resource==='devilry'&&amt!==1)?'s':''}`; break;
-    // Legacy keys (2026-09-30 migration): every canonical card was migrated off these onto the
-    // new unified 'gain'/'buff'/'debuff'/'exile' actions above, so this preview text is only ever
-    // reached by outside save data that still carries the old shape — kept so it reads sensibly
-    // rather than falling through to the generic default, same backward-compat stance as the
-    // engine's own still-live legacy case blocks.
-    case 'gainGold': case 'gainLumber': doText = `gain ${amt} lumber`; break;
-    case 'gainGrace': doText = `gain ${amt} grace`; break;
-    case 'gainStone': doText = `gain ${amt} stone`; break;
-    case 'gainDevilry': doText = `gain ${amt} Dark Point${amt===1?'':'s'} (★)`; break;
+    case 'gain': doText = TX('ui.act-deliver-text', {n: amt, res: resourceLabel + (t.resource === 'devilry' && amt !== 1 ? 's' : '')}); break; // SKILLS2 (2026-12-30): the player's, so never "gain" (Gain is the unit itself)
     case 'refine': doText = `consume 1 lumber (if any) to produce ${amt} Elemental Energy`; break;
     case 'drawCard': doText = `draw ${count} card${count===1?'':'s'}`; break;
     case 'exileGrave': doText = `exile ${count} card${count===1?'':'s'} from your graveyard (+${count} Echo${count===1?'':'es'})`; break;
@@ -14641,13 +14642,8 @@ function triggerPreviewText(t){
     // or Health-only, not both) used to always show BOTH slots jammed together as "+1/+<<>>",
     // literally printing the FILL placeholder marker rather than treating "not set" as "not part
     // of this buff." Now each stat only appears in the sentence when it's actually been set.
-    case 'buff': {
-      const parts = [];
-      if(t.amount!=null && t.amount!=='' && !Number.isNaN(t.amount)) parts.push(`+${amt} Attack`);
-      if(t.amount2!=null && t.amount2!=='' && !Number.isNaN(t.amount2)) parts.push(`+${amt2} Health`);
-      doText = `give ${whoTarget} ${parts.length ? parts.join(' and ') : FILL}`;
-      break;
-    }
+    case 'buff': { const set = x=> x != null && x !== '' && !Number.isNaN(x), a = set(t.amount), h = set(t.amount2);
+      doText = giveOf(a && h ? TX('ui.act-what-both', {a: amt, h: amt2}) : a ? TX('ui.act-what-atk', {n: amt}) : h ? TX('ui.act-what-hp', {n: amt2}) : FILL); break; }
     case 'debuff': {
       const parts = [];
       if(t.amount!=null && t.amount!=='' && !Number.isNaN(t.amount)) parts.push(`-${amt} Attack`);
@@ -14655,39 +14651,35 @@ function triggerPreviewText(t){
       doText = `${parts.length ? parts.join(' and ') : FILL} to ${whoTarget}`;
       break;
     }
-    case 'buffAttack': doText = `gain +${amt} Attack`; break;
-    case 'debuffAttack': doText = `lower an enemy's Attack by ${amt}`; break;
-    case 'buffHealth': doText = `gain +${amt} Health`; break;
     case 'poison': doText = `apply ${amt} poison to ${whoTarget}`; break;
     case 'bleed': doText = `apply ${amt} bleed to ${whoTarget}`; break;
     case 'expose': doText = `put ${amt} Expose counter${amt==1 ? '' : 's'} on ${whoTarget} (each later hit crits and removes 1)`; break; // 2026-10-15; counters (2026-10-16)
     case 'stun': doText = `stun ${whoTarget}`; break;
     case 'rend': doText = TX('ui.act-rend-text', {n: amt, who: whoTarget}); break; // ENG50 (2026-11-17)
     case 'enfeeble': doText = TX('ui.act-enfeeble-text', {n: amt, who: whoTarget}); break;
-    case 'harden': case 'embolden': doText = TX('ui.act-' + t.do + '-text', {n: amt, who: t.who === 'self' ? TX('ui.eng23-itself') : whoTarget}); break; // FOCUS2 (2026-11-20)
+    case 'harden': case 'embolden': doText = giveOf(TX('ui.act-what-rounds', {skill: TX('ui.act-what-' + GRANT_ACTS[t.do]), n: amt})); break; // FOCUS2 (2026-11-20)
     case 'weaken': doText = TX('ui.act-weaken-text', {n: amt, who: whoTarget}); break;
-    case 'grant': doText = TX('ui.act-grant-text', {who: t.who === 'self' ? TX('ui.eng23-itself') : whoTarget, skill: eng50GrantText(t) || FILL}); break;
+    case 'grant': doText = giveOf(eng50GrantText(t) || FILL); break;
     case 'reduceWaitOfSpawned': doText = `reduce the just-played ally's Wait by ${amt}`; break;
     case 'missile': doText = `deal ${amt} damage to a random enemy unit`; break;
     case 'positionBeam': doText = TX('ui.act-position-beam-desc', {n: amt}); break; // 2026-10-19 (package EE)
     case 'exile': doText = who==='self' ? `exile itself instead of going to the graveyard` : `instantly exile ${whoTarget} to the Removal Zone`; break;
-    case 'exileSelf': doText = `exile itself instead of going to the graveyard`; break;
-    case 'buffAlly': doText = `give an ally +${amt}/+${amt2}`; break;
     case 'swapPositions': doText = `swap two random enemy units' positions`; break;
     case 'heal': doText = TX('ui.eng52-act-nurse-text', {n: amt}); break; // ENG52 (2026-11-18, owner 21:06): Nurse N, a random hurt ally (was: heal a chosen target, itself by default)
-    case 'shield': doText = `give ${t.who === 'ally' && t.sub === 'all' ? 'every ally' : t.who && t.who!=='self' ? whoTarget : 'itself'} ${amt} Shield (temporary Health)`; break; // 2026-10-14
-    case 'grantShield': doText = eng19GrantShieldText(t) || FILL; break; // ENG19 (2026-11-02)
+    case 'shield': doText = giveOf(TX('ui.act-what-shield-n', {n: amt})); break; // 2026-10-14; ENG19's groups: beside, around, all
     case 'mindControl': doText = `take control of a ${t.sub||'random'} enemy unit`; break;
     case 'stunPlayer': doText = `make the enemy player skip ${t.count>1 ? t.count + ' turns' : 'their turn'}`; break;
     case 'cleanse': { const w = t.who && t.who!=='self' ? whoTarget : 'itself'; doText = t.amount ? `cleanse ${t.amount} ailment${t.amount===1?'':'s'} from ${w} (curses first)` : `cleanse ${w} of every ailment`; break; }
     case 'addWait': doText = `delay ${whoTarget} by ${amt} Wait`; break;
-    case 'grantFastForward': doText = TX('ui.eng23-act-ff-text', {n: amt, who: t.who && t.who !== 'self' ? whoTarget : TX('ui.eng23-itself')}); break; // ENG23 (2026-11-04)
+    case 'grantFastForward': doText = giveOf(TX('ui.act-what-ff', {n: amt})); break; // ENG23 (2026-11-04)
+    case 'arrow': doText = t.times > 1 ? TX('ui.flurry-arrows', {n: amt, k: t.times}) : `${aDef.label} ${amt}`; break; // SKILLS2 (2026-12-30): the number was missing
     case 'fireHit': doText = `its hit also deals ${amt} fire damage`; break; // 2026-10-16
     case 'rebuild': doText = `restore ${amt} Health to your bramble`; break; // 2026-10-17
     default: doText = aDef.label.toLowerCase();
   }
   if(t.bramble && EN6_BRAMBLE_ACTS.includes(t.do)) doText = t.do === 'arrow' ? TX('ui.en6-trig-arrow-bramble', {n: amt}) : t.do === 'missile' ? TX('ui.en6-trig-missile-bramble', {n: amt}) : TX('ui.en6-trig-damage-bramble', {n: amt, type: dmgType === FILL ? '' : dmgWord(dmgType)}); // EN6 (2026-10-24): "Arrow 2 – bramble"
   if(['arrow', 'missile', 'damage'].includes(t.do)){ if(t.withPoison) doText = TX('ui.en7-trig-poison', {text: doText}); if(t.withBleed) doText = TX('ui.en7-trig-bleed', {text: doText}); } // EN7 (2026-10-24): "Arrow 2 – poison"
+  if(t.times > 1 && FLURRY_ACTS_APP.includes(t.do) && (t.do !== 'arrow' || t.bramble)) doText = TX('ui.flurry-text', {text: doText, k: t.times}); // SKILLS2 (2026-12-30, C-6)
   if(t.cost === 'burnLumber') doText = `burn 1 Lumber (if you have it), then ${doText}`; // the cost step (2026-10-16)
   try{ doText = sk2TriggerText(t, doText); }catch(e){} // SK2b (2026-10-19): Forge Weapon's line, a price (t.pay)
   return `${trigLabel}, ${doText}.`;
@@ -14724,7 +14716,7 @@ function actionFieldsHTML(t,i){
   if(aDef.fields.includes('nameMatch')) html += `<input type="text" placeholder="card name" class="w-110" data-t="nameMatch" data-i="${i}" value="${escapeAttr(t.nameMatch||'')}">`;
   if(aDef.fields.includes('matchMode')) html += `<select data-t="matchMode" data-i="${i}"><option value="exact" ${t.matchMode==='exact'?'selected':''}>exact name</option><option value="contains" ${t.matchMode!=='exact'?'selected':''}>name contains…</option></select>`;
   if(aDef.fields.includes('count')) html += `<input type="number" placeholder="count" class="w-56" data-t="count" data-i="${i}" value="${t.count||1}">`;
-  [['gsAdjacent', 'adjacent'], ['gsSurrounding', 'surrounding'], ['gsAllies', 'allies']].forEach(([f, k])=>{ if(aDef.fields.includes(f)) html += `<input type="number" min="0" placeholder="${k}" title="${k}" class="w-64" data-t="${k}" data-i="${i}" value="${t[k]!=null?t[k]:''}">`; }); // ENG19: Grant Shield's groups
+  if(FLURRY_ACTS_APP.includes(t.do)) html += `<span class="t-unit">×</span><input type="number" min="1" max="8" placeholder="1" class="w-56" title="${escapeAttr(TX('ui.sk-flurry-codex'))}" data-t="times" data-i="${i}" value="${t.times>1 ? t.times : ''}">`; // SKILLS2 (2026-12-30, C-6): Flurry
   // ENG50 (2026-11-17): Grant's skill (the priced ones, eng50GrantChoices) and, for a skill with a number, its value
   if(aDef.fields.includes('grantSkill')){ const ks = eng50GrantChoices(), cur = t.skill && ks.includes(t.skill) ? t.skill : '', pd = PASSIVE_DEFS.find(p=> p.key === cur);
     html += `<select data-t="grantSkill" data-i="${i}"><option value="">${escapeHtml(TX('ui.act-grant-pick'))}</option>${ks.map(k=> `<option value="${k}" ${cur===k?'selected':''}>${escapeHtml((PASSIVE_DEFS.find(p=> p.key === k) || {}).label || k)}</option>`).join('')}</select>`;
@@ -14741,21 +14733,22 @@ function actionFieldsHTML(t,i){
   // General who/sub target picker (2026-09-30, replaces every action's own bespoke target
   // vocabulary — see the long comment above ACTION_DEFS). `who` is always offered whenever an
   // action lists it; `sub` only renders once `who` isn't 'self' (a lone target has no sub-pick).
-  if(aDef.fields.includes('who')){
+  const isGain = !!GRANT_ACTS[t.do] && whoOfAction(t) === 'self';
+  if(aDef.fields.includes('who') && !isGain){
     // 2026-10-12 (23:12 list): Self / Ally / Opponent / Any, then distance (Adjacent or Any), then how many targets.
     // Killer (2026-10-14, user: "On Death: Attacking unit gets 5 Poison"): On Death only, the unit whose hit killed it.
     // Kin (2026-10-18, user: "Targets: Ally, Enemy, Kin, Any"): your own units that share a Type with this card.
-    const whoOptions0 = aDef.whoOptions || ['self','ally','enemy','kin','any'];
+    const whoOptions0 = GRANT_ACTS[t.do] ? ['ally', 'kin'] : aDef.whoOptions || ['self','ally','enemy','kin','any'];
     const whoOptions = t.on === 'onDeath' && whoOptions0.includes('enemy') ? whoOptions0.concat('killer') : whoOptions0;
     const whoLabels = {self:'Self', ally:'Ally', enemy:'Opponent', kin:'Kin', any:'Any', killer:'Killer'};
     const curWho = t.who && whoOptions.includes(t.who) ? t.who : whoOptions[0];
     html += `<select data-t="who" data-i="${i}">${whoOptions.map(w=>`<option value="${w}" ${curWho===w?'selected':''}${w==='kin' ? ' title="Your own units that share a Type with this card (not itself)"' : ''}>${whoLabels[w]}</option>`).join('')}</select>`;
     if(aDef.fields.includes('sub') && curWho!=='self' && curWho!=='killer'){
       const subOptions = aDef.subOptions || ['adjacent','random','furthest'];
-      const subLabels = {adjacent:'Adjacent', random:'Any distance', furthest:'Furthest', all:'All of them'};
+      const subLabels = {adjacent:'Adjacent', random:'Any distance', furthest:'Furthest', all:'All of them', beside:'Each adjacent', around:'Each around it'};
       const curSub = t.sub && subOptions.includes(t.sub) ? t.sub : subOptions[0];
       html += `<select data-t="sub" data-i="${i}">${subOptions.map(s=>`<option value="${s}" ${curSub===s?'selected':''}>${subLabels[s]}</option>`).join('')}</select>`;
-      if(aDef.fields.includes('targets') && curSub!=='all') html += `<input type="number" min="1" max="8" placeholder="1" class="w-56" title="How many different targets" data-t="targets" data-i="${i}" value="${t.targets>1 ? t.targets : ''}"><span class="t-unit">target(s)</span>`;
+      if(aDef.fields.includes('targets') && !['all', 'beside', 'around'].includes(curSub)) html += `<input type="number" min="1" max="8" placeholder="1" class="w-56" title="How many different targets" data-t="targets" data-i="${i}" value="${t.targets>1 ? t.targets : ''}"><span class="t-unit">target(s)</span>`;
     }
   }
   // Spawn Card(s)'s defId (2026-09-16, per explicit request — this was a free-text "card id"
@@ -27236,7 +27229,7 @@ function raidResumeWire(m){
 }
 // 2026-12-15 (package MOBFIX1): the saved derived cards back; an older save's unknown ids are rebuilt (@lvN, ~cpL, ~grant, else the base card). Returns how many.
 function resumeDerivedDefs(snap){
-  matchDefsOverlay = Object.assign({}, snap.defsOverlay);
+  matchDefsOverlay = Object.assign({}, snap.defsOverlay); Object.keys(matchDefsOverlay).forEach(id=>{ matchDefsOverlay[id] = eng35ExpandDef(matchDefsOverlay[id]); }); // SKILLS2 review (2026-12-30): a fight saved with old trigger keys
   const found = snap.conquestNode && findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId), node = found && found.node;
   if(node) matchLeaderGrantMap = prepareLeaderGrants(node);
   invalidateCardDefs(); let defs = getCardDefs(), n = 0;
@@ -40592,7 +40585,7 @@ function testKitDefaultState(){
     sel: TESTKIT_CARD_ID, search: '', attack: 1, health: 100, dmgType: 'physical',
     skills: {}, extraEffects: {}, skillSearch: '', others: 'random', speed: 1,
     running: true, fieldNo: 0, round: 0, lastReason: '', counts: {}, busy: false, token: 0,
-    stall: 0, subjectUid: null, triggers: [], tour: -1, manualTarget: 'subject', hook: 'onRoundStart',
+    stall: 0, subjectUid: null, triggers: [], tour: -1, manualTarget: 'subject', hook: 'perTurn',
   };
 }
 // UX: remember the last setup (card, stats, skills, speed) so a tester iterating on one card
@@ -40945,7 +40938,7 @@ function testKitTriggersHTML(){
     <button type="button" class="btn small" id="tkAddTrig">＋ Add trigger</button>`;
 }
 // Manual combat: the auto loop pauses and each button runs one real engine step, replayed with full VFX.
-const TESTKIT_HOOKS = ()=> TRIGGER_DEFS.filter(t=> !['onExile','onDiscard'].includes(t.key));
+const TESTKIT_HOOKS = ()=> TRIGGER_DEFS.filter(t=> !t.retired && t.key !== 'onDiscard');
 function testKitManualHTML(){
   const tgt = testKit.manualTarget || 'subject';
   return `<section class="tk-section tk-manual" id="tkManual">
@@ -41052,7 +41045,7 @@ function wireTestKitExtras(){
     const i = Number(wrap.dataset.tki), row = wrap.querySelector('.trigger-row'); if(!row) return;
     let t; try{ t = readTriggerRow(row); }catch(err){ return; }
     const fam = TRIGGER_FAMILIES.find(f=> f.familyKey===t.on); if(fam) t.on = fam.subs[0].key; // picked a family: start on its first option
-    if(e.target.matches('[data-t="do"]')){ const keep = {on:t.on, do:t.do}; if(t.filterArchetype) keep.filterArchetype = t.filterArchetype; if(t.turnOf) keep.turnOf = t.turnOf; if(t.whileWaiting) keep.whileWaiting = true; t = keep; } // new action: drop the old action's fields
+    if(e.target.matches('[data-t="do"], [data-t="doWhat"]')){ const keep = {on:t.on, do:t.do}; if(GRANT_ACTS[t.do]) keep.who = t.who; if(t.filterArchetype) keep.filterArchetype = t.filterArchetype; Object.keys(TRIG_PARAMS[t.on] || {}).forEach(f=>{ if(t[f]) keep[f] = t[f]; }); if(t.whileWaiting) keep.whileWaiting = true; t = keep; } // new action: drop the old action's fields
     testKit.triggers[i] = t; testKitRerenderPanel(); testKitSkillsChanged();
   });
   box.addEventListener('click', e=>{ const rm = e.target.closest('[data-rm]'); if(!rm) return; e.preventDefault(); const wrap = rm.closest('.tk-trig'); if(!wrap) return; testKit.triggers.splice(Number(wrap.dataset.tki), 1); testKitRerenderPanel(); testKitSkillsChanged(); });
@@ -41384,15 +41377,13 @@ const FXL_TRIGGER_SETUPS = {
   onAttacked: {steps:[{attack:'foe'}], note:'The dummy in front swings at it once.'},
   onAttack: {steps:[{attack:'subject'}]},
   onKill: {steps:[{attack:'subject'}], foeDef:{health:3, name:'Frail Dummy'}, note:'The dummy in front has 3 Health.'},
-  onRoundStart: {}, perTurn: {},
-  onExile: {fire:true, why:'It happens when the card goes to the Removal Zone, which a test stage can\'t do on its own.'},
+  perTurn: {},
+  onBramble: {foes:[], steps:[{attack:'subject'}], note:'Nothing stands in front, so the swing reaches the bramble.'},
+  onLow: {status:{subject:{hp:12}}, steps:[{dmg:'subject', n:8}], note:'The Specimen falls below half its Health.'},
+  onAfflict: {fire:true, why:'It needs a status source beside it.'},
   onAllySpawn: {fire:true, why:'It needs another ability to spawn an ally.'},
-  onEnemySpawn: {fire:true, why:'It needs another ability to spawn an enemy.'},
-  onColumnSpawn: {fire:true, why:'It needs another ability to spawn into its column.'},
   onAllyPlayed: {withhold:'ally'},
   onEnemyPlayed: {withhold:'foe2'},
-  onAllyReady: {wait:{ally:1}, note:'The Sparring Partner starts on Wait 1.'},
-  onEnemyReady: {wait:{foe:1}, note:'The dummy in front starts on Wait 1.'},
   onMove: {subjectFx:{restless:true}, foes:[{role:'foe', slot:2}, {role:'foe2', slot:3}], note:'The Specimen is Restless with no enemy in front, so it moves at the next round\'s start.'},
   onAllyDie: {steps:[{kill:'ally'}]},
   onHeal: {subjectFx:{regen:2}, steps:[{dmg:'subject', n:6}, 'round'], note:'The Specimen has Regen 2 and is wounded first.'},
@@ -41434,7 +41425,7 @@ function fxlEntries(){
   if(fxLib && fxLib.entries) return fxLib.entries;
   const out = [];
   Registry.skills().filter(sd=> !sd.retired).forEach(sd=> out.push({id:'skill:' + sd.key, group: sd.category === 'evergreen' ? 'evergreen' : 'passive', icon: SKILL_ICON[sd.key] || '✨', iconHTML: SKILL_ICON_HTML[sd.key] || '', name: sd.label || sd.key, key: sd.key, sd}));
-  TRIGGER_DEFS.forEach(t=> out.push({id:'on:' + t.key, group:'on', icon:'🎬', name:t.label, key:t.key, desc:t.desc}));
+  TRIGGER_DEFS.filter(t=> !t.retired).forEach(t=> out.push({id:'on:' + t.key, group:'on', icon:'🎬', name:t.label, key:t.key, desc:t.desc}));
   out.push({id:'on:onDeathKiller', group:'on', icon:'🎬', name:'On Perish → the killer', key:'onDeathKiller', desc:'An On Perish action aimed at the unit whose hit killed it (Who: Killer). Nothing happens if it died some other way.'}); // 2026-10-14
   ACTION_DEFS.filter(a=> !a.retired).forEach(a=> out.push({id:'do:' + a.key, group:'do', icon:'⚙️', name:a.label, key:a.key, desc:a.desc}));
   FXL_FIELDS.forEach(f=> out.push({id:'field:' + f.key, group:'field', icon:f.icon, name:f.name, key:f.key, field:f}));
@@ -58612,8 +58603,8 @@ function keywordCuesForHit(ev, attEl, targetEl){
 // Triggered abilities (2026-10-08, user: "a trigger vfx and a soft or neutral sfx whenever a
 // triggered ability triggers, like On Death or On Enemy Play"): a gold rune ring opens on the card
 // with the trigger's symbol above it, and a soft two-note chime.
-const TRIGGER_GLYPH = {onDeath:'💀', onSpawn:'⬆️' /* SKILLS3-1 (2026-11-27) */, onAttack:'⚔️', onAttacked:'🛡️', onKill:'🗡️', onRoundStart:'🕐', perTurn:'🕐', /* 2026-10-12: turn-based triggers wear a clock */ onReady:'⚡', onExile:'🌀',
-  onEnemyPlayed:'👁️', onEnemySpawn:'👁️', onEnemyReady:'👁️', onAllyPlayed:'🤝', onAllySpawn:'🤝', onAllyReady:'🤝', onAllyDie:'🕯️', onColumnSpawn:'👁️', onHeal:'💚', onHealed:'💚', onAllyHealed:'💚', onDiscard:'🍂', onMove:'↔️', onSacrifice:'🦷', onCharge:'⏲️', onPitch:'🃏' /* SKILLS3-1 (2026-11-27) */}; // 2026-10-14: Sacrifice's teeth, Charge's clock
+const TRIGGER_GLYPH = {onDeath:'💀', onSpawn:'⬆️' /* SKILLS3-1 (2026-11-27) */, onAttack:'⚔️', onAttacked:'🛡️', onKill:'🗡️', perTurn:'🕐', /* 2026-10-12: turn-based triggers wear a clock */ onReady:'⚡', onExile:'🌀',
+  onEnemyPlayed:'👁️', onEnemySpawn:'👁️', onEnemyReady:'👁️', onAllyPlayed:'🤝', onAllySpawn:'🤝', onAllyReady:'🤝', onAllyDie:'🕯️', onColumnSpawn:'👁️', onHeal:'💚', onHealed:'💚', onAllyHealed:'💚', onDiscard:'🍂', onMove:'↔️', onSacrifice:'🦷', onCharge:'⏲️', onPitch:'🃏' /* SKILLS3-1 (2026-11-27) */, onBramble:'💢', onAfflict:'🧪', onLow:'💔' /* SKILLS2 (2026-12-30) */}; // 2026-10-14: Sacrifice's teeth, Charge's clock
 // Stat changes (2026-10-10, user: "The improvement of stats should be clear! like esprit. The deprovement of skills
 // also."): a big gold "+N⚔ +N❤" (or a cold violet "−N⚔") over the card, and the stat pill itself swells green or
 // shrinks red. The replay snapshot is kept in step so the number on the card doesn't jump back.
@@ -63252,7 +63243,8 @@ function overlayDelegateChanges(){
     const key = e.target.getAttribute('data-t');
     const t = editingCard.effects.triggers[idx];
     if(key==='on') t.on = e.target.value;
-    if(key==='do'){ t.do = e.target.value; renderEditor(); return; }
+    if(['times', 'every', 'at'].includes(key)){ if(Number(e.target.value) > 0) t[key] = Number(e.target.value); else delete t[key]; } // SKILLS2 (2026-12-30); Do and its Gain / Grant pick redraw the row themselves (renderEditor)
+    if(['whose', 'status'].includes(key)){ if(e.target.value) t[key] = e.target.value; else delete t[key]; }
     if(key==='amount') t.amount = e.target.value===''?undefined:Number(e.target.value);
     if(key==='amtMode') t.amount = e.target.value==='custom' ? undefined : e.target.value;
     if(key==='amount2') t.amount2 = e.target.value===''?undefined:Number(e.target.value);

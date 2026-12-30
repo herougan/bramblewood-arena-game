@@ -151,7 +151,7 @@ const quiet = (ev, what)=> ev.filter(x=> x.type === 'quiet' && (!what || x.what 
 { // Headwind: a Flyer's triggers twice; not under QC (wind forced to blow every round at side B's flyers)
   const res = {}; for(const rules of [{wind:'gale'}, Object.assign({wind:'gale'}, QC)]){ let twice = 0, once = 0;
     for(let s = 1; s <= 12; s++){ const {e, P} = mk({rules, seed: s}); put(e, P, 1, 'qc-flyer', 0); put(e, P, 2, 'qc-flyer', 0); for(let r = 1; r <= 4; r++){ const ev = []; e.roundStart(P, r, so, {}, ev); e.resolveCombat(P, so, {}, ev, 1);
-        const fires = ev.filter(x=> x.type === 'triggerFired' && x.hook === 'onRoundStart'); const per = {}; fires.forEach(x=> per[x.uid] = (per[x.uid] || 0) + 1);
+        const fires = ev.filter(x=> x.type === 'triggerFired' && x.hook === 'perTurn' /* 2026-12-30 (SKILLS2): On Round Start is Every Turn */); const per = {}; fires.forEach(x=> per[x.uid] = (per[x.uid] || 0) + 1);
         Object.values(per).forEach(k=> k >= 2 ? twice++ : once++); } }
     res[rules.quietContemplation ? 'qc' : 'plain'] = {twice, once}; }
   ok(res.plain.twice === 0, `2. (ENG16 (2026-11-02, WIND-2 a): the Headwind doubles nothing now, QC or not: ${res.plain.twice})`);

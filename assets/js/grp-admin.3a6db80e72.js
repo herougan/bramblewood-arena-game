@@ -161,13 +161,13 @@ function openCardEditor(defId, versionDef){
 function closeCardEditor(){ editingCard=null; editorPreviewDraft = null; ceNav = null;   document.getElementById('editorOverlay').hidden = true; document.getElementById('editorOverlay').innerHTML=''; const h = cardEditorHooks; cardEditorHooks = null; if(h && h.closed) try{ h.closed(); }catch(e){} }
 function snapshotEditorForm(overlay){
   const ids = {}; overlay.querySelectorAll('input[id], select[id], textarea[id]').forEach(el=>{ if(el.id!=='fCardId') ids[el.id] = el.type==='checkbox' ? el.checked : el.value; });
-  const rows = sel=> [...overlay.querySelectorAll(sel)].map(r=> r.hasAttribute('data-kc') ? null   : [...r.querySelectorAll('input,select,textarea')].map(el=> el.type==='checkbox' ? el.checked : el.value));
+  const rows = sel=> [...overlay.querySelectorAll(sel)].map(r=> r.hasAttribute('data-kc') ? null   : [...r.querySelectorAll('input,select,textarea')].map(el=> [editorCtl(el), el.type==='checkbox' ? el.checked : el.value]));
   return {ids, skills: rows('#skillRows .skill-row'), evergreen: rows('#evergreenRows .skill-row'), triggers: rows('#triggerRows .trigger-row')};
 }
 function restoreEditorForm(overlay, snap){
   Object.entries(snap.ids).forEach(([id, v])=>{ const el = document.getElementById(id); if(!el || !overlay.contains(el)) return; if(el.type==='checkbox') el.checked = v; else if(el.value !== v && (el.tagName!=='SELECT' || [...el.options].some(o=> o.value===v))) el.value = v; });
-  const put = (sel, list)=>{ const rows = [...overlay.querySelectorAll(sel)]; if(rows.length < list.length) return; list.forEach((vals, i)=>{ if(!vals) return; const els = [...rows[i].querySelectorAll('input,select,textarea')]; if(els.length !== vals.length) return;
-    els.forEach((el, k)=>{ const v = vals[k]; if(el.type==='checkbox') el.checked = v; else if(el.tagName!=='SELECT' || [...el.options].some(o=> o.value===v)) el.value = v; el.dispatchEvent(new Event('input', {bubbles:true})); }); }); };
+  const put = (sel, list)=>{ const rows = [...overlay.querySelectorAll(sel)]; if(rows.length < list.length) return; list.forEach((vals, i)=>{ if(!vals) return; const els = [...rows[i].querySelectorAll('input,select,textarea')]; if(els.length !== vals.length || els.some((el, k)=> editorCtl(el) !== vals[k][0])) return;
+    els.forEach((el, k)=>{ const v = vals[k][1]; if(el.type==='checkbox') el.checked = v; else if(el.tagName!=='SELECT' || [...el.options].some(o=> o.value===v)) el.value = v; el.dispatchEvent(new Event('input', {bubbles:true})); }); }); };
   put('#skillRows .skill-row', snap.skills); put('#evergreenRows .skill-row', snap.evergreen); put('#triggerRows .trigger-row', snap.triggers);
 }
 function renderEditor(){
@@ -740,10 +740,14 @@ function renderEditorInner(){
     c.effects.triggers[i] = {...cur, on: sel.value};
     renderEditor();
   }));
-  overlay.querySelectorAll('.trigger-row select[data-t="do"]').forEach(sel=> sel.addEventListener('change', ()=>{
+  overlay.querySelectorAll('.trigger-row select[data-t="do"], .trigger-row select[data-t="doWhat"]').forEach(sel=> sel.addEventListener('change', ()=>{
     const i = Number(sel.getAttribute('data-i'));
     const row = sel.closest('.trigger-row');
-    c.effects.triggers[i] = Object.assign({on: readOnValue(row), do: sel.value}, c.effects.triggers[i] && c.effects.triggers[i].lv != null ? {lv: c.effects.triggers[i].lv} : {});
+    const now = readTriggerRow(row), was = c.effects.triggers[i] || {}, keep = {on: now.on, do: now.do}; if(was.lv != null) keep.lv = was.lv;
+    Object.keys(TRIG_PARAMS[now.on] || {}).forEach(f=>{ if(now[f] != null) keep[f] = now[f]; });
+    if(GRANT_ACTS[now.do]) keep.who = now.who;
+    if(was.do === now.do){ ['amount', 'amount2', 'skill', was.skill].forEach(f=>{ if(f && was[f] != null) keep[f] = was[f]; }); }
+    c.effects.triggers[i] = keep;
     renderEditor();
   }));
   overlay.querySelectorAll('#triggerRows .trigger-row select[data-t="who"], #triggerRows .trigger-row select[data-t="sub"]').forEach(sel=> sel.addEventListener('change', ()=>{

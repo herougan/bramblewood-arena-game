@@ -51,7 +51,7 @@ let pw; try { pw = require('playwright'); } catch (e) { pw = null; }
       ok(F.ofAction('drawCard') === 'draw' && F.info('draw').label === 'Draw', 'Draw (any trigger) is the Draw family');
       ok(F.ofAction('rend') === 'rend' && JSON.stringify(F.ofSkill('rendPlay')) === '{"fam":"rend","on":"onSpawn"}' && F.ofSkill('rendDeath').on === 'onDeath', '⬆️ / 💀 Rend (skills and action) are Rend forms');
       ok((F.ofSkill('brittle') || {}).fam === 'fragile' && F.ofSkill('brittle').on === null, 'Embrittle sits with Fragile');
-      ok(F.ofAction('poison') === 'poison' && F.ofAction('grantShield') === 'shield' && F.ofAction('gain') === 'delivery' && F.ofAction('stun') === 'stunOnHit', 'Poison, Shield, Lumber gains and Stun forms');
+      ok(F.ofAction('poison') === 'poison' && F.ofAction('shield') === 'shield' /* 2026-12-30 (SKILLS2): Grant Shield is the shield action */ && F.ofAction('gain') === 'delivery' && F.ofAction('stun') === 'stunOnHit', 'Poison, Shield, Lumber gains and Stun forms');
       ok(F.ofAction('damage') === null && F.ofAction('vulnerable') === null, 'Deal damage and Shock (vulnerable) have no family');
       const fams = [...new Set(Object.values(F.map).filter(Boolean))], lost = fams.filter(f => secOf(f) < 0 && !F.isVirtual(f));
       ok(fams.length >= 20, `${fams.length} families for ${Object.values(F.map).filter(Boolean).length} of ${Object.keys(F.map).length} actions`);

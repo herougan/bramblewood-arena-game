@@ -1055,7 +1055,8 @@
   },
   "archer": {
    "params": {
-    "style": "archerStyle"
+    "style": "archerStyle",
+    "count": "arrowCount"
    },
    "default": "Archer N: an arrow instead of a swing",
    "number": null,
@@ -1066,7 +1067,7 @@
     "v": 3,
     "style": "drop"
    },
-   "about": "v = the arrow's damage; style = its look (drop ...), no rules effect."
+   "about": "v = the arrow's damage; style = its look (drop ...), no rules effect; count = arrows a turn (SKILLS2: Flurry of Arrows v (x count))."
   },
   "sap": {
    "params": {},

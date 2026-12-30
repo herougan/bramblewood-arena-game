@@ -16,6 +16,14 @@
 - **Bots:** the plain foe plays like a beginner (15 cards, not 23); strong and good ones value a Rest or Drill by the hearts left, missions, a third way out, and skills at the worth paired fights gave.
 - **Code:** `EX.L5` (BOSS list, HEAL, BOON, FLOOR, START_SPAN, FX, ACT_N, ART_OUT), `R.healsNext`, `BOT.LEFT / ONE / MIS / PLAIN`, snapshot rules RV 6; `tools/rogue/loop5.js` gains coin leagues, a boss probe, a paired option probe and resumable runs (`--secs`).
 - **Decisions (DONE, reversible):** EXBAL2-1..8.
+## 2026-12-30 Package SKILLS2: one pass over triggers, Gain and Grant (owner 23, 24, C-5, C-6)
+- **Players, card lines:** On Hit, On Round Start and On Kill (Creature) are gone: On Strike (it can now aim at the unit it hit), Every Turn and On Kill say it. "Every Turn" has no "your turn" (Ant Hill: "Every 2 Turns", always from its first Ready turn, a little stronger). Gain is always the unit itself, Grant always others ("gain +2 Attack", "grant every ally 3 Shield"); a resource is delivered.
+- **Players, rules:** Inspire helps only the first hit that lands: one swing of Twin Strike, one prong of Fork, one arrow of several; never Cleave's sides, Volley, Blasts or powders; a miss keeps it. Grant Shield no longer shields the unit itself: Otter Royal Guard 4/12 -> 4/14, Cobalt Talon Captain 3/9 -> 3/10, Hedgehog Herbalist 3/10 -> 3/12 get Health for it, as far as their band goes.
+- **New for card design (names are proposals):** On Breakthrough / On Bramble Struck, On Affliction, At Half Health; Flurry, one hit N times ("Flurry of Arrows 2 (x5)", also on a unit that never attacks). On no card yet; the CPU knows them; prices are estimates. The editor asks Gain or Grant, then what.
+- **Fixed:** a card made in the editor with On Discard or On Exile: Deliver paid nothing (only the old keys were read); an Arrow action's card line showed no number.
+- **Balance:** 23 road fights that field these cards, 100 paired games each: 20 unchanged, 61-6 61 -> 67%, 14-A-4 62 -> 63%, 5-A-4 42 -> 37% (inside the noise). Duels: `docs/balance/skills2/`.
+- **Code:** one table of old keys (`ON_OLD`, `DO_OLD` in `bramblewood-skillparams.js`; live rows and saves still read), one target rule (`grantees`), the SKILLS2 block in the engine (`s2Scan`), `TRIG_PARAMS` / `GRANT_ACTS` in the app. Decisions SKILLS2-1..5 (DONE, reversible); SKILLS2-6 (Muster, Unleash) waits for the owner. Design: `docs/design/skills2-2026-12-30.md`. Test: `tests/skills2-2026-12-30.js`.
+- **Golden:** 307 of 39,920 card-matrix results change, 0 failures: each has Ant Hill, one of the three shield cards or an Inspiring card in it (list at the end of the design note).
 ## 2026-12-30 Small fixes before the release (coordinator)
 - The deck list: the skill pips no longer hang over a deck's card count and rating; the dots no longer stand on a long leader's name.
 - The sign-in banner: "It's okay" has room for its text again.

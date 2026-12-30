@@ -102,7 +102,7 @@ const HELD_TRIG = ['bee-drone', 'worker-ant'];
 // that field's entry, value = W / (N x the trigger's weight x the pair's mult), and is left out of the pair's mult (the pair is read from the
 // action's base field, amount: Grant Shield 2 on itself). Pooled into the pair it would have pulled On Spawn > Grant Shield to about W / price.
 const OWN_FIELDS = { grantShield: ['adjacent', 'surrounding', 'allies'] };
-function ownFieldOf(r) { const t = r && r.class === 'trigger' && r.test && r.test.effects && (r.test.effects.triggers || [])[0]; if (!t || !OWN_FIELDS[t.do]) return null;
+function ownFieldOf(r) { const t = r && r.class === 'trigger' && r.test && r.test.effects && (r.test.effects.triggers || []).map(require('./skill_costs.js').groupPriced)[0] /* SKILLS2 (2026-12-30): shield to a group */; if (!t || !OWN_FIELDS[t.do]) return null;
   const f = OWN_FIELDS[t.do].filter(k => +t[k] > 0); return f.length === 1 && !(+t.amount > 0) ? { id: t.do + '.' + f[0], field: f[0], n: +t[f[0]], on: t.on, pair: t.on + '>' + t.do } : null; }
 const SPECIAL = {
   // DECK1-1: Remember N acts only from the Exile zone, through its card's own On Death → Exile self; measured as the pair (Remember 1 on the

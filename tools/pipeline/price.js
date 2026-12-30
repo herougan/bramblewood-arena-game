@@ -73,12 +73,12 @@ function carrierPrice(r) {
 // reading given for it (step passes the store's other bramble readings of the same context too), so an older reading is never left outside the new price;
 // opts.hold {entry id: why}: listed, never set. A set row is checked on the table it would write: every reading's price inside its interval, or refused.
 function planOf(table, readings, priceOf, opts = {}) {
-  const T = require('../skill_costs.js').make(table), BB = require('../../bramblewood-budget.js'), A = require(SKA);
+  const SC = require('../skill_costs.js'), T = SC.make(table), BB = require('../../bramblewood-budget.js'), A = require(SKA);
   const CONDITIONAL = new Function('return ' + /const CONDITIONAL = (\{[\s\S]*?\});/.exec(fs.readFileSync(SKA, 'utf8'))[1])(); // the price tool's list, not exported
   const SK = {}, groups = {}, HALF = table.halfMiss || [], hold = opts.hold || {}; table.skills.forEach(e => { SK[e.id] = e; });
   readings.forEach(r => { const eff = r.test.effects || {}, w = r.test.worthRuler, c = T.cardS(eff, { attack: 3, health: 8 });
     const pt = { key: r.ctx + '|' + r.key, n: numN(r.n), W: w.m, lo: w.lo, hi: w.hi, r, eff, S: c.S, w: r.nCards || 1, fights: r.fights }; let id, kind = 'skill';
-    if (eff.triggers) { const t = eff.triggers[0]; id = t.on + '>' + ((table.aliases || {})[t.do] || t.do); pt.own = c.S;
+    if (eff.triggers) { const t = SC.groupPriced(eff.triggers[0]); id = t.on + '>' + ((table.aliases || {})[t.do] || t.do); pt.own = c.S;
       kind = A.ownFieldOf(r) ? 'ownField' : BB.lumberGainS && BB.lumberGainS(1, t) != null ? 'lumberGain' : 'pair'; }
     else { const parts = c.parts.filter(x => ['skill', 'shorthand', 'context'].includes(x[0])), main = parts.slice().sort((a, b) => Math.abs(b[2]) - Math.abs(a[2]))[0], e = main && SK[main[1]];
       id = main ? main[1] : Object.keys(eff)[0]; if (main && main[0] === 'shorthand') kind = 'shorthand';

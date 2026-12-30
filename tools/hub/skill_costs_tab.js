@@ -37,9 +37,9 @@
   const USED = {};
   const use = (k, id)=>{ (USED[k] = USED[k] || new Set()).add(id); };
   cards.forEach(c=> Object.entries(c.effects || {}).forEach(([k, v])=>{
-    if(k === 'triggers'){ (Array.isArray(v) ? v : []).forEach(t=>{ if(!t) return; use('trigger:' + t.on, c.id); const a = (SC_SEED.aliases || {})[t.do] || t.do;
+    if(k === 'triggers'){ (Array.isArray(v) ? v : []).forEach(t=>{ if(!t) return; use('trigger:' + t.on, c.id); const g = SC.groupPriced(t), a = (SC_SEED.aliases || {})[g.do] || g.do;
       const aid = a === 'exile' && (!t.who || t.who === 'self') ? 'exileSelf' : a; LIST.action.filter(e=> e.id.split('.')[0] === aid).forEach(e=> use('action:' + e.id, c.id));
-      if(t.sub === 'all') use('modifier:subAll', c.id); if(t.once) use('modifier:onceCap', c.id); if(t.on === 'perTurn' && t.turnOf && t.turnOf !== 'both') use('modifier:turnOfOne', c.id); }); return; }
+      if(t.sub === 'all') use('modifier:subAll', c.id); if(t.once) use('modifier:onceCap', c.id); if(t.on === 'perTurn' && t.every === 2) use('modifier:every2', c.id); }); return; }
     const sh = (SC_SEED.shorthands || {})[k]; if(sh){ use('trigger:' + sh.trigger, c.id); use('action:' + sh.action, c.id); return; }
     use('skill:' + k, c.id); }));
   const nUsed = k=> USED[k] ? USED[k].size : 0;
