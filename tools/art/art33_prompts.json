@@ -630,91 +630,106 @@
   "size": "344x192"
  },
  "pack-beast": {
-  "pick": false,
+  "note": "wrapper face; composed by art33_packs.py",
+  "pick": true,
   "prompt": "Pixel art vertical cover illustration for a woodland adventure supply bundle, the head and shoulders of a grey wolf howling before a great full moon and dark pines. One large clear central motif filling the middle, bold simple shapes readable when very small, chestnut brown and charcoal with pale gold, bright soft light from the upper left, clean dark outlines, quieter top and bottom edges, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "256x400"
  },
  "pack-bronze": {
-  "pick": false,
+  "note": "wrapper face; composed by art33_packs.py",
+  "pick": true,
   "prompt": "Pixel art vertical nature scene illustration, a big bramble sprig with huge ripe red berries and broad leaves before a hedgerow, a sandy beach and white sea cliffs behind. One large clear central motif filling the middle, bold simple shapes readable when very small, moss green and warm cream with berry red, bright soft light from the upper left, clean dark outlines, painting reaching all four edges, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "256x400"
  },
  "pack-deep": {
-  "pick": false,
+  "note": "wrapper face; composed by art33_packs.py",
+  "pick": true,
   "prompt": "Pixel art vertical cover illustration for a woodland adventure supply bundle, a humpback whale rising through deep blue sea with long flippers, shafts of light and tiny bubbles. One large clear central motif filling the middle, bold simple shapes readable when very small, ocean blue and navy with pale aqua, bright soft light from the upper left, clean dark outlines, quieter top and bottom edges, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "256x400"
  },
  "pack-folk": {
-  "pick": false,
+  "note": "wrapper face; composed by art33_packs.py",
+  "pick": true,
   "prompt": "Pixel art vertical cover illustration for a woodland adventure supply bundle, a wooden watermill with a turning wheel beside a brook, golden wheat sheaves and a cottage garden. One large clear central motif filling the middle, bold simple shapes readable when very small, wheat gold and sage green with barn red, bright soft light from the upper left, clean dark outlines, quieter top and bottom edges, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "256x400"
  },
  "pack-gloomroot": {
-  "pick": false,
+  "note": "wrapper face; composed by art33_packs.py",
+  "pick": true,
   "prompt": "Pixel art vertical cover illustration for a woodland adventure supply bundle, a giant glowing mushroom wrapped in thick twisting roots, hanging jungle vines and a dark cavern behind. One large clear central motif filling the middle, bold simple shapes readable when very small, dark plum and forest green with cyan glow, bright soft light from the upper left, clean dark outlines, quieter top and bottom edges, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "256x400"
  },
  "pack-gold": {
-  "pick": false,
+  "note": "wrapper face; composed by art33_packs.py",
+  "pick": true,
   "prompt": "Pixel art vertical nature scene illustration, a tall sunlit mountain peak rising high over giant redwood trees and a golden savanna with one flat-topped tree. One large clear central motif filling the middle, bold simple shapes readable when very small, golden ochre and sky blue with sunset orange, bright soft light from the upper left, clean dark outlines, painting reaching all four edges, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "256x400"
  },
  "pack-hamper": {
-  "pick": false,
+  "note": "wrapper face; composed by art33_packs.py",
+  "pick": true,
   "prompt": "Pixel art vertical cover illustration for a woodland adventure supply bundle, a plump woven wicker travel hamper with bread, apples and a rolled parchment, beside a wooden signpost on a country road. One large clear central motif filling the middle, bold simple shapes readable when very small, wicker tan and warm brown with apple red, bright soft light from the upper left, clean dark outlines, quieter top and bottom edges, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "256x400"
  },
  "pack-hive": {
-  "pick": false,
+  "note": "wrapper face; composed by art33_packs.py",
+  "pick": true,
   "prompt": "Pixel art vertical cover illustration for a woodland adventure supply bundle, a fuzzy honeybee with three body segments, six legs and four wings on a glowing golden honeycomb. One large clear central motif filling the middle, bold simple shapes readable when very small, honey gold and amber with dark brown, bright soft light from the upper left, clean dark outlines, quieter top and bottom edges, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "256x400"
  },
  "pack-hummingbird": {
-  "pick": false,
+  "note": "wrapper face; composed by art33_packs.py",
+  "pick": true,
   "prompt": "Pixel art vertical nature scene illustration, a large ruby-throated hummingbird hovering in the middle, wings spread wide, two legs tucked, huge tropical blossoms and painted cliffs behind. One large clear central motif filling the middle, bold simple shapes readable when very small, jewel blue and emerald with crimson, bright soft light from the upper left, clean dark outlines, painting reaching all four edges, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "256x400"
  },
  "pack-mystery": {
-  "pick": false,
+  "note": "wrapper face; composed by art33_packs.py",
+  "pick": true,
   "prompt": "Pixel art vertical cover illustration for a woodland adventure supply bundle, a large speckled egg glowing from inside, resting in a ring of strange curling mushrooms in a misty hollow. One large clear central motif filling the middle, bold simple shapes readable when very small, deep violet and indigo with lime glow, bright soft light from the upper left, clean dark outlines, quieter top and bottom edges, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "256x400"
  },
  "pack-otter": {
-  "pick": false,
+  "note": "wrapper face; composed by art33_packs.py",
+  "pick": true,
   "prompt": "Pixel art vertical cover illustration for a woodland adventure supply bundle, the head and shoulders of a river otter in a bronze crested helmet and oxblood tunic, natural otter face, a stone river fort and bridge behind. One large clear central motif filling the middle, bold simple shapes readable when very small, oxblood red and bronze with river blue, bright soft light from the upper left, clean dark outlines, quieter top and bottom edges, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "256x400"
  },
  "pack-rimefire": {
-  "pick": false,
+  "note": "wrapper face; composed by art33_packs.py",
+  "pick": true,
   "prompt": "Pixel art vertical nature scene illustration, a cluster of tall blue ice crystals before a dark volcano glowing at the summit, snowy pines. One large clear central motif filling the middle, bold simple shapes readable when very small, icy blue and slate with ember orange, bright soft light from the upper left, clean dark outlines, painting reaching all four edges, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "256x400"
  },
  "pack-road": {
-  "pick": false,
+  "note": "wrapper face; composed by art33_packs.py",
+  "pick": true,
   "prompt": "Pixel art vertical cover illustration for a woodland adventure supply bundle, a raccoon with a strapped travel pack walking on all four legs along a forest road at dusk, a small lantern post. One large clear central motif filling the middle, bold simple shapes readable when very small, warm tan and umber with lantern amber, bright soft light from the upper left, clean dark outlines, quieter top and bottom edges, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "256x400"
  },
  "pack-silver": {
-  "pick": false,
+  "note": "wrapper face; composed by art33_packs.py",
+  "pick": true,
   "prompt": "Pixel art vertical cover illustration for a woodland adventure supply bundle, a huge spiral seashell resting among twisted swamp roots and pink coral, shallow water and blue cave light. One large clear central motif filling the middle, bold simple shapes readable when very small, deep teal and aqua with coral pink, bright soft light from the upper left, clean dark outlines, quieter top and bottom edges, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "256x400"
  },
  "pack-world1": {
-  "pick": false,
+  "note": "wrapper face; composed by art33_packs.py",
+  "pick": true,
   "prompt": "Pixel art vertical cover illustration for a woodland adventure supply bundle, a whole little round island floating in a soft sky, with forest, beach, desert, snowy peak and a small volcano on it. One large clear central motif filling the middle, bold simple shapes readable when very small, bright leaf green and sea blue with gold, bright soft light from the upper left, clean dark outlines, quieter top and bottom edges, a full scenic background filling the whole frame, no text",
   "pulled": true,
   "size": "256x400"

@@ -4,7 +4,7 @@ pictures of this package. Prompts and picks: PROMPTS, read from art33_prompts.js
 ({key: {size, prompt, pick, note}}; key = <kind>-<id>[...]). Source files: <src>/<key>.png, as the site returned them.
     python3 tools/art/art33_import_2026_12_30.py --src /home/claude/art33/raw [keys]
 Kinds: floor-<map> -> art/grounds/<map>.png (m1 m4 m7: art/tentative/floor-<map>.png), bg-<map> -> art/tentative/bg-<map>.png,
-map-<map> -> art/tentative/map-<map>.png, card-<id> -> art/cards/<id>.png. Scene pictures: 64 colours at most;
+map-<map> -> art/tentative/map-<map>.png, card-<id> -> art/cards/<id>.png (pack-<id>: art33_packs.py). Scene pictures: 64 colours at most;
 floors brighter than 165 mean luma are dimmed to 160.
 """
 import argparse, io, json, os, sys
@@ -51,7 +51,7 @@ def place(key, src):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--src', required=True); ap.add_argument('keys', nargs='*'); a = ap.parse_args()
-    for key in (a.keys or [k for k, v in PROMPTS.items() if v.get('pick')]):
+    for key in (a.keys or [k for k, v in PROMPTS.items() if v.get('pick') and not k.startswith('pack-')]):
         print(key, '->', place(key, a.src))
 
 
