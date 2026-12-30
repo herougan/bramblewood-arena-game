@@ -24477,10 +24477,12 @@ function bwGate(names, fn, when){ return function(){
 // assets/js/grp-<name>.<hash>.js (tools/build/split_groups.js, groups in tools/build/load_groups.json). In the shipped page each entry function is a stub that awaits
 // ensureGroup(name) and then calls the real one the group script declares (a later script's function declaration replaces the stub). A source / inline build has no URLs: nothing moves.
 const BW_GROUP_URLS = /*BW-GROUP-URLS*/{}/*BW-GROUP-URLS-END*/, BW_GROUP_PENDING = {};
+let bwAdminGroupP = null;
 function ensureGroup(name, retry){
   if(!BW_GROUP_URLS[name]) return Promise.resolve();
-  // 2026-12-30 (OPT1): the admin screens come with their tables; a table that does not load leaves them empty, as bwGate does
-  if(name === 'admin' && !(bwDataReady('admin-data') && bwDataReady('pro-fights'))) return Promise.all(['admin-data', 'pro-fights'].map(bwData)).catch(()=>{}).then(()=> bwGroupScript(name, retry));
+  // 2026-12-30 (OPT1): the admin screens come with their tables; a table that does not load leaves them empty, as bwGate does.
+  // One promise for every admin call: a chain per call let "open the editor" finish ahead of the "close" asked before it.
+  if(name === 'admin') return bwAdminGroupP || (bwAdminGroupP = Promise.all(['admin-data', 'pro-fights'].map(bwData)).catch(()=>{}).then(()=> bwGroupScript(name, retry)).catch(e=>{ bwAdminGroupP = null; throw e; }));
   return bwGroupScript(name, retry);
 }
 function bwGroupScript(name, retry){

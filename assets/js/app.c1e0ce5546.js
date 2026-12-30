@@ -5607,6 +5607,7 @@ const FORGE_MEAN_GAIN = [[0, 1], [0.025, 2], [0.026, 3], [0.184, 4], [0.184, 5],
 const LEGACY_LEVEL_GAIN = [[0, 1], [0.10, 3], [0.20, 6], [0.30, 9], [0.35, 10], [0.45, 11]];;
 const REF_PREPARED_SIGHT = {max: 2, cards: ['star-nosed-mole', 'cave-olm']};;
 const BW_GROUP_URLS = __BW_URLS.group, BW_GROUP_PENDING = {};;
+let bwAdminGroupP = null;;
 openCardEditor = bwGate(['skill-costs', 'card-notes'], openCardEditor);; renderEditor = bwGate(['skill-costs'], renderEditor);; renderStatBudget = bwGate(['skill-costs'], renderStatBudget);;
 renderAdmin = bwGate(['ref-decks'], renderAdmin);; startProFight = bwGate(['ref-decks', 'pro-fights'], startProFight);; pl2ProPreview = bwGate(['ref-decks', 'pro-fights'], pl2ProPreview);;
 checkSkirmishCurve = bwGate(['ref-decks'], checkSkirmishCurve);; runSkirmishCurveCheck = bwGate(['ref-decks'], runSkirmishCurveCheck);;
