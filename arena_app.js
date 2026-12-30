@@ -68776,7 +68776,8 @@ function schedulePackReveals(){
     // 2026-12-24 (CSPENF1-PACK): a pack bought during the ~1.6 s float-up (the overlay is still hidden, so buyPack lets the tap through) is not closed
     // under the player by this opener (openPackAnimation stops the one on screen, its cards unseen); the won pack waits until that opener closes
     const open = ()=>{ { const ov = document.getElementById('packOpenOverlay'); if(ov && !ov.hidden){ setTimeout(open, 300); return; } } try{ SoundKit.tapeRip && SoundKit.tapeRip(); }catch(e){}
-      try{ openPackAnimation(first.pack, same.map(b=> b.o), {bundle: same.length > 1 ? same.length : 0, oneByOne:true, moreAfter: rest.length, priorOpened: prior,
+      try{ openPackAnimation(first.pack, same.map(b=> b.o), {bundle: same.length > 1 ? same.length : 0, oneByOne:true, moreAfter: rest.length, priorOpened: prior, earlier: pl1PackSession.slice(0, -1),
+        takeRest: ()=>{ const g = []; packRevealQueue.splice(0).forEach(b=>{ const x = g.find(y=> y.pack.id === b.pack.id); if(x) x.opened.push(b.o); else g.push({pack: b.pack, opened: [b.o]}); }); return g; }, // 2026-12-30 (PACKHOLD1)
         onClose: ()=>{ packRevealInFlight = false; if(!packRevealQueue.length) pl1PackSession = null; schedulePackReveals(); if(!packRevealQueue.length) setTimeout(()=>{ try{ maybeOfferDeckSwap(); }catch(e){} }, 400); }}); }
       catch(e){ packRevealInFlight = false; console.error('[Bramblewood] pack reveal', e); schedulePackReveals(); } };
     floatRewardPackUp(open); };
@@ -69362,6 +69363,24 @@ function ui17BuyAgainHTML(ba){
   return `<button type="button" class="btn ${st.ok ? 'primary' : ''} ui17-buy-again" id="poBuyAgain" ${st.ok ? '' : `disabled aria-disabled="true" title="${escapeAttr(TX('ui.ui17-buy-again-short'))}"`}>${escapeHtml(label)} ${price}</button>`;
 }
 let ui25PackCards = 0; // 2026-11-07 (UI25 #5): cards opened so far in this sitting's pack openers, for the one summary message
+// 2026-12-30 (package PACKHOLD1, owner 23:14: "use a "done" but must HOLD, with a color-filling border around it to show it, then it will skip to view all"): press and hold;
+// --hold runs 0..1 (the border), letting go empties it, a short tap shakes. Enter and Space hold too; a click without a press (screen readers) goes at once.
+const HOLD_MS = 650;
+function holdToDo(btn, done){
+  let t0 = 0, raf = 0;
+  const set = p=> btn.style.setProperty('--hold', p), off = ()=>{ t0 = 0; cancelAnimationFrame(raf); btn.classList.remove('is-holding'); };
+  const frame = ()=>{ const p = Math.min(1, (performance.now() - t0) / HOLD_MS); set(p); if(p < 1) raf = requestAnimationFrame(frame); else { off(); done(); } };
+  const start = ()=>{ if(t0) return; t0 = performance.now(); btn.classList.add('is-holding'); raf = requestAnimationFrame(frame); };
+  const end = ()=>{ if(!t0) return; off(); set(0); denyShake(btn); };
+  let pressed = 0;
+  btn.addEventListener('pointerdown', e=>{ if(e.button) return; pressed = 1; try{ btn.setPointerCapture(e.pointerId); }catch(_){} start(); });
+  btn.addEventListener('pointerup', end); btn.addEventListener('pointercancel', end); btn.addEventListener('contextmenu', e=> e.preventDefault());
+  btn.addEventListener('keydown', e=>{ if(e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); if(e.repeat) return; start();
+    // the key is still down when the next page's button takes the focus: its repeats must not press that one
+    const eat = x=>{ if(x.key !== e.key) return; x.preventDefault(); if(x.type === 'keyup'){ removeEventListener('keydown', eat, true); removeEventListener('keyup', eat, true); end(); } }; addEventListener('keydown', eat, true); addEventListener('keyup', eat, true); });
+  btn.addEventListener('blur', end);
+  btn.addEventListener('click', ()=>{ if(!pressed) done(); pressed = 0; });
+}
 function openPackAnimation(pack, opened, opts){
   opts = opts || {};
   if(packOpenStop) packOpenStop();
@@ -69408,7 +69427,7 @@ function openPackAnimation(pack, opened, opts){
     overlay.hidden = true; overlay.innerHTML = '';
     // 2026-11-07 (package UI25, owner 07:55 #5): one "N cards added to your collection" for everything opened in one sitting (Open all, several packs, a queue
     // of reward packs): the cards are added up as each opener closes and the message shows once, when no further set follows. No per-card messages.
-    try{ ui25PackCards += opened.reduce((t, o)=> t + ((o && o.results) || []).length, 0); if(!opts.moreAfter){ const n = ui25PackCards; ui25PackCards = 0; if(n > 0) showToast(TX('toast.card-added-to-your-collection', {n, s: n===1?'':'s'}), 'ok'); } }catch(e){}
+    try{ ui25PackCards += opened.concat(...restSets.map(g=> g.opened)).reduce((t, o)=> t + ((o && o.results) || []).length, 0); if(!opts.moreAfter){ const n = ui25PackCards; ui25PackCards = 0; if(n > 0) showToast(TX('toast.card-added-to-your-collection', {n, s: n===1?'':'s'}), 'ok'); } }catch(e){}
     try{ if(currentTab==='shop') renderShop(); }catch(e){ console.error('[Bramblewood] pack opener: shop', e); } // 2026-10-29 (UI2, R2): closing never throws
     if(opts.onClose){ try{ opts.onClose(); }catch(e){} } // the next queued reveal (2026-10-14)
   };
@@ -69635,14 +69654,17 @@ function openPackAnimation(pack, opened, opts){
     // left'"): the count is every pack still to come, this set's and the reward packs queued behind it (opts.moreAfter); the last pack of a
     // set moves on to the next set. With several kinds of packs, the last pack's summary leads to one page of every card (showSession).
     const more = Math.max(0, opts.moreAfter|0), prior = (opts.priorOpened || []).length && phase !== 'session';
-    if(left > 0 || more > 0) return `<div class="po-actions"><button type="button" class="po2-glass" id="poDone">Done</button><button type="button" class="btn primary" id="${left > 0 ? 'poNext' : 'poNextSet'}">${escapeHtml(TX('ui.pl1-next-pack', {n: left + more}))}</button></div>`;
+    // 2026-12-30 (PACKHOLD1): between two sets "Done" and "Next pack" did the same thing. "Next" goes on; "Done", held, skips to every card of every pack, the waiting ones too
+    if(left > 0 || more > 0) return `<div class="po-actions po-two"><button type="button" class="po2-glass po-hold" id="poDone" title="${escapeAttr(TX('ui.po-hold-tip'))}" aria-label="${escapeAttr(TX('ui.fx4-swap-done') + '. ' + TX('ui.po-hold-tip'))}">${escapeHtml(TX('ui.fx4-swap-done'))}<small>${escapeHtml(TX('ui.po-hold'))}</small></button><button type="button" class="btn primary" id="${left > 0 ? 'poNext' : 'poNextSet'}" aria-label="${escapeAttr(TX('ui.pl1-next-pack', {n: left + more}))}">${escapeHtml(TX('ui.ui27-next'))}<small>${escapeHtml(TX('ui.po-left', {n: left + more}))}</small></button></div>`;
     if(prior) return `<div class="po-actions"><button type="button" class="po2-glass" id="poDone">Done</button><button type="button" class="btn primary" id="poSession">${escapeHtml(TX('ui.pl1-all-packs', {n: sessionPacks().length}))}</button></div>`;
     const again = ui17BuyAgainHTML(opts.buyAgain); // 2026-11-03 (package UI17)
     return `<div class="po-actions">${nestBtn}<button type="button" class="btn ${again && !/disabled/.test(again) ? '' : 'primary'}" id="poDone">Done</button>${again}</div>`;
   };
-  const sessionPacks = ()=> [].concat(...(opts.priorOpened || []).map(g=> g.opened.map(o=> ({pack: g.pack, o})))).concat(opened.map(o=> ({pack, o})));
+  let restSets = []; // PACKHOLD1: the sets still waiting in the queue when "Done" was held
+  const flat = gs=> [].concat(...gs.map(g=> g.opened.map(o=> ({pack: g.pack, o})))), sessionPacks = ()=> flat(opts.priorOpened || []).concat(opened.map(o=> ({pack, o})), flat(restSets));
+  const skipAll = ()=>{ clearTimers(); if(opts.takeRest){ restSets = opts.takeRest(); opts.priorOpened = opts.earlier; opts.moreAfter = 0; } packIdx = opened.length - 1; showSession(); };
   const wireFoot = ()=>{
-    const done = overlay.querySelector('#poDone'); if(done) done.onclick = close;
+    const done = overlay.querySelector('#poDone'); if(done){ if(done.matches('.po-hold')) holdToDo(done, skipAll); else done.onclick = close; }
     const again = overlay.querySelector('#poBuyAgain'); if(again) again.onclick = ()=>{ const st = ui17BuyAgainState(opts.buyAgain); if(!st || !st.ok){ denyShake(again); return; } close(); buyPack(st.pack.id, null, st.qty); }; // 2026-11-03 (package UI17)
     const nest = overlay.querySelector('#poNest'); if(nest) nest.onclick = ()=>{ const toNest = /Nest/.test(nest.title); close(); if(toNest){ nestTab = 'recruits'; switchTab('nest'); } else switchTab('deck'); }; // 2026-10-23: the button's own target (see footActions)
     const next = overlay.querySelector('#poNext'); if(next) next.onclick = ()=>{ packIdx++; showPack(); };

@@ -7518,5 +7518,8 @@
  "Full Ranks": "꽉 찬 대열",
  "as it comes onto the field: played, mustered, hatched from an egg or summoned as a leader; not a unit an ability spawns or revives": "필드에 나올 때: 내거나, 소집되거나, 알에서 부화하거나, 리더로 소환될 때; 능력이 만들거나 부활시킨 유닛은 아니에요",
  "{by} makes the other side muster {name}.": "{by} 때문에 상대편이 {name}을(를) 소집했어요.",
- "Armor": "방어구"
+ "Armor": "방어구",
+ "hold": "길게 누르기",
+ "Hold to skip the other packs and see every card.": "길게 누르면 남은 팩을 건너뛰고 모든 카드를 볼 수 있어요.",
+ "{n} to go": "{n}개 남음"
 }

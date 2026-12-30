@@ -7516,5 +7516,8 @@
  "Full Ranks": "Filas completas",
  "as it comes onto the field: played, mustered, hatched from an egg or summoned as a leader; not a unit an ability spawns or revives": "al llegar al campo: jugada, reclutada, salida de un huevo o invocada como líder; no una unidad generada o revivida por una habilidad",
  "{by} makes the other side muster {name}.": "{by} hace que el otro bando reclute a {name}.",
- "Armor": "Armadura"
+ "Armor": "Armadura",
+ "hold": "mantener",
+ "Hold to skip the other packs and see every card.": "Mantén pulsado para saltar los demás sobres y ver todas las cartas.",
+ "{n} to go": "quedan {n}"
 }

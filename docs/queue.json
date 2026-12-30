@@ -3682,6 +3682,20 @@
    "updated": "2026-12-30T23:14:21",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "OPT2",
+   "kind": "package",
+   "branch": "opt2",
+   "worktree": "/home/claude/wt-opt2",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "queued",
+   "started": "",
+   "updated": "2026-12-30T23:15:09",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }

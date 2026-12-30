@@ -5899,7 +5899,10 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.log-muster": "{by} musters {name}.",
   "ui.log-muster-foe": "{by} makes the other side muster {name}.",
   "ui.muster-cost": "Cost",
-  "ui.muster-armor": "Armor"
+  "ui.muster-armor": "Armor",
+  "ui.po-hold": "hold",
+  "ui.po-hold-tip": "Hold to skip the other packs and see every card.",
+  "ui.po-left": "{n} to go"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 function TX(key, vars){
