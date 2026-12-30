@@ -5723,8 +5723,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.exs-hold": "Hold for the next Shop",
   "ui.exs-held": "Held",
   "ui.exs-enter": "Enter",
-  "ui.exs-done": "Done",
-  "ui.exs-then": "then {name}",
   "ui.exs-swap": "Tap a card to swap it out, or keep all.",
   "ui.exs-keep": "Keep all",
   "ui.exs-run": "For the rest of the run",

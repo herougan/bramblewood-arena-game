@@ -6,6 +6,7 @@
 - **Leaving:** the X is gone. A settings button top right: sound, effects, how to play, Save and quit, Give up (asks, and says what is lost). A run of another day goes on where it stopped, off today's leaderboard, and says so first. The phone's Back goes one page up.
 - **Quests:** three a day for Expedition XP. They count for the day a thing is done; a finished one waits to be claimed; a match given up is no match played.
 - **Looks and sound:** full paintings with one centred column and the gold button by the thumb; the activity pictures, wax seals, the twist's banner and the 27 unlocks' art you settled; a fade between pages; a cue for the coin, a power, an artefact, the Shop, the boss and the run's end. The run's end and the match result are readable again.
+- **Refers to:** (a) Slay the Spire, a map that shows the stops ahead; Super Auto Pets, a rival's saved team · (b) Recognition rather than recall and Visibility of system status (Nielsen), Hick's law, Fitts's law, WCAG contrast. Page by page in the doc.
 - **To measure again:** the coin, round 1's choice, chosen copies (list in `docs/design/exlook2-2026-12-30.md`). Saved runs go on.
 - **Code:** `R.mapView`, `coinOf`, `aidIn`, `onDay`, `run.twin`, `EX.L5.POWER / WON / AID`, snapshot rules RV 8; `BramblewoodExProgress.questsView / questAdd / questClaim`; `tools/rogue/exlook.js` (every page in pictures). Decisions EXLOOK2-1..5 (DONE), EXLOOK2-6 (the name, yours). Tagalog, Tamil, Japanese and Korean are drafts. Test: `tests/exlook2-2026-12-30.js`.
 
