@@ -5,6 +5,18 @@
 - **Budgets (O23):** `tools/audit/budget.json` "start" (script at start, first download, one-line fix), checked by audit1; `node tools/perf/weight.js` prints them.
 - **Not done (O5):** effects still load at start (patches that run at load and 17 places that start a fight need gating first); they are files of their own, so a release no longer downloads them again unless they changed.
 - **Code:** `assets/js/admin-data.*.js`, `pro-fights.*.js` (`bwData`), the Map cards window and pack editor in `grp-admin`. A new admin table goes in `_OPT1` (assemble_arena.py).
+## 2026-12-31 Package LAG4 + LAG5: a resting game rests, and a moving card moves alone (owner 12-30 23:58)
+- **Players:** a phone stays cooler and keeps its charge. With nothing happening, a weak phone's main thread worked 200-370 ms of every second in a fight, now 12-16; Shop 378 to 30, Nest 219 to 19, Codex 184 to 20, deck editor 140 to 19, village 116 to 65 (`tools/perf/loops.js`, 390 px, 4x slowdown).
+- **Why:** the board's snap guard asked for a frame 60 times a second on every page, awake or not, and each frame woke every animation of the page. It now rides on GSAP's clock, only for 2.5 s after a redraw. The motes and the map's air ask when their next picture is due.
+- **Fights:** a step of a card's movement restyles 1 element (was 7), a change of the hand's position the hand's row (was 590 elements, the whole page: its two variables sat on the page's root). The guard no longer lists every animation of the page each frame (an eighth of a turn's work). Emoji offsets come from the table the build already ships, not from a canvas.
+- **Glows:** 57 of 63 endless animations moved a shadow, a mask, a background or a colour angle, which only the main thread can play. Warnings (boss nodes, new spots, Rage, Bleed, Invincible, the tutorial's hand) now move opacity on a still layer; a Leader's ring runs round its colours by hue; a card's shine plays three times when it appears, then rests, and goes on under the pointer and on the large card.
+- **First hits:** a hit on the castle baked its sound on impact (16 ms here, about four times that on a weak phone), again for each of nine pitches. A hit is one set of buffers now, its pitch varied at playback, and the sounds of a fight's first turns are baked before it, one small buffer an idle moment.
+- **The map and Home:** the two painted air layers draw in one frame when the next picture is due (map 681 to 515).
+- **Fixed:** the Energy and Leaves pills were redrawn every second even when full (the emoji swap made the comparison always differ). The sweep on the card backs in the pack opener is back: a second animation of the same name had replaced it.
+- **Rules, tested:** no stylesheet may match on `[style*=...]` (every step of every tween then searches the card's inside); no endless animation outside six named ones may need the main thread (`tools/perf/idle_css.py`).
+- **Tools:** `tools/perf/loops.js` (what runs at rest), `SCAN_DEEP=1|2` for `scan.js` (which function, style rule and change cost a turn). Browser tests take two lanes, timing runs both (`tools/pipeline/locked.sh --class test|ui`).
+- **Refers to:** (a) web.dev, "Stick to compositor-only properties and manage layer count" · (b) do nothing when nothing changes.
+
 ## 2026-12-31 Package OPT4 (first piece): the database connection opens while the scripts load
 - The page opened two connections to Google Fonts for every player (only the Tamil and CJK script fonts need them) and none to the database, which every start reads. Swapped: on a weak line the first answer comes about half a second sooner (three round trips of 150 ms; reckoned, not measured: this machine cannot reach the database).
 

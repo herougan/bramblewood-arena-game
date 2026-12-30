@@ -1534,13 +1534,13 @@ function renderConquestSubTab(body){
     const cleared = doneN===fightable.length;
     const num = mapNumberOf(map.id), tip = cleared ? TX('ui.u3-map-chip-tip-cleared', {n: num, name: map.name}) : TX('ui.u3-map-chip-tip', {n: num, name: map.name, done: doneN, total: fightable.length});
     const tn = tierNum(num);
-    return `<div class="conquest-map-item tier-${tn} ${map.id===selMain?'selected':''}${cleared ? ' is-cleared' : ''}" data-mapid="${map.id}" role="button" tabindex="0" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}" style="${mapBandStyle(num)}">
+    return `<div class="conquest-map-item tier-${tn} ${map.id===selMain?'selected':''}${cleared ? ' is-cleared' : ''}" data-mapid="${map.id}" role="button" tabindex="0" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}" data-band="${mapBandStyle(num).includes('-fg') ? 'fg' : ''}" style="${mapBandStyle(num)}">
       <div class="cmi-num" aria-hidden="true">${num == null ? '' : num}</div><div class="cmi-ico">${map.icon}</div>${cleared ? '<i class="cmi-tick" aria-hidden="true">✓</i>' : ''}
       <div class="cmi-body"><div class="cmi-name">${map.name}</div><div class="cmi-sub">${cleared ? '✓ Cleared' : `${doneN}/${fightable.length} cleared`}</div></div>
     </div>`;
   }).join('') + (firstLocked ? (()=>{ const num = mapNumberOf(firstLocked.id), tip = (()=>{ try{ return mapLockReason(firstLocked, progress); }catch(e){ return TX('ui.u3-map-chip-tip-locked', {n: num, name: firstLocked.name}); } })();
     return `<div class="conquest-map-item locked next-locked" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}"><div class="cmi-num" aria-hidden="true">${num == null ? '' : num}</div><div class="cmi-ico">🔒</div><div class="cmi-body"><div class="cmi-name">Next: ${escapeHtml(firstLocked.name)}</div><div class="cmi-sub">Locked</div></div></div>`; })() : '');
-  listEl.insertAdjacentHTML('afterbegin', `<div class="conquest-map-item world-chip ${conquestWorldView?'selected':''}" id="conquestWorldChip" role="button" tabindex="0" title="See every map at once" aria-label="${escapeAttr(TX('ui.u3-map-chip-world'))}" style="--band:#4f9fe0; --band-mix:30%;"><div class="cmi-ico">🧭</div><div class="cmi-body"><div class="cmi-name">World</div><div class="cmi-sub">All maps</div></div></div>`);
+  listEl.insertAdjacentHTML('afterbegin', `<div class="conquest-map-item world-chip ${conquestWorldView?'selected':''}" id="conquestWorldChip" role="button" tabindex="0" title="See every map at once" aria-label="${escapeAttr(TX('ui.u3-map-chip-world'))}" data-band="" style="--band:#4f9fe0; --band-mix:30%;"><div class="cmi-ico">🧭</div><div class="cmi-body"><div class="cmi-name">World</div><div class="cmi-sub">All maps</div></div></div>`);
   { const wc = document.getElementById('conquestWorldChip'); const go = ()=> openConquestWorld(body);
     wc.addEventListener('click', go); wc.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); go(); } }); }
   if(conquestWorldView) listEl.querySelectorAll('.conquest-map-item.selected:not(.world-chip)').forEach(el=> el.classList.remove('selected'));
@@ -3903,17 +3903,6 @@ function quickStrikeCastle(attEl, targetSide){
   document.body.appendChild(dot);
   try{ SkillFX.quickStrike(attEl, dot); }catch(e){}
   setTimeout(()=> dot.remove(), 900);
-}
-function vis3PipSource(img){
-  if(!img.classList.contains('emo')) return (img.complete && img.naturalWidth) ? {key: img.currentSrc || img.src, im: img, sx: 0, sy: 0, sw: img.naturalWidth, sh: img.naturalHeight} : undefined;
-  const cs = getComputedStyle(img), m = /url\("?([^")]+)"?\)/.exec(cs.backgroundImage || ''); if(!m) return null;
-  const url = m[1], key = url + '|' + cs.backgroundPosition + '|' + cs.backgroundSize;
-  let at = VIS3_ATLAS[url]; if(!at){ at = VIS3_ATLAS[url] = new Image(); at.decoding = 'async'; at.src = url; }
-  if(!at.complete || !at.naturalWidth) return {wait: at};
-  const pc = v=> parseFloat(v) / 100, sz = (cs.backgroundSize || '').split(/\s+/).map(pc), ps = (cs.backgroundPosition || '').split(/\s+/).map(pc);
-  if(!(sz[0] > 0) || !(sz[1] > 0)) return null;
-  const cw = at.naturalWidth / sz[0], ch = at.naturalHeight / sz[1];
-  return {key, im: at, sx: (ps[0] || 0) * (sz[0] - 1) * cw, sy: (ps[1] || 0) * (sz[1] - 1) * ch, sw: cw, sh: ch};
 }
 function eqIsHazardDef(d){ return !!(d && d.cardType === 'spell' && d.hazard); }
 function eqHeldHazardUid(){

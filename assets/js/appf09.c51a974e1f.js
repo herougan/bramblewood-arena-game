@@ -579,6 +579,7 @@ function ui17SetInfiniteEnergy(on){
   return true;
 }
 function freeEnergyClaimedToday(){ try{ return localStorage.getItem(FREE_ENERGY_KEY) === todayKey(); }catch(e){ return false; } }
+function htmlOnce(el, html){ if(el && el._html !== html){ el._html = html; el.innerHTML = html; } }
 function refreshEnergyHud(){
   const s = settleEnergy();
   const nextMs = msUntilNextEnergyTick();
@@ -589,7 +590,7 @@ function refreshEnergyHud(){
   [['energyPill','energyPillText'], ['energyPillPlay','energyPillPlayText']].forEach(([pillId, textId])=>{
     const pill = document.getElementById(pillId);
     const textEl = document.getElementById(textId);
-    if(textEl && textEl.innerHTML !== html) textEl.innerHTML = html;
+    htmlOnce(textEl, html);
     if(pill) pill.classList.toggle('energy-low', low);
   });  try{ refreshEnergyButtons(); nav3Coins(); }catch(e){}
 }

@@ -184,6 +184,8 @@ function codexAnimalOptionsHTML(defs){
   const n = {}; Object.values(defs).forEach(d=>{ if(!d || d.test || !d.animal) return; const g = animalGroupOf(d.animal); n[g] = (n[g] || 0) + 1; });
   return Object.keys(n).sort().map(g=> `<option value="${escapeAttr(g)}" ${codexFilter.animal===g?'selected':''}>${escapeHtml(animalCap(g))} (${n[g]})</option>`).join('');
 }
+function bwDrawSoon(fn){ if(drawSoonQ){ drawSoonQ.add(fn); return; } drawSoonQ = new Set([fn]);
+  setTimeout(()=> requestAnimationFrame(t=>{ const q = drawSoonQ; drawSoonQ = null; q.forEach(f=>{ try{ f(t); }catch(e){} }); }), mapCanvasGap() - 14); }
 function mapCanvasGap(){ const n = performance.now(); if(n - mapGapAt > 250){ mapGapAt = n; try{ mapGapW = innerWidth; }catch(e){} } try{ return (mapGapW < 768 || FX_ORDER.indexOf(fxLevelShown()) < 3) ? 48 : 32; }catch(e){ return 32; } }
 function setCodexStatsChart(v){ codexStatsChart = v; refreshCodexStats(); }
 function setCodexLevelMode(m){ const v = m === 'best' ? 'best' : 'base'; try{ localStorage.setItem(CODEX_LEVEL_KEY, v); }catch(e){} return v; }
@@ -2190,12 +2192,8 @@ function fx9CamHost(cam, h, r){
     Object.assign(h.style, {left:((r.left - o.left) / e).toFixed(1) + 'px', top:((r.top - o.top) / e).toFixed(1) + 'px', scale:(1 / e).toFixed(4)}); h.classList.add('fx9-cam'); return true;
   }catch(e){ try{ h.remove(); }catch(_){} return false; }
 }
-function ui53PlatesOn(){ if(UI53_PLATES_ON || !hasGsap()) return; UI53_PLATES_ON = true; const live = document.getElementsByClassName('has-guard'); gsap.ticker.add(()=>{
-  if(!live.length) return;
-  for(const b of live){ if(!b.classList.contains('board-card')) continue;
-    let gp = b._ui53gp; if(!gp || gp.parentNode !== b){ gp = null; for(const c of b.children) if(c.classList.contains('guard-plates')){ gp = c; break; } b._ui53gp = gp; } if(!gp) continue;
-    let t = b._ui53t; if(!t || !b.contains(t)){ t = b._ui53t = b.querySelector('.card-tile'); } if(!t) continue;
-    const v = t.style.transform || ''; if(gp.style.transform !== v) gp.style.transform = v; } }); }
+function ui53PlatesOn(){ if(!UI53_Q) UI53_Q = setTimeout(()=>{ UI53_Q = 0; const row = document.getElementById('battlefieldInner'); if(!row || row === UI53_ROW) return; UI53_ROW = row;
+  if(!UI53_MO) UI53_MO = new MutationObserver(l=>{ for(const r of l) ui53Plate(r.target); }); UI53_MO.disconnect(); UI53_MO.observe(row, {subtree: true, attributes: true, attributeFilter: ['style']}); row.querySelectorAll('.has-guard .card-tile').forEach(ui53Plate); }, 0); }
 function washSplashVfx(el){
   if(!el || reducedMotion() || !fxAtLeast('low')) return;
   const r = el.getBoundingClientRect(), g = document.createElement('div');
@@ -2745,7 +2743,7 @@ function nav4Of(tab){
 function nav3Coins(){ const c = document.getElementById('nav3Coins'); if(!c) return;
   if(!(matchState && !matchState.over)){ document.body.classList.toggle('res-leaves', nav4Of(currentTab) === 'shops' || currentTab === 'nest' || currentTab === 'guild'   || (currentTab === 'codex' && codexSubTab === 'forge'));
     document.body.classList.toggle('res-energy', currentEnergy() < mapEnergyBase(mainConquestMaps().findIndex(x=> x.id === conquestSelectedMap))[1]   || (currentTab === 'play' && ['raid', 'dungeons'].includes(playSubTab)) || [...document.querySelectorAll('button[data-energy-cost]')].some(b=> +b.dataset.energyCost > 0 && b.getClientRects().length)); }
-  const h = `${mapleLeafIconHTML()} ${(myCurrencies && myCurrencies.gold) || 0}`; if(c.innerHTML !== h) c.innerHTML = h; }
+  const h = `${mapleLeafIconHTML()} ${(myCurrencies && myCurrencies.gold) || 0}`; htmlOnce(c, h); }
 function guaranteedMap1Egg(node, mapId, firstClear){
   if(!firstClear || !node || node.key !== EGG_MAP1_NODE || mapId !== mapIdAt(1) || baseKind(node.kind || 'skirmish') !== 'skirmish') return null;
   if(loadDialogueFlags()['egg:map1']) return null;

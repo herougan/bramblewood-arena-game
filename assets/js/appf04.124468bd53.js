@@ -2188,7 +2188,7 @@ function renderMatchUI(){
       ${fieldOverlayHTML(fieldEffectOf(m))}
     </div>
     <div class="hud">${resourcePillsHTML}${eng23BrambleActsHTML(m)  }</div>
-    <div class="bottom-play-row${document.querySelector('.bottom-play-row.is-turn-played') ? ' is-turn-played' : ''}">
+    <div class="bottom-play-row${document.querySelector('.bottom-play-row.is-turn-played') ? ' is-turn-played' : ''}" style="${Object.entries(handVars).map(([k, v])=> k + ':' + v).join(';')}">
       ${matchCastleTileHTML(castleCharOf(m, 1), (m.resolving && m.displayHqHp && m.displayHqHp.A != null) ? m.displayHqHp.A : p1.hq.hp, p1.hq.maxHp, 'A', bottomLabel)}
       <div class="deck-widget hq-tile ${(p1.deck||[]).length ? cardBackClass('unit', 1) : 'is-empty'}" id="deckWidgetBottom" style="${deckPileStyle((p1.deck||[]).length)}">
         ${deckFaceHTML(p1)}${fieldResSideHTML(m, true)}
@@ -2459,6 +2459,7 @@ function renderMatchUI(){
   { const inn = keptFx.length && document.getElementById('battlefieldInner'); if(inn) keptFx.forEach(h=> inn.appendChild(h)); }
   if(m.over) battleNoticeClear(); else if(BN.cur) bnHost();
   renderBoard();
+  ui53PlatesOn();
   BOARD_ROW_IDS.forEach(id=>{ const el = document.getElementById(id); if(el) el.__bwMatch = m; });
   syncWindField(m);
   try{ fxHook('matchUI', m); }catch(e){} try{ rainSync(m); }catch(e){}
@@ -3483,7 +3484,7 @@ function ux1207TabFades(){ const bars = [...document.querySelectorAll('#appWrap 
 function handPoseAt(x, y){
   if(!document.body.classList.contains('bw-in-match')){ handBoxC = null; return handPose(''); }
   const g = handBoxC || (handBoxC = handBox()); if(!g) return handPose('');
-  const dx = parseFloat(document.documentElement.style.getPropertyValue('--hand-dx')) || 0, cur = document.documentElement.dataset.hand;
+  const dx = parseFloat(handVars['--hand-dx']) || 0, cur = document.documentElement.dataset.hand;
   const top = g.t + (cur === 'down' ? 4 : cur === 'up' ? -12 : 0);
   handPose(y >= top && x >= g.l + dx - 12 && x <= g.r + dx + 12 ? 'up' : y < g.bfB ? 'down' : '');
 }

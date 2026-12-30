@@ -3766,6 +3766,20 @@
    "updated": "2026-12-31T06:17:53",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "LAG5",
+   "kind": "package",
+   "branch": "lag5",
+   "worktree": "/home/claude/wt-lag5",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T07:04:33",
+   "updated": "2026-12-31T07:04:33",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

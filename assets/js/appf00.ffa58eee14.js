@@ -2637,17 +2637,15 @@ function shakeStrengthForArrival(hp){ hp = Number(hp)||0; return hp > 20 ? Math.
 function shakeStrengthForHit(dmg){ dmg = Number(dmg)||0; return dmg > 15 ? Math.min(1, (dmg - 15) / 85) : 0; }
 function electricityImpactMs(ev){ const n = Math.max(1, electricChain(ev).length - 1); return (n - 1)*152 + 70; }
 function vis3PipOffset(img){
-  const ck = img.classList.contains('emo') ? img.className : null;
-  if(ck !== null && VIS3_CLS_OFF.has(ck)) return VIS3_CLS_OFF.get(ck);
-  const src = vis3PipSource(img); if(src === undefined) return undefined; if(!src) return null; if(src.wait) return src;
-  if(VIS3_PIP_OFF.has(src.key)){ if(ck !== null) VIS3_CLS_OFF.set(ck, VIS3_PIP_OFF.get(src.key)); return VIS3_PIP_OFF.get(src.key); }
-  let off = null;
-  try{ const N = 48, cv = vis3PipOffset.cv || (vis3PipOffset.cv = document.createElement('canvas')); cv.width = N; cv.height = N;
-    const g = cv.getContext('2d', {willReadFrequently: true}); g.clearRect(0, 0, N, N); g.drawImage(src.im, src.sx, src.sy, src.sw, src.sh, 0, 0, N, N);
+  const e = /emoji-(\S+) emo e-(\S+)/.exec(img.className), key = e ? e[0] : img.complete && img.naturalWidth ? img.currentSrc || img.src : undefined;
+  if(key === undefined || VIS3_PIP_OFF.has(key)) return VIS3_PIP_OFF.get(key);
+  let off = null; const far = (fx, fy)=> Math.abs(fx) >= .04 || Math.abs(fy) >= .04 ? [fx, fy] : null;
+  if(e){ const t = EMOJI_ATLAS && EMOJI_ATLAS[e[1]], q = t && t.off && t.off[e[2]]; if(q) off = far(-q[0], -q[1]); }
+  else try{ const N = 48, cv = document.createElement('canvas'); cv.width = N; cv.height = N; const g = cv.getContext('2d', {willReadFrequently: true}); g.drawImage(img, 0, 0, N, N);
     const d = g.getImageData(0, 0, N, N).data; let x0 = N, y0 = N, x1 = -1, y1 = -1;
     for(let y = 0; y < N; y++) for(let x = 0; x < N; x++) if(d[(y * N + x) * 4 + 3] > 60){ if(x < x0) x0 = x; if(x > x1) x1 = x; if(y < y0) y0 = y; if(y > y1) y1 = y; }
-    if(x1 >= 0){ const fx = (x0 + x1 + 1) / 2 / N - .5, fy = (y0 + y1 + 1) / 2 / N - .5; off = (Math.abs(fx) >= .04 || Math.abs(fy) >= .04) ? [fx, fy] : null; } }catch(e){ off = null; }
-  VIS3_PIP_OFF.set(src.key, off); if(ck !== null) VIS3_CLS_OFF.set(ck, off); return off;
+    if(x1 >= 0) off = far((x0 + x1 + 1) / 2 / N - .5, (y0 + y1 + 1) / 2 / N - .5); }catch(err){}
+  VIS3_PIP_OFF.set(key, off); return off;
 }
 function vis5HzArm(ev){
   try{ const m = matchState; if(!m || !ev || !(ev.n > 0) || (ev.hidden && tiles1Hidden(ev.bySide === 'B' ? 2 : 1))) return;

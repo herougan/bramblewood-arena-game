@@ -35,7 +35,7 @@ async function windowed(cdp, pg, js, wantProfile){
   const m = async()=> Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(x=> [x.name, x.value]));
   await pg.evaluate("(()=>{ __sc.frames.length = 0; __sc.lt.length = 0; if(window.__cnt){ __cnt.rn = 0; __cnt.rms = 0; __cnt.cn = 0; } })()");
   if(wantProfile){ await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', {interval: 1000}); await cdp.send('Profiler.start'); }
-  await cdp.send('Tracing.start', {transferMode: 'ReportEvents', traceConfig: {includedCategories: ['devtools.timeline', 'disabled-by-default-devtools.timeline']}});
+  await cdp.send('Tracing.start', {transferMode: 'ReportEvents', traceConfig: {includedCategories: ['devtools.timeline', 'disabled-by-default-devtools.timeline'].concat(process.env.SCAN_DEEP ? ['disabled-by-default-devtools.timeline.stack'] : []).concat(process.env.SCAN_DEEP === '2' ? ['disabled-by-default-blink.debug', 'disabled-by-default-devtools.timeline.invalidationTracking'] : [])}});
   const m0 = await m(), t0 = Date.now();
   const info = await pg.evaluate(`(async()=>{ __sc.on = true; const r = await (async()=>{ ${js} })(); __sc.on = false; return r || {}; })()`);
   const wall = Date.now() - t0, m1 = await m();
@@ -51,8 +51,25 @@ async function windowed(cdp, pg, js, wantProfile){
     style_ms: r1(sum('UpdateLayoutTree')), style_n: cnt('UpdateLayoutTree'), layout_ms: r1(sum('Layout')), layout_n: cnt('Layout'), paint_ms: r1(sum('Paint')),
     frames: fr.length, frame_p50: r1(fr[Math.floor(fr.length * .5)] || 0), frame_p95: r1(fr[Math.floor(fr.length * .95)] || 0), frames_over_50: fr.filter(x=> x > 50).length,
     jank_ms: Math.round(fr.reduce((s, x)=> s + Math.max(0, x - 16.7), 0)), heap_mb: r1(m1.JSHeapUsedSize / 1e6), dom_nodes: P.nodes}, window_cnt, info);
-  if(process.env.LAG1_COUNT){ const by = {}; M.forEach(e=>{ if(e.dur && e.name !== 'RunTask' && !/^(ThreadControllerImpl|RunMicrotasks|TimerFire|FunctionCall|EvaluateScript|FireAnimationFrame)/.test(e.name)) by[e.name] = (by[e.name] || 0) + e.dur / 1000; });
-    out.ev_top = Object.entries(by).sort((a, b)=> b[1] - a[1]).slice(0, 8).map(([k, v])=> k + ' ' + Math.round(v)).join(', '); }
+  if(process.env.LAG1_COUNT || process.env.SCAN_DEEP){ const by = {}; M.forEach(e=>{ if(e.dur && e.name !== 'RunTask' && !/^(ThreadControllerImpl|RunMicrotasks|TimerFire|FunctionCall|EvaluateScript|FireAnimationFrame)/.test(e.name)) by[e.name] = (by[e.name] || 0) + e.dur / 1000; });
+    out.ev_top = Object.entries(by).sort((a, b)=> b[1] - a[1]).slice(0, process.env.SCAN_DEEP ? 24 : 8).map(([k, v])=> k + ' ' + Math.round(v)).join(', '); }
+  if(process.env.SCAN_DEEP){ // style passes by size, and the ten longest tasks with what is inside them
+    const U = M.filter(e=> e.name === 'UpdateLayoutTree'), H = {}; U.forEach(e=>{ const n = e.args.elementCount || 0, k = n === 0 ? '0' : n < 5 ? '1-4' : n < 20 ? '5-19' : n < 100 ? '20-99' : '100+', h = H[k] = H[k] || {n: 0, ms: 0, elems: 0}; h.n++; h.ms = r1(h.ms + e.dur / 1000); h.elems += n; }); out.style_by_size = H;
+    const t0us = Math.min(...M.map(e=> e.ts)); out.tasks_top = M.filter(e=> e.name === 'RunTask').sort((a, b)=> b.dur - a.dur).slice(0, 14).map(t=>{ const by = {}; M.forEach(e=>{ if(e !== t && e.ts >= t.ts && e.ts + (e.dur || 0) <= t.ts + t.dur && /^(UpdateLayoutTree|Layout|Paint|PrePaint|Commit|Layerize|FunctionCall|FireAnimationFrame|TimerFire|RunMicrotasks|MajorGC|MinorGC|ParseHTML|HitTest|Decode Image|EvaluateScript)$/.test(e.name)) by[e.name] = (by[e.name] || 0) + e.dur / 1000; });
+      return Math.round(t.dur / 1000) + ' ms at ' + Math.round((t.ts - t0us) / 1000) + ': ' + Object.entries(by).sort((a, b)=> b[1] - a[1]).slice(0, 7).map(([k, v])=> k + ' ' + Math.round(v)).join(', '); }); }
+  if(process.env.SCAN_DEEP === '2'){ // the style rules by matching cost, the biggest style passes, and what invalidated the most (slow itself: read shares, not totals)
+    const rules = {}, inv = {}; evs.forEach(e=>{ if(e.name === 'SelectorStats') ((e.args.selector_stats || {}).selector_timings || []).forEach(t=>{ const k = t.selector, o = rules[k] = rules[k] || [0, 0, 0, 0]; o[0] += (t['elapsed (us)'] || 0) / 1000; o[1] += t.match_attempts || 0; o[2] += t.match_count || 0; o[3] += t.fast_reject_count || 0; });
+      if(e.name === 'StyleRecalcInvalidationTracking' || e.name === 'ScheduleStyleInvalidationTracking' || e.name === 'StyleInvalidatorInvalidationTracking'){ const d = e.args.data || {}, k = e.name.slice(0, 13) + ' | ' + (d.nodeName || '').slice(0, 70) + ' | ' + (d.reason || d.changedClass || d.changedAttribute || d.changedPseudo || '') + ' ' + (d.extraData || '') + ' | ' + ((d.stackTrace || [])[0] ? (d.stackTrace[0].functionName + ':' + d.stackTrace[0].lineNumber) : ''); inv[k] = (inv[k] || 0) + 1; } });
+    out.rules = Object.entries(rules).sort((a, b)=> b[1][0] - a[1][0]).slice(0, 60).map(([k, v])=> [k.slice(0, 160), r1(v[0]), v[1], v[2], v[3]]); out.rules_ms = r1(Object.values(rules).reduce((s, v)=> s + v[0], 0));
+    out.style_big = M.filter(e=> e.name === 'UpdateLayoutTree').sort((a, b)=> b.dur - a.dur).slice(0, 25).map(e=> [r1(e.dur / 1000), (e.args.elementCount || (e.args.beginData || {}).elementCount || 0), (((e.args.beginData || {}).stackTrace || [])[0] || {}).functionName || '']);
+    out.style_elems = M.filter(e=> e.name === 'UpdateLayoutTree').reduce((s, e)=> s + (e.args.elementCount || 0), 0);
+    out.inval = Object.entries(inv).sort((a, b)=> b[1] - a[1]).slice(0, 70); }
+  if(prof && process.env.SCAN_DEEP){ const byId = new Map(prof.nodes.map(x=> [x.id, x])), par = new Map(); prof.nodes.forEach(x=> (x.children || []).forEach(c=> par.set(c, x.id))); // the page functions inside each of the longest tasks (profile and trace share one clock)
+    out.tasks_deep = M.filter(e=> e.name === 'RunTask').sort((a, b)=> b.dur - a.dur).slice(0, 5).map(t=>{ const inc = {}, self = {}; let at = prof.startTime; prof.samples.forEach((id, i)=>{ at += prof.timeDeltas[i] || 0; if(at < t.ts || at > t.ts + t.dur) return; const d = (prof.timeDeltas[i + 1] || 0) / 1000, seen = new Set(), sf = byId.get(id).callFrame; self[sf.functionName + (sf.url ? ':' + (sf.lineNumber + 1) : '')] = (self[sf.functionName + (sf.url ? ':' + (sf.lineNumber + 1) : '')] || 0) + d;
+        for(let q = id; q; q = par.get(q)){ const f = byId.get(q).callFrame; if(f.url && f.functionName && /assets\/js/.test(f.url)) seen.add(f.functionName + ':' + (f.lineNumber + 1)); } seen.forEach(k=>{ inc[k] = (inc[k] || 0) + d; }); });
+      // every forced style and layout pass of the task in order, with who asked (a read after a write)
+      const forced = M.filter(e=> (e.name === 'Layout' || e.name === 'UpdateLayoutTree') && e.dur > 1500 && e.ts >= t.ts && e.ts < t.ts + t.dur).sort((a, b)=> a.ts - b.ts).map(e=>{ const st = ((e.args.beginData || {}).stackTrace || e.args.stackTrace || []).filter(f=> /assets\/js/.test(f.url || '')); return (e.name === 'Layout' ? 'L' : 'S') + Math.round(e.dur / 1000) + ' ' + st.slice(0, 3).map(f=> (f.functionName || '?') + ':' + f.lineNumber).join(' < '); });
+      const top = (o, n)=> Object.entries(o).sort((a, b)=> b[1] - a[1]).slice(0, n).map(([k, v])=> k + ' ' + Math.round(v)).join(', '); return Math.round(t.dur / 1000) + ' ms || ' + top(inc, 40) + ' || self: ' + top(self, 16) + ' || forced: ' + forced.join(' | '); }); }
   if(prof) out.profile = summarize(prof);
   return out;
 }
@@ -70,7 +87,10 @@ function summarize(profile){
   profile.samples.forEach((id, i)=>{ const cf = byId.get(id).callFrame; if(cf.url || !NAT.test(cf.functionName)) return; let p = parent.get(id), f = '?'; while(p){ const c = byId.get(p).callFrame; if(c.url && c.functionName && /assets\/js/.test(c.url) && !/^(Al|Qd)$/.test(c.functionName)){ f = c.functionName + ':' + (c.lineNumber + 1); break; } p = parent.get(p); }
     const k = cf.functionName + ' <- ' + f; callers[k] = (callers[k] || 0) + (dt[i] || 0) / 1000; });
   const top = (o, k)=> Object.entries(o).sort((a, b)=> b[1] - a[1]).slice(0, k).map(([name, ms])=> ({name, ms: Math.round(ms)}));
-  return {sampled_ms: Math.round(total), self: top(self, +(process.env.SCAN_TOP || 8)), entry: top(entry, 6), callers: top(callers, 6)};
+  // 2026-12-31 (LAG4): SCAN_DEEP=1 also gives every page function's inclusive time (once per stack), and the page function that forced each native cost
+  let deep; if(process.env.SCAN_DEEP){ const inc = {}, chains = new Map(); const chain = id=>{ let c = chains.get(id); if(c) return c; const s = new Set(); let p = id; while(p){ const f = byId.get(p).callFrame; if(f.url && f.functionName && /assets\/js/.test(f.url)) s.add(f.functionName + ' ' + path.basename(f.url).replace(/\.[0-9a-f]{10}\./, '.') + ':' + (f.lineNumber + 1)); p = parent.get(p); } c = [...s]; chains.set(id, c); return c; };
+    profile.samples.forEach((id, i)=>{ if(byId.get(id).callFrame.functionName === '(idle)') return; for(const f of chain(id)) inc[f] = (inc[f] || 0) + (dt[i] || 0) / 1000; }); deep = top(inc, 60); }
+  return {deep, sampled_ms: Math.round(total), self: top(self, +(process.env.SCAN_TOP || 8)), entry: top(entry, 6), callers: top(callers, 6)};
 }
 
 async function newPage(b, cfg, fx, init){

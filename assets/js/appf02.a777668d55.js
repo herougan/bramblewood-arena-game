@@ -311,7 +311,7 @@ function rarityTierClass(key){
   if(i===2) return 'rarity-tier-uncommon';
   if(i<=6) return 'rarity-tier-mid';
   if(i<=10) return 'rarity-tier-high';
-  return 'rarity-tier-top';
+  return RARITY_FX_RIM.test(key) ? 'rarity-tier-top fxd-r-' + key : 'rarity-tier-top';
 }
 function pipsHTML(glyph, n, kind){
   n = Math.max(0, n|0);

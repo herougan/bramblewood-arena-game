@@ -2215,9 +2215,11 @@ function unplayableReason(pl, d){
 function drawFlipVfx(cards, deck, baseDelay){
   if(!fxAtLeast('med')) return;
   const d = deck.getBoundingClientRect(), rects = cards.map(el=> el.getBoundingClientRect());
-  cards.forEach((el, i)=>{
-    const r = rects[i]; if(!r.width) return;
+  const backs = cards.map((el, i)=>{ if(!rects[i].width) return null;
     const back = document.createElement('div'); back.className = 'draw-back ' + cardBackClass(el.getAttribute('data-defid') || (el.querySelector('[data-defid]')||{getAttribute:()=>null}).getAttribute('data-defid')); back.setAttribute('aria-hidden','true'); el.appendChild(back);
+    return back; });
+  cards.forEach(el=>{ try{ gsap.getProperty(el, 'x'); }catch(e){} });
+  cards.forEach((el, i)=>{ const back = backs[i], r = rects[i]; if(!back) return;
     const delay = (baseDelay||0) + i*0.09;
     gsap.timeline({delay, onComplete:()=>{ back.remove(); }})
       .fromTo(el, {x:(d.left + d.width/2) - (r.left + r.width/2), y:(d.top + d.height/2) - (r.top + r.height/2), scaleX:1, scale:.8, rotation:-6},
