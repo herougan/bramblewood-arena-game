@@ -12,6 +12,7 @@ Open items only: one short line each, with its package id, under the roadmap mil
 - [ ] **The greater items, in order (owner 12-30 17:40: "Continue the greater action items too. Do not let them go ... You make the call"). Each starts with its `docs/knowledge/` file.**
   1. SKILLS3: Muster (any card or a filter: Wait, cost, Attack, Health, archetype, type, holding a skill, each <=, >= or ==; own side or the enemy) and Unleash (played from hand). Knowledge: muster-unleash.md. After SKILLS2.
   2. BALROAD17 part 2: the road on Maps 21-40 (D1b, furthest behind its target): the reference decks of Maps 23-40, the Fortify Armor cap, bosses of Maps 25-38.
+  2b. **OPT10X (owner 12-30 19:06: "Do a burn chart and take your time optimising the game ..."):** 24 jobs, 96 points, `docs/perf/burn.json`; chart `tools/report/burn_png.py`, in every report until done; knowledge optimise-10x.md; the start's cost `tools/perf/start_cost.py`. Order: OPT1 (O1, O3, O5, O7, O23 the script in parts), OPT2 (O10, O11, O13 the server's part, SQL only as proposals), OPT3 (O2, O4 pages when opened), OPT4 (O6, O8, O9), OPT5 (O14-O16), OPT6 (O17-O22 platforms). Owner's calls: the database's region (O12), PERFTEL1-1 (O24).
   3. DESIGNS5: labelled screenshots of every page (numbers to point at), the same pages in other games, the principles used, 20 normal-card designs (12-27 items 1 and 16).
   4. VILLAGE1: the painted village as main menu (NAVMAP2-1 a; 12-27 item 6).
   5. VISUI1 + TRANSIT1: the Codex book and centre, then page transitions with sound (items 13, 17).

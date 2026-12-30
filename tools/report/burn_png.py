@@ -25,7 +25,7 @@ def main():
         d.line([(x0 * S, Y(v) * S), (x1 * S, Y(v) * S)], fill="#E6DFCB", width=S); T(x0 - 10, Y(v), str(v), f(body, 13), MUTED, "rm")
     for k in range(0, days + 1, 7):
         q = s + dt.timedelta(k); T(X(q), y1 + 10, f"{q.day} {q:%b}", f(body, 13), MUTED, "ma")
-    T(x0, y0 - 22, "Points left", f(body, 13), MUTED)
+    T(x0 + 22, y0 - 30, "Points left", f(body, 13), MUTED)
     for k in range(0, 100, 2): # the even pace, dashed
         p, q = k / 100, (k + 1.2) / 100
         d.line([((x0 + (x1 - x0) * p) * S, Y(total * (1 - p)) * S), ((x0 + (x1 - x0) * q) * S, Y(total * (1 - q)) * S)], fill=LINE, width=2 * S)

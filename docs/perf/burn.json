@@ -1,27 +1,218 @@
-{"title": "Optimisation burn-down", "start": "2026-12-30", "end": "2027-01-27",
+{
+ "title": "Optimisation burn-down",
+ "start": "2026-12-30",
+ "end": "2027-01-27",
  "items": [
-  {"id": "O1", "area": "Load", "pts": 3, "what": "Admin and review data leaves the players' download", "done": null},
-  {"id": "O2", "area": "Load", "pts": 8, "what": "Script split by page: Home and the road first, Codex / Forge / Shop / Nest / Raid / Expedition when opened", "done": null},
-  {"id": "O3", "area": "Load", "pts": 5, "what": "Cards, maps and texts as data files of their own, read when needed", "done": null},
-  {"id": "O4", "area": "Load", "pts": 3, "what": "Styles split by page", "done": null},
-  {"id": "O5", "area": "Load", "pts": 3, "what": "Effects library loads with the first fight", "done": null},
-  {"id": "O6", "area": "Bandwidth", "pts": 5, "what": "Service worker: a second visit starts from the device, works offline", "done": null},
-  {"id": "O7", "area": "Bandwidth", "pts": 3, "what": "A release changes only small pieces, not the whole script", "done": null},
-  {"id": "O8", "area": "Bandwidth", "pts": 3, "what": "Card and field pictures as WebP / AVIF, sized for the tile", "done": null},
-  {"id": "O9", "area": "Bandwidth", "pts": 2, "what": "Emoji set: only the ones the game uses", "done": null},
-  {"id": "O10", "area": "Server", "pts": 5, "what": "One start-up call instead of about six in a row", "done": null},
-  {"id": "O11", "area": "Server", "pts": 3, "what": "Card changes from a cached file, not a database read per player", "done": null},
-  {"id": "O12", "area": "Server", "pts": 8, "what": "Database near the players (owner's decision: region)", "done": null},
-  {"id": "O13", "area": "Server", "pts": 3, "what": "Saves as small changes, batched, in the background", "done": null},
-  {"id": "O14", "area": "Speed", "pts": 5, "what": "Fight and map redraw only what changed", "done": null},
-  {"id": "O15", "area": "Speed", "pts": 3, "what": "Pack cards built in small steps (worst frame under 100 ms)", "done": null},
-  {"id": "O16", "area": "Speed", "pts": 3, "what": "Automatic quality level per device", "done": null},
-  {"id": "O17", "area": "Platforms", "pts": 3, "what": "Web portals: one build under 8 MB, no Google sign-in needed", "done": null},
-  {"id": "O18", "area": "Platforms", "pts": 5, "what": "Android and iPhone app shell (Capacitor), store checks", "done": null},
-  {"id": "O19", "area": "Platforms", "pts": 3, "what": "Huawei build: no Google services, own sign-in", "done": null},
-  {"id": "O20", "area": "Platforms", "pts": 3, "what": "PC / Mac build: same files, offline first, smaller", "done": null},
-  {"id": "O21", "area": "Platforms", "pts": 5, "what": "Sign-in that works everywhere, one account across devices", "done": null},
-  {"id": "O22", "area": "Platforms", "pts": 8, "what": "Switch: engine and data run without a browser; a study with a price", "done": null},
-  {"id": "O23", "area": "Guard", "pts": 2, "what": "Budgets in the tests: weight, start time, calls; a release over budget stops", "done": null},
-  {"id": "O24", "area": "Guard", "pts": 2, "what": "Real-player numbers (needs the owner's 'apply it' for PERFTEL1-1)", "done": null}
- ]}
+  {
+   "id": "O1",
+   "area": "Load",
+   "pts": 3,
+   "what": "Admin and review data leaves the players' download",
+   "done": null
+  },
+  {
+   "id": "O2",
+   "area": "Load",
+   "pts": 8,
+   "what": "Script split by page: Home and the road first, Codex / Forge / Shop / Nest / Raid / Expedition when opened",
+   "done": null
+  },
+  {
+   "id": "O3",
+   "area": "Load",
+   "pts": 5,
+   "what": "Cards, maps and texts as data files of their own, read when needed",
+   "done": null
+  },
+  {
+   "id": "O4",
+   "area": "Load",
+   "pts": 3,
+   "what": "Styles split by page",
+   "done": null
+  },
+  {
+   "id": "O5",
+   "area": "Load",
+   "pts": 3,
+   "what": "Effects library loads with the first fight",
+   "done": null
+  },
+  {
+   "id": "O6",
+   "area": "Bandwidth",
+   "pts": 5,
+   "what": "Service worker: a second visit starts from the device, works offline",
+   "done": null
+  },
+  {
+   "id": "O7",
+   "area": "Bandwidth",
+   "pts": 3,
+   "what": "A release changes only small pieces, not the whole script",
+   "done": null
+  },
+  {
+   "id": "O8",
+   "area": "Bandwidth",
+   "pts": 3,
+   "what": "Card and field pictures as WebP / AVIF, sized for the tile",
+   "done": null
+  },
+  {
+   "id": "O9",
+   "area": "Bandwidth",
+   "pts": 2,
+   "what": "Emoji set: only the ones the game uses",
+   "done": null
+  },
+  {
+   "id": "O10",
+   "area": "Server",
+   "pts": 5,
+   "what": "One start-up call instead of about six in a row",
+   "done": null
+  },
+  {
+   "id": "O11",
+   "area": "Server",
+   "pts": 3,
+   "what": "Card changes from a cached file, not a database read per player",
+   "done": null
+  },
+  {
+   "id": "O12",
+   "area": "Server",
+   "pts": 8,
+   "what": "Database near the players (owner's decision: region)",
+   "done": null
+  },
+  {
+   "id": "O13",
+   "area": "Server",
+   "pts": 3,
+   "what": "Saves as small changes, batched, in the background",
+   "done": null
+  },
+  {
+   "id": "O14",
+   "area": "Speed",
+   "pts": 5,
+   "what": "Fight and map redraw only what changed",
+   "done": null
+  },
+  {
+   "id": "O15",
+   "area": "Speed",
+   "pts": 3,
+   "what": "Pack cards built in small steps (worst frame under 100 ms)",
+   "done": null
+  },
+  {
+   "id": "O16",
+   "area": "Speed",
+   "pts": 3,
+   "what": "Automatic quality level per device",
+   "done": null
+  },
+  {
+   "id": "O17",
+   "area": "Platforms",
+   "pts": 3,
+   "what": "Web portals: one build under 8 MB, no Google sign-in needed",
+   "done": null
+  },
+  {
+   "id": "O18",
+   "area": "Platforms",
+   "pts": 5,
+   "what": "Android and iPhone app shell (Capacitor), store checks",
+   "done": null
+  },
+  {
+   "id": "O19",
+   "area": "Platforms",
+   "pts": 3,
+   "what": "Huawei build: no Google services, own sign-in",
+   "done": null
+  },
+  {
+   "id": "O20",
+   "area": "Platforms",
+   "pts": 3,
+   "what": "PC / Mac build: same files, offline first, smaller",
+   "done": null
+  },
+  {
+   "id": "O21",
+   "area": "Platforms",
+   "pts": 5,
+   "what": "Sign-in that works everywhere, one account across devices",
+   "done": null
+  },
+  {
+   "id": "O22",
+   "area": "Platforms",
+   "pts": 8,
+   "what": "Switch: engine and data run without a browser; a study with a price",
+   "done": null
+  },
+  {
+   "id": "O23",
+   "area": "Guard",
+   "pts": 2,
+   "what": "Budgets in the tests: weight, start time, calls; a release over budget stops",
+   "done": null
+  },
+  {
+   "id": "O24",
+   "area": "Guard",
+   "pts": 2,
+   "what": "Real-player numbers (needs the owner's 'apply it' for PERFTEL1-1)",
+   "done": null
+  }
+ ],
+ "measures": [
+  {
+   "name": "Script read at start",
+   "note": "only 36% of it runs in the first 9 seconds",
+   "start": 10.9,
+   "now": 10.9,
+   "target": 1.5,
+   "unit": "MB"
+  },
+  {
+   "name": "First download",
+   "note": "page, script, pictures, fonts (compressed)",
+   "start": 4.8,
+   "now": 4.8,
+   "target": 1.2,
+   "unit": "MB"
+  },
+  {
+   "name": "Download after an update",
+   "note": "one small change resends the whole script",
+   "start": 3.1,
+   "now": 3.1,
+   "target": 0.2,
+   "unit": "MB"
+  },
+  {
+   "name": "Server's typical answer",
+   "note": "the database is in Virginia, USA",
+   "start": 850,
+   "now": 850,
+   "target": 80,
+   "unit": "ms"
+  },
+  {
+   "name": "Server calls a visit",
+   "note": "estimate from the last 24 hours' log",
+   "start": 12,
+   "now": 12,
+   "target": 2,
+   "unit": ""
+  }
+ ],
+ "how": "Measured 2026-12-30 on batch-1023e 435b17747: script = characters of app + engine + inline (Chrome precise coverage, 390 px, 9 s; /tmp/cov.py); downloads = brotli 5 of the files loaded at start; server = Supabase edge_logs origin_time p50 over 24 h (region us-east-1); calls = 186 requests over 15 token refreshes."
+}
