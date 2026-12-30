@@ -21,9 +21,9 @@ function world(opts){
   const row = {data: Object.assign({}, opts.cloud || {}), updated_at: opts.cloudAt || new Date(Date.now() - 86400e3).toISOString()};
   const log = [];
   const from = ()=>{ const st = {}; const api = {
-    select(c){ st.op = 'select'; st.cols = c; return api; }, eq(){ return api; },
+    select(c){ st.op = 'select'; st.cols = c; return api; }, eq(){ return api; }, neq(k, v){ st.not = v; return api; }, then(res, rej){ return api.maybeSingle().then(res, rej); },
     maybeSingle: async ()=>{ await sleep(5); log.push('select'); if(opts.failRead) return {data: null, error: {message: 'network down', code: ''}};
-      if(!st.cols || st.cols === 'data, updated_at') return {data: JSON.parse(JSON.stringify(row)), error: null};
+      if(!st.cols || st.cols === 'data, updated_at') return {data: st.not && Date.parse(st.not) === Date.parse(row.updated_at) ? null : JSON.parse(JSON.stringify(row)), error: null};
       const out = {}; st.cols.split(',').forEach(c=>{ const m = /^(\w+):data->>(\w+)$/.exec(c.trim()); if(m) out[m[1]] = row.data[m[2]] == null ? null : row.data[m[2]]; });
       return {data: out, error: null}; },
     upsert(r){ return {then: (res, rej)=> sleep(5).then(()=>{ log.push('upsert'); row.data = JSON.parse(JSON.stringify(r.data)); row.updated_at = r.updated_at; return {error: null}; }).then(res, rej)}; } }; return api; };
@@ -38,7 +38,7 @@ function world(opts){
     // 2026-12-03 (TESTFIX24): PERSONAL2 adds the cosmetics, profile and stats keys to the save between the markers this cuts, with their merge rules
     BramblewoodCosmetics: require(path.join(ROOT, 'bramblewood-cosmetics.js'))};
   vm.runInNewContext(between('const PROGRESS_KEYS = [', 'const PROGRESS_LOCAL_AT_KEY').replace(/^const /gm, 'var ') + `\nvar PROGRESS_LOCAL_AT_KEY = 'bramblewood_progress_local_at';\n`
-    + ['progressSnapshot', 'snapshotHash', 'progressShrinkOk'].map(fnSrc).join('\n') + '\n' + between('// SAVE_GUARD_UI12:BEGIN', '// SAVE_GUARD_UI12:END') + '\n' + between('// SAVEFAST1_PROGRESS:BEGIN', '// SAVEFAST1_PROGRESS:END') + `\nvar PROGRESS_SHRINK_OK_KEY = 'bw_progress_shrink_ok';\n`
+    + ['progressSnapshot', 'snapshotHash', 'progressShrinkOk'].map(fnSrc).join('\n') + '\n' + between('// SAVE_GUARD_UI12:BEGIN', '// SAVE_GUARD_UI12:END') + '\n' + between('// SAVEFAST1_PROGRESS:BEGIN', '// SAVEFAST1_PROGRESS:END') + '\n' + between('// CLOUD_READS:BEGIN', '// CLOUD_READS:END') + `\nvar PROGRESS_SHRINK_OK_KEY = 'bw_progress_shrink_ok';\n`
     + fnSrc('livePullProgress') + '\n' + fnSrc('livePushProgress') + '\nthis.$ = {progressUnionCloud, livePullProgress, livePushProgress, PROGRESS_KEYS};', ctx);
   return {ctx, ls, row, log, $: ctx.$};
 }

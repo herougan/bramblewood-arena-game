@@ -146,7 +146,7 @@ ok(marketBlock.length > 500, '2. the SECREV3_MARKET block is there');
     vm.createContext(ctx);
     vm.runInContext(`var cloudUserId = ${JSON.stringify(uid)}, cloudCopiesColumn = null, myCardCopies = ${JSON.stringify(copies)}, myCardLevels = {},
       myUnlockedCardIds = new Set(${JSON.stringify(Object.keys(copies))}), myDecks = [], activeDeckId = null, myDeckCounts = {}, deckDirty = false, matchState = null, currentTab = 'home';\n`
-      + LINES + '\n' + refine + '\n' + nf + '\n' + net1 + '\n' + sync2 + '\n' + FNS.map(f=> fnSrc(f)).join('\n') + '\n' + GRANT + '\n' + MARKET_SRC, ctx);
+      + LINES + '\n' + refine + '\n' + nf + '\n' + net1 + '\n' + sync2 + '\n' + between('// CLOUD_READS:BEGIN', '// CLOUD_READS:END') + '\n' + FNS.map(f=> fnSrc(f)).join('\n') + '\n' + GRANT + '\n' + MARKET_SRC, ctx);
     ctx.ensureCopyModel(); ctx.copyModelSyncAll();
     return {ctx, pull: ()=> ctx.cloudPullState(), push: ()=> ctx.cloudPushCardLevels(), uids: (id)=> (ctx.myCardCopies[id || 'x'] || []).map(c=> c.uid).sort().join(','), n: (id)=> (ctx.myCardCopies[id || 'x'] || []).length,
       held: ()=> JSON.parse(ctx.localStorage.getItem('bramblewood_pitch_held_v1') || '[]').map(h=> h.id).join(','),

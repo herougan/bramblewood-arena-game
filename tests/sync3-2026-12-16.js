@@ -108,12 +108,12 @@ function world(opts){
   const sameTs = (a, b)=> Date.parse(a) === Date.parse(b);
   const q = ()=>{ const st = {f: {}};
     const api = {
-      select(c){ if(st.op === 'update') st.ret = c; else { st.op = 'select'; st.cols = c; } return api; }, eq(k, v){ st.f[k] = v; return api; },
+      select(c){ if(st.op === 'update') st.ret = c; else { st.op = 'select'; st.cols = c; } return api; }, eq(k, v){ st.f[k] = v; return api; }, neq(k, v){ st.not = v; return api; },
       maybeSingle(){ return api; }, upsert(r){ st.op = 'upsert'; st.row = r; return api; }, update(r){ st.op = 'update'; st.row = r; return api; },
       then(res, rej){ return go().then(res, rej); } };
     async function go(){
       await sleep(2); const e = {who: opts.name, op: st.op}; log.push(e);
-      if(st.op === 'select'){ const r = srv.row; if(!r) return {data: null, error: null};
+      if(st.op === 'select'){ const r = srv.row; if(!r || (st.not && sameTs(r.updated_at, st.not))) return {data: null, error: null};
         if(st.cols === 'updated_at') return {data: {updated_at: r.updated_at}, error: null};
         if(st.cols === 'data, updated_at') return {data: clone(r), error: null};
         const out = {}; st.cols.split(',').forEach(c=>{ const m = /^(\w+):data->>(\w+)$/.exec(c.trim()); if(m) out[m[1]] = r.data[m[2]] == null ? null : r.data[m[2]]; }); return {data: out, error: null}; }
@@ -132,6 +132,7 @@ function world(opts){
   const code = STAMINA.replace(/^const /gm, 'var ') + '\n' + REGION.replace(/^const /gm, 'var ') + `\nvar PROGRESS_LOCAL_AT_KEY = 'bramblewood_progress_local_at';\n`
     + ['progressSnapshot', 'snapshotHash'].map(fnSrc).join('\n') + '\n' + between('// SAVE_GUARD_UI12:BEGIN', '// SAVE_GUARD_UI12:END') + '\n' + between('// SAVEFAST1_PROGRESS:BEGIN', '// SAVEFAST1_PROGRESS:END')
     + `\nvar PROGRESS_SHRINK_OK_KEY = 'bw_progress_shrink_ok';\n` + ['progressShrinkOk', 'rpcMissing', 'livePullProgress', 'livePushProgress'].map(fnSrc).join('\n')
+    + '\nvar cloudCopiesColumn = null, cloudOwnProfileRead = null;\n' + between('// CLOUD_READS:BEGIN', '// CLOUD_READS:END')
     + '\nthis.$ = {progressScore, livePullProgress, livePushProgress, PROGRESS_KEYS, PROGRESS_MERGE_KEYS, merge: typeof SYNC3_MERGE !== "undefined" ? SYNC3_MERGE : {}, saveChanged: expeditionSaveChanged};';
   vm.runInNewContext(code, ctx);
   return {ctx, ls, srv, log, reloads, $: ctx.$, name: opts.name};

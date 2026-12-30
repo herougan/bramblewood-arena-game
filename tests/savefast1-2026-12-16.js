@@ -122,15 +122,15 @@ function world(opts){
   const sameTs = (a, b)=> Date.parse(a) === Date.parse(b);
   const q = ()=>{ const st = {f: {}};
     const api = {
-      select(c){ if(st.op === 'update') st.ret = c; else { st.op = 'select'; st.cols = c; } return api; }, eq(k, v){ st.f[k] = v; return api; },
+      select(c){ if(st.op === 'update') st.ret = c; else { st.op = 'select'; st.cols = c; } return api; }, eq(k, v){ st.f[k] = v; return api; }, neq(k, v){ st.not = v; return api; },
       maybeSingle(){ return api; }, upsert(r){ st.op = 'upsert'; st.row = r; return api; }, update(r){ st.op = 'update'; st.row = r; return api; },
       then(res, rej){ return go().then(res, rej); } };
     async function go(){
       await sleep(opts.delay || 3);
-      const e = {op: st.op, cols: st.cols}; log.push(e);
+      const e = {op: st.op, cols: st.cols, not: st.not}; log.push(e);
       if(st.op === 'select'){
         if(opts.failRead) return {data: null, error: {message: 'network down', code: ''}};
-        const r = srv.row; if(!r) return {data: null, error: null};
+        const r = srv.row; if(!r || (st.not && sameTs(r.updated_at, st.not))) return {data: null, error: null};
         if(st.cols === 'updated_at') return {data: {updated_at: r.updated_at}, error: null};
         if(st.cols === 'data, updated_at') return {data: clone(r), error: null};
         const out = {}; st.cols.split(',').forEach(c=>{ const m = /^(\w+):data->>(\w+)$/.exec(c.trim()); if(m) out[m[1]] = r.data[m[2]] == null ? null : r.data[m[2]]; }); return {data: out, error: null};
@@ -160,11 +160,12 @@ function world(opts){
   const code = between('const PROGRESS_KEYS = [', 'const PROGRESS_LOCAL_AT_KEY').replace(/^const /gm, 'var ') + `\nvar PROGRESS_LOCAL_AT_KEY = 'bramblewood_progress_local_at';\n`
     + ['progressSnapshot', 'snapshotHash'].map(fnSrc).join('\n') + '\n' + between('// SAVE_GUARD_UI12:BEGIN', '// SAVE_GUARD_UI12:END') + '\n' + between('// SAVEFAST1_PROGRESS:BEGIN', '// SAVEFAST1_PROGRESS:END')
     + `\nvar PROGRESS_SHRINK_OK_KEY = 'bw_progress_shrink_ok';\n` + ['progressShrinkOk', 'rpcMissing', 'livePullProgress', 'livePushProgress'].map(fnSrc).join('\n')
+    + '\nvar cloudCopiesColumn = null, cloudOwnProfileRead = null;\n' + between('// CLOUD_READS:BEGIN', '// CLOUD_READS:END')
     + '\nthis.$ = {progressScore, livePullProgress, livePushProgress, mark: typeof sf1ProgressMarkOf === "function" ? sf1ProgressMarkOf : ()=> null, patchMissing: ()=> typeof sf1PatchMissing !== "undefined" && sf1PatchMissing};';
   run(code, ctx);
   return {ctx, ls, srv, log, $: ctx.$ || {}};
 }
-const ops = w=> w.log.map(e=> e.op === 'select' ? 'select(' + (e.cols === 'updated_at' || e.cols === 'data, updated_at' ? e.cols : 'merge-keys') + ')' : e.op + (e.cond ? '(cond)' : '')).join(' ');
+const ops = w=> w.log.map(e=> e.op === 'select' ? (e.not ? 'if moved: ' : '') + 'select(' + (e.cols === 'updated_at' || e.cols === 'data, updated_at' ? e.cols : 'merge-keys') + ')' : e.op + (e.cond ? '(cond)' : '')).join(' ');
 const BIG = {bramblewood_conquest_progress_v1: cq(6), bramblewood_arena_seen: JSON.stringify(Array.from({length: 400}, (_, i)=> 'card-' + i)),
   bramblewood_recent_opponents_v1: JSON.stringify(Array.from({length: 200}, (_, i)=> ({n: 'opp' + i}))), bramblewood_player_xp_v1: JSON.stringify({xp: 500}), bramblewood_quests_v1: '{"q":1}'};
 {
@@ -177,15 +178,15 @@ const BIG = {bramblewood_conquest_progress_v1: cq(6), bramblewood_arena_seen: JS
   w.log.length = 0; w.ls.setItem('bramblewood_quests_v1', '{"q":2}'); w.ls.setItem('bramblewood_player_xp_v1', JSON.stringify({xp: 600}));
   w.$.livePushProgress(false); await sleep(40);
   const r1 = w.log[0] || {};
-  ok(w.log.length === 1 && r1.op === 'rpc:progress_patch_v2' && r1.set.sort().join() === 'bramblewood_player_xp_v1,bramblewood_quests_v1', '3b. a push is one request with only the changed keys (' + ops(w) + ' ' + (r1.set || []).join() + ')');
+  ok(w.log.length === 1 && r1.op === 'rpc:progress_patch_v2' && r1.set.sort().join() === 'bramblewood_player_xp_v1,bramblewood_quests_v1,bw_saves_v1', '3b. a push is one request with only the changed keys (' + ops(w) + ' ' + (r1.set || []).join() + ')');
   ok(r1.bytes < JSON.stringify(BIG).length / 4, `3b. the request carries ${r1.bytes} bytes of a ${JSON.stringify(BIG).length}-byte blob`);
   ok(srv.row.data.bramblewood_quests_v1 === '{"q":2}' && srv.row.data.bramblewood_arena_seen === BIG.bramblewood_arena_seen && Date.parse(w.$.mark('u1').at) === Date.parse(srv.row.updated_at), '3b. the cloud holds the whole new blob; the mark moved with it');
   // c. a reload, nothing changed: updated_at only, nothing sent
-  w = world({ls, srv}); ok(await w.$.livePullProgress() === true && ops(w) === 'select(updated_at)', '3c. a reload reads only updated_at (' + ops(w) + ')');
+  w = world({ls, srv}); ok(await w.$.livePullProgress() === true && ops(w) === 'if moved: select(data, updated_at)' && w.log[0].not === w.$.mark('u1').at, '3c. a reload asks for the blob only if it moved: no row comes back (' + ops(w) + ')');
   await sleep(30); ok(w.log.length === 1 && w.ctx.LiveData.progressPushedHash, '3c. an unchanged blob is not sent again');
   // d. a reload with a change made offline: one conditional patch of the changed key (2026-12-31, OPT2: the mark knows every key's print; before, the whole blob went up)
   ls.setItem('bramblewood_quests_v1', '{"q":3}'); w = world({ls, srv}); await w.$.livePullProgress(); await sleep(40);
-  ok(ops(w) === 'select(updated_at) rpc:progress_patch_v2' && w.log[1].set.join() === 'bramblewood_quests_v1' && w.log[1].bytes < 400 && srv.row.data.bramblewood_quests_v1 === '{"q":3}', '3d. a change made since: read updated_at, then only the changed key goes up (' + ops(w) + ')');
+  ok(ops(w) === 'if moved: select(data, updated_at) rpc:progress_patch_v2' && w.log[1].set.join() === 'bramblewood_quests_v1,bw_saves_v1' && w.log[1].bytes < 400 && srv.row.data.bramblewood_quests_v1 === '{"q":3}', '3d. a change made since: one read that brings nothing back, then only the changed key goes up (' + ops(w) + ')');
   // e. another device wrote meanwhile: no write lands on the moved row; the full path keeps the other device's seen cards
   srv.row = {data: Object.assign(clone(srv.row.data), {bramblewood_arena_seen: JSON.stringify(JSON.parse(BIG.bramblewood_arena_seen).concat(['phone-card']))}), updated_at: '2026-12-16T09:00:00.123456+00:00'};
   ls.setItem('bramblewood_arena_seen', JSON.stringify(JSON.parse(BIG.bramblewood_arena_seen).concat(['desk-card'])));
@@ -196,14 +197,14 @@ const BIG = {bramblewood_conquest_progress_v1: cq(6), bramblewood_arena_seen: JS
   // f. the other device is richer; this one reloads: the row moved, so the whole blob is read and the richer cloud wins
   srv.row = {data: Object.assign(clone(srv.row.data), {bramblewood_conquest_progress_v1: cq(9)}), updated_at: '2026-12-16T10:00:00.000001+00:00'};
   w = world({ls, srv}); await w.$.livePullProgress();
-  ok(ops(w) === 'select(updated_at) select(data, updated_at)' && JSON.parse(ls.getItem('bramblewood_conquest_progress_v1')).completed.length === 9, '3f. a moved row: the whole blob is read and the richer cloud is loaded (' + ops(w) + ')');
+  ok(ops(w) === 'if moved: select(data, updated_at)' && JSON.parse(ls.getItem('bramblewood_conquest_progress_v1')).completed.length === 9, '3f. a moved row: that one request brings the whole blob and the richer cloud is loaded (' + ops(w) + ')');
 }
 {
   // g. the save guard: this device holds less than the mark (a wiped or rolled-back save): the blob is read and pulled, never pushed over
   const ls = fakeStorage(), srv = {row: {data: clone(BIG), updated_at: '2026-12-10T01:02:03.456789+00:00'}};
   let w = world({ls, srv}); await w.$.livePullProgress(); await sleep(20);
   ls.setItem('bramblewood_conquest_progress_v1', cq(1)); w = world({ls, srv}); await w.$.livePullProgress(); await sleep(40);
-  ok(ops(w).startsWith('select(updated_at)') === false && ops(w).startsWith('select(data, updated_at)') && JSON.parse(ls.getItem('bramblewood_conquest_progress_v1')).completed.length === 6 && !w.log.some(e=> e.op !== 'select'),
+  ok(ops(w).startsWith('select(data, updated_at)') && JSON.parse(ls.getItem('bramblewood_conquest_progress_v1')).completed.length === 6 && !w.log.some(e=> e.op !== 'select'),
     '3g. less here than the mark: the whole blob is read and pulled; nothing goes up (' + ops(w) + ')');
   // h. a lower score than the cloud's never goes up, mark or not
   ls.setItem('bramblewood_conquest_progress_v1', cq(2)); w.log.length = 0; w.$.livePushProgress(true); await sleep(30);

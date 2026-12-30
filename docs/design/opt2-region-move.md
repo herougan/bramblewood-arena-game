@@ -53,4 +53,4 @@ Why now: 5 accounts (all Google, no password), 4 profiles, 1,024 card rows, 25 d
 | A cached page | None: the page itself is never cached without asking (`no-cache`) |
 
 ## Afterwards
-Security and speed advisors on the new project; the day's log against section 1 of `opt2-2026-12-30.md` (target: p50 under 80 ms); then waiting SQL (`start_up_v1`, RANK2) is applied to the new project only. Every later "apply it" means the new project.
+Security and speed advisors on the new project; the day's log against section 1 of `opt2-2026-12-30.md` (target: p50 under 80 ms); then waiting SQL (RANK2, the wallet's operations) is applied to the new project only. Every later "apply it" means the new project.

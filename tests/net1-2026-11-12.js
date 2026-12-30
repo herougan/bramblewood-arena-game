@@ -63,7 +63,7 @@ function fakeDb(tables, opts){
   ok(B.plan(cache, many, 'B1', now) === null, `1. more than ${B.MAX} changes: read everything`);
   ok(B.slim({id: 'a', data: {}, deleted: false, deleted_snapshot: {big: 1}, updated_at: 't'}).deleted_snapshot === null && B.slim({id: 'a', deleted: true, deleted_snapshot: {s: 1}}).deleted_snapshot.s === 1,
     '1. a live row is kept without its snapshot; a deleted row keeps it (the Deleted tab restores from it)');
-  ok(B.POLL === 5 * 60e3, '1. players poll every 5 minutes');
+  ok(B.POLL === 15 * 60e3, '1. players poll every 15 minutes (OPT2 2026-12-31; was 5)');
 
   // the load against a fake table
   const table = Array.from({length: 30}, (_, i)=> ({id: i < 5 ? '__cfg:map-layout:m' + i : 'card-' + i, data: {v: i}, deleted: i === 7, deleted_snapshot: {snap: i}, updated_at: '2026-11-0' + (1 + i % 9) + 'T00:00:00Z'}));
@@ -94,10 +94,10 @@ function fakeDb(tables, opts){
   })().catch(e=>{ ok(false, '1. load threw ' + e.stack); });
 
   const poll = fnSrc('pollCloudOverrides'), load = fnSrc('loadCloudCardOverrides');
-  ok(/if\(!cloudCardAdmin && Date\.now\(\) - net1OvrPolledAt < NET1_OVR_POLL_PLAYER_MS\) return;/.test(poll) && /document\.hidden/.test(poll), '1. the poll: hidden tab never, players every 5 minutes, admins every 30 s');
+  ok(/if\(!cloudCardAdmin && Date\.now\(\) - net1OvrPolledAt < NET1_OVR_POLL_PLAYER_MS\) return;/.test(poll) && /document\.hidden/.test(poll), '1. the poll: hidden tab never, players every 15 minutes, admins every 2');
   ok(/net1OvrCacheWrite\(data, 0, true\)/.test(poll), '1. a poll keeps this device\'s copy up to date');
   ok(/await net1OvrLoadRows\(\)/.test(load) && !/from\('card_overrides'\)/.test(load), '1. the load goes through the copy');
-  ok(/bwLoop\(pollCloudOverrides, 30000, \(\)=> cloudCardAdmin, 60000\)/.test(src), '1. the 30 s timer is kept for admins only (POLL1 2026-11-18: through bwLoop, none while hidden)');
+  ok(/bwLoop\(pollCloudOverrides, 120000, \(\)=> cloudCardAdmin, 60000\)/.test(src), '1. the 2 minute timer (OPT2 2026-12-31; was 30 s) is for admins only (POLL1 2026-11-18: through bwLoop, none while hidden)');
 }
 
 // ======================================================================= 2. raid bars
@@ -178,10 +178,10 @@ function fakeDb(tables, opts){
 // ======================================================================= 4. social
 {
   ok(!/channel\('bw-online'/.test(src) && !/\.track\(\{at:/.test(src), '4. no global presence channel (its messages grew with the square of the players online)');
-  const init = fnSrc('socialInit');
+  const init = fnSrc('socialInit') + fnSrc('socialLive');
   ok(/channel\('bw-me-'\+cloudUserId\)/.test(init) && (init.match(/\.on\('postgres_changes'/g) || []).length === 5 && !/bw-invites-/.test(init) && !/bw-friends-/.test(init), '4. one channel carries friend requests and invites (5 listeners)');
-  ok(/document\.hidden\) return; Social\.beatAt = Date\.now\(\)/.test(init) && /bwLoop\(beat, 120000\)/.test(init), '4. the heartbeat only while the game is on screen, every 2 minutes');
-  ok(/Social\.beat\(\)/.test(src) && /Date\.now\(\) - \(Social\.beatAt \|\| 0\) >= 120000/.test(src), '4. coming back to the tab sends a heartbeat when one is due');
+  ok(/document\.hidden \|\| cloudLooking/.test(fnSrc('cloudLook')) && /bwLoop\(\(\)=>\{ cloudLook\(60000\);[^\n]*\}, 240000\)/.test(init), '4. the heartbeat only while the game is on screen, every 4 minutes (OPT2 2026-12-31: cloudLook)');
+  ok(/return cloudLook\(\);/.test(fnSrc('deckSyncOnWake')), '4. coming back to the tab sends one');
   const S = {UI17_ONLINE_MIN: 5}; vm.runInNewContext(fnSrc('net1OnlineFromSeen') + '\nthis.f = net1OnlineFromSeen;', S);
   const now = Date.parse('2026-11-12T10:00:00Z');
   const on = S.f([{id: 'a', last_seen_at: '2026-11-12T09:56:00Z'}, {id: 'b', last_seen_at: '2026-11-12T09:54:00Z'}, {id: 'c', last_seen_at: null}, null], now);

@@ -97,10 +97,10 @@ function makeDevice(cloud, o){
   // o.fromStorage: a reload (copies and unlocks as this storage holds them); o.storage: a second tab or the same device again
   const stored = k=> JSON.parse(ctx.localStorage.getItem(k) || 'null');
   const copies0 = o.fromStorage ? (stored('bramblewood_arena_card_copies') || {}) : (o.copies || {}), unlocked0 = o.fromStorage ? (stored('bramblewood_arena_unlocked') || []) : Object.keys(o.copies || {});
-  const pre = `var cloudUserId = ${JSON.stringify(o.uid || 'acct')}, cloudCopiesColumn = null, myCardCopies = ${JSON.stringify(copies0)}, myCardLevels = {},
+  const pre = `var cloudUserId = ${JSON.stringify(o.uid || 'acct')}, cloudCopiesColumn = null, cloudOwnProfileRead = null, myCardCopies = ${JSON.stringify(copies0)}, myCardLevels = {},
     myUnlockedCardIds = new Set(${JSON.stringify(unlocked0)}), myDecks = ${JSON.stringify(o.decks || [])}, activeDeckId = ${JSON.stringify(((o.decks || [])[0] || {}).id || null)},
     myDeckCounts = ${JSON.stringify(((o.decks || [])[0] || {}).counts || {})}, deckDirty = false, matchState = null, currentTab = 'home';`;
-  vm.runInContext(pre + '\n' + LINES + '\n' + refine + '\n' + nf + '\n' + net1 + '\n' + sync2 + '\n' + FNS.map(fnSrc).join('\n'), ctx);
+  vm.runInContext(pre + '\n' + LINES + '\n' + refine + '\n' + nf + '\n' + net1 + '\n' + sync2 + '\n' + between('// CLOUD_READS:BEGIN', '// CLOUD_READS:END') + '\n' + FNS.map(fnSrc).join('\n'), ctx);
   ctx.ensureCopyModel(); ctx.copyModelSyncAll(); ctx.migrateCardCopiesFromUnlocks(); // as the page does at load
   const d = {ctx, cloud,
     pull: ()=> ctx.cloudPullState(), push: ()=> ctx.cloudPushCardLevels(),
