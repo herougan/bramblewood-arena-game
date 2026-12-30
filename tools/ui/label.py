@@ -5,10 +5,10 @@
     python3 tools/ui/label.py find <page> <390|1366> [text]                                                            # which selectors are on a shot
 `shoot` saves each page's picture and its HTML with every visible box (data-r), so names can be added or moved in tools/ui/label_pages.py and
 drawn again without the browser. The build must be current; this never builds. Pages, codes, names: label_pages.py. Say "Map, number 7"."""
-import argparse, asyncio, json, os, sys
+import argparse, asyncio, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); TOOLS = os.path.dirname(HERE); ROOT = os.path.dirname(TOOLS)
 sys.path += [HERE, TOOLS]
-from label_pages import pages
+from label_pages import pages, say
 
 RAW = os.environ.get('LABEL_RAW', '/home/claude/out/designs5/raw')
 BOXED = """()=>{ const all = [...document.querySelectorAll('body, body *')], put = []; for(const e of all){ const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
@@ -39,7 +39,11 @@ async def shoot(names, rev, raw):
                             except Exception as e: errs.append('step: ' + str(e)[:240])
                     await pg.wait_for_timeout(s.get('wait', 1500))
                     await pg.evaluate("document.querySelectorAll('.toast, .coach-tip, .coach-shield, .fxv-dp" + ('' if s.get('keepDock') else ', #dialogueDock') + "').forEach(t=> t.remove())")
-                    open(base + '.html', 'w').write(await pg.evaluate(BOXED)); await pg.screenshot(path=base + '.png', timeout=120000, animations='disabled')
+                    for _ in range(6):  # the boxes and the picture must show the same layout: take both, and again while something still moves
+                        dom = await pg.evaluate(BOXED); await pg.screenshot(path=base + '.png', timeout=120000, animations='disabled'); again = await pg.evaluate(BOXED); rects = lambda h: re.findall(r'data-r="([^"]*)"', h)[:400]
+                        if rects(dom) == rects(again): break
+                        await pg.wait_for_timeout(900)
+                    open(base + '.html', 'w').write(again)
                     json.dump({'w': w, 'h': h, 'dpr': dpr}, open(base + '.json', 'w'))
                 except Exception as e: errs.append('SHOT: ' + str(e)[:300]); bad += 1
                 print(s['key'], w, 'ERRORS: ' + ' | '.join(errs[:3]) if errs else 'ok', flush=True); await ctx.close()
@@ -97,12 +101,12 @@ def sheet(raw, out, s):
     desk, db = pinned(raw, s, 1366, W - PW - 3 * GAP, 15); phone, pb = pinned(raw, s, 390, PW, 17)
     rows = legend_rows(s, db, pb); top = 100; probe = ImageDraw.Draw(Image.new('RGB', (1, 1))); nf, tf = font(20, True), font(19)
     cols = 2; cw = (desk.width - GAP) // cols; laid = [(n, G.wrap(probe, a, nf, cw - 56), G.wrap(probe, b, tf, cw - 56)) for n, a, b in rows]
-    hs = [26 * len(a) + 24 * len(b) + 14 for _, a, b in laid]; half = 0
+    hs = [max(46, 26 * len(a) + 24 * len(b)) + 14 for _, a, b in laid]; half = 0
     while half < len(hs) and sum(hs[:half + 1]) <= sum(hs) / 2 + 30: half += 1
     ly = top + desk.height + 20; H = max(top + phone.height, ly + max(sum(hs[:half] or [0]), sum(hs[half:] or [0]))) + GAP
     im = Image.new('RGB', (W, H), BG); d = ImageDraw.Draw(im)
     d.text((GAP, 18), s['title'], font=font(38, True), fill=INK)
-    d.text((GAP, 66), f"Say \"{s['code'].capitalize()}, number {rows[0][0] if rows else 1}\". Left: PC. Right: phone. The same number is the same thing.", font=font(20), fill=MUTED)
+    d.text((GAP, 66), f"Say \"{say(s)}, number {rows[0][0] if rows else 1}\". Left: PC. Right: phone. The same number is the same thing.", font=font(20), fill=MUTED)
     im.paste(desk, (GAP, top)); im.paste(phone, (desk.width + 2 * GAP, top))
     for c, part in enumerate((laid[:half], laid[half:])):
         x, y = GAP + c * (cw + GAP), ly
@@ -110,7 +114,7 @@ def sheet(raw, out, s):
             d.ellipse([x, y, x + 40, y + 40], fill=PIN); d.text((x + 20, y + 20), str(n), font=font(20, True), fill=WHITE, anchor='mm'); yy = y
             for t in a: d.text((x + 52, yy), t, font=nf, fill=INK); yy += 26
             for t in b: d.text((x + 52, yy), t, font=tf, fill=MUTED); yy += 24
-            y += 26 * len(a) + 24 * len(b) + 14
+            y += max(46, 26 * len(a) + 24 * len(b)) + 14
     os.makedirs(out, exist_ok=True); path = os.path.join(out, f"label-{s['key']}.webp")
     for q in (88, 80, 72, 62):
         im.save(path, quality=q, method=6)

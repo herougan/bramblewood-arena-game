@@ -3,7 +3,7 @@
     python3 tools/ui/designs5/boards.py build                                               # HTML and canvas files (no browser)
     bash tools/pipeline/locked.sh --class ui python3 tools/ui/designs5/boards.py render [board ...]   # WebP into docs/design/designs5
 Canvas folder: $R5CANVAS (default /home/claude/r5canvas/project): canvas.json, *.dc.html, img-designs5/. Nothing here publishes."""
-import html, json, os, shutil, sys
+import hashlib, html, json, os, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); UI = os.path.dirname(HERE); ROOT = os.path.dirname(os.path.dirname(UI))
 sys.path += [HERE, UI, os.path.dirname(UI)]
 import cards as K, label as L
@@ -18,12 +18,13 @@ CSS = """body{margin:0;background:#efe7d6}.sheet{box-sizing:border-box;position:
 .pin{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:13px;background:#c41470;color:#fff;font:800 14px/1 Nunito,sans-serif;flex:none}.leg{display:grid;gap:7px;margin:12px 0 0;padding:0;list-style:none}.leg li{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.35}
 .tag{display:inline-block;background:#e6d9ba;border-radius:4px;padding:1px 7px;font-size:14px;font-weight:700}"""
 FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@600;700;800&amp;family=Caveat:wght@700&amp;display=swap">'
+MARKS = {}  # board -> what it was made of, so a measured height is used only for the same board
 BOARDS = []  # (file key, title, canvas page, w, h, css, body)
-def add(key, title, page, w, css, body, h=None): BOARDS.append(dict(key=key, title=title, page=page, w=w, h=h, css=css, body=body))
+def add(key, title, page, w, css, body, h=None, est=1700): BOARDS.append(dict(key=key, title=title, page=page, w=w, h=h, css=css, body=body, est=est))  # est: the height until the board is rendered again
 
 # ---- 1. twenty cards
 CARDCSS = K.CSS + """.dz{display:grid;grid-template-columns:330px 1fr;gap:28px;padding:22px 0 26px;border-top:2px solid #d9cba6}.dz h2 b{color:#c41470;margin-right:8px}.dz .t p{margin:0 0 8px;font-size:15px}.dz .t b{font-weight:800}
-.dz .fs{display:flex;gap:22px;align-items:flex-start;background:#4a3a2a;border-radius:8px;padding:20px 22px 24px}.dz .sm{display:grid;gap:22px 16px;grid-template-columns:repeat(3,120px);justify-items:start;align-content:start;margin-left:8px}.pick{background:#f4b73c;color:#2a1804;border-radius:4px;padding:2px 9px;font:800 15px/1.3 Nunito;margin-left:8px;vertical-align:3px}
+.dz .fs,.pk .fs{display:flex;gap:22px;align-items:flex-start;background:#4a3a2a;border-radius:8px;padding:20px 22px 24px}.dz .sm{display:grid;gap:22px 16px;grid-template-columns:repeat(3,120px);justify-items:start;align-content:start;margin-left:8px}.pick{background:#f4b73c;color:#2a1804;border-radius:4px;padding:2px 9px;font:800 15px/1.3 Nunito;margin-left:8px;vertical-align:3px}
 .num{display:flex;gap:6px;flex-wrap:wrap}.num span{background:#e6d9ba;border-radius:4px;padding:2px 7px;font-size:14px;font-weight:700}"""
 SURE = {'read': 'source read', 'search': 'search extract', 'earlier': 'checked earlier', 'memory': 'from memory, not checked', 'ours': 'our own game'}
 def dz(i, d):
@@ -36,14 +37,28 @@ def dz(i, d):
 def cardboards():
     for n in range(5):
         part = list(enumerate(K.D, 1))[n * 4:n * 4 + 4]
-        add(f'cards-{n + 1}', f'Card designs {part[0][0]} to {part[-1][0]}', 'cards', 1680, CARDCSS, f"""<h1>Card designs {part[0][0]} to {part[-1][0]}</h1><p class="lead">The same three real cards each time: Green Sea Turtle (skills, a cost, a wait), River Otter (plain), Riverworks Bastion (a building). 240, 120 and 64 px.</p>""" + ''.join(dz(i, d) for i, d in part))
+        add(f'cards-{n + 1}', f'Card designs {part[0][0]} to {part[-1][0]}', 'cards', 1680, CARDCSS, f"""<h1>Card designs {part[0][0]} to {part[-1][0]}</h1><p class="lead">The same three real cards at 240, 120 and 64 px: one with skills and a cost, one plain, one building. Rarity colour is left out on purpose.</p>""" + ''.join(dz(i, d) for i, d in part), est=1760)
     cell = lambda i, d: f'<div class="gc"><div class="gh"><b>{i}</b> {esc(d["name"])}{" ★" if d["key"] in N.PICKS else ""}</div><div class="gr">{"".join(K.face(d, c, 120) for c in K.CARDS)}</div><div class="gr">{"".join(K.face(d, c, 64) for c in K.CARDS)}</div></div>'
     today = '<div class="gc now"><div class="gh">Today, in the game</div><img src="img-designs5/today-120.webp" alt="Today\'s card face at 120 and 64 px" style="width:394px;display:block"></div>'
-    add('cards-0', 'All twenty at playing size', 'cards', 1760, CARDCSS + '.gg{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 20px}.gc{background:#4a3a2a;border-radius:8px;padding:12px 14px 18px;color:#fff6e4}.gc.now{background:#2f4a2c}.gh{font:800 18px/1.3 "Baloo 2";margin-bottom:10px}.gh b{color:#ffb3d6}.gr{display:flex;gap:16px;margin-bottom:16px}', f"""<h1>All twenty at playing size</h1><p class="lead">120 px is a list or your hand on a PC, 64 px is a phone's board. Look from a step away: which numbers can you still read? ★ marks my three picks.</p><div class="gg">{today if os.path.exists(os.path.join(IMG, 'today-120.webp')) else ''}{''.join(cell(i, d) for i, d in enumerate(K.D, 1))}</div>""")
+    add('cards-0', 'All twenty at playing size', 'cards', 1880, CARDCSS + '.gg{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 20px}.gc{background:#4a3a2a;border-radius:8px;padding:12px 14px 18px;color:#fff6e4}.gc.now{background:#2f4a2c}.gh{font:800 18px/1.3 "Baloo 2";margin-bottom:10px}.gh b{color:#ffb3d6}.gr{display:flex;gap:16px;margin-bottom:16px}.gr:last-child{margin:0}', f"""<h1>All twenty at playing size</h1><p class="lead">120 px is a list. 64 px is a hard test: a phone's board draws them at 75. Look from a step away: which numbers can you still read? ★ marks my three picks.</p><div class="gg">{today if os.path.exists(os.path.join(IMG, 'today-120.webp')) else ''}{''.join(cell(i, d) for i, d in enumerate(K.D, 1))}</div>""", est=2200)
+
+def pickboard():
+    from PIL import Image
+    src = os.path.join(RAW, 'fight-390.png')
+    if not os.path.exists(src): return
+    Image.open(src).convert('RGB').crop((158, 800, 630, 1032)).save(os.path.join(IMG, 'today-board.webp'), quality=92, method=6)
+    mini = lambda d, c: K.face(d, c, 64).replace('--w:64', '--w:75'); rows = ''
+    for d in sorted((d for d in K.D if d['key'] in N.PICKS), key=lambda d: N.PICKS[d['key']][0]):
+        n, why = N.PICKS[d['key']]; t, o, b = K.CARDS
+        rows += f"""<div class="pk"><div><h2><b>Pick {n}</b> {esc(d['name'])}</h2><p>{esc(why)}</p><p class="mut">Gives up: {esc(d['gives'])}</p></div><div class="fs">{K.face(d, t, 240)}<div class="two">{K.face(d, t, 120)}{K.face(d, K.HURT, 120)}</div><div class="four"><div>{mini(d, t)}{mini(d, K.HURT)}{mini(d, b)}</div><div class="cb">{mini(d, t)}{mini(d, K.HURT)}{mini(d, b)}</div></div></div></div>"""
+    add('cards-01', 'My three picks, in a fight', 'cards', 1500, CARDCSS + """.pk{display:grid;grid-template-columns:380px 1fr;gap:30px;border-top:2px solid #d9cba6;padding:22px 0 26px}.pk h2 b{color:#c41470;margin-right:6px}.pk p{margin:0 0 9px}.two{display:grid;gap:22px}.four{display:grid;gap:26px;align-content:start}.four>div{display:flex;gap:20px}.cb{filter:url(#deut)}.hd{display:grid;grid-template-columns:380px 1fr;gap:30px;margin-bottom:8px}.hd .c4{display:flex;padding-left:22px;font-weight:800;font-size:15px}.hd .c4 span:nth-child(1){width:262px}.hd .c4 span:nth-child(2){width:142px}.now{display:flex;gap:26px;align-items:flex-start;background:#4a3a2a;border-radius:8px;padding:20px 22px}.now img{width:236px;height:116px;display:block}""",
+        f"""<svg width="0" height="0" style="position:absolute"><filter id="deut"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.01182 0.04294 0.968881 0 0  0 0 0 1 0"/></filter></svg><h1>My three picks, in a fight</h1><p class="lead">Coral and green are back since today, but on the phone's board two things are still missing. The sword and the heart are gone there, and a number that a fight has changed turns white again, on a red or green chip.</p>
+<div class="pk"><div><h2>Today, on a phone</h2><p>Numbers about 9 px high. Health is white because these three are hurt. Without the colours only the place tells you which number is which.</p></div><div class="now"><div><img src="img-designs5/today-board.webp" alt="Three units on today's phone board"></div><div class="cb"><img src="img-designs5/today-board.webp" alt="The same three units as a colour-blind player sees them"></div></div></div>
+<div class="hd"><span></span><div class="c4"><span>Up close</span><span>In a list: new, then hurt</span><span>On a phone's board: new, hurt, a building. Below: the same for a colour-blind player (deuteranopia)</span></div></div>{rows}""", est=1680)
 
 # ---- 2. comparison boards
 WCSS = """.cmp{display:flex;gap:30px;align-items:flex-start}.col{flex:none}.scr{position:relative;background:#e3e1dc;border:3px solid #8d8a84;border-radius:12px;overflow:hidden}.scr.pc{border-radius:8px}.bx{position:absolute;background:#c6c3bc;border-radius:4px}.bx.main{background:#4b4944}.bx.art{background:repeating-linear-gradient(135deg,#cfccc5 0 10px,#d9d6cf 10px 20px)}.bx.in{background:none;display:grid;gap:3%}.bx.in i{background:#b9b6ae;border-radius:3px}.bx.list i{height:auto}
-.bx .pin{position:absolute;left:4px;top:4px}.bx.main .pin{left:50%;top:50%;transform:translate(-50%,-50%)}.ours{display:block;width:390px;border-radius:12px}.txt{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:32px;border-top:2px solid #d9cba6;margin-top:26px;padding-top:20px}.txt ul{margin:0;padding-left:20px}.txt li{margin-bottom:6px}.prop{background:#2f4a2c;color:#f6efd8;border-radius:8px;padding:14px 18px;font-size:17px}.prop h2{color:#f4b73c}.src{font-size:14px;margin-top:6px!important}.leg.two{grid-template-columns:1fr 1fr;width:390px}"""
+.bx .pin{position:absolute;left:4px;top:4px}.bx.main .pin{left:50%;top:50%;transform:translate(-50%,-50%)}.ours{display:block;width:390px;border-radius:12px}.right{flex:1;min-width:0}.right .cmp{align-items:flex-start}.txt{display:grid;grid-template-columns:1.35fr .8fr 1.05fr;gap:28px;border-top:2px solid #d9cba6;margin-top:26px;padding-top:20px}.txt ul{margin:0;padding-left:20px}.txt li{margin-bottom:6px}.prop{background:#2f4a2c;color:#f6efd8;border-radius:8px;padding:14px 18px;font-size:17px}.prop h2{color:#f4b73c}.src{font-size:14px;margin-top:6px!important}.leg.two{grid-template-columns:1fr 1fr;width:390px}"""
 def inner(kind):
     if kind[:3] == 'row': n = int(kind[3]); return f'grid-template-columns:repeat({n},1fr)', '<i></i>' * n
     if kind[:4] == 'grid': c, r = int(kind[4]), int(kind[5]); return f'grid-template-columns:repeat({c},1fr)', '<i></i>' * (c * r)
@@ -59,7 +74,8 @@ def wire(w):
     return f"""<div class="col" style="width:{ww}px"><h2>{esc(w['game'])}</h2><div class="scr {w['shape']}" style="width:{ww}px;height:{hh}px">{out}</div><p class="src mut">{esc(w['how'])} <a href="{esc(w['link'])}">Source</a></p><ul class="leg">{leg}</ul></div>"""
 def controls(key):
     """how many things you can tap on our phone screen, from the shot's own page"""
-    dom = L.soup(RAW, key, 390); seen = [e for e in dom.select('button, a[href], [role=button], input, select, summary, [data-defid]') if e.get('data-r')]
+    dom = L.soup(RAW, key, 390); dom = dom.select_one({'detail': '.card-detail-card', 'pack': '#packOpenOverlay', 'reward': '.winloss-card'}.get(key, 'body')) or dom  # an open window counts alone
+    seen = [e for e in dom.select('button, a[href], [role=button], input, select, summary, [data-defid]') if e.get('data-r')]
     return len([e for e in seen if not any(p in seen for p in e.parents)])
 def compare():
     P = {p['key']: p for p in pages()}
@@ -69,10 +85,11 @@ def compare():
         im, bx = L.pinned(RAW, s, 390, 780, 26); im.save(os.path.join(IMG, f'ours-{key}.webp'), quality=84, method=6)
         rows = [(i + 1, p[0]) for i, (p, b) in enumerate(zip(s['parts'], bx)) if b]
         leg = ''.join(f'<li><span class="pin">{i}</span><span>{esc(t)}</span></li>' for i, t in rows)
-        ours = f"""<div class="col" style="width:390px"><h2>Ours today: {esc(s['title'])}</h2><img class="ours" src="img-designs5/ours-{key}.webp" alt="Our {esc(s['title'])} on a phone with numbered pins"><p class="src mut">{controls(key)} things to tap on a phone. Say "{s['code'].capitalize()}, number {rows[0][0] if rows else 1}".</p><ul class="leg two">{leg}</ul></div>"""
-        body = f"""<h1>{esc(s['title'])}, beside other games</h1><p class="lead">Grey boxes are our own drawings of where things sit, with none of their pictures or words. The dark box is the one main action.</p><div class="cmp">{ours}{''.join(wire(w) for w in wires)}</div>
-<div class="txt"><div><h2>What they do that we don't</h2><ul>{''.join(f'<li>{esc(x)}</li>' for x in n['they'])}</ul></div><div><h2>Principle</h2><p>{esc(n['principle'])}</p></div><div class="prop"><h2>Proposal</h2><p>{esc(n['proposal'])}</p></div></div>"""
-        add(f'compare-{key}', f"{s['title']}, beside other games", 'compare', 1680 if len(wires) > 2 or sum(560 if w['shape'] == 'pc' else 300 for w in wires) > 700 else 1420, WCSS, body)
+        ours = f"""<div class="col" style="width:390px"><h2>Ours today</h2><img class="ours" src="img-designs5/ours-{key}.webp" alt="Our {esc(s['title'])} on a phone with numbered pins"><p class="src mut">{controls(key)} things to tap on a phone. Say "{L.say(s)}, number {rows[0][0] if rows else 1}".</p><ul class="leg two">{leg}</ul></div>"""
+        name = L.say(s); right = max(1010, sum((300 if w['shape'] == 'phone' else 560) + 30 for w in wires) - 30); rowsH = 330 + 844 + 34 * ((len(rows) + 1) // 2)
+        body = f"""<h1>{esc(name)}, beside other games</h1><p class="lead">Grey boxes are our own drawings of where things sit, with none of their pictures or words. The dark box is the one main action.</p><div class="cmp">{ours}<div class="right"><div class="cmp">{''.join(wire(w) for w in wires)}</div>
+<div class="txt"><div><h2>What they do that we don't</h2><ul>{''.join(f'<li>{esc(x)}</li>' for x in n['they'])}</ul></div><div><h2>Principle</h2><p>{esc(n['principle'])}</p></div><div class="prop"><h2>Proposal</h2><p>{esc(n['proposal'])}</p></div></div></div></div>"""
+        add(f'compare-{key}', f"{name}, beside other games", 'compare', 64 + 390 + 30 + right, WCSS, body, est=max(rowsH, 1480))
 
 # ---- 3. principles, before and after
 def cut(src, dst, w, box=None):
@@ -88,10 +105,19 @@ def principles():
         figs = ''
         for side in ('before', 'after'):
             src, w, box, cap = c[side]
-            if not os.path.exists(src): print('missing', src); continue
+            if not os.path.exists(src): figs += f'<figure style="width:{w}px"><figcaption>{side.capitalize()}: {esc(cap)}</figcaption><p class="mut">No picture of this yet.</p></figure>'; print('missing', src); continue
             cut(src, f'pr-{i}-{side}.webp', w * 2 if w < 420 else w, box); figs += f'<figure><figcaption>{side.capitalize()}: {esc(cap)}</figcaption><img src="img-designs5/pr-{i}-{side}.webp" alt="{side}: {esc(cap)}" style="width:{w}px"></figure>'
         out += f"""<div class="pr"><div><h2>{i}. {esc(c['name'])}</h2><p>{esc(c['what'])}</p><p><b>(a)</b> {esc(c['a'])}<br><b>(b)</b> {esc(c['b'])}</p><p><span class="v {c['verdict'][0]}">{esc(c['verdict'][1])}</span></p><p>{esc(c['honest'])}</p></div><div class="ba">{figs}</div></div>"""
-    add('principles', 'How I used the principles', 'principles', 1680, css, f'<h1>How I used the principles</h1><p class="lead">{esc(N.PRLEAD)}</p>{out}')
+    add('principles', 'How I used the principles', 'principles', 1680, css, f'<h1>How I used the principles</h1><p class="lead">{esc(N.PRLEAD)}</p>{out}', est=3000)
+
+def today():
+    """today's face of the same three cards, cut from the game (cardset shot, 2x): 120 px row over 64 px row"""
+    from PIL import Image
+    f = os.path.join(RAW, 'cardset-1366.png')
+    if not os.path.exists(f): return
+    im = Image.open(f).convert('RGB'); W2 = Image.new('RGB', (788, 520), (58, 44, 32)); r = [[int(v) for v in e['data-r'].split(',')] for e in L.soup(RAW, 'cardset', 1366).select('#uglSet .card-tile')]
+    for i, (x, y, w, h) in enumerate(r[3:9]): W2.paste(im.crop((2 * x - 14, 2 * y - 16, 2 * (x + w) + 14, 2 * (y + h) + 56)), ((i % 3) * (274 if i < 3 else 164), 0 if i < 3 else 330))
+    W2.save(os.path.join(IMG, 'today-120.webp'), quality=90, method=6)
 
 def labels():
     from PIL import Image
@@ -108,12 +134,12 @@ def build():
     for n, t in (('img-designs5', IMG), ('fonts', os.path.join(ROOT, 'fonts'))):
         p = os.path.join(HTML, n)
         if not os.path.islink(p): os.symlink(t, p)
-    labels(); cardboards(); compare(); principles()
+    today(); labels(); cardboards(); pickboard(); compare(); principles()
     sizes = json.load(open(SIZES)) if os.path.exists(SIZES) else {}
     for b in BOARDS:
         bare = b['key'].startswith('label-'); sheet = b['body'] if bare else f'<div class="sheet" style="width:{b["w"]}px">{b["body"]}</div>'; css = 'body{margin:0}' if bare else CSS + b['css']
         open(os.path.join(HTML, b['key'] + '.html'), 'w').write(f'<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="fonts/fonts.css"><style>{css}</style>{sheet}')
-        b['h'] = b['h'] or sizes.get(b['key'], 1200)
+        mark = hashlib.md5((css + b['body']).encode()).hexdigest()[:10]; old = sizes.get(b['key']); MARKS[b['key']] = mark; b['h'] = b['h'] or (old[0] if isinstance(old, list) and old[1] == mark else b['est'])
         open(os.path.join(CANVAS, b['key'] + '.dc.html'), 'w').write(f"""<!doctype html>
 <html lang="en">
 <head>
@@ -150,7 +176,8 @@ return {{}};
     for f in os.listdir(CANVAS):
         if f.endswith('.dc.html') and f not in keep: os.remove(os.path.join(CANVAS, f))
     used = '\n'.join(open(os.path.join(CANVAS, f)).read() for f in keep); open(os.path.join(os.path.dirname(CANVAS), 'designs5-images.txt'), 'w').write('\n'.join(sorted('img-designs5/' + f for f in os.listdir(IMG) if 'img-designs5/' + f in used)) + '\n')
-    print(len(BOARDS), 'boards', {n: sum(b['page'] == n for b in BOARDS) for n, _ in names}, 'heights known:', len(sizes))
+    json.dump(MARKS, open(SIZES + '.marks', 'w'))
+    print(len(BOARDS), 'boards', {n: sum(b['page'] == n for b in BOARDS) for n, _ in names}, 'heights to measure:', [b['key'] for b in BOARDS if not b['key'].startswith('label-') and not (isinstance(sizes.get(b['key']), list) and sizes[b['key']][1] == MARKS[b['key']])])
 
 SIZES = '/home/claude/out/designs5/sizes.json'; METR = '/home/claude/out/designs5/metrics.json'
 METRICJS = """()=>{ const out = {}; document.querySelectorAll('.dz .c[data-d]').forEach(c=>{ const k = c.dataset.d, s = c.dataset.s; const o = out[k] = out[k] || {over: []};
@@ -163,7 +190,7 @@ def render(names):
     class Q(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a): pass
     httpd = socketserver.ThreadingTCPServer(('127.0.0.1', 0), functools.partial(Q, directory=HTML)); httpd.daemon_threads = True; threading.Thread(target=httpd.serve_forever, daemon=True).start()
-    sizes = json.load(open(SIZES)) if os.path.exists(SIZES) else {}; met = json.load(open(METR)) if os.path.exists(METR) else {}
+    marks = json.load(open(SIZES + '.marks')); sizes = json.load(open(SIZES)) if os.path.exists(SIZES) else {}; met = json.load(open(METR)) if os.path.exists(METR) else {}
     async def go():
         async with async_playwright() as p:
             b = await p.chromium.launch(executable_path=shot.CHROME if os.path.exists(shot.CHROME) else '/opt/pw-browsers/chromium')
@@ -171,7 +198,7 @@ def render(names):
                 k = f[:-5]
                 if not f.endswith('.html') or k.startswith('label-') or (names and not any(k.startswith(n) for n in names)): continue
                 pg = await b.new_page(viewport={'width': 1800, 'height': 1200}); await pg.goto(f'http://127.0.0.1:{httpd.server_address[1]}/{f}'); await pg.evaluate('document.fonts.ready'); await pg.wait_for_timeout(300)
-                el = pg.locator('.sheet'); box = await el.bounding_box(); sizes[k] = round(box['height'] + .5)
+                el = pg.locator('.sheet'); box = await el.bounding_box(); sizes[k] = [round(box['height'] + .5), marks.get(k)]
                 im = Image.open(io.BytesIO(await el.screenshot(timeout=120000))).convert('RGB'); path = os.path.join(OUT, k + '.webp')
                 for q in (90, 84, 76, 66, 55):
                     im.save(path, quality=q, method=6)
@@ -181,7 +208,7 @@ def render(names):
                     for d, m in (await pg.evaluate(METRICJS)).items(): met.setdefault(d, {}).update(m)
                     await pg.add_style_tag(content='.c .art{background-image:none!important;background-color:#ff00ff!important}')
                     for h in await pg.query_selector_all('.dz .c[data-s="120"][data-c="sea-turtle-elder"]'):
-                        t = Image.open(io.BytesIO(await h.screenshot())).convert('RGB').resize((120, 150)); hit = sum(1 for r, g, bb in t.getdata() if r > 200 and g < 60 and bb > 200); met[await h.get_attribute('data-d')]['art120'] = round(100 * hit / (120 * 150))
+                        t = Image.open(io.BytesIO(await h.screenshot())).convert('RGB').resize((120, 150)); hit = sum(1 for r, g, bb in zip(*[iter(t.tobytes())] * 3) if r > 200 and g < 60 and bb > 200); met[await h.get_attribute('data-d')]['art120'] = round(100 * hit / (120 * 150))
                 await pg.close()
             await b.close()
     asyncio.run(go()); httpd.shutdown(); json.dump(sizes, open(SIZES, 'w')); json.dump(met, open(METR, 'w'), indent=1)

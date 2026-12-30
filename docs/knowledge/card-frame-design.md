@@ -22,17 +22,20 @@
 
 Attack coral and Health green, distance between the two colours (CIE76, Machado 2009 simulation): 99 for most people, 39 with protanopia, **12 with deuteranopia**, where both turn yellow.
 
+Digit height today [measured on the build of 12-30]: 22 px on a 240 px card, 11 px at 120, about 9 px on a phone's board (its compact face, 75 px wide), 7 px in a phone's hand. The compact face has no sword or heart, and a number a fight has changed is white on a red or green chip. So on a phone most Health numbers still read white after a round or two.
+
 ## What failed for others
 - One colour with two meanings. Runeterra kept frame colour for card kind; ours carries rarity, kind and archetype.
 - Special frames that hide the type (Magic).
 
 ## What it means for us
+- Slay the Spire [extract, `ui-screens-extracts.md`]: cost top left, picture in the middle, text below, rarity on the border. Clash Royale's small card: picture, cost top left, level at the foot.
 - **The owner is right about the colours.** Cream had better contrast on bare art, but it dropped the learnt signal. Put coral and green on a dark plate and both goals are met: 7.4:1 and 12.3:1.
 - **Never colour alone.** Attack left with a sword, Health right with a heart, always. For deuteranopia the place and the shape do the work.
 - **Raised and lowered must not be green and red text**, since those are now the numbers' own colours. BATTLE3's filled chip with a triangle is right.
 - One meaning per channel: frame shape = kind (unit, building), foot colour = rarity, corners = numbers, top left = cost.
 - **What to keep by size:** 240 px everything · 120 px picture, name, cost, two numbers, skill icons · 64 px picture, two numbers, cost only if it costs something, no name.
-- At 64 px a number needs about 16 px of height to be read at arm's length on a phone [our own checklist: nothing under 12 px].
+- At 64 px the digits themselves should stand 12 px or more [our own checklist: nothing under 12 px]. All but two of the twenty designs reach it; today's phone board has about 9 px at 75 px wide.
 
 ## Not found
 - No page text on why Hearthstone, Snap, Clash Royale or Slay the Spire place their numbers where they do. The placements named on the design boards (Hearthstone: cost top left, Attack bottom left, Health bottom right; Snap: cost top left, power top right; Clash Royale: elixir drop top left) are [memory].

@@ -8,7 +8,7 @@
 - **[title]** only a search result's title and link were seen. The link is where to look; it proves nothing yet.
 - **[memory]** nobody checked it. A wireframe drawn from memory says so on the board.
 
-Page reading stopped after 11 pages (it asked the owner for a click). Web search in this session gives titles and links, never page text, so nothing below is a "search extract".
+Page reading stopped after 11 pages (it asked the owner for a click), and an agent's web search shows only titles and links. The coordinator's search shows page text: see `ui-screens-extracts.md` for Slay the Spire, Balatro, Clash Royale and MTG Arena.
 
 ## What we found
 
@@ -55,6 +55,6 @@ Page reading stopped after 11 pages (it asked the owner for a click). Web search
 
 ## Not found
 - Game UI Database refuses automated reading (its robots rule), so none of its screens were used. Interface In Game: no search result.
-- No checked layout source for Monster Train, Inscryption, MTG Arena, Balatro or Slay the Spire screens beyond what [earlier] says.
+- No layout source for Monster Train and Inscryption: left off the boards.
 - No source for profile pages, and none for how many things each game shows on a screen; counts on the boards are ours, for our own pages only.
-- Unread: Hearthstone's GDC talks (video, nothing about layout in the articles), https://www.therookies.co/blog/education/game-design-ux-best-practices-detailed-breakdown-of-clash-royale and https://medium.com/n3twork/choreographed-emotion-6-steps-to-a-great-card-reveal-ux-a6e6bb8487dd. These two are the first to read when page reading is allowed again.
+- Unread: Hearthstone's GDC talks (video, nothing about layout in the articles), https://medium.com/n3twork/choreographed-emotion-6-steps-to-a-great-card-reveal-ux-a6e6bb8487dd, the first to read when page reading is allowed again.
