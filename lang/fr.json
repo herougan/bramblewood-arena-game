@@ -7409,12 +7409,13 @@
  "Story so far": "L'histoire jusqu'ici",
  "Tap a moment to see it again.": "Touche un moment pour le revoir.",
  "Short scenes": "Scènes courtes",
+ "It lies dark.": "Elle est éteinte.",
  "Let go over the board to play this card.": "Relâchez sur le plateau pour jouer cette carte.",
  "The round is still playing. Try again in a moment.": "La manche est en cours. Réessayez dans un instant.",
  "No free slot for this card in your row.": "Aucune place libre pour cette carte dans votre rangée.",
+ "Faster play opens when you win a skirmish on Map 1.": "Le jeu rapide s’ouvre quand vous gagnez une escarmouche sur la carte 1.",
+ "Back in your fight, at round {n}. A round you left midway starts over.": "Retour au combat, manche {n}. Une manche quittée en cours recommence.",
  "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.": "Vous avez été débordé tôt. Jouez une carte à chaque manche et placez la plus solide face à leur plus forte.",
  "So close! Bring out your leader early: it fights every round it is on the field.": "Si près ! Sortez votre chef tôt : il combat à chaque manche passée sur le terrain.",
- "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "Vos cartes ont à peine atteint leur roncier. Une unité sans adversaire en face le frappe : essayez le bout de votre rangée.",
- "Faster play opens when you win a skirmish on Map 1.": "Le jeu rapide s’ouvre quand vous gagnez une escarmouche sur la carte 1.",
- "Back in your fight, at round {n}. A round you left midway starts over.": "Retour au combat, manche {n}. Une manche quittée en cours recommence."
+ "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "Vos cartes ont à peine atteint leur roncier. Une unité sans adversaire en face le frappe : essayez le bout de votre rangée."
 }

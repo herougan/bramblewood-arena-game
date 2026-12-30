@@ -7410,12 +7410,13 @@
  "Story so far": "지금까지의 이야기",
  "Tap a moment to see it again.": "장면을 누르면 다시 볼 수 있어요.",
  "Short scenes": "짧은 장면",
+ "It lies dark.": "어두워졌어요.",
  "Let go over the board to play this card.": "보드 위에서 놓으면 이 카드를 냅니다.",
  "The round is still playing. Try again in a moment.": "라운드가 아직 진행 중이에요. 잠시 후 다시 해 보세요.",
  "No free slot for this card in your row.": "내 줄에 이 카드를 놓을 빈자리가 없어요.",
+ "Faster play opens when you win a skirmish on Map 1.": "맵 1에서 소규모 전투를 이기면 빠른 진행이 열려요.",
+ "Back in your fight, at round {n}. A round you left midway starts over.": "전투로 돌아왔어요, 라운드 {n}. 중간에 나간 라운드는 처음부터 다시 해요.",
  "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.": "초반에 밀렸어요. 라운드마다 카드를 내고, 가장 튼튼한 카드를 상대의 가장 강한 카드 앞에 놓으세요.",
  "So close! Bring out your leader early: it fights every round it is on the field.": "아깝네요! 리더를 일찍 내보내세요. 필드에 있는 동안 매 라운드 싸웁니다.",
- "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "카드가 상대의 덤불에 거의 닿지 못했어요. 앞에 적이 없는 유닛은 덤불을 때려요. 줄의 끝자리를 써 보세요.",
- "Faster play opens when you win a skirmish on Map 1.": "맵 1에서 소규모 전투를 이기면 빠른 진행이 열려요.",
- "Back in your fight, at round {n}. A round you left midway starts over.": "전투로 돌아왔어요, 라운드 {n}. 중간에 나간 라운드는 처음부터 다시 해요."
+ "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "카드가 상대의 덤불에 거의 닿지 못했어요. 앞에 적이 없는 유닛은 덤불을 때려요. 줄의 끝자리를 써 보세요."
 }

@@ -7409,12 +7409,13 @@
  "Story so far": "故事至今",
  "Tap a moment to see it again.": "点一个片段，重看一遍。",
  "Short scenes": "精简场景",
+ "It lies dark.": "它暗着。",
  "Let go over the board to play this card.": "在战场上松手即可打出这张牌。",
  "The round is still playing. Try again in a moment.": "本回合还在进行，请稍后再试。",
  "No free slot for this card in your row.": "你的这一排没有位置放这张牌。",
+ "Faster play opens when you win a skirmish on Map 1.": "在地图 1 赢得一场遭遇战后，即可加速。",
+ "Back in your fight, at round {n}. A round you left midway starts over.": "回到战斗，第 {n} 回合。中途离开的回合会重新开始。",
  "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.": "你很早就被压垮了。每回合都出一张牌，并把最耐打的放在对方最强的牌对面。",
  "So close! Bring out your leader early: it fights every round it is on the field.": "就差一点！早点让领袖上场：只要在场上，每回合都会战斗。",
- "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "你的卡牌几乎没能打到对方的荆棘丛。对面没有敌人的单位会直接攻击它：试试放在你这排的两端。",
- "Faster play opens when you win a skirmish on Map 1.": "在地图 1 赢得一场遭遇战后，即可加速。",
- "Back in your fight, at round {n}. A round you left midway starts over.": "回到战斗，第 {n} 回合。中途离开的回合会重新开始。"
+ "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "你的卡牌几乎没能打到对方的荆棘丛。对面没有敌人的单位会直接攻击它：试试放在你这排的两端。"
 }

@@ -7409,12 +7409,13 @@
  "Story so far": "La storia finora",
  "Tap a moment to see it again.": "Tocca un momento per rivederlo.",
  "Short scenes": "Scene brevi",
+ "It lies dark.": "È spenta.",
  "Let go over the board to play this card.": "Rilascia sul campo per giocare questa carta.",
  "The round is still playing. Try again in a moment.": "Il round è ancora in corso. Riprova tra un attimo.",
  "No free slot for this card in your row.": "Nessuno spazio libero per questa carta nella tua fila.",
+ "Faster play opens when you win a skirmish on Map 1.": "Il gioco veloce si apre quando vinci una schermaglia sulla mappa 1.",
+ "Back in your fight, at round {n}. A round you left midway starts over.": "Di nuovo nello scontro, round {n}. Un round lasciato a metà ricomincia.",
  "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.": "Ti hanno travolto presto. Gioca una carta ogni round e metti la più resistente davanti alla loro più forte.",
  "So close! Bring out your leader early: it fights every round it is on the field.": "C’eri quasi! Schiera presto il tuo capo: combatte in ogni round in cui è in campo.",
- "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "Le tue carte hanno appena raggiunto il loro rovo. Un’unità senza nessuno di fronte lo colpisce: prova in fondo alla tua fila.",
- "Faster play opens when you win a skirmish on Map 1.": "Il gioco veloce si apre quando vinci una schermaglia sulla mappa 1.",
- "Back in your fight, at round {n}. A round you left midway starts over.": "Di nuovo nello scontro, round {n}. Un round lasciato a metà ricomincia."
+ "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "Le tue carte hanno appena raggiunto il loro rovo. Un’unità senza nessuno di fronte lo colpisce: prova in fondo alla tua fila."
 }
