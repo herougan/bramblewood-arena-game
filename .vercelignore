@@ -3,6 +3,7 @@
 # Checked: a copy of exactly these paths loads Home, Conquest, Deck, Codex and Shop with no failed requests.
 /*
 !/index.html
+!/page*.css
 !/assets
 !/fonts
 !/art

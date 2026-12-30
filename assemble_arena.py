@@ -829,11 +829,10 @@ if not INLINE:
     out = _re.sub(r"(<style[^>]*>)(.*?)(</style>)", lambda m: m.group(1) + _minify(m.group(2), "css").strip() + m.group(3), out[:_h], flags=_re.S) + out[_h:]
     # 2026-12-30 (package OPT1): the style blocks and the libraries are files of their own
     def _css_asset(rel, data):
-        rel = rel % hashlib.sha256(data).hexdigest()[:10]; path = ASSETS + rel
-        os.makedirs(os.path.dirname(path), exist_ok=True)
+        rel = rel % hashlib.sha256(data).hexdigest()[:10]; path = SCRATCH + rel  # beside index.html: see pieces.py
         if not os.path.exists(path) or open(path, "rb").read() != data:
             with open(path, "wb") as fh: fh.write(data)
-        _written.add(path); return "assets/" + rel
+        _written.add(path); return rel
     _h = out.index('<script id="bwEngineBlock"')
     _head = pieces.styles_out(out[:_h], _css_asset)
     out = _head + out[_h:]
@@ -848,6 +847,11 @@ else:
 with open(SCRATCH + "bramblewood-arena.html", "w", encoding="utf-8") as f:
     f.write(out)
 
+# drop page sheets of an earlier build (2026-12-30, OPT1)
+if not INLINE:
+    import glob as _glob
+    for _fp in _glob.glob(SCRATCH + "page[0-9]*.css"):
+        if _fp not in _written: os.remove(_fp)
 # drop asset files nothing references any more (renamed or deleted art)
 if not INLINE and os.path.isdir(ASSETS):
     for root, _dirs, files in os.walk(ASSETS):

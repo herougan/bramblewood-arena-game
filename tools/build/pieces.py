@@ -1,8 +1,9 @@
 """2026-12-30 (package OPT1, owner 19:06 "decreasing bandwidth required"): the shipped page as pieces that change at different speeds, so a
 release downloads only what moved. index.html holds the markup, the splash-critical inline script and the list of pieces; the rest are files
 named by their content:
-  assets/css/page<i>.<hash>.css   the style blocks (rules whose custom properties hold a url() stay inline: they resolve against the page,
-                                  and ui preload reads them through cssRules, which file:// refuses for a linked sheet)
+  page<i>.<hash>.css              the style blocks, beside index.html: a relative url() passed through a custom property resolves against the
+                                  sheet that uses it, so a sheet in a folder loses the picture. Rules whose custom properties hold a url() stay
+                                  inline: ui preload reads them through cssRules, which file:// refuses for a linked sheet
   assets/js/lib-*.<hash>.js       GSAP, Flip, Supabase
   assets/js/engine / core / fx / ui / texts / screens.<hash>.js   the engine block, cut where one source file ends and the next begins
   assets/js/cards / tables.<hash>.js   the app's baked JSON, read with JSON.parse (cheaper than script)
@@ -119,8 +120,7 @@ def styles_out(head, asset):
         rules = _rules(css)
         keep = [r for r in rules if _VAR_URL.search(r)]
         body = "".join(r for r in rules if not _VAR_URL.search(r))
-        body = re.sub(r"url\((\s*[\"']?)(assets/|art/|fonts/)", lambda u: "url(" + u.group(1) + ("../" if u.group(2) == "assets/" else "../../" + u.group(2)), body)
-        url = asset("css/page%d.%%s.css" % n[0], body.encode("utf-8"))
+        url = asset("page%d.%%s.css" % n[0], body.encode("utf-8"))
         n[0] += 1
         link = '<link rel="stylesheet"%s href="%s" onerror="bwPartMissing()">' % (attrs, url)
         return link + ("<style data-vars>%s</style>" % "".join(keep).strip() if keep else "")

@@ -14,8 +14,8 @@ for f in $(grep -o 'src="assets/js/[^"]*"' index.html | sed 's/src="//;s/"$//');
   named="$named $f"; [ -f "$f" ] || { echo "BUILD PAIR MISMATCH: index.html names $f, which is not in the repo (rebuild and commit assets/js)"; miss=1; }
 done
 # 2026-12-30 (OPT1): every script and stylesheet file is named by index.html (its tags, the engine-text loader, or the lists of data and group files)
-for f in assets/js/*.js assets/css/*.css; do [ -f "$f" ] || continue; grep -qF "$f" index.html || { echo "BUILD PAIR MISMATCH: $f is not named by index.html (stale; rebuild)"; miss=1; }; done
-for f in $(grep -o 'href="assets/css/[^"]*"' index.html | sed 's/href="//;s/"$//'); do [ -f "$f" ] || { echo "BUILD PAIR MISMATCH: index.html names $f, which is not in the repo"; miss=1; }; done
+for f in assets/js/*.js page[0-9]*.css; do [ -f "$f" ] || continue; grep -qF "$f" index.html || { echo "BUILD PAIR MISMATCH: $f is not named by index.html (stale; rebuild)"; miss=1; }; done
+for f in $(grep -o 'href="page[0-9][^"]*\.css"' index.html | sed 's/href="//;s/"$//'); do [ -f "$f" ] || { echo "BUILD PAIR MISMATCH: index.html names $f, which is not in the repo"; miss=1; }; done
 [ -z "$named" ] && { echo "note: index.html names no assets/js script (inline build)"; }
 [ $miss = 1 ] && exit 1
 echo "scripts ok ($(echo $named | wc -w) external)"

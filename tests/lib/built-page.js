@@ -28,8 +28,8 @@ function readBuilt(file){
   if(!/<script id="bwAppBlock" src=/.test(html)) return html;
   const script = t=> '<script>\n' + t + '\n</script>';
   // the style blocks and libraries, back in the page
-  html = html.replace(/<link rel="stylesheet"([^>]*?) href="(assets\/css\/[^"]+)" onerror="bwPartMissing\(\)">(<style data-vars>([\s\S]*?)<\/style>)?/g,
-    (m, attrs, href, v, vars)=> '<style' + attrs + '>' + real.call(fs, path.join(ROOT, href), 'utf8').replace(/url\((\s*["']?)\.\.\/\.\.\//g, 'url($1').replace(/url\((\s*["']?)\.\.\//g, 'url($1assets/') + (vars || '') + '</style>');
+  html = html.replace(/<link rel="stylesheet"([^>]*?) href="(page\d+\.[0-9a-f]+\.css)" onerror="bwPartMissing\(\)">(<style data-vars>([\s\S]*?)<\/style>)?/g,
+    (m, attrs, href, v, vars)=> '<style' + attrs + '>' + real.call(fs, path.join(ROOT, href), 'utf8') + (vars || '') + '</style>');
   html = html.replace(/<script src="assets\/js\/(lib-[^"]+)" onerror="bwPartMissing\(\)"><\/script>/g, (m, f)=> script(text(f)));
   // the engine block
   const E = /<script id="bwEngineBlock" src="assets\/js\/([^"]+)"[^>]*><\/script>((?:\n<script src="assets\/js\/[^"]+"[^>]*><\/script>)*)/;

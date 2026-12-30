@@ -69,7 +69,7 @@
       ]
     },
     {
-      "source": "/assets/css/(.*)",
+      "source": "/(page[0-9]+\\.[0-9a-f]+\\.css)",
       "headers": [
         {
           "key": "Cache-Control",

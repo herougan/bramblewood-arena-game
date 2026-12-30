@@ -44,6 +44,10 @@ ok(big.every(k=> PLAYER[k]), 'a constant over 15 kB with no player reader listed
       ok(r.cards > 0 && r.tiles > 0 && r.concepts > 0 && r.power && r.pro > 0 && r.fx > 0 && errs.length === 0, url.slice(0, 4) + ': Admin Mode brings the screens and tables ' + JSON.stringify(r) + ' ' + errs.join('|'));
       await ctx.close();
     }
+    // a piece that does not arrive says so, with a way to try again
+    { const ctx = await b.newContext(), pg = await ctx.newPage(); await pg.addInitScript(L.INIT); await pg.route(/appf03\./, r=> r.abort());
+      await pg.goto('http://127.0.0.1:' + S.port + '/index.html', {waitUntil: 'load'}); await pg.waitForTimeout(1500);
+      ok(await pg.locator('#bwPartMissing button').isVisible(), 'a missing piece shows "try again"'); await ctx.close(); }
   }catch(e){ ok(false, 'browser run failed: ' + e.message); }
   finally{ await b.close(); S.srv.close(); }
 })().then(()=>{ console.log(fail ? `opt1: ${fail} of ${n} checks failed` : `opt1: ${n} checks passed`); process.exit(fail ? 1 : 0); });

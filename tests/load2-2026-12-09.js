@@ -19,7 +19,7 @@ for(const [g, names] of Object.entries(GROUPS)){
   ok(cfg.groups[g] && cfg.groups[g].length, g + ': listed in tools/build/load_groups.json');
 }
 ok(/function ensureGroup\(/.test(app) && /ensureGroup\("admin"\)/.test(app) && /ensureGroup\("pack"\)/.test(app), 'stubs await ensureGroup');
-ok(/grp-\*/.test(rd('tools/merge/check_build_pair.sh')), 'check_build_pair.sh knows the group files');
+ok(/assets\/js\/\*\.js/.test(rd('tools/merge/check_build_pair.sh')), 'check_build_pair.sh checks every built script, the group files included');
 ok(!/function renderEditorInner\(/.test(rd('index.html')), 'index.html holds no group body');
 { const built = require('./lib/built-page.js').readBuilt(); ok(/function renderEditorInner\(/.test(built) && /function openPackAnimation\(/.test(built), 'built-page.js puts the groups back for Node tests'); }
 const PACK = "(()=>{ const d = getCardDefs(), id = Object.keys(d).find(i=> !d[i].token && d[i].rarity === 'epic'); openPackAnimation({id:'s', name:'T', icon:'x'}, [{results:[{id, isNew:true, seenNew:true}]}], {}); })()";

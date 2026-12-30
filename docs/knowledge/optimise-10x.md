@@ -27,5 +27,9 @@ Owner 12-30 19:06. Read 2026-12-30 (search extracts).
 4. Sign-in cannot be Google only: email or a device account that can be linked later is needed for Huawei, Switch and web portals.
 5. Everything network-related must degrade to "play on, sync later".
 
+## Measured here (2026-12-30, OPT1; tools/perf/weight.js)
+- Splitting is not free on the wire: the app's functions compress to 1.01 MB (brotli 5) as one file, 1.16 MB in 12, 1.18 MB in 16. 12 files chosen: one fix is at most about 0.15 MB, the first download 4% larger than before.
+- What makes splitting by page hard is load-time patching (effect modules wrap functions when they are read) and the number of places that start a fight (17), not the file count.
+
 ## Not found
 - Nintendo's current terms for web-based games (behind their developer portal; needs the owner's own application).
