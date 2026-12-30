@@ -12279,7 +12279,7 @@ function musterFromHand(ev){
   const t = document.querySelector(`.card-tile[data-handuid="${ev.handUid}"]`), r = t && t.getBoundingClientRect();
   const o = r && r.width ? {x: r.left + r.width/2, y: r.top + r.height/2, kind: 'hand', fromTile: true, w: r.width} : spawnerOrigin({side: ev.side});
   if(o) pendingEntranceOrigins.set(String(u), o);
-  if(t) try{ renderHand(); }catch(e){}
+  if(t) t.remove(); // only its own tile: a redraw would also take the next mustered card's away before it flies
   return true;
 }
 function resolveLazyOrigin(o){
