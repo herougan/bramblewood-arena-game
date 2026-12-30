@@ -858,8 +858,8 @@ if not INLINE:
             with open(path, "wb") as fh: fh.write(data)
         _written.add(path); return rel
     _h = out.index('<script id="bwEngineBlock"')
-    _head = pieces.styles_out(out[:_h], _css_asset)
-    out = _head + out[_h:]
+    # 2026-12-31 (OPT1): the styles stay inline. As linked sheets (pieces.styles_out, kept for OPT5's critical sheet) they blocked the first
+    # paint while sharing the line with every script: 16.5 s against 2.1 s on the slow phone (tools/perf/start_wait.js).
     for _ln, _lt in (("lib-gsap", gsap_src), ("lib-flip", gsap_flip_src), ("lib-cloud", supabase_src)):  # 2026-12-31 (OPT1): not "supabase" in the file name: a filter or a test that blocks that word must not lose the library
         _whole = "<script>\n%s\n</script>" % _lt
         if out.count(_whole) != 1: raise SystemExit("OPT1: the %s script block is not where it was" % _ln)
