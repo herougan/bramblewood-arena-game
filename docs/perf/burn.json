@@ -8,7 +8,8 @@
    "area": "Load",
    "pts": 3,
    "what": "Admin and review data leaves the players' download",
-   "done": null
+   "done": null,
+   "built": "2026-12-31"
   },
   {
    "id": "O2",
@@ -50,7 +51,8 @@
    "area": "Bandwidth",
    "pts": 3,
    "what": "A release changes only small pieces, not the whole script",
-   "done": null
+   "done": null,
+   "built": "2026-12-31"
   },
   {
    "id": "O8",
@@ -64,7 +66,8 @@
    "area": "Bandwidth",
    "pts": 2,
    "what": "Emoji set: only the ones the game uses",
-   "done": null
+   "done": null,
+   "built": "2026-12-31"
   },
   {
    "id": "O10",
@@ -175,7 +178,7 @@
  "measures": [
   {
    "name": "Script read at start",
-   "note": "only 36% of it runs in the first 9 seconds",
+   "note": "characters of code the page reads before it works",
    "start": 10.9,
    "now": 10.9,
    "target": 1.5,
@@ -207,12 +210,12 @@
   },
   {
    "name": "Server calls a visit",
-   "note": "estimate from the last 24 hours' log",
-   "start": 12,
-   "now": 12,
+   "note": "signed in, one page load",
+   "start": 19,
+   "now": 19,
    "target": 2,
    "unit": ""
   }
  ],
- "how": "Measured 2026-12-30 on batch-1023e 435b17747: script = characters of app + engine + inline (Chrome precise coverage, 390 px, 9 s; /tmp/cov.py); downloads = brotli 5 of the files loaded at start; server = Supabase edge_logs origin_time p50 over 24 h (region us-east-1); calls = 186 requests over 15 token refreshes."
+ "how": "Measured 2026-12-30 on batch-1023e 435b17747: script = characters of app + engine + inline (Chrome precise coverage, 390 px, 9 s; /tmp/cov.py); downloads = brotli 5 of the files loaded at start; server = Supabase edge_logs origin_time p50 over 24 h (region us-east-1); calls = 186 requests over 15 token refreshes. 2026-12-31: tools/perf/start_wait.js measures what a player waits (weak phone, first visit, live: the start button works at 18.0 s, usable at 20.3 s; second visit 2.7 / 5.7 s). 'built' = merged and tested on the batch, waiting for a release; 'done' = live."
 }

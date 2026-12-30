@@ -13,6 +13,9 @@ ok(/^## 2026-12-06 Package AUDIT1 /m.test(rd('docs/CHANGELOG.md')) && /audit1-20
 const B = JSON.parse(rd('tools/audit/budget.json')), tol = 1 + B.tolerance_pct / 100;
 let sizes = null; try{ sizes = require('../tools/audit/bytes.js').sizes(); }catch(e){ ok(false, 'bytes.sizes() failed: ' + e.message); }
 if(sizes){ for(const k of Object.keys(B.bytes)){ ok(sizes[k] !== undefined, k + ' is built'); if(sizes[k] !== undefined) ok(sizes[k] <= B.bytes[k] * tol, `${k} is ${sizes[k]} bytes; budget ${B.bytes[k]} + ${B.tolerance_pct}% = ${Math.round(B.bytes[k] * tol)}`); } }
+// 2026-12-30 (package OPT1, O23): what a start costs and what a release makes a player download again, as ceilings (budget.json "start")
+{ const w = require('../tools/perf/weight.js').weigh(ROOT), S = B.start || {};
+  for(const [k, name] of [['script', 'script read at start'], ['download', 'first download (brotli)'], ['fix', 'one-line fix download (brotli)']]) ok(S[k] > 0 && w[k] > 0 && w[k] <= S[k], `${name} is ${w[k]} bytes; budget ${S[k]}`); }
 try{
   const r = require('../tools/audit/static.js')({files: ['bramblewood-budget.js', 'bramblewood-taxonomy.js', 'bramblewood-autobattle.js', 'bramblewood-ghosts.js'], noDupes: true});
   ok(r.functions_total > 50 && r.files.length === 4, `static pass saw ${r.functions_total} functions in ${r.files.length} files`);

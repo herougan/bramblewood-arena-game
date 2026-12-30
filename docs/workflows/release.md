@@ -19,6 +19,7 @@ A release is one push to `main`, which deploys the live site, plus one hub repub
 3. Hub: `python3 tools/hub/build.py` (see "The hub" below), then the coordinator publishes it with the Artifact tool. Publish only the files that changed.
 4. Project: write only the canonical docs that changed (the backlog, decisions, and a release note if needed). Each write clears every chat's cache in the Project.
 5. Record the package IDs that shipped in the CHANGELOG entry and move their items to "done" in `docs/action-items.md`.
+- **Save keys and kept pages** (2026-12-31, OPT2 + opt6): never change the format of an existing save key (a `localStorage` key or a key of the progress save); use a new key name, because a page the service worker keeps on a device for up to 14 days still reads and writes the old one. And opt2 is never rolled back alone once the service worker is out (an older build deletes save keys it does not know).
 
 ## Off-machine runs: GitHub Actions (2026-11-16, package INFRA1)
 - **When (owner 2026-12-25 19:51: "Git tests only when necessary like release"):** the full run on a release candidate (`gh workflow run tests.yml --ref <batch>`) and on the push to `main`. Packages run their own tests here, through `tools/pipeline/locked.sh --class ui`; GitHub only for a check that cannot run here. Measurements: only a package's final accept numbers.

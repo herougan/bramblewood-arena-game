@@ -91,7 +91,7 @@
    "todayRule": "Pack 1: basic-pack cards whose first map list opens on Maps 0-6 (PACK_MAPS_PER_TIER 7), plus canonical/pack-extras.json \"1\" (empty)",
    "zone": "A",
    "current": {
-    "count": 62,
+    "count": 61,
     "cards": [
      "anhinga-spearbird",
      "anvil-thrush",
@@ -129,7 +129,6 @@
      "man-o-war",
      "marsh-mallow-hare",
      "mole-cricket-megaphone",
-     "muntjac-barker",
      "muskrat-reedgatherer",
      "nutria-reedcutter",
      "open-ocean-hermit-crab",
@@ -225,29 +224,11 @@
    "proposal": {
     "add": [
      {
-      "id": "village-miller",
-      "why": "Village mouse, plain 2/7: the outskirts' supporting folk; a vanilla body to level",
-      "budget": {
-       "map": 0,
-       "use": 164,
-       "verdict": "OVER"
-      }
-     },
-     {
       "id": "briarback-hedgehog",
       "why": "The hedgerow's own hedgehog (Bramble Armor): a sturdy early wall",
       "budget": {
        "map": 0,
        "use": 100,
-       "verdict": "ok"
-      }
-     },
-     {
-      "id": "hazel-coppice",
-      "why": "A coppiced hazel (Coppice): a hedgerow structure that keeps paying later",
-      "budget": {
-       "map": 0,
-       "use": 88,
        "verdict": "ok"
       }
      },
@@ -258,15 +239,6 @@
        "map": 0,
        "use": 99,
        "verdict": "ok"
-      }
-     },
-     {
-      "id": "clover-butterfly",
-      "why": "Meadow butterfly, Flying only: the simplest flyer",
-      "budget": {
-       "map": 0,
-       "use": 122,
-       "verdict": "OVER"
       }
      },
      {
@@ -288,39 +260,12 @@
       }
      },
      {
-      "id": "jackrabbit-sprinter",
-      "why": "Field rabbit, Quick: a fast field card (also a tutorial example)",
-      "budget": {
-       "map": 0,
-       "use": 99,
-       "verdict": "ok"
-      }
-     },
-     {
-      "id": "pigeon-peon",
-      "why": "Village pigeon, Flying: a plain village flyer",
-      "budget": {
-       "map": 0,
-       "use": 115,
-       "verdict": "OVER"
-      }
-     },
-     {
       "id": "limpet-clinger",
       "why": "Pebble Beach limpet (Shell, Tide): a rock-pool wall",
       "budget": {
        "map": 0,
        "use": 94,
        "verdict": "ok"
-      }
-     },
-     {
-      "id": "signal-crayfish",
-      "why": "Pond and river crayfish (Armor, Crab Claws): a steady Lilypad Reach body",
-      "budget": {
-       "map": 1,
-       "use": 108,
-       "verdict": "OVER"
       }
      },
      {
@@ -360,39 +305,12 @@
       }
      },
      {
-      "id": "peat-cutter-vole",
-      "why": "Swamp vole that cuts peat (Delivery): early Lumber for the build-up",
-      "budget": {
-       "map": 0,
-       "use": 102,
-       "verdict": "OVER"
-      }
-     },
-     {
       "id": "marsh-mallow-hare",
       "why": "Swamp hare (Cure): a swamp healer's body",
       "budget": {
        "map": 0,
        "use": 99,
        "verdict": "ok"
-      }
-     },
-     {
-      "id": "mosquito-cloud",
-      "why": "Swamp insects (Flying, Bleed): the bog's own nuisance",
-      "budget": {
-       "map": 0,
-       "use": 108,
-       "verdict": "OVER"
-      }
-     },
-     {
-      "id": "bog-shrew",
-      "why": "The Gnawed (Sap): CONTENT2 proposed the Sable Swampmire as its home; awaiting a source",
-      "budget": {
-       "map": 0,
-       "use": 107,
-       "verdict": "OVER"
       }
      },
      {
@@ -439,7 +357,7 @@
      }
     ]
    },
-   "proposedCount": 77
+   "proposedCount": 70
   },
   "silver": {
    "kind": "shop",
@@ -450,7 +368,7 @@
    "todayRule": "Pack 2: first map list on Maps 7-13, plus pack-extras \"2\" (empty)",
    "zone": "B",
    "current": {
-    "count": 70,
+    "count": 68,
     "cards": [
      "alligator-gar",
      "baby-horned-capybara",
@@ -460,7 +378,6 @@
      "barrow-leech-bat",
      "beaver-feller",
      "bison-bulldozer",
-     "boar-rampager",
      "bog-behemoth",
      "bombardier-beetle",
      "briarback-hedgehog",
@@ -518,14 +435,13 @@
      "star-nosed-mole",
      "swamp-rabbit",
      "swarm-matriarch",
-     "talon-archer",
      "trident-caiman",
      "water-shrew",
      "weathervane-swift"
     ]
    },
    "inProposedZone": {
-    "count": 65,
+    "count": 64,
     "cards": [
      "baby-horned-capybara",
      "badger-lumberjack",
@@ -590,21 +506,11 @@
      "stalactite-golem",
      "star-nosed-mole",
      "swamp-rabbit",
-     "talon-archer",
      "water-shrew"
     ]
    },
    "proposal": {
     "add": [
-     {
-      "id": "cave-pseudoscorpion",
-      "why": "Cave arachnid (Poison): a small Caves & Alcoves hunter",
-      "budget": {
-       "map": 8,
-       "use": 143,
-       "verdict": "OVER"
-      }
-     },
      {
       "id": "guano-beetle",
       "why": "Cave beetle (Carrion): lives off the bat roosts",
@@ -642,42 +548,6 @@
       }
      },
      {
-      "id": "cave-centipede",
-      "why": "Cave centipede (Poison): a cave-floor attacker",
-      "budget": {
-       "map": 8,
-       "use": 114,
-       "verdict": "OVER"
-      }
-     },
-     {
-      "id": "kelpborn-otter",
-      "why": "Tidefolk (Tide): CONTENT2 proposed the Kelp Mangroves as its home; awaiting a source",
-      "budget": {
-       "map": 8,
-       "use": 134,
-       "verdict": "OVER"
-      }
-     },
-     {
-      "id": "conger-eel",
-      "why": "Tidefolk eel (Tide, Fork): CONTENT2 proposed Coral Current; awaiting a source",
-      "budget": {
-       "map": 8,
-       "use": 90,
-       "verdict": "ok"
-      }
-     },
-     {
-      "id": "archerfish",
-      "why": "Mangrove archerfish (Acid Bolt): a Kelp Mangroves shooter",
-      "budget": {
-       "map": 8,
-       "use": 89,
-       "verdict": "ok"
-      }
-     },
-     {
       "id": "sea-hare",
       "why": "Mangrove sea hare (Smoke Bomb): a soft mangrove body",
       "budget": {
@@ -687,39 +557,12 @@
       }
      },
      {
-      "id": "lionfish",
-      "why": "Coral reef lionfish (Tide, Thorns): a reef defender",
-      "budget": {
-       "map": 8,
-       "use": 97,
-       "verdict": "ok"
-      }
-     },
-     {
-      "id": "hammerhead-shark",
-      "why": "Ocean shark (Tide), 4/13: a plain big body for the reef",
-      "budget": {
-       "map": 8,
-       "use": 107,
-       "verdict": "OVER"
-      }
-     },
-     {
       "id": "pufferfish-bulwark",
       "why": "Reef pufferfish (Tide), 1/18: a reef wall",
       "budget": {
        "map": 8,
        "use": 82,
        "verdict": "ok"
-      }
-     },
-     {
-      "id": "marmot-stonecutter",
-      "why": "Mountain marmot (Stonecutter): Eyrie Heights' rock worker",
-      "budget": {
-       "map": 8,
-       "use": 105,
-       "verdict": "OVER"
       }
      },
      {
@@ -741,39 +584,12 @@
       }
      },
      {
-      "id": "woodpecker-sapper",
-      "why": "Redwood woodpecker (Perforate): a Redwood Deep attacker",
-      "budget": {
-       "map": 8,
-       "use": 111,
-       "verdict": "OVER"
-      }
-     },
-     {
       "id": "beaver-feller",
       "why": "Forest beaver (Felling): Lumber from the great trees",
       "budget": {
        "map": 8,
        "use": 83,
        "verdict": "ok"
-      }
-     },
-     {
-      "id": "bear-cub",
-      "why": "Bear cub, plain 2/8: the Redwood's grizzlies start here; a body to level",
-      "budget": {
-       "map": 8,
-       "use": 84,
-       "verdict": "ok"
-      }
-     },
-     {
-      "id": "muntjac-barker",
-      "why": "Field deer (Sentry): Clovermead's meadow deer",
-      "budget": {
-       "map": 8,
-       "use": 117,
-       "verdict": "OVER"
       }
      }
     ],
@@ -811,7 +627,7 @@
      }
     ]
    },
-   "proposedCount": 82
+   "proposedCount": 71
   },
   "gold": {
    "kind": "shop",
@@ -1007,15 +823,6 @@
       }
      },
      {
-      "id": "termite-mound",
-      "why": "Savanna termite mound (Armor): a plains structure",
-      "budget": {
-       "map": 14,
-       "use": 116,
-       "verdict": "OVER"
-      }
-     },
-     {
       "id": "plains-zebra",
       "why": "Plains zebra (Evasive): a Savanna Reaches grazer",
       "budget": {
@@ -1052,15 +859,6 @@
       }
      },
      {
-      "id": "timber-wolf-pack",
-      "why": "Taiga wolves, plain 3/11: a Pinewood Taiga pack to level",
-      "budget": {
-       "map": 14,
-       "use": 92,
-       "verdict": "ok"
-      }
-     },
-     {
       "id": "pinecone-sapper",
       "why": "Taiga pinecone (Explode): a taiga structure-trap",
       "budget": {
@@ -1076,15 +874,6 @@
        "map": 14,
        "use": 88,
        "verdict": "ok"
-      }
-     },
-     {
-      "id": "ringed-seal",
-      "why": "Tundra seal (Tide, Invisible): an ice-floe body",
-      "budget": {
-       "map": 14,
-       "use": 102,
-       "verdict": "OVER"
       }
      },
      {
@@ -1115,48 +904,12 @@
       }
      },
      {
-      "id": "frost-thistle-lynx",
-      "why": "Tundra lynx (Bleed): a big cat of the cold lands (a beast)",
-      "budget": {
-       "map": 14,
-       "use": 112,
-       "verdict": "OVER"
-      }
-     },
-     {
       "id": "pale-oryx",
       "why": "Desert oryx (Dry, Pierce): the Glass Dunes' grazer",
       "budget": {
        "map": 14,
        "use": 92,
        "verdict": "ok"
-      }
-     },
-     {
-      "id": "sandstorm-roc",
-      "why": "Desert roc (Dry), 4/14: a big desert body",
-      "budget": {
-       "map": 14,
-       "use": 98,
-       "verdict": "ok"
-      }
-     },
-     {
-      "id": "glasswing-moth",
-      "why": "Desert moth (Brittle): a Glass Dunes insect",
-      "budget": {
-       "map": 14,
-       "use": 124,
-       "verdict": "OVER"
-      }
-     },
-     {
-      "id": "basalt-boar",
-      "why": "Volcanic boar (Grit): an Ashen Spurn brawler",
-      "budget": {
-       "map": 14,
-       "use": 104,
-       "verdict": "OVER"
       }
      },
      {
@@ -1177,7 +930,7 @@
      }
     ]
    },
-   "proposedCount": 86
+   "proposedCount": 79
   },
   "mystery": {
    "kind": "shop",
@@ -1216,7 +969,7 @@
    "todayRule": "PACKFAC1 (2026-12-16): pool 97 = every card of Packs 1-5 plus the 8 Hamper cards (pool 98); 5 cards, 135 Maple Leaves, Pack 6 odds; sold and shown first once Map 41 is cleared",
    "zone": null,
    "current": {
-    "count": 413,
+    "count": 411,
     "cards": [
      "acacia-giraffe",
      "acorn-pelter-squirrel",
@@ -1256,7 +1009,6 @@
      "bison-bulldozer",
      "blobfish",
      "bloodscent-shark",
-     "boar-rampager",
      "bobbit-worm",
      "bog-behemoth",
      "bogfire-newt",
@@ -1275,6 +1027,7 @@
      "cataphract-destrier",
      "caustic-scorpion",
      "cave-bat-swarm",
+     "cave-centipede",
      "cave-cricket",
      "cave-flitter",
      "cave-olm",
@@ -1466,7 +1219,6 @@
      "mountain-hare",
      "mouse-sapper",
      "mud-dauber-wasp",
-     "muntjac-barker",
      "musk-ox-matriarch",
      "muskrat-reedgatherer",
      "myxozoan",
@@ -1590,7 +1342,6 @@
      "swamp-rabbit",
      "swarm-matriarch",
      "swordfish-spearman",
-     "talon-archer",
      "talus-pika",
      "tapir",
      "tarantula-hawk",
@@ -1637,7 +1388,7 @@
     "add": [],
     "remove": []
    },
-   "proposedCount": 413
+   "proposedCount": 411
   },
   "pack4": {
    "kind": "unsold",
@@ -1646,7 +1397,7 @@
    "todayRule": "first map list on Maps 21-27; no shop pack sells pool 4, its cards come only from the card drop, the base reward track and raid claims (pool \"basic\"), from Map 21",
    "zone": "D",
    "current": {
-    "count": 93,
+    "count": 94,
     "cards": [
      "acorn-pelter-squirrel",
      "ammonite-fossil",
@@ -1666,6 +1417,7 @@
      "bramblewood-macaque",
      "cape-buffalo-bulwark",
      "carrion-crow",
+     "cave-centipede",
      "cave-warlord",
      "cleaner-wrasse",
      "cliff-swallow",
@@ -1744,7 +1496,7 @@
     ]
    },
    "inProposedZone": {
-    "count": 229,
+    "count": 228,
     "cards": [
      "acorn-pelter-squirrel",
      "alley-cat",
@@ -1776,7 +1528,6 @@
      "beluga",
      "berserker-boar",
      "bloodscent-shark",
-     "boar-rampager",
      "bogfire-newt",
      "boreal-elk",
      "bramblewood-macaque",
@@ -1785,6 +1536,7 @@
      "cape-buffalo-bulwark",
      "carrion-crow",
      "carrion-fly-swarm",
+     "cave-centipede",
      "cave-swiftlet",
      "cave-warlord",
      "chilli-parrot",
@@ -1875,7 +1627,6 @@
      "mountain-hare",
      "mouse-sapper",
      "mud-dauber-wasp",
-     "muntjac-barker",
      "musk-ox-calf",
      "musk-ox-matriarch",
      "narwhal-lancer",
@@ -1982,7 +1733,7 @@
     "remove": [],
     "note": "Maps 21-27: not tuned now (owner 11-06, BAL17-2: Maps 0-20 only)."
    },
-   "proposedCount": 229
+   "proposedCount": 228
   },
   "otters": {
    "kind": "faction",
@@ -2149,10 +1900,12 @@
    "todayRule": "starterDeckParts(pick).all for picks otters / hummingbirds / both (one copy each); the tutorial's 3 + 3 faction rewards come out of the faction pool",
    "zone": null,
    "current": {
-    "count": 16,
+    "count": 18,
     "cards": [
      "burrow-rabbit",
      "chipmunk-forager",
+     "cobalt-talon-skirmisher",
+     "crimson-wing-duelist-cadet",
      "crimson-wing-recruit",
      "duck-paddler",
      "farm-dog",
@@ -2160,13 +1913,13 @@
      "harvest-mouse",
      "honey-bee",
      "meadow-frog",
-     "mosswing-laborer",
      "otter-kit",
      "pond-duck",
      "pond-trout",
      "river-carp",
      "sheep",
-     "silver-minnow"
+     "silver-minnow",
+     "violet-vane-fletcher"
     ],
     "byPick": {
      "otters": [
@@ -2186,8 +1939,9 @@
       "silver-minnow"
      ],
      "hummingbirds": [
-      "crimson-wing-recruit",
-      "mosswing-laborer",
+      "crimson-wing-duelist-cadet",
+      "cobalt-talon-skirmisher",
+      "violet-vane-fletcher",
       "duck-paddler",
       "pond-trout",
       "meadow-frog",
@@ -2197,7 +1951,6 @@
       "chipmunk-forager",
       "harvest-mouse",
       "sheep",
-      "otter-kit",
       "honey-bee",
       "silver-minnow"
      ],
@@ -2223,7 +1976,7 @@
     "add": [],
     "remove": []
    },
-   "proposedCount": 16
+   "proposedCount": 18
   },
   "base": {
    "kind": "base",
@@ -2291,12 +2044,12 @@
    "title": "First Victory",
    "tier": "Bronze",
    "factionCardsToday": 1,
-   "card": "courier-pigeon",
+   "card": "marsh-harrier",
    "budgetMap": 0,
-   "why": "A pigeon that carries the news of your first win (Flying)",
+   "why": "Marsh Harrier: a card nothing else gives out, in budget at Map 0 (was Courier Pigeon, now found elsewhere or over budget)",
    "budget": {
     "map": 1,
-    "use": 89,
+    "use": 87,
     "verdict": "ok"
    }
   },
@@ -2317,52 +2070,52 @@
    "title": "Seasoned Warrior",
    "tier": "Silver",
    "factionCardsToday": 0,
-   "card": "sworn-shieldbearer",
+   "card": "parish-sergeant",
    "budgetMap": 3,
-   "why": "A village shieldbearer (Loyal) who joins a seasoned warrior",
+   "why": "Parish Sergeant: a card nothing else gives out, in budget at Map 3 (was Sworn Shieldbearer, now found elsewhere or over budget)",
    "budget": {
     "map": 3,
-    "use": 130,
-    "verdict": "OVER"
+    "use": 87,
+    "verdict": "ok"
    }
   },
   "streak_5": {
    "title": "Hot Streak",
    "tier": "Silver",
    "factionCardsToday": 0,
-   "card": "ember-wisp",
+   "card": "lichen-tortoise",
    "budgetMap": 4,
-   "why": "A hot streak: the Ember Firefly (Immolation)",
+   "why": "Lichen Tortoise: a card nothing else gives out, in budget at Map 4 (was Ember Firefly, now found elsewhere or over budget)",
    "budget": {
     "map": 5,
-    "use": 101,
-    "verdict": "OVER"
+    "use": 94,
+    "verdict": "ok"
    }
   },
   "collector_50": {
    "title": "Card Collector",
    "tier": "Bronze",
    "factionCardsToday": 0,
-   "card": "magpie-collector",
+   "card": "cane-toad",
    "budgetMap": 3,
-   "why": "The Magpie Collector, for the Card Collector",
+   "why": "Cane Toad: a card nothing else gives out, in budget at Map 3 (was Magpie Collector, now found elsewhere or over budget)",
    "budget": {
     "map": 3,
-    "use": 116,
-    "verdict": "OVER"
+    "use": 92,
+    "verdict": "ok"
    }
   },
   "leveler_1": {
    "title": "First Steps in the Forge",
    "tier": "Bronze",
    "factionCardsToday": 0,
-   "card": "grindstone-boar",
+   "card": "ant-hill",
    "budgetMap": 11,
-   "why": "A boar named for the grindstone (Friction), for your first Forge level",
+   "why": "Ant Hill: a card nothing else gives out, in budget at Map 11 (was Grindstone Boar, now found elsewhere or over budget)",
    "budget": {
     "map": 11,
-    "use": 115,
-    "verdict": "OVER"
+    "use": 88,
+    "verdict": "ok"
    }
   },
   "conquest_map": {
@@ -2382,12 +2135,12 @@
    "title": "Five Horizons",
    "tier": "Silver",
    "factionCardsToday": 2,
-   "card": "arctic-tern",
+   "card": "booming-bittern",
    "budgetMap": 6,
-   "why": "The arctic tern, the longest traveller, for Five Horizons",
+   "why": "Eurasian Bittern: a card nothing else gives out, in budget at Map 6 (was Arctic Tern, now found elsewhere or over budget)",
    "budget": {
     "map": 6,
-    "use": 90,
+    "use": 99,
     "verdict": "ok"
    }
   },
@@ -2395,51 +2148,51 @@
    "title": "Bramble Archivist",
    "tier": "Silver",
    "factionCardsToday": 1,
-   "card": "owl-fletcher",
+   "card": "adder-ambusher",
    "budgetMap": 8,
-   "why": "A wise owl (Flying, Arrow) for the Bramble Archivist",
+   "why": "Adder Ambusher: a card nothing else gives out, in budget at Map 8 (was Owl Fletcher, now found elsewhere or over budget)",
    "budget": {
     "map": 8,
-    "use": 114,
-    "verdict": "OVER"
+    "use": 95,
+    "verdict": "ok"
    }
   },
   "leveler_10": {
    "title": "Forge Regular",
    "tier": "Silver",
    "factionCardsToday": 0,
-   "card": "geode-scorpion",
+   "card": "naked-mole-rat-digger",
    "budgetMap": 12,
-   "why": "A geode scorpion (Crystallise) for the Forge Regular",
+   "why": "Naked Mole-rat Digger: a card nothing else gives out, in budget at Map 12 (was Geode Scorpion, now found elsewhere or over budget)",
    "budget": {
     "map": 12,
-    "use": 136,
-    "verdict": "OVER"
+    "use": 89,
+    "verdict": "ok"
    }
   },
   "raid_unlock_1": {
    "title": "Raid Ready",
    "tier": "Bronze",
    "factionCardsToday": 0,
-   "card": "trebuchet-crew",
+   "card": "ant-warrior",
    "budgetMap": 13,
-   "why": "A beaver trebuchet (Volley, Siege) for your first raid",
+   "why": "Ant Warrior: a card nothing else gives out, in budget at Map 13 (was Trebuchet Crew, now found elsewhere or over budget)",
    "budget": {
     "map": 13,
-    "use": 106,
-    "verdict": "OVER"
+    "use": 88,
+    "verdict": "ok"
    }
   },
   "wins_50": {
    "title": "Battle-Hardened",
    "tier": "Gold",
    "factionCardsToday": 2,
-   "card": "stag-beetle",
+   "card": "colony",
    "budgetMap": 12,
-   "why": "A stag beetle (Armor, Sweep), battle-hardened",
+   "why": "Colony: a card nothing else gives out, in budget at Map 12 (was Stag Beetle, now found elsewhere or over budget)",
    "budget": {
     "map": 12,
-    "use": 88,
+    "use": 85,
     "verdict": "ok"
    }
   },
@@ -2447,12 +2200,12 @@
    "title": "Unstoppable",
    "tier": "Gold",
    "factionCardsToday": 0,
-   "card": "boar-rampager",
+   "card": "quill-thorn-boar",
    "budgetMap": 12,
-   "why": "A boar that cannot be stopped (Sweep)",
+   "why": "Quill-Thorn Boar: a card nothing else gives out, in budget at Map 12 (was Boar Rampager, now found elsewhere or over budget)",
    "budget": {
     "map": 12,
-    "use": 86,
+    "use": 94,
     "verdict": "ok"
    }
   },
@@ -2473,12 +2226,12 @@
    "title": "To the Caldera",
    "tier": "Gold",
    "factionCardsToday": 3,
-   "card": "ashwing-ptarmigan",
+   "card": "obsidian-lich",
    "budgetMap": 20,
-   "why": "A ptarmigan of ash and snow, for reaching the Caldera",
+   "why": "Obsidian Lich: a card nothing else gives out, in budget at Map 20 (was Rock Ptarmigan, now found elsewhere or over budget)",
    "budget": {
     "map": 20,
-    "use": 97,
+    "use": 76,
     "verdict": "ok"
    }
   },
@@ -2486,12 +2239,12 @@
    "title": "Eye of the Volcano",
    "tier": "Gold",
    "factionCardsToday": 0,
-   "card": "salamander-pyromancer",
+   "card": "irradiated-couatl",
    "budgetMap": 20,
-   "why": "The Volcano Lair's pyromancer (Fireball), for the crater's heart",
+   "why": "Irradiated Couatl: a card nothing else gives out, in budget at Map 20 (was Salamander Pyromancer, now found elsewhere or over budget)",
    "budget": {
     "map": 22,
-    "use": 94,
+    "use": 90,
     "verdict": "ok"
    }
   },
@@ -2499,13 +2252,13 @@
    "title": "Wyrmslayer",
    "tier": "Dragon",
    "factionCardsToday": 3,
-   "card": "thunder-lizard",
+   "card": "marshal-tuskwell",
    "budgetMap": 21,
-   "why": "A dragon-kin thunder lizard for the Wyrmslayer",
+   "why": "Marshal Tuskwell: a card nothing else gives out, in budget at Map 21 (was Thunder Lizard, now found elsewhere or over budget)",
    "budget": {
     "map": 22,
-    "use": 103,
-    "verdict": "OVER"
+    "use": 84,
+    "verdict": "ok"
    }
   }
  },
@@ -2513,51 +2266,51 @@
   "liveCards": 966,
   "sourcesToday": {
    "faction": 85,
-   "skirmish-unique": 153,
-   "pack": 391,
-   "base": 27,
+   "skirmish-unique": 152,
+   "pack": 392,
+   "base": 25,
    "none": 222,
    "reward": 16,
    "pack-unique": 27,
-   "starter": 16,
+   "starter": 18,
    "special": 29
   },
   "sourcesProposed": {
    "faction": 86,
-   "skirmish-unique": 153,
-   "pack": 419,
-   "base": 27,
-   "none": 207,
-   "pack-unique": 22,
-   "achievement": 4,
-   "starter": 16,
+   "skirmish-unique": 152,
+   "pack": 420,
+   "base": 25,
+   "none": 196,
+   "achievement": 17,
+   "pack-unique": 20,
+   "starter": 18,
    "reward": 3,
    "special": 29
   },
   "packCounts": {
    "bronze": {
-    "now": 62,
+    "now": 61,
     "inProposedZone": 60,
-    "add": 20,
+    "add": 11,
     "remove": 0,
     "movedIn": 3,
-    "proposed": 77
+    "proposed": 70
    },
    "silver": {
-    "now": 70,
-    "inProposedZone": 65,
-    "add": 20,
+    "now": 68,
+    "inProposedZone": 64,
+    "add": 9,
     "remove": 4,
     "movedIn": 1,
-    "proposed": 82
+    "proposed": 71
    },
    "gold": {
     "now": 86,
     "inProposedZone": 69,
-    "add": 20,
+    "add": 13,
     "remove": 1,
     "movedIn": 0,
-    "proposed": 86
+    "proposed": 79
    },
    "mystery": {
     "now": 10,
@@ -2567,19 +2320,19 @@
     "proposed": 10
    },
    "world1": {
-    "now": 413,
+    "now": 411,
     "add": 0,
     "remove": 0,
     "movedIn": 0,
-    "proposed": 413
+    "proposed": 411
    },
    "pack4": {
-    "now": 93,
-    "inProposedZone": 229,
+    "now": 94,
+    "inProposedZone": 228,
     "add": 0,
     "remove": 0,
     "movedIn": 0,
-    "proposed": 229
+    "proposed": 228
    },
    "otters": {
     "now": 35,
@@ -2603,11 +2356,11 @@
     "proposed": 15
    },
    "starter": {
-    "now": 16,
+    "now": 18,
     "add": 0,
     "remove": 0,
     "movedIn": 0,
-    "proposed": 16
+    "proposed": 18
    },
    "base": {
     "now": 44,
@@ -2680,28 +2433,11 @@
     "giant-otter"
    ],
    "onNoList": "166 cards (ids under sources, flag \"unobtainable: on no map list\")",
-   "afterProposal": 207
+   "afterProposal": 196
   },
   "skirmishUniqueInPack": {
-   "today": [
-    "boar-rampager",
-    "talon-archer",
-    "muntjac-barker"
-   ],
-   "proposed": [
-    "boar-rampager",
-    "bear-cub",
-    "timber-wolf-pack",
-    "sandstorm-roc",
-    "jackrabbit-sprinter",
-    "talon-archer",
-    "cave-centipede",
-    "archerfish",
-    "lionfish",
-    "muntjac-barker",
-    "conger-eel",
-    "hazel-coppice"
-   ]
+   "today": [],
+   "proposed": []
   },
   "offTheme": [
    {
@@ -2791,12 +2527,6 @@
     "pack": "silver"
    },
    {
-    "fight": "msr:63-1",
-    "id": "hammerhead-shark",
-    "fightZone": "D",
-    "pack": "silver"
-   },
-   {
     "fight": "mcq:64-1",
     "id": "gravel-mole",
     "fightZone": "D",
@@ -2807,24 +2537,6 @@
     "id": "dhole-runner",
     "fightZone": "D",
     "pack": "gold"
-   },
-   {
-    "fight": "mtr:68-1",
-    "id": "basalt-boar",
-    "fightZone": "D",
-    "pack": "gold"
-   },
-   {
-    "fight": "mkf:70-3",
-    "id": "kelpborn-otter",
-    "fightZone": "D",
-    "pack": "silver"
-   },
-   {
-    "fight": "mfj:72-2",
-    "id": "glasswing-moth",
-    "fightZone": "D",
-    "pack": "gold"
    }
   ],
   "missingFight": [],
@@ -2832,106 +2544,41 @@
    "note": "starting-deck cards with no other source: the one starting copy is all a player can ever hold",
    "ids": []
   },
-  "unsoldPack4": 93,
-  "awaitingSourceInProposal": [
-   "bog-shrew"
-  ],
+  "unsoldPack4": 94,
+  "awaitingSourceInProposal": [],
   "budgetOverInProposal": [
-   "village-miller (bronze, Map 0, 164%)",
-   "clover-butterfly (bronze, Map 0, 122%)",
-   "pigeon-peon (bronze, Map 0, 115%)",
-   "signal-crayfish (bronze, Map 1, 108%)",
-   "peat-cutter-vole (bronze, Map 0, 102%)",
-   "mosquito-cloud (bronze, Map 0, 108%)",
-   "bog-shrew (bronze, Map 0, 107%)",
    "gangrenous-leech (bronze, Map 1, 118%)",
-   "cave-pseudoscorpion (silver, Map 8, 143%)",
-   "cave-centipede (silver, Map 8, 114%)",
-   "kelpborn-otter (silver, Map 8, 134%)",
-   "hammerhead-shark (silver, Map 8, 107%)",
-   "marmot-stonecutter (silver, Map 8, 105%)",
-   "woodpecker-sapper (silver, Map 8, 111%)",
-   "muntjac-barker (silver, Map 8, 117%)",
-   "termite-mound (gold, Map 14, 116%)",
-   "ringed-seal (gold, Map 14, 102%)",
-   "frost-thistle-lynx (gold, Map 14, 112%)",
-   "glasswing-moth (gold, Map 14, 124%)",
-   "basalt-boar (gold, Map 14, 104%)",
-   "crimson-wing-drumcaller (hummingbirds, Map 5, 114%)",
-   "sworn-shieldbearer (achievement, Map 3, 130%)",
-   "ember-wisp (achievement, Map 5, 101%)",
-   "magpie-collector (achievement, Map 3, 116%)",
-   "grindstone-boar (achievement, Map 11, 115%)",
-   "owl-fletcher (achievement, Map 8, 114%)",
-   "geode-scorpion (achievement, Map 12, 136%)",
-   "trebuchet-crew (achievement, Map 13, 106%)",
-   "thunder-lizard (achievement, Map 22, 103%)"
+   "crimson-wing-drumcaller (hummingbirds, Map 5, 114%)"
   ],
   "proposalNotOrphan": [
    "briarback-hedgehog (bronze: today pack)",
-   "hazel-coppice (bronze: today skirmish-unique)",
    "ladybird-guard (bronze: today pack)",
-   "clover-butterfly (bronze: today pack)",
    "leopard-slug (bronze: today pack)",
    "red-backed-salamander (bronze: today pack)",
-   "jackrabbit-sprinter (bronze: today skirmish-unique)",
    "limpet-clinger (bronze: today pack)",
    "great-crested-grebe (bronze: today pack)",
    "dam-keeper-beaver (bronze: today pack)",
    "raft-spider (bronze: today pack)",
-   "peat-cutter-vole (bronze: today pack)",
    "marsh-mallow-hare (bronze: today pack)",
-   "mosquito-cloud (bronze: today pack)",
    "fungus-gnat-cloud (bronze: today pack)",
-   "cave-pseudoscorpion (silver: today pack)",
    "guano-beetle (silver: today pack)",
    "gravel-mole (silver: today pack)",
    "ghost-crayfish (silver: today pack)",
    "baby-bat (silver: today pack)",
-   "cave-centipede (silver: today skirmish-unique)",
-   "kelpborn-otter (silver: today pack)",
-   "conger-eel (silver: today skirmish-unique)",
-   "archerfish (silver: today skirmish-unique)",
    "sea-hare (silver: today pack)",
-   "lionfish (silver: today skirmish-unique)",
-   "hammerhead-shark (silver: today pack)",
-   "marmot-stonecutter (silver: today pack)",
    "jay-pilferer (silver: today pack)",
    "smoke-raccoon (silver: today pack)",
-   "woodpecker-sapper (silver: today pack)",
    "beaver-feller (silver: today pack)",
-   "bear-cub (silver: today skirmish-unique)",
-   "muntjac-barker (silver: today skirmish-unique)",
-   "termite-mound (gold: today pack)",
    "plains-zebra (gold: today pack)",
    "marula-monkey (gold: today pack)",
-   "timber-wolf-pack (gold: today skirmish-unique)",
    "pinecone-sapper (gold: today pack)",
-   "ringed-seal (gold: today pack)",
    "tundra-musk-ox (gold: today pack)",
    "lemming-swarm (gold: today pack)",
-   "frost-thistle-lynx (gold: today pack)",
    "pale-oryx (gold: today pack)",
-   "sandstorm-roc (gold: today skirmish-unique)",
-   "glasswing-moth (gold: today pack)",
-   "basalt-boar (gold: today pack)",
    "scree-goat (gold: today pack)",
    "crimson-wing-drumcaller (hummingbirds: today faction)",
-   "courier-pigeon (achievement: today pack)",
    "warren-scout (achievement: today pack)",
-   "ember-wisp (achievement: today pack)",
-   "magpie-collector (achievement: today pack)",
-   "grindstone-boar (achievement: today skirmish-unique)",
-   "eagle-diver (achievement: today pack)",
-   "arctic-tern (achievement: today pack)",
-   "owl-fletcher (achievement: today skirmish-unique)",
-   "geode-scorpion (achievement: today pack)",
-   "trebuchet-crew (achievement: today pack)",
-   "stag-beetle (achievement: today pack)",
-   "boar-rampager (achievement: today skirmish-unique)",
-   "ashwing-ptarmigan (achievement: today pack)",
-   "salamander-pyromancer (achievement: today pack)",
-   "thunder-lizard (achievement: today pack)"
+   "eagle-diver (achievement: today pack)"
   ]
  },
  "sources": {
@@ -3057,11 +2704,24 @@
    "where": [
     "list:muc@46"
    ],
+   "proposed": {
+    "source": "achievement",
+    "where": [
+     "achievement:raid_unlock_1",
+     "list:muc@46"
+    ]
+   },
    "flag": "unobtainable: on a map list (an enemy card only)"
   },
   "ant-hill": {
    "source": "none",
    "where": [],
+   "proposed": {
+    "source": "achievement",
+    "where": [
+     "achievement:leveler_1"
+    ]
+   },
    "flag": "unobtainable: on no map list"
   },
   "otter-scout": {
@@ -3081,15 +2741,7 @@
    "where": [
     "skirmish:mv 11-A-2",
     "list:mv@24"
-   ],
-   "proposed": {
-    "source": "skirmish-unique",
-    "where": [
-     "skirmish:mv 11-A-2",
-     "achievement:collector_100",
-     "list:mv@24"
-    ]
-   }
+   ]
   },
   "owl-sentinel": {
    "source": "pack",
@@ -3377,7 +3029,6 @@
     "source": "pack",
     "where": [
      "pack:pack4",
-     "achievement:streak_5",
      "list:m3@39"
     ]
    }
@@ -3603,21 +3254,9 @@
    "source": "skirmish-unique",
    "where": [
     "skirmish:mdd 28-6",
-    "pack:silver",
-    "pack:world1",
     "list:mbb@47",
     "list:mdd@34"
-   ],
-   "proposed": {
-    "source": "skirmish-unique",
-    "where": [
-     "skirmish:mdd 28-6",
-     "pack:pack4",
-     "achievement:streak_10",
-     "list:mbb@47",
-     "list:mdd@34"
-    ]
-   }
+   ]
   },
   "turtle-bastion": {
    "source": "pack",
@@ -3781,16 +3420,7 @@
     "skirmish:mr 13-1",
     "list:mr@12",
     "list:mt@21"
-   ],
-   "proposed": {
-    "source": "skirmish-unique",
-    "where": [
-     "skirmish:mr 13-1",
-     "pack:silver",
-     "list:mr@12",
-     "list:mt@21"
-    ]
-   }
+   ]
   },
   "woodland-brawler": {
    "source": "none",
@@ -4013,6 +3643,12 @@
   "adder-ambusher": {
    "source": "none",
    "where": [],
+   "proposed": {
+    "source": "achievement",
+    "where": [
+     "achievement:collector_100"
+    ]
+   },
    "flag": "unobtainable: on no map list"
   },
   "constrictor-coil": {
@@ -4362,6 +3998,12 @@
   "quill-thorn-boar": {
    "source": "none",
    "where": [],
+   "proposed": {
+    "source": "achievement",
+    "where": [
+     "achievement:streak_10"
+    ]
+   },
    "flag": "unobtainable: on no map list"
   },
   "berserker-boar": {
@@ -4446,6 +4088,12 @@
   "colony": {
    "source": "none",
    "where": [],
+   "proposed": {
+    "source": "achievement",
+    "where": [
+     "achievement:wins_50"
+    ]
+   },
    "flag": "unobtainable: on no map list"
   },
   "nest": {
@@ -4568,7 +4216,6 @@
    "proposed": {
     "source": "pack",
     "where": [
-     "pack:gold",
      "pack:pack4",
      "list:mwg@51",
      "list:mbk@36"
@@ -5130,16 +4777,7 @@
     "skirmish:mt 16-7",
     "list:mt@21",
     "list:mtr@30"
-   ],
-   "proposed": {
-    "source": "skirmish-unique",
-    "where": [
-     "skirmish:mt 16-7",
-     "pack:gold",
-     "list:mt@21",
-     "list:mtr@30"
-    ]
-   }
+   ]
   },
   "tide-pool-crab": {
    "source": "pack",
@@ -5461,16 +5099,7 @@
     "skirmish:md 18-4",
     "list:md@19",
     "list:mtr@30"
-   ],
-   "proposed": {
-    "source": "skirmish-unique",
-    "where": [
-     "skirmish:md 18-4",
-     "pack:gold",
-     "list:md@19",
-     "list:mtr@30"
-    ]
-   }
+   ]
   },
   "frost-hare-sprinter": {
    "source": "none",
@@ -5787,16 +5416,7 @@
     "skirmish:mf 1-5",
     "list:mf@1",
     "list:mtg@11"
-   ],
-   "proposed": {
-    "source": "skirmish-unique",
-    "where": [
-     "skirmish:mf 1-5",
-     "pack:bronze",
-     "list:mf@1",
-     "list:mtg@11"
-    ]
-   }
+   ]
   },
   "shrine-bell-ringer": {
    "source": "none",
@@ -5860,7 +5480,6 @@
    "proposed": {
     "source": "pack",
     "where": [
-     "pack:gold",
      "pack:pack4",
      "first-clear:mtr:68-1",
      "list:m3@39",
@@ -5943,7 +5562,6 @@
    "proposed": {
     "source": "pack",
     "where": [
-     "pack:gold",
      "pack:pack4",
      "list:m21@38",
      "list:m22@45"
@@ -6169,7 +5787,6 @@
    "proposed": {
     "source": "pack",
     "where": [
-     "pack:gold",
      "pack:pack4",
      "first-clear:mfj:72-2",
      "list:m10@46",
@@ -6217,7 +5834,6 @@
    "source": "starter",
    "where": [
     "starter:otters",
-    "starter:hummingbirds",
     "starter:both",
     "base"
    ]
@@ -6413,15 +6029,13 @@
   "crimson-wing-recruit": {
    "source": "starter",
    "where": [
-    "starter:hummingbirds",
     "starter:both",
     "base"
    ]
   },
   "mosswing-laborer": {
-   "source": "starter",
+   "source": "base",
    "where": [
-    "starter:hummingbirds",
     "base"
    ]
   },
@@ -6432,8 +6046,9 @@
    ]
   },
   "violet-vane-fletcher": {
-   "source": "base",
+   "source": "starter",
    "where": [
+    "starter:hummingbirds",
     "base"
    ]
   },
@@ -6450,14 +6065,16 @@
    ]
   },
   "crimson-wing-duelist-cadet": {
-   "source": "base",
+   "source": "starter",
    "where": [
+    "starter:hummingbirds",
     "base"
    ]
   },
   "cobalt-talon-skirmisher": {
-   "source": "base",
+   "source": "starter",
    "where": [
+    "starter:hummingbirds",
     "base"
    ]
   },
@@ -6666,7 +6283,6 @@
     "source": "pack",
     "where": [
      "pack:bronze",
-     "achievement:first_win",
      "list:mq@3"
     ]
    }
@@ -6850,6 +6466,12 @@
   "parish-sergeant": {
    "source": "none",
    "where": [],
+   "proposed": {
+    "source": "achievement",
+    "where": [
+     "achievement:wins_10"
+    ]
+   },
    "flag": "unobtainable: on no map list"
   },
   "land-tiller": {
@@ -6882,7 +6504,6 @@
    "proposed": {
     "source": "pack",
     "where": [
-     "pack:bronze",
      "pack:pack4",
      "list:m23@41",
      "list:mcm@48"
@@ -7025,20 +6646,9 @@
    "source": "skirmish-unique",
    "where": [
     "skirmish:mtg 25-7",
-    "pack:silver",
-    "pack:world1",
     "list:muc@46",
     "list:mtg@11"
-   ],
-   "proposed": {
-    "source": "skirmish-unique",
-    "where": [
-     "skirmish:mtg 25-7",
-     "pack:silver",
-     "list:muc@46",
-     "list:mtg@11"
-    ]
-   }
+   ]
   },
   "sergeant-bramblefox": {
    "source": "skirmish-unique",
@@ -7394,6 +7004,12 @@
   "irradiated-couatl": {
    "source": "none",
    "where": [],
+   "proposed": {
+    "source": "achievement",
+    "where": [
+     "achievement:eye_volcano"
+    ]
+   },
    "flag": "unobtainable: on no map list"
   },
   "heartwood-treant": {
@@ -7454,12 +7070,6 @@
   "sworn-shieldbearer": {
    "source": "none",
    "where": [],
-   "proposed": {
-    "source": "achievement",
-    "where": [
-     "achievement:wins_10"
-    ]
-   },
    "flag": "unobtainable: on no map list"
   },
   "crown-pretender": {
@@ -7485,18 +7095,7 @@
     "list:m9@54",
     "list:mlb@52",
     "list:mtr@30"
-   ],
-   "proposed": {
-    "source": "skirmish-unique",
-    "where": [
-     "skirmish:mtr 68-2",
-     "achievement:leveler_1",
-     "list:m3@39",
-     "list:m9@54",
-     "list:mlb@52",
-     "list:mtr@30"
-    ]
-   }
+   ]
   },
   "rainmaker-frog": {
    "source": "none",
@@ -7600,6 +7199,12 @@
   "obsidian-lich": {
    "source": "none",
    "where": [],
+   "proposed": {
+    "source": "achievement",
+    "where": [
+     "achievement:conquest_road"
+    ]
+   },
    "flag": "unobtainable: on no map list"
   },
   "ember-revenant": {
@@ -7629,12 +7234,6 @@
   "pigeon-peon": {
    "source": "none",
    "where": [],
-   "proposed": {
-    "source": "pack-unique",
-    "where": [
-     "pack:bronze"
-    ]
-   },
    "flag": "unobtainable: on no map list"
   },
   "marching-elephant": {
@@ -7853,17 +7452,19 @@
    ]
   },
   "cave-centipede": {
-   "source": "skirmish-unique",
+   "source": "pack",
    "where": [
-    "skirmish:mjd 10-B-2",
+    "pack:pack4",
+    "pack:world1",
+    "first-clear:mjd:10-B-2",
     "list:mjd@21",
     "list:mbb@47"
    ],
    "proposed": {
-    "source": "skirmish-unique",
+    "source": "pack",
     "where": [
-     "skirmish:mjd 10-B-2",
-     "pack:silver",
+     "pack:pack4",
+     "first-clear:mjd:10-B-2",
      "list:mjd@21",
      "list:mbb@47"
     ]
@@ -8085,7 +7686,6 @@
    "proposed": {
     "source": "pack",
     "where": [
-     "pack:bronze",
      "pack:silver",
      "list:mh@10"
     ]
@@ -8503,7 +8103,6 @@
    "proposed": {
     "source": "pack",
     "where": [
-     "pack:silver",
      "pack:pack4",
      "first-clear:msr:63-1",
      "list:mj@56",
@@ -9075,6 +8674,12 @@
   "lichen-tortoise": {
    "source": "none",
    "where": [],
+   "proposed": {
+    "source": "achievement",
+    "where": [
+     "achievement:streak_5"
+    ]
+   },
    "flag": "unobtainable: on no map list"
   },
   "swift-fox": {
@@ -9207,7 +8812,6 @@
    "proposed": {
     "source": "pack",
     "where": [
-     "pack:silver",
      "pack:pack4",
      "list:mbb@47",
      "list:mrf@32",
@@ -9276,15 +8880,7 @@
    "where": [
     "skirmish:mk 9-2",
     "list:mk@13"
-   ],
-   "proposed": {
-    "source": "skirmish-unique",
-    "where": [
-     "skirmish:mk 9-2",
-     "pack:silver",
-     "list:mk@13"
-    ]
-   }
+   ]
   },
   "spitting-spider": {
    "source": "pack",
@@ -9377,7 +8973,6 @@
     "source": "pack",
     "where": [
      "pack:pack4",
-     "achievement:world_boss",
      "list:mx@40"
     ]
    }
@@ -9413,7 +9008,6 @@
     "source": "pack",
     "where": [
      "pack:pack4",
-     "achievement:eye_volcano",
      "list:me@55",
      "list:m11@40",
      "list:msn@53"
@@ -9757,7 +9351,6 @@
     "source": "pack",
     "where": [
      "pack:pack4",
-     "achievement:leveler_10",
      "list:m3@39",
      "list:me@55"
     ]
@@ -9904,7 +9497,6 @@
     "source": "pack",
     "where": [
      "pack:pack4",
-     "achievement:conquest_road",
      "first-clear:m22:22-2",
      "list:m6@43",
      "list:m22@45",
@@ -9985,7 +9577,6 @@
     "source": "pack",
     "where": [
      "pack:pack4",
-     "achievement:raid_unlock_1",
      "list:m23@41",
      "list:mrf@32",
      "list:mbs@27"
@@ -9997,6 +9588,13 @@
    "where": [
     "list:m23@41"
    ],
+   "proposed": {
+    "source": "achievement",
+    "where": [
+     "achievement:world_boss",
+     "list:m23@41"
+    ]
+   },
    "flag": "unobtainable: on a map list (an enemy card only)"
   },
   "great-gate": {
@@ -10303,7 +9901,6 @@
    "proposed": {
     "source": "pack",
     "where": [
-     "pack:bronze",
      "pack:pack4",
      "list:mwg@51"
     ]
@@ -10398,7 +9995,6 @@
     "source": "pack",
     "where": [
      "pack:pack4",
-     "achievement:wins_50",
      "list:mo@49",
      "list:mbk@36"
     ]
@@ -10784,6 +10380,12 @@
   "booming-bittern": {
    "source": "none",
    "where": [],
+   "proposed": {
+    "source": "achievement",
+    "where": [
+     "achievement:conquest_maps_5"
+    ]
+   },
    "flag": "unobtainable: on no map list"
   },
   "giant-water-bug": {
@@ -10805,6 +10407,12 @@
   "marsh-harrier": {
    "source": "none",
    "where": [],
+   "proposed": {
+    "source": "achievement",
+    "where": [
+     "achievement:first_win"
+    ]
+   },
    "flag": "unobtainable: on no map list"
   },
   "raft-spider": {
@@ -11172,15 +10780,7 @@
    "where": [
     "skirmish:m2 4-3",
     "list:m2@14"
-   ],
-   "proposed": {
-    "source": "skirmish-unique",
-    "where": [
-     "skirmish:m2 4-3",
-     "pack:silver",
-     "list:m2@14"
-    ]
-   }
+   ]
   },
   "giant-clam": {
    "source": "pack",
@@ -11335,19 +10935,8 @@
    "source": "skirmish-unique",
    "where": [
     "skirmish:mbb 35-2",
-    "pack:bronze",
-    "pack:world1",
     "list:mbb@47"
-   ],
-   "proposed": {
-    "source": "skirmish-unique",
-    "where": [
-     "skirmish:mbb 35-2",
-     "pack:silver",
-     "pack:pack4",
-     "list:mbb@47"
-    ]
-   }
+   ]
   },
   "anvil-thrush": {
    "source": "pack",
@@ -11450,7 +11039,6 @@
     "source": "pack",
     "where": [
      "pack:pack4",
-     "achievement:conquest_maps_5",
      "first-clear:m6:17-4",
      "list:m6@43",
      "list:mif@43",
@@ -11508,7 +11096,6 @@
    "proposed": {
     "source": "pack",
     "where": [
-     "pack:gold",
      "pack:pack4",
      "list:m6@43",
      "list:mif@43",
@@ -11745,6 +11332,12 @@
   "cane-toad": {
    "source": "none",
    "where": [],
+   "proposed": {
+    "source": "achievement",
+    "where": [
+     "achievement:collector_50"
+    ]
+   },
    "flag": "unobtainable: on no map list"
   },
   "inland-taipan": {
@@ -11982,12 +11575,6 @@
   "bog-shrew": {
    "source": "none",
    "where": [],
-   "proposed": {
-    "source": "pack-unique",
-    "where": [
-     "pack:bronze"
-    ]
-   },
    "flag": "unobtainable: on no map list",
    "awaitingSource": true
   },
@@ -12026,7 +11613,6 @@
    "proposed": {
     "source": "pack",
     "where": [
-     "pack:silver",
      "pack:pack4",
      "first-clear:mkf:70-3",
      "list:mkf@33"
@@ -12038,15 +11624,7 @@
    "where": [
     "skirmish:m2 4-1",
     "list:m2@14"
-   ],
-   "proposed": {
-    "source": "skirmish-unique",
-    "where": [
-     "skirmish:m2 4-1",
-     "pack:silver",
-     "list:m2@14"
-    ]
-   }
+   ]
   },
   "selkie-wavebinder": {
    "source": "skirmish-unique",
@@ -12067,7 +11645,6 @@
    "proposed": {
     "source": "pack",
     "where": [
-     "pack:silver",
      "pack:pack4",
      "list:m22@45",
      "list:mcq@26"
@@ -12137,15 +11714,7 @@
    "where": [
     "skirmish:mf 1-5",
     "list:mf@1"
-   ],
-   "proposed": {
-    "source": "skirmish-unique",
-    "where": [
-     "skirmish:mf 1-5",
-     "pack:bronze",
-     "list:mf@1"
-    ]
-   }
+   ]
   },
   "beachcomber-sanderling": {
    "source": "pack",
@@ -12287,7 +11856,6 @@
     "source": "pack",
     "where": [
      "pack:pack4",
-     "achievement:collector_50",
      "list:mcm@48",
      "list:mcq@26"
     ]
@@ -13310,6 +12878,12 @@
   "naked-mole-rat-digger": {
    "source": "none",
    "where": [],
+   "proposed": {
+    "source": "achievement",
+    "where": [
+     "achievement:leveler_10"
+    ]
+   },
    "flag": "unobtainable: on no map list"
   },
   "rivergate-bulwark": {

@@ -40,6 +40,7 @@ async def main():
         ctx = await b.new_context(viewport={'width': 1366, 'height': 900}, color_scheme='dark')
         pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.add_init_script(SKIP); await pg.goto(url); await pg.wait_for_timeout(1800)
+        await pg.evaluate("ensureGroup('admin')")  # 2026-12-31 (OPT1): the admin screens are a file of their own
         subs = await pg.evaluate("ui44ProsSubs().map(m=> ({id: m.id, name: m.name, cur: ui44CurrentAfter(m.id)}))")
         ok(len(subs) >= 14 and not any(s['id'] in ('mtut', 'mm', 'muc', 'tw') for s in subs), f"{len(subs)} side maps get the view, not the Tutorial / endless / tower")
         for sb in subs:

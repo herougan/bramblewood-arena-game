@@ -16,12 +16,12 @@ if(fs.existsSync(builtP)){
   // loader, __bwEngineText); the marker comment is stripped from the shipped text, so the check is that the text file is the head of the engine file.
   const built = (fs.readFileSync.real || fs.readFileSync).call(fs, builtP, 'utf8');
   ok(!/window\.__BRAMBLEWOOD_ENGINE_SRC__ = "/.test(built), '1. the built page has no engine string literal');
-  const em = /<script id="bwEngineBlock" src="(assets\/js\/engine\.[0-9a-f]{10}\.js)"><\/script>/.exec(built), tm = /s\.src = '(assets\/js\/engine-text\.[0-9a-f]{10}\.js)'/.exec(built);
+  const em = /<script id="bwEngineBlock" src="(assets\/js\/engine\.[0-9a-f]{10}\.js)"[^>]*><\/script>/.exec(built), tm = /s\.src = '(assets\/js\/engine-text\.[0-9a-f]{10}\.js)'/.exec(built);
   ok(em && tm, '1. the page names the engine file and the engine text file');
   const block = em ? fs.readFileSync(path.join(ROOT, em[1]), 'utf8') : '';
   const win = {}; if(tm) vm.runInNewContext(fs.readFileSync(path.join(ROOT, tm[1]), 'utf8'), {window: win});
   const src = win.__BW_ENGINE_TEXT;
-  ok(typeof src === 'string' && src.length > 500000 && src.length < block.length && block.startsWith(src), '1. the engine text is the head of the engine file: ' + (src && src.length));
+  ok(typeof src === 'string' && src.length > 500000 && src === block + '\n', '1. the engine text is the engine file: ' /* 2026-12-30 (OPT1): the rest of the block has files of its own */ + (src && src.length));
   let compiles = true; try{ new vm.Script(src + '\n;'); }catch(e){ compiles = false; }
   ok(compiles, '1. the engine text compiles on its own');
 }

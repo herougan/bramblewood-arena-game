@@ -241,7 +241,7 @@ solo.forEach(t => queue.splice(queue.indexOf(t), 1));
 const LOCK_UI = process.env.CI !== 'true' && !process.env.PIPELINE_LOCK_HELD && !process.env.BW_NO_LOCK;
 const LOCK_WAIT = +process.env.BW_LOCK_WAIT || 3600;
 // 2026-12-31 (LAG4): a test that times frames, loading or the main thread runs alone (class ui); the others share two lanes (class test)
-const TIMED = t => SOLO.has(t.file) || /perf|lag\d|startcost|stage|opt\d|animspeed|poll\d|loadcut|codexlag/i.test(t.file);
+const TIMED = t => SOLO.has(t.file) || /perf|lag\d|startcost|stage|opt\d|animspeed|poll\d|loadcut|codexlag|rainfx|vfx1207/i.test(t.file);
 // 2026-12-24 (E2E-RPG): a long browser test that takes and gives back the lock per segment itself (each segment under locked.sh), so other packages' tests run between its segments
 const SELF_LOCK = new Set(['tests/e2e/rpg_flow_2026_12_24.py']);
 const isBrowser = t => { try { return isE2E(t) || /playwright|chromium/.test(fs.readFileSync(path.join(ROOT, t.file), 'utf8')); } catch (e) { return false; } };

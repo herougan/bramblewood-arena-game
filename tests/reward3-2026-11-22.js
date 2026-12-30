@@ -34,6 +34,7 @@ async function browser() {
     await pg.addInitScript("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1');");
     await pg.goto('file://' + path.join(ROOT, 'index.html'), { waitUntil: 'domcontentloaded', timeout: 180000 });
     await pg.waitForFunction("typeof switchTab === 'function' && typeof rw3Toggle === 'function'", null, { timeout: 180000 }); await pg.waitForTimeout(1500);
+    await pg.evaluate("ensureGroup('admin')"); // 2026-12-31 (OPT1): the admin screens are a file of their own
     const ev = f => pg.evaluate(f);
     await ev("adminModeEnabled = true; rw3State = {}; packIndexReset();");
 

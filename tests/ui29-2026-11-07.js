@@ -53,6 +53,7 @@ async function browser(){
       await ctx.route('**/*', r=> r.request().url().startsWith('file:') ? r.continue() : r.abort());
       const pg = await ctx.newPage(); pg.on('pageerror', e=> errs.push(`@${w}: ` + String(e)));
       await pg.addInitScript(INIT); await pg.goto(URL, {waitUntil: 'domcontentloaded', timeout: 90000}); await pg.waitForTimeout(2500);
+      await pg.evaluate("ensureGroup('admin')"); // 2026-12-31 (OPT1): the admin screens are a file of their own
       await pg.addStyleTag({content: '.toast, .toast-host, #toastHost, .xp-float, #signInBanner{display:none !important;}'});
       // not an admin: nothing opens, no hooks drawn
       const guest = await pg.evaluate("(()=>{ adminModeEnabled = false; ui29OpenPackEditor('bronze'); const o = document.getElementById('ui29PackEditor'); return {open: !!(o && !o.hidden), bar: ui29ShopBarHTML(), edit: ui29ShelfEditHTML({id: 'bronze', name: 'x'})}; })()");

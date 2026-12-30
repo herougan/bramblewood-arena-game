@@ -27,6 +27,10 @@ Owner 12-30 19:06. Read 2026-12-30 (search extracts).
 4. Sign-in cannot be Google only: email or a device account that can be linked later is needed for Huawei, Switch and web portals.
 5. Everything network-related must degrade to "play on, sync later".
 
+## Measured here (2026-12-30, OPT1; tools/perf/weight.js)
+- Splitting is not free on the wire: the app's functions compress to 1.01 MB (brotli 5) as one file, 1.16 MB in 12, 1.18 MB in 16. 12 files chosen: one fix is at most about 0.15 MB, the first download 4% larger than before.
+- What makes splitting by page hard is load-time patching (effect modules wrap functions when they are read) and the number of places that start a fight (17), not the file count.
+
 ## Not found
 - Nintendo's current terms for web-based games (behind their developer portal; needs the owner's own application).
 
@@ -56,3 +60,11 @@ Owner 12-30 19:06. Read 2026-12-30 (search extracts).
 - Waking the worker costs time before a request goes out; navigation preload sends the page request while it wakes (all three engines). https://web.dev/blog/navigation-preload
 - Answering a navigation without waiting for the network is the biggest single win of a worker over HTTP caching. https://web.dev/articles/handling-navigation-requests
 - Our rule: page = network, or after 700 ms (slow line, offline) the last complete page from the device; a new page is kept only when all its pieces are on the device; `version.json` can say `"sw": false`.
+
+## A resting page, and what one change restyles (2026-12-31, LAG4)
+- **WebKit, "How Web Content Can Affect Power Usage"** (https://webkit.org/blog/8970/how-web-content-can-affect-power-usage/, search extract): the processor is a leading cause of battery drain; a page that works while it should be idle drains the battery and also answers slower. For us: a resting screen must ask for no frames. `tools/perf/loops.js` is the check.
+- **web.dev, "Stick to compositor-only properties and manage layer count"** (https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count, search extract): animate transform and opacity only; do not give every element its own layer, each costs memory. For us: one still layer with the bright state per glow, never `will-change` on every card.
+- **web.dev, "Reduce the scope and complexity of style calculations"** (https://web.dev/articles/reduce-the-scope-and-complexity-of-style-calculations, search extract): the number of restyled elements matters more than the selectors. Measured here: deleting 92% of our 15,316 rules saved a fifth of a pass (20 to 16 microseconds an element); moving two variables off the page's root took 590 elements out of a pass.
+- **Chrome DevTools, Selector stats and the invalidation count** (https://developer.chrome.com/docs/devtools/performance/selector-stats): which rule restyled how many nodes. `SCAN_DEEP=2 node tools/perf/scan.js --shard fights-390-high` prints the same from the command line.
+- **What failed for others:** an endless animation on an invisible loader (`opacity:0`) kept Firefox restyling every frame (https://dev.to/mortoray/highly-inefficient-invisible-animations-css-firefox-chrome-react-1g86, search extract). An element that rests must lose its animation, not only its opacity.
+- **Traps met here:** `[style*=...]` in any rule makes every inline style write search the element's inside; a variable on the root restyles the page; `filter: drop-shadow()` cannot run on the graphics side though `filter: brightness()` can; a button that changes size for ever cannot be clicked by a browser test; markup compared with `innerHTML` never matches once emoji or quotes are rewritten.

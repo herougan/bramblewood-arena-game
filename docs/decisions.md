@@ -1,14 +1,21 @@
 # Bramblewood Arena — Decisions
 
-_Generated from `decisions.json` (2026-12-25). The hub has a searchable, filterable version: YET (waiting on you) and DONE._
+_Generated from `decisions.json` (2026-12-31). The hub has a searchable, filterable version: YET (waiting on you) and DONE._
 
 ## Waiting on you
 
 **OPT10X-1. Where the central database lives** · Decide · Tech · asked 2026-12-30
-- It is in Virginia (USA). From Singapore a typical answer takes about 0.85 s. One central store stays right; its place decides who waits. Moving means a new project and a copy of the data (5 player saves today, so now is the cheapest moment). A free plan may allow a second project; I cannot create one for you.
+- It is in Virginia (USA). From Singapore a typical answer takes about 0.85 s. One central store stays right; its place decides who waits. Moving means a new project and a copy of the data (5 player saves today, so now is the cheapest moment). The free plan allows two active projects, so it can cost nothing if you have a free slot; you create it and copy Google's sign-in keys, I do the rest.
   - a) Move it to Singapore before the playtest
   - b) Stay in Virginia, hide the wait with fewer, cached calls
   - c) Decide when we know where players are
+- **Default:** a
+
+**MUSTER-2. Three cards that could carry Muster** · Decide · Cards · asked 2026-12-30
+- On no card yet. Tested as they are now, with the line added. Marshal of Rivergate (Unleash, muster a unit with Wait 1 or less: he calls up the light troops): +1 point, ready to use. Lone Grey Wolf (On Kill, muster a Wolf unit: he finds his pack): no change, only 12 Wolf units exist, so it is flavour until there are more. King Maker (Unleash, the enemy musters a unit that costs 2 or more: he lures out a king for King Slayer): -9 points, so he needs a much bigger body.
+  - a) All three; King Maker gets more Attack / Health
+  - b) Only the Marshal for now
+  - c) None; I design them
 - **Default:** a
 
 **EXLOOK2-6. A name of its own for the Expedition** · Choose · Modes · asked 2026-12-30
@@ -17,6 +24,12 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
   - b) Another (say the number)
   - c) Keep Expedition
 - **Default:** a) The Wanderers' Road
+
+**RANK2-1. Rank on the server: apply the SQL?** · Choose · PvP · asked 2026-12-25
+- Adds 5 tables, server rank functions and a switched-off Ranked Live hook; no existing player data changes. Signed-in players get the world board and monthly groups of 30; everyone starts with 3-4 placement fights; guests keep a device rank. A dropped connection can leave a fight uncounted or unfinished (3 a month free, then a loss); a strong, active player may be flagged by mistake after a reset. Undo: the rollback file deletes all server ranks. A cheater can be first within about two days (350 points a day, about 2,200 at most); we hide them by hand.
+  - a) Apply it
+  - b) Not yet: ranks stay on each device
+- **Default:** a
 
 **ARTFIX1-1. Art fixes: trimmed grey frames, backdrops behind cut-out cards** · Choose · Art · asked 2026-12-25
 - Baked-in grey frames trimmed on 31 battle floors and 10 scene halves; 85 card portraits with see-through or flat grey backgrounds got backdrops painted from our own battle art (some only an edge repair). No new generations. Art QA fails: cards 41 -> 6, floors 19 -> 2, scenes 6 -> 0. Your 11-13 rule says card art changes only when rejected, so it waits on its branch, not in the batch.
@@ -44,12 +57,6 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
   - a) Everyone signed in sees it (switch to turn off)
   - b) Friends only by default
   - c) Off until the player turns it on
-- **Default:** a
-
-**RANK2-1. Rank on the server: apply the SQL?** · Choose · PvP · asked 2026-12-25
-- Adds 5 tables, server rank functions and a switched-off Ranked Live hook; no existing player data changes. Signed-in players get the world board and monthly groups of 30; everyone starts with 3-4 placement fights; guests keep a device rank. A dropped connection can leave a fight uncounted or unfinished (3 a month free, then a loss); a strong, active player may be flagged by mistake after a reset. Undo: the rollback file deletes all server ranks. A cheater can be first within about two days (350 points a day, about 2,200 at most); we hide them by hand.
-  - a) Apply it
-  - b) Not yet: ranks stay on each device
 - **Default:** a
 
 **SKSPACE1-1. The shape ladder under the new-skill limit** · Rule · Skills · asked 2026-12-24
@@ -118,6 +125,50 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 
 ## Decided
 
+**BALROAD17-5. Map 21's reference deck replaced; Maps 9, 14 and 19 keep a stale one** · Decide · Balance · asked 2026-12-31 · decided a
+- Test: the deck a player carries in from the map before must not beat the map's own reference by 5+ points (400 games, fresh seed). Map 9 fails by 12.4, 14 by 10.0, 19 and 21 by 9.7. Map 21 is replaced: its fights then read 19 points easier and were made harder again. Maps 0-20 were tuned on theirs and stay: swapping Map 9's moves five fights out of band that its list cannot fix. So 9-1 and 19-3 read too hard partly because of the deck.
+  - a) Replace Map 21's only, report the others
+  - b) Replace all four and retune Maps 9, 14 and 19
+  - c) Replace none
+- **Default:** a
+
+**BALROAD17-6. Maps 21-40: each map's fights tuned together, 80 decks and 39 field-kind lists** · Decide · Balance · asked 2026-12-31 · decided a
+- Strong cards may sit in only so many fights of a map, so tuning one fight at a time stalled. Now one search sets all of a map's decks under the same deck rules; 35 decks grew, 32 to 20 cards. Where no deck reaches the target, a fight gets a field kind: 35 gain one, 16 of them new to their map. Two fresh seeds: 128 and 129 of 139 in band, none beyond 20 (live 76 and 11). Cost: decks built for fun win 13% on Maps 21-30 (was 19), 7% on Maps 31-40 (was 11).
+  - a) Tune to the road curve
+  - b) Same, but no new field kinds (more fights stay too easy)
+- **Default:** a
+
+**BALROAD17-7. 36-3 Scrap Yard fixed: it had none of its map's strong cards** · Decide · Balance · asked 2026-12-31 · decided a
+- Won 100% (target 53). Not its fields, Lumber or missing Stone: each was given to it alone and it still lost every fight. The map's three strong cards (Marsh Gas Toad, Dynamite Packrat, Mouse Sapper) were used up by its other fights. Now 36-1 gives up its Mouse Sappers and 36-4 its toads, 36-3 takes toads and sappers beside its smiths and Stag Beetles, and plays Cold Welcome and War Chest. It read 59 and 61 on fresh seeds; one finch then became a third otter (a leader needs 3 copies), 2 points easier.
+  - a) Share the map's strong cards out again
+  - b) Leave it as a rest stop
+- **Default:** a
+
+**BALROAD17-8. Cave Pseudoscorpion stays 3/9: its price is wrong, not the card** · Decide · Balance · asked 2026-12-31 · decided a
+- It reads 145% of its budget and is the reference decks' best card per copy, so it was the suspect for Maps 25-40. Measured on 244 fights: with both skills (Poison 2, Parasite) removed the road reads the same, so the skills are worth about nothing there and its 3/9 body alone is inside the budget. Cutting it to 2/5 would push Maps 9-24 7 points too hard and barely move the easy maps. CARDFIXB-2 holds; Parasite and Poison go to the next price run.
+  - a) Keep the card, re-measure the two prices
+  - b) Cut it to 2/5 and retune Maps 9-40
+- **Default:** a
+
+**BALROAD17-9. Maps 0-20: Sandstorm off 19-1, an easier Doe Mother; three fights stay too hard** · Decide · Balance · asked 2026-12-31 · decided a
+- 19-1, its map's first fight, loses Sandstorm (70% to 82%, target 90); four later fights keep it. 11-7 and 11-5 swap a few cards (11-7 24% to about 33%, target 40). Still too hard: 17-2 (63%, target 85), 9-7 (40 of 60) and 17-1 (72 of 90). Legal decks, fields and enemy levels were all tried and move them less than 3 points; Map 17's brambles are already at 4 of 14 Health.
+  - a) Accept the three for now
+  - b) Give Map 17's openers cards from outside its list
+- **Default:** a
+
+**CARDFACE1-1. Which card design to build** · Choose · UI · asked 2026-12-30 · decided 2
+- Design 2, Sword and heart: attack in a sword shape, Health in a heart, each in its colour, on every size. Colour, shape and place say the same thing, so it reads for colour-blind players too. A changed number keeps its colour and gets a small arrow. Reversible: one block of styles.
+  - 1 Dark foot
+  - 2 Sword and heart
+  - 14 Fighter or wall
+- **Default:** 2
+
+**VILLAGE1-1. The menu bars in the village: cream or wood** · Choose · UI · asked 2026-12-30 · decided b
+- Wood, on this page only: it belongs to the scene, and the gold Fight button stands out by day. The other pages keep cream. Reversible: one class.
+  - a) Cream
+  - b) Wood
+- **Default:** b
+
 **SKILLS2-1. 31 triggers become 21; "your turn" is gone** · Decide · Skills · asked 2026-12-30 · decided a
 - On Attack was already On Strike. On Hit is On Strike now, which can aim at the unit it hit; On Round Start is Every Turn (the same moment); On Kill (Creature) is On Kill. Seven no card uses leave the editor: On Exile, On Ally / Enemy Ready, On Enemy / Column Spawn, On Ally Nursed, On Enter Slot. Every Turn picks every turn, every 2 or every 3. Old cards still play. Your Ant Hill: every 2 turns, always from its first Ready turn (one seat used to wait a turn), so a little stronger.
   - a) As built
@@ -150,10 +201,17 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 - **Default:** a
 
 **SKILLS2-6. Muster and Unleash: did I read you right?** · Name · Skills · asked 2026-12-30 · decided a
-- Muster: an action that puts a card from your hand onto the field, on any trigger ("On Kill: Muster a Wolf"). Unleash: what On Emerge is called when the card is played from hand; spawned units keep On Emerge. The name Muster is free: the old skill ("your side has N+ units") has read as Throng since November and is on no card. If it returns it needs a name: Full Ranks, Gathering or Teeming.
+- Muster: an action that puts a random unit card from your hand onto the field, unpaid, on any trigger ("On Kill, muster a Wolf unit"). Unleash: the trigger for a card played from your hand. On Emerge stays for however it arrives; a mustered card fires On Emerge, never Unleash. The old skill called Muster ("your side has N+ units", on no card) reads Full Ranks now.
   - a) Yes to both; old Muster: Full Ranks
   - b) Yes, another name for old Muster
   - c) Different: say how
+- **Default:** a
+
+**MUSTER-1. What Muster can ask for** · Decide · Rules · asked 2026-12-30 · decided a
+- Any unit, or one that meets every condition: Wait, cost, Attack, Health, Armor (at most, at least, exactly N), an archetype or species, a skill. "Defence" could be Health or Armor, so both are there. Among the cards that fit it is random. Its Wait still counts down. It takes only from the hand of the player who owns the unit: in co-op your partner's, in a raid nothing for an ally. "The enemy musters": the enemy's hand, the enemy's side. Nothing fits or no free slot: nothing happens.
+  - a) As built
+  - b) You pick the card by hand
+  - c) Drop Health or Armor: say which
 - **Default:** a
 
 **NAVMAP2-1. The main menu inside the map: the village** · Choose · UI · asked 2026-12-30 · decided a
@@ -192,24 +250,6 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
   - a) As built
   - b) The run ends at midnight
 - **Default:** a) As built
-
-**BALROAD17-4. The first hour is easier: Rain off three fights, seven small deck and Health changes** · Decide · Balance · asked 2026-12-30 · decided a
-- Rain heals every hurt unit 2 a round, faster than a starting deck's 2-Attack cards hit. It leaves 0-4, 1-3 and 1-4 (it stays on 0-2 and 0-3; Thistlewood has none for now); 2-5 plays Tide-spout for Tide. Decks change on 0-2, 0-3, 0-4, 1-5 and 2-4; Health falls on 1-3 (7 to 6), 1-5 (12 to 6, no Shield) and 2-5 (15 to 12). Beginner decks reach 60% of every target on seeds 7300 and 9100. 0-2 and 0-3 now read 20 and 13 points easy for a tuned deck.
-  - a) As built
-  - b) Keep Rain, weaken the decks more
-- **Default:** a
-
-**BALROAD17-3. A beginner's deck is now measured on Maps 0-2 beside the Map reference** · Decide · Balance · asked 2026-12-30 · decided a
-- The Map reference (a tuned deck) read Maps 0-2 in band while the untouched starting deck won The Thistle Baron 8.5%. Two decks a faction now play every main fight of Maps 0-2 in each road measure: the starting 20 cards never touched, and the same deck where each newly won card that is plainly stronger replaces the weakest. Goal: the second wins at least 60% of each target. The road summary prints a table and marks a wall.
-  - a) Keep it as a standing line
-  - b) Map reference only
-- **Default:** a
-
-**BALROAD17-2. Auto-play out of cards no longer summons a free Big Bee each turn** · Decide · Balance · asked 2026-12-25 · decided a
-- With hand and deck empty, Auto-play got a free Big Bee every turn; playing by hand gave nothing. The road's reference player had them too, so long fights read too easy: five bees a game in The Tar Monarch. Both seats now get nothing. Effect on the road: Maps 25-40 read about 3 points harder, Maps 0-20 unchanged.
-  - a) No free bees
-  - b) Bees for everyone out of cards
-- **Default:** a
 
 **FIRSTHOUR1-2. The Camp opens after 0-1 and 0-2, as the map says** · Decide · UI · asked 2026-12-25 · decided a
 - The Map 0 hint says "Win 0-1 and 0-2 to open your Camp", but the map layout file made its spot wait for 0-3, the fight six of ten simulated beginners were stuck on. That gate is out of canonical/map-layouts.json, so the rule in the code (0-1 and 0-2) holds. The spot stays where it was.
@@ -284,6 +324,31 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 - **Default:** a) Keep every card
 - **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
 
+**BALROAD17-3. A beginner's deck is now measured on Maps 0-2 beside the Map reference** · Decide · Balance · asked 2026-12-30 · decided a
+- The Map reference (a tuned deck) read Maps 0-2 in band while the untouched starting deck won The Thistle Baron 8.5%. Two decks a faction now play every main fight of Maps 0-2 in each road measure: the starting 20 cards never touched, and the same deck where each newly won card that is plainly stronger replaces the weakest. Goal: the second wins at least 60% of each target. The road summary prints a table and marks a wall.
+  - a) Keep it as a standing line
+  - b) Map reference only
+- **Default:** a
+
+**BALROAD17-4. The first hour is easier: Rain off three fights, seven small deck and Health changes** · Decide · Balance · asked 2026-12-30 · decided a
+- Rain heals every hurt unit 2 a round, faster than a starting deck's 2-Attack cards hit. It leaves 0-4, 1-3 and 1-4 (it stays on 0-2 and 0-3; Thistlewood has none for now); 2-5 plays Tide-spout for Tide. Decks change on 0-2, 0-3, 0-4, 1-5 and 2-4; Health falls on 1-3 (7 to 6), 1-5 (12 to 6, no Shield) and 2-5 (15 to 12). Beginner decks reach 60% of every target on seeds 7300 and 9100. 0-2 and 0-3 now read 20 and 13 points easy for a tuned deck.
+  - a) As built
+  - b) Keep Rain, weaken the decks more
+- **Default:** a
+
+**SPREAD1-PACK. Free packs on boss maps 25, 30, 35, 40** · Decide · Finance · asked 2026-12-25 · decided a
+- First-clear free packs stopped at Map 20. Now Maps 25 and 30 pay a Rimefire Coffer, 35 and 40 a Gloomroot Trunk: 20 cards, worth 700 Leaves, 2.0% of the Leaves Maps 21-40 pay in first clears (Maps 0-20: 970 Leaves, 5.9%). Whoever already beat one of these bosses gets the same pack once.
+  - a) As built
+  - b) Only for new clears
+  - c) No packs after Map 20
+- **Default:** a
+
+**MAPS2238-1. Maps 22-38: one small discovery each, each with something to do** · Decide · Maps · asked 2026-12-25 · decided a
+- 17 new stops. Each asks for something different: stand still, try, guess, pay, carry, copy, come back. They pay at most 25 Leaves, 40 Dust or 3 Kibble, once. Three pairs know of each other: a letter from Map 27 to 32, a stone from 36 to 37, and Map 38 looks back.
+  - a) As built
+  - b) Lines to read only, as on the older maps
+- **Default:** a
+
 **RAIDBAL2-1. Tidelock Vault: shorter runs, same odds** · Decide · Balance · asked 2026-12-25 · decided a
 - RAIDPOLISH1's tall brambles made a run about 50 rounds. The brambles are less than half as tall (62 / 68 / 55 / 65 / 73) and each part has its own turn limit (12 / 8 / 7 / 7 / 8, was 20), shown in the room, on the part's banner and on the turn pill. 250 fresh runs each: 63% solo, 45% as two, about 28 rounds (a full clear 31-33). No enemy hits harder.
   - a) Weaker brambles and a turn limit per part
@@ -306,17 +371,72 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 - **Default:** a) A Shield per floor, five floors drawn again
 - **Outcome:** a, 2026-12-25
 
-**SPREAD1-PACK. Free packs on boss maps 25, 30, 35, 40** · Decide · Finance · asked 2026-12-25 · decided a
-- First-clear free packs stopped at Map 20. Now Maps 25 and 30 pay a Rimefire Coffer, 35 and 40 a Gloomroot Trunk: 20 cards, worth 700 Leaves, 2.0% of the Leaves Maps 21-40 pay in first clears (Maps 0-20: 970 Leaves, 5.9%). Whoever already beat one of these bosses gets the same pack once.
-  - a) As built
-  - b) Only for new clears
-  - c) No packs after Map 20
+**MAPACT1-1. Small stops: one scene for all of them** · Decide · UI · asked 2026-12-25 · decided a
+- Riddles, finds, curiosities, the well, merchants, gifts, favours and the Ambush opened in five different ways (dock, bubble, toast, cream box, flat page).
+  - a) One painted scene on the map's own ground.
+  - b) Keep the dock for talk, a scene for rewards only.
 - **Default:** a
 
-**MAPS2238-1. Maps 22-38: one small discovery each, each with something to do** · Decide · Maps · asked 2026-12-25 · decided a
-- 17 new stops. Each asks for something different: stand still, try, guess, pay, carry, copy, come back. They pay at most 25 Leaves, 40 Dust or 3 Kibble, once. Three pairs know of each other: a letter from Map 27 to 32, a stone from 36 to 37, and Map 38 looks back.
-  - a) As built
-  - b) Lines to read only, as on the older maps
+**MAPACT1-2. A favour waits on the map, not over the results** · Decide · UI · asked 2026-12-25 · decided a
+- After 15% of wins somebody asked a favour in the dock, over the results screen.
+  - a) They stand by your pawn until you answer.
+  - b) Keep the talk over the results.
+- **Default:** a
+
+**MAPACT1-3. Pictures for the stops: cut from our own art** · Decide · UI · asked 2026-12-25 · decided a
+- The stops showed emoji. No new art was to be made.
+  - a) 52 sprites cut from card, NPC and village art; stand-ins where none fits.
+  - b) Keep emoji until new art is drawn.
+- **Default:** a
+
+**RANK2-2. The new ladder replaces the old six tiers on every screen** · Decide · PvP · asked 2026-12-25 · decided a
+- The Arena, Ranking, Profile, the rival card and results show the ten-tier rank from RANK1. The old rating keeps running unseen: it earns the rating milestones already promised and is the first guess of a player's placement.
+  - a) One ladder everywhere
+  - b) Both side by side
+- **Default:** a
+
+**RANK2-3. Every Expedition run counts for its rank** · Decide · Modes · asked 2026-12-25 · decided a
+- No ranked / casual switch: a finished or left run counts by its wins; a run left before its first fight moves nothing. Opponents count as your own rank until the run ramp (RANK1-5) is chosen.
+  - a) Every run counts
+  - b) A Ranked switch on the start screen
+- **Default:** a
+
+**RANK2-4. Fights left unfinished** · Decide · PvP · asked 2026-12-25 · decided a
+- The first 3 a month cost nothing (a crash, a flat battery); each one after that counts as a loss. Without this, closing the page would save a lost fight.
+  - a) 3 free, then a loss
+  - b) Always a loss
+- **Default:** a
+
+**RANK2-5. Monthly groups** · Decide · PvP · asked 2026-12-25 · decided a
+- 30 players who are in the same tier at their first ranked fight of the month, sorted by points; ties go to who got there first. A player whose rank is still hidden (plain Acorn) is on no board yet.
+  - a) Groups of 30, same tier
+  - b) Groups of 50
+- **Default:** a
+
+**RANK2-6. Rank rewards: none shown yet** · Decide · Economy · asked 2026-12-25 · decided a
+- The page says "No rank rewards yet". Six cosmetics name a rank (Wow, Zoom, Howl, Starwood Crest, Prismatic, Starlight Crystal), but nothing grants them and most have no art; RANK1-11's Laurel track is not built. A reward is promised only once it can be given.
+  - a) Say none until they exist
+  - b) Show the planned ones as coming
+- **Default:** a
+
+**STORY2-1. The road gets one story: "Where did the river go?"** · Decide · Content · asked 2026-12-25 · decided a
+- An EXAMPLE story, to be changed freely (you, 12-25 15:29: "Ok for now. Modification WILL happen."): all in bramblewood-story2.js. Replaces BIGITEMS1-8. Each army thinks the other stole the border river. Swiftpaw and Vesper follow it, the war ends on Map 42, and on Map 49 the river runs uphill to a light in the desert. Small beats every 3 maps, big every 7, 60 lines. The boss banter goes quiet where a guide or a story beat speaks, and the guide's forecast line before the last fight goes silent on story maps (the panel still shows the forecast).
+  - a) as built
+  - b) another plot, same slots
+  - c) off
+- **Default:** a
+
+**BALROAD17-1. Fortify's Armor on your bramble adds up to 2, not without limit** · Decide · Balance · asked 2026-12-25 · decided a
+- Fortify (Armor 1) stacked: five Shellwright Apprentices gave the bramble Armor 5 for the whole fight, so most hits did 0. Every reference deck from Map 26 held them and bosses had been given double Shields against them. Same reason Bramble Armor stays at 1 (EN3-5). Win rate minus target, cap 2 against no cap, same decks: Maps 25-30 -10 / +12, Maps 31-37 -16 / +1, Maps 38-40 -16 / +2. Weakens decks with 3+ of Shellwright Apprentice, Great Gate, Shieldbearer Hound. No Expedition or raid sim deck has them.
+  - a) Armor adds up to 2
+  - b) Adds up to 3 (not measured)
+  - c) No cap, as before
+- **Default:** a
+
+**BALROAD17-2. Auto-play out of cards no longer summons a free Big Bee each turn** · Decide · Balance · asked 2026-12-25 · decided a
+- With hand and deck empty, Auto-play got a free Big Bee every turn; playing by hand gave nothing. The road's reference player had them too, so long fights read too easy: five bees a game in The Tar Monarch. Both seats now get nothing. Effect on the road: Maps 25-40 read about 3 points harder, Maps 0-20 unchanged.
+  - a) No free bees
+  - b) Bees for everyone out of cards
 - **Default:** a
 
 **EXLOOP1UI-1. A Health price is closed when it can't be paid in full** · Decide · Expedition · asked 2026-12-25 · decided a
@@ -424,24 +544,6 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
   - b) Keep Map 36 and open the raid later
 - **Default:** a) Map 22 strength (OWN-1119-1)
 - **Outcome:** a, 2026-12-25
-
-**MAPACT1-1. Small stops: one scene for all of them** · Decide · UI · asked 2026-12-25 · decided a
-- Riddles, finds, curiosities, the well, merchants, gifts, favours and the Ambush opened in five different ways (dock, bubble, toast, cream box, flat page).
-  - a) One painted scene on the map's own ground.
-  - b) Keep the dock for talk, a scene for rewards only.
-- **Default:** a
-
-**MAPACT1-2. A favour waits on the map, not over the results** · Decide · UI · asked 2026-12-25 · decided a
-- After 15% of wins somebody asked a favour in the dock, over the results screen.
-  - a) They stand by your pawn until you answer.
-  - b) Keep the talk over the results.
-- **Default:** a
-
-**MAPACT1-3. Pictures for the stops: cut from our own art** · Decide · UI · asked 2026-12-25 · decided a
-- The stops showed emoji. No new art was to be made.
-  - a) 52 sprites cut from card, NPC and village art; stand-ins where none fits.
-  - b) Keep emoji until new art is drawn.
-- **Default:** a
 
 **UISWARM1-EDITOR-1. Deck editor layout** · Decide · UI · asked 2026-12-25 · decided 2026-12-25
 - On a phone the deck is one swipeable row (▾ shows all 20) and the bramble, leader and name sit side by side, so cards to add show on the first screen. On PC the deck is left, cards right. No tabs: they would hide the pool. Full-art cards stay the default (your 12-23 words), not Compact.
@@ -806,6 +908,7 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
   - a) codes follow the host map: 9-LB-n, 46-UC-n (saves keep their keys)
   - b) keep 33-LB-n / 25-UC-n; the test reads the dungeon's own number
 - **Default:** a) codes follow the host map: 9-LB-n, 46-UC-n (saves keep their keys)
+- **Outcome:** Applied 2026-12-31 (TESTDEBT9).
 
 **TESTDEBT5-2. Bolas Spider 3/8: no longer a twin of the Gallery Orb-weaver** · Decide · Balance · asked 2026-12-24 · decided a
 - MAPSK3 gave the Bolas Spider Constrict 1 at 2/11, the Gallery Orb-weaver's exact line (CONTENT11-1: no two in-play cards share a line). The bola hits harder: 3/8, the same 3A+H (17, 88% of N). One road fight fields it: 14-A-2 (Strangler Arch, x3), to road-check.
@@ -826,7 +929,7 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
   - a) drop Nocturnal 1, keep Parasite + Leech, re-fit, road-check
   - b) name it a thematic exception
 - **Default:** a) drop Nocturnal 1, keep Parasite + Leech, re-fit, road-check
-- **Outcome:** Not built yet: after BAL1224 (action item TESTDEBT5-B4).
+- **Outcome:** Applied 2026-12-31 (TESTDEBT9): 2/6.
 
 **TESTDEBT5-5. Devilry cards before Map 66 (TESTDEBT4-B13)** · Decide · Balance · asked 2026-12-24 · decided a
 - SKMAP1-CARDS made Tithe Collector, Flagellant Vulture and Fruit Bat Familiar skill carriers on Maps 26-48 lists and 12 road decks; the archetype gates say Devilry from Map 66 (Ecclesia 77). The owner's Glowworm Cluster (NOC7, his 11-22 call) is his own exception.
@@ -998,36 +1101,6 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 - Each 1v1 kind pays a month-end track by your peak tier: 10 to 200 Laurels in all, plus that month's own card back (Thicket), frame (Heartwood), gilded back (Ironbark), title (Starwood) and crest (Evergreen), never re-issued. Three fun tasks a month pay a row each. Reaching a tier the first time gives its cosmetic once (PERSONAL1's items with their map gates). Expedition: XP and its own cosmetics; its monthly tree fills from what you earn there (EXPUNLOCK1).
   - a) As described
   - b) Pay by end-of-month tier
-- **Default:** a
-
-**RANK2-2. The new ladder replaces the old six tiers on every screen** · Decide · PvP · asked 2026-12-25 · decided a
-- The Arena, Ranking, Profile, the rival card and results show the ten-tier rank from RANK1. The old rating keeps running unseen: it earns the rating milestones already promised and is the first guess of a player's placement.
-  - a) One ladder everywhere
-  - b) Both side by side
-- **Default:** a
-
-**RANK2-3. Every Expedition run counts for its rank** · Decide · Modes · asked 2026-12-25 · decided a
-- No ranked / casual switch: a finished or left run counts by its wins; a run left before its first fight moves nothing. Opponents count as your own rank until the run ramp (RANK1-5) is chosen.
-  - a) Every run counts
-  - b) A Ranked switch on the start screen
-- **Default:** a
-
-**RANK2-4. Fights left unfinished** · Decide · PvP · asked 2026-12-25 · decided a
-- The first 3 a month cost nothing (a crash, a flat battery); each one after that counts as a loss. Without this, closing the page would save a lost fight.
-  - a) 3 free, then a loss
-  - b) Always a loss
-- **Default:** a
-
-**RANK2-5. Monthly groups** · Decide · PvP · asked 2026-12-25 · decided a
-- 30 players who are in the same tier at their first ranked fight of the month, sorted by points; ties go to who got there first. A player whose rank is still hidden (plain Acorn) is on no board yet.
-  - a) Groups of 30, same tier
-  - b) Groups of 50
-- **Default:** a
-
-**RANK2-6. Rank rewards: none shown yet** · Decide · Economy · asked 2026-12-25 · decided a
-- The page says "No rank rewards yet". Six cosmetics name a rank (Wow, Zoom, Howl, Starwood Crest, Prismatic, Starlight Crystal), but nothing grants them and most have no art; RANK1-11's Laurel track is not built. A reward is promised only once it can be given.
-  - a) Say none until they exist
-  - b) Show the planned ones as coming
 - **Default:** a
 
 **EXU-1. Expedition XP and Fresh Tracks (the only daily)** · Decide · Economy · asked 2026-12-24 · decided b
@@ -12307,13 +12380,6 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
   - d) your own idea
 - **Default:** a
 
-**STORY2-1. The road gets one story: "Where did the river go?"** · Decide · Content · asked 2026-12-25 · decided a
-- An EXAMPLE story, to be changed freely (you, 12-25 15:29: "Ok for now. Modification WILL happen."): all in bramblewood-story2.js. Replaces BIGITEMS1-8. Each army thinks the other stole the border river. Swiftpaw and Vesper follow it, the war ends on Map 42, and on Map 49 the river runs uphill to a light in the desert. Small beats every 3 maps, big every 7, 60 lines. The boss banter goes quiet where a guide or a story beat speaks, and the guide's forecast line before the last fight goes silent on story maps (the panel still shows the forecast).
-  - a) as built
-  - b) another plot, same slots
-  - c) off
-- **Default:** a
-
 **LEAD1-1. Natural leaders on Maps 0-40: which 3-4 stay?** · Decide · Cards · asked 2026-12-17 · decided a
 - Your 12-17 08:22: "lower the amount of natural leaders from Map0-40 to about 3-4". 12 could be had by Map 40. Kept: Wandering Traveller (start), Legate of Rivergate / Gold-throat Elder (Map 14, one per faction: your LEAD-NAT-1 pair, the factions' Loyal cards lean on them), Yeti Chieftain (Map 40, The Sundered Peak). Wandering Mage keeps it for the story (no source yet). Old Shell, Old Snapjaw, Heron Hag, Echo Matriarch, Drowned Matriarch, Reef Admiral, Pride Queen and Alpha Howler lose the passive and stay on their maps; any card may still lead a CPU fight.
   - a) Traveller, the faction pair, Yeti Chieftain
@@ -12391,6 +12457,34 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
   - a) A short tour first, whole chapters by chip
   - b) Everything in order (over half an hour)
 - **Default:** a
+
+**TESTDEBT9-1. Three fight rewards leave the packs** · Decide · Economy · asked 2026-12-31 · decided a
+- Muntjac, Boar Rampager and Talon Archer were pack-only extras, then became fight rewards. A fight reward is in no pack. Copies already pulled stay.
+  - a) take them out of Packs 1 and 2
+  - b) keep them in both
+- **Default:** a) take them out of Packs 1 and 2
+- **Outcome:** Applied (canonical/pack-extras.json).
+
+**TESTDEBT9-2. One exclusive card in the Deep Dark** · Decide · Economy · asked 2026-12-31 · decided a
+- It paid two exclusives. Cave Centipede becomes a pack card; 10-B-2 still pays it on the first clear. Blind Cave Fish stays the exclusive.
+  - a) Centipede to the packs
+  - b) keep both
+- **Default:** a) Centipede to the packs
+- **Outcome:** Applied.
+
+**TESTDEBT9-3. Slow-worm 2/11; Shard Gallery Health** · Decide · Balance · asked 2026-12-31 · decided a
+- Slow-worm matched the Rivergate Recruit (3/8). 2/11 has the same budget. After the bat lost Nocturnal, Shard Gallery (9-A-3) got harder: 45% to 32%. Its bramble Health is lowered: 36% and 41% (band 37-53).
+  - a) as done
+  - b) undo
+- **Default:** a) as done
+- **Outcome:** Applied; 24 road fights measured at 400 games, seeds 9100 and 7300: same number in band.
+
+**TESTDEBT9-4. Pack suggestions re-seeded; Giant Otter stays in packs** · Decide · Packs · asked 2026-12-31 · decided a
+- The admin Pack editor suggested fight rewards and over-budget cards: dropped, 14 achievement cards replaced. Giant Otter is the Jungle River's wild animal, not a Rivergate Otter, so it may be a pack card.
+  - a) as done
+  - b) Giant Otter to faction rewards
+- **Default:** a) as done
+- **Outcome:** Applied (canonical/pack-plan.json).
 
 ## Stated rules · 2026-10-21
 

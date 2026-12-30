@@ -11,7 +11,7 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x'
 const js = fs.readdirSync(path.join(ROOT, 'assets/js')), one = re=> js.find(f=> re.test(f));
 const appF = one(/^app\.[0-9a-f]+\.js$/), skF = one(/^skill-costs\.[0-9a-f]+\.js$/), rfF = one(/^ref-decks\.[0-9a-f]+\.js$/);
 ok(appF && skF && rfF, 'app, skill-costs and ref-decks files exist');
-const app = rd('assets/js/' + appF), html = rd('index.html');
+const app = require('./lib/built-page.js').appText({raw: true}), html = rd('index.html');
 ok(!/"ladder":\{"id":"ladder"/.test(app) && !/\{"id":"ladder"|"label":"Reference ladder"/.test(app), 'the app script holds no reference deck data');
 // 2026-12-16 (TESTFIX1216E): the size half reads the app's budget (tools/audit/budget.json + its tolerance, which each package raises on purpose with its reason)
 // instead of AUDIT2's 8.2e6-character constant, which ROGUE5's budgeted growth passed (merge 2fb823f30, +33.6 kB at release check 2); the table (about 480 kB) back in the app still overruns it
@@ -19,9 +19,9 @@ const AB = JSON.parse(rd('tools/audit/budget.json')), appMax = Math.round(AB.byt
 ok(!/"halfMiss"\s*:\s*\[/.test(app) && appBytes <= appMax, `the app script holds no skill-cost table (${appBytes} bytes, budget ${appMax})`);
 ok(/"label":"Reference ladder"/.test(rd('assets/js/' + rfF)) && /\["ref-decks"\]=/.test(rd('assets/js/' + rfF)), 'ref-decks file holds the sets');
 ok(/"actions"/.test(rd('assets/js/' + skF)) && /\["skill-costs"\]=/.test(rd('assets/js/' + skF)), 'skill-costs file holds the table');
-ok(app.includes('assets/js/' + skF) && app.includes('assets/js/' + rfF), 'the app names both data files');
-ok(!html.includes(skF) && !html.includes(rfF), 'index.html does not load them');
-ok(/assets\/js\/\*\.js\)/.test(rd('tools/merge/merge_pkg.sh')), 'merge_pkg.sh treats assets/js/*.js (the data files too) as generated');
+ok(html.includes('assets/js/' + skF) && html.includes('assets/js/' + rfF), 'the page names both data files');
+ok(!new RegExp('src="assets/js/(' + skF + '|' + rfF + ')"').test(html), 'index.html does not load them');
+ok(/assets\/js\/\*\.js[|)]/.test(rd('tools/merge/merge_pkg.sh')), 'merge_pkg.sh treats assets/js/*.js (the data files too) as generated');
 const B = JSON.parse(rd('tools/audit/budget.json')); const movedIn = Object.entries(B.appMovedIn || {}).filter(([k])=> k[0] !== '_').reduce((t, [, v])=> t + v, 0); // 2026-12-24 (TESTDEBT5): engine code moved to the app script later (FXMOVE1, TESTDEBT5) is not a table coming back
 ok(B.bytes['assets/js/app'] - movedIn < 8.4e6, 'budget.json app is lowered (' + B.bytes['assets/js/app'] + ', ' + movedIn + ' of it moved in from the engine script)');
 // the same table the game prices with (tools/skill_costs.js) gives the same S as the page does after loading

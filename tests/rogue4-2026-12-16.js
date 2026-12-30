@@ -159,7 +159,7 @@ ok(/app_src \+= "\\n" \+ open\(SCRATCH \+ "bramblewood-rogue\.js"/.test(fs.readF
   // a guest's run survives the pull into an account that has none (the merge the pull runs)
   const guest = JSON.stringify({meta: R.newMeta(), run: runAtFight('guest')}), merged = JSON.parse(sb.PROGRESS_MERGE_KEYS[KEY](guest, JSON.stringify({meta: R.newMeta(), run: null})));
   ok(merged.run && merged.run.id === JSON.parse(guest).run.id, 'a guest\'s run is kept by the pull\'s merge');
-  ok(/if\(m != null && m !== mine\)\{ localStorage\.setItem\(k, m\); expeditionSaveChanged\(k\); \}/.test(app) && /merge\(localStorage\.getItem\(k\), v\) : v\); expeditionSaveChanged\(k\);/.test(app), 'a pull or union that changes the save tells the open screen to read it again');
+  ok(/if\(m != null && m !== mine\)\{ localStorage\.setItem\(k, m\); expeditionSaveChanged\(k\); \}/.test(app) && /got = true; expeditionSaveChanged\(x\);/.test(app), 'a pull or union that changes the save tells the open screen to read it again');
   finish();
 })();
 

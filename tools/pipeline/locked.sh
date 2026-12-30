@@ -23,7 +23,11 @@ exec 9>>"$LOCK"
 echo "locked.sh: waiting for the lock ($(tr '\n' ' ' < "$LOCK" | tail -c 120))..." >&2
 LANE2="${LOCK%.lock}-2.lock"
 case "$CLASS" in
-  test) exec 8>>"$LANE2"; while :; do flock -n 9 && { exec 8>&-; break; }; flock -n 8 && { exec 9>&-; LOCK="$LANE2"; break; }; sleep 0.5; done ;;
+  test) exec 8>>"$LANE2"; W=-n # the first free lane, else in the queue of each in turn (a poll lost every race)
+    while :; do
+      if flock $W 9; then exec 8>&-; break; elif flock $W 8; then exec 9>&-; LOCK="$LANE2"; break; fi
+      W="-w 3"
+    done ;;
   ui) exec 8>>"$LANE2"; flock 9; flock 8 ;;
   *) flock 9 ;;
 esac
