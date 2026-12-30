@@ -2986,7 +2986,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '5c82e27fdc07', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = '9620f1c4fac6', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -16444,7 +16444,7 @@ function bwData(name){
 function bwGate(names, fn, when){ return function(){
   if(names.every(bwDataReady) || (when && !when.apply(this, arguments))) return fn.apply(this, arguments);
   const self = this, a = arguments; return Promise.all(names.map(bwData)).catch(()=>{}).then(()=> fn.apply(self, a)); }; }
-const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.aaf66a80d8.js", "expedition": "assets/js/grp-expedition.966a0aa239.js", "village": "assets/js/grp-village.f2c9db87b4.js", "pack": "assets/js/grp-pack.34e4cc508a.js", "story2": "assets/js/grp-story2.e18f69eb64.js", "puzzle": "assets/js/grp-puzzle.d814264fd1.js", "vfxreel": "assets/js/grp-vfxreel.582f6a8a13.js"} , BW_GROUP_PENDING = {};
+const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.aaf66a80d8.js", "expedition": "assets/js/grp-expedition.1d72098764.js", "village": "assets/js/grp-village.f2c9db87b4.js", "pack": "assets/js/grp-pack.34e4cc508a.js", "story2": "assets/js/grp-story2.e18f69eb64.js", "puzzle": "assets/js/grp-puzzle.d814264fd1.js", "vfxreel": "assets/js/grp-vfxreel.582f6a8a13.js"} , BW_GROUP_PENDING = {};
 function ensureGroup(name, retry){
   if(!BW_GROUP_URLS[name]) return Promise.resolve();
   return BW_GROUP_PENDING[name] || (BW_GROUP_PENDING[name] = new Promise((res, rej)=>{
@@ -25397,6 +25397,9 @@ function expeditionUpdate(fn){
   try{ localStorage.setItem(R.KEY, JSON.stringify(s)); }catch(e){}
   return out;
 }
+const expQuestName = x=> TX('ui.exl-q-' + x.id.replace(/\d+$/, ''), {n: x.n});
+function expQuestAdd(add){ const P = typeof BramblewoodExProgress !== 'undefined' ? BramblewoodExProgress : null; if(!P) return; let raw = null; try{ raw = localStorage.getItem(P.KEY); }catch(e){}
+  const p = P.parse(raw), met = P.questAdd(p, dungeonDayIndex(), add); if(raw == null) P.catchUp(p, expeditionLoad().meta); try{ localStorage.setItem(P.KEY, JSON.stringify(p)); }catch(e){} met.forEach(x=> showToast(TX('ui.exl-q-met', {name: expQuestName(x)}), 'good')); }
 function expeditionCount(s){
   const R = BramblewoodRogue, day = dungeonDayIndex(), P = typeof BramblewoodExProgress !== 'undefined' ? BramblewoodExProgress : null;
   let raw = null; try{ raw = P && localStorage.getItem(P.KEY); }catch(e){} const p = P ? P.parse(raw) : null; if(p && raw == null) P.catchUp(p, s.meta);
@@ -25500,6 +25503,7 @@ function settleExpeditionFight(m){
   expeditionUpdate(s=>{ const run = s.run, p = run && run.pending;
     if(!run || run.id !== m.rogue.run || !p || p.k !== 'fight' || p.live !== m.matchUid || !BramblewoodRogue.fightDone(expeditionCtx(), run, res, hp, Date.now(), facts)) return false;
     out = {won, res, hp: run.hp, over: run.over}; return true; });
+  if(v4 && out && facts && m.endReason !== 'forfeit') expQuestAdd({matches: 1, wins: won ? 1 : 0, kills: facts.kills, cards: facts.played, clean: won && !facts.lost ? 1 : 0, quick: won && facts.turns <= 6 ? 1 : 0});
   return (m.rogueResult = out);
 }
 function expResultRunHTML(m){ const run = m.rogue && m.rogue.v4 && m.rogue.kind !== 'boss' ? expeditionLoad().run : null; if(!run) return ''; const k = m.winner === 1 ? 'w' : m.winner === 2 ? 'l' : 'd', max = BramblewoodRogue.EX.HEARTS;
@@ -25627,7 +25631,7 @@ function expeditionGuardStart(go){
     if(!ok || matchState) return; expGuardSkip = true; try{ go(); }finally{ expGuardSkip = false; } if(matchState) clearResumeSnapshot(); });
   return true;
 }
-const EXP_TUT_KEY = 'bramblewood_ex_tut_v1', EXP_TUT_LINES = ['1', '2', '3', '4', '5', '6', '7'], EXP_TIPS = 6;
+const EXP_TUT_KEY = 'bramblewood_ex_tut_v1', EXP_TUT_LINES = ['1', '2', '3', 'way', '5', '4', '7']  , EXP_TIPS = 6;
 PROGRESS_KEYS.push(EXP_TUT_KEY); PROGRESS_MERGE_KEYS[EXP_TUT_KEY] = (a, b)=>{ const x = (()=>{ try{ return JSON.parse(a) || {}; }catch(e){ return {}; } })(), y = (()=>{ try{ return JSON.parse(b) || {}; }catch(e){ return {}; } })();
   return JSON.stringify({seen: Object.assign({}, x.seen, y.seen), off: x.off || y.off ? 1 : 0}); };
 const RIVAL_TAUNTS = {
@@ -37135,7 +37139,13 @@ function cos2SlotFor(it, ctx){
   return COS2_DECOR.find(s=> COS.slotOpen(s, ctx) && !COS.worn(s)) || 'decor1';
 }
 function cos2RarColor(r){ const d = RARITY_DEFS.find(x=> x.key === r); return d ? d.color : '#8a8f98'; }
+const COS2_ART = {'board-frame': ['frame', 'curio-cabinet'], emote: ['emote', 'tip-of-the-hat', 'upside-down-map', 'campfire-song', 'hat-toss', 'ribbit', 'phew'],
+  decor: ['decor', 'brass-compass', 'knapsack', 'kettle-on-the-boil', 'signpost', 'brass-spyglass', 'travel-trunk', 'map-table', 'caravan-in-miniature', 'rubber-boots', 'jar-of-fireflies', 'mug-of-cocoa'],
+  pet: ['pet', 'pack-beetle', 'lantern-moth', 'wandering-tortoise', 'bumblebee', 'fog-owlet']};
+function cos2Art(id){ const [cat, slug] = String(id).split(':'), a = COS2_ART[cat], i = a ? a.indexOf(slug) - 1 : -1; if(cat === 'card-back' && COS.item(id)) return cos2GlyphHTML(COS.item(id)); if(i < 0) return '';
+  return `<i class="cos2-art" aria-hidden="true" style="background-image:url(art/expedition/${a[0]}.webp);background-size:${100 * (a.length - 1)}% 100%;background-position:${a.length > 2 ? 100 * i / (a.length - 2) : 0}% 0"></i>`; }
 function cos2GlyphHTML(it){
+  if(COS2_ART[it.category]) return cos2Art(it.id) || escapeHtml(it.glyph);
   if(it.category === 'banner') return `<i class="ui16-sw is-bg cos2-sw" data-ui16-bg="${escapeAttr(it.legacy)}"></i>`;
   if(it.category === 'border') return `<i class="ui16-sw is-border cos2-sw" data-ui16-border="${escapeAttr(it.legacy)}"></i>`;
   if(it.category === 'name-effect') return cos2NameFxHTML({nameFx: it.legacy}, 'Aa');
@@ -37171,9 +37181,9 @@ function cos2NameFxHTML(av, name){
 }
 function cos2DecoHTML(av){
   av = av || {}; const out = [];
-  (Array.isArray(av.decor) ? av.decor : []).slice(0, 3).forEach((slug, i)=>{ const it = typeof slug === 'string' ? COS.item('decor:' + slug) : null; if(it) out.push(`<span class="cos2-deco is-d${i + 1}" aria-hidden="true">${escapeHtml(it.glyph)}</span>`); });
+  (Array.isArray(av.decor) ? av.decor : []).slice(0, 3).forEach((slug, i)=>{ const it = typeof slug === 'string' ? COS.item('decor:' + slug) : null; if(it) out.push(`<span class="cos2-deco is-d${i + 1}" aria-hidden="true">${cos2GlyphHTML(it)}</span>`); });
   const pet = typeof av.pet === 'string' ? COS.item('pet:' + av.pet) : null;
-  if(pet) out.push(`<span class="cos2-deco is-pet${fxAtLeast('med') && !reducedMotion() ? ' is-idle' : ''}" aria-hidden="true">${escapeHtml(pet.glyph)}</span>`);
+  if(pet) out.push(`<span class="cos2-deco is-pet${fxAtLeast('med') && !reducedMotion() ? ' is-idle' : ''}" aria-hidden="true">${cos2GlyphHTML(pet)}</span>`);
   return out.join('');
 }
 function cos2StatValue(id){
@@ -46686,6 +46696,7 @@ const ui51Back = {armed: false,
     const ov = ui51Back.topPanel(), ae = document.activeElement;
     if(ov){ ui51Back.push(); (ae && ov.contains(ae) ? ae : ov).dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true, cancelable: true})); return; }
     if(typeof matchState !== 'undefined' && matchState && !matchState.over && document.querySelector('#appWrap.in-match')){ ui51Back.push(); forfeitMatch(); return; }
+    if(typeof currentTab !== 'undefined' && currentTab === 'play' && playSubTab === 'expedition' && typeof expeditionBack === 'function' && expeditionBack()){ ui51Back.push(); return; }
     if(pageBackOverride && currentTab === 'deck'){ ui51Back.push(); pageBackOverride(); return; }
     try{ history.back(); }catch(e){} } };
 try{ addEventListener('pointerdown', ui51Back.push, true); addEventListener('popstate', ui51Back.onPop); }catch(e){}
@@ -52304,7 +52315,7 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
     HP:{'wandering-traveller':-4, 'wandering-mage':7, 'yeti-chieftain':-3, 'wolfsbane-alpha':-6, 'legate-of-rivergate':4, 'gold-throat-elder':4}, BOSS:[24, 30, 34, 36, 37, 38, 39], BOSS_UP:0, HEAL:[3], START_SPAN:2, FLOOR:[10, 8], BOTS:6, EARLY:3, LONE:2, FOES:[[0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 1], [1, 2, 0, 2, 1, 0], [3, 3, 3, 2, 3, 3]], RECORD:[0.5, 0.7],
     FX:{mossyStone:{winHeal:0, hp:5}, herbPouch:{winHeal:0, hp:8}, hearthstone:{winHeal:0, hp:13, rest:10}, barkCup:{heal:0, hp:5, rest:5}, dewdrop:{heal:0, winHeal:0, hp:5, rest:5}, kettle:{hp:3, rest:10}, everspring:{winHeal:0, hp:35},
       worldSeed:{winHeal:0}, acorn:{shells:20, hp:4}, seedPouch:{hp:10}, glowJar:{hp:5}, windVane:{hp:5}, moonstone:{hp:8}, sunstone:{hp:8}, waxSeal:{hp:4}, scoutsCompass:{hp:5}, royalCharter:{shells:30}, twinFigurine:{hp:9}, oldMap:{hp:2}, oakHeart:{hp:8}, pinecone:{hp:3}, copperBell:{hp:3}, antlerCrown:{hp:9}, cartographerSet:{hp:9}, hornbeam:{hp:4}, riverPearl:{hp:5}, twine:{hp:5}, sling:{hp:4}, bleedingMoss:{hp:6}, venomGland:{hp:4}, pricklyBur:{hp:4}, tortoiseComb:{hp:7}, mirrorShard:{hp:12}, heraldHorn:{hp:9}, briarMoat:{hp:5}, amberHeart:{hp:15}, elderBark:{hp:12}},
-    POWER:'win', AID:{on:null, hp:10, atk:6},
+    POWER:'any', WON:0, AID:{on:null, hp:10, atk:6},
     ACT_N:{lab:3, altar:3}, ART_OUT:['t2', 't5', 't6', 'b4', 'b5', 'b6', 'r3', 'r5', 't3', 'r2'],
     BANDS:[[[0, 2], [0, 2], [1, 3]], [[0, 2], [2, 3], [2, 4]], [[2, 3], [2, 4], [3, 5]], [[2, 4], [3, 5], [3, 6]]]}};
 const ROUND_V = 4, LOOP_V = 5;
@@ -52655,7 +52666,7 @@ function newRun(seed, starter, now, v, day, opts){
   const run = {v: round ? ROUND_V : 2, id: String(seed) + '@' + (Number(now) || 0), seed: String(seed), starter: round ? null : starter, army, floor: loop ? EX.L5.FLOOR[0] : round ? EX.MIN_FLOOR : EX.FLOOR, levels, patches:{}, boons:[], leader:null, relics:[], field:[], fx:[], br:{arm:0, sh:0, mend:0}, shells:0, hp: EX.HP, maxHp: EX.HP,
     act:1, row:0, lane:-1, path:'', bosses:0, done:0, pending:null, over:null, daily:null, counted:false, updatedAt: Number(now) || 0};
   if(round){ const d = dayOf(day = Number(day) || 0), U = unlockedOf(opts && opts.unlocked), lead = U && U.leaders ? d.order.filter(id=> U.leaders.includes(id)).slice(0, EX.START.CHARS) : d.leaders;
-    Object.assign(run, {day, twist: d.twist, unlocked: U, ranked: !!(opts && opts.ranked), opps: [], round: 1, wins: 0, losses: 0, draws: 0, hearts: EX.HEARTS, fights: 0, missions: [], given: 0, mdone: 0, owed: 0, rest: 0, boss: null, log: []}, loop ? {loop: LOOP_V, nums: NUMS, sys: systemsFor(day, 1)[0], held: null, trail: []} : {});
+    Object.assign(run, {day, twist: d.twist, unlocked: U, ranked: !!(opts && opts.ranked), opps: [], round: 1, wins: 0, losses: 0, draws: 0, hearts: EX.HEARTS, fights: 0, missions: [], given: 0, mdone: 0, owed: 0, rest: 0, boss: null, log: []}, loop ? {loop: LOOP_V, nums: NUMS, sys: systemsFor(day, 1)[0], held: null} : {});
     giveMission(run, true); giveMission(run, false); run.pending = {k:'leader', o: lead.length ? lead : d.leaders}; }
   return run;
 }
@@ -52750,10 +52761,8 @@ function systemsFor(day, b){
   return prev; }
 function waysAt(run, b){ const pair = systemsFor(run.day, b);
   return pair.concat(shuffle(SYSTEMS, rngFor('expedition-day', run.day, 'way', b)).filter(x=> !pair.includes(x))).slice(0, EX.L5.WAYS + (fxSum(run, 'scout') ? 1 : 0)); }
-function mapView(run, ahead){ if(!isLoop(run)) return null; const p = run.pending || {}, now = p.k === 'way' || p.k === 'shop' ? p : p.next && p.next.k === 'shop' ? p.next : null;
-  const past = (Array.isArray(run.trail) ? run.trail : []).filter(t=> Array.isArray(t) && SYSTEMS.includes(t[0])).map(t=> ({sys: t[0], res: t[1], boss: !!t[2]})), from = run.fights + 1, rows = [];
-  for(let i = 0; i <= ahead; i++) rows.push({b: from + i, boss: from + i === EX.BOSS.AFTER + 1, now: i === 0 && !!now, ways: i || !(now || p.k === 'fight') ? waysAt(run, from + i) : now ? now.path.slice() : [run.sys]});
-  return {past, rows}; }
+function mapView(run, ahead){ if(!isLoop(run)) return null; const p = run.pending || {}, now = p.k === 'way' || p.k === 'shop' ? p : p.next && p.next.k === 'shop' ? p.next : null, from = run.fights + 1;
+  return Array.from({length: ahead + 1}, (_, i)=> ({b: from + i, boss: from + i === EX.BOSS.AFTER + 1, now: !i && !!now, ways: i || !(now || p.k === 'fight') ? waysAt(run, from + i) : now ? now.path.slice() : [run.sys]})); }
 function chooseWay(run, p, c){ const to = c.leave ? item(p.path, c.path) : null; if(!to) return false; run.sys = to; run.pending = roundFight(run); return true; }
 function pathFor(run){ return waysAt(run, run.fights + 1); }
 function swapTargets(ctx, run, id){ if(canAdd(ctx, run, id)) return cardsOf(run).filter(out=> out !== id);   return cardsOf(run).filter(out=>{ if(out === id) return false; const army = Object.assign({}, run.army); if(!--army[out]) delete army[out]; return canAdd(ctx, Object.assign({}, run, {army}), id); }); }
@@ -52772,14 +52781,14 @@ function openShop(ctx, run){
     held = stock.findIndex(x=> x.t === h.t); if(held < 0) held = stock.push(h) - 1; else stock[held] = h; }
   const boss = run.round === EX.BOSS.AFTER && !run.boss;
   return {k:'shop', stock: stock.concat([{t:'trim', price: EX.L5.TRIM}]), sold: [], held, rolls: 0, off: Math.min(EX.L5.OFF_CAP, fxSum(run, 'off')), sys: run.sys, used: false, path: pathFor(run), next: boss ? bossFight(ctx, run) : null}; }
-function openPower(ctx, run){ const shop = openShop(ctx, run), last = run.trail[run.trail.length - 1]; shop.used = true;
-  if(EX.L5.POWER !== 'any' && !(last && last[1] === 'w')) return Object.assign(shop, {lost: 1});
+function openPower(ctx, run){ const shop = openShop(ctx, run), last = [...run.log].reverse().map(e=> isObj(e) ? e.fight : e).find(Boolean); shop.used = true;
+  if(EX.L5.POWER !== 'any' && last !== 'w') return shop;
   return Object.assign(openStop(ctx, run, run.sys), {next: shop}); }
 function canBuy(ctx, run, p, i){ const it = item(p.stock, i); if(!it || p.sold.includes(i) || run.shells < priceNow(p, it)) return false;
   return it.t === 'card' ? canTake(ctx, run, it.id) : it.t === 'relic' ? !has(run, it.id) : it.t === 'boon' ? own(run.army, it.o.card) : above(run); }
 function shopView(ctx, run){ const q = run && run.pending, p = !isLoop(run) || !q ? null : q.k === 'shop' ? q : q.next; if(!p || p.k !== 'shop') return null;
   return {shells: run.shells, items: p.stock.map((it, i)=> Object.assign({i}, it, {price: priceNow(p, it), full: it.price, sold: p.sold.includes(i), held: p.held === i, ok: canBuy(ctx, run, p, i)})),
-    reroll: {price: EX.L5.REROLL, ok: canRoll(run, p)}, sys: p.sys, used: p.used, lost: !!p.lost, path: p.path.slice(), boss: !!p.next}; }
+    reroll: {price: EX.L5.REROLL, ok: canRoll(run, p)}, sys: p.sys, used: p.used, path: p.path.slice(), boss: !!p.next}; }
 const canRoll = (run, p)=> run.shells >= EX.L5.REROLL && p.stock.some((it, i)=> it.t !== 'trim' && i !== p.held && !p.sold.includes(i));
 function chooseLoopShop(ctx, run, p, c){
   if(c.leave){ const to = item(p.path, c.path); if(!to) return false;
@@ -52841,9 +52850,9 @@ const healsNext = run=> healsAt(run, run.wins + 1) && run.hearts < EX.HEARTS;
 function roundDone(ctx, run, res, now, facts){
   const p = run.pending, won = res === true, draw = res === 'draw', boss = p.kind === 'boss', steps = [], c = won ? 'w' : draw ? 'd' : 'l';
   facts = factsOf(facts); const F = Object.assign({}, facts || {}, {won: won ? 1 : 0}), counts = !boss || EX.BOSS.COUNTS;
-  run.log.push(facts ? {fight: c, facts} : c); if(isLoop(run)) run.trail.push(boss ? [run.sys, c, 1] : [run.sys, c]); run.fights++; run.rest = 0;
+  run.log.push(facts ? {fight: c, facts} : c); run.fights++; run.rest = 0;
   Object.keys(run.patches).forEach(id=>{ delete run.patches[id].drill; });
-  run.shells += shellsFor(run) + (won ? fxSum(run, 'winShells') : 0);
+  run.shells += shellsFor(run) + (won ? fxSum(run, 'winShells') + (isLoop(run) ? EX.L5.WON : 0) : 0);
   if(won) run.hp = Math.min(run.maxHp, run.hp + fxSum(run, 'winHeal') + brOf(run).mend);
   if(boss) bossDone(ctx, run, won, F, facts, steps);
   const hearts = run.hearts;
@@ -53186,7 +53195,7 @@ function okRun(r){ return isObj(r) && typeof r.id === 'string' && typeof r.seed 
   && r.v !== 3 && (r.loop === undefined || (isLoop(r) && r.v === ROUND_V && SYSTEMS.includes(r.sys) && (r.twin === undefined || Number.isInteger(r.twin)))) && (r.v !== ROUND_V || (['round', 'wins', 'losses', 'draws', 'hearts', 'fights', 'given', 'mdone', 'owed', 'rest', 'day'].every(k=> Number.isFinite(r[k])) && [r.log, r.missions].every(Array.isArray)
     && (r.boss === null || (isObj(r.boss) && Array.isArray(r.boss.met))))); }
 const NUMS = 2;
-function upNums(run){ if(!isLoop(run)) return run; if(!Array.isArray(run.trail)) run.trail = [];   if(run.nums >= NUMS) return run; run.nums = NUMS;
+function upNums(run){ if(!isLoop(run) || run.nums >= NUMS) return run; run.nums = NUMS;
   const hp = [...new Set(run.relics)].filter(id=> own(ARTS, id) && own(EX.L5.FX, id)).reduce((t, id)=> t + Math.max(0, (EX.L5.FX[id].hp || 0) - (ARTS[id].fx.hp || 0)), 0); run.maxHp += hp; run.hp += hp; return run; }
 function parseSave(x){ let o = null; try{ o = typeof x === 'string' ? JSON.parse(x) : x; }catch(e){} o = isObj(o) ? o : {};
   return {meta: normMeta(o.meta), run: okRun(o.run) ? upNums(o.run) : null}; }
@@ -53950,30 +53959,48 @@ function expFxLines(fx){
     Object.keys(m.add || {}).forEach(k=> out.push(TX('ui.ex-fx-army-k', {who, skill: expSkillText(k, m.add[k])}))); }
   return out;
 }
+const expSeal = (a, cls)=> `<i class="ex-seal t${a.t}${cls ? ' ' + cls : ''}" aria-hidden="true"><b>${a.icon}</b><s>${'●'.repeat(a.t)}</s></i>`;
 try{ Object.assign(FIELD_KIND_LOOK, {exMend:['💚', 'forest'], exHardy:['🌱', 'meadow'], exArmour:['🛡️', 'alpine'], exTithe:['💰', 'forest'], exGuards:['🛡️', 'alpine'], exRaptors:['🦅', 'alpine'],
   exChill:['🥶', 'tundra'], exSting:['🌿', 'swamp'], exWetFoe:['💧', 'water']}); }catch(e){}
-const EXP_SCENE = {front: 'marena', leader: 'mdg', start: 'mtg', fight: 'marena', boss: 'm11', steps: 'm1', camp: 'msf', shop: 'mp', lab: 'mz', altar: 'm2-2', temple: 'm2', event: 'm1', map: 'mh', ten: 'm21', won: 'm21', end: 'mbs', history: 'mc', tree: 'mu', unlocks: 'mv', profile: 'my-2', card: 'my-2'};
-const EXP_HOST = {lab: 'bogfire-newt', forge: 'gravel-mole', altar: 'mire-witch-heron', camp: 'fire-salamander', shop: 'dune-packrat', temple: 'ford-giant-salamander'};
+const EXP_SCENE = {front: 'marena', leader: 'mdg', start: 'mtg', fight: 'marena', boss: 'm11', steps: 'm1', camp: 'cards/fire-salamander', shop: 'cards/riverside-peddler', way: 'mh', lab: 'mz', altar: 'fields/leylines', temple: 'm2-2'  , event: 'm1', map: 'mh', ten: 'm21', won: 'm21', end: 'mbs', history: 'mc', tree: 'mu', unlocks: 'mv', profile: 'my-2', card: 'my-2'};
+const EXP_HOST = {lab: 'newt-doctor', forge: 'ore-smelter-mole', altar: 'mire-witch-heron', camp: 'fire-salamander', shop: 'riverside-peddler', temple: 'ford-giant-salamander'};
+const expSceneUrl = k=>{ const f = EXP_SCENE[k] || 'marena'; return k === 'forge' ? 'var(--forge-art)' : `url(${artUrl(f.includes('/') ? f : 'battlefields/' + f)})`; };
 const expIconBtn = (a, icon, label)=> `<button type="button" class="ex-x" data-ex="${a}" aria-label="${escapeAttr(label)}" title="${escapeAttr(label)}">${icon}</button>`;
+const expSetBtn = ()=> expIconBtn('settings', '⚙️', TX('ui.exl-set'));
 let expDid = '';
-let expSwap = null, expShopSeen = '', expLeaving = false;
+let expSwap = null, expShopSeen = '';
 const expMoves = ()=> fxAtLeast('low') && !reducedMotion();
-const expSysArt = k=> k === 'forge' ? 'var(--forge-art)' : `url(${artUrl('battlefields/' + (EXP_SCENE[k] || 'marena'))})`;
 const expHostIcon = k=>{ const d = referenceBaseDefs()[EXP_HOST[k]]; return d && d.art ? `<i class="ex-host" style="background-image:url('${escapeAttr(d.art)}')" aria-hidden="true"></i>` : ''; };
 const expC = o=> `data-c="${escapeAttr(JSON.stringify(o))}"`;
 const EXP_OPT_ICON = {mutate:'🧬', transmute:'🔄', clone:'👯', splice:'🧷', distil:'⚗️', catalyst:'✨', stimulant:'💉', compress:'🗜️', culture:'🧫', reagent:'🧪', stabilise:'⚓',
   temper:'🔥', hone:'🪨', reinforce:'🧱', sharpen:'📐', tech:'⚙️', refit:'🔧', strip:'🪛', enhance:'💎', anneal:'⭐', plating:'🛡️', fletch:'🏹', whet:'🔷',
   blessing:'🌟', anoint:'💠', vigil:'🕯️', grace:'💚', bloodPrice:'🩸', offering:'🎁', tithe:'🐚', vow:'📜', devour:'🍖', drain:'🥀', essence:'🌫️', meltdown:'🫕', cook:'🍲', kindle:'🪵', drill:'🎖️', tales:'📖'};
+let expPick = {at: '', key: null, ids: []};
+const expNeed = (run, o)=> o.id === 'train' ? Math.min(BramblewoodRogue.EX.TRAIN, Object.keys(run.army).length) : BramblewoodRogue.OPT[o.id] ? BramblewoodRogue.OPT[o.id].need : 0;
+const expAnswer = (run, x, ids)=>{ const n = expNeed(run, x.o); return Object.assign({pick: run.pending.k === 'camp' ? x.key : Number(x.key)}, x.o.id === 'train' || n > 1 ? {cards: ids.slice()} : n ? {card: ids[0]} : {}); };
 function renderExpeditionSubTab(){ return ensureGroup("expedition").then(()=> renderExpeditionSubTab.apply(this, arguments)); }
 let expTutOpen = null; const expTutAsked = new Set();
 let expLeaderSel = 0, expStartSel = [];
 function expIsV4(run){ return !!run && run.v === BramblewoodRogue.ROUND_V; }
 const EXP_TWIST_ICON = {sunlit: '☀️', moonlit: '🌙', highWater: '🌊', mendingGround: '💚', raptorRoost: '🦅', nettles: '🌿', bounty: '💰', plenty: '🎴', bargains: '🏷️', vanguard: '🃏'};
+const EXP_TWIST_COLOR = {sunlit: '#d9a22b', moonlit: '#5a6fb0', highWater: '#2f8a9c', mendingGround: '#5f8f4a', raptorRoost: '#8a6a48', nettles: '#4f7a35', bounty: '#b07a20', plenty: '#a0522d', bargains: '#7a5a9a', vanguard: '#a33b2f'};
 function expTwistInfo(id){ const fx = BramblewoodRogue.TWISTS[id] || {}; return {icon: EXP_TWIST_ICON[id] || '🧭', name: TX('ui.ex-op-' + id), lines: expFxLines(fx)}; }
 function expChangesIn(){ const t = new Date(), ms = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1) - t; return TX('ui.ex4-changes', {h: Math.floor(ms / 36e5), m: Math.floor(ms % 36e5 / 6e4)}); }
 const expS = n=> n === 1 ? '' : 's';
 const expMissionN = M=> M.n != null ? M.n : M.fight ? (M.fight.max != null ? M.fight.max : M.fight.min) : 0;
 const expBarHTML = (have, need)=> `<span class="ex4-bar" role="img" aria-label="${have}/${need}"><i style="width:${Math.min(100, Math.round(100 * have / Math.max(1, need)))}%"></i></span>`;
+let expMapOpen = false, expTouch = false, expLastScr = '', expTell = null, expLegendT = 0;
+const expCue = n=>{ try{ if(SoundKit[n]) SoundKit[n](); }catch(e){} };
+const EXP_CUES = {way: 'mapOpen', shop: 'merchantBell', act: 'nodeUnlock', camp: 'fireIgnite', boss: 'bossSting', won: 'achievement', end: 'nightSwell'};
+const expPortrait = k=>{ const d = referenceBaseDefs()[k]; return d && d.art ? `url('${d.art}')` : 'none'; };
+const expStopPic = k=> ({lab: expSceneUrl('lab'), altar: expSceneUrl('altar'), temple: expSceneUrl('temple')})[k] || expPortrait(EXP_HOST[k]);
+function expLegend(on){ const m = document.querySelector('.ex8-map, .ex-board'); if(m) m.classList.toggle('show', on == null ? !m.classList.contains('show') : on); }
+try{ addEventListener('keydown', e=>{ if(e.key !== 'Shift' || e.repeat || !document.querySelector('.ex8-legend')) return; clearTimeout(expLegendT); expLegendT = setTimeout(()=> expLegend(true), 180); });
+  addEventListener('keyup', e=>{ if(e.key === 'Shift'){ clearTimeout(expLegendT); expLegend(false); } }); }catch(e){}
+function expeditionBack(){ const body = document.getElementById('playSubBody'); if(!body) return false;
+  if(expView === 'front'){ homeGo('home'); return true; }
+  if(expView === 'play' && expMapOpen && (((expeditionLoad().run || {}).pending) || {}).k === 'shop') expMapOpen = false; else { expView = expView === 'card' ? 'profile' : 'front'; expSelect = null; expArmyOpen = false; }
+  renderExpeditionSubTab(body); return true; }
 (function(root){
 'use strict';
 function Gh(){ return root && root.BramblewoodGhosts || (typeof require === 'function' ? require('./bramblewood-ghosts.js') : null); }

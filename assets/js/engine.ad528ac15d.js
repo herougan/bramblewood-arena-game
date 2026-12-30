@@ -25686,7 +25686,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=026aad5445", "es": "assets/lang/es.js?v=cb4b544d8e", "fr": "assets/lang/fr.js?v=df136995d1", "id": "assets/lang/id.js?v=9ffd7c31b4", "it": "assets/lang/it.js?v=4da531b6fa", "ja": "assets/lang/ja.js?v=4e93ec745e", "ko": "assets/lang/ko.js?v=a13fe7744d", "pt": "assets/lang/pt.js?v=bf6223d9f0", "ta": "assets/lang/ta.js?v=aba9345cc4", "tl": "assets/lang/tl.js?v=de105c231f", "zh-Hans": "assets/lang/zh-Hans.js?v=a45cc1e11a", "zh-Hant": "assets/lang/zh-Hant.js?v=1594916384"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=562d754867", "es": "assets/lang/es.js?v=80d49a8e77", "fr": "assets/lang/fr.js?v=ec129c6b90", "id": "assets/lang/id.js?v=1dd645addd", "it": "assets/lang/it.js?v=9281562a8b", "ja": "assets/lang/ja.js?v=893ee5a42e", "ko": "assets/lang/ko.js?v=a62979f2a0", "pt": "assets/lang/pt.js?v=3890636c8f", "ta": "assets/lang/ta.js?v=16a058f54f", "tl": "assets/lang/tl.js?v=8977afa823", "zh-Hans": "assets/lang/zh-Hans.js?v=eca61839b4", "zh-Hant": "assets/lang/zh-Hant.js?v=297a7e46b0"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -30307,7 +30307,7 @@ const TEXT =  {
   "ui.ex-tut-7": "Every walk earns Expedition XP. Your first finished run each day earns double.",
   "ui.ex-tut-camp": "A fire. Rest for a stronger bramble next match.",
   "ui.ex-tut-shop": "Old Cinder sells for Shells. Trim a card to stay sharp.",
-  "ui.ex-tut-event": "One stop between matches. Merge twins in your army for +1/+1.",
+  "ui.ex-tut-event": "Yours now: pick one. Merge twins in your army for +1/+1.",
   "ui.ex-tut-ok": "Got it",
   "ui.ex-tut-skip": "Skip tips",
   "ui.ex-tut-replay": "Replay the tour",
@@ -30628,7 +30628,7 @@ const TEXT =  {
   "ui.ex-fx-lvRand": "+1 level to {n} random cards",
   "ui.ex-fx-lvAll": "Every card +{n} level",
   "ui.ex-fx-addCard": "A random card from this act joins",
-  "ui.ex-fx-twin": "Copy {n} random cards",
+  "ui.ex-fx-twin": "Copy {n} cards you choose",
   "ui.ex-fx-picks": "Card picks show {n} more",
   "ui.ex-fx-price": "Peddler prices −{n}%",
   "ui.ex-fx-winShells": "+{n} Shells after each win",
@@ -31527,7 +31527,7 @@ const TEXT =  {
   "ui.exs-none": "No card can take this now",
   "ui.exs-heart-back": "+1 heart",
   "ui.exs-heart-next": "Win this one for a heart back.",
-  "ui.exs-scout": "One more way out of every Shop.",
+  "ui.exs-scout": "One more path on the map.",
   "ui.rp1-raid-fight": "Raid fight",
   "ui.rp1-dungeon-run": "Dungeon run",
   "ui.rp1-replace-title": "Leave your paused fight?",
@@ -31612,7 +31612,49 @@ const TEXT =  {
   "results.fh1-early": "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.",
   "results.fh1-close": "So close! Bring out your leader early: it fights every round it is on the field.",
   "results.fh1-far": "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.",
-  "ui.fh1-speed-when": "⏩ Faster play opens when you win a skirmish on Map 1."
+  "ui.fh1-speed-when": "⏩ Faster play opens when you win a skirmish on Map 1.",
+  "ui.exl-choose": "Choose a power",
+  "ui.exl-choose-d": "Fight for it. It is yours, win or lose.",
+  "ui.exl-d-lab": "Experiments that change your cards.",
+  "ui.exl-d-forge": "Stronger cards, a stronger bramble.",
+  "ui.exl-d-altar": "Gifts with a price.",
+  "ui.exl-d-camp": "Rest before the next fight, or cook.",
+  "ui.exl-d-temple": "Bless the ground of every fight.",
+  "ui.exl-d-boss": "Today's boss guards the way.",
+  "ui.exl-again": "Tap again to fight",
+  "ui.exl-legend": "What the signs mean",
+  "ui.exl-ahead": "further on",
+  "ui.exl-tomap": "To the map",
+  "ui.exl-claim": "After the fight: {name}",
+  "ui.exl-coin-you": "You strike first",
+  "ui.exl-coin-foe": "They strike first",
+  "ui.exl-new-art": "New artefact",
+  "ui.exl-new-field": "The ground is blessed",
+  "ui.exl-new-boon": "New boon",
+  "ui.exl-twin": "Choose a card to copy: {n} left",
+  "ui.exl-joins": "{name} joins your army",
+  "ui.exl-set": "Settings",
+  "ui.exl-sound": "Sound",
+  "ui.exl-savequit": "Save and quit",
+  "ui.exl-saved": "Saved. Go on any day.",
+  "ui.exl-giveup": "Give up",
+  "ui.exl-giveup-title": "Give up this run?",
+  "ui.exl-giveup-body": "The run ends at {n} wins. Your army, artefacts and Shells are gone. The XP is yours.",
+  "ui.exl-late": "This run began on another day. It goes on, but not onto today's leaderboard.",
+  "ui.exl-best": "Best today: {n} wins",
+  "ui.exl-quests": "Today's quests",
+  "ui.exl-q-play": "Finish {n} matches",
+  "ui.exl-q-win": "Win {n} matches",
+  "ui.exl-q-powers": "Take {n} powers",
+  "ui.exl-q-kills": "Defeat {n} units",
+  "ui.exl-q-quick": "Win within 6 turns",
+  "ui.exl-q-cards": "Play {n} cards",
+  "ui.exl-q-clean": "Win without losing a unit",
+  "ui.exl-q-arts": "Gain {n} artefacts",
+  "ui.exl-q-old": "from an earlier day",
+  "ui.exl-q-met": "Quest done: {name}",
+  "ui.exl-q-claim": "Claim {n} XP",
+  "ui.ex-tut-way": "Choose a power and fight. It is yours, win or lose."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){

@@ -37411,6 +37411,13 @@ function expeditionUpdate(fn){
   try{ localStorage.setItem(R.KEY, JSON.stringify(s)); }catch(e){}
   return out;
 }
+// 2026-12-30 (EXLOOK2, owner 12-27 21:45 A12): the day's Expedition quests count on the day a thing is done, whatever day the run began. A match left unfinished (given up,
+// or lost with its save) is no match played: only settleExpeditionFight's own results come here.
+const expQuestName = x=> TX('ui.exl-q-' + x.id.replace(/\d+$/, ''), {n: x.n});
+function expQuestAdd(add){ const P = typeof BramblewoodExProgress !== 'undefined' ? BramblewoodExProgress : null; if(!P) return; let raw = null; try{ raw = localStorage.getItem(P.KEY); }catch(e){}
+  const p = P.parse(raw), met = P.questAdd(p, dungeonDayIndex(), add); if(raw == null) P.catchUp(p, expeditionLoad().meta); try{ localStorage.setItem(P.KEY, JSON.stringify(p)); }catch(e){} met.forEach(x=> showToast(TX('ui.exl-q-met', {name: expQuestName(x)}), 'good')); }
+function expQuestClaim(key){ const P = BramblewoodExProgress, p = P.parse((()=>{ try{ return localStorage.getItem(P.KEY); }catch(e){ return null; } })()), got = P.questClaim(p, dungeonDayIndex(), key); if(!got) return null;
+  try{ localStorage.setItem(P.KEY, JSON.stringify(p)); }catch(e){} expCosSync(p); try{ SoundKit.rewardClaim(); }catch(e){} showToast('+' + got.xp + ' XP' + (got.levelTo > got.levelFrom ? ' · ' + TX('ui.ex5-lv', {n: got.levelTo}) : ''), 'good'); return got; }
 // 2026-12-24 (EXPASYNC5L): a finished run counted once: the model's meta (finishRun), then a v 4 run's Expedition XP, Level, unlocks and history
 // (BramblewoodExProgress, its own save), kept on the run (run.prog) for its end screen. Nothing leaves the mode (ECON2B-1).
 function expeditionCount(s){
@@ -37528,6 +37535,7 @@ function settleExpeditionFight(m){
   expeditionUpdate(s=>{ const run = s.run, p = run && run.pending;
     if(!run || run.id !== m.rogue.run || !p || p.k !== 'fight' || p.live !== m.matchUid || !BramblewoodRogue.fightDone(expeditionCtx(), run, res, hp, Date.now(), facts)) return false;
     out = {won, res, hp: run.hp, over: run.over}; return true; });
+  if(v4 && out && facts && m.endReason !== 'forfeit') expQuestAdd({matches: 1, wins: won ? 1 : 0, kills: facts.kills, cards: facts.played, clean: won && !facts.lost ? 1 : 0, quick: won && facts.turns <= 6 ? 1 : 0});
   return (m.rogueResult = out);
 }
 // ROGUE4 review (2026-12-16): decided the moment the round is fought, before its replay, so a refresh while the bramble falls cannot fight it again.
@@ -37682,7 +37690,7 @@ function expeditionGuardStart(go){
     if(!ok || matchState) return; expGuardSkip = true; try{ go(); }finally{ expGuardSkip = false; } if(matchState) clearResumeSnapshot(); }); // the save goes only once the new fight really started (Energy and deck gates may refuse)
   return true;
 }
-const EXP_TUT_KEY = 'bramblewood_ex_tut_v1', EXP_TUT_LINES = ['1', '2', '3', '4', '5', '6', '7'], EXP_TIPS = 6;
+const EXP_TUT_KEY = 'bramblewood_ex_tut_v1', EXP_TUT_LINES = ['1', '2', '3', 'way', '5', '4', '7'] /* EXLOOK2: the map in place of the card pick, which says it itself */, EXP_TIPS = 6;
 PROGRESS_KEYS.push(EXP_TUT_KEY); PROGRESS_MERGE_KEYS[EXP_TUT_KEY] = (a, b)=>{ const x = (()=>{ try{ return JSON.parse(a) || {}; }catch(e){ return {}; } })(), y = (()=>{ try{ return JSON.parse(b) || {}; }catch(e){ return {}; } })();
   return JSON.stringify({seen: Object.assign({}, x.seen, y.seen), off: x.off || y.off ? 1 : 0}); };
 // Versus opener (2026-10-05, immersion #3 "rivals with presence"): a short beat before each
@@ -54346,7 +54354,14 @@ function cos2SlotFor(it, ctx){
   return COS2_DECOR.find(s=> COS.slotOpen(s, ctx) && !COS.worn(s)) || 'decor1';
 }
 function cos2RarColor(r){ const d = RARITY_DEFS.find(x=> x.key === r); return d ? d.color : '#8a8f98'; }
+// 2026-12-30 (EXLOOK2, EXART1-3): the Expedition unlocks' own pictures (art/expedition: one strip a kind, in this order); the card backs are .p3b-<slug>
+const COS2_ART = {'board-frame': ['frame', 'curio-cabinet'], emote: ['emote', 'tip-of-the-hat', 'upside-down-map', 'campfire-song', 'hat-toss', 'ribbit', 'phew'],
+  decor: ['decor', 'brass-compass', 'knapsack', 'kettle-on-the-boil', 'signpost', 'brass-spyglass', 'travel-trunk', 'map-table', 'caravan-in-miniature', 'rubber-boots', 'jar-of-fireflies', 'mug-of-cocoa'],
+  pet: ['pet', 'pack-beetle', 'lantern-moth', 'wandering-tortoise', 'bumblebee', 'fog-owlet']};
+function cos2Art(id){ const [cat, slug] = String(id).split(':'), a = COS2_ART[cat], i = a ? a.indexOf(slug) - 1 : -1; if(cat === 'card-back' && COS.item(id)) return cos2GlyphHTML(COS.item(id)); if(i < 0) return '';
+  return `<i class="cos2-art" aria-hidden="true" style="background-image:url(art/expedition/${a[0]}.webp);background-size:${100 * (a.length - 1)}% 100%;background-position:${a.length > 2 ? 100 * i / (a.length - 2) : 0}% 0"></i>`; }
 function cos2GlyphHTML(it){
+  if(COS2_ART[it.category]) return cos2Art(it.id) || escapeHtml(it.glyph);
   if(it.category === 'banner') return `<i class="ui16-sw is-bg cos2-sw" data-ui16-bg="${escapeAttr(it.legacy)}"></i>`;
   if(it.category === 'border') return `<i class="ui16-sw is-border cos2-sw" data-ui16-border="${escapeAttr(it.legacy)}"></i>`;
   if(it.category === 'name-effect') return cos2NameFxHTML({nameFx: it.legacy}, 'Aa');
@@ -54384,9 +54399,9 @@ function cos2NameFxHTML(av, name){
 // Decor 1-3 and the pet on a player card (a rival's record too: unknown ids draw nothing)
 function cos2DecoHTML(av){
   av = av || {}; const out = [];
-  (Array.isArray(av.decor) ? av.decor : []).slice(0, 3).forEach((slug, i)=>{ const it = typeof slug === 'string' ? COS.item('decor:' + slug) : null; if(it) out.push(`<span class="cos2-deco is-d${i + 1}" aria-hidden="true">${escapeHtml(it.glyph)}</span>`); });
+  (Array.isArray(av.decor) ? av.decor : []).slice(0, 3).forEach((slug, i)=>{ const it = typeof slug === 'string' ? COS.item('decor:' + slug) : null; if(it) out.push(`<span class="cos2-deco is-d${i + 1}" aria-hidden="true">${cos2GlyphHTML(it)}</span>`); });
   const pet = typeof av.pet === 'string' ? COS.item('pet:' + av.pet) : null;
-  if(pet) out.push(`<span class="cos2-deco is-pet${fxAtLeast('med') && !reducedMotion() ? ' is-idle' : ''}" aria-hidden="true">${escapeHtml(pet.glyph)}</span>`);
+  if(pet) out.push(`<span class="cos2-deco is-pet${fxAtLeast('med') && !reducedMotion() ? ' is-idle' : ''}" aria-hidden="true">${cos2GlyphHTML(pet)}</span>`);
   return out.join('');
 }
 function cos2StatValue(id){
@@ -66410,6 +66425,7 @@ const ui51Back = {armed: false,
     const ov = ui51Back.topPanel(), ae = document.activeElement;
     if(ov){ ui51Back.push(); (ae && ov.contains(ae) ? ae : ov).dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true, cancelable: true})); return; }
     if(typeof matchState !== 'undefined' && matchState && !matchState.over && document.querySelector('#appWrap.in-match')){ ui51Back.push(); forfeitMatch(); return; }
+    if(typeof currentTab !== 'undefined' && currentTab === 'play' && playSubTab === 'expedition' && typeof expeditionBack === 'function' && expeditionBack()){ ui51Back.push(); return; } // 2026-12-30 (EXLOOK2): one page up in the Expedition
     if(pageBackOverride && currentTab === 'deck'){ ui51Back.push(); pageBackOverride(); return; }
     try{ history.back(); }catch(e){} } };
 try{ addEventListener('pointerdown', ui51Back.push, true); addEventListener('popstate', ui51Back.onPop); }catch(e){}

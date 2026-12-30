@@ -8,7 +8,7 @@
 // 2026-12-25 (package EXLOOP1, owner 12-25 10:58; docs/design/exloop1-2026-12-25.md): a round run started with LOOP_V is v 4 with run.loop 5: a fight, take a
 // card or cash out, the Shop after every fight, the round's system entered from it, two ways out (the system after the next fight). Without loop: v 4 as it was.
 // 2026-12-30 (package EXLOOK2, owner 12-27 21:45 A7 and A10; docs/design/exlook2-2026-12-30.md): the loop walks a path map, which picks the
-// power (the system) before every fight, round 1 too; a win opens it at once, a loss or a draw closes it (EX.L5.POWER); an artefact's copies are chosen (run.twin).
+// power (the system) before every fight, round 1 too; it opens right after the fight, before the Shop (EX.L5.POWER); an artefact's copies are chosen (run.twin).
 (function(root){
 'use strict';
 
@@ -60,10 +60,11 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
     HP:{'wandering-traveller':-4, 'wandering-mage':7, 'yeti-chieftain':-3, 'wolfsbane-alpha':-6, 'legate-of-rivergate':4, 'gold-throat-elder':4}, BOSS:[24, 30, 34, 36, 37, 38, 39], BOSS_UP:0, HEAL:[3], START_SPAN:2, FLOOR:[10, 8], BOTS:6, EARLY:3, LONE:2, FOES:[[0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 1], [1, 2, 0, 2, 1, 0], [3, 3, 3, 2, 3, 3]], RECORD:[0.5, 0.7],
     FX:{mossyStone:{winHeal:0, hp:5}, herbPouch:{winHeal:0, hp:8}, hearthstone:{winHeal:0, hp:13, rest:10}, barkCup:{heal:0, hp:5, rest:5}, dewdrop:{heal:0, winHeal:0, hp:5, rest:5}, kettle:{hp:3, rest:10}, everspring:{winHeal:0, hp:35},
       worldSeed:{winHeal:0}, acorn:{shells:20, hp:4}, seedPouch:{hp:10}, glowJar:{hp:5}, windVane:{hp:5}, moonstone:{hp:8}, sunstone:{hp:8}, waxSeal:{hp:4}, scoutsCompass:{hp:5}, royalCharter:{shells:30}, twinFigurine:{hp:9}, oldMap:{hp:2}, oakHeart:{hp:8}, pinecone:{hp:3}, copperBell:{hp:3}, antlerCrown:{hp:9}, cartographerSet:{hp:9}, hornbeam:{hp:4}, riverPearl:{hp:5}, twine:{hp:5}, sling:{hp:4}, bleedingMoss:{hp:6}, venomGland:{hp:4}, pricklyBur:{hp:4}, tortoiseComb:{hp:7}, mirrorShard:{hp:12}, heraldHorn:{hp:9}, briarMoat:{hp:5}, amberHeart:{hp:15}, elderBark:{hp:12}},
-    // EXLOOK2 (2026-12-30, owner 12-27 21:45 A7): POWER 'win': a fight pays its power only when won ('any': won or lost, as EXBAL2 was balanced).
+    // EXLOOK2 (2026-12-30, owner 12-27 21:45 A7): POWER 'any': a fight pays its power won or lost, as EXBAL2 was balanced ('win': only
+    // when won; the page's "win or lose" texts, ui.exl-choose-d and ui.ex-tut-way, go with it). WON: Shells more for a won fight, off.
     // AID, one small help for a player's deck in the CPU's hands ("choose between improving HP of leader by 10% or attack by 6%"), off until live decks are measured:
     // on 'hp' (its bramble's Health, hp %) or 'atk' (its leader's Attack, atk %, at least 1).
-    POWER:'win', AID:{on:null, hp:10, atk:6},
+    POWER:'any', WON:0, AID:{on:null, hp:10, atk:6},
     ACT_N:{lab:3, altar:3}, ART_OUT:['t2', 't5', 't6', 'b4', 'b5', 'b6', 'r3', 'r5', 't3', 'r2'],
     BANDS:[[[0, 2], [0, 2], [1, 3]], [[0, 2], [2, 3], [2, 4]], [[2, 3], [2, 4], [3, 5]], [[2, 4], [3, 5], [3, 6]]]}};
 const ROUND_V = 4, LOOP_V = 5;
@@ -484,7 +485,7 @@ function newRun(seed, starter, now, v, day, opts){
   const run = {v: round ? ROUND_V : 2, id: String(seed) + '@' + (Number(now) || 0), seed: String(seed), starter: round ? null : starter, army, floor: loop ? EX.L5.FLOOR[0] : round ? EX.MIN_FLOOR : EX.FLOOR, levels, patches:{}, boons:[], leader:null, relics:[], field:[], fx:[], br:{arm:0, sh:0, mend:0}, shells:0, hp: EX.HP, maxHp: EX.HP,
     act:1, row:0, lane:-1, path:'', bosses:0, done:0, pending:null, over:null, daily:null, counted:false, updatedAt: Number(now) || 0};
   if(round){ const d = dayOf(day = Number(day) || 0), U = unlockedOf(opts && opts.unlocked), lead = U && U.leaders ? d.order.filter(id=> U.leaders.includes(id)).slice(0, EX.START.CHARS) : d.leaders;
-    Object.assign(run, {day, twist: d.twist, unlocked: U, ranked: !!(opts && opts.ranked), opps: [], round: 1, wins: 0, losses: 0, draws: 0, hearts: EX.HEARTS, fights: 0, missions: [], given: 0, mdone: 0, owed: 0, rest: 0, boss: null, log: []}, loop ? {loop: LOOP_V, nums: NUMS, sys: systemsFor(day, 1)[0], held: null, trail: []} : {});
+    Object.assign(run, {day, twist: d.twist, unlocked: U, ranked: !!(opts && opts.ranked), opps: [], round: 1, wins: 0, losses: 0, draws: 0, hearts: EX.HEARTS, fights: 0, missions: [], given: 0, mdone: 0, owed: 0, rest: 0, boss: null, log: []}, loop ? {loop: LOOP_V, nums: NUMS, sys: systemsFor(day, 1)[0], held: null} : {});
     giveMission(run, true); giveMission(run, false); run.pending = {k:'leader', o: lead.length ? lead : d.leaders}; } // the day's order among the unlocked leaders
   return run;
 }
@@ -611,11 +612,9 @@ function systemsFor(day, b){
 // EXLOOK2: the ways after fight b, the same however it got there, so what the map shows ahead stays true.
 function waysAt(run, b){ const pair = systemsFor(run.day, b);
   return pair.concat(shuffle(SYSTEMS, rngFor('expedition-day', run.day, 'way', b)).filter(x=> !pair.includes(x))).slice(0, EX.L5.WAYS + (fxSum(run, 'scout') ? 1 : 0)); }
-// The path map (the page draws it): {past: [{sys, res, boss}], rows: [{b, boss, ways, now}]}: the ways of the fight to come (now: it can be chosen), then ahead rows more.
-function mapView(run, ahead){ if(!isLoop(run)) return null; const p = run.pending || {}, now = p.k === 'way' || p.k === 'shop' ? p : p.next && p.next.k === 'shop' ? p.next : null;
-  const past = (Array.isArray(run.trail) ? run.trail : []).filter(t=> Array.isArray(t) && SYSTEMS.includes(t[0])).map(t=> ({sys: t[0], res: t[1], boss: !!t[2]})), from = run.fights + 1, rows = [];
-  for(let i = 0; i <= ahead; i++) rows.push({b: from + i, boss: from + i === EX.BOSS.AFTER + 1, now: i === 0 && !!now, ways: i || !(now || p.k === 'fight') ? waysAt(run, from + i) : now ? now.path.slice() : [run.sys]});
-  return {past, rows}; }
+// The path map's rows (the page draws them), from the fight to come (now: it can be chosen), then ahead more: [{b, boss, now, ways}].
+function mapView(run, ahead){ if(!isLoop(run)) return null; const p = run.pending || {}, now = p.k === 'way' || p.k === 'shop' ? p : p.next && p.next.k === 'shop' ? p.next : null, from = run.fights + 1;
+  return Array.from({length: ahead + 1}, (_, i)=> ({b: from + i, boss: from + i === EX.BOSS.AFTER + 1, now: !i && !!now, ways: i || !(now || p.k === 'fight') ? waysAt(run, from + i) : now ? now.path.slice() : [run.sys]})); }
 function chooseWay(run, p, c){ const to = c.leave ? item(p.path, c.path) : null; if(!to) return false; run.sys = to; run.pending = roundFight(run); return true; }
 function pathFor(run){ return waysAt(run, run.fights + 1); }
 // A card taken or bought may take another's place (out: one copy leaves), so an army can grow better without growing (EXLOOP1-2: 40,000 bot fights, a new card
@@ -637,17 +636,17 @@ function openShop(ctx, run){
     held = stock.findIndex(x=> x.t === h.t); if(held < 0) held = stock.push(h) - 1; else stock[held] = h; }
   const boss = run.round === EX.BOSS.AFTER && !run.boss;
   return {k:'shop', stock: stock.concat([{t:'trim', price: EX.L5.TRIM}]), sold: [], held, rolls: 0, off: Math.min(EX.L5.OFF_CAP, fxSum(run, 'off')), sys: run.sys, used: false, path: pathFor(run), next: boss ? bossFight(ctx, run) : null}; }
-// EXLOOK2 (2026-12-30, owner A7 "pathways to different powers (activities), but every one triggers a fight"): the fight won, its power opens before the Shop
-// (every bot entered it first already); else the Shop says it stayed closed (lost).
-function openPower(ctx, run){ const shop = openShop(ctx, run), last = run.trail[run.trail.length - 1]; shop.used = true;
-  if(EX.L5.POWER !== 'any' && !(last && last[1] === 'w')) return Object.assign(shop, {lost: 1});
+// EXLOOK2 (2026-12-30, owner A7 "pathways to different powers (activities), but every one triggers a fight"): the fight fought, its power opens
+// before the Shop (every bot entered it first already).
+function openPower(ctx, run){ const shop = openShop(ctx, run), last = [...run.log].reverse().map(e=> isObj(e) ? e.fight : e).find(Boolean); shop.used = true;
+  if(EX.L5.POWER !== 'any' && last !== 'w') return shop;
   return Object.assign(openStop(ctx, run, run.sys), {next: shop}); }
 function canBuy(ctx, run, p, i){ const it = item(p.stock, i); if(!it || p.sold.includes(i) || run.shells < priceNow(p, it)) return false;
   return it.t === 'card' ? canTake(ctx, run, it.id) : it.t === 'relic' ? !has(run, it.id) : it.t === 'boon' ? own(run.army, it.o.card) : above(run); }
 // What the Shop screen draws (the Shop waiting, or the one behind the system being visited).
 function shopView(ctx, run){ const q = run && run.pending, p = !isLoop(run) || !q ? null : q.k === 'shop' ? q : q.next; if(!p || p.k !== 'shop') return null;
   return {shells: run.shells, items: p.stock.map((it, i)=> Object.assign({i}, it, {price: priceNow(p, it), full: it.price, sold: p.sold.includes(i), held: p.held === i, ok: canBuy(ctx, run, p, i)})),
-    reroll: {price: EX.L5.REROLL, ok: canRoll(run, p)}, sys: p.sys, used: p.used, lost: !!p.lost, path: p.path.slice(), boss: !!p.next}; }
+    reroll: {price: EX.L5.REROLL, ok: canRoll(run, p)}, sys: p.sys, used: p.used, path: p.path.slice(), boss: !!p.next}; }
 const canRoll = (run, p)=> run.shells >= EX.L5.REROLL && p.stock.some((it, i)=> it.t !== 'trim' && i !== p.held && !p.sold.includes(i));
 function chooseLoopShop(ctx, run, p, c){
   if(c.leave){ const to = item(p.path, c.path); if(!to) return false;
@@ -718,9 +717,9 @@ const healsNext = run=> healsAt(run, run.wins + 1) && run.hearts < EX.HEARTS; //
 function roundDone(ctx, run, res, now, facts){
   const p = run.pending, won = res === true, draw = res === 'draw', boss = p.kind === 'boss', steps = [], c = won ? 'w' : draw ? 'd' : 'l';
   facts = factsOf(facts); const F = Object.assign({}, facts || {}, {won: won ? 1 : 0}), counts = !boss || EX.BOSS.COUNTS;
-  run.log.push(facts ? {fight: c, facts} : c); if(isLoop(run)) run.trail.push(boss ? [run.sys, c, 1] : [run.sys, c]); run.fights++; run.rest = 0; // a Rest lasts one fight
+  run.log.push(facts ? {fight: c, facts} : c); run.fights++; run.rest = 0; // a Rest lasts one fight
   Object.keys(run.patches).forEach(id=>{ delete run.patches[id].drill; }); // and a Drill (EXRULES1)
-  run.shells += shellsFor(run) + (won ? fxSum(run, 'winShells') : 0);
+  run.shells += shellsFor(run) + (won ? fxSum(run, 'winShells') + (isLoop(run) ? EX.L5.WON : 0) : 0);
   if(won) run.hp = Math.min(run.maxHp, run.hp + fxSum(run, 'winHeal') + brOf(run).mend);
   if(boss) bossDone(ctx, run, won, F, facts, steps);
   const hearts = run.hearts; // healed: a heart came back with this match (the screens say so)
@@ -780,7 +779,7 @@ const RV = 8, RV4 = 6, SNAP = {MAX: 12000, POOL: 12, NEAR: 2, DAYS: 14, RECENCY:
 // EXBAL2 (2026-12-25): RV 7 a loop 5 run (EX.L5's numbers and starting cards), RV4 = 6 a run without a loop: what both share moved too (artefact tiers and effects,
 // the Temple, Mutate, the Poison boon, Blood Price, Drain). A loop 5 run's starting offers are sorted by the bots' worth: a change of BOT.W or of a card's stats
 // changes them, so it bumps RV as well.
-// EXLOOK2 (2026-12-30): RV 8, the path map (round 1's power chosen, a win opens it, chosen copies).
+// EXLOOK2 (2026-12-30): RV 8, the path map (round 1's power chosen, the power before the Shop, chosen copies).
 const rvOf = run=> isLoop(run) ? RV : RV4;
 const SNAP_KEYS = ['round', 'wins', 'losses', 'draws', 'hearts', 'leader', 'army', 'patches', 'relics', 'field', 'fx', 'br', 'hp', 'maxHp', 'rest', 'twist'];
 function snapshotOf(run){ const p = run && run.pending; if(!run || run.v !== ROUND_V || run.over || !p || p.k !== 'fight' || p.kind !== 'fight') return null;
@@ -1136,8 +1135,9 @@ function okRun(r){ return isObj(r) && typeof r.id === 'string' && typeof r.seed 
     && (r.boss === null || (isObj(r.boss) && Array.isArray(r.boss.met))))); } // EXPASYNC2B: a v 3 save (never shipped) loads as no run
 // EXBAL2 (2026-12-25): a loop 5 run saved before these numbers (no run.nums) holds artefacts that now also bring Health (EX.L5.FX): it gets that Health once, so what
 // the artefact says is true. What it had more of (Amber Heart, Acorn) it keeps; its floor of 12 stays its own.
+// EXLOOK2 (2026-12-30): a run started before the path map walks on with it; its open Shop keeps its system to enter.
 const NUMS = 2;
-function upNums(run){ if(!isLoop(run)) return run; if(!Array.isArray(run.trail)) run.trail = []; /* EXLOOK2 (2026-12-30): a run started before the map goes on with it; its open Shop keeps its system to enter */ if(run.nums >= NUMS) return run; run.nums = NUMS;
+function upNums(run){ if(!isLoop(run) || run.nums >= NUMS) return run; run.nums = NUMS;
   const hp = [...new Set(run.relics)].filter(id=> own(ARTS, id) && own(EX.L5.FX, id)).reduce((t, id)=> t + Math.max(0, (EX.L5.FX[id].hp || 0) - (ARTS[id].fx.hp || 0)), 0); run.maxHp += hp; run.hp += hp; return run; }
 function parseSave(x){ let o = null; try{ o = typeof x === 'string' ? JSON.parse(x) : x; }catch(e){} o = isObj(o) ? o : {};
   return {meta: normMeta(o.meta), run: okRun(o.run) ? upNums(o.run) : null}; }

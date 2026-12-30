@@ -58,7 +58,7 @@ const SNAP = `(()=>{ const defs = getCardDefs(), ctx = achievementContext(), cs 
     ok(await scr() === 'front', 'the Expedition home opens');
     await click('[data-ex="new"]'); await pg.waitForTimeout(300); await click('[data-ex="lead"]');
     for(let i = 0; i < 3; i++) await pg.locator('[data-ex="spick"]').nth(i).click();
-    await click('[data-ex="setout"]'); ok(await scr() === 'fight', 'a run is set out: round 1\'s match waits');
+    await click('[data-ex="setout"]'); await click('.ex8-n.go'); ok(await scr() === 'fight', 'a run is set out: round 1\'s match waits');
     // 40 tiles registered as the Expedition draws them (yours '~ex', the foe's '~exf')
     const reg = await pg.evaluate(()=>{ const base = referenceBaseDefs(); const ids = Object.keys(base).filter(id=> !base[id].test && !base[id].token && base[id].cardType == null && base[id].attack != null).slice(0, 40);
       const got = ids.map((id, i)=> expV4Id(id, expeditionLoad().run, i % 2 ? '~exf' : '~ex')); return got.filter(x=> x.indexOf('~') >= 0).length; });

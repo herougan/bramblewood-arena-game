@@ -51,9 +51,9 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
     ok(/Changes in \d+h \d+m/.test(home) && /double XP/i.test(home) && /Level 1/.test(home) && /Start a run/.test(home), w + ' px: home: the twist and when it changes, the first-play x2, the Level, Start a run');
     ok(await pg.locator('#playSubBody [data-ex="new"]').count() === 1 && await pg.locator('#playSubBody [data-ex="daily"], #playSubBody .ex-thumbs').count() === 0, w + ' px: home: one Start, no deck list, no daily');
     const tree = await pg.evaluate(()=>{ const vis = sel=>{ const e = document.querySelector(sel); if(!e) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; }; // fixed bars have no offsetParent
-      return {bar: vis('.topbar-wrap'), me: vis('#playSubBody .ex-head [data-ex="profile"]'), nav: vis('#nav3Tabs'), tabs: vis('#pageBackBar .pb-shortcuts'), energy: vis('#energyPill'), menu: !!document.querySelector('#playSubBody .ex4-top [data-ex="menu"][aria-label]'), info: (document.querySelector('#playSubBody [data-ex="replay"]') || {}).textContent,
+      return {bar: vis('.topbar-wrap'), me: vis('#playSubBody .ex-head [data-ex="profile"]'), nav: vis('#nav3Tabs'), tabs: vis('#pageBackBar .pb-shortcuts'), energy: vis('#energyPill'), menu: !!document.querySelector('#playSubBody .ex4-top [data-ex="menu"][aria-label]'), info: (document.querySelector('#playSubBody .ex-head [data-ex="settings"]') || {}).textContent,
         buttons: [...document.querySelectorAll('#playSubBody .ex4-home button')].map(b=> b.dataset.ex)}; });
-    ok(!tree.nav && !tree.tabs && !tree.energy && !tree.bar && tree.me && tree.menu && /ⓘ/.test(tree.info || '') && JSON.stringify(tree.buttons) === '["tree","new"]' /* EXPASYNC5L-2: "tree" is the Level bar itself */, w + ' px: the Expedition is its own tree: no bar, rail, Play tabs or Energy; the title logo and ⓘ above; Start a run is the home\'s one button (' + JSON.stringify(tree) + ')');
+    ok(!tree.nav && !tree.tabs && !tree.energy && !tree.bar && tree.me && tree.menu && /⚙/.test(tree.info || '') && JSON.stringify(tree.buttons) === '["tree","new"]' /* EXPASYNC5L-2: "tree" is the Level bar itself */, w + ' px: the Expedition is its own tree: no bar, rail, Play tabs or Energy; the title logo and ⓘ above; Start a run is the home\'s one button (' + JSON.stringify(tree) + ')');
     await look('home');
     // ---- run 1
     await click('[data-ex="new"]'); await pg.waitForTimeout(300);
@@ -82,7 +82,8 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
     ok(/~rg10~ex$/.test(pop.id) && pop.open && pop.txt.includes(String(pop.atk)) && pop.txt.includes(String(pop.hp)) && pop.q === 0 && pop.lv === 0 && !/higher level/.test(pop.txt),
       w + ' px: the card pop shows the Level 10 card (' + pop.id + ' ' + pop.atk + '/' + pop.hp + ', base ' + pop.batk + '/' + pop.bhp + '), no "?" line, no level');
     if(shot) await pg.screenshot({path: path.join(shot, 'pop-' + w + '.png')}); await pg.mouse.move(2, 2); await pg.waitForTimeout(300);
-    await click('[data-ex="setout"]'); ok(await scr() === 'fight', w + ' px: Set out opens round 1\'s match');
+    await click('[data-ex="setout"]'); ok(await scr() === 'way', w + ' px: Set out opens the path map (EXLOOK2)'); await look('map');
+    ok(await pg.locator('.ex8-n.go').count() === 2 && await pg.locator('.ex8-map .ex8-n').count() >= 7, w + ' px: two powers to choose, the next rounds ahead'); await click('.ex8-n.go'); ok(await scr() === 'fight', w + ' px: a power opens round 1\'s match');
     s = await save(); ok(Object.values(s.run.army).reduce((a, c)=> a + c, 0) === 12 && s.run.pending.foe && s.run.pending.foe.bot, w + ' px: 12 cards; the foe (a saved run of the stage, a bot today) is chosen and saved before the fight');
     ok(/Wanderer/.test(await pg.locator('#playSubBody').innerText()) && await pg.locator('.ex4-foe .ex-th').count() > 0, w + ' px: the hand-off names the foe and shows its army');
     await look('fight');
@@ -91,7 +92,7 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
     const play = async (res, check, go = '[data-ex="fight"]')=>{
       const before = await save(), chipHp = Number((await pg.locator('#playSubBody .ex-bramble').innerText()).replace(/\D/g, '')), t1 = Date.now(); await click(go);
       await pg.waitForFunction(()=> !!matchState && matchState.mode === 'rogue', null, {timeout: 20000});
-      if(go !== '[data-ex="fight"]'){ flow.n++; flow.ms += Date.now() - t1; }
+      flow.n++; flow.ms += Date.now() - t1; // the coin flip and the start
       if(before.run.pending.k === 'fight' && before.run.pending.kind !== 'boss'){ const q = await pg.evaluate(()=> ({hp: matchState.players[1].hq.maxHp || matchState.players[1].hq.hp, cut: matchState.players[1].hq.hp})); ok(Math.abs(chipHp - q.cut) <= 1 || Math.abs(chipHp - q.hp) <= 1, w + ' px: the HUD\'s bramble (' + chipHp + ') is the match\'s (' + q.cut + ')'); }
       if(check){ const c = await pg.evaluate(()=>{ const m = matchState, R = BramblewoodRogue, run = expeditionLoad().run, p = run.pending, ids = pl=> pl.deck.concat(pl.hand.map(h=> h.defId)).map(x=> x.defId || x);
           const fm = R.fightMods(expV4Side(run, run.round)), ff = p.foe && p.kind === 'fight' ? R.fightMods(expV4Side(p.foe, run.round)) : null;
@@ -137,6 +138,7 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
         const sc = await scr(); seen.add(sc); s = await save(); const run = s.run;
         if(sc === 'end' || (until && until(run))) return;
         if(sc === 'start'){ for(let i = 0; i < 3; i++) await pg.locator('[data-ex="spick"]').nth(i).click(); await click('[data-ex="setout"]'); continue; }
+        if(sc === 'way'){ const sys = await pg.evaluate(()=> expeditionLoad().run.pending.path[0]); await click('#playSubBody .ex8-n.go'); ok((await save()).run.sys === sys && await scr() === 'fight', w + ' px: the stop chosen, its fight waits'); continue; }
         if(sc === 'fight'){ const boss = run.pending.kind === 'boss'; if(boss){ seen.add('boss'); await look('boss'); } const res = plan(run); const r = await play(res, first || boss); first = false;
           const a = r.after.run, b4 = r.before.run;
           if(res === 'd') ok(a.wins === b4.wins && a.hearts === b4.hearts && a.draws === b4.draws + 1, w + ' px: a draw costs no heart and is no win');
@@ -154,18 +156,15 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
             if(can){ await click('[data-ex="army"]'); if(await pg.locator('[data-ex="merge"]').count()){ const id = await pg.locator('[data-ex="merge"]').first().getAttribute('data-v'); await look('army'); await click('[data-ex="merge"]'); const m2 = await save();
                 ok((m2.run.patches[id] || {}).merged === 1 && m2.run.army[id] === run.army[id] - 1, w + ' px: Merge: a copy onto its twin (+1/+1, ' + id + ')'); merged = true; seen.add('merge'); }
               if(await pg.locator('[data-ex="army"][aria-expanded="true"]').count()) await click('[data-ex="army"]'); } }
-          if(sc === 'camp') await click('#playSubBody .ex-line[data-ex="choose"]');
-          else if(sc === 'shop'){ if(await pg.locator('.ex7-splash').count()) await pg.locator('.ex7-splash').click().catch(()=>{});
+          if(sc === 'shop'){
             const P = ()=> save().then(x=> x.run.pending);
             if(!shopTried){ shopTried = true; const h = pg.locator('#playSubBody [data-ex="hold"]').first(); await h.click(); await pg.waitForTimeout(150); ok((await P()).held != null, w + ' px: the Shop holds an item');
               if(await pg.locator('#playSubBody [data-ex="reroll"]:not([disabled])').count()){ const r0 = (await P()).rolls; await click('#playSubBody [data-ex="reroll"]'); ok((await P()).rolls === r0 + 1, w + ' px: reroll draws new goods'); } }
-            const q = await P(); if(!q.used && await pg.locator('#playSubBody [data-ex="entersys"]:not([disabled])').count() && run.round % 2){ await click('#playSubBody [data-ex="entersys"]'); ok(['act', 'camp'].includes(await scr()), w + ' px: the banner enters the round\'s system'); continue; }
-            ok(await pg.locator('#playSubBody [data-ex="way"]').count() >= 1, w + ' px: the Shop\'s ways out are on screen');
-            const boss = await pg.evaluate(()=> BramblewoodRogue.shopView(expeditionCtx(), expeditionLoad().run).boss);
-            if(boss){ await click('#playSubBody [data-ex="way"]'); await pg.waitForTimeout(400); ok(await scr() === 'fight', w + ' px: before the boss, its goals show first'); }
-            else { const r = await play(plan(run), false, '#playSubBody [data-ex="way"]'), a = r.after.run; ok(a.wins + a.losses + a.draws === run.wins + run.losses + run.draws + 1, w + ' px: a way out starts the next match'); } }
-          else { const opt = pg.locator('#playSubBody [data-ex="opt"]:not([disabled])'); if(await opt.count() && run.round % 2 === 0){ await opt.first().click(); await pg.waitForTimeout(150);
-              if(await pg.locator('[data-ex="selok"]').count()){ const need = await pg.evaluate(()=> expSelect ? expSelect.need : 0); for(let i = 0; i < need; i++) await pg.locator('[data-ex="selcard"]:not(.sel)').first().click(); await click('[data-ex="selok"]'); } }
+            // EXLOOK2 (2026-12-30): the Shop leads to the path map; its power is already taken
+            ok((await P()).used && await pg.locator('#playSubBody .btn.primary').count() === 1, w + ' px: the Shop has one gold button, to the map'); await click('#playSubBody [data-ex="tomap"]'); ok(await scr() === 'way', w + ' px: the map'); }
+          else { if(run.round % 2 === 0 && await pg.locator('#playSubBody [data-ex="takeopt"]').count()){ const x = await pg.evaluate(()=> expNeed(expeditionLoad().run, expPickNow(expeditionLoad().run).x.o)); // EXLOOK2: the marked option, its cards, Take
+              for(let i = 0; i < x; i++) await pg.locator('#playSubBody [data-ex="markcard"]:not(.sel)').first().click(); await click('#playSubBody [data-ex="takeopt"]'); }
+            else if(sc === 'camp') await click('#playSubBody [data-ex="takeopt"]');
             else await click('#playSubBody .btn.ghost[data-ex="choose"]'); }
           continue; }
         if(sc === 'ten'){ await look('ten'); await click('#playSubBody .btn.primary[data-ex="choose"]'); continue; }
@@ -181,7 +180,7 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
     const end = await pg.locator('#playSubBody').innerText();
     ok(/XP/.test(end) && /First run ×2/.test(end) && /Gold-throat Elder/.test(end) && /Out of hearts/.test(end), w + ' px: the end screen: wins, XP, the x2 tag, the new leader');
     await look('end');
-    console.log('  way out to match on screen: ' + (flow.n ? Math.round(flow.ms / flow.n) : '-') + ' ms over ' + flow.n + ' (reduced motion)');
+    console.log('  Fight to match on screen: ' + (flow.n ? Math.round(flow.ms / flow.n) : '-') + ' ms over ' + flow.n + ' (reduced motion)');
     ['leader', 'start', 'fight', 'boss', 'steps', 'shop', 'end'].forEach(x=> ok(seen.has(x), w + ' px: run 1 went through the ' + x + ' screen'));
     ok(seen.has('camp') || seen.has('act'), w + ' px: run 1 met activities (' + [...seen].join(' ') + ')');
     // ---- home again: x2 spent, the last run; the history
@@ -196,7 +195,7 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
     ok(s.run.pending.o.length === 2 && ei >= 0 && await pg.locator('.ex4-lead.locked').count() === 2, w + ' px: run 2 offers the Gold-throat Elder beside the Traveller, two black slots left');
     await pg.locator('[data-ex="lsel"]').nth(ei).click(); await click('[data-ex="lead"]'); s = await save(); ok(s.run.leader === 'gold-throat-elder', w + ' px: run 2 led by the Gold-throat Elder');
     if(w !== WIDTHS[0]){ // the second width walks run 2's middle through the model (the first width plays every match on the page), to stay inside the runner's 10 minutes
-      for(let i = 0; i < 3; i++) await pg.locator('[data-ex="spick"]').nth(i).click(); await click('[data-ex="setout"]');
+      for(let i = 0; i < 3; i++) await pg.locator('[data-ex="spick"]').nth(i).click(); await click('[data-ex="setout"]'); await click('.ex8-n.go');
       await walk(()=> 'd', 'run 2 (draw)', run=> run.draws >= 1);
       await pg.evaluate(()=>{ const R = BramblewoodRogue, ctx = expeditionCtx(); expeditionUpdate(s=>{ const r = s.run;
         for(let g = 0; g < 400 && !(r.wins >= 9 && r.pending && r.pending.k === 'fight' && r.pending.kind === 'fight'); g++){ const p = r.pending; if(!p) break;

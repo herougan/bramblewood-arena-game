@@ -37,7 +37,7 @@ function pw(){ try{ return require('playwright'); }catch(e){ try{ return require
   // activity options: the model's amounts, and a Health price shows what the match really gets
   for(const [kind, id] of [['camp', 'cook'], ['camp', 'drill'], ['lab', 'distil'], ['forge', 'strip'], ['altar', 'drain'], ['lab', 'reagent']]){
     await set(`r.hp = 60; r.maxHp = 60; r.pending = {k: '${kind === 'camp' ? 'camp' : 'act'}', a: '${kind}', o: [{id: '${id}', art: 'purse'}], next: r.pending}`);
-    const amt = await pg.evaluate(i=> BramblewoodRogue.actNum(expeditionLoad().run, i), id), t = (await text('.ex-line[data-ex="opt"]'))[0] || '';
+    const amt = await pg.evaluate(i=> BramblewoodRogue.actNum(expeditionLoad().run, i), id), t = await pg.evaluate(()=>{ const b = document.querySelector('[data-ex="markcard"]'); if(b) b.click(); return [...document.querySelectorAll('.ex8-power .ex-line.sel, .ex8-say')].map(e=> e.innerText).join(' ').replace(/\s+/g, ' '); }); // EXLOOK2: the marked option and its effect below
     ok(t.includes(String(amt)), id + ' shows ' + amt + ': ' + t);
     if(['cook', 'drain', 'reagent'].includes(id)){
       const want = await pg.evaluate(i=>{ const M = BramblewoodRogue, c = expeditionCtx(), r = JSON.parse(JSON.stringify(expeditionLoad().run)), o = r.pending.o[0], a = expBramble(r);
@@ -47,25 +47,24 @@ function pw(){ try{ return require('playwright'); }catch(e){ try{ return require
   }
   await set(`r.pending = {k: 'camp', o: [], next: r.pending}`);
   const rest = await pg.evaluate(()=>{ const c = JSON.parse(JSON.stringify(expeditionLoad().run)), a = expBramble(c); BramblewoodRogue.choose(expeditionCtx(), c, {pick: 'rest'}, Date.now()); return a + ' → ' + expBramble(c); });
-  ok((await text('.ex7-hp'))[0].includes(rest), 'Rest preview ' + rest);
+  ok((await text('.ex8-hp'))[0].includes(rest), 'Rest preview ' + rest);
   // a price the floor would swallow is closed, in the model too
   await set(`r.hp = 1; r.maxHp = 60; r.pending = {k: 'act', a: 'altar', o: [{id: 'drain'}], next: r.pending}`);
-  ok(await pg.locator('#playSubBody .ex-line[data-ex="opt"]:disabled').count() === 1, 'Drain closed at the floor');
+  ok(await pg.locator('#playSubBody .ex-line[data-ex="mark"]:disabled').count() === 1, 'Drain closed at the floor');
   ok(await pg.evaluate(()=> !BramblewoodRogue.optOk(expeditionCtx(), expeditionLoad().run, {id: 'drain'})), 'the model refuses it (bots too)');
   // cash-out, hearts, the boss Shop, the splash
   await set(`r.pending = {k: 'steps', steps: [{t: 'card', o: Object.keys(r.army).slice(0, 3)}], next: {k: 'open', a: 'shop'}}; r.healed = 0; r.wins = M.EX.HEAL_AT`);
   ok((await text('.ex7-cash'))[0].startsWith('+' + await pg.evaluate(()=> BramblewoodRogue.cashOut(expeditionLoad().run))), 'cash-out');
   ok(!(await text('.ex4-last span')).length, 'no heart line without a heart back');
   await set(`r.wins = M.EX.HEAL_AT - 1; r.hearts = M.EX.HEARTS - 1`);
-  ok((await text('.ex7-heart')).length === 1, 'the Shop says this match can give a heart back');
   await set(`r.round = M.EX.BOSS.AFTER; r.boss = null; r.pending = {k: 'act', a: 'lab', o: [], next: {k: 'open', a: 'shop'}}; M.choose(c, r, {leave: true}, Date.now())`);
   const boss = await pg.evaluate(()=> ({ways: BramblewoodRogue.shopView(expeditionCtx(), expeditionLoad().run), b: expBramble(expeditionLoad().run), r: expeditionLoad().run.pending.next.r, hp: expeditionLoad().run.pending.next.hp}));
-  const ways = await text('.ex7-ways .btn');
-  ok(boss.ways.boss && ways.length === boss.ways.path.length && await pg.locator('.ex7-ways .btn > span > span[aria-hidden="true"]').count() === ways.length /* the crown is drawn as a glyph, not text */, 'boss Shop: every way out, a crown on each: ' + ways.join(' | '));
+  await pg.evaluate(()=> document.querySelector('[data-ex="tomap"]').click()); const ways = await text('.ex8-n.go > b');
+  ok(boss.ways.boss && ways.length === boss.ways.path.length && await pg.locator('.ex8-n.boss').count() === 1, 'before the boss: every way behind it, the boss on the map: ' + ways.join(' | '));
   ok(await pg.evaluate(()=> BramblewoodRogue.fightRound(expeditionLoad().run) === expeditionLoad().run.pending.next.r), 'the boss Shop counts the boss\'s round');
   await set('');
-  await pg.evaluate(()=>{ const b = document.createElement('button'); b.dataset.ex = 'splash'; document.querySelector('#playSubBody .ex').appendChild(b); b.click(); }); await pg.waitForTimeout(300);
-  ok(await pg.evaluate(()=> expeditionLoad().run.pending.k !== 'shop'), 'a tap on the splash enters the system');
+  await pg.evaluate(()=>{ expeditionUpdate(s=>{ s.run.pending.used = false; return true; }); expMapOpen = false; renderExpeditionSubTab(document.getElementById('playSubBody')); document.querySelector('[data-ex="entersys"]').click(); }); await pg.waitForTimeout(300);
+  ok(await pg.evaluate(()=> expeditionLoad().run.pending.k !== 'shop'), 'a Shop saved before the map still opens its system');
   // a run saved under the old rules (v 4, no loop) still draws at every stop and finishes
   const old = await pg.evaluate(()=>{ const M = BramblewoodRogue, c = expeditionCtx(), seen = new Set(); let r = M.newRun('oldrun1', null, Date.now(), M.ROUND_V, dungeonDayIndex(), {unlocked: expUnlocked(expeditionLoad().meta), ranked: false});
     for(let i = 0; i < 400 && !r.over; i++){ expeditionUpdate(s=>{ s.run = r; return true; }); expView = 'play'; renderExpeditionSubTab(document.getElementById('playSubBody')); seen.add(r.pending.k);
