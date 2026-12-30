@@ -12497,7 +12497,7 @@ function ensureCardMeta(c){
 // from this player's own real Match History (#254 — up to their last 30 recorded matches,
 // signed-in only), never fabricated: each stored match log already carries a {type:'play',
 // side, defId} event per card played (see bramblewood-engine.js's playCardByUid/summonLeader),
-// and `side===1` is this client's own seat in every mode Match History covers (logMatchHistory's
+// and seat A (player 1) is this client's own in every mode Match History covers (logMatchHistory's
 // own m.winner===1-is-a-win convention already relies on that same fact). A guest, or a
 // signed-in player who hasn't played anything yet, gets an honest "not enough data" state rather
 // than a zero that reads as a real (bad) stat.
@@ -12508,7 +12508,7 @@ function cardUsageStats(defId){
   let timesPlayed=0, matchesWith=0, winsWith=0, totalWins=0;
   matchHistoryList.forEach(row=>{
     if(row.result==='win') totalWins++;
-    const plays = (row.log||[]).filter(ev=>ev.type==='play' && ev.side===1 && ev.defId===defId);
+    const plays = (row.log||[]).filter(ev=> myPlay(ev) && ev.defId===defId);
     if(plays.length){ timesPlayed += plays.length; matchesWith++; if(row.result==='win') winsWith++; }
   });
   const matchesTotal = matchHistoryList.length;
@@ -15195,6 +15195,8 @@ function recordMatchResult(winner, mode){
 // project than this scope calls for; the log already carries every damage number, status tick,
 // and death in order, which is what "re-watch what happened" actually needs.
 let matchHistoryList = null; // null = not loaded yet; [] = loaded, empty
+const myPlay = ev=> !!ev && ev.type === 'play' && (ev.side === 'A' || ev.side === 1); // your seat: the engine writes it as 'A'; the count looked for 1 and found nothing (OPT2 2026-12-31)
+const MATCH_HISTORY_SINCE = '2026-12-31'; // the rows before hold whole logs (25 KB each)
 function logMatchHistory(m){
   // Signed-in only (see the module comment) — an anonymous guest session already isn't the kind
   // of durable identity a "look back on your account's match history" feature is for, matching
@@ -15207,8 +15209,8 @@ function logMatchHistory(m){
   const result = m.winner===1 ? 'win' : (m.winner===2 ? 'loss' : 'draw');
   sbClient.from('match_history').insert({
     profile_id: cloudUserId, mode: m.mode, opponent_label: opponentLabel, result,
-    rounds: m.round, log: (m.log||[]).filter(ev=>ev.type!=='waitTick'), // waitTick is pure noise — see renderLogLine's own filter
-  }).then(({error})=>{ if(!error) trimMatchHistory(); }, ()=>{});
+    rounds: m.round, log: (m.log||[]).filter(myPlay).map(ev=> ({type: 'play', side: 'A', defId: ev.defId})), // OPT2 (2026-12-31): the cards you played, all anybody reads (cardUsageStats); it was the whole log, 25 KB a fight
+  }).then(({error})=>{ if(!error && Math.random() < 0.1) trimMatchHistory(); }, ()=>{}); // about every tenth fight (2 requests)
 }
 // Retention (2026-09-25): rather than a scheduled server-side job, the client that just wrote a
 // row simply trims its OWN history back to the most recent 30 right after — cheap, and correct
@@ -15226,7 +15228,7 @@ async function trimMatchHistory(){
 async function loadMatchHistory(){
   if(!sbClient || !isSignedIn()){ matchHistoryList = []; return; }
   try{
-    const { data, error } = await sbClient.from('match_history').select('*').eq('profile_id', cloudUserId).order('played_at', {ascending:false}).limit(30);
+    const { data, error } = await sbClient.from('match_history').select('result, log').eq('profile_id', cloudUserId).gte('played_at', MATCH_HISTORY_SINCE).order('played_at', {ascending:false}).limit(30);
     if(error) throw error;
     matchHistoryList = data || []; matchHistoryError = false;
   }catch(e){ matchHistoryList = []; matchHistoryError = true; }
@@ -16109,8 +16111,9 @@ async function walletRead(){
     await walletSettle(data, uid); }catch(e){}
 }
 // before anything is won or spent (a page opened, a fight picked, back at the tab): has another device played? At most once a minute without an exchange. What is won
-// on a device that is out of step gives way to the server's numbers, all of it since the last exchange, so that time is kept short
-function walletFresh(){ if(Math.abs(Date.now() - walletSeenAt) < 60000 || !walletRec(cloudUserId) || cloudCurPushInFlight || cloudLooking) return; walletSeenAt = Date.now(); walletRead(); }
+// on a device that is out of step gives way to the server's numbers, all of it since the last exchange, so that time is kept short. The look asks it (cloudLook: it is
+// "I am here" too, so the 4 minute one is then not due); only where the server has no such join is the wallet itself read
+function walletFresh(){ if(Math.abs(Date.now() - walletSeenAt) < 60000 || !walletRec(cloudUserId) || cloudCurPushInFlight || cloudLooking) return; if(cloudJoined) cloudLook(10000); else { walletSeenAt = Date.now(); walletRead(); } }
 // a call in which the server changes the wallet (a sale, a purchase): this device's save lands first, afterwards the server's numbers count and nothing is added here
 async function walletBooked(ask, did){ try{ cloudPushCurrencies(); await walletIdle(); }catch(e){} const r = await ask(); if(did(r)) await walletRead(); return r; }
 // WALLET_OPT2:END
@@ -50275,7 +50278,7 @@ function fightWatchdog(){
 }
 bwLoop(()=>{ try{ fightWatchdog(); }catch(e){} }, 1000, ()=> !!matchState); // 2026-11-18 (ENG51): only while a match exists, none while hidden (see autoplayStep above)
 // 2026-12-15 (package MOBFIX1, owner "keep track of [my] last game all the time, for debug reasons"): admins' games journaled (3 on the device, a feedback row each; docs/workflows/release.md)
-const DBGJ_KEY = 'bramblewood_debug_games_v1', DBGJ_KEEP = 3, DBGJ_ROWS = 20, DBGJ_DEVICE_MAX = 200000, DBGJ_ROW_MAX = 7600;
+const DBGJ_KEY = 'bramblewood_debug_games_v1', DBGJ_MINE_KEY = 'bw_dbg_rows_v1', DBGJ_KEEP = 3, DBGJ_ROWS = 20, DBGJ_DEVICE_MAX = 200000, DBGJ_ROW_MAX = 7600;
 let dbgCur = null, dbgSaveT = 0;
 function dbgOn(){ return typeof cloudCardAdmin !== 'undefined' && cloudCardAdmin === true; }
 function dbgPhase(m){ return !m ? '' : m.over ? 'over' : m._upkeep ? 'upkeep' : m.resolving ? 'fight' : m._coachWait ? 'lesson' : m._committing ? 'commit' : 'turn'; }
@@ -50330,12 +50333,14 @@ async function dbgUpload(why, jj){
     const text = `[debug-game] ${j.node || j.mode} round ${(m && m.round) || '?'}: ${why}`.slice(0, 4000);
     const { data, error } = await sbClient.from('feedback').insert({category: 'other', text, context: ctx, user_id: cloudUserId}).select('id');
     if(error) return false;
-    const id = data && data[0] && data[0].id;
-    // one row a game, the account's newest DBGJ_ROWS
-    const r = await sbClient.from('feedback').select('id, created_at, game:context->>game').eq('user_id', cloudUserId).eq('context->>kind', 'debug-game').order('created_at', {ascending: false}).limit(200);
-    const rows = (r && r.data) || [], mine = rows.filter(x=> x.id !== id && x.game === j.game), rest = rows.filter(x=> x.id === id || x.game !== j.game);
-    const drop = mine.concat(rest.slice(DBGJ_ROWS)).map(x=> x.id);
-    if(drop.length) await sbClient.from('feedback').delete().in('id', drop);
+    const id = data && data[0] && data[0].id; if(!id) return true;
+    // one row a game, this device's newest DBGJ_ROWS. OPT2 (2026-12-31): the device remembers its rows (it asked for the list and deleted after every upload: 3 requests a
+    // fight), and what is over goes five at a time
+    let l = null; try{ l = JSON.parse(localStorage.getItem(DBGJ_MINE_KEY) || 'null'); }catch(e){}
+    if(!Array.isArray(l)){ const r = await sbClient.from('feedback').select('id, game:context->>game').eq('user_id', cloudUserId).eq('context->>kind', 'debug-game').order('created_at', {ascending: false}).limit(200); l = ((r && r.data) || []).filter(x=> x.id !== id); }
+    l = [{id, game: j.game}].concat(l); const drop = l.filter((x, i)=> i >= DBGJ_ROWS || l.findIndex(y=> y.game === x.game) < i).map(x=> x.id);
+    if(drop.length >= 5){ const { error: e2 } = await sbClient.from('feedback').delete().in('id', drop); if(!e2) l = l.filter(x=> !drop.includes(x.id)); }
+    try{ localStorage.setItem(DBGJ_MINE_KEY, JSON.stringify(l.slice(0, 200))); }catch(e){}
     return true;
   }catch(e){ return false; } finally{ dbgUpBusy = false; if(dbgUpNext){ const nx = dbgUpNext; dbgUpNext = null; setTimeout(()=> dbgUpload(nx.why, nx.j), 0); } }
 }
@@ -70207,31 +70212,33 @@ let guildBrowseList = null; // all guilds, shown when you have none to join; nul
 let guildDataLoaded = false; // distinguishes "haven't asked yet" from "asked, and you're in no guild"
 let guildLoadError = false;  // 2026-10-18 (R3-WP3): the last load FAILED; shown as an error + Retry, not as "you're in no guild"
 let guildBrowseError = false; // same, for the list of guilds to join
+// the guild I am in with what `cols` asks for, its skill levels and its Seeds, in one request; null: in none. OPT2 (2026-12-31): the Guild page waited for five answers one
+// after another (my membership, the guild, its members, the levels, the Seeds), a raid's bonus for three
+async function myGuildRead(cols){
+  const { data, error } = await sbClient.from('guild_members').select(`guild:guilds(${cols}levels:guild_skill_levels(skill,level),seeds:guild_seeds(seeds))`).eq('profile_id', cloudUserId).maybeSingle();
+  if(error) throw error; if(!data || !data.guild) return null;
+  const { levels, seeds, ...guild } = data.guild, s = Array.isArray(seeds) ? seeds[0] : seeds;
+  if(GuildM) guildSkills = {guildId: guild.id, status: 'live', levels: GuildM.normaliseLevels(levels || []), seeds: Math.max(0, Number(s && s.seeds) || 0), at: Date.now()};
+  return guild;
+}
 async function loadMyGuild(){
   guildDataLoaded = false; guildLoadError = false;
   if(!sbClient || !cloudUserId){ myGuild=null; myGuildMembers=null; guildDataLoaded=true; if(currentTab==='guild') renderGuild(); return; }
   try{
-    // 2026-10-18 (R3-WP3): each query's error is checked; before, a failed read came back as "no membership" and the
+    // 2026-10-18 (R3-WP3): the error is checked; before, a failed read came back as "no membership" and the
     // screen offered to create a guild to a player who already has one.
-    const { data: membership, error: memErr } = await sbClient.from('guild_members').select('guild_id').eq('profile_id', cloudUserId).maybeSingle();
-    if(memErr) throw memErr;
-    if(!membership){
+    const guild = await myGuildRead('*,members:guild_members(profile_id,role,joined_at,profiles(display_name,rating)),');
+    if(!guild){
       myGuild = null; myGuildMembers = null; noteGuildOwner(false); // RW5
       resetGuildSkills(); // 2026-10-19 (guild skills): no guild, no guild bonus in raids
       loadGuildBrowseList();
     } else {
-      const { data: guild, error: gErr } = await sbClient.from('guilds').select('*').eq('id', membership.guild_id).maybeSingle();
-      if(gErr) throw gErr;
-      const { data: members, error: mErr } = await sbClient.from('guild_members').select('profile_id, role, joined_at, profiles(display_name, rating)').eq('guild_id', membership.guild_id).order('joined_at', {ascending:true});
-      if(mErr) throw mErr;
-      myGuild = guild;
-      myGuildMembers = members || [];
+      const { members, ...g } = guild; myGuild = g;
+      myGuildMembers = (members || []).sort((x, y)=> String(x.joined_at) < String(y.joined_at) ? -1 : 1);
       // 2026-10-18 (guild rename): the founders' gift, one 🎫 Rename Ticket for an owner of a guild made before it shipped
       const me = myGuildMembers.find(m=> m.profile_id===cloudUserId);
       noteGuildOwner(!!(me && me.role === 'owner')); // 2026-10-23 (package RW5): the Shop shows guild items to an owner only
-      if(me && me.role==='owner' && giftFounderRenameTicket(guild)) setTimeout(()=>{ try{ showToast(TX('toast.rename-ticket-gift'), 'ok'); }catch(e){} }, 600);
-      // 2026-10-19 (guild skills): the guild's skill levels and Seeds, after the roster (it shows a loading line until then)
-      loadGuildSkills(guild.id).then(()=>{ if(currentTab==='guild' && myGuild && myGuild.id === guild.id) renderGuild(); });
+      if(me && me.role==='owner' && giftFounderRenameTicket(g)) setTimeout(()=>{ try{ showToast(TX('toast.rename-ticket-gift'), 'ok'); }catch(e){} }, 600);
     }
   }catch(e){ myGuild=null; myGuildMembers=null; guildLoadError = true; }
   guildDataLoaded = true;
@@ -70400,10 +70407,7 @@ async function ensureGuildSkillsForRaid(){
   if(guildSkills.status === 'loading' || (guildSkills.status !== 'idle' && Date.now() - guildSkills.at < GUILD_SKILLS_STALE_MS)) return false;
   const before = guildBrambleHpPct();
   try{
-    const { data, error } = await sbClient.from('guild_members').select('guild_id').eq('profile_id', cloudUserId).maybeSingle();
-    if(error) return false;
-    if(!data){ resetGuildSkills(); return guildBrambleHpPct() !== before; }
-    await loadGuildSkills(data.guild_id);
+    if(!await myGuildRead('id,')) resetGuildSkills();
   }catch(e){ return false; }
   return guildBrambleHpPct() !== before;
 }
@@ -71408,9 +71412,9 @@ async function socialInit(){
   // on screen) was seen in the last 5 minutes (net1RefreshFriendsSeen), the same rule Admin's "online now" count uses.
   // The live channel opens in socialLive, once somebody can write on it.
   if((cloudAsked && cloudAsked.invites) || socialBuckets().friends.length) socialLoadInvites();
-  // "Last seen" and what goes with it: cloudLook, every 4 minutes while the game is on screen (NET1 2026-11-12: a background tab is not "online"; it was every 2 minutes
+  // "Last seen" and what goes with it: cloudLook, 4 minutes after the last one while the game is on screen (NET1 2026-11-12: a background tab is not "online"; it was every 2 minutes
   // until OPT2, 2026-12-31). The sign-in's own request counts as the first. On the Friends tab it also re-reads the friends'.
-  Social.heartbeat = bwLoop(()=>{ cloudLook(60000); if(currentTab==='friends') net1RefreshFriendsSeen(); }, 240000);
+  Social.heartbeat = bwLoop(()=>{ if(Date.now() - cloudLookAt < 235000) return; cloudLook(); if(currentTab==='friends') net1RefreshFriendsSeen(); }, 30000); // a timer that mostly asks nothing: any look (a page opened, a fight picked) moves the next one
   cloudLook(60000);
 }
 // Live friend requests + invites: one channel for both (was two). 2026-12-31 (package OPT2): only while someone can write on it: a friend, an open request, or the
@@ -71782,16 +71786,17 @@ async function marketLoad(){
   if(!sbClient){ Market.listings = []; return; }
   Market.loading = true;
   try{
-    if(isSignedIn()) await marketClaimProceeds(); // SECREV3 (2026-12-16): first, so a listing it ends (expired, secrev3 SQL) shows so below
+    // OPT2 (2026-12-31): the list and your own side by side (four answers one after another before). Yours after the claim, so a listing it ends (SECREV3: expired) shows so
+    const own = isSignedIn() ? marketClaimProceeds().then(()=> sbClient.from('market_listings').select('*').eq('seller_id', cloudUserId).order('created_at', {ascending:false}).limit(60)).catch(error=> ({data: null, error})) : null;
     let q = sbClient.from('market_listings').select('*').eq('status','active');
     q = Market.sort==='new' ? q.order('created_at', {ascending:false}) : q.order('price', {ascending: Market.sort!=='dear'});
     const { data, error } = await q.limit(200); if(error) throw error;
     Market.listings = data || []; Market.error = null;
     await Registry.users.get(Market.listings.map(l=>l.seller_id));
-    if(isSignedIn()){
+    if(own){
       // 2026-10-18 (R3-WP3): a failed read of your own listings showed "You haven't listed anything yet"; now an error + Retry
-      const { data: mine, error: mineErr } = await sbClient.from('market_listings').select('*').eq('seller_id', cloudUserId).order('created_at', {ascending:false}).limit(60);
-      Market.mine = mine || []; Market.mineError = !!mineErr;
+      const { data: mine, error: mineErr } = await own;
+      Market.mine = mine || []; Market.mineError = !!mineErr; Market.listings = Market.listings.filter(l=> !Market.mine.some(m=> m.id === l.id && m.status !== 'active'));
       marketCopiesBack(Market.mine);
     }
   }catch(err){ Market.listings = []; Market.error = socialErrText(err); }

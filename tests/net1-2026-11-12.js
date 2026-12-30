@@ -180,7 +180,7 @@ function fakeDb(tables, opts){
   ok(!/channel\('bw-online'/.test(src) && !/\.track\(\{at:/.test(src), '4. no global presence channel (its messages grew with the square of the players online)');
   const init = fnSrc('socialInit') + fnSrc('socialLive');
   ok(/channel\('bw-me-'\+cloudUserId\)/.test(init) && (init.match(/\.on\('postgres_changes'/g) || []).length === 5 && !/bw-invites-/.test(init) && !/bw-friends-/.test(init), '4. one channel carries friend requests and invites (5 listeners)');
-  ok(/document\.hidden \|\| cloudLooking/.test(fnSrc('cloudLook')) && /bwLoop\(\(\)=>\{ cloudLook\(60000\);[^\n]*\}, 240000\)/.test(init), '4. the heartbeat only while the game is on screen, every 4 minutes (OPT2 2026-12-31: cloudLook)');
+  ok(/document\.hidden \|\| cloudLooking/.test(fnSrc('cloudLook')) && /bwLoop\(\(\)=>\{ if\(Date\.now\(\) - cloudLookAt < 235000\) return; cloudLook\(\);[^\n]*\}, 30000\)/.test(init), '4. the heartbeat only while the game is on screen, 4 minutes after the last look (OPT2 2026-12-31: cloudLook)');
   ok(/return cloudLook\(\);/.test(fnSrc('deckSyncOnWake')), '4. coming back to the tab sends one');
   const S = {UI17_ONLINE_MIN: 5}; vm.runInNewContext(fnSrc('net1OnlineFromSeen') + '\nthis.f = net1OnlineFromSeen;', S);
   const now = Date.parse('2026-11-12T10:00:00Z');

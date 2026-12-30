@@ -89,7 +89,7 @@ ok(marketBlock.length > 500, '2. the SECREV3_MARKET block is there');
   const cancel = src.slice(src.indexOf('if(t.dataset.mkCancel){'), src.indexOf("const q = document.getElementById('mkQ')"));
   ok(/if\(esc\) marketTakeCopy\(data\.card_id, esc, myCardCopies\[data\.card_id\]\.length\); else \{ myCardCopies\[data\.card_id\]\.push\(\{foil: !!data\.foil\}\)/.test(cancel), '2. a cancel: the copy the server put back (its uid, once), else a plain one as before');
   const load = fnSrc('marketLoad', 'async ');
-  ok(/if\(isSignedIn\(\)\) await marketClaimProceeds\(\);/.test(load) && load.indexOf('marketClaimProceeds') < load.indexOf("from('market_listings')") && /marketCopiesBack\(Market\.mine\)/.test(load),
+  ok(/marketClaimProceeds\(\)\.then\(\(\)=> sbClient\.from\('market_listings'\)\.select\('\*'\)\.eq\('seller_id', cloudUserId\)/.test(load) /* 2026-12-31 (OPT2): your own list after the claim, the others' beside it */ && /marketCopiesBack\(Market\.mine\)/.test(load),
     '2. the market load claims first (it ends expired listings), then reads; expired copies are merged back');
   ok(/expired: TX\('ui\.secrev3-expired'\)/.test(fnSrc('marketMineHTML')), '2. My listings label an expired one');
 }

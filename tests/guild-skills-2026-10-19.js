@@ -138,7 +138,7 @@ ok(fnSrc('guildScaledBramble') && fnSrc('guildSkillsPanelHTML') && fnSrc('loadGu
   const panel = fnSrc('raidPanelHTML');
   ok(/guildRaidBonusText\(\)/.test(panel) && /ensureGuildSkillsForRaid\(\)/.test(panel), 'the raid pre-fight panel shows the guild line and fetches the skills');
   ok(/guildSkillsPanelHTML\(myGuild, myGuildMembers\|\|\[\]\)/.test(fnSrc('renderGuild')) && /wireGuildSkills\(root\)/.test(fnSrc('renderGuild')), 'the Guild tab has the Guild skills section');
-  ok(/loadGuildSkills\(guild\.id\)/.test(fnSrc('loadMyGuild')) && /resetGuildSkills\(\)/.test(fnSrc('loadMyGuild')), 'loading your guild loads its skills; no guild resets them');
+  ok(/await myGuildRead\('\*,members:/.test(fnSrc('loadMyGuild')) && /guildSkills = \{guildId: guild\.id, status: 'live'/.test(fnSrc('myGuildRead')) /* 2026-12-31 (OPT2): in one request */ && /resetGuildSkills\(\)/.test(fnSrc('loadMyGuild')), 'loading your guild loads its skills; no guild resets them');
   ok(/bramblewood-guild\.js/.test(fs.readFileSync(path.join(ROOT, 'assemble_arena.py'), 'utf8')), 'the build includes bramblewood-guild.js');
   const html = fs.existsSync(path.join(ROOT, 'index.html')) ? fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8') : '';
   ok(/root\.BramblewoodGuild = api/.test(html), 'the built index.html carries BramblewoodGuild');

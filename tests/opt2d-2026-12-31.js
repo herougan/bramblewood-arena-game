@@ -8,7 +8,7 @@ const src = fs.readFileSync(process.env.BW_APP_SRC || path.join(ROOT, 'arena_app
 let n = 0, bad = 0; const ok = (c, m)=>{ n++; if(!c) bad++; console.log((c ? '  ok ' : '  ✗ ') + m); }, sleep = ms=> new Promise(r=> setTimeout(r, ms));
 const between = (a, b)=>{ const i = src.indexOf(a), j = src.indexOf(b, i); return i >= 0 && j > i ? src.slice(i, j + b.length) : ''; };
 const fnSrc = name=>{ let i = src.indexOf(`\nfunction ${name}(`); if(i < 0) i = src.indexOf(`\nasync function ${name}(`); if(i < 0) return ''; const l = src.slice(i + 1, src.indexOf('\n', i + 1)); return /\}\s*(\/\/.*)?$/.test(l) ? '\n' + l : src.slice(i, src.indexOf('\n}\n', i) + 2); };
-const ME = '11111111-2222-4333-8444-555555555555', PAL = '22222222-2222-4333-8444-555555555555', NEWPAL = '33333333-2222-4333-8444-555555555555', AT = '2026-12-30T08:00:00.123456+00:00', LAT = 60;
+const ME = '11111111-2222-4333-8444-555555555555', PAL = '22222222-2222-4333-8444-555555555555', NEWPAL = '33333333-2222-4333-8444-555555555555', AT = '2026-12-30T08:00:00.123456+00:00', LAT = 150;
 const BLOCK = between('// CLOUD_READS:BEGIN', '// CLOUD_READS:END');
 async function world(cards, o){ const S = await fakeSupabase(Object.assign({latency: LAT, uid: ME}, o || {})), db = S.db, now = new Date().toISOString();
   db.profiles.push({id: ME, display_name: 'Me', rating: 1500, friend_code: 'ME', last_seen_at: AT}, {id: PAL, display_name: 'Pal', rating: 1400, friend_code: 'PAL', last_seen_at: AT}, {id: NEWPAL, display_name: 'New', rating: 1300, friend_code: 'NEW', last_seen_at: AT});
@@ -32,8 +32,8 @@ const plain = v=> JSON.stringify(v, (k, x)=> x && typeof x === 'object' && !Arra
 (async ()=>{
   ok(BLOCK.length > 1000, 'the block is there'); if(!BLOCK){ console.log(`opt2d: ${n - bad}/${n} passed`); process.exit(1); }
   // ======================= 1. one request for all of it =======================
-  const S = await world(40), P = page(S); let t0 = Date.now(); P.ask(ME); const a = await read(P), took = Date.now() - t0;
-  ok(calls(S).map(e=> e.m + ' ' + e.what).sort().join() === 'GET player_progress,PATCH profiles,POST rpc/is_app_admin', `1. three requests (${calls(S).map(e=> e.m + ' ' + e.what)})`); ok(took < LAT * 2, `1. at the same moment: ${took} ms where one answer takes ${LAT}`);
+  const S = await world(40), P = page(S); P.ask(ME); const a = await read(P);
+  ok(calls(S).map(e=> e.m + ' ' + e.what).sort().join() === 'GET player_progress,PATCH profiles,POST rpc/is_app_admin', `1. three requests (${calls(S).map(e=> e.m + ' ' + e.what)})`); { const at = calls(S).map(e=> e.at); ok(Math.max(...at) - Math.min(...at) < LAT, `1. all of them leave before the first answer can be back (${Math.max(...at) - Math.min(...at)} ms apart, an answer takes ${LAT})`); }
   ok(a.me.data.display_name === 'Me' && !('wallet' in a.me.data) && a.wallet.data.gold === 500 && a.unlocks.data.length === 40 && a.decks.data.length === 1 && a.progress.data.data.q === '1' && a.admin.data === false, '1. profile, wallet, cards, decks, save, admin: all there');
   ok(a.friends.data.length === 1 && a.friends.data[0].id === 'f1' && !('who' in a.friends.data[0]) && P.people.join() === PAL, '1. the friend, and who that is (no second request)'); ok(a.invites.data.some(i=> i.id === 'i1') && !a.invites.data.some(i=> i.id === 'i9'), '1. the open invite');
   ok(S.db.profiles[0].last_seen_at !== AT && S.db.profiles[1].last_seen_at === AT, '1. and it said "I am here", for this player only');

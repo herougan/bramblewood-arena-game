@@ -35,7 +35,7 @@ has(/window\.addEventListener\('online', \(\)=> checkGameVersion\(false\)\)/, '3
 has(/const NET1_WORLD_MS = 15\*60\*1000;/, '3. raid-fall / world-event reads at most every 15 minutes');
 has(/bwLoop\(pollCloudOverrides, NET1_OVR_POLL_PLAYER_MS\)/, '3. card_overrides: players every 15 minutes, no 30 s timer');
 has(/bwLoop\(pollCloudOverrides, 120000, \(\)=> cloudCardAdmin, 60000\)/, '3. card_overrides: the 2 minute cadence only for an admin (30 s until OPT2, 2026-12-31)');
-has(/Social\.heartbeat = bwLoop\(\(\)=>\{ cloudLook\(60000\);/, '3. presence heartbeat through bwLoop');
+has(/Social\.heartbeat = bwLoop\(\(\)=>\{ if\(Date\.now\(\) - cloudLookAt < 235000\) return; cloudLook\(\);/, '3. presence heartbeat through bwLoop');
 has(/Social\.heartbeat\.stop\(\)/, '3. sign-out stops the heartbeat loop');
 
 // 4. bwLoop behaviour (fake timers and document)
