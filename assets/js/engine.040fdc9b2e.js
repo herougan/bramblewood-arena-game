@@ -2182,7 +2182,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   }
   function swarmTypeKeys(d){ const key = t=> TAXONOMY ? TAXONOMY.key(t) : String(t).trim().toLowerCase(), out = new Set();
     ((d && d.archetypes) || []).forEach(t=>{ if(TAXONOMY) TAXONOMY.ancestors(t).forEach(x=> out.add(x)); else out.add(key(t)); }); return out; }
-  function swarmTypeIsAny(d, list){ const key = t=> TAXONOMY ? TAXONOMY.key(t) : String(t).trim().toLowerCase(); const s = swarmTypeKeys(d); return [...list].some(T=> s.has(key(T))); }
+  function swarmTypeIsAny(d, list){ const key = t=> TAXONOMY ? TAXONOMY.key(t) : String(t).trim().toLowerCase(); const s = swarmTypeKeys(d), e = (d && d.effects) || {};
+    return [...list].some(T=>{ const k = String(T).startsWith('skill:') ? T.slice(6) : ''; return k ? !!(e[k] || e[k + 'Grant']) : s.has(key(T)); }); }
   function swarmTypeShares(a, b){ const key = t=> TAXONOMY ? TAXONOMY.key(t) : String(t).trim().toLowerCase();
     const sa = swarmTypeKeys(a), sb = swarmTypeKeys(b); return ((a && a.archetypes) || []).some(t=> sb.has(key(t))) || ((b && b.archetypes) || []).some(t=> sa.has(key(t))); }
   function swarmBonus(card){
@@ -2193,7 +2194,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const mine = picked || new Set(def.archetypes || []), mimic = txChangeling(def); if(!mine.size && !mimic && !(curPlayers && [1,2].some(pid=> curPlayers[pid] && upkeepUnitsOf(curPlayers[pid]).some(c=> c!==card && c.hp>0 && ((CARD_DEFS[c.defId]||{}).effects||{}).growth)))) return 0;
     const spOf = d=> new Set(((d && d.species) || []).map(x=> String(x).toLowerCase())), mySp = def.effects.swarmSpecies && !picked ? spOf(CARD_DEFS[def.broodOf || def.derivedFrom] || def) : null;
     if(mySp && !mySp.size && !mimic) return 0;
-    const shares = c=>{ const d = CARD_DEFS[c.defId] || {}; return (!picked && mimic) || !!(d.effects && (d.effects.changeling || d.effects.growth)) || txChangeling(d) || (mySp ? [...spOf(CARD_DEFS[d.broodOf] || d)].some(x=> mySp.has(x)) || [...spOf(d)].some(x=> mySp.has(x)) : picked ? swarmTypeIsAny(d, picked) : swarmTypeShares(def, d)); };
+    const bySkill = !!picked && [...picked].every(t=> String(t).startsWith('skill:'));
+    const shares = c=>{ const d = CARD_DEFS[c.defId] || {}; return (!picked && mimic) || !!(d.effects && ((!bySkill && d.effects.changeling) || d.effects.growth)) || (!bySkill && txChangeling(d))   || (mySp ? [...spOf(CARD_DEFS[d.broodOf] || d)].some(x=> mySp.has(x)) || [...spOf(d)].some(x=> mySp.has(x)) : picked ? swarmTypeIsAny(d, picked) : swarmTypeShares(def, d)); };
     for(const pid of [1,2]){ const pl = curPlayers[pid]; if(!pl) continue; const all = [...pl.row.left, ...pl.row.center, ...pl.row.right];
       if(all.includes(card)) return all.filter(c=> c!==card && c.hp>0 && !c.cageOf && shares(c)).length * per * (card.boon === 'hiveChorus' ? 2 : 1); }
     return 0;
@@ -25703,7 +25705,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=16bf85d629", "es": "assets/lang/es.js?v=dbd75fe2ea", "fr": "assets/lang/fr.js?v=5946f18c2f", "id": "assets/lang/id.js?v=13ddc627d3", "it": "assets/lang/it.js?v=401d9095f4", "ja": "assets/lang/ja.js?v=2190ca021a", "ko": "assets/lang/ko.js?v=9d04ed25eb", "pt": "assets/lang/pt.js?v=1a8922b225", "ta": "assets/lang/ta.js?v=42abd1c20e", "tl": "assets/lang/tl.js?v=b2a5cba7da", "zh-Hans": "assets/lang/zh-Hans.js?v=1a26f49634", "zh-Hant": "assets/lang/zh-Hant.js?v=7a5ee15f3a"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=a4cbcf4c14", "es": "assets/lang/es.js?v=b5b3e9a148", "fr": "assets/lang/fr.js?v=5d89d0ffa0", "id": "assets/lang/id.js?v=6ed868a988", "it": "assets/lang/it.js?v=584e6ce1e5", "ja": "assets/lang/ja.js?v=0abe413802", "ko": "assets/lang/ko.js?v=566270a495", "pt": "assets/lang/pt.js?v=3c243bd984", "ta": "assets/lang/ta.js?v=ce8270df09", "tl": "assets/lang/tl.js?v=8f95f500bc", "zh-Hans": "assets/lang/zh-Hans.js?v=a60a467c26", "zh-Hant": "assets/lang/zh-Hant.js?v=ff927d5e4b"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -29914,7 +29916,6 @@ const TEXT =  {
   "ui.mapsk-planned": "planned Map {n}",
   "ui.mapsk-none": "No map yet",
   "ui.mapsk-dni": "Don't include",
-  "ui.mapsk-dni-forestry": "Forestry waits for Map 41",
   "ui.mapsk-dni-magic": "Magic stays off Maps 0-40",
   "ui.mapsk-sug-lord": "Suggest Lord",
   "ui.b3-tunnel-wind": "Tunnel Wind",
@@ -31715,7 +31716,17 @@ const TEXT =  {
   "ui.muster-armor": "Armor",
   "ui.po-hold": "hold",
   "ui.po-hold-tip": "Hold to skip the other packs and see every card.",
-  "ui.po-left": "{n} to go"
+  "ui.po-left": "{n} to go",
+  "ui.swarm-skill": "+{n} Attack for every ally with {skill}.",
+  "ui.em-types": "Allies of a Type",
+  "ui.em-new": "New on this map",
+  "ui.em-sug": "Suggested carry",
+  "ui.em-car": "Carried",
+  "ui.em-not": "Not suggested",
+  "ui.em-rest": "Not unlocked here yet",
+  "ui.em-only": "Only skills unlocked on",
+  "ui.em-only-tip": "The skill lists show this map's new skills and the ones carried from earlier maps. Off: every skill.",
+  "ui.em-not-tip": "A card here carries this skill, but it does not belong on this map."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){

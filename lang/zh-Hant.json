@@ -7520,5 +7520,14 @@
  "Armor": "護甲",
  "hold": "按住",
  "Hold to skip the other packs and see every card.": "按住可跳過其餘卡包，查看所有卡牌。",
- "{n} to go": "還剩 {n} 包"
+ "{n} to go": "還剩 {n} 包",
+ "+{n} Attack for every ally with {skill}.": "每有一個擁有{skill}的友軍，攻擊+{n}。",
+ "Allies of a Type": "某一類型的友軍",
+ "New on this map": "本地圖新增",
+ "Suggested carry": "建議沿用",
+ "Not suggested": "不建議",
+ "Not unlocked here yet": "此處尚未解鎖",
+ "Only skills unlocked on": "僅顯示已解鎖技能：",
+ "The skill lists show this map's new skills and the ones carried from earlier maps. Off: every skill.": "列表顯示本地圖的新技能和之前地圖沿用的技能。關閉：顯示全部技能。",
+ "A card here carries this skill, but it does not belong on this map.": "此處有卡牌帶有該技能，但它不適合本地圖。"
 }

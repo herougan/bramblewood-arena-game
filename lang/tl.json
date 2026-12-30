@@ -7519,5 +7519,14 @@
  "Armor": "Baluti",
  "hold": "pindutin nang matagal",
  "Hold to skip the other packs and see every card.": "Pindutin nang matagal para laktawan ang ibang pack at makita ang lahat ng kard.",
- "{n} to go": "{n} pa"
+ "{n} to go": "{n} pa",
+ "+{n} Attack for every ally with {skill}.": "+{n} Atake para sa bawat kakamping may {skill}.",
+ "Allies of a Type": "Mga kakampi ng isang Uri",
+ "New on this map": "Bago sa mapang ito",
+ "Suggested carry": "Mungkahing dalhin",
+ "Not suggested": "Hindi mungkahi",
+ "Not unlocked here yet": "Hindi pa bukas dito",
+ "Only skills unlocked on": "Mga kasanayang bukas lang sa",
+ "The skill lists show this map's new skills and the ones carried from earlier maps. Off: every skill.": "Ipinapakita ng listahan ang mga bagong kasanayan ng mapa at ang mula sa mga nauna. Kapag nakapatay: lahat ng kasanayan.",
+ "A card here carries this skill, but it does not belong on this map.": "May baraha rito na may ganitong kasanayan, pero hindi ito bagay sa mapang ito."
 }

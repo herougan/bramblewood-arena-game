@@ -2731,7 +2731,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // Shapeshifter is every Structure. ENG19 (2026-11-02, owner 22:15 #6: "Swarm: Structures do count"): an allied Structure that shares a Type counts.
   function swarmTypeKeys(d){ const key = t=> TAXONOMY ? TAXONOMY.key(t) : String(t).trim().toLowerCase(), out = new Set();
     ((d && d.archetypes) || []).forEach(t=>{ if(TAXONOMY) TAXONOMY.ancestors(t).forEach(x=> out.add(x)); else out.add(key(t)); }); return out; }
-  function swarmTypeIsAny(d, list){ const key = t=> TAXONOMY ? TAXONOMY.key(t) : String(t).trim().toLowerCase(); const s = swarmTypeKeys(d); return [...list].some(T=> s.has(key(T))); }
+  function swarmTypeIsAny(d, list){ const key = t=> TAXONOMY ? TAXONOMY.key(t) : String(t).trim().toLowerCase(); const s = swarmTypeKeys(d), e = (d && d.effects) || {};
+    return [...list].some(T=>{ const k = String(T).startsWith('skill:') ? T.slice(6) : ''; return k ? !!(e[k] || e[k + 'Grant']) : s.has(key(T)); }); } // EDITMAP1 (2026-12-31, owner 00:00): Swarm (skill), 'skill:tide' = an ally that has Tide
   function swarmTypeShares(a, b){ const key = t=> TAXONOMY ? TAXONOMY.key(t) : String(t).trim().toLowerCase();
     const sa = swarmTypeKeys(a), sb = swarmTypeKeys(b); return ((a && a.archetypes) || []).some(t=> sb.has(key(t))) || ((b && b.archetypes) || []).some(t=> sa.has(key(t))); }
   function swarmBonus(card){
@@ -2753,7 +2754,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // ENG28 (2026-11-07, owner 23:35 #17): Swarm (Species), effects.swarmSpecies (a brood token's): an ally counts when it shares a species with it
     const spOf = d=> new Set(((d && d.species) || []).map(x=> String(x).toLowerCase())), mySp = def.effects.swarmSpecies && !picked ? spOf(CARD_DEFS[def.broodOf || def.derivedFrom] || def) : null;
     if(mySp && !mySp.size && !mimic) return 0;
-    const shares = c=>{ const d = CARD_DEFS[c.defId] || {}; return (!picked && mimic) || !!(d.effects && (d.effects.changeling || d.effects.growth)) || txChangeling(d) || (mySp ? [...spOf(CARD_DEFS[d.broodOf] || d)].some(x=> mySp.has(x)) || [...spOf(d)].some(x=> mySp.has(x)) : picked ? swarmTypeIsAny(d, picked) : swarmTypeShares(def, d)); };
+    const bySkill = !!picked && [...picked].every(t=> String(t).startsWith('skill:'));
+    const shares = c=>{ const d = CARD_DEFS[c.defId] || {}; return (!picked && mimic) || !!(d.effects && ((!bySkill && d.effects.changeling) || d.effects.growth)) || (!bySkill && txChangeling(d)) /* a mimic is every Type, not every skill */ || (mySp ? [...spOf(CARD_DEFS[d.broodOf] || d)].some(x=> mySp.has(x)) || [...spOf(d)].some(x=> mySp.has(x)) : picked ? swarmTypeIsAny(d, picked) : swarmTypeShares(def, d)); };
     for(const pid of [1,2]){ const pl = curPlayers[pid]; if(!pl) continue; const all = [...pl.row.left, ...pl.row.center, ...pl.row.right];
       if(all.includes(card)) return all.filter(c=> c!==card && c.hp>0 && !c.cageOf && shares(c)).length * per * (card.boon === 'hiveChorus' ? 2 : 1); } // x2: Hive Chorus, a selfish boon (2026-10-24, DF3) // 2026-10-23 (package EN, owner 01:57 note 10: "Swarm doesn't count structures."); ENG19 (2026-11-02, owner 22:15 #6: "Structures do count"): the Structure filter is gone
     return 0;

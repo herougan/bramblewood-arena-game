@@ -1,3 +1,11 @@
+## 2026-12-31 Package EDITMAP1: skill lists by map, Swarm by skill (owner 00:00, 00:03)
+- **Card editor:** a tick box "Only skills unlocked on [map]" above the skills. Ticked (the start), every skill list shows this map's new skills and those carried from earlier maps; unticked, every skill. The map is the card's own and can be changed. Colours as in the map's card window: red = new, blue = suggested carry, plain = carried, red border = not suggested. "+ Add skill" starts on a skill the map offers.
+- **Map's card window:** a carried skill that does not belong on the map gets a red border and "Not suggested", only when a card there carries it. Today, on Maps 0-40: Tide on Maps 8, 11, 18 and 32.
+- **Swarm (skill):** "+N Attack for every ally with Tide". Stored in Swarm's own list as `skill:tide`; a mimic counts for a Type, not for a skill.
+- **Fixed:** the editor's Type lists (Swarm, triggers, type tags, resistances, Muster) offered an old icon table; they now offer every Type a card has (Crustacean, Bird, Hedgehog ...). Swarm's list says how many cards count. Forestry no longer says "Don't include" on Map 21, where the owner's table puts it.
+- **Refers to:** (a) Magic Set Editor and Hearthstone's collection filters: the list follows the set you work on · (b) Hick's law: fewer choices, faster choice; recognition over recall.
+- Tests: tests/editmap1-2026-12-31.js.
+
 ## 2026-12-30 Package PACKHOLD1: Done is held, Next goes on (owner 23:14)
 - **Players:** after a pack, "Next" opens the next one (with "3 to go" under it). "Done" must be held for two thirds of a second while its border fills with gold; it then skips to one page with every card of every pack, the ones still waiting too. A short tap skips nothing. On a phone that page shows three cards in a row (was two).
 - **Fixed:** between two kinds of packs "Done" and "Next pack" did the same thing, so the packs could not be skipped. On a phone a message ("Level 2!") no longer sits on the closing buttons.

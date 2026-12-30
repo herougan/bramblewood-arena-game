@@ -843,7 +843,7 @@ const PASSIVE_DEFS = [
   {key:'immolation', category:'passive', label:'Immolation', kind:'number', min:0, desc:v=>`At the start of every round it deals ${v} fire damage to the units adjacent to it and to the enemy facing it.`} /* 2026-10-22 (GD2, GD-1): "adjacent" */, // 2026-10-12, the world boss
   // Swarm keyword family (2026-10-09; not an archetype, 2026-10-13): strength in numbers; Cleave and Swipe are its answer.
   // Swarm N (2026-10-12, user: "Swarm N: Default 1 if not stated on the card"): N per ally, stored as swarmN.
-  {key:'swarm', category:'passive', label:'Swarm', kind:'types', numberKey:'swarmN', desc:(v, n)=> Array.isArray(v) && v.length ? `+${n||1} Attack for every ally that is ${v.join(' or ')}.` : `+${n||1} Attack for every ally that shares a type with it (e.g. every other Ant beside an Ant).` /* ENG19 (2026-11-02, owner 22:15 #6): Structures count (EN's 'they don't' line is gone) */,
+  {key:'swarm', category:'passive', label:'Swarm', kind:'types', numberKey:'swarmN', desc:(v, n)=> swarmSkillText(v, n) || (Array.isArray(v) && v.length ? `+${n||1} Attack for every ally that is ${v.join(' or ')}.` : `+${n||1} Attack for every ally that shares a type with it (e.g. every other Ant beside an Ant).`) /* ENG19 (2026-11-02, owner 22:15 #6): Structures count (EN's 'they don't' line is gone) */,
     get:e=> e.swarm ? (Array.isArray(e.swarm) && e.swarm.length ? e.swarm.slice() : true) : undefined,
     apply:(e,v,n)=>{ e.swarm = Array.isArray(v) && v.length ? v.slice() : true; const k = Number(n)||1; if(k > 1) e.swarmN = k; }},
   // Hive Mind retired (2026-10-15, user: "I don't like Hive Mind as a skill."): hidden from "+ Add Skill" (hidden) and from every
@@ -2788,6 +2788,14 @@ const ARCHETYPE_ICON = __ARCHETYPE_ICON__;
 if(!ARCHETYPE_ICON.Fungi) ARCHETYPE_ICON.Fungi = '🍄'; // ENG9 (2026-10-26, owner G9: "There's no Funghi type"): Fungi, a kingdom beside Flora
 // ENG10 (2026-10-26, owner ENG9-5: "flora is the phyla, and trees, fruits, flowers etc are the type"): the Flora types (bramblewood-taxonomy.js: children of Flora)
 Object.entries({Tree:'🌳', Fruit:'🍎', Flower:'🌸', Vine:'🌱', Mushroom:'🍄'}).forEach(([k, v])=>{ if(!ARCHETYPE_ICON[k]) ARCHETYPE_ICON[k] = v; });
+// EDITMAP1 (2026-12-31, owner 00:00: "type parameter in swarm is not updated. I can't choose crustacean for example"): the editor's Type lists offered the icon table's
+// names only; now every Type a card has. n = how many cards count as it for Swarm (its Types and the wider Types above them, never the animal: EN2)
+let cardTypesMemo = null;
+function cardTypes(){ const defs = getCardDefs(); if(cardTypesMemo && cardTypesMemo.defs === defs) return cardTypesMemo;
+  const names = new Set(Object.keys(ARCHETYPE_ICON)), n = new Map(), X = typeof BramblewoodTaxonomy !== 'undefined' ? BramblewoodTaxonomy : null;
+  Object.values(defs).forEach(d=>{ if(!d || d.token || d.test || d.derivedFrom) return; const up = new Set(); (d.archetypes || []).forEach(a=>{ names.add(a); (X ? X.ancestors(a) : [a]).forEach(k=> up.add(k)); }); up.forEach(k=> n.set(k, (n.get(k) || 0) + 1)); });
+  return cardTypesMemo = {defs, list: [...names].sort(), n: a=> n.get(X ? X.key(a) : a) || 0}; }
+function cardTypeNames(){ return cardTypes().list; }
 // Resist/Weakness dropdown split (2026-09-27, per explicit request: "Split the dropdown into
 // two, one for passives & elements, then one for types" — the single flat alphabetized list
 // below used to union THREE unrelated categories (damage types, ARCHETYPE_ICON Type Tags, and
@@ -2824,7 +2832,7 @@ function resistElementOptionsList(){
   return [...new Set([...dmg, ...abilities])].sort((a,b)=>resistOptionLabel(a).localeCompare(resistOptionLabel(b)));
 }
 function resistTypeOptionsList(){
-  return Object.keys(ARCHETYPE_ICON).sort((a,b)=>resistOptionLabel(a).localeCompare(resistOptionLabel(b)));
+  return [...cardTypeNames()].sort((a,b)=>resistOptionLabel(a).localeCompare(resistOptionLabel(b)));
 }
 // Merged list (2026-09-16, kept for the one caller that isn't part of the Resistance/Weakness UI
 // split above: a hypothetical SKILL_DEFS entry with kind:'select' just needs *some* full option
@@ -3611,13 +3619,16 @@ Object.assign(SKILL_TEXT, {
 function procSkillText(verb){ return v=>{ const c = Array.isArray(v) ? Number(v[0])||0 : 0, d = Array.isArray(v) ? Math.max(1, Number(v[1])||1) : 1, rs = `${d} round${d === 1 ? '' : 's'}`;
   return !c ? `Its hits can ${verb}.` : c >= 100 ? `Its hits ${verb} for ${rs}.` : `Its hits have a ${c}% chance to ${verb} for ${rs}.`; }; }
 // Sleep N stacks up to N+1 (2026-10-18, package D; owner: "never exceeds the applied sleep + 1"): its line says so, tersely.
+// Swarm (skill) (EDITMAP1, 2026-12-31): the skill's name for a 'skill:<key>' entry of effects.swarm, and the line it gives the card; '' = a list of Types
+function swarmWhat(t){ const k = String(t).startsWith('skill:') ? String(t).slice(6) : '', d = k && skillDefOf(k); return k ? (d && d.label) || k : String(t); }
+function swarmSkillText(v, n){ return Array.isArray(v) && v.length && String(v[0]).startsWith('skill:') ? TX('ui.swarm-skill', {n: n || 1, skill: v.map(swarmWhat).join(' / ')}) : ''; }
 function sleepSkillText(v){ const c = Array.isArray(v) ? Number(v[0])||0 : 0, d = Array.isArray(v) ? Math.max(1, Number(v[1])||1) : 1, s = d === 1 ? '' : 's';
   return !c ? procSkillText('put the target to Sleep')(v) : c >= 100 ? TX('ui.sk-sleep-sure', {n: d, s, m: d + 1}) : TX('ui.sk-sleep-chance', {c, n: d, s, m: d + 1}); }
 const SKILL_DEFS_ONLY_LINES = ['freeze', 'sleep', 'paralyze', 'blind', 'tipsy', 'confuse', 'shock', 'stagger', 'chained', 'undead' /* ENG9: was revive */, 'thanatosis' /* ENG33 */];
 Object.assign(SKILL_TEXT, {
   converge: v=> `When it becomes Ready, ${v === 'ally' ? 'your units close' : v === 'both' ? 'the units on both sides close' : "the enemy's units close"} their gaps toward the centre.`,
   defiance: (v, n)=> `+${n||1} Attack for every enemy unit that is ${Array.isArray(v) && v.length ? v.join(' or ') : 'of its chosen type'}.`,
-  swarm: (v, n)=> Array.isArray(v) && v.length ? `+${n||1} Attack for every ally that is ${v.join(' or ')}.` : `+${n||1} Attack for every ally that shares a type with it.`, // ENG19 (2026-11-02, owner 22:15 #6: "Structures do count, so remove that phrase")
+  swarm: (v, n)=> swarmSkillText(v, n) || (Array.isArray(v) && v.length ? `+${n||1} Attack for every ally that is ${v.join(' or ')}.` : `+${n||1} Attack for every ally that shares a type with it.`), // ENG19 (2026-11-02, owner 22:15 #6: "Structures do count, so remove that phrase")
   crepuscular: v=> eng23CrepText(v), // CX2 (2026-10-21): by day and at night, both in Twilight; ENG23 (2026-11-04): each part its own
   sunshy: ()=> `Blind by day.`,
   nightblind: ()=> `Blind at night, unless an Illuminate unit lights your side (or faces it).`, // 2026-10-17
@@ -13541,7 +13552,7 @@ function openCardEditor(defId, versionDef){
   editingCard = defId ? (rawCardDef(defId) || (getCardDefs()[defId] ? JSON.parse(JSON.stringify(getCardDefs()[defId])) : poolCardForEditor(defId)) || blankCard()) : blankCard();
   // History → "Load": the earlier version goes into the form unsaved (art it can't restore stays as is).
   if(versionDef){ const art = editingCard.art; editingCard = JSON.parse(JSON.stringify(versionDef)); if(editingCard.art==='__uploaded__'){ if(art) editingCard.art = art; else delete editingCard.art; } editingCard.__fromHistory = true; const ov = document.getElementById('editorOverlay'); if(ov) ov.innerHTML = ''; }
-  delete editingCard.level;
+  delete editingCard.level; emPick = ''; // EDITMAP1: the skill lists follow this card's map
   if(!editingCard.effects) editingCard.effects = {};
   if(!Array.isArray(editingCard.effects.triggers)) editingCard.effects.triggers = [];
   // 2026-10-16 (user: "I noticed it also has this on ready deal 6 damage that i cant removed"): the old `onReadyDamage` field (from
@@ -13856,7 +13867,7 @@ function renderEditorInner(){
         <label>Type Tags</label><div class="ed-tags-line">
         <div class="pill-row" id="archPills">${(c.archetypes&&c.archetypes.length?c.archetypes:[]).map((a,i)=>`<span class="pill">${ARCHETYPE_ICON[a]||'🌰'} ${a}<button type="button" class="pill-rm" data-rmarch="${i}" title="Remove ${escapeAttr(a)}">−</button></span>`).join('') || '<span class="pill-empty">No types yet</span>'}</div>
         <div class="pill-add-row">
-          <select id="archAddSel">${Object.keys(ARCHETYPE_ICON).sort().filter(a=>!(c.archetypes||[]).includes(a)).map(a=>`<option value="${a}">${ARCHETYPE_ICON[a]||'🌰'} ${a}</option>`).join('')}</select>
+          <select id="archAddSel">${cardTypeNames().filter(a=>!(c.archetypes||[]).includes(a)).map(a=>`<option value="${a}">${ARCHETYPE_ICON[a]||'🌰'} ${a}</option>`).join('')}</select>
           <button type="button" class="btn small" id="archAddBtn">+ Add</button>
         </div></div>
       </div>
@@ -13920,6 +13931,7 @@ function renderEditorInner(){
     </div>
 
     <div class="section-divider subsection"><span class="st-label">Passive abilities</span><span class="st-sub">Always-active modifiers baked directly into combat math — no generic Custom Trigger equivalent</span>
+      ${emBarHTML()}
       <div id="skillRows">${deriveSkillRows(c).map((r,i)=>({r,i})).filter(({r})=>{const s=SKILL_DEFS.find(x=>x.key===r.key); return !s||s.category!=='evergreen';}).map(({r,i})=>skillRowHTML(r,i,'passive',inferMechanicLine(c))).join('')}</div>
       <button class="btn small" id="addSkill">+ Add skill</button>
     </div>
@@ -14162,15 +14174,17 @@ function renderEditorInner(){
   const gateOkFor = s => !s.mechLineGate || s.mechLineGate===inferMechanicLine(c);
   document.getElementById('addSkill').addEventListener('click', ()=>{
     const used = new Set(deriveSkillRows(c).map(r=>r.key));
-    const next = SKILL_DEFS.find(s=>s.category!=='evergreen' && gateOkFor(s) && !used.has(s.key)) || SKILL_DEFS.find(s=>s.category!=='evergreen' && gateOkFor(s));
+    const next = emFirst(SKILL_DEFS.filter(s=> s.category!=='evergreen' && !s.hidden && !s.retired && s.label && gateOkFor(s)), used) || SKILL_DEFS.find(s=>s.category!=='evergreen' && gateOkFor(s) && !used.has(s.key)) || SKILL_DEFS.find(s=>s.category!=='evergreen' && gateOkFor(s));
     if(!next) return;
     c._skillRows.push(edit1NewRow(c, next.key)); // EDIT1: Hatchling / Regeneration arrive at Level 1 on a Level 0 card
     renderEditor();
   });
+  { const eo = document.getElementById('emOnly'), em = document.getElementById('emMap'); // EDITMAP1
+    if(eo) eo.addEventListener('change', ()=>{ emOnly = eo.checked; try{ localStorage.setItem('bw_em_only_v1', emOnly ? '1' : '0'); }catch(e){} renderEditor(); }); if(em) em.addEventListener('change', ()=>{ emPick = em.value; renderEditor(); }); }
   const addEvergreenBtn = document.getElementById('addEvergreen');
   if(addEvergreenBtn) addEvergreenBtn.addEventListener('click', ()=>{
     const used = new Set(deriveSkillRows(c).map(r=>r.key));
-    const next = SKILL_DEFS.find(s=>s.category==='evergreen' && gateOkFor(s) && !used.has(s.key)) || SKILL_DEFS.find(s=>s.category==='evergreen' && gateOkFor(s));
+    const next = emFirst(SKILL_DEFS.filter(s=> s.category==='evergreen' && !s.hidden && !s.retired && s.label && gateOkFor(s)), used) || SKILL_DEFS.find(s=>s.category==='evergreen' && gateOkFor(s) && !used.has(s.key)) || SKILL_DEFS.find(s=>s.category==='evergreen' && gateOkFor(s));
     if(!next) return;
     c._skillRows.push(edit1NewRow(c, next.key));
     renderEditor();
@@ -14205,7 +14219,7 @@ function renderEditorInner(){
     const i = Number(sel.getAttribute('data-i')), rowEl = sel.closest('.skill-row'), hint = rowEl && rowEl.querySelector('.skill-types-hint');
     if(c._skillRows && c._skillRows[i]) c._skillRows[i].value = sel.value ? [sel.value] : [];
     sel.setAttribute('data-first', sel.value); sel.setAttribute('data-extra', '[]');
-    if(hint) hint.textContent = sel.value ? 'Counts ' + sel.value : 'Any shared type';
+    if(hint) hint.textContent = sel.value ? 'Counts ' + swarmWhat(sel.value) : 'Any shared type';
   }));
   // 2026-11-03 (UI19): the Swarm N box keeps the row's n.
   overlay.querySelectorAll('#skillRows input[data-sk="valN"], #evergreenRows input[data-sk="valN"]').forEach(inp=> inp.addEventListener('input', ()=>{
@@ -14331,12 +14345,36 @@ function deriveSkillRows(c){
   }
   return c._skillRows;
 }
+// ---- EDITMAP1 (2026-12-31, owner 00:03: "have a checkmark in the card editor that means 'restrict skill choices to those unlocked within the map type'. Skills in the
+// dropdown now also have their colours based on the map colours - mainly: Suggested Carry, New, Not Suggested ... If I uncheck it, I see every single skill again") ----
+// A skill's state on the editor's map, by the Map cards window's own rules: new (the map's row of the skill sheet), sug (carried from an earlier map and fitting this one),
+// car (carried), not (carried, but it does not belong here: mapskClash), rest (no map up to this one has it: only listed with the tick off, or when the card already has it).
+let emOnly = true, emPick = '', emMemo = null; try{ emOnly = localStorage.getItem('bw_em_only_v1') !== '0'; }catch(e){}
+function emMaps(){ return mainConquestMaps().filter(m=> !m.reserved).map(m=> ({id: m.id, n: mapNumberOf(m.id), name: m.name})).filter(m=> m.n != null).sort((a, b)=> a.n - b.n); }
+// the map picked here, else the card's own map (a new card: the map whose cards window is open)
+function emMapId(){ if(emPick) return emPick; const c = editingCard, ms = emMaps(), at = c && c.id ? ms.find(m=> m.n === cardObtainMap(c)) : null, ov = document.getElementById('pk1MapCardsOverlay');
+  return at ? at.id : ov && !ov.hidden && typeof rvFlipTop === 'string' && ms.some(m=> m.id === rvFlipTop) ? rvFlipTop : (ms[0] || {}).id; }
+function emStates(){ const id = emMapId(), defs = getCardDefs(); if(!id) return null; if(emMemo && emMemo.id === id && emMemo.defs === defs) return emMemo;
+  const ok = k=>{ const d = defs[k]; return d && !d.token && !d.test; }, out = new Map(), fit = mapskAff(id), bad = mapskClash(id); let early = new Set(), recs = [];
+  try{ early = ui19McEarlierSkillKeys(id, defs, ok); }catch(e){} try{ recs = ui24McRecs(id, defs).map(r=> r.key); }catch(e){}
+  early.forEach(k=> out.set(k, bad.has(k) ? 'not' : fit.has(k) || recs.includes(k) ? 'sug' : 'car')); mapTableSet(id).forEach(k=> out.set(k, 'new'));
+  return emMemo = {id, defs, out}; }
+const EM_ORDER = ['new', 'sug', 'car', 'not', 'rest'];
+// a family (Arrow) counts as its best kind (Fire Arrow new here: Arrow is new); alone = the key itself (the Version field)
+function emStateOf(key, alone){ const st = emStates(); if(!st) return 'car'; const own = st.out.get(key) || 'rest';
+  return alone ? own : [own].concat(eng39KindsOf(key).map(k=> st.out.get(k.key) || 'rest')).sort((a, b)=> EM_ORDER.indexOf(a) - EM_ORDER.indexOf(b))[0]; }
+function emOptions(list, cur, val, text){ const L = [...list].sort((a, b)=> a.label.localeCompare(b.label)).map(x=> [x, emStateOf(x.key)]);
+  return EM_ORDER.map(g=>{ const xs = L.filter(([x, st])=> st === g && (g !== 'rest' || !emOnly || x.key === cur)); return xs.length ? `<optgroup label="${escapeAttr(TX('ui.em-' + g))}">${xs.map(([x])=> `<option class="em-${g}" value="${escapeAttr(val(x))}" ${cur === x.key ? 'selected' : ''}>${escapeHtml(text(x))}</option>`).join('')}</optgroup>` : ''; }).join(''); }
+function emBarHTML(){ const id = emMapId(), n = {}; if(!id) return ''; SKILL_DEFS.forEach(s=>{ if(s.hidden || s.retired || !s.label || eng39KindOf(s.key)) return; const g = emStateOf(s.key); n[g] = (n[g] || 0) + 1; });
+  return `<div class="em-bar"><label title="${escapeAttr(TX('ui.em-only-tip'))}"><input type="checkbox" id="emOnly" ${emOnly ? 'checked' : ''}> ${escapeHtml(TX('ui.em-only'))}</label><select id="emMap" class="em-sel" aria-label="${escapeAttr(TX('ui.em-only'))}">${emMaps().map(m=> `<option value="${escapeAttr(m.id)}" ${m.id === id ? 'selected' : ''}>${m.n} ${escapeHtml(m.name)}</option>`).join('')}</select>${['new', 'sug', 'car', 'not'].filter(g=> n[g]).map(g=> `<span class="em-chip em-${g}">${escapeHtml(TX('ui.em-' + g))} ${n[g]}</span>`).join('')}</div>`; }
+// the first skill a fresh "+ Add skill" row takes: one this map offers
+function emFirst(list, used){ const L = list.filter(s=> !used.has(s.key) && !eng39KindOf(s.key)); return L.map(s=> [s, EM_ORDER.indexOf(emStateOf(s.key))]).filter(([, o])=> !emOnly || o < 3).sort((a, b)=> a[1] - b[1]).map(x=> x[0])[0]; }
 // The skill-list picker for a Zeitgeber's braces (2026-10-15): "{ [evasive, thorns 1] [+ skill ▾] }". Picking a skill appends it.
 function grantPickerHTML(i, sk, v, ph){
   const opts = PASSIVE_DEFS.filter(p=> !p.retired && !p.hidden && ['boolean', 'number'].includes(p.kind) && p.label).sort((a, b)=> a.label.localeCompare(b.label));
   // 2026-10-21 (package CX2, owner 17:42: "The main pathway should be through the +skill option"): the text in the braces is muted but
   // still editable; "+ skill" is the way in.
-  return `<span class="grant-box"><span class="grant-brace">{</span><input type="text" class="w-160 grant-in" data-sk="${sk}" data-i="${i}" placeholder="${escapeAttr(ph || 'evasive, thorns 1')}" value="${escapeAttr(v || '')}" title="Skills, comma separated; +A/+H for stats (e.g. +5/+5, evasive)"><span class="grant-brace">}</span><select class="grant-pick" aria-label="Add a skill to the braces" onchange="grantPickAdd(this)"><option value="">＋ skill</option><option value="+1/+1">+A/+H (stats)</option>${opts.map(p=> `<option value="${escapeAttr(p.label + (p.kind === 'number' ? ' 1' : ''))}">${escapeHtml((SKILL_ICON[p.key] ? SKILL_ICON[p.key] + ' ' : '') + p.label)}</option>`).join('')}</select></span>`;
+  return `<span class="grant-box"><span class="grant-brace">{</span><input type="text" class="w-160 grant-in" data-sk="${sk}" data-i="${i}" placeholder="${escapeAttr(ph || 'evasive, thorns 1')}" value="${escapeAttr(v || '')}" title="Skills, comma separated; +A/+H for stats (e.g. +5/+5, evasive)"><span class="grant-brace">}</span><select class="grant-pick em-sel" aria-label="Add a skill to the braces" onchange="grantPickAdd(this)"><option value="">＋ skill</option><option value="+1/+1">+A/+H (stats)</option>${emOptions(opts, '', p=> p.label + (p.kind === 'number' ? ' 1' : ''), p=> (SKILL_ICON[p.key] ? SKILL_ICON[p.key] + ' ' : '') + p.label)}</select></span>`;
 }
 function grantPickAdd(sel){ const box = sel.closest('.grant-box'), inp = box && box.querySelector('.grant-in'); if(!inp || !sel.value) return;
   inp.value = inp.value.trim() ? inp.value.replace(/[,\s]+$/, '') + ', ' + sel.value : sel.value; sel.value = ''; inp.dispatchEvent(new Event('input', {bubbles:true})); inp.focus(); }
@@ -14390,7 +14428,7 @@ function eng39KindSelectHTML(row, i){
   const kd = eng39KindOf(row.key), root = kd ? kd[0] : row.key, ks = eng39KindsOf(root), rootDef = SKILL_DEFS.find(x=> x.key === root); if(!ks.length || !rootDef) return '';
   const opts = [{key: root, text: rootDef.label}].concat(ks.map(k=>{ const d = SKILL_DEFS.find(x=> x.key === k.key); return d && (!d.hidden || k.key === row.key) ? {key: k.key, text: d.label + ' (' + Object.keys(k.match).map(p=> p + ' ' + k.match[p]).join(' · ') + ')'} : null; }).filter(Boolean));
   if(opts.length < 2) return '';
-  return `<label class="sk-twin">${escapeHtml(TX('ui.eng39-version'))} <select data-sk="twin" data-i="${i}" aria-label="${escapeAttr(TX('ui.eng39-version'))}">${opts.map(o=> `<option value="${escapeAttr(o.key)}" ${row.key === o.key ? 'selected' : ''}>${escapeHtml(o.text)}</option>`).join('')}</select></label>`;
+  return `<label class="sk-twin">${escapeHtml(TX('ui.eng39-version'))} <select data-sk="twin" class="em-sel" data-i="${i}" aria-label="${escapeAttr(TX('ui.eng39-version'))}">${opts.map(o=> `<option class="em-${emStateOf(o.key, true)}" value="${escapeAttr(o.key)}" ${row.key === o.key ? 'selected' : ''}>${escapeHtml(o.text)}</option>`).join('')}</select></label>`;
 }
 // ENG39 (owner 2026-11-09 23:05 on ENG35-4: "Bramble can be a parameter (same 'level' as fire/poison etc)"): a shot row (Arrow, Fire Arrow, Fire Bolt:
 // the shots with a – bramble rider, EN6_BRAMBLE_APP) shows a Bramble box; ticked, the shot aims at the enemy bramble ("arrow": {"v": 2, "bramble": true},
@@ -14480,7 +14518,10 @@ function skillRowHTML(row,i,categoryFilter,mechLine){
     // ENG15 (2026-10-31, BB4 / EE8): a picked type that is not in ARCHETYPE_ICON (a taxonomy Type such as Ant or Termite) is offered as the first
     // option, so the select shows it and a Save keeps it (it used to fall back to "Type", plain Swarm).
     const sel = Array.isArray(row.value) ? row.value : [];
-    valueHtml = `<select class="skill-types" data-sk="vals" data-i="${i}" data-first="${escapeAttr(sel[0]||'')}" data-extra="${escapeAttr(JSON.stringify(sel.slice(1)))}" aria-label="Counts allies of this type (Type: any shared type)" title="Type: any ally that shares a type. Pick a type to count only that type."><option value="" ${sel.length?'':'selected'}>Type</option>${(sel[0] && !Object.prototype.hasOwnProperty.call(ARCHETYPE_ICON, sel[0]) ? [sel[0]] : []).concat(Object.keys(ARCHETYPE_ICON).sort()).map(a=>`<option value="${escapeAttr(a)}" ${sel[0]===a?'selected':''}>${ARCHETYPE_ICON[a]||''} ${escapeHtml(a)}</option>`).join('')}</select><small class="skill-types-hint">${sel.length ? 'Counts ' + escapeHtml(sel.join(', ')) : 'Any shared type'}</small>`;
+    // EDITMAP1 (2026-12-31, owner 00:00: "one special one where it has Swarm(Passive Skill), so param based on Skill instead - which in this case is Tide"): a skill is
+    // stored in the same list as 'skill:<key>'. A Type says how many cards count as it.
+    const tyOpt = a=> `<option value="${escapeAttr(a)}" ${sel[0]===a?'selected':''}>${ARCHETYPE_ICON[a]||''} ${escapeHtml(a)} (${cardTypes().n(a)})</option>`, skSel = sel[0] && String(sel[0]).startsWith('skill:') ? sel[0].slice(6) : '';
+    valueHtml = `<select class="skill-types em-sel" data-sk="vals" data-i="${i}" data-first="${escapeAttr(sel[0]||'')}" data-extra="${escapeAttr(JSON.stringify(sel.slice(1)))}" aria-label="Counts allies of this type or with this skill (Type: any shared type)" title="Type: any ally that shares a type. Pick a type, or a skill, to count only the allies that have it."><option value="" ${sel.length?'':'selected'}>Type</option><optgroup label="${escapeAttr(TX('ui.em-types'))}">${(sel[0] && !skSel && !cardTypeNames().includes(sel[0]) ? [sel[0]] : []).concat(cardTypeNames()).map(tyOpt).join('')}</optgroup>${row.key === 'swarm' ? emOptions(PASSIVE_DEFS.filter(p=> !p.hidden && !p.retired && p.label && !ZEIT_TWIN_BACK[p.key]), skSel, x=> 'skill:' + x.key, x=> (SKILL_ICON[x.key] || '•') + ' ' + x.label) : ''}</select><small class="skill-types-hint">${sel.length ? 'Counts ' + escapeHtml(sel.map(swarmWhat).join(', ')) : 'Any shared type'}</small>`;
     // 2026-11-03 (package UI19, owner 23:01: "I can't seem to edit the Swarm N value in Card editor"): UI10 had hidden the N box; it is a real
     // number field again, "+N per ally" (swarmN; a numeric effects.swarm from old data arrives as n, see deriveSkillRows, and saves as swarm + swarmN).
     if(s.numberKey) valueHtml += `<label class="sk-n" title="${escapeAttr(TX('ui.ui19-swarm-n-tip'))}"><span>+</span><input type="number" min="1" max="9" step="1" class="w-52" data-sk="valN" data-i="${i}" aria-label="${escapeAttr(TX('ui.ui19-swarm-n'))}" value="${Math.max(1, Number(row.n)||1)}"><span>${escapeHtml(TX('ui.ui19-swarm-per'))}</span></label>`;
@@ -14505,7 +14546,7 @@ function skillRowHTML(row,i,categoryFilter,mechLine){
   // passing 'N' through for those would index into the string and show garbage.
   const descArg = s.kind==='number' ? (row.value||1) : s.kind==='types' || s.kind==='bloomConds' /* BLOOM2 */ ? row.value : s.kind==='select' ? (row.value||'') : s.kind==='cardCount' ? (Array.isArray(row.value)?row.value:defaultSkillValue(row.key)) : 'N';
   return `<div class="skill-row" title="${escapeAttr(s.desc(descArg, row.n))}">
-    <select data-sk="key" data-i="${i}">${[...keyPickerPool].sort((a,b)=>a.label.localeCompare(b.label)).map(x=>`<option value="${x.key}" ${row.key===x.key?'selected':''}>${escapeHtml(SKILL_ICON[x.key] || EDIT1_OPTION_ICON[x.key] || '•')} ${x.label}</option>`).join('')}</select>
+    <select data-sk="key" class="em-sel is-${emStateOf(row.key)}" data-i="${i}">${emOptions(keyPickerPool, row.key, x=> x.key, x=> (SKILL_ICON[x.key] || EDIT1_OPTION_ICON[x.key] || '•') + ' ' + x.label)}</select>
     ${twinOf ? (()=>{ const plain = ZEIT_TWIN[row.key] ? row.key : twinOf, adv = ZEIT_TWIN[plain];
       return `<label class="sk-twin">Gives <select data-sk="twin" data-i="${i}" aria-label="What it gives"><option value="${plain}" ${row.key===plain?'selected':''}>${plain === 'tide' ? 'Tide bonus' : plain === 'king' ? escapeHtml(TX('ui.kingly-default-opt')) /* TR */ : 'Stat bonus'}</option><option value="${adv}" ${row.key===adv?'selected':''}>Skills</option></select></label>`; })() : ''}${eng39KindSelectHTML(row, i)}${eng39BrambleBoxHTML(row, i)}
     ${oneOffTagHTML(s)}${valueHtml}
@@ -14526,7 +14567,7 @@ function triggerRowHTML(t,i,withLv){ // 2026-11-16 (UX8, owner 23:35 #5): withLv
   const showFilter = FILTERABLE_TRIGGERS.includes(t.on);
   const filterHtml = showFilter ? `<span>filtered to</span><select data-t="filterArchetype" data-i="${i}" title="Only fires when the other card involved belongs to this Type/archetype. Leave on (any) for no filter.">
     <option value="" ${!t.filterArchetype?'selected':''}>(any)</option>
-    ${Object.keys(ARCHETYPE_ICON).sort().map(a=>`<option value="${a}" ${t.filterArchetype===a?'selected':''}>${ARCHETYPE_ICON[a]||'🌰'} ${a}</option>`).join('')}
+    ${cardTypeNames().map(a=>`<option value="${a}" ${t.filterArchetype===a?'selected':''}>${ARCHETYPE_ICON[a]||'🌰'} ${a}</option>`).join('')}
   </select>` : '';
   // Two-level "On" picker (2026-09-27, item 4a): see TRIGGER_FAMILIES/topLevelTriggerOptions()
   // above. familyVal is the top select's own value — the family key if t.on currently belongs
@@ -14755,7 +14796,7 @@ function actionFieldsHTML(t,i){
   if(aDef.fields.includes('musterFit')){ const f = t.fit || {}, sel = (k, opts, cur, title)=> `<select data-t="${k}" data-i="${i}" title="${escapeAttr(title || '')}">${opts.map(([v, l])=> `<option value="${escapeAttr(v)}" ${String(cur || '') === v ? 'selected' : ''}>${escapeHtml(l)}</option>`).join('')}</select>`;
     html += sel('musterWho', [['', TX('ui.muster-mine')], ['enemy', TX('ui.muster-theirs')]], t.who === 'enemy' ? 'enemy' : '');
     html += Object.keys(MUSTER_NUMS).map(k=>{ const m = /^(<=|>=|==)(\d+)$/.exec(f[k] || '') || []; return `<span style="display:inline-flex; align-items:center; gap:6px"><span class="t-unit">${escapeHtml(MUSTER_NUMS[k])}</span>` + sel('fit-' + k, [['', '–'], ...Object.entries(MUSTER_OPS)], m[1], MUSTER_NUMS[k]) + (m[1] ? `<input type="number" min="0" class="w-56" data-t="fitn-${k}" data-i="${i}" value="${m[2]}">` : '') + '</span>'; }).join('');
-    html += sel('fit-type', [['', '(any type)'], ...Object.keys(ARCHETYPE_ICON).sort().map(a=> [a, a])], f.type) + sel('fit-skill', [['', '(any skill)'], ...PASSIVE_DEFS.filter(p=> !p.hidden && !p.retired && p.label).map(p=> [p.key, String(p.label)]).sort((a, b)=> a[1].localeCompare(b[1]))], f.skill); }
+    html += sel('fit-type', [['', '(any type)'], ...cardTypeNames().map(a=> [a, a])], f.type) + sel('fit-skill', [['', '(any skill)'], ...PASSIVE_DEFS.filter(p=> !p.hidden && !p.retired && p.label).map(p=> [p.key, String(p.label)]).sort((a, b)=> a[1].localeCompare(b[1]))], f.skill); }
   if(aDef.fields.includes('dmgType')) html += `<select data-t="dmgType" data-i="${i}">${[...DMG_TYPES].sort().map(dt=>`<option value="${dt}" ${(t.dmgType===dt||(!t.dmgType&&dt==='physical'))?'selected':''}>${dmgTypeOptLabel(dt)}</option>`).join('')}</select>`;
   // Gain's resource picker (2026-09-30, new — see the 'gain' ACTION_DEFS entry's own comment).
   if(aDef.fields.includes('resource')){
@@ -38565,9 +38606,17 @@ function mapui2Pick(mapId, L){
 // 2026-12-06 (package MAPSKILL, owner 21:44 items 2 and 5): the skill panel's categories in one order, a pill that carries two inner pills, "Don't include", Lord / Signature, importance within a category,
 // and the Premieres line of the hover window. Shown only: nothing here changes a list, card or rule.
 const SKILL_CLASSES = __SKILL_CLASSES__; // docs/design/skill-classes-2026-12-06.json: {lord: [{id}], signature: [{id}], suggestLord: map number -> [skill ids] (or [{id, map}]) when present}
-const MAPSK_DNI = {forestry: 'ui.mapsk-dni-forestry', magic: 'ui.mapsk-dni-magic', magicArmor: 'ui.mapsk-dni-magic', spell: 'ui.mapsk-dni-magic', spellward: 'ui.mapsk-dni-magic', hex: 'ui.mapsk-dni-magic'}; // a rule forbids these on Maps 0-40 (Forestry: owner 12-05; magic: the road has none)
-const MAPSK_AFF = {biome: {alpine: ['flying', 'arrow', 'dogfighter'], water: ['tide', 'swimmer'], reef: ['tide', 'swimmer'], beach: ['tide', 'swimmer'], cave: ['darksight'], tundra: ['frostbite'], swamp: ['poison'], forest: ['stealth']},
+const MAPSK_DNI = {magic: 'ui.mapsk-dni-magic', magicArmor: 'ui.mapsk-dni-magic', spell: 'ui.mapsk-dni-magic', spellward: 'ui.mapsk-dni-magic', hex: 'ui.mapsk-dni-magic'}; // a rule forbids these on Maps 0-40 (magic: the road has none). 2026-12-31 (EDITMAP1): Forestry left it, the owner's 12-13 table gives it to Map 21
+const MAPSK_AFF = {biome: {alpine: ['flying', 'arrow', 'dogfighter', 'mountainClimber', 'swift'], water: ['tide', 'swimmer', 'wave', 'wet', 'crabClaws', 'ink'], reef: ['tide', 'swimmer', 'wave', 'ink', 'poisonBarbs', 'evasive'], beach: ['tide', 'swimmer', 'crabClaws', 'armor', 'wet'], cave: ['darksight', 'illuminate', 'sonar', 'keenSense', 'nocturnal', 'stealth'], tundra: ['frostbite', 'pack', 'iceArrow', 'hibernate', 'guardian'], swamp: ['poison', 'ambush', 'strangle', 'parasite', 'bleed', 'cure'], forest: ['stealth', 'thorns', 'pounce', 'bloomCopy', 'web'], // EDITMAP1: more than one skill a biome, and the dry biomes
+    meadow: ['swarm', 'foraging', 'diurnal', 'nursing', 'inspiring', 'bloomCopy'], savanna: ['overwhelm', 'bulldoze', 'pounce', 'carnage', 'swift', 'diurnal'], desert: ['dry', 'fireBolt', 'poison', 'nocturnal', 'pierce'], paledesert: ['dry', 'fireBolt', 'poison', 'nocturnal'], ash: ['fireBolt', 'fireArrow', 'dry', 'rage', 'armor'], forge: ['fireBolt', 'dry', 'armor'], warfield: ['arrow', 'shield', 'guardian', 'armor', 'taunt', 'inspiring'], castle: ['shield', 'guardian', 'armor', 'arrow', 'dynamite'], frostfire: ['iceArrow', 'iceBolt', 'fireBolt', 'dry']},
   field: {wind: ['flying', 'arrow'], heavyWind: ['flying', 'arrow'], crosswind: ['flying', 'arrow'], dark: ['darksight'], misty: ['stealth', 'keenEye'], tide: ['tide', 'swimmer'], permaTide: ['tide', 'swimmer'], highTide: ['tide', 'swimmer'], rapids: ['swimmer'], thunderstorm: ['electricity'], frostbite: ['frostbite'], freezing: ['frostbite']}}; // the skills a map's biome and fields make important, most important first
+// EDITMAP1 (2026-12-31, owner 00:03: "carried skills who ARE in the map and you think EXPLICITLY shouldnt be in the map ... E.g. Tide in a volcano map"): per biome, the skills that
+// do not belong. A map's own row, and what its fields call for (a tide rule), always belong; MAPSK_KEEP = maps whose biome word misses their water.
+const MAPSK_WET = ['tide', 'supremeTide', 'wet', 'waterBolt', 'waterBlast', 'waterDart', 'wave', 'ink', 'tsunami', 'crabClaws'], MAPSK_HOT = ['heat', 'fireBolt', 'fireArrow', 'fireDart', 'fireBlast', 'fireball', 'immolation', 'spitfire', 'slashBurn', 'dry'], MAPSK_ICE = ['iceBolt', 'iceArrow', 'iceDart', 'blast', 'brittle', 'brittleHit', 'frostbite', 'hibernate', 'absoluteZero', 'avalanche'], MAPSK_SEA = MAPSK_WET.filter(k=> !/^w(et|aterBolt|aterBlast|aterDart)$/.test(k));
+const MAPSK_CLASH = {ash: [...MAPSK_WET, ...MAPSK_ICE, 'forestry', 'foraging'], forge: [...MAPSK_WET, ...MAPSK_ICE, 'forestry', 'foraging'], desert: [...MAPSK_WET, ...MAPSK_ICE, 'rainmaker'], paledesert: [...MAPSK_WET, ...MAPSK_ICE, 'rainmaker'], savanna: [...MAPSK_WET, ...MAPSK_ICE],
+  tundra: [...MAPSK_HOT, 'bloomCopy', 'sleepPowder', 'poisonPowder', 'paralysisPowder'], alpine: [...MAPSK_SEA, 'illuminate', 'sonar'], cave: ['diurnal', 'dogfighter', 'mountainClimber', 'rainmaker', 'tornado'], water: [...MAPSK_HOT, 'mountainClimber', 'bulldoze', 'mining'], reef: [...MAPSK_HOT, 'mountainClimber', 'bulldoze', 'mining'], beach: [...MAPSK_HOT, 'mountainClimber', 'mining'],
+  swamp: ['dry', 'mountainClimber', ...MAPSK_ICE], forest: [...MAPSK_SEA, 'dry'], meadow: [...MAPSK_SEA, ...MAPSK_ICE, 'darksight', 'sonar'], warfield: MAPSK_SEA, castle: MAPSK_SEA}, MAPSK_KEEP = {msf: MAPSK_SEA, mc: ['tide', 'crabClaws'], m24: ['tide']};
+function mapskClash(top){ const own = mapTableSet(top), fit = mapskAff(top), keep = MAPSK_KEEP[top] || [], n = mapNumberOf(top); return new Set((MAPSK_CLASH[MAP_BIOME_OF[top]] || []).filter(k=> !own.has(k) && !fit.has(k) && !keep.includes(k)).concat(n != null && n <= 40 ? Object.keys(MAPSK_DNI) : [])); }
 let mapskPrem = null; // {first: skill -> first road map with a card carrying it, plan: skill -> the map its table row / keyword plans it for}, set by each panel draw
 function mapskPremiere(defs, ok){
   const first = new Map(), plan = new Map(), keysOf = typeof ux8CardSkillKeys === 'function' ? ux8CardSkillKeys : ui18CardSkillKeys;
@@ -38678,14 +38727,16 @@ function ui19McSkillsHTML(top, ids, defs, ok, mapId, otherIds){
   sugLord.forEach((e, k)=>{ const p = skillDefOf(k) || {label: e.name || k}; if(!T.some(t=> t.key === k)){ let text = ''; try{ text = skillDefOf(k) ? ui19McSkillText({key: k, fx: {[k]: true}}) : ''; }catch(x){}
     put(1, k, `<li class="ui19-sk is-rec" data-ui19-skill="${escapeAttr(k)}" ${tipA(k, p.label, text || e.why || '', e.why && text ? e.why : '')}><span class="ui19-sk-ico" aria-hidden="true">${escapeHtml(SKILL_ICON[k] || e.mark || '•')}</span><span class="ui19-sk-main"><b>${escapeHtml(p.label)}</b></span></li>`); } });
   if(sheetOnly) T.slice(ideaFrom).forEach(t=> { t.idea = true; });
+  const clash = hasMs && typeof mapskClash === 'function' ? mapskClash(top) : new Set(); // EDITMAP1
   T.forEach(t=>{ const dni = dniOf(t.key), u = hasMs ? mapskUnique(t.key) : '', sl = sugLord.has(t.key) ? xp('sug-lord', TX('ui.mapsk-sug-lord'), TX('ui.mapsk-sug-lord')) : '';
     if(dni){ t.cat = 4; t.html = dec(t.html, 'is-dni', xp('dni', TX('ui.mapsk-dni'), TX(dni))); return; }
+    if((t.cat === 5 || t.cat === 5.5) && !t.idea && clash.has(t.key)){ t.cat = 4.5; t.html = dec(t.html, 'is-notsug', xp('notsug', TX('ui.em-not'), TX('ui.em-not-tip'))); return; } // EDITMAP1: a card here carries it, and it does not belong here
     if(t.cat === 1 && !/^<li class="[^"]*is-sug-new/.test(t.html)) t.html = dec(t.html, 'is-sug-new', '');
     if(u || sl){ t.cat = 7; t.html = dec(t.html, 'is-' + (u || 'lord'), sl); } });
   const aff = hasMs ? mapskAff(top) : new Map(), lab = k=>{ try{ return String(skillDefOf(k).label); }catch(e){ return k; } };
   const lr = k=> hasMs ? mapskLordRank(k) : 0;
   T.sort((a, b)=> (a.cat - b.cat) || (a.cat === 7 ? lr(a.key) - lr(b.key) : 0) || ((aff.get(b.key) || 0) - (aff.get(a.key) || 0)) || (b.own - a.own) || lab(a.key).localeCompare(lab(b.key)));
-  const legend = [['new', TX('ui.uiq2-leg-new')], ['sugnew', TX('ui.fp1-leg-sug-new')], ['add', TX('ui.mapui2-leg-add')], ['rem', TX('ui.mapui2-leg-rem')], ['sugg', TX('ui.uiq2-leg-sugg')], ['carried', TX('ui.uiq2-leg-carried')]].filter(([k])=> !sheetOnly || (k !== 'sugnew' && k !== 'sugg'));
+  const legend = [['new', TX('ui.uiq2-leg-new')], ['sugnew', TX('ui.fp1-leg-sug-new')], ['add', TX('ui.mapui2-leg-add')], ['rem', TX('ui.mapui2-leg-rem')], ['sugg', TX('ui.uiq2-leg-sugg')], ['carried', TX('ui.uiq2-leg-carried')], ...(T.some(t=> t.cat === 4.5) ? [['notsug', TX('ui.em-not')]] : [])].filter(([k])=> !sheetOnly || (k !== 'sugnew' && k !== 'sugg'));
   const mainT = T.filter(t=> !t.idea), ideaT = T.filter(t=> t.idea), tileN = mainT.length; // 2026-12-16 (SKALIGN1): the ideas that are not on the premier sheet sit in a closed section under the list
   return `<section class="pk1-mc-sec ui19-mc-skills" id="ui19McSkills"><h3>${escapeHtml(TX('ui.ui19-mc-skills'))} <small>${flagged.length}</small> <small class="ui35-newn${newN ? ' has-new' : ''}" data-ui35-new="${newN}" title="${escapeAttr(TX('ui.ui35-new-count-tip'))}">${escapeHtml(TX('ui.ui35-new-count', {n: newN}))}</small></h3>${tileN ? `<p class="uiq2-legend">${legend.map(([k, t])=> `<span class="is-${k}">${escapeHtml(t)}</span>`).join('')}</p><ul class="ui19-sk-list">${mainT.map(t=> t.html).join('')}</ul>` : `<p class="panel-sub">${escapeHtml(TX('ui.ui19-mc-none'))}</p>`}${ideaT.length ? `<details class="ui19-ideas" id="ui19McIdeas"><summary>${escapeHtml(TX('ui.skalign1-ideas', {n: ideaT.length}))}</summary><ul class="ui19-sk-list">${ideaT.map(t=> t.html).join('')}</ul></details>` : ''}${typeof mapui2BarHTML === 'function' ? mapui2BarHTML(mapId || top) : ''}${typeof ms1SwapsHTML === 'function' ? ms1SwapsHTML(mapId || top, defs) : ''}</section>`;
 }
@@ -63473,7 +63524,7 @@ function renderSim(){
       <progress id="ptProgress" value="0" max="1" hidden></progress>
       <div id="ptResultsPanel" hidden>
         <div class="run-row" style="margin-top:4px;">
-          <label>Type filter: <select id="ptFilterType"><option value="">All types</option>${Object.keys(ARCHETYPE_ICON).sort().map(a=>`<option value="${a}">${ARCHETYPE_ICON[a]||'🌰'} ${a}</option>`).join('')}</select></label>
+          <label>Type filter: <select id="ptFilterType"><option value="">All types</option>${cardTypeNames().map(a=>`<option value="${a}">${ARCHETYPE_ICON[a]||'🌰'} ${a}</option>`).join('')}</select></label>
           <label>Availability: <select id="ptFilterLock"><option value="">All cards</option><option value="locked">Locked only</option><option value="unlocked">Unlocked only</option></select></label>
         </div>
         <p class="hint-text">Effective Score color scale: pink below 25, green at 25, trending red toward 100, trending black toward 999. Click a column header to sort.</p>
