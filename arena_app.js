@@ -15964,7 +15964,9 @@ function walletMine(cur, uid, load){
   return !!k && walletSame(k.w, cur); // the numbers too: an older version of the game writes without moving the time
 }
 // s: a write still on its way can only land while the row is the one it was made for
-function walletKnow(cur, uid){ const rec = walletRec(uid); walletSeenAt = Date.now(); walletPut({uid, at: cur.updated_at, b: walletRow(cur), s: rec && walletAt(rec.at) === walletAt(cur.updated_at) ? rec.s : [], g: rec ? rec.g : null, t: rec ? rec.t : null}); }
+// g after the row went from `was` to `is`: a write takes off only what it carried; what was granted while it was out is still to come
+function walletLeft(g, was, is){ const o = {}; Object.keys(g || {}).forEach(k=>{ o[k] = Math.max(0, (Number(g[k]) || 0) - Math.max(0, (Number(is[k]) || 0) - (Number(was[k]) || 0))); }); return o; }
+function walletKnow(cur, uid){ const rec = walletRec(uid); walletSeenAt = Date.now(); walletPut({uid, at: cur.updated_at, b: walletRow(cur), s: rec && walletAt(rec.at) === walletAt(cur.updated_at) ? rec.s : [], g: rec ? walletLeft(rec.g, rec.b, cur) : null, t: rec ? rec.t : null}); }
 const walletAsk = uid=> sbClient.from('player_currencies').select('*').eq('profile_id', uid).maybeSingle();
 // a row the server answered with: true: this device's wallet goes on from it; false: the server's was taken; null: could not be told. A row that does not match a record
 // of this account is read once more first: another tab may have saved while the answer was on its way, and an older row must not win over that
@@ -16018,7 +16020,7 @@ async function walletWrite(row){
     const now = walletRec(uid) || rec;
     if(r && r.error){ // a code: the database undid it, so it is not in; refused for what it says (22, 23, P0), the next start takes the server's, as ever. No code: it may be in
       if(r.error.code && rec) walletPut(Object.assign({}, now, {s: rec.s}, /^(22|23|P0)/.test(r.error.code) ? {no: 1} : {})); return r; }
-    if(r && r.data && r.data.length){ walletSeenAt = Date.now(); walletPut({uid, at, b: Object.assign({}, rec ? rec.b : {}, walletRow(w)), s: [], g: w === want ? null : now.g, t: now ? now.t : walletTab}); if(w === want) return {error: null}; continue; }
+    if(r && r.data && r.data.length){ walletSeenAt = Date.now(); walletPut({uid, at, b: Object.assign({}, rec ? rec.b : {}, walletRow(w)), s: [], g: now && rec ? walletLeft(now.g, rec.b, w) : null, t: now ? now.t : walletTab}); if(w === want) return {error: null}; continue; }
     const q = await walletAsk(uid); if(q.error || uid !== cloudUserId) return q; // the row is not the one this device knew
     if(!q.data){ walletPut(null); continue; }
     if(!await walletSettle(q.data, uid)) return {error: null}; // the server's counts; else this device's own write after all, its answer came late (a page closed over it): on from there
@@ -21186,24 +21188,35 @@ function progressPushAllowed(localScore, cloudScore, shrinkOk){ return !!shrinkO
 const SAVEFAST1_PROGRESS_KEY = 'bw_progress_cloud_v1';
 let sf1Busy = 0, sf1Again = false, sf1PatchMissing = false, sf1Mem = null; // a save is on its way since; one more after it; progress_patch_v2 not applied: the whole blob goes; the mark when the storage takes nothing
 const sf1Print = v=> v.length + '.' + hashStr(v).toString(36);
-// here: the save as stored: a key the storage did not take is left out, so it is never taken for one removed here
-function sf1Prints(d, here){ const k = {}; PROGRESS_KEYS.forEach(n=>{ if(typeof d[n] !== 'string') k[n] = ''; else if(!here || here[n] != null) k[n] = sf1Print(d[n]); }); return k; }
+function sf1Prints(d){ const k = {}; PROGRESS_KEYS.forEach(n=>{ k[n] = typeof d[n] === 'string' ? sf1Print(d[n]) : ''; }); return k; }
 const sf1Foreign = d=> Object.keys(d).filter(n=> !PROGRESS_KEYS.includes(n) && n !== PROGRESS_SHRINK_OK_KEY); // the reset's marker is no save key: kept, it would switch the server's guard off
 // any: also a mark a write cannot go by (an older build's, or one from before this build knew a key of the row)
 function sf1ProgressMarkOf(uid, any){ let v = null; try{ v = JSON.parse(localStorage.getItem(SAVEFAST1_PROGRESS_KEY) || 'null'); }catch(e){} v = v || sf1Mem;
   return v && uid && v.uid === uid && typeof v.at === 'string' && v.at && (any || (v.k && !(v.x || []).some(n=> PROGRESS_KEYS.includes(n)))) ? v : null; }
-function sf1ProgressMark(v){ sf1Mem = v; try{ if(v) localStorage.setItem(SAVEFAST1_PROGRESS_KEY, JSON.stringify(v)); else localStorage.removeItem(SAVEFAST1_PROGRESS_KEY); }catch(e){ try{ localStorage.removeItem(SAVEFAST1_PROGRESS_KEY); }catch(e2){} } }
+// a mark keeps the prints of keys only a newer build knows: this device may have run it before, and will again
+function sf1ProgressMark(v){ const was = v && v.k && sf1ProgressMarkOf(v.uid, true); if(was && was.k) Object.keys(was.k).forEach(n=>{ if(!(n in v.k) && !PROGRESS_KEYS.includes(n)) v.k[n] = was.k[n]; }); sf1Mem = v; try{ if(v) localStorage.setItem(SAVEFAST1_PROGRESS_KEY, JSON.stringify(v)); else localStorage.removeItem(SAVEFAST1_PROGRESS_KEY); }catch(e){ try{ localStorage.removeItem(SAVEFAST1_PROGRESS_KEY); }catch(e2){} } }
 function sf1ProgressDelta(k, snap){
   const set = {}; Object.keys(snap).forEach(n=>{ if(sf1Print(snap[n]) !== k[n]) set[n] = snap[n]; });
   return {set, unset: PROGRESS_KEYS.filter(n=> k[n] && !(n in snap))};
 }
-// a key the row has gained since this device was last in step (k: another device's first, or one this build has only now learned) comes here instead of being taken away
-// there. Gems: in a socket or in the bag, so those two keys only come together, to a device with neither
-function sf1Adopt(row, k){ const here = progressSnapshot(), gems = ['bramblewood_card_sockets_v1', 'bramblewood_materia_v1'], pair = gems.every(n=> here[n] == null); let got = false;
-  if(k) PROGRESS_KEYS.forEach(n=>{ try{ if(!k[n] && typeof row[n] === 'string' && here[n] == null && (pair || !gems.includes(n))){ localStorage.setItem(n, migrateStoredNodeValue(n, row[n])); expeditionSaveChanged(n); got = true; } }catch(e){} });
-  if(got) progressReload(); }
+// The row onto this device, one key at a time against its value at the last contact (k, the prints): changed only there: the row's, also when it is gone there (a run
+// that ended, a quest claimed); changed only here: this device's; on both: `ours` says. Keys with a merge rule are joined before (progressUnionCloud). Gems sit in a socket
+// or in the bag, so those two keys go together. k null (no contact yet, or one side has less than then: a reset, a wiped device): what this device has stays on a push
+// (ours) and gives way on a pull, what it lacks comes from the row (gone: a mark of an older build cannot tell it from removed here). Answers {stuck: the keys the storage did not take, got: something changed here}
+const sf1Known = (last, ...scores)=> last && last.k && scores.every(x=> x >= last.score) ? last.k : null;
+function sf1Merge(row, k, ours, gone){
+  const here = progressSnapshot(), gems = ['bramblewood_card_sockets_v1', 'bramblewood_materia_v1'], pr = v=> typeof v === 'string' ? sf1Print(v) : '', stuck = {}; let got = false;
+  PROGRESS_KEYS.forEach(n=>{ if(PROGRESS_MERGE_KEYS[n] || n === gems[1]) return;
+    const u = n === gems[0] ? gems : [n], H = u.map(x=> pr(here[x])).join(), R = u.map(x=> pr(row[x])).join(), K = k && u.every(x=> x in k) ? u.map(x=> k[x]).join() : null, none = u.map(()=> '').join();
+    if(H === R || (K !== null ? H !== K && (R === K || ours) : H === none ? gone : ours || R === none)) return;
+    u.forEach(x=>{ try{ if(typeof row[x] === 'string') localStorage.setItem(x, row[x]); else localStorage.removeItem(x); got = true; expeditionSaveChanged(x); }catch(e){ stuck[x] = pr(here[x]); } }); });
+  return {stuck, got};
+}
+// 2026-10-14: a blob pushed by an older build still names fights by the old ids (f-1 → 1-1)
+const sf1Now = d=> Object.fromEntries(Object.entries(d).map(([n, v])=> [n, typeof v === 'string' && PROGRESS_KEYS.includes(n) ? migrateStoredNodeValue(n, v) : v]));
 // what the app keeps in memory of a save that has just changed underneath it
 function progressReload(){
+  try{ myHero = loadHero(); }catch(e){} // OPT2 (2026-12-31): a stale one saved the old hero over the new
   try{ myDiscoveredCardIds = new Set(JSON.parse(localStorage.getItem(DISCOVERED_KEY)||'[]')); }catch(e){}
   mySeenCardIds = null; // 2026-10-18 (package C): read the merged seen list back (seenCardIds)
   try{ reloadCardSockets(); myMateria = JSON.parse(localStorage.getItem('bramblewood_materia_v1')||'null'); invalidateCardDefs(); }catch(e){} // 2026-10-24 (package H1)
@@ -21229,20 +21242,21 @@ async function sf1ProgressSend(uid, snap, h, now, shrinkOk){
   };
   let kept = LiveData.progressRow; LiveData.progressRow = null; if(kept && kept.uid !== uid) kept = null;
   if(mark && !kept){ const r = await put(mark); if(r !== null) return r; }
+  if(!kept && matchState && !matchState.over) return false; // another device saved meanwhile: its values do not land in the middle of a fight; the tick after it
   for(let n = 0; n < 3; n++){
-    let row = kept; kept = null;
+    let row = kept, there = {}; kept = null;
     if(!row){ const q = await T().select('data, updated_at').eq('profile_id', uid).maybeSingle(); if(q.error) return failed(q.error); row = q.data; } // no read, no write, so nothing shrinks
     if(uid !== cloudUserId) return true;
     const had = row && row.data, score = had ? progressScore(row.data) : 0, was = h;
     // 2026-11-26 (FIXPACK1): the cloud's merged lists are folded in first
-    if(had){ progressUnionCloud(row.data); if(!shrinkOk) sf1Adopt(row.data, last && last.k); snap = progressSnapshot(); h = snapshotHash(snap); if(LiveData.progressPushedHash === was) LiveData.progressPushedHash = h; }
+    if(had){ const cloud = sf1Now(row.data); progressUnionCloud(cloud); if(!shrinkOk) there = sf1Merge(cloud, sf1Known(last && last.p && last.p.at === new Date(row.updated_at).toISOString() ? last.p : last, score, progressScore(snap)), true, !!last && !last.k); if(there.got){ progressReload(); try{ netRedraw(); }catch(e){} } snap = progressSnapshot(); h = snapshotHash(snap); if(LiveData.progressPushedHash === was) LiveData.progressPushedHash = h; }
     const mine = progressScore(snap);
     if(!had || shrinkOk){ // a new account's first save, or an admin's reset: the whole blob, and nothing else stays
       // 2026-11-01: the server guard (guard_progress_shrink, applied 11-01) lets a smaller blob through only with this marker, sent on the one push an admin reset makes
       const { error } = await T().upsert({profile_id: uid, data: mine < score ? Object.assign({}, snap, {[PROGRESS_SHRINK_OK_KEY]: '1'}) : snap, updated_at: at}); if(error) return failed(error);
       landed({uid, at, score: mine, h, k: sf1Prints(snap), x: []}); if(shrinkOk && uid === cloudUserId){ sf1ProgressMark(null); try{ localStorage.removeItem(PROGRESS_SHRINK_OK_KEY); }catch(e){} } return true; }
     LiveData.cloudProgress = {uid, score}; if(mine < score) return false; // the row got richer meanwhile: the next tick loads it (progressPushAllowed)
-    const r = await put({at: row.updated_at, k: sf1Prints(row.data), x: sf1Foreign(row.data), data: row.data}); if(r !== null) return r;
+    const r = await put({at: row.updated_at, k: Object.assign(sf1Prints(row.data), there.stuck), x: sf1Foreign(row.data), data: row.data}); if(r !== null) return r;
   }
   return false;
 }
@@ -21280,12 +21294,10 @@ async function livePullProgress(){
     LiveData.cloudProgress = {uid, score: cloudScore};
     const decision = progressPullDecision({hasRow, cloudAt: hasRow ? Date.parse(data.updated_at) || 0 : 0, localAt, cloudScore, localScore, shrinkOk: progressShrinkOk()});
     if(decision === 'pull'){
-      Object.entries(data.data).forEach(([k,v])=>{ if(!PROGRESS_KEYS.includes(k) || typeof v!=='string') return; try{
-        v = migrateStoredNodeValue(k, v); // 2026-10-14: a blob pushed by an older build still names fights by the old ids (f-1 → 1-1)
-        const merge = PROGRESS_MERGE_KEYS[k]; localStorage.setItem(k, merge ? merge(localStorage.getItem(k), v) : v); expeditionSaveChanged(k); }catch(e){} });
-      progressReload();
-      LiveData.progressPushedHash = progressUnionCloud(data.data) ? null : snapshotHash(progressSnapshot()); // 2026-11-26 (FIXPACK1): entries the cloud lacks go up on the next tick
-      sf1ProgressMark({uid, at: data.updated_at, score: cloudScore, h: LiveData.progressPushedHash || '', k: sf1Prints(data.data, progressSnapshot()), x: sf1Foreign(data.data)}); // SAVEFAST1
+      const there = sf1Now(data.data); progressUnionCloud(there); const {stuck} = sf1Merge(there, sf1Known(sf1ProgressMarkOf(uid, true), cloudScore, localScore), false); progressReload();
+      const snap = progressSnapshot(), k = Object.assign(sf1Prints(data.data), stuck), d = sf1ProgressDelta(k, snap);
+      LiveData.progressPushedHash = Object.keys(d.set).length || d.unset.length ? null : snapshotHash(snap); // 2026-11-26 (FIXPACK1): what the cloud lacks goes up on the next tick
+      sf1ProgressMark({uid, at: data.updated_at, score: cloudScore, h: LiveData.progressPushedHash || '', k, x: sf1Foreign(data.data)}); // SAVEFAST1
       try{ localStorage.setItem(PROGRESS_LOCAL_AT_KEY, String(Date.parse(data.updated_at))); }catch(e){}
       // 2026-12-30 (NETSTAY1): only a start-up pull (the first 30 s) may move the map; a retry after a lost connection stays where you are
       if(typeof performance !== 'undefined' && performance.now() < 30000) mapResumeTried = false; // MOBFIX1 (2026-12-15): the account's last place, if the player has not moved since the first resume (resumeLastMap)
