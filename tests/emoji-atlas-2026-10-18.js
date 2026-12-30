@@ -37,14 +37,15 @@ for(const set of ['fluent', 'twemoji', 'noto']){
   ok(!!a, `${set}: has a sprite sheet in the build`); if(!a) continue;
   const src = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/emoji/sets', set + '.json'), 'utf8'));
   const want = Object.keys(src.emoji).sort();
-  ok(JSON.stringify(a.keys) === JSON.stringify(want), `${set}: the sheet holds exactly the set's ${want.length} emoji`);
+  const all = (a.parts || []).flatMap(p=> p.keys); // OPT3 (2026-12-31): the sheet comes in parts, the first screens' part first
+  ok(JSON.stringify(all.slice().sort()) === JSON.stringify(want), `${set}: the parts hold exactly the set's ${want.length} emoji, each once`);
   ok(Array.isArray(a.miss) && a.miss.length === 0, `${set}: no emoji missed when drawing the sheet: ${a.miss}`);
   ok(JSON.stringify(a.vs) === JSON.stringify(src.vs || []), `${set}: the FE0F-only list is the set's`);
-  ok(a.pitch === a.cell + 2 * a.pad && a.w === a.cols * a.pitch && a.h === a.rows * a.pitch && a.rows === Math.ceil(a.keys.length / a.cols), `${set}: geometry adds up`);
+  ok(a.pitch === a.cell + 2 * a.pad && a.parts.every(p=> p.w === p.cols * a.pitch && p.h === Math.ceil(p.keys.length / p.cols) * a.pitch), `${set}: geometry adds up`);
   ok(a.cell >= 64, `${set}: cells are at least 64 px (2x of a 32 px emoji): ${a.cell}`);
-  const file = path.join(ROOT, String(a.url).split('?')[0]);
-  ok(/^assets\/emoji\/[a-z]+-atlas\.webp\?v=/.test(a.url) && fs.existsSync(file), `${set}: the sheet file exists: ${a.url}`);
-  if(fs.existsSync(file)){ const wh = webpSize(fs.readFileSync(file)); ok(wh && wh[0] === a.w && wh[1] === a.h, `${set}: the sheet is ${a.w}x${a.h}: ${wh}`); }
+  a.parts.forEach((p, n)=>{ const file = path.join(ROOT, String(p.url).split('?')[0]);
+    ok(/^assets\/emoji\/[a-z]+-atlas-\d+-[0-9a-f]{8}\.webp\?v=/.test(p.url) && fs.existsSync(file), `${set}: part ${n} exists: ${p.url}`);
+    if(fs.existsSync(file)){ const wh = webpSize(fs.readFileSync(file)); ok(wh && wh[0] === p.w && wh[1] === p.h, `${set}: part ${n} is ${p.w}x${p.h}: ${wh}`); if(n === 0 && set === 'fluent') ok(fs.statSync(file).size < 250000, `the first screens' part is small: ${fs.statSync(file).size} bytes (the whole sheet was 703,612)`); } });
   const meta = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/emoji/atlas', set + '.json'), 'utf8'));
   let cur = null;
   try{ // the hash build_atlas.py's set_hash() gives the set now (what assemble_arena.py compares)
@@ -67,7 +68,7 @@ function makeCtx(opts){
     window: {}, console, setTimeout, clearTimeout, Promise, Blob: class { constructor(p){ this.p = p; } },
     URL: {createObjectURL: ()=> 'blob:svg-' + (++ctx.__n), revokeObjectURL(){}}, __n: 0,
     localStorage: {getItem: k=> (k in store ? store[k] : null), setItem: (k, v)=>{ store[k] = String(v); }},
-    Image: class { set src(v){ this._s = v; setTimeout(()=> opts.sheetLoads ? this.onload && this.onload() : this.onerror && this.onerror(), 0); } get src(){ return this._s; } decode(){ return Promise.resolve(); } },
+    Image: class { set src(v){ this._s = v; setTimeout(()=> opts.sheetLoads && !(opts.fail && v.includes('-atlas-' + opts.fail + '-')) ? this.onload && this.onload() : this.onerror && this.onerror(), 0); } get src(){ return this._s; } decode(){ return Promise.resolve(); } },
     document: {documentElement: {dataset: {}}, head, body: null, getElementById: id=> els[id] || null, createElement: mk, querySelectorAll: ()=> []},
     MutationObserver: undefined, NodeFilter: {SHOW_TEXT: 4},
   };
@@ -91,24 +92,27 @@ function makeCtx(opts){
     ok(blk.includes('<b>↔ <img') && blk.includes('alt="↔️"'), 'htmlBlock(): ↔ alone stays text, ↔️ becomes a picture');
     ok((blk.match(/src="data:image\/gif/g) || []).length === 3, 'all sheet pictures share the same 1x1 src');
     const css = els.bwEmojiAtlas && els.bwEmojiAtlas.textContent;
-    ok(!!css && css.startsWith('img.emo{background-image:url("assets/emoji/fluent-atlas.webp'), 'the sheet stylesheet is in <head>');
+    ok(!!css && css.startsWith('img.emo{background-image:url("assets/emoji/fluent-atlas-0-'), 'the sheet stylesheet is in <head>');
     // every emoji's cell lands exactly in the box, for any box size: offset = (B - Wr) * p, Wr = B * W / cell
-    const a = ctx.EMOJI_ATLAS.fluent, size = /background-size:([\d.]+)% ([\d.]+)%/.exec(css);
-    let worst = 0, missing = 0;
-    a.keys.forEach((k, i)=>{
-      const m = new RegExp('\\.e-' + k + '\\{background-position:([\\d.]+)% ([\\d.]+)%[^}]*\\}') /* 2026-11-18 (UI60): the rule may end with ;--ox/--oy */.exec(css); if(!m){ missing++; return; }
-      for(const B of [12, 18, 41]){
-        const Wr = B * parseFloat(size[1]) / 100, Hr = B * parseFloat(size[2]) / 100;
-        const ox = (B - Wr) * parseFloat(m[1]) / 100, oy = (B - Hr) * parseFloat(m[2]) / 100;
-        const x = (i % a.cols) * a.pitch + a.pad, y = Math.floor(i / a.cols) * a.pitch + a.pad;
-        worst = Math.max(worst, Math.abs(ox + x * B / a.cell), Math.abs(oy + y * B / a.cell));
-      }
-    });
+    const a = ctx.EMOJI_ATLAS.fluent; let worst = 0, missing = 0;
+    a.parts.forEach((p, n)=>{ const head = n ? p.keys.map(k=> 'img.e-' + k).join() : 'img.emo', at = css.indexOf(head + '{background-image:url("' + p.url + '")'), size = at < 0 ? null : /background-size:([\d.]+)% ([\d.]+)%/.exec(css.slice(at)); if(!size){ missing += p.keys.length; return; }
+      p.keys.forEach((k, i)=>{
+        const m = new RegExp('\\.e-' + k + '\\{background-position:([\\d.]+)% ([\\d.]+)%[^}]*\\}') /* 2026-11-18 (UI60): the rule may end with ;--ox/--oy */.exec(css); if(!m){ missing++; return; }
+        for(const B of [12, 18, 41]){
+          const Wr = B * parseFloat(size[1]) / 100, Hr = B * parseFloat(size[2]) / 100;
+          const ox = (B - Wr) * parseFloat(m[1]) / 100, oy = (B - Hr) * parseFloat(m[2]) / 100;
+          const x = (i % p.cols) * a.pitch + a.pad, y = Math.floor(i / p.cols) * a.pitch + a.pad;
+          worst = Math.max(worst, Math.abs(ox + x * B / a.cell), Math.abs(oy + y * B / a.cell));
+        } }); });
     ok(missing === 0, `every emoji has its position rule (${missing} missing)`);
     ok(worst < 0.02, `every emoji's cell lines up with its box to within 0.02 px at 12/18/41 px (worst ${worst.toFixed(4)})`);
     await E.set('system');
     ok(!E.usesSheet() && !els.bwEmojiAtlas && E.html('🦦') === '🦦', 'System: no sheet, no stylesheet, plain emoji');
   }
+  // OPT3 (2026-12-31): a later part that cannot be had: its emoji come from the SVG file, the others stay on the sheet
+  { const {ctx} = makeCtx({sheetLoads: true, fail: 1}), E = ctx.EmojiStyle; await E.apply(); const ch = k=> String.fromCodePoint(...k.split('-').map(h=> parseInt(h, 16))), P = ctx.EMOJI_ATLAS.fluent.parts, k1 = P[1].keys.find(k=> !k.includes('-')), k0 = P[0].keys.find(k=> !k.includes('-'));
+    const a = E.html(ch(k1)); await new Promise(r=> setTimeout(r, 60)); const b = E.html(ch(k1));
+    ok(/ emo e-/.test(a) && !/ emo e-/.test(b) && /blob:svg/.test(b) && / emo e-/.test(E.html(ch(k0))), `part 1 fails: ${k1} is drawn from its SVG, ${k0} stays on the sheet`); }
   // no sheet in the build: the old SVG path
   for(const how of ['no sheet', 'sheet fails to load']){
     const {ctx} = makeCtx({sheetLoads: how !== 'sheet fails to load'}), E = ctx.EmojiStyle;

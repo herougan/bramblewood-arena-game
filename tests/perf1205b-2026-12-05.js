@@ -81,7 +81,7 @@ const OWNJS = "adminModeEnabled = true; FEATURE_SPOTS.forEach(sp=> unlockFeature
       const r = await pg.evaluate(async()=>{
         let live = 0, peak = 0, starts = []; const od = HTMLImageElement.prototype.decode;
         HTMLImageElement.prototype.decode = function(){ live++; peak = Math.max(peak, live); starts.push(performance.now()); const p = od.call(this); const done = ()=>{ live--; }; p.then(done, done); return p; };
-        warmedArt.clear(); warmCardArt(); await new Promise(r=> setTimeout(r, 4500));
+        warmedArt.clear(); Object.keys(getCardDefs()).slice(0, 300).forEach(id=>{ myDeckCounts[id] = 1; }); /* OPT3: only the deck is warmed, so a big one */ warmCardArt(); await new Promise(r=> setTimeout(r, 4500));
         const before = starts.length; window.dispatchEvent(new Event('pointerdown')); const t0 = performance.now(); await new Promise(r=> setTimeout(r, 1500));
         const during = starts.filter(t=> t >= t0).length; await new Promise(r=> setTimeout(r, 3000));
         HTMLImageElement.prototype.decode = od; return {peak, before, during, after: starts.length - before - during}; });
