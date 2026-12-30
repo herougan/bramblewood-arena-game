@@ -31459,7 +31459,7 @@ function gdResumeRun(snap){
     clearResumeSnapshot(); if(g.energyPaid > 0){ GD.energyPaid = g.energyPaid; GD.startSeed = g.start.seed >>> 0; gdEnergyBack(true); } showToast(TX('ui.rp1-run-stale'), 'warn'); return false; }
   GD.typeId = g.typeId; gdBegin('solo', g.code, true, {restore: true}); Object.assign(GD, {energyPaid: g.energyPaid | 0, startSeed: g.start.seed >>> 0});
   GD.s.restore(g.start, g.log); if(!matchState || !matchState.coop){ clearResumeSnapshot(); gdClose(true); return false; }
-  matchState.matchUid = snap.matchUid; showToast(TX('toast.picking-up-your-unfinished-match-where')); return true;
+  matchState.matchUid = snap.matchUid; showToast(TX('toast.picking-up-your-unfinished-match-where', {n: snap.round}) /* FIRSTHOUR1 */); return true;
 }
 // Leaving a run for good (Forfeit, or Quit in a room with others): the parts already won are paid as for a lost run, none won gives the Energy back.
 function gdLeaveRun(){
