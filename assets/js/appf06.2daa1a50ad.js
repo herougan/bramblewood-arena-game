@@ -842,10 +842,11 @@ function bwData(name){
   if(bwDataReady(name)) return Promise.resolve();
   if(typeof __BW_DATA !== 'undefined' && __BW_DATA[name]){ bwDataApply(name); return Promise.resolve(); }
   return BW_DATA_PENDING[name] || (BW_DATA_PENDING[name] = new Promise((res, rej)=>{
-    const s = document.createElement('script'); s.src = BW_DATA_URLS[name];
-    s.onload = ()=>{ try{ bwDataApply(name); res(); }catch(e){ delete BW_DATA_PENDING[name]; rej(e); } };
-    s.onerror = ()=>{ delete BW_DATA_PENDING[name]; rej(new Error('data file did not load: ' + name)); };
-    document.head.appendChild(s); }));
+    const get = q=>{ const s = document.createElement('script'); s.src = BW_DATA_URLS[name] + q;
+      s.onload = ()=>{ try{ bwDataApply(name); res(); }catch(e){ delete BW_DATA_PENDING[name]; rej(e); } };
+      s.onerror = ()=>{ s.remove(); if(!q) get('?r=' + Date.now()); else { delete BW_DATA_PENDING[name]; rej(new Error('data file did not load: ' + name)); } };
+      document.head.appendChild(s); };
+    get(''); }));
 }
 function ensureGroup(name, retry){
   if(!BW_GROUP_URLS[name]) return Promise.resolve();
@@ -854,7 +855,7 @@ function ensureGroup(name, retry){
 }
 function bwGroupScript(name, retry){
   return BW_GROUP_PENDING[name] || (BW_GROUP_PENDING[name] = new Promise((res, rej)=>{
-    const s = document.createElement('script'); s.src = BW_GROUP_URLS[name];
+    const s = document.createElement('script'); s.src = BW_GROUP_URLS[name] + (retry === 0 ? '?r=' + Date.now() : '');
     s.onload = ()=> res();
     s.onerror = ()=>{ delete BW_GROUP_PENDING[name]; s.remove(); if(retry === 0) rej(new Error('script group did not load: ' + name)); else setTimeout(()=> bwGroupScript(name, 0).then(res, rej), 700); };
     document.head.appendChild(s); }));

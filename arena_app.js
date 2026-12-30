@@ -24458,11 +24458,13 @@ function bwCardNotesApply(notes){ Object.keys(notes || {}).forEach(id=>{ const d
 function bwData(name){
   if(bwDataReady(name)) return Promise.resolve();
   if(typeof __BW_DATA !== 'undefined' && __BW_DATA[name]){ bwDataApply(name); return Promise.resolve(); }
+  // 2026-12-31 (OPT1): one retry under "?r=": the live host's 404 for a missing file is cached as immutable
   return BW_DATA_PENDING[name] || (BW_DATA_PENDING[name] = new Promise((res, rej)=>{
-    const s = document.createElement('script'); s.src = BW_DATA_URLS[name];
-    s.onload = ()=>{ try{ bwDataApply(name); res(); }catch(e){ delete BW_DATA_PENDING[name]; rej(e); } };
-    s.onerror = ()=>{ delete BW_DATA_PENDING[name]; rej(new Error('data file did not load: ' + name)); };
-    document.head.appendChild(s); }));
+    const get = q=>{ const s = document.createElement('script'); s.src = BW_DATA_URLS[name] + q;
+      s.onload = ()=>{ try{ bwDataApply(name); res(); }catch(e){ delete BW_DATA_PENDING[name]; rej(e); } };
+      s.onerror = ()=>{ s.remove(); if(!q) get('?r=' + Date.now()); else { delete BW_DATA_PENDING[name]; rej(new Error('data file did not load: ' + name)); } };
+      document.head.appendChild(s); };
+    get(''); }));
 }
 // fn waits for the named data files on its first call (when(...) says it needs them); a file that fails to load lets fn run on the empty table, as before the build split.
 function bwGate(names, fn, when){ return function(){
@@ -24483,7 +24485,7 @@ function ensureGroup(name, retry){
 }
 function bwGroupScript(name, retry){
   return BW_GROUP_PENDING[name] || (BW_GROUP_PENDING[name] = new Promise((res, rej)=>{
-    const s = document.createElement('script'); s.src = BW_GROUP_URLS[name];
+    const s = document.createElement('script'); s.src = BW_GROUP_URLS[name] + (retry === 0 ? '?r=' + Date.now() : ''); // 2026-12-31 (OPT1): a cached 404 is immutable on the live host, the retry takes another address
     s.onload = ()=> res();
     s.onerror = ()=>{ delete BW_GROUP_PENDING[name]; s.remove(); if(retry === 0) rej(new Error('script group did not load: ' + name)); else setTimeout(()=> bwGroupScript(name, 0).then(res, rej), 700); }; // one retry: a pack opening waits on this
     document.head.appendChild(s); }));
