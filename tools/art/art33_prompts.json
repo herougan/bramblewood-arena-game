@@ -1,6 +1,6 @@
 {
  "bg-m1": {
-  "note": "redo after review: a of two tries (morning, poppies)",
+  "note": "redo after review: a of two tries",
   "pick": true,
   "prompt": "Pixel art eye-level landscape of a sunny forest edge in bright morning light, two framing old oaks, a mossy ruined castle tower in the distance, open green meadow with a few red poppies, pale blue sky. Seen standing inside the place, tall scenery on the left and right sides, open distance in the centre, clear depth in three layers, fresh bright leaf green and warm cream with poppy red, soft light from the upper left, one bright accent, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame, no text",
   "pulled": true,
@@ -670,8 +670,21 @@
   "size": "384x216"
  },
  "map-m8": {
+  "note": "second set: full bleed, no floating block",
   "pick": true,
-  "prompt": "Pixel art isometric map illustration of a moonlit bayou at night with cypress stands, still water and clouds of fireflies, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, deep blue green with firefly yellow, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "prompt": "Pixel art isometric map illustration of a moonlit bayou at night with cypress stands, still water and clouds of fireflies, seen from high above at a three-quarter angle natural winding shapes and varied height, open calm ground across the middle, deep blue green with firefly yellow, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text, the land continues past every edge of the picture, no floating block, no border",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-m8_c": {
+  "pick": false,
+  "prompt": "Pixel art isometric map illustration of a moonlit bayou at night with cypress stands, still water and clouds of fireflies, seen from high above at a three-quarter angle natural winding shapes and varied height, open calm ground across the middle, deep blue green with firefly yellow, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text, the land continues past every edge of the picture, no floating block, no border",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-m8_d": {
+  "pick": false,
+  "prompt": "Pixel art top-down three-quarter view of the countryside of a moonlit bayou at night with cypress stands, still water and clouds of fireflies, seen from high above at a three-quarter angle natural winding shapes and varied height, open calm ground across the middle, deep blue green with firefly yellow, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text, the land continues past every edge of the picture, no floating block, no border",
   "pulled": true,
   "size": "384x216"
  },
@@ -682,8 +695,21 @@
   "size": "384x216"
  },
  "map-mbc": {
+  "crop": [
+   0,
+   16,
+   356,
+   216
+  ],
+  "note": "second set: full bleed, no floating block",
   "pick": true,
-  "prompt": "Pixel art isometric map illustration of a dry canyon with fossil skeletons in its walls and a small roped dig site, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, bone cream and sienna with shadow violet, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "prompt": "Pixel art isometric map illustration of a dry canyon with fossil skeletons in its walls and a small roped dig site, seen from high above at a three-quarter angle natural winding shapes and varied height, open calm ground across the middle, bone cream and sienna with shadow violet, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text, the land continues past every edge of the picture, no floating block, no border",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mbc_c": {
+  "pick": false,
+  "prompt": "Pixel art isometric map illustration of a dry canyon with fossil skeletons in its walls and a small roped dig site, seen from high above at a three-quarter angle natural winding shapes and varied height, open calm ground across the middle, bone cream and sienna with shadow violet, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text, the land continues past every edge of the picture, no floating block, no border",
   "pulled": true,
   "size": "384x216"
  },
@@ -773,8 +799,21 @@
   "size": "384x216"
  },
  "map-mk": {
+  "note": "second set: full bleed, no floating block",
   "pick": true,
-  "prompt": "Pixel art isometric map illustration of a mangrove coast with arching roots, salt channels, seagrass meadows and a rowboat, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, olive and aqua with warm sand, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "prompt": "Pixel art top-down three-quarter view of the countryside of a mangrove coast with arching roots, salt channels, seagrass meadows and a rowboat, seen from high above at a three-quarter angle natural winding shapes and varied height, open calm ground across the middle, olive and aqua with warm sand, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text, the land continues past every edge of the picture, no floating block, no border",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mk_c": {
+  "pick": false,
+  "prompt": "Pixel art isometric map illustration of a mangrove coast with arching roots, salt channels, seagrass meadows and a rowboat, seen from high above at a three-quarter angle natural winding shapes and varied height, open calm ground across the middle, olive and aqua with warm sand, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text, the land continues past every edge of the picture, no floating block, no border",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mk_d": {
+  "pick": false,
+  "prompt": "Pixel art top-down three-quarter view of the countryside of a mangrove coast with arching roots, salt channels, seagrass meadows and a rowboat, seen from high above at a three-quarter angle natural winding shapes and varied height, open calm ground across the middle, olive and aqua with warm sand, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text, the land continues past every edge of the picture, no floating block, no border",
   "pulled": true,
   "size": "384x216"
  },
@@ -840,6 +879,12 @@
   "size": "384x216"
  },
  "map-mr": {
+  "crop": [
+   20,
+   0,
+   364,
+   194
+  ],
   "pick": true,
   "prompt": "Pixel art isometric map illustration of a grove of giant redwoods with fern floor, fallen trunks and a creek, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, redwood red and deep green with gold, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
   "pulled": true,
@@ -870,8 +915,21 @@
   "size": "384x216"
  },
  "map-mt": {
+  "note": "second set: full bleed, no floating block",
   "pick": true,
-  "prompt": "Pixel art isometric map illustration of a dark pine taiga at the snow line with frozen streams and rocky outcrops, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, pine green and snow blue, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "prompt": "Pixel art top-down three-quarter view of the countryside of a dark pine taiga at the snow line with frozen streams and rocky outcrops, seen from high above at a three-quarter angle natural winding shapes and varied height, open calm ground across the middle, pine green and snow blue, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text, the land continues past every edge of the picture, no floating block, no border",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mt_c": {
+  "pick": false,
+  "prompt": "Pixel art isometric map illustration of a dark pine taiga at the snow line with frozen streams and rocky outcrops, seen from high above at a three-quarter angle natural winding shapes and varied height, open calm ground across the middle, pine green and snow blue, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text, the land continues past every edge of the picture, no floating block, no border",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mt_d": {
+  "pick": false,
+  "prompt": "Pixel art top-down three-quarter view of the countryside of a dark pine taiga at the snow line with frozen streams and rocky outcrops, seen from high above at a three-quarter angle natural winding shapes and varied height, open calm ground across the middle, pine green and snow blue, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text, the land continues past every edge of the picture, no floating block, no border",
   "pulled": true,
   "size": "384x216"
  },
@@ -888,12 +946,31 @@
   "size": "384x216"
  },
  "map-mtr": {
+  "note": "second set: full bleed, no floating block",
   "pick": true,
-  "prompt": "Pixel art isometric map illustration of tar flats with black glossy pools, old rib bones and bare dead trees, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, tar black and umber with hazy amber, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "prompt": "Pixel art top-down three-quarter view of the countryside of tar flats with black glossy pools, old rib bones and bare dead trees, seen from high above at a three-quarter angle natural winding shapes and varied height, open calm ground across the middle, tar black and umber with hazy amber, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text, the land continues past every edge of the picture, no floating block, no border",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mtr_c": {
+  "pick": false,
+  "prompt": "Pixel art isometric map illustration of tar flats with black glossy pools, old rib bones and bare dead trees, seen from high above at a three-quarter angle natural winding shapes and varied height, open calm ground across the middle, tar black and umber with hazy amber, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text, the land continues past every edge of the picture, no floating block, no border",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mtr_d": {
+  "pick": false,
+  "prompt": "Pixel art top-down three-quarter view of the countryside of tar flats with black glossy pools, old rib bones and bare dead trees, seen from high above at a three-quarter angle natural winding shapes and varied height, open calm ground across the middle, tar black and umber with hazy amber, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text, the land continues past every edge of the picture, no floating block, no border",
   "pulled": true,
   "size": "384x216"
  },
  "map-mu": {
+  "crop": [
+   20,
+   0,
+   364,
+   194
+  ],
   "pick": true,
   "prompt": "Pixel art isometric map illustration of a damp oak hollow with giant morel mushrooms taller than the shrubs, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, warm umber and moss with cream, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
   "pulled": true,
