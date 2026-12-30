@@ -2663,11 +2663,8 @@
    ],
    "fights": {
     "18-1": {
-     "fields": [
-      "sandstorm"
-     ],
+     "fields": [],
      "rules": {
-      "sandstorm": true,
       "misty": false,
       "dark": false,
       "permaTide": false,
