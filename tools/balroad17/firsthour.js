@@ -1,0 +1,23 @@
+#!/usr/bin/env node
+// 2026-12-25 (package BALROAD17, first hour): walks a Maps 0-2 fight's enemy deck until every beginner deck (docs/balance/ref/beginner.json; the untouched
+// starting decks count on Maps 0-1) wins 60% of the target, keeping the Map reference in its band or a little above it. Levers: one-card moves
+// (tools/road4160c/trials.js' rules), Shield down, the bramble's Health down to 55% of its own (the story floor of GUESTDECK2). Seed 7300; accept on 9100.
+//   node tools/balroad17/firsthour.js --picks picks.json --fights 1-5,1-4 [--rounds 4] [--secs 420] [--worker i/n]
+'use strict';
+const fs = require('fs'), path = require('path'), argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
+const T = require('../road4160c/trials.js'), R = T.rules(), G = R.G, BG = require('./beginner.js').set(), PF = path.resolve(arg('picks')), SEED = 7300, [wi, wn] = arg('worker', '0/1').split('/').map(Number), end = Date.now() + 1000 * +arg('secs', 420);
+const load = () => (fs.existsSync(PF) ? JSON.parse(fs.readFileSync(PF, 'utf8')) : {}), save = (k, v) => { const o = load(); o[k] = v; fs.writeFileSync(PF + '.' + wi, JSON.stringify(o, null, 1)); fs.renameSync(PF + '.' + wi, PF); };
+const maps = { 0: 'm1', 1: 'mf', 2: 'mb' };
+arg('fights').split(',').filter((c, i) => i % wn === wi).forEach(code => { const m = G.CONQUEST_MAPS.find(x => x.id === maps[code[0]]), n = m.nodes.find(x => (x.code || x.key) === code), k = m.id + ':' + n.key, b = G.roadCurveTarget(m.id, n), t = b.t * 100, F = R.fightOf(m, n);
+  const sides = ['otters', 'hummingbirds'].concat(code[0] < 2 ? ['otters-start', 'hummingbirds-start'] : []), want = 0.6 * t + 3, cur = load()[k] || { code, map: m.id, key: n.key, deck0: Object.assign({}, n.deck), deck: Object.assign({}, n.deck), why: '', target: t, lo: b.lo * 100, hi: b.hi * 100 };
+  const play = (v, side, a, z) => { const nn = T.trialNode(n, v); G.NODE_MAP_HINT.set(nn, m.id); const c = G.referenceFightSetup(m.id, nn, side ? { seed0: SEED, deck: BG[side][code], level: 0 } : { seed0: SEED }); let w = 0; for (let g = a; g < z; g++) w += G.playReferenceGame(c, g).win ? 1 : 0; return w; };
+  const step = (x, a, z) => { x.w = x.w || {}; ['map'].concat(sides).forEach(s => { x.w[s] = (x.w[s] || 0) + play(x.v, s === 'map' ? null : s, a, z); }); x.p = {}; Object.keys(x.w).forEach(s => { x.p[s] = Math.round(1000 * x.w[s] / z) / 10; });
+    x.cost = sides.reduce((q, s) => q + Math.max(0, want - x.p[s]), 0) + 0.7 * Math.max(0, b.lo * 100 + 2 - x.p.map) + 0.25 * Math.max(0, x.p.map - b.hi * 100) + (x.pen || 0); };
+  let base = { v: { deck: cur.deck, shieldOverride: cur.shieldOverride, hqHp: cur.hqHp } }; step(base, 0, 100); if (!cur.start) cur.start = base.p; cur.a = base.p; cur.cost = base.cost;
+  for (let r = 0; r < +arg('rounds', 4) && base.cost > 2 && Date.now() < end; r++) { const from = T.mapDecks(G, m.id, load()), orig = T.mapDecks(G, m.id, {});
+    const cand = T.moves(F, cur.deck).filter(x => !T.legal(m.id, n.key, x.d, Object.assign({}, from, { [n.key]: x.d }), orig, F.kind).bad).map(x => ({ v: Object.assign({}, base.v, { deck: x.d }), why: x.why }));
+    const nn = T.trialNode(n, base.v); G.NODE_MAP_HINT.set(nn, m.id); const sc = G.skirmishCastle(nn), bare = Object.assign({}, n); delete bare.hqHp; G.NODE_MAP_HINT.set(bare, m.id); const own = G.skirmishCastle(bare).hp;
+    [0.85, 0.7, 0.55].map(f => Math.round(sc.hp * f)).filter(h => h >= Math.round(own * 0.33) && h < sc.hp).forEach(h => cand.push({ v: Object.assign({}, base.v, { hqHp: Math.round(h / G.BRAMBLE_SCALE) }), why: `Health ${sc.hp} -> ${h}`, pen: 3 })); if (sc.shield) cand.push({ v: Object.assign({}, base.v, { shieldOverride: 0 }), why: `Shield ${sc.shield} -> 0`, pen: 1 });
+    const by = (x, y) => x.cost - y.cost; cand.forEach(x => step(x, 0, 16)); let top = cand.sort(by).slice(0, 12); top.forEach(x => step(x, 16, 48)); top = top.sort(by).slice(0, 4); top.forEach(x => step(x, 48, 100)); const best = top.sort(by)[0]; if (!best || best.cost > base.cost - 3) { cur.stuck = best && `${best.why}: ${JSON.stringify(best.p)}`; break; }
+    base = { v: best.v, p: best.p, cost: best.cost }; Object.assign(cur, { deck: best.v.deck, shieldOverride: best.v.shieldOverride, hqHp: best.v.hqHp, a: best.p, cost: best.cost, why: cur.why + (cur.why ? '; ' : '') + best.why }); save(k, cur); }
+  save(k, cur); console.log(`${code} t ${t} want ${(0.6 * t).toFixed(0)} own Health floor used; start ${JSON.stringify(cur.start)} -> ${JSON.stringify(cur.a)} cost ${cur.cost.toFixed(1)} | ${cur.why || '-'}${cur.stuck ? ' [stuck ' + cur.stuck + ']' : ''}`); });

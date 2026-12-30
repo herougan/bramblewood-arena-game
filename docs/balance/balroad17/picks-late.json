@@ -1,0 +1,273 @@
+{
+ "m3:19-3": {
+  "code": "39-3",
+  "map": "m3",
+  "key": "19-3",
+  "deck0": {
+   "quillback-elder": 1,
+   "pinecone-sapper": 5,
+   "geode-scorpion": 3,
+   "glacier-yak": 2,
+   "armadillo-guard": 1,
+   "magma-titan": 2
+  },
+  "deck": {
+   "quillback-elder": 1,
+   "pinecone-sapper": 5,
+   "geode-scorpion": 3,
+   "glacier-yak": 2,
+   "armadillo-guard": 1,
+   "marsh-gas-toad": 2
+  },
+  "target": 47,
+  "lo": 39,
+  "hi": 55,
+  "a0": 80,
+  "why": "magma-titan -2 / marsh-gas-toad +2",
+  "round": 1,
+  "start": 77,
+  "a": 50,
+  "done": true
+ },
+ "mfj:72-5": {
+  "code": "37-5",
+  "map": "mfj",
+  "key": "72-5",
+  "deck0": {
+   "bowhead-whale": 1,
+   "beluga": 3,
+   "snow-ermine": 4,
+   "ice-crawler": 4,
+   "old-sturgeon": 4
+  },
+  "deck": {
+   "bowhead-whale": 1,
+   "beluga": 3,
+   "snow-ermine": 4,
+   "old-sturgeon": 4,
+   "glasswing-moth": 4
+  },
+  "target": 40.5,
+  "lo": 32.5,
+  "hi": 48.5,
+  "a0": 72.5,
+  "why": "ice-crawler -4 / glasswing-moth +4",
+  "round": 1,
+  "start": 73,
+  "a": 37,
+  "done": true
+ },
+ "m21:21-4": {
+  "code": "38-4",
+  "map": "m21",
+  "key": "21-4",
+  "deck0": {
+   "glacier-yak": 4,
+   "himalayan-jumping-spider": 2,
+   "mountain-goat-climber": 4,
+   "scree-goat": 1,
+   "snowcock": 5,
+   "frost-thistle-lynx": 1,
+   "peak-condor": 3
+  },
+  "deck": {
+   "glacier-yak": 4,
+   "himalayan-jumping-spider": 2,
+   "mountain-goat-climber": 4,
+   "snowcock": 5,
+   "frost-thistle-lynx": 1,
+   "alpine-marmot": 4
+  },
+  "target": 40.2,
+  "lo": 32.2,
+  "hi": 48.2,
+  "a0": 63.8,
+  "why": "scree-goat -1 / alpine-marmot +1; peak-condor -3 / alpine-marmot +3",
+  "round": 2,
+  "start": 66,
+  "a": 43,
+  "done": true
+ },
+ "mfj:72-7": {
+  "code": "37-7",
+  "map": "mfj",
+  "key": "72-7",
+  "deck0": {
+   "bowhead-whale": 2,
+   "glasswing-moth": 5,
+   "ice-crawler": 4,
+   "snow-ermine": 4,
+   "glacier-wolf-pack": 4,
+   "walrus-icebreaker": 1
+  },
+  "deck": {
+   "bowhead-whale": 2,
+   "glasswing-moth": 5,
+   "ice-crawler": 4,
+   "snow-ermine": 4,
+   "glacier-wolf-pack": 4,
+   "walrus-icebreaker": 1
+  },
+  "target": 21.3,
+  "lo": 13.3,
+  "hi": 29.3,
+  "a0": 52.5,
+  "why": "",
+  "round": 1,
+  "start": 51,
+  "a": 51,
+  "stuck": "best of 5: 51 walrus-icebreaker -1 / mammoth-fossil +1",
+  "done": true
+ },
+ "m11:20-7": {
+  "code": "40-7",
+  "map": "m11",
+  "key": "20-7",
+  "deck0": {
+   "ash-cloud-condor": 3,
+   "barrow-leech-bat": 1,
+   "rockslide-ram": 3,
+   "carrion-beetle": 2,
+   "scree-goat": 1,
+   "snow-owl-sentinel": 1,
+   "stalactite-golem": 2
+  },
+  "deck": {
+   "ash-cloud-condor": 3,
+   "barrow-leech-bat": 1,
+   "rockslide-ram": 3,
+   "carrion-beetle": 2,
+   "scree-goat": 1,
+   "snow-owl-sentinel": 1,
+   "basalt-boar": 2
+  },
+  "target": 34.5,
+  "lo": 26.5,
+  "hi": 42.5,
+  "a0": 56.3,
+  "why": "stalactite-golem -2 / basalt-boar +2",
+  "round": 1,
+  "start": 54,
+  "a": 34,
+  "done": true
+ },
+ "m11:20-2": {
+  "code": "40-2",
+  "map": "m11",
+  "key": "20-2",
+  "deck0": {
+   "deep-cave-troll": 4,
+   "basalt-boar": 5,
+   "dhole-matriarch": 1,
+   "alpha-howler": 2,
+   "obsidian-scorpion": 1,
+   "bogfire-newt": 4
+  },
+  "deck": {
+   "deep-cave-troll": 4,
+   "basalt-boar": 5,
+   "dhole-matriarch": 1,
+   "obsidian-scorpion": 1,
+   "bogfire-newt": 4,
+   "cataphract-destrier": 2
+  },
+  "target": 50.9,
+  "lo": 42.9,
+  "hi": 58.9,
+  "a0": 72.5,
+  "why": "alpha-howler -2 / cataphract-destrier +2",
+  "round": 1,
+  "start": 70,
+  "a": 51,
+  "done": true
+ },
+ "m3:m3-c1": {
+  "code": "39-7",
+  "map": "m3",
+  "key": "m3-c1",
+  "deck0": {
+   "grindstone-boar": 2,
+   "basalt-boar": 1,
+   "marsh-gas-toad": 4,
+   "geode-scorpion": 3,
+   "caldera-snow-leopard": 2,
+   "ember-wisp": 2
+  },
+  "deck": {
+   "grindstone-boar": 2,
+   "basalt-boar": 1,
+   "marsh-gas-toad": 4,
+   "caldera-snow-leopard": 2,
+   "ember-wisp": 2,
+   "geode-scorpion": 3
+  },
+  "target": 32.5,
+  "lo": 24.5,
+  "hi": 40.5,
+  "a0": 53.8,
+  "why": "geode-scorpion -3 / cinder-hornet +3; cinder-hornet -3 / geode-scorpion +3",
+  "round": 3,
+  "start": 53,
+  "a": 41,
+  "stuck": "best of 49: 41 grindstone-boar -1 / basalt-boar +1",
+  "done": true
+ },
+ "m11:20-1": {
+  "code": "40-1",
+  "map": "m11",
+  "key": "20-1",
+  "deck0": {
+   "deep-cave-troll": 5,
+   "fire-chaser-beetle": 4,
+   "mountain-hare": 4,
+   "salamander-pyromancer": 1,
+   "berserker-boar": 1,
+   "scree-goat": 1
+  },
+  "deck": {
+   "deep-cave-troll": 5,
+   "fire-chaser-beetle": 4,
+   "mountain-hare": 4,
+   "salamander-pyromancer": 1,
+   "ember-revenant": 1,
+   "snow-owl-sentinel": 1
+  },
+  "target": 54.2,
+  "lo": 46.2,
+  "hi": 62.2,
+  "a0": 72.5,
+  "why": "berserker-boar -1 / ember-revenant +1; scree-goat -1 / snow-owl-sentinel +1",
+  "round": 2,
+  "start": 72,
+  "a": 56,
+  "done": true
+ },
+ "m21:21-2": {
+  "code": "38-2",
+  "map": "m21",
+  "key": "21-2",
+  "deck0": {
+   "alpine-swift": 4,
+   "bar-headed-goose-leader": 4,
+   "glacier-yak": 5,
+   "snowcock": 5,
+   "alpine-avalanche": 1
+  },
+  "deck": {
+   "alpine-swift": 4,
+   "bar-headed-goose-leader": 4,
+   "glacier-yak": 5,
+   "snowcock": 5,
+   "alpine-avalanche": 1
+  },
+  "target": 52.9,
+  "lo": 44.9,
+  "hi": 60.9,
+  "a0": 72.5,
+  "why": "Shield 0 -> 38 (rule 38)",
+  "round": 1,
+  "start": 72,
+  "a": 54,
+  "shieldOverride": 38
+ }
+}
