@@ -80,7 +80,7 @@ async function browser(){
       ok(l && /caged/.test(l.text) && /bn-warn/.test(l.cls) && l.count === 1, `${w}: the warning follows (${l && l.text})`);
       ok(l && l.units === 0 && l.btns === 0, `${w}: the warning covers nothing (${l && l.units}/${l && l.btns})`);
       // a meta notice during a fight still uses the bottom toast
-      await pg.evaluate("showToast('Saved to the cloud.', 'ok'); 1"); await pg.waitForTimeout(200);
+      await pg.evaluate("document.querySelectorAll('.coach-tip').forEach(e=> e.remove()); showToast('Saved to the cloud.', 'ok'); 1"); /* 2026-12-30: an ordinary toast waits for a guide tip (CRIT2-5), and this test only hides the tips */ await pg.waitForTimeout(200);
       ok(await pg.evaluate("[...document.querySelectorAll('#toastHost .toast')].some(t=> /Saved to the cloud/.test(t.textContent)) && !/Saved to the cloud/.test(document.getElementById('battleNoticeHost').textContent)"), `${w}: a meta toast keeps #toastHost`);
       // it empties by itself, and a fight's end clears it
       await pg.waitForTimeout(2600);

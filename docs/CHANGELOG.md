@@ -1,5 +1,5 @@
 ## 2026-12-30 Release check fixes
-- The sign-in banner's two buttons stack on a phone where they do not fit side by side (German, Tamil).
+- The sign-in banner's two buttons sit side by side on a phone, and stack in a language whose words are too long.
 - "Faster play opens when you win a fight on Map 1" (was "a skirmish"), in 12 languages.
 - Tests: 10 pins moved to FIRSTHOUR1's free second try, SKILLS2's folded actions and MAPCARDS3's pills; the reference check skips the beginner deck; the Lab entry of the removed "next map" trail is gone; 11 playtest pictures are WebP.
 

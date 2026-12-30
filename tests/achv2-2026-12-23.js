@@ -43,7 +43,7 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
       await pg.evaluate(()=> switchTab('achievements')); await pg.waitForTimeout(300);
       await pg.click('[data-achv-filter="done"]'); ok(await pg.evaluate(()=> document.querySelectorAll('.achv-tile').length === 0 && !!document.querySelector('.achv-empty')), `${w}: claimed filter, empty message`);
       // smaller bars, same targets
-      const bar = await pg.evaluate(()=>({nav: document.getElementById('nav3Tabs').getBoundingClientRect(), btn: Math.min(...[...document.querySelectorAll('#nav3Tabs button')].filter(e=> e.getClientRects().length).map(e=> e.getBoundingClientRect().height)),
+      await pg.evaluate(()=> document.body.classList.add('res-energy')); /* 2026-12-30: NAVMAP2 shows Energy only where it is spent; this checks the pill's size */ const bar = await pg.evaluate(()=>({nav: document.getElementById('nav3Tabs').getBoundingClientRect(), btn: Math.min(...[...document.querySelectorAll('#nav3Tabs button')].filter(e=> e.getClientRects().length).map(e=> e.getBoundingClientRect().height)),
         top: document.querySelector('.topbar .energy-pill').getBoundingClientRect().height}));
       if(w === 390) ok(bar.nav.height <= 51 && bar.btn >= 44 && bar.top >= 43.5, `390: bottom bar ${bar.nav.height}, targets ${bar.btn} / ${bar.top}`);
       // PLAYRAIL1
