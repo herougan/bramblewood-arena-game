@@ -145,6 +145,7 @@ function skirmishCode(mapId, nodeKey){
   return `${n}-${k}`;
 }
 function hslToRgb(h, s, l){ s /= 100; l /= 100; const k = n=> (n + h/30) % 12, a = s * Math.min(l, 1 - l), f = n=> l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))); return [255*f(0), 255*f(8), 255*f(4)]; }
+function ovrSince(rows){ rows.forEach(r=>{ if(r && r.updated_at && r.updated_at > cloudOverridesSince) cloudOverridesSince = r.updated_at; }); }
 function mapLayoutFileOf(mapId){ return ((MAP_LAYOUTS_BASE || {}).maps || {})[mapId] || null; }
 function battleMusicVolume(){ return musicLevel(BATTLE_MUSIC_KEY, 0.6); }
 function pl2ResultsPhase(){ try{ const m = typeof matchState !== 'undefined' ? matchState : null, tab = typeof currentTab !== 'undefined' ? currentTab : null;
@@ -259,8 +260,12 @@ function renderEditorInner(){ return ensureGroup("admin").then(()=> renderEditor
 function eng39KindOf(){ return ensureGroup("admin").then(()=> eng39KindOf.apply(this, arguments)); }
 function eng39KindSelectHTML(){ return ensureGroup("admin").then(()=> eng39KindSelectHTML.apply(this, arguments)); }
 function conquestNodeBeaten(progress, mapId, key){ const id = conquestNodeId(mapId, key); return !!(progress && progress.clearedAt && progress.clearedAt[id] && (progress.completed||[]).includes(id)); }
+function cloudMe(uid, cols){ return sbClient.from('profiles').update({last_seen_at: new Date().toISOString()}).eq('id', uid).eq('invites.status', 'pending').gte('invites.created_at', cloudSince()).select(cols).maybeSingle(); }
+function cloudAnswer(k, uid){ const c = cloudAsked, p = c && c.uid === uid && Date.now() - c.at < 20000 && c[k]; if(!p) return CLOUD_ASK[k](uid); c[k] = null; return p; }
 function nameLongEnough(name){ return Array.from(String(name || '').trim()).length >= NAME_MIN_LEN; }
 function cloudAnonRefusedRecently(){ try{ const t = +localStorage.getItem(CLOUD_ANON_REFUSED_KEY); return t > 0 && Date.now() - t < 864e5 && Date.now() >= t; }catch(e){ return false; } }
+function walletRow(cur){ const o = {}; ['gold', 'gems', 'dust', 'metal', 'raid_points', 'blossoms', 'raid_shards'].forEach(k=>{ if(cur[k] != null) o[k] = cur[k]; }); return o; }
+function walletFresh(){ if(Math.abs(Date.now() - walletSeenAt) < 60000 || !walletRec(cloudUserId) || cloudCurPushInFlight || cloudLooking) return; if(cloudJoined) cloudLook(10000); else { walletSeenAt = Date.now(); walletRead(); } }
 function net1Stable(v){ return Array.isArray(v) ? '[' + v.map(net1Stable).join(',') + ']' : v && typeof v === 'object' ? '{' + Object.keys(v).sort().map(k=> JSON.stringify(k) + ':' + net1Stable(v[k])).join(',') + '}' : JSON.stringify(v === undefined ? null : v); }
 function net1CardSeed(rows){ const m = net1CardSent(); m.clear(); (rows || []).forEach(r=>{ if(r && r.card_id) m.set(r.card_id, net1CardRowKey(r)); }); }
 function sync2BaseHold(rows, whole, uid){
@@ -287,7 +292,7 @@ function deckSyncPull(reason){
       if(deckSyncInFlight) await deckSyncInFlight;
       deckSyncMerging = true;
       const uid = cloudUserId;
-      const { data, error } = await sbClient.from('player_decks').select('*').eq('profile_id', uid);
+      const { data, error } = await (reason === 'load' ? cloudAnswer('decks', uid) : CLOUD_ASK.decks(uid));
       if(error || !Array.isArray(data) || uid !== cloudUserId){ setDeckSyncState('offline'); deckSyncRetrySoon(); return false; }
       if(data.length){ const r0 = data[0]; if(!('looks' in r0)) cloudDeckCols.looks = false; if(!('deleted_at' in r0)) cloudDeckCols.deleted_at = false; }
       const before = getActiveDeck(), beforeHash = before ? deckContentHash(before) : '';
@@ -495,12 +500,14 @@ function progressScore(snap){
   const xp = j('bramblewood_player_xp_v1'); if(xp && typeof xp.xp === 'number' && xp.xp > 0) s += Math.floor(xp.xp / 50);
   return s;
 }
-function sf1ProgressMarkOf(uid){ try{ const v = JSON.parse(localStorage.getItem(SAVEFAST1_PROGRESS_KEY) || 'null'); return v && uid && v.uid === uid && typeof v.at === 'string' && v.at ? v : null; }catch(e){ return null; } }
+function sf1ProgressMarkOf(uid, any){ let v = null; try{ v = JSON.parse(localStorage.getItem(SAVEFAST1_PROGRESS_KEY) || 'null'); }catch(e){} v = v || sf1Mem;
+  return v && uid && v.uid === uid && typeof v.at === 'string' && v.at && (any || (v.k && !(v.x || []).some(n=> PROGRESS_KEYS.includes(n)))) ? v : null; }
 function livePushProgress(force){
   if(!liveCanWrite()) return;
   if(!cloudSyncSettled()){ LiveData.progressPushPending = true; return; }
   const snap = progressSnapshot(), h = snapshotHash(snap);
   if(!force && h===LiveData.progressPushedHash) return;
+  if(Date.now() - sf1Busy < 8000){ sf1Again = true; return; }
   const uid = cloudUserId, score = progressScore(snap), shrinkOk = progressShrinkOk();
   const cloudScore = LiveData.cloudProgress && LiveData.cloudProgress.uid === uid ? LiveData.cloudProgress.score : 0;
   if(!progressPushAllowed(score, cloudScore, shrinkOk)){
@@ -512,33 +519,8 @@ function livePushProgress(force){
   LiveData.progressPushedHash = h;
   const now = Date.now(); LiveData.progressPushAt = now;
   try{ localStorage.setItem(PROGRESS_LOCAL_AT_KEY, String(now)); }catch(e){}
-  const mk = Object.keys(PROGRESS_MERGE_KEYS), forget = ()=>{ if(LiveData.progressPushedHash===h) LiveData.progressPushedHash = null; };
-  const at = new Date(now).toISOString(), sf1 = typeof sf1ProgressMark === 'function';
-  const landed = (sent, hs)=>{ if(!sf1 || uid !== cloudUserId) return; if(shrinkOk){ sf1ProgressMark(null); return; } sf1ProgressMark(uid, at, score, hs); LiveData.progressCloudBlob = {uid, at, data: sent}; };
-  const full = ()=> (mk.length ? sbClient.from('player_progress').select(mk.map((k, i)=> 'm' + i + ':data->>' + k).join(',')).eq('profile_id', uid).maybeSingle() : Promise.resolve({data: null}))
-    .then(({data: row, error: rerr})=>{
-      if(rerr){ if(liveTableMissing(rerr)) LiveData.available = false; forget(); return; }
-      if(row) progressUnionCloud(mk.reduce((o, k, i)=>{ o[k] = row['m' + i]; return o; }, {}));
-      const snap2 = progressSnapshot(), h2 = snapshotHash(snap2); if(LiveData.progressPushedHash===h) LiveData.progressPushedHash = h2;
-      sbClient.from('player_progress').upsert({profile_id: uid, data: (shrinkOk && score < cloudScore) ? Object.assign({}, snap2, {bw_progress_shrink_ok: '1'}) : snap2, updated_at: at})
-        .then(({error})=>{ if(liveTableMissing(error)) LiveData.available = false; else if(error && LiveData.progressPushedHash===h2) LiveData.progressPushedHash = null;
-            if(!error && uid === cloudUserId){ LiveData.cloudProgress = {uid, score}; landed(snap2, h2); if(shrinkOk) try{ localStorage.removeItem(PROGRESS_SHRINK_OK_KEY); }catch(e){} } },
-          ()=>{ if(LiveData.progressPushedHash===h2) LiveData.progressPushedHash = null; });
-    }, forget);
-  const mark = sf1 && !shrinkOk ? sf1ProgressMarkOf(uid) : null;
-  if(!mark){ full(); return; }
-  const cb = LiveData.progressCloudBlob, base = cb && cb.uid === uid && cb.at === mark.at ? cb.data : null;
-  const send = useDelta=>{ const d = useDelta ? sf1ProgressDelta(base, snap) : null;
-    return (d ? sbClient.rpc('progress_patch_v2', {p_set: d.set, p_unset: d.unset, p_expect: mark.at, p_at: at})
-      : sbClient.from('player_progress').update({data: snap, updated_at: at}).eq('profile_id', uid).eq('updated_at', mark.at).select('updated_at'))
-      .then(({data: res, error})=>{
-        if(error){ if(d && rpcMissing(error)){ sf1PatchMissing = true; return send(false); } if(liveTableMissing(error)) LiveData.available = false; forget(); return; }
-        const stamp = d ? (typeof res === 'string' ? res : null) : (Array.isArray(res) && res[0] ? res[0].updated_at : null);
-        if(stamp && Date.parse(stamp) === now){ LiveData.cloudProgress = {uid, score}; landed(snap, h); return; }
-        sf1ProgressMark(null);
-        if(stamp) forget(); else return full();
-      }, forget); };
-  try{ send(!sf1PatchMissing && !!base); }catch(e){ full(); }
+  const forget = ok=>{ if(ok !== true) LiveData.progressPushedHash = null; sf1Busy = 0; if(sf1Again){ sf1Again = false; livePushProgress(false); } };
+  sf1Busy = now; sf1ProgressSend(uid, snap, h, now, shrinkOk).then(forget, forget);
 }
 function storyClearDock(){ if(loadTutorialDone() && loadTutorial2Done()){ dialogueEpoch++; try{ if(dialogueAdvance) dialogueAdvance(false); }catch(e){} const dl = document.querySelector('#dialogueDock .dlg-lines'); if(dl) dl.replaceChildren(); } }
 function stackSync(){ try{
@@ -1021,8 +1003,7 @@ function healMapProgress(){
     return far;
   }catch(e){ return null; }
 }
-function rememberLastMap(mapId, nodeKey, pick){ try{ const v = JSON.stringify({map: mapId, node: nodeKey || null}); if(localStorage.getItem(LAST_MAP_KEY) === v) return; localStorage.setItem(LAST_MAP_KEY, v);
-  if(pick){ clearTimeout(lastMapPushT); lastMapPushT = setTimeout(()=>{ try{ livePushProgress(false); }catch(e){} }, 2000); } }catch(e){} }
+function rememberLastMap(mapId, nodeKey){ try{ const v = JSON.stringify({map: mapId, node: nodeKey || null}); if(localStorage.getItem(LAST_MAP_KEY) !== v) localStorage.setItem(LAST_MAP_KEY, v); }catch(e){} }
 function resumeLastMap(){
   if(mapResumeTried) return false; mapResumeTried = true;
   try{
@@ -1192,47 +1173,8 @@ function mapBossNode(map){
 }
 function mapUsesSheet(map, node){ return !!node && !adminModeEnabled && conquestDetailsKey !== node.key && !node.pro && !node.virtual && node.kind !== 'tutorial' && !map.endless && !map.tower && !isDailyDungeonMap(map) && !node.skirm && !c13NodeIsAdminTest(map.id); }
 function allRaidDefs(){ const base = RAID_DEFS_BASE.map(d=>{ const e0 = raidDefEdits[d.id]; if(!e0) return d; const e = raidEditScaled(e0, d); const add = RAID_NEW_KEYS.filter(k=> !(k in e) && (k in d)).concat(e.roundsV >= 2 ? [] : Object.keys(RAID_RETIRED_VALUES).filter(k=> e[k] === RAID_RETIRED_VALUES[k] && (k in d) && d[k] !== e[k])); return add.length ? Object.assign({}, e, Object.fromEntries(add.map(k=> [k, d[k]]))) : e; }); Object.keys(raidDefEdits).forEach(id=>{ if(!RAID_DEFS_BASE.some(d=> d.id===id)) base.push(raidEditScaled(raidDefEdits[id], null)); }); return base; }
-async function liveRefreshRaidParts(raidId, cycle){
-  if(!sbClient || LiveData.available===false) return false;
-  const key = raidId+':'+cycle, cur = liveRaidParts[key];
-  if(cur && Date.now() - cur.at < 60*1000) return false;
-  liveRaidParts[key] = Object.assign({}, cur || {}, {at: Date.now(), rows: cur ? cur.rows : []});
-  try{
-    const inst = myRaidInstance({id: raidId}, cycle), data = []; let error = null;
-    const since = net1RaidSince(cur, inst, Date.now());
-    for(let from = 0; from < RAID_LIVE_MAX_ROWS; from += RAID_LIVE_PAGE){
-      let q = sbClient.from('raid_week_attempts').select('id, boss_id, owner_id, display_name, damage, fought_at').eq('cycle', cycle);
-      q = inst > 1 ? q.like('boss_id', raidId + ':%@' + inst) : q.like('boss_id', raidId + ':%').not('boss_id', 'like', '%@%');
-      if(since) q = q.gte('fought_at', since);
-      const res = await q.order('fought_at', {ascending:true}).order('id', {ascending:true}).range(from, from + RAID_LIVE_PAGE - 1);
-      if(res.error){ error = res.error; break; } (res.data || []).forEach(r=> data.push(r)); if(!res.data || res.data.length < RAID_LIVE_PAGE) break;
-    }
-    if(error && !data.length){ if(liveTableMissing(error)) LiveData.available = false; if(!cur || !cur.full){ liveRaidParts[key].failed = (Number(liveRaidParts[key].failed) || 0) + 1; return true; } return false; }
-    LiveData.available = true;
-    const got = (data||[]).map(r=>{ const k = RaidM.parsePartKey(r.boss_id); return {raidId, part: k.part, instance: k.instance, cycle, owner: r.owner_id, name: r.display_name, contribution: r.damage, at: Date.parse(r.fought_at)||0, live:true, sid: r.id}; });
-    const rows = since ? net1RaidMerge(cur.rows, got) : got;
-    liveRaidParts[key] = {at: Date.now(), rows, inst, full: since ? cur.full : Date.now(), maxAt: rows.reduce((m, r)=> r.sid && r.at > m ? r.at : m, 0)};
-    try{ await Promise.all([liveRefreshRaidRestarts(raidId, cycle), liveRaidInstance({id: raidId}, cycle, false)]); }catch(e){}
-    if(myRaidInstance({id: raidId}, cycle) !== inst) liveRaidParts[key].at = 0;
-    return true;
-  }catch(e){ if(!cur || !cur.full){ liveRaidParts[key].failed = (Number(liveRaidParts[key].failed) || 0) + 1; return true; } return false; }
-}
 function raidInstanceMap(){ try{ return JSON.parse(localStorage.getItem(RAID_INSTANCE_KEY) || '{}') || {}; }catch(e){ return {}; } }
 function myRaidInstance(def, cycle){ const n = raidInstanceMap()[def.id + ':' + cycle] | 0; return n > 1 ? n : 1; }
-async function checkWorldEvents(){
-  try{ if(typeof sbClient === 'undefined' || !sbClient) return;
-    let last = 0; try{ last = Number(localStorage.getItem(WORLD_EVENTS_SEEN_KEY)) || 0; }catch(e){}
-    let q = sbClient.from('world_events').select('id,kind,title,body,created_at,expires_at').order('id', {ascending:true}).limit(10);
-    q = last ? q.gt('id', last) : q.gt('created_at', new Date(Math.floor((Date.now() - 24*3600*1000) / 3600e3) * 3600e3).toISOString());
-    const { data, error } = await q; if(error || !data) return;
-    let delay = 0;
-    data.forEach(ev=>{ last = Math.max(last, ev.id);
-      if(ev.expires_at && Date.parse(ev.expires_at) < Date.now()) return;
-      const ico = ev.kind === 'gm' ? '📣' : '🌍', txt = `${ico} ${ev.title}${ev.body ? ' ' + ev.body : ''}`;
-      setTimeout(()=>{ try{ showToast(txt, 'ok'); }catch(e){} }, delay); delay += 3200; });
-    try{ localStorage.setItem(WORLD_EVENTS_SEEN_KEY, String(last)); }catch(e){}
-  }catch(e){}
-}
 function openRaidEditor(){ return ensureGroup("admin").then(()=> openRaidEditor.apply(this, arguments)); }
 function raidBossBR(def, f, b){
   const defs = Object.assign({}, getCardDefs(), (b && b.overlay) || {}), cfg = (b && b.cfg) || {}, deck = cfg.deck || (f && f.deck) || {};
@@ -1363,6 +1305,7 @@ function packsetOpen(){ return ensureGroup("admin").then(()=> packsetOpen.apply(
 function packsetRowsHTML(){ return ensureGroup("admin").then(()=> packsetRowsHTML.apply(this, arguments)); }
 function renderAdmin(){ return ensureGroup("admin").then(()=> renderAdmin.apply(this, arguments)); }
 async function loadRaidBosses(){
+  if(!ONLINE_RAID_VISIBLE) return;
   if(!sbClient) { setTimeout(()=>{ if(sbClient) loadRaidBosses(); }, 1500); return; }
   try{
     const { data, error } = await sbClient.from('raid_bosses').select('*').eq('active', true).order('strength', {ascending:true});
@@ -2724,20 +2667,6 @@ function nav3Sync(){
   document.querySelectorAll('.pb-shortcuts').forEach(n=>{ n.classList.toggle('n3-empty', L === 'A' && [...n.children].every(b=> ['arenaNavBtnPlay', 'forgeNavBtnPlay'].includes(b.id))); });
 }
 function nestState(){ try{ const n = JSON.parse(localStorage.getItem(NEST_KEY)||'{}'); return {nurse: n.nurse || null, eggs: Array.isArray(n.eggs) ? n.eggs : [], built: Number.isFinite(n.built) ? n.built : undefined, ground: n.ground}; }catch(e){ return {nurse:null, eggs:[]}; } }
-function packCardPool(defs, pool, exact, gated){
-  defs = defs || getCardDefs();
-  if(pool === 97) return [...new Set([1, 2, 3, 4, 5, 98].flatMap(n=> packCardPool(defs, n, exact, gated)))];
-  const ok = pool === 'basic' ? new Set(BASIC_PACK_TIERS) : (pool===1 && !exact) ? new Set(BASIC_PACK_POOLS) : null;
-  const early = gated && !pitchingUnlocked() && !adminModeEnabled;
-  const reach = !gated || adminModeEnabled ? Infinity : (()=>{ try{ return trackMapReached(); }catch(e){ return 0; } })();
-  return Object.keys(defs).filter(id=>{ const d = defs[id]; if(d.derivedFrom || /@(lv|p)\d/.test(id)) return false;   if(d.token || d.test || isUnattainable(d) || isEasterEgg(d)   || hofBlocked(d, defs) || (SPELLS_SHELVED && d.cardType === 'spell') || isEquipmentDef(d)) return false; if(early && (d.cost||0) > 0) return false; if(!packCardReached(d, reach)) return false; const n = packPoolOf(d); return n && (!pool || (ok ? ok.has(n) : n === pool)); });
-}
-function packCardReached(d, reach){
-  if(reach === Infinity) return true;
-  const s = cardSourceOf(d); if(!basicPackTierOf(d) && (s.kind !== 'pack' || Number(s.tier) === 11)) return true;
-  { const f = cardFirstMapList(d), pt = f ? null : basicPackTierOf(d); if(f ? reach < f.n : pt && reach < (PACK_TIER_FROM_MAP[pt] != null ? PACK_TIER_FROM_MAP[pt] : packMapRange(pt)[0])) return false; }
-  return rarityRevealedForPlayer(d.rarity, reach);
-}
 function packGlint(){ return ensureGroup("pack").then(()=> packGlint.apply(this, arguments)); }
 function factionReward(rnd){
   const st = loadFactionPool(), id = faction2OwnDraw(st, rnd); if(!id) return null; saveFactionPool(st);
@@ -2794,7 +2723,13 @@ async function socialInit(){
   }
   Social.checked = true;
   await socialRefresh();
-  try{
+  if((cloudAsked && cloudAsked.invites) || socialBuckets().friends.length) socialLoadInvites();
+  Social.heartbeat = bwLoop(()=>{ if(Date.now() - cloudLookAt < 235000) return; cloudLook(); if(currentTab==='friends') net1RefreshFriendsSeen(); }, 30000);
+  cloudLook(60000);
+}
+function socialLive(){
+  if(!Social.ready || !sbClient || !isSignedIn() || !(Social.rows.length || currentTab === 'friends')) return;
+  if(!Social.friendSub) try{
     Social.friendSub = sbClient.channel('bw-me-'+cloudUserId)
       .on('postgres_changes', {event:'*', schema:'public', table:'friendships', filter:`addressee_id=eq.${cloudUserId}`}, p=>{ socialRefresh().then(()=>{ if(p.eventType==='INSERT' && p.new && p.new.status==='pending') showToast(TX('toast.new-friend-request-open-friends-to')); }); })
       .on('postgres_changes', {event:'*', schema:'public', table:'friendships', filter:`requester_id=eq.${cloudUserId}`}, p=>{ socialRefresh().then(()=>{ if(p.eventType==='UPDATE' && p.new && p.new.status==='accepted') showToast(TX('toast.friend-request-accepted'), 'ok'); }); })
@@ -2803,12 +2738,7 @@ async function socialInit(){
       .on('postgres_changes', {event:'UPDATE', schema:'public', table:'match_invites', filter:`from_id=eq.${cloudUserId}`}, p=> onMyInviteUpdated(p.new))
       .subscribe();
   }catch(e){}
-  socialLoadInvites();
-  try{ gdListenInvites(); }catch(e){}
-  const beat = ()=>{ if(!sbClient || !cloudUserId || document.hidden) return; Social.beatAt = Date.now();
-    sbClient.from('profiles').update({last_seen_at: new Date().toISOString()}).eq('id', cloudUserId).then(()=>{}, ()=>{});
-    if(currentTab==='friends') net1RefreshFriendsSeen(); };
-  Social.beat = beat; beat(); Social.heartbeat = bwLoop(beat, 120000);
+  if(socialBuckets().friends.length) try{ gdListenInvites(); }catch(e){}
 }
 function refreshFriendsBadge(){
   const n = socialBuckets().incoming.length + Social.incomingInvites.length;
@@ -2817,14 +2747,14 @@ function refreshFriendsBadge(){
 }
 async function socialLoadInvites(){
   if(!Social.ready) return;
-  const since = new Date(Date.now() - 15*60000).toISOString();
-  const { data } = await sbClient.from('match_invites').select('*').eq('to_id', cloudUserId).eq('status','pending').gte('created_at', since).order('created_at', {ascending:false});
-  Social.incomingInvites = data || [];
+  const { data } = await cloudAnswer('invites', cloudUserId);
+  Social.incomingInvites = cloudGood(data);
   await Registry.users.get(Social.incomingInvites.map(i=>i.from_id));
   refreshFriendsBadge();
   showInviteBanner();
 }
 function switchTab(tab, covered){
+  walletFresh();
   if(tab === 'deck' && matchState && !matchState.over) return;
   if(!covered && !matchState && typeof currentTab !== 'undefined' && currentTab && tab !== currentTab && !(currentTab === 'deck' && deckDirty) && !tutorialGateBlocks(tab) && (tab === 'home' || tab === 'play' || tabOpen(tab))
      && ['shop','nest','codex','deck','stomp','inventory'].includes(tab) && !(tab === 'codex' && codexSubTab === 'forge') && !placeCoverPending){

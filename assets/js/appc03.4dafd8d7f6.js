@@ -159,8 +159,8 @@ function dropCataphractOnReady(id, d){
   const fx = Object.assign({}, e); delete fx.onReadyDamage; if(trs) fx.triggers = trs.filter(t=> !legacyTrig(t));
   return Object.assign({}, d, {effects: fx});
 }
-function net1OvrPlan(cache, list, build, now){
-  if(!cache || cache.build !== build || !cache.rows || typeof cache.rows !== 'object' || !(now - (Number(cache.at) || 0) < NET1_OVR_CACHE_MAX_MS) || !Array.isArray(list)) return null;
+function net1OvrPlan(cache, list, build){
+  if(!cache || cache.build !== build || !cache.rows || typeof cache.rows !== 'object' || !Array.isArray(list)) return null;
   const keep = [], fetch = [];
   list.forEach(r=>{ const c = r && cache.rows[r.id]; if(c && c.updated_at === r.updated_at) keep.push(c); else if(r && typeof r.id === 'string') fetch.push(r.id); });
   return fetch.length > NET1_OVR_DELTA_MAX ? null : {keep, fetch};
@@ -466,7 +466,7 @@ function cardUsageStats(defId){
   let timesPlayed=0, matchesWith=0, winsWith=0, totalWins=0;
   matchHistoryList.forEach(row=>{
     if(row.result==='win') totalWins++;
-    const plays = (row.log||[]).filter(ev=>ev.type==='play' && ev.side===1 && ev.defId===defId);
+    const plays = (row.log||[]).filter(ev=> myPlay(ev) && ev.defId===defId);
     if(plays.length){ timesPlayed += plays.length; matchesWith++; if(row.result==='win') winsWith++; }
   });
   const matchesTotal = matchHistoryList.length;
@@ -991,6 +991,14 @@ function liveRowToGhost(mode, r){
   return mode==='pvp' ? Object.assign(base, {deck: (r.payload||{}).deck || {}, rating: (r.payload||{}).rating, deckLevel: (r.payload||{}).deckLevel, format: (r.payload||{}).format || undefined  }) : Object.assign({}, r.payload||{}, base);
 }
 function expeditionSaveChanged(k){ try{ const f = typeof SYNC3_RELOAD !== 'undefined' && SYNC3_RELOAD[k]; if(f) f(); }catch(e){}   try{ if(typeof BramblewoodRogue !== 'undefined' && k === BramblewoodRogue.KEY && typeof expeditionOnSaveChanged === 'function') expeditionOnSaveChanged(); }catch(e){} }
+function progressReload(){
+  try{ myHero = loadHero(); }catch(e){}
+  try{ myDiscoveredCardIds = new Set(JSON.parse(localStorage.getItem(DISCOVERED_KEY)||'[]')); }catch(e){}
+  mySeenCardIds = null;
+  try{ reloadCardSockets(); myMateria = JSON.parse(localStorage.getItem('bramblewood_materia_v1')||'null'); invalidateCardDefs(); }catch(e){}
+  try{ codexReloadSticky(); }catch(e){}
+  try{ cos2Boot(); }catch(e){}
+}
 function playDialogue(id, opts){
   opts = opts || {};
   const script = dialogueScript(id); if(!script) return Promise.resolve(null);
@@ -1802,6 +1810,16 @@ function gdAutoStep(m){
 }
 function gdPayLineHTML(){ return `<span class="mp1-gd-pay">💰 ${escapeHtml(TX(gdFullPaysLeft() > 0 ? 'ui.mp1-gd-pay-full' : 'ui.mp1-gd-pay-used'))}</span>`; }
 function gdMapId(id){ try{ const d = CoopM && CoopM.DUNGEONS[id || 'hollow']; return mapIdAt(id === 'hollow' || !id ? GD_OPEN_AFTER_MAP : d && d.mapNumber); }catch(e){ return null; } }
+function gdListenInvites(){
+  if(!CoopM || !sbClient || !isSignedIn() || GD.inviteSub) return;
+  try{ GD.inviteSub = sbClient.channel('bw-coop-inv-' + cloudUserId).on('broadcast', {event: 'invite'}, ({payload})=>{
+      const p = payload || {}; let friend = false; try{ friend = socialBuckets().friends.some(f=> f.other.id === p.from); }catch(e){}
+      if(!friend || !gdCodeValid(p.code)) return;
+      GD.invites = [p].concat((GD.invites || []).filter(i=> i.code !== p.code)).slice(0, 5);
+      showToast(TX('ui.ar3-invited', {name: p.name || 'Player'}), 'ok');
+      try{ const body = document.getElementById('playSubBody'); if(body && currentTab === 'play' && playSubTab === 'dungeons' && !matchState) renderDungeonsSubTab(body); }catch(e){}
+    }).subscribe(); }catch(e){}
+}
 function renderDungeonsSubTab(body){
   const progress = loadConquestProgress(), s = loadDungeonTickets(), h = Math.max(1, Math.round(dungeonNextTicketMs() / 3600000));
   const cards = DAILY_DUNGEONS.map(dd=>{
@@ -2115,22 +2133,24 @@ function fightRewardBegin(m, isFirstClear){
 }
 function fightGrant(m, kind, amount){
   if(!(amount > 0)) return;
-  if(m && m.fightReward && !m.fightReward.settled){ m.fightReward.local[kind] = (m.fightReward.local[kind]||0) + amount; return; }
+  if(m && m.fightReward && !m.fightReward.settled){ m.fightReward.local[kind] = (m.fightReward.local[kind]||0) + amount; fightPayNote(m); return; }
   grantCurrency(kind, amount);
 }
 async function settleFightReward(m){
   const fr = m.fightReward; if(!fr || fr.settled) return;
-  let res = null;
+  if(fr.noted && !fightPayRead()[m.fightSession]){ fr.settled = true; return; }
+  let res = null; fr.asked = true;
   try{
-    const { data, error } = await sbClient.rpc('claim_fight_reward', {p_session: m.fightSession});
+    const { data, error } = await walletBooked(()=> sbClient.rpc('claim_fight_reward', {p_session: m.fightSession}), fightPaid);
+    if(error && !error.code) throw error;
     if(error){ if(rpcMissing(error)) fightRewardServerMissing = true; }
     else res = data;
-  }catch(e){}
-  if(fr.settled) return;
+  }catch(e){ if(!fr.noted){ fr.asked = false; fightRewardPayLocal(m); return; }
+    fightPayOwn.delete(m.fightSession); setTimeout(fightPayResume, 30000); return; }
+  fr.asked = false;
   if(!res || !res.decided){ fightRewardPayLocal(m); return; }
-  fr.settled = true; fr.by = 'server'; fr.server = res;
+  fr.settled = true; fr.by = 'server'; fr.server = res; fightPayTake(m.fightSession);
   const paid = {gold: res.paid ? Number(res.gold)||0 : 0, gems: res.paid ? Number(res.gems)||0 : 0, dust: res.paid ? Number(res.dust)||0 : 0, metal: res.paid ? Number(res.metal)||0 : 0};
-  Object.entries(paid).forEach(([k, v])=>{ if(v > 0) grantCurrency(k, v); });
   const loc = fr.local, differs = ['gold','gems','dust','metal'].some(k=> (loc[k]||0) !== paid[k]);
   if(differs){
     if(m.conquestRewardEarned){ m.conquestRewardEarned.gold = paid.gold; m.conquestRewardEarned.dust = paid.dust; }
@@ -4770,10 +4790,7 @@ async function ensureGuildSkillsForRaid(){
   if(guildSkills.status === 'loading' || (guildSkills.status !== 'idle' && Date.now() - guildSkills.at < GUILD_SKILLS_STALE_MS)) return false;
   const before = guildBrambleHpPct();
   try{
-    const { data, error } = await sbClient.from('guild_members').select('guild_id').eq('profile_id', cloudUserId).maybeSingle();
-    if(error) return false;
-    if(!data){ resetGuildSkills(); return guildBrambleHpPct() !== before; }
-    await loadGuildSkills(data.guild_id);
+    if(!await myGuildRead('id,')) resetGuildSkills();
   }catch(e){ return false; }
   return guildBrambleHpPct() !== before;
 }
@@ -4831,7 +4848,8 @@ async function ui17FullReset(){
   if(!adminAllowed()) return false;
   const adminMode = adminModeEnabled;
   let failed = [];
-  if(typeof sbClient !== 'undefined' && sbClient && cloudUserId && isSignedIn()) failed = await ui17CloudReset(sbClient, cloudUserId);
+  try{ await walletIdle(); }catch(e){} const uid = cloudUserId, on = typeof sbClient !== 'undefined' && sbClient && uid && isSignedIn(); cloudSyncSettledUid = null;
+  if(on) failed = await ui17CloudReset(sbClient, uid);
   try{ ui17LocalReset(localStorage, sessionStorage, {adminMode, note: failed.length ? 'fail:' + failed.join(', ') : 'ok'}); }catch(e){ console.error('[Bramblewood] full reset', e); }
   location.reload();
   return true;
@@ -4880,15 +4898,15 @@ async function marketLoad(){
   if(!sbClient){ Market.listings = []; return; }
   Market.loading = true;
   try{
-    if(isSignedIn()) await marketClaimProceeds();
+    const own = isSignedIn() ? marketClaimProceeds().then(()=> sbClient.from('market_listings').select('*').eq('seller_id', cloudUserId).order('created_at', {ascending:false}).limit(60)).catch(error=> ({data: null, error})) : null;
     let q = sbClient.from('market_listings').select('*').eq('status','active');
     q = Market.sort==='new' ? q.order('created_at', {ascending:false}) : q.order('price', {ascending: Market.sort!=='dear'});
     const { data, error } = await q.limit(200); if(error) throw error;
     Market.listings = data || []; Market.error = null;
     await Registry.users.get(Market.listings.map(l=>l.seller_id));
-    if(isSignedIn()){
-      const { data: mine, error: mineErr } = await sbClient.from('market_listings').select('*').eq('seller_id', cloudUserId).order('created_at', {ascending:false}).limit(60);
-      Market.mine = mine || []; Market.mineError = !!mineErr;
+    if(own){
+      const { data: mine, error: mineErr } = await own;
+      Market.mine = mine || []; Market.mineError = !!mineErr; Market.listings = Market.listings.filter(l=> !Market.mine.some(m=> m.id === l.id && m.status !== 'active'));
       marketCopiesBack(Market.mine);
     }
   }catch(err){ Market.listings = []; Market.error = socialErrText(err); }

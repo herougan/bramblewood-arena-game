@@ -78,6 +78,7 @@ function versionBanner(kind, text, btnLabel, onBtn){
   document.body.appendChild(b);
   try{ fxHook('banner', b); }catch(e){}
 }
+function bwSwOn(){ try{ if(bwSwStop || !navigator.serviceWorker || location.protocol !== 'https:' || window.top !== window || (navigator.connection || {}).saveData) return; if(/[?&]nosw\b/.test(location.search)) return bwSwOff(); navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(()=>{}); }catch(e){} }
 function getCardDefs(){
   const res = getCardDefs0();
   try{ const dd = matchState && matchState.engine && matchState.engine.derivedDefs; if(dd) for(const k in dd){ if(res[k] !== dd[k]) res[k] = dd[k];
@@ -233,7 +234,7 @@ async function net1OvrLoadRows(){
   if(cache && cache.build === NET1_OVR_FMT){
     try{
       const { data: list, error } = await sbClient.from('card_overrides').select('id, updated_at');
-      const plan = !error && net1OvrPlan(cache, list, NET1_OVR_FMT, Date.now());
+      const plan = !error && net1OvrPlan(cache, list, NET1_OVR_FMT);
       if(plan){
         let fresh = [];
         if(plan.fetch.length){ const r = await sbClient.from('card_overrides').select(cols).in('id', plan.fetch); if(r.error || !Array.isArray(r.data)) throw r.error || new Error('no rows'); fresh = await net1OvrSnaps(r.data); }
@@ -249,21 +250,19 @@ async function net1OvrLoadRows(){
   net1OvrCacheWrite(rows, Date.now(), false);
   return rows;
 }
+function applyOverridesCopy(){
+  try{ const c = JSON.parse(localStorage.getItem(NET1_OVR_CACHE_KEY) || 'null'); if(!c || c.build !== NET1_OVR_FMT || !c.rows) return; const rows = Object.values(c.rows);
+    rows.forEach(r=>{ try{ applyOverrideRow(r); }catch(e){} }); ovrSince(rows); }catch(e){}
+}
 async function loadCloudCardOverrides(){
   if(!sbClient) return;
   try{
     const data = await net1OvrLoadRows();
-    net1OvrPolledAt = Date.now();
     if(!Array.isArray(data)) return;
-    data.forEach(r=>{ if(r.updated_at && r.updated_at > cloudOverridesSince) cloudOverridesSince = r.updated_at; });
-    data.forEach(r=>{
-      if(typeof r.id==='string' && r.id.startsWith('__cfg:')){ applyCloudCfgRow(r); return; }
-      if(CARD_ID_RENAMED[r.id]) return;
-      cloudOverrideIds.add(r.id);
-      if(r.deleted){ liveDeletes[r.id] = true; liveTombstones[r.id] = {id:r.id, __deleted:true, deletedSnapshot:r.deleted_snapshot, deletedAt:r.updated_at}; delete liveCards[r.id]; }
-      else if(r.data && cloudCardData(r)){ liveCards[r.id] = cloudCardData(r); delete liveDeletes[r.id]; delete liveTombstones[r.id]; }
-    });
-    if(data.some(r=> !String(r.id).startsWith('__cfg:'))) onCardsChanged();
+    net1OvrPolledAt = Date.now(); ovrListed = true;
+    const there = new Set(data.map(r=> r.id)), gone = Object.keys(ovrOnPage).filter(id=> !there.has(id));
+    const kinds = data.filter(r=> ovrOnPage[r.id] !== r.updated_at).map(applyOverrideRow).concat(gone.map(dropOverrideRow)); ovrSince(data);
+    if(kinds.includes('card')) onCardsChanged();
   }catch(e){   }
 }
 function ambienceFlavorForMatch(m){ const id = m && m.conquestNode && m.conquestNode.mapId; return id && MATCH_AMBIENCE_FLAVOR.has(id) ? id : null; }
@@ -661,6 +660,23 @@ function refreshAccountUI(){
     nameInput.value = cloudUserLabel.split(' ')[0].slice(0,24);
   }
 }
+async function cloudLook(gap){
+  const uid = cloudUserId; if(!sbClient || !isSignedIn() || !cloudSyncSettled() || document.hidden || cloudLooking || Math.abs(Date.now() - cloudLookAt) < (gap || 0)) return;
+  cloudLooking = true; cloudLookAt = Date.now();
+  try{
+    const { data: d, error } = cloudJoined ? await cloudMe(uid, CLOUD_LOOK) : {error: {code: 'off'}}; if(uid !== cloudUserId) return;
+    if(cloudCannot(error)){ cloudJoined = false; await Promise.all([sbClient.from('profiles').update({last_seen_at: new Date().toISOString()}).eq('id', uid), deckSyncPull('wake'), walletRead()]); return; }
+    if(error || !d) return;
+    const w = cloudOne(d.wallet), rec = walletRec(uid); if(w && rec && walletAt(w.updated_at) === walletAt(rec.at) && walletSame(rec.b, w)) walletSeenAt = Date.now();
+     else if(w && rec && !cloudCurPushInFlight) walletRead();
+    const seen = deckSyncRead(deckSyncKey(DECK_SYNC_SEEN_KEY)), there = (d.decks || []).filter(x=> !x.deleted_at);
+    if(there.length !== Object.keys(seen).length || there.some(x=> Number(seen[x.id]) !== Date.parse(x.updated_at)) || (d.decks || []).some(x=> x.deleted_at && (myDecks || []).some(m=> m.id === x.id))) deckSyncPull('wake');
+    else if(deckSyncDirty || deckSyncPending(myDecks, seen).length || Object.keys(deckSyncRead(deckSyncKey(DECK_SYNC_TOMBS_KEY))).length) deckSyncFlush();
+    const sig = l=> l.map(x=> x.id + x.status).sort().join(), rows = (d.asked || []).concat(d.got || []);
+    if(Social.ready && sig(rows) !== sig(Social.rows)){ const asks = (d.got || []).some(x=> x.status === 'pending' && !Social.rows.some(y=> y.id === x.id)); await socialRefresh(); if(asks) showToast(TX('toast.new-friend-request-open-friends-to')); }
+    if(cloudGood(d.invites).some(x=> !Social.incomingInvites.some(y=> y.id === x.id))) socialLoadInvites();
+  }catch(e){}finally{ cloudLooking = false; }
+}
 async function applySessionIdentityInner(user){
   if(cloudSyncSettledUid !== user.id) cloudSyncSettledUid = null;
   const uid = user.id;
@@ -671,6 +687,7 @@ async function applySessionIdentityInner(user){
   cloudUserLabel = meta.full_name || meta.name || user.email || null;
   cloudUserAvatar = (typeof (meta.avatar_url || meta.picture)==='string' && /^https:\/\//.test(meta.avatar_url || meta.picture)) ? (meta.avatar_url || meta.picture) : null;
   cloudIsAnonymous = user.is_anonymous === true;
+  if(isSignedIn() && typeof cloudAskAll === 'function') cloudAskAll(uid);
   const { data: existingProfile, error: profileErr } = await (typeof cloudOwnProfile === 'function' ? cloudOwnProfile() : sbClient.from('profiles').select('id, rating, display_name').eq('id', uid).maybeSingle());
   if(cloudUserId !== uid) return;
   if(profileErr){ ui12ScheduleCloudRetry(uid); return; }
@@ -693,20 +710,23 @@ async function applySessionIdentityInner(user){
       const okProgress = await livePullProgress();
       if(cloudUserId !== uid) return;
       if(okState && okProgress){ cloudSyncSettledUid = uid; ui12CloudRetryN = 0; try{ if(LiveData.progressPushPending) livePushProgress(true); }catch(e){}
-        try{ cloudPushCardLevels(); }catch(e){} }
+        try{ cloudPushCurrencies(); cloudPushCardLevels(); }catch(e){}
+        fightPayResume(); }
       else ui12ScheduleCloudRetry(uid);
     }
   }
   if(cloudSyncSettled() && isSignedIn() && fix3SignupPending(uid)){ fix3SetSignupPending(null); try{ livePushProgress(true); }catch(e){} }
-  liveRefreshGhosts('pvp'); liveRefreshGhosts('autobattle');
   try{ if(cloudSyncSettled() && isSignedIn() && !hasChosenName()) setTimeout(()=>{ if(!hasChosenName()) openNamePrompt(); }, 600); }catch(e){}
 }
 function markNameChosen(){ try{ localStorage.setItem(NAME_CHOSEN_KEY, '1'); }catch(e){} }
 function cloudTestOffline(){ try{ return !!navigator.webdriver && !window.__bwAllowCloud; }catch(e){ return false; } }
+function walletPut(v){ walletMem = v; try{ if(v) localStorage.setItem(WALLET_KEY, JSON.stringify(v)); else localStorage.removeItem(WALLET_KEY); }catch(e){ try{ localStorage.removeItem(WALLET_KEY); }catch(e2){} } }
+function walletLeft(g, was, is){ const o = {}; Object.keys(g || {}).forEach(k=>{ o[k] = Math.max(0, (Number(g[k]) || 0) - Math.max(0, (Number(is[k]) || 0) - (Number(was[k]) || 0))); }); return o; }
 function cloudPushCurrencies(){
   if(!sbClient || !isSignedIn() || !cloudSyncSettled()) return;
   if(cloudCurPushQueued) return cloudCurPushQueued;
   const send = ()=>{ cloudCurPushQueued = null; if(!sbClient || !isSignedIn() || !cloudSyncSettled()) return Promise.resolve();
+    walletAdopt();
     const row = { profile_id: cloudUserId, gold: myCurrencies.gold, gems: myCurrencies.gems, dust: myCurrencies.dust, metal: myCurrencies.metal||0, raid_points: myCurrencies.raidPoints||0, raid_points_updated_at: myCurrencies.raidPointsUpdatedAt||new Date().toISOString() };
     if(cloudShardsColumn !== false) row.raid_shards = raidShardsClean(myCurrencies.raidShards);
     if(Date.now() < cloudShardsHoldUntil) delete row.raid_shards;
@@ -715,8 +735,8 @@ function cloudPushCurrencies(){
       if(row.blossoms != null && cloudBlossomsColumnMissing(error)){ cloudBlossomsColumn = false; delete row.blossoms; again = true; }
       else if(row.raid_shards && cloudShardsRefused(error)){ cloudShardsHoldUntil = Date.now() + 600000; delete row.raid_shards; again = true; }
       else if(row.raid_shards && cloudShardsColumnMissing(error)){ cloudShardsColumn = false; delete row.raid_shards; again = true; }
-      if(!again || n > 2) return; return sbClient.from('player_currencies').upsert(row).then(r=>{ const e = r && r.error; if(e) return retry(e, n + 1); }, ()=>{}); };
-    return sbClient.from('player_currencies').upsert(row).then(r=>{ const error = r && r.error;
+      if(!again || n > 2) return; return walletWrite(row).then(r=>{ const e = r && r.error; if(e) return retry(e, n + 1); }, ()=>{}); };
+    return walletWrite(row).then(r=>{ const error = r && r.error;
       if(error) return retry(error, 0);
       if(row.raid_shards) cloudShardsColumn = true; if(row.blossoms != null) cloudBlossomsColumn = true; }, ()=>{}); };
   const p = (cloudCurPushInFlight || Promise.resolve()).then(send);
@@ -890,7 +910,8 @@ async function pollLiveQueue(){
   if(liveQueueing) liveQueuePollTimer = setTimeout(pollLiveQueue, Date.now() - (pollLiveQueue.startedAt || 0) > 30000 ? 4000 : 2200);
 }
 function snapshotHash(d){ return String(hashStr(JSON.stringify(d))); }
-function sf1ProgressMark(uid, at, score, h){ try{ if(uid && at) localStorage.setItem(SAVEFAST1_PROGRESS_KEY, JSON.stringify({uid, at: String(at), score: Number(score) || 0, h: h || ''})); else localStorage.removeItem(SAVEFAST1_PROGRESS_KEY); }catch(e){} }
+function sf1Device(){ let d = null; try{ d = localStorage.getItem(SF1_DEVICE_KEY); }catch(e){} if(!d){ d = sf1DeviceMem = sf1DeviceMem || Math.random().toString(36).slice(2, 8); try{ localStorage.setItem(SF1_DEVICE_KEY, d); }catch(e){} } return d; }
+function sf1ProgressMark(v){ const was = v && v.k && sf1ProgressMarkOf(v.uid, true); if(was && was.k) Object.keys(was.k).forEach(n=>{ if(!(n in v.k) && !PROGRESS_KEYS.includes(n)) v.k[n] = was.k[n]; }); sf1Mem = v; try{ if(v) localStorage.setItem(SAVEFAST1_PROGRESS_KEY, JSON.stringify(v)); else localStorage.removeItem(SAVEFAST1_PROGRESS_KEY); }catch(e){ try{ localStorage.removeItem(SAVEFAST1_PROGRESS_KEY); }catch(e2){} } }
 function progressShrinkOk(){ try{ return localStorage.getItem(PROGRESS_SHRINK_OK_KEY) === '1'; }catch(e){ return false; } }
 function rel3CloseOnTabChange(){
   try{ if(window.StoryUI && StoryUI.dismiss) StoryUI.dismiss('tab'); }catch(e){}
@@ -1357,16 +1378,6 @@ function dungeon2Travel(m){
   el.innerHTML = Array.from({length: n}, (_, i)=> (seams ? `<i class="dg2-seam" style="top:${i * 120 - 480}px"></i>` : '') + (i % 2 ? '' : ['left', 'right'].map(k=> `<b class="dg2-lamp" style="${k}:6px; top:${i * 120 - 420}px">🏮</b>`).join(''))).join('');
   bf.prepend(el); setTimeout(()=> el.remove(), DUNGEON1_BANNER_MS + 100);
 }
-function gdListenInvites(){
-  if(!CoopM || !sbClient || !isSignedIn() || GD.inviteSub) return;
-  try{ GD.inviteSub = sbClient.channel('bw-coop-inv-' + cloudUserId).on('broadcast', {event: 'invite'}, ({payload})=>{
-      const p = payload || {}; let friend = false; try{ friend = socialBuckets().friends.some(f=> f.other.id === p.from); }catch(e){}
-      if(!friend || !gdCodeValid(p.code)) return;
-      GD.invites = [p].concat((GD.invites || []).filter(i=> i.code !== p.code)).slice(0, 5);
-      showToast(TX('ui.ar3-invited', {name: p.name || 'Player'}), 'ok');
-      try{ const body = document.getElementById('playSubBody'); if(body && currentTab === 'play' && playSubTab === 'dungeons' && !matchState) renderDungeonsSubTab(body); }catch(e){}
-    }).subscribe(); }catch(e){}
-}
 function freeRetryLost(){ try{ return JSON.parse(localStorage.getItem(FREE_RETRY_KEY) || '[]'); }catch(e){ return []; } }
 function cqBarPlace(mainEl, row){
   if(!row.isConnected) return;
@@ -1471,7 +1482,7 @@ function mapBossHTML(map, progress, visibleFlags){
 }
 function mapBossWire(map, body, fresh){
   const el = document.getElementById('mapBoss'); if(!el) return;
-  const open = ()=>{ const bn = mapBossNode(map); if(bn){ conquestSelectedNodeKey = bn.key; rememberLastMap(map.id, bn.key, true); renderConquestSubTab(body); if(mapUsesSheet(map, bn) && !mapTrailOn(map)) openMapSheet(map, bn, body); } };
+  const open = ()=>{ const bn = mapBossNode(map); if(bn){ conquestSelectedNodeKey = bn.key; rememberLastMap(map.id, bn.key); renderConquestSubTab(body); if(mapUsesSheet(map, bn) && !mapTrailOn(map)) openMapSheet(map, bn, body); } };
   if(el.classList.contains('is-ready')){ el.addEventListener('click', open); el.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); } }); }
   if(!el.classList.contains('is-ready') || el.classList.contains('is-won') || !fresh) return;
   let seen = {}; try{ seen = JSON.parse(localStorage.getItem(MAP_BOSS_SEEN_KEY) || '{}') || {}; }catch(e){}
@@ -1541,6 +1552,7 @@ async function showNextEggChoice(){
   else { try{ showToast(TX('ui.egg-choice-stayed', {name: d.name || item.id}), 'info'); }catch(e){} }
   eggChoiceOpen = false; if(eggChoiceQueue().length) scheduleEggChoice(600);
 }
+function fightPayRead(){ try{ const v = JSON.parse(localStorage.getItem(FIGHT_PAY_KEY) || 'null'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }catch(e){ return {}; } }
 function roadFightHardness(node){
   const ROAD_HARD_KINDS = ['elite', 'champion', 'miniboss', 'subboss', 'dungeon'];
   const map = node && mapOfNode(node); if(!map) return null; const kind = node.kind || 'skirmish';
@@ -2393,14 +2405,14 @@ function res4TrailOpen(){ try{ return loadTutorialDone() || adminModeEnabled || 
 async function socialRefresh(){
   if(!Social.ready) return;
   let data, error;
-  try{ ({ data, error } = await sbClient.from('friendships').select('*')); }catch(e){ error = e; }
+  try{ ({ data, error } = await cloudAnswer('friends', cloudUserId)); }catch(e){ error = e; }
   if(error){ console.warn('friendships', error); Social.listError = true; if(currentTab==='friends') renderFriendsListOnly(); return; }
   Social.listError = false;
   Social.rows = data || [];
   const ids = Social.rows.map(r=> r.requester_id===cloudUserId ? r.addressee_id : r.requester_id);
   await Registry.users.get(ids);
   Social.online = net1OnlineFromSeen(socialBuckets().friends.map(f=> f.other), Date.now());
-  refreshFriendsBadge();
+  refreshFriendsBadge(); socialLive();
   if(currentTab==='friends') renderFriends();
 }
 function socialBuckets(){

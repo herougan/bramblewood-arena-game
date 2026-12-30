@@ -34,7 +34,7 @@ ok(by('mg').parent === 'mb' && ent('mg').afterMapCleared === 'mu' && by('mg').sh
 ok(by('mz').parent === 'mu' && ent('mz').afterMapCleared === 'mh' && by('mz').shieldMap === 10 /* 2026-12-12 (MAPS2): Briar Garden is Map 10 */, 'Mycelium Deep: Morel Hollow (8), after Map 10, Shield 10 (MAPS2 order)');
 ok(by('ms').parent === 'mw' && ent('ms').afterMapCleared === 'm7' && by('ms').shieldMap === 15 /* 2026-12-12 (MAPS2): Coral Current is Map 15 */, 'Sunken Grove: Gatorback (6), after Map 15, Shield 15 (MAPS2 order)');
 ok(by('mm').parent === 'm8' && ent('mm').afterMapCleared === 'mh' && by('mm').nodes[0].key === '6-MM-1' && by('mm').nodes[0].code === '7-MM-1' /* 2026-12-05 (MAPORDER3): was 8-MM-1 */, 'Murgle Mayhem: Map 7, after Map 9 (REL1-3, MAPORDER3 order); keys stay 6-MM-n, codes read 7-MM-n');
-ok(by('mlb').nodes[0].key === '22-LB-1' && by('mlb').nodes[0].code === '33-LB-1' /* 2026-12-05 (BIOME2-B): was 35-LB-1 */ && by('mlb').preview, 'the Long Burrow (side dungeon of Map 33): keys stay 22-LB-n, hidden');
+ok(by('mlb').nodes[0].key === '22-LB-1' && by('mlb').nodes[0].code === '9-LB-1' /* 2026-12-31 (TESTDEBT9, TESTDEBT5-1 a): the host map's number */ && by('mlb').preview, 'the Long Burrow (side dungeon of Map 33): keys stay 22-LB-n, hidden');
 ok(by('mx').parent === 'm11' && ent('mx').after === '20-10', 'the Volcano Lair stays with the Sundered Peak');
 // the finale
 ok(by('mpd').finalBoss === true && by('mpd').nodes.some(x=> x.finalBoss === true && x.ender), 'Map 20 (The Pale Desert) carries the finale flair, map and boss');

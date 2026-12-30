@@ -77,7 +77,7 @@ function staticChecks(){
   ok(/const fixed = \(cls\)=>\{[^\n]*\n\s*try\{ Object\.defineProperty\(e, 'offsetParent'/.test(read('bramblewood-procfx.js')), '3. procfx overlays are marked shown');
   // 4. pips
   const pip = app.slice(app.indexOf('function vis3CentrePips('), app.indexOf('function vis3CentrePips(') + 1200);
-  ok(/now\.push\(\[img, o\]\)/.test(pip) && /now\.forEach\(\(\[img, o\]\)=> put\(img, o\)\)/.test(pip), '4. vis3CentrePips measures every pip, then moves them');
+  ok(/vis3PipOffset\(img\)/.test(pip) && !/getBoundingClientRect|offsetWidth|drawImage|getImageData/.test(pip), '4. vis3CentrePips reads each emoji\'s offset from the atlas table, no measuring'); // 2026-12-31 (LAG4)
 }
 
 // ---------------------------------------------------------------- the browser parts

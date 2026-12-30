@@ -1,457 +1,13 @@
 {
  "shard": "fights-390-high",
  "date": "2026-12-15",
- "seconds": 102,
+ "seconds": 48,
  "load_avg_end": [
-  3.2,
-  3.1,
-  3.1
+  7.6,
+  6.1,
+  5.5
  ],
  "rows": [
-  {
-   "name": "fight map 1 (high) idle",
-   "group": "LAG1",
-   "cfg": 390,
-   "map": 1,
-   "fx": "high",
-   "started": "mf 1-3",
-   "wall_ms": 5009,
-   "cpu_ms": 2757,
-   "script_ms": 185,
-   "tbt_ms": 0,
-   "long_tasks": 0,
-   "max_task_ms": 18,
-   "style_ms": 1146.5,
-   "style_n": 302,
-   "layout_ms": 0,
-   "layout_n": 0,
-   "paint_ms": 0,
-   "frames": 300,
-   "frame_p50": 16.7,
-   "frame_p95": 16.7,
-   "frames_over_50": 0,
-   "jank_ms": 1,
-   "heap_mb": 27.6,
-   "dom_nodes": 1082,
-   "profile": {
-    "sampled_ms": 81,
-    "self": [
-     {
-      "name": "querySelectorAll [native]",
-      "ms": 25
-     },
-     {
-      "name": "frame app.js:48737",
-      "ms": 21
-     },
-     {
-      "name": "requestAnimationFrame [native]",
-      "ms": 12
-     },
-     {
-      "name": "fightWatchdog app.js:32096",
-      "ms": 6
-     },
-     {
-      "name": "wanted app.js:5204",
-      "ms": 3
-     },
-     {
-      "name": "f [native]",
-      "ms": 2
-     },
-     {
-      "name": "(anonymous) app.js:2933",
-      "ms": 2
-     },
-     {
-      "name": "getElementById [native]",
-      "ms": 2
-     }
-    ],
-    "entry": [
-     {
-      "name": "run",
-      "ms": 37
-     },
-     {
-      "name": "frame",
-      "ms": 30
-     },
-     {
-      "name": "(native / GSAP / anonymous only)",
-      "ms": 12
-     },
-     {
-      "name": "_cardDefsExpire",
-      "ms": 1
-     },
-     {
-      "name": "ok",
-      "ms": 1
-     },
-     {
-      "name": "hasGsap",
-      "ms": 0
-     }
-    ],
-    "callers": [
-     {
-      "name": "querySelectorAll <- playAnimWatchdog:32108",
-      "ms": 26
-     },
-     {
-      "name": "querySelectorAll <- run:2931",
-      "ms": -1
-     }
-    ]
-   }
-  },
-  {
-   "name": "fight map 1 (high) one turn",
-   "group": "LAG1",
-   "cfg": 390,
-   "map": 1,
-   "fx": "high",
-   "started": "mf 1-3",
-   "wall_ms": 12753,
-   "cpu_ms": 11952,
-   "script_ms": 2269,
-   "tbt_ms": 2163,
-   "long_tasks": 34,
-   "max_task_ms": 648,
-   "style_ms": 3266.3,
-   "style_n": 811,
-   "layout_ms": 833.3,
-   "layout_n": 176,
-   "paint_ms": 429.8,
-   "frames": 338,
-   "frame_p50": 33.2,
-   "frame_p95": 83.4,
-   "frames_over_50": 36,
-   "jank_ms": 6728,
-   "heap_mb": 26.7,
-   "dom_nodes": 1296,
-   "played": true,
-   "over": false,
-   "profile": {
-    "sampled_ms": 6734,
-    "self": [
-     {
-      "name": "getBoundingClientRect [native]",
-      "ms": 2964
-     },
-     {
-      "name": "querySelectorAll [native]",
-      "ms": 671
-     },
-     {
-      "name": "Qd index.html:12901",
-      "ms": 427
-     },
-     {
-      "name": "getImageData [native]",
-      "ms": 171
-     },
-     {
-      "name": "renderVfxForEvent app.js:41149",
-      "ms": 112
-     },
-     {
-      "name": "get clientWidth [native]",
-      "ms": 97
-     },
-     {
-      "name": "(garbage collector) [native]",
-      "ms": 96
-     },
-     {
-      "name": "vis3PipSource app.js:39052",
-      "ms": 77
-     }
-    ],
-    "entry": [
-     {
-      "name": "(native / GSAP / anonymous only)",
-      "ms": 3289
-     },
-     {
-      "name": "resolveRoundCore",
-      "ms": 1113
-     },
-     {
-      "name": "playCardByUid",
-      "ms": 635
-     },
-     {
-      "name": "updateRoot",
-      "ms": 500
-     },
-     {
-      "name": "run",
-      "ms": 277
-     },
-     {
-      "name": "afterPlayerAction",
-      "ms": 110
-     }
-    ],
-    "callers": [
-     {
-      "name": "getBoundingClientRect <- tick:33117",
-      "ms": 2454
-     },
-     {
-      "name": "querySelectorAll <- tick:33117",
-      "ms": 485
-     },
-     {
-      "name": "getImageData <- vis3PipOffset:39064",
-      "ms": 171
-     },
-     {
-      "name": "getBoundingClientRect <- drawFlipVfx:31272",
-      "ms": 123
-     },
-     {
-      "name": "querySelectorAll <- playAnimWatchdog:32108",
-      "ms": 101
-     },
-     {
-      "name": "getBoundingClientRect <- renderBoard:29473",
-      "ms": 101
-     }
-    ]
-   }
-  },
-  {
-   "name": "fight map 10 (high) idle",
-   "group": "LAG1",
-   "cfg": 390,
-   "map": 10,
-   "fx": "high",
-   "started": "mh 12-3",
-   "wall_ms": 5013,
-   "cpu_ms": 1829,
-   "script_ms": 200,
-   "tbt_ms": 0,
-   "long_tasks": 0,
-   "max_task_ms": 21,
-   "style_ms": 524,
-   "style_n": 302,
-   "layout_ms": 0,
-   "layout_n": 0,
-   "paint_ms": 0,
-   "frames": 300,
-   "frame_p50": 16.7,
-   "frame_p95": 16.7,
-   "frames_over_50": 0,
-   "jank_ms": 1,
-   "heap_mb": 25.5,
-   "dom_nodes": 1057,
-   "profile": {
-    "sampled_ms": 86,
-    "self": [
-     {
-      "name": "querySelectorAll [native]",
-      "ms": 35
-     },
-     {
-      "name": "frame app.js:48737",
-      "ms": 21
-     },
-     {
-      "name": "tick app.js:33117",
-      "ms": 6
-     },
-     {
-      "name": "(anonymous) [native]",
-      "ms": 5
-     },
-     {
-      "name": "requestAnimationFrame [native]",
-      "ms": 4
-     },
-     {
-      "name": "now [native]",
-      "ms": 3
-     },
-     {
-      "name": "songbookPlace app.js:5172",
-      "ms": 3
-     },
-     {
-      "name": "musicLevel app.js:4980",
-      "ms": 2
-     }
-    ],
-    "entry": [
-     {
-      "name": "run",
-      "ms": 41
-     },
-     {
-      "name": "frame",
-      "ms": 29
-     },
-     {
-      "name": "(native / GSAP / anonymous only)",
-      "ms": 13
-     },
-     {
-      "name": "show",
-      "ms": 3
-     },
-     {
-      "name": "ok",
-      "ms": 1
-     },
-     {
-      "name": "hasGsap",
-      "ms": 0
-     }
-    ],
-    "callers": [
-     {
-      "name": "querySelectorAll <- playAnimWatchdog:32108",
-      "ms": 29
-     },
-     {
-      "name": "querySelectorAll <- tick:34476",
-      "ms": 4
-     },
-     {
-      "name": "querySelectorAll <- ui7Tick:16819",
-      "ms": 1
-     },
-     {
-      "name": "querySelectorAll <- run:2931",
-      "ms": 1
-     },
-     {
-      "name": "(garbage collector) <- ?",
-      "ms": -1
-     }
-    ]
-   }
-  },
-  {
-   "name": "fight map 10 (high) one turn",
-   "group": "LAG1",
-   "cfg": 390,
-   "map": 10,
-   "fx": "high",
-   "started": "mh 12-3",
-   "wall_ms": 10826,
-   "cpu_ms": 9516,
-   "script_ms": 1935,
-   "tbt_ms": 2630,
-   "long_tasks": 22,
-   "max_task_ms": 474,
-   "style_ms": 2401.8,
-   "style_n": 590,
-   "layout_ms": 798.6,
-   "layout_n": 148,
-   "paint_ms": 461.2,
-   "frames": 272,
-   "frame_p50": 16.7,
-   "frame_p95": 100.1,
-   "frames_over_50": 31,
-   "jank_ms": 5814,
-   "heap_mb": 27.1,
-   "dom_nodes": 1314,
-   "played": true,
-   "over": false,
-   "profile": {
-    "sampled_ms": 5885,
-    "self": [
-     {
-      "name": "getBoundingClientRect [native]",
-      "ms": 1959
-     },
-     {
-      "name": "Qd index.html:12901",
-      "ms": 534
-     },
-     {
-      "name": "querySelectorAll [native]",
-      "ms": 523
-     },
-     {
-      "name": "(garbage collector) [native]",
-      "ms": 193
-     },
-     {
-      "name": "fitBfDivider app.js:29988",
-      "ms": 148
-     },
-     {
-      "name": "getImageData [native]",
-      "ms": 106
-     },
-     {
-      "name": "get clientWidth [native]",
-      "ms": 98
-     },
-     {
-      "name": "fx9GuardSync app.js:37327",
-      "ms": 86
-     }
-    ],
-    "entry": [
-     {
-      "name": "(native / GSAP / anonymous only)",
-      "ms": 2272
-     },
-     {
-      "name": "resolveRoundCore",
-      "ms": 1178
-     },
-     {
-      "name": "updateRoot",
-      "ms": 594
-     },
-     {
-      "name": "playCardByUid",
-      "ms": 432
-     },
-     {
-      "name": "afterPlayerAction",
-      "ms": 241
-     },
-     {
-      "name": "run",
-      "ms": 199
-     }
-    ],
-    "callers": [
-     {
-      "name": "getBoundingClientRect <- tick:33117",
-      "ms": 1471
-     },
-     {
-      "name": "querySelectorAll <- tick:33117",
-      "ms": 307
-     },
-     {
-      "name": "(garbage collector) <- ?",
-      "ms": 193
-     },
-     {
-      "name": "getBoundingClientRect <- drawFlipVfx:31272",
-      "ms": 116
-     },
-     {
-      "name": "getImageData <- vis3PipOffset:39064",
-      "ms": 106
-     },
-     {
-      "name": "get clientWidth <- fitTopRowControls:28613",
-      "ms": 98
-     }
-    ]
-   }
-  },
   {
    "name": "fight map 20 (high) idle",
    "group": "LAG1",
@@ -459,86 +15,502 @@
    "map": 20,
    "fx": "high",
    "started": "mpd 18-A-3",
-   "wall_ms": 5013,
-   "cpu_ms": 1142,
-   "script_ms": 180,
-   "tbt_ms": 0,
-   "long_tasks": 0,
-   "max_task_ms": 18,
-   "style_ms": 198,
-   "style_n": 303,
+   "wall_ms": 5065,
+   "cpu_ms": 3540,
+   "script_ms": 648,
+   "tbt_ms": 368,
+   "long_tasks": 6,
+   "max_task_ms": 231,
+   "style_ms": 322.1,
+   "style_n": 236,
    "layout_ms": 0,
    "layout_n": 0,
    "paint_ms": 0,
-   "frames": 300,
+   "frames": 235,
    "frame_p50": 16.7,
-   "frame_p95": 16.7,
-   "frames_over_50": 0,
-   "jank_ms": 18,
-   "heap_mb": 35.1,
-   "dom_nodes": 1050,
+   "frame_p95": 50,
+   "frames_over_50": 8,
+   "jank_ms": 1100,
+   "heap_mb": 31,
+   "dom_nodes": 1088,
+   "rect_n": 0,
+   "rect_ms": 0,
+   "cs_n": 0,
+   "ev_top": "Commit 829, UpdateLayoutTree 322, PrePaint 204, FireIdleCallback 100, IntersectionObserverController::computeIntersections 81, HitTest 33, Layerize 29",
+   "style_by_size": {
+    "1-4": {
+     "n": 236,
+     "ms": 322.9,
+     "elems": 708
+    }
+   },
+   "tasks_top": [
+    "231 ms at 737: ",
+    "167 ms at 4589: ",
+    "79 ms at 312: FireAnimationFrame 37, FunctionCall 7, UpdateLayoutTree 1, PrePaint 1, Commit 0, Layerize 0",
+    "71 ms at 165: FireAnimationFrame 44, FunctionCall 44, Commit 18, PrePaint 5, UpdateLayoutTree 0, Layerize 0",
+    "69 ms at 1051: FunctionCall 55",
+    "51 ms at 435: FireAnimationFrame 21, FunctionCall 5, UpdateLayoutTree 3, Commit 1, PrePaint 0, Layerize 0",
+    "50 ms at 539: FireAnimationFrame 28, FunctionCall 11, UpdateLayoutTree 1, Commit 1, PrePaint 0, Layerize 0",
+    "46 ms at 4380: PrePaint 9, FireAnimationFrame 4, FunctionCall 3, Commit 2, UpdateLayoutTree 0, Layerize 0",
+    "45 ms at 4807: FunctionCall 40",
+    "44 ms at 236: Commit 28, HitTest 14, UpdateLayoutTree 2, PrePaint 1, FireAnimationFrame 0, FunctionCall 0, Layerize 0",
+    "44 ms at 612: UpdateLayoutTree 23, Commit 9, Layerize 9, PrePaint 1, FireAnimationFrame 0, FunctionCall 0",
+    "37 ms at 678: FireAnimationFrame 37, FunctionCall 9, UpdateLayoutTree 0, Commit 0, PrePaint 0, Layerize 0",
+    "34 ms at 489: FunctionCall 6",
+    "34 ms at 2335: FireAnimationFrame 21, UpdateLayoutTree 1, Commit 0, PrePaint 0, FunctionCall 0, Layerize 0"
+   ],
+   "tasks_deep": [
+    "231 ms || tick:5327 154, Music2.render.then.busy:5318 154, fetch:5317 151, render:5251 134, hall:5247 48, arrange:5184 16, midiOf:5148 5, tokens:5149 5, line:5192 5, voice:5321 1, out:5313 1, suddenDeathSky:36558 1, wanted:5326 1, idle:5250 -1 || self: :5267 65, render:5251 53, hall:5247 44, OfflineAudioContext 17, fetch:5317 17, arrange:5184 10, midiOf:5148 5, :5182 4, (program) 3, voice:5321 1, connect 1, :5208 1, suddenDeathSky:36558 1, requestIdleCallback -1 || forced: ",
+    "167 ms || fetch:5317 149, tick:5327 149, Music2.render.then.busy:5318 149, render:5251 139, hall:5247 58, arrange:5184 4, tokens:5149 1, line:5192 1, idle:5250 0 || self: render:5251 61, hall:5247 42, :5182 31, :5267 13, fetch:5317 10, :5187 3, (program) 2, :5265 2, :5149 1, requestIdleCallback 0 || forced: ",
+    "79 ms ||  || self: (program) 56, requestAnimationFrame 16 || forced: ",
+    "71 ms ||  || self: (program) 51, requestAnimationFrame 15 || forced: ",
+    "69 ms || sched:5264 54, osc:5215 51, flute:5229 51, vib:5219 39, bus:5260 1 || self: createOscillator 39, osc:5215 12, (program) 4, createGain 1, connect 1 || forced: "
+   ],
    "profile": {
-    "sampled_ms": 99,
-    "self": [
+    "deep": [
      {
-      "name": "requestAnimationFrame [native]",
+      "name": "tick app.js:5327",
+      "ms": 297
+     },
+     {
+      "name": "Music2.render.then.busy app.js:5318",
+      "ms": 294
+     },
+     {
+      "name": "fetch app.js:5317",
+      "ms": 291
+     },
+     {
+      "name": "render app.js:5251",
+      "ms": 274
+     },
+     {
+      "name": "sched app.js:5264",
+      "ms": 224
+     },
+     {
+      "name": "hall app.js:5247",
+      "ms": 125
+     },
+     {
+      "name": "run app.js:3024",
+      "ms": 97
+     },
+     {
+      "name": "_fsCentreRaf app.js:34160",
+      "ms": 80
+     },
+     {
+      "name": "playAnimWatchdog app.js:34126",
+      "ms": 77
+     },
+     {
+      "name": "osc app.js:5215",
+      "ms": 62
+     },
+     {
+      "name": "bowed app.js:5222",
+      "ms": 49
+     },
+     {
+      "name": "strings app.js:5227",
       "ms": 32
      },
      {
-      "name": "frame app.js:48737",
-      "ms": 27
+      "name": "flute app.js:5229",
+      "ms": 28
      },
      {
-      "name": "querySelectorAll [native]",
-      "ms": 21
+      "name": "bass app.js:5240",
+      "ms": 26
      },
      {
-      "name": "innerSerialize [native]",
+      "name": "harp app.js:5236",
+      "ms": 25
+     },
+     {
+      "name": "vib app.js:5219",
+      "ms": 25
+     },
+     {
+      "name": "bus app.js:5260",
+      "ms": 22
+     },
+     {
+      "name": "lowpass app.js:5220",
+      "ms": 20
+     },
+     {
+      "name": "arrange app.js:5184",
+      "ms": 20
+     },
+     {
+      "name": "env app.js:5216",
+      "ms": 17
+     },
+     {
+      "name": "pad app.js:5228",
+      "ms": 17
+     },
+     {
+      "name": "nap app.js:51085",
+      "ms": 16
+     },
+     {
+      "name": "frame app.js:51087",
+      "ms": 16
+     },
+     {
+      "name": "clarinet app.js:5233",
+      "ms": 16
+     },
+     {
+      "name": "idle app.js:5250",
+      "ms": 15
+     },
+     {
+      "name": "decay app.js:5218",
+      "ms": 14
+     },
+     {
+      "name": "pluck app.js:5224",
+      "ms": 10
+     },
+     {
+      "name": "horn app.js:5234",
+      "ms": 10
+     },
+     {
+      "name": "fightLockNet app.js:34038",
+      "ms": 9
+     },
+     {
+      "name": "fightWatchdog app.js:34047",
+      "ms": 9
+     },
+     {
+      "name": "DBGJ_KEY app.js:34058",
+      "ms": 9
+     },
+     {
+      "name": "_cardDefsExpire app.js:3190",
+      "ms": 9
+     },
+     {
+      "name": "pizz app.js:5238",
+      "ms": 8
+     },
+     {
+      "name": "wave app.js:5214",
+      "ms": 4
+     },
+     {
+      "name": "tokens app.js:5149",
+      "ms": 4
+     },
+     {
+      "name": "line app.js:5192",
+      "ms": 4
+     },
+     {
+      "name": "battleMusicVolume app.js:5104",
       "ms": 3
      },
      {
-      "name": "matchMedia [native]",
+      "name": "level app.js:5311",
+      "ms": 3
+     },
+     {
+      "name": "net1WorldCheck app.js:23142",
+      "ms": 3
+     },
+     {
+      "name": "tick app.js:40240",
       "ms": 2
+     },
+     {
+      "name": "midiOf app.js:5148",
+      "ms": 1
+     },
+     {
+      "name": "suddenDeathSky app.js:36558",
+      "ms": 1
+     },
+     {
+      "name": "voice app.js:5321",
+      "ms": 1
+     },
+     {
+      "name": "wanted app.js:5326",
+      "ms": 1
+     },
+     {
+      "name": "out app.js:5313",
+      "ms": 1
+     },
+     {
+      "name": "show app.js:22002",
+      "ms": 1
+     },
+     {
+      "name": "reducedMotion app.js:40221",
+      "ms": 1
+     },
+     {
+      "name": "ui7Allowed engine.js:17107",
+      "ms": 1
+     },
+     {
+      "name": "ui7Tick engine.js:17109",
+      "ms": 1
+     },
+     {
+      "name": "scheduleEggChoice app.js:24971",
+      "ms": 0
+     },
+     {
+      "name": "showNextEggChoice app.js:24973",
+      "ms": 0
+     },
+     {
+      "name": "tick app.js:36513",
+      "ms": 0
+     },
+     {
+      "name": "step app.js:7147",
+      "ms": 0
+     },
+     {
+      "name": "songbookPlace app.js:5294",
+      "ms": 0
+     }
+    ],
+    "sampled_ms": 948,
+    "self": [
+     {
+      "name": "requestAnimationFrame [native]",
+      "ms": 163
+     },
+     {
+      "name": "render app.js:5251",
+      "ms": 97
+     },
+     {
+      "name": "hall app.js:5247",
+      "ms": 84
+     },
+     {
+      "name": "querySelectorAll [native]",
+      "ms": 81
+     },
+     {
+      "name": "createGain [native]",
+      "ms": 80
+     },
+     {
+      "name": "(anonymous) app.js:5267",
+      "ms": 80
+     },
+     {
+      "name": "(anonymous) app.js:5182",
+      "ms": 58
+     },
+     {
+      "name": "createOscillator [native]",
+      "ms": 37
+     },
+     {
+      "name": "resume [native]",
+      "ms": 36
+     },
+     {
+      "name": "connect [native]",
+      "ms": 32
+     },
+     {
+      "name": "setTimeout [native]",
+      "ms": 28
+     },
+     {
+      "name": "osc app.js:5215",
+      "ms": 20
+     },
+     {
+      "name": "fetch app.js:5317",
+      "ms": 17
+     },
+     {
+      "name": "requestIdleCallback [native]",
+      "ms": 15
+     },
+     {
+      "name": "arrange app.js:5184",
+      "ms": 15
+     },
+     {
+      "name": "createBiquadFilter [native]",
+      "ms": 12
+     },
+     {
+      "name": "setTargetAtTime [native]",
+      "ms": 12
+     },
+     {
+      "name": "(anonymous) app.js:5266",
+      "ms": 10
+     },
+     {
+      "name": "(anonymous) app.js:3026",
+      "ms": 10
+     },
+     {
+      "name": "fightLockNet app.js:34038",
+      "ms": 9
+     },
+     {
+      "name": "lowpass app.js:5220",
+      "ms": 8
+     },
+     {
+      "name": "pluck app.js:5224",
+      "ms": 8
+     },
+     {
+      "name": "horn app.js:5234",
+      "ms": 5
+     },
+     {
+      "name": "createPeriodicWave [native]",
+      "ms": 4
+     },
+     {
+      "name": "bus app.js:5260",
+      "ms": 4
+     },
+     {
+      "name": "battleMusicVolume app.js:5104",
+      "ms": 3
+     },
+     {
+      "name": "net1WorldCheck app.js:23142",
+      "ms": 3
+     },
+     {
+      "name": "_fsCentreRaf app.js:34160",
+      "ms": 3
+     },
+     {
+      "name": "(anonymous) app.js:5149",
+      "ms": 2
+     },
+     {
+      "name": "createStereoPanner [native]",
+      "ms": 2
+     },
+     {
+      "name": "innerSerialize [native]",
+      "ms": 2
+     },
+     {
+      "name": "(anonymous) app.js:5265",
+      "ms": 2
+     },
+     {
+      "name": "midiOf app.js:5148",
+      "ms": 1
+     },
+     {
+      "name": "suddenDeathSky app.js:36558",
+      "ms": 1
+     },
+     {
+      "name": "voice app.js:5321",
+      "ms": 1
+     },
+     {
+      "name": "OfflineAudioContext [native]",
+      "ms": 1
+     },
+     {
+      "name": "(anonymous) app.js:5187",
+      "ms": 1
+     },
+     {
+      "name": "matchMedia [native]",
+      "ms": 1
+     },
+     {
+      "name": "(anonymous) app.js:5208",
+      "ms": 0
      },
      {
       "name": "(anonymous) [native]",
-      "ms": 2
+      "ms": 0
      },
      {
-      "name": "songbookPlace app.js:5172",
-      "ms": 2
+      "name": "sched app.js:5264",
+      "ms": 0
      },
      {
-      "name": "show app.js:20617",
-      "ms": 2
+      "name": "(anonymous) app.js:16030",
+      "ms": 0
+     },
+     {
+      "name": "(anonymous) app.js:5299",
+      "ms": 0
+     },
+     {
+      "name": "songbookPlace app.js:5294",
+      "ms": 0
+     },
+     {
+      "name": "f [native]",
+      "ms": -2
      }
     ],
     "entry": [
      {
       "name": "(native / GSAP / anonymous only)",
-      "ms": 39
+      "ms": 304
+     },
+     {
+      "name": "Music2.render.then.busy",
+      "ms": 294
+     },
+     {
+      "name": "sched",
+      "ms": 224
      },
      {
       "name": "run",
-      "ms": 30
+      "ms": 97
      },
      {
       "name": "frame",
-      "ms": 29
+      "ms": 16
      },
      {
-      "name": "show",
-      "ms": 2
+      "name": "_cardDefsExpire",
+      "ms": 9
      }
     ],
     "callers": [
      {
-      "name": "querySelectorAll <- playAnimWatchdog:32108",
-      "ms": 22
+      "name": "querySelectorAll <- playAnimWatchdog:34126",
+      "ms": 77
      },
      {
-      "name": "querySelectorAll <- run:2931",
-      "ms": -1
+      "name": "querySelectorAll <- run:3024",
+      "ms": 4
+     },
+     {
+      "name": "createPeriodicWave <- wave:5214",
+      "ms": 4
+     },
+     {
+      "name": "createStereoPanner <- bus:5260",
+      "ms": 2
      }
     ]
    }
@@ -550,115 +522,612 @@
    "map": 20,
    "fx": "high",
    "started": "mpd 18-A-3",
-   "wall_ms": 11671,
-   "cpu_ms": 10302,
-   "script_ms": 2086,
-   "tbt_ms": 2369,
-   "long_tasks": 32,
-   "max_task_ms": 624,
-   "style_ms": 2642.4,
-   "style_n": 637,
-   "layout_ms": 829.8,
-   "layout_n": 176,
-   "paint_ms": 548.1,
-   "frames": 322,
-   "frame_p50": 16.7,
-   "frame_p95": 99.9,
-   "frames_over_50": 36,
-   "jank_ms": 5830,
-   "heap_mb": 37.3,
-   "dom_nodes": 1310,
+   "wall_ms": 18616,
+   "cpu_ms": 18322,
+   "script_ms": 3218,
+   "tbt_ms": 11833,
+   "long_tasks": 75,
+   "max_task_ms": 2387,
+   "style_ms": 3503.1,
+   "style_n": 316,
+   "layout_ms": 2841.8,
+   "layout_n": 164,
+   "paint_ms": 1922.9,
+   "frames": 73,
+   "frame_p50": 133.4,
+   "frame_p95": 683.4,
+   "frames_over_50": 59,
+   "jank_ms": 14547,
+   "heap_mb": 25.9,
+   "dom_nodes": 1333,
+   "rect_n": 647,
+   "rect_ms": 2056,
+   "cs_n": 724,
    "played": true,
    "over": false,
+   "ev_top": "UpdateLayoutTree 3503, Layout 2842, Paint 1923, Commit 605, Layerize 504, PrePaint 481, PaintImage 385, EventDispatch 366, MajorGC 319, V8.GC_MARK_COMPACTOR 319, ParseHTML 295, MinorGC 197, V8.GC_SCAVENGER 189, V8.GC_SCAVENGER_SCAVENGE 189, HitTest 180, V8.GC_MC_INCREMENTAL 163, V8.GC_MC_EVACUATE 92, V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE 90, V8.GC_MC_EVACUATE_UPDATE_POINTERS 83, V8.GC_MC_MARK 72, V8.GC_MC_INCREMENTAL_EMBEDDER_TRACING 65, V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_IDENTIFY 54, V8.GC_MC_EVACUATE_UPDATE_POINTERS_TO_NEW_ROOTS 47, IntersectionObserverController::computeIntersections 43",
+   "style_by_size": {
+    "0": {
+     "n": 6,
+     "ms": 9.8,
+     "elems": 0
+    },
+    "1-4": {
+     "n": 132,
+     "ms": 429,
+     "elems": 268
+    },
+    "5-19": {
+     "n": 102,
+     "ms": 1088.7,
+     "elems": 1327
+    },
+    "100+": {
+     "n": 8,
+     "ms": 544.8,
+     "elems": 1343
+    },
+    "20-99": {
+     "n": 68,
+     "ms": 1430.7,
+     "elems": 2767
+    }
+   },
+   "tasks_top": [
+    "2387 ms at 15747: TimerFire 2387, Layout 871, UpdateLayoutTree 435, ParseHTML 119, FunctionCall 105, MinorGC 32",
+    "1210 ms at 4979: TimerFire 1209, Layout 311, UpdateLayoutTree 172, FunctionCall 75, ParseHTML 61, MinorGC 40",
+    "1183 ms at 38: UpdateLayoutTree 238, Layout 213, ParseHTML 32, MinorGC 17, FunctionCall 11",
+    "814 ms at 7563: TimerFire 813, Layout 209, UpdateLayoutTree 81, FunctionCall 25, ParseHTML 24, MinorGC 23",
+    "565 ms at 3505: TimerFire 565, UpdateLayoutTree 77, MajorGC 74, Layout 38, FunctionCall 13, ParseHTML 0",
+    "465 ms at 18141: Paint 541, FireAnimationFrame 118, FunctionCall 107, Layout 66, PrePaint 44, UpdateLayoutTree 30, Layerize 28",
+    "409 ms at 14092: FunctionCall 332, MajorGC 245, FireAnimationFrame 35, Commit 3, HitTest 1, Layerize 0, UpdateLayoutTree 0",
+    "378 ms at 1630: FireAnimationFrame 300, FunctionCall 274, UpdateLayoutTree 162, Paint 67, Layout 40, PrePaint 14, Commit 9",
+    "373 ms at 6190: Paint 333, FunctionCall 130, FireAnimationFrame 110, Layout 47, PrePaint 33, UpdateLayoutTree 23, Layerize 9",
+    "332 ms at 6900: FunctionCall 252, FireAnimationFrame 252, UpdateLayoutTree 140, Paint 65, Layout 54, PrePaint 11, Commit 8",
+    "304 ms at 2124: FireAnimationFrame 164, FunctionCall 116, Paint 72, UpdateLayoutTree 62, Layout 47, Commit 22, PrePaint 13",
+    "293 ms at 8377: Paint 160, Layout 89, FireAnimationFrame 55, FunctionCall 55, PrePaint 35, UpdateLayoutTree 23, Commit 13",
+    "278 ms at 13787: FireAnimationFrame 161, FunctionCall 134, Layout 62, Layerize 43, UpdateLayoutTree 31, Paint 9, Commit 7",
+    "251 ms at 9206: FireAnimationFrame 193, FunctionCall 170, UpdateLayoutTree 81, Layout 37, Paint 22, Layerize 15, PrePaint 4"
+   ],
+   "tasks_deep": [
+    "2387 ms || resolveRoundCore:35332 2238, renderMatchUI:30514 1985, renderHand:33262 685, handCentre:47642 372, fitTopRowControls:30481 360, handBox:47631 360, fits:30497 355, captureBoardCardRects:35096 335, renderBoard:31376 298, drawFlipVfx:33198 243, drawFlipNewHandCards:33188 243, rowHTML:31471 111, abilityBadges:7785 111, slotRowHTML:31443 110, boardCardHTML:32805 98, cardTileHTML:7496 93, wireSettingsButton:51507 64, wireHudChrome:30196 64, syncNightVeil:36162 59, syncSkyFx:36112 54, swapIn:394 44, fxHook:42330 43, applyHandPreviewStats:33216 41, renderVfxForEvent:43350 40, nav3FightSync:47670 40, fightRailSync:47623 39, swapText:383 33, updateHqHpDisplay:34380 33, pinBattleLog:39025 32, previewPlayStats:3851 30, updateControlsDisabled:31231 26, matchFieldRulesBase:16277 26, matchFieldRules:16274 26, syncSceneFx:7317 25, fightRules:15919 23, saveResumeSnapshot:18138 23, fnoise:4168 22, draw:4487 22, imgFor:373 20, iconHTML:233 19 || self: getBoundingClientRect 833, getPropertyValue 338, renderMatchUI:30514 97, Qd:13719 67, renderBoard:31376 66, wireSettingsButton:51507 46, syncSkyFx:36112 40, (garbage collector) 32, pinBattleLog:39025 32, abilityBadges:7785 31, updateControlsDisabled:31231 24, syncSceneFx:7317 23, querySelectorAll 21, imgFor:373 20, setTimeout 19, boardCardHTML:32805 18 || forced: S126 ?:35100 < captureBoardCardRects:35098 < renderMatchUI:30580 | L192 ?:35100 < captureBoardCardRects:35098 < renderMatchUI:30580 | S64 fits:30499 < fitTopRowControls:30503 < renderMatchUI:30739 | L284 fits:30499 < fitTopRowControls:30503 < renderMatchUI:30739 | S40 syncSkyFx:36125 < syncNightVeil:36163 < renderMatchUI:30741 | L7 syncSkyFx:36125 < syncNightVeil:36163 < renderMatchUI:30741 | S8 syncSceneFx:7322 < renderMatchUI:30742 < resolveRoundCore:35906 | S48 handBox:47634 < handCentre:47643 < renderHand:33293 | L266 handBox:47634 < handCentre:47643 < renderHand:33293 | S67 drawFlipVfx:33200 < drawFlipNewHandCards:33196 < renderHand:33296 | L94 drawFlipVfx:33200 < drawFlipNewHandCards:33196 < renderHand:33296 | S7 ?:33204 < drawFlipVfx:33204 < drawFlipNewHandCards:33196 | L11 ?:33204 < drawFlipVfx:33204 < drawFlipNewHandCards:33196 | S30 ?:33204 < drawFlipVfx:33204 < drawFlipNewHandCards:33196 | S28 pinBattleLog:39025 < renderMatchUI:30913 < resolveRoundCore:35906 | L6 pinBattleLog:39025 < renderMatchUI:30913 < resolveRoundCore:35906 | S16 handBox:47634 < handCentre:47643 < fightRailSync:47626 | L10 at:47633 < handBox:47635 < handCentre:47643",
+    "1210 ms || resolveRoundCore:35332 1088, renderMatchUI:30514 840, renderHand:33262 392, handBox:47631 200, handCentre:47642 199, renderBoard:31376 142, fits:30497 127, fitTopRowControls:30481 127, drawFlipNewHandCards:33188 120, drawFlipVfx:33198 119, applyHandPreviewStats:33216 77, previewPlayStats:3851 57, captureBoardCardRects:35096 51, roundStart:1549 51, updateHqHpDisplay:34380 49, roundStartInner:1552 46, nav3FightSync:47670 42, cardTileHTML:7496 39, slotRowHTML:31443 34, rowHTML:31471 34, syncSceneFx:7317 31, syncSlots:784 27, matchFieldRules:16274 27, fightRailSync:47623 27, boardCardHTML:32805 24, put:30295 24, pl2RibbonNum:30292 24, updateHpRibbon:30251 24, pushLog:37972 21, renderLogLine:39001 20, abilityBadges:7785 20, fxHook:42330 20, matchFieldRulesBase:16277 20, castleShieldSync:34395 19, putInSlot:966 18, wireSettingsButton:51507 17, wireHudChrome:30196 17, renderVfxForEvent:43350 17, syncPhaseStats:1362 16, at:47633 15 || self: getBoundingClientRect 238, getPropertyValue 177, renderBoard:31376 46, (garbage collector) 38, syncSceneFx:7317 31, roundStartInner:1552 26, renderMatchUI:30514 26, put:30295 24, :789 19, setTimeout 18, querySelectorAll 16, Qd:13719 15, at:47633 15, querySelector 14, (program) 13, :33220 13 || forced: S11 ?:35100 < captureBoardCardRects:35098 < renderMatchUI:30580 | L39 ?:35100 < captureBoardCardRects:35098 < renderMatchUI:30580 | S18 fits:30499 < fitTopRowControls:30503 < renderMatchUI:30739 | L104 fits:30499 < fitTopRowControls:30503 < renderMatchUI:30739 | S18 syncSceneFx:7322 < renderMatchUI:30742 < resolveRoundCore:35906 | L11 syncSceneFx:7322 < renderMatchUI:30742 < resolveRoundCore:35906 | S25 handBox:47634 < handCentre:47643 < renderHand:33293 | L124 handBox:47634 < handCentre:47643 < renderHand:33293 | S48 drawFlipVfx:33200 < drawFlipNewHandCards:33196 < renderHand:33296 | L14 drawFlipVfx:33200 < drawFlipNewHandCards:33196 < renderHand:33296 | S16 ?:33204 < drawFlipVfx:33204 < drawFlipNewHandCards:33196 | S9 ?:33204 < drawFlipVfx:33204 < drawFlipNewHandCards:33196 | S2 pinBattleLog:39025 < renderMatchUI:30913 < resolveRoundCore:35906 | L5 pinBattleLog:39025 < renderMatchUI:30913 < resolveRoundCore:35906 | S23 handBox:47634 < handCentre:47643 < fightRailSync:47626 | L13 at:47633 < handBox:47635 < handCentre:47643",
+    "1183 ms || playCardByUid:33558 1133, fightSafe:30004 1075, afterPlayerAction:30028 893, afterPlayerActionCore:30037 892, renderBoard:31376 426, aiActNow:33368 251, renderHand:33262 164, renderVfxForEvent:43350 154, pushLog:37972 85, renderLogLine:39001 79, enemyPitchVfx:39978 64, slotRowHTML:31443 60, rowHTML:31471 60, boardCardHTML:32805 50, fxHook:42330 48, bakedBuf:4119 48, handBox:47631 41, handCentre:47642 40, maybeDangerWarn:33350 40, renderFieldResources:34292 38, abilityBadges:7785 38, applyHandPreviewStats:33216 38, vis5DangerPlate:33361 37, previewPlayStats:3851 36, cardTileHTML:7496 35, placeCard:3875 34, aiTakeTurn:7162 33, aiTakeTurnInner:7166 32, fxBatchVfx:42315 31, osc2buf:4137 31, dangerSting:4465 30, aiTakeTurnOnce:7183 30, M.hooks.boardRowsBuilt:20454 29, play:4526 28, handFlightProxy:39102 27, arriveWithCoin:3970 27, M.syncStatusLooks:19509 24, logText:38676 23, fnoise:4168 22, logChipify:38972 22 || self: getBoundingClientRect 376, getPropertyValue 41, renderVfxForEvent:43350 33, :33625 28, (garbage collector) 24, logText:38676 23, renderLogLine:39001 22, envAt:4106 21, renderBoard:31376 20, osc2buf:4137 18, (program) 17, :42321 16, updateEnemyHandCount:39936 15, setTimeout 15, css:18838 13, playCardByUid:33558 12 || forced: S11 aiActNow:33380 < fightSafe:30004 < afterPlayerActionCore:30045 | L58 aiActNow:33380 < fightSafe:30004 < afterPlayerActionCore:30045 | S6 updateEnemyHandCount:39940 < renderFieldResources:34293 < enemyPitchVfx:39983 | L4 updateEnemyHandCount:39940 < renderFieldResources:34293 < enemyPitchVfx:39983 | S2 enemyPitchVfx:39998 < renderVfxForEvent:44070 < ?:33383 | S121 ?:31775 < renderBoard:31761 < fightSafe:30004 | L94 ?:31775 < renderBoard:31761 < fightSafe:30004 | S7 ?:31834 < renderBoard:31761 < fightSafe:30004 | S12 ?:31775 < renderBoard:31761 < fightSafe:30004 | S7 handFlightProxy:39117 < ?:31793 < renderBoard:31761 | L18 handFlightProxy:39117 < ?:31793 < renderBoard:31761 | S3 ?:33270 < renderHand:33270 < fightSafe:30004 | L39 handBox:47634 < handCentre:47643 < renderHand:33293 | S45 ?:33300 < renderHand:33298 < fightSafe:30004 | S9 ?:33300 < renderHand:33298 < fightSafe:30004 | S13 syncTurnPlayedDim:31229 < updateControlsDisabled:31232 < fightSafe:30004",
+    "814 ms || afterPlayerActionCore:30037 752, afterPlayerAction:30028 752, fightSafe:30004 752, renderBoard:31376 367, renderHand:33262 222, glideBoardCardsBatch:35105 132, aiActNow:33368 123, renderVfxForEvent:43350 109, handCentre:47642 88, handBox:47631 87, rowHTML:31471 73, slotRowHTML:31443 66, enemyPitchVfx:39978 65, cardTileHTML:7496 63, abilityBadges:7785 59, boardCardHTML:32805 46, renderFieldResources:34292 39, applyHandPreviewStats:33216 32, renderHUD:34299 32, updateEnemyHandCount:39936 27, fxBatchVfx:42315 23, updateHqHpDisplay:34380 22, M.onEvent:18746 20, setNum:33225 20, at:42307 19, iconHTML:233 18, play:4526 17, renderLogLine:39001 14, pushLog:37972 14, w2StatusBadges:41196 14, swapText:383 14, swapIn:394 14, fightRules:15919 13, matchDarkLevel:15995 13, eng28FightDark:7671 13, eng28DarkPipOff:7675 13, echo1PipOff:7673 13, icoParts:231 13, pl2StatSnap:34689 12, skillText:2520 11 || self: getBoundingClientRect 235, getPropertyValue 86, setTimeout 31, (garbage collector) 30, renderBoard:31376 25, updateEnemyHandCount:39936 22, setNum:33225 20, slotRowHTML:31443 20, (program) 18, _parseTransform:13719 18, targetTest:13719 17, Element.getBoundingClientRect 16, requestAnimationFrame 15, w2StatusBadges:41196 14, :15920 13, icoParts:231 13 || forced: S11 updateEnemyHandCount:39940 < renderFieldResources:34293 < enemyPitchVfx:39983 | L6 updateEnemyHandCount:39940 < renderFieldResources:34293 < enemyPitchVfx:39983 | S2 enemyPitchVfx:39998 < renderVfxForEvent:44070 < ?:33383 | S21 ?:31582 < renderBoard:31582 < fightSafe:30004 | L45 ?:31582 < renderBoard:31582 < fightSafe:30004 | S16 ?:35111 < glideBoardCardsBatch:35111 < renderBoard:31682 | L68 ?:35111 < glideBoardCardsBatch:35111 < renderBoard:31682 | S11 handBox:47634 < handCentre:47643 < renderHand:33293 | L73 handBox:47634 < handCentre:47643 < renderHand:33293 | L17 ?:33300 < renderHand:33298 < fightSafe:30004 | S18 ?:33300 < renderHand:33298 < fightSafe:30004",
+    "565 ms || resolveRoundCore:35332 361, renderVfxForEvent:43350 159, updateCardWaitDisplay:34720 144, resolveCombat:8506 126, resolveCombatInner:8544 89, afterPlayerActionCore:30037 75, resolveRound:35304 68, endOfRoundUpkeep:7781 40, updateControlsDisabled:31231 31, fireRoundStartTriggers:7380 16, bloomCopyPass:2741 8, swapIn:394 7, fireReadyFor:7746 7, eq2ParasiteTick:4694 7, spendOnReady:7929 6, tone:4144 6, waitTickTone:4648 6, imgFor:373 5, swapText:383 5, statusSnap:7440 5, track:4095 5, playBuf:4128 5, applyPoisonTicks:7314 4, eachRow:7801 3, removeDeadCardsPass:8015 3, removeDeadCards:7976 3, sleep:35959 3, roundEndSettle:35953 3, vfx7Draws:42872 2, vfxcSkillVfx:43092 2, each:7382 2, hasBoom:8513 2, sideOf:25437 2, pickNextAttacker:8630 2, roundEndPauseMs:35951 1, reducedMotion:40221 1, labSkillFx:40795 1, startCower:2298 1, roundEndClear:35952 1, discoverEligibleAttackers:8576 1 || self: updateCardWaitDisplay:34720 130, (garbage collector) 116, resolveRound:35304 64, updateControlsDisabled:31231 30, resolveRoundCore:35332 29, resolveCombat:8506 27, resolveCombatInner:8544 20, endOfRoundUpkeep:7781 19, afterPlayerActionCore:30037 8, setTimeout 7, :35353 7, :2765 7, (program) 7, fireRoundStartTriggers:7380 6, spendOnReady:7929 6, add 6 || forced: S77 updateCardWaitDisplay:34736 < renderVfxForEvent:44043 < ?:35563 | L38 updateCardWaitDisplay:34736 < renderVfxForEvent:44043 < ?:35563"
+   ],
    "profile": {
-    "sampled_ms": 5782,
-    "self": [
+    "deep": [
      {
-      "name": "getBoundingClientRect [native]",
-      "ms": 2000
+      "name": "resolveRoundCore app.js:35332",
+      "ms": 4200
      },
      {
-      "name": "Qd index.html:12901",
-      "ms": 546
+      "name": "renderMatchUI app.js:30514",
+      "ms": 2845
      },
      {
-      "name": "querySelectorAll [native]",
-      "ms": 501
+      "name": "fightSafe app.js:30004",
+      "ms": 1928
      },
      {
-      "name": "(garbage collector) [native]",
-      "ms": 223
+      "name": "afterPlayerActionCore app.js:30037",
+      "ms": 1783
      },
      {
-      "name": "get clientWidth [native]",
+      "name": "afterPlayerAction app.js:30028",
+      "ms": 1635
+     },
+     {
+      "name": "renderHand app.js:33262",
+      "ms": 1463
+     },
+     {
+      "name": "renderBoard app.js:31376",
+      "ms": 1240
+     },
+     {
+      "name": "playCardByUid app.js:33558",
+      "ms": 1130
+     },
+     {
+      "name": "tick app.js:35145",
+      "ms": 1116
+     },
+     {
+      "name": "renderVfxForEvent app.js:43350",
+      "ms": 891
+     },
+     {
+      "name": "handCentre app.js:47642",
+      "ms": 738
+     },
+     {
+      "name": "handBox app.js:47631",
+      "ms": 702
+     },
+     {
+      "name": "run app.js:3024",
+      "ms": 554
+     },
+     {
+      "name": "settleRestPose app.js:39053",
+      "ms": 500
+     },
+     {
+      "name": "_fsCentreRaf app.js:34160",
+      "ms": 498
+     },
+     {
+      "name": "playAnimWatchdog app.js:34126",
+      "ms": 492
+     },
+     {
+      "name": "fitTopRowControls app.js:30481",
+      "ms": 480
+     },
+     {
+      "name": "fits app.js:30497",
+      "ms": 474
+     },
+     {
+      "name": "captureBoardCardRects app.js:35096",
+      "ms": 393
+     },
+     {
+      "name": "aiActNow app.js:33368",
+      "ms": 378
+     },
+     {
+      "name": "drawFlipNewHandCards app.js:33188",
+      "ms": 360
+     },
+     {
+      "name": "drawFlipVfx app.js:33198",
+      "ms": 358
+     },
+     {
+      "name": "resolveCombat engine.js:8506",
+      "ms": 256
+     },
+     {
+      "name": "rowHTML app.js:31471",
+      "ms": 247
+     },
+     {
+      "name": "slotRowHTML app.js:31443",
+      "ms": 232
+     },
+     {
+      "name": "resolveCombatInner engine.js:8544",
+      "ms": 218
+     },
+     {
+      "name": "boardCardHTML app.js:32805",
+      "ms": 209
+     },
+     {
+      "name": "abilityBadges app.js:7785",
+      "ms": 201
+     },
+     {
+      "name": "pushLog app.js:37972",
+      "ms": 199
+     },
+     {
+      "name": "updateHqHpDisplay app.js:34380",
+      "ms": 195
+     },
+     {
+      "name": "cardTileHTML app.js:7496",
+      "ms": 192
+     },
+     {
+      "name": "applyHandPreviewStats app.js:33216",
+      "ms": 191
+     },
+     {
+      "name": "renderLogLine app.js:39001",
+      "ms": 190
+     },
+     {
+      "name": "updateCardWaitDisplay app.js:34720",
+      "ms": 147
+     },
+     {
+      "name": "enemyPitchVfx app.js:39978",
+      "ms": 133
+     },
+     {
+      "name": "glideBoardCardsBatch app.js:35105",
+      "ms": 131
+     },
+     {
+      "name": "previewPlayStats engine.js:3851",
+      "ms": 129
+     },
+     {
+      "name": "fxHook app.js:42330",
+      "ms": 126
+     },
+     {
+      "name": "swapIn app.js:394",
+      "ms": 125
+     },
+     {
+      "name": "run engine.js:17171",
+      "ms": 119
+     },
+     {
+      "name": "M.enemyCardFlip engine.js:18321",
+      "ms": 119
+     },
+     {
+      "name": "replayAiArrivalEvents app.js:33523",
+      "ms": 116
+     },
+     {
+      "name": "swapText app.js:383",
+      "ms": 113
+     },
+     {
+      "name": "fightRailSync app.js:47623",
+      "ms": 108
+     },
+     {
+      "name": "logChipify app.js:38972",
+      "ms": 106
+     },
+     {
+      "name": "updateHpRibbon app.js:30251",
+      "ms": 103
+     },
+     {
+      "name": "updateControlsDisabled app.js:31231",
+      "ms": 103
+     },
+     {
+      "name": "onComplete app.js:39138",
+      "ms": 102
+     },
+     {
+      "name": "fxBatchVfx app.js:42315",
       "ms": 97
      },
      {
-      "name": "getImageData [native]",
+      "name": "renderHUD app.js:34299",
+      "ms": 96
+     },
+     {
+      "name": "land app.js:39135",
+      "ms": 95
+     },
+     {
+      "name": "battleLogSync app.js:39026",
+      "ms": 93
+     },
+     {
+      "name": "run app.js:39019",
+      "ms": 93
+     },
+     {
+      "name": "wireSettingsButton app.js:51507",
+      "ms": 92
+     },
+     {
+      "name": "wireHudChrome app.js:30196",
+      "ms": 92
+     },
+     {
+      "name": "bakedBuf app.js:4119",
       "ms": 90
      },
      {
-      "name": "vis3PipSource app.js:39052",
-      "ms": 79
+      "name": "renderFieldResources app.js:34292",
+      "ms": 89
      },
      {
-      "name": "fitBfDivider app.js:29988",
-      "ms": 76
+      "name": "fitBattlefieldZoomNow app.js:32332",
+      "ms": 89
+     },
+     {
+      "name": "tick app.js:32193",
+      "ms": 88
+     },
+     {
+      "name": "place app.js:39121",
+      "ms": 88
+     }
+    ],
+    "sampled_ms": 13103,
+    "self": [
+     {
+      "name": "Qd index.html:13719",
+      "ms": 2469
+     },
+     {
+      "name": "getBoundingClientRect [native]",
+      "ms": 1992
+     },
+     {
+      "name": "(anonymous) app.js:35157",
+      "ms": 652
+     },
+     {
+      "name": "getPropertyValue [native]",
+      "ms": 648
+     },
+     {
+      "name": "(garbage collector) [native]",
+      "ms": 608
+     },
+     {
+      "name": "querySelectorAll [native]",
+      "ms": 333
+     },
+     {
+      "name": "setTimeout [native]",
+      "ms": 325
+     },
+     {
+      "name": "_parseTransform index.html:13719",
+      "ms": 296
+     },
+     {
+      "name": "renderBoard app.js:31376",
+      "ms": 185
+     },
+     {
+      "name": "requestAnimationFrame [native]",
+      "ms": 182
+     },
+     {
+      "name": "removeProperty [native]",
+      "ms": 151
+     },
+     {
+      "name": "renderMatchUI app.js:30514",
+      "ms": 142
+     },
+     {
+      "name": "remove [native]",
+      "ms": 138
+     },
+     {
+      "name": "renderVfxForEvent app.js:43350",
+      "ms": 134
+     },
+     {
+      "name": "updateCardWaitDisplay app.js:34720",
+      "ms": 128
+     },
+     {
+      "name": "querySelector [native]",
+      "ms": 118
+     },
+     {
+      "name": "battleLogSync app.js:39026",
+      "ms": 93
+     },
+     {
+      "name": "updateControlsDisabled app.js:31231",
+      "ms": 83
+     },
+     {
+      "name": "appendChild [native]",
+      "ms": 83
+     },
+     {
+      "name": "add [native]",
+      "ms": 74
+     },
+     {
+      "name": "wireSettingsButton app.js:51507",
+      "ms": 72
+     },
+     {
+      "name": "cardChipEl app.js:7556",
+      "ms": 71
+     },
+     {
+      "name": "syncHandScroll app.js:33240",
+      "ms": 69
+     },
+     {
+      "name": "resolveRound app.js:35304",
+      "ms": 67
+     },
+     {
+      "name": "resolveRoundCore app.js:35332",
+      "ms": 66
+     },
+     {
+      "name": "wd index.html:13719",
+      "ms": 62
+     },
+     {
+      "name": "_renderCSSTransforms index.html:13719",
+      "ms": 56
+     },
+     {
+      "name": "syncSceneFx app.js:7317",
+      "ms": 55
+     },
+     {
+      "name": "imgFor app.js:373",
+      "ms": 53
+     },
+     {
+      "name": "setNum app.js:33225",
+      "ms": 53
+     },
+     {
+      "name": "resolveCombatInner engine.js:8544",
+      "ms": 52
+     },
+     {
+      "name": "updateHqHpDisplay app.js:34380",
+      "ms": 51
+     },
+     {
+      "name": "put app.js:30295",
+      "ms": 50
+     },
+     {
+      "name": "getAnimations [native]",
+      "ms": 49
+     },
+     {
+      "name": "syncSkyFx app.js:36112",
+      "ms": 49
+     },
+     {
+      "name": "replaceChild [native]",
+      "ms": 48
+     },
+     {
+      "name": "mb2FitPhoneBoard app.js:32127",
+      "ms": 46
+     },
+     {
+      "name": "render index.html:13719",
+      "ms": 45
+     },
+     {
+      "name": "renderHand app.js:33262",
+      "ms": 45
+     },
+     {
+      "name": "pinBattleLog app.js:39025",
+      "ms": 45
+     },
+     {
+      "name": "at app.js:47633",
+      "ms": 44
+     },
+     {
+      "name": "_initTween index.html:13719",
+      "ms": 40
+     },
+     {
+      "name": "getElementById [native]",
+      "ms": 39
+     },
+     {
+      "name": "matchMedia [native]",
+      "ms": 38
+     },
+     {
+      "name": "abilityBadges app.js:7785",
+      "ms": 37
      }
     ],
     "entry": [
      {
-      "name": "(native / GSAP / anonymous only)",
-      "ms": 2262
-     },
-     {
       "name": "resolveRoundCore",
-      "ms": 939
+      "ms": 4196
      },
      {
       "name": "updateRoot",
-      "ms": 667
+      "ms": 2229
+     },
+     {
+      "name": "(native / GSAP / anonymous only)",
+      "ms": 1843
      },
      {
       "name": "playCardByUid",
-      "ms": 610
-     },
-     {
-      "name": "run",
-      "ms": 214
+      "ms": 1130
      },
      {
       "name": "afterPlayerAction",
-      "ms": 195
+      "ms": 754
+     },
+     {
+      "name": "run",
+      "ms": 683
      }
     ],
     "callers": [
      {
-      "name": "getBoundingClientRect <- tick:33117",
-      "ms": 1506
-     },
-     {
-      "name": "querySelectorAll <- tick:33117",
-      "ms": 359
-     },
-     {
       "name": "(garbage collector) <- ?",
-      "ms": 223
+      "ms": 608
      },
      {
-      "name": "getBoundingClientRect <- captureBoardCardRects:33071",
-      "ms": 104
+      "name": "getBoundingClientRect <- fits:30497",
+      "ms": 469
      },
      {
-      "name": "get clientWidth <- fitTopRowControls:28613",
-      "ms": 97
+      "name": "getBoundingClientRect <- captureBoardCardRects:35096",
+      "ms": 369
      },
      {
-      "name": "getBoundingClientRect <- renderBoard:29473",
-      "ms": 91
+      "name": "getBoundingClientRect <- renderBoard:31376",
+      "ms": 296
+     },
+     {
+      "name": "getBoundingClientRect <- drawFlipVfx:33198",
+      "ms": 224
+     },
+     {
+      "name": "querySelectorAll <- playAnimWatchdog:34126",
+      "ms": 154
      }
     ]
    }
+  },
+  {
+   "name": "fight map 20 (high) awake",
+   "group": "LAG1",
+   "cfg": 390,
+   "map": 20,
+   "fx": "high",
+   "started": "mpd 18-A-3",
+   "wall_ms": 2643,
+   "cpu_ms": 1979,
+   "script_ms": 353,
+   "tbt_ms": 109,
+   "long_tasks": 2,
+   "max_task_ms": 154,
+   "style_ms": 213.2,
+   "style_n": 128,
+   "layout_ms": 0,
+   "layout_n": 0,
+   "paint_ms": 0,
+   "frames": 127,
+   "frame_p50": 16.7,
+   "frame_p95": 33.4,
+   "frames_over_50": 1,
+   "jank_ms": 533,
+   "heap_mb": 21.4,
+   "dom_nodes": 1088,
+   "rect_n": 792,
+   "rect_ms": 17,
+   "cs_n": 396,
+   "ev_top": "Commit 328, UpdateLayoutTree 213, MajorGC 147, V8.GC_MARK_COMPACTOR 147, PrePaint 133, IntersectionObserverController::computeIntersections 60, V8.GC_MC_EVACUATE 55, V8.GC_MC_EVACUATE_UPDATE_POINTERS 35, V8.GC_MC_INCREMENTAL 34, V8.GC_MC_INCREMENTAL_EMBEDDER_TRACING 34, V8.GC_HEAP_EMBEDDER_TRACING_EPILOGUE 26, V8.GC_MC_EVACUATE_UPDATE_POINTERS_TO_NEW_ROOTS 21, V8.GC_MC_FINISH 20, V8.GC_MC_SWEEP_START_JOBS 20, V8.GC_MC_CLEAR 15, V8.GC_MC_CLEAR_JOIN_JOB 15, V8.GC_MC_INCREMENTAL_START 14, V8.GC_MC_CLEAR_MAPS 13, V8.GC_MC_MARK 11, V8.GC_MC_EVACUATE_REBALANCE 11, V8.GC_MC_EVACUATE_UPDATE_POINTERS_POINTER_TABLES 10, V8.GC_MC_EVACUATE_COPY 8, V8.GC_MC_MARK_RETAIN_MAPS 6, V8.GC_MC_INCREMENTAL_EXTERNAL_EPILOGUE 4",
+   "style_by_size": {
+    "1-4": {
+     "n": 128,
+     "ms": 213.4,
+     "elems": 384
+    }
+   },
+   "tasks_top": [
+    "154 ms at 826: MajorGC 147",
+    "55 ms at 1457: ",
+    "40 ms at 148: FireAnimationFrame 21, FunctionCall 21, Commit 18, UpdateLayoutTree 1, PrePaint 0, Layerize 0",
+    "36 ms at 980: FireAnimationFrame 19, FunctionCall 18, UpdateLayoutTree 6, Commit 2, HitTest 0, PrePaint 0, Layerize 0",
+    "36 ms at 1227: ",
+    "31 ms at 1581: ",
+    "30 ms at 1135: ",
+    "29 ms at 0: Commit 19, FireAnimationFrame 10, FunctionCall 10, UpdateLayoutTree 0, PrePaint 0, Layerize 0",
+    "24 ms at 652: FireAnimationFrame 18, FunctionCall 14, UpdateLayoutTree 8, PrePaint 0, Commit 0, Layerize 0",
+    "24 ms at 723: FireAnimationFrame 22, FunctionCall 22, UpdateLayoutTree 13, PrePaint 1, Commit 0, Layerize 0",
+    "23 ms at 2533: Commit 23, FireAnimationFrame 0, FunctionCall 0, UpdateLayoutTree 0, PrePaint 0, Layerize 0",
+    "23 ms at 586: FireAnimationFrame 8, FunctionCall 8, PrePaint 4, Commit 1, UpdateLayoutTree 0, Layerize 0",
+    "23 ms at 1203: ",
+    "22 ms at 95: FireAnimationFrame 10, FunctionCall 9, PrePaint 1, UpdateLayoutTree 1, Commit 0, Layerize 0"
+   ]
   }
  ]
 }

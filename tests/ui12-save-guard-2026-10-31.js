@@ -42,7 +42,7 @@ ok(!G.progressPushAllowed(0, 129, false) && G.progressPushAllowed(129, 129, fals
 
 // ---------------------------------------------------------------- the app's sync code against a fake cloud
 const FNS = ['isSignedIn', 'cloudSyncSettled', 'cloudPendingNow', 'cloudAuthBusyAdd', 'cloudPendingChanged', 'ui12ScheduleCloudRetry', 'applySessionIdentity', 'applySessionIdentityInner',
-  'cloudPullState', 'cloudShardsColumnMissing', 'cloudBlossomsColumnMissing', 'cloudPushCurrencies', 'cloudPushCardLevels', 'cloudCopiesColumnMissing', 'cloudPushDecks', 'cloudPushRating',
+  'cloudCardRows', 'cloudPullState', 'cloudShardsColumnMissing', 'cloudBlossomsColumnMissing', 'cloudPushCurrencies', 'cloudPushCardLevels', 'cloudCopiesColumnMissing', 'cloudPushDecks', 'cloudPushRating',
   'liveCanWrite', 'liveTableMissing', 'progressSnapshot', 'snapshotHash', 'progressShrinkOk', 'progressUnionCloud' /* 2026-11-26 (FIXPACK1) */, 'livePullProgress', 'livePushProgress', 'fix3AfterSignIn', 'gsiHandleCredential',
   'fix3SignupPending', 'fix3SetSignupPending', 'hasChosenName', 'markNameChosen'];
 function makeWorld(opts){
@@ -58,8 +58,8 @@ function makeWorld(opts){
   const delay = t=> sleep(opts.delays && opts.delays[t] != null ? opts.delays[t] : 25);
   const q = table=>{ const st = {table, filters: {}};
     const api = {
-      select(){ st.op = 'select'; return api; }, eq(k, v){ st.filters[k] = v; return api; },
-      maybeSingle(){ return run(); }, then(res, rej){ return run().then(res, rej); },
+      select(){ if(st.op === 'update') st.joined = true; else st.op = 'select'; return api; }, gte(){ return api; }, neq(){ return api; }, eq(k, v){ st.filters[k] = v; return api; },
+      order(){ return api; }, maybeSingle(){ return run(); }, then(res, rej){ return run().then(res, rej); },
       upsert(row){ st.op = 'upsert'; st.row = row; return {then: (res, rej)=> run().then(res, rej)}; },
       update(row){ st.op = 'update'; st.row = row; return api; },
     };
@@ -78,7 +78,8 @@ function makeWorld(opts){
           else { const id = r.id || r.profile_id; db[table][id] = Object.assign({}, db[table][id] || {}, r); } });
         return {error: null};
       }
-      if(st.op === 'update'){ const id = st.filters.id; if(db[table][id]) Object.assign(db[table][id], st.row); return {error: null}; }
+      if(st.joined && table === 'profiles') return {data: null, error: {code: 'PGRST200', message: 'no relationship here'}}; // OPT2 (2026-12-31): this stand-in answers part by part
+      if(st.op === 'update'){ const id = st.filters.id || st.filters.profile_id; if(db[table][id]) Object.assign(db[table][id], st.row); return {error: null}; }
       return {error: null};
     }
     return api; };
@@ -107,15 +108,19 @@ function makeWorld(opts){
     var cloudShardsHoldUntil = 0; // 2026-12-16 (SECREV3): the shard hold after a refusal, declared in arena_app.js beside cloudPushCurrencies
     var deckSyncDirty = false, deckSyncTimer = null, fix3AfterSignInBusy = false, fix3AuthReturn = null, playSubTab = null, conquestSelectedMap = null;
     var myRating = 1000, myCurrencies = {gold: 100, gems: 0, dust: 0, metal: 0}, myUnlockedCardIds = new Set(['otter-scout', 'basic-a']), myCardLevels = {}, myDiscoveredCardIds = new Set(), mySeenCardIds = null, myMateria = null;`;
-  vm.runInNewContext(pre + '\n' + guard + '\n' + FNS.map(fnSrc).join('\n') + `\nthis.$ = {applySessionIdentity, fix3AfterSignIn, gsiHandleCredential, livePushProgress, livePullProgress, cloudPushCurrencies, cloudSyncSettled,
+  vm.runInNewContext(pre + '\n' + guard + '\n' + between('// SAVEFAST1_PROGRESS:BEGIN', '// SAVEFAST1_PROGRESS:END') + '\nfunction expeditionSaveChanged(){} function rpcMissing(){ return false; }\n' + FNS.map(fnSrc).join('\n') + '\n' + between('// WALLET_OPT2:BEGIN', '// WALLET_OPT2:END') + '\nvar cloudOwnProfileRead = null, Social = {}, Registry = {users: {remember(){}}};\n' + between('// CLOUD_READS:BEGIN', '// CLOUD_READS:END') + `\nfunction fightPayResume(){}\nthis.$ = {applySessionIdentity, fix3AfterSignIn, gsiHandleCredential, livePushProgress, livePullProgress, cloudPushCurrencies, cloudSyncSettled,
     get uid(){ return cloudUserId; }, get settledUid(){ return cloudSyncSettledUid; }, get cur(){ return myCurrencies; }, get levels(){ return myCardLevels; }, get job(){ return cloudIdentityJob; }, get busy(){ return cloudAuthBusy; } };`, ctx);
   const user = {id: uid, email: 'player@example.test', is_anonymous: false, user_metadata: {full_name: 'Test Player'}};
-  ctx.sbClient = { from: q, auth: { async signInWithIdToken(){ await delay('auth');
+  // 2026-12-31 (OPT2): progress goes up as progress_patch_v2: the changed keys, only onto the row it was made for
+  const rpc = async (name, a)=>{ await delay('write'); const row = db.player_progress[uid]; if(!row || Date.parse(row.updated_at) !== Date.parse(a.p_expect)) return {data: null, error: null};
+    Object.assign(row.data, JSON.parse(JSON.stringify(a.p_set))); a.p_unset.forEach(k=> delete row.data[k]); row.updated_at = a.p_at; log.push({op: 'upsert', table: 'player_progress', row: JSON.parse(JSON.stringify(row))}); return {data: row.updated_at, error: null}; };
+  ctx.sbClient = { from: q, rpc, auth: { async signInWithIdToken(){ await delay('auth');
     // supabase-js fires onAuthStateChange(SIGNED_IN) before signInWithIdToken resolves; initCloudSync's listener does this:
     ctx.$.applySessionIdentity(user).then(()=>{ ctx.$.fix3AfterSignIn(); });
     return {data: {user, session: {user}}, error: null}; } } };
   return {ctx, ls, db, log, user, later, $: ctx.$};
 }
+const writes = w=> w.log.filter(e=> e.op !== 'select' && !(e.table === 'profiles' && Object.keys(e.row || {}).join() === 'last_seen_at')); // OPT2 (2026-12-31): the sign-in's read is the "last seen" write, answering with the rows
 const progressWrites = w=> w.log.filter(e=> e.op === 'upsert' && e.table === 'player_progress');
 const settle = async w=>{ for(let i = 0; i < 40; i++){ await sleep(30); if(!w.$.job) break; } await sleep(150); };
 
@@ -164,13 +169,13 @@ const settle = async w=>{ for(let i = 0; i < 40; i++){ await sleep(30); if(!w.$.
   {
     const w = makeWorld({failRead: {profiles: true}});
     await w.$.applySessionIdentity(w.user); await w.$.fix3AfterSignIn(true); w.$.livePushProgress(true); await settle(w);
-    ok(!w.log.some(e=> e.op !== 'select'), `a failed profiles read writes nothing (was: seeded the cloud from the fresh save) ${w.log.filter(e=> e.op !== 'select').map(e=> e.table)}`);
+    ok(!writes(w).length, `a failed profiles read writes nothing (was: seeded the cloud from the fresh save) ${writes(w).map(e=> e.table)}`);
     ok(!w.$.cloudSyncSettled() && w.later.some(t=> t.ms >= 15000), 'unsettled, a retry is scheduled');
   }
   {
     const w = makeWorld({failRead: {player_progress: true}});
     await w.$.applySessionIdentity(w.user); await w.$.fix3AfterSignIn(true); w.$.livePushProgress(true); await settle(w);
-    ok(!w.log.some(e=> e.op !== 'select'), 'a failed progress read writes nothing');
+    ok(!writes(w).length, 'a failed progress read writes nothing');
     ok(!w.$.cloudSyncSettled(), 'and the account stays unsettled');
   }
   {

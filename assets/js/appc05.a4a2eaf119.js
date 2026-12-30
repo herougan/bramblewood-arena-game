@@ -136,6 +136,16 @@ function dropStaleArtPath(id, d){
   return Object.assign({}, d, {art: base.art});
 }
 function net1OvrSlim(r){ return r.deleted ? r : {id: r.id, data: r.data, deleted: r.deleted, deleted_snapshot: null, updated_at: r.updated_at}; }
+function applyOverrideRow(r){
+  if(!r || typeof r.id !== 'string') return null;
+  ovrOnPage[r.id] = r.updated_at;
+  if(r.id.startsWith('__cfg:')){ applyCloudCfgRow(r); return 'cfg'; }
+  if(CARD_ID_RENAMED[r.id]) return null;
+  cloudOverrideIds.add(r.id);
+  if(r.deleted){ liveDeletes[r.id] = true; liveTombstones[r.id] = {id:r.id, __deleted:true, deletedSnapshot:r.deleted_snapshot, deletedAt:r.updated_at}; delete liveCards[r.id]; }
+  else { const d = r.data && cloudCardData(r); if(d) liveCards[r.id] = d; else delete liveCards[r.id]; delete liveDeletes[r.id]; delete liveTombstones[r.id]; }
+  return 'card';
+}
 async function publishNodeEdits(mapId){
   persistNodeEdits();
   const edits = nodeEdits[mapId];
@@ -556,10 +566,36 @@ function resetCloudIdentity(){
 async function signOutAndSwitch(){
   const real = isSignedIn();
   await cloudSignOut();
-  if(real){ try{ Object.keys(localStorage).filter(k=> /^(bramblewood|bw_)/.test(k) && !DEVICE_SETTING_KEYS.test(k)).forEach(k=> localStorage.removeItem(k)); sessionStorage.clear(); }catch(e){} }
+  if(real){ try{ Object.keys(localStorage).filter(k=> /^(bramblewood|bw_)/.test(k) && !DEVICE_SETTING_KEYS.test(k) && k !== FIGHT_PAY_KEY).forEach(k=> localStorage.removeItem(k)); sessionStorage.clear(); }catch(e){} }
   location.reload();
 }
+async function walletSettle(cur, uid, load){
+  if(!walletMine(cur, uid, load) && walletRec(uid)){ const { data, error } = await walletAsk(uid); if(error || !data || uid !== cloudUserId) return null; cur = data; }
+  if(walletMine(cur, uid, load)){ walletKnow(cur, uid); return true; }
+  walletTake(cur, uid); return false;
+}
+function walletTake(cur, uid){
+  myCurrencies = {gold:Number(cur.gold)||0, gems:Number(cur.gems)||0, dust:Number(cur.dust)||0, metal:Number(cur.metal)||0,
+    raidPoints: cur.raid_points!=null ? Number(cur.raid_points) : 3, raidPointsUpdatedAt: cur.raid_points_updated_at || null,
+    kroon: Number((myCurrencies && myCurrencies.kroon) || 0), laurels: Number((myCurrencies && myCurrencies.laurels) || 0),
+    kibble: Number((myCurrencies && myCurrencies.kibble) || 0), food: Number((myCurrencies && myCurrencies.food) || 0), beer: Number((myCurrencies && myCurrencies.beer) || 0),
+    raidShards: cur.raid_shards && typeof cur.raid_shards === 'object' && (Object.keys(cur.raid_shards).length || walletRec(uid)) ? raidShardsClean(cur.raid_shards) : raidShardsClean(myCurrencies && myCurrencies.raidShards),
+    blossoms: cur.blossoms != null ? Math.max(0, Number(cur.blossoms)||0) : Math.max(0, Number((myCurrencies && myCurrencies.blossoms) || 0))};
+  walletSeenAt = Date.now(); walletPut({uid, at: cur.updated_at, b: walletRow(cur), s: [], t: null}); saveCurrencies(true);
+}
+function walletGranted(kind, n){ const v = walletAny(); if(v && kind in WALLET_CAP){ v.g = v.g || {}; v.g[kind] = (Number(v.g[kind]) || 0) + n; walletPut(v); } }
 function cloudShardsRefused(error){ return !!error && error.code !== 'PGRST204' && error.code !== '42703' && /raid_shards/i.test(error.message || '') && !/could not find|column/i.test(error.message || ''); }
+async function cloudCardRows(uid, cols){
+  const rows = [];
+  for(;;){
+    let q = sbClient.from('player_card_unlocks').select(cols, {count: 'exact'}).eq('profile_id', uid); if(rows.length) q = q.gt('card_id', rows[rows.length - 1].card_id);
+    const { data, error, count } = await q.order('card_id');
+    if(error || !Array.isArray(data)) return {data: null, error: error || {message: 'no card rows'}};
+    rows.push(...data);
+    if(data.length >= (Number.isFinite(count) ? count : data.length < 1000 ? 0 : Infinity)) return {data: rows, error: null};
+    if(!data.length) return {data: null, error: {message: 'card rows cut short'}};
+  }
+}
 function deckSyncTomb(id, now){ if(!id) return; const t = deckSyncRead(deckSyncKey(DECK_SYNC_TOMBS_KEY)); t[id] = now || Date.now(); deckSyncWrite(deckSyncKey(DECK_SYNC_TOMBS_KEY), t); }
 async function gsiHandleCredential(response, rawNonce){
   if(!sbClient) throw new Error('Cloud sync is not available right now.');
@@ -987,6 +1023,9 @@ function asyncStagePool(stage){
   const rec = loadAsyncGhosts().filter(g=> g.owner!==myGhostOwnerId());
   return Ghosts.buildStagePool(getCardDefs(), stage, rec, Date.now());
 }
+function liveTableMissing(error){ return !!error && (/does not exist|schema cache|relation/i.test(error.message||'') || error.code==='42P01' || error.code==='PGRST205'); }
+function sf1Saves(d){ try{ const o = JSON.parse((d && d[SF1_SAVES]) || '{}'); return o && typeof o === 'object' ? o : {}; }catch(e){ return {}; } }
+function sf1Last(last, row){ const at = sf1Saves(row)[sf1Device()]; return (sf1Open(last).find(q=> Date.parse(q.at) === at)) || last; }
 function dlgHeld(){ stackSync(); return stackBusy(); }
 function playFactionWarning(text){ const id = 'warn:' + text.slice(0, 24); DIALOGUES[id] = {lines:[{who:factionVoice(), text}]}; return playDialogue(id); }
 function storyStageRun(script){ const out = []; for(const l of (script && script.lines) || []){ if(l.options || l.act || l.goto || l.label) break; out.push(l); } return out; }
@@ -1770,6 +1809,20 @@ async function adminRestartRaid(def){
   else { const l = loadRaidLocalRestarts().filter(r=> r.cycle >= cycle - 1); l.push({raidId: def.id, cycle, instance: null, at: now}); try{ localStorage.setItem(RAID_RESTARTS_KEY, JSON.stringify(l.slice(-50))); }catch(e){} }
   return {live, at: now};
 }
+async function checkRaidFalls(){
+  try{ if(typeof sbClient === 'undefined' || !sbClient || LiveData.available === false) return false;
+    const live = liveRaidDefs(); if(!live.length) return true; const hardest = live[live.length - 1]; let all = true;
+    for(const def of live){ const cycle = RaidM.cycleOf(Date.now()), inst = myRaidInstance(def, cycle);
+      if(!(await liveRefreshRaidParts(def.id, cycle)) || !(liveRaidParts[def.id + ':' + cycle] || {}).full) all = false;
+      const st = currentRaidStateFor(def); if(!st.defeated) continue;
+      const key = 'raidFall:' + def.id + ':' + cycle + (st.gen ? ':g' + st.gen : '') + (inst > 1 ? ':i' + inst : ''); if(loadDialogueFlags()[key]) continue;
+      setDialogueFlag(key, true);
+      const rows = ((liveRaidParts[def.id + ':' + cycle] || {}).rows || []).slice().sort((a, b)=> (b.at||0) - (a.at||0)), last = rows[0];
+      const fresh = last && Date.now() - (last.at||0) < NET1_WORLD_MS + 60e3;
+      showToast(TX('toast.has-fallen', {name: def.name, v2: last && last.name ? ` The last blow: ${last.name}.` : ''}), 'ok');
+      if(fresh && def === hardest){ grantCurrency('dust', econPay('raids', 'dust', 5)); grantCurrency('gold', econPay('raids', 'gold', 4));   setTimeout(()=> showToast(TX('toast.for-being-there-when-it-fell'), 'ok'), 2600); }
+    } return all; }catch(e){ return false; }
+}
 function raidClaimsFor(def){
   const now = Date.now(), cyc = RaidM.cycleOf(now), me = myGhostOwnerId();
   let claimed = {}; try{ claimed = JSON.parse(localStorage.getItem(RAID_CLAIMS_KEY)||'{}') || {}; }catch(e){}
@@ -2023,9 +2076,11 @@ async function handInFight(m){
     m.fightHandIn = error ? 'error' : data;
   }catch(e){ m.fightHandIn = 'error'; }
   if(m.fightReward && !m.fightReward.settled){
-    if(m.fightHandIn === 'accepted') await settleFightReward(m); else fightRewardPayLocal(m);
+    if(/accepted|already handed in/.test(m.fightHandIn)) await settleFightReward(m); else fightRewardPayLocal(m);
   }
 }
+function fightPayNote(m){ const fr = m.fightReward, v = fightPayRead(); if(fr.noted && !v[m.fightSession]) return; v[m.fightSession] = {uid: cloudUserId, pay: fr.local, r: {v: 1, winner: 1, round: m.round, rank: m.conquestRankEarned || null, firstClear: !!m.fightFirstClear}}; fightPayOwn.add(m.fightSession); Object.keys(v).slice(0, -20).forEach(k=> delete v[k]); fightPayPut(v);
+  fr.noted = walletNum((fightPayRead()[m.fightSession] || {}).pay) === walletNum(fr.local); }
 function dungeonConfig(node){
   const d = Object.assign({}, DUNGEON_DEFAULTS, (node && node.dungeon) || {});
   const sc = skirmishCastle(node);
@@ -4569,7 +4624,7 @@ async function ui17CloudReset(client, uid){
     run('player_card_unlocks', client.from('player_card_unlocks').delete().eq('profile_id', uid)),
     run('player_decks', client.from('player_decks').delete().eq('profile_id', uid)),
     run('match_history', client.from('match_history').delete().eq('profile_id', uid)),
-    run('player_currencies', client.from('player_currencies').update(Object.assign({}, UI17_NEW_CURRENCIES, {raid_points_updated_at: now})).eq('profile_id', uid)),
+    run('player_currencies', client.from('player_currencies').update(Object.assign({}, UI17_NEW_CURRENCIES, {raid_points_updated_at: now, updated_at: now})).eq('profile_id', uid)),
     run('profiles', client.from('profiles').update({display_name: 'Woodland Warrior'}).eq('id', uid)),
     run('player_progress', client.from('player_progress').update({data: {bw_progress_shrink_ok: '1'}, updated_at: now}).eq('profile_id', uid)),
   ]);

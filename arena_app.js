@@ -4668,7 +4668,7 @@ async function checkGameVersion(force){
   if(typeof location === 'undefined' || !/^https?:/.test(location.protocol) || BUILD_ID.startsWith('__')) return null;
   if(_baselineHash === null && IntegrityM && IntegrityM.cardDataHashAsync){ try{ const h = await IntegrityM.cardDataHashAsync(CARD_DEFS_BASELINE); if(_baselineHash === null) _baselineHash = h; }catch(e){} } // 2026-12-15 (package LAG1): the first hash natively (SubtleCrypto), not the 250 ms JS sha256 at 4x
   if(!cardDataIntact()){
-    versionBanner('bad', 'This copy of the game’s card data is damaged. Reload to get a clean copy.', 'Reload', ()=> location.reload());
+    versionBanner('bad', 'This copy of the game’s card data is damaged. Reload to get a clean copy.', 'Reload', bwCleanReload);
     try{ if(typeof cheat2Flag === 'function') cheat2Flag('card-hash', {where: 'page'}); }catch(e){} // CHEAT2 (2026-11-16): noted, the banner is as before
     return 'corrupt-local';
   }
@@ -4682,7 +4682,9 @@ async function checkGameVersion(force){
     try{ if(typeof cheat2Clock === 'function') cheat2Clock(Date.parse((r.headers && r.headers.get('date')) || '')); }catch(e){} // CHEAT2 (2026-11-16): device clock vs the server's
     if(r.ok) v = await r.json(); }catch(e){ return null; }
   if(!v || !v.build) return null;
+  if(v.sw === false) bwSwOff();
   if(v.build !== BUILD_ID){
+    try{ if(navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r=> r && r.update()).catch(()=>{}); }catch(e){} // OPT6: the new pieces come to the device while the player reads the banner
     // 2026-11-07 (package UI27 #5, owner 08:54: "after pressing Update the game still asks to update; a refresh fixed it"). Cause: main shipped
     // deploys whose version.json came from an older build than their index.html (8 of the last 30 main commits, e.g. ab178407, 57aa596b: a merge
     // took index.html from the rebuild or the package but kept main's version.json). Every load then compared a build stamp the page could never
@@ -4695,12 +4697,18 @@ async function checkGameVersion(force){
     return 'outdated';
   }
   if(v.cardHash && v.cardHash !== baselineCardHash()){
-    versionBanner('bad', 'The card data for this version doesn’t check out. Reload, and tell us if this keeps happening.', 'Reload', ()=> location.reload());
+    versionBanner('bad', 'The card data for this version doesn’t check out. Reload, and tell us if this keeps happening.', 'Reload', bwCleanReload);
     try{ if(typeof cheat2Flag === 'function') cheat2Flag('card-hash', {where: 'version.json'}); }catch(e){} // CHEAT2 (2026-11-16)
     return 'corrupt';
   }
   return 'ok';
 }
+// 2026-12-31 (package OPT6): the service worker (sw.js, from bramblewood-sw.js) goes on once the game has started and rested, so its own fetches never compete with the first screen;
+// the website only (https, not in a frame), and not on a line set to save data. "?nosw" in the address or "sw": false in version.json takes it off again.
+let bwSwStop = false;
+async function bwSwOff(){ bwSwStop = true; try{ for(const r of await navigator.serviceWorker.getRegistrations()){ if(r.active) r.active.postMessage('off'); await r.unregister(); } for(const n of await caches.keys()) if(n.startsWith('bw-')) await caches.delete(n); }catch(e){} }
+function bwCleanReload(){ let went = false; const go = ()=>{ if(!went){ went = true; location.reload(); } }; bwSwOff().then(go, go); setTimeout(go, 1500); } // the device's own copy of the damaged file goes first
+function bwSwOn(){ try{ if(bwSwStop || !navigator.serviceWorker || location.protocol !== 'https:' || window.top !== window || (navigator.connection || {}).saveData) return; if(/[?&]nosw\b/.test(location.search)) return bwSwOff(); navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(()=>{}); }catch(e){} }
 // 2026-11-07 (package UI27 #5): the Update button's record ({to, from, at, tries} in sessionStorage) and the cache-busting load.
 const UI27_UPDATE_KEY = 'bramblewood_update_to_v1', UI27_UPDATE_IGNORE = 'bramblewood_update_ignore_v1';
 function ui27UpdateRec(){ try{ return JSON.parse(sessionStorage.getItem(UI27_UPDATE_KEY) || 'null'); }catch(e){ return null; } }
@@ -4720,6 +4728,7 @@ function ui27GoUpdate(serverBuild){
 }
 try{ if(typeof location !== 'undefined' && /[?&]v=/.test(location.search) && typeof history !== 'undefined' && history.replaceState){ const u = new URL(location.href); u.searchParams.delete('v'); history.replaceState(history.state, '', u.pathname + (u.search || '') + u.hash); } }catch(e){}
 if(typeof window !== 'undefined'){
+  window.addEventListener('load', ()=> setTimeout(()=> (window.requestIdleCallback || setTimeout)(bwSwOn), 8000)); // OPT6
   window.addEventListener('load', ()=> setTimeout(()=> (window.requestIdleCallback || setTimeout)(()=> checkGameVersion(false)), 4000)); // 2026-11-12 (package PERF3): idle, it hashes the card data on first run
   document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) checkGameVersion(false); });
   window.addEventListener('focus', ()=>{ if(!document.hidden) checkGameVersion(false); }); window.addEventListener('online', ()=> checkGameVersion(false)); // 2026-11-18 (POLL1): events first, the slow loop is the backstop
@@ -4821,7 +4830,7 @@ function getCardDefs0(){
   _cardDefsCache = res; _cardDefsSig = sig;
   // 2026-10-17 (fight lag): while a round plays back, nothing edits the cards, but every replayed beat is its own task, so the defs
   // were rebuilt (~5-10 ms) on nearly every beat. During playback the copy now lives for a second.
-  if(!_cardDefsTick){ _cardDefsTick = true; let ms = 0; try{ if(matchState && (matchState.resolving || !matchState.over)) ms = 1000; }catch(e){} try{ if(!ms && currentTab === 'codex') ms = 1500; }catch(e){} try{ if(!ms && document.documentElement.classList.contains('po2-open')) ms = 1500; }catch(e){} /* 2026-12-16 (PERF2, B3): the pack opener asks for the defs on every card and flight; the signature still catches a change */ /* 2026-12-08 (package PERFCODEX): opening the Codex rebuilt the defs 8 times (about 17 ms each) as every idle slice asked again; the Codex keeps the copy 1.5 s (edits call invalidateCardDefs) */ /* 2026-11-12 (package PERF4): a fight on screen keeps the copy 1 s too: the 0 ms expiry rebuilt the defs (5-10 ms) on every render call outside a replay; _cardDefsSignature still catches edits */ /* matchState is declared further down */ setTimeout(_cardDefsExpire, ms); }
+  if(!_cardDefsTick){ _cardDefsTick = true; let ms = performance.now() < 20000 ? 1000 : 0; /* OPT4 (2026-12-31): the start asks from many tasks of its own (5 builds, 30 ms each at 4x CPU) */ try{ if(matchState && (matchState.resolving || !matchState.over)) ms = 1000; }catch(e){} try{ if(!ms && currentTab === 'codex') ms = 1500; }catch(e){} try{ if(!ms && document.documentElement.classList.contains('po2-open')) ms = 1500; }catch(e){} /* 2026-12-16 (PERF2, B3): the pack opener asks for the defs on every card and flight; the signature still catches a change */ /* 2026-12-08 (package PERFCODEX): opening the Codex rebuilt the defs 8 times (about 17 ms each) as every idle slice asked again; the Codex keeps the copy 1.5 s (edits call invalidateCardDefs) */ /* 2026-11-12 (package PERF4): a fight on screen keeps the copy 1 s too: the 0 ms expiry rebuilt the defs (5-10 ms) on every render call outside a replay; _cardDefsSignature still catches edits */ /* matchState is declared further down */ setTimeout(_cardDefsExpire, ms); }
   return res;
 }
 // 2026-11-13 (package PERF5, owner 23:47 #12 "unit death and damage numbers have a small frame drop"): the 1 s expiry rebuilt the defs (5-8 ms on
@@ -5771,13 +5780,13 @@ const CARD_ID_RENAMED = {'ember-tetra-3caj': 'ember-tetra', 'phoenix-mushrooms-u
 // NET1_OVR:BEGIN (tests/net1-2026-11-12.js evaluates this block)
 // 2026-11-12 (package NET1, owner 00:43 "network optimisation ... support 10,000 concurrent players"): every load read the whole card_overrides
 // table (243 rows, ~310 KB of JSON, half of it deleted_snapshot copies of live cards nobody reads) and every tab asked for changes every 30 s.
-// Now this device keeps the rows it read (12 h at most; kept across deploys since SAVEFAST1) and a load asks only for each row's id + updated_at,
-// then reads just the rows whose updated_at changed; a row gone from the server is dropped. Admins look every 30 s; players every 5 minutes (and
-// on coming back to the tab after 5 minutes).
-const NET1_OVR_CACHE_KEY = 'bw_net1_ovr_cache_v1', NET1_OVR_CACHE_MAX_MS = 12 * 3600e3, NET1_OVR_DELTA_MAX = 80, NET1_OVR_POLL_PLAYER_MS = 5 * 60e3;
+// Now this device keeps the rows it read (kept across deploys since SAVEFAST1, for good since OPT2 2026-12-31: the list checks every row) and a load asks only for each row's id + updated_at,
+// then reads just the rows whose updated_at changed; a row gone from the server is dropped. Between loads admins look every 2 minutes, players every 15 (and
+// on coming back to the tab when one is due).
+const NET1_OVR_CACHE_KEY = 'bw_net1_ovr_cache_v1', NET1_OVR_DELTA_MAX = 80, NET1_OVR_POLL_PLAYER_MS = 15 * 60e3; // OPT2 (2026-12-31): 15 minutes (was 5)
 // the cached rows + the server's [{id, updated_at}] -> {keep: cached rows still current, fetch: ids to read again}, or null: read everything
-function net1OvrPlan(cache, list, build, now){
-  if(!cache || cache.build !== build || !cache.rows || typeof cache.rows !== 'object' || !(now - (Number(cache.at) || 0) < NET1_OVR_CACHE_MAX_MS) || !Array.isArray(list)) return null;
+function net1OvrPlan(cache, list, build){
+  if(!cache || cache.build !== build || !cache.rows || typeof cache.rows !== 'object' || !Array.isArray(list)) return null;
   const keep = [], fetch = [];
   list.forEach(r=>{ const c = r && cache.rows[r.id]; if(c && c.updated_at === r.updated_at) keep.push(c); else if(r && typeof r.id === 'string') fetch.push(r.id); });
   return fetch.length > NET1_OVR_DELTA_MAX ? null : {keep, fetch};
@@ -5795,7 +5804,7 @@ async function net1OvrSnaps(rows){
   const m = {}; data.forEach(s=>{ if(s && s.id) m[s.id] = s.deleted_snapshot; });
   return rows.map(r=> ids.includes(r.id) ? Object.assign({}, r, {deleted_snapshot: m[r.id] == null ? null : m[r.id]}) : r);
 }
-// at: when the whole table was last read (a delta keeps it, so the 12 h limit still forces a full read); merge: add rows to the current copy
+// at: when the whole table was last read (an older build kept on a device still reads it); merge: add rows to the current copy
 function net1OvrCacheWrite(rows, at, merge){
   try{
     let cache = merge ? JSON.parse(localStorage.getItem(NET1_OVR_CACHE_KEY) || 'null') : {build: NET1_OVR_FMT, at, rows: {}};
@@ -5811,7 +5820,7 @@ async function net1OvrLoadRows(){
   if(cache && cache.build === NET1_OVR_FMT){
     try{
       const { data: list, error } = await sbClient.from('card_overrides').select('id, updated_at');
-      const plan = !error && net1OvrPlan(cache, list, NET1_OVR_FMT, Date.now());
+      const plan = !error && net1OvrPlan(cache, list, NET1_OVR_FMT);
       if(plan){
         let fresh = [];
         if(plan.fetch.length){ const r = await sbClient.from('card_overrides').select(cols).in('id', plan.fetch); if(r.error || !Array.isArray(r.data)) throw r.error || new Error('no rows'); fresh = await net1OvrSnaps(r.data); }
@@ -5830,9 +5839,10 @@ async function net1OvrLoadRows(){
 let net1OvrPolledAt = 0;
 const SAVEFAST1_OVR_GAP_MS = 20e3;
 async function pollCloudOverrides(){
-  if(!sbClient || document.hidden || !cloudOverridesSince) return;
-  if(!cloudCardAdmin && Date.now() - net1OvrPolledAt < NET1_OVR_POLL_PLAYER_MS) return; // NET1: players every 5 minutes, admins every 30 s
+  if(!sbClient || document.hidden || (ovrListed && !cloudOverridesSince)) return;
   if(Date.now() - net1OvrPolledAt < SAVEFAST1_OVR_GAP_MS) return; // SAVEFAST1: one poll per tab return (3 timers fired)
+  if(!ovrListed){ net1OvrPolledAt = Date.now(); return loadCloudCardOverrides(); } // the start's list never came: only the whole list shows what was removed
+  if(!cloudCardAdmin && Date.now() - net1OvrPolledAt < NET1_OVR_POLL_PLAYER_MS - 30e3) return; // players every 15 minutes, admins every 2. 30 s less: the timer starts a second before the start's list lands, and its tick at minute 15 was skipped
   net1OvrPolledAt = Date.now();
   try{
     let { data, error } = await sbClient.from('card_overrides').select(NET1_OVR_COLS).gt('updated_at', cloudOverridesSince);
@@ -5842,11 +5852,7 @@ async function pollCloudOverrides(){
     let cards = false, cfg = false;
     data.forEach(r=>{
       if(r.updated_at > cloudOverridesSince) cloudOverridesSince = r.updated_at;
-      if(typeof r.id==='string' && r.id.startsWith('__cfg:')){ applyCloudCfgRow(r); cfg = true; return; }
-      if(CARD_ID_RENAMED[r.id]) return; // 2026-10-23 (RW5): the live row of a renamed card (folded already)
-      cloudOverrideIds.add(r.id); cards = true;
-      if(r.deleted){ liveDeletes[r.id] = true; liveTombstones[r.id] = {id:r.id, __deleted:true, deletedSnapshot:r.deleted_snapshot, deletedAt:r.updated_at}; delete liveCards[r.id]; }
-      else if(r.data && cloudCardData(r)){ liveCards[r.id] = cloudCardData(r); delete liveDeletes[r.id]; delete liveTombstones[r.id]; }
+      const kind = applyOverrideRow(r); if(kind === 'cfg') cfg = true; else if(kind) cards = true;
     });
     if(cards) onCardsChanged();
     if(cfg && currentTab==='play' && !matchState && playSubTab==='conquest' && !conquestLayoutEdit && !conquestLinkEdit){
@@ -5854,27 +5860,40 @@ async function pollCloudOverrides(){
     }
   }catch(e){}
 }
-bwLoop(pollCloudOverrides, NET1_OVR_POLL_PLAYER_MS); // 2026-11-18 (POLL1): players every 5 minutes (was a 30 s timer that returned early 9 times in 10), none while hidden
-bwLoop(pollCloudOverrides, 30000, ()=> cloudCardAdmin, 60000); // admins keep their 30 s cadence (only while signed in as one)
+bwLoop(pollCloudOverrides, NET1_OVR_POLL_PLAYER_MS); // 2026-11-18 (POLL1): players every 15 minutes (OPT2; was 5; before that a 30 s timer that returned early 9 times in 10), none while hidden
+bwLoop(pollCloudOverrides, 120000, ()=> cloudCardAdmin, 60000); // admins: 2 minutes (OPT2 2026-12-31; 30 s was a third of all requests). The device that edits shows it at once, another one on coming back to its tab
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) pollCloudOverrides(); });
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && cloudAdminRecheck){ cloudAdminRecheck = false; cloudAdminTries = 0; refreshCloudCardAdmin(); } }); // MOBFIX1 (2026-12-15): a failed admin check, asked again
 const cloudOverrideIds = new Set();
+// one row onto this page: a setting ('cfg') or a card's edit or deletion ('card')
+let ovrOnPage = {}, ovrListed = false; // {id: updated_at} of the rows applied; the server's list has arrived on this page
+function applyOverrideRow(r){
+  if(!r || typeof r.id !== 'string') return null;
+  ovrOnPage[r.id] = r.updated_at;
+  if(r.id.startsWith('__cfg:')){ applyCloudCfgRow(r); return 'cfg'; } // admin-published game config (e.g. map layouts), not a card
+  if(CARD_ID_RENAMED[r.id]) return null; // 2026-10-23 (RW5): the live row of a renamed card (folded already)
+  cloudOverrideIds.add(r.id);
+  if(r.deleted){ liveDeletes[r.id] = true; liveTombstones[r.id] = {id:r.id, __deleted:true, deletedSnapshot:r.deleted_snapshot, deletedAt:r.updated_at}; delete liveCards[r.id]; }
+  else { const d = r.data && cloudCardData(r); if(d) liveCards[r.id] = d; else delete liveCards[r.id]; delete liveDeletes[r.id]; delete liveTombstones[r.id]; } // an emptied row: the card as it ships
+  return 'card';
+}
+// a row that is gone from the server: the card as it ships, the setting at its default
+function dropOverrideRow(id){ delete ovrOnPage[id]; if(id.startsWith('__cfg:')){ applyCloudCfgRow({id, data: null, deleted: true}); return 'cfg'; } cloudOverrideIds.delete(id); delete liveCards[id]; delete liveDeletes[id]; delete liveTombstones[id]; return 'card'; }
+function ovrSince(rows){ rows.forEach(r=>{ if(r && r.updated_at && r.updated_at > cloudOverridesSince) cloudOverridesSince = r.updated_at; }); }
+// OPT2 (2026-12-31): this device's copy goes on before the first screen draws (the edits came a second later, and every start redrew the cards for them)
+function applyOverridesCopy(){
+  try{ const c = JSON.parse(localStorage.getItem(NET1_OVR_CACHE_KEY) || 'null'); if(!c || c.build !== NET1_OVR_FMT || !c.rows) return; const rows = Object.values(c.rows);
+    rows.forEach(r=>{ try{ applyOverrideRow(r); }catch(e){} }); ovrSince(rows); }catch(e){}
+}
 async function loadCloudCardOverrides(){
   if(!sbClient) return;
   try{
     const data = await net1OvrLoadRows(); // NET1 (2026-11-12): only the changed rows when this device has a current copy
-    net1OvrPolledAt = Date.now();
-    if(!Array.isArray(data)) return;
-    data.forEach(r=>{ if(r.updated_at && r.updated_at > cloudOverridesSince) cloudOverridesSince = r.updated_at; });
-    data.forEach(r=>{
-      // `__cfg:*` rows are admin-published game config (e.g. map layouts), not cards.
-      if(typeof r.id==='string' && r.id.startsWith('__cfg:')){ applyCloudCfgRow(r); return; }
-      if(CARD_ID_RENAMED[r.id]) return; // 2026-10-23 (RW5): the live row of a renamed card (folded already)
-      cloudOverrideIds.add(r.id);
-      if(r.deleted){ liveDeletes[r.id] = true; liveTombstones[r.id] = {id:r.id, __deleted:true, deletedSnapshot:r.deleted_snapshot, deletedAt:r.updated_at}; delete liveCards[r.id]; }
-      else if(r.data && cloudCardData(r)){ liveCards[r.id] = cloudCardData(r); delete liveDeletes[r.id]; delete liveTombstones[r.id]; }
-    });
-    if(data.some(r=> !String(r.id).startsWith('__cfg:'))) onCardsChanged();
+    if(!Array.isArray(data)) return; // unreachable: the next return to the tab looks again
+    net1OvrPolledAt = Date.now(); ovrListed = true;
+    const there = new Set(data.map(r=> r.id)), gone = Object.keys(ovrOnPage).filter(id=> !there.has(id)); // read before the loop below fills it
+    const kinds = data.filter(r=> ovrOnPage[r.id] !== r.updated_at).map(applyOverrideRow).concat(gone.map(dropOverrideRow)); ovrSince(data);
+    if(kinds.includes('card')) onCardsChanged();
   }catch(e){ /* offline — baked-in cards still work */ }
 }
 // ---- Map layout overrides (2026-10-03: "In edit mode, as an admin, can I shift the skirmish
@@ -5944,9 +5963,9 @@ let cloudAdminUid = null, cloudAdminTries = 0, cloudAdminRecheck = false;
 async function refreshCloudCardAdmin(){
   const switched = cloudAdminUid !== cloudUserId; if(switched) cloudCardAdmin = false;
   if(!sbClient || !isSignedIn()){ cloudCardAdmin = false; return; }
-  let data = null, error = null; try{ ({ data, error } = await sbClient.rpc('is_app_admin')); }catch(e){ error = e; }
+  let data = null, error = null; try{ ({ data, error } = await cloudAnswer('admin', cloudUserId)); }catch(e){ error = e; }
   if(error){ if(switched) syncAdminModeToAccount(); if(cloudAdminTries < 3) setTimeout(refreshCloudCardAdmin, [3000, 10000, 30000][cloudAdminTries++]); else cloudAdminRecheck = true; return; }
-  cloudAdminTries = 0; cloudAdminRecheck = false; cloudAdminUid = cloudUserId; cloudCardAdmin = data === true;
+  cloudAdminTries = 0; cloudAdminRecheck = false; cloudAdminUid = cloudUserId; cloudCardAdmin = data === true; try{ if(cloudCardAdmin) localStorage.removeItem(CLOUD_NOT_ADMIN_KEY); else localStorage.setItem(CLOUD_NOT_ADMIN_KEY, cloudUserId + ':' + cloudWeek()); }catch(e){} // OPT2 (2026-12-31)
   syncAdminModeToAccount();
   // 2026-10-08 (user: "I want to edit the Skirmishes as either of my accounts"): both are server
   // admins, but the edit buttons also waited on the Admin Mode switch in this browser. The first
@@ -5959,9 +5978,9 @@ async function refreshCloudCardAdmin(){
 async function cloudWriteCardOverride(id, row){
   if(!cloudCardAdmin || !sbClient) return false;
   try{
-    const { error } = await sbClient.from('card_overrides').upsert(Object.assign({id, updated_at: nowIso(), updated_by: cloudUserId}, row));
+    const at = nowIso(), { error } = await sbClient.from('card_overrides').upsert(Object.assign({id, updated_at: at, updated_by: cloudUserId}, row));
     if(error) throw error;
-    cloudOverrideIds.add(id);
+    cloudOverrideIds.add(id); ovrOnPage[id] = at; net1OvrCacheWrite([Object.assign({id, updated_at: at, data: null, deleted: false}, row)], 0, true); // the next start draws this edit, not the one before
     return true;
   }catch(e){
     showToast(TX('toast.couldn-t-publish-this-edit-saved', {v1: (e && e.message) || 'network error'}), 'error');
@@ -12498,7 +12517,7 @@ function ensureCardMeta(c){
 // from this player's own real Match History (#254 — up to their last 30 recorded matches,
 // signed-in only), never fabricated: each stored match log already carries a {type:'play',
 // side, defId} event per card played (see bramblewood-engine.js's playCardByUid/summonLeader),
-// and `side===1` is this client's own seat in every mode Match History covers (logMatchHistory's
+// and seat A (player 1) is this client's own in every mode Match History covers (logMatchHistory's
 // own m.winner===1-is-a-win convention already relies on that same fact). A guest, or a
 // signed-in player who hasn't played anything yet, gets an honest "not enough data" state rather
 // than a zero that reads as a real (bad) stat.
@@ -12509,7 +12528,7 @@ function cardUsageStats(defId){
   let timesPlayed=0, matchesWith=0, winsWith=0, totalWins=0;
   matchHistoryList.forEach(row=>{
     if(row.result==='win') totalWins++;
-    const plays = (row.log||[]).filter(ev=>ev.type==='play' && ev.side===1 && ev.defId===defId);
+    const plays = (row.log||[]).filter(ev=> myPlay(ev) && ev.defId===defId);
     if(plays.length){ timesPlayed += plays.length; matchesWith++; if(row.result==='win') winsWith++; }
   });
   const matchesTotal = matchHistoryList.length;
@@ -13238,6 +13257,7 @@ const SKIRMISH_FIRST_PACK_CARDS = {
   'm9:19-A-4': 'firefly-swarm', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
   'm9:19-A-5': 'ember-centipede', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
   'm9:19-A-6': 'honey-badger-fury', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
+  'mjd:10-B-2': 'cave-centipede', // 2026-12-31 (package TESTDEBT9): was that fight's exclusive card; the side map keeps one (10-B-1), so it is paid as a pack card
   'mn:8-A-2': 'sulfur-cinder-moth', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
   // 'mlb:22-LB-3': removed 2026-11-02 (BAL9, JJ12): was badger-sapper (on no list (cut by THEME4)); no new pack card of that map fits
   // 'mlb:22-LB-4': removed 2026-11-02 (BAL9, JJ12): was baby-bat (on no list (cut by THEME4)); no new pack card of that map fits
@@ -15196,6 +15216,8 @@ function recordMatchResult(winner, mode){
 // project than this scope calls for; the log already carries every damage number, status tick,
 // and death in order, which is what "re-watch what happened" actually needs.
 let matchHistoryList = null; // null = not loaded yet; [] = loaded, empty
+const myPlay = ev=> !!ev && ev.type === 'play' && (ev.side === 'A' || ev.side === 1); // your seat: the engine writes it as 'A'; the count looked for 1 and found nothing (OPT2 2026-12-31)
+const MATCH_HISTORY_SINCE = '2026-12-31'; // the rows before hold whole logs (25 KB each)
 function logMatchHistory(m){
   // Signed-in only (see the module comment) — an anonymous guest session already isn't the kind
   // of durable identity a "look back on your account's match history" feature is for, matching
@@ -15208,8 +15230,8 @@ function logMatchHistory(m){
   const result = m.winner===1 ? 'win' : (m.winner===2 ? 'loss' : 'draw');
   sbClient.from('match_history').insert({
     profile_id: cloudUserId, mode: m.mode, opponent_label: opponentLabel, result,
-    rounds: m.round, log: (m.log||[]).filter(ev=>ev.type!=='waitTick'), // waitTick is pure noise — see renderLogLine's own filter
-  }).then(({error})=>{ if(!error) trimMatchHistory(); }, ()=>{});
+    rounds: m.round, log: (m.log||[]).filter(myPlay).map(ev=> ({type: 'play', side: 'A', defId: ev.defId})), // OPT2 (2026-12-31): the cards you played, all anybody reads (cardUsageStats); it was the whole log, 25 KB a fight
+  }).then(({error})=>{ if(!error && Math.random() < 0.1) trimMatchHistory(); }, ()=>{}); // about every tenth fight (2 requests)
 }
 // Retention (2026-09-25): rather than a scheduled server-side job, the client that just wrote a
 // row simply trims its OWN history back to the most recent 30 right after — cheap, and correct
@@ -15227,7 +15249,7 @@ async function trimMatchHistory(){
 async function loadMatchHistory(){
   if(!sbClient || !isSignedIn()){ matchHistoryList = []; return; }
   try{
-    const { data, error } = await sbClient.from('match_history').select('*').eq('profile_id', cloudUserId).order('played_at', {ascending:false}).limit(30);
+    const { data, error } = await sbClient.from('match_history').select('result, log').eq('profile_id', cloudUserId).gte('played_at', MATCH_HISTORY_SINCE).order('played_at', {ascending:false}).limit(30);
     if(error) throw error;
     matchHistoryList = data || []; matchHistoryError = false;
   }catch(e){ matchHistoryList = []; matchHistoryError = true; }
@@ -15730,6 +15752,69 @@ function cloudOwnProfile(drop){
   cloudOwnProfileRead = {uid, at: Date.now(), p};
   return p;
 }
+// CLOUD_READS:BEGIN (tests/opt2d-2026-12-31.js evaluates this block)
+// 2026-12-31 (package OPT2): what a sign-in reads. It was one request after another (profile, wallet, cards, decks, progress, then admin, friends, invites, "last seen"):
+// 3.8 s from Singapore, nearly all of it travel. Now one request brings everything that hangs on the player's own profile row, and the rest is asked at the same moment.
+// It is the "last seen" write itself, answering with the rows around it (PostgREST embeds them along the foreign keys; the row rules decide each table as ever).
+// Where the server cannot answer it that way, each part is asked for by itself, still side by side. Each answer is used once, by the function that needs it.
+const CLOUD_FR = c=> `asked:friendships!friendships_requester_id_fkey(${c}),got:friendships!friendships_addressee_id_fkey(${c}),invites:match_invites!match_invites_to_id_fkey`, CLOUD_WHO = 'id,display_name,rating,friend_code,last_seen_at';
+const CLOUD_ALL = `*,wallet:player_currencies(*),unlocks:player_card_unlocks(card_id,level,copies),unlocks_n:player_card_unlocks(count),decks:player_decks(*),asked:friendships!friendships_requester_id_fkey(*,who:profiles!friendships_addressee_id_fkey(${CLOUD_WHO})),`
+  + `got:friendships!friendships_addressee_id_fkey(*,who:profiles!friendships_requester_id_fkey(${CLOUD_WHO})),invites:match_invites!match_invites_to_id_fkey(*)`;
+const CLOUD_LOOK = `id,wallet:player_currencies(*),decks:player_decks(id,updated_at,deleted_at),${CLOUD_FR('id,status')}(id,created_at)`; // the 4 minute look: only what tells whether something changed
+// an invite is good for 15 minutes. The request asks from the hour before (the browser remembers its CORS check by address, so the address stays the same for an hour) and the
+// device keeps the ones still good
+const cloudSince = ()=> new Date((Math.floor(Date.now() / 3600e3) - 1) * 3600e3).toISOString(), cloudGood = l=> (l || []).filter(x=> Date.parse(x.created_at) >= Date.now() - 15*60000);
+const cloudCannot = e=> !!e && /^(off$|PGRST[12]|42)/.test(e.code || ''); // this server has no such join or column: not a passing trouble
+function cloudMe(uid, cols){ return sbClient.from('profiles').update({last_seen_at: new Date().toISOString()}).eq('id', uid).eq('invites.status', 'pending').gte('invites.created_at', cloudSince()).select(cols).maybeSingle(); }
+const CLOUD_ASK = {
+  wallet: uid=> sbClient.from('player_currencies').select('*').eq('profile_id', uid).maybeSingle(),
+  unlocks: uid=> cloudCardRows(uid, cloudCopiesColumn === false ? 'card_id, level' : 'card_id, level, copies'), // every row or an error, never the first 1,000
+  decks: uid=> sbClient.from('player_decks').select('*').eq('profile_id', uid),
+  // the save, unless the cloud still holds the one this device last saw (SAVEFAST1's mark, and no less here): then no row comes back
+  progress: uid=>{ let mark = progressShrinkOk() ? null : sf1ProgressMarkOf(uid); mark = mark && (sf1Open(mark).slice(-1)[0] || mark); if(mark && progressScore(progressSnapshot()) < mark.score) mark = null;
+    const q = sbClient.from('player_progress').select('data, updated_at').eq('profile_id', uid); return (mark ? q.neq('updated_at', mark.at) : q).maybeSingle().then(r=> Object.assign({mark}, r)); },
+  admin: uid=> cloudNotAdmin(uid) ? {data: false, error: null} : sbClient.rpc('is_app_admin'),
+  friends: ()=> sbClient.from('friendships').select('*'),
+  invites: uid=> sbClient.from('match_invites').select('*').eq('to_id', uid).eq('status', 'pending').gte('created_at', cloudSince()).order('created_at', {ascending: false}),
+};
+// a player who is no admin is asked about once a week (the server alone decides what an admin may do)
+const CLOUD_NOT_ADMIN_KEY = 'bw_not_admin_v1', cloudWeek = ()=> Math.floor(Date.now() / 6048e5);
+function cloudNotAdmin(uid){ try{ return localStorage.getItem(CLOUD_NOT_ADMIN_KEY) === uid + ':' + cloudWeek(); }catch(e){ return false; } }
+let cloudAsked = null, cloudJoined = true; // cloudJoined false: this server refuses the joined request, so nobody asks it again on this page
+const cloudOne = v=> Array.isArray(v) ? v[0] || null : v || null;
+function cloudAskAll(uid){
+  const safe = f=> (async ()=> f())().catch(e=> ({data: null, error: {message: String(e && e.message || e)}})), c = cloudAsked = {uid, at: Date.now(), progress: safe(()=> CLOUD_ASK.progress(uid)), admin: safe(()=> CLOUD_ASK.admin(uid))};
+  const all = safe(()=> cloudJoined && cloudCopiesColumn !== false ? cloudMe(uid, CLOUD_ALL) : {data: null, error: {code: 'off'}}).then(r=>{ if(cloudCannot(r.error)) cloudJoined = false; return r; });
+  const part = (k, take)=>{ c[k] = all.then(r=> r.error ? (r.error.code ? safe(()=> CLOUD_ASK[k](uid)) : r) : {data: r.data && take(r.data), error: null}); };
+  part('wallet', d=> cloudOne(d.wallet)); part('decks', d=> d.decks || []); part('invites', d=> d.invites || []);
+  part('friends', d=> (d.asked || []).concat(d.got || []).map(({who, ...f})=>{ Registry.users.remember(who); return f; }));
+  c.unlocks = all.then(r=>{ const u = r.data && r.data.unlocks, n = u && (cloudOne(r.data.unlocks_n) || {}).count; return r.error && !r.error.code ? r : u && u.length === n ? {data: u, error: null} : r.data || r.error ? safe(()=> CLOUD_ASK.unlocks(uid)) : {data: null, error: null}; }); // over 1,000 cards: page by page
+  const me = all.then(r=>{ if(r.error && r.error.code) return sbClient.from('profiles').select('*').eq('id', uid).maybeSingle(); if(!r.data) return r; cloudLookAt = Date.now(); const {wallet, unlocks, unlocks_n, decks, asked, got, invites, ...p} = r.data; return {data: p, error: null}; });
+  cloudOwnProfileRead = {uid, at: Date.now(), p: safe(()=> me).then(r=>{ if(r.error && cloudOwnProfileRead && cloudOwnProfileRead.uid === uid) cloudOwnProfileRead = null; return r; })};
+}
+function cloudAnswer(k, uid){ const c = cloudAsked, p = c && c.uid === uid && Date.now() - c.at < 20000 && c[k]; if(!p) return CLOUD_ASK[k](uid); c[k] = null; return p; }
+// The look: one small request every 4 minutes on screen and on coming back to the tab. It says "I am here" and answers when the wallet and the decks last changed, who
+// asked to be a friend and whether an invite waits; only what changed is then read. Was: "last seen" every 2 minutes, the decks whole on every return, the wallet, and
+// a live channel for every signed-in player.
+let cloudLookAt = 0, cloudLooking = false;
+async function cloudLook(gap){
+  const uid = cloudUserId; if(!sbClient || !isSignedIn() || !cloudSyncSettled() || document.hidden || cloudLooking || Math.abs(Date.now() - cloudLookAt) < (gap || 0)) return;
+  cloudLooking = true; cloudLookAt = Date.now();
+  try{
+    const { data: d, error } = cloudJoined ? await cloudMe(uid, CLOUD_LOOK) : {error: {code: 'off'}}; if(uid !== cloudUserId) return;
+    if(cloudCannot(error)){ cloudJoined = false; await Promise.all([sbClient.from('profiles').update({last_seen_at: new Date().toISOString()}).eq('id', uid), deckSyncPull('wake'), walletRead()]); return; }
+    if(error || !d) return; // no connection: the next one
+    const w = cloudOne(d.wallet), rec = walletRec(uid); if(w && rec && walletAt(w.updated_at) === walletAt(rec.at) && walletSame(rec.b, w)) walletSeenAt = Date.now(); // the numbers too: an older version of the game writes without moving the time
+     else if(w && rec && !cloudCurPushInFlight) walletRead();
+    const seen = deckSyncRead(deckSyncKey(DECK_SYNC_SEEN_KEY)), there = (d.decks || []).filter(x=> !x.deleted_at);
+    if(there.length !== Object.keys(seen).length || there.some(x=> Number(seen[x.id]) !== Date.parse(x.updated_at)) || (d.decks || []).some(x=> x.deleted_at && (myDecks || []).some(m=> m.id === x.id))) deckSyncPull('wake');
+    else if(deckSyncDirty || deckSyncPending(myDecks, seen).length || Object.keys(deckSyncRead(deckSyncKey(DECK_SYNC_TOMBS_KEY))).length) deckSyncFlush(); // an edit made without a connection
+    const sig = l=> l.map(x=> x.id + x.status).sort().join(), rows = (d.asked || []).concat(d.got || []);
+    if(Social.ready && sig(rows) !== sig(Social.rows)){ const asks = (d.got || []).some(x=> x.status === 'pending' && !Social.rows.some(y=> y.id === x.id)); await socialRefresh(); if(asks) showToast(TX('toast.new-friend-request-open-friends-to')); }
+    if(cloudGood(d.invites).some(x=> !Social.incomingInvites.some(y=> y.id === x.id))) socialLoadInvites();
+  }catch(e){}finally{ cloudLooking = false; }
+}
+// CLOUD_READS:END
 function applySessionIdentity(user){
   if(cloudIdentityJob && cloudIdentityJobUid === user.id) return cloudIdentityJob;
   cloudIdentityJobUid = user.id;
@@ -15755,6 +15840,7 @@ async function applySessionIdentityInner(user){
   cloudIsAnonymous = user.is_anonymous === true;
   // UI12 (GG2): the read's error is checked. A failed read used to look like "no profile" and seeded the cloud from this device's (possibly
   // fresh) save as if the account were brand new.
+  if(isSignedIn() && typeof cloudAskAll === 'function') cloudAskAll(uid); // OPT2 (2026-12-31)
   const { data: existingProfile, error: profileErr } = await (typeof cloudOwnProfile === 'function' ? cloudOwnProfile() : sbClient.from('profiles').select('id, rating, display_name').eq('id', uid).maybeSingle()); // SAVEFAST1
   if(cloudUserId !== uid) return; // another account signed in meanwhile
   if(profileErr){ ui12ScheduleCloudRetry(uid); return; }
@@ -15791,12 +15877,13 @@ async function applySessionIdentityInner(user){
       const okProgress = await livePullProgress();
       if(cloudUserId !== uid) return;
       if(okState && okProgress){ cloudSyncSettledUid = uid; ui12CloudRetryN = 0; try{ if(LiveData.progressPushPending) livePushProgress(true); }catch(e){}
-        try{ cloudPushCardLevels(); }catch(e){} } // SYNC2 (2026-12-15): copies made here since the last sync (and the merge's) go up now
+        try{ cloudPushCurrencies(); cloudPushCardLevels(); }catch(e){} // SYNC2 (2026-12-15): copies made here since the last sync (and the merge's) go up now; OPT2: and the wallet (no request when nothing changed)
+        fightPayResume(); } // OPT2: a win whose pay never arrived
       else ui12ScheduleCloudRetry(uid);
     }
   }
   if(cloudSyncSettled() && isSignedIn() && fix3SignupPending(uid)){ fix3SetSignupPending(null); try{ livePushProgress(true); }catch(e){} }
-  liveRefreshGhosts('pvp'); liveRefreshGhosts('autobattle');
+  // OPT2 (2026-12-31): strangers' decks load when the Arena or the Autobattler opens (was both at every sign-in)
   // First sign-in (2026-10-13, user: "When signing in for the first time, put the 'enter name' thing front and centre"): a real
   // account that has never picked a name gets the name prompt in the middle of the screen.
   // UI12 (GG2): only once the cloud save (and with it the account's name) has loaded
@@ -15926,6 +16013,7 @@ function resetCloudIdentity(){
 // Signs out of the cloud account only. Everything already on this device (decks, currencies,
 // cards — including whatever was synced down) stays in localStorage and keeps working as a guest.
 async function cloudSignOut(){
+  try{ await Promise.race([Promise.all([cloudPushCurrencies(), cloudPushCardLevels(), cloudPushDecks(true)]), new Promise(res=> setTimeout(res, 3000))]); }catch(e){} // OPT2 (2026-12-31): what waits goes up while the account is still here
   if(sbClient){ try{ await sbClient.auth.signOut({scope:'local'}); }catch(e){} }
   // 2026-10-13 (user: "I can't log out ... cant switch account either"): the session token is removed by hand too, in case the
   // sign-out call didn't reach the server, so the next load can't quietly restore it.
@@ -15939,32 +16027,128 @@ const DEVICE_SETTING_KEYS = /^(bw_(music|sfx|voice|master)Volume|bw_soundReduced
 async function signOutAndSwitch(){
   const real = isSignedIn();
   await cloudSignOut();
-  if(real){ try{ Object.keys(localStorage).filter(k=> /^(bramblewood|bw_)/.test(k) && !DEVICE_SETTING_KEYS.test(k)).forEach(k=> localStorage.removeItem(k)); sessionStorage.clear(); }catch(e){} }
+  if(real){ try{ Object.keys(localStorage).filter(k=> /^(bramblewood|bw_)/.test(k) && !DEVICE_SETTING_KEYS.test(k) && k !== FIGHT_PAY_KEY).forEach(k=> localStorage.removeItem(k)); sessionStorage.clear(); }catch(e){} } // OPT2: a win not paid yet waits for its account
   location.reload();
 }
+// WALLET_OPT2:BEGIN (tests/opt2b-2026-12-31.js evaluates this block)
+// 2026-12-31 (package OPT2): which wallet counts, this device's or the server's. Every load took the server's, so Leaves won while a save had not landed (a tab closed at
+// once, no connection) were gone; and of two devices the later save overwrote the other's. The rule, on purpose a small one:
+//   - this device's wallet stays only when it is certain: the server's row is the one this device last saw or wrote (its time AND its numbers), and the wallet stored
+//     here is the one saved with that knowledge. Anything else (another device, a sale the server booked, a reset, a full or edited storage): the server's numbers count.
+//   - numbers are never added up here: a write carries the whole wallet and lands only on the row this device knows. A gain can be lost that way, never paid twice.
+// What only the server can count (two devices without a connection) waits for supabase/proposed/20261231_opt2_wallet_ops.sql (decision OPT2-3).
+// {uid, at, b: the server's row as last known, s: writes no answer came for [{at, w}], g: what was granted since b, t: the wallet text saved with it, no: the server
+// refused the last write}
+const WALLET_KEY = 'bw_wallet_v1', WALLET_TEXT_KEY = 'bramblewood_arena_currencies';
+let walletMem = null, walletTab = null, walletSeenAt = 0; // the record when the storage takes nothing; the wallet text this tab last read or wrote; when the server was last heard
+function walletAny(){ let v = null; try{ v = JSON.parse(localStorage.getItem(WALLET_KEY) || 'null'); }catch(e){} return v || walletMem; }
+function walletRec(uid){ const v = walletAny(); return v && uid && v.uid === uid && v.at && v.b && Array.isArray(v.s) ? v : null; }
+function walletPut(v){ walletMem = v; try{ if(v) localStorage.setItem(WALLET_KEY, JSON.stringify(v)); else localStorage.removeItem(WALLET_KEY); }catch(e){ try{ localStorage.removeItem(WALLET_KEY); }catch(e2){} } }
+const walletAt = t=> String(t || '').replace(/(Z|\+00(:?00)?)$/, ''); // a row's time as text: its microseconds tell two writes of one millisecond apart
+const walletNum = v=> v && typeof v === 'object' ? JSON.stringify(v, Object.keys(v).sort()) : String(Number(v) || 0);
+function walletSame(w, b){ return Object.keys(w).every(k=> /_at$|_id$/.test(k) || (k in b && walletNum(w[k]) === walletNum(b[k]))); }
+function walletRow(cur){ const o = {}; ['gold', 'gems', 'dust', 'metal', 'raid_points', 'blossoms', 'raid_shards'].forEach(k=>{ if(cur[k] != null) o[k] = cur[k]; }); return o; }
+// saveCurrencies' note: the text it stored (null: the storage took nothing, so the next page must not trust what lies there)
+function walletSaved(text){ walletTab = text || walletTab; const v = walletAny(); if(v) walletPut(Object.assign({}, v, {t: text})); }
+// the tabs of one browser share one wallet: what another tab saved since is this tab's too (its next save would undo it)
+function walletAdopt(){ let t = null; try{ t = localStorage.getItem(WALLET_TEXT_KEY); }catch(e){} if(!t || t === walletTab) return; walletTab = t; myCurrencies = loadCurrencies(); try{ cheat2Rebase(myCurrencies); }catch(e){} }
+// is the row this device's own last word? load: this page has just started, so the stored wallet must be the one saved with the record
+function walletMine(cur, uid, load){
+  const rec = walletRec(uid); if(!rec || rec.no) return false;
+  if(load){ let t = null; try{ t = localStorage.getItem(WALLET_TEXT_KEY); }catch(e){} if(!t || rec.t !== t) return false; }
+  const at = walletAt(cur.updated_at), k = at && [{at: rec.at, w: rec.b}].concat(rec.s).find(x=> walletAt(x.at) === at);
+  return !!k && walletSame(k.w, cur); // the numbers too: an older version of the game writes without moving the time
+}
+// s: a write still on its way can only land while the row is the one it was made for
+// g after the row went from `was` to `is`: a write takes off only what it carried; what was granted while it was out is still to come
+function walletLeft(g, was, is){ const o = {}; Object.keys(g || {}).forEach(k=>{ o[k] = Math.max(0, (Number(g[k]) || 0) - Math.max(0, (Number(is[k]) || 0) - (Number(was[k]) || 0))); }); return o; }
+function walletKnow(cur, uid){ const rec = walletRec(uid); walletSeenAt = Date.now(); walletPut({uid, at: cur.updated_at, b: walletRow(cur), s: rec && walletAt(rec.at) === walletAt(cur.updated_at) ? rec.s : [], g: rec ? walletLeft(rec.g, rec.b, cur) : null, t: rec ? rec.t : null}); }
+const walletAsk = uid=> sbClient.from('player_currencies').select('*').eq('profile_id', uid).maybeSingle();
+// a row the server answered with: true: this device's wallet goes on from it; false: the server's was taken; null: could not be told. A row that does not match a record
+// of this account is read once more first: another tab may have saved while the answer was on its way, and an older row must not win over that
+async function walletSettle(cur, uid, load){
+  if(!walletMine(cur, uid, load) && walletRec(uid)){ const { data, error } = await walletAsk(uid); if(error || !data || uid !== cloudUserId) return null; cur = data; }
+  if(walletMine(cur, uid, load)){ walletKnow(cur, uid); return true; }
+  walletTake(cur, uid); return false;
+}
+// the server's row becomes this device's wallet
+function walletTake(cur, uid){
+  myCurrencies = {gold:Number(cur.gold)||0, gems:Number(cur.gems)||0, dust:Number(cur.dust)||0, metal:Number(cur.metal)||0,
+    // Raid Points (2026-09-29): synced like the other currencies, not local-only like Energy —
+    // Online Raid is already a signed-in, cloud-backed feature, so its own gating resource
+    // should follow a player across devices the same way gold/gems/dust/metal already do.
+    raidPoints: cur.raid_points!=null ? Number(cur.raid_points) : 3, raidPointsUpdatedAt: cur.raid_points_updated_at || null,
+    kroon: Number((myCurrencies && myCurrencies.kroon) || 0), laurels: Number((myCurrencies && myCurrencies.laurels) || 0),
+    // 2026-10-15: Kibble, Food tokens and Beer are local too; a cloud load keeps them instead of dropping them
+    kibble: Number((myCurrencies && myCurrencies.kibble) || 0), food: Number((myCurrencies && myCurrencies.food) || 0), beer: Number((myCurrencies && myCurrencies.beer) || 0), // local-only until the cloud table gets a column
+    // 2026-10-19 (package RC): the raid trophy shards come from the row's raid_shards (supabase/proposed/20261019_raid_shards.sql)
+    // once that column exists and has been written; until then this browser's are kept
+    // OPT2 (2026-12-31): an empty one counts too once this device has seen this row (a reset elsewhere)
+    raidShards: cur.raid_shards && typeof cur.raid_shards === 'object' && (Object.keys(cur.raid_shards).length || walletRec(uid)) ? raidShardsClean(cur.raid_shards) : raidShardsClean(myCurrencies && myCurrencies.raidShards),
+    // 2026-10-30 (ECON1): Briar Blossoms from the row's blossoms column (supabase/migrations/20261030_bramble_resource.sql, APPLIED 2026-11-03);
+    // until then (no column: undefined) this browser's are kept, like the trophy shards
+    blossoms: cur.blossoms != null ? Math.max(0, Number(cur.blossoms)||0) : Math.max(0, Number((myCurrencies && myCurrencies.blossoms) || 0))};
+  walletSeenAt = Date.now(); walletPut({uid, at: cur.updated_at, b: walletRow(cur), s: [], t: null}); saveCurrencies(true); // t: that save's
+}
+// What one write may add at most (guard_currency_write, guard_blossoms). One kind over refuses the whole wallet, online too: melting a Legendary gives 2,690 Dust. So what
+// was granted (grantCurrency) goes up in steps of one write's limit, each on the row the step before made. A sum nobody granted is sent whole and refused, as before.
+const WALLET_CAP = {gold: 2000, gems: 200, dust: 2000, metal: 50, blossoms: 2000};
+function walletGranted(kind, n){ const v = walletAny(); if(v && kind in WALLET_CAP){ v.g = v.g || {}; v.g[kind] = (Number(v.g[kind]) || 0) + n; walletPut(v); } }
+function walletStep(w, rec){ if(typeof cloudCardAdmin !== 'undefined' && cloudCardAdmin) return w; // admins have no limit
+  const up = k=> w[k] - Number(rec.b[k]), over = Object.keys(WALLET_CAP).filter(k=> k in w && rec.b[k] != null && up(k) > WALLET_CAP[k]); if(!over.length || over.some(k=> up(k) > WALLET_CAP[k] + (Number((rec.g || {})[k]) || 0))) return w;
+  const o = Object.assign({}, w); over.forEach(k=>{ o[k] = Number(rec.b[k]) + WALLET_CAP[k]; }); return o; }
+// one save of the wallet. Answers {error} like the write itself
+async function walletWrite(row){
+  const uid = row.profile_id, T = ()=> sbClient.from('player_currencies'); let asked = false;
+  try{ if(navigator.onLine === false) return {error: {message: 'offline'}}; }catch(e){} // nothing leaves, so nothing to remember; back online the wallet goes up as it is then
+  for(let n = 0; n < 60; n++){
+    let rec = walletRec(uid);
+    if(rec && rec.s.length && !asked){ asked = true; // an earlier write never got its answer: it may be in, so the row is read before anything is added
+      const q = await walletAsk(uid); if(q.error || uid !== cloudUserId) return q; if(!q.data){ walletPut(null); continue; }
+      const stays = await walletSettle(q.data, uid); if(stays !== true) return {error: stays === null ? {message: 'no answer'} : null}; rec = walletRec(uid); }
+    const want = Object.assign({}, row), at = new Date().toISOString().replace('Z', String(100 + Math.floor(Math.random() * 900)).slice(0, 2) + (1 + Math.floor(Math.random() * 9)) + 'Z'); delete want.profile_id;
+    const w = rec ? walletStep(want, rec) : want;
+    if(rec && !rec.s.length && walletSame(w, rec.b)) return {error: null}; // the server has it
+    if(rec) walletPut(Object.assign({}, rec, {s: rec.s.concat({at, w: walletRow(w)}).slice(-60)}));
+    const out = Object.assign({profile_id: uid}, w, {updated_at: at}), seed = !rec && typeof fix3SignupPending === 'function' && fix3SignupPending(uid); // seed: an account made on this device brings its wallet along
+    const r = await (rec ? T().update(out).eq('profile_id', uid).eq('updated_at', rec.at) : T().upsert(out, seed ? {} : {ignoreDuplicates: true})).select('updated_at');
+    if(uid !== cloudUserId) return {error: null};
+    const now = walletRec(uid) || rec;
+    if(r && r.error){ // a code: the database undid it, so it is not in; refused for what it says (22, 23, P0), the next start takes the server's, as ever. No code: it may be in
+      if(r.error.code && rec) walletPut(Object.assign({}, now, {s: rec.s}, /^(22|23|P0)/.test(r.error.code) ? {no: 1} : {})); return r; }
+    if(r && r.data && r.data.length){ walletSeenAt = Date.now(); walletPut({uid, at, b: Object.assign({}, rec ? rec.b : {}, walletRow(w)), s: [], g: now && rec ? walletLeft(now.g, rec.b, w) : null, t: now ? now.t : walletTab}); if(w === want) return {error: null}; continue; }
+    const q = await walletAsk(uid); if(q.error || uid !== cloudUserId) return q; // the row is not the one this device knew
+    if(!q.data){ walletPut(null); continue; }
+    if(!await walletSettle(q.data, uid)) return {error: null}; // the server's counts; else this device's own write after all, its answer came late (a page closed over it): on from there
+  }
+  return {error: null};
+}
+// this device's save on its way, waited for 5 s at most (a dead line must not hold a purchase; what then lands late lands only on the row it was made for)
+function walletIdle(){ return Promise.race([cloudCurPushInFlight || 0, new Promise(res=> setTimeout(res, 5000))]); }
+// the server's wallet as it is now: after a call in which the server itself booked something, and on coming back to the tab
+async function walletRead(){
+  const uid = cloudUserId; if(!sbClient || !isSignedIn() || !cloudSyncSettled()) return;
+  try{ await walletIdle(); const { data, error } = await walletAsk(uid);
+    if(error || !data || uid !== cloudUserId || cloudCurPushInFlight) return; // a save on its way meanwhile finds out by itself
+    await walletSettle(data, uid); }catch(e){}
+}
+// before anything is won or spent (a page opened, a fight picked, back at the tab): has another device played? At most once a minute without an exchange. What is won
+// on a device that is out of step gives way to the server's numbers, all of it since the last exchange, so that time is kept short. The look asks it (cloudLook: it is
+// "I am here" too, so the 4 minute one is then not due); only where the server has no such join is the wallet itself read
+function walletFresh(){ if(Math.abs(Date.now() - walletSeenAt) < 60000 || !walletRec(cloudUserId) || cloudCurPushInFlight || cloudLooking) return; if(cloudJoined) cloudLook(10000); else { walletSeenAt = Date.now(); walletRead(); } }
+// a call in which the server changes the wallet (a sale, a purchase): this device's save lands first, afterwards the server's numbers count and nothing is added here
+async function walletBooked(ask, did){ try{ cloudPushCurrencies(); await walletIdle(); }catch(e){} const r = await ask(); if(did(r)) await walletRead(); return r; }
+// WALLET_OPT2:END
 // 2026-10-31 (package UI12, GG2): says whether the cloud save was read (true) or a read failed (false); a failed read keeps the account
 // unsettled, so nothing from this device goes up over it
 async function cloudPullState(){
   if(!sbClient || !cloudUserId) return false;
   let ok = true;
   try{
-    const { data: cur, error: curErr } = await sbClient.from('player_currencies').select('*').eq('profile_id', cloudUserId).maybeSingle();
+    const { data: cur, error: curErr } = await cloudAnswer('wallet', cloudUserId);
     if(curErr) ok = false;
     if(cur){
-      myCurrencies = {gold:Number(cur.gold)||0, gems:Number(cur.gems)||0, dust:Number(cur.dust)||0, metal:Number(cur.metal)||0,
-        // Raid Points (2026-09-29): synced like the other currencies, not local-only like Energy —
-        // Online Raid is already a signed-in, cloud-backed feature, so its own gating resource
-        // should follow a player across devices the same way gold/gems/dust/metal already do.
-        raidPoints: cur.raid_points!=null ? Number(cur.raid_points) : 3, raidPointsUpdatedAt: cur.raid_points_updated_at || null,
-        kroon: Number((myCurrencies && myCurrencies.kroon) || 0), laurels: Number((myCurrencies && myCurrencies.laurels) || 0),
-        // 2026-10-15: Kibble, Food tokens and Beer are local too; a cloud load keeps them instead of dropping them
-        kibble: Number((myCurrencies && myCurrencies.kibble) || 0), food: Number((myCurrencies && myCurrencies.food) || 0), beer: Number((myCurrencies && myCurrencies.beer) || 0), // local-only until the cloud table gets a column
-        // 2026-10-19 (package RC): the raid trophy shards come from the row's raid_shards (supabase/proposed/20261019_raid_shards.sql)
-        // once that column exists and has been written; until then this browser's are kept
-        raidShards: cur.raid_shards && typeof cur.raid_shards === 'object' && Object.keys(cur.raid_shards).length ? raidShardsClean(cur.raid_shards) : raidShardsClean(myCurrencies && myCurrencies.raidShards),
-        // 2026-10-30 (ECON1): Briar Blossoms from the row's blossoms column (supabase/migrations/20261030_bramble_resource.sql, APPLIED 2026-11-03);
-        // until then (no column: undefined) this browser's are kept, like the trophy shards
-        blossoms: cur.blossoms != null ? Math.max(0, Number(cur.blossoms)||0) : Math.max(0, Number((myCurrencies && myCurrencies.blossoms) || 0))};
+      if(await walletSettle(cur, cloudUserId, true) === null) return false; // OPT2 (2026-12-31): this device's wallet only when it is certain, else the server's
       try{ if(typeof cheat2Rebase === 'function') cheat2Rebase(myCurrencies); }catch(e){} // CHEAT2 (2026-11-16): the server's wallet is the new start, not a jump
       settleRaidPoints();
       saveCurrencies(true);
@@ -15972,8 +16156,8 @@ async function cloudPullState(){
     // 2026-10-18 (package NF): each row may carry its copies' levels (the proposed `copies` column); without the column the read
     // falls back to card_id + level as before.
     const uid = cloudUserId; // SYNC2 (2026-12-15): the account this read is for; another one signed in meanwhile: nothing is merged
-    let { data: unlocks, error: unlocksErr } = await sbClient.from('player_card_unlocks').select(cloudCopiesColumn === false ? 'card_id, level' : 'card_id, level, copies').eq('profile_id', uid);
-    if(unlocksErr && cloudCopiesColumn !== false && cloudCopiesColumnMissing(unlocksErr)){ cloudCopiesColumn = false; ({ data: unlocks, error: unlocksErr } = await sbClient.from('player_card_unlocks').select('card_id, level').eq('profile_id', uid)); }
+    let { data: unlocks, error: unlocksErr } = await cloudAnswer('unlocks', uid);
+    if(unlocksErr && cloudCopiesColumn !== false && cloudCopiesColumnMissing(unlocksErr)){ cloudCopiesColumn = false; ({ data: unlocks, error: unlocksErr } = await cloudCardRows(uid, 'card_id, level')); }
     if(uid !== cloudUserId) return false;
     const base = !unlocksErr && typeof sync2BaseRead === 'function' ? sync2BaseRead(uid) : null; // SYNC2 (2026-12-15): the cloud at this device's last sync
     if(unlocksErr) ok = false; // UI12 (GG2)
@@ -15983,7 +16167,7 @@ async function cloudPullState(){
       // Each row is now a true unlock record (card_id + level, level possibly 0 for an
       // unlocked-but-not-yet-leveled card) rather than the old level>0-only proxy — see
       // cloudPushCardLevels' own comment below for the write side of this.
-      myUnlockedCardIds = new Set(unlocks.map(row=>row.card_id));
+      myUnlockedCardIds = new Set(unlocks.map(row=>row.card_id).concat(base ? Array.from(myUnlockedCardIds).filter(id=> !(id in base)) : [])); // OPT2 (2026-12-31): a new card won here and not sent yet (not in the base) stays
       // 2026-12-15 (package SYNC2): the account's copies merge in first (cloudApplyCopyLevels); a card listed with copies then shows its best
       // copy's level, the row's own level counting only above every listed copy (a Castle's Lv 12-20) or with no list
       const byCopies = typeof copyModelOn === 'function' && copyModelOn();
@@ -16026,6 +16210,7 @@ function cloudPushCurrencies(){
   if(!sbClient || !isSignedIn() || !cloudSyncSettled()) return; // UI12 (GG2): never before this account's cloud save has been read
   if(cloudCurPushQueued) return cloudCurPushQueued;
   const send = ()=>{ cloudCurPushQueued = null; if(!sbClient || !isSignedIn() || !cloudSyncSettled()) return Promise.resolve();
+    walletAdopt();
     const row = { profile_id: cloudUserId, gold: myCurrencies.gold, gems: myCurrencies.gems, dust: myCurrencies.dust, metal: myCurrencies.metal||0, raid_points: myCurrencies.raidPoints||0, raid_points_updated_at: myCurrencies.raidPointsUpdatedAt||new Date().toISOString() };
     // 2026-10-19 (package RC): + the raid trophy shards, in the proposed raid_shards column; a server without it says so once, and the
     // row goes again without it (and without it from then on, this session), as the card copies' column does
@@ -16037,8 +16222,8 @@ function cloudPushCurrencies(){
       if(row.blossoms != null && cloudBlossomsColumnMissing(error)){ cloudBlossomsColumn = false; delete row.blossoms; again = true; }
       else if(row.raid_shards && cloudShardsRefused(error)){ cloudShardsHoldUntil = Date.now() + 600000; delete row.raid_shards; again = true; } // SECREV3
       else if(row.raid_shards && cloudShardsColumnMissing(error)){ cloudShardsColumn = false; delete row.raid_shards; again = true; }
-      if(!again || n > 2) return; return sbClient.from('player_currencies').upsert(row).then(r=>{ const e = r && r.error; if(e) return retry(e, n + 1); }, ()=>{}); };
-    return sbClient.from('player_currencies').upsert(row).then(r=>{ const error = r && r.error;
+      if(!again || n > 2) return; return walletWrite(row).then(r=>{ const e = r && r.error; if(e) return retry(e, n + 1); }, ()=>{}); };
+    return walletWrite(row).then(r=>{ const error = r && r.error; // OPT2 (2026-12-31): only onto the row this device knows, the server's numbers count when another device wrote
       if(error) return retry(error, 0);
       if(row.raid_shards) cloudShardsColumn = true; if(row.blossoms != null) cloudBlossomsColumn = true; }, ()=>{}); };
   const p = (cloudCurPushInFlight || Promise.resolve()).then(send);
@@ -16120,19 +16305,27 @@ function sync2BaseHold(rows, whole, uid){
     const m = {}; (Array.isArray(r.copies) ? r.copies : []).forEach(e=>{ if(e && typeof e.u === 'string') m[e.u] = e.l | 0; }); b[r.card_id] = m; });
   try{ localStorage.setItem(SYNC2_BASE_KEY + ':synced:' + uid, '1'); localStorage.setItem(k, JSON.stringify(b)); }catch(e){ try{ localStorage.removeItem(k); }catch(e2){} }
 }
+// 2026-12-31 (package OPT2): all of the account's card rows. The API answers 1,000 rows at most, and the game has more cards than that: a cut-off answer read as
+// the whole collection made this device forget the rest. The server counts what is left with every page; a page that comes short is an error, never "the rest is gone".
+async function cloudCardRows(uid, cols){
+  const rows = [];
+  for(;;){
+    let q = sbClient.from('player_card_unlocks').select(cols, {count: 'exact'}).eq('profile_id', uid); if(rows.length) q = q.gt('card_id', rows[rows.length - 1].card_id);
+    const { data, error, count } = await q.order('card_id');
+    if(error || !Array.isArray(data)) return {data: null, error: error || {message: 'no card rows'}};
+    rows.push(...data);
+    if(data.length >= (Number.isFinite(count) ? count : data.length < 1000 ? 0 : Infinity)) return {data: rows, error: null};
+    if(!data.length) return {data: null, error: {message: 'card rows cut short'}};
+  }
+}
 // Before a card push: the cloud's rows of those cards, merged in. false: the read or the merge failed (nothing is sent, the base stays).
 async function sync2BeforePush(ids){
   const uid = cloudUserId, got = []; if(typeof copiesOtherTab === 'function' && copiesOtherTab()) return false; // another tab saved the copies since this one
   let held = null; try{ held = localStorage.getItem(SYNC2_BASE_KEY + ':' + uid); }catch(e){ return false; }
-  let all = false;
-  if(ids.length > 100){ // SAVEFAST1 (2026-12-16): one account read, not 100-card chains; 1000 rows or more (PostgREST's page) reads in chunks
-    const want = new Set(ids), { data, error } = await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid);
+  { const want = new Set(ids), { data, error } = ids.length > 100 ? await cloudCardRows(uid, 'card_id, level, copies') // SAVEFAST1 (2026-12-16): one account read, not 100-card chains
+      : await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid).in('card_id', ids);
     if(error || !Array.isArray(data) || uid !== cloudUserId) return false;
-    if(data.length < 1000){ got.push(...data.filter(r=> r && want.has(r.card_id))); all = true; } }
-  for(let i = 0; !all && i < ids.length; i += 100){
-    const { data, error } = await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid).in('card_id', ids.slice(i, i + 100));
-    if(error || !Array.isArray(data) || uid !== cloudUserId) return false;
-    got.push(...data); }
+    got.push(...data.filter(r=> r && want.has(r.card_id))); }
   try{ if(localStorage.getItem(SYNC2_BASE_KEY + ':' + uid) !== held) return false; }catch(e){ return false; } // a write landed while the read was out: this answer is older
   try{ if(!copyModelOn()) return false; if(cloudApplyCopyLevels(got, sync2BaseRead(uid))) saveCardLevels(true); }catch(e){ return false; }
   const sent = net1CardSent(); got.forEach(r=>{ if(r && r.card_id) sent.set(r.card_id, net1CardRowKey(r)); }); sync2BaseHold(got, false, uid);
@@ -16346,7 +16539,7 @@ function deckSyncPull(reason){
       if(deckSyncInFlight) await deckSyncInFlight;
       deckSyncMerging = true; // no push while the cloud list is read and merged (the seen map would race)
       const uid = cloudUserId;
-      const { data, error } = await sbClient.from('player_decks').select('*').eq('profile_id', uid);
+      const { data, error } = await (reason === 'load' ? cloudAnswer('decks', uid) : CLOUD_ASK.decks(uid));
       if(error || !Array.isArray(data) || uid !== cloudUserId){ setDeckSyncState('offline'); deckSyncRetrySoon(); return false; }
       if(data.length){ const r0 = data[0]; if(!('looks' in r0)) cloudDeckCols.looks = false; if(!('deleted_at' in r0)) cloudDeckCols.deleted_at = false; }
       const before = getActiveDeck(), beforeHash = before ? deckContentHash(before) : '';
@@ -16386,6 +16579,7 @@ function deckSyncPull(reason){
 function deckSyncOnWake(){
   if(!isSignedIn() || (typeof document !== 'undefined' && document.hidden)) return;
   const t = Date.now(); if(t - deckSyncLastWake < DECK_SYNC_WAKE_MS) return; deckSyncLastWake = t;
+  if(typeof cloudLook === 'function') return cloudLook(); // OPT2 (2026-12-31): the decks are read only when one changed
   deckSyncPull('wake');
 }
 if(typeof document !== 'undefined' && document.addEventListener){
@@ -16820,13 +17014,19 @@ function loadCurrencies(){
   return {gold:200, gems:20, dust:60, metal:0, raidPoints:5, raidPointsUpdatedAt:null, kibble:4};
 }
 let myCurrencies = loadCurrencies();
+try{ walletTab = localStorage.getItem(WALLET_TEXT_KEY); }catch(e){}
+if(typeof window !== 'undefined' && window.addEventListener){ window.addEventListener('storage', e=>{ if(e.key === WALLET_TEXT_KEY) walletAdopt(); }); window.addEventListener('pageshow', walletAdopt); } // OPT2 (2026-12-31): the tabs share one wallet
+if(typeof document !== 'undefined' && document.addEventListener) document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) walletAdopt(); }); // back at the tab: this browser's wallet, then the look (cloudLook) asks whether another device played
+if(typeof window !== 'undefined' && window.addEventListener) window.addEventListener('focus', ()=> walletFresh());
 function saveCurrencies(skipCloudPush){ let t = null; try{ const s = JSON.stringify(myCurrencies); localStorage.setItem('bramblewood_arena_currencies', s); t = s; }catch(e){}
   try{ if(typeof cheat2OnWalletSave === 'function') cheat2OnWalletSave(myCurrencies, t, !!skipCloudPush); }catch(e){} // CHEAT2 (2026-11-16): seal + flags, never blocks
+  walletSaved(t);
   if(!skipCloudPush) cloudPushCurrencies(); }
 function grantCurrency(kind, amount){
+  walletAdopt(); // OPT2 (2026-12-31): a tab that slept grants onto the wallet as it is now
   if(!CURRENCY_META[kind] || !(amount>0)) return;
   if(kind === 'kroon' && KROONI_RETIRED) return; // 2026-10-23 (TU2): retired, none earned (a saved balance stays)
-  myCurrencies[kind] = (myCurrencies[kind]||0) + amount;
+  myCurrencies[kind] = (myCurrencies[kind]||0) + amount; walletGranted(kind, amount);
   try{ if(typeof cheat2NoteGrant === 'function') cheat2NoteGrant(kind, amount); }catch(e){} // CHEAT2 (2026-11-16): a gain with a matching grant
   saveCurrencies();
 }
@@ -20235,10 +20435,10 @@ function renderPlay(){
     // the bottom, centered, it'll look more consistent. Same for test lab."): the same full-window frame as Conquest.
     if(playSubTab==='arena' || playSubTab==='practice' || playSubTab==='sandbox' || playSubTab==='raid' || playSubTab==='dungeons' || playSubTab==='expedition' /* ROGUE5 (2026-12-16): the same wood frame */){ document.body.classList.add('conquest-full', 'play-full'); if(playSubTab === 'expedition') document.body.classList.add('play-ex'); /* 2026-12-23 (POLISH1223): its column is narrower (the title follows) */ }
     if(playSubTab==='dungeons'){ renderDungeonsSubTab(body); placePlayFullHud(); return; } // 2026-10-15
-    if(playSubTab==='arena'){ renderArenaSubTab(body); placePlayFullHud(); return; }
+    if(playSubTab==='arena'){ liveRefreshGhosts('pvp'); renderArenaSubTab(body); placePlayFullHud(); return; }
     if(playSubTab==='practice'){ renderPracticeSubTab(body); placePlayFullHud(); return; } // 2026-11-26 (UISWEEP2)
     if(playSubTab==='raid'){ renderRaidSubTab(body); placePlayFullHud(); return; }
-    if(playSubTab==='autobattle'){ renderAutobattleSubTab(body); return; }
+    if(playSubTab==='autobattle'){ liveRefreshGhosts('autobattle'); renderAutobattleSubTab(body); return; }
     if(playSubTab==='expedition'){ renderExpeditionSubTab(body); placePlayFullHud(); return; } // ROGUE5 (2026-12-16)
     // 2026-10-15 (user: "Going to the test lab should play a test tube shake sfx."): on the way in, not on every redraw.
     { const fresh = playSubTab === 'sandbox' && (renderPlay._sub !== 'sandbox' || (typeof currentTabBeforeSwitch !== 'undefined' && currentTabBeforeSwitch !== 'play' && renderPlay._tabSeq !== tabSwitchSeq));
@@ -21085,19 +21285,112 @@ function progressPullDecision(o){
 }
 function progressPushAllowed(localScore, cloudScore, shrinkOk){ return !!shrinkOk || !(Number(cloudScore) > Number(localScore)); }
 // SAVE_GUARD_UI12:END
-// SAVEFAST1_PROGRESS:BEGIN (tests/savefast1-2026-12-16.js evaluates this block)
-// 2026-12-16 (SAVEFAST1, B6): the mark {uid, at, score, h} = the cloud row this device last merged or wrote. While the row keeps `at`, a load reads
-// only updated_at and a push is one conditional write (changed keys via progress_patch_v2); a moved row takes the read-merge-write path.
+// SAVEFAST1_PROGRESS:BEGIN (tests/savefast1-2026-12-16.js and tests/opt2c-2026-12-31.js evaluate this block)
+// 2026-12-16 (SAVEFAST1, B6), 2026-12-31 (OPT2): the mark = the cloud row this device last merged or wrote: {uid, at, score, h: the snapshot's hash, k: a short print of
+// every key this build knows ('' = not in the row), x: the row's keys it does not know, w: the row's list of saves, p: [the writes whose answer never came, as marks]}. While the row keeps `at`, a load reads only
+// updated_at and a push is one conditional patch of the changed keys, the first of a session too. A moved row is read whole, merged and patched.
+// A build only ever takes away keys of its own PROGRESS_KEYS: what a newer build on another device saved stays in the row as it is, and once this build knows the key, it reads it.
 const SAVEFAST1_PROGRESS_KEY = 'bw_progress_cloud_v1';
-let sf1PatchMissing = false; // progress_patch_v2 not applied: the whole blob goes
-function sf1ProgressMarkOf(uid){ try{ const v = JSON.parse(localStorage.getItem(SAVEFAST1_PROGRESS_KEY) || 'null'); return v && uid && v.uid === uid && typeof v.at === 'string' && v.at ? v : null; }catch(e){ return null; } }
-function sf1ProgressMark(uid, at, score, h){ try{ if(uid && at) localStorage.setItem(SAVEFAST1_PROGRESS_KEY, JSON.stringify({uid, at: String(at), score: Number(score) || 0, h: h || ''})); else localStorage.removeItem(SAVEFAST1_PROGRESS_KEY); }catch(e){} }
-function sf1ProgressDelta(base, snap){
-  if(!base || typeof base !== 'object') return null;
-  const set = {}, unset = [];
-  Object.keys(snap).forEach(k=>{ if(base[k] !== snap[k]) set[k] = snap[k]; });
-  Object.keys(base).forEach(k=>{ if(!(k in snap)) unset.push(k); });
-  return {set, unset};
+let sf1Busy = 0, sf1Again = false, sf1PatchMissing = false, sf1Mem = null; // a save is on its way since; one more after it; progress_patch_v2 not applied: the whole blob goes; the mark when the storage takes nothing
+const sf1Print = v=> v.length + '.' + hashStr(v).toString(36);
+function sf1Prints(d){ const k = {}; PROGRESS_KEYS.forEach(n=>{ k[n] = typeof d[n] === 'string' ? sf1Print(d[n]) : ''; }); return k; }
+// In the save itself: {device: when it last saved}. A tab usually closes over its last save; once another device has saved on top of it, this list alone tells whether it is in.
+const SF1_SAVES = 'bw_saves_v1', SF1_DEVICE_KEY = 'bw_device_v1'; let sf1DeviceMem = '';
+function sf1Device(){ let d = null; try{ d = localStorage.getItem(SF1_DEVICE_KEY); }catch(e){} if(!d){ d = sf1DeviceMem = sf1DeviceMem || Math.random().toString(36).slice(2, 8); try{ localStorage.setItem(SF1_DEVICE_KEY, d); }catch(e){} } return d; }
+function sf1Saves(d){ try{ const o = JSON.parse((d && d[SF1_SAVES]) || '{}'); return o && typeof o === 'object' ? o : {}; }catch(e){ return {}; } }
+const sf1SavesNow = (w, now)=> Object.fromEntries(Object.entries(Object.assign({}, w, {[sf1Device()]: now})).sort((a, b)=> b[1] - a[1]).slice(0, 8));
+const sf1Open = m=> Array.isArray(m && m.p) ? m.p : [];
+// the last contact as the row shows it: this device's own last save that is in it
+function sf1Last(last, row){ const at = sf1Saves(row)[sf1Device()]; return (sf1Open(last).find(q=> Date.parse(q.at) === at)) || last; }
+const sf1Foreign = d=> Object.keys(d).filter(n=> !PROGRESS_KEYS.includes(n) && n !== PROGRESS_SHRINK_OK_KEY && n !== SF1_SAVES); // the reset's marker is no save key: kept, it would switch the server's guard off
+// any: also a mark a write cannot go by (an older build's, or one from before this build knew a key of the row)
+function sf1ProgressMarkOf(uid, any){ let v = null; try{ v = JSON.parse(localStorage.getItem(SAVEFAST1_PROGRESS_KEY) || 'null'); }catch(e){} v = v || sf1Mem;
+  return v && uid && v.uid === uid && typeof v.at === 'string' && v.at && (any || (v.k && !(v.x || []).some(n=> PROGRESS_KEYS.includes(n)))) ? v : null; }
+// a mark keeps the prints of keys only a newer build knows: this device may have run it before, and will again
+function sf1ProgressMark(v){ const was = v && v.k && sf1ProgressMarkOf(v.uid, true); if(was && was.k) Object.keys(was.k).forEach(n=>{ if(!(n in v.k) && !PROGRESS_KEYS.includes(n)) v.k[n] = was.k[n]; }); sf1Mem = v; try{ if(v) localStorage.setItem(SAVEFAST1_PROGRESS_KEY, JSON.stringify(v)); else localStorage.removeItem(SAVEFAST1_PROGRESS_KEY); }catch(e){ try{ localStorage.removeItem(SAVEFAST1_PROGRESS_KEY); }catch(e2){} } }
+function sf1ProgressDelta(k, snap){
+  const set = {}; Object.keys(snap).forEach(n=>{ if(sf1Print(snap[n]) !== k[n]) set[n] = snap[n]; });
+  return {set, unset: PROGRESS_KEYS.filter(n=> k[n] && !(n in snap))};
+}
+// The row onto this device, one key at a time against its value at the last contact (k, the prints): changed only there: the row's, also when it is gone there (a run
+// that ended, a quest claimed); changed only here: this device's; on both: `ours` says (the quests are joined). Keys with a merge rule are joined before (progressUnionCloud). Gems sit in a socket
+// or in the bag, so those two keys go together. k null (no contact yet, or one side has less than then: a reset, a wiped device): what this device has stays on a push
+// (ours) and gives way on a pull, what it lacks comes from the row (gone: on a push, a mark of an older build cannot tell it from removed here). Quests: joined only on a
+// device that has met this account (last); a guest's were paid into a wallet that is gone, so the account's count. Answers {stuck: the keys the storage did not take, got: something changed here}
+// Both devices changed the quests since: what was claimed on either stays claimed (each pays once), every notice keeps the further progress, a later day or week wins whole.
+// A day's notices are rolled from the date, so their ids are the same on every device; a slot paid on one side is paid, whatever
+// the other made of it (swapped here, paid there, or the other way round)
+function questsJoin(a, b){
+  let A = null, B = null; try{ A = JSON.parse(a); B = JSON.parse(b); }catch(e){} if(!A || !B || typeof A !== 'object' || typeof B !== 'object') return a;
+  const o = Object.assign({}, B, A), both = (x, y)=> Array.from(new Set([].concat(x || [], y || []))), later = (x, y)=> String(x || '') > String(y || ''), take = l=> l.forEach(k=>{ o[k] = B[k]; });
+  if(later(B.week, A.week)) take(['week', 'weekly', 'claimedWeekly']);
+  else if(A.week && A.week === B.week){ o.claimedWeekly = both(A.claimedWeekly, B.claimedWeekly); o.weekly = Object.assign({}, A.weekly); Object.entries(B.weekly || {}).forEach(([k, v])=>{ if(!(o.weekly[k] >= v)) o.weekly[k] = v; }); }
+  if(later(B.day, A.day)) take(['day', 'daily', 'claimedDaily', 'dailyList', 'swapUsed']);
+  else if(A.day && A.day === B.day){ const n = (q, x)=> (q.daily || {})[x.counter] || 0, done = (q, x)=> Math.max(0, Math.min(x.goal, n(q, x) - (x.base || 0))), at = (x, p)=> Object.assign({}, x, {base: n(A, x) - p}), L = (A.dailyList || []).slice();
+    (B.dailyList || []).forEach(y=>{ const i = L.findIndex(x=> x.slot === y.slot), x = L[i];
+      if(!x) L.push(at(y, done(B, y))); else if(x.id === y.id) L[i] = at(x, Math.max(done(A, x), done(B, y))); else if(!(A.claimedDaily || []).includes(x.id) && ((B.claimedDaily || []).includes(y.id) || (B.swapUsed && !A.swapUsed))) L[i] = at(y, done(B, y)); });
+    o.dailyList = L; o.claimedDaily = both(A.claimedDaily, B.claimedDaily); o.swapUsed = !!(A.swapUsed || B.swapUsed); }
+  return JSON.stringify(o);
+}
+const sf1Known = (last, ...scores)=> last && last.k && scores.every(x=> x >= last.score) ? last.k : null;
+function sf1Merge(row, last, k, ours){
+  const here = progressSnapshot(), gems = ['bramblewood_card_sockets_v1', 'bramblewood_materia_v1'], pr = v=> typeof v === 'string' ? sf1Print(v) : '', stuck = {}, gone = ours && !!last && !last.k; let got = false;
+  PROGRESS_KEYS.forEach(n=>{ if(PROGRESS_MERGE_KEYS[n] || n === gems[1]) return;
+    const u = n === gems[0] ? gems : [n], H = u.map(x=> pr(here[x])).join(), R = u.map(x=> pr(row[x])).join(), K = k && u.every(x=> x in k) ? u.map(x=> k[x]).join() : null, none = u.map(()=> '').join();
+    const quests = n === 'bramblewood_quests_v1' && H && R && H !== R;
+    if(quests && last && (K === null || (H !== K && R !== K))){ try{ const q = questsJoin(here[n], row[n]); if(q !== here[n]){ localStorage.setItem(n, q); got = true; } }catch(e){} return; }
+    if(H === R || (quests && !last ? false : K !== null ? H !== K && (R === K || ours) : H === none ? gone : ours || R === none)) return;
+    u.forEach(x=>{ try{ if(typeof row[x] === 'string') localStorage.setItem(x, row[x]); else localStorage.removeItem(x); got = true; expeditionSaveChanged(x); }catch(e){ stuck[x] = pr(here[x]); } }); });
+  return {stuck, got};
+}
+// 2026-10-14: a blob pushed by an older build still names fights by the old ids (f-1 → 1-1)
+const sf1Now = d=> Object.fromEntries(Object.entries(d).map(([n, v])=> [n, typeof v === 'string' && PROGRESS_KEYS.includes(n) ? migrateStoredNodeValue(n, v) : v]));
+// what the app keeps in memory of a save that has just changed underneath it
+function progressReload(){
+  try{ myHero = loadHero(); }catch(e){} // OPT2 (2026-12-31): a stale one saved the old hero over the new
+  try{ myDiscoveredCardIds = new Set(JSON.parse(localStorage.getItem(DISCOVERED_KEY)||'[]')); }catch(e){}
+  mySeenCardIds = null; // 2026-10-18 (package C): read the merged seen list back (seenCardIds)
+  try{ reloadCardSockets(); myMateria = JSON.parse(localStorage.getItem('bramblewood_materia_v1')||'null'); invalidateCardDefs(); }catch(e){} // 2026-10-24 (package H1)
+  try{ codexReloadSticky(); }catch(e){} // 2026-11-26 (FIXPACK1)
+  try{ cos2Boot(); }catch(e){} // 2026-12-02 (package PERSONAL2): the pulled save's progress earns its cosmetics; the worn picks write the avatar record
+}
+// one save. True: the server has it; false: not (the 20 s tick sends it again)
+async function sf1ProgressSend(uid, snap, h, now, shrinkOk){
+  const T = ()=> sbClient.from('player_progress'), at = new Date(now).toISOString(), last = sf1ProgressMarkOf(uid, true), mark = shrinkOk ? null : sf1ProgressMarkOf(uid);
+  const failed = e=>{ if(liveTableMissing(e)) LiveData.available = false; return false; };
+  const landed = m=>{ if(uid === cloudUserId){ LiveData.cloudProgress = {uid, score: m.score}; sf1ProgressMark(m); } return true; };
+  // the changed keys onto the row that carries on.at, or onto none. Null: the row is another one by now
+  const put = async on=>{
+    const d = sf1ProgressDelta(on.k, snap), m = {uid, at, score: progressScore(snap), h, k: sf1Prints(snap), x: on.x || [], w: sf1SavesNow(on.w, now)}; let r = null;
+    if(!Object.keys(d.set).length && !d.unset.length) return landed(Object.assign(m, {at: on.at, w: on.w}));
+    d.set[SF1_SAVES] = JSON.stringify(m.w);
+    if(last) sf1ProgressMark(Object.assign({}, last, {p: sf1Open(last).concat(m).slice(-4)})); // a tab closed over the answer: the next start knows the row by it
+    if(!sf1PatchMissing){ r = await sbClient.rpc('progress_patch_v2', {p_set: d.set, p_unset: d.unset.concat(PROGRESS_SHRINK_OK_KEY), p_expect: on.at, p_at: at}); if(r.error ? rpcMissing(r.error) : r.data && typeof r.data !== 'string'){ sf1PatchMissing = true; r = null; } } // not there, or an odd answer
+    if(!r){ if(!on.data) return null; const o = {}; m.x.forEach(n=>{ o[n] = on.data[n]; }); r = await T().update({data: Object.assign(o, snap, {[SF1_SAVES]: d.set[SF1_SAVES]}), updated_at: at}).eq('profile_id', uid).eq('updated_at', on.at).select('updated_at'); }
+    if(r.error) return failed(r.error);
+    const t = Array.isArray(r.data) ? r.data[0] && r.data[0].updated_at : r.data; if(!t) return null;
+    if(Date.parse(t) === now) return landed(m);
+    sf1ProgressMark(null); return false; // the server's guard kept its richer save
+  };
+  let kept = LiveData.progressRow; LiveData.progressRow = null; if(kept && kept.uid !== uid) kept = null;
+  if(mark && !kept){ const r = await put(mark); if(r !== null) return r; }
+  if(!kept && matchState && !matchState.over) return false; // another device saved meanwhile: its values do not land in the middle of a fight; the tick after it
+  for(let n = 0; n < 3; n++){
+    let row = kept, there = {}; kept = null;
+    if(!row){ const q = await T().select('data, updated_at').eq('profile_id', uid).maybeSingle(); if(q.error) return failed(q.error); row = q.data; } // no read, no write, so nothing shrinks
+    if(uid !== cloudUserId) return true;
+    const had = row && row.data, score = had ? progressScore(row.data) : 0, was = h;
+    // 2026-11-26 (FIXPACK1): the cloud's merged lists are folded in first
+    if(had){ const cloud = sf1Now(row.data); progressUnionCloud(cloud); if(!shrinkOk) there = sf1Merge(cloud, last, sf1Known(sf1Last(last, row.data), score, progressScore(snap)), true); if(there.got){ progressReload(); try{ netRedraw(); }catch(e){} } snap = progressSnapshot(); h = snapshotHash(snap); if(LiveData.progressPushedHash === was) LiveData.progressPushedHash = h; }
+    const mine = progressScore(snap);
+    if(!had || shrinkOk){ // a new account's first save, or an admin's reset: the whole blob, and nothing else stays
+      // 2026-11-01: the server guard (guard_progress_shrink, applied 11-01) lets a smaller blob through only with this marker, sent on the one push an admin reset makes
+      const { error } = await T().upsert({profile_id: uid, data: Object.assign({}, snap, {[SF1_SAVES]: JSON.stringify(sf1SavesNow({}, now))}, mine < score ? {[PROGRESS_SHRINK_OK_KEY]: '1'} : {}), updated_at: at}); if(error) return failed(error);
+      landed({uid, at, score: mine, h, k: sf1Prints(snap), x: [], w: sf1SavesNow({}, now)}); if(shrinkOk && uid === cloudUserId){ sf1ProgressMark(null); try{ localStorage.removeItem(PROGRESS_SHRINK_OK_KEY); }catch(e){} } return true; }
+    LiveData.cloudProgress = {uid, score}; if(mine < score) return false; // the row got richer meanwhile: the next tick loads it (progressPushAllowed)
+    const r = await put({at: row.updated_at, k: Object.assign(sf1Prints(row.data), there.stuck), x: sf1Foreign(row.data), w: sf1Saves(row.data), data: row.data}); if(r !== null) return r;
+  }
+  return false;
 }
 // SAVEFAST1_PROGRESS:END
 const PROGRESS_SHRINK_OK_KEY = 'bw_progress_shrink_ok'; // set by Admin's resets after the wipe: the smaller blob may replace the cloud's once
@@ -21108,46 +21401,34 @@ async function livePullProgress(){
   if(LiveData.available===false) return true; // no progress table: nothing in the cloud to protect
   const uid = cloudUserId;
   try{
-    // SAVEFAST1: the marked row (and no less here): only its updated_at is read
-    const mark = typeof sf1ProgressMarkOf === 'function' && !progressShrinkOk() ? sf1ProgressMarkOf(uid) : null;
-    if(mark && progressScore(progressSnapshot()) >= mark.score){
-      const { data: head, error: herr } = await sbClient.from('player_progress').select('updated_at').eq('profile_id', uid).maybeSingle();
-      if(herr){ if(liveTableMissing(herr)){ LiveData.available = false; return true; } return false; }
-      if(uid !== cloudUserId) return false;
-      if(head && Date.parse(head.updated_at) === Date.parse(mark.at)){
-        LiveData.available = true; LiveData.cloudProgress = {uid, score: mark.score};
-        const h = snapshotHash(progressSnapshot());
-        if(mark.h && h === mark.h) LiveData.progressPushedHash = h; // unchanged since: nothing to send
-        else if(cloudSyncSettled()) livePushProgress(true); else LiveData.progressPushPending = true;
-        return true;
-      }
-      sf1ProgressMark(null); // moved or gone: the whole blob, as before
-    }
-    const { data, error } = await sbClient.from('player_progress').select('data, updated_at').eq('profile_id', uid).maybeSingle();
+    const { data, error, mark } = await cloudAnswer('progress', uid);
+    LiveData.progressRow = null;
     if(error){ if(liveTableMissing(error)){ LiveData.available = false; return true; } return false; }
     if(uid !== cloudUserId) return false;
+    if(mark && !data){ // SAVEFAST1: the cloud holds what this device last saved (also when the answer never came: a tab closed over it)
+      const last = sf1ProgressMarkOf(uid); if(sf1Open(last).some(q=> q.at === mark.at)) sf1ProgressMark(mark);
+      LiveData.available = true; LiveData.cloudProgress = {uid, score: mark.score};
+      const h = snapshotHash(progressSnapshot());
+      if(mark.h && h === mark.h) LiveData.progressPushedHash = h; // unchanged since: nothing to send
+      else if(cloudSyncSettled()) livePushProgress(true); else LiveData.progressPushPending = true;
+      return true;
+    }
     LiveData.available = true;
     const localAt = Number(localStorage.getItem(PROGRESS_LOCAL_AT_KEY)||0);
     const hasRow = !!(data && data.data), cloudScore = hasRow ? progressScore(data.data) : 0, localScore = progressScore(progressSnapshot());
     LiveData.cloudProgress = {uid, score: cloudScore};
     const decision = progressPullDecision({hasRow, cloudAt: hasRow ? Date.parse(data.updated_at) || 0 : 0, localAt, cloudScore, localScore, shrinkOk: progressShrinkOk()});
     if(decision === 'pull'){
-      Object.entries(data.data).forEach(([k,v])=>{ if(!PROGRESS_KEYS.includes(k) || typeof v!=='string') return; try{
-        v = migrateStoredNodeValue(k, v); // 2026-10-14: a blob pushed by an older build still names fights by the old ids (f-1 → 1-1)
-        const merge = PROGRESS_MERGE_KEYS[k]; localStorage.setItem(k, merge ? merge(localStorage.getItem(k), v) : v); expeditionSaveChanged(k); }catch(e){} });
-      try{ myDiscoveredCardIds = new Set(JSON.parse(localStorage.getItem(DISCOVERED_KEY)||'[]')); }catch(e){}
-      mySeenCardIds = null; // 2026-10-18 (package C): read the merged seen list back (seenCardIds)
-      try{ reloadCardSockets(); myMateria = JSON.parse(localStorage.getItem('bramblewood_materia_v1')||'null'); invalidateCardDefs(); }catch(e){} // 2026-10-24 (package H1)
-      try{ codexReloadSticky(); }catch(e){} // 2026-11-26 (FIXPACK1)
-      try{ cos2Boot(); }catch(e){} // 2026-12-02 (package PERSONAL2): the pulled save's progress earns its cosmetics; the worn picks write the avatar record
-      LiveData.progressPushedHash = progressUnionCloud(data.data) ? null : snapshotHash(progressSnapshot()); // 2026-11-26 (FIXPACK1): entries the cloud lacks go up on the next tick
-      if(typeof sf1ProgressMark === 'function'){ sf1ProgressMark(uid, data.updated_at, cloudScore, LiveData.progressPushedHash || ''); LiveData.progressCloudBlob = {uid, at: data.updated_at, data: data.data}; } // SAVEFAST1
+      const there = sf1Now(data.data); progressUnionCloud(there); const last = sf1ProgressMarkOf(uid, true), {stuck} = sf1Merge(there, last, sf1Known(sf1Last(last, data.data), cloudScore, localScore), false); progressReload();
+      const snap = progressSnapshot(), k = Object.assign(sf1Prints(data.data), stuck), d = sf1ProgressDelta(k, snap);
+      LiveData.progressPushedHash = Object.keys(d.set).length || d.unset.length ? null : snapshotHash(snap); // 2026-11-26 (FIXPACK1): what the cloud lacks goes up on the next tick
+      sf1ProgressMark({uid, at: data.updated_at, score: cloudScore, h: LiveData.progressPushedHash || '', k, x: sf1Foreign(data.data), w: sf1Saves(data.data)}); // SAVEFAST1
       try{ localStorage.setItem(PROGRESS_LOCAL_AT_KEY, String(Date.parse(data.updated_at))); }catch(e){}
       // 2026-12-30 (NETSTAY1): only a start-up pull (the first 30 s) may move the map; a retry after a lost connection stays where you are
       if(typeof performance !== 'undefined' && performance.now() < 30000) mapResumeTried = false; // MOBFIX1 (2026-12-15): the account's last place, if the player has not moved since the first resume (resumeLastMap)
       try{ netRedraw(); }catch(e){}
-    } else if(cloudSyncSettled()) livePushProgress(true);
-    else LiveData.progressPushPending = true; // UI12 (GG2): sent once the account settles (applySessionIdentityInner)
+    } else { if(hasRow) LiveData.progressRow = {uid, data: data.data, updated_at: data.updated_at}; // the push goes on from this read
+      if(cloudSyncSettled()) livePushProgress(true); else LiveData.progressPushPending = true; } // UI12 (GG2): sent once the account settles (applySessionIdentityInner)
     return true;
   }catch(e){ return false; }
 }
@@ -21170,6 +21451,7 @@ function livePushProgress(force){
   if(!cloudSyncSettled()){ LiveData.progressPushPending = true; return; } // UI12 (GG2): never before this account's cloud blob has been read
   const snap = progressSnapshot(), h = snapshotHash(snap);
   if(!force && h===LiveData.progressPushedHash) return;
+  if(Date.now() - sf1Busy < 8000){ sf1Again = true; return; } // OPT2 (2026-12-31): one at a time: a second save would miss the row the first is moving, and read it whole
   // UI12 (GG2): a blob with less progress than the cloud's is never sent; the cloud's is loaded again instead (at most once a minute)
   const uid = cloudUserId, score = progressScore(snap), shrinkOk = progressShrinkOk();
   const cloudScore = LiveData.cloudProgress && LiveData.cloudProgress.uid === uid ? LiveData.cloudProgress.score : 0;
@@ -21182,43 +21464,16 @@ function livePushProgress(force){
   LiveData.progressPushedHash = h;
   const now = Date.now(); LiveData.progressPushAt = now; // NET1 (2026-11-12): the 20 s tick waits a minute between sends
   try{ localStorage.setItem(PROGRESS_LOCAL_AT_KEY, String(now)); }catch(e){}
-  // 2026-11-26 (FIXPACK1): the cloud's merged lists are read (only those keys) and folded in first; no read, no write, so nothing shrinks
-  const mk = Object.keys(PROGRESS_MERGE_KEYS), forget = ()=>{ if(LiveData.progressPushedHash===h) LiveData.progressPushedHash = null; };
-  const at = new Date(now).toISOString(), sf1 = typeof sf1ProgressMark === 'function';
-  // SAVEFAST1: a landed write marks the cloud's blob (an admin reset's does not)
-  const landed = (sent, hs)=>{ if(!sf1 || uid !== cloudUserId) return; if(shrinkOk){ sf1ProgressMark(null); return; } sf1ProgressMark(uid, at, score, hs); LiveData.progressCloudBlob = {uid, at, data: sent}; };
-  const full = ()=> (mk.length ? sbClient.from('player_progress').select(mk.map((k, i)=> 'm' + i + ':data->>' + k).join(',')).eq('profile_id', uid).maybeSingle() : Promise.resolve({data: null}))
-    .then(({data: row, error: rerr})=>{
-      if(rerr){ if(liveTableMissing(rerr)) LiveData.available = false; forget(); return; }
-      if(row) progressUnionCloud(mk.reduce((o, k, i)=>{ o[k] = row['m' + i]; return o; }, {}));
-      const snap2 = progressSnapshot(), h2 = snapshotHash(snap2); if(LiveData.progressPushedHash===h) LiveData.progressPushedHash = h2;
-      // 2026-10-18 (R3-WP3): a failed push forgets its hash, so the 20 s tick sends it again instead of treating it as saved
-      sbClient.from('player_progress').upsert({profile_id: uid, data: (shrinkOk && score < cloudScore) ? Object.assign({}, snap2, {bw_progress_shrink_ok: '1'}) : snap2, updated_at: at}) // 2026-11-01: the server guard (guard_progress_shrink, applied 11-01) lets a smaller blob through only with this marker, sent on the one push an admin reset makes
-        .then(({error})=>{ if(liveTableMissing(error)) LiveData.available = false; else if(error && LiveData.progressPushedHash===h2) LiveData.progressPushedHash = null;
-            if(!error && uid === cloudUserId){ LiveData.cloudProgress = {uid, score}; landed(snap2, h2); if(shrinkOk) try{ localStorage.removeItem(PROGRESS_SHRINK_OK_KEY); }catch(e){} } },
-          ()=>{ if(LiveData.progressPushedHash===h2) LiveData.progressPushedHash = null; });
-    }, forget);
-  const mark = sf1 && !shrinkOk ? sf1ProgressMarkOf(uid) : null;
-  if(!mark){ full(); return; }
-  // SAVEFAST1: one write, only while the row is the marked one (no row matched: it moved, so the full path runs)
-  const cb = LiveData.progressCloudBlob, base = cb && cb.uid === uid && cb.at === mark.at ? cb.data : null;
-  const send = useDelta=>{ const d = useDelta ? sf1ProgressDelta(base, snap) : null;
-    return (d ? sbClient.rpc('progress_patch_v2', {p_set: d.set, p_unset: d.unset, p_expect: mark.at, p_at: at})
-      : sbClient.from('player_progress').update({data: snap, updated_at: at}).eq('profile_id', uid).eq('updated_at', mark.at).select('updated_at'))
-      .then(({data: res, error})=>{
-        if(error){ if(d && rpcMissing(error)){ sf1PatchMissing = true; return send(false); } if(liveTableMissing(error)) LiveData.available = false; forget(); return; }
-        const stamp = d ? (typeof res === 'string' ? res : null) : (Array.isArray(res) && res[0] ? res[0].updated_at : null); // an odd answer: the full path
-        if(stamp && Date.parse(stamp) === now){ LiveData.cloudProgress = {uid, score}; landed(snap, h); return; }
-        sf1ProgressMark(null); // moved elsewhere (or kept by the guard)
-        if(stamp) forget(); else return full();
-      }, forget); };
-  try{ send(!sf1PatchMissing && !!base); }catch(e){ full(); }
+  // 2026-10-18 (R3-WP3): a failed push forgets its hash, so the 20 s tick sends it again instead of treating it as saved
+  const forget = ok=>{ if(ok !== true) LiveData.progressPushedHash = null; sf1Busy = 0; if(sf1Again){ sf1Again = false; livePushProgress(false); } };
+  sf1Busy = now; sf1ProgressSend(uid, snap, h, now, shrinkOk).then(forget, forget);
 }
 // 2026-11-12 (package NET1): the blob is up to ~40 KB and went up on any change every 20 s (browsing the Codex changes the seen list); now at most
 // once a minute from the tick, and at once when the tab is hidden or closed, so nothing waits on a device that is put away
 bwLoop(()=>{ if(Date.now() - (LiveData.progressPushAt || 0) < 60000) return; livePushProgress(false); }, 20000); // 2026-11-18 (POLL1): none while hidden (the hide itself pushes, below)
-window.addEventListener('pagehide', ()=>{ try{ livePushProgress(false); }catch(e){} });
-document.addEventListener('visibilitychange', ()=>{ try{ if(document.hidden) livePushProgress(false); }catch(e){} });
+window.addEventListener('pagehide', ()=>{ try{ livePushProgress(false); cloudPushCurrencies(); }catch(e){} });
+document.addEventListener('visibilitychange', ()=>{ try{ if(document.hidden){ livePushProgress(false); cloudPushCurrencies(); } }catch(e){} }); // OPT2 (2026-12-31): + the wallet (no request when the server has it)
+window.addEventListener('online', ()=>{ try{ cloudPushCurrencies(); cloudPushCardLevels(); livePushProgress(false); fightPayResume(); }catch(e){} }); // OPT2: what was won without a connection goes up at once
 // ---- Dialogue (2026-10-03, explicit: "There is non-interrupting dialogue in the game, where
 // characters speak back-and-forth to each other, and sometimes to you! You have 30s to respond.
 // Otherwise, they will take it as you said '...' not 'yes' or 'no'."). A small stack of speech
@@ -28007,7 +28262,7 @@ const CONQUEST_MAPS = [
     nodes: [
       { key:"8-A-1", kind:"skirmish", name:"Flowstone Stair", icon:"💎", showcase:"subterraneaner" /* 2026-11-11 (SKIR1): its Auto showcase leader, pinned */, shieldOverride:0, leaders:["glimmer-spider"] /* 2026-12-05 (BIOME2-B): Whip Spider moved to Waterfall Gorge */, deck:{"gallery-orb-weaver":1,"spitting-spider":3,"stalactite-golem":5,"static-bat":1,"subterraneaner":4} /* 2026-12-17 (BALROAD11 round 2, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): glow-worm -2, spitting-spider -1, static-bat -1 / stalactite-golem +4; 400 games, A 7300 32 -> 51.5, B 9100 33.5 -> 50 (target 88.2); deck (was {"gallery-orb-weaver":1,"glow-worm":2,"spitting-spider":4,"stalactite-golem":1,"static-bat":2,"subterraneaner":4}) */ /* 2026-12-05 (BIOME2-B): fruit-bat moved to a river map, fruit-bat x2 -> glow-worm x2 (the nearest same-cost card of the list); deck (was {"fruit-bat":2,"static-bat":2,"subterraneaner":4,"stalactite-golem":1,"spitting-spider":4,"gallery-orb-weaver":1}) */ /* 2026-12-05 (ROAD55): toward the road curve (target 68.5), 43 -> 56 at 100 games on seeds 416400; fruit-bat -1, gallery-orb-weaver +1; fresh seeds 48 -> 50 at 100 games; deck (was {"fruit-bat":3,"static-bat":2,"subterraneaner":4,"stalactite-golem":1,"spitting-spider":4}) */ /* 2026-12-04 (ROAD53): toward the road curve (target 68.5), 9 -> 56 at 100 games on seeds 251000; cave-flitter -2, spitting-spider +2; sulfur-cinder-moth -3, spitting-spider +2, static-bat +1; fresh seeds 14 -> 47 at 100 games; deck (was {"fruit-bat":3,"static-bat":1,"subterraneaner":4,"sulfur-cinder-moth":3,"stalactite-golem":1,"cave-flitter":2}) */ /* 2026-12-04 (ROAD53): ROAD50's bramble Health cut (hqHp 11, played at half: its search ran in the wrong scale; no Health lever past Map 1, owner 11-04 / BAL19-1) back to hqHp 46 */ /* 2026-12-04 (ROAD53, BAL2-1: "use our agreed philosophy and schedule"): the per-fight Enemy level 1 (ROAD50-52) dropped; the fight plays at its schedule level */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): lurkers on the crystal stair; shows Stealth and Ambush (the subterraneaner), Electricity (static bats); deck (was {"cave-olm":3,"fruit-bat":1,"glow-worm":3,"stalactite-golem":3,"whip-spider":4}); showcase subterraneaner (was whip-spider) */ /* 2026-11-24 (ROADFIX2): a list swap after ENG16 / CARDS1 (leaders, first-clear cards, size kept; no Shield, Health or level change), 4 Gallery Orb-Weaver -> 1 Stalactite Pill Bug, 3 Whip Spider, target 90: 80.5 -> 92.8 on seeds 9100, 82.8 -> 91.8 on seeds 5100 (400 games) */ /* 2026-11-13 (SIDE2 r2): Whip Spider, its pinned showcase leader (back on the list with LIST1), in the deck again so it leads; 1 copy of blind-cave-fish out; deck (was {"blind-cave-fish":1,"cave-olm":3,"fruit-bat":1,"gallery-orb-weaver":4,"glow-worm":3,"stalactite-golem":2}) */ /* 2026-11-13 (SIDE2 r2 fit, SKIR1's fit on the LIST1 lists): toward the road curve (target 90), 73.5% -> 86% at 200 games on the road seeds; deck (was {"blind-cave-fish":2,"cave-olm":4,"fruit-bat":1,"gallery-orb-weaver":4,"glow-worm":3}) */ /* 2026-11-13 (SIDE2 r2): re-carded from the side map's LIST1 list (the owner's 11-13 picks), SKIR1's builder, THEME5 plan: peak strategy BPRO (family:night), slightly down-tuned; deck (was {"blind-cave-fish":4,"cave-olm":4,"cave-swiftlet":1,"glimmer-spider":4,"sulfur-cinder-moth":1}) */ /* 2026-11-13 (SIDE2 fit, SKIR1's fit on the SIDE1 lists): toward the road curve (target 90), 78% -> 87% at 200 games on the road seeds; deck (was {"blind-cave-fish":3,"cave-olm":4,"cave-swiftlet":2,"glimmer-spider":4,"sulfur-cinder-moth":1}); Shield override rule 16 -> 4 */ /* 2026-11-13 (SIDE2): re-carded from the side map's SIDE1 list (11-12), SKIR1's builder, THEME5 plan: peak strategy BPRO (big), slightly down-tuned; deck (was {"cave-olm":4,"magpie-collector":4,"oilbird":4,"stalactite-golem":1,"upside-down-bat":1}) */ /* 2026-11-12 (SKIR3): refilled on the owner's 11-12 list (SKIR1's builder from its cards still listed: cave-olm, magpie-collector, oilbird, upside-down-bat); deck (was {"cave-olm":3,"magpie-collector":2,"oilbird":4,"upside-down-bat":1,"whip-spider":4}) */ /* 2026-11-11 (SKIR1 fit): toward the road curve (target 90), 48.5% -> 87% at 200 games on the road seeds; deck (was {"cave-olm":3,"magpie-collector":1,"oilbird":4,"upside-down-bat":4,"whip-spider":2}) */ /* 2026-11-11 (SKIR1): rebuilt from the map's 2026-11-11 list, THEME5 plan: peak strategy BPRO (big), slightly down-tuned; deck (was {"bat-swarmling":1,"blind-cave-fish":3,"cave-olm":5,"prospector-mole":1,"whip-spider":4}) */ /* 2026-11-03 (BAL13, BAL12-6 / RAR-1): vampire-bat over the fight's rarity cap (uncommon), copies to the list's nearest within it (tools/bal13/decks_2026_11_02.js overcap) */ /* 2026-11-02 (BAL13, RAR-1 copy caps): vampire-bat -1 (its new rarity's copy cap), copies to the list's nearest (tools/bal13/decks_2026_11_02.js trim) */ /* 2026-11-02 (BAL10): road retune toward the road curve (round 1), swaps only, 80% -> 86% at 40-50 tune games, target 90 (tools/skirmish_pass.js curve --decks-only --keep-leaders --keep-first --keep-size --pool --distinct; checked by tools/bal9/road_fix_2026_11_02.js: list, K14) */ /* 2026-11-02 (BAL9, JJ24): cut cards cave-swiftlet, glowworm-cluster swapped for the list's nearest (Lumber, Wait, 2A+H) */ /* 2026-10-28 (BAL7, owner K14): non-map-unique cards at most 1 copy each, 6 in all; 2 copies to the map's own cards by theme (size, leaders and first-clear cards kept) */ /* 2026-10-25 (PRO3, EN8-10 road check): deck retuned toward the road curve after EN8's stronger CPU, swaps only (size, leaders and first-clear cards kept), 100% -> 92.5% at 40 tune games, target 90 (tools/skirmish_pass.js curve --decks-only --keep-leaders --keep-first --keep-size --pool --distinct) */, hqHp:46 /* 2026-11-23 (ECON1, ECON1-3 a): hand-set first clear 80 Leaves / 10 Dust removed; the side map pays its kind's row x the first-clear growth of the map that opens it (FIRST_CLEAR_MAP_STEP) */, requires:[] },
       { key:"8-A-2", kind:"skirmish", name:"The Echo Pool", icon:"💎", showcase:"spitting-spider" /* 2026-11-11 (SKIR1): its Auto showcase leader, pinned */, leaders:["echo-screecher"], shieldOverride:0, deck:{"barrow-leech-bat":1,"gallery-orb-weaver":4,"glimmer-spider":3,"spitting-spider":3,"sulfur-cinder-moth":2,"stalactite-golem":2} /* 2026-12-24 (GUESTDECK2, the PG reference, rounds 1-3): sulfur-cinder-moth -2 / stalactite-golem +2; 400 games, A 7300 49 -> 72.5, B 9100 51 -> 77.8 (target 71.3); deck (was {"barrow-leech-bat":1,"gallery-orb-weaver":4,"glimmer-spider":3,"spitting-spider":3,"sulfur-cinder-moth":4}) */ /* 2026-12-17 (BALROAD11 round 2, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): static-bat -1 / gallery-orb-weaver +1; 400 games, A 7300 57.8 -> 65, B 9100 62.3 -> 68.5 (target 71.3); deck (was {"barrow-leech-bat":1,"gallery-orb-weaver":3,"glimmer-spider":3,"spitting-spider":3,"static-bat":1,"sulfur-cinder-moth":4}) */ /* 2026-12-05 (BIOME2-B): whip-spider moved to a river map, whip-spider x3 -> gallery-orb-weaver x3 (the nearest same-cost card of the list); deck (was {"sulfur-cinder-moth":4,"spitting-spider":3,"whip-spider":3,"glimmer-spider":3,"barrow-leech-bat":1,"static-bat":1}) */ /* 2026-12-05 (ROAD55): toward the road curve (target 54), 64 -> 56 at 100 games on seeds 416400; gallery-orb-weaver -1, static-bat +1; fresh seeds 72 -> 66 at 100 games; deck (was {"sulfur-cinder-moth":4,"spitting-spider":3,"whip-spider":3,"glimmer-spider":3,"gallery-orb-weaver":1,"barrow-leech-bat":1}) */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): spiders spit across the echo pool; shows Arrow and Web (spitting spiders; shots do not slip), Bleed, Illuminate; deck (was {"echo-screecher":3,"glow-worm":4,"stalactite-golem":2,"sulfur-cinder-moth":4,"whip-spider":2}); showcase spitting-spider (was echo-screecher) */ /* 2026-12-01 (MAPORDER1-D): blind-cave-fish off the map's CARDMAP1 list, the copies to the list's nearest card {"glow-worm":2,"stalactite-golem":1} (MAPORDER1-F re-tunes); deck (was {"blind-cave-fish":3,"echo-screecher":3,"glow-worm":2,"stalactite-golem":1,"sulfur-cinder-moth":4,"whip-spider":2}) */ /* 2026-12-01 (MAPORDER1-D): the boss unit gallery-orb-weaver (8-A-4) leaves the map's earlier fights (owner 12-01 00:13), gallery-orb-weaver x4 -> sulfur-cinder-moth x4 (the nearest same-cost card of the list); deck (was {"blind-cave-fish":3,"echo-screecher":3,"gallery-orb-weaver":4,"glow-worm":2,"whip-spider":2,"stalactite-golem":1}) */ /* 2026-11-18 (REFIT4, owner 11-17 23:41 overnight plan): legal re-fit after FOLD6/SKAUD1/CARDPOW2; toward the road curve, target 75: 65.8 / 70.3 -> 74.5 / 72.5 at 400 games on seeds 31100 / 32100, in band; docs/balance/refit4/ */ /* WHATIF1 scratch (carried x2): its deck scaled and refilled */ /* 2026-11-13 (SIDE2 r2 fit, SKIR1's fit on the LIST1 lists): toward the road curve (target 75), 50% -> 71% at 200 games on the road seeds; deck (was {"blind-cave-fish":4,"echo-screecher":3,"fruit-bat":4,"glow-worm":4,"sulfur-cinder-moth":1,"whip-spider":4}) */ /* 2026-11-13 (SIDE2 r2): re-carded from the side map's LIST1 list (the owner's 11-13 picks), SKIR1's builder, THEME5 plan: peak strategy BPRO (big), slightly down-tuned; deck (was {"blind-cave-fish":4,"cave-olm":4,"echo-screecher":3,"gallery-orb-weaver":4,"stalactite-golem":1,"sulfur-cinder-moth":4}) */ /* 2026-11-13 (SIDE2): re-carded from the side map's SIDE1 list (11-12), SKIR1's builder, THEME5 plan: peak strategy BPRO (open), slightly down-tuned; deck (was {"blind-cave-fish":4,"cave-olm":4,"echo-screecher":3,"magpie-collector":4,"oilbird":4,"stalactite-golem":1}) */ /* 2026-11-12 (SKIR3 fit): toward the road curve (target 75), 84.3% -> 77% at 200 games on the road seeds; deck (was {"blind-cave-fish":4,"cave-olm":4,"echo-screecher":3,"magpie-collector":4,"oilbird":1,"stalactite-golem":4}) */ /* 2026-11-12 (SKIR3 fit): toward the road curve (target 75), 86.5% -> 81.5% at 200 games on the road seeds; deck (was {"blind-cave-fish":4,"cave-olm":4,"echo-screecher":3,"magpie-collector":1,"oilbird":4,"stalactite-golem":4}) */ /* 2026-11-12 (SKIR3): refilled on the owner's 11-12 list (SKIR1's builder from its cards still listed: blind-cave-fish, cave-olm, echo-screecher, stalactite-golem); deck (was {"blind-cave-fish":4,"cave-olm":4,"cave-swiftlet":4,"echo-screecher":1,"glintsnatch-magpie":4,"stalactite-golem":3}) */ /* 2026-11-11 (SKIR1 fit): toward the road curve (target 75), 51.5% -> 66.5% at 200 games on the road seeds; deck (was {"blind-cave-fish":4,"cave-olm":4,"cave-swiftlet":4,"echo-screecher":3,"glintsnatch-magpie":4,"stalactite-golem":1}) */ /* 2026-11-11 (SKIR1): rebuilt from the map's 2026-11-11 list, THEME5 plan: peak strategy BPRO (swarm), slightly down-tuned; deck (was {"bat-swarmling":1,"echo-screecher":3,"glimmer-spider":3,"prospector-mole":4,"stalactite-golem":1,"sulfur-cinder-moth":4,"whip-spider":4}) */ /* 2026-11-10 (BAL40): retuned toward the road curve after BAL39 (target 75), 84.5% -> 71.5% at 200 games; deck (was {"bat-swarmling":1,"echo-screecher":3,"glimmer-spider":2,"prospector-mole":2,"blind-cave-fish":4,"whip-spider":4,"cave-olm":4}) */ /* 2026-11-05 (BAL16): retuned toward the road curve from the fight's own list (swaps only), 87.5% -> 72.5% at 40 tune games, target 75 */ /* 2026-11-03 (BAL13, BAL12-6 / RAR-1): vampire-bat over the fight's rarity cap (uncommon), copies to the list's nearest within it (tools/bal13/decks_2026_11_02.js overcap) */ /* 2026-11-02 (BAL13, RAR-1 copy caps): vampire-bat -1 (its new rarity's copy cap), copies to the list's nearest (tools/bal13/decks_2026_11_02.js trim) */ /* 2026-11-02 (BAL10): road retune toward the road curve (round 3, --strict), swaps only, 90% -> 76% at 40-50 tune games, target 75 (tools/skirmish_pass.js curve --decks-only --keep-leaders --keep-first --keep-size --pool --distinct; checked by tools/bal9/road_fix_2026_11_02.js: list, K14) */ /* 2026-11-02 (BAL9, JJ24): cut cards oilbird, barrow-leech-bat, cave-bat-swarm, vampire-bat-nurse swapped for the list's nearest (Lumber, Wait, 2A+H) */ /* 2026-10-28 (RELFIX2): K14's swaps left 8 different cards (a skirmish keeps 5-7); Beetle Grunt out, its copy to the map's insect, Sulfur Cinder Moth */ /* 2026-10-28 (BAL7, owner K14): non-map-unique cards at most 1 copy each, 6 in all; 6 copies to the map's own cards by theme (size, leaders and first-clear cards kept) */ /* 2026-10-25 (PRO3, EN8-10 road check): deck retuned toward the road curve after EN8's stronger CPU, swaps only (size, leaders and first-clear cards kept), 97.5% -> 87.5% at 40 tune games, target 75 (tools/skirmish_pass.js curve --decks-only --keep-leaders --keep-first --keep-size --pool --distinct) */, hqHp:16 /* 2026-11-23 (ECON1, ECON1-3 a): hand-set first clear 100 Leaves / 13 Dust removed; the side map pays its kind's row x the first-clear growth of the map that opens it (FIRST_CLEAR_MAP_STEP) */, requires:["8-A-1"] }, /* 2026-11-15 (BALREL1, owner 23:00 "Apply them": SIDE2-2 e): retuned toward the road curve; measured in docs/balance/allfix/ */
-      { key:"8-A-3", kind:"skirmish", challenge:true, name:"Shard Gallery", icon:"💎", showcase:"static-bat" /* 2026-11-11 (SKIR1): its Auto showcase leader, pinned */, shieldOverride:0, leaders:["gallery-orb-weaver"], deck:{"glimmer-spider":1,"static-bat":3,"barrow-leech-bat":2,"sulfur-cinder-moth":2,"cave-olm":4,"glow-worm":2} /* 2026-12-24 (GUESTDECK2, the PG reference, rounds 1-3): spitting-spider -4 / cave-olm +4; static-bat -1 / barrow-leech-bat +1; static-bat -1 / glow-worm +1; glimmer-spider -1 / glow-worm +1; sulfur-cinder-moth -1 / static-bat +1; 400 games, A 7300 23.8 -> 45, B 9100 24.3 -> 45 (target 45.4); deck (was {"glimmer-spider":2,"static-bat":4,"barrow-leech-bat":1,"spitting-spider":4,"sulfur-cinder-moth":3}) */ /* 2026-12-19 (BALWALL1, decks only; leaders, first-clear cards, size kept; skir1 rules incl. the reuse line, K14; met skills new to the fight: parasite, arrow (BALWALL1-1)): cave-olm -1, echo-screecher -2, sulfur-cinder-moth -1, glow-worm -1, barrow-leech-bat +1, spitting-spider +4; 400 games, A 7300 38 -> 44.8, B 9100 35.8 -> 41.8 (target 45.4); deck (was {"cave-olm":1,"echo-screecher":2,"glimmer-spider":2,"static-bat":4,"sulfur-cinder-moth":4,"glow-worm":1}) */ /* 2026-12-17 (BALROAD11 round 5, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): barrow-leech-bat -1 / glow-worm +1; 400 games, A 7300 15 -> 19, B 13100 13.8 -> 16.3 (target 45.4); deck (was {"barrow-leech-bat":1,"cave-olm":1,"echo-screecher":2,"glimmer-spider":2,"static-bat":4,"sulfur-cinder-moth":4}) */ /* 2026-12-05 (BIOME2-B): repaired to the fight's pool / K14 / usage line (was {static-bat:4,sulfur-cinder-moth:4,echo-screecher:1,glimmer-spider:2,barrow-leech-bat:1,cave-flitter:2}) */ /* 2026-12-04 (ROAD53, BAL2-1: "use our agreed philosophy and schedule"): the per-fight Enemy level 10 (ROAD50-52) dropped; the fight plays at its schedule level */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): flyers ambush in the shard gallery; shows Electricity (static bats), Sky Ambush; deck (was {"cave-olm":1,"echo-screecher":3,"glimmer-spider":2,"stalactite-golem":1,"sulfur-cinder-moth":4,"whip-spider":3}); leader gallery-orb-weaver (was echo-screecher); showcase static-bat (was echo-screecher) */ /* 2026-12-01 (MAPORDER1-D): the boss unit gallery-orb-weaver (8-A-4) leaves the map's earlier fights (owner 12-01 00:13), gallery-orb-weaver x2 -> glimmer-spider x2 (the nearest same-cost card of the list); deck (was {"echo-screecher":3,"gallery-orb-weaver":2,"stalactite-golem":1,"sulfur-cinder-moth":4,"whip-spider":3,"cave-olm":1}) */ /* 2026-11-18 (REFIT6): legal re-fit after the Map reference rebuild; target 50: 58.3 / 61.5 -> 46.8 / 48.5 at 400 games on seeds 53100 / 54100 (closes 7.5); docs/balance/refit6/ */ /* 2026-11-18 (DATAFIX, rewards moved to cards new on their map): fruit-bat (now one of a two-card family) out, the copies to the pool's nearest by stat score {"gallery-orb-weaver":1,"sulfur-cinder-moth":1}; deck (was {"echo-screecher":3,"fruit-bat":2,"gallery-orb-weaver":2,"stalactite-golem":2,"sulfur-cinder-moth":4,"whip-spider":2}) */ /* 2026-11-13 (SIDE2 r2 fit, SKIR1's fit on the LIST1 lists): toward the road curve (target 50), 72% -> 58.5% at 200 games on the road seeds; Shield override 0 -> 16 */ /* WHATIF1 scratch (carried x2): its deck scaled and refilled */ /* 2026-11-13 (SIDE2 r2): re-carded from the side map's LIST1 list (the owner's 11-13 picks), SKIR1's builder, THEME5 plan: peak strategy BPRO (family:flying), slightly down-tuned; deck (was {"blind-cave-fish":3,"cave-swiftlet":5,"echo-screecher":3,"gallery-orb-weaver":3,"stalactite-golem":3,"sulfur-cinder-moth":2}) */ /* 2026-11-13 (SIDE2 fit, SKIR1's fit on the SIDE1 lists): toward the road curve (target 50), 32.5% -> 45.5% at 200 games on the road seeds; Shield override rule 16 -> 0 */ /* 2026-11-13 (SIDE2): re-carded from the side map's SIDE1 list (11-12), SKIR1's builder, THEME5 plan: peak strategy BPRO (family:flying), slightly down-tuned; deck (was {"blind-cave-fish":4,"cave-olm":4,"echo-screecher":3,"magpie-collector":4,"oilbird":4}) */ /* 2026-11-12 (SKIR3): refilled on the owner's 11-12 list (SKIR1's builder from its cards still listed: blind-cave-fish, echo-screecher, oilbird, upside-down-bat); deck (was {"blind-cave-fish":4,"echo-screecher":3,"glintsnatch-magpie":2,"oilbird":4,"upside-down-bat":2,"whip-spider":4}) */ /* 2026-11-11 (SKIR1 fit): toward the road curve (target 50), 29% -> 44.5% at 200 games on the road seeds; deck (was {"blind-cave-fish":4,"echo-screecher":3,"oilbird":4,"upside-down-bat":4,"whip-spider":4}) */ /* 2026-11-11 (SKIR1): rebuilt from the map's 2026-11-11 list, THEME5 plan: peak strategy BPRO (family:flying), slightly down-tuned; deck (was {"sulfur-cinder-moth":4,"echo-screecher":3,"blind-cave-fish":3,"whip-spider":4,"cave-olm":5}) */ /* 2026-11-03 (BAL13, BAL12-6 / RAR-1): vampire-bat over the fight's rarity cap (uncommon), copies to the list's nearest within it (tools/bal13/decks_2026_11_02.js overcap) */ /* 2026-11-02 (BAL13, RAR-1 copy caps): vampire-bat -1 (its new rarity's copy cap), copies to the list's nearest (tools/bal13/decks_2026_11_02.js trim) */ /* 2026-11-02 (BAL10): road retune toward the road curve (round 1), swaps only, 27.5% -> 44% at 40-50 tune games, target 50 (tools/skirmish_pass.js curve --decks-only --keep-leaders --keep-first --keep-size --pool --distinct; checked by tools/bal9/road_fix_2026_11_02.js: list, K14) */ /* 2026-11-02 (BAL9, JJ24): cut cards cave-bat-swarm, monarch-wingblade, swarm-matriarch swapped for the list's nearest (Lumber, Wait, 2A+H) */ /* 2026-10-28 (BAL7, owner K14): non-map-unique cards at most 1 copy each, 6 in all; 5 copies to the map's own cards by theme (size, leaders and first-clear cards kept) */ /* 2026-10-24 (DF3): a challenge skirmish, its selfish boon and its synergy deck */, rules:{"boon":"skyAmbush"} /* 2026-10-24 (BAL2): Swarm Matriarch (Rare) 4 -> 3; Sulfur Cinder Moth 2 -> 3 */ /* 2026-11-23 (ECON1, ECON1-3 a): hand-set first clear 120 Leaves / 16 Dust removed; the side map pays its kind's row x the first-clear growth of the map that opens it (FIRST_CLEAR_MAP_STEP) */, requires:["8-A-2"] }, /* 2026-11-15 (BALREL1, owner 23:00 "Apply them": SIDE2-2 e): retuned toward the road curve; measured in docs/balance/allfix/ */
+      { key:"8-A-3", kind:"skirmish", challenge:true, name:"Shard Gallery", icon:"💎", showcase:"static-bat" /* 2026-11-11 (SKIR1): its Auto showcase leader, pinned */, shieldOverride:0, leaders:["gallery-orb-weaver"], hqHp:18, deck:{"glimmer-spider":1,"static-bat":3,"barrow-leech-bat":2,"sulfur-cinder-moth":2,"cave-olm":4,"glow-worm":2} /* 2026-12-24 (GUESTDECK2, the PG reference, rounds 1-3): spitting-spider -4 / cave-olm +4; static-bat -1 / barrow-leech-bat +1; static-bat -1 / glow-worm +1; glimmer-spider -1 / glow-worm +1; sulfur-cinder-moth -1 / static-bat +1; 400 games, A 7300 23.8 -> 45, B 9100 24.3 -> 45 (target 45.4); deck (was {"glimmer-spider":2,"static-bat":4,"barrow-leech-bat":1,"spitting-spider":4,"sulfur-cinder-moth":3}) */ /* 2026-12-19 (BALWALL1, decks only; leaders, first-clear cards, size kept; skir1 rules incl. the reuse line, K14; met skills new to the fight: parasite, arrow (BALWALL1-1)): cave-olm -1, echo-screecher -2, sulfur-cinder-moth -1, glow-worm -1, barrow-leech-bat +1, spitting-spider +4; 400 games, A 7300 38 -> 44.8, B 9100 35.8 -> 41.8 (target 45.4); deck (was {"cave-olm":1,"echo-screecher":2,"glimmer-spider":2,"static-bat":4,"sulfur-cinder-moth":4,"glow-worm":1}) */ /* 2026-12-17 (BALROAD11 round 5, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): barrow-leech-bat -1 / glow-worm +1; 400 games, A 7300 15 -> 19, B 13100 13.8 -> 16.3 (target 45.4); deck (was {"barrow-leech-bat":1,"cave-olm":1,"echo-screecher":2,"glimmer-spider":2,"static-bat":4,"sulfur-cinder-moth":4}) */ /* 2026-12-05 (BIOME2-B): repaired to the fight's pool / K14 / usage line (was {static-bat:4,sulfur-cinder-moth:4,echo-screecher:1,glimmer-spider:2,barrow-leech-bat:1,cave-flitter:2}) */ /* 2026-12-04 (ROAD53, BAL2-1: "use our agreed philosophy and schedule"): the per-fight Enemy level 10 (ROAD50-52) dropped; the fight plays at its schedule level */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): flyers ambush in the shard gallery; shows Electricity (static bats), Sky Ambush; deck (was {"cave-olm":1,"echo-screecher":3,"glimmer-spider":2,"stalactite-golem":1,"sulfur-cinder-moth":4,"whip-spider":3}); leader gallery-orb-weaver (was echo-screecher); showcase static-bat (was echo-screecher) */ /* 2026-12-01 (MAPORDER1-D): the boss unit gallery-orb-weaver (8-A-4) leaves the map's earlier fights (owner 12-01 00:13), gallery-orb-weaver x2 -> glimmer-spider x2 (the nearest same-cost card of the list); deck (was {"echo-screecher":3,"gallery-orb-weaver":2,"stalactite-golem":1,"sulfur-cinder-moth":4,"whip-spider":3,"cave-olm":1}) */ /* 2026-11-18 (REFIT6): legal re-fit after the Map reference rebuild; target 50: 58.3 / 61.5 -> 46.8 / 48.5 at 400 games on seeds 53100 / 54100 (closes 7.5); docs/balance/refit6/ */ /* 2026-11-18 (DATAFIX, rewards moved to cards new on their map): fruit-bat (now one of a two-card family) out, the copies to the pool's nearest by stat score {"gallery-orb-weaver":1,"sulfur-cinder-moth":1}; deck (was {"echo-screecher":3,"fruit-bat":2,"gallery-orb-weaver":2,"stalactite-golem":2,"sulfur-cinder-moth":4,"whip-spider":2}) */ /* 2026-11-13 (SIDE2 r2 fit, SKIR1's fit on the LIST1 lists): toward the road curve (target 50), 72% -> 58.5% at 200 games on the road seeds; Shield override 0 -> 16 */ /* WHATIF1 scratch (carried x2): its deck scaled and refilled */ /* 2026-11-13 (SIDE2 r2): re-carded from the side map's LIST1 list (the owner's 11-13 picks), SKIR1's builder, THEME5 plan: peak strategy BPRO (family:flying), slightly down-tuned; deck (was {"blind-cave-fish":3,"cave-swiftlet":5,"echo-screecher":3,"gallery-orb-weaver":3,"stalactite-golem":3,"sulfur-cinder-moth":2}) */ /* 2026-11-13 (SIDE2 fit, SKIR1's fit on the SIDE1 lists): toward the road curve (target 50), 32.5% -> 45.5% at 200 games on the road seeds; Shield override rule 16 -> 0 */ /* 2026-11-13 (SIDE2): re-carded from the side map's SIDE1 list (11-12), SKIR1's builder, THEME5 plan: peak strategy BPRO (family:flying), slightly down-tuned; deck (was {"blind-cave-fish":4,"cave-olm":4,"echo-screecher":3,"magpie-collector":4,"oilbird":4}) */ /* 2026-11-12 (SKIR3): refilled on the owner's 11-12 list (SKIR1's builder from its cards still listed: blind-cave-fish, echo-screecher, oilbird, upside-down-bat); deck (was {"blind-cave-fish":4,"echo-screecher":3,"glintsnatch-magpie":2,"oilbird":4,"upside-down-bat":2,"whip-spider":4}) */ /* 2026-11-11 (SKIR1 fit): toward the road curve (target 50), 29% -> 44.5% at 200 games on the road seeds; deck (was {"blind-cave-fish":4,"echo-screecher":3,"oilbird":4,"upside-down-bat":4,"whip-spider":4}) */ /* 2026-11-11 (SKIR1): rebuilt from the map's 2026-11-11 list, THEME5 plan: peak strategy BPRO (family:flying), slightly down-tuned; deck (was {"sulfur-cinder-moth":4,"echo-screecher":3,"blind-cave-fish":3,"whip-spider":4,"cave-olm":5}) */ /* 2026-11-03 (BAL13, BAL12-6 / RAR-1): vampire-bat over the fight's rarity cap (uncommon), copies to the list's nearest within it (tools/bal13/decks_2026_11_02.js overcap) */ /* 2026-11-02 (BAL13, RAR-1 copy caps): vampire-bat -1 (its new rarity's copy cap), copies to the list's nearest (tools/bal13/decks_2026_11_02.js trim) */ /* 2026-11-02 (BAL10): road retune toward the road curve (round 1), swaps only, 27.5% -> 44% at 40-50 tune games, target 50 (tools/skirmish_pass.js curve --decks-only --keep-leaders --keep-first --keep-size --pool --distinct; checked by tools/bal9/road_fix_2026_11_02.js: list, K14) */ /* 2026-11-02 (BAL9, JJ24): cut cards cave-bat-swarm, monarch-wingblade, swarm-matriarch swapped for the list's nearest (Lumber, Wait, 2A+H) */ /* 2026-10-28 (BAL7, owner K14): non-map-unique cards at most 1 copy each, 6 in all; 5 copies to the map's own cards by theme (size, leaders and first-clear cards kept) */ /* 2026-10-24 (DF3): a challenge skirmish, its selfish boon and its synergy deck */, rules:{"boon":"skyAmbush"} /* 2026-10-24 (BAL2): Swarm Matriarch (Rare) 4 -> 3; Sulfur Cinder Moth 2 -> 3 */ /* 2026-11-23 (ECON1, ECON1-3 a): hand-set first clear 120 Leaves / 16 Dust removed; the side map pays its kind's row x the first-clear growth of the map that opens it (FIRST_CLEAR_MAP_STEP) */, requires:["8-A-2"] }, /* 2026-11-15 (BALREL1, owner 23:00 "Apply them": SIDE2-2 e): retuned toward the road curve; measured in docs/balance/allfix/ */
       { key:"8-A-4", kind:"boss", name:"The Gem Hoarder", icon:"👑", shieldOverride:30, showcase:"dune-packrat" /* 2026-11-13 (SIDE2): its Auto showcase leader, pinned */, leaders:["dune-packrat"], deck:{"cave-olm":1,"dune-packrat":3,"gallery-orb-weaver":1,"glow-worm":1,"spitting-spider":2,"stalactite-golem":4,"subterraneaner":1} /* 2026-12-24 (GUESTDECK2, the PG reference, rounds 1-3): cave-flitter -2 / stalactite-golem +2; subterraneaner -1 / stalactite-golem +1; 400 games, A 7300 12.3 -> 35.8, B 9100 7.8 -> 32.8 (target 35.5); deck (was {"cave-olm":1,"dune-packrat":3,"gallery-orb-weaver":1,"glow-worm":1,"spitting-spider":2,"stalactite-golem":1,"subterraneaner":2,"cave-flitter":2}) */ /* 2026-12-24 (MAPSK3, the road after the skill moves, owner 12-24 11:51): Shield 10 -> 30 (rule 30); 400 games, A 7300 44.8 -> 31.8, B 9100 47.3 -> 33.5 (target 35.5) */ /* 2026-12-16 (BALROAD11, Maps 21-40 road, owner 12-16 22:50): deck kept; shieldOverride 0 -> 10 (toward the rule, 30); 400 games, A 7300 42.8 -> 32.8, B 9100 45.5 -> 33.8 (target 35.5); deck (was {"cave-olm":1,"dune-packrat":3,"gallery-orb-weaver":1,"glow-worm":1,"spitting-spider":2,"stalactite-golem":1,"subterraneaner":2,"cave-flitter":2}) */ /* 2026-12-05 (BIOME2-B): repaired to the fight's pool / K14 / usage line (was {dune-packrat:2,cave-flitter:2,subterraneaner:2,spitting-spider:2,gallery-orb-weaver:1,cave-olm:1,stalactite-golem:1}) */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): the Gem Hoarder's hoard; shows Plunder (the Hoarder steals), Illuminate; Consternation shrinks held cards; deck (was {"cave-olm":4,"fruit-bat":2,"gallery-orb-weaver":1,"glow-worm":3,"glowworm-cluster":1}); leader dune-packrat (was gallery-orb-weaver); showcase dune-packrat (was gallery-orb-weaver) */ /* 2026-12-02 (BIOAUDIT1): lantern-spark-fly off the map's list (biome swap), x1 -> glowworm-cluster x1; deck (was {"fruit-bat":2,"gallery-orb-weaver":1,"glow-worm":3,"lantern-spark-fly":1,"cave-olm":4}) */ /* 2026-11-18 (REFIT6): legal re-fit after the Map reference rebuild; target 40: 20 / 20.5 -> 38.3 / 37.3 at 400 games on seeds 53100 / 54100 (closes 17.5); docs/balance/refit6/ */ /* 2026-11-18 (DATAFIX, rewards moved to cards new on their map): barrow-leech-bat (cut, off the list again) out, the copies to the pool's nearest by stat score {"fruit-bat":1}; deck (was {"barrow-leech-bat":1,"blind-cave-fish":1,"fruit-bat":1,"gallery-orb-weaver":1,"glow-worm":3,"lantern-spark-fly":4}) */ /* 2026-11-18 (REFIT4, owner 11-17 23:41 overnight plan): legal re-fit after FOLD6/SKAUD1/CARDPOW2; toward the road curve, target 40: 50.5 / 57.5 -> 44.3 / 44.3 at 400 games on seeds 31100 / 32100, in band; docs/balance/refit4/ */ /* 2026-11-13 (SIDE2 r2 fit, SKIR1's fit on the LIST1 lists): toward the road curve (target 40), 30% -> 37% at 200 games on the road seeds; deck (was {"barrow-leech-bat":1,"blind-cave-fish":2,"fruit-bat":2,"gallery-orb-weaver":2,"glow-worm":2,"lantern-spark-fly":2}) */ /* 2026-11-13 (SIDE2 r2 SK anchor, owner 11-12 23:50; LIST1 lists): the map's hardest fight takes its BPRO-1 (8-A-BPRO-1, family:flying) scaled to the fight; Map reference 31% at 200 games (target 40): too hard, eased next by the fit; deck (was {"barrow-leech-bat":2,"cave-olm":3,"gallery-orb-weaver":3,"lantern-spark-fly":2,"stalactite-golem":1}) */ /* 2026-11-13 (SIDE2 r2): re-carded from the side map's LIST1 list (the owner's 11-13 picks), SKIR1's builder, THEME5 plan: a blend of the list's cards (boss / ender; leader kept); deck (was {"blind-cave-fish":4,"cave-olm":1,"cave-swiftlet":2,"gallery-orb-weaver":2,"lantern-spark-fly":2}) */ /* 2026-11-13 (SIDE2 SK anchor, owner 11-12 23:50): the map's hardest fight takes its BPRO-1 (8-A-BPRO-1, family:flying) scaled to the fight; Map reference 36.5% at 200 games (target 40): in band as it stands; deck (was {"barrow-leech-bat":1,"cave-olm":2,"cave-swiftlet":3,"glimmer-spider":2,"lantern-spark-fly":2,"stalactite-golem":1}) */ /* 2026-11-13 (SIDE2): re-carded from the side map's SIDE1 list (11-12), SKIR1's builder, THEME5 plan: a blend of the list's cards (boss / ender; leader kept); deck (was {"blind-cave-fish":2,"lantern-spark-fly":2,"oilbird":1,"stalactite-golem":4,"upside-down-bat":2}) */ /* 2026-11-12 (SKIR3 fit): toward the road curve (target 40), 34% -> 40.5% at 200 games on the road seeds; deck (was {"blind-cave-fish":1,"lantern-spark-fly":4,"oilbird":1,"stalactite-golem":4,"upside-down-bat":1}) */ /* 2026-11-12 (SKIR3): refilled on the owner's 11-12 list (SKIR1's builder from its cards still listed: lantern-spark-fly, stalactite-golem); deck (was {"cave-swiftlet":4,"glimmer-spider":3,"grotto-lobster":2,"lantern-spark-fly":1,"stalactite-golem":1}) */ /* 2026-11-11 (SKIR1 fit): toward the road curve (target 40), 0.5% -> 32.5% at 200 games on the road seeds; deck (was {"cave-swiftlet":4,"glimmer-spider":1,"grotto-lobster":2,"lantern-spark-fly":1,"stalactite-golem":1,"vampire-bat":2}); Shield override rule 48 -> 0 */ /* 2026-11-11 (SKIR1): rebuilt from the map's 2026-11-11 list, THEME5 plan: a blend of the list's cards (boss / ender; leader kept); deck (was {"blind-cave-fish":2,"grotto-lobster":1,"lantern-spark-fly":1,"malachite-golem":3,"prospector-mole":1,"sulfur-cinder-moth":2,"vampire-bat":1}) */ /* 2026-11-10 (BAL40): retuned toward the road curve after BAL39 (target 40), 48% -> 42.5% at 200 games; deck (was {"lantern-spark-fly":3,"grotto-lobster":1,"glimmer-spider":1,"malachite-golem":3,"badger-stonemason":3}) */ /* 2026-11-07 (BAL21): retuned toward the road curve after ENG27 / ENG28 (target 40), 65.5% -> 48% at 200 games; deck (was {"lantern-spark-fly":2,"grotto-lobster":1,"glimmer-spider":2,"malachite-golem":3,"badger-stonemason":3}) */ /* 2026-11-05 (BAL16): retuned toward the road curve from the fight's own list (swaps only), 22.5% -> 45% at 40 tune games, target 40 */ /* 2026-11-02 (BAL11, owner on BAL10-6): enemy deck rebuilt weaker from the fight's own list toward its road target, 17.5% -> 37.5% at 40 tune games, target 40 (tools/skirmish_pass.js weak: rebuilt from the fight's own list, no Baby card, leaders / first-clear cards / size kept; checked by tools/bal9/road_fix_2026_11_02.js: list, K14) */ /* 2026-11-02 (BAL10): road retune toward the road curve (round 1), swaps only, 12.5% -> 18% at 40-50 tune games, target 40 (tools/skirmish_pass.js curve --decks-only --keep-leaders --keep-first --keep-size --pool --distinct; checked by tools/bal9/road_fix_2026_11_02.js: list, K14) */ /* 2026-11-02 (BAL9, JJ24): cut cards beetle-grunt, cave-bat-swarm, cave-cricket, swarm-matriarch swapped for the list's nearest (Lumber, Wait, 2A+H) */ /* 2026-10-28 (BAL7, owner K14): non-map-unique cards at most 1 copy each, 6 in all; 2 copies to the map's own cards by theme (size, leaders and first-clear cards kept) */ /* 2026-10-25 (PRO3, EN8-10 road check): deck retuned toward the road curve after EN8's stronger CPU, swaps only (size, leaders and first-clear cards kept), 65% -> 47.5% at 40 tune games, target 40 (tools/skirmish_pass.js curve --decks-only --keep-leaders --keep-first --keep-size --pool --distinct) */ /* 2026-10-24 (BAL3, BAL2-1 owner 12:02 "use our agreed philosophy and schedule"): LEAD's Enemy level 3.75 dropped, the level schedule decides */ /* 2026-11-23 (ECON1, ECON1-3 a): hand-set first clear 200 Leaves / 30 Dust removed; the side map pays its kind's row x the first-clear growth of the map that opens it (FIRST_CLEAR_MAP_STEP) */, requires:["8-A-3"] },
     ]},
   // 2026-11-30 (package MAPORDER1-B): main Map 36 (was a side map of Coral Current).
@@ -28396,7 +28651,7 @@ function endlessDungeon(cfg){
     const boss = f % 10 === 0, deck = th ? Object.assign({}, (boss && th.bossDeck) || th.deck) : Object.assign({}, cfg.deck, boss ? cfg.bossAdds : {});
     const thRules = th ? ((boss && th.bossRules) || th.rules) : null;
     nodes.push({key:fk(f), kind: boss ? 'miniboss' : 'skirmish', name: boss ? `${cfg.bossName}, floor ${f}` : `${th ? th.name : cfg.name}, floor ${f}`,
-      icon: boss ? cfg.bossIcon : (th ? th.icon : cfg.icon), deck, hqHp: Math.round((cfg.baseHq||40) + f*3 + (boss ? 20 : 0)), floor: f, code: `${cfg.mapNumber}-${cfg.code}-${f}`,
+      icon: boss ? cfg.bossIcon : (th ? th.icon : cfg.icon), deck, hqHp: Math.round((cfg.baseHq||40) + f*3 + (boss ? 20 : 0)), floor: f, code: `${cfg.codeNo || cfg.mapNumber}-${cfg.code}-${f}`,
       ...(th ? {theme: th.key} : {}), ...(thRules ? {rules: Object.assign({}, thRules)} : {}), dungeonId: cfg.id, // dungeonId: 2026-10-30 (ECON1, DAILY_DUNGEON_PAY)
       flavor: boss ? cfg.bossFlavor : cfg.flavor, requires: f === 1 ? [] : [fk(f-1)],
       rewards:{first:{gold: 15 + f*3 + (boss ? 40 : 0), dust: 4 + f + (boss ? 20 : 0)}},
@@ -28433,7 +28688,7 @@ const LONG_BURROW_RELEASED = true; // 2026-10-18 (user: "Release long_burrow.")
 // 2026-11-30 (package MAPORDER1-B): an endless map promoted to a main slot takes its placeholder's place (same index, so its number holds) and unlockAfter
 function mo1FillSlot(def){ const i = CONQUEST_MAPS.findIndex(m=> m.id === def.id); if(i < 0){ CONQUEST_MAPS.push(def); return; }
   delete def.sub; delete def.parent; delete def.entry; def.unlockAfter = CONQUEST_MAPS[i].unlockAfter; CONQUEST_MAPS[i] = def; }
-CONQUEST_MAPS.push(endlessDungeon({id:'mlb', code:'LB', keyNo:22, mapNumber:33 /* 2026-12-05 (BIOME2-B): its host Caves & Alcoves was Map 33; 2026-12-12 (MAPS2): the dungeon stays Map 33 */, parent:'m4' /* 2026-12-05 (BIOME2-B): an endless side dungeon of Caves & Alcoves (was Map 35's slot) */, axis:'x', preview:!LONG_BURROW_RELEASED || DAILY_DUNGEONS_HIDDEN /* 2026-10-23 (TU2) */, entry:{x:50, y:50, afterMapCleared:'mjr' /* 2026-12-12 (MAPS2): Caves & Alcoves is Map 9 now; the Long Burrow stays a Map 33 dungeon (difficulty mapNumber 33, its cards' obtain map 33): it opens once Jungle River (Map 33) is cleared; a save that had it open keeps it (maps2) */, label:'The Long Burrow'},
+CONQUEST_MAPS.push(endlessDungeon({id:'mlb', code:'LB', keyNo:22, codeNo:9 /* 2026-12-31 (TESTDEBT9, TESTDEBT5-1 a): fight codes show the host map's number */, mapNumber:33 /* 2026-12-05 (BIOME2-B): its host Caves & Alcoves was Map 33; 2026-12-12 (MAPS2): the dungeon stays Map 33 */, parent:'m4' /* 2026-12-05 (BIOME2-B): an endless side dungeon of Caves & Alcoves (was Map 35's slot) */, axis:'x', preview:!LONG_BURROW_RELEASED || DAILY_DUNGEONS_HIDDEN /* 2026-10-23 (TU2) */, entry:{x:50, y:50, afterMapCleared:'mjr' /* 2026-12-12 (MAPS2): Caves & Alcoves is Map 9 now; the Long Burrow stays a Map 33 dungeon (difficulty mapNumber 33, its cards' obtain map 33): it opens once Jungle River (Map 33) is cleared; a save that had it open keeps it (maps2) */, label:'The Long Burrow'},
   name:'The Long Burrow', icon:'🦡', bossName:'The Sett Lord', bossIcon:'👑', floors:50, baseHq:200, mapField:{misty:true, mistyAs:'burrowDust'} /* BIOME3 (2026-12-06): Burrow Dust (Mist's rule: no day or night underground) */,
   blurb:'A badger run that tunnels sideways under the high country, sett after sett, further than any map has drawn it.',
   flavor:'More diggers. Deeper setts.', bossFlavor:'Every tenth sett belongs to someone bigger, and they heard you coming.',
@@ -28461,7 +28716,7 @@ function undercroftTheme(f){
   return {key: map.id, name: map.name, icon: map.icon, deck: el.deck, rules: el.rules || null, bossDeck: boss ? boss.deck : null, bossRules: boss ? (boss.rules || null) : null};
 }
 { const T = (k, en)=> (typeof TX === 'function' ? TX(k) : en);
-  CONQUEST_MAPS.push(endlessDungeon({id:'muc', code:'UC', keyNo:11, mapNumber:25 /* 2026-11-30 (MAPORDER1-B): its host Eyrie Heights is Map 25 */, parent:'m10', preview: DAILY_DUNGEONS_HIDDEN /* 2026-10-23 (TU2) */, entry:{x:84, y:72, label: T('map.uc-entry', 'The Undercroft')},
+  CONQUEST_MAPS.push(endlessDungeon({id:'muc', code:'UC', keyNo:11, codeNo:46 /* 2026-12-31 (TESTDEBT9): the host map's number */, mapNumber:25 /* 2026-11-30 (MAPORDER1-B): its host Eyrie Heights is Map 25 */, parent:'m10', preview: DAILY_DUNGEONS_HIDDEN /* 2026-10-23 (TU2) */, entry:{x:84, y:72, label: T('map.uc-entry', 'The Undercroft')},
     name: T('map.uc-name', 'The Undercroft'), icon:'🏛️', bossName: T('map.uc-boss', 'The Vault Warden'), bossIcon:'👑', floors:50, baseHq:50,
     blurb: T('map.uc-blurb', 'Vaults under the Arena’s sand. Every three floors the doors open onto another land.'),
     flavor: T('map.uc-flavor', 'The next door grinds open.'), bossFlavor: T('map.uc-boss-flavor', 'Every tenth floor the warden of the vaults comes down to meet you.'),
@@ -29962,10 +30217,8 @@ setTimeout(()=>{ try{ healMapProgress(); }catch(e){} }, 0); // on load, once the
 // anything else (Tutorial not won yet, a map since locked, a hidden dungeon) falls through to the rules that were already there.
 const LAST_MAP_KEY = 'bramblewood_last_map_v1';
 function loadLastMap(){ try{ const o = JSON.parse(localStorage.getItem(LAST_MAP_KEY) || 'null'); return o && typeof o.map === 'string' ? o : null; }catch(e){ return null; } }
-// 2026-12-15 (package MOBFIX1, owner "If i click a certain map's skirmish, it should define that as my last position"): a pick (pick = true) goes up with the progress within 2 s
-let lastMapPushT = 0;
-function rememberLastMap(mapId, nodeKey, pick){ try{ const v = JSON.stringify({map: mapId, node: nodeKey || null}); if(localStorage.getItem(LAST_MAP_KEY) === v) return; localStorage.setItem(LAST_MAP_KEY, v);
-  if(pick){ clearTimeout(lastMapPushT); lastMapPushT = setTimeout(()=>{ try{ livePushProgress(false); }catch(e){} }, 2000); } }catch(e){} }
+// 2026-12-15 (package MOBFIX1, owner "If i click a certain map's skirmish, it should define that as my last position"): a pick goes up with the progress: within the minute, or as the tab is left (OPT2 2026-12-31; it sent a save of its own 2 s after each pick)
+function rememberLastMap(mapId, nodeKey){ try{ const v = JSON.stringify({map: mapId, node: nodeKey || null}); if(localStorage.getItem(LAST_MAP_KEY) !== v) localStorage.setItem(LAST_MAP_KEY, v); }catch(e){} }
 var mapResumeTried = false, mapResumed = null; // MOBFIX1: the place the resume chose; an account pull redoes it while the player has not moved from there
 function resumeLastMap(){
   if(mapResumeTried) return false; mapResumeTried = true;
@@ -32962,7 +33215,7 @@ function mapBossBusy(){ try{ return !!(s1lBusy() || document.querySelector('.fxf
 function mapBossMarkSeen(seen, id){ try{ seen[id] = 1; localStorage.setItem(MAP_BOSS_SEEN_KEY, JSON.stringify(seen)); }catch(e){} }
 function mapBossWire(map, body, fresh){
   const el = document.getElementById('mapBoss'); if(!el) return;
-  const open = ()=>{ const bn = mapBossNode(map); if(bn){ conquestSelectedNodeKey = bn.key; rememberLastMap(map.id, bn.key, true); renderConquestSubTab(body); if(mapUsesSheet(map, bn) && !mapTrailOn(map)) openMapSheet(map, bn, body); } };
+  const open = ()=>{ const bn = mapBossNode(map); if(bn){ conquestSelectedNodeKey = bn.key; rememberLastMap(map.id, bn.key); renderConquestSubTab(body); if(mapUsesSheet(map, bn) && !mapTrailOn(map)) openMapSheet(map, bn, body); } };
   if(el.classList.contains('is-ready')){ el.addEventListener('click', open); el.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); } }); }
   if(!el.classList.contains('is-ready') || el.classList.contains('is-won') || !fresh) return;
   let seen = {}; try{ seen = JSON.parse(localStorage.getItem(MAP_BOSS_SEEN_KEY) || '{}') || {}; }catch(e){}
@@ -33486,7 +33739,7 @@ pzCall('wayCourier', b.dataset.courier, map.id, b); }));
     el.addEventListener('click', ()=>{
       if(conquestLayoutEdit && adminModeEnabled) return; // layout editing: clicks are drags, never fights
       if(conquestSelectedNodeKey === node.key && !mapUsesSheet(map, node)){ startConquestMatch(map.id, node.key, {stage:true}); return; } // 2026-12-17 (STORY1-STAGE): a boss's first meeting on the stage
-      conquestDetailsKey = null; conquestSelectedNodeKey = node.key; rememberLastMap(map.id, node.key, true); /* MOBFIX1 */ prefetchFightTicket('conquest', map.id + ':' + node.key); renderConquestSubTab(body);
+      conquestDetailsKey = null; conquestSelectedNodeKey = node.key; rememberLastMap(map.id, node.key); /* MOBFIX1 */ prefetchFightTicket('conquest', map.id + ':' + node.key); renderConquestSubTab(body);
       if(mapUsesSheet(map, node)){ if(!mapTrailOn(map)) openMapSheet(map, node, body); return; } // 2026-12-18 (UIUX1-D): the sheet, not the panel; 2026-12-19 (UIUX1-D2): a trail map docks it (mapDockMount, drawn by the re-render above)
       // Phones (2026-10-10): the fight panel covers the lower part of the screen, so scroll the chosen fight above it.
       // 2026-10-17: also on a tall map (the Babel Spire) on any screen, where the pinned panel covers the lower floors; after the
@@ -33903,23 +34156,22 @@ async function confirmAdminRestartRaid(def){
 // World call-out (2026-10-12, 11:26 list: "Defeating the raid gives a world-wide call out ... then everybody gets a toast. If
 // this is the hardest raid available right now, everyone online at that moment gets a small reward. Like <1% materia unit"):
 // every few minutes the game reads the week's shared raid attempts (the same table the raid bars use). When a raid falls,
-// everyone sees "🌍 ... has fallen!" once. If it was the hardest live raid and it fell while you were on (in the last 10
-// minutes), you get 0.8% of a Materia Unit (5 Dust, 4 Maple Leaves). A proper message board would be a small world_events
+// everyone sees "🌍 ... has fallen!" once. If it was the hardest live raid and it fell while you were on (in the last 16
+// minutes: the look comes every 15; it was 10, so a third of the players online missed it), you get 0.8% of a Materia Unit (5 Dust, 4 Maple Leaves). A proper message board would be a small world_events
 // table (D55); this reads what is already there.
-async function checkRaidFalls(){
-  try{ if(typeof sbClient === 'undefined' || !sbClient || LiveData.available === false) return;
-    const live = liveRaidDefs(); if(!live.length) return; const hardest = live[live.length - 1];
-    const flags = loadDialogueFlags();
+async function checkRaidFalls(){ // true: every live raid's strikes were read just now (OPT2)
+  try{ if(typeof sbClient === 'undefined' || !sbClient || LiveData.available === false) return false;
+    const live = liveRaidDefs(); if(!live.length) return true; const hardest = live[live.length - 1]; let all = true;
     for(const def of live){ const cycle = RaidM.cycleOf(Date.now()), inst = myRaidInstance(def, cycle);
-      await liveRefreshRaidParts(def.id, cycle);
+      if(!(await liveRefreshRaidParts(def.id, cycle)) || !(liveRaidParts[def.id + ':' + cycle] || {}).full) all = false;
       const st = currentRaidStateFor(def); if(!st.defeated) continue;
-      const key = 'raidFall:' + def.id + ':' + cycle + (st.gen ? ':g' + st.gen : '') + (inst > 1 ? ':i' + inst : ''); if(flags[key]) continue; // 2026-10-19: once per life of the raid
+      const key = 'raidFall:' + def.id + ':' + cycle + (st.gen ? ':g' + st.gen : '') + (inst > 1 ? ':i' + inst : ''); if(loadDialogueFlags()[key]) continue; // 2026-10-19: once per life of the raid; read here, two looks a second apart paid twice (OPT2)
       setDialogueFlag(key, true);
       const rows = ((liveRaidParts[def.id + ':' + cycle] || {}).rows || []).slice().sort((a, b)=> (b.at||0) - (a.at||0)), last = rows[0];
-      const fresh = last && Date.now() - (last.at||0) < 10*60*1000;
+      const fresh = last && Date.now() - (last.at||0) < NET1_WORLD_MS + 60e3;
       showToast(TX('toast.has-fallen', {name: def.name, v2: last && last.name ? ` The last blow: ${last.name}.` : ''}), 'ok');
       if(fresh && def === hardest){ grantCurrency('dust', econPay('raids', 'dust', 5)); grantCurrency('gold', econPay('raids', 'gold', 4)); /* 2026-10-30 (ECON1): halved */ setTimeout(()=> showToast(TX('toast.for-being-there-when-it-fell'), 'ok'), 2600); }
-    } }catch(e){}
+    } return all; }catch(e){ return false; }
 }
 // World call-outs (D55, 2026-10-13, user: "The 3-minute check should cover ALL world call-outs, including events and GM
 // messages"): the same 3-minute check reads the world_events table (kinds 'event' and 'gm', written by admins). Until the
@@ -33947,13 +34199,23 @@ async function sendWorldEvent(kind, title, body, hours){
   const { error } = await sbClient.from('world_events').insert(row);
   return error ? {ok:false, why: /relation|does not exist|schema cache/i.test(error.message||'') ? 'The world_events table is not set up yet (needs "apply it").' : (error.message||'Error')} : {ok:true};
 }
-// 2026-11-12 (NET1): a hidden tab checks every 9 minutes instead of 3 (one tab left open in the background made 346 of each read a day); that is
-// still inside the 10 minutes that count as "there when it fell", and coming back to the tab checks at once when one is due
+// 2026-11-12 (NET1): a hidden tab checks less often than one on screen (one tab left open in the background made 346 of each read a day; none since POLL1), and coming back
+// to the tab checks at once when one is due
 let net1WorldCheckAt = 0;
 const NET1_WORLD_MS = 15*60*1000; // 2026-11-18 (POLL1): the raid-fall and world-event reads, at most this often (and when the tab comes back after it)
 function net1WorldCheck(){
   if(typeof document !== 'undefined' && document.hidden && Date.now() - net1WorldCheckAt < 9*60*1000) return;
-  net1WorldCheckAt = Date.now(); checkRaidFalls(); checkWorldEvents();
+  net1WorldCheckAt = Date.now(); checkWorldEvents();
+  raidStruckSince().then(async s=>{ if(s && await checkRaidFalls()) try{ localStorage.setItem(RAID_STRUCK_KEY, JSON.stringify(s)); }catch(e){} }).catch(()=>{}); // not read just now (a failed read, or bars read under a minute ago): asked again
+}
+// OPT2 (2026-12-31): one small question instead of the raid's three reads: has anybody struck this week's raid since this device last looked? If not (null), nothing can have fallen
+const RAID_STRUCK_KEY = 'bw_raid_struck_v1';
+async function raidStruckSince(){
+  try{ if(typeof sbClient === 'undefined' || !sbClient || LiveData.available === false) return null;
+    const cycle = RaidM.cycleOf(Date.now()); let seen = null; try{ seen = JSON.parse(localStorage.getItem(RAID_STRUCK_KEY) || 'null'); }catch(e){} if(!seen || seen.cycle !== cycle) seen = null;
+    let q = sbClient.from('raid_week_attempts').select('fought_at').eq('cycle', cycle); if(seen) q = q.gt('fought_at', seen.at);
+    const { data, error } = await q.order('fought_at', {ascending: false}).limit(1); return error || !data || !data[0] ? null : {cycle, at: data[0].fought_at};
+  }catch(e){ return null; }
 }
 setTimeout(()=>{ net1WorldCheck(); bwLoop(net1WorldCheck, NET1_WORLD_MS); }, 20000); // 2026-11-18 (POLL1): every 15 minutes (was 3), none while hidden
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && net1WorldCheckAt && Date.now() - net1WorldCheckAt >= NET1_WORLD_MS) net1WorldCheck(); });
@@ -37102,6 +37364,7 @@ function minusOne(counts, id){ const c = Object.assign({}, counts); if(c[id]>0){
 // the server (Edge Function + a shared match module) before anything is paid out from there.
 const fightTickets = {};
 async function prefetchFightTicket(mode, nodeKey){
+  walletFresh(); // OPT2 (2026-12-31): in step before the fight's pay
   try{
     if(!sbClient || !isSignedIn()) return;
     const key = mode + '|' + (nodeKey||'');
@@ -37133,7 +37396,7 @@ async function handInFight(m){
     m.fightHandIn = error ? 'error' : data;
   }catch(e){ m.fightHandIn = 'error'; }
   if(m.fightReward && !m.fightReward.settled){
-    if(m.fightHandIn === 'accepted') await settleFightReward(m); else fightRewardPayLocal(m);
+    if(/accepted|already handed in/.test(m.fightHandIn)) await settleFightReward(m); else fightRewardPayLocal(m); // already handed in (OPT2): another tab did, the claim answers both alike
   }
 }
 // ---- Server-paid fight rewards (2026-10-17, security; 20261017_server_fight_rewards.sql) ----
@@ -37151,27 +37414,49 @@ function fightRewardBegin(m, isFirstClear){
 }
 function fightGrant(m, kind, amount){
   if(!(amount > 0)) return;
-  if(m && m.fightReward && !m.fightReward.settled){ m.fightReward.local[kind] = (m.fightReward.local[kind]||0) + amount; return; }
+  if(m && m.fightReward && !m.fightReward.settled){ m.fightReward.local[kind] = (m.fightReward.local[kind]||0) + amount; fightPayNote(m); return; }
   grantCurrency(kind, amount);
 }
 function fightRewardPayLocal(m){
-  const fr = m && m.fightReward; if(!fr || fr.settled) return;
-  fr.settled = true; fr.by = 'browser';
+  const fr = m && m.fightReward; if(!fr || fr.settled || fr.asked) return; // asked (OPT2): the server may have paid; only its answer decides
+  fr.settled = true; fr.by = 'browser'; if(fr.noted && !fightPayTake(m.fightSession)) return; // OPT2: another tab paid it
   Object.entries(fr.local).forEach(([k, v])=> grantCurrency(k, v));
+}
+// 2026-12-31 (package OPT2): a win's Leaves wait for the server's answer (did it pay this fight itself?); a tab closed in that time lost them. A small note is stored with
+// the win, {fight session: {uid, pay}}; whoever pays takes the note away first, and without a note nobody pays, so it is paid once whatever tab gets there. Once the
+// server was asked (claim_fight_reward pays a fight once, however often it is asked) only its answer decides.
+const FIGHT_PAY_KEY = 'bw_fight_pay_v1', fightPayOwn = new Set(); // own: this page is settling them itself
+function fightPayRead(){ try{ const v = JSON.parse(localStorage.getItem(FIGHT_PAY_KEY) || 'null'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }catch(e){ return {}; } }
+function fightPayPut(v){ try{ if(Object.keys(v).length) localStorage.setItem(FIGHT_PAY_KEY, JSON.stringify(v)); else localStorage.removeItem(FIGHT_PAY_KEY); }catch(e){} }
+function fightPayNote(m){ const fr = m.fightReward, v = fightPayRead(); if(fr.noted && !v[m.fightSession]) return; v[m.fightSession] = {uid: cloudUserId, pay: fr.local, r: {v: 1, winner: 1, round: m.round, rank: m.conquestRankEarned || null, firstClear: !!m.fightFirstClear}}; fightPayOwn.add(m.fightSession); Object.keys(v).slice(0, -20).forEach(k=> delete v[k]); fightPayPut(v);
+  fr.noted = walletNum((fightPayRead()[m.fightSession] || {}).pay) === walletNum(fr.local); } // not noted: the storage takes nothing, this page alone knows of it
+// takes the note away; true: it was there (and is gone), so the caller may pay it
+function fightPayTake(id){ const v = fightPayRead(); if(!v[id]) return false; delete v[id]; fightPayPut(v); return !fightPayRead()[id]; }
+const fightPaid = r=> !r.error && !!r.data && !!r.data.decided && !!r.data.paid;
+async function fightPayResume(){
+  const uid = cloudUserId;
+  for(const [id, e] of Object.entries(fightPayRead())){ if(!e || e.uid !== uid || fightPayOwn.has(id)) continue; // another account's waits for that account
+    let res = null; try{ const h = await sbClient.rpc('submit_fight', {p_session: id, p_transcript: {v: 1, actions: [], late: 1}, p_result: e.r || {v: 1, winner: 1}}); if(h.error && !h.error.code) return; // its page closed before handing it in (handed in already: refused, as good)
+      const { data, error } = await walletBooked(()=> sbClient.rpc('claim_fight_reward', {p_session: id}), fightPaid); if(error && !error.code) return; res = data; }catch(e2){ return; } // no answer: the next start, or back online
+    if(uid !== cloudUserId || !fightPayTake(id)) continue;
+    if(!res || !res.decided) Object.entries(e.pay || {}).forEach(([k, n])=> grantCurrency(k, Number(n) || 0));
+  }
 }
 async function settleFightReward(m){
   const fr = m.fightReward; if(!fr || fr.settled) return;
-  let res = null;
+  if(fr.noted && !fightPayRead()[m.fightSession]){ fr.settled = true; return; } // OPT2: another tab settled it
+  let res = null; fr.asked = true;
   try{
-    const { data, error } = await sbClient.rpc('claim_fight_reward', {p_session: m.fightSession});
+    const { data, error } = await walletBooked(()=> sbClient.rpc('claim_fight_reward', {p_session: m.fightSession}), fightPaid); // OPT2 (2026-12-31): if the server books it, its numbers count and nothing is added here
+    if(error && !error.code) throw error;
     if(error){ if(rpcMissing(error)) fightRewardServerMissing = true; }
     else res = data;
-  }catch(e){}
-  if(fr.settled) return; // the 10 s safety net already paid it
+  }catch(e){ if(!fr.noted){ fr.asked = false; fightRewardPayLocal(m); return; } // OPT2: no answer and no note (the storage took none): nobody could pay it later
+    fightPayOwn.delete(m.fightSession); setTimeout(fightPayResume, 30000); return; } // OPT2: no answer, so the server may have paid it: the note stays and it is asked again
+  fr.asked = false;
   if(!res || !res.decided){ fightRewardPayLocal(m); return; }
-  fr.settled = true; fr.by = 'server'; fr.server = res;
+  fr.settled = true; fr.by = 'server'; fr.server = res; fightPayTake(m.fightSession);
   const paid = {gold: res.paid ? Number(res.gold)||0 : 0, gems: res.paid ? Number(res.gems)||0 : 0, dust: res.paid ? Number(res.dust)||0 : 0, metal: res.paid ? Number(res.metal)||0 : 0};
-  Object.entries(paid).forEach(([k, v])=>{ if(v > 0) grantCurrency(k, v); });
   // The results screen showed the browser's numbers; if the server paid something else, say so and keep the record straight.
   const loc = fr.local, differs = ['gold','gems','dust','metal'].some(k=> (loc[k]||0) !== paid[k]);
   if(differs){
@@ -37568,7 +37853,7 @@ function startConquestMatch(mapId, nodeKey, opts){
     leaderDefId: battleMode==='gladiator' ? null : refPlay ? (refPlay.leader && getCardDefs()[refPlay.leader] ? refPlay.leader : null) /* PREF: the set's leader */ : matchLeaderId(),
     leaderUid: battleMode==='gladiator' && players[1].gladiatorLeaderUid!=null ? players[1].gladiatorLeaderUid : null};
   if(c13Test) matchState.adminTest = true; // 2026-11-07 (CONTENT13): no rewards, drops, XP, rank or progress
-  else { conquestSelectedMap = mapId; conquestSelectedNodeKey = nodeKey; rememberLastMap(mapId, nodeKey, true); } // + MOBFIX1: pushed with the progress // 2026-11-26 (FIXPACK1): back on the map (or another device), the pawn stands at this fight, won or lost
+  else { conquestSelectedMap = mapId; conquestSelectedNodeKey = nodeKey; rememberLastMap(mapId, nodeKey); } // + MOBFIX1: pushed with the progress // 2026-11-26 (FIXPACK1): back on the map (or another device), the pawn stands at this fight, won or lost
   if(refPlay){ matchState.adminTest = true; matchState.refDeck = {set: refPlay.set, label: refPlay.multi ? refPlay.label : refSetLabelTX(refPlay.set), mapNo: refPlay.mapNo, level: refPlay.level, pick: refPlay.pick || null};
     /* 2026-10-31 (package UI10, owner EE3): no toast when a reference deck is dealt (REF5 showed which of the map's decks) */ } // 2026-10-25 (package PREF): no rewards, a REF tag
   if(node.kind === 'dungeon'){ const cfg = dungeonConfig(node), waves = dungeonWaves(node); matchState.dungeon = {cfg, waves, wave:0, startRound:1};
@@ -42419,7 +42704,7 @@ function adminu1ErrorText(err){
 // UI17_OVERVIEW:BEGIN (tests/ui17-2026-11-03.js evaluates this block)
 // Admin -> Players overview (2026-11-03, package UI17, owner 18:37: "The players screen has to be more filled with typical administrative
 // 'viewing' controls also. How many online now, server load etc."): read-only tiles above the player list. From what the client can read
-// already: profiles (public read: total accounts, new today, and last_seen_at, which the signed-in heartbeat bumps every 2 minutes, so
+// already: profiles (public read: total accounts, new today, and last_seen_at, which the signed-in heartbeat (cloudLook) bumps every 4 minutes, so
 // "online now" is seen in the last 5 minutes; the live presence channel's count rides along), raid_week_attempts (public read). From the
 // proposed admin_overview() (supabase/migrations/20261103_admin_overview.sql, applied 2026-11-03, admin only): fights and matches in the last hour, database
 // connections and size; those tiles say "needs SQL" until it is applied. The health line: a cheap Supabase read's round trip, the
@@ -42431,7 +42716,10 @@ function ui17CountingFetch(input, init){
   if(typeof cloudTestOffline === 'function' && cloudTestOffline()) return Promise.reject(new TypeError('Failed to fetch (automated browser: the live project is not called)')); // 2026-12-16 (TESTNET1)
   const n = ui17Net(); n.req++;
   const path = (()=>{ try{ return new URL(typeof input === 'string' ? input : input.url).pathname; }catch(e){ return ''; } })();
-  return fetch(input, init).then(r=>{ if(r && r.status >= 400){ n.err++; n.last = {status: r.status, path, at: Date.now()}; } return r; },
+  // 2026-12-31 (package OPT2): a save under way when the tab closes is still sent (Chromium dropped it after the CORS check). The browser takes 64 KB of these at a time.
+  // Not the sign-in's own calls: a renewed key whose answer nobody hears would sign the player out.
+  let size = 0; if(init && typeof init.body === 'string' && !path.startsWith('/auth/')){ size = new Blob([init.body]).size; if(size + (n.keep || 0) > 60000) size = 0; else { n.keep = (n.keep || 0) + size; init = Object.assign({}, init, {keepalive: true}); } }
+  return fetch(input, init).finally(()=>{ n.keep = (n.keep || 0) - size; }).then(r=>{ if(r && r.status >= 400){ n.err++; n.last = {status: r.status, path, at: Date.now()}; } return r; },
     e=>{ n.err++; n.last = {status: 0, path, at: Date.now()}; throw e; });
 }
 // the cut-off times for the counts, from a clock (ms) and the local midnight
@@ -42756,6 +43044,7 @@ let cloudRaidBosses = null; // [{id,name,icon,blurb,stats:{hqHp,deck},strength}]
 let cloudRaidBossesError = false;
 let cloudRecentRaidAttempts = null; // most recent ~15 attempts across all bosses, newest first
 async function loadRaidBosses(){
+  if(!ONLINE_RAID_VISIBLE) return; // OPT2 (2026-12-31): only the hidden Online Raid shows them; every load read them
   if(!sbClient) { setTimeout(()=>{ if(sbClient) loadRaidBosses(); }, 1500); return; } // initCloudSync() may not have finished yet on first page load
   try{
     const { data, error } = await sbClient.from('raid_bosses').select('*').eq('active', true).order('strength', {ascending:true});
@@ -50061,7 +50350,7 @@ function fightWatchdog(){
 }
 bwLoop(()=>{ try{ fightWatchdog(); }catch(e){} }, 1000, ()=> !!matchState); // 2026-11-18 (ENG51): only while a match exists, none while hidden (see autoplayStep above)
 // 2026-12-15 (package MOBFIX1, owner "keep track of [my] last game all the time, for debug reasons"): admins' games journaled (3 on the device, a feedback row each; docs/workflows/release.md)
-const DBGJ_KEY = 'bramblewood_debug_games_v1', DBGJ_KEEP = 3, DBGJ_ROWS = 20, DBGJ_DEVICE_MAX = 200000, DBGJ_ROW_MAX = 7600;
+const DBGJ_KEY = 'bramblewood_debug_games_v1', DBGJ_MINE_KEY = 'bw_dbg_rows_v1', DBGJ_KEEP = 3, DBGJ_ROWS = 20, DBGJ_DEVICE_MAX = 200000, DBGJ_ROW_MAX = 7600;
 let dbgCur = null, dbgSaveT = 0;
 function dbgOn(){ return typeof cloudCardAdmin !== 'undefined' && cloudCardAdmin === true; }
 function dbgPhase(m){ return !m ? '' : m.over ? 'over' : m._upkeep ? 'upkeep' : m.resolving ? 'fight' : m._coachWait ? 'lesson' : m._committing ? 'commit' : 'turn'; }
@@ -50116,12 +50405,14 @@ async function dbgUpload(why, jj){
     const text = `[debug-game] ${j.node || j.mode} round ${(m && m.round) || '?'}: ${why}`.slice(0, 4000);
     const { data, error } = await sbClient.from('feedback').insert({category: 'other', text, context: ctx, user_id: cloudUserId}).select('id');
     if(error) return false;
-    const id = data && data[0] && data[0].id;
-    // one row a game, the account's newest DBGJ_ROWS
-    const r = await sbClient.from('feedback').select('id, created_at, game:context->>game').eq('user_id', cloudUserId).eq('context->>kind', 'debug-game').order('created_at', {ascending: false}).limit(200);
-    const rows = (r && r.data) || [], mine = rows.filter(x=> x.id !== id && x.game === j.game), rest = rows.filter(x=> x.id === id || x.game !== j.game);
-    const drop = mine.concat(rest.slice(DBGJ_ROWS)).map(x=> x.id);
-    if(drop.length) await sbClient.from('feedback').delete().in('id', drop);
+    const id = data && data[0] && data[0].id; if(!id) return true;
+    // one row a game, this device's newest DBGJ_ROWS. OPT2 (2026-12-31): the device remembers its rows (it asked for the list and deleted after every upload: 3 requests a
+    // fight), and what is over goes five at a time
+    let l = null; try{ l = JSON.parse(localStorage.getItem(DBGJ_MINE_KEY) || 'null'); }catch(e){}
+    if(!Array.isArray(l)){ const r = await sbClient.from('feedback').select('id, game:context->>game').eq('user_id', cloudUserId).eq('context->>kind', 'debug-game').order('created_at', {ascending: false}).limit(200); l = ((r && r.data) || []).filter(x=> x.id !== id); }
+    l = [{id, game: j.game}].concat(l); const drop = l.filter((x, i)=> i >= DBGJ_ROWS || l.findIndex(y=> y.game === x.game) < i).map(x=> x.id);
+    if(drop.length >= 5){ const { error: e2 } = await sbClient.from('feedback').delete().in('id', drop); if(!e2) l = l.filter(x=> !drop.includes(x.id)); }
+    try{ localStorage.setItem(DBGJ_MINE_KEY, JSON.stringify(l.slice(0, 200))); }catch(e){}
     return true;
   }catch(e){ return false; } finally{ dbgUpBusy = false; if(dbgUpNext){ const nx = dbgUpNext; dbgUpNext = null; setTimeout(()=> dbgUpload(nx.why, nx.j), 0); } }
 }
@@ -68863,10 +69154,11 @@ function schedulePackReveals(){
   packRevealTimer = setTimeout(tick, 80);
 }
 // Older saves: packs that were waiting unopened are opened silently on load and credited (2026-10-14).
+function stashedPacks(){ return Object.values(loadFactionPacks()).some(k=> k > 0) || Object.values(loadFreePacks()).some(k=> (k|0) > 0); } // OPT4 (2026-12-31): asked first; the pool below walks every card
 function openStashedPacks(){
   const names = [], defs = getCardDefs(); let n = 0;
-  const fpInv = loadFactionPacks(), had = Object.values(fpInv).some(k=> k > 0) || Object.values(loadFreePacks()).some(k=> (k|0) > 0);
-  if(!had) return 0;
+  const fpInv = loadFactionPacks();
+  if(!stashedPacks()) return 0;
   Object.keys(fpInv).forEach(id=>{ let k = fpInv[id]|0; while(k > 0){ const c = creditFactionPack(id); if(!c) break; k--; n++; c.o.results.forEach(r=> names.push(r.id)); } fpInv[id] = k; });
   saveFactionPacks(fpInv);
   const frInv = loadFreePacks();
@@ -68876,7 +69168,7 @@ function openStashedPacks(){
     showToast(TX('toast.pack-you-had-waiting-opened', {n, s: n===1?'':'s', plural_were: n===1?'was':'were', shown}), 'ok'); }
   return n;
 }
-(function openStashedPacksWhenReady(tries){ setTimeout(()=>{ try{ const defs = getCardDefs(); if(!defs || !Object.keys(defs).length || !packCardPool().length || (!cloudReady && tries < 20)){ /* after the cloud pull, so it can't overwrite them */ if(tries < 40) openStashedPacksWhenReady(tries + 1); return; } openStashedPacks(); }catch(e){ if(tries < 40) openStashedPacksWhenReady(tries + 1); } }, tries ? 1500 : 2500); })(0);
+(function openStashedPacksWhenReady(tries){ setTimeout(()=>{ try{ const defs = getCardDefs(); if(!defs || !Object.keys(defs).length || (!cloudReady && tries < 20) || (stashedPacks() && !packCardPool().length)){ /* after the cloud pull, so it can't overwrite them */ if(tries < 40) openStashedPacksWhenReady(tries + 1); return; } openStashedPacks(); }catch(e){ if(tries < 40) openStashedPacksWhenReady(tries + 1); } }, tries ? 1500 : 2500); })(0);
 function myFactionPackId(){ const f = (typeof loadFactionChoice === 'function') ? loadFactionChoice() : 'otters'; if(f === 'hummingbirds') return 'hummingbird'; if(f === 'both') return (Math.random() < 0.5 ? 'otter' : 'hummingbird'); return 'otter'; }
 // The cards a pack draws from: a faction pack's own pool; a subfaction's people across the basic pack pools, topped up
 // with that people's Common/Uncommon map rewards when the packs hold fewer than six of them; general = the basic pools.
@@ -69970,31 +70262,33 @@ let guildBrowseList = null; // all guilds, shown when you have none to join; nul
 let guildDataLoaded = false; // distinguishes "haven't asked yet" from "asked, and you're in no guild"
 let guildLoadError = false;  // 2026-10-18 (R3-WP3): the last load FAILED; shown as an error + Retry, not as "you're in no guild"
 let guildBrowseError = false; // same, for the list of guilds to join
+// the guild I am in with what `cols` asks for, its skill levels and its Seeds, in one request; null: in none. OPT2 (2026-12-31): the Guild page waited for five answers one
+// after another (my membership, the guild, its members, the levels, the Seeds), a raid's bonus for three
+async function myGuildRead(cols){
+  const { data, error } = await sbClient.from('guild_members').select(`guild:guilds(${cols}levels:guild_skill_levels(skill,level),seeds:guild_seeds(seeds))`).eq('profile_id', cloudUserId).maybeSingle();
+  if(error) throw error; if(!data || !data.guild) return null;
+  const { levels, seeds, ...guild } = data.guild, s = Array.isArray(seeds) ? seeds[0] : seeds;
+  if(GuildM) guildSkills = {guildId: guild.id, status: 'live', levels: GuildM.normaliseLevels(levels || []), seeds: Math.max(0, Number(s && s.seeds) || 0), at: Date.now()};
+  return guild;
+}
 async function loadMyGuild(){
   guildDataLoaded = false; guildLoadError = false;
   if(!sbClient || !cloudUserId){ myGuild=null; myGuildMembers=null; guildDataLoaded=true; if(currentTab==='guild') renderGuild(); return; }
   try{
-    // 2026-10-18 (R3-WP3): each query's error is checked; before, a failed read came back as "no membership" and the
+    // 2026-10-18 (R3-WP3): the error is checked; before, a failed read came back as "no membership" and the
     // screen offered to create a guild to a player who already has one.
-    const { data: membership, error: memErr } = await sbClient.from('guild_members').select('guild_id').eq('profile_id', cloudUserId).maybeSingle();
-    if(memErr) throw memErr;
-    if(!membership){
+    const guild = await myGuildRead('*,members:guild_members(profile_id,role,joined_at,profiles(display_name,rating)),');
+    if(!guild){
       myGuild = null; myGuildMembers = null; noteGuildOwner(false); // RW5
       resetGuildSkills(); // 2026-10-19 (guild skills): no guild, no guild bonus in raids
       loadGuildBrowseList();
     } else {
-      const { data: guild, error: gErr } = await sbClient.from('guilds').select('*').eq('id', membership.guild_id).maybeSingle();
-      if(gErr) throw gErr;
-      const { data: members, error: mErr } = await sbClient.from('guild_members').select('profile_id, role, joined_at, profiles(display_name, rating)').eq('guild_id', membership.guild_id).order('joined_at', {ascending:true});
-      if(mErr) throw mErr;
-      myGuild = guild;
-      myGuildMembers = members || [];
+      const { members, ...g } = guild; myGuild = g;
+      myGuildMembers = (members || []).sort((x, y)=> String(x.joined_at) < String(y.joined_at) ? -1 : 1);
       // 2026-10-18 (guild rename): the founders' gift, one 🎫 Rename Ticket for an owner of a guild made before it shipped
       const me = myGuildMembers.find(m=> m.profile_id===cloudUserId);
       noteGuildOwner(!!(me && me.role === 'owner')); // 2026-10-23 (package RW5): the Shop shows guild items to an owner only
-      if(me && me.role==='owner' && giftFounderRenameTicket(guild)) setTimeout(()=>{ try{ showToast(TX('toast.rename-ticket-gift'), 'ok'); }catch(e){} }, 600);
-      // 2026-10-19 (guild skills): the guild's skill levels and Seeds, after the roster (it shows a loading line until then)
-      loadGuildSkills(guild.id).then(()=>{ if(currentTab==='guild' && myGuild && myGuild.id === guild.id) renderGuild(); });
+      if(me && me.role==='owner' && giftFounderRenameTicket(g)) setTimeout(()=>{ try{ showToast(TX('toast.rename-ticket-gift'), 'ok'); }catch(e){} }, 600);
     }
   }catch(e){ myGuild=null; myGuildMembers=null; guildLoadError = true; }
   guildDataLoaded = true;
@@ -70163,10 +70457,7 @@ async function ensureGuildSkillsForRaid(){
   if(guildSkills.status === 'loading' || (guildSkills.status !== 'idle' && Date.now() - guildSkills.at < GUILD_SKILLS_STALE_MS)) return false;
   const before = guildBrambleHpPct();
   try{
-    const { data, error } = await sbClient.from('guild_members').select('guild_id').eq('profile_id', cloudUserId).maybeSingle();
-    if(error) return false;
-    if(!data){ resetGuildSkills(); return guildBrambleHpPct() !== before; }
-    await loadGuildSkills(data.guild_id);
+    if(!await myGuildRead('id,')) resetGuildSkills();
   }catch(e){ return false; }
   return guildBrambleHpPct() !== before;
 }
@@ -70994,7 +71285,7 @@ async function ui17CloudReset(client, uid){
     run('player_card_unlocks', client.from('player_card_unlocks').delete().eq('profile_id', uid)),
     run('player_decks', client.from('player_decks').delete().eq('profile_id', uid)),
     run('match_history', client.from('match_history').delete().eq('profile_id', uid)),
-    run('player_currencies', client.from('player_currencies').update(Object.assign({}, UI17_NEW_CURRENCIES, {raid_points_updated_at: now})).eq('profile_id', uid)),
+    run('player_currencies', client.from('player_currencies').update(Object.assign({}, UI17_NEW_CURRENCIES, {raid_points_updated_at: now, updated_at: now})).eq('profile_id', uid)), // updated_at (OPT2): no other page's late save lands on it
     run('profiles', client.from('profiles').update({display_name: 'Woodland Warrior'}).eq('id', uid)),
     run('player_progress', client.from('player_progress').update({data: {bw_progress_shrink_ok: '1'}, updated_at: now}).eq('profile_id', uid)),
   ]);
@@ -71019,7 +71310,8 @@ async function ui17FullReset(){
   if(!adminAllowed()) return false;
   const adminMode = adminModeEnabled;
   let failed = [];
-  if(typeof sbClient !== 'undefined' && sbClient && cloudUserId && isSignedIn()) failed = await ui17CloudReset(sbClient, cloudUserId);
+  try{ await walletIdle(); }catch(e){} const uid = cloudUserId, on = typeof sbClient !== 'undefined' && sbClient && uid && isSignedIn(); cloudSyncSettledUid = null; // OPT2 (2026-12-31): this page saves nothing any more (closing it wrote the old wallet back)
+  if(on) failed = await ui17CloudReset(sbClient, uid);
   try{ ui17LocalReset(localStorage, sessionStorage, {adminMode, note: failed.length ? 'fail:' + failed.join(', ') : 'ok'}); }catch(e){ console.error('[Bramblewood] full reset', e); }
   location.reload();
   return true;
@@ -71166,10 +71458,20 @@ async function socialInit(){
   await socialRefresh();
   // 2026-11-12 (package NET1): no more 'bw-online' presence channel. Every signed-in player sat in that one channel, so each join or leave was
   // sent to everyone online: messages grow with the square of the players (about 83,000 a second at 10,000 online, against Supabase's 100-2,500
-  // a second plan limits). A friend now shows as online when the game's own heartbeat (profiles.last_seen_at, every 2 minutes while the game is
+  // a second plan limits). A friend now shows as online when the game's own heartbeat (profiles.last_seen_at, every 4 minutes while the game is
   // on screen) was seen in the last 5 minutes (net1RefreshFriendsSeen), the same rule Admin's "online now" count uses.
-  // Live friend requests + invites: one channel for both (was two).
-  try{
+  // The live channel opens in socialLive, once somebody can write on it.
+  if((cloudAsked && cloudAsked.invites) || socialBuckets().friends.length) socialLoadInvites();
+  // "Last seen" and what goes with it: cloudLook, 4 minutes after the last one while the game is on screen (NET1 2026-11-12: a background tab is not "online"; it was every 2 minutes
+  // until OPT2, 2026-12-31). The sign-in's own request counts as the first. On the Friends tab it also re-reads the friends'.
+  Social.heartbeat = bwLoop(()=>{ if(Date.now() - cloudLookAt < 235000) return; cloudLook(); if(currentTab==='friends') net1RefreshFriendsSeen(); }, 30000); // a timer that mostly asks nothing: any look (a page opened, a fight picked) moves the next one
+  cloudLook(60000);
+}
+// Live friend requests + invites: one channel for both (was two). 2026-12-31 (package OPT2): only while someone can write on it: a friend, an open request, or the
+// Friends page on screen (invites come from friends only; the free plan has 200 of these lines). A first request from a stranger is seen by the look, 4 minutes at most.
+function socialLive(){
+  if(!Social.ready || !sbClient || !isSignedIn() || !(Social.rows.length || currentTab === 'friends')) return;
+  if(!Social.friendSub) try{
     Social.friendSub = sbClient.channel('bw-me-'+cloudUserId)
       .on('postgres_changes', {event:'*', schema:'public', table:'friendships', filter:`addressee_id=eq.${cloudUserId}`}, p=>{ socialRefresh().then(()=>{ if(p.eventType==='INSERT' && p.new && p.new.status==='pending') showToast(TX('toast.new-friend-request-open-friends-to')); }); })
       .on('postgres_changes', {event:'*', schema:'public', table:'friendships', filter:`requester_id=eq.${cloudUserId}`}, p=>{ socialRefresh().then(()=>{ if(p.eventType==='UPDATE' && p.new && p.new.status==='accepted') showToast(TX('toast.friend-request-accepted'), 'ok'); }); })
@@ -71178,14 +71480,7 @@ async function socialInit(){
       .on('postgres_changes', {event:'UPDATE', schema:'public', table:'match_invites', filter:`from_id=eq.${cloudUserId}`}, p=> onMyInviteUpdated(p.new))
       .subscribe();
   }catch(e){}
-  socialLoadInvites();
-  try{ gdListenInvites(); }catch(e){} // 2026-10-23 (package AR3): Group Dungeon invites from friends
-  // "Last seen" heartbeat while signed in. 2026-11-12 (NET1): only while the game is on screen (a background tab is not "online"; one left open
-  // sent 257 of these a day); coming back to the tab sends one at once (net1HeartbeatOnShow). On the Friends tab it also re-reads the friends'.
-  const beat = ()=>{ if(!sbClient || !cloudUserId || document.hidden) return; Social.beatAt = Date.now();
-    sbClient.from('profiles').update({last_seen_at: new Date().toISOString()}).eq('id', cloudUserId).then(()=>{}, ()=>{});
-    if(currentTab==='friends') net1RefreshFriendsSeen(); };
-  Social.beat = beat; beat(); Social.heartbeat = bwLoop(beat, 120000); // 2026-11-18 (POLL1): no timer while hidden (it beat nothing then anyway)
+  if(socialBuckets().friends.length) try{ gdListenInvites(); }catch(e){} // 2026-10-23 (package AR3): Group Dungeon invites from friends
 }
 // NET1 (2026-11-12): friends seen in the last UI17_ONLINE_MIN (5) minutes count as online
 function net1OnlineFromSeen(profiles, now){
@@ -71208,9 +71503,8 @@ async function net1RefreshFriendsSeen(force){
   Social.online = net1OnlineFromSeen(ids.map(id=> Registry.users._cache.get(id)), Date.now());
   if(currentTab==='friends') renderFriendsListOnly();
 }
-document.addEventListener('visibilitychange', ()=>{ try{ if(!document.hidden && Social.beat && Date.now() - (Social.beatAt || 0) >= 120000) Social.beat(); }catch(e){} });
 function socialTeardown(){
-  Social.beat = null; Social.seenAt = 0;
+  Social.seenAt = 0;
   ['presence','friendSub','inviteSub'].forEach(k=>{ try{ if(Social[k] && sbClient) sbClient.removeChannel(Social[k]); }catch(e){} Social[k] = null; });
   if(Social.heartbeat){ Social.heartbeat.stop(); Social.heartbeat = null; }
   try{ if(GD.inviteSub && sbClient) sbClient.removeChannel(GD.inviteSub); }catch(e){} try{ GD.inviteSub = null; GD.invites = []; }catch(e){} // AR3 (2026-10-23)
@@ -71220,7 +71514,7 @@ function socialTeardown(){
 async function socialRefresh(){
   if(!Social.ready) return;
   let data, error;
-  try{ ({ data, error } = await sbClient.from('friendships').select('*')); }catch(e){ error = e; }
+  try{ ({ data, error } = await cloudAnswer('friends', cloudUserId)); }catch(e){ error = e; }
   // 2026-10-18 (R3-WP3): remembered, so the Friends list shows "couldn't load" + Retry instead of "No friends yet"
   if(error){ console.warn('friendships', error); Social.listError = true; if(currentTab==='friends') renderFriendsListOnly(); return; }
   Social.listError = false;
@@ -71228,7 +71522,7 @@ async function socialRefresh(){
   const ids = Social.rows.map(r=> r.requester_id===cloudUserId ? r.addressee_id : r.requester_id);
   await Registry.users.get(ids);
   Social.online = net1OnlineFromSeen(socialBuckets().friends.map(f=> f.other), Date.now()); // NET1: from last_seen_at (no presence channel)
-  refreshFriendsBadge();
+  refreshFriendsBadge(); socialLive();
   if(currentTab==='friends') renderFriends();
 }
 function socialBuckets(){
@@ -71362,6 +71656,7 @@ function renderFriends(){
     if(!Social.checked) socialInit().then(()=>{ if(currentTab==='friends') renderFriends(); });
     return;
   }
+  socialLive(); cloudLook(10000); // OPT2 (2026-12-31)
   net1RefreshFriendsSeen(); // NET1 (2026-11-12): who is online, from the friends' last seen (at most once a minute; it redraws the list)
   root.innerHTML = `<div class="panel fr-panel">
       <div class="fr-head"><h2>👥 Friends</h2>
@@ -71495,9 +71790,8 @@ async function cancelMyInvite(){
 }
 async function socialLoadInvites(){
   if(!Social.ready) return;
-  const since = new Date(Date.now() - 15*60000).toISOString();
-  const { data } = await sbClient.from('match_invites').select('*').eq('to_id', cloudUserId).eq('status','pending').gte('created_at', since).order('created_at', {ascending:false});
-  Social.incomingInvites = data || [];
+  const { data } = await cloudAnswer('invites', cloudUserId);
+  Social.incomingInvites = cloudGood(data);
   await Registry.users.get(Social.incomingInvites.map(i=>i.from_id));
   refreshFriendsBadge();
   showInviteBanner();
@@ -71542,16 +71836,17 @@ async function marketLoad(){
   if(!sbClient){ Market.listings = []; return; }
   Market.loading = true;
   try{
-    if(isSignedIn()) await marketClaimProceeds(); // SECREV3 (2026-12-16): first, so a listing it ends (expired, secrev3 SQL) shows so below
+    // OPT2 (2026-12-31): the list and your own side by side (four answers one after another before). Yours after the claim, so a listing it ends (SECREV3: expired) shows so
+    const own = isSignedIn() ? marketClaimProceeds().then(()=> sbClient.from('market_listings').select('*').eq('seller_id', cloudUserId).order('created_at', {ascending:false}).limit(60)).catch(error=> ({data: null, error})) : null;
     let q = sbClient.from('market_listings').select('*').eq('status','active');
     q = Market.sort==='new' ? q.order('created_at', {ascending:false}) : q.order('price', {ascending: Market.sort!=='dear'});
     const { data, error } = await q.limit(200); if(error) throw error;
     Market.listings = data || []; Market.error = null;
     await Registry.users.get(Market.listings.map(l=>l.seller_id));
-    if(isSignedIn()){
+    if(own){
       // 2026-10-18 (R3-WP3): a failed read of your own listings showed "You haven't listed anything yet"; now an error + Retry
-      const { data: mine, error: mineErr } = await sbClient.from('market_listings').select('*').eq('seller_id', cloudUserId).order('created_at', {ascending:false}).limit(60);
-      Market.mine = mine || []; Market.mineError = !!mineErr;
+      const { data: mine, error: mineErr } = await own;
+      Market.mine = mine || []; Market.mineError = !!mineErr; Market.listings = Market.listings.filter(l=> !Market.mine.some(m=> m.id === l.id && m.status !== 'active'));
       marketCopiesBack(Market.mine);
     }
   }catch(err){ Market.listings = []; Market.error = socialErrText(err); }
@@ -71625,10 +71920,9 @@ function marketCopiesBack(rows){
 // SECREV3_MARKET:END
 async function marketClaimProceeds(){
   try{
-    // After the migration the server credits the seller inside this same call; the browser adds the same amount, so the two
-    // balances stay equal (and the next save sends no gain at all).
-    const { data, error } = await sbClient.rpc('claim_market_proceeds'); if(error) throw error;
-    (data||[]).forEach(l=>{ const net = marketNet(l.price); grantCurrency(l.currency, net); const d = Registry.card(l.card_id); showToast(TX('toast.sold-for', {v1: d?d.name:'a card', net, v3: (CURRENCY_META[l.currency]||{}).label||l.currency}), 'ok'); });
+    // The server credits the seller inside this same call.
+    const { data, error } = await walletBooked(()=> sbClient.rpc('claim_market_proceeds'), r=> !r.error && (r.data || []).length > 0); if(error) throw error; // OPT2 (2026-12-31): the server's wallet is read again, nothing is added here
+    (data||[]).forEach(l=>{ const net = marketNet(l.price); const d = Registry.card(l.card_id); showToast(TX('toast.sold-for', {v1: d?d.name:'a card', net, v3: (CURRENCY_META[l.currency]||{}).label||l.currency}), 'ok'); });
   }catch(e){}
 }
 function marketBrowseHTML(){
@@ -71718,12 +72012,12 @@ function renderMarketInto(body){
       if(!(await bwAsk(TX('dialog.buy-for', {v1: d?d.name:'this card', price: l.price, v3: (CURRENCY_META[l.currency]||{}).label||''})))) return;
       t.disabled = true;
       try{
-        // buy_listing_v2 takes the price on the server; the browser takes the same price here, so both balances agree.
+        // buy_listing_v2 takes the price on the server.
         // "Not enough Leaves" from the server usually means this browser's last save hasn't landed yet: save, then try once more.
-        let { data, error } = await rpcV2('buy_listing', {p_id: l.id});
-        if(error && /not enough leaves/i.test(String(error.message||''))){ await cloudPushCurrencies(); ({ data, error } = await rpcV2('buy_listing', {p_id: l.id})); }
+        const buy = ()=> walletBooked(()=> rpcV2('buy_listing', {p_id: l.id}), r=> !r.error); // OPT2 (2026-12-31): this device's save lands first, then the server's numbers count
+        let { data, error } = await buy();
+        if(error && /not enough leaves/i.test(String(error.message||''))) ({ data, error } = await buy());
         if(error) throw error;
-        myCurrencies[l.currency] = (myCurrencies[l.currency]||0) - l.price; saveCurrencies();
         marketGrantBought(l, data); // SECREV3 (2026-12-16): with the secrev3 SQL the sale's copy, else a granted copy as before
         showToast(TX('toast.bought-it-s-in-your-nest', {v1: d?d.name:'a card'}), 'ok');
         await marketLoad(); renderMarketInto(body); { const row = document.getElementById('shopCurrencyRow'); if(row) row.innerHTML = shopCurrencyRowInnerHTML(); }
@@ -71847,6 +72141,7 @@ function placeSwap(kind, skin, swap, opts){
   }).observe(document.body, {childList: true});
 })();
 function switchTab(tab, covered){
+  walletFresh(); // OPT2 (2026-12-31): in step before anything is bought or played
   if(tab === 'deck' && matchState && !matchState.over) return; // 2026-12-25 (CRIT1-2, QA check): the deck editor never opens over a live fight
   if(!covered && !matchState && typeof currentTab !== 'undefined' && currentTab && tab !== currentTab && !(currentTab === 'deck' && deckDirty) && !tutorialGateBlocks(tab) && (tab === 'home' || tab === 'play' || tabOpen(tab))
      && ['shop','nest','codex','deck','stomp','inventory'].includes(tab) && !(tab === 'codex' && codexSubTab === 'forge') && !placeCoverPending){
@@ -72028,6 +72323,7 @@ document.addEventListener('fullscreenchange', ()=>{
   const fsBtn = document.getElementById('fsBtn');
   if(fsBtn){ fsBtn.textContent = document.fullscreenElement?'⤡':'⤢'; fsBtn.title = document.fullscreenElement?'Exit full screen':'Play full screen'; }
 });
+applyOverridesCopy();
 switchTab('home');
 initDb();
 initUserAuth();

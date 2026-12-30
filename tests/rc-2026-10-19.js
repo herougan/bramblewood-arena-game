@@ -146,7 +146,7 @@ function forgeCtx(o){
 { const lc = fnSrc('loadCurrencies'); ok(/raidShards: raidShardsClean\(parsed\.raidShards\)/.test(lc), '4. loadCurrencies keeps the shards');
   const ctx = {Object, Array, Math, Number, String, isFinite}; vm.createContext(ctx); vm.runInContext(fnSrc('raidShardsClean') + '\nthis.c = raidShardsClean;', ctx);
   ok(JSON.stringify(ctx.c({goliath: 12.7, bad: -3, x: 'a', '': 4})) === '{"goliath":12}' && JSON.stringify(ctx.c([1])) === '{}' && JSON.stringify(ctx.c(null)) === '{}', '4. a shard map is cleaned');
-  const pull = src.slice(src.indexOf('async function cloudPullState('), src.indexOf('\n}', src.indexOf('async function cloudPullState('))); ok(/raidShards: cur\.raid_shards && typeof cur\.raid_shards === 'object'/.test(pull), '4. a cloud pull reads raid_shards, else keeps this browser\'s');
+  const pull = fnSrc('walletTake'); /* OPT2 (2026-12-31): cloudPullState reads the row, walletTake takes it in */ ok(/raidShards: cur\.raid_shards && typeof cur\.raid_shards === 'object'/.test(pull), '4. a cloud pull reads raid_shards, else keeps this browser\'s');
   const push = fnSrc('cloudPushCurrencies'); ok(/if\(cloudShardsColumn !== false\) row\.raid_shards = /.test(push) && /cloudShardsColumnMissing\(error\)\)\{ cloudShardsColumn = false; delete row\.raid_shards;/.test(push), '4. a cloud push sends raid_shards, and again without it when the column is missing');
   const sqlP = path.join(ROOT, 'supabase', 'proposed', '20261019_raid_shards.sql'), sql = fs.existsSync(sqlP) ? fs.readFileSync(sqlP, 'utf8') : '';
   ok(/PROPOSED, NOT APPLIED/.test(sql) && /add column if not exists raid_shards jsonb/.test(sql) && /guard_raid_shards/.test(sql), '4. supabase/proposed/20261019_raid_shards.sql (not applied)');

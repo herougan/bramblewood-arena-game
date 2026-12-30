@@ -116,7 +116,7 @@ async function checkGameVersion(force){
   if(typeof location === 'undefined' || !/^https?:/.test(location.protocol) || BUILD_ID.startsWith('__')) return null;
   if(_baselineHash === null && IntegrityM && IntegrityM.cardDataHashAsync){ try{ const h = await IntegrityM.cardDataHashAsync(CARD_DEFS_BASELINE); if(_baselineHash === null) _baselineHash = h; }catch(e){} }
   if(!cardDataIntact()){
-    versionBanner('bad', 'This copy of the game’s card data is damaged. Reload to get a clean copy.', 'Reload', ()=> location.reload());
+    versionBanner('bad', 'This copy of the game’s card data is damaged. Reload to get a clean copy.', 'Reload', bwCleanReload);
     try{ if(typeof cheat2Flag === 'function') cheat2Flag('card-hash', {where: 'page'}); }catch(e){}
     return 'corrupt-local';
   }
@@ -130,13 +130,15 @@ async function checkGameVersion(force){
     try{ if(typeof cheat2Clock === 'function') cheat2Clock(Date.parse((r.headers && r.headers.get('date')) || '')); }catch(e){}
     if(r.ok) v = await r.json(); }catch(e){ return null; }
   if(!v || !v.build) return null;
+  if(v.sw === false) bwSwOff();
   if(v.build !== BUILD_ID){
+    try{ if(navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r=> r && r.update()).catch(()=>{}); }catch(e){}
     if(ui27UpdateSettled(v.build)) return 'stale-stamp';
     versionBanner('update', 'A new version of Bramblewood is out.', 'Update', ()=> ui27GoUpdate(v.build));
     return 'outdated';
   }
   if(v.cardHash && v.cardHash !== baselineCardHash()){
-    versionBanner('bad', 'The card data for this version doesn’t check out. Reload, and tell us if this keeps happening.', 'Reload', ()=> location.reload());
+    versionBanner('bad', 'The card data for this version doesn’t check out. Reload, and tell us if this keeps happening.', 'Reload', bwCleanReload);
     try{ if(typeof cheat2Flag === 'function') cheat2Flag('card-hash', {where: 'version.json'}); }catch(e){}
     return 'corrupt';
   }
@@ -148,7 +150,7 @@ function getCardDefs0(){
   if(_cardDefsCache && sig === _cardDefsSig) return _cardDefsCache;
   const res = buildCardDefs();
   _cardDefsCache = res; _cardDefsSig = sig;
-  if(!_cardDefsTick){ _cardDefsTick = true; let ms = 0; try{ if(matchState && (matchState.resolving || !matchState.over)) ms = 1000; }catch(e){} try{ if(!ms && currentTab === 'codex') ms = 1500; }catch(e){} try{ if(!ms && document.documentElement.classList.contains('po2-open')) ms = 1500; }catch(e){}         setTimeout(_cardDefsExpire, ms); }
+  if(!_cardDefsTick){ _cardDefsTick = true; let ms = performance.now() < 20000 ? 1000 : 0;   try{ if(matchState && (matchState.resolving || !matchState.over)) ms = 1000; }catch(e){} try{ if(!ms && currentTab === 'codex') ms = 1500; }catch(e){} try{ if(!ms && document.documentElement.classList.contains('po2-open')) ms = 1500; }catch(e){}         setTimeout(_cardDefsExpire, ms); }
   return res;
 }
 function _cardDefsExpire(){
@@ -214,7 +216,6 @@ function rw3Keys(){ return [...new Set(Object.keys(rw3State.r || {}).concat(Obje
 function rw3IsBaby(d){ if(!d || d.kind !== 'baby' || d.token || isEasterEgg(d) || rw3IsReward(d)) return false; const k = cardSourceOf(d).kind; return k === 'pack' || k === 'base' || k === 'unsorted'; }
 function mapBandStyle(n){ n = Math.max(0, n|0); const t = n <= 20 ? n/20 : Math.min(1, (n - 21)/19); const mix = Math.round(30 + 58*t);
   return `--band:${mapBandColour(n)}; --band-mix:${mix}%;${t > 0.72 ? ' --band-fg:#fbf3e4;' : ''}`; }
-function isHofVariant(d){ return !!(d && d.hallOfFame && (d.hallOfFame.variant==='classic' || d.hallOfFame.variant==='antique')); }
 function menuMusicVolume(){ return musicLevel(CALM_MUSIC_KEY, 0.6); }
 function ambienceKindForMatch(m){
   const mapId = (m && m.conquestNode && m.conquestNode.mapId) || 'm1';
@@ -529,6 +530,32 @@ async function initCloudSync(){
     if(ui12OauthReturning && isSignedIn()) try{ ui12EnterAfterSignIn(); }catch(e){}
   }
 }
+function walletSaved(text){ walletTab = text || walletTab; const v = walletAny(); if(v) walletPut(Object.assign({}, v, {t: text})); }
+async function walletWrite(row){
+  const uid = row.profile_id, T = ()=> sbClient.from('player_currencies'); let asked = false;
+  try{ if(navigator.onLine === false) return {error: {message: 'offline'}}; }catch(e){}
+  for(let n = 0; n < 60; n++){
+    let rec = walletRec(uid);
+    if(rec && rec.s.length && !asked){ asked = true;
+      const q = await walletAsk(uid); if(q.error || uid !== cloudUserId) return q; if(!q.data){ walletPut(null); continue; }
+      const stays = await walletSettle(q.data, uid); if(stays !== true) return {error: stays === null ? {message: 'no answer'} : null}; rec = walletRec(uid); }
+    const want = Object.assign({}, row), at = new Date().toISOString().replace('Z', String(100 + Math.floor(Math.random() * 900)).slice(0, 2) + (1 + Math.floor(Math.random() * 9)) + 'Z'); delete want.profile_id;
+    const w = rec ? walletStep(want, rec) : want;
+    if(rec && !rec.s.length && walletSame(w, rec.b)) return {error: null};
+    if(rec) walletPut(Object.assign({}, rec, {s: rec.s.concat({at, w: walletRow(w)}).slice(-60)}));
+    const out = Object.assign({profile_id: uid}, w, {updated_at: at}), seed = !rec && typeof fix3SignupPending === 'function' && fix3SignupPending(uid);
+    const r = await (rec ? T().update(out).eq('profile_id', uid).eq('updated_at', rec.at) : T().upsert(out, seed ? {} : {ignoreDuplicates: true})).select('updated_at');
+    if(uid !== cloudUserId) return {error: null};
+    const now = walletRec(uid) || rec;
+    if(r && r.error){
+      if(r.error.code && rec) walletPut(Object.assign({}, now, {s: rec.s}, /^(22|23|P0)/.test(r.error.code) ? {no: 1} : {})); return r; }
+    if(r && r.data && r.data.length){ walletSeenAt = Date.now(); walletPut({uid, at, b: Object.assign({}, rec ? rec.b : {}, walletRow(w)), s: [], g: now && rec ? walletLeft(now.g, rec.b, w) : null, t: now ? now.t : walletTab}); if(w === want) return {error: null}; continue; }
+    const q = await walletAsk(uid); if(q.error || uid !== cloudUserId) return q;
+    if(!q.data){ walletPut(null); continue; }
+    if(!await walletSettle(q.data, uid)) return {error: null};
+  }
+  return {error: null};
+}
 function cloudPushCardLevels(now){
   if(!sbClient || !isSignedIn() || !cloudSyncSettled()) return;
   if(!now && typeof net1Serial === 'function') return net1Serial('cards', ()=> cloudPushCardLevels(true));
@@ -563,15 +590,10 @@ function net1Serial(key, job){
 async function sync2BeforePush(ids){
   const uid = cloudUserId, got = []; if(typeof copiesOtherTab === 'function' && copiesOtherTab()) return false;
   let held = null; try{ held = localStorage.getItem(SYNC2_BASE_KEY + ':' + uid); }catch(e){ return false; }
-  let all = false;
-  if(ids.length > 100){
-    const want = new Set(ids), { data, error } = await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid);
+  { const want = new Set(ids), { data, error } = ids.length > 100 ? await cloudCardRows(uid, 'card_id, level, copies')
+      : await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid).in('card_id', ids);
     if(error || !Array.isArray(data) || uid !== cloudUserId) return false;
-    if(data.length < 1000){ got.push(...data.filter(r=> r && want.has(r.card_id))); all = true; } }
-  for(let i = 0; !all && i < ids.length; i += 100){
-    const { data, error } = await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid).in('card_id', ids.slice(i, i + 100));
-    if(error || !Array.isArray(data) || uid !== cloudUserId) return false;
-    got.push(...data); }
+    got.push(...data.filter(r=> r && want.has(r.card_id))); }
   try{ if(localStorage.getItem(SYNC2_BASE_KEY + ':' + uid) !== held) return false; }catch(e){ return false; }
   try{ if(!copyModelOn()) return false; if(cloudApplyCopyLevels(got, sync2BaseRead(uid))) saveCardLevels(true); }catch(e){ return false; }
   const sent = net1CardSent(); got.forEach(r=>{ if(r && r.card_id) sent.set(r.card_id, net1CardRowKey(r)); }); sync2BaseHold(got, false, uid);
@@ -652,6 +674,7 @@ function loadRatingLocal(){
 }
 function saveCurrencies(skipCloudPush){ let t = null; try{ const s = JSON.stringify(myCurrencies); localStorage.setItem('bramblewood_arena_currencies', s); t = s; }catch(e){}
   try{ if(typeof cheat2OnWalletSave === 'function') cheat2OnWalletSave(myCurrencies, t, !!skipCloudPush); }catch(e){}
+  walletSaved(t);
   if(!skipCloudPush) cloudPushCurrencies(); }
 function ui17InfiniteEnergy(){ try{ return ui17InfEnergyStored() && adminModeEnabled === true && adminAllowed(); }catch(e){ return false; } }
 function msUntilNextEnergyTick(){
@@ -803,10 +826,10 @@ function renderPlay(){
     if(playSubTab === 'dungeons' && !dungeonsTabOpen()) playSubTab = 'conquest';
     if(playSubTab==='arena' || playSubTab==='practice' || playSubTab==='sandbox' || playSubTab==='raid' || playSubTab==='dungeons' || playSubTab==='expedition'  ){ document.body.classList.add('conquest-full', 'play-full'); if(playSubTab === 'expedition') document.body.classList.add('play-ex');   }
     if(playSubTab==='dungeons'){ renderDungeonsSubTab(body); placePlayFullHud(); return; }
-    if(playSubTab==='arena'){ renderArenaSubTab(body); placePlayFullHud(); return; }
+    if(playSubTab==='arena'){ liveRefreshGhosts('pvp'); renderArenaSubTab(body); placePlayFullHud(); return; }
     if(playSubTab==='practice'){ renderPracticeSubTab(body); placePlayFullHud(); return; }
     if(playSubTab==='raid'){ renderRaidSubTab(body); placePlayFullHud(); return; }
-    if(playSubTab==='autobattle'){ renderAutobattleSubTab(body); return; }
+    if(playSubTab==='autobattle'){ liveRefreshGhosts('autobattle'); renderAutobattleSubTab(body); return; }
     if(playSubTab==='expedition'){ renderExpeditionSubTab(body); placePlayFullHud(); return; }
     { const fresh = playSubTab === 'sandbox' && (renderPlay._sub !== 'sandbox' || (typeof currentTabBeforeSwitch !== 'undefined' && currentTabBeforeSwitch !== 'play' && renderPlay._tabSeq !== tabSwitchSeq));
       renderPlay._sub = playSubTab; renderPlay._tabSeq = tabSwitchSeq;
@@ -829,7 +852,6 @@ function liveRefuse(cfg, errs){
   showToast(TX('toast.rankdeck1-refused'), 'error'); renderArenaSubTabIfOpen();
 }
 function liveReportCancel(){ if(liveReportTimer){ clearTimeout(liveReportTimer); liveReportTimer = null; } }
-function liveTableMissing(error){ return !!error && (/does not exist|schema cache|relation/i.test(error.message||'') || error.code==='42P01' || error.code==='PGRST205'); }
 function pzRegisterSave(){ const Z = typeof BramblewoodPuzzle !== 'undefined' ? BramblewoodPuzzle : null; if(Z && !PROGRESS_KEYS.includes(Z.KEY)){ PROGRESS_KEYS.push(Z.KEY); PROGRESS_MERGE_KEYS[Z.KEY] = Z.merge; } }
 function progressPullDecision(o){
   if(!o.hasRow) return 'push';
@@ -838,49 +860,39 @@ function progressPullDecision(o){
   if(o.localScore > o.cloudScore) return 'push';
   return o.cloudAt > o.localAt ? 'pull' : 'push';
 }
+function sf1Prints(d){ const k = {}; PROGRESS_KEYS.forEach(n=>{ k[n] = typeof d[n] === 'string' ? sf1Print(d[n]) : ''; }); return k; }
 async function livePullProgress(){
   if(!sbClient || !cloudUserId) return false;
   if(LiveData.available===false) return true;
   const uid = cloudUserId;
   try{
-    const mark = typeof sf1ProgressMarkOf === 'function' && !progressShrinkOk() ? sf1ProgressMarkOf(uid) : null;
-    if(mark && progressScore(progressSnapshot()) >= mark.score){
-      const { data: head, error: herr } = await sbClient.from('player_progress').select('updated_at').eq('profile_id', uid).maybeSingle();
-      if(herr){ if(liveTableMissing(herr)){ LiveData.available = false; return true; } return false; }
-      if(uid !== cloudUserId) return false;
-      if(head && Date.parse(head.updated_at) === Date.parse(mark.at)){
-        LiveData.available = true; LiveData.cloudProgress = {uid, score: mark.score};
-        const h = snapshotHash(progressSnapshot());
-        if(mark.h && h === mark.h) LiveData.progressPushedHash = h;
-        else if(cloudSyncSettled()) livePushProgress(true); else LiveData.progressPushPending = true;
-        return true;
-      }
-      sf1ProgressMark(null);
-    }
-    const { data, error } = await sbClient.from('player_progress').select('data, updated_at').eq('profile_id', uid).maybeSingle();
+    const { data, error, mark } = await cloudAnswer('progress', uid);
+    LiveData.progressRow = null;
     if(error){ if(liveTableMissing(error)){ LiveData.available = false; return true; } return false; }
     if(uid !== cloudUserId) return false;
+    if(mark && !data){
+      const last = sf1ProgressMarkOf(uid); if(sf1Open(last).some(q=> q.at === mark.at)) sf1ProgressMark(mark);
+      LiveData.available = true; LiveData.cloudProgress = {uid, score: mark.score};
+      const h = snapshotHash(progressSnapshot());
+      if(mark.h && h === mark.h) LiveData.progressPushedHash = h;
+      else if(cloudSyncSettled()) livePushProgress(true); else LiveData.progressPushPending = true;
+      return true;
+    }
     LiveData.available = true;
     const localAt = Number(localStorage.getItem(PROGRESS_LOCAL_AT_KEY)||0);
     const hasRow = !!(data && data.data), cloudScore = hasRow ? progressScore(data.data) : 0, localScore = progressScore(progressSnapshot());
     LiveData.cloudProgress = {uid, score: cloudScore};
     const decision = progressPullDecision({hasRow, cloudAt: hasRow ? Date.parse(data.updated_at) || 0 : 0, localAt, cloudScore, localScore, shrinkOk: progressShrinkOk()});
     if(decision === 'pull'){
-      Object.entries(data.data).forEach(([k,v])=>{ if(!PROGRESS_KEYS.includes(k) || typeof v!=='string') return; try{
-        v = migrateStoredNodeValue(k, v);
-        const merge = PROGRESS_MERGE_KEYS[k]; localStorage.setItem(k, merge ? merge(localStorage.getItem(k), v) : v); expeditionSaveChanged(k); }catch(e){} });
-      try{ myDiscoveredCardIds = new Set(JSON.parse(localStorage.getItem(DISCOVERED_KEY)||'[]')); }catch(e){}
-      mySeenCardIds = null;
-      try{ reloadCardSockets(); myMateria = JSON.parse(localStorage.getItem('bramblewood_materia_v1')||'null'); invalidateCardDefs(); }catch(e){}
-      try{ codexReloadSticky(); }catch(e){}
-      try{ cos2Boot(); }catch(e){}
-      LiveData.progressPushedHash = progressUnionCloud(data.data) ? null : snapshotHash(progressSnapshot());
-      if(typeof sf1ProgressMark === 'function'){ sf1ProgressMark(uid, data.updated_at, cloudScore, LiveData.progressPushedHash || ''); LiveData.progressCloudBlob = {uid, at: data.updated_at, data: data.data}; }
+      const there = sf1Now(data.data); progressUnionCloud(there); const last = sf1ProgressMarkOf(uid, true), {stuck} = sf1Merge(there, last, sf1Known(sf1Last(last, data.data), cloudScore, localScore), false); progressReload();
+      const snap = progressSnapshot(), k = Object.assign(sf1Prints(data.data), stuck), d = sf1ProgressDelta(k, snap);
+      LiveData.progressPushedHash = Object.keys(d.set).length || d.unset.length ? null : snapshotHash(snap);
+      sf1ProgressMark({uid, at: data.updated_at, score: cloudScore, h: LiveData.progressPushedHash || '', k, x: sf1Foreign(data.data), w: sf1Saves(data.data)});
       try{ localStorage.setItem(PROGRESS_LOCAL_AT_KEY, String(Date.parse(data.updated_at))); }catch(e){}
       if(typeof performance !== 'undefined' && performance.now() < 30000) mapResumeTried = false;
       try{ netRedraw(); }catch(e){}
-    } else if(cloudSyncSettled()) livePushProgress(true);
-    else LiveData.progressPushPending = true;
+    } else { if(hasRow) LiveData.progressRow = {uid, data: data.data, updated_at: data.updated_at};
+      if(cloudSyncSettled()) livePushProgress(true); else LiveData.progressPushPending = true; }
     return true;
   }catch(e){ return false; }
 } function stackLater(){ if(stackQueued) return; stackQueued = setTimeout(()=>{ stackQueued = 0; stackSync(); }, 60); }
@@ -999,7 +1011,7 @@ function endlessDungeon(cfg){
     const boss = f % 10 === 0, deck = th ? Object.assign({}, (boss && th.bossDeck) || th.deck) : Object.assign({}, cfg.deck, boss ? cfg.bossAdds : {});
     const thRules = th ? ((boss && th.bossRules) || th.rules) : null;
     nodes.push({key:fk(f), kind: boss ? 'miniboss' : 'skirmish', name: boss ? `${cfg.bossName}, floor ${f}` : `${th ? th.name : cfg.name}, floor ${f}`,
-      icon: boss ? cfg.bossIcon : (th ? th.icon : cfg.icon), deck, hqHp: Math.round((cfg.baseHq||40) + f*3 + (boss ? 20 : 0)), floor: f, code: `${cfg.mapNumber}-${cfg.code}-${f}`,
+      icon: boss ? cfg.bossIcon : (th ? th.icon : cfg.icon), deck, hqHp: Math.round((cfg.baseHq||40) + f*3 + (boss ? 20 : 0)), floor: f, code: `${cfg.codeNo || cfg.mapNumber}-${cfg.code}-${f}`,
       ...(th ? {theme: th.key} : {}), ...(thRules ? {rules: Object.assign({}, thRules)} : {}), dungeonId: cfg.id,
       flavor: boss ? cfg.bossFlavor : cfg.flavor, requires: f === 1 ? [] : [fk(f-1)],
       rewards:{first:{gold: 15 + f*3 + (boss ? 40 : 0), dust: 4 + f + (boss ? 20 : 0)}},
@@ -1169,29 +1181,6 @@ function mapDockMount(map, body, mainEl, trailOn, fogShown, visibleFlags){
   nav3Coins();
 }
 function liveRaidDefs(){ return allRaidDefs().filter(d=> d.live!==false); }
-function net1RaidSince(cur, inst, now){
-  if(!cur || cur.inst !== inst || !cur.full || !(now - cur.full < NET1_RAID_FULL_MS) || !(cur.maxAt > 0) || !Array.isArray(cur.rows)) return '';
-  return new Date(Math.floor((cur.maxAt - NET1_RAID_OVERLAP_MS) / 60e3) * 60e3).toISOString();
-}
-async function checkRaidFalls(){
-  try{ if(typeof sbClient === 'undefined' || !sbClient || LiveData.available === false) return;
-    const live = liveRaidDefs(); if(!live.length) return; const hardest = live[live.length - 1];
-    const flags = loadDialogueFlags();
-    for(const def of live){ const cycle = RaidM.cycleOf(Date.now()), inst = myRaidInstance(def, cycle);
-      await liveRefreshRaidParts(def.id, cycle);
-      const st = currentRaidStateFor(def); if(!st.defeated) continue;
-      const key = 'raidFall:' + def.id + ':' + cycle + (st.gen ? ':g' + st.gen : '') + (inst > 1 ? ':i' + inst : ''); if(flags[key]) continue;
-      setDialogueFlag(key, true);
-      const rows = ((liveRaidParts[def.id + ':' + cycle] || {}).rows || []).slice().sort((a, b)=> (b.at||0) - (a.at||0)), last = rows[0];
-      const fresh = last && Date.now() - (last.at||0) < 10*60*1000;
-      showToast(TX('toast.has-fallen', {name: def.name, v2: last && last.name ? ` The last blow: ${last.name}.` : ''}), 'ok');
-      if(fresh && def === hardest){ grantCurrency('dust', econPay('raids', 'dust', 5)); grantCurrency('gold', econPay('raids', 'gold', 4));   setTimeout(()=> showToast(TX('toast.for-being-there-when-it-fell'), 'ok'), 2600); }
-    } }catch(e){}
-}
-function net1WorldCheck(){
-  if(typeof document !== 'undefined' && document.hidden && Date.now() - net1WorldCheckAt < 9*60*1000) return;
-  net1WorldCheckAt = Date.now(); checkRaidFalls(); checkWorldEvents();
-}
 function raidBossRowPlays(m, events){
   if(!m || !m.raidFull || m.over || !m.raidBossRowDecks || !m.engine || !m.engine.legalReserveSlots) return [];
   const E = m.engine, P2 = m.players[2], defs = getCardDefs(), out = [];
@@ -2579,10 +2568,11 @@ function holoClass(d){
 }
 function packPoolOf(d){ const src = cardSourceOf(d); if(src.kind==='pack' && !isBasicPackSource(src)) return parseInt(src.tier, 10) || 1; return basicPackTierOf(d); }
 function loadFactionPacks(){ const out = {}; try{ const o = JSON.parse(localStorage.getItem(FACTION_PACKS_KEY) || '{}'); Object.keys(FACTION_PACKS).forEach(k=> out[k] = Math.max(0, (o[k]|0))); }catch(e){ Object.keys(FACTION_PACKS).forEach(k=> out[k] = 0); } return out; }
+function stashedPacks(){ return Object.values(loadFactionPacks()).some(k=> k > 0) || Object.values(loadFreePacks()).some(k=> (k|0) > 0); }
 function openStashedPacks(){
   const names = [], defs = getCardDefs(); let n = 0;
-  const fpInv = loadFactionPacks(), had = Object.values(fpInv).some(k=> k > 0) || Object.values(loadFreePacks()).some(k=> (k|0) > 0);
-  if(!had) return 0;
+  const fpInv = loadFactionPacks();
+  if(!stashedPacks()) return 0;
   Object.keys(fpInv).forEach(id=>{ let k = fpInv[id]|0; while(k > 0){ const c = creditFactionPack(id); if(!c) break; k--; n++; c.o.results.forEach(r=> names.push(r.id)); } fpInv[id] = k; });
   saveFactionPacks(fpInv);
   const frInv = loadFreePacks();

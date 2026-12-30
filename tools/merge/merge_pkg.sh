@@ -3,7 +3,7 @@
 #   bash tools/merge/merge_pkg.sh <branch>        merge, auto-resolve the known files, rebuild, commit
 #   MERGE_TITLE="package XX (what)" COMMIT_TRAILER="<attribution lines>" bash tools/merge/merge_pkg.sh <branch>
 # Known files:
-#   generated (take ours, the rebuild regenerates them): index.html, version.json, assets/lang/*.js, docs/game-texts.xlsx, docs/dialogues-*.xlsx
+#   generated (take ours, the rebuild regenerates them): index.html, version.json, sw.js, assets/lang/*.js, docs/game-texts.xlsx, docs/dialogues-*.xlsx
 #   regenerated (2026-11-11, TOOLS1): docs/code-map.md, docs/guides/arena-app-index.md, by `python3 tools/code_map.py` once the rest is merged
 #   translation packs (3-way by key): lang/*.json, lang/ui/*.json
 #   card data: canonical/cards.json, 3-way per card and per field (tools/merge/merge_cards.py)
@@ -33,7 +33,7 @@ if ((conflicted)); then
   while IFS= read -r f; do
     case "$f" in
       docs/code-map.md|docs/guides/arena-app-index.md) regen=1; continue ;; # both come from tools/code_map.py: rewritten below, after the sources are settled
-      index.html|version.json|tests/lib/built-order.json|assets/lang/*.js|docs/game-texts.xlsx|docs/dialogues-*.xlsx) git checkout --ours -- "$f" ;;
+      index.html|version.json|sw.js|tests/lib/built-order.json|assets/lang/*.js|docs/game-texts.xlsx|docs/dialogues-*.xlsx) git checkout --ours -- "$f" ;;
       assets/js/*.js|page[0-9]*.css) git rm -q --cached -- "$f" 2>/dev/null; rm -f -- "$f"; continue ;; # 2026-12-05 (coordinator, PERF1205d): content-hashed build output; the rebuild below writes the right one and `git add -A` stages it
       lang/*.json|lang/ui/*.json) python3 tools/merge/merge_lang.py "$f" >/dev/null ;;
       docs/CHANGELOG.md|tests/run-all.sh) python3 tools/merge/union.py "$f" >/dev/null ;;

@@ -32,13 +32,14 @@ function fakeDb(tables, opts){
   opts = opts || {}; const log = [];
   const from = table=>{ const st = {table, f: []};
     const api = { select(c){ st.op = 'select'; st.cols = c; return api; }, in(k, v){ st.f.push(['in', k, v]); return api; }, eq(k, v){ st.f.push(['eq', k, v]); return api; },
-      gt(k, v){ st.f.push(['gt', k, v]); return api; }, maybeSingle(){ st.single = true; return api; }, then(res, rej){ return go().then(res, rej); } };
+      gt(k, v){ st.f.push(['gt', k, v]); return api; }, maybeSingle(){ st.single = true; return api; }, order(k){ st.order = k; return api; }, then(res, rej){ return go().then(res, rej); } };
     async function go(){
       await sleep(opts.delay != null ? opts.delay : 2);
       const e = {table, op: st.op, cols: st.cols, f: st.f}; log.push(e);
       const err = opts.fail && opts.fail(e); if(err) return {data: null, error: err};
       let rows = (tables[table] || []).slice();
       st.f.forEach(([op, k, v])=>{ rows = rows.filter(r=> op === 'in' ? v.includes(r[k]) : op === 'eq' ? r[k] === v : r[k] > v); });
+      if(st.order) rows.sort((a, b)=> a[st.order] < b[st.order] ? -1 : 1);
       if(opts.cap) rows = rows.slice(0, opts.cap); // PostgREST's page (max rows 1000)
       const cols = String(st.cols || '*').split(',').map(s=> s.trim());
       if(cols[0] !== '*') rows = rows.map(r=>{ const o = {}; cols.forEach(c=> o[c] = r[c] === undefined ? null : r[c]); return o; });
@@ -74,7 +75,7 @@ function fakeDb(tables, opts){
   // the poll: three timers at once send one request; its columns leave the snapshot out
   const pdb = fakeDb({card_overrides: table});
   const pctx = {sbClient: pdb, document: {hidden: false}, Date, Array, Object, String, JSON, cloudOverridesSince: '2026-11-01T00:00:00Z', cloudCardAdmin: true, NET1_OVR_POLL_PLAYER_MS: 300000,
-    net1OvrCacheWrite(){}, applyCloudCfgRow(){}, CARD_ID_RENAMED: {}, cloudOverrideIds: new Set(), liveDeletes: {}, liveTombstones: {}, liveCards: {}, cloudCardData: r=> r.data, onCardsChanged(){}, currentTab: 'home'};
+    net1OvrCacheWrite(){}, applyOverrideRow: ()=> 'card', ovrListed: true, onCardsChanged(){}, currentTab: 'home'};
   if(run('var net1OvrPolledAt = 0;\n' + between('const NET1_OVR_COLS', ';') + '\n' + (lineOf('const SAVEFAST1_OVR_GAP_MS') || '') + '\n' + fnSrc('net1OvrSnaps') + '\n' + fnSrc('pollCloudOverrides') + '\nthis.poll = pollCloudOverrides;', pctx)){
     await Promise.all([pctx.poll(), pctx.poll(), pctx.poll()]);
     const polls = pdb.log.filter(e=> e.f.some(f=> f[0] === 'gt'));
@@ -121,15 +122,15 @@ function world(opts){
   const sameTs = (a, b)=> Date.parse(a) === Date.parse(b);
   const q = ()=>{ const st = {f: {}};
     const api = {
-      select(c){ if(st.op === 'update') st.ret = c; else { st.op = 'select'; st.cols = c; } return api; }, eq(k, v){ st.f[k] = v; return api; },
+      select(c){ if(st.op === 'update') st.ret = c; else { st.op = 'select'; st.cols = c; } return api; }, eq(k, v){ st.f[k] = v; return api; }, neq(k, v){ st.not = v; return api; },
       maybeSingle(){ return api; }, upsert(r){ st.op = 'upsert'; st.row = r; return api; }, update(r){ st.op = 'update'; st.row = r; return api; },
       then(res, rej){ return go().then(res, rej); } };
     async function go(){
       await sleep(opts.delay || 3);
-      const e = {op: st.op, cols: st.cols}; log.push(e);
+      const e = {op: st.op, cols: st.cols, not: st.not}; log.push(e);
       if(st.op === 'select'){
         if(opts.failRead) return {data: null, error: {message: 'network down', code: ''}};
-        const r = srv.row; if(!r) return {data: null, error: null};
+        const r = srv.row; if(!r || (st.not && sameTs(r.updated_at, st.not))) return {data: null, error: null};
         if(st.cols === 'updated_at') return {data: {updated_at: r.updated_at}, error: null};
         if(st.cols === 'data, updated_at') return {data: clone(r), error: null};
         const out = {}; st.cols.split(',').forEach(c=>{ const m = /^(\w+):data->>(\w+)$/.exec(c.trim()); if(m) out[m[1]] = r.data[m[2]] == null ? null : r.data[m[2]]; }); return {data: out, error: null};
@@ -159,11 +160,12 @@ function world(opts){
   const code = between('const PROGRESS_KEYS = [', 'const PROGRESS_LOCAL_AT_KEY').replace(/^const /gm, 'var ') + `\nvar PROGRESS_LOCAL_AT_KEY = 'bramblewood_progress_local_at';\n`
     + ['progressSnapshot', 'snapshotHash'].map(fnSrc).join('\n') + '\n' + between('// SAVE_GUARD_UI12:BEGIN', '// SAVE_GUARD_UI12:END') + '\n' + between('// SAVEFAST1_PROGRESS:BEGIN', '// SAVEFAST1_PROGRESS:END')
     + `\nvar PROGRESS_SHRINK_OK_KEY = 'bw_progress_shrink_ok';\n` + ['progressShrinkOk', 'rpcMissing', 'livePullProgress', 'livePushProgress'].map(fnSrc).join('\n')
+    + '\nvar cloudCopiesColumn = null, cloudOwnProfileRead = null;\n' + between('// CLOUD_READS:BEGIN', '// CLOUD_READS:END')
     + '\nthis.$ = {progressScore, livePullProgress, livePushProgress, mark: typeof sf1ProgressMarkOf === "function" ? sf1ProgressMarkOf : ()=> null, patchMissing: ()=> typeof sf1PatchMissing !== "undefined" && sf1PatchMissing};';
   run(code, ctx);
   return {ctx, ls, srv, log, $: ctx.$ || {}};
 }
-const ops = w=> w.log.map(e=> e.op === 'select' ? 'select(' + (e.cols === 'updated_at' || e.cols === 'data, updated_at' ? e.cols : 'merge-keys') + ')' : e.op + (e.cond ? '(cond)' : '')).join(' ');
+const ops = w=> w.log.map(e=> e.op === 'select' ? (e.not ? 'if moved: ' : '') + 'select(' + (e.cols === 'updated_at' || e.cols === 'data, updated_at' ? e.cols : 'merge-keys') + ')' : e.op + (e.cond ? '(cond)' : '')).join(' ');
 const BIG = {bramblewood_conquest_progress_v1: cq(6), bramblewood_arena_seen: JSON.stringify(Array.from({length: 400}, (_, i)=> 'card-' + i)),
   bramblewood_recent_opponents_v1: JSON.stringify(Array.from({length: 200}, (_, i)=> ({n: 'opp' + i}))), bramblewood_player_xp_v1: JSON.stringify({xp: 500}), bramblewood_quests_v1: '{"q":1}'};
 {
@@ -176,60 +178,57 @@ const BIG = {bramblewood_conquest_progress_v1: cq(6), bramblewood_arena_seen: JS
   w.log.length = 0; w.ls.setItem('bramblewood_quests_v1', '{"q":2}'); w.ls.setItem('bramblewood_player_xp_v1', JSON.stringify({xp: 600}));
   w.$.livePushProgress(false); await sleep(40);
   const r1 = w.log[0] || {};
-  ok(w.log.length === 1 && r1.op === 'rpc:progress_patch_v2' && r1.set.sort().join() === 'bramblewood_player_xp_v1,bramblewood_quests_v1', '3b. a push is one request with only the changed keys (' + ops(w) + ' ' + (r1.set || []).join() + ')');
+  ok(w.log.length === 1 && r1.op === 'rpc:progress_patch_v2' && r1.set.sort().join() === 'bramblewood_player_xp_v1,bramblewood_quests_v1,bw_saves_v1', '3b. a push is one request with only the changed keys (' + ops(w) + ' ' + (r1.set || []).join() + ')');
   ok(r1.bytes < JSON.stringify(BIG).length / 4, `3b. the request carries ${r1.bytes} bytes of a ${JSON.stringify(BIG).length}-byte blob`);
   ok(srv.row.data.bramblewood_quests_v1 === '{"q":2}' && srv.row.data.bramblewood_arena_seen === BIG.bramblewood_arena_seen && Date.parse(w.$.mark('u1').at) === Date.parse(srv.row.updated_at), '3b. the cloud holds the whole new blob; the mark moved with it');
   // c. a reload, nothing changed: updated_at only, nothing sent
-  w = world({ls, srv}); ok(await w.$.livePullProgress() === true && ops(w) === 'select(updated_at)', '3c. a reload reads only updated_at (' + ops(w) + ')');
+  w = world({ls, srv}); ok(await w.$.livePullProgress() === true && ops(w) === 'if moved: select(data, updated_at)' && w.log[0].not === w.$.mark('u1').at, '3c. a reload asks for the blob only if it moved: no row comes back (' + ops(w) + ')');
   await sleep(30); ok(w.log.length === 1 && w.ctx.LiveData.progressPushedHash, '3c. an unchanged blob is not sent again');
-  // d. a reload with a change made offline: one conditional write of the whole blob (this page has no copy of the cloud's blob)
+  // d. a reload with a change made offline: one conditional patch of the changed key (2026-12-31, OPT2: the mark knows every key's print; before, the whole blob went up)
   ls.setItem('bramblewood_quests_v1', '{"q":3}'); w = world({ls, srv}); await w.$.livePullProgress(); await sleep(40);
-  ok(ops(w) === 'select(updated_at) update(cond)' && srv.row.data.bramblewood_quests_v1 === '{"q":3}', '3d. a change made since: read updated_at, then one conditional write (' + ops(w) + ')');
+  ok(ops(w) === 'if moved: select(data, updated_at) rpc:progress_patch_v2' && w.log[1].set.join() === 'bramblewood_quests_v1,bw_saves_v1' && w.log[1].bytes < 400 && srv.row.data.bramblewood_quests_v1 === '{"q":3}', '3d. a change made since: one read that brings nothing back, then only the changed key goes up (' + ops(w) + ')');
   // e. another device wrote meanwhile: no write lands on the moved row; the full path keeps the other device's seen cards
   srv.row = {data: Object.assign(clone(srv.row.data), {bramblewood_arena_seen: JSON.stringify(JSON.parse(BIG.bramblewood_arena_seen).concat(['phone-card']))}), updated_at: '2026-12-16T09:00:00.123456+00:00'};
   ls.setItem('bramblewood_arena_seen', JSON.stringify(JSON.parse(BIG.bramblewood_arena_seen).concat(['desk-card'])));
   w.log.length = 0; w.$.livePushProgress(false); await sleep(60);
   const seen = new Set(JSON.parse(srv.row.data.bramblewood_arena_seen));
-  ok(/^(update\(cond\)|rpc:progress_patch_v2) select\(merge-keys\) upsert/.test(ops(w)) && seen.has('phone-card') && seen.has('desk-card'), '3e. a row moved by another device: the conditional write matches nothing, then read-merge-write keeps both (' + ops(w) + ')');
+  ok(ops(w) === 'rpc:progress_patch_v2 select(data, updated_at) rpc:progress_patch_v2' && seen.has('phone-card') && seen.has('desk-card'), '3e. a row moved by another device: the conditional write matches nothing, then read-merge-write keeps both (' + ops(w) + ')');
   ok(new Set(JSON.parse(ls.getItem('bramblewood_arena_seen'))).has('phone-card'), '3e. and this device gains the other\'s entry');
   // f. the other device is richer; this one reloads: the row moved, so the whole blob is read and the richer cloud wins
   srv.row = {data: Object.assign(clone(srv.row.data), {bramblewood_conquest_progress_v1: cq(9)}), updated_at: '2026-12-16T10:00:00.000001+00:00'};
   w = world({ls, srv}); await w.$.livePullProgress();
-  ok(ops(w) === 'select(updated_at) select(data, updated_at)' && JSON.parse(ls.getItem('bramblewood_conquest_progress_v1')).completed.length === 9, '3f. a moved row: the whole blob is read and the richer cloud is loaded (' + ops(w) + ')');
+  ok(ops(w) === 'if moved: select(data, updated_at)' && JSON.parse(ls.getItem('bramblewood_conquest_progress_v1')).completed.length === 9, '3f. a moved row: that one request brings the whole blob and the richer cloud is loaded (' + ops(w) + ')');
 }
 {
   // g. the save guard: this device holds less than the mark (a wiped or rolled-back save): the blob is read and pulled, never pushed over
   const ls = fakeStorage(), srv = {row: {data: clone(BIG), updated_at: '2026-12-10T01:02:03.456789+00:00'}};
   let w = world({ls, srv}); await w.$.livePullProgress(); await sleep(20);
   ls.setItem('bramblewood_conquest_progress_v1', cq(1)); w = world({ls, srv}); await w.$.livePullProgress(); await sleep(40);
-  ok(ops(w).startsWith('select(updated_at)') === false && ops(w).startsWith('select(data, updated_at)') && JSON.parse(ls.getItem('bramblewood_conquest_progress_v1')).completed.length === 6 && !w.log.some(e=> e.op !== 'select'),
+  ok(ops(w).startsWith('select(data, updated_at)') && JSON.parse(ls.getItem('bramblewood_conquest_progress_v1')).completed.length === 6 && !w.log.some(e=> e.op !== 'select'),
     '3g. less here than the mark: the whole blob is read and pulled; nothing goes up (' + ops(w) + ')');
   // h. a lower score than the cloud's never goes up, mark or not
   ls.setItem('bramblewood_conquest_progress_v1', cq(2)); w.log.length = 0; w.$.livePushProgress(true); await sleep(30);
   ok(!w.log.some(e=> e.op === 'update' || e.op === 'upsert' || /^rpc/.test(e.op)) && JSON.parse(srv.row.data.bramblewood_conquest_progress_v1).completed.length === 6, '3h. an emptier blob is never sent (' + ops(w) + ')');
   // i. an admin reset (the shrink marker) goes the full way and clears the mark
   ls.setItem('bramblewood_conquest_progress_v1', cq(2)); ls.setItem('bw_progress_shrink_ok', '1'); w.log.length = 0; w.$.livePushProgress(true); await sleep(40); // (3h's refusal pulled the richer cloud back: the smaller save is set again)
-  ok(/select\(merge-keys\) upsert/.test(ops(w)) && JSON.parse(srv.row.data.bramblewood_conquest_progress_v1).completed.length === 2 && !w.$.mark('u1') && !ls.getItem('bw_progress_shrink_ok'), '3i. an admin reset: read-merge-write with the marker, the mark is cleared (' + ops(w) + ')');
+  ok(ops(w) === 'select(data, updated_at) upsert' && JSON.parse(srv.row.data.bramblewood_conquest_progress_v1).completed.length === 2 && !w.$.mark('u1') && !ls.getItem('bw_progress_shrink_ok'), '3i. an admin reset: read-merge-write with the marker, the mark is cleared (' + ops(w) + ')');
   // j. a failed updated_at read: the account stays unsettled, nothing is written
   const ls2 = fakeStorage(); let w2 = world({ls: ls2, srv: {row: {data: clone(BIG), updated_at: '2026-12-10T01:02:03.456789+00:00'}}}); await w2.$.livePullProgress();
   w2 = world({ls: ls2, srv: w2.srv, failRead: true}); ok(await w2.$.livePullProgress() === false && w2.log.every(e=> e.op === 'select'), '3j. a failed read: false (retried), nothing written');
 }
 {
-  // k. before progress_patch_v2 is applied: the first push learns it is missing, sends the whole blob conditionally; later pushes go straight there
+  // k. before progress_patch_v2 is applied: the first push learns it is missing, reads the row and sends the whole blob conditionally (with the keys only a newer build knows)
   const ls = fakeStorage(), srv = {row: {data: clone(BIG), updated_at: '2026-12-10T01:02:03.456789+00:00'}};
   const w = world({ls, srv, noPatch: true}); await w.$.livePullProgress();
   w.log.length = 0; ls.setItem('bramblewood_quests_v1', '{"q":5}'); w.$.livePushProgress(false); await sleep(40);
-  ok(ops(w) === 'rpc:progress_patch_v2 update(cond)' && srv.row.data.bramblewood_quests_v1 === '{"q":5}' && w.$.patchMissing(), '3k. no progress_patch_v2 yet: the whole blob goes as one conditional write (' + ops(w) + ')');
+  ok(ops(w) === 'rpc:progress_patch_v2 select(data, updated_at) update(cond)' && srv.row.data.bramblewood_quests_v1 === '{"q":5}' && w.$.patchMissing(), '3k. no progress_patch_v2 yet: the whole blob goes as one conditional write (' + ops(w) + ')');
   w.log.length = 0; ls.setItem('bramblewood_quests_v1', '{"q":6}'); w.$.livePushProgress(false); await sleep(40);
-  ok(ops(w) === 'update(cond)' && srv.row.data.bramblewood_quests_v1 === '{"q":6}', '3k. the next push goes straight to the conditional write (' + ops(w) + ')');
-  // m. an odd answer from the server (a test double's [] for any rpc, a client without update()): the save still goes, by the full path
+  ok(ops(w) === 'select(data, updated_at) update(cond)' && srv.row.data.bramblewood_quests_v1 === '{"q":6}', '3k. the next push does not ask for it again (' + ops(w) + ')');
+  // m. an odd answer from the server (a test double's [] for any rpc): the row is read to see
   { const ls2 = fakeStorage(), srv2 = {row: {data: clone(BIG), updated_at: '2026-12-10T01:02:03.456789+00:00'}}; const w4 = world({ls: ls2, srv: srv2}); await w4.$.livePullProgress();
     const rpc0 = w4.ctx.sbClient.rpc; w4.ctx.sbClient.rpc = async (...a)=>{ await rpc0(...a).catch(()=>{}); return {data: [], error: null}; };
     w4.log.length = 0; ls2.setItem('bramblewood_quests_v1', '{"q":7}'); w4.$.livePushProgress(false); await sleep(60);
-    ok(/select\(merge-keys\) upsert/.test(ops(w4)) && srv2.row.data.bramblewood_quests_v1 === '{"q":7}', '3m. an odd rpc answer: the save still lands by the full path (' + ops(w4) + ')');
-    const from0 = w4.ctx.sbClient.from; w4.ctx.sbClient.from = t=>{ const q0 = from0(t); delete q0.update; return q0; }; w4.ctx.LiveData.progressCloudBlob = null;
-    w4.log.length = 0; ls2.setItem('bramblewood_quests_v1', '{"q":8}'); w4.$.livePushProgress(false); await sleep(60);
-    ok(/select\(merge-keys\) upsert/.test(ops(w4)) && srv2.row.data.bramblewood_quests_v1 === '{"q":8}', '3m. a client without update(): the save still lands by the full path (' + ops(w4) + ')'); }
+    ok(ops(w4) === 'rpc:progress_patch_v2 select(data, updated_at)' && w4.ctx.LiveData.progressPushedHash && srv2.row.data.bramblewood_quests_v1 === '{"q":7}', '3m. an odd rpc answer: the row is read, the save is in it, nothing is sent twice (' + ops(w4) + ')'); }
   // l. a brand-new account (no cloud row): no mark, the plain upsert as before, then marked
   const w3 = world({local: {bramblewood_quests_v1: '{"q":1}'}}); await w3.$.livePullProgress(); await sleep(40);
   ok(/select\(data, updated_at\).*upsert/.test(ops(w3)) && w3.srv.row && w3.$.mark('u1'), '3l. a new account: the blob goes up with the plain upsert and is then marked (' + ops(w3) + ')');
@@ -242,13 +241,13 @@ ok(!/sf1ProgressMark|bw_progress_cloud_v1/.test(between('const PROGRESS_KEYS = [
   const mk = (tbl, opts)=>{ const db = fakeDb({player_card_unlocks: tbl || rows}, opts), ls = fakeStorage(); const sent = new Map();
     const ctx = {sbClient: db, cloudUserId: 'u1', localStorage: ls, SYNC2_BASE_KEY: 'bramblewood_sync2_copy_base_v1', Set, Array, Object, JSON,
       copiesOtherTab: ()=> false, copyModelOn: ()=> true, cloudApplyCopyLevels: ()=> false, saveCardLevels(){}, net1CardSent: ()=> sent, net1CardRowKey: r=> String(r.level), sync2BaseRead: ()=> ({}), sync2BaseHold(){}};
-    run(fnSrc('sync2BeforePush') + '\nthis.read = sync2BeforePush;', ctx); return {db, ctx, sent}; };
+    run(fnSrc('cloudCardRows') + '\n' + fnSrc('sync2BeforePush') + '\nthis.read = sync2BeforePush;', ctx); return {db, ctx, sent}; };
   let t = mk(); ok(await t.ctx.read(rows.map(r=> r.card_id)) === true && t.db.log.length === 1 && t.sent.size === 250, '4. 250 cards: one read of the account (' + t.db.log.length + ' requests)');
   t = mk(); await t.ctx.read(['c1', 'c2', 'c300']); ok(t.db.log.length === 1 && t.db.log[0].f.some(f=> f[0] === 'in') && t.sent.size === 2, '4. a few cards: one read of just those');
   t = mk(); await t.ctx.read(rows.slice(0, 150).map(r=> r.card_id)); ok(t.sent.size === 150, '4. the account read keeps only the asked cards');
-  // review 12-16: PostgREST answers 1000 rows at most; a full page means rows may be missing, so the 100-card chunks run instead
+  // review 12-16: PostgREST answers 1000 rows at most; a full page means rows may be missing: the next page is read (2026-12-31, OPT2; it was 100-card chunks)
   const big = Array.from({length: 1200}, (_, i)=> ({profile_id: 'u1', card_id: 'b' + i, level: 1, copies: []})), want = big.slice(1000, 1150).map(r=> r.card_id);
-  t = mk(big, {cap: 1000}); ok(await t.ctx.read(want) === true && t.db.log.length === 3 && t.sent.size === 150, '4. 1000 rows back (a full page): the 100-card chunks find all 150 asked cards (' + t.db.log.length + ' requests, ' + t.sent.size + ' found)');
+  t = mk(big, {cap: 1000}); ok(await t.ctx.read(want) === true && t.db.log.length === 2 && t.sent.size === 150, '4. 1000 rows back (a full page): the next page has the 150 asked cards (' + t.db.log.length + ' requests, ' + t.sent.size + ' found)');
 }
 
 // ======================================================================= 5. no tap waits on a save
@@ -257,7 +256,7 @@ ok(!/sf1ProgressMark|bw_progress_cloud_v1/.test(between('const PROGRESS_KEYS = [
   const m = {resultDecided: true, resultDecidedAt: Date.now(), rewardRecorded: true, fightReward: {local: {gold: 10}, settled: false}};
   ok(S.settled && S.settled(m) === true && S.pending(m) === false, '5. the results\' buttons and Quit open on the local record while the server\'s share is out');
   ok(S.settled && S.settled({resultDecided: true, rewardRecorded: false}) === false, '5. they still wait for the local record (ED #9: one result per match)');
-  ok(/fr\.settled = true; fr\.by = 'browser'/.test(fnSrc('fightRewardPayLocal')) && /if\(fr\.settled\) return;/.test(fnSrc('settleFightReward')) && /setTimeout\(\(\)=>\{ try\{ fightRewardPayLocal\(m\)/.test(fnSrc('fightRewardBegin')),
+  ok(/fr\.settled = true; fr\.by = 'browser'/.test(fnSrc('fightRewardPayLocal')) && /if\(!fr \|\| fr\.settled\) return;/.test(fnSrc('settleFightReward')) && /setTimeout\(\(\)=>\{ try\{ fightRewardPayLocal\(m\)/.test(fnSrc('fightRewardBegin')),
     '5. the server\'s share still pays once (fightReward.settled) and the 10 s safety net stays');
   // the melt / fuse read: a read that never answers gives up the tap after SYNC2_SPEND_WAIT_MS
   const ctx = {sbClient: {}, isSignedIn: ()=> true, cloudSyncSettled: ()=> true, cloudCopiesColumn: true, copyModelReady: true, Promise, setTimeout, sync2BeforePush: ()=> new Promise(()=>{})};

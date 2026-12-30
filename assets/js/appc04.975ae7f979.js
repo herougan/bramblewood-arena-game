@@ -255,6 +255,13 @@ function basicPackTier0(d){ packsetOff = true; try{ return basicPackTierOf(d); }
 function packTierCardIds(t, defs){ defs = defs || getCardDefs(); return Object.keys(defs).filter(id=> basicPackTierOf(defs[id]) === t); }
 function mapIndexOf(mapId){ return (typeof CONQUEST_MAPS!=='undefined' ? CONQUEST_MAPS : []).findIndex(m=>m.id===mapId); }
 function speciesIcon(sp){ return PHYLUM_ICON[speciesPhylum(sp)] || '🧬'; }
+function hofBlocked(d, defs){
+  if(!isHofVariant(d)) return false;
+  if(d.hallOfFame.draft) return true;
+  if(d.hallOfFame.variant==='antique') return !antiqueCheck(d, defs || getCardDefs()).ok;
+  return false;
+}
+function dropOverrideRow(id){ delete ovrOnPage[id]; if(id.startsWith('__cfg:')){ applyCloudCfgRow({id, data: null, deleted: true}); return 'cfg'; } cloudOverrideIds.delete(id); delete liveCards[id]; delete liveDeletes[id]; delete liveTombstones[id]; return 'card'; }
 function persistMapLayouts(){ try{ localStorage.setItem(MAP_LAYOUT_KEY, JSON.stringify(mapLayoutOverrides)); }catch(e){} }
 async function publishMapLayout(mapId){
   const positions = mapLayoutOverrides[mapId] || null;
@@ -868,8 +875,8 @@ function logMatchHistory(m){
   const result = m.winner===1 ? 'win' : (m.winner===2 ? 'loss' : 'draw');
   sbClient.from('match_history').insert({
     profile_id: cloudUserId, mode: m.mode, opponent_label: opponentLabel, result,
-    rounds: m.round, log: (m.log||[]).filter(ev=>ev.type!=='waitTick'),
-  }).then(({error})=>{ if(!error) trimMatchHistory(); }, ()=>{});
+    rounds: m.round, log: (m.log||[]).filter(myPlay).map(ev=> ({type: 'play', side: 'A', defId: ev.defId})),
+  }).then(({error})=>{ if(!error && Math.random() < 0.1) trimMatchHistory(); }, ()=>{});
 }
 async function trimMatchHistory(){
   if(!sbClient || !cloudUserId) return;
@@ -883,7 +890,7 @@ async function trimMatchHistory(){
 async function loadMatchHistory(){
   if(!sbClient || !isSignedIn()){ matchHistoryList = []; return; }
   try{
-    const { data, error } = await sbClient.from('match_history').select('*').eq('profile_id', cloudUserId).order('played_at', {ascending:false}).limit(30);
+    const { data, error } = await sbClient.from('match_history').select('result, log').eq('profile_id', cloudUserId).gte('played_at', MATCH_HISTORY_SINCE).order('played_at', {ascending:false}).limit(30);
     if(error) throw error;
     matchHistoryList = data || []; matchHistoryError = false;
   }catch(e){ matchHistoryList = []; matchHistoryError = true; }
@@ -961,6 +968,7 @@ function openNamePrompt(){
     try{ renderEntranceAuth(); }catch(err){} showToast(TX('toast.welcome-to-the-grove', {name}), 'ok');
     if(nameErr) showToast(TX('toast.name-saved-here-not-online', {err: netErrText(nameErr)}), 'error'); });
 }
+function walletIdle(){ return Promise.race([cloudCurPushInFlight || 0, new Promise(res=> setTimeout(res, 5000))]); }
 function fix3SetSignupPending(uid){ try{ if(uid) localStorage.setItem(FIX3_SIGNUP_PENDING_KEY, String(uid)); else localStorage.removeItem(FIX3_SIGNUP_PENDING_KEY); }catch(e){} }
 async function cloudLinkEmail(email, password){
   if(!sbClient) throw new Error('Cloud sync is not available right now.');
@@ -2076,6 +2084,20 @@ function payRaidAttempt(def, partId, st){
   try{ liveRaidInstance(def, st ? st.cycle : RaidM.cycleOf(Date.now()), true).catch(()=>{}); }catch(e){}
   return c;
 }
+async function checkWorldEvents(){
+  try{ if(typeof sbClient === 'undefined' || !sbClient) return;
+    let last = 0; try{ last = Number(localStorage.getItem(WORLD_EVENTS_SEEN_KEY)) || 0; }catch(e){}
+    let q = sbClient.from('world_events').select('id,kind,title,body,created_at,expires_at').order('id', {ascending:true}).limit(10);
+    q = last ? q.gt('id', last) : q.gt('created_at', new Date(Math.floor((Date.now() - 24*3600*1000) / 3600e3) * 3600e3).toISOString());
+    const { data, error } = await q; if(error || !data) return;
+    let delay = 0;
+    data.forEach(ev=>{ last = Math.max(last, ev.id);
+      if(ev.expires_at && Date.parse(ev.expires_at) < Date.now()) return;
+      const ico = ev.kind === 'gm' ? '📣' : '🌍', txt = `${ico} ${ev.title}${ev.body ? ' ' + ev.body : ''}`;
+      setTimeout(()=>{ try{ showToast(txt, 'ok'); }catch(e){} }, delay); delay += 3200; });
+    try{ localStorage.setItem(WORLD_EVENTS_SEEN_KEY, String(last)); }catch(e){}
+  }catch(e){}
+}
 function currentRaidStateFor(def, now, opts){
   now = now || Date.now(); opts = opts || {};
   const cycle = opts.cycle != null ? opts.cycle : RaidM.cycleOf(now), inst = myRaidInstance(def, cycle);
@@ -2391,6 +2413,7 @@ function tutorialWinLossTitle(m){
   return TX('tutorial.tutorial-complete');
 }
 async function prefetchFightTicket(mode, nodeKey){
+  walletFresh();
   try{
     if(!sbClient || !isSignedIn()) return;
     const key = mode + '|' + (nodeKey||'');
@@ -2403,6 +2426,7 @@ async function prefetchFightTicket(mode, nodeKey){
     fightTickets[key] = {id: row.session_id, seed: Number(row.seed)>>>0, at: Date.now()};
   }catch(e){ delete fightTickets[mode + '|' + (nodeKey||'')]; }
 }
+function fightPayPut(v){ try{ if(Object.keys(v).length) localStorage.setItem(FIGHT_PAY_KEY, JSON.stringify(v)); else localStorage.removeItem(FIGHT_PAY_KEY); }catch(e){} }
 function legacyStatsAt(b, Lstep){ const g = legacyCardGain(b, Lstep), r = v=> v==null ? v : Math.max(v > 0 ? 1 : 0, Math.round(v * (1 + g))); return {attack: r(b.attack), health: r(b.health)}; }
 function bosslvl1Bonus(no){ return bosslvl1StepDust(no >= 1 ? 2 + Math.floor((no - 1) / 10) : 2); }
 function bosslvl1Boss(node){
@@ -5830,6 +5854,12 @@ function metaFx(kind, sel, opts){
   try{ const F = window.SkillFX; if(!F || !F[kind] || reducedMotion()) return;
     setTimeout(()=>{ const el = typeof sel === 'string' ? document.querySelector(sel) : sel; if(el && el.getBoundingClientRect().width) F[kind](el, opts || {}); }, 60);
   }catch(e){}
+}
+function packCardReached(d, reach){
+  if(reach === Infinity) return true;
+  const s = cardSourceOf(d); if(!basicPackTierOf(d) && (s.kind !== 'pack' || Number(s.tier) === 11)) return true;
+  { const f = cardFirstMapList(d), pt = f ? null : basicPackTierOf(d); if(f ? reach < f.n : pt && reach < (PACK_TIER_FROM_MAP[pt] != null ? PACK_TIER_FROM_MAP[pt] : packMapRange(pt)[0])) return false; }
+  return rarityRevealedForPlayer(d.rarity, reach);
 }
 function ui9PackLevelPick(){
   try{ const defs = getCardDefs(), ok = id=> defs[id] && !defs[id].locked && !defs[id].token && getCardLevel(id) < 10;

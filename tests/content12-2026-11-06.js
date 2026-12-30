@@ -20,10 +20,12 @@ ok(plan.cards === 59 && plan.alreadyFolded.length === 9, 'fold plan: 59 rows to 
 const EDITED = new Set(J('docs/balance/content12-cards-2026-11-06.json').rows.map(r=> r.id));
 // 2026-11-18 (TESTFIX): a card edited again after this fold (FOLD5, the redesign OWN-1117-3) carries the later line
 const { redesigned } = require('./lib/redesign.js');
-plan.rows.filter(r=> !EDITED.has(r.id) && !redesigned(r.id, '2026-11-07')).forEach(r=>{ const c = by[r.id];
+// 2026-12-31 (TESTDEBT9): the Ant Hill's summon was re-worded to "Every 2 Turns" after this fold; its own check follows
+plan.rows.filter(r=> !EDITED.has(r.id) && r.id !== 'ant-hill' && !redesigned(r.id, '2026-11-07')).forEach(r=>{ const c = by[r.id];
   ok(c && c.attack === r.now[0] && c.health === r.now[1], `fold: ${r.id} is ${r.now.join('/')} (file ${c && c.attack}/${c && c.health})`);
   const srt = o=> JSON.stringify(Object.keys(o || {}).sort().reduce((m, k)=> (m[k] = o[k], m), {})); // ENG35 (2026-11-07): a fused skill comes back flat, its parts after the other keys
   ok(c && srt(c.effects) === srt(r.effects), `fold: ${r.id} effects`); });
+{ const t = (by['ant-hill'].effects.triggers || [])[0] || {}; ok(by['ant-hill'].health === 22 && t.on === 'perTurn' && t.do === 'spawnCard' && t.defId === 'ant-scout' && t.every === 2, 'Ant Hill 0/22: an Ant Scout every 2 turns'); }
 // 2026-12-03 (BUFF1b, BUFF1-1 a: the owner's weak cards buffed the same way): 2/5 -> 2/6 (use L1 85% -> 93%, docs/balance/buff1-2026-12-03.md)
 ok(by['terrier-pup'].effects.guardian === true && by['terrier-pup'].health === 6, 'Terrier Pup 2/6 Guardian (owner 11-03; BUFF1b +1 Health)');
 // 2026-12-03 (TESTFIX24): SKILLVAR1-1 a (owner 12-01, MAPORDER1-E) re-set both lines (Field Mouse: Plunder 1 {Lumber}; Driftwood Crab: Armor 1 + the On Attacked Lumber trigger)
