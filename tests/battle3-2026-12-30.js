@@ -23,13 +23,14 @@ const done = ()=>{ console.log(`battle3: ${n - fail}/${n} passed`); process.exit
     const mine = face(1), foe = face(2), foeText = describeEffects(bt3Foe(d), null, {terse:true}).join(' | '), own = describeEffects(d, null, {terse:true}).join(' | ');
     const free = Object.keys(D).find(k=> !D[k].cost && !D[k].stoneCost && !D[k].cardType && !D[k].field && D[k].attack > 0);
     m.players[1].lumber = 3; m.players[2].lumber = 1; m.players[1].hand = [{defId: free, uid: 9001}]; const c = e.makeBoardCard(id); c.wait = 0; c.atk += 2; c.slot = 0; m.players[1].row.center = [c]; renderMatchUI(); await new Promise(r=> setTimeout(r, 900));
-    const q = s=> document.querySelector(s), col = s=> getComputedStyle(q(s)).color, up = q('.board-card .stats .atk .amend-up');
+    const q = s=> document.querySelector(s), col = s=> getComputedStyle(q(s)).color, up = q('.board-card .stats .atk .amend-up'), mark = up && getComputedStyle(up, '::after');
     return {mine, foe, foeText, own, free: q('#handStrip .costbadge') ? q('#handStrip .costbadge').textContent : '', zero: costBadgeParts(D[free]).length,
       strip: !!q('#fightRailL'), myL: !!q('#deckWidgetBottom #hudLumberPill'), foeL: q('#deckWidgetTop #hudLumberPillEnemy') && getComputedStyle(q('#fieldResEnemy')).visibility, count: !!q('#deckWidgetBottom .deck-n'),
-      hp: col('.board-card .stats .hp'), up: up && getComputedStyle(up).backgroundColor, prem: [premiereMapOf('diurnal'), premiereMapOf('flying'), premiereMapOf('triggers')]}; })()`);
+      hp: col('.board-card .stats .hp'), up: up && [getComputedStyle(up).color, mark.backgroundColor], prem: [premiereMapOf('diurnal'), premiereMapOf('flying'), premiereMapOf('triggers')]}; })()`);
   ok(!got.strip && got.myL && got.foeL === 'visible' && got.count, 'numbers on the piles, none in the middle ' + JSON.stringify(got));
   ok(got.zero === 0 && !got.free, 'a free card has no cost pip ' + JSON.stringify([got.zero, got.free]));
-  ok(got.hp === 'rgb(141, 230, 109)' && got.up === 'rgb(29, 122, 50)', 'Health green, a raised Attack on the green chip ' + JSON.stringify([got.hp, got.up]));
+  // 2026-12-30 (CARDFACE1-1): a changed number keeps its own colour (coral Attack); a green arrow says it was raised (was: a green chip)
+  ok(got.hp === 'rgb(141, 230, 109)' && String(got.up) === 'rgb(255, 122, 94),rgb(47, 138, 42)', 'Health green, a raised Attack stays coral with the green arrow ' + JSON.stringify([got.hp, got.up]));
   ok(JSON.stringify(got.prem) === '[1,5,2]', 'premiere maps come from the table; triggers Map 2 ' + JSON.stringify(got.prem));
   ok(got.foe.pips === 0 && got.foe.shields === 0 && got.mine.pips > 0 && got.mine.shields === 1, 'Map 0: the enemy shows no pip or shield, your own card does ' + JSON.stringify([got.mine, got.foe]));
   ok(!/Diurnal|Armor|Spawn/.test(got.foeText) && /skill-q-line/.test(got.foeText) && /Diurnal/.test(got.own), 'the enemy\'s text reads "?" ' + got.foeText.slice(0, 200));

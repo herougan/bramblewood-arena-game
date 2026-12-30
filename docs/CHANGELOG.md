@@ -1,3 +1,9 @@
+## 2026-12-31 Package CARDFACE1: the card face, Sword and heart (CARDFACE1-1)
+- **Players:** Attack stands in a sword shape at the lower left (coral rim), Health in a heart at the lower right (green rim), on every card at every size. A number a fight changed keeps its colour; a small green up or red down arrow sits at the shape's shoulder (no more chip). Magic, frost, fire and the other damage types fill the blade in their colour and set their mark on its tip. A building with no Attack shows a grey 0. On a phone's board the digits are about 13 px (were about 9). On a small card the Armor shield moved up, between the two shapes.
+- **Refers to:** (a) Hearthstone, each number has its own shape and corner (from memory) · (b) Never colour alone (WCAG 1.4.1). Read first: `docs/knowledge/card-frame-design.md`.
+- **Code:** one CARDFACE1 block in `arena_template.html` (one SVG picture per shape and state, no filter, no blur); the old number plates and their size rules are gone. Three digits are set smaller (`cfNum`).
+- **Speed (390 px, 4x CPU, best of 4, shared machine):** style + layout of the Codex 198 → 173 ms, of a board of 14 units 168 → 164 ms a render.
+
 ## 2026-12-30 Package PACKHOLD1: Done is held, Next goes on (owner 23:14)
 - **Players:** after a pack, "Next" opens the next one (with "3 to go" under it). "Done" must be held for two thirds of a second while its border fills with gold; it then skips to one page with every card of every pack, the ones still waiting too. A short tap skips nothing. On a phone that page shows three cards in a row (was two).
 - **Fixed:** between two kinds of packs "Done" and "Next pack" did the same thing, so the packs could not be skipped.

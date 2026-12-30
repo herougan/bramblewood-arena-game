@@ -45,7 +45,7 @@ const SHOTS = process.env.CARDSTAT2_SHOTS;
         return {atk: cls('.stats .atk'), hp: cls('.stats .hp'), sh: el.querySelectorAll('.ar-run svg').length, green: el.querySelectorAll('.ar-run svg.amend-up').length, red: el.querySelectorAll('.ar-run svg.amend-down').length}; };
       const hq = document.querySelector('[data-hq="' + (me === 1 ? 'A' : 'B') + '"]');
       const out = {mine: mine.map(read), theirs: theirs.map(read), hq: {green: hq.querySelectorAll('.ar-run svg.amend-up').length, hp: !!hq.querySelector('.stats .hp .amend-down')}, own: D['${aid}'].effects.armor,
-        colour: (document.querySelector('.battlefield .stats .hp .amend-down') && getComputedStyle(document.querySelector('.battlefield .stats .hp .amend-down')).backgroundColor)};
+        colour: (document.querySelector('.battlefield .stats .hp .amend-down') && getComputedStyle(document.querySelector('.battlefield .stats .hp .amend-down'), '::after').backgroundColor)};
       mine[1].hp = mine[1].maxHp; updateCardHpDisplay(mine[1].uid); await new Promise(z=> setTimeout(z, 900)); out.healed = read(mine[1]).hp;
       window.__cs2 = mine; return out; })()`);
     const [buff, hurt, corr] = got.mine, [shell, both] = got.theirs;
@@ -56,7 +56,8 @@ const SHOTS = process.env.CARDSTAT2_SHOTS;
     ok(both.sh === 1 && both.green === 1, 'an added Armor turns the shield green ' + JSON.stringify([both, got.own]));
     ok(corr.sh >= 1 && corr.red === corr.sh, 'Corroded: the shields left are red ' + JSON.stringify(corr));
     ok(got.hq.green === 1 && got.hq.hp, 'bramble: Fortify +2 is a green shield, damaged Health red ' + JSON.stringify(got.hq));
-    ok(got.colour === 'rgb(179, 35, 27)', 'a lowered number sits on the red chip ' + got.colour);
+    // 2026-12-30 (CARDFACE1-1): the number keeps its colour; a red arrow at the heart's shoulder says it is lower (was: a red chip)
+    ok(got.colour === 'rgb(196, 38, 29)', 'a lowered number has the red arrow ' + got.colour);
     await shot('board');
     await pg.evaluate(`openCardDetail(window.__cs2[2].defId, {unit: {}})`).catch(()=>{}); await pg.waitForTimeout(500); await pg.keyboard.press('Escape');
     if(SHOTS){ await pg.evaluate(`(()=>{ const el = document.querySelector('.battlefield .board-card[data-uid="' + window.__cs2[0].uid + '"]'); el.classList.add('cs2-zoom'); })()`);
