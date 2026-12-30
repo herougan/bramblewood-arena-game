@@ -9,9 +9,13 @@ def lab(c):
     h=lambda t: t**(1/3) if t>0.008856 else 7.787*t+16/116
     return (116*h(y)-16, 500*(h(x)-h(y)), 200*(h(y)-h(z)))
 L=[lab(c) for c in rgb]; cache={}
+LAMP={(242,201,76),(255,255,255)} # 2026-12-30: too hot for ground and walls
+OUT=(21,16,10) # the darkest tone is for outlines only
 def near(c):
     if c not in cache:
-        l=lab(c); cache[c]=rgb[min(range(48),key=lambda i:sum((a-b)**2 for a,b in zip(l,L[i])))]
+        l=lab(c); ok=[i for i in range(48) if rgb[i] not in LAMP and (rgb[i]!=OUT or sum(c)<75)]
+        if c[1]>=c[0]-6 and c[1]>c[2]+7 and sum(c)>=75: ok=[i for i in ok if rgb[i][1]>=rgb[i][0]-24 and rgb[i][1]>rgb[i][2]+10] or ok # 2026-12-30: olive shadows stay olive, never brown-grey
+        cache[c]=rgb[min(ok,key=lambda i:sum((a-b)**2 for a,b in zip(l,L[i])))]
     return cache[c]
 def q(im):
     im=im.convert('RGBA'); d=im.load()

@@ -11,8 +11,9 @@ RAMPS = {
   'sea':           '#cfe3dc #8fbcb0 #5f9a98 #3f7a82 #2f5b6b #24404f',
   'stone':         '#d8cdb8 #b3a68f #8f8371 #6b6156 #4d463f #332f2b',
   'roof and fire': '#f2c94c #e8a04a #d9713a #b84a2e #8f3326 #5c231f',
-  'dusk':          '#f6d9a8 #eab58a #c98d86 #9a6f80 #6a5572 #3f3a55',
-  'accent':        '#9fd3e6 #6fb3cc #82c25f #e17564 #b28aef #ffffff',
+  'dusk':          '#f6d9a8 #eab58a',
+  'moss':          '#c0b955 #999d4e #8b9249 #6e7439 #57653e #3e4e35', # 2026-12-30: from the wide plate's own take; they replace the purples and one blue
+  'accent':        '#6fb3cc #82c25f #e17564 #ffffff',
 }
 cols = [c for r in RAMPS.values() for c in r.split()]
 assert len(cols) == 48 and len(set(cols)) == 48
