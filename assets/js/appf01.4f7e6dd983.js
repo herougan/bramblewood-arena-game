@@ -300,7 +300,7 @@ function preloadFightAssets(m){
     const b = c.createBuffer(1, 1, c.sampleRate), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(); } }catch(e){}
 }
 function artPosOf(d){ const v = d && d.artPosY; if(v === undefined || v === null || v === '') return null; const n = Math.round(Number(v)); return Number.isFinite(n) && n !== 50 ? Math.max(0, Math.min(100, n)) : null; }
-function artPosStyle(d){ const n = artPosOf(d); return n === null ? '' : ` style="--apy:${n}; object-position:50% ${n}%"`; }
+function artPosStyle(d){ const n = artPosOf(d); return n === null ? '' : ` data-apy style="--apy:${n}; object-position:50% ${n}%"`; }
 function cardIcoHTML(d, lazy){
   if(d && d.art){
     if(lazy) return `<img class="card-art-img" src="${d.art}"${artPosStyle(d)} alt="${escapeAttr(d.name||'')}" draggable="false" decoding="async" loading="lazy" onerror="bwArtFail(this)"><span class="ico-emoji-fallback" style="display:none">${escapeAttr((d && d.icon) || '❔')}</span>`;
@@ -794,6 +794,7 @@ function energyMax(){ return ENERGY_MAX_BASE + STAMINA_ORDER.reduce((s, w)=> s +
 function saveEnergyState(s){ if(s && s.ui17Inf) return;   try{ localStorage.setItem(ENERGY_KEY, JSON.stringify(s)); }catch(e){} }
 function ui17InfEnergyStored(){ try{ return localStorage.getItem(UI17_INF_ENERGY_KEY) === '1'; }catch(e){ return false; } }
 function refreshEnergyButtons(){ const e = currentEnergy(); document.querySelectorAll('button[data-energy-cost]').forEach(b=>{ const short = e < (+b.dataset.energyCost||0); b.disabled = !!b.dataset.edLocked;   b.classList.toggle('is-energy-short', short); if(short || b.dataset.noKeys) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled'); }); }
+function htmlOnce(el, html){ if(el && el._html !== html){ el._html = html; el.innerHTML = html; } }
 function refreshEnergyHud(){
   const s = settleEnergy();
   const nextMs = msUntilNextEnergyTick();
@@ -804,7 +805,7 @@ function refreshEnergyHud(){
   [['energyPill','energyPillText'], ['energyPillPlay','energyPillPlayText']].forEach(([pillId, textId])=>{
     const pill = document.getElementById(pillId);
     const textEl = document.getElementById(textId);
-    if(textEl && textEl.innerHTML !== html) textEl.innerHTML = html;
+    htmlOnce(textEl, html);
     if(pill) pill.classList.toggle('energy-low', low);
   });  try{ refreshEnergyButtons(); nav3Coins(); }catch(e){}
 }
@@ -2203,6 +2204,8 @@ function wireBattleLogScroll(){
   log.addEventListener('scroll', ()=>{ if(!log.clientHeight || !log.isConnected) return; battleLogPinned = battleLogAtBottom(log); battleLogScrollTop = log.scrollTop; if(battleLogPinned) log._setTop = log.scrollTop; }, {passive:true});
 }
 function sharpBoard(){ return !!(typeof matchState!=='undefined' && matchState && isSlotMatch(matchState)); }
+function ui53Plate(t){ if(!t.classList.contains('card-tile')) return; const b = t.closest('.board-card.has-guard'); if(!b) return;
+  for(const gp of b.children) if(gp.classList.contains('guard-plates')){ const v = t.style.transform || ''; if(gp.style.transform !== v) gp.style.transform = v; return; } }
 function ui32VenomOnly(ev){
   const m = matchState; if(!m || !ev || ev.sweep || (ev.dmg || 0) > 0 || ev.armorBlocked) return 0;
   const conv = ev.elementalConvert === 'poison' ? (Number(ev.elementalAmount) || 0) : 0;

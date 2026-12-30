@@ -19,6 +19,6 @@ ok(!/:where\(html\[data-fx="none"\], html\[data-fx="low"\]\) :is\(/.test(css), '
 ok(!/^const BASELINE_CARD_HASH/m.test(app) && /function baselineCardHash\(\)\{ if\(_baselineHash === null\)/.test(app), '3. the baseline card hash is lazy');
 ok(!/BASELINE_CARD_HASH/.test(app.replace(/\/\/.*$/gm, '')), '3. nothing reads the old constant');
 // 4. no computed-style read per pip on a board redraw; the top-row fit is not re-measured for the same viewport and row
-ok(/const VIS3_CLS_OFF = new Map\(\);[\s\S]{0,200}const ck = img\.classList\.contains\('emo'\) \? img\.className : null;/.test(app), '4. pip offsets are cached by class');
+ok(/q = t && t\.off && t\.off\[e\[2\]\]/.test(app) && !/getComputedStyle/.test(app.match(/function vis3PipOffset[\s\S]*?\n\}/)[0]), '4. a sheet emoji pip takes its offset from the sheet\'s table, no computed style'); // 2026-12-31 (LAG4)
 ok(/fitTopRowControls\._memo/.test(app) && /memo\.sig === sig && document\.fonts && document\.fonts\.status === 'loaded'/.test(app), '4. fitTopRowControls re-applies its last answer');
 console.log(`perf3-2026-11-12: ${n - fail}/${n} checks passed`); process.exit(fail ? 1 : 0);

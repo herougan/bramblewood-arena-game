@@ -1539,7 +1539,7 @@ function renderMatchUI(){
       ${fieldOverlayHTML(fieldEffectOf(m))}
     </div>
     <div class="hud">${resourcePillsHTML}${eng23BrambleActsHTML(m)  }</div>
-    <div class="bottom-play-row${document.querySelector('.bottom-play-row.is-turn-played') ? ' is-turn-played' : ''}">
+    <div class="bottom-play-row${document.querySelector('.bottom-play-row.is-turn-played') ? ' is-turn-played' : ''}" style="${Object.entries(handVars).map(([k, v])=> k + ':' + v).join(';')}">
       ${matchCastleTileHTML(castleCharOf(m, 1), (m.resolving && m.displayHqHp && m.displayHqHp.A != null) ? m.displayHqHp.A : p1.hq.hp, p1.hq.maxHp, 'A', bottomLabel)}
       <div class="deck-widget hq-tile ${(p1.deck||[]).length ? cardBackClass('unit', 1) : 'is-empty'}" id="deckWidgetBottom" style="${deckPileStyle((p1.deck||[]).length)}">
         ${deckFaceHTML(p1)}${fieldResSideHTML(m, true)}
@@ -1810,6 +1810,7 @@ function renderMatchUI(){
   { const inn = keptFx.length && document.getElementById('battlefieldInner'); if(inn) keptFx.forEach(h=> inn.appendChild(h)); }
   if(m.over) battleNoticeClear(); else if(BN.cur) bnHost();
   renderBoard();
+  ui53PlatesOn();
   BOARD_ROW_IDS.forEach(id=>{ const el = document.getElementById(id); if(el) el.__bwMatch = m; });
   syncWindField(m);
   try{ fxHook('matchUI', m); }catch(e){} try{ rainSync(m); }catch(e){}
@@ -2178,9 +2179,11 @@ function evoHandCard(m, uid){ const pl = m && m.players[viewerHandPid(m)]; retur
 function drawFlipVfx(cards, deck, baseDelay){
   if(!fxAtLeast('med')) return;
   const d = deck.getBoundingClientRect(), rects = cards.map(el=> el.getBoundingClientRect());
-  cards.forEach((el, i)=>{
-    const r = rects[i]; if(!r.width) return;
+  const backs = cards.map((el, i)=>{ if(!rects[i].width) return null;
     const back = document.createElement('div'); back.className = 'draw-back ' + cardBackClass(el.getAttribute('data-defid') || (el.querySelector('[data-defid]')||{getAttribute:()=>null}).getAttribute('data-defid')); back.setAttribute('aria-hidden','true'); el.appendChild(back);
+    return back; });
+  cards.forEach(el=>{ try{ gsap.getProperty(el, 'x'); }catch(e){} });
+  cards.forEach((el, i)=>{ const back = backs[i], r = rects[i]; if(!back) return;
     const delay = (baseDelay||0) + i*0.09;
     gsap.timeline({delay, onComplete:()=>{ back.remove(); }})
       .fromTo(el, {x:(d.left + d.width/2) - (r.left + r.width/2), y:(d.top + d.height/2) - (r.top + r.height/2), scaleX:1, scale:.8, rotation:-6},
@@ -2488,19 +2491,6 @@ function raidSmackStage(events, m){
     end: ()=>{ smacks.forEach(ev=>{ if(ev._smack) ev._smack.done(); }); Object.keys(deaths).forEach(k=>{ const d = deaths[k]; delete deaths[k]; try{ renderVfxForEvent(d); }catch(e){} }); m._smackHeld = null; },
   };
 }
-function vis3PipOffset(img){
-  const ck = img.classList.contains('emo') ? img.className : null;
-  if(ck !== null && VIS3_CLS_OFF.has(ck)) return VIS3_CLS_OFF.get(ck);
-  const src = vis3PipSource(img); if(src === undefined) return undefined; if(!src) return null; if(src.wait) return src;
-  if(VIS3_PIP_OFF.has(src.key)){ if(ck !== null) VIS3_CLS_OFF.set(ck, VIS3_PIP_OFF.get(src.key)); return VIS3_PIP_OFF.get(src.key); }
-  let off = null;
-  try{ const N = 48, cv = vis3PipOffset.cv || (vis3PipOffset.cv = document.createElement('canvas')); cv.width = N; cv.height = N;
-    const g = cv.getContext('2d', {willReadFrequently: true}); g.clearRect(0, 0, N, N); g.drawImage(src.im, src.sx, src.sy, src.sw, src.sh, 0, 0, N, N);
-    const d = g.getImageData(0, 0, N, N).data; let x0 = N, y0 = N, x1 = -1, y1 = -1;
-    for(let y = 0; y < N; y++) for(let x = 0; x < N; x++) if(d[(y * N + x) * 4 + 3] > 60){ if(x < x0) x0 = x; if(x > x1) x1 = x; if(y < y0) y0 = y; if(y > y1) y1 = y; }
-    if(x1 >= 0){ const fx = (x0 + x1 + 1) / 2 / N - .5, fy = (y0 + y1 + 1) / 2 / N - .5; off = (Math.abs(fx) >= .04 || Math.abs(fy) >= .04) ? [fx, fy] : null; } }catch(e){ off = null; }
-  VIS3_PIP_OFF.set(src.key, off); if(ck !== null) VIS3_CLS_OFF.set(ck, off); return off;
-}
 function eqHazardText(d){ const h = d.hazard || {}, k = EQ_HZ_TEXT[h.kind] ? h.kind : 'rubble'; return EQ_HZ_TEXT[k]({rounds: h.rounds || 3, n: h.n || 1}); }
 function rainSync(m){
   const bf = document.getElementById('battlefieldEl'); if(!bf || !window.FX || !FX.V || !FX.V.rain) return;
@@ -2713,7 +2703,7 @@ function nav3Mount(){
 function handPoseAt(x, y){
   if(!document.body.classList.contains('bw-in-match')){ handBoxC = null; return handPose(''); }
   const g = handBoxC || (handBoxC = handBox()); if(!g) return handPose('');
-  const dx = parseFloat(document.documentElement.style.getPropertyValue('--hand-dx')) || 0, cur = document.documentElement.dataset.hand;
+  const dx = parseFloat(handVars['--hand-dx']) || 0, cur = document.documentElement.dataset.hand;
   const top = g.t + (cur === 'down' ? 4 : cur === 'up' ? -12 : 0);
   handPose(y >= top && x >= g.l + dx - 12 && x <= g.r + dx + 12 ? 'up' : y < g.bfB ? 'down' : '');
 }

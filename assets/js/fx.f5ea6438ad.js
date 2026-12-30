@@ -1514,7 +1514,6 @@ function w2Css(){
 .board-card.is-invisible .card-tile{opacity:.42; filter:saturate(.4) contrast(.9); animation:sfxW2Shimmer 2.4s ease-in-out infinite;}
 @keyframes sfxW2Shimmer{0%,100%{opacity:.36;} 50%{opacity:.52;}}
 .board-card.is-invincible .card-tile{box-shadow:0 0 0 2px rgba(255,226,120,.95);} /* 2026-12-17 (FXLAYER1): the pulsing glow moved to .fx-under (template) */
-@keyframes sfxW2Gold{0%,100%{box-shadow:0 0 12px 3px rgba(255,210,80,.5);} 50%{box-shadow:0 0 20px 6px rgba(255,220,100,.8);}}
 .board-card.is-toxic .card-tile{box-shadow:inset 0 0 14px rgba(70,200,30,.65);}
 .board-card.is-crystal .card-tile{filter:hue-rotate(170deg) saturate(.6) brightness(1.15); box-shadow:inset 0 0 18px rgba(170,220,255,.9), 0 0 10px rgba(120,190,255,.6);}
 .abadge.bound{background:#2e6b28; color:#eaffd8;} .abadge.toxin{background:#1f3a12; color:#b8ff6a;} .abadge.invisible{background:#4a4f63; color:#eef;} .abadge.invincible{background:#a07a10; color:#fff6d0;}
@@ -1524,7 +1523,8 @@ function w2Css(){
 .w2-hazard-mark{position:absolute; left:50%; bottom:8%; transform:translateX(-50%); z-index:6; font:800 13px 'Baloo 2',system-ui,sans-serif; padding:1px 6px; border-radius:999px; white-space:nowrap; pointer-events:auto;
   background:rgba(40,28,18,.82); color:#ffe9c0; box-shadow:0 1px 3px rgba(0,0,0,.4);}
 .w2-hazard-mark.scorch{background:rgba(120,30,8,.85); color:#ffd9a0; animation:sfxW2Smoulder 1.4s ease-in-out infinite;}
-@keyframes sfxW2Smoulder{0%,100%{box-shadow:0 0 4px rgba(255,120,30,.5);} 50%{box-shadow:0 0 12px rgba(255,140,40,.95);}}
+.board-card.empty-slot.w2-hazard.w2-scorch, .w2-hazard-mark.scorch{box-shadow:0 0 10px rgba(255,135,35,.85);}
+@keyframes sfxW2Smoulder{0%,100%{opacity:.75;} 50%{opacity:1;}}
 .w2-clouds{position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:40; border-radius:inherit; mix-blend-mode:multiply;} /* 2026-12-23 (BATTLE2): a faint drift over the cards */
 .w2-clouds.is-under{z-index:3; mix-blend-mode:normal;} /* 2026-12-23 (BATTLE2): one blended, blurred cloud layer only */
 .w2-clouds i{position:absolute; display:block; border-radius:50%; background:radial-gradient(ellipse at 50% 50%, rgba(30,34,52,.14), rgba(30,34,52,.08) 45%, rgba(30,34,52,0) 70%);

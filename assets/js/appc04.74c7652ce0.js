@@ -4989,17 +4989,6 @@ function drawLightningBolt(ev){
     else if(window.SkillFX && SkillFX.lightning && b.chain.length > 1) SkillFX.lightning(b.chain[0], b.chain.slice(1), {cls: b.cls});
   }catch(e){}
 }
-function vis3PipSource(img){
-  if(!img.classList.contains('emo')) return (img.complete && img.naturalWidth) ? {key: img.currentSrc || img.src, im: img, sx: 0, sy: 0, sw: img.naturalWidth, sh: img.naturalHeight} : undefined;
-  const cs = getComputedStyle(img), m = /url\("?([^")]+)"?\)/.exec(cs.backgroundImage || ''); if(!m) return null;
-  const url = m[1], key = url + '|' + cs.backgroundPosition + '|' + cs.backgroundSize;
-  let at = VIS3_ATLAS[url]; if(!at){ at = VIS3_ATLAS[url] = new Image(); at.decoding = 'async'; at.src = url; }
-  if(!at.complete || !at.naturalWidth) return {wait: at};
-  const pc = v=> parseFloat(v) / 100, sz = (cs.backgroundSize || '').split(/\s+/).map(pc), ps = (cs.backgroundPosition || '').split(/\s+/).map(pc);
-  if(!(sz[0] > 0) || !(sz[1] > 0)) return null;
-  const cw = at.naturalWidth / sz[0], ch = at.naturalHeight / sz[1];
-  return {key, im: at, sx: (ps[0] || 0) * (sz[0] - 1) * cw, sy: (ps[1] || 0) * (sz[1] - 1) * ch, sw: cw, sh: ch};
-}
 function eqIsHazardDef(d){ return !!(d && d.cardType === 'spell' && d.hazard); }
 function eq2Refresh(uid){
   const m = matchState; if(!m || uid == null) return; const el = boardCardEl(uid); const old = el && el.querySelector(':scope > .eq2-marks'); if(!old) return;

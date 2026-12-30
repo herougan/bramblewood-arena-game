@@ -37,7 +37,7 @@ function expFxLines(fx){
   return out;
 }
 function expArtLines(lines){ return lines.map(l=> `<span class="ex-s">${escapeHtml(l)}</span>`).join(''); }
-function expRarityStyle(r){ const d = RARITY_DEFS.find(x=> x.key === r); return d ? `style="--ex-rar:${escapeAttr(d.color)}"` : ''; }
+function expRarityStyle(r){ const d = RARITY_DEFS.find(x=> x.key === r); return d ? `data-rar style="--ex-rar:${escapeAttr(d.color)}"` : ''; }
 // EXLOOK2 (2026-12-30, EXART1-1): an artefact's icon on a wax seal, its tier the seal's colour and 1-5 dots
 const expSeal = (a, cls)=> `<i class="ex-seal t${a.t}${cls ? ' ' + cls : ''}" aria-hidden="true"><b>${a.icon}</b><s>${'●'.repeat(a.t)}</s></i>`;
 function expArtLine(id, attrs, extra){ const a = expRelicInfo(id);

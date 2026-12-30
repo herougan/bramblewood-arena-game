@@ -242,6 +242,8 @@ function uiStickyAll(){ try{ const o = JSON.parse(localStorage.getItem(UI_FILTER
 function fxLevel(){ return ui27Away() ? 'none' : fxLevelShown(); }
 function fxExplicit(){ try{ return FX_ORDER.includes(localStorage.getItem(FX_KEY)); }catch(e){ return false; } }
 function fxAtLeast(l){ return FX_ORDER.indexOf(fxLevel()) >= FX_ORDER.indexOf(l); }
+function bwDrawSoon(fn){ if(drawSoonQ){ drawSoonQ.add(fn); return; } drawSoonQ = new Set([fn]);
+  setTimeout(()=> requestAnimationFrame(t=>{ const q = drawSoonQ; drawSoonQ = null; q.forEach(f=>{ try{ f(t); }catch(e){} }); }), mapCanvasGap() - 14); }
 function mapCanvasGap(){ const n = performance.now(); if(n - mapGapAt > 250){ mapGapAt = n; try{ mapGapW = innerWidth; }catch(e){} } try{ return (mapGapW < 768 || FX_ORDER.indexOf(fxLevelShown()) < 3) ? 48 : 32; }catch(e){ return 32; } }
 function installFxStylePicks(){
   const FX = window.FX; if(!FX) return;
@@ -1333,7 +1335,7 @@ function fitTopRowControls(){
       more.addEventListener('click', trcMenuOpen);
       const sw = row.querySelector('.settings-wrap'); if(sw && sw.nextSibling) row.insertBefore(more, sw.nextSibling); else row.appendChild(more); }
     row.classList.remove('is-compact', 'is-menu'); play.classList.remove('trc-wrap');
-    const vw = document.documentElement.clientWidth || window.innerWidth;
+    const vw = fitTopRowControls._vw || (fitTopRowControls._vw = document.documentElement.clientWidth || window.innerWidth);
     const sig = vw + '|' + row.children.length + '|' + play.children.length + '|' + play.textContent + '|' + row.className + '|' + (document.fonts && document.fonts.status), memo = fitTopRowControls._memo;
     if(memo && memo.sig === sig && document.fonts && document.fonts.status === 'loaded'){ memo.cls.forEach(c=> c[0] === 'r' ? row.classList.add(c[1]) : play.classList.add(c[1])); return; }
     const done = ()=>{ fitTopRowControls._memo = {sig, cls: [...row.classList].filter(c=> c === 'is-compact' || c === 'is-menu').map(c=> ['r', c]).concat(play.classList.contains('trc-wrap') ? [['p', 'trc-wrap']] : [])}; };
@@ -2418,13 +2420,8 @@ function dnFloat(el, dmg, o){
 function fix3WrapSproutPop(){ try{ const C = window.FX && FX.C; if(!C || !C.sproutPop || C._fix3Sprout) return !!(C && C._fix3Sprout); const o = C.sproutPop;
   C.sproutPop = function(el, opts){ const p = el && el.isConnected ? fix3StandIn(el) : null; return o.call(this, p || el, opts); }; C._fix3Sprout = true; return true; }catch(e){ return false; } }
 function vis3CentrePips(root){
-  try{ const put = (img, o)=>{ img.style.translate = o ? `${(-o[0] * 100).toFixed(1)}% ${(-o[1] * 100).toFixed(1)}%` : ''; };
-    const apply = img=>{ const o = vis3PipOffset(img); if(o === undefined) return; if(o && o.wait){ o.wait.addEventListener('load', ()=> apply(img), {once: true}); return; } put(img, o); };
-    const now = [];
-    (root || document).querySelectorAll('.badges .abadge img').forEach(img=>{
-      if(!img.complete){ img.addEventListener('load', ()=> apply(img), {once: true}); return; }
-      const o = vis3PipOffset(img); if(o === undefined) return; if(o && o.wait){ o.wait.addEventListener('load', ()=> apply(img), {once: true}); return; } now.push([img, o]); });
-    now.forEach(([img, o])=> put(img, o)); }catch(e){}
+  const apply = img=>{ const o = vis3PipOffset(img); if(o !== undefined) img.style.translate = o ? `${(-o[0] * 100).toFixed(1)}% ${(-o[1] * 100).toFixed(1)}%` : ''; };
+  try{ (root || document).querySelectorAll('.badges .abadge img').forEach(img=>{ if(img.complete) apply(img); else img.addEventListener('load', ()=> apply(img), {once: true}); }); }catch(e){}
 }
 function eqSlotMarks(pid, sl, c){
   const m = matchState; if(!m || !m.engine || !m.engine.floorAt) return '';
@@ -2559,7 +2556,7 @@ function nav4Of(tab){
 function nav3Coins(){ const c = document.getElementById('nav3Coins'); if(!c) return;
   if(!(matchState && !matchState.over)){ document.body.classList.toggle('res-leaves', nav4Of(currentTab) === 'shops' || currentTab === 'nest' || currentTab === 'guild'   || (currentTab === 'codex' && codexSubTab === 'forge'));
     document.body.classList.toggle('res-energy', currentEnergy() < mapEnergyBase(mainConquestMaps().findIndex(x=> x.id === conquestSelectedMap))[1]   || (currentTab === 'play' && ['raid', 'dungeons'].includes(playSubTab)) || [...document.querySelectorAll('button[data-energy-cost]')].some(b=> +b.dataset.energyCost > 0 && b.getClientRects().length)); }
-  const h = `${mapleLeafIconHTML()} ${(myCurrencies && myCurrencies.gold) || 0}`; if(c.innerHTML !== h) c.innerHTML = h; }
+  const h = `${mapleLeafIconHTML()} ${(myCurrencies && myCurrencies.gold) || 0}`; htmlOnce(c, h); } function handVarSet(k, v){ if(handVars[k] === v) return false; handVars[k] = v; document.querySelectorAll('.bottom-play-row').forEach(r=> r.style.setProperty(k, v)); return true; }
 function handCentre(again){
   const root = document.documentElement, g = handBox(); handBoxC = null; if(!g) return;
   const same = el=>{ if(!el || !el.getClientRects().length) return null; const q = el.getBoundingClientRect(); return q.top < g.strip.b && q.bottom > g.strip.t ? q : null; };
@@ -2567,9 +2564,9 @@ function handCentre(again){
   let left = 4; document.querySelectorAll('.bottom-play-row > :is(.match-castle-tile, #deckWidgetBottom, .graveyard-pile)').forEach(el=>{ const q = same(el); if(q && q.right < g.bfC) left = Math.max(left, q.right + 6); });
   const own = document.querySelectorAll('#handStrip > .card-tile'), need = own.length ? own.length * (own[0].offsetWidth + 6) + (g.r - g.l - g.cardsW) : 0,
     room = Math.max(2 * Math.min(g.bfC - left, limit - g.bfC), Math.min(limit - left, need)) - (g.r - g.l - g.cardsW) - 2, rv = Math.floor(Math.max(120, innerWidth < 900 ? Math.min(room, g.strip.r - g.strip.l - g.pad) : room)) + 'px';
-  if(root.style.getPropertyValue('--hand-room') !== rv){ root.style.setProperty('--hand-room', rv); if(!again) return handCentre(true); }
+  if(handVarSet('--hand-room', rv) && !again) return handCentre(true);
   const dx = Math.round(Math.max(left - g.l, Math.min(limit - g.r, g.bfC - (g.l + g.r) / 2))) + 'px';
-  if(root.style.getPropertyValue('--hand-dx') !== dx) root.style.setProperty('--hand-dx', dx);
+  handVarSet('--hand-dx', dx);
 }
 function nav2Sync(){ requestAnimationFrame(()=>{ document.querySelectorAll(NAV2_SUBNAVS).forEach(syncSubtabsFade);
   const t = document.getElementById('pbTitle'), v = document.getElementById('view-' + currentTab); nav3Sync(); if(!t) return;
@@ -2703,7 +2700,7 @@ function setAtmosphere(id){
   const fx = id==='live' ? ({dawn:'golden', day:'off', dusk:'golden', night:'moonlit'})[document.body.dataset.tod] : id;
   let tint = document.getElementById('atmoTint'); if(!tint){ tint = document.createElement('div'); tint.id = 'atmoTint'; document.body.appendChild(tint); }
   let cv = document.getElementById('atmoCanvas'); if(!cv){ cv = document.createElement('canvas'); cv.id = 'atmoCanvas'; document.body.appendChild(cv); }
-  if(atmoRaf){ cancelAnimationFrame(atmoRaf); atmoRaf = null; } clearTimeout(atmoWait);
+  clearTimeout(atmoWait);
   const ctx = cv.getContext('2d'); ctx.clearRect(0,0,cv.width,cv.height);
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(fx==='off' || reduce){ cv.hidden = true; return; }
@@ -2719,19 +2716,20 @@ function setAtmosphere(id){
   const sprite = (col)=>{ const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d');
     const rg = g.createRadialGradient(16,16,0,16,16,16); rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = rg; g.fillRect(0,0,32,32); return c; };
   const moteImg = sprite(fx==='moonlit' ? 'rgba(210,255,140,1)' : 'rgba(255,236,170,.85)');
-  let lastDraw = 0, paused = false;
+  let paused = false;
+  const run = cv._run = {};
+  const nap = ()=>{ atmoWait = setTimeout(()=> frame(performance.now()), 250); };
   const LIST_TABS = {deck:1, codex:1, shop:1, nest:1, profile:1};
   const frame = t=>{
-    if(document.body.dataset.atmo !== id) return;
-    if(LIST_TABS[document.body.dataset.tab]){ if(!cv._listCleared){ ctx.clearRect(0,0,VW,VH); cv._listCleared = true; } atmoWait = setTimeout(()=>{ atmoRaf = requestAnimationFrame(frame); }, 250); return; } cv._listCleared = false;
-    atmoRaf = requestAnimationFrame(frame);
+    if(document.body.dataset.atmo !== id || cv._run !== run) return;
+    if(LIST_TABS[document.body.dataset.tab]){ if(!cv._listCleared){ ctx.clearRect(0,0,VW,VH); cv._listCleared = true; } return nap(); } cv._listCleared = false;
     const inFight = typeof matchState !== 'undefined' && matchState && !matchState.over;
-    if(inFight){ if(!paused){ ctx.clearRect(0,0,VW,VH); paused = true; document.body.classList.add('in-fight'); } return; }
+    if(inFight){ if(!paused){ ctx.clearRect(0,0,VW,VH); paused = true; document.body.classList.add('in-fight'); } return nap(); }
     if(paused){ paused = false; document.body.classList.remove('in-fight'); }
-    if(!fxAtLeast('med')){ if(!cv._fxCleared){ ctx.clearRect(0,0,VW,VH); cv._fxCleared = true; } return; } cv._fxCleared = false;
-    if(document.hidden) return;
-    if(document.body.dataset.tab === 'play' && mapCovered()){ if(!cv._coverCleared){ ctx.clearRect(0,0,VW,VH); cv._coverCleared = true; } return; } cv._coverCleared = false;
-    if(t - lastDraw < mapCanvasGap() - 3) return; lastDraw = t;
+    if(!fxAtLeast('med')){ if(!cv._fxCleared){ ctx.clearRect(0,0,VW,VH); cv._fxCleared = true; } return nap(); } cv._fxCleared = false;
+    if(document.hidden) return nap();
+    if(document.body.dataset.tab === 'play' && mapCovered()){ if(!cv._coverCleared){ ctx.clearRect(0,0,VW,VH); cv._coverCleared = true; } return nap(); } cv._coverCleared = false;
+    bwDrawSoon(frame);
     ctx.clearRect(0,0,VW,VH);
     ps.forEach((q,i)=>{
       if(fx==='rain'){ q.y += 28*q.v; q.x -= 4*q.v; if(q.y > VH){ q.y = -20; q.x = rnd()*VW + 60; }
@@ -2744,7 +2742,7 @@ function setAtmosphere(id){
         const r = q.s*4; ctx.globalAlpha = Math.max(0, a); ctx.drawImage(moteImg, q.x - r, q.y - r, r*2, r*2); ctx.globalAlpha = 1; }
     });
   };
-  atmoRaf = requestAnimationFrame(frame);
+  bwDrawSoon(frame);
 }
 function mountSceneShader(host, opts){
   if(!host || !shadersEnabled() || host.querySelector(':scope > .bw-shader')) return null;

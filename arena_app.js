@@ -6093,12 +6093,14 @@ const SoundKit = (()=>{
       warmNext(); };
     // the long cues' buffers are baked ahead, one an idle moment, so the fight's end never waits on them
     const idle = f=> typeof requestIdleCallback === 'function' ? requestIdleCallback(f, {timeout: 4000}) : setTimeout(f, 800);
-    const warmNext = ()=>{ const fn = WARM.shift(); if(!fn || BUS !== b) return; const go = ()=> idle(()=>{ if(typeof StoryUI !== 'undefined' && StoryUI.staging && StoryUI.staging()) return void setTimeout(go, 1000); /* 2026-12-25 (STORY2): never inside a story scene: a bake of up to 25 ms fell in its opening frames */ warming = true; try{ fn(); }catch(e){} finally{ warming = false; } warmNext(); }); go(); };
+    const warmNext = ()=>{ if(BUS !== b || !bakeQ.length && !WARM.length) return; const go = ()=> idle(dl=>{ if(typeof StoryUI !== 'undefined' && StoryUI.staging && StoryUI.staging()) return void setTimeout(go, 1000); /* 2026-12-25 (STORY2): never inside a story scene: a bake of up to 25 ms fell in its opening frames */
+      do{ if(bakeQ.length){ const [k, make] = bakeQ.shift(); try{ bakedBuf(c, k, make); }catch(e){} } else { warming = true; try{ WARM.shift()(); }catch(e){} finally{ warming = false; } } }while((bakeQ.length || WARM.length) && dl && dl.timeRemaining && dl.timeRemaining() > 8);
+      warmNext(); }); go(); };
     idle(mk);
     return b;
   }
   // the big moments dip the ambience to `keep` (the music less) for holdMs, then ease back
-  function duckBus(keep, holdMs){ const b = BUS; if(!b) return; const t = b.c.currentTime, hold = (holdMs || 300) / 1000;
+  function duckBus(keep, holdMs){ const b = BUS; if(!b || warming) return; const t = b.c.currentTime, hold = (holdMs || 300) / 1000;
     [[b.amb, keep], [b.music, Math.min(1, keep + 0.3)]].forEach(([g, k])=>{ try{ g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(k, t, 0.03); g.gain.setTargetAtTime(1, t + hold, 0.3); }catch(e){} }); }
   function acRaw(){ if(!ctx){ try{ ctx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ ctx=null; } } return ctx; }
   // 2026-11-07 (package UI27 #15, owner 08:54: "No effects or sounds while the tab is out of focus (they pile up and play at once on return)"): every
@@ -6145,7 +6147,7 @@ const SoundKit = (()=>{
   // 2026-12-07 (package SFX1207): the cue being played (cueGate sets it): its pitch / timing offset, reverb send and nodes. A cue built
   // outside SoundKit (FX.H, FX.V from SoundKit.prim) gets one pitch offset per burst of calls instead.
   let cue = null, burstAt = -1e9, burstJ = 1;
-  const JITTER = 0.025;
+  const JITTER = 0.025, CUE_JITTER = {hitAt: 0.08};
   function burstJitter(){ const now = Date.now(); if(now - burstAt > 4) burstJ = 1 + (Math.random() * 2 - 1) * JITTER; burstAt = now; return burstJ; }
   const ENV_FLOOR = 0.0001;
   // the old automation's shape: 0.0001 -> peak (exponential) over `att`, then -> 0.0001 (exponential) at `dur`, silent after
@@ -6168,11 +6170,12 @@ const SoundKit = (()=>{
   function bakedBuf(c, key, make){
     let b = BAKED.get(key);
     if(b && b.sampleRate === c.sampleRate){ BAKED.delete(key); BAKED.set(key, b); return b; }
+    if(warming){ bakeQ.push([key, make]); return null; } // 2026-12-31 (LAG5): a warmed cue is baked one buffer an idle moment (warmNext); a whole cue was up to 21 ms, a long task on a weak phone
     const r = make(); b = c.createBuffer(1, r.len, c.sampleRate); b.getChannelData(0).set(r.d);
     BAKED.set(key, b); if(BAKED.size > BAKED_MAX) BAKED.delete(BAKED.keys().next().value);
     return b;
   }
-  let warming = false, WARM = []; // 2026-12-07 (SFX1207): while warming a cue only bakes its buffers (busOf)
+  let warming = false, WARM = [], bakeQ = []; // 2026-12-07 (SFX1207): while warming a cue only bakes its buffers (busOf)
   function playBuf(c, buf, gain, delay){ // one cue's buffer, played through a static gain (fire and forget)
     if(warming) return;
     const src = c.createBufferSource(); src.buffer = buf;
@@ -6224,7 +6227,9 @@ const SoundKit = (()=>{
     o = o || {};
     if(sfxVolume<=0) return;
     const c = ac(); if(!c) return;
-    const key = 'n' + dur + '|' + (o.type || 'bandpass') + '|' + (o.q || 1) + '|' + (o.freq || 1200) + '|' + (o.freqEnd || '') + '|' + o.attack + '|' + (o.crackle || 0) + '|' + (fnoiseTake = (fnoiseTake + 1) % 2);
+    const base = 'n' + dur + '|' + (o.type || 'bandpass') + '|' + (o.q || 1) + '|' + (o.freq || 1200) + '|' + (o.freqEnd || '') + '|' + o.attack + '|' + (o.crackle || 0) + '|';
+    if(warming){ [0, 1].forEach(t=> bakedBuf(c, base + t, ()=> fnoiseBuf(c, dur, o))); return; } // both takes
+    const key = base + (fnoiseTake = (fnoiseTake + 1) % 2);
     playBuf(c, bakedBuf(c, key, ()=> fnoiseBuf(c, dur, o)), Math.max(0.0002, gainPeak*sfxVolume), o.delay || 0);
   }
   function fnoiseBuf(c, dur, o){
@@ -6403,13 +6408,13 @@ const SoundKit = (()=>{
     // ≥4-damage layer had anything up high (its 2.6 kHz crackle), so only big hits were heard. Every hit now also gets a short
     // mid-range "thwack" (a 1.1-2.4 kHz band-passed snap and a quick 620→300 Hz knock), a little louder on bigger hits.
     hitAt(dmg, heavy){
-      const j = 0.92 + Math.floor(Math.random()*9)*0.02; // 2026-11-13 (package PERF5): the ±8% pitch jitter in 2% steps, so its baked buffers are reused (BAKED)
-      fnoise(0.09, 0.14, {type:'lowpass', freq:1400*j, freqEnd:260, q:1.2, attack:0.002});
-      sweep(210*j, 120*j, 0.08, 'triangle', 0.09);
-      fnoise(0.055, Math.min(0.2, 0.13 + Math.max(0, dmg||0)*0.006), {type:'bandpass', freq:2400*j, freqEnd:1100*j, q:1.4, attack:0.001});
-      sweep(620*j, 300*j, 0.05, 'triangle', 0.07);
+      // 2026-12-31 (LAG5): the ±8% pitch jitter is the cue's playback rate (CUE_JITTER), so a hit is one set of buffers, baked before the first fight; nine pitches baked one by one on impact (16 ms for a hit on the castle)
+      fnoise(0.09, 0.14, {type:'lowpass', freq:1400, freqEnd:260, q:1.2, attack:0.002});
+      sweep(210, 120, 0.08, 'triangle', 0.09);
+      fnoise(0.055, Math.min(0.2, 0.13 + Math.max(0, dmg||0)*0.006), {type:'bandpass', freq:2400, freqEnd:1100, q:1.4, attack:0.001});
+      sweep(620, 300, 0.05, 'triangle', 0.07);
       if(heavy || dmg >= 4){
-        sweep(95*j, 42, 0.26, 'sine', 0.16, 0.01);
+        sweep(95, 42, 0.26, 'sine', 0.16, 0.01);
         fnoise(0.05, 0.10, {type:'highpass', freq:2600, attack:0.001, crackle:0.08, delay:0.005});
       }
       // 2026-12-07 (package SFX1207): a castle hit is a stone thud, a dust burst and a few settling stones; heavy blows dip the ambience
@@ -7155,7 +7160,7 @@ const SoundKit = (()=>{
       const c = ctx;
       if(c){ const t = c.currentTime; for(let i = live.length - 1; i >= 0; i--) if(live[i].end <= t) live.splice(i, 1);
         while(live.length >= (reducedSound ? CUE_CAP_REDUCED : CUE_CAP)){ const old = live.shift(); old.nodes.forEach(n=>{ try{ n.stop(); }catch(e){} activeNodes.delete(n); }); stats.stolen++; } }
-      const k = cue = {name, j: 1 + (Math.random() * 2 - 1) * JITTER, dt: Math.random() * 0.008, verb: VERB[name] || 0, amb: AMB.has(name), nodes: [], end: 0};
+      const k = cue = {name, j: 1 + (Math.random() * 2 - 1) * (CUE_JITTER[name] || JITTER), dt: Math.random() * 0.008, verb: VERB[name] || 0, amb: AMB.has(name), nodes: [], end: 0};
       try{ return fn.apply(this, a); }
       finally{ cue = null;
         if(k.nodes.length){ if(!k.end && c) k.end = c.currentTime + 1; live.push(k); stats.cues++; stats.peakLive = Math.max(stats.peakLive, live.length); if(DUCK[name]) duckBus(DUCK[name][0], DUCK[name][1]); } }
@@ -7167,6 +7172,8 @@ const SoundKit = (()=>{
   WARM.push(()=>{ K.pickup(); K.cardFlip(); K.cardFlip(); }, ()=>{ K.pageTurn(); K.pageTurn(); K.newCard(); K.newCard(); }, ()=>{ K.packReveal(0); K.packReveal(5); K.packReveal(8); K.packReveal(8); },
     ()=>{ K.packReveal(12); K.packReveal(12); K.rareRise(false); K.rareRise(false); K.unlockChime(); });
   WARM.unshift(()=>{ K.storyLetterbox(false); K.storyLetterbox(false); K.storyLetterbox(true); K.storyLetterbox(true); K.bossRumble(); K.bossRumble(); K.storyArrive(); K.storyArrive(); }); // 2026-12-17 (STORY1-STAGE): the stage's cues bake their buffers while idle, so the first stage opens fast (twice each, as LAG1); 2026-12-25 (STORY2): first in line, a scene can come before any fight ends
+  // 2026-12-31 (LAG5): then what the first turns of a fight play (measured on Maps 1, 10 and 20), the castle's hit first
+  WARM.splice(1, 0, ()=>{ curHQ = true; try{ K.hitAt(4, true); }finally{ curHQ = false; } }, ()=>{ K.hitAt(2, false); K.boomerangWhirr(); K.death(); }, ()=>{ K.riffle(); K.growthSwell(); K.dodge(); K.clang(); K.gold(); K.finalBlow(); });
   Object.keys(K).forEach(n=>{ if(typeof K[n] === 'function' && !NOT_CUES.has(n)) K[n] = cueGate(n, K[n]); });
   return new Proxy(K, {set(t, n, v){ t[n] = typeof v === 'function' && !NOT_CUES.has(n) && !v.__gated ? Object.assign(cueGate(n, v), {__gated: true}) : v; return true; }});
 })();
@@ -8821,6 +8828,10 @@ function fxAtLeast(l){ return FX_ORDER.indexOf(fxLevel()) >= FX_ORDER.indexOf(l)
 // bramblewood-fx-e.js and #atmoCanvas) cost the most on a phone (both hidden: 932 -> 516 ms/s at CPU 4x). They draw at 20 fps under 768 px wide and at
 // Effects Low / Medium, 30 fps only on a wide screen at High, and stand still while a panel covers the map. Returns the minimum gap between draws in ms.
 // 2026-12-15 (package LAG1): innerWidth is read at most every 250 ms (it flushes layout; the map and mote loops ask on every frame: 0.5-1.2 s of a 3 s window at 4x); the Effects level is read every time
+// 2026-12-31 (package LAG5): the ambient canvases (the motes, the map's air) draw together in one frame, when the next picture is due. Each on its own clock made the browser put the page together twice as often.
+let drawSoonQ = null;
+function bwDrawSoon(fn){ if(drawSoonQ){ drawSoonQ.add(fn); return; } drawSoonQ = new Set([fn]);
+  setTimeout(()=> requestAnimationFrame(t=>{ const q = drawSoonQ; drawSoonQ = null; q.forEach(f=>{ try{ f(t); }catch(e){} }); }), mapCanvasGap() - 14); }
 let mapGapAt = -1e9, mapGapW = 1366;
 function mapCanvasGap(){ const n = performance.now(); if(n - mapGapAt > 250){ mapGapAt = n; try{ mapGapW = innerWidth; }catch(e){} } try{ return (mapGapW < 768 || FX_ORDER.indexOf(fxLevelShown()) < 3) ? 48 : 32; }catch(e){ return 32; } }
 let mapCoverAt = 0, mapCoverV = false;
@@ -10273,7 +10284,7 @@ function preloadFightAssets(m){
 // 2026-11-04 (package UI19, owner 23:12: "the name scroll covers the creature's head"): a card's own art focus, artPosY in % (0 = the top of the picture shows, 100 = its bottom,
 // unset or 50 = centred); set in the Card editor (Art height), stored on the card (canonical/cards.json). Framed art uses object-position, extended art moves down by --apy.
 function artPosOf(d){ const v = d && d.artPosY; if(v === undefined || v === null || v === '') return null; const n = Math.round(Number(v)); return Number.isFinite(n) && n !== 50 ? Math.max(0, Math.min(100, n)) : null; }
-function artPosStyle(d){ const n = artPosOf(d); return n === null ? '' : ` style="--apy:${n}; object-position:50% ${n}%"`; }
+function artPosStyle(d){ const n = artPosOf(d); return n === null ? '' : ` data-apy style="--apy:${n}; object-position:50% ${n}%"`; }
 // 2026-11-13 (package UI51, owner 11:08 #5): a card picture that fails (the phone left the browser mid-load and the request was cut) shows the card's
 // icon and loads again: when the page is shown again, back online, and after 2, 6 and 18 s; a lazy picture still waits until it is near the screen.
 const bwArtRetry = new Set();
@@ -10338,8 +10349,9 @@ function rarityTierClass(key){
   if(i===2) return 'rarity-tier-uncommon';
   if(i<=6) return 'rarity-tier-mid';
   if(i<=10) return 'rarity-tier-high';
-  return 'rarity-tier-top';
+  return RARITY_FX_RIM.test(key) ? 'rarity-tier-top fxd-r-' + key : 'rarity-tier-top'; // 2026-12-31 (LAG4): the rim looks (bramblewood-fx-d.js rSel) pick by class, no longer by the inline colour
 }
+const RARITY_FX_RIM = /^(mythic|ancient|divine|void|daemonic)$/;
 // CSRE — Card Surface Real Estate (2026-09-20, per explicit request: "We need to care about Card
 // Surface Real Estate. If the cost(s) are zero (0), just don't show the icon"): a card's cost
 // badge used to always print every currency it COULD cost, including a bare "🪙0" for a free
@@ -17266,6 +17278,9 @@ document.addEventListener('click', e=>{
 }, true);
 // Time-based resources read "X/Y <icon> MM:SS" (2026-10-12, 22:25): the clock is the wait for the next point.
 function clockText(ms){ const sec = Math.max(0, Math.ceil((ms||0)/1000)), h = Math.floor(sec/3600), m = Math.floor(sec%3600/60), s = sec%60; return h ? `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}` : `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`; }
+// 2026-12-31 (LAG4): the browser hands markup back in its own spelling (and the emoji swap turns ⚡ into a picture), so `innerHTML !== html` was always true: the Energy and Leaves pills were
+// redrawn every second, also when full. The text last written is kept on the element instead.
+function htmlOnce(el, html){ if(el && el._html !== html){ el._html = html; el.innerHTML = html; } }
 function refreshEnergyHud(){
   const s = settleEnergy();
   const nextMs = msUntilNextEnergyTick();
@@ -17280,7 +17295,7 @@ function refreshEnergyHud(){
   [['energyPill','energyPillText'], ['energyPillPlay','energyPillPlayText']].forEach(([pillId, textId])=>{
     const pill = document.getElementById(pillId);
     const textEl = document.getElementById(textId);
-    if(textEl && textEl.innerHTML !== html) textEl.innerHTML = html;
+    htmlOnce(textEl, html);
     if(pill) pill.classList.toggle('energy-low', low);
   });  try{ refreshEnergyButtons(); nav3Coins(); }catch(e){}
 }
@@ -33057,7 +33072,7 @@ function renderConquestSubTab(body){
     // are in its title / aria-label, and a touch-and-hold shows them (u3ChipPeek). Desktop's side list keeps the full chip.
     const num = mapNumberOf(map.id), tip = cleared ? TX('ui.u3-map-chip-tip-cleared', {n: num, name: map.name}) : TX('ui.u3-map-chip-tip', {n: num, name: map.name, done: doneN, total: fightable.length});
     const tn = tierNum(num);
-    return `<div class="conquest-map-item tier-${tn} ${map.id===selMain?'selected':''}${cleared ? ' is-cleared' : ''}" data-mapid="${map.id}" role="button" tabindex="0" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}" style="${mapBandStyle(num)}">
+    return `<div class="conquest-map-item tier-${tn} ${map.id===selMain?'selected':''}${cleared ? ' is-cleared' : ''}" data-mapid="${map.id}" role="button" tabindex="0" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}" data-band="${mapBandStyle(num).includes('-fg') ? 'fg' : ''}" style="${mapBandStyle(num)}">
       <div class="cmi-num" aria-hidden="true">${num == null ? '' : num}</div><div class="cmi-ico">${map.icon}</div>${cleared ? '<i class="cmi-tick" aria-hidden="true">✓</i>' : ''}
       <div class="cmi-body"><div class="cmi-name">${map.name}</div><div class="cmi-sub">${cleared ? '✓ Cleared' : `${doneN}/${fightable.length} cleared`}</div></div>
     </div>`;
@@ -33066,7 +33081,7 @@ function renderConquestSubTab(body){
   // D13 (2026-10-03): a 🧭 World chip opens the atlas — every map as a compass diamond.
   // 2026-10-15 (user: "The world - all maps design doesn't look like the other map tabs. It should also have the side shine thing,
   // but maybe its blue"): the same banded tab as the maps, in a sky blue.
-  listEl.insertAdjacentHTML('afterbegin', `<div class="conquest-map-item world-chip ${conquestWorldView?'selected':''}" id="conquestWorldChip" role="button" tabindex="0" title="See every map at once" aria-label="${escapeAttr(TX('ui.u3-map-chip-world'))}" style="--band:#4f9fe0; --band-mix:30%;"><div class="cmi-ico">🧭</div><div class="cmi-body"><div class="cmi-name">World</div><div class="cmi-sub">All maps</div></div></div>`);
+  listEl.insertAdjacentHTML('afterbegin', `<div class="conquest-map-item world-chip ${conquestWorldView?'selected':''}" id="conquestWorldChip" role="button" tabindex="0" title="See every map at once" aria-label="${escapeAttr(TX('ui.u3-map-chip-world'))}" data-band="" style="--band:#4f9fe0; --band-mix:30%;"><div class="cmi-ico">🧭</div><div class="cmi-body"><div class="cmi-name">World</div><div class="cmi-sub">All maps</div></div></div>`);
   // 2026-10-10 (user: "Remove the Home Map from the conquest page"): Home is the top-right mini icon, or the chestnut on the World map.
   { const wc = document.getElementById('conquestWorldChip'); const go = ()=> openConquestWorld(body);
     wc.addEventListener('click', go); wc.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); go(); } }); }
@@ -44477,7 +44492,7 @@ function fitTopRowControls(){
       more.addEventListener('click', trcMenuOpen);
       const sw = row.querySelector('.settings-wrap'); if(sw && sw.nextSibling) row.insertBefore(more, sw.nextSibling); else row.appendChild(more); }
     row.classList.remove('is-compact', 'is-menu'); play.classList.remove('trc-wrap');
-    const vw = document.documentElement.clientWidth || window.innerWidth;
+    const vw = fitTopRowControls._vw || (fitTopRowControls._vw = document.documentElement.clientWidth || window.innerWidth); // 2026-12-31 (LAG5): kept until the window changes size; asking made the browser lay the freshly rebuilt match out once more (30 ms of a redraw at 4x)
     // 2026-11-12 (package PERF3): the fit is three forced layouts with every child's flex rewritten, and every round redraws this row. The answer only changes with the
     // viewport width, the row's text (castle health, deck count, button labels) and the font, so the last answer for the same three is re-applied without measuring.
     const sig = vw + '|' + row.children.length + '|' + play.children.length + '|' + play.textContent + '|' + row.className + '|' + (document.fonts && document.fonts.status), memo = fitTopRowControls._memo;
@@ -44497,7 +44512,7 @@ function fitTopRowControls(){
     done();
   }catch(e){}
 }
-window.addEventListener('resize', ()=>{ clearTimeout(fitTopRowControls._t); fitTopRowControls._t = setTimeout(fitTopRowControls, 80); });
+window.addEventListener('resize', ()=>{ fitTopRowControls._vw = 0; clearTimeout(fitTopRowControls._t); fitTopRowControls._t = setTimeout(fitTopRowControls, 80); });
 // TOP_ROW_FIT:END
 const BOARD_ROW_IDS = ['resEnemy2', 'resEnemy1', 'rowEnemy', 'rowMine', 'resMine1', 'resMine2']; // 2026-10-23 (package UI4): the battlefield's card rows
 // 2026-10-31 (package UI10, owner EE4): the Mini board size (cards at half width, pips and labels at 80%) is off; flip BOARD_MINI_FLAG, or set localStorage
@@ -44694,7 +44709,7 @@ function renderMatchUI(){
       ${fieldOverlayHTML(fieldEffectOf(m))}
     </div>
     <div class="hud">${resourcePillsHTML}${eng23BrambleActsHTML(m) /* ENG23 (2026-11-04) */}</div>
-    <div class="bottom-play-row${document.querySelector('.bottom-play-row.is-turn-played') ? ' is-turn-played' : ''}">
+    <div class="bottom-play-row${document.querySelector('.bottom-play-row.is-turn-played') ? ' is-turn-played' : ''}" style="${Object.entries(handVars).map(([k, v])=> k + ':' + v).join(';')}">
       ${matchCastleTileHTML(castleCharOf(m, 1), (m.resolving && m.displayHqHp && m.displayHqHp.A != null) ? m.displayHqHp.A : p1.hq.hp, p1.hq.maxHp, 'A', bottomLabel)}
       <div class="deck-widget hq-tile ${(p1.deck||[]).length ? cardBackClass('unit', 1) : 'is-empty'}" id="deckWidgetBottom" style="${deckPileStyle((p1.deck||[]).length)}">
         ${deckFaceHTML(p1)}${fieldResSideHTML(m, true)}
@@ -45060,6 +45075,7 @@ function renderMatchUI(){
   { const inn = keptFx.length && document.getElementById('battlefieldInner'); if(inn) keptFx.forEach(h=> inn.appendChild(h)); } // FX9 #6
   if(m.over) battleNoticeClear(); else if(BN.cur) bnHost(); // 2026-11-16 (package UX6): the lane is cleared when the fight is decided; a redraw carries a showing notice to the new board
   renderBoard();
+  ui53PlatesOn(); // 2026-12-31 (LAG5): rows kept over a full redraw stand in a new board layer, and nothing else tells the plates
   BOARD_ROW_IDS.forEach(id=>{ const el = document.getElementById(id); if(el) el.__bwMatch = m; }); // 2026-10-23 (package UI4): which match drew these rows
   syncWindField(m); // 2026-10-15: the wind layer survives the repaint
   try{ fxHook('matchUI', m); }catch(e){} try{ rainSync(m); }catch(e){} // 2026-12-17 (RAINFX1): the one rain layer
@@ -48836,10 +48852,13 @@ function drawFlipNewHandCards(m, strip){
 function drawFlipVfx(cards, deck, baseDelay){
   if(!fxAtLeast('med')) return;
   const d = deck.getBoundingClientRect(), rects = cards.map(el=> el.getBoundingClientRect()); // 2026-12-16 (PERF2, B2): every rect is read before the first card is moved (a read after each card's write forced a layout per card at the start of a fight)
-  cards.forEach((el, i)=>{
-    const r = rects[i]; if(!r.width) return;
+  // 2026-12-31 (LAG5): and every card gets its back, then GSAP reads every card's transform, before the first tween writes
+  const backs = cards.map((el, i)=>{ if(!rects[i].width) return null;
     // 2026-10-16 (user: "Card backings -> 4 types…"): the drawn card shows its own kind's back as it flips over
     const back = document.createElement('div'); back.className = 'draw-back ' + cardBackClass(el.getAttribute('data-defid') || (el.querySelector('[data-defid]')||{getAttribute:()=>null}).getAttribute('data-defid')); back.setAttribute('aria-hidden','true'); el.appendChild(back);
+    return back; });
+  cards.forEach(el=>{ try{ gsap.getProperty(el, 'x'); }catch(e){} });
+  cards.forEach((el, i)=>{ const back = backs[i], r = rects[i]; if(!back) return;
     const delay = (baseDelay||0) + i*0.09;
     gsap.timeline({delay, onComplete:()=>{ back.remove(); }})
       .fromTo(el, {x:(d.left + d.width/2) - (r.left + r.width/2), y:(d.top + d.height/2) - (r.top + r.height/2), scaleX:1, scale:.8, rotation:-6},
@@ -51553,11 +51572,12 @@ function glideFromRect(el, from){
   // write (the snap fix-ups glide with gsap, which wrote between the reads), and once a second has passed with no wake only every 3rd frame is checked
   // (every render wakes the guard, so a turn in progress keeps the full rate).
   let calmAt = 0, nFrame = 0, castles = null, castleStale = true;
-  const wake0 = window.snapGuardWake; window.snapGuardWake = ()=>{ wake0(); calmAt = performance.now() + 1000; castleStale = true; };
+  // 2026-12-31 (package LAG4): it runs on GSAP's ticker, after the tweens have written, and only while awake. Its own frame loop asked for a frame 60 times a second on every page, asleep or
+  // not (a frame wakes the main thread for every CSS animation on the page), and read the layout before GSAP wrote, so each frame of a turn was styled twice.
+  let on = false; const stop = ()=>{ on = false; awakeUntil = 0; gsap.ticker.remove(tick); };
+  const wake0 = window.snapGuardWake; window.snapGuardWake = ()=>{ wake0(); calmAt = performance.now() + 1000; castleStale = true; if(!on && hasGsap()){ on = true; gsap.ticker.add(tick); } };
   function tick(){
-    requestAnimationFrame(tick);
-    if(!matchState || !hasGsap()) return;
-    const now = performance.now(); if(now > awakeUntil) return;
+    const now = performance.now(); if(!matchState || now > awakeUntil) return stop();
     if(now > calmAt && (++nFrame % 3)) return;
     // 2026-12-16 (package LAG3, LAGSCAN1 #2): the row / hand / castle lists were three querySelectorAll walks per awake frame; live getElementsByClassName collections cost nothing until the DOM changes, and the two castle tiles are looked up again only after a wake (every render wakes the guard)
     const rows = ['rowMine', 'rowEnemy'].map(id=> document.getElementById(id)).filter(Boolean); if(!rows.length) return;
@@ -51567,11 +51587,9 @@ function glideFromRect(el, from){
     // Castle tiles and hand cards (2026-10-05): measured against the viewport. They move only
     // when the page around them reflows (the play column widening for a zoomed-out board, the
     // pill row appearing), never on purpose, so any untweened sideways/vertical jump is a snap.
-    // 2026-12-15 (package LAG2): one document.getAnimations() for all the tiles instead of one per tile (each call flushed styles and built its own list)
-    let running = null; const runningAnim = el=>{ if(!running){ running = new Set(); try{ document.getAnimations().forEach(a=>{ if(a.playState === 'running' && a.effect && a.effect.target && !a.effect.pseudoElement) running.add(a.effect.target); }); }catch(e){} } return running.has(el); };
     const handTiles = [...castles].filter(el=> el.isConnected); const hs = document.getElementById('handStrip'); if(hs) for(const el of hs.getElementsByClassName('card-tile')) handTiles.push(el);
     handTiles.forEach(el=>{
-      const busy = gsap.isTweening(el) || el.classList.contains('dragging') || runningAnim(el);
+      const busy = gsap.isTweening(el) || el.classList.contains('dragging');
       if(busy){ last.set(el, {x:0, y:0, w:0, busy:true}); return; }
       hand.push(el);
     });
@@ -51601,6 +51619,8 @@ function glideFromRect(el, from){
     hand.forEach((el, i)=>{
       const r = hr[i]; if(!r.width) return;
       const prev = last.get(el);
+      // 2026-12-31 (LAG4): a tile moved by its own CSS animation is busy too. Asked only of a tile that moved (it was every animation of the page on every frame, an eighth of a turn's main-thread time at 4x)
+      if((!prev || prev.busy || Math.abs(prev.x - r.left) > .5 || Math.abs(prev.y - r.top) > .5 || Math.abs(prev.w - r.width) > .5) && el.getAnimations().some(a=> a.playState === 'running')){ last.set(el, {x:0, y:0, w:0, busy:true}); return; }
       if(prev && !prev.busy && Math.abs(r.width - prev.w) < 2){
         const dx = prev.x - r.left, dy = prev.y - r.top;
         if((Math.abs(dx) > 12 && Math.abs(dx) < 400) || (Math.abs(dy) > 12 && Math.abs(dy) < 120)){
@@ -51642,7 +51662,6 @@ function glideFromRect(el, from){
       last.set(el, {x:pos.x, y:pos.y, w:pos.w, busy:false});
     });
   }
-  requestAnimationFrame(tick);
 })();
 function settleStrayBoardCards(waited){
   try{ window.snapGuardWake && window.snapGuardWake(); }catch(e){}
@@ -55804,7 +55823,7 @@ function rewardsPanelHTML(m){
   // 2026-11-06 (package UI23 #27, owner ss6): no subtitle under a pack; its tip is "<Pack> - opens as soon as you leave the screen"; several of one kind are
   // one visible stack titled "<Pack> (N)". The packs sit with the cards won, in the left column (rw-packs, below).
   const packGroups = []; packInfos.forEach(pi=>{ const g = packGroups.find(x=> x.pi.id === pi.id && x.pi.name === pi.name); if(g) g.n++; else packGroups.push({pi, n: 1}); });
-  const packRow = (packInfos.length || heldInfo) ? `<div class="rw-pack-row">${packGroups.map(({pi, n})=> `<div class="rw-pack-art${n > 1 ? ' ui23-pack-stack' : ''}" style="--n:${Math.min(3, n - 1)}" data-tip="${escapeAttr(TX('ui.ui23-pack-tip', {name: pi.name.replace(/^Free /, '')}))}">${rewardPackBoosterHTML(pi)}<b>${escapeHtml(pi.name.replace(/^Free /, '') + (n > 1 ? ` (${n})` : ''))}</b></div>`).join('')}${heldInfo ? `<div class="rw-pack-art is-held" data-tip="${escapeAttr(TX('results.packs-open-once-the-armoury-camp'))}">${TX('results.opens-with-the-armoury', {v1: rewardPackBoosterHTML(heldInfo), name: escapeHtml(heldInfo.name)})}</div>` : ''}</div>` : '';
+  const packRow = (packInfos.length || heldInfo) ? `<div class="rw-pack-row">${packGroups.map(({pi, n})=> `<div class="rw-pack-art${n > 1 ? ' ui23-pack-stack' : ''}" style="--n:${Math.min(3, n - 1)}" data-n="${Math.min(3, n - 1)}" data-tip="${escapeAttr(TX('ui.ui23-pack-tip', {name: pi.name.replace(/^Free /, '')}))}">${rewardPackBoosterHTML(pi)}<b>${escapeHtml(pi.name.replace(/^Free /, '') + (n > 1 ? ` (${n})` : ''))}</b></div>`).join('')}${heldInfo ? `<div class="rw-pack-art is-held" data-tip="${escapeAttr(TX('results.packs-open-once-the-armoury-camp'))}">${TX('results.opens-with-the-armoury', {v1: rewardPackBoosterHTML(heldInfo), name: escapeHtml(heldInfo.name)})}</div>` : ''}</div>` : '';
   const cur = [];
   if(reward && reward.gold>0) cur.push(['gold', reward.gold]);
   if(reward && reward.dust>0) cur.push(['dust', reward.dust]);
@@ -57484,15 +57503,13 @@ function fx9GuardCls(c){ const up = fx9GuardUp(c), was = fx9GuardMem(c, up), ani
   return (up ? '' : 'guard-down') + (anim ? (up ? ' gp-rise' : ' gp-fall') : ''); }
 // 2026-11-13 (package UI53 #2, owner 17:29: "the overlay doesn't follow the card ... leaves a pale slot"): every lunge, recoil and squash animates the inner .card-tile (never the
 // .board-card, which Flip owns), so a Guardian's plates, a sibling of the tile, stayed behind as a pale slot. One GSAP tick copies the tile's transform onto the plates of each Guardian
-// (plates inside the tile would paint over its art: the art is the tile's own background). Added once, when the first Guardian is drawn.
-var UI53_PLATES_ON = false;
-// 2026-12-16 (package LAG3, LAGSCAN1 #6): the tick ran two selector walks per Guardian per frame, on every screen; now a live collection (free while no Guardian is on the page) and the plates / tile cached on the card (re-found when the card is rebuilt)
-function ui53PlatesOn(){ if(UI53_PLATES_ON || !hasGsap()) return; UI53_PLATES_ON = true; const live = document.getElementsByClassName('has-guard'); gsap.ticker.add(()=>{
-  if(!live.length) return;
-  for(const b of live){ if(!b.classList.contains('board-card')) continue;
-    let gp = b._ui53gp; if(!gp || gp.parentNode !== b){ gp = null; for(const c of b.children) if(c.classList.contains('guard-plates')){ gp = c; break; } b._ui53gp = gp; } if(!gp) continue;
-    let t = b._ui53t; if(!t || !b.contains(t)){ t = b._ui53t = b.querySelector('.card-tile'); } if(!t) continue;
-    const v = t.style.transform || ''; if(gp.style.transform !== v) gp.style.transform = v; } }); }
+// (plates inside the tile would paint over its art: the art is the tile's own background).
+// 2026-12-31 (package LAG4): copied when the tile's style changes, in the same frame; the tick kept GSAP's clock, and so the page, at 60 frames a second after the first Guardian.
+var UI53_ROW = null, UI53_MO = null, UI53_Q = 0;
+function ui53Plate(t){ if(!t.classList.contains('card-tile')) return; const b = t.closest('.board-card.has-guard'); if(!b) return;
+  for(const gp of b.children) if(gp.classList.contains('guard-plates')){ const v = t.style.transform || ''; if(gp.style.transform !== v) gp.style.transform = v; return; } }
+function ui53PlatesOn(){ if(!UI53_Q) UI53_Q = setTimeout(()=>{ UI53_Q = 0; const row = document.getElementById('battlefieldInner'); if(!row || row === UI53_ROW) return; UI53_ROW = row; // a full redraw makes a new one
+  if(!UI53_MO) UI53_MO = new MutationObserver(l=>{ for(const r of l) ui53Plate(r.target); }); UI53_MO.disconnect(); UI53_MO.observe(row, {subtree: true, attributes: true, attributeFilter: ['style']}); row.querySelectorAll('.has-guard .card-tile').forEach(ui53Plate); }, 0); }
 function fx9GuardSync(el, c){
   if(!el || !c || !el.classList.contains('has-guard')) return; const up = fx9GuardUp(c); fx9GuardMem(c, up);
   if(up === !el.classList.contains('guard-down')) return;
@@ -58499,7 +58516,7 @@ function applySkinClasses(root){
     if(cls && !t.classList.contains(cls)){ t.classList.add(cls, 'has-skin'); t.dataset.skin = sk; }
   });
 }
-(()=>{ let q = false; new MutationObserver(()=>{ if(q) return; q = true; requestAnimationFrame(()=>{ q = false; if(document.getElementById('rowMine')) applySkinClasses(); }); }).observe(document.documentElement, {childList:true, subtree:true}); })();
+(()=>{ let q = false; new MutationObserver(()=>{ if(q || !document.getElementById('rowMine')) return; q = true; requestAnimationFrame(()=>{ q = false; if(document.getElementById('rowMine')) applySkinClasses(); }); }).observe(document.documentElement, {childList:true, subtree:true}); })();
 // Damage numbers (2026-10-22, package DN, owner: "Rule <Damage Type Emoji> <Number> <Target's Damage Modifier> e.g. 🔥20⛨ ... ❇❄️14🦴"):
 // <type glyph><number><mark>. The type glyph is the element's symbol from the attack label (EL's set: atkGlyphOf); a plain physical hit
 // has none. A crit puts the game's crit fist 👊 first (alone for a physical crit, 👊❄️ for an elemental one; the game's own crit mark is
@@ -59705,46 +59722,23 @@ function w2StatusBadges(c, badges){
 // vis3CentrePips measures each pip picture's drawn part once (its opaque pixels' box on a 48 px canvas: its sprite-sheet cell, or its own
 // file when it is not in the sheet; cached per picture) and shifts the picture by the difference
 // (the CSS translate property, in % of the picture), when it is off by 4% or more. Run on the board's rows after each redraw.
-const VIS3_PIP_OFF = new Map(), VIS3_ATLAS = {};
-// the picture an emoji <img> shows: its own src, or (the sprite sheet, EMOJI_ATLAS: src is a blank GIF, the picture its background) its
-// cell of the sheet, read from the computed background (size W/c x 100%, position x / (W - c) x 100%: both in cells)
-function vis3PipSource(img){
-  if(!img.classList.contains('emo')) return (img.complete && img.naturalWidth) ? {key: img.currentSrc || img.src, im: img, sx: 0, sy: 0, sw: img.naturalWidth, sh: img.naturalHeight} : undefined;
-  const cs = getComputedStyle(img), m = /url\("?([^")]+)"?\)/.exec(cs.backgroundImage || ''); if(!m) return null;
-  const url = m[1], key = url + '|' + cs.backgroundPosition + '|' + cs.backgroundSize;
-  let at = VIS3_ATLAS[url]; if(!at){ at = VIS3_ATLAS[url] = new Image(); at.decoding = 'async'; at.src = url; }
-  if(!at.complete || !at.naturalWidth) return {wait: at};
-  const pc = v=> parseFloat(v) / 100, sz = (cs.backgroundSize || '').split(/\s+/).map(pc), ps = (cs.backgroundPosition || '').split(/\s+/).map(pc);
-  if(!(sz[0] > 0) || !(sz[1] > 0)) return null;
-  const cw = at.naturalWidth / sz[0], ch = at.naturalHeight / sz[1];
-  return {key, im: at, sx: (ps[0] || 0) * (sz[0] - 1) * cw, sy: (ps[1] || 0) * (sz[1] - 1) * ch, sw: cw, sh: ch};
-}
-// 2026-11-12 (package PERF3): an atlas emoji's offset is known from its class (set + cell), so a redraw does not read getComputedStyle of every pip (each read
-// made the browser redo the page's styles right after the board was rebuilt).
-const VIS3_CLS_OFF = new Map();
+// 2026-12-31 (LAG4): a sheet emoji's offset comes with the sheet (EMOJI_ATLAS[set].off, made by tools/emoji/offsets.py); it was drawn on a canvas and read back the first time each one showed.
+// Only a picture with its own file is still measured.
+const VIS3_PIP_OFF = new Map();
 function vis3PipOffset(img){
-  const ck = img.classList.contains('emo') ? img.className : null;
-  if(ck !== null && VIS3_CLS_OFF.has(ck)) return VIS3_CLS_OFF.get(ck);
-  const src = vis3PipSource(img); if(src === undefined) return undefined; if(!src) return null; if(src.wait) return src;
-  if(VIS3_PIP_OFF.has(src.key)){ if(ck !== null) VIS3_CLS_OFF.set(ck, VIS3_PIP_OFF.get(src.key)); return VIS3_PIP_OFF.get(src.key); }
-  let off = null;
-  try{ const N = 48, cv = vis3PipOffset.cv || (vis3PipOffset.cv = document.createElement('canvas')); cv.width = N; cv.height = N;
-    const g = cv.getContext('2d', {willReadFrequently: true}); g.clearRect(0, 0, N, N); g.drawImage(src.im, src.sx, src.sy, src.sw, src.sh, 0, 0, N, N);
+  const e = /emoji-(\S+) emo e-(\S+)/.exec(img.className), key = e ? e[0] : img.complete && img.naturalWidth ? img.currentSrc || img.src : undefined;
+  if(key === undefined || VIS3_PIP_OFF.has(key)) return VIS3_PIP_OFF.get(key);
+  let off = null; const far = (fx, fy)=> Math.abs(fx) >= .04 || Math.abs(fy) >= .04 ? [fx, fy] : null;
+  if(e){ const t = EMOJI_ATLAS && EMOJI_ATLAS[e[1]], q = t && t.off && t.off[e[2]]; if(q) off = far(-q[0], -q[1]); }
+  else try{ const N = 48, cv = document.createElement('canvas'); cv.width = N; cv.height = N; const g = cv.getContext('2d', {willReadFrequently: true}); g.drawImage(img, 0, 0, N, N);
     const d = g.getImageData(0, 0, N, N).data; let x0 = N, y0 = N, x1 = -1, y1 = -1;
     for(let y = 0; y < N; y++) for(let x = 0; x < N; x++) if(d[(y * N + x) * 4 + 3] > 60){ if(x < x0) x0 = x; if(x > x1) x1 = x; if(y < y0) y0 = y; if(y > y1) y1 = y; }
-    if(x1 >= 0){ const fx = (x0 + x1 + 1) / 2 / N - .5, fy = (y0 + y1 + 1) / 2 / N - .5; off = (Math.abs(fx) >= .04 || Math.abs(fy) >= .04) ? [fx, fy] : null; } }catch(e){ off = null; } // (a picture from another site can't be read: left as it is)
-  VIS3_PIP_OFF.set(src.key, off); if(ck !== null) VIS3_CLS_OFF.set(ck, off); return off;
+    if(x1 >= 0) off = far((x0 + x1 + 1) / 2 / N - .5, (y0 + y1 + 1) / 2 / N - .5); }catch(err){} // (a picture from another site can't be read: left as it is)
+  VIS3_PIP_OFF.set(key, off); return off;
 }
-// 2026-11-11 (package PERF2): every pip is measured first (vis3PipSource reads its computed background) and only then moved. Read, write,
-// read, write made the browser redo the page's styles once per pip on every board redraw.
 function vis3CentrePips(root){
-  try{ const put = (img, o)=>{ img.style.translate = o ? `${(-o[0] * 100).toFixed(1)}% ${(-o[1] * 100).toFixed(1)}%` : ''; };
-    const apply = img=>{ const o = vis3PipOffset(img); if(o === undefined) return; if(o && o.wait){ o.wait.addEventListener('load', ()=> apply(img), {once: true}); return; } put(img, o); };
-    const now = [];
-    (root || document).querySelectorAll('.badges .abadge img').forEach(img=>{
-      if(!img.complete){ img.addEventListener('load', ()=> apply(img), {once: true}); return; }
-      const o = vis3PipOffset(img); if(o === undefined) return; if(o && o.wait){ o.wait.addEventListener('load', ()=> apply(img), {once: true}); return; } now.push([img, o]); });
-    now.forEach(([img, o])=> put(img, o)); }catch(e){}
+  const apply = img=>{ const o = vis3PipOffset(img); if(o !== undefined) img.style.translate = o ? `${(-o[0] * 100).toFixed(1)}% ${(-o[1] * 100).toFixed(1)}%` : ''; };
+  try{ (root || document).querySelectorAll('.badges .abadge img').forEach(img=>{ if(img.complete) apply(img); else img.addEventListener('load', ()=> apply(img), {once: true}); }); }catch(e){}
 }
 // 2026-10-31 (package UI9, BB2; owner: "the trap animation (red circles circling and diving into the middle) drops to 50% opacity, plus inward-falling
 // rosso rectangles that fade in over the first 20% of their fall ... a trap look (snapping jaws / closing frame). The '<trap emoji> <number>' label over
@@ -67605,7 +67599,7 @@ function nav3MoreSheet(){
 function nav3Coins(){ const c = document.getElementById('nav3Coins'); if(!c) return;
   if(!(matchState && !matchState.over)){ document.body.classList.toggle('res-leaves', nav4Of(currentTab) === 'shops' || currentTab === 'nest' || currentTab === 'guild' /* the Rename Ticket */ || (currentTab === 'codex' && codexSubTab === 'forge'));
     document.body.classList.toggle('res-energy', currentEnergy() < mapEnergyBase(mainConquestMaps().findIndex(x=> x.id === conquestSelectedMap))[1] /* less than a fight costs on the map you are on */ || (currentTab === 'play' && ['raid', 'dungeons'].includes(playSubTab)) || [...document.querySelectorAll('button[data-energy-cost]')].some(b=> +b.dataset.energyCost > 0 && b.getClientRects().length)); }
-  const h = `${mapleLeafIconHTML()} ${(myCurrencies && myCurrencies.gold) || 0}`; if(c.innerHTML !== h) c.innerHTML = h; }
+  const h = `${mapleLeafIconHTML()} ${(myCurrencies && myCurrencies.gold) || 0}`; htmlOnce(c, h); }
 function nav3Mount(){
   if(document.getElementById('nav3Tabs')) return;
   const tb = document.querySelector('.topbar'), chip = document.getElementById('accountChip'); if(!tb) return;
@@ -67656,7 +67650,7 @@ function fightRailSync(){
   handCentre();
   const bf = document.getElementById('battlefieldEl');
   if(bf && !bf._bwRO && window.ResizeObserver){ bf._bwRO = new ResizeObserver(()=>{ try{ fightRailSync(); }catch(e){} }); bf._bwRO.observe(bf); } // 2026-12-23 (BATTLE2): the tools and hand follow the frame when the fit widens it
-  { const mk = ()=>{ const bf2 = document.getElementById('battlefieldEl'); if(!bf2 || innerWidth < 900) return; document.documentElement.style.setProperty('--rail-r', Math.max(10, Math.round(innerWidth - bf2.getBoundingClientRect().right - 82)) + 'px'); }; mk(); requestAnimationFrame(mk); }
+  { const mk = ()=>{ const bf2 = document.getElementById('battlefieldEl'); if(!bf2 || innerWidth < 900) return; const v = Math.max(10, Math.round(innerWidth - bf2.getBoundingClientRect().right - 82)) + 'px', st = document.documentElement.style; if(st.getPropertyValue('--rail-r') !== v) st.setProperty('--rail-r', v); }; mk(); requestAnimationFrame(mk); }
 }
 // HANDPOSE:BEGIN 2026-12-23 (BATTLE2, owner point 2): the hand (leader included) centred on the board; a few px up over the hand or while touched, a few px down over the board and in the battle (BATTLE1, 2026-12-25)
 function handBox(){ // the hand's resting box in window px: offsets, so the pose's own transform never feeds back
@@ -67668,6 +67662,8 @@ function handBox(){ // the hand's resting box in window px: offsets, so the pose
   const lw = document.getElementById('leaderWidgetWrap'), L = lw && lw.offsetWidth ? at(lw) : null, lead = L && L.t < s.b && L.b > s.t ? L : null, all = cs.concat(lead || []); if(!all.length) return null;
   const B = at(bf); return {l: Math.min(...all.map(q=> q.l)), r: Math.max(...all.map(q=> q.r)), t: Math.min(...all.map(q=> q.t)), h: Math.max(...all.map(q=> q.b - q.t)), lead, pad /* 2026-12-25 (POLISH5): the phone strip's clip margin is not room for cards */, strip: s, bfC: (B.l + B.r) / 2, bfB: B.b, n: cs.length, cardsW};
 }
+// 2026-12-31 (LAG4): the two values the hand's cards read, on their own row and kept for the row of the next redraw. On the page's root each change restyled every element of the page (four passes of 500+ in a turn).
+const handVars = {}; function handVarSet(k, v){ if(handVars[k] === v) return false; handVars[k] = v; document.querySelectorAll('.bottom-play-row').forEach(r=> r.style.setProperty(k, v)); return true; }
 let handBoxC = null; // 2026-12-23 (BATTLE2 lagscan): the hand's box, measured when the hand is laid out (handCentre), not on every pointer move
 function handCentre(again){
   const root = document.documentElement, g = handBox(); handBoxC = null; if(!g) return;
@@ -67676,15 +67672,15 @@ function handCentre(again){
   let left = 4; document.querySelectorAll('.bottom-play-row > :is(.match-castle-tile, #deckWidgetBottom, .graveyard-pile)').forEach(el=>{ const q = same(el); if(q && q.right < g.bfC) left = Math.max(left, q.right + 6); });
   const own = document.querySelectorAll('#handStrip > .card-tile'), need = own.length ? own.length * (own[0].offsetWidth + 6) + (g.r - g.l - g.cardsW) : 0, // 2026-12-25 (BATTLE1): centred while it fits; with the bramble in the row a full hand goes off centre, not into a pile
     room = Math.max(2 * Math.min(g.bfC - left, limit - g.bfC), Math.min(limit - left, need)) - (g.r - g.l - g.cardsW) - 2, rv = Math.floor(Math.max(120, innerWidth < 900 ? Math.min(room, g.strip.r - g.strip.l - g.pad) : room)) + 'px'; // 2026-12-23 (BATTLE2): everything that isn't the cards' own run (leader, gap, fan lean) comes off the room
-  if(root.style.getPropertyValue('--hand-room') !== rv){ root.style.setProperty('--hand-room', rv); if(!again) return handCentre(true); } // the overlap changed: measure once more, only once
+  if(handVarSet('--hand-room', rv) && !again) return handCentre(true); // the overlap changed: measure once more, only once
   const dx = Math.round(Math.max(left - g.l, Math.min(limit - g.r, g.bfC - (g.l + g.r) / 2))) + 'px';
-  if(root.style.getPropertyValue('--hand-dx') !== dx) root.style.setProperty('--hand-dx', dx);
+  handVarSet('--hand-dx', dx);
 }
 function handPose(v){ const d = document.documentElement.dataset; if((d.hand || '') !== v){ if(v) d.hand = v; else delete d.hand; } }
 function handPoseAt(x, y){
   if(!document.body.classList.contains('bw-in-match')){ handBoxC = null; return handPose(''); }
   const g = handBoxC || (handBoxC = handBox()); if(!g) return handPose('');
-  const dx = parseFloat(document.documentElement.style.getPropertyValue('--hand-dx')) || 0, cur = document.documentElement.dataset.hand;
+  const dx = parseFloat(handVars['--hand-dx']) || 0, cur = document.documentElement.dataset.hand;
   const top = g.t + (cur === 'down' ? 4 : cur === 'up' ? -12 : 0); // the edge the pointer sees now, so a moving hand doesn't flicker
   handPose(y >= top && x >= g.l + dx - 12 && x <= g.r + dx + 12 ? 'up' : y < g.bfB ? 'down' : '');
 }
@@ -69803,7 +69799,7 @@ function openPackAnimation(pack, opened, opts){
     const bits = [`${rest.length} packs`]; if(metal) bits.push(TX('ui.ore1-plus', {n: metal})); if(kroon && !KROONI_RETIRED) bits.push(`👑 +${kroon} Krooni`); /* 2026-10-23 (TU2) */ if(levels.length) bits.push(packLevelUpsHTML(levels, defs)); // 2026-10-23 (package RW5, owner item 13): names the cards that levelled
     packIdx = opened.length - 1;
     overlay.innerHTML = topBar() + `<div class="po2-stage po2-summary po2-all">
-      <div class="po2-sum-grid is-dense">${ids.map(k=>{ const t = tally.get(k), id = t.id; return `<div class="po-card is-flipped po2-sum-card ${t.isNew?'is-new':''}${t.n > 1 ? ' res3-pile' : '' /* RES3 (2026-10-26, G16): copies stack */}" style="--c:${Math.min(3, t.n - 1)}" data-poview="${id}" ${poPullAttrs(t.r)} tabindex="0" role="button" aria-label="View ${escapeAttr(defOf(id).name||id)} large">${poTile(defOf(id), {editable:false, size:'full', extraClass: [tierOf(id) >= 4 ? holoClass(defOf(id)) : '', pullClass(t.r, defOf(id))].filter(Boolean).join(' ')})}${ui23CardTagsHTML(t.seenNew, t.isNew, 'po2-new-tag')}${t.n > 1 ? `<span class="po2-x">×${t.n}</span>` : ''}${poEditBtn(id)}</div>`; }).join('')}</div>
+      <div class="po2-sum-grid is-dense">${ids.map(k=>{ const t = tally.get(k), id = t.id; return `<div class="po-card is-flipped po2-sum-card ${t.isNew?'is-new':''}${t.n > 1 ? ' res3-pile' : '' /* RES3 (2026-10-26, G16): copies stack */}" style="--c:${Math.min(3, t.n - 1)}" data-c="${Math.min(3, t.n - 1)}" data-poview="${id}" ${poPullAttrs(t.r)} tabindex="0" role="button" aria-label="View ${escapeAttr(defOf(id).name||id)} large">${poTile(defOf(id), {editable:false, size:'full', extraClass: [tierOf(id) >= 4 ? holoClass(defOf(id)) : '', pullClass(t.r, defOf(id))].filter(Boolean).join(' ')})}${ui23CardTagsHTML(t.seenNew, t.isNew, 'po2-new-tag')}${t.n > 1 ? `<span class="po2-x">×${t.n}</span>` : ''}${poEditBtn(id)}</div>`; }).join('')}</div>
       <div class="pack-open-foot" id="poFoot"><p>${[nNew ? `<b>${nNew} new card${nNew===1?'':'s'}!</b>` : ''].concat(bits).filter(Boolean).join(' · ')}</p>${footActions()}</div>
     </div>`;
     poClearFlights();
@@ -69823,7 +69819,7 @@ function openPackAnimation(pack, opened, opts){
     const bits = []; if(levels.length) bits.push(packLevelUpsHTML(levels, defs));
     overlay.innerHTML = `<div class="po2-top"><span class="po2-count">${escapeHtml(TX('ui.pl1-session-title', {n: all.length}))}</span></div><div class="po2-stage po2-summary po2-all pl1-session">
       <p class="pl1-session-kinds">${kinds.map(k=> `<span>${escapeHtml(k)}</span>`).join('')}</p>
-      <div class="po2-sum-grid is-dense">${ids.map(k=>{ const t = tally.get(k), id = t.id; return `<div class="po-card is-flipped po2-sum-card ${t.isNew?'is-new':''}${t.n > 1 ? ' res3-pile' : '' /* RES3 (2026-10-26, G16): copies stack */}" style="--c:${Math.min(3, t.n - 1)}" data-poview="${id}" ${poPullAttrs(t.r)} tabindex="0" role="button" aria-label="View ${escapeAttr(defOf(id).name||id)} large">${poTile(defOf(id), {editable:false, size:'full', extraClass: [tierOf(id) >= 4 ? holoClass(defOf(id)) : '', pullClass(t.r, defOf(id))].filter(Boolean).join(' ')})}${ui23CardTagsHTML(t.seenNew, t.isNew, 'po2-new-tag')}${t.n > 1 ? `<span class="po2-x">×${t.n}</span>` : ''}${poEditBtn(id)}</div>`; }).join('')}</div>
+      <div class="po2-sum-grid is-dense">${ids.map(k=>{ const t = tally.get(k), id = t.id; return `<div class="po-card is-flipped po2-sum-card ${t.isNew?'is-new':''}${t.n > 1 ? ' res3-pile' : '' /* RES3 (2026-10-26, G16): copies stack */}" style="--c:${Math.min(3, t.n - 1)}" data-c="${Math.min(3, t.n - 1)}" data-poview="${id}" ${poPullAttrs(t.r)} tabindex="0" role="button" aria-label="View ${escapeAttr(defOf(id).name||id)} large">${poTile(defOf(id), {editable:false, size:'full', extraClass: [tierOf(id) >= 4 ? holoClass(defOf(id)) : '', pullClass(t.r, defOf(id))].filter(Boolean).join(' ')})}${ui23CardTagsHTML(t.seenNew, t.isNew, 'po2-new-tag')}${t.n > 1 ? `<span class="po2-x">×${t.n}</span>` : ''}${poEditBtn(id)}</div>`; }).join('')}</div>
       <div class="pack-open-foot" id="poFoot"><p>${[nNew ? `<b>${nNew} new card${nNew===1?'':'s'}!</b>` : ''].concat(bits).filter(Boolean).join(' · ')}</p>${footActions()}</div>
     </div>`;
     poClearFlights();
@@ -72490,7 +72486,7 @@ function loadAtmosphere(){ try{ return localStorage.getItem(ATMO_KEY) || 'live';
 function timeOfDay(d){ const h = (d || new Date()).getHours(); return h>=5 && h<8 ? 'dawn' : h>=8 && h<17 ? 'day' : h>=17 && h<20 ? 'dusk' : 'night'; }
 function currentTimeOfDay(){ return document.body && document.body.dataset.tod || timeOfDay(); }
 let liveClockTimer = null;
-let atmoRaf = null, atmoWait = 0;
+let atmoWait = 0;
 function setAtmosphere(id){
   if(!ATMOSPHERES.some(a=> a.id===id)) id = 'off';
   try{ localStorage.setItem(ATMO_KEY, id); }catch(e){}
@@ -72505,7 +72501,7 @@ function setAtmosphere(id){
   const fx = id==='live' ? ({dawn:'golden', day:'off', dusk:'golden', night:'moonlit'})[document.body.dataset.tod] : id;
   let tint = document.getElementById('atmoTint'); if(!tint){ tint = document.createElement('div'); tint.id = 'atmoTint'; document.body.appendChild(tint); }
   let cv = document.getElementById('atmoCanvas'); if(!cv){ cv = document.createElement('canvas'); cv.id = 'atmoCanvas'; document.body.appendChild(cv); }
-  if(atmoRaf){ cancelAnimationFrame(atmoRaf); atmoRaf = null; } clearTimeout(atmoWait);
+  clearTimeout(atmoWait);
   const ctx = cv.getContext('2d'); ctx.clearRect(0,0,cv.width,cv.height);
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(fx==='off' || reduce){ cv.hidden = true; return; }
@@ -72528,20 +72524,22 @@ function setAtmosphere(id){
   const sprite = (col)=>{ const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d');
     const rg = g.createRadialGradient(16,16,0,16,16,16); rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = rg; g.fillRect(0,0,32,32); return c; };
   const moteImg = sprite(fx==='moonlit' ? 'rgba(210,255,140,1)' : 'rgba(255,236,170,.85)');
-  let lastDraw = 0, paused = false;
+  let paused = false;
   // 2026-12-15 (package LAG2): a list screen (deck, Codex / Forge, Shop, Nest, Profile) draws no motes and wakes four times a second instead of every frame; Home and the maps keep the look
+  // 2026-12-31 (package LAG4): so do a fight, a covered map, Low effects and a hidden tab, on a timer that asks for no frame; and a drawing screen asks for a frame when the next picture is due, not 60 times a second
+  const run = cv._run = {}; // a newer look ends this one's loop
+  const nap = ()=>{ atmoWait = setTimeout(()=> frame(performance.now()), 250); };
   const LIST_TABS = {deck:1, codex:1, shop:1, nest:1, profile:1};
   const frame = t=>{
-    if(document.body.dataset.atmo !== id) return;
-    if(LIST_TABS[document.body.dataset.tab]){ if(!cv._listCleared){ ctx.clearRect(0,0,VW,VH); cv._listCleared = true; } atmoWait = setTimeout(()=>{ atmoRaf = requestAnimationFrame(frame); }, 250); return; } cv._listCleared = false;
-    atmoRaf = requestAnimationFrame(frame);
+    if(document.body.dataset.atmo !== id || cv._run !== run) return;
+    if(LIST_TABS[document.body.dataset.tab]){ if(!cv._listCleared){ ctx.clearRect(0,0,VW,VH); cv._listCleared = true; } return nap(); } cv._listCleared = false;
     const inFight = typeof matchState !== 'undefined' && matchState && !matchState.over;
-    if(inFight){ if(!paused){ ctx.clearRect(0,0,VW,VH); paused = true; document.body.classList.add('in-fight'); } return; }
+    if(inFight){ if(!paused){ ctx.clearRect(0,0,VW,VH); paused = true; document.body.classList.add('in-fight'); } return nap(); }
     if(paused){ paused = false; document.body.classList.remove('in-fight'); }
-    if(!fxAtLeast('med')){ if(!cv._fxCleared){ ctx.clearRect(0,0,VW,VH); cv._fxCleared = true; } return; } cv._fxCleared = false;
-    if(document.hidden) return;
-    if(document.body.dataset.tab === 'play' && mapCovered()){ if(!cv._coverCleared){ ctx.clearRect(0,0,VW,VH); cv._coverCleared = true; } return; } cv._coverCleared = false; // 2026-12-05 (PERF1205d): nothing drawn under a panel on the map
-    if(t - lastDraw < mapCanvasGap() - 3) return; lastDraw = t;
+    if(!fxAtLeast('med')){ if(!cv._fxCleared){ ctx.clearRect(0,0,VW,VH); cv._fxCleared = true; } return nap(); } cv._fxCleared = false;
+    if(document.hidden) return nap();
+    if(document.body.dataset.tab === 'play' && mapCovered()){ if(!cv._coverCleared){ ctx.clearRect(0,0,VW,VH); cv._coverCleared = true; } return nap(); } cv._coverCleared = false; // 2026-12-05 (PERF1205d): nothing drawn under a panel on the map
+    bwDrawSoon(frame);
     ctx.clearRect(0,0,VW,VH);
     ps.forEach((q,i)=>{
       if(fx==='rain'){ q.y += 28*q.v; q.x -= 4*q.v; if(q.y > VH){ q.y = -20; q.x = rnd()*VW + 60; }
@@ -72554,7 +72552,7 @@ function setAtmosphere(id){
         const r = q.s*4; ctx.globalAlpha = Math.max(0, a); ctx.drawImage(moteImg, q.x - r, q.y - r, r*2, r*2); ctx.globalAlpha = 1; }
     });
   };
-  atmoRaf = requestAnimationFrame(frame);
+  bwDrawSoon(frame);
 }
 try{ if(loadAtmosphere()!=='off') setTimeout(()=> setAtmosphere(loadAtmosphere()), 400); }catch(e){}
 // Admin/testing: ?tod=night (or dawn/day/dusk) previews a phase without waiting for the clock.

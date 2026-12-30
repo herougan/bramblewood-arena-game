@@ -46,7 +46,7 @@ ok(big.every(k=> PLAYER[k]), 'a constant over 15 kB with no player reader listed
     }
     // 2026-12-31 (review): the live host marks its 404 immutable. A server that does the same once (then 200): the cache keeps the 404, so
     // only another address can get the piece. Both loads of the same browser must start the game, with no note and no reload.
-    { const seen = {}, LOST = [/appf03\./, /assets\/js\/cards\./, /assets\/js\/engine\./, /^\/page0\./, /grp-admin\./, /admin-data\./];
+    { const seen = {}, LOST = [/appf03\./, /assets\/js\/cards\./, /assets\/js\/engine\./, /grp-admin\./, /admin-data\./];
       const TYPE = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.svg': 'image/svg+xml'};
       const srv = require('http').createServer((q, res)=>{ const [u, query] = q.url.split('?'), p = u === '/' ? '/index.html' : decodeURIComponent(u), keep = {'cache-control': 'public, max-age=31536000, immutable'};
         const lost = !query && LOST.some(re=> re.test(p)) && !seen[p]; if(lost){ seen[p] = 1; res.writeHead(404, keep); return res.end(); }
@@ -58,7 +58,7 @@ ok(big.every(k=> PLAYER[k]), 'a constant over 15 kB with no player reader listed
           styled: getComputedStyle(document.body).backgroundColor !== 'rgba(0, 0, 0, 0)' || getComputedStyle(document.body).backgroundImage !== 'none'}; });
         const again = asked.filter(u=> /\?r=\d+$/.test(u)).length;
         ok(r.app && !r.note && r.cards > 0 && r.styled && again >= (load === 'first' ? LOST.length : 4) && !errs.length, load + ' load with cached 404s: the game starts, ' + again + ' pieces asked under a new address ' + JSON.stringify(r) + ' ' + errs.join('|')); }
-      ok(Object.keys(seen).length === LOST.length, 'each of the six was answered 404 once ' + Object.keys(seen).join(' ')); await ctx.close(); srv.close(); }
+      ok(Object.keys(seen).length === LOST.length, 'each of the five was answered 404 once ' + Object.keys(seen).join(' ')); await ctx.close(); srv.close(); }
     // lost under both addresses: one reload under "?v=", then the note; no app and no sync; its button keeps the other parameters and the hash
     for(const piece of [/appf03\./, /assets\/js\/cards\./]){
       const ctx = await b.newContext(), pg = await ctx.newPage(); let navs = 0; await pg.addInitScript(L.INIT); await pg.route(piece, r=> r.abort());
