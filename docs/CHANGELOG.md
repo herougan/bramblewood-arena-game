@@ -1,9 +1,10 @@
 ## 2026-12-30 Package ART33 batch 1 - new PixelLab floors, backgrounds and the River Dolphin (owner item 25)
 - **Battle floors (top-down, wide):** Bramblewood Outskirts, Thistlewood, Pebble Beach, Gannet Cliffs, Caves & Alcoves, Savanna Reaches (Maps 0, 1, 2, 5, 9, 17).
 - **Backgrounds around the board:** new eye-level pictures for the same six maps.
-- **Maps 0-40:** new battle floors and eye-level backgrounds for almost every map and submap (the floors of Maps 8 and 19 stay). Three redos after review: Map 2 shingle, Map 9 cracked cave stone, Map 0 sunny morning. Floors that came out very bright are dimmed.
+- **Maps 0-40:** new battle floors and eye-level backgrounds for almost every map and submap (the floors of Maps 8 and 19 stay), and new near-isometric map art where the old one was flat noise. Three redos after review: Map 2 shingle, Map 9 cracked cave stone, Map 0 sunny morning. Floors that came out very bright are dimmed.
 - **Card packs:** 15 wrapper pictures and a sample set of parts for an opening animation, not wired in yet (`docs/art/art33-2026-12-30.md`).
 - **River Dolphin:** new card art (a real Amazon river dolphin underwater). Prompts and picks: `tools/art/art33_prompts.json`; import `tools/art/art33_import_2026_12_30.py`.
+- Maps wearing the new map art carry no sway copies and no tap spots (crystal, water, bush and tree sounds): the old spots were placed on the old pictures.
 
 ## 2026-12-25 Package FIRSTHOUR1: the first hour, after the simulated playtest (PT1-2, 3, 5-10)
 - **Dropping a card:** let go anywhere on the board and the card goes to the nearest free slot (before: only your row's own band took it; 416 drops bounced back unsaid). On a phone the board pulls back while you hold a card, so both open ends are in view. A drop that cannot count says why in one line. The leader too.
