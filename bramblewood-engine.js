@@ -6824,6 +6824,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // The last two are read in watchScan (after every move, play, spell and upkeep), so no damage or status path has to call them.
   const S2_AFFLICT = {poison: c=> (c.poison|0) + (c.gpoison|0), bleed: c=> c.bleed|0, burn: c=> c.burn|0, decay: c=> c.decay|0, freeze: c=> c.frozen|0, sleep: c=> c.asleep|0, paralyze: c=> c.paralyzed|0,
     stun: c=> c.stunned|0, blind: c=> c.blind|0, confuse: c=> c.confused|0, shock: c=> c.shocked|0, fragile: c=> c.brittle|0, feeble: c=> c.feeble|0};
+  const S2_SOURCES = ['poison', 'greaterPoison', 'bleed', 'poisonPowder', 'sleepPowder', 'paralysisPowder', 'fireArrow', 'iceArrow', 'poisonArrow', 'serratedArrow', 'fireBolt', 'iceBolt', 'poisonBolt', 'shockBolt', 'freeze', 'stunOnHit', 'shock', 'decay', 'confuse', 'blind', 'rend', 'enfeeble', 'brittle', 'miasma']; // what the CPU looks for beside On Affliction
   const s2Hooks = new WeakMap(), S2_LOW_AT = 50; let s2InBramble = false, s2ScanNo = 0;
   function s2Has(c, hook){ const d = c && CARD_DEFS[c.defId]; if(!d) return false; let m = s2Hooks.get(d); if(!m) s2Hooks.set(d, m = {}); return m[hook] === undefined ? (m[hook] = trigsOf(d).some(t=> t.on === hook)) : m[hook]; }
   function s2BrambleHurt(players, sideOf, pid, src, dmg, stats, events){
@@ -9199,7 +9200,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       // earlier per-trigger flag) is now simply the default.
       // 2026-10-11 (16:56 list, item 9): also off while Stunned, Frozen or Asleep. Primed cards keep every trigger online.
       if(boardCard && !ALWAYS_ON_HOOKS.has(hook) && !t.whileWaiting && !(def.effects && def.effects.primed) && (boardCard.wait>0 || boardCard.stunned || boardCard.frozen>0 || dozing(boardCard))) return;
-      if(hook==='perTurn' && Number(t.every) > 1 && boardCard){ const ek = 'every:' + (t.keyword || i); boardCard._every = boardCard._every || {}; boardCard._every[ek] = (boardCard._every[ek]||0) + 1; if(boardCard._every[ek] % Math.round(Number(t.every)) !== 0) return; } // EN8 (2026-10-24): t.every K, every K-th Ready turn (Stonecutter: 2)
+      if(hook==='perTurn' && Number(t.every) > 1 && boardCard){ const ek = 'every:' + (t.keyword || i); boardCard._every = boardCard._every || {}; boardCard._every[ek] = (boardCard._every[ek]||0) + 1; if((boardCard._every[ek] - (t.keyword ? 0 : 1)) % Math.round(Number(t.every)) !== 0) return; } // EN8 (2026-10-24): t.every K, every K-th Ready turn (Stonecutter: 2); a card's own line starts on its first (SKILLS2, 2026-12-30: Ant Hill as before)
       if(t.keyword !== 'archer' /* its turn already rolled Confused's coin (BX, 2026-10-21) */ && confusedFumbles(boardCard, mySide, events, t.do)) return; // Confused: the trigger fumbles half the time (2026-10-19: one helper, the same coin flip)
       if(boardCard && slips()){ if(recordEvents && events) events.push({type:'slipFizzle', side:mySide, defId:boardCard.defId, uid:boardCard.uid, what:t.do}); return; } // Slippery (2026-10-16): "triggers/effects to fail" 1 in 2
       // A cost step (2026-10-16, user: "New action: On Attack, Burn 1 Lumber, Deal N extra fire damage on hit. ... So the mid-action
@@ -9899,6 +9900,13 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(e.excavate) v += (ai.deck.some(id=> isFossilDef(CARD_DEFS[id])) ? 1 : (ai.graveyard || []).length ? 0.6 : -0.5) * numN(e.excavate, 1);
     if(e.counterattack) v += Math.min(3, foes.filter(c=> (c.atk || 0) > 0 && !rangedSwingOf(effectsOf(c))).length) * 0.3;
     if(typeof e.blind === 'number' || e.blind === true) v += Math.min(8, foes.reduce((m, c)=> Math.max(m, c.atk || 0), 0)) * 0.1;
+    // SKILLS2 (2026-12-30): the new triggers by how likely they go off, a Flurry by its extra hits. 0 for every other card.
+    if(Array.isArray(e.triggers)) e.triggers.forEach(t=>{
+      if(t.on === 'onBramble') v += t.whose === 'own' ? (ai.hq && ai.hq.hp < ai.hq.maxHp / 2 ? 1.5 : 0.5) : foes.length < mine.length ? 1.5 : e.flying || e.stealth || e.arrowBramble ? 1 : 0.25; // an open column to strike through
+      if(t.on === 'onAfflict') v += Math.min(3, mine.filter(c=> S2_SOURCES.some(k=> effectsOf(c)[k])).length + (S2_SOURCES.some(k=> e[k]) ? 1 : 0)) * 0.6; // its partners on the field
+      if(t.on === 'onLow') v += Math.min(1, (d.health || 0) / 12); // a big body gets there
+      if(FLURRY_ACTS.includes(t.do) && t.times > 1) v += (flurryN(t.times) - 1) * (Number(t.amount) || 1) * 0.4; });
+    if(e.arrowCount > 1) v += (flurryN(e.arrowCount) - 1) * numN(e.arrow || e.archer, 1) * 0.4;
     return v; }
   // Can this board unit swing at whatever faces it this round? (2026-10-18, the smartest CPU's look across the board.)
   function aiCanSwing(c){ return !!c && (c.atk || 0) > 0 && !(c.wait > 0) && !c.chained && !inRitual(c) /* ENG-RC1 */ && !c.stunned && !(c.frozen > 0) && !dozing(c) && !(c.paralyzed > 0) && !c.cageOf; }

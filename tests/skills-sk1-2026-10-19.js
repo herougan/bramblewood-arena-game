@@ -215,7 +215,7 @@ ok(appSrc.indexOf('// ==== end of Package SK1 (registry)') < appSrc.indexOf('con
 ['formation', 'isolation', 'anchor', 'exploit', 'spoils', 'venomPulse', 'punish'].forEach(k=> ok(new RegExp(`\\{key:'${k}', category:'(passive|evergreen)', (hidden:true, reserved:true, )?label:TX\\('ui\\.skn-`).test(blockA), `${k}: in PASSIVE_DEFS with a TX name`));
 ['sentry', 'expose', 'siege', 'demolisher', 'cure', 'healing'].forEach(k=> ok(blockA.includes(`sk1Patch(PASSIVE_DEFS, '${k}'`), `${k}: patched in place (TX text)`));
 ['onEnemyEnter'].forEach(k=> ok(blockA.includes(`{key:'${k}', label:TX(`), `trigger ${k} in TRIGGER_DEFS`));
-['exploit', 'poisonTick'].forEach(k=> ok(blockA.includes(`{key:'${k}', label:TX(`) || blockA.includes(`{key:'${k}', hidden:true, retired:true`), `action ${k} in ACTION_DEFS`)); // 2026-10-23 (EN4, owner 23:45): Poison Tick is retired (hidden), Pulse replaces it
+['exploit', 'pulse' /* 2026-12-30 (SKILLS2): was poisonTick */].forEach(k=> ok(blockA.includes(`{key:'${k}', label:TX(`) || blockA.includes(`{key:'${k}', hidden:true, retired:true`), `action ${k} in ACTION_DEFS`)); // 2026-10-23 (EN4, owner 23:45): Poison Tick is retired (hidden), Pulse replaces it
 ['heal', 'cleanse', 'expose'].forEach(k=> ok(blockA.includes(`sk1Patch(ACTION_DEFS, '${k}'`), `the ${k} action's text is rewritten`));
 ['sentry', 'expose', 'exploit', 'siege', 'formation', 'isolation', 'anchor', 'spoils', 'venomPulse', 'punish', 'cure', 'healing'].forEach(k=> ok(new RegExp(`\\n  ${k}: [^\\n]*TX\\('ui\\.sk-`).test(blockB), `${k}: a terse SKILL_TEXT line (TX)`));
 ['formation', 'isolation', 'anchor', 'exploit', 'spoils', 'venomPulse', 'punish'].forEach(k=> ok(new RegExp(`\\b${k}:'[^']+'`).test(blockA), `${k}: an icon`));
@@ -230,7 +230,7 @@ ok(appSrc.includes('const m = sk1MigrateSiege(liveCards[id]);'), 'saved / server
 // ---- 14. Texts: TX keys used, terse, in the 12 packs
 const SK1_KEY = /^ui\.(skn-(sentry|expose|siege|formation|isolation|anchor|exploit|spoils|venom-pulse|punish)|sk-(sentry|expose|exploit|siege|formation|isolation|anchor|spoils|venom-pulse|punish|cure)|st-exploit|ls-exploit|exploit-tip|aura-|log-(expose-rounds|exploit|poison-pulse|punish|formation|isolation|aura-off)|float-(sentry|exploit|punish)|trg-on-(enemy-enter|hit|kill-creature)|act-(exploit|poison-tick|expose-desc|cleanse-desc))/; // 2026-11-18 (ENG52, owner 21:06 "Remove Heal as a skill"): ui.sk-healing and ui.act-heal-desc gone (Nursing / Nurse N: ui.sk-nursing, ui.eng52-act-nurse-desc)
 const TKEYS = Object.keys(TXT).filter(k=> SK1_KEY.test(k));
-ok(TKEYS.length === 61, `61 package SK1 TX keys (${TKEYS.length})`); // ENG52 (2026-11-18): 63 less the two Heal texts
+ok(TKEYS.length === 55, `55 package SK1 TX keys (${TKEYS.length})`); // ENG52 (2026-11-18): 63 less the two Heal texts; SKILLS2 (2026-12-30): less On Hit, On Kill (Creature), Poison Tick
 TKEYS.forEach(k=> ok(appSrc.includes(`TX('${k}'`) || R('bramblewood-fx-a.js').includes(`TX('${k}'`), `${k} is used`));
 TKEYS.filter(k=> !/codex|desc|^ui\.act-/.test(k)).forEach(k=> ok(words(TXT[k]) < 20, `${k} is terse (${words(TXT[k])} words)`));
 ok(/hiding/.test(TXT['ui.st-exposed']) && /hiding/.test(TXT['ui.ls-exposed']) && !/crit/.test(TXT['ui.exposed-tip']), 'the Exposed texts describe hiding, not crits');

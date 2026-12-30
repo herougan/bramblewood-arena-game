@@ -3775,7 +3775,7 @@
  "{name} fortifies its bramble: {x}.": "{name} தன் முட்புதரை வலுப்படுத்துகிறது: {x}.",
  "Inspiration {n}: +{atk} Attack, spent on its next attack that hits.": "ஊக்கம் {n}: +{atk} தாக்குதல், அடுத்துத் தாக்கிப் படும்போது செலவாகும்.",
  "inspired {target}: +{n} Inspiration (+{atk}⚔ until it hits) 📯": "{target}-ஐ ஊக்குவித்தது: +{n} ஊக்கம் (படும் வரை +{atk}⚔) 📯",
- "spent its Inspiration: +{atk}⚔ on that hit 📯": "தன் ஊக்கத்தைச் செலவழித்தது: அந்தத் தாக்குதலில் +{atk}⚔ 📯",
+ "spent its Inspiration: +{atk}⚔ on that hit 📯": "தன் ஊக்கத்தைச் செலவழித்தது: அந்த அடிக்கு +{atk}⚔ 📯",
  "Already used: it pounced as it landed.": "ஏற்கனவே பயன்பட்டது: வந்தவுடன் அது பாய்ந்தது.",
  "Day Attack": "பகல் தாக்குதல்",
  "Day Health": "பகல் உயிர்",
@@ -7446,5 +7446,11 @@
  "Takes a weapon onto this unit, unless it carries one: the hit unit's (On Strike) or the enemy's nearest lying one.": "இந்த அலகுக்கு ஓர் ஆயுதத்தை எடுக்கும், ஏற்கனவே இல்லையெனில்: தாக்கப்பட்ட அலகினுடையது (அடிக்கும்போது) அல்லது எதிரியின் அருகில் கிடப்பது.",
  "It gains {n} Prayer token{s} at the start of every turn, from the turn after it arrives; they are gone when it dies or leaves the field. Your Prayer is every token on your units plus your own. Prayer is never spent.": "ஒவ்வொரு முறையின் தொடக்கத்திலும், இது வந்த அடுத்த முறையிலிருந்து, {n} பிரார்த்தனை வில்லைகள் பெறும்; இது இறந்தால் அல்லது களத்தை விட்டால் அவை போகும். உன் பிரார்த்தனை என்பது உன் அலகுகள்மேல் உள்ள எல்லா வில்லைகளும் உன்னுடையவையும். பிரார்த்தனை ஒருபோதும் செலவாகாது.",
  "Your Prayer is every 📿 Prayer token you have: those on your units on the field plus your own. A unit with Prayer N gains N tokens at the start of every turn (from the turn after it arrives); when it dies or leaves the field, its tokens are gone. Once a turn, when you summon an Ecclesia card, you may offer a hand card instead of pitching: it goes to your Removal Zone and you gain 1 Prayer token of your own, which no death can take. Prayer is never spent.": "உங்கள் பிரார்த்தனை என்பது உங்களிடம் உள்ள ஒவ்வொரு 📿 பிரார்த்தனை டோக்கனும்: களத்திலுள்ள உங்கள் அலகுகளின் மேலுள்ளவையும் உங்களுடையவையும். பிரார்த்தனை N உள்ள அலகு ஒவ்வொரு முறையின் தொடக்கத்திலும் N டோக்கன்களைப் பெறும் (அது வந்த அடுத்த முறையிலிருந்து); அது இறந்தாலோ களத்தை விட்டுப் போனாலோ அதன் டோக்கன்கள் போய்விடும். ஒரு முறைக்கு ஒருமுறை, ஓர் எக்லீசியா அட்டையை அழைக்கும்போது, கைவிடுவதற்குப் பதிலாகக் கையிலுள்ள ஓர் அட்டையைக் காணிக்கையாக்கலாம்: அது நீக்கப் பகுதிக்குச் செல்லும், உங்களுக்குச் சொந்தமான 1 பிரார்த்தனை டோக்கன் கிடைக்கும், எந்த மரணமும் அதைப் பறிக்காது. பிரார்த்தனை ஒருபோதும் செலவாகாது.",
- "Aimed Bolt: once a fight, pick an enemy column: {n} damage to the unit there (their bramble if it is empty). It doesn't use your play.": "குறிவைத்த அம்பு: ஒரு சண்டைக்கு ஒருமுறை, எதிரியின் ஒரு நெடுவரிசையைத் தேர்ந்தெடு: அங்குள்ள அலகுக்கு {n} சேதம் (காலியாக இருந்தால் அவர்கள் முட்புதருக்கு). இது உன் ஆட்டத்தைச் செலவழிக்காது."
+ "Aimed Bolt: once a fight, pick an enemy column: {n} damage to the unit there (their bramble if it is empty). It doesn't use your play.": "குறிவைத்த அம்பு: ஒரு சண்டைக்கு ஒருமுறை, எதிரியின் ஒரு நெடுவரிசையைத் தேர்ந்தெடு: அங்குள்ள அலகுக்கு {n} சேதம் (காலியாக இருந்தால் அவர்கள் முட்புதருக்கு). இது உன் ஆட்டத்தைச் செலவழிக்காது.",
+ "deliver {n} {res}": "{n} {res} வழங்கு",
+ "+{n} Attack": "+{n} தாக்குதல்",
+ "+{a} Attack and +{h} Health": "+{a} தாக்குதல், +{h} உயிர்",
+ "{n} Shield": "{n} கேடயம்",
+ "right after each of its attacks, hit or miss; an action can aim at the unit it hit": "இதன் ஒவ்வொரு தாக்குதலுக்கும் பின் உடனே, பட்டாலும் தவறினாலும்; ஒரு செயல் அடிபட்ட அலகைக் குறிவைக்கலாம்",
+ "the start of every turn (or every 2 or 3 turns) while it is Ready (Wait 0, not Stunned, Frozen, Asleep or Paralyzed)": "இது தயாராக இருக்கும்போது (காத்திருப்பு 0; திகைப்பு, உறைவு, உறக்கம், முடக்கம் இல்லை) ஒவ்வொரு முறையின் தொடக்கம் (அல்லது 2 அல்லது 3 முறைகளுக்கு ஒருமுறை)"
 }

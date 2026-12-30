@@ -1583,7 +1583,7 @@ const TRIGGER_DEFS = [
   {key:'onReady', label:'On Ready', desc:'the moment this card\'s Wait first reaches 0 — fires ONCE, not every round. For an effect that repeats every round this card is Ready, use "Every Turn" instead.'},
   {key:'onDeath', label:'On Perish', desc:'the moment this card dies'},
   {key:'onAttacked', label:'On Struck', desc:'every time this card is hit (melee or ranged/skill) and survives'},
-  {key:'onAttack', label:'On Strike', desc:'right after each of its attacks, hit or miss. An action can aim at the unit it hit'},
+  {key:'onAttack', label:'On Strike', get desc(){ return TX('ui.trg-strike-desc'); }},
   {key:'onKill', label:'On Kill', desc:'every time this card lands a killing blow in melee combat'},
   {key:'onExile', retired:true, label:'On Exile', desc:'the moment this card is moved to the Removal Zone (only lumber/grace/draw actions apply here — the card has no board presence to buff)'},
   // onAllySpawn/onEnemySpawn re-scoped (2026-09-27, "Spawn triggers now refer to those spawned
@@ -1612,7 +1612,7 @@ const TRIGGER_DEFS = [
   // as its own trigger in practice even though it's really On Ally Spawn + a condition.
   // SKILLS2 (2026-12-30, owner item 23: "'On every turn' doesn't have a on your turn vs opposing turn since both turns happen at the same time"): every N
   // turns (t.every) took the place of the old whose-turn pick.
-  {key:'perTurn', label:'Every Turn', desc:"the start of every turn (or every 2 or 3 turns) while this card is Ready (Wait 0, not Stunned, Frozen, Asleep or Paralyzed)"},
+  {key:'perTurn', label:'Every Turn', get desc(){ return TX('ui.trg-every-desc'); }},
   {key:'onEnemySpawn', retired:true, label:'On Enemy Spawn', desc:"every time a card the OPPONENT controls is put into play by a card's ABILITY (the Spawn action, On Perish: Spawn) — not a hand play. For a hand play, use \"On Enemy Played\" instead"},
   {key:'onColumnSpawn', retired:true, label:'On Column Spawn', desc:'every time ANY card (either side) is spawned into this card\'s own lane/column'},
   {key:'onAllyDie', label:'On Ally Die', desc:"every time a DIFFERENT card this player controls dies — the flip side of On Perish, which only fires for this card's own death"},
@@ -14623,7 +14623,7 @@ function triggerPreviewText(t){
   let doText;
   switch(t.do){
     case 'damage': doText = `deal ${amt} ${dmgType===FILL ? FILL + ' ' : dmgWord(dmgType)}damage to ${whoTarget}`; break;
-    case 'gain': doText = `deliver ${amt} ${resourceLabel}${(t.resource==='devilry'&&amt!==1)?'s':''}`; break;
+    case 'gain': doText = TX('ui.act-deliver-text', {n: amt, res: resourceLabel + (t.resource === 'devilry' && amt !== 1 ? 's' : '')}); break; // SKILLS2 (2026-12-30): the player's, so never "gain" (Gain is the unit itself)
     case 'refine': doText = `consume 1 lumber (if any) to produce ${amt} Elemental Energy`; break;
     case 'drawCard': doText = `draw ${count} card${count===1?'':'s'}`; break;
     case 'exileGrave': doText = `exile ${count} card${count===1?'':'s'} from your graveyard (+${count} Echo${count===1?'':'es'})`; break;
@@ -14633,13 +14633,8 @@ function triggerPreviewText(t){
     // or Health-only, not both) used to always show BOTH slots jammed together as "+1/+<<>>",
     // literally printing the FILL placeholder marker rather than treating "not set" as "not part
     // of this buff." Now each stat only appears in the sentence when it's actually been set.
-    case 'buff': {
-      const parts = [];
-      if(t.amount!=null && t.amount!=='' && !Number.isNaN(t.amount)) parts.push(`+${amt} Attack`);
-      if(t.amount2!=null && t.amount2!=='' && !Number.isNaN(t.amount2)) parts.push(`+${amt2} Health`);
-      doText = giveOf(parts.length ? parts.join(' and ') : FILL);
-      break;
-    }
+    case 'buff': { const set = x=> x != null && x !== '' && !Number.isNaN(x), a = set(t.amount), h = set(t.amount2);
+      doText = giveOf(a && h ? TX('ui.act-what-both', {a: amt, h: amt2}) : a ? TX('ui.act-what-atk', {n: amt}) : h ? TX('ui.act-what-hp', {n: amt2}) : FILL); break; }
     case 'debuff': {
       const parts = [];
       if(t.amount!=null && t.amount!=='' && !Number.isNaN(t.amount)) parts.push(`-${amt} Attack`);
@@ -14662,7 +14657,7 @@ function triggerPreviewText(t){
     case 'exile': doText = who==='self' ? `exile itself instead of going to the graveyard` : `instantly exile ${whoTarget} to the Removal Zone`; break;
     case 'swapPositions': doText = `swap two random enemy units' positions`; break;
     case 'heal': doText = TX('ui.eng52-act-nurse-text', {n: amt}); break; // ENG52 (2026-11-18, owner 21:06): Nurse N, a random hurt ally (was: heal a chosen target, itself by default)
-    case 'shield': doText = giveOf(`${amt} Shield`); break; // 2026-10-14; ENG19's groups: beside, around, all
+    case 'shield': doText = giveOf(TX('ui.act-what-shield-n', {n: amt})); break; // 2026-10-14; ENG19's groups: beside, around, all
     case 'mindControl': doText = `take control of a ${t.sub||'random'} enemy unit`; break;
     case 'stunPlayer': doText = `make the enemy player skip ${t.count>1 ? t.count + ' turns' : 'their turn'}`; break;
     case 'cleanse': { const w = t.who && t.who!=='self' ? whoTarget : 'itself'; doText = t.amount ? `cleanse ${t.amount} ailment${t.amount===1?'':'s'} from ${w} (curses first)` : `cleanse ${w} of every ailment`; break; }

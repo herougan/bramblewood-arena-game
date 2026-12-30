@@ -264,7 +264,7 @@
     return S; }
   // The cards the balance tools measure (card_balance.js's fieldable list).
   const measured = c=> !c.token && !c.test && !c.hallOfFame && !c.baseId && !c.field;
-  return {make, legacyS, levelOf, rankOf, ritualPts, measured, LADDER};
+  return {make, groupPriced, legacyS, levelOf, rankOf, ritualPts, measured, LADDER};
 });
 
 if(typeof require !== 'undefined' && typeof module !== 'undefined' && require.main === module){

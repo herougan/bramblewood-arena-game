@@ -3160,7 +3160,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.eng21-sk-inspiring": "Attacking gives adjacent allies {n} Inspiration: +1 Attack each on the first hit they land next.",
   "ui.eng21-insp-tip": "Inspiration {n}: +{atk} Attack on the next hit it lands (not on area hits).",
   "ui.eng21-log-inspired": "inspired {target}: +{n} Inspiration (+{atk}⚔ until it hits) 📯",
-  "ui.eng21-log-insp-spent": "spent its Inspiration: +{atk}⚔ on every hit that turn 📯",
+  "ui.eng21-log-insp-spent": "spent its Inspiration: +{atk}⚔ on that hit 📯",
   "ui.eng21-pounce-used": "Already used: it pounced as it landed.",
   "ui.e22-build-head": "Build { {a}/{h} Palisade }",
   "ui.e22-fortify-name": "Fortify",
@@ -5828,7 +5828,14 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.sk-flurry": "Each turn, {k} arrows of {n}, each aimed on its own.",
   "ui.sk-flurry-archer": "Never attacks; each turn, {k} arrows of {n}, each aimed on its own.",
   "ui.sk-flurry-count": "Its Arrow fires {k} times a turn.",
-  "ui.sk-flurry-codex": "The same hit, many times (8 at most): each one aims, misses and meets Armor on its own. It is no attack: On Strike doesn't fire. Inspiration helps the first only."
+  "ui.sk-flurry-codex": "The same hit, many times (8 at most): each one aims, misses and meets Armor on its own. It is no attack: On Strike doesn't fire. Inspiration helps the first only.",
+  "ui.act-deliver-text": "deliver {n} {res}",
+  "ui.act-what-atk": "+{n} Attack",
+  "ui.act-what-hp": "+{n} Health",
+  "ui.act-what-both": "+{a} Attack and +{h} Health",
+  "ui.act-what-shield-n": "{n} Shield",
+  "ui.trg-strike-desc": "right after each of its attacks, hit or miss; an action can aim at the unit it hit",
+  "ui.trg-every-desc": "the start of every turn (or every 2 or 3 turns) while it is Ready (Wait 0, not Stunned, Frozen, Asleep or Paralyzed)"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 function TX(key, vars){

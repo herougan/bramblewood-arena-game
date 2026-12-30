@@ -47,7 +47,7 @@ const turns = new WeakMap(), round = (e, P, first)=>{ const ev = [], t = (turns.
 for(const id of ['strike', 'oldhit']){ const {e, P} = mk(); const a = put(e, P, 1, id), w = put(e, P, 2, 'wall'); swing(e, P, a); ok(w.poison === 2, `2. ${id}: the unit it hit gets 2 Poison (${w.poison})`); }
 { let miss = 0, wrong = 0; for(let s = 1; s <= 40; s++){ const {e, P} = mk(s); const a = put(e, P, 1, 'strike'), w = put(e, P, 2, 'eva'); const ev = swing(e, P, a); const m = ev.some(x=> x.type === 'evaded'); if(m){ miss++; if(w.poison) wrong++; } else if(w.poison !== 2) wrong++; } ok(miss > 5 && !wrong, `2. a dodged swing has no unit it hit (${miss} dodged, ${wrong} wrong)`); }
 // ---- 3. every N turns, no whose turn
-for(const id of ['t2', 't2old']){ const {e, P} = mk(); put(e, P, 1, id); const got = [1, 2, 1, 2].map(f=>{ const l = P[1].lumber; round(e, P, f); return P[1].lumber - l; }).join(''); ok(got === '0101', `3. ${id}: every 2nd turn, whoever strikes first (${got})`); }
+for(const id of ['t2', 't2old']){ const {e, P} = mk(); put(e, P, 1, id); const got = [1, 2, 1, 2].map(f=>{ const l = P[1].lumber; round(e, P, f); return P[1].lumber - l; }).join(''); ok(got === '1010', `3. ${id}: at once, then every 2nd turn, whoever strikes first (${got})`); }
 // ---- 4. Gain is itself, Grant is others
 { const {e, P} = mk(); const a = put(e, P, 1, 'wall', -1), g = put(e, P, 1, 'gain', 0), far = put(e, P, 1, 'wall', 3); ok(g.shield === 4 && !a.shield && !far.shield, '4. Gain Shield 4: itself only');
   const b = put(e, P, 1, 'all', 1); ok(!b.shield && a.shield === 3 && far.shield === 3 && g.shield === 7, `4. Grant every ally Shield 3: not itself (${[b, a, far, g].map(c=> c.shield)})`); }

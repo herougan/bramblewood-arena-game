@@ -100,7 +100,7 @@ ok(E.ACTION_KEYS.includes('shield') && !E.ACTION_KEYS.includes('grantShield'), '
 { const {e, P} = mk(9); const a = spawn(e, P, 1, 'x-wall', 'left'); spawn(e, P, 1, 'x-wall', 'right'); const g = spawn(e, P, 1, 'x-gs-adj', 'right');
   const row = P[1].row.left.concat(P[1].row.center, P[1].row.right), i = row.indexOf(g), nb = [row[i - 1], row[i + 1]].filter(Boolean), far = row.filter(c=> c !== g && !nb.includes(c));
   ok(g.shield === 1 && nb.length && nb.every(c=> c.shield === 2) && far.every(c=> !(c.shield > 0)), `#15: amount 1 + adjacent 2: itself 1, its neighbours 2, the rest none (${row.map(c=> c.shield || 0)})`); }
-ok(TXT['ui.eng19-gs-allies'] && /key:'grantShield'/.test(app) && /function eng19GrantShieldText/.test(app), '#15: Grant Shield has its editor entry and texts');
+ok(TXT['ui.act-what-shield'] && /GRANT_SUBS = \['adjacent', 'random', 'furthest', 'beside', 'around', 'all'\]/.test(app), '#15: Grant Shield is Grant, then Shield, with its groups (SKILLS2, 2026-12-30)');
 
 // ---- 22:26 Bloom's tooltip -------------------------------------------------------------------------------------------------
 ['tide', 'ebb', 'night', 'day', 'twilight', 'wind', 'wet', 'dark', 'heat', 'frost', 'fullmoon', 'rain', 'sunny', 'kill'].forEach(k=> ok(TXT['ui.eng19-bc-' + k], `Bloom: condition ${k} has its line`));

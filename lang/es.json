@@ -3735,7 +3735,7 @@
  "While it has seen {n} or more enemy units die (since it came onto the field): {skills}.": "Mientras haya visto morir {n} o más unidades enemigas (desde que llegó al campo): {skills}.",
  "Build { {a}/{h} Palisade }": "Construir { Empalizada {a}/{h} }",
  "Parts: +N Health (its Health and its top), Thorns N (a unit that hits the bramble takes N), Regen N (each round heals one wounded ally N), Bolt N (each round, N at a random enemy unit), +N Shield. Several add up. Bramble Armor is different: 1 less a hit while its unit lives.": "Partes: +N Salud (su Salud y su máximo), Espinas N (una unidad que golpea al zarzal recibe N), Regen N (cada ronda cura N a un aliado herido), Virote N (cada ronda, N a una unidad enemiga al azar), +N Escudo. Varias se suman. La Armadura del zarzal es otra cosa: 1 menos por golpe mientras su unidad vive.",
- "+{n} Health": "+{n} Salud",
+ "+{n} Health": "+{n} de Salud",
  "Thorns {n}": "Espinas {n}",
  "Regen {n}": "Regen {n}",
  "Bolt {n}": "Virote {n}",
@@ -7444,5 +7444,11 @@
  "Takes a weapon onto this unit, unless it carries one: the hit unit's (On Strike) or the enemy's nearest lying one.": "Toma un arma para esta unidad, salvo que ya lleve una: la de la unidad golpeada (Al golpear) o la enemiga tirada más cercana.",
  "It gains {n} Prayer token{s} at the start of every turn, from the turn after it arrives; they are gone when it dies or leaves the field. Your Prayer is every token on your units plus your own. Prayer is never spent.": "Gana {n} ficha{s} de Oración al empezar cada turno, desde el turno tras su llegada; desaparecen cuando muere o deja el campo. Tu Oración son todas las fichas de tus unidades más las tuyas. La Oración nunca se gasta.",
  "Your Prayer is every 📿 Prayer token you have: those on your units on the field plus your own. A unit with Prayer N gains N tokens at the start of every turn (from the turn after it arrives); when it dies or leaves the field, its tokens are gone. Once a turn, when you summon an Ecclesia card, you may offer a hand card instead of pitching: it goes to your Removal Zone and you gain 1 Prayer token of your own, which no death can take. Prayer is never spent.": "Tu Oración es cada ficha de Oración 📿 que tienes: las de tus unidades en el campo más las tuyas. Una unidad con Oración N gana N fichas al inicio de cada turno (desde el turno siguiente a su llegada); cuando muere o sale del campo, sus fichas desaparecen. Una vez por turno, al invocar una carta Ecclesia, puedes ofrecer una carta de tu mano en lugar de descartar: va a tu Zona de retiro y ganas 1 ficha de Oración propia, que ninguna muerte puede quitar. La Oración nunca se gasta.",
- "Aimed Bolt: once a fight, pick an enemy column: {n} damage to the unit there (their bramble if it is empty). It doesn't use your play.": "Virote apuntado: una vez por combate, elige una columna enemiga: {n} de daño a la unidad allí (a su zarzal si está vacía). No gasta tu jugada."
+ "Aimed Bolt: once a fight, pick an enemy column: {n} damage to the unit there (their bramble if it is empty). It doesn't use your play.": "Virote apuntado: una vez por combate, elige una columna enemiga: {n} de daño a la unidad allí (a su zarzal si está vacía). No gasta tu jugada.",
+ "deliver {n} {res}": "entrega {n} {res}",
+ "+{n} Attack": "+{n} de Ataque",
+ "+{a} Attack and +{h} Health": "+{a} de Ataque y +{h} de Salud",
+ "{n} Shield": "{n} de Escudo",
+ "right after each of its attacks, hit or miss; an action can aim at the unit it hit": "justo después de cada uno de sus ataques, acierte o no; una acción puede apuntar a la unidad golpeada",
+ "the start of every turn (or every 2 or 3 turns) while it is Ready (Wait 0, not Stunned, Frozen, Asleep or Paralyzed)": "el inicio de cada turno (o cada 2 o 3 turnos) mientras está Lista (Espera 0, sin Aturdir, Congelar, Dormir ni Paralizar)"
 }

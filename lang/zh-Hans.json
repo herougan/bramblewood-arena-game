@@ -3736,7 +3736,7 @@
  "While it has seen {n} or more enemy units die (since it came onto the field): {skills}.": "只要它（上场以来）亲眼看到 {n} 个或更多敌方单位死亡：{skills}。",
  "Build { {a}/{h} Palisade }": "建造 { {a}/{h} 木栅 }",
  "Parts: +N Health (its Health and its top), Thorns N (a unit that hits the bramble takes N), Regen N (each round heals one wounded ally N), Bolt N (each round, N at a random enemy unit), +N Shield. Several add up. Bramble Armor is different: 1 less a hit while its unit lives.": "部分：+N 生命（生命与上限）、荆刺 N（攻击荆棘丛的单位受到 N）、再生 N（每回合治疗一名受伤友军 N）、弩矢 N（每回合对随机敌方单位造成 N）、+N 护盾。多个可叠加。荆棘护甲不同：其单位存活时每次受击少 1。",
- "+{n} Health": "+{n} 生命",
+ "+{n} Health": "+{n}生命",
  "Thorns {n}": "荆刺 {n}",
  "Regen {n}": "再生 {n}",
  "Bolt {n}": "弩矢 {n}",
@@ -3772,7 +3772,7 @@
  "{name} fortifies its bramble: {x}.": "{name} 加固了己方荆棘丛：{x}。",
  "Inspiration {n}: +{atk} Attack, spent on its next attack that hits.": "鼓舞 {n}：攻击 +{atk}，在下一次命中的攻击时用掉。",
  "inspired {target}: +{n} Inspiration (+{atk}⚔ until it hits) 📯": "鼓舞了 {target}：+{n} 层鼓舞（命中前 +{atk}⚔）📯",
- "spent its Inspiration: +{atk}⚔ on that hit 📯": "用掉了鼓舞：这次命中 +{atk}⚔ 📯",
+ "spent its Inspiration: +{atk}⚔ on that hit 📯": "用掉了鼓舞：该次命中 +{atk}⚔ 📯",
  "Already used: it pounced as it landed.": "已用过：它登场时已经猛扑过。",
  "Day Attack": "白天攻击",
  "Day Health": "白天生命",
@@ -7445,5 +7445,11 @@
  "Takes a weapon onto this unit, unless it carries one: the hit unit's (On Strike) or the enemy's nearest lying one.": "为这个单位拿一把武器（已有则不拿）：被命中单位的（打击时），或敌方最近的地上武器。",
  "It gains {n} Prayer token{s} at the start of every turn, from the turn after it arrives; they are gone when it dies or leaves the field. Your Prayer is every token on your units plus your own. Prayer is never spent.": "从登场后的下个回合起，每回合开始时它获得{n}个祈祷标记；它死亡或离场时标记消失。你的祈祷＝你所有单位上的标记加你自己的。祈祷永不消耗。",
  "Your Prayer is every 📿 Prayer token you have: those on your units on the field plus your own. A unit with Prayer N gains N tokens at the start of every turn (from the turn after it arrives); when it dies or leaves the field, its tokens are gone. Once a turn, when you summon an Ecclesia card, you may offer a hand card instead of pitching: it goes to your Removal Zone and you gain 1 Prayer token of your own, which no death can take. Prayer is never spent.": "你的祈祷值是你拥有的每个 📿 祈祷标记：你场上单位身上的，加上你自己的。拥有祈祷 N 的单位在每个回合开始时获得 N 个标记（从入场后的下一回合起）；它阵亡或离开场地时，标记随之消失。每回合一次，召唤 Ecclesia 卡时，你可以献出一张手牌来代替弃牌：它进入移除区，你获得 1 个属于你自己的祈祷标记，任何阵亡都拿不走它。祈祷值从不消耗。",
- "Aimed Bolt: once a fight, pick an enemy column: {n} damage to the unit there (their bramble if it is empty). It doesn't use your play.": "瞄准弩矢：每场战斗一次，选择一条敌方纵列：对那里的单位造成 {n} 伤害（若空着则打他们的荆棘丛）。不占用你的出牌。"
+ "Aimed Bolt: once a fight, pick an enemy column: {n} damage to the unit there (their bramble if it is empty). It doesn't use your play.": "瞄准弩矢：每场战斗一次，选择一条敌方纵列：对那里的单位造成 {n} 伤害（若空着则打他们的荆棘丛）。不占用你的出牌。",
+ "deliver {n} {res}": "交付{n}{res}",
+ "+{n} Attack": "+{n}攻击",
+ "+{a} Attack and +{h} Health": "+{a}攻击和+{h}生命",
+ "{n} Shield": "{n}护盾",
+ "right after each of its attacks, hit or miss; an action can aim at the unit it hit": "每次攻击之后立即触发，无论是否命中；行动可以指向被它打中的单位",
+ "the start of every turn (or every 2 or 3 turns) while it is Ready (Wait 0, not Stunned, Frozen, Asleep or Paralyzed)": "准备就绪时（等待0，未眩晕、冰冻、睡眠或麻痹）每回合开始（或每2、3回合）"
 }

@@ -4732,6 +4732,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   }
   const S2_AFFLICT = {poison: c=> (c.poison|0) + (c.gpoison|0), bleed: c=> c.bleed|0, burn: c=> c.burn|0, decay: c=> c.decay|0, freeze: c=> c.frozen|0, sleep: c=> c.asleep|0, paralyze: c=> c.paralyzed|0,
     stun: c=> c.stunned|0, blind: c=> c.blind|0, confuse: c=> c.confused|0, shock: c=> c.shocked|0, fragile: c=> c.brittle|0, feeble: c=> c.feeble|0};
+  const S2_SOURCES = ['poison', 'greaterPoison', 'bleed', 'poisonPowder', 'sleepPowder', 'paralysisPowder', 'fireArrow', 'iceArrow', 'poisonArrow', 'serratedArrow', 'fireBolt', 'iceBolt', 'poisonBolt', 'shockBolt', 'freeze', 'stunOnHit', 'shock', 'decay', 'confuse', 'blind', 'rend', 'enfeeble', 'brittle', 'miasma'];
   const s2Hooks = new WeakMap(), S2_LOW_AT = 50; let s2InBramble = false, s2ScanNo = 0;
   function s2Has(c, hook){ const d = c && CARD_DEFS[c.defId]; if(!d) return false; let m = s2Hooks.get(d); if(!m) s2Hooks.set(d, m = {}); return m[hook] === undefined ? (m[hook] = trigsOf(d).some(t=> t.on === hook)) : m[hook]; }
   function s2BrambleHurt(players, sideOf, pid, src, dmg, stats, events){
@@ -6824,6 +6825,12 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(e.excavate) v += (ai.deck.some(id=> isFossilDef(CARD_DEFS[id])) ? 1 : (ai.graveyard || []).length ? 0.6 : -0.5) * numN(e.excavate, 1);
     if(e.counterattack) v += Math.min(3, foes.filter(c=> (c.atk || 0) > 0 && !rangedSwingOf(effectsOf(c))).length) * 0.3;
     if(typeof e.blind === 'number' || e.blind === true) v += Math.min(8, foes.reduce((m, c)=> Math.max(m, c.atk || 0), 0)) * 0.1;
+    if(Array.isArray(e.triggers)) e.triggers.forEach(t=>{
+      if(t.on === 'onBramble') v += t.whose === 'own' ? (ai.hq && ai.hq.hp < ai.hq.maxHp / 2 ? 1.5 : 0.5) : foes.length < mine.length ? 1.5 : e.flying || e.stealth || e.arrowBramble ? 1 : 0.25;
+      if(t.on === 'onAfflict') v += Math.min(3, mine.filter(c=> S2_SOURCES.some(k=> effectsOf(c)[k])).length + (S2_SOURCES.some(k=> e[k]) ? 1 : 0)) * 0.6;
+      if(t.on === 'onLow') v += Math.min(1, (d.health || 0) / 12);
+      if(FLURRY_ACTS.includes(t.do) && t.times > 1) v += (flurryN(t.times) - 1) * (Number(t.amount) || 1) * 0.4; });
+    if(e.arrowCount > 1) v += (flurryN(e.arrowCount) - 1) * numN(e.arrow || e.archer, 1) * 0.4;
     return v; }
   function aiCanSwing(c){ return !!c && (c.atk || 0) > 0 && !(c.wait > 0) && !c.chained && !inRitual(c)   && !c.stunned && !(c.frozen > 0) && !dozing(c) && !(c.paralyzed > 0) && !c.cageOf; }
   function aiSwingOdds(c){ return aiCanSwing(c) ? (c.confused > 0 ? 0.5 : 1) : 0; }
@@ -25677,7 +25684,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=d2a8ffae87", "es": "assets/lang/es.js?v=ef497d6773", "fr": "assets/lang/fr.js?v=60a7ad3e2d", "id": "assets/lang/id.js?v=4ca57d3789", "it": "assets/lang/it.js?v=29e4dc6d08", "ja": "assets/lang/ja.js?v=8f8b45481f", "ko": "assets/lang/ko.js?v=4a7e62827d", "pt": "assets/lang/pt.js?v=7243b00162", "ta": "assets/lang/ta.js?v=2afbeddefd", "tl": "assets/lang/tl.js?v=de16a5b225", "zh-Hans": "assets/lang/zh-Hans.js?v=074cc5a810", "zh-Hant": "assets/lang/zh-Hant.js?v=7719f90de6"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=b750abb14c", "es": "assets/lang/es.js?v=970b273f02", "fr": "assets/lang/fr.js?v=68ccb1510c", "id": "assets/lang/id.js?v=f5fb4f39b4", "it": "assets/lang/it.js?v=07b1d42511", "ja": "assets/lang/ja.js?v=fc6945d37e", "ko": "assets/lang/ko.js?v=f2a9c1f39a", "pt": "assets/lang/pt.js?v=26f9822c46", "ta": "assets/lang/ta.js?v=b8d92d25d0", "tl": "assets/lang/tl.js?v=dd87acbf46", "zh-Hans": "assets/lang/zh-Hans.js?v=82bed64448", "zh-Hant": "assets/lang/zh-Hant.js?v=4da5d4a518"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -28947,7 +28954,7 @@ const TEXT =  {
   "ui.eng21-sk-inspiring": "Attacking gives adjacent allies {n} Inspiration: +1 Attack each on the first hit they land next.",
   "ui.eng21-insp-tip": "Inspiration {n}: +{atk} Attack on the next hit it lands (not on area hits).",
   "ui.eng21-log-inspired": "inspired {target}: +{n} Inspiration (+{atk}⚔ until it hits) 📯",
-  "ui.eng21-log-insp-spent": "spent its Inspiration: +{atk}⚔ on every hit that turn 📯",
+  "ui.eng21-log-insp-spent": "spent its Inspiration: +{atk}⚔ on that hit 📯",
   "ui.eng21-pounce-used": "Already used: it pounced as it landed.",
   "ui.e22-build-head": "Build { {a}/{h} Palisade }",
   "ui.e22-fortify-name": "Fortify",
@@ -31615,7 +31622,14 @@ const TEXT =  {
   "ui.sk-flurry": "Each turn, {k} arrows of {n}, each aimed on its own.",
   "ui.sk-flurry-archer": "Never attacks; each turn, {k} arrows of {n}, each aimed on its own.",
   "ui.sk-flurry-count": "Its Arrow fires {k} times a turn.",
-  "ui.sk-flurry-codex": "The same hit, many times (8 at most): each one aims, misses and meets Armor on its own. It is no attack: On Strike doesn't fire. Inspiration helps the first only."
+  "ui.sk-flurry-codex": "The same hit, many times (8 at most): each one aims, misses and meets Armor on its own. It is no attack: On Strike doesn't fire. Inspiration helps the first only.",
+  "ui.act-deliver-text": "deliver {n} {res}",
+  "ui.act-what-atk": "+{n} Attack",
+  "ui.act-what-hp": "+{n} Health",
+  "ui.act-what-both": "+{a} Attack and +{h} Health",
+  "ui.act-what-shield-n": "{n} Shield",
+  "ui.trg-strike-desc": "right after each of its attacks, hit or miss; an action can aim at the unit it hit",
+  "ui.trg-every-desc": "the start of every turn (or every 2 or 3 turns) while it is Ready (Wait 0, not Stunned, Frozen, Asleep or Paralyzed)"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){
@@ -33055,7 +33069,7 @@ if(typeof module !== 'undefined' && module.exports) module.exports = root.Brambl
     if(rule === 'v') S += Math.max(1, num); else if(rule === '-v') S -= Math.max(1, v === true ? (LEGACY_PAY[k] || 1) : num); else if(typeof rule === 'number') S += rule; else S += 1 + (num > 1 ? Math.floor(num / 2) : 0); });
     return S; }
   const measured = c=> !c.token && !c.test && !c.hallOfFame && !c.baseId && !c.field;
-  return {make, legacyS, levelOf, rankOf, ritualPts, measured, LADDER};
+  return {make, groupPriced, legacyS, levelOf, rankOf, ritualPts, measured, LADDER};
 });
 if(typeof require !== 'undefined' && typeof module !== 'undefined' && require.main === module){
   const fs = require('fs'), path = require('path'), SC = module.exports, ROOT = path.join(__dirname, '..');

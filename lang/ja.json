@@ -3736,7 +3736,7 @@
  "While it has seen {n} or more enemy units die (since it came onto the field): {skills}.": "場に出てから敵ユニットが{n}体以上倒れるのを見ている間：{skills}。",
  "Build { {a}/{h} Palisade }": "建設 { {a}/{h} 柵 }",
  "Parts: +N Health (its Health and its top), Thorns N (a unit that hits the bramble takes N), Regen N (each round heals one wounded ally N), Bolt N (each round, N at a random enemy unit), +N Shield. Several add up. Bramble Armor is different: 1 less a hit while its unit lives.": "内訳：+N 体力（体力と上限）、棘 N（いばらを攻撃したユニットが N を受ける）、再生 N（毎ラウンド傷ついた味方1体を N 回復）、ボルト N（毎ラウンド、ランダムな敵ユニットに N）、+N シールド。複数は合算。いばらの鎧は別物：そのユニットが生きている間、1撃ごとに1少なくなる。",
- "+{n} Health": "+{n} 体力",
+ "+{n} Health": "体力+{n}",
  "Thorns {n}": "棘 {n}",
  "Regen {n}": "再生 {n}",
  "Bolt {n}": "ボルト {n}",
@@ -3772,7 +3772,7 @@
  "{name} fortifies its bramble: {x}.": "{name}がいばらを補強：{x}。",
  "Inspiration {n}: +{atk} Attack, spent on its next attack that hits.": "鼓舞{n}：攻撃+{atk}、次に命中した攻撃で使う。",
  "inspired {target}: +{n} Inspiration (+{atk}⚔ until it hits) 📯": "{target}を鼓舞：鼓舞+{n}（命中するまで+{atk}⚔）📯",
- "spent its Inspiration: +{atk}⚔ on that hit 📯": "鼓舞を使った：その命中で+{atk}⚔ 📯",
+ "spent its Inspiration: +{atk}⚔ on that hit 📯": "鼓舞を使った：その一撃で+{atk}⚔ 📯",
  "Already used: it pounced as it landed.": "使用済み：登場時に飛びかかった。",
  "Day Attack": "昼の攻撃",
  "Day Health": "昼の体力",
@@ -7445,5 +7445,11 @@
  "Takes a weapon onto this unit, unless it carries one: the hit unit's (On Strike) or the enemy's nearest lying one.": "このユニットに武器を取る（すでに持っていなければ）：命中したユニットのもの（打撃時）か、敵の最も近くに置かれたもの。",
  "It gains {n} Prayer token{s} at the start of every turn, from the turn after it arrives; they are gone when it dies or leaves the field. Your Prayer is every token on your units plus your own. Prayer is never spent.": "登場した次のターンから、ターン開始ごとに祈りトークンを{n}個得る。死ぬか場を離れると消える。祈りとは味方ユニットのトークンと自分の分の合計。祈りは消費されない。",
  "Your Prayer is every 📿 Prayer token you have: those on your units on the field plus your own. A unit with Prayer N gains N tokens at the start of every turn (from the turn after it arrives); when it dies or leaves the field, its tokens are gone. Once a turn, when you summon an Ecclesia card, you may offer a hand card instead of pitching: it goes to your Removal Zone and you gain 1 Prayer token of your own, which no death can take. Prayer is never spent.": "あなたの祈りは持っている 📿 祈りトークンすべて：場にいる自分のユニットのものと、あなた自身のもの。祈りNを持つユニットはターンの開始ごとにトークンをN個得る（登場した次のターンから）。倒れるか場を離れると、そのトークンは失われる。1ターンに1回、Ecclesiaカードを召喚するとき、ピッチの代わりに手札を1枚捧げられる：そのカードは除外ゾーンへ行き、あなた自身の祈りトークンを1個得る。これはどの死でも失われない。祈りは消費されない。",
- "Aimed Bolt: once a fight, pick an enemy column: {n} damage to the unit there (their bramble if it is empty). It doesn't use your play.": "狙いボルト：1戦闘に1回、敵の列を選ぶ：そこのユニットに{n}ダメージ（空なら相手のいばら）。プレイは消費しない。"
+ "Aimed Bolt: once a fight, pick an enemy column: {n} damage to the unit there (their bramble if it is empty). It doesn't use your play.": "狙いボルト：1戦闘に1回、敵の列を選ぶ：そこのユニットに{n}ダメージ（空なら相手のいばら）。プレイは消費しない。",
+ "deliver {n} {res}": "{res}{n}を届ける",
+ "+{n} Attack": "攻撃+{n}",
+ "+{a} Attack and +{h} Health": "攻撃+{a}、体力+{h}",
+ "{n} Shield": "シールド{n}",
+ "right after each of its attacks, hit or miss; an action can aim at the unit it hit": "攻撃のたび、当たっても外れてもその直後。アクションは当たったユニットを狙える",
+ "the start of every turn (or every 2 or 3 turns) while it is Ready (Wait 0, not Stunned, Frozen, Asleep or Paralyzed)": "準備完了の間（待機0で、スタン・凍結・睡眠・麻痺でない）、毎ターン（または2・3ターンごと）の開始時"
 }

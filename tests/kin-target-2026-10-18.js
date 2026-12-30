@@ -114,12 +114,13 @@ const objSrc = start=>{ const i = src.indexOf(start); if(i < 0) return ''; let d
 ok(/\{key:'exile', label:'Exile', fields:\['who','sub','targets'\], whoOptions:\['self','ally','enemy','kin','any'\]/.test(src), 'Exile offers Kin');
 ok(/\{key:'shield', label:'Shield', fields:\['amount','who','sub','targets'\], whoOptions:\['self','ally','kin'\]/.test(src), 'Shield offers Kin (Self, Ally, Kin)');
 { const ctx = {out:{}, TRIGGER_DEFS:[{key:'onRoundStart', label:'On Round Start'}], TRIGGER_ALWAYS_ON:new Set(['onRoundStart']), ACTION_DEFS:['buff','poison','shield','damage','heal'].map(k=> ({key:k, label:k})), dmgWord: t=> t && t !== 'physical' ? t + ' ' : '', getCardDefs: ()=> ({}), TX: (k, o)=> k === 'ui.eng52-act-nurse-text' ? `nurse a random hurt ally for ${o.n}` : k /* ENG52 (2026-11-18): Nurse N's text */};
-  vm.runInNewContext(fnSrc('triggerPreviewText') + '\nout.f = triggerPreviewText;', ctx); const f = t=> ctx.out.f(Object.assign({on:'onRoundStart'}, t));
-  ok(f({do:'buff', who:'kin', sub:'random', amount:2}) === 'On Round Start, give a random Kin unit +2 Attack.', `"${f({do:'buff', who:'kin', sub:'random', amount:2})}"`);
-  ok(f({do:'buff', who:'kin', sub:'adjacent', amount:2}) === 'On Round Start, give an adjacent Kin unit +2 Attack.', `"${f({do:'buff', who:'kin', sub:'adjacent', amount:2})}"`);
+  Object.assign(ctx, {FLURRY_ACTS_APP: [], EN6_BRAMBLE_ACTS: [], GRANT_ACTS: {buff:'stats', shield:'shield'}}); const tx0 = ctx.TX, TX1 = require('../bramblewood-texts.js').TX; ctx.TX = (k, o)=> /^ui\.act-/.test(k) ? TX1(k, o) : tx0(k, o); // 2026-12-30 (SKILLS2): Grant's sentences
+  vm.runInNewContext(fnSrc('triggerName') + fnSrc('whoOfAction') + fnSrc('triggerPreviewText') + '\nout.f = triggerPreviewText;', ctx); const f = t=> ctx.out.f(Object.assign({on:'onRoundStart'}, t));
+  ok(f({do:'buff', who:'kin', sub:'random', amount:2}) === 'On Round Start, grant a random Kin unit +2 Attack.', `"${f({do:'buff', who:'kin', sub:'random', amount:2})}"`);
+  ok(f({do:'buff', who:'kin', sub:'adjacent', amount:2}) === 'On Round Start, grant an adjacent Kin unit +2 Attack.', `"${f({do:'buff', who:'kin', sub:'adjacent', amount:2})}"`);
   ok(f({do:'poison', who:'kin', sub:'all', amount:1}) === 'On Round Start, apply 1 poison to all your Kin.', `"${f({do:'poison', who:'kin', sub:'all', amount:1})}"`);
   ok(f({do:'heal', who:'kin', sub:'furthest', amount:3, targets:2}) === 'On Round Start, nurse a random hurt ally for 3.' /* ENG52 (2026-11-18): Nurse N takes no target */, `"${f({do:'heal', who:'kin', sub:'furthest', amount:3, targets:2})}"`);
-  ok(f({do:'shield', who:'kin', sub:'all', amount:3}) === 'On Round Start, give all your Kin 3 Shield (temporary Health).', `"${f({do:'shield', who:'kin', sub:'all', amount:3})}"`); }
+  ok(f({do:'shield', who:'kin', sub:'all', amount:3}) === 'On Round Start, grant all your Kin 3 Shield.', `"${f({do:'shield', who:'kin', sub:'all', amount:3})}"`); }
 { const ctx = {out:{}, ACTION_DEFS:[{key:'buff', label:'Buff'}]}; vm.runInNewContext(fnSrc('parseChargeText') + '\nout.f = parseChargeText;', ctx); const c = ctx.out.f('2, buff 3 kin random');
   ok(c && c.do.who === 'kin' && c.do.sub === 'random' && c.do.amount === 3, 'Charge text "2, buff 3 kin random" reads who:kin'); }
 // Esprit: its text, its editor value (Kin / Any), the Codex note

@@ -3739,7 +3739,7 @@
  "While it has seen {n} or more enemy units die (since it came onto the field): {skills}.": "필드에 나온 뒤 적 유닛 {n}명 이상이 쓰러지는 것을 본 동안: {skills}.",
  "Build { {a}/{h} Palisade }": "건설 { {a}/{h} 목책 }",
  "Parts: +N Health (its Health and its top), Thorns N (a unit that hits the bramble takes N), Regen N (each round heals one wounded ally N), Bolt N (each round, N at a random enemy unit), +N Shield. Several add up. Bramble Armor is different: 1 less a hit while its unit lives.": "구성: +N 체력(체력과 최대치), 가시 N(덤불을 친 유닛이 N 받음), 재생 N(매 라운드 다친 아군 하나를 N 회복), 볼트 N(매 라운드 무작위 적 유닛에 N), +N 보호막. 여럿이면 합산됩니다. 덤불 갑옷은 다릅니다: 그 유닛이 살아 있는 동안 한 번 맞을 때마다 1 적게 받습니다.",
- "+{n} Health": "+{n} 체력",
+ "+{n} Health": "체력 +{n}",
  "Thorns {n}": "가시 {n}",
  "Regen {n}": "재생 {n}",
  "Bolt {n}": "볼트 {n}",
@@ -3775,7 +3775,7 @@
  "{name} fortifies its bramble: {x}.": "{name}이(가) 덤불을 보강합니다: {x}.",
  "Inspiration {n}: +{atk} Attack, spent on its next attack that hits.": "고무 {n}: 공격 +{atk}, 다음에 명중한 공격에서 써요.",
  "inspired {target}: +{n} Inspiration (+{atk}⚔ until it hits) 📯": "{target}을(를) 고무: 고무 +{n} (명중할 때까지 +{atk}⚔) 📯",
- "spent its Inspiration: +{atk}⚔ on that hit 📯": "고무를 썼어요: 그 공격에 +{atk}⚔ 📯",
+ "spent its Inspiration: +{atk}⚔ on that hit 📯": "고무를 썼어요: 그 한 번에 +{atk}⚔ 📯",
  "Already used: it pounced as it landed.": "이미 사용함: 등장할 때 덮쳤어요.",
  "Day Attack": "낮 공격",
  "Day Health": "낮 체력",
@@ -7446,5 +7446,11 @@
  "Takes a weapon onto this unit, unless it carries one: the hit unit's (On Strike) or the enemy's nearest lying one.": "이 유닛에게 무기를 가져옵니다(이미 있으면 제외): 맞은 유닛의 것(타격 시) 또는 적의 가장 가까운 놓인 무기.",
  "It gains {n} Prayer token{s} at the start of every turn, from the turn after it arrives; they are gone when it dies or leaves the field. Your Prayer is every token on your units plus your own. Prayer is never spent.": "도착한 다음 턴부터 턴이 시작될 때마다 기도 토큰 {n}개를 얻어요. 죽거나 필드를 떠나면 사라져요. 기도는 내 유닛의 모든 토큰과 내 몫의 합이에요. 기도는 쓰여 없어지지 않아요.",
  "Your Prayer is every 📿 Prayer token you have: those on your units on the field plus your own. A unit with Prayer N gains N tokens at the start of every turn (from the turn after it arrives); when it dies or leaves the field, its tokens are gone. Once a turn, when you summon an Ecclesia card, you may offer a hand card instead of pitching: it goes to your Removal Zone and you gain 1 Prayer token of your own, which no death can take. Prayer is never spent.": "내 기도는 내가 가진 모든 📿 기도 토큰입니다: 필드에 있는 내 유닛들의 토큰과 내 자신의 토큰. 기도 N을 가진 유닛은 턴이 시작될 때마다 토큰 N개를 얻고 (등장한 다음 턴부터), 죽거나 필드를 떠나면 그 토큰은 사라집니다. 턴마다 한 번, Ecclesia 카드를 소환할 때 피치 대신 손패 한 장을 바칠 수 있습니다: 그 카드는 제거 구역으로 가고, 나는 어떤 죽음으로도 잃지 않는 내 기도 토큰 1개를 얻습니다. 기도는 소모되지 않습니다.",
- "Aimed Bolt: once a fight, pick an enemy column: {n} damage to the unit there (their bramble if it is empty). It doesn't use your play.": "조준 볼트: 전투당 한 번, 적의 열을 고릅니다: 그곳의 유닛에 {n} 피해(비어 있으면 상대 덤불). 내 플레이를 쓰지 않습니다."
+ "Aimed Bolt: once a fight, pick an enemy column: {n} damage to the unit there (their bramble if it is empty). It doesn't use your play.": "조준 볼트: 전투당 한 번, 적의 열을 고릅니다: 그곳의 유닛에 {n} 피해(비어 있으면 상대 덤불). 내 플레이를 쓰지 않습니다.",
+ "deliver {n} {res}": "{res} {n} 배달",
+ "+{n} Attack": "공격 +{n}",
+ "+{a} Attack and +{h} Health": "공격 +{a}, 체력 +{h}",
+ "{n} Shield": "보호막 {n}",
+ "right after each of its attacks, hit or miss; an action can aim at the unit it hit": "공격할 때마다 맞든 빗나가든 바로 뒤에; 행동이 맞은 유닛을 겨눌 수 있어요",
+ "the start of every turn (or every 2 or 3 turns) while it is Ready (Wait 0, not Stunned, Frozen, Asleep or Paralyzed)": "준비된 동안(대기 0, 기절·빙결·수면·마비 아님) 매 턴(또는 2턴, 3턴마다)의 시작"
 }
