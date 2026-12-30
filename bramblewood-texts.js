@@ -2886,7 +2886,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.sk-e10-throng": "While the field holds {n} or more units (both sides): {skills}.",
   "ui.sk-e10-thr-codex": "Plain, it gives +2/+2. It turns on and off as the count changes. Deaths count tokens too, not Structures; units count every row, not Structures or a riding Parasite.",
   "ui.res4-trail-name": "Trail Mix Trek",
-  "ui.res4-trail-short": "Trek",
   "ui.res4-stickers": "Stickers",
   "ui.res4-tr-sub": "{month}'s road · resets on the 1st",
   "ui.res4-tr-done": "all 30 tiers",
@@ -4034,7 +4033,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.eng1202-log-prepare": "{att} prepares {name}: Wait -{n}.",
   "ui.sk-huge-one": "On this board it takes 1 slot. It takes your next turn's play too.",
   "coach.tut1205-summon-your-leader": "👑 Drag your leader onto the field.",
-  "ui.nav3-road": "Road",
   "ui.nav3-layout-a": "Bottom tabs",
   "ui.nav3-layout-b": "Top bar",
   "ui.nav3-layout-c": "Home tiles",
@@ -4125,9 +4123,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.engprev-miss": "a miss",
   "ui.engprev-sure-miss": "This swing always misses {name}",
   "ui.uxg-stats-legend": "Damage you dealt, damage you took, your biggest hit in one round.",
-  "ui.uxg-road-tip": "🗺️ Road: your map of fights.",
   "ui.uxg-trek-tip": "🚐 Trek: a monthly pass with steady rewards.",
-  "ui.uxg-map-hint": "⚡ Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.",
+  "ui.uxg-map-hint": "⚡ Fights cost Energy (1 back every 5 min). The 🚐 is a monthly rewards pass.",
   "ui.uxh-field-q": "A field effect changes how the fight plays. Its details unlock once you meet it in a fight.",
   "ui.skn-desperado": "Desperado",
   "ui.sk-desperado": "At a quarter of its Health or less: strikes twice and takes double damage.",
@@ -5793,6 +5790,13 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.rank2-month-place": "New month: {a} to new placement",
   "ui.rank2-live": "Ranked Live does not change your rank yet",
   "ui.rb2-how-turns": "Each part has a turn limit. Run out and the run ends.",
+  "ui.mc3-map": "Map",
+  "ui.mc3-new-line": "Greyed: not picked yet. Yes: on this map. No: moves to Not on this map.",
+  "ui.mc3-car-line": "Greyed: not picked yet. Yes: stays on this map. No: not carried to this map.",
+  "ui.mc3-off": "Not on this map ({n})",
+  "ui.mc3-carry": "+ Carry a card",
+  "ui.mc3-on": "On: {cards}",
+  "ui.mc3-tut-line": "Your Tutorial and starter deck cards. Map 0 carries them over.",
   "ui.fh1-drop-board": "Let go over the board to play this card.",
   "ui.fh1-drop-wait": "The round is still playing. Try again in a moment.",
   "ui.fh1-row-full": "No free slot for this card in your row.",
@@ -5835,7 +5839,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.act-what-both": "+{a} Attack and +{h} Health",
   "ui.act-what-shield-n": "{n} Shield",
   "ui.trg-strike-desc": "right after each of its attacks, hit or miss; an action can aim at the unit it hit",
-  "ui.trg-every-desc": "the start of every turn (or every 2 or 3 turns) while it is Ready (Wait 0, not Stunned, Frozen, Asleep or Paralyzed)"
+  "ui.trg-every-desc": "the start of every turn (or every 2 or 3 turns) while it is Ready (Wait 0, not Stunned, Frozen, Asleep or Paralyzed)",
+  "ui.mc3-until": "Shows as ? until Map {n}"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 function TX(key, vars){

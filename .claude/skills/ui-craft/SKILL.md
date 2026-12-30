@@ -11,8 +11,10 @@ Package UITOOLS1 (2026-12-14). The rules are ours, distilled from open-source de
 - The `frontend-design` skill (taste, plan-first, restraint) and `checklist.md` beside this file (the floor and the critique rubric).
 - What the screen is for: the player's job on it and the one thing they should do next. Write it in one line before drawing.
 
+- `references.md` beside this file: pick (a) one best-in-breed game and (b) one or two named principles that answer this screen's problem.
+
 ## 1. Plan (before any code)
-Write five lines, then check them against the brief:
+Start with `Refers to: (a) <game, what it does> · (b) <principle by name>` (owner 2026-12-30: always shown, with names). Then write five lines, then check them against the brief:
 1. **Primary action**: one per screen (Home: the next fight). It gets the lantern treatment: the biggest, brightest control, placed in the lower half where the thumb is.
 2. **Groups**: at most four things the eye should find, in order. Everything else folds into a drawer, a row of small icons or another page.
 3. **World**: which real game art carries the screen (`art/areas/*.png` place sprites, `art/battlefields/<map>.png`, `art/scenes/*-bg.png`, card portraits in `art/cards`). Use art before emoji; emoji are for chips and inline glyphs only, from the game's Fluent set.
@@ -49,5 +51,7 @@ Score the screen with the rubric in `checklist.md` (four personas, cognitive loa
 A page needs a passing check: `bash tools/pipeline/locked.sh --class ui python3 tools/ui/polish_check.py <screen>` and the level 2 questions of `docs/polish-bar.md`.
 
 ## Output
+- The `Refers to: (a) ... · (b) ...` line in the brief, the CHANGELOG entry and the report, and what each one changed on the screen.
+- What you learned goes back into the skill: a new row in `references.md`, or one dated line under "Lessons".
 - Mockup sets: a contact sheet of before and after (`docs/design/uisweep-mock/shoot.py` style: 390 x 844 shots, two rows) and the detector totals for both.
 - Game changes: the `ship-change` loop, with squint and detect run on `tools/shot.py` output at 390 and 1366.

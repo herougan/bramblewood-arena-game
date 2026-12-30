@@ -39,22 +39,16 @@ async def main():
         ok(all(x['shown'] == x['listed'] and x['first'] for x in r), '4. they show first in NEW!')
         ok(all(x['n'] == 3 and x['c'] == 8 for x in r), '4. side map targets: NEW! 3, Carried 8')
         # 6 order and stepping
-        order = await pg.evaluate("ui44Ordered().map(m=> m.id)")
-        nums = await pg.evaluate("ui44Ordered().map(m=> mapNumberOf(ui44After(m.id)))")
-        ok(nums == sorted(nums) and len(order) == len(set(order)) and len(order) >= 15, '6. side maps are ordered by the main map they open after: ' + str(nums))
+        # MAPCARDS3 (C-4): the dropdown lists every side map once, under its map (was: the arrows in unlock order)
+        order = await pg.evaluate("ui44ProsSubs().map(m=> m.id)")
+        ok(len(order) == len(set(order)) and len(order) >= 15, '6. side maps: ' + str(len(order)))
         mid = order[len(order) // 2]
         await pg.evaluate(E(u.OPEN % ('"%s"' % mid)))
-        hd = await pg.evaluate("[...document.querySelectorAll('#ui39Head .ui37-go')].map(b=> [b.textContent, b.disabled, b.dataset.ui37Go || ''])")
-        ok(hd == [['‹', False, order[len(order) // 2 - 1]], ['›', False, order[len(order) // 2 + 1]]], '6. ‹ › name the previous / next side map ' + str(hd))
-        await pg.click('#ui39Head .ui37-go >> nth=1'); await pg.wait_for_timeout(600)
+        # MAPCARDS3 (C-4): the dropdown replaces ‹ ›
+        await pg.select_option('#ui39Head [data-mc3-map]', order[len(order) // 2 + 1]); await pg.wait_for_timeout(600)
         now = await pg.evaluate("document.querySelector('#pk1McTitle').textContent")
         nm = await pg.evaluate("mpMapById('%s').name" % order[len(order) // 2 + 1])
-        ok(nm in now, '6. › opens the next side map: ' + now)
-        await pg.evaluate(E(u.OPEN % ('"%s"' % order[0])))
-        d0 = await pg.evaluate("[...document.querySelectorAll('#ui39Head .ui37-go')].map(b=> b.disabled)")
-        await pg.evaluate(E(u.OPEN % ('"%s"' % order[-1])))
-        d1 = await pg.evaluate("[...document.querySelectorAll('#ui39Head .ui37-go')].map(b=> b.disabled)")
-        ok(d0 == [True, False] and d1 == [False, True], '6. the first side map has no ‹, the last no ›')
+        ok(nm in now, '6. the dropdown opens another side map: ' + now)
         # 5 No on The Old Bramble, on a list card and on an admin-added card
         await pg.evaluate("UI47_ADMIN_ADD.mo = ['hazel-coppice', 'porcupine-roller']")
         await pg.evaluate(E(u.OPEN % '"mo"'))

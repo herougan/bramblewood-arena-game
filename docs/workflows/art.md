@@ -29,6 +29,7 @@ Each skill gives the exact size and crop the game uses, the look rules, the gene
 
 ## Rules
 - NightCafe: generate with the owner's credits. Never buy plans, PRO models or LoRAs. Never vote, claim streaks or act for the owner; just close popups.
+- PixelLab pictures come in with the `pixellab-pull` skill (read from the page; never a download, the owner is never asked to press Save).
 - PixelLab: never buy credits, and never print the bearer token. Never use the watermarked stock image.
 - Every prompt has a background. Avoid the banned prompt words listed in `/CLAUDE.md`.
 - Art jobs are isolated (no shared code), so they can run in parallel with code work.
