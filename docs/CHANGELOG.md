@@ -5,6 +5,9 @@
 - **Budgets (O23):** `tools/audit/budget.json` "start" (script at start, first download, one-line fix), checked by audit1; `node tools/perf/weight.js` prints them.
 - **Not done (O5):** effects still load at start (patches that run at load and 17 places that start a fight need gating first); they are files of their own, so a release no longer downloads them again unless they changed.
 - **Code:** `assets/js/admin-data.*.js`, `pro-fights.*.js` (`bwData`), the Map cards window and pack editor in `grp-admin`. A new admin table goes in `_OPT1` (assemble_arena.py).
+## 2026-12-31 Package OPT4 (first piece): the database connection opens while the scripts load
+- The page opened two connections to Google Fonts for every player (only the Tamil and CJK script fonts need them) and none to the database, which every start reads. Swapped: on a weak line the first answer comes about half a second sooner (three round trips of 150 ms; reckoned, not measured: this machine cannot reach the database).
+
 ## 2026-12-31 Package BALROAD17 (part 2): Maps 21-40 at their targets; Fortify's cap
 - **Players, Maps 21-40:** most fights and bosses play at the strength the road means them to have. Before, whole maps (25-32) were a stroll and a few fights a wall. 36-3 Scrap Yard can now be lost (it was won 100%). 35 fights gain a field bonus (Fortified, War Chest, Cold Welcome, Mending Ground, Raptor Roost), shown on the Environment card; for 16 of them, on Maps 25-28, 30, 32, 33, 35 and 40, it is one their map did not have before. 5 lose one (40-4 swaps one for another). 35 enemy decks grew, 32 of them to 20 cards (from 12-19).
 - **Players, Maps 11 and 19:** the Doe Mother (11-7) and 11-5 are easier; no Sandstorm on 19-1, its map's first fight.

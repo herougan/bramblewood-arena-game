@@ -17,8 +17,8 @@ function bwPartMissing(el){ var u = el && (el.getAttribute('src') || el.getAttri
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><!-- 2026-12-01 (package NAV2): viewport-fit=cover so env(safe-area-inset-*) is real on notched phones -->
 <title>Bramblewood Arena</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 2026-12-31 (OPT4): every player reads the database at the start, so its connection opens while the scripts load; Google Fonts (only the Tamil and CJK script fonts) no longer opens two for everybody -->
+<link rel="preconnect" href="https://xjctfwobcsyiztecutrb.supabase.co" crossorigin>
 <!-- 2026-10-05: the UI fonts are self-hosted (fonts/, from Fontsource, OFL) so the game looks the same without Google Fonts; Google stays only for the per-language script fonts -->
 <link href="fonts/fonts.css?v=opt3" rel="stylesheet">
 <link rel="stylesheet" href="page0.df03954a27.css" onerror="bwPartMissing(this)"><style data-vars>.map-theme-m1, .battlefield.map-m1{--map-art:url(assets/maps/m1.png?v=1e78783ac8);}
