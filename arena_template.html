@@ -8362,10 +8362,16 @@
   .po2-body, .po2-strip-face{background:
       linear-gradient(115deg, #d8c3ff 0%, #ffc9e8 22%, #fff1b8 44%, #bff3ff 66%, #d9c5ff 88%, #ffd6ec 100%);}
   .po2-body{position:absolute; left:0; right:0; top:12%; bottom:0; border-radius:4px 4px 8px 8px; overflow:hidden;}
-  .po2-foil{position:absolute; inset:0; pointer-events:none; mix-blend-mode:color-dodge; opacity:.5;
+  /* 2026-12-30 (package PERFPACK1): the foil's slide is a transform on a 3x sheet (same picture); background-position repainted the whole pack every frame */
+  .po2-foil{position:absolute; left:0; top:0; width:300%; height:300%; pointer-events:none; mix-blend-mode:color-dodge; opacity:.5;
     background:repeating-linear-gradient(115deg, hsl(0 95% 70%) 0%, hsl(50 95% 68%) 7%, hsl(140 85% 66%) 14%, hsl(200 95% 70%) 21%, hsl(270 90% 74%) 28%, hsl(330 95% 72%) 35%, hsl(360 95% 70%) 42%);
-    background-size:300% 300%; animation:po2Foil 5s linear infinite;}
-  @keyframes po2Foil{from{background-position:0% 30%} to{background-position:100% 70%}}
+    animation:po2Foil 5s linear infinite;}
+  @keyframes po2Foil{from{transform:translate(0, -20%)} to{transform:translate(-66.667%, -46.667%)}}
+  /* 2026-12-30 (package PERFPACK1, owner C-1): the opener is opaque and full screen, so the page under it is not painted and its loops wait
+     (the Conquest map's parallax, water and pulses kept running behind every card) */
+  html.po2-open #appWrap{visibility:hidden;}
+  html.po2-open .weather-leaf:not(.star-particle){display:none;} /* the leaves fall behind the opener, each its own layer (a timer removes them) */
+  html.po2-open #appWrap, html.po2-open #appWrap *, html.po2-open #appWrap *::before, html.po2-open #appWrap *::after{animation-play-state:paused !important;}
   .po2-art{position:absolute; left:9%; right:9%; top:9%; height:56%; border-radius:10px; background:#2b1d3a center/cover no-repeat; image-rendering:pixelated; box-shadow:inset 0 0 0 3px rgba(255,255,255,.75), 0 4px 10px rgba(60,20,80,.35);}
   .po2-label{position:absolute; left:6%; right:6%; bottom:9%; display:flex; flex-direction:column; align-items:center; gap:0; padding:8px 6px 7px; border-radius:12px; background:linear-gradient(180deg, #5a2d7a, #3a1a55); color:#fff; box-shadow:0 0 0 2px #ffd98a, 0 6px 14px rgba(40,10,60,.4); text-align:center;}
   .po2-label .po2-ico{font-size:clamp(20px, 4vh, 30px); line-height:1; margin-top:-22px; filter:drop-shadow(0 2px 2px rgba(0,0,0,.4));}
@@ -15546,10 +15552,10 @@ html.bw-touch-dragging, body.bw-touch-dragging{overscroll-behavior:none;} /* 202
 [data-ui16-border="icicle-fringe"]{--ui16-c1:#e8f6ff; --ui16-c2:#6fa3c9; --ui16-glow:#e8f6ff66;}
 [data-ui16-border="sunbeam"]{--ui16-c1:#ffe38a; --ui16-c2:#e08a1e; --ui16-glow:#ffe38a66;}
 [data-ui16-border="flight-feathers"]{--ui16-c1:#d5d8de; --ui16-c2:#6c7280; --ui16-glow:#d5d8de66;}
-.p3b-folded-map{--p3b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 90' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Crect width='64' height='90' fill='%23d9c089'/%3E%3Crect x='2.5' y='2.5' width='59' height='85' rx='4' fill='none' stroke='%236b4a26' stroke-width='1.6'/%3E%3Cpath d='M22 3v84M43 3v84' stroke='%23b89a62' stroke-width='1.4'/%3E%3Cpath d='M12 72q14-8 10-22t16-14t12-16' fill='none' stroke='%238a3b24' stroke-width='2' stroke-dasharray='4 3'/%3E%3Cpath d='M46 14l8 8M54 14l-8 8' stroke='%238a3b24' stroke-width='3'/%3E%3C/svg%3E");}
-.p3b-caravan-canvas{--p3b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 90' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Crect width='64' height='90' fill='%23b9a27a'/%3E%3Crect x='2.5' y='2.5' width='59' height='85' rx='4' fill='none' stroke='%234d3b22' stroke-width='1.6'/%3E%3Cpath d='M10 58q0-30 22-30t22 30z' fill='%23efe3c4' stroke='%234d3b22' stroke-width='1.4'/%3E%3Cpath d='M21 58V33M32 58V28M43 58V33' stroke='%23a89065' stroke-width='1.2'/%3E%3Cpath d='M10 58h44' stroke='%234d3b22' stroke-width='3'/%3E%3Ccircle cx='19' cy='65' r='6' fill='none' stroke='%234d3b22' stroke-width='2.4'/%3E%3Ccircle cx='45' cy='65' r='6' fill='none' stroke='%234d3b22' stroke-width='2.4'/%3E%3C/svg%3E");}
-.p3b-night-caravan{--p3b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 90' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Crect width='64' height='90' fill='%2317203f'/%3E%3Crect x='2.5' y='2.5' width='59' height='85' rx='4' fill='none' stroke='%23aebbe8' stroke-width='1.6'/%3E%3Ccircle cx='44' cy='20' r='8' fill='%23f3ecc4'/%3E%3Cpath d='M8 62q0-18 13-18t13 18zM34 66q0-15 11-15t11 15z' fill='%233a4672'/%3E%3Cpath d='M17 54h8v6h-8zM42 58h6v5h-6z' fill='%23ffd56e'/%3E%3Cpath d='M4 70h56' stroke='%23aebbe8' stroke-width='1.4'/%3E%3C/svg%3E");}
-.p3b-five-lanterns{--p3b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 90' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Crect width='64' height='90' fill='%23142a55'/%3E%3Crect x='2.5' y='2.5' width='59' height='85' rx='4' fill='none' stroke='%23f0d38a' stroke-width='1.6'/%3E%3Cpath d='M6 24q26 16 52 0' fill='none' stroke='%238a6a2a' stroke-width='1.4'/%3E%3Cg fill='%23ffd56e' stroke='%23a5521c' stroke-width='1'%3E%3Cpath d='M9 28h8v11H9zM19 33h8v11h-8zM29 35h8v11h-8zM39 33h8v11h-8zM49 28h8v11h-8z'/%3E%3C/g%3E%3C/svg%3E");}
+.p3b-folded-map{--p3b:url("art/expedition/back-folded-map.webp");}
+.p3b-caravan-canvas{--p3b:url("art/expedition/back-caravan-canvas.webp");}
+.p3b-night-caravan{--p3b:url("art/expedition/back-night-caravan.webp");}
+.p3b-five-lanterns{--p3b:url("art/expedition/back-five-lanterns.webp");}
 [data-ui16-bg="clover-field"]{--ui16-bg:radial-gradient(ellipse 80% 90% at 20% 110%, rgba(120,220,120,.35), transparent 60%), linear-gradient(150deg, #2f5a2a, #16301a);}
 [data-ui16-bg="swamp-fog"]{--ui16-bg:radial-gradient(ellipse 100% 50% at 50% 100%, rgba(200,215,190,.32), transparent 70%), linear-gradient(170deg, #3d4a3a, #1f2a22 70%);}
 [data-ui16-bg="desert-mirage"]{--ui16-bg:radial-gradient(ellipse 90% 40% at 50% 80%, rgba(255,230,170,.35), transparent 70%), linear-gradient(175deg, #b07a40 0%, #6e421e 60%, #3e2412 100%);}

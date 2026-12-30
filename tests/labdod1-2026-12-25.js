@@ -68,7 +68,7 @@ const before = (run, id)=> clone(l10(run, id) || {});
     ok(a.attack === b.attack + 2 && a.health === b.health - 1, 'Stimulant: +2 Attack, -1 Health on the Level 10 copy'); }
   run = at('lab-compress', 0, 0); run.floor = 13; ok(doOpt(run, 'lab', {id: 'compress'}) && run.floor === 12, 'Compress: the floor drops by 1'); ok(!doOpt(run, 'lab', {id: 'compress'}), 'Compress: never under 12');
   run = at('lab-culture', 1, 0); { const o = roll(run, 'culture'), n = run.army[o.card] || 0; ok(rank(o.card) <= 2 && doOpt(run, 'lab', o) && run.army[o.card] === Math.min(n + 2, Gh.capOf(ctx.defs[o.card])), 'Culture: two copies of ' + o.card + ' join'); }
-  run = at('lab-reagent', 2, 0, 8); { const o = roll(run, 'reagent'), hp = run.hp, f = fightHp(run); ok(doOpt(run, 'lab', o) && run.hp === hp - EX.ACT.reagent && run.relics.includes(o.art), 'Reagent: the artefact for ' + EX.ACT.reagent + ' Health');
+  run = at('lab-reagent', 2, 0, 8); { const o = Object.assign(roll(run, 'reagent'), {art: 'wolfTooth'}) /* EXBAL2: one that brings no Health of its own */, hp = run.hp, f = fightHp(run); ok(doOpt(run, 'lab', o) && run.hp === hp - EX.ACT.reagent && run.relics.includes(o.art), 'Reagent: the artefact for ' + EX.ACT.reagent + ' Health');
     ok(fightHp(run) === Math.max(EX.RD.HP[0] - Math.min(EX.RD.HP[1], EX.RD.HP[0] + run.round), f - EX.ACT.reagent), 'Reagent: the fight\'s bramble starts that much lower (never under 14)'); }
   run = at('lab-stab', 0, 0); { const id = units(run).find(t=> !(l10(run, t).effects || {}).endurance); ok(doOpt(run, 'lab', {id: 'stabilise'}, {card: id}) && l10(run, id).effects.endurance === true, 'Stabilise: Endurance on the Level 10 copy'); }
 }
@@ -171,10 +171,10 @@ const before = (run, id)=> clone(l10(run, id) || {});
   ok(ai.filter(r=> r.pol).every(r=> Object.keys(r.picks).length > 0), 'the policy\'s answers are counted'); }
 
 // ---- 3. the measured numbers (EXA-40 to EXA-45; tools/rogue/labdod.js, docs/design/expedition-async-2026-12-24.md section 6e)
-eq([EX.RD.BAG, R.RV], [true, 5], 'the activity bag on, snapshot rules 5 (of loop 5; a run without a loop keeps 4: EXA-40; 2026-12-25 EXRULES1: Devour at Level 10, the Campfire\'s Drill and Tales)');
+eq([EX.RD.BAG, R.RV], [true, 8], 'the activity bag on, snapshot rules 8 (of loop 5, EXLOOK2; a run without a loop 6: EXA-40; 2026-12-25 EXRULES1: Devour at Level 10, the Campfire\'s Drill and Tales)');
 eq([EX.ACT.reagent, EX.ACT.cook, EX.RD.REST, EX.HEAL_EVERY], [4, 3, 10, 0], 'Reagent 4 Health (EXA-42), Cook +3 (EXA-44), Rest +10 (EXA-18), the 3rd-win heal once (EXA-47 not adopted)');
 eq(R.ENHANCE, {armor: 1, thorns: 2, poison: 2, bleed: 2, regen: 2, shield: 3}, 'Enhance\'s skills (EXA-43)');
-eq([R.V4_OUT, R.TEMPLE.moat.fx.foeHp], [['coldWelcome', 'fletch'], 20], 'no Cold Welcome or Fletch in a v 4 run, the Moat 20% (EXA-45, EXA-43)');
+eq([R.V4_OUT, R.TEMPLE.moat.fx.foeHp], [['coldWelcome', 'fletch'], 30], 'no Cold Welcome or Fletch in a v 4 run, the Moat 30% (EXA-45, EXA-43; EXBAL2)');
 { const run = at('cw-old', 0, 0, 4); run.field = ['coldWelcome']; ok(R.fieldRules({}, run).fieldKinds.some(e=> e.id === R.fkId('chill')), 'a run that laid Cold Welcome keeps it'); }
 { let mend = 0; for(let i = 0; i < 200; i++){ const run = at('temper' + i, i % 4, 0); mend += R.OPT.temper.roll(ctx, run, Gh.mulberry32(i)).s === 'mend' ? 1 : 0; }
   ok(mend === 0, 'Temper never rolls Mend in a v 4 run (EXA-43)'); }

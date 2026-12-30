@@ -4,12 +4,12 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 
 ## Waiting on you
 
-**SKILLS2-6. Muster and Unleash: did I read you right?** · Name · Skills · asked 2026-12-30
-- Muster: an action that puts a card from your hand onto the field, on any trigger ("On Kill: Muster a Wolf"). Unleash: what On Emerge is called when the card is played from hand; spawned units keep On Emerge. The name Muster is free: the old skill ("your side has N+ units") has read as Throng since November and is on no card. If it returns it needs a name: Full Ranks, Gathering or Teeming.
-  - a) Yes to both; old Muster: Full Ranks
-  - b) Yes, another name for old Muster
-  - c) Different: say how
-- **Default:** a
+**EXLOOK2-6. A name of its own for the Expedition** · Choose · Modes · asked 2026-12-30
+- You asked for one. 1 The Wanderers' Road (my pick), 2 Crossroads, 3 Ten Wins, 4 Echoes, 5 The Long Way Round, 6 Lantern Road, 7 Hearts and Hedgerows, 8 Trailblind. Reasons in the doc. "Expedition" stays until you pick.
+  - a) The Wanderers' Road
+  - b) Another (say the number)
+  - c) Keep Expedition
+- **Default:** a) The Wanderers' Road
 
 **ARTFIX1-1. Art fixes: trimmed grey frames, backdrops behind cut-out cards** · Choose · Art · asked 2026-12-25
 - Baked-in grey frames trimmed on 31 battle floors and 10 scene halves; 85 card portraits with see-through or flat grey backgrounds got backdrops painted from our own battle art (some only an edge repair). No new generations. Art QA fails: cards 41 -> 6, floors 19 -> 2, scenes 6 -> 0. Your 11-13 rule says card art changes only when rejected, so it waits on its branch, not in the batch.
@@ -112,13 +112,13 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 ## Decided
 
 **SKILLS2-1. 31 triggers become 21; "your turn" is gone** · Decide · Skills · asked 2026-12-30 · decided a
-- On Attack was already On Strike. On Hit is On Strike now, which can aim at the unit it hit; On Round Start is Every Turn (the same moment); On Kill (Creature) is On Kill. Seven no card uses leave the editor: On Exile, On Ally / Enemy Ready, On Enemy / Column Spawn, On Ally Nursed, On Enter Slot. Every Turn picks every turn, every 2 or every 3. Old cards still play. Your Ant Hill: every 2 turns, as often as before.
+- On Attack was already On Strike. On Hit is On Strike now, which can aim at the unit it hit; On Round Start is Every Turn (the same moment); On Kill (Creature) is On Kill. Seven no card uses leave the editor: On Exile, On Ally / Enemy Ready, On Enemy / Column Spawn, On Ally Nursed, On Enter Slot. Every Turn picks every turn, every 2 or every 3. Old cards still play. Your Ant Hill: every 2 turns, always from its first Ready turn (one seat used to wait a turn), so a little stronger.
   - a) As built
   - b) Bring one back: name it
 - **Default:** a
 
 **SKILLS2-2. Gain is the unit itself, Grant is others** · Decide · Skills · asked 2026-12-30 · decided a
-- One choice in the editor: Gain or Grant, then what (Attack / Health, Shield, a skill, Sturdy, Mighty, extra turns). It took in Empower, Empower all allies, Shield, Grant Shield, Harden, Embolden and Grant Fast-forward. Resources read "deliver 1 lumber". Grant never reaches the unit itself, so the Royal Guard, Cobalt Talon Captain and Hedgehog Herbalist no longer shield themselves; they get that Health back in stats.
+- One choice in the editor: Gain or Grant, then what (Attack / Health, Shield, a skill, Sturdy, Mighty, extra turns). It took in Empower, Empower all allies, Shield, Grant Shield, Harden, Embolden and Grant Fast-forward. Resources read "deliver 1 lumber". Grant never reaches the unit itself, so the Royal Guard, Cobalt Talon Captain and Hedgehog Herbalist no longer shield themselves; they got +2, +1 and +2 Health for it (4/14, 3/10, 3/12), as much as their band takes.
   - a) As built
   - b) Every ally counts the unit itself
 - **Default:** a
@@ -141,6 +141,50 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
   - b) Rename: say which
   - c) Drop one: say which
 - **Default:** a
+
+**SKILLS2-6. Muster and Unleash: did I read you right?** · Name · Skills · asked 2026-12-30 · decided a
+- Muster: an action that puts a card from your hand onto the field, on any trigger ("On Kill: Muster a Wolf"). Unleash: what On Emerge is called when the card is played from hand; spawned units keep On Emerge. The name Muster is free: the old skill ("your side has N+ units") has read as Throng since November and is on no card. If it returns it needs a name: Full Ranks, Gathering or Teeming.
+  - a) Yes to both; old Muster: Full Ranks
+  - b) Yes, another name for old Muster
+  - c) Different: say how
+- **Default:** a
+
+**NAVMAP2-1. The main menu inside the map: the village** · Choose · UI · asked 2026-12-30 · decided a
+- Your A6. The painted village becomes the main menu: six places and the road out of it. Notice Board: notices, quests, raid, dungeons, Trek. Camp: decks, Forge, Nest, Stomping Grounds, Chest, Wildpaths. Market: shops and Leaves. Arena: arena, practice, ranking. Library: the Codex. Tavern: friends and guild. Profile, Achievements and Settings stay under your picture; the Expedition is its own door on the title screen. The next fight is one tap instead of two. Not built yet.
+  - a) The village, these six places
+  - b) The village, other groups (say which)
+  - c) No village: each place stands on the map where the story opens it
+- **Default:** a) The village, these six places
+
+**EXLOOK2-1. The Expedition map: choose a power, fight, it is yours** · Decide · Modes · asked 2026-12-30 · decided a
+- The map shows only powers (Laboratory, Forge, Altar, Temple, Campfire) and the boss, never a Fight icon. Round 1 is chosen too. Every stop is a fight against another player's saved army (a bot until live decks). The power opens right after the fight, won or lost, then the Shop, then the map. "Only when won" and "extra Shells for a win" are switches in the data, off.
+  - a) Yours, won or lost
+  - b) Only when won
+- **Default:** a) Yours, won or lost
+
+**EXLOOK2-2. A coin flip decides who strikes first** · Decide · Modes · asked 2026-12-30 · decided a
+- Both leaders' faces are on the coin; the side it shows strikes first in round 1, then in turns. Before, the rival always had round 1. The boss flips too. A small help for players' decks played by the CPU (bramble +10% or the leader's Attack +6%) is in the data, off.
+  - a) A fair coin
+  - b) The rival always first
+- **Default:** a) A fair coin
+
+**EXLOOK2-3. Artefacts do at once what they say** · Decide · Modes · asked 2026-12-30 · decided a
+- "Copy 2 cards" opens the choice there and then (it picked at random). The Old Map's extra path and "Shells off" count in the Shop they are bought in.
+  - a) At once, your choice
+  - b) At random, from the next Shop
+- **Default:** a) At once, your choice
+
+**EXLOOK2-4. Three Expedition quests a day** · Decide · Economy · asked 2026-12-30 · decided a
+- Nine quests, three a day (finish, win, take powers, defeat units, play cards...), 80-200 Expedition XP each, nothing for the main game. Progress counts for the day it is made on. A finished quest can be claimed later; an unfinished one resets. A match given up is no match played.
+  - a) As built
+  - b) No daily quests
+- **Default:** a) As built
+
+**EXLOOK2-5. A run of another day** · Decide · Modes · asked 2026-12-30 · decided a
+- It goes on exactly where it stopped. The title says it no longer counts for today's leaderboard; quests and XP still count. Today only your own best of the day is kept; the public board comes with live decks.
+  - a) As built
+  - b) The run ends at midnight
+- **Default:** a) As built
 
 **BALROAD17-4. The first hour is easier: Rain off three fights, seven small deck and Health changes** · Decide · Balance · asked 2026-12-30 · decided a
 - Rain heals every hurt unit 2 a round, faster than a starting deck's 2-Attack cards hit. It leaves 0-4, 1-3 and 1-4 (it stays on 0-2 and 0-3; Thistlewood has none for now); 2-5 plays Tide-spout for Tide. Decks change on 0-2, 0-3, 0-4, 1-5 and 2-4; Health falls on 1-3 (7 to 6), 1-5 (12 to 6, no Shield) and 2-5 (15 to 12). Beginner decks reach 60% of every target on seeds 7300 and 9100. 0-2 and 0-3 now read 20 and 13 points easy for a tuned deck.
@@ -174,6 +218,64 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
   - c) As before
 - **Default:** a) Free until won
 - **Outcome:** a, 2026-12-25
+
+**EXBAL2-1. The Expedition boss is a real test** · Decide · Balance · asked 2026-12-25 · decided a
+- Strong bots beat the old bosses (Maps 14-20) 82% of the time. Every road boss was fought by 40 armies of each skill: Maps 9-23 are won 70-98%, Maps 24-40 28-95%. The day's boss now comes from Maps 24, 30, 34 and 36-39. A longer fight (more bramble Health) helped the strong bots, so Health stays.
+  - a) Harder bosses from later maps
+  - b) More boss Health
+  - c) Keep Maps 14-20
+- **Default:** a) Harder bosses from later maps
+- **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
+
+**EXBAL2-2. A smaller army, so thinning is a choice** · Decide · Balance · asked 2026-12-25 · decided a
+- New runs start with an army floor of 10 (was 12) and the Wax Seal can take it to 8. Splice, Distil, Devour, Essence and Offering, closed at 12, now come up. Wins did not move (5.1 against 5.2, 72-90 runs). Trim costs 1 Shell. Merging copies thins better, so strong bots still skip Trim.
+  - a) Floor 10
+  - b) Floor 12
+- **Default:** a) Floor 10
+- **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
+
+**EXBAL2-3. Campfire, Laboratory and Altar numbers** · Decide · Balance · asked 2026-12-25 · decided a
+- Drill +3/+3 (was 4), Cook +8 (was 6), Rest +20 as before; Tales also pays 3 Shells; a side mission pays 5 (was 3). The Laboratory and the Altar show 3 options (were 2). Blood Price costs 6 Health (was 8), Drain 9 (was 12). Reinforce gives +5 Health (was 3), Anoint 2 Shield (was 3). Refit, Compress and Vow leave the pool (taken 0-3%).
+  - a) These numbers
+  - b) As before
+- **Default:** a) These numbers
+- **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
+
+**EXBAL2-4. Temple fields evened** · Decide · Balance · asked 2026-12-25 · decided a
+- Weak fields bring a little more: Sunlit +10 Shield, Moonlit +11, High Water +8, Bulwarks +5, Vanguard 2 cards and +9, Supply Cache 2 Lumber and +3, War Chest +2 Lumber, Moat 30% and +3. Mending Ground, Nettles, Hardy Ground, Raptor Roost and Ambush Ground are unchanged.
+  - a) Raise the weak ones
+  - b) As before
+- **Default:** a) Raise the weak ones
+- **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
+
+**EXBAL2-5. Artefacts: fewer dead ones, fewer automatic ones** · Decide · Balance · asked 2026-12-25 · decided a
+- Healing after a win did nothing in the Expedition (no Health is lost between matches): those artefacts now give bramble Health, and other weak ones a little too. Strong ones move up a tier (dearer, rarer), and the three shown for a boss goal or a mission are of one tier. Ten perk artefacts leave the pool. Boons: Hearty 5 Shells, Poison 2 (and Poison +2), others 3; Tier 1 artefacts 4.
+  - a) Fix by tier, price and Health
+  - b) As before
+- **Default:** a) Fix by tier, price and Health
+- **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
+
+**EXBAL2-6. The plain bot plays like a beginner** · Decide · Balance · asked 2026-12-25 · decided a
+- It took every card (23 in the army) and equalled random. Now it goes by rarity and the numbers on the tile, keeps about 15 cards, gives gifts to its biggest card and rests after a loss. Strong and good bots learned one-match effects by hearts left, missions, a third way out, and the true worth of eight skills from paired fights.
+  - a) A sensible beginner
+  - b) Keep it
+- **Default:** a) A sensible beginner
+- **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
+
+**EXBAL2-7. A second heart back, and a close starting pick** · Decide · Balance · asked 2026-12-25 · decided a
+- A heart now comes back at the 3rd and the 6th match win (was the 3rd only), still never above 3. On the same 120 runs a skill: strong bots reach 10 wins in 27% of runs (was 23%), good ones in 10% (was 7%); the target is 20-30%. The six starting cards are neighbours in strength: at random, a third of them were sure picks and seven were never taken.
+  - a) Hearts back at 3 and 6
+  - b) At 3 only
+  - c) At 3, 6 and 9
+- **Default:** a) Hearts back at 3 and 6
+- **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
+
+**EXBAL2-8. All cards stay in the Expedition** · Decide · Balance · asked 2026-12-25 · decided a
+- Strong bots never take about half of the cards they are shown. Leaving the 58 weakest out of the deal was tried: the share stayed the same (81 of 126 cards against 85 of 128), because one of three is taken and only when it beats the army's worst. So every card stays. Closing the gap would need Expedition-only card strengths, which breaks your rule that cards are their Level 10 forms.
+  - a) Keep every card
+  - b) Leave the weakest out
+- **Default:** a) Keep every card
+- **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
 
 **RAIDBAL2-1. Tidelock Vault: shorter runs, same odds** · Decide · Balance · asked 2026-12-25 · decided a
 - RAIDPOLISH1's tall brambles made a run about 50 rounds. The brambles are less than half as tall (62 / 68 / 55 / 65 / 73) and each part has its own turn limit (12 / 8 / 7 / 7 / 8, was 20), shown in the room, on the part's banner and on the turn pill. 250 fresh runs each: 63% solo, 45% as two, about 28 rounds (a full clear 31-33). No enemy hits harder.
