@@ -33,6 +33,7 @@
 - With pieces of about 60 px, 8 named places fit a phone window (17 pieces fully grown) and a PC window (18) without touching; a first arrangement of 37 pieces on a PC plate of 512 x 288 was too crowded.
 - A plate seen from above has no sky, so nothing can end in mid-air; the plate must be larger than the window at the next whole scale, and the places must fit a window about three quarters of its width.
 - Name tags are the tight part, not the houses. Moving them by hand fails in the next language; one rule (under the door, sideways, two lines) placed them in 13 languages at eight window sizes.
+- Look at the page itself: houses drew over the open sheet and the banner (the scene's layers were not kept to themselves), and no scanner, rule check or fake page had said so.
 - A landmark must be the tallest thing around it, or it reads as a toy: the lighthouse got more stripes (same pixels), the statue a smaller plinth.
 - Paths are drawn from the road to each open door, not painted on the plate: a painted path would lead to a house that is not there yet.
 

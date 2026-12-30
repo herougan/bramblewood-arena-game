@@ -2,7 +2,7 @@
  "_how": "One entry: [piece, foot x, foot y] on the ground plate's own pixels; move a piece by changing its two numbers. A fourth number is the map from which it is gone again. Places stand from their own map (docs/design/village1-2026-12-30.md); each 'map n' list joins when the road reaches Map n: 12 The Estate, 16 The Hamlet, 21 The Village, 31 The Town. 'paths' run from the road to a door and come with their place. focus: the x kept in the middle; fight: the y where the Fight bar starts. Check: python3 tools/art/village_compose.py --check",
  "wide": {
   "ground": "ground-wide.png", "focus": 278, "fight": 226, "need": [372, 222],
-  "places": [["library", 206, 93], ["road", 390, 98], ["gate", 440, 120], ["notice", 298, 168], ["camp", 216, 178], ["tavern", 366, 188], ["arena", 432, 208], ["market", 282, 244]],
+  "places": [["library", 206, 93], ["road", 387, 98], ["gate", 437, 120], ["notice", 298, 168], ["camp", 216, 178], ["tavern", 366, 188], ["arena", 432, 208], ["market", 282, 244]],
   "paths": {"notice": [[250, 84], [262, 118], [262, 150], [298, 172]], "camp": [[250, 84], [262, 118], [260, 150], [246, 176], [216, 184]], "tavern": [[298, 172], [336, 180], [366, 192]], "arena": [[298, 172], [336, 180], [366, 192], [400, 206], [432, 210]], "market": [[262, 118], [262, 160], [272, 206], [282, 246]], "gate": [[414, 132], [440, 122]]},
   "map 0": [["campfire-1", 344, 108, 12]],
   "map 5": [["nest-tree", 182, 249]],
@@ -10,7 +10,7 @@
   "map 12": [["lamp-lit", 160, 146, 21], ["lamp-lit", 257, 150], ["lamp-lit", 306, 88, 21], ["flowers-a", 238, 98]],
   "map 16": [["port", 104, 108], ["boat-sail", 112, 236]],
   "map 21": [["windmill", 157, 163], ["bunting", 308, 88]],
-  "map 31": [["lighthouse-tall", 110, 166], ["statue", 350, 112]]
+  "map 31": [["lighthouse-tall", 110, 166], ["statue", 348, 112]]
  },
  "tall": {
   "ground": "ground-tall.png", "focus": 222, "fight": 473, "need": [258, 466],

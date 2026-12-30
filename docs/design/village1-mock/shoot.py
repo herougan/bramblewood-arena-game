@@ -34,7 +34,7 @@ if not A.only_sheet:
                   elif s == 7: pg.evaluate('MOCK.show(6)'); pg.wait_for_timeout(1400)
                   else: pg.wait_for_timeout(500)
                   pg.screenshot(path=f'{A.out}/{s}-{w}-{bars}.png'); print(w, bars, s, 'labels:', over or 'clear')
-                  if s == 3 and bars == 'cream': pg.evaluate("MOCK.sheet('notice')"); pg.wait_for_timeout(200); pg.screenshot(path=f'{A.out}/sheet-{w}.png')
+                  if s == 3 and bars == 'cream': pg.evaluate("MOCK.sheet('notice')"); pg.wait_for_timeout(200); print('   sheet on top:', pg.evaluate("(()=>{ const r = document.querySelector('.sheet').getBoundingClientRect(); let n = 0; for(let i = 1; i < 12; i++) for(let j = 1; j < 12; j++) if(!document.elementFromPoint(r.left + r.width * i / 12, r.top + r.height * j / 12)?.closest('.sheet')) n++; return n ? n + ' points covered' : 'yes'; })()")); pg.screenshot(path=f'{A.out}/sheet-{w}.png')
               pg.close()
       b.close()
 print('page errors:', errs or 'none')
@@ -49,7 +49,7 @@ if A.sheet or A.only_sheet:
     S.save(os.path.join(HERE, 'sheet.webp'), quality=86, method=6); print('sheet', S.size)
     # the two kinds of bar side by side, everything open and by night: bars.webp
     f = ImageFont.load_default(34); w = 390 + 1366 * 844 // 768 + 24; B = Image.new('RGB', (w * 2 + 48, (844 + 64) * 2), (30, 22, 14)); dr = ImageDraw.Draw(B)
-    for c, (bars, t) in enumerate((('cream', 'A  Cream bars, as on every page (my pick)'), ('wood', 'B  Wooden bars, on this page only'))):
+    for c, (bars, t) in enumerate((('cream', 'A  Cream bars, as on every page'), ('wood', 'B  Wooden bars, on this page'))):
         for r, s in enumerate((5, 6)):
             x, y = 12 + c * (w + 24), r * 908; dr.text((x, y + 12), t if r == 0 else 'The same by night', fill=(255, 246, 228), font=f); a = Image.open(f'{A.out}/{s}-390-{bars}.png').convert('RGB').resize((390, 844), Image.LANCZOS); b = Image.open(f'{A.out}/{s}-1366-{bars}.png').convert('RGB').resize((1366 * 844 // 768, 844), Image.LANCZOS); B.paste(a, (x, y + 60)); B.paste(b, (x + 402, y + 60))
     B.save(os.path.join(HERE, 'bars.webp'), quality=88, method=6); print('bars', B.size)
