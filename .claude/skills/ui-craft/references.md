@@ -14,10 +14,14 @@ Name a reference only when it changed what you built. Borrow the idea, never the
 | Slay the Spire | A small icon over each enemy says what it will do next, with the exact damage | Enemy plans, damage forecast, boss tells | Ars Technica War Stories, sts2.untapped.gg; checked 12-30 |
 | Marvel Snap | Made for a phone, short ability text, and upgrades you can see: art breaks out of the card frame | Card levels, foils, card text, one-thumb play | Unity case study, Game Developer; checked 12-30 |
 | Balatro | Scoring feels like an event: several small signals (motion, count-up, sound, shake) stack, and the shake tells how big it was | Big hits, combos, Expedition rewards | AV Club, blakecrosley.com guide; checked 12-30 |
+| Legends of Runeterra | One card layout for everyone; frame colour keeps one meaning, so region is an icon, not a tint | Card frames, icon rows | Riot's UX designer, outof.games 2659; checked 12-30 |
 | Legends of Runeterra | Champion level-up as a short cinematic moment | Bosses, Legendary cards | unchecked |
 | Inscryption | One strong place and mood carries every screen | Biome identity, story | unchecked |
 | Monster Train | Several lanes readable at once | Lanes, raids | unchecked |
+| Clash Royale | Home: one Battle button, the chests' timers on the same screen, everything else one tap away in a bottom bar | Home, navigation | gamegrin.com article; checked 12-30 |
 | Clash Royale | Chest, card and level-up flow in a few taps | Packs, rewards | unchecked |
+| Hearthstone (what failed) | Vague menu names ("Modes") and no visible skip when many packs are opened | Menus, pack opening | Blizzard forum 103027, outof.games 3578; checked 12-30 |
+| Magic: The Gathering | Numbers in their own box, dark letters on light strips, a font that reads from far away | Card face | Mark Rosewater, "Frames of Reference", 2003; checked 12-30 |
 
 ## (b) Principles
 | Name | In one line | Check on our screens |
@@ -37,6 +41,7 @@ Name a reference only when it changed what you built. Borrow the idea, never the
 | Juice (Jonasson and Purho, "Juice it or lose it", 2012) | Rules unchanged, response turned up | Hits, taps, rewards |
 | Game feel (Steve Swink) | The sensation of control is the game | Card drag, placing a unit |
 | Silhouette first | Known by shape before colour or detail | Icons at 48 px, cards at 64 px |
+| Never colour alone (WCAG 1.4.1) | A colour always has a shape or a place beside it | Attack and Health: 12 apart for deuteranopia, 99 for others (docs/knowledge/card-frame-design.md) |
 | WCAG contrast 4.5:1, reduced motion | Readable and calm for everyone | detect.py; the reduced-motion setting |
 
 When two pull apart: readable board before spectacle, then speed, then beauty.
