@@ -56,9 +56,10 @@ function makeCloud(){
       if(st.op === 'select' && st.inF && cloud.onRead){ const f = cloud.onRead; cloud.onRead = null; f(); } // something changes on the device during a read
       if(st.op === 'select' && table === 'player_card_unlocks' && cloud.onSelect){ const f = cloud.onSelect; cloud.onSelect = null; f(); } // during any card read
       if(table !== 'player_card_unlocks') return {data: st.single ? null : [], error: null};
-      const match = r=> r.profile_id === uid && st.f.every(([k, v])=> r[k] === v) && (!st.inF || st.inF[1].includes(r[st.inF[0]]));
+      const match = r=> r.profile_id === uid && st.f.every(([k, v])=> r[k] === v) && (!st.inF || st.inF[1].includes(r[st.inF[0]])) && (!st.gt || r[st.gt[0]] > st.gt[1]);
       if(st.op === 'select'){ const want = st.cols === '*' ? null : st.cols.split(',').map(s=> s.trim());
-        return {data: cloud.rows.filter(match).map(r=>{ const o = {}; (want || Object.keys(r)).forEach(k=>{ o[k] = k in r ? clone(r[k]) : null; }); return o; }), error: null}; }
+        let hit = cloud.rows.filter(match); const all = hit.length; if(st.order) hit.sort((a, b)=> a[st.order] < b[st.order] ? -1 : 1); if(cloud.cap) hit = hit.slice(0, cloud.cap); // OPT2: the API's page, and its count
+        return {data: hit.map(r=>{ const o = {}; (want || Object.keys(r)).forEach(k=>{ o[k] = k in r ? clone(r[k]) : null; }); return o; }), error: null, count: st.count ? all : null}; }
       if(st.op === 'upsert'){
         for(const r of st.payload){ if(r.profile_id !== uid) return {data: null, error: {code: '42501', message: 'new row violates row-level security policy'}};
           if(!copiesOk(r.copies)) return {data: null, error: {code: '23514', message: 'new row violates check constraint "player_card_unlocks_copies_ok"'}}; }
@@ -67,8 +68,8 @@ function makeCloud(){
         return {data: null, error: null}; }
       return {data: null, error: {message: 'bad op'}};
     };
-    const api = {select(c){ st.op = 'select'; st.cols = c || '*'; return api; }, upsert(r){ st.op = 'upsert'; st.payload = Array.isArray(r) ? r : [r]; return api; },
-      eq(k, v){ st.f.push([k, v]); return api; }, in(k, v){ st.inF = [k, v]; return api; }, maybeSingle(){ st.single = true; return api; },
+    const api = {select(c, o){ st.op = 'select'; st.cols = c || '*'; st.count = !!(o && o.count); return api; }, upsert(r){ st.op = 'upsert'; st.payload = Array.isArray(r) ? r : [r]; return api; },
+      eq(k, v){ st.f.push([k, v]); return api; }, in(k, v){ st.inF = [k, v]; return api; }, gt(k, v){ st.gt = [k, v]; return api; }, order(k){ st.order = k; return api; }, maybeSingle(){ st.single = true; return api; },
       then(res, rej){ return Promise.resolve().then(run).then(res, rej); }};
     return api; }});
   cloud.list = (id, uid)=>{ const r = cloud.rows.find(x=> x.card_id === id && x.profile_id === (uid || 'acct')); return r && Array.isArray(r.copies) ? r.copies : []; };

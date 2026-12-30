@@ -120,7 +120,7 @@ ok(marketBlock.length > 500, '2. the SECREV3_MARKET block is there');
       st.payload.forEach(r=>{ const old = cloud.rows.find(x=> x.profile_id === r.profile_id && x.card_id === r.card_id); if(old) Object.assign(old, clone(r)); else cloud.rows.push(clone(r)); });
       return {data: null, error: null}; };
     const api = {select(c){ st.op = 'select'; st.cols = c || '*'; return api; }, upsert(r){ st.op = 'upsert'; st.payload = Array.isArray(r) ? r : [r]; return api; },
-      eq(k, v){ st.f.push([k, v]); return api; }, in(k, v){ st.inF = [k, v]; return api; }, maybeSingle(){ st.single = true; return api; }, then(res, rej){ return Promise.resolve().then(run).then(res, rej); }};
+      eq(k, v){ st.f.push([k, v]); return api; }, in(k, v){ st.inF = [k, v]; return api; }, order(){ return api; }, maybeSingle(){ st.single = true; return api; }, then(res, rej){ return Promise.resolve().then(run).then(res, rej); }};
     return api; }});
   let seq = 0;
   const sqlTake = (uid, id, u)=>{ const r = cloud.row(uid, id), k = r.copies.findIndex(e=> e.u === u); const e = r.copies[k]; const rest = r.copies.filter((x, i)=> i !== k);

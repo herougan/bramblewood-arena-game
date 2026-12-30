@@ -32,13 +32,14 @@ function fakeDb(tables, opts){
   opts = opts || {}; const log = [];
   const from = table=>{ const st = {table, f: []};
     const api = { select(c){ st.op = 'select'; st.cols = c; return api; }, in(k, v){ st.f.push(['in', k, v]); return api; }, eq(k, v){ st.f.push(['eq', k, v]); return api; },
-      gt(k, v){ st.f.push(['gt', k, v]); return api; }, maybeSingle(){ st.single = true; return api; }, then(res, rej){ return go().then(res, rej); } };
+      gt(k, v){ st.f.push(['gt', k, v]); return api; }, maybeSingle(){ st.single = true; return api; }, order(k){ st.order = k; return api; }, then(res, rej){ return go().then(res, rej); } };
     async function go(){
       await sleep(opts.delay != null ? opts.delay : 2);
       const e = {table, op: st.op, cols: st.cols, f: st.f}; log.push(e);
       const err = opts.fail && opts.fail(e); if(err) return {data: null, error: err};
       let rows = (tables[table] || []).slice();
       st.f.forEach(([op, k, v])=>{ rows = rows.filter(r=> op === 'in' ? v.includes(r[k]) : op === 'eq' ? r[k] === v : r[k] > v); });
+      if(st.order) rows.sort((a, b)=> a[st.order] < b[st.order] ? -1 : 1);
       if(opts.cap) rows = rows.slice(0, opts.cap); // PostgREST's page (max rows 1000)
       const cols = String(st.cols || '*').split(',').map(s=> s.trim());
       if(cols[0] !== '*') rows = rows.map(r=>{ const o = {}; cols.forEach(c=> o[c] = r[c] === undefined ? null : r[c]); return o; });
@@ -242,13 +243,13 @@ ok(!/sf1ProgressMark|bw_progress_cloud_v1/.test(between('const PROGRESS_KEYS = [
   const mk = (tbl, opts)=>{ const db = fakeDb({player_card_unlocks: tbl || rows}, opts), ls = fakeStorage(); const sent = new Map();
     const ctx = {sbClient: db, cloudUserId: 'u1', localStorage: ls, SYNC2_BASE_KEY: 'bramblewood_sync2_copy_base_v1', Set, Array, Object, JSON,
       copiesOtherTab: ()=> false, copyModelOn: ()=> true, cloudApplyCopyLevels: ()=> false, saveCardLevels(){}, net1CardSent: ()=> sent, net1CardRowKey: r=> String(r.level), sync2BaseRead: ()=> ({}), sync2BaseHold(){}};
-    run(fnSrc('sync2BeforePush') + '\nthis.read = sync2BeforePush;', ctx); return {db, ctx, sent}; };
+    run(fnSrc('cloudCardRows') + '\n' + fnSrc('sync2BeforePush') + '\nthis.read = sync2BeforePush;', ctx); return {db, ctx, sent}; };
   let t = mk(); ok(await t.ctx.read(rows.map(r=> r.card_id)) === true && t.db.log.length === 1 && t.sent.size === 250, '4. 250 cards: one read of the account (' + t.db.log.length + ' requests)');
   t = mk(); await t.ctx.read(['c1', 'c2', 'c300']); ok(t.db.log.length === 1 && t.db.log[0].f.some(f=> f[0] === 'in') && t.sent.size === 2, '4. a few cards: one read of just those');
   t = mk(); await t.ctx.read(rows.slice(0, 150).map(r=> r.card_id)); ok(t.sent.size === 150, '4. the account read keeps only the asked cards');
-  // review 12-16: PostgREST answers 1000 rows at most; a full page means rows may be missing, so the 100-card chunks run instead
+  // review 12-16: PostgREST answers 1000 rows at most; a full page means rows may be missing: the next page is read (2026-12-31, OPT2; it was 100-card chunks)
   const big = Array.from({length: 1200}, (_, i)=> ({profile_id: 'u1', card_id: 'b' + i, level: 1, copies: []})), want = big.slice(1000, 1150).map(r=> r.card_id);
-  t = mk(big, {cap: 1000}); ok(await t.ctx.read(want) === true && t.db.log.length === 3 && t.sent.size === 150, '4. 1000 rows back (a full page): the 100-card chunks find all 150 asked cards (' + t.db.log.length + ' requests, ' + t.sent.size + ' found)');
+  t = mk(big, {cap: 1000}); ok(await t.ctx.read(want) === true && t.db.log.length === 2 && t.sent.size === 150, '4. 1000 rows back (a full page): the next page has the 150 asked cards (' + t.db.log.length + ' requests, ' + t.sent.size + ' found)');
 }
 
 // ======================================================================= 5. no tap waits on a save

@@ -15921,8 +15921,8 @@ async function cloudPullState(){
     // 2026-10-18 (package NF): each row may carry its copies' levels (the proposed `copies` column); without the column the read
     // falls back to card_id + level as before.
     const uid = cloudUserId; // SYNC2 (2026-12-15): the account this read is for; another one signed in meanwhile: nothing is merged
-    let { data: unlocks, error: unlocksErr } = await sbClient.from('player_card_unlocks').select(cloudCopiesColumn === false ? 'card_id, level' : 'card_id, level, copies').eq('profile_id', uid);
-    if(unlocksErr && cloudCopiesColumn !== false && cloudCopiesColumnMissing(unlocksErr)){ cloudCopiesColumn = false; ({ data: unlocks, error: unlocksErr } = await sbClient.from('player_card_unlocks').select('card_id, level').eq('profile_id', uid)); }
+    let { data: unlocks, error: unlocksErr } = await cloudCardRows(uid, cloudCopiesColumn === false ? 'card_id, level' : 'card_id, level, copies'); // OPT2: every row or an error, never the first 1,000
+    if(unlocksErr && cloudCopiesColumn !== false && cloudCopiesColumnMissing(unlocksErr)){ cloudCopiesColumn = false; ({ data: unlocks, error: unlocksErr } = await cloudCardRows(uid, 'card_id, level')); }
     if(uid !== cloudUserId) return false;
     const base = !unlocksErr && typeof sync2BaseRead === 'function' ? sync2BaseRead(uid) : null; // SYNC2 (2026-12-15): the cloud at this device's last sync
     if(unlocksErr) ok = false; // UI12 (GG2)
@@ -16069,19 +16069,27 @@ function sync2BaseHold(rows, whole, uid){
     const m = {}; (Array.isArray(r.copies) ? r.copies : []).forEach(e=>{ if(e && typeof e.u === 'string') m[e.u] = e.l | 0; }); b[r.card_id] = m; });
   try{ localStorage.setItem(SYNC2_BASE_KEY + ':synced:' + uid, '1'); localStorage.setItem(k, JSON.stringify(b)); }catch(e){ try{ localStorage.removeItem(k); }catch(e2){} }
 }
+// 2026-12-31 (package OPT2): all of the account's card rows. The API answers 1,000 rows at most, and the game has more cards than that: a cut-off answer read as
+// the whole collection made this device forget the rest. The server counts what is left with every page; a page that comes short is an error, never "the rest is gone".
+async function cloudCardRows(uid, cols){
+  const rows = [];
+  for(;;){
+    let q = sbClient.from('player_card_unlocks').select(cols, {count: 'exact'}).eq('profile_id', uid); if(rows.length) q = q.gt('card_id', rows[rows.length - 1].card_id);
+    const { data, error, count } = await q.order('card_id');
+    if(error || !Array.isArray(data)) return {data: null, error: error || {message: 'no card rows'}};
+    rows.push(...data);
+    if(data.length >= (Number.isFinite(count) ? count : data.length < 1000 ? 0 : Infinity)) return {data: rows, error: null};
+    if(!data.length) return {data: null, error: {message: 'card rows cut short'}};
+  }
+}
 // Before a card push: the cloud's rows of those cards, merged in. false: the read or the merge failed (nothing is sent, the base stays).
 async function sync2BeforePush(ids){
   const uid = cloudUserId, got = []; if(typeof copiesOtherTab === 'function' && copiesOtherTab()) return false; // another tab saved the copies since this one
   let held = null; try{ held = localStorage.getItem(SYNC2_BASE_KEY + ':' + uid); }catch(e){ return false; }
-  let all = false;
-  if(ids.length > 100){ // SAVEFAST1 (2026-12-16): one account read, not 100-card chains; 1000 rows or more (PostgREST's page) reads in chunks
-    const want = new Set(ids), { data, error } = await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid);
+  { const want = new Set(ids), { data, error } = ids.length > 100 ? await cloudCardRows(uid, 'card_id, level, copies') // SAVEFAST1 (2026-12-16): one account read, not 100-card chains
+      : await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid).in('card_id', ids);
     if(error || !Array.isArray(data) || uid !== cloudUserId) return false;
-    if(data.length < 1000){ got.push(...data.filter(r=> r && want.has(r.card_id))); all = true; } }
-  for(let i = 0; !all && i < ids.length; i += 100){
-    const { data, error } = await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid).in('card_id', ids.slice(i, i + 100));
-    if(error || !Array.isArray(data) || uid !== cloudUserId) return false;
-    got.push(...data); }
+    got.push(...data.filter(r=> r && want.has(r.card_id))); }
   try{ if(localStorage.getItem(SYNC2_BASE_KEY + ':' + uid) !== held) return false; }catch(e){ return false; } // a write landed while the read was out: this answer is older
   try{ if(!copyModelOn()) return false; if(cloudApplyCopyLevels(got, sync2BaseRead(uid))) saveCardLevels(true); }catch(e){ return false; }
   const sent = net1CardSent(); got.forEach(r=>{ if(r && r.card_id) sent.set(r.card_id, net1CardRowKey(r)); }); sync2BaseHold(got, false, uid);

@@ -42,7 +42,7 @@ ok(!G.progressPushAllowed(0, 129, false) && G.progressPushAllowed(129, 129, fals
 
 // ---------------------------------------------------------------- the app's sync code against a fake cloud
 const FNS = ['isSignedIn', 'cloudSyncSettled', 'cloudPendingNow', 'cloudAuthBusyAdd', 'cloudPendingChanged', 'ui12ScheduleCloudRetry', 'applySessionIdentity', 'applySessionIdentityInner',
-  'cloudPullState', 'cloudShardsColumnMissing', 'cloudBlossomsColumnMissing', 'cloudPushCurrencies', 'cloudPushCardLevels', 'cloudCopiesColumnMissing', 'cloudPushDecks', 'cloudPushRating',
+  'cloudCardRows', 'cloudPullState', 'cloudShardsColumnMissing', 'cloudBlossomsColumnMissing', 'cloudPushCurrencies', 'cloudPushCardLevels', 'cloudCopiesColumnMissing', 'cloudPushDecks', 'cloudPushRating',
   'liveCanWrite', 'liveTableMissing', 'progressSnapshot', 'snapshotHash', 'progressShrinkOk', 'progressUnionCloud' /* 2026-11-26 (FIXPACK1) */, 'livePullProgress', 'livePushProgress', 'fix3AfterSignIn', 'gsiHandleCredential',
   'fix3SignupPending', 'fix3SetSignupPending', 'hasChosenName', 'markNameChosen'];
 function makeWorld(opts){
@@ -59,7 +59,7 @@ function makeWorld(opts){
   const q = table=>{ const st = {table, filters: {}};
     const api = {
       select(){ st.op = 'select'; return api; }, eq(k, v){ st.filters[k] = v; return api; },
-      maybeSingle(){ return run(); }, then(res, rej){ return run().then(res, rej); },
+      order(){ return api; }, maybeSingle(){ return run(); }, then(res, rej){ return run().then(res, rej); },
       upsert(row){ st.op = 'upsert'; st.row = row; return {then: (res, rej)=> run().then(res, rej)}; },
       update(row){ st.op = 'update'; st.row = row; return api; },
     };
