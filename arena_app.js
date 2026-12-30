@@ -72204,9 +72204,13 @@ setTimeout(function runLoader(){ // after this script finishes, so every module-
   if(stepEl) stepEl.textContent = 'Lighting the lamps…';
   shaderJob.then(()=>{ shadersDone = true; add(40, 'Painting the cards…'); }).catch(()=>{ shadersDone = true; add(40); });
   // art: the splash, the map backgrounds and the first cards
-  const urls = [];
+  // 2026-12-30 (ART33): the map pictures are three times as big now, so only the player's map and the one after it load here; the others 10 s later, one by one,
+  // where the connection affords it (artWarmAffordsAll). A map opened before that loads its own picture, as any page does.
+  const urls = [], laterMaps = [], firstMaps = new Set(['m1']);
+  try{ const last = loadLastMap(), main = mainConquestMaps(), i = main.findIndex(m=> last && m.id === last.map); if(last && last.map) firstMaps.add(last.map); if(i >= 0 && main[i + 1]) firstMaps.add(main[i + 1].id); }catch(e){}
   try{ const sp = splashArtURL(); if(sp && !/^data:/.test(sp)) urls.push(sp); }catch(e){}
-  try{ [...document.styleSheets].forEach(sh=>{ let rules = []; try{ rules = sh.cssRules || []; }catch(e){} [...rules].forEach(r=>{ /* 2026-11-19 (package PERF6): a style rule is asked for its one property; r.cssText wrote out every rule of the page (about 280 ms at 4x CPU) */ let t; if(r.style && r.type === 1){ const pv = r.style.getPropertyValue('--map-art'); t = pv ? '--map-art:' + pv : ''; } else t = r.cssText || ''; if(t.indexOf('--map-art:') < 0) return; const mm = t.match(/--map-art:\s*url\(["']?([^"')]+)["']?\)/); if(mm && !/^data:/.test(mm[1]) && !urls.includes(mm[1])) urls.push(mm[1]); }); }); }catch(e){}
+  try{ [...document.styleSheets].forEach(sh=>{ let rules = []; try{ rules = sh.cssRules || []; }catch(e){} [...rules].forEach(r=>{ /* 2026-11-19 (package PERF6): a style rule is asked for its one property; r.cssText wrote out every rule of the page (about 280 ms at 4x CPU) */ let t; if(r.style && r.type === 1){ const pv = r.style.getPropertyValue('--map-art'); t = pv ? '--map-art:' + pv : ''; } else t = r.cssText || ''; if(t.indexOf('--map-art:') < 0) return; const mm = t.match(/--map-art:\s*url\(["']?([^"')]+)["']?\)/); if(!mm || /^data:/.test(mm[1])) return; const own = /\.map-theme-([a-z0-9]+)/.exec(r.selectorText || ''), to = own && !firstMaps.has(own[1]) ? laterMaps : urls; if(!to.includes(mm[1])) to.push(mm[1]); }); }); }catch(e){}
+  setTimeout(()=>{ if(!artWarmAffordsAll()) return; const next = ()=>{ const u = laterMaps.shift(); if(!u) return; if(document.hidden || (typeof matchState !== 'undefined' && matchState && !matchState.over)){ laterMaps.unshift(u); setTimeout(next, 4000); return; } const im = new Image(); im.decoding = 'async'; im.fetchPriority = 'low'; im.onload = im.onerror = ()=> setTimeout(next, 200); im.src = u; }; next(); }, 10000);
   try{ Object.values(getCardDefs()).forEach(d=>{ if(d && d.art && !/^data:/.test(d.art) && urls.length < 40) urls.push(d.art); }); }catch(e){}
   const per = urls.length ? 50/urls.length : 50;
   if(!urls.length) add(50);

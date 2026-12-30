@@ -2994,7 +2994,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'd088b8a9dad3', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = '5064fa392589', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -50904,9 +50904,11 @@ setTimeout(function runLoader(){
   const shaderJob = (typeof shadersEnabled === 'function' && shadersEnabled() && ShaderM && ShaderM.precompile) ? ShaderM.precompile() : Promise.resolve(false);
   if(stepEl) stepEl.textContent = 'Lighting the lamps…';
   shaderJob.then(()=>{ shadersDone = true; add(40, 'Painting the cards…'); }).catch(()=>{ shadersDone = true; add(40); });
-  const urls = [];
+  const urls = [], laterMaps = [], firstMaps = new Set(['m1']);
+  try{ const last = loadLastMap(), main = mainConquestMaps(), i = main.findIndex(m=> last && m.id === last.map); if(last && last.map) firstMaps.add(last.map); if(i >= 0 && main[i + 1]) firstMaps.add(main[i + 1].id); }catch(e){}
   try{ const sp = splashArtURL(); if(sp && !/^data:/.test(sp)) urls.push(sp); }catch(e){}
-  try{ [...document.styleSheets].forEach(sh=>{ let rules = []; try{ rules = sh.cssRules || []; }catch(e){} [...rules].forEach(r=>{   let t; if(r.style && r.type === 1){ const pv = r.style.getPropertyValue('--map-art'); t = pv ? '--map-art:' + pv : ''; } else t = r.cssText || ''; if(t.indexOf('--map-art:') < 0) return; const mm = t.match(/--map-art:\s*url\(["']?([^"')]+)["']?\)/); if(mm && !/^data:/.test(mm[1]) && !urls.includes(mm[1])) urls.push(mm[1]); }); }); }catch(e){}
+  try{ [...document.styleSheets].forEach(sh=>{ let rules = []; try{ rules = sh.cssRules || []; }catch(e){} [...rules].forEach(r=>{   let t; if(r.style && r.type === 1){ const pv = r.style.getPropertyValue('--map-art'); t = pv ? '--map-art:' + pv : ''; } else t = r.cssText || ''; if(t.indexOf('--map-art:') < 0) return; const mm = t.match(/--map-art:\s*url\(["']?([^"')]+)["']?\)/); if(!mm || /^data:/.test(mm[1])) return; const own = /\.map-theme-([a-z0-9]+)/.exec(r.selectorText || ''), to = own && !firstMaps.has(own[1]) ? laterMaps : urls; if(!to.includes(mm[1])) to.push(mm[1]); }); }); }catch(e){}
+  setTimeout(()=>{ if(!artWarmAffordsAll()) return; const next = ()=>{ const u = laterMaps.shift(); if(!u) return; if(document.hidden || (typeof matchState !== 'undefined' && matchState && !matchState.over)){ laterMaps.unshift(u); setTimeout(next, 4000); return; } const im = new Image(); im.decoding = 'async'; im.fetchPriority = 'low'; im.onload = im.onerror = ()=> setTimeout(next, 200); im.src = u; }; next(); }, 10000);
   try{ Object.values(getCardDefs()).forEach(d=>{ if(d && d.art && !/^data:/.test(d.art) && urls.length < 40) urls.push(d.art); }); }catch(e){}
   const per = urls.length ? 50/urls.length : 50;
   if(!urls.length) add(50);
