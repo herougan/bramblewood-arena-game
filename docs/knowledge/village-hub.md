@@ -30,7 +30,10 @@
 5. Next fight stays one tap; every place at most two taps; no pop-ups on arrival.
 
 ## What we learned (VILLAGE1, 2026-12-30, from our own layout and check)
-- With pieces of about 60 px, a phone window holds 8 named places in two columns and four rows, a PC window 8 in three rows; more than 25 pieces starts to hide paths. Props belong at the edges.
+- With pieces of about 60 px, 8 named places fit a phone window (18 pieces fully grown) and a PC window (19) without touching; a first arrangement of 37 pieces on a PC plate of 512 x 288 was too crowded.
 - A plate seen from above has no sky, so nothing can end in mid-air; the plate must be larger than the window at the next whole scale, and the places must fit a window about three quarters of its width.
 - Name tags are the tight part, not the houses: check them by machine at every window size, and again in German and Tamil.
-- Stock paths make a village look designed: draw them from the road to each door, only for doors that exist.
+- Paths are drawn from the road to each open door, not painted on the plate: a painted path would lead to a house that is not there yet.
+
+## To read (found by search 2026-12-30, titles only, the text did not load: not findings yet)
+- Do towns that hide closed places keep new players better? https://developer.apple.com/app-store/onboarding-for-games/ · https://create.roblox.com/docs/en-us/production/game-design/onboarding · https://80.lv/articles/how-to-solve-player-drop-off-in-modern-mobile-game-design

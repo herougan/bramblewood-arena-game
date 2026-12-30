@@ -6,7 +6,7 @@ import argparse, functools, http.server, os, socketserver, threading
 from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '../../..'))
-ap = argparse.ArgumentParser(); ap.add_argument('--bars', default='cream,wood'); ap.add_argument('--out', default=os.path.join(ROOT, 'tests/out/village1')); ap.add_argument('--sheet', action='store_true'); ap.add_argument('--measure', action='store_true'); ap.add_argument('--states', default='1,2,3,4,5,6,7'); A = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument('--bars', default='cream,wood'); ap.add_argument('--out', default=os.path.join(ROOT, 'tests/out/village1')); ap.add_argument('--sheet', action='store_true'); ap.add_argument('--measure', action='store_true'); ap.add_argument('--only-sheet', action='store_true'); ap.add_argument('--states', default='1,2,3,4,5,6,7'); A = ap.parse_args()
 os.makedirs(A.out, exist_ok=True)
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -16,28 +16,29 @@ NAMES = ['First visit', 'A place opens', 'Something to collect', 'The village co
 BOXES = """()=>{ const r=e=>e.getBoundingClientRect(), L=[...document.querySelectorAll('.sg>span')].map(e=>[e.textContent,r(e)]), U=['#dock','#nav','#age','#top .sp','#top .me'].map(q=>[q,r(document.querySelector(q))]), hit=(a,b)=>a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1, out=[];
   L.forEach(([n,a],i)=>{ L.slice(i+1).forEach(([m,b])=>hit(a,b)&&out.push(n+' x '+m)); U.forEach(([m,b])=>hit(a,b)&&out.push(n+' under '+m)); if(a.left<(innerWidth>=900?224:0)||a.right>innerWidth) out.push(n+' cut'); }); return out; }"""
 errs = []
-with sync_playwright() as p:
-    b = p.chromium.launch(executable_path='/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell')
-    if A.measure:
-        for w, h, d in ((390, 844, 3), (412, 915, 2.625), (360, 640, 3), (1280, 720, 1), (1440, 789, 1), (1920, 940, 1)):
-            pg = b.new_page(viewport={'width': w, 'height': h}, device_scale_factor=d); pg.on('pageerror', lambda e: errs.append(str(e)))
-            for s in (1, 2, 3, 5): pg.goto(f'{U}&s={s}', wait_until='load'); print(w, h, d, s, pg.evaluate('K'), pg.evaluate(BOXES) or 'clear')
-            pg.close()
-    for w, h, d in () if A.measure else ((390, 844, 2), (1366, 768, 1)):
-        for bars in A.bars.split(','):
-            pg = b.new_page(viewport={'width': w, 'height': h}, device_scale_factor=d); pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: m.type == 'error' and errs.append(m.text))
-            for s in map(int, A.states.split(',')):
-                pg.goto(f'{U}&s={s}&bars={bars}', wait_until='networkidle'); over = pg.evaluate(BOXES)
-                if s == 2: pg.wait_for_timeout(300); pg.screenshot(path=f'{A.out}/{s}a-{w}-{bars}.png'); pg.evaluate("MOCK.tap('market')"); pg.wait_for_timeout(1500)
-                elif s == 4: pg.evaluate('MOCK.show(3)'); pg.wait_for_timeout(4300)
-                elif s == 7: pg.evaluate('MOCK.show(6)'); pg.wait_for_timeout(1400)
-                else: pg.wait_for_timeout(500)
-                pg.screenshot(path=f'{A.out}/{s}-{w}-{bars}.png'); print(w, bars, s, 'labels:', over or 'clear')
-                if s == 3 and bars == 'cream': pg.evaluate("MOCK.sheet('notice')"); pg.wait_for_timeout(200); pg.screenshot(path=f'{A.out}/sheet-{w}.png')
-            pg.close()
-    b.close()
+if not A.only_sheet:
+  with sync_playwright() as p:
+      b = p.chromium.launch(executable_path='/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell')
+      if A.measure:
+          for w, h, d in ((390, 844, 3), (412, 915, 2.625), (360, 640, 3), (1280, 720, 1), (1440, 789, 1), (1920, 940, 1)):
+              pg = b.new_page(viewport={'width': w, 'height': h}, device_scale_factor=d); pg.on('pageerror', lambda e: errs.append(str(e)))
+              for s in (1, 2, 3, 5): pg.goto(f'{U}&s={s}', wait_until='load'); print(w, h, d, s, pg.evaluate('K'), pg.evaluate(BOXES) or 'clear')
+              pg.close()
+      for w, h, d in () if A.measure else ((390, 844, 2), (1366, 768, 1)):
+          for bars in A.bars.split(','):
+              pg = b.new_page(viewport={'width': w, 'height': h}, device_scale_factor=d); pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: m.type == 'error' and errs.append(m.text))
+              for s in map(int, A.states.split(',')):
+                  pg.goto(f'{U}&s={s}&bars={bars}', wait_until='networkidle'); over = pg.evaluate(BOXES)
+                  if s == 2: pg.wait_for_timeout(300); pg.screenshot(path=f'{A.out}/{s}a-{w}-{bars}.png'); pg.evaluate("MOCK.tap('market')"); pg.wait_for_timeout(1500)
+                  elif s == 4: pg.evaluate('MOCK.show(3)'); pg.wait_for_timeout(4300)
+                  elif s == 7: pg.evaluate('MOCK.show(6)'); pg.wait_for_timeout(1400)
+                  else: pg.wait_for_timeout(500)
+                  pg.screenshot(path=f'{A.out}/{s}-{w}-{bars}.png'); print(w, bars, s, 'labels:', over or 'clear')
+                  if s == 3 and bars == 'cream': pg.evaluate("MOCK.sheet('notice')"); pg.wait_for_timeout(200); pg.screenshot(path=f'{A.out}/sheet-{w}.png')
+              pg.close()
+      b.close()
 print('page errors:', errs or 'none')
-if A.sheet:
+if A.sheet or A.only_sheet:
     f = ImageFont.load_default(24)
     PW, PH, DW, DH, G = 260, 563, 1000, 563, 16; cw = PW + DW + 3 * G; S = Image.new('RGB', (cw * 2, 60 + 6 * (PH + 44)), (47, 32, 19)); dr = ImageDraw.Draw(S)
     for c, bars in enumerate(('cream', 'wood')):

@@ -1,3 +1,8 @@
+## 2026-12-30 Package VILLAGE1: the village as main menu (design, not built)
+- **Players:** nothing changes yet. A design (`docs/design/village1-2026-12-30.md`) and a clickable mock-up (`docs/design/village1-mock/index.html`): six places that open one by one from fights, four ages of the village, every celebration with its size and what gets none, a lantern where something can be collected.
+- **Refers to:** (a) Hearthstone Mercenaries, plots built one by one; Darkest Dungeon, home repaired by what you bring back · (b) Visibility of system status (Nielsen 1), Peak-end rule.
+- **Art and tools:** the kit's layout as small lists (`art/village/kit/layouts.json`), checked by `python3 tools/art/village_compose.py --check`.
+
 ## 2026-12-30 Package NAVMAP2: the way to the next map, one stage, a simpler bar
 - **Players, after the win that opens a map:** "Next: <map>" is back among the results' buttons and leads to the map. There, before anything else, it darkens and a lock opens over the next map's stop, which is the size of a fight. Tap it to travel. The new map's ribbon now also says what that win paid (its XP and Leaves, Gold Leaves if there were any). With reduced motion the stop is simply open and a message says the same.
   - Refers to: (a) Legends of Runeterra, one event as a short cinematic moment · (b) Staging and anticipation (Disney's 12 principles)
