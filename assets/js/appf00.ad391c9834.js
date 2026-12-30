@@ -153,6 +153,7 @@ function packIndexBuild(){
 }
 function rw3AllIds(){ return [...new Set(rw3Keys().flatMap(rw3List))]; }
 function hslToRgb(h, s, l){ s /= 100; l /= 100; const k = n=> (n + h/30) % 12, a = s * Math.min(l, 1 - l), f = n=> l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))); return [255*f(0), 255*f(8), 255*f(4)]; }
+function ovrSince(rows){ rows.forEach(r=>{ if(r && r.updated_at && r.updated_at > cloudOverridesSince) cloudOverridesSince = r.updated_at; }); }
 function mapLayoutFileOf(mapId){ return ((MAP_LAYOUTS_BASE || {}).maps || {})[mapId] || null; }
 function setMusicLevel(key, v){ try{ localStorage.setItem(key, String(Math.max(0, Math.min(1, v)))); }catch(e){} }
 function pl2ResultsPhase(){ try{ const m = typeof matchState !== 'undefined' ? matchState : null, tab = typeof currentTab !== 'undefined' ? currentTab : null;
@@ -464,6 +465,11 @@ function ui12ScheduleCloudRetry(uid){
   const wait = ui12CloudRetryN < 6 ? 15000 : 60000; ui12CloudRetryN++;
   setTimeout(()=>{ if(cloudUserId === uid && !cloudSyncSettled() && cloudSessionUser && cloudSessionUser.id === uid) applySessionIdentity(cloudSessionUser).then(()=>{ if(cloudSyncSettled()) fix3AfterSignIn(true); }); }, wait);
 }
+function cloudMe(uid, cols){ return sbClient.from('profiles').update({last_seen_at: new Date().toISOString()}).eq('id', uid).eq('invites.status', 'pending').gte('invites.created_at', cloudSince()).select(cols).maybeSingle(); }
+function cloudAnswer(k, uid){ const c = cloudAsked, p = c && c.uid === uid && Date.now() - c.at < 20000 && c[k]; if(!p) return CLOUD_ASK[k](uid); c[k] = null; return p; }
+function walletRow(cur){ const o = {}; ['gold', 'gems', 'dust', 'metal', 'raid_points', 'blossoms', 'raid_shards'].forEach(k=>{ if(cur[k] != null) o[k] = cur[k]; }); return o; }
+function walletFresh(){ if(Math.abs(Date.now() - walletSeenAt) < 60000 || !walletRec(cloudUserId) || cloudCurPushInFlight || cloudLooking) return; if(cloudJoined) cloudLook(10000); else { walletSeenAt = Date.now(); walletRead(); } }
+async function walletBooked(ask, did){ try{ cloudPushCurrencies(); await walletIdle(); }catch(e){} const r = await ask(); if(did(r)) await walletRead(); return r; }
 function net1Stable(v){ return Array.isArray(v) ? '[' + v.map(net1Stable).join(',') + ']' : v && typeof v === 'object' ? '{' + Object.keys(v).sort().map(k=> JSON.stringify(k) + ':' + net1Stable(v[k])).join(',') + '}' : JSON.stringify(v === undefined ? null : v); }
 function cloudPushDecks(now){
   if(!sbClient || !isSignedIn()) return;
@@ -722,6 +728,7 @@ function livePushProgress(force){
   if(!cloudSyncSettled()){ LiveData.progressPushPending = true; return; }
   const snap = progressSnapshot(), h = snapshotHash(snap);
   if(!force && h===LiveData.progressPushedHash) return;
+  if(Date.now() - sf1Busy < 8000){ sf1Again = true; return; }
   const uid = cloudUserId, score = progressScore(snap), shrinkOk = progressShrinkOk();
   const cloudScore = LiveData.cloudProgress && LiveData.cloudProgress.uid === uid ? LiveData.cloudProgress.score : 0;
   if(!progressPushAllowed(score, cloudScore, shrinkOk)){
@@ -733,33 +740,8 @@ function livePushProgress(force){
   LiveData.progressPushedHash = h;
   const now = Date.now(); LiveData.progressPushAt = now;
   try{ localStorage.setItem(PROGRESS_LOCAL_AT_KEY, String(now)); }catch(e){}
-  const mk = Object.keys(PROGRESS_MERGE_KEYS), forget = ()=>{ if(LiveData.progressPushedHash===h) LiveData.progressPushedHash = null; };
-  const at = new Date(now).toISOString(), sf1 = typeof sf1ProgressMark === 'function';
-  const landed = (sent, hs)=>{ if(!sf1 || uid !== cloudUserId) return; if(shrinkOk){ sf1ProgressMark(null); return; } sf1ProgressMark(uid, at, score, hs); LiveData.progressCloudBlob = {uid, at, data: sent}; };
-  const full = ()=> (mk.length ? sbClient.from('player_progress').select(mk.map((k, i)=> 'm' + i + ':data->>' + k).join(',')).eq('profile_id', uid).maybeSingle() : Promise.resolve({data: null}))
-    .then(({data: row, error: rerr})=>{
-      if(rerr){ if(liveTableMissing(rerr)) LiveData.available = false; forget(); return; }
-      if(row) progressUnionCloud(mk.reduce((o, k, i)=>{ o[k] = row['m' + i]; return o; }, {}));
-      const snap2 = progressSnapshot(), h2 = snapshotHash(snap2); if(LiveData.progressPushedHash===h) LiveData.progressPushedHash = h2;
-      sbClient.from('player_progress').upsert({profile_id: uid, data: (shrinkOk && score < cloudScore) ? Object.assign({}, snap2, {bw_progress_shrink_ok: '1'}) : snap2, updated_at: at})
-        .then(({error})=>{ if(liveTableMissing(error)) LiveData.available = false; else if(error && LiveData.progressPushedHash===h2) LiveData.progressPushedHash = null;
-            if(!error && uid === cloudUserId){ LiveData.cloudProgress = {uid, score}; landed(snap2, h2); if(shrinkOk) try{ localStorage.removeItem(PROGRESS_SHRINK_OK_KEY); }catch(e){} } },
-          ()=>{ if(LiveData.progressPushedHash===h2) LiveData.progressPushedHash = null; });
-    }, forget);
-  const mark = sf1 && !shrinkOk ? sf1ProgressMarkOf(uid) : null;
-  if(!mark){ full(); return; }
-  const cb = LiveData.progressCloudBlob, base = cb && cb.uid === uid && cb.at === mark.at ? cb.data : null;
-  const send = useDelta=>{ const d = useDelta ? sf1ProgressDelta(base, snap) : null;
-    return (d ? sbClient.rpc('progress_patch_v2', {p_set: d.set, p_unset: d.unset, p_expect: mark.at, p_at: at})
-      : sbClient.from('player_progress').update({data: snap, updated_at: at}).eq('profile_id', uid).eq('updated_at', mark.at).select('updated_at'))
-      .then(({data: res, error})=>{
-        if(error){ if(d && rpcMissing(error)){ sf1PatchMissing = true; return send(false); } if(liveTableMissing(error)) LiveData.available = false; forget(); return; }
-        const stamp = d ? (typeof res === 'string' ? res : null) : (Array.isArray(res) && res[0] ? res[0].updated_at : null);
-        if(stamp && Date.parse(stamp) === now){ LiveData.cloudProgress = {uid, score}; landed(snap, h); return; }
-        sf1ProgressMark(null);
-        if(stamp) forget(); else return full();
-      }, forget); };
-  try{ send(!sf1PatchMissing && !!base); }catch(e){ full(); }
+  const forget = ok=>{ if(ok !== true) LiveData.progressPushedHash = null; sf1Busy = 0; if(sf1Again){ sf1Again = false; livePushProgress(false); } };
+  sf1Busy = now; sf1ProgressSend(uid, snap, h, now, shrinkOk).then(forget, forget);
 }
 function dialogueSpeedMul(){ return DIALOGUE_SPEEDS[dialogueSpeed()] || 1; }
 function storyClearDock(){ if(loadTutorialDone() && loadTutorial2Done()){ dialogueEpoch++; try{ if(dialogueAdvance) dialogueAdvance(false); }catch(e){} const dl = document.querySelector('#dialogueDock .dlg-lines'); if(dl) dl.replaceChildren(); } }
@@ -1148,8 +1130,7 @@ function healMapProgress(){
     return far;
   }catch(e){ return null; }
 }
-function rememberLastMap(mapId, nodeKey, pick){ try{ const v = JSON.stringify({map: mapId, node: nodeKey || null}); if(localStorage.getItem(LAST_MAP_KEY) === v) return; localStorage.setItem(LAST_MAP_KEY, v);
-  if(pick){ clearTimeout(lastMapPushT); lastMapPushT = setTimeout(()=>{ try{ livePushProgress(false); }catch(e){} }, 2000); } }catch(e){} }
+function rememberLastMap(mapId, nodeKey){ try{ const v = JSON.stringify({map: mapId, node: nodeKey || null}); if(localStorage.getItem(LAST_MAP_KEY) !== v) localStorage.setItem(LAST_MAP_KEY, v); }catch(e){} }
 function resumeLastMap(){
   if(mapResumeTried) return false; mapResumeTried = true;
   try{
@@ -1802,6 +1783,7 @@ async function ui17LoadOverview(client){
 }
 function renderAdmin(){ return ensureGroup("admin").then(()=> renderAdmin.apply(this, arguments)); }
 async function loadRaidBosses(){
+  if(!ONLINE_RAID_VISIBLE) return;
   if(!sbClient) { setTimeout(()=>{ if(sbClient) loadRaidBosses(); }, 1500); return; }
   try{
     const { data, error } = await sbClient.from('raid_bosses').select('*').eq('active', true).order('strength', {ascending:true});
@@ -3441,9 +3423,8 @@ async function cancelMyInvite(){
 }
 async function socialLoadInvites(){
   if(!Social.ready) return;
-  const since = new Date(Date.now() - 15*60000).toISOString();
-  const { data } = await sbClient.from('match_invites').select('*').eq('to_id', cloudUserId).eq('status','pending').gte('created_at', since).order('created_at', {ascending:false});
-  Social.incomingInvites = data || [];
+  const { data } = await cloudAnswer('invites', cloudUserId);
+  Social.incomingInvites = cloudGood(data);
   await Registry.users.get(Social.incomingInvites.map(i=>i.from_id));
   refreshFriendsBadge();
   showInviteBanner();

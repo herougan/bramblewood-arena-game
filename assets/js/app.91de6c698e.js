@@ -2026,15 +2026,16 @@ const BASELINE_ONLY_FIELDS = ['creatureRank'];;
 let cloudCardAdmin = false;;
 let cloudOverridesSince = '';;
 const CARD_ID_RENAMED = {'ember-tetra-3caj': 'ember-tetra', 'phoenix-mushrooms-u248': 'phoenix-mushrooms'  };;
-const NET1_OVR_CACHE_KEY = 'bw_net1_ovr_cache_v1', NET1_OVR_CACHE_MAX_MS = 12 * 3600e3, NET1_OVR_DELTA_MAX = 80, NET1_OVR_POLL_PLAYER_MS = 5 * 60e3;;
+const NET1_OVR_CACHE_KEY = 'bw_net1_ovr_cache_v1', NET1_OVR_DELTA_MAX = 80, NET1_OVR_POLL_PLAYER_MS = 15 * 60e3;;
 const NET1_OVR_COLS = 'id, data, deleted, updated_at', NET1_OVR_FMT = 'savefast1';;
 let net1OvrPolledAt = 0;;
 const SAVEFAST1_OVR_GAP_MS = 20e3;;
 bwLoop(pollCloudOverrides, NET1_OVR_POLL_PLAYER_MS);;
-bwLoop(pollCloudOverrides, 30000, ()=> cloudCardAdmin, 60000);;
+bwLoop(pollCloudOverrides, 120000, ()=> cloudCardAdmin, 60000);;
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) pollCloudOverrides(); });;
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && cloudAdminRecheck){ cloudAdminRecheck = false; cloudAdminTries = 0; refreshCloudCardAdmin(); } });;
 const cloudOverrideIds = new Set();;
+let ovrOnPage = {}, ovrListed = false;;
 const MAP_LAYOUT_KEY = 'bramblewood_map_layout_v1';;
 const MAP_LAYOUTS_BASE = __BW_J.MAP_LAYOUTS_BASE;;
 let mapLayoutOverrides = {};;
@@ -4176,6 +4177,8 @@ const CONTEXT_ROW_KINDS = new Set(['grant', 'grant2', 'transform', 'ritual']);;
 const FILTERABLE_TRIGGERS = ['onAllySpawn','onEnemySpawn','onColumnSpawn','onAllyDie','onAllyHealed','onHealed','onAllyPlayed','onEnemyPlayed','onAllyReady','onEnemyReady','onMove'];;
 let matchState = null;;
 let matchHistoryList = null;;
+const myPlay = ev=> !!ev && ev.type === 'play' && (ev.side === 'A' || ev.side === 1);;
+const MATCH_HISTORY_SINCE = '2026-12-31';;
 var matchHistoryError = false;;
 const MATCH_HISTORY_MODE_LABEL = {ai:'Quick Battle', pvp:'PvP', async:'Async Arena', gauntlet:'Gauntlet', raidOnline:'Online Raid', raidOffline:'Raid', liveRanked:'Ranked 1v1 (Live)'};;
 const CURRENCY_META = {
@@ -4239,10 +4242,36 @@ const ui12LoadT0 = Date.now();;
 let ui12CloudRetryN = 0;;
 let cloudSessionUser = null;;
 let cloudOwnProfileRead = null;;
+const CLOUD_FR = c=> `asked:friendships!friendships_requester_id_fkey(${c}),got:friendships!friendships_addressee_id_fkey(${c}),invites:match_invites!match_invites_to_id_fkey`, CLOUD_WHO = 'id,display_name,rating,friend_code,last_seen_at';;
+const CLOUD_ALL = `*,wallet:player_currencies(*),unlocks:player_card_unlocks(card_id,level,copies),unlocks_n:player_card_unlocks(count),decks:player_decks(*),asked:friendships!friendships_requester_id_fkey(*,who:profiles!friendships_addressee_id_fkey(${CLOUD_WHO})),`
+  + `got:friendships!friendships_addressee_id_fkey(*,who:profiles!friendships_requester_id_fkey(${CLOUD_WHO})),invites:match_invites!match_invites_to_id_fkey(*)`;;
+const CLOUD_LOOK = `id,wallet:player_currencies(*),decks:player_decks(id,updated_at,deleted_at),${CLOUD_FR('id,status')}(id,created_at)`;;
+const cloudSince = ()=> new Date((Math.floor(Date.now() / 3600e3) - 1) * 3600e3).toISOString(), cloudGood = l=> (l || []).filter(x=> Date.parse(x.created_at) >= Date.now() - 15*60000);;
+const cloudCannot = e=> !!e && /^(off$|PGRST[12]|42)/.test(e.code || '');;
+const CLOUD_ASK = {
+  wallet: uid=> sbClient.from('player_currencies').select('*').eq('profile_id', uid).maybeSingle(),
+  unlocks: uid=> cloudCardRows(uid, cloudCopiesColumn === false ? 'card_id, level' : 'card_id, level, copies'),
+  decks: uid=> sbClient.from('player_decks').select('*').eq('profile_id', uid),
+  progress: uid=>{ let mark = progressShrinkOk() ? null : sf1ProgressMarkOf(uid); mark = mark && (sf1Open(mark).slice(-1)[0] || mark); if(mark && progressScore(progressSnapshot()) < mark.score) mark = null;
+    const q = sbClient.from('player_progress').select('data, updated_at').eq('profile_id', uid); return (mark ? q.neq('updated_at', mark.at) : q).maybeSingle().then(r=> Object.assign({mark}, r)); },
+  admin: uid=> cloudNotAdmin(uid) ? {data: false, error: null} : sbClient.rpc('is_app_admin'),
+  friends: ()=> sbClient.from('friendships').select('*'),
+  invites: uid=> sbClient.from('match_invites').select('*').eq('to_id', uid).eq('status', 'pending').gte('created_at', cloudSince()).order('created_at', {ascending: false}),
+};;
+const CLOUD_NOT_ADMIN_KEY = 'bw_not_admin_v1', cloudWeek = ()=> Math.floor(Date.now() / 6048e5);;
+let cloudAsked = null, cloudJoined = true;;
+const cloudOne = v=> Array.isArray(v) ? v[0] || null : v || null;;
+let cloudLookAt = 0, cloudLooking = false;;
 const NAME_MIN_LEN = 3;;
 const NAME_CHOSEN_KEY = 'bramblewood_name_chosen_v1';;
 const CLOUD_ANON_REFUSED_KEY = 'bw_anon_refused_at';;
 const DEVICE_SETTING_KEYS = /^(bw_(music|sfx|voice|master)Volume|bw_soundReduced|bramblewood_fx_level|bramblewood_deck_stackfx)$/;;
+const WALLET_KEY = 'bw_wallet_v1', WALLET_TEXT_KEY = 'bramblewood_arena_currencies';;
+let walletMem = null, walletTab = null, walletSeenAt = 0;;
+const walletAt = t=> String(t || '').replace(/(Z|\+00(:?00)?)$/, '');;
+const walletNum = v=> v && typeof v === 'object' ? JSON.stringify(v, Object.keys(v).sort()) : String(Number(v) || 0);;
+const walletAsk = uid=> sbClient.from('player_currencies').select('*').eq('profile_id', uid).maybeSingle();;
+const WALLET_CAP = {gold: 2000, gems: 200, dust: 2000, metal: 50, blossoms: 2000};;
 let cloudCurPushInFlight = null, cloudCurPushQueued = null;;
 var cloudShardsColumn = null;;
 var cloudBlossomsColumn = null;;
@@ -4281,6 +4310,10 @@ const RANK_MEAN = 1500, RANK_SD = 300;;
 const RANK_Z_EDGES = [-1.5, -0.75, 0, 0.75, 1.5];;
 let myRating = loadRatingLocal();;
 let myCurrencies = loadCurrencies();;
+try{ walletTab = localStorage.getItem(WALLET_TEXT_KEY); }catch(e){};
+if(typeof window !== 'undefined' && window.addEventListener){ window.addEventListener('storage', e=>{ if(e.key === WALLET_TEXT_KEY) walletAdopt(); }); window.addEventListener('pageshow', walletAdopt); };
+if(typeof document !== 'undefined' && document.addEventListener) document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) walletAdopt(); });;
+if(typeof window !== 'undefined' && window.addEventListener) window.addEventListener('focus', ()=> walletFresh());;
 const ECON_INCOME_MULT = {
   conquestRepeat: 0.5,
   dungeonEvery: 0.5,
@@ -4719,12 +4752,20 @@ Promise.resolve().then(expeditionLateDraw);;
 let expeditionOnSaveChanged = null;;
 const PROGRESS_LOCAL_AT_KEY = 'bramblewood_progress_local_at';;
 const SAVEFAST1_PROGRESS_KEY = 'bw_progress_cloud_v1';;
-let sf1PatchMissing = false;;
+let sf1Busy = 0, sf1Again = false, sf1PatchMissing = false, sf1Mem = null;;
+const sf1Print = v=> v.length + '.' + hashStr(v).toString(36);;
+const SF1_SAVES = 'bw_saves_v1', SF1_DEVICE_KEY = 'bw_device_v1';; let sf1DeviceMem = '';;
+const sf1SavesNow = (w, now)=> Object.fromEntries(Object.entries(Object.assign({}, w, {[sf1Device()]: now})).sort((a, b)=> b[1] - a[1]).slice(0, 8));;
+const sf1Open = m=> Array.isArray(m && m.p) ? m.p : [];;
+const sf1Foreign = d=> Object.keys(d).filter(n=> !PROGRESS_KEYS.includes(n) && n !== PROGRESS_SHRINK_OK_KEY && n !== SF1_SAVES);;
+const sf1Known = (last, ...scores)=> last && last.k && scores.every(x=> x >= last.score) ? last.k : null;;
+const sf1Now = d=> Object.fromEntries(Object.entries(d).map(([n, v])=> [n, typeof v === 'string' && PROGRESS_KEYS.includes(n) ? migrateStoredNodeValue(n, v) : v]));;
 const PROGRESS_SHRINK_OK_KEY = 'bw_progress_shrink_ok';;
 let ui12ProgressRepullAt = 0;;
 bwLoop(()=>{ if(Date.now() - (LiveData.progressPushAt || 0) < 60000) return; livePushProgress(false); }, 20000);;
-window.addEventListener('pagehide', ()=>{ try{ livePushProgress(false); }catch(e){} });;
-document.addEventListener('visibilitychange', ()=>{ try{ if(document.hidden) livePushProgress(false); }catch(e){} });;
+window.addEventListener('pagehide', ()=>{ try{ livePushProgress(false); cloudPushCurrencies(); }catch(e){} });;
+document.addEventListener('visibilitychange', ()=>{ try{ if(document.hidden){ livePushProgress(false); cloudPushCurrencies(); } }catch(e){} });;
+window.addEventListener('online', ()=>{ try{ cloudPushCurrencies(); cloudPushCardLevels(); livePushProgress(false); fightPayResume(); }catch(e){} });;
 const DIALOGUE_SPEAKERS = {
   shieldback: {name:'High Marshal Shieldback', card:'otter-shieldback', icon:'🦦'},
   swiftpaw:   {name:'Captain Swiftpaw', card:'otter-scout', icon:'🦦'},
@@ -6600,7 +6641,6 @@ const MAP_PAID_KEY = 'bramblewood_map_paid_v1';;
 let mapTravel = null, mapTravelRuns = 0;;
 setTimeout(()=>{ try{ healMapProgress(); }catch(e){} }, 0);;
 const LAST_MAP_KEY = 'bramblewood_last_map_v1';;
-let lastMapPushT = 0;;
 var mapResumeTried = false, mapResumed = null;;
 const PRO_SKIRMISHES = bwDataInit('pro-fights', 'PRO_SKIRMISHES');;
 const PRO_KEY_RE = /^\d+(?:-[A-Z])?-(?:B?PRO-\d+|REF|SK|WK)$/;;
@@ -6794,6 +6834,7 @@ const raidInstanceAsked = {};;
 const WORLD_EVENTS_SEEN_KEY = 'bramblewood_world_events_seen_v1';;
 let net1WorldCheckAt = 0;;
 const NET1_WORLD_MS = 15*60*1000;;
+const RAID_STRUCK_KEY = 'bw_raid_struck_v1';;
 setTimeout(()=>{ net1WorldCheck(); bwLoop(net1WorldCheck, NET1_WORLD_MS); }, 20000);;
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && net1WorldCheckAt && Date.now() - net1WorldCheckAt >= NET1_WORLD_MS) net1WorldCheck(); });;
 window.addEventListener('focus', ()=>{ if(!document.hidden && net1WorldCheckAt && Date.now() - net1WorldCheckAt >= NET1_WORLD_MS) net1WorldCheck(); });;
@@ -6936,6 +6977,8 @@ const CONQUEST_DEFAULT_MODE = 'open';;
 const conquestBattleModePick = {};;
 const fightTickets = {};;
 let fightRewardServerMissing = false;;
+const FIGHT_PAY_KEY = 'bw_fight_pay_v1', fightPayOwn = new Set();;
+const fightPaid = r=> !r.error && !!r.data && !!r.data.decided && !!r.data.paid;;
 const DUNGEON_DEFAULTS = {rounds:3, tier:'normal', hpFrom:25, hpTo:50, setupTurns:3, drawAfter:4, roundLimit:8, pitches:2};;
 bwLoop(syncDungeonChip, 500, ()=> !!matchState);;
 let matchDefsOverlay = {};;
@@ -7485,7 +7528,7 @@ const UI16_PITCH_MS = 620;;
 bwLoop(()=>{ try{ autoplayStep(); }catch(e){} }, 900, ()=> !!matchState);;
 const BLOCKING_UI_SEL = '.coach-tip.is-blocking, #npcPromptOverlay:not([hidden]), .dialogue-overlay:not([hidden])';;
 bwLoop(()=>{ try{ fightWatchdog(); }catch(e){} }, 1000, ()=> !!matchState);;
-const DBGJ_KEY = 'bramblewood_debug_games_v1', DBGJ_KEEP = 3, DBGJ_ROWS = 20, DBGJ_DEVICE_MAX = 200000, DBGJ_ROW_MAX = 7600;;
+const DBGJ_KEY = 'bramblewood_debug_games_v1', DBGJ_MINE_KEY = 'bw_dbg_rows_v1', DBGJ_KEEP = 3, DBGJ_ROWS = 20, DBGJ_DEVICE_MAX = 200000, DBGJ_ROW_MAX = 7600;;
 let dbgCur = null, dbgSaveT = 0;;
 let dbgUpAt = 0, dbgUpBusy = false, dbgUpNext = null;;
 if(typeof window !== 'undefined'){
@@ -9099,7 +9142,6 @@ const Social = {
   searchResults: null, searchTerm: '', searching: false,
   heartbeat: null,
 };;
-document.addEventListener('visibilitychange', ()=>{ try{ if(!document.hidden && Social.beat && Date.now() - (Social.beatAt || 0) >= 120000) Social.beat(); }catch(e){} });;
 const NPC_FRIENDS_KEY = 'bramblewood_npc_friends_v1';;
 const NPC_FRIEND_PICKS = [
   {who:'traveller', blurb:'Always one step down the road', hi:['A friend on the road is worth two packs in the cart.', 'Still walking? Good. So am I.']},
@@ -9159,6 +9201,7 @@ document.addEventListener('fullscreenchange', ()=>{
   const fsBtn = document.getElementById('fsBtn');
   if(fsBtn){ fsBtn.textContent = document.fullscreenElement?'⤡':'⤢'; fsBtn.title = document.fullscreenElement?'Exit full screen':'Play full screen'; }
 });;
+applyOverridesCopy();;
 switchTab('home');;
 initDb();;
 initUserAuth();;

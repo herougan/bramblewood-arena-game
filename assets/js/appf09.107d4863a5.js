@@ -185,7 +185,7 @@ async function net1OvrLoadRows(){
   if(cache && cache.build === NET1_OVR_FMT){
     try{
       const { data: list, error } = await sbClient.from('card_overrides').select('id, updated_at');
-      const plan = !error && net1OvrPlan(cache, list, NET1_OVR_FMT, Date.now());
+      const plan = !error && net1OvrPlan(cache, list, NET1_OVR_FMT);
       if(plan){
         let fresh = [];
         if(plan.fetch.length){ const r = await sbClient.from('card_overrides').select(cols).in('id', plan.fetch); if(r.error || !Array.isArray(r.data)) throw r.error || new Error('no rows'); fresh = await net1OvrSnaps(r.data); }
@@ -205,17 +205,11 @@ async function loadCloudCardOverrides(){
   if(!sbClient) return;
   try{
     const data = await net1OvrLoadRows();
-    net1OvrPolledAt = Date.now();
     if(!Array.isArray(data)) return;
-    data.forEach(r=>{ if(r.updated_at && r.updated_at > cloudOverridesSince) cloudOverridesSince = r.updated_at; });
-    data.forEach(r=>{
-      if(typeof r.id==='string' && r.id.startsWith('__cfg:')){ applyCloudCfgRow(r); return; }
-      if(CARD_ID_RENAMED[r.id]) return;
-      cloudOverrideIds.add(r.id);
-      if(r.deleted){ liveDeletes[r.id] = true; liveTombstones[r.id] = {id:r.id, __deleted:true, deletedSnapshot:r.deleted_snapshot, deletedAt:r.updated_at}; delete liveCards[r.id]; }
-      else if(r.data && cloudCardData(r)){ liveCards[r.id] = cloudCardData(r); delete liveDeletes[r.id]; delete liveTombstones[r.id]; }
-    });
-    if(data.some(r=> !String(r.id).startsWith('__cfg:'))) onCardsChanged();
+    net1OvrPolledAt = Date.now(); ovrListed = true;
+    const there = new Set(data.map(r=> r.id)), gone = Object.keys(ovrOnPage).filter(id=> !there.has(id));
+    const kinds = data.filter(r=> ovrOnPage[r.id] !== r.updated_at).map(applyOverrideRow).concat(gone.map(dropOverrideRow)); ovrSince(data);
+    if(kinds.includes('card')) onCardsChanged();
   }catch(e){   }
 }
 function eng27LogText(ev, nm){
@@ -393,7 +387,7 @@ function cardUsageStats(defId){
   let timesPlayed=0, matchesWith=0, winsWith=0, totalWins=0;
   matchHistoryList.forEach(row=>{
     if(row.result==='win') totalWins++;
-    const plays = (row.log||[]).filter(ev=>ev.type==='play' && ev.side===1 && ev.defId===defId);
+    const plays = (row.log||[]).filter(ev=> myPlay(ev) && ev.defId===defId);
     if(plays.length){ timesPlayed += plays.length; matchesWith++; if(row.result==='win') winsWith++; }
   });
   const matchesTotal = matchHistoryList.length;
@@ -1464,7 +1458,7 @@ function mapStopFaceHTML(map, node, progress, done){
 function mapBossBusy(){ try{ return !!(s1lBusy() || document.querySelector('.fxf-lvlh, .fxf-lvl')); }catch(e){ return false; } }
 function mapBossWire(map, body, fresh){
   const el = document.getElementById('mapBoss'); if(!el) return;
-  const open = ()=>{ const bn = mapBossNode(map); if(bn){ conquestSelectedNodeKey = bn.key; rememberLastMap(map.id, bn.key, true); renderConquestSubTab(body); if(mapUsesSheet(map, bn) && !mapTrailOn(map)) openMapSheet(map, bn, body); } };
+  const open = ()=>{ const bn = mapBossNode(map); if(bn){ conquestSelectedNodeKey = bn.key; rememberLastMap(map.id, bn.key); renderConquestSubTab(body); if(mapUsesSheet(map, bn) && !mapTrailOn(map)) openMapSheet(map, bn, body); } };
   if(el.classList.contains('is-ready')){ el.addEventListener('click', open); el.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); } }); }
   if(!el.classList.contains('is-ready') || el.classList.contains('is-won') || !fresh) return;
   let seen = {}; try{ seen = JSON.parse(localStorage.getItem(MAP_BOSS_SEEN_KEY) || '{}') || {}; }catch(e){}
@@ -1582,7 +1576,7 @@ function tutorialWinLossSubtitleHTML(m){
 }
 function fightGrant(m, kind, amount){
   if(!(amount > 0)) return;
-  if(m && m.fightReward && !m.fightReward.settled){ m.fightReward.local[kind] = (m.fightReward.local[kind]||0) + amount; return; }
+  if(m && m.fightReward && !m.fightReward.settled){ m.fightReward.local[kind] = (m.fightReward.local[kind]||0) + amount; fightPayNote(m); return; }
   grantCurrency(kind, amount);
 }
 function dungeonWaves(node){
@@ -3166,7 +3160,8 @@ async function ui17FullReset(){
   if(!adminAllowed()) return false;
   const adminMode = adminModeEnabled;
   let failed = [];
-  if(typeof sbClient !== 'undefined' && sbClient && cloudUserId && isSignedIn()) failed = await ui17CloudReset(sbClient, cloudUserId);
+  try{ await walletIdle(); }catch(e){} const uid = cloudUserId, on = typeof sbClient !== 'undefined' && sbClient && uid && isSignedIn(); cloudSyncSettledUid = null;
+  if(on) failed = await ui17CloudReset(sbClient, uid);
   try{ ui17LocalReset(localStorage, sessionStorage, {adminMode, note: failed.length ? 'fail:' + failed.join(', ') : 'ok'}); }catch(e){ console.error('[Bramblewood] full reset', e); }
   location.reload();
   return true;
@@ -3211,15 +3206,15 @@ async function marketLoad(){
   if(!sbClient){ Market.listings = []; return; }
   Market.loading = true;
   try{
-    if(isSignedIn()) await marketClaimProceeds();
+    const own = isSignedIn() ? marketClaimProceeds().then(()=> sbClient.from('market_listings').select('*').eq('seller_id', cloudUserId).order('created_at', {ascending:false}).limit(60)).catch(error=> ({data: null, error})) : null;
     let q = sbClient.from('market_listings').select('*').eq('status','active');
     q = Market.sort==='new' ? q.order('created_at', {ascending:false}) : q.order('price', {ascending: Market.sort!=='dear'});
     const { data, error } = await q.limit(200); if(error) throw error;
     Market.listings = data || []; Market.error = null;
     await Registry.users.get(Market.listings.map(l=>l.seller_id));
-    if(isSignedIn()){
-      const { data: mine, error: mineErr } = await sbClient.from('market_listings').select('*').eq('seller_id', cloudUserId).order('created_at', {ascending:false}).limit(60);
-      Market.mine = mine || []; Market.mineError = !!mineErr;
+    if(own){
+      const { data: mine, error: mineErr } = await own;
+      Market.mine = mine || []; Market.mineError = !!mineErr; Market.listings = Market.listings.filter(l=> !Market.mine.some(m=> m.id === l.id && m.status !== 'active'));
       marketCopiesBack(Market.mine);
     }
   }catch(err){ Market.listings = []; Market.error = socialErrText(err); }

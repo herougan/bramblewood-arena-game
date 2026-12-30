@@ -436,6 +436,21 @@ function resetCloudIdentity(){
   if(typeof matchHistoryList!=='undefined') matchHistoryList = null;
   setCloudPill(true, 'Playing as guest — progress saved on this device');
 }
+async function walletSettle(cur, uid, load){
+  if(!walletMine(cur, uid, load) && walletRec(uid)){ const { data, error } = await walletAsk(uid); if(error || !data || uid !== cloudUserId) return null; cur = data; }
+  if(walletMine(cur, uid, load)){ walletKnow(cur, uid); return true; }
+  walletTake(cur, uid); return false;
+}
+function walletTake(cur, uid){
+  myCurrencies = {gold:Number(cur.gold)||0, gems:Number(cur.gems)||0, dust:Number(cur.dust)||0, metal:Number(cur.metal)||0,
+    raidPoints: cur.raid_points!=null ? Number(cur.raid_points) : 3, raidPointsUpdatedAt: cur.raid_points_updated_at || null,
+    kroon: Number((myCurrencies && myCurrencies.kroon) || 0), laurels: Number((myCurrencies && myCurrencies.laurels) || 0),
+    kibble: Number((myCurrencies && myCurrencies.kibble) || 0), food: Number((myCurrencies && myCurrencies.food) || 0), beer: Number((myCurrencies && myCurrencies.beer) || 0),
+    raidShards: cur.raid_shards && typeof cur.raid_shards === 'object' && (Object.keys(cur.raid_shards).length || walletRec(uid)) ? raidShardsClean(cur.raid_shards) : raidShardsClean(myCurrencies && myCurrencies.raidShards),
+    blossoms: cur.blossoms != null ? Math.max(0, Number(cur.blossoms)||0) : Math.max(0, Number((myCurrencies && myCurrencies.blossoms) || 0))};
+  walletSeenAt = Date.now(); walletPut({uid, at: cur.updated_at, b: walletRow(cur), s: [], t: null}); saveCurrencies(true);
+}
+function walletGranted(kind, n){ const v = walletAny(); if(v && kind in WALLET_CAP){ v.g = v.g || {}; v.g[kind] = (Number(v.g[kind]) || 0) + n; walletPut(v); } }
 function net1Serial(key, job){
   const s = NET1_SERIAL[key] || (NET1_SERIAL[key] = {flight: null, queued: null});
   if(s.queued) return s.queued;
@@ -718,49 +733,40 @@ function liveDisputeSend(m){
 }
 function loadAsyncGhosts(){ try{ return JSON.parse(localStorage.getItem(ASYNC_GHOSTS_KEY)||'[]') || []; }catch(e){ return []; } }
 function liveTableMissing(error){ return !!error && (/does not exist|schema cache|relation/i.test(error.message||'') || error.code==='42P01' || error.code==='PGRST205'); }
+function sf1Saves(d){ try{ const o = JSON.parse((d && d[SF1_SAVES]) || '{}'); return o && typeof o === 'object' ? o : {}; }catch(e){ return {}; } }
+function sf1Last(last, row){ const at = sf1Saves(row)[sf1Device()]; return (sf1Open(last).find(q=> Date.parse(q.at) === at)) || last; }
 async function livePullProgress(){
   if(!sbClient || !cloudUserId) return false;
   if(LiveData.available===false) return true;
   const uid = cloudUserId;
   try{
-    const mark = typeof sf1ProgressMarkOf === 'function' && !progressShrinkOk() ? sf1ProgressMarkOf(uid) : null;
-    if(mark && progressScore(progressSnapshot()) >= mark.score){
-      const { data: head, error: herr } = await sbClient.from('player_progress').select('updated_at').eq('profile_id', uid).maybeSingle();
-      if(herr){ if(liveTableMissing(herr)){ LiveData.available = false; return true; } return false; }
-      if(uid !== cloudUserId) return false;
-      if(head && Date.parse(head.updated_at) === Date.parse(mark.at)){
-        LiveData.available = true; LiveData.cloudProgress = {uid, score: mark.score};
-        const h = snapshotHash(progressSnapshot());
-        if(mark.h && h === mark.h) LiveData.progressPushedHash = h;
-        else if(cloudSyncSettled()) livePushProgress(true); else LiveData.progressPushPending = true;
-        return true;
-      }
-      sf1ProgressMark(null);
-    }
-    const { data, error } = await sbClient.from('player_progress').select('data, updated_at').eq('profile_id', uid).maybeSingle();
+    const { data, error, mark } = await cloudAnswer('progress', uid);
+    LiveData.progressRow = null;
     if(error){ if(liveTableMissing(error)){ LiveData.available = false; return true; } return false; }
     if(uid !== cloudUserId) return false;
+    if(mark && !data){
+      const last = sf1ProgressMarkOf(uid); if(sf1Open(last).some(q=> q.at === mark.at)) sf1ProgressMark(mark);
+      LiveData.available = true; LiveData.cloudProgress = {uid, score: mark.score};
+      const h = snapshotHash(progressSnapshot());
+      if(mark.h && h === mark.h) LiveData.progressPushedHash = h;
+      else if(cloudSyncSettled()) livePushProgress(true); else LiveData.progressPushPending = true;
+      return true;
+    }
     LiveData.available = true;
     const localAt = Number(localStorage.getItem(PROGRESS_LOCAL_AT_KEY)||0);
     const hasRow = !!(data && data.data), cloudScore = hasRow ? progressScore(data.data) : 0, localScore = progressScore(progressSnapshot());
     LiveData.cloudProgress = {uid, score: cloudScore};
     const decision = progressPullDecision({hasRow, cloudAt: hasRow ? Date.parse(data.updated_at) || 0 : 0, localAt, cloudScore, localScore, shrinkOk: progressShrinkOk()});
     if(decision === 'pull'){
-      Object.entries(data.data).forEach(([k,v])=>{ if(!PROGRESS_KEYS.includes(k) || typeof v!=='string') return; try{
-        v = migrateStoredNodeValue(k, v);
-        const merge = PROGRESS_MERGE_KEYS[k]; localStorage.setItem(k, merge ? merge(localStorage.getItem(k), v) : v); expeditionSaveChanged(k); }catch(e){} });
-      try{ myDiscoveredCardIds = new Set(JSON.parse(localStorage.getItem(DISCOVERED_KEY)||'[]')); }catch(e){}
-      mySeenCardIds = null;
-      try{ reloadCardSockets(); myMateria = JSON.parse(localStorage.getItem('bramblewood_materia_v1')||'null'); invalidateCardDefs(); }catch(e){}
-      try{ codexReloadSticky(); }catch(e){}
-      try{ cos2Boot(); }catch(e){}
-      LiveData.progressPushedHash = progressUnionCloud(data.data) ? null : snapshotHash(progressSnapshot());
-      if(typeof sf1ProgressMark === 'function'){ sf1ProgressMark(uid, data.updated_at, cloudScore, LiveData.progressPushedHash || ''); LiveData.progressCloudBlob = {uid, at: data.updated_at, data: data.data}; }
+      const there = sf1Now(data.data); progressUnionCloud(there); const last = sf1ProgressMarkOf(uid, true), {stuck} = sf1Merge(there, last, sf1Known(sf1Last(last, data.data), cloudScore, localScore), false); progressReload();
+      const snap = progressSnapshot(), k = Object.assign(sf1Prints(data.data), stuck), d = sf1ProgressDelta(k, snap);
+      LiveData.progressPushedHash = Object.keys(d.set).length || d.unset.length ? null : snapshotHash(snap);
+      sf1ProgressMark({uid, at: data.updated_at, score: cloudScore, h: LiveData.progressPushedHash || '', k, x: sf1Foreign(data.data), w: sf1Saves(data.data)});
       try{ localStorage.setItem(PROGRESS_LOCAL_AT_KEY, String(Date.parse(data.updated_at))); }catch(e){}
       if(typeof performance !== 'undefined' && performance.now() < 30000) mapResumeTried = false;
       try{ netRedraw(); }catch(e){}
-    } else if(cloudSyncSettled()) livePushProgress(true);
-    else LiveData.progressPushPending = true;
+    } else { if(hasRow) LiveData.progressRow = {uid, data: data.data, updated_at: data.updated_at};
+      if(cloudSyncSettled()) livePushProgress(true); else LiveData.progressPushPending = true; }
     return true;
   }catch(e){ return false; }
 }
@@ -1124,19 +1130,18 @@ async function adminRestartRaid(def){
   return {live, at: now};
 }
 async function checkRaidFalls(){
-  try{ if(typeof sbClient === 'undefined' || !sbClient || LiveData.available === false) return;
-    const live = liveRaidDefs(); if(!live.length) return; const hardest = live[live.length - 1];
-    const flags = loadDialogueFlags();
+  try{ if(typeof sbClient === 'undefined' || !sbClient || LiveData.available === false) return false;
+    const live = liveRaidDefs(); if(!live.length) return true; const hardest = live[live.length - 1]; let all = true;
     for(const def of live){ const cycle = RaidM.cycleOf(Date.now()), inst = myRaidInstance(def, cycle);
-      await liveRefreshRaidParts(def.id, cycle);
+      if(!(await liveRefreshRaidParts(def.id, cycle)) || !(liveRaidParts[def.id + ':' + cycle] || {}).full) all = false;
       const st = currentRaidStateFor(def); if(!st.defeated) continue;
-      const key = 'raidFall:' + def.id + ':' + cycle + (st.gen ? ':g' + st.gen : '') + (inst > 1 ? ':i' + inst : ''); if(flags[key]) continue;
+      const key = 'raidFall:' + def.id + ':' + cycle + (st.gen ? ':g' + st.gen : '') + (inst > 1 ? ':i' + inst : ''); if(loadDialogueFlags()[key]) continue;
       setDialogueFlag(key, true);
       const rows = ((liveRaidParts[def.id + ':' + cycle] || {}).rows || []).slice().sort((a, b)=> (b.at||0) - (a.at||0)), last = rows[0];
-      const fresh = last && Date.now() - (last.at||0) < 10*60*1000;
+      const fresh = last && Date.now() - (last.at||0) < NET1_WORLD_MS + 60e3;
       showToast(TX('toast.has-fallen', {name: def.name, v2: last && last.name ? ` The last blow: ${last.name}.` : ''}), 'ok');
       if(fresh && def === hardest){ grantCurrency('dust', econPay('raids', 'dust', 5)); grantCurrency('gold', econPay('raids', 'gold', 4));   setTimeout(()=> showToast(TX('toast.for-being-there-when-it-fell'), 'ok'), 2600); }
-    } }catch(e){}
+    } return all; }catch(e){ return false; }
 }
 function raidClaimsFor(def){
   const now = Date.now(), cyc = RaidM.cycleOf(now), me = myGhostOwnerId();
@@ -1264,7 +1269,7 @@ async function handInFight(m){
     m.fightHandIn = error ? 'error' : data;
   }catch(e){ m.fightHandIn = 'error'; }
   if(m.fightReward && !m.fightReward.settled){
-    if(m.fightHandIn === 'accepted') await settleFightReward(m); else fightRewardPayLocal(m);
+    if(/accepted|already handed in/.test(m.fightHandIn)) await settleFightReward(m); else fightRewardPayLocal(m);
   }
 }
 function dungeonConfig(node){
@@ -2881,7 +2886,7 @@ async function ui17CloudReset(client, uid){
     run('player_card_unlocks', client.from('player_card_unlocks').delete().eq('profile_id', uid)),
     run('player_decks', client.from('player_decks').delete().eq('profile_id', uid)),
     run('match_history', client.from('match_history').delete().eq('profile_id', uid)),
-    run('player_currencies', client.from('player_currencies').update(Object.assign({}, UI17_NEW_CURRENCIES, {raid_points_updated_at: now})).eq('profile_id', uid)),
+    run('player_currencies', client.from('player_currencies').update(Object.assign({}, UI17_NEW_CURRENCIES, {raid_points_updated_at: now, updated_at: now})).eq('profile_id', uid)),
     run('profiles', client.from('profiles').update({display_name: 'Woodland Warrior'}).eq('id', uid)),
     run('player_progress', client.from('player_progress').update({data: {bw_progress_shrink_ok: '1'}, updated_at: now}).eq('profile_id', uid)),
   ]);

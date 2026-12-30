@@ -139,9 +139,9 @@ function isHofVariant(d){ return !!(d && d.hallOfFame && (d.hallOfFame.variant==
 async function cloudWriteCardOverride(id, row){
   if(!cloudCardAdmin || !sbClient) return false;
   try{
-    const { error } = await sbClient.from('card_overrides').upsert(Object.assign({id, updated_at: nowIso(), updated_by: cloudUserId}, row));
+    const at = nowIso(), { error } = await sbClient.from('card_overrides').upsert(Object.assign({id, updated_at: at, updated_by: cloudUserId}, row));
     if(error) throw error;
-    cloudOverrideIds.add(id);
+    cloudOverrideIds.add(id); ovrOnPage[id] = at; net1OvrCacheWrite([Object.assign({id, updated_at: at, data: null, deleted: false}, row)], 0, true);
     return true;
   }catch(e){
     showToast(TX('toast.couldn-t-publish-this-edit-saved', {v1: (e && e.message) || 'network error'}), 'error');
@@ -401,19 +401,21 @@ async function initCloudSync(){
     if(ui12OauthReturning && isSignedIn()) try{ ui12EnterAfterSignIn(); }catch(e){}
   }
 }
+function walletMine(cur, uid, load){
+  const rec = walletRec(uid); if(!rec || rec.no) return false;
+  if(load){ let t = null; try{ t = localStorage.getItem(WALLET_TEXT_KEY); }catch(e){} if(!t || rec.t !== t) return false; }
+  const at = walletAt(cur.updated_at), k = at && [{at: rec.at, w: rec.b}].concat(rec.s).find(x=> walletAt(x.at) === at);
+  return !!k && walletSame(k.w, cur);
+}
+function walletKnow(cur, uid){ const rec = walletRec(uid); walletSeenAt = Date.now(); walletPut({uid, at: cur.updated_at, b: walletRow(cur), s: rec && walletAt(rec.at) === walletAt(cur.updated_at) ? rec.s : [], g: rec ? walletLeft(rec.g, rec.b, cur) : null, t: rec ? rec.t : null}); }
 function cloudShardsColumnMissing(error){ return !!error && (/raid_shards/i.test(error.message || '') || error.code === 'PGRST204' || error.code === '42703'); }
 async function sync2BeforePush(ids){
   const uid = cloudUserId, got = []; if(typeof copiesOtherTab === 'function' && copiesOtherTab()) return false;
   let held = null; try{ held = localStorage.getItem(SYNC2_BASE_KEY + ':' + uid); }catch(e){ return false; }
-  let all = false;
-  if(ids.length > 100){
-    const want = new Set(ids), { data, error } = await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid);
+  { const want = new Set(ids), { data, error } = ids.length > 100 ? await cloudCardRows(uid, 'card_id, level, copies')
+      : await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid).in('card_id', ids);
     if(error || !Array.isArray(data) || uid !== cloudUserId) return false;
-    if(data.length < 1000){ got.push(...data.filter(r=> r && want.has(r.card_id))); all = true; } }
-  for(let i = 0; !all && i < ids.length; i += 100){
-    const { data, error } = await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid).in('card_id', ids.slice(i, i + 100));
-    if(error || !Array.isArray(data) || uid !== cloudUserId) return false;
-    got.push(...data); }
+    got.push(...data.filter(r=> r && want.has(r.card_id))); }
   try{ if(localStorage.getItem(SYNC2_BASE_KEY + ':' + uid) !== held) return false; }catch(e){ return false; }
   try{ if(!copyModelOn()) return false; if(cloudApplyCopyLevels(got, sync2BaseRead(uid))) saveCardLevels(true); }catch(e){ return false; }
   const sent = net1CardSent(); got.forEach(r=>{ if(r && r.card_id) sent.set(r.card_id, net1CardRowKey(r)); }); sync2BaseHold(got, false, uid);
@@ -654,10 +656,10 @@ function renderPlay(){
     if(playSubTab === 'dungeons' && !dungeonsTabOpen()) playSubTab = 'conquest';
     if(playSubTab==='arena' || playSubTab==='practice' || playSubTab==='sandbox' || playSubTab==='raid' || playSubTab==='dungeons' || playSubTab==='expedition'  ){ document.body.classList.add('conquest-full', 'play-full'); if(playSubTab === 'expedition') document.body.classList.add('play-ex');   }
     if(playSubTab==='dungeons'){ renderDungeonsSubTab(body); placePlayFullHud(); return; }
-    if(playSubTab==='arena'){ renderArenaSubTab(body); placePlayFullHud(); return; }
+    if(playSubTab==='arena'){ liveRefreshGhosts('pvp'); renderArenaSubTab(body); placePlayFullHud(); return; }
     if(playSubTab==='practice'){ renderPracticeSubTab(body); placePlayFullHud(); return; }
     if(playSubTab==='raid'){ renderRaidSubTab(body); placePlayFullHud(); return; }
-    if(playSubTab==='autobattle'){ renderAutobattleSubTab(body); return; }
+    if(playSubTab==='autobattle'){ liveRefreshGhosts('autobattle'); renderAutobattleSubTab(body); return; }
     if(playSubTab==='expedition'){ renderExpeditionSubTab(body); placePlayFullHud(); return; }
     { const fresh = playSubTab === 'sandbox' && (renderPlay._sub !== 'sandbox' || (typeof currentTabBeforeSwitch !== 'undefined' && currentTabBeforeSwitch !== 'play' && renderPlay._tabSeq !== tabSwitchSeq));
       renderPlay._sub = playSubTab; renderPlay._tabSeq = tabSwitchSeq;
@@ -1255,7 +1257,8 @@ function net1RaidSince(cur, inst, now){
 }
 function net1WorldCheck(){
   if(typeof document !== 'undefined' && document.hidden && Date.now() - net1WorldCheckAt < 9*60*1000) return;
-  net1WorldCheckAt = Date.now(); checkRaidFalls(); checkWorldEvents();
+  net1WorldCheckAt = Date.now(); checkWorldEvents();
+  raidStruckSince().then(async s=>{ if(s && await checkRaidFalls()) try{ localStorage.setItem(RAID_STRUCK_KEY, JSON.stringify(s)); }catch(e){} }).catch(()=>{});
 }
 function raidLocale(){ try{ const c = (window.BramblewoodI18n && window.BramblewoodI18n.current && window.BramblewoodI18n.current()) || 'en';
   return (typeof Intl !== 'undefined' && Intl.NumberFormat.supportedLocalesOf([c]).length) ? c : undefined; }catch(e){ return undefined; } }
@@ -1425,8 +1428,8 @@ function tutorialPlainDeckStripped(deck, st){
 }
 function eggChoiceForNewCopy(id){ try{ const a = myCardCopies[id] || [], c = a[a.length - 1]; if(c && c.uid) queueEggChoice(id, c.uid); }catch(e){} }
 function fightRewardPayLocal(m){
-  const fr = m && m.fightReward; if(!fr || fr.settled) return;
-  fr.settled = true; fr.by = 'browser';
+  const fr = m && m.fightReward; if(!fr || fr.settled || fr.asked) return;
+  fr.settled = true; fr.by = 'browser'; if(fr.noted && !fightPayTake(m.fightSession)) return;
   Object.entries(fr.local).forEach(([k, v])=> grantCurrency(k, v));
 }
 function expResultRunHTML(m){ const run = m.rogue && m.rogue.v4 && m.rogue.kind !== 'boss' ? expeditionLoad().run : null; if(!run) return ''; const k = m.winner === 1 ? 'w' : m.winner === 2 ? 'l' : 'd', max = BramblewoodRogue.EX.HEARTS;
@@ -3547,10 +3550,10 @@ function renderMarketInto(body){
       if(!(await bwAsk(TX('dialog.buy-for', {v1: d?d.name:'this card', price: l.price, v3: (CURRENCY_META[l.currency]||{}).label||''})))) return;
       t.disabled = true;
       try{
-        let { data, error } = await rpcV2('buy_listing', {p_id: l.id});
-        if(error && /not enough leaves/i.test(String(error.message||''))){ await cloudPushCurrencies(); ({ data, error } = await rpcV2('buy_listing', {p_id: l.id})); }
+        const buy = ()=> walletBooked(()=> rpcV2('buy_listing', {p_id: l.id}), r=> !r.error);
+        let { data, error } = await buy();
+        if(error && /not enough leaves/i.test(String(error.message||''))) ({ data, error } = await buy());
         if(error) throw error;
-        myCurrencies[l.currency] = (myCurrencies[l.currency]||0) - l.price; saveCurrencies();
         marketGrantBought(l, data);
         showToast(TX('toast.bought-it-s-in-your-nest', {v1: d?d.name:'a card'}), 'ok');
         await marketLoad(); renderMarketInto(body); { const row = document.getElementById('shopCurrencyRow'); if(row) row.innerHTML = shopCurrencyRowInnerHTML(); }

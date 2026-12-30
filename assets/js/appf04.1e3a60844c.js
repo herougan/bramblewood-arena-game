@@ -132,6 +132,7 @@ function u3FitMapStrip(){
   if(room < 110) b.style.removeProperty('--u3-strip-w'); else b.style.setProperty('--u3-strip-w', room + 'px');
 }
 function speciesIcon(sp){ return PHYLUM_ICON[speciesPhylum(sp)] || '🧬'; }
+function dropOverrideRow(id){ delete ovrOnPage[id]; if(id.startsWith('__cfg:')){ applyCloudCfgRow({id, data: null, deleted: true}); return 'cfg'; } cloudOverrideIds.delete(id); delete liveCards[id]; delete liveDeletes[id]; delete liveTombstones[id]; return 'card'; }
 async function publishMapLayout(mapId){
   const positions = mapLayoutOverrides[mapId] || null;
   persistMapLayouts();
@@ -523,7 +524,7 @@ function deckSyncPull(reason){
       if(deckSyncInFlight) await deckSyncInFlight;
       deckSyncMerging = true;
       const uid = cloudUserId;
-      const { data, error } = await sbClient.from('player_decks').select('*').eq('profile_id', uid);
+      const { data, error } = await (reason === 'load' ? cloudAnswer('decks', uid) : CLOUD_ASK.decks(uid));
       if(error || !Array.isArray(data) || uid !== cloudUserId){ setDeckSyncState('offline'); deckSyncRetrySoon(); return false; }
       if(data.length){ const r0 = data[0]; if(!('looks' in r0)) cloudDeckCols.looks = false; if(!('deleted_at' in r0)) cloudDeckCols.deleted_at = false; }
       const before = getActiveDeck(), beforeHash = before ? deckContentHash(before) : '';
@@ -784,7 +785,8 @@ function liveReportResult(m, again){
     console.warn('report_live_match_result_v2 failed', error);
   }, ()=>{});
 }
-function sf1ProgressMarkOf(uid){ try{ const v = JSON.parse(localStorage.getItem(SAVEFAST1_PROGRESS_KEY) || 'null'); return v && uid && v.uid === uid && typeof v.at === 'string' && v.at ? v : null; }catch(e){ return null; } }
+function sf1ProgressMarkOf(uid, any){ let v = null; try{ v = JSON.parse(localStorage.getItem(SAVEFAST1_PROGRESS_KEY) || 'null'); }catch(e){} v = v || sf1Mem;
+  return v && uid && v.uid === uid && typeof v.at === 'string' && v.at && (any || (v.k && !(v.x || []).some(n=> PROGRESS_KEYS.includes(n)))) ? v : null; }
 function setDialogueSpeed(v){ try{ localStorage.setItem(DIALOGUE_SPEED_KEY, DIALOGUE_SPEEDS[v] ? v : 'medium'); }catch(e){} }
 function stackSync(){ try{
   const $ = id=> document.getElementById(id), dock = $('dialogueDock'), host = $('toastHost'), ban = $('signInBanner'), busy = stackBusy();
@@ -1683,6 +1685,7 @@ function isBabyLevelDef(d){ return !!(d && d.kind === 'baby' && !d.token && !d.t
 function eggChoiceQueue(){ try{ const q = JSON.parse(localStorage.getItem(EGG_CHOICE_KEY) || '[]'); return Array.isArray(q) ? q : []; }catch(e){ return []; } }
 function eggChoiceBusy(){ try{ if(typeof matchState !== 'undefined' && matchState && !matchState.over) return true; return !!document.querySelector('.modal-overlay'); }catch(e){ return true; } }
 async function prefetchFightTicket(mode, nodeKey){
+  walletFresh();
   try{
     if(!sbClient || !isSignedIn()) return;
     const key = mode + '|' + (nodeKey||'');
@@ -3721,6 +3724,19 @@ function renderTrailPage(){
   const all = document.getElementById('trClaimAll'); if(all) all.onclick = ()=>{ const r = all.getBoundingClientRect(), cur = res4TrailClaimAll(); renderTrailPage(); try{ rewardRush(r, cur); }catch(e){} };
   const chest = document.getElementById('trChest'); if(chest) chest.onclick = ()=>{ if(res4TrailClaimChest()) renderTrailPage(); else denyShake(chest); };
 }
+function socialLive(){
+  if(!Social.ready || !sbClient || !isSignedIn() || !(Social.rows.length || currentTab === 'friends')) return;
+  if(!Social.friendSub) try{
+    Social.friendSub = sbClient.channel('bw-me-'+cloudUserId)
+      .on('postgres_changes', {event:'*', schema:'public', table:'friendships', filter:`addressee_id=eq.${cloudUserId}`}, p=>{ socialRefresh().then(()=>{ if(p.eventType==='INSERT' && p.new && p.new.status==='pending') showToast(TX('toast.new-friend-request-open-friends-to')); }); })
+      .on('postgres_changes', {event:'*', schema:'public', table:'friendships', filter:`requester_id=eq.${cloudUserId}`}, p=>{ socialRefresh().then(()=>{ if(p.eventType==='UPDATE' && p.new && p.new.status==='accepted') showToast(TX('toast.friend-request-accepted'), 'ok'); }); })
+      .on('postgres_changes', {event:'INSERT', schema:'public', table:'match_invites', filter:`to_id=eq.${cloudUserId}`}, ()=> socialLoadInvites())
+      .on('postgres_changes', {event:'UPDATE', schema:'public', table:'match_invites', filter:`to_id=eq.${cloudUserId}`}, ()=> socialLoadInvites())
+      .on('postgres_changes', {event:'UPDATE', schema:'public', table:'match_invites', filter:`from_id=eq.${cloudUserId}`}, p=> onMyInviteUpdated(p.new))
+      .subscribe();
+  }catch(e){}
+  if(socialBuckets().friends.length) try{ gdListenInvites(); }catch(e){}
+}
 function refreshFriendsBadge(){
   const n = socialBuckets().incoming.length + Social.incomingInvites.length;
   document.querySelectorAll('[data-hometab="friends"] .home-badge').forEach(b=> b.remove());
@@ -3762,6 +3778,7 @@ function placeOverlay(cls, html, ms){
   document.body.appendChild(f); setTimeout(()=> f.remove(), ms || 900);
 }
 function switchTab(tab, covered){
+  walletFresh();
   if(tab === 'deck' && matchState && !matchState.over) return;
   if(!covered && !matchState && typeof currentTab !== 'undefined' && currentTab && tab !== currentTab && !(currentTab === 'deck' && deckDirty) && !tutorialGateBlocks(tab) && (tab === 'home' || tab === 'play' || tabOpen(tab))
      && ['shop','nest','codex','deck','stomp','inventory'].includes(tab) && !(tab === 'codex' && codexSubTab === 'forge') && !placeCoverPending){

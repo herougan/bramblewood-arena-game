@@ -261,9 +261,9 @@ function persistMapLayouts(){ try{ localStorage.setItem(MAP_LAYOUT_KEY, JSON.str
 async function refreshCloudCardAdmin(){
   const switched = cloudAdminUid !== cloudUserId; if(switched) cloudCardAdmin = false;
   if(!sbClient || !isSignedIn()){ cloudCardAdmin = false; return; }
-  let data = null, error = null; try{ ({ data, error } = await sbClient.rpc('is_app_admin')); }catch(e){ error = e; }
+  let data = null, error = null; try{ ({ data, error } = await cloudAnswer('admin', cloudUserId)); }catch(e){ error = e; }
   if(error){ if(switched) syncAdminModeToAccount(); if(cloudAdminTries < 3) setTimeout(refreshCloudCardAdmin, [3000, 10000, 30000][cloudAdminTries++]); else cloudAdminRecheck = true; return; }
-  cloudAdminTries = 0; cloudAdminRecheck = false; cloudAdminUid = cloudUserId; cloudCardAdmin = data === true;
+  cloudAdminTries = 0; cloudAdminRecheck = false; cloudAdminUid = cloudUserId; cloudCardAdmin = data === true; try{ if(cloudCardAdmin) localStorage.removeItem(CLOUD_NOT_ADMIN_KEY); else localStorage.setItem(CLOUD_NOT_ADMIN_KEY, cloudUserId + ':' + cloudWeek()); }catch(e){}
   syncAdminModeToAccount();
   try{ if(cloudCardAdmin && localStorage.getItem(ADMIN_MODE_KEY) === null){ setAdminMode(true); if(currentTab==='play' && !matchState) renderPlay(); showToast('🛠️ Admin tools on: edit skirmishes from the map (✏️ / 🛠️ on a skirmish).', 'ok'); } }catch(e){}
   try{ if(document.getElementById('view-admin')) renderAdmin(); }catch(e){}
@@ -627,8 +627,8 @@ function logMatchHistory(m){
   const result = m.winner===1 ? 'win' : (m.winner===2 ? 'loss' : 'draw');
   sbClient.from('match_history').insert({
     profile_id: cloudUserId, mode: m.mode, opponent_label: opponentLabel, result,
-    rounds: m.round, log: (m.log||[]).filter(ev=>ev.type!=='waitTick'),
-  }).then(({error})=>{ if(!error) trimMatchHistory(); }, ()=>{});
+    rounds: m.round, log: (m.log||[]).filter(myPlay).map(ev=> ({type: 'play', side: 'A', defId: ev.defId})),
+  }).then(({error})=>{ if(!error && Math.random() < 0.1) trimMatchHistory(); }, ()=>{});
 }
 async function trimMatchHistory(){
   if(!sbClient || !cloudUserId) return;
@@ -642,7 +642,7 @@ async function trimMatchHistory(){
 async function loadMatchHistory(){
   if(!sbClient || !isSignedIn()){ matchHistoryList = []; return; }
   try{
-    const { data, error } = await sbClient.from('match_history').select('*').eq('profile_id', cloudUserId).order('played_at', {ascending:false}).limit(30);
+    const { data, error } = await sbClient.from('match_history').select('result, log').eq('profile_id', cloudUserId).gte('played_at', MATCH_HISTORY_SINCE).order('played_at', {ascending:false}).limit(30);
     if(error) throw error;
     matchHistoryList = data || []; matchHistoryError = false;
   }catch(e){ matchHistoryList = []; matchHistoryError = true; }
@@ -667,6 +667,9 @@ function ui36CardsRowHTML(def, st){
   }
   return `<div class="achv-cards" role="group" aria-label="${escapeAttr(label)}" title="${escapeAttr(TX('ui.ui36-cards-tip'))}"><span class="achv-cards-row">${chips}</span></div>`;
 }
+function walletRec(uid){ const v = walletAny(); return v && uid && v.uid === uid && v.at && v.b && Array.isArray(v.s) ? v : null; }
+function walletAdopt(){ let t = null; try{ t = localStorage.getItem(WALLET_TEXT_KEY); }catch(e){} if(!t || t === walletTab) return; walletTab = t; myCurrencies = loadCurrencies(); try{ cheat2Rebase(myCurrencies); }catch(e){} }
+function walletIdle(){ return Promise.race([cloudCurPushInFlight || 0, new Promise(res=> setTimeout(res, 5000))]); }
 function net1CardRowKey(r){ return (Number(r.level) || 0) + '|' + (r && 'copies' in r ? net1Stable(r.copies) : '-'); }
 function deckSyncKey(base){ return base + ':' + (cloudUserId || 'guest'); }
 function deckSyncWrite(key, v){ try{ localStorage.setItem(key, JSON.stringify(v)); }catch(e){} }
@@ -1821,7 +1824,7 @@ pzCall('wayCourier', b.dataset.courier, map.id, b); }));
     el.addEventListener('click', ()=>{
       if(conquestLayoutEdit && adminModeEnabled) return;
       if(conquestSelectedNodeKey === node.key && !mapUsesSheet(map, node)){ startConquestMatch(map.id, node.key, {stage:true}); return; }
-      conquestDetailsKey = null; conquestSelectedNodeKey = node.key; rememberLastMap(map.id, node.key, true);   prefetchFightTicket('conquest', map.id + ':' + node.key); renderConquestSubTab(body);
+      conquestDetailsKey = null; conquestSelectedNodeKey = node.key; rememberLastMap(map.id, node.key);   prefetchFightTicket('conquest', map.id + ':' + node.key); renderConquestSubTab(body);
       if(mapUsesSheet(map, node)){ if(!mapTrailOn(map)) openMapSheet(map, node, body); return; }
       if(innerWidth <= 820 || (map.endless && map.axis !== 'x')) setTimeout(()=> requestAnimationFrame(()=>{ const main = document.querySelector('.conquest-main'), sel = document.querySelector('.map-node.selected'), panel = document.querySelector('.conquest-main > .conquest-node-panel');
         if(!main || !sel || !panel) return; const nr = sel.getBoundingClientRect(), pr = panel.getBoundingClientRect();
@@ -2014,6 +2017,7 @@ function tutorialWinLossTitle(m){
   if(m.winner!==1) return TX('tutorial.not-this-time-try-again');
   return TX('tutorial.tutorial-complete');
 }
+function fightPayPut(v){ try{ if(Object.keys(v).length) localStorage.setItem(FIGHT_PAY_KEY, JSON.stringify(v)); else localStorage.removeItem(FIGHT_PAY_KEY); }catch(e){} }
 function roadEnemyScheduleLevel(no, hard){ const S = ROAD_LEVEL_CURVE.enemySchedule; if(no == null || no < S.firstMap) return 0;
   if(no <= S.lv1To) return 1; const h = Number.isFinite(hard) ? hard : 0, steps = roadLevelIntroSteps();
   let i = -1; steps.forEach(([, at], k)=>{ if(no >= at) i = k; }); if(i < 0) return 1;

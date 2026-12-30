@@ -31,7 +31,7 @@ function load(ls, opts){
   const ctx = {localStorage: ls, Date: FakeDate, Math, JSON, Number, Object, Array, Set, String, isFinite, console,
     setTimeout: (fn, ms)=>{ timers.push({fn, ms}); return timers.length; },
     CURRENCY_META: {gold: {}, gems: {}, dust: {}, metal: {}, kibble: {}}, KROONI_RETIRED: false,
-    cloudPushCurrencies(){}, soonCheckMilestones(){}, CARD_DUPS_LIFETIME_KEY: 'bramblewood_card_dups_lifetime_v1', myCardDupsLifetime: {},
+    cloudPushCurrencies(){}, walletSaved(){}, walletAdopt(){}, walletGranted(){}, soonCheckMilestones(){}, CARD_DUPS_LIFETIME_KEY: 'bramblewood_card_dups_lifetime_v1', myCardDupsLifetime: {},
     myCurrencies: null, myCardCopies: {}, adminModeEnabled: false, adminAllowed: ()=> true, HERO_ID: 'hero', BUILD_ID: 'b1234',
     currentMatchSeed: 123456789, currentCardDataHash: ()=> 'h'.repeat(64), getCardDefs: ()=> ({fox: {}, owl: {}, wolf: {}, dragon: {}}),
     ownedCopiesOf: id=> ({fox: 3, owl: 2, wolf: 1}[id] || 0), isUnlimitedCard: ()=> false, deckCopyEntries: (id, k)=> Array.from({length: k}, (_, i)=> ({L: 5 - i, gem: null})),

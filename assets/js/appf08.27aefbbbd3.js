@@ -464,6 +464,12 @@ function recordMatchResult(winner, mode){
 function conquestNodeBeaten(progress, mapId, key){ const id = conquestNodeId(mapId, key); return !!(progress && progress.clearedAt && progress.clearedAt[id] && (progress.completed||[]).includes(id)); }
 function ui36SaveAchvCards(id, ids){ try{ const o = ui36AchvCards(); o[id] = (o[id] || []).concat(ids); localStorage.setItem(UI36_CARDS_KEY, JSON.stringify(o)); }catch(e){} }
 function nameLongEnough(name){ return Array.from(String(name || '').trim()).length >= NAME_MIN_LEN; }
+async function walletRead(){
+  const uid = cloudUserId; if(!sbClient || !isSignedIn() || !cloudSyncSettled()) return;
+  try{ await walletIdle(); const { data, error } = await walletAsk(uid);
+    if(error || !data || uid !== cloudUserId || cloudCurPushInFlight) return;
+    await walletSettle(data, uid); }catch(e){}
+}
 function net1CardSeed(rows){ const m = net1CardSent(); m.clear(); (rows || []).forEach(r=>{ if(r && r.card_id) m.set(r.card_id, net1CardRowKey(r)); }); }
 function sync2BaseHold(rows, whole, uid){
   uid = ((rows || []).find(r=> r && r.profile_id) || {}).profile_id || uid; if(!uid) return;
@@ -3198,21 +3204,9 @@ async function socialInit(){
   }
   Social.checked = true;
   await socialRefresh();
-  try{
-    Social.friendSub = sbClient.channel('bw-me-'+cloudUserId)
-      .on('postgres_changes', {event:'*', schema:'public', table:'friendships', filter:`addressee_id=eq.${cloudUserId}`}, p=>{ socialRefresh().then(()=>{ if(p.eventType==='INSERT' && p.new && p.new.status==='pending') showToast(TX('toast.new-friend-request-open-friends-to')); }); })
-      .on('postgres_changes', {event:'*', schema:'public', table:'friendships', filter:`requester_id=eq.${cloudUserId}`}, p=>{ socialRefresh().then(()=>{ if(p.eventType==='UPDATE' && p.new && p.new.status==='accepted') showToast(TX('toast.friend-request-accepted'), 'ok'); }); })
-      .on('postgres_changes', {event:'INSERT', schema:'public', table:'match_invites', filter:`to_id=eq.${cloudUserId}`}, ()=> socialLoadInvites())
-      .on('postgres_changes', {event:'UPDATE', schema:'public', table:'match_invites', filter:`to_id=eq.${cloudUserId}`}, ()=> socialLoadInvites())
-      .on('postgres_changes', {event:'UPDATE', schema:'public', table:'match_invites', filter:`from_id=eq.${cloudUserId}`}, p=> onMyInviteUpdated(p.new))
-      .subscribe();
-  }catch(e){}
-  socialLoadInvites();
-  try{ gdListenInvites(); }catch(e){}
-  const beat = ()=>{ if(!sbClient || !cloudUserId || document.hidden) return; Social.beatAt = Date.now();
-    sbClient.from('profiles').update({last_seen_at: new Date().toISOString()}).eq('id', cloudUserId).then(()=>{}, ()=>{});
-    if(currentTab==='friends') net1RefreshFriendsSeen(); };
-  Social.beat = beat; beat(); Social.heartbeat = bwLoop(beat, 120000);
+  if((cloudAsked && cloudAsked.invites) || socialBuckets().friends.length) socialLoadInvites();
+  Social.heartbeat = bwLoop(()=>{ if(Date.now() - cloudLookAt < 235000) return; cloudLook(); if(currentTab==='friends') net1RefreshFriendsSeen(); }, 30000);
+  cloudLook(60000);
 }
 function saveNpcFriends(a){ try{ localStorage.setItem(NPC_FRIENDS_KEY, JSON.stringify(a)); }catch(e){} }
 function friendsExtrasHTML(realFriends){
@@ -3233,8 +3227,8 @@ function friendsExtrasHTML(realFriends){
 function marketNet(price){ return Math.max(1, Math.floor((Math.floor(Number(price)||0) * Math.round((1-MARKET_FEE)*100)) / 100)); }
 async function marketClaimProceeds(){
   try{
-    const { data, error } = await sbClient.rpc('claim_market_proceeds'); if(error) throw error;
-    (data||[]).forEach(l=>{ const net = marketNet(l.price); grantCurrency(l.currency, net); const d = Registry.card(l.card_id); showToast(TX('toast.sold-for', {v1: d?d.name:'a card', net, v3: (CURRENCY_META[l.currency]||{}).label||l.currency}), 'ok'); });
+    const { data, error } = await walletBooked(()=> sbClient.rpc('claim_market_proceeds'), r=> !r.error && (r.data || []).length > 0); if(error) throw error;
+    (data||[]).forEach(l=>{ const net = marketNet(l.price); const d = Registry.card(l.card_id); showToast(TX('toast.sold-for', {v1: d?d.name:'a card', net, v3: (CURRENCY_META[l.currency]||{}).label||l.currency}), 'ok'); });
   }catch(e){}
 }
 function marketSellHTML(){

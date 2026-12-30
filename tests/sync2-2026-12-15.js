@@ -56,9 +56,10 @@ function makeCloud(){
       if(st.op === 'select' && st.inF && cloud.onRead){ const f = cloud.onRead; cloud.onRead = null; f(); } // something changes on the device during a read
       if(st.op === 'select' && table === 'player_card_unlocks' && cloud.onSelect){ const f = cloud.onSelect; cloud.onSelect = null; f(); } // during any card read
       if(table !== 'player_card_unlocks') return {data: st.single ? null : [], error: null};
-      const match = r=> r.profile_id === uid && st.f.every(([k, v])=> r[k] === v) && (!st.inF || st.inF[1].includes(r[st.inF[0]]));
+      const match = r=> r.profile_id === uid && st.f.every(([k, v])=> r[k] === v) && (!st.inF || st.inF[1].includes(r[st.inF[0]])) && (!st.gt || r[st.gt[0]] > st.gt[1]);
       if(st.op === 'select'){ const want = st.cols === '*' ? null : st.cols.split(',').map(s=> s.trim());
-        return {data: cloud.rows.filter(match).map(r=>{ const o = {}; (want || Object.keys(r)).forEach(k=>{ o[k] = k in r ? clone(r[k]) : null; }); return o; }), error: null}; }
+        let hit = cloud.rows.filter(match); const all = hit.length; if(st.order) hit.sort((a, b)=> a[st.order] < b[st.order] ? -1 : 1); if(cloud.cap) hit = hit.slice(0, cloud.cap); // OPT2: the API's page, and its count
+        return {data: hit.map(r=>{ const o = {}; (want || Object.keys(r)).forEach(k=>{ o[k] = k in r ? clone(r[k]) : null; }); return o; }), error: null, count: st.count ? all : null}; }
       if(st.op === 'upsert'){
         for(const r of st.payload){ if(r.profile_id !== uid) return {data: null, error: {code: '42501', message: 'new row violates row-level security policy'}};
           if(!copiesOk(r.copies)) return {data: null, error: {code: '23514', message: 'new row violates check constraint "player_card_unlocks_copies_ok"'}}; }
@@ -67,8 +68,8 @@ function makeCloud(){
         return {data: null, error: null}; }
       return {data: null, error: {message: 'bad op'}};
     };
-    const api = {select(c){ st.op = 'select'; st.cols = c || '*'; return api; }, upsert(r){ st.op = 'upsert'; st.payload = Array.isArray(r) ? r : [r]; return api; },
-      eq(k, v){ st.f.push([k, v]); return api; }, in(k, v){ st.inF = [k, v]; return api; }, maybeSingle(){ st.single = true; return api; },
+    const api = {select(c, o){ st.op = 'select'; st.cols = c || '*'; st.count = !!(o && o.count); return api; }, upsert(r){ st.op = 'upsert'; st.payload = Array.isArray(r) ? r : [r]; return api; },
+      eq(k, v){ st.f.push([k, v]); return api; }, in(k, v){ st.inF = [k, v]; return api; }, gt(k, v){ st.gt = [k, v]; return api; }, order(k){ st.order = k; return api; }, maybeSingle(){ st.single = true; return api; },
       then(res, rej){ return Promise.resolve().then(run).then(res, rej); }};
     return api; }});
   cloud.list = (id, uid)=>{ const r = cloud.rows.find(x=> x.card_id === id && x.profile_id === (uid || 'acct')); return r && Array.isArray(r.copies) ? r.copies : []; };
@@ -96,10 +97,10 @@ function makeDevice(cloud, o){
   // o.fromStorage: a reload (copies and unlocks as this storage holds them); o.storage: a second tab or the same device again
   const stored = k=> JSON.parse(ctx.localStorage.getItem(k) || 'null');
   const copies0 = o.fromStorage ? (stored('bramblewood_arena_card_copies') || {}) : (o.copies || {}), unlocked0 = o.fromStorage ? (stored('bramblewood_arena_unlocked') || []) : Object.keys(o.copies || {});
-  const pre = `var cloudUserId = ${JSON.stringify(o.uid || 'acct')}, cloudCopiesColumn = null, myCardCopies = ${JSON.stringify(copies0)}, myCardLevels = {},
+  const pre = `var cloudUserId = ${JSON.stringify(o.uid || 'acct')}, cloudCopiesColumn = null, cloudOwnProfileRead = null, myCardCopies = ${JSON.stringify(copies0)}, myCardLevels = {},
     myUnlockedCardIds = new Set(${JSON.stringify(unlocked0)}), myDecks = ${JSON.stringify(o.decks || [])}, activeDeckId = ${JSON.stringify(((o.decks || [])[0] || {}).id || null)},
     myDeckCounts = ${JSON.stringify(((o.decks || [])[0] || {}).counts || {})}, deckDirty = false, matchState = null, currentTab = 'home';`;
-  vm.runInContext(pre + '\n' + LINES + '\n' + refine + '\n' + nf + '\n' + net1 + '\n' + sync2 + '\n' + FNS.map(fnSrc).join('\n'), ctx);
+  vm.runInContext(pre + '\n' + LINES + '\n' + refine + '\n' + nf + '\n' + net1 + '\n' + sync2 + '\n' + between('// CLOUD_READS:BEGIN', '// CLOUD_READS:END') + '\n' + FNS.map(fnSrc).join('\n'), ctx);
   ctx.ensureCopyModel(); ctx.copyModelSyncAll(); ctx.migrateCardCopiesFromUnlocks(); // as the page does at load
   const d = {ctx, cloud,
     pull: ()=> ctx.cloudPullState(), push: ()=> ctx.cloudPushCardLevels(),
@@ -229,7 +230,7 @@ ok(C2.copies('c').length === 201 && !!C2.copy('c', dropped), `8. a full list (20
     '11. the copies merge before the levels; the base is written after the merge (review 5)');
   ok(!/sync2BaseHold/.test(fnSrc('net1CardSeed')), '11. NET1\'s seed no longer writes the base (review 5)');
   ok(/read\.has\(r\.card_id\)/.test(push) && /sync2BaseHold\(rows\)/.test(push), '11. the push reads first, sends only what it read, keeps the base of each landed write');
-  ok(/try\{ cloudPushCardLevels\(\); \}catch\(e\)\{\} \} \/\/ SYNC2/.test(src), '11. once the account settles, the copies made here go up');
+  ok(/try\{ cloudPushCurrencies\(\); cloudPushCardLevels\(\); \}catch\(e\)\{\} \/\/ SYNC2/.test(src), '11. once the account settles, the copies made here go up');
   ok(!/sync2TrimDecks|toast\.sync2-decks-cut/.test(src) && !('toast.sync2-decks-cut' in TEXT), '11. no deck trim, no trim toast (review 2)'); }
 
 // ======================= 12. the review round =======================

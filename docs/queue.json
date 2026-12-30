@@ -3691,11 +3691,11 @@
    "agent": "",
    "brief": "",
    "log": "",
-   "status": "queued",
-   "started": "",
-   "updated": "2026-12-30T23:15:09",
+   "status": "running",
+   "started": "2026-12-31T07:28:10",
+   "updated": "2026-12-31T07:28:10",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "PACKHOLD1",
@@ -3761,10 +3761,10 @@
    "agent": "",
    "brief": "",
    "log": "docs/design/testdebt9-log-2026-12-31.md",
-   "status": "queued",
+   "status": "done",
    "started": "",
-   "updated": "2026-12-31T06:17:53",
-   "last_log_line": "",
+   "updated": "2026-12-31T07:23:42",
+   "last_log_line": "- Open: tests/ui29 (failed before this package; TESTDEBT5-B12's re-pin).",
    "review": ""
   },
   {

@@ -110,8 +110,8 @@ function dropCataphractOnReady(id, d){
   const fx = Object.assign({}, e); delete fx.onReadyDamage; if(trs) fx.triggers = trs.filter(t=> !legacyTrig(t));
   return Object.assign({}, d, {effects: fx});
 }
-function net1OvrPlan(cache, list, build, now){
-  if(!cache || cache.build !== build || !cache.rows || typeof cache.rows !== 'object' || !(now - (Number(cache.at) || 0) < NET1_OVR_CACHE_MAX_MS) || !Array.isArray(list)) return null;
+function net1OvrPlan(cache, list, build){
+  if(!cache || cache.build !== build || !cache.rows || typeof cache.rows !== 'object' || !Array.isArray(list)) return null;
   const keep = [], fetch = [];
   list.forEach(r=>{ const c = r && cache.rows[r.id]; if(c && c.updated_at === r.updated_at) keep.push(c); else if(r && typeof r.id === 'string') fetch.push(r.id); });
   return fetch.length > NET1_OVR_DELTA_MAX ? null : {keep, fetch};
@@ -488,6 +488,32 @@ function applySessionIdentity(user){
   cloudIdentityJob = job; cloudPendingChanged();
   return job;
 }
+function walletSaved(text){ walletTab = text || walletTab; const v = walletAny(); if(v) walletPut(Object.assign({}, v, {t: text})); }
+async function walletWrite(row){
+  const uid = row.profile_id, T = ()=> sbClient.from('player_currencies'); let asked = false;
+  try{ if(navigator.onLine === false) return {error: {message: 'offline'}}; }catch(e){}
+  for(let n = 0; n < 60; n++){
+    let rec = walletRec(uid);
+    if(rec && rec.s.length && !asked){ asked = true;
+      const q = await walletAsk(uid); if(q.error || uid !== cloudUserId) return q; if(!q.data){ walletPut(null); continue; }
+      const stays = await walletSettle(q.data, uid); if(stays !== true) return {error: stays === null ? {message: 'no answer'} : null}; rec = walletRec(uid); }
+    const want = Object.assign({}, row), at = new Date().toISOString().replace('Z', String(100 + Math.floor(Math.random() * 900)).slice(0, 2) + (1 + Math.floor(Math.random() * 9)) + 'Z'); delete want.profile_id;
+    const w = rec ? walletStep(want, rec) : want;
+    if(rec && !rec.s.length && walletSame(w, rec.b)) return {error: null};
+    if(rec) walletPut(Object.assign({}, rec, {s: rec.s.concat({at, w: walletRow(w)}).slice(-60)}));
+    const out = Object.assign({profile_id: uid}, w, {updated_at: at}), seed = !rec && typeof fix3SignupPending === 'function' && fix3SignupPending(uid);
+    const r = await (rec ? T().update(out).eq('profile_id', uid).eq('updated_at', rec.at) : T().upsert(out, seed ? {} : {ignoreDuplicates: true})).select('updated_at');
+    if(uid !== cloudUserId) return {error: null};
+    const now = walletRec(uid) || rec;
+    if(r && r.error){
+      if(r.error.code && rec) walletPut(Object.assign({}, now, {s: rec.s}, /^(22|23|P0)/.test(r.error.code) ? {no: 1} : {})); return r; }
+    if(r && r.data && r.data.length){ walletSeenAt = Date.now(); walletPut({uid, at, b: Object.assign({}, rec ? rec.b : {}, walletRow(w)), s: [], g: now && rec ? walletLeft(now.g, rec.b, w) : null, t: now ? now.t : walletTab}); if(w === want) return {error: null}; continue; }
+    const q = await walletAsk(uid); if(q.error || uid !== cloudUserId) return q;
+    if(!q.data){ walletPut(null); continue; }
+    if(!await walletSettle(q.data, uid)) return {error: null};
+  }
+  return {error: null};
+}
 function cloudPushCardLevels(now){
   if(!sbClient || !isSignedIn() || !cloudSyncSettled()) return;
   if(!now && typeof net1Serial === 'function') return net1Serial('cards', ()=> cloudPushCardLevels(true));
@@ -537,6 +563,7 @@ function loadRatingLocal(){
 }
 function saveCurrencies(skipCloudPush){ let t = null; try{ const s = JSON.stringify(myCurrencies); localStorage.setItem('bramblewood_arena_currencies', s); t = s; }catch(e){}
   try{ if(typeof cheat2OnWalletSave === 'function') cheat2OnWalletSave(myCurrencies, t, !!skipCloudPush); }catch(e){}
+  walletSaved(t);
   if(!skipCloudPush) cloudPushCurrencies(); }
 function energyClears(){ try{ return (loadConquestProgress().completed||[]).filter(id=> !/:tutorial2?$/.test(id)).length; }catch(e){ return 0; } }
 function energyUpgradesReady(){ return Math.max(0, energyMarksEarned() - energyUpgradesBought()); }
@@ -731,6 +758,15 @@ function progressPullDecision(o){
   if(o.cloudScore > o.localScore) return 'pull';
   if(o.localScore > o.cloudScore) return 'push';
   return o.cloudAt > o.localAt ? 'pull' : 'push';
+}
+function sf1Prints(d){ const k = {}; PROGRESS_KEYS.forEach(n=>{ k[n] = typeof d[n] === 'string' ? sf1Print(d[n]) : ''; }); return k; }
+function progressReload(){
+  try{ myHero = loadHero(); }catch(e){}
+  try{ myDiscoveredCardIds = new Set(JSON.parse(localStorage.getItem(DISCOVERED_KEY)||'[]')); }catch(e){}
+  mySeenCardIds = null;
+  try{ reloadCardSockets(); myMateria = JSON.parse(localStorage.getItem('bramblewood_materia_v1')||'null'); invalidateCardDefs(); }catch(e){}
+  try{ codexReloadSticky(); }catch(e){}
+  try{ cos2Boot(); }catch(e){}
 } function stackLater(){ if(stackQueued) return; stackQueued = setTimeout(()=>{ stackQueued = 0; stackSync(); }, 60); }
 function storyBossStage(mapId, nodeKey, node, opts){
   if(!opts || !opts.stage || opts.skipEnergyCost || !storyBossPending(mapId, node) || !window.StoryUI || !StoryUI.stage) return false;
@@ -1318,17 +1354,19 @@ function fightRewardBegin(m, isFirstClear){
 }
 async function settleFightReward(m){
   const fr = m.fightReward; if(!fr || fr.settled) return;
-  let res = null;
+  if(fr.noted && !fightPayRead()[m.fightSession]){ fr.settled = true; return; }
+  let res = null; fr.asked = true;
   try{
-    const { data, error } = await sbClient.rpc('claim_fight_reward', {p_session: m.fightSession});
+    const { data, error } = await walletBooked(()=> sbClient.rpc('claim_fight_reward', {p_session: m.fightSession}), fightPaid);
+    if(error && !error.code) throw error;
     if(error){ if(rpcMissing(error)) fightRewardServerMissing = true; }
     else res = data;
-  }catch(e){}
-  if(fr.settled) return;
+  }catch(e){ if(!fr.noted){ fr.asked = false; fightRewardPayLocal(m); return; }
+    fightPayOwn.delete(m.fightSession); setTimeout(fightPayResume, 30000); return; }
+  fr.asked = false;
   if(!res || !res.decided){ fightRewardPayLocal(m); return; }
-  fr.settled = true; fr.by = 'server'; fr.server = res;
+  fr.settled = true; fr.by = 'server'; fr.server = res; fightPayTake(m.fightSession);
   const paid = {gold: res.paid ? Number(res.gold)||0 : 0, gems: res.paid ? Number(res.gems)||0 : 0, dust: res.paid ? Number(res.dust)||0 : 0, metal: res.paid ? Number(res.metal)||0 : 0};
-  Object.entries(paid).forEach(([k, v])=>{ if(v > 0) grantCurrency(k, v); });
   const loc = fr.local, differs = ['gold','gems','dust','metal'].some(k=> (loc[k]||0) !== paid[k]);
   if(differs){
     if(m.conquestRewardEarned){ m.conquestRewardEarned.gold = paid.gold; m.conquestRewardEarned.dust = paid.dust; }
@@ -2817,10 +2855,7 @@ async function ensureGuildSkillsForRaid(){
   if(guildSkills.status === 'loading' || (guildSkills.status !== 'idle' && Date.now() - guildSkills.at < GUILD_SKILLS_STALE_MS)) return false;
   const before = guildBrambleHpPct();
   try{
-    const { data, error } = await sbClient.from('guild_members').select('guild_id').eq('profile_id', cloudUserId).maybeSingle();
-    if(error) return false;
-    if(!data){ resetGuildSkills(); return guildBrambleHpPct() !== before; }
-    await loadGuildSkills(data.guild_id);
+    if(!await myGuildRead('id,')) resetGuildSkills();
   }catch(e){ return false; }
   return guildBrambleHpPct() !== before;
 }

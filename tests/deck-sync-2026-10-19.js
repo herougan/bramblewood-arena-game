@@ -105,6 +105,7 @@ function makeDevice(cloud, o){
     ${syncBlock}
     ${leaderBlock}
     ${appFns.map(fnSrc).join('\n')}
+    var CLOUD_ASK = {decks: u=> sbClient.from('player_decks').select('*').eq('profile_id', u)}; function cloudAnswer(k, u){ return CLOUD_ASK[k](u); } // OPT2 (2026-12-31): the sign-in's reads (tests/opt2c-2026-12-31.js)
     ${boot}
     if(!mainDeckId || !myDecks.find(d=> d.id===mainDeckId)) mainDeckId = activeDeckId;
     this.D = {get decks(){ return myDecks; }, set decks(v){ myDecks = v; }, get active(){ return activeDeckId; }, get main(){ return mainDeckId; },
