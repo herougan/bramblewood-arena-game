@@ -66,7 +66,8 @@ async function browser(){
       upsert(row){ window.__pushes++; window.__row = {data: row.data, updated_at: row.updated_at}; return Promise.resolve({error: null}); }};
     // every other table: any chain of calls, awaited, gives no rows
     const any = new Proxy(function(){}, {get: (t, k)=> k === 'then' ? (res, rej)=> Promise.resolve({data: [], error: null}).then(res, rej) : (k === 'maybeSingle' || k === 'single') ? async ()=> ({data: null, error: null}) : ()=> any, apply: ()=> any});
-    sbClient = {from: t=> t === 'player_progress' ? q : any, rpc: ()=> any, channel: ()=> any, removeChannel(){}, auth: any};
+    sbClient = {from: t=> t === 'player_progress' ? q : any, rpc: (name, a)=>{ if(name !== 'progress_patch_v2') return any; // 2026-12-31 (OPT2): progress goes up as the changed keys, onto the row it was made for
+      if(Date.parse(a.p_expect) !== Date.parse(window.__row.updated_at)) return Promise.resolve({data: null, error: null}); window.__pushes++; const d = Object.assign({}, window.__row.data, a.p_set); a.p_unset.forEach(k=> delete d[k]); window.__row = {data: d, updated_at: a.p_at}; return Promise.resolve({data: a.p_at, error: null}); }, channel: ()=> any, removeChannel(){}, auth: any};
     cloudUserId = 'e9a8-test'; cloudIsAnonymous = false; LiveData.available = null; LiveData.progressPushedHash = null; return 1; })()`;
   try{
     // ===== 2. no cloud

@@ -210,7 +210,7 @@ function world(opts){
     else ok(!(J(phLs.getItem('bramblewood_nest_v1')) || {}).eggs, order + ': the fresh phone got the nests and the Nurse, no copy of the PC\'s egg');
     ok(J(pcLs.getItem('bramblewood_arena_stats')).curStreak === 0 && (order === 'fresh phone' || J(phLs.getItem('bramblewood_arena_stats')).curStreak === 1), '2. ' + order + ': each device keeps its own current streak');
     ok(!log.some(e=> e.refused), '2. ' + order + ': no save was refused by the guard (' + log.filter(e=> e.refused).length + ')');
-    ok(log.some(e=> e.op === 'rpc:progress_patch_v2') && (order !== 'both open' || log.some(e=> e.op === 'upsert')), '2. ' + order + ': the SAVEFAST1 ' + (order === 'both open' ? 'patch and read-merge-write paths' : 'patch path') + ' ran: ' + [...new Set(log.map(e=> e.op))].join(' '));
+    ok(log.some(e=> e.op === 'rpc:progress_patch_v2') && !log.some(e=> e.op === 'upsert'), '2. ' + order + ': the SAVEFAST1 patch path alone (2026-12-31, OPT2: a moved row is read, merged and patched) ran: ' + [...new Set(log.map(e=> e.op))].join(' '));
   }
 
   // ======================================================================= 3. the save guard never reads these keys

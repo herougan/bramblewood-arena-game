@@ -183,15 +183,15 @@ const BIG = {bramblewood_conquest_progress_v1: cq(6), bramblewood_arena_seen: JS
   // c. a reload, nothing changed: updated_at only, nothing sent
   w = world({ls, srv}); ok(await w.$.livePullProgress() === true && ops(w) === 'select(updated_at)', '3c. a reload reads only updated_at (' + ops(w) + ')');
   await sleep(30); ok(w.log.length === 1 && w.ctx.LiveData.progressPushedHash, '3c. an unchanged blob is not sent again');
-  // d. a reload with a change made offline: one conditional write of the whole blob (this page has no copy of the cloud's blob)
+  // d. a reload with a change made offline: one conditional patch of the changed key (2026-12-31, OPT2: the mark knows every key's print; before, the whole blob went up)
   ls.setItem('bramblewood_quests_v1', '{"q":3}'); w = world({ls, srv}); await w.$.livePullProgress(); await sleep(40);
-  ok(ops(w) === 'select(updated_at) update(cond)' && srv.row.data.bramblewood_quests_v1 === '{"q":3}', '3d. a change made since: read updated_at, then one conditional write (' + ops(w) + ')');
+  ok(ops(w) === 'select(updated_at) rpc:progress_patch_v2' && w.log[1].set.join() === 'bramblewood_quests_v1' && w.log[1].bytes < 400 && srv.row.data.bramblewood_quests_v1 === '{"q":3}', '3d. a change made since: read updated_at, then only the changed key goes up (' + ops(w) + ')');
   // e. another device wrote meanwhile: no write lands on the moved row; the full path keeps the other device's seen cards
   srv.row = {data: Object.assign(clone(srv.row.data), {bramblewood_arena_seen: JSON.stringify(JSON.parse(BIG.bramblewood_arena_seen).concat(['phone-card']))}), updated_at: '2026-12-16T09:00:00.123456+00:00'};
   ls.setItem('bramblewood_arena_seen', JSON.stringify(JSON.parse(BIG.bramblewood_arena_seen).concat(['desk-card'])));
   w.log.length = 0; w.$.livePushProgress(false); await sleep(60);
   const seen = new Set(JSON.parse(srv.row.data.bramblewood_arena_seen));
-  ok(/^(update\(cond\)|rpc:progress_patch_v2) select\(merge-keys\) upsert/.test(ops(w)) && seen.has('phone-card') && seen.has('desk-card'), '3e. a row moved by another device: the conditional write matches nothing, then read-merge-write keeps both (' + ops(w) + ')');
+  ok(ops(w) === 'rpc:progress_patch_v2 select(data, updated_at) rpc:progress_patch_v2' && seen.has('phone-card') && seen.has('desk-card'), '3e. a row moved by another device: the conditional write matches nothing, then read-merge-write keeps both (' + ops(w) + ')');
   ok(new Set(JSON.parse(ls.getItem('bramblewood_arena_seen'))).has('phone-card'), '3e. and this device gains the other\'s entry');
   // f. the other device is richer; this one reloads: the row moved, so the whole blob is read and the richer cloud wins
   srv.row = {data: Object.assign(clone(srv.row.data), {bramblewood_conquest_progress_v1: cq(9)}), updated_at: '2026-12-16T10:00:00.000001+00:00'};
@@ -210,27 +210,24 @@ const BIG = {bramblewood_conquest_progress_v1: cq(6), bramblewood_arena_seen: JS
   ok(!w.log.some(e=> e.op === 'update' || e.op === 'upsert' || /^rpc/.test(e.op)) && JSON.parse(srv.row.data.bramblewood_conquest_progress_v1).completed.length === 6, '3h. an emptier blob is never sent (' + ops(w) + ')');
   // i. an admin reset (the shrink marker) goes the full way and clears the mark
   ls.setItem('bramblewood_conquest_progress_v1', cq(2)); ls.setItem('bw_progress_shrink_ok', '1'); w.log.length = 0; w.$.livePushProgress(true); await sleep(40); // (3h's refusal pulled the richer cloud back: the smaller save is set again)
-  ok(/select\(merge-keys\) upsert/.test(ops(w)) && JSON.parse(srv.row.data.bramblewood_conquest_progress_v1).completed.length === 2 && !w.$.mark('u1') && !ls.getItem('bw_progress_shrink_ok'), '3i. an admin reset: read-merge-write with the marker, the mark is cleared (' + ops(w) + ')');
+  ok(ops(w) === 'select(data, updated_at) upsert' && JSON.parse(srv.row.data.bramblewood_conquest_progress_v1).completed.length === 2 && !w.$.mark('u1') && !ls.getItem('bw_progress_shrink_ok'), '3i. an admin reset: read-merge-write with the marker, the mark is cleared (' + ops(w) + ')');
   // j. a failed updated_at read: the account stays unsettled, nothing is written
   const ls2 = fakeStorage(); let w2 = world({ls: ls2, srv: {row: {data: clone(BIG), updated_at: '2026-12-10T01:02:03.456789+00:00'}}}); await w2.$.livePullProgress();
   w2 = world({ls: ls2, srv: w2.srv, failRead: true}); ok(await w2.$.livePullProgress() === false && w2.log.every(e=> e.op === 'select'), '3j. a failed read: false (retried), nothing written');
 }
 {
-  // k. before progress_patch_v2 is applied: the first push learns it is missing, sends the whole blob conditionally; later pushes go straight there
+  // k. before progress_patch_v2 is applied: the first push learns it is missing, reads the row and sends the whole blob conditionally (with the keys only a newer build knows)
   const ls = fakeStorage(), srv = {row: {data: clone(BIG), updated_at: '2026-12-10T01:02:03.456789+00:00'}};
   const w = world({ls, srv, noPatch: true}); await w.$.livePullProgress();
   w.log.length = 0; ls.setItem('bramblewood_quests_v1', '{"q":5}'); w.$.livePushProgress(false); await sleep(40);
-  ok(ops(w) === 'rpc:progress_patch_v2 update(cond)' && srv.row.data.bramblewood_quests_v1 === '{"q":5}' && w.$.patchMissing(), '3k. no progress_patch_v2 yet: the whole blob goes as one conditional write (' + ops(w) + ')');
+  ok(ops(w) === 'rpc:progress_patch_v2 select(data, updated_at) update(cond)' && srv.row.data.bramblewood_quests_v1 === '{"q":5}' && w.$.patchMissing(), '3k. no progress_patch_v2 yet: the whole blob goes as one conditional write (' + ops(w) + ')');
   w.log.length = 0; ls.setItem('bramblewood_quests_v1', '{"q":6}'); w.$.livePushProgress(false); await sleep(40);
-  ok(ops(w) === 'update(cond)' && srv.row.data.bramblewood_quests_v1 === '{"q":6}', '3k. the next push goes straight to the conditional write (' + ops(w) + ')');
-  // m. an odd answer from the server (a test double's [] for any rpc, a client without update()): the save still goes, by the full path
+  ok(ops(w) === 'select(data, updated_at) update(cond)' && srv.row.data.bramblewood_quests_v1 === '{"q":6}', '3k. the next push does not ask for it again (' + ops(w) + ')');
+  // m. an odd answer from the server (a test double's [] for any rpc): the row is read to see
   { const ls2 = fakeStorage(), srv2 = {row: {data: clone(BIG), updated_at: '2026-12-10T01:02:03.456789+00:00'}}; const w4 = world({ls: ls2, srv: srv2}); await w4.$.livePullProgress();
     const rpc0 = w4.ctx.sbClient.rpc; w4.ctx.sbClient.rpc = async (...a)=>{ await rpc0(...a).catch(()=>{}); return {data: [], error: null}; };
     w4.log.length = 0; ls2.setItem('bramblewood_quests_v1', '{"q":7}'); w4.$.livePushProgress(false); await sleep(60);
-    ok(/select\(merge-keys\) upsert/.test(ops(w4)) && srv2.row.data.bramblewood_quests_v1 === '{"q":7}', '3m. an odd rpc answer: the save still lands by the full path (' + ops(w4) + ')');
-    const from0 = w4.ctx.sbClient.from; w4.ctx.sbClient.from = t=>{ const q0 = from0(t); delete q0.update; return q0; }; w4.ctx.LiveData.progressCloudBlob = null;
-    w4.log.length = 0; ls2.setItem('bramblewood_quests_v1', '{"q":8}'); w4.$.livePushProgress(false); await sleep(60);
-    ok(/select\(merge-keys\) upsert/.test(ops(w4)) && srv2.row.data.bramblewood_quests_v1 === '{"q":8}', '3m. a client without update(): the save still lands by the full path (' + ops(w4) + ')'); }
+    ok(ops(w4) === 'rpc:progress_patch_v2 select(data, updated_at)' && w4.ctx.LiveData.progressPushedHash && srv2.row.data.bramblewood_quests_v1 === '{"q":7}', '3m. an odd rpc answer: the row is read, the save is in it, nothing is sent twice (' + ops(w4) + ')'); }
   // l. a brand-new account (no cloud row): no mark, the plain upsert as before, then marked
   const w3 = world({local: {bramblewood_quests_v1: '{"q":1}'}}); await w3.$.livePullProgress(); await sleep(40);
   ok(/select\(data, updated_at\).*upsert/.test(ops(w3)) && w3.srv.row && w3.$.mark('u1'), '3l. a new account: the blob goes up with the plain upsert and is then marked (' + ops(w3) + ')');

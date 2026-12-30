@@ -21178,19 +21178,73 @@ function progressPullDecision(o){
 }
 function progressPushAllowed(localScore, cloudScore, shrinkOk){ return !!shrinkOk || !(Number(cloudScore) > Number(localScore)); }
 // SAVE_GUARD_UI12:END
-// SAVEFAST1_PROGRESS:BEGIN (tests/savefast1-2026-12-16.js evaluates this block)
-// 2026-12-16 (SAVEFAST1, B6): the mark {uid, at, score, h} = the cloud row this device last merged or wrote. While the row keeps `at`, a load reads
-// only updated_at and a push is one conditional write (changed keys via progress_patch_v2); a moved row takes the read-merge-write path.
+// SAVEFAST1_PROGRESS:BEGIN (tests/savefast1-2026-12-16.js and tests/opt2c-2026-12-31.js evaluate this block)
+// 2026-12-16 (SAVEFAST1, B6), 2026-12-31 (OPT2): the mark = the cloud row this device last merged or wrote: {uid, at, score, h: the snapshot's hash, k: a short print of
+// every key this build knows ('' = not in the row), x: the row's keys it does not know, p: the write whose answer is still out}. While the row keeps `at`, a load reads only
+// updated_at and a push is one conditional patch of the changed keys, the first of a session too. A moved row is read whole, merged and patched.
+// A build only ever takes away keys of its own PROGRESS_KEYS: what a newer build on another device saved stays in the row as it is, and once this build knows the key, it reads it.
 const SAVEFAST1_PROGRESS_KEY = 'bw_progress_cloud_v1';
-let sf1PatchMissing = false; // progress_patch_v2 not applied: the whole blob goes
-function sf1ProgressMarkOf(uid){ try{ const v = JSON.parse(localStorage.getItem(SAVEFAST1_PROGRESS_KEY) || 'null'); return v && uid && v.uid === uid && typeof v.at === 'string' && v.at ? v : null; }catch(e){ return null; } }
-function sf1ProgressMark(uid, at, score, h){ try{ if(uid && at) localStorage.setItem(SAVEFAST1_PROGRESS_KEY, JSON.stringify({uid, at: String(at), score: Number(score) || 0, h: h || ''})); else localStorage.removeItem(SAVEFAST1_PROGRESS_KEY); }catch(e){} }
-function sf1ProgressDelta(base, snap){
-  if(!base || typeof base !== 'object') return null;
-  const set = {}, unset = [];
-  Object.keys(snap).forEach(k=>{ if(base[k] !== snap[k]) set[k] = snap[k]; });
-  Object.keys(base).forEach(k=>{ if(!(k in snap)) unset.push(k); });
-  return {set, unset};
+let sf1Busy = 0, sf1Again = false, sf1PatchMissing = false, sf1Mem = null; // a save is on its way since; one more after it; progress_patch_v2 not applied: the whole blob goes; the mark when the storage takes nothing
+const sf1Print = v=> v.length + '.' + hashStr(v).toString(36);
+// here: the save as stored: a key the storage did not take is left out, so it is never taken for one removed here
+function sf1Prints(d, here){ const k = {}; PROGRESS_KEYS.forEach(n=>{ if(typeof d[n] !== 'string') k[n] = ''; else if(!here || here[n] != null) k[n] = sf1Print(d[n]); }); return k; }
+const sf1Foreign = d=> Object.keys(d).filter(n=> !PROGRESS_KEYS.includes(n) && n !== PROGRESS_SHRINK_OK_KEY); // the reset's marker is no save key: kept, it would switch the server's guard off
+// any: also a mark a write cannot go by (an older build's, or one from before this build knew a key of the row)
+function sf1ProgressMarkOf(uid, any){ let v = null; try{ v = JSON.parse(localStorage.getItem(SAVEFAST1_PROGRESS_KEY) || 'null'); }catch(e){} v = v || sf1Mem;
+  return v && uid && v.uid === uid && typeof v.at === 'string' && v.at && (any || (v.k && !(v.x || []).some(n=> PROGRESS_KEYS.includes(n)))) ? v : null; }
+function sf1ProgressMark(v){ sf1Mem = v; try{ if(v) localStorage.setItem(SAVEFAST1_PROGRESS_KEY, JSON.stringify(v)); else localStorage.removeItem(SAVEFAST1_PROGRESS_KEY); }catch(e){ try{ localStorage.removeItem(SAVEFAST1_PROGRESS_KEY); }catch(e2){} } }
+function sf1ProgressDelta(k, snap){
+  const set = {}; Object.keys(snap).forEach(n=>{ if(sf1Print(snap[n]) !== k[n]) set[n] = snap[n]; });
+  return {set, unset: PROGRESS_KEYS.filter(n=> k[n] && !(n in snap))};
+}
+// a key the row has gained since this device was last in step (k: another device's first, or one this build has only now learned) comes here instead of being taken away
+// there. Gems: in a socket or in the bag, so those two keys only come together, to a device with neither
+function sf1Adopt(row, k){ const here = progressSnapshot(), gems = ['bramblewood_card_sockets_v1', 'bramblewood_materia_v1'], pair = gems.every(n=> here[n] == null); let got = false;
+  if(k) PROGRESS_KEYS.forEach(n=>{ try{ if(!k[n] && typeof row[n] === 'string' && here[n] == null && (pair || !gems.includes(n))){ localStorage.setItem(n, migrateStoredNodeValue(n, row[n])); expeditionSaveChanged(n); got = true; } }catch(e){} });
+  if(got) progressReload(); }
+// what the app keeps in memory of a save that has just changed underneath it
+function progressReload(){
+  try{ myDiscoveredCardIds = new Set(JSON.parse(localStorage.getItem(DISCOVERED_KEY)||'[]')); }catch(e){}
+  mySeenCardIds = null; // 2026-10-18 (package C): read the merged seen list back (seenCardIds)
+  try{ reloadCardSockets(); myMateria = JSON.parse(localStorage.getItem('bramblewood_materia_v1')||'null'); invalidateCardDefs(); }catch(e){} // 2026-10-24 (package H1)
+  try{ codexReloadSticky(); }catch(e){} // 2026-11-26 (FIXPACK1)
+  try{ cos2Boot(); }catch(e){} // 2026-12-02 (package PERSONAL2): the pulled save's progress earns its cosmetics; the worn picks write the avatar record
+}
+// one save. True: the server has it; false: not (the 20 s tick sends it again)
+async function sf1ProgressSend(uid, snap, h, now, shrinkOk){
+  const T = ()=> sbClient.from('player_progress'), at = new Date(now).toISOString(), last = sf1ProgressMarkOf(uid, true), mark = shrinkOk ? null : sf1ProgressMarkOf(uid);
+  const failed = e=>{ if(liveTableMissing(e)) LiveData.available = false; return false; };
+  const landed = m=>{ if(uid === cloudUserId){ LiveData.cloudProgress = {uid, score: m.score}; sf1ProgressMark(m); } return true; };
+  // the changed keys onto the row that carries on.at, or onto none. Null: the row is another one by now
+  const put = async on=>{
+    const d = sf1ProgressDelta(on.k, snap), m = {uid, at, score: progressScore(snap), h, k: sf1Prints(snap), x: on.x || []}; let r = null;
+    if(!Object.keys(d.set).length && !d.unset.length) return landed(Object.assign(m, {at: on.at}));
+    if(last) sf1ProgressMark(Object.assign({}, last, {p: m})); // a tab closed over the answer: the next start knows the row by it
+    if(!sf1PatchMissing){ r = await sbClient.rpc('progress_patch_v2', {p_set: d.set, p_unset: d.unset.concat(PROGRESS_SHRINK_OK_KEY), p_expect: on.at, p_at: at}); if(r.error ? rpcMissing(r.error) : r.data && typeof r.data !== 'string'){ sf1PatchMissing = true; r = null; } } // not there, or an odd answer
+    if(!r){ if(!on.data) return null; const o = {}; m.x.forEach(n=>{ o[n] = on.data[n]; }); r = await T().update({data: Object.assign(o, snap), updated_at: at}).eq('profile_id', uid).eq('updated_at', on.at).select('updated_at'); }
+    if(r.error) return failed(r.error);
+    const t = Array.isArray(r.data) ? r.data[0] && r.data[0].updated_at : r.data; if(!t) return null;
+    if(Date.parse(t) === now) return landed(m);
+    sf1ProgressMark(null); return false; // the server's guard kept its richer save
+  };
+  let kept = LiveData.progressRow; LiveData.progressRow = null; if(kept && kept.uid !== uid) kept = null;
+  if(mark && !kept){ const r = await put(mark); if(r !== null) return r; }
+  for(let n = 0; n < 3; n++){
+    let row = kept; kept = null;
+    if(!row){ const q = await T().select('data, updated_at').eq('profile_id', uid).maybeSingle(); if(q.error) return failed(q.error); row = q.data; } // no read, no write, so nothing shrinks
+    if(uid !== cloudUserId) return true;
+    const had = row && row.data, score = had ? progressScore(row.data) : 0, was = h;
+    // 2026-11-26 (FIXPACK1): the cloud's merged lists are folded in first
+    if(had){ progressUnionCloud(row.data); if(!shrinkOk) sf1Adopt(row.data, last && last.k); snap = progressSnapshot(); h = snapshotHash(snap); if(LiveData.progressPushedHash === was) LiveData.progressPushedHash = h; }
+    const mine = progressScore(snap);
+    if(!had || shrinkOk){ // a new account's first save, or an admin's reset: the whole blob, and nothing else stays
+      // 2026-11-01: the server guard (guard_progress_shrink, applied 11-01) lets a smaller blob through only with this marker, sent on the one push an admin reset makes
+      const { error } = await T().upsert({profile_id: uid, data: mine < score ? Object.assign({}, snap, {[PROGRESS_SHRINK_OK_KEY]: '1'}) : snap, updated_at: at}); if(error) return failed(error);
+      landed({uid, at, score: mine, h, k: sf1Prints(snap), x: []}); if(shrinkOk && uid === cloudUserId){ sf1ProgressMark(null); try{ localStorage.removeItem(PROGRESS_SHRINK_OK_KEY); }catch(e){} } return true; }
+    LiveData.cloudProgress = {uid, score}; if(mine < score) return false; // the row got richer meanwhile: the next tick loads it (progressPushAllowed)
+    const r = await put({at: row.updated_at, k: sf1Prints(row.data), x: sf1Foreign(row.data), data: row.data}); if(r !== null) return r;
+  }
+  return false;
 }
 // SAVEFAST1_PROGRESS:END
 const PROGRESS_SHRINK_OK_KEY = 'bw_progress_shrink_ok'; // set by Admin's resets after the wipe: the smaller blob may replace the cloud's once
@@ -21202,20 +21256,21 @@ async function livePullProgress(){
   const uid = cloudUserId;
   try{
     // SAVEFAST1: the marked row (and no less here): only its updated_at is read
-    const mark = typeof sf1ProgressMarkOf === 'function' && !progressShrinkOk() ? sf1ProgressMarkOf(uid) : null;
+    let mark = progressShrinkOk() ? null : sf1ProgressMarkOf(uid); LiveData.progressRow = null;
     if(mark && progressScore(progressSnapshot()) >= mark.score){
       const { data: head, error: herr } = await sbClient.from('player_progress').select('updated_at').eq('profile_id', uid).maybeSingle();
       if(herr){ if(liveTableMissing(herr)){ LiveData.available = false; return true; } return false; }
       if(uid !== cloudUserId) return false;
-      if(head && Date.parse(head.updated_at) === Date.parse(mark.at)){
+      const is = t=> !!head && Date.parse(head.updated_at) === Date.parse(t);
+      if(mark.p && is(mark.p.at)){ mark = mark.p; sf1ProgressMark(mark); } // OPT2 (2026-12-31): the last save, whose answer a closing tab never heard, is in
+      if(is(mark.at) && progressScore(progressSnapshot()) >= mark.score){
         LiveData.available = true; LiveData.cloudProgress = {uid, score: mark.score};
         const h = snapshotHash(progressSnapshot());
         if(mark.h && h === mark.h) LiveData.progressPushedHash = h; // unchanged since: nothing to send
         else if(cloudSyncSettled()) livePushProgress(true); else LiveData.progressPushPending = true;
         return true;
       }
-      sf1ProgressMark(null); // moved or gone: the whole blob, as before
-    }
+    } // moved or gone: the whole blob, as before
     const { data, error } = await sbClient.from('player_progress').select('data, updated_at').eq('profile_id', uid).maybeSingle();
     if(error){ if(liveTableMissing(error)){ LiveData.available = false; return true; } return false; }
     if(uid !== cloudUserId) return false;
@@ -21228,19 +21283,15 @@ async function livePullProgress(){
       Object.entries(data.data).forEach(([k,v])=>{ if(!PROGRESS_KEYS.includes(k) || typeof v!=='string') return; try{
         v = migrateStoredNodeValue(k, v); // 2026-10-14: a blob pushed by an older build still names fights by the old ids (f-1 → 1-1)
         const merge = PROGRESS_MERGE_KEYS[k]; localStorage.setItem(k, merge ? merge(localStorage.getItem(k), v) : v); expeditionSaveChanged(k); }catch(e){} });
-      try{ myDiscoveredCardIds = new Set(JSON.parse(localStorage.getItem(DISCOVERED_KEY)||'[]')); }catch(e){}
-      mySeenCardIds = null; // 2026-10-18 (package C): read the merged seen list back (seenCardIds)
-      try{ reloadCardSockets(); myMateria = JSON.parse(localStorage.getItem('bramblewood_materia_v1')||'null'); invalidateCardDefs(); }catch(e){} // 2026-10-24 (package H1)
-      try{ codexReloadSticky(); }catch(e){} // 2026-11-26 (FIXPACK1)
-      try{ cos2Boot(); }catch(e){} // 2026-12-02 (package PERSONAL2): the pulled save's progress earns its cosmetics; the worn picks write the avatar record
+      progressReload();
       LiveData.progressPushedHash = progressUnionCloud(data.data) ? null : snapshotHash(progressSnapshot()); // 2026-11-26 (FIXPACK1): entries the cloud lacks go up on the next tick
-      if(typeof sf1ProgressMark === 'function'){ sf1ProgressMark(uid, data.updated_at, cloudScore, LiveData.progressPushedHash || ''); LiveData.progressCloudBlob = {uid, at: data.updated_at, data: data.data}; } // SAVEFAST1
+      sf1ProgressMark({uid, at: data.updated_at, score: cloudScore, h: LiveData.progressPushedHash || '', k: sf1Prints(data.data, progressSnapshot()), x: sf1Foreign(data.data)}); // SAVEFAST1
       try{ localStorage.setItem(PROGRESS_LOCAL_AT_KEY, String(Date.parse(data.updated_at))); }catch(e){}
       // 2026-12-30 (NETSTAY1): only a start-up pull (the first 30 s) may move the map; a retry after a lost connection stays where you are
       if(typeof performance !== 'undefined' && performance.now() < 30000) mapResumeTried = false; // MOBFIX1 (2026-12-15): the account's last place, if the player has not moved since the first resume (resumeLastMap)
       try{ netRedraw(); }catch(e){}
-    } else if(cloudSyncSettled()) livePushProgress(true);
-    else LiveData.progressPushPending = true; // UI12 (GG2): sent once the account settles (applySessionIdentityInner)
+    } else { if(hasRow) LiveData.progressRow = {uid, data: data.data, updated_at: data.updated_at}; // the push goes on from this read
+      if(cloudSyncSettled()) livePushProgress(true); else LiveData.progressPushPending = true; } // UI12 (GG2): sent once the account settles (applySessionIdentityInner)
     return true;
   }catch(e){ return false; }
 }
@@ -21263,6 +21314,7 @@ function livePushProgress(force){
   if(!cloudSyncSettled()){ LiveData.progressPushPending = true; return; } // UI12 (GG2): never before this account's cloud blob has been read
   const snap = progressSnapshot(), h = snapshotHash(snap);
   if(!force && h===LiveData.progressPushedHash) return;
+  if(Date.now() - sf1Busy < 8000){ sf1Again = true; return; } // OPT2 (2026-12-31): one at a time: a second save would miss the row the first is moving, and read it whole
   // UI12 (GG2): a blob with less progress than the cloud's is never sent; the cloud's is loaded again instead (at most once a minute)
   const uid = cloudUserId, score = progressScore(snap), shrinkOk = progressShrinkOk();
   const cloudScore = LiveData.cloudProgress && LiveData.cloudProgress.uid === uid ? LiveData.cloudProgress.score : 0;
@@ -21275,37 +21327,9 @@ function livePushProgress(force){
   LiveData.progressPushedHash = h;
   const now = Date.now(); LiveData.progressPushAt = now; // NET1 (2026-11-12): the 20 s tick waits a minute between sends
   try{ localStorage.setItem(PROGRESS_LOCAL_AT_KEY, String(now)); }catch(e){}
-  // 2026-11-26 (FIXPACK1): the cloud's merged lists are read (only those keys) and folded in first; no read, no write, so nothing shrinks
-  const mk = Object.keys(PROGRESS_MERGE_KEYS), forget = ()=>{ if(LiveData.progressPushedHash===h) LiveData.progressPushedHash = null; };
-  const at = new Date(now).toISOString(), sf1 = typeof sf1ProgressMark === 'function';
-  // SAVEFAST1: a landed write marks the cloud's blob (an admin reset's does not)
-  const landed = (sent, hs)=>{ if(!sf1 || uid !== cloudUserId) return; if(shrinkOk){ sf1ProgressMark(null); return; } sf1ProgressMark(uid, at, score, hs); LiveData.progressCloudBlob = {uid, at, data: sent}; };
-  const full = ()=> (mk.length ? sbClient.from('player_progress').select(mk.map((k, i)=> 'm' + i + ':data->>' + k).join(',')).eq('profile_id', uid).maybeSingle() : Promise.resolve({data: null}))
-    .then(({data: row, error: rerr})=>{
-      if(rerr){ if(liveTableMissing(rerr)) LiveData.available = false; forget(); return; }
-      if(row) progressUnionCloud(mk.reduce((o, k, i)=>{ o[k] = row['m' + i]; return o; }, {}));
-      const snap2 = progressSnapshot(), h2 = snapshotHash(snap2); if(LiveData.progressPushedHash===h) LiveData.progressPushedHash = h2;
-      // 2026-10-18 (R3-WP3): a failed push forgets its hash, so the 20 s tick sends it again instead of treating it as saved
-      sbClient.from('player_progress').upsert({profile_id: uid, data: (shrinkOk && score < cloudScore) ? Object.assign({}, snap2, {bw_progress_shrink_ok: '1'}) : snap2, updated_at: at}) // 2026-11-01: the server guard (guard_progress_shrink, applied 11-01) lets a smaller blob through only with this marker, sent on the one push an admin reset makes
-        .then(({error})=>{ if(liveTableMissing(error)) LiveData.available = false; else if(error && LiveData.progressPushedHash===h2) LiveData.progressPushedHash = null;
-            if(!error && uid === cloudUserId){ LiveData.cloudProgress = {uid, score}; landed(snap2, h2); if(shrinkOk) try{ localStorage.removeItem(PROGRESS_SHRINK_OK_KEY); }catch(e){} } },
-          ()=>{ if(LiveData.progressPushedHash===h2) LiveData.progressPushedHash = null; });
-    }, forget);
-  const mark = sf1 && !shrinkOk ? sf1ProgressMarkOf(uid) : null;
-  if(!mark){ full(); return; }
-  // SAVEFAST1: one write, only while the row is the marked one (no row matched: it moved, so the full path runs)
-  const cb = LiveData.progressCloudBlob, base = cb && cb.uid === uid && cb.at === mark.at ? cb.data : null;
-  const send = useDelta=>{ const d = useDelta ? sf1ProgressDelta(base, snap) : null;
-    return (d ? sbClient.rpc('progress_patch_v2', {p_set: d.set, p_unset: d.unset, p_expect: mark.at, p_at: at})
-      : sbClient.from('player_progress').update({data: snap, updated_at: at}).eq('profile_id', uid).eq('updated_at', mark.at).select('updated_at'))
-      .then(({data: res, error})=>{
-        if(error){ if(d && rpcMissing(error)){ sf1PatchMissing = true; return send(false); } if(liveTableMissing(error)) LiveData.available = false; forget(); return; }
-        const stamp = d ? (typeof res === 'string' ? res : null) : (Array.isArray(res) && res[0] ? res[0].updated_at : null); // an odd answer: the full path
-        if(stamp && Date.parse(stamp) === now){ LiveData.cloudProgress = {uid, score}; landed(snap, h); return; }
-        sf1ProgressMark(null); // moved elsewhere (or kept by the guard)
-        if(stamp) forget(); else return full();
-      }, forget); };
-  try{ send(!sf1PatchMissing && !!base); }catch(e){ full(); }
+  // 2026-10-18 (R3-WP3): a failed push forgets its hash, so the 20 s tick sends it again instead of treating it as saved
+  const forget = ok=>{ if(ok !== true) LiveData.progressPushedHash = null; sf1Busy = 0; if(sf1Again){ sf1Again = false; livePushProgress(false); } };
+  sf1Busy = now; sf1ProgressSend(uid, snap, h, now, shrinkOk).then(forget, forget);
 }
 // 2026-11-12 (package NET1): the blob is up to ~40 KB and went up on any change every 20 s (browsing the Codex changes the seen list); now at most
 // once a minute from the tick, and at once when the tab is hidden or closed, so nothing waits on a device that is put away

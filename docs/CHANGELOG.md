@@ -7,7 +7,10 @@
 - **A new card** won without a connection stays yours after the next start.
 - **More than 1,000 different cards:** all of them load. The read stopped at the first 1,000 (the largest account has 902, the game 1,067).
 - **Closing the tab** no longer drops the save on its way: in Chromium only the CORS check had arrived, never the save.
-- **Code:** `WALLET_OPT2` (`walletMine`: is the row this device's own last word; `walletWrite`: lands only on that row; `walletStep`: one write's limit at a time; `walletFresh`: read again after a minute; `walletBooked`: the server booked something, read again), `fightPayTake` / `fightPayResume`, `cloudCardRows`, `keepalive` in `ui17CountingFetch`. Tests: `tests/opt2b-2026-12-31.js`, `tests/e2e/opt2_leave_2026_12_31.js`.
+- **Two builds of the game on one account** (needed before the service worker, opt6): an older build no longer deletes what a newer one saved. A build only takes away save keys it knows itself; the others stay in the save, and are read as soon as this device has the newer build. An admin's reset still clears everything.
+- **Another device's first dungeon run, streak or other new entry** is no longer dropped when a device that never had one saves.
+- **Smaller saves:** the first save of a session sends only what changed (160 bytes instead of the whole save, 119 KB on the largest account), and after a closed tab the next start knows its last save is in instead of reading the whole save back.
+- **Code:** `WALLET_OPT2` (`walletMine`: is the row this device's own last word; `walletWrite`: lands only on that row; `walletStep`: one write's limit at a time; `walletFresh`: read again after a minute; `walletBooked`: the server booked something, read again), `fightPayTake` / `fightPayResume`, `cloudCardRows`, `keepalive` in `ui17CountingFetch`; `sf1Prints` / `sf1Adopt` / `sf1ProgressSend` (a short print of each key of the last save, in `bw_progress_cloud_v1`). Tests: `tests/opt2b-2026-12-31.js`, `tests/opt2c-2026-12-31.js`, `tests/e2e/opt2_leave_2026_12_31.js`.
 
 ## 2026-12-30 Package OPT2 part A: fewer waits for the server (owner 19:06)
 - **Nothing changes for players yet.** Counted from one day's log: a signed-in start sends 19 requests and is in step after 3.8 s (5.9 s with an expired sign-in); 61% of all requests had to open a new line to Virginia (three trips of 240 ms).

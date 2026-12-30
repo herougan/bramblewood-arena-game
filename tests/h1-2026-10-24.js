@@ -145,7 +145,7 @@ ok(/UPGRADE_COSTS\.materiaSocket/.test(src), '6. the game reads UPGRADE_COSTS.ma
 
 // 7. data
 ok(/PROGRESS_KEYS\.push\('bramblewood_card_sockets_v1', 'bramblewood_materia_v1'\)/.test(src), '7. sockets and crystals ride the progress blob');
-ok(/reloadCardSockets\(\); myMateria = JSON\.parse/.test(src.slice(src.indexOf('async function livePullProgress'), src.indexOf('function livePushProgress'))),'7. a cloud pull reads both back');
+ok(/reloadCardSockets\(\); myMateria = JSON\.parse/.test(src.slice(src.indexOf('function progressReload()'), src.indexOf('async function sf1ProgressSend'))) && /progressReload\(\);/.test(src.slice(src.indexOf('async function livePullProgress'), src.indexOf('function livePushProgress'))),'7. a cloud pull reads both back');
 ok(/socketGemByUid\(c\.uid\)/.test(fnSrc('copyIsPlain')), '7. a socketed copy is never a spare (copyIsPlain)');
 
 // 8. UI

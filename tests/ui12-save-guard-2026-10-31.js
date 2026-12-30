@@ -107,10 +107,13 @@ function makeWorld(opts){
     var cloudShardsHoldUntil = 0; // 2026-12-16 (SECREV3): the shard hold after a refusal, declared in arena_app.js beside cloudPushCurrencies
     var deckSyncDirty = false, deckSyncTimer = null, fix3AfterSignInBusy = false, fix3AuthReturn = null, playSubTab = null, conquestSelectedMap = null;
     var myRating = 1000, myCurrencies = {gold: 100, gems: 0, dust: 0, metal: 0}, myUnlockedCardIds = new Set(['otter-scout', 'basic-a']), myCardLevels = {}, myDiscoveredCardIds = new Set(), mySeenCardIds = null, myMateria = null;`;
-  vm.runInNewContext(pre + '\n' + guard + '\n' + FNS.map(fnSrc).join('\n') + '\n' + between('// WALLET_OPT2:BEGIN', '// WALLET_OPT2:END') + `\nfunction fightPayResume(){}\nthis.$ = {applySessionIdentity, fix3AfterSignIn, gsiHandleCredential, livePushProgress, livePullProgress, cloudPushCurrencies, cloudSyncSettled,
+  vm.runInNewContext(pre + '\n' + guard + '\n' + between('// SAVEFAST1_PROGRESS:BEGIN', '// SAVEFAST1_PROGRESS:END') + '\nfunction expeditionSaveChanged(){} function rpcMissing(){ return false; }\n' + FNS.map(fnSrc).join('\n') + '\n' + between('// WALLET_OPT2:BEGIN', '// WALLET_OPT2:END') + `\nfunction fightPayResume(){}\nthis.$ = {applySessionIdentity, fix3AfterSignIn, gsiHandleCredential, livePushProgress, livePullProgress, cloudPushCurrencies, cloudSyncSettled,
     get uid(){ return cloudUserId; }, get settledUid(){ return cloudSyncSettledUid; }, get cur(){ return myCurrencies; }, get levels(){ return myCardLevels; }, get job(){ return cloudIdentityJob; }, get busy(){ return cloudAuthBusy; } };`, ctx);
   const user = {id: uid, email: 'player@example.test', is_anonymous: false, user_metadata: {full_name: 'Test Player'}};
-  ctx.sbClient = { from: q, auth: { async signInWithIdToken(){ await delay('auth');
+  // 2026-12-31 (OPT2): progress goes up as progress_patch_v2: the changed keys, only onto the row it was made for
+  const rpc = async (name, a)=>{ await delay('write'); const row = db.player_progress[uid]; if(!row || Date.parse(row.updated_at) !== Date.parse(a.p_expect)) return {data: null, error: null};
+    Object.assign(row.data, JSON.parse(JSON.stringify(a.p_set))); a.p_unset.forEach(k=> delete row.data[k]); row.updated_at = a.p_at; log.push({op: 'upsert', table: 'player_progress', row: JSON.parse(JSON.stringify(row))}); return {data: row.updated_at, error: null}; };
+  ctx.sbClient = { from: q, rpc, auth: { async signInWithIdToken(){ await delay('auth');
     // supabase-js fires onAuthStateChange(SIGNED_IN) before signInWithIdToken resolves; initCloudSync's listener does this:
     ctx.$.applySessionIdentity(user).then(()=>{ ctx.$.fix3AfterSignIn(); });
     return {data: {user, session: {user}}, error: null}; } } };
