@@ -740,10 +740,10 @@ function renderEditorInner(){
     c.effects.triggers[i] = {...cur, on: sel.value};
     renderEditor();
   }));
-  overlay.querySelectorAll('.trigger-row select[data-t="do"]').forEach(sel=> sel.addEventListener('change', ()=>{
+  overlay.querySelectorAll('.trigger-row select[data-t="do"], .trigger-row select[data-t="doWhat"]').forEach(sel=> sel.addEventListener('change', ()=>{
     const i = Number(sel.getAttribute('data-i'));
     const row = sel.closest('.trigger-row');
-    c.effects.triggers[i] = Object.assign({on: readOnValue(row), do: sel.value}, c.effects.triggers[i] && c.effects.triggers[i].lv != null ? {lv: c.effects.triggers[i].lv} : {});
+    const now = readTriggerRow(row); c.effects.triggers[i] = Object.assign({on: now.on, do: now.do}, GRANT_ACTS[now.do] ? {who: now.who} : {}, c.effects.triggers[i] && c.effects.triggers[i].lv != null ? {lv: c.effects.triggers[i].lv} : {});
     renderEditor();
   }));
   overlay.querySelectorAll('#triggerRows .trigger-row select[data-t="who"], #triggerRows .trigger-row select[data-t="sub"]').forEach(sel=> sel.addEventListener('change', ()=>{

@@ -389,7 +389,9 @@ function ensureStat(stats, side, defId){
 // TRIGGER_KEYS / ACTION_KEYS are shared with the Codex editor's UI registry
 // (see TRIGGER_DEFS / ACTION_DEFS in the app shell) so the "On <<>>, Do <<>>"
 // builder and this resolver never drift apart.
-const TRIGGER_KEYS = ['onSpawn','onReady','onDeath','onAttacked','onAttack','onKill','onRoundStart','onExile',
+// SKILLS2 (2026-12-30, owner items 23, 24): On Hit, On Round Start and On Kill (Creature) are gone from the list: an old card's reads as On Strike /
+// Every Turn / On Kill (bramblewood-skillparams.js ON_OLD). The hooks onHit and onKillCreature live on for the skills built on them (Expose, Spoils ...).
+const TRIGGER_KEYS = ['onSpawn','onReady','onDeath','onAttacked','onAttack','onKill','onExile',
   'onAllySpawn','onEnemySpawn','onColumnSpawn','onAllyDie','onHeal','onHealed','onAllyHealed','onDiscard',
   // 2026-09-27 batch: On Ally/Enemy Played (the "played from hand" half of the played/spawned
   // split — see fireSpawnFamilyTriggers in this file), On Ally/Enemy Ready, and On Move.
@@ -408,7 +410,10 @@ const TRIGGER_KEYS = ['onSpawn','onReady','onDeath','onAttacked','onAttack','onK
   'onAnyDeath'];
 const ALWAYS_ON_HOOKS = new Set(['onSpawn','onReady','onDeath','onExile','onAttack','onKill','onDiscard','onSacrifice','onCharge','onEnterSlot' /* EQ, 2026-10-19 */]); // fire even while Waiting
 // Package SK1 (2026-10-19): On Enemy Enters (Facing), On Hit, On Kill (Creature); the last two fire on its own blow, so even while Waiting.
-TRIGGER_KEYS.push('onEnemyEnter', 'onHit', 'onKillCreature');
+TRIGGER_KEYS.push('onEnemyEnter', 'perTurn', 'onCharge'); // SKILLS2 (2026-12-30): + Every Turn and Charge, which the list had missed
+// SKILLS2 (2026-12-30): three new triggers (rules: the SKILLS2 block in makeSimEngine). onBramble: its swing or shot hurts the enemy bramble (whose 'own': yours is
+// hurt); onAfflict: an enemy gains a status (status: one of S2_AFFLICT); onLow: its Health first falls to at% (50) or less.
+TRIGGER_KEYS.push('onBramble', 'onAfflict', 'onLow'); ALWAYS_ON_HOOKS.add('onLow');
 ALWAYS_ON_HOOKS.add('onHit'); ALWAYS_ON_HOOKS.add('onKillCreature'); // SK1 (2026-10-19)
 // Package BX (2026-10-21, owner: Stonedrop Vulture "instead has Archer N (Cannot attack, instead Arrow N every action)"): On Action fires
 // each time the unit takes its turn in the combat order (an Archer's instead of a swing; anyone else's just before On Attack). It only
@@ -419,9 +424,10 @@ TRIGGER_KEYS.push('onAction'); ALWAYS_ON_HOOKS.add('onAction');
 // 6th-layer trigger does not fire. Siblings (any number of triggers at the same layer) are not limited. See runCustomTriggers and
 // removeDeadCards (each pass of a death sweep is one layer deeper).
 const TRIGGER_LAYER_CAP = 5;
-const ACTION_KEYS = ['damage','gainGold','gainGrace','gainDevilry','gainStone','gainLumber','gain','refine','drawCard','exileGrave','spawnCard','buffAttack','debuffAttack','buffHealth','buff','debuff','poison','bleed','exile','exileSelf','expose','reduceWaitOfSpawned','stun','buffAlly','swapPositions','heal','cleanse','addWait','missile','mindControl','stunPlayer','shield','fireHit','rebuild','positionBeam','duplicate','devourGrave','buffAll','stench','silence','stymie','exhaust','petrify','vulnerable','barrage','smokeScreen','magnet']; // + Fire on hit (2026-10-16), Rebuild castle (2026-10-17), Position Beam (2026-10-19, package EE)
+// SKILLS2 (2026-12-30): the old doubles (gainGold ..., buffAttack ..., exileSelf, poisonTick, buffAll, grantShield) are gone: bramblewood-skillparams.js DO_OLD
+const ACTION_KEYS = ['damage','gain','refine','drawCard','exileGrave','spawnCard','buff','debuff','poison','bleed','exile','expose','reduceWaitOfSpawned','stun','swapPositions','heal','cleanse','addWait','missile','mindControl','stunPlayer','shield','fireHit','rebuild','positionBeam','duplicate','devourGrave','stench','silence','stymie','exhaust','petrify','vulnerable','barrage','smokeScreen','magnet']; // + Fire on hit (2026-10-16), Rebuild castle (2026-10-17), Position Beam (2026-10-19, package EE)
 ACTION_KEYS.push('forgeWeapon', 'disarm', 'revive' /* ENG9 (2026-10-26): Revive N, the action */); // Package SK2b (2026-10-19 / owner Oct 21): a smith lays a weapon; Disarm takes one
-ACTION_KEYS.push('exploit', 'poisonTick', 'pulse'); // Package SK1 (2026-10-19): Exploit N tokens, Poison Tick N; + Pulse N (EN4, 2026-10-23: Poison Tick is retired, it reads as Pulse)
+ACTION_KEYS.push('exploit', 'pulse'); // Package SK1 (2026-10-19): Exploit N tokens, Poison Tick N; + Pulse N (EN4, 2026-10-23: Poison Tick is retired, it reads as Pulse)
 ACTION_KEYS.push('arrow');
 ACTION_KEYS.push('strangle', 'constrict'); // ENG36 (2026-11-08): Strangle / Constrict as actions
 ACTION_KEYS.push('rend', 'enfeeble', 'weaken', 'grant'); // ENG50 (2026-11-17, OWN-1117-2): Rend N, Enfeeble N, Weaken N, Grant {who} {what}
@@ -440,8 +446,11 @@ const ENG36_STATUS = {
 ACTION_KEYS.push('grantFastForward'); // ENG23 (2026-11-04): Grant Fast-forward N (fast-forward tokens), on no card
 ACTION_KEYS.push('forage'); // ENG25 (2026-11-05, owner 23:35 #6): Forage N, the unit gathers N Berries (a full basket of 3 heals an ally 3)
 ACTION_KEYS.push('layTile'); // TILES1-CORE (2026-12-13): Lay Tile {kind} N, one action for every tile skill
-ACTION_KEYS.push('grantShield'); // ENG19 (2026-11-02, owner #15): Grant Shield, itself / adjacent / surrounding / every ally // Package BX (2026-10-21): Arrow N as an action (the Arrow skill's shot: the enemy facing it, else the nearest, else the bramble)
+// Package BX (2026-10-21): Arrow N as an action (the Arrow skill's shot: the enemy facing it, else the nearest, else the bramble)
 
+// SKILLS2 (2026-12-30, owner C-6): Flurry, one hit N times: Arrow's and Archer's count, an action's `times` (FLURRY_ACTS); 1 to FLURRY_MAX
+const FLURRY_ACTS = ['arrow', 'missile', 'damage'], FLURRY_MAX = 8;
+function flurryN(v){ return Math.max(1, Math.min(FLURRY_MAX, Math.round(Number(v) || 1))); }
 function makeSimEngine(CARD_DEFS, rnd, opts){
   // ENG35 (2026-11-07): fused skill parameters -> the flat keys, in place (the engine already adds its derived defs to this same map); a map
   // with nothing fused (the page's cards, which the build expands) is left untouched
@@ -740,17 +749,16 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // tokens are expended"): one Inspiration token is +2 Attack (card.inspTokens counts them; card.inspired holds the Attack they add).
   // ENG27 (2026-11-06, owner item 14: "Inspiration only gives +1 attack, not 2. But inspiration N gives N stacks, so effectively +N tokens."): +1 a token.
   const INSPIRE_TOKEN_ATK = 1;
-  /* 2026-11-26 (INSPIRE2, owner 11-24 22:29 #18): Inspiration powers the unit's whole move, its shots and swings in one combat pass (Cleave's
-     side hits, every Arrow / Archer shot, Twin Strike's or Frenzy's second swing), and is spent once that move landed a hit (was: by the first
-     swing that landed one; its shots and Cleave's side hits got no bonus). inspMark notes what a landing hit used; inspSpendPass spends that
-     as the pass ends, so tokens given after the unit acted wait for its next move. inspMover: the unit whose shot action or Archer turn runs. */
-  let inspPassNo = 0, inspMover = null;
-  function inspMark(c){ if(c && ((c.inspired||0) > 0 || (c.inspTokens||0) > 0)) c._inspSpend = {p: inspPassNo, tok: c.inspTokens||0, atk: c.inspired||0}; }
+  /* SKILLS2 (2026-12-30, owner C-5: "Inspire doesnt affect AOE spells, and only the first hit of multihit attacks (twin strike, fork)"; was INSPIRE2,
+     every hit of the move): the first hit of its move that lands carries the Inspiration and spends it (inspMark), so a second swing, a prong or
+     the next arrow finds none; Cleave's and Sweep's side hits, Volley, Blast, powders and Barrage (inspArea) never carry it. A miss keeps it.
+     inspSpendPass reports it as the pass ends. inspMover: the unit whose shot action or Archer turn runs. */
+  let inspMover = null, inspArea = false;
+  function inspMark(c){ if(!c || !((c.inspired||0) > 0 || (c.inspTokens||0) > 0)) return;
+    const s = c._inspSpend || (c._inspSpend = {tok: 0, atk: 0}); s.tok += c.inspTokens||0; s.atk += c.inspired||0; c.inspTokens = 0; c.inspired = 0; }
   function inspSpendPass(players, sideOf, events){
-    [1, 2].forEach(pid=>{ const pl = players[pid]; if(pl) rowsUnitsOf(pl).forEach(c=>{ const s = c && c._inspSpend; if(!s) return; c._inspSpend = null; if(s.p !== inspPassNo) return;
-      const tok = Math.min(s.tok, c.inspTokens||0), atk = Math.min(s.atk, c.inspired||0); if(!(tok > 0 || atk > 0)) return;
-      c.inspTokens = (c.inspTokens||0) - tok; c.inspired = (c.inspired||0) - atk;
-      if(recordEvents && events) events.push({type:'statusFx', kind:'inspiredSpent', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetUid:c.uid, targetDefId:c.defId, amount:atk, tokens:tok, left: c.inspTokens || undefined}); }); });
+    [1, 2].forEach(pid=>{ const pl = players[pid]; if(pl) rowsUnitsOf(pl).forEach(c=>{ const s = c && c._inspSpend; if(!s) return; c._inspSpend = null;
+      if(recordEvents && events) events.push({type:'statusFx', kind:'inspiredSpent', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetUid:c.uid, targetDefId:c.defId, amount:s.atk, tokens:s.tok, left: c.inspTokens || undefined}); }); });
   }
   function rowShareOf(n){ return n > 0 ? n * ROW_SWING_SHARE : n; } // exact (2026-10-22, package FX2; was rounded up): the hit's one rounding is applyDamage's / damageHQ's
   // The free slot nearest s0 in a middle / back row (2026-10-19, package RR: a token, a Revive, a Relic or a split in that row),
@@ -3267,7 +3275,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const ids = rowsUnitsOf(pl).filter(c=> c && !c.gap && c.hp > 0 && !c.cageOf).map(c=> c.defId).concat((pl.hand || []).map(h=> h && h.defId), pl.deck || []);
     ids.forEach(id=>{ const d = CARD_DEFS[id]; if(!d) return; const e = d.effects || {}, ts = trigsOf(d);
       if(PIPS4_MAKE[res].some(k=> e[k]) || (e.deliveryEvery && deliveryResOf(e) === res) || (e.plunder && (PLUNDER_RES.includes(e.plunderRes) ? e.plunderRes : 'gold') === res)
-        || ts.some(t=> (t.do === 'gain' && t.resource === res) || (res === 'stone' && t.do === 'gainStone'))) out.have = true;
+        || ts.some(t=> (t.do === 'gain' && t.resource === res) )) out.have = true;
       if(Number(d[res + 'Cost']) > 0 || PIPS4_READ[res].some(k=> e[k]) || (e.hoard && hoardResOf(e) === res) || ts.some(t=> t.pay && t.pay[res] > 0)
         || (res !== 'pearl' && e.transform && typeof e.transform === 'object' && transformConds(e.transform).includes('rich'))) out.use = true; });
     return out;
@@ -4357,6 +4365,16 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(targetExclude && r && r.card) targetExclude.add(r.card.uid);
     return r;
   }
+  // SKILLS2 (2026-12-30, owner item 24: "Gain is only ever self. Otherwise, its the same thing"): the units a Gain (who 'self') or a Grant reaches, one rule for
+  // stats, Shield, skills and tokens. sub 'all': every other unit of its side (or its Kin); 'beside': each ally adjacent to it; 'around': corners too; else one.
+  function grantees(players, playerId, boardCard, who, sub){
+    const pl = players[playerId], ok = c=> c && !c.gap && c.hp > 0 && !c.cageOf; let list;
+    if(who === 'self') list = [boardCard];
+    else if(who !== 'enemy' && sub === 'all') list = rowsUnitsOf(pl).filter(c=> c !== boardCard && kinOk(boardCard, c));
+    else if(who !== 'enemy' && (sub === 'beside' || sub === 'around')) list = (sub === 'around' && slotMode && Number.isInteger(boardCard.slot) ? surroundingOwnOf(pl, boardCard) : adjacentOf(pl, boardCard)).filter(c=> c !== boardCard && kinOk(boardCard, c));
+    else { const tg = resolveGeneralTarget(players, playerId, boardCard, who, sub); list = tg ? [tg.card] : []; }
+    return list.filter((c, i)=> ok(c) && list.indexOf(c) === i);
+  }
   let forcedTarget = null; // who:'killer' (2026-10-14): the one unit an On Death action is aimed at
   function resolveGeneralTarget0(players, playerId, boardCard, who, sub){
     const pl = players[playerId], enemy = players[otherId(playerId)];
@@ -5337,6 +5355,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const zoneArr = exileCost.zone==='graveyard' ? pl.graveyard : pl.hand.filter(h=>h.uid!==excludeUid);
     return zoneArr.length >= exileCost.count;
   }
+  // Deliver from a card that is not on the board (On Exile, On Discard): plain resources, no unit to add to them
+  function handGain(pl, t){ const amount = Math.max(0, Number(t.amount)||0), resource = t.resource || 'lumber', k = resource === 'pearl' ? 'pearls' : resource; if(!amount) return null;
+    pl[k] = (pl[k]||0) + amount; return {resource, amount}; }
   function fireOnExile(players, sideOf, playerId, defId, stats, events){
     const def = CARD_DEFS[defId];
     if(!def || !def.effects || !Array.isArray(def.effects.triggers)) return;
@@ -5346,12 +5367,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // are skipped; only owner-level payouts (gold/grace/draw) make sense here.
     const pl = players[playerId], mySide = sideOf(playerId);
     def.effects.triggers.filter(t=>t.on==='onExile').forEach(t=>{
-      // 2026-09-22: gainGold now grants Lumber -- see the newPlayer() comment on acorns/lumber
-      // retirement for the full why. Trigger/action shape (`gainGold` as a do/case name) is left
-      // as-is in card data and ACTION_KEYS; only the resource it actually pays out changed.
-      if(t.do==='gainGold'){ pl.lumber += (t.amount||0); ensureStat(stats,mySide,defId).lumberGenerated += (t.amount||0); if(recordEvents&&events) events.push({type:'lumber', side:mySide, defId, amount:t.amount||0}); }
-      else if(t.do==='gainGrace'){ pl.grace += (t.amount||0); ensureStat(stats,mySide,defId).graceGenerated += (t.amount||0); if(recordEvents&&events) events.push({type:'grace', side:mySide, defId, amount:t.amount||0}); }
-      else if(t.do==='gainDevilry'){ pl.devilry += (t.amount||0); ensureStat(stats,mySide,defId).devilryGenerated += (t.amount||0); if(recordEvents&&events) events.push({type:'devilry', side:mySide, defId, amount:t.amount||0}); }
+      // SKILLS2 (2026-12-30): the Deliver action, any resource (only the old gainGold / gainGrace / gainDevilry were read here, so a card made in the editor paid nothing)
+      if(t.do==='gain'){ const g = handGain(pl, t); if(g && recordEvents && events) events.push({type:g.resource, side:mySide, defId, amount:g.amount}); }
       else if(t.do==='drawCard'){ draw(pl, t.count||1, mySide, stats, events); }
     });
   }
@@ -6170,7 +6187,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const e40Arrow = eng40ArrowNow; eng40ArrowNow = false; // ENG40: read once, so a shot this one sets off (a kill trigger's Missile ...) is not an arrow
     if(shot && e40Arrow && attUid != null && typeof amount === 'number' && amount > 0) amount += eng34FletchOf(players[ownerId]); // ENG34 (2026-11-07): Fletcher / Weapon Master, every ranged shot of the side (rides: 'ranged'); ENG40 (2026-11-09, ENG34-3 c): arrows only (eng40ArrowShot)
     if(shot && attUid != null && typeof amount === 'number' && amount > 0 && players[ownerId]){ const hg = allBoardCards(players[ownerId]).find(x=> x && x.uid === attUid); if(hg) amount += tileN(ownerId, hg, 'highGround'); } // TILES1-CORE (2026-12-13): High Ground, its shots +N
-    const inspA = (shot && inspMover && attUid != null && attUid === inspMover.uid && typeof amount === 'number' && amount > 0) ? (inspMover.inspired||0) : 0; if(inspA > 0) amount += inspA; /* 2026-11-26 (INSPIRE2): a damaging shot of its move carries its Inspiration */
+    const inspA = (shot && inspMover && !inspArea && attUid != null && attUid === inspMover.uid && typeof amount === 'number' && amount > 0) ? (inspMover.inspired||0) : 0; if(inspA > 0) amount += inspA; /* 2026-11-26 (INSPIRE2): a damaging shot of its move carries its Inspiration */
     if(shot && target && target.kind === 'card' && target.card){ const rf = reflectShotOf(players, sideOf, ownerId, target.card, events);
       if(rf) return fireDamageAction(players, sideOf, rf.pid, rf.src.defId, amount, dmgType, rf.target, stats, events, killCredit, rf.src.uid, false, armored); }
     const owner = players[ownerId], enemy = players[otherId(ownerId)];
@@ -6220,6 +6237,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       const dmg = damageHQ(enemy, realAmount);
       aStat.dealt += dmg; aStat.faceDamage += dmg;
       if(recordEvents && events) events.push({type:'hitHQ', side:sideOf(ownerId), attDefId, attUid, targetSide:sideOf(otherId(ownerId)), dmg, ranged:true, bulwark:Math.min(bulwarkBlocked, realAmount)});
+      if(attUid != null) s2BrambleHurt(players, sideOf, otherId(ownerId), allBoardCards(owner).find(x=> x && x.uid === attUid), dmg, stats, events); // SKILLS2 (2026-12-30): On Breakthrough
     }
   }
 
@@ -6798,9 +6816,40 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     let opp = null; try{ opp = opposingCardOf(players, pid, a); }catch(e){ opp = null; } if(!opp || !opp.card) return false;
     return opp.card === x || besideOf(players[otherId(pid)], opp.card).includes(x);
   }
+  // ==== SKILLS2 (2026-12-30, owner item 24: "help me think of 1-3 more useful triggers that we are missing"; docs/design/skills2-2026-12-30.md c) ====
+  //   On Breakthrough (onBramble)  its swing or shot hurt the enemy bramble; whose 'own': your bramble was hurt by an enemy unit (On Bramble Struck).
+  //                                What the trigger itself does to a bramble sets off none again.
+  //   On Affliction (onAfflict)    an enemy gained a status (status: one of S2_AFFLICT; none: any), once a round for each enemy; the enemy is the subject.
+  //   At Half Health (onLow)       its Health is at% (50) of its max or less for the first time, and it lives; once a fight, Waiting too.
+  // The last two are read in watchScan (after every move, play, spell and upkeep), so no damage or status path has to call them.
+  const S2_AFFLICT = {poison: c=> (c.poison|0) + (c.gpoison|0), bleed: c=> c.bleed|0, burn: c=> c.burn|0, decay: c=> c.decay|0, freeze: c=> c.frozen|0, sleep: c=> c.asleep|0, paralyze: c=> c.paralyzed|0,
+    stun: c=> c.stunned|0, blind: c=> c.blind|0, confuse: c=> c.confused|0, shock: c=> c.shocked|0, fragile: c=> c.brittle|0, feeble: c=> c.feeble|0};
+  const s2Hooks = new WeakMap(), S2_LOW_AT = 50; let s2InBramble = false, s2ScanNo = 0;
+  function s2Has(c, hook){ const d = c && CARD_DEFS[c.defId]; if(!d) return false; let m = s2Hooks.get(d); if(!m) s2Hooks.set(d, m = {}); return m[hook] === undefined ? (m[hook] = trigsOf(d).some(t=> t.on === hook)) : m[hook]; }
+  function s2BrambleHurt(players, sideOf, pid, src, dmg, stats, events){
+    if(!(dmg > 0) || s2InBramble || !players[pid]) return; s2InBramble = true;
+    const fire = (owner, c, whose)=>{ if(c && c.hp > 0 && !c.gap && s2Has(c, 'onBramble')) runCustomTriggers(players, sideOf, owner, c, CARD_DEFS[c.defId], 'onBramble', stats, events, {whose}); };
+    try{ fire(otherId(pid), src, 'enemy'); if(src) upkeepUnitsOf(players[pid]).forEach(c=> fire(pid, c, 'own')); } finally{ s2InBramble = false; } }
+  function s2Scan(players, sideOf, stats, events){ s2ScanNo++;
+    const live = pid=> upkeepUnitsOf(players[pid]).filter(c=> c && !c.gap && c.hp > 0 && !c.cageOf); let went = false;
+    [1, 2].forEach(pid=> live(pid).forEach(c=>{ if(!s2Has(c, 'onLow')) return; const pct = 100 * c.hp / Math.max(1, c.maxHp || c.hp), was = c._lowAt === undefined ? 101 : c._lowAt;
+      if(pct < was && pct <= 99){ c._lowAt = pct; went = true; runCustomTriggers(players, sideOf, pid, c, CARD_DEFS[c.defId], 'onLow', stats, events, {low:[pct, was]}); } }));
+    [1, 2].forEach(pid=>{ const hs = live(pid).filter(c=> s2Has(c, 'onAfflict')); if(!hs.length) return;
+      live(otherId(pid)).forEach(v=>{ const now = {}; Object.keys(S2_AFFLICT).forEach(k=>{ const x = S2_AFFLICT[k](v); if(x > 0) now[k] = x; });
+        const was = v._aff && v._aff.at === s2ScanNo - 1 ? v._aff.on : null; v._aff = {at: s2ScanNo, on: now}; // no fresh look before this one (a new holder, a new unit, a loaded fight): remember it only
+        const got = was ? Object.keys(now).filter(k=> now[k] > (was[k] || 0)) : []; if(!got.length) return; went = true;
+        hs.forEach(h=>{ if(h.hp > 0) runCustomTriggers(players, sideOf, pid, h, CARD_DEFS[h.defId], 'onAfflict', stats, events, {subjectCard:v, afflicted:got}); }); }); });
+    return went; }
+  // the trigger's own parameters: true = this one stays silent
+  function s2Skips(boardCard, hook, t, i, extra){ const x = extra || {};
+    if(hook === 'onBramble') return (t.whose === 'own' ? 'own' : 'enemy') !== x.whose;
+    if(hook === 'onLow'){ const at = Number(t.at) || S2_LOW_AT; return !(x.low && x.low[0] <= at && x.low[1] > at); }
+    if(hook === 'onAfflict'){ if(t.status && !(x.afflicted || []).includes(t.status)) return true; const v = x.subjectCard, m = v._affBy && v._affBy.r === turnNo ? v._affBy : (v._affBy = {r: turnNo}), k = boardCard.uid + ':' + i; if(m[k]) return true; m[k] = 1; }
+    return false; }
   function watchScan(players, sideOf, stats, events){
     if(!players || !players[1] || !players[2]) return;
     floorScan(players, sideOf, stats, events); // EQ (2026-10-19): lone equipment picked up, poison floors, ice slides, before Ambush / Sentry look
+    if(s2Scan(players, sideOf, stats, events) && [1,2].some(pid=> allBoardCards(players[pid]).some(c=> c && !c.gap && c.hp <= 0))) removeDeadCards(players, sideOf, {}, stats, events); // SKILLS2 (2026-12-30): At Half Health, On Affliction
     const live = pid=> allBoardCards(players[pid]).filter(c=> c && !c.gap && c.hp > 0);
     if(slotMode){ syncSlots(players[1]); syncSlots(players[2]); }
     const posOf = c=> slotMode ? c.slot : 0;
@@ -7478,7 +7527,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   //                       dodge, 2 in 3; not Legendary), a token. The copy never carries a Duplicate trigger, so it can't loop.
   //   War Banner N        aura: your other units have +N Attack while it lives (an anthem, the go-wide tool the audit found missing;
   //                       BF6 2026-10-21, owner 15:15: Attack only, the old passive Rally folded in; was +N/+N).
-  //   Warcry N            On Play -> your other units get +N/+N for good (action buffAll).
+  //   Warcry N            On Play -> your other units get +N/+N for good (Grant every ally +N/+N).
   //   Shieldwall N        aura: the allies right beside it have +N Armor while it lives (Guardian's alternative; "Bulwark" is the
   //                       bramble skill already, so this one is named Shieldwall: owner call).
   //   Corpsefeeder N      On Turn Start (Ready) -> exile the oldest card in your graveyard; if one went, +N/+N (action devourGrave;
@@ -7525,7 +7574,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     'executioner', 'hunter', 'venomous', 'toxin', 'arrow', 'fireArrow', 'iceArrow', 'fireBolt', 'iceBolt', 'acidBolt', 'poisonBolt', 'shockBolt', 'waterBolt' /* ENG51 */, 'snipe', 'healing',
     'nursing', 'cure', 'kingSlayer', 'demolisher', 'predator', 'brittle', 'web', 'prayerWard', 'shieldwall', 'banner', 'herald', 'harbinger', 'corpsefeeder', 'stench',
     'proliferate', 'carrion', 'venomMaster', 'fletcher', 'herbalist', 'spiteful', 'retribution'];
-  const SK3_ACTIONS = ['duplicate', 'devourGrave', 'buffAll', 'stench', 'silence', 'stymie', 'exhaust', 'petrify', 'vulnerable', 'barrage', 'smokeScreen', 'magnet', 'graveCall'];
+  const SK3_ACTIONS = ['duplicate', 'devourGrave', 'stench', 'silence', 'stymie', 'exhaust', 'petrify', 'vulnerable', 'barrage', 'smokeScreen', 'magnet', 'graveCall'];
   const SK3_KW = ['spawner', 'harbinger', 'corpsefeeder', 'warcry', 'stench', 'silence', 'stymie', 'exhaust', 'petrify', 'prepare' /* PREPARE1 (2026-12-02) */, 'carrionDo' /* ENGSK1208 */];
   const sk3N = (e, k)=> numN(e && e[k], SK3_DEF[k]);
   function sk3Sig(e){ let s = ''; for(const k of SK3_KW) if(e[k]) s += k + ':' + JSON.stringify(e[k]) + ';'; return s; }
@@ -7535,7 +7584,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(e.harbinger){ const n = sk3N(e, 'harbinger'); list.push({on:'onAnyDeath', do:'buff', who:'self', amount:n, amount2:n, capPerRound: SK3_DEF.harbingerCap, keyword:'harbinger'}); }
     { const ca = carrionAct(e); if(ca) list.push(Object.assign({}, ca, {on:'onAnyDeath', keyword:'carrion'})); } // Carrion {action} (ENGSK1208, 2026-12-08)
     if(e.corpsefeeder){ const n = sk3N(e, 'corpsefeeder'); list.push({on:'perTurn', do:'devourGrave', amount:n, amount2:n, keyword:'corpsefeeder'}); }
-    if(e.warcry){ const n = sk3N(e, 'warcry'); list.push({on:'onSpawn', do:'buffAll', who:'ally', amount:n, amount2:n, keyword:'warcry'}); }
+    if(e.warcry){ const n = sk3N(e, 'warcry'); list.push({on:'onSpawn', do:'buff', who:'ally', sub:'all', amount:n, amount2:n, keyword:'warcry'}); }
     if(e.stench) list.push({on:'onSpawn', do:'stench', who:'enemy', sub:'area', amount: sk3N(e, 'stench'), keyword:'stench'});
     if(e.prepare) list.push({on:'onSpawn', do:'prepare', amount: numN(e.prepare, 1), keyword:'prepare'}); // PREPARE1 (2026-12-02): Prepare N, On Play
     ['silence', 'stymie', 'exhaust', 'petrify'].forEach(k=>{ if(e[k]) list.push({on:'onAttack', do:k, who:'enemy', sub:'adjacent', amount: sk3N(e, k), keyword:k}); });
@@ -7717,13 +7766,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       const a = n, h = Math.max(0, Number(t.amount2)||0); src.atk += a; src.baseAtk += a; src.hp += h; src.maxHp += h;
       ev({type:'statusFx', kind:'corpsefeed', side, attDefId:src.defId, attUid:src.uid, targetSide:side, targetDefId:src.defId, targetUid:src.uid, amount:a, amount2:h, eatenDefId:g.defId});
       return true; }
-    if(t.do === 'buffAll'){ const a = n, h = Math.max(0, Number(t.amount2)||0);
-      sk3Targets(players, pid, src, {who:'ally', sub:'all'}).forEach(({c})=>{ c.atk += a; c.baseAtk += a; c.hp += h; c.maxHp += h;
-        ev({type:'namedBuff', side, attDefId:src.defId, attUid:src.uid, targetDefId:c.defId, targetUid:c.uid, amount:a, amount2:h, warcry:true}); });
-      return true; }
     if(t.do === 'barrage'){ const dt = t.dmgType || 'physical', plus = 0; /* ENG34 (2026-11-07): Fletcher comes in fireDamageAction (a shot), every element now */
       ev({type:'statusFx', kind:'barrage', side, attDefId:src.defId, attUid:src.uid, targetSide:sideOf(otherId(pid)), amount:n, dmgType:dt});
-      allBoardCards(players[otherId(pid)]).filter(sk3Live).forEach(c=>{ const fd = ()=> fireDamageAction(players, sideOf, pid, src.defId, n + plus, dt, {kind:'card', card:c}, stats, events, null, src.uid, true); if(dt === 'physical') eng40ArrowShot(fd); else fd(); }); // ENG40 (2026-11-09, ENG34-3 c): Fletcher on its physical arrows only (as before ENG34)
+      inspArea = true; allBoardCards(players[otherId(pid)]).filter(sk3Live).forEach(c=>{ const fd = ()=> fireDamageAction(players, sideOf, pid, src.defId, n + plus, dt, {kind:'card', card:c}, stats, events, null, src.uid, true); if(dt === 'physical') eng40ArrowShot(fd); else fd(); }); inspArea = false; // ENG40 (2026-11-09, ENG34-3 c): Fletcher on its physical arrows only (as before ENG34)
       return true; }
     if(t.do === 'graveCall'){ return sk3GraveCall(players, sideOf, pid, src, t, stats, events), true; }
     // the statuses
@@ -7888,10 +7933,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const discardGains = [], rebuild = [];
     if(def && def.effects && Array.isArray(def.effects.triggers)) def.effects.triggers.filter(t=> t && t.on === 'onDiscard').forEach(t=>{
       const amt = t.amount||0; if(amt <= 0) return;
-      if(t.do === 'gainLumber' || t.do === 'gainGold'){ pl.lumber = (pl.lumber||0) + amt; discardGains.push({resource:'lumber', amount:amt}); }
-      else if(t.do === 'gainGrace'){ pl.grace = (pl.grace||0) + amt; discardGains.push({resource:'grace', amount:amt}); }
-      else if(t.do === 'gainStone'){ pl.stone = (pl.stone||0) + amt; discardGains.push({resource:'stone', amount:amt}); }
-      else if(t.do === 'gainDevilry'){ pl.devilry = (pl.devilry||0) + amt; discardGains.push({resource:'devilry', amount:amt}); }
+      if(t.do === 'gain'){ const g = handGain(pl, t); if(g) discardGains.push(g); } // SKILLS2 (2026-12-30): Deliver (was: the old gainX keys only)
       else if(t.do === 'rebuild' && pl.hq && pl.hq.hp > 0){ const h = Math.min(Math.max(0, Math.floor(Number(amt)||0)), pl.hq.maxHp - pl.hq.hp); // Rebuild castle (2026-10-17): never above max
         if(h > 0){ pl.hq.hp += h; rebuild.push({type:'rebuild', side:sideOf(pid), defId:card.defId, uid:null, amount:h, n:Math.floor(Number(amt)||0), trigger:true, hp:pl.hq.hp, maxHp:pl.hq.maxHp}); } }
     });
@@ -8905,7 +8947,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         // 2026-10-17 (user: "First creature to have 2x Arrow 2."): a skill can't sit on a card twice (effects is one key each), so
         // effects.arrowCount N says how many Arrow shots it looses: War Elephant has Arrow 2 and arrowCount 2, two arrows of 2 a round,
         // each aimed on its own (the second one goes on to the nearest if the first killed the target). The card reads "Arrow 2" twice.
-        if(wantA && fx.arrow > 0){ const nA = Math.max(1, Math.min(4, Math.round(Number(fx.arrowCount)||1))); for(let k = 0; k < nA; k++) shots.push({amount: fx.arrow + fletch, dmgType: 'physical', fire: false, nth: k || undefined, at: fx.arrowBramble ? 'hq' : undefined /* EN6: Arrow – bramble */, tip: en7ShotTip(fx, 'arrow') /* EN7: – poison / – bleed */}); }
+        if(wantA && fx.arrow > 0){ const nA = flurryN(fx.arrowCount) /* SKILLS2 (2026-12-30): was at most 4 */; for(let k = 0; k < nA; k++) shots.push({amount: fx.arrow + fletch, dmgType: 'physical', fire: false, nth: k || undefined, at: fx.arrowBramble ? 'hq' : undefined /* EN6: Arrow – bramble */, tip: en7ShotTip(fx, 'arrow') /* EN7: – poison / – bleed */}); }
         if(wantA && fx.fireArrow > 0) shots.push({amount: fx.fireArrow, dmgType: 'heat', fire: true, at: fx.fireArrowBramble ? 'hq' : undefined /* EN6 */, tip: en7ShotTip(fx, 'fireArrow') /* EN7 */});
         // Ice Arrow N, Twin Shot N, Volley N (2026-10-15, user: "We need more creatures with 'Arrow'. Volley, Arrow, Twin Shot, Fire
         // Arrow, Ice Arrow etc. will be more normal."). Ice Arrow: N cold, and a 1 in 2 chance to lay a Freeze counter on a unit
@@ -8966,7 +9008,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(shots.length && hwTwice()) shots.push(...shots.map(x=> Object.assign({}, x))); // Headwind: skills twice (not under Quiet Contemplation, 2026-10-19)
         if(shots.length && fx.doubleTime && !quietStills(c, sideOf(pid), events, 'doubleTime')) shots.push(...shots.map(x=> Object.assign({}, x))); // Double Time (ENG27): its shots twice
         if(shots.length && fx.coffee && c._coffeeShot !== combatNo && coffeeRound(c, sideOf(pid), events)){ c._coffeeShot = combatNo; if(!coffeeStill(c, sideOf(pid), events)) shots.push(...shots.map(x=> Object.assign({}, x))); } // Coffee N (ENG11, K2): its shots twice
-        shots.forEach((shot, si)=>{
+        shots.forEach((shot, si)=>{ inspArea = !!(shot.volley || shot.blast || shot.powder); // SKILLS2 (C-5): no Inspiration on an area shot
           if(!(c.hp > 0)) return;
           let target;
           if(shot.at === 'hq') target = {kind:'hq'};
@@ -9103,14 +9145,15 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // Petrify lands after the hit. A unit that died in its own swing ('postDead') still draws, gains and hits, but nothing it gives itself.
   // Outside the swing (onAttackPhase null) every On Attack trigger goes off as before.
   let onAttackPhase = null;
-  const ON_ATTACK_SELF = [/* ENG52 (2026-11-18): 'heal' left: Nurse N heals an ally, never itself */ 'buff', 'buffAttack', 'buffHealth', 'shield', 'grantShield', 'cleanse', 'forage' /* ENG25 */];
+  const ON_ATTACK_SELF = [/* ENG52 (2026-11-18): 'heal' left: Nurse N heals an ally, never itself */ 'buff', 'shield', 'grant', 'harden', 'embolden', 'cleanse', 'forage' /* ENG25 */];
   function onAttackGoes(t){ const pre = t.do === 'fireHit'; if(onAttackPhase === 'pre') return pre; if(pre) return false;
-    if(onAttackPhase === 'postDead') return !(ON_ATTACK_SELF.includes(t.do) && (!t.who || t.who === 'self') && !t.adjacent && !t.surrounding && !t.allies);
+    if(onAttackPhase === 'postDead') return !(ON_ATTACK_SELF.includes(t.do) && (t.who || (['grant', 'harden', 'embolden'].includes(t.do) ? 'ally' : 'self')) === 'self');
     return true; }
+  // SKILLS2 (2026-12-30): its subject is the unit the swing hit (a.struck; none after a miss or at the bramble), so On Strike does what On Hit did: sub 'subject'
   function runOnAttackPost(players, sideOf, a, attDef, stats, events){
     eng37ShellAfterAttack(a.att); // ENG37 (2026-11-08): Shell (after attacking): its Armor once its swing is done
     const prev = onAttackPhase; onAttackPhase = a.att.hp > 0 ? 'post' : 'postDead';
-    try{ runCustomTriggers(players, sideOf, a.attId, a.att, attDef, 'onAttack', stats, events); } finally { onAttackPhase = prev; }
+    try{ runCustomTriggers(players, sideOf, a.attId, a.att, attDef, 'onAttack', stats, events, a.struck ? {subjectCard: a.struck} : undefined); } finally { onAttackPhase = prev; a.struck = null; }
     onslaughtAfterAllyAttack(players, sideOf, a, events); }
   // SKIN3 (2026-11-20, owner sheet row 464: "Unit gains {+1/0} upon ally creature attacks. (When ready only)"): Onslaught N, each time another
   // creature on its side takes its swing, every Ready Onslaught unit there gains +N Attack for the fight. On no card.
@@ -9148,9 +9191,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       // Generic "once" flag: this exact trigger fires at most once for this
       // specific board-card INSTANCE (not the card definition, so every copy
       // of a card in play gets its own one-time use).
-      // On Turn Start (perTurn) whose-turn parameter (2026-10-10): 'self' fires only on rounds this card's owner
-      // strikes first, 'enemy' only on the opponent's; unset/'both' = every round (the original Per Turn).
-      if(hook==='perTurn' && t.turnOf && t.turnOf!=='both' && ((t.turnOf==='self') !== (curInitiative===playerId))) return;
+      if(s2Skips(boardCard, hook, t, i, extra)) return; // SKILLS2 (2026-12-30): whose, at, status
       // Triggers are off while Waiting (2026-10-11, user: "We have to be clear that when the triggers are off ... When
       // the creature isn't ready, the lightning is greyed out"): a reactive trigger (On Attacked, On Ally Die, Per Turn,
       // On Ally Spawn ...) stays silent while its card is still Waiting. On Spawn, On Ready, On Death, On Exile, On
@@ -9187,7 +9228,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       // chime) before its effect's own events. Presentation only; nothing reads it for rules.
       if(sk3TrigGate(boardCard, hook, t, i, mySide, events)) return; // Package SK3 (2026-10-19): Petrified sleeps, a per-round cap (Harbinger), Exhaust fizzles
       if(t.pay && !sk2PayFor(pl, boardCard, t, mySide, events)){ if(t.once && boardCard && boardCard.firedOnce) delete boardCard.firedOnce['once:'+hook+':'+i]; return; } // a price (SK2b, 2026-10-19): can't pay, nothing happens
-      const tfEv = {type:'triggerFired', side:mySide, defId:boardCard.defId, uid:boardCard.uid, hook, action:t.do};
+      const tfEv = {type:'triggerFired', side:mySide, defId:boardCard.defId, uid:boardCard.uid, hook, action:t.do, self: (t.do === 'exile' && (t.who || 'self') === 'self') || undefined};
       if(recordEvents && events) events.push(tfEv);
       // 2026-10-19 (package HN, owner: "if there's nothing to heal, it doesn't occur"): a Heal or Rebuild trigger that finds nothing
       // to heal (every target at full Health with no Bleed, a full bramble) doesn't go off: its announcement comes back out and a
@@ -9197,9 +9238,6 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(recordEvents && events){ const k = events.lastIndexOf(tfEv); if(k >= 0) events.splice(k, 1); }
         if(t.once && boardCard && boardCard.firedOnce) delete boardCard.firedOnce[onceKey]; };
       const runAction = t=>{ if(boardCard) boardCard._en8Acted = true; /* EN8: a skill used (Daunt) */ switch(t.do){
-        case 'gainGold': addLumber(pl, t.amount||0); ensureStat(stats,mySide,boardCard.defId).lumberGenerated += (t.amount||0); if(recordEvents&&events) events.push({type:'lumber', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:t.amount||0}); break; // 2026-09-22: gainGold pays Lumber now
-        case 'gainGrace': pl.grace += (t.amount||0); ensureStat(stats,mySide,boardCard.defId).graceGenerated += (t.amount||0); if(recordEvents&&events) events.push({type:'grace', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:t.amount||0}); break;
-        case 'gainDevilry': pl.devilry += (t.amount||0); ensureStat(stats,mySide,boardCard.defId).devilryGenerated += (t.amount||0); if(recordEvents&&events) events.push({type:'devilry', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:t.amount||0}); break;
         // Gain (2026-09-30): unifies gainGrace/gainStone/gainLumber/gainDevilry into one action
         // with the resource picked as a parameter (see ACTION_DEFS in arena_app.js). Every
         // canonical card that used the old 4 keys was migrated to this one directly; the old keys
@@ -9222,8 +9260,6 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         // tracked in the Simulator's results-table columns yet (those are a fixed column set),
         // so there's nothing meaningful to add them to there today; the resource still lands on
         // the player and floats/pings its HUD pill correctly either way (see arena_app.js).
-        case 'gainStone': { const got = addOre(pl, 'stone', t.amount||0); if(recordEvents&&events) events.push({type:'stone', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:t.amount||0, bonus:(got - (t.amount||0)) || undefined}); break; }
-        case 'gainLumber': addLumber(pl, t.amount||0); if(recordEvents&&events) events.push({type:'lumber', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:t.amount||0}); break;
         // 2026-09-19 ("units that required the old resource, stone, or lumber, now change to
         // requiring lumber"): refine used to consume 1 Stone; now that discarding a unit only
         // ever grants Lumber (see pitchYieldOf in arena_app.js), refine consumes 1 Lumber
@@ -9296,7 +9332,6 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           if(recordEvents && events) events.push({type:'statusFx', kind:'fireHitReady', side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetSide:mySide, targetDefId:boardCard.defId, targetUid:boardCard.uid, amount:Number(t.amount)||0}); } break;
         // 2026-10-10 (user: "The improvement of stats should be clear! like esprit"): these two self-buffs now report
         // themselves (namedBuff, the same event Buff uses), so the board shows the gain.
-        case 'buffAttack': boardCard.atk += (t.amount||0); if(recordEvents && events && t.amount) events.push({type:'namedBuff', side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetDefId:boardCard.defId, targetUid:boardCard.uid, amount:t.amount||0, amount2:0}); break;
         // Buff (2026-09-30): merges buffAttack/buffHealth/buffAlly into one action with a
         // who/sub target (see the long comment above ACTION_DEFS in arena_app.js). Both amount
         // fields are always available now (Attack via t.amount, Health via t.amount2) — the old
@@ -9305,16 +9340,13 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         // Evasion — a buff is never something the target would want to dodge, matching how the
         // old buffAlly never checked it for an enemy target either.
         case 'buff': {
-          const who = t.who || 'self';
-          const target = resolveGeneralTarget(players, playerId, boardCard, who, t.sub);
+          const who = t.who || 'self', atkAmt = t.amount||0, hpAmt = t.amount2||0;
           // ENG-OD1 (2026-11-14, SKW1): a unit at 0 Health is dead (Heal and Shield already skip it). An On Death "+N Health on itself"
           // raised it above 0 inside the death pass, so it stayed on the board (and in the graveyard): a free Revive.
-          if(!target || !target.card || !(target.card.hp > 0)) break;
-          const c = target.card;
-          const atkAmt = t.amount||0, hpAmt = t.amount2||0;
-          if(atkAmt){ c.atk += atkAmt; c.baseAtk += atkAmt; }
-          if(hpAmt){ c.hp += hpAmt; c.maxHp += hpAmt; }
-          if(recordEvents && events) events.push({type:'namedBuff', side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetDefId:c.defId, targetUid:c.uid, amount:atkAmt, amount2:hpAmt});
+          grantees(players, playerId, boardCard, who, t.sub).forEach(c=>{
+            if(atkAmt){ c.atk += atkAmt; c.baseAtk += atkAmt; }
+            if(hpAmt){ c.hp += hpAmt; c.maxHp += hpAmt; }
+            if(recordEvents && events) events.push({type:'namedBuff', side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetDefId:c.defId, targetUid:c.uid, amount:atkAmt, amount2:hpAmt, warcry: t.sub === 'all' || undefined}); });
           break;
         }
         // Evasion gates poison/expose/stun/debuffAttack too — these are skill effects
@@ -9323,25 +9355,19 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         // now pushes a 'statusFx' event on a successful application (previously these
         // 4 actions were completely silent — no log line, no VFX hook at all) and an
         // 'evaded' event on a dodge, matching every other evasion-gated effect.
-        case 'debuffAttack': {
-          if(bleedTick(sideOf, playerId, boardCard, stats, events, 'skill')) break; // BLEED1
-          const apply = c=>{ c.atk = Math.max(0, c.atk-(t.amount||0)); if(recordEvents&&events) events.push({type:'statusFx', kind:'debuffAttack', side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetSide:sideOf(otherId(playerId)), targetDefId:c.defId, targetUid:c.uid, amount:t.amount||0}); if(c.hp>0){ bleedTick(sideOf, otherId(playerId), c, stats, events, 'defend'); runCustomTriggers(players, sideOf, otherId(playerId), c, CARD_DEFS[c.defId], 'onAttacked', stats, events); } };
-          const dodge = c=>{ if(recordEvents&&events) events.push({type:'evaded', reason:lastMissReason, side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetSide:sideOf(otherId(playerId)), targetDefId:c.defId, targetUid:c.uid}); };
-          if(t.target==='all'){ ['left','center','right'].forEach(side=> enemy.row[side].forEach(c=>{ if(c.hp>0) apply(c); })); break; } // area effect: Evade only dodges single-target
-          const opp = opposingCardOf(players, playerId, boardCard); if(opp){ if(dodgeCheck(opp.card)) apply(opp.card); else dodge(opp.card); } break;
-        }
         // Debuff (2026-09-30): the general mirror of Buff — lowers Attack (t.amount) and/or
         // Health (t.amount2), Health floored at 1 (this weakens, it never kills outright — use
         // Deal damage or Exile for that). who:'self' always lands (can't dodge your own effect,
         // same as Buff); Ally/Enemy is Evasion-gated, same as the legacy Debuff Attack above.
         case 'debuff': {
           const who = t.who || 'enemy';
+          if(t.sub === 'all' && who === 'enemy'){ liveFoesOf(enemy).forEach(c=>{ forcedTarget = c; try{ runAction(Object.assign({}, t, {sub:'killer', area:true})); } finally{ forcedTarget = null; } }); break; } // SKILLS2 (2026-12-30): every enemy (the old Debuff Attack's 'all')
           const target = resolveGeneralTarget(players, playerId, boardCard, who, t.sub);
           if(!target || !target.card) break;
           const c = target.card;
           if(who!=='self'){
             if(bleedTick(sideOf, playerId, boardCard, stats, events, 'skill')) break; // BLEED1
-            if(!dodgeCheck(c)){ if(recordEvents&&events) events.push({type:'evaded', reason:lastMissReason, side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetSide:sideOf(who==='ally'?playerId:otherId(playerId)), targetDefId:c.defId, targetUid:c.uid}); break; }
+            if(!t.area && !dodgeCheck(c)){ if(recordEvents&&events) events.push({type:'evaded', reason:lastMissReason, side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetSide:sideOf(who==='ally'?playerId:otherId(playerId)), targetDefId:c.defId, targetUid:c.uid}); break; }
           }
           const atkAmt = t.amount||0, hpAmt = t.amount2||0;
           if(atkAmt){ c.atk = Math.max(0, c.atk-atkAmt); c.baseAtk = Math.max(0, c.baseAtk-atkAmt); }
@@ -9350,7 +9376,6 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           if(who!=='self' && c.hp>0){ bleedTick(sideOf, who==='ally'?playerId:otherId(playerId), c, stats, events, 'defend'); runCustomTriggers(players, sideOf, who==='ally'?playerId:otherId(playerId), c, CARD_DEFS[c.defId], 'onAttacked', stats, events); }
           break;
         }
-        case 'buffHealth': if(!(boardCard.hp > 0)) break; /* ENG-OD1 (2026-11-14): as Buff */ boardCard.hp +=(t.amount||0); boardCard.maxHp += (t.amount||0); if(recordEvents && events && t.amount) events.push({type:'namedBuff', side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetDefId:boardCard.defId, targetUid:boardCard.uid, amount:0, amount2:t.amount||0}); break;
         // heal (2026-09-16): restores CURRENT hp up to the existing max — unlike buffHealth,
         // which permanently raises max HP too. Self-only, same convention as buffAttack/
         // buffHealth defaulting to the caster; fires the new heal trigger trio.
@@ -9358,31 +9383,11 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         // every ally (who:'ally', sub:'all' — 'allies').
         case 'shield': {
           const n = (t.amount==='attack') ? boardCard.atk : (t.amount==='health') ? boardCard.hp : Math.max(0, Number(t.amount)||0);
-          const who = t.who === 'allies' ? 'ally' : (t.who || 'self'), sub = t.who === 'allies' ? 'all' : (t.sub || 'random');
-          if(who === 'ally' && sub === 'all') physicalRowOrder(pl).filter(c=> c && !c.gap && c.hp > 0 && c.uid !== boardCard.uid && kinOk(boardCard, c)).forEach(c=> grantShield(playerId, boardCard, c, n, sideOf, events));
-          else { const tg = who === 'self' ? {card:boardCard} : resolveGeneralTarget(players, playerId, boardCard, who === 'enemy' ? 'ally' : who, sub); if(tg && tg.card) grantShield(playerId, boardCard, tg.card, n, sideOf, events); }
+          grantees(players, playerId, boardCard, t.who === 'allies' ? 'ally' : (t.who || 'self'), t.who === 'allies' ? 'all' : (t.sub || 'random')).forEach(c=> grantShield(playerId, boardCard, c, n, sideOf, events));
           break;
         }
-        // Grant Shield (ENG19, 2026-11-02, owner 22:15 #15: "Invent a new (skill) action that increases the shield of <Target(s)> by N. It would
-        // be epic to have a card give +3 Shields all On Play"). One number per target group, any of them together, each priced on its own
-        // (canonical/skill-costs.json grantShield, grantShield.adjacent / .surrounding / .allies):
-        //   amount N       itself
-        //   adjacent N     each ally adjacent to it (owner 11-02: front, behind, left, right: adjacentOf)
-        //   surrounding N  each ally around it, corners too (surroundingOwnOf on a slot board; off one, its row's neighbours)
-        //   allies N       every ally on its side, itself included
-        // A unit gets one group's N at most (the biggest): "allies 3" with "adjacent 2" gives a neighbour 3, not 5.
         // Forage N (ENG25, 2026-11-05, owner 23:35 #6): this unit gathers N Berries (sk2BerryGather: a full basket of 3 heals your most damaged other ally 3).
         case 'forage': { if(boardCard && boardCard.kind !== 'hq' && pl) sk2BerryGather(players, sideOf, pl, boardCard, Math.max(1, Math.round(Number(t.amount) || 1)), stats, events); break; }
-        case 'grantShield': {
-          const want = new Map(), give = (c, n)=>{ if(c && !c.gap && c.hp > 0 && !c.cageOf && n > 0) want.set(c, Math.max(want.get(c) || 0, n)); };
-          const n0 = Math.max(0, Number(t.amount)||0), nA = Math.max(0, Number(t.adjacent)||0), nS = Math.max(0, Number(t.surrounding)||0), nAll = Math.max(0, Number(t.allies)||0);
-          if(boardCard && boardCard.kind !== 'hq'){ if(n0) give(boardCard, n0);
-            if(nA) adjacentOf(pl, boardCard).forEach(c=> give(c, nA));
-            if(nS){ const ring = slotMode && Number.isInteger(boardCard.slot) ? surroundingOwnOf(pl, boardCard) : adjacentOf(pl, boardCard); ring.forEach(c=> { if(c !== boardCard) give(c, nS); }); } }
-          if(nAll && pl) liveRowsOf(pl).forEach(c=> give(c, nAll));
-          want.forEach((n, c)=> grantShield(playerId, boardCard, c, n, sideOf, events));
-          break;
-        }
         // Rebuild castle N (2026-10-17, the Rebuild skill's action form): restore N Health to this card's own castle (its Attack or
         // Health with the amount selector), never above max. Works from any trigger, a hand trigger (On Discard) too.
         case 'rebuild': { const n = (t.amount==='attack') ? (boardCard ? boardCard.atk : 0) : (t.amount==='health') ? (boardCard ? boardCard.hp : 0) : (Number(t.amount)||0);
@@ -9449,11 +9454,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         // it with sub 'beside') gets N Sturdy (takes half) / Mighty (deals double) tokens (SKILLS3-9: add up to 3), never past the skill's x0.5 / x2. Never dodged (as Grant).
         case 'harden': case 'embolden': case 'haste': { // + Haste tokens (SKNEW1, 2026-12-12, TOKSK1: Quick while any remain)
           const fld = t.do === 'harden' ? 'hardened' : t.do === 'haste' ? 'hastened' : 'emboldened', n = numN(t.amount, 1), who = t.who || 'ally', got = [];
-          const give = c=>{ if(!c || c.gap || !(c.hp > 0) || c.cageOf || isStructureCard(c) || got.includes(c)) return; addTokens(c, fld, n); got.push(c); };
-          if(who === 'self') give(boardCard);
-          else if(t.sub === 'all') rowsUnitsOf(pl).forEach(c=>{ if(c && c !== boardCard && kinOk(boardCard, c)) give(c); });
-          else if(t.sub === 'beside') adjacentOf(pl, boardCard).forEach(give);
-          else { const tg = resolveGeneralTarget(players, playerId, boardCard, 'ally', t.sub || 'adjacent'); if(tg) give(tg.card); }
+          grantees(players, playerId, boardCard, who, t.sub || 'adjacent').forEach(c=>{ if(isStructureCard(c)) return; addTokens(c, fld, n); got.push(c); });
           if(recordEvents && events) got.forEach(c=> events.push({type:'statusFx', kind:t.do, side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetSide:mySide, targetDefId:c.defId, targetUid:c.uid, amount:n, total:c[fld]}));
           break;
         }
@@ -9472,18 +9473,14 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         // t[t.skill] holds its value (true for a plain skill; the number for Armor 2 ...), so the price table reads it per skill. Itself, an
         // ally, your Kin, or every ally (sub All); never dodged. A granted On Play / On Spawn does not fire (the unit is already there).
         case 'grant': {
-          const g = eng50GrantOf(t); if(!g) break; const who = t.who || 'ally', got = [];
-          const give = c=>{ if(!c || c.gap || !(c.hp > 0) || c.cageOf || got.includes(c)) return; c.eng27Granted = Object.assign(c.eng27Granted || {}, g); got.push(c); };
-          if(who === 'self') give(boardCard);
-          else if(t.sub === 'all') rowsUnitsOf(pl).forEach(c=>{ if(c && c !== boardCard && kinOk(boardCard, c)) give(c); });
-          else { const tg = resolveGeneralTarget(players, playerId, boardCard, 'ally', t.sub || 'adjacent'); if(tg) give(tg.card); }
-          if(!got.length) break;
+          const g = eng50GrantOf(t); if(!g) break;
+          const got = grantees(players, playerId, boardCard, t.who || 'ally', t.sub || 'adjacent'); if(!got.length) break;
+          got.forEach(c=>{ c.eng27Granted = Object.assign(c.eng27Granted || {}, g); });
           syncPhaseStats(players, sideOf, events);
           if(recordEvents && events) got.forEach(c=> events.push({type:'statusFx', kind:'grant', side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetSide:mySide, targetDefId:c.defId, targetUid:c.uid, skills:Object.keys(g), amount:g[t.skill] === true ? 1 : g[t.skill]}));
           break;
         }
-        case 'pulse': // EN4 (2026-10-23, owner 23:45): Pulse N; the retired Poison Tick reads as it
-        case 'poisonTick': {
+        case 'pulse': { // EN4 (2026-10-23, owner 23:45): Pulse N
           const who = t.who || 'enemy', sub = t.sub || (t.target==='all'?'all':t.target==='random'?'random':'adjacent'), pn = numN(t.amount, SK1_DEF.venomPulse);
           const tpid = who==='enemy' ? otherId(playerId) : playerId;
           applyTargetedStatus(players, sideOf, playerId, boardCard, who, sub, pn, stats, events, mySide, 'poisonPulse', c=>{ sk1PoisonPulse(boardCard, c, pn, mySide, sideOf(tpid), stats, events); });
@@ -9538,39 +9535,6 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           applyTargetedStatus(players, sideOf, playerId, boardCard, who, sub, t.amount||0, stats, events, mySide, 'addWait', c=>{ c.wait = (c.wait||0)+(t.amount||0); });
           break;
         }
-        // buffAlly (2026-09-26, renamed from buffNamedAlly — user: "just buff ally. target has
-        // the options of left, right, & random ally, random enemy"): dropped the old name-text
-        // matching mechanic for a plain positional/random target, same shape as the damage-style
-        // actions' own `target` field. left/right resolve against physicalRowOrder (the same
-        // true left-to-right visual order Guardian's redirectToGuardian above already uses) —
-        // the caster's own immediate neighbor in that order, not a lane-index concept, since the
-        // center slot sits physically between the two flanks rather than belonging to either.
-        // randomAlly/randomEnemy pick any one living card from the respective board. A no-op if
-        // the resolved target doesn't exist (no neighbor there, or an empty board).
-        case 'buffAlly': {
-          const atkAmt = t.amount||0, hpAmt = t.amount2||0;
-          let target = null;
-          if(t.target==='left' || t.target==='right'){
-            const order = physicalRowOrder(pl);
-            const idx = order.findIndex(c=>c.uid===boardCard.uid);
-            if(idx!==-1){
-              const cand = order[t.target==='left' ? idx-1 : idx+1];
-              if(cand && cand.hp>0) target = cand;
-            }
-          } else if(t.target==='randomEnemy'){
-            const pool = [...enemy.row.left, ...enemy.row.center, ...enemy.row.right].filter(c=>c.hp>0);
-            if(pool.length) target = pool[Math.floor(rnd()*pool.length)];
-          } else { // 'randomAlly', and the default when no target was ever set
-            const pool = [...pl.row.left, ...pl.row.center, ...pl.row.right].filter(c=>c.hp>0);
-            if(pool.length) target = pool[Math.floor(rnd()*pool.length)];
-          }
-          if(target){
-            target.atk += atkAmt; target.baseAtk += atkAmt;
-            if(hpAmt){ target.hp += hpAmt; target.maxHp += hpAmt; }
-            if(recordEvents && events) events.push({type:'namedBuff', side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetDefId:target.defId, targetUid:target.uid, amount:atkAmt, amount2:hpAmt});
-          }
-          break;
-        }
         case 'reduceWaitOfSpawned': { if(extra && extra.spawnedCard && extra.spawnedCard.wait>0){ extra.spawnedCard.wait = Math.max(0, extra.spawnedCard.wait-(t.amount||1)); } break; }
         // FIXED 2026-09-21 ("Spawning: Cards should look like they jump out of the spawner"):
         // this custom-trigger spawn (used by e.g. "On Round Start: Spawn 2 Maggots" style cards
@@ -9602,7 +9566,6 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           newCards.forEach(nc=> fireSpawnFamilyTriggers(players, sideOf, playerId, nc, stats, events, 'spawned'));
           break;
         }
-        case 'exileSelf': /* handled by caller for onDeath hook */ break;
         // Exile (2026-09-30, generalizes exileSelf — see the ACTION_DEFS comment in arena_app.js
         // for the "why does it assume itself" backstory). who:'self' is unchanged — it only ever
         // works paired with On Death and is handled entirely by the caller above, same as
@@ -9709,7 +9672,10 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       targetExclude = reps > 1 ? new Set() : null;
       // who:'kin' (2026-10-18): runs as who:'ally' with the pool narrowed to this unit's Kin (see kinSrc above resolveGeneralTarget).
       const kinT = t.who === 'kin', kinPrev = kinSrc; kinSrc = kinT ? boardCard : null;
-      try{ for(let k=0; k<reps; k++) runAction(t.who==='any' ? Object.assign({}, t, {who: anySide(players, playerId, boardCard)}) : kinT ? Object.assign({}, t, {who:'ally'}) : t); }
+      // SKILLS2 (2026-12-30, owner C-6: "Flurry of Arrows 2 (x5)"): t.times N on an arrow, a missile or plain damage: the same hit N times, each aimed, dodged and
+      // met by Armor alone; it stops when the unit falls. No swing: On Strike does not fire.
+      const flurry = FLURRY_ACTS.includes(t.do) ? flurryN(t.times) : 1;
+      try{ for(let k=0; k<reps * flurry; k++){ if(k && flurry > 1 && !(boardCard && boardCard.hp > 0)) break; runAction(t.who==='any' ? Object.assign({}, t, {who: anySide(players, playerId, boardCard)}) : kinT ? Object.assign({}, t, {who:'ally'}) : t); } }
       finally{ targetExclude = null; kinSrc = kinPrev; }
       healNoop(); // 2026-10-19 (package HN)
     });
@@ -10752,10 +10718,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           const n = Number(def.effects.satiety)||0; c.maxHp += n; c.hp += n;
           if(recordEvents && events) events.push({type:'statusFx', kind:'satiety', side:sideOf(pl.id), attDefId:c.defId, attUid:c.uid, amount:n});
         }
-        runCustomTriggers(players, sideOf, pl.id, c, def, 'onRoundStart', stats, events);
-        // Per Turn (2026-09-16, refined same day per explicit follow-up: "Per Turn should only
-        // activate while the unit is ready"): unlike On Round Start (which fires for every card
-        // still on the board, wait or no wait), Per Turn only fires while this card is Ready —
+        // Every Turn (2026-09-16, refined same day per explicit follow-up: "Per Turn should only
+        // activate while the unit is ready"; SKILLS2, 2026-12-30: On Round Start was the same moment and is it now) only fires while this card is Ready —
         // c.wait===0, the exact same meaning "Ready" already has for the pre-existing On Ready
         // hook above. A card still charging up its Wait, or one currently Frozen/Asleep/
         // Paralyzed/Stunned (all of which also force wait back up or skip the round in
@@ -10924,9 +10888,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   var bxTrigMemo = null; // (var, made on first use: trigsOf may run before this line does)
   function bxTrigs(e, list){
     if(!e || !e.archer || Number(e.archer) < 0) return list;
-    if(!bxTrigMemo) bxTrigMemo = new WeakMap(); const m = bxTrigMemo.get(e); if(m && m.src === list && m.n === e.archer) return m.out;
-    const out = list.concat([{on:'onAction', do:'arrow', amount:numN(e.archer, 1), keyword:'archer'}]);
-    bxTrigMemo.set(e, {src:list, n:e.archer, out}); return out;
+    if(!bxTrigMemo) bxTrigMemo = new WeakMap(); const m = bxTrigMemo.get(e), n = e.archer + 'x' + flurryN(e.arrowCount); if(m && m.src === list && m.n === n) return m.out;
+    const out = list.concat([{on:'onAction', do:'arrow', amount:numN(e.archer, 1), times:flurryN(e.arrowCount), keyword:'archer'}]); // SKILLS2 (2026-12-30): + Flurry (the Archer's arrow count)
+    bxTrigMemo.set(e, {src:list, n, out}); return out;
   }
   var bxBook = null; // the acting archer's kill-credit book (its arrow's kills are its kills, as a swing's are)
   function bxArrowShot(players, sideOf, pid, c, n, stats, events, how, bramble, tip){
@@ -11739,7 +11703,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       // move to graveyard (unless a custom onDeath trigger exiles it instead, OR this card
       // already used its one Revive and is dying with a Removal Counter attached — that
       // second death is permanent and skips the graveyard entirely)
-      const hasExileOnDeath = cdef.effects && Array.isArray(cdef.effects.triggers) && cdef.effects.triggers.some(t=>t.on==='onDeath' && (t.do==='exileSelf' || (t.do==='exile' && (!t.who || t.who==='self'))));
+      const hasExileOnDeath = cdef.effects && Array.isArray(cdef.effects.triggers) && cdef.effects.triggers.some(t=>t.on==='onDeath' && t.do==='exile' && (!t.who || t.who==='self'));
       // card.forceExileZone (2026-09-30): set by the new instant "Exile [ally/enemy]" action just
       // above — a live removal tagged to land in the Removal Zone instead of the graveyard, same
       // decision this card's own On-Death-exile would make, just triggered by someone else's turn.
@@ -12410,7 +12374,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   }
   function resolveCombatInner(players, sideOf, stats, events, firstAttackerSide){
     curInitiative = firstAttackerSide || 2; // On Turn Start's 'yours'/'opponent's' = who strikes first this round
-    inspPassNo += 1; inspMover = null; // INSPIRE2 (2026-11-26): this pass's moves (inspSpendPass after the order)
+    inspMover = null; inspArea = false; // INSPIRE2 (2026-11-26); SKILLS2
     // Ordering (2026-09-16, per explicit request: "Poison should happen first") — Poison now
     // ticks BEFORE any round-start trigger (Renewal cleanse, Regeneration, On Round Start, Per
     // Turn). Previously Renewal ran first and could cleanse a stack away before it ever dealt
@@ -12851,10 +12815,10 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           if(recordEvents && events) events.push({type:'evaded', reason:lastMissReason, side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetSide:sideOf(a.enemyId), targetDefId:side.defId, targetUid:side.uid, sweep:true});
           return;
         }
-        const r2 = damageCard(side, sweepN + (a.att.inspired||0), dmgType, null); // + its Inspiration (2026-11-26, INSPIRE2)
+        const r2 = damageCard(side, sweepN, dmgType, null); // SKILLS2 (2026-12-30, C-5): a side hit carries no Inspiration (it did since INSPIRE2)
         aStat.dealt += r2.dmg;
         ensureStat(stats, sideOf(a.enemyId), side.defId).taken += r2.dmg;
-        inspMark(a.att); if(recordEvents && events) events.push({type:'hit', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetSide:sideOf(a.enemyId), targetDefId:side.defId, targetUid:side.uid, mods:dnModsFor(side.uid), dmg:r2.dmg, dmgType, armorBlocked:r2.armorBlocked, armorSoaked:r2.armorSoaked||0, sweep:true, sweepDir:dir});
+        if(recordEvents && events) events.push({type:'hit', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetSide:sideOf(a.enemyId), targetDefId:side.defId, targetUid:side.uid, mods:dnModsFor(side.uid), dmg:r2.dmg, dmgType, armorBlocked:r2.armorBlocked, armorSoaked:r2.armorSoaked||0, sweep:true, sweepDir:dir});
         maybeBreakChain(players, sideOf, a.enemyId, side, stats, events, {kind:'damage', amount:r2.dmg + (r2.armorSoaked||0)}); // ENG-RC1: before Armor
         // ENG9 (2026-10-26, owner EN7-3: "Cleave and related DOES spread the status."): a side hit that got through carries the unit's own
         // Poison N and Bleed N (with Greater Poison, Hemorrhage and Venom Master, as its swing gives them). Was EN7: an area, no statuses.
@@ -12966,7 +12930,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         const swingAmt0 = ((mainHalf ? halfAtk(atkThisRound) : atkThisRound) + backstabBonus + laneBonus + diveBonus /* Dive N (EQ2) */) * (tallGrassStab ? 2 : 1); // a half line (2026-10-17)
         const swingAmt = rowHalf(bloodlustHalves(a.att, defCard) ? swingAmt0 / 2 : swingAmt0); // Bloodlust (2026-10-17): half on Structures; a row swing: half (2026-10-19, TS); exact (2026-10-22, FX2)
         const {dmg, armorBlocked, armorSoaked, rendBypass, kingSlayerBonus, elementalConvert, elementalAmount, exposedCrit} = damageCard(defCard, swingAmt, dmgType, a.att);
-        swingLanded = true;
+        swingLanded = true; a.struck = defCard; // SKILLS2: On Strike's subject
         aStat.dealt += dmg;
         ensureStat(stats, sideOf(a.enemyId), defCard.defId).taken += dmg;
         if(rowSwing) rowStrikeTally += dmg; // reserveVolley's total (2026-10-19, TS)
@@ -13228,6 +13192,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         inspMark(a.att); if(recordEvents && events) events.push(rowEv(fkTag({type:'hitHQ', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetSide:sideOf(a.enemyId), dmg, crit:critLanded, siege:siegeBonus>0, bulwark:Math.min(bulwarkBlocked, atkThisRound+siegeBonus), festerBonus, ruptureBonus, shielded: (rowSwing && dmg < castleAmt) || undefined})));
         fireHitLands(a.att, null, mySide, sideOf(a.enemyId), players[a.enemyId], aStat, stats, events); // Fire on hit, at the castle (2026-10-16)
         if(dmg > 0 && attDef.effects && attDef.effects.skitter) eng23SkitterMark(a.att, a.attId, sideOf, events); // ENG27 (2026-11-06, owner ENG23-2 b: "yes hitting a bramble counts")
+        s2BrambleHurt(players, sideOf, a.enemyId, a.att, dmg, stats, events); // SKILLS2 (2026-12-30): On Breakthrough
         { const th = players[a.enemyId].castleThorns; if(th > 0 && dmg > 0 && a.att.hp > 0){ const td = damageCardFlat(a.att, th, 'thorns'); aStat.taken = (aStat.taken||0) + td;
           if(recordEvents && events) events.push({type:'statusFx', kind:'castleThorns', side:sideOf(a.enemyId), targetSide:mySide, targetDefId:a.att.defId, targetUid:a.att.uid, amount:td}); } }
         if(attDef.effects && attDef.effects.sap && dmg>0 && a.att.hp > 0 /* DEATH0 */){
@@ -13249,7 +13214,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
             if(extraHitBlind(c)){ if(recordEvents && events) events.push({type:'blindMiss', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetKind:'sweep', targetUid:c.uid, sweepDir:'wide', sweepWide:true}); return; }
             if(!combatHitLands(a.att, c, true)){ if(recordEvents && events) events.push(tag({type:'evaded', reason:lastMissReason, side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetSide:tSide, targetDefId:c.defId, targetUid:c.uid})); return; }
             const r2 = damageCard(c, swN, dmgType, null); aStat.dealt += r2.dmg; ensureStat(stats, tSide, c.defId).taken += r2.dmg;
-            inspMark(a.att); if(recordEvents && events) events.push(tag({type:'hit', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetSide:tSide, targetDefId:c.defId, targetUid:c.uid, mods:dnModsFor(c.uid), dmg:r2.dmg, dmgType, armorBlocked:r2.armorBlocked, armorSoaked:r2.armorSoaked||0}));
+            if(recordEvents && events) events.push(tag({type:'hit', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetSide:tSide, targetDefId:c.defId, targetUid:c.uid, mods:dnModsFor(c.uid), dmg:r2.dmg, dmgType, armorBlocked:r2.armorBlocked, armorSoaked:r2.armorSoaked||0}));
             maybeBreakChain(players, sideOf, a.enemyId, c, stats, events, {kind:'damage', amount:r2.dmg + (r2.armorSoaked||0)});
             eng34MeleeHit(players, sideOf, otherId(a.enemyId), a.att, c, r2.dmg, events, killCredit, 'sweep', null, {stats, elemental: r2.elementalAmount > 0});
             if(!killCredit[c.uid]) killCredit[c.uid] = new Set(); killCredit[c.uid].add(statKey(mySide, a.att.defId)); }); } }
@@ -13289,8 +13254,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(boomMiss && recordEvents && events) events.push({type:'boomerangThrow', miss:true, side:mySide, uid:a.att.uid, defId:a.att.defId, targetSide:sideOf(a.enemyId), targetUid: target && target.kind === 'card' && target.card ? target.card.uid : undefined, castle: target && target.kind === 'hq' ? true : undefined});
       }
       // ENG21 (2026-11-03, owner 20:28: "Once unit attacks and hits something, the inspiring tokens are expended"): spent only by a swing
-      // that landed a hit; a miss, a dodge or no target keeps them. 2026-11-26 (INSPIRE2): spent as the pass ends (inspSpendPass), so
-      // Twin Strike's second swing and its arrows keep the bonus.
+      // that landed a hit; a miss, a dodge or no target keeps them. SKILLS2 (2026-12-30, C-5): by the first hit that lands (inspMark).
       sk2AfterSwing(players, sideOf, a, stats, events); // Package SK2 (2026-10-19): Pickpocket, Sabotage, Arson on what the swing hit
       // Recoil N (2026-10-12, user: "New passive skill: Recoil N: On attack, deal N damage to itself").
       if(attDef.effects && Number(attDef.effects.recoil) > 0 && a.att.hp > 0){
@@ -13370,7 +13334,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       // could die after the castle fell, unseen (the replay stops at the fall), and vanish when the board re-rendered.
       pending = (p1.hq.hp<=0 || p2.hq.hp<=0) ? null : (frenziedAgain ? a : pickNextAttacker());
     }
-    inspSpendPass(players, sideOf, events); // INSPIRE2 (2026-11-26): the moves that landed a hit spend the Inspiration they used
+    inspSpendPass(players, sideOf, events); // the Inspiration this pass's hits spent
     // Banana and Durian (2026-10-14, user: "every turn, at speed -1 (slower than everyone else) ... (They still do their normal
     // action)"): after the whole swing order.
     if(!passOnlyUid && p1.hq.hp > 0 && p2.hq.hp > 0) snackTime(players, sideOf, stats, events, firstAttackerSide);
@@ -13416,6 +13380,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   }
   // Fire one of this card's own trigger hooks by hand (On Round Start, On Turn Start, On Death, On Attacked...).
   function debugFireTrigger(players, sideOf, uid, hook, stats, events){
+    hook = (SKILL_PARAMS_LIB && SKILL_PARAMS_LIB.ON_OLD[hook]) || hook; // SKILLS2 (2026-12-30): an old name fires its survivor
     const f = findBoardCard(players, uid); if(!f) return false;
     runCustomTriggers(players, sideOf, f.pid, f.card, CARD_DEFS[f.card.defId], hook, stats, events);
     removeDeadCards(players, sideOf, {}, stats, events);

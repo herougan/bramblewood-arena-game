@@ -851,7 +851,7 @@
           "on": "perTurn",
           "count": 1,
           "defId": "ant-scout",
-          "turnOf": "self"
+          "every": 2
         }
       ]
     },
@@ -18882,7 +18882,8 @@
       "triggers": [
         {
           "on": "onDeath",
-          "do": "exileSelf"
+          "do": "exile",
+          "who": "self"
         }
       ]
     },
@@ -18933,7 +18934,8 @@
       "triggers": [
         {
           "on": "onDeath",
-          "do": "exileSelf"
+          "do": "exile",
+          "who": "self"
         }
       ]
     },
@@ -18981,7 +18983,8 @@
       "triggers": [
         {
           "on": "onDeath",
-          "do": "exileSelf"
+          "do": "exile",
+          "who": "self"
         }
       ]
     },
@@ -25149,7 +25152,8 @@
       "triggers": [
         {
           "on": "onDeath",
-          "do": "exileSelf"
+          "do": "exile",
+          "who": "self"
         }
       ]
     },
@@ -26308,8 +26312,10 @@
       "triggers": [
         {
           "on": "onSpawn",
-          "do": "grantShield",
-          "allies": 3
+          "do": "shield",
+          "who": "ally",
+          "sub": "all",
+          "amount": 3
         }
       ]
     },
@@ -29867,7 +29873,7 @@
     "effects": {
       "triggers": [
         {
-          "on": "onRoundStart",
+          "on": "perTurn",
           "do": "debuff",
           "amount": 1,
           "who": "enemy",
@@ -37801,8 +37807,10 @@
       "triggers": [
         {
           "on": "onSpawn",
-          "do": "grantShield",
-          "allies": 2
+          "do": "shield",
+          "who": "ally",
+          "sub": "all",
+          "amount": 2
         }
       ]
     },
@@ -52168,7 +52176,7 @@
       "guardian": true,
       "triggers": [
         {
-          "on": "onRoundStart",
+          "on": "perTurn",
           "do": "buff",
           "amount2": 1,
           "who": "self"
@@ -53620,8 +53628,10 @@
       "triggers": [
         {
           "on": "onSpawn",
-          "do": "grantShield",
-          "allies": 3
+          "do": "shield",
+          "who": "ally",
+          "sub": "all",
+          "amount": 3
         }
       ]
     },
@@ -54158,8 +54168,10 @@
       "triggers": [
         {
           "on": "onReady",
-          "do": "buffAll",
-          "amount": 1
+          "do": "buff",
+          "amount": 1,
+          "who": "ally",
+          "sub": "all"
         }
       ]
     },
@@ -56597,8 +56609,10 @@
       "triggers": [
         {
           "on": "onSpawn",
-          "do": "grantShield",
-          "adjacent": 2
+          "do": "shield",
+          "who": "ally",
+          "sub": "beside",
+          "amount": 2
         }
       ]
     },

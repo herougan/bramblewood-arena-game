@@ -7,8 +7,8 @@
 // this file) both call SkillCosts.make(table). Node: require('./skill_costs.js'); browser: window.SkillCosts.
 //   keyword skill   scale fixed: value; scale n: value × max(1, its number) (a payment saved as true counts payDefault);
 //                   scale half: value × (1 + floor(N/2) for N > 1) — the old default rule for skills with no set cost.
-//   trigger entry   {on, do, ...} in effects.triggers: trigger weight × action value. Weight: the trigger's value, × turnOfOne
-//                   for an On Turn Start limited to one side's turns, at most onceCap with `once` (not for On Spawn / Death / Ready, which fire once anyway). Action value: Σ over the
+//   trigger entry   {on, do, ...} in effects.triggers: trigger weight × action value. Weight: the trigger's value, × every2
+//                   for Every 2nd Turn, at most onceCap with `once` (not for On Spawn / Death / Ready, which fire once anyway). Action value: Σ over the
 //                   action's entries (damage, buff + buff.amount2, …) of value × its `per` field (missing: 1, or 0 when a sibling
 //                   field is set), × min(8, targets), × subAll for sub 'all'. Exile on Self = Exile self.
 //   shorthand       a keyword that is a trigger and an action: Bounty N = Bounty weight × Gain × N.
@@ -28,6 +28,13 @@
   else root.SkillCosts = factory(root.BramblewoodBudget, typeof SC_OBTAIN_MAPS !== 'undefined' ? SC_OBTAIN_MAPS : (root.SC_OBTAIN_MAPS || {})); })(typeof self !== 'undefined' ? self : this, function(BB, OBTAIN){
   'use strict';
   const LADDER = BB.LADDER;
+  // SKILLS2 (2026-12-30): Shield and stats to a whole group are the actions shield / buff with a sub now; their measured prices keep their own rows
+  // (grantShield.allies / .adjacent / .surrounding, buffAll), read by the old shape
+  const SHIELD_ROW = {all: 'allies', beside: 'adjacent', around: 'surrounding'};
+  function groupPriced(t){ if(!t || t.who !== 'ally') return t;
+    if(t.do === 'shield' && SHIELD_ROW[t.sub]) return {on: t.on, do: 'grantShield', [SHIELD_ROW[t.sub]]: t.amount, once: t.once};
+    if(t.do === 'buff' && t.sub === 'all') return Object.assign({}, t, {do: 'buffAll', sub: undefined});
+    return t; }
   const r2 = v=> Math.round(v * 100) / 100;
   const COWER_ARMOR_UPTIME = 0.4; // Cower N's Armor (2026-10-31, package ENG15): see skillCost
   const ONE_SHOT = ['onSpawn', 'onDeath', 'onReady']; // 2026-10-19 (package TC): triggers that fire at most once anyway; `once` changes nothing
@@ -73,7 +80,7 @@
     }
     // One action's value for a trigger entry t (or a shorthand's number). Returns {value, missing}.
     function actionValue(t, card){
-      let id = ALIAS[t.do] || t.do; if(id === 'exile' && (!t.who || t.who === 'self')) id = 'exileSelf';
+      t = groupPriced(t); let id = ALIAS[t.do] || t.do; if(id === 'exile' && (!t.who || t.who === 'self')) id = 'exileSelf';
       const list = actEntries[id]; if(!list) return {value:1, missing:'action:' + t.do};
       const fields = list.map(a=> a.per).filter(Boolean), has = f=> t[f] != null && t[f] !== '';
       let v = 0;
@@ -83,6 +90,7 @@
       if(t.who && t.who !== 'self' && t.sub !== 'all' && (t.targets | 0) > 1) v *= Math.min(8, t.targets | 0);
       if(id === 'spawnCard' && t.defId) v *= tokenGrowth(t.defId, card && card.formLevel); // LVL11 (2026-11-19): the token at the card's level
       if(t.sub === 'all') v *= mod('subAll', 2);
+      if(['arrow', 'missile', 'damage'].includes(id) && t.times > 1) v *= Math.min(8, t.times | 0); // SKILLS2 (2026-12-30): Flurry, the hit N times
       if(t.everyone) v *= mod('everyone', 1); // 2026-11-22 (package SKMPRICE, SKM4-1 b): a trigger that hits everyone, its own side too (Granite Ox Golem's Stun reads -0.78): x the table's 'everyone' modifier
       // EN6 (2026-10-24): – bramble on Arrow, Missile and Deal damage (one opponent): x the table's 'bramble' modifier (bramblewood-budget.js EN6_BRAMBLE_MULT)
       if(t.bramble && (BB.EN6_BRAMBLE_ACTIONS || []).includes(id) && t.sub !== 'all') v *= mod('bramble', BB.EN6_BRAMBLE_MULT || 0.9);
@@ -106,7 +114,7 @@
     function triggerWeight(t){
       const e = TR[t.on]; if(!e) return {w:1, missing:'trigger:' + t.on};
       let w = +e.value || 0;
-      if(t.on === 'perTurn' && t.turnOf && t.turnOf !== 'both') w *= mod('turnOfOne', 0.5);
+      if(t.on === 'perTurn' && t.every > 1) w *= t.every == 2 ? mod('every2', 0.5) : 1 / t.every; // SKILLS2 (2026-12-30): every 2nd / 3rd turn (was: one side's turns)
       // 2026-10-19 (package TC): onceCap is 0.66 since the measured worth was applied (below On Spawn's 1), so `once` on a trigger
       // that fires once anyway (On Spawn, On Death, On Ready) would have made the same card cheaper; it only caps repeating triggers.
       if(t.once && !ONE_SHOT.includes(t.on)) w = Math.min(w, mod('onceCap', 1));
@@ -115,7 +123,7 @@
     // SKILL2 (2026-10-31): table.pairs["on>do"].mult, a measured trigger-and-action pair's own factor (its worth / weight x action), so a pair
     // re-priced from its measure moves no other pair sharing its trigger or its action
     const PAIRS = table.pairs || {};
-    function pairMult(t){ const p = PAIRS[t.on + '>' + (ALIAS[t.do] || t.do)]; return p && typeof p.mult === 'number' ? p.mult : 1; }
+    function pairMult(t){ t = groupPriced(t); const p = PAIRS[t.on + '>' + (ALIAS[t.do] || t.do)]; return p && typeof p.mult === 'number' ? p.mult : 1; }
     function triggerCost(t, card){ const a = triggerWeight(t), b = actionValue(t, card), pm = pairMult(t);
       return {cost:r2(a.w * b.value * pm), weight:r2(a.w * pm), value:r2(b.value), missing:[a.missing, b.missing].filter(Boolean)}; }
     // S of a card's effects: {S, parts:[[kind, id, cost, detail]], missing:[ids with no entry]}.
@@ -130,6 +138,9 @@
       const lm = BB.lumberHomeMult && card && card.id ? BB.lumberHomeMult(LH[String(card.id).split('@')[0]]) : 1;
       Object.entries(effects || {}).forEach(([k, v])=>{
         if(k === 'triggers'){ (Array.isArray(v) ? v : []).forEach(t=>{ if(!t) return; const c = triggerCost(t, card); missing.push(...c.missing); const lg = BB.lumberGainS ? BB.lumberGainS(skillCost('onReadyGold', 1), t) : null /* BAL12 (2026-11-02): priced from On Ready +1 Lumber */, c0 = lg != null ? lg : c.cost; const x = lm !== 1 && BB.isLumberTrigger && BB.isLumberTrigger(t) ? r2(c0 * lm) : c0; S += x; parts.push(['trigger', t.on + ' → ' + t.do, x, (lg != null ? 'onReadyGold x ' + (Math.max(1, +t.amount || 1)) + '^' + BB.LUMBER_GAIN_POW : c.weight + ' × ' + c.value) + (x !== c0 ? ' x' + lm + ' at home (BAL12)' : '')]); }); return; }
+        // SKILLS2 (2026-12-30, owner C-6): Flurry of Arrows N (x K) = its arrow's price K times (was a flat 6 / 12 whatever the arrow)
+        if(k === 'arrowCount'){ const one = effects.arrow != null ? {arrow: effects.arrow} : effects.archer != null ? {archer: effects.archer} : null, c = one ? r2(cardS(one, null).S * (Math.min(8, Math.max(1, Math.round(+v || 1))) - 1)) : 0;
+          S += c; parts.push(['skill', k, c, 'its arrow, once more each']); return; }
         // HASTENUI (2026-12-09): Carrion {action} (carrionDo, ENGSK1208) runs its action On Any Death instead of the heal: On Any Death's weight x the
         // action's value (triggerCost) x its measured pair factor, else a measured shorthand's on the same trigger and action (Harbinger's for Empower,
         // so Carrion {Empower self +N/+N} = Harbinger N, the same play); the plain carrion flag beside the braces costs nothing.

@@ -8206,8 +8206,8 @@
    "measuredAt": "2026-11-20T18:18:08.136Z",
    "seconds": 19
   },
-  "global|T:perTurn>spawnCard {\"do\":\"spawnCard\",\"on\":\"perTurn\",\"count\":1,\"defId\":\"ant-scout\",\"turnOf\":\"self\"}": {
-   "key": "T:perTurn>spawnCard {\"do\":\"spawnCard\",\"on\":\"perTurn\",\"count\":1,\"defId\":\"ant-scout\",\"turnOf\":\"self\"}",
+  "global|T:perTurn>spawnCard {\"do\":\"spawnCard\",\"on\":\"perTurn\",\"count\":1,\"defId\":\"ant-scout\",\"every\":2}": {
+   "key": "T:perTurn>spawnCard {\"do\":\"spawnCard\",\"on\":\"perTurn\",\"count\":1,\"defId\":\"ant-scout\",\"every\":2}",
    "ctx": "global",
    "bramble": 15,
    "id": "perTurn>spawnCard",
@@ -21100,8 +21100,8 @@
    "measuredAt": "2026-11-02T18:50:21.511Z",
    "seconds": 28
   },
-  "global|T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"amount\":2}": {
-   "key": "T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"amount\":2}",
+  "global|T:onSpawn>shield {\"on\":\"onSpawn\",\"do\":\"shield\",\"amount\":2,\"who\":\"self\"}": {
+   "key": "T:onSpawn>shield {\"on\":\"onSpawn\",\"do\":\"shield\",\"amount\":2,\"who\":\"self\"}",
    "ctx": "global",
    "bramble": 15,
    "id": "onSpawn>grantShield",
@@ -21353,8 +21353,8 @@
    "measuredAt": "2026-11-02T20:29:40.050Z",
    "seconds": 26
   },
-  "global|T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"allies\":3}": {
-   "key": "T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"allies\":3}",
+  "global|T:onSpawn>shield {\"on\":\"onSpawn\",\"do\":\"shield\",\"who\":\"ally\",\"sub\":\"all\",\"amount\":3}": {
+   "key": "T:onSpawn>shield {\"on\":\"onSpawn\",\"do\":\"shield\",\"who\":\"ally\",\"sub\":\"all\",\"amount\":3}",
    "ctx": "global",
    "bramble": 15,
    "id": "onSpawn>grantShield",
@@ -247012,8 +247012,8 @@
    "measuredAt": "2026-12-23T19:27:14.040Z",
    "seconds": 107
   },
-  "global|T:onReady>buffAll {\"on\":\"onReady\",\"do\":\"buffAll\",\"amount\":1}": {
-   "key": "T:onReady>buffAll {\"on\":\"onReady\",\"do\":\"buffAll\",\"amount\":1}",
+  "global|T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"amount\":1,\"who\":\"ally\",\"sub\":\"all\"}": {
+   "key": "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"amount\":1,\"who\":\"ally\",\"sub\":\"all\"}",
    "ctx": "global",
    "bramble": 15,
    "id": "onReady>buffAll",
@@ -247450,8 +247450,8 @@
    "measuredAt": "2026-12-23T14:23:35.981Z",
    "seconds": 41
   },
-  "global|T:onRoundStart>buff {\"on\":\"onRoundStart\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}": {
-   "key": "T:onRoundStart>buff {\"on\":\"onRoundStart\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}",
+  "global|T:perTurn>buff {\"on\":\"perTurn\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}": {
+   "key": "T:perTurn>buff {\"on\":\"perTurn\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}",
    "ctx": "global",
    "bramble": 15,
    "id": "onRoundStart>buff",
@@ -247537,8 +247537,8 @@
    "measuredAt": "2026-12-23T14:24:17.064Z",
    "seconds": 41
   },
-  "global|T:onRoundStart>debuff {\"on\":\"onRoundStart\",\"do\":\"debuff\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"adjacent\"}": {
-   "key": "T:onRoundStart>debuff {\"on\":\"onRoundStart\",\"do\":\"debuff\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+  "global|T:perTurn>debuff {\"on\":\"perTurn\",\"do\":\"debuff\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"adjacent\"}": {
+   "key": "T:perTurn>debuff {\"on\":\"perTurn\",\"do\":\"debuff\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
    "ctx": "global",
    "bramble": 15,
    "id": "onRoundStart>debuff",
@@ -247889,8 +247889,8 @@
    "measuredAt": "2026-12-23T14:38:36.820Z",
    "seconds": 43
   },
-  "global|T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"adjacent\":2}": {
-   "key": "T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"adjacent\":2}",
+  "global|T:onSpawn>shield {\"on\":\"onSpawn\",\"do\":\"shield\",\"who\":\"ally\",\"sub\":\"beside\",\"amount\":2}": {
+   "key": "T:onSpawn>shield {\"on\":\"onSpawn\",\"do\":\"shield\",\"who\":\"ally\",\"sub\":\"beside\",\"amount\":2}",
    "ctx": "global",
    "bramble": 15,
    "id": "onSpawn>grantShield",
@@ -247975,8 +247975,8 @@
    "measuredAt": "2026-12-23T17:40:25.450Z",
    "seconds": 73
   },
-  "global|T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"allies\":2}": {
-   "key": "T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"allies\":2}",
+  "global|T:onSpawn>shield {\"on\":\"onSpawn\",\"do\":\"shield\",\"who\":\"ally\",\"sub\":\"all\",\"amount\":2}": {
+   "key": "T:onSpawn>shield {\"on\":\"onSpawn\",\"do\":\"shield\",\"who\":\"ally\",\"sub\":\"all\",\"amount\":2}",
    "ctx": "global",
    "bramble": 15,
    "id": "onSpawn>grantShield",

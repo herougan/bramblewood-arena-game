@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// On Turn Start (perTurn) whose-turn parameter (2026-10-10): both = every round; self = rounds the owner strikes
-// first; enemy = rounds the opponent strikes first.
+// Every Turn (perTurn). 2026-12-30 (SKILLS2, owner item 23: both sides act at the same time, so no "your turn"): the old whose-turn parameter
+// (turnOf self / enemy: every other round) reads as every 2nd turn.
 'use strict';
 const H = require('./lib/harness.js');
 const E = H.Engine;
@@ -14,7 +14,7 @@ const defs = Object.assign({}, H.loadCardDefs(), {'ts-both': mk(), 'ts-self': mk
   e.debugSpawnCard(P, so, 1, 'ts-'+k, 'right', {}, []);
   const got = [];
   [1,2,1,2].forEach(first=>{ const l0 = P[1].lumber||0; e.resolveCombat(P, so, {}, [], first); got.push((P[1].lumber||0) - l0); });
-  const want = {both:'1,1,1,1', self:'1,0,1,0', enemy:'0,1,0,1'}[k];
+  const want = {both:'1,1,1,1', self:'0,1,0,1', enemy:'0,1,0,1'}[k];
   ok(got.join(',') === want, `${k}: lumber per round ${got.join(',')} (want ${want})`);
 });
 console.log(`turn-start: ${fail} failure(s)`); process.exit(fail ? 1 : 0);

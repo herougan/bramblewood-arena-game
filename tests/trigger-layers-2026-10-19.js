@@ -70,7 +70,7 @@ ok(E.TRIGGER_LAYER_CAP === 5, 'TRIGGER_LAYER_CAP is 5 (' + E.TRIGGER_LAYER_CAP +
 // ---- 1b. the same chain started from inside a trigger begins one layer deeper (T4 is the last to arrive)
 { const {e, P} = mk(); const ev = [];
   for(let k = 1; k <= 7; k++) spawn(e, P, 1, 'tl-w' + k, ev);
-  defs['tl-start'] = U('tl-start', {triggers:[{on:'onRoundStart', do:'spawnCard', defId:'tl-t0', count:1}]});
+  defs['tl-start'] = U('tl-start', {triggers:[{on:'perTurn' /* 2026-12-30 (SKILLS2): On Round Start is Every Turn */, do:'spawnCard', defId:'tl-t0', count:1}]});
   // a trigger spawn is "spawned", not "played", so W1 (On Ally Played) would not see it: point W1 at On Ally Spawn for this run
   defs['tl-w1'].effects.triggers[0].on = 'onAllySpawn';
   const s = spawn(e, P, 1, 'tl-start', ev);

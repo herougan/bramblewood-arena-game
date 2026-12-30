@@ -62,11 +62,37 @@
     if(!has(v, 'v')) out[k] = true; else if(v.v !== null) out[k] = v.v;
     const ps = FAM[k].params; Object.keys(ps).forEach(f=>{ if(has(v, f)) out[ps[f]] = v[f]; });
   }
-  function needsExpand(e){ if(!plainObj(e)) return false; for(const k in e){ if(isFused(k, e[k])) return true; } return false; }
+  // SKILLS2 (2026-12-30, owner items 23, 24): the one table of old trigger and action keys (docs/design/skills2-2026-12-30.md). An old card
+  // (a live cloud row, a save) reads as its survivor wherever effects are expanded; canonical/cards.json carries the survivors. A rule may
+  // give several triggers (Grant Shield's groups). An old key with no survivor (onExile, onAllyReady ...) still fires and is only off the editor.
+  const ON_OLD = {onHit: 'onAttack', onRoundStart: 'perTurn', onKillCreature: 'onKill'};
+  const gains = resource=> ()=> ({do: 'gain', resource});
+  const DO_OLD = {
+    gainGold: gains('lumber'), gainLumber: gains('lumber'), gainStone: gains('stone'), gainGrace: gains('grace'), gainDevilry: gains('devilry'),
+    buffAttack: ()=> ({do: 'buff', who: 'self'}), buffHealth: t=> ({do: 'buff', who: 'self', amount: undefined, amount2: t.amount}),
+    buffAlly: t=> ({do: 'buff', who: t.target === 'randomEnemy' ? 'enemy' : 'ally', sub: /^(left|right)$/.test(t.target) ? 'adjacent' : 'random', target: undefined}),
+    buffAll: ()=> ({do: 'buff', who: 'ally', sub: 'all'}),
+    debuffAttack: t=> ({do: 'debuff', who: 'enemy', sub: t.target === 'all' ? 'all' : 'adjacent', target: undefined}),
+    exileSelf: ()=> ({do: 'exile', who: 'self'}), poisonTick: ()=> ({do: 'pulse'}),
+    grantShield: t=> [['amount', 'self'], ['adjacent', 'ally', 'beside'], ['surrounding', 'ally', 'around'], ['allies', 'ally', 'all']].filter(g=> Number(t[g[0]]) > 0)
+      .map(([f, who, sub])=> ({do: 'shield', who, sub, amount: Number(t[f]), adjacent: undefined, surrounding: undefined, allies: undefined}))
+  };
+  const isOldTrig = t=> !!t && (has(ON_OLD, t.on) || has(DO_OLD, t.do) || t.turnOf !== undefined);
+  function trigNow(t){
+    if(!isOldTrig(t)) return [t];
+    const base = Object.assign({}, t, has(ON_OLD, t.on) ? {on: ON_OLD[t.on]} : null);
+    if(base.turnOf && base.turnOf !== 'both') base.every = 2; // item 23: "your turn" was every second round
+    delete base.turnOf;
+    const to = has(DO_OLD, t.do) ? DO_OLD[t.do](t) : {};
+    return (Array.isArray(to) ? to : [to]).map(x=>{ const o = Object.assign({}, base, x); Object.keys(o).forEach(k=>{ if(o[k] === undefined) delete o[k]; }); return o; });
+  }
+  const oldTrigs = e=> Array.isArray(e.triggers) && e.triggers.some(isOldTrig);
+  function needsExpand(e){ if(!plainObj(e)) return false; if(oldTrigs(e)) return true; for(const k in e){ if(isFused(k, e[k])) return true; } return false; }
   function expand(e){
     if(!needsExpand(e)) return e;
     const out = {};
     Object.keys(e).forEach(k=>{ const v = e[k];
+      if(k === 'triggers' && oldTrigs(e)){ out[k] = [].concat(...v.map(trigNow)); return; } // SKILLS2 (2026-12-30)
       if(!isFused(k, v)){ out[k] = v; return; } // a flat key after the object (a cloud override merged in) wins: the later one counts
       expandOne(out, k, v);
     });
@@ -211,5 +237,5 @@
   function kindOf(k){ return has(KIND, k) ? [KIND[k][0], typedMatch(KIND[k][1])] : null; }
   function rootOf(k){ const b = fusedKey(k); return has(KIND, b) ? KIND[b][0] : b; }
   function kindsOf(k){ return (has(FK, k) ? FK[k] : []).map(e=> ({match: typedMatch(e.match), key: e.key})); }
-  return {PARAMS: P, FAMILIES: FAM, ALIAS, KIND, isFused, needsExpand, expand, fuse, expandDef, fuseDef, expandDefsInPlace, aliasOf, familyOf, fusedKey, kindOf, rootOf, kindsOf, retire, retireDef, needsRetire, RETIRED};
+  return {PARAMS: P, FAMILIES: FAM, ALIAS, KIND, isFused, needsExpand, expand, fuse, expandDef, fuseDef, expandDefsInPlace, aliasOf, familyOf, fusedKey, kindOf, rootOf, kindsOf, retire, retireDef, needsRetire, RETIRED, trigNow, ON_OLD, DO_OLD};
 });
