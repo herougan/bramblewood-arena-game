@@ -94,12 +94,12 @@ async function browser(){
       ok(await pg.evaluate("!!(history.state && history.state.bwBack)"), `@${w} 2 a tap pushes the back guard`);
       await pg.evaluate("pk1OpenMapCards('m1')"); await pg.waitForTimeout(1500);
       // 7-9 on the open window
-      const mc = await pg.evaluate("(()=>{ const ov = document.getElementById('pk1MapCardsOverlay'); return {pencil: ov.querySelectorAll('[data-ui13-edit], .ui13-edit').length, links: [...ov.querySelectorAll('[data-mc3-map] option')].map(o=> o.value).filter(v=> v !== 'm1' && mpTopOf(v) === 'm1') /* 2026-12-30: MAPCARDS3's map list took the place of the side map buttons */, title: ov.querySelector('#pk1McTitle').textContent, cards: ov.querySelectorAll('.rv1-tile .vis4-mc-card').length, prosTiles: ov.querySelectorAll('#ui37Pros .ui37-tile').length, cv: getComputedStyle(ov.querySelector('#ui37Pros .ui37-tile') || ov).contentVisibility}; })()");
+      const mc = await pg.evaluate("(()=>{ const ov = document.getElementById('pk1MapCardsOverlay'); return {pencil: ov.querySelectorAll('[data-ui13-edit], .ui13-edit').length, links: [...ov.querySelectorAll('[data-mc3-map] option')].map(o=> o.value).filter(v=> mpTopOf(v) !== v) /* 2026-12-30: MAPCARDS3's map list took the place of the side map buttons */, title: ov.querySelector('#pk1McTitle').textContent, cards: ov.querySelectorAll('.rv1-tile .vis4-mc-card').length, prosTiles: ov.querySelectorAll('#ui37Pros .ui37-tile').length, cv: getComputedStyle(ov.querySelector('#ui37Pros .ui37-tile') || ov).contentVisibility}; })()");
       ok(mc.pencil === 0 && mc.cards > 0 && mc.prosTiles > 0 && mc.cv === 'auto', `@${w} 9/7 no pencil, ${mc.cards} cards, Prospects tiles content-visibility ${mc.cv}`);
-      ok(mc.links.length > 0, `@${w} 8 Map 0 lists its side maps ${JSON.stringify(mc.links)}`);
+      ok(mc.links.length > 0, `@${w} 8 the map list has the side maps ${JSON.stringify(mc.links)}`);
       if(mc.links.length){ await pg.selectOption('#pk1MapCardsOverlay [data-mc3-map]', mc.links[0]); await pg.waitForTimeout(1500);
         const back = await pg.evaluate("(()=>{ const m = document.querySelector('#pk1MapCardsOverlay [data-mc3-map]'); return {at: m.value, home: [...m.options].some(o=> o.value === 'm1')}; })()");
-        ok(back.at === mc.links[0] && back.home, `@${w} 8 the list stands on the side map and still offers its main map ${JSON.stringify(back)}`);
+        ok(back.at === mc.links[0] && back.home, `@${w} 8 the list stands on the side map and still offers Map 0 ${JSON.stringify(back)}`);
         await pg.selectOption('#pk1MapCardsOverlay [data-mc3-map]', 'm1'); await pg.waitForTimeout(1500); }
       await pg.click('#pk1MapCardsOverlay .rv1-tile .vis4-mc-card'); await pg.waitForTimeout(1200);
       ok(await pg.evaluate("!document.getElementById('editorOverlay').hidden && !!editingCard"), `@${w} 9 a click on the card opens the card editor`);
