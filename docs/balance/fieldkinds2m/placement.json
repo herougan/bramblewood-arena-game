@@ -614,9 +614,7 @@
    ],
    "fights": "all",
    "byFight": {
-    "62-5": [
-     "awayChill"
-    ],
+    "62-5": [],
     "62-7": [],
     "62-2": [],
     "62-4": []
@@ -626,7 +624,7 @@
     "crabShell"
    ],
    "from": {
-    "62-5": "fk2m-t-r1",
+    "62-5": "balroad17",
     "62-6": "v1",
     "62-1": "v1",
     "62-2": "none",
@@ -634,7 +632,7 @@
     "62-4": "none",
     "62-7": "none"
    },
-   "reason": "In band: crabShell kept (no measurable bite) except the too-hard boss 23-7; awayChill on 23-5, the one fight above band (73 -> 64).",
+   "reason": "In band: crabShell kept (no measurable bite) except the too-hard boss 23-7; awayChill on 23-5, the one fight above band (73 -> 64). 2026-12-31 (BALROAD17): re-placed against the rebuilt reference decks (docs/balance/balroad17/p2-picks.json).",
    "fieldkinds2": "FIELDKINDS2 (12-18): crabShell off 62-2, 62-4: it fits no card there (the CPU deck, the Map reference, the 8 Fave decks), so it changed nothing (the same 40 games before and after)."
   },
   {
@@ -649,7 +647,8 @@
     "11-A-1": [],
     "11-A-3": [
      "homeTithe"
-    ]
+    ],
+    "11-A-4": []
    },
    "palette": [
     "stormFlyers",
@@ -659,9 +658,9 @@
     "11-A-1": "none",
     "11-A-2": "v1",
     "11-A-3": "fk2m-t-r2",
-    "11-A-4": "v1"
+    "11-A-4": "balroad17"
    },
-   "reason": "stormFlyers on 24-2 / 24-4 (24-4 45 -> 30, into band); off 24-1 (it helped the player there); homeTithe on 24-3 (67 -> 54). Gap +5.5 -> -1.6, 4 of 4 in band."
+   "reason": "stormFlyers on 24-2 / 24-4 (24-4 45 -> 30, into band); off 24-1 (it helped the player there); homeTithe on 24-3 (67 -> 54). Gap +5.5 -> -1.6, 4 of 4 in band. 2026-12-31 (BALROAD17): re-placed against the rebuilt reference decks (docs/balance/balroad17/p2-picks.json)."
   },
   {
    "map": 25,
@@ -674,30 +673,40 @@
      "awayWet"
     ],
     "63-7": [
-     "homeArmor"
+     "homeArmor",
+     "awayChill"
     ],
     "63-2": [
      "homeArmor",
      "awayWet"
     ],
     "63-3": [
-     "awayWet"
+     "awayWet",
+     "awayChill"
+    ],
+    "63-4": [
+     "homeTithe"
+    ],
+    "63-6": [
+     "homeTithe"
     ]
    },
    "palette": [
     "awayWet",
-    "homeArmor"
+    "homeArmor",
+    "homeTithe",
+    "awayChill"
    ],
    "from": {
-    "63-4": "none",
+    "63-4": "balroad17",
     "63-5": "fk2m-t-r5",
-    "63-6": "none",
-    "63-7": "fk2m-t-r3",
+    "63-6": "balroad17",
+    "63-7": "balroad17",
     "63-1": "none",
     "63-2": "v1",
-    "63-3": "fk2m-t-r5"
+    "63-3": "balroad17"
    },
-   "reason": "Too easy (+13.5): the proposal pair took the storm fights 35-65 points down; split: awayWet on 25-3 / 25-5, homeArmor on 25-7, the pair on 25-2 only; none on the in-band 25-1 / 25-4 / 25-6. Gap -> +1.5."
+   "reason": "Too easy (+13.5): the proposal pair took the storm fights 35-65 points down; split: awayWet on 25-3 / 25-5, homeArmor on 25-7, the pair on 25-2 only; none on the in-band 25-1 / 25-4 / 25-6. Gap -> +1.5. 2026-12-31 (BALROAD17): re-placed against the rebuilt reference decks (docs/balance/balroad17/p2-picks.json)."
   },
   {
    "map": 26,
@@ -709,33 +718,41 @@
    ],
    "fights": "all",
    "byFight": {
-    "64-1": [],
+    "64-1": [
+     "homeArmor"
+    ],
     "64-2": [
      "caveArmor"
     ],
     "64-4": [
      "homeTithe"
     ],
-    "64-5": [],
+    "64-5": [
+     "homeTithe"
+    ],
     "64-6": [
      "homeTithe"
+    ],
+    "64-3": [
+     "tunnelers"
     ]
    },
    "palette": [
     "caveArmor",
     "tunnelers",
-    "homeTithe"
+    "homeTithe",
+    "homeArmor"
    ],
    "from": {
     "64-7": "v1",
-    "64-1": "none",
+    "64-1": "balroad17",
     "64-2": "fk2m-t-r5",
-    "64-3": "v1",
+    "64-3": "balroad17",
     "64-4": "fk2m-t-r2",
-    "64-5": "none",
+    "64-5": "balroad17",
     "64-6": "fk2m-t-r2"
    },
-   "reason": "Too easy (+18.2): the proposal pair crushed 26-1 / 26-5 (to 38 / 3), so none there; the pair on 26-3 / 26-7, caveArmor on 26-2, homeTithe on 26-4 / 26-6. Gap -> +6.0; 26-6 stays above band (78 vs 51)."
+   "reason": "Too easy (+18.2): the proposal pair crushed 26-1 / 26-5 (to 38 / 3), so none there; the pair on 26-3 / 26-7, caveArmor on 26-2, homeTithe on 26-4 / 26-6. Gap -> +6.0; 26-6 stays above band (78 vs 51). 2026-12-31 (BALROAD17): re-placed against the rebuilt reference decks (docs/balance/balroad17/p2-picks.json)."
   },
   {
    "map": 27,
@@ -745,33 +762,46 @@
    "fights": "all",
    "byFight": {
     "65-2": [
-     "homeArmor"
+     "homeArmor",
+     "homeTithe"
     ],
     "65-3": [
-     "homeTithe"
+     "homeTithe",
+     "homeArmor"
     ],
     "65-5": [
      "homeArmor",
      "homeTithe"
     ],
     "65-7": [
-     "homeArmor"
+     "homeArmor",
+     "awayChill"
+    ],
+    "65-1": [
+     "homeTithe"
+    ],
+    "65-4": [
+     "homeTithe"
+    ],
+    "65-6": [
+     "homeTithe"
     ]
    },
    "palette": [
     "homeArmor",
-    "homeTithe"
+    "homeTithe",
+    "awayChill"
    ],
    "from": {
-    "65-1": "none",
-    "65-2": "fk2m-t-r3",
-    "65-3": "fk2m-t-r2",
-    "65-4": "none",
+    "65-1": "balroad17",
+    "65-2": "balroad17",
+    "65-3": "balroad17",
+    "65-4": "balroad17",
     "65-5": "fk2m-t-r5",
-    "65-6": "none",
-    "65-7": "fk2m-t-r3"
+    "65-6": "balroad17",
+    "65-7": "balroad17"
    },
-   "reason": "Too easy (+15.7): rustRain and homeHardy did nothing measurable; homeArmor on 27-2 / 27-7, homeTithe on 27-3, both on 27-5; none on the in-band 27-1 / 27-4 / 27-6. Gap -> +5.2."
+   "reason": "Too easy (+15.7): rustRain and homeHardy did nothing measurable; homeArmor on 27-2 / 27-7, homeTithe on 27-3, both on 27-5; none on the in-band 27-1 / 27-4 / 27-6. Gap -> +5.2. 2026-12-31 (BALROAD17): re-placed against the rebuilt reference decks (docs/balance/balroad17/p2-picks.json)."
   },
   {
    "map": 28,
@@ -793,24 +823,34 @@
     ],
     "66-1": [
      "desertHardy"
+    ],
+    "66-3": [
+     "homeMend"
+    ],
+    "66-5": [
+     "homeArmor"
+    ],
+    "66-2": [
+     "awayChill"
     ]
    },
    "palette": [
     "homeArmor",
     "homeMend",
     "homeTithe",
-    "desertHardy"
+    "desertHardy",
+    "awayChill"
    ],
    "from": {
-    "66-3": "none",
+    "66-3": "balroad17",
     "66-4": "fk2m-f1-map-a",
-    "66-5": "none",
+    "66-5": "balroad17",
     "66-6": "fk2m-t-r5",
     "66-7": "fk2m-t-r2",
     "66-1": "v1",
-    "66-2": "none"
+    "66-2": "balroad17"
    },
-   "reason": "Too easy (+15.4): desertHardy on 28-1 only (no bite); homeArmor + homeMend on 28-4 (97 -> 62; homeArmor + homeTithe overshot to 44), homeArmor + homeTithe on 28-6, homeTithe on the boss 28-7. Gap -> +4.1; 28-2 / 28-3 stay just above band."
+   "reason": "Too easy (+15.4): desertHardy on 28-1 only (no bite); homeArmor + homeMend on 28-4 (97 -> 62; homeArmor + homeTithe overshot to 44), homeArmor + homeTithe on 28-6, homeTithe on the boss 28-7. Gap -> +4.1; 28-2 / 28-3 stay just above band. 2026-12-31 (BALROAD17): re-placed against the rebuilt reference decks (docs/balance/balroad17/p2-picks.json)."
   },
   {
    "map": 29,
@@ -849,33 +889,42 @@
    "fights": "all",
    "byFight": {
     "68-1": [
+     "homeRaptors",
+     "homeArmor"
+    ],
+    "68-2": [
      "homeRaptors"
     ],
-    "68-2": [],
     "68-3": [
-     "awayChill"
+     "awayChill",
+     "homeArmor"
     ],
     "68-4": [
-     "homeMend"
+     "homeMend",
+     "homeArmor"
     ],
-    "68-5": []
+    "68-5": [
+     "homeMend",
+     "homeArmor"
+    ]
    },
    "palette": [
     "homeRaptors",
     "awayChill",
     "homeMend",
-    "homeTithe"
+    "homeTithe",
+    "homeArmor"
    ],
    "from": {
-    "68-1": "fk2m-t-r5",
-    "68-2": "none",
-    "68-3": "fk2m-t-r1",
-    "68-4": "fk2m-f1-map-a",
-    "68-5": "none",
+    "68-1": "balroad17",
+    "68-2": "balroad17",
+    "68-3": "balroad17",
+    "68-4": "balroad17",
+    "68-5": "balroad17",
     "68-6": "fk2m-t-r4",
     "68-7": "fk2m-t-r4"
    },
-   "reason": "Too easy (+28.3): tarStuck dropped (it hurt both sides; 30-5 got easier); homeRaptors (CPU 28% Flyers) on 30-1, homeMend on 30-4 (89 -> 60; homeRaptors overshot to 48), awayChill on 30-3, awayChill + homeTithe on 30-6 / the boss 30-7. Gap -> +14.2; 30-1 (93) and the boss (86 vs 28) are deck-level."
+   "reason": "Too easy (+28.3): tarStuck dropped (it hurt both sides; 30-5 got easier); homeRaptors (CPU 28% Flyers) on 30-1, homeMend on 30-4 (89 -> 60; homeRaptors overshot to 48), awayChill on 30-3, awayChill + homeTithe on 30-6 / the boss 30-7. Gap -> +14.2; 30-1 (93) and the boss (86 vs 28) are deck-level. 2026-12-31 (BALROAD17): re-placed against the rebuilt reference decks (docs/balance/balroad17/p2-picks.json)."
   },
   {
    "map": 31,
@@ -891,9 +940,12 @@
      "homeTithe"
     ],
     "69-5": [],
-    "69-6": [],
+    "69-6": [
+     "homeArmor"
+    ],
     "69-1": [
-     "homeTithe"
+     "homeTithe",
+     "homeArmor"
     ]
    },
    "palette": [
@@ -906,11 +958,11 @@
     "69-3": "v1",
     "69-4": "v1",
     "69-5": "none",
-    "69-6": "none",
+    "69-6": "balroad17",
     "69-7": "v1",
-    "69-1": "fk2m-t-r2"
+    "69-1": "balroad17"
    },
-   "reason": "Near its line (+5) with two trivial fights: homeTithe on 31-1 (90 -> 75), homeArmor + homeTithe on 31-2 (99 -> 80); tunnelers kept on 31-3 / 31-4 / 31-7; none on 31-5 / 31-6. Gap -> -0.5."
+   "reason": "Near its line (+5) with two trivial fights: homeTithe on 31-1 (90 -> 75), homeArmor + homeTithe on 31-2 (99 -> 80); tunnelers kept on 31-3 / 31-4 / 31-7; none on 31-5 / 31-6. Gap -> -0.5. 2026-12-31 (BALROAD17): re-placed against the rebuilt reference decks (docs/balance/balroad17/p2-picks.json)."
   },
   {
    "map": 32,
@@ -923,29 +975,35 @@
    "fights": "all",
    "byFight": {
     "27-1": [
+     "homeTithe",
+     "homeArmor"
+    ],
+    "27-3": [
      "homeTithe"
     ],
-    "27-3": [],
     "27-4": [
      "homeNightRaid"
     ],
-    "27-7": []
+    "27-7": [
+     "homeArmor"
+    ]
    },
    "palette": [
     "awayChill",
     "homeTithe",
-    "homeNightRaid"
+    "homeNightRaid",
+    "homeArmor"
    ],
    "from": {
     "27-5": "fk2m-t-r4",
     "27-6": "fk2m-t-r4",
-    "27-1": "fk2m-t-r2",
+    "27-1": "balroad17",
     "27-2": "fk2m-t-r4",
-    "27-3": "none",
+    "27-3": "balroad17",
     "27-4": "fk2m-t-r5",
-    "27-7": "none"
+    "27-7": "balroad17"
    },
-   "reason": "Too easy (+25.6): awayChill + homeTithe on 32-2 / 32-5 / 32-6 (the fights over 90%), homeTithe on 32-1, homeNightRaid on 32-4; none on 32-3 / 32-7 (the proposal pair crushed 32-3, 63 -> 27). Gap -> +10.6; 32-5 / 32-6 stay above band (66 / 81)."
+   "reason": "Too easy (+25.6): awayChill + homeTithe on 32-2 / 32-5 / 32-6 (the fights over 90%), homeTithe on 32-1, homeNightRaid on 32-4; none on 32-3 / 32-7 (the proposal pair crushed 32-3, 63 -> 27). Gap -> +10.6; 32-5 / 32-6 stay above band (66 / 81). 2026-12-31 (BALROAD17): re-placed against the rebuilt reference decks (docs/balance/balroad17/p2-picks.json)."
   },
   {
    "map": 33,
@@ -961,22 +1019,27 @@
      "homeTithe"
     ],
     "70-4": [],
-    "70-7": []
+    "70-7": [],
+    "70-3": [
+     "kelpCover",
+     "homeArmor"
+    ]
    },
    "palette": [
     "homeTithe",
-    "kelpCover"
+    "kelpCover",
+    "homeArmor"
    ],
    "from": {
     "70-1": "none",
     "70-2": "fk2m-t-r2",
-    "70-3": "v1",
+    "70-3": "balroad17",
     "70-4": "none",
     "70-5": "v1",
     "70-6": "v1",
     "70-7": "none"
    },
-   "reason": "In band: kelpCover on 33-3 / 33-5 / 33-6 (off 33-1 / 33-4, which it pushed out, and 33-7); homeTithe on 33-2, above band (77 -> 66)."
+   "reason": "In band: kelpCover on 33-3 / 33-5 / 33-6 (off 33-1 / 33-4, which it pushed out, and 33-7); homeTithe on 33-2, above band (77 -> 66). 2026-12-31 (BALROAD17): re-placed against the rebuilt reference decks (docs/balance/balroad17/p2-picks.json)."
   },
   {
    "map": 34,
@@ -1030,12 +1093,17 @@
     "29-7": [
      "awayChill",
      "homeTithe"
+    ],
+    "29-6": [
+     "nightFangs",
+     "homeArmor"
     ]
    },
    "palette": [
     "awayChill",
     "nightFangs",
-    "homeTithe"
+    "homeTithe",
+    "homeArmor"
    ],
    "from": {
     "29-4": "fk2m-t-r1",
@@ -1043,10 +1111,10 @@
     "29-1": "v1",
     "29-2": "v1",
     "29-3": "v1",
-    "29-6": "v1",
+    "29-6": "balroad17",
     "29-7": "fk2m-t-r4"
    },
-   "reason": "Too easy (+16.6): nightFangs kept (no Snakes or Spiders in either deck); awayChill on 35-4 / 35-5, awayChill + homeTithe on the boss 35-7 (83 -> 47, target 23). Gap -> +3.9."
+   "reason": "Too easy (+16.6): nightFangs kept (no Snakes or Spiders in either deck); awayChill on 35-4 / 35-5, awayChill + homeTithe on the boss 35-7 (83 -> 47, target 23). Gap -> +3.9. 2026-12-31 (BALROAD17): re-placed against the rebuilt reference decks (docs/balance/balroad17/p2-picks.json)."
   },
   {
    "map": 36,
@@ -1068,6 +1136,13 @@
     "71-5": [
      "awayChill",
      "homeTithe"
+    ],
+    "71-3": [
+     "awayChill",
+     "homeTithe"
+    ],
+    "71-4": [
+     "awayChill"
     ]
    },
    "palette": [
@@ -1079,12 +1154,12 @@
     "71-7": "fk2m-t-r1",
     "71-1": "fk2m-t-r2",
     "71-2": "v1",
-    "71-3": "none",
-    "71-4": "none",
+    "71-3": "balroad17",
+    "71-4": "balroad17",
     "71-5": "fk2m-t-r4",
     "71-6": "none"
    },
-   "reason": "Too easy (+27.3): the proposal pair crushed the in-band elites (42 / 37 -> 4 / 4), so it stays on 36-2 only; homeTithe on 36-1, awayChill + homeTithe on 36-5, awayChill on the boss 36-7. Gap -> +9.7; 36-2 (87) and 36-3 (100) are deck-level."
+   "reason": "Too easy (+27.3): the proposal pair crushed the in-band elites (42 / 37 -> 4 / 4), so it stays on 36-2 only; homeTithe on 36-1, awayChill + homeTithe on 36-5, awayChill on the boss 36-7. Gap -> +9.7; 36-2 (87) and 36-3 (100) are deck-level. 2026-12-31 (BALROAD17): re-placed against the rebuilt reference decks (docs/balance/balroad17/p2-picks.json)."
   },
   {
    "map": 37,
@@ -1105,6 +1180,9 @@
     ],
     "72-7": [
      "thickFur"
+    ],
+    "72-2": [
+     "awayChill"
     ]
    },
    "palette": [
@@ -1113,7 +1191,7 @@
     "homeTithe"
    ],
    "from": {
-    "72-2": "none",
+    "72-2": "balroad17",
     "72-3": "none",
     "72-1": "fk2m-t-r1",
     "72-4": "v1",
@@ -1121,7 +1199,7 @@
     "72-6": "none",
     "72-7": "v1"
    },
-   "reason": "Too easy (+14.1): thickFur (CPU 86% Tundra) pushed three in-band fights out, so only on 37-4 / 37-7; awayChill on 37-1, awayChill + homeTithe on 37-5 (98 -> 60). Gap -> +5.2."
+   "reason": "Too easy (+14.1): thickFur (CPU 86% Tundra) pushed three in-band fights out, so only on 37-4 / 37-7; awayChill on 37-1, awayChill + homeTithe on 37-5 (98 -> 60). Gap -> +5.2. 2026-12-31 (BALROAD17): re-placed against the rebuilt reference decks (docs/balance/balroad17/p2-picks.json)."
   },
   {
    "map": 38,
@@ -1138,9 +1216,16 @@
     ],
     "21-1": [],
     "21-2": [
+     "homeTithe",
+     "homeArmor"
+    ],
+    "21-4": [
      "homeTithe"
     ],
-    "21-4": []
+    "21-3": [
+     "homeArmor",
+     "homeTithe"
+    ]
    },
    "palette": [
     "homeArmor",
@@ -1150,11 +1235,11 @@
     "21-5": "fk2m-t-r3",
     "21-6": "fk2m-t-r5",
     "21-1": "none",
-    "21-2": "fk2m-t-r2",
-    "21-3": "fk2m-t-r3",
-    "21-4": "none"
+    "21-2": "balroad17",
+    "21-3": "balroad17",
+    "21-4": "balroad17"
    },
-   "reason": "Too easy (+22.2): homeArmor on 38-3 / 38-5, homeTithe on 38-2, homeArmor + homeTithe on the mini-boss 38-6 (71 -> 14, target 21); none on 38-1 / 38-4 (just above band; every measured kind overshot). Gap -> +1.8."
+   "reason": "Too easy (+22.2): homeArmor on 38-3 / 38-5, homeTithe on 38-2, homeArmor + homeTithe on the mini-boss 38-6 (71 -> 14, target 21); none on 38-1 / 38-4 (just above band; every measured kind overshot). Gap -> +1.8. 2026-12-31 (BALROAD17): re-placed against the rebuilt reference decks (docs/balance/balroad17/p2-picks.json)."
   },
   {
    "map": 39,
@@ -1177,7 +1262,8 @@
     "19-6": [
      "emberKin",
      "homeTithe"
-    ]
+    ],
+    "19-5": []
    },
    "palette": [
     "homeTithe",
@@ -1189,10 +1275,10 @@
     "19-2": "v1",
     "19-3": "fk2m-t-r3",
     "19-4": "v1",
-    "19-5": "fk2m-t-r2",
+    "19-5": "balroad17",
     "19-6": "fk2m-t-r6"
    },
-   "reason": "Too easy (+28.1): emberKin (CPU 50% Volcanic) on 39-2 / 39-4, where it lands in band; homeTithe on 39-1 / 39-5, homeArmor on 39-3, emberKin + homeTithe on 39-6. 39-7 is a challenge fight off the file: unchanged. Gap -> +8.2."
+   "reason": "Too easy (+28.1): emberKin (CPU 50% Volcanic) on 39-2 / 39-4, where it lands in band; homeTithe on 39-1 / 39-5, homeArmor on 39-3, emberKin + homeTithe on 39-6. 39-7 is a challenge fight off the file: unchanged. Gap -> +8.2. 2026-12-31 (BALROAD17): re-placed against the rebuilt reference decks (docs/balance/balroad17/p2-picks.json)."
   },
   {
    "map": 40,
@@ -1212,8 +1298,8 @@
      "homeTithe"
     ],
     "20-4": [
-     "emberKin",
-     "homeTithe"
+     "homeTithe",
+     "awayChill"
     ],
     "20-8": [
      "awayChill"
@@ -1225,26 +1311,31 @@
     "20-10": [
      "awayChill",
      "homeTithe"
+    ],
+    "20-7": [
+     "emberKin",
+     "homeArmor"
     ]
    },
    "palette": [
     "emberKin",
     "awayChill",
-    "homeTithe"
+    "homeTithe",
+    "homeArmor"
    ],
    "from": {
     "20-2": "fk2m-t-r5",
     "20-3": "v1",
     "20-1": "fk2m-t-r4",
-    "20-4": "fk2m-t-r6",
+    "20-4": "balroad17",
     "20-5": "v1",
     "20-6": "v1",
-    "20-7": "v1",
+    "20-7": "balroad17",
     "20-8": "fk2m-t-r1",
     "20-9": "fk2m-t-r4",
     "20-10": "fk2m-t-r4"
    },
-   "reason": "Too easy (+26.9): emberKin on its in-band 40-3 / 40-5..40-7; with awayChill on 40-2, with homeTithe on 40-4; awayChill on 40-8; awayChill + homeTithe on 40-1 / 40-9 / 40-10. Gap -> +0.2, 9 of 10 in band."
+   "reason": "Too easy (+26.9): emberKin on its in-band 40-3 / 40-5..40-7; with awayChill on 40-2, with homeTithe on 40-4; awayChill on 40-8; awayChill + homeTithe on 40-1 / 40-9 / 40-10. Gap -> +0.2, 9 of 10 in band. 2026-12-31 (BALROAD17): re-placed against the rebuilt reference decks (docs/balance/balroad17/p2-picks.json)."
   }
  ]
 }
