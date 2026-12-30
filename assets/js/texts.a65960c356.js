@@ -5791,7 +5791,7 @@ const TEXT =  {
   "results.fh1-early": "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.",
   "results.fh1-close": "So close! Bring out your leader early: it fights every round it is on the field.",
   "results.fh1-far": "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.",
-  "ui.fh1-speed-when": "⏩ Faster play opens when you win a skirmish on Map 1.",
+  "ui.fh1-speed-when": "⏩ Faster play opens when you win a fight on Map 1.",
   "ui.exl-choose": "Choose a power",
   "ui.exl-choose-d": "Fight for it. It is yours, win or lose.",
   "ui.exl-d-lab": "Experiments that change your cards.",

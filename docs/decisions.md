@@ -4,6 +4,13 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 
 ## Waiting on you
 
+**OPT10X-1. Where the central database lives** · Decide · Tech · asked 2026-12-30
+- It is in Virginia (USA). From Singapore a typical answer takes about 0.85 s. One central store stays right; its place decides who waits. Moving means a new project and a copy of the data (5 player saves today, so now is the cheapest moment). A free plan may allow a second project; I cannot create one for you.
+  - a) Move it to Singapore before the playtest
+  - b) Stay in Virginia, hide the wait with fewer, cached calls
+  - c) Decide when we know where players are
+- **Default:** a
+
 **EXLOOK2-6. A name of its own for the Expedition** · Choose · Modes · asked 2026-12-30
 - You asked for one. 1 The Wanderers' Road (my pick), 2 Crossroads, 3 Ten Wins, 4 Echoes, 5 The Long Way Round, 6 Lantern Road, 7 Hearts and Hedgerows, 8 Trailblind. Reasons in the doc. "Expedition" stays until you pick.
   - a) The Wanderers' Road

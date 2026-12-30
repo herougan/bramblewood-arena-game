@@ -4,6 +4,15 @@
 - **Budgets (O23):** `tools/audit/budget.json` "start" (script at start, first download, one-line fix), checked by audit1; `node tools/perf/weight.js` prints them.
 - **Not done (O5):** effects still load at start (patches that run at load and 17 places that start a fight need gating first); they are files of their own, so a release no longer downloads them again unless they changed.
 - **Code:** `assets/js/admin-data.*.js`, `pro-fights.*.js` (`bwData`), the Map cards window and pack editor in `grp-admin`. A new admin table goes in `_OPT1` (assemble_arena.py).
+## 2026-12-30 RELEASE1230 (owner 15:06: "only release at the end of today")
+- **Shipped:** NAVMAP2, ART33 (and the 42 map pictures), PERFPACK1 + NETSTAY1, EXLOOK2 + EXBAL2, SKILLS2, BATTLE3, MAPCARDS3, FIRSTHOUR1, BALROAD17 part 1, MAPS2238, STORY2, MAPACT1, RAIDBAL2, RANK2 (the screens; the server part waits for the owner's "apply it"), POLISHBAR1, POLISH5, PLAYTEST1 (tools), TESTDEBT8.
+- **Not in it:** SKILLS3 (Muster, Unleash), VILLAGE1, DESIGNS5, OPT1.
+- **Known, already on the live site before:** bal9, bal25, side1, level-curve and pref row coverage (balance records behind the card lists), tools1 (a skill names a missing file).
+
+## 2026-12-30 Release check fixes
+- The sign-in banner's two buttons sit side by side on a phone, and stack in a language whose words are too long.
+- "Faster play opens when you win a fight on Map 1" (was "a skirmish"), in 12 languages.
+- Tests: 10 pins moved to FIRSTHOUR1's free second try, SKILLS2's folded actions and MAPCARDS3's pills; the reference check skips the beginner deck; the Lab entry of the removed "next map" trail is gone; 11 playtest pictures are WebP.
 
 ## 2026-12-30 Package EXLOOK2: the Expedition as its own game (your 12-27 points A7, A10, A11, A12)
 - **The path map:** centred at every size, only powers and the boss on it, no Fight icon and no legend under it. Hover, focus or a first tap says in a few words what a stop is; hold Shift (or "?" on touch) for the legend. Every stop is a fight against another saved army; its power is yours, won or lost, right after it.

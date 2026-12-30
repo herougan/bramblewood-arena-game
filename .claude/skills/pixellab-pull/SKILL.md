@@ -1,6 +1,6 @@
 ---
 name: pixellab-pull
-description: Use whenever pictures made on PixelLab (pixellab.ai Creator gallery) must come into Bramblewood Arena, instead of any download button. Reads the gallery's pictures straight from the page, so the owner never sees a Save window, no secret key or connector is needed, and nothing lands in his Downloads.
+description: Use when pictures made on PixelLab (pixellab.ai Creator gallery) must come into Bramblewood Arena, instead of any download button. Reads the gallery's pictures straight from the page, so the owner never sees a Save window, no secret key or connector is needed, and nothing lands in his Downloads.
 ---
 
 # PixelLab pictures without a Save click

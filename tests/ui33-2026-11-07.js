@@ -24,7 +24,7 @@ ok(/prefers-reduced-motion: reduce\)\{[^\n]*\.pg-leaf, \.pg-cast, \.pg-hold\{dis
 ok(/pg-leaf-two/.test(read('tests/run-all.sh')) === false && /ui33-2026-11-07/.test(read('tests/run-all.sh')), 'run-all.sh lists this test');
 
 // ---- item 2 (owner 23:22): custom triggers get a gloss row in the card hover and the detail
-ok(/function ui33TriggerGloss\(/.test(app) && (app.match(/ui33TriggerGloss\(/g) || []).length >= 5 && /t\.do === 'exileSelf' \? ACTION_DEFS\.find/.test(app), 'trigger gloss rows are wired into the hover (both layouts) and the detail; exileSelf has its ability line');
+ok(/function ui33TriggerGloss\(/.test(app) && (app.match(/ui33TriggerGloss\(/g) || []).length >= 5, 'trigger gloss rows are wired into the hover (both layouts) and the detail'); // 2026-12-30: SKILLS2 folded exileSelf into Exile, so its own line is gone
 ok(/\.sk-used\{/.test(tpl) && /sk-used-tag/.test(fn(app, 'ui33TriggerGloss')), 'a spent one-shot trigger is struck with the used tag');
 
 async function browser(){
