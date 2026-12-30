@@ -10021,7 +10021,8 @@ function codexDrawAlbum(gridEl, groups, tileFor, groupIds, keepPage){
 // page is always 4 rows tall. The empty slots were 1 px high, so a page with a few cards (a search, a filter, a section's last page) shrank
 // the whole book. An empty slot now has a sleeve's own proportions (--al-sar, width / height, measured from a real sleeve after each draw
 // and kept per layout in codexSleeveAR), so the rows without cards still take a sleeve's height and the book keeps its full height.
-const codexSleeveAR = {};
+// 2026-12-31 (LAG6): kept on the device too, so only the first album ever drawn at a size is measured in the middle of its opening; the later ones after it
+const codexSleeveAR = (()=>{ try{ return JSON.parse(localStorage.getItem('bramblewood_sleeve_ar_v1')) || {}; }catch(e){ return {}; } })();
 function albumPageHTML(p, i, side){
   if(!p) return `<section class="al-page pg-${side} is-blank" aria-hidden="true"></section>`;
   const S = codexAlbumState, per = S.L.cols * S.L.rows, parts = p.parts || [p], cols = S.L.cols;
@@ -10053,9 +10054,9 @@ function albumDraw(){
     + `<div class="al-album pg-book al-${sides.length === 2 ? 'two' : 'one'}">${sides.map((sd, k)=> albumPageHTML(pages[codexPage + k], codexPage + k, sd)).join(sides.length === 2 ? '<div class="al-spine" aria-hidden="true"></div>' : '')}${codexEdgeTabsHTML(codexPage, L.pages, pages.length)}</div>`;
   // 2026-12-09 (package PERFCODEX2): the sleeve's proportions are read after this frame's layout (a forced layout in the middle of the open cost about 200 ms on a slow phone) unless an empty slot is waiting for them
   const measureAR = ()=>{
-  try{ const sl = gridEl.querySelector('.al-sleeve'); if(sl){ const q = sl.getBoundingClientRect(); if(q.width > 20 && q.height > 20){ const ar = Math.round(q.width / q.height * 1000) / 1000; if(Math.abs((codexSleeveAR[L.key] || 0) - ar) > .004){ codexSleeveAR[L.key] = ar; gridEl.querySelectorAll('.al-grid').forEach(g=> g.style.setProperty('--al-sar', String(ar))); } } } }catch(e){} // VIS5 (L12): the empty slots' proportions
+  try{ const sl = gridEl.querySelector('.al-sleeve'); if(sl){ const q = sl.getBoundingClientRect(); if(q.width > 20 && q.height > 20){ const ar = Math.round(q.width / q.height * 1000) / 1000; if(Math.abs((codexSleeveAR[L.key] || 0) - ar) > .004){ codexSleeveAR[L.key] = ar; try{ localStorage.setItem('bramblewood_sleeve_ar_v1', JSON.stringify(codexSleeveAR)); }catch(e){} gridEl.querySelectorAll('.al-grid').forEach(g=> g.style.setProperty('--al-sar', String(ar))); } } } }catch(e){} // VIS5 (L12): the empty slots' proportions
   };
-  if(gridEl.querySelector('.al-slot')) measureAR(); else (window.requestAnimationFrame || (f=> setTimeout(f, 16)))(()=>{ if(codexAlbumState === S && gridEl.isConnected) measureAR(); });
+  if(!codexSleeveAR[L.key] && gridEl.querySelector('.al-slot')) measureAR(); else (window.requestAnimationFrame || (f=> setTimeout(f, 16)))(()=>{ if(codexAlbumState === S && gridEl.isConnected) measureAR(); });
   gridEl.querySelectorAll('[data-turn]').forEach(b=> b.addEventListener('click', ()=> albumTurn(b.dataset.turn)));
   { const j = gridEl.querySelector('[data-pgjump]'); if(j) j.addEventListener('change', ()=>{ if(j.value !== '') albumGo(+j.value); }); }
   wireCodexGrid(S.groupIds);
@@ -32486,7 +32487,7 @@ function cqMapPillMount(mainEl, label, map){
 }
 // PC: from the left nav to the corner controls, on their line; phone: a row of its own under them (the name is the map picker there). 2026-12-30 (NAVMAP2, A4): no Road / Expedition / Trek tabs to clear any more.
 function cqBarPlace(mainEl, row){
-  if(!row.isConnected) return;
+  if(!row.isConnected || currentTab !== 'play') return; // 2026-12-31 (LAG6): the top bar changes on every page; off the map there is no row to place, only a page to measure
   const rect = q=>{ const e = document.querySelector(q), r = e && e.getClientRects()[0]; return r && r.height && r.top < 240 ? r : null; };
   const lay = mainEl.parentElement, n5 = rect('#n5Ctrls'), ctr = n5 || rect('.topbar-wrap'), wide = innerWidth >= 900 && !!n5; // no corner controls (layout B): the top bar spans, the row goes under it
   const left = lay.offsetLeft + 10, right = wide ? n5.left - 12 : lay.offsetLeft + lay.offsetWidth - 10; // offsets: a map still travelling in is drawn off to the side (2026-12-30: its row stayed there)
@@ -67889,7 +67890,7 @@ function nav3MoreSheet(){
 // The avatar's menu always has the Energy count and its panel.
 function nav3Coins(){ const c = document.getElementById('nav3Coins'); if(!c) return;
   if(!(matchState && !matchState.over)){ document.body.classList.toggle('res-leaves', nav4Of(currentTab) === 'shops' || currentTab === 'nest' || currentTab === 'guild' /* the Rename Ticket */ || (currentTab === 'codex' && codexSubTab === 'forge'));
-    document.body.classList.toggle('res-energy', currentEnergy() < mapEnergyBase(mainConquestMaps().findIndex(x=> x.id === conquestSelectedMap))[1] /* less than a fight costs on the map you are on */ || (currentTab === 'play' && ['raid', 'dungeons'].includes(playSubTab)) || [...document.querySelectorAll('button[data-energy-cost]')].some(b=> +b.dataset.energyCost > 0 && b.getClientRects().length)); }
+    document.body.classList.toggle('res-energy', currentEnergy() < mapEnergyBase(mainConquestMaps().findIndex(x=> x.id === conquestSelectedMap))[1] /* less than a fight costs on the map you are on */ || (currentTab === 'play' && ['raid', 'dungeons'].includes(playSubTab)) || [...document.querySelectorAll('button[data-energy-cost]')].some(b=> +b.dataset.energyCost > 0 && !b.closest('[hidden]') && (b.checkVisibility ? b.checkVisibility() : b.getClientRects().length)) /* 2026-12-31 (LAG6): asked without laying the page out */); }
   const h = `${mapleLeafIconHTML()} ${(myCurrencies && myCurrencies.gold) || 0}`; htmlOnce(c, h); }
 function nav3Mount(){
   if(document.getElementById('nav3Tabs')) return;
@@ -72192,7 +72193,7 @@ function switchTab(tab, covered){
     if(currentTabBeforeSwitch && currentTabBeforeSwitch!==tab && !reduced && !matchState && tab!=='play'){
       // 2026-11-27 (UISWEEP3, UISWEEP-2): the 3D page turn is a 280 ms fade-through now (a place's curtain replaces it; reduced motion swaps at once).
       const v = tab==='home' ? document.querySelector('#view-home .home-menu') : tab === 'trail' ? null /* 2026-12-30 (NAVMAP2): same stage as the road, nothing behind it to fade */ : document.getElementById('view-' + tab);
-      if(v){ v.classList.remove('view-fade'); void v.offsetWidth; v.classList.add('view-fade'); setTimeout(()=> v.classList.remove('view-fade'), 320); }
+      if(v){ if(v.classList.contains('view-fade')){ v.classList.remove('view-fade'); void v.offsetWidth; } /* only to play it again: it laid out the page being left on every change (2026-12-31, LAG6) */ v.classList.add('view-fade'); setTimeout(()=> v.classList.remove('view-fade'), 320); }
     }
   }catch(e){}
   // In-page Back (2026-10-13, user: "Feature pages (Nest, Forge, etc.) need a prominent in-page Back button"; then "Make the Back
