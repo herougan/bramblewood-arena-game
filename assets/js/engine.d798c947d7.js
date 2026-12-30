@@ -25686,7 +25686,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=18b7f4fa6e", "es": "assets/lang/es.js?v=d56123e378", "fr": "assets/lang/fr.js?v=673e7b0689", "id": "assets/lang/id.js?v=3115bf65dc", "it": "assets/lang/it.js?v=1265653060", "ja": "assets/lang/ja.js?v=09e88a7a3d", "ko": "assets/lang/ko.js?v=93167e6c8f", "pt": "assets/lang/pt.js?v=f0f9502e15", "ta": "assets/lang/ta.js?v=8d3393102f", "tl": "assets/lang/tl.js?v=f955396965", "zh-Hans": "assets/lang/zh-Hans.js?v=e1df12b1ea", "zh-Hant": "assets/lang/zh-Hant.js?v=7b9f2d9c51"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=0e96d4e244", "es": "assets/lang/es.js?v=0134a7d916", "fr": "assets/lang/fr.js?v=82607f4c65", "id": "assets/lang/id.js?v=0b749ca687", "it": "assets/lang/it.js?v=69f1bc236b", "ja": "assets/lang/ja.js?v=ac955a0ae1", "ko": "assets/lang/ko.js?v=86597ba378", "pt": "assets/lang/pt.js?v=ea37472403", "ta": "assets/lang/ta.js?v=cd39a1c6a9", "tl": "assets/lang/tl.js?v=cc062fa979", "zh-Hans": "assets/lang/zh-Hans.js?v=3b6b620ece", "zh-Hant": "assets/lang/zh-Hant.js?v=ffd35db863"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -29580,7 +29580,9 @@ const TEXT =  {
   "ui.rel3-xp": "+{n} XP",
   "ui.rel3-level": "Level {n}!",
   "ui.uifin2-pile-split": "{a} more in this set, {b} after",
-  "ui.uiq1-learns": "Learns a skill at a higher level",
+  "ui.bt3-learns-level": "Learns a skill at Level {n}",
+  "ui.bt3-deck-n": "Deck: {n} cards",
+  "ui.bt3-cost-waived": "Costs nothing this fight",
   "ui.uiq1-locked": "Not unlocked yet",
   "ui.uiq2-pill-intro": "Intro",
   "ui.uiq2-pill-intro-tip": "This map's keyword skill",

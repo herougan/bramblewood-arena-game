@@ -4644,7 +4644,6 @@
  "Scared -{n}": "Asustado -{n}",
  "Scared: attacks for {n} less": "Asustado: ataca {n} menos",
  "While an ally leader is on the battlefield, it has {skills}.": "Mientras un líder aliado esté en el campo de batalla, tiene {skills}.",
- "Learns a skill at a higher level": "Aprende una habilidad a un nivel superior",
  "All cards (0-20)": "Todas las cartas (0-20)",
  "All cards (20-40)": "Todas las cartas (20-40)",
  "Bonus (pack-only)": "Extra (solo sobres)",
@@ -7417,5 +7416,7 @@
  "You were overrun early. Play a card every round, and put your toughest one opposite their strongest.": "Te arrollaron pronto. Juega una carta cada ronda y pon la más resistente frente a la más fuerte del rival.",
  "So close! Bring out your leader early: it fights every round it is on the field.": "¡Por poco! Saca pronto a tu líder: lucha cada ronda que está en el campo.",
  "Your cards barely reached their bramble. A unit with nobody opposite hits it, so try the end of your row.": "Tus cartas apenas llegaron a su zarzal. Una unidad sin nadie enfrente lo golpea: prueba el extremo de tu fila.",
+ "Deck: {n} cards": "Mazo: {n} cartas",
+ "Costs nothing this fight": "No cuesta nada en este combate",
  "Payday at Shrike's Vanguard! 1 Lumber a side every 2 rounds. Spend yours before they do.": "¡Día de paga en la Vanguardia de Shrike! 1 Madera por bando cada 2 rondas. Gasta la tuya antes que ellos."
 }

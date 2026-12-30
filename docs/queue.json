@@ -3500,6 +3500,20 @@
    "updated": "2026-12-30T14:05:15",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "BATTLE3",
+   "kind": "package",
+   "branch": "battle3",
+   "worktree": "/home/claude/wt-battle3",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-30T14:29:35",
+   "updated": "2026-12-30T14:29:35",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

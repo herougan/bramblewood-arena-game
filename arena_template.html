@@ -27,9 +27,9 @@
        dark-mode blocks below) so the on-card badges stay legible no matter which app theme is
        active -- --attack/--health themselves are untouched, still used everywhere else (HUD
        pills, the hover-popover stat row, etc.) that DOES sit on theme-aware backgrounds. */
-    --card-atk-color:#f6ecd2; --card-hp-color:#f6ecd2;
-    /* 2026-12-23 (CARDSTAT2): the numbers are cream; these say higher / lower than the card's own, and draw the Armor shields */
-    --card-up:#6fe04f; --card-down:#ff5c4d; --card-armor:#e9dfc6; --card-armor-magic:#b9a7ff; --card-edge:#15100a;
+    --card-atk-color:#ff7a5e; --card-hp-color:#8de66d; /* BATTLE3 (2026-12-30): own colours back */
+    /* 2026-12-23 (CARDSTAT2): higher / lower than the card's own, and the Armor shields */
+    --card-up:#6fe04f; --card-down:#ff5c4d; --card-armor:#c3d3ea; --card-armor-magic:#b9a7ff; --card-edge:#15100a;
     /* 2026-09-29, per explicit request ("the damage number is still not obvious... make the red
        brighter"): a dedicated, theme-independent bright red for the main damage-float number,
        same reasoning as --card-atk-color just above -- --attack itself swaps to a darker,
@@ -1714,7 +1714,6 @@
   /* the enemy's resource pills: under the fight controls, top right (no longer on the board) */
   .top-right-stack{display:flex; flex-direction:column; align-items:flex-end; gap:6px; margin-left:auto; align-self:flex-start; min-width:0;}
   .top-right-stack > .top-row-controls{margin-left:0; align-self:flex-end;}
-  .top-play-row .field-res.enemy{position:static; max-width:none; justify-content:flex-end; top:auto; right:auto; bottom:auto;}
   /* field cards: the same card face as a Field card, at match-card size beside the enemy's Deck */
   .match-field-tile{width:var(--match-card-w); height:var(--match-card-h); flex-shrink:0; font-size:13.5px; cursor:help;}
   .match-field-tile .stats.field-stats .fld{font-size:calc(var(--match-card-w, 118px) * .082);}
@@ -2055,7 +2054,7 @@
      was a full-strength --surface-border line, reading as a bold hard rule cutting the battlefield
      in half. Faded it toward transparent instead of solid, so it still separates the two rows at a
      glance but recedes behind the cards rather than competing with them. */
-  .battlefield-divider{height:1px; background:color-mix(in srgb, var(--surface-border) 45%, transparent); margin:4px 10px;}
+  .battlefield-divider{height:1px; background:color-mix(in srgb, var(--ink) 5%, transparent); margin:4px 10px;} /* BATTLE3 (2026-12-30): barely there */
   /* 2026-09-16, per explicit request ("the cards are forming a 2nd row. They shouldn't."):
      a row that doesn't fit now scrolls horizontally instead of wrapping to a second visual
      row, which used to break column alignment between the enemy/mine rows entirely (a wrapped
@@ -10062,18 +10061,12 @@
   /* One pill size on the board (user: "The item bag pill should be consistent with the same size as your resource pills AND the map
      status pills (e.g. flood/ebb)."): the 🎒 bag, both sides' resource pills and the phase / tide / wind / mist pills share one
      height, padding and type size; the bag also takes the resource pills' surface. */
-  #battlefieldEl .field-res .hud-pill, #battlefieldEl #bfPills .bf-pill, #view-play .hud #hudPackBtn{height:26px; min-height:0; box-sizing:border-box; padding:0 10px; font-size:12.5px; line-height:1;
+  #battlefieldEl #bfPills .bf-pill, #view-play .hud #hudPackBtn{height:26px; min-height:0; box-sizing:border-box; padding:0 10px; font-size:12.5px; line-height:1;
     display:inline-flex; align-items:center; gap:4px; border-radius:999px; border-width:1px;}
   #view-play .hud #hudPackBtn{background:color-mix(in srgb, var(--surface) 82%, transparent); box-shadow:0 2px 6px rgba(0,0,0,.25); color:var(--ink, inherit); font-weight:800;}
-  @media (max-width:560px){ #battlefieldEl .field-res .hud-pill, #battlefieldEl #bfPills .bf-pill, #view-play .hud #hudPackBtn{height:22px; padding:0 7px; font-size:10.5px; gap:3px;} }
+  @media (max-width:560px){ #battlefieldEl #bfPills .bf-pill, #view-play .hud #hudPackBtn{height:22px; padding:0 7px; font-size:10.5px; gap:3px;} }
   /* The opponent's resources mirror yours (user: "On the opposite side of the field in the same position, I should see the enemy's
      currencies."): yours sit on the field's bottom-left, theirs on its top-left. */
-  #battlefieldEl > .field-res.enemy{left:12px; right:auto; top:12px; bottom:auto; justify-content:flex-start;}
-  @media (max-width:560px){ #battlefieldEl > .field-res.enemy{left:6px; top:8px;} }
-  /* 2026-10-25 (package PL2, owner 00:02 #8): the opponent's pills show only while Shift is held (html.pl2-shift) or in their deck's
-     tooltip; hidden they keep their place (a gain still floats to them). */
-  .field-res.enemy{opacity:0; transition:opacity .16s ease; visibility:hidden;}
-  html.pl2-shift .field-res.enemy{opacity:1; visibility:visible;}
   /* 2026-10-25 (package PL2, PL1-3): the Arena's Modes | Co-op tabs, the Co-op pane, and the map spot's Group Dungeon card */
   .pl2-arena-tabs{display:flex; gap:6px; margin:4px 0 8px;} .pl2-arena-tabs .tab-btn{flex:0 0 auto;}
   .pl2-coop-panel{padding:10px;}
@@ -16181,16 +16174,17 @@ html:not([lang|="en"]) .card-tile > .nm .nmt{hyphens:auto; hyphenate-limit-chars
   .card-tile .amend-up{color:var(--card-up);} .card-tile .amend-down{color:var(--card-down);}
   :is(.stats .atk, .stats .hp, .statrow) :is(.amend-up, .amend-down)::after{content:'▲'; font-size:max(8px, .5em); vertical-align:top; margin-left:.05em;}
   :is(.stats .atk, .stats .hp, .statrow) .amend-down::after{content:'▼';}
-  .card-tile .armor-row{position:absolute; z-index:4; left:50%; bottom:calc(var(--cw, 120px) * .085); transform:translateX(-50%); display:flex; align-items:flex-end; gap:2px; line-height:1; white-space:nowrap;}
+  .card-tile .armor-row{position:absolute; z-index:4; left:50%; bottom:calc(var(--cw, 120px) * .11); transform:translateX(-50%); display:flex; align-items:flex-end; gap:2px; line-height:1; white-space:nowrap;}
   .card-tile .ar-run{display:inline-flex; align-items:center; position:relative;}
   .card-tile .ar-run[data-n="4"]:not(.is-num) svg + svg{margin-left:min(-3px, calc(var(--cw, 120px) * -.035));} /* four still clear the two plates */
   .card-tile.is-castle .armor-row{bottom:calc(var(--cw, 120px) * .25);} /* a narrow bramble: above its Health, not over it */
-  .card-tile .armor-row svg{width:max(10px, calc(var(--cw, 120px) * .092)); height:auto; aspect-ratio:20/22; margin:0 -.5px; fill:var(--card-armor); stroke:var(--card-edge); stroke-width:2;}
+  .card-tile .armor-row svg{width:max(15px, calc(var(--cw, 120px) * .17)); height:auto; aspect-ratio:20/22; fill:var(--card-armor); stroke:var(--card-edge); stroke-width:2.4;}
+  .armor-row .sh .half{fill:rgba(20,30,60,.22); stroke:none;}
   .card-tile .armor-row svg.amend-up{fill:var(--card-up);} .card-tile .armor-row svg.amend-down{fill:var(--card-down);}
   .card-tile .armor-row .ar-magic svg{fill:var(--card-armor-magic);} .card-tile .armor-row .ar-magic svg.amend-up{fill:var(--card-up);} .card-tile .armor-row .ar-magic svg.amend-down{fill:var(--card-down);}
   .card-tile .armor-row .mk{fill:none; stroke:var(--card-edge); stroke-width:3.6;} .card-tile .armor-row .mk.fill{fill:var(--card-edge); stroke:none;}
-  .card-tile .armor-row .is-num svg{width:max(12px, calc(var(--cw, 120px) * .12));}
-  .card-tile .armor-row .ar-n{font:800 max(10px, calc(var(--cw, 120px) * .12))/1 'Baloo 2', sans-serif; color:var(--card-atk-color); text-shadow:-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000; margin-left:1px;}
+  .armor-row .ar-run{position:relative; display:inline-flex;}
+  .armor-row .ar-n{position:absolute; inset:0 0 8% 0; display:flex; align-items:center; justify-content:center; font:800 max(10px, calc(var(--cw, 120px) * .115))/1 'Baloo 2', sans-serif; color:#fff; text-shadow:-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;}
   .statrow .armor-row{display:inline-flex; gap:3px; align-items:center;} .statrow .armor-row svg{width:15px; height:auto; fill:var(--ink-muted); stroke:var(--ink); stroke-width:1;}
   .statrow .armor-row svg.amend-up{fill:var(--health);} .statrow .armor-row svg.amend-down{fill:var(--attack);} .statrow .armor-row .mk{fill:none; stroke:var(--surface); stroke-width:2.6;}
   .statrow .ar-run{display:inline-flex; align-items:center;}
@@ -17187,11 +17181,21 @@ body.conquest-full .conquest-main > .map-layout-bar{position:relative; top:auto;
 #appWrap.in-match:not(.mb2-raid) .match-castle-tile{margin-right:6px !important;} /* 2026-12-25 (BATTLE1): clear of the Deck's stacked backs; 6 px so a 1024 hand stays left of Pass */
 @media (min-width:1200px){ #appWrap.in-match:not(.mb2-raid) .match-castle-tile{margin-right:14px !important;} }
 @media (max-width:560px){ #appWrap.in-match:not(.mb2-raid) .match-castle-tile{margin-right:0 !important;} }
-/* 2026-12-25 (BATTLE1): the centre strip on the board's middle line: yours left of centre, the enemy's right, justified outwards */
-#fightRailL{position:absolute; left:50%; top:50%; translate:-50% -50%; display:flex; gap:28px; pointer-events:none; white-space:nowrap; font:800 12px/1.2 'Baloo 2', system-ui, sans-serif; color:var(--ink);}
-#fightRailL .fr-side{display:flex; align-items:center; gap:6px; padding:1px 8px; border-radius:999px; background:color-mix(in srgb, var(--surface) 88%, transparent); border:1px solid var(--health);}
-#fightRailL .fr-foe{border-color:var(--attack);} #fightRailL .fr-chip i{font-style:normal; margin-right:1px;} #fightRailL em{font-style:normal; color:var(--ink-muted); font-size:10px; text-transform:uppercase;}
-@media (max-width:560px){ #fightRailL{left:calc(50% + 22px); gap:4px; font-size:11px;} #fightRailL .fr-side{gap:3px; padding:1px 4px;} #fightRailL em{font-size:8px;} } /* right of centre: clear of the day pill, with Energy chips */
+/* 2026-12-30 (package BATTLE3): each side's numbers on its own deck pile; a pip pill always one height, a count tucked under its icon; numbers that a fight changed on a filled chip; a waived cost struck through */
+.deck-widget .deck-n{position:absolute; left:50%; bottom:4px; translate:-50% 0; z-index:4; min-width:22px; padding:0 6px; border-radius:999px; background:var(--surface); color:var(--ink); font:800 14px/20px 'Baloo 2', sans-serif; text-align:center;}
+.deck-widget .field-res{position:absolute; left:50%; right:auto; top:4px; bottom:auto; translate:-50% 0; z-index:5; flex-direction:column; flex-wrap:nowrap; gap:2px; max-width:none; justify-content:flex-start;}
+#deckWidgetTop .field-res{top:24px;}
+.deck-widget .field-res .hud-pill{padding:0 6px; font-size:11px; line-height:17px; min-height:0; white-space:nowrap; gap:2px; background:var(--surface);}
+.card-tile .badges, .card-tile .badges-2row{--pill-h:max(18px, calc(var(--cw, 120px) * .21)); height:var(--pill-h); min-width:var(--pill-h); justify-content:center; box-sizing:border-box; flex-wrap:nowrap !important; align-items:center; padding-top:0 !important; padding-bottom:0 !important;}
+.card-tile .badges .badge-pill{height:calc(var(--pill-h) - 3px);}
+.card-tile .badges .p2-pip.p2-col{flex-direction:row;}
+.card-tile .badges .p2-pip.p2-col > .p2-n, .card-tile .badges .p2-pip.p2-col[data-p2n]::after{position:absolute; left:50%; bottom:-.32em; translate:-50% 0; margin:0; font-size:max(7px, .5em); line-height:1; text-shadow:0 0 2px #000, 0 0 2px #000; color:#fff;}
+.card-tile .stats :is(.atk, .hp) :is(.amend-up, .amend-down){color:#fff; display:inline-block; line-height:.92; border-radius:.2em; padding:.02em .1em 0; text-shadow:0 1px 1px #000;}
+.card-tile .stats :is(.atk, .hp) .amend-up{background:#1d7a32;}
+.card-tile .stats :is(.atk, .hp) .amend-down{background:#b3231b;}
+.board-card.has-shield .stats .hp [class^="amend-"], .board-card.pl1-lethal .stats .hp [class^="amend-"]{background:none !important;}
+.card-tile .costbadge.is-waived{filter:grayscale(1); opacity:.8;}
+.card-tile .costbadge.is-waived::after{content:''; position:absolute; left:2px; right:2px; top:50%; height:3px; margin-top:-1.5px; border-radius:2px; background:var(--card-up); rotate:-20deg;}
 #nav3FightBar{gap:6px;}
 #nav3FightBar button:not(.n3-pass):not(#n3fSpeed){width:44px; padding:0; font-size:18px;}
 #nav3FightBar .n3-pass{flex:1 1 auto; min-width:72px; max-width:140px;}
@@ -17268,7 +17272,6 @@ body:not(.bw-in-match) :is(.btn.small, .ib-btn, .dlg-hide, .modal-close-btn, .pg
 #appWrap .deck-top .dt-cap b{white-space:normal; line-height:1.1;}
 #appWrap .cx-lvlsk i{font-size:12px; white-space:normal; text-align:center; border-radius:8px;} /* 'Swarm [Lvl 1]' wraps under its small card instead of 'Swar...' */
 #view-play :is(.castle-label, #enemyHandCount, #dropDiscard > span, #hudPackBtn .hud-pack-n, .bf-pill small, .hud-ref-tag), #battlefieldEl #bfPills .bf-pill small{font-size:12px !important;}
-#fightRailL, #fightRailL em{font-size:12px;} #fightRailL em{text-transform:none;}
 @media (max-width:560px){ .ux2-brambles .ux2-br-bar select{flex:1 1 auto; width:auto;} } /* 'Besitz' and the sort keep their whole word */
 #appWrap .dt-name-row{flex-wrap:wrap;} #appWrap .dt-short{white-space:nowrap; font-size:12px;} /* '0/20 cards' was squeezed into a round blob */
 /* the fight's top row: the chips that hung above the field's edge were cut off; the hand: the strip clipped the first card's fanned edge and cost pip */
