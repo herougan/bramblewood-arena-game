@@ -9,7 +9,8 @@ Open items only: one short line each, with its package id, under the roadmap mil
 
 ## 📌 Now (12-14 night): the owner's latest asks
 ### Owner messages 12-27 to 12-30 (about 45 asks): word for word, with the package plan, in `docs/owner/messages-2026-12-27-to-30.md`
-- [ ] **The greater items, in order (owner 12-30 17:40: "Continue the greater action items too. Do not let them go ... You make the call"). Each starts with its `docs/knowledge/` file.**
+- [ ] **RELEASE1230 is live (12-30 21:16, a97990ccd; canary 390 and 1366 clean; hub published; River Dolphin's old live row cleared). Road Maps 0-20 after it: 135 of 157 in band, 143 within 10, 3 beyond 20 (17-2 -25, 17-1 -22, 9-7 -21). Leftovers: hub4's search file 3 kB over 2.5 MB, mk times out here on both builds, story1stage 14.2 of 12.5 ms on GitHub.
+The greater items, in order (owner 12-30 17:40: "Continue the greater action items too. Do not let them go ... You make the call"). Each starts with its `docs/knowledge/` file.**
   1. SKILLS3: Muster (any card or a filter: Wait, cost, Attack, Health, archetype, type, holding a skill, each <=, >= or ==; own side or the enemy) and Unleash (played from hand). Knowledge: muster-unleash.md. After SKILLS2.
   2. BALROAD17 part 2: the road on Maps 21-40 (D1b, furthest behind its target): the reference decks of Maps 23-40, the Fortify Armor cap, bosses of Maps 25-38.
   2b. **OPT10X (owner 12-30 19:06: "Do a burn chart and take your time optimising the game ..."):** 24 jobs, 96 points, `docs/perf/burn.json`; chart `tools/report/burn_png.py`, in every report until done; knowledge optimise-10x.md; the start's cost `tools/perf/start_cost.py`. Order: OPT1 (O1, O3, O5, O7, O23 the script in parts), OPT2 (O10, O11, O13 the server's part, SQL only as proposals), OPT3 (O2, O4 pages when opened), OPT4 (O6, O8, O9), OPT5 (O14-O16), OPT6 (O17-O22 platforms). Owner's calls: the database's region (O12), PERFTEL1-1 (O24).
