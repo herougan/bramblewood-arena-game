@@ -18,7 +18,7 @@ function __bwCold(names, urls){
     if(!t || !t.closest || t.closest('#splashScreen, #factionScreen, #bwPartMissing, input, textarea, select')) return;
     e.preventDefault(); e.stopImmediatePropagation(); if(held) held.classList.remove('bw-held'); held = t.closest('button, a, [role=button], [data-tab]') || t; held.classList.add('bw-held'); }
   ['click', 'keydown'].forEach(t=> addEventListener(t, hold, true));
-  function add(i, tries){ if(done[i]) return arrived(); const s = document.createElement('script'); s.src = urls[i]; s.async = false; s.fetchPriority = 'high'; // taps wait for it
+  function add(i, tries){ if(done[i]) return arrived(); const s = document.createElement('script'); s.src = tries ? urls[i] + '?r=' + tries : urls[i]; s.async = false; // a retry under a new address: the live host caches a 404 for good s.fetchPriority = 'high'; // taps wait for it
     s.onload = ()=>{ done[i] = true; arrived(); }; s.onerror = ()=>{ s.remove(); if(tries < 2) setTimeout(()=> add(i, tries + 1), 1000 * (tries + 1)); else bwPartMissing(); };
     document.body.appendChild(s); }
   // once every hot script has run, so the line is theirs first
