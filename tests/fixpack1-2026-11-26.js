@@ -21,14 +21,16 @@ function world(opts){
   const row = {data: Object.assign({}, opts.cloud || {}), updated_at: opts.cloudAt || new Date(Date.now() - 86400e3).toISOString()};
   const log = [];
   const from = ()=>{ const st = {}; const api = {
-    select(c){ st.op = 'select'; st.cols = c; return api; }, eq(){ return api; },
+    select(c){ st.op = 'select'; st.cols = c; return api; }, eq(){ return api; }, neq(k, v){ st.not = v; return api; }, then(res, rej){ return api.maybeSingle().then(res, rej); },
     maybeSingle: async ()=>{ await sleep(5); log.push('select'); if(opts.failRead) return {data: null, error: {message: 'network down', code: ''}};
-      if(!st.cols || st.cols === 'data, updated_at') return {data: JSON.parse(JSON.stringify(row)), error: null};
+      if(!st.cols || st.cols === 'data, updated_at') return {data: st.not && Date.parse(st.not) === Date.parse(row.updated_at) ? null : JSON.parse(JSON.stringify(row)), error: null};
       const out = {}; st.cols.split(',').forEach(c=>{ const m = /^(\w+):data->>(\w+)$/.exec(c.trim()); if(m) out[m[1]] = row.data[m[2]] == null ? null : row.data[m[2]]; });
       return {data: out, error: null}; },
     upsert(r){ return {then: (res, rej)=> sleep(5).then(()=>{ log.push('upsert'); row.data = JSON.parse(JSON.stringify(r.data)); row.updated_at = r.updated_at; return {error: null}; }).then(res, rej)}; } }; return api; };
-  const ctx = {console: {log(){}, warn(){}, error(){}}, localStorage: ls, Date, JSON, Math, Promise, Object, Array, Set, Number, String, Map,
-    sbClient: {from}, LiveData: {available: true, progressPushedHash: null}, cloudUserId: 'u1', SEEN_KEY: 'bramblewood_arena_seen', DISCOVERED_KEY: 'bramblewood_arena_discovered',
+  // progress_patch_v2: the changed keys, only onto the row it was made for
+  const rpc = async (name, a)=>{ await sleep(5); log.push('patch'); if(Date.parse(a.p_expect) !== Date.parse(row.updated_at)) return {data: null, error: null}; Object.assign(row.data, a.p_set); a.p_unset.forEach(k=> delete row.data[k]); row.updated_at = a.p_at; return {data: row.updated_at, error: null}; };
+  const ctx = {console: {log(){}, warn(){}, error(){}}, localStorage: ls, Date, JSON, Math, Promise, Object, Array, Set, Number, String, Map, rpcMissing: ()=> false,
+    sbClient: {from, rpc}, LiveData: {available: true, progressPushedHash: null}, cloudUserId: 'u1', SEEN_KEY: 'bramblewood_arena_seen', DISCOVERED_KEY: 'bramblewood_arena_discovered',
     UI_FILTERS_KEY: 'bramblewood_ui_filters_v1', CODEX_LEVEL_KEY: 'bramblewood_codex_level_v1', myDiscoveredCardIds: new Set(), mySeenCardIds: null,
     cardStatsTrim: r=> r, hashStr: s=>{ let h = 0; for(let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; },
     liveCanWrite: ()=> true, cloudSyncSettled: ()=> true, liveTableMissing: e=> !!(e && e.code === '42P01'), migrateStoredNodeValue: (k, v)=> v,
@@ -36,7 +38,7 @@ function world(opts){
     // 2026-12-03 (TESTFIX24): PERSONAL2 adds the cosmetics, profile and stats keys to the save between the markers this cuts, with their merge rules
     BramblewoodCosmetics: require(path.join(ROOT, 'bramblewood-cosmetics.js'))};
   vm.runInNewContext(between('const PROGRESS_KEYS = [', 'const PROGRESS_LOCAL_AT_KEY').replace(/^const /gm, 'var ') + `\nvar PROGRESS_LOCAL_AT_KEY = 'bramblewood_progress_local_at';\n`
-    + ['progressSnapshot', 'snapshotHash', 'progressShrinkOk'].map(fnSrc).join('\n') + '\n' + between('// SAVE_GUARD_UI12:BEGIN', '// SAVE_GUARD_UI12:END') + `\nvar PROGRESS_SHRINK_OK_KEY = 'bw_progress_shrink_ok';\n`
+    + ['progressSnapshot', 'snapshotHash', 'progressShrinkOk'].map(fnSrc).join('\n') + '\n' + between('// SAVE_GUARD_UI12:BEGIN', '// SAVE_GUARD_UI12:END') + '\n' + between('// SAVEFAST1_PROGRESS:BEGIN', '// SAVEFAST1_PROGRESS:END') + '\n' + between('// CLOUD_READS:BEGIN', '// CLOUD_READS:END') + `\nvar PROGRESS_SHRINK_OK_KEY = 'bw_progress_shrink_ok';\n`
     + fnSrc('livePullProgress') + '\n' + fnSrc('livePushProgress') + '\nthis.$ = {progressUnionCloud, livePullProgress, livePushProgress, PROGRESS_KEYS};', ctx);
   return {ctx, ls, row, log, $: ctx.$};
 }
@@ -50,13 +52,13 @@ const cq = n=> JSON.stringify({completed: Array.from({length: n}, (_, i)=> 'm1:0
   // a push after another device added c: the cloud keeps c, and this device gains it
   { const w = world({local: {bramblewood_conquest_progress_v1: cq(3), bramblewood_arena_seen: '["a","b","x"]'}, cloud: {bramblewood_conquest_progress_v1: cq(3), bramblewood_arena_seen: '["a","b","c"]', bramblewood_arena_discovered: '["h1"]'}});
     w.$.livePushProgress(true); await sleep(60);
-    ok(w.log.join() === 'select,upsert', '1. push: reads the merged keys, then writes (' + w.log.join() + ')');
+    ok(w.log.join() === 'select,patch', '1. push: reads the row, then writes what changed (' + w.log.join() + ')');
     ok([...'abcx'].every(id=> set(w.row.data.bramblewood_arena_seen).has(id)) && set(w.row.data.bramblewood_arena_discovered).has('h1'), '1. push: the cloud keeps another device\'s seen and discovered cards');
     ok(set(w.ls.getItem('bramblewood_arena_seen')).has('c') && w.ctx.myDiscoveredCardIds.has('h1'), '1. push: this device gains them'); }
   // a failed read writes nothing
   { const w = world({failRead: true, local: {bramblewood_arena_seen: '["x"]'}, cloud: {bramblewood_arena_seen: '["c"]'}});
     w.$.livePushProgress(true); await sleep(40);
-    ok(!w.log.includes('upsert') && w.row.data.bramblewood_arena_seen === '["c"]' && w.ctx.LiveData.progressPushedHash === null, '1. push: a failed read sends nothing and retries later'); }
+    ok(!w.log.includes('upsert') && !w.log.includes('patch') && w.row.data.bramblewood_arena_seen === '["c"]' && w.ctx.LiveData.progressPushedHash === null, '1. push: a failed read sends nothing and retries later'); }
   // sign-in pull, "push" branch (this device has more progress): the cloud's seen cards are kept
   { const w = world({local: {bramblewood_conquest_progress_v1: cq(5), bramblewood_arena_seen: '["x"]'}, cloud: {bramblewood_conquest_progress_v1: cq(2), bramblewood_arena_seen: '["c"]'}});
     await w.$.livePullProgress(); await sleep(60);

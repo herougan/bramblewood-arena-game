@@ -52,7 +52,7 @@ tkEnv.addRenameTickets(50); ok(tkEnv.renameTickets() === tkEnv.RENAME_TICKET_CAP
 store.bramblewood_rename_tickets_v1 = '1';
 ok(tkEnv.spendRenameTicket() === true && tkEnv.renameTickets() === 0 && tkEnv.spendRenameTicket() === false && tkEnv.renameTickets() === 0, 'spending never goes below zero');
 const loadGuild = fnSrc('loadMyGuild');
-ok(/me\.role==='owner' && giftFounderRenameTicket\(guild\)/.test(loadGuild), 'loading your guild pays the founders\' gift to owners only');
+ok(/me\.role==='owner' && giftFounderRenameTicket\(g\)/.test(loadGuild), 'loading your guild pays the founders\' gift to owners only');
 
 // --- 2. the panel and dialog
 const roster = fnSrc('guildRosterPanelHTML');

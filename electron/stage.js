@@ -6,7 +6,7 @@ const path = require('path');
 
 const REPO = path.resolve(__dirname, '..');
 const OUT = path.join(__dirname, 'game');
-const SHIP = ['index.html', 'version.json', 'robots.txt', 'assets', 'art', 'fonts', 'licenses']; // licenses/ since 2026-10-18: the OFL and CC-BY texts must travel with the fonts and emoji
+const SHIP = ['index.html', 'version.json', 'robots.txt', 'assets', 'art', 'fonts', 'licenses', ...fs.readdirSync(REPO).filter(f=> /^page\d+\..*\.css$/.test(f))]; // 2026-12-30 (OPT1): the page's style sheets; licenses/ since 2026-10-18: the OFL and CC-BY texts must travel with the fonts and emoji
 const SKIP = /(^|[\\/])(\.|_staging|art_staging)|\.(psd|kra|xcf|md)$/i; // dotfiles, staging folders, sources and notes
 
 if(!fs.existsSync(path.join(REPO, 'index.html'))){

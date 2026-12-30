@@ -26,7 +26,7 @@ function expRelicInfo(id){
   return out;
 }
 function expArtLines(lines){ return lines.map(l=> `<span class="ex-s">${escapeHtml(l)}</span>`).join(''); }
-function expRarityStyle(r){ const d = RARITY_DEFS.find(x=> x.key === r); return d ? `style="--ex-rar:${escapeAttr(d.color)}"` : ''; }
+function expRarityStyle(r){ const d = RARITY_DEFS.find(x=> x.key === r); return d ? `data-rar style="--ex-rar:${escapeAttr(d.color)}"` : ''; }
 function expArtLine(id, attrs, extra){ const a = expRelicInfo(id);
   return `<button type="button" class="ex-line ex-art" ${expRarityStyle(a.r)} ${attrs || ''}>${expSeal(a)}<span><b>${escapeHtml(a.name)}</b><span class="ex-s ex-rar">${escapeHtml(rarityLabelOf(a.r))} · ${escapeHtml(TX('ui.ex-tier', {n: a.t}))}</span>${expArtLines(a.lines)}${extra || ''}</span></button>`; }
 function expThumb(id, defs, o){ const d = defs[id] || {}; o = o || {};

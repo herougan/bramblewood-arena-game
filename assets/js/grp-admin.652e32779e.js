@@ -2477,6 +2477,712 @@ function tutorialDeckPreviewHTML(deck){
   const defs = getCardDefs(), ids = Object.keys(deck||{}).filter(id=> deck[id] > 0 && defs[id]);
   return ids.length ? `<div class="se-deck-stacks te-stacks">${ids.sort(deckSortFn('cost')).map(id=> `<span class="se-stack" data-defid="${escapeAttr(id)}">${stackHTML(cardTileHTML(defs[id], {inPlay:true}), deck[id], '×' + deck[id])}</span>`).join('')}</div>` : '<p class="panel-sub">No cards yet.</p>';
 }
+function rv1TilesHTML(list, kind, defs, secKey){
+  if(!list.length) return '<span class="panel-sub">–</span>';
+  return list.map(e=> rv1TileHTML(e, kind, defs, secKey)).join('');
+}
+function ui13MapEggs(mapId){
+  const m = mpMapById(mapId); if(!m) return [];
+  const by = {};
+  (m.nodes || []).forEach(n=>{ if(!n || n.kind === 'tutorial' || !n.deck || n.virtual) return; let kind = 'woodland'; try{ kind = eggKindForNode(n); }catch(e){}
+    const id = 'egg-' + (EGG_KINDS[kind] ? kind : 'woodland'), p = (()=>{ try{ return eggChanceFor(n, mapId, true); }catch(e){ return 0; } })(); if(!(p > 0)) return;
+    (by[id] = by[id] || {id, nodes: [], best: 0}).nodes.push(n.key); by[id].best = Math.max(by[id].best, p); });
+  try{ if(mapId === mapIdAt(1)){ const n = (m.nodes || []).find(x=> x.key === EGG_MAP1_NODE); if(n && n.deck){ const id = 'egg-' + eggKindForNode(n); if(by[id]) by[id].sure = true; else by[id] = {id, nodes: [n.key], best: 1, sure: true}; } } }catch(e){}
+  return Object.values(by);
+}
+function ui13BabyPanelHTML(mapId, defs){
+  const eggs = ui13MapEggs(mapId).filter(x=> defs[x.id]);
+  const pct = p=> (Math.round(p * 1000) / 10) + '%';
+  const tiles = eggs.map(x=>{ const why = TX('ui.ui13-egg-why', {fights: x.nodes.join(', '), p: pct(x.best)}) + (x.sure ? ' ' + TX('ui.ui13-egg-sure', {node: EGG_MAP1_NODE}) : '');
+    return `<span class="rv1-tile is-egg is-baby" data-rv-id="${escapeAttr(x.id)}" data-rv-sec="baby" data-rv-kind="egg" data-rv-baby="1">${vis4MapCardTilesHTML([x.id], defs, {large: true, power: true, why})}<span class="rv2-pills"><b class="rv2-pill is-baby" title="${escapeAttr(TX('ui.ui13-tip-baby'))}">${escapeHtml(TX('ui.ui13-tag-baby'))}</b><b class="rv2-pill is-egg" title="${escapeAttr(why)}">🥚 ${escapeHtml(TX('ui.ui13-tag-egg'))}</b></span></span>`; }).join('');
+  return `<section class="pk1-mc-sec rv2-panel ui13-baby-sec" data-ui13-baby="1"><h3>🍼 ${escapeHtml(TX('ui.ui13-baby-title'))} <small>${eggs.length}</small></h3><p class="panel-sub">${escapeHtml(TX('ui.ui13-baby-sub'))}</p><div class="vis4-mc-row rv1-row">${tiles || '<span class="panel-sub">–</span>'}</div></section>`;
+}
+function th6Targets(n){
+  if(n == null || !(n >= 0)) return null;
+  const own = n <= 20 ? Math.round(10 - 2 * Math.max(0, n - 2) / 18) : n <= 40 ? Math.round(7 - (n - 21) / 19) : 5;
+  const carried = n <= 8 ? 5 : n <= 20 ? Math.round(5 + 8 * (n - 8) / 12) : n <= 40 ? Math.round(14 + 2 * (n - 21) / 19) : 16 + Math.floor((n - 41) / 20);
+  return {own, carried};
+}
+function rv2TargetsOf(sec, top, chosen, all){
+  const u = chosen.filter(e=> !rv2IsCarried(e)).length, c = chosen.filter(rv2IsCarried).length;
+  if(sec.key === 'cards' && top !== 'mtut'){
+    let no = null; try{ no = mapNumberOf(top); }catch(e){}
+    const t = th6Targets(no == null ? 2 : no); if(!t) return null;
+    return no != null && no <= 1 ? {n: Math.max(t.own, u), m: all.some(rv2IsCarried) ? Math.max(t.carried, c) : 0} : {n: t.own, m: t.carried};
+  }
+  if(sec.sub && sec.sub !== 'mtut12' && RV2_SIDE_UNIQUE[RV2_SIDE_CLASS[sec.sub]]) return {n: RV2_SIDE_UNIQUE[RV2_SIDE_CLASS[sec.sub]], m: Math.max(10, c)};
+  return null;
+}
+function rvFlipsSave(){ try{ localStorage.setItem(RV_FLIPS_KEY, JSON.stringify(rvFlips)); }catch(e){} }
+function rvSpecialAddSave(){ try{ localStorage.setItem(RV_SPECIAL_ADD_KEY, JSON.stringify(rvSpecialAdd)); }catch(e){} }
+function rvAddedPartHTML(top, defs){
+  const ids = rvAddedOf(top).filter(id=> defs[id]);
+  const tiles = ids.map(id=> `<span class="rv1-tile is-added" data-rv-id="${escapeAttr(id)}" data-rv-sec="special" data-rv-kind="added">${vis4MapCardTilesHTML([id], defs, {packs: true, large: true, power: true})}<span class="rv2-pills"><b class="rv2-pill is-owner">${escapeHtml(TX('ui.ff9-added-pill'))}</b></span><span class="ui13-acts"><button type="button" class="rv1-act" data-rv-act="remove-added">${escapeHtml(TX('ui.ff9-remove'))}</button></span></span>`).join('');
+  return `<div class="rv1-part is-added" data-rv-added-part${ids.length ? '' : ' hidden'}><h4>${escapeHtml(TX('ui.ff9-added-title'))} <small>${ids.length}</small></h4><div class="vis4-mc-row rv1-row">${tiles}</div></div>`;
+}
+function rv3ExportAll(){
+  const defs = getCardDefs(), nm = id=> (defs[id] && defs[id].name) || id, data = [], lines = [];
+  const flipped = (top, sec, id)=> !!rvFlips[top + '|' + sec.key + '|' + id];
+  mainConquestMaps().forEach(m=>{
+    const top = m.id, n = mapNumberOf(top), mapLabel = (n == null ? '' : 'Map ' + n + ' · ') + m.name;
+    mapPoolSections(top).forEach(sec=>{
+      const rv = rv1ReviewOf(sec, top), added = sec.key === 'special' ? rvAddedOf(top).filter(id=> defs[id]) : []; if(!rv && !added.length) return;
+      const ids = l=> (l || []).filter(e=> e && e.id).map(e=> e.id);
+      const R = rv || {}, chosen = ids(R.chosen), maybe = ids(R.maybe), cut = ids(R.cut);
+      const keep = maybe.concat(cut).filter(id=> flipped(top, sec, id)), cutNow = chosen.filter(id=> flipped(top, sec, id));
+      const row = {map: mapLabel, mapId: top, list: sec.label, listKey: sec.key, keep, cutNow, chosen, maybe, cut};
+      if(added.length) row.added = added.map(id=> ({id, name: nm(id), added: true}));
+      data.push(row);
+      const names = a=> a.length ? a.map(nm).join(', ') : '-';
+      lines.push(mapLabel + ' / ' + sec.label + ': ' + ([keep.length ? 'keep ' + keep.map(nm).join(', ') : '', cutNow.length ? 'cut ' + cutNow.map(nm).join(', ') : '', added.length ? 'added ' + added.map(nm).join(', ') : ''].filter(Boolean).join('; ') || 'no changes')
+        + ' | chosen: ' + names(chosen) + ' | maybe: ' + names(maybe) + ' | cut: ' + names(cut) + (added.length ? ' | added: ' + added.map(nm).join(', ') : ''));
+    });
+  });
+  const head = 'Bramblewood map card lists, exported ' + new Date().toISOString().slice(0, 10) + '. One line per list, in map order: "<map> / <list>: <the owner\'s Keep / Cut choices so far> | chosen: the proposal | maybe: ... | cut: ...".';
+  return {text: head + '\n' + lines.join('\n'), json: {exported: new Date().toISOString(), lists: data}};
+}
+function ff9RefreshAdded(ov, top){
+  const sec = ov.querySelector('.pk1-mc-sec[data-rv-special]'); if(!sec) return;
+  const old = sec.querySelector('[data-rv-added-part]'), tmp = document.createElement('div'); tmp.innerHTML = rvAddedPartHTML(top, getCardDefs());
+  if(old) old.replaceWith(tmp.firstChild); else sec.appendChild(tmp.firstChild);
+  try{ wireRewardZoom(ov); }catch(e){}
+  ui32McRefreshSkills(ov);
+}
+function ff9RemoveAdded(ov, top, id){
+  rvSpecialAdd[top] = rvAddedOf(top).filter(x=> x !== id); if(!rvSpecialAdd[top].length) delete rvSpecialAdd[top]; rvSpecialAddSave(); ff9RefreshAdded(ov, top);
+}
+function ff9OpenPicker(ov, top, ok){
+  ov.querySelectorAll('.ff9-picker').forEach(e=> e.remove());
+  const defs = getCardDefs(), inSpecial = new Set((mpEntry(top).special || []).concat(rvAddedOf(top)));
+  const all = Object.keys(defs).filter(ok).sort((a, b)=> String(defs[a].name).localeCompare(String(defs[b].name)));
+  const box = document.createElement('div'); box.className = 'ff9-picker'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', TX('ui.ff9-picker-title'));
+  box.innerHTML = `<div class="ff9-pk-head"><b>${escapeHtml(TX('ui.ff9-picker-title'))}</b><button type="button" class="modal-close-btn ff9-pk-x" aria-label="Close">✕</button></div><input data-text-filter type="search" class="ff9-pk-q" autocomplete="off" placeholder="${escapeAttr(TX('ui.ff9-search'))}" aria-label="${escapeAttr(TX('ui.ff9-search'))}"><div class="ff9-pk-list" role="listbox"></div>`;
+  ov.querySelector('.pk1-mc-modal').appendChild(box);
+  const q = box.querySelector('.ff9-pk-q'), list = box.querySelector('.ff9-pk-list');
+  const draw = ()=>{
+    const t = q.value.trim().toLowerCase(), hit = all.filter(id=> !t || String(defs[id].name).toLowerCase().includes(t)).slice(0, 60);
+    list.innerHTML = hit.length ? hit.map(id=>{ const has = inSpecial.has(id); return `<button type="button" class="ff9-pk-row${has ? ' is-has' : ''}" data-ff9-id="${escapeAttr(id)}"${has ? ' disabled' : ''}><span>${escapeHtml(defs[id].name)}</span><small>${escapeHtml(String(defs[id].rarity || ''))}${has ? ' · ' + escapeHtml(TX('ui.ff9-already')) : ''}</small></button>`; }).join('') : `<p class="panel-sub">${escapeHtml(TX('ui.ff9-no-match'))}</p>`;
+  };
+  q.addEventListener('input', draw); draw();
+  box.querySelector('.ff9-pk-x').onclick = ()=> box.remove();
+  box.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ e.stopPropagation(); box.remove(); } });
+  list.addEventListener('click', e=>{
+    const r = e.target.closest('.ff9-pk-row'); if(!r || r.disabled) return;
+    const id = r.dataset.ff9Id, a = rvAddedOf(top); if(!a.includes(id)) a.push(id); rvSpecialAdd[top] = a; rvSpecialAddSave();
+    inSpecial.add(id); ff9RefreshAdded(ov, top); r.disabled = true; r.classList.add('is-has'); r.querySelector('small').textContent += ' · ' + TX('ui.ff9-already');
+  });
+  try{ q.focus(); }catch(e){}
+}
+function rv1PicksText(ov){
+  const out = [];
+  ov.querySelectorAll('.pk1-mc-sec[data-rv-label]').forEach(sec=>{
+    const keep = [], cut = [];
+    sec.querySelectorAll('.rv1-tile.is-flipped').forEach(t=>{
+      const c = t.querySelector('.vis4-mc-card'), n = (c && c.getAttribute('aria-label')) || t.dataset.rvId;
+      (t.dataset.rvKind === 'chosen' ? cut : keep).push(n);
+    });
+    if(keep.length || cut.length) out.push(sec.dataset.rvLabel + ': ' + [keep.length ? 'keep ' + keep.join(', ') : '', cut.length ? 'cut ' + cut.join(', ') : ''].filter(Boolean).join('; '));
+  });
+  return out.join('\n');
+}
+function ui28AddSpecialHTML(){
+  return `<div class="ui28-sp-add"><span class="rv2-copy"><button type="button" class="btn small" id="ff9AddSpecial" aria-describedby="ff9AddTip">${escapeHtml(TX('ui.ff9-add-special'))}</button><span class="rv2-tip" id="ff9AddTip" role="tooltip">${escapeHtml(TX('ui.ff9-add-special-tip'))}</span></span></div>`;
+}
+function ms1Act(b){ const li = b.closest('[data-ms1-sid]'), row = li && ms1Rows(li.dataset.ms1Map).find(r=> r.sid === li.dataset.ms1Sid); if(!row) return;
+  if(b.dataset.ms1Act === 'yes'){ row.yes.forEach(([m, id])=> ui37SetFlag(m, id, 'yes')); row.no.forEach(([m, id])=> ui37SetFlag(m, id, 'no')); }
+  const d = ms1Done(); d[row.sid] = b.dataset.ms1Act; try{ localStorage.setItem(MS1_KEY, JSON.stringify(d)); }catch(e){}
+  const ov = b.closest('#pk1MapCardsOverlay'); if(ov) ui32McRefreshSkills(ov); }
+function mapui2Pick(mapId, L){
+  mapui2Lv = {mapId, lv: L}; const m = document.querySelector('#pk1MapCardsOverlay .pk1-mc-modal'), keep = m ? m.scrollTop : 0;
+  pk1OpenMapCards(mapId); const n = document.querySelector('#pk1MapCardsOverlay .pk1-mc-modal'); if(n) n.scrollTop = keep;
+}
+function ui22McClaudeNew(mapId, onLists, ok, defs){
+  const out = [], seen = new Set(), maps = ui22McMaps(mapId).filter(Boolean);
+  const take = (id, why)=>{ if(id && !seen.has(id) && !onLists.has(id) && defs[id] && ok(id)){ seen.add(id); out.push({id, why}); } };
+  maps.forEach(m=> ((CLAUDE_NEW.theme5 || {})[m.id] || []).forEach(e=> take(e.id, e.why)));
+  const labels = new Set(maps.map(m=>{ if(!m.sub){ const n = mapNumberOf(m.id); return n == null ? '' : String(n); } const k = ((m.nodes || [])[0] || {}).key || ''; return k.replace(/-[^-]+$/, ''); }).filter(Boolean));
+  Object.keys(CLAUDE_NEW.skillrec || {}).filter(l=> labels.has(l)).forEach(l=> CLAUDE_NEW.skillrec[l].forEach(e=> take(e.id, e.why)));
+  return out;
+}
+function c17McGroups(mapId, onLists, ok, defs, seen){
+  const e = (CLAUDE_NEW.content17 || {})[mapId]; let left = 15;
+  return ((e && e.groups) || []).map(g=> ({theme: g.theme, current: !!g.current, picks: (g.picks || []).filter(p=>{ if(!p || left <= 0 || seen.has(p.id) || onLists.has(p.id) || !defs[p.id] || !ok(p.id)) return false; seen.add(p.id); left--; return true; }).map(p=> Object.assign({}, p, {delivery: c17LiveDelivery(p, defs[p.id])}))})).filter(g=> g.picks.length);
+}
+function c17LiveDelivery(p, d){ try{ if(!d || typeof skillDeliveryOf !== 'function') return p.delivery; const e = d.effects || {};
+  const rng = Object.keys(e).some(k=> skillDeliveryOf(k) === 'ranged') || (typeof rangedSwingOf === 'function' && rangedSwingOf(e));
+  return rng ? 'ranged' : (Number(d.attack) > 0 ? 'melee' : 'none'); }catch(err){ return p.delivery; } }
+function ui22McClaudeNewHTML(mapId, defs, ok, onLists){
+  const list = ui22McClaudeNew(mapId, onLists, ok, defs), groups = c17McGroups(mapId, onLists, ok, defs, new Set(list.map(e=> e.id)));
+  if(!list.length && !groups.length) return '';
+  const pill = TX('ui.ui22-claude-new'), tip = TX('ui.ui22-claude-new-tip');
+  const tile = e=>{ const rng = e.delivery === 'ranged', dl = rng ? TX('ui.c17-ranged') : e.delivery === 'melee' ? TX('ui.c17-melee') : '';
+    return ui39PlainTileHTML(e.id, defs, e.why || '', {cls: 'is-claude ui40-tile' + (rng ? ' is-c17-ranged' : ''), attrs: ` data-ui22-claude-new="${escapeAttr(e.id)}"`, title: (e.why || '') + (dl ? ' (' + dl + ')' : ''),
+      mark: rng ? `<b class="c17-rng" title="${escapeAttr(dl)}" aria-label="${escapeAttr(dl)}">🏹</b>` : '', pills: `<b class="ui22-pill${e.source === 'new' ? ' is-c17-new' : ''}" title="${escapeAttr(tip)}">${escapeHtml(e.source === 'new' ? TX('ui.c17-new-card') : pill)}</b>`}); };
+  const n = list.length + groups.reduce((a, g)=> a + g.picks.length, 0);
+  const rows = (list.length ? `<div class="vis4-mc-row rv1-row ui40-row">${list.map(tile).join('')}</div>` : '') + groups.map(g=> `<h4 class="c17-theme${g.current ? ' is-current' : ''}" data-c17-theme="${escapeAttr(g.theme)}">${escapeHtml(g.theme)} <small>${g.picks.length}</small></h4><div class="vis4-mc-row rv1-row ui40-row">${g.picks.map(tile).join('')}</div>`).join('');
+  return `<section class="pk1-mc-sec rv2-panel ui22-claude" id="ui22McClaude"><h3>${escapeHtml(TX('ui.ui22-claude-title'))} <small>${n}</small></h3><p class="panel-sub">${escapeHtml(tip)}</p>${rows}</section>`;
+}
+function ui21McKeywordHTML(mapId, defs, ids){
+  const key = MAP_KEYWORDS[mapId]; if(!key) return '';
+  const p = skillDefOf(key); if(!p) return '';
+  const uniq = [...new Set(ids)], row = ui19McSkillRows(uniq, defs).find(r=> r.key === key);
+  const have = row ? row.ids : [], text = ui19McSkillText(row || {key, fx: {[key]: true}});
+  return `<section class="pk1-mc-sec rv2-panel ui21-kw" id="ui21McKeyword" data-ui21-keyword="${escapeAttr(key)}"><h3>${escapeHtml(TX('ui.ui21-mapkw-title'))}</h3>
+    <p class="ui21-kw-head"><span class="ui19-sk-ico" aria-hidden="true">${escapeHtml(SKILL_ICON[key] || '•')}</span> <b>${escapeHtml(p.label)}</b></p><p class="panel-sub ui21-kw-text">${escapeHtml(text)}</p>
+    <h4 class="ui21-kw-cards">${escapeHtml(TX('ui.ui21-mapkw-cards'))} <small>${have.length}</small></h4><div class="vis4-mc-row rv1-row ui40-row">${have.length ? ui40Sorted(have, defs).map(id=> ui39PlainTileHTML(id, defs, '', {cls: 'ui40-tile'})).join('')   : '<span class="panel-sub">–</span>'}</div></section>`;
+}
+function ui40Sorted(ids, defs){ return ids.filter(id=> defs[id]).sort((a, b)=> roadRarityStep(defs[a].rarity) - roadRarityStep(defs[b].rarity) || String(defs[a].name).localeCompare(String(defs[b].name))); }
+function ui40Css(){
+  if(document.getElementById('ui40Css')) return;
+  const st = document.createElement('style'); st.id = 'ui40Css';
+  st.textContent = '.pk1-mc-overlay .ui40-tile .rv2-pills{margin-top:9px; flex-wrap:wrap; justify-content:center;}'
+    + ' .pk1-mc-overlay .ui40-tile > .c17-rng{top:34%; left:-7px; right:auto; z-index:3; font-size:15px; padding:3px; border-radius:50%; background:var(--surface-2, #fff8e8); box-shadow:0 1px 3px rgba(0,0,0,.35);}';
+  document.head.appendChild(st);
+}
+function ui51MapLinksHTML(mapId, top){
+  const btn = (m, pre)=> `<button type="button" class="btn small ghost" data-ui51-go="${escapeAttr(m.id)}">${escapeHtml(pre + (m.icon ? m.icon + ' ' : '') + m.name)}</button>`;
+  if(mapId !== top){ const t = mpMapById(top); return t ? `<div class="ui51-maps" role="group" aria-label="${escapeAttr(TX('ui.ui51-main-map'))}">${btn(t, '↩ ')}</div>` : ''; }
+  const subs = mpSubsOf(top).filter(m=> !adminModeEnabled || m.id !== 'mtut');
+  return subs.length ? `<div class="ui51-maps" role="group" aria-label="${escapeAttr(TX('ui.ui51-side-maps'))}"><span class="panel-sub">${escapeHtml(TX('ui.ui51-side-maps'))}</span>${subs.map(m=> btn(m, '')).join('')}</div>` : '';
+}
+function pk1OpenMapCards(mapId){
+  const top = mpTopOf(mapId), m = mpMapById(mapId) || mpMapById(top); if(!m) return;
+  let ov = document.getElementById('pk1MapCardsOverlay');
+  if(!ov){ ov = document.createElement('div'); ov.id = 'pk1MapCardsOverlay'; ov.className = 'modal-overlay pk1-mc-overlay'; document.body.appendChild(ov); }
+  rvFlipTop = top;
+  if(!(mapui2Lv && mapui2Lv.mapId === mapId)) mapui2Lv = null; mapui2Show = mapui2LvOf(mapId);
+  const defs = getCardDefs(), ok = id=>{ const d = defs[id]; return d && !d.token && !d.test && (adminModeEnabled || !isEasterEgg(d)); };
+  const mapLabel = (m.icon ? m.icon + ' ' : '') + m.name;
+  const bars = [];
+  const inScope = s=> s.key === 'cards' ? !mpIsSub(mapId) : s.key === 'special' ? true : !!(mpIsSub(mapId) && (s.sub === mapId || (MP_EXTRA_LISTS[s.sub] && MP_EXTRA_LISTS[s.sub].map === mapId)));
+  const prosKey = !adminModeEnabled ? '' : ui44IsSub(mapId) ? 'sub:' + mapId : !mpIsSub(mapId) && mainConquestMaps().some(x=> x.id === top && !x.reserved) ? 'cards' : '';
+  const secs = mapPoolSections(top).filter(inScope).map((s, si)=>{
+    const rv = rv1ReviewOf(s, top), ids = s.ids.filter(ok), pros = s.key === prosKey;
+    if(!rv) return `<section class="pk1-mc-sec rv2-panel"${s.key === 'special' ? ' data-rv-special="1"' : ''}>${pros ? '' : `<h3>${escapeHtml(s.label)} <small>${ids.length}</small></h3>${s.key === 'special' ? ui28AddSpecialHTML() : ''}<div class="vis4-mc-row">${ids.length ? vis4MapCardTilesHTML(ids, defs, {packs: true, power: true}) : '<span class="panel-sub">–</span>'}</div>${ids.length ? `<p class="rv1-none">${escapeHtml(TX('ui.rv1-none'))}</p>` : ''}${s.key === 'special' ? rvAddedPartHTML(top, defs) : ''}`}</section>`;
+    const part = (kind, label, list)=>{ const l = (list || []).filter(e=> e && ok(e.id)); if(kind === 'cut' && !l.length) return '';   return `<div class="rv1-part is-${kind}"><h4>${escapeHtml(label)} <small>${l.length}</small></h4><div class="vis4-mc-row rv1-row">${rv1TilesHTML(l, kind, defs, s.key)}</div></div>`; };
+    const chosen = (rv.chosen || []).filter(e=> e && ok(e.id)), all = chosen.concat((rv.cut || []).filter(e=> e && ok(e.id)), (rv.maybe || []).filter(e=> e && ok(e.id)));
+    const nb = e=> !ui13IsBaby(e.id, defs);
+    const tg = rv2TargetsOf(s, top, chosen.filter(nb), all.filter(nb));
+    bars.push(`<span class="rv2-cl" data-rv2-count="${si}"><b>${escapeHtml(s.label)}</b> <span class="rv2-ct"></span></span>`);
+    return `<section class="pk1-mc-sec has-rv1 rv2-panel"${s.key === 'special' ? ' data-rv-special="1"' : ''} data-rv-i="${si}"${tg ? ` data-rv-n="${tg.n}" data-rv-m="${tg.m}"` : ''} data-rv-label="${escapeAttr(mapLabel + ' / ' + s.label)}">${pros ? '' : `<h3>${escapeHtml(s.label)}</h3>${s.key === 'special' ? ui28AddSpecialHTML() : ''}${part('chosen', TX('ui.rv1-chosen'), rv.chosen)}${part('maybe', TX('ui.rv1-maybe'), rv.maybe)}${part('cut', TX('ui.rv1-cut'), rv.cut)}${s.key === 'special' ? rvAddedPartHTML(top, defs) : ''}`}</section>`;
+  }).join('') + (adminModeEnabled ? ui13BabyPanelHTML(mapId, defs) : '');
+  const ui22Lists = new Set(mapPoolSections(top).flatMap(s=> s.ids || []));
+  try{ ui47Css(); }catch(e){}
+  try{ ui40Css(); }catch(e){}
+  const ui22Secs = (()=>{ try{ return ui22McRewardsHTML(mapId, defs, ok) + rw3FreeHTML(mapId, defs) + ui22McClaudeNewHTML(mapId, defs, ok, ui22Lists); }catch(e){ return ''; } })()
+    + (()=>{ try{ return ui21McKeywordHTML(mapId, defs, mapPoolSections(top).filter(inScope).flatMap(s=> s.ids || []).filter(ok)); }catch(e){ return ''; } })();
+  const anyRv = /has-rv1/.test(secs) || /data-rv-special/.test(secs);
+  ov.innerHTML = `<div class="modal pk1-mc-modal" role="dialog" aria-modal="true" aria-labelledby="pk1McTitle"><div class="modal-head-row"><h2 id="pk1McTitle">${escapeHtml(TX('ui.pk1-map-cards-title', {name: mapLabel}))}</h2><button type="button" class="modal-close-btn" id="pk1McClose" aria-label="Close">✕</button></div>
+    <p class="panel-sub">${escapeHtml(TX('ui.pk1-map-cards-sub'))}</p>${anyRv ? '' : ui51MapLinksHTML(mapId, top)}${anyRv ? `<div class="rv1-bar">${ui51MapLinksHTML(mapId, top)}<span class="rv2-copy"><button type="button" class="btn small" id="rv1Copy" aria-describedby="rv2CopyTip">${escapeHtml(TX('ui.rv1-copy'))}</button><span class="rv2-tip" id="rv2CopyTip" role="tooltip">${escapeHtml(TX('ui.rv2-copy-tip'))}</span></span><span class="rv2-copy"><button type="button" class="btn small" id="rv3ExportAll" aria-describedby="rv3ExportTip">${escapeHtml(TX('ui.ui3-export-all'))}</button><span class="rv2-tip" id="rv3ExportTip" role="tooltip">${escapeHtml(TX('ui.ui3-export-all-tip'))}</span></span><span class="rv2-counts">${bars.join('')}</span><span class="panel-sub" id="rv1CopyMsg" role="status"></span><span class="rv3-dl" id="rv3Dl"></span></div>` : ''}${(()=>{ try{ const g = ui32McSkillIds(top, mapId, ok); return ui19McSkillsHTML(top, g.main, defs, ok, mapId, g.other); }catch(e){ return ''; } })()  }<div class="vis4-map-cards pk1-mc-body">${secs}${ui22Secs}</div></div>`;
+  ov.hidden = false;
+  const close = ()=>{ ov.hidden = true; ov.innerHTML = ''; mapui2Show = null; document.removeEventListener('keydown', onKey); };
+  const onKey = e=>{ if(e.key === 'Escape' && !ov.hidden) close(); };
+  ov.onkeydown = e=>{ if((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.rv1-tile .vis4-mc-card')){ e.preventDefault(); e.target.click(); } };
+  document.addEventListener('keydown', onKey);
+  ov.onclick = e=>{
+    if(e.target === ov) return close();
+    { const lb = e.target.closest && e.target.closest('[data-mui2-lv]'); if(lb){ e.stopPropagation(); mapui2Pick(mapId, Number(lb.dataset.mui2Lv)); return; } }
+    if(!e.target.closest('.ps1-menu')) ov.querySelectorAll('.ps1-menu').forEach(m=> m.remove());
+    const fr = e.target.closest && e.target.closest('[data-rw3-free]'); if(fr){ e.stopPropagation(); rw3Toggle(RW3_FREE_MAP, fr.dataset.rw3Free, true, true); return; }
+    const go = e.target.closest && e.target.closest('[data-ui51-go]'); if(go){ pk1OpenMapCards(go.dataset.ui51Go); return; }
+    const ed = adminModeEnabled && e.target.closest && e.target.closest('.rv1-tile .vis4-mc-card'); if(ed){ e.stopPropagation(); ui13EditFromGallery(ov, ed.closest('.rv1-tile')); return; }
+    const b = e.target.closest && e.target.closest('.rv1-act'); if(!b) return;
+    if(b.dataset.rvAct === 'remove-added'){ ff9RemoveAdded(ov, top, b.closest('.rv1-tile').dataset.rvId); return; }
+    const t = b.closest('.rv1-tile'), on = t.classList.toggle('is-flipped'); { const k = top + '|' + t.dataset.rvSec + '|' + t.dataset.rvId; if(on) rvFlips[k] = true; else delete rvFlips[k]; rvFlipsSave(); } b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.textContent = on ? TX('ui.rv1-undo') : (t.dataset.rvKind === 'chosen' ? TX('ui.rv1-act-cut') : TX('ui.rv1-act-keep'));
+    rv2Update(ov);
+    ui32McRefreshSkills(ov);
+  };
+  ov._ui32Skills = {top, mapId, ok};
+  document.getElementById('pk1McClose').addEventListener('click', close);
+  const cp = document.getElementById('rv1Copy');
+  if(cp) cp.addEventListener('click', ()=>{
+    const txt = rv1PicksText(ov), msg = document.getElementById('rv1CopyMsg');
+    if(!txt){ msg.textContent = TX('ui.rv1-copy-none'); return; }
+    window.__rv1Last = txt;
+    try{ navigator.clipboard.writeText(txt).then(()=>{ msg.textContent = TX('ui.rv1-copied'); }, ()=>{ msg.textContent = txt; }); }catch(e){ msg.textContent = txt; }
+  });
+  const ad = document.getElementById('ff9AddSpecial'); if(ad) ad.addEventListener('click', ()=> ff9OpenPicker(ov, top, ok));
+  const ex = document.getElementById('rv3ExportAll');
+  if(ex) ex.addEventListener('click', ()=>{
+    const r = rv3ExportAll(), msg = document.getElementById('rv1CopyMsg'), dl = document.getElementById('rv3Dl'); window.__rv3Last = r;
+    try{ navigator.clipboard.writeText(r.text).then(()=>{ msg.textContent = TX('ui.ui3-export-copied'); }, ()=>{ msg.textContent = TX('ui.ui3-export-ready'); }); }catch(e){ msg.textContent = TX('ui.ui3-export-ready'); }
+    const save = (name, body, type)=>{ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], {type})); a.download = name; document.body.appendChild(a); a.click(); a.remove(); };
+    dl.innerHTML = `<button type="button" class="btn small" data-rv3-dl="txt">⬇ .txt</button> <button type="button" class="btn small" data-rv3-dl="json">⬇ .json</button>`;
+    dl.querySelector('[data-rv3-dl=txt]').onclick = ()=> save('bramblewood-map-cards.txt', r.text, 'text/plain');
+    dl.querySelector('[data-rv3-dl=json]').onclick = ()=> save('bramblewood-map-cards.json', JSON.stringify(r.json, null, 1), 'application/json');
+  });
+  rv2Update(ov);
+  try{ wireRewardZoom(ov); }catch(e){}
+  try{ rw3Wire(ov, ui44IsSub(mapId) ? mapId : top); }catch(e){}
+  try{ ui37Mount(ov, top, mapId, ok); }catch(e){}
+  try{ document.getElementById('pk1McClose').focus(); }catch(e){}
+}
+function ui47Usage(){
+  const out = new Map(); let maps = []; try{ maps = ui37MapsData(); }catch(e){}
+  maps.forEach(m=>{ const ids = new Set(ui47YesList(m.id).concat(ui47SuggestedOf(m.id))); ids.forEach(id=>{ if(!out.has(id)) out.set(id, []); out.get(id).push({id: m.id, n: m.n, name: m.name}); }); });
+  return out;
+}
+function ui47UsedChipHTML(id){
+  const u = (ui47UsageCache || ui47Usage()).get(id); if(!u || !u.length) return '';
+  const tip = TX('ui.ui47-used-tip', {n: u.length, maps: u.map(m=> TX('ui.ui37-from', {n: m.n}) + ' ' + m.name).join(', ')});
+  return `<b class="ui47-used" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}" tabindex="0">×${u.length}</b>`;
+}
+function ui47Search(q, defs, ok){
+  const words = String(q || '').toLowerCase().split(/\s+/).filter(Boolean); if(!words.length) return [];
+  const nm = id=> String(defs[id].name || '').toLowerCase();
+  return Object.keys(defs).filter(id=> defs[id] && ok(id) && words.every(w=> nm(id).includes(w) || id.includes(w)))
+    .sort((a, b)=> (nm(b).startsWith(words[0]) ? 1 : 0) - (nm(a).startsWith(words[0]) ? 1 : 0) || nm(a).localeCompare(nm(b))).slice(0, 12);
+}
+function ui47SuggestedOf(top){ const l = UI47_SUGGEST[top]; return Array.isArray(l) ? l.filter(x=> typeof x === 'string' && x) : []; }
+function ui47IsSuggested(top, id){ return ui47SuggestedOf(top).includes(id); }
+function ui47SuggestFirst(top, neu){ const sug = new Set(ui47SuggestedOf(top)); if(!sug.size) return neu; const a = neu.filter(p=> sug.has(p.id)), b = neu.filter(p=> !sug.has(p.id)); neu.length = 0; neu.push(...a, ...b); return neu; }
+function ui47IsBaby(id, defs){ try{ return !ui38Concept(id) && !!defs[id] && ui13IsBaby(id, defs); }catch(e){ return false; } }
+function ui47Counted(list, defs){ return list.filter(p=> !ui47IsBaby(p.id, defs)); }
+function rw3DeckUse(){
+  const out = new Map(), base = id=> String(id).replace(/~(raid|exposed|illusory)$/, '');
+  (typeof CONQUEST_MAPS !== 'undefined' ? CONQUEST_MAPS : []).forEach(m=> (m.nodes || []).forEach(n=> new Set(Object.keys(n.deck || {}).map(base)).forEach(id=> out.set(id, (out.get(id) || 0) + 1))));
+  return out;
+}
+function rw3MakeCtx(top, defs){ let early = new Set(); try{ early = ui19McEarlierSkillKeys(top, defs, id=> !!defs[id]); }catch(e){} return {early, use: rw3DeckUse(), fi: rw3FightIndex()}; }
+function rw3LabelsHTML(key, id, d){
+  const x = rw3Ctx; if(!x || !d) return '';
+  const chip = (cls, txt, tip)=> `<b class="ui47-used rw3-lab ${cls}" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}" tabindex="0">${txt}</b>`;
+  const use = x.use.get(id) || 0, ns = []; try{ ui18CardSkillKeys(d).forEach(({key: k})=>{ if(!x.early.has(k) && ui34DefOk(k)){ const p = skillDefOf(k); ns.push(p && p.label ? p.label : k); } }); }catch(e){}
+  const fac = typeof packsetFacLabel === 'function' ? packsetFacLabel(d) : '', el = (x.fi.get(id) || []).find(e=> e.top !== key);
+  return (use ? chip('is-use', '⚔ ' + use, TX('ui.rw3-decks', {n: use})) : '') + (ns.length ? chip('is-ns', '✨ ' + ns.length, TX('ui.rw3-newskills', {list: ns.join(', ')})) : '')
+    + (fac ? chip('is-fac', escapeHtml(fac), fac) : '') + (el ? chip('is-el', '🎯 ' + escapeHtml(el.code), TX('ui.rw3-elsewhere', {code: el.code})) : '');
+}
+function rw3Wire(ov, key){
+  if(!adminModeEnabled) return;
+  try{ packsetCss(); }catch(e){}
+  ov.onchange = rw3OnChange;
+  ov.oncontextmenu = e=>{ const t = e.target.closest && e.target.closest('.ui37-tile[data-ui37-id]'); if(!t || t.classList.contains('is-concept') || e.target.closest('.ps1-menu')) return; const id = t.dataset.ui37Id, d = getCardDefs()[id]; if(!d) return;
+    e.preventDefault(); ov.querySelectorAll('.ps1-menu').forEach(m=> m.remove()); const m = document.createElement('div'); m.className = 'ps1-menu'; m.setAttribute('role', 'menu'); m.innerHTML = rw3CtlHTML(key, id, d);
+    ov.appendChild(m); m.style.left = Math.max(4, Math.min(e.clientX, innerWidth - m.offsetWidth - 4)) + 'px'; m.style.top = Math.max(4, Math.min(e.clientY, innerHeight - m.offsetHeight - 4)) + 'px'; };
+}
+function ui42Shown(top, id){ return ui37FlagOf(top, id) === 'yes' ? 'yes' : 'no'; }
+function ui37CarriedIndex(n, maps){
+  const out = new Map();
+  if(n != null && n >= 0 && n <= 1) ui43TutorialCards().forEach(id=>{ if(!out.has(id)) out.set(id, UI47_TUT); });
+  if(n != null && n >= 0 && n <= 1 && typeof mc3DeckCards === 'function') mc3DeckCards().forEach((v, id)=>{ if(!out.has(id)) out.set(id, UI47_TUT); });
+  (maps || []).filter(m=> m && m.n != null && m.n < n).sort((a, b)=> a.n - b.n).forEach(m=>{ (m.yes || []).forEach(id=>{ if(!out.has(id)) out.set(id, m.n); }); });
+  return out;
+}
+function list1PicksOf(id){ const m = ((typeof CLAUDE_NEW !== 'undefined' && CLAUDE_NEW && CLAUDE_NEW.list1) || {})[id] || {}; return (m.picks || []).concat(m.concepts || []).filter(e=> e && typeof e.id === 'string').map(e=> ({id: e.id, why: e.why || e.role || ''})); }
+function list1SideOwnIndex(n, maps){
+  const out = new Map(); if(n == null) return out;
+  try{ ui44ProsSubs().forEach(sm=>{ const u = mapNumberOf(ui44After(sm.id)); if(u == null || u >= n) return; const own = ui37CarriedIndex(u + 1, maps); let l = []; try{ l = mpEntry(mpTopOf(sm.id)).submaps[sm.id] || []; }catch(e){}
+    l.concat(ui37Ent(sm.id).yes).forEach(id=>{ if(!own.has(id) && (!out.has(id) || out.get(id) > u)) out.set(id, u); }); }); }catch(e){}
+  return out;
+}
+function ui37Targets(top){ const n = mapNumberOf(top), sub = typeof ui44IsSub === 'function' && ui44IsSub(top), d0 = sub ? {own: 3, carried: 8}   : (th6Targets(n == null ? 2 : n) || {own: 0, carried: 0}), d = {own: Math.max(d0.own, LIST1_NEW_TARGETS[top] || 0), carried: d0.carried}, t = ui37Ent(top).t, num = v=> (v === '' || v == null || !(Number(v) >= 0)) ? null : Math.round(Number(v));
+  return {n: num(t.n) != null ? num(t.n) : d.own, c: num(t.c) != null ? num(t.c) : d.carried, dn: d.own, dc: d.carried, lo: sub && num(t.n) == null ? Math.min(1, d.own) : null  }; }
+function ui37Prospects(top, defs, ok){
+  const side = ui38SideOnly(top);
+  const out = new Map(), add = (id, src, why)=>{ if(!id || !(ui38Concept(id) || (defs[id] && ok(id))) || (src !== 'flag' && src !== 'tut' && side.has(id))) return; let e = out.get(id); if(!e){ e = {id, src: new Set(), why: ''}; out.set(id, e); } e.src.add(src); if(why && !e.why) e.why = String(why); };
+  try{ mpEntry(top).cards.forEach(id=> add(id, 'list')); }catch(e){}
+  try{ const rv = rv1ReviewOf({key: 'cards'}, top); if(rv) (rv.maybe || []).forEach(e=> e && add(e.id, 'maybe', e.why)); }catch(e){}
+  const cn = (typeof CLAUDE_NEW !== 'undefined' && CLAUDE_NEW) || {}, n = mapNumberOf(top);
+  ((cn.theme5 || {})[top] || []).forEach(e=> e && add(e.id, 'claude', e.why));
+  if(n != null) ((cn.skillrec || {})[String(n)] || []).forEach(e=> e && add(e.id, 'claude', e.why));
+  list1PicksOf(top).forEach(e=> add(e.id, 'list1', e.why));
+  const c = (cn.content17 || {})[top]; ((c && c.groups) || []).slice().sort((a, b)=> (b.current ? 1 : 0) - (a.current ? 1 : 0)).forEach(g=> (g.picks || []).forEach(p=> p && add(p.id, p.source === 'new' ? 'newcard' : 'claude', (g.theme ? g.theme + ': ' : '') + (p.why || ''))));
+  const e = ui37Ent(top); e.yes.concat(e.no).forEach(id=> add(id, 'flag'));
+  ui47AdminOf(top).forEach(id=> add(id, 'flag'));
+  ui47SuggestedOf(top).forEach(id=> add(id, 'suggest'));
+  if(n != null && n >= 0 && n <= 1) ui43TutorialCards().forEach(id=> add(id, 'tut'));
+  if(n != null && n >= 0 && n <= 1 && typeof mc3DeckCards === 'function') mc3DeckCards().forEach((v, id)=> add(id, 'tut'));
+  return out;
+}
+function ui41YesAnywhere(id){ try{ return ui37MapsData().some(m=> m.yes.includes(id)); }catch(e){ return false; } }
+function ui41Allowed(id, defs){ const d = defs[id]; return !d || !d.faction || d.faction === 'base' || ui41YesAnywhere(id); }
+function ui41Cap(top, list, defs){
+  const cap = ((UI38_PROS && UI38_PROS.rules) || {}).familyCap || 2, cnt = {}, keep = new Set(), yes = new Set(ui47YesList(top));
+  const fixed = p=> p.src.has('list') || p.src.has('tut') || p.src.has('suggest')   || p.src.has('list1')   || yes.has(p.id);
+  list.forEach(p=>{ if(fixed(p)){ keep.add(p.id); const f = ui38Family(p.id, defs); if(f) cnt[f] = (cnt[f] || 0) + 1; } });
+  list.forEach(p=>{ if(keep.has(p.id)) return; const f = ui38Family(p.id, defs); if(f && (cnt[f] || 0) >= cap) return; if(f) cnt[f] = (cnt[f] || 0) + 1; keep.add(p.id); });
+  return list.filter(p=> keep.has(p.id));
+}
+function ui37ChosenFirst(sp, yes0, key){ const f = p=> yes0.has(p.id) || ui47IsAdminAdded(key, p.id) ? 0 : 1; sp.neu.sort((a, b)=> f(a) - f(b)); sp.car.sort((a, b)=> f(a) - f(b)); return sp; }
+function ui37Split(top, defs, ok){
+  const n = mapNumberOf(top), maps = ui37MapsData(), idx = ui37CarriedIndex(n, maps), pros = ui37Prospects(top, defs, ok), neu = [], car = [];
+  const SRC = {list: 0, list1: 1, maybe: 1, claude: 2, newcard: 3, flag: 4, suggest: 5}, rank = p=> Math.min(...[...p.src].map(s=> SRC[s] == null ? 9 : SRC[s]));
+  const nm = id=> String(ui38Concept(id) ? ui38Concept(id).name : defs[id].name), rs = id=> ui38Concept(id) ? roadRarityStep(ui38Concept(id).rarity) : roadRarityStep(defs[id].rarity);
+  const by = (a, b)=> rank(a) - rank(b) || rs(a.id) - rs(b.id) || nm(a.id).localeCompare(nm(b.id));
+  pros.forEach(p=> (idx.has(p.id) ? car : neu).push(p));
+  neu.sort(by); car.sort(by);
+  const neu2 = ui41Cap(top, neu, defs); neu.length = 0; neu.push(...neu2);
+  ui38Fill(top, defs, ok, idx, neu, car);
+  const sx = list1SideOwnIndex(n, maps), idx2 = new Map(idx);
+  for(let i = neu.length - 1; i >= 0; i--){ const p = neu[i]; if(sx.has(p.id)){ idx2.set(p.id, sx.get(p.id)); neu.splice(i, 1); car.push(p); } }
+  carry1Carried(top, neu, car, idx2, carry1Earlier(n, maps, false), defs, ok);
+  ui47SuggestFirst(top, neu);
+  return {n, neu, car, extra: [], idx: idx2};
+}
+function ui37SetFlag(top, id, flag){
+  const e = ui37Ent(top); e.yes = e.yes.filter(x=> x !== id); e.no = e.no.filter(x=> x !== id);
+  if(flag === 'yes') e.yes.push(id); else if(flag === 'no') e.no.push(id);
+  if(flag !== 'yes' && ((rw3State.r || {})[top] || []).includes(id)) rw3Toggle(top, id, false);
+  ui37Picks[top] = {yes: e.yes, no: e.no, t: e.t, after: e.after, localAt: Date.now()}; ui37Save(); ui37Publish(top); ceRefreshMapChips();
+}
+function ui37SetTarget(top, k, v){ const e = ui37Ent(top), t = Object.assign({}, e.t); if(v === '' || v == null) delete t[k]; else t[k] = Math.max(0, Math.min(99, Math.round(Number(v) || 0)));
+  ui37Picks[top] = {yes: e.yes, no: e.no, t, after: e.after, localAt: Date.now()}; ui37Save(); ui37Publish(top); }
+function ui37ExportRows(){
+  const defs = getCardDefs(), rows = [], maps = ui37MapsData();
+  maps.forEach(m=>{ const e = ui37Ent(m.id), yes = ui47YesList(m.id); if(!yes.length && !e.no.length) return; let idx = ui37CarriedIndex(m.n, maps); const tg = ui37Targets(m.id);
+    let shown = []; try{ const ok0 = id=> !!defs[id] && ui41Allowed(id, defs), sp = ui37Split(m.id, defs, ok0); shown = sp.neu.concat(sp.car).map(p=> p.id); idx = sp.idx;   }catch(x){}
+    const have = new Set(yes);
+    yes.map(id=> [id, 'yes']).concat([...new Set(e.no.concat(shown))].filter(id=> !have.has(id)).map(id=> [id, 'no'])).forEach(([id, flag])=>{ const c = ui38Concept(id);
+      rows.push(Object.assign({mapNo: m.n, mapId: m.id, map: m.name, cardId: id, card: c ? c.name : (defs[id] && defs[id].name) || id, flag, group: idx.has(id) ? 'carried' : 'new', carriedFrom: idx.has(id) ? (idx.get(id) === UI47_TUT ? 'tutorial' : idx.get(id)) : null, targetNew: tg.n, targetCarried: tg.c, adminAdd: ui47IsAdminAdded(m.id, id)},
+        c ? {concept: true, animal: c.animal, family: c.family, element: c.element, rarity: c.rarity, role: c.role, conceptMap: c.mapNo} : {concept: false})); }); });
+  try{ ui44ExportRows(rows, defs); }catch(x){}
+  return rows;
+}
+function ui37ExportFile(kind){
+  const rows = ui37ExportRows(), q = v=> { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const cols = ['mapNo', 'mapId', 'map', 'cardId', 'card', 'flag', 'group', 'carriedFrom', 'targetNew', 'targetCarried', 'concept', 'animal', 'family', 'element', 'rarity', 'role', 'sub', 'unlockAfterId', 'unlockAfterNo', 'currentUnlockId'];
+  const body = kind === 'csv' ? cols.join(',') + '\n' + rows.map(r=> cols.map(c=> q(r[c])).join(',')).join('\n') + '\n' : JSON.stringify({exported: new Date().toISOString(), source: 'UI37 / UI38 map card prospects', rows, concepts: ui38ExportConcepts(), submapUnlocks: (()=>{ try{ return ui44UnlockPicks(); }catch(e){ return []; } })()}, null, 1);
+  window.__ui37Last = {kind, body};
+  try{ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], {type: kind === 'csv' ? 'text/csv' : 'application/json'})); a.download = 'bramblewood-map-picks.' + (kind === 'csv' ? 'csv' : 'json'); document.body.appendChild(a); a.click(); a.remove(); }catch(e){}
+  return body;
+}
+function ui37TileHTML(top, p, kind, defs, idx, rvMap){
+  const f = mc3Flag(top, p.id), fs = f === 'yes' ? 'yes' : 'no'  , c = ui38Concept(p.id), d = c || defs[p.id], from = idx.get(p.id), rv = rvMap && rvMap.get(p.id);
+  const names = [...p.src].filter(s=> (s !== 'flag' || p.src.size === 1) && s !== 'tut' && s !== 'suggest'  );
+  const short = (cls, mark, full, why)=> `<b class="${cls}" title="${escapeAttr(why || full)}" aria-label="${escapeAttr(full)}">${escapeHtml(mark)}</b>`;
+  const srcText = s=> UI37_SRC_TX[s] ? UI37_SRC_TX[s]() : s, SHORT = {claude: 'AI', list1: 'AI', flag: '★', newcard: '🆕', earlier: '↩'};
+  const listed = names.includes('list') ? short('ui37-src is-list', '📋', srcText('list')) : '';
+  const src = [...new Set(names.filter(s=> s !== 'list').map(s=> short('ui37-src is-' + s, SHORT[s] || srcText(s), srcText(s), s === 'earlier' ? p.why : '')))].join('');
+  const fromPill = kind !== 'new' && from != null ? (from === UI47_TUT ? `<b class="ui37-from is-tut" title="${escapeAttr(TX('ui.ui47-from-tut-tip'))}" aria-label="${escapeAttr(TX('tutorial.tutorial'))}">T</b>` : `<b class="ui37-from" title="${escapeAttr(TX('ui.ui47-from-tip', {n: from}))}">${escapeHtml(TX('ui.ui37-from', {n: from}))}</b>`) : '';
+  const admPill = ui47IsAdminAdded(top, p.id) ? short('ui47-adm', 'AI', TX('ui.ui47-admin-added')) : '', usedChip = ui47UsedChipHTML(p.id);
+  const sugPill = ui47IsSuggested(top, p.id) ? short('ui47-sug', '💡', TX('ui.ui47-suggested')) : '';
+  const btn = (k, lab)=> `<button type="button" class="ui37-yn-b is-${k}${f === k ? ' on' : ''}" data-ui37-flag="${k}" aria-pressed="${f === k ? 'true' : 'false'}">${escapeHtml(lab)}</button>`;
+  const card = c ? ui39ConceptCardHTML(c) : rv ? rv1TileHTML(rv.e, rv.kind, defs, 'cards') : ui39PlainTileHTML(p.id, defs, p.why || '');
+  let facts = c ? '' : rw3LabelsHTML(top, p.id, d), fac = ''; facts = facts.replace(/<b class="ui47-used rw3-lab is-fac"[^>]*>[^<]*<\/b>/, m=>{ fac = m; return ''; });
+  const from1 = fromPill + (rv && !c ? rw3PillHTML(p.id, d) : '') + sugPill + admPill + src + fac;
+  const row1 = card.includes('<span class="rv2-pills">') ? card.replace('<span class="rv2-pills">', ()=> '<span class="rv2-pills">' + from1) : card + `<span class="rv2-pills">${from1}</span>`;
+  return `<div class="ui37-tile ui39-tile is-${f || 'none'}${fs === 'no' ? ' ui43-no' : ''}${c ? ' is-concept' : ''}" data-ui37-id="${escapeAttr(p.id)}" data-ui37-kind="${kind}">${mc3Short(row1)}<span class="ui37-pills">${listed}${usedChip}${facts}</span>`
+    + `<span class="mc3-row3"><span class="ui37-yn" role="group" aria-label="${escapeAttr(TX('ui.ui37-flag-label', {name: d.name}))}">${btn('yes', '↩ ' + TX('ui.ui37-yes'))}${btn('no', '✂ ' + TX('ui.ui37-no'))}</span>${!c && (fs === 'yes' || rw3IsBaby(d)) ? rw3CtlHTML(top, p.id, d) : ''}</span></div>`;
+}
+function mc3Short(html){
+  const M = {starter: '🌱', baby: '👶', rw3: '🎁', claude: 'AI', owner: '★'};
+  return html.replace(/<b class="rv2-pill is-(starter|baby|pack|rw3|claude|owner)"([^>]*)>([^<]*)<\/b>/g, (m, k, attrs, txt)=> `<b class="rv2-pill is-${k}"${attrs} aria-label="${txt.replace(/"/g, '&quot;')}">${k === 'pack' ? '📦' + ((/\d+/.exec(txt) || [''])[0]) : M[k]}</b>`)
+    .replace(/(<b class="(?:ui37-src is-claude|ui47-adm|rv2-pill is-claude)"[^>]*>AI<\/b>)([\s\S]*?)<b class="(?:ui37-src is-(?:claude|list1)|ui47-adm)"[^>]*>AI<\/b>/, '$1$2');
+}
+function ui39ConceptCardHTML(c){
+  const tip = c.name + '|' + TX('ui.ui38-concept-tip', {animal: c.animal, element: c.element, rarity: c.rarity}) + ' ' + String(c.role || '').replace(/\|/g, '/');
+  const el = (typeof DMG_TYPE_LABEL !== 'undefined' && DMG_TYPE_LABEL[c.element]) || c.element, rar = typeof rarityLabelOf === 'function' ? rarityLabelOf(c.rarity) : c.rarity;
+  return `<span class="ui39-ctile"><span class="vis4-mc-card is-large ui38-concept ui39-cc rar-${escapeAttr(c.rarity)}" role="img" tabindex="0" data-zoom-tip="${escapeAttr(tip)}" aria-label="${escapeAttr(c.name)}">`
+    + `<b class="ui39-cc-name">${escapeHtml(c.name)}</b><span class="ui39-cc-art" aria-hidden="true">${escapeHtml(TX('ui.ui39-c-noart'))}</span>`
+    + `<span class="ui39-cc-line ui39-cc-animal">${escapeHtml(c.animal)}</span><span class="ui39-cc-line">${escapeHtml(el)}</span><span class="ui39-cc-line ui39-cc-rar">${escapeHtml(TX('ui.ui39-c-rarity', {rarity: rar}))}</span>`
+    + `<span class="ui39-cc-role">${escapeHtml(c.role || '')}</span></span></span>`;
+}
+function ui37HeadHTML(top, sp){
+  const tg = ui37Targets(top), yes = l=> l.filter(p=> mc3Flag(top, p.id) === 'yes').length;
+  const xn = yes(ui47Counted(sp.neu, getCardDefs()))  , yc = yes(sp.car);
+  const ct = (k, x, t, dflt, lab, cls)=> `<span class="ui37-ct ${cls}${x === t ? ' is-met' : x > t ? ' is-over' : ''}" data-ui37-ct="${k}">${escapeHtml(lab)} <b class="ui37-x">${x}</b> / <input type="number" min="0" max="99" inputmode="numeric" data-ui37-target="${k}" value="${t}" title="${escapeAttr(TX('ui.ui37-target-tip', {n: sp.n, t: dflt}))}" aria-label="${escapeAttr(TX('ui.ui37-target-tip', {n: sp.n, t: dflt}))}"></span>`;
+  return `<div class="ui37-head">${mc3MapSelectHTML(top)}`
+    + ct('n', xn, tg.n, tg.dn, TX('ui.ui37-flagged-new'), 'is-new') + ct('c', yc, tg.c, tg.dc, TX('ui.ui37-flagged-carried'), 'is-car')
+    + `<span class="ui37-exp" title="${escapeAttr(TX('ui.ui37-export-tip'))}"><button type="button" class="btn small" data-ui37-export="json">⬇ ${escapeHtml(TX('ui.ui37-export'))} .json</button><button type="button" class="btn small" data-ui37-export="csv">.csv</button></span><span class="panel-sub ui37-status" id="ui37Status" role="status">${escapeHtml(ui37StatusText())}</span></div>`
+    + `<p class="panel-sub ui37-sub">${escapeHtml(TX('ui.ui38-sub'))}</p>`;
+}
+function ui39ReviewMap(top, ok, sec){
+  const out = new Map(); let rv = null; try{ rv = rv1ReviewOf(sec || {key: 'cards'}, top); }catch(e){} if(!rv) return out;
+  [['chosen', rv.chosen], ['maybe', rv.maybe], ['cut', rv.cut]].forEach(([kind, l])=> (l || []).forEach(e=>{ if(e && ok(e.id) && !out.has(e.id)) out.set(e.id, {e, kind}); }));
+  return out;
+}
+function mc3Earlier(top, sp){
+  const n = ui44IsSub(top) ? (sp.n == null ? 0 : sp.n + 1) : sp.n, out = ui37CarriedIndex(n, ui37MapsData());
+  if(!ui44IsSub(top)) list1SideOwnIndex(n, ui37MapsData()).forEach((u, id)=>{ if(!out.has(id)) out.set(id, u); });
+  return out;
+}
+function ui37GroupsHTML(top, defs, sp, rvMap, secKey){ ui47UsageCache = ui47Usage(); rw3Ctx = rw3MakeCtx(top, defs); try{ return ui37GroupsHTML0(top, defs, sp, rvMap, secKey); } finally { ui47UsageCache = null; rw3Ctx = null; } }
+function ui37GroupsHTML0(top, defs, sp, rvMap, secKey){ secKey = secKey || 'cards';
+  const rl = (UI38_PROS && UI38_PROS.rules) || {}, mn = {new: rl.newTarget || 45};
+  const offIds = ui37Ent(top).no.filter(id=> ui38Concept(id) || defs[id]), off = new Set(offIds), may = mc3Earlier(top, sp);
+  const tileOf = (p, kind)=> ui37TileHTML(top, p, kind, defs, sp.idx, rvMap);
+  const carry = `<input type="search" class="mc3-carry" data-mc3-carry data-text-filter list="mc3Cards" autocomplete="off" placeholder="${escapeAttr(TX('ui.mc3-carry'))}" aria-label="${escapeAttr(TX('ui.mc3-carry'))}"><datalist id="mc3Cards">${[...may].filter(([id])=> defs[id] && mc3Flag(top, id) !== 'yes').map(([id, n])=> `<option value="${escapeAttr(defs[id].name)}" data-id="${escapeAttr(id)}">${escapeHtml(n === UI47_TUT ? 'T' : TX('ui.ui37-from', {n}))}</option>`).sort().join('')}</datalist>`;
+  const grp = (cls, title, all, kind)=>{ const list = all.filter(p=> !off.has(p.id)); return `<section class="pk1-mc-sec rv2-panel ui37-grp ${cls}" data-ui37-grp="${kind}"><h3>${escapeHtml(title)} <small data-ui38-n="${list.length}"${kind === 'new' ? ` title="${escapeAttr(TX('ui.ui47-baby-note'))}"` : ''}>${kind === 'new' ? ui47Counted(list, defs).length : list.length}</small> ${kind === 'new' && !ui44IsSub(top) ? `<small class="ui38-min">${escapeHtml(TX('ui.ui38-min', {n: mn.new}))}</small>` : ''}</h3><p class="mc3-line">${escapeHtml(TX(kind === 'new' ? 'ui.mc3-new-line' : 'ui.mc3-car-line'))}</p>${kind === 'carried' ? carry : ''}<div class="vis4-mc-row rv1-row ui37-row">${list.length ? list.map(p=> tileOf(p, kind)).join('') : '<span class="panel-sub">–</span>'}</div></section>`; };
+  const shown = new Set(sp.neu.concat(sp.car).map(p=> p.id).concat(offIds)), rest = {chosen: [], maybe: [], cut: []};
+  rvMap.forEach((v, id)=>{ if(!shown.has(id)) rest[v.kind].push(v.e); });
+  const part = (kind, label)=> rest[kind].length ? `<div class="rv1-part is-${kind}" data-ui39-rest="${kind}"><h4>${escapeHtml(label)} <small>${rest[kind].length}</small></h4><div class="vis4-mc-row rv1-row">${rv1TilesHTML(rest[kind], kind, defs, secKey)}</div></div>` : '';
+  const fold = offIds.length ? `<details class="pk1-mc-sec rv2-panel mc3-off"${mc3OffOpen ? ' open' : ''}><summary>${escapeHtml(TX('ui.mc3-off', {n: offIds.length}))}</summary><div class="vis4-mc-row rv1-row ui37-row">${offIds.map(id=> tileOf({id, src: new Set(['flag']), why: ''}, sp.idx.has(id) ? 'carried' : 'new')).join('')}</div></details>` : '';
+  return grp('is-new', TX('ui.ui37-new'), sp.neu, 'new') + grp('is-car', TX('ui.ui37-carried'), sp.car, 'carried')
+    + part('chosen', TX('ui.rv1-chosen')) + part('maybe', TX('ui.rv1-maybe')) + part('cut', TX('ui.rv1-cut')) + fold;
+}
+function ar1SetWants(mapId, wants){ ar1Local[mapId] = {wants, localAt: Date.now()}; ar1Save(); ar1Publish(mapId); }
+function ar1CardCarries(d, skill){
+  if(!d) return false; if(cardHasSkill(d, skill)) return true;
+  for(let l = 1; l <= 10; l++){ const a = d.levelSkills && d.levelSkills[l], b = d.levelBonus && d.levelBonus[l] && d.levelBonus[l].skills;
+    if((a && cardHasSkill({effects: a}, skill)) || (b && cardHasSkill({effects: b}, skill))) return true; }
+  return false;
+}
+function ar1IsMet(skill, ids, defs){ return ids.some(id=> ar1CardCarries(defs[id], skill)); }
+function ar1ListIds(key, ok){
+  const defs = getCardDefs(), ids = new Set(ui47YesList(key)); try{ if(!ui44IsSub(key)) ui39ReviewMap(key, ok).forEach((v, id)=>{ if(v.kind === 'chosen') ids.add(id); }); }catch(e){}
+  return [...ids].filter(id=> defs[id]);
+}
+function ar1SkillList(){
+  const seen = new Set(); return SKILL_DEFS.filter(x=> x.key && x.label && !seen.has(x.key) && seen.add(x.key)).map(x=> ({key: x.key, label: String(x.label)})).sort((a, b)=> a.label.localeCompare(b.label));
+}
+function ar1Dialog(){
+  return new Promise(resolve=>{
+    const list = ar1SkillList(); let pick = '';
+    const ov = document.createElement('div'); ov.className = 'modal-overlay bw-text-dialog ar1-dialog';
+    ov.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-label="${escapeAttr(TX('ui.ar1-title'))}">
+      <div class="modal-head-row"><h2>➕ ${escapeHtml(TX('ui.ar1-title'))}</h2><button type="button" class="modal-close-btn" data-x aria-label="${escapeAttr(TX('ui.ar1-cancel'))}">✕</button></div>
+      <p class="panel-sub">${escapeHtml(TX('ui.ar1-body'))}</p>
+      <input data-text-filter type="search" class="ar1-search" autocomplete="off" placeholder="${escapeAttr(TX('ui.ar1-search'))}" aria-label="${escapeAttr(TX('ui.ar1-search'))}">
+      <ul class="ar1-skills" role="listbox"></ul>
+      <input type="text" class="ar1-note" maxlength="200" placeholder="${escapeAttr(TX('ui.ar1-note'))}" aria-label="${escapeAttr(TX('ui.ar1-note'))}">
+      <div class="modal-actions"><button type="button" class="btn ghost" data-x>${escapeHtml(TX('ui.ar1-cancel'))}</button><button type="button" class="btn primary" data-ok disabled>${escapeHtml(TX('ui.ar1-add'))}</button></div></div>`;
+    document.body.appendChild(ov);
+    const ul = ov.querySelector('.ar1-skills'), q = ov.querySelector('.ar1-search'), note = ov.querySelector('.ar1-note'), okb = ov.querySelector('[data-ok]');
+    const paint = ()=>{ const t = q.value.trim().toLowerCase();
+      ul.innerHTML = list.filter(x=> !t || x.label.toLowerCase().includes(t)).map(x=> `<li role="option" data-ar1-skill="${escapeAttr(x.key)}" aria-selected="${x.key === pick}" class="${x.key === pick ? 'on' : ''}"><span aria-hidden="true">${escapeHtml(SKILL_ICON[x.key] || '•')}</span> ${escapeHtml(x.label)}</li>`).join('');
+      okb.disabled = !pick; };
+    const done = v=>{ ov.remove(); resolve(v); };
+    ov.querySelectorAll('[data-x]').forEach(b=> b.onclick = ()=> done(null)); ov.onclick = e=>{ if(e.target === ov) done(null); };
+    ul.onclick = e=>{ const li = e.target.closest('[data-ar1-skill]'); if(li){ pick = li.dataset.ar1Skill; paint(); } };
+    q.addEventListener('input', paint); okb.onclick = ()=>{ if(pick) done({skill: pick, note: note.value.trim().slice(0, 200)}); };
+    ov.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ e.stopPropagation(); done(null); } else if(e.key === 'Enter' && pick && e.target !== q){ e.preventDefault(); okb.click(); } });
+    paint(); q.focus();
+  });
+}
+function ar1Css(){
+  if(document.getElementById('ar1Css')) return;
+  const st = document.createElement('style'); st.id = 'ar1Css';
+  st.textContent = '.ar1-box{display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:6px 0; max-width:100%;} .ar1-tiles{flex:1 1 100%; display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0; list-style:none;}'
+    + ' .ar1-tile{display:flex; align-items:flex-start; gap:6px; max-width:100%; min-width:0; padding:6px 8px; border-radius:10px; border:1px dashed var(--accent); background:var(--surface-2); color:var(--ink);} .ar1-tile.is-met{opacity:.6; border-style:solid;}'
+    + ' .ar1-tile .ar1-t{min-width:0; overflow-wrap:anywhere;} .ar1-tile small{color:var(--ink-muted);} .ar1-x{flex:none; min-width:32px; min-height:32px;}'
+    + ' .ar1-skills{list-style:none; margin:6px 0; padding:0; max-height:220px; overflow-y:auto; border-radius:10px; border:1px solid var(--surface-border); background:var(--surface-2);} .ar1-skills li{padding:8px 10px; cursor:pointer;} .ar1-skills li.on, .ar1-skills li:hover{background:var(--accent); color:var(--accent-ink);}'
+    + ' .ar1-search, .ar1-note{width:100%; box-sizing:border-box; font:inherit; padding:7px 10px; border-radius:10px; border:1px solid var(--surface-border); background:var(--surface-2); color:var(--ink);}';
+  document.head.appendChild(st);
+}
+function ar1Mount(after, key, ok){
+  ar1Css();
+  const box = document.createElement('div'); box.id = 'ar1Wants'; box.className = 'ar1-box'; after.insertAdjacentElement('afterend', box);
+  const draw = ()=>{
+    const defs = getCardDefs(), ids = ar1ListIds(key, ok), all = ar1WantsOf(key).map((w, i)=> ({w, i, met: ar1IsMet(w.skill, ids, defs)})), nMet = all.filter(x=> x.met).length;
+    const shown = all.filter(x=> !x.met || ar1ShowMet);
+    box.innerHTML = `<button type="button" class="btn small" id="ar1AddBtn">➕ ${escapeHtml(TX('ui.ar1-btn'))}</button>`
+      + (nMet ? `<label class="panel-sub"><input type="checkbox" id="ar1MetChk" ${ar1ShowMet ? 'checked' : ''}> ${escapeHtml(TX('ui.ar1-show-met', {n: nMet}))}</label>` : '')
+      + (shown.length ? `<ul class="ar1-tiles">${shown.map(({w, i, met})=> { const p = skillDefOf(w.skill), lab = p ? p.label : w.skill;
+        return `<li class="ar1-tile${met ? ' is-met' : ''}" data-ar1-want="${escapeAttr(w.skill)}"><span aria-hidden="true">${met ? '✔' : '➕'} ${escapeHtml(SKILL_ICON[w.skill] || '•')}</span><span class="ar1-t"><b>${escapeHtml(TX(met ? 'ui.ar1-met' : 'ui.ar1-wanted'))}: ${escapeHtml(lab)}</b>${w.note ? ` <small>${escapeHtml(w.note)}</small>` : ''}</span>`
+          + `<button type="button" class="btn small ghost ar1-x" data-ar1-rm="${i}" aria-label="${escapeAttr(TX('ui.ar1-remove', {skill: lab}))}" title="${escapeAttr(TX('ui.ar1-remove', {skill: lab}))}">✕</button></li>`; }).join('')}</ul>` : '');
+  };
+  box.addEventListener('click', async e=>{
+    const t = e.target; let b;
+    if(t.closest('#ar1AddBtn')){ e.stopPropagation(); const r = await ar1Dialog(); if(!r) return; ar1SetWants(key, ar1WantsOf(key).concat([{skill: r.skill, note: r.note, at: new Date().toISOString()}])); draw(); }
+    else if((b = t.closest('[data-ar1-rm]'))){ e.stopPropagation(); const i = Number(b.dataset.ar1Rm); ar1SetWants(key, ar1WantsOf(key).filter((_, j)=> j !== i)); draw(); }
+  });
+  box.addEventListener('change', e=>{ if(e.target.id === 'ar1MetChk'){ ar1ShowMet = e.target.checked; draw(); } });
+  ar1Live = {key, draw}; return {box, draw};
+}
+function ui37Mount(ov, top, mapId, ok){
+  ui37Live = null;
+  const isSub = ui44IsSub(mapId);
+  if(!adminModeEnabled || (mpIsSub(mapId) && !isSub)) return;
+  const modal = ov.querySelector('.pk1-mc-modal'), body = modal && modal.querySelector('.pk1-mc-body'); if(!body || !(isSub || ui37MapsData().some(m=> m.id === top))) return;
+  const key = isSub ? mapId : top, subSec = isSub ? mapPoolSections(top).find(x=> x.sub === mapId) : null;
+  const yes0 = new Set(ui37Ent(key).yes);
+  try{ localStorage.removeItem(UI37_VIEW_KEY); }catch(e){}
+  const keys = mapPoolSections(top).filter(s=> isSub ? (s.key === 'special' || s.sub === mapId || (MP_EXTRA_LISTS[s.sub] && MP_EXTRA_LISTS[s.sub].map === mapId)) : (s.key === 'cards' || s.key === 'special')).map(s=> s.key), old = body.children[keys.indexOf(isSub ? 'sub:' + mapId : 'cards')];
+  const wrap = document.createElement('section'); wrap.id = 'ui37Pros'; wrap.className = 'pk1-mc-sec ui39-list';
+  if(old && old.matches('.pk1-mc-sec:not(.ui13-baby-sec)') && !old.hasAttribute('data-rv-special')){ ['data-rv-i', 'data-rv-n', 'data-rv-m', 'data-rv-label'].forEach(a=>{ if(old.hasAttribute(a)) wrap.setAttribute(a, old.getAttribute(a)); }); if(old.classList.contains('has-rv1')) wrap.classList.add('has-rv1'); old.replaceWith(wrap); }
+  else body.insertBefore(wrap, body.firstChild);
+  const cl = modal.querySelector('#ui22McClaude'); if(cl) cl.remove();
+  const head = document.createElement('div'); head.className = 'ui39-head'; head.id = 'ui39Head';
+  const at = modal.querySelector(':scope > .rv1-bar') || modal.querySelector('.modal-head-row + .panel-sub') || modal.querySelector('.modal-head-row'); at.insertAdjacentElement('afterend', head);
+  modal.dataset.ui39 = '1'; ui38Css(); ui47Css();
+  const addBox = document.createElement('div'); addBox.id = 'ui47Add'; addBox.className = 'ui47-add';
+  addBox.innerHTML = `<button type="button" class="btn small" id="ui47AddBtn" aria-expanded="false" aria-controls="ui47AddPanel">➕ ${escapeHtml(TX('ui.ui47-add'))}</button><span class="panel-sub ui47-msg" id="ui47Msg" role="status"></span>`
+    + `<div class="ui47-panel" id="ui47AddPanel" hidden><input data-text-filter type="search" id="ui47AddIn" class="ui47-in" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ui47AddList" aria-autocomplete="list" placeholder="${escapeAttr(TX('ui.ui47-add-ph'))}" aria-label="${escapeAttr(TX('ui.ui47-add-ph'))}"><ul class="ui47-list" id="ui47AddList" role="listbox"></ul></div>`;
+  head.insertAdjacentElement('afterend', addBox);
+  const wantsBox = ar1Mount(addBox, key, ok);
+  const aBtn = addBox.querySelector('#ui47AddBtn'), aPanel = addBox.querySelector('#ui47AddPanel'), aIn = addBox.querySelector('#ui47AddIn'), aList = addBox.querySelector('#ui47AddList'), aMsg = addBox.querySelector('#ui47Msg');
+  let aAct = 0, aRes = [];
+  const aClose = ()=>{ aPanel.hidden = true; aBtn.setAttribute('aria-expanded', 'false'); aIn.setAttribute('aria-expanded', 'false'); aIn.value = ''; aList.innerHTML = ''; aRes = []; };
+  const aShow = ()=>{ const defs = getCardDefs(); aRes = ui47Search(aIn.value, defs, ok); aAct = Math.min(aAct, Math.max(0, aRes.length - 1));
+    aList.innerHTML = aIn.value.trim() ? (aRes.length ? aRes.map((id, i)=>{ const d = defs[id], yes = ui42Shown(key, id) === 'yes'; return `<li role="option" id="ui47Opt${i}" data-ui47-pick="${escapeAttr(id)}" aria-selected="${i === aAct}" class="${i === aAct ? 'on' : ''}"><b>${escapeHtml(d.name)}</b> <small>${escapeHtml([d.rarity, d.animal].filter(Boolean).join(' · '))}${yes ? ' · ' + escapeHtml(TX('ui.ui47-add-yes')) : ''}</small></li>`; }).join('') : `<li class="ui47-none" role="presentation">${escapeHtml(TX('ui.ui47-add-none'))}</li>`) : '';
+    aIn.setAttribute('aria-expanded', aRes.length ? 'true' : 'false'); if(aRes.length) aIn.setAttribute('aria-activedescendant', 'ui47Opt' + aAct); else aIn.removeAttribute('aria-activedescendant'); };
+  const aPick = id=>{ const defs = getCardDefs(); if(!id || !defs[id]) return; if(mc3Flag(key, id) !== 'yes') ui37SetFlag(key, id, 'yes'); aClose(); draw();
+    const tile = wrap.querySelector(`.ui37-tile[data-ui37-id="${CSS.escape(id)}"]`), g = tile && tile.closest('[data-ui37-grp]'), grp = g ? g.dataset.ui37Grp : '';
+    aMsg.textContent = grp ? TX('ui.ui47-added', {name: defs[id].name, group: grp === 'new' ? TX('ui.ui37-new') : TX('ui.ui37-carried')}) : '';
+    if(tile){ try{ tile.scrollIntoView({block: 'center'}); }catch(e){} tile.classList.add('ui47-hl'); setTimeout(()=> tile.classList.remove('ui47-hl'), 2500); }
+    try{ aBtn.focus(); }catch(e){} };
+  aBtn.addEventListener('click', e=>{ e.stopPropagation(); if(aPanel.hidden){ aPanel.hidden = false; aBtn.setAttribute('aria-expanded', 'true'); aIn.focus(); } else aClose(); });
+  aIn.addEventListener('input', ()=>{ aAct = 0; aShow(); });
+  aIn.addEventListener('keydown', e=>{
+    if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); if(aRes.length){ aAct = (aAct + (e.key === 'ArrowDown' ? 1 : aRes.length - 1)) % aRes.length; aShow(); const o = aList.querySelector('.on'); if(o) o.scrollIntoView({block: 'nearest'}); } }
+    else if(e.key === 'Enter'){ e.preventDefault(); if(aRes[aAct]) aPick(aRes[aAct]); }
+    else if(e.key === 'Escape'){ e.stopPropagation(); aClose(); try{ aBtn.focus(); }catch(x){} } });
+  aList.addEventListener('click', e=>{ const li = e.target.closest('[data-ui47-pick]'); if(li){ e.stopPropagation(); aPick(li.dataset.ui47Pick); } });
+  const draw = ()=>{ const keep = modal.scrollTop, defs = getCardDefs(), ok2 = id=> ok(id) && (ui41Allowed(id, defs) || ui37Ent(key).no.includes(id))  ;
+    if(isSub){ const sp = ui37ChosenFirst(ui44Split(mapId, defs, ok2), yes0, key); head.innerHTML = ui44HeadHTML(mapId, sp) + mapui2BarHTML(mapId); wrap.innerHTML = ui37GroupsHTML(mapId, defs, sp, ui39ReviewMap(top, ok2, subSec), 'sub:' + mapId); }
+    else { const sp = ui37ChosenFirst(ui37Split(top, defs, ok2), yes0, key); head.innerHTML = ui37HeadHTML(top, sp) + mapui2BarHTML(mapId); wrap.innerHTML = ui37GroupsHTML(top, defs, sp, ui39ReviewMap(top, ok2)); }
+    try{ wireRewardZoom(wrap); }catch(e){} try{ wantsBox.draw(); }catch(e){} rv2Update(ov); ui32McRefreshSkills(ov);   modal.scrollTop = keep; };
+  const onClick = e=>{
+    const t = e.target; let b;
+    if((b = t.closest('[data-ui37-flag]'))){ e.stopPropagation(); const tile = b.closest('.ui37-tile'), id = tile.dataset.ui37Id, want = b.dataset.ui37Flag === 'yes' ? 'yes' : 'no'; if(mc3Flag(key, id) !== want) ui37SetFlag(key, id, want); draw(); return; }
+    if((b = t.closest('[data-ui37-export]'))){ e.stopPropagation(); ui37ExportFile(b.dataset.ui37Export); return; }
+  };
+  head.addEventListener('click', onClick); wrap.addEventListener('click', onClick);
+  wrap.addEventListener('toggle', e=>{ if(e.target.matches && e.target.matches('.mc3-off')) mc3OffOpen = e.target.open; }, true);
+  wrap.addEventListener('change', e=>{ const inp = e.target.closest && e.target.closest('[data-mc3-carry]'); if(!inp) return; const o = [...wrap.querySelectorAll('#mc3Cards option')].find(x=> x.value.toLowerCase() === inp.value.trim().toLowerCase()); if(o) aPick(o.dataset.id); });
+  head.addEventListener('change', e=>{
+    if(e.target.matches && e.target.matches('[data-mc3-map]')){ mc3Go(e.target.value); return; }
+    const sel = e.target.closest && e.target.closest('[data-ui44-after]'); if(sel){ ui44SetAfter(key, sel.value); draw(); return; }
+    const inp = e.target.closest && e.target.closest('[data-ui37-target]'); if(!inp) return; ui37SetTarget(key, inp.dataset.ui37Target, inp.value); draw(); });
+  ui37Live = {ov, top, draw};
+  draw();
+}
+function ui44MainByNo(n){ return mainConquestMaps().filter(m=> !m.reserved).find(m=> mapNumberOf(m.id) === n) || null; }
+function ui44CurrentAfter(subId){
+  const m = mpMapById(subId); let n = null; try{ const a = m && m.entry && m.entry.afterMapCleared; n = a ? mapUnlockNumberOf(a) : mapNumberOf(subId); }catch(e){}
+  if(n == null) n = mapNumberOf(subId);
+  const mm = ui44MainByNo(n); return mm ? mm.id : '';
+}
+function ui44After(subId){ const a = ui37Ent(subId).after; return a && ui44MainByNo(mapNumberOf(a)) ? a : ui44CurrentAfter(subId); }
+function ui44SetAfter(subId, mainId){
+  const e = ui37Ent(subId); ui37Picks[subId] = {yes: e.yes, no: e.no, t: e.t, after: mainId === ui44CurrentAfter(subId) ? '' : mainId  , localAt: Date.now()}; ui37Save(); ui37Publish(subId);
+}
+function ui44UnlockPicks(){ return ui44ProsSubs().filter(m=> ui37Ent(m.id).after).map(m=>{ const a = ui37Ent(m.id).after, c = ui44CurrentAfter(m.id); return {subId: m.id, name: m.name, unlockAfterId: a, unlockAfterNo: mapNumberOf(a), currentUnlockId: c, currentUnlockNo: mapNumberOf(c)}; }); }
+function ui44Split(subId, defs, ok){
+  const top = mpTopOf(subId), afterId = ui44After(subId), un = mapNumberOf(afterId), maps = ui37MapsData(), idx = ui37CarriedIndex((un == null ? 0 : un) + 1, maps), all = new Map();
+  const add = (id, src, why)=>{ if(!id || !(ui38Concept(id) || (defs[id] && ok(id)))) return; let e = all.get(id); if(!e){ e = {id, src: new Set(), why: ''}; all.set(id, e); } e.src.add(src); if(why && !e.why) e.why = String(why); };
+  const full = ui37CarriedIndex(Infinity, maps), later = id=> full.has(id) && !idx.has(id);
+  const prop = (id, src, why)=>{ if(!later(id)) add(id, src, why); };
+  try{ (mpEntry(top).submaps[subId] || []).forEach(id=> add(id, 'list')); }catch(e){}
+  try{ const rv = rv1ReviewOf({key: 'sub:' + subId, sub: subId}, top); if(rv) (rv.maybe || []).forEach(e=> e && prop(e.id, 'maybe', e.why)); }catch(e){}
+  const P = UI44_SIDE[subId] || {}; (P.fits || []).forEach(id=> prop(id, 'claude')); (P.add || []).forEach(e=> e && prop(e.id, 'claude', e.why));
+  list1PicksOf(subId).forEach(e=> prop(e.id, 'list1', e.why));
+  const f = ui37Ent(subId); f.yes.concat(f.no).forEach(id=> add(id, 'flag'));
+  ui47SuggestedOf(subId).forEach(id=> prop(id, 'suggest'));
+  const SRC = {list: 0, list1: 1, maybe: 1, claude: 2, newcard: 3, flag: 4}, rank = p=> Math.min(...[...p.src].map(s=> SRC[s] == null ? 9 : SRC[s]));
+  const nm = id=> String(ui38Concept(id) ? ui38Concept(id).name : defs[id].name), rs = id=> ui38Concept(id) ? roadRarityStep(ui38Concept(id).rarity) : roadRarityStep(defs[id].rarity);
+  const neu = [], car = []; all.forEach(p=> (idx.has(p.id) ? car : neu).push(p));
+  carry1Carried(subId, neu, car, idx, carry1Earlier((un == null ? 0 : un) + 1, maps, true), defs, ok);
+  neu.sort((a, b)=> rank(a) - rank(b) || rs(a.id) - rs(b.id) || nm(a.id).localeCompare(nm(b.id)));
+  car.sort((a, b)=> idx.get(a.id) - idx.get(b.id) || rs(a.id) - rs(b.id) || nm(a.id).localeCompare(nm(b.id)));
+  return {n: un, afterId, neu: ui47SuggestFirst(subId, ui41Cap(subId, neu, defs)), car, extra: [], idx};
+}
+function ui44HeadHTML(subId, sp){
+  const tg = ui37Targets(subId), yes = l=> l.filter(p=> ui37FlagOf(subId, p.id) === 'yes').length, cur = ui44CurrentAfter(subId);
+  const mains = mainConquestMaps().filter(x=> !x.reserved && mapNumberOf(x.id) != null && (mapNumberOf(x.id) <= 20 || x.id === cur || x.id === sp.afterId));
+  const opts = mains.map(x=> `<option value="${escapeAttr(x.id)}"${x.id === sp.afterId ? ' selected' : ''}>${escapeHtml(TX('ui.ui37-from', {n: mapNumberOf(x.id)}) + ' · ' + (x.icon ? x.icon + ' ' : '') + x.name + (x.id === cur ? ' ' + TX('ui.ui44-current') : ''))}</option>`).join('');
+  const ct = (k, x, t, dflt, lab, cls)=> { const tt = TX('ui.ui44-target-tip', {t: dflt}), lo = k === 'n' && tg.lo != null ? tg.lo : t;   return `<span class="ui37-ct ${cls}${x >= lo && x <= t ? ' is-met' : x > t ? ' is-over' : ''}" data-ui37-ct="${k}">${escapeHtml(lab)} <b class="ui37-x">${x}</b> / <input type="number" min="0" max="99" inputmode="numeric" data-ui37-target="${k}" value="${t}" title="${escapeAttr(tt)}" aria-label="${escapeAttr(tt)}"></span>`; };
+  return `<div class="ui37-head ui44-head"><span class="ui44-sel"><label class="ui44-after"><span>${escapeHtml(TX('ui.ui44-unlocks-after'))}</span> <select data-ui44-after aria-label="${escapeAttr(TX('ui.ui44-unlocks-after'))}">${opts}</select></label><span class="panel-sub ui44-note">${escapeHtml(TX('ui.ui44-after-note'))}</span></span>${mc3MapSelectHTML(subId)}`
+    + ct('n', yes(ui47Counted(sp.neu, getCardDefs())), tg.n, tg.dn, TX('ui.ui37-flagged-new'), 'is-new') + ct('c', yes(sp.car), tg.c, tg.dc, TX('ui.ui37-flagged-carried'), 'is-car')
+    + `<span class="ui37-exp" title="${escapeAttr(TX('ui.ui37-export-tip'))}"><button type="button" class="btn small" data-ui37-export="json">⬇ ${escapeHtml(TX('ui.ui37-export'))} .json</button><button type="button" class="btn small" data-ui37-export="csv">.csv</button></span><span class="panel-sub ui37-status" id="ui37Status" role="status">${escapeHtml(ui37StatusText())}</span></div>`
+    + `<p class="panel-sub ui37-sub">${escapeHtml(TX('ui.ui44-sub'))}</p>`;
+}
+function ui44ExportRows(rows, defs){
+  ui44ProsSubs().forEach(sm=>{ const e = ui37Ent(sm.id); if(!e.yes.length && !e.no.length && !e.after) return;
+    const ok0 = id=> !!defs[id] && ui41Allowed(id, defs), sp = ui44Split(sm.id, defs, ok0), tg = ui37Targets(sm.id), shown = sp.neu.concat(sp.car).map(p=> p.id), have = new Set(e.yes), cur = ui44CurrentAfter(sm.id);
+    const base = {mapNo: sp.n, mapId: sm.id, map: sm.name, targetNew: tg.n, targetCarried: tg.c, sub: true, unlockAfterId: sp.afterId, unlockAfterNo: sp.n, currentUnlockId: cur}, n0 = rows.length;
+    e.yes.map(id=> [id, 'yes']).concat([...new Set(e.no.concat(shown))].filter(id=> !have.has(id)).map(id=> [id, 'no'])).forEach(([id, flag])=>{ const c = ui38Concept(id);
+      rows.push(Object.assign({}, base, {cardId: id, card: c ? c.name : (defs[id] && defs[id].name) || id, flag, group: sp.idx.has(id) ? 'carried' : 'new', carriedFrom: sp.idx.has(id) ? (sp.idx.get(id) === UI47_TUT ? 'tutorial' : sp.idx.get(id)) : null}, c ? {concept: true, animal: c.animal, family: c.family, element: c.element, rarity: c.rarity, role: c.role} : {concept: false})); });
+    if(rows.length === n0) rows.push(Object.assign({}, base, {cardId: '', card: '', flag: 'unlock', group: ''}));
+  });
+}
+function ui38Concept(id){ return (typeof id === 'string' && UI38_CONCEPTS[id]) || null; }
+function ui38Family(id, defs){ const c = ui38Concept(id); return c ? c.family : ((UI38_PROS.family || {})[id] || (defs[id] && defs[id].animal) || ''); }
+function ui38SideOnly(top){
+  const main = new Set(), side = new Set(), own = new Set();
+  try{ mainConquestMaps().forEach(m=>{ const e = mpEntry(m.id); e.cards.forEach(id=> main.add(id)); Object.values(e.submaps || {}).forEach(l=> (l || []).forEach(id=>{ side.add(id); if(m.id === top) own.add(id); })); }); }catch(e){}
+  main.forEach(id=> side.delete(id));
+  if(top){ let mine = []; try{ mine = mpEntry(top).cards; }catch(e){} own.forEach(id=>{ if(!mine.includes(id)) side.add(id); }); }
+  return side;
+}
+function ui38WhyText(codes){ return String(codes || '').split('').filter(k=> UI38_WHY[k]).map(k=> UI38_WHY[k]()).join(' · '); }
+function ui38Fill(top, defs, ok, idx, neu, car){
+  const R = UI38_PROS.rules || {}, cap = R.familyCap || 2, minS = R.newMinScore || 4, newMax = R.newMax || 60, M = (UI38_PROS.maps || {})[top] || {fit: [], concepts: []};
+  const side = ui38SideOnly(top), have = new Set(neu.concat(car).map(p=> p.id)), fam = l=>{ const c = {}; l.forEach(p=>{ const f = ui38Family(p.id, defs); if(f) c[f] = (c[f] || 0) + 1; }); return c; };
+  const fn = fam(neu), fc = fam(car), usable = id=> !have.has(id) && !side.has(id) && !!defs[id] && ok(id);
+  const take = (list, cnt, id, src, why)=>{ const f = ui38Family(id, defs); if(f && (cnt[f] || 0) >= cap) return false; if(f) cnt[f] = (cnt[f] || 0) + 1; have.add(id); list.push({id, src: new Set([src]), why: why || ''}); return true; };
+  const concepts = (M.concepts || []).filter(c=> !have.has(c.id) && !idx.has(c.id));
+  const cn = ()=> typeof ui47IsBaby === 'function' ? neu.filter(p=> !ui47IsBaby(p.id, defs)).length : neu.length;
+  (M.fit || []).forEach(([id, sc, codes])=>{ if(cn() + concepts.length >= newMax || sc < minS || idx.has(id) || !usable(id)) return; take(neu, fn, id, 'fit', ui38WhyText(codes)); });
+  concepts.forEach(c=>{ have.add(c.id); neu.push({id: c.id, src: new Set(['concept']), why: c.role || ''}); });
+}
+function ui38ExportConcepts(){ return Object.values(UI38_CONCEPTS).map(c=> ({id: c.id, mapNo: c.mapNo, mapId: c.mapId, name: c.name, animal: c.animal, family: c.family, element: c.element, rarity: c.rarity, role: c.role, flag: ui42Shown(c.mapId, c.id)})); }
+function carry1Earlier(n, maps, side){
+  const out = ui37CarriedIndex(n, maps);
+  (maps || []).filter(m=> m && m.n != null && m.n < n).sort((a, b)=> a.n - b.n).forEach(m=> (m.list || []).forEach(id=>{ if(!out.has(id)) out.set(id, m.n); }));
+  if(!side) list1SideOwnIndex(n, maps).forEach((u, id)=>{ if(!out.has(id)) out.set(id, u); });
+  return out;
+}
+function carry1Carried(mapId, neu, car, idx, may, defs, ok){
+  const keep = car.filter(p=> p.src.has('list') || p.src.has('flag')); car.length = 0; car.push(...keep);
+  (CARRY1_PICKS[mapId] || []).forEach(e=>{ if(!e || !may.has(e.id) || !defs[e.id] || !ok(e.id)) return;
+    const i = neu.findIndex(x=> x.id === e.id); if(i >= 0) car.push(neu.splice(i, 1)[0]);
+    let p = car.find(x=> x.id === e.id); if(!p){ p = {id: e.id, src: new Set(), why: ''}; car.push(p); } p.src.add('earlier'); p.why = e.why || p.why; if(!idx.has(e.id)) idx.set(e.id, may.get(e.id)); });
+  return car;
+}
+function ui29PicksText(keys){
+  const defs = getCardDefs(), nm = id=> (defs[id] && defs[id].name) || id, lines = [];
+  keys.forEach(key=>{ const p = ui29PicksOf(key), parts = [];
+    if(p.cut.length) parts.push('cut ' + p.cut.map(nm).join(', ')); if(p.accept.length) parts.push('accept ' + p.accept.map(nm).join(', '));
+    if(p.reject.length) parts.push('reject ' + p.reject.map(nm).join(', ')); if(p.added.length) parts.push('added ' + p.added.map(nm).join(', '));
+    if(parts.length) lines.push(ui29PlanNameOf(key) + ' [' + key + ']: ' + parts.join('; ')); });
+  return lines.join('\n');
+}
+function ui29ExportAll(){
+  const defs = getCardDefs(), nm = id=> (defs[id] && defs[id].name) || id, data = [], lines = [], seen = new Set();
+  ui29Lists().forEach(l=>{ if(seen.has(l.plan)) return; seen.add(l.plan);
+    const live = ui29ListCards(l, defs), pr = ui29Proposal(l, live), p = ui29PicksOf(l.plan);
+    const row = {list: l.plan, name: l.name, now: live, cut: p.cut, accept: p.accept, reject: p.reject, added: p.added, suggested: pr.sug.map(s=> ({id: s.id, kind: s.kind, from: s.from || undefined})), proposedOut: Object.keys(pr.out).map(id=> Object.assign({id}, pr.out[id]))};
+    data.push(row);
+    const mk = [p.cut.length ? 'cut ' + p.cut.map(nm).join(', ') : '', p.accept.length ? 'accept ' + p.accept.map(nm).join(', ') : '', p.reject.length ? 'reject ' + p.reject.map(nm).join(', ') : '', p.added.length ? 'added ' + p.added.map(nm).join(', ') : ''].filter(Boolean).join('; ') || 'no changes';
+    const open = pr.sug.filter(s=> !p.accept.includes(s.id) && !p.reject.includes(s.id)).map(s=> nm(s.id));
+    lines.push(l.name + ' [' + l.plan + ']: ' + mk + ' | now ' + live.length + ' cards | suggested ' + pr.sug.length + (open.length ? ' (unmarked: ' + open.join(', ') + ')' : '') + ' | proposed out: ' + (Object.keys(pr.out).map(nm).join(', ') || '-'));
+  });
+  const head = 'Bramblewood pack editor picks, exported ' + new Date().toISOString().slice(0, 10) + ' (plan ' + (ui29Plan().built || '?') + '). One line per list: "<list> [key]: <the owner\'s cut / accept / reject / added marks> | now N cards | suggested ... | proposed out ...".';
+  return {text: head + '\n' + lines.join('\n'), json: {exported: new Date().toISOString(), plan: ui29Plan().built || '', lists: data}};
+}
+function ui29OpenPackEditor(key){
+  if(!adminModeEnabled) return;
+  let ov = document.getElementById('ui29PackEditor');
+  if(!ov){ ov = document.createElement('div'); ov.id = 'ui29PackEditor'; ov.className = 'modal-overlay pk1-mc-overlay ui29-pe-overlay'; document.body.appendChild(ov); }
+  const tip = (id, btn, t)=> `<span class="rv2-copy">${btn}<span class="rv2-tip" id="${id}" role="tooltip">${escapeHtml(t)}</span></span>`;
+  ov.innerHTML = `<div class="modal pk1-mc-modal ui29-pe-modal" role="dialog" aria-modal="true" aria-labelledby="ui29Title"><div class="modal-head-row"><h2 id="ui29Title">${escapeHtml(TX('ui.ui29-title'))}</h2><button type="button" class="modal-close-btn" id="ui29Close" aria-label="Close">✕</button></div>
+    <p class="panel-sub">${escapeHtml(TX('ui.ui29-sub'))}</p><div class="rv1-bar">${tip('ui29CopyTip', `<button type="button" class="btn small" id="ui29Copy" aria-describedby="ui29CopyTip">${escapeHtml(TX('ui.rv1-copy'))}</button>`, TX('ui.ui29-copy-tip'))}${tip('ui29ExportTip', `<button type="button" class="btn small" id="ui29Export" aria-describedby="ui29ExportTip">${escapeHtml(TX('ui.ui3-export-all'))}</button>`, TX('ui.ui29-export-tip'))}<span class="panel-sub" id="ui29Msg" aria-live="polite"></span><span id="ui29Dl"></span></div>
+    <div class="ui29-cols"><nav class="ui29-nav" id="ui29Nav" aria-label="${escapeAttr(TX('ui.ui29-title'))}"></nav><div class="ui29-main pk1-mc-body" id="ui29Main"></div></div></div>`;
+  ov.hidden = false;
+  const close = ()=>{ ov.hidden = true; ov.innerHTML = ''; document.removeEventListener('keydown', onKey); };
+  const onKey = e=>{ if(e.key === 'Escape' && !ov.hidden && !ov.querySelector('.ff9-picker')) close(); };
+  document.addEventListener('keydown', onKey);
+  ov.onclick = e=>{
+    if(e.target === ov) return close();
+    const nb = e.target.closest && e.target.closest('[data-ui29-list]'); if(nb){ ui29Draw(ov, nb.dataset.ui29List); return; }
+    const b = e.target.closest && e.target.closest('[data-ui29-act]'); if(!b) return;
+    const t = b.closest('.ui29-tile'), id = t && t.dataset.ui29Id, key = ov.dataset.ui29Cur, l = ui29Lists().find(x=> x.key === key); if(!id || !l) return;
+    const pk = l.plan + '|' + id, act = b.dataset.ui29Act;
+    if(act === 'remove-added'){ ui29Added[l.plan] = ui29AddedOf(l.plan).filter(x=> x !== id); if(!ui29Added[l.plan].length) delete ui29Added[l.plan]; }
+    else if(ui29Picks[pk] === act) delete ui29Picks[pk]; else ui29Picks[pk] = act;
+    ui29Save(); ui29Draw(ov, key, true);
+    try{ const again = ov.querySelector(`.ui29-tile[data-ui29-id="${CSS.escape(id)}"] [data-ui29-act="${act}"]`); if(again) again.focus(); }catch(_){}
+  };
+  ov.querySelector('#ui29Close').addEventListener('click', close);
+  ov.querySelector('#ui29Copy').addEventListener('click', ()=>{
+    const txt = ui29PicksText([...new Set(ui29Lists().map(l=> l.plan))]), msg = ov.querySelector('#ui29Msg');
+    if(!txt){ msg.textContent = TX('ui.rv1-copy-none'); return; }
+    window.__ui29Last = txt;
+    try{ navigator.clipboard.writeText(txt).then(()=>{ msg.textContent = TX('ui.rv1-copied'); }, ()=>{ msg.textContent = txt; }); }catch(e){ msg.textContent = txt; }
+  });
+  ov.querySelector('#ui29Export').addEventListener('click', ()=>{
+    const r = ui29ExportAll(), msg = ov.querySelector('#ui29Msg'), dl = ov.querySelector('#ui29Dl'); window.__ui29Export = r;
+    try{ navigator.clipboard.writeText(r.text).then(()=>{ msg.textContent = TX('ui.ui3-export-copied'); }, ()=>{ msg.textContent = TX('ui.ui3-export-ready'); }); }catch(e){ msg.textContent = TX('ui.ui3-export-ready'); }
+    const save = (name, body, type)=>{ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], {type})); a.download = name; document.body.appendChild(a); a.click(); a.remove(); };
+    dl.innerHTML = `<button type="button" class="btn small" data-ui29-dl="txt">⬇ .txt</button> <button type="button" class="btn small" data-ui29-dl="json">⬇ .json</button>`;
+    dl.querySelector('[data-ui29-dl=txt]').onclick = ()=> save('bramblewood-pack-picks.txt', r.text, 'text/plain');
+    dl.querySelector('[data-ui29-dl=json]').onclick = ()=> save('bramblewood-pack-picks.json', JSON.stringify(r.json, null, 1), 'application/json');
+  });
+  ui29Draw(ov, key || '');
+  try{ ov.querySelector('#ui29Close').focus(); }catch(e){}
+}
 function sbMissingNames(missing){ return missing.map(m=>{ const [kind, id] = m.split(':'), sd = kind === 'skill' && (SKILL_DEFS.find(x=> x.key === id) || PASSIVE_DEFS.find(x=> x.key === id)); return sd && sd.label ? sd.label : id; }); }
 function sbSave(c){ try{ localStorage.setItem(SB_KEY, JSON.stringify(c)); }catch(e){} }
 function sbFragileUse(d, cfg){ const g = cfg && cfg.fragileUse != null ? cfg.fragileUse : SB_V3_DEFAULTS.fragileUse; return BramblewoodBudget.fragileUseOf((d && d.effects) || {}, {fragileUse: g}); }
@@ -2827,6 +3533,7 @@ function packsetSkirmishIds(){
   try{ (JSON.stringify((typeof CONQUEST_MAPS !== 'undefined' ? CONQUEST_MAPS : []).map(m=> m.nodes)).match(/"[a-z0-9][a-z0-9-]*"/g) || []).forEach(s=> out.add(s.slice(1, -1))); }catch(e){}
   return (packsetUseCache = out);
 }
+function packsetFacLabel(d){ return d.faction === 'base' ? TX('ui.ps1-fac-base') : d.faction === 'hummingbirds' ? TX('ui.ps1-fac-hummingbirds') : d.basicSet === 'otters' ? TX('ui.ps1-fac-otters') : ''; }
 function packsetTileHTML(id, defs, o){
   const d = defs[id]; if(!d) return '';
   const pill = (cls, txt, tip)=> `<b class="ps1-pill ${cls}"${tip ? ` title="${escapeAttr(tip)}"` : ''}>${escapeHtml(txt)}</b>`, fac = packsetFacLabel(d), use = packsetSkirmishIds().has(id) || (cardSourceOf(d) || {}).kind === 'map';
@@ -2864,6 +3571,18 @@ function packsetPanelHTML(pk){
   } finally { ui47UsageCache = null; }
   const counts = P.tiers.map((t, k)=> TX('ui.pk1-in-pack', {n: t}) + ': ' + ((starts[k + 1] == null ? m.seq.length : starts[k + 1]) - starts[k])).join(' · ');
   return `<div class="ps1-head"><b class="ps1-counts" role="status">${escapeHtml(counts)}</b><button type="button" class="btn small ghost" data-ps1-reset>${escapeHtml(TX('ui.ps1-reset'))}</button><span class="panel-sub" id="ps1Status" role="status">${escapeHtml(packsetStatusText())}</span></div><p class="panel-sub">${escapeHtml(TX('ui.ps1-sub'))}</p><div class="ui39-list">${sec.join('')}</div>`;
+}
+function packsetCss(){
+  if(document.getElementById('ps1Css')) return;
+  const st = document.createElement('style'); st.id = 'ps1Css';
+  st.textContent = '.ps1-head{display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin:4px 0;} .ps1-counts{font-weight:800;} .ps1-pill{font:800 10px/1 \'Baloo 2\',system-ui,sans-serif; padding:2px 7px; border-radius:999px; white-space:nowrap; background:var(--surface-3, rgba(120,90,50,.22)); color:var(--ink);}'
+    + ' .ps1-pill.is-map{background:var(--accent); color:var(--accent-ink);} .ps1-pill.is-sug{background:#e0a526; color:#2a1d00;} .ps1-pill.is-use{background:var(--attack); color:#fff;}'
+    + ' .ps1-more{font:800 14px/1 system-ui,sans-serif; min-width:28px; min-height:24px; border-radius:999px; border:1px solid var(--surface-border); background:var(--surface-2); color:var(--ink); cursor:pointer; padding:0 6px;}'
+    + ' .ps1-cuts{display:flex; gap:4px; justify-content:center;} .ps1-cut{font:800 11px/1 system-ui,sans-serif; min-width:30px; min-height:26px; border-radius:8px; border:1px solid var(--surface-border); background:var(--surface-2); color:var(--ink); cursor:pointer;} .ps1-cut.on{background:var(--accent); color:var(--accent-ink);}'
+    + ' .ps1-cutmark{align-self:stretch; display:flex; align-items:center; writing-mode:vertical-rl; font:800 11px/1 system-ui,sans-serif; padding:0 6px; border-radius:8px; background:var(--accent-strong); color:var(--accent-ink);}'
+    + ' .ps1-fac h4{margin:10px 0 2px;} .ps1-n{font-weight:800;} .ps1-n.is-met{color:var(--health);} .ps1-n.is-over{color:var(--attack);}'
+    + ' .ps1-menu{position:fixed; z-index:10050; min-width:220px; max-width:min(320px, 92vw); padding:8px 10px; border-radius:12px; background:var(--surface); color:var(--ink); border:1px solid var(--surface-border); box-shadow:0 8px 24px rgba(0,0,0,.35);} .ps1-menu-row{display:flex; flex-direction:column; gap:4px; font-weight:700;} .ps1-menu select{font:inherit; padding:5px 8px; border-radius:8px; background:var(--surface-2); color:var(--ink); border:1px solid var(--surface-border);}';
+  document.head.appendChild(st);
 }
 function packsetOpen(pk){
   const P = PACKSET_PANELS[pk]; if(!P || !adminModeEnabled) return;
@@ -3193,3 +3912,187 @@ renderAdmin = bwGate(['ref-decks'], renderAdmin);
 renderEditor = bwGate(['skill-costs'], renderEditor);
 openCardEditor = bwGate(['skill-costs', 'card-notes'], openCardEditor);
 renderStatBudget = bwGate(['skill-costs'], renderStatBudget);
+const FXL_FIELDS = [
+  {key:'frozen', icon:'❄️', name:'Frigid (frost)', text:()=> FIELD_TEXT.frozen.text, rules:{field:'frozen', frostCount:2}, note:'One round, then the frost chills at the next round\'s start.'},
+  {key:'frostbite', icon:'🥶', name:'Frost + Frostbite', text:()=> 'Frigid ground where an enemy unit the frost chills gains +2/+2.', rules:{field:'frozen', frostCount:2, frostbite:2}},
+  {key:'heatwave', icon:'🔥', name:'Scorching', text:()=> FIELD_TEXT.heatwave.text, rules:{field:'heatwave'}},
+  {key:'rain', icon:'🌧️', name:'Spring Rain', text:()=> FIELD_TEXT.rain.text, rules:{field:'rain'}, rainy:true, note:'One round of blows first, so the rain has wounds to heal.'},
+  {key:'fog', icon:'🌫️', name:'Thick Fog', text:()=> FIELD_TEXT.fog.text, rules:{field:'fog'}, units:{mine:[{role:'subject', slot:0}, {role:'ally', slot:-1, def:{name:'Hawk', icon:'🦅', effects:{flying:true}}}], foes:[{role:'foe', slot:0}, {role:'foe2', slot:-1}]}},
+  {key:'moon', icon:'🌕', name:'Full Moon', text:()=> FIELD_TEXT.moon.text, rules:{field:'moon', phase:'night'}, units:{mine:[{role:'subject', slot:0, def:{name:'Moon Hare', icon:'🐇', effects:{moonborn:2}}}, {role:'ally', slot:-1}], foes:[{role:'foe', slot:0}, {role:'foe2', slot:1}]}},
+  {key:'night', icon:'🌙', name:'Night all fight', text:()=> 'Night all match: Nocturnal units get their bonus. Night-blind units miss 1 attack in 2. (Night alone makes no one else miss, 2026-10-15.)', rules:{phase:'night'}, units:FXL_PHASE_UNITS},
+  {key:'dayToNight', icon:'🌗', name:'Day → Night', text:()=> 'Day and night alternate. Nocturnal units gain their bonus at night, Diurnal units by day.', rules:{phase:'cycle', phaseLen:1}, units:FXL_PHASE_UNITS, note:'The phase length is set to 1 round so night falls at once.'},
+  {key:'nightToDay', icon:'🌅', name:'Night → Dawn', text:()=> 'At dawn (the first round of a new day) both sides draw a card.', rules:{phase:'nightFirst', phaseLen:1}, units:FXL_PHASE_UNITS, decks:true},
+  {key:'twilight', icon:'🌆', name:'Twilight', text:()=> 'Day, Night, Day, Night, then Twilight. In Twilight, Nocturnal and Diurnal bonuses both apply.', rules:{phase:'cycle', phaseLen:1, twilight:true}, pre:3, units:{mine:[{role:'subject', slot:0, def:{name:'Dusk Moth', icon:'🦋', effects:{crepuscular:2, crepuscularHp:2}}}, {role:'ally', slot:-1, def:{name:'Night Owl', icon:'🦉', effects:{nocturnal:2}}}], foes:[{role:'foe', slot:0}, {role:'foe2', slot:1}]}, note:'Four day/night steps pass silently first, so this round brings the Twilight.'},
+  {key:'cloudy', icon:'☁️', name:'Cloudy', text:()=> CLOUDY_TEXT, rules:{cloudy:true, phase:'day'}, visual:true, note:'Cloud shadows drift slowly over the board; give it a few seconds.'},
+  {key:'misty', icon:'🌫️', name:'Mist', text:()=> MISTY_TEXT, rules:{misty:true, phase:'off'}, visual:true, note:'Only the look changes: the mist drifts slowly, so give it a few seconds.'},
+  {key:'tideFlow', icon:'🌊', name:'Tide comes in (Flood)', text:()=> 'Once the Tide comes in (a field effect, Moonpull or a Tsunami brings it) it floods and ebbs every round. On Flood, Tide units get +1 Attack.', rules:{}, startTide:true, units:FXL_TIDE_UNITS},
+  {key:'tideEbb', icon:'🐚', name:'Tide goes out (Ebb)', text:()=> 'On Ebb, Tide units get +1 Armor.', rules:{}, startTide:true, units:FXL_TIDE_UNITS, pre:1, note:'The Flood passes silently first, so this round brings the Ebb.'},
+  {key:'highTide', icon:'🌊', name:'High tide', text:()=> 'Periodic High Tides. At High Tide, Tide units get +2 Attack and +2 Armor.', rules:{highTide:true}, units:FXL_TIDE_UNITS, pre:3, note:'Three tide steps pass silently first, so this round brings the High tide.'},
+  {key:'permaTide', icon:'🌊', name:'Perma-tide', text:()=> "Always Flooded. Tide effects can't change it.", rules:{permaTide:true}, units:FXL_TIDE_UNITS},
+  {key:'rapids', icon:'🌊', name:'River Rapids', text:()=> 'Always Flood: the Tide is in all match, and nothing can turn it.', rules:{permaTide:true, rapids:true}, units:FXL_TIDE_UNITS},
+  {key:'swampFever', icon:'🤢', name:'Swamp Fever', text:()=> 'From round 2, every unit has a 1 in 2 chance each round to gain 1 Poison. Structures never catch it.', rules:{swampFever:50}, steps:['round', 'round'], units:{mine:[{role:'subject', slot:0}, {role:'ally', slot:-1, def:{name:'Palisade', icon:'🪵', archetypes:['Structure']}}], foes:[{role:'foe', slot:0}, {role:'foe2', slot:1}]}, note:'Two rounds; the Palisade beside it is a Structure and never catches it.'},
+  {key:'freezing', icon:'🧊', name:'Freezing', text:()=> 'Every unit arrives frozen (one freeze counter: +1 on its clock). Units that resist cold are spared.', rules:{freezing:true}, steps:[{spawn:'subject'}, 'round'], note:'The Specimen arrives frozen and sits out a round.'},
+  {key:'sandstorm', icon:'🏜️', name:'Sandstorm', text:()=> 'Attacks at units miss 1 in 4, except from Dry units.', rules:{sandstorm:true}, units:{mine:[{role:'subject', slot:0}, {role:'ally', slot:-1, def:{name:'Fennec', icon:'🦊', effects:{dry:true}}}], foes:[{role:'foe', slot:0}, {role:'foe2', slot:-1}]}, steps:['round', 'round'], note:'The Fennec beside it is Dry and never misses in the sand.'},
+  {key:'scorching2', icon:'🔥', name:'Scorching II', text:()=> TX('ui.e11-scorching2')  , rules:{field:'heatwave', heatLevel:2}},
+  {key:'scorching3', icon:'🔥', name:'Scorching III', text:()=> FIELD2_SCORCHING3_TEXT, rules:{field:'heatwave', heatLevel:3}},
+  ...[
+    ['tide', {tide:true}, {units:FXL_TIDE_UNITS, steps:['round', 'round', 'round'], note:'Three rounds: Flood, Ebb, Flood. The Landlubber is not a Tide unit.'}],
+    ['landslide', {landslide:100}, {units:{mine:[{role:'subject', slot:0}, {role:'ally', slot:-1, def:{name:'Hawk', icon:'🦅', effects:{flying:true}}}], foes:[{role:'foe', slot:0}, {role:'foe2', slot:1}]}, note:'Forced to 100% here (1 in 4 in a fight). The rocks come down on three neighbouring columns round a random one, both sides; the Hawk flies above them.'}],
+    ['consternation', {consternation:true}, {drawHand:3, steps:['round', 'round'], note:'Three cards in your hand: watch them lose 1/1 each round.'}],
+    ['crushingDepths', {crushingDepths:true}, {units:FXL_TIDE_UNITS, steps:['round', 'round'], note:'The Tide units take half; the Landlubber takes it all.'}],
+    ['rookRow', {rookRow:true}, {units:{mine:[{role:'subject', slot:0}, {role:'ally', slot:1, def:{name:'Fork Crab', icon:'🦀', effects:{fork:true}}}], foes:[{role:'foe', slot:0}, {role:'foe2', slot:1}]}, note:'Straight hits get +2 (the Fork\'s second prong, on the slant, does not).'}],
+    ['bishopPath', {bishopPath:true}, {units:{mine:[{role:'subject', slot:0, def:{name:'Fork Crab', icon:'🦀', effects:{fork:true}}}, {role:'ally', slot:1, def:{name:'Backstabber', icon:'🗡️', effects:{backstab:1}}}], foes:[{role:'foe', slot:-1}, {role:'foe2', slot:0}]}, note:'The Fork\'s prong and the Backstab land on the slant: +2 each.'}],
+    ['mirage', {mirage:true}, {units:{mine:[{role:'subject', slot:0, def:{name:'Hawk', icon:'🦅', effects:{flying:true, armor:2}}}], foes:[{role:'foe', slot:0}]}, steps:['round', 'round'], note:'An Illusion appears beside one unit of each side: 1/1, Flying copied, Armor not.'  }],
+    ['canopy', {canopy:true}, {units:{mine:[{role:'subject', slot:0, def:{name:'Lynx', icon:'🐈', effects:{pounce:2}}}, {role:'ally', slot:-1, def:{name:'Hawk', icon:'🦅', effects:{flying:true, bounty:1}}}], foes:[{role:'foe', slot:0, def:{name:'Quick Marten', icon:'🦦', effects:{quick:true}}}, {role:'foe2', slot:-1}]}, withhold:'subject', steps:[{spawn:'subject'}, 'round', 'round'], note:'The Lynx pounces for 2+2; the Marten is Evasive; the Hawk gets no Flying dodge.'}],
+    ['undergrowth', {undergrowth:true}, {units:{mine:[{role:'subject', slot:0, def:{name:'Lynx', icon:'🐈', effects:{pounce:2}}}, {role:'ally', slot:-1}], foes:[{role:'foe', slot:0, def:{name:'Quick Marten', icon:'🦦', effects:{quick:true}}}, {role:'foe2', slot:-1}]}, withhold:'subject', steps:[{spawn:'subject'}, 'round', 'round'], note:'Like High Canopy, without the Flying and Bounty parts.'}],
+    ['tallGrass', {tallGrass:true}, {units:{mine:[{role:'subject', slot:0, def:{name:'Stoat', icon:'🦡', effects:{stealth:true}}}, {role:'ally', slot:-1, def:{name:'Backstabber', icon:'🗡️', effects:{backstab:2}}}], foes:[{role:'foe', slot:0}]}, steps:['round', 'round'], note:'The Stoat (Stealth) strikes first; the Backstab hit lands double.'}],
+    ['slippery', {slippery:true}, {units:{mine:[{role:'subject', slot:0}, {role:'ally', slot:-1}], foes:[{role:'foe', slot:0}, {role:'foe2', slot:-1}]}, steps:['round', 'round', 'round'], note:'Every swing at a unit is a coin flip; so is every trigger.'}],
+    ['glassStorm', {glassStorm:true}, {units:{mine:[{role:'subject', slot:0}, {role:'ally', slot:-1, def:{name:'Fennec', icon:'🦊', effects:{dry:true}}}], foes:[{role:'foe', slot:0}, {role:'foe2', slot:-1}]}, steps:['round', 'round'], note:'Glass buffets everyone; the wind rolls each round; the Dry Fennec sees through the sand.'}],
+    ['hail', {hail:true}, {units:{mine:[{role:'subject', slot:0}, {role:'ally', slot:-1, def:{name:'Snow Hare', icon:'🐇', resist:['cold']}}], foes:[{role:'foe', slot:0}]}, steps:['round', 'round'], note:'The Snow Hare resists cold: half.'}],
+    ['lavaSpout', {lavaSpout:true}, {steps:['round', 'round', 'round'], note:'Three rounds, three bursts in random columns.'}],
+    ['leylines1', {leylines1:true, phase:'day'}, {units:FXL_PHASE_UNITS, note:'By day the Sun Lark\'s Diurnal 2/2 is +4/+4.'}],
+    ['leylines2', {leylines2:true}, {steps:['round', 'round'], note:'Watch the Lumber.'}],
+    ['leylines3', {leylines3:true}, {units:{mine:[{role:'subject', slot:0}, {role:'ally', slot:-1, def:{name:'Doubting Badger', icon:'🦡', effects:{atheist:true}}}], foes:[{role:'foe', slot:0}]}, steps:['round', 'round'], note:'Every unit and bramble burns for 3; the Atheist badger doesn\'t.'}],
+    ['haunted', {haunted:true}, {units:{mine:[{role:'subject', slot:0}, {role:'ally', slot:-1, def:{name:'Wisp', icon:'👻', effects:{ghost:true}}}], foes:[{role:'foe', slot:0}, {role:'foe2', slot:-1}]}, steps:['round', 'round'], note:'A unit on each side is Frightened and skips its attack; the Ghost is never scared.'}],
+    ['sulphurFumes', {sulphurFumes:true}, {units:{mine:[{role:'subject', slot:0}, {role:'ally', slot:-1, def:{name:'Tokay Gecko', icon:'🦎', effects:{dry:true}}}], foes:[{role:'foe', slot:0}, {role:'foe2', slot:-1, def:{name:'Crow', icon:'🐦‍⬛', effects:{flying:true}}}]}, steps:['round', 'round'], note:'The Specimen chokes (−1 Attack); the Dry gecko and the flying Crow breathe easy.'}],
+    ['ashRain', {ashRain:true, phase:'day'}, {units:FXL_PHASE_UNITS, steps:['round', 'round'], note:'Watch both brambles lose 1 a round; the Sun Lark\'s Diurnal 2/2 is halved to 1/1.'}],
+    ['ashy', {ashy:true}, {units:FXL_FLYER_UNITS, steps:['round', 'round'], note:'The Hawk and the Crow get no Flying dodge, and 1 swing in 5 is lost in the ash.'}],
+    ['arrowSlits', {arrowSlits:true}, {steps:['round', 'round', 'round'], note:'The enemy bramble shoots one of your units for 2 each round.'}],
+    ['psychicDampener', {psychicDampener:true}, {units:{mine:[{role:'subject', slot:0, def:{name:'Mind Eel', icon:'🧠', effects:{psychic:3, confuse:{chance:100, duration:1}}}}], foes:[{role:'foe', slot:0}]}, steps:['round'], note:"The Mind Eel's Psychic 3 lands for 1, and its sure 1-round Confuse fizzles."}],
+    ['awash', {awash:true}, {units:{mine:[{role:'subject', slot:0}, {role:'ally', slot:-2}], foes:[{role:'foe', slot:0}, {role:'foe2', slot:1}]}, steps:['round', 'round', 'round'], note:'Each round one unit rides a Wave 1–3 columns; crashing into a unit hurts both for that many.'}],
+    ['fogOfWar', {fogOfWar:true}, {units:{mine:[{role:'subject', slot:0}, {role:'ally', slot:-1, def:{name:'Mole', icon:'🐀', effects:{darksight:true}}}], foes:[{role:'foe', slot:0}, {role:'foe2', slot:3}]}, note:TX('ui.fxl-fog-note')}],
+    ['quietContemplation', {quietContemplation:true}, {units:{mine:[{role:'subject', slot:0, def:{name:'Alley Cat', icon:'🐈', effects:{twinStrike:true}}}, {role:'ally', slot:-1, def:{name:'Swift Fox', icon:'🦊', effects:{fastForward:2}}}], foes:[{role:'foe', slot:0}, {role:'foe2', slot:-1}]}, steps:['round', 'round']}],
+    ['quicksand', {quicksand:true}, {units:{mine:[{role:'subject', slot:0, def:{name:'Sand Mouse', icon:'🐁', attack:0, health:1}}, {role:'ally', slot:-1, def:{name:'Hawk', icon:'🦅', attack:0, health:1, effects:{flying:true}}}], foes:[{role:'foe', slot:0, def:{name:'Dune Beetle', icon:'🪲', attack:0, health:1}}]}, steps:['round', 'round'], note:TX('ui.fxx-quicksand')}],
+  ].map(([k, rules, o])=> Object.assign({key:k, icon:FIELD2[k].icon, name:FIELD2[k].name, text:()=> FIELD2[k].text, rules}, o)),
+  {key:'tideSpout', icon:'⛲', name:'Tide-spout', text:()=> TIDESPOUT_TEXT, rules:{tideSpout:true}, units:FXL_TIDE_UNITS},
+  {key:'windy', icon:'🌬️', name:'Windy', text:()=> WIND_TEXT.windy, rules:{wind:'windy'}, units:FXL_FLYER_UNITS, steps:['round', 'round', 'round'], note:'Three rounds: each one rolls its own wind (at your back, in your face or calm).'},
+  {key:'gale', icon:'🌪️', name:'Gale', text:()=> WIND_TEXT.gale, rules:{wind:'gale'}, units:FXL_FLYER_UNITS, steps:['round', 'round'], note:'Two rounds, each with strong wind blowing a random way.'},
+  {key:'dark', icon:'🌘', name:'Darkness', text:()=> DARK_LEVEL_TEXT.dark, rules:{dark:'dark'}, units:FXL_DARK_UNITS},
+  {key:'pitch', icon:'🌑', name:'Pitch Black', text:()=> DARK_LEVEL_TEXT.pitch, rules:{dark:'pitch'}, units:FXL_DARK_UNITS},
+  {key:'absolute', icon:'⚫', name:'Absolute darkness', text:()=> DARK_LEVEL_TEXT.absolute, rules:{dark:'absolute'}, units:FXL_DARK_UNITS},
+  {key:'lavaTide', icon:'🌋', name:'Volcano: Lava Tide', text:()=> VOLCANO_HAZARDS[0].text() + ' Forced to 100% here.', rules:{volcano:'verylow', lavaTideChance:100, petrifyChance:0, eruptionChance:0}},
+  {key:'petrify', icon:'🪨', name:'Volcano: Petrification', text:()=> VOLCANO_HAZARDS[1].text() + ' Forced to 100% here.', rules:{volcano:'verylow', lavaTideChance:0, petrifyChance:100, eruptionChance:0}, steps:['round', 'round'], note:'Two rounds: the stone sets at the start of round 2, then you see it fight.'},
+  {key:'eruptionChance', icon:'🌋', name:'Volcano: Eruption', text:()=> VOLCANO_HAZARDS[2].text({}) + ' Forced to 100% here.', rules:{volcano:'verylow', lavaTideChance:0, petrifyChance:0, eruptionChance:100}},
+  {key:'eruption', icon:'🔥', name:SCORCHED_NAME, text:()=> scorchedGroundText(1), rules:{eruption:1}},
+  {key:'wildfire', icon:'🔥', name:TX('ui.fx-name-wildfire'), text:()=> TX('ui.fx-wildfire'), rules:{wildfire:true}, steps:['round', 'round']},
+  {key:'bossSurge', icon:'💢', name:'Boss surge', text:()=> "Their boss surges when it's cast.", unsupported:'It needs a real boss fight (a boss card cast by the enemy) and can\'t be staged with stand-ins.'},
+  {key:'enemyOre', icon:'⛏️', name:'Deep mines', text:()=> 'Their side digs the Stone and Metal it needs.', unsupported:'It only changes the enemy\'s resources, so there is nothing to see on the field.'},
+];
+const FXL_FOES3 = [{role:'foe', slot:0}, {role:'foe2', slot:-1}, {role:'foe3', slot:1}];
+const FXL_SKILL_SETUPS = {
+  fork: {foes:FXL_FOES3, note:'Three dummies side by side: one swing strikes the two either side (never the one in front with a side). Kill one and it strikes the one in front alone.'},
+  trident: {foes:FXL_FOES3, note:'Three dummies side by side: one swing, full Attack on the one in front, half on the two beside it.'},
+  pitchfork: {foes:[{role:'foe', slot:0}, {role:'foe2', slot:-1}, {role:'foe3', slot:1}, {role:'foe2', slot:-2}, {role:'foe3', slot:2}], note:'Five dummies: one swing along 4 columns, aimed left or right at random, half Attack on each.'},
+  crabClaws: {foes:FXL_FOES3, steps:['round', 'round'], note:'Dummies either side of the one in front: each round it pinches left or right at random (never the one in front; with nobody beside it, the bramble).'},
+  iceArrow: {steps:['round', 'round'], note:'Two rounds of icy arrows (each landed one freezes the dummy).'}  ,
+  twinShot: {foes:FXL_FOES3, note:'Three dummies: two arrows, at two different ones.'},
+  volley: {foes:FXL_FOES3, steps:['round', 'round', 'round'], note:'Three dummies, three rounds: a volley on the 1st and 3rd.'},
+  poisonBolt: {steps:['round', 'round'], note:'Two rounds, so the Poison ticks.'},
+  iceBolt: {steps:['round', 'round'], note:'Two rounds of ice bolts (each landed one freezes the dummy).'}  ,
+  chilli: {steps:[{spawn:'subject'}, 'round', 'round'], note:'It arrives Ready and eats its chilli; two rounds, so you see its fire attacks and the heat sting.'},
+  sweep: {foes:FXL_FOES3, note:'Enemies on both sides of the one in front, so the cleave lands.'},
+  swarm: {mine:[{role:'subject', slot:0}, {role:'ally', slot:-1}, {role:'ally2', slot:1}], note:'Two allies of the same type stand with it.'},
+  pack: {mine:[{role:'subject', slot:0}, {role:'ally', slot:-1, def:{effects:{pack:2}}}, {role:'ally2', slot:1, def:{effects:{pack:2}}}], note:'Two Pack allies of the same type side by side.'},
+  packLeader: {mine:[{role:'subject', slot:0}, {role:'ally', slot:-2, def:{effects:{pack:2}}}, {role:'ally2', slot:2, def:{effects:{pack:2}}}], note:'Two Pack allies of its type, standing apart.'},
+  hiveMind: {mine:[{role:'subject', slot:0}, {role:'ally', slot:-1, def:{effects:{swarm:true}}}], steps:[{kill:'subject'}], note:'A Swarm ally beside it; the Specimen is killed.'},
+  venomous: {foeFx:{armor:6}, note:'The dummy in front has Armor 6: the hit does nothing, the venom still gets in.'},
+  toxin: {steps:['round', 'round', 'round'], note:'Three rounds: the Toxin stacks, and it never wears off.'},
+  weaken: {steps:['round', 'round'], note:'Two rounds: the dummy loses 1 Attack each time it is hit.'},
+  wilting: {steps:['round', 'round'], note:'The dummy in front hits it: it loses Attack each time.'},
+  bulldoze: {mine:[{role:'subject', slot:2}], foes:[{role:'foe', slot:2}, {role:'foe2', slot:1}, {role:'foe3', slot:0}], note:'From the flank its swing ploughs on: the dummy in front and every unit on the way to the centre take the hit.'},
+  tangle: {steps:['round', 'round'], note:'Its hit Binds the dummy: next round the dummy can\'t attack.'},
+  strangle: {steps:['round', 'round'], note:'Its hit Binds the dummy; next round the vines squeeze it.'},
+  invincible: {withhold:'subject', steps:[{spawn:'subject'}, 'round', 'round'], note:'It arrives Invincible: the first round\'s hits do nothing.'},
+  invisible: {withhold:'subject', wait:{subject:2}, steps:[{spawn:'subject'}, 'round', 'round'], note:'It arrives on Wait 2, Invisible: the dummies can\'t find it.'},
+  sonar: {rules:{dark:'pitch', phase:'off'}, steps:['round', 'round'], note:'Pitch Black: everyone else misses 1 in 2; Sonar doesn\'t.'},
+  spitfire: {foes:FXL_FOES3, steps:['round', 'round'], note:'Three dummies: it spits fire at a random one each round.'},
+  slashBurn: {foes:[{role:'foe', slot:0}, {role:'foe2', slot:1}, {role:'foe3', slot:0}], withhold:'foe3', status:{foe:{hp:1}}, steps:['round', {spawn:'foe3'}], note:'Its kill sets the slot burning; then a new enemy is played there.'},
+  trap: {foes:[{role:'foe2', slot:1}, {role:'foe', slot:0}], withhold:['subject', 'foe'], steps:[{spawn:'subject'}, {spawn:'foe'}], note:'It arrives facing an empty slot and sets a trap; then an enemy is played there.'},
+  amore: {mine:[{role:'subject', slot:0}, {role:'ally', slot:-1, def:{effects:{amore:true}}}], withhold:'subject', steps:[{spawn:'subject'}, {kill:'ally'}], note:'The Sparring Partner beside it (same Type) has Amore: they pair as the Specimen arrives, then the partner dies and the heart turns brown.'},
+  ambush: {withhold:'foe', steps:[{spawn:'foe'}, 'round'], note:'The slot facing it is empty; then an enemy is played there and it strikes as the card arrives.'},
+  expose: {steps:['round', 'round'], note:'Round 1 its hit puts the counters on the dummy; round 2 each hit on the dummy is a crit and takes one off.'},
+  penance: {withhold:'subject', steps:[{spawn:'subject'}], note:'It arrives and pays: your own bramble loses the Health.'},
+  bloodTithe: {withhold:'subject', steps:[{spawn:'subject'}], note:'It arrives and pays: the Sparring Partner beside it (the only ally) takes the damage.'},
+  predator: {foeDef:{attack:1}, note:'The dummy in front has less Attack: the Predator hits it harder.'},
+  prey: {foeFx:{predator:1}, steps:['round', 'round', 'round'], note:'The dummies are Predators: it dodges half of their attacks.'},
+  nova: {status:{subject:{hp:1}}, steps:['round'], note:'It falls to the first hit and bursts.'},
+  crystallise: {status:{subject:{hp:1}}, steps:['round', 'round'], note:'It falls to the first hit and leaves a crystal in its slot.'},
+  cure: {status:{ally:{poison:4}}, steps:['round'], note:'The ally beside it is Envenomed.'},
+  mountainClimber: {rules:{field:'heatwave', heatLevel:3}, steps:['round', 'round'], note:'Scorching: the heat burns every unit but the climber.'},
+  atheist: {rules:{leylines3:true}, steps:['round', 'round'], note:'Leylines III: every unit burns for 3 a round, but not the Atheist.'},
+  taunt: {mine:[{role:'subject', slot:1}, {role:'ally', slot:-1}], foes:[{role:'foe', slot:0}], steps:['round'], note:'The dummy faces an empty column; the Taunt beside it pulls the swing.'},
+  molting: {steps:['round', 'round', 'round'], note:'Round 2: it molts (+N/+N, +1 Wait); round 3 it sits out while the shell hardens.'},
+  bludgeon: {foeFx:{thorns:1, armor:1, flying:true}, steps:['round', 'round'], note:'The dummy has Armor, Thorns and Flying: each hit takes 1 Attack and breaks one of them.'},
+  bloodlust: {foes:[{role:'foe', slot:0}, {role:'foe2', slot:1, def:{name:'Lurker', icon:'👀', effects:{ambush:3}}}], status:{foe:{hp:1}}, steps:['round', 'round'], note:'It kills the dummy in front, leaps to face the Lurker, and the Lurker\'s Ambush strikes it as it lands.'},
+  reflect: {foes:[{role:'foe', slot:0, def:{name:'Archer', icon:'🏹', effects:{arrow:3}}}, {role:'foe2', slot:1}], steps:['round', 'round'], note:'The Archer shoots it; the arrow bounces off and hits a random enemy unit.'},
+  sentry: {foes:[{role:'foe', slot:1}], withhold:'foe', steps:[{spawn:'foe'}, 'round'], note:'An enemy is played into the slot beside the one facing it: the Sentry attacks it.'},
+  web: {foeFx:{evasive:true}, steps:['round', 'round', 'round'], note:'The dummies are Evasive; once Webbed they can\'t dodge.'},
+  carrion: {status:{subject:{hp:1}, foe:{hp:1}}, steps:['round'], note:'It starts hurt; the dummy in front falls and it feeds.'},
+  hoard: {lumber:8, note:'You hold 8 Lumber: +8/+8 at Hoard 1 (ENG36: +N/+N a Lumber).'},
+  venomMaster: {mine:[{role:'subject', slot:0}, {role:'ally', slot:-1, def:{name:'Adder', icon:'🐍', effects:{poison:1}}}], foes:[{role:'foe', slot:0}, {role:'foe2', slot:-1}], steps:['round', 'round'], note:'The Adder beside it poisons for 1; with Venom Master it adds more.'},
+  fletcher: {mine:[{role:'subject', slot:0}, {role:'ally', slot:-1, def:{name:'Archer', icon:'🏹', effects:{arrow:2}}}], foes:[{role:'foe', slot:0}, {role:'foe2', slot:-1}], steps:['round'], note:'The Archer beside it shoots for 2; with Fletcher its arrows hit harder.'},
+  herbalist: {mine:[{role:'subject', slot:0}, {role:'ally', slot:-1, def:{name:'Mender', icon:'💚', effects:{regen:2}}}], status:{ally:{hp:1}}, steps:['round', 'round'], note:'The Mender beside it regenerates 2 a round; with Herbalist every heal is bigger.'},
+  shatter: {status:{foe:{frozen:3}}, steps:['round'], note:'The dummy in front is Frozen: its hit shatters for more.'},
+  rebuild: {hqHurt:12, steps:['round', 'round'], note:'Your bramble starts 12 Health down; each upkeep the Specimen is Ready it puts 2 back (planks and stones fly in, a green +2 on the HP bar).'},
+  vanguard: {unsupported:'It acts on the opening hand and the first card you play, which a staged board can\'t show. See it in a real fight.'},
+  reach: {foes:[{role:'foe', slot:0, def:{name:'Crow', icon:'🐦‍⬛', effects:{flying:true}}}, {role:'foe2', slot:1}], note:'It faces a Flyer.'},
+  boomerang: {foes:[{role:'foe', slot:0, def:{name:'Crow', icon:'🐦‍⬛', effects:{flying:true}}}, {role:'foe2', slot:1, def:{name:'Crow', icon:'🐦‍⬛', effects:{flying:true}}}], note:'It faces Flyers.'},
+  keenEye: {foes:[{role:'foe', slot:0, def:{name:'Veiled Moth', icon:'🦋', effects:{invisible:3}}}, {role:'foe2', slot:1}], note:'It faces an Invisible unit.'},
+  nocturnal: {rules:{phase:'night'}, note:'Fought at night.'}, nightblind: {rules:{phase:'night'}, note:'Fought at night.'},
+  moonborn: {rules:{phase:'night', field:'moon'}, note:'Fought at night under a Full Moon.'},
+  diurnalGrant: {rules:{phase:'day'}, note:'Fought by day: it has the skills in its braces.'}, nocturnalGrant: {rules:{phase:'night'}, note:'Fought at night: it has the skills in its braces.'},
+  fullMoon: {rules:{phase:'night', field:'moon'}, note:'A Full Moon rises over it: +3/+3 for the rest of the fight.'}, fullMoonGrant: {rules:{phase:'night', field:'moon'}, note:'A Full Moon rises over it: the skills in its braces for good.'},
+  tideGrant: {startTide:true, steps:['round', 'round', 'round'], note:'The Tide is in: Flood, Ebb, Flood. Each facet in its turn.'},
+  crepuscular: {rules:{phase:'cycle', phaseLen:1}, pre:3, note:'Four day/night steps pass silently first, so this round brings the Twilight.'},
+  darksight: {rules:{dark:'pitch'}, note:'Fought in Pitch Black.'}, lantern: {rules:{dark:'pitch'}, note:'Fought in Pitch Black.'}, illuminate: {rules:{dark:'absolute'}, note:'Fought in Absolute darkness: with it on the board, its allies still land every swing.'},
+  nursing: {status:{ally:{hp:4}}, steps:['round', 'round'], note:'The ally beside it starts badly hurt: every upkeep the nurse heals the weakest one.'},
+  frostbite: {rules:{field:'frozen', frostCount:3}, note:'Fought on Frigid ground.'},
+  restless: {foes:[{role:'foe', slot:2}, {role:'foe2', slot:3}], note:'No enemy in front of it, so it walks toward one.'},
+  converge: {foes:[{role:'foe', slot:-2}, {role:'foe2', slot:2}], note:'The enemy row has gaps to close.'},
+  guardian: {foes:[{role:'foe', slot:-1}, {role:'foe2', slot:1}], note:'The enemies stand in front of its allies.'},
+  shieldCall: {foes:[{role:'foe', slot:-1}, {role:'foe2', slot:0}], note:'An enemy faces its ally.'},
+  healing: {steps:['round', 'round'], note:'Two rounds, so there are wounds to mend.'},
+  rage: {status:{subject:{hp:8}}, note:'The Specimen starts below half Health.'},
+  siege: {foes:[{role:'foe', slot:1}, {role:'foe2', slot:2}], note:'Nothing stands in front of it, so it hits the bramble.'},
+  pierce: {foeFx:{armor:2}, note:'The dummies wear Armor 2.'}, perforate: {foeFx:{armor:2}, note:'The dummies wear Armor 2.'}, puncture: {foeFx:{armor:2}, note:'The dummies wear Armor 2.'},
+  momentum: {foeDef:{health:3, name:'Frail Dummy'}, steps:['round', 'round'], note:'The dummy in front has 3 Health, so it lands a killing blow.'},
+  midas: {foeDef:{health:3, name:'Frail Dummy'}, note:'The dummy in front has 3 Health, so it lands a killing blow.'},
+  overwhelm: {foeDef:{health:2, name:'Frail Dummy'}, note:'The dummy in front has 2 Health, so the rest of the blow carries on.'},
+  berserk: {steps:[{kill:'ally'}, 'round'], note:'The Sparring Partner is killed first.'},
+  retribution: {steps:[{kill:'ally'}], note:'The Sparring Partner is killed.'},
+  frenzy: {status:{subject:{poison:2}}, note:'The Specimen starts Envenomed.'}, fester: {status:{subject:{poison:3}}, note:'The Specimen starts Envenomed.'},
+  helmet: {foeFx:{arrow:2}, note:'The dummies shoot arrows.'},
+  swipe: {foeLumber:3, note:'The enemy has 3 Lumber to lose.'},
+  bloomWhen: {rules:{phase:'night'}, mine:[{role:'subject', slot:0}, {role:'ally', slot:-1, def:{name:'Swimmer', icon:'🏊', effects:{swimmer:true}}}], steps:['round', 'round'], startTide:true, note:'At night, with the Tide in.'},
+  tide: {steps:['round', 'round'], startTide:true, note:'The Tide is in (2026-10-15: a Tide card no longer brings it).'}, swimmer: {steps:['round', 'round'], startTide:true, note:'The Tide is in, so the Swimmer gets its bonus.'},
+  swimmerGrant: {helperFx:{swimmer:true}, steps:['round', 'round'], startTide:true, note:'The Specimen is a Swimmer, and the Tide is in.'},
+  charge: {steps:['round', 'round'], note:'Two rounds, so the clock runs down.'},
+  shade: {rules:{phase:'night'}, note:'Fought at night.'}, shadow: {rules:{phase:'night'}, note:'Fought at night.'},
+  rainrunner: {rules:{field:'rain'}, rainy:true, note:'Fought in the rain.'},
+  dry: {rules:{field:'heatwave'}, note:'Fought on a Scorching day.'},
+  timber: {res:{lumber:3}, note:'You hold 3 Lumber.'}, rockSolid: {res:{stone:2}, note:'You hold 2 Stone.'}, ironWill: {res:{metal:1}, note:'You hold 1 Metal.'},
+  worship: {mine:[{role:'subject', slot:0}, {role:'ally', slot:-1, def:{name:'Acolyte', icon:'🙏', effects:{prayer:3}}}], note:'An ally with Prayer 3 stands beside it (3 Prayer tokens a round from its first upkeep).'},
+  snipe: {foes:[{role:'foe', slot:1}, {role:'foe2', slot:2}], note:'Nothing stands opposite it.'},
+  backstab: {status:{foe:{blind:2}}, note:'The dummy in front is Blind: the Backstab lands.'},
+  bloom: {steps:[{dmg:'ally', n:6}, 'round', 'round'], note:'The Sparring Partner is wounded first.'},
+  bloomCopy: {rules:{phase:'day', wet:true}, steps:['round', 'round'], note:'Fought by day on a wet map (Wet & Sunny).'},
+  festering: {status:{foe:{poison:3}}, steps:['round', 'round'], note:'The dummy in front starts Envenomed.'},
+  rupture: {status:{subject:{bleed:3}}, note:'The Specimen starts Bleeding.'},
+  kingSlayer: {foeDef:{archetypes:['King'], name:'Dummy King', icon:'👑'}, note:'The dummy in front is a King.'},
+  shieldCall: {foeFx:{arrow:2}, note:'The dummies shoot arrows at your units.'},
+  fencing: {foeFx:{evasive:true, swift:true}, steps:['round', 'round'], note:'The dummies are Evasive and Swift, and never dodge it.'},
+  fireball: {foes:FXL_FOES3, note:'Three dummies side by side, so the blast is 3 wide.'},
+  meteor: {foes:FXL_FOES3, steps:[{spawn:'subject'}, 'round', 'round'], note:'Three dummies side by side; two rounds, so the crater burns.'},
+  banana: {status:{subject:{hp:9}}, steps:['round', 'round'], note:'The Specimen starts wounded, so it may eat; two rounds, so you see a throw too.'},
+  bananarang: {status:{subject:{hp:9}}, foes:[{role:'foe', slot:0, def:{name:'Crow', icon:'🐦‍⬛', effects:{flying:true}}}, {role:'foe2', slot:1}], steps:['round', 'round'], note:'Wounded, facing a Flyer; the second round brings it home.'},
+  durian: {steps:['round', 'round', 'round'], note:'Three rounds, so it gets the chance to eat.'},
+  shield: {steps:[{spawn:'subject'}, 'round'], note:'It arrives Shielded, then the dummy in front hits it.'},
+  electricity: {foes:FXL_FOES3, rules:{field:'rain'}, rainy:true, note:'In the rain (every unit has a Wet counter: +1 lightning damage) with dummies on both sides of the one in front.'},
+  chainLightning: {foes:FXL_FOES3, note:'Three dummies side by side: the bolt jumps from the one in front to both of its neighbours.'},
+  keenSense: {rules:{dark:'absolute'}, status:{subject:{blind:2}}, note:'Absolute darkness, and the Specimen starts Blind: it still hits the grounded dummy.'},
+  psychic: {foeFx:{armor:3, ghost:true}, foes:[{role:'foe', slot:0}, {role:'foe2', slot:1}], note:'The dummies wear Armor 3 and are Ghosts: the psychic damage goes through anyway.'},
+  esprit: {steps:[{spawn:'ally'}, 'round'], note:'A second Sparring Partner arrives, so Esprit grows the Specimen.'},
+  prayer: {steps:[{spawn:'subject'}, 'round', 'round'], note:'It arrives (its light plays as it lands), then gains its Prayer tokens each upkeep.'},
+  relic: {status:{subject:{hp:1}}, steps:['round', 'round'], note:'It falls to the first hit and leaves its Relic, a 1/1 with its plain keywords.'},
+  smokeBomb: {steps:['round', 'round', 'round'], note:'Three rounds, so you see a bomb or two (1 in 2 a round), at an ally or an enemy.'},
+};

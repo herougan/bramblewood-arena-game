@@ -31,6 +31,7 @@ function budget(){
   await p.route(/^https?:/, r=> r.abort()); // the canonical files only: no live rows (Supabase) and no CDN, so two builds read the same cards
   await p.goto('file://' + path.join(ROOT, 'index.html'));
   await p.waitForFunction(()=> typeof describeEffects === 'function' && typeof effectsAtLevel === 'function' && typeof CONQUEST_MAPS !== 'undefined', null, {timeout: 90000});
+  await p.evaluate(()=> ensureGroup('admin')); // 2026-12-30 (OPT1): the admin tables (FXL_FIELDS) come with the admin group
   const data = await p.evaluate((FIELDS)=>{
     try{ adminModeEnabled = true; }catch(e){}
     const strip = s=> String(s == null ? '' : s).replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();

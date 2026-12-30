@@ -14,14 +14,14 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x'
 
 const A = rd('arena_app.js'), E = rd('bramblewood-fx-e.js'), ASM = rd('assemble_arena.py'), T = rd('arena_template.html');
 ok(/PERF1205d/.test(ASM) && /assets\/js\//.test(ASM) && /strip_js.js/.test(ASM) && !/minify-identifiers/.test(ASM), 'the assembler strips and externalises, without renaming');
-ok(/function mapCanvasGap\(\)/.test(A) && /mapCanvasGap\(\) - 3/.test(A) && /mapCanvasGap/.test(E) && /mapCovered\(\)/.test(E), 'both canvases ask mapCanvasGap / mapCovered');
+ok(/function mapCanvasGap\(\)/.test(A) && /mapCanvasGap\(\) - 14/.test(A) /* bwDrawSoon, one frame for both (2026-12-31, LAG5) */ && /mapCanvasGap/.test(E) && /mapCovered\(\)/.test(E), 'both canvases ask mapCanvasGap / mapCovered');
 ok(/__bwEngineText/.test(T) && /await buildWorkerBlobURL\(\)/.test(A), 'the simulator asks for its engine text through the lazy loader');
 ok(/assets\/js\/\(\.\*\)/.test(rd('vercel.json')) && /assets\/js/.test(rd('tools/merge/check_build_pair.sh')), 'vercel.json caches assets/js forever; check_build_pair names it');
 ok(/Package PERF1205d/.test(rd('docs/CHANGELOG.md')) && /tests\/perf1205d-2026-12-05\.js/.test(rd('tests/run-all.sh')) && /PERF1205d/.test(rd('docs/perf-2026-12-05.md')), 'CHANGELOG, run-all.sh, the record');
 
 const html = process.env.INDEX_HTML ? rawRead.call(fs, process.env.INDEX_HTML, 'utf8') : rd('index.html');
-const srcs = [...html.matchAll(/<script id="(bwEngineBlock|bwAppBlock)" src="(assets\/js\/[a-z-]+\.([0-9a-f]{10})\.js)"><\/script>/g)];
-ok(srcs.length === 2, 'index.html names the engine and the app as external scripts');
+const srcs = [...html.matchAll(/<script(?: id="(bwEngineBlock|bwAppBlock)")? src="(assets\/js\/[a-z0-9-]+\.([0-9a-f]{10})\.js)" onerror="bwPartMissing\(this\)"><\/script>/g)];
+ok(srcs.filter(m=> m[1]).length === 2 && srcs.length > 20, 'index.html names the engine and the app as external scripts, in pieces'); // 2026-12-30 (OPT1)
 ok(Buffer.byteLength(html) < 3 * 1024 * 1024, `index.html is ${Math.round(Buffer.byteLength(html) / 1024)} KB (under 3072; it was 18,500)`);
 for(const m of srcs){
   const f = path.join(ROOT, m[2]); const exists = fs.existsSync(f); ok(exists, m[2] + ' exists'); if(!exists) continue;
@@ -30,12 +30,13 @@ for(const m of srcs){
   try{ new vm.Script(txt); ok(true, 'parses'); }catch(e){ ok(false, m[2] + ' does not parse: ' + e.message); }
   const lines = (txt.match(/^\s*\/\//gm) || []).length; // whole-line comments (the source has 16,000+ in the app; a few remain inside template-literal shader / CSS text)
   ok(lines < 60, `${m[2]}: ${lines} whole-line // comments (stripped)`);
-  ok(!/^\s*\/\*/.test(txt) && !/\n\s*\n/.test(txt.slice(0, 300000)), m[2] + ': no leading banner, no blank lines left by the comments');
+  // 2026-12-30 (OPT1): the libraries keep their licence banner; in pieces, a blank line inside a template string can fall in the first 300 kB of a file
+  if(!/\/lib-/.test(m[2])) ok(!/^\s*\/\*/.test(txt) && (txt.slice(0, 300000).match(/\n\s*\n/g) || []).length < 8, m[2] + ': no leading banner, no blank lines left by the comments');
   // 2026-12-24 (FXMOVE1): the engine script's ceiling back to 3.4 MB (ARMOR1 had raised it to 3.5): bramblewood-cinematic.js moved to the app script.
-  ok(txt.length < (m[1] === 'bwAppBlock' ? 9e6 : 3.4e6), `${m[2]} is ${(txt.length / 1e6).toFixed(2)} MB (ceilings 9 / 3.4)`);
+  ok(txt.length < 3.4e6, `${m[2]} is ${(txt.length / 1e6).toFixed(2)} MB (ceiling 3.4 a file)`);
 }
-{ const v = JSON.parse(rd('version.json')), app = srcs.find(m=> m[1] === 'bwAppBlock'), t = app && rawRead.call(fs, path.join(ROOT, app[2]), 'utf8'), b = t && /const BUILD_ID *= *["']([0-9a-f]+)["']/.exec(t);
-  ok(b && b[1] === v.build, 'version.json is the app script\'s BUILD_ID'); }
+{ const v = JSON.parse(rd('version.json')), b = /const BUILD_ID *= *["']([0-9a-f]+)["']/.exec(html);
+  ok(b && b[1] === v.build, 'version.json is the page\'s BUILD_ID'); }
 
 function pw(){ try{ return require('playwright'); }catch(e){ try{ return require(path.join(require('child_process').execSync('npm root -g').toString().trim(), 'playwright')); }catch(e2){ return require('/opt/npm-tools/node_modules/playwright'); } } }
 const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';

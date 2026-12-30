@@ -98,6 +98,7 @@ async function browser(){
       await ctx.route('**/*', r=> r.request().url().startsWith('file:') ? r.continue() : r.abort());
       const pg = await ctx.newPage(); pg.on('pageerror', e=> errs.push(`@${w}: ` + String(e)));
       await pg.addInitScript(INIT); await pg.goto(URL, {waitUntil:'domcontentloaded', timeout:90000}); await pg.waitForFunction("typeof switchTab === 'function' && typeof startConquestMatch === 'function'", null, {timeout: 90000}); await pg.waitForTimeout(1500);
+      await pg.evaluate("ensureGroup('admin')"); // 2026-12-31 (OPT1): the admin screens are a file of their own
       await pg.evaluate(OWN);
       // #16: every main map (Maps 0-24) shows at least one pill; sub-maps none
       const scan = await pg.evaluate(`(()=>{ adminModeEnabled = true; const out = []; mainConquestMaps().forEach(m=>{ if(m.reserved) return; pk1OpenMapCards(m.id); const o = document.getElementById('pk1MapCardsOverlay');
@@ -148,6 +149,7 @@ async function browser(){
       await ctx2.route('**/*', r=> r.request().url().startsWith('file:') ? r.continue() : r.abort());
       const pg2 = await ctx2.newPage(); pg2.on('pageerror', e=> errs.push(`@${w}: ` + String(e)));
       await pg2.addInitScript(INIT); await pg2.goto(URL, {waitUntil:'domcontentloaded', timeout:90000}); await pg2.waitForFunction("typeof switchTab === 'function'", null, {timeout: 90000}); await pg2.waitForTimeout(1500);
+      await pg2.evaluate("ensureGroup('admin')"); // 2026-12-31 (OPT1): the admin screens are a file of their own
       const L = await pg2.evaluate(`(async()=>{ window.showToast = ()=>{}; FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); setFxLevel('high'); Object.keys(getCardDefs()).slice(0, 200).forEach(id=>{ try{ unlockCardForPlayer(id, 'test'); }catch(e){} }); switchTab('codex'); await new Promise(r=> setTimeout(r, 2500));
         const S = codexAlbumState; if(!S || S.pages.length < 3) return null; const from = S.gridEl.querySelector('.pg-single') || S.gridEl.querySelector('.pg-right'), fr = from.getBoundingClientRect(), h0 = S.gridEl.offsetHeight;
         const orig = albumDraw; let hNew = null; albumDraw = function(){ orig.apply(this, arguments); hNew = S.gridEl.offsetHeight; }; albumTurn(1); albumDraw = orig; /* 2026-11-14 (TESTFIX1): the new page's own content can be taller than the old one (17 px at 390 px since the batch's new cards/pages); only what the leaf adds after the draw counts */ const l = S.gridEl.querySelector('.pg-leaf'); if(!l) return 'noleaf'; const dur = getComputedStyle(l).animationDuration; l.style.animation = 'none'; const lr = l.getBoundingClientRect();

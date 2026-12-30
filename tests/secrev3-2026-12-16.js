@@ -89,7 +89,7 @@ ok(marketBlock.length > 500, '2. the SECREV3_MARKET block is there');
   const cancel = src.slice(src.indexOf('if(t.dataset.mkCancel){'), src.indexOf("const q = document.getElementById('mkQ')"));
   ok(/if\(esc\) marketTakeCopy\(data\.card_id, esc, myCardCopies\[data\.card_id\]\.length\); else \{ myCardCopies\[data\.card_id\]\.push\(\{foil: !!data\.foil\}\)/.test(cancel), '2. a cancel: the copy the server put back (its uid, once), else a plain one as before');
   const load = fnSrc('marketLoad', 'async ');
-  ok(/if\(isSignedIn\(\)\) await marketClaimProceeds\(\);/.test(load) && load.indexOf('marketClaimProceeds') < load.indexOf("from('market_listings')") && /marketCopiesBack\(Market\.mine\)/.test(load),
+  ok(/marketClaimProceeds\(\)\.then\(\(\)=> sbClient\.from\('market_listings'\)\.select\('\*'\)\.eq\('seller_id', cloudUserId\)/.test(load) /* 2026-12-31 (OPT2): your own list after the claim, the others' beside it */ && /marketCopiesBack\(Market\.mine\)/.test(load),
     '2. the market load claims first (it ends expired listings), then reads; expired copies are merged back');
   ok(/expired: TX\('ui\.secrev3-expired'\)/.test(fnSrc('marketMineHTML')), '2. My listings label an expired one');
 }
@@ -120,7 +120,7 @@ ok(marketBlock.length > 500, '2. the SECREV3_MARKET block is there');
       st.payload.forEach(r=>{ const old = cloud.rows.find(x=> x.profile_id === r.profile_id && x.card_id === r.card_id); if(old) Object.assign(old, clone(r)); else cloud.rows.push(clone(r)); });
       return {data: null, error: null}; };
     const api = {select(c){ st.op = 'select'; st.cols = c || '*'; return api; }, upsert(r){ st.op = 'upsert'; st.payload = Array.isArray(r) ? r : [r]; return api; },
-      eq(k, v){ st.f.push([k, v]); return api; }, in(k, v){ st.inF = [k, v]; return api; }, maybeSingle(){ st.single = true; return api; }, then(res, rej){ return Promise.resolve().then(run).then(res, rej); }};
+      eq(k, v){ st.f.push([k, v]); return api; }, in(k, v){ st.inF = [k, v]; return api; }, order(){ return api; }, maybeSingle(){ st.single = true; return api; }, then(res, rej){ return Promise.resolve().then(run).then(res, rej); }};
     return api; }});
   let seq = 0;
   const sqlTake = (uid, id, u)=>{ const r = cloud.row(uid, id), k = r.copies.findIndex(e=> e.u === u); const e = r.copies[k]; const rest = r.copies.filter((x, i)=> i !== k);
@@ -146,7 +146,7 @@ ok(marketBlock.length > 500, '2. the SECREV3_MARKET block is there');
     vm.createContext(ctx);
     vm.runInContext(`var cloudUserId = ${JSON.stringify(uid)}, cloudCopiesColumn = null, myCardCopies = ${JSON.stringify(copies)}, myCardLevels = {},
       myUnlockedCardIds = new Set(${JSON.stringify(Object.keys(copies))}), myDecks = [], activeDeckId = null, myDeckCounts = {}, deckDirty = false, matchState = null, currentTab = 'home';\n`
-      + LINES + '\n' + refine + '\n' + nf + '\n' + net1 + '\n' + sync2 + '\n' + FNS.map(f=> fnSrc(f)).join('\n') + '\n' + GRANT + '\n' + MARKET_SRC, ctx);
+      + LINES + '\n' + refine + '\n' + nf + '\n' + net1 + '\n' + sync2 + '\n' + between('// CLOUD_READS:BEGIN', '// CLOUD_READS:END') + '\n' + FNS.map(f=> fnSrc(f)).join('\n') + '\n' + GRANT + '\n' + MARKET_SRC, ctx);
     ctx.ensureCopyModel(); ctx.copyModelSyncAll();
     return {ctx, pull: ()=> ctx.cloudPullState(), push: ()=> ctx.cloudPushCardLevels(), uids: (id)=> (ctx.myCardCopies[id || 'x'] || []).map(c=> c.uid).sort().join(','), n: (id)=> (ctx.myCardCopies[id || 'x'] || []).length,
       held: ()=> JSON.parse(ctx.localStorage.getItem('bramblewood_pitch_held_v1') || '[]').map(h=> h.id).join(','),
@@ -206,16 +206,16 @@ ok(marketBlock.length > 500, '2. the SECREV3_MARKET block is there');
 // ======================================================================= 4. raid shards: a refused write
 {
   const push = fnSrc('cloudPushCurrencies');
-  const mk = (errs)=>{ const sent = []; const ctx = {sent, Promise, Date, Math, Object, cloudCurPushInFlight: null, cloudCurPushQueued: null, cloudUserId: 'p1', isSignedIn: ()=> true, cloudSyncSettled: ()=> true,
+  const mk = (errs)=>{ const sent = []; const ctx = {localStorage: {getItem: ()=> null, setItem(){}, removeItem(){}}, sent, Promise, Date, Math, Object, cloudCurPushInFlight: null, cloudCurPushQueued: null, cloudUserId: 'p1', isSignedIn: ()=> true, cloudSyncSettled: ()=> true,
     myCurrencies: {gold: 900, gems: 5, dust: 3, metal: 1, raidPoints: 2, raidShards: {goliath: 250}, blossoms: 7}, raidShardsClean: x=> Object.assign({}, x),
-    sbClient: {from: ()=> ({upsert(row){ sent.push(clone(row)); const e = errs.length ? errs.shift() : null; return Promise.resolve({error: e}); }})}};
+    sbClient: {from: ()=>{ const take = row=>{ sent.push(clone(row)); const e = errs.length ? errs.shift() : null, q = {eq: ()=> q, select: ()=> Promise.resolve({error: e, data: e ? null : [{updated_at: 'x'}]})}; return q; }; return {upsert: take, update: take}; }}}; // OPT2: a known row is updated
     vm.createContext(ctx); vm.runInContext('var cloudShardsColumn = null, cloudBlossomsColumn = null;\n' + fnSrc('cloudBlossomsColumnMissing') + '\n' + fnSrc('cloudShardsColumnMissing') + '\n'
-      + (src.match(/^var cloudShardsHoldUntil = .*$/m) || [''])[0] + '\n' + fnSrc('cloudShardsRefused') + '\n' + push + '\nthis.push = cloudPushCurrencies; this.st = ()=> ({col: cloudShardsColumn, hold: cloudShardsHoldUntil});', ctx); return ctx; };
+      + (src.match(/^var cloudShardsHoldUntil = .*$/m) || [''])[0] + '\n' + fnSrc('cloudShardsRefused') + '\n' + between('// WALLET_OPT2:BEGIN', '// WALLET_OPT2:END') + '\n' + push + '\nthis.push = cloudPushCurrencies; this.st = ()=> ({col: cloudShardsColumn, hold: cloudShardsHoldUntil});', ctx); return ctx; };
   for(const [label, err] of [['before (the per-write cap)', {code: 'P0001', message: 'raid_shards.goliath grew by more than 200 in one write'}], ['after (the hourly budget)', {code: 'P0001', message: 'hourly gain_raid_shards limit reached'}]]){
     const c = mk([err]); const t0 = Date.now(); await c.push(); await flush();
     ok(c.sent.length === 2 && 'raid_shards' in c.sent[0] && !('raid_shards' in c.sent[1]) && c.sent[1].gold === 900 && c.sent[1].blossoms === 7, `4. ${label}: refused, the row goes again without the shards (gold and blossoms saved)`);
     ok(c.st().col !== false && c.st().hold >= t0 + 590000, `4. ${label}: the column stays on; the shards wait 10 minutes`);
-    await c.push(); await flush(); ok(c.sent.length === 3 && !('raid_shards' in c.sent[2]), `4. ${label}: the next save inside the 10 minutes leaves them out`); }
+    c.myCurrencies.gold++; await c.push(); await flush(); ok(c.sent.length === 3 && !('raid_shards' in c.sent[2]), `4. ${label}: the next save inside the 10 minutes leaves them out`); }
   const c = mk([{code: 'PGRST204', message: "Could not find the 'raid_shards' column of 'player_currencies' in the schema cache"}]); await c.push(); await flush();
   ok(c.sent.length === 2 && c.st().col === false && c.st().hold === 0, '4. a missing column still turns the shards off for the session (as before)');
   ok(/if\(cloudShardsColumn !== false\) row\.raid_shards = [^\n]*\n\s*if\(Date\.now\(\) < cloudShardsHoldUntil\) delete row\.raid_shards;/.test(push), '4. the push sends the shards unless held back');

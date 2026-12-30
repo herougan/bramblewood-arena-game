@@ -272,6 +272,7 @@ async def test_pitch(b, url):
 async def test_pro(b, url):
     print('-- R8 PRO / BPRO deck preview')
     pg = await page(b, url, 1366, 860, touch=False)
+    await pg.evaluate("bwData('pro-fights')")  # 2026-12-30 (OPT1): the PRO fights are a data file; the Admin Mode switch fetches it, setting the flag here does not
     keys = await pg.evaluate("(()=>{ adminModeEnabled = true; const out = []; Object.keys(proMapEntries()).forEach(id=> proEntriesOf(proMapEntries()[id]).forEach(e=>{ const f = findProFight(e.id); if(f) out.push({key: e.id, n: mapNumberOf(f.map.id)}); })); return out; })()")
     pick = [k for k in keys if (k['n'] or 0) >= 6]
     ok(len(pick) > 0, f'PRO / BPRO fights on Map 6+ exist ({len(pick)})')

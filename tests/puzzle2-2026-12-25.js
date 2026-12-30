@@ -13,8 +13,8 @@ const PZ = require(path.join(ROOT, 'bramblewood-puzzle.js'));
 
 const js = fs.readdirSync(path.join(ROOT, 'assets/js')), appF = js.find(f=> /^app\./.test(f)), grpF = js.find(f=> /^grp-puzzle\./.test(f));
 ok(!!grpF, 'the puzzle group file exists');
-const app = rd('assets/js/' + appF), grp = grpF ? rd('assets/js/' + grpF) : '';
-ok(app.includes('assets/js/' + grpF) && /BramblewoodPuzzle/.test(app), 'the app names the group and keeps the module');
+const app = require('./lib/built-page.js').appText({raw: true}), grp = grpF ? rd('assets/js/' + grpF) : '';
+ok(rd('index.html').includes('assets/js/' + grpF) && /BramblewoodPuzzle/.test(app), 'the app names the group and keeps the module');
 ok(!app.includes('"w1-mq-who"') && !/function pzRiddle\(/.test(app), 'the data and the screens are not in the app script');
 ok(grp.includes('"w1-mq-who"') && /function pzRiddle\(/.test(grp) && /function pzCodex\(/.test(grp), 'the group holds the data and the screens');
 ok(/PROGRESS_MERGE_KEYS\[Z\.KEY\] = Z\.merge/.test(app), 'the save key rides the progress blob with the module\'s merge');

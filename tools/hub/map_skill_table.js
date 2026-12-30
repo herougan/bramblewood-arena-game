@@ -23,7 +23,8 @@ const ALIAS = { 'crab claw': 'crab claws', electric: 'electricity', regeneration
 (async () => {
   const pw = require('playwright'), b = await pw.chromium.launch(), p = await b.newPage();
   await p.goto('file://' + path.join(ROOT, 'index.html')); await p.waitForFunction(() => typeof MAP_FOCUS_SKILLS !== 'undefined' && typeof mpEntry === 'function', null, { timeout: 60000 });
-  const data = await p.evaluate(([TO]) => {
+  const data = await p.evaluate(async ([TO]) => {
+    await ensureGroup('admin'); // 2026-12-31 (OPT1): the admin tables and the Map cards window are files of their own
     const defs = getCardDefs(), maps = mainConquestMaps().slice(0, TO + 1), nm = k => codexSkillName(k), first = {};
     const carry = (ids, k) => ids.filter(id => { const e = (defs[id] || {}).effects || {}; return e[k] != null && e[k] !== false && e[k] !== 0; });
     const rows = maps.map((m, n) => { const ids = (mpEntry(m.id).cards || []).filter(id => defs[id]); return { n, id: m.id, name: m.name, ids }; });

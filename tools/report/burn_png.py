@@ -2,7 +2,7 @@
 # 2026-12-30 (owner 19:06: "Do a burn chart and take your time optimising the game"): draws the burn-down of docs/perf/burn.json (points left a day,
 # beside the even pace) and, on the right, the measures: before, now, target. Same fonts and colours as roadmap_png.py.
 #   python3 tools/report/burn_png.py --out /tmp/burn.png [--today 2026-12-30]
-# An item counts as done on its "done" date (live, measured). "measures": [{name, start, now, target, unit, note}]; lower is better.
+# An item counts as done on its "done" date (live, measured); "built" = ready on the batch, not live yet: the hollow dot under today's (2026-12-31). "measures": [{name, start, now, target, unit, note}]; lower is better.
 import argparse, datetime as dt, json, os, sys
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -38,6 +38,9 @@ def main():
     d.line([(X(q) * S, Y(v) * S) for q, v in pts], fill=NOW, width=3 * S, joint="curve")
     cx, cy = X(now) * S, Y(r) * S; d.ellipse([cx - 8 * S, cy - 8 * S, cx + 8 * S, cy + 8 * S], fill=BG); d.ellipse([cx - 6 * S, cy - 6 * S, cx + 6 * S, cy + 6 * S], fill=NOW)
     T(X(now) + 14, Y(r) - 10, f"today: {r}", f(bold, 16), INK)
+    wait = sum(i["pts"] for i in items if i.get("built") and not i["done"])
+    if wait: # built, waiting for the release
+        c2 = Y(r - wait) * S; d.line([(cx, cy + 9 * S), (cx, c2 - 7 * S)], fill=DONE, width=2 * S); d.ellipse([cx - 6 * S, c2 - 6 * S, cx + 6 * S, c2 + 6 * S], outline=DONE, width=3 * S); T(X(now) + 14, Y(r - wait) - 8, f"{r - wait} once released", f(body, 13), DONE)
     mx = 670; T(mx, 96, "What it is for", f(bold, 18)); cols = (mx, 930, 1020, 1160)
     for c, t, an in ((cols[1], "Today", "ra"), (cols[2], "Target", "ra"), (cols[3], "Better by", "ra")): T(c, 128, t, f(body, 13), MUTED, an)
     y = 152

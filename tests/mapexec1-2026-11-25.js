@@ -39,6 +39,7 @@ async function browser() {
     await pg.addInitScript("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1');");
     await pg.goto('file://' + path.join(ROOT, 'index.html'), { waitUntil: 'domcontentloaded', timeout: 180000 });
     await pg.waitForFunction("typeof switchTab === 'function' && typeof mpEntry === 'function'", null, { timeout: 180000 }); await pg.waitForTimeout(1500);
+    await pg.evaluate("ensureGroup('admin')"); // 2026-12-31 (OPT1): the admin screens are a file of their own
     const r = await pg.evaluate(() => { adminModeEnabled = true; localStorage.removeItem('bramblewood_ms1_done'); const g = ui32McSkillIds('m10', 'm10', () => true); pk1OpenMapCards('m10');
       const head = +document.querySelector('#ui19McSkills h3 small').textContent, tiles = document.querySelectorAll('#ui19McSkills .ui19-sk.is-carried, #ui19McSkills .ui19-sk.is-other, #ui19McSkills .ui19-sk.is-new, #ui19McSkills .ui19-sk.is-grey').length;
       const muc = new Set(mpEntry('m10').submaps.muc || []), other = new Set(g.other);

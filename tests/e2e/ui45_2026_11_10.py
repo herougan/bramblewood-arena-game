@@ -33,6 +33,7 @@ async def main():
         ctx = await b.new_context(viewport={'width': 1366, 'height': 900})
         pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.add_init_script(SKIP); await pg.goto(url); await pg.wait_for_timeout(1800)
+        await pg.evaluate("ensureGroup('admin')")  # 2026-12-31 (OPT1): the admin screens are a file of their own
         base = await pg.evaluate(COUNT)
         print('no flags: Map | NEW! | Carried')
         for r in base: print(f"  {r['n']:>2} {r['name'][:24]:<24} NEW! {len(r['neu']):>3}  Carried {len(r['car']):>3}")

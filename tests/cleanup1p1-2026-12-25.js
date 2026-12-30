@@ -4,12 +4,13 @@
 const fs = require('fs'), path = require('path'), L = require('../tools/audit/lib'), I = require('../bramblewood-integrity.js');
 const ROOT = L.ROOT, rd = f=> L.rawRead.call(fs, path.join(ROOT, f), 'utf8'), DATED = /\b20\d\d-\d\d-\d\d\b/;
 let n = 0, fail = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x ' + m); } };
-const js = fs.readdirSync(path.join(ROOT, 'assets/js')), one = r=> js.find(f=> r.test(f)), app = rd('assets/js/' + one(/^app\./)), nf = one(/^card-notes\./);
+const js = fs.readdirSync(path.join(ROOT, 'assets/js')), one = r=> js.find(f=> r.test(f)), app = require('./lib/built-page.js').appText({raw: true}), nf = one(/^card-notes\./);
 const live = JSON.parse(rd('canonical/cards.json')).filter(c=> !c.pool), dated = live.filter(c=> DATED.test(c.creatorNote || ''));
 const w = {}; new Function('window', rd('assets/js/' + nf))(w); const notes = w.__BW_DATA['card-notes'];
 ok(dated.length > 0 && Object.keys(notes).length === dated.length && dated.every(c=> notes[c.id] === c.creatorNote), '1. the notes file is the canonical dated notes');
-const base = app.slice(app.indexOf('const CARD_DEFS_BASELINE = '), app.indexOf('const POOL_CARD_DEFS = '));
-ok(base.length > 1e5 && !base.includes('"creatorNote":"20'), '1. no dated note in the app script\'s cards');
+// 2026-12-30 (OPT1): the baseline cards are a data file, a JSON.parse string; the slice ends where the leaders (who keep their notes in the page) begin
+const cardsFile = rd('assets/js/' + one(/^cards\./)).replace(/\\"/g, '"'), base = cardsFile.slice(cardsFile.indexOf('"CARD_DEFS_BASELINE":'), cardsFile.indexOf('"CHARACTER_DEFS":'));
+ok(base.length > 1e5 && !/"creatorNote":"20/.test(base), '1. no dated note in the app script\'s cards');
 ok(I.cardDataHash([{id: 'a', attack: 1, creatorNote: 'x'}]) === I.cardDataHash([{id: 'a', attack: 1}]), '1. a note is outside the card-data hash');
 const ID = dated.find(c=> !c.token && !c.test).id, NOTE = notes[ID].trim();
 (async()=>{

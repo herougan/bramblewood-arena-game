@@ -51,6 +51,8 @@ ok(PR.mo.ownerFlags && JSON.stringify(PR.mo.ownerFlags.yes) === JSON.stringify(O
 const sql = read('supabase/proposed/20261112_side1_map_picks.sql');
 ok(/PROPOSED ONLY/.test(sql) && (sql.match(/insert into card_overrides/g) || []).length === 14 && !/map-picks:mo'/.test(sql) && /jsonb_array_length\(card_overrides\.data->'yes'\), 0\) = 0/.test(sql), '6. proposed SQL: 14 side maps, not The Old Bramble, a filled row left alone');
 const cp = J('docs/balance/card-power-2026-11-12.json'), md = read('docs/balance/card-power-2026-11-12.md'), have = new Set(cp.cards.map(r => r.id));
+// 2026-12-31 (TESTDEBT9): a card that joined a list after this dated report is rated in the full card power file (CARDPOW1)
+{ const d = J('docs/balance/bal25/card-power.json'); (d.rows || []).forEach(r=> have.add(r.id)); }
 const inPlay = new Set(); L.mainByNo().filter(m => m.n <= 21).forEach(m => P[m.id].cards.forEach(id => inPlay.add(id))); L.SIDES.forEach(s => (P[s] && !L.parentOf(s, P) ? P[s].cards : P[L.parentOf(s, P)].submaps[s]).forEach(id => inPlay.add(id))); // 2026-12-03 (TESTFIX24): a side map MAPORDER1-B promoted has its own entry
 inPlay.delete('archerfish'); // 2026-11-17 (BOLT2, owner 11-17 17:32): Archerfish joined Map 21's list after this dated report
 ok([...inPlay].every(id => have.has(id) || !C[id]), '6. card power: every card in play on the 11-12 lists has a row (' + [...inPlay].filter(id => !have.has(id)).slice(0, 5).join(', ') + ')');
