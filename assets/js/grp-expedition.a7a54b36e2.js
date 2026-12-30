@@ -450,7 +450,7 @@ function expUnlocksHTML(st){
 }
 function renderExpedition4(body, st){
   const R = BramblewoodRogue, run = st.run, v4 = expIsV4(run), live = v4 && !run.over; let html, hud = '', scr;
-  expCosSync();
+  expCosSync(); expQuestSay();
   const did = expDid; expDid = '';
   if(expView === 'profile' || expView === 'card'){ html = expProfileHTML(st, expView); scr = expView; }
   else if(expView === 'history'){ html = expHistoryHTML(st); scr = 'history'; }
@@ -487,7 +487,7 @@ function expPathHTML(run){
     <div class="ex8-map" style="--h:${high}"><svg viewBox="0 0 100 ${high}" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>${nodes}${expLegendHTML(['lab', 'forge', 'altar', 'temple', 'camp', 'boss'])}</div>
     ${run.pending.k === 'shop' ? `<button type="button" class="btn" data-ex="toshop">${escapeHtml(TX('ui.exs-back-shop'))}</button>` : ''}</div>`;
 }
-function expLegendHTML(kinds){ return `<button type="button" class="ex8-q" data-ex="legend" aria-label="${escapeAttr(TX('ui.exl-legend'))}">?</button><div class="ex8-legend" role="note"><b>${escapeHtml(TX('ui.exl-legend'))}</b>${kinds.map(k=> `<span><i aria-hidden="true">${EXP_ICON[k]}</i><span><b>${escapeHtml(expKindText(k))}</b>${EXP_HOST[k] || k === 'boss' ? `<small>${escapeHtml(TX('ui.exl-d-' + k))}</small>` : ''}</span></span>`).join('')}</div>`; }
+function expLegendHTML(kinds){ return `<button type="button" class="ex8-q" data-ex="legend" aria-label="${escapeAttr(TX('ui.exl-legend'))}">?</button><div class="ex8-legend" role="note" data-ex="legend"><b>${escapeHtml(TX('ui.exl-legend'))}</b>${kinds.map(k=> `<span><i aria-hidden="true">${EXP_ICON[k]}</i><span><b>${escapeHtml(expKindText(k))}</b>${EXP_HOST[k] || k === 'boss' ? `<small>${escapeHtml(TX('ui.exl-d-' + k))}</small>` : ''}</span></span>`).join('')}</div>`; }
 function expCoinFlip(run, go){
   const p = run.pending, me = BramblewoodRogue.coinOf(p) === 1, f = p.foe || {}, still = !expMoves(), ov = document.createElement('div'); let over = false;
   ov.className = 'ex8-coin' + (still ? ' still' : ''); ov.setAttribute('role', 'status');

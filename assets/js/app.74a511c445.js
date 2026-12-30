@@ -2994,7 +2994,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '581bbaf6ddfc', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
+const BUILD_ID = '39b3867fec88', BUILD_CARD_HASH = '8b619ac4e834ed1c00d9a30faae4736c0c0a25d807b7d08e583e3c66846f651d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -16453,7 +16453,7 @@ function bwData(name){
 function bwGate(names, fn, when){ return function(){
   if(names.every(bwDataReady) || (when && !when.apply(this, arguments))) return fn.apply(this, arguments);
   const self = this, a = arguments; return Promise.all(names.map(bwData)).catch(()=>{}).then(()=> fn.apply(self, a)); }; }
-const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.aaf66a80d8.js", "expedition": "assets/js/grp-expedition.7ffc3ec421.js", "village": "assets/js/grp-village.f2c9db87b4.js", "pack": "assets/js/grp-pack.34e4cc508a.js", "story2": "assets/js/grp-story2.e18f69eb64.js", "puzzle": "assets/js/grp-puzzle.d814264fd1.js", "vfxreel": "assets/js/grp-vfxreel.582f6a8a13.js"} , BW_GROUP_PENDING = {};
+const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.aaf66a80d8.js", "expedition": "assets/js/grp-expedition.a7a54b36e2.js", "village": "assets/js/grp-village.f2c9db87b4.js", "pack": "assets/js/grp-pack.34e4cc508a.js", "story2": "assets/js/grp-story2.e18f69eb64.js", "puzzle": "assets/js/grp-puzzle.d814264fd1.js", "vfxreel": "assets/js/grp-vfxreel.582f6a8a13.js"} , BW_GROUP_PENDING = {};
 function ensureGroup(name, retry){
   if(!BW_GROUP_URLS[name]) return Promise.resolve();
   return BW_GROUP_PENDING[name] || (BW_GROUP_PENDING[name] = new Promise((res, rej)=>{
@@ -18106,7 +18106,7 @@ function clearResumeSnapshot(){ try{ localStorage.removeItem(RESUME_KEY); }catch
 function loadResumeSnapshot(){
   try{ const snap = JSON.parse(localStorage.getItem(RESUME_KEY)||'null'); if(!snap || !snap.players || !RESUMABLE_MODES.has(snap.mode)) return null;
     if(matchAlreadyResolved(snap.matchUid)){ clearResumeSnapshot(); return null; }
-    if(Date.now() - (snap.savedAt||0) > 3*24*3600*1000){ clearResumeSnapshot(); return null; } return snap; }catch(e){ return null; }
+    if(snap.mode !== 'rogue'   && Date.now() - (snap.savedAt||0) > 3*24*3600*1000){ clearResumeSnapshot(); return null; } return snap; }catch(e){ return null; }
 }
 const RESUME_MODE_LABEL = {pvp:'PvP fight', ai:'Quick Battle', conquest:'Conquest fight', gauntlet:'Gauntlet fight', tutorial:'tutorial fight', get rogue(){ return TX('ui.ex-fight-label'); }  , get raidOffline(){ return TX('ui.rp1-raid-fight'); }, get coop(){ return TX('ui.rp1-dungeon-run'); }};
 function tryResumeAbandonedMatch(){
@@ -25447,8 +25447,10 @@ function expeditionUpdate(fn){
   return out;
 }
 const expQuestName = x=> TX('ui.exl-q-' + x.id.replace(/\d+$/, ''), {n: x.n});
+let expQuestMet = [];
+function expQuestSay(){ if(!(matchState && !matchState.over)) expQuestMet.splice(0).forEach(x=> showToast(TX('ui.exl-q-met', {name: expQuestName(x)}), 'good')); }
 function expQuestAdd(add){ const P = typeof BramblewoodExProgress !== 'undefined' ? BramblewoodExProgress : null; if(!P) return; let raw = null; try{ raw = localStorage.getItem(P.KEY); }catch(e){}
-  const p = P.parse(raw), met = P.questAdd(p, dungeonDayIndex(), add); if(raw == null) P.catchUp(p, expeditionLoad().meta); try{ localStorage.setItem(P.KEY, JSON.stringify(p)); }catch(e){} met.forEach(x=> showToast(TX('ui.exl-q-met', {name: expQuestName(x)}), 'good')); }
+  const p = P.parse(raw), met = P.questAdd(p, dungeonDayIndex(), add); if(raw == null) P.catchUp(p, expeditionLoad().meta); try{ localStorage.setItem(P.KEY, JSON.stringify(p)); }catch(e){} expQuestMet.push(...met); expQuestSay(); }
 function expeditionCount(s){
   const R = BramblewoodRogue, day = dungeonDayIndex(), P = typeof BramblewoodExProgress !== 'undefined' ? BramblewoodExProgress : null;
   let raw = null; try{ raw = P && localStorage.getItem(P.KEY); }catch(e){} const p = P ? P.parse(raw) : null; if(p && raw == null) P.catchUp(p, s.meta);
@@ -35560,7 +35562,7 @@ async function resolveRoundCore(opts){
     else if(m.winner===2 && p1dead && m.forcedWinner==null && m.mode!=='sandbox'){ const h = {wait:0}; fxHook('castleFallMine', hqTileEl('A'), h); if(h.wait){ castleFall = sleep(h.wait); m._crumbling = 'A'; await sleep(Math.min(h.wait, 380)); } }
     if(m.mode!=='sandbox') await showEndSign(m);
     if(castleFall){ await castleFall; if(m._crumbling) noteCastleGone(m._crumbling); m._crumbling = null; }
-    m.over = true;
+    m.over = true; expQuestSay();
     try{ cos2FightEnd(m); }catch(e){}
     try{ recordCardStatsForMatch(m); }catch(e){}
     setTimeout(revealBoardCardsAtEnd, 60); setTimeout(revealBoardCardsAtEnd, 700);
@@ -53424,7 +53426,7 @@ function treeView(p, day){ const key = monthOf(day), T = D.tree, m = p.month && 
     crown: {item: (M.items || {}).crown || null, done: m.nodes.includes('crown')}}; }
 const questsOf = day=> [0, 1, 2].map(i=> D.quests[(((day | 0) * 4 + i) % D.quests.length + D.quests.length) % D.quests.length]);
 const questId = (day, id)=> (day | 0) + ':' + id;
-function questDay(p, day){ const q = p.q; if(q && q.day >= day) return q;
+function questDay(p, day){ const q = p.q; if(q && q.day >= day && q.day < day + 2) return q;
   if(q) questsOf(q.day).forEach(x=>{ const id = questId(q.day, x.id); if(num(q.n[x.k]) >= x.n && !q.paid.includes(id) && !q.owed.includes(id)) q.owed.push(id); });
   p.q = {day, n: {}, paid: q ? q.paid.slice(-QUEST_KEEP) : [], owed: q ? q.owed.slice(-QUEST_KEEP) : []}; return p.q; }
 function questAdd(p, day, add){ const q = questDay(p, day), met = questsView(p, day).filter(x=> x.done).map(x=> x.key); Object.keys(add || {}).forEach(k=>{ if(num(add[k])) q.n[k] = num(q.n[k]) + num(add[k]); });

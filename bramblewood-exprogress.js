@@ -120,7 +120,7 @@ function treeView(p, day){ const key = monthOf(day), T = D.tree, m = p.month && 
 // owed until claimed; an unfinished one is gone and the day's own three start at 0. A count is {matches, wins, kills, cards, powers, arts, clean, quick}.
 const questsOf = day=> [0, 1, 2].map(i=> D.quests[(((day | 0) * 4 + i) % D.quests.length + D.quests.length) % D.quests.length]);
 const questId = (day, id)=> (day | 0) + ':' + id;
-function questDay(p, day){ const q = p.q; if(q && q.day >= day) return q; // a clock set back never reopens a day
+function questDay(p, day){ const q = p.q; if(q && q.day >= day && q.day < day + 2) return q; // a clock set back a day never reopens it; one that was far ahead and is corrected does not leave the quests out there (EXLOOK2 review)
   if(q) questsOf(q.day).forEach(x=>{ const id = questId(q.day, x.id); if(num(q.n[x.k]) >= x.n && !q.paid.includes(id) && !q.owed.includes(id)) q.owed.push(id); });
   p.q = {day, n: {}, paid: q ? q.paid.slice(-QUEST_KEEP) : [], owed: q ? q.owed.slice(-QUEST_KEEP) : []}; return p.q; }
 function questAdd(p, day, add){ const q = questDay(p, day), met = questsView(p, day).filter(x=> x.done).map(x=> x.key); Object.keys(add || {}).forEach(k=>{ if(num(add[k])) q.n[k] = num(q.n[k]) + num(add[k]); });

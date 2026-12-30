@@ -51,11 +51,8 @@ const widths = (process.argv[2] || '390,1366').split(',').map(Number), findings 
         await pg.locator('#playSubBody .btn[data-ex="choose"]').click(); await pg.waitForTimeout(250); continue; }
       if(s === 'event'){ await look('event'); await pg.locator('#playSubBody [data-ex="choose"]:not([disabled])').first().click(); await pg.waitForTimeout(250); continue; }
       if(s === 'camp' || /^act-/.test(s)){ await look(s);
-        const opt = pg.locator('#playSubBody .ex-line[data-ex="opt"]:not([disabled]), #playSubBody .ex-line[data-ex="train"]').first();
-        if(await opt.count()){ await opt.click(); await pg.waitForTimeout(250);
-          for(let i = 0; i < 3 && await pg.locator('#playSubBody [data-ex="selok"]').count(); i++){ await look('select'); const need = await pg.evaluate(()=> expSelect ? expSelect.need - expSelect.ids.length : 0);
-            for(let j = 0; j < need; j++) await pg.locator('#playSubBody [data-ex="selcard"]:not(.sel)').nth(0).click();
-            await pg.locator('#playSubBody [data-ex="selok"]').click(); await pg.waitForTimeout(250); } }
+        const take = pg.locator('#playSubBody [data-ex="takeopt"]'); // EXLOOK2 (2026-12-30): the marked option, its cards, Take
+        if(await take.count()){ for(let j = 0; j < 2 && await take.isDisabled(); j++) await pg.locator('#playSubBody [data-ex="markcard"]:not(.sel)').first().click(); await look('select'); await take.click(); }
         else await pg.locator('#playSubBody [data-ex="choose"]').first().click();
         await pg.waitForTimeout(250); if(await screen() === s) await pg.locator('#playSubBody [data-ex="choose"]').first().click().catch(()=>{}); continue; }
       findings.push({w, name: 'stuck on ' + s}); break;

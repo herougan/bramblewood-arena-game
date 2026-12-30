@@ -526,7 +526,7 @@ function expUnlocksHTML(st){
 }
 function renderExpedition4(body, st){
   const R = BramblewoodRogue, run = st.run, v4 = expIsV4(run), live = v4 && !run.over; let html, hud = '', scr;
-  expCosSync(); // 2026-12-25 (EXPASYNC5L-2)
+  expCosSync(); expQuestSay(); // 2026-12-25 (EXPASYNC5L-2)
   const did = expDid; expDid = '';
   if(expView === 'profile' || expView === 'card'){ html = expProfileHTML(st, expView); scr = expView; }
   else if(expView === 'history'){ html = expHistoryHTML(st); scr = 'history'; }
@@ -573,7 +573,7 @@ function expPathHTML(run){
     ${run.pending.k === 'shop' ? `<button type="button" class="btn" data-ex="toshop">${escapeHtml(TX('ui.exs-back-shop'))}</button>` : ''}</div>`;
 }
 // The legend: hold Shift; on a touch screen the small "?"
-function expLegendHTML(kinds){ return `<button type="button" class="ex8-q" data-ex="legend" aria-label="${escapeAttr(TX('ui.exl-legend'))}">?</button><div class="ex8-legend" role="note"><b>${escapeHtml(TX('ui.exl-legend'))}</b>${kinds.map(k=> `<span><i aria-hidden="true">${EXP_ICON[k]}</i><span><b>${escapeHtml(expKindText(k))}</b>${EXP_HOST[k] || k === 'boss' ? `<small>${escapeHtml(TX('ui.exl-d-' + k))}</small>` : ''}</span></span>`).join('')}</div>`; }
+function expLegendHTML(kinds){ return `<button type="button" class="ex8-q" data-ex="legend" aria-label="${escapeAttr(TX('ui.exl-legend'))}">?</button><div class="ex8-legend" role="note" data-ex="legend"><b>${escapeHtml(TX('ui.exl-legend'))}</b>${kinds.map(k=> `<span><i aria-hidden="true">${EXP_ICON[k]}</i><span><b>${escapeHtml(expKindText(k))}</b>${EXP_HOST[k] || k === 'boss' ? `<small>${escapeHtml(TX('ui.exl-d-' + k))}</small>` : ''}</span></span>`).join('')}</div>`; }
 function expLegend(on){ const m = document.querySelector('.ex8-map, .ex-board'); if(m) m.classList.toggle('show', on == null ? !m.classList.contains('show') : on); }
 try{ addEventListener('keydown', e=>{ if(e.key !== 'Shift' || e.repeat || !document.querySelector('.ex8-legend')) return; clearTimeout(expLegendT); expLegendT = setTimeout(()=> expLegend(true), 180); }); // held, not a Shift+Tab
   addEventListener('keyup', e=>{ if(e.key === 'Shift'){ clearTimeout(expLegendT); expLegend(false); } }); }catch(e){}
