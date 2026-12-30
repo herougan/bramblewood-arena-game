@@ -15,7 +15,7 @@ const INIT = `localStorage.setItem('bramblewood_ex_tut_v1','{"seen":{},"off":1}'
 const LIB = ()=>{
   window.exSeek = (pred, o)=>{ o = o || {}; const R = BramblewoodRogue, ctx = expeditionCtx(), day = dungeonDayIndex(), facts = {turns: 7, alive: 4, lost: 0, kills: 6, firstKill: 1, hqLost: 3, played: 8};
     for(let s = 0; s < 40; s++){ const run = R.newRun('look' + (o.seed || '') + s, null, Date.now(), R.LOOP_V, o.day == null ? day : o.day, {});
-      for(let g = 0; g < 900 && !run.over; g++){ if(pred(run, run.pending)) return run; const p = run.pending;
+      for(let g = 0; g < 900 && !run.over; g++){ if(!run.twin && pred(run, run.pending)) return run; const p = run.pending;
         if(p.k === 'fight') R.fightDone(ctx, run, o.lose ? false : o.win ? true : (g % 3 !== 1), 0, Date.now(), facts); else if(!R.botAnswer(ctx, run, 3)) break; }
       if(run.over && pred(run, null)) return run; }
     return null; };
