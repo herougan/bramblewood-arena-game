@@ -37,6 +37,8 @@ def place(key, src):
     else:
         rel = 'art/tentative/%s-%s.png' % (kind, ident)
     im = Image.open(raw).convert('RGB')
+    if meta.get('crop'):  # a bare margin the site left round a diorama
+        im = im.crop(tuple(meta['crop']))
     if kind == 'floor':  # 2026-12-30: a floor brighter than 165 mean luma is dimmed to 160, so white numbers and pale cards stay readable
         luma = sum(i * n for i, n in enumerate(im.convert('L').histogram())) / (im.width * im.height)
         if luma > 165:

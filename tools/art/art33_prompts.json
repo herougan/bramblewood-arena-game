@@ -629,6 +629,296 @@
   "pulled": true,
   "size": "344x192"
  },
+ "map-m11": {
+  "pick": false,
+  "prompt": "Pixel art isometric map illustration of a broken volcanic peak crown with lava streams and black obsidian crags, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, black basalt and crimson with lava orange, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-m2": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a flooded sea grotto lit blue from below, rock shelves, coral dens and deep pools, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, sapphire and teal with coral pink, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-m21": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of snowy mountain summits above a sea of clouds with a small stone cairn, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, white and deep sky blue with gold, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-m3": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of grey volcano ash slopes with charred trees, black rocks and a smoking crater above, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, ash grey and charcoal with ember red, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-m5": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of open savanna with flat-topped acacia trees, termite mounds, a waterhole and red rocks, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, ochre gold and warm brown with sunset orange, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-m8": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a moonlit bayou at night with cypress stands, still water and clouds of fireflies, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, deep blue green with firefly yellow, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mb": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a pebble beach with rock pools, dune grass, a bleached driftwood trunk and turquoise sea along one side, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, sand cream and sea teal, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mbc": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a dry canyon with fossil skeletons in its walls and a small roped dig site, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, bone cream and sienna with shadow violet, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mbk": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of an abandoned siege field before a broken stone fortress with ruined wooden engines and acid puddles, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, ash brown and grey with acid green, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mbs": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a muddy frontier between two palisade camps with plain red and blue banners, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, mud brown and grey with banner red and blue, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mc": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of tall white chalk sea cliffs with grassy tops, rock stacks and blue water, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, chalk white and slate blue with sea pink, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mcq": {
+  "note": "second try: the first left a bare margin",
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a copper quarry pit cut into a hill with green streaked terraces, ore carts and tunnel mouths, seen from high above at a three-quarter angle filling the picture edge to edge with land that continues past every border, natural winding shapes and varied height, open calm ground across the middle, verdigris and copper brown with lantern orange, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mcq_r": {
+  "pick": false,
+  "prompt": "Pixel art isometric map illustration of a copper quarry pit cut into a hill with green streaked terraces, ore carts and tunnel mouths, seen from high above at a three-quarter angle filling the picture edge to edge with land that continues past every border, natural winding shapes and varied height, open calm ground across the middle, verdigris and copper brown with lantern orange, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-md": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of great golden sand dunes with a rock arch, dry shrubs and a small oasis, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, sand gold and burnt orange with violet shadow, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mdd": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a dense dripping jungle with huge leaves, spider webs and a mossy ruin, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, deep jungle green with red blooms, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mdv": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a deep salt flat basin ringed by dark mountains, cracked clay and salt ridges, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, bleached tan and salt white with rust red, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mf": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of an old woodland of great trees with thistle glades, hedgerows, burrow mounds and a brook, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, leaf green and earth brown with thistle purple, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mfj": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a frozen fjord of black cliffs, narrow cold water and drifting ice, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, glacier blue and black with pale mint, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mfs": {
+  "crop": [
+   16,
+   9,
+   368,
+   207
+  ],
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a frozen shore with ice floes, slushy surf, frosted cliffs and a wrecked boat, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, ice blue and grey with pale peach, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mg": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a hidden sea cave cove under cliffs with barrels, crates, a small jetty and dark water, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, dark teal stone with lantern amber, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mh": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a sunny glade ringed by rose and bramble thickets with a flowered stone arch, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, leaf green with rose pink, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mk": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a mangrove coast with arching roots, salt channels, seagrass meadows and a rowboat, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, olive and aqua with warm sand, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mkf": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of an undersea kelp forest seen from above with sand clearings and rock reefs, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, kelp green and deep teal with gold light, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-ml": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of rolling farm plains with hay bales, a windmill, a thatched hamlet and hedgerows, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, straw gold and field green with barn red, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mm": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a deep round bog sinkhole with stepped mossy walls and stagnant green pools, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, bog brown and toxic green, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mn": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a crystal cavern with huge shining gem clusters, stone arches and mirror pools, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, indigo and slate with amethyst purple, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mp": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a lily pond where a meadow stream widens, beaver dams, reeds and willows, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, pond green with lotus pink, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mpc": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a painted canyon of striped red and ochre mesas with narrow ledges and a thin river, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, terracotta and ochre with turquoise, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mpd": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a bone white desert with salt crust flats, bleached rock shelves and dead shrubs under a harsh sun, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, white and pale tan with sun yellow, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mq": {
+  "crop": [
+   20,
+   0,
+   364,
+   194
+  ],
+  "note": "second try: the first left a bare margin",
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a wide clover meadow behind sand dunes with rabbit warrens, split-rail fences and a pond, seen from high above at a three-quarter angle filling the picture edge to edge with land that continues past every border, natural winding shapes and varied height, open calm ground across the middle, clover green with daisy yellow, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mq_r": {
+  "pick": false,
+  "prompt": "Pixel art isometric map illustration of a wide clover meadow behind sand dunes with rabbit warrens, split-rail fences and a pond, seen from high above at a three-quarter angle filling the picture edge to edge with land that continues past every border, natural winding shapes and varied height, open calm ground across the middle, clover green with daisy yellow, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mr": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a grove of giant redwoods with fern floor, fallen trunks and a creek, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, redwood red and deep green with gold, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mrf": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a frontier ridge with a line of tall stone watchtowers joined by low walls, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, stone grey and heather with fire orange, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-ms": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a drowned forest of tall trunks standing in black water with small mossy islets, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, dark green and grey blue with pale gold, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-msf": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of round flooded cenote sinkholes in jungle limestone with turquoise water and hanging roots, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, turquoise and limestone cream with jungle green, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-msr": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a reef of sharp rocks and breaking waves under a black storm sky with lightning, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, storm navy and teal with electric yellow, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mt": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a dark pine taiga at the snow line with frozen streams and rocky outcrops, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, pine green and snow blue, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mtg": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of an autumn apple orchard with rows of laden trees, a barn, ladders and baskets, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, leaf green and gold with apple red, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mtp": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a tidal rock coast full of round tide pools, sea stacks and green weed, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, slate and sea green with starfish orange, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mtr": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of tar flats with black glossy pools, old rib bones and bare dead trees, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, tar black and umber with hazy amber, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mu": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a damp oak hollow with giant morel mushrooms taller than the shrubs, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, warm umber and moss with cream, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mv": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a high mountain meadow with a scouts' camp of canvas tents and a campfire with smoke, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, meadow green and canvas tan with flame orange, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mw": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a warm green swamp with cypress trees, floating logs, lily pads and winding water channels, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, moss olive and murky teal, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mx": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a vast lava lair inside a mountain with black stone bridges and heaps of old gold, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, black and deep red with molten gold, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-my": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of a rainforest canopy along a winding river with giant buttress trees, vines and a waterfall, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, emerald and deep brown with orchid magenta, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
+ "map-mz": {
+  "pick": true,
+  "prompt": "Pixel art isometric map illustration of an underground cavern of giant roots, glowing mushrooms and spore pools, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, dark violet with cyan glow, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text",
+  "pulled": true,
+  "size": "384x216"
+ },
  "pack-beast": {
   "note": "wrapper face; composed by art33_packs.py",
   "pick": true,
