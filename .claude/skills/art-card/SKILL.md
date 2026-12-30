@@ -51,7 +51,7 @@ anatomically correct <ANIMAL>: <SEGMENTS, LEG COUNT, WHERE THE LEGS ATTACH>,
 
 ## Steps
 1. **Only rejected art is replaced** (owner 2026-11-13): the card has `artReview {status:'rejected', reason}` or the owner named it. The QA report's worst list is a proposal for him, not a licence.
-2. Write the prompt from the template, lint it, generate one sheet, download the four cells to `art/staging/<pkg>/raw/`.
+2. Write the prompt from the template, lint it, generate one sheet, bring it in with the `pixellab-pull` skill to `art/staging/<pkg>/raw/` and cut the four cells.
 3. **Finish** each cell like the newest import tool (`ls -t tools/art/art*_import_*.py | head -1`): 128 px, nearest x2 to 256, palette PNG of 256 colours or fewer. Save to `art/staging/<pkg>/<id>-<A..D>.png`.
 4. **QA gate:** `python3 tools/art/qa.py --type card art/staging/<pkg>/*.png --sheet art/staging/<pkg>/qa-sheet.png`. For portraits use `--type portrait`.
    - Fail: regenerate. Size, gutter or colour fails are fixed by re-finishing.
