@@ -48102,7 +48102,7 @@ function fogPopHTML(boardEl){
 }
 // A live status patch must not light up a fogged card: take the status classes off again.
 function fogScrubCard(el){
-  [...el.classList].forEach(k=>{ if(/^(is-(poisoned|bled|stunned|chained|frozen|asleep|paralyzed|blind|tipsy|confused|shocked|corroded|staggered|bound|invisible|invincible|toxic|petrified|low-hp|desperado)|has-shield|pl1-lethal)$/.test(k)) el.classList.remove(k); }); // + VFXG's Desperado mark (2026-12-09)
+  [...el.classList].forEach(k=>{ if(/^(is-(poisoned|bled|stunned|chained|frozen|asleep|paralyzed|blind|tipsy|confused|shocked|corroded|staggered|bound|invisible|invincible|toxic|petrified|low-hp|desperado)|pl1-lethal|has-shield)$/.test(k)) el.classList.remove(k); }); // + VFXG's Desperado mark (2026-12-09)
 }
 // The drifting layer: one for the enemy side, a bank per out-of-reach column (positions read from the row's own cells).
 let fogVisHooked = false;

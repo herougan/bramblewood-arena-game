@@ -7141,7 +7141,7 @@
     background:linear-gradient(180deg, #ffe9a3, #f2c14e 55%, #d99a1e); clip-path:polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%); filter:drop-shadow(0 4px 8px rgba(0,0,0,.35)); overflow:hidden;}
   .wl-firstclear::after{content:''; position:absolute; inset:0; background:linear-gradient(105deg, transparent 35%, rgba(255,255,255,.75) 50%, transparent 65%); translate:-120% 0; animation:wlShine 2.6s ease-in-out .6s infinite;}
   @keyframes wlShine{0%{translate:-120% 0} 45%,100%{translate:120% 0}}
-  .pass-card.winloss-card.is-glory{--wl-band:#1d1029; background:radial-gradient(ellipse 80% 55% at 50% 0%, #6b3f8f 0%, #3a1f52 45%, #1d1029 100%) !important; color:#fbf1dc; border:2px solid #e9b44c !important; box-shadow:0 0 0 4px rgba(233,180,76,.25), 0 30px 80px rgba(0,0,0,.6) !important; overflow-x:hidden;}
+  .pass-card.winloss-card.is-glory{background:radial-gradient(ellipse 80% 55% at 50% 0%, #6b3f8f 0%, #3a1f52 45%, #1d1029 100%) !important; color:#fbf1dc; border:2px solid #e9b44c !important; box-shadow:0 0 0 4px rgba(233,180,76,.25), 0 30px 80px rgba(0,0,0,.6) !important; overflow-x:hidden;}
   .winloss-card.is-glory .wl-rays{position:absolute; left:50%; top:-260px; width:720px; height:720px; margin-left:-360px; border-radius:50%; pointer-events:none; z-index:0; opacity:.35;
     background:repeating-conic-gradient(from 0deg, rgba(255,215,120,.55) 0deg 6deg, transparent 6deg 18deg); -webkit-mask:radial-gradient(closest-side, #000 20%, transparent 72%); mask:radial-gradient(closest-side, #000 20%, transparent 72%); animation:wlRays 40s linear infinite;}
   @keyframes wlRays{to{rotate:360deg;}}
@@ -10941,7 +10941,7 @@
      in crimson: a deep-red wash, a crimson-and-ember frame, the title glowing like a coal, crimson rays and embers drifting up.
      Elites, champions, mini-bosses and raids keep their own look. The card is dark in both themes; every text on it stays light
      (cream / peach on #22050a-#8f1d24, AA or better). FX.F.hooks.resultsShown adds the ember burst (FX.F.bossVictory). */
-  .pass-card.winloss-card.is-glory.is-boss{--wl-band:#160306; background:radial-gradient(ellipse 85% 58% at 50% 0%, #9a1f27 0%, #5a0c15 42%, #2a060c 78%, #160306 100%) !important; color:#fff1e6;
+  .pass-card.winloss-card.is-glory.is-boss{background:radial-gradient(ellipse 85% 58% at 50% 0%, #9a1f27 0%, #5a0c15 42%, #2a060c 78%, #160306 100%) !important; color:#fff1e6;
     border:2px solid #ff6a4a !important; box-shadow:0 0 0 4px rgba(214,48,36,.32), 0 0 70px rgba(200,24,24,.42), inset 0 0 60px rgba(255,80,40,.12), 0 30px 80px rgba(0,0,0,.65) !important;}
   .winloss-card.is-glory.is-boss .wl-rays{background:repeating-conic-gradient(from 0deg, rgba(255,96,64,.6) 0deg 6deg, transparent 6deg 18deg); opacity:.42;}
   .winloss-card.is-glory.is-boss .wl-title{background:linear-gradient(180deg, #fff1dc 8%, #ffb27a 46%, #ff5238 100%); -webkit-background-clip:text; background-clip:text; color:transparent;
@@ -10963,8 +10963,9 @@
      as well. It's triumphant to know that your deck has reached the next tier."): a won new Spire floor (isTowerResults) gets the Victory
      card in a cool sky and stone-gold, a notch below the boss crimson, and the ascent line (.wl-ascent): a little tower whose cleared
      floor is lit, a beam climbing to the next floor, "Floor N cleared → Floor N+1". Light text on dark blue (AA or better), both themes. */
-  .pass-card.winloss-card.is-glory.is-tower{--wl-band:#0e1828; background:radial-gradient(ellipse 85% 58% at 50% 0%, #4d7fae 0%, #284a6e 40%, #172a43 75%, #0e1828 100%) !important; color:#f2f6fc;
+  .pass-card.winloss-card.is-glory.is-tower{background:radial-gradient(ellipse 85% 58% at 50% 0%, #4d7fae 0%, #284a6e 40%, #172a43 75%, #0e1828 100%) !important; color:#f2f6fc;
     border:2px solid #d8c48c !important; box-shadow:0 0 0 4px rgba(216,196,140,.26), 0 0 50px rgba(120,170,230,.3), 0 30px 80px rgba(0,0,0,.6) !important;}
+  .winloss-card.is-glory{--wl-band:#1d1029;} .winloss-card.is-glory.is-boss{--wl-band:#160306;} .winloss-card.is-glory.is-tower{--wl-band:#0e1828;} /* 2026-12-31 (CARDFACE1): the band behind the win's buttons */
   .winloss-card.is-glory.is-tower .wl-rays{background:repeating-conic-gradient(from 0deg, rgba(205,228,255,.5) 0deg 5deg, transparent 5deg 18deg); opacity:.3;}
   .winloss-card.is-glory.is-tower .wl-title{background:linear-gradient(180deg, #ffffff 10%, #dbe8fb 50%, #ecd28c 100%); -webkit-background-clip:text; background-clip:text; color:transparent;
     filter:drop-shadow(0 4px 0 #1b2f4a) drop-shadow(0 0 20px rgba(170,205,255,.5));}

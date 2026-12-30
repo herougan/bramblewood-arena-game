@@ -3013,7 +3013,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'd6e109f9f258', BUILD_CARD_HASH = '5115df05c904fe28ddf75e17797591f9beb5e8d01e1884921a5038820bea31ba';
+const BUILD_ID = '43b0e84c0ef7', BUILD_CARD_HASH = '5115df05c904fe28ddf75e17797591f9beb5e8d01e1884921a5038820bea31ba';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -32666,7 +32666,7 @@ function fogPopHTML(boardEl){
     <div class="flavor">${escapeHtml(peek ? TX('ui.fog-glimpse') : TX('ui.fog-hidden-tip'))}</div>`;
 }
 function fogScrubCard(el){
-  [...el.classList].forEach(k=>{ if(/^(is-(poisoned|bled|stunned|chained|frozen|asleep|paralyzed|blind|tipsy|confused|shocked|corroded|staggered|bound|invisible|invincible|toxic|petrified|low-hp|desperado)|has-shield|pl1-lethal)$/.test(k)) el.classList.remove(k); });
+  [...el.classList].forEach(k=>{ if(/^(is-(poisoned|bled|stunned|chained|frozen|asleep|paralyzed|blind|tipsy|confused|shocked|corroded|staggered|bound|invisible|invincible|toxic|petrified|low-hp|desperado)|pl1-lethal|has-shield)$/.test(k)) el.classList.remove(k); });
 }
 let fogVisHooked = false;
 function fogSyncLayer(m){
