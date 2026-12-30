@@ -1,6 +1,6 @@
 ## 2026-12-30 Package PACKHOLD1: Done is held, Next goes on (owner 23:14)
 - **Players:** after a pack, "Next" opens the next one (with "3 to go" under it). "Done" must be held for two thirds of a second while its border fills with gold; it then skips to one page with every card of every pack, the ones still waiting too. A short tap skips nothing. On a phone that page shows three cards in a row (was two).
-- **Fixed:** between two kinds of packs "Done" and "Next pack" did the same thing, so the packs could not be skipped.
+- **Fixed:** between two kinds of packs "Done" and "Next pack" did the same thing, so the packs could not be skipped. On a phone a message ("Level 2!") no longer sits on the closing buttons.
 - **Refers to:** (a) Hearthstone, mass opening: hold to charge, then one summary · (b) Error prevention and Visibility of system status (Nielsen). Read first: `docs/knowledge/pack-opening.md`.
 - **Code:** `holdToDo` (press, Enter or Space held; a click without a press goes at once), `skipAll` / `takeRest` in the opener. Texts in 12 languages. Test: `tests/packhold1-2026-12-30.js`.
 
