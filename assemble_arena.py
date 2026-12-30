@@ -465,7 +465,7 @@ if not card_hash: raise SystemExit("card hash failed: " + _res.stderr)
 build_id = hashlib.sha256((app_src + engine_src + ghosts_src + card_defs_literal + character_defs_literal).encode("utf-8")).hexdigest()[:12]
 app_src = sub_once(app_src, "__BUILD_ID__", build_id)
 app_src = sub_once(app_src, "__BUILD_CARD_HASH__", card_hash)
-with open(SCRATCH + "version.json", "w", encoding="utf-8") as _fh: json.dump({"build": build_id, "cardHash": card_hash}, _fh)
+with open(SCRATCH + "version.json", "w", encoding="utf-8") as _fh: json.dump(dict({"build": build_id, "cardHash": card_hash}, **({"sw": False} if os.environ.get("BW_SW") == "0" else {})), _fh)
 # Raid boss + NPC portraits (2026-10-13): `art` values that are repo paths (art/raids/<id>.png, art/npc/<speaker>.png)
 # become hashed assets/ URLs (or data URIs under BW_INLINE), the same as card art.
 def _path_art(rel):
@@ -828,6 +828,11 @@ else:
 with open(SCRATCH + "bramblewood-arena.html", "w", encoding="utf-8") as f:
     f.write(out)
 
+# 2026-12-31 (package OPT6): the service worker with this build's pieces (every script but the Admin-only ones, and the page's own style files); BW_SW=0 writes the off switch
+if not INLINE:
+    _pieces = sorted("/" + os.path.relpath(p, SCRATCH) for p in _written if "/assets/js/" in p and not _re.search(r"/(admin-data|card-notes|pro-fights|ref-decks|grp-admin|grp-vfxreel)\.", p)) + sorted("/" + m for m in set(_re.findall(r'href="(page\d+\.[0-9a-f]+\.css)"', out)))
+    _sw = _minify(open(SCRATCH + "bramblewood-sw.js", encoding="utf-8").read(), "js").replace("__PIECES__", json.dumps(_pieces)) if os.environ.get("BW_SW") != "0" else "self.addEventListener('install', ()=> self.skipWaiting());\n"
+    open(SCRATCH + "sw.js", "w", encoding="utf-8").write(_sw)
 # drop asset files nothing references any more (renamed or deleted art)
 if not INLINE and os.path.isdir(ASSETS):
     for root, _dirs, files in os.walk(ASSETS):

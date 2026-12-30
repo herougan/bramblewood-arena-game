@@ -1,3 +1,10 @@
+## 2026-12-31 Package OPT6: the game starts from the device (owner 12-30 23:58)
+- **Players:** from the second visit on, the game opens from the device: about 1 second without any connection (with its fonts and pictures seen before), and on a line whose first answer takes 9 seconds it no longer waits for it. A new release still shows at the next visit on a normal line; its pieces come behind the player's back, and "Update" always waits for the new version.
+- **How:** `bramblewood-sw.js` (built to `sw.js` with this release's pieces). The page asks the network first, for at most 0.7 s; files whose name changes with their content come from the device. It registers 8 s after the start. The pieces of the release before stay, so a tab left open keeps working after a deploy.
+- **Off switch:** `BW_SW=0 python3 assemble_arena.py`, or `?nosw` in the address for one device.
+- **Refers to:** (a) Google's Workbox guide on service worker deployment · (b) never serve the page itself from the cache first.
+- Tests: tests/opt6-2026-12-31.js (14, a real browser with HTTPS).
+
 ## 2026-12-31 Package OPT3: pictures, symbols and fonts only when needed (owner 12-30 23:58)
 - **Players:** a first visit downloads 3.9 MB instead of 5.1 MB, and a minute on Wi-Fi no longer fetches 15.6 MB behind it. On a weak phone the game answers after 17.6 s instead of 20.3 s on the first visit, 4.4 s instead of 5.7 s on the next (`tools/perf/start_wait.js`; the script files are the rest, OPT5).
 - **Gone:** "the first 40 cards" of the list before the first screen (718 KB); every card picture 8 s later (1,004 files, 14.1 MB) and every map picture (1.5 MB) on Wi-Fi. Warmed now: the deck, then the cards and backgrounds of the player's map and the next one. A fight still loads its own cards first.

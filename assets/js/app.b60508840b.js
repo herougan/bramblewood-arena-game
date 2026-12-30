@@ -3011,7 +3011,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'cd792257a4ce', BUILD_CARD_HASH = '5115df05c904fe28ddf75e17797591f9beb5e8d01e1884921a5038820bea31ba';
+const BUILD_ID = '44af33d789b8', BUILD_CARD_HASH = '5115df05c904fe28ddf75e17797591f9beb5e8d01e1884921a5038820bea31ba';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -3066,7 +3066,9 @@ async function checkGameVersion(force){
     try{ if(typeof cheat2Clock === 'function') cheat2Clock(Date.parse((r.headers && r.headers.get('date')) || '')); }catch(e){}
     if(r.ok) v = await r.json(); }catch(e){ return null; }
   if(!v || !v.build) return null;
+  if(v.sw === false) bwSwOff();
   if(v.build !== BUILD_ID){
+    try{ if(navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r=> r && r.update()).catch(()=>{}); }catch(e){}
     if(ui27UpdateSettled(v.build)) return 'stale-stamp';
     versionBanner('update', 'A new version of Bramblewood is out.', 'Update', ()=> ui27GoUpdate(v.build));
     return 'outdated';
@@ -3078,6 +3080,8 @@ async function checkGameVersion(force){
   }
   return 'ok';
 }
+function bwSwOff(){ try{ navigator.serviceWorker.getRegistrations().then(l=> l.forEach(r=> r.unregister())); caches.keys().then(k=> k.forEach(n=>{ if(n.startsWith('bw-')) caches.delete(n); })); }catch(e){} }
+function bwSwOn(){ try{ if(!navigator.serviceWorker || location.protocol !== 'https:' || window.top !== window) return; if(/[?&]nosw\b/.test(location.search)) return bwSwOff(); navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(()=>{}); }catch(e){} }
 const UI27_UPDATE_KEY = 'bramblewood_update_to_v1', UI27_UPDATE_IGNORE = 'bramblewood_update_ignore_v1';
 function ui27UpdateRec(){ try{ return JSON.parse(sessionStorage.getItem(UI27_UPDATE_KEY) || 'null'); }catch(e){ return null; } }
 function ui27UpdateSettled(serverBuild){
@@ -3094,6 +3098,7 @@ function ui27GoUpdate(serverBuild){
 }
 try{ if(typeof location !== 'undefined' && /[?&]v=/.test(location.search) && typeof history !== 'undefined' && history.replaceState){ const u = new URL(location.href); u.searchParams.delete('v'); history.replaceState(history.state, '', u.pathname + (u.search || '') + u.hash); } }catch(e){}
 if(typeof window !== 'undefined'){
+  window.addEventListener('load', ()=> setTimeout(()=> (window.requestIdleCallback || setTimeout)(bwSwOn), 8000));
   window.addEventListener('load', ()=> setTimeout(()=> (window.requestIdleCallback || setTimeout)(()=> checkGameVersion(false)), 4000));
   document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) checkGameVersion(false); });
   window.addEventListener('focus', ()=>{ if(!document.hidden) checkGameVersion(false); }); window.addEventListener('online', ()=> checkGameVersion(false));

@@ -4679,7 +4679,9 @@ async function checkGameVersion(force){
     try{ if(typeof cheat2Clock === 'function') cheat2Clock(Date.parse((r.headers && r.headers.get('date')) || '')); }catch(e){} // CHEAT2 (2026-11-16): device clock vs the server's
     if(r.ok) v = await r.json(); }catch(e){ return null; }
   if(!v || !v.build) return null;
+  if(v.sw === false) bwSwOff();
   if(v.build !== BUILD_ID){
+    try{ if(navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r=> r && r.update()).catch(()=>{}); }catch(e){} // OPT6: the new pieces come to the device while the player reads the banner
     // 2026-11-07 (package UI27 #5, owner 08:54: "after pressing Update the game still asks to update; a refresh fixed it"). Cause: main shipped
     // deploys whose version.json came from an older build than their index.html (8 of the last 30 main commits, e.g. ab178407, 57aa596b: a merge
     // took index.html from the rebuild or the package but kept main's version.json). Every load then compared a build stamp the page could never
@@ -4698,6 +4700,10 @@ async function checkGameVersion(force){
   }
   return 'ok';
 }
+// 2026-12-31 (package OPT6): the service worker (sw.js, from bramblewood-sw.js) goes on once the game has started and rested, so its own fetches never compete with the first screen;
+// the website only (https, not in a frame). "?nosw" in the address or "sw": false in version.json takes it off again.
+function bwSwOff(){ try{ navigator.serviceWorker.getRegistrations().then(l=> l.forEach(r=> r.unregister())); caches.keys().then(k=> k.forEach(n=>{ if(n.startsWith('bw-')) caches.delete(n); })); }catch(e){} }
+function bwSwOn(){ try{ if(!navigator.serviceWorker || location.protocol !== 'https:' || window.top !== window) return; if(/[?&]nosw\b/.test(location.search)) return bwSwOff(); navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(()=>{}); }catch(e){} }
 // 2026-11-07 (package UI27 #5): the Update button's record ({to, from, at, tries} in sessionStorage) and the cache-busting load.
 const UI27_UPDATE_KEY = 'bramblewood_update_to_v1', UI27_UPDATE_IGNORE = 'bramblewood_update_ignore_v1';
 function ui27UpdateRec(){ try{ return JSON.parse(sessionStorage.getItem(UI27_UPDATE_KEY) || 'null'); }catch(e){ return null; } }
@@ -4717,6 +4723,7 @@ function ui27GoUpdate(serverBuild){
 }
 try{ if(typeof location !== 'undefined' && /[?&]v=/.test(location.search) && typeof history !== 'undefined' && history.replaceState){ const u = new URL(location.href); u.searchParams.delete('v'); history.replaceState(history.state, '', u.pathname + (u.search || '') + u.hash); } }catch(e){}
 if(typeof window !== 'undefined'){
+  window.addEventListener('load', ()=> setTimeout(()=> (window.requestIdleCallback || setTimeout)(bwSwOn), 8000)); // OPT6
   window.addEventListener('load', ()=> setTimeout(()=> (window.requestIdleCallback || setTimeout)(()=> checkGameVersion(false)), 4000)); // 2026-11-12 (package PERF3): idle, it hashes the card data on first run
   document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) checkGameVersion(false); });
   window.addEventListener('focus', ()=>{ if(!document.hidden) checkGameVersion(false); }); window.addEventListener('online', ()=> checkGameVersion(false)); // 2026-11-18 (POLL1): events first, the slow loop is the backstop
