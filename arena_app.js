@@ -34105,20 +34105,19 @@ async function confirmAdminRestartRaid(def){
 // everyone sees "🌍 ... has fallen!" once. If it was the hardest live raid and it fell while you were on (in the last 16
 // minutes: the look comes every 15; it was 10, so a third of the players online missed it), you get 0.8% of a Materia Unit (5 Dust, 4 Maple Leaves). A proper message board would be a small world_events
 // table (D55); this reads what is already there.
-async function checkRaidFalls(){
-  try{ if(typeof sbClient === 'undefined' || !sbClient || LiveData.available === false) return;
-    const live = liveRaidDefs(); if(!live.length) return; const hardest = live[live.length - 1];
-    const flags = loadDialogueFlags();
+async function checkRaidFalls(){ // true: every live raid's strikes were read just now (OPT2)
+  try{ if(typeof sbClient === 'undefined' || !sbClient || LiveData.available === false) return false;
+    const live = liveRaidDefs(); if(!live.length) return true; const hardest = live[live.length - 1]; let all = true;
     for(const def of live){ const cycle = RaidM.cycleOf(Date.now()), inst = myRaidInstance(def, cycle);
-      await liveRefreshRaidParts(def.id, cycle);
+      if(!(await liveRefreshRaidParts(def.id, cycle)) || !(liveRaidParts[def.id + ':' + cycle] || {}).full) all = false;
       const st = currentRaidStateFor(def); if(!st.defeated) continue;
-      const key = 'raidFall:' + def.id + ':' + cycle + (st.gen ? ':g' + st.gen : '') + (inst > 1 ? ':i' + inst : ''); if(flags[key]) continue; // 2026-10-19: once per life of the raid
+      const key = 'raidFall:' + def.id + ':' + cycle + (st.gen ? ':g' + st.gen : '') + (inst > 1 ? ':i' + inst : ''); if(loadDialogueFlags()[key]) continue; // 2026-10-19: once per life of the raid; read here, two looks a second apart paid twice (OPT2)
       setDialogueFlag(key, true);
       const rows = ((liveRaidParts[def.id + ':' + cycle] || {}).rows || []).slice().sort((a, b)=> (b.at||0) - (a.at||0)), last = rows[0];
       const fresh = last && Date.now() - (last.at||0) < NET1_WORLD_MS + 60e3;
       showToast(TX('toast.has-fallen', {name: def.name, v2: last && last.name ? ` The last blow: ${last.name}.` : ''}), 'ok');
       if(fresh && def === hardest){ grantCurrency('dust', econPay('raids', 'dust', 5)); grantCurrency('gold', econPay('raids', 'gold', 4)); /* 2026-10-30 (ECON1): halved */ setTimeout(()=> showToast(TX('toast.for-being-there-when-it-fell'), 'ok'), 2600); }
-    } }catch(e){}
+    } return all; }catch(e){ return false; }
 }
 // World call-outs (D55, 2026-10-13, user: "The 3-minute check should cover ALL world call-outs, including events and GM
 // messages"): the same 3-minute check reads the world_events table (kinds 'event' and 'gm', written by admins). Until the
@@ -34153,8 +34152,7 @@ const NET1_WORLD_MS = 15*60*1000; // 2026-11-18 (POLL1): the raid-fall and world
 function net1WorldCheck(){
   if(typeof document !== 'undefined' && document.hidden && Date.now() - net1WorldCheckAt < 9*60*1000) return;
   net1WorldCheckAt = Date.now(); checkWorldEvents();
-  raidStruckSince().then(async s=>{ if(!s) return; await checkRaidFalls();
-    if(liveRaidDefs().every(d=> (liveRaidParts[d.id + ':' + s.cycle] || {}).full)) try{ localStorage.setItem(RAID_STRUCK_KEY, JSON.stringify(s)); }catch(e){} }).catch(()=>{}); // not read: asked again
+  raidStruckSince().then(async s=>{ if(s && await checkRaidFalls()) try{ localStorage.setItem(RAID_STRUCK_KEY, JSON.stringify(s)); }catch(e){} }).catch(()=>{}); // not read just now (a failed read, or bars read under a minute ago): asked again
 }
 // OPT2 (2026-12-31): one small question instead of the raid's three reads: has anybody struck this week's raid since this device last looked? If not (null), nothing can have fallen
 const RAID_STRUCK_KEY = 'bw_raid_struck_v1';
