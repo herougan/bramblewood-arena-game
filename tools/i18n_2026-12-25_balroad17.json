@@ -1,0 +1,34 @@
+{
+ "tx": {
+  "ui.e22-fortify-codex": {
+   "en": "Parts: +N Health, Thorns N, Regen N, Bolt N, +N Shield, Armor N. Several add up (Armor: 2 at most).",
+   "fr": "Éléments : +N Santé, Épines N, Régén N, Trait N, +N Bouclier, Armure N. Ils s’additionnent (Armure : 2 max.).",
+   "de": "Teile: +N Leben, Dornen N, Regen N, Bolzen N, +N Schild, Rüstung N. Mehrere addieren sich (Rüstung höchstens 2).",
+   "es": "Partes: +N Salud, Espinas N, Regen N, Virote N, +N Escudo, Armadura N. Se suman (Armadura: 2 como máximo).",
+   "it": "Parti: +N Salute, Spine N, Rigenera N, Dardo N, +N Scudo, Armatura N. Si sommano (Armatura: massimo 2).",
+   "pt": "Partes: +N Vida, Espinhos N, Regen N, Virote N, +N Escudo, Armadura N. Somam-se (Armadura: no máximo 2).",
+   "tl": "Mga bahagi: +N Buhay, Tinik N, Regen N, Bolt N, +N Kalasag, Baluti N. Nagsasama-sama (Baluti: hanggang 2).",
+   "ta": "பகுதிகள்: +N உயிர், முள் N, மீட்பு N, அம்பு N, +N கேடயம், கவசம் N. பல சேர்ந்து கூடும் (கவசம்: அதிகபட்சம் 2).",
+   "id": "Bagian: +N Nyawa, Duri N, Regen N, Baut N, +N Perisai, Zirah N. Bisa dijumlahkan (Zirah maksimal 2).",
+   "zh-Hans": "部件：+N 生命、荆刺 N、再生 N、弩箭 N、+N 护盾、护甲 N。可叠加（护甲最多 2）。",
+   "zh-Hant": "部件：+N 生命、荊刺 N、再生 N、弩箭 N、+N 護盾、護甲 N。可疊加（護甲最多 2）。",
+   "ja": "内容：体力+N、トゲN、再生N、ボルトN、シールド+N、アーマーN。重ねがけ可（アーマーは最大2）。",
+   "ko": "구성: 체력 +N, 가시 N, 재생 N, 볼트 N, 보호막 +N, 방어구 N. 합산됩니다 (방어구는 최대 2)."
+  },
+  "ui.sklong-fortify": {
+   "en": "Your bramble gets the parts named on it for the rest of the fight, even after this unit dies: +Health, Thorns, Regen, Bolt, Shield or Armor. Several add up (Armor: 2 at most).",
+   "fr": "Votre ronce reçoit les parties nommées sur la carte jusqu’à la fin du combat, même après la mort de cette unité : +Santé, Épines, Régén., Trait, Bouclier ou Armure. Plusieurs s’additionnent (Armure : 2 max.).",
+   "de": "Dein Dornbusch erhält die genannten Teile bis Kampfende, auch nachdem diese Einheit stirbt: +Leben, Dornen, Regeneration, Geschoss, Schild oder Rüstung. Mehrere addieren sich (Rüstung höchstens 2).",
+   "es": "Tu zarza recibe las partes nombradas en ella el resto del combate, aunque esta unidad muera: +Salud, Espinas, Regen., Proyectil, Escudo o Armadura. Varias se suman (Armadura: 2 como máximo).",
+   "it": "Il tuo rovo riceve le parti indicate sulla carta per il resto dello scontro, anche dopo la morte di questa unità: +Salute, Spine, Rigen., Dardo, Scudo o Armatura. Più parti si sommano (Armatura: massimo 2).",
+   "pt": "O teu silvado recebe as partes indicadas na carta até ao fim do combate, mesmo depois de esta unidade morrer: +Vida, Espinhos, Regen., Projétil, Escudo ou Armadura. Várias somam (Armadura: no máximo 2).",
+   "tl": "Makukuha ng bramble mo ang mga bahaging nakasulat dito hanggang matapos ang laban, kahit mamatay ang yunit na ito: +Buhay, Mga tinik, Regen, Bolt, Kalasag o Baluti. Nagdadagdag ang marami (Baluti: hanggang 2).",
+   "ta": "போர் முடியும் வரை, இந்த அலகு இறந்த பிறகும், இதில் சொன்ன பகுதிகளை உன் முட்புதர் பெறும்: +உயிர், முட்கள், மீளுருவாக்கம், கணை, கேடயம் அல்லது கவசம். பல கூடும் (கவசம்: அதிகபட்சம் 2).",
+   "id": "Semakmu mendapat bagian yang tertulis di kartu sampai pertarungan usai, meski unit ini mati: +Nyawa, Duri, Regen, Bolt, Perisai, atau Zirah. Beberapa bertambah (Zirah maksimal 2).",
+   "zh-Hans": "你的荆棘在本场战斗中获得卡牌上列出的加成，即使此单位死亡也保留：+生命、荆刺、再生、弹、护盾或护甲。多个可叠加（护甲最多 2）。",
+   "zh-Hant": "你的荊棘在本場戰鬥中獲得卡牌上列出的加成，即使此單位死亡也保留：+生命、荊刺、再生、彈、護盾或護甲。多個可疊加（護甲最多 2）。",
+   "ja": "この戦闘の間、このユニットが死んでも、イバラはカードに書かれた要素を得る：体力+・棘・再生・弾・シールド・装甲。複数は合計される（装甲は最大2）。",
+   "ko": "이 유닛이 죽어도 전투가 끝날 때까지 가시덤불이 카드에 적힌 요소를 얻어요: 체력+, 가시, 재생, 탄, 보호막, 방어구. 여러 개는 더해져요 (방어구는 최대 2)."
+  }
+ }
+}

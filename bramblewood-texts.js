@@ -3165,7 +3165,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.e22-fortify-name": "Fortify",
   "ui.e22-fortify-head": "Fortify ({x})",
   "ui.e22-fortify": "Your bramble gets it for the fight, even after this unit dies.",
-  "ui.e22-fortify-codex": "Parts: +N Health, Thorns N, Regen N, Bolt N, +N Shield, Armor N. Several add up.",
+  "ui.e22-fortify-codex": "Parts: +N Health, Thorns N, Regen N, Bolt N, +N Shield, Armor N. Several add up (Armor: 2 at most).",
   "ui.e22-fp-health": "+{n} Health",
   "ui.e22-fp-thorns": "Thorns {n}",
   "ui.e22-fp-regen": "Regen {n}",
@@ -4101,7 +4101,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.mapsk-planned": "planned Map {n}",
   "ui.mapsk-none": "No map yet",
   "ui.mapsk-dni": "Don't include",
-  "ui.mapsk-dni-forestry": "Forestry waits for Map 41",
   "ui.mapsk-dni-magic": "Magic stays off Maps 0-40",
   "ui.mapsk-sug-lord": "Suggest Lord",
   "ui.b3-tunnel-wind": "Tunnel Wind",
@@ -5303,7 +5302,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.sklong-coppice": "From its second round on the field: each round it takes no damage, you gain {n} Lumber at the start of the next. Any damage that lands on it spoils that round; a Shield that soaks the hit keeps it whole.",
   "ui.sklong-foraging": "Each round it gathers {n} Berry, up to a full basket. With 3 Berries it heals your most hurt other ally for 3; with nobody hurt it waits. The heal stanches Bleed first. A Pickpocket can steal Berries.",
   "ui.sklong-repair": "Each round, it repairs the most damaged Structure within 1 column for {n} (never itself); with none, your bramble, which takes half (rounded down, at least 1). Not while Waiting, Stunned, Frozen or Asleep.",
-  "ui.sklong-fortify": "Your bramble gets the parts named on it for the rest of the fight, even after this unit dies: +Health, Thorns, Regen, Bolt, Shield or Armor. Several add up.",
+  "ui.sklong-fortify": "Your bramble gets the parts named on it for the rest of the fight, even after this unit dies: +Health, Thorns, Regen, Bolt, Shield or Armor. Several add up (Armor: 2 at most).",
   "ui.sklong-offspring": "When it arrives, it pays 1 Lumber once and copies itself up to {n} time{s} beside it, at half Attack and Health, each copy with Wait 1. No Lumber, no copies; with no free slot, fewer copies.",
   "ui.sklong-excavate": "When you play it, you draw {n} Fossil card{s} from your deck (with none, random cards from your discard). A Fossil is a card with the Fossil tag. With a full hand, a drawn Fossil is burnt for 1 Lumber.",
   "ui.sklong-unearth": "When you play it, it brings back {n} creature{s} from your graveyard as Fossils: half the card's Attack and Health, no skills, Wait 1. A Fossil leaves no card behind.",
@@ -5902,7 +5901,17 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.muster-armor": "Armor",
   "ui.po-hold": "hold",
   "ui.po-hold-tip": "Hold to skip the other packs and see every card.",
-  "ui.po-left": "{n} to go"
+  "ui.po-left": "{n} to go",
+  "ui.swarm-skill": "+{n} Attack for every ally with {skill}.",
+  "ui.em-types": "Allies of a Type",
+  "ui.em-new": "New on this map",
+  "ui.em-sug": "Suggested carry",
+  "ui.em-car": "Carried",
+  "ui.em-not": "Not suggested",
+  "ui.em-rest": "Not unlocked here yet",
+  "ui.em-only": "Only skills unlocked on",
+  "ui.em-only-tip": "The skill lists show this map's new skills and the ones carried from earlier maps. Off: every skill.",
+  "ui.em-not-tip": "A card here carries this skill, but it does not belong on this map."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 function TX(key, vars){

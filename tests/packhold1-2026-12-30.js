@@ -25,6 +25,7 @@ const OUT = path.join(__dirname, 'out', 'screens', 'packhold1'); fs.mkdirSync(OU
     await L.sleep(700); await pg.mouse.up(); await L.sleep(600); x = await st(pg);
     ok(x.session && !x.hidden && x.cards === 20 && /^4 /.test(x.title) && x.queue === 0, `${w}: held, every card of all four packs is there and none waits (${x.cards}, ${x.title}, ${x.queue})`);
     if(w === 390) ok(await pg.evaluate(()=>{ const t = [...document.querySelectorAll('.po2-sum-card')].map(e=> Math.round(e.getBoundingClientRect().top)); return t.slice(0, 3).every(y=> Math.abs(y - t[0]) < 12) && t[3] - t[0] > 60; }), '390: three cards in a row'); await pg.screenshot({path: path.join(OUT, `${w}-all.png`)});
+    ok(await pg.evaluate(()=>{ showToast('Level 2! — Collected 10 cards', 'ok'); const t = [...document.querySelectorAll('.toast')].map(e=> e.getBoundingClientRect()), b = [...document.querySelectorAll('#poFoot button')].map(e=> e.getBoundingClientRect()); return t.length > 0 && t.every(x=> b.every(y=> x.bottom <= y.top || x.top >= y.bottom || x.right <= y.left || x.left >= y.right)); }), `${w}: a message does not cover the closing buttons`);
     await pg.click('#poDone'); await L.sleep(900); ok((await st(pg)).hidden && await pg.evaluate(()=> [...document.querySelectorAll('.toast')].some(t=> /20 cards/.test(t.textContent))), `${w}: Done there closes at a tap; the message counts all 20 cards`);
     await pg.close(); }
   { // keyboard: Enter held; its repeats do not press the next page's button. A click without a press (a screen reader) goes at once

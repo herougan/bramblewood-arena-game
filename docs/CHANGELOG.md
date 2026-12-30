@@ -12,9 +12,38 @@
 - **Code:** one CARDFACE1 block in `arena_template.html` (one SVG picture per shape and state, no filter, no blur); the old number plates and their size rules are gone. Three digits are set smaller (`cfNum`).
 - **Speed (390 px, 4x CPU, best of 4, shared machine):** style + layout of the Codex 198 → 173 ms, of a board of 14 units 168 → 164 ms a render.
 
+## 2026-12-31 Package OPT4 (first piece): the database connection opens while the scripts load
+- The page opened two connections to Google Fonts for every player (only the Tamil and CJK script fonts need them) and none to the database, which every start reads. Swapped: on a weak line the first answer comes about half a second sooner (three round trips of 150 ms; reckoned, not measured: this machine cannot reach the database).
+
+## 2026-12-31 Package BALROAD17 (part 2): Maps 21-40 at their targets; Fortify's cap
+- **Players, Maps 21-40:** most fights and bosses play at the strength the road means them to have. Before, whole maps (25-32) were a stroll and a few fights a wall. 36-3 Scrap Yard can now be lost (it was won 100%). 35 fights gain a field bonus (Fortified, War Chest, Cold Welcome, Mending Ground, Raptor Roost), shown on the Environment card; for 16 of them, on Maps 25-28, 30, 32, 33, 35 and 40, it is one their map did not have before. 5 lose one (40-4 swaps one for another). 35 enemy decks grew, 32 of them to 20 cards (from 12-19).
+- **Players, Maps 11 and 19:** the Doe Mother (11-7) and 11-5 are easier; no Sandstorm on 19-1, its map's first fight.
+- **Rule** (BALROAD17-1): Fortify's Armor adds up to 2 on a bramble, not without limit (texts in 12 packs). Raids, the Deep Dark and 96 Expedition runs play the same with and without it (`docs/balance/balroad17/pairs/`).
+- **Numbers**, main fights in band / within 10 / beyond 20, 400 games: Maps 21-40 76 / 88 / 11 of 139 live -> 128 / 135 / 0 and 129 / 138 / 0 on two fresh seeds (350011, 480017). Maps 0-20 126 / 131 / 2 of 142 -> 121 / 128 / 1 and 119 / 130 / 1: three fights changed there, the rest is seed noise. The yardstick alone would have cost Maps 21-40 about 16 fights (60 and 61 in band before any fight changed); per map: `tools/balroad17/split.js`.
+- **Reference decks:** Maps 23-40 rebuilt under the cap; Map 21's replaced, since the deck a player carries in from Map 20 beat it by 10 points (BALROAD17-5, the walk-in test in `docs/evaluation-protocol.md`). Maps 9, 14 and 19 fail the same test and keep theirs.
+- **How** (BALROAD17-6): `tools/balroad17/mapsolve.js` sets all of a map's decks at once (`docs/workflows/balance.md`). 82 decks, 40 field lists. Cave Pseudoscorpion is not to blame and stays (BALROAD17-8).
+- **Cost:** decks built for fun win 13% on Maps 21-30 (was 19) and 7% on Maps 31-40 (was 11). By map, live -> now (100 games a fight, seed 350011, `docs/balance/balroad17/p2-fave*.jsonl.gz`): 31 19 -> 9, **32 13 -> 3**, 33 12 -> 9, 34 19 -> 16, 35 4 -> 3, 36 19 -> 8, 37 8 -> 5, 38 12 -> 9, 39 3 -> 5, 40 5 -> 4. BALROAD18 looks at these walls.
+- **Still off:** 17-2 (63%, target 85), 9-7 (40, target 60), 17-1 (72, target 90) (BALROAD17-9).
+## 2026-12-31 Package OPT3: pictures, symbols and fonts only when needed (owner 12-30 23:58)
+- **Players:** a first visit downloads 3.9 MB instead of 5.1 MB, and a minute on Wi-Fi no longer fetches 15.6 MB behind it. On a weak phone the game answers after 17.6 s instead of 20.3 s on the first visit, 4.4 s instead of 5.7 s on the next (`tools/perf/start_wait.js`; the script files are the rest, OPT5).
+- **Gone:** "the first 40 cards" of the list before the first screen (718 KB); every card picture 8 s later (1,004 files, 14.1 MB) and every map picture (1.5 MB) on Wi-Fi. Warmed now: the deck, then the cards and backgrounds of the player's map and the next one. A fight still loads its own cards first.
+- **Symbols:** the emoji sheet comes in parts, the first screens' part first (79 KB instead of 704 KB); `tools/emoji/order.py` records which. Two missing symbols (the hushing face and the curling stone) joined the sets.
+- **Fonts:** Baloo 2 and Nunito are one variable file each (3 files, 88 KB, instead of 8, 163 KB).
+- **Pictures:** the build stores small PNGs in WebP's lossless coding under their old names (same pixels, all 821 compared; cards 14.1 to 11.4 MB).
+- **Loading screen:** its shortest time counts from the page's start; a device that compiled the shaders once does not wait for them again.
+- **Refers to:** (a) Poki's web game guide, first download under 8 MB · (b) load what the player will see next, nothing else.
+
+## 2026-12-31 Package EDITMAP1: skill lists by map, Swarm by skill (owner 00:00, 00:03)
+- **Card editor:** a tick box "Only skills unlocked on [map]" above the skills. Ticked (the start), every skill list shows this map's new skills and those carried from earlier maps; unticked, every skill. The map is the card's own and can be changed. Colours as in the map's card window: red = new, blue = suggested carry, plain = carried, red border = not suggested. "+ Add skill" starts on a skill the map offers.
+- **Map's card window:** a carried skill that does not belong on the map gets a red border and "Not suggested", only when a card there carries it. Today, on Maps 0-40: Tide on Maps 8, 11, 18 and 32.
+- **Swarm (skill):** "+N Attack for every ally with Tide". Stored in Swarm's own list as `skill:tide`; a mimic counts for a Type, not for a skill.
+- **Fixed:** the editor's Type lists (Swarm, triggers, type tags, resistances, Muster) offered an old icon table; they now offer every Type a card has (Crustacean, Bird, Hedgehog ...). Swarm's list says how many cards count. Forestry no longer says "Don't include" on Map 21, where the owner's table puts it.
+- **Refers to:** (a) Magic Set Editor and Hearthstone's collection filters: the list follows the set you work on · (b) Hick's law: fewer choices, faster choice; recognition over recall.
+- Tests: tests/editmap1-2026-12-31.js.
+
 ## 2026-12-30 Package PACKHOLD1: Done is held, Next goes on (owner 23:14)
 - **Players:** after a pack, "Next" opens the next one (with "3 to go" under it). "Done" must be held for two thirds of a second while its border fills with gold; it then skips to one page with every card of every pack, the ones still waiting too. A short tap skips nothing. On a phone that page shows three cards in a row (was two).
-- **Fixed:** between two kinds of packs "Done" and "Next pack" did the same thing, so the packs could not be skipped.
+- **Fixed:** between two kinds of packs "Done" and "Next pack" did the same thing, so the packs could not be skipped. On a phone a message ("Level 2!") no longer sits on the closing buttons.
 - **Refers to:** (a) Hearthstone, mass opening: hold to charge, then one summary · (b) Error prevention and Visibility of system status (Nielsen). Read first: `docs/knowledge/pack-opening.md`.
 - **Code:** `holdToDo` (press, Enter or Space held; a click without a press goes at once), `skipAll` / `takeRest` in the opener. Texts in 12 languages. Test: `tests/packhold1-2026-12-30.js`.
 
