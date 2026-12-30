@@ -9,8 +9,11 @@ function __bwCold(names, urls){
   function arrived(){ if(ready || done.includes(false)) return; ready = true; window.__bwColdReady = true;
     ['click', 'keydown'].forEach(t=> removeEventListener(t, hold, true));
     const h = held; held = null; if(h){ h.classList.remove('bw-held'); if(h.isConnected) h.click(); } }
+  // The line with its button, without bwPartMissing's own reload: these files come after the page's load event, which clears that reload's
+  // once-only mark, so a lost one reloaded the page for ever.
+  function lost(){ try{ sessionStorage.setItem('bw_piece_retry', '1'); }catch(e){} bwPartMissing(); }
   function now(i){ if(done[i]) return; const x = new XMLHttpRequest(); x.open('GET', urls[i], false); x.send();
-    if(x.status !== 200){ bwPartMissing(); throw new Error('cold file did not load: ' + urls[i]); } (0, eval)(x.responseText + '\n//# sourceURL=' + urls[i]); done[i] = true; arrived(); }
+    if(x.status !== 200){ lost(); throw new Error('cold file did not load: ' + urls[i]); } (0, eval)(x.responseText + '\n//# sourceURL=' + urls[i]); done[i] = true; arrived(); }
   names.forEach((list, i)=>{ for(const n of list.split(' ')){ const stub = function(){ calls.push(n); console.warn('cold call ' + n); now(i);
         if(window[n] === stub) throw new Error('cold function missing: ' + n); return window[n].apply(this, arguments); }; window[n] = stub; } });
   // the splash and the side picker are start paths (their functions are all hot): never held. A click the game makes itself passes too.
@@ -23,7 +26,7 @@ function __bwCold(names, urls){
   const asked = []; let hurried = false;
   function add(i, tries){ asked[i] = true; if(done[i]) return arrived(); const s = document.createElement('script'); s.src = tries ? urls[i] + '?r=' + Date.now() : urls[i]; s.async = false; // a retry under a new address: the live host caches a 404 for good
     s.fetchPriority = hurried ? 'high' : 'low';
-    s.onload = ()=>{ done[i] = true; arrived(); if(!hurried) later(); }; s.onerror = ()=>{ s.remove(); if(tries < 2) setTimeout(()=> add(i, tries + 1), 1000 * (tries + 1)); else bwPartMissing(); };
+    s.onload = ()=>{ done[i] = true; arrived(); if(!hurried) later(); }; s.onerror = ()=>{ s.remove(); if(tries < 2) setTimeout(()=> add(i, tries + 1), 1000 * (tries + 1)); else lost(); };
     document.body.appendChild(s); }
   function later(){ setTimeout(()=> (window.requestIdleCallback || setTimeout)(()=>{ const i = urls.findIndex((u, k)=> !asked[k]); if(!hurried && i >= 0) add(i, 0); }, {timeout: 2000}), 50); }
   function hurry(){ if(hurried) return; hurried = true; urls.forEach((u, i)=>{ if(!asked[i]) add(i, 0); }); }

@@ -48,8 +48,8 @@ const DONE = "if(!sessionStorage.getItem('__o')){ localStorage.setItem('bramblew
       const r = await o.pg.evaluate(nm=>{ const stand = window[nm]; o = null; try{ stand(); }catch(e){} return {swapped: window[nm] !== stand, ready: !!window.__bwColdReady, calls: __bwColdCalls.slice()}; }, stubbed[0]).catch(e=> ({err: e.message}));
       ok(r.swapped && r.calls[0] === stubbed[0], 'a stand-in called early brings its function ' + JSON.stringify(r)); o.gate.shut = false; await o.ctx.close(); }
     { const ctx = await b.newContext(), pg = await ctx.newPage(); let asked = 0; await ctx.addInitScript(DONE);
-      await pg.route(/\/appc00\./, r=>{ asked++; r.abort(); }); await pg.goto(url, {waitUntil: 'load'}); await pg.waitForSelector('#bwPartMissing button', {timeout: 20000}).catch(()=>{});
-      ok(asked === 3 && await pg.locator('#bwPartMissing button').isVisible(), 'a cold file that fails is tried three times, then "try again": ' + asked); await ctx.close(); }
+      await pg.route(/\/appc00\./, r=>{ asked++; r.abort(); }); await pg.goto(url, {waitUntil: 'load'}); await pg.waitForSelector('#bwPartMissing button', {timeout: 30000}).catch(()=>{}); await pg.waitForTimeout(4000);
+      ok(asked === 3 && await pg.locator('#bwPartMissing button').isVisible(), 'a cold file that fails is tried three times, then "try again", and the page does not reload itself: ' + asked); await ctx.close(); }
   }catch(e){ ok(false, 'browser run failed: ' + e.message.slice(0, 900)); }
   finally{ await b.close(); S.srv.close(); }
 })().then(()=>{ console.log(fail ? `opt5: ${fail} of ${n} checks failed` : `opt5: ${n} checks passed`); process.exit(fail ? 1 : 0); });
