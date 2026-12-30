@@ -1,1 +1,26 @@
-{"wide": {"ground": "ground-wide.png", "pieces": [["boat-sail", 48, 78], ["boat-row", 52, 230], ["bird-1", 80, 40], ["bird-3", 104, 56], ["lighthouse", 112, 158], ["port", 132, 280], ["nets", 194, 262], ["rock-c", 84, 172], ["library-2", 222, 92], ["notice-2", 306, 66], ["circle", 408, 60], ["gate", 462, 34], ["windmill", 180, 66], ["signpost", 368, 106], ["lamp-lit", 252, 104], ["lamp-lit", 330, 200], ["market-2", 272, 152], ["stall-a", 234, 162], ["cart", 312, 158], ["crates", 228, 128], ["well", 358, 146], ["arena-2", 430, 138], ["tavern-2", 262, 236], ["camp-2", 388, 224], ["campfire-1", 432, 230], ["flowers-a", 226, 246], ["flowers-b", 300, 240], ["bush-a", 176, 120], ["bush-b", 452, 196], ["tree-a", 448, 262], ["tree-b", 192, 190], ["pine-a", 466, 110], ["pine-b", 448, 84], ["rock-a", 420, 276], ["fence", 384, 262], ["beehives", 330, 268], ["bunting", 330, 190]]}, "tall": {"ground": "ground-tall.png", "pieces": [["boat-sail", 48, 300], ["boat-row", 56, 470], ["bird-1", 60, 60], ["bird-3", 84, 82], ["lighthouse", 118, 190], ["port", 116, 400], ["nets", 134, 436], ["windmill", 196, 80], ["circle", 276, 62], ["gate", 352, 42], ["notice-2", 236, 150], ["signpost", 316, 168], ["lamp-lit", 270, 180], ["library-2", 206, 262], ["well", 282, 270], ["market-2", 224, 340], ["stall-a", 278, 356], ["cart", 180, 352], ["crates", 290, 316], ["tavern-2", 236, 452], ["lamp-lit", 300, 436], ["arena-2", 196, 530], ["beehives", 272, 502], ["camp-2", 120, 608], ["campfire-1", 166, 612], ["shrine", 292, 570], ["flowers-a", 168, 452], ["flowers-b", 276, 460], ["bush-a", 310, 236], ["tree-a", 300, 140], ["tree-b", 76, 628], ["pine-a", 316, 540], ["rock-a", 236, 572], ["fence", 228, 590], ["bunting", 210, 398]]}}
+{
+ "_how": "One entry: [piece, foot x, foot y] on the ground plate's own pixels; move a piece by changing its two numbers. A fourth number is the map from which it is gone again. Places stand from their own map (docs/design/village1-2026-12-30.md); each 'map n' list joins when the road reaches Map n: 12 The Estate, 16 The Hamlet, 21 The Village, 31 The Town. 'paths' run from the road to a door and come with their place. focus: the x kept in the middle; fight: the y where the Fight bar starts. Check: python3 tools/art/village_compose.py --check",
+ "wide": {
+  "ground": "ground-wide.png", "focus": 278, "fight": 226, "need": [372, 222],
+  "places": [["library", 206, 93], ["road", 390, 98], ["gate", 440, 120], ["notice", 298, 168], ["camp", 214, 182], ["tavern", 366, 188], ["arena", 432, 208], ["market", 254, 244]],
+  "paths": {"notice": [[250, 84], [262, 118], [262, 150], [298, 172]], "camp": [[250, 84], [262, 118], [260, 152], [246, 180], [214, 188]], "tavern": [[298, 172], [336, 180], [366, 192]], "arena": [[298, 172], [336, 180], [366, 192], [400, 206], [432, 210]], "market": [[262, 118], [262, 160], [268, 206], [254, 246]], "gate": [[414, 132], [440, 122]]},
+  "map 0": [["campfire-1", 300, 158, 4]],
+  "map 5": [["nest-tree", 188, 257]],
+  "map 7": [["stall-b", 307, 250, 13]],
+  "map 11": [["forge", 262, 62]],
+  "map 12": [["lamp-lit", 166, 146, 31], ["lamp-lit", 246, 160], ["lamp-lit", 300, 88], ["flowers-a", 238, 98]],
+  "map 16": [["port", 104, 118], ["boat-sail", 112, 236]],
+  "map 21": [["windmill", 312, 258], ["bunting", 344, 96]],
+  "map 31": [["lighthouse", 108, 162], ["statue", 152, 178]]
+ },
+ "tall": {
+  "ground": "ground-tall.png", "focus": 222, "fight": 473, "need": [258, 466],
+  "places": [["library", 198, 148], ["gate", 270, 112], ["road", 320, 196], ["notice", 238, 254], ["camp", 158, 322], ["tavern", 250, 350], ["market", 160, 420], ["arena", 244, 448]],
+  "paths": {"notice": [[288, 236], [262, 258], [238, 258]], "camp": [[290, 236], [262, 258], [238, 262], [206, 300], [160, 326]], "tavern": [[304, 344], [276, 356], [250, 354]], "market": [[190, 412], [174, 420], [160, 424]], "arena": [[286, 440], [262, 452], [244, 452]]},
+  "map 0": [["campfire-1", 240, 246, 4]],
+  "map 12": [["lamp-lit", 206, 246], ["lamp-lit", 322, 330, 31], ["flowers-a", 203, 441], ["flowers-b", 208, 352]],
+  "map 16": [["boat-sail", 104, 372], ["boat-row", 138, 130]],
+  "map 21": [["windmill", 190, 84], ["bunting", 262, 190]],
+  "map 31": [["lighthouse", 111, 192], ["statue", 328, 306]]
+ }
+}

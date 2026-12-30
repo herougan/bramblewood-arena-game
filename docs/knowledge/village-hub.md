@@ -28,3 +28,9 @@
 3. Each piece is cut out with its own foot and shadow, an anchor point and a layer number, so a layout is a small list, and he can rearrange it.
 4. Places open one by one from fights, as empty plots first; opening is free; a place opens only with something to do in it.
 5. Next fight stays one tap; every place at most two taps; no pop-ups on arrival.
+
+## What we learned (VILLAGE1, 2026-12-30, from our own layout and check)
+- With pieces of about 60 px, a phone window holds 8 named places in two columns and four rows, a PC window 8 in three rows; more than 25 pieces starts to hide paths. Props belong at the edges.
+- A plate seen from above has no sky, so nothing can end in mid-air; the plate must be larger than the window at the next whole scale, and the places must fit a window about three quarters of its width.
+- Name tags are the tight part, not the houses: check them by machine at every window size, and again in German and Tamil.
+- Stock paths make a village look designed: draw them from the road to each door, only for doors that exist.

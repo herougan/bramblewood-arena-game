@@ -10,7 +10,7 @@
   "group": "plot",
   "sheet": "78528f4022",
   "cell": 0,
-  "map": null,
+  "map": 0,
   "ages": {
    "notice": 0,
    "camp": 0,
@@ -31,7 +31,7 @@
   "group": "plot",
   "sheet": "78528f4022",
   "cell": 3,
-  "map": null
+  "map": 0
  },
  "notice-1": {
   "w": 54,
@@ -44,7 +44,7 @@
   "group": "notice",
   "sheet": "26470fbb4a",
   "cell": 0,
-  "map": null,
+  "map": 4,
   "ages": {
    "notice": 1
   }
@@ -60,7 +60,7 @@
   "group": "notice",
   "sheet": "6cb9ef0162",
   "cell": 0,
-  "map": null,
+  "map": 8,
   "ages": {
    "notice": 2
   }
@@ -76,7 +76,7 @@
   "group": "camp",
   "sheet": "138007700e",
   "cell": 0,
-  "map": null,
+  "map": 0,
   "ages": {
    "camp": 1
   }
@@ -92,7 +92,7 @@
   "group": "camp",
   "sheet": "fd0c717754",
   "cell": 2,
-  "map": null,
+  "map": 5,
   "ages": {
    "camp": 2
   }
@@ -108,7 +108,7 @@
   "group": "market",
   "sheet": "0bc369b889",
   "cell": 0,
-  "map": null,
+  "map": 3,
   "ages": {
    "market": 1
   }
@@ -124,7 +124,7 @@
   "group": "market",
   "sheet": "284eeada0a",
   "cell": 0,
-  "map": null,
+  "map": 13,
   "ages": {
    "market": 2
   }
@@ -140,7 +140,7 @@
   "group": "arena",
   "sheet": "7a9a66dfd9",
   "cell": 1,
-  "map": null,
+  "map": 11,
   "ages": {
    "arena": 1
   }
@@ -156,7 +156,7 @@
   "group": "arena",
   "sheet": "0800ee026c",
   "cell": 0,
-  "map": null,
+  "map": 16,
   "ages": {
    "arena": 2
   }
@@ -172,7 +172,7 @@
   "group": "library",
   "sheet": "b87ca5e411",
   "cell": 2,
-  "map": null,
+  "map": 7,
   "ages": {
    "library": 1
   }
@@ -188,7 +188,7 @@
   "group": "library",
   "sheet": "e71c7da40a",
   "cell": 0,
-  "map": null,
+  "map": 11,
   "ages": {
    "library": 2
   }
@@ -204,7 +204,7 @@
   "group": "tavern",
   "sheet": "a1a58e14b0",
   "cell": 2,
-  "map": null,
+  "map": 14,
   "ages": {
    "tavern": 1
   }
@@ -220,7 +220,7 @@
   "group": "tavern",
   "sheet": "82fab07019",
   "cell": 4,
-  "map": null,
+  "map": 15,
   "ages": {
    "tavern": 2
   }
@@ -236,7 +236,7 @@
   "group": "port",
   "sheet": "288db79d91",
   "cell": 2,
-  "map": null
+  "map": 16
  },
  "lighthouse": {
   "w": 33,
@@ -249,7 +249,7 @@
   "group": "lighthouse",
   "sheet": "074abaeefc",
   "cell": 4,
-  "map": null
+  "map": 31
  },
  "gate": {
   "w": 55,
@@ -262,7 +262,7 @@
   "group": "gate",
   "sheet": "e244f45371",
   "cell": 0,
-  "map": null
+  "map": 0
  },
  "well": {
   "w": 44,
@@ -301,7 +301,7 @@
   "group": "windmill",
   "sheet": "4713214c81",
   "cell": 0,
-  "map": null
+  "map": 21
  },
  "bridge": {
   "w": 68,
@@ -366,7 +366,7 @@
   "group": "nest-tree",
   "sheet": "2cb2485caa",
   "cell": 4,
-  "map": null
+  "map": 5
  },
  "forge": {
   "w": 55,
@@ -379,7 +379,7 @@
   "group": "forge",
   "sheet": "ccee45e29d",
   "cell": 0,
-  "map": null
+  "map": 11
  },
  "greenhouse": {
   "w": 58,
@@ -405,7 +405,7 @@
   "group": "plinth",
   "sheet": "5c33f9009d",
   "cell": 2,
-  "map": null
+  "map": 31
  },
  "signpost": {
   "w": 43,
@@ -418,7 +418,7 @@
   "group": "signpost",
   "sheet": "a5dafddfef",
   "cell": 5,
-  "map": null
+  "map": 0
  },
  "lamp-lit": {
   "w": 27,
@@ -431,7 +431,7 @@
   "group": "lamp",
   "sheet": "17af53f0f4",
   "cell": 0,
-  "map": null
+  "map": 12
  },
  "lamp-unlit": {
   "w": 40,
@@ -496,7 +496,7 @@
   "group": "boat",
   "sheet": "8646fb076e",
   "cell": 0,
-  "map": null
+  "map": 16
  },
  "boat-sail": {
   "w": 51,
@@ -509,7 +509,7 @@
   "group": "boat",
   "sheet": "8646fb076e",
   "cell": 1,
-  "map": null
+  "map": 16
  },
  "boat-awning": {
   "w": 55,
@@ -678,7 +678,7 @@
   "group": "flowers",
   "sheet": "4d4b1ad587",
   "cell": 0,
-  "map": null
+  "map": 12
  },
  "flowers-b": {
   "w": 28,
@@ -691,7 +691,7 @@
   "group": "flowers",
   "sheet": "4d4b1ad587",
   "cell": 2,
-  "map": null
+  "map": 12
  },
  "bush-a": {
   "w": 23,
@@ -730,7 +730,7 @@
   "group": "bunting",
   "sheet": "b2be89056c",
   "cell": 0,
-  "map": null
+  "map": 21
  },
  "stall-a": {
   "w": 58,
@@ -756,7 +756,7 @@
   "group": "stall",
   "sheet": "0bc369b889",
   "cell": 10,
-  "map": null
+  "map": 7
  },
  "stall-c": {
   "w": 56,
@@ -782,7 +782,7 @@
   "group": "campfire",
   "sheet": "73b235f1f4",
   "cell": 0,
-  "map": null
+  "map": 0
  },
  "campfire-2": {
   "w": 26,
