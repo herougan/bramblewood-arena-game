@@ -17,7 +17,7 @@ for n in sorted(used):
 for g in ('ground-wide', 'ground-tall'): night(Image.open(f'{KIT}/{g}.png'), g)
 plank = Image.new('RGB', (48, 14), '#4a3520'); d = ImageDraw.Draw(plank); d.line([(0, 0), (47, 0)], fill='#8e5418'); d.line([(0, 13), (47, 13)], fill='#2f2013'); [d.line([(x, y), (x + w, y)], fill='#422e1b') for x, y, w in ((2, 4, 9), (20, 3, 12), (36, 6, 8), (8, 9, 11), (28, 10, 7))]; plank.save(OUT + '/plank.png')
 small = lambda src, dst: Image.open(f'{ROOT}/art/{src}.png').convert('RGBA').resize((112, 112), Image.LANCZOS).save(f'{OUT}/{dst}.webp', quality=85)
-for dst, src in dict(p0='earthworm', p3='jay-pilferer', p9='cave-cricket', p12='badger-lumberjack', p31='badger-trench-digger').items(): small('cards/' + src, dst)
+for dst, src in dict(p0='earthworm', p3='jay-pilferer', p9='cave-cricket', p12='badger-lumberjack', p25='reef-manta-glider', p31='badger-trench-digger').items(): small('cards/' + src, dst)
 small('portraits/traveller', 'traveller')
 size = {g: Image.open(f'{KIT}/ground-{g}.png').size for g in ('wide', 'tall')}
 open(HERE + '/kit.js', 'w').write('// made by prep.py from art/village/kit/kit.json and layouts.json: change those, then run it. pieces: [width, height, foot x, foot y, from map, group]\nwindow.KIT = ' + json.dumps({'pieces': pieces, 'size': size, 'lay': {k: vc.LAY[k] for k in size}}, separators=(',', ':')) + ';\n')
