@@ -80,9 +80,9 @@ async function browser(){
     conquestSelectedMap = here.id; conquestSelectedNodeKey = here.nodes[1].key; playSubTab = 'conquest'; switchTab('play'); return {map: here.id, key: here.nodes[1].key}; })()`);
   const state = pg=> pg.evaluate(`({sel: conquestSelectedMap, node: conquestSelectedNodeKey, pawn: JSON.parse(localStorage.getItem(MAP_PAWN_KEY) || '{}')[conquestSelectedMap] || null, shown: (document.querySelector('#view-play .conquest-main') || {dataset:{}}).dataset.mapId || null})`);
   const winToResults = async pg=>{
-    for(let i = 0; i < 30; i++){ const st = await pg.evaluate("(()=>{ const v = document.querySelector('.vs-screen'); if(v) v.click(); return !v && !!(matchState && matchState.mode === 'conquest' && document.getElementById('rowMine')); })() /* 2026-12-30: not while the versus screen is up, a last blow then counts for nothing */"); if(st) break; await pg.waitForTimeout(300); }
+    for(let i = 0; i < 30; i++){ const st = await pg.evaluate("(()=>{ const v = document.querySelector('.vs-screen'); if(v) v.click(); return !!(matchState && matchState.mode === 'conquest' && document.getElementById('rowMine')); })()"); if(st) break; await pg.waitForTimeout(300); }
     await pg.waitForTimeout(1000);
-    await pg.evaluate("window.__mk = matchState; matchState.players[2].hq.shield = 0; matchState.players[2].hq.hp = 0; resolveRound(); 1"); // a real last blow
+    for(let i = 0; i < 12; i++){ if(await pg.evaluate("(()=>{ window.__mk = matchState; if(matchState.winner) return true; if(document.querySelector('.vs-screen')) return false; matchState.players[2].hq.shield = 0; matchState.players[2].hq.hp = 0; resolveRound(); return false; })()")) break; await pg.waitForTimeout(700); } // a real last blow; 2026-12-30: again until it lands (the versus screen can come up late, and a round does not resolve under it)
     for(let i = 0; i < 80; i++){ if(await pg.evaluate("!!(window.__mk.rewardRecorded)")) break; await pg.waitForTimeout(250); }
     for(let i = 0; i < 60; i++){ const st = await pg.evaluate("(()=>{ const rr = document.querySelector('.rr-stage'); if(rr){ rr.dispatchEvent(new PointerEvent('pointerdown', {bubbles:true})); return ''; } const q = document.getElementById('wlQuitBtn'); return q && !q.disabled ? 'ok' : ''; })()"); if(st) return true; await pg.waitForTimeout(250); }
     return false; };
