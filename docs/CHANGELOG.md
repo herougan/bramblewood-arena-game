@@ -3,9 +3,9 @@
 - **Gone:** "the first 40 cards" of the list before the first screen (718 KB); every card picture 8 s later (1,004 files, 14.1 MB) and every map picture (1.5 MB) on Wi-Fi. Warmed now: the deck, then the cards and backgrounds of the player's map and the next one. A fight still loads its own cards first.
 - **Symbols:** the emoji sheet comes in parts, the first screens' part first (79 KB instead of 704 KB); `tools/emoji/order.py` records which. Two missing symbols (the hushing face and the curling stone) joined the sets.
 - **Fonts:** Baloo 2 and Nunito are one variable file each (3 files, 88 KB, instead of 8, 163 KB).
-- **Pictures:** the build stores small PNGs as lossless WebP (same pixels, 220 checked; cards 14.1 to 11.4 MB).
+- **Pictures:** the build stores small PNGs in WebP's lossless coding under their old names (same pixels, all 821 compared; cards 14.1 to 11.4 MB).
 - **Loading screen:** its shortest time counts from the page's start; a device that compiled the shaders once does not wait for them again.
-- **Refers to:** (a) Poki's web game guide, first download under 8 MB; Hearthstone loads a match's cards at the match · (b) load what the player will see next, nothing else.
+- **Refers to:** (a) Poki's web game guide, first download under 8 MB · (b) load what the player will see next, nothing else.
 
 ## 2026-12-31 Package EDITMAP1: skill lists by map, Swarm by skill (owner 00:00, 00:03)
 - **Card editor:** a tick box "Only skills unlocked on [map]" above the skills. Ticked (the start), every skill list shows this map's new skills and those carried from earlier maps; unticked, every skill. The map is the card's own and can be changed. Colours as in the map's card window: red = new, blue = suggested carry, plain = carried, red border = not suggested. "+ Add skill" starts on a skill the map offers.
