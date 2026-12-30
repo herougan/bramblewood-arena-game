@@ -51,16 +51,16 @@ function fakeDb(tables, opts){
   const B = {}; vm.runInNewContext(between('// NET1_OVR:BEGIN', '// NET1_OVR:END') + '\nthis.plan = net1OvrPlan; this.slim = net1OvrSlim; this.MAX = NET1_OVR_DELTA_MAX; this.POLL = NET1_OVR_POLL_PLAYER_MS;', B);
   const now = Date.now(), rows = {a: {id: 'a', updated_at: 't1', data: {x: 1}}, b: {id: 'b', updated_at: 't2', data: {x: 2}}};
   const cache = {build: 'B1', at: now - 1000, rows};
-  ok(B.plan(null, [], 'B1', now) === null && B.plan(cache, [], 'B2', now) === null, '1. no copy, or a copy from another build: read everything');
-  ok(B.plan(Object.assign({}, cache, {at: now - 13 * 3600e3}), [{id: 'a', updated_at: 't1'}], 'B1', now) === null, '1. a copy older than 12 h: read everything');
-  let p = B.plan(cache, [{id: 'a', updated_at: 't1'}, {id: 'b', updated_at: 't2'}], 'B1', now);
+  ok(B.plan(null, [], 'B1') === null && B.plan(cache, [], 'B2') === null, '1. no copy, or a copy from another build: read everything');
+  { const q = B.plan(Object.assign({}, cache, {at: now - 40 * 864e5}), [{id: 'a', updated_at: 't1'}, {id: 'b', updated_at: 't9'}], 'B1'); ok(q && q.keep.length === 1 && q.fetch.join() === 'b', '1. a copy of 40 days ago still serves: the list checks every row (OPT2 2026-12-31; was 12 h, then everything again)'); }
+  let p = B.plan(cache, [{id: 'a', updated_at: 't1'}, {id: 'b', updated_at: 't2'}], 'B1');
   ok(p && p.keep.length === 2 && p.fetch.length === 0, '1. nothing changed: keep both, read none');
-  p = B.plan(cache, [{id: 'a', updated_at: 't1'}, {id: 'b', updated_at: 't3'}, {id: 'c', updated_at: 't1'}], 'B1', now);
+  p = B.plan(cache, [{id: 'a', updated_at: 't1'}, {id: 'b', updated_at: 't3'}, {id: 'c', updated_at: 't1'}], 'B1');
   ok(p && p.keep.map(r=> r.id).join() === 'a' && p.fetch.join() === 'b,c', '1. a changed row and a new row are read again');
-  p = B.plan(cache, [{id: 'b', updated_at: 't2'}], 'B1', now);
+  p = B.plan(cache, [{id: 'b', updated_at: 't2'}], 'B1');
   ok(p && p.keep.map(r=> r.id).join() === 'b' && !p.fetch.length, '1. a row gone from the server is dropped');
   const many = Array.from({length: B.MAX + 1}, (_, i)=> ({id: 'n' + i, updated_at: 't'}));
-  ok(B.plan(cache, many, 'B1', now) === null, `1. more than ${B.MAX} changes: read everything`);
+  ok(B.plan(cache, many, 'B1') === null, `1. more than ${B.MAX} changes: read everything`);
   ok(B.slim({id: 'a', data: {}, deleted: false, deleted_snapshot: {big: 1}, updated_at: 't'}).deleted_snapshot === null && B.slim({id: 'a', deleted: true, deleted_snapshot: {s: 1}}).deleted_snapshot.s === 1,
     '1. a live row is kept without its snapshot; a deleted row keeps it (the Deleted tab restores from it)');
   ok(B.POLL === 15 * 60e3, '1. players poll every 15 minutes (OPT2 2026-12-31; was 5)');

@@ -5766,13 +5766,13 @@ const CARD_ID_RENAMED = {'ember-tetra-3caj': 'ember-tetra', 'phoenix-mushrooms-u
 // NET1_OVR:BEGIN (tests/net1-2026-11-12.js evaluates this block)
 // 2026-11-12 (package NET1, owner 00:43 "network optimisation ... support 10,000 concurrent players"): every load read the whole card_overrides
 // table (243 rows, ~310 KB of JSON, half of it deleted_snapshot copies of live cards nobody reads) and every tab asked for changes every 30 s.
-// Now this device keeps the rows it read (12 h at most; kept across deploys since SAVEFAST1) and a load asks only for each row's id + updated_at,
+// Now this device keeps the rows it read (kept across deploys since SAVEFAST1, for good since OPT2 2026-12-31: the list checks every row) and a load asks only for each row's id + updated_at,
 // then reads just the rows whose updated_at changed; a row gone from the server is dropped. Admins look every 30 s; players every 5 minutes (and
 // on coming back to the tab after 5 minutes).
-const NET1_OVR_CACHE_KEY = 'bw_net1_ovr_cache_v1', NET1_OVR_CACHE_MAX_MS = 12 * 3600e3, NET1_OVR_DELTA_MAX = 80, NET1_OVR_POLL_PLAYER_MS = 15 * 60e3; // OPT2 (2026-12-31): 15 minutes (was 5)
+const NET1_OVR_CACHE_KEY = 'bw_net1_ovr_cache_v1', NET1_OVR_DELTA_MAX = 80, NET1_OVR_POLL_PLAYER_MS = 15 * 60e3; // OPT2 (2026-12-31): 15 minutes (was 5)
 // the cached rows + the server's [{id, updated_at}] -> {keep: cached rows still current, fetch: ids to read again}, or null: read everything
-function net1OvrPlan(cache, list, build, now){
-  if(!cache || cache.build !== build || !cache.rows || typeof cache.rows !== 'object' || !(now - (Number(cache.at) || 0) < NET1_OVR_CACHE_MAX_MS) || !Array.isArray(list)) return null;
+function net1OvrPlan(cache, list, build){
+  if(!cache || cache.build !== build || !cache.rows || typeof cache.rows !== 'object' || !Array.isArray(list)) return null;
   const keep = [], fetch = [];
   list.forEach(r=>{ const c = r && cache.rows[r.id]; if(c && c.updated_at === r.updated_at) keep.push(c); else if(r && typeof r.id === 'string') fetch.push(r.id); });
   return fetch.length > NET1_OVR_DELTA_MAX ? null : {keep, fetch};
@@ -5790,7 +5790,7 @@ async function net1OvrSnaps(rows){
   const m = {}; data.forEach(s=>{ if(s && s.id) m[s.id] = s.deleted_snapshot; });
   return rows.map(r=> ids.includes(r.id) ? Object.assign({}, r, {deleted_snapshot: m[r.id] == null ? null : m[r.id]}) : r);
 }
-// at: when the whole table was last read (a delta keeps it, so the 12 h limit still forces a full read); merge: add rows to the current copy
+// at: when the whole table was last read (an older build kept on a device still reads it); merge: add rows to the current copy
 function net1OvrCacheWrite(rows, at, merge){
   try{
     let cache = merge ? JSON.parse(localStorage.getItem(NET1_OVR_CACHE_KEY) || 'null') : {build: NET1_OVR_FMT, at, rows: {}};
@@ -5803,10 +5803,10 @@ function net1OvrCacheWrite(rows, at, merge){
 async function net1OvrLoadRows(){
   const cols = NET1_OVR_COLS; // SAVEFAST1: no deleted_snapshot (net1OvrSnaps)
   let cache = null; try{ cache = JSON.parse(localStorage.getItem(NET1_OVR_CACHE_KEY) || 'null'); }catch(e){}
-  if(cache && cache.build === NET1_OVR_FMT && Date.now() - (Number(cache.at) || 0) < NET1_OVR_CACHE_MAX_MS){ // OPT2 (2026-12-31): an older copy is read whole anyway, so no list first
+  if(cache && cache.build === NET1_OVR_FMT){
     try{
       const { data: list, error } = await sbClient.from('card_overrides').select('id, updated_at');
-      const plan = !error && net1OvrPlan(cache, list, NET1_OVR_FMT, Date.now());
+      const plan = !error && net1OvrPlan(cache, list, NET1_OVR_FMT);
       if(plan){
         let fresh = [];
         if(plan.fetch.length){ const r = await sbClient.from('card_overrides').select(cols).in('id', plan.fetch); if(r.error || !Array.isArray(r.data)) throw r.error || new Error('no rows'); fresh = await net1OvrSnaps(r.data); }
@@ -5837,11 +5837,7 @@ async function pollCloudOverrides(){
     let cards = false, cfg = false;
     data.forEach(r=>{
       if(r.updated_at > cloudOverridesSince) cloudOverridesSince = r.updated_at;
-      if(typeof r.id==='string' && r.id.startsWith('__cfg:')){ applyCloudCfgRow(r); cfg = true; return; }
-      if(CARD_ID_RENAMED[r.id]) return; // 2026-10-23 (RW5): the live row of a renamed card (folded already)
-      cloudOverrideIds.add(r.id); cards = true;
-      if(r.deleted){ liveDeletes[r.id] = true; liveTombstones[r.id] = {id:r.id, __deleted:true, deletedSnapshot:r.deleted_snapshot, deletedAt:r.updated_at}; delete liveCards[r.id]; }
-      else if(r.data && cloudCardData(r)){ liveCards[r.id] = cloudCardData(r); delete liveDeletes[r.id]; delete liveTombstones[r.id]; }
+      const kind = applyOverrideRow(r); if(kind === 'cfg') cfg = true; else if(kind) cards = true;
     });
     if(cards) onCardsChanged();
     if(cfg && currentTab==='play' && !matchState && playSubTab==='conquest' && !conquestLayoutEdit && !conquestLinkEdit){
@@ -5854,22 +5850,35 @@ bwLoop(pollCloudOverrides, 120000, ()=> cloudCardAdmin, 60000); // admins: 2 min
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) pollCloudOverrides(); });
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && cloudAdminRecheck){ cloudAdminRecheck = false; cloudAdminTries = 0; refreshCloudCardAdmin(); } }); // MOBFIX1 (2026-12-15): a failed admin check, asked again
 const cloudOverrideIds = new Set();
+// one row onto this page: a setting ('cfg') or a card's edit or deletion ('card')
+let ovrOnPage = {}; // {id: updated_at} of the rows applied
+function applyOverrideRow(r){
+  if(!r || typeof r.id !== 'string') return null;
+  ovrOnPage[r.id] = r.updated_at;
+  if(r.id.startsWith('__cfg:')){ applyCloudCfgRow(r); return 'cfg'; } // admin-published game config (e.g. map layouts), not a card
+  if(CARD_ID_RENAMED[r.id]) return null; // 2026-10-23 (RW5): the live row of a renamed card (folded already)
+  cloudOverrideIds.add(r.id);
+  if(r.deleted){ liveDeletes[r.id] = true; liveTombstones[r.id] = {id:r.id, __deleted:true, deletedSnapshot:r.deleted_snapshot, deletedAt:r.updated_at}; delete liveCards[r.id]; }
+  else if(r.data && cloudCardData(r)){ liveCards[r.id] = cloudCardData(r); delete liveDeletes[r.id]; delete liveTombstones[r.id]; }
+  return 'card';
+}
+// a row that is gone from the server: the card as it ships, the setting at its default
+function dropOverrideRow(id){ delete ovrOnPage[id]; if(id.startsWith('__cfg:')){ applyCloudCfgRow({id, data: null, deleted: true}); return 'cfg'; } cloudOverrideIds.delete(id); delete liveCards[id]; delete liveDeletes[id]; delete liveTombstones[id]; return 'card'; }
+function ovrSince(rows){ rows.forEach(r=>{ if(r && r.updated_at && r.updated_at > cloudOverridesSince) cloudOverridesSince = r.updated_at; }); }
+// OPT2 (2026-12-31): this device's copy goes on before the first screen draws (the edits came a second later, and every start redrew the cards for them)
+function applyOverridesCopy(){
+  try{ const c = JSON.parse(localStorage.getItem(NET1_OVR_CACHE_KEY) || 'null'); if(!c || c.build !== NET1_OVR_FMT || !c.rows) return; const rows = Object.values(c.rows);
+    rows.forEach(r=>{ try{ applyOverrideRow(r); }catch(e){} }); ovrSince(rows); }catch(e){}
+}
 async function loadCloudCardOverrides(){
   if(!sbClient) return;
   try{
     const data = await net1OvrLoadRows(); // NET1 (2026-11-12): only the changed rows when this device has a current copy
+    if(!Array.isArray(data)) return; // unreachable: the next return to the tab looks again
     net1OvrPolledAt = Date.now();
-    if(!Array.isArray(data)) return;
-    data.forEach(r=>{ if(r.updated_at && r.updated_at > cloudOverridesSince) cloudOverridesSince = r.updated_at; });
-    data.forEach(r=>{
-      // `__cfg:*` rows are admin-published game config (e.g. map layouts), not cards.
-      if(typeof r.id==='string' && r.id.startsWith('__cfg:')){ applyCloudCfgRow(r); return; }
-      if(CARD_ID_RENAMED[r.id]) return; // 2026-10-23 (RW5): the live row of a renamed card (folded already)
-      cloudOverrideIds.add(r.id);
-      if(r.deleted){ liveDeletes[r.id] = true; liveTombstones[r.id] = {id:r.id, __deleted:true, deletedSnapshot:r.deleted_snapshot, deletedAt:r.updated_at}; delete liveCards[r.id]; }
-      else if(r.data && cloudCardData(r)){ liveCards[r.id] = cloudCardData(r); delete liveDeletes[r.id]; delete liveTombstones[r.id]; }
-    });
-    if(data.some(r=> !String(r.id).startsWith('__cfg:'))) onCardsChanged();
+    const there = new Set(data.map(r=> r.id)), gone = Object.keys(ovrOnPage).filter(id=> !there.has(id)); // read before the loop below fills it
+    const kinds = data.filter(r=> ovrOnPage[r.id] !== r.updated_at).map(applyOverrideRow).concat(gone.map(dropOverrideRow)); ovrSince(data);
+    if(kinds.includes('card')) onCardsChanged();
   }catch(e){ /* offline — baked-in cards still work */ }
 }
 // ---- Map layout overrides (2026-10-03: "In edit mode, as an admin, can I shift the skirmish
@@ -5954,9 +5963,9 @@ async function refreshCloudCardAdmin(){
 async function cloudWriteCardOverride(id, row){
   if(!cloudCardAdmin || !sbClient) return false;
   try{
-    const { error } = await sbClient.from('card_overrides').upsert(Object.assign({id, updated_at: nowIso(), updated_by: cloudUserId}, row));
+    const at = nowIso(), { error } = await sbClient.from('card_overrides').upsert(Object.assign({id, updated_at: at, updated_by: cloudUserId}, row));
     if(error) throw error;
-    cloudOverrideIds.add(id);
+    cloudOverrideIds.add(id); ovrOnPage[id] = at; net1OvrCacheWrite([Object.assign({id, updated_at: at, data: null, deleted: false}, row)], 0, true); // the next start draws this edit, not the one before
     return true;
   }catch(e){
     showToast(TX('toast.couldn-t-publish-this-edit-saved', {v1: (e && e.message) || 'network error'}), 'error');
@@ -30146,10 +30155,8 @@ setTimeout(()=>{ try{ healMapProgress(); }catch(e){} }, 0); // on load, once the
 // anything else (Tutorial not won yet, a map since locked, a hidden dungeon) falls through to the rules that were already there.
 const LAST_MAP_KEY = 'bramblewood_last_map_v1';
 function loadLastMap(){ try{ const o = JSON.parse(localStorage.getItem(LAST_MAP_KEY) || 'null'); return o && typeof o.map === 'string' ? o : null; }catch(e){ return null; } }
-// 2026-12-15 (package MOBFIX1, owner "If i click a certain map's skirmish, it should define that as my last position"): a pick (pick = true) goes up with the progress within 2 s
-let lastMapPushT = 0;
-function rememberLastMap(mapId, nodeKey, pick){ try{ const v = JSON.stringify({map: mapId, node: nodeKey || null}); if(localStorage.getItem(LAST_MAP_KEY) === v) return; localStorage.setItem(LAST_MAP_KEY, v);
-  if(pick){ clearTimeout(lastMapPushT); lastMapPushT = setTimeout(()=>{ try{ livePushProgress(false); }catch(e){} }, 2000); } }catch(e){} }
+// 2026-12-15 (package MOBFIX1, owner "If i click a certain map's skirmish, it should define that as my last position"): a pick goes up with the progress: within the minute, or as the tab is left (OPT2 2026-12-31; it sent a save of its own 2 s after each pick)
+function rememberLastMap(mapId, nodeKey){ try{ const v = JSON.stringify({map: mapId, node: nodeKey || null}); if(localStorage.getItem(LAST_MAP_KEY) !== v) localStorage.setItem(LAST_MAP_KEY, v); }catch(e){} }
 var mapResumeTried = false, mapResumed = null; // MOBFIX1: the place the resume chose; an account pull redoes it while the player has not moved from there
 function resumeLastMap(){
   if(mapResumeTried) return false; mapResumeTried = true;
@@ -33146,7 +33153,7 @@ function mapBossBusy(){ try{ return !!(s1lBusy() || document.querySelector('.fxf
 function mapBossMarkSeen(seen, id){ try{ seen[id] = 1; localStorage.setItem(MAP_BOSS_SEEN_KEY, JSON.stringify(seen)); }catch(e){} }
 function mapBossWire(map, body, fresh){
   const el = document.getElementById('mapBoss'); if(!el) return;
-  const open = ()=>{ const bn = mapBossNode(map); if(bn){ conquestSelectedNodeKey = bn.key; rememberLastMap(map.id, bn.key, true); renderConquestSubTab(body); if(mapUsesSheet(map, bn) && !mapTrailOn(map)) openMapSheet(map, bn, body); } };
+  const open = ()=>{ const bn = mapBossNode(map); if(bn){ conquestSelectedNodeKey = bn.key; rememberLastMap(map.id, bn.key); renderConquestSubTab(body); if(mapUsesSheet(map, bn) && !mapTrailOn(map)) openMapSheet(map, bn, body); } };
   if(el.classList.contains('is-ready')){ el.addEventListener('click', open); el.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); } }); }
   if(!el.classList.contains('is-ready') || el.classList.contains('is-won') || !fresh) return;
   let seen = {}; try{ seen = JSON.parse(localStorage.getItem(MAP_BOSS_SEEN_KEY) || '{}') || {}; }catch(e){}
@@ -33670,7 +33677,7 @@ pzCall('wayCourier', b.dataset.courier, map.id, b); }));
     el.addEventListener('click', ()=>{
       if(conquestLayoutEdit && adminModeEnabled) return; // layout editing: clicks are drags, never fights
       if(conquestSelectedNodeKey === node.key && !mapUsesSheet(map, node)){ startConquestMatch(map.id, node.key, {stage:true}); return; } // 2026-12-17 (STORY1-STAGE): a boss's first meeting on the stage
-      conquestDetailsKey = null; conquestSelectedNodeKey = node.key; rememberLastMap(map.id, node.key, true); /* MOBFIX1 */ prefetchFightTicket('conquest', map.id + ':' + node.key); renderConquestSubTab(body);
+      conquestDetailsKey = null; conquestSelectedNodeKey = node.key; rememberLastMap(map.id, node.key); /* MOBFIX1 */ prefetchFightTicket('conquest', map.id + ':' + node.key); renderConquestSubTab(body);
       if(mapUsesSheet(map, node)){ if(!mapTrailOn(map)) openMapSheet(map, node, body); return; } // 2026-12-18 (UIUX1-D): the sheet, not the panel; 2026-12-19 (UIUX1-D2): a trail map docks it (mapDockMount, drawn by the re-render above)
       // Phones (2026-10-10): the fight panel covers the lower part of the screen, so scroll the chosen fight above it.
       // 2026-10-17: also on a tall map (the Babel Spire) on any screen, where the pinned panel covers the lower floors; after the
@@ -37778,7 +37785,7 @@ function startConquestMatch(mapId, nodeKey, opts){
     leaderDefId: battleMode==='gladiator' ? null : refPlay ? (refPlay.leader && getCardDefs()[refPlay.leader] ? refPlay.leader : null) /* PREF: the set's leader */ : matchLeaderId(),
     leaderUid: battleMode==='gladiator' && players[1].gladiatorLeaderUid!=null ? players[1].gladiatorLeaderUid : null};
   if(c13Test) matchState.adminTest = true; // 2026-11-07 (CONTENT13): no rewards, drops, XP, rank or progress
-  else { conquestSelectedMap = mapId; conquestSelectedNodeKey = nodeKey; rememberLastMap(mapId, nodeKey, true); } // + MOBFIX1: pushed with the progress // 2026-11-26 (FIXPACK1): back on the map (or another device), the pawn stands at this fight, won or lost
+  else { conquestSelectedMap = mapId; conquestSelectedNodeKey = nodeKey; rememberLastMap(mapId, nodeKey); } // + MOBFIX1: pushed with the progress // 2026-11-26 (FIXPACK1): back on the map (or another device), the pawn stands at this fight, won or lost
   if(refPlay){ matchState.adminTest = true; matchState.refDeck = {set: refPlay.set, label: refPlay.multi ? refPlay.label : refSetLabelTX(refPlay.set), mapNo: refPlay.mapNo, level: refPlay.level, pick: refPlay.pick || null};
     /* 2026-10-31 (package UI10, owner EE3): no toast when a reference deck is dealt (REF5 showed which of the map's decks) */ } // 2026-10-25 (package PREF): no rewards, a REF tag
   if(node.kind === 'dungeon'){ const cfg = dungeonConfig(node), waves = dungeonWaves(node); matchState.dungeon = {cfg, waves, wave:0, startRound:1};
@@ -72261,6 +72268,7 @@ document.addEventListener('fullscreenchange', ()=>{
   const fsBtn = document.getElementById('fsBtn');
   if(fsBtn){ fsBtn.textContent = document.fullscreenElement?'⤡':'⤢'; fsBtn.title = document.fullscreenElement?'Exit full screen':'Play full screen'; }
 });
+applyOverridesCopy();
 switchTab('home');
 initDb();
 initUserAuth();
