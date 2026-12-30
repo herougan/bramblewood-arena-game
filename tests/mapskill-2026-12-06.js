@@ -18,7 +18,7 @@ ok(/\.ui19-sk\.is-sug-new\{background:linear-gradient\(90deg, #2f6fd0 50%, #c628
 ok(/\.ui19-sk\.is-dni\{background:#2b2b2b/.test(tpl) && /\.ui19-sk\.is-sig::after/.test(tpl) && /\.ui19-sk\.is-lord, [^{]*\.is-sig\{border-color:#f2c200/.test(tpl), '1. Don\'t include is black; Lord / Signature are yellow, Signature has a corner');
 ok(/"ui\.fp1-sug-new": "Suggest New"/.test(tx) && !/Suggest New!/.test(tx), '1. "Suggest New", no "!"');
 const LANGS = ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'];
-['mapsk-premiere', 'mapsk-map', 'mapsk-planned', 'mapsk-none', 'mapsk-dni', 'mapsk-dni-forestry', 'mapsk-dni-magic', 'mapsk-sug-lord', 'fp1-sug-new'].forEach(k => { const en = (tx.match(new RegExp('"ui\\.' + k + '": "([^"]*)"')) || [])[1];
+['mapsk-premiere', 'mapsk-map', 'mapsk-planned', 'mapsk-none', 'mapsk-dni', /* 'mapsk-dni-forestry' left with EDITMAP1 (2026-12-31): the owner's table gives Forestry to Map 21 */ 'mapsk-dni-magic', 'mapsk-sug-lord', 'fp1-sug-new'].forEach(k => { const en = (tx.match(new RegExp('"ui\\.' + k + '": "([^"]*)"')) || [])[1];
   ok(en, '1. text key ui.' + k); LANGS.forEach(c => ok(en && J('lang/' + c + '.json')[en], `1. lang/${c}.json has "${en}"`)); });
 
 // ---- 2. browser

@@ -42,6 +42,7 @@ Name a reference only when it changed what you built. Borrow the idea, never the
 | Game feel (Steve Swink) | The sensation of control is the game | Card drag, placing a unit |
 | Silhouette first | Known by shape before colour or detail | Icons at 48 px, cards at 64 px |
 | Never colour alone (WCAG 1.4.1) | A colour always has a shape or a place beside it | Attack and Health: 12 apart for deuteranopia, 99 for others (docs/knowledge/card-frame-design.md) |
+| Error prevention (Nielsen 5): hold to skip | One tap can't throw away a moment; a filling border shows how long | `holdToDo` (0.65 s); a short tap must say why nothing happened; Hearthstone's mass opening (checked 2026-12-30) |
 | WCAG contrast 4.5:1, reduced motion | Readable and calm for everyone | detect.py; the reduced-motion setting |
 
 When two pull apart: readable board before spectacle, then speed, then beauty.

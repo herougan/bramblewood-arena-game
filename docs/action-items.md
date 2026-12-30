@@ -8,6 +8,10 @@ Every document in `docs/` is read in the master hub's 📖 Library tab (owner, 1
 Open items only: one short line each, with its package id, under the roadmap milestones (owner 12-06 11:43: "split hte action items by Roadmap milestone"). Decisions live in `docs/decisions.json`; architecture and tech notes in `docs/architecture/notes.md`; parked design ideas in `docs/design/parked-ideas-2026-12-14.md`. The dated sections under History keep the owner's messages word for word and the finished items. TRIAGE1 (12-14, owner 23:12 "Clear up all items that have already been discussed and decided") cleared and condensed this list; the list as it stood before is in History, word for word.
 
 ## 📌 Now (12-14 night): the owner's latest asks
+### OPTRUN: the 30-50 hour optimisation run (owner 12-30 23:58), until 2027-01-01 evening
+- List of every call and file with its cost: `docs/perf/ledger.md`; burn chart `docs/perf/burn.json`; measured with `tools/perf/start_wait.js`.
+- In the run: OPT1 (start in parts), OPT2 (server calls), then pictures and fonts, the service worker, redraws in fights and on the map.
+### Owner messages 12-31 00:00-00:03: EDITMAP1 (built 12-31, on batch-1023e): Swarm's types, Swarm (skill), the editor's skill lists by map, "Not suggested"
 ### Owner messages 12-27 to 12-30 (about 45 asks): word for word, with the package plan, in `docs/owner/messages-2026-12-27-to-30.md`
 - [ ] **RELEASE1230 is live (12-30 21:16, a97990ccd; canary 390 and 1366 clean; hub published; River Dolphin's old live row cleared). Road Maps 0-20 after it: 135 of 157 in band, 143 within 10, 3 beyond 20 (17-2 -25, 17-1 -22, 9-7 -21). Deck editor on GitHub's runner: the first pool card starts at 771 of 844 px (704 here): goes with DESIGNS5's proposal for that page. Leftovers: hub4's search file 3 kB over 2.5 MB, story1stage 14.2 of 12.5 ms on GitHub.
 The greater items, in order (owner 12-30 17:40: "Continue the greater action items too. Do not let them go ... You make the call"). Each starts with its `docs/knowledge/` file.**

@@ -116,7 +116,7 @@ async def run(b, url, w):
         await pg.evaluate("(()=>{ const k = document.getElementById('poSkip'); if(k) k.click(); else { const e = new KeyboardEvent('keydown', {key:'Escape', bubbles:true}); document.dispatchEvent(e); } })()"); await pg.wait_for_timeout(900)
     await through()
     r = await pg.evaluate("({next: (document.querySelector('#poNextSet, #poNext') || {}).textContent || '', summary: !!document.querySelector('.po2-summary')})")
-    ok('1 left' in r['next'], f'P24-19 the first set\'s summary moves on to the next pack and counts it ({r})')
+    ok('1 to go' in r['next'], f'P24-19 the first set\'s summary moves on to the next pack and counts it ({r})')
     await shot(pg, 'pack-1-summary', w)
     await pg.evaluate("(document.querySelector('#poNextSet, #poNext')).click()"); await pg.wait_for_timeout(2600)
     await through()

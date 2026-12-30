@@ -7,6 +7,20 @@
 - **How** (BALROAD17-6): `tools/balroad17/mapsolve.js` sets all of a map's decks at once (`docs/workflows/balance.md`). 82 decks, 40 field lists. Cave Pseudoscorpion is not to blame and stays (BALROAD17-8).
 - **Cost:** decks built for fun win 13% on Maps 21-30 (was 19) and 7% on Maps 31-40 (was 11). By map, live -> now (100 games a fight, seed 350011, `docs/balance/balroad17/p2-fave*.jsonl.gz`): 31 19 -> 9, **32 13 -> 3**, 33 12 -> 9, 34 19 -> 16, 35 4 -> 3, 36 19 -> 8, 37 8 -> 5, 38 12 -> 9, 39 3 -> 5, 40 5 -> 4. BALROAD18 looks at these walls.
 - **Still off:** 17-2 (63%, target 85), 9-7 (40, target 60), 17-1 (72, target 90) (BALROAD17-9).
+## 2026-12-31 Package EDITMAP1: skill lists by map, Swarm by skill (owner 00:00, 00:03)
+- **Card editor:** a tick box "Only skills unlocked on [map]" above the skills. Ticked (the start), every skill list shows this map's new skills and those carried from earlier maps; unticked, every skill. The map is the card's own and can be changed. Colours as in the map's card window: red = new, blue = suggested carry, plain = carried, red border = not suggested. "+ Add skill" starts on a skill the map offers.
+- **Map's card window:** a carried skill that does not belong on the map gets a red border and "Not suggested", only when a card there carries it. Today, on Maps 0-40: Tide on Maps 8, 11, 18 and 32.
+- **Swarm (skill):** "+N Attack for every ally with Tide". Stored in Swarm's own list as `skill:tide`; a mimic counts for a Type, not for a skill.
+- **Fixed:** the editor's Type lists (Swarm, triggers, type tags, resistances, Muster) offered an old icon table; they now offer every Type a card has (Crustacean, Bird, Hedgehog ...). Swarm's list says how many cards count. Forestry no longer says "Don't include" on Map 21, where the owner's table puts it.
+- **Refers to:** (a) Magic Set Editor and Hearthstone's collection filters: the list follows the set you work on · (b) Hick's law: fewer choices, faster choice; recognition over recall.
+- Tests: tests/editmap1-2026-12-31.js.
+
+## 2026-12-30 Package PACKHOLD1: Done is held, Next goes on (owner 23:14)
+- **Players:** after a pack, "Next" opens the next one (with "3 to go" under it). "Done" must be held for two thirds of a second while its border fills with gold; it then skips to one page with every card of every pack, the ones still waiting too. A short tap skips nothing. On a phone that page shows three cards in a row (was two).
+- **Fixed:** between two kinds of packs "Done" and "Next pack" did the same thing, so the packs could not be skipped. On a phone a message ("Level 2!") no longer sits on the closing buttons.
+- **Refers to:** (a) Hearthstone, mass opening: hold to charge, then one summary · (b) Error prevention and Visibility of system status (Nielsen). Read first: `docs/knowledge/pack-opening.md`.
+- **Code:** `holdToDo` (press, Enter or Space held; a click without a press goes at once), `skipAll` / `takeRest` in the opener. Texts in 12 languages. Test: `tests/packhold1-2026-12-30.js`.
+
 ## 2026-12-30 Package SKILLS3: Muster and Unleash (owner 11:47, 17:40)
 - **New for card design, on no card yet:** Muster brings a random unit card from your hand onto the field, unpaid: any unit, or one that fits what you ask (Wait, cost, Attack, Health, Armor, an archetype or species, a skill). "The enemy musters" does it from the enemy's hand onto its side. Unleash goes off only when the card is played from the hand; a mustered card, a hatched egg or a summoned leader has On Emerge, never Unleash; a revived unit has neither. The help of all three says so.
 - **One rule in every mode:** Muster takes only from the hand of the player who owns the unit: in co-op that player's hand and row, for a raid ally (no hand) nothing.

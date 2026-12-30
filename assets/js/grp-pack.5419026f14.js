@@ -65,7 +65,7 @@ function openPackAnimation(pack, opened, opts){
     if(onKey) document.removeEventListener('keydown', onKey, true);
     unInert(); document.documentElement.classList.remove('po2-open');
     overlay.hidden = true; overlay.innerHTML = '';
-    try{ ui25PackCards += opened.reduce((t, o)=> t + ((o && o.results) || []).length, 0); if(!opts.moreAfter){ const n = ui25PackCards; ui25PackCards = 0; if(n > 0) showToast(TX('toast.card-added-to-your-collection', {n, s: n===1?'':'s'}), 'ok'); } }catch(e){}
+    try{ ui25PackCards += opened.concat(...restSets.map(g=> g.opened)).reduce((t, o)=> t + ((o && o.results) || []).length, 0); if(!opts.moreAfter){ const n = ui25PackCards; ui25PackCards = 0; if(n > 0) showToast(TX('toast.card-added-to-your-collection', {n, s: n===1?'':'s'}), 'ok'); } }catch(e){}
     try{ if(currentTab==='shop') renderShop(); }catch(e){ console.error('[Bramblewood] pack opener: shop', e); }
     if(opts.onClose){ try{ opts.onClose(); }catch(e){} }
   };
@@ -260,14 +260,16 @@ function openPackAnimation(pack, opened, opts){
     const nestBtn = poRecruit && featureUnlockedSafe('nest') ? `<button type="button" class="po2-glass" id="poNest" title="See them in your Nest">🪺 Nest</button>`
       : (()=>{ try{ return tabOpen('deck'); }catch(e){ return true; } })() ? `<button type="button" class="po2-glass" id="poNest" title="See them in your Camp">⛺ Camp</button>` : '';
     const more = Math.max(0, opts.moreAfter|0), prior = (opts.priorOpened || []).length && phase !== 'session';
-    if(left > 0 || more > 0) return `<div class="po-actions"><button type="button" class="po2-glass" id="poDone">Done</button><button type="button" class="btn primary" id="${left > 0 ? 'poNext' : 'poNextSet'}">${escapeHtml(TX('ui.pl1-next-pack', {n: left + more}))}</button></div>`;
+    if(left > 0 || more > 0) return `<div class="po-actions po-two"><button type="button" class="po2-glass po-hold" id="poDone" title="${escapeAttr(TX('ui.po-hold-tip'))}" aria-label="${escapeAttr(TX('ui.fx4-swap-done') + '. ' + TX('ui.po-hold-tip'))}">${escapeHtml(TX('ui.fx4-swap-done'))}<small>${escapeHtml(TX('ui.po-hold'))}</small></button><button type="button" class="btn primary" id="${left > 0 ? 'poNext' : 'poNextSet'}" aria-label="${escapeAttr(TX('ui.pl1-next-pack', {n: left + more}))}">${escapeHtml(TX('ui.ui27-next'))}<small>${escapeHtml(TX('ui.po-left', {n: left + more}))}</small></button></div>`;
     if(prior) return `<div class="po-actions"><button type="button" class="po2-glass" id="poDone">Done</button><button type="button" class="btn primary" id="poSession">${escapeHtml(TX('ui.pl1-all-packs', {n: sessionPacks().length}))}</button></div>`;
     const again = ui17BuyAgainHTML(opts.buyAgain);
     return `<div class="po-actions">${nestBtn}<button type="button" class="btn ${again && !/disabled/.test(again) ? '' : 'primary'}" id="poDone">Done</button>${again}</div>`;
   };
-  const sessionPacks = ()=> [].concat(...(opts.priorOpened || []).map(g=> g.opened.map(o=> ({pack: g.pack, o})))).concat(opened.map(o=> ({pack, o})));
+  let restSets = [];
+  const flat = gs=> [].concat(...gs.map(g=> g.opened.map(o=> ({pack: g.pack, o})))), sessionPacks = ()=> flat(opts.priorOpened || []).concat(opened.map(o=> ({pack, o})), flat(restSets));
+  const skipAll = ()=>{ clearTimers(); if(opts.takeRest){ restSets = opts.takeRest(); opts.priorOpened = opts.earlier; opts.moreAfter = 0; } packIdx = opened.length - 1; showSession(); };
   const wireFoot = ()=>{
-    const done = overlay.querySelector('#poDone'); if(done) done.onclick = close;
+    const done = overlay.querySelector('#poDone'); if(done){ if(done.matches('.po-hold')) holdToDo(done, skipAll); else done.onclick = close; }
     const again = overlay.querySelector('#poBuyAgain'); if(again) again.onclick = ()=>{ const st = ui17BuyAgainState(opts.buyAgain); if(!st || !st.ok){ denyShake(again); return; } close(); buyPack(st.pack.id, null, st.qty); };
     const nest = overlay.querySelector('#poNest'); if(nest) nest.onclick = ()=>{ const toNest = /Nest/.test(nest.title); close(); if(toNest){ nestTab = 'recruits'; switchTab('nest'); } else switchTab('deck'); };
     const next = overlay.querySelector('#poNext'); if(next) next.onclick = ()=>{ packIdx++; showPack(); };

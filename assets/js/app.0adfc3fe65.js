@@ -589,7 +589,7 @@ const PASSIVE_DEFS = [
   {key:'sweep', category:'passive', label:'Cleave', kind:'number', min:1, defaultValue:1, desc:v=>`Cleaves through the line: hits the unit in front, and the enemy units on its left and right each take ${numOr(v, 1)} bonus damage.`},
   {key:'rage', category:'passive', label:'Rage', kind:'boolean', desc:()=>`Below 50% health: its Attack doubles (brambles too), and it takes half damage.`},
   {key:'immolation', category:'passive', label:'Immolation', kind:'number', min:0, desc:v=>`At the start of every round it deals ${v} fire damage to the units adjacent to it and to the enemy facing it.`}  ,
-  {key:'swarm', category:'passive', label:'Swarm', kind:'types', numberKey:'swarmN', desc:(v, n)=> Array.isArray(v) && v.length ? `+${n||1} Attack for every ally that is ${v.join(' or ')}.` : `+${n||1} Attack for every ally that shares a type with it (e.g. every other Ant beside an Ant).`  ,
+  {key:'swarm', category:'passive', label:'Swarm', kind:'types', numberKey:'swarmN', desc:(v, n)=> swarmSkillText(v, n) || (Array.isArray(v) && v.length ? `+${n||1} Attack for every ally that is ${v.join(' or ')}.` : `+${n||1} Attack for every ally that shares a type with it (e.g. every other Ant beside an Ant).`)  ,
     get:e=> e.swarm ? (Array.isArray(e.swarm) && e.swarm.length ? e.swarm.slice() : true) : undefined,
     apply:(e,v,n)=>{ e.swarm = Array.isArray(v) && v.length ? v.slice() : true; const k = Number(n)||1; if(k > 1) e.swarmN = k; }},
   {key:'hiveMind', category:'passive', hidden:true, retired:true, label:'Hive Mind', kind:'boolean', desc:()=>`When this dies, your newest Swarm ally gains +1/+1.`},
@@ -1705,6 +1705,12 @@ const TAG_SUGGESTIONS = [
 const ARCHETYPE_ICON = {"River":"🏞️","Otter":"🦦","Flora":"🌳","Ocean":"🌊","Cetacean":"🐬","Bee":"🐝","Desert":"🏜️","Frost":"❄️","Insect":"🐜","Owl":"🦉","Oddity":"❓","Village":"🏘️","Leader":"👑","Changeling":"🎭","Shadow":"🌑","Materia":"💠","Equipment":"⚒️","Spell":"✨","Ants":"🐜","Dog":"🐕","Cat":"🐈","Ape":"🦍","Arachnid":"🕷️","Worm":"🪱","Elemental":"🔥","Fish":"🐟","Porcupine":"🦔","Reptile":"🦎","Raccoon":"🦝","Badger":"🦡","Raven":"🐦‍⬛","Wolf":"🐺","Boar":"🐗","Turtle":"🐢","Chipmunk":"🐿️","Eagle":"🦅","Cephalopod":"🐙","Bear":"🐻","Deer":"🦌","Fox":"🦊","Beaver":"🦫","Snake":"🐍","Bat":"🦇","Mouse":"🐭","Horse":"🐴","Frog":"🐸","Rabbit":"🐇","Sloth":"🦥","Duck":"🦆","Shrine":"🙏","Forgotten":"🕯️","Imp":"😈","Devil":"👹","Rainforest":"🌴","Savanna":"🌾","Tundra":"🦣","Coral Reef":"🪸","Mountain":"⛰️","Swamp":"🐊","Cave":"🦇","Volcanic":"🌋","Taiga":"🌲","Coastal":"🌊","Mangrove":"🌱","Structure":"🏗️","King":"👑","Hummingbird":"🐦","Irradiated":"☢️","Dragon":"🐉","Leviathan":"🐋","Dragon-Turtle":"🐢","Fiend":"👺"};
 if(!ARCHETYPE_ICON.Fungi) ARCHETYPE_ICON.Fungi = '🍄';
 Object.entries({Tree:'🌳', Fruit:'🍎', Flower:'🌸', Vine:'🌱', Mushroom:'🍄'}).forEach(([k, v])=>{ if(!ARCHETYPE_ICON[k]) ARCHETYPE_ICON[k] = v; });
+let cardTypesMemo = null;
+function cardTypes(){ const defs = getCardDefs(); if(cardTypesMemo && cardTypesMemo.defs === defs) return cardTypesMemo;
+  const names = new Set(Object.keys(ARCHETYPE_ICON)), n = new Map(), X = typeof BramblewoodTaxonomy !== 'undefined' ? BramblewoodTaxonomy : null;
+  Object.values(defs).forEach(d=>{ if(!d || d.token || d.test || d.derivedFrom) return; const up = new Set(); (d.archetypes || []).forEach(a=>{ names.add(a); (X ? X.ancestors(a) : [a]).forEach(k=> up.add(k)); }); up.forEach(k=> n.set(k, (n.get(k) || 0) + 1)); });
+  return cardTypesMemo = {defs, list: [...names].sort(), n: a=> n.get(X ? X.key(a) : a) || 0}; }
+function cardTypeNames(){ return cardTypes().list; }
 const RESIST_ABILITY_EXCLUDE = new Set([
   'armor','thorns','rage','expose','guardian','quick','swift','reload','shell','stealth','evasive',
   'rally','esprit','regen','stunOnHit','bulwark','reflect','momentum','bloom','frenzy',
@@ -2262,13 +2268,15 @@ Object.assign(SKILL_TEXT, {
 });
 function procSkillText(verb){ return v=>{ const c = Array.isArray(v) ? Number(v[0])||0 : 0, d = Array.isArray(v) ? Math.max(1, Number(v[1])||1) : 1, rs = `${d} round${d === 1 ? '' : 's'}`;
   return !c ? `Its hits can ${verb}.` : c >= 100 ? `Its hits ${verb} for ${rs}.` : `Its hits have a ${c}% chance to ${verb} for ${rs}.`; }; }
+function swarmWhat(t){ const k = String(t).startsWith('skill:') ? String(t).slice(6) : '', d = k && skillDefOf(k); return k ? (d && d.label) || k : String(t); }
+function swarmSkillText(v, n){ return Array.isArray(v) && v.length && String(v[0]).startsWith('skill:') ? TX('ui.swarm-skill', {n: n || 1, skill: v.map(swarmWhat).join(' / ')}) : ''; }
 function sleepSkillText(v){ const c = Array.isArray(v) ? Number(v[0])||0 : 0, d = Array.isArray(v) ? Math.max(1, Number(v[1])||1) : 1, s = d === 1 ? '' : 's';
   return !c ? procSkillText('put the target to Sleep')(v) : c >= 100 ? TX('ui.sk-sleep-sure', {n: d, s, m: d + 1}) : TX('ui.sk-sleep-chance', {c, n: d, s, m: d + 1}); }
 const SKILL_DEFS_ONLY_LINES = ['freeze', 'sleep', 'paralyze', 'blind', 'tipsy', 'confuse', 'shock', 'stagger', 'chained', 'undead'  , 'thanatosis'  ];
 Object.assign(SKILL_TEXT, {
   converge: v=> `When it becomes Ready, ${v === 'ally' ? 'your units close' : v === 'both' ? 'the units on both sides close' : "the enemy's units close"} their gaps toward the centre.`,
   defiance: (v, n)=> `+${n||1} Attack for every enemy unit that is ${Array.isArray(v) && v.length ? v.join(' or ') : 'of its chosen type'}.`,
-  swarm: (v, n)=> Array.isArray(v) && v.length ? `+${n||1} Attack for every ally that is ${v.join(' or ')}.` : `+${n||1} Attack for every ally that shares a type with it.`,
+  swarm: (v, n)=> swarmSkillText(v, n) || (Array.isArray(v) && v.length ? `+${n||1} Attack for every ally that is ${v.join(' or ')}.` : `+${n||1} Attack for every ally that shares a type with it.`),
   crepuscular: v=> eng23CrepText(v),
   sunshy: ()=> `Blind by day.`,
   nightblind: ()=> `Blind at night, unless an Illuminate unit lights your side (or faces it).`,
@@ -3001,7 +3009,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '7f60c5bc6141', BUILD_CARD_HASH = '5115df05c904fe28ddf75e17797591f9beb5e8d01e1884921a5038820bea31ba';
+const BUILD_ID = '4e1bbe793050', BUILD_CARD_HASH = '5115df05c904fe28ddf75e17797591f9beb5e8d01e1884921a5038820bea31ba';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -9525,6 +9533,8 @@ function inferMechanicLine(c){
   if(c.devilryCost) return 'devilry';
   return 'none';
 }
+let emOnly = true, emPick = '', emMemo = null; try{ emOnly = localStorage.getItem('bw_em_only_v1') !== '0'; }catch(e){}
+const EM_ORDER = ['new', 'sug', 'car', 'not', 'rest'];
 const EDIT1_FROM_LV1 = new Set(['hatchling', 'regen']);
 const EDIT1_OPTION_ICON = {archerStyle:'🎨'};
 function ux8TriggerLevels(){ return ensureGroup("admin").then(()=> ux8TriggerLevels.apply(this, arguments)); }
@@ -9541,7 +9551,7 @@ function triggerRowHTML(t,i,withLv){
   const showFilter = FILTERABLE_TRIGGERS.includes(t.on);
   const filterHtml = showFilter ? `<span>filtered to</span><select data-t="filterArchetype" data-i="${i}" title="Only fires when the other card involved belongs to this Type/archetype. Leave on (any) for no filter.">
     <option value="" ${!t.filterArchetype?'selected':''}>(any)</option>
-    ${Object.keys(ARCHETYPE_ICON).sort().map(a=>`<option value="${a}" ${t.filterArchetype===a?'selected':''}>${ARCHETYPE_ICON[a]||'🌰'} ${a}</option>`).join('')}
+    ${cardTypeNames().map(a=>`<option value="${a}" ${t.filterArchetype===a?'selected':''}>${ARCHETYPE_ICON[a]||'🌰'} ${a}</option>`).join('')}
   </select>` : '';
   const family = familyOfTriggerKey(t.on);
   const familyVal = family ? family.familyKey : t.on;
@@ -9723,7 +9733,7 @@ function actionFieldsHTML(t,i){
   if(aDef.fields.includes('musterFit')){ const f = t.fit || {}, sel = (k, opts, cur, title)=> `<select data-t="${k}" data-i="${i}" title="${escapeAttr(title || '')}">${opts.map(([v, l])=> `<option value="${escapeAttr(v)}" ${String(cur || '') === v ? 'selected' : ''}>${escapeHtml(l)}</option>`).join('')}</select>`;
     html += sel('musterWho', [['', TX('ui.muster-mine')], ['enemy', TX('ui.muster-theirs')]], t.who === 'enemy' ? 'enemy' : '');
     html += Object.keys(MUSTER_NUMS).map(k=>{ const m = /^(<=|>=|==)(\d+)$/.exec(f[k] || '') || []; return `<span style="display:inline-flex; align-items:center; gap:6px"><span class="t-unit">${escapeHtml(MUSTER_NUMS[k])}</span>` + sel('fit-' + k, [['', '–'], ...Object.entries(MUSTER_OPS)], m[1], MUSTER_NUMS[k]) + (m[1] ? `<input type="number" min="0" class="w-56" data-t="fitn-${k}" data-i="${i}" value="${m[2]}">` : '') + '</span>'; }).join('');
-    html += sel('fit-type', [['', '(any type)'], ...Object.keys(ARCHETYPE_ICON).sort().map(a=> [a, a])], f.type) + sel('fit-skill', [['', '(any skill)'], ...PASSIVE_DEFS.filter(p=> !p.hidden && !p.retired && p.label).map(p=> [p.key, String(p.label)]).sort((a, b)=> a[1].localeCompare(b[1]))], f.skill); }
+    html += sel('fit-type', [['', '(any type)'], ...cardTypeNames().map(a=> [a, a])], f.type) + sel('fit-skill', [['', '(any skill)'], ...PASSIVE_DEFS.filter(p=> !p.hidden && !p.retired && p.label).map(p=> [p.key, String(p.label)]).sort((a, b)=> a[1].localeCompare(b[1]))], f.skill); }
   if(aDef.fields.includes('dmgType')) html += `<select data-t="dmgType" data-i="${i}">${[...DMG_TYPES].sort().map(dt=>`<option value="${dt}" ${(t.dmgType===dt||(!t.dmgType&&dt==='physical'))?'selected':''}>${dmgTypeOptLabel(dt)}</option>`).join('')}</select>`;
   if(aDef.fields.includes('resource')){
     const opts = [
@@ -16479,7 +16489,7 @@ function bwData(name){
 function bwGate(names, fn, when){ return function(){
   if(names.every(bwDataReady) || (when && !when.apply(this, arguments))) return fn.apply(this, arguments);
   const self = this, a = arguments; return Promise.all(names.map(bwData)).catch(()=>{}).then(()=> fn.apply(self, a)); }; }
-const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.3a6db80e72.js", "expedition": "assets/js/grp-expedition.39f4087ee6.js", "village": "assets/js/grp-village.f2c9db87b4.js", "pack": "assets/js/grp-pack.34e4cc508a.js", "story2": "assets/js/grp-story2.e18f69eb64.js", "puzzle": "assets/js/grp-puzzle.d814264fd1.js", "vfxreel": "assets/js/grp-vfxreel.3eeab88aa4.js"} , BW_GROUP_PENDING = {};
+const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.c0cc8d42e0.js", "expedition": "assets/js/grp-expedition.39f4087ee6.js", "village": "assets/js/grp-village.f2c9db87b4.js", "pack": "assets/js/grp-pack.5419026f14.js", "story2": "assets/js/grp-story2.e18f69eb64.js", "puzzle": "assets/js/grp-puzzle.d814264fd1.js", "vfxreel": "assets/js/grp-vfxreel.3eeab88aa4.js"} , BW_GROUP_PENDING = {};
 function ensureGroup(name, retry){
   if(!BW_GROUP_URLS[name]) return Promise.resolve();
   return BW_GROUP_PENDING[name] || (BW_GROUP_PENDING[name] = new Promise((res, rej)=>{
@@ -18692,7 +18702,7 @@ const CONQUEST_MAPS = [
     nodes: [
       { key:"71-1", kind:"skirmish", name:"The Siege Road", icon:"🛤️", leaders:["hollow-belly-rat"], showcase:"marsh-gas-toad", deck:{"hollow-belly-rat":4,"marsh-gas-toad":4,"dynamite-packrat":3,"chilli-parrot":4}    , requires:[]   },
       { key:"71-2", kind:"skirmish", name:"Toppled Tower", icon:"🗼", leaders:["stag-beetle"], showcase:"chilli-parrot", deck:{"stag-beetle":3,"chilli-parrot":4,"hollow-belly-rat":4,"mouse-sapper":3,"cinder-hornet":1}    , requires:["71-1"]   },
-      { key:"71-3", kind:"skirmish", name:"Scrap Yard", icon:"⚙️", leaders:["anvilwhisker-otter"], showcase:"woodpecker-finch", deck:{"anvilwhisker-otter":2,"woodpecker-finch":3,"stag-beetle":3,"marsh-gas-toad":4,"mouse-sapper":3}  , requires:["71-2"]   },
+      { key:"71-3", kind:"skirmish", name:"Scrap Yard", icon:"⚙️", leaders:["anvilwhisker-otter"], showcase:"woodpecker-finch", deck:{"anvilwhisker-otter":3,"woodpecker-finch":2,"stag-beetle":3,"marsh-gas-toad":4,"mouse-sapper":3}  , requires:["71-2"]   },
       { key:"71-4", kind:"elite", name:"Acid Ditch", icon:"🧪", leaders:["whip-spider"], showcase:"whip-spider", deck:{"whip-spider":4,"termite-mound":2,"chilli-parrot":4,"dynamite-packrat":4,"woodpecker-finch":4}      , requires:["71-3"]   },
       { key:"71-5", kind:"skirmish", name:"Dynamite Cache", icon:"🧨", leaders:["dynamite-packrat"], showcase:"dynamite-packrat", deck:{"dynamite-packrat":4,"mouse-sapper":4,"marsh-gas-toad":4,"hollow-belly-rat":4}, requires:["71-4"]   },
       { key:"71-6", kind:"elite", name:"The Breach", icon:"🕳️", leaders:["beetle-battering-ram"], showcase:"beetle-battering-ram", deck:{"beetle-battering-ram":2,"whip-spider":4,"mouse-sapper":3,"marsh-gas-toad":5,"dynamite-packrat":4}      , requires:["71-5"]   },
@@ -26324,9 +26334,15 @@ function mapui2Pick(mapId, L){
   pk1OpenMapCards(mapId); const n = document.querySelector('#pk1MapCardsOverlay .pk1-mc-modal'); if(n) n.scrollTop = keep;
 }
 const SKILL_CLASSES = {"lord":[{"id":"proliferate","name":"Proliferate","why":"Every Poison your side has laid spreads: each round a Poisoned enemy passes 1 Poison to a unit beside it, so it strengthens every Venomous and Powder skill on the team (premiere Map 9)."},{"id":"broodkeeper","name":"Broodkeeper","why":"Units made by any of your skills (Brood, Spawn, Offspring, Spawner) arrive with +N/+N: it raises the output of the summon skills (Map 11)."},{"id":"herbalist","name":"Herbalist","why":"Every heal on your units heals N more (Healing, Regenerate, Bloom, Nursing, Heal triggers): it raises the numbers of every healing skill (Map 14)."},{"id":"packLeader","name":"Pack Leader","why":"Links every Pack unit of its type into one chain, side by side or not, and joins it: it strengthens the Pack skill of the others (Map 18)."},{"id":"fletcher","name":"Fletcher","why":"While on the field, your units' arrows deal N more (its own too): it raises every Arrow skill on the team (Map 26)."},{"id":"grant","name":"Grant (🤝)","why":"Gives a skill to an ally or every ally for the rest of the fight (the Bar-headed Goose gives Swift to each ally played): it hands out a family's skill (Map 27)."}],"signature":[{"id":"thanatosis","name":"Thanatosis","carrier":"Virginia Opossum, Slow-worm (Map 1), Grass Snake (Map 4)","why":"Playing dead, the opossum's and grass snake's famous trick: at 0 Health it lies grey for a round, then gets up at 1. No other skill cheats death this way (Map 1)."},{"id":"octolash","name":"Octolash","carrier":"Common Octopus (Map 8), Blue-ringed Octopus (Map 15)","why":"The owner's example. Eight arms, so it lashes the 8 nearest enemy units at full Attack each, and never the bramble (Map 8, on the Smugglers' Grotto side map)."},{"id":"crabClaws","name":"Crab Claws","carrier":"Fiddler Crab (Map 12), European Lobster (13), Mantis Shrimp (15), Signal Crayfish (34)","why":"Crabs work sideways: it never hits straight ahead and pinches a unit in the column to its left or right, reaching past to the bramble if both are empty. The crab-kind answer to Octolash (Map 12)."},{"id":"forgeWeapon","name":"Forged Blade (⏱️)","carrier":"Woodpecker Finch, Anvilwhisker Otter (Map 29)","why":"The tool users: each turn, for 1 Stone, it lays a +N/+0 blade that the next ally to step there picks up. The only skill that makes equipment (Map 29)."},{"id":"bloodlust","name":"Bloodlust","carrier":"Red-bellied Piranha (Map 36)","why":"The piranha's feeding frenzy: when it kills the unit facing it, it leaps to the nearest enemy creature with a free slot in front. The only skill that moves a unit across the board after a kill (Map 36)."}],"suggestLord":[{"id":"ringOfHorns","name":"Ring of Horns","mark":"✒️👑","family":"Armor / Shield (every ally)","map":22,"mapId":"m6","mapName":"Wolfsbane Tundra","carrier":"Musk Ox Matriarch","carrierNew":false,"new":true,"why":"Your signature-lord (21:44): On Emerge, every ally +1 Armor until the end of the next round. Musk oxen ring up, horns out, when the wolves come; the card reads 'She is the ring.' The Tundra has the defence family (Sturdy 3, Harden, Guardian 2, Thorns 2). The card is unplaced today."},{"id":"slipstream","name":"Slipstream","mark":"👑","family":"Flying","map":12,"mapId":null,"mapName":"Frigate Rock (new side map of Gannet Cliffs, opens after 12)","carrier":"+ Brown Pelican","carrierNew":true,"new":true,"why":"Pelicans fly in a V, each riding the air of the one ahead. While it lives, your other Flying units fly as Mach (the built flying meter 2). Frigate Rock is the bird map."},{"id":"moonpull","name":"Moonpull","mark":"👑","family":"Tide","map":15,"mapId":"mj","mapName":"The Open Blue","carrier":"Coral (learns it at Level 5)","carrierNew":false,"new":false,"why":"Built, on no card: on arrival the Tide comes in; while it lives your Tide bonuses double. Corals spawn together on the full moon. The Open Blue has 15 Tide cards."},{"id":"provisioner","name":"Provisioner","mark":"👑","family":"Delivery, Foraging","map":29,"mapId":null,"mapName":"The Caravan Market (BIOME4 new city)","carrier":"+ Caravan Yak","carrierNew":true,"new":true,"why":"The lead yak of the caravans that unload in town: your units' Delivery and Foraging bring N more. Its list is still to build (BIOME4-C)."},{"id":"leadHunter","name":"Lead Hunter","mark":"👑","family":"Pounce","map":25,"mapId":"m10","mapName":"Eyrie Heights","carrier":"Golden Eagle (learns it at Level 5)","carrierNew":false,"new":true,"why":"Golden eagles hunt in pairs, one flushing the prey to the other: your units' Pounce deals N more. Eyrie Heights has 6 Pounce cards."},{"id":"quillmaster","name":"Quillmaster","mark":"👑","family":"Thorns, Poison Barbs","map":9,"mapId":"mh","mapName":"The Briar Glade","carrier":"Porcupine","carrierNew":false,"new":true,"why":"Your units' Thorns and Poison Barbs deal N more (Amplifier does this only for its neighbours). The Briar Glade is the thorn map: Grasping Briars, 3 Thorns, 1 Barbs."},{"id":"gravedigger","name":"Gravedigger","mark":"👑","family":"On Perish (and Carrion)","map":31,"mapToday":33,"mapId":"m4","mapName":"Caves & Alcoves","carrier":"Burying Beetle","carrierNew":false,"new":true,"why":"Burying (sexton) beetles bury the dead: your units' On Perish effects are N stronger and Carrion grows N more. Caves & Alcoves has 3 Venomous On Perish cards, the On Perish Draw and 2 Carrion."},{"id":"bloodletter","name":"Bloodletter","mark":"👑","family":"Bleed","map":7,"mapId":"m8","mapName":"Sable Swampmire","carrier":"Common Vampire Bat","carrierNew":false,"new":true,"why":"A vampire bat's saliva keeps the wound bleeding: your units' hits that cause Bleed add N more (the Bleed half of the built Venom Master). Sable Swampmire has 4 Bleed cards; Bleed premieres on 6."},{"id":"colonyQueen","name":"Colony Queen","mark":"👑","family":"Swarm","map":11,"mapId":"mo","mapName":"The Old Bramble","carrier":"+ Wood Ant Queen","carrierNew":true,"new":true,"why":"Red wood ants build their mounds in old oak woods: your other Swarm units count N more allies. The Old Bramble has 3 Swarm cards (a second Lord there beside Broodkeeper)."},{"id":"attunement","name":"Shock Attunement","mark":"👑","family":"Electricity (shock)","map":31,"mapToday":33,"mapId":"mjd","mapName":"The Deep Dark (side map of Caves & Alcoves)","carrier":"Electric Ray (learns it at Level 5)","carrierNew":false,"new":false,"why":"Built, on no card (SKILLS3-6: one rare card per element): your units' shock hits deal N more. Electric fish hunt the black water by their electric sense; the Deep Dark has 2 shock cards."},{"id":"amplifier","name":"Amplifier","mark":"👑","family":"any (its neighbours' skill numbers)","map":16,"mapId":"ml","mapName":"The Long Grass","carrier":"Mole Cricket Megaphone","carrierNew":false,"new":false,"why":"Built, on one unplaced card: the allies beside it get +N on each skill number. Mole crickets sing from a burrow shaped like a horn, in grassland."}],"ranked":["ringOfHorns","slipstream","moonpull","provisioner","proliferate","leadHunter","herbalist","quillmaster","gravedigger","fletcher","bloodletter","colonyQueen","attunement","broodkeeper","packLeader","grant","amplifier","crabClaws","thanatosis","octolash","forgeWeapon","bloodlust"]};
-const MAPSK_DNI = {forestry: 'ui.mapsk-dni-forestry', magic: 'ui.mapsk-dni-magic', magicArmor: 'ui.mapsk-dni-magic', spell: 'ui.mapsk-dni-magic', spellward: 'ui.mapsk-dni-magic', hex: 'ui.mapsk-dni-magic'};
-const MAPSK_AFF = {biome: {alpine: ['flying', 'arrow', 'dogfighter'], water: ['tide', 'swimmer'], reef: ['tide', 'swimmer'], beach: ['tide', 'swimmer'], cave: ['darksight'], tundra: ['frostbite'], swamp: ['poison'], forest: ['stealth']},
+const MAPSK_DNI = {magic: 'ui.mapsk-dni-magic', magicArmor: 'ui.mapsk-dni-magic', spell: 'ui.mapsk-dni-magic', spellward: 'ui.mapsk-dni-magic', hex: 'ui.mapsk-dni-magic'};
+const MAPSK_AFF = {biome: {alpine: ['flying', 'arrow', 'dogfighter', 'mountainClimber', 'swift'], water: ['tide', 'swimmer', 'wave', 'wet', 'crabClaws', 'ink'], reef: ['tide', 'swimmer', 'wave', 'ink', 'poisonBarbs', 'evasive'], beach: ['tide', 'swimmer', 'crabClaws', 'armor', 'wet'], cave: ['darksight', 'illuminate', 'sonar', 'keenSense', 'nocturnal', 'stealth'], tundra: ['frostbite', 'pack', 'iceArrow', 'hibernate', 'guardian'], swamp: ['poison', 'ambush', 'strangle', 'parasite', 'bleed', 'cure'], forest: ['stealth', 'thorns', 'pounce', 'bloomCopy', 'web'],
+    meadow: ['swarm', 'foraging', 'diurnal', 'nursing', 'inspiring', 'bloomCopy'], savanna: ['overwhelm', 'bulldoze', 'pounce', 'carnage', 'swift', 'diurnal'], desert: ['dry', 'fireBolt', 'poison', 'nocturnal', 'pierce'], paledesert: ['dry', 'fireBolt', 'poison', 'nocturnal'], ash: ['fireBolt', 'fireArrow', 'dry', 'rage', 'armor'], forge: ['fireBolt', 'dry', 'armor'], warfield: ['arrow', 'shield', 'guardian', 'armor', 'taunt', 'inspiring'], castle: ['shield', 'guardian', 'armor', 'arrow', 'dynamite'], frostfire: ['iceArrow', 'iceBolt', 'fireBolt', 'dry']},
   field: {wind: ['flying', 'arrow'], heavyWind: ['flying', 'arrow'], crosswind: ['flying', 'arrow'], dark: ['darksight'], misty: ['stealth', 'keenEye'], tide: ['tide', 'swimmer'], permaTide: ['tide', 'swimmer'], highTide: ['tide', 'swimmer'], rapids: ['swimmer'], thunderstorm: ['electricity'], frostbite: ['frostbite'], freezing: ['frostbite']}};
+const MAPSK_WET = ['tide', 'supremeTide', 'wet', 'waterBolt', 'waterBlast', 'waterDart', 'wave', 'ink', 'tsunami', 'crabClaws'], MAPSK_HOT = ['heat', 'fireBolt', 'fireArrow', 'fireDart', 'fireBlast', 'fireball', 'immolation', 'spitfire', 'slashBurn', 'dry'], MAPSK_ICE = ['iceBolt', 'iceArrow', 'iceDart', 'blast', 'brittle', 'brittleHit', 'frostbite', 'hibernate', 'absoluteZero', 'avalanche'], MAPSK_SEA = MAPSK_WET.filter(k=> !/^w(et|aterBolt|aterBlast|aterDart)$/.test(k));
+const MAPSK_CLASH = {ash: [...MAPSK_WET, ...MAPSK_ICE, 'forestry', 'foraging'], forge: [...MAPSK_WET, ...MAPSK_ICE, 'forestry', 'foraging'], desert: [...MAPSK_WET, ...MAPSK_ICE, 'rainmaker'], paledesert: [...MAPSK_WET, ...MAPSK_ICE, 'rainmaker'], savanna: [...MAPSK_WET, ...MAPSK_ICE],
+  tundra: [...MAPSK_HOT, 'bloomCopy', 'sleepPowder', 'poisonPowder', 'paralysisPowder'], alpine: [...MAPSK_SEA, 'illuminate', 'sonar'], cave: ['diurnal', 'dogfighter', 'mountainClimber', 'rainmaker', 'tornado'], water: [...MAPSK_HOT, 'mountainClimber', 'bulldoze', 'mining'], reef: [...MAPSK_HOT, 'mountainClimber', 'bulldoze', 'mining'], beach: [...MAPSK_HOT, 'mountainClimber', 'mining'],
+  swamp: ['dry', 'mountainClimber', ...MAPSK_ICE], forest: [...MAPSK_SEA, 'dry'], meadow: [...MAPSK_SEA, ...MAPSK_ICE, 'darksight', 'sonar'], warfield: MAPSK_SEA, castle: MAPSK_SEA}, MAPSK_KEEP = {msf: MAPSK_SEA, mc: ['tide', 'crabClaws'], m24: ['tide']};
+function mapskClash(top){ const own = mapTableSet(top), fit = mapskAff(top), keep = MAPSK_KEEP[top] || [], n = mapNumberOf(top); return new Set((MAPSK_CLASH[MAP_BIOME_OF[top]] || []).filter(k=> !own.has(k) && !fit.has(k) && !keep.includes(k)).concat(n != null && n <= 40 ? Object.keys(MAPSK_DNI) : [])); }
 let mapskPrem = null;
 function mapskPremiere(defs, ok){
   const first = new Map(), plan = new Map(), keysOf = typeof ux8CardSkillKeys === 'function' ? ux8CardSkillKeys : ui18CardSkillKeys;
@@ -26415,14 +26431,16 @@ function ui19McSkillsHTML(top, ids, defs, ok, mapId, otherIds){
   sugLord.forEach((e, k)=>{ const p = skillDefOf(k) || {label: e.name || k}; if(!T.some(t=> t.key === k)){ let text = ''; try{ text = skillDefOf(k) ? ui19McSkillText({key: k, fx: {[k]: true}}) : ''; }catch(x){}
     put(1, k, `<li class="ui19-sk is-rec" data-ui19-skill="${escapeAttr(k)}" ${tipA(k, p.label, text || e.why || '', e.why && text ? e.why : '')}><span class="ui19-sk-ico" aria-hidden="true">${escapeHtml(SKILL_ICON[k] || e.mark || '•')}</span><span class="ui19-sk-main"><b>${escapeHtml(p.label)}</b></span></li>`); } });
   if(sheetOnly) T.slice(ideaFrom).forEach(t=> { t.idea = true; });
+  const clash = hasMs && typeof mapskClash === 'function' ? mapskClash(top) : new Set();
   T.forEach(t=>{ const dni = dniOf(t.key), u = hasMs ? mapskUnique(t.key) : '', sl = sugLord.has(t.key) ? xp('sug-lord', TX('ui.mapsk-sug-lord'), TX('ui.mapsk-sug-lord')) : '';
     if(dni){ t.cat = 4; t.html = dec(t.html, 'is-dni', xp('dni', TX('ui.mapsk-dni'), TX(dni))); return; }
+    if((t.cat === 5 || t.cat === 5.5) && !t.idea && clash.has(t.key)){ t.cat = 4.5; t.html = dec(t.html, 'is-notsug', xp('notsug', TX('ui.em-not'), TX('ui.em-not-tip'))); return; }
     if(t.cat === 1 && !/^<li class="[^"]*is-sug-new/.test(t.html)) t.html = dec(t.html, 'is-sug-new', '');
     if(u || sl){ t.cat = 7; t.html = dec(t.html, 'is-' + (u || 'lord'), sl); } });
   const aff = hasMs ? mapskAff(top) : new Map(), lab = k=>{ try{ return String(skillDefOf(k).label); }catch(e){ return k; } };
   const lr = k=> hasMs ? mapskLordRank(k) : 0;
   T.sort((a, b)=> (a.cat - b.cat) || (a.cat === 7 ? lr(a.key) - lr(b.key) : 0) || ((aff.get(b.key) || 0) - (aff.get(a.key) || 0)) || (b.own - a.own) || lab(a.key).localeCompare(lab(b.key)));
-  const legend = [['new', TX('ui.uiq2-leg-new')], ['sugnew', TX('ui.fp1-leg-sug-new')], ['add', TX('ui.mapui2-leg-add')], ['rem', TX('ui.mapui2-leg-rem')], ['sugg', TX('ui.uiq2-leg-sugg')], ['carried', TX('ui.uiq2-leg-carried')]].filter(([k])=> !sheetOnly || (k !== 'sugnew' && k !== 'sugg'));
+  const legend = [['new', TX('ui.uiq2-leg-new')], ['sugnew', TX('ui.fp1-leg-sug-new')], ['add', TX('ui.mapui2-leg-add')], ['rem', TX('ui.mapui2-leg-rem')], ['sugg', TX('ui.uiq2-leg-sugg')], ['carried', TX('ui.uiq2-leg-carried')], ...(T.some(t=> t.cat === 4.5) ? [['notsug', TX('ui.em-not')]] : [])].filter(([k])=> !sheetOnly || (k !== 'sugnew' && k !== 'sugg'));
   const mainT = T.filter(t=> !t.idea), ideaT = T.filter(t=> t.idea), tileN = mainT.length;
   return `<section class="pk1-mc-sec ui19-mc-skills" id="ui19McSkills"><h3>${escapeHtml(TX('ui.ui19-mc-skills'))} <small>${flagged.length}</small> <small class="ui35-newn${newN ? ' has-new' : ''}" data-ui35-new="${newN}" title="${escapeAttr(TX('ui.ui35-new-count-tip'))}">${escapeHtml(TX('ui.ui35-new-count', {n: newN}))}</small></h3>${tileN ? `<p class="uiq2-legend">${legend.map(([k, t])=> `<span class="is-${k}">${escapeHtml(t)}</span>`).join('')}</p><ul class="ui19-sk-list">${mainT.map(t=> t.html).join('')}</ul>` : `<p class="panel-sub">${escapeHtml(TX('ui.ui19-mc-none'))}</p>`}${ideaT.length ? `<details class="ui19-ideas" id="ui19McIdeas"><summary>${escapeHtml(TX('ui.skalign1-ideas', {n: ideaT.length}))}</summary><ul class="ui19-sk-list">${ideaT.map(t=> t.html).join('')}</ul></details>` : ''}${typeof mapui2BarHTML === 'function' ? mapui2BarHTML(mapId || top) : ''}${typeof ms1SwapsHTML === 'function' ? ms1SwapsHTML(mapId || top, defs) : ''}</section>`;
 }
@@ -44244,7 +44262,7 @@ function renderSim(){
       <progress id="ptProgress" value="0" max="1" hidden></progress>
       <div id="ptResultsPanel" hidden>
         <div class="run-row" style="margin-top:4px;">
-          <label>Type filter: <select id="ptFilterType"><option value="">All types</option>${Object.keys(ARCHETYPE_ICON).sort().map(a=>`<option value="${a}">${ARCHETYPE_ICON[a]||'🌰'} ${a}</option>`).join('')}</select></label>
+          <label>Type filter: <select id="ptFilterType"><option value="">All types</option>${cardTypeNames().map(a=>`<option value="${a}">${ARCHETYPE_ICON[a]||'🌰'} ${a}</option>`).join('')}</select></label>
           <label>Availability: <select id="ptFilterLock"><option value="">All cards</option><option value="locked">Locked only</option><option value="unlocked">Unlocked only</option></select></label>
         </div>
         <p class="hint-text">Effective Score color scale: pink below 25, green at 25, trending red toward 100, trending black toward 999. Click a column header to sort.</p>
@@ -48459,7 +48477,8 @@ function schedulePackReveals(){
     if(!pl1PackSession) pl1PackSession = []; pl1PackSession.push({pack: first.pack, opened: same.map(b=> b.o)});
     const prior = !rest.length && pl1PackSession.length > 1 ? pl1PackSession.slice(0, -1) : null;
     const open = ()=>{ { const ov = document.getElementById('packOpenOverlay'); if(ov && !ov.hidden){ setTimeout(open, 300); return; } } try{ SoundKit.tapeRip && SoundKit.tapeRip(); }catch(e){}
-      try{ openPackAnimation(first.pack, same.map(b=> b.o), {bundle: same.length > 1 ? same.length : 0, oneByOne:true, moreAfter: rest.length, priorOpened: prior,
+      try{ openPackAnimation(first.pack, same.map(b=> b.o), {bundle: same.length > 1 ? same.length : 0, oneByOne:true, moreAfter: rest.length, priorOpened: prior, earlier: pl1PackSession.slice(0, -1),
+        takeRest: ()=>{ const g = []; packRevealQueue.splice(0).forEach(b=>{ const x = g.find(y=> y.pack.id === b.pack.id); if(x) x.opened.push(b.o); else g.push({pack: b.pack, opened: [b.o]}); }); return g; },
         onClose: ()=>{ packRevealInFlight = false; if(!packRevealQueue.length) pl1PackSession = null; schedulePackReveals(); if(!packRevealQueue.length) setTimeout(()=>{ try{ maybeOfferDeckSwap(); }catch(e){} }, 400); }}); }
       catch(e){ packRevealInFlight = false; console.error('[Bramblewood] pack reveal', e); schedulePackReveals(); } };
     floatRewardPackUp(open); };
@@ -48903,6 +48922,21 @@ function buyPack(packId, btnEl, qty, opts){
 function ui17BuyAgainState(){ return ensureGroup("pack").then(()=> ui17BuyAgainState.apply(this, arguments)); }
 function ui17BuyAgainHTML(){ return ensureGroup("pack").then(()=> ui17BuyAgainHTML.apply(this, arguments)); }
 let ui25PackCards = 0;
+const HOLD_MS = 650;
+function holdToDo(btn, done){
+  let t0 = 0, raf = 0;
+  const set = p=> btn.style.setProperty('--hold', p), off = ()=>{ t0 = 0; cancelAnimationFrame(raf); btn.classList.remove('is-holding'); };
+  const frame = ()=>{ const p = Math.min(1, (performance.now() - t0) / HOLD_MS); set(p); if(p < 1) raf = requestAnimationFrame(frame); else { off(); done(); } };
+  const start = ()=>{ if(t0) return; t0 = performance.now(); btn.classList.add('is-holding'); raf = requestAnimationFrame(frame); };
+  const end = ()=>{ if(!t0) return; off(); set(0); denyShake(btn); };
+  let pressed = 0;
+  btn.addEventListener('pointerdown', e=>{ if(e.button) return; pressed = 1; try{ btn.setPointerCapture(e.pointerId); }catch(_){} start(); });
+  btn.addEventListener('pointerup', end); btn.addEventListener('pointercancel', end); btn.addEventListener('contextmenu', e=> e.preventDefault());
+  btn.addEventListener('keydown', e=>{ if(e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); if(e.repeat) return; start();
+    const eat = x=>{ if(x.key !== e.key) return; x.preventDefault(); if(x.type === 'keyup'){ removeEventListener('keydown', eat, true); removeEventListener('keyup', eat, true); end(); } }; addEventListener('keydown', eat, true); addEventListener('keyup', eat, true); });
+  btn.addEventListener('blur', end);
+  btn.addEventListener('click', ()=>{ if(!pressed) done(); pressed = 0; });
+}
 function openPackAnimation(){ return ensureGroup("pack").then(()=> openPackAnimation.apply(this, arguments)); }
 function netErrorHTML(what, retryName, retryFn){
   if(!netErrorHTML.retry){

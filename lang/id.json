@@ -7518,6 +7518,18 @@
  "as it comes onto the field: played, mustered, hatched from an egg or summoned as a leader; not a unit an ability spawns or revives": "saat ia tiba di arena: dimainkan, dikerahkan, menetas dari telur, atau dipanggil sebagai pemimpin; bukan unit yang dimunculkan atau dihidupkan kemampuan",
  "{by} makes the other side muster {name}.": "{by} membuat pihak lain mengerahkan {name}.",
  "Armor": "Zirah",
+ "hold": "tahan",
+ "Hold to skip the other packs and see every card.": "Tahan untuk melewati paket lain dan melihat semua kartu.",
+ "{n} to go": "sisa {n}",
+ "+{n} Attack for every ally with {skill}.": "+{n} Serangan untuk setiap sekutu yang punya {skill}.",
+ "Allies of a Type": "Sekutu dari satu Tipe",
+ "New on this map": "Baru di peta ini",
+ "Suggested carry": "Disarankan dibawa",
+ "Not suggested": "Tidak disarankan",
+ "Not unlocked here yet": "Belum terbuka di sini",
+ "Only skills unlocked on": "Hanya keahlian yang terbuka di",
+ "The skill lists show this map's new skills and the ones carried from earlier maps. Off: every skill.": "Daftar menampilkan keahlian baru peta ini dan dari peta sebelumnya. Mati: semua keahlian.",
+ "A card here carries this skill, but it does not belong on this map.": "Ada kartu di sini dengan keahlian ini, tetapi tidak cocok untuk peta ini.",
  "Parts: +N Health, Thorns N, Regen N, Bolt N, +N Shield, Armor N. Several add up (Armor: 2 at most).": "Bagian: +N Nyawa, Duri N, Regen N, Baut N, +N Perisai, Zirah N. Bisa dijumlahkan (Zirah maksimal 2).",
  "Your bramble gets the parts named on it for the rest of the fight, even after this unit dies: +Health, Thorns, Regen, Bolt, Shield or Armor. Several add up (Armor: 2 at most).": "Semakmu mendapat bagian yang tertulis di kartu sampai pertarungan usai, meski unit ini mati: +Nyawa, Duri, Regen, Bolt, Perisai, atau Zirah. Beberapa bertambah (Zirah maksimal 2)."
 }

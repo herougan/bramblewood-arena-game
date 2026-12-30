@@ -852,7 +852,7 @@
     "n": 2
    },
    "ability": null,
-   "about": "v = the types counted (none: any shared type); n = Attack per ally; species = a brood token's Swarm parameter."
+   "about": "v = the types counted (none: any shared type), or a skill as 'skill:<key>' (Swarm (Tide), EDITMAP1): the allies that have it; n = Attack per ally; species = a brood token's Swarm parameter."
   },
   "defiance": {
    "params": {
