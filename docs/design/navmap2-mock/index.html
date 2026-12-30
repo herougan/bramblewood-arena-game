@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NAVMAP2 mock: the village is the main menu</title>
+<!-- 2026-12-30 (NAVMAP2, owner A6): a mock-up, not game code. ?open=board shows the Notice Board opened. Art: art/village, art/areas, art/cards. -->
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<style>
+:root{--paper:#f5ecd2;--ink:#2f2013;--line:#cdb98a;--gold:#e8c15c;--accent:#8a4f1d}
+*{box-sizing:border-box;margin:0}body{height:100vh;overflow:hidden;background:#2b1d12;color:var(--ink);font:600 15px/1.35 'Nunito',system-ui,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}h1,h2,b,.lb{font-family:'Baloo 2',system-ui,sans-serif}
+#stage{position:absolute;inset:0;overflow:hidden}#world{position:absolute;image-rendering:pixelated}
+#world img{position:absolute;left:0;top:0;width:100%;height:100%}
+.bld{position:absolute;padding:0}.bld i{position:absolute;inset:0;background-repeat:no-repeat;image-rendering:pixelated;filter:drop-shadow(0 6px 4px rgba(0,0,0,.35))}
+.bld .lb{position:absolute;left:50%;top:calc(100% - 8px);transform:translateX(-50%);display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:99px;background:var(--paper);box-shadow:0 2px 6px rgba(0,0,0,.45);font-weight:800;font-size:15px;white-space:nowrap}
+.bld em{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:#b3341f;color:#fff;font:800 13px/20px 'Baloo 2'}
+.bld.main .lb{background:var(--gold)}
+.stop{position:absolute;width:64px;height:64px;border-radius:50%;border:4px solid var(--gold);background:#2f2013 center/cover;box-shadow:0 0 0 5px rgba(232,193,92,.3),0 0 22px rgba(232,193,92,.6)}
+.stop .lb{position:absolute;left:50%;top:66px;transform:translateX(-50%);padding:1px 10px;border-radius:99px;background:var(--gold);font-weight:800;font-size:13px;white-space:nowrap}
+#ctl{position:absolute;right:10px;top:6px;display:flex;gap:8px;z-index:5}#ctl span,#home{display:grid;place-items:center;height:40px;min-width:40px;padding:0 10px;border-radius:99px;background:var(--paper);box-shadow:0 3px 10px rgba(0,0,0,.3);font:800 14px 'Baloo 2'}
+#dock{position:absolute;z-index:6;background:var(--paper);border-radius:18px;box-shadow:0 -6px 24px rgba(0,0,0,.35);padding:12px;display:flex;gap:12px;align-items:center}
+#dock img{width:56px;height:56px;border-radius:12px;object-fit:cover}#dock p{font-size:13px;opacity:.8}#dock b{font-size:18px;line-height:1.15;display:block}
+#fight{height:52px;padding:0 22px;border-radius:14px;background:var(--gold);box-shadow:0 4px 0 #b88a25;font:800 18px 'Baloo 2';white-space:nowrap;margin-left:auto}
+#nav{position:absolute;z-index:7;background:var(--paper);display:flex}#nav button{font:700 13px/1.1 'Baloo 2';display:flex;align-items:center;gap:12px;position:relative}
+#nav button span{font-size:20px}#nav .on{color:var(--accent)}#nav em{font-style:normal;background:#b3341f;color:#fff;border-radius:99px;padding:0 6px;font:800 12px/18px 'Baloo 2'}
+#sheet{display:none;position:absolute;z-index:9;background:var(--paper);border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,.6);padding:14px 14px 18px}
+#dim{display:none;position:absolute;inset:0;z-index:8;background:rgba(15,10,5,.55)}.open #sheet,.open #dim{display:block}
+#sheet header{display:flex;align-items:center;gap:12px;margin-bottom:10px}#sheet header img{width:64px;height:64px;image-rendering:pixelated}#sheet h2{font-size:22px;line-height:1.1}
+.row{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;min-height:68px;padding:6px 10px 6px 6px;border-top:1px solid var(--line)}
+.row img{width:56px;height:56px;border-radius:10px;object-fit:cover;image-rendering:pixelated}.row b{font-size:17px;display:block;line-height:1.2}.row small{font-size:13px;opacity:.8}
+.row em{font-style:normal;padding:2px 10px;border-radius:99px;font:800 13px/20px 'Baloo 2';background:#e6d8b0}.row em.r{background:#b3341f;color:#fff}
+@media(max-width:899px){#nav{left:0;right:0;bottom:0;height:56px}#nav button{flex:1;flex-direction:column;justify-content:center;gap:2px}#nav .wide{display:none}#nav em{position:absolute;right:16px;top:4px}
+ #dock{left:8px;right:8px;bottom:64px}#home{position:absolute;left:10px;top:6px;z-index:5;font-size:20px}#sheet{left:8px;right:8px;bottom:64px}}
+@media(min-width:900px){#stage{left:224px}#nav{left:0;top:0;bottom:0;width:224px;flex-direction:column;gap:4px;padding:64px 8px 8px}#nav button{height:52px;padding:0 18px;border-radius:12px;font-size:16px;gap:14px}#nav .on{background:#e6d8b0}#nav em{margin-left:auto}#nav .foot{margin-top:auto}
+ #home{position:absolute;left:12px;top:10px;z-index:8;background:none;box-shadow:none;font:400 21px 'MedievalSharp'}#dock{right:16px;bottom:16px;width:420px}#sheet{left:calc(224px + 50% - 112px);transform:translateX(-50%);top:110px;width:520px}.bld .lb{font-size:17px;height:36px;padding:0 16px}}
+</style></head><body>
+<div id="stage"><div id="world"><img src="../../../art/village/scene.webp" alt=""></div></div>
+<div id="home"></div><div id="ctl"><span>🚐</span><span>👤</span></div>
+<div id="dock"><img src="../../../art/cards/bear-cub.png" alt=""><div><p>Map 12 · 4 of 8</p><b>Bear Wallow</b></div><button id="fight">Fight ⚔️ 7⚡</button></div>
+<nav id="nav"></nav><div id="dim"></div><section id="sheet"></section>
+<script>
+const wide = innerWidth >= 900, A = '../../../art/', N = [['🏡','Village',0,'on'],['🗺️','Road'],['📌','Notice Board',3],['⛺','Camp'],['🛒','Market'],['🏟️','Arena',0,'wide'],['📖','Library',0,'wide'],['🍺','Tavern',0,'wide'],['👤','Profile',0,'wide foot'],['⚙️','Settings',0,'wide']];
+document.getElementById('nav').innerHTML = N.map(([i, n, c, k])=> `<button class="${k || ''}"><span>${i}</span>${wide ? n : n.replace('Notice Board', 'Notices')}${c ? `<em>${c}</em>` : ''}</button>`).join('');
+document.getElementById('home').textContent = wide ? 'Bramblewood' : '🌰';
+// the scene is 1600 x 900; [name, sprite, x, y, width] in scene px. b: a cut-out of buildings.webp [x, y, w, h]; else a sprite of art/areas
+const S = wide ? .955 : .87, W = document.getElementById('world'), ox = wide ? -130 : 195 - 850 * S, oy = 0;
+W.style.cssText = `width:${1600 * S}px;height:${900 * S}px;left:${ox}px;top:${oy}px`;
+const P = wide ? [['Library',{b:[755,265,182,258]},755,262,196],['Tavern',{b:[1072,365,160,170]},1072,362,166],['Market',{b:[645,575,125,130]},600,560,150],['Camp',{b:[445,635,112,115]},395,585,140],['Notice Board','daily',800,540,130,3],['Arena','arena',1000,500,200]]
+ : [['Library',{b:[755,265,182,258]},735,215,175],['Tavern',{b:[1072,365,160,170]},930,370,140],['Market',{b:[645,575,125,130]},632,585,130],['Camp',{b:[445,635,112,115]},640,415,115],['Notice Board','daily',790,590,120,3],['Arena','arena',925,610,150]];
+W.innerHTML += P.map(([n, s, x, y, w, c])=>{ const b = s.b, h = b ? w * b[3] / b[2] : w, k = b ? w / b[2] * S : 1;
+  return `<button class="bld" style="left:${x * S}px;top:${y * S}px;width:${w * S}px;height:${h * S}px"><i style="${b ? `background:url(${A}village/buildings.webp) ${-b[0] * k}px ${-b[1] * k}px / ${1600 * k}px ${900 * k}px` : `background:url(${A}areas/${s}.png) center / contain no-repeat`}"></i><span class="lb">${n}${c ? `<em>${c}</em>` : ''}</span></button>`; }).join('')
+  + `<button class="stop" style="left:${(wide ? 1215 : 985) * S}px;top:${(wide ? 300 : 235) * S}px;background-image:url(${A}cards/bear-cub.png)"><span class="lb">${wide ? 'The road · Bear Wallow' : 'The road'}</span></button>`;
+document.getElementById('sheet').innerHTML = `<header><img src="${A}areas/daily.png" alt=""><div><h2>Notice Board</h2><span>What is on today</span></div></header>` + [['areas/tiles/daily.png','Notices','Three small jobs a day','3 to claim',1],['areas/tiles/gate.png','Quests','Errands for people you met','2 open'],['areas/tiles/raid.png','Raid','A shared boss for the week','91% left'],['areas/tiles/dungeon.png','Dungeons','Alone or with friends, 2 keys','2 🗝️'],['areas/tiles/smith.png','Trail Mix Trek','The monthly road of rewards','Stop 12']].map(([i, t, d, e, r])=> `<button class="row"><img src="${A}${i}" alt=""><span><b>${t}</b><small>${d}</small></span><em class="${r ? 'r' : ''}">${e}</em></button>`).join('');
+if(/open=board/.test(location.search)) document.body.classList.add('open');
+</script></body></html>
