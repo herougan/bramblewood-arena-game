@@ -14,6 +14,9 @@
 - **Fixed:** opening the map no longer makes it jump for 0.2 s (the page-in animation moved the full-screen map).
 - **Design, not built:** the main menu inside the map (`docs/design/navmap2-2026-12-30.md`, a mock-up of the village; decision NAVMAP2-1).
 - **Code:** `mapGate*`, `mapPaid*`, `mapStageClass` in `arena_app.js`; `fxg-paid` in `bramblewood-fx-g.js`. Gone: `conquestAutoAdvanceTo`, FX.E's `nextMapUnlocked`, the map's Tier 2 row, each page's own bar width. Test: `tests/navmap2-2026-12-30.js`.
+## 2026-12-30 Package VILLAGEART1 - the village kit (owner 17:42: seams, cut-off pictures, colours)
+- Two ground pictures (wide 512x288, tall 384x688), 62 cut-out pieces (six places as plot, simple and grown; port, lighthouse, gate, well, stone circle and the rest), one 48-colour palette with the bars' creams and browns. Not wired into the game yet (`art/village/kit/README.md`).
+
 ## 2026-12-30 Package ART33 batch 1 - new PixelLab floors, backgrounds and the River Dolphin (owner item 25)
 - **Battle floors (top-down, wide):** Bramblewood Outskirts, Thistlewood, Pebble Beach, Gannet Cliffs, Caves & Alcoves, Savanna Reaches (Maps 0, 1, 2, 5, 9, 17).
 - **Backgrounds around the board:** new eye-level pictures for the same six maps.
