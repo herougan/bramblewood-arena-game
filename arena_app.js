@@ -8818,6 +8818,10 @@ function fxAtLeast(l){ return FX_ORDER.indexOf(fxLevel()) >= FX_ORDER.indexOf(l)
 // bramblewood-fx-e.js and #atmoCanvas) cost the most on a phone (both hidden: 932 -> 516 ms/s at CPU 4x). They draw at 20 fps under 768 px wide and at
 // Effects Low / Medium, 30 fps only on a wide screen at High, and stand still while a panel covers the map. Returns the minimum gap between draws in ms.
 // 2026-12-15 (package LAG1): innerWidth is read at most every 250 ms (it flushes layout; the map and mote loops ask on every frame: 0.5-1.2 s of a 3 s window at 4x); the Effects level is read every time
+// 2026-12-31 (package LAG5): the ambient canvases (the motes, the map's air) draw together in one frame, when the next picture is due. Each on its own clock made the browser put the page together twice as often.
+let drawSoonQ = null;
+function bwDrawSoon(fn){ if(drawSoonQ){ drawSoonQ.add(fn); return; } drawSoonQ = new Set([fn]);
+  setTimeout(()=> requestAnimationFrame(t=>{ const q = drawSoonQ; drawSoonQ = null; q.forEach(f=>{ try{ f(t); }catch(e){} }); }), mapCanvasGap() - 14); }
 let mapGapAt = -1e9, mapGapW = 1366;
 function mapCanvasGap(){ const n = performance.now(); if(n - mapGapAt > 250){ mapGapAt = n; try{ mapGapW = innerWidth; }catch(e){} } try{ return (mapGapW < 768 || FX_ORDER.indexOf(fxLevelShown()) < 3) ? 48 : 32; }catch(e){ return 32; } }
 let mapCoverAt = 0, mapCoverV = false;
@@ -44444,7 +44448,7 @@ function fitTopRowControls(){
       more.addEventListener('click', trcMenuOpen);
       const sw = row.querySelector('.settings-wrap'); if(sw && sw.nextSibling) row.insertBefore(more, sw.nextSibling); else row.appendChild(more); }
     row.classList.remove('is-compact', 'is-menu'); play.classList.remove('trc-wrap');
-    const vw = document.documentElement.clientWidth || window.innerWidth;
+    const vw = fitTopRowControls._vw || (fitTopRowControls._vw = document.documentElement.clientWidth || window.innerWidth); // 2026-12-31 (LAG5): kept until the window changes size; asking made the browser lay the freshly rebuilt match out once more (30 ms of a redraw at 4x)
     // 2026-11-12 (package PERF3): the fit is three forced layouts with every child's flex rewritten, and every round redraws this row. The answer only changes with the
     // viewport width, the row's text (castle health, deck count, button labels) and the font, so the last answer for the same three is re-applied without measuring.
     const sig = vw + '|' + row.children.length + '|' + play.children.length + '|' + play.textContent + '|' + row.className + '|' + (document.fonts && document.fonts.status), memo = fitTopRowControls._memo;
@@ -44464,7 +44468,7 @@ function fitTopRowControls(){
     done();
   }catch(e){}
 }
-window.addEventListener('resize', ()=>{ clearTimeout(fitTopRowControls._t); fitTopRowControls._t = setTimeout(fitTopRowControls, 80); });
+window.addEventListener('resize', ()=>{ fitTopRowControls._vw = 0; clearTimeout(fitTopRowControls._t); fitTopRowControls._t = setTimeout(fitTopRowControls, 80); });
 // TOP_ROW_FIT:END
 const BOARD_ROW_IDS = ['resEnemy2', 'resEnemy1', 'rowEnemy', 'rowMine', 'resMine1', 'resMine2']; // 2026-10-23 (package UI4): the battlefield's card rows
 // 2026-10-31 (package UI10, owner EE4): the Mini board size (cards at half width, pips and labels at 80%) is off; flip BOARD_MINI_FLAG, or set localStorage
@@ -48803,10 +48807,13 @@ function drawFlipNewHandCards(m, strip){
 function drawFlipVfx(cards, deck, baseDelay){
   if(!fxAtLeast('med')) return;
   const d = deck.getBoundingClientRect(), rects = cards.map(el=> el.getBoundingClientRect()); // 2026-12-16 (PERF2, B2): every rect is read before the first card is moved (a read after each card's write forced a layout per card at the start of a fight)
-  cards.forEach((el, i)=>{
-    const r = rects[i]; if(!r.width) return;
+  // 2026-12-31 (LAG5): and every card gets its back, then GSAP reads every card's transform, before the first tween writes
+  const backs = cards.map((el, i)=>{ if(!rects[i].width) return null;
     // 2026-10-16 (user: "Card backings -> 4 types…"): the drawn card shows its own kind's back as it flips over
     const back = document.createElement('div'); back.className = 'draw-back ' + cardBackClass(el.getAttribute('data-defid') || (el.querySelector('[data-defid]')||{getAttribute:()=>null}).getAttribute('data-defid')); back.setAttribute('aria-hidden','true'); el.appendChild(back);
+    return back; });
+  cards.forEach(el=>{ try{ gsap.getProperty(el, 'x'); }catch(e){} });
+  cards.forEach((el, i)=>{ const back = backs[i], r = rects[i]; if(!back) return;
     const delay = (baseDelay||0) + i*0.09;
     gsap.timeline({delay, onComplete:()=>{ back.remove(); }})
       .fromTo(el, {x:(d.left + d.width/2) - (r.left + r.width/2), y:(d.top + d.height/2) - (r.top + r.height/2), scaleX:1, scale:.8, rotation:-6},
@@ -72434,7 +72441,7 @@ function loadAtmosphere(){ try{ return localStorage.getItem(ATMO_KEY) || 'live';
 function timeOfDay(d){ const h = (d || new Date()).getHours(); return h>=5 && h<8 ? 'dawn' : h>=8 && h<17 ? 'day' : h>=17 && h<20 ? 'dusk' : 'night'; }
 function currentTimeOfDay(){ return document.body && document.body.dataset.tod || timeOfDay(); }
 let liveClockTimer = null;
-let atmoRaf = null, atmoWait = 0;
+let atmoWait = 0;
 function setAtmosphere(id){
   if(!ATMOSPHERES.some(a=> a.id===id)) id = 'off';
   try{ localStorage.setItem(ATMO_KEY, id); }catch(e){}
@@ -72449,7 +72456,7 @@ function setAtmosphere(id){
   const fx = id==='live' ? ({dawn:'golden', day:'off', dusk:'golden', night:'moonlit'})[document.body.dataset.tod] : id;
   let tint = document.getElementById('atmoTint'); if(!tint){ tint = document.createElement('div'); tint.id = 'atmoTint'; document.body.appendChild(tint); }
   let cv = document.getElementById('atmoCanvas'); if(!cv){ cv = document.createElement('canvas'); cv.id = 'atmoCanvas'; document.body.appendChild(cv); }
-  if(atmoRaf){ cancelAnimationFrame(atmoRaf); atmoRaf = null; } clearTimeout(atmoWait);
+  clearTimeout(atmoWait);
   const ctx = cv.getContext('2d'); ctx.clearRect(0,0,cv.width,cv.height);
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(fx==='off' || reduce){ cv.hidden = true; return; }
@@ -72475,10 +72482,11 @@ function setAtmosphere(id){
   let paused = false;
   // 2026-12-15 (package LAG2): a list screen (deck, Codex / Forge, Shop, Nest, Profile) draws no motes and wakes four times a second instead of every frame; Home and the maps keep the look
   // 2026-12-31 (package LAG4): so do a fight, a covered map, Low effects and a hidden tab, on a timer that asks for no frame; and a drawing screen asks for a frame when the next picture is due, not 60 times a second
+  const run = cv._run = {}; // a newer look ends this one's loop
   const nap = ()=>{ atmoWait = setTimeout(()=> frame(performance.now()), 250); };
   const LIST_TABS = {deck:1, codex:1, shop:1, nest:1, profile:1};
   const frame = t=>{
-    if(document.body.dataset.atmo !== id) return;
+    if(document.body.dataset.atmo !== id || cv._run !== run) return;
     if(LIST_TABS[document.body.dataset.tab]){ if(!cv._listCleared){ ctx.clearRect(0,0,VW,VH); cv._listCleared = true; } return nap(); } cv._listCleared = false;
     const inFight = typeof matchState !== 'undefined' && matchState && !matchState.over;
     if(inFight){ if(!paused){ ctx.clearRect(0,0,VW,VH); paused = true; document.body.classList.add('in-fight'); } return nap(); }
@@ -72486,7 +72494,7 @@ function setAtmosphere(id){
     if(!fxAtLeast('med')){ if(!cv._fxCleared){ ctx.clearRect(0,0,VW,VH); cv._fxCleared = true; } return nap(); } cv._fxCleared = false;
     if(document.hidden) return nap();
     if(document.body.dataset.tab === 'play' && mapCovered()){ if(!cv._coverCleared){ ctx.clearRect(0,0,VW,VH); cv._coverCleared = true; } return nap(); } cv._coverCleared = false; // 2026-12-05 (PERF1205d): nothing drawn under a panel on the map
-    atmoWait = setTimeout(()=>{ atmoRaf = requestAnimationFrame(frame); }, mapCanvasGap() - 14);
+    bwDrawSoon(frame);
     ctx.clearRect(0,0,VW,VH);
     ps.forEach((q,i)=>{
       if(fx==='rain'){ q.y += 28*q.v; q.x -= 4*q.v; if(q.y > VH){ q.y = -20; q.x = rnd()*VW + 60; }
@@ -72499,7 +72507,7 @@ function setAtmosphere(id){
         const r = q.s*4; ctx.globalAlpha = Math.max(0, a); ctx.drawImage(moteImg, q.x - r, q.y - r, r*2, r*2); ctx.globalAlpha = 1; }
     });
   };
-  atmoRaf = requestAnimationFrame(frame);
+  bwDrawSoon(frame);
 }
 try{ if(loadAtmosphere()!=='off') setTimeout(()=> setAtmosphere(loadAtmosphere()), 400); }catch(e){}
 // Admin/testing: ?tod=night (or dawn/day/dusk) previews a phase without waiting for the clock.

@@ -27,8 +27,11 @@ ok(!/requestAnimationFrame\(tick\)/.test(G) && /gsap\.ticker\.add\(tick\)/.test(
   ok(ticks.size === 0, 'snap guard: asleep after loading'); win.snapGuardWake(); win.snapGuardWake(); ok(ticks.size === 1, 'a render wakes it, once'); now = 1000; ticks.forEach(f=> f()); ok(ticks.size === 1, 'awake a second later'); now = 2600; ticks.forEach(f=> f()); ok(ticks.size === 0, 'asleep 2.5 s after the last render'); win.snapGuardWake(); ok(ticks.size === 1, 'and awake again');
   S.matchState = null; ticks.forEach(f=> f()); ok(ticks.size === 0, 'no match: it lets go'); }
 const at = A.indexOf('function setAtmosphere('), F = A.slice(A.indexOf('const frame = t=>{', at), A.indexOf("try{ if(loadAtmosphere()!=='off')", at));
-ok((F.match(/requestAnimationFrame\(frame\)/g) || []).length === 2 && (F.match(/return nap\(\);/g) || []).length === 5 && /setTimeout\(\(\)=>\{ atmoRaf = requestAnimationFrame\(frame\); \}, mapCanvasGap\(\) - 14\)/.test(F), 'motes: a fight, a list screen, a covered map, Low effects and a hidden tab nap on a timer');
-ok(/ambRaf = setTimeout\(\(\)=> requestAnimationFrame\(ambLoop\)/.test(rd('bramblewood-fx-e.js')), 'the map\'s air: a frame when the next picture is due');
+ok((F.match(/bwDrawSoon\(frame\);/g) || []).length === 2 && !/requestAnimationFrame/.test(F) && (F.match(/return nap\(\);/g) || []).length === 5, 'motes: a fight, a list screen, a covered map, Low effects and a hidden tab nap on a timer');
+ok(/bwDrawSoon\(ambLoop\)/.test(rd('bramblewood-fx-e.js')), 'the map\'s air draws in the same frame as the motes');
+{ let frames = [], timers = []; const g = new Function('setTimeout', 'requestAnimationFrame', 'mapCanvasGap', A.slice(A.indexOf('let drawSoonQ = null;'), A.indexOf('let mapGapAt = ')) + '; return bwDrawSoon;')((f, ms)=> timers.push([f, ms]), f=> frames.push(f), ()=> 48);
+  let a = 0, b = 0; const fa = ()=>{ a++; g(fa); }, fb = ()=>{ b++; g(fb); }; g(fa); g(fb); for(let k = 0; k < 5; k++){ timers.splice(0).forEach(x=> x[0]()); frames.splice(0).forEach(f=> f(0)); }
+  ok(a === 5 && b === 5 && timers.length === 1 && timers[0][1] === 34, 'two canvases, five pictures: five frames, not ten'); }
 
 // 4. an emoji pip's offset comes from the sheet's table
 { const f = new Function('EMOJI_ATLAS', 'document', A.slice(A.indexOf('const VIS3_PIP_OFF = new Map();'), A.indexOf('function vis3CentrePips')) + '; return vis3PipOffset;')({fluent: {off: {'1f422': [0.01, -0.08], '1f30a': [0, -0.008]}}}, {createElement(){ throw new Error('no canvas'); }});

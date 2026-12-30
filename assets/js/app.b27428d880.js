@@ -3013,7 +3013,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'dccc56f3804a', BUILD_CARD_HASH = '5115df05c904fe28ddf75e17797591f9beb5e8d01e1884921a5038820bea31ba';
+const BUILD_ID = '8e60921723b9', BUILD_CARD_HASH = '5115df05c904fe28ddf75e17797591f9beb5e8d01e1884921a5038820bea31ba';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -6073,6 +6073,9 @@ function fxLevelShown(){ try{ if(matchState && matchState.finishing) return 'non
 function fxLevel(){ return ui27Away() ? 'none' : fxLevelShown(); }
 function fxExplicit(){ try{ return FX_ORDER.includes(localStorage.getItem(FX_KEY)); }catch(e){ return false; } }
 function fxAtLeast(l){ return FX_ORDER.indexOf(fxLevel()) >= FX_ORDER.indexOf(l); }
+let drawSoonQ = null;
+function bwDrawSoon(fn){ if(drawSoonQ){ drawSoonQ.add(fn); return; } drawSoonQ = new Set([fn]);
+  setTimeout(()=> requestAnimationFrame(t=>{ const q = drawSoonQ; drawSoonQ = null; q.forEach(f=>{ try{ f(t); }catch(e){} }); }), mapCanvasGap() - 14); }
 let mapGapAt = -1e9, mapGapW = 1366;
 function mapCanvasGap(){ const n = performance.now(); if(n - mapGapAt > 250){ mapGapAt = n; try{ mapGapW = innerWidth; }catch(e){} } try{ return (mapGapW < 768 || FX_ORDER.indexOf(fxLevelShown()) < 3) ? 48 : 32; }catch(e){ return 32; } }
 let mapCoverAt = 0, mapCoverV = false;
@@ -30482,7 +30485,7 @@ function fitTopRowControls(){
       more.addEventListener('click', trcMenuOpen);
       const sw = row.querySelector('.settings-wrap'); if(sw && sw.nextSibling) row.insertBefore(more, sw.nextSibling); else row.appendChild(more); }
     row.classList.remove('is-compact', 'is-menu'); play.classList.remove('trc-wrap');
-    const vw = document.documentElement.clientWidth || window.innerWidth;
+    const vw = fitTopRowControls._vw || (fitTopRowControls._vw = document.documentElement.clientWidth || window.innerWidth);
     const sig = vw + '|' + row.children.length + '|' + play.children.length + '|' + play.textContent + '|' + row.className + '|' + (document.fonts && document.fonts.status), memo = fitTopRowControls._memo;
     if(memo && memo.sig === sig && document.fonts && document.fonts.status === 'loaded'){ memo.cls.forEach(c=> c[0] === 'r' ? row.classList.add(c[1]) : play.classList.add(c[1])); return; }
     const done = ()=>{ fitTopRowControls._memo = {sig, cls: [...row.classList].filter(c=> c === 'is-compact' || c === 'is-menu').map(c=> ['r', c]).concat(play.classList.contains('trc-wrap') ? [['p', 'trc-wrap']] : [])}; };
@@ -30499,7 +30502,7 @@ function fitTopRowControls(){
     done();
   }catch(e){}
 }
-window.addEventListener('resize', ()=>{ clearTimeout(fitTopRowControls._t); fitTopRowControls._t = setTimeout(fitTopRowControls, 80); });
+window.addEventListener('resize', ()=>{ fitTopRowControls._vw = 0; clearTimeout(fitTopRowControls._t); fitTopRowControls._t = setTimeout(fitTopRowControls, 80); });
 const BOARD_ROW_IDS = ['resEnemy2', 'resEnemy1', 'rowEnemy', 'rowMine', 'resMine1', 'resMine2'];
 const BOARD_MINI_FLAG = false;
 function boardMiniOn(){ if(BOARD_MINI_FLAG) return true; try{ return localStorage.getItem('bramblewood_board_mini_v1') === '1'; }catch(e){ return false; } }
@@ -33189,9 +33192,11 @@ function drawFlipNewHandCards(m, strip){
 function drawFlipVfx(cards, deck, baseDelay){
   if(!fxAtLeast('med')) return;
   const d = deck.getBoundingClientRect(), rects = cards.map(el=> el.getBoundingClientRect());
-  cards.forEach((el, i)=>{
-    const r = rects[i]; if(!r.width) return;
+  const backs = cards.map((el, i)=>{ if(!rects[i].width) return null;
     const back = document.createElement('div'); back.className = 'draw-back ' + cardBackClass(el.getAttribute('data-defid') || (el.querySelector('[data-defid]')||{getAttribute:()=>null}).getAttribute('data-defid')); back.setAttribute('aria-hidden','true'); el.appendChild(back);
+    return back; });
+  cards.forEach(el=>{ try{ gsap.getProperty(el, 'x'); }catch(e){} });
+  cards.forEach((el, i)=>{ const back = backs[i], r = rects[i]; if(!back) return;
     const delay = (baseDelay||0) + i*0.09;
     gsap.timeline({delay, onComplete:()=>{ back.remove(); }})
       .fromTo(el, {x:(d.left + d.width/2) - (r.left + r.width/2), y:(d.top + d.height/2) - (r.top + r.height/2), scaleX:1, scale:.8, rotation:-6},
@@ -51039,7 +51044,7 @@ function loadAtmosphere(){ try{ return localStorage.getItem(ATMO_KEY) || 'live';
 function timeOfDay(d){ const h = (d || new Date()).getHours(); return h>=5 && h<8 ? 'dawn' : h>=8 && h<17 ? 'day' : h>=17 && h<20 ? 'dusk' : 'night'; }
 function currentTimeOfDay(){ return document.body && document.body.dataset.tod || timeOfDay(); }
 let liveClockTimer = null;
-let atmoRaf = null, atmoWait = 0;
+let atmoWait = 0;
 function setAtmosphere(id){
   if(!ATMOSPHERES.some(a=> a.id===id)) id = 'off';
   try{ localStorage.setItem(ATMO_KEY, id); }catch(e){}
@@ -51053,7 +51058,7 @@ function setAtmosphere(id){
   const fx = id==='live' ? ({dawn:'golden', day:'off', dusk:'golden', night:'moonlit'})[document.body.dataset.tod] : id;
   let tint = document.getElementById('atmoTint'); if(!tint){ tint = document.createElement('div'); tint.id = 'atmoTint'; document.body.appendChild(tint); }
   let cv = document.getElementById('atmoCanvas'); if(!cv){ cv = document.createElement('canvas'); cv.id = 'atmoCanvas'; document.body.appendChild(cv); }
-  if(atmoRaf){ cancelAnimationFrame(atmoRaf); atmoRaf = null; } clearTimeout(atmoWait);
+  clearTimeout(atmoWait);
   const ctx = cv.getContext('2d'); ctx.clearRect(0,0,cv.width,cv.height);
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(fx==='off' || reduce){ cv.hidden = true; return; }
@@ -51070,10 +51075,11 @@ function setAtmosphere(id){
     const rg = g.createRadialGradient(16,16,0,16,16,16); rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = rg; g.fillRect(0,0,32,32); return c; };
   const moteImg = sprite(fx==='moonlit' ? 'rgba(210,255,140,1)' : 'rgba(255,236,170,.85)');
   let paused = false;
+  const run = cv._run = {};
   const nap = ()=>{ atmoWait = setTimeout(()=> frame(performance.now()), 250); };
   const LIST_TABS = {deck:1, codex:1, shop:1, nest:1, profile:1};
   const frame = t=>{
-    if(document.body.dataset.atmo !== id) return;
+    if(document.body.dataset.atmo !== id || cv._run !== run) return;
     if(LIST_TABS[document.body.dataset.tab]){ if(!cv._listCleared){ ctx.clearRect(0,0,VW,VH); cv._listCleared = true; } return nap(); } cv._listCleared = false;
     const inFight = typeof matchState !== 'undefined' && matchState && !matchState.over;
     if(inFight){ if(!paused){ ctx.clearRect(0,0,VW,VH); paused = true; document.body.classList.add('in-fight'); } return nap(); }
@@ -51081,7 +51087,7 @@ function setAtmosphere(id){
     if(!fxAtLeast('med')){ if(!cv._fxCleared){ ctx.clearRect(0,0,VW,VH); cv._fxCleared = true; } return nap(); } cv._fxCleared = false;
     if(document.hidden) return nap();
     if(document.body.dataset.tab === 'play' && mapCovered()){ if(!cv._coverCleared){ ctx.clearRect(0,0,VW,VH); cv._coverCleared = true; } return nap(); } cv._coverCleared = false;
-    atmoWait = setTimeout(()=>{ atmoRaf = requestAnimationFrame(frame); }, mapCanvasGap() - 14);
+    bwDrawSoon(frame);
     ctx.clearRect(0,0,VW,VH);
     ps.forEach((q,i)=>{
       if(fx==='rain'){ q.y += 28*q.v; q.x -= 4*q.v; if(q.y > VH){ q.y = -20; q.x = rnd()*VW + 60; }
@@ -51094,7 +51100,7 @@ function setAtmosphere(id){
         const r = q.s*4; ctx.globalAlpha = Math.max(0, a); ctx.drawImage(moteImg, q.x - r, q.y - r, r*2, r*2); ctx.globalAlpha = 1; }
     });
   };
-  atmoRaf = requestAnimationFrame(frame);
+  bwDrawSoon(frame);
 }
 try{ if(loadAtmosphere()!=='off') setTimeout(()=> setAtmosphere(loadAtmosphere()), 400); }catch(e){}
 try{ const q = new URLSearchParams(location.search).get('tod'); if(q && /^(dawn|day|dusk|night)$/.test(q)) timeOfDay = ()=> q; }catch(e){}

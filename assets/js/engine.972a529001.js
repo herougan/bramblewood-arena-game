@@ -20583,12 +20583,14 @@ css('base', `
 `);
 const AMB_LIVE = new Set();
 let ambRaf = 0, ambLast = 0;
+const ambSoon = ()=>{ ambRaf = 1; if(typeof bwDrawSoon === 'function') bwDrawSoon(ambLoop); else setTimeout(()=> requestAnimationFrame(ambLoop), 18); };
 function ambLoop(now){
   ambRaf = 0; if(!AMB_LIVE.size) return;
   const dt = Math.min(0.1, (now - (ambLast || now))/1000);
   if(document.body.classList.contains('sty-staging')) ambLast = now;
   else if(now - ambLast >= (typeof mapCanvasGap === 'function' ? mapCanvasGap() - 3 : 32)){ ambLast = now; const k = tscale(); AMB_LIVE.forEach(a=>{ try{ a.tick(dt*k); }catch(e){ a.stop(); } }); }
-  if(AMB_LIVE.size) ambRaf = setTimeout(()=> requestAnimationFrame(ambLoop), (typeof mapCanvasGap === 'function' ? mapCanvasGap() : 32) - 14);
+  if(!AMB_LIVE.size) return;
+  if(document.hidden || typeof mapCovered === 'function' && mapCovered()){ ambRaf = 1; setTimeout(()=> ambLoop(performance.now()), 250); } else ambSoon();
 }
 const SPR = new Map();
 function sprite(kind, c){
@@ -20787,7 +20789,7 @@ function ambience(host, key, opts){
   A.fadeOut = s=>{ A.dying = s || 1; };
   A.flash = (c, a)=>{ A.fx.push({kind:'flash', c:c || [255,255,255], a:a || .5, t:0}); };
   AMB_LIVE.add(A);
-  if(!ambRaf) ambRaf = requestAnimationFrame(ambLoop);
+  if(!ambRaf) ambSoon();
   return A;
 }
 M.ambience = ambience;

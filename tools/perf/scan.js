@@ -35,7 +35,7 @@ async function windowed(cdp, pg, js, wantProfile){
   const m = async()=> Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(x=> [x.name, x.value]));
   await pg.evaluate("(()=>{ __sc.frames.length = 0; __sc.lt.length = 0; if(window.__cnt){ __cnt.rn = 0; __cnt.rms = 0; __cnt.cn = 0; } })()");
   if(wantProfile){ await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', {interval: 1000}); await cdp.send('Profiler.start'); }
-  await cdp.send('Tracing.start', {transferMode: 'ReportEvents', traceConfig: {includedCategories: ['devtools.timeline', 'disabled-by-default-devtools.timeline'].concat(process.env.SCAN_DEEP === '2' ? ['disabled-by-default-blink.debug', 'disabled-by-default-devtools.timeline.invalidationTracking'] : [])}});
+  await cdp.send('Tracing.start', {transferMode: 'ReportEvents', traceConfig: {includedCategories: ['devtools.timeline', 'disabled-by-default-devtools.timeline'].concat(process.env.SCAN_DEEP ? ['disabled-by-default-devtools.timeline.stack'] : []).concat(process.env.SCAN_DEEP === '2' ? ['disabled-by-default-blink.debug', 'disabled-by-default-devtools.timeline.invalidationTracking'] : [])}});
   const m0 = await m(), t0 = Date.now();
   const info = await pg.evaluate(`(async()=>{ __sc.on = true; const r = await (async()=>{ ${js} })(); __sc.on = false; return r || {}; })()`);
   const wall = Date.now() - t0, m1 = await m();
@@ -67,7 +67,9 @@ async function windowed(cdp, pg, js, wantProfile){
   if(prof && process.env.SCAN_DEEP){ const byId = new Map(prof.nodes.map(x=> [x.id, x])), par = new Map(); prof.nodes.forEach(x=> (x.children || []).forEach(c=> par.set(c, x.id))); // the page functions inside each of the longest tasks (profile and trace share one clock)
     out.tasks_deep = M.filter(e=> e.name === 'RunTask').sort((a, b)=> b.dur - a.dur).slice(0, 5).map(t=>{ const inc = {}, self = {}; let at = prof.startTime; prof.samples.forEach((id, i)=>{ at += prof.timeDeltas[i] || 0; if(at < t.ts || at > t.ts + t.dur) return; const d = (prof.timeDeltas[i + 1] || 0) / 1000, seen = new Set(), sf = byId.get(id).callFrame; self[sf.functionName + (sf.url ? ':' + (sf.lineNumber + 1) : '')] = (self[sf.functionName + (sf.url ? ':' + (sf.lineNumber + 1) : '')] || 0) + d;
         for(let q = id; q; q = par.get(q)){ const f = byId.get(q).callFrame; if(f.url && f.functionName && /assets\/js/.test(f.url)) seen.add(f.functionName + ':' + (f.lineNumber + 1)); } seen.forEach(k=>{ inc[k] = (inc[k] || 0) + d; }); });
-      const top = (o, n)=> Object.entries(o).sort((a, b)=> b[1] - a[1]).slice(0, n).map(([k, v])=> k + ' ' + Math.round(v)).join(', '); return Math.round(t.dur / 1000) + ' ms || ' + top(inc, 40) + ' || self: ' + top(self, 16); }); }
+      // every forced style and layout pass of the task in order, with who asked (a read after a write)
+      const forced = M.filter(e=> (e.name === 'Layout' || e.name === 'UpdateLayoutTree') && e.dur > 1500 && e.ts >= t.ts && e.ts < t.ts + t.dur).sort((a, b)=> a.ts - b.ts).map(e=>{ const st = ((e.args.beginData || {}).stackTrace || e.args.stackTrace || []).filter(f=> /assets\/js/.test(f.url || '')); return (e.name === 'Layout' ? 'L' : 'S') + Math.round(e.dur / 1000) + ' ' + st.slice(0, 3).map(f=> (f.functionName || '?') + ':' + f.lineNumber).join(' < '); });
+      const top = (o, n)=> Object.entries(o).sort((a, b)=> b[1] - a[1]).slice(0, n).map(([k, v])=> k + ' ' + Math.round(v)).join(', '); return Math.round(t.dur / 1000) + ' ms || ' + top(inc, 40) + ' || self: ' + top(self, 16) + ' || forced: ' + forced.join(' | '); }); }
   if(prof) out.profile = summarize(prof);
   return out;
 }

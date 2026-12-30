@@ -115,12 +115,14 @@ css('base', `
 // ============================================================
 const AMB_LIVE = new Set();
 let ambRaf = 0, ambLast = 0;
+const ambSoon = ()=>{ ambRaf = 1; if(typeof bwDrawSoon === 'function') bwDrawSoon(ambLoop); else setTimeout(()=> requestAnimationFrame(ambLoop), 18); }; // 2026-12-31 (LAG4, LAG5): in one frame with the motes, when the next picture is due; the Effects Lab has no game around it
 function ambLoop(now){
   ambRaf = 0; if(!AMB_LIVE.size) return;
   const dt = Math.min(0.1, (now - (ambLast || now))/1000);
   if(document.body.classList.contains('sty-staging')) ambLast = now; // 2026-12-25 (STORY2): the map's fog and fireflies hold still under a story scene (5-6 ms of its opening frames, tests/story1stage)
   else if(now - ambLast >= (typeof mapCanvasGap === 'function' ? mapCanvasGap() - 3 : 32)){ ambLast = now; const k = tscale(); AMB_LIVE.forEach(a=>{ try{ a.tick(dt*k); }catch(e){ a.stop(); } }); }
-  if(AMB_LIVE.size) ambRaf = setTimeout(()=> requestAnimationFrame(ambLoop), (typeof mapCanvasGap === 'function' ? mapCanvasGap() : 32) - 14); // 2026-12-31 (LAG4): a frame when the next picture is due, not 60 a second
+  if(!AMB_LIVE.size) return;
+  if(document.hidden || typeof mapCovered === 'function' && mapCovered()){ ambRaf = 1; setTimeout(()=> ambLoop(performance.now()), 250); } else ambSoon(); // nothing to draw under a panel: look again in a moment, without a frame
 }
 const SPR = new Map();
 // Soft round sprites, cached by colour: 'glow' (bright core) and 'fog' (very soft).
@@ -360,7 +362,7 @@ function ambience(host, key, opts){
   A.fadeOut = s=>{ A.dying = s || 1; };
   A.flash = (c, a)=>{ A.fx.push({kind:'flash', c:c || [255,255,255], a:a || .5, t:0}); };
   AMB_LIVE.add(A);
-  if(!ambRaf) ambRaf = requestAnimationFrame(ambLoop);
+  if(!ambRaf) ambSoon();
   return A;
 }
 M.ambience = ambience;
