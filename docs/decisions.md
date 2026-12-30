@@ -198,7 +198,6 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 
 ## Decided
 
-<<<<<<< HEAD
 **EXBAL2-1. The Expedition boss is a real test** · Decide · Balance · asked 2026-12-25 · decided a
 - Strong bots beat the old bosses (Maps 14-20) 82% of the time. Every road boss was fought by 40 armies of each skill: Maps 9-23 are won 70-98%, Maps 24-40 far less. The day's boss now comes from Maps 24, 30, 34 and 36-39. A longer fight (more bramble Health) helped the strong bots, so Health stays.
   - a) Harder bosses from later maps
@@ -257,8 +256,6 @@ _Generated from `decisions.json` (2026-12-25). The hub has a searchable, filtera
 - **Default:** a) Keep every card
 - **Outcome:** Built (EX.L5, ART_ROWS, TEMPLE, BOT in bramblewood-rogue.js).
 
-=======
->>>>>>> origin/batch-1023e
 **EXLOOP1UI-1. A Health price is closed when it can't be paid in full** · Decide · Expedition · asked 2026-12-25 · decided a
 - Your bramble never fights below 14 Health, so Drain or Blood Price could cost nothing. New runs close them until the whole price fits; bots follow the same rule. Saved older runs keep the old rule.
   - a: close it
