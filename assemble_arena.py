@@ -361,11 +361,13 @@ out = template
 # Splash art (2026-10-02): PixelLab otters-vs-hummingbirds scene, inlined as a data URI like the
 # card art so the single-file build stays self-contained.
 import base64
+# 2026-12-31 (OPT7): both in WebP's lossless coding (same pixels): the picture is 47 KB instead of 157, first in line of every visit's download
+_splash_uri = lambda b: ("data:image/webp;base64," if _lossless(b) else "data:image/png;base64,") + base64.b64encode(_lossless(b) or b).decode("ascii")
 splash_png = open(SCRATCH + "art/splash.png", "rb").read()
 # CSS custom property so the entrance screen and the Home scene share ONE copy of the data URI.
-out = sub_once(out, "__SPLASH_ART__", "data:image/png;base64," + base64.b64encode(splash_png).decode("ascii"))
+out = sub_once(out, "__SPLASH_ART__", _splash_uri(splash_png))
 _depth_path = SCRATCH + "art/splash_depth.png"
-_depth_uri = ("data:image/png;base64," + base64.b64encode(open(_depth_path, "rb").read()).decode("ascii")) if os.path.exists(_depth_path) else ""
+_depth_uri = _splash_uri(open(_depth_path, "rb").read()) if os.path.exists(_depth_path) else ""
 app_src = app_src.replace("__SPLASH_DEPTH__", _depth_uri, 1)
 # Conquest map backgrounds (2026-10-04): tools/make_map_backgrounds.py -> art/maps/<id>.png, one CSS
 # custom property per map theme, shown pixelated under the map's light/vignette gradients.
@@ -726,7 +728,7 @@ out = sub_once(out, "</body>", f"{gsap_block}<script id=\"bwAppBlock\">\n{app_sr
 if not INLINE:
     _keep = set()
     for _fn in ("art/splash.png", "art/splash_depth.png"):
-        if os.path.exists(SCRATCH + _fn): _keep.add(base64.b64encode(open(SCRATCH + _fn, "rb").read()).decode("ascii"))
+        if os.path.exists(SCRATCH + _fn): _keep.add(_splash_uri(open(SCRATCH + _fn, "rb").read()).split(",", 1)[1])
     def _ext(m):
         b64 = m.group(2)
         if len(b64) < 20000 or b64 in _keep: return m.group(0)

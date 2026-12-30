@@ -7,9 +7,9 @@ Tools: `tools/perf/start_wait.js` (what a player waits, three devices), `tools/p
 ## A. Loading (Vercel, static files)
 | # | What | Today (live) | Verdict | Where | After |
 |---|---|---|---|---|---|
-| A1 | App script | 1 file, 7.4 MB, 1,777 KB sent; a one-line change sends 3.1 MB again | in pieces, start part first, rest behind it | OPT1, OPT5 | |
-| A2 | Engine + tables + cards + texts | 780 KB sent | data files, then only what the start needs | OPT1, OPT5 | |
-| A3 | Page (HTML with all styles inside) | 562 KB sent, blocks the first paint | small page, start styles first | OPT1, OPT5 | |
+| A1 | App script | 1 file, 7.4 MB, 1,777 KB sent; a one-line change sends 3.1 MB again | in pieces, start part first, rest behind it | OPT1, OPT5 | cut in 31 pieces: a one-line fix sends 0.5 MB again (was 3.1); start part first: OPT5 |
+| A2 | Engine + tables + cards + texts | 780 KB sent | data files, then only what the start needs | OPT1, OPT5 | data files read as JSON; admin tables, PRO fights and the simulator text left the start |
+| A3 | Page (HTML with all styles inside) | 562 KB sent, blocks the first paint | small page, start styles first | OPT1, OPT5 | 562 to 367 KB (admin styles stay for now; loading picture 157 to 47 KB, same pixels, OPT7) |
 | A4 | "The first 40 cards" of the list | 44 pictures, 718 KB before the first screen | gone | OPT3 | no card before the first screen |
 | A5 | Every card picture, 8 s after the start (Wi-Fi) | 1,004 files, 14.1 MB | gone: only the deck and the near maps | OPT3 | the deck, then the near maps' cards |
 | A6 | Every map picture, 10 s after the start (Wi-Fi) | 66 files, 1.5 MB | gone: the near maps only | OPT3 | the near maps' only |
@@ -17,13 +17,14 @@ Tools: `tools/perf/start_wait.js` (what a player waits, three devices), `tools/p
 | A8 | Fonts | 8 files, 163 KB | 3 files, 88 KB (variable) | OPT3 | 3 files, 88 KB |
 | A9 | Small pictures as PNG | 922 files | lossless WebP, same pixels | OPT3 | cards 14.1 to 11.4 MB, same pixels, same names |
 | A10 | Loading screen | at least 0.7 s after the game is ready, waits for the shaders every time | from the page's start; shaders once per device | OPT3 | weak phone, usable: 20.3 to 17.6 s first, 5.7 to 4.4 s again |
-| A11 | Second visit | page and version asked again, all scripts compiled again | from the device (service worker), checked behind | OPT6 | |
-| A12 | Google sign-in script | loaded when? | only when the sign-in panel opens | OPT2 list | |
-| A13 | `version.json` | every 20 min and on return | keep (0.1 KB), join with the card-changes check | OPT2 | |
+| A11 | Second visit | page and version asked again, all scripts compiled again | from the device (service worker), checked behind | OPT6 | weak phone, second visit: usable after 4.2 s (was 15.5), offline in about 1 s |
+| A12 | Google sign-in script | loaded when? | only when the sign-in panel opens | OPT2 list | only when the sign-in panel opens |
+| A13 | `version.json` | every 20 min and on return | keep (0.1 KB), join with the card-changes check | OPT2 | kept: 0.1 KB every 20 min |
 | A14 | Fight pictures (floors, frames, scenes) | not measured yet | measure one fight | OPT4 | |
 
 ## B. Server (Supabase, us-east-1; 24 ms of work, 240 ms a trip from Singapore)
 Last 24 h, edge log, one account in Admin Mode. Per-call table: `docs/perf/server-calls.md` (OPT2).
+**After OPT2:** a signed-in start makes 3 requests side by side (was 19, six in a row), a guest's 1 (was 6), a day of the admin's play about 140 (was 307). Rows below = before.
 | # | Call | 24 h | Typical / slow | Verdict |
 |---|---|---|---|---|
 | B1 | card_overrides GET (changed cards) | 124 | 761 / 1217 ms | admin every 30 s, players every 5 min; a cached file with a version number instead |
@@ -42,9 +43,10 @@ Last 24 h, edge log, one account in Admin Mode. Per-call table: `docs/perf/serve
 | C1 | Script that runs in the first 9 s | 36% of 11 MB | see A1 | OPT5 | |
 | C2 | Loader walks every style rule for two addresses | about 280 ms at 4x (PERF6 note) | gone | OPT3 | gone |
 | C3 | Timers and loops when nothing moves | main thread busy per second at rest (390 px, 4x): fight 200-370 ms, Shop 378, Nest 219, Codex 184, deck 140, Home 123, village 116, map 681 | nothing may ask for frames at rest | LAG4 | fight 12-16, Shop 30, Nest 19, Codex 20, deck 19, village 65, Home 105, the map 515 (LAG5: its animations cost nothing now, the rest is two painted canvases, drawn by the processor in this test and by the graphics side on a phone) |
-| C4 | Fight: what one change restyles | a card's step 7 elements, the hand's place 590, a node added inside a card 27 | the change alone | LAG4 | 1, the hand's row, 25 (the count rules `.board-row:has(> :nth-child(n))` look at every card: open) |
+| C4 | Fight: what one change restyles | a card's step 7 elements, the hand's place 590, a node added inside a card 27 | the change alone | LAG4 | 1, the hand's row, 25. The count rules `.board-row:has(> :nth-child(n))` cost under 1% of a real turn's restyles (`tools/perf/restyles.js`, with and without them): left alone |
 | C5 | Fight and map redraw everything | a played card redraws the match (685 elements, 740 ms at 4x) | only what changed (O14) | open | |
 | C6 | Endless animations on the main thread | 63 | opacity / transform, or three times and rest | LAG4 | 6, all of them moments |
+| C8 | Restyling one element | 23-30 us on this machine, 3,100 elements in a turn | no single cause: matching 15,300 rules is 5% of it, the rest is spread over 38 declarations an element; every property tried alone, none stands out | LAG5 | closed: fewer passes, not cheaper ones |
 | C7 | AVIF for the paintings | 24 paintings, equal likeness (SSIM .991): 18% smaller, 20x slower to encode, heavier to decode | not worth it | | |
 
 ## D. Database (advisors 2026-12-30)
