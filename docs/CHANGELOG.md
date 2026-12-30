@@ -1,10 +1,12 @@
 ## 2026-12-31 Package OPT2 part B, first two steps: nothing you win is lost
-- **Leaves, Gold, Dust, Metal, Blossoms and trophy shards** won or spent while a save had not landed now count once: a tab closed right after a win, no connection, two devices open at once. Before, the next start put the server's older numbers back, and of two devices the later save undid the other's gains.
-- **A win's pay** is written down with the win and paid at the next start if the tab closed before the server answered (10 s; SAVEFAST1-FOLLOW).
+- **Leaves, Gold, Dust, Metal, Blossoms and trophy shards on one device:** what you win or spend stays, also when the tab closes right after a win or there is no connection. Before, the next start put the server's older numbers back.
+- **Two devices, a sale, a reset:** when the server's wallet is not the one this device last knew, the server's numbers count. Nothing is paid twice, and no sale or reset is undone. So the first gain on a device that did not know of the other one's can be lost (before, the later save undid all of the other's). Coming back to the tab after a minute reads the wallet first.
+- **Waits for your "apply it" (OPT2-3):** each change with a number of its own, so that the server counts it once whatever the devices do: `supabase/proposed/20261231_opt2_wallet_ops.sql`, local check 20 of 20.
+- **A win's pay** is written down with the win and paid at the next start if the tab closed before the server answered (10 s; SAVEFAST1-FOLLOW). Whoever pays takes the note away first, so two tabs pay it once.
 - **A new card** won without a connection stays yours after the next start.
 - **More than 1,000 different cards:** all of them load. The read stopped at the first 1,000 (the largest account has 902, the game 1,067).
 - **Closing the tab** no longer drops the save on its way: in Chromium only the CORS check had arrived, never the save.
-- **Code:** `WALLET_OPT2` (`walletTake`, `walletWrite`: a write lands only on the row this device knows), `fightPayNote` / `fightPayResume`, `cloudCardRows`, `keepalive` in `ui17CountingFetch`. Tests: `tests/opt2b-2026-12-31.js`, `tests/e2e/opt2_leave_2026_12_31.js`.
+- **Code:** `WALLET_OPT2` (`walletMine`: is the row this device's own last word; `walletWrite`: lands only on that row; `walletBooked`: the server booked something, read again), `fightPayTake` / `fightPayResume`, `cloudCardRows`, `keepalive` in `ui17CountingFetch`. Tests: `tests/opt2b-2026-12-31.js`, `tests/e2e/opt2_leave_2026_12_31.js`.
 
 ## 2026-12-30 Package OPT2 part A: fewer waits for the server (owner 19:06)
 - **Nothing changes for players yet.** Counted from one day's log: a signed-in start sends 19 requests and is in step after 3.8 s (5.9 s with an expired sign-in); 61% of all requests had to open a new line to Virginia (three trips of 240 ms).

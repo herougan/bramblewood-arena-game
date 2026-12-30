@@ -258,7 +258,7 @@ ok(!/sf1ProgressMark|bw_progress_cloud_v1/.test(between('const PROGRESS_KEYS = [
   const m = {resultDecided: true, resultDecidedAt: Date.now(), rewardRecorded: true, fightReward: {local: {gold: 10}, settled: false}};
   ok(S.settled && S.settled(m) === true && S.pending(m) === false, '5. the results\' buttons and Quit open on the local record while the server\'s share is out');
   ok(S.settled && S.settled({resultDecided: true, rewardRecorded: false}) === false, '5. they still wait for the local record (ED #9: one result per match)');
-  ok(/fr\.settled = true; fr\.by = 'browser'/.test(fnSrc('fightRewardPayLocal')) && /if\(fr\.settled\) return;/.test(fnSrc('settleFightReward')) && /setTimeout\(\(\)=>\{ try\{ fightRewardPayLocal\(m\)/.test(fnSrc('fightRewardBegin')),
+  ok(/fr\.settled = true; fr\.by = 'browser'/.test(fnSrc('fightRewardPayLocal')) && /if\(!fr \|\| fr\.settled\) return;/.test(fnSrc('settleFightReward')) && /setTimeout\(\(\)=>\{ try\{ fightRewardPayLocal\(m\)/.test(fnSrc('fightRewardBegin')),
     '5. the server\'s share still pays once (fightReward.settled) and the 10 s safety net stays');
   // the melt / fuse read: a read that never answers gives up the tap after SYNC2_SPEND_WAIT_MS
   const ctx = {sbClient: {}, isSignedIn: ()=> true, cloudSyncSettled: ()=> true, cloudCopiesColumn: true, copyModelReady: true, Promise, setTimeout, sync2BeforePush: ()=> new Promise(()=>{})};

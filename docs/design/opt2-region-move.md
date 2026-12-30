@@ -48,7 +48,7 @@ Why now: 5 accounts (all Google, no password), 4 profiles, 1,024 card rows, 25 d
 |---|---|
 | A tab that was open | Plays on; its saves are refused by the old project and stay on the device. Within 20 minutes, or on coming back to the tab, it says there is a new version |
 | After the reload | A guest notices nothing. A signed-in player signs in again once; cards, decks and map progress from the device are merged as for any second device |
-| Leaves, Gold and Dust won between minute 0 and the new sign-in | Kept: since 12-31 the device remembers the server's wallet as it last knew it and adds what changed here since. This needs the same account ids and the copied `updated_at` (the `data` job keeps both) and a client that knows this **live for some days before the move**. Without it, or won on a second device that never signed in again, the server's numbers count. Still: a quiet hour, before the playtest |
+| Leaves, Gold and Dust won between minute 0 and the new sign-in | Kept on one device: since 12-31 its wallet stays while the server's row is the one it last knew. This needs the same account ids, numbers and `updated_at` (the `data` job copies all three) and a client that knows this **live for some days before the move**. Won on two devices in that time: the one that signs in first counts, for the other the server's numbers. Still: a quiet hour, before the playtest |
 | Desktop builds | Play offline as now, but cannot sign in until they are built again. I know of none outside our own machines |
 | A cached page | None: the page itself is never cached without asking (`no-cache`) |
 
