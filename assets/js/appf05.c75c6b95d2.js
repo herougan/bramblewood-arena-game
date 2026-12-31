@@ -2211,6 +2211,15 @@ function guildBrowseCreatePanelHTML(){
     </div>`;
 }
 function loadPersonal(){ try{ return JSON.parse(localStorage.getItem(PERSONAL_KEY) || '{}') || {}; }catch(e){ return {}; } }
+function journeyBoard(m){
+  if(!m || m !== matchState || m.over || m._j3 || voiceLinesMode() === 'off') return;
+  const defs = getCardDefs(), on = {};
+  document.querySelectorAll('#battlefieldEl .board-card[data-uid]').forEach(el=>{ const c = currentCardByUid(+el.dataset.uid) || currentCardByUid(el.dataset.uid); if(c) on[(defs[c.defId] || {}).derivedFrom || c.defId] = el; });
+  let k = JOURNEY3.findIndex(p=> on[p[0]] && on[p[1]]), otter = k >= 0 ? k : JOURNEY3.findIndex(p=> on[p[0]]);
+  if(otter < 0 || !JOURNEY3.some(p=> on[p[1]])) return;
+  const el = on[JOURNEY3[otter][0]]; m._j3 = true;
+  chatterAllow(chatterSideOf(el), true, true); showSpeechBubble(el, TX('ui.j3-say-' + (k >= 0 ? k : 3)), '', {hold: 2.6});
+}
 function collGainHTML(ids){ let n = 0; [...new Set(ids)].forEach(id=>{ n += cardPoints(id); }); return n ? `<p class="coll-gain">${escapeHtml(TX('ui.col-gain', {n}))}</p>` : ''; }
 function collCheck(){
   if(typeof bwLateIn === 'function' && !bwLateIn()){ bwWhenLate(()=> setTimeout(collCheck, 900)); return; }
@@ -2227,7 +2236,7 @@ function profileCollectionCardHTML(){
   const c = collectionScoreInfo();
   return `<button type="button" class="panel pf-achv-card pf-score-card" id="pfScoreBtn" title="${escapeAttr(TX('ui.score-open-codex'))}">
     <span class="pf-achv-ico" aria-hidden="true">📚</span>
-    <span class="pf-achv-body"><b>${escapeHtml(TX('ui.score-title'))}: ${c.score}</b><small>${escapeHtml(collNextText(c))}</small><small>${escapeHtml(TX('ui.score-cards', {n: c.owned, total: c.total}))} · ${escapeHtml(TX('ui.score-brambles', {n: c.brambles, total: c.bramblesTotal}))}</small>
+    <span class="pf-achv-body"><b>${escapeHtml(TX('ui.score-title'))}: ${c.score}</b><small>${collNextHTML(c)}</small><small>${escapeHtml(TX('ui.score-cards', {n: c.owned, total: c.total}))} · ${escapeHtml(TX('ui.score-brambles', {n: c.brambles, total: c.bramblesTotal}))}</small>
       <span class="pf-tile-bar"><span style="width:${c.pct}%"></span></span></span>
     <span class="pf-go" aria-hidden="true">›</span>
   </button>`;

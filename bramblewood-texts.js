@@ -5980,7 +5980,19 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.col-confirm": "Tap again to unlock",
   "ui.col-short": "Not enough Magic Dust.",
   "ui.col-gift-first": "The Wandering Traveller wears its chromatic look",
-  "ui.col-gift": "Free chromatic looks to choose: {n}"
+  "ui.col-gift": "Free chromatic looks to choose: {n}",
+  "ui.j3-title": "Their story",
+  "ui.j3-unmet": "Not met yet",
+  "ui.j3-otter-kit": "A grey feather fell on the water. He has not given it back.",
+  "ui.j3-otter-ferryman": "One copper across. The grey one paid in songs, and he asked for nothing more.",
+  "ui.j3-rivergate-consul": "Both banks voted for him. He still keeps the feather.",
+  "ui.j3-greyplume-fledgling": "No colours yet, and no coin. She paid her first crossing with a feather.",
+  "ui.j3-sunthroat-courier": "She carries letters over the river now. The ferry song goes with her.",
+  "ui.j3-sunspire-choirmother": "She never chose a war to wear. Her choir sings one river song, and no one asks where from.",
+  "ui.j3-say-0": "Do you want your feather back?",
+  "ui.j3-say-1": "Going across? For you it is free.",
+  "ui.j3-say-2": "Sing the river one. You know which.",
+  "ui.j3-say-3": "I know that song."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 // 2026-12-31 (package OPT15): the built page starts with the texts a start names; the others come with the late files ("words", tools/build/pieces.py words). Asked for one before that, it is read there and then.

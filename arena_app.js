@@ -12888,6 +12888,7 @@ function openCardDetail(defId, opts){
       ${d.flavor?`<div class="flavor">${d.flavor}</div>`:''}
       ${noteHTML}
       ${isUnit ? '' : chromaBtnHTML(defId)}
+      ${journeyStripHTML(v.id || defId)}
       ${c2 ? `<button type="button" class="c2-generic" id="c2GenericBtn">${escapeHtml(TX('ui.card2-generic'))} ›</button>` : ''}
       ${statsHTML ? `<details class="cd-stats-more"><summary>${escapeHtml(TX('ui.deck2-stats'))}</summary>${statsHTML}</details>` : ''}
       ${isUnit ? '' : adminModeEnabled ? codexPlacementHTML(d) + artReviewDetailHTML(d0 || d) /* 2026-10-21 (package ED, #14): Art rejected */ : `<div class="cd-where"><span class="cd-where-k">Where to get it</span> ${escapeHtml(cardWhereToGetText(d))}</div>`}
@@ -12914,6 +12915,7 @@ function openCardDetail(defId, opts){
   cardDetailCtl = mountDetailView(overlay.querySelector('.cd-dc'), d, cdSt); // 2026-10-30 (package CS-C)
   try{ window.BramblewoodShaders && BramblewoodShaders.foil(shadersEnabled() && fxAtLeast('med') ? overlay.querySelector('.cd-dc .dc-front .ico') : null, {tier: cardRarityTier(d), shiny: !!cdSt.finish || (c2 || isUnit ? cdSt.shiny : typeof myCardCopies !== 'undefined' && (myCardCopies[defId] || []).some(c=> c && c.shiny))}); }catch(e){} // 2026-12-07 (package VFXE): the holographic foil shader (Effects Medium and up, shaders on)
   overlay.querySelectorAll('[data-cdlv]').forEach(b=> b.addEventListener('click', ()=>{ const L = Number(b.dataset.cdlv); openCardDetail(defId, Object.assign({}, opts, {level: L})); const n = overlay.querySelector(`[data-cdlv="${L}"]`); if(n) n.focus({preventScroll:true}); })); // 2026-12-23 (CARD2)
+  overlay.querySelectorAll('[data-j3]').forEach(b=> b.addEventListener('click', ()=> openCardDetail(b.dataset.j3, {codex: true, returnFocus: opts.returnFocus}))); // 2027-01-01 (JOURNEY1)
   { const g = overlay.querySelector('#collLookBtn'); if(g) g.addEventListener('click', ()=>{ if(chromaTap(defId, g)) openCardDetail(defId, opts); }); } // 2026-12-31 (COLLECT1A)
   { const g = overlay.querySelector('#c2GenericBtn'); if(g) g.addEventListener('click', ()=> openCardDetail(defId, Object.assign({}, opts, {copy: null, codex: true}))); }
   if(adminModeEnabled && !isUnit) wireCodexPlacement(defId);
@@ -46483,6 +46485,7 @@ function renderBoard(opts){
   // Discovery (2026-10-02): any card on either side of the board counts as sighted.
   ui23SnapCollection(matchState); // 2026-11-06 (package UI23 #13/#34/#38): what was seen and owned before this match, for NEW! / GET! on the results
   noteSighted([...p1Rows.left, ...p1Rows.center, ...p1Rows.right, ...p2Rows.left, ...p2Rows.center, ...p2Rows.right].map(c=>c.defId));
+  if(!m._j3) setTimeout(()=>{ try{ journeyBoard(m); }catch(e){} }, 900); // 2027-01-01 (JOURNEY1): once the cards have landed
   const maxLeft = Math.max(p1Rows.left.length, p2Rows.left.length);
   const maxRight = Math.max(p1Rows.right.length, p2Rows.right.length);
   // Victory dance (2026-09-16, per explicit request: "When you win, I want all the cards to
@@ -71247,6 +71250,28 @@ function collectionStats(){
   const skins = owned.length + owned.filter(id=> (myCardCopies[id]||[]).some(c=> c && c.foil)).length;
   return {ids: owned, total: ids.length, owned: owned.length, levelSum, levelMax: ids.length*10, skins, skinTotal: ids.length*SKINS_PER_CARD};
 }
+// JOURNEY1:BEGIN
+// 2027-01-01 (package JOURNEY1, owner C-2: "I want the progression of an Otter who learns the beauty of both factions, and a hummingbird with a different fate ... With 3 cards
+// each representing the journey."): three cards each, one row a step: [the Otter's, the Hummingbird's] (docs/design/journey1-2027-01-01.md). No card's numbers or art change.
+var JOURNEY3 = [['otter-kit', 'greyplume-fledgling'], ['otter-ferryman', 'sunthroat-courier'], ['rivergate-consul', 'sunspire-choirmother']];
+// the card page's strip: three portraits, one line each; a card not met yet (never seen anywhere) is a dark shape
+function journeyStripHTML(id){
+  const side = [0, 1].find(i=> JOURNEY3.some(p=> p[i] === id)); if(side == null) return '';
+  const defs = getCardDefs(), met = seenCardIds();
+  return `<div class="j3" role="group" aria-label="${escapeAttr(TX('ui.j3-title'))}"><b>${escapeHtml(TX('ui.j3-title'))}</b><ol>${JOURNEY3.map(p=>{ const c = p[side], d = defs[c]; if(!d) return ''; const m = c === id || met.has(c);
+    return `<li class="${m ? '' : 'j3-unmet'}"><button type="button" data-j3="${c}"${c === id ? ' aria-current="true"' : ''}${m && c !== id ? '' : ' disabled'} aria-label="${escapeAttr(m ? d.name : TX('ui.j3-unmet'))}">${cardIcoHTML(m ? d : Object.assign({}, d, {name: ''}), true)}</button><span>${escapeHtml(m ? TX('ui.j3-' + c) : TX('ui.j3-unmet'))}</span></li>`; }).join('')}</ol></div>`;
+}
+// both stories on one board: the Otter says one line, once a fight. The same step of both has its own words.
+function journeyBoard(m){
+  if(!m || m !== matchState || m.over || m._j3 || voiceLinesMode() === 'off') return;
+  const defs = getCardDefs(), on = {};
+  document.querySelectorAll('#battlefieldEl .board-card[data-uid]').forEach(el=>{ const c = currentCardByUid(+el.dataset.uid) || currentCardByUid(el.dataset.uid); if(c) on[(defs[c.defId] || {}).derivedFrom || c.defId] = el; });
+  let k = JOURNEY3.findIndex(p=> on[p[0]] && on[p[1]]), otter = k >= 0 ? k : JOURNEY3.findIndex(p=> on[p[0]]);
+  if(otter < 0 || !JOURNEY3.some(p=> on[p[1]])) return;
+  const el = on[JOURNEY3[otter][0]]; m._j3 = true;
+  chatterAllow(chatterSideOf(el), true, true); showSpeechBubble(el, TX('ui.j3-say-' + (k >= 0 ? k : 3)), '', {hold: 2.6});
+}
+// JOURNEY1:END
 // COLLECT1A:BEGIN
 // 2026-12-31 (package COLLECT1A, owner item 29: "Collection score: 10 for card, 1 for each level; 5 for each socket gem, 2 per add. Levrl. Chromat skins:
 // free for traveller at 110+; Counts as 2 cs"): one number, its level (rewards are looks only) and the chromatic looks (docs/knowledge/collection-score.md).
@@ -71274,8 +71299,9 @@ function collGainHTML(ids){ let n = 0; [...new Set(ids)].forEach(id=>{ n += card
 function chromaBtnHTML(id){
   const s = collLoad(), c = collectionStats(); if(!c.ids.includes(id)) return '';
   const has = s.on.includes(id), off = s.off.includes(id), free = !has && collPicks(s, collLevel(collScore(c.ids, s)));
-  const txt = has ? TX(off ? 'ui.col-look-off' : 'ui.col-look-on') : TX('ui.col-look') + ' · ' + (free ? TX('ui.col-free', {n: free}) : '✨ ' + chromaPrice(getCardDefs()[id]));
-  return `<button type="button" class="c2-generic coll-look" id="collLookBtn"${has ? ` aria-pressed="${!off}"` : ''}>🌈 ${escapeHtml(txt)}</button>`;
+  const span = t=> '<span>' + escapeHtml(t) + '</span>'; // one text node each: the page translator reads whole ones
+  const txt = has ? span(TX(off ? 'ui.col-look-off' : 'ui.col-look-on')) : span(TX('ui.col-look')) + ' · ' + span(free ? TX('ui.col-free', {n: free}) : '✨ ' + chromaPrice(getCardDefs()[id]));
+  return `<button type="button" class="c2-generic coll-look" id="collLookBtn"${has ? ` aria-pressed="${!off}"` : ''}>🌈 ${txt}</button>`;
 }
 // unlock (tap twice; a free pick first, else Magic Dust), then on / off. One unlock covers every copy: it is kept by card, not by copy.
 function chromaTap(id, btn){
@@ -71307,11 +71333,11 @@ function collectionScoreInfo(){
     const ctx = achievementContext(); ready = ACHIEVEMENT_DEFS.filter(d=>{ const st = achievementStatus(d, ctx); return st.claimable && !st.claimed; }).length; }catch(e){}
   return {score, level, next, pct: Math.max(0, Math.min(100, Math.round((score - from) / (next - from) * 100))), owned: c.owned, total: c.total, brambles, bramblesTotal, achv, achvTotal, ready};
 }
-function collNextText(c){ return TX('ui.col-level', {n: c.level}) + ' · ' + TX('ui.col-next', {n: c.next - c.score, m: c.level + 1}); }
+function collNextHTML(c){ return `<span>${escapeHtml(TX('ui.col-level', {n: c.level}))}</span> · <span>${escapeHtml(TX('ui.col-next', {n: c.next - c.score, m: c.level + 1}))}</span>`; }
 function collectionScoreBarHTML(){
   const c = collectionScoreInfo();
   return `<div class="cx-score" role="group" aria-label="${escapeAttr(TX('ui.score-title'))}"><span class="cx-score-ico" aria-hidden="true">📚</span>
-    <div class="cx-score-main"><span class="cx-score-k">${escapeHtml(TX('ui.score-title'))}</span><span class="cx-score-n"><b>${c.score}</b> ${escapeHtml(collNextText(c))}</span>
+    <div class="cx-score-main"><span class="cx-score-k">${escapeHtml(TX('ui.score-title'))}</span><span class="cx-score-n"><b>${c.score}</b> ${collNextHTML(c)}</span>
       <span class="pf-tile-bar"><span style="width:${c.pct}%"></span></span><small>${escapeHtml(TX('ui.score-sub'))}</small></div>
     <ul class="cx-score-facts"><li>🗂️ ${escapeHtml(TX('ui.score-cards', {n: c.owned, total: c.total}))}</li><li>🏰 ${escapeHtml(TX('ui.score-brambles', {n: c.brambles, total: c.bramblesTotal}))}</li>
       <li><button type="button" class="cx-score-achv" data-goachv>🏆 ${escapeHtml(TX('ui.score-achievements', {n: c.achv, total: c.achvTotal}))}${c.ready ? ` · <em>${escapeHtml(TX('ui.score-ready', {n: c.ready}))}</em>` : ''}</button></li></ul></div>`;
@@ -71321,7 +71347,7 @@ function profileCollectionCardHTML(){
   const c = collectionScoreInfo();
   return `<button type="button" class="panel pf-achv-card pf-score-card" id="pfScoreBtn" title="${escapeAttr(TX('ui.score-open-codex'))}">
     <span class="pf-achv-ico" aria-hidden="true">📚</span>
-    <span class="pf-achv-body"><b>${escapeHtml(TX('ui.score-title'))}: ${c.score}</b><small>${escapeHtml(collNextText(c))}</small><small>${escapeHtml(TX('ui.score-cards', {n: c.owned, total: c.total}))} · ${escapeHtml(TX('ui.score-brambles', {n: c.brambles, total: c.bramblesTotal}))}</small>
+    <span class="pf-achv-body"><b>${escapeHtml(TX('ui.score-title'))}: ${c.score}</b><small>${collNextHTML(c)}</small><small>${escapeHtml(TX('ui.score-cards', {n: c.owned, total: c.total}))} · ${escapeHtml(TX('ui.score-brambles', {n: c.brambles, total: c.bramblesTotal}))}</small>
       <span class="pf-tile-bar"><span style="width:${c.pct}%"></span></span></span>
     <span class="pf-go" aria-hidden="true">›</span>
   </button>`;

@@ -4256,6 +4256,20 @@
    "updated": "2027-01-01T03:09:49",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "JOURNEY1",
+   "kind": "package",
+   "branch": "j1-m",
+   "worktree": "/home/claude/wt-j1-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T03:12:30",
+   "updated": "2027-01-01T03:12:31",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
