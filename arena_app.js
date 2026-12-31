@@ -21386,6 +21386,8 @@ function pzCall(fn, ...a){ return ensureGroup('puzzle').then(()=> window[fn] && 
 Promise.resolve().then(pzRegisterSave);
 // 2027-01-01 (OPT21): their two save keys by name (tests/opt21 compares them with the modules), the merges when one runs: both modules come after the first screen
 const EXP_SAVE_KEY = 'bramblewood_expedition_v1', EXP_PROGRESS_KEY = 'bramblewood_exprogress_v1';
+// f once the late files (or the named ones) are in. It only waits: asking for them here would put them in line with the start
+function bwWhenLate(f, parts){ if(typeof bwLateIn !== 'function' || bwLateIn(parts)){ try{ f(); }catch(e){} } else setTimeout(()=> bwWhenLate(f, parts), 700); }
 function expeditionRegisterSave(){ if(typeof BramblewoodRogue === 'undefined') return false;
   if(!PROGRESS_KEYS.includes(EXP_SAVE_KEY)) PROGRESS_KEYS.push(EXP_SAVE_KEY); PROGRESS_MERGE_KEYS[EXP_SAVE_KEY] = (...a)=> BramblewoodRogue.mergeSave(...a);
   if(typeof BramblewoodExProgress !== 'undefined'){ if(!PROGRESS_KEYS.includes(EXP_PROGRESS_KEY)) PROGRESS_KEYS.push(EXP_PROGRESS_KEY); PROGRESS_MERGE_KEYS[EXP_PROGRESS_KEY] = (...a)=> BramblewoodExProgress.mergeProgress(...a); } // 2026-12-24 (EXPASYNC5L): Expedition XP, Level and history ride the progress blob
@@ -55131,7 +55133,7 @@ function cos2SyncAvatar(){
 let cos2Toasted = false;
 function cos2Boot(){
   COS.migrateAvatar(loadAvatar());
-  (typeof bwLateAll === 'function' ? bwLateAll('mods') : Promise.resolve()).then(()=> expCosSync()).catch(()=>{}); // 2026-12-25 (EXPASYNC5L-2): Expedition looks earned on another device; 2027-01-01 (OPT21): once the Expedition's module is there
+  bwWhenLate(expCosSync, ['mods']); // 2026-12-25 (EXPASYNC5L-2): Expedition looks earned on another device; 2027-01-01 (OPT21): once the Expedition's module is there
   const r = COS.catchUp(cos2Ctx()), n = r.granted.length + r.packs.length;
   cos2SyncAvatar();
   if(n && !cos2Toasted){ cos2Toasted = true; showToast(TX('ui.cos2-toast-catchup', {n}), 'ok'); }
@@ -66391,7 +66393,7 @@ function nav5MenuHTML(o){
   </div>`;
 }
 // 2026-12-24 (EXPASYNC5L, EXA-Q3): the box is the Expedition (was "Ascend"); its line: the run you left, else the day's twist and when it changes
-function expMenuLine(){ if(typeof bwLateIn === 'function' && !bwLateIn(['mods'])){ bwLateAll('mods').then(()=>{ if(currentTab === 'home' && document.getElementById('homeAscendBtn')) renderHome(); }); return ''; } /* OPT21: the model comes after the first screen, the line with it */
+function expMenuLine(){ if(typeof bwLateIn === 'function' && !bwLateIn(['mods'])){ bwWhenLate(()=>{ if(currentTab === 'home' && document.getElementById('homeAscendBtn')) renderHome(); }, ['mods']); return ''; } /* OPT21: the model comes after the first screen, the line with it */
   try{ const R = BramblewoodRogue, run = expeditionLoad().run;
   if(run && !run.over && expIsV4(run)) return TX('ui.ex4-note', {r: run.round, w: run.wins, max: R.EX.WIN});
   const tw = expTwistInfo(R.dayOf(dungeonDayIndex()).twist); return tw.icon + ' ' + tw.name + ' · ' + expChangesIn(); }catch(e){ return ''; } }
@@ -71271,7 +71273,7 @@ function chromaTap(id, btn){
 }
 // A new Collection level, once, after something the player did: never over a fight, a window or the tutorial (fanfare.md size 2: a tap skips).
 function collCheck(){
-  if(typeof bwLateIn === 'function' && !bwLateIn()){ bwLateAll().then(()=> setTimeout(collCheck, 900)); return; } // 2027-01-01 (OPT21): counting the collection waits for the late files, it stopped every start for four of them
+  if(typeof bwLateIn === 'function' && !bwLateIn()){ bwWhenLate(()=> setTimeout(collCheck, 900)); return; } // 2027-01-01 (OPT21): counting the collection waits for the late files, it stopped every start for four of them
   if((matchState && !matchState.over) || document.querySelector('.coll-up,.pass-overlay,.rr-stage,#cardDetailOverlay:not([hidden]),#packOpenOverlay:not([hidden])')) return;
   try{ if(!localStorage.getItem('bramblewood_arena_tutorial_done')) return; }catch(e){}
   const s = collLoad(), c = collectionStats(), lv = collLevel(collScore(c.ids, s)); if(lv <= s.top) return;
