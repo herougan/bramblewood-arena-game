@@ -2,7 +2,6 @@
 // 2026-12-17 (package CSPENF1, owner 12-17 12:47 "3,4 ok": enforce the Content Security Policy; SECREV2 M1). Checks:
 //   1. static: vercel.json sends an ENFORCING Content-Security-Policy on every route (no Report-Only left), keeps 'unsafe-inline' (one
 //      assembled page), no 'unsafe-eval', no '*' or bare https: where code runs or data goes (script / connect / frame), object-src 'none';
-ok(/(^|;)\s*worker-src [^;]*'self'/.test(POLICY) && /serviceWorker\.register\('(\.?\/)?sw\.js'/.test(fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8')), "1. the service worker (OPT6, 2026-12-31: sw.js, same origin) is covered by worker-src 'self'");
 //   2. browser: the built page served like Vercel serves it (vercel.json's headers, the CSP sent as enforcing even before the switch, so
 //      this file is also the measurement) across the real flows, with 0 `securitypolicyviolation` events and 0 CSP console errors:
 //      first load and the tutorial start (a fresh player), then a seeded save: Effects High (shaders), a conquest fight, a shop pack,
@@ -27,6 +26,7 @@ ok(!!enf, '1. vercel.json: the every-route block sends Content-Security-Policy (
 ok(!VJ.headers.some(b=> b.headers.some(h=> /^Content-Security-Policy-Report-Only$/i.test(h.key))), '1. no Content-Security-Policy-Report-Only header left');
 ok(VJ.headers.filter(b=> b.headers.some(h=> h.key === 'Content-Security-Policy')).length === 1, '1. one CSP block (no second policy to intersect)');
 const POLICY = (enf || all.headers.find(h=> /^Content-Security-Policy/.test(h.key)) || {}).value || '';
+ok(/(^|;)\s*worker-src [^;]*'self'/.test(POLICY) && /serviceWorker\.register\('(\.?\/)?sw\.js'/.test(fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8')), "1. the service worker (OPT6, 2026-12-31: sw.js, same origin) is covered by worker-src 'self'");
 const D = {}; POLICY.split(';').map(s=> s.trim()).filter(Boolean).forEach(s=>{ const [k, ...v] = s.split(/\s+/); D[k] = v; });
 ok(D['default-src'] && D['default-src'].join(' ') === "'self'", "1. default-src 'self'");
 ok(D['script-src'] && D['script-src'].includes("'unsafe-inline'") && !D['script-src'].includes("'unsafe-eval'") && !D['script-src'].includes("'wasm-unsafe-eval'"), "1. script-src keeps 'unsafe-inline' (inline page), no 'unsafe-eval'");
@@ -36,7 +36,6 @@ ok((D['object-src'] || []).join() === "'none'" && (D['base-uri'] || []).join() =
 ok((D['connect-src'] || []).includes('https://' + HOST) && (D['connect-src'] || []).includes('wss://' + HOST), '1. connect-src: the Supabase project (https + wss)');
 ok((D['script-src'] || []).includes('https://accounts.google.com/gsi/client') && (D['frame-src'] || []).includes('https://accounts.google.com/gsi/') && (D['connect-src'] || []).includes('https://accounts.google.com/gsi/') && (D['style-src'] || []).includes('https://accounts.google.com/gsi/style'), "1. Google Identity Services' four documented sources");
 const SRC = ['arena_app.js', ...fs.readdirSync(ROOT).filter(f=> /^bramblewood-.*\.js$/.test(f))].map(rd).join('\n');
-ok(!/serviceWorker\s*\.\s*register/.test(SRC), '1. no service worker in the source (nothing for worker-src / a SW scope to cover)');
 const BUILT = fs.existsSync(path.join(ROOT, 'index.html')) ? ['index.html', ...['assets/js', 'assets/lang'].flatMap(d=> fs.existsSync(path.join(ROOT, d)) ? fs.readdirSync(path.join(ROOT, d)).filter(f=> /\.js$/.test(f)).map(f=> d + '/' + f) : [])] : [];
 const evalUse = BUILT.filter(f=> /\bnew Function\(|[^.\w$]eval\(|\bWebAssembly\.(compile|instantiate)|set(Timeout|Interval)\(\s*['"`]/.test(rd(f)));
 ok(evalUse.length === 0, "1. the built page and its scripts make no string-to-code call (eval, new Function, string timers, WebAssembly): 'unsafe-eval' stays out (" + evalUse.join(', ') + ')');
