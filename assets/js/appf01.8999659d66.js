@@ -1042,6 +1042,7 @@ function refreshTopbarDungeonKey(tab){
   const k = dungeonKeyBadge(dungeonTicketsLeft());
   b.title = k.tip; b.setAttribute('aria-label', k.tip); b.classList.toggle('is-empty', k.empty); const c = b.querySelector('.dk-n'); if(c) c.textContent = k.text;
 }
+function gdFindStart(){ const S = GD.s; if(!S || !S.canStart()) return; S.room.seats[0].deck = publicDeck(myDeckCounts); S.room.seats[0].leader = matchLeaderId(); S.start(); }
 function cqMapPillMount(mainEl, label, map){
   const lay = mainEl && mainEl.parentElement; if(!lay) return; lay.querySelectorAll(':scope > .cq-pill-row').forEach(r=> r.remove());
   if(map && cqNoteFolded !== map.id) cqNoteFolded = null;
@@ -2393,6 +2394,7 @@ function loot1Spawn(m, uid, cardEl, mark){
     LOOT1_EL.set(d, h); }
   if(mark){ h.style.visibility = 'hidden'; return; }
   d.shown = true; h.style.visibility = '';
+  if(d.shard) try{ const sh = h.querySelector('.loot1-shard'); matLootMoment(sh, LOOT1.shardId, L.drops.filter(x=> x.shard && x.shown).length); if(sh) sh.remove(); }catch(e){}
   if(!reducedMotion()) try{ h.firstElementChild.animate([{translate: '0px 0px', scale: '.3', opacity: 0}, {translate: '0px -26px', scale: '1.15', opacity: 1, offset: .45}, {translate: '0px 0px', scale: '1', opacity: 1, offset: .75},
     {translate: '0px -6px', scale: '1', opacity: 1, offset: .87}, {translate: '0px 0px', scale: '1', opacity: 1}], {duration: 560, easing: 'ease-out', fill: 'backwards'}); }catch(e){}
   try{ SoundKit.at(cardEl && cardEl.isConnected ? cardEl : h, ()=>{ if(SoundKit.lootPop) SoundKit.lootPop(2); }); }catch(e){}
@@ -2685,6 +2687,12 @@ function renderSimPools(){
     if(filterEl) filterEl.addEventListener('input', ()=>{ simFilter[side]=filterEl.value; renderSimPools(); });
   });
   updateSimDeckSummary();
+}
+function matInfo(key){
+  const gem = String(key || '').split('+')[0].replace(/2$/, ''), look = MAT_LOOK[key] || MAT_LOOK[gem]; if(!look) return null;
+  if(!look[1]){ const k = socketKind(key); return {name: socketGemName(key), use: socketGemFx(key), face: k ? k.icon : '💎', fam: look[0], greater: gem !== String(key)}; }
+  const d = getCardDefs()[key] || {}, ico = escapeHtml(d.icon || '💠');
+  return {name: _t(d.name || key), use: look[1](), fam: look[0], face: d.art ? `<img src="${escapeAttr(d.art)}" alt="" draggable="false" decoding="async" data-ico="${escapeAttr(d.icon || '💠')}" onerror="this.replaceWith(this.dataset.ico)">` : ico};
 }
 async function forgeFuse(btn, all){
   if(forgeBusy || !forgeSelectedId) return;

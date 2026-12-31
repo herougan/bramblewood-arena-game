@@ -982,6 +982,13 @@ function unlockedDailyDungeons(progress){
   }catch(e){ return []; }
 }
 function dungeonsAdminView(){ return (typeof adminModeEnabled !== 'undefined' && adminModeEnabled) || (typeof devModeEnabled !== 'undefined' && devModeEnabled); }
+function gdRoomTransport(code){ return CoopM.supabaseTransport(sbClient, 'auto-' + code, {clean: netClean}); }
+function gdFindMsg(m){
+  const F = GD.find; if(!F || !F.net || F.met || !m || !m.from || m.from === F.me || m.typeId !== F.typeId || m.hash !== GD.defsHash) return;
+  if(m.t === 'look' && (F.t0 < m.since || (F.t0 === m.since && F.me < m.from))){ const code = CoopM.newRoomCode(); F.net.send({t: 'come', from: F.me, to: m.from, code, typeId: F.typeId, hash: GD.defsHash}); gdFindMeet(code, true); }
+  else if(m.t === 'come' && m.to === F.me && /^[A-Z0-9]{6}$/.test(m.code)) gdFindMeet(m.code, false);
+}
+function gdFindDrop(){ const F = GD.find, S = GD.s; if(S){ try{ S.leave(); }catch(e){} GD.s = null; } if(!F) return; F.met = null; GD.phase = 'search'; }
 function gdRenderCoopBar(){
   const m = matchState, S = GD.s;
   let bar = document.getElementById('coopBar');
@@ -2490,6 +2497,9 @@ function en2GuardStepIn(ev){
   else setTimeout(()=>{ untilt(); gsap.to(g, {left:'0px', top:'0px', duration:.34, ease:'sine.inOut', onComplete:()=>{ g.style.left = ''; g.style.top = ''; if(pos0 === 'static') g.style.position = ''; g.style.zIndex = ''; g.classList.remove('en2-guarding'); }}); }, hitAt + 360);
 }
 function loadRecentOpponents(){ try{ return JSON.parse(localStorage.getItem(RECENT_OPP_KEY)||'[]') || []; }catch(e){ return []; } }
+function matTileHTML(d, o){ const admin = typeof adminModeEnabled !== 'undefined' && adminModeEnabled;
+  return `<div class="mat-tile" data-defid="${escapeAttr(d.id)}">${matIconHTML(d.id, {size: 'xl', n: o && o.n, tap: !admin})}</div>`; }
+function matPopClose(){ const p = document.getElementById('matPop'); if(p) p.remove(); }
 function scalesFound(){ const f = loadDialogueFlags(); return DRAGON_SCALE_NODES.filter(n=> f[scaleFlagKey(n)]); }
 function scaleNodeAt(mapId, key){ return DRAGON_SCALE_NODES.find(n=> n.map===mapId && n.key===key) || null; }
 function homePlaces(){

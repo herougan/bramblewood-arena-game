@@ -377,6 +377,7 @@ function nmRefit(){ document.querySelectorAll('.nm[data-est]').forEach(el=>{ con
 function amendCls(now, own){ now = Number(now)||0; own = Number(own)||0; return now > own ? 'amend-up' : now < own ? 'amend-down' : ''; }
 function cardTileHTML(d, opts){
   opts = opts||{};
+  if(d.cardType === 'materia' && !(opts.asCard || opts.live || opts.hand)) return matTileHTML(d, opts);
   const isCustom = !!liveCards[d.id];
   const locked = !!d.locked && !opts.inPlay;
   const [rA, rB] = rarityStops(d.rarity||'common');
@@ -1173,6 +1174,23 @@ function exitConquestImmersive(){
   try{ if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(()=>{}); }catch(e){}
 }
 function dungeonTabLabel(progress){ const u = unlockedDailyDungeons(progress); return (u.length === 1 && fix9DungeonMembers() <= 1) ? u[0].name : TX('ui.ui6-dailies'); }
+function gdFindTransport(typeId){ if(!sbClient || BW.packed || navigator.onLine === false || !isSignedIn()) return null; return CoopM.supabaseTransport(sbClient, 'find-' + typeId, {clean: netClean}); }
+function gdFindPeerId(){ return (sbClient && isSignedIn() && cloudUserId) || gdLocalPeerId(); }
+function gdSearch(typeId){
+  if(!CoopM) return; if(GD.s || GD.find) return gdShow();
+  if(expeditionGuardStart(()=> gdSearch(typeId))) return;
+  GD.typeId = CoopM.DUNGEONS[typeId] ? typeId : 'hollow';
+  if(!gdDeckOk() || !gdEnergyOk()) return;
+  gdDefs();
+  GD.find = {typeId: GD.typeId, t0: Date.now(), me: gdFindPeerId(), net: null, met: null, ask: false, kept: false, why: '', beat: 0, askMs: GD_FIND_ASK_MS, timer: null};
+  if(!gdFindOffWired){ gdFindOffWired = true; window.addEventListener('offline', gdFindLost); }
+  GD.phase = 'search'; gdFindListen(); GD.find.timer = setInterval(gdFindTick, 1000); gdShow();
+}
+function gdFindMeet(code, host){
+  const F = GD.find; F.met = {host, at: Date.now(), both: false, ready: false, goAt: 0};
+  gdBegin('live', code, host, {transport: gdRoomTransport(code), peerId: F.me, maxHumans: gdPlayers(F.typeId), auto: true});
+  gdRender();
+}
 function dungeon1Advance(m){
   const T = m && m.coop && m.coop.T; if(!T || !CoopM.hasNextPart(T)) return null;
   const adv = CoopM.advancePart(T); if(!adv) return null;
@@ -2064,6 +2082,7 @@ function av1CineOmenSync(m){
   const key = (m.round || 1) + ':' + name, fresh = m._av1Omen !== key; m._av1Omen = key;
   BramblewoodCinematic.omen(name, host, {held: !fresh, quiet: !fresh, reduced: reducedMotion()});
 }
+function matKey(e){ if(e.key === 'Escape'){ matPopClose(); return; } if((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('mat-tap')){ e.preventDefault(); e.stopPropagation(); matPop(e.target); } }
 function scaleFlagKey(n){ return 'scale:' + n.map + ':' + n.key; }
 function scaleTrailComplete(){ return scalesFound().length >= DRAGON_SCALE_NODES.length; }
 function res3ForgeTabOpen(k, mapOverride){

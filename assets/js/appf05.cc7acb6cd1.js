@@ -1123,6 +1123,15 @@ function dungeonKeyBadge(n){
   return {n, text: String(n), empty: n <= 0, tip: `${dungeonTabLabel()} · ${n > 0 ? TX('ui.dungeon-keys-count', {n, cap: dungeonKeyCap()}) : dungeonNoKeysText()}`};
 }
 function gdOpenTypes(){ return CoopM ? Object.keys(CoopM.DUNGEONS).filter(id=> gdPlayerOpen(id)) : []; }
+function gdFindBeat(){ const F = GD.find; if(!F || !F.net || F.met) return; F.beat = Date.now(); F.net.send({t: 'look', from: F.me, since: F.t0, typeId: F.typeId, hash: GD.defsHash}); }
+function gdFindClock(){ const n = Math.max(0, Math.floor((Date.now() - (GD.find ? GD.find.t0 : Date.now())) / 1000)); return Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0'); }
+async function gdFindCpu(){
+  const F = GD.find; if(!F) return; const typeId = F.typeId; gdFindStop(); if(GD.s){ try{ GD.s.leave(); }catch(e){} GD.s = null; } GD.phase = 'closed';
+  await gdCreate(true, typeId); if(GD.s && GD.kind === 'solo') gdFindStart(); else if(!GD.s) gdHide();
+}
+function gdFindLost(){
+  const F = GD.find; if(!F) return; if(F.met) gdFindDrop(); if(F.net) try{ F.net.close(); }catch(e){} F.net = null; F.why = 'lost'; F.ask = true; gdRender();
+}
 function dungeon2Travel(m){
   const bf = document.getElementById('battlefieldEl'); if(!bf || gdType(m.coop.T.typeId).transit !== 'lanterns' || reducedMotion() || fxLevel() === 'none') return;
   bf.querySelectorAll(':scope > .dg2-travel').forEach(e=> e.remove());
@@ -1706,7 +1715,7 @@ function pl2SetStat(el, html, opts){
 }
 function pl2InspireBurst(card, opts){
   opts = opts || {};
-  const tile = card && (card.querySelector('.card-tile') || card); if(!tile || !tile.isConnected) return null;
+  const tile = card && (card.querySelector('.card-tile, .mat-tile') || card); if(!tile || !tile.isConnected) return null;
   if(typeof fxAtLeast === 'function' && !fxAtLeast('low') && !opts.force) return null;
   const host = document.createElement('div'); host.className = 'pl2-insp'; host.setAttribute('aria-hidden', 'true');
   host.innerHTML = '<i class="pl2-insp-ring"></i><b class="pl2-insp-horn">📯</b><i class="pl2-insp-note">♪</i><i class="pl2-insp-note">♫</i><i class="pl2-insp-note">♪</i>';
@@ -1887,6 +1896,11 @@ function wireMatchLogPanel(root){
   box.querySelectorAll('[data-ro-view]').forEach(b=> b.addEventListener('click', ()=> openRecentOpponentDeck(+b.dataset.roView)));
 }
 function forgeReady(id){ const L = getCardLevel(id); if(PROMOTION_PAGE_LIVE && promotionTargets(id).length && L >= Math.max(1, Number((getCardDefs()[id]||{}).promoteAt)||3) && myCurrencies.gold >= PROMOTE_COST.gold && myCurrencies.dust >= PROMOTE_COST.dust) return true; if(L < 10 && L >= playerLevelCap(id)) return false;   return L < 10 ? canAffordLevelUp(L, id) : (limitBreakState(id).ok || (nextPrestigeTier(id) ? canAffordPrestige(id) : false)); }
+function matIconHTML(key, o){
+  o = o || {}; const m = matInfo(key); if(!m) return ''; const tap = o.tap !== false, n = o.n == null ? '' : String(o.n);
+  if(!matWired && typeof document !== 'undefined' && document.addEventListener){ matWired = true; document.addEventListener('click', matTap, true); document.addEventListener('keydown', matKey, true); }
+  return `<span class="mat-ico mat-${o.size || 'md'} mat-fam-${m.fam}${m.greater ? ' mat-greater' : ''}${n === '0' ? ' mat-none' : ''}${tap ? ' mat-tap' : ''}" data-mat="${escapeAttr(key)}"${tap ? ' tabindex="0" role="button"' : ' role="img"'} aria-label="${escapeAttr(m.name + (n ? ': ' + n : ''))}" title="${escapeAttr(m.name)}"><span class="mat-rim" aria-hidden="true"><span class="mat-face">${m.face}</span></span>${n ? `<b class="mat-n" aria-hidden="true">${escapeHtml(n)}</b>` : ''}</span>`;
+}
 function res3ForgeLockedTabHTML(k){ const m = FORGE_MODES[k] || {}; return `<button type="button" role="tab" class="chip forge-mode res3-forge-locked" aria-disabled="true" aria-selected="false" aria-label="${escapeAttr(TX('ui.res3-forge-locked'))}" title="${escapeAttr(TX('ui.res3-forge-locked'))}">${m.icon || ''} <b aria-hidden="true">?</b> <span aria-hidden="true">🔒</span></button>`; }
 function syncCommunityTabs(tab){
   if(tab !== 'friends') try{ npcSuggestRevealed = false; }catch(e){}

@@ -239,7 +239,7 @@ function wireCodexGrid(groupIds){
 }
 function codexWireGridClick(gridEl){
   if(gridEl._cxClick) return; gridEl._cxClick = true;
-  gridEl.addEventListener('click', e=>{ if(Date.now() - codexSwipedAt < 400) return; const t = e.target && e.target.closest && e.target.closest('.card-tile'); if(t && gridEl.contains(t)) openCardDetail(t.getAttribute('data-defid'), {codex:true}); });
+  gridEl.addEventListener('click', e=>{ if(Date.now() - codexSwipedAt < 400) return; const t = e.target && e.target.closest && e.target.closest('.card-tile, .mat-tile'); if(t && gridEl.contains(t)) openCardDetail(t.getAttribute('data-defid'), {codex:true}); });
 }
 function codexFilterCount(){ return [codexFilter.archetype, codexFilter.animal, codexFilter.mechLine, codexFilter.rarity, codexFilter.series, codexFilter.sub, codexSkillsChosen().length ? 1 : '', codexFilter.phylum, codexFilter.kind].filter(Boolean).length; }
 function codexFilterBadge(){
@@ -588,7 +588,7 @@ function btnCostHTML(cost, extra){
   part('🦴', cost.kibble, myCurrencies.kibble||0, 'Kibble');
   part('🍂', cost.gems, myCurrencies.gems||0, 'Gold Leaves');
   part(CURRENCY_META.metal.glyph, cost.metal, myCurrencies.metal||0, TX('ui.econ3-metal'));
-  Object.entries(cost.mats||{}).forEach(([id, n])=>{ if(defs[id]) part(defs[id].icon, n, ownedCount(id), defs[id].name); });
+  Object.entries(cost.mats||{}).forEach(([id, n])=>{ if(defs[id]) part(matIconHTML(id, {size: 'sm', tap: false}) || defs[id].icon, n, ownedCount(id), defs[id].name); });
   (extra||[]).forEach(x=> part(x.icon, x.need, x.have, x.label));
   return parts.length ? `<span class="btn-cost"><span class="bc-sep" aria-hidden="true">·</span>${parts.join('')}</span>` : '';
 }

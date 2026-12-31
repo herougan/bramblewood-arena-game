@@ -56,17 +56,18 @@ const STEPS = [
   {name: 'play-card', run: async (pg, mo)=>{ const u = await pickCard(pg); await tap(pg, `#handStrip [data-handuid="${u}"]`, mo); await pg.waitForTimeout(500); await pg.evaluate("window.__lab.take()"); await tap(pg, '#rowMine [data-slot]', mo); }},
   {name: 'pass', settle: 2500, run: (pg, mo)=> tap(pg, '#n3fPass', mo) /* 2026-12-18 (TESTFIX1218B): layout A moves the real HUD buttons off screen; the fight bar's copies are the taps */},
   {name: 'pitch', run: async (pg, mo)=>{ await pg.waitForFunction("matchState && !matchState.resolving", null, {timeout: 60000}); await pg.waitForTimeout(1500); const u = await pg.evaluate(()=> matchState.players[1].hand[0].uid); await tap(pg, `#handStrip [data-handuid="${u}"]`, mo); await pg.waitForTimeout(500); await pg.evaluate("window.__lab.take()"); await tap(pg, '#dropDiscard', mo); }},
-  {name: 'quit-to-home', settle: 2000, run: async (pg, mo)=>{ await tap(pg, '#n3fMore', mo); await tap(pg, '#nav3Sheet [data-real="quitMatchBtn"]', mo); await tap(pg, '#nav3Sheet [data-real="quitMatchBtn"]', mo); /* tap twice to quit */ }},
+  {name: 'quit-to-home', settle: 2000, run: async (pg, mo)=>{ let q = '#n3fQuit'; /* 2026-12-31 (BATTLE3): the bar has its own door; behind ⋯ only where there is no room */ if(!(await pg.isVisible(q))){ await tap(pg, '#n3fMore', mo); q = '#nav3Sheet [data-real="quitMatchBtn"]'; } await tap(pg, q, mo); await tap(pg, q, mo); /* tap twice to quit */ }},
   {name: 'open-deck', run: (pg, mo)=> tap(pg, '[data-n3="camp"]' /* 2026-12-18 (TESTFIX1218D): Home's tile list moved to the bar */, mo), pre: 'home'},
-  {name: 'return-home-from-deck', run: (pg, mo)=> tap(pg, '#brandHomeBtn', mo)},
+  {name: 'return-home-from-deck', run: async (pg, mo)=> tap(pg, await homeDoor(pg), mo)},
   {name: 'open-codex', settle: 2500, run: (pg, mo)=> tap(pg, '[data-n3="codex"]' /* 2026-12-18 (TESTFIX1218D): Home's tile list moved to the bar */, mo), pre: 'home'},
-  {name: 'return-home-from-codex', run: (pg, mo)=> tap(pg, '#brandHomeBtn', mo)},
+  {name: 'return-home-from-codex', run: async (pg, mo)=> tap(pg, await homeDoor(pg), mo)},
   {name: 'open-shop', run: (pg, mo)=> tap(pg, '[data-n3="shop"]' /* 2026-12-18 (TESTFIX1218D): Home's tile list moved to the bar */, mo), pre: 'home'},
   {name: 'open-pack', special: 'pack'},
-  {name: 'return-home', run: (pg, mo)=> tap(pg, '#brandHomeBtn', mo)}
+  {name: 'return-home', run: async (pg, mo)=> tap(pg, await homeDoor(pg), mo)}
 ];
 const IS_HOME = "document.body.dataset.tab === 'home'";
-async function goHome(pg, mo){ if(!(await pg.evaluate(IS_HOME))){ await tap(pg, '#brandHomeBtn', mo); await pg.waitForFunction(IS_HOME, null, {timeout: 20000}); await pg.waitForTimeout(1500); } }
+const homeDoor = async pg=> (await pg.isVisible('#brandHomeBtn')) ? '#brandHomeBtn' : '[data-n3="home"]'; // 2026-12-31 (VILLAGE2): the map has no logo; the bar's Village is the way home
+async function goHome(pg, mo){ if(!(await pg.evaluate(IS_HOME))){ await tap(pg, await homeDoor(pg), mo); await pg.waitForFunction(IS_HOME, null, {timeout: 20000}); await pg.waitForTimeout(1500); } }
 // reduce a take(): the tap's interaction (longest event duration of the interaction with the longest), handler ms (processingEnd - processingStart summed over its events), long tasks, CLS
 function reduceTake(t){
   const byId = {}; t.ev.forEach(e=>{ (byId[e.id] = byId[e.id] || []).push(e); });
