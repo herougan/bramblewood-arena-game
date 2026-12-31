@@ -1,3 +1,12 @@
+## 2026-12-31 Package PACKART1: painted packs you can pick up, turn over and tear (owner 12-27 item 25)
+- **Players:** every pack wears its own painting, 15 in all: raspberries for the Hedgerow Pouch, a glowing mushroom for the Gloomroot Trunk, a whale for the Deep Bundle. The same pack hangs in the Shop, lies on the trader's barrow, in the map's rewards, on the results and the level track, and is the one you open.
+- **Pick it up:** the small pack on the Shop's counter opens it large. It leans to the pointer with a glint, and a tap or a sideways drag turns it over: its back lists the chance per card of each rarity (never shown before; ??? for one not met yet).
+- **The opening:** the strip tears from the end your finger starts at, light in the best card's colour grows out of the gap, the foil flashes, three cards rise out and the wrapper drops away under them. Tear to first card 0.65 s, as before; Skip, Escape, Enter as before. With reduced motion the pack fades to its cards.
+- **Behind it** wait the next packs in their own wrappers. Once the pack has settled nothing on it moves (it floated and shimmered without end).
+- **Fixed:** the white frame round the strip while you tear it.
+- **Numbers:** NUMBERS
+- **Refers to:** (a) Hearthstone and Pokemon TCG Pocket, the pack as a real object · (b) Disney's anticipation and follow-through; Peak-end rule. Read first: `docs/knowledge/pack-opening.md`.
+- **Code:** `boosterHTML`, `openPackView`, `packOddsRows`, `.pk` over the Detail card's engine; pictures from `tools/art/art33_packs.py`, copied to `assets/packs/`. Decisions PACKART1-1..3. Test: `tests/packart1-2026-12-31.js`. Pictures: `docs/design/packart1/`.
 ## 2026-12-31 Package OPT14: the card table is built once
 - **Players:** a tap on a tab and the opening of a fight no longer build the whole card table again (5-10 ms here, 20-40 on a phone 4x slower; up to seven times in the session's first fight). The first download is 18 KB smaller: a depth picture nothing has read since 10-12 is out.
 - **Code:** `baseCardDefs` keeps the big layer (every card at the player's level) until the signature, a live edit or a save changes it; `invalidateCardDefs(true)` renews only a fight's own cards on top. `cheat2FightStart` asks for the table once. Test: `tests/opt14-2026-12-31.js`.

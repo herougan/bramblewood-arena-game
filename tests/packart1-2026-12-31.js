@@ -48,6 +48,8 @@ const rd = f=> fs.readFileSync(path.join(ROOT, f), 'utf8'), app = rd('arena_app.
       // the chances on the back against the roll itself
       const sim = await pg.evaluate(()=> getShopPacks().map(p=>{ const defs = getCardDefs(), n = {}, N = 4000; let t = 0; for(let i = 0; i < N; i++) for(const id of rollPackCards(p)){ const k = packRarityClass(defs[id].rarity); n[k] = (n[k] || 0) + 1; t++; } const o = window.rarityRevealedForPlayer; window.rarityRevealedForPlayer = ()=> true; const rows = packOddsRows(p); window.rarityRevealedForPlayer = o; const by = Object.fromEntries(rows);
         return {id: p.id, off: Math.max(...[...new Set(Object.keys(n).concat(Object.keys(by)))].map(k=> Math.abs((n[k] || 0) / t - (by[k] || 0)))) * 100, rows: rows.map(([k, v])=> k + ' ' + (v * 100).toFixed(2) + '/' + ((n[k] || 0) / t * 100).toFixed(2)).join(', ')}; }));
+      const fit = await pg.evaluate(async()=>{ const o = window.rarityRevealedForPlayer, out = []; window.rarityRevealedForPlayer = ()=> true; for(const p of getShopPacks()){ openPackView(p); await new Promise(r=> setTimeout(r, 700)); const a = document.querySelector('.pk-odds'), q = document.querySelector('.pk-hold .dc'); if(a.offsetHeight > q.offsetHeight * .84 || [...a.children].some(e=> e.scrollWidth > a.clientWidth)) out.push(p.id + ' ' + a.offsetHeight + '/' + q.offsetHeight); bwSheetClose(); } window.rarityRevealedForPlayer = o; return out; });
+      ok(!fit.length, 'every rarity of every pack fits on its back ' + fit.join(', '));
       sim.forEach(r=> ok(r.off < 1.6, `${r.id}: the back's chances are the roll's (at most ${r.off.toFixed(2)} points off; ${r.rows})`)); }
     await pg.close(); }
   { // reduced motion: no flight, no turn; the pack fades and the cards are there
