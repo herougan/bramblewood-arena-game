@@ -7765,10 +7765,12 @@ const Music2 = (()=>{
     let i = 0, built = 0;
     // each note gets a voice gain on its part's bus (its instrument returns when it falls silent); the graph is built WIN s ahead at each
     // suspend and silent voices are unplugged, so the renderer only carries the notes that sound (one graph of every note cost 3-8x more)
-    const sched = upTo=>{ const s0 = Date.now(); R = myR; while(i < ev.length && ev[i].t < upTo){ const e = ev[i++], vg = oc.createGain(); vg.connect(bus(e.part)); live.push([vg, INST[e.inst](oc, vg, e.t, e.f, e.d, e.v, nz)]); } built += Date.now() - s0; };
-    return Promise.all(noises).then(()=> new Promise((res, rej)=> idle(()=>{ try{ sched(WIN + 0.25);
-      for(let s = WIN; s < total - 0.1; s += WIN) oc.suspend(s).then(()=>{ try{ for(let k = live.length - 1; k >= 0; k--) if(live[k][1] < s){ live[k][0].disconnect(); live.splice(k, 1); } sched(s + WIN + 0.25); }catch(err){ rej(err); } oc.resume(); });
-      oc.startRendering().then(buf=>{ const N = Math.round(plan.L*buf.sampleRate);
+    // 2026-12-31 (OPT20): a few notes at a time (5 ms, then the page's turn): a second of music was one task of 30-110 ms on a weak phone. The renderer stands still meanwhile, and every slice takes up this piece's own dice
+    const sched = upTo=> new Promise((done, no)=>{ const step = ()=>{ try{ const s0 = performance.now(); R = myR; while(i < ev.length && ev[i].t < upTo){ const e = ev[i++], vg = oc.createGain(); vg.connect(bus(e.part)); live.push([vg, INST[e.inst](oc, vg, e.t, e.f, e.d, e.v, nz)]);
+      if(performance.now() - s0 > 5 && !document.hidden){ built += performance.now() - s0; return setTimeout(step, 4); } } built += performance.now() - s0; done(); }catch(err){ no(err); } }; step(); });
+    return Promise.all(noises).then(()=> new Promise((res, rej)=> idle(()=>{ try{
+      for(let s = WIN; s < total - 0.1; s += WIN) oc.suspend(s).then(()=>{ for(let k = live.length - 1; k >= 0; k--) if(live[k][1] < s){ live[k][0].disconnect(); live.splice(k, 1); } return sched(s + WIN + 0.25); }).catch(rej).then(()=> oc.resume());
+      sched(WIN + 0.25).then(()=> oc.startRendering()).then(buf=>{ const N = Math.round(plan.L*buf.sampleRate);
         for(let ch = 0; ch < buf.numberOfChannels; ch++){ const d = buf.getChannelData(ch); if(!plan.sting) for(let k = N; k < d.length; k++) d[k - N] += d[k]; }
         let sum = 0, cnt = 0, pk = 0; const a = buf.getChannelData(0), b = buf.getChannelData(1), end = plan.sting ? a.length : N;
         for(let k = 0; k < end; k += 7){ const x = Math.max(Math.abs(a[k]), Math.abs(b[k])); sum += a[k]*a[k] + b[k]*b[k]; cnt += 2; if(x > pk) pk = x; }
@@ -45041,6 +45043,7 @@ function fitTopRowControls(){
       more.addEventListener('click', trcMenuOpen);
       const sw = row.querySelector('.settings-wrap'); if(sw && sw.nextSibling) row.insertBefore(more, sw.nextSibling); else row.appendChild(more); }
     row.classList.remove('is-compact', 'is-menu'); play.classList.remove('trc-wrap');
+    if(document.documentElement.dataset.layout !== 'B') return; // 2026-12-31 (OPT20): layouts A and C park these buttons off the screen (the fight bar has its own), so nothing is left to fit; three layouts of the freshly drawn match (120-170 ms at 4x) for nothing
     const vw = fitTopRowControls._vw || (fitTopRowControls._vw = document.documentElement.clientWidth || window.innerWidth); // 2026-12-31 (LAG5): kept until the window changes size; asking made the browser lay the freshly rebuilt match out once more (30 ms of a redraw at 4x)
     // 2026-11-12 (package PERF3): the fit is three forced layouts with every child's flex rewritten, and every round redraws this row. The answer only changes with the
     // viewport width, the row's text (castle health, deck count, button labels) and the font, so the last answer for the same three is re-applied without measuring.
