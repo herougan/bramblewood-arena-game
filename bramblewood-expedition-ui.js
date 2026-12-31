@@ -214,7 +214,7 @@ function expPickNow(run){ const at = [run.id, run.fights, run.done, run.path, ru
   return {opts, x: opts.find(x=> x.key === expPick.key)}; }
 const expAnswer = (run, x, ids)=>{ const n = expNeed(run, x.o); return Object.assign({pick: run.pending.k === 'camp' ? x.key : Number(x.key)}, x.o.id === 'train' || n > 1 ? {cards: ids.slice()} : n ? {card: ids[0]} : {}); };
 function expTargets(run, x, ids){ const n = expNeed(run, x.o); return x.o.id === 'train' ? Object.keys(run.army) : [...new Set(BramblewoodRogue.optTargets(expeditionCtx(), run, x.o, Math.min(ids.length, n - 1)).concat(ids))].sort(); }
-const expTileOf = (r, x, tag)=>{ const d = expIsV4(r) && getCardDefs()[expV4Id(x, r, tag)] || referenceBaseDefs()[x]; return d ? cardTileHTML(d, {inPlay: true}) : ''; }; // a card as that run has it
+function expTileOf(r, x, tag){ const d = expIsV4(r) && getCardDefs()[expV4Id(x, r, tag)] || referenceBaseDefs()[x]; return d ? cardTileHTML(d, {inPlay: true}) : ''; } // a card as that run has it
 // a card before and after: its two tiles; gone: struck out; turned into another: a question mark until it is done
 function expChange(a, b, id, known){
   const own = (r, x)=> r.army[x] | 0, now = own(a, id), then = own(b, id), grew = Object.keys(b.army).find(x=> own(b, x) > own(a, x) && x !== id), tile = expTileOf;
@@ -247,7 +247,7 @@ function expShopHTML(run, defs){
     <button type="button" class="btn primary" data-ex="choose" ${expC({leave: true})}>${escapeHtml(TX('ui.ex-leave-shop'))}</button></div>`;
 }
 function renderExpeditionSubTab(body){
-  if(!body || typeof BramblewoodRogue === 'undefined') return;
+  if(!body || typeof BramblewoodRogue === 'undefined') return; expCuesMake(); // EXFX1
   const R = BramblewoodRogue, st = expeditionLoad(), run = st.run, live = run && !run.over, defs = referenceBaseDefs();
   expeditionOnSaveChanged = ()=>{ if(currentTab === 'play' && playSubTab === 'expedition' && !matchState){ const b = document.getElementById('playSubBody'); if(b) renderExpeditionSubTab(b); } }; // a cloud merge redraws the open screen
   if(!(live && !expIsV4(run) && expView === 'play')) return renderExpedition4(body, st); // 2026-12-24 (EXPASYNC5L): the v 4 home and screens; a v 2 run in progress finishes on these (its map, stops and fights)
@@ -599,7 +599,7 @@ function expGained(a, b, x){
     lines: x.o.id === 'temper' ? [x.o.s === 'hp' ? TX('ui.ex-fx-hp', {n: R.BR_UP.hp}) : x.o.s === 'mend' ? TX('ui.ex-fx-winHeal', {n: R.BR_UP.mend}) : TX('ui.ex-fx-' + x.o.s, {n: R.BR_UP[x.o.s]})] /* the random stat, shown */ : x.ids.length ? x.ids.map(name).concat(x.o.id === 'transmute' ? joined.map(id=> TX('ui.exl-joins', {name: name(id)})) : []) : t.lines, cue: 'nodeUnlock'}; }
   else if(x.copy) return expDid = `👯 ${name(x.copy)} ×${b.army[x.copy]}`, expCue('cardFlip'), null;
   if(out && hp[0] !== hp[1]) out.lines.push(`🌿 ${hp[0]} → ${hp[1]}`);
-  if(out && x.o){ const k = a.pending.k === 'camp' ? 'camp' : a.pending.a; out.s = {k, o: x.o, ids: x.ids, a, b, art, fld}; out.cue = EXP_FX[k].still; } // EXFX1: what its scene shows
+  if(out && x.o){ const k = a.pending.k === 'camp' ? 'camp' : a.pending.a; out.s = {k, o: x.o, ids: x.ids, a, b, art, fld}; out.cue = expFxOf(k).still; } // EXFX1: what its scene shows
   return out; }
 function expFanfare(t){ if(!expMoves()) return; document.querySelectorAll('.ex8-fan').forEach(x=> x.remove());
   const ov = document.createElement('div'); ov.className = 'ex8-fan'; ov.setAttribute('aria-hidden', 'true'); // the page's own line (role status) says it to a reader
@@ -642,13 +642,13 @@ function expQuestsHTML(p){ const q = BramblewoodExProgress.questsView(p, dungeon
 // army, the Shop stamps, pays and hands over. The choice is saved before the scene begins, so a tap ends it at once and the next page answers the next tap. The first time 1.2 s,
 // then 0.95, then 0.75. Reduced motion and Effects None: the line on the next page and one sound, as before.
 // Refers to: (a) Slay the Spire's campfire and forge, Hearthstone's "real and physical" objects · (b) Disney's 12 principles (anticipation, staging, follow-through), Juice (Jonasson and Purho)
-const EXP_FX = { // at: [part of the scene, cue, ...its arguments]; still: the one sound without motion
+function expFxOf(k){ return { // functions, not tables: they come with the Expedition's own file, so the start carries none of it. at: [part of the scene, cue, ...its arguments]; still: the one sound without motion
   lab: {still: 'exLift', at: [[.2, 'exDip'], [.36, 'exBrew'], [.6, 'exLift']], p: [['#d8ffc4', .2, 8, 'splash'], ['#d8ffc4', .32, 7, 'rise'], ['#9af0a0', .62, 9, 'splash']]},
   forge: {still: 'forgeStrike', at: [[.2, 'forgeHit', 0, false], [.38, 'forgeHit', 1, false], [.56, 'forgeHit', 2, true]], p: [['#ffd36a', .2, 7, 'spark'], ['#ffb347', .38, 8, 'spark'], ['#fff0b0', .56, 13, 'spark']]},
   altar: {still: 'exLight', at: [[.04, 'exRise'], [.56, 'exLight']], gone: [.3, 'exBurn'], p: [['#fff3c4', .56, 12, 'fall']], ash: ['#ff9a3c', .28, 14, 'rise']},
   camp: {still: 'exFlare', at: [[.3, 'exFlare']], by: {rest: [.52, 'moonHowl'], cook: [.5, 'bubble'], drill: [.62, 'exDrum'], tales: [.5, 'pageTurn']}, p: [['#ffcf5a', .3, 14, 'rise'], ['#ff8a3c', .42, 8, 'rise']]},
-  temple: {still: 'exWave', at: [[.1, 'exWave'], [.58, 'exSeat']], p: [['#d9f0e4', .58, 12, 'splash']]}};
-(()=>{ const P = typeof SoundKit !== 'undefined' && SoundKit.prim; if(!P) return; const {tone, fnoise, sweep} = P; // built from the kit's own parts, behind its gates; made here, so the first screen carries none of it
+  temple: {still: 'exWave', at: [[.1, 'exWave'], [.58, 'exSeat']], p: [['#d9f0e4', .58, 12, 'splash']]}}[k]; } // EXFX1-FX-END
+function expCuesMake(){ const P = typeof SoundKit !== 'undefined' && SoundKit.prim; if(!P || SoundKit.exDip) return; const {tone, fnoise, sweep} = P; // built from the kit's own parts, behind its gates
   Object.entries({
     exDip(){ fnoise(.16, .09, {type: 'lowpass', freq: 1400, freqEnd: 300, attack: .004}); sweep(420, 130, .16, 'sine', .08); },
     exBrew(){ [0, .07, .13, .2, .25].forEach((d, i)=> sweep(260 + i * 60, 520 + i * 90, .06, 'sine', .045, d)); },
@@ -665,15 +665,15 @@ const EXP_FX = { // at: [part of the scene, cue, ...its arguments]; still: the o
     exStep(){ sweep(74, 38, .2, 'sine', .16); fnoise(.12, .08, {type: 'lowpass', freq: 320, freqEnd: 120, attack: .003, crackle: .04}); },
     exTally(i){ tone(523 * Math.pow(2, (i | 0) / 12), .07, 'triangle', .035); },
     exStamp(){ sweep(220, 60, .14, 'sine', .14); fnoise(.06, .11, {type: 'lowpass', freq: 1600, freqEnd: 400, attack: .001}); fnoise(.16, .03, {type: 'bandpass', freq: 2400, attack: .02, delay: .05}); },
-  }).forEach(([n, f])=>{ SoundKit[n] = f; }); })();
-const expProp = (c, cls)=> `<i class="ex9-prop ${cls || ''}" style="--c:${c * 10}%"></i>`; // a cell of art/expedition/props.webp (tools/art/exfx1_props.py)
+  }).forEach(([n, f])=>{ SoundKit[n] = f; }); }
+function expProp(c, cls){ return `<i class="ex9-prop ${cls || ''}" style="--c:${c * 10}%"></i>`; } // a cell of art/expedition/props.webp (tools/art/exfx1_props.py)
 // a small sign of life by the host while you choose: bubbles, sparks, a candle, the fire, a ripple, the lantern; it plays about 20 s after the page is drawn, then all is still (no frame when nobody looks)
-const expIdle = k=> `<span class="ex9-idle ${k}" aria-hidden="true">${k === 'camp' ? [1, 2, 3].map(c=> expProp(c, 'f' + c)).join('') : k === 'shop' ? expProp(5) : '<b></b><b></b><b></b>'}</span>`;
-const expRnd = (lo, hi)=> Math.round(lo + Math.random() * (hi - lo));
+function expIdle(k){ return `<span class="ex9life ${k}" aria-hidden="true">${k === 'camp' ? [1, 2, 3].map(c=> expProp(c, 'f' + c)).join('') : k === 'shop' ? expProp(5) : '<b></b><b></b><b></b>'}</span>`; }
+function expRnd(lo, hi){ return Math.round(lo + Math.random() * (hi - lo)); }
 function expBits(list){ return list.map(([c, at, n, how])=> Array.from({length: n}, (_, i)=>{ const side = i % 2 ? 1 : -1, [x, y, l] = how === 'spark' ? [side * expRnd(50, 150), expRnd(-110, 30), 0] : how === 'rise' ? [expRnd(-24, 24), -expRnd(110, 260), expRnd(-70, 70)] : how === 'fall' ? [expRnd(-10, 10), expRnd(60, 150), expRnd(-80, 80)] : [side * expRnd(24, 110), -expRnd(20, 130), side * 30];
   return `<b class="ex9-p ${how}" style="--c:${c};--dx:${x}px;--dy:${y}px;--l:${l}px;--at:${(at + Math.random() * .06).toFixed(3)};--s:${expRnd(1, 2) * 4}px"></b>`; }).join('')).join(''); }
-let expSceneEnd = null; const expPlayed = {};
-function expScene(t, done){ const s = t && t.s, F = s && EXP_FX[s.k]; if(!F || !expMoves()) return false; if(expSceneEnd) expSceneEnd();
+let expSceneEnd = null, expMet = ''; const expPlayed = {};
+function expScene(t, done){ const s = t && t.s, F = s && expFxOf(s.k); if(!F || !expMoves()) return false; if(expSceneEnd) expSceneEnd();
   const {k, o, ids, a, b} = s, own = (r, id)=> r.army[id] | 0, emo = i=> `<i class="ex8-emo">${i}</i>`, joined = Object.keys(b.army).filter(id=> own(b, id) > own(a, id)), n = expPlayed[k] = (expPlayed[k] | 0) + 1, ms = n === 1 ? 1200 : n === 2 ? 950 : 750;
   const stay = ids.filter(id=> own(b, id)), gone = ids.length > stay.length, face = k === 'camp' && a.leader ? expTileOf(a, a.leader) : '', icon = k === 'temple' && s.fld ? BramblewoodRogue.TEMPLE[s.fld].i : t.icon;
   const go = ids.length ? ids.map(id=> expTileOf(a, id, '~exw')) : o.id === 'culture' ? [] : [face || emo(icon)];
@@ -692,7 +692,7 @@ function expScene(t, done){ const s = t && t.s, F = s && EXP_FX[s.k]; if(!F || !
   const last = setTimeout(end, ms); document.body.appendChild(ov); ov.onclick = end; addEventListener('keydown', key, true); return true; }
 // The Shop: Shells hop from your purse to the shelf, the seller's paw comes down on it, the thing flies to your army; Reroll deals the shelf anew; Trim cuts the card in two. Only ghosts over
 // the page (0.6 s, no taps taken), so buying goes on at any speed.
-function expTillFx(x, a, b){ if(!a || !b || expSwap || (a.shells === b.shells && !x.trim)) return; const q = s=> document.querySelector('#playSubBody ' + s); if(!expMoves()) return expCue(x.deal ? 'riffle' : x.trim ? 'exSnip' : 'exTill');
+function expTillFx(x, a, b){ if(!a || !b || expSwap || JSON.stringify([a.army, a.relics, a.patches, a.pending]) === JSON.stringify([b.army, b.relics, b.patches, b.pending])) return; const q = s=> document.querySelector('#playSubBody ' + s); if(!expMoves()) return expCue(x.deal ? 'riffle' : x.trim ? 'exSnip' : 'exTill');
   if(x.deal){ const g = q('.ex7-goods'); if(g) g.classList.add('deal'); return expCue('riffle'); }
   const at = e=>{ const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r]; }, ov = document.createElement('div'), purse = q('.ex-hud .ex-pill:nth-child(3)'), deck = q('[data-ex="army"]'); ov.className = 'ex9-till'; ov.setAttribute('aria-hidden', 'true');
   if(x.trim){ const h = `<span class="ex9-c">${expTileOf(a, x.trim, '~exw')}</span>`; ov.innerHTML = `<div class="ex9-half l">${h}</div><div class="ex9-half r">${h}</div>`; expCue('exSnip'); }
@@ -700,7 +700,7 @@ function expTillFx(x, a, b){ if(!a || !b || expSwap || (a.shells === b.shells &&
     ov.innerHTML = [0, 1, 2].map(i=> `<b style="left:${px}px;top:${py}px;--dx:${gx - px}px;--dy:${gy - py}px;--d:${i * 60}ms">🐚</b>`).join('') + `<span class="ex9-fly" style="left:${r.left}px;top:${r.top}px;width:${r.width}px;--dx:${dx - gx}px;--dy:${dy - gy}px">${thing.outerHTML}</span><span class="ex9-stamp" style="left:${gx}px;top:${gy}px">${expProp(10)}</span>`; expCue('exTill'); }
   document.querySelectorAll('.ex9-till').forEach(e=> e.remove()); document.body.appendChild(ov); setTimeout(()=> ov.remove(), 750); }
 // The day's boss walks in: three steps, each nearer and heavier, then its face; the run's end: the wins light one by one and the stamp comes down. On the page itself: a tap is the page's own.
-function expArrive(key){ const page = document.querySelector('#playSubBody .ex'), later = (ms, f)=> setTimeout(()=>{ if(page.isConnected && page.classList.contains('arrive')) f(); }, ms); if(!page || !['boss', 'won', 'end'].includes(key)) return;
+function expArrive(key){ const page = document.querySelector('#playSubBody .ex'), later = (ms, f)=> setTimeout(()=>{ if(page.isConnected && page.classList.contains('arrive')) f(); }, ms); const run = expeditionLoad().run, met = run && [run.id, run.round, key].join(':'); if(!page || !['boss', 'won', 'end'].includes(key) || expMet === met) return; expMet = met; // once a boss, once a run
   page.classList.add('arrive'); const calm = ()=> page.classList.remove('arrive'); page.addEventListener('pointerdown', calm, {once: true}); setTimeout(calm, 1500);
   if(key === 'boss'){ [40, 300, 560].forEach(ms=> later(ms, ()=> expCue('exStep'))); return; }
   const big = page.querySelector('.ex4-big'), n = big ? parseInt(big.textContent, 10) || 0 : 0, gap = Math.min(70, 600 / Math.max(1, n)); if(!big) return;

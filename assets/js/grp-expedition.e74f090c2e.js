@@ -171,6 +171,7 @@ function expPowerOpts(run){ const p = run.pending, camp = p.k === 'camp', list =
 function expPickNow(run){ const at = [run.id, run.fights, run.done, run.path, run.pending.a || 'camp'].join(':'), opts = expPowerOpts(run); if(expPick.at !== at) expPick = {at, key: (opts.find(x=> x.ok) || {}).key, ids: []};
   return {opts, x: opts.find(x=> x.key === expPick.key)}; }
 function expTargets(run, x, ids){ const n = expNeed(run, x.o); return x.o.id === 'train' ? Object.keys(run.army) : [...new Set(BramblewoodRogue.optTargets(expeditionCtx(), run, x.o, Math.min(ids.length, n - 1)).concat(ids))].sort(); }
+function expTileOf(r, x, tag){ const d = expIsV4(r) && getCardDefs()[expV4Id(x, r, tag)] || referenceBaseDefs()[x]; return d ? cardTileHTML(d, {inPlay: true}) : ''; }
 function expChange(a, b, id, known){
   const own = (r, x)=> r.army[x] | 0, now = own(a, id), then = own(b, id), grew = Object.keys(b.army).find(x=> own(b, x) > own(a, x) && x !== id), tile = expTileOf;
   const n = k=> k > 1 || now !== then ? `<u>×${k}</u>` : '';
@@ -202,7 +203,7 @@ function expShopHTML(run, defs){
     <button type="button" class="btn primary" data-ex="choose" ${expC({leave: true})}>${escapeHtml(TX('ui.ex-leave-shop'))}</button></div>`;
 }
 function renderExpeditionSubTab(body){
-  if(!body || typeof BramblewoodRogue === 'undefined') return;
+  if(!body || typeof BramblewoodRogue === 'undefined') return; expCuesMake();
   const R = BramblewoodRogue, st = expeditionLoad(), run = st.run, live = run && !run.over, defs = referenceBaseDefs();
   expeditionOnSaveChanged = ()=>{ if(currentTab === 'play' && playSubTab === 'expedition' && !matchState){ const b = document.getElementById('playSubBody'); if(b) renderExpeditionSubTab(b); } };
   if(!(live && !expIsV4(run) && expView === 'play')) return renderExpedition4(body, st);
@@ -314,6 +315,11 @@ function expTipHTML(i){ if(expTutLoad().off) return ''; return `<p class="ex-tip
 function expProgressLoad(meta){ const P = BramblewoodExProgress; let raw = null; try{ raw = localStorage.getItem(P.KEY); }catch(e){} const p = P.parse(raw); if(raw == null && meta) P.catchUp(p, meta); return p; }
 function expUnlocked(meta){ const R = BramblewoodRogue, ctx = expeditionCtx(), pool = [];
   for(let a = 1; a <= R.EX.TIER_ODDS.length; a++) pool.push(...R.cardPool(ctx, a)); return BramblewoodExProgress.unlockedFor(expProgressLoad(meta), pool); }
+function expV4Id(id, side, tag){ const base = referenceBaseDefs(); if(matchState || !base[id]) return id; const tmp = {};
+  expeditionArmyDeck(Object.assign(expV4Side(side || {}, 1), {army: {[id]: 1}, levels: {[id]: EXP_LEVEL}}), base, tmp);
+  const d = Object.values(tmp)[0]; if(!d) return id; const xid = d.id + (tag || '~ex'), o = Object.assign({}, d, {id: xid});
+  if(JSON.stringify(matchDefsOverlay[xid]) !== JSON.stringify(o)){ matchDefsOverlay[xid] = o; invalidateCardDefs(true); }
+  return xid; }
 function expV4Def(id, run){ const x = expV4Id(id, run); return getCardDefs()[x] || referenceBaseDefs()[id]; }
 function expV4Tile(id, run, attrs, sel){ const d = expV4Def(id, run); if(!d) return ''; return `<button type="button" class="ex-offer${sel ? ' sel' : ''}" ${attrs} aria-pressed="${!!sel}">${cardTileHTML(d, {inPlay: true})}</button>`; }
 function expHearts(n){ const max = BramblewoodRogue.EX.HEARTS, g = expLook('ex-heart'); return `<span class="ex4-hearts" role="img" aria-label="${escapeAttr(TX('ui.ex4-hearts-aria', {n, max}))}">${g.repeat(Math.max(0, n))}<span class="ex5-spent">${g.repeat(Math.max(0, max - n))}</span></span>`; }
@@ -502,7 +508,7 @@ function expGained(a, b, x){
     lines: x.o.id === 'temper' ? [x.o.s === 'hp' ? TX('ui.ex-fx-hp', {n: R.BR_UP.hp}) : x.o.s === 'mend' ? TX('ui.ex-fx-winHeal', {n: R.BR_UP.mend}) : TX('ui.ex-fx-' + x.o.s, {n: R.BR_UP[x.o.s]})]   : x.ids.length ? x.ids.map(name).concat(x.o.id === 'transmute' ? joined.map(id=> TX('ui.exl-joins', {name: name(id)})) : []) : t.lines, cue: 'nodeUnlock'}; }
   else if(x.copy) return expDid = `👯 ${name(x.copy)} ×${b.army[x.copy]}`, expCue('cardFlip'), null;
   if(out && hp[0] !== hp[1]) out.lines.push(`🌿 ${hp[0]} → ${hp[1]}`);
-  if(out && x.o){ const k = a.pending.k === 'camp' ? 'camp' : a.pending.a; out.s = {k, o: x.o, ids: x.ids, a, b, art, fld}; out.cue = EXP_FX[k].still; }
+  if(out && x.o){ const k = a.pending.k === 'camp' ? 'camp' : a.pending.a; out.s = {k, o: x.o, ids: x.ids, a, b, art, fld}; out.cue = expFxOf(k).still; }
   return out; }
 function expFanfare(t){ if(!expMoves()) return; document.querySelectorAll('.ex8-fan').forEach(x=> x.remove());
   const ov = document.createElement('div'); ov.className = 'ex8-fan'; ov.setAttribute('aria-hidden', 'true');
@@ -530,9 +536,36 @@ function expSettings(draw){
       expView = expIsV4(run) ? 'play' : 'front'; expSelect = null; expMapOpen = false; draw(); }); }; }
 function expQuestsHTML(p){ const q = BramblewoodExProgress.questsView(p, dungeonDayIndex());
   return `<div class="ex8-quests"><p class="ex-kit-h">${escapeHtml(TX('ui.exl-quests'))}</p>${q.map(x=> `<div class="ex8-quest${x.paid ? ' paid' : ''}"><span>${escapeHtml(expQuestName(x))}${x.old ? ` <small>${escapeHtml(TX('ui.exl-q-old'))}</small>` : ''}</span>${x.paid ? '<b>✓</b>' : x.done ? `<button type="button" class="btn primary small" data-ex="claim" data-v="${escapeAttr(x.key)}">${escapeHtml(TX('ui.exl-q-claim', {n: x.xp}))}</button>` : `<b>${x.have}/${x.n}</b>`}</div>`).join('')}</div>`; }
+function expFxOf(k){ return {
+  lab: {still: 'exLift', at: [[.2, 'exDip'], [.36, 'exBrew'], [.6, 'exLift']], p: [['#d8ffc4', .2, 8, 'splash'], ['#d8ffc4', .32, 7, 'rise'], ['#9af0a0', .62, 9, 'splash']]},
+  forge: {still: 'forgeStrike', at: [[.2, 'forgeHit', 0, false], [.38, 'forgeHit', 1, false], [.56, 'forgeHit', 2, true]], p: [['#ffd36a', .2, 7, 'spark'], ['#ffb347', .38, 8, 'spark'], ['#fff0b0', .56, 13, 'spark']]},
+  altar: {still: 'exLight', at: [[.04, 'exRise'], [.56, 'exLight']], gone: [.3, 'exBurn'], p: [['#fff3c4', .56, 12, 'fall']], ash: ['#ff9a3c', .28, 14, 'rise']},
+  camp: {still: 'exFlare', at: [[.3, 'exFlare']], by: {rest: [.52, 'moonHowl'], cook: [.5, 'bubble'], drill: [.62, 'exDrum'], tales: [.5, 'pageTurn']}, p: [['#ffcf5a', .3, 14, 'rise'], ['#ff8a3c', .42, 8, 'rise']]},
+  temple: {still: 'exWave', at: [[.1, 'exWave'], [.58, 'exSeat']], p: [['#d9f0e4', .58, 12, 'splash']]}}[k]; }
+function expCuesMake(){ const P = typeof SoundKit !== 'undefined' && SoundKit.prim; if(!P || SoundKit.exDip) return; const {tone, fnoise, sweep} = P;
+  Object.entries({
+    exDip(){ fnoise(.16, .09, {type: 'lowpass', freq: 1400, freqEnd: 300, attack: .004}); sweep(420, 130, .16, 'sine', .08); },
+    exBrew(){ [0, .07, .13, .2, .25].forEach((d, i)=> sweep(260 + i * 60, 520 + i * 90, .06, 'sine', .045, d)); },
+    exLift(){ sweep(240, 880, .16, 'sine', .06); fnoise(.14, .05, {type: 'bandpass', freq: 1800, freqEnd: 3400, q: 1, attack: .01, delay: .05}); [1319, 1976].forEach((f, i)=> tone(f, .22, 'sine', .03, .12 + i * .06)); },
+    exRise(){ [220, 330, 440].forEach((f, i)=> sweep(f, f * 1.12, .5, 'sine', .022, i * .05)); fnoise(.45, .015, {type: 'bandpass', freq: 900, freqEnd: 2600, q: 1.4, attack: .3}); },
+    exBurn(){ fnoise(.4, .06, {type: 'bandpass', freq: 900, freqEnd: 3200, q: .8, attack: .05, crackle: .12}); sweep(180, 70, .36, 'triangle', .04); },
+    exLight(){ [[784, 0], [988, .04], [1319, .08], [1568, .14]].forEach(([f, d])=> tone(f, .36, 'sine', .03, d)); tone(196, .3, 'triangle', .035); },
+    exFlare(){ fnoise(.34, .1, {type: 'lowpass', freq: 500, freqEnd: 2200, attack: .09, crackle: .05}); sweep(90, 160, .26, 'triangle', .05); [.14, .22, .31].forEach(d=> fnoise(.02, .06, {type: 'highpass', freq: 2600, attack: .001, delay: d})); },
+    exDrum(){ [0, .1, .2].forEach((d, i)=>{ sweep(150 - i * 6, 80, .1, 'sine', .09, d); fnoise(.03, .04, {type: 'lowpass', freq: 900, attack: .001, delay: d}); }); },
+    exWave(){ [0, .13, .26].forEach((d, i)=>{ sweep(98 + i * 24, 70 + i * 18, .16, 'triangle', .07, d); tone(392 * [1, 1.25, 1.5][i], .24, 'sine', .028, d + .02); }); },
+    exSeat(){ sweep(130, 58, .18, 'sine', .1); fnoise(.07, .07, {type: 'lowpass', freq: 700, attack: .002}); tone(1176, .3, 'sine', .025, .06); },
+    exTill(){ [0, .06, .12].forEach((d, i)=> tone(2300 + i * 260, .05, 'triangle', .035, d)); sweep(190, 80, .09, 'sine', .09, .2); fnoise(.05, .08, {type: 'lowpass', freq: 1200, attack: .001, delay: .2}); },
+    exSnip(){ [0, .09].forEach(d=>{ fnoise(.03, .06, {type: 'highpass', freq: 4200, attack: .001, delay: d}); tone(2900, .03, 'square', .012, d); }); fnoise(.12, .03, {type: 'bandpass', freq: 1500, freqEnd: 700, attack: .02, delay: .14}); },
+    exStep(){ sweep(74, 38, .2, 'sine', .16); fnoise(.12, .08, {type: 'lowpass', freq: 320, freqEnd: 120, attack: .003, crackle: .04}); },
+    exTally(i){ tone(523 * Math.pow(2, (i | 0) / 12), .07, 'triangle', .035); },
+    exStamp(){ sweep(220, 60, .14, 'sine', .14); fnoise(.06, .11, {type: 'lowpass', freq: 1600, freqEnd: 400, attack: .001}); fnoise(.16, .03, {type: 'bandpass', freq: 2400, attack: .02, delay: .05}); },
+  }).forEach(([n, f])=>{ SoundKit[n] = f; }); }
+function expProp(c, cls){ return `<i class="ex9-prop ${cls || ''}" style="--c:${c * 10}%"></i>`; }
+function expIdle(k){ return `<span class="ex9life ${k}" aria-hidden="true">${k === 'camp' ? [1, 2, 3].map(c=> expProp(c, 'f' + c)).join('') : k === 'shop' ? expProp(5) : '<b></b><b></b><b></b>'}</span>`; }
+function expRnd(lo, hi){ return Math.round(lo + Math.random() * (hi - lo)); }
 function expBits(list){ return list.map(([c, at, n, how])=> Array.from({length: n}, (_, i)=>{ const side = i % 2 ? 1 : -1, [x, y, l] = how === 'spark' ? [side * expRnd(50, 150), expRnd(-110, 30), 0] : how === 'rise' ? [expRnd(-24, 24), -expRnd(110, 260), expRnd(-70, 70)] : how === 'fall' ? [expRnd(-10, 10), expRnd(60, 150), expRnd(-80, 80)] : [side * expRnd(24, 110), -expRnd(20, 130), side * 30];
   return `<b class="ex9-p ${how}" style="--c:${c};--dx:${x}px;--dy:${y}px;--l:${l}px;--at:${(at + Math.random() * .06).toFixed(3)};--s:${expRnd(1, 2) * 4}px"></b>`; }).join('')).join(''); }
-function expScene(t, done){ const s = t && t.s, F = s && EXP_FX[s.k]; if(!F || !expMoves()) return false; if(expSceneEnd) expSceneEnd();
+function expScene(t, done){ const s = t && t.s, F = s && expFxOf(s.k); if(!F || !expMoves()) return false; if(expSceneEnd) expSceneEnd();
   const {k, o, ids, a, b} = s, own = (r, id)=> r.army[id] | 0, emo = i=> `<i class="ex8-emo">${i}</i>`, joined = Object.keys(b.army).filter(id=> own(b, id) > own(a, id)), n = expPlayed[k] = (expPlayed[k] | 0) + 1, ms = n === 1 ? 1200 : n === 2 ? 950 : 750;
   const stay = ids.filter(id=> own(b, id)), gone = ids.length > stay.length, face = k === 'camp' && a.leader ? expTileOf(a, a.leader) : '', icon = k === 'temple' && s.fld ? BramblewoodRogue.TEMPLE[s.fld].i : t.icon;
   const go = ids.length ? ids.map(id=> expTileOf(a, id, '~exw')) : o.id === 'culture' ? [] : [face || emo(icon)];
@@ -549,14 +582,14 @@ function expScene(t, done){ const s = t && t.s, F = s && EXP_FX[s.k]; if(!F || !
   const cues = F.at.concat(gone && F.gone ? [F.gone] : [], F.by && F.by[o.id] ? [F.by[o.id]] : []).map(([at, c, ...arg])=> setTimeout(()=>{ try{ if(SoundKit[c]) SoundKit[c](...arg); }catch(e){} }, at * ms));
   const key = e=>{ if(/^(Enter| |Escape)$/.test(e.key)){ e.preventDefault(); e.stopPropagation(); end(); } }, end = expSceneEnd = ()=>{ if(expSceneEnd !== end) return; expSceneEnd = null; [last].concat(cues).forEach(clearTimeout); removeEventListener('keydown', key, true); ov.remove(); if(currentTab === 'play' && playSubTab === 'expedition') done(); };
   const last = setTimeout(end, ms); document.body.appendChild(ov); ov.onclick = end; addEventListener('keydown', key, true); return true; }
-function expTillFx(x, a, b){ if(!a || !b || expSwap || (a.shells === b.shells && !x.trim)) return; const q = s=> document.querySelector('#playSubBody ' + s); if(!expMoves()) return expCue(x.deal ? 'riffle' : x.trim ? 'exSnip' : 'exTill');
+function expTillFx(x, a, b){ if(!a || !b || expSwap || JSON.stringify([a.army, a.relics, a.patches, a.pending]) === JSON.stringify([b.army, b.relics, b.patches, b.pending])) return; const q = s=> document.querySelector('#playSubBody ' + s); if(!expMoves()) return expCue(x.deal ? 'riffle' : x.trim ? 'exSnip' : 'exTill');
   if(x.deal){ const g = q('.ex7-goods'); if(g) g.classList.add('deal'); return expCue('riffle'); }
   const at = e=>{ const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r]; }, ov = document.createElement('div'), purse = q('.ex-hud .ex-pill:nth-child(3)'), deck = q('[data-ex="army"]'); ov.className = 'ex9-till'; ov.setAttribute('aria-hidden', 'true');
   if(x.trim){ const h = `<span class="ex9-c">${expTileOf(a, x.trim, '~exw')}</span>`; ov.innerHTML = `<div class="ex9-half l">${h}</div><div class="ex9-half r">${h}</div>`; expCue('exSnip'); }
   else { const btn = q(`[data-ex="buy"][data-v="${x.i}"]`), good = btn && btn.closest('.ex7-good'); if(!good || !purse || !deck) return; const thing = btn.querySelector('.card-tile, .ex-seal, .ex-th') || btn, [gx, gy, r] = at(thing), [px, py] = at(purse), [dx, dy] = at(deck);
     ov.innerHTML = [0, 1, 2].map(i=> `<b style="left:${px}px;top:${py}px;--dx:${gx - px}px;--dy:${gy - py}px;--d:${i * 60}ms">🐚</b>`).join('') + `<span class="ex9-fly" style="left:${r.left}px;top:${r.top}px;width:${r.width}px;--dx:${dx - gx}px;--dy:${dy - gy}px">${thing.outerHTML}</span><span class="ex9-stamp" style="left:${gx}px;top:${gy}px">${expProp(10)}</span>`; expCue('exTill'); }
   document.querySelectorAll('.ex9-till').forEach(e=> e.remove()); document.body.appendChild(ov); setTimeout(()=> ov.remove(), 750); }
-function expArrive(key){ const page = document.querySelector('#playSubBody .ex'), later = (ms, f)=> setTimeout(()=>{ if(page.isConnected && page.classList.contains('arrive')) f(); }, ms); if(!page || !['boss', 'won', 'end'].includes(key)) return;
+function expArrive(key){ const page = document.querySelector('#playSubBody .ex'), later = (ms, f)=> setTimeout(()=>{ if(page.isConnected && page.classList.contains('arrive')) f(); }, ms); const run = expeditionLoad().run, met = run && [run.id, run.round, key].join(':'); if(!page || !['boss', 'won', 'end'].includes(key) || expMet === met) return; expMet = met;
   page.classList.add('arrive'); const calm = ()=> page.classList.remove('arrive'); page.addEventListener('pointerdown', calm, {once: true}); setTimeout(calm, 1500);
   if(key === 'boss'){ [40, 300, 560].forEach(ms=> later(ms, ()=> expCue('exStep'))); return; }
   const big = page.querySelector('.ex4-big'), n = big ? parseInt(big.textContent, 10) || 0 : 0, gap = Math.min(70, 600 / Math.max(1, n)); if(!big) return;
