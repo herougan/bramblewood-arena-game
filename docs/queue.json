@@ -4396,6 +4396,20 @@
    "updated": "2027-01-01T06:33:13",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "SOUND3",
+   "kind": "package",
+   "branch": "SOUND3-m",
+   "worktree": "/home/claude/wt-SOUND3-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T06:44:28",
+   "updated": "2027-01-01T06:44:28",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
