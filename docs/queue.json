@@ -4102,6 +4102,20 @@
    "updated": "2026-12-31T21:53:13",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "DUNGEONQ1",
+   "kind": "package",
+   "branch": "materia2-m",
+   "worktree": "/home/claude/wt-materia2-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T22:56:10",
+   "updated": "2026-12-31T22:56:10",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
