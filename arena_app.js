@@ -6164,7 +6164,7 @@ const SoundKit = (()=>{
   // cue gets its context here, so a cue asked for while the page is hidden (or in the first moments back, when GSAP's paused timelines catch up and
   // fire their callbacks all at once) is skipped, not queued. The music and the ambience use audioContext() (ungated); the music already fades out
   // while hidden.
-  function ac(){ return ui27Away() || masterVolume <= 0 ? null : acRaw(); } // 2026-12-07 (SFX1207): nothing is built at Master 0
+  function ac(){ if(ui27Away() || masterVolume <= 0) return null; if(cue && !cue.syn){ cue.asked = true; return null; } return acRaw(); } // 2026-12-07 (SFX1207): nothing is built at Master 0; 2027-01-01 (SOUND3): nor under a cue whose recorded take stands alone
   // 2026-11-18 (package FXAUD2): the music and ambience schedulers kept running with the tab hidden (only their master gain faded to 0): suspend the whole
   // context while hidden (the OS audio thread sleeps too) and resume it on return, only if we suspended it.
   try{ if(typeof document !== 'undefined'){ let hiddenSuspend = false;
@@ -6236,7 +6236,7 @@ const SoundKit = (()=>{
       const src = 'const ENV_FLOOR = ' + ENV_FLOOR + ';\n' + Object.values(FNS).map(String).join('\n') + '\nconst F = {' + Object.keys(FNS) + '};\nonmessage = e=>{ const [id, sr, fn, args] = e.data, d = F[fn]({sampleRate: sr}, ...args).d; postMessage([id, d], [].concat(d).map(x=> x.buffer)); };';
       const u = URL.createObjectURL(new Blob([src], {type: 'text/javascript'})), k = new Worker(u); k.onerror = off; k.onmessage = e=>{ const q = asked.get(e.data[0]); asked.delete(e.data[0]); if(q) q.done(e.data[1]); }; return k; }catch(e){ return false; } }
     return {FNS, // Music2 adds its own before the first sound
-      ask(c, fn, args, done){ const q = {sr: c.sampleRate, fn, args, done}; if(w === null) w = open(); if(!w){ here(q); return; } asked.set(++n, q); try{ w.postMessage([n, q.sr, fn.name, args]); }catch(e){ off(); } }, // done(samples): one array, or one a channel
+      ask(c, fn, args, done){ const q = {sr: c.sampleRate, fn, args, done}; if(w === null || w && w.fns !== Object.keys(FNS).length){ w = open(); if(w) w.fns = Object.keys(FNS).length; } /* SOUND3: the music's functions come with its file; the worker before it still answers what it was asked */ if(!w){ here(q); return; } asked.set(++n, q); try{ w.postMessage([n, q.sr, fn.name, args]); }catch(e){ off(); } }, // done(samples): one array, or one a channel
       buffer(c, d){ const ch = Array.isArray(d) ? d : [d], b = c.createBuffer(ch.length, ch[0].length, c.sampleRate); ch.forEach((x, i)=> b.getChannelData(i).set(x)); return b; }};
   })();
   const BAKING = new Map(), stops = {n: 0, lim: 0}; // stopAll's count and the time up to which a sound may still end
@@ -6251,7 +6251,7 @@ const SoundKit = (()=>{
   }
   let warming = false, WARM = [], bakeQ = []; // 2026-12-07 (SFX1207): while warming a cue only bakes its buffers (busOf)
   function playBuf(c, buf, gain, delay){ // one cue's buffer, played through a static gain (fire and forget)
-    if(warming) return;
+    if(warming) return; if(cue) gain *= cue.syn; // SOUND3: how much of the made sound stays under a recorded one
     if(buf.wait){ const k = cue, pan = curPan, t = c.currentTime, s0 = stops.n; if(k) k.late = true; // SOUNDW1: still in the worker; played as part of its cue when it comes, unless that was stopped meanwhile or it is half a second late
       buf.wait.push(b=>{ const at = c.currentTime, d = at - t, k0 = cue, p0 = curPan; if(d > 0.5 || k && k.gone || stops.n !== s0 && !(stops.lim && at + b.duration <= stops.lim)) return; cue = k; curPan = pan; try{ playBuf(c, b, gain, Math.max(0, (delay || 0) - d)); }finally{ cue = k0; curPan = p0; } }); return; }
     const src = c.createBufferSource(); src.buffer = buf;
@@ -6326,7 +6326,9 @@ const SoundKit = (()=>{
     return {d, len};
   }
   // the small reverb's impulse, left and right (busOf)
-  function verbBuf(c){ const n = Math.floor(c.sampleRate * 1.2), d = [0, 1].map(()=>{ const x = new Float32Array(n); let lp = 0; for(let i = 0; i < n; i++){ lp = lp * 0.7 + (Math.random() * 2 - 1) * 0.3; const e = 1 - i / n; x[i] = lp * e * e * e * Math.min(1, i / 64); } return x; }); return {d, len: n}; }
+  // 2027-01-01 (SOUND3): a room, not only a tail: six early reflections a side (7 to 43 ms, no two alike), and a tail that darkens as it fades
+  function verbBuf(c){ const sr = c.sampleRate, n = Math.floor(sr * 1.2), d = [0, 1].map(s=>{ const x = new Float32Array(n); let lp = 0; for(let i = 0; i < n; i++){ const e = 1 - i / n, k = 0.3 * e + 0.05; lp += k * (Math.random() * 2 - 1 - lp); x[i] = lp * Math.pow(e, 5) * Math.min(1, i / (0.02 * sr)) * (1.2 - 0.6 * e); }
+    [[0.0071, 0.5], [0.0113, -0.42], [0.0179, 0.36], [0.0241, -0.28], [0.0337, 0.22], [0.0431, -0.16]].forEach(([t, g], i)=>{ const at = Math.floor((t + s * 0.0017 * (i + 1) / 2) * sr); for(let k = 0; k < 24; k++) x[at + k] += g * Math.pow(0.8, k) * 0.35; }); return x; }); return {d, len: n}; }
   // 2026-11-17 (package SFX2): the brass fanfare's waveform (see rallyHorn in the cue list). notes: [freq Hz, start s, length s]; deterministic.
   let lastHornAt = 0;
   function hornBuf(c){
@@ -6415,7 +6417,7 @@ const SoundKit = (()=>{
     isMuted(){ return sfxVolume<=0; },
     setMuted(v){ this.setSfxVolume(v?0:1); },
     getSfxVolume(){ return sfxVolume; },
-    prim: {tone, noise, fnoise, sweep}, // 2026-11-16 (package FX11): the primitives, so effect modules (FX.H) build their named cues behind the same volume gate
+    prim: {tone, noise, fnoise, sweep, buf: playBuf}, // 2026-11-16 (package FX11): the primitives, so effect modules (FX.H) build their named cues behind the same volume gate
     setSfxVolume(v){
       sfxVolume = Math.max(0, Math.min(1, v));
       try{ localStorage.setItem('bw_sfxVolume', String(sfxVolume)); }catch(e){}
@@ -7212,7 +7214,7 @@ const SoundKit = (()=>{
   const CUE_CAP = 14, CUE_CAP_REDUCED = 7, REPEAT_MS = 45, REPEAT_WIN = 300, REPEAT_MAX = 4;
   const NOT_CUES = new Set(['isMuted', 'setMuted', 'getSfxVolume', 'setSfxVolume', 'getVoiceVolume', 'setVoiceVolume', 'getMusicVolume', 'setMusicVolume',
     'getMasterVolume', 'setMasterVolume', 'getReducedSound', 'setReducedSound', 'audioContext', 'audioNow', 'bake', 'dest', 'duck', 'stats', 'stopAll', 'at', 'prim',
-    'voiceTone', 'barkBabble', 'babble', 'hookCue', 'hookFallback', 'skillCue']);
+    'voiceTone', 'barkBabble', 'babble', 'hookCue', 'hookFallback', 'skillCue', 'recorded']);
   const VERB = {healTone:0.35, heroLevel:0.3, materiaForm:0.3, unlockChime:0.25, prestigeTone:0.25, rareRise:0.3, trigger:0.2, readyChime:0.15, growthSwell:0.25,
     leaderFanfare:0.2, storyLetterbox:0.3, bossSting:0.3, castleCollapse:0.3, earthquakeTone:0.2, bossRumble:0.2, crystalTing:0.3, freezeChime:0.25, death:0.15,
     gold:0.15, coinRegister:0.15, pitchChime:0.12, victory:0.35, defeat:0.4, mendChime:0.3, hymnBell:0.35, pearlChime:0.25,
@@ -7241,9 +7243,11 @@ const SoundKit = (()=>{
       const c = ctx;
       if(c){ const t = c.currentTime; for(let i = live.length - 1; i >= 0; i--) if(live[i].end <= t) live.splice(i, 1);
         while(live.length >= (reducedSound ? CUE_CAP_REDUCED : CUE_CAP)){ const old = live.shift(); old.gone = true; old.nodes.forEach(n=>{ try{ n.stop(); }catch(e){} activeNodes.delete(n); }); stats.stolen++; } }
-      const k = cue = {name, j: 1 + (Math.random() * 2 - 1) * (CUE_JITTER[name] || JITTER), dt: Math.random() * 0.008, verb: VERB[name] || 0, amb: AMB.has(name), nodes: [], end: 0};
+      // 2027-01-01 (SOUND3): recorded(name, args, on a castle) -> {syn, play(cue)}: the takes for this cue once they are in (bramblewood-sound3.js), played only when the cue itself would have sounded
+      const rec = K.recorded && !warming ? K.recorded(name, a, curHQ) : null;
+      const k = cue = {name, j: 1 + (Math.random() * 2 - 1) * (CUE_JITTER[name] || JITTER), dt: Math.random() * 0.008, verb: VERB[name] || 0, amb: AMB.has(name), nodes: [], end: 0, syn: rec ? rec.syn : 1};
       try{ return fn.apply(this, a); }
-      finally{ cue = null;
+      finally{ if(rec && (k.asked || k.nodes.length || k.late)){ k.syn = 1; try{ rec.play(k); }catch(e){} } cue = null;
         if(k.nodes.length || k.late){ if(!k.end && c) k.end = c.currentTime + 1; live.push(k); stats.cues++; stats.peakLive = Math.max(stats.peakLive, live.length); if(DUCK[name]) duckBus(DUCK[name][0], DUCK[name][1]); } }
     };
   }
@@ -7607,7 +7611,10 @@ const SONGBOOK = {
     ph:{A:{mel:'B5:1 G#5:.5 F#5:1 E5:.5 | F#5:1 G#5:.5 B5:1 G#5:.5 | F#5:1 E5:.5 F#5:.5 G#5:.5 F#5:.5 | G#5:1 B5:.5 G#5:1 B5:.5 | C#6:1 G#5:.5 C#6:1 B5:.5 | G#5:1 F#5:.5 E5:1.5 | r:3 | r:3',
       fill:'r:18 | B4:1 G#4:.5 F#4:1 E4:.5 | F#4:1.5 D#4:1.5', ch:'E | E | E | E | A | E | E | B7sus4 B7'}},
     form:[{ph:'A', lead:'flute', dyn:.6, acc:'arp68', bass:'root', fill:'clarinet'},
-      {ph:'A', lead:'oboe', oct:-12, dyn:.74, acc:'arp68', bass:'root5', counter:'flute', clo:76, chi:88, move:true, fill:'flute', foct:12, perc:'lilt'}]},
+      {ph:'A', lead:'oboe', oct:-12, dyn:.74, acc:'arp68', bass:'root5', counter:'flute', clo:76, chi:88, move:true, fill:'flute', foct:12, perc:'lilt'},
+      // 2027-01-01 (SOUND3): a second morning, so the village does not come round every half minute: the violins with the horn under them, then the flute almost alone over held harp notes
+      {ph:'A', lead:'strings', dyn:.8, dbl:'horn', doct:-24, dv:.4, acc:'arp68', bass:'root5', counter:'clarinet', clo:59, chi:71, move:true, fill:'oboe', perc:'lilt'},
+      {ph:'A', lead:'flute', dyn:.5, dbl:'celesta', doct:0, dv:.22, acc:'still68', bass:'root', counter:'horn', clo:52, chi:62, fill:'clarinet'}]},
   // Traditional English, "Greensleeves" (16th century): flute, strings, oboe; A minor, 3/4, the pickup closes the loop
   road: {name:'Greensleeves', by:'Traditional', place:'Map and road', slider:'menu', bpm:116, beats:3,
     ph:{A:{mel:'C5:2 D5:1 | E5:1.5 F5:.5 E5:1 | D5:2 B4:1 | G4:1.5 A4:.5 B4:1 | C5:2 A4:1 | A4:1.5 G#4:.5 A4:1 | B4:2 G#4:1 | E4:2 A4:1', ch:'Am | C | G | Em | F | Dm | E | E'},
@@ -7661,12 +7668,19 @@ const Music2 = (()=>{
   // per-bar patterns: [beat, tone or chord (strummed), velocity]; the instrument plays every note of the part
   const ACC = {
     arp68: {inst:'harp', ev:[[0,3.0,.7],[.5,3.2,.5],[1,4.0,.55],[1.5,4.1,.5],[2,4.2,.55],[2.5,4.1,.45]]},
+    still68: {inst:'harp', ev:[[0,[3.0,3.2],.6],[1.5,4.1,.5],[2.5,4.2,.35]]},
     arp34: {inst:'harp', ev:[[0,3.0,.7],[1,3.2,.5],[1.5,4.0,.45],[2,4.1,.5],[2.5,4.0,.4]]},
     lute34: {inst:'lute', ev:[[0,3.0,.75],[1,[3.2,4.0,4.1],.5],[2,[3.2,4.0,4.1],.45]]},
     gymno: {inst:'harp', ev:[[1,[3.1,3.2,3.3],.55],[2,[3.1,3.2,3.3],.45]]},
     pulse8: {inst:'pizz', ev:[0,.5,1,1.5,2,2.5,3,3.5].map((b, k)=> [b, [3.1,3.2], k % 2 ? .35 : .5])},
     roll: {inst:'harp', ev:[[0,[3.0,3.2,4.0,4.1,4.2,5.0],.6]]},
   };
+  // 2027-01-01 (SOUND3): the second time a phrase comes, its accompaniment takes another way through the same chords
+  const ACC2 = {arp68: [[0,3.0,.7],[.5,3.2,.45],[1,4.1,.5],[1.5,4.0,.55],[2,3.2,.45],[2.5,4.0,.4]], arp34: [[0,3.0,.7],[.5,3.2,.35],[1,4.0,.5],[2,4.2,.5],[2.5,4.1,.35]],
+    lute34: [[0,3.0,.75],[1,[3.2,4.0],.45],[1.5,4.1,.35],[2,[3.2,4.1],.5]], gymno: [[1,[3.1,3.2,3.3],.5],[2,[3.2,3.3,4.1],.42]],
+    pulse8: [[0,[3.1,3.2],.55],[.5,[3.1,3.2],.32],[1.5,[3.1,3.2],.4],[2,[3.1,3.2],.5],[2.5,[3.1,3.2],.32],[3,[3.0,3.1],.36],[3.5,[3.1,3.2],.42]]};
+  // when each part comes in against the beat (s) and how far that wanders: the bass leads, the tune leans back, the harp's hands are a little loose
+  const FEEL = {mel:[.006, .009], dbl:[.01, .008], counter:[.008, .012], pad:[0, .012], acc:[.002, .011], bass:[-.005, .005], perc:[0, .005]};
   const PERC = { // [beat, instrument, velocity]
     lilt: [[0,'drum',.4],[1.5,'shaker',.45],[2,'shaker',.3],[2.5,'shaker',.35]],
     waltz: [[0,'drum',.45],[1,'shaker',.35],[2,'shaker',.3]],
@@ -7696,21 +7710,27 @@ const Music2 = (()=>{
     P.form.forEach(S=>{
       const ph = P.ph[S.ph], segs = chordsOf(ph.ch, B), n = segs.length ? Math.round((segs[segs.length - 1].b + segs[segs.length - 1].d)/B) : 0;
       const segAt = b=> segs.find(s=> b < s.b + s.d - 1e-6) || segs[segs.length - 1];
-      const add = (inst, part, b, m, dB, vel, jit)=>{ const sw = 0.88 + 0.12*Math.sin(Math.PI*(Math.floor(b/B) + 0.5)/n); // a gentle swell over each section
-        ev.push({inst, part, t: (bar0*B + b)*spb + (R()*2 - 1)*jit, f: 440*Math.pow(2, (m - 69)/12), d: dB*spb, v: Math.min(1, vel*(S.dyn || 0.7)*sw*(1 + (R()*2 - 1)*0.07))}); };
-      const line = (str, inst, part, oct, vel)=>{ let b = 0; tokens(str).forEach(([m, d])=>{ if(m != null) add(inst, part, b, m + (oct || 0), d*0.95, vel, 0.008); b += d; }); };
+      const again = P.form.slice(0, P.form.indexOf(S)).filter(x=> x.ph === S.ph).length % 2; // SOUND3: this phrase was heard before
+      const add = (inst, part, b, m, dB, vel)=>{ const sw = 0.88 + 0.12*Math.sin(Math.PI*(Math.floor(b/B) + 0.5)/n); // a gentle swell over each section
+        const [late, loose] = FEEL[part.replace(/^pad[LR]$/, 'pad')], on = b % B, beat = on < 1e-6 ? 1.05 : on % 1 < 1e-6 ? 1 : 0.93; // SOUND3: the bar has a first beat, and what lies between the beats is lighter
+        ev.push({inst, part, t: (bar0*B + b)*spb + late + (R() + R() - 1)*loose, f: 440*Math.pow(2, (m - 69)/12), d: dB*spb, v: Math.min(1, vel*(S.dyn || 0.7)*sw*(part === 'perc' ? 1 : beat)*(1 + (R() + R() - 1)*0.1))}); };
+      // SOUND3: a tune is sung: a phrase (up to a rest, a long note or four bars) grows to its highest note and eases off, its last note ends early for a breath, a repeated note is tongued, the rest join
+      const line = (str, inst, part, oct, vel)=>{ let b = 0, ph = []; const say = ()=>{ if(!ph.length) return; const top = ph.reduce((a, x)=> x[1] > a[1] ? x : a), b0 = ph[0][0], b1 = ph[ph.length - 1][0];
+          ph.forEach(([at, m, d], i)=>{ const x = at <= top[0] ? (at - b0)/Math.max(1, top[0] - b0) : 1 - (at - top[0])/Math.max(1, b1 - top[0]), nx = ph[i + 1];
+            add(inst, part, at, m + (oct || 0), !nx ? d - Math.min(0.35, d*0.2) : nx[1] === m ? d*0.86 : d + 0.04, vel*(0.84 + 0.16*(1 - (1 - x)*(1 - x)))); }); ph = []; };
+        tokens(str).forEach(([m, d])=>{ if(m == null) say(); else { ph.push([b, m, d]); if(d >= B || b + d - ph[0][0] >= 4*B) say(); } b += d; }); say(); };
       line(ph.mel, S.lead, 'mel', S.oct, 0.9);
       for(let i = 0, k = 0; i < segs.length; k++){ let j = i, d = 0; while(j < segs.length && segs[j].sym === segs[i].sym){ d += segs[j].d; j++; } // one pad chord while the chord holds
-        const s = segs[i]; s.iv.forEach((iv, q)=> add('pad', (q + k) % 2 ? 'padR' : 'padL', s.b, 55 + ((s.root + iv + 5) % 12), d + 0.15, 0.55, 0.01)); i = j; }
-      segs.forEach(s=> BASS[S.bass || 'root'](s, (b, x, dB, vel)=> add('bass', 'bass', b, tone(s, x + (P.bo || 2), true), dB, vel, 0.004)));
+        const s = segs[i]; s.iv.forEach((iv, q)=> add('pad', (q + k) % 2 ? 'padR' : 'padL', s.b, 55 + ((s.root + iv + 5) % 12), d + 0.15, 0.55)); i = j; }
+      segs.forEach(s=> BASS[S.bass || 'root'](s, (b, x, dB, vel)=> add('bass', 'bass', b, tone(s, x + (P.bo || 2), true), dB, vel)));
       if(lite) return void(bar0 += n);
       if(S.dbl) line(ph.mel, S.dbl, 'dbl', S.doct, S.dv || 0.45);
       if(S.fill && ph.fill) line(ph.fill, S.fill, 'counter', S.foct, 0.6);
       if(S.counter){ let prev = null; const near = (s, avoid)=>{ const c = []; [1, 3, 2, 0].forEach(q=>{ if(q >= s.iv.length) return; const pc = (s.root + s.iv[q]) % 12; for(let m = S.clo; m <= S.chi; m++) if(m % 12 === pc && m !== avoid) c.push(m); });
           return prev == null ? c[0] : c.reduce((a, m)=> Math.abs(m - prev) < Math.abs(a - prev) ? m : a, c[0]); };
-        segs.forEach(s=>{ const halves = S.move && s.d >= 2 ? 2 : 1; for(let h = 0; h < halves; h++){ const m = near(s, h ? prev : null); if(m == null) continue; add(S.counter, 'counter', s.b + h*s.d/halves, m, s.d/halves*0.96, 0.55, 0.01); prev = m; } }); }
-      if(S.acc){ const A = ACC[S.acc]; for(let bar = 0; bar < n; bar++) A.ev.forEach(([b, x, vel])=>{ const bb = bar*B + b, s = segAt(bb); [].concat(x).forEach((y, q)=> add(A.inst, 'acc', bb + q*0.02/spb, tone(s, y), 1.2, vel, 0.004)); }); }
-      if(S.perc) for(let bar = 0; bar < n; bar++) PERC[S.perc].forEach(([b, inst, vel])=>{ const bb = bar*B + b; add(inst, 'perc', bb, inst === 'timp' ? tone(segAt(bb), 2.0, true) : 50, 0.3, vel, 0.003); });
+        segs.forEach(s=>{ const halves = S.move && s.d >= 2 ? 2 : 1; for(let h = 0; h < halves; h++){ const m = near(s, h ? prev : null); if(m == null) continue; add(S.counter, 'counter', s.b + h*s.d/halves, m, s.d/halves*0.96, 0.55); prev = m; } }); }
+      if(S.acc){ const A = ACC[S.acc], E = again && ACC2[S.acc] || A.ev; for(let bar = 0; bar < n; bar++) E.forEach(([b, x, vel], i)=>{ if(bar % 4 === 3 && i === E.length - 1 && E.length > 2) return; /* SOUND3: every fourth bar leaves its last note out */ const bb = bar*B + b, s = segAt(bb); [].concat(x).forEach((y, q)=> add(A.inst, 'acc', bb + q*0.02/spb, tone(s, y), 1.2, vel)); }); }
+      if(S.perc) for(let bar = 0; bar < n; bar++) PERC[S.perc].forEach(([b, inst, vel])=>{ const bb = bar*B + b; add(inst, 'perc', bb, inst === 'timp' ? tone(segAt(bb), 2.0, true) : 50, 0.3, vel); });
       bar0 += n;
     });
     const L = bar0*B*spb;
@@ -7774,24 +7794,28 @@ const Music2 = (()=>{
   const bake = (oc, fn, seed)=> new Promise(ok=> baker ? baker.ask(oc, fn, [seed], ok) : ok(fn(oc, seed).d));
   const TAIL = 2.4, TARGET_RMS = 0.14, WIN = 1;
   const idle = f=> typeof requestIdleCallback === 'function' ? requestIdleCallback(f, {timeout: 1500}) : setTimeout(f, 30);
+  // 2027-01-01 (SOUND3): time breathes with the bars: everyone runs a few hundredths of a second ahead in the middle of each section and eases into its end (under 3% of the tempo; the loop's length stays)
+  function breathe(plan, P){ const at = [0]; P.form.forEach(S=>{ const c = chordsOf(P.ph[S.ph].ch, P.beats), l = c[c.length - 1]; at.push(at[at.length - 1] + (l.b + l.d)*60/P.bpm); });
+    return t=>{ let i = 0; while(i < at.length - 2 && t >= at[i + 1]) i++; const D = at[i + 1] - at[i], x = Math.min(1, Math.max(0, (t - at[i])/D)); return t - Math.min(0.07, D*0.008)*Math.pow(Math.sin(Math.PI*x), 2); }; }
+  let bank = null; // the recorded instruments: {name: (c, out, t, f, d, v, dice) -> when it is silent}, from bramblewood-sound3.js; a name it lacks keeps its made voice
   // render a piece once: {buf, N (loop frames), loop, gain (to the common loudness), L}. A loop renders TAIL s past its end and folds that back
   // onto its start, so the notes and the hall ringing over the loop point join without a seam.
   function render(key, o){ o = o || {};
     const OC = typeof OfflineAudioContext !== 'undefined' ? OfflineAudioContext : (typeof webkitOfflineAudioContext !== 'undefined' ? webkitOfflineAudioContext : null);
     if(!SONGBOOK[key] || !OC) return Promise.resolve(null);
-    const plan = arrange(key, !!o.lite), sr = o.sr || 32000, solo = o.part ? new Set([].concat(o.part)) : null; // part: one part alone, dry (the test's stems)
+    const plan = arrange(key, !!o.lite), air = breathe(plan, SONGBOOK[key]), real = o.made ? null : bank, sr = o.sr || 32000, solo = o.part ? new Set([].concat(o.part)) : null; // part: one part alone, dry (the test's stems)
     let oc; try{ oc = new OC(2, Math.ceil((plan.L + TAIL)*sr), sr); }catch(e){ oc = new OC(2, Math.ceil((plan.L + TAIL)*44100), 44100); }
     const h = hash(key), myR = seeded(h + 1), nz = oc.createBuffer(1, oc.sampleRate, oc.sampleRate), noises = [bake(oc, whiteBuf, h + 2).then(d=> nz.getChannelData(0).set(d))];
     const out = oc.createGain(); out.connect(oc.destination); // the offline render's own output, not the speakers
     let verb = null; if(!o.lite && !solo){ verb = oc.createConvolver(); noises.push(bake(oc, hallBuf, h + 3).then(d=>{ const b = oc.createBuffer(2, d[0].length, oc.sampleRate); d.forEach((x, i)=> b.getChannelData(i).set(x)); verb.buffer = b; })); const w = oc.createGain(); w.gain.value = 0.5; verb.connect(w); w.connect(out); }
     const buses = {}, bus = part=>{ if(buses[part]) return buses[part]; const [lv, pan, send] = MIX[part], g = oc.createGain(), p = oc.createStereoPanner(); g.gain.value = lv; p.pan.value = pan; g.connect(p); p.connect(out);
       if(verb){ const s = oc.createGain(); s.gain.value = send; p.connect(s); s.connect(verb); } return (buses[part] = g); };
-    const ev = (solo ? plan.ev.filter(e=> solo.has(e.part.replace(/^pad[LR]$/, 'pad'))) : plan.ev).slice().sort((a, b)=> a.t - b.t), total = plan.L + TAIL, live = [], t0 = Date.now();
+    const ev = (solo ? plan.ev.filter(e=> solo.has(e.part.replace(/^pad[LR]$/, 'pad'))) : plan.ev).map(e=> Object.assign({}, e, {t: Math.max(0, air(e.t))})).sort((a, b)=> a.t - b.t), total = plan.L + TAIL, live = [], t0 = Date.now();
     let i = 0, built = 0;
     // each note gets a voice gain on its part's bus (its instrument returns when it falls silent); the graph is built WIN s ahead at each
     // suspend and silent voices are unplugged, so the renderer only carries the notes that sound (one graph of every note cost 3-8x more)
     // 2026-12-31 (OPT20): a few notes at a time (5 ms, then the page's turn): a second of music was one task of 30-110 ms on a weak phone. The renderer stands still meanwhile, and every slice takes up this piece's own dice
-    const sched = upTo=> new Promise((done, no)=>{ const step = ()=>{ try{ const s0 = performance.now(); R = myR; while(i < ev.length && ev[i].t < upTo){ const e = ev[i++], vg = oc.createGain(); vg.connect(bus(e.part)); live.push([vg, INST[e.inst](oc, vg, e.t, e.f, e.d, e.v, nz)]);
+    const sched = upTo=> new Promise((done, no)=>{ const step = ()=>{ try{ const s0 = performance.now(); R = myR; while(i < ev.length && ev[i].t < upTo){ const e = ev[i++], vg = oc.createGain(); vg.connect(bus(e.part)); live.push([vg, real && real[e.inst] ? real[e.inst](oc, vg, e.t, e.f, e.d, e.v, R) : INST[e.inst](oc, vg, e.t, e.f, e.d, e.v, nz)]);
       if(performance.now() - s0 > 5 && !document.hidden){ built += performance.now() - s0; return setTimeout(step, 4); } } built += performance.now() - s0; done(); }catch(err){ no(err); } }; step(); });
     return Promise.all(noises).then(()=> new Promise((res, rej)=> idle(()=>{ try{
       for(let s = WIN; s < total - 0.1; s += WIN) oc.suspend(s).then(()=>{ for(let k = live.length - 1; k >= 0; k--) if(live[k][1] < s){ live[k][0].disconnect(); live.splice(k, 1); } return sched(s + WIN + 0.25); }).catch(rej).then(()=> oc.resume());
@@ -7800,10 +7824,10 @@ const Music2 = (()=>{
         let sum = 0, cnt = 0, pk = 0; const a = buf.getChannelData(0), b = buf.getChannelData(1), end = plan.sting ? a.length : N;
         for(let k = 0; k < end; k += 7){ const x = Math.max(Math.abs(a[k]), Math.abs(b[k])); sum += a[k]*a[k] + b[k]*b[k]; cnt += 2; if(x > pk) pk = x; }
         const rms = Math.sqrt(sum/Math.max(1, cnt)) || 1e-9;
-        res({buf, N, loop: !plan.sting, L: plan.L, gain: Math.min(TARGET_RMS/rms, 0.9/Math.max(pk, 1e-9)), rms, peak: pk, events: ev.length, buildMs: built, ms: Date.now() - t0}); }, rej);
+        res({buf, N, loop: !plan.sting, L: plan.L, gain: Math.min(TARGET_RMS/rms, 0.85/Math.max(pk, 1e-9))*(SONGBOOK[key].slider === 'battle' && !plan.sting ? 0.7 : 1), /* SOUND3: a fight's music lies 3 dB under the menus', the blows are the show */ real: !!real, rms, peak: pk, events: ev.length, buildMs: built, ms: Date.now() - t0}); }, rej);
     }catch(err){ rej(err); } })));
   }
-  return {render, arrange, chordsOf, tokens, midiOf, voices: INST}; // 2026-12-08 (MUSIC3): voices for tests/music3-2026-12-08.js
+  return {render, arrange, chordsOf, tokens, midiOf, voices: INST, setBank(b){ bank = b; }, wait: null}; // SOUND3: setBank, wait (a promise while the instruments are on their way). 2026-12-08 (MUSIC3): voices for tests/music3-2026-12-08.js
 })();
 // MUSIC2:END
 // 2026-12-07 (package MUSIC2): each place's piece (songbookPlace); a fight turns to the intense piece once a castle is under 30% or sudden death comes,
@@ -7851,14 +7875,17 @@ const Songbook = (()=>{
   const LEVEL = 0.5, CACHE_MAX = 30e6, FADE_OUT = 1.6, FADE_IN = 2.6, FIGHT_IN = 0.8, STEPS = 16, FREE_AFTER_MS = 60000; // MUSIC3: a crossfade takes FADE_IN for both songs (was 2.2 s in, 1.6 s out), FIGHT_IN as a fight starts
   const NEXT = {menu:['road'], road:['battle', 'camp'], camp:['road'], battle:['victory', 'defeat'], boss:['victory', 'defeat']}; // rendered ahead while idle (the stings must be ready when a fight ends)
   const cache = new Map(), live = new Set(); let cur = null, master = null, lp = null, dl = null, preview = null, busy = null, failed = {}, quietSince = 0, pl2WasResults = false;
-  const level = key=> (SONGBOOK[key] || {}).slider === 'battle' ? battleMusicVolume() : menuMusicVolume();
+  // 2027-01-01 (SOUND3): the pieces and their renderer (MUSIC2:BEGIN .. END) come with the group file "sound3", after the first touch; what is asked before that needs only this
+  const inFight = key=> /^(battle|boss|victory|defeat)$/.test(key), song = key=> typeof SONGBOOK === 'undefined' ? null : SONGBOOK[key];
+  const level = key=> inFight(key) ? battleMusicVolume() : menuMusicVolume();
   const idOf = key=>{ let lite = false; try{ lite = SoundKit.getReducedSound(); }catch(e){} return key + (lite ? '|lite' : ''); };
   function out(c){ if(master) return master; master = c.createGain(); master.gain.value = LEVEL; lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 18000; dl = c.createDelay(0.05); dl.delayTime.value = 0.008;
     lp.connect(dl); dl.connect(master); master.connect((SoundKit.dest && SoundKit.dest('music', c)) || c.destination); return master; } // FIELD3: warp()'s filter and wobble
   const bytes = ()=>{ let n = 0; cache.forEach(r=> n += r.buf.length*r.buf.numberOfChannels*4); return n; };
   function keep(id, r){ cache.delete(id); cache.set(id, r); for(const k of Array.from(cache.keys())){ if(bytes() <= CACHE_MAX) break; if(k !== id && !(cur && cur.id === k)) cache.delete(k); } }
   function fetch(id){ if(cache.has(id) || busy || failed[id]) return false; const [key, lite] = id.split('|'); busy = id;
-    Music2.render(key, {lite: !!lite}).then(r=>{ busy = null; if(r) keep(id, r); else failed[id] = true; tick(); }, ()=>{ busy = null; failed[id] = true; }); return true; }
+    const go = ()=> Music2.render(key, {lite: !!lite}), ready = typeof Music2 !== 'undefined' && !Music2.wait ? go() : ensureGroup('sound3').then(()=> Music2.wait).then(go); // wait: the recorded instruments, at most a few seconds
+    ready.then(r=>{ busy = null; if(r) keep(id, r); else failed[id] = true; tick(); }, ()=>{ busy = null; failed[id] = true; }); return true; }
   // 2026-12-08 (package MUSIC3, owner 23:32 "The songs should slowly transition into each other, lowering in volume and the incoming starting and
   // increasing in volume"): a song's own gain glides on an equal-power curve (its power on sin^2: the incoming on a sine, the outgoing on a cosine,
   // the two together as loud as one; was exponential, a hole mid-fade), in STEPS linear segments. It holds where it is first, so a fade cut short
@@ -7878,7 +7905,7 @@ const Songbook = (()=>{
     if(!id){ if(cur){ fade(cur, FADE_OUT); cur = null; } if(!quietSince) quietSince = Date.now(); if(!busy && Date.now() - quietSince > FREE_AFTER_MS) cache.clear(); }
     else { quietSince = 0;
       // MUSIC3: the outgoing song fades out while the incoming one fades in, together and over the same time (FIGHT_IN as a fight starts, PL2's 4 s after its results)
-      if(!cur || cur.id !== id){ if(cache.has(id)){ const fight = SONGBOOK[key].slider === 'battle' && !(cur && SONGBOOK[cur.key].slider === 'battle'), secs = fight ? FIGHT_IN : pl2WasResults ? PL2_MAP_FADE_IN : FADE_IN;
+      if(!cur || cur.id !== id){ if(cache.has(id)){ const fight = inFight(key) && !(cur && inFight(cur.key)), secs = fight ? FIGHT_IN : pl2WasResults ? PL2_MAP_FADE_IN : FADE_IN;
         fade(cur, secs); keep(id, cache.get(id)); cur = Object.assign(voice(c, cache.get(id), level(key), secs, (out(c), lp), true), {id, key}); } else fetch(id); }
       if(cur){ const v = level(cur.key); if(Math.abs(cur.v.gain.value - v) > 1e-3) cur.v.gain.setTargetAtTime(v, c.currentTime, 0.1); } // a slider moved
       if(cur && cur.id === id && res !== !!cur.ducked){ cur.ducked = res; try{ glide(cur, cur.norm*(res ? PL2_RESULTS_DUCK : 1), res ? 0.8 : 3, c.currentTime); }catch(e){} } // PL2: the fight's theme ducks under its results (MUSIC3: on a glide, from where it is)
@@ -7889,7 +7916,7 @@ const Songbook = (()=>{
   // FIELD3 (2026-12-01, Funky Spores): a fight's music bends for ms: a 3 Hz wobble on the short delay (about ±40 cents), a lowpass sweeping down to
   // 700 Hz and back, and the loop slowing to 88% and back. Nothing with the music off or at 0, or with reduced motion.
   function warp(ms){
-    const c = C(); if(!c || !cur || !dl || (SONGBOOK[cur.key] || {}).slider !== 'battle' || level(cur.key) <= 0) return false; try{ if(reducedMotion()) return false; }catch(e){}
+    const c = C(); if(!c || !cur || !dl || !inFight(cur.key) || level(cur.key) <= 0) return false; try{ if(reducedMotion()) return false; }catch(e){}
     const t = c.currentTime, d = Math.max(0.3, (ms || 900)/1000), lfo = c.createOscillator(), dep = c.createGain();
     lfo.frequency.value = 3; dep.gain.setValueAtTime(0, t); dep.gain.linearRampToValueAtTime(0.0012, t + 0.15); dep.gain.setValueAtTime(0.0012, t + d - 0.2); dep.gain.linearRampToValueAtTime(0, t + d);
     lfo.connect(dep); dep.connect(dl.delayTime); lfo.start(t); lfo.stop(t + d + 0.05); lfo.onended = ()=>{ try{ dep.disconnect(); }catch(e){} };
@@ -7897,27 +7924,33 @@ const Songbook = (()=>{
     const r = cur.src.playbackRate; r.cancelScheduledValues(t); r.setValueAtTime(1, t); r.linearRampToValueAtTime(0.88, t + d*0.5); r.linearRampToValueAtTime(1, t + d); return true;
   }
   return {
-    themes: SONGBOOK, warp, playing(){ return cur ? cur.key : null; },
+    get themes(){ return SONGBOOK; }, warp, playing(){ return cur ? cur.key : null; },
     stop(){ fade(cur, 0.4); cur = null; },
     setVolume(){ tick(); }, // the sliders, Master and Reduced sound are read each tick
     // The Effects Lab plays a piece on demand (null goes back to following the place).
-    preview(key){ preview = key && SONGBOOK[key] && !SONGBOOK[key].sting ? key : null; try{ const c = C(); if(c && c.state === 'suspended') c.resume(); }catch(e){} tick(); },
+    preview(key){ preview = key && song(key) && !song(key).sting ? key : null; try{ const c = C(); if(c && c.state === 'suspended') c.resume(); }catch(e){} tick(); },
     // One pass of a sting (Victory, Defeat) over the ducked fight music, if it was rendered ahead (during the fight).
     sting(key){
       if(ui27Away()) return; // 2026-11-07 (package UI27 #15): not while the tab is hidden (or just back)
       try{ if(key === 'victory' || key === 'defeat') SoundKit[key](); }catch(e){} // 2026-12-07 (SFX1207): its sound effect, even with the music off
-      const c = C(), id = idOf(key), r = cache.get(id); if(!c || !SONGBOOK[key] || level(key) <= 0) return;
+      const c = C(), id = idOf(key), r = cache.get(id); if(!c || level(key) <= 0) return;
       try{ if(SoundKit.getMasterVolume() <= 0) return; }catch(e){}
       if(!r){ fetch(id); return; } keep(id, r); voice(c, r, level(key), 0.02, out(c), false);
     },
     // under a big moment (Ambience.duck): dip to keep of the level for holdMs, then breathe back
     duck(keep, holdMs){ const c = C(); if(!master || !c || !cur) return; const t = c.currentTime, g = master.gain; try{ g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); }catch(e){} g.setTargetAtTime(LEVEL*(keep == null ? 0.5 : keep), t, 0.02); g.setTargetAtTime(LEVEL, t + (holdMs || 300)/1000, 0.25); },
+    renew(){ cache.forEach((r, id)=>{ if(!(cur && cur.id === id)) cache.delete(id); }); failed = {}; }, // SOUND3: the instruments came after a piece was rendered: the next one gets them
     info(){ return {playing: cur ? cur.id : null, busy, cached: Array.from(cache.keys()), bytes: bytes(), voices: live.size}; }, // MUSIC3: voices, the songs still sounding (fading ones too)
   };
 })();
 // 2026-12-15 (package MOBFIX1, owner "Music cut offs when i go out of the safari page"): iOS resumes sound only in an activation, so every tap / key / return resumes it (not at Master 0)
-function bwAudioWake(){ try{ if(document.hidden || SoundKit.getMasterVolume() <= 0) return; const c = SoundKit.audioContext();
-  if(c && c.state !== 'running' && c.state !== 'closed') c.resume().then(()=> bwLoopWake(false), ()=>{}); }catch(e){} }
+// 2027-01-01 (SOUND3): the recorded takes and instruments (bramblewood-sound3.js, assets/snd) are asked for after the first real touch, once the effects are in and the page is quiet
+let bwTakesP = null;
+function bwTakes(){ if(bwTakesP || !BW_GROUP_URLS.sound3) return bwTakesP; const quiet = ()=> new Promise(ok=> typeof requestIdleCallback === 'function' ? requestIdleCallback(ok, {timeout: 6000}) : setTimeout(ok, 1500));
+  return bwTakesP = bwFx().then(quiet).then(()=> ensureGroup('sound3')).then(()=> Sound3.start()).catch(()=>{ setTimeout(()=>{ bwTakesP = null; }, 60000); }); } // not there: the made sounds go on, a touch a minute later asks again
+function bwAudioWake(e){ try{ if(document.hidden || SoundKit.getMasterVolume() <= 0) return; const c = SoundKit.audioContext();
+  if(c && c.state !== 'running' && c.state !== 'closed') c.resume().then(()=> bwLoopWake(false), ()=>{}); }catch(e){}
+  try{ if(e && /^(pointerup|touchend|click|keydown)$/.test(e.type) && SoundKit.getMasterVolume() > 0) bwTakes(); }catch(x){} }
 if(typeof window !== 'undefined'){ ['pointerup', 'touchend', 'click', 'keydown'].forEach(t=> window.addEventListener(t, bwAudioWake, {capture: true, passive: true}));
   ['pageshow', 'focus'].forEach(t=> window.addEventListener(t, bwAudioWake)); document.addEventListener('visibilitychange', bwAudioWake); }
 // 2026-10-19 (package CX): a fight on a map whose sound is part of what it is keeps that map's flavour: only the Pale Desert so far.
