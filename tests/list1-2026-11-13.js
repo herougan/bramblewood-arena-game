@@ -118,7 +118,7 @@ R.maps.forEach(r => ok(r.target === Math.max(r.dflt, r.newNow) || r.newNow < r.d
 }
 ok(/const sx = list1SideOwnIndex\(n, maps\), idx2 = new Map\(idx\)/.test(fn('ui37Split')) && /idx: idx2/.test(fn('ui37Split')), '3. ui37Split moves those cards to Carried with their pill');
 ok(/p\.src\.has\('list1'\)/.test(fn('ui41Cap')), '3. a gap pick is not hidden by the 2-per-family cap');
-const FIT = grab('LIST1_SIDE_FIT');
+const FIT = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/list1/side-fit.json'), 'utf8')); // 2027-01-01 (TESTDEBT18): the game stopped reading it (CARRY1); it left arena_app.js, which was over 10 MB
 ok(FIT && Object.keys(FIT).length === 15 && Object.values(FIT).every(l => Array.isArray(l) && l.length >= 20 && l.every(id => C[id])), '3. LIST1_SIDE_FIT: the 15 side maps, live card ids');
 ok(!FIT.mx.includes('rock-pool-starfish') && !FIT.mx.includes('duckling') && FIT.mx.includes('magma-salamander'), '3. Volcano Lair: no Rock Pool Starfish or Duckling, the Magma Salamander fits');
 ok(Object.values(R.carriedShrink).every(x => x.after <= x.before) && R.carriedShrink.mx.after < R.carriedShrink.mx.before, '3. the Carried suggestions shrink to the fitting ones');

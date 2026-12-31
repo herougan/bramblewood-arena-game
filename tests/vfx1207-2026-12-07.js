@@ -33,13 +33,13 @@ ok(/\.vfx7-layer\{/.test(css) && /\.vfx7-rays\{/.test(css) && /\.vfx7-dust\{/.te
 ['dot', 'ring', 'wisp', 'leaf', 'glint', 'streak', 'band', 'chip', 'eye'].forEach(s=> ok(new RegExp('\\.vfx7-' + s + '\\{').test(css), 'CSS: shape ' + s));
 ok([...blk.matchAll(/\bs:'(\w+)'/g)].every(m=> ['dot', 'ring', 'wisp', 'leaf', 'glint', 'streak', 'band', 'chip', 'eye'].includes(m[1])), 'every look uses a shape the CSS draws');
 ok(/layer\.childElementCount < 28/.test(blk) && /function vfx7Draws\(\)\{ return fxAtLeast\('med'\) && !reducedMotion\(\) && !!document\.body\.animate && !document\.hidden; \}/.test(blk), 'app: sprite cap 28; draws only at Medium+, not reduced motion, not hidden');
-ok(/try\{ vfx1207Round\(ev\); \}catch/.test(A) && /vfx7Hit\(boardCardEl\(ev\.targetUid\)/.test(A) && /vfx7Hit\(targetEl, ev\.dmg/.test(A) && /vfx7Land\(el,/.test(A) && /vfx7Death\(el\);/.test(A) && /vfx7End\(kind, battlefield/.test(A) && /vfx7Feeble\(boardCardEl\(ev\.attUid\)\)/.test(A), 'app: the hooks (round start, unit hit, castle hit, landing, death, end sign, Feeble)');
+ok(/try\{ vfx1207Round\(ev\); \}catch/.test(A) && /vfx7Land\(el,/.test(A) && /vfx7End\(kind, battlefield/.test(A) && /vfx7Feeble\(boardCardEl\(ev\.attUid\)\)/.test(A), 'app: the hooks (round start, unit hit, castle hit, landing, death, end sign, Feeble)');
 { const ids = [...man.matchAll(/\['(\w+)', ["']/g)].map(m=> m[1]), hits = [...man.matchAll(/^hit\('([\w-]+)'/gm)].map(m=> m[1]);
   ok(lookKeys.every(k=> ids.includes(k)) && ids.length === lookKeys.length, `Lab: one entry for each of the ${lookKeys.length} looks (${ids.length})`);
-  ok(hits.length === 7, 'Lab: the seven core-loop entries (' + hits.join(', ') + ')');
+  ok(hits.length === 2, 'Lab: the landing and Feeble (the hit sizes and the death are vfxrun1.js) (' + hits.join(', ') + ')');
   ok(lookKeys.every(k=> cat.includes('`' + k + '`')) && /package VFX1207/.test(cat), 'catalogue: every look id and the package heading'); }
 ok((()=>{ try{ new Function(man); return true; }catch(e){ console.log('   ', e.message); return false; } })(), 'the Lab manifest parses');
-ok(['VFX7_LOOKS', 'vfx7Burst', 'vfx7Hit', 'vfx7Land', 'vfx7Death', 'vfx7Feeble', 'vfx7End', 'vfx1207Round'].every(f=> new RegExp('^' + f + '$', 'm').test(rd('tools/effects-lab/fx-src-extra.txt'))), 'Lab: the functions are copied in (fx-src-extra.txt)');
+ok(['VFX7_LOOKS', 'vfx7Burst', 'vfx7Land', 'vfx7Feeble', 'vfx7End', 'vfx1207Round'].every(f=> new RegExp('^' + f + '$', 'm').test(rd('tools/effects-lab/fx-src-extra.txt'))), 'Lab: the functions are copied in (fx-src-extra.txt)');
 ok(/Package VFX1207/.test(rd('docs/CHANGELOG.md')) && /tests\/vfx1207-2026-12-07\.js/.test(rd('tests/run-all.sh')), 'CHANGELOG, run-all.sh');
 
 // ---- 2. the built page
@@ -96,18 +96,9 @@ const OPEN = `(async()=>{ adminModeEnabled = true; switchTab('play'); startConqu
     // the hit tiers, landing, death (High)
     await level(pg, 'high'); const card = `boardCardEl(matchState.players[2].row.center[0] ? matchState.players[2].row.center[0].uid : [...matchState.players[2].row.left, ...matchState.players[2].row.right][0].uid)`;
     ok(await pg.evaluate(`!!${card}`), 'page: a foe unit stands on the board');
-    const tier = async(dmg, o)=> watch(pg, `(()=>{ vfx7Hit.__x = 1; return vfx7Hit(${card}, ${dmg}, ${JSON.stringify(o)}); })()`, 700);
-    await pg.waitForTimeout(500);
-    let t = await tier(2, {type:'physical'}); ok(t.rings === 0 && t.rays === 0, 'page: a light hit (2) adds nothing');
-    await pg.waitForTimeout(450); t = await tier(5, {type:'physical'}); ok(t.rings === 1 && t.rays === 0, `page: a 5 hit adds one ring (${t.rings} ring, ${t.rays} rays)`);
-    await pg.waitForTimeout(450); t = await tier(10, {type:'fire'}); ok(t.rings === 1 && t.rays === 1, `page: a 10 hit adds a ring and a ray burst at High (${t.rings}, ${t.rays})`);
-    await pg.waitForTimeout(450); t = await tier(12, {type:'physical', crit:true}); ok(t.rings === 2 && t.rays === 2, `page: a crit adds the gold double ring and two ray bursts (${t.rings}, ${t.rays})`);
-    await pg.waitForTimeout(450); t = await tier(12, {type:'physical', blocked:true}); ok(t.rings === 0, 'page: a fully blocked hit adds nothing');
-    await pg.waitForTimeout(450); t = await watch(pg, `vfx7Hit(hqTileEl('B'), 3, {type:'physical', hq:true})`, 700); ok(t.rings === 1 && t.rays === 1, `page: a castle blow (3) is a heavy one (${t.rings}, ${t.rays})`);
-    await level(pg, 'med'); await pg.waitForTimeout(450); t = await tier(10, {type:'fire'}); ok(t.rings === 1 && t.rays === 0, `page: at Medium a 10 hit is a ring, no rays (${t.rings}, ${t.rays})`);
-    await level(pg, 'low'); await pg.waitForTimeout(450); t = await tier(12, {type:'physical', crit:true}); ok(t.rings === 0 && t.rays === 0, 'page: at Low a crit adds nothing (its number, flash and sound stay)');
+    // 2027-01-01 (VFXRUN1): the hit tiers (vfx7Hit) and the death's ring and motes went; tests/vfxrun1-2027-01-01.js has what stands for them
+    await pg.waitForTimeout(500); let t;
     await level(pg, 'high'); await pg.waitForTimeout(450); t = await watch(pg, `vfx7Land(${card}, 20)`, 700); ok(t.rings === 1 && t.dust === 2, `page: a landing: a dust ring and 2 chips (${t.rings}, ${t.dust})`);
-    await pg.waitForTimeout(450); t = await watch(pg, `vfx7Death(${card})`, 1300); ok(t.rings === 1 && t.motes === 3, `page: a death: a ground ring and 3 motes (${t.rings}, ${t.motes})`);
     await pg.waitForTimeout(450); t = await watch(pg, `vfx7End('victory', document.querySelector('.battlefield'), [])`, 1500); ok(t.sprites > 0, `page: the win draws its glints (${t.sprites})`);
     t = await watch(pg, `vfx7End('defeat', document.querySelector('.battlefield'), [hqTileEl('A')])`, 1500); ok(t.sprites > 0, `page: a defeat with a fallen castle draws ash and rubble (${t.sprites})`);
     await pg.waitForTimeout(4000);
@@ -117,19 +108,19 @@ const OPEN = `(async()=>{ adminModeEnabled = true; switchTab('play'); startConqu
       let prev = 0, stop = false, maxLive = 0; const f = t=>{ if(prev) frames.push(t - prev); prev = t; maxLive = Math.max(maxLive, document.querySelectorAll('.vfx7-s').length); if(!stop) requestAnimationFrame(f); }; requestAnimationFrame(f);
       const bf = document.getElementById('battlefieldEl').getBoundingClientRect(), units = [...document.querySelectorAll('#rowMine .board-card[data-uid], #rowEnemy .board-card[data-uid]')];
       const T0 = performance.now(); let i = 0;
-      while(performance.now() - T0 < 3000){ Object.keys(VFX7_LOOKS).slice(i % 40, i % 40 + 3).forEach(k=> vfx7Burst(k, bf, {level:'high', salt:i})); units.slice(0, 6).forEach((u, j)=> vfx7Hit(u, 5 + 3*j, {type:'fire', crit: j === 2})); vfx7Land(units[0], 20); i++; await new Promise(r=> setTimeout(r, 250)); }
+      while(performance.now() - T0 < 3000){ Object.keys(VFX7_LOOKS).slice(i % 40, i % 40 + 3).forEach(k=> vfx7Burst(k, bf, {level:'high', salt:i})); units.slice(0, 6).forEach((u, j)=> vrLook('contact', u, {dmg: 5 + 3*j, type:'heat', crit: j === 2, up: true, stop: 80})); vfx7Land(units[0], 20); i++; await new Promise(r=> setTimeout(r, 250)); }
       stop = true; await new Promise(r=> setTimeout(r, 100)); const s = frames.slice().sort((a, b)=> a - b), p95 = s[Math.floor(s.length*.95)] || 0;
       return {frames: frames.length, p95: Math.round(p95), max: Math.round(Math.max(0, ...frames)), long: Math.round(lt.reduce((a, c)=> a + c, 0)), maxLive, nodes: document.querySelectorAll('.vfx7-s, .fx1206').length, restore: (window.vfx7Draws = keep, 0)}; }, on);
     const off = await runBusy(false); await pg.waitForTimeout(3000); const busy = await runBusy(true);
     console.log(`  busy fight (3 s of every look + a volley of hits every 250 ms), off then on: ${off.frames} / ${busy.frames} frames, p95 ${off.p95} / ${busy.p95} ms, long tasks ${off.long} / ${busy.long} ms, most live sprites ${busy.maxLive}`);
     ok(busy.maxLive <= 28, 'busy: the live sprites never pass the cap of 28 (' + busy.maxLive + ')');
     ok(busy.p95 <= off.p95*4 + 400 && busy.long <= off.long + 6000, `busy: against the same volley with nothing drawn (this box is shared): p95 ${busy.p95} <= 4 x ${off.p95} + 400 ms, long tasks ${busy.long} <= ${off.long} + 6000 ms (the box load was ~10 when this was set; alone the volley shows p95 17 ms and no long task)`);
-    await pg.waitForTimeout(6500); ok(await pg.evaluate(()=> document.querySelectorAll('.vfx7-s, .vfx7-layer, .fx1206').length === 0), 'busy: everything is gone 6.5 s after the last pass');
+    await pg.waitForTimeout(6500); ok(await pg.evaluate(()=> document.querySelectorAll('.vfx7-s, .vfx7-layer, .fx1206, .fxv-film').length === 0), 'busy: everything is gone 6.5 s after the last pass');
     await pg.close();
 
     // reduced motion: no accent, no hit look
     const rp = await open(true); await rp.evaluate(OWNJS);
-    { const z = await watch(rp, `(()=>{ delete matchState._vfx7; renderVfxForEvent({type:'roundStart', round:2}); return vfx7Hit(boardCardEl(matchState.players[2].row.center.concat(matchState.players[2].row.left, matchState.players[2].row.right)[0].uid), 12, {crit:true}) + vfx7Land(document.querySelector('#rowMine .board-card'), 20) + vfx7End('victory', document.querySelector('.battlefield'), []); })()`, 1500);
+    { const z = await watch(rp, `(()=>{ delete matchState._vfx7; renderVfxForEvent({type:'roundStart', round:2}); return vrLook('contact', boardCardEl(matchState.players[2].row.center.concat(matchState.players[2].row.left, matchState.players[2].row.right)[0].uid), {dmg: 12, crit: true}) + vfx7Land(document.querySelector('#rowMine .board-card'), 20) + vfx7End('victory', document.querySelector('.battlefield'), []); })()`, 1500);
       ok(z.sprites === 0 && z.rings === 0 && z.rays === 0 && z.dust === 0 && z.r === 0, `page: reduced motion draws no accent, ring, spark or dust (${JSON.stringify(z)})`); }
     await rp.close();
     ok(errs.length === 0, 'page: no page errors' + (errs.length ? ': ' + errs[0] : ''));

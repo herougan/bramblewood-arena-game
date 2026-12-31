@@ -6,10 +6,19 @@
 - **Tests that follow the game** (package that changed it): `mapact1` waits for the last app files before it puts its stand-ins in (OPT21), `expasync5` takes the Twin Figurine's copies (EXLOOK2) and waits for the day's line (OPT21), `visui1` meets a card as the game does (FOLD11), `extour1` and `exlook2` clear the message already up before their own (FIRSTHOUR2), NAMES2-1 sits in the group game. The Effects Lab's speech bubbles have a translator again; the game always had one.
 - **Tests on a slow runner:** `uifix3` waits for the first crown to go, `chest4` counts what the chest asks to ring (two late timers fall inside the sound kit's 45 ms), `platform1` waits for the two pictures just drawn, `dopa2` for a free page, `uiux1e` for the settings panel. No bound changed.
 - **Size:** 236 old review pictures (`docs/screens`, `docs/release`, `docs/design`, `docs/ui-review` and others, each over 50 KB) stored at WebP quality 72: 18.5 MB less, same names and sizes, none dropped.
-- **Budgets:** the village's file 27.6 -> 40.4 kB (VILLAGE2's moments, every function in use), the engine 140.8 -> 149.6 kB (ZONES1 / 2, Injury). Lag scan: the new findings read one by one, no leak (one click listener for the page's life; the search's timer ends in `gdFindStop`), baseline renewed.
+- **Budgets:** the village's file 27.6 -> 40.4 kB (VILLAGE2's moments, every function in use), the engine 140.8 -> 149.6 kB (ZONES1 / 2, Injury), the board effects 318 -> 355 kB (VFXRUN1, FXGAPS1), the Expedition's file 80.6 -> 92.5 kB (EXFX1). `arena_app.js` was over 10 MB: a 23 kB table no code reads is now `tools/list1/side-fit.json`. Lag scan: the new findings read one by one, no leak (one click listener for the page's life; the search's timer ends in `gdFindStop`), baseline renewed.
 - `card-pool` and `eng34` also run by hand; `tests/run.js` always unpacked those files for them, so GitHub had nothing to say.
 - **Code:** `toastTurn`, `showToast` (`reply`), `matPop` in `arena_app.js`; one line each in `bramblewood-fx-v.js` and `tools/build/release-head.js`. New checks: `tests/firsthour2-2026-12-31.js`.
 
+## 2027-01-01 Package EXFX1 + FXGAPS1: every Expedition activity has its own moment; no fight moment without a look and a sound
+- **Players, the Expedition:** the Laboratory dips your card in a vat and it comes up changed (Clone: two of them). The Forge strikes it three times. The Altar lifts it into a shaft of light, or burns what you give up. The Campfire's flames rise round it and the moon crosses while you rest. The Temple turns the ground under your army. In the Shop, Shells hop out of your purse, a paw stamps the shelf and the thing flies to your army. It was one curtain of rays for all, 2 seconds each; now 1.2, then 0.95, then 0.75, and a tap ends it.
+- **The day's boss walks in** in three steps before you see its face; **the run's end** counts your wins one by one and is stamped. By each host a small sign of life: bubbles, sparks, a candle, the fire, a ripple, a lantern.
+- **In fights:** 35 moments that came by in ten or more of 828 fights had only a word, nothing to see or nothing to hear, and 35 rarer ones: leeches drink and drop off, Wet drips, the Tide washes over the middle, ghosts drift in the Haunted field, tiles come down stone by stone, Enfeeble's blade droops, crab claws snip, and four triggers got a voice of their own.
+- **Seventeen sounds the game had asked for by name were never made** (a coin at Plunder and at the counter, thunder, a thud at Quicksand and Petrify): each of those moments was silent. They exist now.
+- **Fixed:** the Expedition's before / after card showed the same numbers twice after some choices; the scene shows the new ones.
+- **Refers to:** (a) Slay the Spire's campfire and forge, Hearthstone's "Real and Physical" objects · (b) Disney's 12 principles (anticipation, follow-through), Juice (Jonasson and Purho), Visibility of system status (Nielsen).
+- **Start:** the page is lighter than before: animations that only late screens use leave it (`tools/build/pieces.py`).
+- **Code:** `expScene`, `expTillFx`, `expArrive` (`bramblewood-expedition-ui.js`), `exfxEvent` (FX.V section 16). List: `docs/design/fxgaps1-2027-01-01.md`, tools `tools/fx/gaps_play.js`, `gaps.js`. Test: `tests/exfx1-2027-01-01.js`. Decisions EXFX1-1, -2, FXGAPS1-1. Pictures: `docs/design/exfx1/`.
 ## 2027-01-01 Package ZONES2, parts 1-3: the zones in the player's hands
 - **Names, one word each** (suggestions): Wellspring, Bathe, Palisade, Whetstone, Undermine, Weary, Caltrops, Slime, Webbing, Dusting, Putrid, Taint, Firebrand, Mudsling, Spores, Drench, Wanted, Haze, Clearing, Gloom, Splash, Burrow, Dynamo, Jinx; and Disarm. Each with a line and an icon, 12 languages.
 - **On the board:** a zone shows its icon, a + or − for whoever stands there, and its life on the rim: dashed is once, a number is rounds, solid is the whole fight. Hover or tap it and it says what it does and how long. A cursed unit carries its number.
@@ -17,6 +26,11 @@
 - **A Bounty zone pays Lumber,** and Gold only to a side that has a use for it (Barter, Gilded).
 - Refers to: (a) Into the Breach (titles only, `docs/knowledge/zones.md`) · (b) recognition over recall; colour never alone (WCAG 1.4.1).
 - **Code:** `ZONE_LOOK`, `ZONE_SK`, `zoneTileHTML`, and `ZONE_FX`, the one table of moments (lay, act, end, swap, burst) for the effects and sounds to come. Tests: `zones1` (132), `tests/e2e/zones2_2027_01_01.py`. Decisions ZONES2-1, ZONES2-2.
+## 2027-01-01 Package EDITOR3: the deck editor, second round
+- **Player:** the leader stands once; the small round one comes with the strip when you scroll. The wait curve is taller, with numbers that stay apart and a line for none. On a tablet the header is low and Suggest swap stays beside the count. On a wide screen the curve and elements fill the header's empty half. Hold an icon button to read its name.
+- **Refers to:** (a) Marvel Snap's deck editor · (b) Aesthetic and minimalist design, visibility of system status (Nielsen).
+- **Code:** `ed2Watch` (the header leaving the screen), `#ed2Head`; `u3WireChipPeek` takes a selector.
+
 ## 2027-01-01 Package OPT22: slow buttons show at once that they heard you
 - **Players (touch):** Fight, Edit Deck, Trail, the bottom bar, Main Menu, the Codex's tabs, cards and Reveal stats look pressed right after the tap, then do their work. The work itself takes as long as before.
 - **Measured** (`tools/perf/taps.js`, 4x, medians of 3, busy machine): ledger row C13. Most are still over 200 ms.
@@ -38,6 +52,23 @@
 - **Refers to:** (a) Marvel Snap's deck editor, the deck and the collection on one page · (b) Recognition rather than recall (Nielsen 6); Hick's law.
 - **Code:** `ed2Mini`, the EDITOR2 blocks in `arena_template.html`. Test `tests/editor2-2027-01-01.js`. Pictures: `docs/design/editor2/`.
 
+## 2027-01-01 Package VFXRUN1: the five moments of a fight you see most
+- **A blow lands.** The attacker reaches its target, and in that same frame come a short stop, a tint on the picture, a pixel star and the number. Each kind of damage has its own shape: flames, a snow star, bolts, bubbles, drips, a splash. A blocked blow shows a steel one.
+- **Hard blows look hard.** Stop, star and kick grow with the damage: 50 ms at 1-3, 80 at 4-7, 110-150 from 8 on. The field kicks against the blow. The big soft ring over the neighbours is gone, and the target no longer turns into a white card.
+- **Heavy units land heavily.** Up to 5 Health a tap and a puff; above 14 the ground cracks; above 20 the neighbours jump and the field shakes. Dust, snow or water, by the map.
+- **A death leaves the board clean.** Its leaves are gone about half a second after it falls; they used to hang over the next blow.
+- **The last blow breaks the bramble.** It cracks at once and stays cracked until it sinks, and no black bar covers it any more.
+- No fight takes longer: the stops lie inside the old times. Effects Low keeps the tint and the star, None and reduced motion keep the number and the sound.
+- **Refers to:** (a) Nuclear Throne (the kick against the blow), Hearthstone (landings by weight), Balatro (the signal tells the size) · (b) Disney's anticipation, squash and follow-through; response matched to the feat (Juice it or lose it). Read first: `docs/knowledge/combat-juice.md`.
+- **Code:** `bramblewood-fx-v.js` section 18 (`contact`, `land`, `fell`, `shatter`); `vrBlow`, `vrLook`, `cd1StopMs`, `vrShakeFree` (one shake at a time), `playLandingImpact` in `arena_app.js`. The engine is untouched. Test: `tests/vfxrun1-2027-01-01.js`. Log: `docs/design/vfxrun1-log-2027-01-01.md`; pictures: `docs/design/vfxrun1/`. Decisions VFXRUN1-1 to -3.
+## 2027-01-01 Package SOUND3: a card sounds like a card (owner 01-01 03:43: "sounds very AI. Can we have access to more interesting sounds")
+- **Players, in a fight:** cards, blows, armour, shields, coins, water, wings and stone are recordings now, not made tones. A blow of 1-3, 4-7 and 8 or more is a different blow (a snap in the grass, wood, a drum with loose stones), one on a castle is stone and rubble. A real trumpet blows the rally; hand chimes say a creature is ready.
+- **No two are alike:** two to four takes each, never the same one twice running, each at its own pitch and level, all in one small room. Buttons and menus tap on wood.
+- **The music is played by instruments:** flute, oboe, violins, harp, horn and the rest are recordings; tunes swell and take a breath, the bar has a first beat, a phrase heard again is accompanied another way. The village's piece goes 69 seconds before it repeats (was 34). A fight's music is 3 dB lower, so the blows lead.
+- **Nothing waits for it:** the old sounds play until the two files (1.05 MB) are in, after your first touch. A data saver never loads them, a small phone only the cues.
+- **Listen:** `docs/design/sound3/listen.html`, 12 sounds and 3 pieces, before and after.
+- **Refers to:** (a) Hearthstone, a box of real things; Balatro, the signal grows with the moment · (b) game feel (Swink), Juice. Read first: `docs/knowledge/game-audio.md`.
+- **Code:** `bramblewood-sound3.js` with the music's pieces in one group file (`grp-sound3`, 6 KB less to load at the start), `SoundKit.recorded`, `Songbook`. Recipes `tools/audio/takes.json`, builder `build_bank.py`, faults `compare_takes.py`, counts `cue_count.js`. All sources CC0 (`CREDITS.md`, `licenses/`). Room: old picture sheets as WebP (8 MB). Test: `tests/sound3-2027-01-01.js`. Design: `docs/design/sound3-2027-01-01.md`. Decisions SOUND3-1 to -3.
 ## 2026-12-31 Package FIRSTHOUR2: the first fifteen minutes say one thing at a time
 A script played a new player's whole way on the built page (name, side, both lessons, Map 0, the first pack, the village, a lost fight, the next day; phone and computer, both sides, English and German, reduced motion).
 - **Players, one message at a time:** on every screen size one toast shows, the next when it is gone (it was four at once on a computer; on a phone a new one threw the old one out unread). An error comes at once. Toasts wait for a guide tip, a map's name and a story scene; the road's news waits for the end of a fight (it lay over your first hand); a hint about the road waits until you are on the road.

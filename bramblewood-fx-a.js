@@ -272,7 +272,8 @@ M.critSparks = function(el, o){
   return done(500);
 };
 // Heavy blow (8+), B: after the hit-stop a shockwave ring (SkillFX.shockwave, built 2026-10-14 and never called) rolls out of the
-// card and shoves its neighbours a little. High effects only; once a round per target. (2026-10-15)
+// card and shoves its neighbours a little. High effects only; once a round per target. (2026-10-15) 2027-01-01 (VFXRUN1): no blow plays it any more (a soft ring over the neighbours' numbers;
+// FX.V.contact and vrBlow's shove stand for it); the Lab still shows it
 M.heavyShock = function(el, o){
   o = o || {}; const g = G(); if(!g || !el) return done(0); const c = centre(tileOf(el)), F = S();
   if(F && F.shockwave) F.shockwave(el, {size:Math.max(160, c.w*3.2), duration:560, cards:o.cards || []});
@@ -1476,7 +1477,6 @@ M.onEvent = function(ev, env){
     // Resist ½ / Weak ×2 / Immune: say why the number is small or big (readable, so Low effects and up)
     if(T === 'hit' && low){ const f = hitFactor(ev, defs);
       if(f !== 1) env.at((ev.quake ? 60 : hitMs) + 40, ()=>{ const t2 = el(ev.targetUid) || tgt; if(f === 0) M.immuneHit(t2); else if(f < 1) M.resistHit(t2); else M.weakHit(t2); }); }
-    if(T === 'hit' && (ev.dmg || 0) >= 8 && !ev.armorBlocked && high && env.once('heavyshock' + ev.targetUid)) env.at(hitMs + 80, ()=>{ const t2 = el(ev.targetUid); if(t2) M.heavyShock(t2, {cards:rowCards(t2).filter(x=> x !== t2)}); });
     if(ev.crit && !ev.ambush && med){ const fa = factionOf(defs[ev.attDefId]); if(fa) env.at(hitMs, ()=> M.critSparks(tgt, {colors:fa.sparks})); }
     if(T === 'hitHQ' && ev.fork && med) env.at(Math.max(0, hitMs - 140), ()=> M.prongCastle(att, castle, {kind:ev.prong, delay:140}));
     if(ev.ambush && att && med) M.ambushStrike(att, tgt);

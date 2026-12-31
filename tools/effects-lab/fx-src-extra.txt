@@ -252,13 +252,10 @@ fx1206Look
 # VFX1207 (2026-12-07): the field / map accents and the core loop's juice (manifest/vfx1207.js)
 VFX7_LOOKS
 VFX7_MAPS
-VFX7_HIT_C
 vfx7Draws
 vfx7Burst
 vfx7Speed
-vfx7Hit
 vfx7Land
-vfx7Death
 vfx7Feeble
 vfx7End
 vfx7LooksFor
@@ -267,7 +264,6 @@ seededRng
 hashStr
 vfx7Q
 vfx7Later
-vfx7HitAt
 # VFXC (2026-12-07): the skill looks and the text VFX (manifest/vfxc.js)
 vfxcLive
 vfxcAt
@@ -359,3 +355,9 @@ rewardRushRow
 fmtRushNum
 rewardRushStars
 rewardRush
+vrLook
+vrBlow
+VR_FLASH
+vrWeight
+vrGround
+vrShakeFree

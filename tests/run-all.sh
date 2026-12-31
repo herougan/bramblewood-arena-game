@@ -671,6 +671,7 @@ run node tests/mapui1-2026-12-17.js   # 2026-12-17 (package MAPUI1): map chunk, 
 run node tests/worldmap1-2026-12-16.js   # 2026-12-16 (package WORLDMAP1): no skirmish plot, map numbers on the world map and side nav, Maps 0-20 vs 21+ tier cue, longer 20 -> 21 path
 run node tests/conq1-2026-12-16.js   # 2026-12-16 (package CONQ1): the conquest map's drifting layers per region, pause rules, nothing stacked over the list or buttons
 run node tests/cd1-2026-12-14.js   # 2026-12-14 (package CD1, owner 12-13 23:36 "fun and HUGE"): a 6+ blow or a kill: hit-stop 60-90 ms, white impact frame, field kick, slam number; the felling castle blow's slow motion and the end sign's wait; off in reduced motion / Minimal / above 1x
+run node tests/vfxrun1-2027-01-01.js   # 2027-01-01 (package VFXRUN1; playwright): a blow touches, stops, flashes and shows its star in one frame, a shape for each kind of damage, bigger with the damage; landings by weight; a death leaves the board clean; the last blow cracks the bramble; Low, None, reduced motion
 run node tests/lag1-2026-12-15.js   # 2026-12-15 (package LAG1): card-data hash through SubtleCrypto equals the JS one, mapCanvasGap reads innerWidth every 250 ms, boardSnapGuard reads before it writes / skips busy cards / samples a calm board every 3rd frame, mote canvas reads the viewport on resize, opener cues warmed, opener focus after a frame
 run node tests/lag2-2026-12-15.js   # 2026-12-15 (package LAG2): mote loop sleeps on list screens, sway tick only on Play, snap guard asks the document once for animations
 run node tests/netstay1-2026-12-30.js   # 2026-12-30 (package NETSTAY1): the game never reloads by itself; offline and back keeps the page, the fight and unsaved edits
@@ -800,6 +801,7 @@ run node tests/opt15-2026-12-31.js   # 2026-12-31 (package OPT15): most texts, t
 run node tests/opt14-2026-12-31.js   # 2026-12-31 (package OPT14): the card table stays until a level, an edit or the hero changes it; opening a fight and walking the tabs build none
 run node tests/deckfit1-2026-12-31.js   # 2026-12-31 (package DECKFIT1): a deck over a copy limit fits itself when a fight is asked for, and says what changed
 run node tests/soundw1-2026-12-31.js   # 2026-12-31 (package SOUNDW1): sounds are worked out in a worker: same samples, quick first call, heard, stopped ones stay silent, no worker allowed
+run node tests/sound3-2027-01-01.js   # 2027-01-01 (package SOUND3): recorded takes and instruments: files and licences, never the same take twice, sized blows, phrasing, nothing before the first touch, data saver and small phones
 run node tests/editmap1-2026-12-31.js   # 2026-12-31 (package EDITMAP1; playwright): Swarm (skill), every Type in the editor's lists, the skill lists by map (tick box, New / Suggested carry / Carried / Not suggested), the map window's red border
 run node tests/opt6-2026-12-31.js   # 2026-12-31 (package OPT6; playwright, HTTPS): the service worker: second visit from the device, offline, a slow line, a new release, the Update button, an old tab's pieces, the off switch
 run node tests/opt5a-2026-12-31.js  # 2026-12-31 (package OPT5; playwright): the loading and front screens draw before the big style sheet
@@ -813,4 +815,5 @@ run node tests/materia2-2026-12-31.js  # 2026-12-31 (package MATERIA2; playwrigh
 run node tests/dungeonq1-2026-12-31.js  # 2026-12-31 (package DUNGEONQ1; playwright): Play on a shared dungeon searches, asks about CPU companions after the wait, two searchers meet, offline and lost connections say so
 run node tests/collect1a-2026-12-31.js  # 2026-12-31 (package COLLECT1A; playwright): the collection score's sum, its levels, chromatic looks, the won-card line, the level told once
 run node tests/journey1-2027-01-01.js  # 2027-01-01 (package JOURNEY1; playwright): the two three-card stories: the strip on the card page, the line on the board
+run node tests/exfx1-2027-01-01.js  # 2027-01-01 (package EXFX1 + FXGAPS1; playwright): the Expedition activities' own scenes, the Shop, the boss and the run's end; no moment of Maps 0-40 without a look and a sound, the list does not grow
 run node tests/opt22-2027-01-01.js  # 2027-01-01 (package OPT22; playwright): a tap on a heavy button shows it pressed before the work
