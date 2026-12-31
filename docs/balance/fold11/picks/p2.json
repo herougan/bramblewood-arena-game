@@ -1,0 +1,137 @@
+{
+ "mb:2-2": {
+  "code": "2-2",
+  "map": "mb",
+  "key": "2-2",
+  "deck": {
+   "oystercatcher": 4,
+   "limpet-clinger": 4,
+   "conch-crawler": 4,
+   "purple-sea-urchin": 3,
+   "fiddler-crab-swarm": 4,
+   "duck-paddler": 1
+  },
+  "why": "oystercatcher +1, anvil-thrush -4, collector-urchin -4, conch-crawler +4, purple-sea-urchin +3",
+  "a0": 49.9,
+  "a": 76,
+  "target": 80,
+  "lo": 72,
+  "hi": 88,
+  "deck0": {
+   "oystercatcher": 3,
+   "duck-paddler": 1,
+   "limpet-clinger": 4,
+   "anvil-thrush": 4,
+   "fiddler-crab-swarm": 4,
+   "collector-urchin": 4
+  }
+ },
+ "mb:2-3": {
+  "code": "2-3",
+  "map": "mb",
+  "key": "2-3",
+  "deck": {
+   "open-ocean-hermit-crab": 1,
+   "beachcomber-sanderling": 4,
+   "limpet-clinger": 4,
+   "purple-sea-urchin": 4,
+   "conch-crawler": 4
+  },
+  "why": "conch-crawler +1, open-ocean-hermit-crab -2, oystercatcher -1, anvil-thrush -2, beachcomber-sanderling +4",
+  "a0": 40.65,
+  "a": 82,
+  "target": 70,
+  "lo": 62,
+  "hi": 78,
+  "deck0": {
+   "conch-crawler": 3,
+   "purple-sea-urchin": 4,
+   "open-ocean-hermit-crab": 3,
+   "oystercatcher": 1,
+   "anvil-thrush": 2,
+   "limpet-clinger": 4
+  }
+ },
+ "mb:2-4": {
+  "code": "2-4",
+  "map": "mb",
+  "key": "2-4",
+  "deck": {
+   "conch-herald": 2,
+   "sea-turtle-elder": 4,
+   "limpet-clinger": 4,
+   "fiddler-crab-swarm": 4,
+   "beachcomber-sanderling": 4,
+   "duck-paddler": 1
+  },
+  "why": "conch-herald -2, oystercatcher -3, collector-urchin -4, limpet-clinger +4, beachcomber-sanderling +4, duck-paddler +1",
+  "a0": 70.5,
+  "a": 47,
+  "target": 60,
+  "lo": 52,
+  "hi": 68,
+  "deck0": {
+   "conch-herald": 4,
+   "oystercatcher": 3,
+   "fiddler-crab-swarm": 4,
+   "collector-urchin": 4,
+   "sea-turtle-elder": 4
+  }
+ },
+ "mb:2-5": {
+  "code": "2-5",
+  "map": "mb",
+  "key": "2-5",
+  "deck": {
+   "driftwood-crab": 4,
+   "salvager-hermit-crab": 1,
+   "sea-turtle-elder": 4,
+   "beachcomber-sanderling": 4,
+   "purple-sea-urchin": 2,
+   "duck-paddler": 1,
+   "hedgerow-shrew": 1
+  },
+  "why": "oystercatcher -4, beachcomber-sanderling +4",
+  "a0": 53.9,
+  "a": 36.5,
+  "target": 40,
+  "lo": 30,
+  "hi": 49,
+  "deck0": {
+   "driftwood-crab": 4,
+   "salvager-hermit-crab": 1,
+   "hedgerow-shrew": 1,
+   "purple-sea-urchin": 2,
+   "oystercatcher": 4,
+   "sea-turtle-elder": 4,
+   "duck-paddler": 1
+  }
+ },
+ "mb:2-1": {
+  "code": "2-1",
+  "map": "mb",
+  "key": "2-1",
+  "deck": {
+   "limpet-clinger": 4,
+   "oystercatcher": 4,
+   "sea-turtle-elder": 4,
+   "open-ocean-hermit-crab": 3,
+   "purple-sea-urchin": 4,
+   "duck-paddler": 1
+  },
+  "why": "anvil-thrush -3, collector-urchin -4, open-ocean-hermit-crab +3, purple-sea-urchin +4",
+  "a0": 67.8,
+  "a": 69.8,
+  "target": 90,
+  "lo": 82,
+  "hi": 98,
+  "deck0": {
+   "anvil-thrush": 3,
+   "limpet-clinger": 4,
+   "oystercatcher": 4,
+   "sea-turtle-elder": 4,
+   "duck-paddler": 1,
+   "collector-urchin": 4
+  }
+ }
+}

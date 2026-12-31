@@ -72,10 +72,10 @@ L.TIERS = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic'];
 // ---- cards: the game's names and rarities (canonical/cards.json; render.js checks them), art from art/cards
 L.CARDS = {
   'beaver-feller':['Beaver Feller', 'common'], 'aye-aye-prowler':['Aye-aye Prowler', 'common'], 'cave-olm':['Cave Olm', 'common'], 'pika-hoarder':['Pika', 'common'],
-  'mouse-sapper':['Mouse Sapper', 'common'], 'otter-riverguard':['Otter Riverguard', 'common'], 'alpine-swift':['Alpine Swift', 'common'], 'kelpborn-otter':['Kelpborn Otter', 'common'],
+  'mouse-sapper':['Mouse Sapper', 'rare'], 'otter-riverguard':['Otter Riverguard', 'common'], 'alpine-swift':['Alpine Swift', 'common'], 'kelpborn-otter':['Kelpborn Otter', 'rare'],
   'raccoon-nightcrew':['Raccoon Nightcrew', 'common'], 'forager-ant':['Forager Ant', 'common'],
   'coral-reef-shark':['Coral Reef Shark', 'uncommon'], 'dynamite-packrat':['Packrat', 'uncommon'], 'icefletch-fox':['Icefletch Fox', 'uncommon'], 'amber-cicada':['Cicada', 'uncommon'],
-  'mongoose-duelist':['Mongoose Duelist', 'uncommon'], 'pack-mule':['Pack Mule', 'uncommon'], 'scree-goat':['Mountain Goat', 'uncommon'], 'apollo-butterfly':['Apollo Butterfly', 'uncommon'], 'alley-cat':['Alley Cat', 'uncommon'],
+  'mongoose-duelist':['Mongoose Duelist', 'uncommon'], 'pack-mule':['Pack Mule', 'uncommon'], 'scree-goat':['Mountain Goat', 'uncommon'], 'apollo-butterfly':['Apollo Butterfly', 'rare'], 'alley-cat':['Alley Cat', 'uncommon'],
   'marching-elephant':['Marching Elephant', 'rare'], 'heartwood-treant':['Heartwood Treant', 'rare'], 'storm-heron':['Storm Heron', 'rare'], 'glass-golem':['Glass Golem', 'rare'],
   'blue-ringed-octopus':['Blue-ringed Octopus', 'rare'], 'geode-scorpion':['Geode Scorpion', 'rare'], 'wolf-pack-runner':['Wolf Pack Runner', 'rare'], 'lichen-tortoise':['Lichen Tortoise', 'rare'], 'otter-scout':['Otter Scout', 'rare'],
   'savanna-cheetah':['Cheetah', 'veryrare'], 'walrus-icebreaker':['Walrus', 'veryrare'], 'shimmerwing-stag':['Shimmerwing Stag', 'veryrare'], 'snow-leopard':['Highland Snow Leopard', 'veryrare'], 'talon-archer':['Red-tailed Hawk', 'veryrare'],

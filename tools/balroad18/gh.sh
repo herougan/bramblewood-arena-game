@@ -2,8 +2,8 @@
 # 2026-12-31 (package BALROAD18): one GitHub measure from start to rows: starts the workflow on this branch, waits for it, writes the rows its merge job prints.
 #   gh.sh gauntlet <tool> <variants> <games> <seed> <tag> [only]     gh.sh road <games> <seed> <tag> <maxmap> [only] [args]     gh.sh wait <run id> <tag>
 # Rows -> docs/balance/balroad18/<tag>.jsonl; run ids are kept in docs/balance/balroad18/runs.txt, so an interrupted wait goes on with "wait".
-set -euo pipefail
-cd "$(dirname "$0")/../.."; OUT=docs/balance/balroad18; BR=$(git branch --show-current); CMD=$1; shift
+set -euo pipefail; : "${GH_OUT:=docs/balance/balroad18}"
+cd "$(dirname "$0")/../.."; OUT=$GH_OUT; mkdir -p "$OUT"; BR=$(git branch --show-current); CMD=$1; shift
 if [ "$CMD" = wait ]; then ID=$1; TAG=$2; else
   exec 7>>/tmp/balroad18-dispatch.lock; flock 7 # one start at a time, so each start finds its own run
   T0=$(date -u +%Y-%m-%dT%H:%M:%SZ); sleep 1

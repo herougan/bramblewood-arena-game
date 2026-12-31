@@ -1,0 +1,475 @@
+{
+ "_about": "FOLD11 (2026-12-31): the owner's 14 whole-card rows saved 12-27 .. 12-31 (read-only SQL; the fields he can change in the editor), his Yes / No picks for Maps 0 (m1), 1 (mf) and 2 (mb), saved 12-27 .. 12-28, and Map 4's (mp) list, published 12-29, which leaves Water Vole out. He unticked Mole Cricket Megaphone and Hazel Coppice (Map 1) and Collector Urchin (Map 2). Nothing in the file had changed on these cards since he saved.",
+ "rows": [
+  {
+   "id": "house-cat",
+   "updated_at": "2026-12-27T13:37:47Z",
+   "data": {
+    "attack": 4,
+    "health": 5,
+    "wait": 1,
+    "cost": 0,
+    "rarity": "common",
+    "effects": {},
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "honey-bee",
+   "updated_at": "2026-12-29T18:28:31Z",
+   "data": {
+    "attack": 1,
+    "health": 4,
+    "wait": 0,
+    "cost": 0,
+    "rarity": "starter",
+    "effects": {
+     "diurnal": 1
+    },
+    "levelBonus": {
+     "7": {
+      "skills": {
+       "diurnal": 2
+      }
+     }
+    },
+    "levelSkills": {
+     "1": {
+      "flying": true
+     }
+    }
+   }
+  },
+  {
+   "id": "fiddler-crab-swarm",
+   "updated_at": "2026-12-30T16:00:11Z",
+   "data": {
+    "attack": 1,
+    "health": 5,
+    "wait": 0,
+    "cost": 0,
+    "rarity": "common",
+    "effects": {
+     "tide": true,
+     "swarm": true
+    },
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "tide": 2
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "field-vole",
+   "updated_at": "2026-12-29T18:27:46Z",
+   "data": {
+    "attack": 2,
+    "health": 5,
+    "wait": 0,
+    "cost": 0,
+    "rarity": "common",
+    "effects": {
+     "diurnal": 1,
+     "foraging": 1
+    },
+    "levelBonus": {
+     "7": {
+      "attack": 1,
+      "health": 1
+     },
+     "8": {
+      "skills": {
+       "foraging": 2
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    },
+    "levelSkills": {
+     "3": {
+      "cure": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "pigeon-peon",
+   "updated_at": "2026-12-29T10:04:11Z",
+   "data": {
+    "attack": 2,
+    "health": 7,
+    "wait": 0,
+    "cost": 0,
+    "rarity": "common",
+    "effects": {
+     "foraging": 1
+    },
+    "levelBonus": {
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "health": 2
+     }
+    },
+    "unattainable": true
+   }
+  },
+  {
+   "id": "farm-dog",
+   "updated_at": "2026-12-27T13:36:34Z",
+   "data": {
+    "attack": 3,
+    "health": 8,
+    "wait": 1,
+    "cost": 0,
+    "rarity": "common",
+    "effects": {},
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "8": {
+      "attack": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "duck-paddler",
+   "updated_at": "2026-12-27T13:37:16Z",
+   "data": {
+    "attack": 2,
+    "health": 9,
+    "wait": 1,
+    "cost": 0,
+    "rarity": "starter",
+    "effects": {},
+    "levelBonus": {
+     "5": {
+      "attack": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "8": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    },
+    "levelSkills": {
+     "2": {
+      "tide": true
+     }
+    }
+   }
+  },
+  {
+   "id": "millipede-hauler",
+   "updated_at": "2026-12-28T16:04:38Z",
+   "data": {
+    "attack": 3,
+    "health": 14,
+    "wait": 2,
+    "cost": 1,
+    "rarity": "uncommon",
+    "effects": {
+     "triggers": [
+      {
+       "do": "drawCard",
+       "on": "perTurn",
+       "count": 1
+      }
+     ]
+    },
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "armor": 2
+      }
+     },
+     "8": {
+      "attack": 1
+     },
+     "10": {
+      "health": 1
+     }
+    },
+    "levelSkills": {
+     "3": {
+      "delivery": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "springtail-hopper",
+   "updated_at": "2026-12-28T16:03:36Z",
+   "data": {
+    "attack": 1,
+    "health": 5,
+    "wait": 0,
+    "cost": 0,
+    "rarity": "common",
+    "effects": {
+     "triggers": [
+      {
+       "do": "heal",
+       "on": "onSpawn",
+       "amount": 3
+      }
+     ]
+    },
+    "levelBonus": {
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   }
+  },
+  {
+   "id": "worker-ant",
+   "updated_at": "2026-12-29T18:26:05Z",
+   "data": {
+    "attack": 1,
+    "health": 4,
+    "wait": 0,
+    "cost": 0,
+    "rarity": "starter",
+    "effects": {
+     "triggers": [
+      {
+       "do": "drawCard",
+       "on": "onAttack",
+       "count": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "pill-bug",
+   "updated_at": "2026-12-28T16:06:21Z",
+   "data": {
+    "attack": 2,
+    "health": 6,
+    "wait": 0,
+    "cost": 0,
+    "rarity": "uncommon",
+    "effects": {
+     "triggers": [
+      {
+       "do": "grant",
+       "on": "onAttacked",
+       "sub": "adjacent",
+       "who": "self",
+       "armor": 1,
+       "skill": "armor"
+      }
+     ]
+    },
+    "levelBonus": {
+     "4": {
+      "health": 1,
+      "skills": {
+       "armor": 2
+      }
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "armor": 3
+      }
+     }
+    },
+    "unattainable": true
+   }
+  },
+  {
+   "id": "lucky-hopper",
+   "updated_at": "2026-12-30T12:05:35Z",
+   "data": {
+    "attack": 3,
+    "health": 4,
+    "wait": 0,
+    "cost": 1,
+    "rarity": "uncommon",
+    "effects": {
+     "triggers": [
+      {
+       "do": "drawCard",
+       "on": "onSpawn",
+       "count": 1
+      }
+     ]
+    },
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "anvil-thrush",
+   "updated_at": "2026-12-30T16:01:08Z",
+   "data": {
+    "attack": 1,
+    "health": 8,
+    "wait": 1,
+    "cost": 0,
+    "rarity": "common",
+    "effects": {
+     "nursing": 2,
+     "inspiring": 1
+    },
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "chipmunk-forager",
+   "updated_at": "2026-12-28T16:00:09Z",
+   "data": {
+    "attack": 2,
+    "health": 7,
+    "wait": 0,
+    "cost": 0,
+    "rarity": "starter",
+    "effects": {},
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   }
+  }
+ ],
+ "picks": {
+  "m1": {
+   "yes": [
+    "ant-scout",
+    "duckling",
+    "duck-paddler",
+    "crossed-eyes",
+    "honey-bee",
+    "earthworm",
+    "house-cat",
+    "silver-minnow",
+    "cottontail",
+    "rabbit-kit",
+    "farm-dog",
+    "chipmunk-forager",
+    "worker-ant",
+    "pond-trout",
+    "field-vole",
+    "hedgerow-shrew",
+    "pigeon-peon"
+   ],
+   "no": [
+    "bee-sentry"
+   ]
+  },
+  "mf": {
+   "yes": [
+    "bramble-sprout",
+    "cricket-drummer",
+    "hedgerow-shrew",
+    "opossum-faker",
+    "spitfire-sawfly-grubs",
+    "soldier-ant",
+    "honey-bee",
+    "forager-ant",
+    "bee-drone",
+    "springtail-hopper",
+    "slow-worm",
+    "millipede-hauler",
+    "pill-bug",
+    "chipmunk-forager",
+    "worker-ant"
+   ],
+   "no": [
+    "puddle-skimmer"
+   ]
+  },
+  "mb": {
+   "yes": [
+    "anvil-thrush",
+    "conch-crawler",
+    "driftwood-crab",
+    "limpet-clinger",
+    "open-ocean-hermit-crab",
+    "oystercatcher",
+    "sea-turtle-elder",
+    "conch-herald",
+    "duck-paddler",
+    "hedgerow-shrew",
+    "purple-sea-urchin",
+    "fiddler-crab-swarm",
+    "beachcomber-sanderling"
+   ],
+   "no": [
+    "puddle-skimmer",
+    "pincushion-urchin"
+   ]
+  }
+ },
+ "mapPools": {
+  "mp": {
+   "removed": [
+    "water-vole"
+   ]
+  }
+ }
+}

@@ -52,6 +52,9 @@ J('canonical/map-pools.json')._changes.forEach(x => {
 MOVES.push(['add', 'anvil-thrush', 'mb'], ['drop', 'man-o-war', 'm7']);
 // 2026-12-24 (TESTDEBT5): + MAPRM2's (12-24, MAPRM2-9 / -10 / -11 / -14) and FIXB-DATA's (12-18, TESTDEBT4-B22) own note forms (tests/lib/maprm2.js moves)
 MOVES.push(...require('./lib/maprm2.js').moves(J('canonical/map-pools.json')._changes));
+// 2026-12-31 (FOLD11): + BALROAD18's "add <id> to <map>:" notes, and every dated move in its order (the owner took the Hazel Coppice off a week after MAPRM2 put it on)
+J('canonical/map-pools.json')._changes.forEach(x => { const t = x.match(/^(\d{4}-\d\d-\d\d) [A-Z][A-Z0-9-]* add (\S+) to (\S+):/); if (t) MOVES.push(['add', t[2], t[3], t[1]]); });
+MOVES.forEach((m, i) => { m.at = i; }); MOVES.sort((a, b) => (a[3] || '2026-12-12') < (b[3] || '2026-12-12') ? -1 : (a[3] || '2026-12-12') > (b[3] || '2026-12-12') ? 1 : a.at - b.at);
 const SETS = {}, SET_AT = {}; J('canonical/map-pools.json')._changes.forEach(x => { const f = x.match(/^\d{4}-\d\d-\d\d \(MAPS4060-DATA1\): (docs\/design\/\S+\.json):/); if (!f) return;
   const r = J(f[1]); Object.entries(r.mapPools || {}).forEach(([k, e]) => { SETS[k] = (e.cards || []).slice(); SET_AT[k] = x.slice(0, 10); Object.entries(e.submaps || {}).forEach(([sk, l]) => { if (Array.isArray(l)) { SETS[sk] = l.slice(); SET_AT[sk] = x.slice(0, 10); } }); }); });
 Object.entries(picks).forEach(([k, e]) => {

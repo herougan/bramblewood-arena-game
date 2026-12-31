@@ -4074,6 +4074,20 @@
    "updated": "2026-12-31T21:45:52",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "FOLD11",
+   "kind": "package",
+   "branch": "fold11-m",
+   "worktree": "/home/claude/wt-fold11-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T21:49:23",
+   "updated": "2026-12-31T21:49:23",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

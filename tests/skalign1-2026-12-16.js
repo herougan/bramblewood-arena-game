@@ -5,6 +5,10 @@ const { execFileSync } = require('child_process'), path = require('path');
 const res = JSON.parse(execFileSync('node', [path.join(__dirname, '..', 'tools', 'skalign', 'check.js'), '40', '--json'], { encoding: 'utf8', maxBuffer: 1 << 26 }));
 let fail = 0; const ok = (c, m) => { if (!c) { fail++; console.log('  x', m); } };
 ok(res.length === 41, 'Maps 0-40 read (' + res.length + ')');
+// 2026-12-31 (FOLD11): the owner's own cards and picks for Maps 0-2 may carry a skill before its premier map (Flying on the Honey Bee and the Bee Drone, Nursing on the Song Thrush, Delivery on
+// the Sanderling); the skill's own lesson stays where the sheet has it (Flying on Map 5). A card that is not his still fails.
+const HIS = new Set(require('./lib/known-out-of-band.js').FOLD11.concat('bee-drone', 'beachcomber-sanderling', 'forager-ant'));
+res.forEach(r => { if (r.n <= 2) r.before = r.before.filter(b => { const his = /\[(.*)\]$/.exec(b)[1].split(',').every(id => HIS.has(id)); if (his) console.log('  the owner\'s pick: Map ' + r.n + ' ' + b); return !his; }); });
 res.forEach(r => { ok(!r.miss.length, `Map ${r.n} ${r.id}: sheet skills with no carrier: ${r.miss}`); ok(!r.before.length, `Map ${r.n} ${r.id}: carried before premier: ${r.before}`); });
 // the panel lists the premier sheet only: Map 20 has no Suggest New / Suggested tile and its legend names only the categories shown
 { const out = execFileSync('node', [path.join(__dirname, '..', 'tools', 'skalign', 'shot_2026_12_16.js')], { encoding: 'utf8' });
