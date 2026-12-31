@@ -19259,6 +19259,19 @@ function deckMiniChartsHTML(counts){
   return `<figure class="dt-chart"><figcaption><i class="sw cost"></i>Cost <i class="sw wait"></i>Wait <small>cards per value</small></figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cards by cost and by wait">${axis}${line(cost, 'cost')}${line(wait, 'wait')}</svg></figure>
     <figure class="dt-chart"><figcaption><i class="sw atk"></i>Attack by Wait <small>average</small></figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Average attack at each wait">${axis}${bars}</svg></figure>`;
 }
+// 2027-01-01 (package EDITOR2): the strip that stays while the pool scrolls says what the deck is at a glance: its leader, how long its cards wait
+// (0 to 4+), and its attack elements. The count and what is missing are the badge beside it.
+function ed2Mini(){
+  const box = document.getElementById('ed2Mini'); if(!box) return;
+  const defs = getCardDefs(), wait = [0,0,0,0,0], el = {};
+  Object.entries(myDeckCounts).forEach(([id, n])=>{ const d = defs[id]; if(!d || !(n > 0)) return; wait[Math.min(4, d.wait|0)] += n; const k = atkElementOf(d); if(k) el[k] = (el[k] || 0) + n; });
+  const max = Math.max(1, ...wait), lead = defs[myLeaderId], said = wait.map((n, i)=> (i === 4 ? '4+' : i) + ': ' + n).join(', ');
+  box.innerHTML = `${lead ? `<button type="button" class="ed2-lead" aria-label="${escapeAttr(lead.name)}" title="${escapeAttr(lead.name)}">${cardIcoHTML(lead, true)}</button>` : ''}<span class="ed2-curve" role="img" aria-label="⏳ ${said}" title="⏳ ${said}">${wait.map((n, i)=> `<i><b style="height:${Math.round(n / max * 18)}px"></b><small>${i === 4 ? '4+' : i}</small></i>`).join('')}</span>${Object.entries(el).map(([k, n])=> `<span class="ed2-el">${ATK_ELEM_GLYPH[k]}${n}</span>`).join('')}`;
+  const b = box.querySelector('.ed2-lead'); if(b) b.onclick = ()=> openLoadoutPicker('leader');
+  // the strip knows when it is stuck to the top, so a phone can keep its right end clear of the floating profile button (no scroll listener)
+  const strip = box.closest('.de-deck');
+  if(strip && !strip.dataset.ed2 && window.IntersectionObserver){ strip.dataset.ed2 = '1'; new IntersectionObserver(([e])=> strip.classList.toggle('is-stuck', e.boundingClientRect.top < 0), {threshold: [1]}).observe(strip); }
+}
 let deckStatsOn = false; // 2026-12-23 (package DECK2, owner: "a toggle button to include a stats section. Default off")
 function deckHeroBannerHTML(){
   const defs = getCardDefs();
@@ -19282,7 +19295,7 @@ function deckHeroBannerHTML(){
     </div>
     <div class="dt-info">
       <h2 class="dt-name" tabindex="0" role="button" title="Rename this deck" aria-label="Deck name: ${escapeAttr(active.name || 'My deck')}. Click to rename" data-rename-deck="${escapeAttr(active.id || '')}">${escapeHtml(active.name || 'My deck')}<span class="dt-edit" aria-hidden="true">✎</span></h2>
-      <div class="dt-name-row"><button type="button" class="dt-info-tip dt-stats-btn" data-deck-stats aria-pressed="${deckStatsOn}">📊 ${escapeHtml(TX('ui.deck2-stats'))}</button>${total!==DECK_SIZE ? `<span class="dt-short">⚠ ${total}/${DECK_SIZE} cards</span>` : ''}</div>
+      <div class="dt-name-row"><button type="button" class="dt-info-tip dt-stats-btn" data-deck-stats aria-pressed="${deckStatsOn}" aria-label="${escapeAttr(TX('ui.deck2-stats'))}">📊 <span class="ed2-txt">${escapeHtml(TX('ui.deck2-stats'))}</span></button>${total!==DECK_SIZE ? `<span class="dt-short">⚠ ${total}/${DECK_SIZE} cards</span>` : ''}</div>
       ${deckStatsOn ? `<div class="dt-stats-sec"><div class="dt-name-row"><button type="button" class="dt-info-tip" title="${info}" aria-label="Deck details: ${info}" data-deckinfo="${info}">ℹ️ Details</button></div>
       <div class="ds-arch">${sig.archetypes.length ? sig.archetypes.map(a=> `<span class="ds-arch-chip">${escapeHtml(a)}</span>`).join('') : '<span class="ds-arch-chip is-mixed">Mixed</span>'}</div>
       <div class="dt-stats">
@@ -20628,7 +20641,7 @@ function renderPlayerSubTab(body){
       ${deckHeroBannerHTML()}
       ${'' /* 2026-10-15 (user: "Remove the 'Cards' pill - it's useless."): no "🃏 Cards" heading pill over the count line */}
       <div class="de-deck">
-      <div class="deck-count-row"><p class="panel-sub deck-count-line"><span id="myDeckSizeBadge">${deckSizeBadgeHTML(myDeckCounts)}</span></p><button type="button" class="btn small" id="deckSwapBtn">⇄ ${escapeHtml(TX('ui.deck2-suggest'))}</button><button type="button" class="btn small ghost" id="deckAllBtn" aria-pressed="false" aria-label="${escapeAttr(TX('ui.editor-whole-deck'))}" title="${escapeAttr(TX('ui.editor-whole-deck'))}">▾</button>${deckDraftOn ? deckSaveBarHTML() : ''}</div>
+      <div class="deck-count-row"><p class="panel-sub deck-count-line"><span id="myDeckSizeBadge">${deckSizeBadgeHTML(myDeckCounts)}</span></p><span class="ed2-mini" id="ed2Mini"></span><button type="button" class="btn small" id="deckSwapBtn" aria-label="${escapeAttr(TX('ui.deck2-suggest'))}" title="${escapeAttr(TX('ui.deck2-suggest'))}">⇄ <span class="ed2-txt">${escapeHtml(TX('ui.deck2-suggest'))}</span></button><button type="button" class="btn small ghost" id="deckAllBtn" aria-pressed="false" aria-label="${escapeAttr(TX('ui.editor-whole-deck'))}" title="${escapeAttr(TX('ui.editor-whole-deck'))}">▾</button>${deckDraftOn ? deckSaveBarHTML() : ''}</div>
       <div class="deck-list-mini" id="myDeckList"></div>
       </div>
       <div class="de-pool">
@@ -25285,6 +25298,7 @@ function tentQuickCount(id, prev){
     const lc = stack.querySelector(':scope > .pg-limit'); if(lc){ const tmp = document.createElement('div'); tmp.innerHTML = deckLimitChipHTML(id, used); if(tmp.firstElementChild) lc.replaceWith(tmp.firstElementChild); } } // the copy-limit chip (PG)
   try{ neFanRefresh(); }catch(e){}
   const badgeEl = document.getElementById('myDeckSizeBadge'); if(badgeEl) badgeEl.innerHTML = deckSizeBadgeHTML(myDeckCounts);
+  ed2Mini();
   // the deck's banner (its battle rating, its stats: ~100 ms to draw) follows once the clicking stops, not on every click
   clearTimeout(tentQuickCount._t); tentQuickCount._t = setTimeout(()=>{ try{ refreshDeckHeroBanner(); }catch(e){} }, 250);
   return true;
@@ -43830,6 +43844,7 @@ function renderMyDeckPanels(){
   const badgeEl = document.getElementById('myDeckSizeBadge');
   if(badgeEl) badgeEl.innerHTML = deckSizeBadgeHTML(myDeckCounts);
   try{ refreshDeckHeroBanner(); }catch(e){}
+  ed2Mini();
   const compact = deckCardView === 'compact'; // 2026-11-08 (package UI35, owner 09:27 #3): the Compact view
   const listEl = document.getElementById('myDeckList'); listEl.classList.toggle('is-stacks', !compact); listEl.classList.toggle('ui35-cmp', compact);
   listEl.innerHTML = Object.keys(myDeckCounts).filter(id=> myDeckCounts[id]>0 && defs[id]).sort(cfSort).map(id=>{ const n = myDeckCounts[id];

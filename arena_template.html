@@ -15017,20 +15017,49 @@ html[data-layout] #appWrap:not(.in-match) #view-deck .deck-switch-row{margin-top
 #view-deck .cf-panel .ui35-view{align-self:center;}
 .de-deck, .de-pool{min-width:0;}
 @media (min-width:900px){ .deckbuilder-panel{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:18px; align-items:start;} .deck-top{grid-column:1/-1;} }
+/* 2027-01-01 (EDITOR2): the deck stays in sight as one strip while the pool scrolls */
+#view-deck .de-deck{position:sticky; top:0; z-index:6; align-self:start; background:var(--surface); border-radius:0 0 12px 12px;}
+.de-deck .deck-list-mini.is-all{max-height:50vh; overflow:auto;}
+.ed2-mini{display:inline-flex; align-items:center; gap:8px; min-width:0;}
+.ed2-lead{position:relative; width:44px; height:44px; flex:0 0 auto; padding:0; overflow:hidden; border-radius:50%; border:2px solid var(--accent); background:var(--surface-2); cursor:pointer;}
+.ed2-lead img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+.ed2-curve{display:inline-flex; align-items:flex-end; gap:2px; height:32px;}
+.ed2-curve i{display:flex; flex-direction:column; align-items:center; justify-content:flex-end; width:11px; font-style:normal;}
+.ed2-curve b{width:100%; min-height:2px; background:var(--accent); border-radius:2px;}
+.ed2-curve small{font-size:12px; line-height:1; color:var(--ink-muted); white-space:nowrap;}
+.ed2-el{font-size:12px; font-weight:800; white-space:nowrap;}
+@media (min-width:900px){ #view-deck .de-deck{top:8px; max-height:calc(100vh - 16px); overflow:auto;} }
+.deck-top:not(.is-stats){--card-full-w:96px; padding:8px 14px; margin-bottom:8px;} /* EDITOR2: the bramble and leader are a header, not the page (phones: 44 px, below) */
+@media (max-width:899px){
+  /* EDITOR2: below two columns the deck is one swipe row (it was a phone rule; at 820 the unfolded deck pushed the pool to y 967 of 1180) */
+  #deckAllBtn{display:inline-flex; min-width:44px; justify-content:center;}
+  #myDeckList.deck-list-mini:not(.is-all){flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; justify-content:flex-start; padding-bottom:16px; margin-bottom:8px;}
+  #myDeckList.deck-list-mini:not(.is-all) > .dchip{flex:0 0 auto;}
+}
 @media (max-width:560px){
-  .deck-top:not(.is-stats){flex-direction:row; align-items:center; gap:10px; padding:4px 10px; margin-bottom:4px;} /* 2026-12-25 (BATCHFIX2): was 10 / 8, the first pool card ended 3 px short of the first screen on CI fonts */
+  /* EDITOR2: the deck's chips and its three buttons on one row; the star on the chip says "main"; the bramble and the leader are small */
+  .deck-switch-row{flex-wrap:nowrap !important;} .deck-switch-row .deck-switcher{flex:1 1 auto; min-width:0; overflow-x:auto; flex-wrap:nowrap;} .deck-switch-row .ne-main-tag{display:none !important;}
+  .deck-top:not(.is-stats) .dt-cap{display:none;}
+  #deckSwapBtn .ed2-txt{display:none;} #deckSwapBtn{min-width:44px; justify-content:center;} .ed2-mini{gap:6px; order:0;}
+  .deck-top:not(.is-stats){flex-direction:row; align-items:center; gap:10px; padding:4px 10px; margin-bottom:2px;} /* 2026-12-25 (BATCHFIX2): was 10 / 8, the first pool card ended 3 px short of the first screen on CI fonts */
   .deck-top:not(.is-stats) .dt-info h2{text-align:left; font-size:18px;}
-  #view-deck .deck-switch-row{margin-bottom:8px;}
+  #view-deck .deck-switch-row{margin-bottom:4px;}
   .deck-switch-row .play-subtabs-actions{width:auto; margin-left:auto;} .deck-switch-row .play-subtabs-actions .btn{flex:0 0 auto; min-width:44px;}
   .deck-count-row .deck-size-ok-pill{display:none;}
   /* 2026-12-25 (BATCHFIX2): a warning goes under the count and its buttons, not between them: the first pool card stays on the first screen */
   .deck-count-row :is(.deck-count-line, #myDeckSizeBadge){display:contents;} .deck-count-row .deck-size-warn-pill{order:2; flex:0 1 auto;}
   .deck-switch-row .ne-main-tag{max-width:106px; text-align:center;}
-  #deckAllBtn{display:inline-flex; min-width:44px; justify-content:center;} .deck-count-row #deckSwapBtn{padding-left:9px; padding-right:9px; font-size:12px;}
+  #view-deck .de-deck{top:-1px;} #view-deck .de-deck.is-stuck .deck-count-row{padding-right:48px;} #view-deck .de-deck.is-stuck #deckSwapBtn{display:none;}
+  .deck-count-row #deckSwapBtn{padding-left:9px; padding-right:9px; font-size:12px;}
+  /* EDITOR2: count, glance and the two buttons on one row; the strip's cards are thumbnails (hold shows the card) */
+  .deck-count-row{gap:4px 8px; margin-bottom:0;} .deck-count-row .ed2-mini{flex:1 1 0; overflow:hidden; justify-content:center;} .deck-count-row .deck-savebar.is-dirty{order:3;}
+  .deck-top .dt-change{display:none;}
+  #myDeckList.deck-list-mini:not(.is-all){--card-full-col:66px;}
+  .deck-top:not(.is-stats) .dt-stats-btn .ed2-txt{display:none;} .deck-top:not(.is-stats) .dt-stats-btn{min-width:44px; min-height:44px;}
+  .deck-top:not(.is-stats){--card-full-w:44px;} .deck-top:not(.is-stats) .dt-info{flex-direction:row; align-items:center; justify-content:space-between; gap:8px;}
+  .deck-top:not(.is-stats) .dt-info h2{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;} .deck-top:not(.is-stats) .dt-name-row{flex:0 0 auto;}
+  .deck-count-row #myDeckSizeBadge > :first-child, .deck-count-row .deck-count-line{font-size:13px;} .deck-count-row #myDeckSizeBadge > :first-child{width:min-content; text-align:center; line-height:1.15;} .deck-count-row .ed2-mini{gap:4px; justify-content:safe center;} .ed2-lead{width:36px; height:36px;} .ed2-lead::after{content:''; position:absolute; inset:-4px;} .ed2-curve{gap:1px;} .ed2-curve i{width:10px;}
   .deck-toolbar{margin-bottom:4px;} #view-deck .deck-toolbar #deckSearch{flex:1 1 150px; min-width:0;}
-  #myDeckList.deck-list-mini:not(.is-all){padding-bottom:16px; margin-bottom:8px;}
-  #myDeckList.deck-list-mini:not(.is-all){flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; justify-content:flex-start;}
-  #myDeckList.deck-list-mini:not(.is-all) > .dchip{flex:0 0 auto;}
 }
 #myDeckList .dchip-minus{top:auto; bottom:-6px;}
 #myDeckPool.pool-grid:not(.ui35-cmp){--card-full-col:min(200px, calc((100% - var(--cs-gap)) / 2));} /* cards being considered, in big view: 2 across on a phone */

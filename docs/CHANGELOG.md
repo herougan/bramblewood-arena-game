@@ -13,6 +13,12 @@
 - **Unchanged:** every fight without those two cards (199 mixed fights event for event; 28 fights of four maps at 6 games). The zones' looks, rule texts and Codex page are step 2, prices and carriers step 3.
 - Refers to: (a) Into the Breach's and Faeria's tiles, Runeterra's landmarks (titles only: `docs/knowledge/zones.md`) · (b) one tile a slot and one number a tile (Hick's law).
 - **Code:** `TILE_KINDS`, `layTile`, `endFloor`, `ZONE_SKILLS`, `teleportTick`, `curseBurst`, `defuseList`, `aiTileWorth` in the engine; families in `canonical/skill-params.json`. Test: `tests/zones1-2027-01-01.js`. Decisions INJURY1-1, ZONES1-1 to -8.
+## 2027-01-01 Package EDITOR2: the deck editor on one glance
+- **Player:** on a phone the first row of cards you can add is now on the first screen. The deck stays at the top while you scroll the cards: count, leader, how long its cards wait (0 to 4+), its attack elements and a swipe row of its cards. The Bramble and leader are small, Stats and Suggest swap are icons on a phone, and the star on the deck's tab says which deck is the main one. Tablets get the one-row deck too.
+- **Numbers:** first pool card at 533 to 545 of 844 px (before 704, mostly hidden); at 360x780 the first row ends by the bottom bar; 1366: 525 of 768. Rules, limits and saves unchanged.
+- **Refers to:** (a) Marvel Snap's deck editor, the deck and the collection on one page · (b) Recognition rather than recall (Nielsen 6); Hick's law.
+- **Code:** `ed2Mini`, the EDITOR2 blocks in `arena_template.html`. Test `tests/editor2-2027-01-01.js`. Pictures: `docs/design/editor2/`.
+
 ## 2026-12-31 Package FIRSTHOUR2: the first fifteen minutes say one thing at a time
 A script played a new player's whole way on the built page (name, side, both lessons, Map 0, the first pack, the village, a lost fight, the next day; phone and computer, both sides, English and German, reduced motion).
 - **Players, one message at a time:** on every screen size one toast shows, the next when it is gone (it was four at once on a computer; on a phone a new one threw the old one out unread). An error comes at once. Toasts wait for a guide tip, a map's name and a story scene; the road's news waits for the end of a fight (it lay over your first hand); a hint about the road waits until you are on the road.

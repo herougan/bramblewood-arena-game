@@ -4340,6 +4340,20 @@
    "updated": "2027-01-01T05:08:36",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "EDITOR2",
+   "kind": "package",
+   "branch": "EDITOR2-m",
+   "worktree": "/home/claude/wt-EDITOR2-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T05:39:11",
+   "updated": "2027-01-01T05:39:12",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
