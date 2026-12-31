@@ -2,8 +2,8 @@
 - **Your cards, as you set them:** House Cat 4/5 and Farm Dog 3/8, both Wait 1; Duck Paddler 2/9, Wait 1; Chipmunk 2/7; Honey Bee 1/4, Diurnal, flies from Level 1; Wood Ant draws from Level 0; Field Vole 2/5; Pigeon Peon 2/7 Foraging; Fiddler Crab Swarm without Crab Claws; Song Thrush 1/8 Nursing 2, Inspiring 1; Lucky Hopper 3/4 without Guardian; Springtail heals 3 when it arrives; Millipede draws a card each turn; Pill Bug hardens when hit.
 - **Your lists:** Field Vole and Pigeon Peon on Map 0; Forager Ant, Bee Drone, Springtail, Millipede, Pill Bug, Chipmunk and Wood Ant on Map 1; Sanderling on Map 2.
 - **Moved on** (FOLD11-1): Mole Cricket Megaphone to The Morel Hollow (7-1's reward), Hazel Coppice to Redwood Giants, Collector Urchin (1/10) to Coral Current, Water Vole to Gatorback Swamp. The Millipede is 1-5's reward. Windfall Orchard gets the Hawthorn Shieldbug as its defender. Two puzzles give the Fulmar and the Hedge Weasel.
-- **Fights:** 38 decks of Maps 0-6, 8, 12 and 16 are legal on the new lists and back in their bands; Map 0 shows one new skill a fight (Regeneration, Swarm, Foraging, Cure). 2-1 plays 13 cards (was 20), 3-2 15 (was 11).
-- **Numbers:** @@NUMBERS@@
+- **Fights:** 37 decks of Maps 0-6, 8, 11, 12 and 16 are legal on the new lists; every PRO and BPRO deck of Maps 0-40 is rebuilt; Map 0 shows one new skill a fight (Regeneration, Swarm, Foraging, Cure). 2-1 plays 13 cards (was 20), 3-2 15 (was 11).
+- **Numbers:** road measured on his cards, 400 games a fight: Maps 0-40 266 of 281 in band, 278 within 10, none beyond 20; Maps 0-6 all within 10 of the target but The Grotto Keeper (54.5, target 67.5, so before this package too). By the standing card power measure (400 games) Song Thrush 93, Bee Drone 89 and Pigeon Peon 75 stand far above their bands, Honey Bee 12 and Wood Ant 17 below; his fine tuning, nothing changed.
 - **Checks:** his cards sit on one owner list (`tests/lib/known-out-of-band.js` FOLD11) that the budget, premiere and level checks read; the re-fit never touches them.
 
 ## 2026-12-31 Package OPT19: the first visit reads two sheets of symbols, not seven
