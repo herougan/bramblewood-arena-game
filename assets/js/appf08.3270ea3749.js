@@ -740,7 +740,7 @@ function brambleRaidEntries(){
   return out;
 }
 function getActiveDeck(){ return myDecks.find(d=>d.id===activeDeckId) || myDecks[0]; }
-function saveHero(){ try{ localStorage.setItem(HERO_KEY, JSON.stringify(myHero)); }catch(e){} try{ soonCheckMilestones(); }catch(e){} }
+function saveHero(){ try{ invalidateCardDefs(); }catch(e){} try{ localStorage.setItem(HERO_KEY, JSON.stringify(myHero)); }catch(e){} try{ soonCheckMilestones(); }catch(e){} }
 function heroDef(){
   const h = myHero; if(!h) return null;
   const P = HERO_PEOPLES[h.people], L = heroLevelOf(h).level;
@@ -757,7 +757,7 @@ function heroDef(){
     rarity: heroRarityForLevel(L), archetypes: P.archetypes.slice(), effects, locked:false,
     flavor: `${P.label} · Level ${L}. Built by your own hand, one battle at a time.`};
 }
-function saveCardSockets(){ try{ localStorage.setItem(SOCKETS_KEY, JSON.stringify(myCardSockets)); }catch(e){} }
+function saveCardSockets(){ try{ invalidateCardDefs(); }catch(e){} try{ localStorage.setItem(SOCKETS_KEY, JSON.stringify(myCardSockets)); }catch(e){} }
 function gemFuseProblem(kind){ if(!MATERIA_KINDS.some(m=> m.id === kind)) return 'no-gem'; if((materiaStore()[kind]||0) < 2) return 'few'; if(!canAffordCost(GEM_FUSE_COST)) return 'short'; return null; }
 function socketsNormalize(id){
   const m = myCardSockets[id]; if(!m) return m; const a = myCardCopies[id] || [], have = new Set(a.map(c=> c && c.uid).filter(Boolean));
@@ -1724,6 +1724,14 @@ function ui35PoolTileHTML(id, defs){
   const d = defs[id], owned = ownedCopiesOf(id), used = neDeckUsed(id), left = owned === Infinity ? Infinity : Math.max(0, owned - used), full = neDeckFull(id, defs);
   const tip = d.name + (owned === Infinity ? '' : ' \u00b7 ' + TX('ui.ui35-pool-left', {left, owned})) + ' \u00b7 ' + TX('ui.ui35-pool-how');
   return `<button type="button" class="ui35-pool-tile${full ? ' is-spent ne-full' : ''}${(myDeckCounts[id] | 0) > 0 ? ' has-in' : ''}" draggable="true" data-defid="${escapeAttr(id)}" title="${escapeAttr(tip)}" aria-label="${escapeAttr(d.name + (owned === Infinity ? '' : ', ' + TX('ui.ui35-pool-left', {left, owned})))}">${cardChipHTML(d, {noDefid: true})}<b class="ui35-n">\u00d7${left === Infinity ? '\u221e' : left}</b></button>`;
+}
+function deckRefit(){
+  const defs = getCardDefs(), was = Object.assign({}, myDeckCounts), r = clampDeckToLimits(was, null), counts = r.counts, inn = {}; if(!r.cut.length || deckDraftActive()) return null;
+  const pool = getDraftableIds().filter(id=> defs[id] && !defs[id].locked && id !== myLeaderId && swapEligibleDef(defs[id]) && (!(defs[id].cost > 0) || pitchingUnlocked()) && !pl1SwapNeverOffer(id, defs)).sort((a, b)=> swapStrength(defs[b]) - swapStrength(defs[a]) || a.localeCompare(b));
+  for(const c of r.cut) for(let k = c.from - c.to; k > 0; k--){ const fits = id=> (counts[id] | 0) < deckCopyLimit(id, defs) && !deckRankBlockFor(counts, id, defs, deckLeaderIds()), room = swapCostBracket(defs[c.id]);
+    const id = pool.find(x=> swapCostBracket(defs[x]) <= room && fits(x)) || pool.find(fits); if(!id) return null; counts[id] = (counts[id] | 0) + 1; inn[id] = (inn[id] | 0) + 1; }
+  r.cut.forEach(c=> setDeckCopyPicks(c.id, deckCopyPicks(c.id).slice(0, c.to))); Object.keys(myDeckCounts).forEach(id=> delete myDeckCounts[id]); Object.assign(myDeckCounts, counts); saveMyDeck();
+  const say = l=> l.map(([id, n])=> n + ' ' + _t((defs[id] || {}).name || id)).join(', '); showToast(TX('toast.df1-refit', {out: say(r.cut.map(c=> [c.id, c.from - c.to])), in: say(Object.entries(inn))}), 'info'); return {cut: r.cut, in: inn};
 }
 function startMatch(mode, opts){
   opts = opts || {};

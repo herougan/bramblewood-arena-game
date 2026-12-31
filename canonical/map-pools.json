@@ -418,7 +418,9 @@
     "pond-trout",
     "farm-dog",
     "house-cat",
-    "hedgerow-shrew"
+    "hedgerow-shrew",
+    "field-vole",
+    "pigeon-peon"
    ],
    "submaps": {
     "mtut12": [
@@ -460,14 +462,19 @@
    "cards": [
     "bramble-sprout",
     "cricket-drummer",
-    "hazel-coppice",
     "hedgerow-shrew",
     "slow-worm",
     "opossum-faker",
     "spitfire-sawfly-grubs",
     "soldier-ant",
-    "mole-cricket-megaphone",
-    "honey-bee"
+    "honey-bee",
+    "forager-ant",
+    "bee-drone",
+    "springtail-hopper",
+    "millipede-hauler",
+    "pill-bug",
+    "chipmunk-forager",
+    "worker-ant"
    ],
    "submaps": {},
    "special": [
@@ -531,10 +538,10 @@
     "conch-herald",
     "duck-paddler",
     "hedgerow-shrew",
-    "collector-urchin",
     "purple-sea-urchin",
     "fiddler-crab-swarm",
-    "anvil-thrush"
+    "anvil-thrush",
+    "beachcomber-sanderling"
    ],
    "submaps": {
     "mg": [
@@ -578,7 +585,6 @@
     "riverworks-bastion",
     "lodge-engineer",
     "duck-paddler",
-    "water-vole",
     "lotus-frog",
     "river-dolphin"
    ],

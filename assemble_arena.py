@@ -366,9 +366,7 @@ _splash_uri = lambda b: ("data:image/webp;base64," if _lossless(b) else "data:im
 splash_png = open(SCRATCH + "art/splash.png", "rb").read()
 # CSS custom property so the entrance screen and the Home scene share ONE copy of the data URI.
 out = sub_once(out, "__SPLASH_ART__", _splash_uri(splash_png))
-_depth_path = SCRATCH + "art/splash_depth.png"
-_depth_uri = _splash_uri(open(_depth_path, "rb").read()) if os.path.exists(_depth_path) else ""
-app_src = app_src.replace("__SPLASH_DEPTH__", _depth_uri, 1)
+# 2026-12-31 (OPT14): the depth picture (17 KB of every first download) is no longer baked in: nothing has read it since the painting stopped bending (10-12)
 # Conquest map backgrounds (2026-10-04): tools/make_map_backgrounds.py -> art/maps/<id>.png, one CSS
 # custom property per map theme, shown pixelated under the map's light/vignette gradients.
 _map_css = []
@@ -723,11 +721,11 @@ out = sub_once(out, "</body>", f"{gsap_block}<script id=\"bwAppBlock\">\n{app_sr
 
 # Any other large inline image left in the page (the biome card textures in the stylesheet, each
 # pasted twice) moves to assets/tex/, named by content so duplicates collapse to one file. The
-# splash and its depth map stay inline: the WebGL splash shader can't read a separate image file
+# splash stays inline: the WebGL splash shader can't read a separate image file
 # when the page is opened straight from disk.
 if not INLINE:
     _keep = set()
-    for _fn in ("art/splash.png", "art/splash_depth.png"):
+    for _fn in ("art/splash.png",):
         if os.path.exists(SCRATCH + _fn): _keep.add(_splash_uri(open(SCRATCH + _fn, "rb").read()).split(",", 1)[1])
     def _ext(m):
         b64 = m.group(2)

@@ -1358,7 +1358,7 @@ function startTutorialMatch(stage, arrangedIds, opts){
   const cfg = tutorialCfg;
   forcedNextSeed = (cfg.seed>>>0) || TUTORIAL_SEED;
   matchDefsOverlay = {}; const tutDecks = tutorialDecksFor(st, pick);
-  const deckCounts = tutorialPlainDeck(tutDecks.mine, st), rivalCounts = tutorialPlainDeck(tutDecks.rival, st); invalidateCardDefs();
+  const deckCounts = tutorialPlainDeck(tutDecks.mine, st), rivalCounts = tutorialPlainDeck(tutDecks.rival, st); invalidateCardDefs(true);
   const engine = makeSimEngine(getCardDefs(), nextMatchRng(), {recordEvents:true, battleMode:'open'});
   const sideOf = id=> id===1?'A':'B';
   const myCharacter = Object.assign({}, myCastleDef(), {health: brambleHp(Math.min(TUTORIAL_MY_HP_MAX, cfg.myHp || TUTORIAL_MY_HP_MAX))});
@@ -1585,7 +1585,7 @@ function closeEffectsLibrary(){
   if(!fxLib) return;
   if(fxLib.busy){ fxLib.pending = closeEffectsLibrary; fxLib.token++; return; }
   fxlSweep(); fxLib.token++;
-  matchDefsOverlay = {}; invalidateCardDefs();
+  matchDefsOverlay = {}; invalidateCardDefs(true);
   if(matchState && matchState.fxLib){ matchState = null; }
   try{ if(battleWeather){ battleWeather.destroy(); battleWeather = null; } }catch(e){}
   const root = document.getElementById('view-play'); if(root) root.classList.remove('fxlib-mode');
@@ -1644,7 +1644,7 @@ function logRaidAttempt(boss, won, rounds, damageDealt){
 }
 function deckSizeOkOrWarn(){
   if(typeof restoreMainDeck==='function' && currentTab!=='deck') restoreMainDeck();
-  if(deckTotal(myDeckCounts)===DECK_SIZE){ const cp = deckCopyProblem(myDeckCounts); if(cp){ showToast(deckCopyProblemText(cp), 'warn'); try{ SoundKit.deny && SoundKit.deny(); }catch(e){} return false; }
+  if(deckTotal(myDeckCounts)===DECK_SIZE){ const cp = deckCopyProblem(myDeckCounts); if(cp && !deckRefit()  ){ showToast(deckCopyProblemText(cp), 'warn'); try{ SoundKit.deny && SoundKit.deny(); }catch(e){} return false; }
     return deckRankOkOrWarn(myDeckCounts, deckLeaderIds()); }
   showToast(TX('toast.your-main-deck-has-cards-it-3', {v1: deckTotal(myDeckCounts), DECK_SIZE}), 'warn');
   return false;

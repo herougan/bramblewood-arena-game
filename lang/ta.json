@@ -7537,5 +7537,6 @@
  "This page cannot keep your progress: it ends when you close the game.": "இந்தப் பக்கம் உங்கள் முன்னேற்றத்தைச் சேமிக்காது: விளையாட்டை மூடினால் அது போய்விடும்.",
  "You play as a guest. Your progress stays on this device.": "நீங்கள் விருந்தினராக விளையாடுகிறீர்கள். உங்கள் முன்னேற்றம் இந்தச் சாதனத்தில் இருக்கும்.",
  "Online play is not part of this version.": "இணைய விளையாட்டு இந்தப் பதிப்பில் இல்லை.",
- "That email and password do not match. Signed up with Google? Add a password on our website first (Profile).": "மின்னஞ்சலும் கடவுச்சொல்லும் பொருந்தவில்லை. Google மூலம் பதிவு செய்தீர்களா? முதலில் எங்கள் இணையதளத்தில் கடவுச்சொல்லைச் சேர்க்கவும் (சுயவிவரம்)."
+ "That email and password do not match. Signed up with Google? Add a password on our website first (Profile).": "மின்னஞ்சலும் கடவுச்சொல்லும் பொருந்தவில்லை. Google மூலம் பதிவு செய்தீர்களா? முதலில் எங்கள் இணையதளத்தில் கடவுச்சொல்லைச் சேர்க்கவும் (சுயவிவரம்).",
+ "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}.": "உங்கள் டெக்கில் ஒரு அட்டையின் நகல்கள் அதிகமாக இருந்தன; இப்போது சரியாகிவிட்டது. வெளியே: {out}. உள்ளே: {in}."
 }

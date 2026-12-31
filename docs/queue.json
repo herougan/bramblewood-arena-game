@@ -3990,6 +3990,34 @@
    "updated": "2026-12-31T15:23:18",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "OPT14",
+   "kind": "package",
+   "branch": "opt14",
+   "worktree": "/home/claude/wt-opt14",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T15:25:30",
+   "updated": "2026-12-31T15:25:31",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "DECKFIT1",
+   "kind": "package",
+   "branch": "deckfit1",
+   "worktree": "/home/claude/wt-deckfit1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T16:06:52",
+   "updated": "2026-12-31T16:06:52",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

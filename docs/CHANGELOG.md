@@ -7,6 +7,14 @@
 - **Tools:** `tools/balroad18/probake.js` (the three PRO searches), `easeshard.js` (the marks), `cmdshard.js` (any command) on GitHub's runners.
 - **Not in it:** Maps 0-4 (FOLD11 changes their cards and lists), the balance summary (bal13) and the full card power report (bal25), both after FOLD11.
 
+## 2026-12-31 Package DECKFIT1: a deck over a copy limit fits itself
+- **Players:** when a card in your saved deck became rarer (19 cards did today) or a copy is gone, you no longer have to hunt for it before the next fight: the spare copies come out, your strongest cards for the same or less Lumber go in, and one line names both. If you own nothing that fits, you get the warning as before.
+- **Code:** `deckRefit` in `deckSizeOkOrWarn` (clampDeckToLimits, swapStrength). Test: `tests/deckfit1-2026-12-31.js`.
+- **Refers to:** (a) Hearthstone, a deck with a rotated card offers its replacement (from memory) · (b) Error recovery (Nielsen 9).
+## 2026-12-31 Package OPT14: the card table is built once
+- **Players:** a tap on a tab and the opening of a fight no longer build the whole card table again (5-10 ms here, 20-40 on a phone 4x slower; up to seven times in the session's first fight). The first download is 18 KB smaller: a depth picture nothing has read since 10-12 is out.
+- **Code:** `baseCardDefs` keeps the big layer (every card at the player's level) until the signature, a live edit or a save changes it; `invalidateCardDefs(true)` renews only a fight's own cards on top. `cheat2FightStart` asks for the table once. Test: `tests/opt14-2026-12-31.js`.
+- **Refers to:** (a) web.dev "Optimize long tasks" (from memory) · (b) Doherty threshold.
 ## 2026-12-31 Package PLATFORM1: the game packed for other places (owner 12-30 19:06)
 - **Players of the site:** nothing changes.
 - **Elsewhere:** one tool (`python3 tools/build/release.py --target poki|crazygames|itch|android|ios|huawei|desktop`) packs the built game for a web portal, a phone or the desktop: only what ships, every file the game can ask for checked, each place's limits checked. A new player's first fight stands after 3.8 MB on a portal (Poki asks for under 8). The game's folder for PC / Mac went from 123 to 60 MB (staging art and admin files were in it).
