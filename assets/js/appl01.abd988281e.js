@@ -472,7 +472,6 @@ function rarityLessonScript(d){
     {who:'traveller', text:TX('tutorial.rarer-cards-are-stronger-and-their')},
   ]};
 }
-function copyPaidLevels(id, c){ return Math.max(0, copyLevel(id, c) - copyBaseLevelOf(id)); }
 function copiesBeyondCap(owned, cap){ return Math.max(0, (owned | 0) - Math.max(1, cap | 0)); }
 function fuseAllCountFor(id, cap){ if(isFactionPoolDef(getCardDefs()[id])) return 0;   const a = myCardCopies[id] || []; return Math.min(copySpareIdx(id).length, copiesBeyondCap(a.length, cap)); }
 function disenchantableCopies(id, keepUid){

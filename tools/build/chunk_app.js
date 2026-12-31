@@ -34,6 +34,13 @@ function walk(n){
   for(const k in n){ const v = n[k]; if(Array.isArray(v)) v.forEach(walk); else if(v && typeof v.type === 'string') walk(v); }
 }
 walk(ast);
+// What a start reads depends on the save: a hero, a fight left behind, the cloud's copy. So the loaders, migrations and merges, what they
+// name and what that names stay (30 kB sent).
+const body = new Map(ast.body.filter(n=> n.type === 'FunctionDeclaration').map(n=> [n.id.name, n]));
+const names = (n, out)=>{ if(!n || typeof n.type !== 'string') return out; if(n.type === 'Identifier' && declared.has(n.name)) out.add(n.name); for(const k in n){ const v = n[k]; if(Array.isArray(v)) v.forEach(x=> names(x, out)); else if(v && typeof v.type === 'string') names(v, out); } return out; };
+let saved = new Set([...declared.keys()].filter(n=> /^(load|migrate|cloudApply|buildCardDefs)|Migrate|Merge/.test(n)));
+for(let d = 0; d < 2; d++) for(const n of [...saved]) names(body.get(n), saved);
+saved.forEach(n=> keep.add(n));
 // the page's other scripts: a name they declare (a screen group's real function behind the app's stub) or change must not be declared again late
 for(const t of (otherFile ? JSON.parse(fs.readFileSync(otherFile, 'utf8')) : [])){ const a = parse(t); for(const n of a.body){ if(n.type === 'FunctionDeclaration') keep.add(n.id.name); if(n.type === 'VariableDeclaration') n.declarations.forEach(d=> hold(d.id)); } walk(a); }
 
