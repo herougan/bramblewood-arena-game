@@ -4,6 +4,7 @@
 // (0 Home, map and fight; 1 Codex, deck, Forge, Shop; 2 and 3 the rest). Run it on a build, then rebuild.
 //   bash tools/pipeline/locked.sh --class test node tools/perf/app_cover.js --only '<regex of paths>' --out /tmp/cov-<n>.json    (a few paths a go)
 //   node tools/perf/app_cover.js --merge /tmp/cov-*.json
+//   ... --held: the check. The late tags never arrive for the whole 90 s; every synchronous read is listed, and there must be none.
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http'), cp = require('child_process');
 const ROOT = path.join(__dirname, '../..'), args = process.argv.slice(2), opt = (k, d)=>{ const i = args.indexOf(k); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
@@ -72,14 +73,18 @@ const PATHS = {
     if(P.signed) await pg.setViewportSize({width: P.w, height: P.w < 700 ? 844 : 768});
     const take = async()=>{ const r = await cdp.send('Profiler.takePreciseCoverage'); for(const s of r.result){ const m = /\/assets\/js\/(app[fl]\d+)\.[0-9a-f]{10}\.js$/.exec(s.url.split('?')[0]); if(!m) continue; for(const f of s.functions) if(f.ranges[0].count > 0){ const n = names[m[1]][f.ranges[0].startOffset]; if(n) ran.add(n); } } };
     await cdp.send('Profiler.enable'); await cdp.send('Profiler.startPreciseCoverage', {callCount: false, detailed: false});
-    const t0 = Date.now(), reload = pg.reload.bind(pg); pg.reload = async()=>{ await take(); return reload(); };
-    await pg.goto(st.url); await P.go(pg);
+    const t0 = Date.now(), held = args.includes('--held'), how = held ? {waitUntil: 'domcontentloaded'} : {}, reads = [];
+    const reload = pg.reload.bind(pg); pg.reload = async()=>{ await take(); return reload(how); };
+    if(held){ await pg.route(/assets\/js\/(late-|appl)/, r=>{ if(r.request().resourceType() !== 'script') r.continue(); });
+      pg.on('console', m=>{ if(m.text().startsWith('LATE ')) reads.push(m.text().slice(5).replace(/https?:\/\/[^/]+\/(assets\/js\/)?/g, '')); });
+      await cx.addInitScript("let n = 0; setInterval(()=>{ const l = window.__bwLateSync || []; while(n < l.length) console.log('LATE ' + l[n++]); }, 100)"); }
+    await pg.goto(st.url, how); await P.go(pg);
     if(!/^part-/.test(name)){ await wait(pg, Math.max(0, 90000 - (Date.now() - t0)));
       // the tab goes to the back, returns, and closes: what those handlers call is start code too
       await ev(pg, "Object.defineProperty(document, 'visibilityState', {value: 'hidden', configurable: true}); Object.defineProperty(document, 'hidden', {value: true, configurable: true}); document.dispatchEvent(new Event('visibilitychange'))"); await wait(pg, 1500);
       await ev(pg, "Object.defineProperty(document, 'visibilityState', {value: 'visible', configurable: true}); Object.defineProperty(document, 'hidden', {value: false, configurable: true}); document.dispatchEvent(new Event('visibilitychange')); dispatchEvent(new Event('online'))"); await wait(pg, 1500);
       await ev(pg, "dispatchEvent(new Event('pagehide')); dispatchEvent(new Event('beforeunload'))"); await wait(pg, 500); }
-    await take(); out[name] = {ran: [...ran], all: [...all]}; console.log(name, ran.size, 'functions ran'); await cx.close(); if(S){ S.close(); st.close(); }
+    await take(); out[name] = {ran: [...ran], all: [...all]}; console.log(name, held ? 'synchronous reads: ' + reads.length + (reads.length ? ' ' + reads.join(' || ').slice(0, 700) : '') : ran.size + ' functions ran'); await cx.close(); if(S){ S.close(); st.close(); }
   }));
   await b.close(); site.close(); fs.writeFileSync(opt('--out', '/tmp/bw-app-cov.json'), JSON.stringify(out));
 })().catch(e=>{ console.error(e); process.exit(1); });
