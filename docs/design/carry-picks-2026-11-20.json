@@ -8,7 +8,7 @@
    "crossed-eyes",
    "honey-bee",
    "earthworm",
-   "house-cat",
+   "cottontail",
    "silver-minnow",
    "cottontail",
    "rabbit-kit",
@@ -302,7 +302,7 @@
    "ant-scout",
    "bee-knight",
    "honey-bee",
-   "house-cat",
+   "cottontail",
    "duck-paddler",
    "robin-redbreast",
    "bee-drone",
@@ -536,12 +536,12 @@
  "_yesRead": "card_overrides __cfg:map-picks:* rows, read-only, 2026-11-20",
  "mf": [
   {
-   "id": "worker-ant",
-   "why": "Wood ants join the soldier ants"
+   "id": "earthworm",
+   "why": "Earthworm turns the soil under the hedge"
   },
   {
-   "id": "chipmunk-forager",
-   "why": "Chipmunk rides with the Chipmunk Cavalry"
+   "id": "pond-trout",
+   "why": "Pond trout from the brook by the hedge"
   }
  ],
  "mq": [
@@ -590,8 +590,8 @@
    "why": "Lotus frog sits on still swamp water"
   },
   {
-   "id": "water-vole",
-   "why": "Water vole burrows in the swamp bank"
+   "id": "duck-paddler",
+   "why": "Duck Paddler crosses the swamp pools"
   }
  ],
  "m8": [

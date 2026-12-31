@@ -4060,6 +4060,48 @@
    "updated": "2026-12-31T20:55:16",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "VISUI1",
+   "kind": "package",
+   "branch": "visui1-m",
+   "worktree": "/home/claude/wt-visui1-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T21:45:52",
+   "updated": "2026-12-31T21:45:52",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "FOLD11",
+   "kind": "package",
+   "branch": "fold11-m",
+   "worktree": "/home/claude/wt-fold11-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T21:49:23",
+   "updated": "2026-12-31T21:49:23",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "MATERIA2",
+   "kind": "package",
+   "branch": "materia2-m",
+   "worktree": "/home/claude/wt-materia2-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T21:53:12",
+   "updated": "2026-12-31T21:53:13",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

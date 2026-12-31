@@ -1,0 +1,56 @@
+{
+ "mf:1-1": {
+  "code": "1-1",
+  "map": "mf",
+  "key": "1-1",
+  "deck": {
+   "cricket-drummer": 4,
+   "soldier-ant": 3,
+   "hedgerow-shrew": 4,
+   "honey-bee": 4,
+   "slow-worm": 4,
+   "cottontail": 1
+  },
+  "why": "meadow-rabbit -4, honey-bee +4",
+  "a0": 98.15,
+  "a": 97.8,
+  "target": 90,
+  "lo": 82,
+  "hi": 98,
+  "deck0": {
+   "cottontail": 1,
+   "cricket-drummer": 4,
+   "hedgerow-shrew": 4,
+   "meadow-rabbit": 4,
+   "slow-worm": 4,
+   "soldier-ant": 3
+  }
+ },
+ "mf:1-4": {
+  "code": "1-4",
+  "map": "mf",
+  "key": "1-4",
+  "deck": {
+   "bramble-sprout": 4,
+   "forager-ant": 4,
+   "honey-bee": 4,
+   "hedgerow-shrew": 4,
+   "slow-worm": 3,
+   "cottontail": 1
+  },
+  "why": "soldier-ant -1, meadow-rabbit -4, forager-ant +4, cottontail +1",
+  "a0": 76.75,
+  "a": 81.3,
+  "target": 80,
+  "lo": 72,
+  "hi": 88,
+  "deck0": {
+   "bramble-sprout": 4,
+   "honey-bee": 4,
+   "soldier-ant": 1,
+   "slow-worm": 3,
+   "meadow-rabbit": 4,
+   "hedgerow-shrew": 4
+  }
+ }
+}

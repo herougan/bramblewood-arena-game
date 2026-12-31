@@ -53,7 +53,7 @@ function rules() {
     const c = o.fights.map(() => 0); o.premieres.forEach(p => { const i = ds.findIndex(d => Object.keys(d).some(id => (A.kit[id] || []).includes(p))); if (i >= 0) c[i]++; }); return c; };
   const spreadOk = (mapId, before, after) => { const w = spread(mapId, before), n = spread(mapId, after); if (!w) return true; return n.every((c, i) => i === 0 ? (c === w[0] || c === 1) : c <= Math.max(w[i], 1)); };
   const fightOf = (m, n) => L.fight(m, n), DR = require('../lib/deck_rules.js'), hard = (mapId, key, d) => DR.hard(G, D, mapId, nodeOf(G, mapId, key).n, d); // 2026-12-31 (BALROAD18): the Rare share, SKLEAD1 and the copy limits, whatever the deck held before
-  return (R = { S, L, G, D, share, repeats, spreadOk, fightOf, rare, hard });
+  return (R = { S, L, G, D, share, repeats, spread /* 2026-12-31 (FOLD11): mapsolve --strict */, spreadOk, fightOf, rare, hard });
 }
 // a trial deck d for fight key on map m, the map's decks `decks` (key -> deck) as they would stand with it, against `from` (the map's decks before).
 // With SLACK (--slack), a card one fight over the map's reuse line is allowed and reported (the skir1 / SKIR3 slack: docs/balance/skir3/slack-2026-11-12.json

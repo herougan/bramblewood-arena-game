@@ -2641,6 +2641,9 @@ Owner 2026-12-24 15:49 ("my favourite type of box opening is gilded chest. Excep
 - ✅ **Tear** (`.po2-strip`): the strip rips from the end the hand starts at, its torn part lifts at the finger, light in the best card's rarity colour grows out of the gap (`--tear`, `--best`), then the foil flashes (`po2Burst`, .6 s), three card backs rise out (`.po2-rise`) and the wrapper drops away under them. 650 ms from tear to first card, as before.
 - ✅ **Waiting pack**: float (3 times), halo (6) and scissors (6), then nothing asks for frames. Reduced motion: the pack fades, the cards fade in.
 - Pictures: `tools/art/art33_packs.py`; the strip and the open front are the front picture cut along one line (`--cut`).
+
+## 2026-12-31 (package TRANSIT1): page openings
+`PAGE_OPEN` in `bramblewood-ui-places.js`: codex (cover, leaf, 300 ms), deck (door, cloth, 300), shop (flaps, bell, 300), arena (gates, cheer, 360), dungeons (stone steps, deep echo, 375). Transform and opacity only; once a minute a page; a tap or key ends it; reduced motion: 225 ms cross-fade. Not in the Effects Lab.
 ## 2026-12-31 additions (package VILLAGE2): the village's moments [CSS + one small canvas]
 `vlPlay(steps, end)` in `bramblewood-village.js`: a list of [ms, step, sound]; a tap ends it, reduced motion and Effects "None" show the end with the same sounds. Transform and opacity only; the squares share one canvas in art pixels, at most 90, 30 pictures a second, then nothing asks for frames.
 - ✅ **A place opens** (`vlOpening`, 3.2 s, once ever; the second in a visit 0.6 s): `lockBreak`, three `markShell`, `growthSwell`, `unlockChime`; then the keeper's line (`vlGreet`).

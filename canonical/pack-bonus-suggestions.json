@@ -9,12 +9,6 @@
    "why": "a meadow forest creature, the ant family of the map's lists, budget fits Map 1 · common"
   },
   {
-   "id": "bee-drone",
-   "map": "m1",
-   "mapNo": 0,
-   "why": "a meadow forest creature, the bee family of the map's lists · uncommon"
-  },
-  {
    "id": "chipmunk-skirmisher",
    "map": "m1",
    "mapNo": 0,
@@ -487,12 +481,6 @@
    "map": "mbs",
    "mapNo": 27,
    "why": "a village keep creature · rare"
-  },
-  {
-   "id": "pigeon-peon",
-   "map": "mbs",
-   "mapNo": 27,
-   "why": "a village keep creature · common"
   },
   {
    "id": "weredog",

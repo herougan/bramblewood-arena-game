@@ -13,7 +13,9 @@ const lift = new Function(['cardBaseLevel', 'effectsAtLevel', 'ux8TriggerLevels'
 const ant = by('worker-ant');
 ok(lift.cardBaseLevel(ant) === 0, 'Worker Ant starts at Level 0');
 ok(lift.cardBaseLevel(by('honey-bee')) === 0, 'other Base starters start at Level 0 too (CARDS1, 2026-11-24, owner #6; was Level 1)');
-ok(!lift.effectsAtLevel(ant, 0).triggers && lift.effectsAtLevel(ant, 1).triggers.length === 1, 'its trigger arrives at Level 1');
+// 2026-12-31 (FOLD11): the owner gave the Wood Ant its draw from Level 0; the Amber Cicada's trigger still arrives with a level (5)
+ok(lift.effectsAtLevel(ant, 0).triggers.length === 1, 'the Wood Ant draws from Level 0');
+{ const cic = by('amber-cicada'); ok(!(lift.effectsAtLevel(cic, 4).triggers || []).length && lift.effectsAtLevel(cic, 5).triggers.length === 1, 'the Amber Cicada\'s trigger arrives at Level 5'); }
 // 2026-12-03 (TESTFIX25): BUDGET3b (owner 12-03 07:41, BUDGET3-1 a) re-fit it 1/6 -> 1/4, SHAPE1 kept 1/4
 ok((ant.attack === 1 && ant.health === 6) || require('./lib/redesign.js').shapedTo(ant), `stats unchanged (but BUDGET3b's re-fit: ${ant.attack}/${ant.health})`);
 // editor round trip: a levelled trigger reads back as lv, the base-level list does not

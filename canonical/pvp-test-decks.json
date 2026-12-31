@@ -524,13 +524,13 @@
    "name": "Mouse Tempo: Mouse Sapper",
    "leader": "thistle-baron",
    "cards": {
-    "mouse-sapper": 4,
+    "mouse-sapper": 3,
     "savanna-cheetah": 2,
     "riverstone-slinger": 3,
     "meerkat-wayfarer": 3,
     "muskrat-lodgekeeper": 3,
     "trapdoor-spider": 2,
-    "dormouse": 3
+    "dormouse": 4
    },
    "seed": "pvp1-20",
    "gauntletWin": 63.5,
@@ -539,7 +539,8 @@
    "shape": "Tempo",
    "anchor": "Mouse",
    "avgCost": 0.45,
-   "code": "BWD1:eyJuIjoiTW91c2UgVGVtcG86IE1vdXNlIFNhcHBlciIsImMiOiJjYXN0bGUiLCJsIjoidGhpc3RsZS1iYXJvbiIsImQiOnsibW91c2Utc2FwcGVyIjo0LCJzYXZhbm5hLWNoZWV0YWgiOjIsInJpdmVyc3RvbmUtc2xpbmdlciI6MywibWVlcmthdC13YXlmYXJlciI6MywibXVza3JhdC1sb2RnZWtlZXBlciI6MywidHJhcGRvb3Itc3BpZGVyIjoyLCJkb3Jtb3VzZSI6M319"
+   "code": "BWD1:eyJuIjoiTW91c2UgVGVtcG86IE1vdXNlIFNhcHBlciIsImMiOiJjYXN0bGUiLCJsIjoidGhpc3RsZS1iYXJvbiIsImQiOnsibW91c2Utc2FwcGVyIjozLCJzYXZhbm5hLWNoZWV0YWgiOjIsInJpdmVyc3RvbmUtc2xpbmdlciI6MywibWVlcmthdC13YXlmYXJlciI6MywibXVza3JhdC1sb2RnZWtlZXBlciI6MywidHJhcGRvb3Itc3BpZGVyIjoyLCJkb3Jtb3VzZSI6NH19",
+   "changed": "2026-12-31 (FOLD11): mouse-sapper 4 -> 3, dormouse 3 -> 4 (Mouse Sapper is Rare since BALROAD18, at most 3 copies); the wins are the 4-copy deck's"
   },
   {
    "id": "pvp1-21",

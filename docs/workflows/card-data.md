@@ -15,6 +15,8 @@ Designing or redesigning a card's stats, skills and Level 0-10 table: follow the
 - Every card goes through the budget: `bramblewood-budget.js` (cap 1 `f×((aw·A+H)×m×k+S) ≤ N`, cap 2 `f×(A·H×m+S₂) ≤ …`; read the formula in `bramblewood-budget.js` `capScores`, not this line). Special monsters, Mythics and Divines too.
 - Two skills at most, except special or thematic creatures. Early rewards are vanilla (no skills). Skirmish rewards are never pack rewards.
 - Live edits come in through Supabase `card_overrides` and the hub's db tabs. They are inputs, not the source:
+  - **look for them before every batch of card or balance work, and before every release** (2026-12-31, FOLD11: 14 of the owner's own redesigns and his picks for three maps had waited four days while the road was measured on the old cards):
+    `select id, updated_at, left(data::text, 200) from card_overrides where not deleted and data::text <> '{"__patch": true}' order by updated_at desc;` (read-only SQL). Rows newer than the last `docs/balance/server-overrides/*-dump-*.json` are his and not folded yet. In a picks row, a card he took off Yes counts too: compare with `canonical/map-picks.json`;
   - fold them into cards.json (`tools/fold_server_overrides_2026_10_19.js`, `tools/hub/apply_balance_edits.js`);
   - then `python3 tools/fold_skill_params_2026_11_07.py`: edits arrive with the old twin keys (nocturnalHp, tideGrant ...); this folds them into one key per skill (`canonical/skill-params.json`, ENG35). New cards are written the same way: `"nocturnal": {"v": 2, "hp": 1}`, not two keys;
   - then propose a clearing SQL in `supabase/proposed/`, which is applied only on "apply it".

@@ -19,7 +19,7 @@ const DX = JSON.parse(JSON.stringify(D)); if (ENG.SKILL_PARAMS_LIB) ENG.SKILL_PA
 const POOLS = () => JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'map-pools.json'), 'utf8'));
 const SRC = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');
 const ADMIN = new Set([].concat(...Object.values(JSON.parse((SRC.match(/const UI47_ADMIN_ADD = (\{.*?\});\n/) || [0, '{}'])[1]))));
-const KEEP_MIN = { '2-2': { 'rock-pool-starfish': 2 }, '2-5': { 'rock-pool-starfish': 2 } };
+const KEEP_MIN = {}; // 2026-12-31 (FOLD11): was the Rock Pool Starfish x2 in 2-2 and 2-5 (SKIR1); it is the Tide Pools' card since MAPS3 and in neither fight
 const OUT_OF_SCOPE = new Set(['mtut', 'mtut12', 'mm', 'muc', 'mlb']);
 const size = d => Object.values(d).reduce((t, k) => t + k, 0);
 const keyOf = d => Object.keys(d).sort().map(id => id + d[id]).join(',');

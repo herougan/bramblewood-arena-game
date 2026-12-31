@@ -1,0 +1,108 @@
+{
+ "m1:0-1": {
+  "code": "0-1",
+  "map": "m1",
+  "key": "0-1",
+  "deck": {
+   "earthworm": 3,
+   "elder-willow": 1,
+   "chipmunk-forager": 4,
+   "farm-dog": 4,
+   "crossed-eyes": 4,
+   "cottontail": 4
+  },
+  "why": "chipmunk-forager +1, earthworm -1, silver-minnow -4, farm-dog +4",
+  "a0": 98.5,
+  "a": 87.3,
+  "target": 90,
+  "lo": 82,
+  "hi": 98,
+  "deck0": {
+   "chipmunk-forager": 3,
+   "cottontail": 4,
+   "crossed-eyes": 4,
+   "earthworm": 4,
+   "elder-willow": 1,
+   "silver-minnow": 4
+  }
+ },
+ "m1:0-2": {
+  "code": "0-2",
+  "map": "m1",
+  "key": "0-2",
+  "deck": {
+   "ant-scout": 4,
+   "house-cat": 4,
+   "pigeon-peon": 4,
+   "chipmunk-forager": 3,
+   "pond-trout": 3,
+   "earthworm": 2
+  },
+  "why": "chipmunk-forager -1, pond-trout -1, earthworm -2, pigeon-peon +4",
+  "a0": 86.25,
+  "a": 81,
+  "target": 75,
+  "lo": 67,
+  "hi": 83,
+  "deck0": {
+   "ant-scout": 4,
+   "house-cat": 4,
+   "chipmunk-forager": 4,
+   "pond-trout": 4,
+   "earthworm": 4
+  }
+ },
+ "m1:0-3": {
+  "code": "0-3",
+  "map": "m1",
+  "key": "0-3",
+  "deck": {
+   "house-cat": 4,
+   "duck-paddler": 4,
+   "ant-scout": 4,
+   "cottontail": 4,
+   "pigeon-peon": 4
+  },
+  "why": "house-cat +2, farm-dog -2, chipmunk-forager -4, pigeon-peon +4",
+  "a0": 64.65,
+  "a": 61,
+  "target": 60,
+  "lo": 52,
+  "hi": 68,
+  "deck0": {
+   "house-cat": 2,
+   "farm-dog": 2,
+   "cottontail": 4,
+   "chipmunk-forager": 4,
+   "duck-paddler": 4,
+   "ant-scout": 4
+  }
+ },
+ "m1:0-4": {
+  "code": "0-4",
+  "map": "m1",
+  "key": "0-4",
+  "deck": {
+   "thorn-shrike": 3,
+   "worker-ant": 4,
+   "farm-dog": 3,
+   "crossed-eyes": 3,
+   "silver-minnow": 4,
+   "duck-paddler": 3
+  },
+  "why": "farm-dog -1, duck-paddler -1, earthworm -2, worker-ant +4",
+  "a0": 36,
+  "a": 43.8,
+  "target": 45,
+  "lo": 30,
+  "hi": 49,
+  "deck0": {
+   "thorn-shrike": 3,
+   "farm-dog": 4,
+   "crossed-eyes": 3,
+   "duck-paddler": 4,
+   "silver-minnow": 4,
+   "earthworm": 2
+  }
+ }
+}
