@@ -7655,6 +7655,7 @@ document.addEventListener('click', e=>{ const t = e.target && e.target.closest &
   .board-card .eq-floor.zn-fight{border:2px solid #ffe9a8;}
   .board-card > .zn-ground{position:absolute; z-index:-1; left:-2px; right:-2px; top:-5%; bottom:-22%; background-size:100% 100%; background-repeat:no-repeat; image-rendering:pixelated !important; pointer-events:none; visibility:visible;} /* ZONEFX (2027-01-01): never wider than the gap between two cards; !important: .has-floor-art * says auto */
   .board-card:not([data-uid]) > .zn-ground + .eq-floor.zn{left:50%; right:auto; translate:-50% 0; bottom:1%; height:auto; padding:1px 4px; background:var(--zn); align-items:center;} .board-card:not([data-uid]) > .zn-ground + .eq-floor.zn-rounds{border-color:rgba(255,255,255,.35);}
+  @media (max-width: 560px){ .board-card[data-uid] > .zn-ground + .eq-floor.zn .zn-sign{display:none;} } /* a phone: the ground's edge says good or bad, and the sign keeps off the unit's own badge */
   .board-card .zn-sign{font-style:normal; font-weight:900; font-size:14px; line-height:1; color:#fff; text-shadow:0 0 2px #000, 0 1px 2px #000;}
   .board-card .zn-ico{font-size:15px; line-height:1; padding:1px 3px; border-radius:6px; background:rgba(20,14,8,.82);} /* the sign reads on any colour */
   .board-card .eq-floor::after{content:''; position:absolute; inset:-9px;} /* a finger's room */

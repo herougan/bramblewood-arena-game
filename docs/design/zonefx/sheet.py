@@ -3,7 +3,7 @@
 import sys, os
 from PIL import Image, ImageDraw, ImageFont
 G = [('Good: a round plot, a cream rim', ['healing', 'cleansing', 'armoured', 'sharpening', 'power', 'mist']), ('Bad: torn edge, a black rim', ['fragile', 'weak', 'spikes', 'acidSlime', 'web', 'powder', 'putrid', 'bounty', 'curse']), ('Neither: a broken line', ['sun', 'shade', 'puddle', 'teleport'])]
-F = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'; f, g = ImageFont.truetype(F, 12), ImageFont.truetype(F, 15); out, d = sys.argv[1:3]; w = int(sys.argv[4]) if len(sys.argv) > 4 else 118
+F = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'; f, g = ImageFont.truetype(F, 12), ImageFont.truetype(F, 15); out, d = sys.argv[1:3]; w = int(sys.argv[sys.argv.index("--w") + 1]) if "--w" in sys.argv else 118
 im = Image.open(f'{d}/healing-unit.png'); h = round(im.height*w/im.width); cw = w*2 + 14; cols = 6; rows = [(t, ks[i:i + cols], i == 0) for t, ks in G for i in range(0, len(ks), cols)]
 S = Image.new('RGB', (cols*cw + 8, sum(h + 24 + (26 if a else 0) for _, _, a in rows) + 6), (24, 24, 28)); D = ImageDraw.Draw(S); y = 4
 for t, ks, a in rows:
