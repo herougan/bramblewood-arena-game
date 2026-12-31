@@ -128,12 +128,12 @@ const esc = s=> String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, 
     ACHIEVEMENT_DEFS:[{id:'x'}, {id:'y'}, {id:'z'}], myClaimedAchievements: new Set(['x']), achievementContext: ()=> ({}), achievementStatus: d=> ({claimable: d.id !== 'z', claimed: d.id === 'x'}),
     TX, escapeHtml: esc, escapeAttr: s=> String(s).replace(/"/g, '&quot;'), Math, Object,
     collLoad: ()=> ({}), collScore: ()=> 142, collLevel: ()=> 1, collAt: lv=> 110 + (lv - 1) * 60}; // 2026-12-31 (COLLECT1A): the sum itself is tested by tests/collect1a
-  const R = run(['collNextText', 'collectionScoreInfo', 'collectionScoreBarHTML', 'profileCollectionCardHTML'], ctx);
+  const R = run(['collNextHTML', 'collectionScoreInfo', 'collectionScoreBarHTML', 'profileCollectionCardHTML'], ctx);
   const c = R.collectionScoreInfo();
   ok(c.score === 142 && c.level === 1 && c.next === 170 && c.pct === 53, `5. the score, its level and the way to the next: ${c.score} ${c.level} ${c.next} ${c.pct}`);
   ok(c.owned === 5 && c.total === 10 && c.brambles === 2 && c.bramblesTotal === 3 && c.achv === 1 && c.achvTotal === 3 && c.ready === 1, '5. its counts: cards, brambles, achievements, ready to claim');
   const bar = R.collectionScoreBarHTML();
-  ok(/<b>142<\/b>/.test(bar) && bar.includes('Collection level 1') && bar.includes('28 to level 2') && bar.includes('5 of 10 cards') && bar.includes('2 of 3 brambles') && bar.includes('1 of 3 achievements') && bar.includes('1 ready to claim') && /width:53%/.test(bar), '5. the Codex bar shows the score, its bar and the counts');
+  ok(/<b>142<\/b>/.test(bar) && bar.includes('>Collection level 1<') && bar.includes('>28 to level 2<') && bar.includes('5 of 10 cards') && bar.includes('2 of 3 brambles') && bar.includes('1 of 3 achievements') && bar.includes('1 ready to claim') && /width:53%/.test(bar), '5. the Codex bar shows the score, its bar and the counts');
   ok(/const c = collectionStats\(\)/.test(fnSrc('collectionScoreInfo')) && /owned = ids\.filter\(id=> \(!defs\[id\]\.locked && !isCardHiddenForPlayer\(defs\[id\]\)\) \|\| \(myCardCopies\[id\]\|\|\[\]\)\.length\)/.test(fnSrc('collectionStats')), '5. it counts only owned cards (collectionStats)');
   ok(/<div id="codexScore" class="cx-score-wrap"><\/div>/.test(fnSrc('codexShell')) && /sc\.innerHTML = collectionScoreBarHTML\(\)/.test(fnSrc('renderCodex')), '5. the bar is at the bottom of the Cards tab');
   // ---- 6. the Profile

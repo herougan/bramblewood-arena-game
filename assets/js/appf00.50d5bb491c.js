@@ -2451,8 +2451,9 @@ function collSave(s){ collRaw = undefined; try{ localStorage.setItem(COLL_KEY, J
 function chromaBtnHTML(id){
   const s = collLoad(), c = collectionStats(); if(!c.ids.includes(id)) return '';
   const has = s.on.includes(id), off = s.off.includes(id), free = !has && collPicks(s, collLevel(collScore(c.ids, s)));
-  const txt = has ? TX(off ? 'ui.col-look-off' : 'ui.col-look-on') : TX('ui.col-look') + ' · ' + (free ? TX('ui.col-free', {n: free}) : '✨ ' + chromaPrice(getCardDefs()[id]));
-  return `<button type="button" class="c2-generic coll-look" id="collLookBtn"${has ? ` aria-pressed="${!off}"` : ''}>🌈 ${escapeHtml(txt)}</button>`;
+  const span = t=> '<span>' + escapeHtml(t) + '</span>';
+  const txt = has ? span(TX(off ? 'ui.col-look-off' : 'ui.col-look-on')) : span(TX('ui.col-look')) + ' · ' + span(free ? TX('ui.col-free', {n: free}) : '✨ ' + chromaPrice(getCardDefs()[id]));
+  return `<button type="button" class="c2-generic coll-look" id="collLookBtn"${has ? ` aria-pressed="${!off}"` : ''}>🌈 ${txt}</button>`;
 }
 function myFactionPackIdSafe(){ try{ const f = loadFactionChoice(); return f === 'hummingbirds' ? 'hummingbird' : 'otter'; }catch(e){ return 'otter'; } }
 function res3SaveLevelTrack(v){ try{ localStorage.setItem(RES3_LEVEL_TRACK_KEY, JSON.stringify(v)); }catch(e){} }

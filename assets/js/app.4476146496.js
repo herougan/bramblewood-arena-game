@@ -8345,6 +8345,7 @@ const PERSONAL_KEY = 'bramblewood_personal_v1';;
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];;
 const BIRTHDAY_GIFT = {gold: 300, gems: 25};;
 setTimeout(()=>{ try{ checkBirthdayGift(); }catch(e){} }, 4000);;
+var JOURNEY3 = [['otter-kit', 'greyplume-fledgling'], ['otter-ferryman', 'sunthroat-courier'], ['rivergate-consul', 'sunspire-choirmother']];;
 var COLL_KEY = 'bramblewood_coll_v1', COLL_FIRST = 110, COLL_STEP = 60, CHROMA_UNIT = 8, COLL_GIFT = 'wandering-traveller';;
 var CHROMA_RANKS = ['common','uncommon','rare','veryrare','superrare','epic','heroic','unique','legendary','mythic','ancient','divine','void','daemonic'];;
 var collRaw, collState;;

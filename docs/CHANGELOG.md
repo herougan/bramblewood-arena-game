@@ -1,3 +1,9 @@
+## 2027-01-01 Package JOURNEY1: two stories told by three cards each (owner C-2)
+- **Player:** Otter Kit, Otter Ferryman, Rivergate Consul, and Greyplume Fledgling, Sunthroat Courier, Sunspire Choirmother show "Their story" on their card page: three portraits and a line each, unmet ones dark. With both stories on one board the Otter says one line, once a fight.
+- Also: the chromatic look button and the collection level line now read in all languages (COLLECT1A joined two texts in one line).
+- Refers to: (a) Yu-Gi-Oh!'s art storylines, Legends of Runeterra's card stories · (b) recognition over recall, and curiosity from a visible gap (dark places).
+- **Code:** arena_app.js, JOURNEY1 block. No card's numbers, skills, art or deck changed. Test: `journey1`. Design: `docs/design/journey1-2027-01-01.md`; redraw prompts: `docs/art/journey1-prompts.md`. Pictures: `docs/design/journey1/`.
+
 ## 2026-12-31 Package VILLAGE2, step 2: the village answers (owner 12-30 17:42)
 - **Players:** a place you won is yours to open. Tap "Open the Market": the ropes fall, the stall goes up in three knocks, its sign swings, the path reaches the door, and its keeper says a first line where the Fight bar was, with one answer that goes in. A keeper you just met on the road does not say hello twice: the house goes up at home, then you go in.
 - **A new age** plays when you come home, once each, four in the whole game: dusk falls, the paths are laid anew, lamps and flowers rise from the far end of the road, every house hops, and a banner names it ("The Estate. The land is yours."), with falling leaves. A place that grew springs up in its new shape.

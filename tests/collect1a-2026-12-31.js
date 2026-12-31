@@ -104,6 +104,10 @@ const SHOTS = process.env.COLL_SHOTS;
       const t = await pg.evaluate(()=> ({up: (document.querySelector('.coll-up') || {}).textContent || '', w: document.documentElement.scrollWidth, anim: getComputedStyle(document.querySelector('.coll-up') || document.body).animationName}));
       ok(t.up && !/Collection level/.test(t.up) && t.w <= 360 && t.anim === 'none', `${lang}: the level in its own words at 360, still: ` + JSON.stringify(t));
       if(SHOTS) await pg.screenshot({path: path.join(SHOTS, `level-up-${lang}-360-dark.png`)});
+      // the joined lines (look button, level and the way on) read in the language too, not only the single ones
+      const english = await pg.evaluate(async()=>{ const id = collectionStats().ids.find(i=> i !== 'wandering-traveller'); openCardDetail(id, {codex: true}); await new Promise(r=> setTimeout(r, 900));
+        const a = document.getElementById('collLookBtn').textContent; document.getElementById('cdCloseXBtn').click(); switchTab('codex'); await new Promise(r=> setTimeout(r, 1800)); return [a, (document.querySelector('.cx-score-n') || {}).textContent]; });
+      ok(!/Chromatic/.test(english[0]) && !/Collection level|to level/.test(english[1]), `${lang}: the look button and the Codex foot: ${english}`);
       await ctx.close(); }
     ok(!errs.length, 'no page errors: ' + errs.slice(0, 3).join(' | '));
   }finally{ await b.close(); srv.close(); }

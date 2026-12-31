@@ -1536,6 +1536,7 @@ function openCardDetail(defId, opts){
       ${d.flavor?`<div class="flavor">${d.flavor}</div>`:''}
       ${noteHTML}
       ${isUnit ? '' : chromaBtnHTML(defId)}
+      ${journeyStripHTML(v.id || defId)}
       ${c2 ? `<button type="button" class="c2-generic" id="c2GenericBtn">${escapeHtml(TX('ui.card2-generic'))} ›</button>` : ''}
       ${statsHTML ? `<details class="cd-stats-more"><summary>${escapeHtml(TX('ui.deck2-stats'))}</summary>${statsHTML}</details>` : ''}
       ${isUnit ? '' : adminModeEnabled ? codexPlacementHTML(d) + artReviewDetailHTML(d0 || d)   : `<div class="cd-where"><span class="cd-where-k">Where to get it</span> ${escapeHtml(cardWhereToGetText(d))}</div>`}
@@ -1560,6 +1561,7 @@ function openCardDetail(defId, opts){
   cardDetailCtl = mountDetailView(overlay.querySelector('.cd-dc'), d, cdSt);
   try{ window.BramblewoodShaders && BramblewoodShaders.foil(shadersEnabled() && fxAtLeast('med') ? overlay.querySelector('.cd-dc .dc-front .ico') : null, {tier: cardRarityTier(d), shiny: !!cdSt.finish || (c2 || isUnit ? cdSt.shiny : typeof myCardCopies !== 'undefined' && (myCardCopies[defId] || []).some(c=> c && c.shiny))}); }catch(e){}
   overlay.querySelectorAll('[data-cdlv]').forEach(b=> b.addEventListener('click', ()=>{ const L = Number(b.dataset.cdlv); openCardDetail(defId, Object.assign({}, opts, {level: L})); const n = overlay.querySelector(`[data-cdlv="${L}"]`); if(n) n.focus({preventScroll:true}); }));
+  overlay.querySelectorAll('[data-j3]').forEach(b=> b.addEventListener('click', ()=> openCardDetail(b.dataset.j3, {codex: true, returnFocus: opts.returnFocus})));
   { const g = overlay.querySelector('#collLookBtn'); if(g) g.addEventListener('click', ()=>{ if(chromaTap(defId, g)) openCardDetail(defId, opts); }); }
   { const g = overlay.querySelector('#c2GenericBtn'); if(g) g.addEventListener('click', ()=> openCardDetail(defId, Object.assign({}, opts, {copy: null, codex: true}))); }
   if(adminModeEnabled && !isUnit) wireCodexPlacement(defId);

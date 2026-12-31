@@ -2730,6 +2730,12 @@ function wireAboutYou(){
   };
   m.addEventListener('change', save); d.addEventListener('change', save);
 }
+function journeyStripHTML(id){
+  const side = [0, 1].find(i=> JOURNEY3.some(p=> p[i] === id)); if(side == null) return '';
+  const defs = getCardDefs(), met = seenCardIds();
+  return `<div class="j3" role="group" aria-label="${escapeAttr(TX('ui.j3-title'))}"><b>${escapeHtml(TX('ui.j3-title'))}</b><ol>${JOURNEY3.map(p=>{ const c = p[side], d = defs[c]; if(!d) return ''; const m = c === id || met.has(c);
+    return `<li class="${m ? '' : 'j3-unmet'}"><button type="button" data-j3="${c}"${c === id ? ' aria-current="true"' : ''}${m && c !== id ? '' : ' disabled'} aria-label="${escapeAttr(m ? d.name : TX('ui.j3-unmet'))}">${cardIcoHTML(m ? d : Object.assign({}, d, {name: ''}), true)}</button><span>${escapeHtml(m ? TX('ui.j3-' + c) : TX('ui.j3-unmet'))}</span></li>`; }).join('')}</ol></div>`;
+}
 function chromaTap(id, btn){
   const s = collLoad(), c = collectionStats(); if(!c.ids.includes(id)) return false;
   if(s.on.includes(id)){ const i = s.off.indexOf(id); if(i < 0) s.off.push(id); else s.off.splice(i, 1); collSave(s); return true; }

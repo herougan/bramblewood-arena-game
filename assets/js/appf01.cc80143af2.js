@@ -1471,6 +1471,7 @@ function renderBoard(opts){
   const p1Rows = rowsFor(m.players[1]), p2Rows = rowsFor(m.players[2]);
   ui23SnapCollection(matchState);
   noteSighted([...p1Rows.left, ...p1Rows.center, ...p1Rows.right, ...p2Rows.left, ...p2Rows.center, ...p2Rows.right].map(c=>c.defId));
+  if(!m._j3) setTimeout(()=>{ try{ journeyBoard(m); }catch(e){} }, 900);
   const maxLeft = Math.max(p1Rows.left.length, p2Rows.left.length);
   const maxRight = Math.max(p1Rows.right.length, p2Rows.right.length);
   const dancingSide = (m.over && m.winner===1) ? 1 : (m.over && m.winner===2) ? 2 : null;
@@ -2859,6 +2860,7 @@ function collScore(ids, s){
   let gems = 0; try{ Object.values(myCardSockets || {}).forEach(o=> Object.values(o || {}).forEach(k=> String(k).split('+').forEach(g=>{ if(g) gems += /2$/.test(g) ? 7 : 5; }))); }catch(e){}
   return ids.reduce((t, id)=> t + cardPoints(id), 0) + gems + s.on.length * 2;
 }
+function collNextHTML(c){ return `<span>${escapeHtml(TX('ui.col-level', {n: c.level}))}</span> · <span>${escapeHtml(TX('ui.col-next', {n: c.next - c.score, m: c.level + 1}))}</span>`; }
 function res3GrantLevelReward(k, L, quiet){
   if(k === 'leaves'){ Object.entries(RES4_LEVEL_LEAVES).forEach(([c, v])=> grantCurrency(c, v)); if(!quiet) try{ showToast('⭐ ' + TX('ui.res4-lt-leaves-toast', {n: L, gold: RES4_LEVEL_LEAVES.gold, dust: RES4_LEVEL_LEAVES.dust}), 'ok'); }catch(e){} return; }
   if(!armouryOpen()){ holdPackForArmoury({kind:'res3level', id:k, level:L}); return; }
