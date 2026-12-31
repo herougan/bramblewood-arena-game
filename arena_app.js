@@ -10021,7 +10021,8 @@ function codexDrawAlbum(gridEl, groups, tileFor, groupIds, keepPage){
 // page is always 4 rows tall. The empty slots were 1 px high, so a page with a few cards (a search, a filter, a section's last page) shrank
 // the whole book. An empty slot now has a sleeve's own proportions (--al-sar, width / height, measured from a real sleeve after each draw
 // and kept per layout in codexSleeveAR), so the rows without cards still take a sleeve's height and the book keeps its full height.
-const codexSleeveAR = {};
+// 2026-12-31 (LAG6): kept on the device too, so only the first album ever drawn at a size is measured in the middle of its opening; the later ones after it
+const codexSleeveAR = (()=>{ try{ return JSON.parse(localStorage.getItem('bramblewood_sleeve_ar_v1')) || {}; }catch(e){ return {}; } })();
 function albumPageHTML(p, i, side){
   if(!p) return `<section class="al-page pg-${side} is-blank" aria-hidden="true"></section>`;
   const S = codexAlbumState, per = S.L.cols * S.L.rows, parts = p.parts || [p], cols = S.L.cols;
@@ -10053,9 +10054,9 @@ function albumDraw(){
     + `<div class="al-album pg-book al-${sides.length === 2 ? 'two' : 'one'}">${sides.map((sd, k)=> albumPageHTML(pages[codexPage + k], codexPage + k, sd)).join(sides.length === 2 ? '<div class="al-spine" aria-hidden="true"></div>' : '')}${codexEdgeTabsHTML(codexPage, L.pages, pages.length)}</div>`;
   // 2026-12-09 (package PERFCODEX2): the sleeve's proportions are read after this frame's layout (a forced layout in the middle of the open cost about 200 ms on a slow phone) unless an empty slot is waiting for them
   const measureAR = ()=>{
-  try{ const sl = gridEl.querySelector('.al-sleeve'); if(sl){ const q = sl.getBoundingClientRect(); if(q.width > 20 && q.height > 20){ const ar = Math.round(q.width / q.height * 1000) / 1000; if(Math.abs((codexSleeveAR[L.key] || 0) - ar) > .004){ codexSleeveAR[L.key] = ar; gridEl.querySelectorAll('.al-grid').forEach(g=> g.style.setProperty('--al-sar', String(ar))); } } } }catch(e){} // VIS5 (L12): the empty slots' proportions
+  try{ const sl = gridEl.querySelector('.al-sleeve'); if(sl){ const q = sl.getBoundingClientRect(); if(q.width > 20 && q.height > 20){ const ar = Math.round(q.width / q.height * 1000) / 1000; if(Math.abs((codexSleeveAR[L.key] || 0) - ar) > .004){ codexSleeveAR[L.key] = ar; try{ localStorage.setItem('bramblewood_sleeve_ar_v1', JSON.stringify(codexSleeveAR)); }catch(e){} gridEl.querySelectorAll('.al-grid').forEach(g=> g.style.setProperty('--al-sar', String(ar))); } } } }catch(e){} // VIS5 (L12): the empty slots' proportions
   };
-  if(gridEl.querySelector('.al-slot')) measureAR(); else (window.requestAnimationFrame || (f=> setTimeout(f, 16)))(()=>{ if(codexAlbumState === S && gridEl.isConnected) measureAR(); });
+  if(!codexSleeveAR[L.key] && gridEl.querySelector('.al-slot')) measureAR(); else (window.requestAnimationFrame || (f=> setTimeout(f, 16)))(()=>{ if(codexAlbumState === S && gridEl.isConnected) measureAR(); });
   gridEl.querySelectorAll('[data-turn]').forEach(b=> b.addEventListener('click', ()=> albumTurn(b.dataset.turn)));
   { const j = gridEl.querySelector('[data-pgjump]'); if(j) j.addEventListener('change', ()=>{ if(j.value !== '') albumGo(+j.value); }); }
   wireCodexGrid(S.groupIds);
@@ -13679,7 +13680,7 @@ function renderEditor(){
 // image, or remove); and, for a built-in card you've changed, "Revert to original".
 function editorDraftFromForm(){
   const saved = editingCard;
-  try{ editingCard = JSON.parse(JSON.stringify(saved)); const id = saved.id; const d = readEditorFormIntoCard(); if(!id) d.id = 'preview'; return d; }
+  try{ editingCard = JSON.parse(JSON.stringify(saved)); const id = saved.id; const d = readEditorFormIntoCard(true); if(!id) d.id = 'preview'; return d; }
   catch(e){ return saved; } finally { editingCard = saved; }
 }
 function mountEditorSide(modal){
@@ -14386,7 +14387,10 @@ function emMaps(){ return mainConquestMaps().filter(m=> !m.reserved).map(m=> ({i
 // the map picked here, else the card's own map (a new card: the map whose cards window is open)
 function emMapId(){ if(emPick) return emPick; const c = editingCard, ms = emMaps(), at = c && c.id ? ms.find(m=> m.n === cardObtainMap(c)) : null, ov = document.getElementById('pk1MapCardsOverlay');
   return at ? at.id : ov && !ov.hidden && typeof rvFlipTop === 'string' && ms.some(m=> m.id === rvFlipTop) ? rvFlipTop : (ms[0] || {}).id; }
-function emStates(){ const id = emMapId(), defs = getCardDefs(); if(!id) return null; if(emMemo && emMemo.id === id && emMemo.defs === defs) return emMemo;
+// 2026-12-31 (LAG6): asked once for every skill of every list; the map is found once a task (the pick, the card and the open window do not change inside one, but for the pick itself)
+let emNow = null;
+function emStates(){ if(emNow && emNow.pick === emPick && emNow.card === editingCard) return emNow.m; emNow = {pick: emPick, card: editingCard, m: emStates1()}; setTimeout(()=>{ emNow = null; }, 0); return emNow.m; }
+function emStates1(){ const id = emMapId(), defs = getCardDefs(); if(!id) return null; if(emMemo && emMemo.id === id && emMemo.defs === defs) return emMemo;
   const ok = k=>{ const d = defs[k]; return d && !d.token && !d.test; }, out = new Map(), fit = mapskAff(id), bad = mapskClash(id); let early = new Set(), recs = [];
   try{ early = ui19McEarlierSkillKeys(id, defs, ok); }catch(e){} try{ recs = ui24McRecs(id, defs).map(r=> r.key); }catch(e){}
   early.forEach(k=> out.set(k, bad.has(k) ? 'not' : fit.has(k) || recs.includes(k) ? 'sug' : 'car')); mapTableSet(id).forEach(k=> out.set(k, 'new'));
@@ -14875,7 +14879,7 @@ function actionFieldsHTML(t,i){
   if(EN7_TIP_ACTS.includes(t.do) && (t.do !== 'damage' || ((t.who || 'enemy') === 'enemy' && t.sub !== 'all'))) ['withPoison', 'withBleed'].forEach(f=>{ const st = f === 'withPoison' ? 'poison' : 'bleed'; html += `<label class="en6-bramble-tg en7-tip-tg" title="${escapeAttr(TX('ui.en7-ed-' + st + '-tip'))}"><input type="checkbox" data-t="${f}" data-i="${i}"${t[f] ? ' checked' : ''}> ${escapeHtml(TX('ui.en7-' + st + '-dash'))}</label>`; });
   return html;
 }
-function readEditorFormIntoCard(){
+function readEditorFormIntoCard(draft){ // draft: only the preview beside the form asks (2026-12-31, LAG6: a card without a Type said so in a toast at every keystroke)
   const c = editingCard;
   c.icon = document.getElementById('fIcon').value.trim() || '🌰';
   c.name = document.getElementById('fName').value.trim();
@@ -14909,7 +14913,7 @@ function readEditorFormIntoCard(){
   { const fa = document.getElementById('fArtStyle'); if(fa){ if(fa.value === 'extended') c.artExtended = true; else delete c.artExtended; } } // 2026-10-10: normal vs extended art
   { const fy = document.getElementById('fArtPosY'); if(fy){ const n = fy.value === '' ? NaN : Math.round(Number(fy.value)); if(Number.isFinite(n) && n !== 50) c.artPosY = Math.max(0, Math.min(100, n)); else delete c.artPosY; } } // 2026-11-04 (UI19): art focus
   { const fs = document.getElementById('fSpecies'); if(fs){ const sp = [...new Set([fs.value, (document.getElementById('fSpecies2') || {}).value].filter(Boolean).map(x=> x.trim()).filter(Boolean).map(x=> Object.keys(SPECIES_PHYLUM).find(k=> k.toLowerCase()===x.toLowerCase()) || x))].slice(0, 2); // EDIT1 (2026-11-05): two dropdowns, no typed list
-    if(sp.length) c.species = sp; else { delete c.species; if(!c.test && !c.field && !c.cardType) showToast('This card has no species. Every unit needs an animal type or Elemental.', 'warn'); } } }
+    if(sp.length) c.species = sp; else { delete c.species; if(!draft && !c.test && !c.field && !c.cardType) showToast('This card has no species. Every unit needs an animal type or Elemental.', 'warn'); } } }
   // 2026-09-27, item 9: no editor field for this any more (see the removed markup's own
   // comment above) — keep whatever value the card already carries instead of reading a
   // now-nonexistent #fSplashEffect input.
@@ -32488,7 +32492,7 @@ function cqMapPillMount(mainEl, label, map){
 }
 // PC: from the left nav to the corner controls, on their line; phone: a row of its own under them (the name is the map picker there). 2026-12-30 (NAVMAP2, A4): no Road / Expedition / Trek tabs to clear any more.
 function cqBarPlace(mainEl, row){
-  if(!row.isConnected) return;
+  if(!row.isConnected || currentTab !== 'play') return; // 2026-12-31 (LAG6): the top bar changes on every page; off the map there is no row to place, only a page to measure
   const rect = q=>{ const e = document.querySelector(q), r = e && e.getClientRects()[0]; return r && r.height && r.top < 240 ? r : null; };
   const lay = mainEl.parentElement, n5 = rect('#n5Ctrls'), ctr = n5 || rect('.topbar-wrap'), wide = innerWidth >= 900 && !!n5; // no corner controls (layout B): the top bar spans, the row goes under it
   const left = lay.offsetLeft + 10, right = wide ? n5.left - 12 : lay.offsetLeft + lay.offsetWidth - 10; // offsets: a map still travelling in is drawn off to the side (2026-12-30: its row stayed there)
@@ -67893,7 +67897,7 @@ function nav3MoreSheet(){
 // The avatar's menu always has the Energy count and its panel.
 function nav3Coins(){ const c = document.getElementById('nav3Coins'); if(!c) return;
   if(!(matchState && !matchState.over)){ document.body.classList.toggle('res-leaves', nav4Of(currentTab) === 'shops' || currentTab === 'nest' || currentTab === 'guild' /* the Rename Ticket */ || (currentTab === 'codex' && codexSubTab === 'forge'));
-    document.body.classList.toggle('res-energy', currentEnergy() < mapEnergyBase(mainConquestMaps().findIndex(x=> x.id === conquestSelectedMap))[1] /* less than a fight costs on the map you are on */ || (currentTab === 'play' && ['raid', 'dungeons'].includes(playSubTab)) || [...document.querySelectorAll('button[data-energy-cost]')].some(b=> +b.dataset.energyCost > 0 && b.getClientRects().length)); }
+    document.body.classList.toggle('res-energy', currentEnergy() < mapEnergyBase(mainConquestMaps().findIndex(x=> x.id === conquestSelectedMap))[1] /* less than a fight costs on the map you are on */ || (currentTab === 'play' && ['raid', 'dungeons'].includes(playSubTab)) || [...document.querySelectorAll('button[data-energy-cost]')].some(b=> +b.dataset.energyCost > 0 && !b.closest('[hidden]') && (b.checkVisibility ? b.checkVisibility() : b.getClientRects().length)) /* 2026-12-31 (LAG6): asked without laying the page out */); }
   const h = `${mapleLeafIconHTML()} ${(myCurrencies && myCurrencies.gold) || 0}`; htmlOnce(c, h); }
 function nav3Mount(){
   if(document.getElementById('nav3Tabs')) return;
@@ -68786,7 +68790,10 @@ function packCardPool(defs, pool, exact, gated){
   const ok = pool === 'basic' ? new Set(BASIC_PACK_TIERS) : (pool===1 && !exact) ? new Set(BASIC_PACK_POOLS) : null;
   const early = gated && !pitchingUnlocked() && !adminModeEnabled; // no Lumber-cost cards before pitching opens (2026-10-12; gated callers only since RW3)
   const reach = !gated || adminModeEnabled ? Infinity : (()=>{ try{ return trackMapReached(); }catch(e){ return 0; } })();
-  return Object.keys(defs).filter(id=>{ const d = defs[id]; if(d.derivedFrom || /@(lv|p)\d/.test(id)) return false; /* 2026-11-03 (FIX8, QA2 M6): a fight's overlay copies ("bramble-sprout@lv1", "@p3") are in getCardDefs() while a match is live; a pack paid at a fight's end rolled one and showed it as "undefined" */ if(d.token || d.test || isUnattainable(d) || isEasterEgg(d) /* 2026-10-19 (package EE) */ || hofBlocked(d, defs) || (SPELLS_SHELVED && d.cardType === 'spell') || isEquipmentDef(d)) return false; if(early && (d.cost||0) > 0) return false; if(!packCardReached(d, reach)) return false; const n = packPoolOf(d); return n && (!pool || (ok ? ok.has(n) : n === pool)); });
+  // 2026-12-31 (LAG6): the Shop asked for about 20 pools in one go, each a walk over every card; the cards a pack may hold and their pack are worked out once per task
+  let base = packCardPool._base; if(!base || base.defs !== defs){ base = {defs, l: []}; if(typeof setTimeout === 'function'){ packCardPool._base = base; setTimeout(()=>{ packCardPool._base = null; }, 0); }
+  base.l = Object.keys(defs).filter(id=>{ const d = defs[id]; if(d.derivedFrom || /@(lv|p)\d/.test(id)) return false; /* 2026-11-03 (FIX8, QA2 M6): a fight's overlay copies ("bramble-sprout@lv1", "@p3") are in getCardDefs() while a match is live; a pack paid at a fight's end rolled one and showed it as "undefined" */ if(d.token || d.test || isUnattainable(d) || isEasterEgg(d) /* 2026-10-19 (package EE) */ || hofBlocked(d, defs) || (SPELLS_SHELVED && d.cardType === 'spell') || isEquipmentDef(d)) return false; return true; }).map(id=> [id, packPoolOf(defs[id])]).filter(x=> x[1]); }
+  return base.l.filter(([id, n])=> !(early && (defs[id].cost||0) > 0) && (!pool || (ok ? ok.has(n) : n === pool)) && packCardReached(defs[id], reach)).map(x=> x[0]);
 }
 // 2026-10-22 (package DV, owner 00:43: "Then decide which (1-2) will be skirmish rewards. The rest will be generic pack rewards."): a
 // map's cards that are not its skirmish rewards are basic-pack cards with that map ({kind:'pack', tier:1, map}); the packs and the
@@ -72196,7 +72203,7 @@ function switchTab(tab, covered){
     if(currentTabBeforeSwitch && currentTabBeforeSwitch!==tab && !reduced && !matchState && tab!=='play'){
       // 2026-11-27 (UISWEEP3, UISWEEP-2): the 3D page turn is a 280 ms fade-through now (a place's curtain replaces it; reduced motion swaps at once).
       const v = tab==='home' ? document.querySelector('#view-home .home-menu') : tab === 'trail' ? null /* 2026-12-30 (NAVMAP2): same stage as the road, nothing behind it to fade */ : document.getElementById('view-' + tab);
-      if(v){ v.classList.remove('view-fade'); void v.offsetWidth; v.classList.add('view-fade'); setTimeout(()=> v.classList.remove('view-fade'), 320); }
+      if(v){ if(v.classList.contains('view-fade')){ v.classList.remove('view-fade'); void v.offsetWidth; } /* only to play it again: it laid out the page being left on every change (2026-12-31, LAG6) */ v.classList.add('view-fade'); setTimeout(()=> v.classList.remove('view-fade'), 320); }
     }
   }catch(e){}
   // In-page Back (2026-10-13, user: "Feature pages (Nest, Forge, etc.) need a prominent in-page Back button"; then "Make the Back

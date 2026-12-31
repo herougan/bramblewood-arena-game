@@ -3706,7 +3706,7 @@ const CF_SORTS = [['cost', ()=> TX('ui.tx-sort-cost')], ['wait', ()=> TX('ui.tx-
   ['level', ()=> TX('ui.tx-sort-level')], ['br', ()=> TX('ui.tx-sort-br')], ['name', ()=> TX('ui.tx-sort-name')]];;
 let deckCfState = Object.assign(cfDefaults(), (()=>{ try{ return uiSticky('deckTx'); }catch(e){ return {}; } })());;
 let codexAlbumState = null, codexTurnFn = null, codexSwipedAt = 0;;
-const codexSleeveAR = {};;
+const codexSleeveAR = (()=>{ try{ return JSON.parse(localStorage.getItem('bramblewood_sleeve_ar_v1')) || {}; }catch(e){ return {}; } })();;
 const CODEX_TURN_MS = 760;;
 const CODEX_TURN_KEYS = {ArrowLeft:-1, ArrowRight:1, Home:'first', End:'last'};;
 document.addEventListener('keydown', e=>{
@@ -4171,6 +4171,7 @@ let cardEditorHooks = null;;
 let editorMoreOpen = false;;
 const editorCtl = el=> el.getAttribute('data-t') || el.getAttribute('data-sk') || el.type;;
 let emOnly = true, emPick = '', emMemo = null;; try{ emOnly = localStorage.getItem('bw_em_only_v1') !== '0'; }catch(e){};
+let emNow = null;;
 const EM_ORDER = ['new', 'sug', 'car', 'not', 'rest'];;
 const EDIT1_FROM_LV1 = new Set(['hatchling', 'regen']);;
 const EDIT1_OPTION_ICON = {archerStyle:'🎨'};;

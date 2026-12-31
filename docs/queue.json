@@ -3808,6 +3808,20 @@
    "updated": "2026-12-31T07:40:39",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "LAG6",
+   "kind": "package",
+   "branch": "lag6",
+   "worktree": "/home/claude/wt-lag6",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T08:33:46",
+   "updated": "2026-12-31T08:33:46",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
