@@ -122,13 +122,13 @@ function cardSourceOf(d){
 }
 function packsetTierOf(d){ const st = packsetState; return packsetOff || !st || !st.tiers ? 0 : st.tiers[d.derivedFrom || d.id] || 0; }
 function rw3IsBaby(d){ if(!d || d.kind !== 'baby' || d.token || isEasterEgg(d) || rw3IsReward(d)) return false; const k = cardSourceOf(d).kind; return k === 'pack' || k === 'base' || k === 'unsorted'; }
-function u3WireChipPeek(listEl){
+function u3WireChipPeek(listEl, sel){ sel = sel || '.conquest-map-item';
   if(!listEl || listEl.dataset.u3Peek) return; listEl.dataset.u3Peek = '1';
   let t = 0, x0 = 0, y0 = 0, peek = null, held = false;
   const clear = ()=>{ clearTimeout(t); t = 0; };
   const hide = ()=>{ if(peek){ const p = peek; peek = null; setTimeout(()=> p.remove(), 900); } };
   listEl.addEventListener('pointerdown', e=>{
-    if(e.pointerType !== 'touch') return; const chip = e.target.closest('.conquest-map-item'); if(!chip) return;
+    if(e.pointerType !== 'touch') return; const chip = e.target.closest(sel); if(!chip) return;
     held = false; x0 = e.clientX; y0 = e.clientY; clear();
     t = setTimeout(()=>{ t = 0; held = true; document.querySelectorAll('.u3-chip-peek').forEach(p=> p.remove());
       const tip = chip.getAttribute('aria-label') || chip.getAttribute('title') || ''; if(!tip) return;
@@ -139,7 +139,7 @@ function u3WireChipPeek(listEl){
   listEl.addEventListener('pointermove', e=>{ if(t && Math.hypot(e.clientX - x0, e.clientY - y0) > 10) clear(); }, {passive:true});
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(k=> listEl.addEventListener(k, ()=>{ clear(); hide(); }, {passive:true}));
   listEl.addEventListener('click', e=>{ if(held){ held = false; e.stopPropagation(); e.preventDefault(); } }, true);
-  listEl.addEventListener('contextmenu', e=>{ if(e.target.closest('.conquest-map-item')) e.preventDefault(); });
+  listEl.addEventListener('contextmenu', e=>{ if(e.target.closest(sel)) e.preventDefault(); });
 }
 function mapUnlockNumberOf(mapId, seen){
   const all = typeof CONQUEST_MAPS!=='undefined' ? CONQUEST_MAPS : [], m = all.find(x=> x.id===mapId); if(!m) return null;

@@ -5,6 +5,11 @@
 - **A Bounty zone pays Lumber,** and Gold only to a side that has a use for it (Barter, Gilded).
 - Refers to: (a) Into the Breach (titles only, `docs/knowledge/zones.md`) · (b) recognition over recall; colour never alone (WCAG 1.4.1).
 - **Code:** `ZONE_LOOK`, `ZONE_SK`, `zoneTileHTML`, and `ZONE_FX`, the one table of moments (lay, act, end, swap, burst) for the effects and sounds to come. Tests: `zones1` (132), `tests/e2e/zones2_2027_01_01.py`. Decisions ZONES2-1, ZONES2-2.
+## 2027-01-01 Package EDITOR3: the deck editor, second round
+- **Player:** the leader stands once; the small round one comes with the strip when you scroll. The wait curve is taller, with numbers that stay apart and a line for none. On a tablet the header is low and Suggest swap stays beside the count. On a wide screen the curve and elements fill the header's empty half. Hold an icon button to read its name.
+- **Refers to:** (a) Marvel Snap's deck editor · (b) Aesthetic and minimalist design, visibility of system status (Nielsen).
+- **Code:** `ed2Watch` (the header leaving the screen), `#ed2Head`; `u3WireChipPeek` takes a selector.
+
 ## 2027-01-01 Package OPT22: slow buttons show at once that they heard you
 - **Players (touch):** Fight, Edit Deck, Trail, the bottom bar, Main Menu, the Codex's tabs, cards and Reveal stats look pressed right after the tap, then do their work. The work itself takes as long as before.
 - **Measured** (`tools/perf/taps.js`, 4x, medians of 3, busy machine): ledger row C13. Most are still over 200 ms.

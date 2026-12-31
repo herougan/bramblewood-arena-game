@@ -5343,13 +5343,13 @@ function u3FitMapStrip(){
 try{ window.addEventListener('resize', ()=>{ try{ u3FitMapStrip(); }catch(e){} }, {passive:true}); }catch(e){}
 // Touch-and-hold on a phone chip shows its name and progress (the chip itself is just the number and emoji): 450 ms, cancelled by a
 // move of more than 10 px (the strip scrolls sideways); the click after a hold is dropped, so a hold never changes the map.
-function u3WireChipPeek(listEl){
+function u3WireChipPeek(listEl, sel){ sel = sel || '.conquest-map-item'; // 2027-01-01 (EDITOR3): the deck editor's icon buttons use it too
   if(!listEl || listEl.dataset.u3Peek) return; listEl.dataset.u3Peek = '1';
   let t = 0, x0 = 0, y0 = 0, peek = null, held = false;
   const clear = ()=>{ clearTimeout(t); t = 0; };
   const hide = ()=>{ if(peek){ const p = peek; peek = null; setTimeout(()=> p.remove(), 900); } };
   listEl.addEventListener('pointerdown', e=>{
-    if(e.pointerType !== 'touch') return; const chip = e.target.closest('.conquest-map-item'); if(!chip) return;
+    if(e.pointerType !== 'touch') return; const chip = e.target.closest(sel); if(!chip) return;
     held = false; x0 = e.clientX; y0 = e.clientY; clear();
     t = setTimeout(()=>{ t = 0; held = true; document.querySelectorAll('.u3-chip-peek').forEach(p=> p.remove());
       const tip = chip.getAttribute('aria-label') || chip.getAttribute('title') || ''; if(!tip) return;
@@ -5360,7 +5360,7 @@ function u3WireChipPeek(listEl){
   listEl.addEventListener('pointermove', e=>{ if(t && Math.hypot(e.clientX - x0, e.clientY - y0) > 10) clear(); }, {passive:true});
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(k=> listEl.addEventListener(k, ()=>{ clear(); hide(); }, {passive:true}));
   listEl.addEventListener('click', e=>{ if(held){ held = false; e.stopPropagation(); e.preventDefault(); } }, true);
-  listEl.addEventListener('contextmenu', e=>{ if(e.target.closest('.conquest-map-item')) e.preventDefault(); });
+  listEl.addEventListener('contextmenu', e=>{ if(e.target.closest(sel)) e.preventDefault(); });
 }
 // 2026-10-23 (package RW5, owner 19:27 item 15: "Submap cards are found in the Pack tier following the maps that unlock them"): the map number a
 // side map opens at: the later of its parent's number and the map its entry waits for (entry.afterMapCleared). A main map: its own number. A pack
@@ -19333,11 +19333,20 @@ function ed2Mini(){
   const defs = getCardDefs(), wait = [0,0,0,0,0], el = {};
   Object.entries(myDeckCounts).forEach(([id, n])=>{ const d = defs[id]; if(!d || !(n > 0)) return; wait[Math.min(4, d.wait|0)] += n; const k = atkElementOf(d); if(k) el[k] = (el[k] || 0) + n; });
   const max = Math.max(1, ...wait), lead = defs[myLeaderId], said = wait.map((n, i)=> (i === 4 ? '4+' : i) + ': ' + n).join(', ');
-  box.innerHTML = `${lead ? `<button type="button" class="ed2-lead" aria-label="${escapeAttr(lead.name)}" title="${escapeAttr(lead.name)}">${cardIcoHTML(lead, true)}</button>` : ''}<span class="ed2-curve" role="img" aria-label="⏳ ${said}" title="⏳ ${said}">${wait.map((n, i)=> `<i><b style="height:${Math.round(n / max * 18)}px"></b><small>${i === 4 ? '4+' : i}</small></i>`).join('')}</span>${Object.entries(el).map(([k, n])=> `<span class="ed2-el">${ATK_ELEM_GLYPH[k]}${n}</span>`).join('')}`;
+  const marks = `<span class="ed2-curve" role="img" aria-label="⏳ ${said}" title="⏳ ${said}">${wait.map((n, i)=> `<i><b class="${n ? '' : 'is-0'}" style="height:${n ? Math.max(4, Math.round(n / max * 28)) : 2}px"></b><small>${i === 4 ? '4+' : i}</small></i>`).join('')}</span><span class="ed2-els">${Object.entries(el).map(([k, n])=> `<span class="ed2-el">${ATK_ELEM_GLYPH[k]}${n}</span>`).join('')}</span>`;
+  box.innerHTML = `${lead ? `<button type="button" class="ed2-lead" aria-label="${escapeAttr(lead.name)}" title="${escapeAttr(lead.name)}">${cardIcoHTML(lead, true)}</button>` : ''}${marks}`;
+  const top = document.getElementById('ed2Head'); if(top) top.innerHTML = marks; // two columns: the header's right half shows it while it is in view
   const b = box.querySelector('.ed2-lead'); if(b) b.onclick = ()=> openLoadoutPicker('leader');
-  // the strip knows when it is stuck to the top, so a phone can keep its right end clear of the floating profile button (no scroll listener)
-  const strip = box.closest('.de-deck');
-  if(strip && !strip.dataset.ed2 && window.IntersectionObserver){ strip.dataset.ed2 = '1'; new IntersectionObserver(([e])=> strip.classList.toggle('is-stuck', e.boundingClientRect.top < 0), {threshold: [1]}).observe(strip); }
+}
+// The strip takes over (the small leader; on two columns the curve too) once the header has scrolled away. Watched on the header itself, again
+// after each redraw of it. Also: hold an icon-only button to read its name (hover has the title).
+var ed2IO = null;
+function ed2Watch(){
+  const head = document.getElementById('deckHeroBanner'), view = document.getElementById('view-deck');
+  ed2Mini();
+  if(ed2IO) ed2IO.disconnect();
+  if(head && window.IntersectionObserver){ ed2IO = new IntersectionObserver(([e])=>{ const s = document.querySelector('#view-deck .de-deck'); if(s) s.classList.toggle('is-stuck', !e.isIntersecting && e.boundingClientRect.top < 0); }); ed2IO.observe((n=> n && n.getClientRects().length ? n : head)(document.getElementById('ed2Head'))); } // two columns: the page may end before the whole header is gone, so its curve is what is watched
+  if(view) u3WireChipPeek(view, '#deckSwapBtn, #deckAllBtn, #deckListBtn, #deckDeleteBtn, .ed2-lead, [data-deck-stats]');
 }
 let deckStatsOn = false; // 2026-12-23 (package DECK2, owner: "a toggle button to include a stats section. Default off")
 function deckHeroBannerHTML(){
@@ -19357,12 +19366,12 @@ function deckHeroBannerHTML(){
   return `<div class="deck-top${deckStatsOn ? ' is-stats' : ''}" id="deckHeroBanner">
     <div class="dt-smear" aria-hidden="true"><div class="l">${castleTile}</div>${leader ? `<div class="r">${cardTileHTML(leader, {inPlay:true})}</div>` : ''}</div>
     <div class="dt-pair">
-      <button type="button" class="dt-slot" data-loadout="castle" title="${escapeAttr((castle ? castle.name : 'Bramble') + ' · ' + (castle ? castle.health : 30) + ' HP — choose your bramble')}"><span class="dt-tile">${castleTile}</span><span class="dt-cap"><b>${escapeHtml(castle ? castle.name : '—')}</b></span><span class="dt-change">Change</span></button>
-      <button type="button" class="dt-slot" data-loadout="leader" title="${escapeAttr(leader ? leader.name + ' — choose your leader' : 'Choose your leader')}"><span class="dt-tile">${leaderTile}</span><span class="dt-cap"><b>${leader ? escapeHtml(leader.name) : 'No leader'}</b></span><span class="dt-change">${leader ? 'Change' : 'Choose'}</span></button>
+      <button type="button" class="dt-slot" data-loadout="castle" title="${escapeAttr((castle ? castle.name : 'Bramble') + ' · ' + (castle ? castle.health : 30) + ' HP — choose your bramble')}" aria-label="${escapeAttr((castle ? castle.name : 'Bramble') + ' · ' + (castle ? castle.health : 30) + ' HP — choose your bramble')}"><span class="dt-tile">${castleTile}</span><span class="dt-cap"><b>${escapeHtml(castle ? castle.name : '—')}</b></span><span class="dt-change">Change</span></button>
+      <button type="button" class="dt-slot" data-loadout="leader" title="${escapeAttr(leader ? leader.name + ' — choose your leader' : 'Choose your leader')}" aria-label="${escapeAttr(leader ? leader.name + ' — choose your leader' : 'Choose your leader')}"><span class="dt-tile">${leaderTile}</span><span class="dt-cap"><b>${leader ? escapeHtml(leader.name) : 'No leader'}</b></span><span class="dt-change">${leader ? 'Change' : 'Choose'}</span></button>
     </div>
     <div class="dt-info">
       <h2 class="dt-name" tabindex="0" role="button" title="Rename this deck" aria-label="Deck name: ${escapeAttr(active.name || 'My deck')}. Click to rename" data-rename-deck="${escapeAttr(active.id || '')}">${escapeHtml(active.name || 'My deck')}<span class="dt-edit" aria-hidden="true">✎</span></h2>
-      <div class="dt-name-row"><button type="button" class="dt-info-tip dt-stats-btn" data-deck-stats aria-pressed="${deckStatsOn}" aria-label="${escapeAttr(TX('ui.deck2-stats'))}">📊 <span class="ed2-txt">${escapeHtml(TX('ui.deck2-stats'))}</span></button>${total!==DECK_SIZE ? `<span class="dt-short">⚠ ${total}/${DECK_SIZE} cards</span>` : ''}</div>
+      <div class="dt-name-row"><button type="button" class="dt-info-tip dt-stats-btn" data-deck-stats aria-pressed="${deckStatsOn}" title="${escapeAttr(TX('ui.deck2-stats'))}" aria-label="${escapeAttr(TX('ui.deck2-stats'))}">📊 <span class="ed2-txt">${escapeHtml(TX('ui.deck2-stats'))}</span></button>${total!==DECK_SIZE ? `<span class="dt-short">⚠ ${total}/${DECK_SIZE} cards</span>` : ''}</div>
       ${deckStatsOn ? `<div class="dt-stats-sec"><div class="dt-name-row"><button type="button" class="dt-info-tip" title="${info}" aria-label="Deck details: ${info}" data-deckinfo="${info}">ℹ️ Details</button></div>
       <div class="ds-arch">${sig.archetypes.length ? sig.archetypes.map(a=> `<span class="ds-arch-chip">${escapeHtml(a)}</span>`).join('') : '<span class="ds-arch-chip is-mixed">Mixed</span>'}</div>
       <div class="dt-stats">
@@ -19373,6 +19382,7 @@ function deckHeroBannerHTML(){
       <details class="dt-charts-fold" open><summary>📊 ${escapeHtml(TX('ui.rel2-charts'))}</summary><div class="dt-charts">${deckMiniChartsHTML(d.counts)}</div></details>${'' /* 2026-11-19 (REL2), 2026-12-23 (DECK2): the charts sit under Stats, open; on a phone the summary still folds them */}</div>` : ''}
       ${hero ? `<div class="dt-hero">🦸 <b>${escapeHtml(hero.name)}</b> rides with this deck · Lv ${heroLevelOf(hero).level}</div>` : ''}
     </div>
+    <div class="ed2-head" id="ed2Head"></div>
   </div>`;
 }
 // Called after either half's selection changes (char-card click, leader drag-drop, leader clear)
@@ -19399,6 +19409,7 @@ function startDeckRename(el, deckId, after){
   inp.addEventListener('click', e=> e.stopPropagation());
 }
 function wireDeckTop(){
+  ed2Watch();
   { const st = document.querySelector('#deckHeroBanner [data-deck-stats]'); if(st) st.onclick = ()=>{ deckStatsOn = !deckStatsOn; refreshDeckHeroBanner(); const n = document.querySelector('#deckHeroBanner [data-deck-stats]'); if(n) n.focus({preventScroll: true}); }; } // onclick: wireDeckTop runs twice on a first draw, two listeners would toggle back
   document.querySelectorAll('#deckHeroBanner [data-loadout]').forEach(b=> b.addEventListener('click', ()=> openLoadoutPicker(b.dataset.loadout)));
   const nm = document.querySelector('#deckHeroBanner [data-rename-deck]');

@@ -2697,6 +2697,7 @@ function startDeckRename(el, deckId, after){
   inp.addEventListener('click', e=> e.stopPropagation());
 }
 function wireDeckTop(){
+  ed2Watch();
   { const st = document.querySelector('#deckHeroBanner [data-deck-stats]'); if(st) st.onclick = ()=>{ deckStatsOn = !deckStatsOn; refreshDeckHeroBanner(); const n = document.querySelector('#deckHeroBanner [data-deck-stats]'); if(n) n.focus({preventScroll: true}); }; }
   document.querySelectorAll('#deckHeroBanner [data-loadout]').forEach(b=> b.addEventListener('click', ()=> openLoadoutPicker(b.dataset.loadout)));
   const nm = document.querySelector('#deckHeroBanner [data-rename-deck]');

@@ -4199,6 +4199,7 @@ const CASTLE_LIMIT_MAX = 25;;
 const BRAMBLE_COST = Object.assign({blossomsPerDust: 1, normalShare: 0.25}, (typeof UPGRADE_COSTS !== 'undefined' && UPGRADE_COSTS.bramble) || {});;
 const CASTLE_DUPS_KEY = 'bramblewood_castle_dups_v1', CASTLE_CREDIT_KEY = 'bramblewood_castle_credit_v1';;
 document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('[data-deckinfo]'); if(b) showToast('ℹ️ ' + b.getAttribute('data-deckinfo')); });;
+var ed2IO = null;;
 let deckStatsOn = false;;
 let brambleFilter = Object.assign({q:'', origin:'', fx:'', own:'', sort:''}, uiSticky('brambles'));;
 var DECK_LOOKS_KEY = 'bramblewood_arena_deck_looks', myDeckLooks = null;;
