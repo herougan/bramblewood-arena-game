@@ -5,6 +5,7 @@
 //     key + enemy: that fight alone with another enemy deck; side "ref" = the Map reference
 //   run --variants f --games 400 --seed 7300 --shard k --of n --workers w --out rows.jsonl [--maps 0-4]        sum rows.jsonl [..]   the gap to the Otters, map by map
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process'), ROOT = path.resolve(__dirname, '..', '..'), argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
 if (argv[0] === 'run') { const W = +arg('workers', 1), out = path.resolve(arg('out', 'part.jsonl')), shard = +arg('shard', 0), of = +arg('of', 1); fs.appendFileSync(out, '');
   if (W > 1) { for (let w = 0; w < W; w++) { const o = out + '.w' + w, a = argv.slice(); const set = (k, v) => { const i = a.indexOf('--' + k); if (i >= 0) a[i + 1] = String(v); else a.push('--' + k, String(v)); }; set('workers', 1); set('shard', shard * W + w); set('of', of * W); set('out', o); cp.spawn(process.execPath, [__filename].concat(a), { stdio: 'inherit' }).on('exit', () => { if (fs.existsSync(o)) { fs.appendFileSync(out, fs.readFileSync(o)); fs.unlinkSync(o); } }); } return; }
