@@ -1433,7 +1433,6 @@
       "Felid"
     ],
     "animal": "panther",
-    "unattainable": true,
     "source": {
       "kind": "pack",
       "tier": 2,
@@ -2241,7 +2240,6 @@
     "subtype": "construct",
     "art": "art/cards/stoneheart-golem.png",
     "creatorNote": "2026-10-19 halve (BF5): was 5/34. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/17. 2026-10-21 (package EL, owner: Elementals use elemental damage): dmgType physical -> stone. 2026-10-21 human pass I (owner's hub skill costs): 3/21 -> 3/19. 2026-10-22 BF8 (Bounty off, Tide light bonus off, Blinding priced, Purblind x0.7): 3/19 -> 3/22. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 3/22 -> 3/23. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/23 -> 5/17 (Level 10 4/30 -> 6/24); use L1 93% L3 90% L10 92%.",
-    "unattainable": true,
     "levelBonus": {
       "2": {
         "health": 1
