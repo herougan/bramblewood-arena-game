@@ -22,6 +22,8 @@ const PROBE = `window.__got = {}; window.__ask = {
 addEventListener('click', e=>{ if(e.isTrusted && window.__clickAsk){ const k = window.__clickAsk; window.__clickAsk = null; try{ __got.click = __ask[k](); }catch(x){ __got.click = 'threw ' + x.message; } } });
 addEventListener('load', ()=> setTimeout(()=>{ if(!window.__timerAsk) return; try{ __got.timer = __ask.fx(); }catch(x){ __got.timer = 'threw ' + x.message; }
   try{ localStorage.setItem('opt5c_save', __ask.hash()); __got.save = localStorage.getItem('opt5c_save'); }catch(x){ __got.save = 'threw ' + x.message; } }, 1500));`;
+// 2026-12-31: seen hanging for half an hour on a loaded machine (evaluate and click have no time limit of their own): the whole file gets one
+setTimeout(()=>{ console.log('  x opt5c did not finish in 4 minutes, after check ' + n + '\nopt5c: timed out'); process.exit(1); }, 240000).unref();
 (async()=>{
   const late = fs.readdirSync(path.join(L.ROOT, 'assets/js')).filter(f=> /^late-/.test(f));
   const appl = fs.readdirSync(path.join(L.ROOT, 'assets/js')).filter(f=> /^appl/.test(f));
