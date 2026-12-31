@@ -113,8 +113,8 @@ async function browser(){
     }
     // reduced motion: instant swaps, no layer, no fade
     { const {ctx, pg} = await open({reducedMotion: 'reduce'}, 1366, 860, "window.__bwTransitions = true;");
-      const r = await pg.evaluate("(async()=>{ switchTab('shop'); const sync = currentTab; const layer = !!document.querySelector('.bwp-layer'); await new Promise(r=> setTimeout(r, 60)); return {sync, layer, fade: !!document.querySelector('.view-fade'), after: !!document.querySelector('.bwp-layer')}; })()");
-      ok(r.sync === 'shop' && !r.layer && !r.after, `reduced motion: switchTab('shop') swaps at once, no curtain (${JSON.stringify(r)})`);
+      const r = await pg.evaluate("(async()=>{ switchTab('shop'); const sync = currentTab; const layer = !!document.querySelector('.bwp-layer'); const curtain = !!document.querySelector('.bwp-layer:not(.bwp-open)'), crossfade = !!document.querySelector('.bwp-open .bwp-o-fade'); await new Promise(r=> setTimeout(r, 700)); return {sync, layer, curtain, crossfade, after: !!document.querySelector('.bwp-layer')}; })()");
+      ok(r.sync === 'shop' && !r.curtain && r.crossfade && !r.after, `reduced motion: switchTab('shop') swaps at once under a short cross-fade, no curtain (${JSON.stringify(r)})`); // TRANSIT1
       await ctx.close(); }
     // the curtain: close, swap behind it, open; 880 ms first, 420 ms repeat, Shop <-> Premium always the repeat take, a tap skips, the latest request wins
     { const {ctx, pg} = await open(null, 1366, 860, "window.__bwTransitions = true;");
@@ -122,20 +122,21 @@ async function browser(){
         let swapped = null, gone = null; for(let i = 0; i < 400; i++){ await wait(5); const now = performance.now() - t0; const layer = !!document.querySelector('.bwp-layer');
           if(swapped === null && ${settle.swapped}) swapped = now; if(gone === null && !layer && swapped !== null) { gone = now; break; } }
         log.swapped = Math.round(swapped), log.gone = Math.round(gone); return log; })()`);
-      let r = await run("window.__t = ()=>0; switchTab('shop'); log.sync = currentTab; log.layerNow = !!document.querySelector('.bwp-layer');", {swapped: "currentTab === 'shop'"});
+      let r = await run("window.__t = ()=>0; switchTab('nest'); log.sync = currentTab; log.layerNow = !!document.querySelector('.bwp-layer');", {swapped: "currentTab === 'nest'"}); // TRANSIT1: the Shop opens at once; the Nest keeps the curtain
       ok(r.sync === 'home' && r.layerNow, `curtain: the page does not swap at once, the curtain closes first (still ${r.sync}, layer ${r.layerNow})`);
       // headless Chromium draws the swapped page on the same thread, so the stamps run 100-400 ms late; the nominal 880 / 420 ms are pinned above
       ok(r.swapped >= 300 && r.swapped <= 900, `curtain, first visit: swaps behind the closed curtain at about 400 ms (${r.swapped})`);
       ok(r.gone >= 650 && r.gone <= 1800 && r.gone - r.swapped >= 300, `curtain, first visit: gone after about 880 ms (${r.gone})`);
       r = await run("switchTab('home');", {swapped: "currentTab === 'home'"}); // Home is not a place: no curtain, a fade
       ok(r.swapped < 450, `a page that is not a place swaps at once and fades (${r.swapped})`);
-      r = await run("switchTab('shop');", {swapped: "currentTab === 'shop'"});
+      r = await run("switchTab('nest');", {swapped: "currentTab === 'nest'"});
       ok(r.swapped >= 100 && r.swapped <= 600 && r.gone >= 300 && r.gone <= 1100 && r.gone - r.swapped >= 150, `curtain, repeat visit: about 420 ms (swap ${r.swapped}, gone ${r.gone})`);
+      await run("switchTab('shop');", {swapped: "currentTab === 'shop'"});
       r = await run("document.querySelector('[data-nav1shop=\"premium\"]').click(); log.now = shopMode;", {swapped: "shopMode === 'premium'"});
       ok(r.now === 'normal' && r.swapped >= 100 && r.gone >= 300 && r.gone <= 1100, `Shop to Premium closes, swaps behind it, then opens in about 420 ms (now ${r.now}, swap ${r.swapped}, gone ${r.gone})`);
       ok(await pg.evaluate("document.getElementById('view-shop').classList.contains('is-premium-shop')"), 'Premium is showing after the curtain');
       r = await run("document.querySelector('[data-nav1shop=\"normal\"]').click();", {swapped: "shopMode === 'normal'"});
-      ok(r.gone <= 1100, `Premium to Shop, the same take (${r.gone})`);
+      ok(r.swapped < 450 && r.gone <= 1100, `Premium to Shop swaps at once and the tent flaps open (swap ${r.swapped}, gone ${r.gone})`); // TRANSIT1
       // a tap during the cover jumps to closed: the swap happens now
       const t = await pg.evaluate("(async()=>{ switchTab('home'); await new Promise(r=> setTimeout(r, 60)); switchTab('nest'); await new Promise(r=> setTimeout(r, 30)); const before = currentTab; const lay = document.querySelector('.bwp-layer'); lay.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true})); const after = currentTab; await new Promise(r=> setTimeout(r, 1300)); return {before, after, layers: document.querySelectorAll('.bwp-layer').length}; })()");
       ok(t.before !== 'nest' && t.after === 'nest' && t.layers === 0, `a tap during the cover closes it now and the page swaps (${JSON.stringify(t)})`);

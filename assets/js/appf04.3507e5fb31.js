@@ -2895,7 +2895,7 @@ function switchTab(tab, covered){
   if(tab==='friends') safeRender('Friends', renderFriends);
   if(tab==='admin') safeRender('Admin', renderAdmin);
   safeRender('CommunityTabs', ()=> syncCommunityTabs(tab));
-  try{ window.BramblewoodPlaces && BramblewoodPlaces.enter(tab, document.getElementById('view-' + tab), {from: currentTabBeforeSwitch, covered: covered === true}); }catch(e){}
+  try{ window.BramblewoodPlaces && BramblewoodPlaces.enter(tab, document.getElementById('view-' + tab), {from: currentTabBeforeSwitch, covered: covered === true, open: true}); }catch(e){}
   const wrap = document.getElementById('appWrap');
   if(wrap) wrap.classList.toggle('in-match', tab==='play' && !!matchState);
   document.body.classList.toggle('bw-in-match', tab==='play' && !!matchState);

@@ -57,6 +57,7 @@ async function browser(){
       ok(new RegExp('Map ' + ed.n + '\\b').test(ed.txt) && ed.open, `${t} #1 the editor shows "Map ${ed.n}" and opens that map's cards (${JSON.stringify(ed)})`);
       // #2 #4 the skills book
       const bk = await pg.evaluate(`(async()=>{ adminModeEnabled = true; codexSubTab = 'skills'; switchTab('codex'); BramblewoodPlaces.skip(); await new Promise(r=> setTimeout(r, 600));
+        await Promise.race([Promise.all(document.getElementById('view-codex').getAnimations().map(a=> a.finished.catch(()=>{}))), new Promise(r=> setTimeout(r, 3000))]); /* TRANSIT1: measured once the page's 180 ms rise has ended, not mid-way */
         const btn = document.getElementById('bkMapsBtn'), book = document.getElementById('bkBook'), top0 = book.getBoundingClientRect().top;
         const r = {btn: !!btn, pos: btn && getComputedStyle(btn).position, replay: !!document.getElementById('tlReplayBtn'), pill: !!document.querySelector('#bkPager .pg-of'), infoInBook: !!book.querySelector('.pg-info'),
           barTabs: document.querySelectorAll('#bkPager .pg-tab').length, bookTabs: book.querySelectorAll('.pg-tab').length};

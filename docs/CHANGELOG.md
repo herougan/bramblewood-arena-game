@@ -1,3 +1,9 @@
+## 2026-12-31 Package TRANSIT1: the pages open like places (owner 12-30)
+- **Players:** the new page is drawn first, then uncovered in 225-375 ms: the Codex cover swings open (a leaf rustles), the Camp (deck) door lifts (cloth), the Shop's tent flaps part (a bell), the Arena's iron gates rise (a short cheer), the Dungeons take you down stone steps (a low echo). The page is usable while it plays, any tap or key ends it, and a page opens at most once a minute. Reduced motion and Effects None or below Low: a plain cross-fade. Sounds follow the SFX setting; no sound files.
+- **Faster:** Codex, Camp and Shop no longer wait behind the old curtain. One run on a phone at 4x CPU, page shown: Codex 781 -> 360 ms, Camp 627 -> 318, Shop 662 -> 271; overlay gone: 1951 -> 965, 1213 -> 831, 1284 -> 942 (most of what is left is the page's own drawing). The Arena had no opening (231 ms) and now takes 383 ms to show, gone at 999. The Premium shop, Nest, Stomping Grounds and Inventory keep their own curtains. Nothing plays at first start.
+- **Refers to:** (a) Hearthstone, the interface is a physical object · (b) Disney's 12 principles (anticipation, staging, timing); Doherty threshold.
+- **Code:** `PAGE_OPEN` in `bramblewood-ui-places.js` (one table: motion and cue per page), read in `P.enter` from switchTab's hook. Test: `tests/visui1-2026-12-31.js`; uifx1, ui52 and uisweep3 adapted. Not added to the Effects Lab.
+
 ## 2026-12-31 Package OPT19: the first visit reads two sheets of symbols, not seven
 - **Players:** a new player's first minute loads 171 KB of symbols instead of 587: the first sheet now holds every symbol of the way in (name, sides, first fights, the tips on Home), and later sheets come when one of their symbols shows, never in line with the start. A message no longer lies over the buttons of an open window (the pack opening over the village).
 - **Packed games:** a language is one file again (12 files fewer: itch.io takes 1,000).

@@ -833,7 +833,7 @@ function watchShop(el){
   unwatchShop();
   if(!el || typeof MutationObserver !== 'function') return;
   const mo = new MutationObserver(recs=>{ const was = recs[0] && /(^|\s)is-premium-shop(\s|$)/.test(recs[0].oldValue || ''), now = el.classList.contains('is-premium-shop');
-    if(was !== now && !el.hidden && !(cur && cur.revealing)) P.enter('shop', el, {from: 'shop-switch'}); });
+    if(was !== now && !el.hidden && !(cur && cur.revealing)) P.enter('shop', el, {from: 'shop-switch', open: true}); });
   mo.observe(el, {attributes: true, attributeFilter: ['class'], attributeOldValue: true});
   shopWatch = {el, mo};
 }
@@ -917,7 +917,7 @@ P.enter = function(kind, el, opts){
   try{
     const k = placeOf(kind, el);
     if(kind === 'shop' && !opts.host) watchShop(el); else if(!opts.host) unwatchShop();
-    if(!opts.host && !opts.force && !opts.covered){
+    if(opts.open && !opts.covered){
       const sub = typeof playSubTab !== 'undefined' ? playSubTab : '', key = kind === 'play' ? (sub === 'arena' || sub === 'dungeons' ? sub : 'play') : kind === 'shop' || kind === 'codex' || kind === 'deck' ? k : kind;
       const was = lastPage; lastPage = key;
       if(PAGE_OPEN[key] && opts.from){

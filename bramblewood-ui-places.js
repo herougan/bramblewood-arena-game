@@ -443,7 +443,7 @@ function watchShop(el){
   unwatchShop();
   if(!el || typeof MutationObserver !== 'function') return;
   const mo = new MutationObserver(recs=>{ const was = recs[0] && /(^|\s)is-premium-shop(\s|$)/.test(recs[0].oldValue || ''), now = el.classList.contains('is-premium-shop');
-    if(was !== now && !el.hidden && !(cur && cur.revealing)) P.enter('shop', el, {from: 'shop-switch'}); });
+    if(was !== now && !el.hidden && !(cur && cur.revealing)) P.enter('shop', el, {from: 'shop-switch', open: true}); });
   mo.observe(el, {attributes: true, attributeFilter: ['class'], attributeOldValue: true});
   shopWatch = {el, mo};
 }
@@ -453,7 +453,7 @@ function unwatchShop(){ if(shopWatch){ shopWatch.mo.disconnect(); shopWatch = nu
 // gates ... Dungeons ... stepping deep into a stone dungeon") ----
 // How a page opens: the page is drawn first, then its opening uncovers it. 225-375 ms, transform and opacity only, the page takes taps all the while and
 // the first one ends it; once a page a minute at most; reduced motion and Effects None: a cross-fade. Home has none.
-// Refs: (a) Persona 5's quick place changes, Hades' room doors · (b) Material motion (300 ms on a phone, under 400), Doherty threshold.
+// Refs: (a) Hearthstone, the interface is a physical object · (b) Disney's 12 principles (anticipation, staging, timing), Doherty threshold.
 const PAGE_OPEN = {codex: {motion: 'cover', cue: 'leaf', ms: 300}, deck: {motion: 'door', cue: 'cloth', ms: 300}, shop: {motion: 'flaps', cue: 'bell', ms: 300},
   arena: {motion: 'gates', cue: 'cheer', ms: 360}, dungeons: {motion: 'stone', cue: 'deep', ms: 375}};
 // a stone wall with an arched doorway and steps going down into the dark, drawn once
@@ -547,7 +547,7 @@ P.enter = function(kind, el, opts){
     const k = placeOf(kind, el);
     if(kind === 'shop' && !opts.host) watchShop(el); else if(!opts.host) unwatchShop();
     // TRANSIT1: the pages of PAGE_OPEN open here (the older, longer entrances stay for the rest and for the Lab)
-    if(!opts.host && !opts.force && !opts.covered){
+    if(opts.open && !opts.covered){ // (switchTab's hook and the Shop's own switch)
       const sub = typeof playSubTab !== 'undefined' ? playSubTab : '', key = kind === 'play' ? (sub === 'arena' || sub === 'dungeons' ? sub : 'play') : kind === 'shop' || kind === 'codex' || kind === 'deck' ? k : kind;
       const was = lastPage; lastPage = key;
       if(PAGE_OPEN[key] && opts.from){
