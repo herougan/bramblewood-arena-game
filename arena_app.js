@@ -21400,9 +21400,13 @@ const SYNC3_RELOAD = {
 function pzRegisterSave(){ const Z = typeof BramblewoodPuzzle !== 'undefined' ? BramblewoodPuzzle : null; if(Z && !PROGRESS_KEYS.includes(Z.KEY)){ PROGRESS_KEYS.push(Z.KEY); PROGRESS_MERGE_KEYS[Z.KEY] = Z.merge; } }
 function pzCall(fn, ...a){ return ensureGroup('puzzle').then(()=> window[fn] && window[fn](...a)).catch(e=> console.error('[puzzle]', e)); }
 Promise.resolve().then(pzRegisterSave);
-function expeditionRegisterSave(){ const R = typeof BramblewoodRogue !== 'undefined' ? BramblewoodRogue : null; if(!R) return false;
-  if(!PROGRESS_KEYS.includes(R.KEY)) PROGRESS_KEYS.push(R.KEY); PROGRESS_MERGE_KEYS[R.KEY] = R.mergeSave;
-  const P = typeof BramblewoodExProgress !== 'undefined' ? BramblewoodExProgress : null; if(P){ if(!PROGRESS_KEYS.includes(P.KEY)) PROGRESS_KEYS.push(P.KEY); PROGRESS_MERGE_KEYS[P.KEY] = P.mergeProgress; } // 2026-12-24 (EXPASYNC5L): Expedition XP, Level and history ride the progress blob
+// 2027-01-01 (OPT21): their two save keys by name (tests/opt21 compares them with the modules), the merges when one runs: both modules come after the first screen
+const EXP_SAVE_KEY = 'bramblewood_expedition_v1', EXP_PROGRESS_KEY = 'bramblewood_exprogress_v1';
+// f once the late files (or the named ones) are in. It only waits: asking for them here would put them in line with the start
+function bwWhenLate(f, parts){ if(typeof bwLateIn !== 'function' || bwLateIn(parts)){ try{ f(); }catch(e){} } else setTimeout(()=> bwWhenLate(f, parts), 700); }
+function expeditionRegisterSave(){ if(typeof BramblewoodRogue === 'undefined') return false;
+  if(!PROGRESS_KEYS.includes(EXP_SAVE_KEY)) PROGRESS_KEYS.push(EXP_SAVE_KEY); PROGRESS_MERGE_KEYS[EXP_SAVE_KEY] = (...a)=> BramblewoodRogue.mergeSave(...a);
+  if(typeof BramblewoodExProgress !== 'undefined'){ if(!PROGRESS_KEYS.includes(EXP_PROGRESS_KEY)) PROGRESS_KEYS.push(EXP_PROGRESS_KEY); PROGRESS_MERGE_KEYS[EXP_PROGRESS_KEY] = (...a)=> BramblewoodExProgress.mergeProgress(...a); } // 2026-12-24 (EXPASYNC5L): Expedition XP, Level and history ride the progress blob
   return true; }
 Promise.resolve().then(expeditionRegisterSave);
 // ROGUE5 (2026-12-16): Home drew before the run module loaded, so its note (and the Play tab) wait for it: draw them again once it is there (same script, so a microtask is enough).
@@ -21411,7 +21415,7 @@ Promise.resolve().then(expeditionLateDraw);
 // ROGUE4 (2026-12-16): after a pull or merge changed the save, stage 4's open screen reads it again (expeditionOnSaveChanged).
 // SYNC3 (2026-12-16): every pulled or merged key comes through here, so it also runs SYNC3_RELOAD (the app's in-memory copies of a SYNC3 key).
 let expeditionOnSaveChanged = null;
-function expeditionSaveChanged(k){ try{ const f = typeof SYNC3_RELOAD !== 'undefined' && SYNC3_RELOAD[k]; if(f) f(); }catch(e){} /* SYNC3 (2026-12-16) */ try{ if(typeof BramblewoodRogue !== 'undefined' && k === BramblewoodRogue.KEY && typeof expeditionOnSaveChanged === 'function') expeditionOnSaveChanged(); }catch(e){} }
+function expeditionSaveChanged(k){ try{ const f = typeof SYNC3_RELOAD !== 'undefined' && SYNC3_RELOAD[k]; if(f) f(); }catch(e){} /* SYNC3 (2026-12-16) */ try{ if(k === EXP_SAVE_KEY && typeof expeditionOnSaveChanged === 'function') expeditionOnSaveChanged(); }catch(e){} }
 const PROGRESS_LOCAL_AT_KEY = 'bramblewood_progress_local_at';
 function progressSnapshot(){ const d = {}; PROGRESS_KEYS.forEach(k=>{ try{ const v = localStorage.getItem(k); if(v!=null) d[k] = v; }catch(e){} }); return d; }
 function snapshotHash(d){ return String(hashStr(JSON.stringify(d))); }
@@ -55146,7 +55150,7 @@ function cos2SyncAvatar(){
 let cos2Toasted = false;
 function cos2Boot(){
   COS.migrateAvatar(loadAvatar());
-  try{ expCosSync(); }catch(e){} // 2026-12-25 (EXPASYNC5L-2): Expedition looks earned on another device
+  bwWhenLate(expCosSync, ['mods']); // 2026-12-25 (EXPASYNC5L-2): Expedition looks earned on another device; 2027-01-01 (OPT21): once the Expedition's module is there
   const r = COS.catchUp(cos2Ctx()), n = r.granted.length + r.packs.length;
   cos2SyncAvatar();
   if(n && !cos2Toasted){ cos2Toasted = true; showToast(TX('ui.cos2-toast-catchup', {n}), 'ok'); }
@@ -66405,7 +66409,8 @@ function nav5MenuHTML(o){
   </div>`;
 }
 // 2026-12-24 (EXPASYNC5L, EXA-Q3): the box is the Expedition (was "Ascend"); its line: the run you left, else the day's twist and when it changes
-function expMenuLine(){ try{ const R = BramblewoodRogue, run = expeditionLoad().run;
+function expMenuLine(){ if(typeof bwLateIn === 'function' && !bwLateIn(['mods'])){ bwWhenLate(()=>{ if(currentTab === 'home' && document.getElementById('homeAscendBtn')) renderHome(); }, ['mods']); return ''; } /* OPT21: the model comes after the first screen, the line with it */
+  try{ const R = BramblewoodRogue, run = expeditionLoad().run;
   if(run && !run.over && expIsV4(run)) return TX('ui.ex4-note', {r: run.round, w: run.wins, max: R.EX.WIN});
   const tw = expTwistInfo(R.dayOf(dungeonDayIndex()).twist); return tw.icon + ' ' + tw.name + ' · ' + expChangesIn(); }catch(e){ return ''; } }
 function nav5Wire(root){
@@ -71284,6 +71289,7 @@ function chromaTap(id, btn){
 }
 // A new Collection level, once, after something the player did: never over a fight, a window or the tutorial (fanfare.md size 2: a tap skips).
 function collCheck(){
+  if(typeof bwLateIn === 'function' && !bwLateIn()){ bwWhenLate(()=> setTimeout(collCheck, 900)); return; } // 2027-01-01 (OPT21): counting the collection waits for the late files, it stopped every start for four of them
   if((matchState && !matchState.over) || document.querySelector('.coll-up,.pass-overlay,.rr-stage,#cardDetailOverlay:not([hidden]),#packOpenOverlay:not([hidden])')) return;
   try{ if(!localStorage.getItem('bramblewood_arena_tutorial_done')) return; }catch(e){}
   const s = collLoad(), c = collectionStats(), lv = collLevel(collScore(c.ids, s)); if(lv <= s.top) return;
