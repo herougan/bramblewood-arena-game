@@ -42,7 +42,7 @@ function game(ctx, g, deal){
   ok(/!\(\(counts \|\| \{\}\)\[id\] > 0\)/.test(rd('tools/opt/ref5_prog.js')), 'ref5_prog chooseLeader: never a card the deck already holds'); }
 
 // b) the engine: a leaderPlan seat brings its leader out; the CPU's leaders keep LEAD-4
-{ ok(/if\(ready\.length && \(ai\.leaderPlan \|\| !affordable\.length \|\| rules\.bossSurge \|\| rnd\(\) < 0\.35\)\)/.test(eng), 'the CPU rule keeps its dice: leaderPlan is checked before the 35% roll');
+{ ok(/if\(!ai\.leaderPlan && ai\.reserveLeaders/.test(eng) && /if\(ready\.length && \(!affordable\.length \|\| rules\.bossSurge \|\| rnd\(\) < 0\.35\)\)/.test(eng), 'the 35% roll is the CPU\'s own leaders\' alone (2026-12-31, LEADER2-1: a leaderPlan seat weighs its leader with its hand)');
   ok(/function aiLeaderToGather\(players, aiId\)\{\n    const ai = players\[aiId\]; if\(!ai \|\| !ai\.leaderPlan/.test(eng), 'aiLeaderToGather: leaderPlan seats only');
   const ctx = G.referenceFightSetup('mw', B.byKey('mw', '5-7'), {refSet: 'prog-1'});
   ok(ctx.ref.leader === G.REF_DECK_SETS.prog.decks[5][0].leader, `5-7 with Reference (Random) 1: its leader is that deck's (${ctx.ref.leader})`);

@@ -6233,7 +6233,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(!aiSimEng){ aiSimDefs = Object.assign({}, CARD_DEFS); aiSimR = mulberry32(1); aiSimEng = makeSimEngine(aiSimDefs, ()=> aiSimR(), Object.assign({}, opts, {recordEvents: false, aiAim: true, aiLevel: 2})); }
     Object.assign(aiSimDefs, derivedDefs); aiSimEng.aiSimLoad(st0 || aiSimState()); aiSimR = mulberry32((turnNo * 7919 + aiId * 104729 + 1) >>> 0); AI_SIM.playouts++;
     const P = JSON.parse(js || JSON.stringify(players)), sideOf = id=> id === 1 ? 'A' : 'B', st = {}, foeId = otherId(aiId);
-    try{ if(o && o.uid != null && !aiSimEng.placeCard(P, sideOf, aiId, o.uid, o.sl == null ? 'left' : o.sl, st, null)) return null;
+    try{ if(o && o.uid != null && !(/^leader:/.test(o.uid) ? aiSimEng.summonLeader(P, sideOf, aiId, o.uid.slice(7), o.sl == null ? 'left' : o.sl, st, null)   : aiSimEng.placeCard(P, sideOf, aiId, o.uid, o.sl == null ? 'left' : o.sl, st, null))) return null;
       if(!P[foeId].playedThisTurn && (P[foeId].hand || []).length){
         if(!aiSimDefs['ai-sim-wall']) aiSimDefs['ai-sim-wall'] = {id: 'ai-sim-wall', name: 'Wall', attack: 0, health: 30, wait: 0, cost: 0, rarity: 'common', token: true, effects: {}};
         const f = P[foeId], held = new Set([...f.row.left, ...f.row.center, ...f.row.right].filter(x=> x && !x.gap && x.hp > 0).map(x=> x.slot)); let hit = null;
@@ -6444,9 +6444,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const affordable = ai.hand.filter(hc => canPlay(ai, hc.defId, hc.uid));
     const fieldCard = ai.hand.find(hc=> CARD_DEFS[hc.defId] && CARD_DEFS[hc.defId].field && canPlay(ai, hc.defId, hc.uid));
     if(fieldCard && (aiSmart() ? aiFieldWorth(players, aiId, fieldCard.defId) > (aiSmartest() ? 0.5 : 0) : rnd() < 0.5)) placeCard(players, sideOf, aiId, fieldCard.uid, 'left', stats, events);
-    if(ai.reserveLeaders && ai.reserveLeaders.length && !ai.playedThisTurn){
+    if(!ai.leaderPlan && ai.reserveLeaders && ai.reserveLeaders.length && !ai.playedThisTurn){
       const ready = ai.reserveLeaders.filter(id=> CARD_DEFS[id] && canPlay(ai, id, null));
-      if(ready.length && (ai.leaderPlan || !affordable.length || rules.bossSurge || rnd() < 0.35)){
+      if(ready.length && (!affordable.length || rules.bossSurge || rnd() < 0.35)){
         const id = ready[Math.floor(rnd()*ready.length)];
         if(summonLeader(players, sideOf, aiId, id, rnd() < 0.5 ? 'left' : 'right', stats, events)){ ai.reserveLeaders = ai.reserveLeaders.filter(x=> x!==id); return; }
       }
@@ -6480,10 +6480,6 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(pool.length) aiPitch(players, sideOf, aiId, pitchPick(pool), stats, events);
       }
     }
-    if(ai.leaderPlan && ai.reserveLeaders && ai.reserveLeaders.length && !ai.playedThisTurn){
-      const id = ai.reserveLeaders.find(x=> CARD_DEFS[x] && canPlay(ai, x, null));
-      if(id && summonLeader(players, sideOf, aiId, id, rnd() < 0.5 ? 'left' : 'right', stats, events)){ ai.reserveLeaders = ai.reserveLeaders.filter(x=> x!==id); return; }
-    }
     if(!ai.playedThisTurn){ const ix = ai.exile.findIndex(e=> canCastFromExile(ai, e.defId)); if(ix >= 0 && rnd() < 0.7) castFromExile(players, sideOf, aiId, ix, rnd() < .5 ? 'left' : 'right', stats, events); }
     if(!ai.playedThisTurn && ai.hand.length > 1){ const plan = aiDevourPlan(ai, cardValue); if(plan) devour(players, sideOf, aiId, plan.dv.uid, plan.food.uid, stats, events); }
     if(!ai.playedThisTurn && ai.hand.length > 1 && prayerOfferReady(ai)){
@@ -6492,6 +6488,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(placeCard(players, sideOf, aiId, near.uid, rnd() < 0.5 ? 'left' : 'right', stats, events, {prayerOffer: food.uid})) return; }
     }
     let playable = ai.hand.filter(hc => canPlay(ai, hc.defId, hc.uid) && !(CARD_DEFS[hc.defId] && CARD_DEFS[hc.defId].darkSummon) && !(aiSmart() && CARD_DEFS[hc.defId] && CARD_DEFS[hc.defId].field));
+    if(ai.leaderPlan && !ai.playedThisTurn) playable = playable.concat((ai.reserveLeaders || []).filter(id=> CARD_DEFS[id] && canPlay(ai, id, null)).map(id=> ({uid:'leader:' + id, defId:id, leader:true})));
+    const bringLeader = (id, side)=>{ if(summonLeader(players, sideOf, aiId, id, side, stats, events)) ai.reserveLeaders = ai.reserveLeaders.filter(x=> x !== id); };
     if(aiAim && !ai.playedThisTurn && playable.length){
       const save = aiSavePlan(players, aiId, playable, cardValue);
       if(save){ const s0 = ai._aiSave; if(!s0 || s0.uid !== save.uid) ai._aiSave = {uid: save.uid, turns: 0, last: null};
@@ -6505,7 +6503,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           if(aiSmartest()){ const aim = aiChooseSlot(players, aiId, darkPick.defId); if(aim != null) side = aim; }
           placeCard(players, sideOf, aiId, darkPick.uid, side, stats, events); } } }
     if(!ai.playedThisTurn && aiAim && rules && rules.aiGuardLethal){ const g = aiLethalBlock(players, aiId, playable);
-      if(g) placeCard(players, sideOf, aiId, g.hc.uid, g.slot, stats, events); }
+      if(g){ if(g.hc.leader) bringLeader(g.hc.defId, g.slot); else placeCard(players, sideOf, aiId, g.hc.uid, g.slot, stats, events); } }
     if(ai.playedThisTurn) playable = playable.filter(hc=> noPlayDef(CARD_DEFS[hc.defId]));
     const hadPlay = playable.length > 0 && (!ai.playedThisTurn || playable.every(hc=> noPlayDef(CARD_DEFS[hc.defId])));
     if(hadPlay){
@@ -6547,11 +6545,11 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       else if(best[1] > -50 && isEvoluteDef(best[0].defId)){ const pick = aiEvoluteBase(ai, best[0].defId);
         if(pick) placeCard(players, sideOf, aiId, best[0].uid, Number.isInteger(pick.card.slot) ? pick.card.slot : 'left', stats, events, {onto: pick.card.uid}); }
       else if(best[1] > -50 && eq2AiParasite(players, sideOf, aiId, best[0], stats, events)){   }
-      else if(best[1] > -50 && planSlot != null) placeCard(players, sideOf, aiId, best[0].uid, planSlot, stats, events);
+      else if(best[1] > -50 && planSlot != null){ if(best[0].leader) bringLeader(best[0].defId, planSlot); else placeCard(players, sideOf, aiId, best[0].uid, planSlot, stats, events); }
       else if(best[1] > -50){ let side = rnd() < 0.5 ? 'left' : 'right';
         { const aim = aiChooseSlot(players, aiId, best[0].defId); if(aim != null) side = aim; }
         { const pk = packPlacementFor(ai, best[0].defId); if(pk != null) side = pk; }
-        placeCard(players, sideOf, aiId, best[0].uid, side, stats, events); }
+        if(best[0].leader) bringLeader(best[0].defId, side); else placeCard(players, sideOf, aiId, best[0].uid, side, stats, events); }
     }
     if(!ai.playedThisTurn){ const eq = ai.hand.find(hc=> CARD_DEFS[hc.defId] && CARD_DEFS[hc.defId].cardType === 'equipment');
       if(eq){ const tgt = allLive(ai).filter(c=> canEquip(ai, eq.uid, c.uid)).sort((a, b)=> (b.atk + b.hp) - (a.atk + a.hp))[0]; if(tgt) equip(players, sideOf, aiId, tgt.uid, eq.uid, stats, events); } }
