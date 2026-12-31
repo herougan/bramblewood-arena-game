@@ -2651,6 +2651,25 @@ Owner 2026-12-24 15:49 ("my favourite type of box opening is gilded chest. Excep
 - ✅ **A place grows** (`vlGrow`, 1.2 s) · **first look** (`vlFirst`, 1.2 s, the leaves part) · **an old save's first visit** (`vlWelcome`, 2.6 s, one light down the road).
 - Not in the Effects Lab: they need the scene; `docs/design/village2/strip.js` shows them frame by frame.
 
+## 2027-01-01 additions (package EXFX1): the Expedition's own moments [CSS + `art/expedition/props.webp`]
+`expScene(t, done)` in `bramblewood-expedition-ui.js` (`expFxOf`: which cue at which part, which bits fly); styles `.ex9*`. Real cards go in, real cards come out, on the activity's painting; 1.2 / 0.95 / 0.75 s; a tap, a key or Back ends it. Transform and opacity (the Altar's ash: a clip in 9 steps). Reduced motion and Effects None: no scene, one sound.
+- ✅ **Laboratory** (`ex9Dip`, `ex9Up`): down into the vat, a stir, up again. `exDip`, `exBrew`, `exLift`.
+- ✅ **Forge** (`ex9Hammer`, `ex9Struck`, `ex9Heat`): three blows on the anvil, the card glows hotter, the last blow makes it. `forgeHit` x3.
+- ✅ **Altar** (`ex9Rise`, `ex9Shaft`, `ex9Ash`): it rises over the stones, a shaft of light takes it; what is given up burns away first. `exRise`, `exBurn`, `exLight`.
+- ✅ **Campfire** (`ex9Flare`, `ex9Warm`): the flames stand up, the camp turns warm; Rest: the moon crosses; Drill: three hops to a drum; Kindle: the card goes in. `exFlare`, `exDrum`.
+- ✅ **Temple** (`ex9Slab`, `ex9Lit`, `ex9Sign`): the ground turns slab by slab under your leader and two cards, the blessing's sign drops. `exWave`, `exSeat`.
+- ✅ **Shop** (`expTillFx`): Shells hop to the shelf, a paw stamp, the thing flies to the army; Reroll deals the shelf (`riffle`); Trim cuts the card (`exSnip`). Ghosts only: `pointer-events:none`, 0.7 s. `exTill`.
+- ✅ **The day's boss** (`expArrive`, `ex9Boss`): three steps, each nearer (`exStep`), then its face; once a boss. **The run's end**: each win lights with a rising note (`exTally`), the stamp comes down (`exStamp`), leaves for ten wins.
+- ✅ **Signs of life** (`expIdle`, `.ex9life`): bubbles, sparks, a candle, the fire, a ripple, a swinging lantern by the host; about 20 s after each draw, then still.
+- Not in the Effects Lab: they need a run; `tools/fx/exfx_strip.js` shows them frame by frame.
+
+## 2027-01-01 additions (package FXGAPS1): fights, the moments with nothing to see or hear [px sprites, FX.V section 16]
+`exfxEvent` in `bramblewood-fx-v.js` (tables `EXFX_STATUS`, `EXFX_HIT`, `EXFX_FIELD`, `EXFX_DRIFT`, `EXFX_TRIG`). Each under 460 ms (a field's drift 760), once a round a unit; reduced motion: the sound. A new kind gets a row here, then `tools/fx/gaps.js`.
+- ✅ Leech drinks / lets go (`leechSip`, `leechDrop`) · Wet drips, dries (`wetDrip`, `dryPuff`) · Tide washes over the middle (`tideWash`) · Haunted's ghosts (`hauntDrift`) · Magnet (`magnetTug`) · Crosswind, Haste (`crossGust`) · Enfeeble's drooping blade (`droop`) · slipping (`slipSkid`) · can't pay (`noPay`) · ink (`inkCloud`).
+- ✅ Tiles: laid stone by stone in their own stuff, crumble at the end (`tileLay`, `tileCrumble`). Field hits fall on the unit (`fallOn`). A field's grains drift (`fieldDrift`: sand, spores, water, vines, stone, flame, leaves). Small states: a sign pops (`stamp`).
+- ✅ Sounds only: crab claws, Fortify, dusk (`phaseSigh`), a fuse, a fizzle, a scab closing, rain, boss gimmicks, boons; triggers: per turn `turnTick`, On Hit `hitAnswer`, On Healed `healAnswer`, an ally arriving `allyCall`.
+- ✅ **Seventeen cues the game asked for by name and nobody had made** (each call was silent): `coin`, `thud`, `thunder`, `puff`, `pop`, `whoosh`, `drum`, `horn`, `brass`, `celesta`, `glitch`, `anvil`, `rageRoar`, `reward`, `win`, `tap`, `tick`.
+
 ## 2027-01-01 (package VFXRUN1): the moments of a fight a player sees most [one small canvas each, stepped by transform]
 `bramblewood-fx-v.js` section 18 (`FX.V`), called through `vrLook` in `arena_app.js`. Timing and strength: `docs/knowledge/combat-juice.md`. Lab: `manifest/vfxrun1.js`.
 - ✅ **Contact** (`contact`, six frames, 0.3-0.4 s): flash, star, broken star, bits that fly on with the blow. One shape a kind: star, flames that rise, snow star, zigzag bolts, gashes, bubbles that rise, drips that fall, blots, a splash, a turned star, a steel star for a blocked blow. Size by damage (1-3, 4-7, 8-12, 13+), a crit and a kill bigger. Under the number, over the art.

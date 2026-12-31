@@ -1,5 +1,7 @@
 # SFX cue sheet (draft, 2026-10-03)
 
+2027-01-01 (SOUND3): 58 cues play recorded takes now (`tools/audio/takes.json`, `docs/design/sound3-2027-01-01.md`); the rest are still made in the page.
+
 Each cue lists what triggers it, its mood, and a target length. Today every cue is synthesized live in Web Audio inside `SoundKit` in `arena_app.js`. Each will be replaced by one or more short files in `audio/`, with 2–3 variations for anything that repeats a lot, so it doesn't sound robotic.
 
 Formats: OGG plus an M4A fallback (or MP3), mono, 44.1 kHz, normalised to about −16 LUFS.
