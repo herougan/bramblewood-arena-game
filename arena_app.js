@@ -2400,7 +2400,31 @@ sk1Patch(PASSIVE_DEFS, 'guardian', {desc:()=> TX('ui.e22-guardian')}); // ENG22 
 PASSIVE_DEFS.push({key:'skitter', category:'passive', label:TX('ui.eng23-skitter-name'), kind:'boolean', desc:()=> TX('ui.eng23-skitter'), codexNote:TX('ui.eng23-skitter-codex')});
 Object.assign(SKILL_ICON, {skitter:'🐾'});
 // Grant Fast-forward N: the action form of the fast-forward tokens (the engine's Fast Forward counters); itself, an ally or every ally.
-ACTION_DEFS.push({key:'layTile', get label(){ return TX('ui.tiles1-act-lay'); }, fields:['tileKind', 'amount', 'who'], whoOptions:['enemy', 'self'], get desc(){ return TX('ui.tiles1-act-lay-desc'); }}); // TILES1-CORE (2026-12-13): Lay Tile {kind} N
+ACTION_DEFS.push({key:'layTile', get label(){ return TX('ui.tiles1-act-lay'); }, fields:['tileKind', 'amount', 'tileLife', 'who'], whoOptions:['enemy', 'self'], get desc(){ return TX('ui.tiles1-act-lay-desc'); }}); // TILES1-CORE (2026-12-13): Lay Tile {kind} N
+// ZONES2 (2027-01-01): the zone skills and Disarm. ZONE_SK mirrors the engine's ZONE_SKILLS ([tile, where it is laid]; tests/zones1 compares them); a name, an icon
+// and a line come from the tile's kind, so one table names everything about a zone. ZONE_LOOK: icon, colour, and good (+) or bad (-) for who stands there.
+const ZONE_LOOK = {healing:{icon:'⛲', c:'#2f9e62', good:1}, cleansing:{icon:'🛁', c:'#2b9fc4', good:1}, armoured:{icon:'🛖', c:'#8a6a3c', good:1}, sharpening:{icon:'🪒', c:'#c2410c', good:1}, power:{icon:'💡', c:'#caa000', good:1}, mist:{icon:'🌁', c:'#7f93a8', good:1},
+  fragile:{icon:'🫖', c:'#b08968'}, weak:{icon:'🥱', c:'#8d7aa8'}, spikes:{icon:'🧷', c:'#a31621'}, acidSlime:{icon:'🧴', c:'#7a9a01'}, web:{icon:'🕷️', c:'#6b6880'}, powder:{icon:'🧂', c:'#b59b00'}, putrid:{icon:'🪰', c:'#4d7c0f'}, bounty:{icon:'🪧', c:'#a16207'},
+  curse:{icon:'🎃', c:'#6d28d9'}, sun:{icon:'🌤️', c:'#e0a100', good:0}, shade:{icon:'🌒', c:'#37487a', good:0}, puddle:{icon:'☔', c:'#3b82c4', good:0}, teleport:{icon:'🚪', c:'#0f8a8a', good:0}};
+const ZONE_SK = {zoneHealing:['healing', 'own'], zoneCleansing:['cleansing', 'own'], zoneArmoured:['armoured', 'own'], zoneSharpening:['sharpening', 'own'], zoneFragile:['fragile', 'foe'], zoneWeak:['weak', 'foe'],
+  zoneSpikes:['spikes', 'foe'], zoneSlime:['acidSlime', 'hit'], zoneWeb:['web', 'foe'], zonePowder:['powder', 'foe'], zonePutrid:['putrid', 'death'], zonePoison:['poison', 'foe'], zoneFire:['lava', 'hit'], zoneMud:['mud', 'foe'],
+  zoneSpores:['spores', 'death'], zoneWater:['deepWater', 'foe'], zoneBounty:['bounty', 'foe'], zoneMist:['mist', 'own'], zoneSun:['sun', 'own'], zoneShade:['shade', 'own'], zonePuddle:['puddle', 'own'], zoneTeleport:['teleport', 'own'],
+  zonePower:['power', 'own'], zoneCurse:['curse', 'foe']};
+const ZONE_TX = k=> k === 'acidSlime' ? 'slime' : k === 'deepWater' ? 'water' : k; // a kind's name in its text keys
+const ZONE_NO_N = new Set(['web', 'spores', 'mist', 'sun', 'shade', 'puddle', 'teleport']); // the kinds with no number of their own
+const ZONE_LIVES = [3, 'once', 1, 2, 4, 5, 'fight'], zoneN0 = k=> k === 'healing' || k === 'lava' ? 2 : 1; // the engine's EQ_DEF numbers
+function zoneLifeText(r){ return r === 'once' ? TX('ui.zones2-once') : r === 'fight' || r === null ? TX('ui.zones2-fight') : TX('ui.zones2-rounds', {n: Number(r) || 3, s: Number(r) === 1 ? '' : 's'}); }
+function zoneRule(kind, n){ return TX('ui.zones2-r-' + ZONE_TX(kind), {n}); }
+function zoneParts(k, v, e){ const own = e && e[k] ? e : null; return {n: numOr(own ? own[k] : Array.isArray(v) ? v[1] : v, zoneN0(ZONE_SK[k][0])), life: (own ? own[k + 'Life'] : Array.isArray(v) ? v[0] : 0) || 3}; }
+function zoneLine(k, v, e){ const [kind, where] = ZONE_SK[k], z = zoneParts(k, v, e); return TX('ui.zones2-' + where, {zone: EQ_KIND_NAME[kind](), life: zoneLifeText(z.life), rule: zoneRule(kind, z.n)}); }
+Object.keys(ZONE_SK).forEach(k=>{ const kind = ZONE_SK[k][0];
+  PASSIVE_DEFS.push({key:k, category:'passive', label:TX('ui.zones2-n-' + ZONE_TX(kind)), kind:'selectNumber', numberWhen: ZONE_NO_N.has(kind) ? [] : ZONE_LIVES.map(String), numberTitle:'N', selectOptions:()=> ZONE_LIVES.map(l=> ({value:String(l), label:zoneLifeText(l)})),
+    desc:(v, n, e)=> zoneLine(k, v, e), get:e=> e[k] ? [String(e[k + 'Life'] || 3), numOr(e[k], zoneN0(kind))] : undefined,
+    apply:(e, vals)=>{ const l = String(Array.isArray(vals) ? vals[0] : 3), n = Math.round(Number(Array.isArray(vals) ? vals[1] : vals)) || 0; if(!(n > 0)) return; e[k] = n; if(l !== '3') e[k + 'Life'] = Number(l) || l; }}); });
+PASSIVE_DEFS.push({key:'defuse', category:'passive', label:TX('ui.zones1-disarm'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.zones2-disarm', {n: numOr(v, 1), s: numOr(v, 1) === 1 ? '' : 's'}), get:e=> e.defuse ? numOr(e.defuse, 1) : undefined});
+Object.keys(ZONE_SK).forEach(k=>{ const z = ZONE_LOOK[ZONE_SK[k][0]]; SKILL_ICON[k] = z ? z.icon : ({zonePoison:'🛢️', zoneFire:'🪔', zoneMud:'🐖', zoneSpores:'🪷', zoneWater:'🚿'})[k]; });
+SKILL_ICON.defuse = '✂️';
+ACTION_DEFS.push({key:'defuse', get label(){ return TX('ui.zones1-disarm'); }, fields:['amount'], get desc(){ return TX('ui.zones1-disarm-desc'); }}); // ZONES1 (2027-01-01): Disarm N
 ACTION_DEFS.push({key:'grantFastForward', get label(){ return TX('ui.eng23-act-ff'); }, fields:['amount', 'who', 'sub'], subOptions:['adjacent', 'random', 'all'], get desc(){ return TX('ui.eng23-act-ff-desc'); }});
 // A live edit (card_overrides) saved before ENG22 still holds Stockpile N / onReadyGold N (the Beaver Lumberjack's row, 11-03 14:49, reads
 // Stockpile 1): it reads as the Delivery that replaced them in cards.json (same amount, same timing), so the card shows and explains Delivery.
@@ -3722,6 +3746,7 @@ STATUS_KEYWORDS.push(
   {k:'exhausted', re:/\b(exhaust(?:ed)?)\b/gi, cs:true, name:TX('ui.stn3-exhausted'), c:'#9a3412', text:TX('ui.st3-exhausted')},
   {k:'grounded', re:/\b(grounded)\b/gi, cs:true, name:TX('ui.stn3-grounded'), c:'#475569', text:TX('ui.st3-grounded')},
   {k:'stench', re:/\b(stench)\b/gi, cs:true, name:TX('ui.skn-stench'), c:'#4d7c0f', text:TX('ui.st3-stench')},
+  {k:'curse', re:/\b(curse)\b/gi, cs:true, name:TX('ui.zones2-curse'), c:'#6d28d9', text:TX('ui.zones2-curse-what')}, // ZONES2 (2027-01-01): the number a Curse zone adds
 );
 function sk3SpellText(sp){
   if(sp.do === 'graveCall') return TX('ui.spell3-grave-call', {cap: sp.cap || 10});
@@ -4259,7 +4284,7 @@ function describeEffects(def, liveCard, opt){
       const head0 = p.key==='pack' ? `${p.label}${skillValSuffix(p, v === true ? 2 : v)}` : p.label; /* BL (2026-10-23): "Pack", not "Pack 2", at its default */ lines.push(`${ic(p.key)}${head0} — ${skillText(p, v, e)}${pk && (p.key==='pack' || !e.pack) ? ` <span class="atk-bonus" title="Live pack bonus">🐺×${lc.packChain}: +${pk}/+${pk} now</span>` : ''}`); return; }
     if(p.key==='deliveryRes' || p.key==='tribeDeliveryRes') return; // ENG22: read on the Delivery line (ENG25: and the Tribe Delivery's)
     { const h22 = e22Head(p.key, v, e); if(h22){ lines.push(`${ic(p.key)}${escapeHtml(h22)} — ${skillText(p, v, e)}`); return; } } // ENG22 (2026-11-03): Build / Fortify / Delivery {…}
-    const head = p.key==='hunter' ? giHunterHead(p, e) /* Hunter N (Poisoned) (2026-10-19, GI) */ : p.key==='attunement' ? s3bAttuneHead(p, e) /* Fire Attunement 1 (SKILLS3-B) */ : p.key==='wave' ? `Wave${valSuffix(waveParts(v, e).n)}` /* Wave N (2026-10-18) */ : p.kind==='number' && typeof v === 'number' ? `${p.label}${skillValSuffix(p, v)}` /* BL: bare at its default */ : (p.key==='dynamite' && Array.isArray(v)) ? `${p.label} ${v[0]}` /* Fuse / Damage (2026-10-16 skill audit) */ : (p.key==='crepuscular' && Array.isArray(v)) ? eng23CrepHead(v) /* ENG23 (2026-11-04): its two parts */ : (p.kind==='twoNumber' && Array.isArray(v)) ? (atSkillDefault(p, v) ? p.label : `${p.label} +${v[0]}/+${v[1]}`) /* BL (2026-10-23): "Diurnal", not "Diurnal +1/+0" */ : (p.key==='kinship' && v && v.type) ? `${p.label} ${v.type} +${v.atk||0}/+${v.hp||0}` : p.label;
+    const head = p.key==='hunter' ? giHunterHead(p, e) /* Hunter N (Poisoned) (2026-10-19, GI) */ : ZONE_SK[p.key] ? p.label + (ZONE_NO_N.has(ZONE_SK[p.key][0]) ? '' : ' ' + zoneParts(p.key, v, e).n) /* ZONES2: Wellspring 2 */ : p.key==='attunement' ? s3bAttuneHead(p, e) /* Fire Attunement 1 (SKILLS3-B) */ : p.key==='wave' ? `Wave${valSuffix(waveParts(v, e).n)}` /* Wave N (2026-10-18) */ : p.kind==='number' && typeof v === 'number' ? `${p.label}${skillValSuffix(p, v)}` /* BL: bare at its default */ : (p.key==='dynamite' && Array.isArray(v)) ? `${p.label} ${v[0]}` /* Fuse / Damage (2026-10-16 skill audit) */ : (p.key==='crepuscular' && Array.isArray(v)) ? eng23CrepHead(v) /* ENG23 (2026-11-04): its two parts */ : (p.kind==='twoNumber' && Array.isArray(v)) ? (atSkillDefault(p, v) ? p.label : `${p.label} +${v[0]}/+${v[1]}`) /* BL (2026-10-23): "Diurnal", not "Diurnal +1/+0" */ : (p.key==='kinship' && v && v.type) ? `${p.label} ${v.type} +${v.atk||0}/+${v.hp||0}` : p.label;
     const ans = (SKILL_COUNTERS[p.key]||[]).map(k=>{ const pd = PASSIVE_DEFS.find(x=> x.key===k); return pd ? `${ic(k)}${pd.label}` : SKILL_COUNTER_EXTRA[k] || k; });
     const gr = Array.isArray(def.granted) && def.granted.includes(p.key);
     lines.push(`${gr ? '<span class="granted-skill" title="Given by this fight">' : ''}${ic(p.key)}${head}${legendaryTagHTML(p) /* 2026-10-18 (owner 23:05) */} — ${skillText(p, v, e)}${gr ? ' <small>(given by this fight)</small></span>' : ''}`); void ans; })(p); if(lines.length > nL0){ const tg = skillNewTagHTML(p.key); if(tg) lines[nL0] += tg; uo1R.push([p.key, lines.slice(nL0)]); lines.length = nL0; } });
@@ -8138,7 +8163,7 @@ Object.assign(SKILL_TEXT, {
 // Package SK3 (2026-10-19): the new statuses under a unit's skills, as their chips name them.
 LIVE_STATUS_ROWS.push(['silenced', 'silenced', TX('ui.stn3-silenced'), ()=> TX('ui.st3-silenced'), false], ['stymied', 'stymied', TX('ui.stn3-stymied'), ()=> TX('ui.st3-stymied'), false],
   ['exhaust', 'exhausted', TX('ui.stn3-exhausted'), ()=> TX('ui.st3-exhausted'), true], ['grounded', 'grounded', TX('ui.stn3-grounded'), ()=> TX('ui.st3-grounded'), false],
-  ['stench', 'stench', TX('ui.skn-stench'), ()=> TX('ui.st3-stench'), true]);
+  ['stench', 'stench', TX('ui.skn-stench'), ()=> TX('ui.st3-stench'), true], ['curse', 'curse', TX('ui.zones2-curse'), n=> TX('ui.zones2-curse-tip', {n}), true] /* ZONES2 (2027-01-01) */);
 ['silenced', 'stymied', 'grounded'].forEach(k=> LIVE_STATUS_ROUNDS.add(k));
 // 2026-11-07 (package UI32, owner 18:55 #4: "the card hover should list every counter on the card: Venom, Bleed, Daunt marks, Shield, frozen rounds, buffs, any token or counter"):
 // LIVE_STATUS_ROWS (above) already lists Venom, Deadly Poison, Bleed, Toxin, Scar, Exposed, Exploit, Corrode, Decay, Wither, Shield, Frozen and the other round counters,
@@ -11789,6 +11814,12 @@ function skillBookEntriesNow(){
     STATUS_KEYWORDS.forEach(k=>{ const met = adminModeEnabled || coachSeen.has('st-' + k.k) || coachSeen.has('st-' + k.name.toLowerCase()) || new RegExp(k.re.source, 'i').test(txts); if(!met) return;
       const txt = k.text.charAt(0).toUpperCase() + k.text.slice(1) + (k.codex ? ' ' + k.codex : '');
       out.push({ch:'st', key:'st-' + k.k, icon:`<span class="bk-dot" style="--kw:${k.c}"></span>`, name:k.name, html:keywordizeHTML(escapeHtml(txt)), ans:'', find:(k.name + ' ' + txt).toLowerCase()}); }); }catch(e){}
+  // Zones (ZONES2, 2027-01-01): one you have seen lie on a slot, or whose skill you have met; first how long a zone stays
+  { const zn = Object.keys(EQ_KIND_NAME).filter(k=> k !== 'scorch').map(k=>{ const sk = Object.keys(ZONE_SK).find(x=> ZONE_SK[x][0] === k), n = zoneN0(k); if(!(adminModeEnabled || coachSeen.has('zone-' + k) || (sk && met.has(sk)))) return null;
+      const full = ZONE_LOOK[k] || sk ? zoneRule(k, n) : EQ_FLOOR_RULE[k]({n}), p = sk && PASSIVE_DEFS.find(x=> x.key === sk);
+      const txt = full + (['fragile', 'spikes', 'acidSlime', 'web', 'puddle', 'poison', 'lava', 'mud', 'deepWater'].includes(k) ? ' ' + TX('ui.zones2-flyers') : '') + (p ? ' ' + TX('ui.zones2-from', {skill: p.label}) : '') + (k === 'curse' ? ' ' + TX('ui.zones2-curse') + ': ' + TX('ui.zones2-curse-what') : '');
+      return {ch:'zn', key:'zone-' + k, icon:EQ_FLOOR_ICON[k], name:EQ_KIND_NAME[k](), html:keywordizeHTML(escapeHtml(txt)), ans:'', find:(EQ_KIND_NAME[k]() + ' ' + txt).toLowerCase()}; }).filter(Boolean).sort((a, b)=> a.name.localeCompare(b.name));
+    if(zn.length) out.push({ch:'zn', key:'zone-life', icon:'⏳', name:TX('ui.zones2-life'), html:escapeHtml(TX('ui.zones2-about')), ans:'', find:(TX('ui.zones2-life') + ' ' + TX('ui.zones2-about')).toLowerCase()}, ...zn); }
   // Field effects you have seen happen, on the maps you have reached (as the Maps tab learns them).
   const pr = loadConquestProgress(), rows = new Map();
   CONQUEST_MAPS.filter(m=> !m.reserved && !m.endless && (adminModeEnabled || isMapUnlocked(m, pr))).forEach(m=> m.nodes.forEach(n=>{ if(n.kind === 'tutorial') return;
@@ -12035,7 +12066,7 @@ if(typeof document !== 'undefined'){
   document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && cxSide && !e.defaultPrevented && !bwSheetCur && ![...document.querySelectorAll('.modal-overlay')].some(o=> o.getClientRects().length)) cxSideClose(); });
   window.addEventListener('resize', ()=>{ if(cxSide && !cxSideWide()) cxSideClose(true); });
 }
-const BOOK_CHAPTERS = [{ch:'sk', icon:'📘', title:()=> TX('ui.book-skills')}, {ch:'st', icon:'🌀', title:()=> TX('ui.codex-statuses')}, {ch:'fx', icon:'🗺️', title:()=> TX('ui.book-field-effects')}, {ch:'pl', icon:'🧭', planned:true, title:()=> TX('ui.codexsk1-title'), sub:()=> TX('ui.codexsk1-sub')}];
+const BOOK_CHAPTERS = [{ch:'sk', icon:'📘', title:()=> TX('ui.book-skills')}, {ch:'st', icon:'🌀', title:()=> TX('ui.codex-statuses')}, {ch:'zn', icon:ZONE_LOOK.teleport.icon, title:()=> TX('ui.zones2-page')} /* ZONES2 (2027-01-01) */, {ch:'fx', icon:'🗺️', title:()=> TX('ui.book-field-effects')}, {ch:'pl', icon:'🧭', planned:true, title:()=> TX('ui.codexsk1-title'), sub:()=> TX('ui.codexsk1-sub')}];
 function renderSkillBook(body){
   body.innerHTML = `<div class="bk${adminModeEnabled ? ' is-admin' : ''}${adminModeEnabled && skillMapsShown ? ' has-skm' : ''}" id="bkWrap">
     <div class="bk-bar">
@@ -14802,7 +14833,7 @@ function readTriggerRow(row){
     if(Object.keys(fit).length) t.fit = fit; if(t.count === 1) delete t.count; }
   const resourceEl = row.querySelector('[data-t="resource"]');
   if(resourceEl) t.resource = resourceEl.value;
-  { const tk = row.querySelector('[data-t="tileKind"]'); if(tk) t.kind = tk.value; } // TILES1-CORE: Lay Tile's kind
+  { const tk = row.querySelector('[data-t="tileKind"]'); if(tk) t.kind = tk.value; const tl = row.querySelector('[data-t="tileLife"]'); if(tl && tl.value) t.rounds = Number(tl.value) || tl.value; } // TILES1-CORE: Lay Tile's kind; ZONES2: how long it lies
   const whoEl = pick === '@gain' ? null : row.querySelector('[data-t="who"]'); // a Gain has no target
   if(whoEl) t.who = whoEl.value;
   const subEl = pick === '@gain' ? null : row.querySelector('[data-t="sub"]');
@@ -14863,6 +14894,9 @@ function triggerPreviewText(t){
     case 'damage': doText = `deal ${amt} ${dmgType===FILL ? FILL + ' ' : dmgWord(dmgType)}damage to ${whoTarget}`; break;
     case 'gain': doText = TX('ui.act-deliver-text', {n: amt, res: resourceLabel + (t.resource === 'devilry' && amt !== 1 ? 's' : '')}); break; // SKILLS2 (2026-12-30): the player's, so never "gain" (Gain is the unit itself)
     case 'muster': doText = TX(t.who === 'enemy' ? 'ui.act-muster-foe' : 'ui.act-muster-text', {what: musterWhat(t)}); break; // SKILLS3 (2026-12-30)
+    case 'layTile': { const k = t.kind || 'trap', life = t.rounds || (k === 'trap' || k === 'scorch' ? 'once' : 3), n = amt === FILL ? amt : numOr(t.amount, zoneN0(k)); // ZONES2 (2027-01-01)
+      doText = `${EQ_FLOOR_ICON[k] || ''} ${(EQ_KIND_NAME[k] || EQ_KIND_NAME.rubble)()}, ${zoneLifeText(life)}` + (ZONE_LOOK[k] ? ': ' + zoneRule(k, n).replace(/[.。]$/, '') : ''); break; }
+    case 'defuse': doText = TX('ui.zones1-disarm') + valSuffix(amt); break;
     case 'refine': doText = `consume 1 lumber (if any) to produce ${amt} Elemental Energy`; break;
     case 'drawCard': doText = `draw ${count} card${count===1?'':'s'}`; break;
     case 'exileGrave': doText = `exile ${count} card${count===1?'':'s'} from your graveyard (+${count} Echo${count===1?'':'es'})`; break;
@@ -14965,6 +14999,7 @@ function actionFieldsHTML(t,i){
     html += `<select data-t="resource" data-i="${i}">${opts.map(o=>`<option value="${o.v}" ${(t.resource||'lumber')===o.v?'selected':''}>${o.l}</option>`).join('')}</select>`;
   }
   if(aDef.fields.includes('tileKind')) html += `<select data-t="tileKind" data-i="${i}">${Object.keys(EQ_FLOOR_ICON).map(k=>`<option value="${k}" ${(t.kind||'trap')===k?'selected':''}>${EQ_FLOOR_ICON[k]} ${escapeHtml(EQ_KIND_NAME[k]())}</option>`).join('')}</select>`; // TILES1-CORE: Lay Tile's kind
+  if(aDef.fields.includes('tileLife')) html += `<select data-t="tileLife" data-i="${i}" title="${escapeAttr(TX('ui.zones2-life'))}" aria-label="${escapeAttr(TX('ui.zones2-life'))}"><option value="">–</option>${ZONE_LIVES.map(l=> `<option value="${l}" ${String(t.rounds) === String(l) ? 'selected' : ''}>${escapeHtml(zoneLifeText(l))}</option>`).join('')}</select>`; // ZONES2 (2027-01-01)
   // General who/sub target picker (2026-09-30, replaces every action's own bespoke target
   // vocabulary — see the long comment above ACTION_DEFS). `who` is always offered whenever an
   // action lists it; `sub` only renders once `who` isn't 'self' (a lone target has no sub-pick).
@@ -19258,6 +19293,19 @@ function deckMiniChartsHTML(counts){
   return `<figure class="dt-chart"><figcaption><i class="sw cost"></i>Cost <i class="sw wait"></i>Wait <small>cards per value</small></figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cards by cost and by wait">${axis}${line(cost, 'cost')}${line(wait, 'wait')}</svg></figure>
     <figure class="dt-chart"><figcaption><i class="sw atk"></i>Attack by Wait <small>average</small></figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Average attack at each wait">${axis}${bars}</svg></figure>`;
 }
+// 2027-01-01 (package EDITOR2): the strip that stays while the pool scrolls says what the deck is at a glance: its leader, how long its cards wait
+// (0 to 4+), and its attack elements. The count and what is missing are the badge beside it.
+function ed2Mini(){
+  const box = document.getElementById('ed2Mini'); if(!box) return;
+  const defs = getCardDefs(), wait = [0,0,0,0,0], el = {};
+  Object.entries(myDeckCounts).forEach(([id, n])=>{ const d = defs[id]; if(!d || !(n > 0)) return; wait[Math.min(4, d.wait|0)] += n; const k = atkElementOf(d); if(k) el[k] = (el[k] || 0) + n; });
+  const max = Math.max(1, ...wait), lead = defs[myLeaderId], said = wait.map((n, i)=> (i === 4 ? '4+' : i) + ': ' + n).join(', ');
+  box.innerHTML = `${lead ? `<button type="button" class="ed2-lead" aria-label="${escapeAttr(lead.name)}" title="${escapeAttr(lead.name)}">${cardIcoHTML(lead, true)}</button>` : ''}<span class="ed2-curve" role="img" aria-label="⏳ ${said}" title="⏳ ${said}">${wait.map((n, i)=> `<i><b style="height:${Math.round(n / max * 18)}px"></b><small>${i === 4 ? '4+' : i}</small></i>`).join('')}</span>${Object.entries(el).map(([k, n])=> `<span class="ed2-el">${ATK_ELEM_GLYPH[k]}${n}</span>`).join('')}`;
+  const b = box.querySelector('.ed2-lead'); if(b) b.onclick = ()=> openLoadoutPicker('leader');
+  // the strip knows when it is stuck to the top, so a phone can keep its right end clear of the floating profile button (no scroll listener)
+  const strip = box.closest('.de-deck');
+  if(strip && !strip.dataset.ed2 && window.IntersectionObserver){ strip.dataset.ed2 = '1'; new IntersectionObserver(([e])=> strip.classList.toggle('is-stuck', e.boundingClientRect.top < 0), {threshold: [1]}).observe(strip); }
+}
 let deckStatsOn = false; // 2026-12-23 (package DECK2, owner: "a toggle button to include a stats section. Default off")
 function deckHeroBannerHTML(){
   const defs = getCardDefs();
@@ -19281,7 +19329,7 @@ function deckHeroBannerHTML(){
     </div>
     <div class="dt-info">
       <h2 class="dt-name" tabindex="0" role="button" title="Rename this deck" aria-label="Deck name: ${escapeAttr(active.name || 'My deck')}. Click to rename" data-rename-deck="${escapeAttr(active.id || '')}">${escapeHtml(active.name || 'My deck')}<span class="dt-edit" aria-hidden="true">✎</span></h2>
-      <div class="dt-name-row"><button type="button" class="dt-info-tip dt-stats-btn" data-deck-stats aria-pressed="${deckStatsOn}">📊 ${escapeHtml(TX('ui.deck2-stats'))}</button>${total!==DECK_SIZE ? `<span class="dt-short">⚠ ${total}/${DECK_SIZE} cards</span>` : ''}</div>
+      <div class="dt-name-row"><button type="button" class="dt-info-tip dt-stats-btn" data-deck-stats aria-pressed="${deckStatsOn}" aria-label="${escapeAttr(TX('ui.deck2-stats'))}">📊 <span class="ed2-txt">${escapeHtml(TX('ui.deck2-stats'))}</span></button>${total!==DECK_SIZE ? `<span class="dt-short">⚠ ${total}/${DECK_SIZE} cards</span>` : ''}</div>
       ${deckStatsOn ? `<div class="dt-stats-sec"><div class="dt-name-row"><button type="button" class="dt-info-tip" title="${info}" aria-label="Deck details: ${info}" data-deckinfo="${info}">ℹ️ Details</button></div>
       <div class="ds-arch">${sig.archetypes.length ? sig.archetypes.map(a=> `<span class="ds-arch-chip">${escapeHtml(a)}</span>`).join('') : '<span class="ds-arch-chip is-mixed">Mixed</span>'}</div>
       <div class="dt-stats">
@@ -20627,7 +20675,7 @@ function renderPlayerSubTab(body){
       ${deckHeroBannerHTML()}
       ${'' /* 2026-10-15 (user: "Remove the 'Cards' pill - it's useless."): no "🃏 Cards" heading pill over the count line */}
       <div class="de-deck">
-      <div class="deck-count-row"><p class="panel-sub deck-count-line"><span id="myDeckSizeBadge">${deckSizeBadgeHTML(myDeckCounts)}</span></p><button type="button" class="btn small" id="deckSwapBtn">⇄ ${escapeHtml(TX('ui.deck2-suggest'))}</button><button type="button" class="btn small ghost" id="deckAllBtn" aria-pressed="false" aria-label="${escapeAttr(TX('ui.editor-whole-deck'))}" title="${escapeAttr(TX('ui.editor-whole-deck'))}">▾</button>${deckDraftOn ? deckSaveBarHTML() : ''}</div>
+      <div class="deck-count-row"><p class="panel-sub deck-count-line"><span id="myDeckSizeBadge">${deckSizeBadgeHTML(myDeckCounts)}</span></p><span class="ed2-mini" id="ed2Mini"></span><button type="button" class="btn small" id="deckSwapBtn" aria-label="${escapeAttr(TX('ui.deck2-suggest'))}" title="${escapeAttr(TX('ui.deck2-suggest'))}">⇄ <span class="ed2-txt">${escapeHtml(TX('ui.deck2-suggest'))}</span></button><button type="button" class="btn small ghost" id="deckAllBtn" aria-pressed="false" aria-label="${escapeAttr(TX('ui.editor-whole-deck'))}" title="${escapeAttr(TX('ui.editor-whole-deck'))}">▾</button>${deckDraftOn ? deckSaveBarHTML() : ''}</div>
       <div class="deck-list-mini" id="myDeckList"></div>
       </div>
       <div class="de-pool">
@@ -25284,6 +25332,7 @@ function tentQuickCount(id, prev){
     const lc = stack.querySelector(':scope > .pg-limit'); if(lc){ const tmp = document.createElement('div'); tmp.innerHTML = deckLimitChipHTML(id, used); if(tmp.firstElementChild) lc.replaceWith(tmp.firstElementChild); } } // the copy-limit chip (PG)
   try{ neFanRefresh(); }catch(e){}
   const badgeEl = document.getElementById('myDeckSizeBadge'); if(badgeEl) badgeEl.innerHTML = deckSizeBadgeHTML(myDeckCounts);
+  ed2Mini();
   // the deck's banner (its battle rating, its stats: ~100 ms to draw) follows once the clicking stops, not on every click
   clearTimeout(tentQuickCount._t); tentQuickCount._t = setTimeout(()=>{ try{ refreshDeckHeroBanner(); }catch(e){} }, 250);
   return true;
@@ -27753,7 +27802,7 @@ function saveResumeSnapshot(){
   if(m.mode === 'coop') return gdSaveRun(m); // RAIDPOLISH1 (2026-12-25): its run is the seed and the list of plays
   if(m.over || m.resultDecided){ clearResumeSnapshot(); return; } // 2026-10-21 (package ED): a decided match is never saved to come back to
   matchUidOf(m);
-  try{ const snap = {savedAt: Date.now(), log: (m.log||[]).slice(-60), coin: m.engine && m.engine.coinHolder ? m.engine.coinHolder() : undefined /* COIN1 */}; RESUME_FIELDS.forEach(k=>{ if(m[k]!==undefined) snap[k] = m[k]; });
+  try{ const snap = {savedAt: Date.now(), log: (m.log||[]).slice(-60), coin: m.engine && m.engine.coinHolder ? m.engine.coinHolder() : undefined /* COIN1 */, tiles: m.engine && m.engine.getFloors ? m.engine.getFloors() : undefined /* ZONES1 (2027-01-01) */}; RESUME_FIELDS.forEach(k=>{ if(m[k]!==undefined) snap[k] = m[k]; });
     // 2026-12-15 (package MOBFIX1, owner "permanently stuck after refreshing"): + the derived cards the board names (matchDefsOverlay); without them the resumed engine threw every round
     const ov = (typeof matchDefsOverlay !== 'undefined' && matchDefsOverlay) || {}, js = JSON.stringify(snap); snap.defsOverlay = {};
     Object.keys(ov).forEach(k=>{ if(js.includes('"' + k + '"')) snap.defsOverlay[k] = /^data:/.test(ov[k].art || '') ? Object.assign({}, ov[k], {art: null}) : ov[k]; }); // an uploaded picture stays out (size)
@@ -27785,11 +27834,11 @@ function resumeAbandonedMatchNow(){
     const engine = makeSimEngine(getCardDefs(), rogueRng || nextMatchRng(), snap.mode === 'raidOffline' ? raidResumeEngineOpts(snap) : {recordEvents:true, battleMode: snap.battleMode || 'open', rules: (snap.arenaRuleset && snap.arenaRuleset.rules) || (snap.rogue && snap.rogue.rules) || (snap.conquestNode && fightRules(snap.conquestNode.mapId, (findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId)||{node:{}}).node)) || undefined});
     storyBeforeFight(); // 2026-12-18 (STORYSAFE1): a resumed fight closes the stage and the dock's lines too
     matchState = Object.assign({engine, sideOf:id=> id===1?'A':'B', over:false, winner:0, log:snap.log||[], resolving:false, active:1, turnDone:{1:false,2:false}, awaitingPass:false, speedMult:1}, snap);
-    engine.resumeAt(matchState.players, matchState.mode === 'tutorial' ? 0 : matchState.round); // RAIDPOLISH1 (2026-12-25): new cards never take a unit's id; the Tide and the night go on
+    engine.resumeAt(matchState.players, matchState.mode === 'tutorial' ? 0 : matchState.round, snap.tiles); // RAIDPOLISH1 (2026-12-25): new cards never take a unit's id; the Tide and the night go on
     if(rogueRng){ rogueRng.round(snap.round || 1, rogueRn); matchState._rogueRng = rogueRng; }
     if(snap.mode === 'raidOffline') raidResumeWire(matchState);
     if(matchState.mode === 'rogue' && matchState.rogue && matchState.rogue.v4) expeditionWatch(matchState); // 2026-12-24 (EXPASYNC5L): its deaths counted again (fight facts)
-    delete matchState.savedAt; delete matchState.coin; delete matchState.defsOverlay; if(engine.setCoin) engine.setCoin(snap.coin || ((snap.round || 1) % 2 === 0 ? 1 : 2)); // COIN1 (2026-12-02): the saved coin (an old save: the round's parity)
+    delete matchState.savedAt; delete matchState.tiles; delete matchState.coin; delete matchState.defsOverlay; if(engine.setCoin) engine.setCoin(snap.coin || ((snap.round || 1) % 2 === 0 ? 1 : 2)); // COIN1 (2026-12-02): the saved coin (an old save: the round's parity)
     if(matchState.proFight || matchState.refDeck || (matchState.conquestNode && c13NodeIsAdminTest(matchState.conquestNode.mapId))) matchState.adminTest = true; // + CONTENT13 (2026-11-07): a Drill Grounds fight // 2026-10-24 (package PRO): a PRO fight resumed is still unpaid; PREF: a reference-set fight too
     lastBoardSig = {1:null, 2:null}; knownBoardUids = new Set();
     switchTab('play');
@@ -28053,7 +28102,7 @@ const CONQUEST_MAPS = [
       { key:"1-2", homeBrambleLead:0 /* 2026-11-24 (REFIT20, REFIT15-3 a): your bramble = the enemy's Health + Shield (earlyHomeBramble), 7 (was 15), target 80: 96.5 -> 85 on seeds 9100, 95.5 -> 86.5 on seeds 5100 (400 games) */, kind:"skirmish", name:"Cricket Chorus", icon:"🦗", deck:{"cricket-drummer":4,"bramble-sprout":4,"soldier-ant":4,"springtail-hopper":4,"slow-worm":4} /* 2026-12-31 (FOLD11, the owner's own cards and lists of Maps 0-4): hedgerow-shrew -4, slow-worm +2, meadow-rabbit -2, springtail-hopper +4; 400 games on his cards, old deck 81.3 -> 84 / 80.3 (seeds 7300 / 9100, target 80); deck (was {"cricket-drummer":4,"bramble-sprout":4,"soldier-ant":4,"hedgerow-shrew":4,"slow-worm":2,"meadow-rabbit":2}) */ /* 2026-12-25 (GUESTDECK4): Meadow Dash (both sides, Rabbits) fits a card again: the PG Fave decks hold no Rabbit at Map 1; honey-bee -2 / meadow-rabbit +2 (400 games: 79 -> 79.3 at 7300, 79 -> 78.8 at 9100; target 80) */ /* 2026-12-24 (GUESTDECK2, the PG reference, rounds 1-3): slow-worm -2 / soldier-ant +2; 400 games, A 7300 73.5 -> 79, B 9100 72.3 -> 79 (target 80) */ /* 2026-12-14 (SKPREM1): skir1: the two crickets are a two-card family */ /* 2026-12-14 (SKPREM1): Chipmunk Cavalry to Map 2, Bee Forager to Map 11 */ /* 2026-12-05 (SKDIST3, owner 12-05 01:43): Map 1 takes the Bee Forager and the next ant (Soldier Ant) */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): the cricket chorus under the midsummer sun; shows Inspiring chorus (drummers, cavalry), Thorns */ /* 2026-12-02 (BIOAUDIT1): tests/skir1 deck rules again after the RELPREP1 re-tune and the biome swaps (off the pool: house-cat; K14: cottontail) */ /* 2026-12-01 (MAPORDER1-F): a pool swap toward the road curve (leaders, first-clear cards, size kept; no Shield or Health change), target 80: 94 -> 88.5 at 400 games on seeds 9100; docs/balance/road-retune-2026-12-01.md */ /* 2026-11-12 (SKIR3 fit): toward the road curve (target 80), 90.5% -> 80.5% at 200 games on the road seeds */ /* 2026-11-12 (SKIR3): pack-rat-looter (off the 11-12 list) out, the copies to the pool's nearest by stat score {"meadow-rabbit":3} */ /* 2026-11-11 (SKIR1 fit): toward the road curve (target 80), 86.5% -> 84.5% at 200 games on the road seeds */ /* 2026-11-11 (SKIR1): rebuilt from the map's 2026-11-11 list, THEME5 plan: peak strategy BPRO (economy), slightly down-tuned */ /* 2026-10-28 (BAL7, owner K14): non-map-unique cards at most 1 copy each, 6 in all; 6 copies to the map's own cards by theme (size, leaders and first-clear cards kept) */ /* 2026-10-24 (BAL3, BAL2-3): deck retuned toward the road curve, 92% -> 82% at 50 tune games, target 80 (tools/skirmish_pass.js curve --all --decks-only --keep-leaders --pool --distinct) */, characterId:"castle", hqHp:12, flavor:"The drumming stops the moment you step into the grass.", requires:["1-1"], fixedPos:{"x":40,"y":60}, showcase:"cricket-drummer" }, /* 2026-10-23 (EB): showcase the Cricket Drummer (the Bramble Sprout left this deck) */ /* 2026-10-23 (RW3, RP3): the Quarry Mole moved to 8-1; Field Vole in its place */
       { key:"1-3", curveTarget:.85 /* 2026-11-10 (BAL35-1 a) */, homeBrambleLead:0 /* 2026-11-24 (REFIT20, REFIT15-3 a): your bramble = the enemy's Health + Shield (earlyHomeBramble), 8 (was 15), target 85: 94.8 -> 83 on seeds 9100, 96.5 -> 85.8 on seeds 5100 (400 games) */, kind:"skirmish", rewardTokens:["energyCapsule"] /* 2026-10-23 (EB): a first-clear Energy capsule */, name:"Burrow Line", icon:"🕳️", showcase:"soldier-ant", deck:{"soldier-ant":2,"springtail-hopper":3,"slow-worm":3,"meadow-rabbit":4,"hedgerow-shrew":4,"honey-bee":4} /* 2026-12-31 (FOLD11, the owner's own cards and lists of Maps 0-4): bramble-sprout -4, soldier-ant +1, springtail-hopper +3; 400 games on his cards, old deck 86.8 -> 88.3 / 85.3 (seeds 7300 / 9100, target 85); deck (was {"hedgerow-shrew":4,"bramble-sprout":4,"soldier-ant":1,"honey-bee":4,"meadow-rabbit":4,"slow-worm":3}) */ /* 2026-12-30 (BALROAD17, the first hour): Health 7 -> 6, so the Baron (6) is not under his skirmishes */ /* 2026-12-24 (GUESTDECK2, the PG reference, rounds 1-3): mole-cricket-megaphone -4 / meadow-rabbit +4; slow-worm -2 / hedgerow-shrew +2; soldier-ant -3 / slow-worm +3; 400 games, A 7300 41 -> 78.5, B 9100 39.8 -> 73.5 (target 85) */ /* 2026-12-14 (SKPREM1): skir1: the Hedgehog Scout is 1-5's first-clear card */ /* 2026-12-14 (SKPREM1): Terrier Pup, Chipmunk Cavalry to Map 2, Dormouse to Map 11; showcase soldier-ant (was terrier-pup) */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): burrowers hold a line in the rain; shows Guardian (terriers), Thorns (sprouts), Slow worms; showcase terrier-pup (was none) */ /* 2026-12-02 (BIOAUDIT1): tests/skir1 deck rules again after the RELPREP1 re-tune and the biome swaps (off the pool: house-cat; off the pool: jackrabbit-sprinter) */ /* 2026-12-01 (MAPORDER1-D): bee-knight (cut, off the list again) out, the copies to the pool's nearest by stat score {"jackrabbit-sprinter":4} */ /* 2026-11-12 (SKIR3): refilled on the owner's 11-12 list (SKIR1's builder from its cards still listed: bee-knight, bramble-sprout, chipmunk-cavalry, house-cat, meadow-rabbit) */ /* 2026-11-11 (SKIR1): rebuilt from the map's 2026-11-11 list, THEME5 plan: peak strategy BPRO (family:flying), slightly down-tuned */ /* 2026-11-07 (BAL21): retuned toward the road curve after ENG27 / ENG28 (target 70), 97% -> 95% at 200 games */ /* 2026-11-02 (BAL10): road retune toward the road curve (round 1), swaps only, 95% -> 92% at 40-50 tune games, target 70 (tools/skirmish_pass.js curve --decks-only --keep-leaders --keep-first --keep-size --pool --distinct; checked by tools/bal9/road_fix_2026_11_02.js: list, K14) */ /* 2026-10-28 (BAL7, owner K14): non-map-unique cards at most 1 copy each, 6 in all; 5 copies to the map's own cards by theme (size, leaders and first-clear cards kept) */ /* 2026-10-24 (RELFIX): back to 20 cards (EB: Map 1's decks hold 20; BAL3's distinct step left 19, its Harvest Mouse +1 would have been an 8th card): Cottontail 2 -> 3, 66% -> 68% at 100 games (band 62-78, target 70), still 7 different cards */ /* 2026-10-24 (BAL3, BAL2-3): deck retuned toward the road curve, 84% -> 68% at 50 tune games, target 70 (tools/skirmish_pass.js curve --all --decks-only --keep-leaders --pool --distinct) */ /* 2026-10-24 (BAL3): 8 -> 7 different cards (SK: 5-7): Ant Scout x2 -> Field Mouse +1, Harvest Mouse +1 (a burrow line) */, characterId:"castle", hqHp:12, flavor:"The field looks flat. Underneath it is not.", requires:["1-1"], fixedPos:{"x":40,"y":30} }, /* 2026-10-23 (RW3, RP3): Harvest Mouse for the Quarry Mole */
       { key:"1-4", curveTarget:.80 /* 2026-11-10 (BAL35-1 a) */, homeBrambleLead:0 /* 2026-11-24 (REFIT20, REFIT15-3 a): your bramble = the enemy's Health + Shield (earlyHomeBramble), 7 (was 15), target 80: 97.8 -> 86.3 on seeds 9100, 98.3 -> 86.5 on seeds 5100 (400 games) */, kind:"skirmish", name:"Sapper Hedge", icon:"🦔", deck:{"bramble-sprout":4,"forager-ant":4,"honey-bee":4,"hedgerow-shrew":4,"slow-worm":3,"cottontail":1} /* 2026-12-31 (FOLD11, the owner's own cards and lists of Maps 0-4): soldier-ant -1, meadow-rabbit -4, forager-ant +4, cottontail +1; 400 games on his cards, old deck 78.5 -> 81.3 / 80 (seeds 7300 / 9100, target 80); deck (was {"bramble-sprout":4,"honey-bee":4,"soldier-ant":1,"slow-worm":3,"meadow-rabbit":4,"hedgerow-shrew":4}) */ /* 2026-12-24 (GUESTDECK2, the PG reference, rounds 1-3): mole-cricket-megaphone -4 / hedgerow-shrew +4; 400 games, A 7300 40.8 -> 76.5, B 9100 38.3 -> 73.3 (target 80) */ /* 2026-12-16 (BALROAD9 round 2): hedgerow-shrew -4, soldier-ant -1 / honey-bee +1, meadow-rabbit +4; 400 games, A 7300 85.8 -> 79.5, B 9100 86.3 -> 80.5 (target 80) */ /* 2026-12-14 (SKPREM1): skir1: the Hedgehog Scout is 1-5's first-clear card */ /* 2026-12-14 (SKPREM1): the road rarity cap of a Map 1 skirmish (Commons) */ /* 2026-12-14 (SKPREM1): Terrier Pup to Map 2, Bee Sentry to Map 11 */ /* 2026-12-14 (BALROAD2, after TILES1-FIELDS20): toward the road curve (target 80), 99 -> 93 at 200 games on seeds 5100 (seeds 7300: 98.5 -> 92.0); Chipmunk Cavalry x4 -> Mole Cricket Megaphone x4; swaps inside tests/skir1's rules (leaders, first-clear cards, size kept) */ /* 2026-12-05 (SKDIST3, owner 12-05 01:43): Map 1 takes the Bee Sentry */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): thorny sappers dig under the hedge; shows Thorns (sprouts), Guardian; showcase bramble-sprout (was field-vole) */ /* 2026-12-02 (BIOAUDIT1): tests/skir1 deck rules again after the RELPREP1 re-tune and the biome swaps (in more than 4 fights: meadow-rabbit) */ /* 2026-12-01 (MAPORDER1-F): a pool swap toward the road curve (leaders, first-clear cards, size kept; no Shield or Health change), target 80: 93.5 -> 90.5 at 400 games on seeds 9100; docs/balance/road-retune-2026-12-01.md */ /* 2026-12-01 (MAPORDER1-D): bee-knight (cut, off the list again) out, the copies to the pool's nearest by stat score {"slow-worm":4} */ /* 2026-11-12 (SKIR3): refilled on the owner's 11-12 list (SKIR1's builder from its cards still listed: bee-knight, bramble-sprout, chipmunk-cavalry, cottontail, dormouse) */ /* 2026-11-11 (SKIR1): rebuilt from the map's 2026-11-11 list, THEME5 plan: peak strategy BPRO (family:night), slightly down-tuned */ /* 2026-11-06 (BAL19): retuned toward the road curve after CONTENT12's fold (target 60), 99% -> 94.5% at 200 games */ /* 2026-11-05 (BAL16): retuned toward the road curve from the fight's own list (swaps only), 95% -> 92.5% at 40 tune games, target 60 */ /* 2026-10-28 (BAL7, owner K14): non-map-unique cards at most 1 copy each, 6 in all; 3 copies to the map's own cards by theme (size, leaders and first-clear cards kept) */ /* 2026-10-24 (BAL3, BAL2-3): deck retuned toward the road curve, 92% -> 64% at 50 tune games, target 60 (tools/skirmish_pass.js curve --all --decks-only --keep-leaders --pool --distinct) */, characterId:"castle", hqHp:12, flavor:"Someone has been digging trenches under the thistles.", requires:["1-2","1-3"], fixedPos:{"x":65,"y":45}, showcase:"bramble-sprout" }, /* 2026-10-23 (RW3, RP3): Compost Grub for the Quarry Mole (Map 1 keeps its one Uncommon on 1-5); showcase the Field Vole */
-      { key:"1-5", kind:"elite", name:"The Thistle Baron", icon:"🌼", shieldOverride:0, hqHp:12, deck:{"thistle-baron":1,"jackrabbit-sprinter":1,"opossum-faker":2,"millipede-hauler":4,"honey-bee":4,"forager-ant":4,"springtail-hopper":4} /* 2026-12-31 (FOLD11, the owner's own cards and lists of Maps 0-4): opossum-faker -1, hazel-coppice -4, mole-cricket-megaphone -4, soldier-ant -3, millipede-hauler +4, forager-ant +4, springtail-hopper +4; 400 games on his cards, old deck 33 -> 35.8 / 31.5 (seeds 7300 / 9100, target 40); deck (was {"thistle-baron":1,"jackrabbit-sprinter":1,"opossum-faker":2,"millipede-hauler":4,"honey-bee":4,"forager-ant":4,"springtail-hopper":4}) */ /* 2026-12-30 (BALROAD17, the first hour: a guest's own deck, docs/balance/ref/beginner.json, wins 60% of the target): Bramble Sprouts out (Thorns), Health 12 -> 6, Shield 1 -> 0: the untouched Otter start 8 -> 27%, target 40 */ /* 2026-12-24 (GUESTDECK2, the PG reference, rounds 1-3): spitfire-sawfly-grubs -2 / mole-cricket-megaphone +2; jackrabbit-sprinter -2 / honey-bee +2; soldier-ant -4 / bramble-sprout +4; jackrabbit-sprinter -1 / mole-cricket-megaphone +1; opossum-faker -1 / mole-cricket-megaphone +1; 400 games, A 7300 7.5 -> 26, B 9100 10.5 -> 28.8 (target 40) */ /* 2026-12-24 (MAPSK3, the road after the skill moves, owner 12-24 11:51): meadow-rabbit -2 / spitfire-sawfly-grubs +2; 400 games, A 7300 49.5 -> 38.3, B 9100 45 -> 41.8 (target 40) */ /* 2026-12-24 (MAPRM2, owner 02:28: a skill this map's rows do not take, or Hedgehog Scout, leaves the map): hedgehog-scout -> hazel-coppice */ /* 2026-12-15 (BALROAD6): toward the road curve (target 40), 55.5 -> 40.5 at 200 games on seeds 9100; cards from its own list, Health 6 -> 12 (its own; the cut is undone, owner 11-04); no Shield over 2x the rule, no Health cut; leaders, first-clear cards, size kept */ /* 2026-12-05 (ROAD55): toward the road curve (target 40), 52 -> 37 at 100 games on seeds 416200; robin-redbreast -4, meadow-rabbit +4; fresh seeds 47 -> 44 at 100 games */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): the Thistle Baron and his thorny court; shows Thorns everywhere (Baron, grubs, hedgehogs), Swift jackrabbits dodge under the High Canopy; Diurnal robins at midsummer; leader thistle-baron (was field-vole); showcase thistle-baron (was bramble-sprout) */ /* 2026-12-02 (BIOAUDIT1): tests/skir1 deck rules again after the RELPREP1 re-tune and the biome swaps (mix: one cost1 card shown (opossum-faker for a copy of meadow-rabbit)) */ /* 2026-12-01 (MAPORDER1-D): badger-lumberjack off the map's CARDMAP1 list, the copies to the list's nearest card {"bramble-sprout":1} (MAPORDER1-F re-tunes) */ /* 2026-12-01 (MAPORDER1-D): duck-paddler (cut, off the list again), puddle-skimmer (cut, off the list again), soldier-ant (cut, off the list again) out, the copies to the pool's nearest by stat score {"spitfire-sawfly-grubs":4,"bramble-sprout":3} */ /* 2026-11-18 (REFIT4, owner 11-17 23:41 overnight plan): legal re-fit after FOLD6/SKAUD1/CARDPOW2; toward the road curve, target 40: 54 / 54 -> 45.5 / 41.8 at 400 games on seeds 31100 / 32100, in band; docs/balance/refit4/ */ /* 2026-11-17 (REFIT3, owner 11-15 23:00 "your balance recos must be in the game too"): wider legal search, in band on two fresh seed sets; docs/balance/refit3/ */ /* 2026-11-11 (SKIR1 fit): toward the road curve (target 40), 32.5% -> 37% at 200 games on the road seeds */ /* 2026-11-11 (SKIR1): field-vole out (off the list by a standing owner rule, or a leader never in this deck) */ /* 2026-11-11 (SKIR1 fit): toward the road curve (target 40), 16.5% -> 31.5% at 200 games on the road seeds; Shield override 3 -> 0 */ /* 2026-11-11 (SKIR1): rebuilt from the map's 2026-11-11 list, THEME5 plan: a blend of the list's cards (boss / ender; leader kept) */ /* 2026-11-10 (BAL35): retuned toward the road curve after ENG38-40 / BAL34 (target 40), 45% -> 38.5% at 200 games; leader compost-grub -> field-vole */ /* 2026-11-05 (BAL16): retuned toward the road curve from the fight's own list (swaps only), 30% -> 37.5% at 40 tune games, target 40 */ /* 2026-11-02 (BAL10): road retune toward the road curve (round 1), swaps only, 97.5% -> 88% at 40-50 tune games, target 40 (tools/skirmish_pass.js curve --decks-only --keep-leaders --keep-first --keep-size --pool --distinct; checked by tools/bal9/road_fix_2026_11_02.js: list, K14) */ /* 2026-10-28 (BAL7, owner K14): non-map-unique cards at most 1 copy each, 6 in all; 3 copies to the map's own cards by theme (size, leaders and first-clear cards kept) */ /* 2026-10-24 (BAL3, BAL2-3): deck retuned toward the road curve, 64% -> 52% at 50 tune games, target 40 (tools/skirmish_pass.js curve --all --decks-only --keep-leaders --pool --distinct) */, leaders:["thistle-baron"] /* 2026-10-23 (LEAD): leader, BR and win rate kept */, flavor:"He owns every stalk from here to the dunes, and he counts them.", characterId:"plains-terrace", rules:{"bossGimmick":"thistlePrick"} /* 2026-11-05 (CONTENT11, IDEA-EARLY-2): the boss's own gimmick (BOSS_GIMMICKS in bramblewood-engine.js) */, requires:["1-4"], fixedPos:{"x":85,"y":45}, ender:true, showcase:"thistle-baron" },
+      { key:"1-5", kind:"elite", name:"The Thistle Baron", icon:"🌼", shieldOverride:0, hqHp:12, deck:{"thistle-baron":1,"jackrabbit-sprinter":1,"opossum-faker":2,"millipede-hauler":4,"forager-ant":4,"springtail-hopper":4,"meadow-rabbit":4} /* 2027-01-01 (FACTIONKIT2, PT1-1): honey-bee -4, meadow-rabbit +4; 400 games, seeds 7300 / 9100, mean 33.7 -> 39 (target 40); untouched starting decks: Otters 29 -> 31, Hummingbirds 23.5 -> 28; deck (was {"thistle-baron":1,"jackrabbit-sprinter":1,"opossum-faker":2,"millipede-hauler":4,"honey-bee":4,"forager-ant":4,"springtail-hopper":4}) */ /* 2026-12-31 (FOLD11, the owner's own cards and lists of Maps 0-4): opossum-faker -1, hazel-coppice -4, mole-cricket-megaphone -4, soldier-ant -3, millipede-hauler +4, forager-ant +4, springtail-hopper +4; 400 games on his cards, old deck 33 -> 35.8 / 31.5 (seeds 7300 / 9100, target 40) */ /* 2026-12-30 (BALROAD17, the first hour: a guest's own deck, docs/balance/ref/beginner.json, wins 60% of the target): Bramble Sprouts out (Thorns), Health 12 -> 6, Shield 1 -> 0: the untouched Otter start 8 -> 27%, target 40 */ /* 2026-12-24 (GUESTDECK2, the PG reference, rounds 1-3): spitfire-sawfly-grubs -2 / mole-cricket-megaphone +2; jackrabbit-sprinter -2 / honey-bee +2; soldier-ant -4 / bramble-sprout +4; jackrabbit-sprinter -1 / mole-cricket-megaphone +1; opossum-faker -1 / mole-cricket-megaphone +1; 400 games, A 7300 7.5 -> 26, B 9100 10.5 -> 28.8 (target 40) */ /* 2026-12-24 (MAPSK3, the road after the skill moves, owner 12-24 11:51): meadow-rabbit -2 / spitfire-sawfly-grubs +2; 400 games, A 7300 49.5 -> 38.3, B 9100 45 -> 41.8 (target 40) */ /* 2026-12-24 (MAPRM2, owner 02:28: a skill this map's rows do not take, or Hedgehog Scout, leaves the map): hedgehog-scout -> hazel-coppice */ /* 2026-12-15 (BALROAD6): toward the road curve (target 40), 55.5 -> 40.5 at 200 games on seeds 9100; cards from its own list, Health 6 -> 12 (its own; the cut is undone, owner 11-04); no Shield over 2x the rule, no Health cut; leaders, first-clear cards, size kept */ /* 2026-12-05 (ROAD55): toward the road curve (target 40), 52 -> 37 at 100 games on seeds 416200; robin-redbreast -4, meadow-rabbit +4; fresh seeds 47 -> 44 at 100 games */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): the Thistle Baron and his thorny court; shows Thorns everywhere (Baron, grubs, hedgehogs), Swift jackrabbits dodge under the High Canopy; Diurnal robins at midsummer; leader thistle-baron (was field-vole); showcase thistle-baron (was bramble-sprout) */ /* 2026-12-02 (BIOAUDIT1): tests/skir1 deck rules again after the RELPREP1 re-tune and the biome swaps (mix: one cost1 card shown (opossum-faker for a copy of meadow-rabbit)) */ /* 2026-12-01 (MAPORDER1-D): badger-lumberjack off the map's CARDMAP1 list, the copies to the list's nearest card {"bramble-sprout":1} (MAPORDER1-F re-tunes) */ /* 2026-12-01 (MAPORDER1-D): duck-paddler (cut, off the list again), puddle-skimmer (cut, off the list again), soldier-ant (cut, off the list again) out, the copies to the pool's nearest by stat score {"spitfire-sawfly-grubs":4,"bramble-sprout":3} */ /* 2026-11-18 (REFIT4, owner 11-17 23:41 overnight plan): legal re-fit after FOLD6/SKAUD1/CARDPOW2; toward the road curve, target 40: 54 / 54 -> 45.5 / 41.8 at 400 games on seeds 31100 / 32100, in band; docs/balance/refit4/ */ /* 2026-11-17 (REFIT3, owner 11-15 23:00 "your balance recos must be in the game too"): wider legal search, in band on two fresh seed sets; docs/balance/refit3/ */ /* 2026-11-11 (SKIR1 fit): toward the road curve (target 40), 32.5% -> 37% at 200 games on the road seeds */ /* 2026-11-11 (SKIR1): field-vole out (off the list by a standing owner rule, or a leader never in this deck) */ /* 2026-11-11 (SKIR1 fit): toward the road curve (target 40), 16.5% -> 31.5% at 200 games on the road seeds; Shield override 3 -> 0 */ /* 2026-11-11 (SKIR1): rebuilt from the map's 2026-11-11 list, THEME5 plan: a blend of the list's cards (boss / ender; leader kept) */ /* 2026-11-10 (BAL35): retuned toward the road curve after ENG38-40 / BAL34 (target 40), 45% -> 38.5% at 200 games; leader compost-grub -> field-vole */ /* 2026-11-05 (BAL16): retuned toward the road curve from the fight's own list (swaps only), 30% -> 37.5% at 40 tune games, target 40 */ /* 2026-11-02 (BAL10): road retune toward the road curve (round 1), swaps only, 97.5% -> 88% at 40-50 tune games, target 40 (tools/skirmish_pass.js curve --decks-only --keep-leaders --keep-first --keep-size --pool --distinct; checked by tools/bal9/road_fix_2026_11_02.js: list, K14) */ /* 2026-10-28 (BAL7, owner K14): non-map-unique cards at most 1 copy each, 6 in all; 3 copies to the map's own cards by theme (size, leaders and first-clear cards kept) */ /* 2026-10-24 (BAL3, BAL2-3): deck retuned toward the road curve, 64% -> 52% at 50 tune games, target 40 (tools/skirmish_pass.js curve --all --decks-only --keep-leaders --pool --distinct) */, leaders:["thistle-baron"] /* 2026-10-23 (LEAD): leader, BR and win rate kept */, flavor:"He owns every stalk from here to the dunes, and he counts them.", characterId:"plains-terrace", rules:{"bossGimmick":"thistlePrick"} /* 2026-11-05 (CONTENT11, IDEA-EARLY-2): the boss's own gimmick (BOSS_GIMMICKS in bramblewood-engine.js) */, requires:["1-4"], fixedPos:{"x":85,"y":45}, ender:true, showcase:"thistle-baron" },
     ]},
   // 2026-12-24 (MAPSK3, owner 12-24 11:51 item 1): Map 2 (was Map 3; Clovermead, the block below, is Map 3).
   { id:"mb", unlockAfter:"mf" /* 2026-12-24 (MAPSK3, owner 12-24 11:51 item 1): after Thistlewood (was after Clovermead) */, name:"Pebble Beach", icon:"🏖️", blurb:"Where the fields run out into sand — rock pools, gulls and things in shells.", sequential:true,
@@ -28515,7 +28564,7 @@ const CONQUEST_MAPS = [
       { key:"19-5", kind:"elite", name:"Sky Scraper Sentinel", icon:"🦅", rules:{ashRain:true}, showcase:"woodpecker-finch" /* 2026-11-11 (SKIR1): its Auto showcase leader, pinned */, shieldOverride:59, leaders:["woodpecker-finch"], deck:{"woodpecker-finch":4,"marsh-gas-toad":2,"basalt-boar":3,"pinecone-sapper":4,"chilli-parrot":3,"obsidian-scorpion":3,"armadillo-guard":1} /* 2026-12-31 (BALROAD18): obsidian-scorpion -1, chilli-parrot -1, basalt-boar -1, marsh-gas-toad +2, armadillo-guard +1; 400 games, A 7300 / B 9100 41 -> 37 / 41.3 (target 37.3); deck (was {"woodpecker-finch":4,"obsidian-scorpion":4,"pinecone-sapper":4,"chilli-parrot":4,"basalt-boar":4}) */ /* 2026-12-31 (BALROAD17, its map solved together): target 37, 30 -> 41 (7300 / 9100) */ /* 2026-12-19 (REPRICE1219, FIELDFIX1-19-5: the Salamander Pyromancer is off Map 39's list since TESTDEBT4-B35, Fire Blast premieres on Map 40; decks only, leaders, first-clear cards (none), size 20, K14 and Rare-or-better share 4/20 kept, no card or skill new to the fight): salamander-pyromancer -1, obsidian-scorpion +1; 400 games, A 7300 39.5 -> 36.3, B 9100 41 -> 41.5 (target 37.3, band 29.3-45.3); tried: geode-scorpion 32.5, ember-revenant 35.5, malachite-golem 52 (A) */ /* 2026-12-17 (BALROAD15, Maps 38-40 decks re-picked from their new lists): cinder-hornet -1, pinecone-sapper -1 / chilli-parrot +1, salamander-pyromancer +1; leaders, first-clear cards, size kept, no skill new to the fight; 400 games, A 7300 69.5 -> 63, B 9100 72 -> 65 (target 37.3) */ /* 2026-12-17 (BALROAD11 round 2, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): horned-lizard -1, magma-titan -4, quillback-elder -3 / chilli-parrot +3, cinder-hornet +1, pinecone-sapper +4; shieldOverride 0 -> 59 (toward the rule, 59); 400 games, A 7300 85.3 -> 61.3, B 9100 83.3 -> 59 (target 37.3) */ /* 2026-12-04 (ROAD53, BAL2-1: "use our agreed philosophy and schedule"): the per-fight Enemy level 3.5 (ROAD50-52) dropped; the fight plays at its schedule level */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): finches keep the sky-scraper's watch; shows Delivery (finches), Venomous and Armor (scorpions); leader woodpecker-finch (was obsidian-scorpion); showcase woodpecker-finch (was granite-ox-golem) */ /* 2026-12-02 (BIOAUDIT1): fire-salamander off the map's list (biome swap), x4 -> obsidian-scorpion x3 + horned-lizard x1 */ /* 2026-12-01 (MAPORDER1-D): the boss unit obsidian-scorpion (19-6) leaves the map's earlier fights (owner 12-01 00:13), obsidian-scorpion x3 -> armadillo-guard x3 (the nearest same-cost card of the list) */ /* 2026-12-01 (MAPORDER1-D): glacier-yak, honey-badger-fury, smoke-raccoon off the map's CARDMAP1 list, the copies to the list's nearest card {"elderhorn-monarch":3,"fire-salamander":1,"basalt-boar":4,"armadillo-guard":1} (MAPORDER1-F re-tunes) */ /* 2026-11-18 (DATAFIX, rewards moved to cards new on their map): quillback-elder (cut, off the list again) out, the copies to the pool's nearest by stat score {"cinder-hornet":1,"fire-salamander":3} */ /* 2026-11-16 (BAL-LEGAL1, owner 11-15 23:00 "Apply them"): legal re-fit toward the road curve (passes the deck rules); docs/balance/legal1/ */ /* 2026-11-12 (SKIR3 fit): toward the road curve (target 60), 27.5% -> 35% at 200 games on the road seeds */ /* 2026-11-12 (SKIR3 fit): toward the road curve (target 60), 25.5% -> 29% at 200 games on the road seeds */ /* 2026-11-12 (SKIR3): chipmunk-hoarder (off the 11-12 list), cinder-hornet (off the 11-12 list), granite-ox-golem (off the 11-12 list) out, the copies to the pool's nearest by stat score {"honey-badger-fury":1,"quillback-elder":2,"elderhorn-monarch":1,"pinecone-sapper":4} */ /* 2026-11-11 (SKIR1 fit): toward the road curve (target 60), 42.5% -> 47.5% at 200 games on the road seeds */ /* 2026-11-11 (SKIR1 fit): toward the road curve (target 60), 21.5% -> 42.5% at 200 games on the road seeds; Shield override rule 29 -> 0 */ /* 2026-11-11 (SKIR1): rebuilt from the map's 2026-11-11 list, THEME5 plan: peak strategy BPRO (big), slightly down-tuned */ /* 2026-11-05 (BAL16): retuned toward the road curve from the fight's own list (the weak pass), 22.5% -> 40% at 40 tune games, target 60 */ /* 2026-11-05 (BAL16): off-list phoenix-fledgling x3, quill-volley x1 rebuilt from the fight's list */ /* 2026-11-03 (BAL13, BAL12-6 / RAR-1): echidna-quillshot over the fight's rarity cap (veryrare), copies to the list's nearest within it (tools/bal13/decks_2026_11_02.js overcap) */ /* 2026-11-02 (BAL10): road retune toward the road curve (round 1), swaps only, 47.5% -> 58% at 40-50 tune games, target 60 (tools/skirmish_pass.js curve --decks-only --keep-leaders --keep-first --keep-size --pool --distinct; checked by tools/bal9/road_fix_2026_11_02.js: list, K14) */ /* 2026-11-02 (BAL9, JJ24): cut cards scree-goat, porcupine-roller swapped for the list's nearest (Lumber, Wait, 2A+H) */ /* 2026-10-25 (PRO3, EN8-10 road check): deck retuned toward the road curve after EN8's stronger CPU, swaps only (size, leaders and first-clear cards kept), 37.5% -> 60% at 40 tune games, target 60 (tools/skirmish_pass.js curve --decks-only --keep-leaders --keep-first --keep-size --pool --distinct) */ /* 2026-10-24 (BAL3, BAL2-3): deck retuned toward the road curve, 74% -> 68% at 50 tune games, target 60 (tools/skirmish_pass.js curve --all --decks-only --keep-leaders --pool --distinct) */ /* 2026-10-24 (BAL3, BAL2-1 owner 12:02 "use our agreed philosophy and schedule"): LEAD's Enemy level 3.25 dropped, the level schedule decides */, flavor:"You'll hear it before you see it. That's the point.", revealDeck:"A", requires:["19-4"] },
       { key:"19-6", kind:"boss", name:"The Wild Yak King" /* 2026-12-02 (SKDESIGN1-1 a): was The Frost Yeti King */, icon:"👑", rules:{ashy:true}, leaders:["glacier-yak"], shieldOverride:78, deck:{"land-iguana":4,"glacier-yak":4,"pumice-beetle":4,"obsidian-scorpion":3,"ember-revenant":2,"deep-cave-troll":1} /* 2026-12-31 (BALROAD18b, carried cards one copy each, K14): caldera-snow-leopard -1, caustic-scorpion -2, glacier-yak +2, deep-cave-troll +1; 400 games, A 7300 15.8 -> 19.8, B 9100 18 -> 22 (target 20); deck (was {"obsidian-scorpion":3,"caldera-snow-leopard":1,"caustic-scorpion":2,"land-iguana":4,"glacier-yak":2,"pumice-beetle":4,"ember-revenant":2}) */ /* 2026-12-17 (BALROAD15, Maps 38-40 decks re-picked from their new lists): anvilwhisker-otter -3 / caustic-scorpion +1, ember-revenant +2; leaders, first-clear cards, size kept, no skill new to the fight; 400 games, A 7300 73.8 -> 71, B 9100 70.8 -> 68.3 (target 19.6); deck (was {"anvilwhisker-otter":3,"obsidian-scorpion":3,"caldera-snow-leopard":1,"caustic-scorpion":1,"land-iguana":4,"glacier-yak":2,"pumice-beetle":4}) */ /* 2026-12-17 (BALROAD11 round 5, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): quillback-elder -4 / pumice-beetle +4; 400 games, A 7300 25 -> 22.3, B 13100 29.5 -> 23 (target 19.6); deck (was {"anvilwhisker-otter":3,"quillback-elder":4,"obsidian-scorpion":3,"caldera-snow-leopard":1,"caustic-scorpion":1,"land-iguana":4,"glacier-yak":2}) */ /* 2026-12-17 (BALROAD11 round 2, Maps 21-40 road, new reference decks; no skill new to the fight, variety kept): deck kept; shieldOverride 51 -> 78 (toward the rule, 78); 400 games, A 7300 38.5 -> 25, B 9100 33.5 -> 27.3 (target 19.6); deck (was {"anvilwhisker-otter":3,"quillback-elder":4,"obsidian-scorpion":3,"caldera-snow-leopard":1,"caustic-scorpion":1,"land-iguana":4,"glacier-yak":2}) */ /* 2026-12-13 (CONSIST1): Wild Yak is first obtainable on Map 46: the Yak (obtainable from Map 32); deck (was {"yeti":2,"anvilwhisker-otter":3,"quillback-elder":4,"obsidian-scorpion":3,"caldera-snow-leopard":1,"caustic-scorpion":1,"land-iguana":4}); leader glacier-yak (was yeti); showcase glacier-yak (was yeti) */ /* 2026-12-04 (ROAD53): toward the road curve (target 29.3), 61 -> 33 at 100 games on seeds 251000; cinder-hornet -4, basalt-boar +4; elderhorn-monarch -1, caustic-scorpion +1; fresh seeds 48 -> 32 at 100 games; deck (was {"yeti":2,"anvilwhisker-otter":3,"quillback-elder":4,"cinder-hornet":4,"obsidian-scorpion":3,"elderhorn-monarch":1,"caldera-snow-leopard":1}) */ /* 2026-12-04 (ROAD53, BAL2-1: "use our agreed philosophy and schedule"): the per-fight Enemy level 8.5 (ROAD50-52) dropped; the fight plays at its schedule level */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): the wild yak king sweats in the heat; shows Daunt and Bulwark (the yak king), Crack, Armourer at Level 4 (the otter, its reward); deck (was {"cinder-hornet":4,"elderhorn-monarch":3,"grindstone-boar":4,"obsidian-scorpion":3,"woodpecker-finch":4}); leader yeti (was obsidian-scorpion) */ /* 2026-12-02 (NEWCARDS4): stalactite-golem off the map's list (biome swap), x4 -> woodpecker-finch x4; deck (was {"cinder-hornet":4,"elderhorn-monarch":3,"grindstone-boar":4,"obsidian-scorpion":3,"stalactite-golem":4}) */ /* 2026-12-01 (MAPORDER1-D): honey-badger-fury, magma-salamander off the map's CARDMAP1 list, the copies to the list's nearest card {"stalactite-golem":3,"elderhorn-monarch":2} (MAPORDER1-F re-tunes); deck (was {"cinder-hornet":4,"obsidian-scorpion":3,"grindstone-boar":4,"honey-badger-fury":4,"magma-salamander":1,"elderhorn-monarch":1,"stalactite-golem":1}) */ /* 2026-11-25 (ROADFIX4): a list swap after the Map reference deck's Ibex Rockcaller (CARDVET1b) and CARDVET1c's Grindstone Boar / Honey Badger Fury (Pounce) (leaders, first-clear cards, size kept; no Shield, Health or level change), 1 Armadillo Guard, 1 Pinecone Sapper -> 1 Elderhorn Monarch, 1 Stalactite Pill Bug, target 40: 5.3 -> 23.3 on seeds 9100, 5.8 -> 18 on seeds 5100 (400 games); docs/balance/roadfix4-2026-11-25.md */ /* 2026-11-22 (ROADSEED): 1 Dune Jackal -> Magma Salamander: 56.3% on fresh seeds 5100 vs target 40; 36.8% on the tune seeds */ /* 2026-11-18 (REFIT6): legal re-fit after the Map reference rebuild; target 40: 63.8 / 63.3 -> 53 / 48.5 at 400 games on seeds 51100 / 52100 (closes 12.8); docs/balance/refit6/ */ /* 2026-11-18 (DATAFIX): fewest-swap repair after the reward moves / the Coil's Map 5 SPECIAL line: out {"quillback-elder":1,"yeti":4}, in {"fire-salamander":4,"cinder-hornet":1}; deck (was {"horned-lizard":1,"obsidian-scorpion":3,"pinecone-sapper":4,"quillback-elder":1,"smoke-raccoon":4,"stalactite-golem":1,"yeti":4}) */ /* 2026-11-12 (SKIR3 fit): toward the road curve (target 40), 53.5% -> 43.5% at 200 games on the road seeds; deck (was {"dune-jackal":1,"horned-lizard":1,"obsidian-scorpion":3,"quillback-elder":4,"smoke-raccoon":4,"sulfur-cinder-moth":1,"yeti":4}) */ /* 2026-11-12 (SKIR3): refilled on the owner's 11-12 list (SKIR1's builder from its cards still listed: yeti); deck (was {"cinder-hornet":4,"cinder-stoker":4,"ember-wisp":3,"sulfur-vent-crab":4,"talus-pika":1,"yeti":2}) */ /* 2026-11-11 (SKIR1 fit): toward the road curve (target 40), 67% -> 40% at 200 games on the road seeds; deck (was {"basalt-boar":4,"cinder-hornet":2,"honey-badger-fury":3,"sulfur-vent-crab":4,"talus-pika":1,"yeti":4}) */ /* 2026-11-11 (SKIR1): rebuilt from the map's 2026-11-11 list, THEME5 plan: a blend of the list's cards (boss / ender; leader kept); deck (was {"cinder-stoker":5,"glacier-wolf-pack":4,"magma-titan":2,"obsidian-scorpion":1,"pumice-beetle":1,"sulfur-cinder-moth":1,"yeti":4}) */ /* 2026-11-10 (BAL40): retuned toward the road curve after BAL39 (target 40), 59% -> 45% at 200 games; deck (was {"cinder-stoker":5,"glacier-wolf-pack":3,"granite-ox-golem":1,"pit-glutton":1,"pumice-beetle":4,"sulfur-cinder-moth":1,"talus-pika":1,"yeti":2}) */ /* 2026-11-05 (BAL16): off-list quill-volley x2 rebuilt from the fight's list */ /* 2026-11-05 (CONTENT10): yeti-chieftain x1 -> granite-ox-golem x1 */ /* 2026-11-03 (DEC1, BAL12-6 a / BAL13-2 a): echidna-quillshot (Super Rare, over the fight's Very Rare cap; no longer its reward) x1 -> pit-glutton x1, the list's nearest within the cap, the boss's leader left out (tools/bal13/decks_2026_11_02.js swapOut, as 19-3..19-5) */ /* 2026-11-02 (BAL13, RAR-1 copy caps): echidna-quillshot -1 (its new rarity's copy cap), copies to the list's nearest (tools/bal13/decks_2026_11_02.js trim) */ /* 2026-11-02 (BAL9, JJ24): cut cards porcupine-roller, scree-goat swapped for the list's nearest (Lumber, Wait, 2A+H) */ /* 2026-10-25 (PRO3, EN8-10 road check): deck retuned toward the road curve after EN8's stronger CPU, swaps only (size, leaders and first-clear cards kept), 90% -> 62.5% at 40 tune games, target 40 (tools/skirmish_pass.js curve --decks-only --keep-leaders --keep-first --keep-size --pool --distinct) */, showcase:"glacier-yak" /* 2026-10-23 (LEAD): leader, BR and win rate kept */, flavor:"The summit belongs to whatever can survive the cold longest.", requires:["19-5"] },
       // 2026-12-01 (MAPORDER1-A): the owner's Ashen X (live __cfg:map-nodes:m3, 10-17), folded; appended last, where the game put the row's added fights
-      { key:"m3-c1", leaders:["basalt-boar"], showcase:"grindstone-boar", deck:{"caldera-snow-leopard":2,"grindstone-boar":4,"marsh-gas-toad":4,"geode-scorpion":3,"obsidian-scorpion":3,"ember-wisp":3} /* 2027-01-01 (BALROAD18b item 4), a bigger deck from its own list (ROADFIX8-1 a): grindstone-boar +3, marsh-gas-toad +1, pumice-beetle -2, ember-wisp +3; 400 games, seeds 5100 / 6200 51.5 / 46 -> 44.8 / 43.8 (target 32.5); deck (was {"caldera-snow-leopard":2,"grindstone-boar":1,"marsh-gas-toad":3,"geode-scorpion":3,"obsidian-scorpion":3,"pumice-beetle":2}) */ /* 2026-12-31 (BALROAD18b, carried cards one copy each, K14): grindstone-boar -2, armadillo-guard -1, marsh-gas-toad +3; 400 games, A 7300 48.5 -> 45.3, B 9100 51.3 -> 49 (target 33) */ /* 2026-12-31 (BALROAD18): grindstone-boar +1, basalt-boar -1, marsh-gas-toad -4, ember-wisp -2, obsidian-scorpion +3, armadillo-guard +1, pumice-beetle +2; 400 games, A 7300 / B 9100 50 -> 44 / 51.3 (target 32.5) */ /* 2026-12-24 (BAL1224, the road after RELEASE1224, round 1): grow 10 -> 14: grindstone-boar +1, geode-scorpion +2, caldera-snow-leopard +2, ember-wisp -1; 400 games, A 7300 54.5 -> 43.8, B 9100 52.5 -> 45.5 (target 32.5) */ /* 2026-12-24 (MAPRM2-ROAD, the road after MAPRM2, rounds 1-4, joint pick): grindstone-boar -2, obsidian-scorpion -2, pinecone-sapper -1, armadillo-guard -1, basalt-boar -2 / marsh-gas-toad +4, geode-scorpion +1, ember-wisp +3; 400 games, A 7300 72.3 -> 54.5, B 9100 75.5 -> 52.5 (target 32.5) */ /* 2026-12-04 (ROAD53): toward the road curve (target 46.7), 79 -> 43 at 100 games on seeds 251000; woodpecker-finch -3, basalt-boar +3; fresh seeds 61 -> 57 at 100 games */ /* 2026-12-04 (ROAD53, BAL2-1: "use our agreed philosophy and schedule"): the per-fight Enemy level 9.5 (ROAD50-52) dropped; the fight plays at its schedule level */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): boars and otters at the crossing; shows Crack 4 (the grindstone boar, its reward), Delivery; leader basalt-boar (was woodpecker-finch); showcase grindstone-boar (was none) */ /* 2026-12-02 (NEWCARDS4): stalactite-golem off the map's list (biome swap), x2 -> woodpecker-finch x2 */ /* 2026-12-01 (MAPORDER1-D): yeti, land-tiller, quill-volley, glacial-ape-king, porcupine-roller off the map's CARDMAP1 list, the copies to the list's nearest card {"elderhorn-monarch":4,"pinecone-sapper":4,"stalactite-golem":2} (MAPORDER1-F re-tunes) */, hqHp:32, icon:"⚔️", kind:"skirmish", name:"Ashen X", armour:0, flavor:"", requires:["19-2"] },
+      { key:"m3-c1", leaders:["basalt-boar"], showcase:"grindstone-boar", shieldOverride:78, deck:{"caldera-snow-leopard":2,"grindstone-boar":4,"marsh-gas-toad":4,"geode-scorpion":3,"obsidian-scorpion":3,"ember-wisp":3} /* 2027-01-01 (BALROAD18-10): Shield 20 -> 39 (rule 20, at most twice it on Maps 21-40, MAPRM2-ROAD-2), its deck being the strongest its list allows; 200 games, seeds 7300 / 9100 44 / 46 -> 39 / 41.5 (target 32.5) */ /* 2027-01-01 (BALROAD18b item 4), a bigger deck from its own list (ROADFIX8-1 a): grindstone-boar +3, marsh-gas-toad +1, pumice-beetle -2, ember-wisp +3; 400 games, seeds 5100 / 6200 51.5 / 46 -> 44.8 / 43.8 (target 32.5); deck (was {"caldera-snow-leopard":2,"grindstone-boar":1,"marsh-gas-toad":3,"geode-scorpion":3,"obsidian-scorpion":3,"pumice-beetle":2}) */ /* 2026-12-31 (BALROAD18b, carried cards one copy each, K14): grindstone-boar -2, armadillo-guard -1, marsh-gas-toad +3; 400 games, A 7300 48.5 -> 45.3, B 9100 51.3 -> 49 (target 33) */ /* 2026-12-31 (BALROAD18): grindstone-boar +1, basalt-boar -1, marsh-gas-toad -4, ember-wisp -2, obsidian-scorpion +3, armadillo-guard +1, pumice-beetle +2; 400 games, A 7300 / B 9100 50 -> 44 / 51.3 (target 32.5) */ /* 2026-12-24 (BAL1224, the road after RELEASE1224, round 1): grow 10 -> 14: grindstone-boar +1, geode-scorpion +2, caldera-snow-leopard +2, ember-wisp -1; 400 games, A 7300 54.5 -> 43.8, B 9100 52.5 -> 45.5 (target 32.5) */ /* 2026-12-24 (MAPRM2-ROAD, the road after MAPRM2, rounds 1-4, joint pick): grindstone-boar -2, obsidian-scorpion -2, pinecone-sapper -1, armadillo-guard -1, basalt-boar -2 / marsh-gas-toad +4, geode-scorpion +1, ember-wisp +3; 400 games, A 7300 72.3 -> 54.5, B 9100 75.5 -> 52.5 (target 32.5) */ /* 2026-12-04 (ROAD53): toward the road curve (target 46.7), 79 -> 43 at 100 games on seeds 251000; woodpecker-finch -3, basalt-boar +3; fresh seeds 61 -> 57 at 100 games */ /* 2026-12-04 (ROAD53, BAL2-1: "use our agreed philosophy and schedule"): the per-fight Enemy level 9.5 (ROAD50-52) dropped; the fight plays at its schedule level */ /* 2026-12-02 (SKDESIGN1, owner 12-02 20:27 flavour first): boars and otters at the crossing; shows Crack 4 (the grindstone boar, its reward), Delivery; leader basalt-boar (was woodpecker-finch); showcase grindstone-boar (was none) */ /* 2026-12-02 (NEWCARDS4): stalactite-golem off the map's list (biome swap), x2 -> woodpecker-finch x2 */ /* 2026-12-01 (MAPORDER1-D): yeti, land-tiller, quill-volley, glacial-ape-king, porcupine-roller off the map's CARDMAP1 list, the copies to the list's nearest card {"elderhorn-monarch":4,"pinecone-sapper":4,"stalactite-golem":2} (MAPORDER1-F re-tunes) */, hqHp:32, icon:"⚔️", kind:"skirmish", name:"Ashen X", armour:0, flavor:"", requires:["19-2"] },
     ]},
   { id:"m11", unlockAfter:"m3", name:"The Sundered Peak", icon:"🌋", blurb:"The mountain’s broken crown — apex predators, and no scouts left to send ahead of you.", sequential:true,
     nodes: [
@@ -43829,6 +43878,7 @@ function renderMyDeckPanels(){
   const badgeEl = document.getElementById('myDeckSizeBadge');
   if(badgeEl) badgeEl.innerHTML = deckSizeBadgeHTML(myDeckCounts);
   try{ refreshDeckHeroBanner(); }catch(e){}
+  ed2Mini();
   const compact = deckCardView === 'compact'; // 2026-11-08 (package UI35, owner 09:27 #3): the Compact view
   const listEl = document.getElementById('myDeckList'); listEl.classList.toggle('is-stacks', !compact); listEl.classList.toggle('ui35-cmp', compact);
   listEl.innerHTML = Object.keys(myDeckCounts).filter(id=> myDeckCounts[id]>0 && defs[id]).sort(cfSort).map(id=>{ const n = myDeckCounts[id];
@@ -51702,7 +51752,7 @@ function fallDeathVfx(el, ms){
         {rotationX:86, y:10, filter:'grayscale(.8) brightness(.75)', transformPerspective:560, transformOrigin:hinge, duration:fall, ease:'power2.in'})
       // the fade runs on the same clock, start to landing, but stays mostly solid until the last third so the topple reads
       .fromTo([t, oe].filter(Boolean), {opacity:1}, {opacity:0, duration:fall, ease:'power4.in'}, 0)
-      .add(()=>{ biomePuff(el); impactDust(el); try{ SoundKit.knockOut(); }catch(e){} }, fall*.94);
+      .add(()=>{ biomePuff(el); if(!vrLook('fell', el, {ground: vrGround()})) impactDust(el); try{ SoundKit.knockOut(); }catch(e){} }, fall*.94);
   }
   return true;
 }
@@ -51755,14 +51805,14 @@ function leafPuff(el, glyphsIn){
   const glyphs = glyphsIn || ['🍂','🍃','🍂','·','·','🍁'];
   // 2026-10-25 (package FIX3, F3): the twelve leaves go in first and are read once together (fix3GsapPrime), then moved; each used to
   // force its own style pass between the last one's write and its own read
-  const ps = []; for(let i = 0; i < 12; i++){ const p = document.createElement('span'); p.className = 'leaf-puff'; p.textContent = glyphs[i % glyphs.length]; p.setAttribute('aria-hidden','true'); p.style.opacity = '1'; document.body.appendChild(p); ps.push(fxShown(p)); } // PERF5: opacity inline, so GSAP's set reads it there
+  const ps = []; for(let i = 0; i < 7; i++){ const p = document.createElement('span'); p.className = 'leaf-puff'; p.textContent = glyphs[i % glyphs.length]; p.setAttribute('aria-hidden','true'); p.style.opacity = '1'; document.body.appendChild(p); ps.push(fxShown(p)); } // PERF5: opacity inline, so GSAP's set reads it there
   fix3GsapPrime(ps);
-  for(let i = 0; i < 12; i++){
+  for(let i = 0; i < 7; i++){ // 2027-01-01 (VFXRUN1): seven, down and gone in 0.55 s (twelve hung over the row for 1.3 s, through the next blow)
     const p = ps[i];
     const x = r.left + r.width*(0.2 + Math.random()*0.6), y = r.top + r.height*(0.55 + Math.random()*0.35);
     gsap.set(p, {x, y, opacity:1, scale:.6 + Math.random()*.5, rotation:Math.random()*360});
-    gsap.to(p, {x:`+=${(Math.random()*2 - 1)*60}`, y:`-=${20 + Math.random()*40}`, rotation:`+=${Math.random()*240 - 120}`, duration:.5 + Math.random()*.3, ease:'power2.out'});
-    gsap.to(p, {y:`+=${30 + Math.random()*30}`, opacity:0, duration:.6, delay:.45 + Math.random()*.2, ease:'power1.in', onComplete:()=> p.remove()});
+    gsap.to(p, {x:`+=${(Math.random()*2 - 1)*60}`, y:`-=${20 + Math.random()*40}`, rotation:`+=${Math.random()*240 - 120}`, duration:.24 + Math.random()*.06, ease:'power2.out'});
+    gsap.to(p, {y:`+=${26 + Math.random()*20}`, opacity:0, duration:.25, delay:.24 + Math.random()*.06, ease:'power1.in', onComplete:()=> p.remove()});
   }
 }
 function bleedOutVfx(el, ms, tone){
@@ -52055,7 +52105,6 @@ function deathVfx(uid){
   // redirecting to a Guardian at 0 Health (redirectToGuardian checks hp > 0), so only the look outlived it.
   try{ if(el.querySelector('.guard-plates')){ if(window.UnitFX && UnitFX.guardBreak && fxAtLeast('low') && !el.classList.contains('guard-down') /* FX9 #5: no plates shown, none to break */){ UnitFX.guardBreak(el, {speed:(matchState && matchState.speedMult) || 1}); SoundKit.clang(); } else el.querySelector('.guard-plates').classList.add('is-broken'); } }catch(e){}
   try{ p3Farewell(el); }catch(e){} // 2026-12-02 (package PERSONAL3): the side's farewell look, beside whatever death plays
-  try{ vfx7Death(el); }catch(e){} // 2026-12-07 (package VFX1207): a ground ring and rising motes
   { const fxd = {uid, style:deathStyleFor(uid), handled:false}; fxHook('deathLook', el, fxd); if(fxd.handled) return; } // 2026-10-15: a death per cause (FX.C.hooks.deathLook)
   const skull = document.createElement('div');
   skull.className = 'death-skull';
@@ -56924,8 +56973,9 @@ CHIP_FALLBACK_SKILLS.push('spawner', 'banner', 'warcry', 'shieldwall', 'corpsefe
 // it), its Shell and its Durian thorns, though the unit still had them. The backfilled snapshots now carry them, as the round's own
 // snapshot does.
 function replayGuardSnap(c){ c = c || {}; return {shield:c.shield||0, tempHp:c.tempHp||0, shellUntil:c.shellUntil, shellArmor:c.shellArmor||0, thornsBonus:c.thornsBonus||0, smoke:c.smoke||0, exposed:c.exposed||0}; }
-function sk3Snap(c){ const o = {}; if(c) ['silenced', 'stymied', 'exhaust', 'petrifyLeft', 'grounded', 'stench'].forEach(k=>{ if(c[k] > 0) o[k] = c[k]; }); return o; }
+function sk3Snap(c){ const o = {}; if(c) ['silenced', 'stymied', 'exhaust', 'petrifyLeft', 'grounded', 'stench', 'curse' /* ZONES2 */].forEach(k=>{ if(c[k] > 0) o[k] = c[k]; }); return o; }
 function sk3StatusBadges(c, badges){
+  if(c.curse > 0) badges.push(`<span class="abadge zn-curse" style="color:#6d28d9" title="${escapeAttr(TX('ui.zones2-curse') + ' ' + c.curse + ': ' + TX('ui.zones2-curse-tip', {n: c.curse}))}">${ZONE_LOOK.curse.icon}${c.curse}</span>`); // ZONES2 (2027-01-01)
   if(c.silenced > 0) badges.push(`<span class="abadge sk3-silenced" title="${escapeAttr(TX('ui.sk3-tip-silenced', {n: c.silenced}))}">🚫${c.silenced}</span>`);
   if(c.stymied > 0) badges.push(`<span class="abadge sk3-stymied" title="${escapeAttr(TX('ui.sk3-tip-stymied', {n: c.stymied}))}">⏸️${c.stymied}</span>`);
   if(c.exhaust > 0) badges.push(`<span class="abadge sk3-exhaust" title="${escapeAttr(TX('ui.sk3-tip-exhaust', {n: c.exhaust}))}">😫${c.exhaust}</span>`);
@@ -57526,6 +57576,9 @@ function pushNeighborCards(el, opts){
 function playLandingImpact(uid){
   try{ window.snapGuardWake && window.snapGuardWake(); }catch(e){}
   const el = boardCardEl(uid); if(!el) return;
+  // 2027-01-01 (VFXRUN1): a landing weighs what the unit weighs (vrWeight): the squash, the neighbours' shove, the dust, a cracked ground and a short stop from 15 Health on. The same time for all.
+  const rcL = matchState && matchState.replayCards && matchState.replayCards[uid] || currentCardByUid(uid) || currentCardByUid(+uid) /* a flight passes the uid as text */, hpL = rcL ? Math.max(rcL.hp || 0, rcL.maxHp || 0) : 0, w = vrWeight(hpL); // a card just played carries no maxHp yet
+  el.style.setProperty('--lx', [1.06, 1.12, 1.18, 1.25][w]); el.style.setProperty('--ly', [.93, .84, .76, .68][w]);
   el.classList.add('landing-impact');
   // 2026-09-17, per explicit request ("remove the fight explosion effect on SUMMON, it's out
   // of place — that kind of effect should trigger when a card GETS HIT instead"): the 💥 burst
@@ -57533,9 +57586,11 @@ function playLandingImpact(uid){
   // home) is gone; the squash-thud + neighbor shove — the actual "landed with impact" feel —
   // stay exactly as they were.
   setTimeout(()=>{ el.classList.remove('landing-impact'); settleRestPose(el); /* ANIM1 (note 13) */ }, 300);
-  pushNeighborCards(el, {distance:8, durationMs:220});
+  pushNeighborCards(el, {distance: [4, 7, 12, 18][w], durationMs:220});
   waterRippleAt(el);
-  try{ const rc = matchState && matchState.replayCards && matchState.replayCards[uid]; vfx7Land(el, (rc && rc.maxHp) || 0); }catch(e){} // 2026-12-07 (package VFX1207): dust under the landing
+  if(w > 1 && !cd1Calm()) hitStop(w > 2 ? 90 : 45);
+  if(hpL > 20) battlefieldShake(shakeStrengthForArrival(hpL)); // as it lands (bigBlowShake shook as the card was let go)
+  try{ vfx7Land(el, hpL, vrLook('land', el, {w, ground: vrGround()})); }catch(e){} // 2026-12-07 (package VFX1207): dust under the landing
   try{ p3Landed(el); }catch(e){} // 2026-12-02 (package PERSONAL3): a skin's rim pulse, the side's arrival look
 }
 // 2026-09-21 ("The spawning of a card should look sexier"): a quick golden ring pulse + a couple
@@ -57712,8 +57767,10 @@ function matchPlayRows(m){ if(!m) return 'any'; if(m.raidFull) return 'own'; ret
 function playRowsNoteText(v){ return v === 'any' ? TX('ui.play-rows-any-note') : TX('ui.play-rows-own-note'); }
 function playRowsSelectHTML(id, v){ v = PLAY_ROWS.includes(v) ? v : PLAY_ROWS_DEFAULT;
   return `<select id="${escapeAttr(id)}"><option value="own"${v === 'own' ? ' selected' : ''}>${escapeHtml(TX('ui.play-rows-own'))}</option><option value="any"${v === 'any' ? ' selected' : ''}>${escapeHtml(TX('ui.play-rows-any'))}</option></select>`; }
+function vrWeight(hp){ return hp > 20 ? 3 : hp > 14 ? 2 : hp > 5 ? 1 : 0; } // VFXRUN1: 0 a gnat, 3 a golem
+function vrGround(){ try{ const k = ShaderM.MAP_KIND[matchState.conquestNode.mapId]; return k === 5 ? 'snow' : k === 1 || k === 6 ? 'water' : 'dust'; }catch(e){ return 'dust'; } }
 function playHandSummonGlow(uid){
-  const el = boardCardEl(uid); if(!el) return;
+  const el = boardCardEl(uid); if(!el || el.querySelector(':scope > .fxv-film')) return; // VFXRUN1: the landing's own sparks stand for this soft gold glow (every card wore the same, over its art); it stays where they are not drawn
   const ring = document.createElement('div');
   ring.className = 'fx-burst summon-glow-ring';
   el.appendChild(ring);
@@ -57760,11 +57817,12 @@ function playHandSummonGlow(uid){
 // apart at a glance during a fight.
 const ELEMENTAL_BURST_GLYPH = {cold:'❄', heat:'🔥', acid:'🧪', poison:'☠', decay:'🦠', shock:'⚡'}; // + shock (2026-10-16)
 // 2026-10-22 (package GD2, owner GD-4: "Fencer: 🤺"): a Fencing unit's plain hit bursts as 🤺 instead of 💥 (attDefId, from the hit event).
-function hitExplosionVfx(uid, dmgType, attDefId){
+function hitExplosionVfx(uid, dmgType, attDefId, drawn){
   const el = boardCardEl(uid); if(!el) return;
   const burst = document.createElement('div');
   const elemGlyph = ELEMENTAL_BURST_GLYPH[dmgType];
   let fencer = false; try{ const ad = attDefId && getCardDefs()[attDefId]; fencer = !!(ad && ad.effects && ad.effects.fencing); }catch(e){}
+  if(drawn && !fencer) return;
   burst.className = 'fx-burst hit-burst' + (elemGlyph ? ` fx-burst-elemental fx-burst-${dmgType}` : '');
   burst.textContent = elemGlyph || (fencer ? '🤺' : '💥');
   // Kept away from the very edges (25%-75%) so the burst always reads as landing ON the card.
@@ -57781,7 +57839,7 @@ function hitExplosionVfx(uid, dmgType, attDefId){
 // it's a "the ground just shook" event, not a per-card one.
 function playEarthquake(tier){
   const el = document.querySelector('.battlefield');
-  if(!el) return;
+  if(!el || !vrShakeFree(tier >= 4 ? .8 : .5, 480)) return;
   el.classList.remove('earthquake', 'earthquake-big'); void el.offsetWidth; // restart if one is already mid-shake
   el.classList.add('earthquake'); if(tier >= 4) el.classList.add('earthquake-big');
   setTimeout(()=> el.classList.remove('earthquake', 'earthquake-big'), 500);
@@ -57843,8 +57901,10 @@ function flashHqDamage(el){
 // Castle hit size by damage (2026-10-10, user: "<5 uses the small effect, <10 medium, <20 large, 20+ very large"):
 // shake, flash, burst and the battlefield rumble all scale with the tier.
 function hqHitTier(dmg){ const d = Number(dmg)||0; return d < 5 ? 1 : d < 10 ? 2 : d < 20 ? 3 : 4; }
-function hqHitBigVfx(el, dmg){
+function hqHitBigVfx(el, dmg, ev, fells){
   if(!el) return;
+  // 2027-01-01 (VFXRUN1): the contact's star on the bramble's own tile (its emoji burst only where that is not drawn); the blow that fells it cracks its picture, and it stays cracked until it sinks
+  const hk = pl2BrambleTile(el).offsetWidth/24 || 3, drawn = vrLook('contact', el, {dmg: Math.max(4, dmg || 0), type: ev && ev.dmgType, crit: ev && ev.crit, kill: !!fells, stop: 80, up: true, px: Math.max(1.5, hk), y: '40%'}); if(fells) vrLook('shatter', el);
   const tier = hqHitTier(dmg), amp = [0, 5, 9, 14, 20][tier], sc = [1, 1.02, 1.035, 1.05, 1.07][tier];
   if(hasGsap()){
     gsap.killTweensOf(el, 'x,scale');
@@ -57862,11 +57922,11 @@ function hqHitBigVfx(el, dmg){
   el.classList.remove('hq-hit-flash-big', 'hq-hit-flash-small'); void el.offsetWidth;
   el.classList.add(flash);
   setTimeout(()=> el.classList.remove(flash), 560);
-  const burst = document.createElement('div');
-  burst.className = 'fx-burst hit-burst hq-hit-burst hq-burst-t' + tier;
-  burst.textContent = '💥';
-  el.appendChild(burst);
-  setTimeout(()=> burst.remove(), 560);
+  if(!drawn){ const burst = document.createElement('div');
+    burst.className = 'fx-burst hit-burst hq-hit-burst hq-burst-t' + tier;
+    burst.textContent = '💥';
+    el.appendChild(burst);
+    setTimeout(()=> burst.remove(), 560); }
   pl2BrambleHitFx(el, tier); // PL2 (2026-10-25, 21:54): an impact flash and chips off the bramble
   if(tier >= 3) playEarthquake(tier);
 }
@@ -58544,7 +58604,7 @@ function animateAttacker(attUid, isMine, opts){
   if(attUid==null) return;
   const el = boardCardEl(attUid);
   if(!el) return;
-  const {windup, strike} = animMs();
+  const {windup, strike, impactPad} = animMs();
   // Bugfix (2026-09-17, Cause G — the root cause of a residual teleport a live diagnostic still
   // caught even after Causes A-F above were all fixed, landing an ordinary EXISTING Flip target
   // hundreds of px away from its true position at the exact instant Flip.from()'s onComplete
@@ -58627,9 +58687,11 @@ function animateAttacker(attUid, isMine, opts){
         return;
       }
       tl
-        .to(tile, {y:dir*9, x:leanX*0.35, rotation:rot*0.4, scale:.95, duration:windup/1000, ease:'power2.in'})
-        .to(tile, {y:dir*-15, x:leanX, rotation:rot, scale:opts.toCastle?1.1:1.06, duration:(strike*0.55)/1000, ease:'back.out(3)'})
-        .to(tile, {y:0, x:0, rotation:0, scale:1, duration:(strike*0.45)/1000, ease:'power2.out', clearProps:'transform'});
+        // 2027-01-01 (VFXRUN1): coil and hold, then drive up to the target's edge (opts.reach, board px) and be there on the very frame the blow lands (windup + impactPad, the hit's own
+        // clock); the stop holds it there. Same total time. (It rose 15 px, never touched, and was on its way home when the number came.)
+        .to(tile, {y:dir*11, x:leanX*-0.25, rotation:rot*-0.3, scale:.94, duration:windup/1000, ease:'power3.out'})
+        .to(tile, {y:dir*-(opts.reach || 20), x:leanX, rotation:rot, scale:opts.toCastle?1.1:1.06, duration:(impactPad*.92)/1000, ease:'power3.in'})
+        .to(tile, {y:0, x:0, rotation:0, scale:1, duration:Math.max(.08, (strike - impactPad*.92)/1000), ease:'power2.inOut', clearProps:'transform'});
     }
   } else {
     // CSS-classlist fallback (no GSAP loaded) — same reasoning as above: drive the INNER
@@ -59036,9 +59098,9 @@ function impactSquash(el, dmg){
   const bf = document.getElementById('battlefieldEl'); const r = el.getBoundingClientRect(), b = bf ? bf.getBoundingClientRect() : null;
   const away = b ? ((r.top + r.height/2) < (b.top + b.height/2) ? -1 : 1) : 1;
   const k = Math.min(1, 0.45 + (dmg||1)/10);
-  gsap.timeline()
-    .to(tile, {scaleX:1 + 0.07*k, scaleY:1 - 0.09*k, y:away*6*k, duration:0.06, ease:'power2.out'})
-    .to(tile, {scaleX:1, scaleY:1, y:0, duration:0.38, ease:'elastic.out(1, 0.45)', clearProps:'transform'});
+  gsap.timeline() // 2027-01-01 (VFXRUN1): the hurt pose is there at once, stands through the hit-stop, then springs back (it was tweened in, so the stop froze it before it showed)
+    .set(tile, {scaleX:1 + 0.09*k, scaleY:1 - 0.11*k, y:away*7*k})
+    .to(tile, {scaleX:1, scaleY:1, y:0, duration:0.4, ease:'elastic.out(1, 0.45)', clearProps:'transform'});
 }
 function reducedMotion(){ return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
 // Hit-stop: every tween slows to a near-freeze for a few frames on the heaviest blows, so the hit
@@ -59227,13 +59289,14 @@ function dnMarkSound(el, key){
 // A damage number's text for a stamp or a log (no element): '💥🪄14🦴' (DN2; 💥 since GD)
 function dnText(dmg, type, mods, crit, blocked){ const p = dmgFloatParts(dmg, type, crit, mods, blocked); return p.text.replace(' ', '') + (p.post || ''); }
 try{ window.dnText = dnText; window.dnFloat = dnFloat; window.dnMarkOf = (mods, dmg)=> dnModKey(mods, false, dmg); }catch(e){} // for FX.F's raid stamps
-function flashDmg(uid, dmg, blocked, dmgType, crit, mods, attDefId, slam){ // + attDefId (GD2): a Fencer's 🤺 burst; + slam (CD1): 1 or 'kill', a bigger pop
+function flashDmg(uid, dmg, blocked, dmgType, crit, mods, attDefId, slam, drawn){ // drawn (VFXRUN1): the contact's star stands there: no emoji burst on top (a Fencer keeps his)
+  // + attDefId (GD2): a Fencer's 🤺 burst; + slam (CD1): 1 or 'kill', a bigger pop
   const el = boardCardEl(uid);
   if(!el) return;
   recoilEl(el, blocked ? 0.6 : crit ? 1.5 : 0.8 + Math.min(0.6, (dmg||1)/10));
   // 2026-10-22 (package DN): one format for every hit (was '🛡 0', '👊🔥 -12', '🔥 -5', '-5'); the colours stay with the same classes.
   dnFloat(el, dmg, {type: dmgType, crit, mods, blocked, fit: true, slam}); // DN2: through dnFloat (the elemental crit's look)
-  hitExplosionVfx(uid, dmgType, attDefId);
+  hitExplosionVfx(uid, dmgType, attDefId, drawn);
   try{ const c = currentCardByUid(uid), d = c && getCardDefs()[c.defId]; if(d && d.effects && d.effects.flying && !blocked){ featherBurst(el); SoundKit.featherFlutter(); } }catch(e){}
 }
 // 2026-11-02 (package UI14, owner JJ3: "Cull ('1 bonus water damage to Wet enemies') and similar bonus-damage skills show a second hit effect (a
@@ -59882,7 +59945,7 @@ function battlefieldShake(t){
   const lv = fxLevel(); if(lv === 'low' || lv === 'none') return false;
   const now = performance.now(); if(now - lastBigShakeAt < 150) return false;
   const bf = document.querySelector('.battlefield') || document.getElementById('battlefieldEl'); if(!bf) return false;
-  lastBigShakeAt = now;
+  if(!vrShakeFree(Math.min(1, t), 250 + 350*Math.min(1, t))) return false; lastBigShakeAt = now;
   const k = lv === 'med' ? 0.6 : 1; // 2026-11-06 (package UI23 #17): Medium shakes softer, Low not at all, High in full
   const amp = (1 + 9*Math.min(1, t))*k, rot = (0.15 + 0.85*Math.min(1, t))*k, dur = 0.25 + 0.35*Math.min(1, t);
   const n = Math.max(5, Math.round(dur / 0.045)), kf = [];
@@ -59896,8 +59959,8 @@ function bigBlowShake(ev){
   if(ev.type==='hit' || ev.type==='hitHQ') return; // 2026-12-14 (package CD1): a blow shakes the field as it lands (cd1Kick, hqHitBigVfx's earthquake), not as its wind-up starts
   let hp = 0;
   const defs = getCardDefs();
-  if(ev.type==='play' && !ev.reserve){ const rc = matchState && matchState.replayCards && matchState.replayCards[ev.uid]; hp = (rc && rc.maxHp) || ((defs[ev.defId]||{}).health) || 0; }
-  else if(ev.type==='spawn'){ hp = (defs[ev.defId]||{}).health || 0; }
+  if(ev.type==='spawn'){ // 2027-01-01 (VFXRUN1): a played card shakes the field as it lands (playLandingImpact)
+ hp = (defs[ev.defId]||{}).health || 0; }
   else if(ev.type==='hatch'){ hp = ev.hp || ((defs[ev.defId]||{}).health) || 0; }
   if(hp > 20) battlefieldShake(shakeStrengthForArrival(hp));
 }
@@ -60487,7 +60550,8 @@ const EQ_KIND_NAME = {ice:()=> TX('ui.eq-kind-ice'), lava:()=> TX('ui.eq-kind-la
 const EQ_FLOOR_RULE = {ice:f=> TX('ui.eq-floor-ice'), lava:f=> TX('ui.eq-floor-lava', {n:f.n}), poison:f=> TX('ui.eq-floor-poison', {n:f.n}), gas:f=> TX('ui.eq-floor-gas', {n:f.n}), rubble:f=> TX('ui.eq-floor-rubble'),
   trap:f=> TX('ui.eq-floor-trap', {n:f.n}), scorch:f=> TX('ui.eq-floor-scorch', {n:f.n}), deepWater:f=> TX('ui.eq-floor-deep-water', {n:f.n}), mud:f=> TX('ui.eq-floor-mud', {n:f.n}), highGround:f=> TX('ui.eq-floor-high-ground', {n:f.n}),
   spores:f=> TX('ui.eq-floor-spores'), camouflage:f=> TX('ui.eq-floor-camouflage'), stage:f=> TX('ui.eq-floor-stage')};
-const EQ_FLOOR_TIP = {}; Object.keys(EQ_FLOOR_RULE).forEach(k=>{ EQ_FLOOR_TIP[k] = f=> EQ_FLOOR_RULE[k](f) + (f.once ? '' : ' · ' + (f.rounds == null ? TX('ui.tiles1-all-fight') : TX('ui.tiles1-left', {r:f.rounds}))); });
+Object.keys(ZONE_LOOK).forEach(k=>{ EQ_FLOOR_ICON[k] = ZONE_LOOK[k].icon; EQ_KIND_NAME[k] = ()=> TX('ui.zones1-kind-' + ZONE_TX(k)); EQ_FLOOR_RULE[k] = f=> EQ_KIND_NAME[k]() + ': ' + zoneRule(k, f.n); }); // ZONES1 / ZONES2 (2027-01-01)
+const EQ_FLOOR_TIP = {}; Object.keys(EQ_FLOOR_RULE).forEach(k=>{ EQ_FLOOR_TIP[k] = f=> EQ_FLOOR_RULE[k](f) + (f.once ? (ZONE_LOOK[k] ? ' · ' + TX('ui.zones2-once') : '') : ' · ' + (f.rounds == null ? TX('ui.tiles1-all-fight') : TX('ui.tiles1-left', {r:f.rounds}))); });
 function tiles1Hidden(by){ const m = matchState; return by != null && !!m && by !== viewerHandPid(m); } // a hidden tile (Ambush Lines): only the side that laid it sees it
 const EQ_HZ_TEXT = {ice:h=> TX('ui.eq-hz-ice', {r:h.rounds}), lava:h=> TX('ui.eq-hz-lava', {r:h.rounds, n:h.n}), poison:h=> TX('ui.eq-hz-poison', {r:h.rounds, n:h.n}),
   gas:h=> TX('ui.eq-hz-gas', {r:h.rounds, n:h.n}), rubble:h=> TX('ui.eq-hz-rubble', {r:h.rounds})};
@@ -60497,11 +60561,23 @@ function eqLiveUnit(m, uid){ if(!m || uid == null) return null; for(const pid of
 function eqGrantText(grant){ return grant ? Object.entries(grant).map(([k, v])=>{ const rs = eqResistText(k, v); if(rs) return rs; const pd = PASSIVE_DEFS.find(p=> p.key === k); return (pd ? pd.label : k) + valSuffix(v); }).join(', ') : ''; }
 // 2026-10-23 (package FX4): a granted Resist list ({resist:['heat']}, Lava Waders) reads "Fire Resistance", not "resist heat"
 function eqResistText(k, v){ if(k !== 'resist' || !Array.isArray(v)) return ''; return v.map(t=> t === 'heat' || t === 'fire' ? TX('ui.fx4-fire-resistance') : TX('ui.fx4-resist-x', {x: t})).join(', '); }
+// ZONES2 (2027-01-01): a tile on its slot: its icon, a + or - for the unit there (so colour is never alone), and its life on the rim: dashed = once, a number =
+// rounds left, a solid rim = the whole fight. The tip says it in words (hover; a tap on touch, zonePeek).
+function zoneTileHTML(f){
+  const z = ZONE_LOOK[f.kind], tip = (EQ_FLOOR_TIP[f.kind] || EQ_FLOOR_TIP.rubble)(f), sg = z ? (z.good === 1 ? '+' : z.good === 0 ? '' : '−') : '';
+  return `<span class="eq-floor eq-floor-${f.kind}${z ? ' zn' : ''} zn-${f.once ? 'once' : f.rounds == null ? 'fight' : 'rounds'}"${z ? ` style="--zn:${z.c}"` : ''} role="img" aria-label="${escapeAttr(tip)}" title="${escapeAttr(tip)}">${sg ? `<i class="zn-sign" aria-hidden="true">${sg}</i>` : ''}${z ? `<span class="zn-ico">${z.icon}</span>` : EQ_FLOOR_ICON[f.kind] || '⚠️'}${f.rounds != null ? `<small>${f.rounds}</small>` : ''}</span>`; }
+let zonePeekEl = null;
+function zonePeekOff(){ if(zonePeekEl){ zonePeekEl.remove(); zonePeekEl = null; } }
+function zonePeek(tile){ zonePeekOff(); const r = tile.getBoundingClientRect(), p = zonePeekEl = document.createElement('div'); p.className = 'u3-chip-peek zn-peek'; p.setAttribute('role', 'tooltip'); p.textContent = tile.getAttribute('aria-label') || ''; document.body.appendChild(p);
+  const w = p.offsetWidth, h = p.offsetHeight; p.style.left = Math.max(w / 2 + 8, Math.min(innerWidth - w / 2 - 8, r.left + r.width / 2)) + 'px'; p.style.top = (r.top - h - 8 > 8 ? r.top - h - 8 : r.bottom + 8) + 'px'; setTimeout(()=>{ if(zonePeekEl === p) zonePeekOff(); }, 4000); }
+if(typeof document !== 'undefined') document.addEventListener('click', e=>{ const t = e.target && e.target.closest && e.target.closest('.eq-floor'); if(!t){ zonePeekOff(); return; }
+  if(document.body.classList.contains('bw-holding') || document.body.classList.contains('eq-hz-holding')) return; // a card in the hand: the tap is for the slot
+  e.preventDefault(); e.stopImmediatePropagation(); zonePeek(t); }, true);
 function eqSlotMarks(pid, sl, c){
   const m = matchState; if(!m || !m.engine || !m.engine.floorAt) return '';
   const defs = getCardDefs(), pl = m.players[pid]; let out = '';
   const f = m.engine.floorAt(pid, sl);
-  if(f && !f.once && !(f.hidden && tiles1Hidden(f.by))) out += `<span class="eq-floor eq-floor-${f.kind}" title="${escapeAttr((EQ_FLOOR_TIP[f.kind] || EQ_FLOOR_TIP.rubble)(f))}">${EQ_FLOOR_ICON[f.kind] || '⚠️'}${f.rounds != null ? `<small>${f.rounds}</small>` : ''}</span>` + cd1TileHTML(f.kind); // TILES1-CORE: a trap draws its own pip (w2HazardMark); a field's tile has no count. CD1: its living look
+  if(f && !(f.once && (f.kind === 'trap' || f.kind === 'scorch')) && !(f.hidden && tiles1Hidden(f.by))) out += zoneTileHTML(f) + cd1TileHTML(f.kind); // TILES1-CORE: a trap draws its own pip (w2HazardMark); a field's tile has no count. CD1: its living look
   const lone = m.engine.loneEquipAt ? m.engine.loneEquipAt(pl, sl) : null;
   if(lone){ const d = defs[lone.defId] || {}, mx = eq2DurMax(lone.defId), du = lone.dur != null ? lone.dur : mx; out += `<span class="eq-lone" title="${escapeAttr(TX('ui.eq-lone-tip', {name: d.name || lone.defId}) + ' ' + TX('ui.eq2-dur', {n: du, max: mx}))}">${d.icon || '⚒️'}${eq2PipsHTML(du, mx)}</span>`; } // + its durability (EQ2, 2026-10-24)
   if(c) out += eq2MarksHTML(pid, c); // 2026-10-24 (package EQ2): the carried piece with its durability pips, the Health bar, the Parasite (was the piece alone, read off the live unit)
@@ -60520,8 +60596,11 @@ function eqLogText(ev, nm){
     case 'equipReady': return {cls:'gold', text: TX('ui.eq-log-equip-ready', {unit: nm(ev.defId), item: nm(ev.equipDefId), a: ev.attack, h: ev.health})};
     case 'equipLaid': return {cls:'', text: TX('ui.eq-log-laid', {side: sideLabel(ev.side), item: nm(ev.equipDefId)})};
     case 'equipDrop': return {cls:'', text: TX('ui.eq-log-drop', {item: nm(ev.equipDefId), unit: nm(ev.fromDefId)})};
-    case 'floorSet': return ev.hidden && tiles1Hidden(ev.side === 'B' ? 2 : 1) ? {cls:'', text:''} : {cls:'', text: ev.rounds == null ? TX('ui.tiles1-log-set-all', {icon: EQ_FLOOR_ICON[ev.kind] || '⚠️', side: sideLabel(ev.side), kind: (EQ_KIND_NAME[ev.kind] || EQ_KIND_NAME.rubble)()}) : TX('ui.eq-log-floor-set', {icon: EQ_FLOOR_ICON[ev.kind] || '⚠️', side: sideLabel(ev.side), kind: (EQ_KIND_NAME[ev.kind] || EQ_KIND_NAME.rubble)(), r: ev.rounds})};
+    case 'floorSet': return ev.hidden && tiles1Hidden(ev.side === 'B' ? 2 : 1) ? {cls:'', text:''} : ev.once ? {cls:'', text: `${EQ_FLOOR_ICON[ev.kind] || '⚠️'} ${sideLabel(ev.side)}: ${EQ_KIND_NAME[ev.kind]()} 1×`} /* ZONES1: a one-time tile */ : {cls:'', text: ev.rounds == null ? TX('ui.tiles1-log-set-all', {icon: EQ_FLOOR_ICON[ev.kind] || '⚠️', side: sideLabel(ev.side), kind: (EQ_KIND_NAME[ev.kind] || EQ_KIND_NAME.rubble)()}) : TX('ui.eq-log-floor-set', {icon: EQ_FLOOR_ICON[ev.kind] || '⚠️', side: sideLabel(ev.side), kind: (EQ_KIND_NAME[ev.kind] || EQ_KIND_NAME.rubble)(), r: ev.rounds})};
+    case 'teleport': return {cls:'', text: `🌀 ${EQ_KIND_NAME.teleport()}: ${ev.moves.map(x=> nm(x.defId)).join(' ⇄ ')}`}; // ZONES1 (2027-01-01)
+    case 'curseBurst': return {cls:'', text: `🔮 ${nm(ev.defId)}: ${ev.hits.map(x=> `${nm(x.defId)} −${dnLogNum(x.dmg, x)}`).join(', ')}`};
     case 'floorTick': { const icon = EQ_FLOOR_ICON[ev.kind] || '⚠️', unit = nm(ev.defId), kind = (EQ_KIND_NAME[ev.kind] || EQ_KIND_NAME.rubble)();
+      if(ev.heal || ev.off || ev.curse || (ev.status && ev.status !== 'wet' && ev.status !== 'confused')) return {cls: ev.heal ? 'heal' : '', text: `${icon} ${kind}: ${unit}${ev.heal ? ' +' + ev.heal : ev.curse ? ' ' + ev.total : ''}`}; // ZONES1
       if(ev.action === 'status') return {cls:'', text: ev.status === 'wet' ? TX('ui.tiles1-log-wet', {icon, unit, kind}) : TX('ui.tiles1-log-confused', {icon, unit, kind})}; // TILES1-CORE: Deep Water's Wet, the spores' Confused
       if(ev.action === 'wait') return {cls:'', text: TX('ui.tiles1-log-wait', {icon, unit, kind, n: ev.wait})}; // TILES1-CORE: Mud
       return ev.dmg != null ? {cls:'', text: TX('ui.eq-log-tick-dmg', {icon, unit, n: ev.dmg, kind})} : {cls:'poison', text: TX('ui.eq-log-tick-poison', {icon, unit, n: ev.poison || ev.bleed || 0, kind})}; }
@@ -60530,15 +60609,34 @@ function eqLogText(ev, nm){
   }
   return null;
 }
+// ZONES2 (2027-01-01): every moment of a zone goes through here, so its look and sound have one place to live: ZONE_FX['<moment>'] for all kinds,
+// ZONE_FX['<kind>.<moment>'] for one (it wins). Moments: lay, act, end (ev.why: spent, disarm, replaced, wind, none = its time was up), swap (Teleport), burst
+// (a cursed death), pay (Bounty). fn(el, ev): el = the unit, else the slot. Plain floats until the effects package fills it.
+const ZONE_FX = {
+  act: (el, ev)=> floatText(el, `${EQ_FLOOR_ICON[ev.kind]}${ev.heal ? ' +' + ev.heal : ev.curse ? ' ' + ev.total : ''}`, ev.heal || ev.off ? 'heal' : 'debuff'),
+  end: (el, ev)=>{ if(ev.why === 'disarm') floatText(el, SKILL_ICON.defuse, 'buff'); },
+  swap: el=> floatText(el, ZONE_LOOK.teleport.icon, 'buff'),
+  burst: (el, ev)=> dnFloat(el, ev.dmg, {type:'curse', mods:ev.mods})};
+function zoneFx(moment, kind, el, ev){ const fn = ZONE_FX[kind + '.' + moment] || ZONE_FX[moment]; if(fn && el) try{ fn(el, ev); }catch(e){} }
+const ZONE_ST_FIELD = {wet:'water', confused:'confused', webbed:'webbed', stun:'stunned', stench:'stench'};
+// the replay's copy of the unit follows what the tile did to it (its chips are drawn from that copy)
+function zoneReplay(ev){ const c = currentCardByUid(ev.uid); if(!c) return;
+  if(ev.off) ev.off.forEach(k=>{ c[k] = 0; }); if(ev.curse) c.curse = ev.total; if(ev.bleed) c.bleed = Math.max(c.bleed || 0, ev.bleed);
+  const f = ZONE_ST_FIELD[ev.status]; if(f) c[f] = Math.max(Number(c[f]) || 0, ev.n || 1); try{ updateCardStatusDisplay(ev.uid); updateCardHpDisplay(ev.uid); }catch(e){} }
 function eqVfx(ev){
+  if(ev.type === 'floorTick' && (ev.off || ev.curse || ev.bleed || ev.status)) zoneReplay(ev);
   if(ev.type === 'equipReady'){ const el = boardCardEl(ev.uid); if(el) floatText(el, `⚒️ +${ev.attack}/+${ev.health}`, 'buff'); }
   else if(ev.type === 'floorTick' && ev.dmg > 0){ const el = boardCardEl(ev.uid); if(el) dnFloat(el, ev.dmg, {type: ev.dmgType, mods: ev.mods}); } /* DN2 */
+  else if(ev.type === 'floorTick' && ZONE_LOOK[ev.kind] && !ev.dmg && !ev.poison) zoneFx('act', ev.kind, boardCardEl(ev.uid), ev);
+  else if(ev.type === 'teleport') ev.moves.forEach(x=> zoneFx('swap', 'teleport', boardCardEl(x.uid), ev));
+  else if(ev.type === 'curseBurst') ev.hits.forEach(x=> zoneFx('burst', 'curse', boardCardEl(x.uid), x));
   else if(ev.type === 'floorTick' && ev.poison > 0){ const el = boardCardEl(ev.uid); if(el) floatText(el, `${EQ_FLOOR_ICON[ev.kind] || ''} ☠${ev.poison}`, 'poison'); }
   else if(ev.type === 'floorSlide'){ const el = boardCardEl(ev.uid); if(el) floatText(el, '⛸️', 'buff'); }
   // TILES1-CORE (2026-12-13): a tile's status or Wait on its unit, a tile laid (its icon pops on the slot), a tile blown away (a gust puff)
   else if(ev.type === 'floorTick' && (ev.action === 'status' || ev.action === 'wait')){ const el = boardCardEl(ev.uid); if(el) floatText(el, `${EQ_FLOOR_ICON[ev.kind] || ''} ${ev.status === 'wet' ? '💧' : ev.status === 'confused' ? '😵‍💫' : '⏳+' + (ev.wait || 1)}`, 'debuff');
     if(el && ev.kind === 'mud' && ev.action === 'wait'){ cd1MudSplat(el); try{ SoundKit.at(el, ()=> SoundKit.mudSplat()); }catch(e){} } } // 2026-12-14 (package CD1): Mud splats as the unit wades in
-  else if(ev.type === 'floorSet' && !(ev.hidden && tiles1Hidden(ev.side === 'B' ? 2 : 1))){ const el = w2CellEl(ev.pid, ev.slot) || boardCardEl((tiles1UnitAt(ev.pid, ev.slot) || {}).uid); if(el && fxAtLeast('low')) floatText(el, EQ_FLOOR_ICON[ev.kind] || '⚠️', 'buff'); }
+  else if(ev.type === 'floorSet' && !(ev.hidden && tiles1Hidden(ev.side === 'B' ? 2 : 1))){ const el = w2CellEl(ev.pid, ev.slot) || boardCardEl((tiles1UnitAt(ev.pid, ev.slot) || {}).uid); if(el && fxAtLeast('low')) floatText(el, EQ_FLOOR_ICON[ev.kind] || '⚠️', 'buff'); zoneFx('lay', ev.kind, el, ev); try{ if(!coachSeen.has('zone-' + ev.kind)) markCoachSeen('zone-' + ev.kind); }catch(e){} } // + the Codex's Zones chapter knows it now (ZONES2)
+  else if(ev.type === 'floorEnd' && ZONE_LOOK[ev.kind] && ev.why !== 'wind') zoneFx('end', ev.kind, w2CellEl(ev.pid, ev.slot) || boardCardEl((tiles1UnitAt(ev.pid, ev.slot) || {}).uid), ev);
   else if(ev.type === 'floorEnd' && ev.why === 'wind'){ const el = w2CellEl(ev.pid, ev.slot) || boardCardEl((tiles1UnitAt(ev.pid, ev.slot) || {}).uid); if(el && fxAtLeast('low')) floatText(el, '🌬️', 'buff'); try{ SoundKit.swipeTone(); }catch(e){} }
 }
 function tiles1UnitAt(pid, slot){ const m = matchState, pl = m && m.players && m.players[pid]; if(!pl || !pl.row) return null; return [...pl.row.left, ...pl.row.center, ...pl.row.right].find(c=> c && !c.gap && c.hp > 0 && c.slot === slot) || null; }
@@ -60582,12 +60680,22 @@ document.addEventListener('click', e=>{ const t = e.target && e.target.closest &
   .board-card .eq-floor-spores{top:6%; height:auto; background:radial-gradient(ellipse at 50% 60%, rgba(200,150,230,.45), rgba(170,120,210,.12) 70%, transparent); align-items:flex-start; padding-top:3px;}
   .eq-floor-camouflage{background:linear-gradient(180deg, rgba(90,160,80,.12), rgba(55,120,50,.65));}
   .eq-floor-stage{background:linear-gradient(180deg, rgba(230,170,80,.12), rgba(170,60,50,.65));}
+  .board-card .eq-floor.zn{background:linear-gradient(180deg, transparent, var(--zn)); border:2px solid transparent;}
+  .board-card .eq-floor.zn-once{border:2px dashed #fff8e6;}
+  .board-card .eq-floor.zn-fight{border:2px solid #ffe9a8;}
+  .board-card .zn-sign{font-style:normal; font-weight:900; font-size:14px; line-height:1; color:#fff; text-shadow:0 0 2px #000, 0 1px 2px #000;}
+  .board-card .zn-ico{font-size:15px; line-height:1; padding:1px 3px; border-radius:6px; background:rgba(20,14,8,.82);} /* the sign reads on any colour */
+  .board-card .eq-floor::after{content:''; position:absolute; inset:-9px;} /* a finger's room */
   .board-card .eq-lone{position:absolute; left:50%; bottom:30%; transform:translateX(-50%); font-size:20px; visibility:visible; z-index:2; filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));}
   .board-card .eq-under{position:absolute; left:50%; bottom:-9px; transform:translateX(-50%); font-size:13px; line-height:16px; padding:0 4px; border-radius:8px; background:rgba(45,32,20,.88); border:1px solid rgba(255,214,140,.6); visibility:visible; z-index:4;}
   .board-card .eq-under.is-equipping{animation:eqEquip 0.9s ease-in-out infinite alternate;}
   @keyframes eqEquip{from{opacity:.45;} to{opacity:1;}}
   @media (prefers-reduced-motion: reduce){ .board-card .eq-under.is-equipping{animation:none;} }
   .board-card[data-uid] > .eq-floor{left:-5px; right:auto; top:auto; bottom:-9px; height:auto; padding:2px 5px; z-index:5; border:1px solid rgba(255,255,255,.35); align-items:center;}
+  .board-card[data-uid] > .eq-floor.zn{background:var(--zn); border-width:2px; bottom:-19px; padding:1px 3px;} /* under the frame: the Attack stays readable */
+  @media (max-width: 560px){ .board-card[data-uid] > .eq-floor.zn{bottom:-16px; gap:1px;} .board-card[data-uid] > .eq-floor.zn .zn-ico{font-size:12px; padding:0 2px;} .board-card[data-uid] > .eq-floor.zn .zn-sign{font-size:12px;} }
+  .board-card[data-uid] > .eq-floor.zn-once{border-color:#fff8e6;} .board-card[data-uid] > .eq-floor.zn-rounds{border-color:rgba(255,255,255,.35);} .board-card[data-uid] > .eq-floor.zn-fight{border-color:#ffe9a8;}
+  .zn-peek{white-space:normal; max-width:min(280px, calc(100vw - 16px)); text-align:center;}
   .board-card.slot-target:has(> .eq-floor, > .eq-lone){opacity:1;}
   body:not(.bw-holding) .board-card.slot-target:has(> .eq-floor, > .eq-lone){border-color:transparent; background:none;}
   body:not(.bw-holding) .board-card.slot-target:has(> .eq-floor, > .eq-lone) .slot-target-plus{opacity:0;}
@@ -61213,6 +61321,7 @@ function sk2LogText(ev, nm){
     if(ev.kind === 'steal') return {cls:'gold', text:TX('ui.log-crown-steal', {name: who, from})};
     if(ev.kind === 'fade') return {cls:'gold', text:TX('ui.log-crown-fade', {n: ev.gold || 0})};
     return null; }
+  if(ev.type === 'gold' && ev.why === 'bounty') return {cls:'gold', text:`🪙 ${EQ_KIND_NAME.bounty()}: ${nm(ev.fromDefId)} → ${sideLabel(ev.side)} +${ev.amount} 🪙`}; // ZONES1 (2027-01-01)
   if(ev.type === 'gold') return ev.why === 'tribute' ? {cls:'gold', text:TX('ui.log-tribute', {name: nm(ev.defId), n: ev.amount})} : ev.defId ? {cls:'gold', text:TX('ui.log-econ-gold', {name: nm(ev.defId), n: ev.amount})} : null; // + Prospecting, Delivery {Gold} (ECONSK1)
   if(ev.type === 'statusFx' && ev.kind === 'sk2Berry') return {cls:'', text:TX('ui.sk2-log-berry', {name: nm(ev.attDefId), total: ev.total})};
   if(ev.type === 'statusFx' && ev.kind === 'sk2BerryEat') return {cls:'', text:''};
@@ -61440,6 +61549,7 @@ function devilPayLogText(ev, nm){
   const who = mode ? (ev.side === 'A' ? "Player 1's" : "Player 2's") : yours;
   if(ev.type === 'penance') return {cls:'', text:`⛧ Penance: ${nm(ev.defId)} is paid for with ${who} bramble (−${ev.dmg}${ev.dmg < ev.amount ? ` of ${ev.amount}: a bramble never pays below 1` : ''}).`};
   if(ev.type === 'bloodTithe') return {cls:'', text: ev.castle ? `⛧ Blood Tithe: no ally to pay for ${nm(ev.defId)}, so ${who} bramble pays (−${ev.dmg}).` : `⛧ Blood Tithe: ${nm(ev.targetDefId)} pays for ${nm(ev.defId)} in blood (−${ev.dmg}).`};
+  if(ev.type === 'injury') return {cls:'', text: TX('ui.injury1-log', {unit: nm(ev.defId), n: ev.dmg})}; // INJURY1 (2027-01-01)
   if(ev.type === 'ambush') return {cls:'', text:`👀 ${nm(ev.defId)} ambushes ${nm(ev.targetDefId)} as it ${ev.moved ? 'moves in' : 'arrives'} (${ev.amount}).`}; // + moved in (2026-10-17)
   // 2026-10-16 (skills 2): Amore, Fire on hit and its Burn 1 Lumber, On Pitch.
   if(ev.type === 'amore') return {cls:'heal', text:`💕 ${nm(ev.defId)} and ${nm(ev.mateDefId)} fall in love: +0/+${ev.hp} and Regenerate ${ev.regen} each.`};
@@ -61485,8 +61595,9 @@ function ambushEcho(cardEl){
 }
 function devilPayVfx(ev){
   if(ev && matchState && ['amore', 'amoreBroken', 'lumberBurn', 'fireHit'].includes(ev.type)) return skills2Vfx(ev); // 2026-10-16 (skills 2)
-  if(!ev || !matchState || (ev.type !== 'penance' && ev.type !== 'bloodTithe' && ev.type !== 'ambush')) return;
+  if(!ev || !matchState || (ev.type !== 'penance' && ev.type !== 'bloodTithe' && ev.type !== 'ambush' && ev.type !== 'injury')) return;
   const snd = k=>{ try{ SoundKit[k] && SoundKit[k](); }catch(e){} };
+  if(ev.type === 'injury'){ w2Later(520, ()=>{ const el = boardCardEl(ev.uid); if(!el) return; snd('thud'); try{ dnFloat(el, ev.dmg, {}); updateCardHpDisplay(ev.uid); }catch(e){} }); return; } // INJURY1 (2027-01-01)
   if(ev.type === 'ambush') return; // its look is the strike (the 'hit' with ambush:true): the lunge, the stab tone and "🗡 Ambush!"
   // After a play the board is re-rendered: look the castle or the ally up a moment later (w2Later), with what it paid.
   w2Later(ev.type === 'bloodTithe' && !ev.castle ? 520 : 480, ()=>{
@@ -62293,45 +62404,21 @@ function vfx1207Round(ev){
   run.forEach((id, i)=> fx1206Later(()=>{ if(matchState !== m || !vfx7Draws()) return; const bf = document.getElementById('battlefieldEl'), r = bf && bf.getBoundingClientRect(); if(r && r.width) vfx7Burst(id, r, {level:fxLevel(), speed:sp, salt:ev.round | 0}); }, 250 + i*350/sp));
 }
 // ---- the core loop's juice (2026-12-07): a hit's size, a card landing, a death, the castle and the end sign. Decorative, so Medium and High only; the numbers, flashes and sounds stay as they were.
-const VFX7_HIT_C = {physical:'#ffe6b8', fire:'#ff9a4a', heat:'#ff9a4a', water:'#8fd0ff', ice:'#cfeeff', cold:'#cfeeff', poison:'#9be36d', lightning:'#fff08a', electric:'#fff08a', dark:'#b98cff', holy:'#fff2b0', earth:'#c8aa80'};
-const vfx7HitAt = {a:[]};
 function vfx7Speed(){ return Math.max(1, (matchState && matchState.speedMult) || 1); }
-// a blow's size shows on the target: 4+ a ring, 8+ (or any castle blow) a bigger ring and sparks (High), a crit a gold double ring and more sparks. Light hits stay as they were.
 // reads batched: every look of one tick measures its target first, then draws (a read after a write is a forced layout, and a volley is six hits at once)
 const vfx7Q = {a:[]};
 function vfx7Later(el, draw){ vfx7Q.a.push([el, draw]); if(vfx7Q.a.length > 1) return;
   Promise.resolve().then(()=>{ const q = vfx7Q.a.splice(0), rs = q.map(([e])=>{ const t = (e.querySelector && e.querySelector('.card-tile')) || e; return t.getBoundingClientRect(); });
     q.forEach(([e, d], k)=>{ if(rs[k].width) try{ d(rs[k]); }catch(err){} }); }); }
-function vfx7Hit(el, dmg, o){
-  o = o || {}; if(!el || o.blocked || !(dmg > 0) || !vfx7Draws()) return 0;
-  const tier = o.crit ? 3 : (o.hq || dmg >= 8) ? 2 : dmg >= 4 ? 1 : 0; if(!tier) return 0;
-  const now = performance.now(); const hq = vfx7HitAt.a; while(hq.length && now - hq[0] > 400) hq.shift(); if(hq.length >= 6) return 0; hq.push(now); // a splash that hits six units draws six at most
-  const rays = tier >= 2 && fxAtLeast('high');
-  vfx7Later(el, r=>{ const c = VFX7_HIT_C[o.type] || VFX7_HIT_C.physical, x = r.left + r.width/2, y = r.top + r.height/2, sp = vfx7Speed(), S = v=> `scale(${v})`, big = [0, 2.1, 3, 3.8][tier];
-    fx1206Node('fx1206-ring', x, y, [{transform:S(.4), opacity:0}, {transform:S(.9), opacity:1, offset:.2}, {transform:S(big), opacity:0}], 340/sp, 0).style.setProperty('--c', c);
-    if(o.crit) fx1206Node('fx1206-ring', x, y, [{transform:S(.3), opacity:0}, {transform:S(.8), opacity:1, offset:.2}, {transform:S(big*1.3), opacity:0}], 420/sp, 70/sp).style.setProperty('--c', '#ffd36a');
-    if(rays){ const R = v=> `scale(${v}) rotate(`; // one ray burst, two for a crit: a single node each (no spark per piece)
-      for(let i = 0; i < (tier === 3 ? 2 : 1); i++) fx1206Node('vfx7-rays', x, y, [{transform:R(.4) + (i*15) + 'deg)', opacity:0}, {transform:R(1) + (i*15 + 10) + 'deg)', opacity:1, offset:.3}, {transform:R(Math.max(1.6, r.width/34)) + (i*15 + 25) + 'deg)', opacity:0}], 320/sp, i*40/sp, '', 'ease-out').style.setProperty('--c', o.crit ? '#ffe28a' : c); } });
-  return tier;
-}
 // a card landing: a flat dust ring under it (bigger for a big card) and, at High, two chips of dust thrown out
-function vfx7Land(el, hp){
+function vfx7Land(el, hp, drawn){ // drawn (VFXRUN1): FX.V.land's dust lies there already
   if(!el || !vfx7Draws()) return 0;
-  vfx7Later(el, r=>{ const x = r.left + r.width/2, y = r.bottom - r.height*.06, sp = vfx7Speed(), big = hp > 15 ? 3.4 : 2.4, S = v=> `scale(${v}, ${(v*.32).toFixed(2)})`;
+  if(!drawn) vfx7Later(el, r=>{ const x = r.left + r.width/2, y = r.bottom - r.height*.06, sp = vfx7Speed(), big = hp > 15 ? 3.4 : 2.4, S = v=> `scale(${v}, ${(v*.32).toFixed(2)})`;
     fx1206Node('fx1206-ring', x, y, [{transform:S(.4), opacity:0}, {transform:S(.9), opacity:.9, offset:.2}, {transform:S(big), opacity:0}], 380/sp, 60/sp).style.setProperty('--c', '#e6d6b4');
     if(fxAtLeast('high')) for(let i = 0; i < 2; i++){ const dx = (i ? 1 : -1)*r.width*.45;
       fx1206Node('vfx7-dust', x, y, [{transform:'translate(0,0) scale(.5)', opacity:0}, {transform:`translate(${(dx*.5).toFixed(1)}px, -6px) scale(1)`, opacity:.9, offset:.3}, {transform:`translate(${dx.toFixed(1)}px, -2px) scale(1.3)`, opacity:0}], 420/sp, 60/sp, '', 'ease-out'); } });
   try{ if(((vfxcDef(el.getAttribute('data-defid')) || {}).effects || {}).mountainClimber) vfxdScree(el); }catch(e){} // 2026-12-07 (package VFXD, prop-16): a Mountain Climber's landing kicks up scree
   return 1;
-}
-// a death: a pale dust ring on the ground and motes of light rising off the spot (three at High, one at Medium), beside whatever death look plays
-function vfx7Death(el){
-  if(!el || !vfx7Draws()) return 0; const n = fxAtLeast('high') ? 3 : 1;
-  vfx7Later(el, r=>{ const x = r.left + r.width/2, y = r.top + r.height/2, sp = vfx7Speed(), S = v=> `scale(${v}, ${(v*.32).toFixed(2)})`;
-    fx1206Node('fx1206-ring', x, r.bottom - r.height*.06, [{transform:S(.4), opacity:0}, {transform:S(.9), opacity:.8, offset:.2}, {transform:S(2.6), opacity:0}], 420/sp, 0).style.setProperty('--c', '#cbb89a');
-    for(let i = 0; i < n; i++){ const dx = (i - (n - 1)/2)*r.width*.22, up = r.height*(.5 + (i%3)*.15);
-      fx1206Node('vfx7-mote', x + dx, y + r.height*.2, [{transform:'translateY(0) scale(.5)', opacity:0}, {transform:`translateY(${(-up*.4).toFixed(0)}px) scale(1)`, opacity:.9, offset:.3}, {transform:`translateY(${(-up).toFixed(0)}px) scale(.4)`, opacity:0}], (700 + i*80)/sp, i*40/sp, '', 'ease-out'); } });
-  return n;
 }
 // Feeble (prop-19): the attacker whose blow lands at half sags a little (its tile dips and flattens on its own `translate` / `scale`, GSAP keeps `transform`) and a pale feather drifts down;
 // a reduction the player must see, so the sag shows at Low too (not in reduced motion; the number's 🪶 mark and the sound stay)
@@ -62352,38 +62439,48 @@ function vfx7End(kind, battlefield, tiles){
 // CD1_HIT:BEGIN
 // 2026-12-14 (package CD1, owner 12-13 23:36 "fun and HUGE to players"): a big blow lands with weight. Looks only: the engine, the CPU and the replay's order never read any of it.
 // A unit hit of 6+ (or a kill): a 60-90 ms hit-stop, a white impact frame on the target, the field kicks toward the blow (scaled to the damage), the number slams in bigger (floatText o.slam).
-// The castle blow that fells a bramble: a 90 ms freeze, then 600 ms at half speed (GSAP and the running Web Animations) under a vignette, letterbox bars and a slight push-in; the end sign waits (cd1FinaleHold).
+// The castle blow that fells a bramble: a 240 ms freeze, then 450 ms at half speed (GSAP and the running Web Animations) under a vignette, letterbox bars and a slight push-in; the end sign waits (cd1FinaleHold).
 // No hit-stop or slow motion in reduced motion, Effects style Minimal or above 1x; the flash, the kick and the vignette at Effects Medium+ (vfx7Draws).
-const CD1_SLAM_DMG = 6, CD1_SLOW = {rate:0.5, ms:600, stop:90, push:1.035};
+const CD1_SLAM_DMG = 6, CD1_SLOW = {rate:0.5, ms:450, stop:240, push:1.035}; // 2027-01-01 (VFXRUN1): a longer stop (90 -> 240), the same 690 ms in all
 function cd1Calm(){ return !hasGsap() || reducedMotion() || fxStyle() === 'minimal' || ((matchState && matchState.speedMult) || 1) > 1; }
 // a kill: the replay's copy of the target before this blow (its hp is lowered later in the same impact)
 function cd1Kill(ev){ const rc = ev && ev.type === 'hit' && matchState && matchState.replayCards && matchState.replayCards[ev.targetUid]; return !!(rc && rc.hp > 0 && (ev.dmg || 0) > 0 && rc.hp - ev.dmg <= 0); }
 function cd1IsSlam(ev, kill){ const d = (ev && ev.dmg) || 0; return !!(ev && ev.type === 'hit' && !ev.armorBlocked && d > 0 && (d >= CD1_SLAM_DMG || kill)); }
-// 6 -> 60 ms, 10 -> 76, 13+ -> 88-90; a kill +15
-function cd1StopMs(dmg, kill){ return Math.min(90, 60 + Math.max(0, (dmg || 0) - CD1_SLAM_DMG)*4 + (kill ? 15 : 0)); }
-// 1 when the blow is a slam (the caller then skips the plain 8+ hit-stop)
+// 2027-01-01 (VFXRUN1, docs/knowledge/combat-juice.md): every blow stops, as long as it is strong: 1-3 -> 50 ms (3 frames), 4-7 -> 80, 8 -> 110, 9 -> 118 ... 13+ -> 150; a kill +15. (It was 60-90 from 6 damage on, nothing below.)
+function cd1StopMs(dmg, kill){ const d = dmg || 0; return (d >= 8 ? Math.min(150, 110 + (d - 8)*8) : d >= 4 ? 80 : 50) + (kill ? 15 : 0); }
+// VFXRUN1: one of FX.V's section 18 looks, or 0 (Effects None, reduced motion, a hidden tab, the late file not in yet): the caller then keeps the plain look
+function vrLook(k, el, o){ try{ const V = window.FX && FX.V; return el && V && V[k] && !document.hidden && fxAtLeast('low') && !reducedMotion() ? V[k](el, Object.assign({level: fxLevel(), speed: vfx7Speed()}, o)) : 0; }catch(e){ return 0; } }
+// 1 when the blow is a slam: a bigger number and the field's kick (the stop and the flash are every blow's: vrBlow)
 function cd1Slam(ev, el, kill){
   if(!el || !cd1IsSlam(ev, kill)) return 0;
-  if(!cd1Calm()) hitStop(cd1StopMs(ev.dmg, kill));
-  if(vfx7Draws()){ cd1Flash(el, kill); cd1Kick(el, ev.dmg, kill); }
+  if(vfx7Draws()) cd1Kick(el, ev.dmg, kill);
   return 1;
 }
-// the impact frame: the target's tile goes white for two frames, then fades (one WAAPI opacity, no filter)
-function cd1Flash(el, kill){
+// VFXRUN1: a blow meets a unit. In one call, so in one frame: the stop, the flash on the art, the contact's star (its own shape for each kind of damage) and, by the caller, sound and number. 1 when the star is drawn
+function vrBlow(ev, el, kill){
+  if(!el || ev.type !== 'hit') return 0; const blocked = !!ev.armorBlocked || !(ev.dmg > 0), stop = cd1StopMs(blocked ? 1 : ev.dmg, kill), calm = cd1Calm(), up = !!(el.closest && el.closest('#rowEnemy, [data-row="enemy"]'));
+  if(!calm) hitStop(stop); if(!blocked && vfx7Draws()) cd1Flash(el, kill, ev.dmgType, ev.dmg);
+  if(!blocked && !calm && ev.dmg >= 8 && fxAtLeast('high')) try{ pushNeighborCards(el, {distance: 5, durationMs: 200}); }catch(e){} // the neighbours feel a heavy one
+  return vrLook('contact', el, {dmg: ev.dmg, type: ev.dmgType, crit: ev.crit && !ev.ambush, kill, blocked, up, stop: calm ? 0 : stop});
+}
+// the impact frame: the target's art (never its numbers) takes the blow's colour for two frames (one WAAPI opacity, no filter)
+const VR_FLASH = {heat:'#ffd98a', cold:'#dff4ff', water:'#d3ecff', shock:'#fff9b8', poison:'#dcffae', acid:'#f2ffb0', decay:'#e0c9a6', magic:'#efd6ff'};
+function cd1Flash(el, kill, type, dmg){ // the picture stays readable under a light blow, a kill whites it out
   const t = (el.querySelector && el.querySelector('.card-tile')) || el; if(!t || !t.animate) return 0;
-  const f = document.createElement('span'); f.className = 'cd1-flash'; f.setAttribute('aria-hidden', 'true'); t.appendChild(f);
-  const o = kill ? .95 : .85, a = f.animate([{opacity:o}, {opacity:o, offset:.3}, {opacity:0}], {duration: kill ? 150 : 110, easing:'ease-out'});
+  const f = document.createElement('span'); f.className = 'cd1-flash'; f.setAttribute('aria-hidden', 'true'); if(VR_FLASH[type]) f.style.backgroundColor = VR_FLASH[type]; (t.querySelector(':scope > .ico') || t).appendChild(f);
+  const o = kill ? .95 : dmg >= 8 ? .8 : dmg >= 4 ? .65 : .5, a = f.animate([{opacity:o}, {opacity:o, offset:.55}, {opacity:0}], {duration: 60});
   a.onfinish = a.oncancel = ()=> f.remove(); setTimeout(()=> f.remove(), 1000);
   return 1;
 }
-// the field kicks toward the blow (a hit on the enemy row pushes it up, on yours down) and settles; a WAAPI `translate` (the compositor's), never twice within 150 ms.
+// the field kicks against the blow (VFXRUN1, Vlambeer: a hit on the enemy row pushes it down, on yours up; it was the other way round) and settles; a WAAPI `translate` (the compositor's), never twice within 150 ms.
 // 6 -> 2.4 px, 15 -> 3.8 px, then shakeStrengthForHit's 16-100 curve on top (owner 10-14: "gradual more and more, till 100"), 10 px at most; Medium 60%
-const cd1KickAt = {t:0};
+const cd1KickAt = {t:0, s:0};
+// 2027-01-01 (VFXRUN1): one shake at a time. s: its strength 0-1, ms: how long; false while an equal or stronger one still runs (the kick, the arrival's shake and the bramble's earthquake ask here)
+function vrShakeFree(s, ms){ const now = performance.now(); if(now < cd1KickAt.t && s <= cd1KickAt.s) return false; cd1KickAt.t = now + ms; cd1KickAt.s = s; return true; }
 function cd1Kick(el, dmg, kill){
   const bf = document.querySelector('.battlefield'); if(!bf || !bf.animate) return 0;
-  const now = performance.now(); if(now - cd1KickAt.t < 150) return 0; cd1KickAt.t = now;
-  const d = Math.max(0, dmg || 0), big = shakeStrengthForHit(d), k = fxAtLeast('high') ? 1 : .6, up = el.closest && el.closest('#rowEnemy, [data-row="enemy"]') ? -1 : 1;
-  const a = Math.min(10, 1.5 + .15*Math.min(d, 15) + 7.5*big + (kill ? 1 : 0))*k, sx = (Math.random() < .5 ? -1 : 1)*a*.35, P = (x, y)=> `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+  const d = Math.max(0, dmg || 0), big = shakeStrengthForHit(d), k = fxAtLeast('high') ? 1 : .6, up = el.closest && el.closest('#rowEnemy, [data-row="enemy"]') ? 1 : -1;
+  const a = Math.min(10, 1.5 + .15*Math.min(d, 15) + 7.5*big + (kill ? 1 : 0))*k, sx = (Math.random() < .5 ? -1 : 1)*a*.35, P = (x, y)=> `${x.toFixed(1)}px ${y.toFixed(1)}px`; if(!vrShakeFree(a/10, 180 + 8*Math.min(d, 15) + 250*big)) return 0;
   bf.animate([{translate:'0px 0px'}, {translate:P(sx, up*a), offset:.18}, {translate:P(-sx*.6, -up*a*.55), offset:.42}, {translate:P(sx*.3, up*a*.25), offset:.68}, {translate:'0px 0px'}],
     {duration: 180 + 8*Math.min(d, 15) + 250*big, easing:'ease-out', composite:'add'});
   return 1;
@@ -62412,10 +62509,10 @@ function cd1Finale(ev){
 // the slow motion's frame: the screen's edge darkens, two letterbox bars slide in, and the board pushes in a little inside its frame (#battlefieldInner, about its own top-centre origin;
 // held to the bottom when your own castle falls), then all of it eases back. Returns its own animations (never slowed)
 function cd1Vignette(ms, side){
-  const v = document.createElement('div'); v.className = 'cd1-vignette'; v.setAttribute('aria-hidden', 'true'); v.innerHTML = '<i class="cd1-bar"></i><i class="cd1-bar is-low"></i>'; document.body.appendChild(v);
+  const v = document.createElement('div'); v.className = 'cd1-vignette'; v.setAttribute('aria-hidden', 'true'); v.innerHTML = side === 'A' ? '<i class="cd1-bar"></i>' : '<i class="cd1-bar is-low"></i>'; document.body.appendChild(v); // 2027-01-01 (VFXRUN1): one bar, on the far side: the other lay over the very bramble that falls
   const T = ms + 250, hold = (a, b)=> [a, Object.assign({}, b, {offset:.2}), Object.assign({}, b, {offset:.72}), a];
   const out = [v.animate([{opacity:0}, {opacity:1, offset:.15}, {opacity:1, offset:.7}, {opacity:0}], {duration:T, easing:'ease-out'})];
-  v.querySelectorAll('.cd1-bar').forEach((b, i)=> out.push(b.animate(hold({translate:`0 ${i ? 100 : -100}%`}, {translate:'0 0'}), {duration:T, easing:'ease-in-out'})));
+  v.querySelectorAll('.cd1-bar').forEach((b, i)=> out.push(b.animate(hold({translate:`0 ${b.classList.contains('is-low') ? 100 : -100}%`}, {translate:'0 0'}), {duration:T, easing:'ease-in-out'})));
   out[0].onfinish = out[0].oncancel = ()=> v.remove(); setTimeout(()=> v.remove(), ms + 2000);
   const inner = document.getElementById('battlefieldInner'); if(!inner || !inner.animate) return out;
   const s = CD1_SLOW.push, dy = side === 'A' ? -(s - 1)*inner.getBoundingClientRect().height : 0;
@@ -62978,7 +63075,7 @@ function renderVfxForEvent(ev){
     // card-vs-castle hit gets a much wider ±64 so the swing genuinely reads as pivoting toward
     // wherever the castle really sits (left lane → barely turns, right lane → swings hard
     // toward it) instead of a uniform little shuffle.
-    let leanX = 0;
+    let leanX = 0, reach = 0;
     // 2026-09-30 reversal (explicit request: "When there's nothing in front of the unit, and
     // it's attacking the enemy's castle directly, the animation should show it attacking
     // straight ahead, instead of to the side"): this used to lean the lunge sideways toward
@@ -63004,6 +63101,7 @@ function renderVfxForEvent(ev){
         const attRect = attEl.getBoundingClientRect(), targetRect = targetEl.getBoundingClientRect();
         const dx = (targetRect.left+targetRect.width/2) - (attRect.left+attRect.width/2);
         leanX = Math.max(-16, Math.min(16, dx*0.12));
+        const vrK = attEl.offsetWidth ? attRect.width/attEl.offsetWidth : 1, gap = Math.abs((targetRect.top + targetRect.bottom - attRect.top - attRect.bottom)/2) - (attRect.height + targetRect.height)/2; reach = Math.max(16, Math.min(90, gap/(vrK || 1))); // VFXRUN1: up to its edge, in the board's own px
       }
     }
     // Item #18 (2026-09-18, "some units seem to be attacking on spawn"): ev.ranged marks a
@@ -63027,7 +63125,7 @@ function renderVfxForEvent(ev){
       SkillFX.pounceOnto(attEl, targetEl, {impact: am0.windup + am0.impactPad, scale: attEl.closest('#battlefieldInner') && battlefieldScale > 0 ? bfEffScale() : 1});
       setTimeout(()=>{ attackingUids.delete(String(ev.attUid)); attEl.classList.remove('is-attacking', 'is-pouncing'); }, am0.windup + am0.impactPad + 700);
     }
-    else if(!ev.ranged && !ev._cleave && quickImpactMs(ev) == null && !forkLaterLine(ev)) animateAttacker(ev.attUid, isMine, {leanX, sweep: !!ev.sweep, toCastle: ev.type==='hitHQ', scared: scaredOf, short: !!ev.ambush /* 2026-10-29 (UI2, R3): Ambush's strike is a short jab */}); // Quick dashes itself (2026-10-16); a Fork swing lunged once already (2026-10-17)
+    else if(!ev.ranged && !ev._cleave && quickImpactMs(ev) == null && !forkLaterLine(ev)) animateAttacker(ev.attUid, isMine, {leanX, reach, sweep: !!ev.sweep, toCastle: ev.type==='hitHQ', scared: scaredOf, short: !!ev.ambush /* 2026-10-29 (UI2, R3): Ambush's strike is a short jab */}); // Quick dashes itself (2026-10-16); a Fork swing lunged once already (2026-10-17)
     const {windup, projectile, impactPad} = animMs();
     // An 'arrow' event just before this hit (Arrow / Fire Arrow skills) turns its projectile into a real arrow.
     const pa = matchState.pendingArrow;
@@ -63104,10 +63202,11 @@ function renderVfxForEvent(ev){
         try{ if(!reducedMotion() && fxAtLeast('low')) UnitFX.hitMark(ufx.hit, targetEl); if(SoundKit[ufx.hit]) SoundKit.at(targetEl, ()=> SoundKit[ufx.hit]()); }catch(e){}
       }
       const cd1K = cd1Kill(ev), cd1S = cd1IsSlam(ev, cd1K); // 2026-12-14 (package CD1): a kill; a slam (6+ or a kill)
+      const vrC = ev.type==='hit' ? vrBlow(ev, targetEl, cd1K) : 0, cd1K2 = cd1Fells(ev); // 2027-01-01 (VFXRUN1): contact, stop and flash; cd1K2: the blow that fells the bramble
       { const heavy = ev.type==='hitHQ' || (ev.dmg||0) >= 8;
         if(ev.type==='hit') impactSquash(targetEl, ev.dmg||0);
         const cd1 = ev.type==='hit' ? cd1Slam(ev, targetEl, cd1K) : cd1Finale(ev); // CD1: a big blow's weight; the felling blow's slow motion
-        if(heavy && !cd1) hitStop(70);
+        if(ev.type==='hitHQ' && !cd1) hitStop(cd1StopMs(Math.max(4, ev.dmg || 0)));
         if(heavy && cd1 !== 2) try{ Ambience.duck(0.45, 350); }catch(e){} }
       if(ev.type==='hit' || ev.type==='hitHQ') maybeEmote(ev.attUid, 'attack'); // 2026-10-08 emotes
       if(ev.type==='hit' && ev.targetUid!=null) EMOTE_LAST_HIT.set(String(ev.targetUid), {by:ev.attUid, round:(matchState && matchState.round) || 0});
@@ -63127,11 +63226,11 @@ function renderVfxForEvent(ev){
         // is the biggest moment combat has. hqHitBigVfx below layers on a bigger shake
         // amplitude, an explosion burst, and a whole-battlefield rumble so it reads as a
         // heavier, more consequential impact.
-        hqHitBigVfx(targetEl, ev.dmg);
+        hqHitBigVfx(targetEl, ev.dmg, ev, cd1K2);
         // 2026-10-15 (user: "The damage numbers to your castle should come from the battlefield respective HP bar instead. Since the
         // player's focus is in the centre."): the number rises from the middle of that side's HP ribbon on the field.
-        dnFloat(hqRibbonFloatAnchor(ev.targetSide) || targetEl, ev.dmg, {type: ev.dmgType, crit: ev.crit, mods: ev.bulwark > 0 ? ['armor'] : null, blocked: ev.bulwark > 0, addCls:'hq-big', fit:false}); // 2026-10-17: + the element's emoji; DN2 (2026-10-22): <type><number><mark>, Bulwark is the ⛨
-        try{ vfx7Hit(targetEl, ev.dmg, {crit: ev.crit, blocked: ev.bulwark > 0 && !(ev.dmg > 0), type: ev.dmgType, hq: true}); }catch(e){} // 2026-12-07 (package VFX1207): a castle blow's ring and sparks
+        const rib = hqRibbonFloatAnchor(ev.targetSide); if(rib) vrLook('contact', rib, {dmg: Math.max(8, ev.dmg || 0), type: ev.dmgType, crit: ev.crit, kill: !!cd1K2, stop: 90, up: ev.targetSide !== 'A', px: innerWidth < 700 ? 2 : 3, y: '0px'}); // VFXRUN1: and where the player looks, under the number
+        dnFloat(rib || targetEl, ev.dmg, {type: ev.dmgType, crit: ev.crit, mods: ev.bulwark > 0 ? ['armor'] : null, blocked: ev.bulwark > 0, addCls:'hq-big', fit:false}); // 2026-10-17: + the element's emoji; DN2 (2026-10-22): <type><number><mark>, Bulwark is the ⛨
         try{ vfxcImpact(ev); }catch(e){} // 2026-12-07 (package VFXC): Siege's crack, Bulwark's wall
         const mm = matchState;
         displayHqDamage(mm, ev.targetSide, ev.dmg);
@@ -63143,9 +63242,8 @@ function renderVfxForEvent(ev){
         { const bon = ev.type === 'hit' ? fightSafe(()=> ui14HitBonus(ev), 'ui14HitBonus') : null; // UI14 (JJ3): Cull and the like show their bonus as a second hit
           const vn = ev.type === 'hit' ? fightSafe(()=> ui32VenomOnly(ev), 'ui32VenomOnly') : 0; // UI32 (2026-11-07, owner 18:53 #2): a Venomous hit that does no damage shows the Venom it added, not "0"
           if(vn > 0){ const tel = boardCardEl(ev.targetUid); if(tel){ try{ recoilEl(tel, 0.6); floatText(tel, TX('ui.en7-float-poison', {n: vn}), 'poison'); SoundKit.poisonApply(); }catch(e){} } }
-          else flashDmg(ev.targetUid, bon ? ev.dmg - bon.n : ev.dmg, ev.armorBlocked, ev.dmgType, ev.crit && !ev.ambush, ev.mods, ev.attDefId, cd1S ? (cd1K ? 'kill' : 1) : 0); // + the mark (DN, 2026-10-22); + the attacker, a Fencer's 🤺 (GD2); + CD1's slam
+          else flashDmg(ev.targetUid, bon ? ev.dmg - bon.n : ev.dmg, ev.armorBlocked, ev.dmgType, ev.crit && !ev.ambush, ev.mods, ev.attDefId, cd1S ? (cd1K ? 'kill' : 1) : 0, vrC); // + the mark (DN, 2026-10-22); + the attacker, a Fencer's 🤺 (GD2); + CD1's slam
           if(vn <= 0 && ev.type === 'hit' && Array.isArray(ev.mods) && ev.mods.includes('feeble')) try{ vfx7Feeble(boardCardEl(ev.attUid)); }catch(e){} // 2026-12-07 (package VFX1207): Feeble's sag
-          if(vn <= 0) try{ vfx7Hit(boardCardEl(ev.targetUid), ev.dmg, {crit: ev.crit && !ev.ambush, blocked: ev.armorBlocked, type: ev.dmgType}); }catch(e){} // 2026-12-07 (package VFX1207): the blow's size on the target
           if(vn <= 0) try{ vfxcImpact(ev); }catch(e){} // 2026-12-07 (package VFXC): Ambush's slashes, Fencing's cross
           if(vn <= 0 && ev.crit && !ev.ambush) try{ vfxcCaveEcho(boardCardEl(ev.targetUid), true); }catch(e){} // 2026-12-07 (package VFXC, prop-26): a crit's echo ring in a cave
           if(bon) ui14BonusHitVfx(ev.targetUid, bon); }
@@ -72701,6 +72799,18 @@ function placeSwap(kind, skin, swap, opts){
     }
   }).observe(document.body, {childList: true});
 })();
+// 2027-01-01 (package OPT22, ledger C13): the buttons that open something heavy answer at once. A finger's tap on one shows it pressed, the browser paints,
+// then the same click is sent again and does its work (taps.js at 4x: these kept the screen still for 0.4 to 3 s). Mouse, keys and scripts go straight through.
+const OPT22_SLOW = '#nav3Tabs [data-n3], #brandHomeBtn, #nav3Trek, #homeFightBtn, [data-editdeck], [data-codextab], [onclick="toggleCodexStats()"], #codexGrid .card-tile[data-defid]';
+let opt22Waiting = null;
+if(typeof window !== 'undefined' && window.addEventListener) window.addEventListener('click', e=>{
+  if(!e.isTrusted || e.pointerType !== 'touch') return;
+  const at = e.target, b = at && at.closest && at.closest(OPT22_SLOW); if(!b) return;
+  e.stopImmediatePropagation(); e.preventDefault(); if(opt22Waiting) return; // a second tap before the first has been drawn is the same tap
+  opt22Waiting = b; b.classList.add('bw-tapped');
+  const go = ()=>{ opt22Waiting = null; b.classList.remove('bw-tapped'); at.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true, composed: true, view: window, detail: 1, clientX: e.clientX, clientY: e.clientY})); };
+  requestAnimationFrame(()=> setTimeout(go, 0));
+}, true);
 function switchTab(tab, covered){
   walletFresh(); // OPT2 (2026-12-31): in step before anything is bought or played
   setTimeout(()=>{ try{ collCheck(); }catch(e){} }, 900); // 2026-12-31 (COLLECT1A): a new Collection level, told on the next page

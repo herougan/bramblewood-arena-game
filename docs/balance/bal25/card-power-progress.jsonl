@@ -630,7 +630,7 @@
 {"phase":"basic","id":"marching-elephant","m":{"games":400,"played":400,"wins":382.5,"rate":0.95625,"rateAll":0.95625,"byPhase":{"cycle":[216,208.5],"day":[94,89],"night":[90,85]}}}
 {"phase":"basic","id":"migration-leader","m":{"games":400,"played":400,"wins":325,"rate":0.8125,"rateAll":0.8125,"byPhase":{"cycle":[216,174.5],"day":[94,72.5],"night":[90,78]}}}
 {"phase":"basic","id":"obsidian-lich","m":{"games":400,"played":400,"wins":344.5,"rate":0.86125,"rateAll":0.86125,"byPhase":{"cycle":[216,197],"day":[94,74.5],"night":[90,73]}}}
-{"phase":"basic","id":"nectar-sipper","m":{"games":400,"played":400,"wins":148,"rate":0.37,"rateAll":0.37,"byPhase":{"cycle":[216,81.5],"day":[94,34.5],"night":[90,32]}}}
+{"phase":"basic","id":"nectar-sipper","m":{"games":400,"played":400,"wins":181,"rate":0.4525,"rateAll":0.4525,"byPhase":{"cycle":[216,98.5],"day":[94,40.5],"night":[90,42]}}}
 {"phase":"basic","id":"mosquito-cloud","m":{"games":400,"played":400,"wins":243,"rate":0.6075,"rateAll":0.6075,"byPhase":{"cycle":[216,125.5],"day":[94,55.5],"night":[90,62]}}}
 {"phase":"basic","id":"otter-ferryman","m":{"games":400,"played":400,"wins":117,"rate":0.2925,"rateAll":0.2925,"byPhase":{"cycle":[216,62.5],"day":[94,25.5],"night":[90,29]}}}
 {"phase":"basic","id":"pond-trout","m":{"games":400,"played":400,"wins":67.5,"rate":0.16875,"rateAll":0.16875,"byPhase":{"cycle":[216,41],"day":[94,10.5],"night":[90,16]}}}
@@ -647,7 +647,7 @@
 {"phase":"basic","id":"strangler-fig-sapling","m":{"games":400,"played":400,"wins":372,"rate":0.93,"rateAll":0.93,"byPhase":{"cycle":[216,201],"day":[94,89],"night":[90,82]}}}
 {"phase":"basic","id":"teatime-toad","m":{"games":400,"played":400,"wins":380,"rate":0.95,"rateAll":0.95,"byPhase":{"cycle":[216,204],"day":[94,91],"night":[90,85]}}}
 {"phase":"basic","id":"tidefolk-harpooner","m":{"games":400,"played":400,"wins":253,"rate":0.6325,"rateAll":0.6325,"byPhase":{"cycle":[216,141.5],"day":[94,58.5],"night":[90,53]}}}
-{"phase":"basic","id":"sunthroat-courier","m":{"games":400,"played":400,"wins":221,"rate":0.5525,"rateAll":0.5525,"byPhase":{"cycle":[216,110.5],"day":[94,54.5],"night":[90,56]}}}
+{"phase":"basic","id":"sunthroat-courier","m":{"games":400,"played":400,"wins":225,"rate":0.5625,"rateAll":0.5625,"byPhase":{"cycle":[216,122.5],"day":[94,57.5],"night":[90,45]}}}
 {"phase":"basic","id":"tsetse-drainer","m":{"games":400,"played":400,"wins":172.5,"rate":0.43125,"rateAll":0.43125,"byPhase":{"cycle":[216,101],"day":[94,37.5],"night":[90,34]}}}
 {"phase":"basic","id":"yeti-chieftain","m":{"games":400,"played":400,"wins":388,"rate":0.97,"rateAll":0.97,"byPhase":{"cycle":[216,210],"day":[94,91],"night":[90,87]}}}
 {"phase":"basic","id":"violet-vane-fletcher","m":{"games":400,"played":400,"wins":96,"rate":0.24,"rateAll":0.24,"byPhase":{"cycle":[216,51.5],"day":[94,21.5],"night":[90,23]}}}
@@ -1635,7 +1635,7 @@
 {"phase":"adv","id":"migration-leader","m":{"games":400,"played":400,"wins":185,"rate":0.4625,"rateAll":0.4625,"byPhase":{"cycle":[216,98.5],"day":[94,41.5],"night":[90,45]}}}
 {"phase":"adv","id":"marching-elephant","m":{"games":400,"played":400,"wins":221.5,"rate":0.55375,"rateAll":0.55375,"byPhase":{"cycle":[216,120],"day":[94,55.5],"night":[90,46]}}}
 {"phase":"adv","id":"mosquito-cloud","m":{"games":400,"played":400,"wins":73,"rate":0.1825,"rateAll":0.1825,"byPhase":{"cycle":[216,30],"day":[94,21],"night":[90,22]}}}
-{"phase":"adv","id":"nectar-sipper","m":{"games":400,"played":400,"wins":37.5,"rate":0.09375,"rateAll":0.09375,"byPhase":{"cycle":[216,12.5],"day":[94,13],"night":[90,12]}}}
+{"phase":"adv","id":"nectar-sipper","m":{"games":400,"played":400,"wins":29.5,"rate":0.07375,"rateAll":0.07375,"byPhase":{"cycle":[216,5],"day":[94,5.5],"night":[90,19]}}}
 {"phase":"adv","id":"otter-ferryman","m":{"games":400,"played":400,"wins":31.5,"rate":0.07875,"rateAll":0.07875,"byPhase":{"cycle":[216,11.5],"day":[94,8],"night":[90,12]}}}
 {"phase":"adv","id":"obsidian-lich","m":{"games":400,"played":400,"wins":133.5,"rate":0.33375,"rateAll":0.33375,"byPhase":{"cycle":[216,78],"day":[94,31.5],"night":[90,24]}}}
 {"phase":"adv","id":"pale-oryx","m":{"games":400,"played":400,"wins":34.5,"rate":0.08625,"rateAll":0.08625,"byPhase":{"cycle":[216,19.5],"day":[94,11],"night":[90,4]}}}
@@ -1650,7 +1650,7 @@
 {"phase":"adv","id":"shingle-urchin","m":{"games":400,"played":400,"wins":25,"rate":0.0625,"rateAll":0.0625,"byPhase":{"cycle":[216,12.5],"day":[94,8.5],"night":[90,4]}}}
 {"phase":"adv","id":"spitting-spider","m":{"games":400,"played":400,"wins":186.5,"rate":0.46625,"rateAll":0.46625,"byPhase":{"cycle":[216,99],"day":[94,44.5],"night":[90,43]}}}
 {"phase":"adv","id":"strangler-fig-sapling","m":{"games":400,"played":400,"wins":224.5,"rate":0.56125,"rateAll":0.56125,"byPhase":{"cycle":[216,118],"day":[94,57.5],"night":[90,49]}}}
-{"phase":"adv","id":"sunthroat-courier","m":{"games":400,"played":400,"wins":80.5,"rate":0.20125,"rateAll":0.20125,"byPhase":{"cycle":[216,39],"day":[94,21.5],"night":[90,20]}}}
+{"phase":"adv","id":"sunthroat-courier","m":{"games":400,"played":400,"wins":26.5,"rate":0.06625,"rateAll":0.06625,"byPhase":{"cycle":[216,7],"day":[94,8.5],"night":[90,11]}}}
 {"phase":"adv","id":"teatime-toad","m":{"games":400,"played":400,"wins":283.5,"rate":0.70875,"rateAll":0.70875,"byPhase":{"cycle":[216,146.5],"day":[94,69],"night":[90,68]}}}
 {"phase":"adv","id":"tidefolk-harpooner","m":{"games":400,"played":400,"wins":105,"rate":0.2625,"rateAll":0.2625,"byPhase":{"cycle":[216,52.5],"day":[94,29.5],"night":[90,23]}}}
 {"phase":"adv","id":"werebadger","m":{"games":400,"played":348,"wins":29,"rate":0.08333333333333333,"rateAll":0.0825,"byPhase":{"cycle":[198,14.5],"day":[77,7.5],"night":[73,7]}}}

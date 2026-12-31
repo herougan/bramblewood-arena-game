@@ -2824,4 +2824,83 @@ function exfxEvent(ev, env, o, rm){ const T = ev.type, K = ev.kind, el = env.el,
   if((T === 'floorSet' || T === 'floorEnd') && !(ev.hidden && typeof tiles1Hidden === 'function' && tiles1Hidden(ev.side === 'B' ? 2 : 1))){ if(T === 'floorEnd' && ev.why === 'wind') return; const t = typeof w2CellEl === 'function' && (w2CellEl(ev.pid, ev.slot) || el((tiles1UnitAt(ev.pid, ev.slot) || {}).uid)) || el(ev.uid), set = T === 'floorSet'; if(env.once('exfx-' + T + K)) sndAt(t, set ? TILE_CUE[K] || 'tileSet' : 'tileCrumble'); if(t && env.once('exfx-' + T + ev.pid + ':' + ev.slot)) look(0, ()=> M[set ? 'tileLay' : 'tileCrumble'](t, K, o)); }
 }
 M.exfxEvent = exfxEvent;
+
+// ===== 18. VFXRUN1 (2027-01-01, owner 01-01 02:34): the moments of a fight a player sees most. docs/knowledge/combat-juice.md, docs/design/vfxrun1-log-2027-01-01.md.
+// Each look is one FILM: its frames painted side by side on a small canvas (once per kind and size, then copied), shown through a box inside the unit's own card and stepped by transform. Two nodes a blow, no
+// read of the page, nothing left behind. It lies under the damage number (z 40) and over the art. Low: the flash and the star, no bits. Reduced motion and None never get here (vrLook in arena_app.js).
+css('vr1', `.fxv-film{position:absolute; display:block; overflow:hidden; pointer-events:none; contain:strict; z-index:25;} .fxv-film > canvas{display:block;} .fxv-film ~ .dmg-float .df-burst{visibility:hidden;}`); // the star stands for the number's soft burst
+const VR_C = {bleed: ['#ffe3dc', '#ff4638', '#96101e'], physical: ['#ffffff', '#ffe08a', '#f08a2c'], heat: ['#fff6c0', '#ffb02e', '#e23a16'], cold: ['#ffffff', '#bdeaff', '#3f9fe8'], shock: ['#ffffff', '#fff06a', '#f5a800'], poison: ['#f0ffb8', '#93e34c', '#35851f'],
+  acid: ['#fbffc0', '#d4ee3a', '#7d9a12'], decay: ['#e8d8c0', '#a08060', '#54402e'], water: ['#ffffff', '#9fdcff', '#2f86d6'], magic: ['#ffffff', '#e0b0ff', '#9546ff'], steel: ['#ffffff', '#d3dfec', '#7f90a8'], crit: ['#ffffff', '#ffe45c', '#ff5a1f'], bark: ['#f3e2bd', '#b98a54', '#6a4526'], dust: ['#fff6e2', '#e6d3ab', '#b39a70']};
+const VR_RIM = '#2a140c';
+// cells of one film: {N, f: [colour | 0 per cell] x 6}. k size, up -1 / +1: where the blow goes, n loose bits, s seed
+function vrPaint(kind, k, up, n, s){
+  const C = VR_C[kind] || VR_C.physical, R = Math.ceil(13*k), N = 2*R + 1, out = []; let q = s*7919 + 17; const rn = ()=> (q = (q*1103515245 + 12345) & 0x7fffffff)/0x7fffffff;
+  const S = v=> v*k, bits = Array.from({length: n}, (_, i)=>{ const rise = kind === 'heat' ? -1 : kind === 'acid' || kind === 'decay' ? 1 : up, a = (i + .5)/n*Math.PI + (rn() - .5)*.5; // a half circle, away from the blow
+    return {x: Math.cos(a)*S(3), y: 0, vx: Math.cos(a)*S(3.2 + rn()*2.4), vy: rise*Math.sin(a)*S(2.4 + rn()*2.6), c: C[1 + (i%2)], w: k > 1.2 && i%3 === 0 ? 2 : 1}; }), g = S(kind === 'poison' ? -.5 : kind === 'heat' ? -.35 : 1.05);
+  for(let f = 0; f < 6; f++){ const a = new Array(N*N).fill(0), p = (x, y, c)=>{ x = Math.round(x) + R; y = Math.round(y) + R; if(x >= 0 && y >= 0 && x < N && y < N) a[y*N + x] = c; };
+    const disc = (x0, y0, r, c)=>{ for(let y = -r; y <= r; y++) for(let x = -r; x <= r; x++) if(Math.abs(x) + Math.abs(y) <= r) p(x0 + x, y0 + y, c); };
+    const ring = (x0, y0, r)=>{ for(let y = -r; y <= r; y++) for(let x = -r; x <= r; x++){ const d = Math.hypot(x, y); if(d <= r + .3) p(x0 + x, y0 + y, d > r - .9 ? C[2] : C[1]); } p(x0 - r*.4, y0 - r*.4, C[0]); };
+    // a ray that tapers: r0 to r1 at angle t, w cells wide at its root
+    const ray = (t, r0, r1, w, o)=>{ const cx = Math.cos(t), cy = Math.sin(t); if(cy > .5) r1 *= k > 1.3 ? .5 : .62; /* short downwards: the numbers stand there */ for(let r = r0; r <= r1; r += .4){ const u = (r - r0)/Math.max(1, r1 - r0), h = Math.max(.5, w*(1 - u)/2), z = o && o.zig ? (Math.floor(r/S(2.2))%2 ? 1 : -1)*S(.9) : 0, b = o && o.bend ? r*r/S(o.bend) : 0;
+      for(let j = -h; j <= h; j += .5) p(cx*r - cy*(j + z), cy*r + cx*(j + z) + b, C[u < .4 ? 0 : u < .75 ? 1 : 2]); } };
+    const gash = (o, x0, x1, w)=>{ for(let x = x0; x <= x1; x += .4){ const m = 1 - Math.abs((x - (x0 + x1)/2)/((x1 - x0)/2)); for(let j = 0; j <= w*m; j += .5) p(S(x), S(x*.62*-up + o) + j, C[m > .6 ? 0 : m > .3 ? 1 : 2]); } };
+    const grow = f === 1 ? 1 : 1.12, from = f === 1 ? 1.5 : 6;
+    if(f === 0){ disc(0, 0, Math.round(S(2.6)), C[1]); for(let i = 0; i < 4; i++) ray(Math.PI/4 + i*Math.PI/2, S(1), S(6), S(2.4)); disc(0, 0, Math.round(S(1.4)), C[0]); } // a spark with four points (a bare white diamond read as a loading fault)
+    else if(f < 3){
+      if(kind === 'poison' || kind === 'acid' || kind === 'decay') [[-4, 1, 2.2], [3.5, -2, 3], [1.5, 4.5, 1.6], [-2, -5, 1.6], [6, 3, 1.2]].forEach(([x, y, r])=> ring(S(x*(f === 1 ? .85 : 1.35)), S(y*(f === 1 ? .85 : 1.35) + (kind === 'poison' ? -1 : 1)*(f - 1)*2), Math.max(1, Math.round(S(r*(f === 1 ? 1 : .8))))));
+      else if(kind === 'heat') for(let i = 0; i < 5; i++) ray(-Math.PI/2 + (i - 2)*.48, S(from), S([7, 9, 11, 9, 7][i]*grow), S(3.4));
+      else if(kind === 'water') for(let i = 0; i < 5; i++){ const t = -Math.PI/2 + (i - 2)*.55, r = S([8, 8, 9, 8, 8][i]*grow); ray(t, S(from), r, S(1.6), {bend: 34}); disc(Math.cos(t)*r, Math.sin(t)*r + r*r/S(34), Math.max(1, Math.round(S(.9))), C[1]); }
+      else if(kind === 'cold') for(let i = 0; i < 6; i++){ const t = Math.PI/6 + i*Math.PI/3; ray(t, S(from), S(9.5*grow), S(1.5)); [1, -1].forEach(d=>{ const r = S(5.6*grow); for(let j = 0; j <= S(2.8); j += .5) p(Math.cos(t)*r + Math.cos(t + d*1.05)*j, Math.sin(t)*r + Math.sin(t + d*1.05)*j, C[1]); }); }
+      else if(kind === 'shock') for(let i = 0; i < 4; i++) ray(-Math.PI/2 + .4 + i*Math.PI/2, S(from), S(11*grow), S(1.9), {zig: 1});
+      else if(kind === 'bleed'){ [-2.8, 2.8].forEach(o=> f === 1 ? gash(o, -9, 9, S(2.6)) : (gash(o, -10, -4, S(1.4)), gash(o, 4, 10, S(1.4)))); }
+      else for(let i = 0; i < 8; i++){ const long = i%2 === 0; ray(i*Math.PI/4 + (kind === 'magic' ? Math.PI/8 : 0), S(from), S((long ? 11.5 : kind === 'steel' ? 4 : 7)*grow), S(long ? 3 : 2.2)); }
+      if(f === 1 && kind !== 'poison' && kind !== 'acid' && kind !== 'decay' && kind !== 'bleed') disc(0, 0, Math.round(S(2.4)), C[0]); }
+    if(f > 1 && f < 6) bits.forEach(b=>{ const t = f - 1, x = b.x + b.vx*t*(1 - t*.07), y = b.y + b.vy*t + g*t*t*.5; if(f === 5 && b.w === 1 && b.c === C[2]) return; for(let i = 0; i < b.w; i++) for(let j = 0; j < b.w; j++) p(x + i, y + j, b.c); });
+    const o = a.slice(); for(let y = 0; y < N; y++) for(let x = 0; x < N; x++) if(!a[y*N + x] && ((x && a[y*N + x - 1]) || (x < N - 1 && a[y*N + x + 1]) || (y && a[(y - 1)*N + x]) || (y < N - 1 && a[(y + 1)*N + x]))) o[y*N + x] = VR_RIM; // a dark rim: it reads on snow as on grass
+    out.push(o); }
+  return {N, f: out};
+}
+const VR_FILMS = new Map();
+function vrFilm(key, paint){ let f = VR_FILMS.get(key); if(f) return f; const d = paint(), c = document.createElement('canvas'), g = c.getContext('2d'), W = d.W || d.N, H = d.H || d.N; c.width = W*d.f.length; c.height = H;
+  d.f.forEach((a, i)=> a.forEach((col, j)=>{ if(col){ g.fillStyle = col; g.fillRect(i*W + j%W, (j/W) | 0, 1, 1); } })); f = {c, W, H, ax: d.ax == null ? W/2 : d.ax, ay: d.ay == null ? H/2 : d.ay, n: d.f.length}; VR_FILMS.set(key, f); return f; } // ax, ay: the cell that lies on (x, y)
+// ms: how long each frame stands; a shorter list shows only the first frames. px: page pixels a grid cell. On the page itself (host: body) it is fixed; hold: the last frame stays that long
+function vrRun(host, f, px, x, y, ms, hold){
+  const b = document.createElement('i'), c = document.createElement('canvas'), W = f.W*px, H = f.H*px, T = ms.reduce((a, v)=> a + v, 0); let at = 0; b.className = 'fxv-film'; b.setAttribute('aria-hidden', 'true');
+  c.width = f.c.width; c.height = f.H; c.getContext('2d').drawImage(f.c, 0, 0); c.style.cssText = `width:${W*f.n}px; height:${H}px; image-rendering:pixelated;`; /* here, not in the style: .battlefield.has-floor-art * says auto and wins */
+  b.style.cssText = `width:${W}px; height:${H}px; left:${x}; top:${y}; margin:${-f.ay*px}px 0 0 ${-f.ax*px}px;${host === document.body ? ' position:fixed; z-index:1190;' : ''}`; b.append(c); host.append(b);
+  const kf = ms.map((v, i)=>{ const k = {transform: `translateX(${-i*W}px)`, offset: at/T, easing: 'step-end'}; at += v; return k; }).concat({transform: `translateX(${-(ms.length - 1)*W}px)`, offset: 1});
+  const a = c.animate(kf, {duration: T, fill: 'forwards'}), end = ()=> b.remove(); a.oncancel = end; a.onfinish = ()=> hold ? setTimeout(end, hold) : end(); setTimeout(end, T + (hold || 0) + 600); return b; }
+// a blow meets a unit. dmg, type; up: it travels up the screen; crit, kill, blocked; stop: how long the star stands (the hit-stop's own length). Returns 1 when drawn.
+const VR_SIZE = d=> d >= 13 ? 2 : d >= 8 ? 1.7 : d >= 4 ? 1.2 : .85, VR_BITS = d=> d >= 8 ? 13 : d >= 4 ? 8 : 5;
+let vrN = 0;
+M.contact = function(el, o){ o = o || {}; const d = o.dmg || 0, sp = speedOf(o), low = o.level === 'low';
+  const kind = o.blocked ? 'steel' : VR_C[o.type] && o.type !== 'physical' ? o.type : o.crit ? 'crit' : 'physical', k = o.blocked ? 1 : Math.min(2.2, VR_SIZE(d) + (o.kill ? .25 : 0) + (o.crit ? .3 : 0)), n = Math.round((VR_BITS(d) + (o.kill ? 7 : 0))*(o.level === 'high' ? 1 : .6));
+  const v = vrN++ % 3, up = o.up ? -1 : 1, f = vrFilm(['hit', kind, k.toFixed(2), up, n, v].join(), ()=> vrPaint(kind, k, up, n, v)), ms = [34, Math.max(34, o.stop || 50), 50, 55, 55, 60].map(t=> t/sp);
+  vrRun(el, f, o.px || 4, (50 + (d < 8 ? [-7, 6, 0][v] : 0)) + '%', o.y || (d < 8 ? '33%' : '30%'), low ? ms.slice(0, 3) : ms); return 1; };
+// what the ground gives when something heavy comes down: clouds roll out to both sides of a foot 2*half cells wide, k strong; crack: the ground splits under it; glint: gold sparks leap off the upper corners (h cells up)
+const VR_GROUND = {dust: ['#fff6e2', '#e6d3ab', '#b0946a', '#6f5636'], snow: ['#ffffff', '#e6f2fb', '#b4cfe4', '#6d8fae'], water: ['#ffffff', '#b8e4ff', '#5fb0e8', '#23618f']};
+function vrDust(ground, half, k, o, s){
+  const C = VR_GROUND[ground] || VR_GROUND.dust, reach = Math.ceil(half + 12*k), up = o.glint ? o.h + 8 : Math.ceil(8*k) + 2, W = 2*reach + 1, H = up + Math.ceil(6*k) + 3, f = []; let q = s*7919 + 5; const rn = ()=> (q = (q*1103515245 + 12345) & 0x7fffffff)/0x7fffffff;
+  const cl = [-1, 1].flatMap(d=> [0, 1, 2].map(i=> ({d, x: half - 2 - i*2.5*k, v: (2.6 - i*.6)*k*(.85 + rn()*.3), y: i*1.1*k, r: (1 - i*.2)*(.85 + rn()*.3)}))), cr = o.crack ? [.18, .55, 2.55, 2.95, 1.3].map(t=> ({t: t + (rn() - .5)*.2, L: (7 + rn()*4)*k})) : [];
+  for(let i = 0; i < 6; i++){ const a = new Array(W*H).fill(0), p = (x, y, c)=>{ x = Math.round(x) + reach; y = Math.round(y) + up; if(x >= 0 && y >= 0 && x < W && y < H) a[y*W + x] = c; }, t = i + 1;
+    if(i < 5) cr.forEach(({t: g, L}, n)=>{ for(let r = 0; r < Math.min(L, L*(i + 1)/2); r += .5){ if(i === 4 && Math.round(r) % 3) continue; const j = (Math.floor(r/2.2) + n) % 2 ? .8 : -.8, x = Math.cos(g)*r*1.5 + j, y = Math.sin(g)*r*.45 + 1; p(x, y, '#2a180c'); p(x, y + 1, C[2]); } });
+    cl.forEach(b=>{ const r = [2.2, 3.1, 3, 2.3, 1.5, .7][i]*k*b.r, X = b.d*(b.x + b.v*t*(1 - t*.06)), Y = -b.y - t*.45*k; for(let y = -r - 1; y <= r + 1; y++) for(let x = -r - 1; x <= r + 1; x++){ const d = Math.hypot(x, y*1.15); if(d <= r + .9 && Y + y < 2.5*k) p(X + x, Y + y, d > r ? C[3] : y < -r*.25 ? C[0] : y < r*.45 ? C[1] : C[2]); } });
+    if(o.glint && i < 4) [-1, 1].forEach(d=> [[1, .55], [.45, 1]].forEach(([vx, vy])=>{ const a0 = [0, 1.5, 4, 6.5][i], a1 = [2.5, 5.5, 7.5, 8][i]; for(let r = a0; r <= a1; r += .5) p(d*(half + vx*r), -o.h - vy*r*.8, r > a1 - 1.6 ? '#ffb52e' : '#fff0a8'); })); // two short strokes off each upper corner (never a plus: that is a heal)
+    f.push(a); }
+  return {W, H, ax: reach + .5, ay: up + .5, f}; }
+const VR_LAND = [.55, .85, 1.1, 1.4], VR_FALL_MS = [40, 50, 55, 60, 60, 70];
+// a unit lands. w: its weight 0-3 (vrWeight in arena_app.js): a gnat puffs, a golem splits the ground
+M.land = function(el, o){ o = o || {}; const w = Math.max(0, Math.min(3, o.w | 0)), low = o.level === 'low', glint = !low, f = vrFilm(['land', o.ground, w, glint, vrN % 2].join(), ()=> vrDust(o.ground, 12, VR_LAND[w], {crack: w > 1, glint, h: 29}, vrN % 2)), sp = speedOf(o); vrN++;
+  vrRun(el, f, 4, '50%', w > 1 ? '110%' : '97%' /* a big cloud rolls under the card, never over Attack and Health */, (low ? VR_FALL_MS.slice(0, 3) : VR_FALL_MS).map(t=> t/sp)); return 1; };
+// a dead unit lies down where it stood: the same clouds, on the page itself (its card is gone before they are)
+M.fell = function(el, o){ o = o || {}; const r = tileOf(el).getBoundingClientRect(), low = o.level === 'low', px = Math.max(.75, r.width/24), sp = speedOf(o); if(!r.width) return 0;
+  vrRun(document.body, vrFilm(['fell', o.ground].join(), ()=> vrDust(o.ground, 7, .9, {}, 1)), px, (r.left + r.width/2).toFixed(1) + 'px', (r.bottom - 3).toFixed(1) + 'px', (low ? VR_FALL_MS.slice(0, 3) : VR_FALL_MS).map(t=> t/sp)); return 1; };
+// the blow that fells a bramble: cracks run over its picture from where it was struck and stay until it sinks
+function vrCracks(W, H, s){ const f = []; let q = s*7919 + 11; const rn = ()=> (q = (q*1103515245 + 12345) & 0x7fffffff)/0x7fffffff, x0 = W*.52, y0 = H*.36, pts = [];
+  const run = (x, y, t, L, g)=>{ for(let r = 0; r < L; r++){ if(rn() < .3) t += (rn() - .5)*1.5; x += Math.cos(t); y += Math.sin(t); pts.push([Math.round(x), Math.round(y), g + r]); if(L > 9 && rn() < .13) run(x, y, t + (rn() < .5 ? -.9 : .9), L*.45, g + r); } };
+  for(let i = 0; i < 6; i++) run(x0, y0, i*Math.PI/3 + rn()*.7, W*(.5 + rn()*.35), 0);
+  [4, 10, 99].forEach(n=>{ const a = new Array(W*H).fill(0), p = (x, y, c)=>{ if(x >= 0 && y >= 0 && x < W && y < H) a[y*W + x] = c; }; pts.forEach(([x, y, g])=>{ if(g < n) p(x + 1, y + 1, '#f6dfae'); }); pts.forEach(([x, y, g])=>{ if(g < n){ p(x, y, '#1c0f0a'); if(g < 5) p(x + 1, y, '#1c0f0a'); } }); f.push(a); });
+  return {W, H, ax: 0, ay: 0, f}; }
+M.shatter = function(el, o){ o = o || {}; const t = tileOf(el), w = t.offsetWidth, h = t.offsetHeight; if(!w || !h) return 0; const px = Math.max(1.5, w/30), W = Math.round(w/px), H = Math.round(h/px);
+  vrRun(t, vrFilm(['shatter', W, H].join(), ()=> vrCracks(W, H, 3)), px, '0px', '0px', [50, 60, 60], 2600); return 1; };
 })(typeof window !== 'undefined' ? window : globalThis);
