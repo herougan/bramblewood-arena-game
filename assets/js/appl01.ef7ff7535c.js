@@ -497,7 +497,6 @@ function levelUpCostRaw(currentLevel, defId){
   const L = Math.max(1, Math.min(9, currentLevel||0)), k = levelCostMult(defId), dust = FORGE_STEP_DUST[L];
   return {dust: Math.round(dust * k), gold: Math.round(dust * 2 / 3 * k)};
 }
-function playerMapReach(){ try{ const p = loadConquestProgress(); let hi = 0; mainConquestMaps().forEach(m=>{ if(!m.reserved && !m.endless   && isMapUnlocked(m, p)){ const n = mapNumberOf(m.id); if(n != null && n > hi) hi = n; } }); return hi; }catch(e){ return 999; } }
 function levelUpCost(currentLevel, defId, uid){
   const raw = levelUpCostRaw(currentLevel, defId), cr = forgeCreditOf(defId, uid);
   return {dust: Math.max(0, raw.dust - cr.dust), gold: Math.max(0, raw.gold - cr.gold), mats: levelUpMats(currentLevel, defId), raw, credit: {dust: Math.min(cr.dust, raw.dust), gold: Math.min(cr.gold, raw.gold)}};
@@ -533,109 +532,6 @@ function speakerFor(who){
   const defs = getCardDefs(), w = String(who||'').trim(), lw = w.toLowerCase();
   const id = defs[w] ? w : defs[lw] ? lw : Object.keys(defs).find(k=> (defs[k].name||'').toLowerCase() === lw);
   return id ? {name: defs[id].name, card: id, icon: defs[id].icon || '💬'} : {name: w || '…', icon:'💬'};
-}
-function playDialogue(id, opts){
-  opts = opts || {};
-  const script = dialogueScript(id); if(!script) return Promise.resolve(null);
-  if(opts.once && loadDialogueFlags()['seen:'+id]) return Promise.resolve(null);
-  if(opts.expand) expandDialogueDock();
-  if(dialoguesPending.has(id)) return Promise.resolve(null);
-  if(!opts.force && dialogueLastPlayed[id] && Date.now() - dialogueLastPlayed[id] < DIALOGUE_REPEAT_MS) return Promise.resolve(null);
-  dialoguesPending.add(id);
-  const tip = /^ex-tut:/.test(id); let at = '', gone = false; if(tip) queueMicrotask(()=>{ at = dlgTipKey(); });
-  const run0 = async ()=>{
-    if(tip && dlgTipKey() !== at){ gone = true; if(typeof expTutAsked !== 'undefined') expTutAsked.delete(id.slice(7));   if(opts.onDone) opts.onDone([]); return null; }
-    const epoch0 = dialogueEpoch;
-    dialogueLastPlayed[id] = Date.now();
-    const staged = opts.stage ? await storyStagePlay(script, id) : 0;
-    if(staged < 0){ if(opts.onDone) try{ opts.onDone([]); }catch(e){} return {replies:[], interrupted:true}; }
-    if(staged && staged >= script.lines.length){ if(opts.once) setDialogueFlag('seen:'+id, true); if(opts.onDone) try{ opts.onDone([]); }catch(e){} return {replies:[]}; }
-    const dock = dialogueDock();
-    if(opts.expand) expandDialogueDock();
-    if(tip) dlgTipPlace(true);
-    if(dialogueDockCollapsed){ const chipB = document.querySelector('#dialogueDock .dlg-chip b'); if(chipB) chipB.textContent = String(Math.min(9, (+chipB.textContent || 0) + 1)); }
-    const replies = [];
-    const byLabel = {}; script.lines.forEach((l,i)=>{ if(l.label) byLabel[l.label] = i; });
-    let i = staged, guard = 0;
-    while(i < script.lines.length && guard++ < 50 && epoch0 === dialogueEpoch){
-      while(window.StoryUI && StoryUI.staging && StoryUI.staging()) await sleep(250);
-      if(epoch0 !== dialogueEpoch) break;
-      const line = script.lines[i];
-      const sp = speakerFor(line.who);
-      const b = document.createElement('div');
-      b.className = 'dlg-line' + (line.options ? ' dlg-to-you' : '');
-      b.innerHTML = `${speakerPortraitHTML(sp)}<div class="dlg-body"><div class="dlg-name">${escapeHtml(sp.name)}</div><div class="dlg-text">${escapeHtml(line.text)}</div></div>`;
-      while(epoch0 === dialogueEpoch && dlgHeld()) await sleep(250);
-      if(epoch0 !== dialogueEpoch) break;
-      dock.appendChild(b);
-      while(dock.children.length > dialogueMaxLines()) dock.firstElementChild.remove();
-      const st = window.StoryUI ? StoryUI.line(b, line, {id, sp, script}) : null;
-      if(!st && hasGsap()) gsap.from(b, {x: -40, opacity: 0, duration: .35, ease: 'power3.out'});
-      if(!st) try{ fxHook('dialogueLine', b, line, id); }catch(e){}
-      let next = i+1;
-      if(line.options){
-        const choice = await new Promise(resolve=>{
-          const row = document.createElement('div'); row.className = 'dlg-replies';
-          const replyMs = Math.round(DIALOGUE_REPLY_MS * dialogueSpeedMul()), replyS = Math.ceil(replyMs/1000);
-          row.innerHTML = line.options.map((o,k)=> `<button type="button" class="btn small dlg-reply" data-k="${k}">${escapeHtml(o.label)}</button>`).join('') + `<span class="dlg-timer" title="Answer within ${replyS} seconds (the clock waits while you point at or focus the replies)"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"></circle></svg><b>${replyS}</b></span>`;
-          b.querySelector('.dlg-body').appendChild(row);
-          const ring = row.querySelector('circle'), num = row.querySelector('.dlg-timer b');
-          let used = 0, last = Date.now(), hover = false;
-          row.addEventListener('pointerenter', ()=>{ hover = true; }); row.addEventListener('pointerleave', ()=>{ hover = false; });
-          const tick = setInterval(()=>{ const now = Date.now(), paused = hover || row.contains(document.activeElement) || dlgHeld(); if(!paused) used += now - last; last = now; row.classList.toggle('is-paused', paused);
-            if(tip && epoch0 === dialogueEpoch && dlgTipKey() !== at){ gone = true; dialogueEpoch++; }
-            if(epoch0 !== dialogueEpoch){ clearInterval(tick); resolve(null); return; }   const left = Math.max(0, replyMs - used); num.textContent = Math.ceil(left/1000); ring.style.strokeDashoffset = String(94.2 * (1 - left/replyMs)); if(!left){ clearInterval(tick); resolve(null); } }, 250);
-          row.querySelectorAll('.dlg-reply').forEach(btn=> btn.onclick = ()=>{ clearInterval(tick); resolve(line.options[+btn.dataset.k]); });
-        });
-        if(epoch0 !== dialogueEpoch){ b.querySelector('.dlg-replies') && b.querySelector('.dlg-replies').remove(); break; }
-        if(tip){
-          b.remove(); if(!choice){ if(opts.onAfk) opts.onAfk(); return {replies, afk:true}; }
-          replies.push(choice.label); if(choice.goto && byLabel[choice.goto] != null) next = byLabel[choice.goto]; i = next; continue;
-        }
-        if(!choice){
-          b.querySelector('.dlg-replies') && b.querySelector('.dlg-replies').remove(); b.classList.remove('dlg-to-you');
-          const bye = document.createElement('div'); bye.className = 'dlg-line';
-          bye.innerHTML = `${speakerPortraitHTML(sp)}<div class="dlg-body"><div class="dlg-name">${escapeHtml(sp.name)}</div><div class="dlg-text">${escapeHtml(afkLineFor(line.who))}</div></div>`;
-          dock.appendChild(bye); if(!(window.StoryUI && StoryUI.line(bye, {who: line.who, text: afkLineFor(line.who)}, {id, sp, script})) && hasGsap()) gsap.from(bye, {x: -40, opacity: 0, duration: .35, ease: 'power3.out'});
-          try{ fxHook('dialogueAfk', bye); }catch(e){}
-          while(dock.children.length > dialogueMaxLines()) dock.firstElementChild.remove();
-          await dialogueWait(2600);
-          Array.from(dock.children).forEach(el=>{ if(hasGsap()) gsap.to(el, {opacity:0, x:-30, duration:.3, onComplete:()=> el.remove()}); else el.remove(); });
-          if(opts.onAfk) try{ opts.onAfk(); }catch(e){}
-          return {replies, afk:true};
-        }
-        if(choice.act) setTimeout(()=> performDialogueAct(choice.act), 700);
-        const reply = document.createElement('div');
-        reply.className = 'dlg-line dlg-mine';
-        reply.innerHTML = `<div class="dlg-body"><div class="dlg-name">You</div><div class="dlg-text">${escapeHtml(choice ? choice.label : '…')}</div></div><span class="dlg-portrait dlg-me">${avatarHTML(loadAvatar(), 34)}</span>`;
-        b.querySelector('.dlg-replies').remove();
-        b.classList.remove('dlg-to-you');
-        dock.appendChild(reply);
-        if(window.StoryUI) StoryUI.mine(reply);
-        if(hasGsap()) gsap.from(reply, {x: 40, opacity: 0, duration: .3, ease: 'power3.out'});
-        while(dock.children.length > dialogueMaxLines()) dock.firstElementChild.remove();
-        replies.push(choice ? choice.label : '…');
-        const target = choice ? choice.goto : line.silent;
-        if(target && byLabel[target]!=null) next = byLabel[target];
-        await dialogueWait(DIALOGUE_GAP_MS * dialogueSpeedMul());
-      } else {
-        if(line.act) setTimeout(()=> performDialogueAct(line.act), 600);
-        if(!(await dialogueWait(Math.max(dialogueReadMs(line.text), st ? st.ms + 1200 * dialogueSpeedMul() : 0))) && i + 1 < script.lines.length) await dialogueWait(DIALOGUE_GAP_MS * dialogueSpeedMul());
-        if(line.goto && byLabel[line.goto]!=null) next = byLabel[line.goto];
-        if(line.goto === '__end') next = script.lines.length;
-      }
-      i = next;
-    }
-    const whole = epoch0 === dialogueEpoch; if(whole && opts.once) setDialogueFlag('seen:'+id, true);
-    if(whole && !tip) await dialogueWait(1800 * dialogueSpeedMul());
-    Array.from(dock.children).forEach(el=>{ if(hasGsap()) gsap.to(el, {opacity:0, x:-30, duration:.3, onComplete:()=> el.remove()}); else el.remove(); });
-    if(opts.onDone) try{ opts.onDone(replies); }catch(e){}
-    return whole ? {replies} : {replies, interrupted:true};
-  };
-  const run = async ()=>{ try{ return await run0(); } finally { dialoguesPending.delete(id); try{ if(window.StoryUI) StoryUI.end(id); }catch(e){} if(tip){ dlgTipPlace(false); const h = document.getElementById('playSubBody'); if(gone && h && currentTab === 'play' && playSubTab === 'expedition' && !matchState) renderExpeditionSubTab(h);   } } };
-  const p = dialogueQueue.then(run, run);
-  dialogueQueue = p.catch(()=>{});
-  return p;
 }
 function wanderingMerchantShopHTML(){
   const w = wanderingMerchantToday(); if(!w) return '';
@@ -688,8 +584,6 @@ function forgeCountBadgeHTML(id){
   return `<span class="ux-copy-count${n > 1 ? ' is-many' : ''}" data-ux-count="${escapeAttr(id)}" tabindex="0" role="note" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}">×${n}</span>`;
 }
 function forgeDisBtnHTML(){ const ds = disenchantSummary(); return `<button type="button" class="btn small ghost" id="forgeDisBtn" ${ds.copies ? '' : 'aria-disabled="true"'} title="${escapeAttr(TX('ui.fg-dis-tip', {c: maxCopiesForRarity('common'), u: maxCopiesForRarity('uncommon'), r: maxCopiesForRarity('rare')}))}">♻️ ${escapeHtml(TX('ui.fg-dis-btn'))}${ds.copies ? ` · ${ds.copies} → ✨ ${ds.dust}` : ''}</button>`; }
-function res3ForgeTabShown(k){ return res3ForgeTabOpen(k) || RES3_FORGE_TAB_TEASED.has(k); }
-function res3ForgeLockedTabHTML(k){ const m = FORGE_MODES[k] || {}; return `<button type="button" role="tab" class="chip forge-mode res3-forge-locked" aria-disabled="true" aria-selected="false" aria-label="${escapeAttr(TX('ui.res3-forge-locked'))}" title="${escapeAttr(TX('ui.res3-forge-locked'))}">${m.icon || ''} <b aria-hidden="true">?</b> <span aria-hidden="true">🔒</span></button>`; }
 function btnCostHTML(cost, extra){
   cost = cost || {}; const defs = getCardDefs(), parts = [];
   const part = (glyph, need, have, label)=>{ if(!need) return; const short = have < need; parts.push(`<span class="bc ${short ? 'is-short' : ''}" title="${escapeAttr(label)}: need ${need}, you have ${have}">${glyph} ${need}</span>`); };

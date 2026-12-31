@@ -41,20 +41,10 @@ function ui23DarkBlindPip(c){ try{ const m = matchState; if(!c || !m || m.over |
   const x = m.engine.darkMissOf(c, pid, m.players); if(!(x > 0)) return '';
   const tip = x >= 1 ? TX('ui.dark-miss-all') : TX('ui.dark-miss-share', {share: x >= 0.5 ? '1/2' : '1/4'});
   return `<span class="abadge blind ui23-darkblind" title="${escapeAttr(tip)}">${iconHTML('blind-now', '🕶️')}</span>`; }catch(e){ return ''; } }
-function persistLocalTxns(){
-  const slim = d=> d && typeof d.art==='string' && d.art.startsWith('data:') ? Object.assign({}, d, {art:'__uploaded__'}) : d;
-  try{ localStorage.setItem(TXNS_KEY, JSON.stringify(localTxns.slice(0,120).map(t=> Object.assign({}, t, {before:slim(t.before), after:slim(t.after)})))); }catch(e){}
-}
 function standardFormatOn(){ try{ return localStorage.getItem(STANDARD_FORMAT_KEY)==='1'; }catch(e){ return false; } }
 function getDraftableIds(includeHidden){
   const defs = getCardDefs();
   return Object.keys(defs).filter(id=>!defs[id].token && !defs[id].test && !defs[id].hero && defs[id].cardType!=='materia' && !defs[id].derivedFrom && (includeHidden || !isCardHiddenForPlayer(defs[id])) && !hofBlocked(defs[id], defs));
-}
-async function logTxn(entry){
-  entry.at = nowIso();
-  entry.source = entry.source || 'Codex';
-  if(!dbHandle){ localTxns.unshift(entry); if(localTxns.length>300) localTxns.pop(); persistLocalTxns(); return; }
-  try{ await dbHandle.collection('txns').add(entry); }catch(e){   }
 }
 function eng27Vfx(ev){
   if(!ev || !matchState) return; const m = matchState; const fl = (el, txt, cls)=>{ if(el) try{ floatText(el, txt, cls); }catch(e){} };
@@ -261,24 +251,6 @@ function lumberDrawNudges(m){
     const tag = document.createElement('span'); tag.className = 'lumber-nudge'; tag.setAttribute('aria-hidden', 'true'); tag.textContent = '🪵 Needs Lumber';
     el.appendChild(tag); setTimeout(()=> tag.remove(), 3600); });
 }
-function lifetimeDuplicates(id){ return Math.max(myCardDupsLifetime[id]|0, Math.max(0, (myCardCopies[id]||[]).filter(c=> !(c && c.m)).length - 1)); }
-function grantCardCopy(id, opts){
-  if(!id) return;
-  if(!myCardCopies[id]) myCardCopies[id] = [];
-  if(myCardCopies[id].length || myUnlockedCardIds.has(id)) myCardDupsLifetime[id] = lifetimeDuplicates(id) + 1;
-  const forcedShiny = !!(opts && typeof opts.shiny === 'boolean');
-  const shiny = forcedShiny ? opts.shiny : Math.random() < SHINY_CHANCE;
-  lastGrantWasShiny = shiny;
-  const copy = {foil: !!(opts && opts.foil)};
-  if(copy.foil && opts.finish && opts.finish !== 'auto') copy.finish = opts.finish;
-  if(shiny) copy.shiny = true;
-  try{ ensureCopyModel(); }catch(e){}
-  if(copyModelReady){ copy.uid = newCopyUid(); copy.level = copyBaseLevelOf(id); }
-  myCardCopies[id].push(copy);
-  if(copyModelReady && copy.level > 0) try{ if(hatchlingIds().has(id)){ syncBestLevel(id); saveCardLevels(); } }catch(e){}
-  saveCardCopies();
-  if(shiny && !forcedShiny) setTimeout(()=>{ try{ const d = getCardDefs()[id]; showToast(TX('toast.shiny-your-new-came-out-shiny', {v1: d ? d.name : 'card'}), 'ok'); SoundKit.unlockChime && SoundKit.unlockChime(); }catch(e){} }, 900);
-}
 function isUnlimitedCard(id){ return false; }
 function deckCopyLevels(id, n){
   copyModelOn(); copyModelSync(id); const a = myCardCopies[id] || [], o = copyOrder(id), out = [];
@@ -287,11 +259,6 @@ function deckCopyLevels(id, n){
     while(out.length < n) out.push(copyBaseLevelOf(id)); return out.sort((x, y)=> y - x); }
   for(let k = 0; k < n; k++) out.push(k < o.length ? copyLevel(id, a[o[k]]) : copyBaseLevelOf(id));
   return out;
-}
-function canLeadDef(d){
-  if(!d || d.token || d.test || d.hero || !(!d.cardType || d.cardType === 'unit')) return false;
-  if(d.effects && (d.effects.leader || d.effects.dictator)) return true;
-  return RARITY_TIER_BANDS.indexOf(d.rarity || 'common') >= RARITY_TIER_BANDS.indexOf('heroic');
 }
 function matchLeaderId(){ const defs = getCardDefs(); return myLeaderId && canLeadDef(defs[myLeaderId]) ? myLeaderId : null; }
 function heroAwardBattle(m){
@@ -367,23 +334,6 @@ function rewardXpBarHTML(m){
   const at = xpBarSpec(shown, shown); at.gainText = spec.gainText; at.gainShown = m.xpShown != null;
   return `<div class="wl-xp">${window.FX.F.xpBarHTML(at)}</div>`;
 }
-function syncRewardXpBar(){
-  const m = typeof matchState !== 'undefined' ? matchState : null; if(!resultsShowXpBar(m) || pl1XpOnMap(m)) return;
-  const bar = document.querySelector('.winloss-card .wl-xp .fxf-xp'); if(!bar) return;
-  const from = m.xpShown != null ? m.xpShown : m.xpBefore, to = loadXp().xp; if(!(to > from) && m.xpShown != null) return;
-  const spec = xpBarSpec(from, to); spec.gainText = to > m.xpBefore ? TX('results.xp-gain', {n: Math.round(to - m.xpBefore)}) : '';
-  m.xpShown = to;
-  window.FX.F.xpBarFill(bar, spec, {calm: reducedMotion() || !fxAtLeast('med') || !hasGsap(), delay: m._xpBarFilled ? 0 : .7, sound: k=>{ try{ SoundKit[k] && SoundKit[k](); }catch(e){} }});
-  m._xpBarFilled = true;
-}
-function dopaQueue(kind, play, extra){
-  if(kind === 'rank') dopaResultsAt = 0; if(dopaQ.length >= 6) return false;
-  const j = Object.assign({kind, play}, extra);
-  if(kind === 'claim'){ dopaQ.unshift(j); const st = window.FX && FX.V && FX.V.dopaState ? FX.V.dopaState() : null;
-    if(st && st.open && !st.plan.modal){ const cut = dopaCurJob; if(cut && DOPA_AGAIN.has(cut.kind)) dopaQ.splice(1, 0, cut); FX.V.dopaStop(); } }
-  else dopaQ.push(j);
-  dopaPump(); return true;
-}
 function deckLevelGapClass(enemy, mine){
   enemy = Math.max(0, +enemy||0); mine = Math.max(0, +mine||0);
   if(mine > 0 && enemy > 0){
@@ -397,45 +347,9 @@ function deckLevelGapClass(enemy, mine){
   if(enemy > base*1.10) return 'lv-orange';
   return 'lv-green';
 }
-function swapOffersShown(){ try{ return +localStorage.getItem(SWAP_OFFERS_KEY) || 0; }catch(e){ return SWAP_OFFERS_MAX; } }
-function swapTutorialDone(){ try{ return !!loadDialogueFlags()[SWAP_TUTORIAL_FLAG] || (featureUnlocked('deck') && (loadConquestProgress().completed||[]).some(id=> !/^mtut:/.test(id))); }catch(e){ return false; } }
-function noteGainedForSwap(id, source){
-  try{
-    if(SWAP_SKIP_SOURCES.has(source) || adminModeEnabled) return;
-    if(swapOffersShown() >= SWAP_OFFERS_MAX || !swapTutorialDone()) return;
-    if(!dominatedDeckCard(id)) return;
-    queueDeckSwap({id, natural:true, strict:true});
-  }catch(e){}
-}
 function mapTitleHold(){ const shown = !!document.querySelector('.fxg-title-stage'); if(shown && mapTitleDue) mapTitleDue = 'shown'; else if(!shown && mapTitleDue === 'shown') mapTitleDue = false;
   const on = Date.now() < mapTitleHoldUntil || shown || !!document.querySelector('.map-gate.is-opening')   || (mapTitleDue === true && Date.now() < mapTitleHoldUntil + 2500);
   if(!on){ mapTitleHoldSince = 0; mapTitleDue = false; return false; } if(!mapTitleHoldSince) mapTitleHoldSince = Date.now(); if(Date.now() - mapTitleHoldSince > 9000){ mapTitleHoldUntil = 0; mapTitleDue = false; return false; } return true; }
-function isTutorialCopySource(source){ return source === 'tutorialReward' || source === 'tutorialBonus' || source === 'starterDeck'; }
-function tutorialHatchlingIfAllZero(id){
-  const d = copyBaseDef(id); if(!d || cardBaseLevel(d) <= 0 || topCopyLevel(id) > 0 || (myCardLevels[id] | 0) > cardBaseLevel(d)) return;
-  if(myCardLevels[id] === cardBaseLevel(d)){ delete myCardLevels[id]; try{ saveCardLevels(); }catch(e){} }
-  if(!hatchlingIds().has(id)){ hatchlingIds().add(id); saveHatchlings(); }
-}
-function factionCopyLevel0(id){
-  try{ if(!FACTION_COPY_LEVEL0 || !copyModelOn()) return; const d = copyBaseDef(id); if(!isFactionLevel0Def(d)) return;
-    const a = myCardCopies[id] || [], c = a[a.length - 1]; if(!c) return;
-    if(a.slice(0, -1).some(x=> x && copyLevel(id, x) > 0) || (myCardLevels[id] | 0) > cardBaseLevel(d)) return;
-    c.level = 0; c.lv0 = 1; if(cardBaseLevel(d) > 0) c.hatch = 1;
-    tutorialHatchlingIfAllZero(id); saveCardCopies(); }catch(e){}
-}
-function isBabyLevelDef(d){ return !!(d && d.kind === 'baby' && !d.token && !d.test); }
-function isEggChoiceDef(d){ return !!(isBabyLevelDef(d) && d.hatchInto); }
-function babyCopyLevel0(id){
-  try{ if(!copyModelOn()) return; const d = copyBaseDef(id); if(!isBabyLevelDef(d)) return;
-    const a = myCardCopies[id] || [], c = a[a.length - 1]; if(!c) return;
-    c.level = 0; c.lv0 = 1; if(cardBaseLevel(d) > 0) c.hatch = 1;
-    tutorialHatchlingIfAllZero(id); saveCardCopies(); }catch(e){}
-}
-function eggChoiceForNewCopy(id){ try{ const a = myCardCopies[id] || [], c = a[a.length - 1]; if(c && c.uid) queueEggChoice(id, c.uid); }catch(e){} }
-function queueEggChoice(id, uid){
-  if(!id || !uid || !isEggChoiceDef(copyBaseDef(id))) return false;
-  const q = eggChoiceQueue(); if(!q.some(x=> x && x.id === id && x.uid === uid)) q.push({id, uid}); saveEggChoiceQueue(q); scheduleEggChoice(); return true;
-}
 function lossTitle(m){
   try{ const h = m.players[2].hq; if(h.hp / h.maxHp <= 0.25) return TX('results.better-luck-next-time'); }catch(e){}
   return 'Defeat!';
@@ -1861,15 +1775,6 @@ function rankLessonHTML(m){
 function isBossResults(m){ return !!(m && m.winner === 1 && !m.raidFull && m.mode !== 'pc' && m.mode !== 'tutorial' && m.conquestNode && CRIMSON_RESULT_KINDS.has(m.conquestNode.kind) && !towerResultsFloor(m)); }
 function isTowerResults(m){ return !!(m && m.winner === 1 && !m.towerReplay && !m.raidFull && m.mode === 'conquest' && towerResultsFloor(m) > 0); }
 function rewardCastleDrops(m){ return ((m && m.conquestCastleDrops) || []).filter(x=> x && CHARACTER_DEFS[x.id]); }
-function res3FanHTML(tiles, kind){
-  const order = [], by = new Map();
-  (tiles || []).forEach(t=>{ if(!by.has(t.key)){ by.set(t.key, []); order.push(t.key); } by.get(t.key).push(t); });
-  const groups = order.map(k=>{ const g = by.get(k), n = g.length;
-    if(n === 1) return `<div class="res3-g">${g[0].html}</div>`;
-    const behind = Math.min(n - 1, 3), copy = g[0].copy || '';
-    return `<div class="res3-g is-stack" style="--c:${behind}" role="group" aria-label="${escapeAttr(g[0].name + ' ×' + n)}">${Array.from({length: behind}, (_, i)=> `<div class="res3-copy" style="--k:${behind - i}" aria-hidden="true">${copy}</div>`).join('')}${g[0].html}<b class="res3-n" aria-hidden="true">×${n}</b></div>`; });
-  return `<div class="rw-cards res3-fan res3-fan-${kind}" style="--g:${groups.length}">${groups.join('')}</div>`;
-}
 function rewardsPanelHTML(m){
   const secs = [];
   const reward = m.conquestRewardEarned;
@@ -2554,7 +2459,6 @@ function fxHostAt(el, ms, at){
 function fx9GuardUp(c){ return !!c && !(c.wait > 0) && !c.stunned && !(c.frozen > 0) && !(c.asleep > 0) && !(c.playingDead != null && c.playingDead !== false) && !c.petrified && !(c.bound > 0) && !c.chained && !c.hibernating && c.diveAloft == null; }
 function fx9GuardMem(c, up){ const m = typeof matchState !== 'undefined' ? matchState : null; if(!m || !c || c.uid == null) return up;
   const mem = m._fx9Guard || (m._fx9Guard = new Map()), k = String(c.uid), was = mem.has(k) ? mem.get(k) : up; mem.set(k, up); return was; }
-function ui23Rect(r){ return r && r.width > 0 && r.height > 0 ? r : null; }
 function floatText(el, text, cls, opts){
   if(!el) return;
   if(floatDetachDepth > 0 && el.closest && el.closest('.board-card[data-uid]')){ const uid = el.closest('.board-card[data-uid]').dataset.uid;
@@ -4023,15 +3927,6 @@ function packCoverArt(pack, k){
   return defs[ids[(Math.abs(k|0)) % ids.length]].art;
 }
 function packRevealBusy(){ const ov = document.getElementById('packOpenOverlay'); return packRevealInFlight || !!(ov && !ov.hidden) || packRevealQueue.length > 0; }
-function packRevealReady(){
-  const ov = document.getElementById('packOpenOverlay'); if(ov && !ov.hidden) return false;
-  { const ag = document.getElementById('authGateOverlay'); if((ag && !ag.hidden) || document.querySelector('.bw-sheet-ov')) return false; }
-  if(typeof matchState !== 'undefined' && matchState) return false;
-  if(document.querySelector('.winloss-overlay')) return false;
-  if(packHoldForReplay && Date.now() - packHoldForReplay < 6000) return false;
-  try{ if(document.querySelector('.map-veil, .pl1-xp-float') || mapTitleHold() || (pl1XpPending && Date.now() - pl1XpPending.at < 15000 && !(typeof matchState !== 'undefined' && matchState))) return false; }catch(e){}
-  return true;
-}
 function floatRewardPackUp(then){
   const f = rewardPackFloat; rewardPackFloat = null;
   if(!f || Date.now() - f.at > 10000 || reducedMotion() || !hasGsap()){ then(); return; }
