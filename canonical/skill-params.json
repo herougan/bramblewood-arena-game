@@ -32,7 +32,8 @@
   "form": "bolt = a bolt (Speed 1, before the rest swing); default an arrow (Speed 0, after the swings)",
   "every": "round = it delivers every round it is Ready (Delivery every round); default once",
   "el": "the element it attunes: heat (fire, the default), cold (ice), acid, water, shock (lightning) (Attunement, SKILLS3-B)",
-  "do": "the action in braces (Carrion {action}): a trigger action {do, who, amount ...}, run On Any Death instead of the heal (ENGSK1208)"
+  "do": "the action in braces (Carrion {action}): a trigger action {do, who, amount ...}, run On Any Death instead of the heal (ENGSK1208)",
+  "life": "how long the tile lies (ZONES1): 'once' (spent by the first unit it acts on), a number of rounds (3 when left out), or 'fight'"
  },
  "families": {
   "diurnal": {
@@ -1502,6 +1503,318 @@
    "stat": null,
    "ability": null,
    "about": "SKNEW2 (2026-12-13, decision SKMAP2-1 a, the owner's Maps 0-40 table: Fossil and Excavate on Map 31): Excavate N, when played, N digs: a Fossil card (card tag \"Fossil\") from your deck, else a random card from your discard. kind raise = Unearth N (key unearth): MAPORDER1-E's Excavate, N graveyard creatures come back as Fossils (half stats, no skills, Wait 1, tokens)."
+  },
+  "zoneHealing": {
+   "params": {
+    "life": "zoneHealingLife"
+   },
+   "default": "When played, on its own slot: heals the unit on it 2 each round, for 3 rounds",
+   "number": 2,
+   "stat": {
+    "v": 3,
+    "life": "fight"
+   },
+   "ability": null,
+   "about": "ZONES1 (2027-01-01): lays the healing tile (engine ZONE_SKILLS, TILE_KINDS). v = N; life = how long it lies."
+  },
+  "zoneCleansing": {
+   "params": {
+    "life": "zoneCleansingLife"
+   },
+   "default": "When played, on its own slot: takes 1 bad status off the unit on it each round, for 3 rounds",
+   "number": 1,
+   "stat": {
+    "v": 2,
+    "life": "fight"
+   },
+   "ability": null,
+   "about": "ZONES1 (2027-01-01): lays the cleansing tile (engine ZONE_SKILLS, TILE_KINDS). v = N; life = how long it lies."
+  },
+  "zoneArmoured": {
+   "params": {
+    "life": "zoneArmouredLife"
+   },
+   "default": "When played, on its own slot: +1 Armor to the unit on it, for 3 rounds",
+   "number": 1,
+   "stat": {
+    "v": 2,
+    "life": "fight"
+   },
+   "ability": null,
+   "about": "ZONES1 (2027-01-01): lays the armoured tile (engine ZONE_SKILLS, TILE_KINDS). v = N; life = how long it lies."
+  },
+  "zoneSharpening": {
+   "params": {
+    "life": "zoneSharpeningLife"
+   },
+   "default": "When played, on its own slot: +1 Attack to the unit on it, for 3 rounds",
+   "number": 1,
+   "stat": {
+    "v": 2,
+    "life": "fight"
+   },
+   "ability": null,
+   "about": "ZONES1 (2027-01-01): lays the sharpening tile (engine ZONE_SKILLS, TILE_KINDS). v = N; life = how long it lies."
+  },
+  "zoneFragile": {
+   "params": {
+    "life": "zoneFragileLife"
+   },
+   "default": "When played, on the enemy slot facing it: the unit on it takes 1 more from each hit, for 3 rounds",
+   "number": 1,
+   "stat": {
+    "v": 2,
+    "life": "fight"
+   },
+   "ability": null,
+   "about": "ZONES1 (2027-01-01): lays the fragile tile (engine ZONE_SKILLS, TILE_KINDS). v = N; life = how long it lies."
+  },
+  "zoneWeak": {
+   "params": {
+    "life": "zoneWeakLife"
+   },
+   "default": "When played, on the enemy slot facing it: -1 Attack to the unit on it, never below 1, for 3 rounds",
+   "number": 1,
+   "stat": {
+    "v": 2,
+    "life": "fight"
+   },
+   "ability": null,
+   "about": "ZONES1 (2027-01-01): lays the weak tile (engine ZONE_SKILLS, TILE_KINDS). v = N; life = how long it lies."
+  },
+  "zoneSpikes": {
+   "params": {
+    "life": "zoneSpikesLife"
+   },
+   "default": "When played, on the enemy slot facing it: Bleed 1 on entering and each round, for 3 rounds",
+   "number": 1,
+   "stat": {
+    "v": 2,
+    "life": "fight"
+   },
+   "ability": null,
+   "about": "ZONES1 (2027-01-01): lays the spikes tile (engine ZONE_SKILLS, TILE_KINDS). v = N; life = how long it lies."
+  },
+  "zoneSlime": {
+   "params": {
+    "life": "zoneSlimeLife"
+   },
+   "default": "On Hit, under the unit it hits: Corrode 1 on entering and each round, for 3 rounds",
+   "number": 1,
+   "stat": {
+    "v": 2,
+    "life": "fight"
+   },
+   "ability": null,
+   "about": "ZONES1 (2027-01-01): lays the acidSlime tile (engine ZONE_SKILLS, TILE_KINDS). v = N; life = how long it lies."
+  },
+  "zoneWeb": {
+   "params": {
+    "life": "zoneWebLife"
+   },
+   "default": "When played, on the enemy slot facing it: Webbed while on it, for 3 rounds",
+   "number": 1,
+   "stat": {
+    "v": 2,
+    "life": "fight"
+   },
+   "ability": null,
+   "about": "ZONES1 (2027-01-01): lays the web tile (engine ZONE_SKILLS, TILE_KINDS). v = N; life = how long it lies."
+  },
+  "zonePowder": {
+   "params": {
+    "life": "zonePowderLife"
+   },
+   "default": "When played, on the enemy slot facing it: Stun 1 on entering, for 3 rounds",
+   "number": 1,
+   "stat": {
+    "v": 2,
+    "life": "fight"
+   },
+   "ability": null,
+   "about": "ZONES1 (2027-01-01): lays the powder tile (engine ZONE_SKILLS, TILE_KINDS). v = N; life = how long it lies."
+  },
+  "zonePutrid": {
+   "params": {
+    "life": "zonePutridLife"
+   },
+   "default": "On Death, on the enemy slot facing it: Stench 1 on entering and each round, for 3 rounds",
+   "number": 1,
+   "stat": {
+    "v": 2,
+    "life": "fight"
+   },
+   "ability": null,
+   "about": "ZONES1 (2027-01-01): lays the putrid tile (engine ZONE_SKILLS, TILE_KINDS). v = N; life = how long it lies."
+  },
+  "zonePoison": {
+   "params": {
+    "life": "zonePoisonLife"
+   },
+   "default": "When played, on the enemy slot facing it: Poison 1 on entering and each round, for 3 rounds",
+   "number": 1,
+   "stat": {
+    "v": 2,
+    "life": "fight"
+   },
+   "ability": null,
+   "about": "ZONES1 (2027-01-01): lays the poison tile (engine ZONE_SKILLS, TILE_KINDS). v = N; life = how long it lies."
+  },
+  "zoneFire": {
+   "params": {
+    "life": "zoneFireLife"
+   },
+   "default": "On Hit, under the unit it hits: 2 fire damage each round, for 3 rounds",
+   "number": 2,
+   "stat": {
+    "v": 3,
+    "life": "fight"
+   },
+   "ability": null,
+   "about": "ZONES1 (2027-01-01): lays the lava tile (engine ZONE_SKILLS, TILE_KINDS). v = N; life = how long it lies."
+  },
+  "zoneMud": {
+   "params": {
+    "life": "zoneMudLife"
+   },
+   "default": "When played, on the enemy slot facing it: Wait +1 on entering; no Quick, Swift or Pounce on it, for 3 rounds",
+   "number": 1,
+   "stat": {
+    "v": 2,
+    "life": "fight"
+   },
+   "ability": null,
+   "about": "ZONES1 (2027-01-01): lays the mud tile (engine ZONE_SKILLS, TILE_KINDS). v = N; life = how long it lies."
+  },
+  "zoneSpores": {
+   "params": {
+    "life": "zoneSporesLife"
+   },
+   "default": "On Death, on the enemy slot facing it: Confused on entering and each round, for 3 rounds",
+   "number": 1,
+   "stat": {
+    "v": 2,
+    "life": "fight"
+   },
+   "ability": null,
+   "about": "ZONES1 (2027-01-01): lays the spores tile (engine ZONE_SKILLS, TILE_KINDS). v = N; life = how long it lies."
+  },
+  "zoneWater": {
+   "params": {
+    "life": "zoneWaterLife"
+   },
+   "default": "When played, on the enemy slot facing it: Wet on entering, 1 water damage a round to units that are not Tide, for 3 rounds",
+   "number": 1,
+   "stat": {
+    "v": 2,
+    "life": "fight"
+   },
+   "ability": null,
+   "about": "ZONES1 (2027-01-01): lays the deepWater tile (engine ZONE_SKILLS, TILE_KINDS). v = N; life = how long it lies."
+  },
+  "zoneBounty": {
+   "params": {
+    "life": "zoneBountyLife"
+   },
+   "default": "When played, on the enemy slot facing it: whoever kills the unit on it: the killer's side gets 1 Gold, for 3 rounds",
+   "number": 1,
+   "stat": {
+    "v": 2,
+    "life": "fight"
+   },
+   "ability": null,
+   "about": "ZONES1 (2027-01-01): lays the bounty tile (engine ZONE_SKILLS, TILE_KINDS). v = N; life = how long it lies."
+  },
+  "zoneMist": {
+   "params": {
+    "life": "zoneMistLife"
+   },
+   "default": "When played, on its own slot: swings and shots at the unit on it miss 1 in 3, as in Thick Fog, for 3 rounds",
+   "number": 1,
+   "stat": {
+    "v": 2,
+    "life": "fight"
+   },
+   "ability": null,
+   "about": "ZONES1 (2027-01-01): lays the mist tile (engine ZONE_SKILLS, TILE_KINDS). v = N; life = how long it lies."
+  },
+  "zoneSun": {
+   "params": {
+    "life": "zoneSunLife"
+   },
+   "default": "When played, on its own slot: it is day for the unit on it, for 3 rounds",
+   "number": 1,
+   "stat": {
+    "v": 2,
+    "life": "fight"
+   },
+   "ability": null,
+   "about": "ZONES1 (2027-01-01): lays the sun tile (engine ZONE_SKILLS, TILE_KINDS). v = N; life = how long it lies."
+  },
+  "zoneShade": {
+   "params": {
+    "life": "zoneShadeLife"
+   },
+   "default": "When played, on its own slot: it is night for the unit on it, for 3 rounds",
+   "number": 1,
+   "stat": {
+    "v": 2,
+    "life": "fight"
+   },
+   "ability": null,
+   "about": "ZONES1 (2027-01-01): lays the shade tile (engine ZONE_SKILLS, TILE_KINDS). v = N; life = how long it lies."
+  },
+  "zonePuddle": {
+   "params": {
+    "life": "zonePuddleLife"
+   },
+   "default": "When played, on its own slot: it rains for the unit on it, and it is Wet, for 3 rounds",
+   "number": 1,
+   "stat": {
+    "v": 2,
+    "life": "fight"
+   },
+   "ability": null,
+   "about": "ZONES1 (2027-01-01): lays the puddle tile (engine ZONE_SKILLS, TILE_KINDS). v = N; life = how long it lies."
+  },
+  "zoneTeleport": {
+   "params": {
+    "life": "zoneTeleportLife"
+   },
+   "default": "When played, on its own slot: two ends of one row; the units on them change places as each round ends, for 3 rounds",
+   "number": 1,
+   "stat": {
+    "v": 2,
+    "life": "fight"
+   },
+   "ability": null,
+   "about": "ZONES1 (2027-01-01): lays the teleport tile (engine ZONE_SKILLS, TILE_KINDS). v = N; life = how long it lies."
+  },
+  "zonePower": {
+   "params": {
+    "life": "zonePowerLife"
+   },
+   "default": "When played, on its own slot: electrical skills of the unit on it +1, for 3 rounds",
+   "number": 1,
+   "stat": {
+    "v": 2,
+    "life": "fight"
+   },
+   "ability": null,
+   "about": "ZONES1 (2027-01-01): lays the power tile (engine ZONE_SKILLS, TILE_KINDS). v = N; life = how long it lies."
+  },
+  "zoneCurse": {
+   "params": {
+    "life": "zoneCurseLife"
+   },
+   "default": "When played, on the enemy slot facing it: Curse +1 each round: it deals and takes that much more on each hit, and deals it to every other unit when it dies, for 3 rounds",
+   "number": 1,
+   "stat": {
+    "v": 2,
+    "life": "fight"
+   },
+   "ability": null,
+   "about": "ZONES1 (2027-01-01): lays the curse tile (engine ZONE_SKILLS, TILE_KINDS). v = N; life = how long it lies."
   }
  },
  "_aboutKinds": "ENG39 (2026-11-09, owner decision DES2-3 a): a family may list kinds, its named versions: {\"<selector>\": {\"<value>\": \"<old key>\"}}. On a card the old skill is written as the family key with the selector, e.g. \"daunt\": {\"v\": 1, \"lasts\": \"lasting\"} (was \"weaken\": 1), \"carnage\": {\"v\": 5, \"who\": \"any\"} (was \"requiem\": 5); a kind that is itself a family keeps its parts (\"arrow\": {\"v\": 3, \"swings\": \"never\", \"style\": \"drop\"}). A kind named by two selectors at once is listed in \"kindSets\": [{\"match\": {\"type\": \"fire\", \"form\": \"bolt\"}, \"key\": \"fireBolt\"}]. Expanding gives back the old key, so its rule and its price are unchanged; old keys still read. A card that holds two versions of one family keeps the second as its old key."

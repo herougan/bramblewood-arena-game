@@ -1,3 +1,31 @@
+## 2027-01-01 Package ZONES2, parts 1-3: the zones in the player's hands
+- **Names, one word each** (suggestions): Wellspring, Bathe, Palisade, Whetstone, Undermine, Weary, Caltrops, Slime, Webbing, Dusting, Putrid, Taint, Firebrand, Mudsling, Spores, Drench, Wanted, Haze, Clearing, Gloom, Splash, Burrow, Dynamo, Jinx; and Disarm. Each with a line and an icon, 12 languages.
+- **On the board:** a zone shows its icon, a + or − for whoever stands there, and its life on the rim: dashed is once, a number is rounds, solid is the whole fight. Hover or tap it and it says what it does and how long. A cursed unit carries its number.
+- **Codex:** a Zones chapter in the Skills book, with the zones you have seen lie or whose skill you have met. **Card editor:** every zone skill with N and how long; Lay Tile has the same choice.
+- **A Bounty zone pays Lumber,** and Gold only to a side that has a use for it (Barter, Gilded).
+- Refers to: (a) Into the Breach (titles only, `docs/knowledge/zones.md`) · (b) recognition over recall; colour never alone (WCAG 1.4.1).
+- **Code:** `ZONE_LOOK`, `ZONE_SK`, `zoneTileHTML`, and `ZONE_FX`, the one table of moments (lay, act, end, swap, burst) for the effects and sounds to come. Tests: `zones1` (132), `tests/e2e/zones2_2027_01_01.py`. Decisions ZONES2-1, ZONES2-2.
+## 2027-01-01 Package OPT22: slow buttons show at once that they heard you
+- **Players (touch):** Fight, Edit Deck, Trail, the bottom bar, Main Menu, the Codex's tabs, cards and Reveal stats look pressed right after the tap, then do their work. The work itself takes as long as before.
+- **Measured** (`tools/perf/taps.js`, 4x, medians of 3, busy machine): ledger row C13. Most are still over 200 ms.
+- **Code:** arena_app.js `OPT22_SLOW` (one window listener: paint, then the same click again; mouse, keys and scripts unchanged), `.bw-tapped`. Test: `opt22`. The fight redraw (C5) was not touched.
+
+## 2027-01-01 Package ZONES1 + INJURY1, step 1: the rules of zones on the slots, and Injury as a hit (owner 01-01 03:41)
+- **Injury N** (was Injured): the card takes N damage when you play it, with a number and a log line. Armor and Shields don't stop it; it never kills its own card. A spawned, mustered, revived or summoned unit is whole. Only the Wolverine and the Ember Jackal carry it.
+- **A tile lies once, for N rounds, or the whole fight:** any kind, the card says which.
+- **19 new zones,** on no card yet: Healing, Cleansing, Armor, Sharpening, Fragile, Weak, Spikes, Acid Slime, Web, Powder, Putrid Remains, Bounty, Mist, Sun, Shade, Puddle, Teleport, Power, Curse. 24 zone skills lay them and the older tiles; **Disarm N** clears them.
+- **The CPU** steps on good zones, keeps off bad ones, and knows what laying and clearing them is worth.
+- **A fight you come back to keeps its tiles** (they were lost on a reload; a field's channels were dug again in other places).
+- **Numbers:** the two cards' 21 fights at 400 games, old against new, seed 9100: 17 the same, mean -0.1 points, most -1.2 (17-A-3), none changes band. Card matrix: 0 failures, 30 changed results, every one with the Wolverine or the Ember Jackal in it (it sets units on the board without playing them, so they are whole now).
+- **Unchanged:** every fight without those two cards (199 mixed fights event for event; 28 fights of four maps at 6 games). The zones' looks, rule texts and Codex page are step 2, prices and carriers step 3.
+- Refers to: (a) Into the Breach's and Faeria's tiles, Runeterra's landmarks (titles only: `docs/knowledge/zones.md`) · (b) one tile a slot and one number a tile (Hick's law).
+- **Code:** `TILE_KINDS`, `layTile`, `endFloor`, `ZONE_SKILLS`, `teleportTick`, `curseBurst`, `defuseList`, `aiTileWorth` in the engine; families in `canonical/skill-params.json`. Test: `tests/zones1-2027-01-01.js`. Decisions INJURY1-1, ZONES1-1 to -8.
+## 2027-01-01 Package EDITOR2: the deck editor on one glance
+- **Player:** on a phone the first row of cards you can add is now on the first screen. The deck stays at the top while you scroll the cards: count, leader, how long its cards wait (0 to 4+), its attack elements and a swipe row of its cards. The Bramble and leader are small, Stats and Suggest swap are icons on a phone, and the star on the deck's tab says which deck is the main one. Tablets get the one-row deck too.
+- **Numbers:** first pool card at 533 to 545 of 844 px (before 704, mostly hidden); at 360x780 the first row ends by the bottom bar; 1366: 525 of 768. Rules, limits and saves unchanged.
+- **Refers to:** (a) Marvel Snap's deck editor, the deck and the collection on one page · (b) Recognition rather than recall (Nielsen 6); Hick's law.
+- **Code:** `ed2Mini`, the EDITOR2 blocks in `arena_template.html`. Test `tests/editor2-2027-01-01.js`. Pictures: `docs/design/editor2/`.
+
 ## 2026-12-31 Package FIRSTHOUR2: the first fifteen minutes say one thing at a time
 A script played a new player's whole way on the built page (name, side, both lessons, Map 0, the first pack, the village, a lost fight, the next day; phone and computer, both sides, English and German, reduced motion).
 - **Players, one message at a time:** on every screen size one toast shows, the next when it is gone (it was four at once on a computer; on a phone a new one threw the old one out unread). An error comes at once. Toasts wait for a guide tip, a map's name and a story scene; the road's news waits for the end of a fight (it lay over your first hand); a hint about the road waits until you are on the road.
@@ -8,6 +36,14 @@ A script played a new player's whole way on the built page (name, side, both les
 - **Other languages:** guide tips were half English ("Fliegend: Dodges half von all attacks from units without Fliegend"); skill and status tips, the reward window, a title won, the rival's line, defeat quotes and the swap question are whole sentences again. The Wandering Traveller speaks 12 languages.
 - **Refers to:** (a) Clash Royale's and Marvel Snap's first minutes · (b) Hick's law, one thing at a time; visibility of system status (Nielsen).
 - **Code:** `showToast` / `toastTurn` (one queue decides who speaks; a scene waits for a message, too: `s1lBusy`), `storyGuideArrive`, `passiveTipCandidates`, `queueMultiDeckSwap`. The walk: `docs/design/firsthour2/walk.js`; list, times and pictures: `docs/design/firsthour2-log-2026-12-31.md`. Test: `tests/firsthour2-2026-12-31.js`. Decisions FIRSTHOUR2-1 to -4.
+## 2027-01-01 Package FACTIONKIT2: the Hummingbirds start as strong as the Otters
+- **Players:** the Hummingbirds' two tutorial cards changed: Nectar Sipper 3/4 with Wait 1 (was 2/3), Sunthroat Courier 2/4 that acts at once (was 2/5 with Wait 1). A new Hummingbird player's untouched deck now wins 70% of Thicket Swarm and 71% of Farm Raid (was 44% and 36%; the Otters 67% and 60%). The Thistle Baron plays Meadow Rabbits for Honey Bees and is a little gentler (34% to 39%, target 40).
+- **Gap** Hummingbirds to Otters, both decks never edited, 400 games a fight on three seeds, Maps 0 to 4: -19 / -7 / -1 / -8 / -2 points before, -2 / -4 / +6 / -5 / +3 now. Not even fight by fight: 0-3 favours the Hummingbirds by about 12, Map 0's last fight the Otters by about 15. FACTIONKIT2-1.
+- **PT1-1:** an untouched deck wins 1-3 / 1-4 / 1-5 at 79 / 72 / 31% (Otters) and 74 / 68 / 28% (Hummingbirds), all above half the target.
+- **Measured on the way:** without Flying the Hummingbirds would win 25 points less on Maps 0-4, so Flying keeps its price. The starting decks and the live tutorial row are unchanged.
+- **Also:** Ashen X (39-7) has Shield 39 (was 20, BALROAD18-10). Tool: `tools/factionkit2/kit_2027_01_01.js`. The Hummingbird comparison decks of 12-25 (`gd4-hb`) are older than this week's cards: rebuild before use.
+- **Golden fights:** 171 of 39,920 changed, all with one of four cards whose numbers moved since the last golden (these two, the Springbok's list and the Rinkhals of the batch) or a random deck holding one.
+
 ## 2027-01-01 Package JOURNEY1: two stories told by three cards each (owner C-2)
 - **Player:** Otter Kit, Otter Ferryman, Rivergate Consul, and Greyplume Fledgling, Sunthroat Courier, Sunspire Choirmother show "Their story" on their card page: three portraits and a line each, unmet ones dark. With both stories on one board the Otter says one line, once a fight.
 - Also: the chromatic look button and the collection level line now read in all languages (COLLECT1A joined two texts in one line).
