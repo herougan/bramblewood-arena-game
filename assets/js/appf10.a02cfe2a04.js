@@ -217,7 +217,13 @@ function ui27UpdateSettled(serverBuild){
   const r = ui27UpdateRec(); if(!r || r.to !== serverBuild || Date.now() - (r.at || 0) > 30 * 60e3) return false;
   if(r.from !== BUILD_ID || (r.tries | 0) >= 2){ try{ sessionStorage.setItem(UI27_UPDATE_IGNORE, serverBuild); }catch(e){} try{ console.warn('[Bramblewood] version.json says ' + serverBuild + ', this page is ' + BUILD_ID + ' after an update: the stamp is stale'); }catch(e){} return true; }
   return false; }
-function invalidateCardDefs(){ _cardDefsCache = null; }
+function baseCardDefs(){
+  const ids = Object.keys(liveCards), sig = _cardDefsSignature();
+  if(_baseDefs && _baseDefs.sig === sig && ids.length === _baseDefs.live.size && ids.every(id=> _baseDefs.live.get(id) === liveCards[id])) return _baseDefs.out;
+  const out = buildCardDefs(); _baseDefs = {sig, out, live: new Map(Object.keys(liveCards).map(id=> [id, liveCards[id]]))};
+  return out;
+}
+function invalidateCardDefs(){ _cardDefsCache = null; _baseDefs = null; }
 function buildStandardDefs(){
   if(_stdDefsCache) return _stdDefsCache;
   const src = Object.assign({}, CARD_DEFS_BASELINE, liveCards); Object.keys(liveDeletes).forEach(id=>{ delete src[id]; });

@@ -1982,7 +1982,7 @@ if(typeof window !== 'undefined'){
   window.addEventListener('focus', ()=>{ if(!document.hidden) checkGameVersion(false); }); window.addEventListener('online', ()=> checkGameVersion(false));
   bwLoop(()=> checkGameVersion(false), VERSION_CHECK_MS);
 };
-let _cardDefsCache = null, _cardDefsSig = '', _cardDefsTick = false;;
+let _cardDefsCache = null, _cardDefsBase = null, _cardDefsSig = '', _cardDefsTick = false, _baseDefs = null;;
 const STANDARD_FORMAT_KEY = 'bramblewood_standard_on_v1', STANDARD_DECK_KEY = 'bramblewood_standard_deck_v1';;
 let standardMatchActive = false, _stdDefsCache = null;;
 const DISCOVERED_KEY = 'bramblewood_arena_discovered';;

@@ -120,6 +120,7 @@ function cheat2Boot(){
   cheat2SealCheck(); cheat2Clock(null);
 }
 function bwCleanReload(){ let went = false; const go = ()=>{ if(!went){ went = true; location.reload(); } }; bwSwOff().then(go, go); setTimeout(go, 1500); }
+function matchDefsChanged(){ _cardDefsCache = null; }
 function codexRevealedForPlayer(id, d){
   if(myUnlockedCardIds && myUnlockedCardIds.has(id)) return true;
   if((myCardCopies[id]||[]).length) return true;
@@ -1358,7 +1359,7 @@ function startTutorialMatch(stage, arrangedIds, opts){
   const cfg = tutorialCfg;
   forcedNextSeed = (cfg.seed>>>0) || TUTORIAL_SEED;
   matchDefsOverlay = {}; const tutDecks = tutorialDecksFor(st, pick);
-  const deckCounts = tutorialPlainDeck(tutDecks.mine, st), rivalCounts = tutorialPlainDeck(tutDecks.rival, st); invalidateCardDefs();
+  const deckCounts = tutorialPlainDeck(tutDecks.mine, st), rivalCounts = tutorialPlainDeck(tutDecks.rival, st); matchDefsChanged();
   const engine = makeSimEngine(getCardDefs(), nextMatchRng(), {recordEvents:true, battleMode:'open'});
   const sideOf = id=> id===1?'A':'B';
   const myCharacter = Object.assign({}, myCastleDef(), {health: brambleHp(Math.min(TUTORIAL_MY_HP_MAX, cfg.myHp || TUTORIAL_MY_HP_MAX))});
@@ -1585,7 +1586,7 @@ function closeEffectsLibrary(){
   if(!fxLib) return;
   if(fxLib.busy){ fxLib.pending = closeEffectsLibrary; fxLib.token++; return; }
   fxlSweep(); fxLib.token++;
-  matchDefsOverlay = {}; invalidateCardDefs();
+  matchDefsOverlay = {}; matchDefsChanged();
   if(matchState && matchState.fxLib){ matchState = null; }
   try{ if(battleWeather){ battleWeather.destroy(); battleWeather = null; } }catch(e){}
   const root = document.getElementById('view-play'); if(root) root.classList.remove('fxlib-mode');

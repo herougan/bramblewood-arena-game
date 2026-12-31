@@ -84,8 +84,7 @@ function _cardDefsSignature(){
   let pr = 0; for(const k in myCardPrestige) pr += (myCardPrestige[k]||0) * (k.length + 3);
   return [Object.keys(liveCards).length, Object.keys(liveDeletes).length, myUnlockedCardIds ? myUnlockedCardIds.size : 0, lv, pr,
     (typeof testKitDefsOverlay!=='undefined' && testKitDefsOverlay) ? Object.keys(testKitDefsOverlay).length : -1,
-    (typeof matchDefsOverlay!=='undefined' && matchDefsOverlay) ? Object.keys(matchDefsOverlay).join(',') : '',
-    (typeof myHero!=='undefined' && myHero) ? JSON.stringify(myHero).length + ':' + (myHero.xp||0) + ':' + (myHero.level||0) : 'nohero'].join('|');
+    (typeof myHero!=='undefined' && myHero) ? JSON.stringify(myHero) : 'nohero'].join('|');
 }
 function cardMapUsage(){
   if(_mapUsageCache) return _mapUsageCache;
@@ -1463,7 +1462,7 @@ function startConquestMatch(mapId, nodeKey, opts){
   const fightSession = takeFightTicket('conquest', mapId + ':' + nodeKey);
   matchDefsOverlay = {}; const levelledDeck = levelledEnemyDeck(node, node.deck); matchLeaderGrantMap = prepareLeaderGrants(node);
   const myOwnedDeck = refPlay ? refPartsDeck(refPlay.parts, referenceBaseDefs(), matchDefsOverlay) : ownedDeckForMatch(myDeckCounts);
-  if(refPlay) invalidateCardDefs();
+  if(refPlay) matchDefsChanged();
   const aiLevel = cpuAiLevelForNode(mapId, node);
   const engine = makeSimEngine(getCardDefs(), nextMatchRng(), {recordEvents:true, battleMode, rules: fightRules(mapId, node), aiLevel});
   const sideOf = id=> id===1?'A':'B';

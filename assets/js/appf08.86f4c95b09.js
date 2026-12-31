@@ -740,7 +740,7 @@ function brambleRaidEntries(){
   return out;
 }
 function getActiveDeck(){ return myDecks.find(d=>d.id===activeDeckId) || myDecks[0]; }
-function saveHero(){ try{ localStorage.setItem(HERO_KEY, JSON.stringify(myHero)); }catch(e){} try{ soonCheckMilestones(); }catch(e){} }
+function saveHero(){ try{ invalidateCardDefs(); }catch(e){} try{ localStorage.setItem(HERO_KEY, JSON.stringify(myHero)); }catch(e){} try{ soonCheckMilestones(); }catch(e){} }
 function heroDef(){
   const h = myHero; if(!h) return null;
   const P = HERO_PEOPLES[h.people], L = heroLevelOf(h).level;
@@ -757,7 +757,7 @@ function heroDef(){
     rarity: heroRarityForLevel(L), archetypes: P.archetypes.slice(), effects, locked:false,
     flavor: `${P.label} · Level ${L}. Built by your own hand, one battle at a time.`};
 }
-function saveCardSockets(){ try{ localStorage.setItem(SOCKETS_KEY, JSON.stringify(myCardSockets)); }catch(e){} }
+function saveCardSockets(){ try{ invalidateCardDefs(); }catch(e){} try{ localStorage.setItem(SOCKETS_KEY, JSON.stringify(myCardSockets)); }catch(e){} }
 function gemFuseProblem(kind){ if(!MATERIA_KINDS.some(m=> m.id === kind)) return 'no-gem'; if((materiaStore()[kind]||0) < 2) return 'few'; if(!canAffordCost(GEM_FUSE_COST)) return 'short'; return null; }
 function socketsNormalize(id){
   const m = myCardSockets[id]; if(!m) return m; const a = myCardCopies[id] || [], have = new Set(a.map(c=> c && c.uid).filter(Boolean));

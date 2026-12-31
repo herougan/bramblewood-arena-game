@@ -113,9 +113,10 @@ function ui27GoUpdate(serverBuild){
 }
 function getCardDefs0(){
   if(standardMatchActive) return buildStandardDefs();
-  const sig = _cardDefsSignature();
-  if(_cardDefsCache && sig === _cardDefsSig) return _cardDefsCache;
-  const res = buildCardDefs();
+  const base = baseCardDefs(), sig = matchDefsOverlay ? Object.keys(matchDefsOverlay).join(',') : '';
+  if(_cardDefsCache && _cardDefsBase === base && sig === _cardDefsSig) return _cardDefsCache;
+  const res = Object.assign({}, base, matchDefsOverlay);
+  _cardDefsBase = base;
   _cardDefsCache = res; _cardDefsSig = sig;
   if(!_cardDefsTick){ _cardDefsTick = true; let ms = performance.now() < 20000 ? 1000 : 0;   try{ if(matchState && (matchState.resolving || !matchState.over)) ms = 1000; }catch(e){} try{ if(!ms && currentTab === 'codex') ms = 1500; }catch(e){} try{ if(!ms && document.documentElement.classList.contains('po2-open')) ms = 1500; }catch(e){}         setTimeout(_cardDefsExpire, ms); }
   return res;
@@ -573,7 +574,7 @@ function storeRaidTicketBox(b){
   if(changed) saveCurrencies();
 }
 function cardMaxLevel(d){ if(!d) return 10; if(d.id === 'hero') return 100; if(d.isCastle || (d.archetypes||[]).includes('Castle')) return 20; return RARITY_MAX_LEVEL[d.rarity||'common'] || 10; }
-function saveCardPrestige(){ try{ localStorage.setItem('bramblewood_arena_prestige', JSON.stringify(myCardPrestige)); }catch(e){} }
+function saveCardPrestige(){ try{ invalidateCardDefs(); }catch(e){} try{ localStorage.setItem('bramblewood_arena_prestige', JSON.stringify(myCardPrestige)); }catch(e){} }
 function rarityLessonPick(){
   const defs = getCardDefs(); let n = 0, best = null, bestI = -1;
   const floor = RARITY_TIER_BANDS.indexOf('veryrare');
@@ -603,7 +604,7 @@ function ownedDeckForMatch(counts, engineDefs){
     lv.forEach(({L, gem})=>{ const d = L === top && top === best && gem === bestGem ? null : copyDefAt(id, L, gem);
       if(!d){ out[id] = (out[id] || 0) + 1; return; }
       matchDefsOverlay[d.id] = d; if(engineDefs) engineDefs[d.id] = d; out[d.id] = (out[d.id] || 0) + 1; any = true; }); });
-  try{ invalidateCardDefs(); }catch(e){}
+  try{ matchDefsChanged(); }catch(e){}
   return out;
 }
 function isQuestOrBaseCard(d){ if(!d) return false; const r = d.rarity || ''; return r === 'starter' || r === 'quest' || r === 'questunique' || d.basic || cardSourceOf(d).kind === 'base' || (d.source && (d.source.kind==='quest' || d.source.kind==='map')); }
@@ -907,14 +908,14 @@ function resumeDerivedDefs(snap){
   matchDefsOverlay = Object.assign({}, snap.defsOverlay); Object.keys(matchDefsOverlay).forEach(id=>{ matchDefsOverlay[id] = eng35ExpandDef(matchDefsOverlay[id]); });
   const found = snap.conquestNode && findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId), node = found && found.node;
   if(node) matchLeaderGrantMap = prepareLeaderGrants(node);
-  invalidateCardDefs(); let defs = getCardDefs(), n = 0;
+  matchDefsChanged(); let defs = getCardDefs(), n = 0;
   const ids = new Set((JSON.stringify(snap.players || {}).match(/"[a-z0-9][\w-]*(?:@lv\d+|~[\w-]+)"/g) || []).map(s=> s.slice(1, -1)));
   ids.forEach(id=>{ if(defs[id]) return; const root = id.split(/[~@]/)[0]; let mm, d = null;
     try{ if((mm = /^(.+)@lv(\d+)$/.exec(id)) && node){ levelledEnemyDeck(Object.assign({}, node, {cardLevels: {[mm[1]]: +mm[2]}}), {[mm[1]]: 1}); d = matchDefsOverlay[id]; }
       else if((mm = /^(.+)~cp(\d+)(?:g(.+))?$/.exec(id))) d = copyDefAt(mm[1], +mm[2], mm[3] == null ? undefined : mm[3] === 'x' ? null : mm[3]); }catch(e){}
     if(!d && defs[root]) d = Object.assign({}, defs[root], {id, derivedFrom: root, locked: false});
     if(d){ matchDefsOverlay[id] = d; n++; } });
-  invalidateCardDefs(); defs = getCardDefs();
+  matchDefsChanged(); defs = getCardDefs();
   Object.values(matchDefsOverlay).forEach(d=>{ if(d && d.art == null && defs[d.derivedFrom]) d.art = defs[d.derivedFrom].art; });
   return n;
 }

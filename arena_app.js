@@ -4423,6 +4423,7 @@ let dbUnsub = null;
 // loadLocalCardOverlay make that fallback path actually do what its own alert always claimed.
 const LOCAL_CARD_OVERLAY_KEY = 'bramblewood_arena_card_overlay';
 function persistLocalCardOverlay(){
+  try{ invalidateCardDefs(); }catch(e){}
   try{ localStorage.setItem(LOCAL_CARD_OVERLAY_KEY, JSON.stringify({liveCards, liveDeletes, liveTombstones})); }
   catch(e){ /* storage unavailable/full -- edits still work for this tab session, just won't survive a reload */ }
 }
@@ -4743,16 +4744,25 @@ if(typeof window !== 'undefined'){
 // Perf (2026-10-08, user: "clicking ... should instantly transit you"): one Codex render called
 // getCardDefs ~280 times (~125 ms). The result is now reused within the same synchronous task while
 // its inputs look unchanged (a cheap signature over everything it reads), and dropped at the next tick.
-let _cardDefsCache = null, _cardDefsSig = '', _cardDefsTick = false;
+let _cardDefsCache = null, _cardDefsBase = null, _cardDefsSig = '', _cardDefsTick = false, _baseDefs = null;
 function _cardDefsSignature(){
   let lv = 0; for(const k in myCardLevels) lv += (myCardLevels[k]||0) * (k.length + 7);
   let pr = 0; for(const k in myCardPrestige) pr += (myCardPrestige[k]||0) * (k.length + 3);
   return [Object.keys(liveCards).length, Object.keys(liveDeletes).length, myUnlockedCardIds ? myUnlockedCardIds.size : 0, lv, pr,
     (typeof testKitDefsOverlay!=='undefined' && testKitDefsOverlay) ? Object.keys(testKitDefsOverlay).length : -1,
-    (typeof matchDefsOverlay!=='undefined' && matchDefsOverlay) ? Object.keys(matchDefsOverlay).join(',') : '',
-    (typeof myHero!=='undefined' && myHero) ? JSON.stringify(myHero).length + ':' + (myHero.xp||0) + ':' + (myHero.level||0) : 'nohero'].join('|');
+    (typeof myHero!=='undefined' && myHero) ? JSON.stringify(myHero) : 'nohero'].join('|');
 }
-function invalidateCardDefs(){ _cardDefsCache = null; }
+// 2026-12-31 (package OPT14): the table is built in two layers. The big one (every card at the player's level, about 1,000 copies: 5-10 ms, 30-270 ms on a phone 4x slower) stays until
+// something in it changes: the signature, an edited card (another object in liveCards) or a save of levels, copies, sockets, prestige, the hero or an edit (each calls invalidateCardDefs).
+// It used to fall away after every task outside a fight, so nearly every tap built it again, and opening a fight four times. A fight's own cards (matchDefsOverlay) lie on top of a fresh map.
+function baseCardDefs(){
+  const ids = Object.keys(liveCards), sig = _cardDefsSignature();
+  if(_baseDefs && _baseDefs.sig === sig && ids.length === _baseDefs.live.size && ids.every(id=> _baseDefs.live.get(id) === liveCards[id])) return _baseDefs.out;
+  const out = buildCardDefs(); _baseDefs = {sig, out, live: new Map(Object.keys(liveCards).map(id=> [id, liveCards[id]]))}; // read after the build: it renames retired skills in place
+  return out;
+}
+function invalidateCardDefs(){ _cardDefsCache = null; _baseDefs = null; }
+function matchDefsChanged(){ _cardDefsCache = null; } // only the fight's own cards are new: the big layer stays
 // Standard PvP (2026-10-13, user: "all cards at level 1, just build your deck - all cards available ... no shinies or foils.
 // This is for our play testers"). The normal format is "Collection". While a Standard match runs, getCardDefs serves
 // every card unlocked at Level 1, with no prestige, foil or Materia.
@@ -4830,9 +4840,10 @@ function getCardDefs(){
 }
 function getCardDefs0(){
   if(standardMatchActive) return buildStandardDefs();
-  const sig = _cardDefsSignature();
-  if(_cardDefsCache && sig === _cardDefsSig) return _cardDefsCache;
-  const res = buildCardDefs();
+  const base = baseCardDefs(), sig = matchDefsOverlay ? Object.keys(matchDefsOverlay).join(',') : '';
+  if(_cardDefsCache && _cardDefsBase === base && sig === _cardDefsSig) return _cardDefsCache;
+  const res = Object.assign({}, base, matchDefsOverlay); // its own map: a fight adds its derived cards to it (getCardDefs)
+  _cardDefsBase = base;
   _cardDefsCache = res; _cardDefsSig = sig;
   // 2026-10-17 (fight lag): while a round plays back, nothing edits the cards, but every replayed beat is its own task, so the defs
   // were rebuilt (~5-10 ms) on nearly every beat. During playback the copy now lives for a second.
@@ -4927,9 +4938,7 @@ function buildCardDefs(){
     HOF_MECH_FIELDS.forEach(k=>{ if(base[k]!==undefined) mech[k] = base[k]; else if(d[k]!==undefined) mech[k] = undefined; });
     out[id] = Object.assign({}, d, mech);
   });
-  // Per-fight enemy card levels (2026-10-12): the cards a skirmish levels for its own deck, as "<id>@lv<N>" copies.
-  if(typeof matchDefsOverlay !== 'undefined' && matchDefsOverlay) Object.assign(out, matchDefsOverlay);
-  return out;
+  return out; // a skirmish's own cards ("<id>@lv<N>", matchDefsOverlay) go on top in getCardDefs0
 }
 function getDraftableIds(includeHidden){
   const defs = getCardDefs();
@@ -17768,7 +17777,7 @@ function loadCardLevels(){
   return {};
 }
 let myCardLevels = loadCardLevels();
-function saveCardLevels(skipCloudPush){ try{ localStorage.setItem('bramblewood_arena_levels', JSON.stringify(myCardLevels)); }catch(e){} if(!skipCloudPush) cloudPushCardLevels(); }
+function saveCardLevels(skipCloudPush){ try{ invalidateCardDefs(); }catch(e){} try{ localStorage.setItem('bramblewood_arena_levels', JSON.stringify(myCardLevels)); }catch(e){} if(!skipCloudPush) cloudPushCardLevels(); }
 // Prestige tiers (2026-09-23, batch #27, per explicit request: "beyond 10 is styling, e.g. gold,
 // rainbow etc., extended art"). Strictly cosmetic — PRESTIGE_TIERS never touches attack/health,
 // unlike myCardLevels above. Only reachable once a card is already at max level (10); tiers are
@@ -17791,7 +17800,7 @@ function loadCardPrestige(){
   return {};
 }
 let myCardPrestige = loadCardPrestige();
-function saveCardPrestige(){ try{ localStorage.setItem('bramblewood_arena_prestige', JSON.stringify(myCardPrestige)); }catch(e){} }
+function saveCardPrestige(){ try{ invalidateCardDefs(); }catch(e){} try{ localStorage.setItem('bramblewood_arena_prestige', JSON.stringify(myCardPrestige)); }catch(e){} }
 function getCardPrestige(defId){ return Math.max(0, Math.min(PRESTIGE_TIERS.length, myCardPrestige[defId]||0)); }
 function nextPrestigeTier(defId){
   const cur = getCardPrestige(defId);
@@ -17827,7 +17836,7 @@ function loadUnlockedCardIds(){
   return new Set();
 }
 let myUnlockedCardIds = loadUnlockedCardIds();
-function saveUnlockedCardIds(skipCloudPush){ try{ localStorage.setItem('bramblewood_arena_unlocked', JSON.stringify(Array.from(myUnlockedCardIds))); }catch(e){} if(!skipCloudPush) cloudPushCardLevels(); }
+function saveUnlockedCardIds(skipCloudPush){ try{ invalidateCardDefs(); }catch(e){} try{ localStorage.setItem('bramblewood_arena_unlocked', JSON.stringify(Array.from(myUnlockedCardIds))); }catch(e){} if(!skipCloudPush) cloudPushCardLevels(); }
 // Generic card-unlock mechanic (2026-09-25, per explicit request: "you can unlock cards when
 // certain things happen. Oh, and of course, if you get a card reward e.g. reward from an event
 // or skirmish, it's also unlocked" — deliberately framed by the request as "available but not
@@ -18068,7 +18077,7 @@ function lifetimeDuplicates(id){ return Math.max(myCardDupsLifetime[id]|0, Math.
 // 2026-12-15 (package SYNC2): what this tab last wrote to the copies key; while another tab wrote it since, a sync only adds, keeps the base and sends nothing
 var copiesSavedText = (()=>{ try{ return localStorage.getItem('bramblewood_arena_card_copies'); }catch(e){ return null; } })();
 function copiesOtherTab(){ try{ return localStorage.getItem('bramblewood_arena_card_copies') !== copiesSavedText; }catch(e){ return false; } }
-function saveCardCopies(){ let t = null; try{ if(copiesOtherTab()) localStorage.removeItem(SYNC2_BASE_KEY + ':' + cloudUserId); }catch(e){} // SYNC2: a stale tab's save drops the base (the next merge only adds)
+function saveCardCopies(){ try{ invalidateCardDefs(); }catch(e){} let t = null; try{ if(copiesOtherTab()) localStorage.removeItem(SYNC2_BASE_KEY + ':' + cloudUserId); }catch(e){} // SYNC2: a stale tab's save drops the base (the next merge only adds)
   try{ const s = JSON.stringify(myCardCopies); localStorage.setItem('bramblewood_arena_card_copies', s); t = s; copiesSavedText = s; localStorage.setItem(CARD_DUPS_LIFETIME_KEY, JSON.stringify(myCardDupsLifetime)); }catch(e){}
   try{ if(typeof cheat2OnCopiesSave === 'function') cheat2OnCopiesSave(myCardCopies, t); }catch(e){} // CHEAT2 (2026-11-16): seal + flags, never blocks
   soonCheckMilestones(); }
@@ -18327,7 +18336,7 @@ function ownedDeckForMatch(counts, engineDefs){
     lv.forEach(({L, gem})=>{ const d = L === top && top === best && gem === bestGem ? null : copyDefAt(id, L, gem);
       if(!d){ out[id] = (out[id] || 0) + 1; return; }
       matchDefsOverlay[d.id] = d; if(engineDefs) engineDefs[d.id] = d; out[d.id] = (out[d.id] || 0) + 1; any = true; }); });
-  try{ invalidateCardDefs(); }catch(e){}
+  try{ matchDefsChanged(); }catch(e){}
   return out;
 }
 // The spare copies of a card, weakest first (the lowest level, then the newest): plain copies (no foil, Shiny or skin) that are
@@ -19742,7 +19751,7 @@ const HERO_PEOPLES = {
 };
 function loadHero(){ try{ const h = JSON.parse(localStorage.getItem(HERO_KEY)||'null'); if(h && HERO_PEOPLES[h.people]) return heroXpMigrate(Object.assign({xp:0, alloc:{atk:0,hp:0,speed:0}, picks:{}, materia:{}, battles:0, wins:0}, h)); }catch(e){} return null; }
 let myHero = loadHero();
-function saveHero(){ try{ localStorage.setItem(HERO_KEY, JSON.stringify(myHero)); }catch(e){} try{ soonCheckMilestones(); }catch(e){} }
+function saveHero(){ try{ invalidateCardDefs(); }catch(e){} try{ localStorage.setItem(HERO_KEY, JSON.stringify(myHero)); }catch(e){} try{ soonCheckMilestones(); }catch(e){} }
 // Pacing: Lv 20 ≈ 15 wins, Lv 50 ≈ 110, Lv 100 ≈ 600 (fewer with Materia). Total to 100 ≈ 21.5k XP.
 function heroXpToNext(L){ return Math.round(10 + 1.5*L + 0.04*L*L); }
 function heroLevelFromXp(xp){ let L = 1, left = xp; while(L < HERO_MAX_LEVEL && left >= heroXpToNext(L)){ left -= heroXpToNext(L); L++; } return {level:L, into:left, need: L < HERO_MAX_LEVEL ? heroXpToNext(L) : 0}; } // the old one-pool curve: only heroXpMigrate reads it now (SX)
@@ -19922,8 +19931,8 @@ const SOCKET_RANKS = ['unique', 'legendary', 'mythic', 'ancient', 'divine', 'voi
 const SOCKET_REMOVE_RETURNS = true;
 const SOCKETS_KEY = 'bramblewood_card_sockets_v1', SOCKETS_MIGRATED_KEY = 'bramblewood_card_sockets_migrated_v1';
 var myCardSockets = (()=>{ try{ const o = JSON.parse(localStorage.getItem(SOCKETS_KEY)||'{}'); return o && typeof o === 'object' ? o : {}; }catch(e){ return {}; } })();
-function saveCardSockets(){ try{ localStorage.setItem(SOCKETS_KEY, JSON.stringify(myCardSockets)); }catch(e){} }
-function reloadCardSockets(){ try{ const o = JSON.parse(localStorage.getItem(SOCKETS_KEY)||'{}'); myCardSockets = o && typeof o === 'object' ? o : {}; }catch(e){ myCardSockets = {}; } }
+function saveCardSockets(){ try{ invalidateCardDefs(); }catch(e){} try{ localStorage.setItem(SOCKETS_KEY, JSON.stringify(myCardSockets)); }catch(e){} }
+function reloadCardSockets(){ try{ invalidateCardDefs(); }catch(e){} try{ const o = JSON.parse(localStorage.getItem(SOCKETS_KEY)||'{}'); myCardSockets = o && typeof o === 'object' ? o : {}; }catch(e){ myCardSockets = {}; } }
 function socketRankOf(d){ const r = (d && d.rarity) || 'common'; let rank = r; try{ rank = rarityPartsOf(r).rank || r; }catch(e){} return rank; }
 function cardHasSocket(d){ return socketSlotsOf(d) > 0; }
 // CONTENT3 (2026-10-26, E14, owner H1: "Cards with Socket N (default 1) (super rare skill) can accept N additional socket(s)"): a copy's
@@ -24704,7 +24713,7 @@ function referenceFightSetup(mapId, node, opts){
     if(missing.length){ const e = new Error('unknown cards: ' + missing.join(', ')); e.unknownCards = missing; throw e; }
     return {mapId, node, ref, defs, mine, enemyDeck, setup: setup[2], seed0: opts.seed0 || 9100, rules: fightRules(mapId, node), cpu: cpuAiLevelForNode(mapId, node),
       mode: node.battleMode || CONQUEST_DEFAULT_MODE, sc: skirmishCastle(node), myCastle: earlyHomeBramble(node, brambleChar(CHARACTER_DEFS.castle || {id:'castle', health:30}))}; // BF5: at BRAMBLE_SCALE; EB (2026-10-23): the early lead
-  } finally { matchDefsOverlay = savedOverlay; matchLeaderGrantMap = savedGrant; invalidateCardDefs(); }
+  } finally { matchDefsOverlay = savedOverlay; matchLeaderGrantMap = savedGrant; matchDefsChanged(); }
 }
 // FIX6 (2026-11-02, owner 21:37: "Drowned Matriarch ... is never played ... make sure we take leaders into account"): your seat's leader in a
 // game the engine plays for you. The game gives you your leader beside the board (matchState.leaderDefId), summoned once at its card's cost
@@ -27671,14 +27680,14 @@ function resumeDerivedDefs(snap){
   matchDefsOverlay = Object.assign({}, snap.defsOverlay); Object.keys(matchDefsOverlay).forEach(id=>{ matchDefsOverlay[id] = eng35ExpandDef(matchDefsOverlay[id]); }); // SKILLS2 review (2026-12-30): a fight saved with old trigger keys
   const found = snap.conquestNode && findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId), node = found && found.node;
   if(node) matchLeaderGrantMap = prepareLeaderGrants(node);
-  invalidateCardDefs(); let defs = getCardDefs(), n = 0;
+  matchDefsChanged(); let defs = getCardDefs(), n = 0;
   const ids = new Set((JSON.stringify(snap.players || {}).match(/"[a-z0-9][\w-]*(?:@lv\d+|~[\w-]+)"/g) || []).map(s=> s.slice(1, -1)));
   ids.forEach(id=>{ if(defs[id]) return; const root = id.split(/[~@]/)[0]; let mm, d = null;
     try{ if((mm = /^(.+)@lv(\d+)$/.exec(id)) && node){ levelledEnemyDeck(Object.assign({}, node, {cardLevels: {[mm[1]]: +mm[2]}}), {[mm[1]]: 1}); d = matchDefsOverlay[id]; }
       else if((mm = /^(.+)~cp(\d+)(?:g(.+))?$/.exec(id))) d = copyDefAt(mm[1], +mm[2], mm[3] == null ? undefined : mm[3] === 'x' ? null : mm[3]); }catch(e){}
     if(!d && defs[root]) d = Object.assign({}, defs[root], {id, derivedFrom: root, locked: false});
     if(d){ matchDefsOverlay[id] = d; n++; } });
-  invalidateCardDefs(); defs = getCardDefs();
+  matchDefsChanged(); defs = getCardDefs();
   Object.values(matchDefsOverlay).forEach(d=>{ if(d && d.art == null && defs[d.derivedFrom]) d.art = defs[d.derivedFrom].art; }); // the picture the save left out
   return n;
 }
@@ -36838,7 +36847,7 @@ function startTutorialMatch(stage, arrangedIds, opts){
   const cfg = tutorialCfg;
   forcedNextSeed = (cfg.seed>>>0) || TUTORIAL_SEED;
   matchDefsOverlay = {}; const tutDecks = tutorialDecksFor(st, pick);
-  const deckCounts = tutorialPlainDeck(tutDecks.mine, st), rivalCounts = tutorialPlainDeck(tutDecks.rival, st); invalidateCardDefs();
+  const deckCounts = tutorialPlainDeck(tutDecks.mine, st), rivalCounts = tutorialPlainDeck(tutDecks.rival, st); matchDefsChanged();
   const engine = makeSimEngine(getCardDefs(), nextMatchRng(), {recordEvents:true, battleMode:'open'}); // 2026-10-12 (user: "Tutorial -> non collapse rules"): it was left on the engine's old default
   const sideOf = id=> id===1?'A':'B';
   const myCharacter = Object.assign({}, myCastleDef(), {health: brambleHp(Math.min(TUTORIAL_MY_HP_MAX, cfg.myHp || TUTORIAL_MY_HP_MAX))}); // 2026-10-18 (X3): at most 8; BF5: at BRAMBLE_SCALE
@@ -37813,7 +37822,7 @@ function levelledEnemyDeck(node, deck){
     if(b.levelSkills || b.levelBonus || lvl < 1) matchDefsOverlay[did].effects = effectsAtLevel(b, lvl, b.levelSkills ? null : matchDefsOverlay[did].effects); // 2026-10-30 (TUT3) (ENG25: every Level 0 copy): an EB Level 0 enemy copy drops the skills that arrive at Level 1
     out[did] = (out[did]||0) + n;
   });
-  invalidateCardDefs();
+  matchDefsChanged();
   return out;
 }
 function startConquestMatch(mapId, nodeKey, opts){
@@ -37869,7 +37878,7 @@ function startConquestMatch(mapId, nodeKey, opts){
   const fightSession = takeFightTicket('conquest', mapId + ':' + nodeKey);
   matchDefsOverlay = {}; const levelledDeck = levelledEnemyDeck(node, node.deck); matchLeaderGrantMap = prepareLeaderGrants(node);
   const myOwnedDeck = refPlay ? refPartsDeck(refPlay.parts, referenceBaseDefs(), matchDefsOverlay) : ownedDeckForMatch(myDeckCounts); // 2026-10-18 (package NF): your deck fights as its own copies, each at its own level (ownedDeckForMatch); PREF: or the reference set's copies
-  if(refPlay) invalidateCardDefs();
+  if(refPlay) matchDefsChanged();
   const aiLevel = cpuAiLevelForNode(mapId, node); // the CPU's difficulty (2026-10-18): Edit skirmish's pick, else the map rule
   const engine = makeSimEngine(getCardDefs(), nextMatchRng(), {recordEvents:true, battleMode, rules: fightRules(mapId, node), aiLevel}); // node.rules (2026-10-10): a fight can set its own phase / Lumber / field rules
   const sideOf = id=> id===1?'A':'B';
@@ -37987,7 +37996,7 @@ function expeditionFightSetup(run){
   matchDefsOverlay = {};
   let enemyDeck = levelledEnemyDeck(node, node.deck || {}); matchLeaderGrantMap = prepareLeaderGrants(node);
   const setup = {2: {hq: {}}}; applySkirmishSetup(setup, node);
-  const mine = expeditionArmyDeck(run, referenceBaseDefs(), matchDefsOverlay); invalidateCardDefs();
+  const mine = expeditionArmyDeck(run, referenceBaseDefs(), matchDefsOverlay); matchDefsChanged();
   // ROGUE4 (2026-12-16, ROGUE4-1): the foe at EX.FOE's share of its road strength (units' Attack and Health as '<id>~fo<k>' copies, leaders, bramble), a number or one per act.
   const share = (BramblewoodRogue.EX.FOE || {})[run.pending.kind], sc = skirmishCastle(node), k = Number(Array.isArray(share) ? share[run.act - 1] : share) || 1, part = v=> Math.max(1, Math.round(v * k));
   if(k !== 1){ const defs = getCardDefs(), tag = '~fo' + Math.round(k * 100), weak = id=>{ const d = defs[id]; if(!d || (d.attack == null && d.health == null)) return id;
@@ -37997,7 +38006,7 @@ function expeditionFightSetup(run){
     if(setup[2].reserveLeaders) setup[2].reserveLeaders = setup[2].reserveLeaders.map(weak);
     sc.character = Object.assign({}, sc.character, {health: part(sc.character.health)}); sc.hp = sc.character.health;
     const hq = setup[2].hq; if(hq.shieldLayers) hq.shieldLayers = hq.shieldLayers.map(part); hq.shield = hq.maxShield = (hq.shieldLayers || []).reduce((a, b)=> a + b, 0); sc.shield = hq.shield; sc.total = sc.hp + sc.shield;
-    invalidateCardDefs(); }
+    matchDefsChanged(); }
   // ROGUE7 (2026-12-23): the run's artefacts and fields: the foe's bramble weaker by foeHp %, the fight's rules with the Temple's fields (BramblewoodRogue.fieldRules)
   const fm = BramblewoodRogue.fightMods(run);
   if(fm.foeHp > 0){ sc.character = Object.assign({}, sc.character, {health: Math.max(1, Math.round(sc.character.health * (1 - fm.foeHp / 100)))}); sc.hp = sc.character.health; sc.total = sc.hp + (sc.shield || 0); }
@@ -38114,13 +38123,13 @@ function expeditionV4Setup(run){
   let B, foe = null, fmB = {arm: 0, sh: 0, lumber: 0, draw: 0, foeHp: 0, foeHand: 0, hp: 0}, rules, mode = CONQUEST_DEFAULT_MODE, hqB = {}, node = null, mapId = null, cpu = EXP_CPU;
   if(boss){ const m = CONQUEST_MAPS.find(x=> x.id === p.foe.id); node = m && (m.nodes || []).find(n=> n.key === p.foe.node); if(!node) return null;
     mapId = m.id; NODE_MAP_HINT.set(node, m.id); matchLeaderGrantMap = prepareLeaderGrants(node); const s = {2: {hq: {}}}; applySkirmishSetup(s, node); hqB = s[2].hq;
-    invalidateCardDefs(); const lead = id=> expV4Deck(expV4Side({leader: (getCardDefs()[id] || {}).derivedFrom || id}), '~boss', ov).leader || id; // its leaders at Level 10 too
+    matchDefsChanged(); const lead = id=> expV4Deck(expV4Side({leader: (getCardDefs()[id] || {}).derivedFrom || id}), '~boss', ov).leader || id; // its leaders at Level 10 too
     B = {deck: expV4Deck(expV4Side({army: node.deck || {}}), '~boss', ov).deck, leader: null, reserve: (s[2].reserveLeaders || []).map(lead), openingExtra: s[2].openingExtra};
     rules = expV4Rules(fightRules(m.id, node), me, null); if(node.battleMode && node.battleMode !== 'gladiator') mode = node.battleMode; }
   else { foe = expV4Side(p.foe, run.round); fmB = R.fightMods(foe); const d = expV4Deck(foe, '~fo', ov); B = {deck: d.deck, leader: d.leader, reserve: d.leader ? [d.leader] : null};
     const m = mainConquestMaps()[p.map]; mapId = m ? m.id : null; node = m && (m.nodes || []).find(n=> n.kind === 'skirmish') || null; // the act's road map: its field, ground and music
     rules = expV4Rules(m ? fightRules(m.id, {key: 'expedition', kind: 'skirmish'}) : {}, me, foe); }
-  invalidateCardDefs();
+  matchDefsChanged();
   const hpOf = (fm, other)=> Math.max(1, Math.round((p.hp + (fm.hp || 0)) * (1 - Math.min(R.EX.FOE_HP_CAP, other.foeHp || 0) / 100)));
   const castle = hp=> Object.assign({}, CHARACTER_DEFS.castle || {id: 'castle', name: 'Bramble'}, {health: hp, effects: {}});
   return {A, B, fmA, fmB, me, foe, rules, mode, hqB, node, mapId, boss, cpu, hpA: hpOf(fmA, fmB), hpB: boss ? hpOf(fmB, fmA) : R.aidIn(p.foe, false, hpOf(fmB, fmA), ov[B.leader]), castle, kind: p.kind, first: R.coinOf(p),
@@ -42110,7 +42119,7 @@ function fxlEntry(){ return fxlEntries().find(x=> x.id === fxLib.sel); }
 function fxlBuildStage(){
   const entry = fxlEntry(); fxLib.sc = fxlPrepare(entry); const sc = fxLib.sc; fxLib.played = false;
   fxlSweep();
-  matchDefsOverlay = fxlDefs(sc, false); invalidateCardDefs();
+  matchDefsOverlay = fxlDefs(sc, false); matchDefsChanged();
   const {E, P} = fxlNewEngine(sc, matchDefsOverlay, Math.random), so = id=> id===1?'A':'B', stats = {};
   const rs = sc.rules && Object.keys(sc.rules).length ? {id:'fxlib', name: entry.name, icon: entry.icon, text: entry.field ? entry.field.text() : '', rules: sc.rules} : null;
   storyBeforeFight(); // 2026-12-18 (STORYSAFE1): every way into a fight closes the stage (and the dock's lines) first
@@ -42137,7 +42146,7 @@ function closeEffectsLibrary(){
   if(!fxLib) return;
   if(fxLib.busy){ fxLib.pending = closeEffectsLibrary; fxLib.token++; return; }
   fxlSweep(); fxLib.token++;
-  matchDefsOverlay = {}; invalidateCardDefs();
+  matchDefsOverlay = {}; matchDefsChanged();
   if(matchState && matchState.fxLib){ matchState = null; }
   try{ if(battleWeather){ battleWeather.destroy(); battleWeather = null; } }catch(e){}
   const root = document.getElementById('view-play'); if(root) root.classList.remove('fxlib-mode');
