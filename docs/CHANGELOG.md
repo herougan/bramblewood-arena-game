@@ -1,3 +1,7 @@
+## 2026-12-31 Package TESTDEBT10: what the whole suite found (owner 12-30 23:58)
+- **Players:** on a small bramble the blue Shield number no longer covers the Health heart (278 hid the 4 of 470 in a raid on a phone); two "try again" notices are translated.
+- **Tests:** unit themes and the fight matrix follow the two retuned cards; `mk` closes a tip that holds the round and waits for a slow versus screen; six stale checks point at today's code; `tests/run.js` writes a line per finished test (`tests/out/progress.log`), and computing tests and simulations stand still while something is timed.
+
 ## 2026-12-31 Package OPT5 A: the loading screen paints and answers sooner (owner 12-30 23:58)
 - **Players:** on a weak phone the first paint comes at 0.5 s (was 1.5) and a new player's button answers a tap at 0.8 s (was 16.7); the game behind that tap opens at 19.9 s (was 22.2). Good phone 7.6 to 6.1 s, sound off until the app is there. The wait for the app itself on the slow line is about the same.
 - **Changed to see:** new players see the front screen at once, without the loader and without the title dressing letter by letter; until the app arrives its words are English and emoji use the system font.
