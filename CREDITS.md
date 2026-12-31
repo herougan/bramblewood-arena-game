@@ -32,7 +32,17 @@ families from Google Fonts instead.
 
 The desktop app icon (`electron/build/`) is drawn in code by `electron/build/make_icon.py`; no third-party art.
 
-## Music samples (tools only; not in the game yet)
+## Recorded sounds (in the game since 2027-01-01, SOUND3)
+
+`assets/snd/takes.*.mp3` (cues) and `assets/snd/notes.*.mp3` (the music's instruments), cut, layered and encoded by `tools/audio/build_bank.py`; which recording is in which cue: `tools/audio/takes.json`. All four sources are CC0 1.0: no credit is required, it is given gladly.
+
+| Source | Used for | Licence |
+|---|---|---|
+| **Kenney** (Kenney Vleugels, [kenney.nl](https://kenney.nl)): Casino Audio, Impact Sounds, RPG Audio, Foley Sounds. Taken from the copy in github.com/DickyDicky7/TokenTale-The-Elemental-Saga, commit `8cf4a70015`, where each pack stands with its licence file | cards, blows, stone, armour, cloth, coins, water | CC0 1.0, [`licenses/kenney-audio-CC0-1.0.txt`](licenses/kenney-audio-CC0-1.0.txt) |
+| **Versilian Community Sample Library** (Versilian Studios), [github.com/sgossner/VCSL](https://github.com/sgossner/VCSL), commit `7f9e4b50cf` | hand chimes, bells, wood blocks, claves, drums, anvil, strumstick | CC0 1.0, [`licenses/vcsl-CC0-1.0.txt`](licenses/vcsl-CC0-1.0.txt) |
+| **VS Chamber Orchestra: Community Edition** (Versilian Studios; recorded by Sam Gossner and Simon Dalzell), [github.com/sgossner/VSCO-2-CE](https://github.com/sgossner/VSCO-2-CE) | the music's flute, oboe, clarinet, horn, violins, violas, harp, glockenspiel, bass, timpani, drum, shaker; the rally's trumpet; the heal's harp | CC0 1.0, [`licenses/vsco-2-ce-CC0-1.0.txt`](licenses/vsco-2-ce-CC0-1.0.txt) |
+
+## Music samples (tools only; not in the game)
 
 The MUSIC4 listening sampler (`tools/music/`, 2026-12-09) plays notes from **VS Chamber Orchestra: Community Edition** (Versilian Studios;
 recorded by Sam Gossner and Simon Dalzell, the upright piano by Simon Dalzell of Ivy Audio), [github.com/sgossner/VSCO-2-CE](https://github.com/sgossner/VSCO-2-CE),

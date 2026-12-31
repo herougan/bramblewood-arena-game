@@ -3103,7 +3103,7 @@
      arena_app.js, which also shoves the immediate left/right neighbor cards via
      pushNeighborCards() (a plain transform:translateX tween, no CSS class needed for that part). */
   .board-card.landing-impact .card-tile{animation:landingThud 300ms ease-out;}
-  @keyframes landingThud{0%{scale:1 1;}30%{scale:1.14 .82;}60%{scale:.94 1.08;}100%{scale:1 1;}}
+  @keyframes landingThud{0%{scale:1 1;}30%{scale:var(--lx, 1.14) var(--ly, .82);}60%{scale:.95 1.06;}100%{scale:1 1;}} /* 2027-01-01 (VFXRUN1): --lx, --ly by the unit's weight (playLandingImpact) */
   /* 2026-09-17, per explicit request: the summon-time 💥 burst (previously .impact-burst here)
      moved to hitExplosionVfx() in arena_app.js, firing on GETS HIT instead of on summon, at a
      randomized point over the card rather than always dead-center — so this one overrides the
@@ -11369,7 +11369,7 @@
 .fx-float-host > .fx10-ghost{width:28px; height:32px; border-radius:50% 50% 28% 28% / 60% 60% 40% 40%; box-shadow:0 0 8px 2px rgba(255,255,255,.7);
   background:radial-gradient(circle at 36% 40%, #2a2a33 0 2px, transparent 2.5px), radial-gradient(circle at 64% 40%, #2a2a33 0 2px, transparent 2.5px), linear-gradient(#fff, #e4e9f2);}
 /* 2026-12-14 (package CD1): a big blow's impact frame (the tile white for two frames) and the felling blow's slow-motion frame (a vignette, two letterbox bars); no filter, no blend, moved by WAAPI */
-.cd1-flash{position:absolute; inset:0; z-index:30; border-radius:inherit; background:#fff; opacity:0; pointer-events:none;}
+.cd1-flash{position:absolute; inset:0 /* 2027-01-01 (VFXRUN1): it lies in the picture's own box (.ico): under the frame, the badges and the numbers, cut by the frame */; z-index:3; border-radius:inherit; background:#fff; opacity:0; pointer-events:none;}
 .cd1-vignette{position:fixed; inset:0; z-index:590; pointer-events:none; opacity:0; overflow:hidden; background:radial-gradient(ellipse 80% 72% at 50% 45%, rgba(20,10,4,0) 46%, rgba(20,10,4,.7) 100%);}
 .cd1-vignette > .cd1-bar{position:absolute; left:0; right:0; top:0; height:5vh; background:#120a04;}
 .cd1-vignette > .cd1-bar.is-low{top:auto; bottom:0;}
@@ -11443,7 +11443,6 @@ html.bw-resolving .board-card > .cd1-tile::before, html.bw-resolving .board-card
 .vfx7-eye{border-radius:50%; background:var(--c); box-shadow:0 0 6px var(--c), 12px 0 0 0 var(--c), 12px 0 6px var(--c);}
 .vfx7-rays{width:44px; height:44px; border-radius:50%; background:repeating-conic-gradient(var(--c) 0 5deg, transparent 5deg 30deg); -webkit-mask-image:radial-gradient(circle, transparent 28%, #000 38%, transparent 70%); mask-image:radial-gradient(circle, transparent 28%, #000 38%, transparent 70%);}
 .vfx7-dust{width:9px; height:9px; border-radius:50%; background:radial-gradient(circle, #e6d6b4 0 35%, rgba(230,214,180,0) 72%);}
-.vfx7-mote{width:6px; height:6px; border-radius:50%; background:radial-gradient(circle, #fff 0 25%, rgba(235,240,255,.9) 45%, rgba(200,210,255,0) 75%);}
 .vfx7-feather{width:7px; height:16px; border-radius:50% 50% 50% 50% / 80% 80% 20% 20%; background:linear-gradient(90deg, #f4efe4, #d7cdb8); box-shadow:0 0 0 1px rgba(90,80,60,.35);}
 /* 2026-12-07 (package VFXC): the skill looks (stampede, ambush, momentum ...) and the text pops, drawn like VFX1207's nodes: fixed `.fx1206` spans moved by WAAPI transform / opacity only (no filter, blend, loop) */
 .vfxc-chip{width:10px; height:10px; border-radius:25% 45% 30% 40%; background:var(--c); box-shadow:0 0 0 1px rgba(40,30,20,.35);}
@@ -15023,14 +15022,30 @@ html[data-layout] #appWrap:not(.in-match) #view-deck .deck-switch-row{margin-top
 .ed2-mini{display:inline-flex; align-items:center; gap:8px; min-width:0;}
 .ed2-lead{position:relative; width:44px; height:44px; flex:0 0 auto; padding:0; overflow:hidden; border-radius:50%; border:2px solid var(--accent); background:var(--surface-2); cursor:pointer;}
 .ed2-lead img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
-.ed2-curve{display:inline-flex; align-items:flex-end; gap:2px; height:32px;}
-.ed2-curve i{display:flex; flex-direction:column; align-items:center; justify-content:flex-end; width:11px; font-style:normal;}
-.ed2-curve b{width:100%; min-height:2px; background:var(--accent); border-radius:2px;}
+.ed2-curve{display:inline-flex; align-items:flex-end; gap:3px; height:42px;}
+.ed2-curve i{display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:2px; width:18px; font-style:normal;}
+.ed2-curve b{width:100%; background:var(--accent); border-radius:2px;} .ed2-curve b.is-0{background:var(--ink-muted); border-radius:0;}
 .ed2-curve small{font-size:12px; line-height:1; color:var(--ink-muted); white-space:nowrap;}
+.ed2-els{display:inline-grid; grid-auto-flow:column; grid-template-rows:auto auto; gap:2px 6px;}
+.de-deck:not(.is-stuck) .ed2-lead{display:none;} /* EDITOR3: the header shows the leader while it is in view */
+.ed2-head{display:none;}
 .ed2-el{font-size:12px; font-weight:800; white-space:nowrap;}
-@media (min-width:900px){ #view-deck .de-deck{top:8px; max-height:calc(100vh - 16px); overflow:auto;} }
+@media (min-width:900px){
+  #view-deck .de-deck{top:-1px; max-height:100vh; overflow:auto;} #view-deck .de-deck.is-stuck{padding-top:9px;}
+  .de-deck:not(.is-stuck) .ed2-mini{display:none;} .deck-top:not(.is-stats) .ed2-head{display:flex; flex:1; justify-content:center; align-items:center; gap:12px;}
+  .deck-top:not(.is-stats) .dt-info{flex:0 1 auto;} .ed2-head .ed2-curve i{width:24px;} .de-deck.is-stuck .deck-size-ok-pill, .de-deck.is-stuck #deckSwapBtn .ed2-txt{display:none;}
+}
 .deck-top:not(.is-stats){--card-full-w:96px; padding:8px 14px; margin-bottom:8px;} /* EDITOR2: the bramble and leader are a header, not the page (phones: 44 px, below) */
 @media (max-width:899px){
+  /* EDITOR3: one column: a low header (44 px cards, no captions), count and buttons on one line, thumbnails */
+  .deck-top:not(.is-stats){--card-full-w:44px; flex-direction:row; align-items:center; gap:10px; padding:4px 10px; margin-bottom:2px;} /* 2026-12-25 (BATCHFIX2): was 10 / 8 */
+  .deck-top:not(.is-stats) .dt-cap, .deck-top .dt-change{display:none;}
+  .deck-top:not(.is-stats) .dt-info{flex-direction:row; align-items:center; justify-content:space-between; gap:8px;}
+  .deck-top:not(.is-stats) .dt-info h2{text-align:left; font-size:18px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;} .deck-top:not(.is-stats) .dt-name-row{flex:0 0 auto;}
+  .deck-count-row .deck-size-ok-pill{display:none;}
+  /* 2026-12-25 (BATCHFIX2): a warning goes under the count and its buttons, not between them */
+  .deck-count-row :is(.deck-count-line, #myDeckSizeBadge){display:contents;} .deck-count-row .deck-size-warn-pill{order:2; flex:0 1 auto;}
+  #myDeckList.deck-list-mini:not(.is-all){--card-full-col:66px;}
   /* EDITOR2: below two columns the deck is one swipe row (it was a phone rule; at 820 the unfolded deck pushed the pool to y 967 of 1180) */
   #deckAllBtn{display:inline-flex; min-width:44px; justify-content:center;}
   #myDeckList.deck-list-mini:not(.is-all){flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; justify-content:flex-start; padding-bottom:16px; margin-bottom:8px;}
@@ -15039,26 +15054,17 @@ html[data-layout] #appWrap:not(.in-match) #view-deck .deck-switch-row{margin-top
 @media (max-width:560px){
   /* EDITOR2: the deck's chips and its three buttons on one row; the star on the chip says "main"; the bramble and the leader are small */
   .deck-switch-row{flex-wrap:nowrap !important;} .deck-switch-row .deck-switcher{flex:1 1 auto; min-width:0; overflow-x:auto; flex-wrap:nowrap;} .deck-switch-row .ne-main-tag{display:none !important;}
-  .deck-top:not(.is-stats) .dt-cap{display:none;}
+ 
   #deckSwapBtn .ed2-txt{display:none;} #deckSwapBtn{min-width:44px; justify-content:center;} .ed2-mini{gap:6px; order:0;}
-  .deck-top:not(.is-stats){flex-direction:row; align-items:center; gap:10px; padding:4px 10px; margin-bottom:2px;} /* 2026-12-25 (BATCHFIX2): was 10 / 8, the first pool card ended 3 px short of the first screen on CI fonts */
-  .deck-top:not(.is-stats) .dt-info h2{text-align:left; font-size:18px;}
   #view-deck .deck-switch-row{margin-bottom:4px;}
   .deck-switch-row .play-subtabs-actions{width:auto; margin-left:auto;} .deck-switch-row .play-subtabs-actions .btn{flex:0 0 auto; min-width:44px;}
-  .deck-count-row .deck-size-ok-pill{display:none;}
-  /* 2026-12-25 (BATCHFIX2): a warning goes under the count and its buttons, not between them: the first pool card stays on the first screen */
-  .deck-count-row :is(.deck-count-line, #myDeckSizeBadge){display:contents;} .deck-count-row .deck-size-warn-pill{order:2; flex:0 1 auto;}
   .deck-switch-row .ne-main-tag{max-width:106px; text-align:center;}
-  #view-deck .de-deck{top:-1px;} #view-deck .de-deck.is-stuck .deck-count-row{padding-right:48px;} #view-deck .de-deck.is-stuck #deckSwapBtn{display:none;}
+  #view-deck .de-deck{top:-1px;} #view-deck .de-deck.is-stuck .deck-count-row{padding-right:36px;} #view-deck .de-deck.is-stuck #deckSwapBtn{display:none;}
   .deck-count-row #deckSwapBtn{padding-left:9px; padding-right:9px; font-size:12px;}
   /* EDITOR2: count, glance and the two buttons on one row; the strip's cards are thumbnails (hold shows the card) */
   .deck-count-row{gap:4px 8px; margin-bottom:0;} .deck-count-row .ed2-mini{flex:1 1 0; overflow:hidden; justify-content:center;} .deck-count-row .deck-savebar.is-dirty{order:3;}
-  .deck-top .dt-change{display:none;}
-  #myDeckList.deck-list-mini:not(.is-all){--card-full-col:66px;}
   .deck-top:not(.is-stats) .dt-stats-btn .ed2-txt{display:none;} .deck-top:not(.is-stats) .dt-stats-btn{min-width:44px; min-height:44px;}
-  .deck-top:not(.is-stats){--card-full-w:44px;} .deck-top:not(.is-stats) .dt-info{flex-direction:row; align-items:center; justify-content:space-between; gap:8px;}
-  .deck-top:not(.is-stats) .dt-info h2{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;} .deck-top:not(.is-stats) .dt-name-row{flex:0 0 auto;}
-  .deck-count-row #myDeckSizeBadge > :first-child, .deck-count-row .deck-count-line{font-size:13px;} .deck-count-row #myDeckSizeBadge > :first-child{width:min-content; text-align:center; line-height:1.15;} .deck-count-row .ed2-mini{gap:4px; justify-content:safe center;} .ed2-lead{width:36px; height:36px;} .ed2-lead::after{content:''; position:absolute; inset:-4px;} .ed2-curve{gap:1px;} .ed2-curve i{width:10px;}
+  .deck-count-row #myDeckSizeBadge > :first-child, .deck-count-row .deck-count-line{font-size:13px;} .deck-count-row #myDeckSizeBadge > :first-child{width:min-content; text-align:center; line-height:1.15;} .deck-count-row .ed2-mini{gap:4px; justify-content:safe center;} .ed2-lead{width:36px; height:36px;} .ed2-lead::after{content:''; position:absolute; inset:-4px;} .ed2-curve i{width:16px;}
   .deck-toolbar{margin-bottom:4px;} #view-deck .deck-toolbar #deckSearch{flex:1 1 150px; min-width:0;}
 }
 #myDeckList .dchip-minus{top:auto; bottom:-6px;}
