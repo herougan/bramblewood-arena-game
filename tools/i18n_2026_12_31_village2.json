@@ -1,5 +1,4 @@
 {"tx": {
-"ui.vl-road": ["The road", "La route", "Der Weg", "El camino", "La strada", "A estrada", "Ang daan", "பாதை", "Jalan", "征途", "征途", "街道", "길"],
 "ui.vl-notice": ["Notice Board", "Panneau d'annonces", "Schwarzes Brett", "Tablón de avisos", "Bacheca", "Quadro de avisos", "Paskilan", "அறிவிப்புப் பலகை", "Papan pengumuman", "公告板", "公告欄", "掲示板", "게시판"],
 "ui.vl-library": ["Library", "Bibliothèque", "Bibliothek", "Biblioteca", "Biblioteca", "Biblioteca", "Aklatan", "நூலகம்", "Perpustakaan", "图书馆", "圖書館", "図書館", "도서관"],
 "ui.vl-open": ["Open the {place}", "Ouvrir : {place}", "{place} öffnen", "Abrir: {place}", "Apri: {place}", "Abrir: {place}", "Buksan: {place}", "திற: {place}", "Buka {place}", "开放{place}", "開放{place}", "{place}を開く", "{place} 열기"],

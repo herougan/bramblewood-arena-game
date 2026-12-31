@@ -22,7 +22,7 @@ const clash = pg=> pg.evaluate(()=>{ const R = e=> e.getBoundingClientRect(), ou
   const PH = [390, 844], PC = [1366, 768], errs = [], page = async (o, [w, h], more)=>{ const r = await V.open(b, o, w, h, more); await scene(r.pg).catch(()=>{}); await r.pg.waitForTimeout(300); r.end = async ()=>{ errs.push(...r.pg.errs); await r.ctx.close(); }; return r; };
   try{
     // ---- a new player: the road, one plot with its count, nothing else
-    { const {pg, end} = await page({map: 0, wins: 1}, PH), s = await state(pg); eq(s.at, {road: 2, camp: 1, market: 0, notice: 0, library: 0, arena: 0, tavern: 0}, 'new: one plot is staked'); eq(s.signs, {road: 'The road', camp: 'Camp · 1/2 wins'}, 'new: signs'); eq(s.bar, ['home', 'road'], 'new: the bar has no closed door');
+    { const {pg, end} = await page({map: 0, wins: 1}, PH), s = await state(pg); eq(s.at, {road: 2, camp: 1, market: 0, notice: 0, library: 0, arena: 0, tavern: 0}, 'new: one plot is staked'); eq(s.signs, {road: 'Road', camp: 'Camp · 1/2 wins'}, 'new: signs'); eq(s.bar, ['home', 'road'], 'new: the bar has no closed door');
       eq(await pg.evaluate(()=> villageYouRows().map(r=> r[0])), ['🏅', '🌲', '🚐'], 'new: the Expedition and the Trek are under your picture');
       await pg.evaluate(()=>{ window.startConquestMatch = (m, k)=>{ window._fight = [m, k]; }; }); await pg.click('#homeFightBtn'); eq(await pg.evaluate(()=> [_fight[0] === mapIdAt(0), _fight[1] === nthFightKey(mapIdAt(0), 2)]), [true, true], 'new: one tap starts the next fight');
       await pg.click('[data-vl="camp"]', {force: true}); ok(await pg.evaluate(()=> currentTab === 'home'), 'new: a closed plot leads nowhere'); await end(); }

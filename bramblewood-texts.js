@@ -5916,7 +5916,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.plat-no-online": "Online play is not part of this version.",
   "ui.plat-login-help": "That email and password do not match. Signed up with Google? Add a password on our website first (Profile).",
   "ui.opt5-waking": "Waking the woods…",
-  "ui.vl-road": "The road",
   "ui.vl-notice": "Notice Board",
   "ui.vl-library": "Library",
   "ui.vl-open": "Open the {place}",
