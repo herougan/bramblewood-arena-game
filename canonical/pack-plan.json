@@ -1491,7 +1491,7 @@
     ]
    },
    "inProposedZone": {
-    "count": 227,
+    "count": 229,
     "cards": [
      "acorn-pelter-squirrel",
      "alley-cat",
@@ -1632,6 +1632,7 @@
      "nightshade-moth",
      "obsidian-scorpion",
      "oilbird",
+     "okapi",
      "old-sturgeon",
      "orca-vanguard",
      "owl-sentinel",
@@ -1651,6 +1652,7 @@
      "quillback-elder",
      "raccoon-bandit",
      "raccoon-warlord",
+     "rafflesia",
      "rainmaker-frog",
      "raptor-fossil",
      "red-panda",
@@ -1727,7 +1729,7 @@
     "remove": [],
     "note": "Maps 21-27: not tuned now (owner 11-06, BAL17-2: Maps 0-20 only)."
    },
-   "proposedCount": 227
+   "proposedCount": 229
   },
   "otters": {
    "kind": "faction",
@@ -2264,17 +2266,17 @@
    "pack": 393,
    "base": 25,
    "none": 220,
-   "reward": 15,
-   "pack-unique": 27,
+   "reward": 16,
+   "pack-unique": 26,
    "starter": 18,
    "special": 29
   },
   "sourcesProposed": {
    "faction": 86,
    "skirmish-unique": 154,
-   "pack": 421,
+   "pack": 422,
    "base": 25,
-   "none": 193,
+   "none": 192,
    "achievement": 17,
    "pack-unique": 20,
    "starter": 18,
@@ -2322,11 +2324,11 @@
    },
    "pack4": {
     "now": 94,
-    "inProposedZone": 227,
+    "inProposedZone": 229,
     "add": 0,
     "remove": 0,
     "movedIn": 0,
-    "proposed": 227
+    "proposed": 229
    },
    "otters": {
     "now": 35,
@@ -2427,11 +2429,15 @@
     "giant-otter"
    ],
    "onNoList": "164 cards (ids under sources, flag \"unobtainable: on no map list\")",
-   "afterProposal": 193
+   "afterProposal": 192
   },
   "skirmishUniqueInPack": {
-   "today": [],
-   "proposed": []
+   "today": [
+    "rafflesia"
+   ],
+   "proposed": [
+    "rafflesia"
+   ]
   },
   "offTheme": [
    {
@@ -8002,13 +8008,19 @@
    ]
   },
   "rafflesia": {
-   "source": "pack-unique",
+   "source": "skirmish-unique",
    "where": [
-    "pack:world1"
+    "skirmish:msn 30-5",
+    "pack:world1",
+    "list:msn@53"
    ],
    "proposed": {
-    "source": "none",
-    "where": []
+    "source": "skirmish-unique",
+    "where": [
+     "skirmish:msn 30-5",
+     "pack:pack4",
+     "list:msn@53"
+    ]
    }
   },
   "puffball-bombardier": {
@@ -12597,11 +12609,19 @@
    }
   },
   "okapi": {
-   "source": "skirmish-unique",
+   "source": "reward",
    "where": [
-    "skirmish:msn 30-2",
+    "first-clear:msn:30-2",
     "list:msn@53"
-   ]
+   ],
+   "proposed": {
+    "source": "pack",
+    "where": [
+     "pack:pack4",
+     "first-clear:msn:30-2",
+     "list:msn@53"
+    ]
+   }
   },
   "blobfish": {
    "source": "pack-unique",
