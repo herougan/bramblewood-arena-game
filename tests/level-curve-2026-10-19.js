@@ -65,8 +65,9 @@ const fightAt = (mapNo, kind)=>{ const m = mains[mapNo]; const n0 = m.nodes.find
 // 2026-12-31 (BALROAD18): two counts re-pointed to the decisions that replaced them.
 //   Shield: the 50 is Maps 0-20's; Maps 21-40 may go to 2x their rule since MAPRM2-ROAD-2 (12-24) and Maps 41-56 since ROAD4160-C-1 (12-23), so there only the 2x holds.
 //   Health: no lever any more (owner 11-04 22:34: "Don't lower bramble health anymore"; BAL19-1, BALROAD5-3), so the lower Healths the road had are a closed list: a fight not on it keeps its
-//   bramble's own, one on it never goes lower. The five of HPCUT1 are the owner's (11-17 21:28 "a) Apply all 5 cuts"); the others are the December rounds' (ROAD54-56, MAPS2, GUESTDECK2, TESTDEBT9-3).
-const LOWER_HP = {'2-1': 6, '2-3': 9, '2-5': 12, '3-5': 14, '5-2': 7, '5-6': 12, '8-7': 8, '9-4': 9, '4-1': 3, '4-2': 4, '4-3': 3, '4-4': 4, '4-5': 4, '14-1': 4, '14-2': 4, '14-3': 8, '14-4': 6, '14-5': 8, '14-6': 5, '14-7': 5, '14-8': 6, '18-1': 9, '18-4': 9, '8-A-2': 8, '8-A-3': 9, '10-B-1': 8, '17-4': 10, '17-8': 11, '35-1': 8, '35-3': 8, '35-6': 11, '34-3': 12, '19-A-3': 12, '2-B-1': 7};
+//   bramble's own, one on it never goes lower. 2027-01-01 (HPBACK1-1): only the owner's own cuts are left: HPCUT1 (11-17 21:28 "a) Apply all 5 cuts"; 5-4 has its own Health again since BALROAD6-1) and
+//   2-1 / 2-B-1 (11-15 23:00 "Apply them": EDGE2-1, SIDE4-1). The 28 others, cut from 11-20 to 12-31, play their bramble's own Health.
+const LOWER_HP = {'5-2': 7, '5-6': 12, '4-3': 5, '4-5': 4, '2-1': 6, '2-B-1': 7};
 { const MAX_SHIELD = 50 /* 2026-10-19 (BF): the retune after the Forge curve set a few more, none over 2x the rule */, OWNER_SET = {'18-A-5': 'PD' /* 18-A-5's Shield 60 (PD retune, dated on the fight) */}; let nS = 0; const over = [], low = [];
   for(const m of G.CONQUEST_MAPS){ if(m.reserved || m.tower) continue; const no = G.mapNumberOf(m.id) != null ? G.mapNumberOf(m.id) : 99; for(const nd of m.nodes){ if(!nd.deck || nd.kind === 'tutorial') continue; G.NODE_MAP_HINT.set(nd, m.id);
     const sc = G.skirmishCastle(nd), bare = Object.assign({}, nd); delete bare.hqHp; delete bare.shieldOverride; G.NODE_MAP_HINT.set(bare, m.id); const own = G.skirmishCastle(bare);
