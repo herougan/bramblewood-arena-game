@@ -500,9 +500,10 @@ function attachTieredHoverReveal(el, tier1Fn, tier2Fn){
 }
 function nav1PlayPage(){ return ['raid','dungeons'].includes(playSubTab) ? 'dr' : playSubTab === 'arena' ? 'arena' : 'conquest'; }
 function liveCanWrite(){ return !!(sbClient && cloudUserId && LiveData.available!==false); }
-function expeditionRegisterSave(){ const R = typeof BramblewoodRogue !== 'undefined' ? BramblewoodRogue : null; if(!R) return false;
-  if(!PROGRESS_KEYS.includes(R.KEY)) PROGRESS_KEYS.push(R.KEY); PROGRESS_MERGE_KEYS[R.KEY] = R.mergeSave;
-  const P = typeof BramblewoodExProgress !== 'undefined' ? BramblewoodExProgress : null; if(P){ if(!PROGRESS_KEYS.includes(P.KEY)) PROGRESS_KEYS.push(P.KEY); PROGRESS_MERGE_KEYS[P.KEY] = P.mergeProgress; }
+function bwWhenLate(f, parts){ if(typeof bwLateIn !== 'function' || bwLateIn(parts)){ try{ f(); }catch(e){} } else setTimeout(()=> bwWhenLate(f, parts), 700); }
+function expeditionRegisterSave(){ if(typeof BramblewoodRogue === 'undefined') return false;
+  if(!PROGRESS_KEYS.includes(EXP_SAVE_KEY)) PROGRESS_KEYS.push(EXP_SAVE_KEY); PROGRESS_MERGE_KEYS[EXP_SAVE_KEY] = (...a)=> BramblewoodRogue.mergeSave(...a);
+  if(typeof BramblewoodExProgress !== 'undefined'){ if(!PROGRESS_KEYS.includes(EXP_PROGRESS_KEY)) PROGRESS_KEYS.push(EXP_PROGRESS_KEY); PROGRESS_MERGE_KEYS[EXP_PROGRESS_KEY] = (...a)=> BramblewoodExProgress.mergeProgress(...a); }
   return true; }
 function sf1ProgressMarkOf(uid, any){ let v = null; try{ v = JSON.parse(localStorage.getItem(SAVEFAST1_PROGRESS_KEY) || 'null'); }catch(e){} v = v || sf1Mem;
   return v && uid && v.uid === uid && typeof v.at === 'string' && v.at && (any || (v.k && !(v.x || []).some(n=> PROGRESS_KEYS.includes(n)))) ? v : null; }
@@ -2737,6 +2738,15 @@ function wireAboutYou(){
   };
   m.addEventListener('change', save); d.addEventListener('change', save);
 }
+function chromaTap(id, btn){
+  const s = collLoad(), c = collectionStats(); if(!c.ids.includes(id)) return false;
+  if(s.on.includes(id)){ const i = s.off.indexOf(id); if(i < 0) s.off.push(id); else s.off.splice(i, 1); collSave(s); return true; }
+  const free = collPicks(s, collLevel(collScore(c.ids, s))) > 0, price = chromaPrice(getCardDefs()[id]);
+  if(!free && (myCurrencies.dust || 0) < price){ showToast(TX('ui.col-short')); return false; }
+  if(btn && !btn.dataset.armed){ btn.dataset.armed = '1'; btn.textContent = TX('ui.col-confirm'); return false; }
+  if(free) s.used++; else { myCurrencies.dust -= price; saveCurrencies(); }
+  s.on.push(id); collSave(s); return true;
+}
 function res3LevelRewardName(k){ if(k === 'card') return TX('ui.res3-lt-card'); if(k === 'faction') return (FACTION_PACKS[myFactionPackIdSafe()] || {}).name || TX('ui.res3-lt-faction');
   if(k === 'leaves') return TX('ui.res4-lt-leaves', {gold: RES4_LEVEL_LEAVES.gold, dust: RES4_LEVEL_LEAVES.dust});
   const p = getShopPacks().find(x=> x.id === res4LevelPackId(k)); return p ? p.name : k; }
@@ -2831,6 +2841,7 @@ function renderFriendsListOnly(){ const el = document.getElementById('frLists');
 function rpcMissing(err){ const code = String((err && err.code) || ''), msg = String((err && (err.message || err.details)) || ''); return code === 'PGRST202' || code === '42883' || /could not find the function/i.test(msg); }
 function switchTab(tab, covered){
   walletFresh();
+  setTimeout(()=>{ try{ collCheck(); }catch(e){} }, 900);
   if(tab === 'deck' && matchState && !matchState.over) return;
   if(!covered && !matchState && typeof currentTab !== 'undefined' && currentTab && tab !== currentTab && !(currentTab === 'deck' && deckDirty) && !tutorialGateBlocks(tab) && (tab === 'home' || tab === 'play' || tabOpen(tab))
      && (['nest','stomp','inventory'].includes(tab) || (tab === 'shop' && shopMode === 'premium')) && !placeCoverPending){

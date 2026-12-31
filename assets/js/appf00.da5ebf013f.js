@@ -404,7 +404,7 @@ function cardTileHTML(d, opts){
       ${live.bottomHTML||''}
     </div>`;
   }
-  return `<div class="card-tile ${cardFrameClasses(d, opts)  } ${d.field?'is-field':''} ${isDevilryDef(d)?'is-devilry':''} ${(d.effects||{}).supreme?'is-supreme':''} ${rarityTierClass(d.rarity)} ${locked?'locked':''} ${d.token && !inMatch?'is-token':''} ${d.art?(d.artExtended?'art-extended':'art-framed'):'no-art'} ${foilClass(d)} ${isCastle?'is-castle':''}${crackCls} ${magnetic?'card-tile-magnetic':''} ${biomeClass(d)} ${d.prestigeClass||''} ${opts.extraClass||''}" data-defid="${d.id}"${cardSizeAttr(opts)} ${opts.extraAttrs||''} style="--rarity-a:${rA}; --rarity-b:${rB}${/\bis-shiny\b/.test(opts.extraClass||'') ? `; --shiny-hue:${shinyHue(d.id)}deg` : ''}">
+  return `<div class="card-tile ${cardFrameClasses(d, opts)  } ${d.field?'is-field':''} ${isDevilryDef(d)?'is-devilry':''} ${(d.effects||{}).supreme?'is-supreme':''} ${rarityTierClass(d.rarity)} ${locked?'locked':''} ${d.token && !inMatch?'is-token':''} ${d.art?(d.artExtended?'art-extended':'art-framed'):'no-art'} ${foilClass(d)} ${isCastle?'is-castle':''}${crackCls} ${magnetic?'card-tile-magnetic':''} ${biomeClass(d)} ${d.prestigeClass||''} ${opts.extraClass||''}${chromaCls(d.id)}" data-defid="${d.id}"${cardSizeAttr(opts)} ${opts.extraAttrs||''} style="--rarity-a:${rA}; --rarity-b:${rB}${/\bis-shiny\b/.test(opts.extraClass||'') ? `; --shiny-hue:${shinyHue(d.id)}deg` : ''}">
     ${hand && hand.whyNot?`<div class="whynot-tag">${escapeHtml(hand.whyNot)}</div>`:''}${hand && hasSacrificeTrigger(d) ? SAC_TEETH_HTML : ''}
     ${locked?'<div class="lockbadge">🔒</div>':''}
     ${''  }
@@ -1186,9 +1186,10 @@ function gdSearch(typeId){
   if(!gdFindOffWired){ gdFindOffWired = true; window.addEventListener('offline', gdFindLost); }
   GD.phase = 'search'; gdFindListen(); GD.find.timer = setInterval(gdFindTick, 1000); gdShow();
 }
+function gdFindWatch(T){ const F = GD.find; if(T && T.onStatus) T.onStatus(()=>{ if(GD.find === F) gdFindLost(); }); return T; }
 function gdFindMeet(code, host){
   const F = GD.find; F.met = {host, at: Date.now(), both: false, ready: false, goAt: 0};
-  gdBegin('live', code, host, {transport: gdRoomTransport(code), peerId: F.me, maxHumans: gdPlayers(F.typeId), auto: true});
+  gdBegin('live', code, host, {transport: gdFindWatch(gdRoomTransport(code)), peerId: F.me, maxHumans: gdPlayers(F.typeId), auto: true});
   gdRender();
 }
 function dungeon1Advance(m){
@@ -2445,6 +2446,13 @@ function aboutYouHTML(){
   const p = loadPersonal(); const [bm, bd] = (p.birthday || '').split('-').map(Number);
   return `<div class="ay-row"><span>🎂 Birthday</span><select id="ayBMonth" aria-label="Birthday month"><option value="">Month</option>${MONTHS.map((m, i)=> `<option value="${i+1}" ${bm===i+1?'selected':''}>${m}</option>`).join('')}</select>
       <select id="ayBDay" aria-label="Birthday day"><option value="">Day</option>${Array.from({length:31}, (_, i)=> `<option value="${i+1}" ${bd===i+1?'selected':''}>${i+1}</option>`).join('')}</select></div>`;
+}
+function collSave(s){ collRaw = undefined; try{ localStorage.setItem(COLL_KEY, JSON.stringify(s)); }catch(e){} try{ livePushProgress(true); }catch(e){} }
+function chromaBtnHTML(id){
+  const s = collLoad(), c = collectionStats(); if(!c.ids.includes(id)) return '';
+  const has = s.on.includes(id), off = s.off.includes(id), free = !has && collPicks(s, collLevel(collScore(c.ids, s)));
+  const txt = has ? TX(off ? 'ui.col-look-off' : 'ui.col-look-on') : TX('ui.col-look') + ' · ' + (free ? TX('ui.col-free', {n: free}) : '✨ ' + chromaPrice(getCardDefs()[id]));
+  return `<button type="button" class="c2-generic coll-look" id="collLookBtn"${has ? ` aria-pressed="${!off}"` : ''}>🌈 ${escapeHtml(txt)}</button>`;
 }
 function myFactionPackIdSafe(){ try{ const f = loadFactionChoice(); return f === 'hummingbirds' ? 'hummingbird' : 'otter'; }catch(e){ return 'otter'; } }
 function res3SaveLevelTrack(v){ try{ localStorage.setItem(RES3_LEVEL_TRACK_KEY, JSON.stringify(v)); }catch(e){} }

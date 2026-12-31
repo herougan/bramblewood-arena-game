@@ -362,7 +362,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.book-empty": "Nothing here yet. Skills and field effects appear once you've seen them.",
   "ui.book-hint-q": "You'll meet this one on the road soon.",
   "ui.score-title": "Collection score",
-  "ui.score-sub": "Every card you own, added up by its level",
+  "ui.score-sub": "10 a card · 1 a card level · 5 a gem · 2 a chromatic look",
   "ui.score-cards": "{n} of {total} cards",
   "ui.score-brambles": "{n} of {total} brambles",
   "ui.score-achievements": "{n} of {total} achievements",
@@ -5973,7 +5973,18 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.dq-noserver": "No online play here.",
   "ui.dq-party": "Party: {names}",
   "ui.nb-next": "next notice in {t}",
-  "ui.nb-new": "new notices in {t}"
+  "ui.nb-new": "new notices in {t}",
+  "ui.col-level": "Collection level {n}",
+  "ui.col-next": "{n} to level {m}",
+  "ui.col-gain": "+{n} collection",
+  "ui.col-look": "Chromatic look",
+  "ui.col-look-on": "Chromatic look: on",
+  "ui.col-look-off": "Chromatic look: off",
+  "ui.col-free": "free ({n} left)",
+  "ui.col-confirm": "Tap again to unlock",
+  "ui.col-short": "Not enough Magic Dust.",
+  "ui.col-gift-first": "The Wandering Traveller wears its chromatic look",
+  "ui.col-gift": "Free chromatic looks to choose: {n}"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 // 2026-12-31 (package OPT15): the built page starts with the texts a start names; the others come with the late files ("words", tools/build/pieces.py words). Asked for one before that, it is read there and then.

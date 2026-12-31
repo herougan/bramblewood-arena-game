@@ -15,11 +15,23 @@
 - **The energy cost** is plain text on every Fight button (owner 10-12: "don't wrap the lightning cost in a pill"), with a thin dark edge round the yellow sign so it reads on the yellow button. VILLAGE2-4.
 - **Refers to:** (a) Hearthstone Mercenaries' village, Darkest Dungeon's hamlet, Clash Royale's level badge · (b) Peak-end rule, goal gradient, visibility of system status (Nielsen). Read first: `docs/knowledge/fanfare.md`, `village-hub.md`.
 - **Code:** `vlPlay`, `vlOpening`, `vlGreet`, `vlComeOfAge`, `vlGrow`, `vlFirst`, `vlWelcome` in `bramblewood-village.js`; `villageDoor`, `villageLost`, `villageLevel` in `arena_app.js`. Test: `tests/village2-2026-12-31.js`. Pictures: `docs/design/village2/` (`strip.js` makes the strips).
+## 2026-12-31 Package COLLECT1A: the collection score, its level and chromatic looks (owner item 29)
+- **Player:** the score is now 10 a card, 1 a card level above the first, 5 a socketed gem (7 if refined) and 2 a chromatic look. It has a level (1 at 110, one more every 60) with the distance to the next, under every Codex tab and on the Profile.
+- **Chromatic looks:** every card's own art, recoloured in CSS with a light rim. Magic Dust, 8 for a Common and 8 more per rank; one unlock covers every copy; on / off on the card's page. The Wandering Traveller's comes free at level 1, and each later level gives one free look to choose.
+- Newly won cards say what they add ("+10 collection") on the results and pack summaries; a new level is told once, a tap skips it, never over a fight.
+- Also: a search channel that fails while online now says the connection was lost (DUNGEONQ1 follow-up); `dk` test stubs MATERIA2's icon.
+- Refers to: (a) Marvel Snap's Collection Level, Pokemon TCG Pocket's flair · (b) visibility of system status and recognition over recall (Nielsen); celebrate by size (fanfare.md).
+- **Code:** arena_app.js, COLLECT1A block. Tests: `collect1a`. Curve: `tools/collect1a_curve.js`. Pictures: `docs/design/collect1a/`.
+- **Proposals, not built:** community art skins (needs a submission form, a review queue and a box drop); themed skill names (needs a per-player name store and a text filter).
+
 ## 2026-12-31 Package LEADER2: Auto-play no longer throws its first turn at your leader
 - **Players:** on Auto-play your leader comes out when it is the best play of the turn, not always first. With the Wandering Traveller a deck wins about 9 points more often than before; a strong leader still opens the fight.
 - **Cause:** a turn has one play, and a seat the engine plays for you (Auto-play, the sims' reference player, a PvP ghost) spent it on a payable leader over any better card. Now the leader is one more option of the CPU's planner, with its slot (`bramblewood-engine.js`, LEADER2-1). The enemy's leaders keep their rule, so the road plays as before. The Wandering Traveller keeps its numbers (LEADER2-2).
 - **Numbers:** over 195 fights a held leader goes from 9.0 points lost to 1.6 won; the road read with a leader has 237 of 304 fights in band and 2 beyond 20 (was 181 and 38). The road measure itself is the same game for game (315 fights). PRO marks taken again: the reference ladder wins 27% of PRO fights (was 22%, target 15-30).
 - **Checks:** test `leader2` (fails on the old engine); `fix6` reads the new rule; Tool: `tools/cpu/leader1_2026_12_31.js`.
+
+## 2027-01-01 OPT21: the Expedition's rules, the deck check and the story stage come after the first screen (owner 12-30 23:58)
+- First download 1.396 to 1.343 MB, script read at the start 4.44 to 4.25 MB (`tools/perf/weight.js`). The start only needs the names of two of their saves. Same game: each comes ahead of need, right after the first screen. Test: `tests/opt21-2027-01-01.js`.
 
 ## 2026-12-31 Package FOLD11: your own card edits are in the game (saved in the live editor 12-27 to 12-31)
 - **Your cards, as you set them:** House Cat 4/5 and Farm Dog 3/8, both Wait 1; Duck Paddler 2/9, Wait 1; Chipmunk 2/7; Honey Bee 1/4, Diurnal, flies from Level 1; Wood Ant draws from Level 0; Field Vole 2/5; Pigeon Peon 2/7 Foraging; Fiddler Crab Swarm without Crab Claws; Song Thrush 1/8 Nursing 2, Inspiring 1; Lucky Hopper 3/4 without Guardian; Springtail heals 3 when it arrives; Millipede draws a card each turn; Pill Bug hardens when hit.

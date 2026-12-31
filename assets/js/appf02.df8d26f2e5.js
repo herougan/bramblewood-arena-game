@@ -1051,7 +1051,7 @@ function gdFindListen(){
   const F = GD.find; if(!F) return; if(F.net) try{ F.net.close(); }catch(e){}
   F.net = gdFindTransport(F.typeId); F.why = '';
   if(!F.net){ F.ask = true; F.why = navigator.onLine === false ? 'offline' : (!sbClient || BW.packed) ? 'noserver' : 'signedout'; return; }
-  F.net.onMessage(gdFindMsg); gdFindBeat();
+  F.net.onMessage(gdFindMsg); gdFindWatch(F.net); gdFindBeat();
 }
 function gdFindTick(){
   const F = GD.find; if(!F) return; const now = Date.now(), M = F.met, S = GD.s;
@@ -2002,7 +2002,7 @@ function cos2SyncAvatar(){
 }
 function cos2Boot(){
   COS.migrateAvatar(loadAvatar());
-  try{ expCosSync(); }catch(e){}
+  bwWhenLate(expCosSync, ['mods']);
   const r = COS.catchUp(cos2Ctx()), n = r.granted.length + r.packs.length;
   cos2SyncAvatar();
   if(n && !cos2Toasted){ cos2Toasted = true; showToast(TX('ui.cos2-toast-catchup', {n}), 'ok'); }

@@ -36,7 +36,7 @@ function __bwLate(urls, fns, objs){
   function ahead(part){
     if(__bwLateIn[part]) return Promise.resolve();
     // OPT17: the constants cannot be declared twice (a synchronous read may come first), so their text is fetched and put in only if they are still missing
-    if(part === 'applc' && location.protocol === 'file:') return new Promise(r=>{ const t = setInterval(()=>{ if(__bwLateIn.applc){ clearInterval(t); r(); } }, 50); }); // 2026-12-31 (TESTDEBT13): from disk it comes with the page (__bwLateAfter); no fetch there
+    if(part === 'applc' && (location.protocol === 'file:' || (window.BW_TARGET || {}).packed /* 2027-01-01: a packed page has its tag too: read twice, its constants clashed */)) return new Promise(r=>{ const t = setInterval(()=>{ if(__bwLateIn.applc){ clearInterval(t); r(); } }, 50); }); // 2026-12-31 (TESTDEBT13): from disk it comes with the page (__bwLateAfter); no fetch there
     if(part === 'applc'){ const get = q=> fetch(urls[part] + q).then(r=> r.ok ? r.text() : Promise.reject(new Error('late part: ' + part)));
       return pending[part] || (pending[part] = get('').catch(()=> new Promise(r=> setTimeout(r, 1000)).then(()=> get('?r=' + Date.now()))).then(t=>{ if(!__bwLateIn[part]) put(t); }).catch(e=>{ delete pending[part]; throw e; })); }
     return pending[part] || (pending[part] = new Promise((res, rej)=>{
@@ -63,7 +63,7 @@ function __bwLate(urls, fns, objs){
     const stub = function(){ read(part, name); const f = window[name]; if(f === stub) throw new Error('late function missing: ' + name); return f.apply(this, arguments); }; window[name] = stub; }
   for(const [name, part] of Object.entries(objs)){
     let proxy = null; const real = ()=>{ read(part); const o = window[name]; if(o === proxy) throw new Error('late object missing: ' + name); return o; };
-    proxy = new Proxy({}, {get: (t, k)=> real()[k], set: (t, k, v)=>{ real()[k] = v; return true; }, has: (t, k)=> k in real(), deleteProperty: (t, k)=> delete real()[k],
+    proxy = new Proxy({}, {get: (t, k)=> name === 'StoryUI' && !__bwLateIn[part] && /^(dismiss|staging|end)$/.test(k) ? ()=>{} /* OPT21: no line has been spoken yet: nothing to put away */ : real()[k], set: (t, k, v)=>{ real()[k] = v; return true; }, has: (t, k)=> k in real(), deleteProperty: (t, k)=> delete real()[k],
       ownKeys: ()=> Reflect.ownKeys(real()), getOwnPropertyDescriptor: (t, k)=>{ const d = Object.getOwnPropertyDescriptor(real(), k); if(d) d.configurable = true; return d; }});
     window[name] = proxy;
   }
