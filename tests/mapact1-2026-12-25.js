@@ -63,7 +63,7 @@ ok(/function wayScene\(/.test(grp) && !/function wayScene\(/.test(app), 'the sce
 
     const later = async pick=>{ await pg.evaluate(()=>{ const u = loadUnlocks(); delete u.unlocked.arena; saveUnlocks(u); }); await go(await pg.evaluate(()=> mapIdAt(11))); await tap('[data-spot="arena"]');
       for(let i = 0; i < 6 && await pg.locator('.way-acts button').count() < 2; i++) await next(); await finish(pick); await pg.waitForTimeout(400); return pg.evaluate(()=> currentTab + '/' + playSubTab); };
-    ok(await later(1) === 'play/conquest', tag + ': "Later." at the Arena stays on the map'); ok(await later(0) === 'play/arena', tag + ': "I\'m in." goes to the Arena');
+    ok(await later(1) === 'play/conquest', tag + ': "Later." at the Arena stays on the map'); await later(0); await pg.waitForSelector('.vl-greet .vl-go', {timeout: 20000}).catch(()=>{}); ok(await pg.evaluate(()=> currentTab === 'home' && villageState().at.arena > 1), tag + ': "I\'m in.": the Arena goes up in the village'); /* 2026-12-31 (VILLAGE2) */ await pg.locator('.vl-greet .vl-go').click().catch(()=>{}); await pg.waitForTimeout(500); ok(await pg.evaluate(()=> currentTab + '/' + playSubTab) === 'play/arena', tag + ': and its door leads in');
 
     await go('m2'); await tap('#mapCave'); await next(); await next(); await next(0);
     ok(await pg.evaluate(()=> myUnlockedCardIds.has('tiny-cave-dweller') && loadDialogueFlags().cave_m2_talks === 4), tag + ': the fourth look brings the Tiny Cave Dweller'); await finish();

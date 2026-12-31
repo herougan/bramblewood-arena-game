@@ -99,9 +99,9 @@ function vlPlay(steps, end){ vlSkip(); const timers = [], fin = ()=>{ timers.for
   vlRun().end = fin; steps.forEach(([ms, f, c])=> timers.push(setTimeout(()=>{ cue(c); if(f) f(); }, ms))); timers.push(setTimeout(fin, steps.at(-1)[0])); }
 // coming home: at most one of these a visit (tabSwitchSeq), the biggest first; what waits keeps its old look until it may play. Openings are not here: they wait for a tap (rules 1, 2, 6)
 function vlArrive(el, S){
-  const first = vlRun().first, seq = tabSwitchSeq; vlRun().first = '';
+  const first = vlRun().first, seq = tabSwitchSeq, door = villageDoorK; vlRun().first = villageDoorK = '';
+  if(S.won.includes(door)){ vlOpening(door, true); return; } // sent here by its keeper: before all else, also on the very first visit
   if(first){ vlRun().seq = seq; if(first === 'new') vlFirst(el, S); else{ vlRun().big = seq; vlWelcome(el, S); } return; }
-  if(villageDoorK){ const k = villageDoorK; villageDoorK = ''; vlOpening(k, true); return; }
   if(vlRun().seq === seq || !(S.age > S.stage || S.grow.length)) return;
   if(!lateReady()){ whenLate(()=>{ if(el.isConnected && el.vl && currentTab === 'home') vlArrive(el, villageState()); }); return; }
   if(villageLost === -1) villageLost = seq; if(villageLost === seq) return;
