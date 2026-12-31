@@ -39,4 +39,27 @@ window.BW_TARGET = __TARGET__;
     new MutationObserver(rs=>{ for(const r of rs) for(const n of r.addedNodes) if(n.nodeType === 1){ one(n); if(n.firstElementChild) n.querySelectorAll('img[src^="data:image/x-bw,"], [style*="x-bw,"]').forEach(one); } })
       .observe(D.documentElement, {childList: true, subtree: true});
   }
+
+  // 4. Phones: the system may empty a web view's storage when space is short (Capacitor's own warning), and a guest's save lives nowhere else. So it is copied into the app's own
+  //    preferences, at most every 4 s after a write and when the app leaves the screen (a save is 19 KB compressed on Map 56, 81 KB with eight copies of every card), and comes back at
+  //    the start when the storage is empty. MARK counts the copies in both places: the higher count is the newer save, so an older one never replaces it. The sign-in is not copied.
+  const safe = ((window.Capacitor || {}).Plugins || {}).Preferences;
+  if(safe && !window.BW_NOSAVE){ const S = localStorage, own = Storage.prototype, {setItem, removeItem, clear} = own, MARK = 'safecopy_n', had = Object.keys(S).some(k=> /^bramblewood/.test(k)); let open = false, dirty = true, busy = false, timer = 0;
+    const all = ()=> JSON.stringify(Object.fromEntries(Object.keys(S).filter(k=> k !== MARK && !/^sb-/.test(k)).map(k=> [k, S.getItem(k)])));
+    const through = async (way, u8)=> new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(way)).arrayBuffer());
+    const pack = async t=>{ if(!window.CompressionStream) return {save: t}; const u = await through(new CompressionStream('gzip'), new TextEncoder().encode(t)); let b = ''; for(let i = 0; i < u.length; i += 8192) b += String.fromCharCode(...u.subarray(i, i + 8192)); return {gz: btoa(b)}; };
+    const unpack = async c=> JSON.parse(c.gz ? new TextDecoder().decode(await through(new DecompressionStream('gzip'), Uint8Array.from(atob(c.gz), x=> x.charCodeAt(0)))) : c.save);
+    const copy = async()=>{ clearTimeout(timer); timer = 0; if(!open || !dirty || busy) return; busy = true; dirty = false; // the count goes up here first: killed in between, this device's save is the newer one
+      try{ const n = (+S.getItem(MARK) || 0) + 1, t = all(); setItem.call(S, MARK, String(n)); await safe.set({key: 'save', value: JSON.stringify(Object.assign({n}, await pack(t)))}); }catch(e){ dirty = true; }
+      busy = false; if(dirty) later(); };
+    const later = ()=>{ timer = timer || setTimeout(copy, 4000); }, wrote = s=>{ if(s === S){ dirty = true; later(); } };
+    own.setItem = function(k, v){ setItem.call(this, k, v); wrote(this); }; own.removeItem = function(k){ removeItem.call(this, k); wrote(this); };
+    own.clear = function(){ const n = this === S && S.getItem(MARK); clear.call(this); if(n) setItem.call(S, MARK, n); wrote(this); }; // a player's own reset is not undone at the next start
+    D.addEventListener('visibilitychange', ()=>{ if(D.hidden) copy(); });
+    (async()=>{ const r = await safe.get({key: 'save'}); let c = null, back = null; try{ c = r && r.value ? JSON.parse(r.value) : null; back = c && await unpack(c); }catch(e){} // a copy that cannot be read is no copy
+      const mine = S.getItem(MARK); if(back && c.n > (mine === null ? -1 : +mine)){ if(sessionStorage.getItem('safecopy_back')) return; // came back once and did not stick: the copy stays as it is
+        sessionStorage.setItem('safecopy_back', '1'); if(had) await safe.set({key: 'save-before', value: all()}); // played on while the copy could not be read: kept beside it
+        clear.call(S); for(const k in back) setItem.call(S, k, back[k]); setItem.call(S, MARK, String(c.n)); location.reload(); return; }
+      open = true; copy(); })().catch(()=>{}); // no answer: nothing is copied over what is there
+  }
 })();

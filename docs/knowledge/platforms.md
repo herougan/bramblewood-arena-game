@@ -25,11 +25,13 @@ How it was read (2026-12-31): **[page]** = the coordinator read the page and sen
 - **Apple** [page] https://developer.apple.com/app-store/review/guidelines/ : 4.2 more than a repackaged website; 4.8 an app with Google or Facebook login must also offer a private equivalent, an app with only its own accounts need not; 5.1.1(v) an account made in the app can be deleted in the app, and what needs no account must work without one; 3.1.1 the odds of random items are shown before buying.
 - **Huawei AppGallery** [page] https://capgo.app/blog/publish-capacitor-app-on-huawei-appgallery/ : APK is the simple way (own key), with AAB Huawei signs; refused are features that die without Google (a login button that does nothing), other stores named in pictures or text, a missing English (US) listing, no privacy policy inside the app. The package name can never change after the first upload. Free registration, identity check 1-2 working days. Its note: Android developer verification since 2026-09-30 in Brazil, Indonesia, Singapore, Thailand: the package name is registered in the Android Developer Console too.
 - **Capacitor 9.2.1** [package] (`@capacitor/cli`, `dist/declarations.d.ts` and its Android template): pages are served from `https://localhost` on Android and `capacitor://localhost` on iOS, and the authors advise keeping "localhost" (secure context); the project it makes targets API 37 with a minimum of 26 (Android 8) and wants Gradle 9.8, Java 21; the command line tool needs Node 24. `minHuaweiWebViewVersion` exists for old Huawei browsers.
+- **Capacitor's address** [page] https://capacitorjs.com/docs/config · https://capacitorjs.com/docs/updating/6-0 : host name `localhost`, `https` on Android, `capacitor` on iOS (http and https are not possible there); `server.url` is for development only. A later change of address is like moving to another domain: every save is out of reach. So the address is chosen once and never changed.
+- **Capacitor on saves** [page] https://capacitorjs.com/docs/guides/storage : local storage in an app "must be considered transient", the system may take it back when the phone is short of space; IndexedDB too on iOS. Preferences is safe for small amounts, SQLite (a community plugin) for large ones.
 - **Google sign-in inside an app's web view** is refused by Google since 2021 [title]. https://developers.googleblog.com/en/upcoming-security-changes-to-googles-oauth-20-authorization-endpoint-in-embedded-webviews/
 
 ## What failed for others
 - Saves of itch.io games lost on iPad and iPhone, where the browser blocks storage inside a frame [title]: https://itch.io/t/2636350/localstorage-doesnt-work-for-html5-games-on-ipad-by-default · https://developer.apple.com/forums/thread/109909
-- Local storage of wrapped apps now and then emptied by iOS [title]: https://developer.apple.com/forums/thread/742037 · https://developer.apple.com/forums/thread/770747 . Capacitor has a page on where to keep data: https://capacitorjs.com/docs/guides/storage (not read).
+- Local storage of wrapped apps now and then emptied by iOS [title]: https://developer.apple.com/forums/thread/742037 · https://developer.apple.com/forums/thread/770747.
 - Wrapped sites refused under 4.2, one also for "hidden features" [title]: https://developer.apple.com/forums/thread/785584 · https://developer.apple.com/forums/thread/818306
 - An itch.io upload that did not start because of too many files [title]: https://itch.io/t/5327199/too-many-files-in-zip-to-load-game
 
@@ -44,7 +46,7 @@ How it was read (2026-12-31): **[page]** = the coordinator read the page and sen
 2. **"localhost" may not mean "developer".** Our admin tools opened for anybody on localhost; the Android and iPhone apps run there. A packed game is never a developer's copy.
 3. Portals: guest play only on Poki and CrazyGames, no server on Poki, no Google anywhere, no link out. itch.io keeps e-mail sign-in.
 4. Under 1,000 files: card pictures (1,004 files) travel in packs; the first maps' stay single so the first fight loads little.
-5. The save must work without storage, with a line that says so.
+5. The save must work without storage, with a line that says so. On phones a copy of it lives outside the web view's storage and comes back when that is emptied.
 6. Google sign-in is hidden in every packed build, so 4.8 does not apply to the iPhone app and Huawei finds no dead button.
 7. Script fonts (Tamil, Chinese, Japanese, Korean) come from the package: Poki, Huawei and mainland China do not get Google Fonts.
 8. Before a store listing: account deletion in the game, a privacy page linked in the game, pack odds before buying.
