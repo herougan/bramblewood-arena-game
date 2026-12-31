@@ -6403,6 +6403,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     zoneSpikes:['spikes', 'foe'], zoneSlime:['acidSlime', 'hit'], zoneWeb:['web', 'foe'], zonePowder:['powder', 'foe'], zonePutrid:['putrid', 'death'], zonePoison:['poison', 'foe'], zoneFire:['lava', 'hit'], zoneMud:['mud', 'foe'],
     zoneSpores:['spores', 'death'], zoneWater:['deepWater', 'foe'], zoneBounty:['bounty', 'foe'], zoneMist:['mist', 'own'], zoneSun:['sun', 'own'], zoneShade:['shade', 'own'], zonePuddle:['puddle', 'own'], zoneTeleport:['teleport', 'own'],
     zonePower:['power', 'own'], zoneCurse:['curse', 'foe']};
+  Object.keys(ZONE_SKILLS).forEach(k=>{ IRR_NOT_SKILLS.add(k + 'Life'); IRR_COMPANION[k] = [k + 'Life']; }); // its life goes with the skill
   const ZONE_WHERE = {own:{on:'onSpawn', who:'self'}, foe:{on:'onSpawn', who:'enemy'}, hit:{on:'onHit', who:'enemy', sub:'subject'}, death:{on:'onDeath', who:'enemy'}};
   const TILE_ALIAS = {hotCoal:'lava', poisonPool:'poison', confusionSpores:'spores'};
   const tileKind = k=> TILE_ALIAS[k] || k;
@@ -11891,7 +11892,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       const nulled = !!card.nullified; // Nullify (2026-10-14): its own death effects don't happen
       // Bounty tile (ZONES1): the side whose unit struck the killing blow gets N Gold. Poison, the weather and its own side pay nobody; a Relic is worth nothing.
       { const f = res ? null : floorAt(pl.id, card.slot), fs = sideOf(otherId(pl.id)); if(f && f.kind === 'bounty' && credit && !cdef.relicOf && [...credit].some(k=> k.split('|')[0] === fs)){
-          const g = addGold(players[otherId(pl.id)], f.n); if(recordEvents && events) events.push({type:'gold', side:fs, amount:g, why:'bounty', fromUid:card.uid, fromDefId:card.defId, pid:pl.id, slot:card.slot}); } }
+          const kp = players[otherId(pl.id)], gold = resourceInFight(players, kp.id, 'gold').use, n = gold ? addGold(kp, f.n) : addLumber(kp, f.n); // ZONES2 (2027-01-01): Lumber, as Bounty N pays, unless that side has a use for Gold (Barter, Gilded ...)
+          if(recordEvents && events) events.push(gold ? {type:'gold', side:fs, amount:n, why:'bounty', fromUid:card.uid, fromDefId:card.defId, pid:pl.id, slot:card.slot} : {type:'bounty', side:fs, amount:n, fromDefId:card.defId, uid:card.uid, zone:true}); } }
       // Bounty N (2026-10-15, Worthy folded in): when it dies, its owner's opponent gains N Lumber, once, whoever or whatever
       // landed the blow (a kill, a Poison tick, Sudden death). Was: the side(s) credited with the kill (Bounty) plus 1 to the
       // opponent on any death (the old Worthy). A Nullified unit pays nothing.

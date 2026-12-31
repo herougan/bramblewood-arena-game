@@ -2400,7 +2400,30 @@ sk1Patch(PASSIVE_DEFS, 'guardian', {desc:()=> TX('ui.e22-guardian')}); // ENG22 
 PASSIVE_DEFS.push({key:'skitter', category:'passive', label:TX('ui.eng23-skitter-name'), kind:'boolean', desc:()=> TX('ui.eng23-skitter'), codexNote:TX('ui.eng23-skitter-codex')});
 Object.assign(SKILL_ICON, {skitter:'🐾'});
 // Grant Fast-forward N: the action form of the fast-forward tokens (the engine's Fast Forward counters); itself, an ally or every ally.
-ACTION_DEFS.push({key:'layTile', get label(){ return TX('ui.tiles1-act-lay'); }, fields:['tileKind', 'amount', 'who'], whoOptions:['enemy', 'self'], get desc(){ return TX('ui.tiles1-act-lay-desc'); }}); // TILES1-CORE (2026-12-13): Lay Tile {kind} N
+ACTION_DEFS.push({key:'layTile', get label(){ return TX('ui.tiles1-act-lay'); }, fields:['tileKind', 'amount', 'tileLife', 'who'], whoOptions:['enemy', 'self'], get desc(){ return TX('ui.tiles1-act-lay-desc'); }}); // TILES1-CORE (2026-12-13): Lay Tile {kind} N
+// ZONES2 (2027-01-01): the zone skills and Disarm. ZONE_SK mirrors the engine's ZONE_SKILLS ([tile, where it is laid]; tests/zones1 compares them); a name, an icon
+// and a line come from the tile's kind, so one table names everything about a zone. ZONE_LOOK: icon, colour, and good (+) or bad (-) for who stands there.
+const ZONE_LOOK = {healing:{icon:'⛲', c:'#2f9e62', good:1}, cleansing:{icon:'🛁', c:'#2b9fc4', good:1}, armoured:{icon:'🛖', c:'#8a6a3c', good:1}, sharpening:{icon:'🪒', c:'#c2410c', good:1}, power:{icon:'💡', c:'#caa000', good:1}, mist:{icon:'🌁', c:'#7f93a8', good:1},
+  fragile:{icon:'🫖', c:'#b08968'}, weak:{icon:'🥱', c:'#8d7aa8'}, spikes:{icon:'🧷', c:'#a31621'}, acidSlime:{icon:'🧴', c:'#7a9a01'}, web:{icon:'🕷️', c:'#6b6880'}, powder:{icon:'🧂', c:'#b59b00'}, putrid:{icon:'🪰', c:'#4d7c0f'}, bounty:{icon:'🪧', c:'#a16207'},
+  curse:{icon:'🎃', c:'#6d28d9'}, sun:{icon:'🌤️', c:'#e0a100', good:0}, shade:{icon:'🌒', c:'#37487a', good:0}, puddle:{icon:'☔', c:'#3b82c4', good:0}, teleport:{icon:'🚪', c:'#0f8a8a', good:0}};
+const ZONE_SK = {zoneHealing:['healing', 'own'], zoneCleansing:['cleansing', 'own'], zoneArmoured:['armoured', 'own'], zoneSharpening:['sharpening', 'own'], zoneFragile:['fragile', 'foe'], zoneWeak:['weak', 'foe'],
+  zoneSpikes:['spikes', 'foe'], zoneSlime:['acidSlime', 'hit'], zoneWeb:['web', 'foe'], zonePowder:['powder', 'foe'], zonePutrid:['putrid', 'death'], zonePoison:['poison', 'foe'], zoneFire:['lava', 'hit'], zoneMud:['mud', 'foe'],
+  zoneSpores:['spores', 'death'], zoneWater:['deepWater', 'foe'], zoneBounty:['bounty', 'foe'], zoneMist:['mist', 'own'], zoneSun:['sun', 'own'], zoneShade:['shade', 'own'], zonePuddle:['puddle', 'own'], zoneTeleport:['teleport', 'own'],
+  zonePower:['power', 'own'], zoneCurse:['curse', 'foe']};
+const ZONE_TX = k=> k === 'acidSlime' ? 'slime' : k === 'deepWater' ? 'water' : k; // a kind's name in its text keys
+const ZONE_NO_N = new Set(['web', 'spores', 'mist', 'sun', 'shade', 'puddle', 'teleport']); // the kinds with no number of their own
+const ZONE_LIVES = [3, 'once', 1, 2, 4, 5, 'fight'], zoneN0 = k=> k === 'healing' || k === 'lava' ? 2 : 1; // the engine's EQ_DEF numbers
+function zoneLifeText(r){ return r === 'once' ? TX('ui.zones2-once') : r === 'fight' || r === null ? TX('ui.zones2-fight') : TX('ui.zones2-rounds', {n: Number(r) || 3, s: Number(r) === 1 ? '' : 's'}); }
+function zoneRule(kind, n){ return TX('ui.zones2-r-' + ZONE_TX(kind), {n}); }
+function zoneParts(k, v, e){ const own = e && e[k] ? e : null; return {n: numOr(own ? own[k] : Array.isArray(v) ? v[1] : v, zoneN0(ZONE_SK[k][0])), life: (own ? own[k + 'Life'] : Array.isArray(v) ? v[0] : 0) || 3}; }
+function zoneLine(k, v, e){ const [kind, where] = ZONE_SK[k], z = zoneParts(k, v, e); return TX('ui.zones2-' + where, {zone: EQ_KIND_NAME[kind](), life: zoneLifeText(z.life), rule: zoneRule(kind, z.n)}); }
+Object.keys(ZONE_SK).forEach(k=>{ const kind = ZONE_SK[k][0];
+  PASSIVE_DEFS.push({key:k, category:'passive', label:TX('ui.zones2-n-' + ZONE_TX(kind)), kind:'selectNumber', numberWhen: ZONE_NO_N.has(kind) ? [] : ZONE_LIVES.map(String), numberTitle:'N', selectOptions:()=> ZONE_LIVES.map(l=> ({value:String(l), label:zoneLifeText(l)})),
+    desc:(v, n, e)=> zoneLine(k, v, e), get:e=> e[k] ? [String(e[k + 'Life'] || 3), numOr(e[k], zoneN0(kind))] : undefined,
+    apply:(e, vals)=>{ const l = String(Array.isArray(vals) ? vals[0] : 3), n = Math.round(Number(Array.isArray(vals) ? vals[1] : vals)) || 0; if(!(n > 0)) return; e[k] = n; if(l !== '3') e[k + 'Life'] = Number(l) || l; }}); });
+PASSIVE_DEFS.push({key:'defuse', category:'passive', label:TX('ui.zones1-disarm'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.zones2-disarm', {n: numOr(v, 1), s: numOr(v, 1) === 1 ? '' : 's'}), get:e=> e.defuse ? numOr(e.defuse, 1) : undefined});
+Object.keys(ZONE_SK).forEach(k=>{ const z = ZONE_LOOK[ZONE_SK[k][0]]; SKILL_ICON[k] = z ? z.icon : ({zonePoison:'🛢️', zoneFire:'🪔', zoneMud:'🐖', zoneSpores:'🪷', zoneWater:'🚿'})[k]; });
+SKILL_ICON.defuse = '✂️';
 ACTION_DEFS.push({key:'defuse', get label(){ return TX('ui.zones1-disarm'); }, fields:['amount'], get desc(){ return TX('ui.zones1-disarm-desc'); }}); // ZONES1 (2027-01-01): Disarm N
 ACTION_DEFS.push({key:'grantFastForward', get label(){ return TX('ui.eng23-act-ff'); }, fields:['amount', 'who', 'sub'], subOptions:['adjacent', 'random', 'all'], get desc(){ return TX('ui.eng23-act-ff-desc'); }});
 // A live edit (card_overrides) saved before ENG22 still holds Stockpile N / onReadyGold N (the Beaver Lumberjack's row, 11-03 14:49, reads
@@ -3723,6 +3746,7 @@ STATUS_KEYWORDS.push(
   {k:'exhausted', re:/\b(exhaust(?:ed)?)\b/gi, cs:true, name:TX('ui.stn3-exhausted'), c:'#9a3412', text:TX('ui.st3-exhausted')},
   {k:'grounded', re:/\b(grounded)\b/gi, cs:true, name:TX('ui.stn3-grounded'), c:'#475569', text:TX('ui.st3-grounded')},
   {k:'stench', re:/\b(stench)\b/gi, cs:true, name:TX('ui.skn-stench'), c:'#4d7c0f', text:TX('ui.st3-stench')},
+  {k:'curse', re:/\b(curse)\b/gi, cs:true, name:TX('ui.zones2-curse'), c:'#6d28d9', text:TX('ui.zones2-curse-what')}, // ZONES2 (2027-01-01): the number a Curse zone adds
 );
 function sk3SpellText(sp){
   if(sp.do === 'graveCall') return TX('ui.spell3-grave-call', {cap: sp.cap || 10});
@@ -4260,7 +4284,7 @@ function describeEffects(def, liveCard, opt){
       const head0 = p.key==='pack' ? `${p.label}${skillValSuffix(p, v === true ? 2 : v)}` : p.label; /* BL (2026-10-23): "Pack", not "Pack 2", at its default */ lines.push(`${ic(p.key)}${head0} — ${skillText(p, v, e)}${pk && (p.key==='pack' || !e.pack) ? ` <span class="atk-bonus" title="Live pack bonus">🐺×${lc.packChain}: +${pk}/+${pk} now</span>` : ''}`); return; }
     if(p.key==='deliveryRes' || p.key==='tribeDeliveryRes') return; // ENG22: read on the Delivery line (ENG25: and the Tribe Delivery's)
     { const h22 = e22Head(p.key, v, e); if(h22){ lines.push(`${ic(p.key)}${escapeHtml(h22)} — ${skillText(p, v, e)}`); return; } } // ENG22 (2026-11-03): Build / Fortify / Delivery {…}
-    const head = p.key==='hunter' ? giHunterHead(p, e) /* Hunter N (Poisoned) (2026-10-19, GI) */ : p.key==='attunement' ? s3bAttuneHead(p, e) /* Fire Attunement 1 (SKILLS3-B) */ : p.key==='wave' ? `Wave${valSuffix(waveParts(v, e).n)}` /* Wave N (2026-10-18) */ : p.kind==='number' && typeof v === 'number' ? `${p.label}${skillValSuffix(p, v)}` /* BL: bare at its default */ : (p.key==='dynamite' && Array.isArray(v)) ? `${p.label} ${v[0]}` /* Fuse / Damage (2026-10-16 skill audit) */ : (p.key==='crepuscular' && Array.isArray(v)) ? eng23CrepHead(v) /* ENG23 (2026-11-04): its two parts */ : (p.kind==='twoNumber' && Array.isArray(v)) ? (atSkillDefault(p, v) ? p.label : `${p.label} +${v[0]}/+${v[1]}`) /* BL (2026-10-23): "Diurnal", not "Diurnal +1/+0" */ : (p.key==='kinship' && v && v.type) ? `${p.label} ${v.type} +${v.atk||0}/+${v.hp||0}` : p.label;
+    const head = p.key==='hunter' ? giHunterHead(p, e) /* Hunter N (Poisoned) (2026-10-19, GI) */ : ZONE_SK[p.key] ? p.label + (ZONE_NO_N.has(ZONE_SK[p.key][0]) ? '' : ' ' + zoneParts(p.key, v, e).n) /* ZONES2: Wellspring 2 */ : p.key==='attunement' ? s3bAttuneHead(p, e) /* Fire Attunement 1 (SKILLS3-B) */ : p.key==='wave' ? `Wave${valSuffix(waveParts(v, e).n)}` /* Wave N (2026-10-18) */ : p.kind==='number' && typeof v === 'number' ? `${p.label}${skillValSuffix(p, v)}` /* BL: bare at its default */ : (p.key==='dynamite' && Array.isArray(v)) ? `${p.label} ${v[0]}` /* Fuse / Damage (2026-10-16 skill audit) */ : (p.key==='crepuscular' && Array.isArray(v)) ? eng23CrepHead(v) /* ENG23 (2026-11-04): its two parts */ : (p.kind==='twoNumber' && Array.isArray(v)) ? (atSkillDefault(p, v) ? p.label : `${p.label} +${v[0]}/+${v[1]}`) /* BL (2026-10-23): "Diurnal", not "Diurnal +1/+0" */ : (p.key==='kinship' && v && v.type) ? `${p.label} ${v.type} +${v.atk||0}/+${v.hp||0}` : p.label;
     const ans = (SKILL_COUNTERS[p.key]||[]).map(k=>{ const pd = PASSIVE_DEFS.find(x=> x.key===k); return pd ? `${ic(k)}${pd.label}` : SKILL_COUNTER_EXTRA[k] || k; });
     const gr = Array.isArray(def.granted) && def.granted.includes(p.key);
     lines.push(`${gr ? '<span class="granted-skill" title="Given by this fight">' : ''}${ic(p.key)}${head}${legendaryTagHTML(p) /* 2026-10-18 (owner 23:05) */} — ${skillText(p, v, e)}${gr ? ' <small>(given by this fight)</small></span>' : ''}`); void ans; })(p); if(lines.length > nL0){ const tg = skillNewTagHTML(p.key); if(tg) lines[nL0] += tg; uo1R.push([p.key, lines.slice(nL0)]); lines.length = nL0; } });
@@ -8139,7 +8163,7 @@ Object.assign(SKILL_TEXT, {
 // Package SK3 (2026-10-19): the new statuses under a unit's skills, as their chips name them.
 LIVE_STATUS_ROWS.push(['silenced', 'silenced', TX('ui.stn3-silenced'), ()=> TX('ui.st3-silenced'), false], ['stymied', 'stymied', TX('ui.stn3-stymied'), ()=> TX('ui.st3-stymied'), false],
   ['exhaust', 'exhausted', TX('ui.stn3-exhausted'), ()=> TX('ui.st3-exhausted'), true], ['grounded', 'grounded', TX('ui.stn3-grounded'), ()=> TX('ui.st3-grounded'), false],
-  ['stench', 'stench', TX('ui.skn-stench'), ()=> TX('ui.st3-stench'), true]);
+  ['stench', 'stench', TX('ui.skn-stench'), ()=> TX('ui.st3-stench'), true], ['curse', 'curse', TX('ui.zones2-curse'), n=> TX('ui.zones2-curse-tip', {n}), true] /* ZONES2 (2027-01-01) */);
 ['silenced', 'stymied', 'grounded'].forEach(k=> LIVE_STATUS_ROUNDS.add(k));
 // 2026-11-07 (package UI32, owner 18:55 #4: "the card hover should list every counter on the card: Venom, Bleed, Daunt marks, Shield, frozen rounds, buffs, any token or counter"):
 // LIVE_STATUS_ROWS (above) already lists Venom, Deadly Poison, Bleed, Toxin, Scar, Exposed, Exploit, Corrode, Decay, Wither, Shield, Frozen and the other round counters,
@@ -11790,6 +11814,12 @@ function skillBookEntriesNow(){
     STATUS_KEYWORDS.forEach(k=>{ const met = adminModeEnabled || coachSeen.has('st-' + k.k) || coachSeen.has('st-' + k.name.toLowerCase()) || new RegExp(k.re.source, 'i').test(txts); if(!met) return;
       const txt = k.text.charAt(0).toUpperCase() + k.text.slice(1) + (k.codex ? ' ' + k.codex : '');
       out.push({ch:'st', key:'st-' + k.k, icon:`<span class="bk-dot" style="--kw:${k.c}"></span>`, name:k.name, html:keywordizeHTML(escapeHtml(txt)), ans:'', find:(k.name + ' ' + txt).toLowerCase()}); }); }catch(e){}
+  // Zones (ZONES2, 2027-01-01): one you have seen lie on a slot, or whose skill you have met; first how long a zone stays
+  { const zn = Object.keys(EQ_KIND_NAME).filter(k=> k !== 'scorch').map(k=>{ const sk = Object.keys(ZONE_SK).find(x=> ZONE_SK[x][0] === k), n = zoneN0(k); if(!(adminModeEnabled || coachSeen.has('zone-' + k) || (sk && met.has(sk)))) return null;
+      const full = ZONE_LOOK[k] || sk ? zoneRule(k, n) : EQ_FLOOR_RULE[k]({n}), p = sk && PASSIVE_DEFS.find(x=> x.key === sk);
+      const txt = full + (['fragile', 'spikes', 'acidSlime', 'web', 'puddle', 'poison', 'lava', 'mud', 'deepWater'].includes(k) ? ' ' + TX('ui.zones2-flyers') : '') + (p ? ' ' + TX('ui.zones2-from', {skill: p.label}) : '') + (k === 'curse' ? ' ' + TX('ui.zones2-curse') + ': ' + TX('ui.zones2-curse-what') : '');
+      return {ch:'zn', key:'zone-' + k, icon:EQ_FLOOR_ICON[k], name:EQ_KIND_NAME[k](), html:keywordizeHTML(escapeHtml(txt)), ans:'', find:(EQ_KIND_NAME[k]() + ' ' + txt).toLowerCase()}; }).filter(Boolean).sort((a, b)=> a.name.localeCompare(b.name));
+    if(zn.length) out.push({ch:'zn', key:'zone-life', icon:'⏳', name:TX('ui.zones2-life'), html:escapeHtml(TX('ui.zones2-about')), ans:'', find:(TX('ui.zones2-life') + ' ' + TX('ui.zones2-about')).toLowerCase()}, ...zn); }
   // Field effects you have seen happen, on the maps you have reached (as the Maps tab learns them).
   const pr = loadConquestProgress(), rows = new Map();
   CONQUEST_MAPS.filter(m=> !m.reserved && !m.endless && (adminModeEnabled || isMapUnlocked(m, pr))).forEach(m=> m.nodes.forEach(n=>{ if(n.kind === 'tutorial') return;
@@ -12036,7 +12066,7 @@ if(typeof document !== 'undefined'){
   document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && cxSide && !e.defaultPrevented && !bwSheetCur && ![...document.querySelectorAll('.modal-overlay')].some(o=> o.getClientRects().length)) cxSideClose(); });
   window.addEventListener('resize', ()=>{ if(cxSide && !cxSideWide()) cxSideClose(true); });
 }
-const BOOK_CHAPTERS = [{ch:'sk', icon:'📘', title:()=> TX('ui.book-skills')}, {ch:'st', icon:'🌀', title:()=> TX('ui.codex-statuses')}, {ch:'fx', icon:'🗺️', title:()=> TX('ui.book-field-effects')}, {ch:'pl', icon:'🧭', planned:true, title:()=> TX('ui.codexsk1-title'), sub:()=> TX('ui.codexsk1-sub')}];
+const BOOK_CHAPTERS = [{ch:'sk', icon:'📘', title:()=> TX('ui.book-skills')}, {ch:'st', icon:'🌀', title:()=> TX('ui.codex-statuses')}, {ch:'zn', icon:ZONE_LOOK.teleport.icon, title:()=> TX('ui.zones2-page')} /* ZONES2 (2027-01-01) */, {ch:'fx', icon:'🗺️', title:()=> TX('ui.book-field-effects')}, {ch:'pl', icon:'🧭', planned:true, title:()=> TX('ui.codexsk1-title'), sub:()=> TX('ui.codexsk1-sub')}];
 function renderSkillBook(body){
   body.innerHTML = `<div class="bk${adminModeEnabled ? ' is-admin' : ''}${adminModeEnabled && skillMapsShown ? ' has-skm' : ''}" id="bkWrap">
     <div class="bk-bar">
@@ -14803,7 +14833,7 @@ function readTriggerRow(row){
     if(Object.keys(fit).length) t.fit = fit; if(t.count === 1) delete t.count; }
   const resourceEl = row.querySelector('[data-t="resource"]');
   if(resourceEl) t.resource = resourceEl.value;
-  { const tk = row.querySelector('[data-t="tileKind"]'); if(tk) t.kind = tk.value; } // TILES1-CORE: Lay Tile's kind
+  { const tk = row.querySelector('[data-t="tileKind"]'); if(tk) t.kind = tk.value; const tl = row.querySelector('[data-t="tileLife"]'); if(tl && tl.value) t.rounds = Number(tl.value) || tl.value; } // TILES1-CORE: Lay Tile's kind; ZONES2: how long it lies
   const whoEl = pick === '@gain' ? null : row.querySelector('[data-t="who"]'); // a Gain has no target
   if(whoEl) t.who = whoEl.value;
   const subEl = pick === '@gain' ? null : row.querySelector('[data-t="sub"]');
@@ -14864,6 +14894,9 @@ function triggerPreviewText(t){
     case 'damage': doText = `deal ${amt} ${dmgType===FILL ? FILL + ' ' : dmgWord(dmgType)}damage to ${whoTarget}`; break;
     case 'gain': doText = TX('ui.act-deliver-text', {n: amt, res: resourceLabel + (t.resource === 'devilry' && amt !== 1 ? 's' : '')}); break; // SKILLS2 (2026-12-30): the player's, so never "gain" (Gain is the unit itself)
     case 'muster': doText = TX(t.who === 'enemy' ? 'ui.act-muster-foe' : 'ui.act-muster-text', {what: musterWhat(t)}); break; // SKILLS3 (2026-12-30)
+    case 'layTile': { const k = t.kind || 'trap', life = t.rounds || (k === 'trap' || k === 'scorch' ? 'once' : 3), n = amt === FILL ? amt : numOr(t.amount, zoneN0(k)); // ZONES2 (2027-01-01)
+      doText = `${EQ_FLOOR_ICON[k] || ''} ${(EQ_KIND_NAME[k] || EQ_KIND_NAME.rubble)()}, ${zoneLifeText(life)}` + (ZONE_LOOK[k] ? ': ' + zoneRule(k, n).replace(/[.。]$/, '') : ''); break; }
+    case 'defuse': doText = TX('ui.zones1-disarm') + valSuffix(amt); break;
     case 'refine': doText = `consume 1 lumber (if any) to produce ${amt} Elemental Energy`; break;
     case 'drawCard': doText = `draw ${count} card${count===1?'':'s'}`; break;
     case 'exileGrave': doText = `exile ${count} card${count===1?'':'s'} from your graveyard (+${count} Echo${count===1?'':'es'})`; break;
@@ -14966,6 +14999,7 @@ function actionFieldsHTML(t,i){
     html += `<select data-t="resource" data-i="${i}">${opts.map(o=>`<option value="${o.v}" ${(t.resource||'lumber')===o.v?'selected':''}>${o.l}</option>`).join('')}</select>`;
   }
   if(aDef.fields.includes('tileKind')) html += `<select data-t="tileKind" data-i="${i}">${Object.keys(EQ_FLOOR_ICON).map(k=>`<option value="${k}" ${(t.kind||'trap')===k?'selected':''}>${EQ_FLOOR_ICON[k]} ${escapeHtml(EQ_KIND_NAME[k]())}</option>`).join('')}</select>`; // TILES1-CORE: Lay Tile's kind
+  if(aDef.fields.includes('tileLife')) html += `<select data-t="tileLife" data-i="${i}" title="${escapeAttr(TX('ui.zones2-life'))}" aria-label="${escapeAttr(TX('ui.zones2-life'))}"><option value="">–</option>${ZONE_LIVES.map(l=> `<option value="${l}" ${String(t.rounds) === String(l) ? 'selected' : ''}>${escapeHtml(zoneLifeText(l))}</option>`).join('')}</select>`; // ZONES2 (2027-01-01)
   // General who/sub target picker (2026-09-30, replaces every action's own bespoke target
   // vocabulary — see the long comment above ACTION_DEFS). `who` is always offered whenever an
   // action lists it; `sub` only renders once `who` isn't 'self' (a lone target has no sub-pick).
@@ -56925,8 +56959,9 @@ CHIP_FALLBACK_SKILLS.push('spawner', 'banner', 'warcry', 'shieldwall', 'corpsefe
 // it), its Shell and its Durian thorns, though the unit still had them. The backfilled snapshots now carry them, as the round's own
 // snapshot does.
 function replayGuardSnap(c){ c = c || {}; return {shield:c.shield||0, tempHp:c.tempHp||0, shellUntil:c.shellUntil, shellArmor:c.shellArmor||0, thornsBonus:c.thornsBonus||0, smoke:c.smoke||0, exposed:c.exposed||0}; }
-function sk3Snap(c){ const o = {}; if(c) ['silenced', 'stymied', 'exhaust', 'petrifyLeft', 'grounded', 'stench'].forEach(k=>{ if(c[k] > 0) o[k] = c[k]; }); return o; }
+function sk3Snap(c){ const o = {}; if(c) ['silenced', 'stymied', 'exhaust', 'petrifyLeft', 'grounded', 'stench', 'curse' /* ZONES2 */].forEach(k=>{ if(c[k] > 0) o[k] = c[k]; }); return o; }
 function sk3StatusBadges(c, badges){
+  if(c.curse > 0) badges.push(`<span class="abadge zn-curse" style="color:#6d28d9" title="${escapeAttr(TX('ui.zones2-curse') + ' ' + c.curse + ': ' + TX('ui.zones2-curse-tip', {n: c.curse}))}">${ZONE_LOOK.curse.icon}${c.curse}</span>`); // ZONES2 (2027-01-01)
   if(c.silenced > 0) badges.push(`<span class="abadge sk3-silenced" title="${escapeAttr(TX('ui.sk3-tip-silenced', {n: c.silenced}))}">🚫${c.silenced}</span>`);
   if(c.stymied > 0) badges.push(`<span class="abadge sk3-stymied" title="${escapeAttr(TX('ui.sk3-tip-stymied', {n: c.stymied}))}">⏸️${c.stymied}</span>`);
   if(c.exhaust > 0) badges.push(`<span class="abadge sk3-exhaust" title="${escapeAttr(TX('ui.sk3-tip-exhaust', {n: c.exhaust}))}">😫${c.exhaust}</span>`);
@@ -60488,10 +60523,8 @@ const EQ_KIND_NAME = {ice:()=> TX('ui.eq-kind-ice'), lava:()=> TX('ui.eq-kind-la
 const EQ_FLOOR_RULE = {ice:f=> TX('ui.eq-floor-ice'), lava:f=> TX('ui.eq-floor-lava', {n:f.n}), poison:f=> TX('ui.eq-floor-poison', {n:f.n}), gas:f=> TX('ui.eq-floor-gas', {n:f.n}), rubble:f=> TX('ui.eq-floor-rubble'),
   trap:f=> TX('ui.eq-floor-trap', {n:f.n}), scorch:f=> TX('ui.eq-floor-scorch', {n:f.n}), deepWater:f=> TX('ui.eq-floor-deep-water', {n:f.n}), mud:f=> TX('ui.eq-floor-mud', {n:f.n}), highGround:f=> TX('ui.eq-floor-high-ground', {n:f.n}),
   spores:f=> TX('ui.eq-floor-spores'), camouflage:f=> TX('ui.eq-floor-camouflage'), stage:f=> TX('ui.eq-floor-stage')};
-// ZONES1 (2027-01-01): the zones, plain (their looks and rule texts are the next step): icon, name and number
-const ZONE_LOOK = {healing:'💚', cleansing:'🧼', armoured:'🛡️', sharpening:'🗡️', fragile:'🪟', weak:'🪶', spikes:'🩸', acidSlime:'🧪', web:'🕸️', powder:'💫', putrid:'🦨', bounty:'🪙', mist:'🌁', sun:'☀️', shade:'🌙', puddle:'💧', teleport:'🌀', power:'⚡', curse:'🔮'};
-Object.keys(ZONE_LOOK).forEach(k=>{ EQ_FLOOR_ICON[k] = ZONE_LOOK[k]; EQ_KIND_NAME[k] = ()=> TX('ui.zones1-kind-' + (k === 'acidSlime' ? 'slime' : k)); EQ_FLOOR_RULE[k] = f=> EQ_KIND_NAME[k]() + ' ' + f.n; });
-const EQ_FLOOR_TIP = {}; Object.keys(EQ_FLOOR_RULE).forEach(k=>{ EQ_FLOOR_TIP[k] = f=> EQ_FLOOR_RULE[k](f) + (f.once ? '' : ' · ' + (f.rounds == null ? TX('ui.tiles1-all-fight') : TX('ui.tiles1-left', {r:f.rounds}))); });
+Object.keys(ZONE_LOOK).forEach(k=>{ EQ_FLOOR_ICON[k] = ZONE_LOOK[k].icon; EQ_KIND_NAME[k] = ()=> TX('ui.zones1-kind-' + ZONE_TX(k)); EQ_FLOOR_RULE[k] = f=> EQ_KIND_NAME[k]() + ': ' + zoneRule(k, f.n); }); // ZONES1 / ZONES2 (2027-01-01)
+const EQ_FLOOR_TIP = {}; Object.keys(EQ_FLOOR_RULE).forEach(k=>{ EQ_FLOOR_TIP[k] = f=> EQ_FLOOR_RULE[k](f) + (f.once ? (ZONE_LOOK[k] ? ' · ' + TX('ui.zones2-once') : '') : ' · ' + (f.rounds == null ? TX('ui.tiles1-all-fight') : TX('ui.tiles1-left', {r:f.rounds}))); });
 function tiles1Hidden(by){ const m = matchState; return by != null && !!m && by !== viewerHandPid(m); } // a hidden tile (Ambush Lines): only the side that laid it sees it
 const EQ_HZ_TEXT = {ice:h=> TX('ui.eq-hz-ice', {r:h.rounds}), lava:h=> TX('ui.eq-hz-lava', {r:h.rounds, n:h.n}), poison:h=> TX('ui.eq-hz-poison', {r:h.rounds, n:h.n}),
   gas:h=> TX('ui.eq-hz-gas', {r:h.rounds, n:h.n}), rubble:h=> TX('ui.eq-hz-rubble', {r:h.rounds})};
@@ -60501,11 +60534,23 @@ function eqLiveUnit(m, uid){ if(!m || uid == null) return null; for(const pid of
 function eqGrantText(grant){ return grant ? Object.entries(grant).map(([k, v])=>{ const rs = eqResistText(k, v); if(rs) return rs; const pd = PASSIVE_DEFS.find(p=> p.key === k); return (pd ? pd.label : k) + valSuffix(v); }).join(', ') : ''; }
 // 2026-10-23 (package FX4): a granted Resist list ({resist:['heat']}, Lava Waders) reads "Fire Resistance", not "resist heat"
 function eqResistText(k, v){ if(k !== 'resist' || !Array.isArray(v)) return ''; return v.map(t=> t === 'heat' || t === 'fire' ? TX('ui.fx4-fire-resistance') : TX('ui.fx4-resist-x', {x: t})).join(', '); }
+// ZONES2 (2027-01-01): a tile on its slot: its icon, a + or - for the unit there (so colour is never alone), and its life on the rim: dashed = once, a number =
+// rounds left, a solid rim = the whole fight. The tip says it in words (hover; a tap on touch, zonePeek).
+function zoneTileHTML(f){
+  const z = ZONE_LOOK[f.kind], tip = (EQ_FLOOR_TIP[f.kind] || EQ_FLOOR_TIP.rubble)(f), sg = z ? (z.good === 1 ? '+' : z.good === 0 ? '' : '−') : '';
+  return `<span class="eq-floor eq-floor-${f.kind}${z ? ' zn' : ''} zn-${f.once ? 'once' : f.rounds == null ? 'fight' : 'rounds'}"${z ? ` style="--zn:${z.c}"` : ''} role="img" aria-label="${escapeAttr(tip)}" title="${escapeAttr(tip)}">${sg ? `<i class="zn-sign" aria-hidden="true">${sg}</i>` : ''}${z ? `<span class="zn-ico">${z.icon}</span>` : EQ_FLOOR_ICON[f.kind] || '⚠️'}${f.rounds != null ? `<small>${f.rounds}</small>` : ''}</span>`; }
+let zonePeekEl = null;
+function zonePeekOff(){ if(zonePeekEl){ zonePeekEl.remove(); zonePeekEl = null; } }
+function zonePeek(tile){ zonePeekOff(); const r = tile.getBoundingClientRect(), p = zonePeekEl = document.createElement('div'); p.className = 'u3-chip-peek zn-peek'; p.setAttribute('role', 'tooltip'); p.textContent = tile.getAttribute('aria-label') || ''; document.body.appendChild(p);
+  const w = p.offsetWidth, h = p.offsetHeight; p.style.left = Math.max(w / 2 + 8, Math.min(innerWidth - w / 2 - 8, r.left + r.width / 2)) + 'px'; p.style.top = (r.top - h - 8 > 8 ? r.top - h - 8 : r.bottom + 8) + 'px'; setTimeout(()=>{ if(zonePeekEl === p) zonePeekOff(); }, 4000); }
+if(typeof document !== 'undefined') document.addEventListener('click', e=>{ const t = e.target && e.target.closest && e.target.closest('.eq-floor'); if(!t){ zonePeekOff(); return; }
+  if(document.body.classList.contains('bw-holding') || document.body.classList.contains('eq-hz-holding')) return; // a card in the hand: the tap is for the slot
+  e.preventDefault(); e.stopImmediatePropagation(); zonePeek(t); }, true);
 function eqSlotMarks(pid, sl, c){
   const m = matchState; if(!m || !m.engine || !m.engine.floorAt) return '';
   const defs = getCardDefs(), pl = m.players[pid]; let out = '';
   const f = m.engine.floorAt(pid, sl);
-  if(f && !(f.once && (f.kind === 'trap' || f.kind === 'scorch')) && !(f.hidden && tiles1Hidden(f.by))) out += `<span class="eq-floor eq-floor-${f.kind}" title="${escapeAttr((EQ_FLOOR_TIP[f.kind] || EQ_FLOOR_TIP.rubble)(f))}">${EQ_FLOOR_ICON[f.kind] || '⚠️'}${f.rounds != null ? `<small>${f.rounds}</small>` : ''}</span>` + cd1TileHTML(f.kind); // TILES1-CORE: a trap draws its own pip (w2HazardMark); a field's tile has no count. CD1: its living look
+  if(f && !(f.once && (f.kind === 'trap' || f.kind === 'scorch')) && !(f.hidden && tiles1Hidden(f.by))) out += zoneTileHTML(f) + cd1TileHTML(f.kind); // TILES1-CORE: a trap draws its own pip (w2HazardMark); a field's tile has no count. CD1: its living look
   const lone = m.engine.loneEquipAt ? m.engine.loneEquipAt(pl, sl) : null;
   if(lone){ const d = defs[lone.defId] || {}, mx = eq2DurMax(lone.defId), du = lone.dur != null ? lone.dur : mx; out += `<span class="eq-lone" title="${escapeAttr(TX('ui.eq-lone-tip', {name: d.name || lone.defId}) + ' ' + TX('ui.eq2-dur', {n: du, max: mx}))}">${d.icon || '⚒️'}${eq2PipsHTML(du, mx)}</span>`; } // + its durability (EQ2, 2026-10-24)
   if(c) out += eq2MarksHTML(pid, c); // 2026-10-24 (package EQ2): the carried piece with its durability pips, the Health bar, the Parasite (was the piece alone, read off the live unit)
@@ -60537,18 +60582,34 @@ function eqLogText(ev, nm){
   }
   return null;
 }
+// ZONES2 (2027-01-01): every moment of a zone goes through here, so its look and sound have one place to live: ZONE_FX['<moment>'] for all kinds,
+// ZONE_FX['<kind>.<moment>'] for one (it wins). Moments: lay, act, end (ev.why: spent, disarm, replaced, wind, none = its time was up), swap (Teleport), burst
+// (a cursed death), pay (Bounty). fn(el, ev): el = the unit, else the slot. Plain floats until the effects package fills it.
+const ZONE_FX = {
+  act: (el, ev)=> floatText(el, `${EQ_FLOOR_ICON[ev.kind]}${ev.heal ? ' +' + ev.heal : ev.curse ? ' ' + ev.total : ''}`, ev.heal || ev.off ? 'heal' : 'debuff'),
+  end: (el, ev)=>{ if(ev.why === 'disarm') floatText(el, SKILL_ICON.defuse, 'buff'); },
+  swap: el=> floatText(el, ZONE_LOOK.teleport.icon, 'buff'),
+  burst: (el, ev)=> dnFloat(el, ev.dmg, {type:'curse', mods:ev.mods})};
+function zoneFx(moment, kind, el, ev){ const fn = ZONE_FX[kind + '.' + moment] || ZONE_FX[moment]; if(fn && el) try{ fn(el, ev); }catch(e){} }
+const ZONE_ST_FIELD = {wet:'water', confused:'confused', webbed:'webbed', stun:'stunned', stench:'stench'};
+// the replay's copy of the unit follows what the tile did to it (its chips are drawn from that copy)
+function zoneReplay(ev){ const c = currentCardByUid(ev.uid); if(!c) return;
+  if(ev.off) ev.off.forEach(k=>{ c[k] = 0; }); if(ev.curse) c.curse = ev.total; if(ev.bleed) c.bleed = Math.max(c.bleed || 0, ev.bleed);
+  const f = ZONE_ST_FIELD[ev.status]; if(f) c[f] = Math.max(Number(c[f]) || 0, ev.n || 1); try{ updateCardStatusDisplay(ev.uid); updateCardHpDisplay(ev.uid); }catch(e){} }
 function eqVfx(ev){
+  if(ev.type === 'floorTick' && (ev.off || ev.curse || ev.bleed || ev.status)) zoneReplay(ev);
   if(ev.type === 'equipReady'){ const el = boardCardEl(ev.uid); if(el) floatText(el, `⚒️ +${ev.attack}/+${ev.health}`, 'buff'); }
   else if(ev.type === 'floorTick' && ev.dmg > 0){ const el = boardCardEl(ev.uid); if(el) dnFloat(el, ev.dmg, {type: ev.dmgType, mods: ev.mods}); } /* DN2 */
-  else if(ev.type === 'floorTick' && (ev.heal || ev.off || ev.curse)){ const el = boardCardEl(ev.uid); if(el) floatText(el, `${EQ_FLOOR_ICON[ev.kind]}${ev.heal ? ' +' + ev.heal : ev.curse ? ' ' + ev.total : ''}`, ev.curse ? 'debuff' : 'heal'); } // ZONES1 (2027-01-01)
-  else if(ev.type === 'teleport') ev.moves.forEach(x=>{ const el = boardCardEl(x.uid); if(el) floatText(el, '🌀', 'buff'); });
-  else if(ev.type === 'curseBurst') ev.hits.forEach(x=>{ const el = boardCardEl(x.uid); if(el) dnFloat(el, x.dmg, {type:'curse', mods:x.mods}); });
+  else if(ev.type === 'floorTick' && ZONE_LOOK[ev.kind] && !ev.dmg && !ev.poison) zoneFx('act', ev.kind, boardCardEl(ev.uid), ev);
+  else if(ev.type === 'teleport') ev.moves.forEach(x=> zoneFx('swap', 'teleport', boardCardEl(x.uid), ev));
+  else if(ev.type === 'curseBurst') ev.hits.forEach(x=> zoneFx('burst', 'curse', boardCardEl(x.uid), x));
   else if(ev.type === 'floorTick' && ev.poison > 0){ const el = boardCardEl(ev.uid); if(el) floatText(el, `${EQ_FLOOR_ICON[ev.kind] || ''} ☠${ev.poison}`, 'poison'); }
   else if(ev.type === 'floorSlide'){ const el = boardCardEl(ev.uid); if(el) floatText(el, '⛸️', 'buff'); }
   // TILES1-CORE (2026-12-13): a tile's status or Wait on its unit, a tile laid (its icon pops on the slot), a tile blown away (a gust puff)
-  else if(ev.type === 'floorTick' && (ev.action === 'status' || ev.action === 'wait')){ const el = boardCardEl(ev.uid); if(el) floatText(el, `${EQ_FLOOR_ICON[ev.kind] || ''} ${ev.status === 'wet' ? '💧' : ev.status === 'confused' ? '😵‍💫' : ev.wait ? '⏳+' + ev.wait : ''}`, 'debuff');
+  else if(ev.type === 'floorTick' && (ev.action === 'status' || ev.action === 'wait')){ const el = boardCardEl(ev.uid); if(el) floatText(el, `${EQ_FLOOR_ICON[ev.kind] || ''} ${ev.status === 'wet' ? '💧' : ev.status === 'confused' ? '😵‍💫' : '⏳+' + (ev.wait || 1)}`, 'debuff');
     if(el && ev.kind === 'mud' && ev.action === 'wait'){ cd1MudSplat(el); try{ SoundKit.at(el, ()=> SoundKit.mudSplat()); }catch(e){} } } // 2026-12-14 (package CD1): Mud splats as the unit wades in
-  else if(ev.type === 'floorSet' && !(ev.hidden && tiles1Hidden(ev.side === 'B' ? 2 : 1))){ const el = w2CellEl(ev.pid, ev.slot) || boardCardEl((tiles1UnitAt(ev.pid, ev.slot) || {}).uid); if(el && fxAtLeast('low')) floatText(el, EQ_FLOOR_ICON[ev.kind] || '⚠️', 'buff'); }
+  else if(ev.type === 'floorSet' && !(ev.hidden && tiles1Hidden(ev.side === 'B' ? 2 : 1))){ const el = w2CellEl(ev.pid, ev.slot) || boardCardEl((tiles1UnitAt(ev.pid, ev.slot) || {}).uid); if(el && fxAtLeast('low')) floatText(el, EQ_FLOOR_ICON[ev.kind] || '⚠️', 'buff'); zoneFx('lay', ev.kind, el, ev); try{ if(!coachSeen.has('zone-' + ev.kind)) markCoachSeen('zone-' + ev.kind); }catch(e){} } // + the Codex's Zones chapter knows it now (ZONES2)
+  else if(ev.type === 'floorEnd' && ZONE_LOOK[ev.kind] && ev.why !== 'wind') zoneFx('end', ev.kind, w2CellEl(ev.pid, ev.slot) || boardCardEl((tiles1UnitAt(ev.pid, ev.slot) || {}).uid), ev);
   else if(ev.type === 'floorEnd' && ev.why === 'wind'){ const el = w2CellEl(ev.pid, ev.slot) || boardCardEl((tiles1UnitAt(ev.pid, ev.slot) || {}).uid); if(el && fxAtLeast('low')) floatText(el, '🌬️', 'buff'); try{ SoundKit.swipeTone(); }catch(e){} }
 }
 function tiles1UnitAt(pid, slot){ const m = matchState, pl = m && m.players && m.players[pid]; if(!pl || !pl.row) return null; return [...pl.row.left, ...pl.row.center, ...pl.row.right].find(c=> c && !c.gap && c.hp > 0 && c.slot === slot) || null; }
@@ -60592,12 +60653,22 @@ document.addEventListener('click', e=>{ const t = e.target && e.target.closest &
   .board-card .eq-floor-spores{top:6%; height:auto; background:radial-gradient(ellipse at 50% 60%, rgba(200,150,230,.45), rgba(170,120,210,.12) 70%, transparent); align-items:flex-start; padding-top:3px;}
   .eq-floor-camouflage{background:linear-gradient(180deg, rgba(90,160,80,.12), rgba(55,120,50,.65));}
   .eq-floor-stage{background:linear-gradient(180deg, rgba(230,170,80,.12), rgba(170,60,50,.65));}
+  .board-card .eq-floor.zn{background:linear-gradient(180deg, transparent, var(--zn)); border:2px solid transparent;}
+  .board-card .eq-floor.zn-once{border:2px dashed #fff8e6;}
+  .board-card .eq-floor.zn-fight{border:2px solid #ffe9a8;}
+  .board-card .zn-sign{font-style:normal; font-weight:900; font-size:14px; line-height:1; color:#fff; text-shadow:0 0 2px #000, 0 1px 2px #000;}
+  .board-card .zn-ico{font-size:15px; line-height:1; padding:1px 3px; border-radius:6px; background:rgba(20,14,8,.82);} /* the sign reads on any colour */
+  .board-card .eq-floor::after{content:''; position:absolute; inset:-9px;} /* a finger's room */
   .board-card .eq-lone{position:absolute; left:50%; bottom:30%; transform:translateX(-50%); font-size:20px; visibility:visible; z-index:2; filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));}
   .board-card .eq-under{position:absolute; left:50%; bottom:-9px; transform:translateX(-50%); font-size:13px; line-height:16px; padding:0 4px; border-radius:8px; background:rgba(45,32,20,.88); border:1px solid rgba(255,214,140,.6); visibility:visible; z-index:4;}
   .board-card .eq-under.is-equipping{animation:eqEquip 0.9s ease-in-out infinite alternate;}
   @keyframes eqEquip{from{opacity:.45;} to{opacity:1;}}
   @media (prefers-reduced-motion: reduce){ .board-card .eq-under.is-equipping{animation:none;} }
   .board-card[data-uid] > .eq-floor{left:-5px; right:auto; top:auto; bottom:-9px; height:auto; padding:2px 5px; z-index:5; border:1px solid rgba(255,255,255,.35); align-items:center;}
+  .board-card[data-uid] > .eq-floor.zn{background:var(--zn); border-width:2px; bottom:-19px; padding:1px 3px;} /* under the frame: the Attack stays readable */
+  @media (max-width: 560px){ .board-card[data-uid] > .eq-floor.zn{bottom:-16px; gap:1px;} .board-card[data-uid] > .eq-floor.zn .zn-ico{font-size:12px; padding:0 2px;} .board-card[data-uid] > .eq-floor.zn .zn-sign{font-size:12px;} }
+  .board-card[data-uid] > .eq-floor.zn-once{border-color:#fff8e6;} .board-card[data-uid] > .eq-floor.zn-rounds{border-color:rgba(255,255,255,.35);} .board-card[data-uid] > .eq-floor.zn-fight{border-color:#ffe9a8;}
+  .zn-peek{white-space:normal; max-width:min(280px, calc(100vw - 16px)); text-align:center;}
   .board-card.slot-target:has(> .eq-floor, > .eq-lone){opacity:1;}
   body:not(.bw-holding) .board-card.slot-target:has(> .eq-floor, > .eq-lone){border-color:transparent; background:none;}
   body:not(.bw-holding) .board-card.slot-target:has(> .eq-floor, > .eq-lone) .slot-target-plus{opacity:0;}

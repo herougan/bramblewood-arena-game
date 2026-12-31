@@ -90,8 +90,9 @@ const eff = (g, c)=> (defs[c.defId] || {}).effects || {};
   ok(!g.e.allBoardCards(g.P[1]).length && ev.filter(x=> x.type === 'death').length === 3, '5. the chain ends: each dies once'); }
 
 // ---- 6. Bounty
-{ const go = (f)=>{ const g = mk(); lay(g, 2, 0, 'bounty', 3); const t = put(g, 2, 'small', 0), ev = []; f(g, t, ev); return [g.P[1].gold, g.P[2].gold, ev.filter(x=> x.type === 'gold' && x.why === 'bounty').length].join(); };
-  ok(go((g, t, ev)=>{ put(g, 1, 'unit', 0); fight(g, ev); }) === '3,0,1', '6. a swing that kills there pays the killer\'s side 3 Gold'); ok(go((g, t, ev)=>{ put(g, 1, 'arch', 0); fight(g, ev); }) === '3,0,1', '6. a shot too');
+{ const go = (f, gold)=>{ const g = mk(); if(gold) g.P[1].deck = ['trader']; lay(g, 2, 0, 'bounty', 3); const t = put(g, 2, 'small', 0), ev = []; [1, 2].forEach(p=>{ g.P[p].lumber = 0; }); f(g, t, ev); return [gold ? g.P[1].gold : g.P[1].lumber, gold ? g.P[2].gold : g.P[2].lumber, ev.filter(x=> gold ? x.type === 'gold' && x.why === 'bounty' : x.type === 'bounty' && x.zone).length].join(); };
+  add('trader', {barter:true}); ok(go((g, t, ev)=>{ put(g, 1, 'unit', 0); fight(g, ev); }, true) === '3,0,1', '6. Gold for a side with Barter (ZONES2)');
+  ok(go((g, t, ev)=>{ put(g, 1, 'unit', 0); fight(g, ev); }) === '3,0,1', '6. a swing that kills there pays the killer\'s side 3 Lumber'); ok(go((g, t, ev)=>{ put(g, 1, 'arch', 0); fight(g, ev); }) === '3,0,1', '6. a shot too');
   ok(go((g, t, ev)=>{ t.poison = 9; fight(g, ev); }) === '0,0,0', '6. Poison pays nobody'); ok(go((g, t, ev)=>{ const m = put(g, 2, 'small', 1); m.curse = 9; m.hp = 0; g.e.removeDeadCards(g.P, so, {}, {}, ev); }) === '0,0,0', '6. nor does its own side');
   ok(go((g, t, ev)=>{ start(g); const m = put(g, 1, 'small', 1); m.curse = 9; m.hp = 0; g.e.removeDeadCards(g.P, so, {}, {}, ev); }) === '3,0,1', '6. a cursed enemy\'s last blow does');
   ok(go((g, t, ev)=>{ mv(g, 2, t, 2); put(g, 1, 'unit', 2); fight(g, ev); }) === '0,0,0', '6. only for a kill on the tile'); }
@@ -115,7 +116,7 @@ const deck = ['zoneHealing', 'unit', 'zoneCurseFight', 'big', 'zoneCurse', 'zone
 const setUp = seed=>{ const g = mk(seed); [1, 2].forEach(p=>{ g.P[p].deck = deck.concat(deck); }); return g; };
 const round = (g, ev)=>{ start(g, ev); [1, 2].forEach(p=>{ g.P[p].playedThisTurn = false; g.e.draw(g.P[p], g.r === 1 ? 3 : 1, so(p), {}, ev); g.e.aiTakeTurn(g.P, so, p, {}, ev); }); return fight(g, ev); };
 { const run = s=>{ const g = setUp(s), ev = []; for(let r = 0; r < 25; r++) if(round(g, ev)) break; return JSON.stringify(ev); }; let kinds = new Set(); ok([1, 2, 3, 4, 5, 6].every(s=>{ const a = run(s); JSON.parse(a).forEach(x=> kinds.add(x.type)); return a === run(s); }), '9. the same seed gives the same fight, event for event');
-  ok(['floorSet', 'floorTick', 'floorEnd', 'teleport', 'injury', 'gold'].every(k=> kinds.has(k)), '9. with the zones at work in it (' + [...kinds].filter(k=> /floor|tele|inj|curse|gold/.test(k)) + ')'); }
+  ok(['floorSet', 'floorTick', 'floorEnd', 'teleport', 'injury', 'bounty'].every(k=> kinds.has(k)), '9. with the zones at work in it (' + [...kinds].filter(k=> /floor|tele|inj|curse|gold/.test(k)) + ')'); }
 { const g = setUp(7), J = x=> JSON.parse(JSON.stringify(x)); for(let r = 0; r < 4; r++) round(g, []); lay(g, 1, 6, 'poison', 1, {rounds:'once'}); lay(g, 1, -6, 'teleport', 1, {pair:-4, rounds:5});
   const h = mk(99); h.P = J(g.P); h.r = g.r; Object.keys(g.e.derivedDefs || {}).forEach(k=>{ defs[k] = g.e.derivedDefs[k]; }); h.e.resumeAt(h.P, g.r, J(g.e.getFloors()));
   ok(JSON.stringify(h.e.getFloors()) === JSON.stringify(g.e.getFloors()) && Object.keys(h.e.getFloors()).length >= 3, '9. a saved fight comes back with its tiles, pairs and lives'); for(let r = 0; r < 4; r++) round(h, []);
@@ -123,12 +124,14 @@ const round = (g, ev)=>{ start(g, ev); [1, 2].forEach(p=>{ g.P[p].playedThisTurn
   const old = mk(4); old.e.resumeAt(J(f.P), 3); ok(!Object.keys(old.e.getFloors()).length, '9. an old save without tiles still opens'); }
 
 // ---- 10. the skills in the tables and the app
-{ const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical/skill-params.json'), 'utf8')).families, D = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical/skill-delivery.json'), 'utf8')).delivery, g = mk(), app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');
+{ const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical/skill-params.json'), 'utf8')).families, D = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical/skill-delivery.json'), 'utf8')).delivery, g = mk(), app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8'), cut = n=> Function('return ' + app.match(new RegExp('const ' + n + ' = (\\{[\\s\\S]*?\\});\\n'))[1])(), LOOK = cut('ZONE_LOOK');
   const ks = Object.keys(g.e.ZONE_SKILLS); ok(ks.length === 24 && ks.every(k=> P[k] && P[k].params.life === k + 'Life' && D[k] === 'none') && D.defuse === 'none', '10. 24 zone skills, each a family with its life, each delivered');
   ks.forEach(k=>{ const h = mk(2), [kind, where] = h.e.ZONE_SKILLS[k], foe = put(h, 2, 'big', 0), ev = []; void foe; const c = put(h, 1, k + 'Fight', 0, ev); if(where === 'death'){ c.hp = 0; h.e.removeDeadCards(h.P, so, {}, {}, ev); } if(where === 'hit'){ c.atk = 1; fight(h, ev); }
     const f = at(h, where === 'own' ? 1 : 2, 0); ok(f && f.kind === kind && f.rounds === null, `10. ${k} lays ${kind} (${where})`); });
   const o = mk(); put(o, 2, 'big', 0); put(o, 1, 'zoneHealingOnce', 0); ok(at(o, 1, 0).once && at(o, 1, 0).n === 2, '10. {v: 2, life: once}'); ok(JSON.stringify(SP.expand({zoneWeb:{v:2, life:'once'}})) === '{"zoneWeb":2,"zoneWebLife":"once"}', '10. the fused form');
-  const kinds = Object.keys(g.e.TILE_KINDS); ok(kinds.filter(k=> g.e.TILE_KINDS[k].zone).every(k=> new RegExp('\\b' + k + ":'").test(app.match(/const ZONE_LOOK = [^\n]*/)[0])), '10. every zone has its icon in the app');
+  const kinds = Object.keys(g.e.TILE_KINDS); ok(kinds.filter(k=> g.e.TILE_KINDS[k].zone).every(k=> LOOK[k] && LOOK[k].icon && LOOK[k].c), '10. every zone has its icon and colour in the app');
+  ok(JSON.stringify(cut('ZONE_SK')) === JSON.stringify(g.e.ZONE_SKILLS), '10. the app names the same skills, tiles and places as the engine'); ok(kinds.filter(k=> g.e.TILE_KINDS[k].zone).every(k=> (LOOK[k].good === undefined ? -1 : LOOK[k].good) === Math.sign(g.e.TILE_KINDS[k].w)), '10. + and - say what the CPU thinks too');
+  const TX = fs.readFileSync(path.join(ROOT, 'bramblewood-texts.js'), 'utf8'); ok(ks.every(k=>{ const t = {acidSlime:'slime', deepWater:'water'}[g.e.ZONE_SKILLS[k][0]] || g.e.ZONE_SKILLS[k][0]; const n = TX.match(new RegExp('"ui.zones2-n-' + t + '": "([^"]*)"')); return n && !/\s/.test(n[1]) && TX.includes('"ui.zones2-r-' + t + '"'); }), '10. one word a name, one rule a kind');
   ok(app.includes("tiles: m.engine && m.engine.getFloors") && app.includes('snap.tiles)'), '10. the page saves and restores the tiles'); ok(E.ACTION_KEYS.includes('defuse') && /\{key:'defuse', get label\(\)/.test(app), '10. Disarm is an action of the editor');
   ok(!/Math\.random/.test(fs.readFileSync(path.join(ROOT, 'bramblewood-engine.js'), 'utf8').match(/ZONES1[\s\S]*/)[0].split('\n').filter(l=> /ZONES1|tele|zone|curse/i.test(l)).join('\n')), '10. no Math.random in it'); }
 console.log(`zones1: ${pass}/${pass + fail} checks passed`); process.exit(fail ? 1 : 0);

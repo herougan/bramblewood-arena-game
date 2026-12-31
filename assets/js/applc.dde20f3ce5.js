@@ -112,7 +112,7 @@ const SKMAP_PAST = [
 ];;
 const MAP_SPECIAL_SKILL_NAMES = {1: ['Esprit'], 2: ['Loyal'], 5: ['Fencing'], 6: ['Bulwark'], 7: ['Smoke Bomb'], 8: ['Broodmother'], 10: ['Dynamite'], 12: ['Carnage'], 14: ['Trident', 'Octolash'], 16: ['Fortify'], 17: ['Siege'], 22: ['Frost-Bite']  , 46: ['Fletcher']};;
 const SKILL_DETAIL_CARDS = 12;;
-const BOOK_CHAPTERS = [{ch:'sk', icon:'📘', title:()=> TX('ui.book-skills')}, {ch:'st', icon:'🌀', title:()=> TX('ui.codex-statuses')}, {ch:'fx', icon:'🗺️', title:()=> TX('ui.book-field-effects')}, {ch:'pl', icon:'🧭', planned:true, title:()=> TX('ui.codexsk1-title'), sub:()=> TX('ui.codexsk1-sub')}];;
+const BOOK_CHAPTERS = [{ch:'sk', icon:'📘', title:()=> TX('ui.book-skills')}, {ch:'st', icon:'🌀', title:()=> TX('ui.codex-statuses')}, {ch:'zn', icon:ZONE_LOOK.teleport.icon, title:()=> TX('ui.zones2-page')}  , {ch:'fx', icon:'🗺️', title:()=> TX('ui.book-field-effects')}, {ch:'pl', icon:'🧭', planned:true, title:()=> TX('ui.codexsk1-title'), sub:()=> TX('ui.codexsk1-sub')}];;
 const MCX_LAST_W1 = 40;;
 const CARD_STATS_FIELDS = [
   {k:'mt', label:'Matches', icon:'🗓️'},

@@ -3692,6 +3692,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     zoneSpikes:['spikes', 'foe'], zoneSlime:['acidSlime', 'hit'], zoneWeb:['web', 'foe'], zonePowder:['powder', 'foe'], zonePutrid:['putrid', 'death'], zonePoison:['poison', 'foe'], zoneFire:['lava', 'hit'], zoneMud:['mud', 'foe'],
     zoneSpores:['spores', 'death'], zoneWater:['deepWater', 'foe'], zoneBounty:['bounty', 'foe'], zoneMist:['mist', 'own'], zoneSun:['sun', 'own'], zoneShade:['shade', 'own'], zonePuddle:['puddle', 'own'], zoneTeleport:['teleport', 'own'],
     zonePower:['power', 'own'], zoneCurse:['curse', 'foe']};
+  Object.keys(ZONE_SKILLS).forEach(k=>{ IRR_NOT_SKILLS.add(k + 'Life'); IRR_COMPANION[k] = [k + 'Life']; });
   const ZONE_WHERE = {own:{on:'onSpawn', who:'self'}, foe:{on:'onSpawn', who:'enemy'}, hit:{on:'onHit', who:'enemy', sub:'subject'}, death:{on:'onDeath', who:'enemy'}};
   const TILE_ALIAS = {hotCoal:'lava', poisonPool:'poison', confusionSpores:'spores'};
   const tileKind = k=> TILE_ALIAS[k] || k;
@@ -7453,7 +7454,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       }
       const nulled = !!card.nullified;
       { const f = res ? null : floorAt(pl.id, card.slot), fs = sideOf(otherId(pl.id)); if(f && f.kind === 'bounty' && credit && !cdef.relicOf && [...credit].some(k=> k.split('|')[0] === fs)){
-          const g = addGold(players[otherId(pl.id)], f.n); if(recordEvents && events) events.push({type:'gold', side:fs, amount:g, why:'bounty', fromUid:card.uid, fromDefId:card.defId, pid:pl.id, slot:card.slot}); } }
+          const kp = players[otherId(pl.id)], gold = resourceInFight(players, kp.id, 'gold').use, n = gold ? addGold(kp, f.n) : addLumber(kp, f.n);
+          if(recordEvents && events) events.push(gold ? {type:'gold', side:fs, amount:n, why:'bounty', fromUid:card.uid, fromDefId:card.defId, pid:pl.id, slot:card.slot} : {type:'bounty', side:fs, amount:n, fromDefId:card.defId, uid:card.uid, zone:true}); } }
       if(bounty > 0 && !nulled){
         const foe = players[otherId(pl.id)], side2 = sideOf(foe.id);
         addLumber(foe, bounty);

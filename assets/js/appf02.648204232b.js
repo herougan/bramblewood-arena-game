@@ -297,6 +297,9 @@ function triggerPreviewText(t){
     case 'damage': doText = `deal ${amt} ${dmgType===FILL ? FILL + ' ' : dmgWord(dmgType)}damage to ${whoTarget}`; break;
     case 'gain': doText = TX('ui.act-deliver-text', {n: amt, res: resourceLabel + (t.resource === 'devilry' && amt !== 1 ? 's' : '')}); break;
     case 'muster': doText = TX(t.who === 'enemy' ? 'ui.act-muster-foe' : 'ui.act-muster-text', {what: musterWhat(t)}); break;
+    case 'layTile': { const k = t.kind || 'trap', life = t.rounds || (k === 'trap' || k === 'scorch' ? 'once' : 3), n = amt === FILL ? amt : numOr(t.amount, zoneN0(k));
+      doText = `${EQ_FLOOR_ICON[k] || ''} ${(EQ_KIND_NAME[k] || EQ_KIND_NAME.rubble)()}, ${zoneLifeText(life)}` + (ZONE_LOOK[k] ? ': ' + zoneRule(k, n).replace(/[.。]$/, '') : ''); break; }
+    case 'defuse': doText = TX('ui.zones1-disarm') + valSuffix(amt); break;
     case 'refine': doText = `consume 1 lumber (if any) to produce ${amt} Elemental Energy`; break;
     case 'drawCard': doText = `draw ${count} card${count===1?'':'s'}`; break;
     case 'exileGrave': doText = `exile ${count} card${count===1?'':'s'} from your graveyard (+${count} Echo${count===1?'':'es'})`; break;
@@ -2077,6 +2080,9 @@ function vis5HazardMap(m){
   return out;
 }
 function eqHazardText(d){ const h = d.hazard || {}, k = EQ_HZ_TEXT[h.kind] ? h.kind : 'rubble'; return EQ_HZ_TEXT[k]({rounds: h.rounds || 3, n: h.n || 1}); }
+function zoneReplay(ev){ const c = currentCardByUid(ev.uid); if(!c) return;
+  if(ev.off) ev.off.forEach(k=>{ c[k] = 0; }); if(ev.curse) c.curse = ev.total; if(ev.bleed) c.bleed = Math.max(c.bleed || 0, ev.bleed);
+  const f = ZONE_ST_FIELD[ev.status]; if(f) c[f] = Math.max(Number(c[f]) || 0, ev.n || 1); try{ updateCardStatusDisplay(ev.uid); updateCardHpDisplay(ev.uid); }catch(e){} }
 function sk2TriggerText(t, doText){
   let s = doText; if(t && t.do === 'forgeWeapon') s = TX('ui.sk2-act-forge-text', {n: t.amount != null ? t.amount : 1});
   if(t && t.pay && typeof t.pay === 'object'){ const list = sk2ResList(['lumber', 'stone', 'metal', 'uranium'].map(r=> ({res:r, n: Math.max(0, Math.floor(Number(t.pay[r])||0))})).filter(x=> x.n > 0)); if(list) s = TX('ui.sk2-act-pay-then', {list, what: s}); }
