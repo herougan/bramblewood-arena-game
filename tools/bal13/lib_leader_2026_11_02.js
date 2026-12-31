@@ -2,7 +2,7 @@
 // 2026-11-02 (package BAL13, owner 21:37: "So make sure we take leaders into account."): the reference player WITH a leader, for BAL13's
 // ladder, summary and card flags. Since FIX6 (merged 22:2x) the game's own harness deals it: referenceFightSetup(map, node, {leader: id})
 // puts the leader in ctx.ref.leader and playReferenceGame gives your seat it through dealPlayerLeader (a reserve leader with leaderPlan: out
-// as soon as it can be paid). BAL13's interim copy of the game loop is gone; this file only picks WHICH leader a reference deck holds.
+// as an option of the turn's play since LEADER2, 2026-12-31). BAL13's interim copy of the game loop is gone; this file only picks WHICH leader a reference deck holds.
 //   leaderFor(gm, map)   the leader a player holds there: the strongest card that may lead (the game's canLeadDef: a Leader / Dictator card
 //                        or Heroic and up) in the map's map-true pool (within its rarity cap), scored at the reference level as
 //                        tools/opt/ref5_prog.js chooseLeader does; none -> the Wandering Traveller (DECK_DEFAULT_LEADER_ID). The ladder decks

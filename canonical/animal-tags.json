@@ -94,9 +94,9 @@
    "ee": 8,
    "flavor": 14,
    "icon": 67,
-   "name": 711,
+   "name": 712,
    "proposed": 20,
-   "type": 99
+   "type": 98
   },
   "topGroups": {
    "hummingbird": 44,
@@ -148,7 +148,7 @@
   },
   {
    "id": "venomlord-serpent",
-   "name": "Gaboon Viper",
+   "name": "Leaf Viper",
    "animal": "viper",
    "subtype": null,
    "why": "a venomous serpent; proposed: a viper"
@@ -349,7 +349,7 @@
   },
   {
    "id": "bee-knight",
-   "name": "Western Honey Bee",
+   "name": "Guard Bee",
    "icon": "🐝",
    "creature": true,
    "animal": "bee",
@@ -871,7 +871,7 @@
   },
   {
    "id": "crocodile-ambusher",
-   "name": "Nile Crocodile",
+   "name": "Crocodile",
    "icon": "🐊",
    "creature": true,
    "animal": "crocodile",
@@ -941,7 +941,7 @@
   },
   {
    "id": "octopus-tactician",
-   "name": "Common Octopus",
+   "name": "Octopus",
    "icon": "🐙",
    "creature": true,
    "animal": "octopus",
@@ -1192,7 +1192,7 @@
   },
   {
    "id": "grass-viper",
-   "name": "European Adder",
+   "name": "Heath Adder",
    "icon": "🐍",
    "creature": true,
    "animal": "viper",
@@ -1213,7 +1213,7 @@
   },
   {
    "id": "constrictor-coil",
-   "name": "Burmese Python",
+   "name": "Python",
    "icon": "🐍",
    "creature": true,
    "animal": "python",
@@ -1224,7 +1224,7 @@
   },
   {
    "id": "venomlord-serpent",
-   "name": "Gaboon Viper",
+   "name": "Leaf Viper",
    "icon": "🐍",
    "creature": true,
    "animal": "viper",
@@ -1662,7 +1662,7 @@
   },
   {
    "id": "toucan-courier",
-   "name": "Toco Toucan",
+   "name": "Toucan",
    "icon": "🦜",
    "creature": true,
    "animal": "toucan",
@@ -1907,7 +1907,7 @@
   },
   {
    "id": "swamp-alligator",
-   "name": "American Alligator",
+   "name": "Alligator",
    "icon": "🐊",
    "creature": true,
    "animal": "alligator",
@@ -2010,7 +2010,7 @@
   },
   {
    "id": "ash-cloud-condor",
-   "name": "Andean Condor",
+   "name": "Condor",
    "icon": "🦅",
    "creature": true,
    "animal": "condor",
@@ -2293,7 +2293,7 @@
   },
   {
    "id": "reef-manta-glider",
-   "name": "Reef Manta Ray",
+   "name": "Manta Ray",
    "icon": "🐡",
    "creature": true,
    "animal": "manta ray",
@@ -2333,7 +2333,7 @@
   },
   {
    "id": "sandstorm-roc",
-   "name": "Griffon Vulture",
+   "name": "Vulture",
    "icon": "🦅",
    "creature": true,
    "animal": "vulture",
@@ -2444,7 +2444,7 @@
   },
   {
    "id": "cuttlefish-illusionist",
-   "name": "Common Cuttlefish",
+   "name": "Cuttlefish",
    "icon": "🦑",
    "creature": true,
    "animal": "cuttlefish",
@@ -2454,7 +2454,7 @@
   },
   {
    "id": "kraken-spawnling",
-   "name": "Giant Pacific Octopus",
+   "name": "Giant Octopus",
    "icon": "🐙",
    "creature": true,
    "animal": "octopus",
@@ -2728,7 +2728,7 @@
   },
   {
    "id": "cinder-hornet",
-   "name": "European Hornet",
+   "name": "Hornet",
    "icon": "🐝",
    "creature": true,
    "animal": "hornet",
@@ -3270,7 +3270,7 @@
   },
   {
    "id": "quarry-mole",
-   "name": "European Mole",
+   "name": "Mole",
    "icon": "🪨",
    "creature": true,
    "animal": "mole",
@@ -6056,7 +6056,7 @@
   },
   {
    "id": "cinder-gecko",
-   "name": "Tokay Gecko",
+   "name": "Gecko",
    "icon": "🦎",
    "creature": true,
    "animal": "gecko",
@@ -6416,7 +6416,7 @@
   },
   {
    "id": "jay-pilferer",
-   "name": "Eurasian Jay",
+   "name": "Jay",
    "icon": "🐦",
    "creature": true,
    "animal": "jay",
@@ -6628,7 +6628,7 @@
   },
   {
    "id": "roadrunner-courier",
-   "name": "Greater Roadrunner",
+   "name": "Roadrunner",
    "icon": "🐦",
    "creature": true,
    "animal": "roadrunner",
@@ -7041,7 +7041,7 @@
   },
   {
    "id": "armadillo-guard",
-   "name": "Nine-banded Armadillo",
+   "name": "Armadillo",
    "icon": "🦔",
    "creature": true,
    "animal": "armadillo",
@@ -7061,7 +7061,7 @@
   },
   {
    "id": "piranha-shoal",
-   "name": "Red-bellied Piranha",
+   "name": "Piranha",
    "icon": "🐟",
    "creature": true,
    "animal": "piranha",
@@ -7121,7 +7121,7 @@
   },
   {
    "id": "bison-bulldozer",
-   "name": "American Bison",
+   "name": "Bison",
    "icon": "🦬",
    "creature": true,
    "animal": "bison",
@@ -7141,7 +7141,7 @@
   },
   {
    "id": "anaconda-coil",
-   "name": "Green Anaconda",
+   "name": "Anaconda",
    "icon": "🐍",
    "creature": true,
    "animal": "anaconda",
@@ -7263,7 +7263,7 @@
   },
   {
    "id": "springbok-pronker",
-   "name": "Springbok Pronker",
+   "name": "Springbok",
    "icon": "🦌",
    "creature": true,
    "animal": "springbok",
@@ -7446,7 +7446,7 @@
   },
   {
    "id": "testudo-tortoise",
-   "name": "Hermann's Tortoise",
+   "name": "Tortoise",
    "icon": "🐢",
    "creature": true,
    "animal": "tortoise",
@@ -7650,7 +7650,7 @@
   },
   {
    "id": "grotto-lobster",
-   "name": "European Lobster",
+   "name": "Lobster",
    "icon": "🦞",
    "creature": true,
    "animal": "lobster",
@@ -7680,7 +7680,7 @@
   },
   {
    "id": "pale-oryx",
-   "name": "Arabian Oryx",
+   "name": "Oryx",
    "icon": "🦌",
    "creature": true,
    "animal": "oryx",
@@ -7710,7 +7710,7 @@
   },
   {
    "id": "river-mink",
-   "name": "American Mink",
+   "name": "Mink",
    "icon": "🦦",
    "creature": true,
    "animal": "mink",
@@ -7720,7 +7720,7 @@
   },
   {
    "id": "signal-crayfish",
-   "name": "Signal Crayfish",
+   "name": "Crayfish",
    "icon": "🦞",
    "creature": true,
    "animal": "crayfish",
@@ -7930,7 +7930,7 @@
   },
   {
    "id": "red-billed-chough",
-   "name": "Red-billed Chough",
+   "name": "Chough",
    "icon": "🐦‍⬛",
    "creature": true,
    "animal": "chough",
@@ -7960,7 +7960,7 @@
   },
   {
    "id": "pyrenean-desman",
-   "name": "Pyrenean Desman",
+   "name": "Desman",
    "icon": "🐀",
    "creature": true,
    "animal": "desman",
@@ -7970,7 +7970,7 @@
   },
   {
    "id": "great-crested-grebe",
-   "name": "Great Crested Grebe",
+   "name": "Grebe",
    "icon": "🦆",
    "creature": true,
    "animal": "grebe",
@@ -8050,7 +8050,7 @@
   },
   {
    "id": "roseate-spoonbill",
-   "name": "Roseate Spoonbill",
+   "name": "Spoonbill",
    "icon": "🦩",
    "creature": true,
    "animal": "spoonbill",
@@ -8060,7 +8060,7 @@
   },
   {
    "id": "booming-bittern",
-   "name": "Eurasian Bittern",
+   "name": "Bittern",
    "icon": "🦤",
    "creature": true,
    "animal": "bittern",
@@ -8172,7 +8172,7 @@
   },
   {
    "id": "red-backed-salamander",
-   "name": "Red-backed Salamander",
+   "name": "Forest Salamander",
    "icon": "🦎",
    "creature": true,
    "animal": "salamander",
@@ -8253,7 +8253,7 @@
   },
   {
    "id": "banded-sea-krait",
-   "name": "Banded Sea Krait",
+   "name": "Sea Krait",
    "icon": "🐍",
    "creature": true,
    "animal": "sea krait",
@@ -8314,7 +8314,7 @@
   },
   {
    "id": "yellow-bellied-sea-snake",
-   "name": "Yellow-bellied Sea Snake",
+   "name": "Sea Snake",
    "icon": "🐍",
    "creature": true,
    "animal": "sea snake",
@@ -8364,7 +8364,7 @@
   },
   {
    "id": "great-barracuda",
-   "name": "Great Barracuda",
+   "name": "Barracuda",
    "icon": "🐟",
    "creature": true,
    "animal": "barracuda",
@@ -8938,7 +8938,7 @@
   },
   {
    "id": "great-skua",
-   "name": "Great Skua",
+   "name": "Skua",
    "icon": "🐦",
    "creature": true,
    "animal": "great skua",
@@ -8970,7 +8970,7 @@
   },
   {
    "id": "inland-taipan",
-   "name": "Inland Taipan",
+   "name": "Taipan",
    "icon": "🐍",
    "creature": true,
    "animal": "taipan",
@@ -9042,7 +9042,7 @@
   },
   {
    "id": "gannet-nestweaver",
-   "name": "Northern Gannet",
+   "name": "Gannet",
    "icon": "🪶",
    "creature": true,
    "animal": "gannet",
@@ -9063,7 +9063,7 @@
   },
   {
    "id": "redwood-woodpecker",
-   "name": "Pileated Woodpecker",
+   "name": "Crested Woodpecker",
    "icon": "🐦",
    "creature": true,
    "animal": "woodpecker",
@@ -10008,7 +10008,7 @@
   },
   {
    "id": "bar-headed-goose-leader",
-   "name": "Bar-headed Goose",
+   "name": "Mountain Goose",
    "icon": "🪿",
    "creature": true,
    "animal": "goose",
@@ -10028,7 +10028,7 @@
   },
   {
    "id": "opossum-faker",
-   "name": "Virginia Opossum",
+   "name": "Opossum",
    "icon": "🐀",
    "creature": true,
    "animal": "rat",
@@ -10079,7 +10079,7 @@
   },
   {
    "id": "secretary-bird-stomper",
-   "name": "Secretary Bird Stomper",
+   "name": "Secretary Bird",
    "icon": "🦅",
    "creature": true,
    "animal": "eagle",
@@ -10099,13 +10099,13 @@
   },
   {
    "id": "rinkhals-spitter",
-   "name": "Rinkhals",
+   "name": "Collared Cobra",
    "icon": "🐍",
    "creature": true,
-   "animal": "snake",
+   "animal": "cobra",
    "group": "snake",
    "subtype": null,
-   "how": "type"
+   "how": "name"
   },
   {
    "id": "soft-shell-crab-newmoult",
@@ -10163,7 +10163,7 @@
   },
   {
    "id": "okapi",
-   "name": "Stripeleg Okapi",
+   "name": "Okapi",
    "icon": "🦌",
    "creature": true,
    "animal": "okapi",
@@ -10207,7 +10207,7 @@
   },
   {
    "id": "saiga",
-   "name": "Steppe Saiga",
+   "name": "Saiga",
    "icon": "🦌",
    "creature": true,
    "animal": "saiga",
@@ -10229,7 +10229,7 @@
   },
   {
    "id": "tapir",
-   "name": "Lowland Tapir",
+   "name": "Tapir",
    "icon": "🐗",
    "creature": true,
    "animal": "tapir",
@@ -10273,7 +10273,7 @@
   },
   {
    "id": "hooded-pitohui",
-   "name": "Hooded Pitohui",
+   "name": "Poison Songbird",
    "icon": "🐦",
    "creature": true,
    "animal": "hooded pitohui",
@@ -10339,7 +10339,7 @@
   },
   {
    "id": "goliath-birdeater",
-   "name": "Goliath Birdeater",
+   "name": "Birdeater Spider",
    "icon": "🕷️",
    "creature": true,
    "animal": "tarantula",
@@ -10494,7 +10494,7 @@
   },
   {
    "id": "andean-hillstar",
-   "name": "Andean Hillstar",
+   "name": "Hillstar",
    "icon": "🐦",
    "creature": true,
    "animal": "hummingbird",
@@ -10544,7 +10544,7 @@
   },
   {
    "id": "long-billed-starthroat",
-   "name": "Long-billed Starthroat",
+   "name": "Starthroat",
    "icon": "🐦",
    "creature": true,
    "animal": "hummingbird",
@@ -10564,7 +10564,7 @@
   },
   {
    "id": "green-backed-firecrown",
-   "name": "Green-backed Firecrown",
+   "name": "Firecrown",
    "icon": "🐦",
    "creature": true,
    "animal": "hummingbird",
@@ -10762,7 +10762,7 @@
   },
   {
    "id": "nene-goose",
-   "name": "Nene Goose",
+   "name": "Island Goose",
    "icon": "🪿",
    "creature": true,
    "animal": "goose",
@@ -10872,7 +10872,7 @@
   },
   {
    "id": "bamboo-pit-viper",
-   "name": "Bamboo Pit Viper",
+   "name": "Bamboo Viper",
    "icon": "🐍",
    "creature": true,
    "animal": "viper",
@@ -10922,7 +10922,7 @@
   },
   {
    "id": "common-eider",
-   "name": "Common Eider",
+   "name": "Eider",
    "icon": "🦆",
    "creature": true,
    "animal": "duck",
@@ -11014,7 +11014,7 @@
   },
   {
    "id": "roosevelt-elk",
-   "name": "Roosevelt Elk",
+   "name": "Elk",
    "icon": "🦌",
    "creature": true,
    "animal": "elk",
@@ -11044,7 +11044,7 @@
   },
   {
    "id": "himalayan-jumping-spider",
-   "name": "Himalayan Jumping Spider",
+   "name": "Jumping Spider",
    "icon": "🕷️",
    "creature": true,
    "animal": "spider",
@@ -11127,7 +11127,7 @@
   },
   {
    "id": "common-wasp",
-   "name": "Common Wasp",
+   "name": "Wasp",
    "icon": "🐝",
    "creature": true,
    "animal": "wasp",
