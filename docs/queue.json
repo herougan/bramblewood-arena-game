@@ -4172,6 +4172,20 @@
    "updated": "2027-01-01T00:13:52",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "NAMES2",
+   "kind": "package",
+   "branch": "names2-m",
+   "worktree": "/home/claude/wt-names2-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T00:15:40",
+   "updated": "2027-01-01T00:15:40",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

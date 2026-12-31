@@ -196,7 +196,7 @@ const round = (e, P, first)=>{ const ev = []; e.resolveCombat(P, so, {}, ev, fir
   K.forEach(k=> ok(TXm.TEXT[k], 'TX ' + k));
   const peel = s=> s.replace(/^[^\w{(\[]+\s/, '');
   const keys = K.filter(k=> !/float-(hemorrhage|gp)/.test(k)).map(k=> /log-|float-/.test(k) ? peel(TXm.TEXT[k]) : TXm.TEXT[k]).concat(["Steps in front of an adjacent ally (beside it; in a raid, in front or behind) and takes the plain attacks aimed at it. Skills and area hits don't, and it never guards the bramble. A Guardian that steps in isn't covered by another Guardian. Taunt is different: it makes the enemies facing it aim at it."]);
-  const NAMES = ['Great Skua', 'Bloodscent Shark', 'Cane Toad', 'Inland Taipan', 'Oyster Bank', 'Musk Ox Matriarch'];
+  const NAMES = ['Skua', 'Bloodscent Shark', 'Cane Toad', 'Taipan', 'Oyster Bank', 'Musk Ox Matriarch'];
   ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'].forEach(code=>{ const p = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', code + '.json'), 'utf8')), ui = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', 'ui', code + '.json'), 'utf8'));
     const cn = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', 'cards', code + '.json'), 'utf8'));
     const miss = keys.filter(k=> !(p[k] || ui[k]));
