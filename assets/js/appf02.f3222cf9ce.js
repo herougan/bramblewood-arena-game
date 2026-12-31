@@ -30,6 +30,14 @@ function sk1MigrateSiege(c){
   return Object.assign({}, c, {effects: ne});
 }
 function rarityIntroMap(r){ const k = ROAD_RARITY_STEPS[roadRarityStep(r)]; return ROAD_MAIN_FROM[k] != null ? ROAD_MAIN_FROM[k] : RARITY_INTRO[k] != null ? RARITY_INTRO[k] : 0; }
+function rarityRevealedForPlayer(r, reach){
+  const k = ROAD_RARITY_STEPS[roadRarityStep(r)], at = RARITY_INTRO[k] || 0;
+  if(reach == null){ try{ reach = trackMapReached(); }catch(e){ reach = 0; } }
+  const side = Object.keys(SIDE_RARITY_INTRO).find(id=> SIDE_RARITY_INTRO[id] === k);
+  if(roadNever(r)) return false;
+  if(side){ if(reach >= (ROAD_MAIN_FROM[k] || ROAD_EPIC_HEROIC_FROM)) return true; try{ return typeof conquestMapCleared === 'function' && conquestMapCleared(side); }catch(e){ return false; } }
+  return reach >= at;
+}
 function isStructure(d){ return archetypesOf(d).includes('Structure') || d.type==='Structure'; }
 function cardBackingKind(d){
   if(typeof d === 'string'){ try{ d = getCardDefs()[d] || null; }catch(e){ d = null; } }
@@ -64,6 +72,7 @@ function _cardDefsSignature(){
     (typeof matchDefsOverlay!=='undefined' && matchDefsOverlay) ? Object.keys(matchDefsOverlay).join(',') : '',
     (typeof myHero!=='undefined' && myHero) ? JSON.stringify(myHero).length + ':' + (myHero.xp||0) + ':' + (myHero.level||0) : 'nohero'].join('|');
 }
+function mysteryEggPick(rng){ rng = rng || Math.random; const defs = getCardDefs(), ids = EASTER_EGG_IDS.filter(id=> defs[id]); return ids.length ? ids[Math.floor(rng() * ids.length)] : null; }
 function isEasterEgg(d){ return !!(d && (d.easterEgg || EASTER_EGG_IDS.includes(d.derivedFrom || d.id) || (d.source && d.source.kind === 'easteregg'))); }
 function packListSkipped(m){ return !m || m.id === 'mtut' || !!m.endless || !!m.tower || !!m.reserved; }
 function rw3IsReward(d){ return !!d && !!rw3State && rw3Keys().length > 0 && !!rw3MapOf(d.derivedFrom || d.id); }
@@ -538,6 +547,7 @@ function loadLockedReceivedCardIds(){
   try{ const raw = localStorage.getItem('bramblewood_arena_locked_received'); if(raw){ const arr = JSON.parse(raw); if(Array.isArray(arr)) return new Set(arr); } }catch(e){}
   return new Set();
 }
+function lifetimeDuplicates(id){ return Math.max(myCardDupsLifetime[id]|0, Math.max(0, (myCardCopies[id]||[]).filter(c=> !(c && c.m)).length - 1)); }
 function migrateCardCopiesFromUnlocks(){
   try{ if(localStorage.getItem(COPIES_SEEDED_KEY)) return; localStorage.setItem(COPIES_SEEDED_KEY, '1'); }catch(e){ return; }
   let changed = false;
@@ -604,6 +614,12 @@ function loadMyLeader(){
   try{ const raw = localStorage.getItem('bramblewood_arena_leader'); if(raw) return raw; }catch(e){}
   return 'wandering-traveller';
 }
+function canLeadDef(d){
+  if(!d || d.token || d.test || d.hero || !(!d.cardType || d.cardType === 'unit')) return false;
+  if(d.effects && (d.effects.leader || d.effects.dictator)) return true;
+  return RARITY_TIER_BANDS.indexOf(d.rarity || 'common') >= RARITY_TIER_BANDS.indexOf('heroic');
+}
+function ownedDropCastles(){ try{ return new Set(JSON.parse(localStorage.getItem(CASTLES_OWNED_KEY)||'[]')); }catch(e){ return new Set(); } }
 function loadMyDeck(){
   try{
     const raw = localStorage.getItem('bramblewood_arena_deck');
@@ -816,6 +832,16 @@ function pl1XpOnMapSoon(tries){
 }
 function pl2HasMapMoments(mapId){ return pl2LoadMoments().some(x=> x.map === mapId); }
 function dopa2On(fn){ return dopaFxLevel() !== 'none' && !!(window.FX && FX.V && typeof FX.V[fn] === 'function'); }
+function noteErrandProgress(before, counter){
+  try{ if(!errandsOpen()) return; let any = false;
+    loadErrands().active.forEach(x=>{ if(x.counter !== counter || !(x.id in before)) return; const v = errandProgress(x); if(v <= before[x.id]) return;
+      const t = ERRAND_TEMPLATES.find(z=> z.id === x.tid) || {};
+      errandToastPending[x.id] = {title: t.title || x.label, v, g: x.goal}; any = true; });
+    if(!any) return;
+    clearTimeout(errandToastTimer);
+    errandToastTimer = setTimeout(flushErrandToasts, (typeof matchState !== 'undefined' && matchState) ? 1800 : 350);
+  }catch(e){}
+}
 function visibleQuestTiers(kind, q){
   const claimed = kind==='daily' ? q.claimedDaily : q.claimedWeekly;
   const out = [];
@@ -1027,6 +1053,11 @@ function raidRestartsFor(def, cycle, inst){
   return live.concat(local).filter(r=> r.instance == null || (r.instance | 0) === (inst || 1)).map(r=> r.at);
 }
 function raidInstanceMap(){ try{ return JSON.parse(localStorage.getItem(RAID_INSTANCE_KEY) || '{}') || {}; }catch(e){ return {}; } }
+function grantRaidShards(raidId, n){
+  if(!raidId || !(n > 0)) return 0;
+  myCurrencies.raidShards = Object.assign({}, myCurrencies.raidShards || {}); myCurrencies.raidShards[raidId] = raidShardsOf(raidId) + Math.round(n);
+  saveCurrencies(); return Math.round(n);
+}
 function raidBossUnit(m, events){
   if(!m || !m.raidFull || m.over || !RAID_BOSS_UNIT_ROUNDS.has(m.round)) return;
   const E = m.engine, P2 = m.players[2], defs = getCardDefs(), id = m.raidBossUnitId;
@@ -1039,6 +1070,9 @@ function raidBossUnit(m, events){
   const bonus = Math.max(0, m.raidBossHpBonus | 0); if(bonus){ c.hp += bonus; c.maxHp = (c.maxHp || c.hp - bonus) + bonus; c.bossHpBonus = bonus; }
   (events || []).push(...ev, {type:'raidBossUnit', defId:id, uid:c.uid, hp:c.hp, bonus});
 }
+function tutorialRewardIds(forGrant){ if(TUTORIAL_FACTION_REWARDS) return tutorialFactionRewards(1, forGrant);
+  const cfg = (typeof tutorialCfg!=='undefined' && tutorialCfg) || STARTER_CFG_DEFAULT; const later = new Set(Object.values(tutorialRewards2Cfg()).flat());
+  return (Array.isArray(cfg.rewards) ? cfg.rewards : STARTER_CFG_DEFAULT.rewards).filter(id=> getCardDefs()[id] && !later.has(id) && !TUTORIAL_REWARD_RETIRED.has(id)); }
 function pl1FactionPool(key){
   const defs = getCardDefs(), arch = PL1_FACTION_ARCH[key];
   return Object.keys(defs).filter(id=>{ const d = defs[id]; return d && d.art && !d.token && !d.test && !d.hero && (d.archetypes||[]).includes(arch); });
@@ -1066,6 +1100,18 @@ function tutorialLevel0Def(id){
   if(lvl <= 0 && !later) return null;
   const st0 = statsAtLevel(b, 0), o = Object.assign({}, d, {id: id + '~tut0', derivedFrom: id, attack: st0.attack, health: st0.health, level: 0, baseLevel: base, effects: fx, locked: false});
   delete o.socketGem; delete o.enchant; if(base > 0) o.hatchling = true; return o; }
+function grantTutorialSeriesRewardsPreview(pick){ return tutorialRewardIds(); }
+function grantTutorialSeriesRewards(pick){
+  const rewardIds = tutorialRewardIds(true);
+  rewardIds.forEach(id=> unlockCardForPlayer(id, 'tutorialReward'));
+  return rewardIds;
+}
+function babyCopyLevel0(id){
+  try{ if(!copyModelOn()) return; const d = copyBaseDef(id); if(!isBabyLevelDef(d)) return;
+    const a = myCardCopies[id] || [], c = a[a.length - 1]; if(!c) return;
+    c.level = 0; c.lv0 = 1; if(cardBaseLevel(d) > 0) c.hatch = 1;
+    tutorialHatchlingIfAllZero(id); saveCardCopies(); }catch(e){}
+}
 function roadLevelIntroSteps(){ const S = ROAD_LEVEL_CURVE.enemySchedule; return Object.keys(S.intro).map(Number).sort((a, b)=> a - b).map(L=> [L, S.intro[L]]); }
 function roadEnemyLevelExact(node){
   { const ov = nodeEnemyLevelOverride(node); if(ov != null) return ov; }
@@ -1913,6 +1959,15 @@ function cos2Boot(){
   cos2SyncAvatar();
   if(n && !cos2Toasted){ cos2Toasted = true; showToast(TX('ui.cos2-toast-catchup', {n}), 'ok'); }
 }
+function res3FanHTML(tiles, kind){
+  const order = [], by = new Map();
+  (tiles || []).forEach(t=>{ if(!by.has(t.key)){ by.set(t.key, []); order.push(t.key); } by.get(t.key).push(t); });
+  const groups = order.map(k=>{ const g = by.get(k), n = g.length;
+    if(n === 1) return `<div class="res3-g">${g[0].html}</div>`;
+    const behind = Math.min(n - 1, 3), copy = g[0].copy || '';
+    return `<div class="res3-g is-stack" style="--c:${behind}" role="group" aria-label="${escapeAttr(g[0].name + ' ×' + n)}">${Array.from({length: behind}, (_, i)=> `<div class="res3-copy" style="--k:${behind - i}" aria-hidden="true">${copy}</div>`).join('')}${g[0].html}<b class="res3-n" aria-hidden="true">×${n}</b></div>`; });
+  return `<div class="rw-cards res3-fan res3-fan-${kind}" style="--g:${groups.length}">${groups.join('')}</div>`;
+}
 function uxgMapHint(){ if(!loadTutorial2Done() || uxgSeen('map')) return; uxgBump('map'); setTimeout(()=> showToast(TX('ui.uxg-map-hint')), 1800); }
 function pinBattleLog(log, force){ log = log || document.getElementById('battleLog'); if(force) battleLogPinned = true; if(log && battleLogPinned){ log.scrollTop = log.scrollHeight; log._setTop = log.scrollTop; } }
 function shakeEl(el){
@@ -1994,6 +2049,7 @@ function fx9DragonArrive(el, opts){
 function fx9PatchFx(){ try{ const A = window.FX && FX.A, C = window.FX && FX.C;
   if(A && !A.__fx9){ A.__fx9 = true; A.ambushStrike = (att, tgt)=> fx9AmbushVfx(att, tgt); A.shellCrack = el=> fx9ShellBreakVfx(el); A.stampede = (from, castle)=> fx9StampedeVfx(from, castle); }
   if(C && !C.__fx9){ C.__fx9 = true; C.dragonArrive = (el, o)=> fx9DragonArrive(el, o); } }catch(e){} }
+function ui23Rect(r){ return r && r.width > 0 && r.height > 0 ? r : null; }
 function battleToast(text, kind, key){ return battleNotice(escapeHtml(text), {kind, key, text}); }
 function dnText(dmg, type, mods, crit, blocked){ const p = dmgFloatParts(dmg, type, crit, mods, blocked); return p.text.replace(' ', '') + (p.post || ''); }
 function pullKillTrigger(attUid){
@@ -2070,6 +2126,7 @@ function adminReelBtn(root){
   b.innerHTML = '<span aria-hidden="true">🎬</span><b>Effects reel</b>'; b.addEventListener('click', adminReelOpen); host.appendChild(b);
 }
 function saveItems(o){ try{ localStorage.setItem(ITEMS_KEY, JSON.stringify(o)); }catch(e){} }
+function addRaidTicketItems(n){ const v = Math.max(0, raidTicketItems() + Math.round(Number(n) || 0)); try{ localStorage.setItem(RAID_TICKET_ITEM_KEY, String(v)); }catch(e){} return v; }
 function adminRaidTicketsHTML(where){
   if(!adminAllowed()) return '';
   const n = currentRaidPoints();
@@ -2093,6 +2150,7 @@ function nav3Sync(){
   document.body.classList.toggle('n3-root', currentTab === 'home' || NAV3_TABS.some(t=> t.root && t.here() && currentTab !== 'trail' && !(currentTab === 'play' && playSubTab === 'autobattle')));
   document.querySelectorAll('.pb-shortcuts').forEach(n=>{ n.classList.toggle('n3-empty', L === 'A' && [...n.children].every(b=> ['arenaNavBtnPlay', 'forgeNavBtnPlay'].includes(b.id))); });
 }
+function babyRewardInfo(type){ const t = NEST_TYPES[type] ? type : 'woodland', d = NEST_TYPES[t]; return {type: t, icon: d.icon, name: d.name}; }
 function packCardPool(defs, pool, exact, gated){
   defs = defs || getCardDefs();
   if(pool === 97) return [...new Set([1, 2, 3, 4, 5, 98].flatMap(n=> packCardPool(defs, n, exact, gated)))];
@@ -2103,7 +2161,59 @@ function packCardPool(defs, pool, exact, gated){
   base.l = Object.keys(defs).filter(id=>{ const d = defs[id]; if(d.derivedFrom || /@(lv|p)\d/.test(id)) return false;   if(d.token || d.test || isUnattainable(d) || isEasterEgg(d)   || hofBlocked(d, defs) || (SPELLS_SHELVED && d.cardType === 'spell') || isEquipmentDef(d)) return false; return true; }).map(id=> [id, packPoolOf(defs[id])]).filter(x=> x[1]); }
   return base.l.filter(([id, n])=> !(early && (defs[id].cost||0) > 0) && (!pool || (ok ? ok.has(n) : n === pool)) && packCardReached(defs[id], reach)).map(x=> x[0]);
 }
+function rollPackCards(pack, opts){
+  if(Array.isArray(pack.slots)){ const rows = getShopPacks(); return pack.slots.flatMap(([pool, n])=> rollPackCards(Object.assign({}, rows.find(p=> !p.slots && PACK_TIER_POOL[p.id] === pool) || {pool, rarityWeights: pack.rarityWeights}, {cards: n}), opts)); }
+  const defs = getCardDefs(), pool = packCardPool(defs, pack.pool||1, false, !!(opts && opts.gated));
+  if(!pool.length) return [];
+  const weights = Object.assign({}, PACK_RARITY_WEIGHT, pack.rarityWeights||{});
+  const recent = {};
+  const w = id=>{ const v = weights[defs[id].rarity||'common']; const base = v === undefined ? 4 : Math.max(0, +v||0); return base * Math.pow(0.35, recent[id] || 0); };
+  const pickW = list=>{ const tot = list.reduce((t,id)=> t + w(id), 0); if(!(tot > 0)) return list[Math.floor(Math.random()*list.length)]; let r = Math.random()*tot; for(const id of list){ r -= w(id); if(r<=0) return id; } return list[list.length-1]; };
+  const shares = packRarityShares(pack, defs);
+  const pick = !shares ? pickW : list=>{ const cls = {}; list.forEach(id=>{ const k = packRarityClass(defs[id].rarity); if(shares[k] > 0) (cls[k] = cls[k] || []).push(id); });
+    const keys = Object.keys(cls); if(!keys.length) return pickW(list);
+    const tot = keys.reduce((t, k)=> t + shares[k], 0); let r = Math.random()*tot, k0 = keys[keys.length - 1]; for(const k of keys){ r -= shares[k]; if(r <= 0){ k0 = k; break; } }
+    const sub = cls[k0], tw = sub.reduce((t, id)=> t + Math.pow(0.35, recent[id] || 0), 0); let q = Math.random()*tw; for(const id of sub){ q -= Math.pow(0.35, recent[id] || 0); if(q <= 0) return id; } return sub[sub.length - 1]; };
+  const out = [];
+  const n = pack.cards||PACK_DEFAULT_CARDS, cap = Math.max(1, Math.ceil(n / Math.max(1, pool.length)));
+  let guard = 0;
+  while(out.length < n && guard++ < 500){ let left = pool.filter(id=> out.filter(x=> x===id).length < cap); if(!left.length) break;
+    if(opts && opts.newFirst){ const fresh = left.filter(id=> !out.includes(id) && !copiesOwned(id) && !myUnlockedCardIds.has(id)); if(fresh.length) left = fresh;
+      else {
+        const nr = left.filter(id=> !out.includes(id)); if(nr.length) left = nr; const low = Math.min(...left.map(id=> copiesOwned(id))); left = left.filter(id=> copiesOwned(id) === low); } }
+    out.push(pick(left)); }
+  while(out.length < n) out.push(pick(pool));
+  return out.sort(()=> Math.random()-0.5);
+}
+function rollBonusCopy(r, source){
+  const d = r && getCardDefs()[r.id]; if(!d || isFactionPoolDef(d)   || Math.random() >= bonusCopyChance(d.rarity)) return false;
+  try{ unlockCardForPlayer(r.id, source, {foil: !!r.foil, finish: r.finish || undefined, shiny: !!r.shiny}); }catch(e){ return false; }
+  r.bonusCopy = true; return true;
+}
 function loadSubfactions(){ try{ return new Set(JSON.parse(localStorage.getItem(SUBFACTIONS_KEY) || '[]')); }catch(e){ return new Set(); } }
+function rollFactionPackCards(fp, rnd){
+  rnd = rnd || Math.random;
+  const defs = getCardDefs(), w = id=> legendaryHeldBack(defs[id]) ? 0 : Math.max(0, +(PACK_RARITY_WEIGHT[defs[id].rarity||'common'] ?? 4)||0);
+  const pick = list=>{ const tot = list.reduce((t,id)=> t + w(id), 0); if(!list.length || tot <= 0) return list[0] || null; let r = rnd()*tot; for(const id of list){ r -= w(id); if(r <= 0) return id; } return list[list.length-1]; };
+  const out = [], gen = factionPackPool(fp, 'general');
+  const basicPick = ()=>{ let g = gen.filter(id=> !out.some(o=> o.id === id)); if(!g.length) g = gen; if(REWARD_NEW_FIRST){ const nw = g.filter(id=> !copiesOwned(id)); if(nw.length) g = nw; } return pick(g); };
+  if(fp.kind === 'faction'){
+    const st = loadFactionPool(), map = trackMapReached(), owed = faction2Owed(st), got = [];
+    const own = faction2SideIds(fp.faction), other = faction2SideIds(fp.faction === 'hummingbirds' ? 'otters' : 'hummingbirds'), ford = faction2SideIds('generic');
+    const openPick = ()=>{ for(const l of (rnd() < 0.5 ? [ford, other] : [other, ford])){ const id = faction2Draw(st, l, rnd, map, owed, got); if(id) return id; } return null; };
+    const slot = (first, from)=>{ let id = first(), f = from; if(!id && from === 'own'){ id = openPick(); f = 'open'; } if(!id){ id = basicPick(); f = 'general'; } if(id){ got.push(id); out.push({id, from: f}); } };
+    for(let i = 0; i < FACTION_PACK_OWN; i++) slot(()=> faction2Draw(st, own, rnd, map, owed, got), 'own');
+    for(let i = 0; i < FACTION_PACK_GENERAL; i++) slot(openPick, 'open');
+    saveFactionPool(st);
+    return {pulls: out, bonus: null};
+  }
+  const own = factionPackPool(fp, 'own');
+  for(let i = 0; i < FACTION_PACK_OWN; i++){ const id = pick(own); if(id) out.push({id, from:'own'}); }
+  for(let i = 0; i < FACTION_PACK_GENERAL; i++){ const id = basicPick(); if(id) out.push({id, from:'general'}); }
+  return {pulls: out, bonus: null};
+}
+function trackMapReached(){ try{ const prog = loadConquestProgress(); const mains = mainConquestMaps(); let hi = 0; mains.forEach((m, i)=>{ if(!m.endless   && (prog.completed||[]).some(cid=> cid.indexOf(m.id + ':') === 0)) hi = i; }); return hi; }catch(e){ return 0; } }
+function factionTrackPool(){ const fp = FACTION_PACKS[myFactionPackId()]; return fp ? factionPackPool(fp, 'own') : []; }
 function factionReward(rnd){
   const st = loadFactionPool(), id = faction2OwnDraw(st, rnd); if(!id) return null; saveFactionPool(st);
   return grantOne(id, 'factionReward') ? id : null;
@@ -2116,6 +2226,8 @@ function factionGrowth(rnd){
   st.growth = st.growth.filter(id=> id !== pick); factionTakeOut(st, pick); saveFactionPool(st);
   return grantOne(pick, 'factionGrowth') ? pick : null;
 }
+function cardRewardTokens(node){ return ((node && node.rewardTokens) || []).filter(t=> REWARD_TOKENS[t] && !REWARD_TOKENS[t].item); }
+function saveFreePacks(o){ try{ localStorage.setItem(FREE_PACKS_KEY, JSON.stringify(o)); }catch(e){} }
 function ui17BuyAgainHTML(){ return ensureGroup("pack").then(()=> ui17BuyAgainHTML.apply(this, arguments)); }
 function netErrText(err){ const raw = String((err && (err.message || err.details)) || ''); return raw || TX('net.something-went-wrong'); }
 async function loadGuildBrowseList(){
@@ -2162,6 +2274,7 @@ function checkBirthdayGift(){
   Object.entries(BIRTHDAY_GIFT).forEach(([k, v])=> grantCurrency(k, v));
   try{ showToast(TX('toast.happy-birthday-the-bramblewood-left-you', {v1: cloudUserLabel ? ', ' + String(cloudUserLabel).split(' ')[0] : '', gold: BIRTHDAY_GIFT.gold, gems: BIRTHDAY_GIFT.gems}), 'ok'); SoundKit.win && SoundKit.win(); }catch(e){}
 }
+function res3LevelRewardIcon(k){ if(k === 'leaves') return '🍁';   return k === 'card' ? '🃏' : k === 'faction' ? ((FACTION_PACKS[myFactionPackIdSafe()] || {}).icon || '🦦') : ((getShopPacks().find(p=> p.id === res4LevelPackId(k)) || {}).icon || '📦'); }
 function res3LevelTrackState(){ try{ const v = JSON.parse(localStorage.getItem(RES3_LEVEL_TRACK_KEY) || 'null'); return v && typeof v.granted === 'number' ? v : null; }catch(e){ return null; } }
 function profileAccountHTML(extra){
   const on = isSignedIn();

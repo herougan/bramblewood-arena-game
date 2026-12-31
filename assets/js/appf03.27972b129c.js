@@ -19,6 +19,8 @@ function iconHTML(key, fallbackEmoji, opts){
   if(parts.length > 1) return `<span class="${cls} ico-stack${nz ? ' ico-nudge' : ''}" data-ik="${k}"${tip}${nz}>${parts.map(g=> `<span class="ico-part">${em(g)}</span>`).join('')}</span>`;
   return `<span class="${cls}${nz ? ' ico-nudge' : ''}" data-ik="${k}"${tip}${nz}>${em(fb)}</span>`;
 }
+function grantBraceText(g){ g = g || {}; const st = (g.attack || g.health) ? [`+${Number(g.attack)||0}/+${Number(g.health)||0}`] : [];
+  return '{' + st.concat(Object.entries(g).filter(([k])=> k !== 'attack' && k !== 'health').map(([k, v])=>{ const pd = PASSIVE_DEFS.find(p=> p.key===k); return `${pd ? pd.label : k}${v === true ? '' : ' ' + v}`; })).join(', ') + '}'; }
 function grantToText(g){ g = g || {}; const st = (g.attack || g.health) ? [`+${Number(g.attack)||0}/+${Number(g.health)||0}`] : []; return st.concat(Object.entries(g).filter(([k])=> k !== 'attack' && k !== 'health').map(([k, v])=> v === true ? k : `${k} ${v}`)).join(', '); }
 function eng50GrantText(t){ const k = t && t.skill; if(!k) return ''; const p = PASSIVE_DEFS.find(x=> x.key === k), v = t[k];
   return ((p && p.label) || k) + (typeof v === 'number' && v > 0 && !(p && p.kind === 'boolean') ? ' ' + v : ''); }
@@ -660,6 +662,109 @@ function progressReload(){
   try{ cos2Boot(); }catch(e){}
 }
 function storyBeforeFight(){ try{ if(window.StoryUI && StoryUI.dismiss) StoryUI.dismiss('fight'); storyClearDock(); }catch(e){} } function stackLater(){ if(stackQueued) return; stackQueued = setTimeout(()=>{ stackQueued = 0; stackSync(); }, 60); }
+function playDialogue(id, opts){
+  opts = opts || {};
+  const script = dialogueScript(id); if(!script) return Promise.resolve(null);
+  if(opts.once && loadDialogueFlags()['seen:'+id]) return Promise.resolve(null);
+  if(opts.expand) expandDialogueDock();
+  if(dialoguesPending.has(id)) return Promise.resolve(null);
+  if(!opts.force && dialogueLastPlayed[id] && Date.now() - dialogueLastPlayed[id] < DIALOGUE_REPEAT_MS) return Promise.resolve(null);
+  dialoguesPending.add(id);
+  const tip = /^ex-tut:/.test(id); let at = '', gone = false; if(tip) queueMicrotask(()=>{ at = dlgTipKey(); });
+  const run0 = async ()=>{
+    if(tip && dlgTipKey() !== at){ gone = true; if(typeof expTutAsked !== 'undefined') expTutAsked.delete(id.slice(7));   if(opts.onDone) opts.onDone([]); return null; }
+    const epoch0 = dialogueEpoch;
+    dialogueLastPlayed[id] = Date.now();
+    const staged = opts.stage ? await storyStagePlay(script, id) : 0;
+    if(staged < 0){ if(opts.onDone) try{ opts.onDone([]); }catch(e){} return {replies:[], interrupted:true}; }
+    if(staged && staged >= script.lines.length){ if(opts.once) setDialogueFlag('seen:'+id, true); if(opts.onDone) try{ opts.onDone([]); }catch(e){} return {replies:[]}; }
+    const dock = dialogueDock();
+    if(opts.expand) expandDialogueDock();
+    if(tip) dlgTipPlace(true);
+    if(dialogueDockCollapsed){ const chipB = document.querySelector('#dialogueDock .dlg-chip b'); if(chipB) chipB.textContent = String(Math.min(9, (+chipB.textContent || 0) + 1)); }
+    const replies = [];
+    const byLabel = {}; script.lines.forEach((l,i)=>{ if(l.label) byLabel[l.label] = i; });
+    let i = staged, guard = 0;
+    while(i < script.lines.length && guard++ < 50 && epoch0 === dialogueEpoch){
+      while(window.StoryUI && StoryUI.staging && StoryUI.staging()) await sleep(250);
+      if(epoch0 !== dialogueEpoch) break;
+      const line = script.lines[i];
+      const sp = speakerFor(line.who);
+      const b = document.createElement('div');
+      b.className = 'dlg-line' + (line.options ? ' dlg-to-you' : '');
+      b.innerHTML = `${speakerPortraitHTML(sp)}<div class="dlg-body"><div class="dlg-name">${escapeHtml(sp.name)}</div><div class="dlg-text">${escapeHtml(line.text)}</div></div>`;
+      while(epoch0 === dialogueEpoch && dlgHeld()) await sleep(250);
+      if(epoch0 !== dialogueEpoch) break;
+      dock.appendChild(b);
+      while(dock.children.length > dialogueMaxLines()) dock.firstElementChild.remove();
+      const st = window.StoryUI ? StoryUI.line(b, line, {id, sp, script}) : null;
+      if(!st && hasGsap()) gsap.from(b, {x: -40, opacity: 0, duration: .35, ease: 'power3.out'});
+      if(!st) try{ fxHook('dialogueLine', b, line, id); }catch(e){}
+      let next = i+1;
+      if(line.options){
+        const choice = await new Promise(resolve=>{
+          const row = document.createElement('div'); row.className = 'dlg-replies';
+          const replyMs = Math.round(DIALOGUE_REPLY_MS * dialogueSpeedMul()), replyS = Math.ceil(replyMs/1000);
+          row.innerHTML = line.options.map((o,k)=> `<button type="button" class="btn small dlg-reply" data-k="${k}">${escapeHtml(o.label)}</button>`).join('') + `<span class="dlg-timer" title="Answer within ${replyS} seconds (the clock waits while you point at or focus the replies)"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"></circle></svg><b>${replyS}</b></span>`;
+          b.querySelector('.dlg-body').appendChild(row);
+          const ring = row.querySelector('circle'), num = row.querySelector('.dlg-timer b');
+          let used = 0, last = Date.now(), hover = false;
+          row.addEventListener('pointerenter', ()=>{ hover = true; }); row.addEventListener('pointerleave', ()=>{ hover = false; });
+          const tick = setInterval(()=>{ const now = Date.now(), paused = hover || row.contains(document.activeElement) || dlgHeld(); if(!paused) used += now - last; last = now; row.classList.toggle('is-paused', paused);
+            if(tip && epoch0 === dialogueEpoch && dlgTipKey() !== at){ gone = true; dialogueEpoch++; }
+            if(epoch0 !== dialogueEpoch){ clearInterval(tick); resolve(null); return; }   const left = Math.max(0, replyMs - used); num.textContent = Math.ceil(left/1000); ring.style.strokeDashoffset = String(94.2 * (1 - left/replyMs)); if(!left){ clearInterval(tick); resolve(null); } }, 250);
+          row.querySelectorAll('.dlg-reply').forEach(btn=> btn.onclick = ()=>{ clearInterval(tick); resolve(line.options[+btn.dataset.k]); });
+        });
+        if(epoch0 !== dialogueEpoch){ b.querySelector('.dlg-replies') && b.querySelector('.dlg-replies').remove(); break; }
+        if(tip){
+          b.remove(); if(!choice){ if(opts.onAfk) opts.onAfk(); return {replies, afk:true}; }
+          replies.push(choice.label); if(choice.goto && byLabel[choice.goto] != null) next = byLabel[choice.goto]; i = next; continue;
+        }
+        if(!choice){
+          b.querySelector('.dlg-replies') && b.querySelector('.dlg-replies').remove(); b.classList.remove('dlg-to-you');
+          const bye = document.createElement('div'); bye.className = 'dlg-line';
+          bye.innerHTML = `${speakerPortraitHTML(sp)}<div class="dlg-body"><div class="dlg-name">${escapeHtml(sp.name)}</div><div class="dlg-text">${escapeHtml(afkLineFor(line.who))}</div></div>`;
+          dock.appendChild(bye); if(!(window.StoryUI && StoryUI.line(bye, {who: line.who, text: afkLineFor(line.who)}, {id, sp, script})) && hasGsap()) gsap.from(bye, {x: -40, opacity: 0, duration: .35, ease: 'power3.out'});
+          try{ fxHook('dialogueAfk', bye); }catch(e){}
+          while(dock.children.length > dialogueMaxLines()) dock.firstElementChild.remove();
+          await dialogueWait(2600);
+          Array.from(dock.children).forEach(el=>{ if(hasGsap()) gsap.to(el, {opacity:0, x:-30, duration:.3, onComplete:()=> el.remove()}); else el.remove(); });
+          if(opts.onAfk) try{ opts.onAfk(); }catch(e){}
+          return {replies, afk:true};
+        }
+        if(choice.act) setTimeout(()=> performDialogueAct(choice.act), 700);
+        const reply = document.createElement('div');
+        reply.className = 'dlg-line dlg-mine';
+        reply.innerHTML = `<div class="dlg-body"><div class="dlg-name">You</div><div class="dlg-text">${escapeHtml(choice ? choice.label : '…')}</div></div><span class="dlg-portrait dlg-me">${avatarHTML(loadAvatar(), 34)}</span>`;
+        b.querySelector('.dlg-replies').remove();
+        b.classList.remove('dlg-to-you');
+        dock.appendChild(reply);
+        if(window.StoryUI) StoryUI.mine(reply);
+        if(hasGsap()) gsap.from(reply, {x: 40, opacity: 0, duration: .3, ease: 'power3.out'});
+        while(dock.children.length > dialogueMaxLines()) dock.firstElementChild.remove();
+        replies.push(choice ? choice.label : '…');
+        const target = choice ? choice.goto : line.silent;
+        if(target && byLabel[target]!=null) next = byLabel[target];
+        await dialogueWait(DIALOGUE_GAP_MS * dialogueSpeedMul());
+      } else {
+        if(line.act) setTimeout(()=> performDialogueAct(line.act), 600);
+        if(!(await dialogueWait(Math.max(dialogueReadMs(line.text), st ? st.ms + 1200 * dialogueSpeedMul() : 0))) && i + 1 < script.lines.length) await dialogueWait(DIALOGUE_GAP_MS * dialogueSpeedMul());
+        if(line.goto && byLabel[line.goto]!=null) next = byLabel[line.goto];
+        if(line.goto === '__end') next = script.lines.length;
+      }
+      i = next;
+    }
+    const whole = epoch0 === dialogueEpoch; if(whole && opts.once) setDialogueFlag('seen:'+id, true);
+    if(whole && !tip) await dialogueWait(1800 * dialogueSpeedMul());
+    Array.from(dock.children).forEach(el=>{ if(hasGsap()) gsap.to(el, {opacity:0, x:-30, duration:.3, onComplete:()=> el.remove()}); else el.remove(); });
+    if(opts.onDone) try{ opts.onDone(replies); }catch(e){}
+    return whole ? {replies} : {replies, interrupted:true};
+  };
+  const run = async ()=>{ try{ return await run0(); } finally { dialoguesPending.delete(id); try{ if(window.StoryUI) StoryUI.end(id); }catch(e){} if(tip){ dlgTipPlace(false); const h = document.getElementById('playSubBody'); if(gone && h && currentTab === 'play' && playSubTab === 'expedition' && !matchState) renderExpeditionSubTab(h);   } } };
+  const p = dialogueQueue.then(run, run);
+  dialogueQueue = p.catch(()=>{});
+  return p;
+}
 function storyWindowUp(){ try{ return [...document.querySelectorAll('.map-veil, .fxg-title-stage, .winloss-overlay, #deckSwapOverlay, .modal-overlay, .ds2-overlay, #packOpenOverlay, .rr-stage, [role="dialog"]:not(.sty-stage)')].some(e=> !e.hidden && !e.closest('[hidden]') && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden'); }catch(e){ return false; } }
 function decorShown(mapId, key, fallback){ return decorEditing() || decorRevealed(mapId, key, fallback); }
 function fadeNewBang(el){
@@ -693,8 +798,11 @@ function wireWanderingMerchantShop(root){
 }
 function roadCurveFights(map){ return (map.nodes || []).filter(n=> n.deck && Object.keys(n.deck).length && n.kind !== 'tutorial' && !/raidboss|megaraid/.test(n.kind || '')); }
 function wetMap(mid){ const b = MAP_BIOME_OF[mid] || (()=>{ const m = CONQUEST_MAPS.find(x=> x.id === mid); return m && m.parent ? MAP_BIOME_OF[m.parent] : null; })(); return b === 'beach' || b === 'water' || b === 'reef'; }
+function fightSerial(){ try{ return Number(localStorage.getItem(FIGHT_SERIAL_KEY)) || 0; }catch(e){ return 0; } }
+function fieldRowsSeen(){ try{ return JSON.parse(localStorage.getItem(FIELD_ROWS_KEY) || '{}') || {}; }catch(e){ return {}; } }
 function volcanoChanceWord(r, key){ const o = volcanoOddsOf(r, 2); if(!o) return ''; return volcanoBand(o[key]) + (r.volcano === 'even' && r[key + 'Chance'] == null ? ', and rising' : ''); }
 function matchFieldUnrevealed(m){ return !!(m && m.conquestNode && fieldUnrevealedMap(m.conquestNode.mapId)); }
+function res3FieldNewStore(){ try{ const o = JSON.parse(localStorage.getItem(RES3_FIELD_NEW_KEY) || '{}'); return o && typeof o === 'object' ? o : {}; }catch(e){ return {}; } }
 function simulateSkirmishVsMyDeck(){ return ensureGroup("admin").then(()=> simulateSkirmishVsMyDeck.apply(this, arguments)); }
 function artReviewOf(d){ const r = d && d.artReview; return r && r.status === 'rejected' && (!r.art || r.art === artSig(d.art)) ? r : null; }
 function matchUidOf(m){ if(!m) return null; if(!m.matchUid) m.matchUid = 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); return m.matchUid; }
@@ -710,14 +818,38 @@ function mpClean(p){
 }
 function mapPoolIds(mapId){ return [...new Set(mapPoolTiers(mapId).flatMap(t=> t.ids))]; }
 function xpToNext(level){ const L = Math.max(1, level|0); return Math.round(200 + 50*(L-1) + 20*(Math.pow(1.12, L-1) - 1)); }
+function pl1XpOnMap(m){ return !!m && !ARENA_FIGHT_MODES.has(m.mode); }
 function res3InstallRankFlight(){ try{ if(window.FX && window.FX.E && window.FX.E.nodeRankEmblem !== res3RankEmblemFlight) window.FX.E.nodeRankEmblem = res3RankEmblemFlight; }catch(e){} }
 function dopaFxLevel(){ const f = fxLevel(); return f === 'none' ? 'none' : reducedMotion() ? 'reduced' : f; }
+function dopa2LevelGot(from, to, got){
+  if(!dopa2On('levelGift') || dopaQ.length >= 6) return false;
+  const defs = getCardDefs(), gifts = [], by = {};
+  got.forEach(g=> (by[g.k] = by[g.k] || []).push(g));
+  Object.entries(by).forEach(([k, l])=>{
+    if(k === 'leaves'){ gifts.push({icon: '🍁', name: TX('ui.res4-lt-leaves', {gold: RES4_LEVEL_LEAVES.gold*l.length, dust: RES4_LEVEL_LEAVES.dust*l.length})}); return; }
+    const ids = k === 'card' ? [].concat(...l.map(g=> g.ids || [])).filter(id=> defs[id]) : [];
+    if(ids.length){ ids.forEach(id=> gifts.push({icon: defs[id].icon || '🃏', name: defs[id].name})); return; }
+    gifts.push({icon: res3LevelRewardIcon(k), name: res3LevelRewardName(k) + (l.length > 1 ? ' ×' + l.length : '')}); });
+  const opens = [];
+  for(let n = from; n <= to; n++) UI16_LOOK_KINDS.forEach(kind=> UI16_LOOKS[kind].forEach(o=>{ if(o.level === n) opens.push({icon: DOPA2_LOOK_ICON[kind] || '🎨', name: TX('ui.dopa2-look', {name: ui16LookName(kind, o.id)})}); }));
+  if(!gifts.length && !opens.length) return false;
+  const level = dopaFxLevel(), star = performance.now() - dopaXpHookAt < 100 && fxAtLeast('med') ? 1 : 0;
+  return dopaQueue('level', ()=> FX.V.levelGift({level, n: to, gifts, opens, labels: {head: TX('ui.res3-lt-level', {n: to})}, onOpen: opens.length ? ()=>{ if(!document.body.classList.contains('bw-in-match')) openCharacterEditor(); } : null}), {star});
+}
 function levelBadgeHTML(L){ const own = !L;
   L = L || playerLevelInfo(); if(own) ui25LastBadge = L;
   return `<div class="player-level" id="playerLevelBadge" title="${L.into} / ${L.need} XP to level ${L.level+1}">
     <span class="pl-num">⭐ Level ${L.level}</span><span class="pl-bar"><span style="width:${Math.round(L.into/L.need*100)}%"></span></span><span class="pl-xp">${L.into}/${L.need} XP</span></div>`;
 }
 function loadLifetimeStats(){ try{ return JSON.parse(localStorage.getItem(STATS_KEY)||'{}') || {}; }catch(e){ return {}; } }
+function grantBossKitItem(){
+  if(!featureUnlockedSafe('fieldkit')) return null;
+  const o = loadItems(), pool = Object.keys(ITEM_DEFS).filter(id=> (o.counts[id]||0) < ITEM_CAP); if(!pool.length) return null;
+  const tot = pool.reduce((t, id)=> t + (SKIRMISH_KIT_WEIGHT[id] || 1), 0); let x = Math.random() * tot, pick = pool[pool.length - 1];
+  for(const id of pool){ x -= (SKIRMISH_KIT_WEIGHT[id] || 1); if(x < 0){ pick = id; break; } }
+  o.counts[pick] = (o.counts[pick]||0) + 1; saveItems(o);
+  return {id: pick, boss: true};
+}
 function rollDailyQuest(day, slot, roll){
   const r = seededRng(hashStr(`dq:${day}:${slot}:${roll}`));
   let x = r()*100, rank = 'D'; for(const k of QUEST_RANKS){ x -= QUEST_RANK_WEIGHT[k]; if(x < 0){ rank = k; break; } }
@@ -904,6 +1036,14 @@ function placeConquestHud(){
   wrap.classList.toggle('cq-no-tabs', !tabs || tabs.hidden);
   syncSubtabsFade(tabs);
   requestAnimationFrame(()=>{ const pane = document.getElementById('conquestMain') || layout; const t = pane.getBoundingClientRect().top - view.getBoundingClientRect().top; view.style.setProperty('--cq-top', Math.max(0, Math.round(t)) + 'px'); });
+}
+function noteGainedForSwap(id, source){
+  try{
+    if(SWAP_SKIP_SOURCES.has(source) || adminModeEnabled) return;
+    if(swapOffersShown() >= SWAP_OFFERS_MAX || !swapTutorialDone()) return;
+    if(!dominatedDeckCard(id)) return;
+    queueDeckSwap({id, natural:true, strict:true});
+  }catch(e){}
 }
 function mapStopFaceHTML(map, node, progress, done){
   let id = null; const tick = done ? '<i class="map-node-tick" aria-hidden="true">✓</i>' : '';
@@ -1460,6 +1600,7 @@ function matchLogPanelHTML(){
 }
 function forgeLevelled(id){ return getCardLevel(id) > cardBaseLevel(forgeBaseDef(id)); }
 function scaleTrailClaimable(){ return scaleTrailComplete() && !scaleTrailRewarded(); }
+function res3ForgeTabShown(k){ return res3ForgeTabOpen(k) || RES3_FORGE_TAB_TEASED.has(k); }
 async function forgeRefine(btn){
   if(forgeBusy || !forgeSelectedId) return;
   const id = forgeSelectedId, d = getCardDefs()[id];
@@ -1552,6 +1693,38 @@ function nav3Coins(){ const c = document.getElementById('nav3Coins'); if(!c) ret
     document.body.classList.toggle('res-energy', currentEnergy() < mapEnergyBase(mainConquestMaps().findIndex(x=> x.id === conquestSelectedMap))[1]   || (currentTab === 'play' && ['raid', 'dungeons'].includes(playSubTab)) || [...document.querySelectorAll('button[data-energy-cost]')].some(b=> +b.dataset.energyCost > 0 && !b.closest('[hidden]') && (b.checkVisibility ? b.checkVisibility() : b.getClientRects().length))  ); }
   const h = `${mapleLeafIconHTML()} ${(myCurrencies && myCurrencies.gold) || 0}`; htmlOnce(c, h); }
 function handPose(v){ const d = document.documentElement.dataset; if((d.hand || '') !== v){ if(v) d.hand = v; else delete d.hand; } }
+function pickFoilFinish(pack){
+  const f = pack.foilFinishes || PACK_FOIL_FINISHES_DEFAULT;
+  const keys = Object.keys(f).filter(k=> (+f[k]||0) > 0);
+  if(!keys.length) return 'auto';
+  let r = Math.random() * keys.reduce((t,k)=> t + (+f[k]), 0);
+  for(const k of keys){ r -= +f[k]; if(r <= 0) return k; }
+  return keys[keys.length-1];
+}
+function packRarityClass(r){ r = r || 'common'; return r === 'starter' ? 'common' : (ROAD_RARITY_ALIAS[r] || r); }
+function packRarityShares(pack, defs){
+  const no = packNumberOf(pack), cs = packCommonShare(no); if(cs == null) return null;
+  defs = defs || getCardDefs();
+  const have = {}; packCardPool(defs, pack.pool||1).forEach(id=> have[packRarityClass(defs[id].rarity)] = true);
+  const rw = pack.rarityWeights || {}, off = k=> rw[k] !== undefined && rw[k] !== '' && +rw[k] === 0;
+  const upper = Object.keys(PACK_UPPER_SHARE).filter(k=> have[k] && !off(k) && !(no <= 3 && roadRarityStep(k) >= roadRarityStep('legendary')));
+  const out = {}, upTot = upper.reduce((t, k)=> t + PACK_UPPER_SHARE[k], 0);
+  const common = have.common && !off('common') ? (upTot > 0 ? cs : 100) : 0;
+  if(common) out.common = common;
+  upper.forEach(k=> out[k] = (100 - common) * PACK_UPPER_SHARE[k] / upTot);
+  return Object.keys(out).length ? out : null;
+}
+function creditFactionPack(id){
+  const fp = FACTION_PACKS[id]; if(!fp || !factionPackPool(fp, 'own').length) return null;
+  const roll = rollFactionPackCards(fp); if(!roll.pulls.length) return null;
+  const pack = {id:'fp-' + id, name:fp.name, icon:fp.icon, cards:roll.pulls.length, coverPools: fp.own ? [fp.own] : [1], coverId:fp.cover, foilChance:FACTION_PACK_FOIL  , foilFinishes:PACK_FOIL_FINISHES_DEFAULT};
+  const foils = rollPackFoils(pack, roll.pulls.length);
+  const results = roll.pulls.map((r, i)=>{ const wasNew = !myUnlockedCardIds.has(r.id) && !(myCardCopies[r.id]||[]).length, seenNew = !seenCardIds().has(r.id)  ; const finish = foils[i]; unlockCardForPlayer(r.id, 'factionPack', finish ? {foil:true, finish} : null); return {id:r.id, isNew:wasNew, seenNew, shiny:lastGrantWasShiny, foil:!!finish, finish:finish||null}; });
+  results.forEach(r=> rollBonusCopy(r, 'factionPack'));
+  try{ queueMultiDeckSwap(results.map(r=> r.id), 'factionPack'); }catch(e){}
+  try{ bumpQuestCounter('packsOpened', 1); }catch(e){}
+  return {pack, o:{results, leveledId:null, glow: rollPackGlow(results, getCardDefs()), jackpot:false, bonus:false}};
+}
 function stashedPacks(){ return Object.values(loadFactionPacks()).some(k=> k > 0) || Object.values(loadFreePacks()).some(k=> (k|0) > 0); }
 function openStashedPacks(){
   const names = [], defs = getCardDefs(); let n = 0;
@@ -1566,11 +1739,48 @@ function openStashedPacks(){
     showToast(TX('toast.pack-you-had-waiting-opened', {n, s: n===1?'':'s', plural_were: n===1?'was':'were', shown}), 'ok'); }
   return n;
 }
+function trackPick(pool, rnd){
+  rnd = rnd || Math.random;
+  const defs = getCardDefs(); pool = pool.filter(id=> defs[id] && !defs[id].token && !defs[id].test && !isEquipmentDef(defs[id]) && !isEasterEgg(defs[id]));
+  const rar = id=> defs[id].rarity || 'common';
+  const stages = TRACK_STAGES.concat(trackMapReached() >= TRACK_LATE_MAP ? TRACK_LATE : []);
+  for(const r of stages){ const missing = pool.filter(id=> rar(id) === r && !copiesOwned(id)); if(missing.length) return missing[Math.floor(rnd()*missing.length)]; }
+  const dupes = pool.filter(id=> stages.includes(rar(id))).map(id=> [id, Math.max(0, maxCopiesForRarity(rar(id)) - copiesOwned(id))]).filter(x=> x[1] > 0);
+  const tot = dupes.reduce((t, x)=> t + x[1], 0); if(!tot) return null;
+  let r = rnd()*tot; for(const [id, w] of dupes){ r -= w; if(r <= 0) return id; } return dupes[dupes.length-1][0];
+}
+function grantFactionRewardCards(n){ const out = []; for(let i = 0; i < (n|0); i++){ const id = factionReward(); if(id) out.push(id); } return out; }
 function factionPoolCardIds(){
   const defs = getCardDefs();
   return Object.keys(defs).filter(id=>{ const d = defs[id]; return !!d && !d.token && !d.test && !isUnattainable(d) && !isEquipmentDef(d) && !isEasterEgg(d) && isFactionPoolDef(d); });
 }
+function grantOne(id, why){ const before = copiesOwned(id); unlockCardForPlayer(id, why); return copiesOwned(id) > before || (loadPitchHeld()||[]).some(h=> h.id === id); }
 function loadFreePacks(){ try{ const o = JSON.parse(localStorage.getItem(FREE_PACKS_KEY)||'{}'); return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; } }
+function creditFreePack(id){
+  const pack = getShopPacks().find(p=> p.id === id); if(!pack || !packCardPool().length) return null;
+  const o = purchasePackOnce(pack, true); if(!o) return null;
+  saveCurrencies(); if(o.leveledId) saveCardLevels();
+  try{ bumpQuestCounter('packsOpened', 1); }catch(e){}
+  return {pack, o};
+}
+function holdPackForArmoury(ref){ try{ const a = JSON.parse(localStorage.getItem(HELD_PACKS_KEY) || '[]'); a.push(ref); localStorage.setItem(HELD_PACKS_KEY, JSON.stringify(a)); }catch(e){} }
+function res3LevelRewardsAt(L){
+  L = L | 0; if(L < 1) return []; let row = null;
+  RES3_LEVEL_TRACK.forEach(r=>{ if(L >= r.from) row = r; });
+  if(!row) return []; const next = RES3_LEVEL_TRACK[RES3_LEVEL_TRACK.indexOf(row) + 1];
+  if(next && L >= next.from) return [];
+  return (row.give[(L - row.from) % row.give.length] || []).slice();
+}
+function res4LevelPackId(k){ return k === 'packT' ? res4PackTierId() : RES3_LEVEL_PACK[k]; }
+function ui23LevelCardShown(results, L){
+  const defs = getCardDefs(), list = results.filter(r=> r && defs[r.id]); if(!list.length) return;
+  const wl = document.querySelector('.winloss-overlay');
+  if(!wl){ list.forEach(r=>{ try{ showToast('⭐ ' + TX('ui.ui23-level-card', {n: L, name: defs[r.id].name}), 'ok'); }catch(e){} }); return; }
+  const tiles = list.map(r=> `<div class="rw-card is-unlock unlocked shown ui23-level-card" data-tip="${escapeAttr(TX('ui.ui23-level-card', {n: L, name: defs[r.id].name}))}">${cardTileHTML(defs[r.id], {inPlay:true, size:'full'})}${ui23CardTagsHTML(!!r.seenNew, !!r.isNew, 'rw-new')}</div>`).join('');
+  const fan = wl.querySelector('.rw-unlocks .res3-fan');
+  if(fan) fan.insertAdjacentHTML('beforeend', tiles);
+  else { const first = wl.querySelector('.rw-sec'); const html = `<div class="rw-sec rw-unlocks"><div class="rw-head">${TX('results.cards-won')}</div><div class="res3-fan">${tiles}</div></div>`; if(first) first.insertAdjacentHTML('beforebegin', html); else list.forEach(r=>{ try{ showToast('⭐ ' + TX('ui.ui23-level-card', {n: L, name: defs[r.id].name}), 'ok'); }catch(e){} }); }
+}
 function res3CheckLevelTrack(){
   try{
     const L = playerLevelInfo().level; let st = res3LevelTrackState();
@@ -1582,6 +1792,7 @@ function res3CheckLevelTrack(){
     try{ if(quiet) dopa2LevelGot(from, L, got); }catch(e){}
   }catch(e){}
 }
+function res4PackTierId(){ let reach = 0; try{ reach = playerMapReach(); }catch(e){} return mapEndPackId(Math.max(0, Math.min(reach, 999))); }
 function res4TrailTier(pts){ return Math.max(0, Math.min(TRAIL_TIERS, Math.floor((pts || 0) / TRAIL_TIER_COST))); }
 function applyPendingMapReset(){
   let job = null; try{ job = JSON.parse(localStorage.getItem(PENDING_MAP_RESET_KEY) || 'null'); localStorage.removeItem(PENDING_MAP_RESET_KEY); }catch(e){}
