@@ -3962,6 +3962,20 @@
    "updated": "2026-12-31T14:15:00",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "TESTDEBT11",
+   "kind": "package",
+   "branch": "testdebt11",
+   "worktree": "/home/claude/wt-testdebt11",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T14:58:11",
+   "updated": "2026-12-31T14:58:11",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

@@ -44,7 +44,7 @@ for(const m of uses){
 }
 ok(!bad.length, `every {placeholder} is filled at every call: ${bad.slice(0, 8).join('; ')}`);
 // 2026-11-06 (TEXTFIX1): a key that sits quoted in any game source (a table of keys, a data row, a TX(...) wrapper) is used too
-const allSrc = fs.readdirSync(R).filter(f=> /^(arena_app\.js|arena_template\.html|bramblewood-(?!texts).*\.js)$/.test(f)).map(f=> fs.readFileSync(path.join(R, f), 'utf8')).join('\n');
+const allSrc = fs.readdirSync(R).filter(f=> /^(arena_app\.js|arena_template\.html|bramblewood-(?!texts).*\.js)$/.test(f)).concat('tools/build/late_boot.js' /* 2026-12-31 (OPT5 B2): the line shown while a late file loads */).map(f=> fs.readFileSync(path.join(R, f), 'utf8')).join('\n');
 // 2026-12-25 (PUZZLE-CORE): canonical/puzzles.json, inlined into the page as __PUZZLES__, names its puzzles' text keys (titles, lines, tips, find labels)
 const allSrcData = allSrc + '\n' + fs.readFileSync(path.join(R, 'canonical/puzzles.json'), 'utf8');
 // 2026-11-06 (TEXTFIX1): a name built from a prefix ("TX('ui.bal13-tactic-' + t)", "TX(`ui.c11-${id}-name`)") uses every key that starts with the prefix; TESTFIX2's list was cut at 8 and hid ~350 of these
