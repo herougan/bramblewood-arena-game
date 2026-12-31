@@ -925,7 +925,10 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // 2026-12-25 (RAIDPOLISH1): a fight picked up after a reload runs on a new engine. Its unit ids started at 1 again, so a newly drawn card
   // could carry the id of a unit on the board, and its turn count at 0, so the Tide and a day / night field began over. Give it the saved
   // players and the round the fight stands in (0: a fight without round starts, the tutorial).
-  function resumeAt(players, round){
+  // tiles (ZONES1, 2027-01-01): the slots' tiles as getFloors gave them; a field's columns are read back off them, so it lays none anew.
+  function resumeAt(players, round, tiles){
+    Object.keys(tiles || {}).forEach(k=>{ if(!TILE_KINDS[(tiles[k] || {}).kind]) return; const f = floors[k] = Object.assign({}, tiles[k]), sl = Number(k.split(':s')[1]), cols = f.field ? (f20Cols[f.field] || (f20Cols[f.field] = [])) : null;
+      if(cols && !cols.includes(sl)) cols.push(sl); });
     (JSON.stringify(players || {}).match(/"uid":\d+/g) || []).forEach(x=>{ uidCounter = Math.max(uidCounter, Number(x.slice(6)) + 1); });
     if(!(round > 1)) return;
     turnNo = Math.max(turnNo, round - 1); curPlayers = players;
@@ -6309,7 +6312,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     return !!foe && allBoardCards(foe).some(x=> x && !x.gap && x.hp > 0 && effectsOf(x).predator); }
   // Traps and burning ground (2026-10-16) are tiles since TILES1-CORE (2026-12-13): kinds 'trap' and 'scorch' in TILE_KINDS (Package EQ
   // block), `once` tiles sprung by the next unit that enters (floorScan). getHazards keeps the old {trap: n} / {scorch: n} view for the board pip.
-  function getHazards(){ const o = {}; Object.keys(floors).forEach(k=>{ const f = floors[k]; if(!f.once) return; const h = o[k] || (o[k] = {}); h[f.kind] = f.n; if(f.hidden) h.hiddenBy = f.by; }); return o; }
+  function getHazards(){ const o = {}; Object.keys(floors).forEach(k=>{ const f = floors[k]; if(!f.once || !TILE_KINDS[f.kind].once) return; const h = o[k] || (o[k] = {}); h[f.kind] = f.n; if(f.hidden) h.hiddenBy = f.by; }); return o; }
   // ==== Package EQ (2026-10-19, owner 21:36): equipment on the slots, Weapon Master, Pry, and slot hazards (floors) ==========
   // Every number is a parameter with a default (EQ_DEF; a card's own field wins), so a global halving only touches this table.
   //   Equipment (owner: "Same slot placement rules except you can play over creature units as well. The equip goes under the creature.
@@ -6382,9 +6385,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // slot. hazard.flyers: true when flyers are hit too (Toxic Gas); otherwise flyers and Mountain Climbers are above it.
   function hazardOf(d){ const h = (d && d.hazard) || {}, k0 = tileKind(h.kind), kind = TILE_KINDS[k0] ? k0 : 'rubble', row = TILE_KINDS[kind], n = eqN(h.n, EQ_DEF[kind]); // TILES1-CORE: any tile kind
     const trigs = Array.isArray(h.triggers) ? h.triggers.filter(t=> t && t.on && t.do).map(t=> Object.assign({who:'self'}, t, {amount: eqN(t.amount, n)})) : (row.trigs || []).map(t=> Object.assign({who:'self', amount:n}, t));
-    return {kind, n, rounds: Math.max(1, Math.round(eqN(h.rounds, EQ_DEF.hazardRounds)) || 1), target: h.target || row.target || 'any', triggers: trigs, flyers: h.flyers != null ? !!h.flyers : !!row.flyers}; }
+    return {kind, n, rounds: h.rounds === 'once' || h.rounds === 'fight' ? h.rounds : h.rounds == null && row.once ? 'once' : Math.max(1, Math.round(eqN(h.rounds, EQ_DEF.hazardRounds)) || 1), target: h.target || row.target || 'any', triggers: trigs, flyers: h.flyers != null ? !!h.flyers : !!row.flyers}; }
   // TILES1-CORE (2026-12-13): lay a tile of `kind` (an alias reads as its kind) with number n on slot `slot` of pid's row. o: {by (the side that
-  // laid it; else the source's), rounds (null = all fight; default EQ_DEF.hazardRounds, a once tile until sprung), hidden (only `by` sees it),
+  // laid it; else the source's), rounds (its lifetime, see below), hidden (only `by` sees it),
   // triggers, flyers (a hazard card's own), defId}. The same kind already there keeps the higher n and the longer time; another kind is replaced
   // (one tile a slot, the EQ rule). Events: hazardSet for a once tile (the trap's pip and snap; side = the row's, as before, bySide = who laid it),
   // floorSet for the rest (side = who laid it, targetSide = the row's).
@@ -6392,15 +6395,28 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     o = o || {}; kind = tileKind(kind); const row = TILE_KINDS[kind];
     if(!slotMode || !row || !Number.isInteger(slot) || !(pid === 1 || pid === 2)) return false;
     n = eqN(n, EQ_DEF[kind]); if(!(n > 0)) return false;
-    const by = o.by != null ? o.by : src ? ownerPidOfCard(src) : otherId(pid), once = !!row.once, k = pid + ':s' + slot, old = floors[k];
-    let rounds = o.rounds === null || (once && o.rounds === undefined) ? null : Math.max(1, Math.round(eqN(o.rounds, EQ_DEF.hazardRounds)) || 1);
-    if(old && old.kind === kind){ n = Math.max(old.n, n); rounds = old.rounds == null || rounds == null ? null : Math.max(old.rounds, rounds); }
+    const by = o.by != null ? o.by : src ? ownerPidOfCard(src) : otherId(pid), k = pid + ':s' + slot, old = floors[k];
+    // ZONES1 (2027-01-01, owner 03:41 "some one time - some permanent"): how long it lies is o.rounds, for every kind: 'once' (spent by the first unit it
+    // acts on), N rounds, null or 'fight' (until cleaned or replaced); left out: 'once' for the once kinds (Trap, scorch), else EQ_DEF.hazardRounds
+    const life = o.rounds === undefined && row.once ? 'once' : o.rounds; let once = life === 'once';
+    let rounds = once || life === null || life === 'fight' ? null : Math.max(1, Math.round(eqN(life, EQ_DEF.hazardRounds)) || 1);
+    if(old && old.kind === kind){ n = Math.max(old.n, n);
+      if(once){ once = !!old.once; rounds = old.rounds; } else if(!old.once) rounds = old.rounds == null || rounds == null ? null : Math.max(old.rounds, rounds); }
     const f = floors[k] = {kind, n, rounds, by, defId: o.defId || (src ? src.defId : null)};
     if(o.triggers) f.triggers = o.triggers; f.flyers = o.flyers != null ? !!o.flyers : !!row.flyers; if(once) f.once = true; if(o.hidden) f.hidden = true; if(o.field) f.field = o.field; // TILES1-FIELDS20: a field's tile (the CPU keeps out of the bad ones)
-    if(recordEvents && events) events.push(once ? {type:'hazardSet', kind, n, pid, slot, side:sideOf(pid), bySide:sideOf(by), srcUid: src ? src.uid : null, srcDefId: src ? src.defId : null, hidden: f.hidden || undefined}
-      : {type:'floorSet', kind, n, rounds, side:sideOf(by), targetSide:sideOf(pid), pid, slot, defId:f.defId, srcUid: src ? src.uid : undefined, hidden: f.hidden || undefined, field: o.field || undefined /* TILES1-FIELDS20: a field's tile (its header event logs it) */});
+    if(recordEvents && events) events.push(once && row.once ? {type:'hazardSet', kind, n, pid, slot, side:sideOf(pid), bySide:sideOf(by), srcUid: src ? src.uid : null, srcDefId: src ? src.defId : null, hidden: f.hidden || undefined}
+      : {type:'floorSet', kind, n, rounds, once: once || undefined, side:sideOf(by), targetSide:sideOf(pid), pid, slot, defId:f.defId, srcUid: src ? src.uid : undefined, hidden: f.hidden || undefined, field: o.field || undefined /* TILES1-FIELDS20: a field's tile (its header event logs it) */});
     return true;
   }
+  // a tile goes: its time is up, wind, 'spent' (a one-time tile), 'disarm' ...
+  function endFloor(k, why, sideOf, events, by){ const f = floors[k]; if(!f) return; delete floors[k];
+    const pid = Number(k.split(':')[0]), slot = Number(k.split(':s')[1]);
+    if(recordEvents && events) events.push({type:'floorEnd', kind:f.kind, side:sideOf(pid), pid, slot, why: why || undefined, field: f.field || undefined /* TILES1-FIELDS20 */, byUid: by ? by.uid : undefined, byDefId: by ? by.defId : undefined}); }
+  // One-time tiles that act while a unit stands on them (no trigger of their own: High Ground, an Armor zone ...) serve one unit: the first to stand
+  // there (f.held). They are spent when it leaves the slot or dies.
+  function tilesHeld(players, sideOf, events){ for(const k in floors){ const f = floors[k]; if(!f.once || (TILE_KINDS[f.kind] || {}).trigs) continue;
+      const c = allLive(players[Number(k.split(':')[0])]).find(x=> x.slot === Number(k.split(':s')[1]) && !floorImmune(x, f));
+      if(f.held == null){ if(c) f.held = c.uid; } else if(!c || c.uid !== f.held) endFloor(k, 'spent', sideOf, events); } }
   // the tile under a live unit that acts on it (not one it is above), or null; tileGrantOf: the skills that tile gives while it stands there
   function tileUnder(pid, c){ if(!slotMode || !c || !Number.isInteger(c.slot)) return null; const f = floorAt(pid, c.slot); return f && !floorImmune(c, f) ? f : null; }
   function tileGrantOf(c, pid){ const f = tileUnder(pid, c), g = f && TILE_KINDS[f.kind] && TILE_KINDS[f.kind].grant; return g && !(f.kind === 'camouflage' && c._camoSpent) ? g : null; }
@@ -6490,7 +6506,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // a floor's triggers for one moment (hook 'onEnterSlot' or 'onRoundStart') on the unit in the slot: the actions damage, poison, bleed;
   // TILES1-CORE (2026-12-13): + status {status} (tileStatus), wait (Wait +N), notTide (Tide units pass); a once tile's hit is 'hazardSprung'
   function floorTrigs(players, sideOf, pid, f, c, hook, stats, events){
-    if(!f || !c || !(c.hp > 0) || floorImmune(c, f)) return;
+    if(!f || !c || !(c.hp > 0) || floorImmune(c, f)) return false; let acted = false; // true: it did something to the unit (a one-time tile is spent)
     (f.triggers || (TILE_KINDS[f.kind] || {}).trigs || []).filter(t=> t.on === hook).forEach(t=>{ if(!(c.hp > 0) || (t.notTide && isTide(c))) return; const n = eqN(t.amount, f.n); if(!(n > 0)) return;
       const ev = {type:'floorTick', kind:f.kind, hook, side:sideOf(pid), pid, slot:c.slot, uid:c.uid, defId:c.defId, action:t.do};
       if(t.do === 'damage'){ ev.dmg = damageCardFlat(c, n, t.dmgType || 'physical'); ev.dmgType = t.dmgType || 'physical'; ev.mods = dnModsFor(c.uid); /* DN2 */ ensureStat(stats, sideOf(pid), c.defId).taken += ev.dmg; }
@@ -6499,10 +6515,11 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       else if(t.do === 'status'){ if(!tileStatus(c, t.status, n)) return; ev.status = t.status; ev.n = n; }
       else if(t.do === 'wait'){ c.wait = (c.wait || 0) + n; ev.wait = n; }
       else return;
-      if(recordEvents && events) events.push(f.once ? Object.assign({}, ev, {type:'hazardSprung', mods: dnModsFor(c.uid)}) : ev); }); // a once tile (a trap) springs: its own event (VIS5's pip and jolt), + type, mods (DN2)
+      acted = true; if(recordEvents && events) events.push(f.once && TILE_KINDS[f.kind].once ? Object.assign({}, ev, {type:'hazardSprung', mods: dnModsFor(c.uid)}) : ev); }); return acted; // a once tile (a trap) springs: its own event (VIS5's pip and jolt), + type, mods (DN2)
   }
   // a unit came onto a slot: pick up a lone piece, take the poison, slip on the ice (and then the slot it slid to counts as entered)
   function floorScan(players, sideOf, stats, events){
+    if(slotMode && players && players[1] && players[2]) tilesHeld(players, sideOf, events);
     let list = slotEntries(players, '_eqAt'), grants = false, died = false;
     for(let pass = 0; pass < EQ_DEF.iceChain && list.length; pass++){
       const next = [];
@@ -6513,8 +6530,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         c._camoSpent = false; // TILES1-CORE: a new slot, a new Camouflage
         if(!grants && [en.from, en.to].some(s=> Number.isInteger(s) && (TILE_KINDS[(floorAt(en.pid, s) || {}).kind] || {}).grant)) grants = true; // it came onto or left a tile that grants skills
         const f = floorAt(en.pid, en.to); if(!f) continue;
-        floorTrigs(players, sideOf, en.pid, f, c, 'onEnterSlot', stats, events); if(!(c.hp > 0)) died = true;
-        if(f.once && floors[en.pid + ':s' + en.to] === f) delete floors[en.pid + ':s' + en.to]; // TILES1-CORE: a trap is spent by the first unit that enters (any entry; was played or spawned only)
+        const acted = floorTrigs(players, sideOf, en.pid, f, c, 'onEnterSlot', stats, events); if(!(c.hp > 0)) died = true;
+        if(f.once && floors[en.pid + ':s' + en.to] === f){ if(TILE_KINDS[f.kind].once) delete floors[en.pid + ':s' + en.to]; /* TILES1-CORE: a trap is spent by the first unit that enters, whatever it did (its own event says so) */ else if(acted) endFloor(en.pid + ':s' + en.to, 'spent', sideOf, events); }
         if(f.kind === 'ice' && c.hp > 0 && !floorImmune(c, f) && !stuckFast(c, sideOf(en.pid), 'slide', events) && !c.cageOf){
           const live = new Set(allBoardCards(pl).filter(x=> x && x !== c && !x.gap && x.hp > 0).flatMap(unitSlots)); // + a Huge unit's tail (HUGE1)
           const free = d=> Math.abs(en.to + d) <= EQ_DEF.iceEdge && !live.has(en.to + d);
@@ -6535,13 +6552,13 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       allLive(pl).forEach(c=>{ if(c.equipment && !c.equipOn){ c.equipping = Math.max(0, (c.equipping || 0) - 1); if(!(c.equipping > 0)) eqApply(players, sideOf, pid, c, events); } }); });
     if(!slotMode) return;
     let hurt = false;
-    Object.keys(floors).forEach(k=>{ const f = floors[k], pid = Number(k.split(':')[0]), slot = Number(k.split(':s')[1]), pl = players[pid]; if(!pl) return;
-      if(windNow && (TILE_KINDS[f.kind] || {}).wind){ delete floors[k]; if(recordEvents && events) events.push({type:'floorEnd', kind:f.kind, side:sideOf(pid), pid, slot, why:'wind'}); return; } // TILES1-CORE: a strong wind blows the spores away
+    Object.keys(floors).forEach(k=>{ const f = floors[k], pid = Number(k.split(':')[0]), slot = Number(k.split(':s')[1]), pl = players[pid]; if(!f || !pl) return;
+      if(windNow && (TILE_KINDS[f.kind] || {}).wind) return endFloor(k, 'wind', sideOf, events); // TILES1-CORE: a strong wind blows the spores away
       const c = allLive(pl).find(x=> x.slot === slot);
-      if(c){ floorTrigs(players, sideOf, pid, f, c, 'onRoundStart', stats, events); hurt = hurt || !(c.hp > 0); }
+      if(c){ const acted = floorTrigs(players, sideOf, pid, f, c, 'onRoundStart', stats, events); hurt = hurt || !(c.hp > 0); if(acted && f.once) return endFloor(k, 'spent', sideOf, events); }
       if(f.rounds == null) return; // TILES1-CORE: a field's tile stays all fight (a once tile until it is sprung)
       f.rounds -= 1;
-      if(f.rounds <= 0){ delete floors[k]; if(recordEvents && events) events.push({type:'floorEnd', kind:f.kind, side:sideOf(pid), pid, slot, field: f.field || undefined /* TILES1-FIELDS20 */}); } });
+      if(f.rounds <= 0) endFloor(k, null, sideOf, events); });
     if(hurt) removeDeadCards(players, sideOf, {}, stats, events);
   }
   // where a hazard card may go: [{pid, slot}] over the board's columns (both sides; Rubble only the foe's empty legal-or-not slots)
@@ -9562,7 +9579,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         // Lay Tile {kind} N (TILES1-CORE, 2026-12-13; TILESPLAN1: every tile skill is this action under a keyword): t.kind (a TILE_KINDS kind or
         // alias), amount N; who 'enemy' (default: the enemy slot facing it) or 'self' / 'ally' (its own slot); sub 'subject' = under the unit the
         // trigger is about (On Hit: the unit hit); row 1-3 (the slot, then the one to its right, then the one to its left); empty: only an empty
-        // slot; rounds (default 3, TILES1-1's default; a once tile lasts until it is sprung).
+        // slot; rounds: 'once', N (default 3) or 'fight' (layTile).
         case 'layTile': {
           const subj = t.sub === 'subject' && trigSubject && Number.isInteger(trigSubject.slot) ? trigSubject : null;
           const tp = subj ? ownerPidOfCard(subj) : (t.who === 'self' || t.who === 'ally') ? playerId : otherId(playerId), s0 = subj ? subj.slot : boardCard && boardCard.slot;
