@@ -34,6 +34,9 @@ function walk(n){
   for(const k in n){ const v = n[k]; if(Array.isArray(v)) v.forEach(walk); else if(v && typeof v.type === 'string') walk(v); }
 }
 walk(ast);
+// What a start reads depends on the save: a hero, a fight left behind. So the loaders and migrations, and what they name, stay (9 kB sent).
+const named = n=>{ if(!n || typeof n.type !== 'string') return; if(n.type === 'Identifier' && declared.has(n.name)) keep.add(n.name); for(const k in n){ const v = n[k]; if(Array.isArray(v)) v.forEach(named); else if(v && typeof v.type === 'string') named(v); } };
+for(const n of ast.body) if(n.type === 'FunctionDeclaration' && /^(load|migrate)|Migrate/.test(n.id.name)) named(n);
 // the page's other scripts: a name they declare (a screen group's real function behind the app's stub) or change must not be declared again late
 for(const t of (otherFile ? JSON.parse(fs.readFileSync(otherFile, 'utf8')) : [])){ const a = parse(t); for(const n of a.body){ if(n.type === 'FunctionDeclaration') keep.add(n.id.name); if(n.type === 'VariableDeclaration') n.declarations.forEach(d=> hold(d.id)); } walk(a); }
 

@@ -60,7 +60,11 @@ const PATHS = {
   lived: {w: 390, init: DONE, go: async pg=>{ await open(pg);
     await ev(pg, "localStorage.setItem('bramblewood_hero_v1', JSON.stringify({people: 'legion', xp: 5000, alloc: {atk: 0, hp: 0, speed: 0}, picks: {}}))"); await pg.reload(); await wait(pg, 8000);
     for(const c of ["switchTab('codex')", "switchTab('deck')", "switchTab('shop')", "switchTab('play')", "startMatch('ai')", "matchState && skipTurn()"]){ await ev(pg, c); await wait(pg, 2500); }
-    await pg.reload(); pg.fresh(); await returning(pg); }},
+    await pg.reload(true); await returning(pg); }},
+  // the same, signed in, and then only the account left on the device: the cloud's copy comes down and is merged
+  signedLived: {w: 390, signed: true, go: async pg=>{ await open(pg);
+    for(const c of ["heroGainXp(1)", "switchTab('deck')", "switchTab('play')", "startMatch('ai')", "matchState && skipTurn()", "typeof cloudPushCurrencies === 'function' && cloudPushCurrencies()"]){ await ev(pg, c); await wait(pg, 2500); }
+    await ev(pg, "Object.keys(localStorage).filter(k=> k.startsWith('bramblewood')).forEach(k=> localStorage.removeItem(k))"); await pg.reload(true); await returning(pg); await wait(pg, 8000); }},
   'part-fight390': {w: 390, init: DONE, go: fight}, 'part-fight1366': {w: 1366, init: DONE, go: fight},
   'part-screens390': {w: 390, init: DONE, go: screens}, 'part-screens1366': {w: 1366, init: DONE, go: screens},
 };
@@ -79,11 +83,10 @@ const PATHS = {
     const take = async()=>{ const r = await cdp.send('Profiler.takePreciseCoverage'); for(const s of r.result){ const m = /\/assets\/js\/(app[fl]\d+)\.[0-9a-f]{10}\.js$/.exec(s.url.split('?')[0]); if(!m) continue; for(const f of s.functions) if(f.ranges[0].count > 0){ const n = names[m[1]][f.ranges[0].startOffset]; if(n) ran.add(n); } } };
     await cdp.send('Profiler.enable'); await cdp.send('Profiler.startPreciseCoverage', {callCount: false, detailed: false});
     const t0 = Date.now(), held = args.includes('--held'), how = held ? {waitUntil: 'domcontentloaded'} : {}, reads = [];
-    const reload = pg.reload.bind(pg); pg.reload = async()=>{ await take(); return reload(how); };
+    const reload = pg.reload.bind(pg); pg.reload = async fresh=>{ await take(); if(fresh){ ran.clear(); reads.length = 0; } return reload(how); };
     if(held){ await pg.route(/assets\/js\/(late-|appl)/, r=>{ if(r.request().resourceType() !== 'script') r.continue(); });
       pg.on('console', m=>{ if(m.text().startsWith('LATE ')) reads.push(m.text().slice(5).replace(/https?:\/\/[^/]+\/(assets\/js\/)?/g, '')); });
       await cx.addInitScript("let n = 0; setInterval(()=>{ const l = window.__bwLateSync || []; while(n < l.length) console.log('LATE ' + l[n++]); }, 100)"); }
-    pg.fresh = ()=>{ ran.clear(); reads.length = 0; };
     await pg.goto(st.url, how); await P.go(pg);
     if(!/^part-/.test(name)){ await wait(pg, Math.max(0, 90000 - (Date.now() - t0)));
       // the tab goes to the back, returns, and closes: what those handlers call is start code too
