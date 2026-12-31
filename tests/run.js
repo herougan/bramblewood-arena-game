@@ -244,7 +244,7 @@ const LOCK_WAIT = +process.env.BW_LOCK_WAIT || 3600;
 const TIMED = t => SOLO.has(t.file) || /perf|lag\d|startcost|stage|opt\d|animspeed|poll\d|loadcut|codexlag|rainfx|vfx1207/i.test(t.file);
 // 2026-12-24 (E2E-RPG): a long browser test that takes and gives back the lock per segment itself (each segment under locked.sh), so other packages' tests run between its segments
 const SELF_LOCK = new Set(['tests/e2e/rpg_flow_2026_12_24.py']);
-const isBrowser = t => { try { return isE2E(t) || /playwright|chromium/.test(fs.readFileSync(path.join(ROOT, t.file), 'utf8')); } catch (e) { return false; } };
+const isBrowser = t => { try { return isE2E(t) || /playwright|chromium|\.launch\(/ /* 2026-12-31: L.launch() of tools/audit/lib.js too: such a test stood still while a timing job ran, and its waits ran out */.test(fs.readFileSync(path.join(ROOT, t.file), 'utf8')); } catch (e) { return false; } };
 const lockHolder = () => { try { return fs.readFileSync(path.join(CACHE_DIR, '..', 'bramble-pipeline.lock'), 'utf8').trim(); } catch (e) { return '?'; } };
 // 2026-12-31: while a timing job (class ui, of any worktree) holds the browser line, this run's computing tests stand still: with them on the other core a fight's script time read 35 s, alone 17 s
 const COMPUTING = new Set(), LINE = path.join(CACHE_DIR, '..', 'bramble-pipeline.lock');

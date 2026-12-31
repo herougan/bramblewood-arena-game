@@ -21,6 +21,7 @@ function __bwLate(urls, fns, objs){
     try{ sessionStorage.setItem('bw_piece_retry', '1'); }catch(e){} // the note with its button, never a reload by itself (the page's load event cleared the once-only mark)
     bwPartMissing();
   }
+  const put = text=>{ const s = document.createElement('script'); s.textContent = text; document.head.appendChild(s); };
   function read(part, who){
     if(__bwLateIn[part]) return;
     if(leaving){ freeze(); throw new Error('not read while the page is closing: ' + part); } // a half answer must not be saved
@@ -28,12 +29,15 @@ function __bwLate(urls, fns, objs){
     window.__bwLateSync.push(part + (who ? ' ' + who : '') + ' ' + String(new Error().stack || '').split('\n').slice(3, 6).map(l=> l.trim()).join(' < '));
     let text = null;
     for(let i = 0; i < 2 && text === null; i++){ try{ const x = new XMLHttpRequest(); x.open('GET', urls[part] + (i ? '?r=' + Date.now() : ''), false); x.send(); if(x.status === 200) text = x.responseText; }catch(e){} }
-    if(text !== null){ const s = document.createElement('script'); s.textContent = text; document.head.appendChild(s); }
+    if(text !== null) put(text);
     if(!__bwLateIn[part]){ lost(); throw new Error('a piece of the game did not load: ' + part); }
   }
   // ahead of need, one after another, after the loading screen; a lost one is asked once more, then left for whoever needs it
   function ahead(part){
     if(__bwLateIn[part]) return Promise.resolve();
+    // OPT17: the constants cannot be declared twice (a synchronous read may come first), so their text is fetched and put in only if they are still missing
+    if(part === 'applc'){ const get = q=> fetch(urls[part] + q).then(r=> r.ok ? r.text() : Promise.reject(new Error('late part: ' + part)));
+      return pending[part] || (pending[part] = get('').catch(()=> new Promise(r=> setTimeout(r, 1000)).then(()=> get('?r=' + Date.now()))).then(t=>{ if(!__bwLateIn[part]) put(t); }).catch(e=>{ delete pending[part]; throw e; })); }
     return pending[part] || (pending[part] = new Promise((res, rej)=>{
       const get = q=>{ const s = document.createElement('script'); s.src = urls[part] + q; const bad = ()=>{ s.remove(); if(!q) setTimeout(()=> get('?r=' + Date.now()), 1000); else { delete pending[part]; rej(new Error('late part: ' + part)); } };
         s.onload = ()=> __bwLateIn[part] ? res() : bad(); s.onerror = bad; document.head.appendChild(s); };

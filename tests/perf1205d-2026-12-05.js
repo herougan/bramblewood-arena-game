@@ -21,7 +21,7 @@ ok(/Package PERF1205d/.test(rd('docs/CHANGELOG.md')) && /tests\/perf1205d-2026-1
 
 const html = process.env.INDEX_HTML ? rawRead.call(fs, process.env.INDEX_HTML, 'utf8') : rd('index.html');
 const srcs = [...html.matchAll(/<script(?: id="(bwEngineBlock|bwAppBlock)")? src="(assets\/js\/[a-z0-9-]+\.([0-9a-f]{10})\.js)" onerror="bwPartMissing\(this\)"><\/script>/g)];
-ok(srcs.filter(m=> m[1]).length === 2 && srcs.length > 20, 'index.html names the engine and the app as external scripts, in pieces'); // 2026-12-30 (OPT1)
+ok(srcs.filter(m=> m[1]).length === 2 && srcs.length > 12, 'index.html names the engine and the app as external scripts, in pieces'); // 2026-12-30 (OPT1); 12 since OPT5 B2: the others come after the start
 ok(Buffer.byteLength(html) < 3 * 1024 * 1024, `index.html is ${Math.round(Buffer.byteLength(html) / 1024)} KB (under 3072; it was 18,500)`);
 for(const m of srcs){
   const f = path.join(ROOT, m[2]); const exists = fs.existsSync(f); ok(exists, m[2] + ' exists'); if(!exists) continue;
