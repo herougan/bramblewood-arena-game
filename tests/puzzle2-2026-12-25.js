@@ -2,7 +2,7 @@
 // 2026-12-25 (package PUZZLE2): the puzzle screens (bramblewood-puzzle-ui.js, lazy group `puzzle`). Checks:
 //   1. build: the module stays in the app script, the registry's data and the screens are in grp-puzzle only; the app registers the synced save
 //   2. reward once (record twice pays once, the merge of two devices does not pay again); the Codex rows hold no answer, glint or unpaid card
-//   3. browser (390): cold boot fetches no group; Map 1's fight cleared -> 3 glints -> solved; Map 5's eggs -> Pigeon Peon once; Map 3's riddle
+//   3. browser (390): cold boot fetches no group; Map 1's fight cleared -> 3 glints -> solved; Map 5's eggs -> Fulmar Spitter once; Map 3's riddle
 //      (not there before the fight; wrong name, next clue, right name -> Abbey Goose); Codex Puzzles page without spoilers
 // The road's progress is written into the save (the fights themselves are not played). PZ_SHOTS=<dir>: pictures at 390 and 1366, light and dark.
 'use strict';
@@ -24,7 +24,7 @@ ok(/PROGRESS_MERGE_KEYS\[Z\.KEY\] = Z\.merge/.test(app), 'the save key rides the
   const other = PZ.parse(PZ.merge(JSON.stringify(PZ.newSave()), JSON.stringify(s)));
   ok(PZ.record(other, 'w1-mq-who', win, 3).reward === null, 'a second device that pulled the save does not pay again');
   const rows = PZ.codex(PZ.newSave(), ['mq:1-A-2']), text = JSON.stringify(rows);
-  ok(!/abbey-goose|hedgerow-shrew|pigeon-peon|"answer"|"glints"|"content"/.test(text), 'Codex rows carry no answer, glint or unpaid card');
+  ok(!/abbey-goose|hedgerow-shrew|fulmar-spitter|"answer"|"glints"|"content"/.test(text), 'Codex rows carry no answer, glint or unpaid card');
   ok(PZ.list().filter(p=> p.kind === 'look' || p.kind === 'who').length === 20, '20 puzzles of the two built kinds'); }
 
 const SHOTS = process.env.PZ_SHOTS;
@@ -82,14 +82,14 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     ok(/1\/3/.test(await pg.locator('.pz-chip').textContent()), tag + ': the find is kept between visits');
     await tap('.pz-glint:not(.is-found)', 'the second glint'); await tap('.pz-glint:not(.is-found)', 'the third glint'); await pg.waitForTimeout(800);
     ok(!!(await save(pg)).s['w1-mf-look'], tag + ': Map 1 Look closer solved'); await pg.locator('.way-scene .way-go').click(); // 2026-12-25 (MAPACT1): the finds are shown in the wayside scene
-    // Map 5: the eggs pay the Pigeon Peon
-    ok(!(await has(pg, 'pigeon-peon')), tag + ': no Pigeon Peon yet');
+    // Map 5: the eggs pay the Fulmar Spitter (2026-12-31, FOLD11: the Pigeon Peon is on the owner's Map 0 list now)
+    ok(!(await has(pg, 'fulmar-spitter')), tag + ': no Fulmar Spitter yet');
     await open(pg, ['mc:3-1']); await goMap(pg, 'mc'); await pg.waitForSelector('.pz-glint'); await pg.waitForTimeout(2000);
     for(let i = 0; i < 3; i++) await tap('.pz-glint:not(.is-found)', 'egg ' + i);
     await pg.locator('.way-scene .way-go').click(); // 2026-12-25 (MAPACT1): the finds first, then the card
     await pg.locator('.rr-stage').waitFor({timeout: 20000}).catch(()=>{}); await pg.waitForTimeout(1500); await shot('look-reward');
     await pg.mouse.click(5, 300); await pg.locator('.rr-stage').waitFor({state: 'detached'}); await pg.waitForTimeout(1000); // 2026-12-25 (BATCHFIX1): a slow runner's reveal was still up over the riddle stop
-    ok(await has(pg, 'pigeon-peon') && await copies(pg, 'pigeon-peon') === 1, tag + ': one Pigeon Peon');
+    ok(await has(pg, 'fulmar-spitter') && await copies(pg, 'fulmar-spitter') === 1, tag + ': one Fulmar Spitter');
     // Map 3: the riddle
     await open(pg, ['mq:1-A-2']); await goMap(pg, 'mq'); await pg.waitForSelector('.pz-stop'); await pg.waitForTimeout(2000);
     await shot('who-stop'); await tap('.pz-stop', 'the riddle stop'); await pg.waitForSelector('#pzScreen');
@@ -101,7 +101,7 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     await shot('who-clue3');
     await pg.locator('.pz-x').click(); await tap('.pz-stop', 'the riddle stop again');
     ok(await pg.locator('.pz-text').count() === 2, tag + ': reopening keeps the clues shown');
-    await pg.evaluate(()=>{ pendingDeckSwap = [{id: 'pigeon-peon', forced: true}]; window.__swapOffer(); }); await pg.waitForTimeout(300);
+    await pg.evaluate(()=>{ pendingDeckSwap = [{id: 'fulmar-spitter', forced: true}]; window.__swapOffer(); }); await pg.waitForTimeout(300);
     ok(await pg.evaluate(()=>{ const held = pendingDeckSwap.length === 1 && !document.getElementById('deckSwapOverlay'); pendingDeckSwap = []; return held; }), tag + ': a card swap offer waits while the riddle is open');
     await pg.evaluate(()=>{ ui51Back.push(); history.back(); }); await pg.waitForTimeout(500); // 2026-12-25 (MAPACT1)
     ok(await pg.evaluate(()=> !document.getElementById('pzScreen') && currentTab === 'play'), tag + ': the phone\'s Back closes the riddle and stays on the map'); await tap('.pz-stop', 'the riddle stop after Back'); await pg.waitForSelector('#pzScreen');
