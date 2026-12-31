@@ -1878,8 +1878,7 @@ M.hooks.boardRowsBuilt = function(bf, env){
 // Packs.
 let curPack = null;
 M.hooks.packShown = function(packEl, pack, o, env){
-  curPack = pack || null; if(!packEl || !env.fxAtLeast('low')) return;
-  M.packDress(packEl, pack);
+  curPack = pack || null; // 2026-12-31 (PACKART1): no seal, band or question marks over the painted wrapper (M.packDress stays in the Effects Lab)
 };
 M.hooks.packTorn = function(packEl, pack, o, env){ if(packEl && env.fxAtLeast('med')) M.packTear(packEl, pack || curPack); };
 M.hooks.packCardUp = function(card, r, d, env){

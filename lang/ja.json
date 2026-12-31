@@ -7536,5 +7536,8 @@
  "This page cannot keep your progress: it ends when you close the game.": "このページでは進行状況を保存できません。ゲームを閉じると消えます。",
  "You play as a guest. Your progress stays on this device.": "ゲストとしてプレイ中です。進行状況はこの端末に残ります。",
  "Online play is not part of this version.": "このバージョンにオンラインプレイはありません。",
- "That email and password do not match. Signed up with Google? Add a password on our website first (Profile).": "メールアドレスとパスワードが一致しません。Google で登録した場合は、先に公式サイトのプロフィールでパスワードを追加してください。"
+ "That email and password do not match. Signed up with Google? Add a password on our website first (Profile).": "メールアドレスとパスワードが一致しません。Google で登録した場合は、先に公式サイトのプロフィールでパスワードを追加してください。",
+ "What can be inside": "中に入っているかも",
+ "Chance for each card": "カード1枚ごとの確率",
+ "Turn it over": "裏返す"
 }
