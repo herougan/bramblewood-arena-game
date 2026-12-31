@@ -9483,6 +9483,7 @@ const EXP_OPT_ICON = {mutate:'🧬', transmute:'🔄', clone:'👯', splice:'�
 let expPick = {at: '', key: null, ids: []};;
 const expNeed = (run, o)=> o.id === 'train' ? Math.min(BramblewoodRogue.EX.TRAIN, Object.keys(run.army).length) : BramblewoodRogue.OPT[o.id] ? BramblewoodRogue.OPT[o.id].need : 0;;
 const expAnswer = (run, x, ids)=>{ const n = expNeed(run, x.o); return Object.assign({pick: run.pending.k === 'camp' ? x.key : Number(x.key)}, x.o.id === 'train' || n > 1 ? {cards: ids.slice()} : n ? {card: ids[0]} : {}); };;
+const expTileOf = (r, x, tag)=>{ const d = expIsV4(r) && getCardDefs()[expV4Id(x, r, tag)] || referenceBaseDefs()[x]; return d ? cardTileHTML(d, {inPlay: true}) : ''; };;
 let expTutOpen = null;; const expTutAsked = new Set();;
 let expLeaderSel = 0, expStartSel = [];;
 const EXP_TWIST_ICON = {sunlit: '☀️', moonlit: '🌙', highWater: '🌊', mendingGround: '💚', raptorRoost: '🦅', nettles: '🌿', bounty: '💰', plenty: '🎴', bargains: '🏷️', vanguard: '🃏'};;
@@ -9492,12 +9493,40 @@ const expMissionN = M=> M.n != null ? M.n : M.fight ? (M.fight.max != null ? M.f
 const expBossNode = p=>{ const m = p.foe && CONQUEST_MAPS.find(x=> x.id === p.foe.id); return (m && (m.nodes || []).find(x=> x.key === p.foe.node)) || null; };;
 const expBarHTML = (have, need)=> `<span class="ex4-bar" role="img" aria-label="${have}/${need}"><i style="width:${Math.min(100, Math.round(100 * have / Math.max(1, need)))}%"></i></span>`;;
 let expMapOpen = false, expTouch = false, expLastScr = '', expTell = null, expLegendT = 0;;
-const expCue = n=>{ try{ if(SoundKit[n]) SoundKit[n](); }catch(e){} };;
+const expCue = (n, ...a)=>{ try{ if(SoundKit[n]) SoundKit[n](...a); }catch(e){} };;
 const EXP_CUES = {way: 'mapOpen', shop: 'merchantBell', act: 'nodeUnlock', camp: 'fireIgnite', boss: 'bossSting', won: 'achievement', end: 'nightSwell'};;
 const expPortrait = k=>{ const d = referenceBaseDefs()[k]; return d && d.art ? `url('${d.art}')` : 'none'; };;
 const expStopPic = k=> ({lab: expSceneUrl('lab'), altar: expSceneUrl('altar'), temple: expSceneUrl('temple')})[k] || expPortrait(EXP_HOST[k]);;
 try{ addEventListener('keydown', e=>{ if(e.key !== 'Shift' || e.repeat || !document.querySelector('.ex8-legend')) return; clearTimeout(expLegendT); expLegendT = setTimeout(()=> expLegend(true), 180); });
   addEventListener('keyup', e=>{ if(e.key === 'Shift'){ clearTimeout(expLegendT); expLegend(false); } }); }catch(e){};
+const EXP_FX = {
+  lab: {still: 'exLift', at: [[.2, 'exDip'], [.36, 'exBrew'], [.6, 'exLift']], p: [['#d8ffc4', .2, 8, 'splash'], ['#d8ffc4', .32, 7, 'rise'], ['#9af0a0', .62, 9, 'splash']]},
+  forge: {still: 'forgeStrike', at: [[.2, 'forgeHit', 0, false], [.38, 'forgeHit', 1, false], [.56, 'forgeHit', 2, true]], p: [['#ffd36a', .2, 7, 'spark'], ['#ffb347', .38, 8, 'spark'], ['#fff0b0', .56, 13, 'spark']]},
+  altar: {still: 'exLight', at: [[.04, 'exRise'], [.56, 'exLight']], gone: [.3, 'exBurn'], p: [['#fff3c4', .56, 12, 'fall']], ash: ['#ff9a3c', .28, 14, 'rise']},
+  camp: {still: 'exFlare', at: [[.3, 'exFlare']], by: {rest: [.52, 'moonHowl'], cook: [.5, 'bubble'], drill: [.62, 'exDrum'], tales: [.5, 'pageTurn']}, p: [['#ffcf5a', .3, 14, 'rise'], ['#ff8a3c', .42, 8, 'rise']]},
+  temple: {still: 'exWave', at: [[.1, 'exWave'], [.58, 'exSeat']], p: [['#d9f0e4', .58, 12, 'splash']]}};;
+(()=>{ const P = typeof SoundKit !== 'undefined' && SoundKit.prim; if(!P) return; const {tone, fnoise, sweep} = P;
+  Object.entries({
+    exDip(){ fnoise(.16, .09, {type: 'lowpass', freq: 1400, freqEnd: 300, attack: .004}); sweep(420, 130, .16, 'sine', .08); },
+    exBrew(){ [0, .07, .13, .2, .25].forEach((d, i)=> sweep(260 + i * 60, 520 + i * 90, .06, 'sine', .045, d)); },
+    exLift(){ sweep(240, 880, .16, 'sine', .06); fnoise(.14, .05, {type: 'bandpass', freq: 1800, freqEnd: 3400, q: 1, attack: .01, delay: .05}); [1319, 1976].forEach((f, i)=> tone(f, .22, 'sine', .03, .12 + i * .06)); },
+    exRise(){ [220, 330, 440].forEach((f, i)=> sweep(f, f * 1.12, .5, 'sine', .022, i * .05)); fnoise(.45, .015, {type: 'bandpass', freq: 900, freqEnd: 2600, q: 1.4, attack: .3}); },
+    exBurn(){ fnoise(.4, .06, {type: 'bandpass', freq: 900, freqEnd: 3200, q: .8, attack: .05, crackle: .12}); sweep(180, 70, .36, 'triangle', .04); },
+    exLight(){ [[784, 0], [988, .04], [1319, .08], [1568, .14]].forEach(([f, d])=> tone(f, .36, 'sine', .03, d)); tone(196, .3, 'triangle', .035); },
+    exFlare(){ fnoise(.34, .1, {type: 'lowpass', freq: 500, freqEnd: 2200, attack: .09, crackle: .05}); sweep(90, 160, .26, 'triangle', .05); [.14, .22, .31].forEach(d=> fnoise(.02, .06, {type: 'highpass', freq: 2600, attack: .001, delay: d})); },
+    exDrum(){ [0, .1, .2].forEach((d, i)=>{ sweep(150 - i * 6, 80, .1, 'sine', .09, d); fnoise(.03, .04, {type: 'lowpass', freq: 900, attack: .001, delay: d}); }); },
+    exWave(){ [0, .13, .26].forEach((d, i)=>{ sweep(98 + i * 24, 70 + i * 18, .16, 'triangle', .07, d); tone(392 * [1, 1.25, 1.5][i], .24, 'sine', .028, d + .02); }); },
+    exSeat(){ sweep(130, 58, .18, 'sine', .1); fnoise(.07, .07, {type: 'lowpass', freq: 700, attack: .002}); tone(1176, .3, 'sine', .025, .06); },
+    exTill(){ [0, .06, .12].forEach((d, i)=> tone(2300 + i * 260, .05, 'triangle', .035, d)); sweep(190, 80, .09, 'sine', .09, .2); fnoise(.05, .08, {type: 'lowpass', freq: 1200, attack: .001, delay: .2}); },
+    exSnip(){ [0, .09].forEach(d=>{ fnoise(.03, .06, {type: 'highpass', freq: 4200, attack: .001, delay: d}); tone(2900, .03, 'square', .012, d); }); fnoise(.12, .03, {type: 'bandpass', freq: 1500, freqEnd: 700, attack: .02, delay: .14}); },
+    exStep(){ sweep(74, 38, .2, 'sine', .16); fnoise(.12, .08, {type: 'lowpass', freq: 320, freqEnd: 120, attack: .003, crackle: .04}); },
+    exTally(i){ tone(523 * Math.pow(2, (i | 0) / 12), .07, 'triangle', .035); },
+    exStamp(){ sweep(220, 60, .14, 'sine', .14); fnoise(.06, .11, {type: 'lowpass', freq: 1600, freqEnd: 400, attack: .001}); fnoise(.16, .03, {type: 'bandpass', freq: 2400, attack: .02, delay: .05}); },
+  }).forEach(([n, f])=>{ SoundKit[n] = f; }); })();;
+const expProp = (c, cls)=> `<i class="ex9-prop ${cls || ''}" style="--c:${c * 10}%"></i>`;;
+const expIdle = k=> `<span class="ex9-idle ${k}" aria-hidden="true">${k === 'camp' ? [1, 2, 3].map(c=> expProp(c, 'f' + c)).join('') : k === 'shop' ? expProp(5) : '<b></b><b></b><b></b>'}</span>`;;
+const expRnd = (lo, hi)=> Math.round(lo + Math.random() * (hi - lo));;
+let expSceneEnd = null;; const expPlayed = {};;
 ;;
 ;;
 ;

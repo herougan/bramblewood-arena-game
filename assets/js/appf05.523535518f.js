@@ -2565,3 +2565,8 @@ function expFxLines(fx){
     Object.keys(m.add || {}).forEach(k=> out.push(TX('ui.ex-fx-army-k', {who, skill: expSkillText(k, m.add[k])}))); }
   return out;
 }
+function expV4Id(id, side, tag){ const base = referenceBaseDefs(); if(matchState || !base[id]) return id; const tmp = {};
+  expeditionArmyDeck(Object.assign(expV4Side(side || {}, 1), {army: {[id]: 1}, levels: {[id]: EXP_LEVEL}}), base, tmp);
+  const d = Object.values(tmp)[0]; if(!d) return id; const xid = d.id + (tag || '~ex'), o = Object.assign({}, d, {id: xid});
+  if(JSON.stringify(matchDefsOverlay[xid]) !== JSON.stringify(o)){ matchDefsOverlay[xid] = o; invalidateCardDefs(true); }
+  return xid; }

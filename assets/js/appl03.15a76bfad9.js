@@ -10002,7 +10002,7 @@ function rankWaitOnce(kind){
 }
 function expWhoText(f){ return TX('ui.ex-who-' + (/^skill:/.test(f) ? f.slice(6) : f)); }
 function expLegend(on){ const m = document.querySelector('.ex8-map, .ex-board'); if(m) m.classList.toggle('show', on == null ? !m.classList.contains('show') : on); }
-function expeditionBack(){ const body = document.getElementById('playSubBody'); if(!body) return false;
+function expeditionBack(){ const body = document.getElementById('playSubBody'); if(!body) return false; if(expSceneEnd) return expSceneEnd(), true;
   if(expView === 'front'){ homeGo('home'); return true; }
   if(expView === 'play' && expMapOpen && (((expeditionLoad().run || {}).pending) || {}).k === 'shop') expMapOpen = false; else { expView = expView === 'card' ? 'profile' : 'front'; expSelect = null; expArmyOpen = false; }
   renderExpeditionSubTab(body); return true; }
