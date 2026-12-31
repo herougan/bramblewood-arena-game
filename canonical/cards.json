@@ -55796,7 +55796,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 1,
-    "health": 6,
+    "health": 9,
     "rarity": "uncommon",
     "species": [
       "Echinoderm"
@@ -55823,7 +55823,7 @@
         "thorns": 1
       }
     },
-    "creatorNote": "2026-12-05 (SKDIST3): new card (owner 12-05 01:43 \"You design all. But the 3 new cards are in general - may not necessarily be assigned now.\"): unplaced, on no map list, pack or reward; Tripneustes, the collector urchin that holds rocks and shells over itself with its tube feet. Armor is the hat, Thorns the spines under it, Tide as in its pool. 2026-12-03 (LVLFILL1, owner 15:18: \"Ill define lvl 1 and 10 when designing, you fill the gaps\"): Levels 2-9 filled from its Level 1 (1/5) and Level 10 (2/7) forms: L1 1/5 61%, L2 1/5 76%, L3 1/5 73%, L4 1/6 83%, L5 1/6 80%, L6 2/6 92%, L7 2/6 97%, L8 2/7 99%, L9 2/7 96%, L10 2/7 98%. 2026-12-06 (BIOME2-C): placed on Pebble Beach (3) 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): undefined 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 65% L3 77% L10 101%! -> L1 65% L3 77% L10 97%; 1/6 -> 1/6; levelBonus 4:0/1 6:1/0 7:0/0 8:0/1 10:0/0 -> 4:0/0 6:1/0 7:0/0 8:0/1 10:0/0 (skills and their levels kept). 2026-12-31 (FOLD11): Pebble Beach's list -> Coral Current's.",
+    "creatorNote": "2026-12-05 (SKDIST3): new card (owner 12-05 01:43 \"You design all. But the 3 new cards are in general - may not necessarily be assigned now.\"): unplaced, on no map list, pack or reward; Tripneustes, the collector urchin that holds rocks and shells over itself with its tube feet. Armor is the hat, Thorns the spines under it, Tide as in its pool. 2026-12-03 (LVLFILL1, owner 15:18: \"Ill define lvl 1 and 10 when designing, you fill the gaps\"): Levels 2-9 filled from its Level 1 (1/5) and Level 10 (2/7) forms: L1 1/5 61%, L2 1/5 76%, L3 1/5 73%, L4 1/6 83%, L5 1/6 80%, L6 2/6 92%, L7 2/6 97%, L8 2/7 99%, L9 2/7 96%, L10 2/7 98%. 2026-12-06 (BIOME2-C): placed on Pebble Beach (3) 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): undefined 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 65% L3 77% L10 101%! -> L1 65% L3 77% L10 97%; 1/6 -> 1/6; levelBonus 4:0/1 6:1/0 7:0/0 8:0/1 10:0/0 -> 4:0/0 6:1/0 7:0/0 8:0/1 10:0/0 (skills and their levels kept). 2026-12-31 (FOLD11): Pebble Beach's list -> Coral Current's. 2026-12-31 (FOLD11): 1/6 -> 1/9 (Map 15's budget; 95% of N at Level 7).",
     "levelBonus": {
       "4": {
         "skills": {
