@@ -4228,6 +4228,20 @@
    "updated": "2027-01-01T01:21:44",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "OPT21",
+   "kind": "package",
+   "branch": "opt21-m",
+   "worktree": "/home/claude/wt-opt21-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T01:53:13",
+   "updated": "2027-01-01T01:53:13",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
