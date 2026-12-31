@@ -5665,6 +5665,7 @@ const LEGACY_LEVEL_GAIN = [[0, 1], [0.10, 3], [0.20, 6], [0.30, 9], [0.35, 10], 
 const REF_PREPARED_SIGHT = {max: 2, cards: ['star-nosed-mole', 'cave-olm']};;
 const BW_GROUP_URLS = __BW_URLS.group, BW_GROUP_PENDING = {};;
 let bwAdminGroupP = null;;
+let bwFxP = null;;
 openCardEditor = bwGate(['skill-costs', 'card-notes'], openCardEditor);; renderEditor = bwGate(['skill-costs'], renderEditor);; renderStatBudget = bwGate(['skill-costs'], renderStatBudget);;
 renderAdmin = bwGate(['ref-decks'], renderAdmin);; startProFight = bwGate(['ref-decks', 'pro-fights'], startProFight);; pl2ProPreview = bwGate(['ref-decks', 'pro-fights'], pl2ProPreview);;
 const resumeAbandonedMatchRaw = resumeAbandonedMatchNow;;
@@ -9282,7 +9283,7 @@ setTimeout(function runLoader(){
   const fill = document.getElementById('bwLoaderFill'), stepEl = document.getElementById('bwLoaderStep');
   let pct = 0, shadersDone = false, closed = false;
   const add = (n, label)=>{ pct = Math.min(100, pct + n); if(fill) fill.style.width = pct.toFixed(0) + '%'; el.setAttribute('aria-valuenow', String(Math.round(pct))); if(label && stepEl) stepEl.textContent = label; maybeClose(); };
-  const close = ()=>{ if(closed) return; closed = true; if(fill) fill.style.width = '100%'; el.classList.add('is-done'); setTimeout(()=> el.remove(), 500); try{ window.SplashStage && SplashStage.play(); }catch(e){} };
+  const close = ()=>{ if(closed) return; closed = true; if(fill) fill.style.width = '100%'; el.classList.add('is-done'); setTimeout(()=> el.remove(), 500); setTimeout(bwFx, 300); try{ window.SplashStage && SplashStage.play(); }catch(e){} };
   let warm = false; try{ warm = localStorage.getItem('bw_loader_warm_v1') === '1'; }catch(e){}
   function maybeClose(){ if(warm || (shadersDone && pct >= 50)) setTimeout(close, Math.max(0, 900 - performance.now())); }
   if(warm) maybeClose();
