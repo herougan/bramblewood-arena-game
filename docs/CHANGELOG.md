@@ -1,5 +1,5 @@
 ## 2026-12-31 Package SOUNDW1: sounds are worked out beside the page (owner 12-30 23:58)
-- **Players:** the first time a sound played, its waveform was computed inside the tap or the hit it belonged to (118 to 328 ms of a tap on a weak phone). A worker does it now; the call takes under 1 ms. MEASURED
+- **Players:** the first time a sound played, its waveform was computed inside the tap or the hit it belonged to (118 to 328 ms of a tap on a weak phone). A worker does it now; the call takes under 1 ms. Four turns of a fight on Map 20 (4x slower, sound on, two runs each): time over 50 ms a task 3,370 to 2,855 ms, no baking left on the page (about 410 ms before).
 - **How:** `SoundKit.bake` in arena_app.js: cues, the small reverb, the ambience's bed, the music's hall and noise. A cue plays when its samples come, at its place in time; stopped before that, it stays silent. Without workers everything is computed at once, as before.
 - **Found by** `tools/perf/taps.js` (new): taps one of every button on every screen and reads how long the picture takes (`--why` names the functions).
 - **Refers to:** (a) Marvel Snap: a hit never drops a frame · (b) INP: under 200 ms from the finger to the picture.
