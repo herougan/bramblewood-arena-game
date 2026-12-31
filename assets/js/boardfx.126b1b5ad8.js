@@ -2695,14 +2695,14 @@ function vrDust(ground, half, k, o, s){
   for(let i = 0; i < 6; i++){ const a = new Array(W*H).fill(0), p = (x, y, c)=>{ x = Math.round(x) + reach; y = Math.round(y) + up; if(x >= 0 && y >= 0 && x < W && y < H) a[y*W + x] = c; }, t = i + 1;
     if(i < 5) cr.forEach(({t: g, L}, n)=>{ for(let r = 0; r < Math.min(L, L*(i + 1)/2); r += .5){ if(i === 4 && Math.round(r) % 3) continue; const j = (Math.floor(r/2.2) + n) % 2 ? .8 : -.8, x = Math.cos(g)*r*1.5 + j, y = Math.sin(g)*r*.45 + 1; p(x, y, '#2a180c'); p(x, y + 1, C[2]); } });
     cl.forEach(b=>{ const r = [2.2, 3.1, 3, 2.3, 1.5, .7][i]*k*b.r, X = b.d*(b.x + b.v*t*(1 - t*.06)), Y = -b.y - t*.45*k; for(let y = -r - 1; y <= r + 1; y++) for(let x = -r - 1; x <= r + 1; x++){ const d = Math.hypot(x, y*1.15); if(d <= r + .9 && Y + y < 2.5*k) p(X + x, Y + y, d > r ? C[3] : y < -r*.25 ? C[0] : y < r*.45 ? C[1] : C[2]); } });
-    if(o.glint && i < 5) [-1, 1].forEach(d=> [[0, 0], [.55, .6]].forEach(([lag, low])=>{ const u = t - lag*2; if(u <= 0) return; const r = [1, 2, 2, 1, 0][Math.min(4, Math.floor(u))], X = d*(half - 1 + u*1.7), Y = -o.h*(1 - low*.55) - u*1.2; for(let y = -r; y <= r; y++) for(let x = -r; x <= r; x++) if(!x || !y) p(X + x, Y + y, x || y ? '#ffcf4a' : '#fffbe0'); }));
+    if(o.glint && i < 4) [-1, 1].forEach(d=> [[1, .55], [.45, 1]].forEach(([vx, vy])=>{ const a0 = [0, 1.5, 4, 6.5][i], a1 = [2.5, 5.5, 7.5, 8][i]; for(let r = a0; r <= a1; r += .5) p(d*(half + vx*r), -o.h - vy*r*.8, r > a1 - 1.6 ? '#ffb52e' : '#fff0a8'); }));
     f.push(a); }
   return {W, H, ax: reach + .5, ay: up + .5, f}; }
 const VR_LAND = [.55, .85, 1.25, 1.8], VR_FALL_MS = [40, 50, 55, 60, 60, 70];
 M.land = function(el, o){ o = o || {}; const w = Math.max(0, Math.min(3, o.w | 0)), low = o.level === 'low', glint = !low, f = vrFilm(['land', o.ground, w, glint, vrN % 2].join(), ()=> vrDust(o.ground, 12, VR_LAND[w], {crack: w > 1, glint, h: 29}, vrN % 2)), sp = speedOf(o); vrN++;
   vrRun(el, f, 4, '50%', '97%', (low ? VR_FALL_MS.slice(0, 3) : VR_FALL_MS).map(t=> t/sp)); return 1; };
 M.fell = function(el, o){ o = o || {}; const r = tileOf(el).getBoundingClientRect(), low = o.level === 'low', px = Math.max(.75, r.width/24), sp = speedOf(o); if(!r.width) return 0;
-  vrRun(document.body, vrFilm(['fell', o.ground].join(), ()=> vrDust(o.ground, 11, .9, {}, 1)), px, (r.left + r.width/2).toFixed(1) + 'px', (r.bottom - 3).toFixed(1) + 'px', (low ? VR_FALL_MS.slice(0, 3) : VR_FALL_MS).map(t=> t/sp)); return 1; };
+  vrRun(document.body, vrFilm(['fell', o.ground].join(), ()=> vrDust(o.ground, 7, .9, {}, 1)), px, (r.left + r.width/2).toFixed(1) + 'px', (r.bottom - 3).toFixed(1) + 'px', (low ? VR_FALL_MS.slice(0, 3) : VR_FALL_MS).map(t=> t/sp)); return 1; };
 function vrCracks(W, H, s){ const f = []; let q = s*7919 + 11; const rn = ()=> (q = (q*1103515245 + 12345) & 0x7fffffff)/0x7fffffff, x0 = W*.52, y0 = H*.36, pts = [];
   const run = (x, y, t, L, g)=>{ for(let r = 0; r < L; r++){ if(rn() < .3) t += (rn() - .5)*1.5; x += Math.cos(t); y += Math.sin(t); pts.push([Math.round(x), Math.round(y), g + r]); if(L > 9 && rn() < .13) run(x, y, t + (rn() < .5 ? -.9 : .9), L*.45, g + r); } };
   for(let i = 0; i < 6; i++) run(x0, y0, i*Math.PI/3 + rn()*.7, W*(.5 + rn()*.35), 0);

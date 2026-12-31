@@ -1599,6 +1599,7 @@ function skills2Vfx(ev){
       if(el) floatGlyphs(el, el, ['🔥', '🔥'], {size:20, rise:26, rise2:44, ms:700}); }, at); return; }
 }
 function en2PatchInFlight(){ try{ if(window.SkillFX && SkillFX.boomerangInFlight && !SkillFX.__en2){ const inF = SkillFX.boomerangInFlight; SkillFX.boomerangInFlight = key=> (key != null && (EN2_BOOM_FLIGHTS[String(key)] || 0) > Date.now()) || inF(key); SkillFX.__en2 = true; } }catch(e){} }
+function vrShakeFree(s, ms){ const now = performance.now(); if(now < cd1KickAt.t && s <= cd1KickAt.s) return false; cd1KickAt.t = now + ms; cd1KickAt.s = s; return true; }
 function matchLogPanelHTML(){
   const list = loadRecentOpponents(), defs = getCardDefs();
   const tab = matchLogTab || (list.length ? matchLogKind(list[0]) : 'pvp');

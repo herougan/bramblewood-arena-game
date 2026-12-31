@@ -1247,18 +1247,18 @@ if(typeof W.fxStyle !== 'function') W.fxStyle = ()=> 'classic';
 const ready = ()=>{ if(typeof cd1Slam !== 'function' || typeof cd1Finale !== 'function'){ console.error('[FXLAB] cd1: cd1Slam / cd1Finale are missing (fx-src-extra.txt)'); return false; } return true; };
 const lv = l=>{ try{ localStorage.setItem('bramblewood_fx_level', l); if(typeof applyFxLevel === 'function') applyFxLevel(); }catch(e){} };
 const keep = (fn, l, ms, ctx)=>{ let was = null; try{ was = localStorage.getItem('bramblewood_fx_level'); }catch(e){} lv(l); fn(ctx); return ctx.wait(ms).then(()=>{ if(was != null) lv(was); }); };
-const blow = (ctx, dmg, kill)=>{ const el = ctx.board.foe[1]; LabGame.match(ctx); cd1Slam({type:'hit', dmg}, el, kill);
+const blow = (ctx, dmg, kill)=>{ const el = ctx.board.foe[1]; LabGame.match(ctx); vrBlow({type:'hit', dmg}, el, kill); cd1Slam({type:'hit', dmg}, el, kill);
   if(typeof floatText === 'function') floatText(el, String(dmg), '', {fit:true, noIcon:true, heavy: dmg >= 8, slam: kill ? 'kill' : 1});
   try{ SoundKit.hitAt(dmg, dmg >= 8); }catch(e){} };
 const entry = (id, name, trig, fn, ms, low)=> R({id:'fun-cd1-' + id, name, area:'combat-attack', trigger:trig, stage:'board', inGameHook:'renderVfxForEvent: the hit\'s impact (cd1Slam / cd1Finale)', variants:[
   {key:'CD1', label:'CD1 · High', play:ctx=>{ if(!ready()) return; return keep(fn, 'high', ms, ctx); }},
   {key:'CD1M', label:'CD1 · Medium: the kick at 60%', play:ctx=>{ if(!ready()) return; return keep(fn, 'med', ms, ctx); }},
   {key:'CD1L', label:'CD1 · Low: ' + low, play:ctx=>{ if(!ready()) return; return keep(fn, 'low', ms, ctx); }}]});
-entry('slam', 'Big blow (6+): it lands with weight', 'a unit hit of 6+ damage: a 60-90 ms hit-stop, a white impact frame on the target, the field kicks toward the blow, the number slams in',
+entry('slam', 'Big blow (6+): it lands with weight', 'a unit hit of 6+ damage: a stop as long as it is strong (80-165 ms), the blow\'s colour on its art, the contact\'s star, the field kicks against the blow, the number slams in',
   ctx=> blow(ctx, 9, false), 900, 'the hit-stop and the bigger number only; reduced motion, Minimal or above 1x: no hit-stop');
 entry('kill', 'A kill: the biggest slam', 'a blow that kills (any size): a longer hit-stop (+15 ms), a brighter frame, a stronger kick, the biggest number',
   ctx=> blow(ctx, 3, true), 900, 'the hit-stop and the bigger number only');
-entry('finale', 'The felling blow: slow motion before Victory', 'the castle hit that fells a bramble and ends the fight: a 90 ms freeze, 600 ms at half speed, a vignette, letterbox bars, a push-in, the finalBlow cue; the end sign waits for it',
+entry('finale', 'The felling blow: slow motion before Victory', 'the castle hit that fells a bramble and ends the fight: a 240 ms freeze, 450 ms at half speed, a vignette, a letterbox bar on the far side, a push-in, the finalBlow cue; the end sign waits for it',
   ctx=>{ LabGame.match(ctx, {round:7, players:{1:{hand:[], hq:{hp:20}}, 2:{hand:[], hq:{hp:0}}}, displayHqHp:{A:20, B:5}, displayHqShield:{A:0, B:0}}); cd1Finale({type:'hitHQ', targetSide:'B', dmg:6});
     const c = ctx.board.castleFoe; if(c && typeof floatText === 'function') floatText(c, '6', 'hq-big', {noIcon:true}); }, 1500, 'the slow motion only (no vignette, bars or push-in)');
 const BOSSES = [['25', 'The Reef Tyrant', '👑', 'reef'], ['30', 'The Tar Monarch', '👑', 'swamp'], ['35', 'The Cenote Warden', '👑', 'forest'], ['40', 'The Ancient Sloth Titan', '🦥', 'volcano']];
@@ -3329,18 +3329,13 @@ LOOKS.forEach(([id, name, what])=> R({id:'fun-vfx1207-' + id, name, area:'field'
   {key:'V7M', label:'VFX1207 · Medium: about 60% of the sprites', play:ctx=>{ if(!ready()) return; vfx7Burst(id, box(ctx), {level:'med', salt:3}); return ctx.wait(3600); }},
   {key:'V7L', label:'VFX1207 · Low / reduced motion: nothing is drawn (the field\'s rule is in its pill and the log)', play:ctx=> ctx.wait(600)}]}));
 const hit = (id, name, trig, fn, ms)=> R({id:'fun-vfx1207-' + id, name, area:'combat-attack', trigger:trig, stage:'board', inGameHook:'renderVfxForEvent: ' + trig, variants:[
-  {key:'V7', label:'VFX1207 · High', play:ctx=>{ if(typeof vfx7Hit !== 'function') return; return keep(fn, 'high', ms, ctx); }},
-  {key:'V7M', label:'VFX1207 · Medium: rings only', play:ctx=>{ if(typeof vfx7Hit !== 'function') return; return keep(fn, 'med', ms, ctx); }},
+  {key:'V7', label:'VFX1207 · High', play:ctx=>{ if(typeof vfx7Land !== 'function') return; return keep(fn, 'high', ms, ctx); }},
+  {key:'V7M', label:'VFX1207 · Medium: rings only', play:ctx=>{ if(typeof vfx7Land !== 'function') return; return keep(fn, 'med', ms, ctx); }},
   {key:'V7L', label:'VFX1207 · Low / reduced motion: nothing extra (the number, flash and sound stay)', play:ctx=> ctx.wait(500)}]});
 const lv = l=>{ try{ localStorage.setItem('bramblewood_fx_level', l); if(typeof applyFxLevel === 'function') applyFxLevel(); }catch(e){} };
 const keep = (fn, l, ms, ctx)=>{ let was = null; try{ was = localStorage.getItem('bramblewood_fx_level'); }catch(e){} fn(ctx, l); return ctx.wait(ms).then(()=>{ if(was != null) lv(was); }); };
-hit('hit-medium', 'Hit size: a 4-7 damage blow', 'a hit of 4-7 damage: one ring on the target', (ctx, l)=>{ lv(l); vfx7Hit(ctx.board.foe[1], 5, {type:'physical'}); }, 700);
-hit('hit-heavy', 'Hit size: a heavy blow (8+)', 'a hit of 8+ damage: a bigger ring and a ray burst (High)', (ctx, l)=>{ lv(l); vfx7Hit(ctx.board.foe[1], 10, {type:'fire'}); }, 700);
-hit('hit-crit', 'Hit size: a critical blow', 'a crit: gold double ring and two ray bursts (High)', (ctx, l)=>{ lv(l); vfx7Hit(ctx.board.foe[1], 12, {type:'physical', crit:true}); }, 800);
-hit('hit-castle', 'Hit size: a castle blow', 'a hit on a castle: ring and ray burst on its tile', (ctx, l)=>{ lv(l); vfx7Hit(ctx.board.castleFoe, 6, {type:'physical', hq:true}); }, 700);
 hit('land', 'Card landing: dust under the card', 'a card lands on the board (playLandingImpact)', (ctx, l)=>{ lv(l); vfx7Land(ctx.board.mine[1], 20); }, 800);
 hit('feeble', 'Feeble: the attacker\'s soft sag', 'a Feeble unit\'s blow lands at half (hit mods include feeble)', (ctx, l)=>{ lv(l); vfx7Feeble(ctx.board.mine[1]); }, 900);
-hit('death', 'Death: ground ring and rising motes', 'a unit dies (deathVfx)', (ctx, l)=>{ lv(l); vfx7Death(ctx.board.foe[1]); }, 1000);
 })();
 })(); }catch(e){ (window.BWREEL_BAD=window.BWREEL_BAD||[]).push("vfx1207.js"+": "+e.message); }
 try{ (function(){
@@ -3725,6 +3720,26 @@ four('fun-vfxh-broodkeeper', 'Broodmother: silk', 'a unit an ability made (a bro
   (ctx, o)=> V().broodTend(mine(ctx, 0), mine(ctx, 2), o), ctx=> [pipOr(mine(ctx, 0), '[data-sk="broodkeeper"]')], '#f2f2ff');
 })();
 })(); }catch(e){ (window.BWREEL_BAD=window.BWREEL_BAD||[]).push("vfxh.js"+": "+e.message); }
+try{ (function(){
+(function(){
+const R = FXLAB.register, V = ()=> window.FX.V, foe = (ctx, i)=> ctx.board.foe[i == null ? 1 : i], mine = (ctx, i)=> ctx.board.mine[i == null ? 1 : i], after = (ctx, ms)=> ctx.wait(ms || 700);
+const num = (el, d)=>{ if(typeof floatText === 'function') floatText(el, String(d), '', {fit:true, noIcon:true, heavy: d >= 8}); };
+const blow = (ctx, d, type, o)=>{ const el = foe(ctx); V().contact(el, Object.assign({dmg:d, type, up:true, stop:80, level:'high'}, o || {})); num(el, d); try{ SoundKit.hitAt(d, d >= 8); }catch(e){} return after(ctx); };
+const KINDS = [['physical', 'a star'], ['heat', 'flames that rise'], ['cold', 'a snow star'], ['shock', 'zigzag bolts'], ['bleed', 'two gashes'], ['poison', 'bubbles that rise'], ['acid', 'drips that fall'], ['decay', 'brown blots that fall'], ['water', 'a splash'], ['magic', 'a turned star']];
+R({id:'fun-vfxrun1-kind', name:'Contact: one shape for each kind of damage', area:'combat-attack', trigger:'any blow on a unit', stage:'board', inGameHook:'renderVfxForEvent: the impact (vrBlow -> FX.V.contact)',
+  variants: KINDS.map(([k, what])=> ({key:'VR' + k.slice(0, 3).toUpperCase(), label:k + ': ' + what, play:ctx=> blow(ctx, 5, k)})).concat([{key:'VRARM', label:'blocked: a steel star', play:ctx=> blow(ctx, 0, 'physical', {blocked:true})}])});
+R({id:'fun-vfxrun1-size', name:'Contact: the size is the damage', area:'combat-attack', trigger:'any blow on a unit', stage:'board', inGameHook:'vrBlow; the stop is cd1StopMs: 50 / 80 / 110-150 ms, a kill +15',
+  variants:[['VR2', 2, 'light (2)'], ['VR5', 5, 'middle (5)'], ['VR9', 9, 'heavy (9)'], ['VR14', 14, 'the biggest (14)']].map(([key, d, l])=> ({key, label:l, play:ctx=> blow(ctx, d, 'physical')}))
+    .concat([{key:'VRC', label:'a crit (9)', play:ctx=> blow(ctx, 9, 'physical', {crit:true})}, {key:'VRK', label:'a kill (3)', play:ctx=> blow(ctx, 3, 'physical', {kill:true})}, {key:'VRL', label:'Effects Low (9): no bits', play:ctx=> blow(ctx, 9, 'physical', {level:'low'})}])});
+R({id:'fun-vfxrun1-land', name:'Landing: a gnat puffs, a golem splits the ground', area:'combat-attack', trigger:'a unit lands (playLandingImpact)', stage:'board', inGameHook:'playLandingImpact: vrWeight(max Health) 0-3 -> FX.V.land; the ground by the map (vrGround)',
+  variants:[0, 1, 2, 3].map(w=> ({key:'VRW' + w, label:['Health to 5', '6-14', '15-20: cracks, a 45 ms stop', '21 and more: bigger cracks, a 90 ms stop, the field shakes'][w], play:ctx=>{ V().land(mine(ctx), {w, ground:'dust', level:'high'}); return after(ctx); }}))
+    .concat([['snow', 'on snow'], ['water', 'on water']].map(([g, l])=> ({key:'VRG' + g[0].toUpperCase(), label:l, play:ctx=>{ V().land(mine(ctx), {w:2, ground:g, level:'high'}); return after(ctx); }})))});
+R({id:'fun-vfxrun1-fell', name:'Death: it lies down in its own dust', area:'combat-attack', trigger:'the topple lands (fallDeathVfx)', stage:'board', inGameHook:'fallDeathVfx: FX.V.fell beside seven leaves; clean after 0.55 s',
+  variants:[{key:'VRF', label:'dust', play:ctx=>{ V().fell(foe(ctx), {ground:'dust', level:'high'}); return after(ctx); }}]});
+R({id:'fun-vfxrun1-shatter', name:'The blow that fells a bramble: it cracks', area:'combat-attack', trigger:'the bramble hit that ends the fight', stage:'board', inGameHook:'hqHitBigVfx: FX.V.contact on the tile and on the ribbon, FX.V.shatter on its picture until it sinks',
+  variants:[{key:'VRS', label:'star, cracks, stays cracked', play:ctx=>{ const c = ctx.board.castleFoe; if(!c) return; V().contact(c, {dmg:9, type:'physical', up:true, kill:true, stop:120, level:'high', y:'40%'}); V().shatter(c, {level:'high'}); return after(ctx, 1600); }}]});
+})();
+})(); }catch(e){ (window.BWREEL_BAD=window.BWREEL_BAD||[]).push("vfxrun1.js"+": "+e.message); }
 try{ (function(){
 (function(){
 const R = FXLAB.register, has = n=> typeof window[n] === 'function';

@@ -7690,7 +7690,7 @@ function bossRowPlayFx(uid, i){
 }
 function playEarthquake(tier){
   const el = document.querySelector('.battlefield');
-  if(!el) return;
+  if(!el || !vrShakeFree(tier >= 4 ? .8 : .5, 480)) return;
   el.classList.remove('earthquake', 'earthquake-big'); void el.offsetWidth;
   el.classList.add('earthquake'); if(tier >= 4) el.classList.add('earthquake-big');
   setTimeout(()=> el.classList.remove('earthquake', 'earthquake-big'), 500);
@@ -8183,14 +8183,6 @@ function vfx7Burst(id, box, o){
     } });
   setTimeout(()=>{ if(layer.isConnected && !layer.childElementCount) layer.remove(); }, 12000/sp + 2000);
   return made;
-}
-function vfx7Death(el){
-  if(!el || !vfx7Draws()) return 0; const n = fxAtLeast('high') ? 3 : 1;
-  vfx7Later(el, r=>{ const x = r.left + r.width/2, y = r.top + r.height/2, sp = vfx7Speed(), S = v=> `scale(${v}, ${(v*.32).toFixed(2)})`;
-    fx1206Node('fx1206-ring', x, r.bottom - r.height*.06, [{transform:S(.4), opacity:0}, {transform:S(.9), opacity:.8, offset:.2}, {transform:S(2.6), opacity:0}], 420/sp, 0).style.setProperty('--c', '#cbb89a');
-    for(let i = 0; i < n; i++){ const dx = (i - (n - 1)/2)*r.width*.22, up = r.height*(.5 + (i%3)*.15);
-      fx1206Node('vfx7-mote', x + dx, y + r.height*.2, [{transform:'translateY(0) scale(.5)', opacity:0}, {transform:`translateY(${(-up*.4).toFixed(0)}px) scale(1)`, opacity:.9, offset:.3}, {transform:`translateY(${(-up).toFixed(0)}px) scale(.4)`, opacity:0}], (700 + i*80)/sp, i*40/sp, '', 'ease-out'); } });
-  return n;
 }
 function cd1Slam(ev, el, kill){
   if(!el || !cd1IsSlam(ev, kill)) return 0;

@@ -7671,7 +7671,7 @@ function battlefieldShake(t){
   const lv = fxLevel(); if(lv === 'low' || lv === 'none') return false;
   const now = performance.now(); if(now - lastBigShakeAt < 150) return false;
   const bf = document.querySelector('.battlefield') || document.getElementById('battlefieldEl'); if(!bf) return false;
-  lastBigShakeAt = now;
+  if(!vrShakeFree(Math.min(1, t), 250 + 350*Math.min(1, t))) return false; lastBigShakeAt = now;
   const k = lv === 'med' ? 0.6 : 1;
   const amp = (1 + 9*Math.min(1, t))*k, rot = (0.15 + 0.85*Math.min(1, t))*k, dur = 0.25 + 0.35*Math.min(1, t);
   const n = Math.max(5, Math.round(dur / 0.045)), kf = [];
@@ -7974,9 +7974,8 @@ function cd1Flash(el, kill, type){
 }
 function cd1Kick(el, dmg, kill){
   const bf = document.querySelector('.battlefield'); if(!bf || !bf.animate) return 0;
-  const now = performance.now(); if(now - cd1KickAt.t < 150) return 0; cd1KickAt.t = now;
   const d = Math.max(0, dmg || 0), big = shakeStrengthForHit(d), k = fxAtLeast('high') ? 1 : .6, up = el.closest && el.closest('#rowEnemy, [data-row="enemy"]') ? 1 : -1;
-  const a = Math.min(10, 1.5 + .15*Math.min(d, 15) + 7.5*big + (kill ? 1 : 0))*k, sx = (Math.random() < .5 ? -1 : 1)*a*.35, P = (x, y)=> `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+  const a = Math.min(10, 1.5 + .15*Math.min(d, 15) + 7.5*big + (kill ? 1 : 0))*k, sx = (Math.random() < .5 ? -1 : 1)*a*.35, P = (x, y)=> `${x.toFixed(1)}px ${y.toFixed(1)}px`; if(!vrShakeFree(a/10, 180 + 8*Math.min(d, 15) + 250*big)) return 0;
   bf.animate([{translate:'0px 0px'}, {translate:P(sx, up*a), offset:.18}, {translate:P(-sx*.6, -up*a*.55), offset:.42}, {translate:P(sx*.3, up*a*.25), offset:.68}, {translate:'0px 0px'}],
     {duration: 180 + 8*Math.min(d, 15) + 250*big, easing:'ease-out', composite:'add'});
   return 1;
