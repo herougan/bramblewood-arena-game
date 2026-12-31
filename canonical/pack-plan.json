@@ -963,7 +963,7 @@
    "todayRule": "PACKFAC1 (2026-12-16): pool 97 = every card of Packs 1-5 plus the 8 Hamper cards (pool 98); 5 cards, 135 Maple Leaves, Pack 6 odds; sold and shown first once Map 41 is cleared",
    "zone": null,
    "current": {
-    "count": 412,
+    "count": 411,
     "cards": [
      "acacia-giraffe",
      "acorn-pelter-squirrel",
@@ -1266,7 +1266,6 @@
      "raccoon-bandit",
      "raccoon-nightcrew",
      "raccoon-warlord",
-     "rafflesia",
      "raft-spider",
      "raptor-fossil",
      "razorbill",
@@ -1383,7 +1382,7 @@
     "add": [],
     "remove": []
    },
-   "proposedCount": 412
+   "proposedCount": 411
   },
   "pack4": {
    "kind": "unsold",
@@ -1491,7 +1490,7 @@
     ]
    },
    "inProposedZone": {
-    "count": 229,
+    "count": 228,
     "cards": [
      "acorn-pelter-squirrel",
      "alley-cat",
@@ -1652,7 +1651,6 @@
      "quillback-elder",
      "raccoon-bandit",
      "raccoon-warlord",
-     "rafflesia",
      "rainmaker-frog",
      "raptor-fossil",
      "red-panda",
@@ -1729,7 +1727,7 @@
     "remove": [],
     "note": "Maps 21-27: not tuned now (owner 11-06, BAL17-2: Maps 0-20 only)."
    },
-   "proposedCount": 229
+   "proposedCount": 228
   },
   "otters": {
    "kind": "faction",
@@ -2316,19 +2314,19 @@
     "proposed": 10
    },
    "world1": {
-    "now": 412,
+    "now": 411,
     "add": 0,
     "remove": 0,
     "movedIn": 0,
-    "proposed": 412
+    "proposed": 411
    },
    "pack4": {
     "now": 94,
-    "inProposedZone": 229,
+    "inProposedZone": 228,
     "add": 0,
     "remove": 0,
     "movedIn": 0,
-    "proposed": 229
+    "proposed": 228
    },
    "otters": {
     "now": 35,
@@ -2432,12 +2430,8 @@
    "afterProposal": 192
   },
   "skirmishUniqueInPack": {
-   "today": [
-    "rafflesia"
-   ],
-   "proposed": [
-    "rafflesia"
-   ]
+   "today": [],
+   "proposed": []
   },
   "offTheme": [
    {
@@ -8011,17 +8005,8 @@
    "source": "skirmish-unique",
    "where": [
     "skirmish:msn 30-5",
-    "pack:world1",
     "list:msn@53"
-   ],
-   "proposed": {
-    "source": "skirmish-unique",
-    "where": [
-     "skirmish:msn 30-5",
-     "pack:pack4",
-     "list:msn@53"
-    ]
-   }
+   ]
   },
   "puffball-bombardier": {
    "source": "pack",
