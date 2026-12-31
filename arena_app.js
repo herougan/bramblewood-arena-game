@@ -72701,6 +72701,18 @@ function placeSwap(kind, skin, swap, opts){
     }
   }).observe(document.body, {childList: true});
 })();
+// 2027-01-01 (package OPT22, ledger C13): the buttons that open something heavy answer at once. A finger's tap on one shows it pressed, the browser paints,
+// then the same click is sent again and does its work (taps.js at 4x: these kept the screen still for 0.4 to 3 s). Mouse, keys and scripts go straight through.
+const OPT22_SLOW = '#nav3Tabs [data-n3], #brandHomeBtn, #nav3Trek, #homeFightBtn, [data-editdeck], [data-codextab], [onclick="toggleCodexStats()"], #codexGrid .card-tile[data-defid]';
+let opt22Waiting = null;
+if(typeof window !== 'undefined' && window.addEventListener) window.addEventListener('click', e=>{
+  if(!e.isTrusted || e.pointerType !== 'touch') return;
+  const at = e.target, b = at && at.closest && at.closest(OPT22_SLOW); if(!b) return;
+  e.stopImmediatePropagation(); e.preventDefault(); if(opt22Waiting) return; // a second tap before the first has been drawn is the same tap
+  opt22Waiting = b; b.classList.add('bw-tapped');
+  const go = ()=>{ opt22Waiting = null; b.classList.remove('bw-tapped'); at.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true, composed: true, view: window, detail: 1, clientX: e.clientX, clientY: e.clientY})); };
+  requestAnimationFrame(()=> setTimeout(go, 0));
+}, true);
 function switchTab(tab, covered){
   walletFresh(); // OPT2 (2026-12-31): in step before anything is bought or played
   setTimeout(()=>{ try{ collCheck(); }catch(e){} }, 900); // 2026-12-31 (COLLECT1A): a new Collection level, told on the next page

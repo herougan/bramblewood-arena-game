@@ -8414,6 +8414,16 @@ let placeCoverPending = null;;
     }
   }).observe(document.body, {childList: true});
 })();;
+const OPT22_SLOW = '#nav3Tabs [data-n3], #brandHomeBtn, #nav3Trek, #homeFightBtn, [data-editdeck], [data-codextab], [onclick="toggleCodexStats()"], #codexGrid .card-tile[data-defid]';;
+let opt22Waiting = null;;
+if(typeof window !== 'undefined' && window.addEventListener) window.addEventListener('click', e=>{
+  if(!e.isTrusted || e.pointerType !== 'touch') return;
+  const at = e.target, b = at && at.closest && at.closest(OPT22_SLOW); if(!b) return;
+  e.stopImmediatePropagation(); e.preventDefault(); if(opt22Waiting) return;
+  opt22Waiting = b; b.classList.add('bw-tapped');
+  const go = ()=>{ opt22Waiting = null; b.classList.remove('bw-tapped'); at.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true, composed: true, view: window, detail: 1, clientX: e.clientX, clientY: e.clientY})); };
+  requestAnimationFrame(()=> setTimeout(go, 0));
+}, true);;
 document.getElementById('brandHomeBtn').addEventListener('click', ()=>{ if(currentTab === 'home') return; try{ SoundKit.woodKnock(); }catch(e){} exitConquestImmersive(); switchTab('home'); });;
 document.getElementById('ui14MapNavBtn').addEventListener('click', ui14GoToMap);;
 refreshEnergyHud();; nav3Sync();;

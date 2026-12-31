@@ -811,3 +811,4 @@ run node tests/materia2-2026-12-31.js  # 2026-12-31 (package MATERIA2; playwrigh
 run node tests/dungeonq1-2026-12-31.js  # 2026-12-31 (package DUNGEONQ1; playwright): Play on a shared dungeon searches, asks about CPU companions after the wait, two searchers meet, offline and lost connections say so
 run node tests/collect1a-2026-12-31.js  # 2026-12-31 (package COLLECT1A; playwright): the collection score's sum, its levels, chromatic looks, the won-card line, the level told once
 run node tests/journey1-2027-01-01.js  # 2027-01-01 (package JOURNEY1; playwright): the two three-card stories: the strip on the card page, the line on the board
+run node tests/opt22-2027-01-01.js  # 2027-01-01 (package OPT22; playwright): a tap on a heavy button shows it pressed before the work
