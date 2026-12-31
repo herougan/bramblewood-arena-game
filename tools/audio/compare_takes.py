@@ -4,7 +4,7 @@ Nobody here can hear: these numbers find faults (a late onset, a clipped peak, a
 import sys, json, os, math, numpy as np
 sys.argv = [sys.argv[0]] + sys.argv[1:]; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_bank as B
-m = json.load(open(B.ROOT + '/canonical/sound-bank.json'))['takes']; x = B.load(B.OUT + '/' + m['file'], 44100); off = int(np.argmax(np.abs(x) > .35)) - int(.05 * 44100); T = json.load(open(B.ROOT + '/tools/audio/takes.json'))['cues']; rows = []; bad = []
+m = json.load(open(B.ROOT + '/canonical/sound-bank.json'))['takes']; x = B.load(B.OUT + '/' + m['file'], 44100); off = int(np.argmax(x[:int(.18 * 44100)])) - int(.05 * 44100); T = json.load(open(B.ROOT + '/tools/audio/takes.json'))['cues']; rows = []; bad = []
 def feat(y):
     pk = np.abs(y).max(); P = np.abs(np.fft.rfft(y, max(len(y), 8192))) ** 2; f = np.fft.rfftfreq(max(len(y), 8192), 1 / 44100); e = np.cumsum(y ** 2); act = y[:np.searchsorted(e, e[-1] * .98) + 1]
     return dict(centroid=round(float((P * f).sum() / P.sum())), crest=round(20 * math.log10(pk / math.sqrt((act ** 2).mean())), 1), onset=round(1000 * float(np.argmax(np.abs(y) > pk * .3)) / 44100, 1), peak=round(20 * math.log10(pk), 1), loud=round(20 * math.log10(B.loud(y, 44100)), 1), phone=round(20 * math.log10(B.loud(B.filt(y, 44100, 'highpass', 500), 44100) + 1e-9), 1), secs=round(len(y) / 44100, 2))

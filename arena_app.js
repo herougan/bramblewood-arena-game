@@ -7799,7 +7799,7 @@ const Music2 = (()=>{
         let sum = 0, cnt = 0, pk = 0; const a = buf.getChannelData(0), b = buf.getChannelData(1), end = plan.sting ? a.length : N;
         for(let k = 0; k < end; k += 7){ const x = Math.max(Math.abs(a[k]), Math.abs(b[k])); sum += a[k]*a[k] + b[k]*b[k]; cnt += 2; if(x > pk) pk = x; }
         const rms = Math.sqrt(sum/Math.max(1, cnt)) || 1e-9;
-        res({buf, N, loop: !plan.sting, L: plan.L, gain: Math.min(TARGET_RMS/rms, 0.9/Math.max(pk, 1e-9))*(SONGBOOK[key].slider === 'battle' && !plan.sting ? 0.7 : 1), /* SOUND3: a fight's music lies 3 dB under the menus', the blows are the show */ real: !!real, rms, peak: pk, events: ev.length, buildMs: built, ms: Date.now() - t0}); }, rej);
+        res({buf, N, loop: !plan.sting, L: plan.L, gain: Math.min(TARGET_RMS/rms, 0.85/Math.max(pk, 1e-9))*(SONGBOOK[key].slider === 'battle' && !plan.sting ? 0.7 : 1), /* SOUND3: a fight's music lies 3 dB under the menus', the blows are the show */ real: !!real, rms, peak: pk, events: ev.length, buildMs: built, ms: Date.now() - t0}); }, rej);
     }catch(err){ rej(err); } })));
   }
   return {render, arrange, chordsOf, tokens, midiOf, voices: INST, setBank(b){ bank = b; }, wait: null}; // SOUND3: setBank, wait (a promise while the instruments are on their way). 2026-12-08 (MUSIC3): voices for tests/music3-2026-12-08.js

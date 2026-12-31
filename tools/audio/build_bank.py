@@ -35,7 +35,7 @@ def loud(x, sr):  # A-weighted energy (a short sound's loudness follows its ener
 def write(name, items, sr, kbps, extra):
     """items: [(key, samples)] -> one mp3 with the sync click, and [[key, start s, length s]]"""
     parts, at, idx = [np.zeros(int(HEAD * sr))], HEAD, []
-    k = int(CLICK_AT * sr); parts[0][k:k + 6] = [.9, -.9, .9, -.9, .6, -.3]
+    h = int(.0006 * sr); k = int(CLICK_AT * sr); parts[0][k - h:k + h + 1] = .9 * np.cos(np.arange(-h, h + 1) / h * np.pi / 2) # 1.2 ms: wide enough to come through a low bit rate whole, its top at 50 ms
     for key, x in items:
         idx.append([key, round(at, 5), round(len(x) / sr, 5)]); pad = np.zeros(int(GAP * sr)); parts += [x, pad]; at += (len(x) + len(pad)) / sr
     y = np.concatenate(parts).astype(np.float32); os.makedirs(OUT, exist_ok=True); tmp = OUT + '/' + name + '.tmp.mp3'

@@ -9,14 +9,14 @@ const Sound3 = (()=>{
   const conn = ()=> (typeof navigator !== 'undefined' && navigator.connection) || {};
   const thrifty = ()=> !!conn().saveData || /(^|-)2g$/.test(conn().effectiveType || '');
   const small = ()=> navigator.deviceMemory && navigator.deviceMemory <= 2 || navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2;
-  // one file, decoded off the page's thread and cut into its pieces a few at a time. An MP3's lead-in differs by browser: the file's click (at 50 ms) says where it really starts.
+  // one file, decoded off the page's thread and cut into its pieces a few at a time. An MP3's lead-in differs by browser: the file's click (its top at 50 ms) says where it really starts.
   async function open(m, row){ const t0 = performance.now(), res = await fetch('assets/snd/' + m.file, {priority: 'low'}); if(!res.ok) throw new Error('sound file ' + res.status);
     const ab = await res.arrayBuffer(), OC = window.OfflineAudioContext || window.webkitOfflineAudioContext; let c; try{ c = new OC(1, 1, m.sr); }catch(e){ c = new OC(1, 1, SR); } // decoded at the file's own rate: a third less memory than at the speaker's
     const t1 = performance.now(), all = await new Promise((ok, no)=>{ const p = c.decodeAudioData(ab, ok, no); if(p && p.catch) p.catch(no); }), t2 = performance.now();
-    const x = all.getChannelData(0), sr = all.sampleRate; let k = 0; while(k < sr*0.3 && Math.abs(x[k]) < 0.35) k++; if(k >= sr*0.3) throw new Error('no sync click'); const off = k - Math.round(0.05*sr);
-    let busy = 0, s0 = performance.now(); for(const z of row){ const a = Math.max(0, off + Math.round(z[0]*sr)), n = Math.min(x.length - a, Math.round(z[1]*sr)), b = c.createBuffer(1, n, sr); b.getChannelData(0).set(x.subarray(a, a + n)); z.buf = b;
-      if(performance.now() - s0 > 4){ busy += performance.now() - s0; await new Promise(r=> setTimeout(r, 0)); s0 = performance.now(); } }
-    return {bytes: m.bytes, fetch: Math.round(t1 - t0), decode: Math.round(t2 - t1), page: Math.round(busy + performance.now() - s0), pieces: row.length}; }
+    const x = all.getChannelData(0), sr = all.sampleRate; let k = 0; for(let i = 1; i < sr*0.18; i++) if(x[i] > x[k]) k = i; if(x[k] < 0.3) throw new Error('no sync click'); const off = k - Math.round(0.05*sr);
+    let busy = 0, worst = 0, s0 = performance.now(); const lap = ()=>{ const d = performance.now() - s0; busy += d; worst = Math.max(worst, d); }; for(const z of row){ const a = Math.max(0, off + Math.round(z[0]*sr)), n = Math.min(x.length - a, Math.round(z[1]*sr)), b = c.createBuffer(1, n, sr); b.getChannelData(0).set(x.subarray(a, a + n)); z.buf = b;
+      if(performance.now() - s0 > 4){ lap(); await new Promise(r=> setTimeout(r, 0)); s0 = performance.now(); } }
+    lap(); return {bytes: m.bytes, fetch: Math.round(t1 - t0), decode: Math.round(t2 - t1), page: Math.round(busy), worst: Math.round(worst), pieces: row.length}; }
 
   // ---- the cues
   const sizeOf = (dmg, heavy, castle)=> castle ? 'hitHQ' : heavy || dmg >= 8 ? 'hitL' : dmg >= 4 ? 'hitM' : 'hitS';
@@ -27,13 +27,13 @@ const Sound3 = (()=>{
       SoundKit.prim.buf(c, set.t[i].buf, set.gain*lvl*SoundKit.getSfxVolume(), set.delay || 0); }}; }
 
   // ---- the instruments: [level, attack (loud, soft), release, brightness, breath]. Level: matched to the made voice it stands in for (tools/audio/voice_levels.js)
-  const VOICE = {flute: [.42, .03, .09, .22, 1, .5], oboe: [.3, .03, .08, .18, .9, .5], clarinet: [.3, .03, .09, .2, .9, .4], horn: [.34, .05, .13, .28, .8, .45], strings: [.4, .06, .2, .35, .9, .5], pad: [.2, .5, .8, 1, .55, .3],
-    harp: [.34, 0, 0, .5, 1, 0], lute: [.3, 0, 0, .35, .9, 0], pizz: [.3, 0, 0, .2, .8, 0], celesta: [.2, 0, 0, .8, 1, 0], bass: [.62, 0, 0, .25, .7, 0], timp: [.8, 0, 0, .5, .8, 0], drum: [.62, 0, 0, .4, .8, 0], shaker: [.2, 0, 0, .1, 1, 0], tick: [.16, 0, 0, .1, 1, 0]};
+  const VOICE = {flute: [.53, .03, .09, .22, 1, .5], oboe: [.36, .03, .08, .18, .9, .5], clarinet: [.46, .03, .09, .2, .9, .4], horn: [.21, .05, .13, .28, .8, .45], strings: [.85, .06, .2, .35, .35, .5], pad: [.2, .5, .8, 1, .55, .3],
+    harp: [.34, 0, 0, .5, 1, 0], lute: [.15, 0, 0, .35, .9, 0], pizz: [.115, 0, 0, .2, .8, 0], celesta: [.42, 0, 0, .8, .7, 0], bass: [.62, 0, 0, .25, .7, 0], timp: [.8, 0, 0, .5, .8, 0], drum: [.62, 0, 0, .4, .8, 0], shaker: [.3, 0, 0, .1, 18, 0], tick: [.09, 0, 0, .1, 1, 0]};
   function voice(inst, zones){ const [level, aL, aS, rel, bright, breath] = VOICE[inst], pitched = zones[0][2] > 0; let rr = 0;
     return (c, o, t, f, d, v, dice)=>{ const m = 69 + 12*Math.log2(f/440); let z;
       if(pitched){ const near = Math.min(...zones.map(q=> Math.abs(q[2] - m))), of = zones.filter(q=> Math.abs(q[2] - m) < near + 0.6); z = of[rr++ % of.length]; } else z = zones[v < 0.3 && inst === 'drum' ? 0 : rr++ % zones.length];
       const s = c.createBufferSource(), g = c.createGain(), lp = c.createBiquadFilter(), rate = pitched ? Math.pow(2, (m - z[2])/12 + (dice() - 0.5)*0.07/12) : 0.97 + dice()*0.06; s.buffer = z.buf; s.playbackRate.value = rate;
-      lp.type = 'lowpass'; lp.Q.value = 0.5; lp.frequency.value = Math.min(c.sampleRate*0.45, Math.max(700, f*2.5) + bright*(900 + 9000*v*v)); // a soft note is a darker one
+      lp.type = 'lowpass'; lp.Q.value = 0.5; lp.frequency.value = Math.min(c.sampleRate*0.45, Math.max(700, f*1.9) + bright*(500 + 4200*v*v)); // a soft note is a darker one
       const p = g.gain, pk = level*Math.pow(v, 1.15); s.connect(lp); lp.connect(g); g.connect(o);
       if(z[5]){ // a held note: it opens, swells to its middle and tapers; the loop carries it
         s.loop = true; s.loopStart = z[4]; s.loopEnd = z[5]; const a = Math.min(d*0.45, aS + (aL - aS)*v), end = t + Math.max(d, a + 0.03), mid = t + a + (end - t - a)*0.4, stop = end + rel*1.7;
