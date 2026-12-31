@@ -1,3 +1,11 @@
+## 2026-12-31 Package PLATFORM1: the game packed for other places (owner 12-30 19:06)
+- **Players of the site:** nothing changes.
+- **Elsewhere:** one tool (`python3 tools/build/release.py --target poki|crazygames|itch|android|ios|huawei|desktop`) packs the built game for a web portal, a phone or the desktop: only what ships, every file the game can ask for checked, each place's limits checked. A new player's first fight stands after 3.8 MB on a portal (Poki asks for under 8). The game's folder for PC / Mac went from 123 to 60 MB (staging art and admin files were in it).
+- **What a place allows** is one value in the page (`BW` in arena_app.js reads it): no Google outside our site; guests only on Poki and CrazyGames, where packs open without an account; no link to a "new version" a reload cannot bring; the full-screen button only where it works.
+- **Without storage** (a private window, a strict frame) the game plays from memory and says that progress is not kept. On phones the save has a second copy in the app's own preferences and comes back when the system empties the web view's storage.
+- **Closed:** our admin tools open on "localhost", and the phone apps run on "localhost": every phone player would have had them.
+- **Refers to:** (a) Poki's and CrazyGames' published rules, itch.io's limits (`docs/knowledge/platforms.md`) · (b) Capacitor's storage guide: a web view's storage is transient.
+- **Code:** `tools/build/release.py`, `release-head.js` (first script of a packed page), `mobile/` (Capacitor 9: Android, Huawei, iPhone; no APK or iPhone build made yet), `electron/stage.js` through the same tool, `.github/workflows/mobile-build.yml` (by hand, not run yet). Test: `tests/platform1-2026-12-31.js`.
 ## 2026-12-31 Package OPT5 B2: the engine's and the effects' big parts after the loading screen
 - **Players:** the start downloads 229 KB (compressed) less; a weak phone on its first visit is usable at 12.5 s (was 18.3), a good phone at 2.8 (was 3.4). A fight asked for in the first seconds says "Waking the woods…" and starts when the parts are in.
 - **Code:** `tools/build/late.js` (what leaves: `makeSimEngine`, `SkillFX`, Trench, Autobattle) and `late_boot.js` (`bwLate` synchronous on first touch, `bwLateAll` after the loading screen, `bwLateGate` for fights; a file that cannot be had stops all saving); test `opt5c`.

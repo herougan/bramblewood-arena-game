@@ -21,6 +21,11 @@ A release is one push to `main`, which deploys the live site, plus one hub repub
 5. Record the package IDs that shipped in the CHANGELOG entry and move their items to "done" in `docs/action-items.md`.
 - **Save keys and kept pages** (2026-12-31, OPT2 + opt6): never change the format of an existing save key (a `localStorage` key or a key of the progress save); use a new key name, because a page the service worker keeps on a device for up to 14 days still reads and writes the old one. And opt2 is never rolled back alone once the service worker is out (an older build deletes save keys it does not know).
 
+## Other places than our site (2026-12-31, PLATFORM1)
+- `python3 tools/build/release.py --target poki|crazygames|itch|android|ios|huawei|desktop` packs the built game; it stops when a file the game names is missing or a place's limit is broken. What each allows is one row of `TARGETS` there; rules with links: `docs/knowledge/platforms.md`. Phones: `mobile/README.md`; PC / Mac: `electron/README.md`.
+- "names built under art/x/" = the game puts file names together in a new folder: add it to `RUNTIME`. Over 1,000 files on itch.io: lower `SINGLE_UP_TO`.
+- Folders and zips stay out of git.
+
 ## Off-machine runs: GitHub Actions (2026-11-16, package INFRA1)
 - **When (owner 2026-12-25 19:51: "Git tests only when necessary like release"):** the full run on a release candidate (`gh workflow run tests.yml --ref <batch>`) and on the push to `main`. Packages run their own tests here, through `tools/pipeline/locked.sh --class ui`; GitHub only for a check that cannot run here. Measurements: only a package's final accept numbers.
 Free on this public repo; nothing is bought, committed or deployed by them.

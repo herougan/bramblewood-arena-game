@@ -11,7 +11,7 @@ npm ci         # Electron + electron-builder from package-lock.json (Electron fe
 npm start      # opens ../index.html as app://bramblewood/index.html
 ```
 
-- `npm run start:staged` copies only what ships (index.html, version.json, assets/, art/, fonts/) into `electron/game/` and runs that copy.
+- `npm run start:staged` packs only what ships into `electron/game/` and runs that copy.
 - `npm run dist` makes an unpacked, unsigned app in `electron/dist/` (no installer).
 - F11 toggles full screen. Ctrl+Shift+I opens DevTools (unpackaged runs only).
 
@@ -40,3 +40,10 @@ What works offline: everything single-player that works on the site without an a
 ## Added 2026-12-02 (XPLAT1)
 
 - **Version 0.2.0** for the 2026-12-02 web release (new map order, Wardrobe, navigation). The CJK and Tamil font subsets were rebuilt again so the new texts are covered (zh-Hant and ko had gaps).
+
+## Added 2026-12-31 (PLATFORM1)
+
+- **`stage.js` runs `tools/build/release.py --target desktop`**, the one packer for every place the game ships to: only what a player's screens can ask for (60 MB, was 123 with staging art and admin files), every named file checked, `window.BW_TARGET` in the page. Needs `python3`.
+- **Smaller:** `electronLanguages` keeps English of Chromium's own menu languages (the game brings its 12). Linux x64: 337 MB unpacked, 160 MB as tar.gz; nearly all of it is Chromium.
+- **No Google at start:** the spell checker has no languages (it fetched a dictionary from `redirector.gvt1.com`).
+- No admin tools in a packed game, not for an admin account either.

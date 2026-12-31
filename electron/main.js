@@ -189,6 +189,7 @@ else{
       console.error(`[bramblewood] no index.html in ${ROOT}. Build it first (python3 assemble_arena.py && mv bramblewood-arena.html index.html) or pass --root=<folder>.`);
     }
     protocol.handle(SCHEME, serve);
+    session.defaultSession.setSpellCheckerLanguages([]); // 2026-12-31 (PLATFORM1): it fetched a dictionary from a Google server at the start (setSpellCheckerEnabled(false) does not stop that)
     registerSteamIpc();
     // The game never needs the camera, microphone, location or notifications (same as the site's Permissions-Policy).
     session.defaultSession.setPermissionRequestHandler((_wc, perm, cb) => cb(perm === 'fullscreen' || perm === 'clipboard-sanitized-write'));

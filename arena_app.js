@@ -4622,6 +4622,12 @@ function cheat2Boot(){
 //   a different build id      → this copy is out of date: offer Update (reload);
 //   same build, other hash    → the server's card data for this build doesn't match: report corruption;
 //   card data in this page ≠ the hash it was built with → this copy's data is corrupted: offer Reload.
+// 2026-12-31 (package PLATFORM1, owner 12-30 19:06): what the place this copy runs in allows. tools/build/release.py (TARGETS) writes window.BW_TARGET into a page it packs for a web
+// portal, a phone or the desktop; our own site has none and allows everything. The game asks BW, never the address: the phone apps run on "localhost" and are no developer's copy.
+const BW = Object.assign({on: 'web', packed: false, google: true, signIn: true, server: true, fullScreen: true}, typeof window !== 'undefined' && window.BW_TARGET);
+const BW_SITE = 'https://bramblewood-arena.vercel.app/';
+if(BW.packed && !BW.fullScreen) document.documentElement.requestFullscreen = ()=> Promise.reject(new Error('not here')); // a portal has its own button, a phone app fills the screen
+if(window.BW_NOSAVE) addEventListener('load', ()=> setTimeout(()=> versionBanner('info', TX('ui.plat-nosave')), 1500)); // the frame allows no storage (tools/build/release-head.js keeps it in memory)
 const BUILD_ID = '__BUILD_ID__', BUILD_CARD_HASH = '__BUILD_CARD_HASH__';
 try{ cheat2Boot(); }catch(e){} // CHEAT2 (2026-11-16): the seal check before the game's first save, and the clock
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
@@ -4665,7 +4671,7 @@ function versionBanner(kind, text, btnLabel, onBtn){
 }
 function cardDataIntact(){ return !BUILD_CARD_HASH || BUILD_CARD_HASH.startsWith('__') || !baselineCardHash() || baselineCardHash() === BUILD_CARD_HASH; }
 async function checkGameVersion(force){
-  if(typeof location === 'undefined' || !/^https?:/.test(location.protocol) || BUILD_ID.startsWith('__')) return null;
+  if(typeof location === 'undefined' || !/^https?:/.test(location.protocol) || BUILD_ID.startsWith('__') || BW.packed /* PLATFORM1: a packed copy is renewed by its shop, not by a reload */) return null;
   if(_baselineHash === null && IntegrityM && IntegrityM.cardDataHashAsync){ try{ const h = await IntegrityM.cardDataHashAsync(CARD_DEFS_BASELINE); if(_baselineHash === null) _baselineHash = h; }catch(e){} } // 2026-12-15 (package LAG1): the first hash natively (SubtleCrypto), not the 250 ms JS sha256 at 4x
   if(!cardDataIntact()){
     versionBanner('bad', 'This copy of the game’s card data is damaged. Reload to get a clean copy.', 'Reload', bwCleanReload);
@@ -4708,7 +4714,7 @@ async function checkGameVersion(force){
 let bwSwStop = false;
 async function bwSwOff(){ bwSwStop = true; try{ for(const r of await navigator.serviceWorker.getRegistrations()){ if(r.active) r.active.postMessage('off'); await r.unregister(); } for(const n of await caches.keys()) if(n.startsWith('bw-')) await caches.delete(n); }catch(e){} }
 function bwCleanReload(){ let went = false; const go = ()=>{ if(!went){ went = true; location.reload(); } }; bwSwOff().then(go, go); setTimeout(go, 1500); } // the device's own copy of the damaged file goes first
-function bwSwOn(){ try{ if(bwSwStop || !navigator.serviceWorker || location.protocol !== 'https:' || window.top !== window || (navigator.connection || {}).saveData) return; if(/[?&]nosw\b/.test(location.search)) return bwSwOff(); navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(()=>{}); }catch(e){} }
+function bwSwOn(){ try{ if(BW.packed || bwSwStop || !navigator.serviceWorker || location.protocol !== 'https:' || window.top !== window || (navigator.connection || {}).saveData) return; if(/[?&]nosw\b/.test(location.search)) return bwSwOff(); navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(()=>{}); }catch(e){} }
 // 2026-11-07 (package UI27 #5): the Update button's record ({to, from, at, tries} in sessionStorage) and the cache-busting load.
 const UI27_UPDATE_KEY = 'bramblewood_update_to_v1', UI27_UPDATE_IGNORE = 'bramblewood_update_ignore_v1';
 function ui27UpdateRec(){ try{ return JSON.parse(sessionStorage.getItem(UI27_UPDATE_KEY) || 'null'); }catch(e){ return null; } }
@@ -15714,6 +15720,7 @@ function ui12ScheduleCloudRetry(uid){ // the cloud save could not be read: try a
 // never cloudUserId alone — a bare anonymous session is a real Supabase user row, but it is not
 // what "signed in" means to a player, and must never unlock anything gated behind that word.
 function isSignedIn(){ return !!cloudUserId && !cloudIsAnonymous; }
+function packsOpen(){ return isSignedIn() || !BW.signIn; } // PLATFORM1: a portal that refuses our sign-in still opens packs, with what was won there
 // Google OAuth's redirect-back step needs a real https(s) origin — it can never complete against
 // a local file:// copy of this page (no available tool can host this build, and Supabase's OAuth
 // redirect config has to point at a real reachable URL either way). Gates the Google button.
@@ -15977,7 +15984,7 @@ async function initCloudSync(){
     if(m) oauthError = decodeURIComponent(m[1].replace(/\+/g,' '));
   }catch(e){}
   try{
-    if(typeof supabase === 'undefined' || !supabase.createClient){ setCloudPill(false, 'cloud SDK failed to load'); return; }
+    if(!BW.server || typeof supabase === 'undefined' || !supabase.createClient){ setCloudPill(false, 'cloud SDK failed to load'); return; }
     sbClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {global: {fetch: (...a)=> ui17CountingFetch(...a)}}); // 2026-11-03 (package UI17): counts request errors for Admin -> Players
     const overridesLoaded = loadCloudCardOverrides(); // public read — no session needed
     // Later auth changes in this same page (not the initial load, which the code below handles
@@ -16647,7 +16654,7 @@ const FIX3_SIGNUP_PENDING_KEY = 'bramblewood_signup_pending_v1', FIX3_AUTH_RETUR
 // the pending sign-up is the new account's id: only that account, signing in here, gets this device's progress (never another account)
 function fix3SignupPending(uid){ try{ const v = localStorage.getItem(FIX3_SIGNUP_PENDING_KEY); return !!v && !!uid && v === String(uid); }catch(e){ return false; } }
 function fix3SetSignupPending(uid){ try{ if(uid) localStorage.setItem(FIX3_SIGNUP_PENDING_KEY, String(uid)); else localStorage.removeItem(FIX3_SIGNUP_PENDING_KEY); }catch(e){} }
-function fix3AuthRedirectUrl(){ try{ return location.href.split('#')[0].split('?')[0]; }catch(e){ return undefined; } }
+function fix3AuthRedirectUrl(){ try{ return BW.packed ? BW_SITE : /* PLATFORM1: the link in the e-mail cannot open an app's own address */ location.href.split('#')[0].split('?')[0]; }catch(e){ return undefined; } }
 async function cloudLinkEmail(email, password){
   if(!sbClient) throw new Error('Cloud sync is not available right now.');
   let data, error;
@@ -16787,12 +16794,13 @@ async function fix3AfterSignIn(stay){
    equal-width buttons: Create account / Login. ---- */
 const GOOGLE_G_SVG = '<svg class="gsi-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 function authFormHTML(prefix){
-  const online = isHostedOnline();
+  if(!BW.signIn) return ''; // PLATFORM1: the Profile's line says how the save is kept
+  const online = isHostedOnline() && BW.google;
   return `<div class="auth-form" id="${prefix}AuthForm">
     <p class="auth-lede">Signing in unlocks online play and syncs your data across devices.</p>
     <div class="gsi-host" id="${prefix}GsiHost" ${online ? '' : 'hidden'}></div>
-    <button type="button" class="gsi-btn" id="${prefix}GoogleBtn" ${online?'':'disabled'} title="${online?'':'Google sign-in only works on the hosted site.'}">${GOOGLE_G_SVG}<span>Sign in with Google</span></button>
-    <div class="auth-or"><span>or</span></div>
+    ${BW.google ? `<button type="button" class="gsi-btn" id="${prefix}GoogleBtn" ${online?'':'disabled'} title="${online?'':'Google sign-in only works on the hosted site.'}">${GOOGLE_G_SVG}<span>Sign in with Google</span></button>
+    <div class="auth-or"><span>or</span></div>` : ''}
     <form class="auth-email-form" id="${prefix}EmailForm" autocomplete="on" novalidate>
       <input id="${prefix}Email" type="email" placeholder="Email" autocomplete="email" aria-label="Email">
       <input id="${prefix}Password" type="password" placeholder="Password (8+ characters for new accounts)" autocomplete="current-password" aria-label="Password">
@@ -16807,6 +16815,7 @@ function authFormHTML(prefix){
 // Friendlier versions of Supabase's raw auth errors, incl. the "this email is a Google account" case.
 function authErrorText(err, mode){
   const raw = ((err && err.message) || '').toLowerCase();
+  if(!BW.google && /invalid login credentials|already (been )?registered|already exists/.test(raw)) return TX('ui.plat-login-help'); // PLATFORM1
   if(raw.includes('invalid login credentials')) return 'Wrong email or password. If you signed up with Google, use “Sign in with Google” — you can add a password from your Profile afterwards.';
   if(raw.includes('already registered') || raw.includes('already been registered') || raw.includes('already exists')) return 'That email already has an account — use Login (or Sign in with Google if that’s how you signed up).';
   if(raw.includes('email not confirmed')) return 'Check your inbox and confirm your email first, then Login.';
@@ -16864,7 +16873,8 @@ function userHasPasswordIdentity(){
 }
 let authGatePendingAction = null; // the fn passed to the most recent requireSignIn() call
 function requireSignIn(reason, onSuccess){
-  if(isSignedIn()){ onSuccess(); return; }
+  if(isSignedIn() || (/packs$/.test(reason) && packsOpen())){ onSuccess(); return; }
+  if(!BW.signIn){ showToast(TX('ui.plat-no-online'), 'warn'); return; } // PLATFORM1
   authGatePendingAction = onSuccess;
   openAuthGateModal(reason);
 }
@@ -16940,7 +16950,7 @@ async function maybeRemindSignIn(){
   try{ if(sessionStorage.getItem('bw_signin_later')) return; }catch(e){} // 2026-11-19 (package REL3): "It's okay" holds for the session
   if(!tutorialFullyDone()) return;
   try{ if(cloudInitPromise) await cloudInitPromise; }catch(e){}
-  if(isSignedIn() || !sbClient || !isHostedOnline()) return;
+  if(isSignedIn() || !sbClient || !BW.signIn || !(isHostedOnline() || BW.packed)) return;
   if(!tutorialFullyDone()) return; // re-check: the player may have moved on while cloud init finished
   if(typeof matchState!=='undefined' && matchState) return; // never interrupt a live fight
   const overlay = document.getElementById('authGateOverlay');
@@ -18507,12 +18517,12 @@ const ADMIN_MODE_KEY = 'bramblewood_arena_adminmode';
 // admin tools (Admin Mode, the Shift debug bar, map/skirmish editors) need a server admin account, or a
 // local copy of the game (file:// or localhost) for development and the test suites. The stored switch
 // is only honoured once one of those is true; for everyone else Admin Mode stays off.
-function isDevHost(){ try{ const h = location.hostname; return location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' || /\.local$/.test(h); }catch(e){ return false; } }
+function isDevHost(){ try{ if(BW.packed) return false; const h = location.hostname; return location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' || /\.local$/.test(h); }catch(e){ return false; } }
 // Launch switch (2026-10-13, user: "deactivate admin features at the official launch"): set to true for the launch build and
 // every in-game admin surface disappears on the live site (local dev hosts keep them). Server-side, admin writes are already
 // refused for non-admins by the is_app_admin() row policies, so a packet forwarder can't run them either way.
 const LAUNCH_BUILD = false;
-function adminAllowed(){ if(LAUNCH_BUILD && !isDevHost()) return false; return isDevHost() || (typeof cloudCardAdmin !== 'undefined' && cloudCardAdmin === true); }
+function adminAllowed(){ if((LAUNCH_BUILD || BW.packed /* PLATFORM1: the editors are not in the package */) && !isDevHost()) return false; return isDevHost() || (typeof cloudCardAdmin !== 'undefined' && cloudCardAdmin === true); }
 let adminModeEnabled = false;
 try{ adminModeEnabled = isDevHost() && localStorage.getItem(ADMIN_MODE_KEY)==='1'; }catch(e){}
 function syncAdminModeToAccount(){
@@ -23361,7 +23371,7 @@ function wanderingMerchantShopHTML(){
   const c = wandererDealCost(p), price = [c.gold ? `${mapleLeafIconHTML()}${c.gold}` : '', c.gems ? `🍂${c.gems}` : ''].filter(Boolean).join(' ');
   const was = packCostHTML(p);
   const btn = st.bought ? `<button type="button" class="btn" disabled>Bought today</button>`
-    : `<button type="button" class="btn primary" data-wander-buy="${p.id}" ${isSignedIn() && !canAffordPacks(Object.assign({}, p, {cost:c}), 1) ? 'disabled' : ''}>Buy ${escapeHtml(p.name)}</button>`;
+    : `<button type="button" class="btn primary" data-wander-buy="${p.id}" ${packsOpen() && !canAffordPacks(Object.assign({}, p, {cost:c}), 1) ? 'disabled' : ''}>Buy ${escapeHtml(p.name)}</button>`;
   return `<div class="wander-card" id="wanderCard"><span class="wc-ico" aria-hidden="true">${w.icon}</span>
     <div class="wc-body"><b>${escapeHtml(w.name)}</b><span>At ${escapeHtml(w.mapName)}, ${left}.</span>
       <span class="wc-deal">${p.icon} ${escapeHtml(p.name)} <s>${was}</s> <b>${price}</b> <em>25% off, once today</em></span>
@@ -30547,7 +30557,7 @@ function pl2ProPreview(key){
   if(currentTab === 'play') renderPlay(); else switchTab('play');
   return true;
 }
-function proLinkFor(key){ try{ return location.origin + location.pathname + '#pro=' + encodeURIComponent(key); }catch(e){ return '#pro=' + key; } }
+function proLinkFor(key){ try{ return (BW.packed ? BW_SITE : location.origin + location.pathname) + '#pro=' + encodeURIComponent(key); }catch(e){ return '#pro=' + key; } }
 function startProFight(key){
   const f = findProFight(key); if(!f){ showToast(TX('ui.pro-unknown', {key: String(key || '')}), 'warn'); return false; }
   if(matchState && !matchState.over){ showToast(TX('ui.pro-busy'), 'warn'); return false; }
@@ -66896,7 +66906,7 @@ function openTavern(){
   if(!wasOpen) fxHook('tavernOpen', ov.querySelector('.tavern-modal')); // the hearth glows, two mugs clink (FX.E, 2026-10-15)
 }
 function adminEntryVisible(){
-  if(LAUNCH_BUILD && !isDevHost()) return false;
+  if((LAUNCH_BUILD || BW.packed) && !isDevHost()) return false;
   return !!(cloudCardAdmin || devModeEnabled || adminModeEnabled || /^(file:|https?:\/\/(localhost|127\.0\.0\.1))/.test(location.href));
 }
 function renderSettingsLinks(){
@@ -68159,7 +68169,7 @@ function renderShop(){
   try{ (window.requestIdleCallback || setTimeout)(()=>{ ensureGroup('pack').catch(()=>{}); }); }catch(e){} // 2026-12-16 (PERF2, B3): the opener's script group loads while the shelves are looked at; the first Open used to wait for it (a network fetch)
   const root = document.getElementById('view-shop'); if(currentTab === 'shop') try{ refreshPageBar('shop'); }catch(e){} // 2026-12-06 (NAV4): the Shop | Premium mark in the bar follows the mode
   try{ ensureMarketStreet(); }catch(e){}
-  const signedInShop = isSignedIn();
+  const signedInShop = packsOpen();
   const prem = shopMode === 'premium'; // 2026-11-12 (package SHOP1): the Premium shop (picked on the places strip, UI52)
   const merchants = merchantsUnlocked();
   root.innerHTML = `${cartDoodadsHTML()}<div class="panel"><h2 class="sr-only">${merchants.length >= 2 ? '🏮' : '🛒'} ${shopsTitle()}</h2>${nav1ShopTabsHTML() /* 2026-11-17 (package NAV1): Shop | Premium, first on the page */}
@@ -68184,7 +68194,7 @@ function renderShop(){
   root.querySelectorAll('[data-nav1shop]').forEach(b=> b.onclick = ()=>{ if(shopMode === b.dataset.nav1shop) return; try{ SoundKit.woodKnock && SoundKit.woodKnock(); }catch(e){} placeSwap('shop', shopMode === 'premium' ? 'premium' : 'shop', ()=>{ shopMode = b.dataset.nav1shop; shopSelected = null; renderShop(); }, {repeat: true}); }); // 2026-11-17 (package NAV1); 2026-11-27 (UISWEEP3): the one shop building: close, swap behind the curtain, open
   if(prem){ // 2026-11-12 (package SHOP1): the Premium shop is its own shelf; no pack shelf, no merchant
     const g = document.getElementById('shopPackGrid'), has = shelfRows().length > 0;
-    if(!has) g.innerHTML = `<div class="panel"><p class="panel-sub">${escapeHtml(TX('ui.shop1-premium-empty'))}</p></div>`; else renderShopShelves(g, isSignedIn());
+    if(!has) g.innerHTML = `<div class="panel"><p class="panel-sub">${escapeHtml(TX('ui.shop1-premium-empty'))}</p></div>`; else renderShopShelves(g, packsOpen());
     const sib2 = document.getElementById('shopSignInBtn'); if(sib2) sib2.onclick = ()=> requireSignIn('to open packs', ()=> renderShop());
     return;
   }
@@ -68194,7 +68204,7 @@ function renderShop(){
   // affordability keeps its own existing disabled state; the sign-in gate is a separate, always-
   // clickable "🔒 Sign in to buy" label so a guest player understands WHY, rather than a plain
   // disabled button that looks broken.
-  const signedIn = isSignedIn();
+  const signedIn = packsOpen();
   const pool = packCardPool();
   if(!pool.length){ grid.innerHTML = `<div class="panel"><p class="panel-sub">New packs are coming soon.</p></div>`; wireWanderingMerchantShop(root); return; }
   renderShopShelves(grid, signedIn);
@@ -69744,7 +69754,7 @@ function buyPack(packId, btnEl, qty, opts){
   const wander = !!(opts && opts.wanderer);
   if(wander){ const ws = wandererState(); if(!pack || !ws.found || ws.bought){ if(btnEl) denyShake(btnEl); return; } pack = Object.assign({}, pack, {cost: wandererDealCost(pack)}); qty = 1; }
   if(pack && pack.id === MYSTERY_PACK_ID && !pack.anytime) qty = Math.min(qty, mysteryPacksLeft());
-  if(!pack || !qty || !packOnSale(pack) || !isSignedIn() || !canAffordPacks(pack, qty)){ if(btnEl) denyShake(btnEl); return; }
+  if(!pack || !qty || !packOnSale(pack) || !packsOpen() || !canAffordPacks(pack, qty)){ if(btnEl) denyShake(btnEl); return; }
   if(!packPoolReady(pack)){ showToast(TX('toast.this-pack-has-only-card-you', {v1: packCardPool(null, pack.pool||1).length, v2: packCardPool(null, pack.pool||1).length===1?'':'s'}), 'error'); if(btnEl) denyShake(btnEl); return; }
   // 2026-12-16 (package PERF2, B3): the tap answers at once: the pack is on screen pressed and the coin sound plays inside the tap's own task; the roll, the saves and the
   // opener's DOM run after the next paint (they were ~330 ms of script at 4x CPU before the first frame). Money moves in that second step; the overlay blocks a second tap meanwhile.
@@ -69754,7 +69764,7 @@ function buyPack(packId, btnEl, qty, opts){
   let ran = false;
   const run = ()=>{
     // 2026-12-16 (PERF2): the state can change between the tap and this task (another tab, a sale ending): check again before any money moves
-    if(!packOnSale(pack) || !isSignedIn() || !canAffordPacks(pack, qty) || (wander && (wandererState().bought || !wandererState().found))){ packPressClose(); return; }
+    if(!packOnSale(pack) || !packsOpen() || !canAffordPacks(pack, qty) || (wander && (wandererState().bought || !wandererState().found))){ packPressClose(); return; }
     const opened = [];
     if(qty > 1){ const c = packSetCost(pack, qty); myCurrencies.gold -= c.gold; myCurrencies.gems -= c.gems; }
     for(let i=0; i<qty; i++){ const o = purchasePackOnce(pack, qty > 1); if(!o) break; opened.push(o); }
@@ -69784,7 +69794,7 @@ function ui17BuyAgainState(ba){
   let qty = Math.max(1, ba.qty|0 || 1);
   if(pack.id === MYSTERY_PACK_ID && !pack.anytime) qty = Math.min(qty, mysteryPacksLeft());
   const cost = qty > 1 ? packSetCost(pack, qty) : {gold: pack.cost.gold||0, gems: pack.cost.gems||0};
-  const ok = qty > 0 && packOnSale(pack) && isSignedIn() && canAffordPacks(pack, qty);
+  const ok = qty > 0 && packOnSale(pack) && packsOpen() && canAffordPacks(pack, qty);
   return {pack, qty, cost, ok};
 }
 function ui17BuyAgainHTML(ba){
@@ -71236,7 +71246,7 @@ function profileAccountHTML(extra){
   const body = !on ? `<span class="sr-only" id="cloudSyncStatusLine"></span>${authFormHTML('profile')}` : `<p class="pf-acct-line">${cloudUserEmail ? escapeHtml(cloudUserEmail) + ' · ' : ''}<span id="cloudSyncStatusLine">Checking…</span></p>
     ${userHasPasswordIdentity() ? '' : `<details class="add-password"><summary>Add a password (to also log in with email)</summary>
       <form id="addPasswordForm" class="auth-email-form"><input id="addPasswordInput" type="password" placeholder="New password (8+ characters)" autocomplete="new-password" minlength="8"><div class="auth-actions"><button type="submit" class="btn primary">Save password</button></div><div class="cloud-link-msg" id="addPasswordMsg" hidden></div></form></details>`}`;
-  return `<details class="panel pf-account" id="cloudAccountPanel"><summary><span class="pf-dot${on ? ' ok' : ''}" aria-hidden="true"></span>${on ? `<b>${escapeHtml(cloudUserLabel || 'Your account')}</b>` : `<b>${escapeHtml(TX('ui.pf-signin'))}</b>`}<span class="pf-go" aria-hidden="true">›</span></summary>
+  return `<details class="panel pf-account" id="cloudAccountPanel"><summary><span class="pf-dot${on ? ' ok' : ''}" aria-hidden="true"></span>${on ? `<b>${escapeHtml(cloudUserLabel || 'Your account')}</b>` : `<b>${escapeHtml(TX(BW.signIn ? 'ui.pf-signin' : 'ui.plat-guest'))}</b>`}<span class="pf-go" aria-hidden="true">›</span></summary>
     ${body}${extra}
   </details>`;
 }
@@ -72775,7 +72785,7 @@ function dressEntrance(splash){
   const fan = document.getElementById('entranceFan');
   const defs = getCardDefs();
   const withArt = id=> defs[id] && defs[id].art && !defs[id].token && !defs[id].test && !defs[id].hero;
-  const pool = Object.keys(defs).filter(withArt);
+  const pool = Object.keys(defs).filter(id=> withArt(id) && !/x-bw,/.test(defs[id].art)); // PLATFORM1: not a picture that would bring a pack of forty
   const rare = pool.filter(id=> RARITY_TIER_BANDS.indexOf(defs[id].rarity||'common') >= RARITY_TIER_BANDS.indexOf('rare'));
   const pickFrom = (arr, not)=>{ const a = arr.filter(x=> !not.includes(x)); return a.length ? a[Math.floor(Math.random()*a.length)] : null; };
   // 2026-10-12 (user: "Show more cards during the card preview before you login"): five cards (three on a phone).

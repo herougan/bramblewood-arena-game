@@ -1,0 +1,20 @@
+{
+  "name": "bramblewood-arena-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Android, Huawei and iPhone shell (Capacitor) around the packed game. See README.md.",
+  "scripts": {
+    "android": "python3 ../tools/build/release.py --target android && cap sync android",
+    "huawei": "python3 ../tools/build/release.py --target huawei && cap sync android",
+    "ios": "python3 ../tools/build/release.py --target ios && cap sync ios"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/preferences": "^9.0.3"
+  }
+}

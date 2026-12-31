@@ -795,4 +795,5 @@ run node tests/editmap1-2026-12-31.js   # 2026-12-31 (package EDITMAP1; playwrig
 run node tests/opt6-2026-12-31.js   # 2026-12-31 (package OPT6; playwright, HTTPS): the service worker: second visit from the device, offline, a slow line, a new release, the Update button, an old tab's pieces, the off switch
 run node tests/opt5a-2026-12-31.js  # 2026-12-31 (package OPT5; playwright): the loading and front screens draw before the big style sheet
 run node tests/opt5b-2026-12-31.js  # 2026-12-31 (package OPT5; playwright, the live CSP): the front screen buttons answer before the game is there
+run node tests/platform1-2026-12-31.js  # 2026-12-31 (package PLATFORM1; playwright): the game packed for portals, phones and desktop: files and limits; a first fight in a sandboxed frame without storage, and offline; card pictures out of packs; the phone's safe copy of the save
 run node tests/opt5c-2026-12-31.js  # 2026-12-31 (package OPT5; playwright, the live CSP): what is read late is read right when something touches it first
