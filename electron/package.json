@@ -23,6 +23,7 @@
     "files": ["main.js", "preload.js", "steam.js", "package.json", "build/icon.png"],
     "extraResources": [{ "from": "game", "to": "game" }],
     "asar": true,
+    "electronLanguages": ["en", "en-US"],
     "asarUnpack": ["node_modules/steamworks.js/**"],
     "electronFuses": {
       "runAsNode": false,
