@@ -9,6 +9,11 @@ const sleep = ms=> new Promise(r=> setTimeout(r, ms));
   const log = [], state = {root: ROOT, rules: W.rules(ROOT), on: u=> log.push(u), over: {}, wait: null, miss: {}}, sv = await W.serve(state), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bw-opt6-')), base = 'https://localhost:' + sv.port + '/';
   const cx = await W.pw().chromium.launchPersistentContext(dir, {executablePath: fs.existsSync(W.EXE) ? W.EXE : undefined, viewport: {width: 390, height: 844}, args: ['--ignore-certificate-errors-spki-list=' + sv.spki, '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost']});
   const errs = [], go = async (q, o)=>{ const pg = await cx.newPage(); pg.on('pageerror', e=> errs.push(String(e).slice(0, 160))); const t0 = Date.now(); await pg.goto(base + (q || ''), {waitUntil: 'commit', timeout: 60000}); await pg.waitForFunction("typeof switchTab === 'function' && document.readyState === 'complete'", null, {timeout: 90000}); pg.took = Date.now() - t0; return pg; };
+  // the line cut for real: the server hangs up and answers nobody (Playwright's own offline switch left a page waiting for a minute now and then on a busy machine, always at a new worker's first start)
+  const socks = new Set(); sv.s.on('connection', c=>{ socks.add(c); c.on('close', ()=> socks.delete(c)); });
+  const cut = async on=>{ if(on){ sv.s.close(); for(const c of socks) c.destroy(); await sleep(100); } else await new Promise(r=> sv.s.listen(sv.port, '127.0.0.1', r)); };
+  // the worker has taken over before the line goes: until then the browser keeps every request of the page waiting (seen on a busy machine: the page stood for a minute)
+  const calm = pg=> pg.waitForFunction(()=> navigator.serviceWorker.getRegistration().then(r=> !!r && !r.installing && !r.waiting && !!r.active && r.active.state === 'activated'), null, {timeout: 60000}).then(()=> sleep(300));
   const build = pg=> pg.evaluate(()=> BUILD_ID), mark = pg=> pg.evaluate(()=> document.documentElement.dataset.rel || '');
   try{
     const src = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'), pieces = JSON.parse(/PIECES = (\[[^\]]*\])/.exec(src)[1]), html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -29,12 +34,12 @@ const sleep = ms=> new Promise(r=> setTimeout(r, ms));
     pg = await go(); ok(await mark(pg) === 'new', 'a new release shows at the next visit on a normal line');
     await pg.evaluate(()=> navigator.serviceWorker.getRegistration().then(r=> r.update())); await pg.waitForFunction(p=> caches.open('bw-files-v1').then(c=> c.match(p)).then(r=> !!r), appNew, {timeout: 30000}); await pg.waitForFunction(()=> caches.open('bw-page-v1').then(c=> c.match('/')).then(r=> r.text()).then(t=> t.includes('data-rel="new"')), null, {timeout: 30000}); await sleep(500);
     ok(await pg.evaluate(p=> caches.open('bw-files-v1').then(c=> c.match(p)).then(r=> !!r), appOld), "the build before keeps its pieces for a tab still open on it");
-    await cx.setOffline(true); await pg.close(); pg = await go(); ok(await mark(pg) === 'new', 'offline after that: the new release'); await pg.close(); await cx.setOffline(false);
+    await calm(pg); await cut(true); await pg.close(); pg = await go(); ok(await mark(pg) === 'new', 'offline after that: the new release'); await pg.close(); await cut(false);
     // the next release reaches the page before its worker, and an older worker wakes up in between: the kept page keeps its pieces; its piece answers 404 once (a deploy rolling out)
     const app3 = appOld.replace(/\.[0-9a-f]+\.js$/, '.cafecafe01.js'); state.over[app3] = state.over[appNew]; state.miss[app3] = 1; state.over['/'] = state.over['/'].split(appNew.slice(1)).join(app3.slice(1)).replace('data-rel="new"', 'data-rel="third"');
     pg = await cx.newPage(); await pg.goto(base, {waitUntil: 'commit'}); await pg.waitForFunction(p=> caches.open('bw-files-v1').then(c=> c.match(p)).then(r=> !!r), app3, {timeout: 30000}); ok(true, 'a piece that answers 404 (kept for a year by the browser) is asked for again past its cache'); await sleep(1500);
-    state.over['/sw.js'] += '\n// woken again\n'; await pg.evaluate(()=> navigator.serviceWorker.getRegistration().then(r=> r.update())); await sleep(4000); await pg.close();
-    await cx.setOffline(true); pg = await go(); ok(await mark(pg) === 'third', 'two releases close together: offline the kept page still has all its pieces'); await pg.close(); await cx.setOffline(false);
+    state.over['/sw.js'] += '\n// woken again\n'; await pg.evaluate(()=> navigator.serviceWorker.getRegistration().then(r=> r.update())); await sleep(1500); await calm(pg); await pg.close();
+    await cut(true); pg = await go(); ok(await mark(pg) === 'third', 'two releases close together: offline the kept page still has all its pieces'); await pg.close(); await cut(false);
     // the Update button on a slow line waits for the new page, never the kept old one
     state.over['/'] = state.over['/'].replace('data-rel="third"', 'data-rel="newer"'); state.wait = u=> u.pathname === '/' ? 3000 : 0; pg = await go('?v=abc'); ok(await mark(pg) === 'newer', 'Update (?v=) on a slow line opens the new page'); state.wait = null; await pg.close();
     // the off switch
