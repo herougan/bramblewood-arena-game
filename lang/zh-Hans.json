@@ -7544,7 +7544,6 @@
  "{place} · {n}/{m} wins": "{place} · 胜 {n}/{m}",
  "{place} · Map {n}": "{place} · 地图 {n}",
  "{place}, something to collect": "{place}，有可领取的东西",
- "Map {n} · {i} of {m}": "地图 {n} · {i}/{m}",
  "The Clearing": "林间空地",
  "The Estate": "庄园",
  "The Hamlet": "小村落",
@@ -7558,5 +7557,6 @@
  "How the village grows": "村庄如何成长",
  "Each step comes from a fight you win.": "每一步都来自一场胜利。",
  "After Map {n}": "地图 {n} 之后",
- "List": "列表"
+ "List": "列表",
+ "Map {n} · {i}/{m}": "地图 {n} · {i}/{m}"
 }

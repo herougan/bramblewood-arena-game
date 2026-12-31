@@ -7543,7 +7543,6 @@
  "{place} · {n}/{m} wins": "{place} · {n}/{m} victorias",
  "{place} · Map {n}": "{place} · Mapa {n}",
  "{place}, something to collect": "{place}, hay algo que recoger",
- "Map {n} · {i} of {m}": "Mapa {n} · {i} de {m}",
  "The Clearing": "El Claro",
  "The Estate": "La Finca",
  "The Hamlet": "El Caserío",
@@ -7557,5 +7556,6 @@
  "How the village grows": "Cómo crece la aldea",
  "Each step comes from a fight you win.": "Cada paso llega con un combate ganado.",
  "After Map {n}": "Tras el mapa {n}",
- "List": "Lista"
+ "List": "Lista",
+ "Map {n} · {i}/{m}": "Mapa {n} · {i}/{m}"
 }

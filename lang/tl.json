@@ -7543,7 +7543,6 @@
  "{place} · {n}/{m} wins": "{place} · {n}/{m} panalo",
  "{place} · Map {n}": "{place} · Mapa {n}",
  "{place}, something to collect": "{place}, may makukuha",
- "Map {n} · {i} of {m}": "Mapa {n} · {i} ng {m}",
  "The Clearing": "Ang Kaingin",
  "The Estate": "Ang Lupain",
  "The Hamlet": "Ang Sitio",
@@ -7557,5 +7556,6 @@
  "How the village grows": "Paano lumalago ang nayon",
  "Each step comes from a fight you win.": "Bawat hakbang ay galing sa napanalunang laban.",
  "After Map {n}": "Pagkatapos ng Mapa {n}",
- "List": "Listahan"
+ "List": "Listahan",
+ "Map {n} · {i}/{m}": "Mapa {n} · {i}/{m}"
 }

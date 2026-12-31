@@ -7544,7 +7544,6 @@
  "{place} · {n}/{m} wins": "{place} · 勝利 {n}/{m}",
  "{place} · Map {n}": "{place} · マップ {n}",
  "{place}, something to collect": "{place}、受け取れるものあり",
- "Map {n} · {i} of {m}": "マップ {n} · {i}/{m}",
  "The Clearing": "森の空き地",
  "The Estate": "荘園",
  "The Hamlet": "小さな集落",
@@ -7558,5 +7557,6 @@
  "How the village grows": "村の育ちかた",
  "Each step comes from a fight you win.": "一歩ごとに、勝った戦いがある。",
  "After Map {n}": "マップ {n} のあと",
- "List": "リスト"
+ "List": "リスト",
+ "Map {n} · {i}/{m}": "マップ {n} · {i}/{m}"
 }

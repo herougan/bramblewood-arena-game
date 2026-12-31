@@ -12955,17 +12955,18 @@ html[data-layout="A"] #nav3Tabs .n3l{max-width:100%; overflow:hidden; text-overf
 .vl-hit:focus-visible{outline:none;} .vl-hit:focus-visible .vl-sg > span{outline:3px solid #ffd98a; outline-offset:3px;}
 .vl-hit.is-plot{cursor:default;} .vl-hit.is-plot .vl-sg > span{background:#6b5236; font-size:13px;}
 .vl-hit.is-won{cursor:pointer;} .vl-hit.is-won .vl-sg > span{background:#e8c15c; color:#2a1c08; box-shadow:inset 0 2px 0 #f7e09a, 0 0 0 2px #2f2013, 0 4px 0 #a87d1d; font-size:15px;}
-.vl-lan{flex:none; width:22px; height:26px; margin:-10px -6px 0 0; transform-origin:50% 0; animation:vlSway 2.4s steps(5) infinite alternate;} .vl-lan path:first-child{fill:#e8d3a6;}
+.vl-lan{flex:none; width:22px; height:26px; margin:-10px -6px 0 0; transform-origin:50% 0; animation:vlSway 2.4s steps(5) infinite alternate;} .vl-lan path:first-child{fill:var(--vl-lo, var(--ink));} body.vl-on[data-tab="home"]{--vl-lo:#e8d3a6;} .vl-hit.is-won{--vl-lo:#2f2013;}
 .vl-plate, .vl-dock{position:absolute; z-index:2; background:#4a3520 var(--vl-plank) 0 0/144px 42px; image-rendering:pixelated; color:#fff6e4; box-shadow:inset 0 2px 0 #7d5a35, 0 0 0 2px #2f2013, 0 4px 6px rgba(47,32,19,.4);}
 .vl-plate{left:max(10px, env(safe-area-inset-left, 0px)); top:calc(6px + env(safe-area-inset-top, 0px)); height:44px; padding:0 16px; border:0; border-radius:8px; font:800 18px/1 'Baloo 2', system-ui, sans-serif; cursor:pointer;} .vl-plate:active{transform:translateY(1px);} .vl-plate:focus-visible{outline:3px solid #ffd98a; outline-offset:3px;}
 .vl-dock{left:8px; right:8px; bottom:8px; display:flex; align-items:center; gap:12px; min-height:76px; box-sizing:border-box; padding:10px; border-radius:10px;}
 .vl-foe{flex:none; display:grid; place-items:center; width:56px; height:56px; overflow:hidden; border-radius:10px; background:#2f2013; font-size:30px;} .vl-foe .card-art-img{width:100%; height:100%; object-fit:cover; image-rendering:auto;}
-.vl-dock p{flex:1; min-width:0; margin:0;} .vl-dock small{display:block; color:#e8d3a6; font-size:13px;} .vl-dock p b{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font:800 18px/1.15 'Baloo 2', system-ui, sans-serif;}
+.vl-dock p{flex:1; min-width:0; margin:0;} .vl-dock small{display:block; color:#e8d3a6; font-size:13px;} .vl-dock p b{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; hyphens:auto; font:800 18px/1.15 'Baloo 2', system-ui, sans-serif;}
 .vl-go{flex:none; min-height:52px; padding:0 16px; border:0; border-radius:14px; background:#e8c15c; color:#2a1c08; box-shadow:0 4px 0 #a87d1d; font:800 18px 'Baloo 2', system-ui, sans-serif; white-space:nowrap; cursor:pointer; touch-action:manipulation;} .vl-go:active{transform:translateY(3px); box-shadow:0 1px 0 #a87d1d;} .vl-go:focus-visible{outline:3px solid #fff6e4; outline-offset:3px;} .vl-go[aria-disabled="true"]{background:#b9a886; box-shadow:0 4px 0 #7d6f55;}
 .vl-night .vl-sg > span{background:#332c21;} .vl-night .vl-hit.is-plot .vl-sg > span{background:#26211a; color:#d8cdb8;} .vl-night .vl-hit.is-won .vl-sg > span{background:#e8c15c;} .vl-night .vl-plate, .vl-night .vl-dock{background-color:#8a8296; background-blend-mode:multiply;}
 @media (min-width:768px){ .vl-dock{left:auto; right:16px; bottom:16px; width:min(416px, calc(100% - 32px));} .vl-plate{top:calc(10px + env(safe-area-inset-top, 0px)); left:16px;} }
 @media (min-width:900px){ .vl-sg > span{font-size:17px;} .vl-hit.is-plot .vl-sg > span{font-size:15px;} .vl-hit.is-won .vl-sg > span{font-size:17px;} }
 @media not all and (min-width:768px){ .vl{bottom:calc(50px + env(safe-area-inset-bottom, 0px));} }
+@media (max-width:400px){ .vl-dock{gap:8px;} .vl-foe{width:48px; height:48px;} .vl-dock p b{font-size:16px;} .vl-go{padding:0 12px; font-size:16px;} } @media (max-width:375px){ .vl-dock p b{font-size:14.5px;} }
 #nav3Tabs button[hidden]{display:none !important;}
 #nav3Tabs .vl-lan{position:absolute; left:calc(50% + 6px); top:2px; width:18px; height:21px; margin:0;} #nav3Tabs button{position:relative;} #nav3Avatar .vl-lan{position:absolute; right:-5px; top:-3px; width:18px; height:21px; margin:0;}
 html[data-layout="A"] body.vl-on[data-tab="home"] #nav3Tabs{background:#4a3520 var(--vl-plank) 0 0/144px 100%; image-rendering:pixelated; border-top:0; box-shadow:inset 0 3px 0 #2f2013;}
@@ -13899,8 +13900,8 @@ body:not(.bw-in-match) :is(.btn.small, .ib-btn, .dlg-hide, .modal-close-btn, .pg
 <script id="bwEngineBlock" src="assets/js/engine.f630d332cb.js" onerror="bwPartMissing(this)"></script>
 <script src="assets/js/core.8d32509ea2.js" onerror="bwPartMissing(this)"></script>
 <script src="assets/js/fx.67b79358eb.js" onerror="bwPartMissing(this)"></script>
-<script src="assets/js/ui.4d5e588c5e.js" onerror="bwPartMissing(this)"></script>
-<script src="assets/js/texts.325145dfa4.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/ui.5dc09d896e.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/texts.2018582357.js" onerror="bwPartMissing(this)"></script>
 <script src="assets/js/screens.63ceda776c.js" onerror="bwPartMissing(this)"></script>
 <script id="bwLateBoot">var __bwLateIn = {};
 function __bwLate(urls, fns, objs){
@@ -13973,7 +13974,7 @@ window.__bwEngineText = function(){ return new Promise(function(res, rej){
 <script src="assets/js/lib-flip.d2d2f30a87.js" onerror="bwPartMissing(this)"></script>
 <script>if(typeof gsap!=='undefined' && typeof Flip!=='undefined'){ gsap.registerPlugin(Flip); }</script>
 <script src="assets/js/lib-cloud.84ee9bf456.js" onerror="bwPartMissing(this)"></script>
-<script id="bwBuild">const BUILD_ID="a1dd65f25ffe",BUILD_CARD_HASH="d7250d81c585d1d79a04bf97148eb181475adafe7e1fdf5d4e26319f80a25f19",__BW_URLS={"data":{"ref-decks": "assets/js/ref-decks.2fadad16b5.js", "skill-costs": "assets/js/skill-costs.3778933621.js", "card-notes": "assets/js/card-notes.f5abf22649.js", "admin-data": "assets/js/admin-data.6fcb960d62.js", "pro-fights": "assets/js/pro-fights.88a2a034bf.js"},"group":{"admin": "assets/js/grp-admin.7fea96c300.js", "expedition": "assets/js/grp-expedition.bd0a410e18.js", "village": "assets/js/grp-village.59669c17dd.js", "pack": "assets/js/grp-pack.3e5e344815.js", "fx-a": "assets/js/fx-a.15fe837909.js", "fx-b": "assets/js/fx-b.fc46f34d44.js", "fx-c": "assets/js/fx-c.facfba5b0e.js", "fx-d": "assets/js/fx-d.f11955696a.js", "fx-e": "assets/js/fx-e.6bbe89c571.js", "fx-f": "assets/js/fx-f.8b0b967af2.js", "fx-g": "assets/js/fx-g.1ff084c082.js", "fx-h": "assets/js/fx-h.57b16fa7cc.js", "boardfx": "assets/js/boardfx.a1eb23d406.js", "story2": "assets/js/grp-story2.e18f69eb64.js", "puzzle": "assets/js/grp-puzzle.d814264fd1.js", "vfxreel": "assets/js/grp-vfxreel.3eeab88aa4.js"}};</script>
+<script id="bwBuild">const BUILD_ID="846f7610fd18",BUILD_CARD_HASH="d7250d81c585d1d79a04bf97148eb181475adafe7e1fdf5d4e26319f80a25f19",__BW_URLS={"data":{"ref-decks": "assets/js/ref-decks.2fadad16b5.js", "skill-costs": "assets/js/skill-costs.3778933621.js", "card-notes": "assets/js/card-notes.f5abf22649.js", "admin-data": "assets/js/admin-data.6fcb960d62.js", "pro-fights": "assets/js/pro-fights.88a2a034bf.js"},"group":{"admin": "assets/js/grp-admin.7fea96c300.js", "expedition": "assets/js/grp-expedition.bd0a410e18.js", "village": "assets/js/grp-village.59669c17dd.js", "pack": "assets/js/grp-pack.3e5e344815.js", "fx-a": "assets/js/fx-a.15fe837909.js", "fx-b": "assets/js/fx-b.fc46f34d44.js", "fx-c": "assets/js/fx-c.facfba5b0e.js", "fx-d": "assets/js/fx-d.f11955696a.js", "fx-e": "assets/js/fx-e.6bbe89c571.js", "fx-f": "assets/js/fx-f.8b0b967af2.js", "fx-g": "assets/js/fx-g.1ff084c082.js", "fx-h": "assets/js/fx-h.57b16fa7cc.js", "boardfx": "assets/js/boardfx.a1eb23d406.js", "story2": "assets/js/grp-story2.e18f69eb64.js", "puzzle": "assets/js/grp-puzzle.d814264fd1.js", "vfxreel": "assets/js/grp-vfxreel.3eeab88aa4.js"}};</script>
 <script src="assets/js/cards.ec9f788317.js" onerror="bwPartMissing(this)"></script>
 <script src="assets/js/tables.ca13227245.js" onerror="bwPartMissing(this)"></script>
 <script src="assets/js/appf00.b8fb04e99f.js" onerror="bwPartMissing(this)"></script>
@@ -13987,7 +13988,7 @@ window.__bwEngineText = function(){ return new Promise(function(res, rej){
 <script src="assets/js/appf08.da4307aac5.js" onerror="bwPartMissing(this)"></script>
 <script src="assets/js/appf09.be16a1359a.js" onerror="bwPartMissing(this)"></script>
 <script src="assets/js/appf10.f3a656f25d.js" onerror="bwPartMissing(this)"></script>
-<script src="assets/js/appf11.fd20468ddc.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/appf11.38e660ef8f.js" onerror="bwPartMissing(this)"></script>
 <script id="bwAppBlock" src="assets/js/app.0d6b600d84.js" onerror="bwPartMissing(this)"></script>
 </body>
 </html>

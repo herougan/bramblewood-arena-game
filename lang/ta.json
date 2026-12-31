@@ -7545,7 +7545,6 @@
  "{place} · {n}/{m} wins": "{place} · வெற்றி {n}/{m}",
  "{place} · Map {n}": "{place} · வரைபடம் {n}",
  "{place}, something to collect": "{place}, சேகரிக்க ஒன்று உள்ளது",
- "Map {n} · {i} of {m}": "வரைபடம் {n} · {i}/{m}",
  "The Clearing": "வெட்டவெளி",
  "The Estate": "பண்ணை",
  "The Hamlet": "குக்கிராமம்",
@@ -7559,5 +7558,6 @@
  "How the village grows": "கிராமம் வளரும் விதம்",
  "Each step comes from a fight you win.": "ஒவ்வொரு படியும் நீ வெல்லும் சண்டையிலிருந்து.",
  "After Map {n}": "வரைபடம் {n}க்குப் பின்",
- "List": "பட்டியல்"
+ "List": "பட்டியல்",
+ "Map {n} · {i}/{m}": "வரைபடம் {n} · {i}/{m}"
 }

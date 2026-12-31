@@ -7544,7 +7544,6 @@
  "{place} · {n}/{m} wins": "{place} · {n}/{m} victoires",
  "{place} · Map {n}": "{place} · Carte {n}",
  "{place}, something to collect": "{place}, quelque chose à récupérer",
- "Map {n} · {i} of {m}": "Carte {n} · {i} sur {m}",
  "The Clearing": "La Clairière",
  "The Estate": "Le Domaine",
  "The Hamlet": "Le Hameau",
@@ -7558,5 +7557,6 @@
  "How the village grows": "Comment le village grandit",
  "Each step comes from a fight you win.": "Chaque étape vient d'un combat gagné.",
  "After Map {n}": "Après la carte {n}",
- "List": "Liste"
+ "List": "Liste",
+ "Map {n} · {i}/{m}": "Carte {n} · {i}/{m}"
 }

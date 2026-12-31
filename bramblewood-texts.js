@@ -5924,7 +5924,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.vl-camp-wait": "{place} · {n}/{m} wins",
   "ui.vl-plot": "{place} · Map {n}",
   "ui.vl-lit": "{place}, something to collect",
-  "ui.vl-at": "Map {n} · {i} of {m}",
+  "ui.vl-at": "Map {n} · {i}/{m}",
   "ui.vl-age-0": "The Clearing",
   "ui.vl-age-1": "The Estate",
   "ui.vl-age-2": "The Hamlet",

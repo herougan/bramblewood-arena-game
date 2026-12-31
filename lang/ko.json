@@ -7545,7 +7545,6 @@
  "{place} · {n}/{m} wins": "{place} · 승리 {n}/{m}",
  "{place} · Map {n}": "{place} · 맵 {n}",
  "{place}, something to collect": "{place}, 받을 것이 있음",
- "Map {n} · {i} of {m}": "맵 {n} · {i}/{m}",
  "The Clearing": "숲속 빈터",
  "The Estate": "영지",
  "The Hamlet": "작은 마을",
@@ -7559,5 +7558,6 @@
  "How the village grows": "마을이 자라는 법",
  "Each step comes from a fight you win.": "한 걸음마다 이긴 싸움이 있다.",
  "After Map {n}": "맵 {n} 이후",
- "List": "목록"
+ "List": "목록",
+ "Map {n} · {i}/{m}": "맵 {n} · {i}/{m}"
 }

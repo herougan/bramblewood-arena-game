@@ -7543,7 +7543,6 @@
  "{place} · {n}/{m} wins": "{place} · {n}/{m} Siege",
  "{place} · Map {n}": "{place} · Karte {n}",
  "{place}, something to collect": "{place}, etwas zum Einsammeln",
- "Map {n} · {i} of {m}": "Karte {n} · {i} von {m}",
  "The Clearing": "Die Lichtung",
  "The Estate": "Das Gut",
  "The Hamlet": "Der Weiler",
@@ -7557,5 +7556,6 @@
  "How the village grows": "So wächst das Dorf",
  "Each step comes from a fight you win.": "Jeder Schritt kommt von einem gewonnenen Kampf.",
  "After Map {n}": "Nach Karte {n}",
- "List": "Liste"
+ "List": "Liste",
+ "Map {n} · {i}/{m}": "Karte {n} · {i}/{m}"
 }

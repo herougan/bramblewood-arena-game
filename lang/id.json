@@ -7544,7 +7544,6 @@
  "{place} · {n}/{m} wins": "{place} · {n}/{m} menang",
  "{place} · Map {n}": "{place} · Peta {n}",
  "{place}, something to collect": "{place}, ada yang bisa diambil",
- "Map {n} · {i} of {m}": "Peta {n} · {i} dari {m}",
  "The Clearing": "Tanah Lapang",
  "The Estate": "Tanah Milik",
  "The Hamlet": "Dusun",
@@ -7558,5 +7557,6 @@
  "How the village grows": "Cara desa tumbuh",
  "Each step comes from a fight you win.": "Tiap langkah datang dari pertarungan yang kau menangkan.",
  "After Map {n}": "Setelah Peta {n}",
- "List": "Daftar"
+ "List": "Daftar",
+ "Map {n} · {i}/{m}": "Peta {n} · {i}/{m}"
 }

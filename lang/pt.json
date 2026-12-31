@@ -7544,7 +7544,6 @@
  "{place} · {n}/{m} wins": "{place} · {n}/{m} vitórias",
  "{place} · Map {n}": "{place} · Mapa {n}",
  "{place}, something to collect": "{place}, algo para recolher",
- "Map {n} · {i} of {m}": "Mapa {n} · {i} de {m}",
  "The Clearing": "A Clareira",
  "The Estate": "A Quinta",
  "The Hamlet": "O Povoado",
@@ -7558,5 +7557,6 @@
  "How the village grows": "Como a aldeia cresce",
  "Each step comes from a fight you win.": "Cada passo vem de um combate ganho.",
  "After Map {n}": "Após o mapa {n}",
- "List": "Lista"
+ "List": "Lista",
+ "Map {n} · {i}/{m}": "Mapa {n} · {i}/{m}"
 }
