@@ -10,11 +10,11 @@ const read = f=> fs.readFileSync(path.join(L.ROOT, f), 'utf8');
 const src = read('arena_app.js'), tpl = read('arena_template.html');
 
 const calls = src.split('\n').filter(l=> !/^\s*\/\//.test(l) && /location\.(reload|replace|assign)\(|history\.go\(/.test(l));
-// 3 account buttons of the debug bar, sign out and switch, the two damaged-card-data notices (onBtn), Update's loader, 3 admin resets
-ok(calls.length === 10, 'every reload call in arena_app.js is one of the 11 known ones, all behind a tap (' + calls.length + '); a new one must be a tap too');
+// 3 account buttons of the debug bar, the clean reload behind them, Update, sign out, 3 admin resets
+ok(calls.length === 9, 'every reload call in arena_app.js is one of the 9 known ones, all behind a tap (' + calls.length + '); a new one must be a tap too');
 ok(calls.filter(l=> /versionBanner\(/.test(l)).every(l=> /'Reload', \(\)=> location\.reload\(\)/.test(l)), 'the damaged-data notices reload only from their button');
 ok((src.match(/ui27GoUpdate\(/g) || []).length === 2 && /'Update', \(\)=> ui27GoUpdate\(/.test(src), 'the new version loads only from the Update button');
-ok(!/serviceWorker\s*\.\s*register/.test(src) && !/http-equiv=["']refresh/i.test(tpl), 'no service worker, no meta refresh');
+ok(!/controllerchange/.test(src + tpl) && !/http-equiv=["']refresh/i.test(tpl), 'the service worker (OPT6, 12-31) never turns the page over by itself, no meta refresh');
 
 (async()=>{
   const {chromium} = L.pwLib();
