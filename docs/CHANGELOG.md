@@ -6,7 +6,7 @@
 - **Fixed:** the white frame round the strip while you tear it; faction packs' card backs wear their own crest, not a big acorn.
 - **Numbers:** the start downloads no more than before (1,381,803 -> 1,381,670 bytes, with the batch's late files) and no pack picture; the Shop's nine shelf pictures are 76 KB together, a pack to open 25-37 KB more. On a processor 4x slower, 12 packs each, median: longest wait while the pack arrives 160 -> 143 ms, in the tear 338 -> 288; tear to first card 1156 -> 1019 ms.
 - **Refers to:** (a) Hearthstone and Pokemon TCG Pocket, the pack as a real object · (b) Disney's anticipation and follow-through; Peak-end rule. Read first: `docs/knowledge/pack-opening.md`.
-- **Code:** `boosterHTML`, `openPackView`, `packOddsRows`, `.pk` over the Detail card's engine; pictures from `tools/art/art33_packs.py`, copied to `assets/packs/`. Decisions PACKART1-1..3. Test: `tests/packart1-2026-12-31.js`. Pictures: `docs/design/packart1/`.
+- **Code:** `boosterHTML`, `openPackView`, `packOddsRows`, `.pk-obj` over the Detail card's engine; pictures from `tools/art/art33_packs.py`, copied to `assets/packs/`. Decisions PACKART1-1..3. Test: `tests/packart1-2026-12-31.js`. Pictures: `docs/design/packart1/`.
 ## 2026-12-31 Package OPT18: a guest's first screen no longer waits for the database library
 - **Players:** the first download is another 52 KB smaller (1.38 MB). Signed-in players notice nothing: the library still comes with their page. A guest gets it a moment after the first screen; a tap on the sign-in button waits for it.
 - **Code:** `cloudLib` in arena_app.js, the `lib-cloud` line in assemble_arena.py (written into the page only when the device holds a sign-in). Test: `tests/opt18-2026-12-31.js`.
