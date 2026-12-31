@@ -84,7 +84,7 @@ const PATHS = {
       await ev(pg, "Object.defineProperty(document, 'visibilityState', {value: 'hidden', configurable: true}); Object.defineProperty(document, 'hidden', {value: true, configurable: true}); document.dispatchEvent(new Event('visibilitychange'))"); await wait(pg, 1500);
       await ev(pg, "Object.defineProperty(document, 'visibilityState', {value: 'visible', configurable: true}); Object.defineProperty(document, 'hidden', {value: false, configurable: true}); document.dispatchEvent(new Event('visibilitychange')); dispatchEvent(new Event('online'))"); await wait(pg, 1500);
       await ev(pg, "dispatchEvent(new Event('pagehide')); dispatchEvent(new Event('beforeunload'))"); await wait(pg, 500); }
-    await take(); out[name] = {ran: [...ran], all: [...all]}; console.log(name, held ? 'synchronous reads: ' + reads.length + (reads.length ? ' ' + reads.join(' || ').slice(0, 700) : '') : ran.size + ' functions ran'); await cx.close(); if(S){ S.close(); st.close(); }
+    await take(); out[name] = {ran: [...ran, ...reads.map(r=> r.split(" ")[1]).filter(n=> all.has(n))], all: [...all], reads}; console.log(name, held ? 'synchronous reads: ' + reads.length + (reads.length ? ' ' + reads.join(' || ').slice(0, 700) : '') : ran.size + ' functions ran'); await cx.close(); if(S){ S.close(); st.close(); }
   }));
   await b.close(); site.close(); fs.writeFileSync(opt('--out', '/tmp/bw-app-cov.json'), JSON.stringify(out));
 })().catch(e=>{ console.error(e); process.exit(1); });

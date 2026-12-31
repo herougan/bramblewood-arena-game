@@ -21,10 +21,10 @@ function __bwLate(urls, fns, objs){
     try{ sessionStorage.setItem('bw_piece_retry', '1'); }catch(e){} // the note with its button, never a reload by itself (the page's load event cleared the once-only mark)
     bwPartMissing();
   }
-  function read(part){
+  function read(part, who){
     if(__bwLateIn[part]) return;
     if(leaving){ freeze(); throw new Error('not read while the page is closing: ' + part); } // a half answer must not be saved
-    window.__bwLateSync.push(part + ' ' + String(new Error().stack || '').split('\n').slice(3, 6).map(l=> l.trim()).join(' < '));
+    window.__bwLateSync.push(part + (who ? ' ' + who : '') + ' ' + String(new Error().stack || '').split('\n').slice(3, 6).map(l=> l.trim()).join(' < '));
     let text = null;
     for(let i = 0; i < 2 && text === null; i++){ try{ const x = new XMLHttpRequest(); x.open('GET', urls[part] + (i ? '?r=' + Date.now() : ''), false); x.send(); if(x.status === 200) text = x.responseText; }catch(e){} }
     if(text !== null){ const s = document.createElement('script'); s.textContent = text; document.head.appendChild(s); }
@@ -52,7 +52,7 @@ function __bwLate(urls, fns, objs){
     window.bwLateAll('appl00').then(go, go); return true; }; };
   // the file's own declaration takes the stand-in's place; it is handed the same this and arguments, and its return is the stand-in's
   for(const [part, list] of Object.entries(fns)) for(const name of list.split(' ')){
-    const stub = function(){ read(part); const f = window[name]; if(f === stub) throw new Error('late function missing: ' + name); return f.apply(this, arguments); }; window[name] = stub; }
+    const stub = function(){ read(part, name); const f = window[name]; if(f === stub) throw new Error('late function missing: ' + name); return f.apply(this, arguments); }; window[name] = stub; }
   for(const [name, part] of Object.entries(objs)){
     let proxy = null; const real = ()=>{ read(part); const o = window[name]; if(o === proxy) throw new Error('late object missing: ' + name); return o; };
     proxy = new Proxy({}, {get: (t, k)=> real()[k], set: (t, k, v)=>{ real()[k] = v; return true; }, has: (t, k)=> k in real(), deleteProperty: (t, k)=> delete real()[k],
