@@ -1,3 +1,13 @@
+## 2027-01-01 Package EXMODES: the Expedition is two modes on one set of rules (owner 01-01 03:43)
+- **Players:** the Expedition's home offers two ways, one line each. **Rivals** is the Expedition as it was: other walkers' armies, ten wins, three hearts. **The Wilds** is new: a map of three acts with every stop in sight, foes written for it, a bramble whose Health is carried from fight to fight, and one defeat ends the run. (Both names are suggestions.)
+- **In the Wilds** elites carry an artefact you see before the fight and may win; each act has one of two bosses, named on the map with its own rule from the first stop; six events; each leader sets out with an artefact. A win opens the next of 8 steps, each a rule harder, never a reward. Runs have a seed you can read, share and type.
+- **Nothing is power:** between runs only the open step, the Ledger and Expedition XP stay; the week's card pick as before. The Wilds move no rank and no day's best.
+- **Which is more fun:** your Expedition profile counts, on the device, runs begun, finished, won, begun again within a day, and where they end, for each mode.
+- **Also:** an Expedition fight's field cards now say what they do from the start (they read "?" for good, since a run marks nothing in the Codex).
+- Runs in progress go on; a Rivals run plays step for step as before (96 bot runs compared with the old model, all identical).
+- **Numbers:** NUMBERS
+- **Refers to:** (a) Slay the Spire, Inscryption (from memory: the search showed titles only) · (b) recognition over recall, visibility of system status (Nielsen). Read first: `docs/knowledge/async-and-roguelite.md`.
+- **Code:** `bramblewood-rogue.js` (`MODES`, `WILDS`, `STEPS`, `FOE_ROWS`, `wildFight`, `wildDone`), `bramblewood-expedition-ui.js` (EXMODES block, `expPathHTML`), `tools/rogue/wilds.js`. Test: `tests/exmodes-2027-01-01.js`. Design: `docs/design/exmodes-2027-01-01.md`; pictures: `docs/design/exmodes/`. Decisions EXMODES-1 to -6.
 ## 2026-12-31 Package FIRSTHOUR2: the first fifteen minutes say one thing at a time
 A script played a new player's whole way on the built page (name, side, both lessons, Map 0, the first pack, the village, a lost fight, the next day; phone and computer, both sides, English and German, reduced motion).
 - **Players, one message at a time:** on every screen size one toast shows, the next when it is gone (it was four at once on a computer; on a phone a new one threw the old one out unread). An error comes at once. Toasts wait for a guide tip, a map's name and a story scene; the road's news waits for the end of a fight (it lay over your first hand); a hint about the road waits until you are on the road.

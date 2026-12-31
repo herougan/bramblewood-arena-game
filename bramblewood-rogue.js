@@ -1212,8 +1212,8 @@ function mastery(meta, leader){ const L = (meta && meta.leaders && own(meta.lead
 // The save (spec 7): {meta, run} under KEY, a guest's as well. meta.n are counters (the larger wins on a merge, lastDay and the weeks too).
 function newMeta(){ return {v:1, unlocks:[], ledger:{boons:[], relics:[]}, n:{runs:0, clears:0, best:0, streak:0, lastDay:0, clearWeek:0, pickWeek:0, lastPlay:0, step:0}, daily:{}, pick:null, leaders:{}, best:null, modes:{}}; } // EXMODES: n.step the Wilds' highest open step, modes countOf's tallies
 // EXPASYNC2B (owner 17:09, for the rank and progress modules): a finished v 4 run's record. wentOutAt: the fight it ended on; opponents as met (bots: tier null).
-function runRecord(run, first){ return {kind:'expedition', mode: modeOf(run), ranked: !!run.ranked, wins: run.wins, losses: run.losses, opponents: (run.opps || []).map(o=> ({snapshotId: o.snapshotId, tier: o.tier, step: o.step})),
-  wentOutAt: run.fights, leader: run.leader, firstPlayOfDay: !!first}; }
+function runRecord(run, first){ return Object.assign(isWilds(run) ? {mode: 'wilds'} : {}, {kind:'expedition', ranked: !!run.ranked, wins: run.wins, losses: run.losses, opponents: (run.opps || []).map(o=> ({snapshotId: o.snapshotId, tier: o.tier, step: o.step})),
+  wentOutAt: run.fights, leader: run.leader, firstPlayOfDay: !!first}); }
 // EXMODES ("We can see whats more fun."): on this device, a mode at a time: runs begun, finished (won or fallen), won, begun again within a day of that mode's last
 // finished run, and where they ended (Rivals by round, the Wilds by act and stop). Runs of the old act map and of before 2027-01-01 are not counted.
 const DAY_MS = 864e5, STOP_KEY = /^(r\d{1,3}|a[1-3]-(fight|elite|boss|map))$/, countOf = (meta, m)=> (meta.modes = isObj(meta.modes) ? meta.modes : {})[m] = own(meta.modes, m) ? meta.modes[m] : {begun: 0, ended: 0, won: 0, again: 0, last: 0, at: {}};
