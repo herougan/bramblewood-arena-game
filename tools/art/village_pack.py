@@ -28,7 +28,8 @@ files = {'day': webp(sheet), 'night': webp(night(sheet))}
 for s in SHAPES: g = Image.open(f'{KIT}/ground-{s}.png').convert('RGB'); files[f'ground-{s}'] = webp(g); files[f'ground-{s}-night'] = webp(night(g.convert('RGBA')).convert('RGB'))
 
 lay = {s: {k: v for k, v in vc.LAY[s].items() if k != 'ground'} | {'size': Image.open(f'{KIT}/ground-{s}.png').size} for s in SHAPES}
-kit = {'v': hashlib.sha256(b''.join(files[k] for k in sorted(files))).hexdigest()[:8], 'sheet': sheet.size,
+kit = {'files': {f: f'art/village/{f}.webp?v={hashlib.sha256(b).hexdigest()[:8]}' for f, b in files.items()}, 'sheet': sheet.size,  # whole names: tools/build/release.py packs what the code names
+      
        'pieces': {n: [*art(n)[0].size, *art(n)[1], *at[n], art(n)[2]] for n in sorted(used)},
        'spans': {n: [v for r in vc.spans('plinth-small' if n == 'statue' else n) for v in (r or [0, 0])] for n in sorted(used)}, 'lay': lay}
 line = 'function vlKit(){ return vlKit.k || (vlKit.k = /*VL-KIT*/' + json.dumps(kit, separators=(',', ':')) + '/*VL-KIT-END*/); }'

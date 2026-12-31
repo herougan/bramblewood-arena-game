@@ -2976,7 +2976,8 @@ function setAtmosphere(id){
   const LIST_TABS = {deck:1, codex:1, shop:1, nest:1, profile:1};
   const frame = t=>{
     if(document.body.dataset.atmo !== id || cv._run !== run) return;
-    if(LIST_TABS[document.body.dataset.tab] || (id === 'live' && document.body.dataset.tab === 'home' && document.body.classList.contains('vl-on'))  ){ if(!cv._listCleared){ ctx.clearRect(0,0,VW,VH); cv._listCleared = true; } return nap(); } cv._listCleared = false;
+    LIST_TABS.home = id === 'live' && document.body.classList.contains('vl-on') ? 1 : 0;
+    if(LIST_TABS[document.body.dataset.tab]){ if(!cv._listCleared){ ctx.clearRect(0,0,VW,VH); cv._listCleared = true; } return nap(); } cv._listCleared = false;
     const inFight = typeof matchState !== 'undefined' && matchState && !matchState.over;
     if(inFight){ if(!paused){ ctx.clearRect(0,0,VW,VH); paused = true; document.body.classList.add('in-fight'); } return nap(); }
     if(paused){ paused = false; document.body.classList.remove('in-fight'); }

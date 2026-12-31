@@ -66191,6 +66191,8 @@ function villageLit(){
   put('you', ()=> homeReadyCount().a > 0, ()=> homeGo('achievements'));
   return lit;
 }
+// a text with a name in it, in the player's language now: the signs are measured before the page translator sees them
+function vlT(k, o){ const s = TX(k, o); try{ return BramblewoodI18n.translate(s) || s; }catch(e){ return s; } }
 // one tap on a place, in the scene or in the bar
 function villageGo(k, el){
   if(matchState && !matchState.over) return; const S = villageState(); try{ SoundKit.woodKnock(); }catch(e){}
@@ -66203,7 +66205,7 @@ const VL_LAMP = '<svg class="vl-lan" viewBox="0 0 11 13" shape-rendering="crispE
 // the lantern in the bar and on your picture (the scene draws its own); asked when a page opens and when the Notices close
 function villageLamps(lit){
   lit = villageOn() ? lit || villageLit() : {}; const put = (b, k, name)=>{ const has = b.querySelector('.vl-lan'); if(!!lit[k] === !!has) return; if(has){ has.remove(); b.removeAttribute('aria-label'); if(name) b.setAttribute('aria-label', name); }
-    else{ b.insertAdjacentHTML('beforeend', VL_LAMP); b.setAttribute('aria-label', _t(TX('ui.vl-lit'), {place: _t(name || VL[k].name())})); } };
+    else{ b.insertAdjacentHTML('beforeend', VL_LAMP); b.setAttribute('aria-label', vlT('ui.vl-lit', {place: _t(name || VL[k].name())})); } };
   document.querySelectorAll('#nav3Tabs [data-n3]').forEach(b=>{ const k = VL_BAR[b.dataset.n3]; if(k) put(b, k); }); const av = document.getElementById('nav3Avatar'); if(av) put(av, 'you', TX('ui.home-profile'));
 }
 function homeVillageHTML(rejoin){
@@ -72981,7 +72983,8 @@ function setAtmosphere(id){
   const LIST_TABS = {deck:1, codex:1, shop:1, nest:1, profile:1};
   const frame = t=>{
     if(document.body.dataset.atmo !== id || cv._run !== run) return;
-    if(LIST_TABS[document.body.dataset.tab] || (id === 'live' && document.body.dataset.tab === 'home' && document.body.classList.contains('vl-on')) /* 2026-12-31 (VILLAGE2): the village has its own fireflies, in the art's pixels */){ if(!cv._listCleared){ ctx.clearRect(0,0,VW,VH); cv._listCleared = true; } return nap(); } cv._listCleared = false;
+    LIST_TABS.home = id === 'live' && document.body.classList.contains('vl-on') ? 1 : 0; // 2026-12-31 (VILLAGE2): the village has its own fireflies, in the art's pixels
+    if(LIST_TABS[document.body.dataset.tab]){ if(!cv._listCleared){ ctx.clearRect(0,0,VW,VH); cv._listCleared = true; } return nap(); } cv._listCleared = false;
     const inFight = typeof matchState !== 'undefined' && matchState && !matchState.over;
     if(inFight){ if(!paused){ ctx.clearRect(0,0,VW,VH); paused = true; document.body.classList.add('in-fight'); } return nap(); }
     if(paused){ paused = false; document.body.classList.remove('in-fight'); }

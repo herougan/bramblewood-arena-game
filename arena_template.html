@@ -16696,13 +16696,13 @@ html[data-layout="A"] #nav3Tabs .n3l{max-width:100%; overflow:hidden; text-overf
 .vl-dim{inset:0; z-index:690; background:#1a1420; opacity:0; transition:opacity .5s;} .vl-dim.is-on{opacity:.38;}
 /* a place: its button lies over its picture, its name hangs below on a board */
 .vl-hit{z-index:800; margin:0; padding:0; min-width:0; min-height:0; border:0; background:none; box-shadow:none; color:inherit; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;}
-.vl-sg{position:absolute; transform-origin:50% -10px;}
+.vl-sg{transform-origin:50% -10px; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;} .vl-sg.is-plot{cursor:default;} .vl-sg.is-won{cursor:pointer;}
 .vl-sg > span{display:flex; align-items:center; justify-content:center; gap:6px; width:100%; height:100%; box-sizing:border-box; white-space:pre; text-align:center; border-radius:6px; background:#4a3520; color:#fff6e4; box-shadow:inset 0 2px 0 #7d5a35, 0 0 0 2px #2f2013, 0 4px 5px rgba(47,32,19,.45); font:800 15px/18px 'Baloo 2', system-ui, sans-serif;}
-.vl-hit:active .vl-sg > span{transform:translateY(2px);} .vl-hit:hover .vl-sg > span{background:#5a4128;}
-.vl-hit:focus-visible{outline:none;} .vl-hit:focus-visible .vl-sg > span{outline:3px solid #ffd98a; outline-offset:3px;}
-.vl-hit.is-plot{cursor:default;} .vl-hit.is-plot .vl-sg > span{background:#6b5236; font-size:13px;}
-.vl-hit.is-won{cursor:pointer;} .vl-hit.is-won .vl-sg > span{background:#e8c15c; color:#2a1c08; box-shadow:inset 0 2px 0 #f7e09a, 0 0 0 2px #2f2013, 0 4px 0 #a87d1d; font-size:15px;}
-.vl-lan{flex:none; width:22px; height:26px; margin:-10px -6px 0 0; transform-origin:50% 0; animation:vlSway 2.4s steps(5) infinite alternate;} .vl-lan path:first-child{fill:var(--vl-lo, var(--ink));} body.vl-on[data-tab="home"]{--vl-lo:#e8d3a6;} .vl-hit.is-won{--vl-lo:#2f2013;}
+:is(.vl-hit:active + .vl-sg, .vl-sg:active) > span{transform:translateY(2px);} :is(.vl-hit:hover + .vl-sg, .vl-sg:hover) > span{background:#5a4128;}
+.vl-hit:focus-visible{outline:none;} .vl-hit:focus-visible + .vl-sg > span{outline:3px solid #ffd98a; outline-offset:3px;}
+.vl-hit.is-plot{cursor:default;} .vl-sg.is-plot > span{background:#6b5236; font-size:13px;}
+.vl-hit.is-won{cursor:pointer;} .vl-sg.is-won > span{background:#e8c15c; color:#2a1c08; box-shadow:inset 0 2px 0 #f7e09a, 0 0 0 2px #2f2013, 0 4px 0 #a87d1d; font-size:15px;}
+.vl-lan{flex:none; width:22px; height:26px; margin:-10px -6px 0 0; transform-origin:50% 0; animation:vlSway 2.4s steps(5) infinite alternate;} .vl-lan path:first-child{fill:var(--vl-lo, var(--ink));} body.vl-on[data-tab="home"]{--vl-lo:#e8d3a6;} .vl-sg.is-won{--vl-lo:#2f2013;}
 /* the name plate and the Fight bar */
 .vl-plate, .vl-dock{position:absolute; z-index:2; background:#4a3520 var(--vl-plank) 0 0/144px 42px; image-rendering:pixelated; color:#fff6e4; box-shadow:inset 0 2px 0 #7d5a35, 0 0 0 2px #2f2013, 0 4px 6px rgba(47,32,19,.4);}
 .vl-plate{left:max(10px, env(safe-area-inset-left, 0px)); top:calc(6px + env(safe-area-inset-top, 0px)); height:44px; padding:0 16px; border:0; border-radius:8px; font:800 18px/1 'Baloo 2', system-ui, sans-serif; cursor:pointer;} .vl-plate:active{transform:translateY(1px);} .vl-plate:focus-visible{outline:3px solid #ffd98a; outline-offset:3px;}
@@ -16710,12 +16710,12 @@ html[data-layout="A"] #nav3Tabs .n3l{max-width:100%; overflow:hidden; text-overf
 .vl-foe{flex:none; display:grid; place-items:center; width:56px; height:56px; overflow:hidden; border-radius:10px; background:#2f2013; font-size:30px;} .vl-foe .card-art-img{width:100%; height:100%; object-fit:cover; image-rendering:auto;}
 .vl-dock p{flex:1; min-width:0; margin:0;} .vl-dock small{display:block; color:#e8d3a6; font-size:13px;} .vl-dock p b{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; hyphens:auto; font:800 18px/1.3 'Baloo 2', system-ui, sans-serif;}
 .vl-go{flex:none; min-height:52px; padding:0 16px; border:0; border-radius:14px; background:#e8c15c; color:#2a1c08; box-shadow:0 4px 0 #a87d1d; font:800 18px 'Baloo 2', system-ui, sans-serif; white-space:nowrap; cursor:pointer; touch-action:manipulation;} .vl-go:active{transform:translateY(3px); box-shadow:0 1px 0 #a87d1d;} .vl-go:focus-visible{outline:3px solid #fff6e4; outline-offset:3px;} .vl-go[aria-disabled="true"]{background:#b9a886; box-shadow:0 4px 0 #7d6f55;}
-.vl-night .vl-sg > span{background:#332c21;} .vl-night .vl-hit.is-plot .vl-sg > span{background:#26211a; color:#d8cdb8;} .vl-night .vl-hit.is-won .vl-sg > span{background:#e8c15c;} .vl-night .vl-plate, .vl-night .vl-dock{background-color:#8a8296; background-blend-mode:multiply;}
+.vl-night .vl-sg > span{background:#332c21;} .vl-night .vl-sg.is-plot > span{background:#26211a; color:#d8cdb8;} .vl-night .vl-sg.is-won > span{background:#e8c15c;} .vl-night .vl-plate, .vl-night .vl-dock{background-color:#8a8296; background-blend-mode:multiply;}
 @media (min-width:768px){ .vl-dock{left:auto; right:16px; bottom:16px; width:min(416px, calc(100% - 32px));} .vl-plate{top:calc(10px + env(safe-area-inset-top, 0px)); left:16px;} }
 @media (min-width:768px) and (max-height:480px){ .vl-dock{width:300px; bottom:8px; min-height:60px; padding:6px 8px; gap:8px;} .vl-foe{width:44px; height:44px;} .vl-dock p b{font-size:15px;} .vl-go{min-height:44px; padding:0 12px; font-size:16px;} } /* a phone on its side: the Market keeps its name */
-@media (min-width:900px){ .vl-sg > span{font-size:17px;} .vl-hit.is-plot .vl-sg > span{font-size:15px;} .vl-hit.is-won .vl-sg > span{font-size:17px;} }
+@media (min-width:900px){ .vl-sg > span{font-size:17px;} .vl-sg.is-plot > span{font-size:15px;} .vl-sg.is-won > span{font-size:17px;} }
 @media not all and (min-width:768px){ .vl{bottom:calc(50px + env(safe-area-inset-bottom, 0px));} }
-@media (max-width:400px){ .vl-dock{gap:8px;} .vl-foe{width:48px; height:48px;} .vl-dock p b{font-size:16px;} .vl-go{padding:0 12px; font-size:16px;} } @media (max-width:375px){ .vl-dock p b{font-size:14.5px;} }
+@media (max-width:560px){ .vl-dock{gap:8px;} .vl-foe{width:48px; height:48px;} .vl-dock p b{font-size:clamp(14px, 4.1vw, 18px);} .vl-go{padding:0 12px; font-size:clamp(16px, 4.4vw, 18px);} }
 /* the game's own bars on this page */
 #nav3Tabs button[hidden]{display:none !important;}
 #nav3Tabs .vl-lan{position:absolute; left:calc(50% + 6px); top:2px; width:18px; height:21px; margin:0;} #nav3Tabs button{position:relative;} #nav3Avatar .vl-lan{position:absolute; right:-5px; top:-3px; width:18px; height:21px; margin:0;}

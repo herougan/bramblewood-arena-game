@@ -5717,7 +5717,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.rp1-leave-run": "You leave this run for good. The parts you won are paid now; the others play on.",
   "ui.rp1-run-stale": "The game was updated, so your paused dungeon run can't go on. Your Energy came back.",
   "ui.rp1-hint-raid": "Finish in the top 1% of a raid that falls",
-  "ui.vl-next": "Win Map {n} to grow",
   "ui.editor-whole-deck": "Show the whole deck",
   "ui.editor-no-match": "No card matches “{q}”",
   "ui.editor-clear-search": "Clear search",

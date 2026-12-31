@@ -4219,7 +4219,7 @@ function homePlaces(){
 }
 function villageLamps(lit){
   lit = villageOn() ? lit || villageLit() : {}; const put = (b, k, name)=>{ const has = b.querySelector('.vl-lan'); if(!!lit[k] === !!has) return; if(has){ has.remove(); b.removeAttribute('aria-label'); if(name) b.setAttribute('aria-label', name); }
-    else{ b.insertAdjacentHTML('beforeend', VL_LAMP); b.setAttribute('aria-label', _t(TX('ui.vl-lit'), {place: _t(name || VL[k].name())})); } };
+    else{ b.insertAdjacentHTML('beforeend', VL_LAMP); b.setAttribute('aria-label', vlT('ui.vl-lit', {place: _t(name || VL[k].name())})); } };
   document.querySelectorAll('#nav3Tabs [data-n3]').forEach(b=>{ const k = VL_BAR[b.dataset.n3]; if(k) put(b, k); }); const av = document.getElementById('nav3Avatar'); if(av) put(av, 'you', TX('ui.home-profile'));
 }
 function renderHome(){
