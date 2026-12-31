@@ -3234,10 +3234,11 @@ const Music2 = (()=>{
       if(verb){ const s = oc.createGain(); s.gain.value = send; p.connect(s); s.connect(verb); } return (buses[part] = g); };
     const ev = (solo ? plan.ev.filter(e=> solo.has(e.part.replace(/^pad[LR]$/, 'pad'))) : plan.ev).slice().sort((a, b)=> a.t - b.t), total = plan.L + TAIL, live = [], t0 = Date.now();
     let i = 0, built = 0;
-    const sched = upTo=>{ const s0 = Date.now(); R = myR; while(i < ev.length && ev[i].t < upTo){ const e = ev[i++], vg = oc.createGain(); vg.connect(bus(e.part)); live.push([vg, INST[e.inst](oc, vg, e.t, e.f, e.d, e.v, nz)]); } built += Date.now() - s0; };
-    return Promise.all(noises).then(()=> new Promise((res, rej)=> idle(()=>{ try{ sched(WIN + 0.25);
-      for(let s = WIN; s < total - 0.1; s += WIN) oc.suspend(s).then(()=>{ try{ for(let k = live.length - 1; k >= 0; k--) if(live[k][1] < s){ live[k][0].disconnect(); live.splice(k, 1); } sched(s + WIN + 0.25); }catch(err){ rej(err); } oc.resume(); });
-      oc.startRendering().then(buf=>{ const N = Math.round(plan.L*buf.sampleRate);
+    const sched = upTo=> new Promise((done, no)=>{ const step = ()=>{ try{ const s0 = performance.now(); R = myR; while(i < ev.length && ev[i].t < upTo){ const e = ev[i++], vg = oc.createGain(); vg.connect(bus(e.part)); live.push([vg, INST[e.inst](oc, vg, e.t, e.f, e.d, e.v, nz)]);
+      if(performance.now() - s0 > 5 && !document.hidden){ built += performance.now() - s0; return setTimeout(step, 4); } } built += performance.now() - s0; done(); }catch(err){ no(err); } }; step(); });
+    return Promise.all(noises).then(()=> new Promise((res, rej)=> idle(()=>{ try{
+      for(let s = WIN; s < total - 0.1; s += WIN) oc.suspend(s).then(()=>{ for(let k = live.length - 1; k >= 0; k--) if(live[k][1] < s){ live[k][0].disconnect(); live.splice(k, 1); } return sched(s + WIN + 0.25); }).catch(rej).then(()=> oc.resume());
+      sched(WIN + 0.25).then(()=> oc.startRendering()).then(buf=>{ const N = Math.round(plan.L*buf.sampleRate);
         for(let ch = 0; ch < buf.numberOfChannels; ch++){ const d = buf.getChannelData(ch); if(!plan.sting) for(let k = N; k < d.length; k++) d[k - N] += d[k]; }
         let sum = 0, cnt = 0, pk = 0; const a = buf.getChannelData(0), b = buf.getChannelData(1), end = plan.sting ? a.length : N;
         for(let k = 0; k < end; k += 7){ const x = Math.max(Math.abs(a[k]), Math.abs(b[k])); sum += a[k]*a[k] + b[k]*b[k]; cnt += 2; if(x > pk) pk = x; }

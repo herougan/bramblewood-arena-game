@@ -68,6 +68,9 @@ Last 24 h, edge log, one account in Admin Mode. Per-call table: `docs/perf/serve
 | C12 | Effect files write their styles rule by rule | 151 parses of growing sheets, 50-170 ms a file at 4x | once a file | OPT9 | under 50 ms a file, same 1,260 rules |
 | C13 | Every button (`tools/perf/taps.js`, 4x) | Home, map, deck: half answer within 128 ms, nine in ten 416; Codex and Forge 224 / 344; Shop and Nest 128 / 288; a fight 104 / 416 | under 200 (INP), slow ones by name | open: Codex tab 520, first card 430, Edit Deck 416 | |
 | C14 | Ten fights in one page (`tools/perf/leak3.js`) | nodes 6,432 to 6,457, listeners 737 to 724, heap 22.6 to 28.1 MB | nothing grows | closed | |
+| C17 | The board guard's reads, every frame (`/tmp/opt9/guard.js`: as it is, off, read after layout) | 4 of 33 s of three turns are charged to it | not its own: the frame's style pass is due anyway (1,578 passes with it, 1,534 without; reading later costs more) | left alone | |
+| C18 | The fight's parked buttons are fitted after every round | three layouts, 120-170 ms at 4x | nothing to fit in layouts A and C | OPT20 | 0 |
+| C19 | A second of music laid out in one task | 30-110 ms at 4x, 30 to 60 times a piece | 5 ms steps | OPT20 | steps of 5 ms, same samples |
 | C7 | AVIF for the paintings | 24 paintings, equal likeness (SSIM .991): 18% smaller, 20x slower to encode, heavier to decode | not worth it | | |
 
 ## D. Database (advisors 2026-12-30)
