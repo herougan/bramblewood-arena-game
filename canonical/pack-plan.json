@@ -9368,7 +9368,8 @@
    "where": [
     "list:m5@17"
    ],
-   "flag": "unobtainable: on a map list (an enemy card only)"
+   "flag": "unobtainable: on a map list (an enemy card only)",
+   "awaitingSource": true
   },
   "supernova-jelly": {
    "source": "none",
