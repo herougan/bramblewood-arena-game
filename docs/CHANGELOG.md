@@ -1,3 +1,12 @@
+## 2026-12-31 Package PLATFORM1: the game packed for other places (owner 12-30 19:06)
+- **Players of the site:** nothing changes.
+- **Elsewhere:** one tool (`python3 tools/build/release.py --target poki|crazygames|itch|android|ios|huawei|desktop`) packs the built game for a web portal, a phone or the desktop: only what ships, every file the game can ask for checked, each place's limits checked. A new player's first fight stands after 3.8 MB on a portal (Poki asks for under 8). The game's folder for PC / Mac went from 123 to 60 MB (staging art and admin files were in it).
+- **What a place allows** is one value in the page (`BW` in arena_app.js reads it): no Google outside our site; guests only on Poki and CrazyGames, where packs open without an account; no link to a "new version" a reload cannot bring; the full-screen button only where it works.
+- **Without storage** (a private window, a strict frame) the game plays from memory and says that progress is not kept. On phones the save has a second copy in the app's own preferences and comes back when the system empties the web view's storage.
+- **Closed:** our admin tools open on "localhost", and the phone apps run on "localhost": every phone player would have had them.
+- **Refers to:** (a) Poki's and CrazyGames' published rules, itch.io's limits (`docs/knowledge/platforms.md`) · (b) Capacitor's storage guide: a web view's storage is transient.
+- **Code:** `tools/build/release.py`, `release-head.js` (first script of a packed page), `mobile/` (Capacitor 9: Android, Huawei, iPhone; no APK or iPhone build made yet), `electron/stage.js` through the same tool, `.github/workflows/mobile-build.yml` (by hand, not run yet). Test: `tests/platform1-2026-12-31.js`.
+
 ## 2026-12-31 Package TESTDEBT10: what the whole suite found (owner 12-30 23:58)
 - **Players:** on a small bramble the blue Shield number no longer covers the Health heart (278 hid the 4 of 470 in a raid on a phone); two "try again" notices are translated.
 - **Tests:** unit themes and the fight matrix follow the two retuned cards; `mk` closes a tip that holds the round and waits for a slow versus screen; six stale checks point at today's code; `tests/run.js` writes a line per finished test (`tests/out/progress.log`), and computing tests and simulations stand still while something is timed.

@@ -1,6 +1,6 @@
 // Puts the packed game into electron/game/ (2026-10-17, roadmap §4). Run: node stage.js
-// 2026-12-31 (package PLATFORM1): tools/build/release.py packs every place the game ships to, the desktop too (it was a copy of whole folders here: 121 MB with staging art and the
-// Admin's files, now about 61), checks that every file the game can ask for is in it, and adds the script fonts.
+// 2026-12-31 (package PLATFORM1): tools/build/release.py packs every place the game ships to, the desktop too (it was a copy of whole folders here: 123 MB with staging art and the
+// Admin's files, now 60), checks that every file the game can ask for is in it, and adds the script fonts.
 'use strict';
 const fs = require('fs');
 const path = require('path');

@@ -18,7 +18,7 @@ cd android && ./gradlew assembleDebug              # app/build/outputs/apk/debug
 Or on GitHub: Actions, "Mobile build", Run workflow (once the file is on `main`); the APK is the run's artifact.
 
 ## The owner's steps
-**All three:** a page with the privacy policy (public address, linked in the game too) · account deletion inside the game · pack odds shown before buying (Apple). None of the three exists yet; they are listed in `docs/action-items.md`.
+**All three:** a page with the privacy policy (public address, linked in the game too) · account deletion inside the game · pack odds shown before buying (Apple). None of the three is finished (packs show only the foil chance); they are PLAT-1 to PLAT-3 in `docs/action-items.md`.
 
 **Google Play**
 1. Developer account (one payment, identity check).

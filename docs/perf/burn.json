@@ -130,28 +130,32 @@
    "area": "Platforms",
    "pts": 3,
    "what": "Web portals: one build under 8 MB, no Google sign-in needed",
-   "done": null
+   "done": null,
+   "built": "2026-12-31"
   },
   {
    "id": "O18",
    "area": "Platforms",
    "pts": 5,
    "what": "Android and iPhone app shell (Capacitor), store checks",
-   "done": null
+   "done": null,
+   "note": "shell, icons, safe copy of the save and the packed game are there (2026-12-31); no APK or iPhone build made yet: needs the Android SDK / a Mac"
   },
   {
    "id": "O19",
    "area": "Platforms",
    "pts": 3,
    "what": "Huawei build: no Google services, own sign-in",
-   "done": null
+   "done": null,
+   "built": "2026-12-31"
   },
   {
    "id": "O20",
    "area": "Platforms",
    "pts": 3,
    "what": "PC / Mac build: same files, offline first, smaller",
-   "done": null
+   "done": null,
+   "built": "2026-12-31"
   },
   {
    "id": "O21",
