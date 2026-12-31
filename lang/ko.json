@@ -7621,7 +7621,6 @@
  "Got a spare sandwich?": "샌드위치 남는 거 있어?",
  "Every path's a good path.": "모든 길은 좋은 길이야.",
  "Injury": "상처",
- "When you play it, it takes {n} damage (at least 1 Health left). Armor and Shields don't stop it; it can be healed.": "내면 스스로 {n} 피해를 받는다 (체력은 최소 1 남는다). 방어구와 보호막으로 막을 수 없다. 회복할 수 있다.",
  "Even wolverines limp in here! Units with Injury get hurt when you play them, never below 1 Health, and can heal.": "여기선 울버린도 절뚝거려요! 상처가 있는 유닛은 낼 때 다치지만 체력은 1 아래로 내려가지 않고, 치료도 됩니다.",
  "{unit} takes {n} from its Injury.": "{unit}이(가) 상처로 {n} 피해를 받았다.",
  "Clears N tiles: the one under it first, then the nearest the enemy laid. Your own good tiles stay.": "타일 N개를 치웁니다. 먼저 발밑, 그다음 적이 놓은 가까운 타일부터. 내 이로운 타일은 남습니다.",
@@ -7642,5 +7641,6 @@
  "Shady spot": "음지",
  "Teleport zone": "순간이동 구역",
  "Power zone": "전력 구역",
- "Curse zone": "저주 구역"
+ "Curse zone": "저주 구역",
+ "When you play it, it takes {n} damage, past Armor and Shields, but keeps at least 1 Health.": "내면 방어구와 보호막을 무시하고 {n} 피해를 받지만 체력은 최소 1 남는다."
 }

@@ -7620,7 +7620,6 @@
  "Got a spare sandwich?": "サンドイッチ余ってない？",
  "Every path's a good path.": "どの道もいい道さ。",
  "Injury": "手負い",
- "When you play it, it takes {n} damage (at least 1 Health left). Armor and Shields don't stop it; it can be healed.": "プレイすると自身が {n} ダメージを受ける（体力は最低 1 残る）。アーマーとシールドでは防げない。回復できる。",
  "Even wolverines limp in here! Units with Injury get hurt when you play them, never below 1 Health, and can heal.": "ここじゃクズリでさえ足を引きずる！手負いのユニットはプレイすると傷つくが、体力は1を下回らず、回復もできる。",
  "{unit} takes {n} from its Injury.": "{unit}は手負いで {n} ダメージを受けた。",
  "Clears N tiles: the one under it first, then the nearest the enemy laid. Your own good tiles stay.": "タイルをN枚取り除く。まず足元、次に敵が置いた近いものから。自分の良いタイルは残る。",
@@ -7641,5 +7640,6 @@
  "Shady spot": "日かげ",
  "Teleport zone": "テレポートゾーン",
  "Power zone": "電力ゾーン",
- "Curse zone": "呪いゾーン"
+ "Curse zone": "呪いゾーン",
+ "When you play it, it takes {n} damage, past Armor and Shields, but keeps at least 1 Health.": "プレイすると、アーマーとシールドを無視して {n} ダメージを受ける。体力は最低 1 残る。"
 }

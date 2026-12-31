@@ -7620,7 +7620,6 @@
  "Got a spare sandwich?": "有多的三明治嗎？",
  "Every path's a good path.": "條條路都是好路。",
  "Injury": "負傷",
- "When you play it, it takes {n} damage (at least 1 Health left). Armor and Shields don't stop it; it can be healed.": "從手牌打出時，自身受到 {n} 點傷害（至少保留 1 點生命）。護甲和護盾無法抵擋；可以被治療。",
  "Even wolverines limp in here! Units with Injury get hurt when you play them, never below 1 Health, and can heal.": "連狼獾在這裡都一瘸一拐！帶有負傷的單位在打出時會受傷，生命不會低於 1，也能治療。",
  "{unit} takes {n} from its Injury.": "{unit}因負傷受到 {n} 點傷害。",
  "Clears N tiles: the one under it first, then the nearest the enemy laid. Your own good tiles stay.": "清除 N 個地塊：先清除腳下的，再清除最近的敵方地塊。你自己的有益地塊保留。",
@@ -7641,5 +7640,6 @@
  "Shady spot": "背陰處",
  "Teleport zone": "傳送區",
  "Power zone": "充能區",
- "Curse zone": "詛咒區"
+ "Curse zone": "詛咒區",
+ "When you play it, it takes {n} damage, past Armor and Shields, but keeps at least 1 Health.": "從手牌打出時，自身受到 {n} 點傷害，無視護甲和護盾，但至少保留 1 點生命。"
 }

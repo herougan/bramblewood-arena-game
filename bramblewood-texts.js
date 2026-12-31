@@ -2009,7 +2009,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.skn-rally": "Rally",
   "ui.sk-rally": "When it enters play, your units on the field gain +{n} Attack until the end of the next round.",
   "ui.skn-injured": "Injury",
-  "ui.sk-injured": "When you play it, it takes {n} damage (at least 1 Health left). Armor and Shields don't stop it; it can be healed.",
+  "ui.sk-injured": "When you play it, it takes {n} damage, past Armor and Shields, but keeps at least 1 Health.",
   "ui.skn-mimic": "Mimic",
   "ui.sk-mimic": "When it enters play, it copies a random ally: its skills, and the higher of each stat.",
   "ui.mimic-copying": "Copying {name}",

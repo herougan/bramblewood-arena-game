@@ -7621,7 +7621,6 @@
  "Got a spare sandwich?": "ஒரு சாண்ட்விச் மிச்சமா?",
  "Every path's a good path.": "எல்லாப் பாதையும் நல்ல பாதையே.",
  "Injury": "காயம்",
- "When you play it, it takes {n} damage (at least 1 Health left). Armor and Shields don't stop it; it can be healed.": "நீங்கள் இதை ஆடும்போது, இது {n} சேதம் பெறும் (குறைந்தது 1 உயிர் மீதமிருக்கும்). கவசமும் கேடயமும் தடுக்காது; குணப்படுத்தலாம்.",
  "Even wolverines limp in here! Units with Injury get hurt when you play them, never below 1 Health, and can heal.": "இங்கே ஓநாய்க்கரடிகளும் நொண்டி நடக்கின்றன! காயம் உள்ள அலகுகள் ஆடும்போது சேதமடையும், 1 உயிருக்குக் கீழ் இல்லை, குணமாகவும் முடியும்.",
  "{unit} takes {n} from its Injury.": "{unit} தன் காயத்தால் {n} சேதம் பெற்றது.",
  "Clears N tiles: the one under it first, then the nearest the enemy laid. Your own good tiles stay.": "N ஓடுகளை நீக்கும்: முதலில் தன் கீழுள்ளது, பின் எதிரி இட்டவற்றில் அருகிலுள்ளவை. உங்கள் நல்ல ஓடுகள் நிற்கும்.",
@@ -7642,5 +7641,6 @@
  "Shady spot": "நிழல் இடம்",
  "Teleport zone": "இடமாற்ற மண்டலம்",
  "Power zone": "மின்சார மண்டலம்",
- "Curse zone": "சாப மண்டலம்"
+ "Curse zone": "சாப மண்டலம்",
+ "When you play it, it takes {n} damage, past Armor and Shields, but keeps at least 1 Health.": "நீங்கள் ஆடும்போது, கவசமும் கேடயமும் தடுக்காமல் {n} சேதம் பெறும், ஆனால் குறைந்தது 1 உயிர் மிஞ்சும்."
 }

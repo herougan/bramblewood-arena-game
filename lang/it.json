@@ -7620,7 +7620,6 @@
  "Got a spare sandwich?": "Hai un panino in più?",
  "Every path's a good path.": "Ogni sentiero è buono.",
  "Injury": "Ferita",
- "When you play it, it takes {n} damage (at least 1 Health left). Armor and Shields don't stop it; it can be healed.": "Quando la giochi, subisce {n} danni (le resta almeno 1 Salute). Armatura e Scudi non li fermano; può essere curata.",
  "Even wolverines limp in here! Units with Injury get hurt when you play them, never below 1 Health, and can heal.": "Qui persino i ghiottoni zoppicano! Le unità con Ferita si fanno male quando le giochi, mai sotto 1 Salute, e possono guarire.",
  "{unit} takes {n} from its Injury.": "{unit} subisce {n} dalla sua Ferita.",
  "Clears N tiles: the one under it first, then the nearest the enemy laid. Your own good tiles stay.": "Toglie N caselle: prima quella sotto di sé, poi le più vicine posate dal nemico. Le tue caselle buone restano.",
@@ -7641,5 +7640,6 @@
  "Shady spot": "Angolo ombroso",
  "Teleport zone": "Zona di teletrasporto",
  "Power zone": "Zona elettrica",
- "Curse zone": "Zona maledetta"
+ "Curse zone": "Zona maledetta",
+ "When you play it, it takes {n} damage, past Armor and Shields, but keeps at least 1 Health.": "Quando la giochi, subisce {n} danni, ignorando Armatura e Scudi, ma conserva almeno 1 Salute."
 }

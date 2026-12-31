@@ -7619,7 +7619,6 @@
  "Got a spare sandwich?": "¿Te sobra un bocadillo?",
  "Every path's a good path.": "Todo camino es bueno.",
  "Injury": "Herida",
- "When you play it, it takes {n} damage (at least 1 Health left). Armor and Shields don't stop it; it can be healed.": "Al jugarla, recibe {n} de daño (le queda al menos 1 de Salud). Armadura y Escudos no lo detienen; se puede curar.",
  "Even wolverines limp in here! Units with Injury get hurt when you play them, never below 1 Health, and can heal.": "¡Hasta los glotones cojean aquí! Las unidades con Herida se dañan al jugarlas, nunca bajo 1 de Salud, y pueden curarse.",
  "{unit} takes {n} from its Injury.": "{unit} recibe {n} por su Herida.",
  "Clears N tiles: the one under it first, then the nearest the enemy laid. Your own good tiles stay.": "Quita N casillas: primero la de debajo, luego las más cercanas que puso el enemigo. Tus casillas buenas se quedan.",
@@ -7640,5 +7639,6 @@
  "Shady spot": "Rincón sombreado",
  "Teleport zone": "Zona de teletransporte",
  "Power zone": "Zona eléctrica",
- "Curse zone": "Zona maldita"
+ "Curse zone": "Zona maldita",
+ "When you play it, it takes {n} damage, past Armor and Shields, but keeps at least 1 Health.": "Al jugarla, recibe {n} de daño, sin contar Armadura ni Escudos, pero conserva al menos 1 de Salud."
 }

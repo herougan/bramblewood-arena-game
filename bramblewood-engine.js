@@ -6398,7 +6398,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // The zone skills, one keyword each over the Lay Tile action: `key: N`, `key + 'Life'` = how long the tile lies ('once', N rounds,
   // 'fight'; 3 rounds left out). [tile, where]: own = when played, its own slot; foe = when played, the enemy slot facing it; hit = under the unit its melee
   // hits; death = as it dies, the enemy slot facing it (the moments TILESPLAN1 gave these tiles). Defuse N (shown as Disarm; the old skill of that name
-  // reads as Pickpocket, so its key is taken): when played, clears N tiles (defuseTiles).
+  // reads as Pickpocket, so its key is taken): when played, clears N tiles (defuseList).
   const ZONE_SKILLS = {zoneHealing:['healing', 'own'], zoneCleansing:['cleansing', 'own'], zoneArmoured:['armoured', 'own'], zoneSharpening:['sharpening', 'own'], zoneFragile:['fragile', 'foe'], zoneWeak:['weak', 'foe'],
     zoneSpikes:['spikes', 'foe'], zoneSlime:['acidSlime', 'hit'], zoneWeb:['web', 'foe'], zonePowder:['powder', 'foe'], zonePutrid:['putrid', 'death'], zonePoison:['poison', 'foe'], zoneFire:['lava', 'hit'], zoneMud:['mud', 'foe'],
     zoneSpores:['spores', 'death'], zoneWater:['deepWater', 'foe'], zoneBounty:['bounty', 'foe'], zoneMist:['mist', 'own'], zoneSun:['sun', 'own'], zoneShade:['shade', 'own'], zonePuddle:['puddle', 'own'], zoneTeleport:['teleport', 'own'],

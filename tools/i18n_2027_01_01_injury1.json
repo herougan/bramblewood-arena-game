@@ -16,19 +16,19 @@
    "상처"
   ],
   "ui.sk-injured": [
-   "When you play it, it takes {n} damage (at least 1 Health left). Armor and Shields don't stop it; it can be healed.",
-   "Quand vous la jouez, elle subit {n} dégâts (il lui reste au moins 1 Santé). Armure et Boucliers ne les arrêtent pas ; elle peut être soignée.",
-   "Wenn du sie ausspielst, nimmt sie {n} Schaden (mindestens 1 Leben bleibt). Rüstung und Schilde halten ihn nicht auf; sie kann geheilt werden.",
-   "Al jugarla, recibe {n} de daño (le queda al menos 1 de Salud). Armadura y Escudos no lo detienen; se puede curar.",
-   "Quando la giochi, subisce {n} danni (le resta almeno 1 Salute). Armatura e Scudi non li fermano; può essere curata.",
-   "Ao jogá-la, ela sofre {n} de dano (fica com pelo menos 1 de Vida). Armadura e Escudos não impedem; pode ser curada.",
-   "Kapag nilaro mo ito, tatanggap ito ng {n} pinsala (hindi bababa sa 1 Buhay ang matitira). Hindi ito napipigilan ng Baluti at Kalasag; maaari itong pagalingin.",
-   "நீங்கள் இதை ஆடும்போது, இது {n} சேதம் பெறும் (குறைந்தது 1 உயிர் மீதமிருக்கும்). கவசமும் கேடயமும் தடுக்காது; குணப்படுத்தலாம்.",
-   "Saat kamu memainkannya, ia menerima {n} kerusakan (tersisa minimal 1 Nyawa). Zirah dan Perisai tidak menahannya; bisa disembuhkan.",
-   "从手牌打出时，自身受到 {n} 点伤害（至少保留 1 点生命）。护甲和护盾无法抵挡；可以被治疗。",
-   "從手牌打出時，自身受到 {n} 點傷害（至少保留 1 點生命）。護甲和護盾無法抵擋；可以被治療。",
-   "プレイすると自身が {n} ダメージを受ける（体力は最低 1 残る）。アーマーとシールドでは防げない。回復できる。",
-   "내면 스스로 {n} 피해를 받는다 (체력은 최소 1 남는다). 방어구와 보호막으로 막을 수 없다. 회복할 수 있다."
+   "When you play it, it takes {n} damage, past Armor and Shields, but keeps at least 1 Health.",
+   "Quand vous la jouez, elle subit {n} dégâts malgré Armure et Boucliers, mais garde au moins 1 Santé.",
+   "Beim Ausspielen nimmt sie {n} Schaden, trotz Rüstung und Schilden, behält aber mindestens 1 Leben.",
+   "Al jugarla, recibe {n} de daño, sin contar Armadura ni Escudos, pero conserva al menos 1 de Salud.",
+   "Quando la giochi, subisce {n} danni, ignorando Armatura e Scudi, ma conserva almeno 1 Salute.",
+   "Ao jogá-la, sofre {n} de dano, ignorando Armadura e Escudos, mas mantém pelo menos 1 de Vida.",
+   "Kapag nilaro mo, tatanggap ito ng {n} pinsala, lampas sa Baluti at Kalasag, pero may matitirang 1 Buhay man lang.",
+   "நீங்கள் ஆடும்போது, கவசமும் கேடயமும் தடுக்காமல் {n} சேதம் பெறும், ஆனால் குறைந்தது 1 உயிர் மிஞ்சும்.",
+   "Saat dimainkan, ia menerima {n} kerusakan menembus Zirah dan Perisai, tetapi tersisa minimal 1 Nyawa.",
+   "从手牌打出时，自身受到 {n} 点伤害，无视护甲和护盾，但至少保留 1 点生命。",
+   "從手牌打出時，自身受到 {n} 點傷害，無視護甲和護盾，但至少保留 1 點生命。",
+   "プレイすると、アーマーとシールドを無視して {n} ダメージを受ける。体力は最低 1 残る。",
+   "내면 방어구와 보호막을 무시하고 {n} 피해를 받지만 체력은 최소 1 남는다."
   ],
   "ui.s1l-m29a": [
    "Even wolverines limp in here! Units with Injury get hurt when you play them, never below 1 Health, and can heal.",

@@ -7620,7 +7620,6 @@
  "Got a spare sandwich?": "Punya roti lapis lebih?",
  "Every path's a good path.": "Semua jalan itu baik.",
  "Injury": "Cedera",
- "When you play it, it takes {n} damage (at least 1 Health left). Armor and Shields don't stop it; it can be healed.": "Saat kamu memainkannya, ia menerima {n} kerusakan (tersisa minimal 1 Nyawa). Zirah dan Perisai tidak menahannya; bisa disembuhkan.",
  "Even wolverines limp in here! Units with Injury get hurt when you play them, never below 1 Health, and can heal.": "Bahkan wolverine pincang di sini! Unit dengan Cedera terluka saat dimainkan, tak pernah di bawah 1 Nyawa, dan bisa sembuh.",
  "{unit} takes {n} from its Injury.": "{unit} menerima {n} dari Cederanya.",
  "Clears N tiles: the one under it first, then the nearest the enemy laid. Your own good tiles stay.": "Menghapus N petak: yang di bawahnya dulu, lalu yang terdekat dari musuh. Petak baikmu tetap ada.",
@@ -7641,5 +7640,6 @@
  "Shady spot": "Tempat teduh",
  "Teleport zone": "Zona teleportasi",
  "Power zone": "Zona listrik",
- "Curse zone": "Zona kutukan"
+ "Curse zone": "Zona kutukan",
+ "When you play it, it takes {n} damage, past Armor and Shields, but keeps at least 1 Health.": "Saat dimainkan, ia menerima {n} kerusakan menembus Zirah dan Perisai, tetapi tersisa minimal 1 Nyawa."
 }
