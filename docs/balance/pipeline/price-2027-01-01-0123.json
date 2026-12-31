@@ -1,0 +1,65 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "price",
+ "status": "ok",
+ "started": "2026-12-31T17:23:11.995Z",
+ "finished": "2026-12-31T17:23:17.947Z",
+ "durationSec": 6,
+ "args": [
+  "--dry",
+  "--keys-file",
+  "/tmp/claude-br18b/f/keys.json",
+  "--pkg",
+  "BALROAD18b"
+ ],
+ "head": "830b82ffe",
+ "inputs": {
+  "table": "canonical/skill-costs.json",
+  "since": null,
+  "keys": [
+   "global|momentum",
+   "global|momentum=1"
+  ],
+  "newReadings": [
+   "global|momentum",
+   "global|momentum=1"
+  ],
+  "fittedWith": 2,
+  "bramble": 15,
+  "pkg": "BALROAD18b",
+  "constantsBefore": {
+   "cap2SScale": 0.5,
+   "flying": null,
+   "evasive": 1.18,
+   "shadow": 1.1
+  },
+  "setConst": {},
+  "dry": true,
+  "halfMiss": {}
+ },
+ "counts": {
+  "new readings": 2,
+  "held or skipped": 0,
+  "entries named": 1,
+  "set": 0,
+  "kept": 1,
+  "listed": 0,
+  "table entries changed": 0
+ },
+ "changed": [],
+ "flagged": [],
+ "cached": {
+  "hits": 0,
+  "played": 0
+ },
+ "notes": [
+  "momentum kept: reads nothing on the vanilla carriers (every reading <= 0.3): momentum 0.22 [0.13, 0.33] @1000 vs 1.5; momentum=1 0.22 [0.13, 0.33] @1000 vs 1.5"
+ ],
+ "files": [
+  "docs/balance/pipeline/state/price-plan.json",
+  "canonical/skill-costs.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/price-2027-01-01-0123.json"
+}
