@@ -52,6 +52,13 @@ How it was read (2026-12-31): **[page]** = the coordinator read the page and sen
 8. Before a store listing: account deletion in the game, a privacy page linked in the game, pack odds before buying.
 
 ## Not found
-- Whether Poki limits the number of files, and whether their frame allows storage. Whether itch.io's frame keeps storage on iPhone.
+- Whether Poki limits the number of files, and whether their frame allows storage; whether CrazyGames counts the whole game packed or unpacked. Whether itch.io's frame keeps storage on iPhone.
 - 16 KB memory pages (Android): the page read says nothing; our app has no native code of its own.
 - Nintendo's terms for web-based games (behind their developer portal).
+
+## What we learned (measured 2026-12-31, PLATFORM1)
+- A new player's first fight stands after 3.8 MB (brotli) on a portal. The first try took 9.2: three random title cards and the starting decks each pulled a pack of forty pictures.
+- In a frame that may only run scripts, the game's own font files are refused (they count as another site's) and every storage call throws; scripts, pictures and sound work.
+- A synchronous request fails in such a frame, so nothing may be read that way in a packed page.
+- Electron fetches a spelling dictionary from a Google server at its start; `setSpellCheckerEnabled(false)` does not stop it, `setSpellCheckerLanguages([])` does.
+- A save: 63 KB at Map 20, 110 at Map 56, 534 with eight copies of every card; gzipped 11, 19, 81.
