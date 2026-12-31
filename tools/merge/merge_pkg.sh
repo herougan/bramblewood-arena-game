@@ -36,7 +36,7 @@ if ((conflicted)); then
       index.html|version.json|sw.js|tests/lib/built-order.json|assets/lang/*.js|docs/game-texts.xlsx|docs/dialogues-*.xlsx) git checkout --ours -- "$f" ;;
       assets/js/*.js|page[0-9]*.css) git rm -q --cached -- "$f" 2>/dev/null; rm -f -- "$f"; continue ;; # 2026-12-05 (coordinator, PERF1205d): content-hashed build output; the rebuild below writes the right one and `git add -A` stages it
       lang/*.json|lang/ui/*.json) python3 tools/merge/merge_lang.py "$f" >/dev/null ;;
-      docs/CHANGELOG.md|tests/run-all.sh) python3 tools/merge/union.py "$f" >/dev/null ;;
+      docs/CHANGELOG.md|tests/run-all.sh|docs/knowledge/README.md) python3 tools/merge/union.py "$f" >/dev/null ;;
       canonical/cards.json) python3 tools/merge/merge_cards.py || { manual+=("$f"); continue; } ;;
       bramblewood-texts.js) python3 tools/merge/union_texts.py >/dev/null && node -e "global.window=global;require('./bramblewood-texts.js')" || { manual+=("$f"); continue; } ;;
       docs/decisions.json) python3 tools/merge/merge_decisions.py || { manual+=("$f"); continue; } ;;

@@ -4382,6 +4382,20 @@
    "updated": "2027-01-01T06:06:01",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "VFXRUN1",
+   "kind": "package",
+   "branch": "VFXRUN1-m",
+   "worktree": "/home/claude/wt-VFXRUN1-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T06:32:47",
+   "updated": "2027-01-01T06:32:47",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
