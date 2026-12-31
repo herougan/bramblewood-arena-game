@@ -10,11 +10,12 @@ const fs = require('fs'), path = require('path'), http = require('http'), cp = r
 const ROOT = path.join(__dirname, '../..'), args = process.argv.slice(2), opt = (k, d)=>{ const i = args.indexOf(k); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
 const acornDir = ()=>{ try{ return require('acorn'); }catch(e){ return require('/opt/npm-tools/node_modules/acorn'); } };
 const LIST = path.join(ROOT, 'tools/build/app_late.json');
+const START = ['homePlaces', 'denyShake', 'packCardReached', 'mapTitleHold', 'parseBloomCopyText']; // 2027-01-01: a start runs these now and then, so one round of measuring can miss them (--held found each)
 function merge(files){
   const ran = {start: new Set(), fight: new Set(), screens: new Set()}, all = new Set();
   for(const f of files){ for(const [name, r] of Object.entries(JSON.parse(fs.readFileSync(f, 'utf8')))){ const k = /^part-fight/.test(name) ? 'fight' : /^part-/.test(name) ? 'screens' : 'start'; r.ran.forEach(n=> ran[k].add(n)); r.all.forEach(n=> all.add(n)); } }
   const out = {}, fnv = s=>{ let h = 2166136261; for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
-  for(const n of [...all].sort()) if(!ran.start.has(n)) out[n] = ran.fight.has(n) ? 0 : ran.screens.has(n) ? 1 : 2 + fnv(n) % 2;
+  for(const n of [...all].sort()) if(!ran.start.has(n) && !START.includes(n)) out[n] = ran.fight.has(n) ? 0 : ran.screens.has(n) ? 1 : 2 + fnv(n) % 2;
   fs.writeFileSync(LIST, JSON.stringify(out).replace(/,"/g, ',\n"') + '\n');
   console.log('app_late.json:', Object.keys(out).length, 'names; by file', [0, 1, 2, 3].map(i=> Object.values(out).filter(v=> v === i).length).join(' '), '; ran at a start', ran.start.size);
 }
