@@ -541,6 +541,16 @@ const CSS = `
 .bwp-bflap::before{content:''; position:absolute; inset:8px; border:2px dashed rgba(240,210,160,.6); border-radius:8px 8px 50% 50% / 8px 8px 34% 34%;}
 .bwp-bflap::after{content:''; position:absolute; left:50%; bottom:8%; width:26%; height:22%; margin-left:-13%; border-radius:6px; border:5px solid #d9ae4e; box-shadow:inset 0 0 0 2px #8a6420;}
 .bwp-item{left:50%; top:50%; width:48px; height:48px; margin:-24px; font-size:38px; line-height:48px; text-align:center; opacity:0;}
+/* TRANSIT1 (2026-12-31): the page openings; the layer takes no pointer, the page under it is live */
+.bwp-layer.bwp-open{pointer-events:none; cursor:auto; perspective:1400px;}
+.bwp-o-cover{inset:0; transform-origin:0 50%; box-shadow:inset 0 0 0 12px rgba(30,12,4,.55), inset 0 0 0 15px #c9a24a, inset 0 0 0 26px rgba(30,12,4,.25), 14px 0 30px rgba(0,0,0,.45);
+  background:linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.1) 5%, rgba(255,210,150,.12) 6%, rgba(0,0,0,0) 9%), radial-gradient(ellipse 60% 45% at 52% 42%, rgba(255,220,170,.18), transparent 70%), linear-gradient(160deg, #6e3a20, #4a2412 58%, #331607);}
+.bwp-o-gate{inset:0 0 14px; background:linear-gradient(180deg, transparent 16%, #2e2a28 16% 19%, #6a625c 19% 19.6%, transparent 19.6% 70%, #2e2a28 70% 73%, #6a625c 73% 73.6%, transparent 73.6%),
+  repeating-linear-gradient(90deg, #191614 0 3px, #5d5650 3px 7px, #7d746c 7px 9px, #3a3430 9px 14px, transparent 14px 46px), rgba(22,15,10,.86); box-shadow:0 10px 24px rgba(0,0,0,.6);}
+.bwp-o-gate::after{content:''; position:absolute; left:0; right:0; top:100%; height:14px; background:linear-gradient(135deg, #3a3430 25%, transparent 25.5%) 0 0 / 46px 14px repeat-x, linear-gradient(225deg, #3a3430 25%, transparent 25.5%) 0 0 / 46px 14px repeat-x;}
+.bwp-o-dark{inset:0; background:radial-gradient(ellipse 60% 55% at 50% 52%, #05070a, #101319 70%, #1a1d22);}
+.bwp-o-arch{inset:-30%; background-position:50% 50%; background-size:cover;}
+.bwp-o-fade{inset:0; background:var(--bg, #241c14);}
 /* ambient life while a place is open: transform and opacity only, behind the panels */
 .bwp-host{position:relative;}
 .bwp-host > .bwp-amb{position:absolute !important; inset:0; z-index:0 !important; pointer-events:none; overflow:hidden; border-radius:inherit;}
@@ -828,6 +838,57 @@ function watchShop(el){
   shopWatch = {el, mo};
 }
 function unwatchShop(){ if(shopWatch){ shopWatch.mo.disconnect(); shopWatch = null; } }
+const PAGE_OPEN = {codex: {motion: 'cover', cue: 'leaf', ms: 300}, deck: {motion: 'door', cue: 'cloth', ms: 300}, shop: {motion: 'flaps', cue: 'bell', ms: 300},
+  arena: {motion: 'gates', cue: 'cheer', ms: 360}, dungeons: {motion: 'stone', cue: 'deep', ms: 375}};
+let arch = '';
+function archSVG(){
+  if(arch) return arch;
+  const hole = 'M39 104V47A11 13 0 0 1 61 47V104Z', wall = `M-5-5H105V105H-5Z${hole}`;
+  let joints = ''; for(let y = 4, r = 0; y < 100; y += 7, r++){ joints += `M-5 ${y}H105`; for(let x = (r % 2) * 6 - 5; x < 105; x += 12) joints += `M${x} ${y}v7`; }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><clipPath id="w"><path clip-rule="evenodd" d="${wall}"/></clipPath><path fill="#30323a" fill-rule="evenodd" d="${wall}"/>`
+    + `<g clip-path="url(#w)" fill="none"><path d="${joints}" stroke="#14151a" stroke-width=".7"/><path d="${hole}" stroke="#5b5f68" stroke-width="7" stroke-dasharray="5.5 .8"/><path d="${hole}" stroke="#b98a4e" stroke-width="1"/></g>`
+    + `<path d="M39 66H61M39 74H61M39 84H61M39 96H61" stroke="#4a4d55" stroke-width="1.2" opacity=".8"/></svg>`;
+  return arch = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+}
+const MOTION = {
+  cover(run, ms){ an(run, bit(run, 'bwp-o-cover'), [{transform: 'rotateY(0deg)', opacity: 1}, {transform: 'rotateY(-62deg)', opacity: 1, offset: .65}, {transform: 'rotateY(-96deg)', opacity: 0}], ms, 0, SWING); },
+  door(run, ms){ an(run, bit(run, 'bwp-door'), [{transform: 'scaleY(1)'}, {transform: 'scaleY(0)'}], ms, 0, SWING); },
+  flaps(run, ms){ const [l, r] = pair(run, 'bwp-flap', '<b></b>'); an(run, l, [{transform: 'none'}, {transform: 'translateX(-102%)'}], ms, 0, SWING); an(run, r, [{transform: 'none'}, {transform: 'translateX(102%)'}], ms, 0, SWING); },
+  gates(run, ms){ an(run, bit(run, 'bwp-o-gate'), [{transform: 'translateY(0%)', opacity: .35}, {transform: 'translateY(0%)', opacity: 1, offset: .22}, {transform: 'translateY(-104%)', opacity: 1}], ms, 0, 'cubic-bezier(.45,0,.55,1)'); },
+  stone(run, ms){ an(run, bit(run, 'bwp-o-dark'), [{opacity: 1}, {opacity: .85, offset: .45}, {opacity: 0}], ms, 0, 'ease-in');
+    [[0, 1], [.2, .72]].forEach(([at, from])=> an(run, bit(run, 'bwp-o-arch', 'background-image:' + archSVG()), [{transform: `scale(${from}) translateY(0px)`, opacity: 1}, {transform: `scale(${from * 1.5}) translateY(10px)`, opacity: 1, offset: .5},
+      {transform: `scale(${from * 3.2}) translateY(0px)`, opacity: 0}], Math.round(ms * (1 - at)), Math.round(ms * at), 'cubic-bezier(.4,0,.7,1)')); },
+  fade(run, ms){ an(run, bit(run, 'bwp-o-fade'), [{opacity: 1}, {opacity: 0}], ms, 0, 'linear'); },
+};
+const CUES = {
+  leaf: ()=> sound('pageTurn'),
+  cloth: ()=> sound('mapUnroll'),
+  bell: p=>{ p.tone(1568, .25, 'sine', .035); p.tone(2093, .3, 'sine', .025, .08); },
+  cheer: p=>{ p.fnoise(.7, .05, {type: 'bandpass', freq: 700, freqEnd: 1500, q: .8, attack: .16}); p.fnoise(.6, .03, {type: 'bandpass', freq: 1900, freqEnd: 2600, q: 1.4, attack: .2, delay: .04, crackle: .03});
+    [392, 494, 587].forEach((f, i)=> p.sweep(f, f * 1.18, .28, 'triangle', .012, .08 + i * .03));
+    p.tone(196, .16, 'square', .02, .02); p.fnoise(.05, .07, {type: 'highpass', freq: 2400, attack: .002, delay: .02}); p.fnoise(.3, .03, {type: 'bandpass', freq: 420, freqEnd: 300, q: 3, attack: .03, delay: .03}); },
+  deep: p=>{ [0, .2, .42].forEach((d, i)=> [0, .13].forEach((echo, k)=> p.fnoise(.09, .1 / (1 + i * .5 + k * 2.5), {type: 'lowpass', freq: 420 - i * 80, freqEnd: 90, attack: .004, delay: d + echo})));
+    p.fnoise(1.3, .035, {type: 'lowpass', freq: 500, freqEnd: 200, attack: .35}); p.tone(55, 1.1, 'sine', .07, .1); p.tone(82, .9, 'sine', .025, .25); },
+};
+const OPEN_GAP = 60000, opened = {};
+let lastPage = null;
+function openPage(key){
+  const spec = PAGE_OPEN[key], now = Date.now();
+  if(!spec || !txOn() || live() || now - (opened[key] || -1e9) < OPEN_GAP) return false;
+  opened[key] = now; if(cur) finish(cur); css();
+  const calm = reduced() || !atLeast('low'), ms = calm ? 225 : spec.ms;
+  const lay = D.createElement('div'); lay.className = 'bwp-layer bwp-open' + (spec.motion === 'flaps' ? ' bwp-shop' : ''); lay.dataset.open = key; lay.setAttribute('aria-hidden', 'true'); D.body.appendChild(lay);
+  const run = {kind: 'open-' + key, lay, ms, rate: 1, anims: [], timers: [], done: false, resolve: ()=>{}};
+  const end = ()=>{ D.removeEventListener('pointerdown', end, true); W.removeEventListener('keydown', end, true); finish(run); };
+  run.skip = end; cur = run;
+  D.addEventListener('pointerdown', end, true); W.addEventListener('keydown', end, true);
+  MOTION[calm ? 'fade' : spec.motion](run, ms);
+  run.anims.forEach(a=> a.pause());
+  const go = ()=>{ if(run.done || run.going) return; run.going = true; run.anims.forEach(a=> a.play()); try{ CUES[spec.cue](SoundKit.prim); }catch(e){}
+    Promise.all(run.anims.map(a=> a.finished)).then(end, ()=>{}); run.timers.push(setTimeout(end, ms + 200)); };
+  W.requestAnimationFrame(()=> W.requestAnimationFrame(go)); run.timers.push(setTimeout(go, 600));
+  return true;
+}
 const P = {};
 const txOn = ()=>{ try{ return !!W.__bwTransitions || !navigator.webdriver; }catch(e){ return true; } };
 const TIMES = {first: {cover: 320, hold: 80, reveal: 480}, repeat: {cover: 160, hold: 0, reveal: 260}};
@@ -856,6 +917,16 @@ P.enter = function(kind, el, opts){
   try{
     const k = placeOf(kind, el);
     if(kind === 'shop' && !opts.host) watchShop(el); else if(!opts.host) unwatchShop();
+    if(!opts.host && !opts.force && !opts.covered){
+      const sub = typeof playSubTab !== 'undefined' ? playSubTab : '', key = kind === 'play' ? (sub === 'arena' || sub === 'dungeons' ? sub : 'play') : kind === 'shop' || kind === 'codex' || kind === 'deck' ? k : kind;
+      const was = lastPage; lastPage = key;
+      if(PAGE_OPEN[key] && opts.from){
+        if(el && el.classList) el.classList.remove('view-fade');
+        const played = was !== key && openPage(key);
+        if(k) ambientOn(k, el); else ambientOff();
+        return Promise.resolve(played);
+      }
+    }
     if(opts.covered && !(cur && cur.cover && cur.closed)){ if(k && !opts.host) ambientOn(k, el); return Promise.resolve(false); }
     if(opts.covered){
       const run = cur, c = run.cover; run.cover = null; run.revealing = true;
@@ -891,8 +962,9 @@ P.enter = function(kind, el, opts){
   }catch(e){ try{ if(cur) finish(cur); }catch(_){} return Promise.resolve(false); }
 };
 P.skip = ()=>{ if(cur) finish(cur); };
+P.opens = PAGE_OPEN; P.reopen = ()=>{ for(const k in opened) delete opened[k]; };
 P.jump = ()=>{ if(cur && cur.jump) cur.jump(); };
-P.seek = ms=>{ if(!cur) return false; cur.timers.forEach(clearTimeout); cur.timers.length = 0; cur.anims.forEach(a=>{ a.pause(); a.currentTime = ms; }); return true; };
+P.seek = ms=>{ if(!cur) return false; cur.going = true; cur.timers.forEach(clearTimeout); cur.timers.length = 0; cur.anims.forEach(a=>{ a.pause(); a.currentTime = ms; }); return true; };
 P.stop = ()=>{ P.skip(); ambientOff(); unwatchShop(); };
 P.ambient = (kind, el)=>{ const k = placeOf(kind, el); if(k) ambientOn(k, el); else ambientOff(); };
 P.kinds = Object.keys(PLACES);

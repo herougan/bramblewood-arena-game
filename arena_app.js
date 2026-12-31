@@ -72411,10 +72411,10 @@ function switchTab(tab, covered){
   walletFresh(); // OPT2 (2026-12-31): in step before anything is bought or played
   if(tab === 'deck' && matchState && !matchState.over) return; // 2026-12-25 (CRIT1-2, QA check): the deck editor never opens over a live fight
   if(!covered && !matchState && typeof currentTab !== 'undefined' && currentTab && tab !== currentTab && !(currentTab === 'deck' && deckDirty) && !tutorialGateBlocks(tab) && (tab === 'home' || tab === 'play' || tabOpen(tab))
-     && ['shop','nest','codex','deck','stomp','inventory'].includes(tab) && !(tab === 'codex' && codexSubTab === 'forge') && !placeCoverPending){
+     && (['nest','stomp','inventory'].includes(tab) || (tab === 'shop' && shopMode === 'premium')) && !placeCoverPending){ // TRANSIT1 (2026-12-31): the Codex, the Camp and the Shop are drawn at once and then uncovered (PAGE_OPEN, ui-places)
     placeSwap(tab, tab === 'shop' && shopMode === 'premium' ? 'premium' : tab, ()=> switchTab(tab, true)); return;
   }
-  if(placeCoverPending && !covered){ placeCoverPending.swap = ()=> switchTab(tab, true); if(!['shop','nest','codex','deck','stomp','inventory'].includes(tab)) try{ BramblewoodPlaces.jump(); }catch(e){} return; }
+  if(placeCoverPending && !covered){ placeCoverPending.swap = ()=> switchTab(tab, true); if(!['shop','nest','stomp','inventory'].includes(tab)) try{ BramblewoodPlaces.jump(); }catch(e){} return; }
   if(tab === 'inventory'){ openInventory(); return; } // 2026-12-25 (UISWARM1): a drawer, never a page
   tabSwitchSeq++; pageBackOverride = null; bwSheetClose(); cxSideClose(true); // 2026-12-18 (UIUX1-A): a sheet never outlives its page (CODEX3 12-24: nor the Codex side area)
   if(!covered && tab !== (typeof currentTab !== 'undefined' ? currentTab : null)) { const from = currentTab; setTimeout(()=>{ if(from === 'trail' && currentTab === 'play' && playSubTab === 'conquest') return; uxbPageEnter(currentTab === 'trail' ? document.querySelector('.tr-page') : document.getElementById('view-' + currentTab)); }, 0); } // 2026-12-07 (UXB): the page fades in; 2026-12-30 (NAVMAP2): road and Trek share a stage, so only what stands on it does

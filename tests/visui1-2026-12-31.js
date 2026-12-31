@@ -2,6 +2,7 @@
 // 2026-12-31 (package VISUI1, owner item 17 "Please centre the codex"): the Codex book's shelves in the built game. Pockets only for
 // reached maps and packs and never with a name or a picture, none under a filter or in Admin Mode; the header's met / owned / all;
 // the seal stamps once; the ribbons keep their places under a filter; a phone keeps the list; the book stands in the middle.
+// TRANSIT1: the five pages' openings (length, transform / opacity only, a second tap, once a minute, reduced motion, none for Home).
 'use strict';
 const path = require('path'), http = require('http'), fs = require('fs');
 const ROOT = path.join(__dirname, '..');
@@ -15,8 +16,8 @@ const srv = http.createServer((q, r)=>{ const f = path.join(ROOT, decodeURICompo
   await new Promise(res=> srv.listen(0, '127.0.0.1', res));
   const exe = '/opt/pw-browsers/chromium';
   const b = await chromium.launch(fs.existsSync(exe) && fs.statSync(exe).isFile() ? {executablePath: exe} : {});
-  const open = async (w, h)=>{
-    const pg = await b.newPage({viewport:{width:w, height:h}}); pg.setDefaultTimeout(60000); const errs = []; pg.on('pageerror', e=> errs.push(e.message));
+  const open = async (w, h, calm)=>{
+    const pg = await b.newPage({viewport:{width:w, height:h}, ...(calm ? {reducedMotion:'reduce'} : {})}); pg.setDefaultTimeout(60000); const errs = []; pg.on('pageerror', e=> errs.push(e.message));
     await pg.route(u=> !u.href.startsWith('http://127.0.0.1'), r=> r.abort());
     await pg.addInitScript(()=>{ localStorage.setItem('bramblewood_arena_tutorial_done', '1'); sessionStorage.setItem('bramblewood_seen_splash', '1'); });
     await pg.goto(`http://127.0.0.1:${srv.address().port}/index.html`); await pg.waitForFunction(()=> typeof switchTab === 'function' && typeof getCardDefs === 'function'); await pg.waitForTimeout(1500);
@@ -87,6 +88,30 @@ const srv = http.createServer((q, r)=>{ const f = path.join(ROOT, decodeURICompo
     await pg.selectOption('[data-pgjump]', to); await pg.waitForTimeout(1200);
     ok(await pg.evaluate(v=> codexPage === +v && codexPage > 0, to), 'picking a section in the title turns to it');
     ok(!errs.length, 'no page errors (phone): ' + errs.slice(0, 3).join(' | ')); await pg.close(); }
+  // ---- TRANSIT1: how pages open (bramblewood-ui-places.js, PAGE_OPEN)
+  for(const calm of [false, true]){ const {pg, errs} = await open(390, 844, calm);
+    await pg.evaluate(()=>{ window.__bwTransitions = true; dungeonsTabOpen = ()=> true; switchTab('home'); }); await pg.waitForTimeout(400);
+    const go = code=> pg.evaluate(c=>{ eval(c); const l = document.querySelector('.bwp-open'); if(!l) return null; const a = document.getAnimations().filter(x=> l.contains(x.effect.target));
+      return {key: l.dataset.open, n: document.querySelectorAll('.bwp-open').length, takes: getComputedStyle(l).pointerEvents, ms: Math.max(...a.map(x=> x.effect.getComputedTiming().endTime)),
+        props: [...new Set(a.flatMap(x=> x.effect.getKeyframes().flatMap(k=> Object.keys(k))))].filter(k=> !['offset', 'easing', 'composite', 'computedOffset'].includes(k)).sort().join(),
+        fade: !!l.querySelector('.bwp-o-fade'), shown: !document.getElementById('view-' + currentTab).hidden}; }, code);
+    const PAGES = [['codex', "homeGo('codex')"], ['deck', "homeGo('deck')"], ['shop', "switchTab('shop')"], ['arena', "homeGo('play', 'arena')"], ['dungeons', "homeGo('play', 'dungeons')"]];
+    for(const [key, code] of PAGES){
+      const r = await go(code), tag = key + (calm ? ' (reduced motion)' : '');
+      ok(r && r.key === key && r.n === 1 && r.shown, `${tag}: opens, over the page already drawn (${JSON.stringify(r)})`);
+      if(!r) continue;
+      ok(r.ms >= 225 && r.ms <= 375 && r.takes === 'none' && /^[, ]*((opacity|transform),?)+$/.test(r.props), `${tag}: ${r.ms} ms, ${r.props} only, takes no pointer`);
+      ok(r.fade === calm, `${tag}: ${calm ? 'a cross-fade' : 'its own motion'}`);
+      await pg.mouse.click(195, 420); // the second tap
+      ok(await pg.evaluate(()=> !document.querySelector('.bwp-open')), `${tag}: a second tap ends it at once`);
+      await pg.evaluate(()=>{ bwSheetClose(); document.querySelectorAll('.modal-overlay').forEach(e=>{ e.hidden = true; }); switchTab('home'); });
+      ok(await go(code) === null, `${tag}: not again within the minute`);
+      await pg.evaluate(()=> switchTab('home'));
+    }
+    ok(await go("switchTab('home')") === null, 'Home has no opening');
+    const left = await pg.evaluate(async ()=>{ BramblewoodPlaces.reopen(); switchTab('shop'); await new Promise(r=> setTimeout(r, 1200)); return document.querySelectorAll('.bwp-layer').length; });
+    ok(!left, `it goes by itself (${left} left)`);
+    ok(!errs.length, 'no page errors (openings): ' + errs.slice(0, 3).join(' | ')); await pg.close(); }
   await b.close(); srv.close();
   console.log(fail ? `FAIL ${fail} of ${n}` : `visui1: ${n} checks passed`); process.exit(fail ? 1 : 0);
 })().catch(e=>{ console.error(e); process.exit(1); });
