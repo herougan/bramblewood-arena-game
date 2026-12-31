@@ -19278,7 +19278,7 @@ function ed2Watch(){
   const head = document.getElementById('deckHeroBanner'), view = document.getElementById('view-deck');
   ed2Mini();
   if(ed2IO) ed2IO.disconnect();
-  if(head && window.IntersectionObserver){ ed2IO = new IntersectionObserver(([e])=>{ const s = document.querySelector('#view-deck .de-deck'); if(s) s.classList.toggle('is-stuck', !e.isIntersecting && e.boundingClientRect.top < 0); }); ed2IO.observe(head); }
+  if(head && window.IntersectionObserver){ ed2IO = new IntersectionObserver(([e])=>{ const s = document.querySelector('#view-deck .de-deck'); if(s) s.classList.toggle('is-stuck', !e.isIntersecting && e.boundingClientRect.top < 0); }); ed2IO.observe((n=> n && n.getClientRects().length ? n : head)(document.getElementById('ed2Head'))); } // two columns: the page may end before the whole header is gone, so its curve is what is watched
   if(view) u3WireChipPeek(view, '#deckSwapBtn, #deckAllBtn, #deckListBtn, #deckDeleteBtn, .ed2-lead, [data-deck-stats]');
 }
 let deckStatsOn = false; // 2026-12-23 (package DECK2, owner: "a toggle button to include a stats section. Default off")
@@ -19299,8 +19299,8 @@ function deckHeroBannerHTML(){
   return `<div class="deck-top${deckStatsOn ? ' is-stats' : ''}" id="deckHeroBanner">
     <div class="dt-smear" aria-hidden="true"><div class="l">${castleTile}</div>${leader ? `<div class="r">${cardTileHTML(leader, {inPlay:true})}</div>` : ''}</div>
     <div class="dt-pair">
-      <button type="button" class="dt-slot" data-loadout="castle" title="${escapeAttr((castle ? castle.name : 'Bramble') + ' · ' + (castle ? castle.health : 30) + ' HP — choose your bramble')}"><span class="dt-tile">${castleTile}</span><span class="dt-cap"><b>${escapeHtml(castle ? castle.name : '—')}</b></span><span class="dt-change">Change</span></button>
-      <button type="button" class="dt-slot" data-loadout="leader" title="${escapeAttr(leader ? leader.name + ' — choose your leader' : 'Choose your leader')}"><span class="dt-tile">${leaderTile}</span><span class="dt-cap"><b>${leader ? escapeHtml(leader.name) : 'No leader'}</b></span><span class="dt-change">${leader ? 'Change' : 'Choose'}</span></button>
+      <button type="button" class="dt-slot" data-loadout="castle" title="${escapeAttr((castle ? castle.name : 'Bramble') + ' · ' + (castle ? castle.health : 30) + ' HP — choose your bramble')}" aria-label="${escapeAttr((castle ? castle.name : 'Bramble') + ' · ' + (castle ? castle.health : 30) + ' HP — choose your bramble')}"><span class="dt-tile">${castleTile}</span><span class="dt-cap"><b>${escapeHtml(castle ? castle.name : '—')}</b></span><span class="dt-change">Change</span></button>
+      <button type="button" class="dt-slot" data-loadout="leader" title="${escapeAttr(leader ? leader.name + ' — choose your leader' : 'Choose your leader')}" aria-label="${escapeAttr(leader ? leader.name + ' — choose your leader' : 'Choose your leader')}"><span class="dt-tile">${leaderTile}</span><span class="dt-cap"><b>${leader ? escapeHtml(leader.name) : 'No leader'}</b></span><span class="dt-change">${leader ? 'Change' : 'Choose'}</span></button>
     </div>
     <div class="dt-info">
       <h2 class="dt-name" tabindex="0" role="button" title="Rename this deck" aria-label="Deck name: ${escapeAttr(active.name || 'My deck')}. Click to rename" data-rename-deck="${escapeAttr(active.id || '')}">${escapeHtml(active.name || 'My deck')}<span class="dt-edit" aria-hidden="true">✎</span></h2>

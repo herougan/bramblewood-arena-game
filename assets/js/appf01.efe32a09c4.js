@@ -537,7 +537,7 @@ function ed2Watch(){
   const head = document.getElementById('deckHeroBanner'), view = document.getElementById('view-deck');
   ed2Mini();
   if(ed2IO) ed2IO.disconnect();
-  if(head && window.IntersectionObserver){ ed2IO = new IntersectionObserver(([e])=>{ const s = document.querySelector('#view-deck .de-deck'); if(s) s.classList.toggle('is-stuck', !e.isIntersecting && e.boundingClientRect.top < 0); }); ed2IO.observe(head); }
+  if(head && window.IntersectionObserver){ ed2IO = new IntersectionObserver(([e])=>{ const s = document.querySelector('#view-deck .de-deck'); if(s) s.classList.toggle('is-stuck', !e.isIntersecting && e.boundingClientRect.top < 0); }); ed2IO.observe((n=> n && n.getClientRects().length ? n : head)(document.getElementById('ed2Head'))); }
   if(view) u3WireChipPeek(view, '#deckSwapBtn, #deckAllBtn, #deckListBtn, #deckDeleteBtn, .ed2-lead, [data-deck-stats]');
 }
 function deckAttachDeviceLeaderOnce(){
