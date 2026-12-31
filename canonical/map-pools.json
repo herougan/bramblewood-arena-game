@@ -393,12 +393,12 @@
   "2026-12-24 (MAPSK3) add hawk-arrowkeeper on m21: the owner's Hawk Arrowkeeper keeps Dogfighter and moves with it to Map 38 (MAPSK3 review)",
   "2026-12-24 (MAPSK3) drop old-shell off mb special: the owner's Old Shell keeps Guardian and moves to Clovermead, Map 3, where Guardian premieres (MAPSK3 review)",
   "2026-12-24 (MAPSK3) add old-shell on mq: the owner's Old Shell keeps Guardian and moves to Clovermead, Map 3, where Guardian premieres (MAPSK3 review)",
-  "2026-12-31 BALROAD18 add adder-ambusher to mcq: a Rare whose skills the road has already introduced; the first fight may debut one skill only, and every other Rare of the list brings a second",
-  "2026-12-31 BALROAD18 add adder-ambusher to mbc: a Rare whose skills the road has already introduced; the first fight may debut one skill only, and every other Rare of the list brings a second",
-  "2026-12-31 BALROAD18 add feral-tuskboar to mtr: a Rare whose skills the road has already introduced; the first fight may debut one skill only, and every other Rare of the list brings a second",
   "2026-12-31 BALROAD18 add war-panther to m5: a slow body with no skill: 17-1 and 17-2 stayed 18 points too hard with every legal deck, and only slow 2-Lumber cards make them easier",
   "2026-12-31 BALROAD18 add stoneheart-golem to m5: a slow body with no skill: 17-1 and 17-2 stayed 18 points too hard with every legal deck, and only slow 2-Lumber cards make them easier",
-  "2026-12-31 BALROAD18 add nautiloid to mkf: a third Rare for its four skirmishes (Armor and Pierce, both on the road by Map 13)"
+  "2026-12-31 BALROAD18 add nautiloid to mkf: a third Rare for its four skirmishes (Armor and Pierce, both on the road by Map 13)",
+  "2026-12-31 BALROAD18 add dune-packrat to mcq: a Rare carried from Map 20 whose skills the road has already introduced; the first fight may debut one skill only, and every other Rare of the list brings a second",
+  "2026-12-31 BALROAD18 add dune-packrat to mbc: a Rare carried from Map 20 whose skills the road has already introduced; the first fight may debut one skill only, and every other Rare of the list brings a second",
+  "2026-12-31 BALROAD18 add dune-packrat to mtr: a Rare carried from Map 20 whose skills the road has already introduced; the first fight may debut one skill only, and every other Rare of the list brings a second"
  ],
  "maps": {
   "m1": {
@@ -1838,7 +1838,7 @@
     "ore-smelter-mole",
     "badger-sapper",
     "pika-hoarder",
-    "adder-ambusher"
+    "dune-packrat"
    ],
    "submaps": {},
    "special": []
@@ -1912,7 +1912,7 @@
     "bison-bulldozer",
     "corpse-flower-beetle",
     "barrow-leech-bat",
-    "feral-tuskboar"
+    "dune-packrat"
    ],
    "submaps": {},
    "special": []
@@ -1934,7 +1934,7 @@
     "ravenous-wolverine",
     "skull-vulture",
     "tasmanian-devil",
-    "adder-ambusher"
+    "dune-packrat"
    ],
    "submaps": {},
    "special": []

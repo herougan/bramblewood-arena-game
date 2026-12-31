@@ -4549,7 +4549,8 @@
       "10": {
         "attack": 1
       }
-    }
+    },
+    "unattainable": true
   },
   {
     "id": "constrictor-coil",
@@ -9632,7 +9633,8 @@
         "attack": 1,
         "health": 1
       }
-    }
+    },
+    "unattainable": true
   },
   {
     "id": "ravenous-wolverine",
