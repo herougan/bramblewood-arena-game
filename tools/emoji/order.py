@@ -30,6 +30,8 @@ async def main():
         for w, hh in ((390, 844), (1366, 768)):
             pg = await page(False, w, hh); put(start, await pg.evaluate(KEYS))
             for t in ("switchTab('home')", "switchTab('play')"): await pg.evaluate(t); await pg.wait_for_timeout(1500); put(start, await pg.evaluate(KEYS))
+            # 2026-12-31 (OPT19): the tips on Home come in a random order, one of their symbols brought a sheet of 84 KB
+            await pg.evaluate("()=>{ const d = document.createElement('div'); d.id = 'zzTips'; d.textContent = GAME_TIPS.join(' '); document.body.appendChild(d); }"); await pg.wait_for_timeout(800); put(start, await pg.evaluate("()=> [...new Set([...document.querySelectorAll('#zzTips img.emo')].flatMap(e=> [...e.classList].filter(c=> c.startsWith('e-')).map(c=> c.slice(2))))]")); await pg.evaluate("document.getElementById('zzTips').remove()")
             for t in ('deck', 'codex', 'shop', 'nest', 'profile', 'friends', 'ranking', 'achievements'):
                 try: await pg.evaluate(f"switchTab('{t}')"); await pg.wait_for_timeout(1500); put(play, await pg.evaluate(KEYS))
                 except Exception as e: print(t, str(e)[:80])

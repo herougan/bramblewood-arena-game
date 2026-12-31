@@ -7558,5 +7558,8 @@
  "Each step comes from a fight you win.": "ஒவ்வொரு படியும் நீ வெல்லும் சண்டையிலிருந்து.",
  "After Map {n}": "வரைபடம் {n}க்குப் பின்",
  "List": "பட்டியல்",
- "Map {n} · {i}/{m}": "வரைபடம் {n} · {i}/{m}"
+ "Map {n} · {i}/{m}": "வரைபடம் {n} · {i}/{m}",
+ "What can be inside": "உள்ளே என்ன இருக்கலாம்",
+ "Chance for each card": "ஒவ்வொரு அட்டைக்கும் வாய்ப்பு",
+ "Turn it over": "திருப்பு"
 }

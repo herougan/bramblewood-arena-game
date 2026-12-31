@@ -7558,5 +7558,8 @@
  "Each step comes from a fight you win.": "한 걸음마다 이긴 싸움이 있다.",
  "After Map {n}": "맵 {n} 이후",
  "List": "목록",
- "Map {n} · {i}/{m}": "맵 {n} · {i}/{m}"
+ "Map {n} · {i}/{m}": "맵 {n} · {i}/{m}",
+ "What can be inside": "들어 있을 수 있는 것",
+ "Chance for each card": "카드 한 장당 확률",
+ "Turn it over": "뒤집기"
 }

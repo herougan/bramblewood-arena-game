@@ -7557,5 +7557,8 @@
  "Each step comes from a fight you win.": "一歩ごとに、勝った戦いがある。",
  "After Map {n}": "マップ {n} のあと",
  "List": "リスト",
- "Map {n} · {i}/{m}": "マップ {n} · {i}/{m}"
+ "Map {n} · {i}/{m}": "マップ {n} · {i}/{m}",
+ "What can be inside": "中に入っているかも",
+ "Chance for each card": "カード1枚ごとの確率",
+ "Turn it over": "裏返す"
 }

@@ -1,0 +1,247 @@
+{
+ "m9:19-A-6": {
+  "code": "54-6",
+  "map": "m9",
+  "key": "19-A-6",
+  "deck": {
+   "lava-lizard": 1,
+   "ember-centipede": 4,
+   "obsidian-scorpion": 1,
+   "pumice-beetle": 2,
+   "stoat-cutthroat": 1,
+   "honey-badger-fury": 2
+  },
+  "why": "lava-lizard -3, anvilwhisker-otter -1, ember-centipede +3, obsidian-scorpion +1",
+  "a0": 92.8,
+  "a": 66.5,
+  "target": 61,
+  "lo": 53,
+  "hi": 69,
+  "deck0": {
+   "lava-lizard": 4,
+   "honey-badger-fury": 2,
+   "pumice-beetle": 2,
+   "anvilwhisker-otter": 1,
+   "stoat-cutthroat": 1,
+   "ember-centipede": 1
+  }
+ },
+ "m9:19-A-7": {
+  "code": "54-7",
+  "map": "m9",
+  "key": "19-A-7",
+  "deck": {
+   "basalt-boar": 3,
+   "lava-lizard": 4,
+   "honey-badger-fury": 4,
+   "firefly-swarm": 3,
+   "stoat-cutthroat": 1,
+   "peak-condor": 1
+  },
+  "why": "basalt-boar +2, firefly-swarm -1, honey-badger-fury +1, lava-lizard +2, obsidian-scorpion -1, pumice-beetle -2, magma-titan -2, peak-condor +1",
+  "a0": 90.3,
+  "a": 59,
+  "target": 57.9,
+  "lo": 49.9,
+  "hi": 65.9,
+  "deck0": {
+   "basalt-boar": 1,
+   "firefly-swarm": 4,
+   "honey-badger-fury": 3,
+   "lava-lizard": 2,
+   "obsidian-scorpion": 1,
+   "pumice-beetle": 2,
+   "stoat-cutthroat": 1,
+   "magma-titan": 2
+  }
+ },
+ "m9:19-A-9": {
+  "code": "54-9",
+  "map": "m9",
+  "key": "19-A-9",
+  "deck": {
+   "ember-centipede": 3,
+   "honey-badger-fury": 3,
+   "firefly-swarm": 4,
+   "pumice-beetle": 4,
+   "anvilwhisker-otter": 1
+  },
+  "why": "firefly-swarm +3, honey-badger-fury -1, peak-condor -1, stoat-cutthroat -1",
+  "a0": 77.8,
+  "a": 50.7,
+  "target": 51.6,
+  "lo": 43.6,
+  "hi": 59.6,
+  "deck0": {
+   "anvilwhisker-otter": 1,
+   "ember-centipede": 3,
+   "firefly-swarm": 1,
+   "honey-badger-fury": 4,
+   "peak-condor": 1,
+   "pumice-beetle": 4,
+   "stoat-cutthroat": 1
+  }
+ },
+ "m9:19-A-10": {
+  "code": "54-10",
+  "map": "m9",
+  "key": "19-A-10",
+  "deck": {
+   "ember-centipede": 3,
+   "kamchatka-bear": 2,
+   "firefly-swarm": 4,
+   "pumice-beetle": 4,
+   "lava-lizard": 3,
+   "peak-condor": 1
+  },
+  "why": "cinder-gecko -1, cinder-hornet -1, ember-centipede -1, lava-lizard +3",
+  "a0": 29.8,
+  "a": 29.3,
+  "target": 31.6,
+  "lo": 23.6,
+  "hi": 39.6,
+  "deck0": {
+   "cinder-gecko": 1,
+   "cinder-hornet": 1,
+   "ember-centipede": 4,
+   "firefly-swarm": 4,
+   "kamchatka-bear": 2,
+   "peak-condor": 1,
+   "pumice-beetle": 4
+  }
+ },
+ "m9:19-A-1": {
+  "code": "54-1",
+  "map": "m9",
+  "key": "19-A-1",
+  "deck": {
+   "firefly-swarm": 4,
+   "cinder-hornet": 3,
+   "obsidian-scorpion": 1,
+   "honey-badger-fury": 4,
+   "stoat-cutthroat": 1,
+   "cinder-gecko": 1
+  },
+  "why": "land-iguana -2, ember-centipede -1, lava-lizard -4, obsidian-scorpion +1, honey-badger-fury +4, stoat-cutthroat +1, cinder-gecko +1",
+  "a0": 89.8,
+  "a": 90.3,
+  "target": 76.6,
+  "lo": 68.6,
+  "hi": 84.6,
+  "deck0": {
+   "land-iguana": 2,
+   "firefly-swarm": 4,
+   "ember-centipede": 1,
+   "lava-lizard": 4,
+   "cinder-hornet": 3
+  }
+ },
+ "m9:19-A-2": {
+  "code": "54-2",
+  "map": "m9",
+  "key": "19-A-2",
+  "deck": {
+   "lava-lizard": 4,
+   "ember-centipede": 4,
+   "honey-badger-fury": 3,
+   "anvilwhisker-otter": 1,
+   "cinder-hornet": 1,
+   "golden-eagle-diver": 1
+  },
+  "why": "obsidian-scorpion -1, pumice-beetle -4, ember-centipede +4, golden-eagle-diver +1",
+  "a0": 98.8,
+  "a": 69.3,
+  "target": 73.5,
+  "lo": 65.5,
+  "hi": 81.5,
+  "deck0": {
+   "anvilwhisker-otter": 1,
+   "cinder-hornet": 1,
+   "honey-badger-fury": 3,
+   "lava-lizard": 4,
+   "obsidian-scorpion": 1,
+   "pumice-beetle": 4
+  }
+ },
+ "m9:19-A-3": {
+  "code": "54-3",
+  "map": "m9",
+  "key": "19-A-3",
+  "deck": {
+   "ember-centipede": 4,
+   "lava-lizard": 4,
+   "anvilwhisker-otter": 1,
+   "honey-badger-fury": 4,
+   "obsidian-scorpion": 1,
+   "cinder-hornet": 1
+  },
+  "why": "pumice-beetle -2, magma-titan -2, honey-badger-fury +4",
+  "a0": 67.5,
+  "a": 56.3,
+  "target": 60.4,
+  "lo": 52.4,
+  "hi": 68.4,
+  "deck0": {
+   "anvilwhisker-otter": 1,
+   "cinder-hornet": 1,
+   "ember-centipede": 4,
+   "lava-lizard": 4,
+   "obsidian-scorpion": 1,
+   "pumice-beetle": 2,
+   "magma-titan": 2
+  }
+ },
+ "m9:19-A-4": {
+  "code": "54-4",
+  "map": "m9",
+  "key": "19-A-4",
+  "deck": {
+   "honey-badger-fury": 3,
+   "obsidian-scorpion": 3,
+   "pumice-beetle": 4,
+   "anvilwhisker-otter": 1,
+   "cinder-gecko": 1
+  },
+  "why": "ember-centipede -1, pumice-beetle +1, stoat-cutthroat -1, cinder-gecko +1",
+  "a0": 76,
+  "a": 59.8,
+  "target": 67.2,
+  "lo": 59.2,
+  "hi": 75.2,
+  "deck0": {
+   "anvilwhisker-otter": 1,
+   "ember-centipede": 1,
+   "honey-badger-fury": 3,
+   "obsidian-scorpion": 3,
+   "pumice-beetle": 3,
+   "stoat-cutthroat": 1
+  }
+ },
+ "m9:19-A-5": {
+  "code": "54-5",
+  "map": "m9",
+  "key": "19-A-5",
+  "deck": {
+   "stalactite-golem": 1,
+   "ember-centipede": 4,
+   "stoat-cutthroat": 1,
+   "lava-lizard": 4,
+   "obsidian-scorpion": 1,
+   "cinder-hornet": 1
+  },
+  "why": "stalactite-golem -2, cinder-gecko -1, pumice-beetle -3, ember-centipede +1, lava-lizard +4, obsidian-scorpion +1",
+  "a0": 92,
+  "a": 69,
+  "target": 64.1,
+  "lo": 56.1,
+  "hi": 72.1,
+  "deck0": {
+   "stalactite-golem": 3,
+   "cinder-gecko": 1,
+   "cinder-hornet": 1,
+   "stoat-cutthroat": 1,
+   "pumice-beetle": 3,
+   "ember-centipede": 3
+  }
+ }
+}

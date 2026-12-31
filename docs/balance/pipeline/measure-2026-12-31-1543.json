@@ -1,0 +1,76 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-31T07:43:24.148Z",
+ "finished": "2026-12-31T07:53:46.023Z",
+ "durationSec": 621.9,
+ "args": [
+  "--wait",
+  "--only",
+  "frostbite,momentum=1",
+  "--minutes",
+  "25"
+ ],
+ "head": "161559d99",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "43c900e02586",
+  "stages": [
+   200,
+   400,
+   700,
+   1000
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 1000,
+  "items": [
+   "frostbite",
+   "momentum=1"
+  ]
+ },
+ "counts": {
+  "items": 2,
+  "measured": 2,
+  "reused": 0,
+  "stopped early": 2,
+  "fights saved": 1600,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "frostbite",
+   "field": "worth",
+   "old": "-",
+   "new": "0.1495 [0.0326, 0.4985] at 200 fights, price on carriers 1.2"
+  },
+  {
+   "id": "momentum=1",
+   "field": "worth",
+   "old": "-",
+   "new": "0.1682 [0.0407, 0.4772] at 200 fights, price on carriers 1.5"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "frostbite",
+   "why": "over-priced: worth 0.1495 against 1.2 on the carriers"
+  },
+  {
+   "id": "momentum=1",
+   "why": "over-priced: worth 0.1682 against 1.5 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 2
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-31-1543.json"
+}

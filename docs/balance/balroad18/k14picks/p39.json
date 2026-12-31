@@ -1,0 +1,111 @@
+{
+ "m3:19-1": {
+  "code": "39-1",
+  "map": "m3",
+  "key": "19-1",
+  "deck": {
+   "basalt-boar": 3,
+   "cinder-hornet": 4,
+   "chilli-parrot": 3,
+   "magma-titan": 1,
+   "geode-scorpion": 1,
+   "pinecone-sapper": 1
+  },
+  "why": "basalt-boar +2, caustic-scorpion -1, cinder-hornet -1, obsidian-scorpion -2, geode-scorpion +1, pinecone-sapper +1",
+  "a0": 60.3,
+  "a": 56.3,
+  "target": 56.7,
+  "lo": 48.7,
+  "hi": 64.7,
+  "deck0": {
+   "basalt-boar": 1,
+   "caustic-scorpion": 1,
+   "cinder-hornet": 5,
+   "obsidian-scorpion": 2,
+   "magma-titan": 1,
+   "chilli-parrot": 3
+  }
+ },
+ "m3:19-2": {
+  "code": "39-2",
+  "map": "m3",
+  "key": "19-2",
+  "deck": {
+   "quillguard": 3,
+   "lava-lizard": 3,
+   "ember-wisp": 3,
+   "geode-scorpion": 3,
+   "basalt-boar": 3,
+   "marsh-gas-toad": 1
+  },
+  "why": "basalt-boar +1, pinecone-sapper -2, marsh-gas-toad +1",
+  "a0": 61.5,
+  "a": 52.5,
+  "target": 51.9,
+  "lo": 43.9,
+  "hi": 59.9,
+  "deck0": {
+   "basalt-boar": 2,
+   "pinecone-sapper": 2,
+   "lava-lizard": 3,
+   "ember-wisp": 3,
+   "quillguard": 3,
+   "geode-scorpion": 3
+  }
+ },
+ "m3:19-6": {
+  "code": "39-6",
+  "map": "m3",
+  "key": "19-6",
+  "deck": {
+   "land-iguana": 4,
+   "glacier-yak": 4,
+   "pumice-beetle": 4,
+   "obsidian-scorpion": 3,
+   "ember-revenant": 2,
+   "deep-cave-troll": 1
+  },
+  "why": "caldera-snow-leopard -1, caustic-scorpion -2, glacier-yak +2, deep-cave-troll +1",
+  "a0": 15.8,
+  "a": 19.8,
+  "target": 19.6,
+  "lo": 11.6,
+  "hi": 27.6,
+  "deck0": {
+   "obsidian-scorpion": 3,
+   "caldera-snow-leopard": 1,
+   "caustic-scorpion": 2,
+   "land-iguana": 4,
+   "glacier-yak": 2,
+   "pumice-beetle": 4,
+   "ember-revenant": 2
+  }
+ },
+ "m3:m3-c1": {
+  "code": "39-7",
+  "map": "m3",
+  "key": "m3-c1",
+  "deck": {
+   "caldera-snow-leopard": 2,
+   "grindstone-boar": 1,
+   "marsh-gas-toad": 3,
+   "geode-scorpion": 3,
+   "obsidian-scorpion": 3,
+   "pumice-beetle": 2
+  },
+  "why": "grindstone-boar -2, armadillo-guard -1, marsh-gas-toad +3",
+  "a0": 48.5,
+  "a": 45.3,
+  "target": 32.5,
+  "lo": 24.5,
+  "hi": 40.5,
+  "deck0": {
+   "caldera-snow-leopard": 2,
+   "grindstone-boar": 3,
+   "geode-scorpion": 3,
+   "obsidian-scorpion": 3,
+   "armadillo-guard": 1,
+   "pumice-beetle": 2
+  }
+ }
+}

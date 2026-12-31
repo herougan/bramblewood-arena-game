@@ -25,7 +25,8 @@
    "renderVillage"
   ],
   "pack": [
-   "openPackAnimation"
+   "openPackAnimation",
+   "openPackView"
   ]
  },
  "topOk": [

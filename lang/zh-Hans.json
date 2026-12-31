@@ -7557,5 +7557,8 @@
  "Each step comes from a fight you win.": "每一步都来自一场胜利。",
  "After Map {n}": "地图 {n} 之后",
  "List": "列表",
- "Map {n} · {i}/{m}": "地图 {n} · {i}/{m}"
+ "Map {n} · {i}/{m}": "地图 {n} · {i}/{m}",
+ "What can be inside": "里面可能有什么",
+ "Chance for each card": "每张卡的概率",
+ "Turn it over": "翻过来"
 }

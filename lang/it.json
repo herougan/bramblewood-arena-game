@@ -7557,5 +7557,8 @@
  "Each step comes from a fight you win.": "Ogni passo arriva da uno scontro vinto.",
  "After Map {n}": "Dopo la mappa {n}",
  "List": "Lista",
- "Map {n} · {i}/{m}": "Mappa {n} · {i}/{m}"
+ "Map {n} · {i}/{m}": "Mappa {n} · {i}/{m}",
+ "What can be inside": "Cosa può esserci dentro",
+ "Chance for each card": "Probabilità per carta",
+ "Turn it over": "Gira"
 }

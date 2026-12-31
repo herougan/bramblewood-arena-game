@@ -4018,6 +4018,48 @@
    "updated": "2026-12-31T16:06:52",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "BALROAD18b",
+   "kind": "package",
+   "branch": "balroad18b-item5",
+   "worktree": "/home/claude/wt-balroad18b-item5",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T18:53:19",
+   "updated": "2026-12-31T18:53:19",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "PACKART1",
+   "kind": "package",
+   "branch": "packart1-m",
+   "worktree": "/home/claude/wt-packart1-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T19:23:49",
+   "updated": "2026-12-31T19:23:49",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "VILLAGE2",
+   "kind": "package",
+   "branch": "village2-m",
+   "worktree": "/home/claude/wt-village2-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T19:26:35",
+   "updated": "2026-12-31T19:26:35",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

@@ -21,12 +21,10 @@ const fkNow = f=>{ let k = f.skills.map(s=> s.key === 'arrowFlaming' ? 'fireArro
 // 2026-12-01 (MAPORDER1-D): the design file's rows are by the old 0-20 numbers; the table keys each row by its map's MAPORDER2 number
 const NEWNO = [0, 1, 4, 5, 14, 7, 8, 9, 33, 13, 15, 25, 10, 11, 17, 3, 21, 22, 19, 29, 32];
 const bad6 = cfg ? fk.filter(f=> f.map >= 0 && f.map <= 20).filter(f=> JSON.stringify(cfg[NEWNO[f.map]]) !== JSON.stringify(fkNow(f))).map(f=> f.map + ' (now ' + NEWNO[f.map] + '): ' + cfg[NEWNO[f.map]] + ' vs ' + fkNow(f)) : ['no table'];
-// 2026-12-02 (BIOAUDIT1): the table is re-derived from SKILLDIST1's runs (tools/bioaudit1_apply_2026_12_02.js focus): each row holds only skills that
-// cards first listed on that map carry at Level 1 (the REDESIGN3 rows above no longer apply: Map 4 listed Crab Claws with no Map 4 card carrying it)
-{ const cards = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical/cards.json'), 'utf8')), D = Object.fromEntries(cards.map(c => [c.id, c])), P = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical/map-pools.json'), 'utf8')).maps;
-  const G = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G, first = {}, ids = {};
-  for (let n = 0; n <= 40; n++) { const mm = G.CONQUEST_MAPS.find(x => !x.sub && !x.reserved && G.mapNumberOf(x.id) === n); if (!mm || !P[mm.id]) continue; ids[n] = []; P[mm.id].cards.concat(P[mm.id].special || []).forEach(id => { if (first[id] == null) { first[id] = n; ids[n].push(id); } }); }
-  const keys = d => Object.keys((d && d.effects) || {}).map(k => k === 'speed' && d.effects[k] && d.effects[k].kind === 'swift' ? 'swift' : k === 'arrow' && d.effects[k] && d.effects[k].type === 'fire' ? 'fireArrow' : k);
-  const bad = cfg ? Object.keys(cfg).filter(n => cfg[n].some(k => !(ids[n] || []).some(id => keys(D[id]).includes(k)))).map(n => n + ': ' + cfg[n]) : ['no table'];
-  ok(!bad.length && cfg && Object.keys(cfg).length >= 21, '6 MAP_FOCUS_SKILLS: every row\'s skills are carried at Level 1 by cards first listed on that map (BIOAUDIT1, from SKILLDIST1\'s runs) (' + bad.join('; ') + ')'); }
+// 2026-12-13 (PRICE1, the owner's Maps 0-40 sheet of 12-12 / 12-13): the table is written by tools/mapfocus_from_skills_2026_12_13.js from canonical/map-skills.json (featured), no longer
+// from SKILLDIST1's runs. 2026-12-31 (BALROAD18): so this reads the sheet, one key a featured skill; that a card of the list carries each is tests/skalign1's (the panel's own functions:
+// raw card fields cannot name a Fire Bolt or an Ice Arrow, and 24 right rows failed here)
+{ const MS = Object.values(JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical/map-skills.json'), 'utf8')).maps).filter(r => r.number != null && (r.featured || []).length);
+  const isKey = f => f !== 'Fossil' /* the owner's word for Map 31's card family, no skill of its own */, bad = cfg ? MS.filter(r => (cfg[r.number] || []).length !== r.featured.filter(isKey).length).map(r => `${r.number}: ${cfg[r.number]} for ${r.featured.join(', ')}`).concat(Object.keys(cfg).filter(n => !MS.some(r => r.number === +n)).map(n => n + ': not on the sheet')) : ['no table'];
+  ok(!bad.length && MS.length >= 41, '6 MAP_FOCUS_SKILLS: one key for every featured skill of the owner\'s sheet (node tools/mapfocus_from_skills_2026_12_13.js --apply) (' + bad.join('; ') + ')'); }
 console.log(fail ? 'FAIL ' + fail : 'ok uifin'); process.exit(fail ? 1 : 0);

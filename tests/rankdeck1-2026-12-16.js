@@ -66,7 +66,8 @@ const live = ([, deck, leaders])=> G.validateDeck(defs, deck, leaders, true), gh
 const legal = honestSets.filter(s=> !ghost(s).length), stale = honestSets.filter(s=> ghost(s).length);
 const bad = legal.filter(s=> live(s).length);
 ok(legal.length >= 500 && bad.length === 0, `${legal.length} honest decks pass the live check (${bad.length} newly refused: ${bad.slice(0, 3).map(s=> s[0] + ': ' + live(s).join(', ')).join(' | ')})`);
-ok(stale.length <= 12 && stale.every(s=> live(s).length && live(s).concat(ghost(s)).every(e=> /is over its \w+ limit of \d$/.test(e))),
+// 2026-12-31 (BALROAD18b): 16 (was 12): BALROAD18-1 made 19 road cards Rare (3 copies, not 4), so three more of these old decks are over a copy cap
+ok(stale.length <= 16 && stale.every(s=> live(s).length && live(s).concat(ghost(s)).every(e=> /is over its \w+ limit of \d$/.test(e))),
   `${stale.length} stale reference decks fail on copy caps only, live and as ghosts alike: ${stale.map(s=> s[0]).join(', ')}`);
 // a hero owner's public deck: 19 cards (the hero gone) passes; the hero still in it is refused
 const heroOwner = Object.assign({}, json('canonical/pvp-test-decks.json').decks[0].cards); heroOwner[Object.keys(heroOwner)[0]] -= 1;

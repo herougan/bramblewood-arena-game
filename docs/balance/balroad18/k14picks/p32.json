@@ -1,0 +1,55 @@
+{
+ "mrf:27-1": {
+  "code": "32-1",
+  "map": "mrf",
+  "key": "27-1",
+  "deck": {
+   "muskrat-lodgekeeper": 4,
+   "shieldbearer-hound": 3,
+   "woodpecker-sapper": 4,
+   "otter-riverguard": 2,
+   "great-gate": 4,
+   "squires-mount": 3
+  },
+  "why": "beaver-builder -4, squires-mount +1, otter-riverguard -1, great-gate +4",
+  "a0": 77,
+  "a": 77.5,
+  "target": 72.7,
+  "lo": 64.7,
+  "hi": 80.7,
+  "deck0": {
+   "muskrat-lodgekeeper": 4,
+   "shieldbearer-hound": 3,
+   "beaver-builder": 4,
+   "woodpecker-sapper": 4,
+   "squires-mount": 2,
+   "otter-riverguard": 3
+  }
+ },
+ "mrf:27-5": {
+  "code": "32-5",
+  "map": "mrf",
+  "key": "27-5",
+  "deck": {
+   "woodpecker-sapper": 4,
+   "marching-elephant": 2,
+   "shieldbearer-hound": 3,
+   "snow-owl-sentinel": 1,
+   "beaver-builder": 1,
+   "otter-riverguard": 4
+  },
+  "why": "beaver-builder -4, great-gate -2, marching-elephant +2, otter-riverguard +4",
+  "a0": 44.5,
+  "a": 47.8,
+  "target": 48.4,
+  "lo": 40.4,
+  "hi": 56.4,
+  "deck0": {
+   "woodpecker-sapper": 4,
+   "shieldbearer-hound": 3,
+   "beaver-builder": 5,
+   "great-gate": 2,
+   "snow-owl-sentinel": 1
+  }
+ }
+}

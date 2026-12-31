@@ -62,17 +62,20 @@ const fightAt = (mapNo, kind)=>{ const m = mains[mapNo]; const n0 = m.nodes.find
   ok(/floorPct: \(ctx\.node\.floor - 1\) \* ENDLESS_FLOOR_CURVE\.floorPct/.test(B.src) && /floorPct: \(node\.floor - 1\) \* ENDLESS_FLOOR_CURVE\.floorPct/.test(B.src), '2. the game and the reference fight both use the floor curve'); }
 
 // ---- 3. overrides
-{ const MAX_SHIELD = 50 /* 2026-10-19 (BF): the retune after the Forge curve set a few more, none over 2x the rule */, MAX_HEALTH = 20, OWNER_SET = {'13-4': 'BALREL1', '2-1': 'BALREL1', '2-B-1': 'BALREL1', '18-A-5': 'PD', '4-3': 'HPCUT1', '4-5': 'HPCUT1', '5-2': 'HPCUT1', '5-4': 'HPCUT1', '5-6': 'HPCUT1' /* 2026-11-19 (TESTFIX6): owner 11-17 21:28 'a) Apply all 5 cuts' (REFIT2-2 a) */}; let nS = 0, nH = 0; const over = [], low = [];
-  for(const m of G.CONQUEST_MAPS){ if(m.reserved || m.tower) continue; for(const nd of m.nodes){ if(!nd.deck || nd.kind === 'tutorial') continue; G.NODE_MAP_HINT.set(nd, m.id);
+// 2026-12-31 (BALROAD18): two counts re-pointed to the decisions that replaced them.
+//   Shield: the 50 is Maps 0-20's; Maps 21-40 may go to 2x their rule since MAPRM2-ROAD-2 (12-24) and Maps 41-56 since ROAD4160-C-1 (12-23), so there only the 2x holds.
+//   Health: no lever any more (owner 11-04 22:34: "Don't lower bramble health anymore"; BAL19-1, BALROAD5-3), so the lower Healths the road had are a closed list: a fight not on it keeps its
+//   bramble's own, one on it never goes lower. The five of HPCUT1 are the owner's (11-17 21:28 "a) Apply all 5 cuts"); the others are the December rounds' (ROAD54-56, MAPS2, GUESTDECK2, TESTDEBT9-3).
+const LOWER_HP = {'2-1': 6, '2-3': 9, '2-5': 12, '3-5': 14, '5-2': 7, '5-6': 12, '8-7': 8, '9-4': 9, '4-1': 3, '4-2': 4, '4-3': 3, '4-4': 4, '4-5': 4, '14-1': 4, '14-2': 4, '14-3': 8, '14-4': 6, '14-5': 8, '14-6': 5, '14-7': 5, '14-8': 6, '18-1': 9, '18-4': 9, '8-A-2': 8, '8-A-3': 9, '10-B-1': 8, '17-4': 10, '17-8': 11, '35-1': 8, '35-3': 8, '35-6': 11, '34-3': 12, '19-A-3': 12, '2-B-1': 7};
+{ const MAX_SHIELD = 50 /* 2026-10-19 (BF): the retune after the Forge curve set a few more, none over 2x the rule */, OWNER_SET = {'18-A-5': 'PD' /* 18-A-5's Shield 60 (PD retune, dated on the fight) */}; let nS = 0; const over = [], low = [];
+  for(const m of G.CONQUEST_MAPS){ if(m.reserved || m.tower) continue; const no = G.mapNumberOf(m.id) != null ? G.mapNumberOf(m.id) : 99; for(const nd of m.nodes){ if(!nd.deck || nd.kind === 'tutorial') continue; G.NODE_MAP_HINT.set(nd, m.id);
     const sc = G.skirmishCastle(nd), bare = Object.assign({}, nd); delete bare.hqHp; delete bare.shieldOverride; G.NODE_MAP_HINT.set(bare, m.id); const own = G.skirmishCastle(bare);
     // 2026-11-16 (TESTFIX5): a Shield between 0 and the rule is BAL19-1's road-retune lever (137 fights); the limit counts the overrides that raise it.
-    // Owner-applied exceptions: BALREL1 (11-15, EDGE1-5 defaults) Shield on 13-4, Health 2-1 and 2-B-1 (SIDE2-4 e); 18-A-5's Shield 60 (PD retune, dated on the fight)
-    if(sc.overridden){ if(sc.shield > own.rule) nS++; if(sc.shield > 2 * Math.max(1, own.rule) && !OWNER_SET[nd.key]) over.push(`${nd.key} ${sc.shield} (rule ${own.rule})`); }
-    if(sc.hp < own.hp){ nH++; if(!(m.id === 'm1' || m.id === 'mf' /* 2026-10-23 (EB): Map 1's small brambles */) && !OWNER_SET[nd.key] && sc.hp < Math.round(own.hp * 0.6)) low.push(`${nd.key} ${sc.hp} of ${own.hp}`); } } }
-  ok(nS <= MAX_SHIELD, `3. ${nS} fights with a Shield override above the rule (was 96; at most ${MAX_SHIELD})`);
+    if(sc.overridden){ if(sc.shield > own.rule && no <= 20) nS++; if(sc.shield > 2 * Math.max(1, own.rule) && !OWNER_SET[nd.key]) over.push(`${nd.key} ${sc.shield} (rule ${own.rule})`); }
+    if(sc.hp < own.hp && !(m.id === 'm1' || m.id === 'mf' /* 2026-10-23 (EB): Map 1's small brambles */) && !(LOWER_HP[nd.key] <= sc.hp)) low.push(`${nd.key} ${sc.hp} of ${own.hp}`); } }
+  ok(nS <= MAX_SHIELD, `3. ${nS} fights of Maps 0-20 with a Shield override above the rule (was 96; at most ${MAX_SHIELD})`);
   ok(!over.length, '3. no Shield override over 2x the rule: ' + over.join(', '));
-  ok(nH <= MAX_HEALTH, `3. ${nH} fights with a lower Health (was 53; at most ${MAX_HEALTH})`);
-  ok(!low.length, '3. a lower Health is never under 60% of the bramble\'s own: ' + low.join(', ')); }
+  ok(!low.length, `3. no bramble Health lowered past the ${Object.keys(LOWER_HP).length} the road had: ` + low.join(', ')); }
 
 // ---- 4. the bands
 { const after = readJsonl('skirmish-pass-bf-after.jsonl'), fresh = readJsonl('skirmish-pass-bf-fresh.jsonl'); // 2026-10-19 (BF): the measure after the budget Forge curve (was lv-after / lv-fresh)

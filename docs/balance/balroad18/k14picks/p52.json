@@ -1,0 +1,163 @@
+{
+ "mjr:36-1": {
+  "code": "52-1",
+  "map": "mjr",
+  "key": "36-1",
+  "deck": {
+   "hoatzin": 4,
+   "tapir": 3,
+   "clinging-leech": 4,
+   "glass-frog": 3,
+   "giant-otter": 2
+  },
+  "why": "glass-frog -1, cave-swiftlet -3, river-mink -2, clinging-leech +4, giant-otter +2",
+  "a0": 77.5,
+  "a": 75.8,
+  "target": 77.1,
+  "lo": 69.1,
+  "hi": 85.1,
+  "deck0": {
+   "hoatzin": 4,
+   "glass-frog": 4,
+   "cave-swiftlet": 3,
+   "river-mink": 2,
+   "tapir": 3
+  }
+ },
+ "mjr:36-3": {
+  "code": "52-3",
+  "map": "mjr",
+  "key": "36-3",
+  "deck": {
+   "tapir": 4,
+   "clinging-leech": 3,
+   "cave-swiftlet": 3,
+   "river-mink": 4,
+   "vampire-bat-nurse": 1,
+   "voltaic-eel": 3
+  },
+  "why": "glass-frog -2, hoatzin -4, cave-swiftlet +1, signal-crayfish -2, clinging-leech +3, vampire-bat-nurse +1, voltaic-eel +3",
+  "a0": 87.5,
+  "a": 67.3,
+  "target": 67.1,
+  "lo": 59.1,
+  "hi": 75.1,
+  "deck0": {
+   "tapir": 4,
+   "glass-frog": 2,
+   "hoatzin": 4,
+   "river-mink": 4,
+   "cave-swiftlet": 2,
+   "signal-crayfish": 2
+  }
+ },
+ "mjr:36-4": {
+  "code": "52-4",
+  "map": "mjr",
+  "key": "36-4",
+  "deck": {
+   "vampire-bat-nurse": 4,
+   "cave-swiftlet": 4,
+   "clinging-leech": 4,
+   "glass-frog": 2,
+   "tapir": 2,
+   "giant-otter": 1
+  },
+  "why": "vampire-bat-nurse +1, cave-swiftlet -1, hoatzin -3, river-mink -3, tapir +1, clinging-leech +4, giant-otter +1",
+  "a0": 32.2,
+  "a": 66.3,
+  "target": 62.1,
+  "lo": 54.1,
+  "hi": 70.1,
+  "deck0": {
+   "vampire-bat-nurse": 3,
+   "cave-swiftlet": 5,
+   "hoatzin": 3,
+   "river-mink": 3,
+   "glass-frog": 2,
+   "tapir": 1
+  }
+ },
+ "mjr:36-5": {
+  "code": "52-5",
+  "map": "mjr",
+  "key": "36-5",
+  "deck": {
+   "tapir": 4,
+   "river-mink": 4,
+   "glass-frog": 3,
+   "cave-swiftlet": 3,
+   "anaconda-coil": 2
+  },
+  "why": "glass-frog +1, river-mink +1, hoatzin -2, voltaic-eel -2, anaconda-coil +2",
+  "a0": 73.8,
+  "a": 50.7,
+  "target": 57.1,
+  "lo": 49.1,
+  "hi": 65.1,
+  "deck0": {
+   "tapir": 4,
+   "glass-frog": 2,
+   "river-mink": 3,
+   "cave-swiftlet": 3,
+   "hoatzin": 2,
+   "voltaic-eel": 2
+  }
+ },
+ "mjr:36-6": {
+  "code": "52-6",
+  "map": "mjr",
+  "key": "36-6",
+  "deck": {
+   "voltaic-eel": 3,
+   "clinging-leech": 4,
+   "cave-swiftlet": 2,
+   "river-mink": 4,
+   "vampire-bat-nurse": 1,
+   "tapir": 2,
+   "river-dolphin": 1
+  },
+  "why": "glass-frog -2, vampire-bat-nurse -1, hoatzin -2, clinging-leech +4, river-dolphin +1",
+  "a0": 37.2,
+  "a": 48.5,
+  "target": 52.1,
+  "lo": 44.1,
+  "hi": 60.1,
+  "deck0": {
+   "voltaic-eel": 3,
+   "river-mink": 4,
+   "glass-frog": 2,
+   "tapir": 2,
+   "vampire-bat-nurse": 2,
+   "hoatzin": 2,
+   "cave-swiftlet": 2
+  }
+ },
+ "mjr:36-7": {
+  "code": "52-7",
+  "map": "mjr",
+  "key": "36-7",
+  "deck": {
+   "anaconda-coil": 3,
+   "tapir": 3,
+   "giant-otter": 2,
+   "river-mink": 4,
+   "vampire-bat-nurse": 4,
+   "river-dolphin": 1
+  },
+  "why": "voltaic-eel -3, glass-frog -2, hoatzin -3, cave-swiftlet -2, anaconda-coil +3, giant-otter +2, vampire-bat-nurse +4, river-dolphin +1",
+  "a0": 52.8,
+  "a": 36,
+  "target": 32.1,
+  "lo": 24.1,
+  "hi": 40.1,
+  "deck0": {
+   "voltaic-eel": 3,
+   "tapir": 3,
+   "river-mink": 4,
+   "glass-frog": 2,
+   "hoatzin": 3,
+   "cave-swiftlet": 2
+  }
+ }
+}

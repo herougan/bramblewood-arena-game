@@ -7557,5 +7557,8 @@
  "Each step comes from a fight you win.": "Tiap langkah datang dari pertarungan yang kau menangkan.",
  "After Map {n}": "Setelah Peta {n}",
  "List": "Daftar",
- "Map {n} · {i}/{m}": "Peta {n} · {i}/{m}"
+ "Map {n} · {i}/{m}": "Peta {n} · {i}/{m}",
+ "What can be inside": "Isi yang mungkin",
+ "Chance for each card": "Peluang tiap kartu",
+ "Turn it over": "Balikkan"
 }
