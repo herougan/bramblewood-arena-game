@@ -3906,6 +3906,20 @@
    "updated": "2026-12-31T12:13:48",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "OPT11",
+   "kind": "package",
+   "branch": "opt11",
+   "worktree": "/home/claude/wt-opt11",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T12:34:48",
+   "updated": "2026-12-31T12:34:48",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
