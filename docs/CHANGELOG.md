@@ -6,6 +6,44 @@
 - **Numbers:** @@NUMBERS@@
 - **Checks:** his cards sit on one owner list (`tests/lib/known-out-of-band.js` FOLD11) that the budget, premiere and level checks read; the re-fit never touches them.
 
+## 2026-12-31 Package OPT19: the first visit reads two sheets of symbols, not seven
+- **Players:** a new player's first minute loads 171 KB of symbols instead of 587: the first sheet now holds every symbol of the way in (name, sides, first fights, the tips on Home), and later sheets come when one of their symbols shows, never in line with the start. A message no longer lies over the buttons of an open window (the pack opening over the village).
+- **Packed games:** a language is one file again (12 files fewer: itch.io takes 1,000).
+- **Code:** `tools/emoji/order.py` (run again after big screen changes), `need` / `later` in the symbol sheets, `stackFree` (arena_app.js), `tools/build/release.py`. Tests: `opt18`, `packhold1`, `platform1`.
+## 2026-12-31 Package PACKART1: painted packs you can pick up, turn over and tear (owner 12-27 item 25)
+- **Players:** every pack wears its own painting, 15 in all: raspberries for the Hedgerow Pouch, a glowing mushroom for the Gloomroot Trunk, a whale for the Deep Bundle. The same pack hangs in the Shop, lies on the trader's barrow, in the map's rewards, on the results and the level track, and is the one you open.
+- **Pick it up:** the small pack on the Shop's counter opens it large. It leans to the pointer with a glint, and a tap or a sideways drag turns it over: its back lists the chance per card of each rarity (never shown before; ??? for one not met yet).
+- **The opening:** the strip tears from the end your finger starts at, light in the best card's colour grows out of the gap, the foil flashes, three cards rise out and the wrapper drops away under them. Tear to first card 0.65 s, as before; Skip, Escape, Enter as before. With reduced motion the pack fades to its cards.
+- **Behind it** wait the next packs in their own wrappers. Once the pack has settled nothing on it moves (it floated and shimmered without end).
+- **Fixed:** the white frame round the strip while you tear it; faction packs' card backs wear their own crest, not a big acorn.
+- **Numbers:** the start downloads no more than before (1,381,803 -> 1,381,670 bytes, with the batch's late files) and no pack picture; the Shop's nine shelf pictures are 76 KB together, a pack to open 25-37 KB more. On a processor 4x slower, 12 packs each, median: longest wait while the pack arrives 160 -> 143 ms, in the tear 338 -> 288; tear to first card 1156 -> 1019 ms.
+- **Refers to:** (a) Hearthstone and Pokemon TCG Pocket, the pack as a real object · (b) Disney's anticipation and follow-through; Peak-end rule. Read first: `docs/knowledge/pack-opening.md`.
+- **Code:** `boosterHTML`, `openPackView`, `packOddsRows`, `.pk-obj` over the Detail card's engine; pictures from `tools/art/art33_packs.py`, copied to `assets/packs/`. Decisions PACKART1-1..3. Test: `tests/packart1-2026-12-31.js`. Pictures: `docs/design/packart1/`.
+## 2026-12-31 Package VILLAGE2, step 1: the village is the main menu (owner 12-30 17:42)
+- **Players:** past the tutorial, Home is a painted village. It starts as a clearing with one fire and one staked plot ("Camp · 0/2 wins"); six places stand up as fights open them (Camp, Market, Notice Board, Library, Arena, Tavern), each grows once more later, and the whole place changes age four times: The Estate (Map 11), The Hamlet (15), The Village (20), The Town (30, with a lighthouse and a statue of the card you play most). A fight you won but have not opened yet says "Open the Market".
+- **The next fight is one tap** (was two): the bar at the foot has its card, its name and Fight. The Tavern, the Guild and the ranking are one tap closer, the dungeons one further (on the Notice Board); the bars are boards of the scene's own wood here, and a closed door is not shown.
+- **A gold lantern** hangs on a sign, in the bar and on your picture when something there is yours, free and ready: an egg, a finished notice, a Trek or raid reward, an achievement. Never for offers or stock. It leads to the page that lit it.
+- **Night** has its own pictures: lit doors, fireflies, the lighthouse's beam. An old save finds everything standing; one light runs down the road, once.
+- **The menu before it** is one setting away: Settings, Main Menu, List. Layouts "Top bar" and "Home tiles" keep theirs. Camp > Village is gone (it is this page now).
+- **Weight:** the whole scene is 43 KB of pictures (two files); the start downloads NN KB more.
+- **Refers to:** (a) Hearthstone Mercenaries' village, Darkest Dungeon's hamlet · (b) Peak-end rule, visibility of system status (Nielsen).
+- **Code:** `arena_app.js` block VILLAGE2 (what stands, what is lit, the shell), `bramblewood-village.js` (the scene, late group `village`), `tools/art/village_pack.py` (kit and layout to two sheets and the numbers; `--check`). Test: `tests/village2-2026-12-31.js`; states to look at: `docs/design/village2/shoot.js`.
+
+## 2026-12-31 Package OPT18: a guest's first screen no longer waits for the database library
+- **Players:** the first download is another 52 KB smaller (1.38 MB). Signed-in players notice nothing: the library still comes with their page. A guest gets it a moment after the first screen; a tap on the sign-in button waits for it.
+- **Code:** `cloudLib` in arena_app.js, the `lib-cloud` line in assemble_arena.py (written into the page only when the device holds a sign-in). Test: `tests/opt18-2026-12-31.js`.
+## 2026-12-31 Package OPT15: texts, styles and languages that no first screen needs come after it
+- **Players:** the first download is 0.29 MB smaller (compressed): 3,497 of 5,901 texts, every card's flavour line and 8,100 of 13,000 style rules now follow the loading screen, in under a second on 4G. In another language the first half of the language pack (190 KB instead of 400) is enough for the first screens; the rest follows. Asked for a late text early, the game reads it there and then: nothing is ever shown wrong or in the wrong style.
+- **Code:** `pieces.words`, `pieces.late_styles`, `pieces.packs` (tools/build/pieces.py) decide by what the start's files name; `late-words`, `late-style`, `late-style2` are read first of the late files (late_boot.js); `txHas`, `bwWordsApply`, `loadRest` in the game. A class a start screen needs must be written whole in the code or built from a written beginning (`'rarity-' + x`). Check on every start with the late files never arriving: `tools/perf/app_cover.js --held` now lists late texts and late style rules a start would have needed: none. Test: `tests/opt15-2026-12-31.js`.
+- **Refers to:** (a) Poki's guide: play within seconds (from memory) · (b) web.dev, critical CSS and code splitting (from memory).
+## 2026-12-31 Package DECKFIT1: a deck over a copy limit fits itself
+- **Players:** when a card in your saved deck became rarer (19 cards did today) or a copy is gone, you no longer have to hunt for it before the next fight: the spare copies come out, your strongest cards for the same or less Lumber go in, and one line names both. If you own nothing that fits, you get the warning as before.
+- **Code:** `deckRefit` in `deckSizeOkOrWarn` (clampDeckToLimits, swapStrength). Test: `tests/deckfit1-2026-12-31.js`.
+- **Refers to:** (a) Hearthstone, a deck with a rotated card offers its replacement (from memory) · (b) Error recovery (Nielsen 9).
+## 2026-12-31 Package OPT14: the card table is built once
+- **Players:** a tap on a tab and the opening of a fight no longer build the whole card table again (5-10 ms here, 20-40 on a phone 4x slower; up to seven times in the session's first fight). The first download is 18 KB smaller: a depth picture nothing has read since 10-12 is out.
+- **Code:** `baseCardDefs` keeps the big layer (every card at the player's level) until the signature, a live edit or a save changes it; `invalidateCardDefs(true)` renews only a fight's own cards on top. `cheat2FightStart` asks for the table once. Test: `tests/opt14-2026-12-31.js`.
+- **Refers to:** (a) web.dev "Optimize long tasks" (from memory) · (b) Doherty threshold.
 ## 2026-12-31 Package BALROAD18b (item 5): the PRO decks and the lists' own rules, Maps 5-40
 - **Players:** the PRO, Basic PRO and weak decks of all 41 maps with PRO fights are searched again on today's lists. On 87 fights a card the map did not bring plays one copy again, so a map's fights are its own cards' again. Map 53 pays the Rafflesia (back in play, 2/11), Map 55 the Malachite Golem; the first clears of 12-3, 65-1, 29-5 and 20-4 pay a card new on their map.
 - **Cards:** Tithe Collector, Flagellant Vulture and Chained Binturong lose the Devil tag (BALROAD18-6). A level bonus of Ur-Elk, Glass Octopus and Border Collie comes later (their levels were over the budget); Thunder Lizard sits in Pack 5.

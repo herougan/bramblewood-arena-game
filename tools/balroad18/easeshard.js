@@ -3,6 +3,7 @@
 // reference sets. Seeds are per pairing, so the shards give the rows one local run would.
 //   make <out.json> [--refs map,ref2,ladder] [--kind all]      take <rows.jsonl> <tag>  -> docs/balance/pro-ease-<tag>.json (read by assemble_arena.py for the PRO marks)
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process'), os = require('os'), ROOT = path.resolve(__dirname, '..', '..'), argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
 const rowsOf = f => fs.readFileSync(f, 'utf8').split('\n').filter(l => l[0] === '{').map(l => JSON.parse(l));
 if (argv[0] === 'make') { const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical/pro-skirmishes.json'), 'utf8')).maps, no = [...new Set(Object.values(P).map(e => e.map))].sort((a, b) => a - b), lad = Array.from({ length: 10 }, (_, i) => 'ladder-' + (i + 1)), V = [];

@@ -39,7 +39,8 @@ def S(js, src='', css='', shots='', root=None):
 
 
 SCREENS = {
-    'home': S("switchTab('home')", 'renderHome', r'\.home-', 'home'),
+    'home': S("switchTab('home')", 'homeVillageHTML bramblewood-village.js', r'\.vl-', 'home village'),  # 2026-12-31 (VILLAGE2): the village is the main menu
+    'home-list': S("villageMenuSet('list'); switchTab('home')", 'nav5MenuHTML', r'\.n5-', 'home-list'),
     'map': S(play('conquest'), 'renderConquestSubTab', r'\.cq-', 'map map-node'),
     'worldmap': S("playSubTab='conquest'; switchTab('play'); conquestWorldView=true; renderPlay()", 'renderConquestWorld', r'\.wm-', 'map-world'),
     'fight': S("switchTab('play'); startConquestMatch('m1','0-2',{skipEnergyCost:true,noOpener:true,refSet:'ladder'})", 'renderMatchUI', r'\.hand-strip', 'fight battle'),
@@ -56,7 +57,6 @@ SCREENS = {
     'shop': S("switchTab('shop')", 'renderShop', r'\.shop-', 'shop'),
     'shop-premium': S("shopMode='premium'; switchTab('shop')", 'renderShop', r'\.shop-', 'shop-premium'),
     'inventory': S("switchTab('inventory')", 'renderInventory openInventory', r'\.inv-', 'inventory', '.bw-sheet-ov'),
-    'village': S("switchTab('village')", 'bramblewood-village.js', r'\.vil', 'village'),
     'profile': S("switchTab('profile')", 'renderProfile', r'\.pf-', 'profile'),
     'settings': S("switchTab('home'); document.getElementById('settingsBtn').click()", 'wireSettingsButton', r'\.settings-', 'settings', '#settingsPanel, .settings-panel:not([hidden])'),
     'ranking': S("switchTab('ranking')", 'renderRanking', r'\.rk-', 'ranking'),

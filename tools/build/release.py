@@ -29,7 +29,7 @@ CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' blob:; worker-src 
        "media-src 'self' data: blob:; connect-src 'self' https://%s wss://%s; object-src 'none'; base-uri 'self'; form-action 'self'") % (SUPABASE, SUPABASE, SUPABASE)
 FILE = re.compile(r"(?:assets|art|fonts|licenses)/[\w./-]+\.(?:png|webp|jpe?g|svg|gif|avif|js|css|json|woff2|txt|mp3|ogg)")
 # names the game puts together at run time: 'art/<folder>/' + key. A new folder here that this table does not know stops the tool.
-RUNTIME = {"art/portraits/": "art/portraits/*.png", "art/expedition/": "art/expedition/*.webp", "fonts/script/": None, "art/fields/": None, "art/": None}  # fields: FIELD_ART's built names; art/: ART_V
+RUNTIME = {"assets/packs/": "assets/packs/*[!s].webp", "art/portraits/": "art/portraits/*.png", "art/expedition/": "art/expedition/*.webp", "fonts/script/": None, "art/fields/": None, "art/": None}  # fields: FIELD_ART's built names; art/: ART_V; packs: not the shelf sizes (<id>-s), a packed game shows the full picture there (packPic, PACKART1)
 
 # cards seen before and in the first fights whatever their map: the title, the two sides, the starting decks and the tutorial's rivals (measured 2026-12-31 on phone and desktop, both
 # sides; tests/platform1 fails when the first fight asks for a pack)
@@ -82,11 +82,17 @@ def build(target, out, sdk=False):
     late = re.search(r'<script id="bwLateBoot">.*?</script>', page, re.S)
     if late:
         files = json.JSONDecoder().raw_decode(page, page.rindex("__bwLate(", 0, late.end()) + len("__bwLate("))[0]
-        page = page[:late.end()] + "".join('\n<script src="%s" onerror="bwPartMissing(this)"></script>' % u for u in files.values()) + page[late.end():]
+        page = page[:late.end()] + "".join('\n<script src="%s" onerror="bwPartMissing(this)"></script>' % u for k, u in files.items() if k != "applc") + page[late.end():]
+        after = "<script>window.__bwLateAfter&&__bwLateAfter()</script>"
+        if page.count(after) != 1: die("the page has no place for the late constants")
+        page = page.replace(after, '<script src="%s" onerror="bwPartMissing(this)"></script>' % files["applc"])
     page = re.sub(r"assets/js/engine-text\.[0-9a-f]+\.js", "", page)  # the Admin simulator's
     texts = {p: rd(p) for p in sorted(pieces) if p.startswith("assets/js/")}
     texts["fonts/fonts.css"] = rd("fonts/fonts.css")
     name = lambda n: one("\n".join(texts), r"(assets/js/%s\.[0-9a-f]+\.js)" % n, n).group(1)
+    # 2026-12-31 (OPT19): a packed game reads from its own folder, so a language is one file again (12 files fewer; itch.io takes 1,000)
+    m = one(page, r"window\.__BW_LANG=(\{.*?\});</script>", "the language files"); lang = json.loads(m.group(1)); page = page.replace(m.group(1), json.dumps(dict(lang, rest={})), 1)
+    texts.update({lang["first"][c].split("?")[0]: "\n".join(rd(lang[k][c].split("?")[0]) for k in ("first", "rest")) for c in lang["first"]})
     if portal:  # one emoji set (the game offers the sets it finds)
         a = name("app"); m = one(texts[a], r"(var EMOJI_SET_URLS = )(\{[^}]*\})", "the emoji sets"); keep = {k: v for k, v in json.loads(m.group(2)).items() if k == "fluent"}
         texts[a] = texts[a].replace(m.group(0), m.group(1) + json.dumps(keep))

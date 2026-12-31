@@ -28,7 +28,7 @@ vm.createContext(ctx);
 const spotRow = /\n  (\{key:'hamper',[^\n]*\}),[^\n]*\n/.exec(src);
 vm.runInContext(['ROAD_RARITY_STEPS', 'ROAD_RARITY_ALIAS', 'roadRarityStep', 'PACK_TIER_FROM_MAP', 'PACK_SCHEDULE', 'PACK_TIER_POOL', 'PACK_NUMBER_OF', 'PACK_COMMON_SHARE', 'PACK_UPPER_SHARE', 'PACK_RARITY_WEIGHT', 'PACK_MATERIA_PCT', 'PACK_SALE_MAP', 'PACK_DEFAULT_CARDS',
   'PACK_FOIL_FINISHES_DEFAULT', 'SHOP_PACKS_DEFAULT', 'SHOP_PACKS_COMING_SOON', 'SHOP_PACKS_OVERRIDE_KEY', 'MYSTERY_PACK_ID', 'BASIC_PACK_POOLS', 'BASIC_PACK_TIERS', 'OBTAIN_MAP_OF',
-  'isBasicPackSource', 'packPoolOf', 'packCardReached', 'packCardPool', 'packNumberOf', 'packCommonShare', 'packRarityClass', 'packRarityShares', 'rollPackCards', 'normalizePack', 'getShopPacks',
+  'isBasicPackSource', 'packPoolOf', 'packCardReached', 'packCardPool', 'packNumberOf', 'packCommonShare', 'packRarityClass', 'packRarityShares', 'packSlotPack', 'rollPackCards', 'normalizePack', 'getShopPacks',
   'WORLD1_FROM_MAP', 'world1Open', 'packMerchant', 'packMerchantLocked', 'packOnSale', 'wandererDealPack', 'packTierName', 'packPoolSection', 'packSectionOf'].map(B.grab).join('\n') +
   '\nvar FEATURE_SPOTS = [' + (spotRow ? spotRow[1] : '') + '];' +
   '\n{ const raw = packCardPool, memo = {}; packCardPool = (defs, pool, exact, gated)=> (memo[[pool, !!exact, !!gated]] = memo[[pool, !!exact, !!gated]] || raw(defs, pool, exact, gated)).slice(); }' + // the cards never change here

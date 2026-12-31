@@ -21,7 +21,8 @@ if(fs.existsSync(builtP)){
   const block = em ? fs.readFileSync(path.join(ROOT, em[1]), 'utf8') : '';
   const win = {}; if(tm) vm.runInNewContext(fs.readFileSync(path.join(ROOT, tm[1]), 'utf8'), {window: win});
   const src = win.__BW_ENGINE_TEXT;
-  ok(typeof src === 'string' && src.length > 500000 && src === block + '\n', '1. the engine text is the engine file: ' /* 2026-12-30 (OPT1): the rest of the block has files of its own */ + (src && src.length));
+  const lateF = fs.readdirSync(path.join(ROOT, 'assets/js')).find(f=> /^late-engine\./.test(f)), unit = lateF ? fs.readFileSync(path.join(ROOT, 'assets/js', lateF), 'utf8').replace(/\n__bwLateIn\.engine=1;\n$/, '') : ''; // 2026-12-31 (OPT5 B2): makeSimEngine stands in a late file, a ";" in its place
+  ok(typeof src === 'string' && src.length > 500000 && src.split(unit).join(';') === block + '\n', '1. the engine text is the engine file and its late part: ' /* 2026-12-30 (OPT1): the rest of the block has files of its own */ + (src && src.length));
   let compiles = true; try{ new vm.Script(src + '\n;'); }catch(e){ compiles = false; }
   ok(compiles, '1. the engine text compiles on its own');
 }

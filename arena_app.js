@@ -474,8 +474,10 @@ var EmojiStyle = (function(){
   const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
   let sheet = null, sheetLoading = {}, sheetImgs = {}, asked = null;
   // OPT3 (2026-12-31): the first emoji of a later part asks for its picture; if it cannot be had, that part's emoji are drawn from the SVG file, as without a sheet
-  const need = k=>{ const n = sheet.part[k]; if(!n || asked.has(n)) return; asked.add(n); const a = EMOJI_ATLAS[active], i = new Image();
-    i.onerror = ()=>{ const p = a.parts[n]; if(!p || !p.keys.length) return; a.miss = (a.miss || []).concat(p.keys); unwatch(); restore(); active = false; drop(); setSheet(null); apply(); }; i.src = a.parts[n].url; };
+  // 2026-12-31 (OPT19): a later sheet is asked for ahead of need only once the late files are in; a symbol on screen brings its own by its style (three sheets, 220 KB, stood in line with the start)
+  const later = f=> setTimeout(()=> typeof bwLateIn !== 'function' || bwLateIn() ? f() : later(f), 1500);
+  const need = k=>{ const n = sheet.part[k]; if(!n || asked.has(n)) return; asked.add(n); const a = EMOJI_ATLAS[active]; later(()=>{ if(!sheet || ![...document.querySelectorAll('img.emo')].some(e=> sheet.part[(/ e-(\S+)/.exec(e.className) || [])[1]] === n && e.offsetWidth)) return; /* hidden: the style asks when it shows */ const i = new Image(); i.fetchPriority = 'low';
+    i.onerror = ()=>{ if(EMOJI_ATLAS[active] !== a) return; const p = a.parts[n]; if(!p || !p.keys.length) return; a.miss = (a.miss || []).concat(p.keys); unwatch(); restore(); active = false; drop(); setSheet(null); apply(); }; i.src = a.parts[n].url; }); };
   const loadSheet = set=>{
     const a = EMOJI_ATLAS && EMOJI_ATLAS[set];
     if(!a || !a.parts || !a.parts.length) return Promise.reject(new Error('no sheet'));
@@ -485,7 +487,7 @@ var EmojiStyle = (function(){
       img.onload = ()=>{ clearTimeout(t); (img.decode ? img.decode().catch(()=>{}) : Promise.resolve()).then(()=>{ sheetImgs[set] = img; res(a); }); }; // decoded before the first swap: no blank frame
       img.onerror = ()=>{ clearTimeout(t); rej(new Error('load failed')); };
       img.src = a.parts[0].url; // OPT3 (2026-12-31): the first screens' part; the browser fetches the others when an emoji of theirs shows, the fights' part a little ahead
-      if(a.parts[1]) setTimeout(()=>{ const i = new Image(); i.fetchPriority = 'low'; i.src = a.parts[1].url; }, 6000);
+      if(a.parts[1]) setTimeout(()=> later(()=>{ const i = new Image(); i.fetchPriority = 'low'; i.src = a.parts[1].url; }), 6000);
     }).catch(e=>{ sheetLoading[set] = null; throw e; }));
   };
   // The sheet's stylesheet: the picture and its size once, then one background-position per emoji (percentages, so the
@@ -3929,7 +3931,7 @@ const SKTEXT1_SHORT = { // key -> the vars its ui.skshort-<key> line takes
   invincible: v=> ({n: numOr(v, 1)}), invisible: v=> ({n: numOr(v, 2)}), rainmaker: v=> ({n: numOr(v, 3)}), molting: v=> ({n: numOr(v, 1)}),
 };
 Object.keys(SKTEXT1_SHORT).forEach(k=>{ const vars = SKTEXT1_SHORT[k]; SKILL_TEXT[k] = (v, n, e)=> TX('ui.skshort-' + k, vars(v, n, e)); });
-function skTextHas(k){ return typeof BW_TEXT !== 'undefined' && BW_TEXT[k] != null; }
+function skTextHas(k){ return typeof txHas === 'function' && txHas(k); } // OPT15: also a text that has not come in yet
 function skillTextVars(p, v, e){ // the {placeholders} the short line filled (every TX call it made), plus n
   const vars = {}, T0 = TX, root = typeof window !== 'undefined' ? window : globalThis;
   root.TX = (k, o)=>{ if(o) Object.keys(o).forEach(x=>{ if(!(x in vars)) vars[x] = o[x]; }); return T0(k, o); };
@@ -11872,7 +11874,7 @@ function skillDetailsHTML(S){
   const e = S.e, defs = getCardDefs(), kind = bookKindOf(e);
   const chips = list=> list.map(x=> `<button type="button" class="chip sd-chip" data-bkopen="${escapeAttr(x.key)}">${x.icon} ${skillNameHTML(x.key, x.name)}</button>`).join('');
   // 2026-12-24 (CODEX3, owner 12-24 11:51 #6): SKTEXT1's long text, weaknesses and combos where a key exists; else today's text
-  const skTx = pre=>{ const k = pre + e.key; if(typeof BW_TEXT === 'undefined' || !BW_TEXT[k]) return '';
+  const skTx = pre=>{ const k = pre + e.key; if(!skTextHas(k)) return '';
     const p = pre === 'ui.sklong-' && typeof skillLongText === 'function' && skillDefOf(e.key); // SKTEXT1 fills every placeholder of its long line
     return keywordizeHTML(escapeHtml(p ? skillLongText(p, S.values[0]) : TX(k, {n: S.values[0] || 'N'}))); };
   const long = skTx('ui.sklong-'), weak = skTx('ui.skweak-'), combo = skTx('ui.skcombo-'), line = h=> h ? `<p class="sd-line-tx">${h}</p>` : '';
@@ -15980,6 +15982,8 @@ const CLOUD_ANON_REFUSED_KEY = 'bw_anon_refused_at';
 // 2026-12-16 (TESTNET1, SECREV2: 5,216 of 7,965 refused anonymous sign-ins a day came from test runs): automated browsers (navigator.webdriver) never call the live project; window.__bwAllowCloud opts in.
 function cloudTestOffline(){ try{ return !!navigator.webdriver && !window.__bwAllowCloud; }catch(e){ return false; } }
 function cloudAnonRefusedRecently(){ try{ const t = +localStorage.getItem(CLOUD_ANON_REFUSED_KEY); return t > 0 && Date.now() - t < 864e5 && Date.now() >= t; }catch(e){ return false; } }
+// 2026-12-31 (package OPT18): the database library (52 KB sent) comes with the page only when this device holds a sign-in; everyone else gets it after the first screen
+const cloudLib = ()=> BW.server && typeof supabase === 'undefined' ? ensureGroup('lib-cloud').catch(()=>{}) : null;
 async function initCloudSync(){
   // Coming back from Google (2026-10-02): Supabase hands the result back in the URL — tokens on
   // success, error/error_description on failure (e.g. the player cancelled on Google's screen).
@@ -15991,6 +15995,7 @@ async function initCloudSync(){
     const m = both.match(/(?:^|&)error_description=([^&]*)/) || both.match(/(?:^|&)error=([^&]*)/);
     if(m) oauthError = decodeURIComponent(m[1].replace(/\+/g,' '));
   }catch(e){}
+  const lib = cloudLib(); if(lib) await lib;
   try{
     if(!BW.server || typeof supabase === 'undefined' || !supabase.createClient){ setCloudPill(false, 'cloud SDK failed to load'); return; }
     sbClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {global: {fetch: (...a)=> ui17CountingFetch(...a)}}); // 2026-11-03 (package UI17): counts request errors for Admin -> Players
@@ -16706,6 +16711,7 @@ async function cloudSignIn(email, password){
 // tokens in the URL fragment. Gated at the call site on isHostedOnline() (see that function's own
 // comment) since this can never complete against a local file:// copy of the build.
 async function cloudSignInWithGoogle(){
+  if(!sbClient) await cloudLib();
   if(!sbClient) throw new Error('Cloud sync is not available right now.');
   fix3RememberAuthReturn(); // 2026-10-25 (package FIX3, G7): back to this screen after Google
   const { error } = await sbClient.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.href.split('#')[0] } });
@@ -16755,6 +16761,7 @@ async function gsiHandleCredential(response, rawNonce){
 }
 // mounts Google's button in `host`; resolves true when drawn, false when the script is unavailable (the caller then shows the redirect button)
 async function gsiMountButton(host, onDone, onError, onStart){
+  if(host && !sbClient) await cloudLib();
   if(!host || !sbClient) return false;
   let g; try{ g = await gsiLoad(); }catch(e){ return false; }
   try{
@@ -22094,15 +22101,16 @@ let dialogueAdvance = null; // ends the current wait early; resolves true when i
 function dialogueWait(ms){ return new Promise(res=>{ let t = 0, left = ms; const done = tapped=>{ clearTimeout(t); if(dialogueAdvance === done) dialogueAdvance = null; res(!!tapped); };
   const step = ()=>{ const d = Math.min(250, left); t = setTimeout(()=>{ if(!dlgHeld()) left -= d; if(left > 0) step(); else done(false); }, d); }; step(); dialogueAdvance = done; }); } // 2026-12-25: a hidden line's clock holds
 // 2026-12-25 (UISWARM1, CRIT2-5): toasts, guide bubbles and the sign-in banner are one stack: one at a time (toast, then bubble, then banner), none over a button
-function stackFree(el, b){ // the top at which box b crosses no control, or null
-  const ctl = [...document.querySelectorAll('button, a[href], input, select, [role="button"], .card-tile')].filter(c=> !c.closest('.dialogue-dock, .toast-host, .signin-banner')).map(c=> c.getBoundingClientRect()).filter(r=> r.width && r.height && r.right > b.left && r.left < b.right && r.bottom > 0 && r.top < innerHeight);
+function stackFree(el, b, free){ // the top at which box b crosses no control (free: these do not count), or null
+  const ctl = [...document.querySelectorAll('button, a[href], input, select, [role="button"], .card-tile')].filter(c=> !c.closest('.dialogue-dock, .toast-host, .signin-banner' + (free || ''))).map(c=> [c, c.getBoundingClientRect()]).filter(([c, r])=>{ if(!(r.width && r.height && r.right > b.left && r.left < b.right && r.bottom > 0 && r.top < innerHeight)) return false;
+    const h = document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2); return !h || c.contains(h) || h.contains(c) || !!h.closest('.dialogue-dock, .toast-host, .signin-banner'); }).map(x=> x[1]); // 2026-12-31: what an open window hides is no control (the village's places under the pack opener left a message no room but over its closing buttons)
   for(let y = b.top, i = 0; y >= 0; i++){ const hit = ctl.filter(r=> r.top < y + b.height && r.bottom > y); if(!hit.length) return y; y = i ? Math.min(...hit.map(r=> r.top)) - b.height - 4 : innerHeight - b.height - 4; }
   return null;
 }
 function stackPlace(el, inner){ // moves el only when its own place crosses a control; false = no free place
   el.style.removeProperty('top'); el.style.removeProperty('bottom');
   const n = inner || el; if(!n.offsetHeight) return true;
-  const rs = (el.id === 'toastHost' ? [...el.children] : [n]).map(c=> c.getBoundingClientRect()) /* 2026-12-25: the toasts you see, not their full-width host */, off = inner ? inner.offsetTop : 0, slide = el.id === 'toastHost' ? 10 : 0 /* 2026-12-25 (POLISH5): .toast slides up from 10 px low; a slow frame left it there, over the tile under it */, b = {left: Math.min(...rs.map(r=> r.left)), right: Math.max(...rs.map(r=> r.right)), top: el.offsetTop + off, height: n.offsetHeight + slide}, y = stackFree(el, b);
+  const rs = (el.id === 'toastHost' ? [...el.children] : [n]).map(c=> c.getBoundingClientRect()) /* 2026-12-25: the toasts you see, not their full-width host */, off = inner ? inner.offsetTop : 0, slide = el.id === 'toastHost' ? 10 : 0 /* 2026-12-25 (POLISH5): .toast slides up from 10 px low; a slow frame left it there, over the tile under it */, b = {left: Math.min(...rs.map(r=> r.left)), right: Math.max(...rs.map(r=> r.right)), top: el.offsetTop + off, height: n.offsetHeight + slide}, y = stackFree(el, b) ?? (document.querySelector('.vl-hit') ? stackFree(el, b, ', .vl-hit') : null); // 2026-12-31 (VILLAGE2): a full village has no gap; over a place, never over Fight
   if(y === null) return false;
   if(Math.abs(y - b.top) > 1){ el.style.setProperty('top', (y - off) + 'px', 'important'); el.style.setProperty('bottom', 'auto', 'important'); }
   return true;
@@ -23269,7 +23277,7 @@ function freePackCourierHTML(map, positions){
   const pack = getShopPacks().find(p=> p.id === pid); if(!pack) return '';
   const ni = map.nodes.findIndex(n=> n.key === key), base = (positions && positions[ni]) || {x:50, y:50};
   const p = decorPos(map.id, '~courier', {x: Math.max(6, Math.min(94, base.x + 7)), y: Math.max(10, Math.min(90, base.y + 12))});
-  return `<button type="button" class="map-courier" data-courier="${escapeAttr(pid)}" data-lkey="~courier" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr('Burdock the courier mouse has your free ' + pack.name)}" aria-label="${escapeAttr('Free ' + pack.name + ': open it')}"><span class="mco-who" aria-hidden="true">${waySpriteHTML('courier', '🐭')}</span><span class="mco-pack" aria-hidden="true">${pack.icon||'🎁'}</span><span class="map-spot-new">!</span></button>`;
+  return `<button type="button" class="map-courier" data-courier="${escapeAttr(pid)}" data-lkey="~courier" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr('Burdock the courier mouse has your free ' + pack.name)}" aria-label="${escapeAttr('Free ' + pack.name + ': open it')}"><span class="mco-who" aria-hidden="true">${waySpriteHTML('courier', '🐭')}</span>${boosterHTML(pack, 'is-mini')}<span class="map-spot-new">!</span></button>`;
 }
 function mapCaveHTML(){
   const m2 = CONQUEST_MAPS.find(m=> m.id==='m2'), gate = firstFightKey(m2);
@@ -23344,7 +23352,7 @@ function openWandererDeal(w){
   // his menu opens on every click, one row per thing on the barrow: today's deal ("Bought today" once sold) and, from Map 13, the Mystery Boosters
   // ("Sold out" at the last one). Anything still for sale is buyable; only the speech changes.
   const rows = [];
-  if(p) rows.push({pack:p, cost:wandererDealCost(p), name:`${p.icon} <b>${escapeHtml(p.name)}</b>`, was:packCostHTML(p), sold:!!st.bought, soldText:'Bought today', buy:()=> buyPack(p.id, null, 1, {wanderer:true})});
+  if(p) rows.push({pack:p, cost:wandererDealCost(p), name:`${boosterHTML(p, 'is-mini')} <b>${escapeHtml(p.name)}</b>`, was:packCostHTML(p), sold:!!st.bought, soldText:'Bought today', buy:()=> buyPack(p.id, null, 1, {wanderer:true})});
   if(mp) rows.push({pack:mp, cost:mp.cost, name:wandererMysteryLineHTML(), sold:!mysteryPacksLeft(), soldText:'Sold out', buy:()=> buyPack(mp.id, null, 1)});
   if(!rows.length){ ov.innerHTML = `<div class="npc-prompt" role="dialog" aria-label="${escapeAttr(w.name)}"><div class="npc-face"><span>${w.icon}</span></div><div class="npc-body"><b class="npc-name">${escapeHtml(w.name)}</b><p>Nothing on the barrow for you today, friend. Come find me tomorrow.</p><button type="button" class="btn primary" data-wd-close>Bye</button></div></div>`; ov.hidden = false; ov.querySelector('[data-wd-close]').onclick = close; pzCall('wayBarrow', ov, w); return; }
   const priceOf = c=> [c.gold ? `${mapleLeafIconHTML()} ${c.gold}` : '', c.gems ? `🍂 ${c.gems}` : ''].filter(Boolean).join(' · ');
@@ -23368,7 +23376,7 @@ function openWandererDeal(w){
 }
 // The Mystery Boosters on the barrow (2026-11-11, UI46): a pack only while the wanderer sells them (not `anytime`, from Map 13), listed until the day's last one is sold.
 function wandererMysteryPack(){ const mp = getShopPacks().find(x=> x.id === MYSTERY_PACK_ID); return mp && !mp.anytime && (mysteryPacksLeft() || (wandererState().mystery||0)) ? mp : null; }
-function wandererMysteryLineHTML(){ return `❓ Mystery Boosters: <b>${mysteryPacksLeft()} of ${MYSTERY_PER_VISIT}</b> left this visit`; }
+function wandererMysteryLineHTML(){ return `${boosterHTML({id:MYSTERY_PACK_ID}, 'is-mini')} Mystery Boosters: <b>${mysteryPacksLeft()} of ${MYSTERY_PER_VISIT}</b> left this visit`; }
 function wanderingMerchantShopHTML(){
   const w = wanderingMerchantToday(); if(!w) return '';
   const st = wandererState();
@@ -23382,7 +23390,7 @@ function wanderingMerchantShopHTML(){
     : `<button type="button" class="btn primary" data-wander-buy="${p.id}" ${packsOpen() && !canAffordPacks(Object.assign({}, p, {cost:c}), 1) ? 'disabled' : ''}>Buy ${escapeHtml(p.name)}</button>`;
   return `<div class="wander-card" id="wanderCard"><span class="wc-ico" aria-hidden="true">${w.icon}</span>
     <div class="wc-body"><b>${escapeHtml(w.name)}</b><span>At ${escapeHtml(w.mapName)}, ${left}.</span>
-      <span class="wc-deal">${p.icon} ${escapeHtml(p.name)} <s>${was}</s> <b>${price}</b> <em>25% off, once today</em></span>
+      <span class="wc-deal">${boosterHTML(p, 'is-mini')} ${escapeHtml(p.name)} <s>${was}</s> <b>${price}</b> <em>25% off, once today</em></span>
       ${wandererMysteryPack() ? `<span class="wc-deal">${wandererMysteryLineHTML()}</span>` : ''}</div>${btn}</div>`;
 }
 function wireWanderingMerchantShop(root){
@@ -24775,6 +24783,9 @@ function bwDataApply(name){
   if(name === 'admin-data'){ Object.assign(UI38_CONCEPTS, ui38BuildConcepts()); Object.keys(MAP_PICKS_BASE.maps || {}).forEach(top=>{ if(!ui37Picks[top]) ui37Picks[top] = ui37FileEntry(top); }); }
 }
 // 2026-12-25 (CLEANUP1-P1): the dated designer notes (Admin only) are the card-notes data file, not the app script; they join the built cards (buildCardDefs gives them to a live edit saved without one); creatorNote is outside the card-data hash
+// 2026-12-31 (package OPT15): a card's flavour line, its lines in a fight and its editor id are no start screen's: they come with the late "words" file (tools/build/pieces.py)
+function bwWordsApply(){ const W = window.__BW_WORDS; Object.keys(W).forEach(k=> Object.keys(W[k]).forEach(id=>{ const d = CARD_DEFS_BASELINE[id]; if(d && d[k] == null) d[k] = W[k][id]; })); invalidateCardDefs(); }
+if(typeof window !== 'undefined' && window.__BW_WORDS) bwWordsApply(); // over file:// it is there before this script
 function bwCardNotesApply(notes){ Object.keys(notes || {}).forEach(id=>{ const d = CARD_DEFS_BASELINE[id]; if(d && d.creatorNote == null) d.creatorNote = notes[id]; }); invalidateCardDefs(); }
 function bwData(name){
   if(bwDataReady(name)) return Promise.resolve();
@@ -24803,10 +24814,11 @@ let bwFxP = null;
 function bwSoundReady(){ const go = ()=>{ try{ if(SoundKit.getMasterVolume() > 0) SoundKit.dest('fx'); }catch(e){} }; if(typeof requestIdleCallback === 'function') requestIdleCallback(go, {timeout: 4000}); else setTimeout(go, 800); }
 function bwFx(){
   // 2026-12-31 (OPT5 B2): the late parts of the engine block come first (bwLateAll, tools/build/late_boot.js), then the effects
-  return bwFxP || (bwFxP = ['fx-a', 'fx-b', 'fx-c', 'fx-d', 'fx-e', 'fx-f', 'fx-g', 'fx-h', 'boardfx'].reduce((p, k)=> p.then(()=> ensureGroup(k)), typeof bwLateAll === 'function' ? bwLateAll() : Promise.resolve()).then(()=>{
+  return bwFxP || (bwFxP = ['fx-a', 'fx-b', 'fx-c', 'fx-d', 'fx-e', 'fx-f', 'fx-g', 'fx-h', 'boardfx'].reduce((p, k)=> p.then(()=> ensureGroup(k)), typeof bwLateAll === 'function' ? bwLateAll('appl01') : Promise.resolve()).then(()=>{
     if(!BW_GROUP_URLS['fx-a']) return; // a source / inline build has them from the start
     [fx9PatchFx, en2PatchInFlight, vis4PatchShieldFx, ui23InstallSkyFx, ui4PatchCastleShieldFx, installFxStylePicks, en3PatchGuardPull, res3InstallRankFlight, fix3WrapSproutPop].forEach(f=>{ try{ f(); }catch(e){} });
     try{ const cv = document.getElementById('conquestCanvas'), map = CONQUEST_MAPS.find(m=> m.id === conquestSelectedMap); if(currentTab === 'play' && playSubTab === 'conquest' && !matchState && cv && cv.offsetParent && map) fxHook('mapShown', conquestShaderHost(), map, cv, loadConquestProgress()); }catch(e){}
+    if(typeof bwLateAll === 'function') bwLateAll().catch(()=>{}); // the app's last parts, after the effects
   }).catch(()=>{ setTimeout(()=>{ bwFxP = null; }, 30000); })); // not there: the game goes on without them, the next effect after half a minute asks again
 }
 function ensureGroup(name, retry){
@@ -24823,7 +24835,7 @@ function bwGroupScript(name, retry){
     const s = document.createElement('script'); s.src = BW_GROUP_URLS[name] + (retry === 0 ? '?r=' + Date.now() : ''); // 2026-12-31 (OPT1): a cached 404 is immutable on the live host, the retry takes another address
     s.onload = ()=> res();
     s.onerror = ()=>{ delete BW_GROUP_PENDING[name]; s.remove(); if(retry === 0) rej(new Error('script group did not load: ' + name)); else setTimeout(()=> bwGroupScript(name, 0).then(res, rej), 700); }; // one retry: a pack opening waits on this
-    document.head.appendChild(s); }));
+    if(/^(fx-|boardfx|village$)/.test(name) /* VILLAGE2: Home itself; its texts and styles are the start's ('ui.vl-' + k, vl-${hour}) */ || typeof bwLateAll !== 'function') document.head.appendChild(s); else bwLateAll('applc').then(()=> document.head.appendChild(s), s.onerror); })); // OPT15: a screen's texts and styles before its code (the effects come after them anyway)
 }
 openCardEditor = bwGate(['skill-costs', 'card-notes'], openCardEditor); renderEditor = bwGate(['skill-costs'], renderEditor); renderStatBudget = bwGate(['skill-costs'], renderStatBudget);
 renderAdmin = bwGate(['ref-decks'], renderAdmin); startProFight = bwGate(['ref-decks', 'pro-fights'], startProFight); pl2ProPreview = bwGate(['ref-decks', 'pro-fights'], pl2ProPreview);
@@ -27147,7 +27159,7 @@ function openQuestsModal(focus){
   if(opening) questBoardEntrance(overlay.querySelector('.quests-modal'));
   fxHook('questBoardOpen', overlay.querySelector('.quests-modal'), opening); // pinned papers lift in the draught (FX.E, 2026-10-15)
   overlay.querySelector('.quests-modal').scrollTop = prevScroll;
-  const close = ()=>{ overlay.hidden = true; overlay.innerHTML = ''; if(questsKeyHandler){ document.removeEventListener('keydown', questsKeyHandler); questsKeyHandler = null; } };
+  const close = ()=>{ overlay.hidden = true; overlay.innerHTML = ''; if(questsKeyHandler){ document.removeEventListener('keydown', questsKeyHandler); questsKeyHandler = null; } if(villageOn()) currentTab === 'home' ? renderHome() : villageLamps(); /* 2026-12-31 (VILLAGE2): the lantern goes out with the last claim */ };
   if(questsKeyHandler) document.removeEventListener('keydown', questsKeyHandler);
   questsKeyHandler = e=>{ if(e.key==='Escape') close(); };
   document.addEventListener('keydown', questsKeyHandler);
@@ -33731,7 +33743,7 @@ ${fogHTML}
   // slime-and-stone 'dungeon' variant), and a daily dungeon's subtitle says so.
   try{ const ak = BramblewoodShaders.MAP_KIND[map.id]; Ambience.play(ak == null ? 0 : ak, map.id, ambienceFx(map.id, {rain: worldRaining() && mapIsOutdoors(map.id)})); }catch(e){} // 2026-12-03 (AMB2): rain is a layer on the map's own scene
   fxHook('mapShown', conquestShaderHost(), map, document.getElementById('conquestCanvas'), progress); // map ambience, day/night, node states, coming-back moments (FX.E, 2026-10-15)
-  try{ if(window.BramblewoodWorld) BramblewoodWorld.arrive(map, conquestShaderHost(), document.getElementById('conquestCanvas')); }catch(e){} // 2026-11-13 (package UIFX2): the place's season, the travel beat from the last map, its ambient (bramblewood-ui-world.js)
+  { const arrive = ()=>{ try{ if(window.BramblewoodWorld && conquestSelectedMap === map.id) BramblewoodWorld.arrive(map, conquestShaderHost(), document.getElementById('conquestCanvas')); }catch(e){} }; if(typeof bwLateIn === 'function' && !bwLateIn(['screens'])) bwLateAll('screens').then(arrive, ()=>{}); else arrive(); } // OPT17: the map waits for no late file; 2026-11-13 (package UIFX2): the place's season, the travel beat from the last map, its ambient (bramblewood-ui-world.js)
   pl2MapViewed(); // PL2 (2026-10-25): XP won elsewhere fills here
   try{ jumperArrivals(map, document.getElementById('conquestCanvas')); }catch(e){} // a jumper landing on the trail (2026-10-16)
   if(adminModeEnabled) wireMapLayoutEditor(map, body);
@@ -66164,14 +66176,90 @@ function adminReelOpen(){
   if(!adminModeEnabled) return Promise.resolve();
   return ensureGroup('vfxreel').then(()=>{ if(adminModeEnabled && window.BwVfxReel) BwVfxReel.open(); }).catch(()=> showToast('The effects reel did not load.', 'warn'));
 }
+// VILLAGE2:BEGIN 2026-12-31 (package VILLAGE2, owner 12-30 17:42; design docs/design/village1-2026-12-30.md): the village is the main menu. Here: what a place is, what stands, what is lit
+// (the bar reads it too) and the page's shell; the scene and the sheets are the late group `village` (bramblewood-village.js). The menu before it is one setting away (Settings > Main menu).
+const VL_MENU_KEY = 'bramblewood_main_menu', VL_AGES = [0, 11, 15, 20, 30]; // each age starts when this map's last fight is won (his Step 8 names)
+function villageOn(){ try{ return nav3Layout() === 'A' && localStorage.getItem(VL_MENU_KEY) !== 'list' && loadTutorialDone(); }catch(e){ return false; } } // layouts B and C are menus of their own
+function villageMenuSet(v){ try{ localStorage.setItem(VL_MENU_KEY, v); }catch(e){} if(v === 'village' && nav3Layout() !== 'A') nav3SetLayout('A'); else{ nav3Apply(); if(currentTab === 'home') renderHome(); } }
+function villageMenuValue(){ try{ return nav3Layout() === 'A' && localStorage.getItem(VL_MENU_KEY) !== 'list' ? 'village' : 'list'; }catch(e){ return 'list'; } }
+function villageAge(){ const m = mainConquestMaps(), i = VL_AGES.slice(1).reverse().findIndex(n=> m[n] && conquestMapCleared(m[n].id)); return i < 0 ? 0 : 4 - i; } // 0 The Clearing ... 4 The Town
+// spot: the FEATURE_SPOTS row that opens it; grown: the page that opens later and makes it bigger; go: its first page
+const VL = {
+  road: {name: ()=> 'Road', go: ()=> villageRoad()},
+  gate: {name: ()=> TX('ui.ex-title'), go: ()=>{ const p = homePlaces().find(x=> x.k === 'exp'); if(p) p.go(); }},
+  camp: {name: ()=> 'Camp', spot: 'deck', grown: ()=> featureUnlocked('nest'), go: ()=> homeGo('deck')},
+  market: {name: ()=> 'Market', spot: 'shop', grown: ()=> featureUnlocked('shop3'), go: ()=> homeGo('shop')},
+  notice: {name: ()=> TX('ui.vl-notice'), spot: 'quests', grown: ()=> featureUnlocked('questboard'), go: ()=> villageSheet('notice')},
+  library: {name: ()=> TX('ui.vl-library'), spot: 'codex', grown: ()=> featureUnlocked('mapcodex'), go: ()=> homeGo('codex')},
+  arena: {name: ()=> TX('ui.u4-arena'), spot: 'arena', grown: ()=> featureUnlocked('gauntlet'), go: ()=>{ exitConquestImmersive(); homeGo('play', 'arena'); if(currentTab === 'play') renderPlay(); }},
+  tavern: {name: ()=> 'Tavern', spot: 'tavern', grown: ()=> !!loadDialogueFlags()['vl:recruit'] || villageAge() > 1 /* a save from before the flag */, go: ()=> openTavern()}};
+function villageNight(){ return currentTimeOfDay() === 'night' || loadAtmosphere() === 'moonlit'; }
+// what stands: 0 nothing, 1 a plot (the next one, or a fight won and not yet opened), 2 simple, 3 grown
+function villageState(){
+  const u = loadUnlocks().unlocked, p = loadConquestProgress(), S = {stage: villageAge(), at: {road: 2}, won: [], map: {}, forge: featureUnlocked('forge'), lit: villageLit(), night: villageNight()}; let next = false;
+  for(const k of ['camp', 'market', 'notice', 'library', 'arena', 'tavern']){ const sp = FEATURE_SPOTS.find(x=> x.key === VL[k].spot), open = !!u[sp.key], won = !open && spotAvailable(sp, p); S.map[k] = sp.mapNumber;
+    S.at[k] = open ? (VL[k].grown() ? 3 : 2) : won || !next ? 1 : 0; if(won) S.won.push(k); else if(!open) next = true;
+    if(k === 'camp'){ const f = spotAfterKeys(sp); S.camp = {n: f.filter(x=> p.completed.includes(conquestNodeId(sp.map, x))).length, m: f.length}; } }
+  if(S.at.camp > 1 && expeditionOpen()) S.at.gate = 2;
+  return S;
+}
+// the lantern: only what is yours, free and can be taken this second, and the page that has it. What it asks lies partly in the late files, so in the first second of a start nothing is lit
+function villageLate(){ return !window.bwLateIn || bwLateIn(); }
+function villageLit(){
+  const lit = {}; if(!villageLate()) return lit; const put = (k, f, go)=>{ try{ if(!lit[k] && f()) lit[k] = go; }catch(e){} };
+  put('camp', ()=> tabOpen('nest') && nestState().eggs.some(e=> e.hatchAt && e.hatchAt <= Date.now()), ()=> switchTab('nest'));
+  put('notice', ()=> tabOpen('quests') && claimableQuestCount() > 0, ()=> openQuestsModal());
+  put('notice', ()=> tabOpen('quests') && scaleTrailClaimable(), ()=> openQuestsModal('scales'));
+  put(tabOpen('quests') ? 'notice' : 'you', ()=> res4TrailOpen() && res4TrailClaimable() > 0, ()=> switchTab('trail'));
+  put('notice', ()=> tabOpen('raid') && featureUnlocked('raid') && liveRaidDefs().some(d=> raidClaimsFor(d).length), ()=> homeGo('play', 'raid'));
+  put('you', ()=> homeReadyCount().a > 0, ()=> homeGo('achievements'));
+  return lit;
+}
+// a text with a name in it, in the player's language now: the signs are measured before the page translator sees them
+function vlT(k, o){ const s = TX('ui.vl-' + k, o); try{ return BramblewoodI18n.translate(s) || s; }catch(e){ return s; } }
+// one tap on a place, in the scene or in the bar
+function villageGo(k, el){
+  if(matchState && !matchState.over) return; const S = villageState(); try{ SoundKit.woodKnock(); }catch(e){}
+  if(S.at[k] !== 1){ (S.lit[k] || VL[k].go)(); return; }
+  if(S.won.includes(k)) activateSpot(FEATURE_SPOTS.find(x=> x.key === VL[k].spot)); else{ if(el) denyShake(el); showToast(TX('toast.that-opens-up-later-keep-pushing')); } // a won plot: the same first meeting as on the road
+}
+function villageSheet(k){ return Promise.resolve(renderVillage(k)).catch(()=>{}); } // without the scene's file (offline) the bar and Fight still work; the table above runs at load: a name used there would keep the scene out of its group
+function villageRoad(){ const nf = homeNextFight(); if(nf){ conquestSelectedMap = nf.map.id; conquestSelectedNodeKey = null; } homeGo('play'); }
+const VL_LAMP = '<svg class="vl-lan" viewBox="0 0 11 13" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h3v1h1v1h1v1h1v8H9v1H2v-1H1V3h1V2h1V1h1z"/><path fill="#f2c94c" d="M3 4h5v6H3z"/><path fill="#fff6e4" d="M4 5h2v3H4z"/><path fill="#e8a04a" d="M3 9h5v1H3z"/></svg>';
+// the lanterns in the bar, on your picture and in the scene; asked when a page opens, when the Notices close, once the late files are in, and every 20 s on Home (an egg hatches while you look)
+function villageLamps(){
+  clearTimeout(villageLamps.t); if(villageOn() && !villageLate()){ villageLamps.t = setTimeout(villageLamps, 800); return; }
+  const lit = villageOn() ? villageLit() : {}, put = (b, k, name)=>{ const has = b.querySelector('.vl-lan'); if(!!lit[k] === !!has) return; if(has){ has.remove(); b.removeAttribute('aria-label'); if(name) b.setAttribute('aria-label', name); }
+    else{ b.insertAdjacentHTML('beforeend', VL_LAMP); b.setAttribute('aria-label', vlT('lit', {place: _t(name || VL[k].name())})); } };
+  document.querySelectorAll('#nav3Tabs [data-n3]').forEach(b=>{ const k = VL_BAR[b.dataset.n3]; if(k) put(b, k); }); const av = document.getElementById('nav3Avatar'); if(av) put(av, 'you', TX('ui.home-profile'));
+  const el = document.querySelector('#view-home .vl'), of = o=> Object.keys(o).sort().join(); if(el && el.vl && currentTab === 'home' && !matchState && of(el.vl.S.lit) !== of(lit)) villageSheet(el);
+}
+bwLoop(()=> villageLamps(), 20000, ()=> currentTab === 'home' && !matchState && villageOn());
+function homeVillageHTML(rejoin){
+  const nf = homeNextFight(), n = nf && nf.node, hour = villageNight() ? 'night' : currentTimeOfDay(); let face = '⚔️', cost = 0, can = true, act;
+  if(nf){ cost = n.virtual || n.pro ? 0 : fightEnergyCost(nf.map, n); can = currentEnergy() >= cost; face = n.icon || face;
+    try{ const id = conquestDeckFree(nf.map, n) || n.pro || n.leaders || n.leaderId || LEADER_KINDS.includes(baseKind(n.kind || 'skirmish')) ? skirmishLeadersOf(n, nf.map.id)[0] || nodeShowcaseId(n) : null, d = id && getCardDefs()[id]; if(d && d.art) face = cardIcoHTML(d); }catch(e){} }
+  if(rejoin) act = `<button type="button" class="vl-go" id="homeRejoinBtn">${escapeHtml(_t('Continue'))} ▶️</button>`;
+  else if(nf) act = `<button type="button" class="vl-go" id="homeFightBtn" data-energy-cost="${cost}"${can ? '' : ' aria-disabled="true"'} aria-label="${escapeAttr(_t('Fight') + ' · ' + cost + '⚡')}">${escapeHtml(_t('Fight'))} ⚔️</button>`; // the cost is put on it from data-energy-cost, as on every Fight
+  else act = `<button type="button" class="vl-go" data-hometab="play">${escapeHtml(_t('Play'))} ⚔️</button>`;
+  const small = rejoin ? '' : nf ? TX('ui.vl-at', {n: mapNumberOf(nf.map.id), i: nf.done + 1, m: nf.map.nodes.filter(x=> x.kind !== 'tutorial').length}) : '', name = rejoin || (nf ? n.name : 'Road');
+  return `<div class="vl vl-${hour}"><div class="vl-view"><div class="vl-world"></div></div><button type="button" class="vl-plate" id="vlAge" aria-haspopup="dialog">${escapeHtml(TX('ui.vl-age-' + villageAge()))}</button>
+    <section class="vl-dock" aria-label="${escapeAttr(TX('ui.uiux1c-next'))}"><span class="vl-foe" aria-hidden="true">${face}</span><p>${small ? `<small>${escapeHtml(small)}</small>` : ''}<b>${escapeHtml(name || '')}</b></p>${act}</section></div>`;
+}
+// the avatar's rows in village mode: you, and the people; the Expedition and the Trek until their place stands
+function villageYouRows(){ const r = homeReadyCount(), t = k=> COMMUNITY_TABS.find(x=> x[0] === k);
+  return [['🏅', _t('Achievements'), ()=> homeGo('achievements'), r.a], ...['friends', 'ranking', 'guild'].filter(k=> tabOpen(k)).map(k=> [t(k)[1], _t(t(k)[2]), ()=> switchTab(k)]),
+    ...(expeditionOpen() && !tabOpen('deck') ? [['🌲', TX('ui.ex-title'), VL.gate.go]] : []), ...(res4TrailOpen() && !tabOpen('quests') ? [['🚐', TX('ui.res4-trail-name'), ()=> switchTab('trail'), res4TrailClaimable()]] : []),
+    ...(adminModeEnabled ? [['🎬', 'Effects reel', adminReelOpen]] : [])]; }
+// VILLAGE2:END
 function renderHome(){
-  const root = document.getElementById('view-home');
+  const root = document.getElementById('view-home'), vl = villageOn(); document.body.classList.toggle('vl-on', vl);
   const arenaHome = tabOpen('arena') && featureUnlocked('arena');
   const raidHome = tabOpen('raid') && featureUnlocked('raid'), dgHome = dungeonsTabOpen(); // 2026-11-17 (package NAV1): Dungeons & Raids is a page of its own
   const drLabel = raidHome && dgHome ? TX('ui.nav1-dungeons-raids') : raidHome ? (()=>{ try{ return liveRaidDefs().length >= 2 ? 'Raids' : 'Raid'; }catch(e){ return 'Raid'; } })() : dungeonTabLabel();
   const rsnap = (!matchState && loadTutorialDone()) ? loadResumeSnapshot() : null;
   const rejoin = rsnap ? `${(rsnap.conquestNode && rsnap.conquestNode.name) || RESUME_MODE_LABEL[rsnap.mode] || 'Your fight'} · round ${rsnap.round||1}` : '';
-  root.innerHTML = `${homeSceneHTML()}
+  root.innerHTML = vl ? homeVillageHTML(rejoin) : `${homeSceneHTML()}
     <div class="home-menu is-hv2${nav3Layout() === 'A' ? ' is-n5' : ''}">
       <div class="home-menu-mark">🌰</div>
       <h1 class="home-menu-title">Bramblewood Arena</h1>
@@ -66181,7 +66269,8 @@ function renderHome(){
         : loadTutorialDone() || adminModeEnabled || devModeEnabled ? homeV2HTML({rejoin, arenaHome, raidHome, dgHome, drLabel}) /* 2026-12-18 (UIUX1-C): ribbon, sheet, chips, tray; the list of 7 is in More */ : homeLockHTML()}
       <p class="home-discover-hint tip-ticker" id="homeTipTicker" aria-live="polite"></p>
     </div>`;
-  nav5Wire(root); adminReelBtn(root);
+  if(vl){ document.body.classList.toggle('vl-night', villageNight()); root.querySelector('#vlAge').onclick = ()=>{ try{ SoundKit.woodKnock(); }catch(e){} villageSheet('ages'); }; villageLamps(); villageSheet(root.querySelector('.vl')); }
+  else{ nav5Wire(root); adminReelBtn(root); }
   root.querySelectorAll('[data-hometab]').forEach(b=> b.addEventListener('click', ()=>{ const t = b.getAttribute('data-hometab');
     if(t === 'tavern') openTavern(); else homeGo(t); }));
   setTimeout(()=>{ try{ if(currentTab === 'home') rel2TellMurgle(); }catch(e){} }, 1200);
@@ -66195,10 +66284,10 @@ function renderHome(){
   { const fg = document.getElementById('homeForgeBtn'); if(fg) fg.addEventListener('click', ()=>{ codexSubTab = 'forge'; switchTab('codex'); }) } // 2026-12-04 (NAV3): layout C keeps its Forge place
   const rb = document.getElementById('homeRaidBtn'); if(rb) rb.addEventListener('click', ()=> homeGo('play', raidHome ? 'raid' : 'dungeons')); // NAV1
   setTimeout(()=>{ try{ checkXpMilestones(); }catch(e){} }, 900);
-  wireHomeMenuFlourish(root);
+  if(!vl){ wireHomeMenuFlourish(root);
   wireHomeScene(root);
   try{ mountSceneShader(root.querySelector('.hs-back'), {scale: 0.5, intensity: 0.8}); }catch(e){}
-  startTipTicker(document.getElementById('homeTipTicker'));
+  startTipTicker(document.getElementById('homeTipTicker')); }
   setTimeout(()=>{ if((loadConquestProgress().completed || []).some(x=> !/^(m1|mtut):/.test(x))) pzCall('pzHome'); }, 1500); // 2026-12-25 (package PUZZLE2): a new player fetches nothing
 }
 // Home buttons go where they say (2026-10-15, user: "The home screen's buttons don't get you to where they point anymore. Instead,
@@ -66893,7 +66982,7 @@ function tavernRecruit(id){
   const c = tavernRecruitCost(id);
   myCurrencies.beer -= 1; myCurrencies.dust -= (c.dust||0); myCurrencies.gold -= (c.gold||0); saveCurrencies();
   Object.entries(c.mats||{}).forEach(([m, n])=> spendCopies(m, n));
-  unlockCardForPlayer(id, 'tavern'); tavernMarkTaken(id);
+  unlockCardForPlayer(id, 'tavern'); tavernMarkTaken(id); setDialogueFlag('vl:recruit', 1); // 2026-12-31 (VILLAGE2): the village's Tavern grows with the first one
   return 'ok';
 }
 function tavernBeerHTML(){ const b = myCurrencies.beer||0;
@@ -67660,7 +67749,14 @@ function refreshShopAfford(){
 // when it gets large"). Three shelves: single packs (straight), sets of 10/25 tied with string (a crooked shelf) and crates
 // of 50/100 (a stepped shelf). Jars and loaves fill the gaps. Hovering an item shows its details; clicking puts it on the
 // counter below, where the buy button is.
-const PACK_TINT = {bronze:'#5f8f3e', silver:'#8a4b25', gold:'#b8862b', mystery:'#6b3fa0', hamper:'#9a6a2e' /* 2026-12-06 (PACKS4-A): wicker */, world1:'#2f6fa0' /* 2026-12-16 (PACKFAC1): sea blue */};
+// 2026-12-31 (package PACKART1, owner 12-27 item 25: "Card pack art, better card pack 2D models"): every pack wears its painted wrapper. The colours are the wrappers' own
+// (TINT in tools/art/art33_packs.py). Pictures: '' the opener's, '-s' a shelf's (a faction's pack never hangs on one: its reward loads the picture the opener needs next); a pack with none (an admin's) is plain paper with its icon on it.
+const PACK_TINT = {bronze:'#5f8f3e', silver:'#2f6f73', mystery:'#6b3fa0', gold:'#b8862b', rimefire:'#4a6f9c', gloomroot:'#2f5a48', world1:'#2f6fa0', hamper:'#9a6a2e', otter:'#8a2f2f', hummingbird:'#1f7a55',
+  road:'#b4602a', beast:'#4a3a2a', hive:'#c08a1e', deep:'#1f5f86', folk:'#76863a', plain:'#8d744f'};
+const PACK_V = '__PACK_V__';
+function packPicId(p){ const id = String((p && (p.baseId || p.id)) || '').replace(/^fp-/, ''); return PACK_TINT[id] ? id : 'plain'; }
+function packTint(p){ return PACK_TINT[packPicId(p)]; }
+function packPic(id, k){ return `assets/packs/${id}${k && !FACTION_PACKS[id] && !BW.packed /* a packed game leaves the shelf sizes out: itch.io takes 1000 files (tools/build/release.py) */ ? k : ''}.webp?v=${PACK_V}`; }
 const SHELF_PROPS = ['🫙','🍯','🕯️','🥐','🧴','🍞','🧪','🪴','🥖','🫖','🧺','🍪'];
 let shopSelected = null; // 'packId:qty'
 let shopMode = 'normal'; // 2026-11-12 (package SHOP1, owner note 4): 'normal' | 'premium'; the tickets (Gold Leaf goods) sit in the Premium shop
@@ -67712,8 +67808,8 @@ function shelfRows(){
       ...chunk(onSale.flatMap(p=> [50, 100].filter(q=> packQtyOptions(p).includes(q) || adminModeEnabled).map(q=> ({pack:p, qty:q}))), narrow ? 2 : 4, narrow ? ['straight', 'crooked-r'] : ['stepped'])] : []),
   ].filter(r=> r.items.length);
 }
-function boosterHTML(p, cls){
-  return `<span class="booster ${cls||''} ${p.advanced ? 'is-advanced' : ''}" style="--tint:${p.tint || PACK_TINT[p.baseId || p.id] || '#6b5a3a'}" aria-hidden="true"><span class="booster-crimp"></span><span class="booster-ico">${p.icon}</span><span class="booster-band">${escapeHtml(p.name)}</span><span class="booster-crimp is-b"></span></span>`;
+function boosterHTML(p, cls){ const id = packPicId(p);
+  return `<span class="booster ${cls||''} ${p.advanced ? 'is-advanced' : ''}" aria-hidden="true"><img src="${packPic(id, '-s')}" alt="" loading="lazy" decoding="async" draggable="false">${id === 'plain' ? `<span class="booster-ico">${p.icon}</span>` : ''}</span>`;
 }
 function shelfGoodsHTML(p, qty){
   if(qty >= 50) return `<span class="shelf-crate" aria-hidden="true">${boosterHTML(p, 'is-peek is-l')}${boosterHTML(p, 'is-peek')}${boosterHTML(p, 'is-peek is-r')}<span class="crate-front"><b>×${qty}</b></span></span>`;
@@ -67813,10 +67909,12 @@ function renderShopShelves(grid, signedIn){
     if(!opts.includes(shopQty[it.pack.id])) shopQty[it.pack.id] = 1;
     const st = shelfStatus(it.pack), qty = consolidated ? shopQty[it.pack.id] : it.qty, afford = canAffordPacks(it.pack, qty);
     const short = ()=>{ const c = shelfPrice(it.pack, qty); const g = Math.max(0, c.gold-(myCurrencies.gold||0)), m = Math.max(0, c.gems-(myCurrencies.gems||0)); return 'Need ' + [g?`${g} more 🍁`:'', m?`${m} more 🍂`:''].filter(Boolean).join(' + '); };
+    packPreload(it.pack);
     const label = `<span>${qty > 1 ? `Open ${qty} packs` : 'Open'}</span> <span class="btn-price">${shelfPriceHTML(shelfPrice(it.pack, qty))}</span>`; // 2026-12-25 (UISWARM1-SHOP): the price on the button
-    el.innerHTML = `<div class="counter-goods">${shelfGoodsHTML(it.pack, qty)}</div>
+    el.innerHTML = `<button type="button" class="counter-goods pk-look" title="${escapeAttr(TX('ui.pk-inside'))}" aria-label="${escapeAttr(it.pack.name + ': ' + TX('ui.pk-inside'))}">${boosterHTML(it.pack)}<i aria-hidden="true">↻</i></button>
       <div class="counter-info">${shelfDetailHTML(it.pack, qty)}</div>
       <div class="counter-act">${!st && opts.length > 1 ? `<div class="pack-qty" role="group" aria-label="How many packs">${opts.map(q=> `<button type="button" class="pq-opt${q===qty?' is-on':''}" data-pq="${q}" aria-pressed="${q===qty}">×${q}</button>`).join('')}</div>` : ''}${st ? '' : `<button class="btn primary" data-buypack="${it.pack.id}" ${qty>1?`data-qty="${qty}"`:''} ${(signedIn && !afford)?'disabled':''}>${signedIn ? (afford ? label : short()) : '🔒 Sign in to open'}</button>`}</div>`;
+    el.querySelector('.pk-look').onclick = ()=> openPackView(it.pack);
     el.querySelectorAll('[data-pq]').forEach(b=> b.onclick = ()=>{ shopQty[it.pack.id] = +b.dataset.pq; try{ SoundKit.shelfPick && SoundKit.shelfPick(); }catch(e){} renderCounter(); });
     el.querySelectorAll('[data-buypack]').forEach(btn=> btn.addEventListener('click', ()=> requireSignIn('to buy packs', ()=> buyPack(btn.getAttribute('data-buypack'), btn, +(btn.dataset.qty||1)))));
   };
@@ -67849,10 +67947,7 @@ const PAGE_SHORTCUTS = [
   {key:'inventory', icon:'🎒', get name(){ return TX('ui.nav4-chest'); }, open:()=> tabOpen('inventory'), go:()=> switchTab('inventory'), here:t=> t==='inventory'},
   {key:'sim', icon:'📊', get name(){ return _t('Simulator'); }, open:()=> tabOpen('deck') && adminEntryVisible(), go:()=> nav4DeckGo('sim'), here:t=> t==='deck' && deckSubTab === 'sim'}, // 2026-12-06 (NAV4): the deck page's own My Decks | Simulator row is this row's now
   {key:'paths', get icon(){ return wildpathsLogoSVG(18); }, name:'Wildpaths', open:()=> wildpathsOpen(), go:()=> switchTab('paths'), here:t=> t==='paths'},
-  {key:'village', icon:'🏘️', get name(){ return _t('Village'); }, open:()=> villageStage() > 0, go:()=> switchTab('village'), here:t=> t==='village'}, // 2026-12-25 (UISWARM1-VILLAGE)
 ];
-// 2026-12-25 (UISWARM1-VILLAGE): 0 until Map 11 (the estate) is cleared, then a step each at Maps 13, 15 and 20
-function villageStage(){ const m = mainConquestMaps(), i = [20, 15, 13, 11].findIndex(n=> m[n] && conquestMapCleared(m[n].id)); return i < 0 ? 0 : 4 - i; }
 function nav4DeckGo(sub){ deckSubTab = sub; if(currentTab === 'deck'){ renderDeckSection(); refreshPageBar('deck'); } else switchTab('deck'); }
 function nav1InCamp(tab){ return PAGE_SHORTCUTS.some(x=> x.here(tab)); }
 // 2026-10-15 (user: "the back button is not centered (in Nest etc.)"): a drawn return arrow, centred on its own 24×24 box.
@@ -67867,7 +67962,7 @@ function nav4Of(tab){
   if(tab === 'play') return ['arena', 'practice', 'autobattle', 'sandbox'].includes(playSubTab) ? 'arena' : ['raid', 'dungeons'].includes(playSubTab) ? 'dungeons' : playSubTab === 'expedition' ? 'expedition' /* 2026-12-30 (NAVMAP2, A4): a game of its own, entered from the main menu */ : 'map';
   if(tab === 'codex') return codexSubTab === 'forge' ? 'camp' : 'codex'; // the Forge is drawn in the Codex view but belongs to the Camp Grounds
   if(tab === 'trail') return 'map';
-  if(['deck', 'nest', 'stomp', 'inventory', 'paths', 'promotion', 'village'].includes(tab)) return 'camp';
+  if(['deck', 'nest', 'stomp', 'inventory', 'paths', 'promotion'].includes(tab)) return 'camp';
   if(['shop', 'market'].includes(tab)) return 'shops';
   if(['profile', 'achievements', 'friends', 'ranking', 'guild'].includes(tab)) return 'profile';
   return tab;
@@ -67919,7 +68014,7 @@ function ux1207TabFades(){ const bars = [...document.querySelectorAll('#appWrap 
   document.addEventListener('click', ()=> setTimeout(go, 350)); window.addEventListener('resize', go); const aw = document.getElementById('appWrap'); if(aw) new MutationObserver(()=>{ if(typeof matchState !== 'undefined' && matchState) return; go(); }).observe(aw, {childList:true, subtree:true}); go(); } // 2026-12-08 (UXH, POLL): no 700 ms setInterval; scroll / click / resize drive the fades; 2026-12-16 (LAG3): a live fight's mutations (the tab bars are not on screen) no longer re-arm it
 // UX1207:END
 // UXB:BEGIN 2026-12-07 (package UXB): a short fade / rise between Tier 1 pages and Tier 2 tabs (docs/design/uxb-2026-12-07.md); opacity and transform only, nothing moves layout; off with reduced motion or effects at None
-function uxbPageEnter(el){ if(!el || !el.animate || reducedMotion() || !fxAtLeast('low') || document.hidden) return; try{ const full = document.body.classList.contains('conquest-full'); /* 2026-12-23 (PLAYRAIL1): a transform would hold the fixed play page inside #view-play, off by the rail: fade only (2026-12-30, NAVMAP2: the map too; it jumped for 0.2 s) */ el.animate(full ? [{opacity: 0}, {opacity: 1}] : [{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}], {duration: 180, easing: 'ease-out'}); }catch(e){} }
+function uxbPageEnter(el){ if(!el || !el.animate || reducedMotion() || !fxAtLeast('low') || document.hidden) return; try{ const full = document.body.classList.contains('conquest-full') || (el.id === 'view-home' && villageOn()) /* 2026-12-31 (VILLAGE2): the scene is fixed to the window too */; /* 2026-12-23 (PLAYRAIL1): a transform would hold the fixed play page inside #view-play, off by the rail: fade only (2026-12-30, NAVMAP2: the map too; it jumped for 0.2 s) */ el.animate(full ? [{opacity: 0}, {opacity: 1}] : [{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}], {duration: 180, easing: 'ease-out'}); }catch(e){} }
 document.addEventListener('click', e=>{ const t = e.target; if(!t || !t.closest || !t.closest('.play-subtabs .tab-btn, .codex-sub-tabs > .btn')) return;
   setTimeout(()=> uxbPageEnter(document.getElementById(currentTab === 'play' ? 'playSubBody' : currentTab === 'codex' ? 'codexBody' : '')), 0); });
 // UXB:END
@@ -67938,7 +68033,7 @@ function refreshPageBar(tab){
     if(play){ exitConquestImmersive(); if(playSubTab === 'autobattle'){ playSubTab = 'practice'; renderPlay(); } else switchTab('home'); return; } // 2026-12-06 (NAV4): the Autobattler goes back to Practice (UISWEEP2), the rest of the Play pages to the Main Menu
     const c2 = pageCameFrom; pageCameFrom = null; if(c2 && c2.tab === 'play'){ if(c2.sub) playSubTab = c2.sub; if(c2.map) conquestSelectedMap = c2.map; } if(c2 && c2.forge) codexSubTab = 'forge'; switchTab(c2 && c2.tab !== tab ? c2.tab : 'home'); };
   try{ res4TrailRefreshBadges(); }catch(e){}
-  nav2Sync();
+  nav2Sync(); if(!home) setTimeout(()=>{ try{ villageLamps(); }catch(e){} }, 400); // 2026-12-31 (VILLAGE2): once the page stands
   requestAnimationFrame(()=>{ const row = bar.querySelector('.pb-shortcuts'), cur = row && row.querySelector('.pb-sc.is-here, .pb-sc[aria-current]'); if(cur && row.scrollWidth > row.clientWidth) row.scrollLeft = Math.max(0, row.scrollLeft + cur.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - cur.offsetWidth) / 2); }); // 2026-12-07 (UXD): the open page's tab is scrolled into view (Stomping Grounds was cut off)
 }
 // NAV3:BEGIN
@@ -67950,20 +68045,27 @@ function nav3SetLayout(v){ try{ localStorage.setItem(NAV3_KEY, v); }catch(e){} n
 // 2026-12-18 (UIUX1-A, owner 12-18 01:05 "Execute on the choices we made"): A is the default; the phone bar is Home, Map, Camp, Shop, More; the rail (768 px up) lists the Tier 1 places, Profile and Settings at the foot.
 const nav3Is = (...secs)=> ()=> secs.includes(nav4Of(currentTab));
 const NAV3_TABS = [
-  {k: 'road', ico: '🗺️', label: ()=> TX('ui.nav4-map'), here: nav3Is('map'), root: true,
+  {k: 'road', ico: '🗺️', label: ()=> villageOn() ? _t('Road') : TX('ui.nav4-map'), here: nav3Is('map'), root: true,
     go: ()=>{ if(currentTab === 'play' && playSubTab === 'conquest') return; ui14GoToMap(); }},
-  {k: 'codex', ico: '📖', label: ()=> _t('Codex'), cls: 'n3-rail', open: 'codex', go: ()=> homeGo('codex'), here: nav3Is('codex'), root: true},
+  {k: 'codex', ico: '📖', label: ()=> villageOn() ? TX('ui.vl-library') : _t('Codex'), cls: 'n3-rail', open: 'codex', go: ()=> homeGo('codex'), here: nav3Is('codex'), root: true},
   {k: 'camp', ico: '⛺', label: ()=> _t('Camp'), open: 'deck' /* 2026-12-24 (E2E-RPG-1): shown locked until the Camp opens (was shown open; a tap only said "That opens up later") */, go: ()=> homeGo('deck'), here: nav3Is('camp'), root: true},
-  {k: 'shop', ico: '🛒', label: ()=> _t('Shop'), open: 'shop', go: ()=> homeGo('shop'), here: nav3Is('shops'), root: true},
+  {k: 'shop', ico: '🛒', label: ()=> villageOn() ? _t('Market') : _t('Shop'), open: 'shop', go: ()=> homeGo('shop'), here: nav3Is('shops'), root: true},
   {k: 'arena', ico: '🏟️', label: ()=> TX('ui.u4-arena'), cls: 'n3-rail', open: 'arena', go: ()=>{ exitConquestImmersive(); homeGo('play', 'arena'); if(currentTab === 'play') renderPlay(); }, here: nav3Is('arena'), root: true},
   {k: 'dungeons', ico: '🗝️', label: ()=> _t('Dungeons'), cls: 'n3-rail', ok: ()=> dailyDungeonsOpen() || tabOpen('raid'), go: ()=> openDungeonsFromKey(), here: nav3Is('dungeons')},
   {k: 'profile', ico: '👤', label: ()=> _t('Profile'), cls: 'n3-rail n3-foot', go: ()=> switchTab('profile'), here: nav3Is('profile')},
   {k: 'settings', ico: '⚙️', label: ()=> _t('Settings'), cls: 'n3-rail', go: ()=> setTimeout(()=> document.getElementById('settingsBtn').click(), 0), here: ()=> !!(SETTINGS_OPEN && SETTINGS_OPEN.size)},
+  // 2026-12-31 (VILLAGE2): the village's own rows; VL_BAR is its order, only what is open shows
+  {k: 'home', vl: 1, ico: '🏘️', label: ()=> _t('Village'), go: ()=>{ if(currentTab !== 'home'){ exitConquestImmersive(); switchTab('home'); } }, here: ()=> currentTab === 'home'},
+  {k: 'notice', vl: 1, ico: '📌', label: ()=> innerWidth < 768 ? 'Notices' : TX('ui.vl-notice'), open: 'quests', place: 'notice', here: nav3Is('dungeons'), root: true},
+  {k: 'tavern', vl: 1, ico: '🍺', label: ()=> 'Tavern', cls: 'n3-rail', ok: ()=> featureUnlocked('tavern'), place: 'tavern', here: ()=> false},
+  {k: 'gate', vl: 1, ico: '🌲', label: ()=> TX('ui.ex-title'), cls: 'n3-rail', ok: ()=> expeditionOpen() && tabOpen('deck'), place: 'gate', here: nav3Is('expedition')},
   {k: 'more', ico: '⋯', label: ()=> TX('ui.uiux1a-more'), cls: 'n3-more', go: ()=> nav3MoreSheet(), here: nav3Is('codex', 'arena', 'dungeons', 'profile')}];
 const nav3Locked = t=> t.ok ? !t.ok() : !!(t.open && !tabOpen(t.open));
+const VL_BAR = {home: '', road: 'road', notice: 'notice', camp: 'camp', shop: 'market', arena: 'arena', codex: 'library', tavern: 'tavern', gate: 'gate', profile: '', settings: ''}; // the bar's row: the place it is
+const nav3Rows = ()=> villageOn() ? Object.keys(VL_BAR).map(k=> NAV3_TABS.find(t=> t.k === k)) : NAV3_TABS.filter(t=> !t.vl);
 // 2026-12-18 (UIUX1-A): More's sheet (phone): the places the bar has no room for
 function nav3MoreSheet(){
-  const rows = currentTab === 'home' ? [] : NAV3_TABS.filter(t=> t.cls && t.cls.includes('n3-rail')); // NAV5: the main menu already shows them
+  const rows = currentTab === 'home' ? [] : NAV3_TABS.filter(t=> !t.vl && t.cls && t.cls.includes('n3-rail')); // NAV5: the main menu already shows them
   const pl = homePlaces(); // 2026-12-18 (UIUX1-C): the list of 7 moved here from Home; a notice that can be cleared keeps MAPUI1's green and shake
   bwSheet({title: TX('ui.uiux1a-more'), body: `<div class="n3-more-list">${rows.map(t=> `<button type="button" class="n3-more-it${nav3Locked(t) ? ' is-locked" aria-disabled="true' : ''}" data-n3m="${t.k}"><span aria-hidden="true">${t.ico}</span>${escapeHtml(t.label())}</button>`).join('')}${pl.map(p=> `<button type="button" class="n3-more-it${p.clear ? ' is-clearable is-shaking' : ''}" data-n3p="${p.k}"><span aria-hidden="true">${p.ico}</span>${escapeHtml(_t(p.label))}${p.n ? `<b class="n3-more-n">${p.n}</b>` : ''}</button>`).join('')}</div>`,
     onOpen: root=> root.addEventListener('click', e=>{ const pb = e.target.closest('[data-n3p]'); if(pb){ const p = pl.find(x=> x.k === pb.dataset.n3p); bwSheetClose(); setTimeout(p.go, 0); return; }
@@ -67990,13 +68092,12 @@ function nav3Mount(){
   // 2026-12-23 (NAV5): the controls sit in one box; layout A floats it at the top right (B / C: display:contents)
   const ctl = mk('div', 'n5Ctrls'); tb.appendChild(ctl); ['energyPill', 'nav3Coins', 'nav3Trek', 'accountChip', 'userPill', 'dbPill', 'nav3Avatar'].forEach(id=>{ const e = document.getElementById(id); if(e) ctl.appendChild(e); });
   const nav = mk('nav', 'nav3Tabs'); nav.setAttribute('aria-label', 'Main');
-  nav.innerHTML = NAV3_TABS.map(t=> `<button type="button" data-n3="${t.k}"${t.cls ? ' class="' + t.cls + '"' : ''}><span class="n3i" aria-hidden="true">${t.ico}</span><span class="n3l"></span></button>`).join('');
-  nav.addEventListener('click', e=>{ const b = e.target.closest('[data-n3]'); if(!b) return; const t = NAV3_TABS.find(x=> x.k === b.dataset.n3); try{ SoundKit.woodKnock(); }catch(_){}
+  nav.addEventListener('click', e=>{ const b = e.target.closest('[data-n3]'); if(!b) return; const t = NAV3_TABS.find(x=> x.k === b.dataset.n3), at = villageOn() && VL_BAR[t.k]; if(at && t.k !== 'road'){ villageGo(at); return; } try{ SoundKit.woodKnock(); }catch(_){}
     if(nav3Locked(t)){ showToast(TX('toast.that-opens-up-later-keep-pushing')); return; } t.go(); });
   document.body.appendChild(nav);
   const menu = mk('div', 'nav3Menu'); menu.hidden = true; menu.setAttribute('role', 'menu'); document.body.appendChild(menu);
-  const items = ()=> [['👤', TX('ui.home-profile'), ()=> switchTab('profile')], ['👗', TX('ui.cos2-wardrobe'), ()=> cos2OpenWardrobe('avatar')], ['⚙️', _t('Settings'), ()=> document.getElementById('settingsBtn').click()], ['⚡', `${_t('Energy')} ${settleEnergy().ui17Inf ? '∞' : currentEnergy() + '/' + energyMax()}`, ()=> openEnergyPanel(av)]].concat(isSignedIn() ? [['🚪', _t('Sign out'), ()=> signOutAndSwitch()]] : []);
-  av.addEventListener('click', e=>{ e.stopPropagation(); if(!menu.hidden){ menu.hidden = true; return; } const its = items(); menu.innerHTML = its.map((x, i)=> `<button type="button" role="menuitem" data-i="${i}"><span aria-hidden="true">${x[0]}</span>${escapeHtml(x[1])}</button>`).join(''); menu.hidden = false;
+  const items = ()=> [['👤', TX('ui.home-profile'), ()=> switchTab('profile')], ...(villageOn() ? villageYouRows() : []) /* 2026-12-31 (VILLAGE2) */, ['👗', TX('ui.cos2-wardrobe'), ()=> cos2OpenWardrobe('avatar')], ['⚙️', _t('Settings'), ()=> document.getElementById('settingsBtn').click()], ['⚡', `${_t('Energy')} ${settleEnergy().ui17Inf ? '∞' : currentEnergy() + '/' + energyMax()}`, ()=> openEnergyPanel(av)]].concat(isSignedIn() ? [['🚪', _t('Sign out'), ()=> signOutAndSwitch()]] : []);
+  av.addEventListener('click', e=>{ e.stopPropagation(); if(!menu.hidden){ menu.hidden = true; return; } const its = items(); menu.innerHTML = its.map((x, i)=> `<button type="button" role="menuitem" data-i="${i}"><span aria-hidden="true">${x[0]}</span>${escapeHtml(x[1])}${x[3] ? `<b class="n3-more-n">${x[3]}</b>` : ''}</button>`).join(''); menu.hidden = false;
     menu.onclick = ev=>{ const b = ev.target.closest('[data-i]'); if(!b) return; menu.hidden = true; setTimeout(its[+b.dataset.i][2], 0); }; }); // after this click has bubbled, or the Settings panel's outside-click closer shuts it
   document.addEventListener('click', e=>{ if(!menu.hidden && !menu.contains(e.target)) menu.hidden = true; });
   // the fight's action bar (A and C): buttons that click the real ones in the HUD, so their wiring and state stay where they are
@@ -68078,15 +68179,17 @@ function nav3FightSync(){ const fb = document.getElementById('nav3FightBar'); if
 function nav3Sync(){
   try{ nav3Mount(); }catch(e){ console.error('[nav3]', e); }
   const L = nav3Layout(); document.documentElement.dataset.layout = L;
-  const nav = document.getElementById('nav3Tabs'); if(nav) nav.querySelectorAll('[data-n3]').forEach(b=>{ const t = NAV3_TABS.find(x=> x.k === b.dataset.n3), on = !!t.here(), lock = nav3Locked(t);
+  const vl = villageOn(), mode = vl ? 'village' : 'list', nav = document.getElementById('nav3Tabs'); document.body.classList.toggle('vl-on', vl);
+  if(nav && nav.dataset.menu !== mode){ nav.dataset.menu = mode; nav.innerHTML = nav3Rows().map(t=> `<button type="button" data-n3="${t.k}"${t.cls ? ' class="' + t.cls + '"' : ''}><span class="n3i" aria-hidden="true">${t.ico}</span><span class="n3l"></span></button>`).join(''); }
+  if(nav) nav.querySelectorAll('[data-n3]').forEach(b=>{ const t = NAV3_TABS.find(x=> x.k === b.dataset.n3), on = !!t.here(), lock = nav3Locked(t); if(vl) b.hidden = lock; // the village shows no closed door but the next plot
     b.classList.toggle('is-here', on); b.classList.toggle('is-locked', !!lock); lock ? b.setAttribute('aria-disabled', 'true') : b.removeAttribute('aria-disabled'); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); b.querySelector('.n3l').textContent = t.label(); b.title = t.label(); });
   try{ nav3Coins(); nav3FightSync(); }catch(e){}
   { const t = document.getElementById('nav3Trek'), on = currentTab === 'trail'; if(t){ t.hidden = !(nav4Of(currentTab) === 'map' && res4TrailOpen()); t.classList.toggle('is-here', on); t.toggleAttribute('aria-current', on); } } // 2026-12-30 (NAVMAP2)
-  document.body.classList.toggle('n6-named', NAV3_TABS.some(t=> !t.cls && t.here())); // 2026-12-24 (package NAV6): the phone bar names this page
+  document.body.classList.toggle('n6-named', nav3Rows().some(t=> !t.cls && t.here())); // 2026-12-24 (package NAV6): the phone bar names this page
   document.body.classList.toggle('n3-root', currentTab === 'home' || NAV3_TABS.some(t=> t.root && t.here() && currentTab !== 'trail' && !(currentTab === 'play' && playSubTab === 'autobattle'))); // 2026-12-18 (UIUX1-A): the bar/rail tabs that are page roots show no back chevron in A
   document.querySelectorAll('.pb-shortcuts').forEach(n=>{ n.classList.toggle('n3-empty', L === 'A' && [...n.children].every(b=> ['arenaNavBtnPlay', 'forgeNavBtnPlay'].includes(b.id))); });
 }
-function nav3Apply(){ document.querySelectorAll('select[id^="layoutSelect"]').forEach(x=>{ x.value = nav3Layout(); }); nav3Sync(); }
+function nav3Apply(){ document.querySelectorAll('select[id^="layoutSelect"]').forEach(x=>{ x.value = nav3Layout(); }); document.querySelectorAll('select[id^="menuSelect"]').forEach(x=>{ x.value = villageMenuValue(); }); nav3Sync(); }
 // NAV3:END
 // 2026-12-01 (package NAV2): after a draw, every sub-nav row gets its edge fade (syncSubtabsFade) and the bar's phone title is the page's sign
 const NAV2_SUBNAVS = '.page-back-bar .pb-shortcuts, .play-subtabs, .codex-sub-tabs, .pl2-arena-tabs';
@@ -68897,9 +69000,10 @@ const PACK_RARITY_WEIGHT = {special:0, devlegendary:0, devancient:0, eventlegend
 const packRecentPulls = {};
 // opts (2026-10-23, package RW5; never passed for a pack you buy, RW3): {newFirst: a card you don't own yet while one is left (the reward
 // packs, REWARD_NEW_FIRST), gated: the pool up to the map you reached (packCardPool's gate)}.
+function packSlotPack(pack, pool, n){ return Object.assign({}, getShopPacks().find(p=> !p.slots && PACK_TIER_POOL[p.id] === pool) || {pool, rarityWeights: pack.rarityWeights}, {cards: n}); }
 function rollPackCards(pack, opts){
   // 2026-12-06 (package PACKS4-A): a slots pack (the Hamper) rolls each [pool, n] as that pool's own shop pack (its odds), a pool no shop pack sells (98) at this pack's weights; in slot order
-  if(Array.isArray(pack.slots)){ const rows = getShopPacks(); return pack.slots.flatMap(([pool, n])=> rollPackCards(Object.assign({}, rows.find(p=> !p.slots && PACK_TIER_POOL[p.id] === pool) || {pool, rarityWeights: pack.rarityWeights}, {cards: n}), opts)); }
+  if(Array.isArray(pack.slots)) return pack.slots.flatMap(([pool, n])=> rollPackCards(packSlotPack(pack, pool, n), opts));
   const defs = getCardDefs(), pool = packCardPool(defs, pack.pool||1, false, !!(opts && opts.gated));
   if(!pool.length) return [];
   const weights = Object.assign({}, PACK_RARITY_WEIGHT, pack.rarityWeights||{});
@@ -68990,33 +69094,6 @@ function packSetCost(pack, qty){
   const d = PACK_BUNDLE_DISCOUNT[qty] || 0, c = pack.cost || {};
   return {gold: Math.round((c.gold||0)*qty*(1-d)), gems: Math.round((c.gems||0)*qty*(1-d)), discount:d};
 }
-// Wrapper colours by pack (2026-10-12, user: "use more convincing looking booster packs"): metal foils for the three basic
-// packs, violet for Mystery, the faction's own tint for faction packs.
-function packTintVars(pack){
-  const id = String(pack && pack.id || '');
-  const T = {bronze:['#e0a05a','#8a4f1e','#ffd7a0'], silver:['#e6ebf2','#8a96a8','#ffffff'], gold:['#ffe08a','#b8841c','#fff4c2'], mystery:['#b48ce8','#4a2a7a','#efe0ff'], hamper:['#e3c27e','#7a5222','#fff1cf'] /* 2026-12-06 (PACKS4-A) */};
-  const fp = (typeof FACTION_PACKS!=='undefined') ? FACTION_PACKS[id.replace(/^fp-/, '')] : null;
-  const t = T[id] || (fp ? [fp.tint, '#2a2a3a', '#ffffff'] : T.bronze);
-  return `--pk1:${t[0]}; --pk2:${t[1]}; --pk3:${t[2]};`;
-}
-// Pack faces (2026-10-12, user: "there should be different face cards per booster. And definitely different set of facecards per
-// booster set!"): each pack draws its face from its OWN pool's best-art cards (the old code always read pool 1, so every pack
-// wore the same alley cat), and each booster in a bundle wears a different one of them (k).
-function packCoverCandidates(pack){
-  const defs = getCardDefs();
-  let ids = [];
-  if(pack && Array.isArray(pack.coverPools)) ids = pack.coverPools.flatMap(n=> packCardPool(defs, n));
-  else ids = packCardPool(defs, (pack && pack.pool) || 1);
-  ids = [...new Set(ids)].filter(id=> defs[id] && defs[id].art);
-  if(pack && pack.coverId && defs[pack.coverId] && defs[pack.coverId].art) ids.unshift(pack.coverId);
-  ids.sort((a,b)=> (b === (pack && pack.coverId)) - (a === (pack && pack.coverId)) || RARITY_TIER_BANDS.indexOf(defs[b].rarity||'common') - RARITY_TIER_BANDS.indexOf(defs[a].rarity||'common') || a.localeCompare(b));
-  return [...new Set(ids)].slice(0, 8);
-}
-function packCoverArt(pack, k){
-  const ids = packCoverCandidates(pack); if(!ids.length) return '';
-  const defs = getCardDefs();
-  return defs[ids[(Math.abs(k|0)) % ids.length]].art;
-}
 // Pack glow and sparks (2026-10-08, user). Spark odds per card double with each rarity step: Common 0.1%, Uncommon
 // 0.2%, Rare 0.4%, Very Rare 0.8% ...; a super spark is half as likely again. A pack glows 55% of the time, in a
 // rarity's colour that hints at the best card: whatever colour it glows, the best card is at most two steps below it.
@@ -69063,11 +69140,12 @@ function rollBonusCopy(r, source){
   try{ unlockCardForPlayer(r.id, source, {foil: !!r.foil, finish: r.finish || undefined, shiny: !!r.shiny}); }catch(e){ return false; }
   r.bonusCopy = true; return true;
 }
+function packJackpotIds(pack, defs){ const no = packNumberOf(pack); return no && no <= 3 ? [] /* 2026-10-16: no Legendary from the Map 0–20 packs */ : packCardPool(defs, pack.pool||1).filter(id=> RARITY_TIER_BANDS.indexOf(defs[id].rarity||'common') >= RARITY_TIER_BANDS.indexOf('legendary')); }
 function purchasePackOnce(pack, prepaid, opts){
   let pulls = rollPackCards(pack, opts); // opts: RW5's reward packs only
   if(!pulls.length) return null;
   let jackpot = false;
-  { const defs = getCardDefs(), pno = packNumberOf(pack), top = (pno && pno <= 3) ? [] /* 2026-10-16: no Legendary from the Map 0–20 packs */ : packCardPool(defs, pack.pool||1).filter(id=> RARITY_TIER_BANDS.indexOf(defs[id].rarity||'common') >= RARITY_TIER_BANDS.indexOf('legendary'));
+  { const top = packJackpotIds(pack, getCardDefs());
     if(top.length && Math.random() < PACK_JACKPOT_CHANCE){ jackpot = true; pulls = pulls.map(()=> top[Math.floor(Math.random()*top.length)]); } }
   if(!prepaid){ myCurrencies.gold -= (pack.cost.gold||0); myCurrencies.gems -= (pack.cost.gems||0); }
   // 2026-10-08 (user: "Why is there +10 dust from buying the pack? ... nothing was destroyed"): an older published pack
@@ -69153,7 +69231,7 @@ function grantFactionPack(id, n, opts){ if(!FACTION_PACKS[id]) return []; const 
 function creditFactionPack(id){
   const fp = FACTION_PACKS[id]; if(!fp || !factionPackPool(fp, 'own').length) return null;
   const roll = rollFactionPackCards(fp); if(!roll.pulls.length) return null;
-  const pack = {id:'fp-' + id, name:fp.name, icon:fp.icon, cards:roll.pulls.length, coverPools: fp.own ? [fp.own] : [1], coverId:fp.cover, foilChance:FACTION_PACK_FOIL /* RW3: 1% (was 4%) */, foilFinishes:PACK_FOIL_FINISHES_DEFAULT};
+  const pack = {id:'fp-' + id, name:fp.name, icon:fp.icon, cards:roll.pulls.length, foilChance:FACTION_PACK_FOIL /* RW3: 1% (was 4%) */, foilFinishes:PACK_FOIL_FINISHES_DEFAULT};
   const foils = rollPackFoils(pack, roll.pulls.length);
   const results = roll.pulls.map((r, i)=>{ const wasNew = !myUnlockedCardIds.has(r.id) && !(myCardCopies[r.id]||[]).length, seenNew = !seenCardIds().has(r.id) /* UI23 */; const finish = foils[i]; unlockCardForPlayer(r.id, 'factionPack', finish ? {foil:true, finish} : null); return {id:r.id, isNew:wasNew, seenNew, shiny:lastGrantWasShiny, foil:!!finish, finish:finish||null}; });
   results.forEach(r=> rollBonusCopy(r, 'factionPack')); // 2026-10-17
@@ -69171,6 +69249,7 @@ const packRevealQueue = []; let packRevealTimer = null; let pl1PackSession = nul
 // must wait for the packs (the deck swap, the Scale Trail finale); the opener's onClose offers the swap once the last pack is done.
 let packRevealInFlight = false;
 function packRevealBusy(){ const ov = document.getElementById('packOpenOverlay'); return packRevealInFlight || !!(ov && !ov.hidden) || packRevealQueue.length > 0; }
+function packPreload(pack){ new Image().src = packPic(packPicId(pack)); }
 function queuePackReveal(pack, o){ packRevealQueue.push({pack, o}); schedulePackReveals(); }
 function packRevealReady(){
   const ov = document.getElementById('packOpenOverlay'); if(ov && !ov.hidden) return false;
@@ -69238,7 +69317,7 @@ function schedulePackReveals(){
         takeRest: ()=>{ const g = []; packRevealQueue.splice(0).forEach(b=>{ const x = g.find(y=> y.pack.id === b.pack.id); if(x) x.opened.push(b.o); else g.push({pack: b.pack, opened: [b.o]}); }); return g; }, // 2026-12-30 (PACKHOLD1)
         onClose: ()=>{ packRevealInFlight = false; if(!packRevealQueue.length) pl1PackSession = null; schedulePackReveals(); if(!packRevealQueue.length) setTimeout(()=>{ try{ maybeOfferDeckSwap(); }catch(e){} }, 400); }}); }
       catch(e){ packRevealInFlight = false; console.error('[Bramblewood] pack reveal', e); schedulePackReveals(); } };
-    floatRewardPackUp(open); };
+    packPreload(first.pack); floatRewardPackUp(open); };
   packRevealTimer = setTimeout(tick, 80);
 }
 // Older saves: packs that were waiting unopened are opened silently on load and credited (2026-10-14).
@@ -69638,14 +69717,14 @@ function rewardPackInfo(ref){
     const pick = loadFactionChoice() || 'both';
     const id = ref.id !== 'mine' ? ref.id : pick === 'hummingbirds' ? 'hummingbird' : pick === 'otters' ? 'otter' : null;
     const fp = id && FACTION_PACKS[id];
-    if(fp) return {id:'fp-' + fp.id, name:fp.name, icon:fp.icon, tint:fp.tint, cards: FACTION_PACK_OWN + FACTION_PACK_GENERAL, kind:'faction'};
-    return {id:'fp-both', name:'Faction Pack', icon:'🦦🌺', tint:'#7a4f7a', cards: FACTION_PACK_OWN + FACTION_PACK_GENERAL, kind:'faction'};
+    if(fp) return {id:'fp-' + fp.id, name:fp.name, icon:fp.icon, cards: FACTION_PACK_OWN + FACTION_PACK_GENERAL, kind:'faction'};
+    return {id:'fp-both', name:'Faction Pack', icon:'🦦🌺', cards: FACTION_PACK_OWN + FACTION_PACK_GENERAL, kind:'faction'};
   }
   const p = getShopPacks().find(x=> x.id === ref.id); if(!p) return null;
-  if(ref.kind === 'end') return {id:p.id, name: p.name /* UI23 (#27, owner: no "Map reward" text) */, icon:p.icon || '🎁', tint: PACK_TINT[p.id], cards: MAP_END_PACK_CARDS, kind:'free'}; // RW5
-  return {id:p.id, name: 'Free ' + p.name, icon:p.icon || '🎁', tint: PACK_TINT[p.id], cards:p.cards || PACK_DEFAULT_CARDS, kind:'free'};
+  if(ref.kind === 'end') return {id:p.id, name: p.name /* UI23 (#27, owner: no "Map reward" text) */, icon:p.icon || '🎁', cards: MAP_END_PACK_CARDS, kind:'free'}; // RW5
+  return {id:p.id, name: 'Free ' + p.name, icon:p.icon || '🎁', cards:p.cards || PACK_DEFAULT_CARDS, kind:'free'};
 }
-function rewardPackBoosterHTML(info, cls){ return info ? boosterHTML({id:info.id, name:info.name.replace(/^Free /, ''), icon:info.icon, tint:info.tint}, cls) : ''; }
+function rewardPackBoosterHTML(info, cls){ return info ? boosterHTML(info, cls) : ''; }
 // The packs a fight's first clear gives, for the First Clear box: its own free pack (node.firstPack), its faction pack
 // (node.firstFactionPack), and the map's free pack when this is the fight that pays it (MAP_FREE_PACKS).
 function nodeFirstClearPacks(mapId, node){
@@ -69753,14 +69832,16 @@ function baseCardBossGrowth(node, isFirstClear){
   return (out.levels.length || out.copies.length || out.dust) ? out : null;
 }
 // 2026-12-16 (package PERF2, B3): what the pack shows the moment you tap Open: the pack itself, pressed, before anything is rolled (openPackAnimation replaces it).
-function packPressFeedback(pack, faceK){
+function packPressFeedback(pack){
   let ov = document.getElementById('packOpenOverlay'); if(!ov){ ov = document.createElement('div'); ov.id = 'packOpenOverlay'; document.body.appendChild(ov); }
-  document.documentElement.classList.add('po2-open'); // first, so the card defs below are kept for the opener (PERF2)
-  const a = packCoverArt(pack, faceK) || packCoverArt(pack);
+  document.documentElement.classList.add('po2-open');
   ov.className = 'pack-open-overlay po2'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Opening ' + pack.name);
-  ov.innerHTML = `<div class="po2-top"><span class="po2-count">${escapeHtml(pack.name)}</span></div><div class="po2-stage"><div class="po2-pile-wrap"><div class="po2-pack is-pending" id="poPack"><span class="po2-shadow" aria-hidden="true"></span><div class="po2-body"><div class="po2-art" style="${a ? `background-image:url('${escapeAttr(a)}')` : ''}"></div><div class="po2-label"><span class="po2-ico">${pack.icon}</span><b>${escapeHtml(pack.name)}</b></div></div></div></div></div>`;
-  ov.hidden = false; document.documentElement.classList.add('po2-open');
+  ov.innerHTML = `<div class="po2-top"><span class="po2-count">${escapeHtml(pack.name)}</span></div><div class="po2-stage"><div class="po2-pile-wrap"><div class="po2-pack is-pending" id="poPack" style="--tint:${packTint(pack)}"><span class="po2-shadow" aria-hidden="true"></span>${packFrontHTML(pack)}${packLabelHTML(pack)}</div></div></div>`;
+  ov.hidden = false;
 }
+// the opener's front picture (the shelf's small one, already there, shows until it has loaded) and the name on it
+function packFrontHTML(pack){ const id = packPicId(pack); return `<img class="pk-pic" src="${packPic(id)}" style="background:url(${packPic(id, '-s')}) 0 0/100% 100%" alt="" draggable="false">`; }
+function packLabelHTML(pack, small){ return `<span class="po2-label">${packPicId(pack) === 'plain' ? `<span class="po2-ico">${pack.icon}</span>` : ''}<b>${escapeHtml(pack.name)}</b>${small ? `<small>${small}</small>` : ''}</span>`; }
 function packPressClose(){ const ov = document.getElementById('packOpenOverlay'); if(ov && !ov.querySelector('#poStrip')){ ov.hidden = true; ov.innerHTML = ''; document.documentElement.classList.remove('po2-open'); } }
 let packOpenStop = null;
 // buyPack: validate, show the pressed pack and the coin at once (packPressFeedback), then roll and pay in run() after the next paint (PERF2).
@@ -69776,8 +69857,7 @@ function buyPack(packId, btnEl, qty, opts){
   if(!packPoolReady(pack)){ showToast(TX('toast.this-pack-has-only-card-you', {v1: packCardPool(null, pack.pool||1).length, v2: packCardPool(null, pack.pool||1).length===1?'':'s'}), 'error'); if(btnEl) denyShake(btnEl); return; }
   // 2026-12-16 (package PERF2, B3): the tap answers at once: the pack is on screen pressed and the coin sound plays inside the tap's own task; the roll, the saves and the
   // opener's DOM run after the next paint (they were ~330 ms of script at 4x CPU before the first frame). Money moves in that second step; the overlay blocks a second tap meanwhile.
-  const faceK0 = Math.floor(Math.random() * 8);
-  packPressFeedback(pack, faceK0);
+  packPressFeedback(pack);
   try{ SoundKit.coinRegister(); }catch(e){}
   let ran = false;
   const run = ()=>{
@@ -69795,7 +69875,6 @@ function buyPack(packId, btnEl, qty, opts){
     refreshShopAfford();
     try{ if((pack.pool||1)===99) setTimeout(()=>{ try{ SoundKit.mysteryBoing(); }catch(e){} }, 380); }catch(e){}
     if(!opened.length){ packPressClose(); return; }
-    if(opened[0] && opened[0].faceK == null) opened[0].faceK = faceK0; // the pack face the press showed
     // 2026-12-16 (PERF2): on the first Open this is the stub that loads the opener's script group; if the load fails the pressed pack must not stay
     Promise.resolve(openPackAnimation(pack, opened, {bundle: qty > 1 ? qty : 0, buyAgain: wander || !opened.length ? null : {packId: pack.id, qty}})).catch(e=>{ console.error('[Bramblewood] pack opener did not load', e); packPressClose(); }); // 2026-11-03 (package UI17): Buy again
   };
@@ -69873,7 +69952,6 @@ function openPackAnimation(pack, opened, opts){
   overlay.hidden = false;
   document.documentElement.classList.add('po2-open');
   let unInert = bwInertOthers(overlay); // 2026-10-21 (package UI3): let, so the admin's ✏️ can lift it while the card editor is open
-  const art = packCoverArt(pack);
   let packIdx = 0, phase = 'pack', cur = 0, timers = [], onKey = null; let poPopped = !!reduce || !opts.oneByOne; // 2026-10-29 (UI2, R2): a reward reveal's first pack pops in (none with reduced motion; a bought pack opens as before)
   const later = (fn, ms)=> timers.push(setTimeout(()=>{ try{ fn(); }catch(e){ console.error('[Bramblewood] pack opener: timer', e); try{ poRecover(); }catch(_){ } } }, reduce ? Math.min(ms, 60) : ms)); // 2026-10-29 (UI2, R2): a step that throws recovers (poGuard)
   const clearTimers = ()=>{ timers.forEach(clearTimeout); timers = []; };
@@ -69908,21 +69986,21 @@ function openPackAnimation(pack, opened, opts){
     // each pack one, one by one. As you go through packs, you rip each one one by one, the pack stack gets smaller"): the packs
     // still to come (this set's, then any other reward packs queued behind it) sit as a layered pile behind the one you tear.
     const behind = Math.max(0, opened.length - packIdx - 1) + Math.max(0, opts.moreAfter|0);
-    const pile = behind ? `<div class="po2-pile" aria-hidden="true">${Array.from({length: Math.min(6, behind)}, (_, j)=> `<span class="po2-pile-pack" style="--j:${j + 1}"></span>`).join('')}</div>` : '';
+    // 2026-12-31 (PACKART1): the pile wears the next packs' own wrappers, in the order they come
+    const nextUp = opened.slice(packIdx + 1).map(()=> pack).concat(packRevealQueue.map(b=> b.pack));
+    const pile = behind ? `<div class="po2-pile" aria-hidden="true">${Array.from({length: Math.min(6, behind)}, (_, j)=> `<span class="po2-pile-pack" style="--j:${j + 1}"><img src="${packPic(packPicId(nextUp[j] || pack), '-s')}" alt=""></span>`).join('')}</div>` : '';
+    // the model: foil inside, cards, the front cut along one ragged line (--cut in the template), the strip in two pieces (still on, torn off). It leans to the pointer (mountDetailCard).
+    const best = rarityStops(RARITY_TIER_BANDS[Math.max(0, ...o.results.map(r=> tierOf(r.id)))])[0], front = packFrontHTML(pack);
+    const backs = o.results.slice(0, 3).map((r, i)=> `<i class="${cardBackClass(defOf(r.id))}" style="--i:${[0, -1, 1][i]}"></i>`).reverse().join('');
     overlay.innerHTML = topBar() + `<div class="po2-stage">
       <div class="po2-pile-wrap${poPopped ? "" : (poPopped = true, " ui2-popin") /* 2026-10-29 (UI2, R2): the first pack pops in */}">${pile}
-      <div class="po2-pack ${glow ? 'has-glow' : ''} ${o.jackpot ? 'is-jackpot' : ''}" id="poPack" style="${glow ? `--leak:${glowCol}; --glow:${glowCol};` : ''}">
+      <div class="po2-pack ${glow ? 'has-glow' : ''} ${o.jackpot ? 'is-jackpot' : ''}" id="poPack" style="--tint:${packTint(pack)}; --best:${best}; ${glow ? `--leak:${glowCol};` : ''}">
         <span class="po2-shadow" aria-hidden="true"></span><span class="po2-leak" aria-hidden="true"></span>
-        <div class="po2-body">
-          <div class="po2-liner" aria-hidden="true"></div>
-          <div class="po2-art" style="${(()=>{ const a2 = packCoverArt(pack, o.faceK != null ? o.faceK : (o.faceK = packIdx + Math.floor(Math.random()*8))) || art; return a2 ? `background-image:url('${escapeAttr(a2)}')` : ''; })()}"></div>
-          <span class="po2-foil" aria-hidden="true"></span>
-          <div class="po2-label"><span class="po2-ico">${pack.icon}</span><b>${escapeHtml(pack.name)}</b><small>${o.results.length === 1 ? '1 card' : o.results.length + ' cards'}</small></div>${'' /* 2026-11-03 (FIX8, QA2 minor 1): "1 cards" fixed, and the pack's own "1/2" is gone: the top bar already says "Pack 1 of 2" */}
-          <div class="po2-crimp po2-crimp-b" aria-hidden="true"></div>
+        ${detailCardHTML(null, {cls:'pk-obj', focus:false, backHTML:'', tile: `<div class="po2-body">
+          <img class="po2-liner" src="${packPic('foil')}" alt=""><span class="po2-burst" aria-hidden="true"></span><span class="po2-rise" aria-hidden="true">${backs}</span>
+          <span class="po2-wrap"><i class="po2-lip"></i>${front}<span class="po2-sheen" aria-hidden="true"><i class="po2-foil"></i></span>${packLabelHTML(pack, o.results.length === 1 ? '1 card' : o.results.length + ' cards') /* 2026-11-03 (FIX8, QA2 minor 1): "1 cards" fixed */}</span>
         </div>
-        <button type="button" class="po2-strip" id="poStrip" aria-label="Tear open the pack">
-          <span class="po2-strip-face"><span class="po2-crimp" aria-hidden="true"></span><span class="po2-rip" aria-hidden="true"></span></span>
-        </button>
+        <button type="button" class="po2-strip" id="poStrip" aria-label="Tear open the pack"><span class="po2-strip-face">${front}</span><span class="po2-strip-face is-torn">${front}</span></button>`})}
       </div></div>
       ${behind ? `<div class="po2-pile-n">${opts.moreAfter > 0 && opened.length - packIdx - 1 > 0 ? escapeHtml(TX('ui.uifin2-pile-split', {a: opened.length - packIdx - 1, b: opts.moreAfter|0})) /* 2026-11-19 (package UIFIN2): "Pack 1 of 3" and "4 more" read as a contradiction; split the count */ : `${behind} more pack${behind === 1 ? '' : 's'} to open`}</div>` : ''}
     </div>
@@ -69930,9 +70008,10 @@ function openPackAnimation(pack, opened, opts){
     wireTop();
     fxHook('packShown', overlay.querySelector('#poPack'), pack, opened[packIdx]); // batch D (2026-10-15, docs/effects-lab-contract.md)
     const pk = overlay.querySelector('#poPack'), strip = overlay.querySelector('#poStrip'), hint = overlay.querySelector('#poHint');
+    mountDetailCard(pk, {tap:'none', keys:false, spin:false});
     sfx('pickup');
     let startX = null, prog = 0, lastStep = 0, torn = false;
-    const setProg = p=>{ prog = Math.max(prog, Math.min(1, p)); strip.style.setProperty('--tear', prog.toFixed(3)); strip.classList.add('is-tearing'); if(prog - lastStep > 0.22){ lastStep = prog; sfx('pageTurn'); } };
+    const setProg = p=>{ prog = Math.max(prog, Math.min(1, p)); pk.style.setProperty('--tear', prog.toFixed(3)); strip.classList.add('is-tearing'); if(prog - lastStep > 0.22){ lastStep = prog; sfx('pageTurn'); } };
     const tear = ()=>{
       if(torn) return; torn = true; setProg(1);
       strip.classList.add('is-gone'); pk.classList.add('is-open'); hint.textContent = '';
@@ -69944,8 +70023,9 @@ function openPackAnimation(pack, opened, opts){
     strip.addEventListener('pointerdown', e=>{ strip.classList.add('is-pointer'); /* 2026-10-23 (package UI4): no focus ring while cutting */ startX = e.clientX; try{ strip.setPointerCapture(e.pointerId); }catch(_){} pk.classList.add('is-gripped'); });
     strip.addEventListener('pointermove', e=>{
       if(startX === null || torn) return;
-      const w = strip.getBoundingClientRect().width || 200;
-      setProg(Math.abs(e.clientX - startX) / (w*0.8));
+      const w = strip.getBoundingClientRect().width || 200, dx = e.clientX - startX;
+      if(!prog && dx){ strip.classList.toggle('is-left', dx < 0); strip.style.setProperty('--d', dx < 0 ? -1 : 1); } // 2026-12-31 (PACKART1): it tears from the end the hand starts at
+      setProg(Math.abs(dx) / (w*0.8));
       if(prog >= 0.85) tear();
     });
     const release = ()=>{ if(startX === null) return; startX = null; pk.classList.remove('is-gripped'); if(!torn && prog < 0.85){ hint.textContent = 'Keep dragging all the way across'; pk.classList.add('is-nudge'); later(()=> pk.classList.remove('is-nudge'), 500); } };
@@ -69973,10 +70053,10 @@ function openPackAnimation(pack, opened, opts){
   // come (a grouped ×N counts N, a bonus copy counts too).
   const pileLeft = (o, from)=> o.results.slice(from).reduce((n, r)=> n + (r.count || 1) + (r.bonusCopy && !(r.count > 1) ? 1 : 0), 0);
   let showReveal = pile=>{
-    phase = 'reveal'; cur = 0;
+    const out = phase === 'pack'; phase = 'reveal'; cur = 0;
     const o = deckO = pile || opened[packIdx];
     const slots = !o.isPile && o.results.length <= 12;
-    overlay.innerHTML = topBar() + `<div class="po2-stage po2-reveal" id="poStage"><div class="po2-deck" id="poDeck">${cardsHTML(o)}</div>${o.isPile ? `<div class="po2-pile-count" id="poPileCount">${pileLeft(o, 0)} cards</div>` : `<div class="po2-tally" id="poTally" aria-hidden="true"></div>`}</div>
+    overlay.innerHTML = topBar() + `<div class="po2-stage po2-reveal${out ? ' is-out' : ''}" id="poStage"><div class="po2-deck" id="poDeck">${cardsHTML(o)}</div>${o.isPile ? `<div class="po2-pile-count" id="poPileCount">${pileLeft(o, 0)} cards</div>` : `<div class="po2-tally" id="poTally" aria-hidden="true"></div>`}</div>
       <div class="po2-got${slots ? ' has-slots' : ''}" id="poGot" role="group" aria-label="Cards so far"${slots ? ` style="--per:${o.results.length > 6 ? Math.ceil(o.results.length / 2) : o.results.length}; --rows:${o.results.length > 6 ? 2 : 1}"` : '' /* 2026-10-30 (CS-B): Full slots, one row up to 6, else two */}>${slots ? o.results.map(()=> '<span class="po2-slot"></span>').join('') : ''}</div>
       <div class="po2-hint" id="poHint" aria-live="polite">Tap the card — or swipe across it</div>`;
     wireTop();
@@ -70236,7 +70316,7 @@ function openPackAnimation(pack, opened, opts){
     if(opened.length >= 100) return showCrate();
     const shown = opened.slice(tableFrom, tableFrom + 10);
     overlay.innerHTML = topBar() + `<div class="po2-stage po2-table-stage">
-      <div class="po2-table" id="poTable" style="--n:${shown.length}; --per:${(()=>{ const rows = Math.ceil(shown.length / 5); return Math.ceil(shown.length / rows); })()}; ${packTintVars(pack)}">${shown.map((o, i)=>{ const g = o.glow ? rarityStops(o.glow.rarity)[0] : ''; return `<div class="po2-tpack ${o.glow ? 'has-glow' : ''} ${o.jackpot ? 'is-jackpot' : ''}" data-ti="${i}" style="--i:${i}; ${g ? `--glow:${g};` : ''}"><span class="po2-tpack-art" style="${art ? `background-image:url('${escapeAttr(art)}')` : ''}"></span><span class="po2-tpack-sheen" aria-hidden="true"></span><span class="po2-tpack-label"><span class="po2-tpack-ico">${pack.icon}</span></span><span class="po2-tpack-cut"></span></div>`; }).join('')}
+      <div class="po2-table" id="poTable" style="--n:${shown.length}; --per:${(()=>{ const rows = Math.ceil(shown.length / 5); return Math.ceil(shown.length / rows); })()}">${shown.map((o, i)=> `<div class="po2-tpack ${o.glow ? 'has-glow' : ''} ${o.jackpot ? 'is-jackpot' : ''}" data-ti="${i}" style="--i:${i}; ${o.glow ? `--glow:${rarityStops(o.glow.rarity)[0]};` : ''}">${boosterHTML(pack)}<span class="po2-tpack-cut"></span></div>`).join('')}
         <div class="po2-slash" id="poSlash" aria-hidden="true"></div></div>
       ${opened.length > 10 ? `<p class="po2-hint">Packs ${tableFrom + 1}–${tableFrom + shown.length} of ${opened.length}</p>` : ''}
     </div>
@@ -70269,7 +70349,7 @@ function openPackAnimation(pack, opened, opts){
   let showCrate = ()=>{
     phase = 'table';
     overlay.innerHTML = topBar() + `<div class="po2-stage po2-crate-stage">
-      <button type="button" class="po2-crate" id="poCrate" aria-label="Pry open the crate of ${opened.length} packs"><span class="po2-crate-lid"></span><span class="po2-crate-body"><b>${opened.length}</b><small>${escapeHtml(pack.name)}s</small></span><span class="po2-crate-stamp">${pack.icon}</span></button>
+      <button type="button" class="po2-crate" id="poCrate" aria-label="Pry open the crate of ${opened.length} packs"><span class="po2-crate-lid"></span><span class="po2-crate-body"><b>${opened.length}</b><small>${escapeHtml(pack.name)}s</small></span><span class="po2-crate-stamp">${boosterHTML(pack)}</span></button>
     </div><div class="po2-hint" id="poHint" aria-live="polite">Tap the crate to pry it open</div>`;
     wireTop();
     const crate = overlay.querySelector('#poCrate');
@@ -70301,6 +70381,32 @@ function openPackAnimation(pack, opened, opts){
   packOpenStop = close;
   // Reward packs open one by one (2026-10-15); a bought set of 10+ still starts on the slash table.
   if(bundle && opened.length >= 10 && !opts.oneByOne) showTable(); else showPack();
+}
+
+// 2026-12-31 (package PACKART1): the pack in your hand (the Shop's counter): it leans to the pointer, a tap or a sideways drag turns it over, and its back says what can be inside.
+// packOddsRows: the chance per card of each rarity, from what the roll itself uses (shares, slots, the jackpot); rarities not met yet are one ??? row.
+function packOddsRows(pack){
+  const defs = getCardDefs(), by = {}, add = (k, v)=>{ k = packRarityClass(k); by[k] = (by[k] || 0) + v; };
+  const slots = pack.slots || [[0, 1]], total = slots.reduce((t, x)=> t + x[1], 0), top = packJackpotIds(pack, defs), j = top.length ? PACK_JACKPOT_CHANCE : 0;
+  slots.forEach(([pool, n])=>{ const q = pool ? packSlotPack(pack, pool, n) : pack, o = packOddsSummary(q), by = o.packNo ? o.by : packDrawOdds(o, defs, q.cards || PACK_DEFAULT_CARDS), tot = o.packNo ? o.tot || 1 : 1; Object.keys(by).forEach(k=> add(k, (1 - j) * n / total * by[k] / tot)); });
+  top.forEach(id=> add(defs[id].rarity, j / top.length));
+  const met = Object.keys(by).filter(k=> by[k] > 0 && rarityRevealedForPlayer(k)).sort((a, b)=> RARITY_TIER_BANDS.indexOf(a) - RARITY_TIER_BANDS.indexOf(b)), rest = 1 - met.reduce((t, k)=> t + by[k], 0);
+  return met.map(k=> [k, by[k]]).concat(rest > 1e-6 ? [[null, rest]] : []);
+}
+// a pack without a number (the Mystery Booster) draws its n cards by weight, no card twice, so its common ones run out: the mean share over the n draws (75% on the first Uncommon draw is 72% over five)
+function packDrawOdds(o, defs, n){
+  const num = {}, out = {}; o.pool.forEach(id=>{ const k = defs[id].rarity || 'common'; num[k] = (num[k] || 0) + 1; });
+  const w = {}; Object.keys(num).forEach(k=> w[k] = (o.by[k] || 0) / num[k]);
+  const draw = (i, p, num)=>{ const tot = Object.keys(num).reduce((t, k)=> t + num[k] * w[k], 0); if(i < n && tot > 0) Object.keys(num).forEach(k=>{ const q = p * num[k] * w[k] / tot; if(q > 0){ out[k] = (out[k] || 0) + q / n; draw(i + 1, q, Object.assign({}, num, {[k]: num[k] - 1})); } }); };
+  draw(0, 1, num); return out;
+}
+function openPackView(pack){
+  const rows = packOddsRows(pack), name = k=> k ? rarityLabelOf(k) : '???', inside = TX('ui.pk-inside'), id = packPicId(pack);
+  const s = bwSheet({title: pack.name, body: `<div class="pk-hold" style="--tint:${packTint(pack)}">${detailCardHTML(null, {cls:'pk-obj', shadow:true, label: TX('ui.pk-turn'), tile: packFrontHTML(pack) + packLabelHTML(pack),
+      backHTML: `<span class="pk-pic" style="background:linear-gradient(105deg, transparent 16%, rgba(255,255,255,.2) 26%, transparent 38%), url(${packPic('back')}) 0 0/100% 100% ${packTint(pack)}; background-blend-mode:normal, multiply; -webkit-mask:url(${packPic('back')}) 0 0/100% 100%; mask:url(${packPic('back')}) 0 0/100% 100%"></span><span class="pk-odds"><b>${escapeHtml(inside)}</b><small>${escapeHtml(TX('ui.pk-each'))}</small>${rows.map(([k, v])=> `<span><i style="background:${k ? rarityStops(k)[0] : '#8a7a66'}"></i>${escapeHtml(name(k))}<em>${fmtDropPct(v)}</em></span>`).join('')}</span>`})}
+    <button type="button" class="btn ghost">↻ ${escapeHtml(TX('ui.pk-turn'))}</button><p class="sr-only" aria-live="polite"></p></div>`});
+  const say = s.el.querySelector('.sr-only'), ctl = mountDetailCard(s.el, {onFace: f=>{ say.textContent = f === 'back' ? inside + ' ' + rows.map(([k, v])=> name(k) + ' ' + fmtDropPct(v)).join(', ') : pack.name; }});
+  s.el.querySelector('.pk-hold > .btn').onclick = ()=> ctl.flip(1);
 }
 
 /* ============================================================
@@ -70971,12 +71077,12 @@ function res3CheckLevelTrack(){
 setTimeout(res3CheckLevelTrack, 1200);
 // R9 (owner #19: "in the profile, shows your level in the 25% part of the bar, and the upcoming levels and their rewards on the right"): one bar
 // across the Profile: the left quarter is your level and its XP, the rest the next levels, each with what it gives.
-function res3LevelTrackHTML(){
+function res3LevelTrackHTML(pack){ // pack: rewardPackBoosterHTML, handed in by the page that draws it (PACKART1): named here, the painted packs would come with the start (tools/build/chunk_app.js keeps what res3* names)
   const L = playerLevelInfo(), pct = L.need ? Math.round(L.into / L.need * 100) : 0, steps = [];
   for(let n = L.level + 1; steps.length < 6 && n <= L.level + 12; n++){ const g = res3LevelRewardsAt(n); if(g.length || steps.length < 3) steps.push({n, g}); }
   return `<section class="res3-lt" aria-label="${escapeAttr(TX('ui.res3-lt-aria', {n: L.level, into: L.into, need: L.need}))}">
     <div class="res3-lt-now"><b class="res3-lt-lv">⭐ ${escapeHtml(TX('ui.res3-lt-level', {n: L.level}))}</b><span class="res3-lt-bar"><span style="width:${pct}%"></span></span><small>${escapeHtml(TX('ui.res3-lt-xp', {into: L.into, need: L.need}))}</small></div>
-    <ol class="res3-lt-next">${steps.map((s, i)=> `<li class="res3-lt-step${i === 0 ? ' is-next' : ''}" tabindex="0" data-tip="${escapeAttr(s.g.length ? s.g.map(res3LevelRewardName).join(' + ') : TX('ui.res3-lt-none'))}"><span class="res3-lt-n">${escapeHtml(TX('ui.res3-lt-level', {n: s.n}))}</span><span class="res3-lt-gift" aria-hidden="true">${s.g.length ? s.g.map(res3LevelRewardIcon).join('') : '·'}</span><span class="sr-only">${escapeHtml(s.g.map(res3LevelRewardName).join(', '))}</span></li>`).join('')}</ol>
+    <ol class="res3-lt-next">${steps.map((s, i)=> `<li class="res3-lt-step${i === 0 ? ' is-next' : ''}" tabindex="0" data-tip="${escapeAttr(s.g.length ? s.g.map(res3LevelRewardName).join(' + ') : TX('ui.res3-lt-none'))}"><span class="res3-lt-n">${escapeHtml(TX('ui.res3-lt-level', {n: s.n}))}</span><span class="res3-lt-gift" aria-hidden="true">${s.g.length ? s.g.map(k=> !pack || k === 'card' || k === 'leaves' ? res3LevelRewardIcon(k) : pack({id: k === 'faction' ? myFactionPackIdSafe() : res4LevelPackId(k), icon: res3LevelRewardIcon(k)}, 'is-mini')).join('') : '·'}</span><span class="sr-only">${escapeHtml(s.g.map(res3LevelRewardName).join(', '))}</span></li>`).join('')}</ol>
   </section>`;
 }
 // ==== Package RES4 (2026-10-26), PROP1-2 approved: the Trail Mix Trek, a monthly pass (docs/proposals-2026-10-26.md section 2, built as proposed).
@@ -71448,7 +71554,7 @@ function renderProfile(){
   root.innerHTML = `<div class="pf">
     <div class="pf-scene" aria-hidden="true" style="background-image:url('${artUrl('tentative/bg-' + bg)}')"></div>
     ${profileHeroHTML()}
-    ${res3LevelTrackHTML() /* RES3 (2026-10-26, R9, B1) */}
+    ${res3LevelTrackHTML(rewardPackBoosterHTML) /* RES3 (2026-10-26, R9, B1) */}
     <div class="pf-sheet">
       <div class="pf-wallet"><div class="pf-wallet-row">${['gold','gems','dust','metal'].concat(featureUnlockedSafe('tavern') || (myCurrencies.beer||0) > 0 ? ['beer'] : []).concat(blossomsShown() ? ['blossoms'] : [] /* 2026-10-30 (ECON1) */).map(k=> currencyPillHTML(k)).join('')}</div></div>
       ${profileCollectionCardHTML() /* 2026-10-18 (package C): the collection score, beside the achievements */}
@@ -72306,7 +72412,6 @@ function switchTab(tab, covered){
   { const vt = document.getElementById('view-trail'); if(vt) vt.hidden = tab!=='trail'; } // 2026-10-26 (package RES4): the Trail Mix Trek
   { const vs = document.getElementById('view-stomp'); if(vs) vs.hidden = tab!=='stomp'; }
   document.getElementById('view-guild').hidden = tab!=='guild';
-  document.getElementById('view-village').hidden = tab!=='village'; // 2026-12-25 (UISWARM1-VILLAGE)
   { const vf = document.getElementById('view-friends'); if(vf) vf.hidden = tab!=='friends'; }
   document.getElementById('view-admin').hidden = tab!=='admin';
   // Reliability hardening (2026-09-24, same pass as the entrance-screen fix): each tab's
@@ -72337,7 +72442,6 @@ function switchTab(tab, covered){
   if(tab==='paths') safeRender('Wildpaths', ()=>{ renderWildpaths.drawn = false; renderWildpaths(); });
   if(tab==='guild') safeRender('Guild', renderGuild);
   if(tab==='friends') safeRender('Friends', renderFriends);
-  if(tab==='village') safeRender('Village', renderVillage);
   if(tab==='admin') safeRender('Admin', renderAdmin);
   safeRender('CommunityTabs', ()=> syncCommunityTabs(tab));
   try{ window.BramblewoodPlaces && BramblewoodPlaces.enter(tab, document.getElementById('view-' + tab), {from: currentTabBeforeSwitch, covered: covered === true}); }catch(e){} // 2026-11-13 (package UIFX1): the place's entrance and ambience
@@ -72918,6 +73022,7 @@ function setAtmosphere(id){
   const LIST_TABS = {deck:1, codex:1, shop:1, nest:1, profile:1};
   const frame = t=>{
     if(document.body.dataset.atmo !== id || cv._run !== run) return;
+    LIST_TABS.home = id === 'live' && document.body.classList.contains('vl-on') ? 1 : 0; // 2026-12-31 (VILLAGE2): the village has its own fireflies, in the art's pixels
     if(LIST_TABS[document.body.dataset.tab]){ if(!cv._listCleared){ ctx.clearRect(0,0,VW,VH); cv._listCleared = true; } return nap(); } cv._listCleared = false;
     const inFight = typeof matchState !== 'undefined' && matchState && !matchState.over;
     if(inFight){ if(!paused){ ctx.clearRect(0,0,VW,VH); paused = true; document.body.classList.add('in-fight'); } return nap(); }
@@ -73550,6 +73655,7 @@ function wireSettingsButton(idSuffix){
   // (the ⚠️ Danger warnings select left Settings 2026-10-15)
   wireLanguageSelects();
   { const ls = document.getElementById('layoutSelect'+idSuffix); if(ls){ ls.innerHTML = [['A', 'ui.nav3-layout-a'], ['B', 'ui.nav3-layout-b'], ['C', 'ui.nav3-layout-c']].map(([v, k])=> `<option value="${v}">${escapeHtml(TX(k))}</option>`).join(''); ls.value = nav3Layout(); ls.addEventListener('change', ()=> nav3SetLayout(ls.value)); } } // 2026-12-04 (NAV3)
+  { const ms = document.getElementById('menuSelect'+idSuffix); if(ms){ ms.innerHTML = [['village', _t('Village')], ['list', TX('ui.vl-menu-list')]].map(([v, t])=> `<option value="${v}">${escapeHtml(t)}</option>`).join(''); ms.value = villageMenuValue(); ms.addEventListener('change', ()=> villageMenuSet(ms.value)); } } // 2026-12-31 (VILLAGE2)
   const atmo = document.getElementById('atmosphereSelect'+idSuffix);
   if(atmo){
     atmo.innerHTML = ATMOSPHERES.map(x=> `<option value="${x.id}">${x.label}</option>`).join('');

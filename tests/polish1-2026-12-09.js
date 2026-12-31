@@ -34,7 +34,7 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1');localS
       await pg.reload(); await wait(); await pg.evaluate(()=>{ try{ FEATURE_SPOTS.forEach(s=> unlockFeature(s.key)); }catch(e){} playSubTab = 'conquest'; switchTab('play'); }); await pg.waitForTimeout(5000);
       await pg.reload(); await wait(); await pg.evaluate(()=>{ try{ FEATURE_SPOTS.forEach(s=> unlockFeature(s.key)); }catch(e){} });
       // #3 the ribbon: never wide and empty
-      const rib = await pg.evaluate(async MAP=>{ sessionStorage.removeItem('bw_fxg_map_titles'); playSubTab = 'conquest'; conquestSelectedMap = MAP; conquestSelectedNodeKey = null; switchTab('play'); let seen = 0, blank = 0;
+      const rib = await pg.evaluate(async MAP=>{ if(typeof bwFx === 'function') await bwFx(); /* OPT9: the effects come after the start */ sessionStorage.removeItem('bw_fxg_map_titles'); playSubTab = 'conquest'; conquestSelectedMap = MAP; conquestSelectedNodeKey = null; switchTab('play'); let seen = 0, blank = 0;
         for(let i = 0; i < 60; i++){ await new Promise(r=> setTimeout(r, 40)); const e = document.querySelector('.fxg-tb-rib'); if(!e) continue; seen++;
           const ch = [...e.querySelectorAll('.fxg-ch')], vis = ch.filter(c=> +getComputedStyle(c).opacity > .05).length, clip = getComputedStyle(e).clipPath;
           const open = /inset\(0%\s*(\d+(\.\d+)?)%/.exec(clip); if(!vis && ch.length && open && +open[1] < 20) blank++; }

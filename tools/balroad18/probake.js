@@ -6,6 +6,7 @@
 //   bash tools/balroad18/gh.sh gauntlet tools/balroad18/probake.js tools/balroad18/probake-<date>.json 24 pro probake
 //   node tools/balroad18/probake.js take docs/balance/balroad18/probake.jsonl           writes docs/balance/{deck1,bpro2,wpro}/..., then each tool's apply + check
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process'), zlib = require('zlib'), ROOT = path.resolve(__dirname, '..', '..'), argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
 const TOOLS = { pro: ['tools/opt/deck1_2026_10_30.js', 'docs/balance/deck1'], bpro: ['tools/opt/bpro2_2026_10_31.js', 'docs/balance/bpro2'], wpro: ['tools/opt/wpro_2026_11_02.js', 'docs/balance/wpro'] };
 if (argv[0] === 'make') { const ids = argv[2] ? argv[2].split(',') : Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical/pro-skirmishes.json'), 'utf8')).maps), V = []; Object.keys(TOOLS).forEach(kind => ids.forEach(map => V.push({ id: kind + '-' + map, kind, map })));

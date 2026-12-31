@@ -109,7 +109,7 @@ function cycles(nodes, edges){
 
 function drift(page){
   let asm = ''; try{ asm = L.rawRead.call(fs, path.join(ROOT, 'assemble_arena.py'), 'utf8'); }catch(e){ return []; }
-  const named = new Set([...asm.matchAll(/open\(SCRATCH \+ "([\w./-]+\.js)"/g)].map(m=> m[1]).filter(f=> !/%s/.test(f) && !/(gsap|Flip)\.min\.js|supabase\.umd\.js/.test(f)));
+  const named = new Set([...asm.matchAll(/open\(SCRATCH \+ "([\w./-]+\.js)"/g)].map(m=> m[1]).filter(f=> !/%s/.test(f) && !/(gsap|Flip)\.min\.js|supabase\.umd\.js|(^|-)sw\.js|late_boot\.js/.test(f) /* 2026-12-31: the service worker runs by itself, the late files' loader ahead of the page's scripts */));
   const listed = new Set(page.flatMap(b=> b.files));
   return [...named].filter(f=> !listed.has(f)).map(f=> f + ' is opened by assemble_arena.py but missing from PAGE in tools/codehealth/deps.js');
 }

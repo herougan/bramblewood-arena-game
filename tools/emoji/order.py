@@ -20,10 +20,18 @@ async def main():
             pg = await b.new_page(viewport={'width': w, 'height': hh})
             if not first: await pg.add_init_script(shot.SKIP_INTRO)
             await pg.goto(f'http://127.0.0.1:{h.server_address[1]}/index.html'); await pg.wait_for_function("typeof switchTab === 'function' && document.readyState === 'complete'"); await pg.wait_for_timeout(6000); return pg
-        pg = await page(True); put(start, await pg.evaluate(KEYS)); await pg.close()
+        # 2026-12-31 (OPT15): the whole first visit: the name, the faction, the way into the first lesson (five sheets, 370 KB, came for a few symbols the start lacked)
+        pg = await page(True); put(start, await pg.evaluate(KEYS))
+        for sel, ms in (('#loginSubmitBtn', 5000), ('#factionOtterBtn', 7000)):
+            try: await pg.click(sel, timeout=5000)
+            except Exception as e: print(sel, str(e)[:80])
+            for _ in range(ms // 1000): await pg.wait_for_timeout(1000); put(start, await pg.evaluate(KEYS))
+        await pg.close()
         for w, hh in ((390, 844), (1366, 768)):
             pg = await page(False, w, hh); put(start, await pg.evaluate(KEYS))
             for t in ("switchTab('home')", "switchTab('play')"): await pg.evaluate(t); await pg.wait_for_timeout(1500); put(start, await pg.evaluate(KEYS))
+            # 2026-12-31 (OPT19): the tips on Home come in a random order, one of their symbols brought a sheet of 84 KB
+            await pg.evaluate("()=>{ const d = document.createElement('div'); d.id = 'zzTips'; d.textContent = GAME_TIPS.join(' '); document.body.appendChild(d); }"); await pg.wait_for_timeout(800); put(start, await pg.evaluate("()=> [...new Set([...document.querySelectorAll('#zzTips img.emo')].flatMap(e=> [...e.classList].filter(c=> c.startsWith('e-')).map(c=> c.slice(2))))]")); await pg.evaluate("document.getElementById('zzTips').remove()")
             for t in ('deck', 'codex', 'shop', 'nest', 'profile', 'friends', 'ranking', 'achievements'):
                 try: await pg.evaluate(f"switchTab('{t}')"); await pg.wait_for_timeout(1500); put(play, await pg.evaluate(KEYS))
                 except Exception as e: print(t, str(e)[:80])

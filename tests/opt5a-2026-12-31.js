@@ -7,7 +7,7 @@
 const fs = require('fs'), path = require('path'), L = require('../tools/audit/lib');
 const html = L.rawRead.call(fs, path.join(L.ROOT, 'index.html'), 'utf8');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x ' + m); } else if(process.env.FX_VERBOSE) console.log('  ok ' + m); };
-const first = html.indexOf('<style data-first>'), load = html.indexOf('<div id="bwLoader"'), art = html.indexOf('<style>:root{--splash-art'), front = html.indexOf('id="splashScreen"'), big = html.lastIndexOf('<style>', html.indexOf('<script>document.head.appendChild(document.currentScript.previousElementSibling)')), end = html.indexOf('</head>');
+const first = html.indexOf('<style data-first>'), load = html.indexOf('<div id="bwLoader"'), art = html.indexOf('<style>:root{--splash-art'), front = html.indexOf('id="splashScreen"'), big = html.lastIndexOf('<style data-late="style">' /* OPT15 */, html.indexOf('<script>document.head.appendChild(document.currentScript.previousElementSibling)')), end = html.indexOf('</head>');
 ok(first > 0 && first < end && end < load && load < art && art < front && front < big, 'order ' + [first, end, load, art, front, big]);
 ok(big < 130000 && load < 45000, 'the loading screen starts after ' + load + ' characters, the big sheet after ' + big);
 ok((html.match(/--splash-art:url\(/g) || []).length === 1, 'the painting is in the page once');
