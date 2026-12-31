@@ -66,6 +66,9 @@ const PATHS = {
     for(const c of ["heroGainXp(1)", "switchTab('deck')", "switchTab('play')", "startMatch('ai')", "matchState && skipTurn()", "typeof cloudPushCurrencies === 'function' && cloudPushCurrencies()"]){ await ev(pg, c); await wait(pg, 2500); }
     await ev(pg, "Object.keys(localStorage).filter(k=> k.startsWith('bramblewood')).forEach(k=> localStorage.removeItem(k))"); await pg.reload(true); await returning(pg); await wait(pg, 8000); }},
   'part-fight390': {w: 390, init: DONE, go: fight}, 'part-fight1366': {w: 1366, init: DONE, go: fight},
+  // the two first fights a new player meets
+  'part-fighttut': {w: 390, init: DONE, go: async pg=>{ await wait(pg, 8000); await ev(pg, "startTutorialMatch(1, null, {adminTest: true})"); await wait(pg, 6000);
+    for(let i = 0; i < 4; i++){ for(const sel of ['.hand .card-tile', '.lane-slot, .board-slot, [data-slot]']){ try{ await pg.click(sel, {timeout: 600}); }catch(e){} await wait(pg, 500); } await ev(pg, "matchState && !matchState.over && skipTurn()"); await wait(pg, 2000); } }},
   'part-screens390': {w: 390, init: DONE, go: screens}, 'part-screens1366': {w: 1366, init: DONE, go: screens},
 };
 (async()=>{

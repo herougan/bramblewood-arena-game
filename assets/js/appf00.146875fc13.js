@@ -942,6 +942,7 @@ function loadErrands(){
   if(e.offerDay !== today){ e.offers = []; e.offerDay = today; }
   return e;
 }
+function errandsOpen(){ return featureUnlocked('questboard') || (typeof adminModeEnabled !== 'undefined' && adminModeEnabled); }
 function nightOnClock(d){ const h = (d || new Date()).getHours(); return h >= 20 || h < 6; }
 function refreshHiddenSkirmishes(){
   const progress = loadConquestProgress(), st = hiddenState(), fresh = [];
@@ -1191,6 +1192,9 @@ function queueDeckSwap(item){
   if(had) return;
   pendingDeckSwap.push(item);
 }
+function mapTitleHold(){ const shown = !!document.querySelector('.fxg-title-stage'); if(shown && mapTitleDue) mapTitleDue = 'shown'; else if(!shown && mapTitleDue === 'shown') mapTitleDue = false;
+  const on = Date.now() < mapTitleHoldUntil || shown || !!document.querySelector('.map-gate.is-opening')   || (mapTitleDue === true && Date.now() < mapTitleHoldUntil + 2500);
+  if(!on){ mapTitleHoldSince = 0; mapTitleDue = false; return false; } if(!mapTitleHoldSince) mapTitleHoldSince = Date.now(); if(Date.now() - mapTitleHoldSince > 9000){ mapTitleHoldUntil = 0; mapTitleDue = false; return false; } return true; }
 function mapBossNode(map){
   if(map.endless || map.tower || map.sub || map.id === 'mtut') return null;
   const fb = map.nodes.filter(n=> baseKind(n.kind || '') === 'finalboss'), bs = map.nodes.filter(n=> baseKind(n.kind || '') === 'boss');
