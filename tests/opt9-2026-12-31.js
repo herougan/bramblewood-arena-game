@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Package OPT9 (2026-12-31): the effect files FX.A to FX.H come after the loading screen. In the built page: they are not in the start; they come by themselves and in order; the
+// Package OPT9 (2026-12-31): the nine effect files (FX.A to FX.H, FX.V with the attack cut) come after the loading screen. In the built page: they are not in the start; they come by themselves and in order; the
 // game's patches on them are on afterwards; a fight without them (blocked) plays three rounds with no error; blocked once, they come later.
 'use strict';
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..'), L = require('../tools/audit/lib.js'); let n = 0, bad = 0; const ok = (c, m)=>{ n++; if(!c) bad++; console.log((c ? '  ok ' : '  x ') + m); };

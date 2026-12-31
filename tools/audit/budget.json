@@ -38,9 +38,9 @@
   "bramblewood-fx-v.js (TESTDEBT5)": 263538
  },
  "start": {
-  "_about": "2026-12-30 (OPT1, O23): ceilings in bytes, no tolerance (tools/perf/weight.js): script read at start; first download of page, scripts and styles, brotli 5; the most a one-line fix in an app function downloads again. Lower them when a package shrinks one; raise one only with the reason in the CHANGELOG. Today: script 10145686, download 3232757, fix 145014. 2026-12-31: the styles went back inline (first paint), so a one-line fix resends the page too: fix 200000 -> 650000.",
-  "script": 10400000,
-  "download": 3320000,
+  "_about": "2026-12-30 (OPT1, O23): ceilings in bytes, no tolerance (tools/perf/weight.js): script read at start; first download of page, scripts and styles, brotli 5; the most a one-line fix in an app function downloads again. Lower them when a package shrinks one; raise one only with the reason in the CHANGELOG. Today: script 10145686, download 3232757, fix 145014. 2026-12-31: the styles went back inline (first paint), so a one-line fix resends the page too: fix 200000 -> 650000. 2026-12-31 (OPT9): the nine effect files left the start, script 10400000 -> 8900000 (today 8645000), download 3320000 -> 2810000 (today 2728000).",
+  "script": 8900000,
+  "download": 2810000,
   "fix": 650000
  }
 }

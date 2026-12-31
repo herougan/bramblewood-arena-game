@@ -1,6 +1,6 @@
 ## 2026-12-31 Package OPT9: the effects come after the first screen (owner 12-30 23:58)
-- **Players:** the first screen reads 0.3 MB less (3.12 to 2.81; code 10.2 to 9.0 MB). The effect files FX.A to FX.H come one after another once the loading screen is gone; a fight that starts sooner plays without them, as at Effects "None", and an open map gets its effects when they arrive.
-- **How:** `bwFx()` in arena_app.js loads them as group files; the game's nine patches on them are put on again afterwards. `tests/opt9-2026-12-31.js` plays three rounds with the files blocked.
+- **Players:** the first screen reads 0.4 MB less (3.12 to 2.73; code 10.2 to 8.6 MB). The nine effect files (FX.A to FX.H, then FX.V with the attack cut) come one after another once the loading screen is gone; a fight that starts sooner plays without them, as at Effects "None", and an open map gets its effects when they arrive.
+- **How:** `bwFx()` in arena_app.js loads them as group files; the game's nine patches on them are put on again afterwards. `tests/opt9-2026-12-31.js` plays three rounds with the files blocked. The ceilings in `tools/audit/budget.json` came down with it (script 10.4 to 8.9 MB, first download 3.32 to 2.81 MB).
 - **Refers to:** (a) Hearthstone's client: the board first, its extras after · (b) load what the player will see next.
 
 ## 2026-12-31 Package OPT8: the first fight's pictures (owner 12-30 23:58)
