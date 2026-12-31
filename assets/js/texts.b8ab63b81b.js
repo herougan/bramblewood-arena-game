@@ -5905,7 +5905,8 @@ const TEXT =  {
   "ui.plat-guest": "You play as a guest. Your progress stays on this device.",
   "ui.plat-no-online": "Online play is not part of this version.",
   "ui.plat-login-help": "That email and password do not match. Signed up with Google? Add a password on our website first (Profile).",
-  "ui.opt5-waking": "Waking the woods…"
+  "ui.opt5-waking": "Waking the woods…",
+  "toast.df1-refit": "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){
