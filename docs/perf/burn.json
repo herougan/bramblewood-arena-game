@@ -23,7 +23,8 @@
    "area": "Load",
    "pts": 5,
    "what": "Cards, maps and texts as data files of their own, read when needed",
-   "done": null
+   "done": null,
+   "built": "2026-12-31"
   },
   {
    "id": "O4",
@@ -44,7 +45,8 @@
    "area": "Bandwidth",
    "pts": 5,
    "what": "Service worker: a second visit starts from the device, works offline",
-   "done": null
+   "done": null,
+   "built": "2026-12-31"
   },
   {
    "id": "O7",
@@ -74,7 +76,8 @@
    "area": "Server",
    "pts": 5,
    "what": "One start-up call instead of about six in a row",
-   "done": null
+   "done": null,
+   "built": "2026-12-31"
   },
   {
    "id": "O11",
@@ -95,7 +98,8 @@
    "area": "Server",
    "pts": 3,
    "what": "Saves as small changes, batched, in the background",
-   "done": null
+   "done": null,
+   "built": "2026-12-31"
   },
   {
    "id": "O14",
@@ -115,8 +119,8 @@
    "id": "O16",
    "area": "Speed",
    "pts": 3,
-   "what": "Automatic quality level per device",
-   "done": null
+   "what": "Automatic quality level per device (there already: steps down by itself when a fight runs under 30 frames a second)",
+   "done": "2026-12-30"
   },
   {
    "id": "O17",
@@ -165,7 +169,8 @@
    "area": "Guard",
    "pts": 2,
    "what": "Budgets in the tests: weight, start time, calls; a release over budget stops",
-   "done": null
+   "done": null,
+   "built": "2026-12-31"
   },
   {
    "id": "O24",
@@ -182,7 +187,8 @@
    "start": 10.9,
    "now": 10.9,
    "target": 1.5,
-   "unit": "MB"
+   "unit": "MB",
+   "built": 10.2
   },
   {
    "name": "First download",
@@ -190,7 +196,8 @@
    "start": 4.8,
    "now": 4.8,
    "target": 1.2,
-   "unit": "MB"
+   "unit": "MB",
+   "built": 3.1
   },
   {
    "name": "Download after an update",
@@ -198,7 +205,8 @@
    "start": 3.1,
    "now": 3.1,
    "target": 0.2,
-   "unit": "MB"
+   "unit": "MB",
+   "built": 0.5
   },
   {
    "name": "Server's typical answer",
@@ -214,7 +222,8 @@
    "start": 19,
    "now": 19,
    "target": 2,
-   "unit": ""
+   "unit": "",
+   "built": 3
   }
  ],
  "how": "Measured 2026-12-30 on batch-1023e 435b17747: script = characters of app + engine + inline (Chrome precise coverage, 390 px, 9 s; /tmp/cov.py); downloads = brotli 5 of the files loaded at start; server = Supabase edge_logs origin_time p50 over 24 h (region us-east-1); calls = 186 requests over 15 token refreshes. 2026-12-31: tools/perf/start_wait.js measures what a player waits (weak phone, first visit, live: the start button works at 18.0 s, usable at 20.3 s; second visit 2.7 / 5.7 s). 'built' = merged and tested on the batch, waiting for a release; 'done' = live."
