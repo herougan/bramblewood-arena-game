@@ -24,7 +24,6 @@
    "name": "Bramblewood Outskirts",
    "field": {
     "rules": {
-     "field": "rain",
      "misty": true,
      "phase": "off"
     },
@@ -39,7 +38,7 @@
     "ties": [
      "field: a tie (- / \"rain\"), the boss's (0-4)"
     ],
-    "summary": "field rain, misty, phase off"
+    "summary": "misty, phase off"
    },
    "pro": [
     {
@@ -1390,6 +1389,30 @@
       "summary": "misty, phase off"
      },
      "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
+    },
+    {
+     "package": "SKILL2",
+     "on": "2026-10-31",
+     "field": {
+      "rules": {
+       "field": "rain",
+       "misty": true,
+       "phase": "off"
+      },
+      "terrain": null,
+      "fights": [
+       "0-1",
+       "0-2",
+       "0-3",
+       "0-4"
+      ],
+      "boss": "0-4",
+      "ties": [
+       "field: a tie (- / \"rain\"), the boss's (0-4)"
+      ],
+      "summary": "field rain, misty, phase off"
+     },
+     "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
     }
    ],
    "wpro": [
@@ -1465,8 +1488,11 @@
    "field": {
     "rules": {
      "aiGuardLethal": true,
+     "fieldKinds": [
+      "meadowDash"
+     ],
      "phase": "cycle",
-     "twilight": true,
+     "phaseLen": 1,
      "woods": true
     },
     "terrain": {
@@ -1482,7 +1508,7 @@
     ],
     "boss": "1-5",
     "ties": [],
-    "summary": "aiGuardLethal, phase cycle, twilight, woods, terrain Old Woods T1"
+    "summary": "aiGuardLethal, fieldKinds [\"meadowDash\"], phase cycle, phaseLen 1, woods, terrain Old Woods T1"
    },
    "pro": [
     {
@@ -3317,6 +3343,33 @@
       "summary": "aiGuardLethal, phase cycle, undergrowth, woods, terrain Old Woods T1"
      },
      "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
+    },
+    {
+     "package": "SKILL2",
+     "on": "2026-10-31",
+     "field": {
+      "rules": {
+       "aiGuardLethal": true,
+       "phase": "cycle",
+       "twilight": true,
+       "woods": true
+      },
+      "terrain": {
+       "biome": "forest",
+       "tier": 1
+      },
+      "fights": [
+       "1-1",
+       "1-2",
+       "1-3",
+       "1-4",
+       "1-5"
+      ],
+      "boss": "1-5",
+      "ties": [],
+      "summary": "aiGuardLethal, phase cycle, twilight, woods, terrain Old Woods T1"
+     },
+     "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
     }
    ],
    "wpro": [
@@ -3363,7 +3416,7 @@
      "beachMap": true,
      "phase": "cycle",
      "saltMap": true,
-     "tide": true,
+     "tideSpout": true,
      "wet": true
     },
     "terrain": {
@@ -3379,7 +3432,7 @@
     ],
     "boss": "2-5",
     "ties": [],
-    "summary": "aiGuardLethal, beachMap, phase cycle, saltMap, tide, wet, terrain Tideline T1"
+    "summary": "aiGuardLethal, beachMap, phase cycle, saltMap, tideSpout, wet, terrain Tideline T1"
    },
    "pro": [
     {
@@ -5716,6 +5769,35 @@
        "open-ocean-hermit-crab": 4
       }
      }
+    },
+    {
+     "package": "SKILL2",
+     "on": "2026-10-31",
+     "field": {
+      "rules": {
+       "aiGuardLethal": true,
+       "beachMap": true,
+       "phase": "cycle",
+       "saltMap": true,
+       "tide": true,
+       "wet": true
+      },
+      "terrain": {
+       "biome": "beach",
+       "tier": 1
+      },
+      "fights": [
+       "2-1",
+       "2-2",
+       "2-3",
+       "2-4",
+       "2-5"
+      ],
+      "boss": "2-5",
+      "ties": [],
+      "summary": "aiGuardLethal, beachMap, phase cycle, saltMap, tide, wet, terrain Tideline T1"
+     },
+     "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
     }
    ],
    "wpro": [
@@ -8462,6 +8544,9 @@
     "rules": {
      "aiGuardLethal": true,
      "cloudy": true,
+     "fieldKinds": [
+      "stormFlyers"
+     ],
      "phase": "cycle",
      "thunderstorm": 1
     },
@@ -8478,7 +8563,7 @@
     ],
     "boss": "1-A-5",
     "ties": [],
-    "summary": "aiGuardLethal, cloudy, phase cycle, thunderstorm 1, terrain Open Meadow T1"
+    "summary": "aiGuardLethal, cloudy, fieldKinds [\"stormFlyers\"], phase cycle, thunderstorm 1, terrain Open Meadow T1"
    },
    "pro": [
     {
@@ -10565,6 +10650,33 @@
       "summary": "aiGuardLethal, cloudy, phase cycle, terrain Open Meadow T1"
      },
      "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
+    },
+    {
+     "package": "SKILL2",
+     "on": "2026-10-31",
+     "field": {
+      "rules": {
+       "aiGuardLethal": true,
+       "cloudy": true,
+       "phase": "cycle",
+       "thunderstorm": 1
+      },
+      "terrain": {
+       "biome": "meadow",
+       "tier": 1
+      },
+      "fights": [
+       "1-A-1",
+       "1-A-2",
+       "1-A-3",
+       "1-A-4",
+       "1-A-5"
+      ],
+      "boss": "1-A-5",
+      "ties": [],
+      "summary": "aiGuardLethal, cloudy, phase cycle, thunderstorm 1, terrain Open Meadow T1"
+     },
+     "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
     }
    ],
    "wpro": [
@@ -10644,6 +10756,9 @@
    "field": {
     "rules": {
      "aiGuardLethal": true,
+     "fieldKinds": [
+      "frogChorus"
+     ],
      "phase": "cycle",
      "wet": true
     },
@@ -10665,7 +10780,7 @@
      "terrain: a tie ({\"biome\":\"water\",\"tier\":1} / {\"biome\":\"water\",\"tier\":2}), the boss's (2-A-7)",
      "thunderstorm: a tie (- / 1), the boss's (2-A-7)"
     ],
-    "summary": "aiGuardLethal, phase cycle, wet, terrain Riverbank T2 (Inspiring 1)"
+    "summary": "aiGuardLethal, fieldKinds [\"frogChorus\"], phase cycle, wet, terrain Riverbank T2 (Inspiring 1)"
    },
    "pro": [
     {
@@ -12854,6 +12969,37 @@
        "terrain: a tie ({\"biome\":\"water\",\"tier\":1} / {\"biome\":\"water\",\"tier\":2}), the boss's (2-A-7)"
       ],
       "summary": "aiGuardLethal, field fog, permaTide, permaTideAs stillWater, phase cycle, wet, terrain Riverbank T2 (Inspiring 1)"
+     },
+     "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
+    },
+    {
+     "package": "SKILL2",
+     "on": "2026-10-31",
+     "field": {
+      "rules": {
+       "aiGuardLethal": true,
+       "phase": "cycle",
+       "wet": true
+      },
+      "terrain": {
+       "biome": "water",
+       "tier": 2
+      },
+      "fights": [
+       "2-A-1",
+       "2-A-2",
+       "2-A-3",
+       "2-A-4",
+       "2-A-5",
+       "2-A-6",
+       "2-A-7"
+      ],
+      "boss": "2-A-7",
+      "ties": [
+       "terrain: a tie ({\"biome\":\"water\",\"tier\":1} / {\"biome\":\"water\",\"tier\":2}), the boss's (2-A-7)",
+       "thunderstorm: a tie (- / 1), the boss's (2-A-7)"
+      ],
+      "summary": "aiGuardLethal, phase cycle, wet, terrain Riverbank T2 (Inspiring 1)"
      },
      "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
     }
@@ -20224,6 +20370,9 @@
    "field": {
     "rules": {
      "aiGuardLethal": true,
+     "fieldKinds": [
+      "nightFangs"
+     ],
      "haunted": true,
      "hauntedAs": "eyesInWater",
      "phase": "night",
@@ -20250,7 +20399,7 @@
      "hauntedAs: a tie (- / \"eyesInWater\"), the boss's (6-8)",
      "swampFever: a tie (- / 50), the boss's (6-8)"
     ],
-    "summary": "aiGuardLethal, haunted, hauntedAs eyesInWater, phase night, swampFever 50, terrain Sucking Mire T2 (Venomous 1)"
+    "summary": "aiGuardLethal, fieldKinds [\"nightFangs\"], haunted, hauntedAs eyesInWater, phase night, swampFever 50, terrain Sucking Mire T2 (Venomous 1)"
    },
    "pro": [
     {
@@ -22327,6 +22476,42 @@
       "summary": "aiGuardLethal, phase night, swampFever 50, terrain Sucking Mire T2 (Venomous 1)"
      },
      "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
+    },
+    {
+     "package": "SKILL2",
+     "on": "2026-10-31",
+     "field": {
+      "rules": {
+       "aiGuardLethal": true,
+       "haunted": true,
+       "hauntedAs": "eyesInWater",
+       "phase": "night",
+       "swampFever": 50
+      },
+      "terrain": {
+       "biome": "swamp",
+       "tier": 2
+      },
+      "fights": [
+       "6-1",
+       "6-2",
+       "6-3",
+       "6-4",
+       "6-5",
+       "6-6",
+       "6-7",
+       "6-8"
+      ],
+      "boss": "6-8",
+      "ties": [
+       "field: a tie (\"fog\" / -), the boss's (6-8)",
+       "haunted: a tie (- / true), the boss's (6-8)",
+       "hauntedAs: a tie (- / \"eyesInWater\"), the boss's (6-8)",
+       "swampFever: a tie (- / 50), the boss's (6-8)"
+      ],
+      "summary": "aiGuardLethal, haunted, hauntedAs eyesInWater, phase night, swampFever 50, terrain Sucking Mire T2 (Venomous 1)"
+     },
+     "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
     }
    ],
    "wpro": [
@@ -22371,6 +22556,9 @@
    "field": {
     "rules": {
      "aiGuardLethal": true,
+     "fieldKinds": [
+      "frogChorus"
+     ],
      "phase": "cycle",
      "sporeCloud": true,
      "woods": true
@@ -22389,7 +22577,7 @@
     ],
     "boss": "7-6",
     "ties": [],
-    "summary": "aiGuardLethal, phase cycle, sporeCloud, woods, terrain Old Woods T1"
+    "summary": "aiGuardLethal, fieldKinds [\"frogChorus\"], phase cycle, sporeCloud, woods, terrain Old Woods T1"
    },
    "pro": [
     {
@@ -24844,6 +25032,34 @@
       ]
      },
      "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags) and the showcase leaders under the re-fit cards; the previous values are here"
+    },
+    {
+     "package": "SKILL2",
+     "on": "2026-10-31",
+     "field": {
+      "rules": {
+       "aiGuardLethal": true,
+       "phase": "cycle",
+       "sporeCloud": true,
+       "woods": true
+      },
+      "terrain": {
+       "biome": "forest",
+       "tier": 1
+      },
+      "fights": [
+       "7-1",
+       "7-2",
+       "7-3",
+       "7-4",
+       "7-5",
+       "7-6"
+      ],
+      "boss": "7-6",
+      "ties": [],
+      "summary": "aiGuardLethal, phase cycle, sporeCloud, woods, terrain Old Woods T1"
+     },
+     "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
     }
    ],
    "wpro": [
@@ -27822,8 +28038,13 @@
    "field": {
     "rules": {
      "aiGuardLethal": true,
-     "dark": "dark",
-     "phase": "off"
+     "fieldKinds": [
+      "caveArmor"
+     ],
+     "haunted": true,
+     "hauntedAs": "echoes",
+     "phase": "off",
+     "stalactites": 25
     },
     "terrain": {
      "biome": "cave",
@@ -27841,9 +28062,9 @@
     ],
     "boss": "8-8",
     "ties": [
-     "sulphurFumes: a tie (1 / -), the boss's (8-8)"
+     "fieldKinds: a tie ([\"caveArmor\"] / -), the boss's (8-8)"
     ],
-    "summary": "aiGuardLethal, dark dark, phase off, terrain Deep Dark T1"
+    "summary": "aiGuardLethal, fieldKinds [\"caveArmor\"], haunted, hauntedAs echoes, phase off, stalactites 25, terrain Deep Dark T1"
    },
    "pro": [
     {
@@ -29717,6 +29938,37 @@
        "sulphurFumes: a tie (- / 1), the boss's (8-8)"
       ],
       "summary": "aiGuardLethal, dark dark, landslideAs caveIn, phase off, terrain Deep Dark T1"
+     },
+     "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
+    },
+    {
+     "package": "SKILL2",
+     "on": "2026-10-31",
+     "field": {
+      "rules": {
+       "aiGuardLethal": true,
+       "dark": "dark",
+       "phase": "off"
+      },
+      "terrain": {
+       "biome": "cave",
+       "tier": 1
+      },
+      "fights": [
+       "8-1",
+       "8-2",
+       "8-3",
+       "8-4",
+       "8-5",
+       "8-6",
+       "8-7",
+       "8-8"
+      ],
+      "boss": "8-8",
+      "ties": [
+       "sulphurFumes: a tie (1 / -), the boss's (8-8)"
+      ],
+      "summary": "aiGuardLethal, dark dark, phase off, terrain Deep Dark T1"
      },
      "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
     }
@@ -32348,6 +32600,9 @@
     "rules": {
      "aiGuardLethal": true,
      "bishopPath": true,
+     "fieldKinds": [
+      "tunnelers"
+     ],
      "graspingBriars": true,
      "phase": "cycle"
     },
@@ -32368,7 +32623,7 @@
     "ties": [
      "terrain: a tie ({\"biome\":\"meadow\",\"tier\":1} / {\"biome\":\"meadow\",\"tier\":2}), the boss's (12-7)"
     ],
-    "summary": "aiGuardLethal, bishopPath, graspingBriars, phase cycle, terrain Open Meadow T2 (Nursing 1)"
+    "summary": "aiGuardLethal, bishopPath, fieldKinds [\"tunnelers\"], graspingBriars, phase cycle, terrain Open Meadow T2 (Nursing 1)"
    },
    "pro": [
     {
@@ -34220,6 +34475,37 @@
       "summary": "aiGuardLethal, graspingBriars, phase cycle, terrain Open Meadow T2 (Healing 1)"
      },
      "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
+    },
+    {
+     "package": "SKILL2",
+     "on": "2026-10-31",
+     "field": {
+      "rules": {
+       "aiGuardLethal": true,
+       "bishopPath": true,
+       "graspingBriars": true,
+       "phase": "cycle"
+      },
+      "terrain": {
+       "biome": "meadow",
+       "tier": 2
+      },
+      "fights": [
+       "12-1",
+       "12-2",
+       "12-3",
+       "12-4",
+       "12-5",
+       "12-6",
+       "12-7"
+      ],
+      "boss": "12-7",
+      "ties": [
+       "terrain: a tie ({\"biome\":\"meadow\",\"tier\":1} / {\"biome\":\"meadow\",\"tier\":2}), the boss's (12-7)"
+      ],
+      "summary": "aiGuardLethal, bishopPath, graspingBriars, phase cycle, terrain Open Meadow T2 (Nursing 1)"
+     },
+     "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
     }
    ],
    "wpro": [
@@ -34263,7 +34549,9 @@
    "field": {
     "rules": {
      "aiGuardLethal": true,
-     "field": "rain",
+     "fieldKinds": [
+      "beaverLumber"
+     ],
      "lumberEvery": 3,
      "phase": "cycle",
      "wind": "windy"
@@ -34285,7 +34573,7 @@
     "ties": [
      "terrain: a tie ({\"biome\":\"meadow\",\"tier\":1} / {\"biome\":\"meadow\",\"tier\":2}), the boss's (25-7)"
     ],
-    "summary": "aiGuardLethal, field rain, lumberEvery 3, phase cycle, wind windy, terrain Open Meadow T2 (Nursing 1)"
+    "summary": "aiGuardLethal, fieldKinds [\"beaverLumber\"], lumberEvery 3, phase cycle, wind windy, terrain Open Meadow T2 (Nursing 1)"
    },
    "pro": [
     {
@@ -34581,7 +34869,40 @@
     "DECK1: 4 focused decks (11-PRO-1 big, 11-PRO-2 open, 11-PRO-3 economy, 11-PRO-4 swarm); the previous PRO decks are under history",
     "SKILL2 BPRO: 4 focused decks from the map's list (11-BPRO-1 swarm, 11-BPRO-2 open, 11-BPRO-3 family:flying, 11-BPRO-4 big); the previous BPRO decks are under history"
    ],
-   "history": [],
+   "history": [
+    {
+     "package": "SKILL2",
+     "on": "2026-10-31",
+     "field": {
+      "rules": {
+       "aiGuardLethal": true,
+       "field": "rain",
+       "lumberEvery": 3,
+       "phase": "cycle",
+       "wind": "windy"
+      },
+      "terrain": {
+       "biome": "meadow",
+       "tier": 2
+      },
+      "fights": [
+       "25-1",
+       "25-2",
+       "25-3",
+       "25-4",
+       "25-5",
+       "25-6",
+       "25-7"
+      ],
+      "boss": "25-7",
+      "ties": [
+       "terrain: a tie ({\"biome\":\"meadow\",\"tier\":1} / {\"biome\":\"meadow\",\"tier\":2}), the boss's (25-7)"
+      ],
+      "summary": "aiGuardLethal, field rain, lumberEvery 3, phase cycle, wind windy, terrain Open Meadow T2 (Nursing 1)"
+     },
+     "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
+    }
+   ],
    "wpro": [
     {
      "id": "11-WPRO-1",
@@ -34625,6 +34946,9 @@
     "rules": {
      "aiGuardLethal": true,
      "field": "fog",
+     "fieldKinds": [
+      "beaverLumber"
+     ],
      "phase": "cycle",
      "timberfall": 25,
      "woods": true
@@ -34644,8 +34968,10 @@
      "13-8"
     ],
     "boss": "13-8",
-    "ties": [],
-    "summary": "aiGuardLethal, field fog, phase cycle, timberfall 25, woods, terrain Old Woods T2 (Regen 1)"
+    "ties": [
+     "lumberEvery: a tie (- / 3), the boss's (13-8)"
+    ],
+    "summary": "aiGuardLethal, field fog, fieldKinds [\"beaverLumber\"], phase cycle, timberfall 25, woods, terrain Old Woods T2 (Regen 1)"
    },
    "pro": [
     {
@@ -36970,6 +37296,37 @@
       "summary": "aiGuardLethal, field fog, phase cycle, undergrowth, undergrowthAs fernThicket, woods, terrain Old Woods T2 (Regen 1)"
      },
      "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
+    },
+    {
+     "package": "SKILL2",
+     "on": "2026-10-31",
+     "field": {
+      "rules": {
+       "aiGuardLethal": true,
+       "field": "fog",
+       "phase": "cycle",
+       "timberfall": 25,
+       "woods": true
+      },
+      "terrain": {
+       "biome": "forest",
+       "tier": 2
+      },
+      "fights": [
+       "13-1",
+       "13-2",
+       "13-3",
+       "13-4",
+       "13-5",
+       "13-6",
+       "13-7",
+       "13-8"
+      ],
+      "boss": "13-8",
+      "ties": [],
+      "summary": "aiGuardLethal, field fog, phase cycle, timberfall 25, woods, terrain Old Woods T2 (Regen 1)"
+     },
+     "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
     }
    ],
    "wpro": [
@@ -37014,6 +37371,9 @@
    "field": {
     "rules": {
      "aiGuardLethal": true,
+     "fieldKinds": [
+      "crabShell"
+     ],
      "phase": "cycle",
      "saltMap": true,
      "tangledRoots": true,
@@ -37038,7 +37398,7 @@
     "ties": [
      "terrain: a tie ({\"biome\":\"reef\",\"tier\":1} / {\"biome\":\"reef\",\"tier\":2}), the boss's (9-7)"
     ],
-    "summary": "aiGuardLethal, phase cycle, saltMap, tangledRoots, tangledRootsAs mangroveRoots, tide, wet, terrain Coral Shelf T2 (Thorns 1)"
+    "summary": "aiGuardLethal, fieldKinds [\"crabShell\"], phase cycle, saltMap, tangledRoots, tangledRootsAs mangroveRoots, tide, wet, terrain Coral Shelf T2 (Thorns 1)"
    },
    "pro": [
     {
@@ -38959,6 +39319,40 @@
       "summary": "aiGuardLethal, phase cycle, saltMap, tangledRoots, tide, wet, terrain Coral Shelf T2 (Thorns 1)"
      },
      "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
+    },
+    {
+     "package": "SKILL2",
+     "on": "2026-10-31",
+     "field": {
+      "rules": {
+       "aiGuardLethal": true,
+       "phase": "cycle",
+       "saltMap": true,
+       "tangledRoots": true,
+       "tangledRootsAs": "mangroveRoots",
+       "tide": true,
+       "wet": true
+      },
+      "terrain": {
+       "biome": "reef",
+       "tier": 2
+      },
+      "fights": [
+       "9-1",
+       "9-2",
+       "9-3",
+       "9-4",
+       "9-5",
+       "9-6",
+       "9-7"
+      ],
+      "boss": "9-7",
+      "ties": [
+       "terrain: a tie ({\"biome\":\"reef\",\"tier\":1} / {\"biome\":\"reef\",\"tier\":2}), the boss's (9-7)"
+      ],
+      "summary": "aiGuardLethal, phase cycle, saltMap, tangledRoots, tangledRootsAs mangroveRoots, tide, wet, terrain Coral Shelf T2 (Thorns 1)"
+     },
+     "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
     }
    ],
    "wpro": [
@@ -39039,6 +39433,9 @@
     "rules": {
      "aiGuardLethal": true,
      "dark": "dark",
+     "fieldKinds": [
+      "kelpCover"
+     ],
      "phase": "off",
      "slippery": 30,
      "tide": true,
@@ -39061,7 +39458,7 @@
      "dark: a tie (- / \"dark\"), the boss's (4-5)",
      "tide: a tie (- / true), the boss's (4-5)"
     ],
-    "summary": "aiGuardLethal, dark dark, phase off, slippery 30, tide, wet, terrain Riverbank T2 (Inspiring 1)"
+    "summary": "aiGuardLethal, dark dark, fieldKinds [\"kelpCover\"], phase off, slippery 30, tide, wet, terrain Riverbank T2 (Inspiring 1)"
    },
    "pro": [
     {
@@ -41405,6 +41802,39 @@
       "summary": "aiGuardLethal, permaTide, permaTideAs seaSurge, phase off, rapids, wet, terrain Riverbank T2 (Inspiring 1)"
      },
      "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
+    },
+    {
+     "package": "SKILL2",
+     "on": "2026-10-31",
+     "field": {
+      "rules": {
+       "aiGuardLethal": true,
+       "dark": "dark",
+       "phase": "off",
+       "slippery": 30,
+       "tide": true,
+       "wet": true
+      },
+      "terrain": {
+       "biome": "water",
+       "tier": 2
+      },
+      "fights": [
+       "4-1",
+       "4-2",
+       "4-3",
+       "4-4",
+       "4-5",
+       "m2-c1"
+      ],
+      "boss": "4-5",
+      "ties": [
+       "dark: a tie (- / \"dark\"), the boss's (4-5)",
+       "tide: a tie (- / true), the boss's (4-5)"
+      ],
+      "summary": "aiGuardLethal, dark dark, phase off, slippery 30, tide, wet, terrain Riverbank T2 (Inspiring 1)"
+     },
+     "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
     }
    ],
    "wpro": [
@@ -41480,6 +41910,9 @@
     "rules": {
      "aiGuardLethal": true,
      "awash": true,
+     "fieldKinds": [
+      "tideSwimmers"
+     ],
      "phase": "cycle",
      "saltMap": true,
      "wet": true
@@ -41501,7 +41934,7 @@
     ],
     "boss": "10-9",
     "ties": [],
-    "summary": "aiGuardLethal, awash, phase cycle, saltMap, wet, terrain Coral Shelf T1"
+    "summary": "aiGuardLethal, awash, fieldKinds [\"tideSwimmers\"], phase cycle, saltMap, wet, terrain Coral Shelf T1"
    },
    "pro": [
     {
@@ -44107,6 +44540,38 @@
       "summary": "aiGuardLethal, awash, phase cycle, saltMap, tide, wet, terrain Coral Shelf T1"
      },
      "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
+    },
+    {
+     "package": "SKILL2",
+     "on": "2026-10-31",
+     "field": {
+      "rules": {
+       "aiGuardLethal": true,
+       "awash": true,
+       "phase": "cycle",
+       "saltMap": true,
+       "wet": true
+      },
+      "terrain": {
+       "biome": "reef",
+       "tier": 1
+      },
+      "fights": [
+       "10-1",
+       "10-2",
+       "10-3",
+       "10-4",
+       "10-5",
+       "10-6",
+       "10-7",
+       "10-8",
+       "10-9"
+      ],
+      "boss": "10-9",
+      "ties": [],
+      "summary": "aiGuardLethal, awash, phase cycle, saltMap, wet, terrain Coral Shelf T1"
+     },
+     "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
     }
    ],
    "wpro": [
@@ -44152,6 +44617,9 @@
    "field": {
     "rules": {
      "aiGuardLethal": true,
+     "fieldKinds": [
+      "meadowDash"
+     ],
      "phase": "day",
      "tallGrass": true
     },
@@ -44172,7 +44640,7 @@
     "ties": [
      "terrain: a tie ({\"biome\":\"meadow\",\"tier\":1} / {\"biome\":\"meadow\",\"tier\":2}), the boss's (15-7)"
     ],
-    "summary": "aiGuardLethal, phase day, tallGrass, terrain Open Meadow T2 (Nursing 1)"
+    "summary": "aiGuardLethal, fieldKinds [\"meadowDash\"], phase day, tallGrass, terrain Open Meadow T2 (Nursing 1)"
    },
    "pro": [
     {
@@ -46624,6 +47092,36 @@
       "summary": "aiGuardLethal, phase cycle, undergrowth, undergrowthAs prairieGrass, terrain Open Meadow T2 (Nursing 1)"
      },
      "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
+    },
+    {
+     "package": "SKILL2",
+     "on": "2026-10-31",
+     "field": {
+      "rules": {
+       "aiGuardLethal": true,
+       "phase": "day",
+       "tallGrass": true
+      },
+      "terrain": {
+       "biome": "meadow",
+       "tier": 2
+      },
+      "fights": [
+       "15-1",
+       "15-2",
+       "15-3",
+       "15-4",
+       "15-5",
+       "15-6",
+       "15-7"
+      ],
+      "boss": "15-7",
+      "ties": [
+       "terrain: a tie ({\"biome\":\"meadow\",\"tier\":1} / {\"biome\":\"meadow\",\"tier\":2}), the boss's (15-7)"
+      ],
+      "summary": "aiGuardLethal, phase day, tallGrass, terrain Open Meadow T2 (Nursing 1)"
+     },
+     "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
     }
    ],
    "wpro": [
@@ -48985,6 +49483,9 @@
    "field": {
     "rules": {
      "aiGuardLethal": true,
+     "fieldKinds": [
+      "frogChorus"
+     ],
      "highBranches": 2,
      "phase": "cycle",
      "undergrowth": true,
@@ -49005,7 +49506,7 @@
     "ties": [
      "terrain: a tie ({\"biome\":\"forest\",\"tier\":1} / {\"biome\":\"forest\",\"tier\":2}), the boss's (14-A-5)"
     ],
-    "summary": "aiGuardLethal, highBranches 2, phase cycle, undergrowth, woods, terrain Old Woods T2 (Regen 1)"
+    "summary": "aiGuardLethal, fieldKinds [\"frogChorus\"], highBranches 2, phase cycle, undergrowth, woods, terrain Old Woods T2 (Regen 1)"
    },
    "pro": [
     {
@@ -51245,6 +51746,36 @@
       "summary": "aiGuardLethal, field rain, phase cycle, undergrowth, woods, terrain Old Woods T2 (Regen 1)"
      },
      "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
+    },
+    {
+     "package": "SKILL2",
+     "on": "2026-10-31",
+     "field": {
+      "rules": {
+       "aiGuardLethal": true,
+       "highBranches": 2,
+       "phase": "cycle",
+       "undergrowth": true,
+       "woods": true
+      },
+      "terrain": {
+       "biome": "forest",
+       "tier": 2
+      },
+      "fights": [
+       "14-A-1",
+       "14-A-2",
+       "14-A-3",
+       "14-A-4",
+       "14-A-5"
+      ],
+      "boss": "14-A-5",
+      "ties": [
+       "terrain: a tie ({\"biome\":\"forest\",\"tier\":1} / {\"biome\":\"forest\",\"tier\":2}), the boss's (14-A-5)"
+      ],
+      "summary": "aiGuardLethal, highBranches 2, phase cycle, undergrowth, woods, terrain Old Woods T2 (Regen 1)"
+     },
+     "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
     }
    ],
    "wpro": [
@@ -53411,6 +53942,9 @@
     "rules": {
      "aiGuardLethal": true,
      "field": "heatwave",
+     "fieldKinds": [
+      "desertHardy"
+     ],
      "heatLevel": 2,
      "hotMap": true,
      "phase": "cycle",
@@ -53430,7 +53964,7 @@
     ],
     "boss": "18-A-9",
     "ties": [],
-    "summary": "aiGuardLethal, field heatwave, heatLevel 2, hotMap, phase cycle, weatherMap"
+    "summary": "aiGuardLethal, field heatwave, fieldKinds [\"desertHardy\"], heatLevel 2, hotMap, phase cycle, weatherMap"
    },
    "pro": [
     {
@@ -56054,6 +56588,36 @@
       "summary": "aiGuardLethal, field heatwave, heatLevel 1, hotMap, phase cycle, weatherMap"
      },
      "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
+    },
+    {
+     "package": "SKILL2",
+     "on": "2026-10-31",
+     "field": {
+      "rules": {
+       "aiGuardLethal": true,
+       "field": "heatwave",
+       "heatLevel": 2,
+       "hotMap": true,
+       "phase": "cycle",
+       "weatherMap": true
+      },
+      "terrain": null,
+      "fights": [
+       "18-A-1",
+       "18-A-2",
+       "18-A-3",
+       "18-A-4",
+       "18-A-5",
+       "18-A-6",
+       "18-A-7",
+       "18-A-8",
+       "18-A-9"
+      ],
+      "boss": "18-A-9",
+      "ties": [],
+      "summary": "aiGuardLethal, field heatwave, heatLevel 2, hotMap, phase cycle, weatherMap"
+     },
+     "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
     }
    ],
    "wpro": [
@@ -56133,8 +56697,6 @@
      "aiGuardLethal": true,
      "coldMap": true,
      "field": "frozen",
-     "haunted": true,
-     "hauntedAs": "wolfHowl",
      "phase": "night"
     },
     "terrain": {
@@ -56154,7 +56716,7 @@
     "ties": [
      "terrain: a tie ({\"biome\":\"tundra\",\"tier\":1} / {\"biome\":\"tundra\",\"tier\":2}), the boss's (16-7)"
     ],
-    "summary": "aiGuardLethal, coldMap, field frozen, haunted, hauntedAs wolfHowl, phase night, terrain Frozen Waste T2 (Frostbite 1)"
+    "summary": "aiGuardLethal, coldMap, field frozen, phase night, terrain Frozen Waste T2 (Frostbite 1)"
    },
    "pro": [
     {
@@ -57750,6 +58312,39 @@
       ]
      },
      "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags) and the showcase leaders under the re-fit cards; the previous values are here"
+    },
+    {
+     "package": "SKILL2",
+     "on": "2026-10-31",
+     "field": {
+      "rules": {
+       "aiGuardLethal": true,
+       "coldMap": true,
+       "field": "frozen",
+       "haunted": true,
+       "hauntedAs": "wolfHowl",
+       "phase": "night"
+      },
+      "terrain": {
+       "biome": "tundra",
+       "tier": 2
+      },
+      "fights": [
+       "16-1",
+       "16-2",
+       "16-3",
+       "16-4",
+       "16-5",
+       "16-6",
+       "16-7"
+      ],
+      "boss": "16-7",
+      "ties": [
+       "terrain: a tie ({\"biome\":\"tundra\",\"tier\":1} / {\"biome\":\"tundra\",\"tier\":2}), the boss's (16-7)"
+      ],
+      "summary": "aiGuardLethal, coldMap, field frozen, haunted, hauntedAs wolfHowl, phase night, terrain Frozen Waste T2 (Frostbite 1)"
+     },
+     "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
     }
    ],
    "wpro": [
@@ -57827,10 +58422,11 @@
    "field": {
     "rules": {
      "aiGuardLethal": true,
-     "icefall": 25,
+     "field": "rain",
      "phase": "cycle",
      "thunderstorm": 1,
-     "wind": "gale"
+     "undergrowth": true,
+     "undergrowthAs": "prairieGrass"
     },
     "terrain": {
      "biome": "alpine",
@@ -57844,9 +58440,9 @@
     ],
     "boss": "11-A-4",
     "ties": [
-     "wind: a tie (\"gale\" / -), the boss's (11-A-4)"
+     "field: a tie (- / \"rain\"), the boss's (11-A-4)"
     ],
-    "summary": "aiGuardLethal, icefall 25, phase cycle, thunderstorm 1, wind gale, terrain High Crags T1"
+    "summary": "aiGuardLethal, field rain, phase cycle, thunderstorm 1, undergrowth, undergrowthAs prairieGrass, terrain High Crags T1"
    },
    "pro": [
     {
@@ -60417,6 +61013,35 @@
       "summary": "aiGuardLethal, phase cycle, thunderstorm, wind gale, windfall, terrain High Crags T1"
      },
      "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
+    },
+    {
+     "package": "SKILL2",
+     "on": "2026-10-31",
+     "field": {
+      "rules": {
+       "aiGuardLethal": true,
+       "icefall": 25,
+       "phase": "cycle",
+       "thunderstorm": 1,
+       "wind": "gale"
+      },
+      "terrain": {
+       "biome": "alpine",
+       "tier": 1
+      },
+      "fights": [
+       "11-A-1",
+       "11-A-2",
+       "11-A-3",
+       "11-A-4"
+      ],
+      "boss": "11-A-4",
+      "ties": [
+       "wind: a tie (\"gale\" / -), the boss's (11-A-4)"
+      ],
+      "summary": "aiGuardLethal, icefall 25, phase cycle, thunderstorm 1, wind gale, terrain High Crags T1"
+     },
+     "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
     }
    ],
    "wpro": [
@@ -60495,6 +61120,10 @@
    "field": {
     "rules": {
      "aiGuardLethal": true,
+     "fieldKinds": [
+      "homeArmor",
+      "homeTithe"
+     ],
      "phase": "day"
     },
     "terrain": {
@@ -60513,7 +61142,7 @@
     "ties": [
      "field: a tie (\"frozen\" / -), the boss's (21-6)"
     ],
-    "summary": "aiGuardLethal, phase day, terrain High Crags T2 (Siege 1)"
+    "summary": "aiGuardLethal, fieldKinds [\"homeArmor\",\"homeTithe\"], phase day, terrain High Crags T2 (Siege 1)"
    },
    "pro": [
     {
@@ -60782,6 +61411,34 @@
       ]
      },
      "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags) and the showcase leaders under the re-fit cards; the previous values are here"
+    },
+    {
+     "package": "SKILL2",
+     "on": "2026-10-31",
+     "field": {
+      "rules": {
+       "aiGuardLethal": true,
+       "phase": "day"
+      },
+      "terrain": {
+       "biome": "alpine",
+       "tier": 2
+      },
+      "fights": [
+       "21-1",
+       "21-2",
+       "21-3",
+       "21-4",
+       "21-5",
+       "21-6"
+      ],
+      "boss": "21-6",
+      "ties": [
+       "field: a tie (\"frozen\" / -), the boss's (21-6)"
+      ],
+      "summary": "aiGuardLethal, phase day, terrain High Crags T2 (Siege 1)"
+     },
+     "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
     }
    ],
    "wpro": [
@@ -60829,6 +61486,9 @@
      "ashy": true,
      "crosswind": 0.15,
      "field": "heatwave",
+     "fieldKinds": [
+      "emberKin"
+     ],
      "heatLevel": 1,
      "heavyWind": 0.25,
      "hotMap": true,
@@ -60849,8 +61509,10 @@
      "m3-c1"
     ],
     "boss": "19-6",
-    "ties": [],
-    "summary": "aiGuardLethal, ashy, crosswind 0.15, field heatwave, heatLevel 1, heavyWind 0.25, hotMap, phase cycle, wind windy, terrain Volcanic Ground T2 (the eruption)"
+    "ties": [
+     "fieldKinds: a tie ([\"emberKin\"] / -), the boss's (19-6)"
+    ],
+    "summary": "aiGuardLethal, ashy, crosswind 0.15, field heatwave, fieldKinds [\"emberKin\"], heatLevel 1, heavyWind 0.25, hotMap, phase cycle, wind windy, terrain Volcanic Ground T2 (the eruption)"
    },
    "pro": [
     {
@@ -62817,6 +63479,40 @@
       ]
      },
      "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags) and the showcase leaders under the re-fit cards; the previous values are here"
+    },
+    {
+     "package": "SKILL2",
+     "on": "2026-10-31",
+     "field": {
+      "rules": {
+       "aiGuardLethal": true,
+       "ashy": true,
+       "crosswind": 0.15,
+       "field": "heatwave",
+       "heatLevel": 1,
+       "heavyWind": 0.25,
+       "hotMap": true,
+       "phase": "cycle",
+       "wind": "windy"
+      },
+      "terrain": {
+       "biome": "ash",
+       "tier": 2
+      },
+      "fights": [
+       "19-1",
+       "19-2",
+       "19-3",
+       "19-4",
+       "19-5",
+       "19-6",
+       "m3-c1"
+      ],
+      "boss": "19-6",
+      "ties": [],
+      "summary": "aiGuardLethal, ashy, crosswind 0.15, field heatwave, heatLevel 1, heavyWind 0.25, hotMap, phase cycle, wind windy, terrain Volcanic Ground T2 (the eruption)"
+     },
+     "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
     }
    ],
    "wpro": [
@@ -62897,6 +63593,10 @@
      "crosswind": 0.15,
      "eruption": 0,
      "field": "heatwave",
+     "fieldKinds": [
+      "awayChill",
+      "homeTithe"
+     ],
      "heavyWind": 0.25,
      "hotMap": true,
      "phase": "cycle",
@@ -62922,9 +63622,10 @@
     ],
     "boss": "20-10",
     "ties": [
-     "field: a tie (\"heatwave\" / -), the boss's (20-10)"
+     "field: a tie (\"heatwave\" / -), the boss's (20-10)",
+     "fieldKinds: a tie ([\"awayChill\",\"homeTithe\"] / [\"emberKin\"]), the boss's (20-10)"
     ],
-    "summary": "aiGuardLethal, ashRain, ashyAfterEruption, crosswind 0.15, eruption 0, field heatwave, heavyWind 0.25, hotMap, phase cycle, phaseDay 4, phaseNight 2, wind windy, terrain Volcanic Ground T2 (the eruption)"
+    "summary": "aiGuardLethal, ashRain, ashyAfterEruption, crosswind 0.15, eruption 0, field heatwave, fieldKinds [\"awayChill\",\"homeTithe\"], heavyWind 0.25, hotMap, phase cycle, phaseDay 4, phaseNight 2, wind windy, terrain Volcanic Ground T2 (the eruption)"
    },
    "pro": [
     {
@@ -64582,6 +65283,48 @@
        "scorchedOverScorching: a tie (- / true), the boss's (20-10)"
       ],
       "summary": "aiGuardLethal, ashyAfterEruption, eruption 0, hotMap, phase cycle, phaseDay 4, phaseNight 2, scorchedOverScorching, wind windy, windfall, terrain Volcanic Ground T2 (the eruption)"
+     },
+     "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
+    },
+    {
+     "package": "SKILL2",
+     "on": "2026-10-31",
+     "field": {
+      "rules": {
+       "aiGuardLethal": true,
+       "ashRain": true,
+       "ashyAfterEruption": true,
+       "crosswind": 0.15,
+       "eruption": 0,
+       "field": "heatwave",
+       "heavyWind": 0.25,
+       "hotMap": true,
+       "phase": "cycle",
+       "phaseDay": 4,
+       "phaseNight": 2,
+       "wind": "windy"
+      },
+      "terrain": {
+       "biome": "ash",
+       "tier": 2
+      },
+      "fights": [
+       "20-1",
+       "20-2",
+       "20-3",
+       "20-4",
+       "20-5",
+       "20-6",
+       "20-7",
+       "20-8",
+       "20-9",
+       "20-10"
+      ],
+      "boss": "20-10",
+      "ties": [
+       "field: a tie (\"heatwave\" / -), the boss's (20-10)"
+      ],
+      "summary": "aiGuardLethal, ashRain, ashyAfterEruption, crosswind 0.15, eruption 0, field heatwave, heavyWind 0.25, hotMap, phase cycle, phaseDay 4, phaseNight 2, wind windy, terrain Volcanic Ground T2 (the eruption)"
      },
      "why": "re-baked after BUDGET2 / SKILL2 (decision BUDGET2-7): the stored average field (the maps' biome flags); the previous values are here"
     }
