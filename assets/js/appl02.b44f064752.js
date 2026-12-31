@@ -9487,7 +9487,7 @@ function refreshShopAfford(){
 }
 function packPicId(p){ const id = String((p && (p.baseId || p.id)) || '').replace(/^fp-/, ''); return PACK_TINT[id] ? id : 'plain'; }
 function packTint(p){ return PACK_TINT[packPicId(p)]; }
-function packPic(id, k){ return `assets/packs/${id}${k && !FACTION_PACKS[id] ? k : ''}.webp?v=${PACK_V}`; }
+function packPic(id, k){ return `assets/packs/${id}${k && !FACTION_PACKS[id] && !BW.packed   ? k : ''}.webp?v=${PACK_V}`; }
 function shopBundlesOpen(){ return adminModeEnabled || playerMapReach() >= PACK_QTY_TIERS[0][1]; }
 function shopKitToday(){
   if(!featureUnlockedSafe('fieldkit') && !adminModeEnabled) return null;

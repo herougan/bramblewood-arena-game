@@ -29,7 +29,7 @@ CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' blob:; worker-src 
        "media-src 'self' data: blob:; connect-src 'self' https://%s wss://%s; object-src 'none'; base-uri 'self'; form-action 'self'") % (SUPABASE, SUPABASE, SUPABASE)
 FILE = re.compile(r"(?:assets|art|fonts|licenses)/[\w./-]+\.(?:png|webp|jpe?g|svg|gif|avif|js|css|json|woff2|txt|mp3|ogg)")
 # names the game puts together at run time: 'art/<folder>/' + key. A new folder here that this table does not know stops the tool.
-RUNTIME = {"assets/packs/": "assets/packs/*.webp", "art/portraits/": "art/portraits/*.png", "art/expedition/": "art/expedition/*.webp", "fonts/script/": None, "art/fields/": None, "art/": None}  # fields: FIELD_ART's built names; art/: ART_V
+RUNTIME = {"assets/packs/": "assets/packs/*[!s].webp", "art/portraits/": "art/portraits/*.png", "art/expedition/": "art/expedition/*.webp", "fonts/script/": None, "art/fields/": None, "art/": None}  # fields: FIELD_ART's built names; art/: ART_V; packs: not the shelf sizes (<id>-s), a packed game shows the full picture there (packPic, PACKART1)
 
 # cards seen before and in the first fights whatever their map: the title, the two sides, the starting decks and the tutorial's rivals (measured 2026-12-31 on phone and desktop, both
 # sides; tests/platform1 fails when the first fight asks for a pack)

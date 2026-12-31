@@ -67676,7 +67676,7 @@ const PACK_TINT = {bronze:'#5f8f3e', silver:'#2f6f73', mystery:'#6b3fa0', gold:'
 const PACK_V = '__PACK_V__';
 function packPicId(p){ const id = String((p && (p.baseId || p.id)) || '').replace(/^fp-/, ''); return PACK_TINT[id] ? id : 'plain'; }
 function packTint(p){ return PACK_TINT[packPicId(p)]; }
-function packPic(id, k){ return `assets/packs/${id}${k && !FACTION_PACKS[id] ? k : ''}.webp?v=${PACK_V}`; }
+function packPic(id, k){ return `assets/packs/${id}${k && !FACTION_PACKS[id] && !BW.packed /* a packed game leaves the shelf sizes out: itch.io takes 1000 files (tools/build/release.py) */ ? k : ''}.webp?v=${PACK_V}`; }
 const SHELF_PROPS = ['🫙','🍯','🕯️','🥐','🧴','🍞','🧪','🪴','🥖','🫖','🧺','🍪'];
 let shopSelected = null; // 'packId:qty'
 let shopMode = 'normal'; // 2026-11-12 (package SHOP1, owner note 4): 'normal' | 'premium'; the tickets (Gold Leaf goods) sit in the Premium shop
