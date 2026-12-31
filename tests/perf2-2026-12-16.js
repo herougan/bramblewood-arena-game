@@ -37,7 +37,7 @@ ok(pf.indexOf("add('po2-open')") > 0 && !/getCardDefs|packCardPool|packCoverArt/
 // a run of the stub: behaviour, with the opener rejecting
 { const vm = require('vm'); const src = bp + '\n' + fn('packPressClose');
   let closed = 0, bought = 0; const base = {document: {hidden: true, getElementById: ()=> ({hidden: true, querySelector: ()=> null, innerHTML: 'x'}), documentElement: {classList: {remove(){ closed++; }}}}, console: {error(){}}, Promise, setTimeout, requestAnimationFrame: f=> f(),
-    shopPacksAll: ()=> [{id: 'p', name: 'P', icon: 'i', cost: {gold: 1}}], packOnSale: ()=> true, isSignedIn: ()=> true, packPoolReady: ()=> true, wandererState: ()=> ({}), mysteryPacksLeft: ()=> 1, MYSTERY_PACK_ID: 'm',
+    shopPacksAll: ()=> [{id: 'p', name: 'P', icon: 'i', cost: {gold: 1}}], packOnSale: ()=> true, packsOpen: ()=> true /* PLATFORM1 (12-31): was isSignedIn */, packPoolReady: ()=> true, wandererState: ()=> ({}), mysteryPacksLeft: ()=> 1, MYSTERY_PACK_ID: 'm',
     packPressFeedback(){}, SoundKit: {coinRegister(){}}, myCurrencies: {gold: 9, gems: 0}, saveCurrencies(){}, saveCardLevels(){}, rollPackCastle: ()=> null, bumpQuestCounter(){}, refreshShopAfford(){}, noteMysteryBought(){}, packSetCost: ()=> ({gold: 0, gems: 0}),
     denyShake(){}, showToast(){}, TX: x=> x, packCardPool: ()=> [], saveWandererState(){}, Math};
   const mk = o=>{ const c = Object.assign({}, base, o); vm.createContext(c); vm.runInContext(src + '\nthis.buyPack = buyPack;', c); return c; };
