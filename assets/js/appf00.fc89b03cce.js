@@ -482,7 +482,7 @@ function cloudPushDecks(now){
 function deckSyncRetrySoon(){ if(deckSyncRetryTimer) return; deckSyncRetryTimer = setTimeout(()=>{ deckSyncRetryTimer = null; if(isSignedIn()) deckSyncPull('retry'); }, DECK_SYNC_RETRY_MS); }
 function fix3SignupPending(uid){ try{ const v = localStorage.getItem(FIX3_SIGNUP_PENDING_KEY); return !!v && !!uid && v === String(uid); }catch(e){ return false; } }
 function authFormHTML(prefix){
-  if(!BW.signIn) return `<p class="auth-lede">${escapeHtml(TX('ui.plat-guest'))}</p>`;
+  if(!BW.signIn) return '';
   const online = isHostedOnline() && BW.google;
   return `<div class="auth-form" id="${prefix}AuthForm">
     <p class="auth-lede">Signing in unlocks online play and syncs your data across devices.</p>

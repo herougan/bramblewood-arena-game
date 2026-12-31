@@ -45,5 +45,5 @@ What works offline: everything single-player that works on the site without an a
 
 - **`stage.js` runs `tools/build/release.py --target desktop`**, the one packer for every place the game ships to: only what a player's screens can ask for (60 MB, was 123 with staging art and admin files), every named file checked, `window.BW_TARGET` in the page. Needs `python3`.
 - **Smaller:** `electronLanguages` keeps English of Chromium's own menu languages (the game brings its 12). Linux x64: 337 MB unpacked, 160 MB as tar.gz; nearly all of it is Chromium.
-- **No Google at start:** the spell checker is off for the whole session (it fetched a dictionary from `redirector.gvt1.com`).
+- **No Google at start:** the spell checker has no languages (it fetched a dictionary from `redirector.gvt1.com`).
 - No admin tools in a packed game, not for an admin account either.
