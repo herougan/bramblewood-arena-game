@@ -4242,6 +4242,20 @@
    "updated": "2027-01-01T01:53:13",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "FIRSTHOUR2",
+   "kind": "package",
+   "branch": "fh2-m",
+   "worktree": "/home/claude/wt-fh2-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T03:09:49",
+   "updated": "2027-01-01T03:09:49",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
