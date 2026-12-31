@@ -1,0 +1,59 @@
+American Alligator|Alligator
+American Bison|Bison
+American Mink|Mink
+Andean Condor|Condor
+Andean Hillstar|Hillstar
+Arabian Oryx|Oryx
+Bar-headed Goose|Mountain Goose
+Bamboo Pit Viper|Bamboo Viper
+Banded Sea Krait|Sea Krait
+Burmese Python|Python
+Common Cuttlefish|Cuttlefish
+Common Eider|Eider
+Common Octopus|Octopus
+Common Wasp|Wasp
+Eurasian Bittern|Bittern
+Eurasian Jay|Jay
+European Adder|Heath Adder
+European Hornet|Hornet
+European Lobster|Lobster
+European Mole|Mole
+Gaboon Viper|Leaf Viper
+Giant Pacific Octopus|Giant Octopus
+Goliath Birdeater|Birdeater Spider
+Great Barracuda|Barracuda
+Great Crested Grebe|Grebe
+Great Skua|Skua
+Greater Roadrunner|Roadrunner
+Green Anaconda|Anaconda
+Green-backed Firecrown|Firecrown
+Griffon Vulture|Vulture
+Hermann's Tortoise|Tortoise
+Himalayan Jumping Spider|Jumping Spider
+Hooded Pitohui|Poison Songbird
+Inland Taipan|Taipan
+Long-billed Starthroat|Starthroat
+Lowland Tapir|Tapir
+Nene Goose|Island Goose
+Nile Crocodile|Crocodile
+Nine-banded Armadillo|Armadillo
+Northern Gannet|Gannet
+Pileated Woodpecker|Crested Woodpecker
+Pyrenean Desman|Desman
+Red-backed Salamander|Forest Salamander
+Red-bellied Piranha|Piranha
+Red-billed Chough|Chough
+Reef Manta Ray|Manta Ray
+Rinkhals|Collared Cobra
+Roosevelt Elk|Elk
+Roseate Spoonbill|Spoonbill
+Secretary Bird Stomper|Secretary Bird
+Signal Crayfish|Crayfish
+Springbok Pronker|Springbok
+Steppe Saiga|Saiga
+Stripeleg Okapi|Okapi
+Tokay Gecko|Gecko
+Toco Toucan|Toucan
+Virginia Opossum|Opossum
+Western Honey Bee|Guard Bee
+Yellow-bellied Sea Snake|Sea Snake

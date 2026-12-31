@@ -9,7 +9,7 @@
 const path = require('path'), L = require('../tools/audit/lib');
 const ROOT = L.ROOT, fs = L.fs, rd = f=> L.rawRead.call(fs, path.join(ROOT, f), 'utf8');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } else if(process.env.FX_VERBOSE) console.log('  ok', m); };
-const PZ = require(path.join(ROOT, 'bramblewood-puzzle.js'));
+const PZ = require(path.join(ROOT, 'bramblewood-puzzle.js')), EGGS = (JSON.stringify(JSON.parse(rd('canonical/puzzles.json'))).match(/"id":"w1-mc-look".*?"reward":"([^"]+)"/) || [])[1];
 
 const js = fs.readdirSync(path.join(ROOT, 'assets/js')), appF = js.find(f=> /^app\./.test(f)), grpF = js.find(f=> /^grp-puzzle\./.test(f));
 ok(!!grpF, 'the puzzle group file exists');
@@ -82,14 +82,14 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     ok(/1\/3/.test(await pg.locator('.pz-chip').textContent()), tag + ': the find is kept between visits');
     await tap('.pz-glint:not(.is-found)', 'the second glint'); await tap('.pz-glint:not(.is-found)', 'the third glint'); await pg.waitForTimeout(800);
     ok(!!(await save(pg)).s['w1-mf-look'], tag + ': Map 1 Look closer solved'); await pg.locator('.way-scene .way-go').click(); // 2026-12-25 (MAPACT1): the finds are shown in the wayside scene
-    // Map 5: the eggs pay the Pigeon Peon
-    ok(!(await has(pg, 'pigeon-peon')), tag + ': no Pigeon Peon yet');
+    // Map 5: the eggs pay their card (2026-12-31, FOLD11: read from the puzzle; it was the Pigeon Peon until the owner put that on Map 0)
+    ok(!(await has(pg, EGGS)), tag + ': no egg reward yet');
     await open(pg, ['mc:3-1']); await goMap(pg, 'mc'); await pg.waitForSelector('.pz-glint'); await pg.waitForTimeout(2000);
     for(let i = 0; i < 3; i++) await tap('.pz-glint:not(.is-found)', 'egg ' + i);
     await pg.locator('.way-scene .way-go').click(); // 2026-12-25 (MAPACT1): the finds first, then the card
     await pg.locator('.rr-stage').waitFor({timeout: 20000}).catch(()=>{}); await pg.waitForTimeout(1500); await shot('look-reward');
     await pg.mouse.click(5, 300); await pg.locator('.rr-stage').waitFor({state: 'detached'}); await pg.waitForTimeout(1000); // 2026-12-25 (BATCHFIX1): a slow runner's reveal was still up over the riddle stop
-    ok(await has(pg, 'pigeon-peon') && await copies(pg, 'pigeon-peon') === 1, tag + ': one Pigeon Peon');
+    ok(await has(pg, EGGS) && await copies(pg, EGGS) === 1, tag + ': one copy of the eggs\' reward');
     // Map 3: the riddle
     await open(pg, ['mq:1-A-2']); await goMap(pg, 'mq'); await pg.waitForSelector('.pz-stop'); await pg.waitForTimeout(2000);
     await shot('who-stop'); await tap('.pz-stop', 'the riddle stop'); await pg.waitForSelector('#pzScreen');

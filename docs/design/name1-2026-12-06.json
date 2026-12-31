@@ -7,7 +7,7 @@
    "creature": "honey bee",
    "id": "bee-knight",
    "old": "Bee Warden",
-   "new": "Western Honey Bee",
+   "new": "Guard Bee",
    "status": "renamed"
   },
   {
@@ -70,7 +70,7 @@
    "creature": "condor",
    "id": "ash-cloud-condor",
    "old": "Ash Cloud Condor",
-   "new": "Andean Condor",
+   "new": "Condor",
    "status": "renamed"
   },
   {
@@ -160,7 +160,7 @@
    "creature": "toucan",
    "id": "toucan-courier",
    "old": "Toucan Courier",
-   "new": "Toco Toucan",
+   "new": "Toucan",
    "status": "renamed"
   },
   {
@@ -250,7 +250,7 @@
    "creature": "opossum",
    "id": "opossum-faker",
    "old": "Opossum Faker",
-   "new": "Virginia Opossum",
+   "new": "Opossum",
    "status": "renamed"
   },
   {
@@ -392,7 +392,7 @@
    "creature": "octopus",
    "id": "octopus-tactician",
    "old": "Octopus Tactician",
-   "new": "Common Octopus",
+   "new": "Octopus",
    "status": "renamed"
   },
   {
@@ -410,7 +410,7 @@
    "creature": "salamander",
    "id": "red-backed-salamander",
    "old": "Red-backed Salamander",
-   "new": "Red-backed Salamander",
+   "new": "Forest Salamander",
    "status": "kept-real"
   },
   {
@@ -428,7 +428,7 @@
    "creature": "jay",
    "id": "jay-pilferer",
    "old": "Jay Pilferer",
-   "new": "Eurasian Jay",
+   "new": "Jay",
    "status": "renamed"
   },
   {
@@ -502,7 +502,7 @@
    "creature": "gannet",
    "id": "gannet-nestweaver",
    "old": "Gannet Nestweaver",
-   "new": "Northern Gannet",
+   "new": "Gannet",
    "status": "renamed"
   },
   {
@@ -583,7 +583,7 @@
    "creature": "alligator",
    "id": "swamp-alligator",
    "old": "Swamp Alligator",
-   "new": "American Alligator",
+   "new": "Alligator",
    "status": "renamed"
   },
   {
@@ -629,7 +629,7 @@
    "creature": "python",
    "id": "constrictor-coil",
    "old": "Constrictor Coil",
-   "new": "Burmese Python",
+   "new": "Python",
    "status": "renamed"
   },
   {
@@ -711,7 +711,7 @@
    "creature": "crocodile",
    "id": "crocodile-ambusher",
    "old": "Crocodile Ambusher",
-   "new": "Nile Crocodile",
+   "new": "Crocodile",
    "status": "renamed"
   },
   {
@@ -982,7 +982,7 @@
    "creature": "gecko",
    "id": "cinder-gecko",
    "old": "Cinder Gecko",
-   "new": "Tokay Gecko",
+   "new": "Gecko",
    "status": "renamed"
   },
   {
@@ -1192,7 +1192,7 @@
    "creature": "bison",
    "id": "bison-bulldozer",
    "old": "Bison Bulldozer",
-   "new": "American Bison",
+   "new": "Bison",
    "status": "renamed"
   },
   {
@@ -1264,7 +1264,7 @@
    "creature": "wasp",
    "id": "common-wasp",
    "old": "Common Wasp",
-   "new": "Common Wasp",
+   "new": "Wasp",
    "status": "kept-real"
   },
   {
@@ -1309,7 +1309,7 @@
    "creature": "woodpecker",
    "id": "redwood-woodpecker",
    "old": "Redwood Woodpecker",
-   "new": "Pileated Woodpecker",
+   "new": "Crested Woodpecker",
    "status": "renamed"
   },
   {
@@ -1336,7 +1336,7 @@
    "creature": "elk",
    "id": "roosevelt-elk",
    "old": "Roosevelt Elk",
-   "new": "Roosevelt Elk",
+   "new": "Elk",
    "status": "kept-real"
   },
   {
@@ -1363,7 +1363,7 @@
    "creature": "sea krait",
    "id": "banded-sea-krait",
    "old": "Banded Sea Krait",
-   "new": "Banded Sea Krait",
+   "new": "Sea Krait",
    "status": "kept-real"
   },
   {
@@ -1491,7 +1491,7 @@
    "creature": "lobster",
    "id": "grotto-lobster",
    "old": "Grotto Lobster",
-   "new": "European Lobster",
+   "new": "Lobster",
    "status": "renamed"
   },
   {
@@ -1607,7 +1607,7 @@
    "creature": "viper",
    "id": "grass-viper",
    "old": "Grass Viper",
-   "new": "European Adder",
+   "new": "Heath Adder",
    "status": "renamed"
   },
   {
@@ -1834,7 +1834,7 @@
    "creature": "armadillo",
    "id": "armadillo-guard",
    "old": "Armadillo Guard",
-   "new": "Nine-banded Armadillo",
+   "new": "Armadillo",
    "status": "renamed"
   },
   {
@@ -1852,7 +1852,7 @@
    "creature": "roadrunner",
    "id": "roadrunner-courier",
    "old": "Roadrunner Courier",
-   "new": "Greater Roadrunner",
+   "new": "Roadrunner",
    "status": "renamed"
   },
   {
@@ -1952,7 +1952,7 @@
    "creature": "oryx",
    "id": "pale-oryx",
    "old": "Pale Oryx",
-   "new": "Arabian Oryx",
+   "new": "Oryx",
    "status": "renamed"
   },
   {
@@ -2221,7 +2221,7 @@
    "creature": "barracuda",
    "id": "great-barracuda",
    "old": "Great Barracuda",
-   "new": "Great Barracuda",
+   "new": "Barracuda",
    "status": "kept-real"
   },
   {
@@ -2248,7 +2248,7 @@
    "creature": "manta ray",
    "id": "reef-manta-glider",
    "old": "Reef Manta Glider",
-   "new": "Reef Manta Ray",
+   "new": "Manta Ray",
    "status": "renamed"
   },
   {
@@ -2480,7 +2480,7 @@
    "creature": "cuttlefish",
    "id": "cuttlefish-illusionist",
    "old": "Cuttlefish Illusionist",
-   "new": "Common Cuttlefish",
+   "new": "Cuttlefish",
    "status": "renamed"
   },
   {
@@ -2507,7 +2507,7 @@
    "creature": "mink",
    "id": "river-mink",
    "old": "River Mink",
-   "new": "American Mink",
+   "new": "Mink",
    "status": "renamed"
   },
   {
@@ -2535,7 +2535,7 @@
    "creature": "tarantula",
    "id": "goliath-birdeater",
    "old": "Goliath Birdeater",
-   "new": "Goliath Birdeater",
+   "new": "Birdeater Spider",
    "status": "kept-real",
    "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); its name is the real animal's"
   },
@@ -2659,7 +2659,7 @@
    "creature": "hooded pitohui",
    "id": "hooded-pitohui",
    "old": "Hooded Pitohui",
-   "new": "Hooded Pitohui",
+   "new": "Poison Songbird",
    "status": "kept-real",
    "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); its name is the real animal's"
   },
@@ -2708,7 +2708,7 @@
    "creature": "hornet",
    "id": "cinder-hornet",
    "old": "Cinder Hornet",
-   "new": "European Hornet",
+   "new": "Hornet",
    "status": "renamed"
   },
   {
@@ -2809,7 +2809,7 @@
    "creature": "saiga",
    "id": "saiga",
    "old": "Steppe Saiga",
-   "new": "Steppe Saiga",
+   "new": "Saiga",
    "status": "kept-pending"
   },
   {
@@ -2818,7 +2818,7 @@
    "creature": "great skua",
    "id": "great-skua",
    "old": "Great Skua",
-   "new": "Great Skua",
+   "new": "Skua",
    "status": "kept-real"
   },
   {
@@ -3038,7 +3038,7 @@
    "creature": "desman",
    "id": "pyrenean-desman",
    "old": "Pyrenean Desman",
-   "new": "Pyrenean Desman",
+   "new": "Desman",
    "status": "kept-real"
   },
   {
@@ -3047,7 +3047,7 @@
    "creature": "chough",
    "id": "red-billed-chough",
    "old": "Red-billed Chough",
-   "new": "Red-billed Chough",
+   "new": "Chough",
    "status": "kept-real"
   },
   {
@@ -3114,15 +3114,6 @@
    "status": "renamed"
   },
   {
-   "map": 41,
-   "list": "m23/main",
-   "creature": "snake",
-   "id": "rinkhals-spitter",
-   "old": "Rinkhals Spitter",
-   "new": "Rinkhals",
-   "status": "renamed"
-  },
-  {
    "map": 11,
    "list": "mo/main",
    "creature": "carrion fly",
@@ -3173,7 +3164,7 @@
    "creature": "anaconda",
    "id": "anaconda-coil",
    "old": "Anaconda Coil",
-   "new": "Green Anaconda",
+   "new": "Anaconda",
    "status": "renamed"
   },
   {
@@ -3201,7 +3192,7 @@
    "creature": "okapi",
    "id": "okapi",
    "old": "Stripeleg Okapi",
-   "new": "Stripeleg Okapi",
+   "new": "Okapi",
    "status": "kept-pending",
    "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Okapi)"
   },
@@ -3237,6 +3228,12 @@
    "old": "Snow Leopard",
    "new": "Highland Snow Leopard",
    "kind": "later"
+  },
+  {
+   "id": "rinkhals-spitter",
+   "old": "Rinkhals Spitter",
+   "new": "Collared Cobra",
+   "kind": "later (NAMES2, 2026-12-31: its plain name says cobra)"
   }
  ]
 }

@@ -4130,6 +4130,62 @@
    "updated": "2026-12-31T22:57:36",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "LEADER2",
+   "kind": "package",
+   "branch": "leader2-m",
+   "worktree": "/home/claude/wt-leader2-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T00:10:08",
+   "updated": "2027-01-01T00:10:08",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "OPT20",
+   "kind": "package",
+   "branch": "opt20-m",
+   "worktree": "/home/claude/wt-opt20-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T00:12:03",
+   "updated": "2027-01-01T00:12:03",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "TESTDEBT14",
+   "kind": "package",
+   "branch": "td14-m",
+   "worktree": "/home/claude/wt-td14-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T00:13:52",
+   "updated": "2027-01-01T00:13:52",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "NAMES2",
+   "kind": "package",
+   "branch": "names2-m",
+   "worktree": "/home/claude/wt-names2-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T00:15:40",
+   "updated": "2027-01-01T00:15:40",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

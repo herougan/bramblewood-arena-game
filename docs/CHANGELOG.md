@@ -7,11 +7,32 @@
 - **Code:** arena_app.js, COLLECT1A block. Tests: `collect1a`. Curve: `tools/collect1a_curve.js`. Pictures: `docs/design/collect1a/`.
 - **Proposals, not built:** community art skins (needs a submission form, a review queue and a box drop); themed skill names (needs a per-player name store and a text filter).
 
+## 2026-12-31 Package LEADER2: Auto-play no longer throws its first turn at your leader
+- **Players:** on Auto-play your leader comes out when it is the best play of the turn, not always first. With the Wandering Traveller a deck wins about 9 points more often than before; a strong leader still opens the fight.
+- **Cause:** a turn has one play, and a seat the engine plays for you (Auto-play, the sims' reference player, a PvP ghost) spent it on a payable leader over any better card. Now the leader is one more option of the CPU's planner, with its slot (`bramblewood-engine.js`, LEADER2-1). The enemy's leaders keep their rule, so the road plays as before. The Wandering Traveller keeps its numbers (LEADER2-2).
+- **Numbers:** over 195 fights a held leader goes from 9.0 points lost to 1.6 won; the road read with a leader has 237 of 304 fights in band and 2 beyond 20 (was 181 and 38). The road measure itself is the same game for game (315 fights). PRO marks taken again: the reference ladder wins 27% of PRO fights (was 22%, target 15-30).
+- **Checks:** test `leader2` (fails on the old engine); `fix6` reads the new rule; Tool: `tools/cpu/leader1_2026_12_31.js`.
+
+## 2026-12-31 Package FOLD11: your own card edits are in the game (saved in the live editor 12-27 to 12-31)
+- **Your cards, as you set them:** House Cat 4/5 and Farm Dog 3/8, both Wait 1; Duck Paddler 2/9, Wait 1; Chipmunk 2/7; Honey Bee 1/4, Diurnal, flies from Level 1; Wood Ant draws from Level 0; Field Vole 2/5; Pigeon Peon 2/7 Foraging; Fiddler Crab Swarm without Crab Claws; Song Thrush 1/8 Nursing 2, Inspiring 1; Lucky Hopper 3/4 without Guardian; Springtail heals 3 when it arrives; Millipede draws a card each turn; Pill Bug hardens when hit.
+- **Your lists:** Field Vole and Pigeon Peon on Map 0; Forager Ant, Bee Drone, Springtail, Millipede, Pill Bug, Chipmunk and Wood Ant on Map 1; Sanderling on Map 2.
+- **Moved on** (FOLD11-1): Mole Cricket Megaphone to The Morel Hollow (7-1's reward), Hazel Coppice to Redwood Giants, Collector Urchin (1/10) to Coral Current, Water Vole to Gatorback Swamp. The Millipede is 1-5's reward. Windfall Orchard gets the Hawthorn Shieldbug as its defender. Two puzzles give the Fulmar and the Hedge Weasel.
+- **Fights:** 37 decks of Maps 0-6, 8, 11, 12 and 16 are legal on the new lists; every PRO and BPRO deck of Maps 0-40 is rebuilt; Map 0 shows one new skill a fight (Regeneration, Swarm, Foraging, Cure). 2-1 plays 13 cards (was 20), 3-2 15 (was 11).
+- **Numbers:** road measured on his cards, 400 games a fight: Maps 0-40 266 of 281 in band, 278 within 10, none beyond 20; Maps 0-6 all within 10 of the target but The Grotto Keeper (54.5, target 67.5, so before this package too). By the standing card power measure (400 games) Song Thrush 93, Bee Drone 89 and Pigeon Peon 75 stand far above their bands, Honey Bee 12 and Wood Ant 17 below; his fine tuning, nothing changed.
+- **Checks:** his cards sit on one owner list (`tests/lib/known-out-of-band.js` FOLD11) that the budget, premiere and level checks read; the re-fit never touches them.
 ## 2026-12-31 Package DUNGEONQ1: Play on a shared dungeon searches, then asks about CPU companions (owner C-7)
 - **Player:** Play on a two-player dungeon looks for a partner at once, with a clock and the two seats. After 17 s alone, one question: go with a CPU companion, or keep looking. Signed out, offline or with no server, the question comes straight away. Leave is one tap; a lost connection says so. The result names the party.
 - **Matching:** signed-in searchers meet on an open channel per dungeon, with no new table and no SQL, so two strangers can be matched (friend rooms stay friends-only; DUNGEONQ1-1).
 - Refers to: (a) Deep Rock Galactic / Left 4 Dead style bot seats · (b) visibility of system status (Nielsen).
 - **Code:** arena_app.js, DUNGEONQ1 block. Test: `dungeonq1`. Pictures: `docs/design/materia2/dq-*`.
+
+## 2026-12-31 OPT20: less work inside a round, music laid out in small steps (owner 12-30 23:58)
+- The fight's old button row is parked off the screen in today's layout but was still measured after every round (three layouts, 120-170 ms on a weak phone). Not any more.
+- The music maker lays out a second of notes in 5 ms steps with the page's turn between them; it was one task of 30-110 ms. Same samples (`tests/opt20-2026-12-31.js`).
+- `tests/run.js`: December's opt tests check behaviour, so they take one browser lane, not both.
+## 2026-12-31 NAMES2: plain names for Rare cards and below (owner C-3, 12-30 02:31)
+- 59 cards lose the field guide's first word: Eurasian Jay is Jay, Himalayan Jumping Spider is Jumping Spider, Giant Pacific Octopus is Giant Octopus, Rinkhals is Collared Cobra. Ids, art, numbers and skills stay. All 12 languages.
+- `tools/names2_2026_12_31.py` (table `.ren.txt`, translations `.tr.txt`) can run again after a merge that brings an old name back. Decision NAMES2-1. Refers to: (a) Magic and Hearthstone, commons with one plain noun · (b) Recognition rather than recall (Nielsen).
 
 ## 2026-12-31 Package TESTDEBT12 + FOGEDGE1: what the whole suite found
 - **Players:** the fog over what is ahead on a map ends in banks of cloud, no longer in a straight line across the painting. A language changed in the middle of the game arrives whole (half of a page stood in English for a moment). The sentence that greets a new player on the road says where the maps are today (behind the map's name).

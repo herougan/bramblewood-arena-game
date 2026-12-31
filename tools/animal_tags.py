@@ -353,7 +353,7 @@ NAME_ANIMAL = [
   ('earthworm', 'earthworm'), ('rootworm', 'worm'), ('leech', 'leech'), ('lamprey', 'lamprey'), ('hagfish', 'hagfish'),
   ('slow-worm', 'slow-worm'), ('snail', 'snail'), ('cone snail', 'cone snail'), ('limpet', 'limpet'), ('conch', 'conch'), ('nautilus', 'nautilus'),
   ('cuttlefish', 'cuttlefish'), ('octopus', 'octopus'), ('squid', 'squid'),
-  ('signal crayfish', 'crayfish'), ('ghost crayfish', 'crayfish'), ('lobster', 'lobster'), ('krill', 'krill'), ('crab', 'crab'),
+  ('crayfish', 'crayfish'), ('ghost crayfish', 'crayfish'), ('lobster', 'lobster'), ('krill', 'krill'), ('crab', 'crab'),
   ('clownfish', 'clownfish'), ('parrotfish', 'parrotfish'), ('lionfish', 'lionfish'), ('wrasse', 'wrasse'), ('pufferfish', 'pufferfish'),
   ('mudskipper', 'mudskipper'), ('archerfish', 'archerfish'), ('elephant-nose fish', 'elephantnose fish'), ('ice fish', 'icefish'), ('cave fish', 'cavefish'),
   ('swordfish', 'swordfish'), ('sawfish', 'sawfish'), ('barracuda', 'barracuda'), ('piranha', 'piranha'), ('alligator gar', 'gar'), ('sturgeon', 'sturgeon'),
