@@ -142,7 +142,7 @@ ok(/shellCrackTone\(\)\{ fnoise\(/.test(src) && /dragonGust\(\)\{ fnoise\(/.test
 function dragon(dir, level, reduced){
   const d = dom(), c = ctxFor(d, {level, reduced}); vm.runInContext(LOAD(['fx9CardHost', 'fx9Piece']) + '\n' + fnSrc('FX9_DRAGON_DIRS') + '\n' + fnSrc('FX9_DRAGON_SVG') + '\n' + LOAD(['fx9DragonArrive']), c);
   const bf = new d.El('battlefield', {id:'battlefieldEl', rect:{left:0, top:0, width:800, height:500}}), card = bf.appendChild(new d.El('board-card', {rect:{left:360, top:100, width:80, height:100}})), tile = card.appendChild(new d.El('card-tile', {rect:card.rect}));
-  card.q['.card-tile'] = tile; const others = [0, 1, 2, 3].map(i=> new d.El('card-tile', {rect:{left:100 + i*170, top:300, width:80, height:100}})); bf.q['.board-row > .board-card:not(.empty-slot) .card-tile'] = others.concat([tile]);
+  card.q['.card-tile, .mat-tile'] = card.q['.card-tile'] = tile; /* MATERIA2: a material's tile arrives the same way */ const others = [0, 1, 2, 3].map(i=> new d.El('card-tile', {rect:{left:100 + i*170, top:300, width:80, height:100}})); bf.q['.board-row > .board-card:not(.empty-slot) .card-tile'] = others.concat([tile]);
   c.__card = card; c.__bf = bf; vm.runInContext(`fx9DragonArrive(__card, {host:__bf${dir ? `, dir:'${dir}'` : ''}})`, c); return {d, c, bf, card, tile, others}; }
 { const r = dragon('ltr'), sky = r.bf.children.find(x=> /fx9-sky/.test(x.className)), sh = r.d.anims.find(x=> /fx9-dshadow/.test(x.el.className));
   ok(!!sky && r.d.bodyAdds.length === 0, '#15 the flight is drawn in the board frame');

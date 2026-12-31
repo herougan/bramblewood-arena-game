@@ -63,6 +63,12 @@ const SHOTS = process.env.COLL_SHOTS;
       const line = await pg.evaluate(a=>{ unlockCardForPlayer(a[0], 'adminGrant'); const h = document.createElement('div'); h.innerHTML = rewardsPanelHTML({rewardCardIds: [a[0]]});
         const k = document.createElement('div'); k.innerHTML = rewardsPanelHTML({rewardCardIds: [a[1]]}); return [(h.querySelector('.coll-gain') || {}).textContent, !!k.querySelector('.coll-gain')]; }, [g.rest[0], g.pick[0]]);
       ok(line[0] === '+10 collection' && line[1] === false, 'a new card adds its line, a second copy none: ' + JSON.stringify(line));
+      // 4b. the same line on a pack's summary: the new card counts, the second copy does not
+      await pg.evaluate(a=>{ unlockCardForPlayer(a[0], 'adminGrant'); openPackAnimation({id: 'test', name: 'Test pack', icon: '🎁'}, [{results: [{id: a[0], isNew: true}, {id: a[1], isNew: false}]}], {bundle: true}); }, [g.rest[3], g.pick[0]]);
+      await pg.click('#packOpenOverlay #poSkip', {timeout: 8000}); await pg.waitForSelector('#packOpenOverlay #poDone', {timeout: 8000});
+      const packLine = await pg.evaluate(()=> [...document.querySelectorAll('#packOpenOverlay .coll-gain')].map(x=> x.textContent));
+      ok(packLine.length === 1 && packLine[0] === '+10 collection', 'the pack summary says what its new card adds: ' + JSON.stringify(packLine));
+      await shot(pg, 'pack-summary'); await pg.click('#packOpenOverlay #poDone'); await pg.waitForTimeout(400);
       // 5. the level, once
       const up = ()=> pg.evaluate(()=>{ collCheck(); return [...document.querySelectorAll('.coll-up')].map(x=> x.textContent); });
       ok((await up()).length === 0, 'nothing is told during the tutorial');
