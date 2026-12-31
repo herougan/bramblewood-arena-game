@@ -78,19 +78,23 @@ const PATHS = {
     if(P.signed) await pg.setViewportSize({width: P.w, height: P.w < 700 ? 844 : 768});
     const take = async()=>{ const r = await cdp.send('Profiler.takePreciseCoverage'); for(const s of r.result){ const m = /\/assets\/js\/(app[fl]\d+)\.[0-9a-f]{10}\.js$/.exec(s.url.split('?')[0]); if(!m) continue; for(const f of s.functions) if(f.ranges[0].count > 0){ const n = names[m[1]][f.ranges[0].startOffset]; if(n) ran.add(n); } } };
     await cdp.send('Profiler.enable'); await cdp.send('Profiler.startPreciseCoverage', {callCount: false, detailed: false});
-    const t0 = Date.now(), held = args.includes('--held'), how = held ? {waitUntil: 'domcontentloaded'} : {}, reads = [];
+    const t0 = Date.now(), held = args.includes('--held'), how = held ? {waitUntil: 'domcontentloaded'} : {}, reads = [], texts = [];
     const reload = pg.reload.bind(pg); pg.reload = async()=>{ await take(); return reload(how); };
     if(held){ await pg.route(/assets\/js\/(late-|appl)/, r=>{ if(r.request().resourceType() !== 'script') r.continue(); });
       pg.on('console', m=>{ if(m.text().startsWith('LATE ')) reads.push(m.text().slice(5).replace(/https?:\/\/[^/]+\/(assets\/js\/)?/g, '')); });
-      await cx.addInitScript("let n = 0; setInterval(()=>{ const l = window.__bwLateSync || []; while(n < l.length) console.log('LATE ' + l[n++]); }, 100)"); }
-    pg.fresh = ()=>{ ran.clear(); reads.length = 0; };
+      await cx.addInitScript("let n = 0; setInterval(()=>{ const l = window.__bwLateSync || []; while(n < l.length) console.log('LATE ' + l[n++]); }, 100)");
+      // the first late text reads the whole file, so the others are counted here: every key asked for that the start's table does not hold (OPT15)
+      await cx.addInitScript("document.addEventListener('DOMContentLoaded', ()=>{ const own = new Set(window.__bwFirstTexts), T = window.TX, H = window.txHas, asked = new Set(), ask = k=>{ if(!own.has(k) && !asked.has(k)){ asked.add(k); console.log('TEXT ' + k); } }; window.TX = function(k){ ask(k); return T.apply(this, arguments); }; window.txHas = k=>{ ask(k); return H(k); }; })");
+      await cx.addInitScript("Object.defineProperty(window, 'BW_TEXT', {configurable: true, set(v){ window.__bwFirstTexts = Object.keys(v); Object.defineProperty(window, 'BW_TEXT', {value: v, writable: true, configurable: true}); }})");
+      pg.on('console', m=>{ if(m.text().startsWith('TEXT ')) texts.push(m.text().slice(5)); }); }
+    pg.fresh = ()=>{ ran.clear(); reads.length = 0; texts.length = 0; };
     await pg.goto(st.url, how); await P.go(pg);
     if(!/^part-/.test(name)){ await wait(pg, Math.max(0, 90000 - (Date.now() - t0)));
       // the tab goes to the back, returns, and closes: what those handlers call is start code too
       await ev(pg, "Object.defineProperty(document, 'visibilityState', {value: 'hidden', configurable: true}); Object.defineProperty(document, 'hidden', {value: true, configurable: true}); document.dispatchEvent(new Event('visibilitychange'))"); await wait(pg, 1500);
       await ev(pg, "Object.defineProperty(document, 'visibilityState', {value: 'visible', configurable: true}); Object.defineProperty(document, 'hidden', {value: false, configurable: true}); document.dispatchEvent(new Event('visibilitychange')); dispatchEvent(new Event('online'))"); await wait(pg, 1500);
       await ev(pg, "dispatchEvent(new Event('pagehide')); dispatchEvent(new Event('beforeunload'))"); await wait(pg, 500); }
-    await take(); out[name] = {ran: [...ran, ...reads.map(r=> r.split(" ")[1]).filter(n=> all.has(n))], all: [...all], reads}; console.log(name, held ? 'synchronous reads: ' + reads.length + (reads.length ? ' ' + reads.join(' || ').slice(0, 700) : '') : ran.size + ' functions ran'); await cx.close(); if(S){ S.close(); st.close(); }
+    await take(); out[name] = {ran: [...ran, ...reads.map(r=> r.split(" ")[1]).filter(n=> all.has(n))], all: [...all], reads, texts}; if(texts.length) console.log(name, 'late texts:', texts.length, texts.slice(0, 12).join(' ')); console.log(name, held ? 'synchronous reads: ' + reads.length + (reads.length ? ' ' + reads.join(' || ').slice(0, 700) : '') : ran.size + ' functions ran'); await cx.close(); if(S){ S.close(); st.close(); }
   }));
   await b.close(); site.close(); fs.writeFileSync(opt('--out', '/tmp/bw-app-cov.json'), JSON.stringify(out));
 })().catch(e=>{ console.error(e); process.exit(1); });

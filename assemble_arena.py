@@ -866,9 +866,9 @@ if not INLINE:
     _ftags, _aurls, _afns = pieces.app_tags(_minify(_app_text, "js"), _js_asset, SCRATCH, _others)
     _lurls.update(_aurls); _lfns.update(_afns)
     if out.count("__BW_LATE_BOOT__") != 1: raise SystemExit("OPT5: no place for the late boot")
-    _start = out[:_a] + out[_b:] + "".join(open(SCRATCH + _f, encoding="utf-8").read() for _f in _re.findall(r'src="(assets/js/[^"]+)"', _eng_tags + _ftags))
+    _start = out[:_a] + out[_b:] + open(SCRATCH + "tools/build/late_boot.js", encoding="utf-8").read() + "".join(open(SCRATCH + _f, encoding="utf-8").read() for _f in _re.findall(r'src="(assets/js/[^"]+)"', _eng_tags + _ftags))
     _first, _late_words = pieces.words(_texts, _tables, _start)
-    _lurls["words"] = _js_asset("late-words", _late_words)
+    _lurls["words"] = _js_asset("late-words", _late_words); _lurls["style"] = "__BW_STYLE_URL__"
     _boot = pieces.boot_tag(SCRATCH, _lurls, _lfns, _lobjs)
     _app_tags = "\n".join([_build_tag, pieces.data_tags(_tables, _js_asset), _ftags])
     out = out[:_a] + _app_tags + out[_b + len("\n</script>"):]
@@ -893,7 +893,8 @@ if not INLINE:
         out = out.replace(_whole, pieces.tag(_js_asset(_ln, _lt)))
     if out.count("<head>") != 1: raise SystemExit("OPT1: no <head>")
     out = out.replace("<head>", "<head>\n" + pieces.NOTE, 1)
-    out = pieces.first_screen(out)
+    out, _late_css = pieces.late_styles(pieces.first_screen(out), "".join(open(SCRATCH + _f, encoding="utf-8").read() for _f in _re.findall(r'src="(assets/js/[^"]+)"', out) if os.path.exists(SCRATCH + _f)))
+    out = out.replace("__BW_STYLE_URL__", _js_asset("late-style", _late_css), 1)
 else:
     out = out.replace("__ENGINE_TEXT_URL__", "", 1)
 with open(SCRATCH + "bramblewood-arena.html", "w", encoding="utf-8") as f:
