@@ -1,0 +1,83 @@
+{
+ "mjd:10-B-1": {
+  "code": "9-B-1",
+  "map": "mjd",
+  "key": "10-B-1",
+  "deck": {
+   "blind-cave-fish": 1,
+   "cave-cricket": 4,
+   "orca-vanguard": 3,
+   "fruit-bat-familiar": 4,
+   "pincushion-urchin": 1,
+   "sea-turtle-elder": 1
+  },
+  "why": "pincushion-urchin -4, giant-clam -1, fruit-bat-familiar +2, orca-vanguard +3",
+  "a0": 82.8,
+  "a": 90.8,
+  "target": 88,
+  "lo": 80,
+  "hi": 96,
+  "deck0": {
+   "blind-cave-fish": 1,
+   "cave-cricket": 4,
+   "pincushion-urchin": 5,
+   "giant-clam": 1,
+   "sea-turtle-elder": 1,
+   "fruit-bat-familiar": 2
+  }
+ },
+ "mjd:10-B-2": {
+  "code": "9-B-2",
+  "map": "mjd",
+  "key": "10-B-2",
+  "deck": {
+   "cave-centipede": 4,
+   "cave-pseudoscorpion": 3,
+   "fruit-bat-familiar": 4,
+   "sea-turtle-elder": 2,
+   "giant-clam": 1
+  },
+  "why": "orca-vanguard -1, giant-clam +1",
+  "a0": 80.3,
+  "a": 71.5,
+  "target": 72.6,
+  "lo": 64.6,
+  "hi": 80.6,
+  "deck0": {
+   "cave-centipede": 4,
+   "cave-pseudoscorpion": 3,
+   "orca-vanguard": 1,
+   "fruit-bat-familiar": 4,
+   "sea-turtle-elder": 2
+  }
+ },
+ "mjd:10-B-3": {
+  "code": "9-B-3",
+  "map": "mjd",
+  "key": "10-B-3",
+  "deck": {
+   "cuttlefish-illusionist": 4,
+   "cave-centipede": 4,
+   "dolphin-knight": 1,
+   "cave-cricket": 3,
+   "pincushion-urchin": 2,
+   "electric-ray": 1,
+   "coral-current-eel": 1
+  },
+  "why": "cave-cricket -2, cave-pseudoscorpion -1, blind-cave-fish -1, pincushion-urchin -1, cave-centipede +4, dolphin-knight +1",
+  "a0": 57.8,
+  "a": 57,
+  "target": 57.1,
+  "lo": 49.1,
+  "hi": 65.1,
+  "deck0": {
+   "cave-cricket": 5,
+   "cave-pseudoscorpion": 1,
+   "coral-current-eel": 1,
+   "cuttlefish-illusionist": 4,
+   "blind-cave-fish": 1,
+   "electric-ray": 1,
+   "pincushion-urchin": 3
+  }
+ }
+}

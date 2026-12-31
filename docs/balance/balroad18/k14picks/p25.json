@@ -1,0 +1,29 @@
+{
+ "msr:63-2": {
+  "code": "25-2",
+  "map": "msr",
+  "key": "63-2",
+  "deck": {
+   "coral-reef-shark": 4,
+   "leopard-seal": 3,
+   "coral-current-eel": 3,
+   "electric-ray": 4,
+   "narwhal-lancer": 3,
+   "whale-shark": 3
+  },
+  "why": "sea-turtle-elder -3, narwhal-lancer +3",
+  "a0": 80.3,
+  "a": 80,
+  "target": 78.1,
+  "lo": 70.1,
+  "hi": 86.1,
+  "deck0": {
+   "coral-reef-shark": 4,
+   "leopard-seal": 3,
+   "coral-current-eel": 3,
+   "electric-ray": 4,
+   "whale-shark": 3,
+   "sea-turtle-elder": 3
+  }
+ }
+}

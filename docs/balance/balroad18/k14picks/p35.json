@@ -1,0 +1,30 @@
+{
+ "msf:29-7": {
+  "code": "35-7",
+  "map": "msf",
+  "key": "29-7",
+  "deck": {
+   "margay": 3,
+   "chained-binturong": 3,
+   "cave-swiftlet": 1,
+   "gloom-gibbon": 3,
+   "night-monkey-lookout": 4,
+   "bullet-ant-sentry": 2,
+   "fruit-bat-familiar": 1
+  },
+  "why": "kinkajou-lurker -3, bullet-ant-sentry +2, fruit-bat-familiar +1",
+  "a0": 24.3,
+  "a": 20.3,
+  "target": 23.2,
+  "lo": 15.2,
+  "hi": 31.2,
+  "deck0": {
+   "margay": 3,
+   "gloom-gibbon": 3,
+   "chained-binturong": 3,
+   "kinkajou-lurker": 3,
+   "night-monkey-lookout": 4,
+   "cave-swiftlet": 1
+  }
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "mpc:66-1": {
+  "code": "28-1",
+  "map": "mpc",
+  "key": "66-1",
+  "deck": {
+   "chamois-leaper": 4,
+   "cliff-swallow": 2,
+   "golden-eagle-diver": 1,
+   "himalayan-jumping-spider": 3,
+   "scree-goat": 3,
+   "horned-lizard": 1
+  },
+  "why": "cliff-swallow -1, scree-goat +1",
+  "a0": 87.3,
+  "a": 79,
+  "target": 80,
+  "lo": 72,
+  "hi": 88,
+  "deck0": {
+   "chamois-leaper": 4,
+   "cliff-swallow": 3,
+   "himalayan-jumping-spider": 3,
+   "golden-eagle-diver": 1,
+   "scree-goat": 2,
+   "horned-lizard": 1
+  }
+ },
+ "mpc:66-3": {
+  "code": "28-3",
+  "map": "mpc",
+  "key": "66-3",
+  "deck": {
+   "scree-goat": 4,
+   "apollo-butterfly": 3,
+   "himalayan-jumping-spider": 3,
+   "mud-dauber-wasp": 3,
+   "golden-eagle-diver": 3,
+   "nightshade-moth": 4
+  },
+  "why": "skull-vulture -4, apollo-butterfly +1, mud-dauber-wasp +3",
+  "a0": 67.3,
+  "a": 70.8,
+  "target": 67.3,
+  "lo": 59.3,
+  "hi": 75.3,
+  "deck0": {
+   "scree-goat": 4,
+   "himalayan-jumping-spider": 3,
+   "skull-vulture": 4,
+   "golden-eagle-diver": 3,
+   "apollo-butterfly": 2,
+   "nightshade-moth": 4
+  }
+ },
+ "mpc:66-4": {
+  "code": "28-4",
+  "map": "mpc",
+  "key": "66-4",
+  "deck": {
+   "nightshade-moth": 4,
+   "horned-lizard": 3,
+   "apollo-butterfly": 1,
+   "golden-eagle-diver": 3,
+   "scree-goat": 4,
+   "skull-vulture": 1
+  },
+  "why": "golden-eagle-diver +1, horned-lizard -1, apollo-butterfly -1, skull-vulture -3, scree-goat +4",
+  "a0": 63.8,
+  "a": 63.3,
+  "target": 60.9,
+  "lo": 52.9,
+  "hi": 68.9,
+  "deck0": {
+   "nightshade-moth": 4,
+   "golden-eagle-diver": 2,
+   "horned-lizard": 4,
+   "apollo-butterfly": 2,
+   "skull-vulture": 4
+  }
+ },
+ "mpc:66-6": {
+  "code": "28-6",
+  "map": "mpc",
+  "key": "66-6",
+  "deck": {
+   "golden-eagle-diver": 3,
+   "scree-goat": 4,
+   "apollo-butterfly": 3,
+   "mud-dauber-wasp": 4,
+   "cliff-swallow": 3,
+   "skull-vulture": 1
+  },
+  "why": "himalayan-jumping-spider -3, nightshade-moth -3, scree-goat +2, cliff-swallow +3, skull-vulture +1",
+  "a0": 50.5,
+  "a": 45.5,
+  "target": 48.2,
+  "lo": 40.2,
+  "hi": 56.2,
+  "deck0": {
+   "golden-eagle-diver": 3,
+   "mud-dauber-wasp": 4,
+   "himalayan-jumping-spider": 3,
+   "nightshade-moth": 3,
+   "apollo-butterfly": 3,
+   "scree-goat": 2
+  }
+ },
+ "mpc:66-7": {
+  "code": "28-7",
+  "map": "mpc",
+  "key": "66-7",
+  "deck": {
+   "fumarole-ibex": 3,
+   "scree-goat": 4,
+   "cliff-swallow": 4,
+   "nightshade-moth": 4,
+   "mud-dauber-wasp": 4,
+   "horned-lizard": 1
+  },
+  "why": "scree-goat +1, horned-lizard -2, himalayan-jumping-spider -3, nightshade-moth +4",
+  "a0": 26.5,
+  "a": 34.3,
+  "target": 30.4,
+  "lo": 22.4,
+  "hi": 38.4,
+  "deck0": {
+   "fumarole-ibex": 3,
+   "scree-goat": 3,
+   "cliff-swallow": 4,
+   "mud-dauber-wasp": 4,
+   "horned-lizard": 3,
+   "himalayan-jumping-spider": 3
+  }
+ }
+}

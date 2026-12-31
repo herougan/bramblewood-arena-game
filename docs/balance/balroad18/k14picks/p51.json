@@ -1,0 +1,184 @@
+{
+ "mwg:34-7": {
+  "code": "51-7",
+  "map": "mwg",
+  "key": "34-7",
+  "deck": {
+   "pearl-mussel-anchorer": 4,
+   "termite-mound": 3,
+   "river-mink": 4,
+   "platypus-spur": 4,
+   "signal-crayfish": 4
+  },
+  "why": "muskrat-lodgekeeper -3, whip-spider -3, oilbird -2, snapstick-turtle -3, signal-crayfish +2, platypus-spur +2, pearl-mussel-anchorer +4, termite-mound +3",
+  "a0": 27.5,
+  "a": 32.3,
+  "target": 32.4,
+  "lo": 24.4,
+  "hi": 40.4,
+  "deck0": {
+   "muskrat-lodgekeeper": 3,
+   "river-mink": 4,
+   "whip-spider": 3,
+   "oilbird": 2,
+   "snapstick-turtle": 3,
+   "signal-crayfish": 2,
+   "platypus-spur": 2
+  }
+ },
+ "mwg:34-1": {
+  "code": "51-1",
+  "map": "mwg",
+  "key": "34-1",
+  "deck": {
+   "signal-crayfish": 3,
+   "termite-mound": 2,
+   "snapstick-turtle": 3,
+   "river-mink": 3,
+   "nutria-reedcutter": 1
+  },
+  "why": "signal-crayfish -1, platypus-spur -4, termite-mound +2, river-mink +3",
+  "a0": 93.2,
+  "a": 75.8,
+  "target": 77.4,
+  "lo": 69.4,
+  "hi": 85.4,
+  "deck0": {
+   "signal-crayfish": 4,
+   "snapstick-turtle": 3,
+   "nutria-reedcutter": 1,
+   "platypus-spur": 4
+  }
+ },
+ "mwg:34-2": {
+  "code": "51-2",
+  "map": "mwg",
+  "key": "34-2",
+  "deck": {
+   "platypus-spur": 3,
+   "snapstick-turtle": 4,
+   "oilbird": 4,
+   "signal-crayfish": 4,
+   "nutria-reedcutter": 1
+  },
+  "why": "platypus-spur -1, snapstick-turtle +1",
+  "a0": 85.7,
+  "a": 82.5,
+  "target": 72.4,
+  "lo": 64.4,
+  "hi": 80.4,
+  "deck0": {
+   "signal-crayfish": 4,
+   "platypus-spur": 4,
+   "snapstick-turtle": 3,
+   "oilbird": 4,
+   "nutria-reedcutter": 1
+  }
+ },
+ "mwg:34-3": {
+  "code": "51-3",
+  "map": "mwg",
+  "key": "34-3",
+  "deck": {
+   "fruit-bat": 4,
+   "snapstick-turtle": 4,
+   "termite-mound": 1,
+   "whip-spider": 3,
+   "oilbird": 3,
+   "river-mink": 1
+  },
+  "why": "platypus-spur -4, muskrat-lodgekeeper -1, termite-mound +1, whip-spider +3, river-mink +1",
+  "a0": 86,
+  "a": 65.5,
+  "target": 67.4,
+  "lo": 59.4,
+  "hi": 75.4,
+  "deck0": {
+   "snapstick-turtle": 4,
+   "fruit-bat": 4,
+   "oilbird": 3,
+   "platypus-spur": 4,
+   "muskrat-lodgekeeper": 1
+  }
+ },
+ "mwg:34-4": {
+  "code": "51-4",
+  "map": "mwg",
+  "key": "34-4",
+  "deck": {
+   "fruit-bat": 4,
+   "oilbird": 4,
+   "river-mink": 4,
+   "nutria-reedcutter": 1,
+   "platypus-spur": 2,
+   "signal-crayfish": 2
+  },
+  "why": "fruit-bat -1, whip-spider -1, signal-crayfish -2, muskrat-lodgekeeper -1, platypus-spur +1, oilbird +4",
+  "a0": 81,
+  "a": 59.3,
+  "target": 62.4,
+  "lo": 54.4,
+  "hi": 70.4,
+  "deck0": {
+   "fruit-bat": 5,
+   "whip-spider": 1,
+   "river-mink": 4,
+   "signal-crayfish": 4,
+   "muskrat-lodgekeeper": 1,
+   "nutria-reedcutter": 1,
+   "platypus-spur": 1
+  }
+ },
+ "mwg:34-5": {
+  "code": "51-5",
+  "map": "mwg",
+  "key": "34-5",
+  "deck": {
+   "river-mink": 4,
+   "snapstick-turtle": 4,
+   "pearl-mussel-anchorer": 3,
+   "signal-crayfish": 4,
+   "platypus-spur": 2
+  },
+  "why": "platypus-spur -1, snapstick-turtle +1, oilbird -2, nutria-reedcutter -1, pearl-mussel-anchorer +3",
+  "a0": 65,
+  "a": 57.3,
+  "target": 57.4,
+  "lo": 49.4,
+  "hi": 65.4,
+  "deck0": {
+   "river-mink": 4,
+   "platypus-spur": 3,
+   "signal-crayfish": 4,
+   "snapstick-turtle": 3,
+   "oilbird": 2,
+   "nutria-reedcutter": 1
+  }
+ },
+ "mwg:34-6": {
+  "code": "51-6",
+  "map": "mwg",
+  "key": "34-6",
+  "deck": {
+   "muskrat-lodgekeeper": 4,
+   "river-mink": 4,
+   "nutria-reedcutter": 1,
+   "oilbird": 4,
+   "platypus-spur": 4
+  },
+  "why": "muskrat-lodgekeeper +1, whip-spider -1",
+  "a0": 77,
+  "a": 74.3,
+  "target": 52.4,
+  "lo": 44.4,
+  "hi": 60.4,
+  "deck0": {
+   "muskrat-lodgekeeper": 3,
+   "river-mink": 4,
+   "whip-spider": 1,
+   "oilbird": 4,
+   "platypus-spur": 4,
+   "nutria-reedcutter": 1
+  }
+ }
+}
