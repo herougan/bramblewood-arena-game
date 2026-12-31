@@ -272,7 +272,7 @@ function socketSlotHTML(d){
   const gems = d.socketGem && typeof gemParts === 'function' ? gemParts(d.socketGem) : [];
   return Array.from({length: Math.min(n, 4)}, (_, i)=>{ const k = gems[i] && typeof socketKind === 'function' ? socketKind(gems[i]) : null, base = k ? (k.base || k.id) : '';
     const tip = k ? TX('ui.h1-slot-full', {gem: socketGemName(k.id)}) : TX('ui.h1-slot-empty');
-    return `<div class="h1-slot ${k ? 'is-full mk-' + base : 'is-empty'}"${i ? ` style="top:calc(38% + ${i * 22}px)"` : ''} title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}" role="img">${k ? `<span>${k.icon}</span>` : ''}</div>`; }).join('');
+    return `<div class="h1-slot ${k ? 'is-full mk-' + base : 'is-empty'}"${i ? ` style="top:calc(38% + ${i * 22}px)"` : ''} title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}" role="img">${k ? matIconHTML(k.id, {size: 'sm', tap: false}) : ''}</div>`; }).join('');
 }
 function ui3TintKeys(d){
   try{
@@ -1241,7 +1241,7 @@ function syncUnitLightPools(){
   if(!bf.classList.contains('bf-lantern')){ bf.style.removeProperty('--unit-lights'); return; }
   const r = bf.getBoundingClientRect(); if(!r.width) return;
   const zoom = bf.offsetWidth ? r.width / bf.offsetWidth : 1;
-  const pools = [...bf.querySelectorAll('.board-card .unit-light')].map(sp=>{ const card = sp.closest('.board-card'); const t = card && (card.querySelector('.card-tile') || card); if(!t) return '';
+  const pools = [...bf.querySelectorAll('.board-card .unit-light')].map(sp=>{ const card = sp.closest('.board-card'); const t = card && (card.querySelector('.card-tile, .mat-tile') || card); if(!t) return '';
     const b = t.getBoundingClientRect(); if(!b.width) return '';
     const x = ((b.left + b.width/2) - r.left) / zoom, y = ((b.top + b.height/2) - r.top) / zoom, k = (sp.classList.contains('ul-leader') || sp.classList.contains('ul-foelit')) ? 'leader' : 'aura';
     const rad = Math.round((k === 'leader' ? 0.85 : 2.05) * b.width / zoom), core = k === 'leader' ? 0.62 : 0.36;
@@ -1607,6 +1607,22 @@ function matchLogPanelHTML(){
     ${pane('pvp')}${pane('pve')}</div>`;
 }
 function forgeLevelled(id){ return getCardLevel(id) > cardBaseLevel(forgeBaseDef(id)); }
+function matLootMoment(from, key, count){
+  if(fxLevel() === 'none' || !from || !from.getBoundingClientRect) return;
+  const r = from.getBoundingClientRect(), field = document.getElementById('battlefieldInner'), f = field && field.getBoundingClientRect(); if(!r.width || !f) return;
+  const chip = document.createElement('div'); chip.className = 'mat-loot'; chip.setAttribute('aria-hidden', 'true'); chip.innerHTML = matIconHTML(key, {size: 'lg', tap: false, n: count});
+  chip.style.left = Math.min(innerWidth - 62, f.right - 62) + 'px'; chip.style.top = Math.max(8, f.top + 8) + 'px'; document.body.appendChild(chip);
+  let fly = null; const runs = [], done = ()=>{ removeEventListener('pointerdown', done, true); runs.forEach(a=> a.cancel()); if(fly) fly.remove(); chip.remove(); };
+  addEventListener('pointerdown', done, true);
+  try{ if(SoundKit.lootPop) SoundKit.lootPop(5); }catch(e){}
+  if(reducedMotion() || !chip.animate){ setTimeout(done, 1400); return; }
+  const c = chip.getBoundingClientRect(), x = r.left + r.width/2 - c.width/2, y = r.top + r.height/2 - c.height/2, at = (dx, dy, s)=> `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${s})`;
+  fly = document.createElement('div'); fly.className = 'mat-fly'; fly.setAttribute('aria-hidden', 'true'); fly.innerHTML = matIconHTML(key, {size: 'lg', tap: false}); document.body.appendChild(fly);
+  runs.push(fly.animate([{transform: at(x, y, .4), opacity: 0}, {transform: at(x, y - 54, 1.6), opacity: 1, offset: .3}, {transform: at(x, y - 60, 1.5), opacity: 1, offset: .62}, {transform: at(c.left, c.top, 1), opacity: 1}], {duration: 1050, easing: 'ease-in-out', fill: 'forwards'}));
+  runs.push(chip.animate([{opacity: 0}, {opacity: 0, offset: .5}, {opacity: 1, scale: '1', offset: .72}, {opacity: 1, scale: '1.25', offset: .8}, {opacity: 1, scale: '1', offset: .88}, {opacity: 1}], {duration: 1450, fill: 'both'}));
+  runs[0].onfinish = ()=>{ if(fly) fly.remove(); try{ if(SoundKit.coin) SoundKit.coin(); }catch(e){} };
+  runs[1].onfinish = done;
+}
 function scaleTrailClaimable(){ return scaleTrailComplete() && !scaleTrailRewarded(); }
 function res3ForgeTabShown(k){ return res3ForgeTabOpen(k) || RES3_FORGE_TAB_TEASED.has(k); }
 async function forgeRefine(btn){

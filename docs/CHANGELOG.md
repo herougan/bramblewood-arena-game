@@ -15,6 +15,12 @@
 - **Numbers:** road measured on his cards, 400 games a fight: Maps 0-40 266 of 281 in band, 278 within 10, none beyond 20; Maps 0-6 all within 10 of the target but The Grotto Keeper (54.5, target 67.5, so before this package too). By the standing card power measure (400 games) Song Thrush 93, Bee Drone 89 and Pigeon Peon 75 stand far above their bands, Honey Bee 12 and Wood Ant 17 below; his fine tuning, nothing changed.
 - **Checks:** his cards sit on one owner list (`tests/lib/known-out-of-band.js` FOLD11) that the budget, premiere and level checks read; the re-fit never touches them.
 
+## 2026-12-31 Package MATERIA2: materials are glowing icons, not cards (owner 12-27 item 2)
+- **Players:** a material is its picture on a plate with a still glowing border, its count on it: five families, each its own shape and colour (fire pointed hexagon orange, water circle blue, grove leaf green, earth octagon sand, arcane star violet). The same in the Chest, the Blacksmith and its costs, the Materia bench and sockets, a card's gem, chest slots, results and the raid's ink. A tap says the name and the use.
+- **In a fight:** an Iron Shard drop (1 in 200, unchanged) rises from where the unit fell and flies to a count at the top of the field (about 1.4 s; a tap skips; reduced motion: the count alone; Effects None: nothing).
+- **Card form** is only for a caller that asks (`cardTileHTML(d, {asCard:true})`: a booster or arcade puzzle that hands one out; none does today). Equipment stays a card.
+- **Code:** one drawing, `matIconHTML` (arena_app.js, MATERIA2 block). Tests: `materia2`. Pictures: `docs/design/materia2/`.
+- **Refers to:** (a) Final Fantasy VII's materia · (b) recognition over recall (Nielsen).
 ## 2026-12-31 Package OPT19: the first visit reads two sheets of symbols, not seven
 - **Players:** a new player's first minute loads 171 KB of symbols instead of 587: the first sheet now holds every symbol of the way in (name, sides, first fights, the tips on Home), and later sheets come when one of their symbols shows, never in line with the start. A message no longer lies over the buttons of an open window (the pack opening over the village).
 - **Packed games:** a language is one file again (12 files fewer: itch.io takes 1,000).

@@ -803,3 +803,4 @@ run node tests/opt5b-2026-12-31.js  # 2026-12-31 (package OPT5; playwright, the 
 run node tests/platform1-2026-12-31.js  # 2026-12-31 (package PLATFORM1; playwright): the game packed for portals, phones and desktop: files and limits; a first fight in a sandboxed frame without storage, and offline; card pictures out of packs; the phone's safe copy of the save
 run node tests/opt5c-2026-12-31.js  # 2026-12-31 (package OPT5; playwright, the live CSP): what is read late is read right when something touches it first
 run node tests/opt18-2026-12-31.js  # 2026-12-31 (package OPT18; playwright): the database library comes after a guest's start, with the page for a signed-in device
+run node tests/materia2-2026-12-31.js  # 2026-12-31 (package MATERIA2; playwright): one drawing of a material (icon on its family's plate, count on it, name and use on a tap) in Inventory, Forge, socket, results, chest; the fight drop's moment
