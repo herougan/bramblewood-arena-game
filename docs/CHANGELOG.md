@@ -1,7 +1,8 @@
-## 2026-12-31 Package OPT5 (steps 1-2): the start part first
-- **Players:** the functions no start screen runs (3,700, about 2.8 MB of script) arrive after the first screen. A tap outside the front screen made before they are in is shown pressed and happens when they are.
-- **Numbers:** script read at start 10.15 -> 7.42 MB; first download 3.23 MB (same); one-line fix at most 189 kB (brotli).
-- **Code:** `tools/build/cold.json` (measured by `tools/perf/start_cover.js --merge`), `chunk_app.js` writes `appc*` files, `cold_boot.js` loads them and stands in for them; test `tests/opt5-2026-12-31.js`.
+## 2026-12-31 Package OPT5 (step 1): the start part first
+- **Players:** on a slow phone's first visit the game is usable about 3.6 s sooner (19.0 -> 15.4 s); elsewhere level or a little sooner. The functions no start screen runs (about 2.8 MB of script) arrive later; a tap outside the front screen made before they are in is shown pressed and happens when they are.
+- **Numbers** (medians against batch f19f3d787, paint / button works / usable, seconds): weak phone first 1.5/16.3/19.0 -> 1.6/12.3/15.4, again 0.6/1.7/3.8 -> 0.6/2.5/3.0; good phone first 0.5/4.0/5.7 -> 0.5/3.0/5.7, again 0.4/1.9/3.5 -> 0.4/1.5/2.4; laptop (9 runs) first 0.3/1.6/1.6 -> 0.4/1.2/1.2, again 0.2/0.9/1.0 -> 0.2/0.8/0.8.
+- **Code:** `tools/build/cold.json` (measured by `tools/perf/start_cover.js --merge`), `chunk_app.js` writes `appc*` files, `cold_boot.js` loads them one at a time after the loading screen (all at once on a held tap) and stands in for them; `bramblewood-sw.js` keeps them; test `tests/opt5-2026-12-31.js`.
+
 ## 2026-12-31 Package OPT6: the game starts from the device (owner 12-30 23:58)
 - **Players:** from the second visit on, the game opens from the device: about 1 second without any connection (with its fonts and pictures seen before), and on a line whose first answer takes 9 seconds it no longer waits for it. A new release still shows at the next visit on a normal line; its pieces come behind the player's back, and "Update" always waits for the new version.
 - **How:** `bramblewood-sw.js` (built to `sw.js` with this release's pieces). The page asks the network first, for at most 0.7 s; files whose name changes with their content come from the device. It registers 8 s after the start. The pieces of the release before stay, so a tab left open keeps working after a deploy.
