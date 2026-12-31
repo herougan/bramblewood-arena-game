@@ -3,7 +3,7 @@
 //   node tools/cpu/leader1_2026_12_31.js run --shard K/N [--games 200] [--fights 24] [--leaders wandering-traveller,thistle-baron] [--rules none,now,level] [--seed0 9100] --out <file.json>
 //   node tools/cpu/leader1_2026_12_31.js show <file.json> [...]
 //        [--engine <file>]     another engine file in place of bramblewood-engine.js (its git version before a change, a trial)
-// Rules: none = no leader; now = the leader as the game deals it; level = the leader at the deck's level too.
+// Rules: none = no leader; now = the leader as the game deals it; level = the leader at the deck's level too; wait=1+attack=3 = now, with these numbers on the leader's card (a trial).
 // First run (40 fights, 200 games, patches since removed; docs/balance/leader1/rules-9100.json): Wandering Traveller -7.7 as it was, -8.0 with the planner's slot, +1.4 as one scored option, -2.7 / -6.8 with 3 / 6
 // points on top; Thistle Baron +17.6, +19.1 as an option, +0.4 only when nothing else is playable. The enemy's leaders as that option: -1.4 for you, -22.5 in one fight (left at LEAD-4).
 'use strict';
@@ -20,7 +20,7 @@ if (argv[0] === 'run') {
     const ref = G.referenceDeckFor(m.id, n), d = Object.assign({}, ref.deck); d[leader] = (d[leader] || 0) + 1; const c = G.referenceFightSetup(m.id, n, { deck: d, level: ref.level, noLeader: true, seed0 }), id = Object.keys(c.mine).reverse().find(x => x === leader || x.startsWith(leader + '@')); if (--c.mine[id] <= 0) delete c.mine[id]; c.ref.leader = id; return c; };
   const play = (c) => { let w = 0; const v = []; for (let g = 0; g < GAMES; g++) { const x = G.playReferenceGame(c, g).win ? 1 : 0; w += x; v.push(x); } return { win: Math.round(w / GAMES * 1000) / 10, v: v.join('') }; };
   const rows = [], jobs = []; F.forEach(f => rules.forEach(r => (r === 'none' ? [null] : leaders).forEach(l => jobs.push({ f, r, l })))); const t0 = Date.now();
-  jobs.filter((j, i) => i % N === K).forEach(({ f, r, l }) => { const c = base(f.m, f.n, l, r === 'level'), x = play(c); rows.push(Object.assign({ key: f.n.key, map: G.mapNumberOf(f.m.id), kind: f.n.kind, enemyLeader: (c.setup.reserveLeaders || []).join(), rule: r, leader: l, level: c.ref.level, games: GAMES }, x)); });
+  jobs.filter((j, i) => i % N === K).forEach(({ f, r, l }) => { const c = base(f.m, f.n, l, r === 'level'); if (l && /=/.test(r)) c.defs[c.ref.leader] = Object.assign({}, c.defs[c.ref.leader], Object.fromEntries(r.split('+').map(p => { const [k, v] = p.split('='); return [k, +v]; }))); const x = play(c); rows.push(Object.assign({ key: f.n.key, map: G.mapNumberOf(f.m.id), kind: f.n.kind, enemyLeader: (c.setup.reserveLeaders || []).join(), rule: r, leader: l, level: c.ref.level, games: GAMES }, x)); });
   fs.mkdirSync(path.dirname(path.resolve(arg('out'))), { recursive: true }); fs.writeFileSync(arg('out'), JSON.stringify(rows) + '\n'); console.log(rows.length, 'rows', Math.round((Date.now() - t0) / 1000) + ' s');
 } else {
   const R = [].concat(...argv.slice(1).filter(f => !f.startsWith('--')).map(f => JSON.parse(fs.readFileSync(f, 'utf8')))), none = {}; R.filter(r => r.rule === 'none').forEach(r => { none[r.key] = r; });
