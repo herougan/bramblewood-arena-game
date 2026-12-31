@@ -5,9 +5,9 @@ let bad = 0; const ok = (c, m)=>{ console.log((c ? '  ok ' : '  FAIL ') + m); if
 const OUT = path.join(__dirname, 'out', 'screens', 'packhold1'); fs.mkdirSync(OUT, {recursive: true});
 (async()=>{
   const {chromium} = L.pwLib(); const b = await chromium.launch({args: ['--no-sandbox']}), s = await L.serve();
-  // three sets of two kinds and more in the queue: 2 + 1 + 1 packs; the first set's first pack is on screen
+  // three sets of two kinds and more in the queue: 2 + 1 + 1 packs; the first set's first pack is on screen (2026-12-31: any 20 cards, not only the ones a new player has seen: those are 19 since FOLD11)
   const open = async (w, h)=>{ const pg = await L.open(b, `http://127.0.0.1:${s.address().port}/index.html`, w, h); pg.on('pageerror', e=> ok(false, 'page error ' + String(e).slice(0, 160)));
-    const n = await pg.evaluate(()=>{ const mk = (id, k)=> ({results: getDraftableIds().slice(k, k + 5).map(x=> ({id: x, isNew: false})), leveledId: null}), P = SHOP_PACKS_DEFAULT.slice(0, 3);
+    const n = await pg.evaluate(()=>{ const mk = (id, k)=> ({results: getDraftableIds(true).slice(k, k + 5).map(x=> ({id: x, isNew: false})), leveledId: null}), P = SHOP_PACKS_DEFAULT.slice(0, 3);
       queuePackReveal(P[0], mk(0, 0)); queuePackReveal(P[0], mk(0, 5)); queuePackReveal(P[1], mk(0, 10)); queuePackReveal(P[2], mk(0, 15)); return P.length; });
     ok(n === 3, `${w}: three kinds of packs wait`); await pg.waitForSelector('#poStrip', {timeout: 60000}); await L.sleep(900); return pg; };
   const summary = async pg=>{ await pg.keyboard.press('Escape'); await pg.waitForSelector('#poFoot #poDone', {timeout: 20000}); await L.sleep(400); };
