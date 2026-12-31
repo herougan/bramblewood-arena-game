@@ -4284,6 +4284,20 @@
    "updated": "2027-01-01T03:14:29",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "VILLAGE2C",
+   "kind": "package",
+   "branch": "v2s3-m",
+   "worktree": "/home/claude/wt-v2s3-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T03:16:36",
+   "updated": "2027-01-01T03:16:36",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

@@ -14,6 +14,14 @@ A script played a new player's whole way on the built page (name, side, both les
 - Refers to: (a) Yu-Gi-Oh!'s art storylines, Legends of Runeterra's card stories · (b) recognition over recall, and curiosity from a visible gap (dark places).
 - **Code:** arena_app.js, JOURNEY1 block. No card's numbers, skills, art or deck changed. Test: `journey1`. Design: `docs/design/journey1-2027-01-01.md`; redraw prompts: `docs/art/journey1-prompts.md`. Pictures: `docs/design/journey1/`.
 
+## 2027-01-01 Package VILLAGE2, step 3: the Notice Board is one board (owner 12-30 17:42)
+- **Players:** tap the Notice Board and you are at the notices, with **Claim** on every finished one, green and first. It took a list in between; claiming is two taps from the village again. A finished favour from the road opens on its own tab.
+- **At its foot hang the signs** to the Trail Mix Trek (your tier), the Dungeons (your keys), the raid (its Health left) and Murgle Mayhem. They stay in view while the notices scroll, in the order they open, so none ever moves; one with a reward for you carries the lantern and says Claim.
+- **The lantern goes out with the last claim,** while the Board is still open.
+- **On a phone** a finished weekly notice comes before the day's open ones; the Board's times and swaps are now translated.
+- **The More sheet is gone from the village.** The old List keeps it.
+- **Refers to:** (a) Hearthstone Mercenaries' village (one place, one job) · (b) Fitts's law, recognition over recall, visibility of system status (Nielsen). Read first: `docs/knowledge/village-hub.md`.
+- **Code:** `noticeDoors`, `noticeDoorsHTML`, `openQuestsModal`, `villageLit` in `arena_app.js`; `villageNotice` is gone. Decision VILLAGE2-5. Test: `tests/village2-2026-12-31.js`. Pictures: `docs/design/village2/board.webp`, `dark.webp`.
 ## 2026-12-31 Package VILLAGE2, step 2: the village answers (owner 12-30 17:42)
 - **Players:** a place you won is yours to open. Tap "Open the Market": the ropes fall, the stall goes up in three knocks, its sign swings, the path reaches the door, and its keeper says a first line where the Fight bar was, with one answer that goes in. A keeper you just met on the road does not say hello twice: the house goes up at home, then you go in.
 - **A new age** plays when you come home, once each, four in the whole game: dusk falls, the paths are laid anew, lamps and flowers rise from the far end of the road, every house hops, and a banner names it ("The Estate. The land is yours."), with falling leaves. A place that grew springs up in its new shape.

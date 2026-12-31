@@ -16815,6 +16815,15 @@ body.vl-on[data-tab="home"] #atmoTint{display:none;} :is(.vl-dawn, .vl-dusk) .vl
 html[data-fx="none"] :is(.vl-world *, .vl-lan){animation:none !important;} html[data-fx="none"] :is(.vl-puff, .vl-gull, .vl-glint, .vl-fly, .vl-beam, .vl-blink){display:none;}
 /* How the village grows */
 .vl-ages{list-style:none; margin:0; padding:0;} .vl-ages li{display:grid; grid-template-columns:44px 1fr auto; gap:12px; align-items:center; min-height:60px; padding:6px 4px; border-top:1px solid var(--surface-border);} .vl-ages li > span:first-child{font-size:26px; text-align:center;} .vl-ages b{display:block; font:800 17px/1.2 'Baloo 2', system-ui, sans-serif;} .vl-ages small, .vl-ages em{font-size:13px; font-style:normal; color:var(--ink-muted);} .vl-ages .is-now b{color:var(--accent-strong);} .vl-ages .is-next b{color:var(--ink-muted);}
+/* 2027-01-01 (step 3): the ways the Notice Board leads, as signs at its foot: they stay in view and in the thumb's reach while the notices scroll */
+.vl-doors{--vl-lo:#c98f2b; position:sticky; bottom:-20px; z-index:3; display:flex; gap:8px; margin:12px -14px -20px; padding:12px 14px 14px; background:linear-gradient(180deg, rgba(66,44,23,0), #46301a 12px);}
+.vl-door{position:relative; flex:1 1 0; min-width:0; max-width:300px; min-height:56px; display:flex; align-items:center; gap:10px; margin:0; padding:6px 12px; border:2px solid #2e1d0e; border-radius:8px; background:linear-gradient(180deg, #8a6238, #6b4826); color:#fff6e4; box-shadow:0 3px 0 #2e1d0e; text-align:left; cursor:pointer; touch-action:manipulation;}
+.vl-door:active{transform:translateY(2px); box-shadow:0 1px 0 #2e1d0e;} .vl-door:focus-visible{outline:3px solid #ffd98a; outline-offset:2px;} @media (hover:hover){ .vl-door:hover{filter:brightness(1.1);} }
+.vl-door > span{min-width:0;} .vl-door b{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; hyphens:auto; font:800 15px/1.2 'Baloo 2', system-ui, sans-serif;} .vl-door small{display:block; font:700 13px/1.3 'Nunito', system-ui, sans-serif; color:#f3dfb6;} .vl-door small.is-lit{color:#ffd98a; font-weight:900;}
+.vl-door-art{flex:none; display:grid; place-items:center; width:38px; height:38px; font-size:26px; line-height:1;} .vl-door-art .area-sprite{width:38px; height:38px; object-fit:contain; image-rendering:pixelated;}
+.vl-door .vl-lan{position:absolute; right:-4px; top:-10px; margin:0;}
+@media (max-width:560px){ .vl-doors.is-many{display:grid; grid-template-columns:1fr 1fr; gap:7px;} .is-many .vl-door{min-height:46px; gap:7px; padding:3px 8px;} .is-many .vl-door:last-child:nth-child(odd){grid-column:1 / -1; max-width:none;} .is-many .vl-door-art{width:28px; font-size:22px;} .is-many .area-sprite{width:28px; height:28px;} .is-many .vl-door b{font-size:14px; line-height:1.15; -webkit-line-clamp:3;} .is-many .vl-door small{font-size:12.5px; line-height:1.2;} .qn-modal .qn-head h2{font-size:22px !important;} } /* two by two: four in a row cut the German and Tamil names */
+@media (max-width:899px){ .qn-cork:has(.qn-weekly .is-ready):not(:has(.qn-daily .is-ready)) > .qn-weekly{order:-1;} } /* one column: what can be claimed comes first */
 /* VILLAGE2:END */
 /* the sheet: bottom on a phone (85% high at most), a 380 px right panel from 900 px */
 .bw-sheet-ov{align-items:flex-end; padding:0; z-index:1300;}
@@ -17300,7 +17309,7 @@ body.conquest-full .conquest-layout::after{content:''; position:absolute; left:0
 body.conquest-full .conquest-main > .map-layout-bar{position:relative; top:auto; left:auto; right:auto; max-width:none; flex:0 0 auto; margin:0 0 8px; flex-wrap:wrap; opacity:1 !important; pointer-events:auto;}
 /* 2026-12-17 (package MAPUI1): a notice that can be cleared (finished, waiting to be claimed) sorts first, is greener than the rest, and shakes a little on arrival and about every 8 s (noticesClearableFirst) */
 .qn-note.is-clearable, .er-writ.is-clearable{background-image:linear-gradient(0deg, color-mix(in srgb, var(--clear) 34%, transparent), color-mix(in srgb, var(--clear) 34%, transparent)); box-shadow:0 0 0 3px var(--clear), 0 0 22px color-mix(in srgb, var(--clear) 70%, transparent), 0 6px 12px rgba(30,60,0,.35);}
-.qn-note.is-clearable .qn-claimhint, .er-writ.is-clearable .er-claimhint{color:var(--clear-ink);}
+.qn-note.is-clearable .qn-claimhint, .er-writ.is-clearable .er-claimhint{padding:5px 14px; border-radius:999px; background:var(--clear-ink); color:#fff; box-shadow:0 2px 0 rgba(20,50,10,.6);} /* 2027-01-01 (VILLAGE2): the whole notice is the button (EE1); now its Claim looks like one */
 @keyframes qnClearShake{0%,100%{translate:0 0;} 15%{translate:-4px 0;} 35%{translate:4px 0;} 55%{translate:-3px 0;} 75%{translate:2px 0;}}
 .is-clearable.is-shaking{animation:qnClearShake .55s ease-in-out 1;}
 @media (prefers-reduced-motion:reduce){ .is-clearable.is-shaking{animation:none;} }

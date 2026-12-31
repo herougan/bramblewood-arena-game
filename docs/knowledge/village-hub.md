@@ -37,5 +37,13 @@
 - A landmark must be the tallest thing around it, or it reads as a toy: the lighthouse got more stripes (same pixels), the statue a smaller plinth.
 - Paths are drawn from the road to each open door, not painted on the plate: a painted path would lead to a house that is not there yet.
 
+## The notice board (searched 2027-01-01; eight searches gave titles and links only, no text: what a title says itself is used, the rest is to read)
+- Players of Star Wars: Galaxy of Heroes ask, in two threads of their own, for one button that claims all daily objectives. https://forums.ea.com/discussions/swgoh-general-discussion-en/feature-request-claim-all-button-for-objectives-please/5007187 · https://forums.ea.com/discussions/swgoh-general-discussion-en/add-claim-all-button-for-daily-objectives/13366482
+- Mercenaries keeps its tasks in one building of the village, the Campfire. https://hearthstone.wiki.gg/wiki/Mercenaries/Campfire
+- To read: Stardew Valley's Help Wanted and Special Orders boards https://stardewvalleywiki.com/Help_Wanted · https://stardewvalleywiki.com/Special_Orders · red dots that nobody sees any more https://www.braze.com/resources/articles/beware-red-dot-badging
+
+**From our own pages (looked at, 2027-01-01):** the Board opened two different windows, a list or the cork board, depending on its lantern. A finished favour lit the lantern but opened the wrong tab. The list put Claim one tap further than it was before the village.
+**What it means for us:** one place, one window: the Board always opens the cork board, on the tab that has something. Ways that lead elsewhere are signs at its foot, always in view, in the order they open. No "Claim all" for now: a day has five notices, the first two or three are green at the top, and each claim is its own small moment; ask again if telemetry shows people leaving claims.
+
 ## To read (found by search 2026-12-30, titles only, the text did not load: not findings yet)
 - Do towns that hide closed places keep new players better? https://developer.apple.com/app-store/onboarding-for-games/ · https://create.roblox.com/docs/en-us/production/game-design/onboarding · https://80.lv/articles/how-to-solve-player-drop-off-in-modern-mobile-game-design

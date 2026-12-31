@@ -716,6 +716,14 @@ function grantSkirmishKitItem(energy, rng){
 }
 function medalTier(counter, value){ const m = STAT_MEDALS.find(x=> x.counter===counter); let t = -1; if(m) m.steps.forEach((s,i)=>{ if(value>=s) t = i; }); return t; }
 function claimableErrandCount(){ try{ return loadErrands().active.filter(x=> errandProgress(x) >= x.goal).length; }catch(_){ return 0; } }
+function noticeDoors(){
+  const out = [], add = (k, art, name, sub, lit, go)=> out.push({k, art, name, sub, lit, go}), on = f=>{ try{ f(); }catch(e){} };
+  on(()=>{ if(res4TrailOpen()) add('trek', '🚐', TX('ui.res4-trail-name'), res4TrailTier(res4TrailState().pts) + '/' + TRAIL_TIERS, res4TrailClaimable() > 0, ()=> switchTab('trail')); });
+  on(()=>{ const keys = dailyDungeonsOpen(); if(keys || dungeonsTabOpen()) add('dungeons', areaSpriteHTML('dungeon', '🗝️'), 'Dungeons', keys ? '🗝️ ' + dungeonTicketsLeft() : '', false, ()=> keys || tabOpen('raid') ? openDungeonsFromKey() : homeGo('play', 'dungeons')); });
+  on(()=>{ const d = tabOpen('raid') && featureUnlocked('raid') && liveRaidDefs()[0]; if(!d) return; const st = currentRaidStateFor(d); add('raid', areaSpriteHTML('raid', '🐲'), raidTabLabel(), st.total ? '❤️ ' + Math.max(0, Math.min(100, Math.round(100 * st.remaining / st.total))) + '%' : '', liveRaidDefs().some(x=> raidClaimsFor(x).length), ()=> homeGo('play', 'raid')); });
+  on(()=>{ const p = homePlaces().find(x=> x.k === 'murgle'); if(p) add('murgle', p.ico, p.label, '', false, p.go); });
+  return out;
+}
 function loadPvpStdDecks(){ try{ return JSON.parse(localStorage.getItem(PVP_STD_DECKS_KEY)||'[]') || []; }catch(e){ return []; } }
 function loadResumeSnapshot(){
   try{ const snap = JSON.parse(localStorage.getItem(RESUME_KEY)||'null'); if(!snap || !snap.players || !RESUMABLE_MODES.has(snap.mode)) return null;

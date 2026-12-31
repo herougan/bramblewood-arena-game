@@ -5970,6 +5970,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.dq-signedout": "Sign in to find players.",
   "ui.dq-noserver": "No online play here.",
   "ui.dq-party": "Party: {names}",
+  "ui.nb-next": "next notice in {t}",
+  "ui.nb-new": "new notices in {t}",
   "ui.col-level": "Collection level {n}",
   "ui.col-next": "{n} to level {m}",
   "ui.col-gain": "+{n} collection",
