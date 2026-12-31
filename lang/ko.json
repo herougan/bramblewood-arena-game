@@ -7587,5 +7587,17 @@
  "The connection was lost.": "연결이 끊어졌습니다.",
  "Sign in to find players.": "플레이어를 찾으려면 로그인하세요.",
  "No online play here.": "여기에서는 온라인 플레이를 할 수 없습니다.",
- "Party: {names}": "파티: {names}"
+ "Party: {names}": "파티: {names}",
+ "Collection level {n}": "컬렉션 레벨 {n}",
+ "{n} to level {m}": "레벨 {m}까지 {n}",
+ "10 a card · 1 a card level · 5 a gem · 2 a chromatic look": "카드 10 · 레벨 1 · 보석 5 · 크로마 2",
+ "+{n} collection": "컬렉션 +{n}",
+ "Chromatic look": "크로마 외형",
+ "Chromatic look: on": "크로마 외형: 켜짐",
+ "Chromatic look: off": "크로마 외형: 꺼짐",
+ "free ({n} left)": "무료 ({n}회 남음)",
+ "Tap again to unlock": "한 번 더 눌러 해제",
+ "Not enough Magic Dust.": "마법 가루가 부족합니다.",
+ "The Wandering Traveller wears its chromatic look": "떠돌이 여행자가 크로마 외형을 입었어요",
+ "Free chromatic looks to choose: {n}": "고를 수 있는 무료 크로마 외형: {n}"
 }

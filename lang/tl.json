@@ -7585,5 +7585,17 @@
  "The connection was lost.": "Nawala ang koneksyon.",
  "Sign in to find players.": "Mag-sign in para makahanap ng manlalaro.",
  "No online play here.": "Walang online na laro rito.",
- "Party: {names}": "Grupo: {names}"
+ "Party: {names}": "Grupo: {names}",
+ "Collection level {n}": "Antas ng koleksyon {n}",
+ "{n} to level {m}": "{n} pa para sa antas {m}",
+ "10 a card · 1 a card level · 5 a gem · 2 a chromatic look": "10 bawat card · 1 bawat antas · 5 bawat hiyas · 2 bawat chromatic na anyo",
+ "+{n} collection": "+{n} koleksyon",
+ "Chromatic look": "Chromatic na anyo",
+ "Chromatic look: on": "Chromatic na anyo: bukas",
+ "Chromatic look: off": "Chromatic na anyo: sarado",
+ "free ({n} left)": "libre ({n} pa)",
+ "Tap again to unlock": "I-tap ulit para mabuksan",
+ "Not enough Magic Dust.": "Kulang ang Magic Dust.",
+ "The Wandering Traveller wears its chromatic look": "Suot na ng Wandering Traveller ang chromatic na anyo",
+ "Free chromatic looks to choose: {n}": "Libreng chromatic na anyo na mapipili: {n}"
 }
