@@ -24,7 +24,7 @@ const T = rd('arena_template.html'), A = rd('arena_app.js'), E = rd('bramblewood
   ok(/const leg = gsap\.to\(prog,/.test(f) && /await leg;/.test(f) && !/await sleep\(dur\*1000\)/.test(f), 'the next leg starts when this leg\'s tween ends, not after a wall-clock sleep'); }
 { const i = E.indexOf('.fxe-tod.tod-night i{'), line = E.slice(i, E.indexOf('\n', i));
   ok(i > 0 && /animation:fxeStar/.test(line) && !/mix-blend-mode/.test(line), 'the night stars twinkle by opacity with no blend mode of their own'); }
-{ const i = E.indexOf('function ambLoop('), amb = E.slice(i, E.indexOf('\n}', i)), k = A.indexOf('const frame = t=>{\n    if(document.body.dataset.atmo !== id) return;'), atmo = A.slice(k, A.indexOf('\n  };', k));
+{ const i = E.indexOf('function ambLoop('), amb = E.slice(i, E.indexOf('\n}', i)), k = A.indexOf('const frame = t=>{\n    if(document.body.dataset.atmo !== id || cv._run !== run) return;'), atmo = A.slice(k, A.indexOf('\n  };', k));
   ok(i > 0 && k > 0, 'found the two always-on frame loops');
   const reads = /getBoundingClientRect|offsetWidth|offsetHeight|clientWidth|clientHeight|getComputedStyle|scrollTop|scrollHeight/;
   ok(!reads.test(amb) && !reads.test(atmo), 'neither frame loop (ambience, atmosphere) reads layout'); }

@@ -8,6 +8,17 @@
 - **Refers to:** (a) Hearthstone Mercenaries' village, Darkest Dungeon's hamlet · (b) Peak-end rule, visibility of system status (Nielsen).
 - **Code:** `arena_app.js` block VILLAGE2 (what stands, what is lit, the shell), `bramblewood-village.js` (the scene, late group `village`), `tools/art/village_pack.py` (kit and layout to two sheets and the numbers; `--check`). Test: `tests/village2-2026-12-31.js`; states to look at: `docs/design/village2/shoot.js`.
 
+## 2026-12-31 Package OPT18: a guest's first screen no longer waits for the database library
+- **Players:** the first download is another 52 KB smaller (1.38 MB). Signed-in players notice nothing: the library still comes with their page. A guest gets it a moment after the first screen; a tap on the sign-in button waits for it.
+- **Code:** `cloudLib` in arena_app.js, the `lib-cloud` line in assemble_arena.py (written into the page only when the device holds a sign-in). Test: `tests/opt18-2026-12-31.js`.
+## 2026-12-31 Package OPT15: texts, styles and languages that no first screen needs come after it
+- **Players:** the first download is 0.29 MB smaller (compressed): 3,497 of 5,901 texts, every card's flavour line and 8,100 of 13,000 style rules now follow the loading screen, in under a second on 4G. In another language the first half of the language pack (190 KB instead of 400) is enough for the first screens; the rest follows. Asked for a late text early, the game reads it there and then: nothing is ever shown wrong or in the wrong style.
+- **Code:** `pieces.words`, `pieces.late_styles`, `pieces.packs` (tools/build/pieces.py) decide by what the start's files name; `late-words`, `late-style`, `late-style2` are read first of the late files (late_boot.js); `txHas`, `bwWordsApply`, `loadRest` in the game. A class a start screen needs must be written whole in the code or built from a written beginning (`'rarity-' + x`). Check on every start with the late files never arriving: `tools/perf/app_cover.js --held` now lists late texts and late style rules a start would have needed: none. Test: `tests/opt15-2026-12-31.js`.
+- **Refers to:** (a) Poki's guide: play within seconds (from memory) · (b) web.dev, critical CSS and code splitting (from memory).
+## 2026-12-31 Package DECKFIT1: a deck over a copy limit fits itself
+- **Players:** when a card in your saved deck became rarer (19 cards did today) or a copy is gone, you no longer have to hunt for it before the next fight: the spare copies come out, your strongest cards for the same or less Lumber go in, and one line names both. If you own nothing that fits, you get the warning as before.
+- **Code:** `deckRefit` in `deckSizeOkOrWarn` (clampDeckToLimits, swapStrength). Test: `tests/deckfit1-2026-12-31.js`.
+- **Refers to:** (a) Hearthstone, a deck with a rotated card offers its replacement (from memory) · (b) Error recovery (Nielsen 9).
 ## 2026-12-31 Package OPT14: the card table is built once
 - **Players:** a tap on a tab and the opening of a fight no longer build the whole card table again (5-10 ms here, 20-40 on a phone 4x slower; up to seven times in the session's first fight). The first download is 18 KB smaller: a depth picture nothing has read since 10-12 is out.
 - **Code:** `baseCardDefs` keeps the big layer (every card at the player's level) until the signature, a live edit or a save changes it; `invalidateCardDefs(true)` renews only a fight's own cards on top. `cheat2FightStart` asks for the table once. Test: `tests/opt14-2026-12-31.js`.

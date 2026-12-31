@@ -790,7 +790,9 @@ run node tests/packhold1-2026-12-30.js   # 2026-12-30 (package PACKHOLD1; playwr
 run node tests/lag4-2026-12-31.js   # 2026-12-31 (package LAG4): no rule on the style attribute, the hand's variables on its row, nothing asks for frames forever, emoji offsets from the table
 run node tests/lag6-2026-12-31.js   # 2026-12-31 (package LAG6): what a page change must not do; the packs' cards in one walk
 run node tests/opt9-2026-12-31.js   # 2026-12-31 (package OPT9): the effect files come after the first screen, with the game's patches; a fight without them
+run node tests/opt15-2026-12-31.js   # 2026-12-31 (package OPT15): most texts, the cards' words, half of the styles and of a language pack come after the start; asked for early they are right
 run node tests/opt14-2026-12-31.js   # 2026-12-31 (package OPT14): the card table stays until a level, an edit or the hero changes it; opening a fight and walking the tabs build none
+run node tests/deckfit1-2026-12-31.js   # 2026-12-31 (package DECKFIT1): a deck over a copy limit fits itself when a fight is asked for, and says what changed
 run node tests/soundw1-2026-12-31.js   # 2026-12-31 (package SOUNDW1): sounds are worked out in a worker: same samples, quick first call, heard, stopped ones stay silent, no worker allowed
 run node tests/editmap1-2026-12-31.js   # 2026-12-31 (package EDITMAP1; playwright): Swarm (skill), every Type in the editor's lists, the skill lists by map (tick box, New / Suggested carry / Carried / Not suggested), the map window's red border
 run node tests/opt6-2026-12-31.js   # 2026-12-31 (package OPT6; playwright, HTTPS): the service worker: second visit from the device, offline, a slow line, a new release, the Update button, an old tab's pieces, the off switch
@@ -798,3 +800,4 @@ run node tests/opt5a-2026-12-31.js  # 2026-12-31 (package OPT5; playwright): the
 run node tests/opt5b-2026-12-31.js  # 2026-12-31 (package OPT5; playwright, the live CSP): the front screen buttons answer before the game is there
 run node tests/platform1-2026-12-31.js  # 2026-12-31 (package PLATFORM1; playwright): the game packed for portals, phones and desktop: files and limits; a first fight in a sandboxed frame without storage, and offline; card pictures out of packs; the phone's safe copy of the save
 run node tests/opt5c-2026-12-31.js  # 2026-12-31 (package OPT5; playwright, the live CSP): what is read late is read right when something touches it first
+run node tests/opt18-2026-12-31.js  # 2026-12-31 (package OPT18; playwright): the database library comes after a guest's start, with the page for a signed-in device

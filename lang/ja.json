@@ -7536,6 +7536,7 @@
  "You play as a guest. Your progress stays on this device.": "ゲストとしてプレイ中です。進行状況はこの端末に残ります。",
  "Online play is not part of this version.": "このバージョンにオンラインプレイはありません。",
  "That email and password do not match. Signed up with Google? Add a password on our website first (Profile).": "メールアドレスとパスワードが一致しません。Google で登録した場合は、先に公式サイトのプロフィールでパスワードを追加してください。",
+ "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}.": "デッキに枚数の上限を超えたカードがあったので、直しました。外したカード：{out}。入れたカード：{in}。",
  "Notice Board": "掲示板",
  "Library": "図書館",
  "Open the {place}": "{place}を開く",

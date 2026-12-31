@@ -5936,14 +5936,17 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.vl-grows": "How the village grows",
   "ui.vl-grows-sub": "Each step comes from a fight you win.",
   "ui.vl-after": "After Map {n}",
-  "ui.vl-menu-list": "List"
+  "ui.vl-menu-list": "List",
+  "toast.df1-refit": "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
+// 2026-12-31 (package OPT15): the built page starts with the texts a start names; the others come with the late files ("words", tools/build/pieces.py words). Asked for one before that, it is read there and then.
+function has(key){ const own = ()=> Object.prototype.hasOwnProperty.call(TEXT, key); if(!own() && root && root.bwLate && !root.__bwLateIn.words) root.bwLate('words', key); return own(); }
 function TX(key, vars){
-  const en = Object.prototype.hasOwnProperty.call(TEXT, key) ? TEXT[key] : null;
+  const en = has(key) ? TEXT[key] : null;
   if(en == null){ try{ console.warn('[Bramblewood] missing text key:', key); }catch(e){} return key; }
   return fill(en, vars);
 }
-if(root){ root.BW_TEXT = TEXT; root.TX = TX; }
+if(root){ root.BW_TEXT = TEXT; root.TX = TX; root.txHas = has; }
 if(typeof module !== 'undefined' && module.exports) module.exports = {TEXT, TX};
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));

@@ -10,7 +10,7 @@ named by their content:
   assets/js/appf<nn>.<hash>.js    the app's top-level functions, a file per hash of the name (tools/build/chunk_app.js): one changed function, one file
   assets/js/app.<hash>.js         every other top-level statement of the app, in order
 The page's test text (what it was as two inline blocks) is put back by tests/lib/built-page.js from these plus tests/lib/built-order.json."""
-import json, os, re, subprocess
+import json, os, re, subprocess, tempfile
 
 # the engine block's parts, in order: assemble_arena.py marks where each begins with /*BW-PART:<name>*/
 MARK = "/*BW-PART:%s*/"
@@ -83,36 +83,90 @@ def lift(app):
     return app, page
 
 def late(parts, js_asset, root):
-    """2026-12-31 (OPT5 B2): takes the late units out of the engine block's parts (in place) and returns the page's script that knows their files."""
+    """2026-12-31 (OPT5 B2): takes the late units out of the engine block's parts (in place). Returns ({part: url}, {part: [function names]}, {object: part})."""
     env = dict(os.environ); env.setdefault("NODE_PATH", "/opt/npm-tools/node_modules")
     r = subprocess.run(["node", root + "tools/build/late.js"], input=json.dumps(parts).encode("utf-8"), capture_output=True, env=env)
     if r.returncode != 0:
         raise SystemExit("late failed:\n" + r.stderr.decode("utf-8", "replace")[:2000])
     d = json.loads(r.stdout.decode("utf-8"))
-    urls = {}
+    urls, fns = {}, {}
     for name, p in d["parts"].items():
         parts[name] = p["base"]
         urls[name] = js_asset("late-" + name, p["late"])
+    for fn, part in d["fns"].items():
+        fns.setdefault(part, []).append(fn)
+    return urls, fns, d["objs"]
+
+WORDS_KEYS = ("flavor", "uuid", "barks")  # of a card: shown on its page, the editor's, a leader's line in a fight; none of them is in the card-data hash
+
+def words(texts, tables, start):
+    """2026-12-31 (package OPT15): splits the text table and the cards' words. start = the text of every file the start reads; a text it names, or
+    makes up from a piece it names ('ui.fk-' + key), stays. Returns (the start's table, the late file). Asked for a late one, TX reads the file itself."""
+    named = set(re.findall(r"""['"`]([a-z][A-Za-z0-9_]*\.[A-Za-z0-9_.\-]+)['"`]""", start))
+    made = tuple(p for p in set(re.findall(r"""['"`]([a-z][A-Za-z0-9_]*\.[A-Za-z0-9_.\-]*[.\-])(?:['"`]|\$\{)""", start)) if any(k.startswith(p) for k in texts) and not re.fullmatch(r"[a-z]+\.", p))  # a bare "ui." says nothing: TX reads the file if such a one is asked for early
+    first = {k: v for k, v in texts.items() if k in named or k.startswith(made)}
+    if not 300 < len(first) < len(texts) / 2:
+        raise SystemExit("words: %d of %d texts at the start" % (len(first), len(texts)))
+    cards = json.loads(tables["cards"]["CARD_DEFS_BASELINE"]); out = {k: {} for k in WORDS_KEYS}
+    for c in cards.values():
+        for k in WORDS_KEYS:
+            if k in c: out[k][c["id"]] = c.pop(k)
+    js = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
+    tables["cards"]["CARD_DEFS_BASELINE"] = js(cards)
+    rest = {k: v for k, v in texts.items() if k not in first}
+    return js(first), "Object.assign(BW_TEXT,JSON.parse(%s));\nwindow.__BW_WORDS=JSON.parse(%s);\nif(typeof bwWordsApply==='function')bwWordsApply();\n__bwLateIn.words=1;\n" % (_js_string(js(rest)), _js_string(js(out)))
+
+def packs(packs, start, asset):
+    """2026-12-31 (package OPT15): each language pack in two files. First: the rows whose English stands in the start's files or texts (every three words
+    of it in a row; a text search of 13,000 rows takes 35 s). Then the rest, read after the late files (loadRest in bramblewood-i18n.js)."""
+    word = re.compile(r"\w+"); w = word.findall(start.replace("\\n", " "))
+    seen = {1: set(w), 2: set(zip(w, w[1:])), 3: set(zip(w, w[1:], w[2:]))}
+    def first(k):
+        q = word.findall(k)
+        return all(t in seen[3] for t in zip(q, q[1:], q[2:])) if len(q) > 2 else tuple(q) in seen[2] if len(q) == 2 else not q or q[0] in seen[1]
+    urls = {"first": {}, "rest": {}}; is_first = {}
+    for code, pack in packs.items():
+        for k in pack:
+            if k not in is_first: is_first[k] = first(k)
+        for part, js in (("first", "(window.BW_LANG_PACKS=window.BW_LANG_PACKS||{})[%s]=%s;\n"), ("rest", "Object.assign(window.BW_LANG_PACKS[%s],%s);\n")):
+            rows = {k: v for k, v in pack.items() if is_first[k] == (part == "first")}
+            urls[part][code] = asset("lang/%s.js" % code if part == "first" else "lang/%s.rest.js" % code, js % (json.dumps(code), json.dumps(rows, ensure_ascii=False, separators=(",", ":"))))
+    return urls
+
+def boot_tag(root, urls, fns, objs):
+    """The page's script that knows the late files, in the order they are read."""
+    order = [k for k in ("words", "style", "style2", "applc", "flip", "engine", "appl00", "core", "fx", "screens", "appl01", "appl02", "appl03") if k in urls]
+    assert len(order) == len(urls), urls
     boot = open(root + "tools/build/late_boot.js", encoding="utf-8").read()
     boot = "\n".join(x for x in boot.split("\n") if not x.lstrip().startswith("//"))
-    return "<script id=\"bwLateBoot\">%s__bwLate(%s,%s,%s);</script>" % (boot, json.dumps(urls), json.dumps(d["fns"]), json.dumps(d["objs"]))
+    return "<script id=\"bwLateBoot\">%s__bwLate(%s,%s,%s);</script>" % (boot, json.dumps({k: urls[k] for k in order}), json.dumps({k: " ".join(v) for k, v in fns.items()}, separators=(",", ":")), json.dumps(objs))
 
-def app_tags(app_min, js_asset, root):
-    """The minified app script cut into function files and the rest; the order goes to tests/lib/built-order.json."""
+def app_tags(app_min, js_asset, root, others, page=""):
+    """The minified app script cut into function files and the rest; the order goes to tests/lib/built-order.json.
+    Returns (tags, {late part: url}, {late part: [names]})."""
     env = dict(os.environ); env.setdefault("NODE_PATH", "/opt/npm-tools/node_modules")
-    r = subprocess.run(["node", root + "tools/build/chunk_app.js"], input=app_min.encode("utf-8"), capture_output=True, env=env)
+    with tempfile.TemporaryDirectory() as td:
+        with open(td + "/others.json", "w", encoding="utf-8") as f:
+            json.dump(others, f)
+        with open(td + "/page.html", "w", encoding="utf-8") as f:
+            f.write(page)
+        r = subprocess.run(["node", root + "tools/build/chunk_app.js", root + "tools/build/app_late.json", td + "/others.json", td + "/page.html"], input=app_min.encode("utf-8"), capture_output=True, env=env)
     if r.returncode != 0:
         raise SystemExit("chunk_app failed:\n" + r.stderr.decode("utf-8", "replace")[:2000])
     d = json.loads(r.stdout.decode("utf-8"))
-    tags, names = [], []
+    tags, names, urls = [], [], {}
     for name, text in d["files"]:
-        url = js_asset(name, GUARD + text if name == "app" else text)
+        url = js_asset(name, GUARD + text if name == "app" else text + "\n__bwLateIn.%s=1;\n" % name if name in d["late"] else text)  # a late file says it is in
         names.append(name)
-        tags.append(tag(url, "bwAppBlock" if name == "app" else ""))
+        if name in d["late"]:
+            urls[name] = url
+        else:
+            tags.append(tag(url, "bwAppBlock" if name == "app" else ""))
     with open(root + "tests/lib/built-order.json", "w", encoding="utf-8") as f:
         f.write('{"files":%s,"order":[\n' % json.dumps(names))
         f.write(",\n".join(json.dumps(x) for x in d["order"]) + "\n]}\n")
-    return "\n".join(tags)
+    tags.append("<script>window.__bwLateAfter&&__bwLateAfter()</script>")  # over file:// the late constants come behind the app they are made from
+    return "\n".join(tags), urls, {k: v for k, v in d["late"].items() if v}
 
 def _rules(css):
     """Top-level rules of a comment-free stylesheet (braces and strings respected)."""
@@ -205,6 +259,50 @@ def first_screen(out):
     page = out[:big.start()] + "<style data-first>" + crit + "</style>\n" + out[big.end():loader_end]
     return (page + "\n<style>" + art.group(0) + "</style>\n" + front_html
             + "\n<style>" + big_css + "</style><script>document.head.appendChild(document.currentScript.previousElementSibling)</script>" + rest)
+
+
+def late_styles(out, start):
+    """2026-12-31 (package OPT15): a rule whose selector needs a class or an id that no start file writes styles nothing before the late files run.
+    It leaves the page for a late file, which puts every rule back where it stood (same order, same cascade): the big sheet's is "style", the others' "style2"
+    (two short stops, not one of 230 ms on a slow phone). start = the start files' text. Returns (page, {part: file}).
+    A name counts as written when a start file holds it whole, or a piece it is built from ('rarity-' + x, `${x}-row`)."""
+    page = re.sub(r"<style[^>]*>.*?</style>", "", out, flags=re.S) + start
+    names = set(re.findall(r"[A-Za-z_][\w-]*", page)) | set(re.findall(r"-[A-Za-z_][\w-]*", page))
+    heads = tuple(set(re.findall(r"""([A-Za-z_][\w-]*-)(?=["'`]\s*\+|\$\{)""", page)))
+    tails = tuple(set(re.findall(r"\}(-[A-Za-z][\w-]*)", page)) | set(re.findall(r"""\+\s*["'`](-[A-Za-z][\w-]*)""", page)))
+    there = lambda n: n in names or n.startswith(heads) or n.endswith(tails)
+    def gone(rule):
+        head, brace, body = rule.strip().partition("{")
+        if not brace:
+            return False
+        head = head.strip()
+        if head.startswith(("@media", "@supports", "@container")):
+            inner = [r for r in _rules(body.rstrip()[:-1]) if r.strip()]
+            return bool(inner) and all(gone(r) for r in inner)
+        if head.startswith("@"):
+            return False
+        return all(any(not there(n) for n in re.findall(r"[.#](-?[A-Za-z_][\w-]*)", re.sub(r"\[[^\]]*\]|:(?:not|is|where|has)\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)", "", s))) for s in _split_top(head))
+    sheets, n = {"style": [], "style2": []}, 0
+    def one(m):
+        nonlocal n
+        if "data-first" in m.group(1) or len(m.group(2)) < 4000 or "--splash-art" in m.group(2)[:40]:
+            return m.group(0)
+        keep, moved, at = [], [], 0
+        for r in _rules(m.group(2)):
+            if gone(r):
+                if moved and moved[-1][0] == at: moved[-1][1] += r
+                else: moved.append([at, r])
+            else:
+                keep.append(r); at += len(r.encode("utf-16-le")) // 2  # offsets as the page counts them
+        part = "style2" if sheets["style"] or len(m.group(2)) < 600000 else "style"
+        n += sum(len(x[1]) for x in moved); sheets[part].append(moved)
+        return "<style%s data-late=\"%s\">%s</style>" % (m.group(1), part, "".join(keep))
+    out = re.sub(r"<style([^>]*)>(.*?)</style>", one, out, flags=re.S)
+    if not 400000 < n < 1400000:
+        raise SystemExit("late_styles: %d characters left the page" % n)
+    return out, {part: """(function(S){document.querySelectorAll('style[data-late=%s]').forEach(function(el,i){var t=el.textContent,o='',a=0;S[i].forEach(function(p){o+=t.slice(a,p[0])+p[1];a=p[0];});el.textContent=o+t.slice(a);el.removeAttribute('data-late');});})(JSON.parse(%s));
+__bwLateIn.%s=1;
+""" % (part, _js_string(json.dumps(v, ensure_ascii=False, separators=(",", ":"))), part) for part, v in sheets.items()}
 
 
 _VAR_URL = re.compile(r"--[\w-]+\s*:[^;{}]*url\(\s*[\"']?(?!data:)")

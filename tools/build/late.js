@@ -6,7 +6,7 @@
 'use strict';
 function load(){ for(const p of ['acorn', __dirname + '/../node_modules/acorn', '/opt/npm-tools/node_modules/acorn']){ try{ return require(p); }catch(e){} } throw new Error('acorn not found'); }
 // Home reads BramblewoodRaid (its chips, a signed-in player's points) and the front screen's card fan ProcFX.decorateOld, so both stay (measured: no start path may read a late file).
-const LATE = {engine: {fns: ['makeSimEngine']}, core: {objs: ['BramblewoodTrench', 'BramblewoodAutobattle']}, fx: {objs: ['SkillFX']}};
+const LATE = {engine: {fns: ['makeSimEngine']}, core: {objs: ['BramblewoodTrench', 'BramblewoodAutobattle']}, fx: {objs: ['SkillFX']}, screens: {objs: ['BramblewoodWorld', 'SkillCosts']}}; // screens: OPT17
 const src = JSON.parse(require('fs').readFileSync(0, 'utf8')), out = {}, fns = {}, objs = {};
 for(const [part, want] of Object.entries(LATE)){
   const s = src[part], seen = new Set(); let base = '', decl = '', mods = '', at = 0;

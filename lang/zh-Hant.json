@@ -7536,6 +7536,7 @@
  "You play as a guest. Your progress stays on this device.": "你正以訪客身分遊玩。進度保存在此裝置上。",
  "Online play is not part of this version.": "此版本不含線上遊玩。",
  "That email and password do not match. Signed up with Google? Add a password on our website first (Profile).": "電子郵件與密碼不符。用 Google 註冊的？請先在我們的網站上新增密碼（個人資料）。",
+ "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}.": "你的牌組裡有一張卡超出了張數上限，現已調整好。移出：{out}。加入：{in}。",
  "Notice Board": "公告欄",
  "Library": "圖書館",
  "Open the {place}": "開放{place}",

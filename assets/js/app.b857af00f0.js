@@ -157,12 +157,6 @@ const ICON_ART = {
 };;
 const EMOJI_NUDGE = {'🐢':[0, -0.15], '💠':[0, -0.05], '🌊':[0, -0.05]};;
 let icoSeg = null;;
-const IB_SVG = {
-  search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>',
-  sort: '<path d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"/>',
-  filters: '<path d="M3 5h18l-7 8v6l-4-2v-4z"/>',
-  more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'
-};;
 let filterSheetCur = null;;
 var EMOJI_ATLAS = __BW_J.EMOJI_ATLAS;;
 var EMOJI_STYLE_KEY = 'bramblewood_emoji_style';;
@@ -339,7 +333,6 @@ const BLOOM2_CONDS = Object.keys(BLOOM_COND_NAMES).concat(['kill', 'poisonkill',
 const TRANSFORM_PRESETS_APP = {lycanthropy: 'fullmoon', gilded: 'rich', championed: 'duel', veteran: 'rounds3', matured: 'rounds'};;
 const TRANSFORM_GAIN_APP = {gilded: {attack: 5, health: 10}, championed: {attack: 3, health: 3}, veteran: {attack: 2, health: 4}, matured: {attack: 2, health: 4}};;
 const TRANSFORM_UNIT_COND_KEYS = ['rich', 'duel', 'rounds3', 'rage', 'rounds'];;
-const TRANSFORM_ICON = {lycanthropy: '🐺', gilded: '🪙', championed: '🏆', veteran: '⭐', enraged: '💢', matured: '🌾'};;
 const RITUAL_CONDS = [{k:'perished', ico:'☠'}, {k:'drawn', ico:'🂠'}, {k:'castleDamage', ico:'🏰'}];;
 const PASSIVE_DEFS = [
   {key:'poison', category:'passive', label:TX('ui.eng33-venomous-name'), kind:'number', min:0, desc:v=> TX('ui.eng33-venomous', {n: v})},
@@ -683,7 +676,6 @@ const PASSIVE_DEFS = [
 ];;
 const GI_HUNTER_VS = ['weak', 'poison', 'bleed', 'wet', 'exposed', 'weaker', 'wounded', 'frozen'];;
 const GI_HUNTER_TX = {weaker: n=> TX('ui.sk-hunter-weaker', {n}), wounded: n=> TX('ui.sk-executioner', {n}), frozen: n=> TX('ui.sk3-shatter', {n}), weak: n=> TX('ui.sk-hunter-weak', {n, a: 2, h: 4}), poison: n=> TX('ui.sk-hunter-poison', {n}), bleed: n=> TX('ui.sk-hunter-bleed', {n}), wet: n=> TX('ui.sk-hunter-wet', {n}), exposed: n=> TX('ui.sk-hunter-exposed', {n})};;
-const GI_HUNTER_WORD = {weaker: ()=> TX('ui.hunter-vs-weaker'), wounded: ()=> TX('ui.hunter-vs-wounded'), frozen: ()=> TX('ui.hunter-vs-frozen'), weak: ()=> TX('ui.hunter-vs-weak'), poison: ()=> TX('ui.hunter-vs-poison'), bleed: ()=> TX('ui.hunter-vs-bleed'), wet: ()=> TX('ui.hunter-vs-wet'), exposed: ()=> TX('ui.hunter-vs-exposed')};;
 const SK3_N = {banner:1, herald:2, shieldwall:1, broodkeeper:1, corpsefeeder:1, harbinger:1, warcry:1, amplifier:1, stench:1, silence:2, stymie:2, exhaust:2, petrify:1, ampCap:2, harbingerCap:3};;
 const SK3_ROUNDS_TX = {silence:[()=> TX('ui.sk3-silence-1'), n=> TX('ui.sk3-silence', {n})], stymie:[()=> TX('ui.sk3-stymie-1'), n=> TX('ui.sk3-stymie', {n})],
   petrify:[()=> TX('ui.sk3-petrify-1'), n=> TX('ui.sk3-petrify', {n})]};;
@@ -943,7 +935,6 @@ const EN6_BRAMBLE_ACTS = ['arrow', 'missile', 'damage'];;
 Object.keys(EN6_BRAMBLE_APP).forEach(k=>{ const b = EN6_BRAMBLE_APP[k], pd = PASSIVE_DEFS.find(p=> p.key === b.base);
   PASSIVE_DEFS.push({key:k, category:'evergreen', label:TX('ui.skn-' + b.tx), kind:'boolean', desc:()=> TX('ui.sk-shot-bramble', {skill: pd ? pd.label : b.base}), codexNote:TX('ui.sk-shot-bramble-codex')}); });;
 const EN7_TIP_APP = {arrowPoison:{base:'arrow', st:'poison', tx:'arrow-poison'}, arrowBleed:{base:'arrow', st:'bleed', tx:'arrow-bleed'}};;
-const EN7_TIP_ACTS = ['arrow', 'missile', 'damage'];;
 Object.keys(EN7_TIP_APP).forEach(k=>{ const b = EN7_TIP_APP[k], pd = PASSIVE_DEFS.find(p=> p.key === b.base);
   PASSIVE_DEFS.push({key:k, category:'evergreen', label:TX('ui.skn-' + b.tx), kind:'boolean', desc:()=> TX('ui.sk-shot-' + b.st, {skill: pd ? pd.label : b.base}), codexNote:TX('ui.sk-shot-tip-codex')}); });;
 Object.assign(SKILL_ICON, {arrowPoison:'🤢', arrowBleed:'🩸'});;
@@ -1328,11 +1319,6 @@ const CUSTOM_SPEECH_TRIGGERS = [
   {key:'idle', label:'Idle'},
 ];;
 const CUSTOM_SPEECH_SLOTS = 3;;
-const CUSTOM_SPEECH_CHANCE = 1/3;;
-const TAG_SUGGESTIONS = [
-  'Insect','Mammal','Bird','Reptile','Amphibian','Fish','Arachnid','Crustacean','Mollusk','Mythical','Undead',
-  'Deep Sea','Forest','Mountain','Desert','Arctic','Plains','Swamp','Cave','Sky','Ruins','River',
-];;
 const BW_DATA_URLS = __BW_URLS.data;;
 const BW_DATA_LOADED = {}, BW_DATA_PENDING = {};;
 const ARCHETYPE_ICON = {"River":"🏞️","Otter":"🦦","Flora":"🌳","Ocean":"🌊","Cetacean":"🐬","Bee":"🐝","Desert":"🏜️","Frost":"❄️","Insect":"🐜","Owl":"🦉","Oddity":"❓","Village":"🏘️","Leader":"👑","Changeling":"🎭","Shadow":"🌑","Materia":"💠","Equipment":"⚒️","Spell":"✨","Ants":"🐜","Dog":"🐕","Cat":"🐈","Ape":"🦍","Arachnid":"🕷️","Worm":"🪱","Elemental":"🔥","Fish":"🐟","Porcupine":"🦔","Reptile":"🦎","Raccoon":"🦝","Badger":"🦡","Raven":"🐦‍⬛","Wolf":"🐺","Boar":"🐗","Turtle":"🐢","Chipmunk":"🐿️","Eagle":"🦅","Cephalopod":"🐙","Bear":"🐻","Deer":"🦌","Fox":"🦊","Beaver":"🦫","Snake":"🐍","Bat":"🦇","Mouse":"🐭","Horse":"🐴","Frog":"🐸","Rabbit":"🐇","Sloth":"🦥","Duck":"🦆","Shrine":"🙏","Forgotten":"🕯️","Imp":"😈","Devil":"👹","Rainforest":"🌴","Savanna":"🌾","Tundra":"🦣","Coral Reef":"🪸","Mountain":"⛰️","Swamp":"🐊","Cave":"🦇","Volcanic":"🌋","Taiga":"🌲","Coastal":"🌊","Mangrove":"🌱","Structure":"🏗️","King":"👑","Hummingbird":"🐦","Irradiated":"☢️","Dragon":"🐉","Leviathan":"🐋","Dragon-Turtle":"🐢","Fiend":"👺"};;
@@ -1386,7 +1372,6 @@ const ROAD_NEVER = ['ancient', 'divine', 'void', 'daemonic'];;
 const SIDE_RARITY_INTRO = {me:'epic', mx:'heroic'};;
 const ROAD_MAIN_FROM = {epic:22, heroic:25};;
 const ROAD_EPIC_HEROIC_FROM = ROAD_MAIN_FROM.epic;;
-const BAL2_FIRST_RARE_MAP = 5;;
 const SPLASH_EFFECT_DEFS = [
   {key:'none', label:'None'},
   {key:'foil', label:'✨ Foil', gradient:['#f72585','#4cc9f0']},
@@ -1447,20 +1432,6 @@ const SPECIES_PHYLUM = (TAXO && TAXO.SPECIES_PHYLUM) || {
   Bird:'Bird', Insect:'Arthropod', Arachnid:'Arthropod', Crustacean:'Arthropod', Reptile:'Scaled', Dragon:'Scaled', Amphibian:'Scaled',
   Fish:'Fish', Cephalopod:'Cephalopod', Cnidaria:'Cnidaria', Echinoderm:'Echinoderm', Mollusc:'Crawler', Annelid:'Crawler', Myriapod:'Arthropod', Elemental:'Elemental'};;
 const speciesPhylum = x=> TAXO ? TAXO.phylumOf(x) : (SPECIES_PHYLUM[x] || x);;
-const SKILL_COUNTERS = {
-  changeling: ['keenEye'],
-  flying: ['reach', 'boomerang'],
-  armor: ['pierce', 'perforate', 'poison', 'puncture'],
-  shell: ['pierce', 'perforate'],
-  evasive: ['sweep', 'fork', 'fencing', 'keenSense'  ],
-  stealth: ['guardian'],
-  swarm: ['sweep', 'fork', 'defiance'],
-  poison: ['cure'],
-  bleed: ['regen', 'bloom', 'nursing'  ],
-  guardian: ['stealth'],
-  undead: ['exileAns'],
-};;
-const SKILL_COUNTER_EXTRA = {exileAns: '🌫 Exile'};;
 const STATUS_KEYWORDS = [
   {k:'poison', re:/\b(venom(?:ed|s)?|envenom(?:ed|s)?|poison(?:ed|s)?)\b/gi  , name:'Poison', c:'#3fa535', text:TX('ui.st-poison'), codex:TX('ui.stx-poison')}  ,
   {k:'bleed', re:/\b(bleed(?:ing|s)?|bled)\b/gi, name:'Bleed', c:'#d0344a', text:TX('ui.st-bleed')}  ,
@@ -1510,19 +1481,14 @@ const KEYWORD_RESOURCES = [
 const SKILL_ELEMENT = {fireBolt:'fire', acidBolt:'acid', poisonBolt:'poison', iceBolt:'ice', shockBolt:'shock', waterBolt:'water', spitfire:'fire',
   blast:'ice', fireBlast:'fire', waterBlast:'water', poisonBlast:'poison', shockBlast:'shock', fireArrow:'fire', iceArrow:'ice', poisonArrow:'poison',
   iceDart:'ice', poisonDart:'poison', fireDart:'fire'};;
-const DMG_ELEMENT = {heat:'fire', cold:'ice', shock:'shock', water:'water', poison:'poison', acid:'acid', magic:'magic'};;
 const elMark = (el, html)=> el ? `<b class="kw el el-${el}">${html}</b>` : html;;
-const skillNameHTML = (key, name)=> elMark(SKILL_ELEMENT[key], escapeHtml(name));;
 let _kwReg = null;;
 const kwLang = ()=>{ try{ return window.BramblewoodI18n.current(); }catch(e){ return 'en'; } };;
-const KW_RES_TIP = {Lumber:'ui.up1-gloss-lumber', Stone:'ui.up1-gloss-res', Metal:'ui.up1-gloss-res', Grace:'ui.up1-gloss-res', Prayer:'ui.up1-gloss-res', Darkness:'ui.up1-gloss-res', Echoes:'ui.up1-gloss-res', 'Elemental Energy':'ui.up1-gloss-res', Uranium:'ui.up1-gloss-res'};;
-const _kwG = new Map();;
 let kwPopEl = null, kwPopFor = null;;
 if(typeof document !== 'undefined'){
   document.addEventListener('mouseover', e=>{ const w = e.target && e.target.closest ? e.target.closest('b.kw[data-kw]') : null; if(w){ if(w !== kwPopFor) kwPopShow(w); } else if(kwPopFor) kwPopHide(); });
   document.addEventListener('scroll', ()=>{ if(kwPopFor) kwPopHide(); }, true);
 };
-const LEGENDARY_GOLD = '#c99a22';;
 const SKILL_TEXT = {
   poison: v=> TX('ui.eng33-venomous', {n: v})  , decay: v=> `Its hits add ${v} Decay.`, bleed: v=> TX('ui.eng34-bleed', {n: v})  , corrode: v=> TX('ui.cards1-corrode', {n: v})  ,
   armor: v=> `Takes ${v} less damage from every hit.`,
@@ -1696,7 +1662,6 @@ Object.assign(SKILL_TEXT, {
   psychic: v=> `Its hits also deal ${numOr(v, 1)} psychic damage, through Armor, Shield, Shell and Ghost. Elementals and Plants are immune.`,
   smokeBomb: v=> TX('ui.sk-smoke-bomb'),
 });;
-const SKILL_DEFS_ONLY_LINES = ['freeze', 'sleep', 'paralyze', 'blind', 'tipsy', 'confuse', 'shock', 'stagger', 'chained', 'undead'  , 'thanatosis'  ];;
 Object.assign(SKILL_TEXT, {
   converge: v=> `When it becomes Ready, ${v === 'ally' ? 'your units close' : v === 'both' ? 'the units on both sides close' : "the enemy's units close"} their gaps toward the centre.`,
   defiance: (v, n)=> `+${n||1} Attack for every enemy unit that is ${Array.isArray(v) && v.length ? v.join(' or ') : 'of its chosen type'}.`,
@@ -1917,14 +1882,10 @@ try{ window.addEventListener('load', ()=> setTimeout(()=> (window.requestIdleCal
 const SKILL_REVEAL_PARTS = Object.assign({swimmer:['swimmerGrant']}, Object.fromEntries(Object.entries(SKILL_REVEAL_MAP).map(([k, r])=> [k, (r.parts || []).slice()])));;
 const TUT12_SHOWN = new Set([]);;
 const SKILL_REVEAL_KEY = 'bramblewood_skill_revealed_v1';;
-const SKILL_Q_TIP = "Something about this card you'll learn soon.";;
 let skillRevealMemo = null;;
-const SKILL_NEW_SKIP = new Set(['crepuscular', 'nocturnal']);;
 const skillValOn = v=> v != null && v !== false && v !== 0 && v !== '';;
 let skillMetMemo = null;;
 let plainDefMemo = null;;
-const BT3_TRIGGER_KEY = /^(triggers|on(Death|Attacked|Spawn|Ready)\w*)$/;;
-const bt3Foe = d=> d && Object.assign({}, d, {_foe: true});;
 const SKILL_ORDER_SETS = [
   ['tide', 'supremeTide', 'swimmer', 'flying', 'diurnal', 'nocturnal', 'crepuscular', 'fullMoon', 'moonborn', 'rainrunner', 'sunshy', 'nightblind', 'transform', 'frostbite', 'hibernate', 'season', 'heat', 'frost', 'rain', 'storm', 'fog', 'salt', 'drought', 'dry', 'shade', 'shadow', 'canopyCover'],
   ['pounce', 'skyfall', 'gash', 'bulwark', 'trap', 'offspring', 'twin', 'sprout', 'brood', 'tornado', 'avalanche', 'tsunami', 'earthquake', 'poisonGas', 'absoluteZero', 'rainmaker', 'fieldBreaker', 'warcry', 'castDarkness', 'lightning', 'penance', 'bloodTithe', 'stench', 'revive', 'fortification', 'disarm', 'pickpocket', 'dismantle', 'fastForward', 'mimic', 'lumberFeast', 'moonpull', 'shield', 'injured', 'explode', 'delivery', 'deliveryEvery', 'tribeDelivery', 'dynamite', 'vanguard'],
@@ -2020,12 +1981,9 @@ var PACKSET_KEY = 'bw_packset1_v1', packsetOff = false;;
 var packsetState = (()=>{ try{ const o = JSON.parse(localStorage.getItem(PACKSET_KEY) || 'null'); return o && typeof o === 'object' ? o : {}; }catch(e){ return {}; } })();;
 var RW3_KEY = 'bw_reward3_v1';;
 var rw3State = (()=>{ try{ const o = JSON.parse(localStorage.getItem(RW3_KEY) || 'null'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; }catch(e){ return {}; } })();;
-const CREATURE_RANK_TEXT = {1:'first of the great beasts', 2:'second only to Dragons', 3:'third, after Dragons, Leviathans and Dragon-Turtles'};;
 try{ window.addEventListener('resize', ()=>{ try{ u3FitMapStrip(); }catch(e){} }, {passive:true}); }catch(e){};
 var MP_EXTRA_LISTS = {mtut12: {map: 'mtut', label: 'T-1 / T-2', rest: 'T-3 to T-5'}};;
 const TUT_SIDE_GATE = {'T-2':1, 'T-3':8, 'T-4':18};;
-const BASE_GAME_MAPS = 21;;
-const CODEX_TIER_THEMES = ['The Wildwood', 'The Far Reaches', 'The Old Powers', 'The Edge of the Map'];;
 let codexSeparate = codexSeparateStored();;
 const HOF_MECH_FIELDS = ['rarity','cost','wait','attack','health','effects','dmgType','resist','graceCost','prayerReq','devilryCost','stoneCost','exileCost','mechanicLine','archetypes','tags','faction','basic','token','level'];;
 const BASELINE_ONLY_FIELDS = ['creatureRank'];;
@@ -3436,7 +3394,6 @@ LIVE_STATUS_ROWS.push(['silenced', 'silenced', TX('ui.stn3-silenced'), ()=> TX('
   ['exhaust', 'exhausted', TX('ui.stn3-exhausted'), ()=> TX('ui.st3-exhausted'), true], ['grounded', 'grounded', TX('ui.stn3-grounded'), ()=> TX('ui.st3-grounded'), false],
   ['stench', 'stench', TX('ui.skn-stench'), ()=> TX('ui.st3-stench'), true]);;
 ['silenced', 'stymied', 'grounded'].forEach(k=> LIVE_STATUS_ROUNDS.add(k));;
-const ENG28_ONE_SHOT = new Set(['onReadyDamage', 'rocket', 'fireball', 'meteor', 'chilli', 'converge', 'stockpile', 'delivery', 'missile', 'render', 'pearl']);;
 (function initPopover(){
   const pop = document.getElementById('cardPop');
   const HOVER_POP_DELAY_MS = 1000;
@@ -3603,10 +3560,6 @@ const NE_FILTER_KEYS = ['archetype', 'animal', 'phylum', 'rarity', 'series', 'me
 let neKeepFiltersOnce = false;;
 if(typeof window !== 'undefined') window.addEventListener('pageshow', ()=>{ try{ resetTextFilters(document); }catch(e){} });;
 let codexFilter = Object.assign({q:'', archetype:'', mechLine:'', sort:'advance', dir:'desc', showTest:false}, (()=>{ const o = uiSticky('codex'); delete o.showTest; return o; })());;
-const ANIMAL_GROUPS = __BW_J.ANIMAL_GROUPS;;
-const ANIMAL_SUBTYPE_ICON = {ghost:'👻', spirit:'✨', elemental:'🔥', undead:'💀', construct:'🗿', structure:'🏗️', fiend:'😈', conjured:'🌀', plant:'🌿', fungus:'🍄',
-  mythic:'🐉', changeling:'🎭', were:'🌕', mutant:'🧬', glitch:'▦'};;
-const animalCap = s=> String(s || '').replace(/^\w/, c=> c.toUpperCase());;
 const SUBFACTIONS = {
   'thieves-guild': {icon: '🦝', name: ()=> TX('ui.subfac-thieves-guild'), blurb: ()=> TX('ui.subfac-thieves-guild-blurb')},
   'kindlers': {icon: '🔥', name: ()=> TX('ui.subfac-kindlers'), blurb: ()=> TX('ui.subfac-kindlers-blurb')},
@@ -3678,24 +3631,12 @@ var FxAutoLower = (function(){
     state: ()=> ({running: !!raf, done, frames, avg: frames ? sum / frames : 0}),
   };
 })();;
-const ANIMAL_TYPE_ARCHETYPES = ['Cetacean','Insect','Arachnid','Reptile','Cephalopod','Ape','Fish'];;
-const GEO_TYPE_ARCHETYPES = ['River','Ocean','Desert','Frost','Rainforest','Savanna','Tundra','Coral Reef','Mountain','Swamp','Volcanic','Taiga','Coastal','Mangrove','Cave'];;
 const MECH_LINE_LABEL = {none:'None', grace:'Ecclesia', exile:'Scrapper', devilry:'Devilry', evolution:TX('ui.arch-evomax')};;
 let codexStatsOpen = false, codexStatsChart = 'rarity', codexStatsDefs = null;;
 const CODEX_PAGE_SIZE = 80, CODEX_FIRST_CHUNK = 48;;
-const CODEX_AHEAD_PX = 150;;
 let codexPage = 0, codexShowUnseen = false;;
-const codexTileCache = new Map();;
 let codexFlatById = (()=>{ try{ return localStorage.getItem('bramblewood_codex_flat_v1') === '1'; }catch(e){ return false; } })();;
-const CODEX_KINDS = [
-  {key:'creature', icon:'🐾', label:()=> TX('ui.ux-kind-creature')},
-  {key:'structure', icon:'🏯', label:()=> TX('ui.ux-kind-structure')},
-  {key:'spell', icon:'📜', label:()=> TX('ui.ux-kind-spell')},
-  {key:'equipment', icon:'🛡️', label:()=> TX('ui.ux-kind-equipment')},
-  {key:'bramble', icon:'🌿', label:()=> TX('ui.ux-kind-bramble')},
-];;
 const CODEX_LEVEL_KEY = 'bramblewood_codex_level_v1';;
-const U4_FILTER_SELECTS = ['cxArch', 'cxAnimal', 'cxPhylum', 'cxRarity', 'cxSeries', 'cxSub', 'cxMechLine', 'brFx', 'brOwn'];;
 let codexNavIds = [];;
 { const shT = SKILL_TEXT.shield, slT = SKILL_TEXT.shell;
   SKILL_TEXT.shield = (v, n, e)=> (e && Number(e.shieldArmor) > 0) ? TX('ui.sk-shield-armor', {n: numOr(v, 1), m: Number(e.shieldArmor)}) : shT(v, n, e);
@@ -3703,33 +3644,14 @@ let codexNavIds = [];;
   SKILL_TEXT.reach = ()=> TX('ui.sk-reach'); };
 const UI18_MYSTERY = 'mystery', UI18_NOT_SKILL = new Set(['hatchling', 'fodder']);;
 let ui18SeenMemo = null;;
-const codexFamilyName = id=> id === 'fireBolt' ? TX('ui.skn-bolt') : id === 'sleepPowder' ? TX('ui.skn-powder') : codexSkillName(id);;
 let txTypeMemo = null;;
-const skillBareLabel = l=> String(l || '').replace(/\s*(\{.*|\(.*|\s[–—-]\s.*)$/, '').trim().toLowerCase();;
 let skillFamMemo = null;;
-const SKILL_AGGREGATES = [
-  {id:'lumber', icon:'🪵', label:()=> TX('ui.tx-agg-lumber'), re:/\blumber\b/i},
-  {id:'stone', icon:'🪨', label:()=> TX('ui.tx-agg-stone'), re:/\bstone\b/i},
-  {id:'metal', icon:'⚙️', label:()=> TX('ui.tx-agg-metal'), re:/\b(metal|ore)\b/i},
-  {id:'resources', icon:'💰', label:()=> TX('ui.tx-agg-resources'), re:/\b(lumber|stone|metal|grace|prayer|dark points?|echo(es)?|elemental energy|uranium|gold|berr(y|ies)|resources?)\b/i},
-  {id:'damage', icon:'💥', label:()=> TX('ui.tx-agg-damage'), re:/\b(deals?|dealt|deal damage|damage to|bonus damage|extra damage|more damage|double damage|damage back|strikes?|attacks? twice|pierc\w*|missile|barrage|arrows?)\b/i},
-  {id:'heal', icon:'💚', label:()=> TX('ui.tx-agg-heal'), re:/\b(heal|heals|healed|healing|regenerat\w*|regen|mend\w*|lifesteal|leech\w*|restor\w*|cure[sd]?)\b/i},
-  {id:'status', icon:'🌀', label:()=> TX('ui.tx-agg-status'), re:/\b(poison\w*|bleed\w*|bled|decay\w*|corrode\w*|freez\w*|frozen|sleep|asleep|paraly\w*|stun\w*|blind\w*|tipsy|confuse\w*|shock\w*|stagger\w*|expose\w*|bound|bind|web\w*|toxin|scar\w*|irradiat\w*|wet|brittle|silence\w*|exhaust\w*|petrif\w*|vulnerable|stench)\b/i},
-  {id:'movement', icon:'↔️', label:()=> TX('ui.tx-agg-movement'), re:/\b(move[sd]?|moving|swap\w*|jump\w*|leap\w*|slides?|switch(es)? places|closes? its gaps|rides?|converge|teleport\w*|knock\w* back|pushe[sd]?(?! back)|pull(s|ed)? (it|them|the|an?|every|each))\b/i},
-  {id:'summon', icon:'🥚', label:()=> TX('ui.tx-agg-summon'), re:/\b(summon\w*|spawn\w*|hatch\w*|duplicate\w*|sprouts?|calls? up)\b/i},
-  {id:'defense', icon:'🛡️', label:()=> TX('ui.tx-agg-defense'), re:/\b(armou?r|shield\w*|guardian|evasive|evade\w*|dodge\w*|less damage|half damage|taunt|block\w*|immune|invincible|shell|bulwark|reflect\w*|protect\w*)\b/i},
-  {id:'daynight', icon:'🌗', label:()=> TX('ui.tx-agg-daynight'), re:/\b(day|by day|night|twilight|dusk|dawn|moon|sun|diurnal|nocturnal|crepuscular)\b/i},
-  {id:'tide', icon:'🌊', label:()=> TX('ui.tx-agg-tide'), re:/\b(tide|flood|ebb|wet|water|swim\w*|wave)\b/i},
-  {id:'cards', icon:'🃏', label:()=> TX('ui.tx-agg-cards'), re:/\b(draws?|in (your|their) hand|from (your|their) hand|discard\w*|pitch(es|ed|ing)?|graveyard|exile[sd]?)\b/i},
-];;
 let skillAggMemo = null;;
-const cardAggMemo = typeof WeakMap !== 'undefined' ? new WeakMap() : null;;
 const CF_SORTS = [['cost', ()=> TX('ui.tx-sort-cost')], ['wait', ()=> TX('ui.tx-sort-wait')], ['attack', ()=> TX('ui.tx-sort-attack')], ['health', ()=> TX('ui.tx-sort-health')], ['rarity', ()=> TX('ui.tx-sort-rarity')],
   ['level', ()=> TX('ui.tx-sort-level')], ['br', ()=> TX('ui.tx-sort-br')], ['name', ()=> TX('ui.tx-sort-name')]];;
 let deckCfState = Object.assign(cfDefaults(), (()=>{ try{ return uiSticky('deckTx'); }catch(e){ return {}; } })());;
 let codexAlbumState = null, codexTurnFn = null, codexSwipedAt = 0;;
 const codexSleeveAR = (()=>{ try{ return JSON.parse(localStorage.getItem('bramblewood_sleeve_ar_v1')) || {}; }catch(e){ return {}; } })();;
-const CODEX_TURN_MS = 760;;
 const CODEX_TURN_KEYS = {ArrowLeft:-1, ArrowRight:1, Home:'first', End:'last'};;
 document.addEventListener('keydown', e=>{
   if(!codexTurnFn || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Home' && e.key !== 'End') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -3798,13 +3720,9 @@ const MAP_BATTLEFIELD_CLASS = {
   marena:'map-marena', mabyss:'map-mabyss',
 };;
 const ARENA_FIGHT_MODES = new Set(['ai', 'pc', 'gauntlet', 'pvp', 'async', 'liveRanked']);;
-const RAID_GROUND = {goliath:'mabyss', 'the-drowned-colossus':'mabyss', 'the-orca-vanguard-king':'mabyss', 'the-frost-yeti-king':'m6', 'the-glacial-ape-king':'mi',
-  'the-avalanche-colossus':'m10', 'the-deep-troll-king':'m4', 'the-cave-warlord':'mn', 'the-savanna-warlord':'m5', 'wound-reavers-domain':'m8', 'the-phoenix-ember-king':'m11',
-  'the-rootworm-hive-mind':'mo', 'the-hollow-oath':'m21', 'the-warhorse-sovereign':'m23'};;
 const SLOT_TONE_CACHE = new Map();;
 const BATTLEFIELD_BG_KEY = 'bramblewood_arena_battlefield_bg';;
 const SCENE_OF_MAP = {mtg:'meadow', mdd:'canopy', msf:'canopy', msn:'canopy'  , m4:'cave', mk:'kelp', m7:'reef', mj:'reef', mw:'swamp', m8:'swamp', m6:'tundra', mi:'tundra', md:'desert', mpd:'desert', m3:'volcano', m11:'volcano', me:'volcano', my:'canopy',   m1:'meadow', ml:'meadow', mf:'river', mp:'river', mc:'seacliff', ms:'seacliff', mu:'mushroom', mz:'mushroom', m5:'savanna', m22:'springs', mt:'taiga'};;
-const sceneCls = id => SCENE_OF_MAP[id] ? ' scene-' + SCENE_OF_MAP[id] : '';;
 const ART_V = __BW_J.ART_V;;
 const artUrl = rel=> 'art/' + rel + '.png' + (ART_V[rel] ? '?v=' + ART_V[rel] : '');;
 const ART19_BF = new Set(['mfs','mtp','msr','mcq','mbs','mpc','mdv','mtr','mbc','mkf','mbk','mfj'  ,'mtg','mcm','mrf','mdd','msf','msn'  ,'m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md','mpd','mt','m6','mi','mfr','m10','mv','m21','m22','m3','m9','me','m11','m4','mn','mlb','mjd','mj1','mj2','mj3','mj4', 'marena','mg','mz','ms','mx','mm','m23','m24','mtut','tw','muc','mdg'  ]);;
@@ -3812,10 +3730,7 @@ const ART19_BF_ALT = Object.fromEntries(['m1','mf','mq','ml','mb','mc','mp','mw'
 const TENT_FLOOR = new Set(['m1', 'm4', 'm7']);;
 const TENT_BG = new Set(["mg","ms","mm","mz","mn","mjd","mlb","mx","mtut"  ,"m1","m11","m2","m21","m3","m4","m5","m7","m8","mb","mbc","mbk","mbs","mc","mcq","md","mdd","mdv","mf","mfj","mfs","mh","mk","mkf","ml","mp","mpc","mpd","mq","mr","mrf","msf","msr","mt","mtg","mtp","mtr","mu","mv","mw","my"]);;
 const ART19_FRAME = {mu:'mushroom'};;
-const ART19_REUSE = {mwg:'mp', mbb:'my', mjr:'mk', mif:'m6'};;
-const SPAWN_ONLY_TOOLTIP = "Nest-born — hatched into play by another card, never drafted or bought on its own";;
 const CARD_ARCHETYPE_MARK = {grace:['Ecclesia','🙏'], devilry:['Devilry','⛧'], exile:['Scrappers','🌫️'], evolution:[TX('ui.arch-evomax'),'🧬']  , exiled:['Exiled Ones','🥀'], forgotten:['Forgotten Ones','🕯️'], ancient:['Ancient Ones','🗿'], outer:['Outer Ones','🌌'], void:['Void','🕳️']};;
-const ARCHETYPE_NAMES = Object.values(CARD_ARCHETYPE_MARK).map(x=> x[0]);;
 if(typeof document !== 'undefined' && !document.getElementById('c3EqSpinCss')){ try{ const st = document.createElement('style'); st.id = 'c3EqSpinCss'; st.textContent = '@keyframes c3EqSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}'; (document.head || document.documentElement).appendChild(st); }catch(e){} };
 const SOCKET_REVEAL_MAP = 45;;
 const UI3_TINTS = [['poison', '70,185,80'], ['heat', '238,98,40'], ['cold', '118,196,246'], ['dark', '22,30,78'], ['diurnal', '255,206,72'], ['nocturnal', '40,56,160']];;
@@ -3823,7 +3738,6 @@ const CARD_SIZES = ['detail', 'full', 'compact'];;
 const NM_ROOM_EM = 6.7, NM_MIN_SCALE = 0.7, NM_W_CACHE = new Map();; let nmCtx = null;;
 let nmFontOk = false;;
 if(typeof document !== 'undefined' && document.fonts && document.fonts.load) document.fonts.load('700 20px "Baloo 2"').then(nmRefit, ()=>{});;
-const SHIELD_MARK = {up:'<path class="mk" d="M10 6.5v8M6 10.5h8"/>', down:'<path class="mk" d="M11.5 2 8 9.5l4 2.5-3 8.5"/>', magic:'<path class="mk fill" d="M10 5.5 14 10.5l-4 5-4-5z"/>'};;
 const TRIGGER_ALWAYS_ON = new Set(['onSpawn','onReady','onDeath','onExile','onAttack','onKill','onDiscard','onSacrifice','onCharge']);;
 TRIGGER_ALWAYS_ON.add('onLow').add('onPlay');;
 TRIGGER_ALWAYS_ON.add('onAction');;
@@ -3843,10 +3757,6 @@ ENG25_STATE_CHIPS.forEach(k=>{ if(!CHIP_FALLBACK_SKILLS.includes(k)) CHIP_FALLBA
 ENG25_STATE_CHIPS.add('loyal');; ENG25_STATE_CHIPS.add('usurper');;
 const ENG28_PIP_OPT_OUT = new Set(['mulligan', 'archerStyle', 'hatchling', 'fodder', 'armor', 'magicArmor'  ]);;
 const eng28PipSeen = new Map();; let eng28PipSrc = null;;
-const PIPS2_ARRIVAL = new Set(['gash', 'prepare', 'excavate', 'unearth'  , 'earthquake', 'rainmaker', 'offspring', 'brood', 'mimic', 'tiny'  ,
-  'dart', 'poisonDart', 'iceDart', 'fireDart', 'serratedDart', 'injured'  ]);;
-const PIPS2_READY_ONLY = new Set(['snipe', 'bola', 'poisonPowder', 'paralysisPowder', 'sleepPowder', 'counterattack'  ,
-  'blast', 'fireBlast', 'waterBlast', 'poisonBlast', 'shockBlast', 'serratedArrow', 'poisonArrow', 'harden', 'embolden', 'enfeeble', 'brittle', 'haste'  ]);;
 const PIPS3 = {m: null, rec: new Map(), batchAt: -1e9, idx: 0, STEP: 150, DUR: 1250, now: ()=> performance.now()};;
 const PIPS3_REL = {
   tide: m=> !!matchHasTide(m), swimmer: m=> !!matchHasTide(m),
@@ -3862,38 +3772,18 @@ const PIPS3_REL = {
   frostbite: m=> pips4Eng(m, e=> e.fieldActive('frost')),
 };;
 PIPS3_REL.smelter = PIPS3_REL.refining;;
-const PIPS3_SPENT = {pounce: c=> c.pounceSpent, remember: c=> c.rememberSpent, undead: c=> c.revivedOnce, helmet: c=> c.helmetGone, endurance: c=> c.enduranceUsed  , ink: c=> c.inkUsed  };;
 if(typeof document !== 'undefined') document.addEventListener('animationend', e=>{ const n = e.animationName; if((n === 'p3-spent' || n === 'p3-away') && e.target && e.target.classList && e.target.classList.contains('p2-pip')) e.target.style.display = 'none'; });;
 const CP1_COUNT = new Set(['requiem', 'dirge', 'carnage', 'muster', 'beset', 'throng', 'tally', 'almanac', 'riled', 'timbered', 'bedrock', 'forged', 'lastStand', 'plenty', 'scarcity', 'foePlenty', 'foeScarcity', 'rage', 'desperado', 'diurnal', 'nocturnal']);;
 const CP1_KEEPN = new Set(['rage', 'desperado']);;
 var BADGE_CYCLE_TICK = 0;;
 bwLoop(()=>{ BADGE_CYCLE_TICK++; document.querySelectorAll('.badge-cycle').forEach(el=>{ const items = el.querySelectorAll(':scope > .bc-item'); if(items.length < 2) return; const k = BADGE_CYCLE_TICK % items.length; items.forEach((it, i)=> it.classList.toggle('is-shown', i === k)); el.classList.toggle('is-gone', items[k].classList.contains('is-empty'));   }); }, 3000);;
-const BASIC_SKILL_HINTS = ['flying', 'taunt', 'armor', 'shield', 'poison', 'bleed', 'thorns', 'stealth'];;
 let skillCodexQuery = String(uiSticky('skills').q || '');;
 let skillBookPage = Math.max(0, Number(uiSticky('skills').page) || 0);;
 let codexBookState = null;;
 let skillBookMemo = null, skillKeysMemo = null;;
-const PLANNED_SKILLS = [
-  {id:'symbiosis', name:'Symbiosis {Type}', fav:1}, {id:'sentinel', name:'Sentinel', fav:1},
-  {id:'autotomy', name:'Autotomy'}, {id:'brood', name:'Brood Parasite'}, {id:'migration', name:'Migration'}, {id:'mobbing', name:'Mobbing'}, {id:'imprint', name:'Imprint'},
-  {id:'laststing', name:'Last Sting'}, {id:'deathroll', name:'Death Roll'}, {id:'baitball', name:'Bait Ball'},
-  {id:'infest', name:'Infest', tbc:'n-infest'}, {id:'overwhelm', name:'Overwhelm', tbc:'n-overwhelm'},
-  {id:'fightorflight', name:'Fight or Flight – {A} or {B}'}, {id:'sniffout', name:'Sniff Out N'},
-  {id:'shoo', name:'Shoo'},
-  {id:'burrowback', name:'Burrow Back'}, {id:'burrs', name:'Burrs N'}, {id:'trailblaze', name:'Trailblaze N'}, {id:'magpie', name:'Magpie'},
-  {id:'hush', name:'Hush'}, {id:'cleankill', name:'Clean Kill'}, {id:'muffle', name:'Muffle'}
-];;
 let skillMapsShown = false, skillFirstMapMemo = null;;
-const SKMAP_PAST = [
-  ['Sketch 11-14', "0 Flying, Diurnal, Swarm, Slow | 1 Regenerate, Guardian, Forage, Pickpocket | 2 Tide, Shell, Crab Claws, Armor, Inspiring, Molting | 3 Arrow, Pounce, Reach, Swift, Evasive | 4 Bleed, Dive, Heal | 5 Bulwark, Ambush, Poison | 6 Harbinger, Cure, Leech, Constrict, Petrify, Rupture | 7 Poison Barbs, Paralysis, Sleep, Brood, Poison Gas, Web | 8 Keen Sense, Echolocate, Illuminate, Invisible, Darksight, Stealth | 9 Pressure, Tangleweed, Warcry, Volley | 10 Chain Lightning, Wave, Dive | 11 Daunt, Rend | 12 Thorns, Recoil, Stench, Amore, Dynamite, Rampart | 13 Predator, Carnage, Breach, Banana, Timbered, Cleave, Gash | 14 Prey, Stampede, Snipe, Mighty, Heat | 15 Trap, Bola, Blitz, Carrion, Lasso | 16 Hibernate, Frostbite, Frost Bolt, Lumberjack | 17 Pack, Pack Leader, Taunt, Cold, Momentum | 18 Acid, Brittle, Burrow, Shield, Fragile, Friction | 19 Smoke Screen, Immolation, Force of Nature | 20 Fireball, Earthquake, Fire Bolt, Meteor"],
-  ['Map list 11-07', "1 Flying, Diurnal, Forage, Quick, Swarm | 2 Nocturnal, Tide, Crab Claws, Evasive, Armor | 3 Pounce, Arrow, Reach | 4 Venomous, Bloom, Regenerate | 5 Ambush, Bulwark, Bleed | 6 Leech, Weaken, Cure | 7 Sleep Powder, Paralysis Powder | 9 Taunt, Fork, Rampart"],
-  ['THEME2 10-28', "0 Flying, Armor, Swarm, Quick | 1 Bounty, Keen Sense, Lumberjack | 2 Tide, Crab Claws, Shield, Shell | 3 Diurnal, Reload, Pounce, Mountain Climber | 4 Venomous, Bulwark, Cower | 6 Remember, Detonate, Invisible, Daunt | 7 Rage, Decay, Meiosis, Progeny | 8 Sonar, Leech, On ready damage, Purblind | 9 Acid Bolt, Diurnal | 10 Fork, Gash, Trident, Pierce | 11 Arrow, Fletcher, Avalanche, Frostbite | 12 Backstab, Predator, Confuse, Sprout | 13 Keen Eye, Fast Forward, Berserk, Perforate | 14 Night-blind, Executioner, Twin Shot, Drunk | 15 Bulldoze, Stampede, Converge, Speed | 16 Pack, Pack Leader | 17 Earthquake, King, Poison Bolt, Pack Howl | 18 Dry, Haste, Trap, Tornado | 19 Spitfire, Landslide, Volley, Scar | 20 Fire Arrow, Carrion"],
-  ['Claude 11-15', "0 Flying, Diurnal, Swarm | 1 Regeneration, Guardian, Foraging, Twin Strike | 2 Tide, Armor, Crab Claws, Nocturnal | 3 Arrow, Pounce, Swift, Evasive | 4 Bleed, Bloom, Inspiring | 5 Ambush, Strangle/Constrict, Parasite, Helmet | 6 Harbinger, Leech, Weaken, Corrode | 7 Poison Barbs, Web, Meiosis, Broodkeeper | 8 Darksight, Keen Sense, Feeble | 9 Trident, Fork, Pierce, Herald | 10 Twin Shot, Octolash | 11 Fletcher, Scare | 12 Thorns, Recoil | 13 Cleave, Herbalist | 14 Stampede, Mighty | 15 Trap, Pitchfork | 16 Sturdy, Lone Wolf | 17 Pack, Momentum | 18 Shield, Acid | 19 Smoke Bomb, Last Stand | 20 Carrion, Siege"]
-];;
-const MAP_SPECIAL_SKILL_NAMES = {1: ['Esprit'], 2: ['Loyal'], 5: ['Fencing'], 6: ['Bulwark'], 7: ['Smoke Bomb'], 8: ['Broodmother'], 10: ['Dynamite'], 12: ['Carnage'], 14: ['Trident', 'Octolash'], 16: ['Fortify'], 17: ['Siege'], 22: ['Frost-Bite']  , 46: ['Fletcher']};;
 const MAP_FOCUS_SKILLS = {0: ['swarm', 'foraging'], 1: ['thorns', 'inspiring', 'diurnal'], 2: ['tide', 'armor', 'crabClaws'], 3: ['guardian', 'swift', 'nursing'], 4: ['delivery', 'waterBolt', 'wet'], 5: ['arrow', 'flying'], 6: ['poison', 'ambush', 'strangle', 'cure'], 7: ['parasite', 'bleed', 'sap', 'nocturnal'], 8: ['poisonPowder', 'sleepPowder', 'bloomCopy'], 9: ['illuminate', 'sonar', 'keenSense'], 10: ['plunder', 'paralysisPowder', 'stealth'], 11: ['twinStrike', 'pounce', 'offspring'], 12: ['taunt', 'shield'], 13: ['shockBolt', 'pierce', 'sweep', 'sweepWide'], 14: ['wave', 'ink', 'stunOnHit', 'poisonBarbs'], 15: ['evasive', 'poisonArrow', 'spawner'], 16: ['mighty', 'dart', 'fork', 'recoil'], 17: ['bulldoze', 'carnage', 'overwhelm'], 18: ['intimidate', 'pickpocket'], 19: ['fireBolt', 'desperado', 'exploit', 'dry'], 20: ['rage', 'fireArrow', 'poisonBolt'], 21: ['forestry', 'pack', 'iceArrow'], 22: ['iceBolt', 'hibernate', 'expose', 'prepare'], 23: ['regen', 'weaken', 'slow'], 24: ['twinShot', 'serratedArrow', 'smokeBomb', 'bounty'], 25: ['shockBlast', 'momentum', 'devour'], 26: ['mining', 'quarrying', 'prospecting', 'barter'], 27: ['haste', 'puncture', 'embolden', 'bludgeon'], 28: ['mountainClimber', 'enfeeble', 'masonry'], 29: ['fireDart', 'serratedDart', 'injured', 'wither'], 30: ['scavenge', 'corrode'], 31: ['excavate', 'harbinger', 'carrion'], 32: ['bulwark', 'fortify', 'sharpen', 'counterattack'], 33: ['mimic', 'waterBlast', 'tangle'], 34: ['poisonDart', 'web', 'gorge'], 35: ['tiny', 'blind', 'chained', 'inherentDarkness'], 36: ['salvage', 'dynamite', 'poisonBlast', 'acidBolt'], 37: ['iceDart', 'brittle', 'brittleHit'], 38: ['blast', 'endurance', 'dogfighter'], 39: ['pulverise', 'petrify', 'harden', 'immolation'], 40: ['huge', 'fireBlast', 'refining'], 41: ['pitchfork'], 42: ['hoard', 'stem', 'armourer'], 43: ['packHowl', 'bola'], 44: ['electricity'], 45: ['heat'], 46: ['decay', 'backstab'], 47: ['rainmaker'], 48: ['usurper', 'coffee'], 49: ['assault', 'thanatosis'], 51: ['acidBolt', 'masonry', 'waterBlast'], 52: ['devour', 'weaken'], 53: ['shockBlast', 'momentum'], 54: ['harden', 'temper', 'sharpen', 'mining'], 55: ['pulverise', 'petrify', 'fireBlast', 'refining']};;
 let mapFocusCfg = null;;
-const SKILL_DETAIL_CARDS = 12;;
 let cxSide = null;;
 const cxSideWide = ()=> window.matchMedia('(min-width:900px)').matches;;
 const cxSideStill = ()=> reducedMotion() || document.documentElement.dataset.fx === 'none';;
@@ -3901,14 +3791,12 @@ if(typeof document !== 'undefined'){
   document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && cxSide && !e.defaultPrevented && !bwSheetCur && ![...document.querySelectorAll('.modal-overlay')].some(o=> o.getClientRects().length)) cxSideClose(); });
   window.addEventListener('resize', ()=>{ if(cxSide && !cxSideWide()) cxSideClose(true); });
 };
-const BOOK_CHAPTERS = [{ch:'sk', icon:'📘', title:()=> TX('ui.book-skills')}, {ch:'st', icon:'🌀', title:()=> TX('ui.codex-statuses')}, {ch:'fx', icon:'🗺️', title:()=> TX('ui.book-field-effects')}, {ch:'pl', icon:'🧭', planned:true, title:()=> TX('ui.codexsk1-title'), sub:()=> TX('ui.codexsk1-sub')}];;
 const SKILL_CODEX_NOTE = {smokeBomb: ()=> TX('ui.skx-smoke-bomb'), rocket: ()=> TX('ui.skx-rocket'), packLeader: ()=> TX('ui.skx-pack-leader'),
   shockBolt: ()=> TX('ui.skx-shock-bolt'), fork: ()=> TX('ui.skx-fork'), pack: ()=> TX('ui.skx-pack'), wave: ()=> TX('ui.skx-wave'), amore: ()=> TX('ui.skx-amore'),
   sleep: ()=> TX('ui.skx-sleep'), ritual: ()=> TX('ui.skx-ritual')};;
 { const B = typeof BramblewoodBudget !== 'undefined' ? BramblewoodBudget : {};
   [[B.ARROW_FAMILY, 'ui.sk-arrow-family-codex'], [B.BOLT_FAMILY, 'ui.sk-bolt-family-codex'], [B.POWDER_FAMILY, 'ui.sk-powder-family-codex'  ]].forEach(([ks, tx])=> (ks || []).forEach(k=>{
     const own = SKILL_CODEX_NOTE[k]; SKILL_CODEX_NOTE[k] = own ? ()=> own() + ' ' + TX(tx) : ()=> TX(tx); })); };
-const MCX_LAST_W1 = 40;;
 let mcxOpen = new Set(), mcxFirstMemo = null;;
 let mcxAt = null;;
 let editingCard = null;;
@@ -3926,27 +3814,6 @@ let lastBoardSig = {1:null, 2:null};;
 const PERF4_KEEP_DOM = true;;
 let knownBoardUids = new Set();;
 const CARD_STATS_KEY = 'bramblewood_card_stats_v1';;
-const CARD_STATS_FIELDS = [
-  {k:'mt', label:'Matches', icon:'🗓️'},
-  {k:'p',  label:'Times played', icon:'🃏', stat:'played'},
-  {k:'d',  label:'Times died', icon:'💀', stat:'deaths'},
-  {k:'dd', label:'Damage dealt', icon:'⚔️', stat:'dealt'},
-  {k:'dt', label:'Damage taken', icon:'🛡️', stat:'taken'},
-  {k:'k',  label:'Kills', icon:'🎯', stat:'kills'},
-  {k:'fd', label:'Bramble damage', icon:'🏰', stat:'faceDamage'},
-  {k:'hl', label:'Health healed', icon:'💚'},
-  {k:'lm', label:'Lumber generated', icon:'🪵', stat:'lumberGenerated'},
-  {k:'gr', label:'Grace generated', icon:'🕊️', stat:'graceGenerated'},
-  {k:'dv', label:'Devilry generated', icon:'😈', stat:'devilryGenerated'},
-  {k:'pz', label:'Poison applied', icon:'☠️', stat:'poisonApplied'},
-  {k:'tk', label:'Tokens summoned', icon:'✨', stat:'spawnedTokens'},
-  {k:'th', label:'Thorns damage', icon:'🌵', stat:'thornsDealt'},
-  {k:'rv', label:'Revives', icon:'🔁'},
-  {k:'rd', label:'Times Ready', icon:'⏳'},
-  {k:'sh', label:'Shots fired', icon:'🏹'},
-  {k:'ht', label:'Times hatched', icon:'🐣', stat:'hatched'},
-];;
-const CARD_STATS_IX = Object.fromEntries(CARD_STATS_FIELDS.map((f, i)=> [f.k, i]));;
 let cardDetailOpenId = null;;
 let cardDetailCtl = null;;
 let cardDetailUnbind = null;;
@@ -4203,10 +4070,8 @@ const CONTEXT_ROW_KINDS = new Set(['grant', 'grant2', 'transform', 'ritual']);;
 const FILTERABLE_TRIGGERS = ['onAllySpawn','onEnemySpawn','onColumnSpawn','onAllyDie','onAllyHealed','onHealed','onAllyPlayed','onEnemyPlayed','onAllyReady','onEnemyReady','onMove'];;
 let matchState = null;;
 let matchHistoryList = null;;
-const myPlay = ev=> !!ev && ev.type === 'play' && (ev.side === 'A' || ev.side === 1);;
 const MATCH_HISTORY_SINCE = '2026-12-31';;
 var matchHistoryError = false;;
-const MATCH_HISTORY_MODE_LABEL = {ai:'Quick Battle', pvp:'PvP', async:'Async Arena', gauntlet:'Gauntlet', raidOnline:'Online Raid', raidOffline:'Raid', liveRanked:'Ranked 1v1 (Live)'};;
 const CURRENCY_META = {
   gold: {glyph:mapleLeafIconHTML(), label:'Maple Leaves'},
   gems: {glyph:'🍂', label:'Gold Leaves'},
@@ -4241,10 +4106,6 @@ const ACHIEVEMENT_DEFS = [
 ];;
 const ACHV_ANNOUNCED_KEY = 'bramblewood_achv_announced_v1';;
 let myClaimedAchievements = loadClaimedAchievements();;
-const ui27AchvCardsPending = [];;
-const UI36_CARDS_KEY = 'bramblewood_arena_achv_cards_v1';;
-const ACHV_TIER = {1:'bronze', 2:'silver', 3:'gold', 4:'dragon'};;
-const ACHV_CLAIM_ALL_MAP = 15;;
 let achvFilter = 'all', achvTier = '', achvReward = '';;
 const SUPABASE_URL = 'https://xjctfwobcsyiztecutrb.supabase.co';;
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhqY3Rmd29iY3N5aXp0ZWN1dHJiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAwNDA3NzMsImV4cCI6MjEwNTYxNjc3M30.2lhZx-kF_k5HkEcf9sPGGOrwBeSqGHa-oVfy5ja0X3Q';;
@@ -4291,6 +4152,7 @@ let cloudLookAt = 0, cloudLooking = false;;
 const NAME_MIN_LEN = 3;;
 const NAME_CHOSEN_KEY = 'bramblewood_name_chosen_v1';;
 const CLOUD_ANON_REFUSED_KEY = 'bw_anon_refused_at';;
+const cloudLib = ()=> BW.server && typeof supabase === 'undefined' ? ensureGroup('lib-cloud').catch(()=>{}) : null;;
 const DEVICE_SETTING_KEYS = /^(bw_(music|sfx|voice|master)Volume|bw_soundReduced|bramblewood_fx_level|bramblewood_deck_stackfx)$/;;
 const WALLET_KEY = 'bw_wallet_v1', WALLET_TEXT_KEY = 'bramblewood_arena_currencies';;
 let walletMem = null, walletTab = null, walletSeenAt = 0;;
@@ -4305,7 +4167,6 @@ var cloudShardsHoldUntil = 0;;
 let net1CardSentMap = null, net1CardSentUid = null;;
 const NET1_SERIAL = {};;
 const SYNC2_BASE_KEY = 'bramblewood_sync2_copy_base_v1';;
-const SYNC2_SPEND_WAIT_MS = 2000;;
 var cloudCopiesColumn = null;;
 const DECK_SYNC_TOMBS_KEY = 'bramblewood_deck_tombstones_v1';;
 const DECK_SYNC_SEEN_KEY = 'bramblewood_deck_cloud_seen_v1';;
@@ -4323,17 +4184,12 @@ if(typeof document !== 'undefined' && document.addEventListener){
   window.addEventListener('offline', ()=>{ if(isSignedIn()) setDeckSyncState('offline'); });
 };
 const FIX3_SIGNUP_PENDING_KEY = 'bramblewood_signup_pending_v1', FIX3_AUTH_RETURN_KEY = 'bramblewood_auth_return_v1';;
-const GOOGLE_CLIENT_ID = '871693115882-bhdr13re9l3ejo9c6alsh81nms45uk68.apps.googleusercontent.com';;
-const GSI_SRC = 'https://accounts.google.com/gsi/client';;
 let gsiLoadPromise = null;;
 let fix3AuthReturn = null;;
 let fix3AfterSignInBusy = false;;
-const GOOGLE_G_SVG = '<svg class="gsi-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';;
 let authGatePendingAction = null;;
 let signInReminderShownThisLoad = false;;
-const RANK_TIERS = ['Sprout','Sapling','Thicket','Heartwood','Elderwood','Starwood'];;
 const RANK_MEAN = 1500, RANK_SD = 300;;
-const RANK_Z_EDGES = [-1.5, -0.75, 0, 0.75, 1.5];;
 let myRating = loadRatingLocal();;
 let myCurrencies = loadCurrencies();;
 try{ walletTab = localStorage.getItem(WALLET_TEXT_KEY); }catch(e){};
@@ -4360,7 +4216,6 @@ const ECON_INCOME_MULT = {
 };;
 const ECON_HALVED_KINDS = ['gold', 'dust', 'gems', 'metal'];;
 const ECON_CARRY_KEY = 'bramblewood_econ_carry_v1';;
-const BRAMBLE_WIN_BLOSSOMS = {skirmish: 4, elite: 8, miniboss: 8, boss: 15, raidboss: 20, finalboss: 30};;
 const BRAMBLE_MAP_STEP = 0.1, BRAMBLE_LOSS_SHARE = 0.25;;
 const ENERGY_KEY = 'bramblewood_arena_energy_v1';;
 const ENERGY_MAX_BASE = 20;;
@@ -4395,7 +4250,6 @@ const ENERGY_COST = {skirmish:1, elite:2, champion:2, miniboss:2, subboss:3, bos
 const UI17_INF_ENERGY_KEY = 'bramblewood_arena_admin_infenergy', UI17_INF_ENERGY = 999;;
 const FREE_ENERGY_KEY = 'bramblewood_free_energy_day', FREE_ENERGY_AMOUNT = 5;;
 const ENERGY_CAPSULE_KEY = 'bramblewood_energy_capsules_v1', ENERGY_CAPSULE_AMOUNT = 8, MAP2_CAPSULE_KEY = 'bramblewood_map2_capsule_v1';;
-const todayKey = ()=>{ const d = new Date(); return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`; };;
 document.addEventListener('click', e=>{ const pill = e.target.closest && e.target.closest('.energy-pill:not(.raid-points-pill)'); if(pill && !e.target.closest('#energyPanel')) openEnergyPanel(pill); });;
 document.addEventListener('click', e=>{
   const b = e.target && e.target.closest ? e.target.closest('button[data-no-keys]') : null; if(!b || dungeonTicketsLeft() > 0) return;
@@ -4410,10 +4264,7 @@ const RAID_POINTS_MAX = 10;;
 const RAID_POINTS_REGEN_MS = 24 * 60 * 60 * 1000;;
 const RAID_POINTS_COST = 1;;
 const RAID_TICKET_CYCLE_KEY = 'bramblewood_raid_ticket_cycle_v1';;
-const LEVEL_STEPS = {1:null, 2:'minor', 3:null, 4:'major', 5:null, 6:null, 7:'major', 8:null, 9:null, 10:'major', 11:'major'};;
-const LEVEL_STEP_GAIN = {major:0.10, minor:0.05};;
 const FORGE_CURVE_CACHE = new Map();;
-const PP3_LEVEL1_BASE = new Set(['bee-knight', 'forager-ant']);;
 const RARITY_MAX_LEVEL = {};;
 let myCardLevels = loadCardLevels();;
 const UPGRADE_COSTS = __BW_J.UPGRADE_COSTS;;
@@ -4438,12 +4289,9 @@ const CARD_UNLOCK_SOURCES = {
   starpath: 'Star path',
 };;
 const PITCH_OPEN_KEY = 'bramblewood_pitch_open_v1', PITCH_HELD_KEY = 'bramblewood_pitch_held_v1';;
-const LUMBER_LESSON_FLAG = 'lesson:lumber';;
-const LUMBER_NUDGE_KEY = 'bramblewood_lumber_nudges_v1';;
 let pendingLeaderLesson = null;;
 const LEADER_RULE_FLAG = 'lesson:leaderRule', LEADER_RULE_TEXT = 'Only Heroic rarity cards and above can be leader cards.';;
 const RARITY_LESSON_FLAG = 'lesson:rarity', RARITY_LESSON_MIN_CARDS = 50;;
-const RARITY_RING_WORD = {rare:'blue', veryrare:'light blue', superrare:'teal', epic:'purple', heroic:'orange', unique:'amber', legendary:'yellow', mythic:'red', ancient:'deep blue', divine:'white', void:'purple-grey', daemonic:'black'};;
 const PL1_LEADER_LESSON_KEY = 'bramblewood_pending_leader_lesson_v1';;
 setTimeout(()=>{ try{ const id = localStorage.getItem(PL1_LEADER_LESSON_KEY); if(id && !pendingLeaderLesson){ pendingLeaderLesson = id; maybeLeaderLesson(); } }catch(e){} }, 8000);;
 let myLockedReceivedCardIds = loadLockedReceivedCardIds();;
@@ -4462,8 +4310,6 @@ const PG_BASE_COPIES_KEY = 'bramblewood_pg_base_copies_v1';;
 if(typeof setTimeout === 'function') setTimeout(()=>{ try{ if(copyModelOn()) grandfatherBaseCopies(); }catch(e){} }, 0);;
 const MATERIA_UNIT = Object.assign({}, UPGRADE_COSTS.materiaUnit);;
 const MU = f=> Math.round(f * MATERIA_UNIT.dust);;
-const DISENCHANT_PCT = {starter:0.25, common:0.25, uncommon:0.55, rare:1.15, veryrare:1.75, superrare:2.4, epic:3.25, heroic:4.1, unique:5.0, legendary:6.2, mythic:7.3, ancient:8.5, divine:10};;
-const FINISH_BONUS = {rainbow:2, pearl:1, nacre:1, cosmos:3, prism:2, hex:2, etched:2, ice:2, reverse:1, gold:3, lattice:2, starlight:1, aurora:3, galaxy:3, molten:3, frost:2, oilslick:2, sakura:2, sparkle:2, scanline:2, old:3};;
 const DISENCHANT_DUST = Object.assign({}, UPGRADE_COSTS.disenchantDust);;
 const DEV_MODE_KEY = 'bramblewood_arena_devmode';;
 let devModeEnabled = false;;
@@ -4477,9 +4323,6 @@ const TEST_RULE_DEFS = [
 ];;
 syncTestRules();;
 const LEVEL_COST_MULT = Object.assign({}, UPGRADE_COSTS.levelCostMult);;
-const BASE_CARD_LEVEL_CAP = 4;;
-const FORGE_STEP_DUST = UPGRADE_COSTS.forgeStepDust.slice();;
-const LIMIT_BREAK_COST_MULT = UPGRADE_COSTS.limitBreakCostMult;;
 const DUPLICATE_DIVISOR = Object.assign({}, UPGRADE_COSTS.duplicateDivisor);;
 const FORGE_CREDIT_KEY = 'bramblewood_forge_credit_v1';;
 let myForgeCredit = (()=>{ try{ return JSON.parse(localStorage.getItem(FORGE_CREDIT_KEY)||'{}') || {}; }catch(e){ return {}; } })();;
@@ -4493,7 +4336,6 @@ const FORGE_TIERS = UPGRADE_COSTS.forgeTiers.map(t=> { const o = {tier:t.tier, n
 const STRANGE_MATERIA_DROPS = {12:1, 15:1, 25:2, 30:3};;
 setTimeout(()=>{ try{ if(loadDialogueFlags()['mig:strange']) return; setDialogueFlag('mig:strange', true); const p = loadConquestProgress(), mains = mainConquestMaps();
   Object.entries(STRANGE_MATERIA_DROPS).forEach(([num, n])=>{ const m = mains[+num]; const key = m && mapRewardNodeKey(m); if(key && p.completed.includes(conquestNodeId(m.id, key))) for(let i = 0; i < n; i++) unlockCardForPlayer('strange-materia', 'materia'); }); }catch(e){} }, 4000);;
-const FORGE_TIER_KEY = 'bramblewood_forge_tier_v1';;
 const FORGE_TIER_EDITS_KEY = 'bramblewood_forge_tier_edits_v1', FORGE_TIERS_DEFAULT = JSON.parse(JSON.stringify(FORGE_TIERS));;
 applyForgeTierEdits(loadForgeTierEdits());;
 let myDeckCounts = loadMyDeck();;
@@ -4504,39 +4346,11 @@ let myLeaderId = loadMyLeader();;
 const CASTLE_MAX_LEVEL = 20, CASTLE_LEVELS_KEY = 'bramblewood_castle_levels';;
 let myCastleLevels = (()=>{ try{ return JSON.parse(localStorage.getItem(CASTLE_LEVELS_KEY)||'{}') || {}; }catch(e){ return {}; } })();;
 const CASTLES_OWNED_KEY = 'bramblewood_castles_owned_v1';;
-const CASTLE_DROP_CHANCE = {skirmish:0.03, elite:0.06, boss:0.10, finalboss:0.10};;
 const CASTLE_LIMIT_MAX = 25;;
 const BRAMBLE_COST = Object.assign({blossomsPerDust: 1, normalShare: 0.25}, (typeof UPGRADE_COSTS !== 'undefined' && UPGRADE_COSTS.bramble) || {});;
 const CASTLE_DUPS_KEY = 'bramblewood_castle_dups_v1', CASTLE_CREDIT_KEY = 'bramblewood_castle_credit_v1';;
 document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('[data-deckinfo]'); if(b) showToast('ℹ️ ' + b.getAttribute('data-deckinfo')); });;
 let deckStatsOn = false;;
-const BRAMBLE_ORIGINS = [
-  {key:'player', icon:'🏰', label:()=> TX('ui.ux2-br-player')},
-  {key:'skirmish', icon:'⚔️', label:()=> TX('ui.ux2-br-skirmish')},
-  {key:'boss', icon:'👑', label:()=> TX('ui.ux2-br-boss')},
-  {key:'raid', icon:'🐙', label:()=> TX('ui.ux2-br-raid')},
-  {key:'tower', icon:'🗼', label:()=> TX('ui.ux2-br-tower')},
-];;
-const BRAMBLE_FX = [
-  {key:'startGold', icon:'🪵', label:()=> TX('ui.ux2-fx-start-lumber')},
-  {key:'castleLumberEvery', icon:'🪵', label:()=> TX('ui.ux2-fx-lumber-time')},
-  {key:'firstUnitAtkBonus', icon:'⚔️', label:()=> TX('ui.ux2-fx-first-atk')},
-  {key:'leaderBoon', icon:'🚩', label:()=> TX('ui.eng26-fx-leader')},
-  {key:'unitHpBonus', icon:'❤️', label:()=> TX('ui.ux2-fx-unit-hp')},
-  {key:'unitAtkBonus', icon:'⚔️', label:()=> TX('ui.eng27-fx-unit-atk')},
-  {key:'flyerAtkBonus', icon:'🪽', label:()=> TX('ui.ux2-fx-flyer-atk')},
-  {key:'habitatBonus', icon:'🌴', label:()=> TX('ui.c18-fx-habitat')},
-  {key:'castleRegen', icon:'💚', label:()=> TX('ui.ux2-fx-regen')},
-  {key:'enemyWaitBonus', icon:'⏳', label:()=> TX('ui.ux2-fx-enemy-wait')},
-  {key:'castleBolt', icon:'🏹', label:()=> TX('ui.ux2-fx-bolt')},
-  {key:'aimedBolt', icon:'🎯', label:()=> TX('ui.eng23-bolt-name')}, {key:'feed', icon:'🍖', label:()=> TX('ui.eng23-feed-name')},
-  {key:'castleThorns', icon:'🌵', label:()=> TX('ui.ux2-fx-thorns')},
-  {key:'herbRefinery', icon:'🌿', label:()=> TX('ui.ux2-fx-herb')},
-  {key:'castleSpawn', icon:'🐣', label:()=> TX('ui.ux2-fx-spawn')},
-  {key:'smack', icon:'🦑', label:()=> TX('ui.ux2-fx-smack')},
-  {key:'sweep', icon:'🌊', label:()=> TX('ui.ux2-fx-sweep')},
-  {key:'none', icon:'▫️', label:()=> TX('ui.ux2-fx-none')},
-];;
 let brambleFilter = Object.assign({q:'', origin:'', fx:'', own:'', sort:''}, uiSticky('brambles'));;
 var DECK_LOOKS_KEY = 'bramblewood_arena_deck_looks', myDeckLooks = null;;
 const DECK_SIZE = 20;;
@@ -4561,21 +4375,10 @@ if(!myDecks){
 try{ deckAttachDeviceLeaderOnce(); deckGlobalsFromActive(); }catch(e){};
 let mainDeckId = (()=>{ try{ return localStorage.getItem('bramblewood_arena_main_deck') || null; }catch(e){ return null; } })();;
 if(!mainDeckId || !myDecks.find(d=> d.id===mainDeckId)) mainDeckId = activeDeckId;;
-const DECK_SLOTS_KEY = 'bramblewood_deck_slots_v1';;
-const DECK_SLOT_STEPS = [
-  {slot:2, cost:{dust:150, gold:150}},
-  {slot:3, cost:{dust:300, gold:250}},
-  {slot:4, map:15, cost:{dust:600, gold:350, mats:{'river-pearl':1, 'tempering-stone':1}}},
-  {slot:5, map:21, cost:{dust:900, gold:450, mats:{'ember-core':1}}},
-  {slot:6, map:27, cost:{dust:1200, gold:600, mats:{'ember-core':2}}},
-  {slot:7, map:33, cost:{dust:1500, gold:750, mats:{'strange-materia':1, 'ember-core':1}}},
-];;
 let neSlotJustOpened = 0;;
 const HERO_KEY = 'bramblewood_hero_v1';;
 const HERO_ID = 'hero';;
 const HERO_MAX_LEVEL = 100;;
-const HERO_SKILL_LEVELS = [5, 15, 30, 50, 75, 100];;
-const HERO_COSTS = {atk: 5, hp: 1, speed: 25};;
 const HERO_PEOPLES = {
   legion: {label:'Rivergate Legionary', blurb:'Steady and hard to move. Shields, armour and holding the line.', icon:'🦦', art:'river-warden', archetypes:['Otter','River'], base:{attack:2, health:9},
     skills:['guardian','armor','bulwark','shell','thorns','sturdy','siege','reflect','regen']},
@@ -4603,10 +4406,8 @@ const ENCHANTS = {
 };;
 var myCardEnchants = (()=>{ try{ return JSON.parse(localStorage.getItem('bramblewood_enchants_v1')||'{}') || {}; }catch(e){ return {}; } })();;
 const SOCKET_RANKS = ['unique', 'legendary', 'mythic', 'ancient', 'divine', 'void', 'daemonic'];;
-const SOCKET_REMOVE_RETURNS = true;;
 const SOCKETS_KEY = 'bramblewood_card_sockets_v1', SOCKETS_MIGRATED_KEY = 'bramblewood_card_sockets_migrated_v1';;
 var myCardSockets = (()=>{ try{ const o = JSON.parse(localStorage.getItem(SOCKETS_KEY)||'{}'); return o && typeof o === 'object' ? o : {}; }catch(e){ return {}; } })();;
-const GEM_FUSE_COST = {dust: 30, gold: 0};;
 if(typeof setTimeout === 'function') setTimeout(()=>{ try{ if(copyModelOn() && migrateEnchantsToSockets()) invalidateCardDefs(); }catch(e){} }, 0);;
 const REFINE_LADDER = [
   {key:null, label:'Plain'},
@@ -4621,7 +4422,6 @@ const REFINE_LADDER = [
 const REFINE_COST_MULT = 1.1;;
 REFINE_LADDER.forEach(st=>{ if(st.cost && !st.exact) Object.keys(st.cost).forEach(k=> st.cost[k] = Math.ceil(st.cost[k] * REFINE_COST_MULT - 1e-9)); });;
 const RATING_WEIGHT = {starter:0.5, common:1, uncommon:2, rare:4, veryrare:6, superrare:8, epic:11, heroic:14, unique:17, legendary:21, mythic:25, ancient:30, divine:36, void:42, daemonic:48};;
-const DECK_CODE_PREFIX = 'BWD1:';;
 let myProfile = loadMyProfile();;
 let playSubTab = 'conquest';;
 let __delayedTooltipEl = null;;
@@ -4660,7 +4460,6 @@ document.addEventListener('keyup', e=>{ if(e.key==='Shift'){ __tieredHoverShiftH
 window.addEventListener('blur', ()=>{ __tieredHoverShiftHeld = false; __tieredHoverRefreshIfActive(); });;
 let deckPoolFilters = {q:'', arch:'', kind:'', lvl:'', sort:'cost'};;
 let battleLogOpen = (()=>{ try{ return localStorage.getItem('bramblewood_battlelog_open') === '1'; }catch(e){ return false; } })();;
-const GAUNTLET_GOAL = 10;;
 const GAUNTLET_STREAK_KEY = 'bramblewood_gauntlet_streak_v1';;
 const GAUNTLET_BEST_KEY = 'bramblewood_gauntlet_best_v1';;
 const DUNGEON_RUN_KEY = 'bramblewood_dungeon_run_v1';;
@@ -4669,7 +4468,6 @@ const DUNGEON_ENEMY_HQ_HP = [22, 28, 36];;
 let liveQueueing = false;;
 let liveQueuePollTimer = null;;
 let liveMatchSub = null;;
-const LIVE_REPORT_RETRY_MS = 125000;;
 let liveReportTimer = null;;
 try{ window.addEventListener('pagehide', liveReportCancel); }catch(e){};
 const LIVE_DISPUTE_POLL_MS = 25000, LIVE_DISPUTE_GRACE_MS = 15000;;
@@ -4677,7 +4475,6 @@ const ASYNC_RUN_KEY = 'bramblewood_async_run_v1';;
 const ASYNC_GHOSTS_KEY = 'bramblewood_async_ghosts_v1';;
 const Ghosts = (typeof BramblewoodGhosts!=='undefined') ? BramblewoodGhosts : null;;
 const LiveData = {available:null, ghosts:{pvp:[], autobattle:[]}, ghostsAt:{}, raid:{}, progressPushedHash:null};;
-const LIVE_GHOST_TTL_MS = 3*60*1000;;
 const PROGRESS_KEYS = ['bramblewood_conquest_progress_v1','bramblewood_arena_tutorial_done','bramblewood_arena_tutorial_stage','bramblewood_arena_faction',
   'bramblewood_quests_v1','bramblewood_lifetime_stats_v1','bramblewood_avatar','bramblewood_pvp_tickets_v1','bramblewood_ab_run_v1','bramblewood_hero_v1',
   'bramblewood_gauntlet_streak_v1','bramblewood_gauntlet_best_v1','bramblewood_dungeon_run_v1','bramblewood_player_xp_v1','bramblewood_raid_attempts_v1','bramblewood_dialogue_flags_v1','bramblewood_unlocks_v1',
@@ -5315,7 +5112,6 @@ var stackQueued = 0;;
 if(typeof document !== 'undefined') ['click', 'scroll'].forEach(ev=> document.addEventListener(ev, stackLater, {capture: true, passive: true}));;
 let dialogueQueue = Promise.resolve();;
 let dialogueDockCollapsed = false;;
-const AFK_LINES = ['Looks like you\'re busy. I\'ll come back later.', 'No rush. I\'ll be around — find me when you\'re ready.', 'Another time, then. I\'ll wait here.'];;
 const dialoguesPending = new Set();;
 const dialogueLastPlayed = {};; let DIALOGUE_REPEAT_MS = 180000;;
 const DIALOGUE_EDITS_KEY = 'bramblewood_dialogue_edits_v1';;
@@ -5348,7 +5144,6 @@ const S1L = [
   ['f51a','wandering-mage','arr',51], ['f52a','wandering-mage','arr',52], ['f54a','wandering-mage','arr',54], ['f55a','wandering-mage','arr',55], ['f56a','wandering-mage','arr',56],
   ['fclr','wandering-mage','clr','far'],
 ];;
-const S1L_FAR = [43, 44, 45, 46, 47, 48, 49, 51, 52, 53, 54, 55, 56];;
 let s1lRun = false;;
 const STORY2_SIZES = {"3": "small", "6": "small", "7": "big", "9": "small", "12": "small", "14": "big", "15": "small", "18": "small", "21": "big", "24": "small", "27": "small", "28": "big", "30": "small", "33": "small", "35": "big", "36": "small", "39": "small", "42": "big", "45": "small", "48": "small", "49": "big"};;
 let storyTwoDown = false;;
@@ -5385,12 +5180,8 @@ const FEATURE_SPOTS = [
 ];;
 (typeof BramblewoodCoop !== 'undefined' ? Object.values(BramblewoodCoop.DUNGEONS) : []).forEach(d=>{ if(d.id === 'hollow' || d.preview || d.mapNumber == null) return;
   FEATURE_SPOTS.push({key:'coop-' + d.id, icon:d.icon, get name(){ return gdThemedName(d.id); }, mapNumber:d.mapNumber, get map(){ return mapIdAt(d.mapNumber); }, get after(){ const m = CONQUEST_MAPS.find(x=> x.id === mapIdAt(d.mapNumber)); return m ? mapRewardNodeKey(m) : null; }, tabs:['coop'], go:()=> pl2OpenCoopPop(d.id)}); });;
-const UNCHARTED_LOCK = 'Unlocks beyond the charted maps';;
 const MAP_ART_IDS = new Set(["marena","mfs","mtp","msr","mcq","mbs","mpc","mdv","mtr","mbc","mkf","mbk","mfj","mtg","mcm","mrf","mdd","msf","msn","mabyss","mf","mb","mg","mu","mp","mc","mw","mk","mh","mr","ml","mt","md","my","mq","mz","me","m1","m2","m3","m4","m5","m6","m7","m8","m9","m10","m11","m21","m22","m23","m24","mtut","mj","mo","mi","mn","ms","mv","mx","mm","mlb","tw","mpd","muc","mdg"]);;
-const EN5_LESSON_DIALOGUE = /^(lesson_|tut_|pitch_lesson|pitch_spent|training_wheels)/;;
-const FIX3_AGAIN_MS = 20000;;
 const MAP_ART_ALIAS = {mjd: 'mabyss', mwg: 'mp', mbb: 'my', mjr: 'mk', mif: 'm6'  };;
-const AREA_SPRITE_OF = {arena:'arena', nest:'nest', forge:'forge', market:'market', raid:'raid', coop:'dungeon'};;
 const WAY_ART = {eyrie:'areas/nest', banner:'areas/raid', arena:'areas/arena', nest:'areas/nest', market:'areas/market', raid:'areas/raid', quests:'areas/daily', questboard:'areas/daily',
   shop2:'wayside/peddler', shop4:'wayside/cartwheel', cave:'wayside/echo', pip:'portraits/hedgehog', hedgehog:'portraits/hedgehog', frog:'portraits/frog', beetle:'portraits/beetle', mouse:'wayside/courier'};;
 const CAVE_M2_LINES = [
@@ -5423,8 +5214,6 @@ const SUBMAP_EMBLEM_SVG = {
 };;
 let conquestSubZoom = null;;
 const SUBMAP_PUSH_ZOOM = 1.3, SUBMAP_GROW_FROM = .9;;
-const UIP1_SKULL = '<svg viewBox="0 0 100 120" class="uip1-skull" aria-hidden="true"><path fill="#e9e2cf" d="M50 8C22 8 10 30 12 52c1 10 6 16 12 20v20q0 6 6 6h40q6 0 6-6V72c6-4 11-10 12-20C90 30 78 8 50 8z"/><circle cx="36" cy="55" r="11" fill="#05080b"/><circle cx="64" cy="55" r="11" fill="#05080b"/><path fill="#05080b" d="M50 66l-6 14h12z"/><path stroke="#05080b" stroke-width="2.5" d="M38 98V86M50 98V86M62 98V86"/></svg>';;
-const UIP1_JUNGLE_MAPS = new Set(['my']);;
 const CAVE_SUBMAPS = new Set(['mg', 'mz', 'mx']);;
 const MAP_CURIOSITIES = [
   {key:'signpost', map:'m1', icon:'🪧', name:'A signpost', x:30, y:22, dialogue:'cur_m1_signpost'},
@@ -5482,22 +5271,14 @@ const WANDERERS = [
   {id:'bristle', name:'Bristle & Burr', icon:'🦡', line:'Two badgers, one barrow, no refunds.'},
 ];;
 const WANDERER_KEY = 'bramblewood_wanderer_v1';;
-const WANDERER_DISCOUNT = 0.25;;
 const SKIRMISH_KINDS = ['skirmish','elite','champion','miniboss','subboss','boss','dungeon','worldboss','raidboss','megaraid','finalboss'];;
 const CPU_AI_KEYS = ['basic', 'smart', 'smartest'];;
 const CPU_AI_LABEL = {basic:'Basic', smart:'Smart', smartest:'Smartest'};;
 const CPU_SMART_FROM_MAP = 5, CPU_SMARTEST_FROM_MAP = 21;;
-const CPU_SMART_KINDS = new Set(['elite','champion','miniboss','subboss','boss','dungeon','worldboss','raidboss','megaraid','finalboss']);;
-const CPU_AI_MAX = typeof AI_LEVEL_MAX === 'number' ? AI_LEVEL_MAX : CPU_AI_KEYS.length - 1;;
 const cpuAiKeyOf = lv=> CPU_AI_KEYS[Math.max(0, Math.min(CPU_AI_KEYS.length - 1, lv | 0))];;
-const MAP_CASTLE = {m1:'outskirts-watchtower', mf:'hedgerow-burrow', mb:'tidewall-fort', m2:'drowned-bellhouse', m3:'ashen-bastion', m4:'lantern-warren', m5:'acacia-kraal', m6:'wolfsbane-lodge', m7:'coral-spire', m8:'bog-stilt-house', my:'canopy-bower'  };;
-const CPU_BRAMBLE_PASSIVE = {my:'canopy-bower'};;
 const KIND_CASTLE_LEVEL = {skirmish:0, elite:3, boss:8, raidboss:12, finalboss:15};;
 const NODE_MAP_HINT = new WeakMap();;
-const SHIELD_RULE_MULT = {skirmish:1, elite:1.5, champion:1.5, dungeon:1.5, miniboss:2, subboss:2, boss:3, finalboss:3, worldboss:3, raidboss:3, megaraid:3, tutorial:0};;
-const SIDE_MAP_AHEAD = 1;;
 const BRAMBLE_SCALE = 0.5;;
-const BASE_BRAMBLE_HP = {skirmish:[10, 12, 24, 15], elite:16, boss:20};;
 const SKIRMISH_LEADER_FROM_MAP = 2;;
 const LEADER_KINDS = ['elite', 'boss', 'raidboss', 'finalboss'];;
 const ARMOUR_LAYER_MAX = 4;;
@@ -5505,11 +5286,6 @@ const ARMOUR_LAYER_COLOURS = [['#9fd0ff','#3d8bea'], ['#c4b5fd','#7c5ce6'], ['#f
 const EARLY_BRAMBLE_LEAD = 3, EARLY_BRAMBLE_LAST_MAP = 1;;
 let matchLeaderGrantMap = null;;
 const ROAD_CURVE_TOL = .08, ROAD_CURVE_SKIP = new Set(['mtut', 'mx']), ROAD_CURVE_ENDER = {me: '20-A-4'};;
-const ROAD_CURVE_BOSSY = new Set(['boss', 'miniboss', 'subboss', 'finalboss', 'worldboss']);;
-const ROAD_CURVE_SIDE_DR = 0.19;;
-const ROAD_CURVE_LINE = {from: 20, to: 50, floor: .05, first: [.90, .30], last: [.60, .20], miniboss: [.50, .18], boss: [.40, .12], bossBand: [.30, .49], map0Boss: .45};;
-const ROAD_CURVE_SERIES = [{from: 41, to: 60, ref: '21-40', first: [.80, .75], last: [.55, .50], miniboss: [.45, .40], boss: [.35, .30]}];;
-const NIGHT_MAPS = new Set(['m4', 'mg', 'm8', 'mt', 'mj', 'mjd']);;
 const MAP_DAYNIGHT = {
   m4:'off', mg:'off', mj:'off', mjd:'off',
   m8:'night', mt:'night',
@@ -5579,7 +5355,6 @@ const pointerLight = {x:null, y:null, sx:null, sy:null, type:'mouse', moved:0, t
   function kick(){ if(!P.raf) P.raf = requestAnimationFrame(frame); }
   bwLoop(()=>{ const bf = document.getElementById('battlefieldEl'); if(bf && (bf.classList.contains('bf-night-cursor') || bf.classList.contains('bf-lantern'))) kick(); else document.querySelectorAll('.night-cursor-light.is-on').forEach(l=> l.classList.remove('is-on')); }, 500, ()=> !!matchState || !!document.querySelector('.night-cursor-light.is-on'));
 })();;
-const TIER_NUMERAL = ['', 'I', 'II', 'III'];;
 const FIELD_ROWS_KEY = 'bramblewood_field_rows_v1', FIGHT_SERIAL_KEY = 'bramblewood_fight_serial_v1';;
 const FIELD_ROWS_AT_START = new Set(['boon'  , 'quietContemplation'  , 'lumberEvery', 'midsummer', 'dusk', 'restless', 'firstBlood', 'actions', 'collapse', 'terrain', 'night', 'bossSurge', 'enemyOre', 'secondWind', 'permaTide', 'misty', 'rookRow', 'bishopPath', 'canopy', 'undergrowth', 'tallGrass', 'leylines1', 'ashy', 'volcanoGlow', 'fogOfWar'  , 'tunnelWind'  , 'gatorChannels', 'highBranches'  ]);;
 const VOLCANO_LEVELS = {verylow:{label:'Very low', odds:[1,2,3]}, low:{label:'Low', odds:[10,12,14]}, medium:{label:'Medium', odds:[20,22,24]}, even:{label:'1 in 2', odds:[45,50,55]}, high:{label:'High', odds:[60,65,70]}};;
@@ -5677,14 +5452,10 @@ const DARK_CODEX_TEXT = TX('ui.e11-fxx-dark');;
 const WINDY_MAPS = {mc:'windy', md:'windy', m3:'windy', m11:'windy', m10:'gale', mv:'gale'};;
 const VOLCANO_MAPS = new Set(['m11', 'me', 'mx', 'm22']);;
 const VOLCANO_GLOW = {day:4, night:2};;
-const WINRATE_REF_DECKS = __BW_J.WINRATE_REF_DECKS;;
 const ROAD_LEVEL_CURVE = {enemyFrom: 4, enemyGainPerMap: 0.0125, bossMaps: 0  , playerForgeMap: 11, playerForgeLevel: 3, playerRiseFrom: 15, playerRisePerMap: 0.18, enemyKeepsPace: false,
   enemySchedule: {firstMap: 1, lv1To: 4, intro: {2: 5, 3: 10, 4: 15, 5: 20, 6: 30, 7: 40, 8: 60, 9: 80, 10: 100}, introAt: 0.9, introAtLong: 0.75, longWait: 10,
     spreadShare: 0.6, spreadMin: 2, spreadMax: 6, megaBoss: 11}};;
-const LEVEL_STAT_STEPS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];;
-const FORGE_MEAN_GAIN = [[0, 1], [0.025, 2], [0.026, 3], [0.184, 4], [0.184, 5], [0.192, 6], [0.391, 7], [0.392, 8], [0.402, 9], [0.607, 10], [0.71, 11]];;
-const LEGACY_LEVEL_GAIN = [[0, 1], [0.10, 3], [0.20, 6], [0.30, 9], [0.35, 10], [0.45, 11]];;
-const REF_PREPARED_SIGHT = {max: 2, cards: ['star-nosed-mole', 'cave-olm']};;
+if(typeof window !== 'undefined' && window.__BW_WORDS) bwWordsApply();;
 const BW_GROUP_URLS = __BW_URLS.group, BW_GROUP_PENDING = {};;
 let bwAdminGroupP = null;;
 let bwFxP = null;;
@@ -5738,9 +5509,6 @@ let pl1XpPending = (()=>{ try{ const v = JSON.parse(localStorage.getItem(PL2_XP_
 const PL2_MOMENTS_KEY = 'bramblewood_pl2_map_moments_v1';;
 setTimeout(()=>{ try{ if(pl1XpPending) pl1XpOnMapSoon(); }catch(e){} }, 2500);;
 var milestoneCheckTimer = null;;
-const DOPA_BUSY = '.fxv-chest, #packOpenOverlay, .rr-stage, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen, #bwLoader, .name-prompt-overlay';;
-const DOPA_SOFT = '.rr-ico, .qf-ribbon';;
-const DOPA_AFTER_LEVEL = '.fxf-lvlh, .pl1-xp-float';;
 const DOPA_AGAIN = new Set(['rank', 'achv', 'level']);;
 let dopaQ = [], dopaQT = null, dopaTap = null, dopaResultsAt = 0, dopaItems = null, dopaCurJob = null;;
 if(typeof document !== 'undefined') document.addEventListener('pointerdown', e=>{ dopaTap = {x: e.clientX, y: e.clientY, t: performance.now()}; }, {capture: true, passive: true});;
@@ -5787,7 +5555,6 @@ const STAT_MEDALS = [
   {counter:'energyConquest', label:'Energy spent', icon:'⚡', steps:[200, 2000, 10000, 50000]},
 ];;
 const MEDAL_NAMES = ['Bronze','Silver','Gold','Platinum'];;
-const MEDAL_ICONS = ['🥉','🥈','🥇','💠'];;
 var STEAM_ACHIEVEMENTS = [
   {id:'FIRST_WIN', name:'First Victory', desc:'Win a battle.'},
   {id:'FIRST_MAP_CLEARED', name:'Trailblazer', desc:'Clear a map.'},
@@ -5813,9 +5580,6 @@ const QUEST_RANK_REWARD = {
   D:{gold:40, dust:50, xp:25}, C:{gold:50, dust:60, xp:30}, B:{gold:60, dust:70, xp:40}, A:{gold:100, dust:110, xp:70},
   S:{gold:280, dust:300, gems:6, xp:180}, SS:{gold:560, dust:600, gems:15, xp:360}, SSS:{gold:1100, dust:1200, gems:30, metal:3, xp:750}};;
 econScaleTable('notices', QUEST_RANK_REWARD);;
-const QUEST_SHOWN_RANKS = new Set(['A','S','SS','SSS']);;
-const QUEST_KIT_ITEMS = {daily:{A:1, S:1, SS:2, SSS:3}, weekly:[3, 2, 1]};;
-const QUEST_RAID_TICKET_CHANCE = {S:0.4, SS:0.6, SSS:1};;
 const SKIRMISH_KIT_PER_DAY = 3, KIT_DROP_PER_ENERGY = 0.02;;
 const SKIRMISH_KIT_WEIGHT = {draught:5, kindling:5, scoutmap:4, honeycake:4, whetstone:3, caltrops:3, firepot:2};;
 const DAILY_QUEST_SLOTS = [0, 0, 0, 6, 12, 18];;
@@ -5829,7 +5593,6 @@ const DAILY_QUEST_KINDS = [
   {counter:'raidsJoined', goals:[1,1,2,2,3,4,5], label:g=> `Join ${g===1?'a Raid':g+' Raids'}`, needs:'raid'},
 ];;
 let _rrTally = null, _rrFade = 0;;
-const QUEST_ICON = {energyConquest:'⚡', pvpTickets:'🎟️', unitsDefeated:'⚔️', wins:'🏆', conquestWins:'🗺️', pvpWins:'🥊', raidsJoined:'🐙'};;
 const ERRANDS_KEY = 'bramblewood_errands_v1', ERRANDS_MAX = 3, ERRAND_OFFER_CHANCE = 0.15, ERRAND_PAY_MULT = 2.5;;
 const ERRAND_TEMPLATES = [
   {id:'mole-ridge', title:'The Cousin Past the Ridge', who:'mole', ask:'My cousin is stuck past the next ridge. Could you clear the road for him?', counter:'conquestWins', goal:3, label:'Clear 3 Conquest fights for Pip’s cousin', mu:0.06, thanks:'He made it home! He says thank you. Well, he squeaked.'},
@@ -5840,21 +5603,17 @@ const ERRAND_TEMPLATES = [
   {id:'hedgehog-bully', title:'The Bully on the Road', who:'hedgehog', ask:'There’s a big bully on this road. Beat a few of his friends so he backs off?', counter:'conquestWins', goal:2, label:'Clear 2 Conquest fights for Thimble', mu:0.04, thanks:'He backed off! I’m not scared of him anymore. Much.', shard:true},
   {id:'heron-feast', title:'Wade’s Feast', who:'heron', ask:'I’m hosting a feast. I need a hundred-odd things caught. Well, twenty.', counter:'unitsDefeated', goal:20, label:'Defeat 20 enemy units for Old Heron Wade’s feast', mu:0.08, thanks:'A feast to remember. Take a plate. And this.', shard:true},
 ];;
-const QUEST_SEEN_KEY = 'bramblewood_quest_seen_v1';;
 let noticesSubTab = 'notices';;
-const ECON3_NOTE_FALL_MS = 760;;
 let questsKeyHandler = null;;
 let noticeShakeT = 0;;
 const AutoB = (typeof BramblewoodAutobattle!=='undefined') ? BramblewoodAutobattle : null;;
 const AB_RUN_KEY = 'bramblewood_ab_run_v1';;
 const AB_GHOSTS_KEY = 'bramblewood_ab_ghosts_v1';;
 let abLastFight = null;;
-const _abPoolCache = {};;
 const PVP_TICKETS_PER_DAY = 10;;
 const PVP_TICKETS_KEY = 'bramblewood_pvp_tickets_v1';;
 const PVP_DECKS_KEY = 'bramblewood_pvp_decks_v1';;
 const PVP_TICKET_REGEN_MS = 60 * 60 * 1000;;
-const PVP_RECENT_KEY = 'bramblewood_pvp_recent_owners_v1';;
 const PVP_STD_STAGE = 100, PVP_STD_DECKS_KEY = 'bramblewood_pvp_std_decks_v1';;
 const ASYNC_MATCH_KEY = 'bramblewood_async_match_v1';;
 const RESUME_KEY = 'bramblewood_resume_match_v1';;
@@ -6619,7 +6378,6 @@ const MO5_OLD_CHAIN = {"m1":[""],"mf":["m1"],"mq":["mf"],"mb":["mq"],"mp":["mb"]
 const MO4_OLD_CHAIN = {"m1":[""],"mf":["m1"],"mq":["mf"],"mb":["mq"],"mp":["mb"],"mc":["mp"],"mw":["mc"],"m8":["mw"],"mu":["m8"],"mh":["mu"],"mr":["mh"],"mo":["mr"],"mk":["mo"],"m2":["mk"],"m7":["m2"],"mj":["m7"],"ml":["mj"],"m5":["ml"],"my":["m5"],"md":["my"],"mpd":["md"],"mt":["mpd"],"m6":["mt"],"mi":["m6"],"mif":["m6","17-1",""],"m10":["mi"],"mv":["m10"],"m21":["mv"],"m22":["m21"],"m3":["m22"],"m9":["m3"],"me":["m9"],"m11":["me"],"m4":["m11"],"mwg":["m4"],"mbb":["mwg"],"mjr":["mbb"],"mn":["m4","8-8","mt"],"mjd":["m4","8-8","mn"],"m23":["mjr"],"m24":["m23"],"tw":["m24"],"mtut":["m1","",""],"mg":["mb","2-2","mu"],"mz":["mu","7-6","mh",2],"mx":["m11","20-10",""],"ms":["mw","5-7","m7"],"mm":["m8","6-8","mh"],"mlb":["m4","",""],"muc":["m10","",""]};;
 const MO3_OLD_CHAIN = {"m1":[""],"mf":["m1"],"mq":["mf"],"ml":["mq"],"mb":["ml"],"mc":["mb"],"mp":["mc"],"mw":["mp"],"m8":["mw"],"mu":["m8"],"mh":["mu"],"mr":["mh"],"mo":["mr"],"mk":["mo"],"m2":["mk"],"m7":["m2"],"mj":["m7"],"m5":["mj"],"my":["m5"],"md":["my"],"mpd":["md"],"mt":["mpd"],"m6":["mt"],"mi":["m6"],"m10":["mi"],"mv":["m10"],"m21":["mv"],"m22":["m21"],"m3":["m22"],"m9":["m3"],"me":["m9"],"m11":["me"],"m4":["m11"],"mn":["m4"],"mlb":["mn"],"mjd":["mn"],"m23":["mjd"],"m24":["m23"],"tw":["m24"],"mtut":["m1","",""],"mg":["mb","2-2","mu"],"mz":["mu","7-6","mh",2],"mx":["m11","20-10",""],"ms":["mw","5-7","m7"],"mm":["m8","6-8","mh"],"muc":["m10"]};;
 const RANK_ORDER = ['E','D','C','B','A','S','SS','SSS'];;
-const SSS_FAST_ROUND = 8;;
 const RANK_MULT = {E:0.6, D:0.8, C:1, B:1.05, A:1.1, S:1.11, SS:1.12, SSS:1.13};;
 const RANK_BONUS = {};; Object.keys(RANK_MULT).forEach(k=> RANK_BONUS[k] = RANK_MULT[k] - 1);;
 const MAP_DECOR = {
@@ -6651,13 +6409,10 @@ const MAP_BIOMES = {
   castle:  {trees:['🏰','🗼','🏰'], small:['🪨','🛡️','⚔️','🪙','🌿','🚩'], mover:{emoji:'🕊️', kind:'bird', n:2}},
 };;
 const MAP_BIOME_OF = {mfs:'tundra', mtp:'beach', msr:'reef', mcq:'cave', mbs:'warfield', mpc:'desert', mdv:'desert', mtr:'swamp', mbc:'desert', mkf:'reef', mbk:'castle', mfj:'tundra'  , mtg:'meadow', mcm:'savanna', mrf:'warfield', mdd:'forest', msf:'forest', msn:'forest'  , mwg:'water', mbb:'forest', mjr:'swamp', mif:'tundra'  , mm:'swamp', mj:'reef', mjd:'reef'  , mx:'ash', me:'ash', ms:'swamp', mn:'cave', mv:'alpine', mi:'tundra', mo:'forest', mq:'meadow', mf:'forest', mb:'beach', mg:'cave', mu:'forest', mp:'water', mc:'alpine', mw:'swamp', mk:'reef', mh:'meadow', mr:'forest', ml:'meadow', mt:'tundra', md:'desert'  , my:'forest', m1:'meadow', m2:'water', m3:'ash', m4:'cave', m5:'savanna', m6:'tundra', m7:'reef', m8:'swamp', m9:'forge', m10:'alpine', m11:'ash', m21:'alpine', m22:'frostfire', m23:'warfield', m24:'castle', mpd:'paledesert'  , mtut:'meadow', m12:'forest', m13:'savanna', m14:'ash'};;
-const EMOJI_FACES_RIGHT = new Set(['🦖','🦕','🐎','🏇','🦄','🐉']);;
 let mapMoverToken = 0;;
 const mapMoverPos = {};;
 const MAP_FX_SPOTS = __BW_J.MAP_FX_SPOTS;;
-const mfxState = {last: 0, stamps: [], per: {}};;
 const snailPos = {};;
-const crystalSpots = {};;
 const CONQUEST_NODE_REWARDS = {
   skirmish:  {first:{gold:40, dust:20},  repeat:{gold:8,  dust:0}},
   elite:     {first:{gold:70, dust:68},  repeat:{gold:14, dust:5}},
@@ -6667,8 +6422,6 @@ const CONQUEST_NODE_REWARDS = {
   miniboss:  {first:{gold:95, dust:115}, repeat:{gold:18, dust:7}},
 };;
 const FIRST_CLEAR_MAP_STEP = {gold: 0.10, dust: 0.05};;
-const UI_FLAGS_KEY = 'bramblewood_ui_flags_v1';;
-const UI_FLAG_DEFAULTS = {newSkillRibbon:false};;
 const S_FIND_CHANCE = 0.12, S_FIND_FROM_MAP = 5;;
 const MAP_PAID_KEY = 'bramblewood_map_paid_v1';;
 let mapTravel = null, mapTravelRuns = 0;;
@@ -6677,12 +6430,9 @@ const LAST_MAP_KEY = 'bramblewood_last_map_v1';;
 var mapResumeTried = false, mapResumed = null;;
 const PRO_SKIRMISHES = bwDataInit('pro-fights', 'PRO_SKIRMISHES');;
 const PRO_KEY_RE = /^\d+(?:-[A-Z])?-(?:B?PRO-\d+|REF|SK|WK)$/;;
-const XREF_KEY_RE = /^\d+(?:-[A-Z])?-REF$/;;
-const SKIRM_SPECIAL_ODDS = 0.25;;
 const BAL24_PRO_MARKS = bwDataInit('admin-data', 'BAL24_PRO_MARKS');;
 const REF6_LABELS = bwDataInit('admin-data', 'REF6_LABELS');;
 let skirmPending = null;;
-const SKIRM_YOU_KEY = 'bramblewood_skirm_you_v2';;
 var skirmDraw = null;;
 const PRO_NODE_CACHE = new Map();;
 const REF_PLAY_KEY = 'bramblewood_ref_play_v1', XREF_VS_KEY = 'bramblewood_xref_vs_v1';;
@@ -6705,8 +6455,6 @@ let mapLayoutGrid = 5;;
 let mapLayoutSnapshot = null;;
 let mapLayoutSnapshotMap = null;;
 let conquestLinkEdit = false, conquestLinkFrom = null;;
-const SE_FIELD_LABEL = {armour:'Skirmish Armour', armourLayers:'bonus health layers', cardLevels:'card levels', leaders:'leaders', name:'name', icon:'icon', kind:'kind', hqHp:'bramble Health', flavor:'flavour', deck:'enemy deck', requires:'requirements', characterId:'bramble', battleMode:'battle mode', enemyBehaviour:'out-of-moves behaviour', ai:'CPU difficulty', revealDeck:'deck reveal', dialogue:'dialogue', rewards:'rewards'};;
-const TUT_MAP_OPEN_KEY = 'bramblewood_tut_map_opened_v1';;
 let conquestSelectedMap = CONQUEST_MAPS[0].id;;
 let conquestSelectedNodeKey = null;;
 (function closeNodePanelOnOutsideClick(){
@@ -6745,14 +6493,8 @@ const DAILY_DUNGEONS = [
   {mapId:'mlb', mapNumber:33, slot:2, icon:'🦡', goldLeavesEveryClear:true},
   {slot:3, mapNumber:57, icon:'🗿'},
 ];;
-const DAILY_DUNGEON_PAY = {mm: {dust: 69, gold: 46}, muc: {blossoms: 63}};;
-const DAILY_DUNGEON_WEEK = {keysPerDay: 3, mondayKeys: 1, dungeons: 2};;
 const DUNGEON_TICKETS_KEY = 'bramblewood_dungeon_tickets_v1', DUNGEON_TICKETS_CAP = 3;;
 const DUNGEON_KEY_CAP_KEY = 'bramblewood_dungeon_key_cap_v1', DUNGEON_KEY_CAP_MAX = 5;;
-const DUNGEON_KEY_CAP_STEPS = [
-  {cap:4, cost:{gold:800, dust:400}, strange:1},
-  {cap:5, cost:{gold:2000, dust:1000}, strange:1},
-];;
 try{ PROGRESS_KEYS.push(DUNGEON_KEY_CAP_KEY); PROGRESS_MERGE_KEYS[DUNGEON_KEY_CAP_KEY] = (a, b)=> String(Math.max(parseInt(a, 10) || 0, parseInt(b, 10) || 0)); }catch(e){};
 document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('#forgeKeyCapBtn'); if(!b) return; e.preventDefault();
   const t = raiseDungeonKeyCap(); if(!t){ try{ denyShake(b); }catch(_){} try{ SoundKit.deny && SoundKit.deny(); }catch(_){} showToast(TX('toast.keyring-short'), 'warn'); return; }
@@ -6763,12 +6505,9 @@ let cloudPremium = false;;
 let pl2ArenaPane = 'modes';;
 document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('.dungeon-key-btn'); if(b){ e.preventDefault(); openDungeonsFromKey(); } });;
 const CoopM = (typeof BramblewoodCoop!=='undefined') ? BramblewoodCoop : null;;
-const GD_LIVE_MAX_BEFORE_SQL = 2;;
-const GD_PEER_KEY = 'bramblewood_gd_peer_v1';;
 const GD = {s:null, phase:'closed', kind:'local', code:'', paid:[], energyPaid:0, defs:null, defsHash:'', invites:[], inviteSub:null, server4p:null, roomId:null,
   floorEnd:null, endInfo:null, joinTimer:null, leaveArm:0, hub:null, startSeed:0, note:'', typeId:'hollow'  };;
 const GD_OPEN_AFTER_MAP = 16;;
-const GD_THEMED_NAME = {hollow: 'ui.res4-gd-hollow'};;
 document.addEventListener('click', e=>{
   const b = e.target && e.target.closest && e.target.closest('[data-gd-open]'); if(!b) return;
   e.preventDefault(); const k = b.dataset.gdOpen;
@@ -6777,10 +6516,7 @@ document.addEventListener('click', e=>{
   if(k === 'join'){ const card = b.closest('.dg-card'), inp = (card && card.querySelector('.gd-code-in')) || document.getElementById('gdJoinCode'); return gdJoin(String(b.dataset.code || (inp && inp.value) || '').trim().toUpperCase()); }
   gdCreate(k === 'solo', b.dataset.gdType);
 });;
-const GD_LOCAL_CODES_KEY = 'bramblewood_gd_local_codes';;
-const GD_LEDGER_KEY = 'bramblewood_gd_ledger_v1';;
 const DUNGEON1_BANNER_MS = 2600;;
-const DUNGEON1_PACE = {sameRow: 2, nextRow: 1.4, singleBeat: 900, singleBeatLow: 420};;
 const GD_FULL_PAY_PER_DAY = 1, GD_REPEAT_PAY_MULT = 0.2, GD_DUO_PAY_MULT = 1.25, GD_PAY_DAY_KEY = 'bramblewood_gd_pay_day_v1';;
 const FREE_RETRY_KEY = 'bramblewood_free_retry_v1';;
 let cqNoteFolded = null;;
@@ -6809,20 +6545,14 @@ const GAME_TIPS = [
   TX('tutorial.out-of-moves-many-rivals-surrender'),
   TX('tutorial.more-opens-up-as-you-cross'),
 ];;
-const CARD_REWARD_CLAIMED_KEY = 'bramblewood_card_rewards_claimed_v1';;
 const CARD_RANK_STEP_MAPS = 20;;
 const CARD_RANK_CAP = 'S', CHALLENGE_CARD_RANK = 'SS';;
-const CARD_REWARD_GOT_KEY = 'bramblewood_card_rewards_got_v1';;
 let pendingDeckSwap = null;;
-const TEACH_KEYS = ['flying', 'swimmer', 'diurnal'];;
 const TEACH_SAY = {flying:'It flies: ground units miss it half the time.', swimmer:'It swims: in the river\'s Flood rounds it gets stronger.', diurnal:'It loves the day: it gets stronger in sunlight.'};;
 const SWAP_DECLINES_KEY = 'bramblewood_swap_declines_v1';;
 const SWAP_OFFERS_KEY = 'bramblewood_swap_offers_v1', SWAP_OFFERS_MAX = 10, SWAP_TUTORIAL_FLAG = 'swap:tutorialDone';;
-const SWAP_CLEAR_MARGIN = 0.1;;
 const SWAP_MUCH_BETTER_MARGIN = 0.35, SWAP_MUCH_BETTER_MIN_GAIN = 2, SWAP_MUCH_BETTER_FROM_MAP = 2;;
 const SWAP_SKIP_SOURCES = new Set(['admin', 'adminGrant', 'test', 'sandbox', 'devGrant', 'tutorialReward', 'tutorialBonus', 'baseGrowth', 'starterDeck', 'materia']);;
-const MULTI_SWAP_FIRST_FLAG = 'swap:multiFirst';;
-const MULTI_SWAP_AGAIN_MS = 800;;
 let mapTitleHoldUntil = 0, mapTitleHoldSince = 0;;
 let mapTitleDue = false;;
 const PL1_SWAPPED_OUT_KEY = 'bramblewood_swapped_out_v1';;
@@ -6840,14 +6570,12 @@ document.addEventListener('keydown', e=>{
 const conquestFogSeen = {}, conquestFogLift = {};;
 let conquestDetailsKey = null, mapBossRevealRuns = 0;;
 const MAP_BOSS_SEEN_KEY = 'bramblewood_boss_reveal_v1';;
-const RAID_BOSSES = __BW_J.RAID_BOSSES;;
 const RAID_ATTEMPTS_KEY = 'bramblewood_raid_attempts_v1';;
 let _raidStateCache = null;;
 const ONLINE_RAID_VISIBLE = false;;
 const RAID_DEFS_BASE = __BW_J.RAID_DEFS_BASE;;
 const RAID_DEFS_KEY = 'bramblewood_raid_defs_v1';;
 const RAID_PART_ATTEMPTS_KEY = 'bramblewood_raid_part_attempts_v1';;
-const RAID_CLAIMS_KEY = 'bramblewood_raid_claims_v1';;
 const RaidM = (typeof BramblewoodRaid!=='undefined') ? BramblewoodRaid : null;;
 let raidDefEdits = {};;
 try{ raidDefEdits = JSON.parse(localStorage.getItem(RAID_DEFS_KEY)||'{}') || {}; }catch(e){ raidDefEdits = {}; };
@@ -6863,7 +6591,6 @@ const RAID_INSTANCE_KEY = 'bramblewood_raid_instance_v1';;
 const RAID_AUTO_KEY = 'bramblewood_raid_auto_v1';;
 try{ PROGRESS_KEYS.push(RAID_AUTO_KEY); PROGRESS_MERGE_KEYS[RAID_AUTO_KEY] = (a, b)=>{ let x = {}, y = {}; try{ x = JSON.parse(a || '{}') || {}; }catch(e){} try{ y = JSON.parse(b || '{}') || {}; }catch(e){} return JSON.stringify(Object.assign({}, y, x)); }; }catch(e){};
 const liveRaidRestarts = {};;
-const raidInstanceAsked = {};;
 const WORLD_EVENTS_SEEN_KEY = 'bramblewood_world_events_seen_v1';;
 let net1WorldCheckAt = 0;;
 const NET1_WORLD_MS = 15*60*1000;;
@@ -6871,50 +6598,23 @@ const RAID_STRUCK_KEY = 'bw_raid_struck_v1';;
 setTimeout(()=>{ net1WorldCheck(); bwLoop(net1WorldCheck, NET1_WORLD_MS); }, 20000);;
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && net1WorldCheckAt && Date.now() - net1WorldCheckAt >= NET1_WORLD_MS) net1WorldCheck(); });;
 window.addEventListener('focus', ()=>{ if(!document.hidden && net1WorldCheckAt && Date.now() - net1WorldCheckAt >= NET1_WORLD_MS) net1WorldCheck(); });;
-const RAID_READ_TRIES = 3;;
 const _raidNowCache = {};;
-const RAID_CLAIM_CUR_WEIGHT = {gold:1, dust:2, metal:3, gems:3, kroon:3};;
-const RAID_CLAIM_CARD_WEIGHT = {starter:2, common:2, uncommon:3, rare:3, veryrare:4, superrare:4, epic:4, heroic:5, legendary:5, mythic:5};;
 if(typeof document !== 'undefined') document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('[data-rw3-card]'); if(!b || b.closest('.fxf-rcs')) return; openRaidRewardCard(b.getAttribute('data-rw3-card')); });;
 const TrenchM = (typeof BramblewoodTrench!=='undefined') ? BramblewoodTrench : null;;
-const raidAllyCache = {};;
 const RAID_BOSS_ATK = 0.6, RAID_BOSS_HP = 0.7;;
 const RAID_TUNE_DEFAULTS = {bossAtkPct: RAID_BOSS_ATK, bossHpPct: RAID_BOSS_HP, raiderCastleBonus: 0, alliesPerTurn: 1, rowCap: 2};;
-const raidBRCache = new Map();;
 const RAID_BOSS_UNIT_ROUNDS = new Set([3, 7, 11, 15, 19]);;
-const RAID_BOSS_UNIT_NAMES = {'kraken-spawnling':'Kraken Brute', 'goliath-tentacle':'Crushing Tentacle', 'humpback-elder':'Leviathan Elder', 'orca-vanguard':'Orca Warlord',
-  'goliath-broodmother':'Broodmother Ascendant', 'vampire-squid':'Vampyre Matriarch', 'coral-reef-shark':'Reef Tyrant', 'glass-octopus':'Mirror Octopus', 'abyss-lantern-squid':'Abyssal Beacon'};;
-const RAID_BRAMBLES = {goliath: {nameTx: ()=> TX('ui.u3-goliath-bramble'), icon:'🪸', art:'assets/raids/krakens-reef.svg?v=4dd834f755',
-  parts: {core: {nameTx: ()=> TX('ui.goliath-core-bramble'), icon:'🌊'}}}};;
-const RAID_ROW_DECK_SIZE = 20;;
 const RAID_BOSS_PLAY_ROWS = [1, 2];;
-const RAID_COLUMN_STAGGER_MS = 250;;
-const RAID_COLUMN_STAGGER_LOW_MS = 150;;
-const RAID_SMACK_BACK_CHANCE = 2/3;;
 window.bwRaidRankEmblemHTML = raidRankEmblemHTML;;
-const RAID_ATTEMPT_PAY = {goldPer: 24, dustPer: 95};;
 const TUTORIAL_STAGE_COUNT = 2;;
 const TUTORIAL2_KEY = 'bramblewood_tutorial2_done_v1';;
 const MAP_REVEALED_KEY = 'bramblewood_map_revealed_v1';;
 setTimeout(healTutorial2Flag, 0);;
 const TUTORIAL_SEED = 20261005;;
 const STARTER_SHOWN = 8, STARTER_BASE_SIZE = 17;;
-const PG_STARTER_TOP_UP = ['pond-duck', 'acorn-chipmunk', 'cottontail', 'chipmunk-forager', 'river-carp', 'burrow-rabbit', 'meadow-rabbit', 'duckling', 'harvest-mouse', 'sheep', 'garden-snail', 'earthworm', 'guppy'];;
 const TUTORIAL_FACTION_REWARDS = [3, 3];;
 const TUT_FACTION_RW_KEY = 'bramblewood_tut_faction_rewards_v1';;
 PROGRESS_KEYS.push(TUT_FACTION_RW_KEY);;
-const TUTORIAL_COST1_IDS = { otters: ['lucky-hopper','chipmunk-cavalry','jackrabbit-sprinter'], hummingbirds: ['dominion-nestguard'] };;
-const TUTORIAL_COMBO_IDS = { otters: ['monarch-wingblade','termite-mound','swarm-matriarch','migration-leader'], hummingbirds: ['dominion-nestguard'] };;
-const TUTORIAL_WAIT_CONTRAST_IDS = { hummingbirds: ['sunthroat-courier','voidfeather-scout'] };;
-const TUTORIAL_STAGE_META = [
-  null,
-  {title:TX('tutorial.tutorial'), teaches:TX('tutorial.the-basics'), lesson:TX('tutorial.play-cards-attack-and-chip-away')},
-  {title:TX('tutorial.tutorial-part-2'), teaches:TX('tutorial.your-leader-the-sky-and-castle'), lesson:TX('tutorial.summon-your-leader-when-you-can')},
-  {title:TX('tutorial.build-your-bench'), teaches:TX('tutorial.arranging-your-deck'), lesson:TX('tutorial.pick-your-own-lineup-from-this')},
-  {title:TX('tutorial.patience-pays'), teaches:TX('tutorial.wait-1-monsters'), lesson:TX('tutorial.these-come-in-strong-but-need')},
-  {title:TX('tutorial.spend-wisely'), teaches:TX('tutorial.cost-1-lumber-monsters'), lesson:TX('tutorial.bigger-bodies-but-you-have-to')},
-  {title:TX('tutorial.best-of-both'), teaches:TX('tutorial.combining-wait-and-cost'), lesson:TX('tutorial.the-strongest-cards-ask-for-both')},
-];;
 let factionCountdownTimer = null;;
 const FACTION_LORE = {
   otters: {name:'Rivergate Otters', lore:'Rivergate was raised dam by dam by otters who never forget a flood, and never forgive one.', play:'They fight in shield walls: tough, armoured units that hold a lane and win the long fight.'},
@@ -6956,8 +6656,6 @@ let tutorialPickerSelected = null;;
 var tutorialRewardPopPending = false;;
 const rel3Moment = {xp: 0, lvl: 0};;
 const FACTION_COPY_LEVEL0 = false;;
-const EGG_CHOICE_KEY = 'bramblewood_egg_choice_v1';;
-const EGG_CHOICE_RARITY = ['common','uncommon','quest','rare','veryrare','superrare','epic','heroic','unique','questunique','legendary','mythic'];;
 let eggChoiceOpen = false, eggChoiceTimer = null;;
 if(typeof document !== 'undefined' && !document.getElementById('eggChoiceCss')){ try{ const st = document.createElement('style'); st.id = 'eggChoiceCss'; st.textContent = '@keyframes eggChoiceShake{0%,100%{transform:translate(-50%,-50%) rotate(0)}10%{transform:translate(-50%,-50%) rotate(-7deg)}20%{transform:translate(-50%,-50%) rotate(6deg)}30%{transform:translate(-50%,-50%) rotate(-5deg)}40%{transform:translate(-50%,-50%) rotate(4deg)}50%{transform:translate(-50%,-50%) rotate(0)}}.egg-choice-ov .egg-choice-bg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);opacity:.55;filter:saturate(1.1) blur(.5px);pointer-events:none;z-index:0;animation:eggChoiceShake 1.4s ease-in-out infinite;transform-origin:50% 85%}.egg-choice-ov .egg-choice-modal{position:relative;z-index:1}@media (prefers-reduced-motion: reduce){.egg-choice-ov .egg-choice-bg{animation:none}}'; (document.head || document.documentElement).appendChild(st); }catch(e){} };
 if(typeof document !== 'undefined') scheduleEggChoice(2500);;
@@ -7008,7 +6706,6 @@ const Registry = {
 };;
 const CONQUEST_DEFAULT_MODE = 'open';;
 const conquestBattleModePick = {};;
-const fightTickets = {};;
 let fightRewardServerMissing = false;;
 const FIGHT_PAY_KEY = 'bw_fight_pay_v1', fightPayOwn = new Set();;
 const fightPaid = r=> !r.error && !!r.data && !!r.data.decided && !!r.data.paid;;
@@ -7017,8 +6714,6 @@ bwLoop(syncDungeonChip, 500, ()=> !!matchState);;
 let matchDefsOverlay = {};;
 const ENDLESS_FLOOR_CURVE = {floorMaps: 0.5, floorPct: 0, levelCap: 11};;
 const EARLY_ENEMY_LEVEL = {0: [0], 1: [0, 0.25, 0.25, 0.5, 0.5]};;
-const ENEMY_PACE_CACHE = new Map();;
-const LEGACY_STEP = {1: 0.10, 3: 0.10, 6: 0.10, 9: 0.10, 10: 0.05, 11: 0.10};;
 const expQuestName = x=> TX('ui.exl-q-' + x.id.replace(/\d+$/, ''), {n: x.n});;
 let expQuestMet = [];;
 const EXP_LEVEL = 10, EXP_CPU = 2;;
@@ -7042,66 +6737,15 @@ let expGuardSkip = false;;
 const EXP_TUT_KEY = 'bramblewood_ex_tut_v1', EXP_TUT_LINES = ['1', '2', '3', 'way', '5', '4', '7']  , EXP_TIPS = 6;;
 PROGRESS_KEYS.push(EXP_TUT_KEY);; PROGRESS_MERGE_KEYS[EXP_TUT_KEY] = (a, b)=>{ const x = (()=>{ try{ return JSON.parse(a) || {}; }catch(e){ return {}; } })(), y = (()=>{ try{ return JSON.parse(b) || {}; }catch(e){ return {}; } })();
   return JSON.stringify({seen: Object.assign({}, x.seen, y.seen), off: x.off || y.off ? 1 : 0}); };;
-const RIVAL_TAUNTS = {
-  skirmish: ['These woods are ours. Turn back.', 'You’re a long way from your castle, little one.', 'Another stray from the walls? Easy pickings.', 'We heard you coming three trees ago.', 'Hand over the acorns and nobody gets hurt.', 'Wrong path, traveller.'],
-  elite: ['You beat the scouts. Now meet the real patrol.', 'Word travels fast. So will you — back home.', 'We’ve trained for someone like you.', 'Impressive, for an outsider. It ends here.'],
-  boss: ['So you’re the one making all the noise.', 'The whole wood heard you coming. I’ve been waiting.', 'Everything you’ve beaten so far answers to me.', 'Bold. Foolish, but bold.'],
-  raidboss: ['The deep remembers every challenger. None returned.'],
-};;
-const PEOPLE_OF_ARCHETYPE = {
-  Otter:'legion', Fish:'legion', Beaver:'legion',
-  Hummingbird:'tribes',
-  Mouse:'road', Raccoon:'road', Traveller:'road',
-  Wolf:'beast', Fox:'beast', Cat:'beast', Bear:'beast', Dog:'beast', Snake:'beast', Reptile:'beast', Arachnid:'beast', Dragon:'beast', Bat:'beast', Eagle:'beast', Owl:'beast',
-  Insect:'hive', Ants:'hive', Bee:'hive', Worm:'hive',
-  Cetacean:'deep', Cephalopod:'deep',
-};;
-const PEOPLES = {
-  legion: {name:'Rivergate Legion', icon:'🛡️'},
-  tribes: {name:'Sunfeather Tribes', icon:'🪶'},
-  road:   {name:'Road-folk', icon:'🧳'},
-  beast:  {name:'Wild beasts', icon:'🐾'},
-  hive:   {name:'The Hive', icon:'🐝'},
-  deep:   {name:'The Deep', icon:'🌊'},
-  folk:   {name:'Woodland folk', icon:'🌾'},
-};;
-const PEOPLE_TAUNTS = {
-  legion: {skirmish:['Shields up. Hold the line.', 'Halt. This road belongs to Rivergate.', 'Form ranks! Outsider on the bridge.', 'By order of the Marshal: turn back.'],
-           elite:['Third century, advance on my mark.', 'You beat a patrol. This is a cohort.'], boss:['Rivergate does not break. Rivergate does not bend.', 'I have held this river for twenty winters. Try me.']},
-  tribes: {skirmish:['The Bloom sings for us today!', 'Count our colours, stranger. Then run.', 'Too slow, ground-walker!', 'Our feathers are painted for war.'],
-           elite:['The whole tribe is watching. Make it a good fall.', 'Our big friends are hungry. Shall we introduce you?'], boss:['Every tribe on the cliffs knows my song. Now you will too.', 'The sky is ours. The ground is borrowed.']},
-  road:   {skirmish:['Toll’s three acorns, friend. Or everything you’re carrying.', 'Nice pack. Be a shame if it changed owners.', 'Everything’s for sale. Even your way past.', 'Nothing personal. Business is slow.'],
-           elite:['The whole caravan’s in on this one, I’m afraid.'], boss:['Every road in Bramblewood pays the King. You’re overdue.']},
-  beast:  {skirmish:['You smell like supper.', 'Mine. This ground is mine.', 'Run. It’s more fun when you run.', '*low growl*'],
-           elite:['The pack has your scent now.'], boss:['I have eaten bigger heroes than you.', 'Talk all you like. I’m only listening for the crunch.']},
-  hive:   {skirmish:['We see you. We are many.', 'We do not hate you. We simply need the ground.', 'We have counted you. You are not enough.'],
-           elite:['We have sent more of us.'], boss:['We are the hill. The hill does not fall.']},
-  deep:   {skirmish:['The water remembers you, little thing.', 'Down here, nothing is ever lost. Only kept.'],
-           elite:['The current turns against you.'], boss:['The deep remembers every challenger. None returned.']},
-  folk:   {skirmish:['Another army through the turnips? Not today.', 'We just want the war somewhere else.', 'Mind the crops. And our fists.'],
-           elite:['The whole village turned out for you.'], boss:['This is our home. We’ll defend it ourselves.']},
-};;
-const PEOPLE_NAME_HINTS = [
-  ['tribes', /hummingbird|crimson-wing|cobalt-talon|mosswing|gold-throat|violet-vane|voidfeather|sunthroat|sunfeather|sunspire/],
-  ['legion', /otter/],
-  ['road', /(^|-)(mouse|mice|rat|rats|raccoon|panda)(-|$)/],
-  ['deep', /kraken|octopus|squid|cuttlefish|nautilus|whale|orca|narwhal|dolphin|humpback|moray|(^|-)eel(-|$)|leviathan/],
-  ['hive', /(^|-)(ants?|bees?|wasps?|hornets?|termites?|hive|swarm|moth|beetle|locust|colony)(-|$)/],
-  ['beast', /wolf|fox|(^|-)cat(-|$)|lynx|panther|jaguar|cheetah|lion|leopard|tiger|hyena|jackal|bear|grizzly|snake|adder|viper|constrictor|croc|alligator|gator|monitor|komodo|scorpion|spider|widow|shark|condor|eagle|hawk|vulture|owl|(^|-)bat(-|$)|wyrm|dragon|yeti|troll/],
-];;
-const TEXT_FX = ['dance', 'jiggle', 'flicker', 'gradient'];;
 const CD1_BOSS_MS = 1400;;
 const RV2_SIDE_CLASS = {mp:'delve', mg:'delve', mz:'challenge', mj:'delve', mq:'challenge', ms:'challenge', mv:'challenge', mn:'delve', my:'delve', mpd:'delve', me:'challenge', mx:'boss', mo:'challenge', mi:'challenge', m9:'delve'};;
 const RV2_SIDE_UNIQUE = {delve: 3, challenge: 1, ask: 2, boss: 5};;
-const rvTileEntries = new Map();;
 const RV_FLIPS_KEY = 'bw_rv_flips_v2';; try{ localStorage.removeItem('bw_rv_flips_v1'); }catch(e){};
 const rvFlips = (()=>{ try{ const o = JSON.parse(localStorage.getItem(RV_FLIPS_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; } })();; let rvFlipTop = '';;
 const RV_SPECIAL_ADD_KEY = 'bw_rv_special_add_v1';;
 const rvSpecialAdd = (()=>{ try{ const o = JSON.parse(localStorage.getItem(RV_SPECIAL_ADD_KEY) || '{}'); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; }catch(e){ return {}; } })();;
-const SKILL_RECS = __BW_J.SKILL_RECS;;
 const CARD_POWER = bwDataInit('admin-data', 'CARD_POWER');;
 const MAP_INTRO_SUGG = bwDataInit('admin-data', 'MAP_INTRO_SUGG');;
-const UI35_MINOR_SKILLS = new Set(["flying","diurnal","tide","salt"]);;
 const UI35_CODEX = bwDataInit('admin-data', 'UI35_CODEX');;
 let eng35TipEl = null;;
 if(typeof document !== 'undefined' && document.addEventListener){
@@ -7117,18 +6761,12 @@ const MAP_SWAPS = bwDataInit('admin-data', 'MAP_SWAPS');;
 const MS1_KEY = 'bramblewood_ms1_done', MS1_KIND = {add: ()=> TX('ui.ms1-add'), concept: ()=> TX('ui.ms1-concept'), move: ()=> TX('ui.ms1-move'), drop: ()=> TX('ui.ms1-drop'), keep: ()=> TX('ui.ms1-keep'), rep: ()=> TX('ui.ms1-rep')};;
 document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('[data-ms1-act]'); if(b) ms1Act(b); });;
 let mapui2Lv = null, mapui2Show = null;;
-const MAPUI2_TOP = 15;;
 const SKILL_CLASSES = bwDataInit('admin-data', 'SKILL_CLASSES');;
-const MAPSK_DNI = {magic: 'ui.mapsk-dni-magic', magicArmor: 'ui.mapsk-dni-magic', spell: 'ui.mapsk-dni-magic', spellward: 'ui.mapsk-dni-magic', hex: 'ui.mapsk-dni-magic'};;
-const MAPSK_AFF = {biome: {alpine: ['flying', 'arrow', 'dogfighter', 'mountainClimber', 'swift'], water: ['tide', 'swimmer', 'wave', 'wet', 'crabClaws', 'ink'], reef: ['tide', 'swimmer', 'wave', 'ink', 'poisonBarbs', 'evasive'], beach: ['tide', 'swimmer', 'crabClaws', 'armor', 'wet'], cave: ['darksight', 'illuminate', 'sonar', 'keenSense', 'nocturnal', 'stealth'], tundra: ['frostbite', 'pack', 'iceArrow', 'hibernate', 'guardian'], swamp: ['poison', 'ambush', 'strangle', 'parasite', 'bleed', 'cure'], forest: ['stealth', 'thorns', 'pounce', 'bloomCopy', 'web'],
-    meadow: ['swarm', 'foraging', 'diurnal', 'nursing', 'inspiring', 'bloomCopy'], savanna: ['overwhelm', 'bulldoze', 'pounce', 'carnage', 'swift', 'diurnal'], desert: ['dry', 'fireBolt', 'poison', 'nocturnal', 'pierce'], paledesert: ['dry', 'fireBolt', 'poison', 'nocturnal'], ash: ['fireBolt', 'fireArrow', 'dry', 'rage', 'armor'], forge: ['fireBolt', 'dry', 'armor'], warfield: ['arrow', 'shield', 'guardian', 'armor', 'taunt', 'inspiring'], castle: ['shield', 'guardian', 'armor', 'arrow', 'dynamite'], frostfire: ['iceArrow', 'iceBolt', 'fireBolt', 'dry']},
-  field: {wind: ['flying', 'arrow'], heavyWind: ['flying', 'arrow'], crosswind: ['flying', 'arrow'], dark: ['darksight'], misty: ['stealth', 'keenEye'], tide: ['tide', 'swimmer'], permaTide: ['tide', 'swimmer'], highTide: ['tide', 'swimmer'], rapids: ['swimmer'], thunderstorm: ['electricity'], frostbite: ['frostbite'], freezing: ['frostbite']}};;
 const MAPSK_WET = ['tide', 'supremeTide', 'wet', 'waterBolt', 'waterBlast', 'waterDart', 'wave', 'ink', 'tsunami', 'crabClaws'], MAPSK_HOT = ['heat', 'fireBolt', 'fireArrow', 'fireDart', 'fireBlast', 'fireball', 'immolation', 'spitfire', 'slashBurn', 'dry'], MAPSK_ICE = ['iceBolt', 'iceArrow', 'iceDart', 'blast', 'brittle', 'brittleHit', 'frostbite', 'hibernate', 'absoluteZero', 'avalanche'], MAPSK_SEA = MAPSK_WET.filter(k=> !/^w(et|aterBolt|aterBlast|aterDart)$/.test(k));;
 const MAPSK_CLASH = {ash: [...MAPSK_WET, ...MAPSK_ICE, 'forestry', 'foraging'], forge: [...MAPSK_WET, ...MAPSK_ICE, 'forestry', 'foraging'], desert: [...MAPSK_WET, ...MAPSK_ICE, 'rainmaker'], paledesert: [...MAPSK_WET, ...MAPSK_ICE, 'rainmaker'], savanna: [...MAPSK_WET, ...MAPSK_ICE],
   tundra: [...MAPSK_HOT, 'bloomCopy', 'sleepPowder', 'poisonPowder', 'paralysisPowder'], alpine: [...MAPSK_SEA, 'illuminate', 'sonar'], cave: ['diurnal', 'dogfighter', 'mountainClimber', 'rainmaker', 'tornado'], water: [...MAPSK_HOT, 'mountainClimber', 'bulldoze', 'mining'], reef: [...MAPSK_HOT, 'mountainClimber', 'bulldoze', 'mining'], beach: [...MAPSK_HOT, 'mountainClimber', 'mining'],
   swamp: ['dry', 'mountainClimber', ...MAPSK_ICE], forest: [...MAPSK_SEA, 'dry'], meadow: [...MAPSK_SEA, ...MAPSK_ICE, 'darksight', 'sonar'], warfield: MAPSK_SEA, castle: MAPSK_SEA}, MAPSK_KEEP = {msf: MAPSK_SEA, mc: ['tide', 'crabClaws'], m24: ['tide']};;
 let mapskPrem = null;;
-const SKILL_COUNTER_TABLE = __BW_J.SKILL_COUNTER_TABLE;;
 const UI34_COUNTER_MAX = 8, UI34_BLUE_MAX = 15;;
 const CLAUDE_NEW = bwDataInit('admin-data', 'CLAUDE_NEW');;
 const MAP_KEYWORDS = {"m1":"swarm","mtut":"diurnal","mo":"evasive","mf":"quick","mq":"keenEye","mb":"tide","mp":"venomous","mg":"armor","mc":"flying","m2":"delivery","mw":"poison","ms":"bleed"};;
@@ -7145,11 +6783,11 @@ let mc3TutMemo = null;;
 const UI47_TUT = -1;;
 const LIST1_NEW_TARGETS = {"mf":11, "mb":11, "mc":11, "mz":4};;
 const LIST1_SIDE_FIT = {};;
-let ui37Status = null, ui37Live = null;; const ui37Timers = {};;
+let ui37Status = null, ui37Live = null;;
 const UI37_SRC_TX = {tut: ()=> TX('tutorial.tutorial'), list: ()=> TX('ui.ui37-src-list'), maybe: ()=> TX('ui.ui37-src-maybe'), claude: ()=> TX('ui.ui37-src-claude'), newcard: ()=> TX('ui.ui37-src-newcard'), flag: ()=> TX('ui.ui37-src-flag'), earlier: ()=> TX('ui.ui37-src-earlier'), fit: ()=> TX('ui.ui38-src-fit'), concept: ()=> TX('ui.ui38-src-concept'), list1: ()=> TX('ui.ui37-src-claude')};;
 let mc3OffOpen = false;;
 const AR1_KEY = 'bw_adminreq1_wants_v1', ar1Local = (()=>{ let o = {}; try{ const v = JSON.parse(localStorage.getItem(AR1_KEY) || '{}'); if(v && typeof v === 'object' && !Array.isArray(v)) o = v; }catch(e){} return o; })();;
-let ar1ShowMet = false;; const ar1Timers = {};;
+let ar1ShowMet = false;;
 let ar1Live = null;;
 const UI44_SIDE = bwDataInit('admin-data', 'UI44_SIDE');;
 const UI38_PROS = bwDataInit('admin-data', 'UI38_PROS');;
@@ -7159,11 +6797,9 @@ const CARRY1_PICKS = bwDataInit('admin-data', 'CARRY1_PICKS');;
 const PACK_PLAN = bwDataInit('admin-data', 'PACK_PLAN');;
 const UI29_PICKS_KEY = 'bw_ui29_pack_picks_v1', UI29_ADD_KEY = 'bw_ui29_pack_add_v1';;
 const ui29Picks = ui29Load(UI29_PICKS_KEY), ui29Added = ui29Load(UI29_ADD_KEY);;
-const UI29_OTHER = [['starter', '🌱'], ['base', '🧺'], ['otters', '🦦'], ['hummingbirds', '🐦'], ['shared', '🤝']];;
 let sandboxTarget = {pid:1, side:'left'};;
 let sandboxSearch = '';;
 const CC_BANDS = {starter:[.20,.48], common:[.35,.60], uncommon:[.45,.68], quest:[.45,.68], rare:[.52,.75], veryrare:[.56,.80], superrare:[.60,.84], epic:[.62,.87], heroic:[.64,.89], unique:[.66,.92], questunique:[.66,.92], legendary:[.70,.97], mythic:[.72,1], ancient:[.75,1]};;
-const CC_FILLER = ['warren-scout', 'fawn-scout', 'bee-sentry', 'mouse-sapper', 'poison-dart-croaker'];;
 let ccState = {upTo: null, games: 30, rows: null, running: false};;
 const SB_KEY = 'bramblewood_stat_budget_v6', SB_KEY_V5 = 'bramblewood_stat_budget_v5', SB_KEY_V3 = 'bramblewood_stat_budget_v3', SB_KEY_V2 = 'bramblewood_stat_budget_v2';;
 const SB_DEFAULT_SKILLS = {penance:'-v', bloodTithe:'-v', shield:0  , flying:0, evasive:0, swift:0, shadow:0, blind:0, bounty:0, quick:2, helmet:2, darksight:1, swimmer:1, diurnal:1, nocturnal:1, crepuscular:1, tide:1, molting:1, dynamite:0, leader:0, armor:'v', poison:'v', thorns:'v', heal:'v', regen:'v', rebuild:'v'  , creative:0  , hunterVs:0  , bleed:'v', snipe:'v', arrows:'v', crabClaws:0, castDarkness:2  , trueStrike:2  , relic:2  , evolute:3, evoluteAlpha:4, evoluteOmega:5, stem:1.6, chrysalis:1.6  , hatchling:1.6  };;
@@ -7176,30 +6812,9 @@ const SB_V3_DEFAULTS = Object.assign({perLevel:2}, typeof BramblewoodBudget !== 
 const SB_WELL_UNDER = 0.6;;
 const UI27_LIGHT_SKILLS = ['flying', 'tide', 'diurnal', 'nocturnal', 'crepuscular', 'sunshy', 'nightblind', 'purblind'];;
 let sbState = {upTo:5, onlyFail:true};;
-const DECO_KEY = 'bramblewood_decorator_v1';;
-const DECO_PALETTES = {
-  default:{label:'Finish default'},
-  rainbow:{label:'Rainbow', stops:['hsl(0 95% 62%)','hsl(45 95% 60%)','hsl(120 85% 58%)','hsl(190 95% 60%)','hsl(260 90% 68%)','hsl(320 95% 65%)','hsl(360 95% 62%)']},
-  ice:{label:'Ice', stops:['hsl(195 90% 82%)','hsl(205 85% 70%)','hsl(185 70% 88%)','hsl(220 60% 92%)','hsl(250 55% 84%)','hsl(200 90% 76%)','hsl(195 90% 82%)']},
-  ember:{label:'Ember', stops:['hsl(8 95% 55%)','hsl(28 100% 58%)','hsl(45 100% 62%)','hsl(18 95% 50%)','hsl(350 85% 48%)','hsl(30 100% 60%)','hsl(8 95% 55%)']},
-  verdant:{label:'Verdant', stops:['hsl(95 70% 52%)','hsl(140 65% 48%)','hsl(70 80% 58%)','hsl(165 60% 50%)','hsl(110 55% 62%)','hsl(85 75% 55%)','hsl(95 70% 52%)']},
-  silver:{label:'Silver', stops:['hsl(220 10% 86%)','hsl(220 8% 62%)','hsl(0 0% 96%)','hsl(220 10% 70%)','hsl(220 12% 90%)','hsl(220 6% 58%)','hsl(220 10% 86%)']},
-  dusk:{label:'Dusk', stops:['hsl(265 70% 62%)','hsl(310 70% 64%)','hsl(345 80% 66%)','hsl(25 90% 66%)','hsl(285 60% 58%)','hsl(240 60% 60%)','hsl(265 70% 62%)']},
-};;
-const DECO_FINISHES = ['none','rainbow','pearl','cosmos','prism','hex','etched','ice','reverse','gold','lattice','starlight'];;
-const DECO_BIOMES = ['','biome-river','biome-forest','biome-steel','biome-frost','biome-volcanic','biome-desert'];;
-const TESTKIT_CARD_ID = '__testkit_card__';;
-const TESTKIT_DUMMY_ID = '__testkit_dummy__';;
-const TESTKIT_SPEEDS = [1, 2, 3, 5];;
-const TESTKIT_WALL = {id:'testkit-wall', name:'Practice Wall', icon:'🧱', rarity:'common', health:9999, effects:{}};;
-const TESTKIT_STALL_ROUNDS = 3;;
-const TESTKIT_ROUND_CAP = 40;;
 let testKitDefsOverlay = null;;
 let testKit = null;;
-const TESTKIT_PREFS_KEY = 'bramblewood_testkit_prefs';;
-const TESTKIT_SKILL_KINDS = new Set(['boolean','number','twoNumber','selectNumber']);;
 let testKitSkillDebounce = null;;
-const TESTKIT_HOOKS = ()=> TRIGGER_DEFS.filter(t=> !t.retired && t.key !== 'onDiscard');;
 let tkPending = null;;
 document.addEventListener('click', e=>{
   const m = matchState; if(!m || !m.testKit) return;
@@ -7220,7 +6835,6 @@ document.addEventListener('keydown', e=>{
   else if(e.key==='ArrowRight' && !testKit.running){ e.preventDefault(); testKitPlayRound(testKit.token); }
   else if(e.key==='r' || e.key==='R'){ testKitRequestReset('Manual reset'); }
 });;
-const FXL_IDS = {subject:'__fxl_subject__', ally:'__fxl_ally__', ally2:'__fxl_ally2__', foe:'__fxl_foe__', foe2:'__fxl_foe2__', foe3:'__fxl_foe3__'};;
 const FXL_MY_TYPE = 'Forest', FXL_FOE_TYPE = 'Ocean';;
 const FXL_PREFS_KEY = 'bramblewood_fxlib_prefs_v1';;
 const FXL_GROUPS = [
@@ -7236,65 +6850,7 @@ const FXL_TIDE_UNITS = {mine:[{role:'subject', slot:0, def:{name:'Tide Diver', i
 const FXL_PHASE_UNITS = {mine:[{role:'subject', slot:0, def:{name:'Night Owl', icon:'🦉', effects:{nocturnal:2, nocturnalHp:2}}}, {role:'ally', slot:-1, def:{name:'Sun Lark', icon:'🐦', effects:{diurnal:2, diurnalHp:2}}}], foes:[{role:'foe', slot:0}, {role:'foe2', slot:1}]};;
 const FXL_FLYER_UNITS = {mine:[{role:'subject', slot:0, def:{name:'Hawk', icon:'🦅', effects:{flying:true}}}, {role:'ally', slot:-1}], foes:[{role:'foe', slot:0, def:{name:'Crow', icon:'🐦‍⬛', effects:{flying:true}}}, {role:'foe2', slot:1}]};;
 const FXL_DARK_UNITS = {mine:[{role:'subject', slot:0, def:{name:'Mole', icon:'🐀', effects:{darksight:true}}}, {role:'ally', slot:-1, def:{name:'Lantern Bearer', icon:'🏮', effects:{illuminate:true}}}], foes:[{role:'foe', slot:0}, {role:'foe2', slot:1}]};;
-const FXL_TRIGGER_SETUPS = {
-  onSpawn: {withhold:'subject'},
-  onReady: {wait:{subject:1}, note:'The Specimen starts on Wait 1.'},
-  onPlay: {fire:true, why:'It needs a card played from a hand.'},
-  onDeath: {steps:[{kill:'subject'}]},
-  onAttacked: {steps:[{attack:'foe'}], note:'The dummy in front swings at it once.'},
-  onAttack: {steps:[{attack:'subject'}]},
-  onKill: {steps:[{attack:'subject'}], foeDef:{health:3, name:'Frail Dummy'}, note:'The dummy in front has 3 Health.'},
-  perTurn: {},
-  onBramble: {foes:[], steps:[{attack:'subject'}], note:'Nothing stands in front, so the swing reaches the bramble.'},
-  onLow: {status:{subject:{hp:12}}, steps:[{dmg:'subject', n:8}], note:'The Specimen falls below half its Health.'},
-  onAfflict: {fire:true, why:'It needs a status source beside it.'},
-  onAllySpawn: {fire:true, why:'It needs another ability to spawn an ally.'},
-  onAllyPlayed: {withhold:'ally'},
-  onEnemyPlayed: {withhold:'foe2'},
-  onMove: {subjectFx:{restless:true}, foes:[{role:'foe', slot:2}, {role:'foe2', slot:3}], note:'The Specimen is Restless with no enemy in front, so it moves at the next round\'s start.'},
-  onAllyDie: {steps:[{kill:'ally'}]},
-  onHeal: {subjectFx:{regen:2}, steps:[{dmg:'subject', n:6}, 'round'], note:'The Specimen has Regen 2 and is wounded first.'},
-  onHealed: {steps:[{dmg:'subject', n:6}, {heal:'subject', n:3}]},
-  onAllyHealed: {steps:[{dmg:'ally', n:6}, {heal:'ally', n:3}]},
-  onDiscard: {fire:true, why:'It happens from the hand, when the card is pitched.'},
-  onPitch: {fire:true, why:'It happens when you pitch a card from your hand while the Specimen is on the field.'},
-  onDeathKiller: {t:{on:'onDeath', do:'poison', amount:5, who:'killer'}, status:{subject:{hp:3}}, steps:[{attack:'foe'}], note:'The Specimen has 3 Health; the dummy in front kills it and is envenomed for it.'},
-  onSacrifice: {fire:true, why:'It needs a Sacrifice, Devour or Offering.'},
-};;
-const FXL_ACTION_SETUPS = {
-  damage: {t:{amount:3, dmgType:'physical', who:'enemy', sub:'adjacent'}},
-  gain: {t:{resource:'lumber', amount:2}, note:'Watch the Lumber pill; nothing on the field changes.'},
-  refine: {on:'perTurn', t:{amount:2}, lumber:2, steps:['round'], note:'Every Turn, with 2 Lumber to refine.'},
-  drawCard: {t:{count:2}, decks:true, note:'Its owner draws into the hand below the field.'},
-  exileGrave: {t:{count:1}, steps:[{kill:'ally'}, {spawn:'subject'}], note:'The Sparring Partner dies first, so the graveyard has a card.'},
-  spawnCard: {t:{defId:FXL_IDS.ally2, count:2}},
-  muster: {t:{}, decks:true, note:'A unit card of the hand below comes onto the field, unpaid.'},
-  buff: {t:{who:'ally', sub:'adjacent', amount:2, amount2:2}},
-  debuff: {t:{who:'enemy', sub:'adjacent', amount:2, amount2:2}},
-  poison: {t:{amount:3, who:'enemy', sub:'adjacent'}}, bleed: {t:{amount:3, who:'enemy', sub:'adjacent'}}, expose: {t:{amount:3, who:'enemy', sub:'adjacent'}},
-  stun: {t:{who:'enemy', sub:'adjacent'}},
-  reduceWaitOfSpawned: {on:'onAllyPlayed', t:{amount:2}, withhold:'ally', wait:{ally:3}, note:'On Ally Played; the Sparring Partner arrives on Wait 3.'},
-  missile: {t:{amount:3}},
-  exile: {t:{who:'enemy', sub:'adjacent'}},
-  swapPositions: {t:{}},
-  heal: {t:{who:'ally', sub:'adjacent', amount:4}, steps:[{dmg:'ally', n:8}, {spawn:'subject'}], note:'The Sparring Partner is wounded first.'},
-  mindControl: {t:{sub:'adjacent'}},
-  stunPlayer: {t:{count:1}, note:'The enemy player skips a turn: it shows in the log only.'},
-  cleanse: {t:{who:'ally', sub:'adjacent'}, status:{ally:{poison:3, bleed:2}}, note:'The Sparring Partner starts Envenomed and Bleeding.'},
-  addWait: {t:{amount:2, who:'enemy', sub:'adjacent'}},
-  shield: {t:{amount:4, who:'ally', sub:'all'}, steps:[{spawn:'subject'}, 'round'], note:'Every ally gets Shield 4, then a round of blows eats into it.'},
-  rebuild: {t:{amount:4}, hqHurt:12, note:'Your bramble starts 12 Health down: the Specimen arrives and mends 4 of it.'},
-  fireHit: {on:'onAttack', t:{amount:3, cost:'burnLumber'}, lumber:2, steps:['round', 'round', 'round'], note:'On Strike, Burn 1 Lumber: its hit deals 3 extra fire damage. You hold 2 Lumber, so the third round has nothing to burn.'},
-};;
 const FXL_CHANCE_TWO = new Set(['freeze', 'sleep', 'paralyze', 'blind', 'tipsy', 'confuse', 'shock', 'stagger']);;
-const FXL_NUMBER_DEFAULTS = {chainLightning:2, rebuild:2,   vanguard:1, web:2, carrion:2, hoard:1, venomMaster:1, fletcher:1, herbalist:1, shatter:2, ambush:3, penance:3, bloodTithe:2, fireball:15, meteor:20, bloodlust:1, venomous:2, toxin:1, weaken:1, wilting:1, bulldoze:1, tangle:1, strangle:2, invincible:1, invisible:2, poisonGas:2, spitfire:2, slashBurn:3, trap:5, predator:2, nova:3, crystallise:5, cure:2, molting:1, sweep:1};;
-const FXL_LOG_SKIP = new Set(['uid', 'attUid', 'targetUid', 'uids', 'nearUid', 'dogUid', 'placements', 'slot', 'boardSide', 'side', 'targetSide', 'type', 'attDefId', 'targetDefId', 'defId', 'swapUid']);;
-const ADMIN_RESET_LOCAL_KEYS = [
-  'bramblewood_arena_stats', 'bramblewood_arena_rating', 'bramblewood_arena_currencies',
-  'bramblewood_arena_levels', 'bramblewood_arena_unlocked', 'bramblewood_arena_character',
-  'bramblewood_arena_leader', 'bramblewood_arena_deck', 'bramblewood_arena_decks',
-  'bramblewood_arena_active_deck', 'bramblewood_arena_profile', ASYNC_MATCH_KEY, CONQUEST_PROGRESS_KEY, ENERGY_KEY,
-];;
 let adminCardSearch = '';;
 let adminPoolOnly = false;;
 let packEditorDraft = null;;
@@ -7308,15 +6864,6 @@ const PACKSET_MENU = [
       return `<label class="ps1-menu-row">${escapeHtml(TX('ui.ps1-map-menu'))} <select data-ps1-menu="map"><option value="">–</option>${opts}</select></label>`; },
     on: (id, el)=> packsetSetMap(id, el.value)},
   {key: 'rw3', html: id=>{ const d = getCardDefs()[id]; return d ? rw3CtlHTML(rw3KeyFor(id), id, d) : ''; }, on: (id, el)=> rw3OnChange({target: el})}];;
-const ADMINU1_COLS = [
-  {k:'name', t:'ui.adminu1-c-name', v:r=> (r.display_name||'').toLowerCase(), h:r=> escapeHtml(r.display_name || TX('ui.adminu1-no-name')) + (r.is_admin ? ' 🛠️' : '')},
-  {k:'level', t:'ui.adminu1-c-level', v:r=> adminu1Level(r), h:r=>{ const l = adminu1Level(r); return l == null ? '—' : String(l); }},
-  {k:'map', t:'ui.adminu1-c-map', v:r=> adminu1Map(r).idx, h:r=> escapeHtml(adminu1Map(r).label || '—')},
-  {k:'cards', t:'ui.adminu1-c-cards', v:r=> Number(r.cards)||0, h:r=> String(Number(r.cards)||0)},
-  {k:'fights', t:'ui.adminu1-c-fights', v:r=> Number(r.fights)||0, h:r=> String(Number(r.fights)||0)},
-  {k:'seen', t:'ui.adminu1-c-seen', v:r=> r.last_seen_at ? Date.parse(r.last_seen_at) : null, h:r=> escapeHtml(adminu1Ago(r.last_seen_at))},
-  {k:'created', t:'ui.adminu1-c-created', v:r=> r.created_at ? Date.parse(r.created_at) : null, h:r=> escapeHtml(r.created_at ? String(r.created_at).slice(0, 10) : '—')},
-];;
 const UI17_ONLINE_MIN = 5, UI17_OV_REFRESH_MS = 30000;;
 const ADMIN_RESOURCE_MAX = 99999;;
 let cloudRaidBosses = null;;
@@ -7335,15 +6882,6 @@ if(typeof document !== 'undefined'){
 let neShowLimits = false;;
 const UI35_DECK_VIEW_KEY = 'bramblewood_deck_cardview_v1';;
 let deckCardView = (()=>{ try{ return localStorage.getItem(UI35_DECK_VIEW_KEY) === 'compact' ? 'compact' : 'full'; }catch(e){ return 'full'; } })();;
-const ARENA_RULESETS = [
-  {id:'standard',  icon:'🌗', name:'Standard',     text:'Day and night alternate every 3 rounds, starting with day. Whoever plays second starts with +1 Shield on its bramble.'  , rules:{phase:'cycle'}, secondDraw:1},
-  {id:'longnight', icon:'🌙', name:'The Long Night', text:'It is night all match.', rules:{phase:'night'}, secondDraw:1},
-  {id:'midsummer', icon:'☀️', name:'Midsummer',     text:'It is day all match.', rules:{phase:'day'}, secondDraw:1},
-  {id:'dusk',      icon:'🌆', name:'Dusk Start',    text:'The match starts at night; day comes after round 3.', rules:{phase:'nightFirst'}, secondDraw:1},
-  {id:'timber',    icon:'🪵', name:'Timber Fair',   text:TX('ui.i2-lumber-every-n-fair', {n: 3}), rules:{phase:'cycle', lumberEvery:3}, secondDraw:1},
-  {id:'frost',     icon:'❄️', name:'Frost Week',    text:'Frigid all match: each round one random card on each side gets +1 Wait.', rules:{phase:'cycle', field:'frozen'}, secondDraw:1},
-  {id:'fogmoor',   icon:'🌫️', name:'Fog on the Moor', text:'Thick Fog all match: attacks miss 1 in 3, except from Flying units.', rules:{phase:'cycle', field:'fog'}, secondDraw:1},
-];;
 const FIELD_EFFECTS = [
   {id:'daynight',  group:'phase', icon:'🌗', name:'Day and Night',  weird:1, cost:1, rules:{phase:'cycle'}, text:'Day and night trade places every 3 rounds.'},
   {id:'restless',  group:'phase', icon:'🌀', name:'Restless Sky',   weird:3, cost:1, rules:{phase:'cycle', phaseLen:1}, text:'Day and night flip every round.'},
@@ -7386,17 +6924,6 @@ const FIELD_EFFECTS = [
   ...(typeof SELFISH_BOONS !== 'undefined' ? Object.keys(SELFISH_BOONS) : []).map(id=> ({id:'boon-' + id, group:'boon', icon:SELFISH_BOONS[id].icon, name:boonName(id), weird:3, cost:1, rules:{boon:id}, text:boonText(id), editorOnly:true})),
 ];;
 const ROMAN_TIER = ['', 'I', 'II', 'III'];;
-const PORTENT_HOLIDAYS = {
-  '01-01': {name:'New Leaf',       icon:'🎆', fx:['daynight', 'timber', 'rain']},
-  '02-14': {name:'Bloomtide',      icon:'🌸', fx:['midsummer', 'ground-meadow-2']},
-  '03-20': {name:'The Thaw',       icon:'💧', fx:['restless', 'rain']},
-  '06-21': {name:'Midsummer Fair', icon:'🌞', fx:['midsummer', 'heatwave']},
-  '09-22': {name:'Harvest Home',   icon:'🌾', fx:['timber', 'ground-meadow-2']},
-  '10-31': {name:"Hallow's Eve",   icon:'🎃', fx:['longnight', 'fog']},
-  '12-21': {name:'Midwinter',      icon:'🕯️', fx:['longnight', 'frost']},
-  '12-25': {name:'Winterfeast',    icon:'🎁', fx:['frost', 'timber', 'firstblood']},
-};;
-const PORTENT_GROUNDS = ['forest', 'meadow', 'water', 'beach', 'reef', 'swamp', 'cave', 'alpine', 'tundra', 'savanna', 'forge'];;
 var matchReturnSpot = null;;
 const syncPageFlags = (()=>{
   let queued = false;
@@ -7425,7 +6952,6 @@ const LEADER_DRAG_PAYLOAD = 'LEADER';;
 try{ document.addEventListener('drop', e=>{ window.__bwLastDrop = {x:e.clientX, y:e.clientY, t:performance.now()}; }, true); }catch(e){};
 let leaderDragDelegationWired = false;;
 const RIB_SH_ALPHA = [.97, .91, .94, .88];;
-const U3_TURN_HOLD_MS = 1200;;
 let tutCombatLinesSig = '';;
 let facingHoverUid = null, facingRetryT = 0, facingMoveAt = 0;;
 const FACING_RETRY_MS = 120, FACING_RETRY_MAX = 33;;
@@ -7477,8 +7003,6 @@ let _bfDivRaf = 0;;
 let battlefieldPanWired = false;;
 if(typeof window !== 'undefined') window.addEventListener('resize', ()=>{ clearTimeout(raidFrameKey._t); raidFrameKey._t = setTimeout(()=>{ try{ if(matchState && !matchState.over && (matchState.raidFull || mb2IsPhone())) fitBattlefieldZoom(); }catch(e){} }, 180); }, {passive:true});;
 const MB2_CENTRE_SLACK = 1;;
-const MB2_RAID = {frontRows:2, reserveScale:.966, reserveRows:4, minH:{phone:58, pc:64}, maxH:{phone:150, pc:200},
-  handMinH:{phone:81  , pc:92}, topScale:.75, topMinH:{phone:56, pc:80}};;
 const RZ_MS = 650, RZ_OPEN_DELAY = 1100, RZ_MAXZ = 3.2, RZ_MINZ_GAIN = 1.12;;
 const RZ_BACK_MS = 1600, RZ_MINZ = 0.6;;
 const RZ_RAID_START = 0.88, RZ_RAID_IN_MS = 2400, RZ_RAID_OUT = 1.04, RZ_SAVE_KEY = 'bramblewood_rz_zoom_v1';;
@@ -7486,8 +7010,6 @@ let rzTween = 0, rzWired = false;;
 (function rc1Styles(){ if(typeof document === 'undefined' || document.getElementById('rc1Styles')) return; const st = document.createElement('style'); st.id = 'rc1Styles';
   st.textContent = '.board-card.is-ritual .card-tile{opacity:.82;} .board-card .shell-up.chain-pips i{width:11px; height:13px; margin-left:-4px; background:linear-gradient(160deg,#e4e4ea,#8a8a96 55%,#55555f); filter:drop-shadow(0 0 2px rgba(0,0,0,.7));} .board-card .shell-up.chain-pips i:first-child{margin-left:0;} .board-card .shell-up + .shell-up.chain-pips{bottom:40px;}';
   document.head.appendChild(st); })();;
-const RT1 = {m: null, seen: new Map(), lit: new Map(), rite: new Map()};;
-const FROST_FLAKES_HTML = '<div class="frost-flakes" aria-hidden="true"><i>❄</i><i>❅</i><i>❆</i><i>❄</i><i>❅</i></div>';;
 const STUN_HALO_INNER = '<i>⭐</i><i>💫</i><i>⭐</i><i>🐤</i>';;
 const SAC_TEETH_HTML = `<div class="sac-teeth" aria-hidden="true" title="Sacrifice"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><path class="st-top" d="M0 0 H100 V8 L94 20 L88 8 L82 22 L76 8 L70 21 L64 8 L58 23 L52 8 L46 23 L40 8 L34 21 L28 8 L22 22 L16 8 L10 20 L4 8 L0 14 Z"/><path class="st-bot" d="M0 40 H100 V32 L97 24 L91 32 L85 22 L79 32 L73 21 L67 32 L61 20 L55 32 L49 20 L43 32 L37 21 L31 32 L25 22 L19 32 L13 24 L7 32 L3 26 L0 30 Z"/></svg></div>`;;
 const FOG_CLEAR_MS = 900;;
@@ -7495,9 +7017,7 @@ let fogVisHooked = false;;
 let changelingDisguisePool = null;;
 setTimeout(vis4PatchShieldFx, 0);;
 setTimeout(ui4PatchCastleShieldFx, 0);;
-const HELD_STATUSES = ['pinDown', 'webbed', 'tangled', 'bound', 'lassoed'  ];;
 var UI30_TICK = {};;
-const STATUS_CHIP_SLOTS = [2, 3, 4];;
 const REVIVE_FEATHER_SVG = `<svg viewBox="0 0 24 32" width="100%" height="100%" aria-hidden="true"><path d="M12 1 C19 7 21 14 18 21 C16 26 13 28 12 31 C11 28 8 26 6 21 C3 14 5 7 12 1 Z" fill="#ff6a24" stroke="#8a2a10" stroke-width=".9"/><path d="M12 4 C16.5 8.5 17.5 13.5 15.5 18.5 C14.3 21.5 12.8 23 12 25 C11.2 23 9.7 21.5 8.5 18.5 C6.5 13.5 7.5 8.5 12 4 Z" fill="#ffc444"/><path d="M12 6.5 C14 9.5 14.4 12.5 13.3 15.5 C12.8 16.8 12.3 17.6 12 18.5 C11.7 17.6 11.2 16.8 10.7 15.5 C9.6 12.5 10 9.5 12 6.5 Z" fill="#fff4c2"/><path d="M12 4 V30" stroke="#8a2a10" stroke-width=".9" fill="none"/><path d="M12 10 L7 14 M12 15 L6.5 19 M12 20 L8 23 M12 10 L17 14 M12 15 L17.5 19 M12 20 L16 23" stroke="#fff1c8" stroke-width=".7" opacity=".75" fill="none"/></svg>`;;
 if(typeof window !== 'undefined') window.addEventListener('resize', ()=>{ try{ syncUnitLightPools(); }catch(e){} }, {passive:true});;
 if(typeof window !== 'undefined') bwLoop(()=>{ const bf = document.getElementById('battlefieldEl');
@@ -7509,7 +7029,6 @@ let holdFrame = false;;
 let bountySyncQueued = false;;
 ['dragstart','dragend','drop','click','pointerdown','pointerup','pointercancel','touchend','keyup'].forEach(t=> document.addEventListener(t, syncBountyHolding, true));;
 let bountyPeekTimer = null;;
-const TR_SHEEN = '<span class="tf-sheen" aria-hidden="true"></span>';;
 document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('[data-open-exile]'); if(b) openExileCastPanel(); });;
 document.addEventListener('contextmenu', e=>{ if(e.target.closest && e.target.closest('.card-tile, .board-card, #battlefieldEl, #handStrip, .map-node, .conquest-map-canvas, .hq-tile')) e.preventDefault(); });;
 document.addEventListener('keydown', e=>{ if((e.key==='Enter' || e.key===' ') && e.target.closest && e.target.closest('[data-open-exile]')){ e.preventDefault(); openExileCastPanel(); } });;
@@ -7517,7 +7036,6 @@ document.addEventListener('click', e=>{
   if(!REL2_TOUCH || !matchState) return; const c = e.target.closest && e.target.closest('#handStrip .card-tile.unplayable[data-whynot]'); if(c) showToast(c.getAttribute('data-whynot'), 'warn');
 });;
 if(typeof window !== 'undefined') window.addEventListener('resize', ()=>{ try{ syncHandScroll(); }catch(e){} }, {passive:true});;
-const DANGER_LADDER = ['uncommon','rare','veryrare','superrare','epic','heroic','unique','legendary','mythic','ancient'];;
 const DANGER_FROM_KEY = 'bramblewood_danger_from_v1', DANGER_STATE_KEY = 'bramblewood_danger_state_v2', BEATEN_KEY = 'bramblewood_beaten_v1';;
 (function(){ try{ const v = localStorage.getItem(DANGER_FROM_KEY); if(v != null){ localStorage.removeItem(DANGER_FROM_KEY); if(v !== 'uncommon') localStorage.removeItem(DANGER_STATE_KEY); } }catch(e){} })();;
 (function fix9WetShift(){ try{ if(typeof document === 'undefined') return;
@@ -7525,14 +7043,12 @@ const DANGER_FROM_KEY = 'bramblewood_danger_from_v1', DANGER_STATE_KEY = 'brambl
   document.addEventListener('keydown', e=>{ if(e.key === 'Shift') set(true); });
   document.addEventListener('keyup', e=>{ if(e.key === 'Shift') set(false); });
   window.addEventListener('blur', ()=> set(false)); }catch(e){} })();;
-const EN20_CANDLE_SVG = '<svg viewBox="0 0 40 72" width="100%" height="100%" aria-hidden="true"><ellipse cx="20" cy="68" rx="15" ry="3.4" fill="#7a5418"/><path d="M8 66 Q20 58 32 66 Z" fill="#c8932e" stroke="#7a5418" stroke-width="1"/><rect x="17.5" y="44" width="5" height="17" rx="1.5" fill="#d9a640" stroke="#7a5418" stroke-width="1"/><path d="M10 44 Q20 49 30 44 L28 41 L12 41 Z" fill="#c8932e" stroke="#7a5418" stroke-width="1"/><rect x="14" y="18" width="12" height="23" rx="2" fill="#f4ead2" stroke="#b9a57a" stroke-width="1"/><path d="M14 22 Q17 25 16 30" stroke="#e3d4ae" stroke-width="1.4" fill="none"/><line x1="20" y1="18" x2="20" y2="14" stroke="#3a2a14" stroke-width="1.2"/><g class="en20-flame"><path d="M20 2 C25 8 25 13 20 16 C15 13 15 8 20 2 Z" fill="#ffb238"/><path d="M20 6 C22.6 9.5 22.6 12.5 20 14.4 C17.4 12.5 17.4 9.5 20 6 Z" fill="#fff2b0"/></g></svg>';;
 const PITCH_RESOURCE_META = {
   stone:  {glyph:'🪨', pillId:'hudStonePill',  field:'stone'},
   lumber: {glyph:'🪵', pillId:'hudLumberPill', field:'lumber'},
   grace: {glyph:'🕊️', pillId:'hudGracePill', field:'grace'},
   devilry: {glyph:'★', pillId:'hudDevilryPill', field:'devilry'},
 };;
-const RESOURCE_LABEL = {stone:'Stone', lumber:'Lumber', grace:'Grace', devilry:'Devilry', elementalenergy:'Elemental Energy'};;
 const RESOURCE_TOOLTIP = {
   stone: 'Stone — dormant for now. Only a card\'s own "Gain stone" ability can produce any.',
   lumber: 'Lumber — earned by discarding a card from your hand. Some abilities (like Refine) consume it too.',
@@ -7552,9 +7068,7 @@ document.addEventListener('dragstart', e=>{ try{ const m = matchState; if(!eng23
   document.querySelectorAll('[data-hq="A"]').forEach(h=> h.classList.add('ui23-feed-slot')); }catch(err){} });;
 document.addEventListener('dragend', ()=> document.querySelectorAll('.ui23-feed-slot').forEach(h=> h.classList.remove('ui23-feed-slot')));;
 document.addEventListener('drop', e=>{ const t = eng23FeedTarget(e); if(!t) return; e.preventDefault(); e.stopPropagation(); const uid = Number(e.dataTransfer.getData('text/plain')); if(uid) eng23FeedByUid(uid); }, true);;
-const AUTO_TIERS = {auto:20, sweep:30, autoSweep:50, idleSweep:70};;
 const FIX3_PVP_AUTO_MAP = 25;;
-const AUTO_S_KEY = 'bramblewood_auto_s_v1';;
 const IDLE_SWEEP_KEY = 'bramblewood_idle_sweep_v1';;
 setTimeout(()=>{ try{ processIdleSweep(); }catch(e){} }, 6000);;
 const UI16_PITCH_MS = 620;;
@@ -7584,14 +7098,6 @@ document.addEventListener('click', e=>{ const b = e.target.closest && e.target.c
 const ATK_ELEM_GLYPH = {heat:'🔥', cold:'❄️', acid:'🧪', poison:'☠️', decay:'🍂', magic:'🪄', water:'💧', stone:'🪨', metal:'⚙️', shock:'⚡'};;
 const PL2_BOUNCE = new WeakMap();;
 const PL2_INSPIRE_LAG = 0.3, PL2_INSPIRE_BURSTS = new Map();;
-const ENG21_INSP_CSS = `.stats .atk.eng21-insp-still{color:#ffd56e;text-shadow:0 0 6px rgba(255,200,80,.85)}
-.stats .atk.eng21-insp-gain{animation:eng21InspGain .75s ease-out}
-.stats .atk.eng21-insp-gain::before{content:'📯';position:absolute;left:50%;top:-2px;font-size:.8em;pointer-events:none;animation:eng21InspRise .75s ease-out forwards}
-.stats .atk.eng21-insp-spend{animation:eng21InspSpend .6s ease-in}
-@keyframes eng21InspGain{0%{text-shadow:0 0 0 rgba(255,200,80,0);color:inherit}35%{text-shadow:0 0 10px #ffcf5a,0 0 18px rgba(255,200,80,.8);color:#ffe9a6}100%{text-shadow:0 0 0 rgba(255,200,80,0)}}
-@keyframes eng21InspRise{0%{opacity:0;transform:translate(-50%,4px) scale(.6)}30%{opacity:1;transform:translate(-50%,-6px) scale(1.1)}100%{opacity:0;transform:translate(-50%,-20px) scale(.9)}}
-@keyframes eng21InspSpend{0%{text-shadow:0 0 14px #fff2b0,0 0 22px #ffbf3a;color:#fff2b0}60%{text-shadow:0 0 6px #ffcf5a;color:#ffd56e}100%{text-shadow:none}}
-.abadge.eng21-insp{background:rgba(120,80,10,.85);color:#ffe9a6}`;;
 const SMOKE_BILLOWS_HTML = '<i class="sb1"></i><i class="sb2"></i><i class="sb3"></i><i class="sb4"></i>';;
 const BURN_MASKS = (()=>{
   let seed = 7; const rnd = ()=> (seed = (seed*16807) % 2147483647) / 2147483647;
@@ -7603,10 +7109,6 @@ const BURN_MASKS = (()=>{
     glow: svg(`<defs><filter id='b'><feGaussianBlur stdDeviation='1.6'/></filter></defs><polyline points='${edge}' fill='none' stroke='#ff7a1a' stroke-width='7' filter='url(#b)'/><polyline points='${edge}' fill='none' stroke='#ffe08a' stroke-width='2.2'/>`),
   };
 })();;
-const DEATH_TONES = {bleed:'#b3121f', poison:'#4f8f1c', cold:'#5fb7e6'};;
-const BIOME_PUFF = {0:['🍂','🍃','🍂','·','·','🍁'], 1:['💧','🍃','💧','·','·','💧'], 2:['·','•','·','🌫️','·','•'], 3:['•','·','🪨','·','•','·'], 4:['🌾','·','🌾','·','🍂','·'],
-  5:['❄','·','❄','❅','·','❄'], 6:['🫧','💧','🫧','·','💧','🫧'], 7:['💧','🌿','·','🟤','·','💧'], 8:['✦','🔥','·','✦','·','✦'], 9:['🪶','·','🪶','·','🍃','·'], 10:['🪨','·','•','·','🪨','·'], 12:['·','🐚','·','•','·','·']};;
-const WATER_KINDS = new Set([1, 6, 11]);;
 const LEADER_THRONE_FX_MS = 1700;;
 const LEADER_CALLOUT_BASE_MS = 1400, LEADER_CALLOUT_FADE = 1, LEADER_CALLOUT_MS = Math.round(LEADER_CALLOUT_BASE_MS * LEADER_CALLOUT_FADE);;
 const LEADER_QUEUE_WAIT = 0.75, LEADER_THRONE_WAIT_MS = Math.round(LEADER_THRONE_FX_MS * LEADER_QUEUE_WAIT);;
@@ -7732,18 +7234,14 @@ var dragTrail = (function(){
     stop(){ on = false; },
   };
 })();;
-const QUEST_COUNTING_MODES = new Set(['ai','conquest','gauntlet','dungeon','async','pvp','raidOffline','raidOnline','liveRanked','autobattle']);;
 const MOON_PHASES = [['🌑','New moon'],['🌒','Waxing crescent'],['🌓','First quarter'],['🌔','Waxing gibbous'],['🌕','Full moon'],['🌖','Waning gibbous'],['🌗','Last quarter'],['🌘','Waning crescent']];;
 let skyToneLast = null;;
 const SKY_STEP_MS = 10000;;
 let skyShadeLast = null, skyStepEase = null;;
 const SKY_PHASE_MS = 10000, SKY_CREEP_MS = 4200, SKY_CREEP_PEAK = .2;;
 const SKY_PHASE_EASE = 'cubic-bezier(.37,0,.63,1)';;
-const SKY_CREEP_BV = {ms: 8500, peak: .1, tail: 2400};;
 let skyPhaseEase = null;;
 let veilEase = null;;
-const TIDE_TIPS = {high: ['Tide goes in, Ebb goes out.'], flow: ['Tide goes in, Ebb goes out.'], ebb: ['Tide goes in, Ebb goes out.']};;
-const TIDE_TIPS_HIDDEN = {high: ['The water is very high.'], flow: ['The water rises.'], ebb: ['The water falls back.']};;
 const TIDE_PILL_TIP = 'Tide goes in, Ebb goes out.';;
 const TIDE_EVADE_TIP = 'Tide evade (test): Tide units are Evasive against attacks from units without Tide.';;
 const EN20_STILL_AIR_SVG = '<svg class="wind-still" viewBox="0 0 24 16" width="1.15em" height="0.8em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".8"><path d="M3 4 Q12 2.6 21 4"/><path d="M5 8 Q12 6.8 19 8"/><path d="M3 12 Q12 10.6 21 12"/></g></svg>';;
@@ -7766,7 +7264,6 @@ const BfPillTip = (()=>{
   return {show, hide};
 })();;
 document.addEventListener('click', e=>{ const p = e.target.closest && e.target.closest('.bf-pill, .cnp-fpill'); document.querySelectorAll('.bf-pill.open, .cnp-fpill.open').forEach(x=>{ if(x !== p){ x.classList.remove('open'); x.setAttribute('aria-expanded', 'false'); } }); if(p){ const on = !p.classList.contains('open'); p.classList.toggle('open', on); p.setAttribute('aria-expanded', String(on)); if(on) BfPillTip.show(p); else BfPillTip.hide(); } else BfPillTip.hide(); });;
-const FIELD2_BIOME = {quicksand:'desert'  , quietContemplation:'alpine'  , psychicDampener:'cave', lumberEvery:'forest', firstBlood:'ash', actions:'alpine', collapse:'alpine', midsummer:'desert', dusk:'cave', restless:'cave', awash:'water', lavaSpout:'ash', crushingDepths:'water', hail:'tundra', slippery:'tundra', canopy:'forest', undergrowth:'forest', tallGrass:'forest', glassStorm:'desert', haunted:'cave', landslide:'alpine'};;
 const FIELD_ART = {
   darkness:{art:'assets/fields/darkness.png?v=cf29adff7a'}, pitch:{art:'assets/fields/pitch.png?v=780c4fa802'}, absolute:{art:'assets/fields/absolute.png?v=545d05f10c'},
   gale:{art:'assets/fields/gale.png?v=1844e83e30'}, wind:{art:'assets/fields/wind.png?v=9a4df2888c'}, cloudy:{art:'assets/fields/cloudy.png?v=48cf23f899'}, misty:{art:'assets/fields/misty.png?v=61309565e7'},
@@ -7793,8 +7290,6 @@ const FIELD_ART = {
 FIELD_ART.funkyspores = FIELD_ART.sporecloud;; FIELD_ART.icefall = FIELD_ART.hail;;
 ['gatorchannels', 'stalactites', 'timberfall', 'mudflats', 'highbranches', 'desertchill'].forEach(k=>{ FIELD_ART[k] = {art:'art/fields/' + k + '.png'}; });;
 const FIELD_EFFECT_ART_KEY = {frozen:'freezing', heatwave:'scorching', rain:'rain', fog:'misty', moon:'fullmoon'};;
-const FIELD_PIP = Object.fromEntries(['funkySpores', 'icefall'  , 'stalactites', 'timberfall', 'mudFlats', 'desertChill'  , 'sporeCloud', 'thunderstorm', 'tangledRoots', 'graspingBriars', 'quicksand', 'haunted', 'consternation', 'hail', 'glassStorm', 'landslide', 'crushingDepths', 'lavaSpout', 'mirage', 'sulphurFumes', 'ashRain', 'arrowSlits', 'awash', 'swampFever', 'frost', 'tideSpout', 'ashyAfter', 'leylines3', 'wildfire', 'eruption', 'lavaTide', 'petrify', 'lumberEvery', 'irradiated', 'immolation',
-  'frostbite', 'tide', 'highTide', 'windfall', 'enemyOre'  ].map(k=> [k, '⏱']).concat([['psychicDampener', '⬆️'], ['freezing', '⬆️'], ['bossSurge', '⬆️']  ]));;
 const TIDE_SCENE_Y = {none:'calc(100% + 40px)', ebb:'calc(100% - 12px)', flow:'0%', high:'0%'};;
 const TIDE_BOARD_CARDS = '#battlefieldInner .board-row > .board-card';;
 const TIDE_SCENE_MOVE_MS = 1800, TIDE_SCENE_DRY_MS = 7000, TIDE_SCENE_RANK = {none:0, ebb:1, flow:2, high:3};;
@@ -7802,7 +7297,6 @@ const TIDE_MOTION_BASE = 5, TIDE_FLOOD_MOTION = 8.5, TIDE_EBB_MOTION = 4;;
 const TIDE_RISE_SKEW = 8, TIDE_BASE_SKEW = 5, TIDE_ARRIVE_SWELL = 40;;
 const TIDE_ARRIVE_SWELL_BV = 0;;
 const TIDE_EBB_OFFSET = 3, TIDE_EBB_LAP = 6, TIDE_EBB_DRIFT = 10;;
-const TIDE_FLOOD_LIFT = 12;;
 const TIDE_RISE_TILT_MAX = 10, TIDE_EBB_TILT_PX = 10;;
 const SwimSplash = (function(){
   let timer = null;
@@ -7841,8 +7335,6 @@ const IdleGlance = (function(){
   return {start(){ if(!timer){ timer = setTimeout(tick, 4000); if(timer && timer.unref) timer.unref(); } }, stop(){ clearTimeout(timer); timer = null; }};
 })();;
 try{ if(typeof document !== 'undefined') IdleGlance.start(); }catch(e){};
-const ENEMY_BEHAVIOUR_MODES = new Set(['ai','gauntlet','conquest','dungeon','pvp','async']);;
-const LOOP_UNITS = ['frog-imp','fly-imp'];;
 const LOOP_PRESETS = {'-':{label:'— Nothing', ids:[]}, imps:{label:'🐸 Frog & Fly Imps', ids:['frog-imp','fly-imp']}, bees:{label:'🐝 Bee Drones', ids:['bee-drone']},
   ants:{label:'🐜 Worker Ants', ids:['worker-ant']}, wolves:{label:'🐺 Wolf packs', ids:['wolf-pack-runner']}, bats:{label:'🦇 Cave Flitters', ids:['cave-flitter']},
   sprouts:{label:'🌱 Bramble Sprouts', ids:['bramble-sprout']}, hatchlings:{label:'🐣 Nest Hatchlings', ids:['nest-hatchling']}, squid:{label:'🦑 Inkcloud Squid', ids:['inkcloud-squid']}};;
@@ -7888,28 +7380,6 @@ const STATUS_TIPS = [
   {id:'st-fragile', test:c=> c.brittle>0, text:statusTipText('🪟', 'brittle')},
 ];;
 let lastPeekUid = null;;
-const MATCH_NO_KEY = 'bramblewood_matches_seen_v1';;
-const PEEK_GATE = {id:'g-peek', action:true, gate:true, allow:['.coach-tip', '#rowEnemy', '#quitMatchBtn'],
-  text:'🔎 That one looks tough. Rest your pointer on it (or press and hold) for a second to read what it does.',
-  anchor:()=>{ const m = matchState; const c = m && firstUncommonEnemy(m); return c ? boardCardEl(c.uid) : null; },
-  done:m=>{ if(lastPeekUid == null) return false; const r = m.players[2].row; return [...r.left, ...r.center, ...r.right].some(c=> c.uid === lastPeekUid); }};;
-const PITCH_WAIT_TIP = {id:'pl-wait', text:TX('coach.okay-next-turn-you-ll-draw'), anchor:()=> document.getElementById('deckWidgetBottom') || document.getElementById('handStrip')};;
-const PITCH_LESSON = [
-  {id:'pl-need', gate:true,
-    text:TX('coach.this-card-needs-lumber-get-lumber'),
-    anchor:()=>{ const m = matchState; return m ? (document.querySelector('#handStrip .card-tile.unplayable[data-handuid]') || pitchLessonCostly(m) || document.getElementById('hudLumberPill') || document.getElementById('dropDiscard')) : null; },
-    also:()=> document.getElementById('hudLumberPill')},
-  {id:'pl-do', gate:true, action:true, allow:['.coach-tip', '#handStrip', '#dropDiscard', '#quitMatchBtn'],
-    text:TX('coach.drag-a-card-you-don-t'),
-    anchor:()=> document.getElementById('dropDiscard'),
-    done:m=> !!pitchLessonMine(m).discardUsedThisTurn},
-  {id:'pl-after', gate:true,
-    text:TX('coach.your-lumber-once-a-turn-it'),
-    anchor:()=> document.getElementById('hudLumberPill') || document.getElementById('fieldResMine')},
-];;
-const TRIGGER_LESSON = [
-  {id:'tl-what', gate:true, pause:true, text:TX('coach.pl2-trigger'), anchor:()=> matchState ? triggerLessonChip(matchState) : null, alsoSeen:['tl-when', 'trig-off', 'trig-on']},
-];;
 const COACH_MODES = new Set(['tutorial','conquest','ai','gauntlet','async','pvp','dungeon','raidOnline','raidOffline','liveRanked']);;
 let coachOpen = null, coachShield = null;;
 let coachPendingId = null;;
@@ -7983,11 +7453,6 @@ const COS2_CAT_TX = {profile: 'ui.cos2-cat-profile', avatar: 'ui.cos2-cat-avatar
   'card-skin': 'ui.cos2-cat-card-skin', foil: 'ui.cos2-cat-foil', arrival: 'ui.cos2-cat-arrival', farewell: 'ui.cos2-cat-farewell', 'card-back': 'ui.cos2-cat-card-back', 'board-frame': 'ui.cos2-cat-board-frame', battlefield: 'ui.cos2-cat-battlefield',
   'bramble-look': 'ui.cos2-cat-bramble-look', 'lane-pip': 'ui.cos2-cat-lane-pip', 'trigger-plate': 'ui.cos2-cat-trigger-plate', 'tribe-flourish': 'ui.cos2-cat-tribe-flourish', emote: 'ui.cos2-cat-emote', 'map-marker': 'ui.cos2-cat-map-marker',
   trail: 'ui.cos2-cat-trail', 'victory-sting': 'ui.cos2-cat-victory-sting', 'codex-cover': 'ui.cos2-cat-codex-cover', 'ex-heart': 'ui.cos2-cat-ex-heart', 'ex-tally': 'ui.cos2-cat-ex-tally', 'ex-stamp': 'ui.cos2-cat-ex-stamp', 'ex-badge-frame': 'ui.cos2-cat-ex-badge-frame'};;
-const COS2_STAT_TX = {wins: 'ui.cos2-stat-wins', highestMap: 'ui.cos2-stat-highestMap', favouriteCard: 'ui.cos2-stat-favouriteCard', damageDone: 'ui.cos2-stat-damageDone', damageTaken: 'ui.cos2-stat-damageTaken',
-  arenaRating: 'ui.cos2-stat-arenaRating', bestStreak: 'ui.cos2-stat-bestStreak', favouriteTribe: 'ui.cos2-stat-favouriteTribe', biggestHit: 'ui.cos2-stat-biggestHit', flawlessWins: 'ui.cos2-stat-flawlessWins'};;
-const COS2_DRAWN = new Set(['avatar', 'title', 'name-effect', 'banner', 'border', 'decor', 'pet', 'card-skin', 'foil', 'arrival', 'farewell', 'card-back', 'ex-heart', 'ex-tally', 'ex-stamp', 'ex-badge-frame']);;
-const COS2_SLOT_OF = {avatar: 'avatar', title: 'title', 'name-effect': 'nameEffect', banner: 'banner', border: 'border', pet: 'pet1'};;
-const COS2_DECOR = ['decor1', 'decor2', 'decor3'];;
 COS.items().forEach(it=>{ if(it.legacy == null) return;
   if(it.category === 'avatar' && !AVATAR_CHARACTERS.some(c=> c.id === it.legacy)) AVATAR_CHARACTERS.push({id: it.legacy, name: it.name, emoji: it.glyph});
   if(it.category === 'title' && !AVATAR_TITLES.some(t=> t.id === it.legacy)) AVATAR_TITLES.push({id: it.legacy, label: it.name, hint: ''});
@@ -7995,13 +7460,8 @@ COS.items().forEach(it=>{ if(it.legacy == null) return;
   if(it.category === 'border' && !UI16_LOOKS.border.some(o=> o.id === it.legacy)) UI16_LOOKS.border.push({id: it.legacy}); });;
 let cos2Toasted = false;;
 if(typeof document !== 'undefined') setTimeout(()=>{ try{ cos2Boot(); }catch(e){} }, 3500);;
-const COS2_UNCOUNTED = new Set(['pc', 'sandbox', 'tutorial', 'practice', 'rogue'  ]);;
 const cos2Pending = [];;
-const COS2_ART = {'board-frame': ['frame', 'curio-cabinet'], emote: ['emote', 'tip-of-the-hat', 'upside-down-map', 'campfire-song', 'hat-toss', 'ribbit', 'phew'],
-  decor: ['decor', 'brass-compass', 'knapsack', 'kettle-on-the-boil', 'signpost', 'brass-spyglass', 'travel-trunk', 'map-table', 'caravan-in-miniature', 'rubber-boots', 'jar-of-fireflies', 'mug-of-cocoa'],
-  pet: ['pet', 'pack-beetle', 'lantern-moth', 'wandering-tortoise', 'bumblebee', 'fog-owlet']};;
 let econ4Pend = null;;
-const econ4Laurels = ()=> Math.max(0, Math.floor(Number(myCurrencies && myCurrencies.laurels) || 0));;
 { let pebble = 'Pebble Beach'; try{ const pm = CONQUEST_MAPS.find(m=> m.id === 'mb'  ); if(pm) pebble = pm.name; }catch(e){}
   ACHIEVEMENT_DEFS.push(
     {id: 'tide_pooler', cat: 'road', tier: 1, icon: '🐚', title: TX('ui.cos2-ach-tide'), desc: TX('ui.cos2-ach-tide-d', {map: pebble}), target: 3, progress: ()=> cos2MapFights(mapNumberOf('mb'))  , reward: {}},
@@ -8011,60 +7471,11 @@ const econ4Laurels = ()=> Math.max(0, Math.floor(Number(myCurrencies && myCurren
     {id: 'canopy_collector', cat: 'collection', tier: 3, icon: '🦜', title: TX('ui.cos2-ach-canopy'), desc: TX('ui.cos2-ach-canopy-d', {a: 36, b: 40}), target: 1, reward: {},
       progress: ()=>{ const defs = getCardDefs(), ids = [36, 37, 38, 39, 40].flatMap(n=>{ try{ return mapPoolIds(mapIdAt(n)); }catch(e){ return []; } }).filter(id=> defs[id]); return ids.length && ids.every(id=> !defs[id].locked) ? 1 : 0; }}); };
 let cos2Tab = 'avatar', cos2DecorSlot = 'decor1', cos2Sel = null;;
-const COS2_GRAD_PRESETS = [['#ffb347', '#ff5e62', '#c471f5'], ['#43e97b', '#38f9d7', '#4facfe'], ['#f093fb', '#f5576c', '#ffd56e'], ['#fff8dc', '#ffd56e', '#e08a1e']];;
 const P3_SHEEN_HTML = '<span class="holo-layer p3-sheen-layer" aria-hidden="true"></span>', P3_FX_HTML = '<span class="p3s-fx" aria-hidden="true"></span>';;
 let p3FarewellAt = 0;;
-const VS_OPPONENT_NAMES = ['Thistle Tess','Mossback Mo','Pip Underbough','Captain Reedwhistle','Old Burr','Sable Quill','Juniper Fen','Bramble Raider','Hazel Thornwick','Wren Puddlefoot'];;
-const VS_DECK_STYLES = ['Rush','Wall','Swarm','Ambush','Bulwark','Gambit','Stampede','Hollow'];;
-const SETTLE_BLOW_TYPES = new Set(['hit', 'hitHQ', 'evaded', 'arrow', 'bolt', 'sweepWhiff', 'blindMiss', 'tipsySwing', 'pounce', 'ambush', 'boomerangReturn']);;
-const FORK_LINE_TYPES = new Set(['hit', 'hitHQ', 'evaded', 'blindMiss']);;
-const ANIM2_SWING_TYPES = new Set(['hit', 'hitHQ', 'evaded', 'blindMiss', 'sweepWhiff', 'tipsySwing']);;
 const ANIM2_K = {gap: 0.6, swing: 0.6, cue: 0.4, windup: 0.5, strike: 0.7};;
 let ANIM2_NOW = false;;
 let VIS4_AVA = null;;
-const DEFEAT_QUOTES = [
-  [TX('results.every-battle-is-won-before-it'), TX('results.sun-tzoo')],
-  [TX('results.know-your-enemy-and-know-their'), TX('results.sun-tzoo')],
-  [TX('results.i-came-i-saw-i-was'), TX('results.julius-cheetah')],
-  [TX('results.defeat-is-only-the-first-draft'), TX('results.napoleon-bonapartridge')],
-  [TX('results.never-interrupt-your-enemy-while-they'), TX('results.napoleon-bonapartridge')],
-  [TX('results.an-army-at-rest-stays-at'), TX('results.isaac-newt')],
-  [TX('results.for-every-attack-there-is-an'), TX('results.isaac-newt')],
-  [TX('results.the-unexamined-deck-is-not-worth'), 'Sockrates'],
-  [TX('results.i-know-that-i-know-nothing'), 'Sockrates'],
-  [TX('results.lose-slowly-learn-quickly'), 'Confoxius'],
-  [TX('results.the-river-that-carves-the-canyon'), 'Confoxius'],
-  [TX('results.adapt-your-deck-or-be-adapted'), TX('results.charles-darwren')],
-  [TX('results.imagination-is-more-important-than-attack'), TX('results.albert-pinestein')],
-  [TX('results.insanity-is-playing-the-same-deck'), TX('results.albert-pinestein')],
-  [TX('results.nothing-in-battle-is-to-be'), TX('results.marie-curlew')],
-  [TX('results.four-score-and-seven-turns-ago'), TX('results.abraham-lynxcoln')],
-  [TX('results.a-house-divided-against-itself-cannot'), TX('results.abraham-lynxcoln')],
-  [TX('results.speak-softly-and-carry-a-big'), TX('results.theodore-moosevelt')],
-  [TX('results.the-only-thing-we-have-to'), 'Franklin D. Roostervelt'],
-  [TX('results.ask-not-what-your-deck-can'), 'John F. Kenneduck'],
-  [TX('results.retreat-we-are-simply-advancing-toward'), TX('results.douglas-macotter')],
-  [TX('results.i-cannot-tell-a-lie-that'), TX('results.george-washingtoad')],
-  [TX('results.eureka-i-have-found-another-way'), 'Archimouse'],
-  [TX('results.the-best-laid-plans-of-mice'), TX('results.robert-burrows')],
-];;
-const RANK_LESSONS = {
-  E:{t:'Rank E', d:TX('results.a-win-by-a-thread-ranks')},
-  A:{t:'Rank A!', d:TX('results.well-fought-keep-90-of-your'), cheer:true},
-  S:{t:'Rank S!', d:TX('results.barely-a-scratch-on-your-castle'), cheer:true},
-  SS:{t:TX('results.rank-ss'), d:TX('results.not-one-point-of-damage-on'), cheer:true},
-  SSS:{t:TX('results.rank-sss'), d:TX('results.not-one-point-of-damage-and'), cheer:true},
-};;
-const CRIMSON_RESULT_KINDS = new Set(['boss', 'subboss', 'finalboss', 'worldboss', 'raidboss', 'megaraid']);;
-const DECK_PROMPT_FLOORS = [
-  {level:0,    floor:'starter'},
-  {level:60,   floor:'uncommon'},
-  {level:180,  floor:'rare'},
-  {level:450,  floor:'veryrare'},
-  {level:900,  floor:'epic'},
-  {level:1600, floor:'heroic'},
-  {level:2600, floor:null},
-];;
 const UXG_KEY = 'bramblewood_uxg_seen_v1';;
 document.addEventListener('keydown', e=>{
   const t = e.target; if(!t || !t.matches || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -8074,32 +7485,19 @@ document.addEventListener('keydown', e=>{
   const ok = document.querySelector('.coach-tip:not(.is-blocking) .coach-ok'); if(ok && !(window.BWA11y && BWA11y.stack().length)) ok.click();
 });;
 document.addEventListener('click', e=>{ const t = e.target.closest && e.target.closest('.wls-compact > span'); if(t && t.title) showToast(t.title); });;
-const CHEST1_CUR_RARITY = {gold: 'common', dust: 'uncommon', gems: 'rare', blossoms: 'uncommon', metal: 'uncommon', food: 'common'};;
 const LOOT1 = {chance: 0.3, max: 6, shard: 0.005, shardId: 'iron-shard'};;
 const LOOT1_EL = new WeakMap();;
 const STATUS_END_NAMES = {pinDown:TX('ui.e14-stn-pinned')  , lassoed:TX('ui.eng15-stn-lassoed')  , brittle:TX('ui.eng36-st-brittle')  , feeble:TX('ui.stn-feeble'), hardened:TX('ui.focus2-st-sturdy'), emboldened:TX('ui.focus2-st-mighty')  , webbed:'Web', poison:'Poison'  , bleed:'Bleed', decay:'Decay', frozen:'Freeze', asleep:'Sleep', paralyzed:'Paralyze', stunned:'Stun', staggered:'Stagger', blind:'Blind', tipsy:'Tipsy', confused:'Confusion', shocked:'Shock', corrode:'Corrode', exposed:'Exposed', daunt:'Daunt', wither:'Wither', wound:TX('ui.skn-wound')  , irradiation:'Irradiation', smoke:'Smoke', scar:'Scar', petrified:'Petrification', bound:'Bound', invisible:'Invisible', invincible:'Invincible'};;
 Object.assign(STATUS_END_NAMES, {silenced:TX('ui.stn3-silenced'), stymied:TX('ui.stn3-stymied'), exhaust:TX('ui.stn3-exhausted'), grounded:TX('ui.stn3-grounded'), stench:TX('ui.skn-stench')});;
 CHIP_FALLBACK_SKILLS.push('spawner', 'banner', 'warcry', 'shieldwall', 'corpsefeeder', 'amplifier', 'stench', 'broodkeeper', 'herald', 'harbinger', 'spotter', 'silence', 'stymie', 'exhaust', 'petrify');;
-const SK3_STATUS_FIELD = {silence:'silenced', stymie:'stymied', exhaust:'exhaust', petrify:'petrifyLeft', magnet:'grounded', stench:'stench', smokeScreen:'smoke', vulnerable:'shocked'};;
-const UI32_LOG_FIELD = {tide: 'ui.ui32-log-tide-soak', drain: 'ui.ui32-log-drain'};;
 let ui32LastFieldKey = null;;
-const LOG_CHIP_KEYS = ['defId', 'attDefId', 'targetDefId', 'aDefId', 'bDefId', 'fromDefId', 'otherDefId'];;
-const LOG_EL_WORDS = {'flaming arrow':'fire', 'icy arrow':'ice', 'fire bolt':'fire', 'acid bolt':'acid', 'ice bolt':'ice', 'shock bolt':'shock', 'water bolt':'water', 'spits venom':'poison'};;
-const LOG_PLAY_TYPES = new Set(['play', 'spell', 'fieldSet']);;
-const LOG_ATTACK_TYPES = new Set(['hit', 'hitHQ', 'evaded', 'blindMiss', 'tipsySwing', 'sweepWhiff']);;
 let fix3LogPinRaf = 0, fix3LogPinEl = null;;
 let battleLogPinned = true, battleLogScrollTop = 0;;
-const BATTLE_LOG_PIN_PX = 40;;
-const LAYOUT_SPEEDS = [[0.5, 0.75], [1, 1], [1.5, 1.2], [2, 1.4], [3, 1.6], [4, 2], [5, 2.5]];;
-const PLAY_GOTO_SPEED = 4;;
 const handFlightsLive = new Set();;
 const handFlightDue = new Map();;
 const ALLY_PLAY_RISE_MS = 170;;
 const PLAY_ROWS = ['own', 'any'], PLAY_ROWS_DEFAULT = 'own';;
 const ELEMENTAL_BURST_GLYPH = {cold:'❄', heat:'🔥', acid:'🧪', poison:'☠', decay:'🦠', shock:'⚡'};;
-const PL2_CHIP_COLOURS = ['#6b5a44', '#8a7556', '#4e4234', '#a08a62'];;
-const DN_CRIT_MARK = '💥';;
-const FLOAT_ICON = {crit:DN_CRIT_MARK, bleed:'🩸', 'bleed-tick':'🩸', heat:'🔥', cold:'❄️', poison:'☠️', 'poison-tick':'☠️', heal:'➕',   blocked:'🛡', gold:'🪙'};;
 let floatDetachDepth = 0;;
 var UI53_ROW = null, UI53_MO = null, UI53_Q = 0;;
 if(typeof document !== 'undefined') document.addEventListener('animationend', e=>{ const n = e.animationName || ''; if(n.startsWith('fx9Guard')){ const b = e.target.closest && e.target.closest('.board-card'); if(b) b.classList.remove('gp-rise', 'gp-fall'); } });;
@@ -8129,20 +7527,9 @@ const FX9_DRAGON_SVG = (()=>{ const wing = 'M118 94C116 70 104 34 82 5C78 22 70 
   return `url("data:image/svg+xml,${encodeURIComponent(s)}")`; })();;
 setTimeout(fx9PatchFx, 0);; setTimeout(fx9PatchFx, 1500);;
 let cometSeq = 0;;
-const fix3GsapQueue = [];;
-const dnFitQueue = [];;
 const BN = {cur:null, q:[], t:0};;
-const PITCH_PILL_IDS = {lumber:'hudLumberPill', stone:'hudStonePill', metal:'hudMetalPill', grace:'hudGracePill', devilry:'hudDevilryPill'};;
 const ARROW_PNG = (()=>{ const v = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAcCAYAAAD2izi6AAAA2ElEQVR4nGNgGAWjYBSMgpELGI+42fxHFlBZtARFgYSEAiNdXURj0NQ17T8++bqyLJL8y0SZc0bBaABSCEYDkEJAML+/ePEApcy4ExeDIj/Uy0z0MtHHyw1F3khHBa9/RlMghWA0ACkEowFIIcDI3+jtQnSwiuUNXgM15ITwyt949G5QqbfIWYRXHh1s2bYLhT+aAikEowFIIRgNQArBaDtwtB04sGA0ACkEowFIIWCheDxQQoHqjqIlIDQeSKjMQwejKZBCMBqAFILRABwFo2AUjIJRQDYAABHuNiSZ9lx7AAAAAElFTkSuQmCC"; return v.indexOf('__ARROW') === 0 ? '' : v; })();;
 const FIRE_ARROW_PNG = (()=>{ const v = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAcCAYAAAD2izi6AAAAxUlEQVR4nO3YsQkCMRiG4YulhYoDBMFGnCFzWNrbXO0I1jeChYVz3BAW2mQA8SY4W/8IEf3wVHyfLveHI/lIQkhRAMD/csfg29sP09LbDovadTqiN7us7XxTo018ar49bTggQBEBih7u93YfzJlxqqKp//qZmZ6Jw2UwdTffZefDChQRoIgARXf7O70XpqpBP/vDmR9n64d4/qr+q3KSraeabW3arEARAYoIUMQ9kHvgZxGgiABFvAcmeA/sGAGKCBAA8LIrIWM1qb4ueOEAAAAASUVORK5CYII="; return v.indexOf('__FIRE') === 0 ? '' : v; })();;
-const MISS_STYLES = {
-  evasive: {text:'Evaded!', icon:'🌀'},
-  flying:  {text:'Evaded!', icon:'🪽'},
-  swift:   {text:'Evaded!', icon:'💨'},
-  whiff:   {text:'Whiff~', icon:'🪃'},
-  smoke:   {text:'Evaded!', icon:'🌫️'},
-  sandstorm: {text:'Miss', icon:'🏜️'},
-};;
 let hitStopUntil = 0, hitStopTok = 0;;
 const DangerPulse = (()=>{
   let timer = null, beating = false;
@@ -8165,44 +7552,16 @@ const DangerPulse = (()=>{
 setTimeout(()=> DangerPulse.start(), 2000);;
 const DMG_ICON = {poison:['☠️','poison'], acid:['🧪','poison'], heat:['🔥','heat'], cold:['❄️','cold'], decay:['🦠','poison'], bleed:['🩸','bleed'], shock:['⚡','shock'], stone:['🪨','stone'], metal:['⚙️','metal']};;
 Object.assign(DMG_ICON, {magic:['🪄','magic'], water:['💧','water'], psychic:['💭','psychic']});;
-const DMG_NAME = {poison:'venomous'  , acid:'acid', heat:'fire', cold:'cold', decay:'decay', bleed:'bleed', shock:'lightning', magic:'magic', water:'water', stone:'stone', metal:'metal', psychic:'psychic'};;
 (()=>{ let q = false; new MutationObserver(()=>{ if(q || !document.getElementById('rowMine')) return; q = true; requestAnimationFrame(()=>{ q = false; if(document.getElementById('rowMine')) applySkinClasses(); }); }).observe(document.documentElement, {childList:true, subtree:true}); })();;
-const DN_MOD_GLYPH = {immune:'🚫', blocked:'⛨', fragile:'🦴', weak:'💢', reduced:'⛨'};;
-const DN_REDUCED = ['armor', 'resist', 'sturdy', 'shield', 'stone', 'rage', 'scare', 'feeble'  ];;
 const DMG_CRIT_LIGHTEN = 0.10, DMG_CRIT_HUE = 12, DMG_CRIT_GLYPH_SCALE = 1.4;;
-const DMG_CRIT_BY_CLASS = {poison: {hue: 5, lighten: 0.16}};;
-const DMG_CRIT_FIST_ON_ELEMENT = false;;
-const DN_TICK_GLYPH = {curse:'🜏', chilli:'🌶️', strangle:'🪢'};;
-const dnCritTintCache = {};;
-const DN_MARK_CUE = {immune:'markImmune', blocked:'markBlocked', fragile:'markFragile', weak:'markWeak', shocked:'markShocked',
-  feeble:'markFeeble', armor:'markArmor', shield:'markShield', shell:'markShell', sturdy:'markSturdy', stone:'markStone', resist:'markResist', rage:'markResist', scare:'markResist'};;
-const DN_MARK_REDUCED_ORDER = ['armor', 'shield', 'shell', 'sturdy', 'stone', 'resist', 'rage', 'scare', 'feeble'];;
-const dnMarkLast = {};;
 try{ window.dnText = dnText; window.dnFloat = dnFloat; window.dnMarkOf = (mods, dmg)=> dnModKey(mods, false, dmg); }catch(e){};
-const TRIGGER_GLYPH = {onDeath:'💀', onSpawn:'⬆️'  , onAttack:'⚔️', onAttacked:'🛡️', onKill:'🗡️', perTurn:'🕐',   onReady:'⚡', onExile:'🌀',
-  onEnemyPlayed:'👁️', onEnemySpawn:'👁️', onEnemyReady:'👁️', onAllyPlayed:'🤝', onAllySpawn:'🤝', onAllyReady:'🤝', onAllyDie:'🕯️', onColumnSpawn:'👁️', onHeal:'💚', onHealed:'💚', onAllyHealed:'💚', onDiscard:'🍂', onMove:'↔️', onSacrifice:'🦷', onCharge:'⏲️', onPitch:'🃏'  , onBramble:'💢', onAfflict:'🧪', onLow:'💔'  , onPlay:'🐾'  };;
-const killMarks = new Map();;
 const KILL_EARLY_OK = new Set(['triggerFired', 'namedBuff', 'lumber', 'stone', 'grace', 'devilry', 'statusFx', 'heal', 'elementalEnergy']);;
-const skillFxSeen = new Set();;
-const castleShotKinds = new Map();;
 const RAID_SMACK_WAIT_MS = 3000;;
 const RAID_TIDE_WAVES = 3, RAID_TIDE_WAVE_MS = 460;;
-const SCORCH_SWEEP_MS = 1600;;
 let scorchSweepNow = null;;
-const FIELD_GAP_MS = 250;;
-const GROUND_BOIL_MS = 1250;;
-const ENV_FIRE_BACK_MS = 260;;
-const VFX5_LIVE = new Set(['freezing', 'quicksand', 'bossSurge', 'canopy', 'undergrowth', 'sandstorm', 'ashy', 'ashyAfter', 'tallGrass', 'rookRow', 'bishopPath']);;
 if(typeof window !== 'undefined'){ let n = 0; const tryWrap = ()=>{ if(!fix3WrapSproutPop() && n++ < 40) setTimeout(tryWrap, 500); }; setTimeout(tryWrap, 0); };
 let lastBigShakeAt = 0;;
 const EGG_HATCH_LABEL = {woodland:'woodland', bird:'Bird', otter:'Otter', scaly:'Reptile or Amphibian', bug:'Insect or Arachnid', water:'Fish or sea', beast:'Mammal'};;
-const FUTURE_MAPS = [
-  {id:'dragonic-spire', name:'Dragonic Spire', icon:'🐉', signature:['dragonLightning','wither'],
-   blurb:'A broken tower of grey stone wound in old dragon bones, where red lightning never stops falling. Its wyrms strike with Dragon Lightning, and the black smoke of the Wither creeps down from the top.'},
-];;
-const POSITION_BEAM_AIM_MS = {centre: 620, side: 520, edge: 760};;
-const STATUS_ORBIT = {stun:'★', stunOnHit:'★', stagger:'✦', tipsy:'🫧', bludgeon:'🔨'};;
-const VIS3_PIP_OFF = new Map();;
 (function ui9TrapCss(){ try{ if(document.getElementById('ui9-trap-css')) return; const st = document.createElement('style'); st.id = 'ui9-trap-css'; st.textContent = `
 .vis3-trap-ring.vis3-trap-ring i{animation-name:ui9TrapFall;}
 @keyframes ui9TrapFall{0%{opacity:0; transform:rotate(var(--a)) translateY(-215%) scale(1.15);} 22%{opacity:.475;} 80%{opacity:.275;} 100%{opacity:0; transform:rotate(var(--a)) translateY(0) scale(.35);}}
@@ -8237,9 +7596,6 @@ html[data-fx="none"] .vis3-trap-ring.vis3-trap-ring i{animation:none; opacity:.2
 .card-tile.holo-nacre{box-shadow:inset 0 0 0 2px rgba(238,200,140,.7), 0 0 10px rgba(255,214,200,.35);}
 `; (document.head || document.documentElement).appendChild(st); }catch(e){} })();;
 const EQ_FLOOR_ICON = {ice:'🧊', lava:'🔥', poison:'🫧', gas:'☁️', rubble:'🪨', trap:'🪤', scorch:'🔥', deepWater:'🌊', mud:'🟤', highGround:'⛰️', spores:'🍄', camouflage:'🌿', stage:'🎭'};;
-const EQ_KIND_NAME = {ice:()=> TX('ui.eq-kind-ice'), lava:()=> TX('ui.eq-kind-lava'), poison:()=> TX('ui.eq-kind-poison'), gas:()=> TX('ui.eq-kind-gas'), rubble:()=> TX('ui.eq-kind-rubble'),
-  trap:()=> TX('ui.tiles1-kind-trap'), scorch:()=> TX('ui.eq-kind-lava'), deepWater:()=> TX('ui.tiles1-kind-deep-water'), mud:()=> TX('ui.tiles1-kind-mud'), highGround:()=> TX('ui.tiles1-kind-high-ground'),
-  spores:()=> TX('ui.tiles1-kind-spores'), camouflage:()=> TX('ui.tiles1-kind-camouflage'), stage:()=> TX('ui.tiles1-kind-stage')};;
 const EQ_FLOOR_RULE = {ice:f=> TX('ui.eq-floor-ice'), lava:f=> TX('ui.eq-floor-lava', {n:f.n}), poison:f=> TX('ui.eq-floor-poison', {n:f.n}), gas:f=> TX('ui.eq-floor-gas', {n:f.n}), rubble:f=> TX('ui.eq-floor-rubble'),
   trap:f=> TX('ui.eq-floor-trap', {n:f.n}), scorch:f=> TX('ui.eq-floor-scorch', {n:f.n}), deepWater:f=> TX('ui.eq-floor-deep-water', {n:f.n}), mud:f=> TX('ui.eq-floor-mud', {n:f.n}), highGround:f=> TX('ui.eq-floor-high-ground', {n:f.n}),
   spores:f=> TX('ui.eq-floor-spores'), camouflage:f=> TX('ui.eq-floor-camouflage'), stage:f=> TX('ui.eq-floor-stage')};;
@@ -8284,7 +7640,6 @@ document.addEventListener('click', e=>{ const t = e.target && e.target.closest &
   body.eq-hz-holding .board-card .eq-hz-drop{display:block; position:absolute; inset:0; z-index:8; visibility:visible; border:2px dashed rgba(255,205,100,.9); border-radius:8px; background:rgba(255,205,100,.1); cursor:copy; pointer-events:auto;}
   body.eq-hz-holding .board-card .eq-hz-drop.is-over{background:rgba(255,205,100,.35);}`;
   try{ document.head.appendChild(st); }catch(e){} })();;
-const VIS3_UNIT_HPBAR = false;;
 let eq2HoldQueued = false;;
 ['dragstart','dragend','drop','click','pointerdown','pointerup','pointercancel','touchend','keyup'].forEach(t=> document.addEventListener(t, eq2SyncHolding, true));;
 document.addEventListener('dragover', e=>{ const t = e.target && e.target.closest && e.target.closest('.eq2-para-drop.is-ok'); if(t && document.body.classList.contains('eq2-para-holding')){ e.preventDefault(); e.stopPropagation(); t.classList.add('is-over'); } }, true);;
@@ -8330,7 +7685,6 @@ document.addEventListener('click', e=>{ const t = e.target && e.target.closest &
   body.eq2-para-holding .board-card .eq2-para-drop.is-ok{display:block; position:absolute; inset:0; z-index:8; border:2px dashed rgba(230,110,170,.95); border-radius:8px; background:rgba(230,110,170,.12); cursor:copy; pointer-events:auto;}
   body.eq2-para-holding .board-card .eq2-para-drop.is-ok.is-over{background:rgba(230,110,170,.35);}`;
   try{ document.head.appendChild(st); }catch(e){} })();;
-const ENG32_TILTS = [-5, -3, 3, 5];;
 (function en7Styles(){ if(typeof document === 'undefined' || document.getElementById('en7Styles')) return; const st = document.createElement('style'); st.id = 'en7Styles';
   st.textContent = `.board-card.en7-aloft .card-tile{top:-30px; animation:en7Bob 2.2s ease-in-out infinite; filter:drop-shadow(0 22px 8px rgba(0,0,0,.28));}
   @keyframes en7Bob{50%{translate:0 -6px;}} /* 2026-12-16 (package LAG3): translate, not top (layout every frame); same 6 px bob */
@@ -8354,20 +7708,17 @@ const ENG32_TILTS = [-5, -3, 3, 5];;
   :where(html[data-fx="med"], html[data-fx="low"], html[data-fx="none"]) .board-card.en7-under .eq2-marks .en7-water{animation:none;}
   @media (prefers-reduced-motion: reduce){ .board-card.en7-aloft .card-tile, .board-card .eq2-marks .en7-shadow, .board-card .eq2-marks .en7-water, .board-card .eq2-marks .en7-water i{animation:none !important;} }`;
   try{ document.head.appendChild(st); }catch(e){} })();;
-const W2_BROKE_NAME = {armor:'Armor', flying:'Flying', swimmer:'Swimmer', burrow:'Burrow', trigger:'a trigger'};;
 const FIELD2_OWN_TICKS = new Set(['landslide', 'landslideHit', 'crushingDepths', 'crushingHit', 'hail', 'hailHit', 'glassStorm', 'glassHit', 'lavaSpout', 'lavaSpoutHit', 'leylines', 'leylinesHit', 'leylinesCastle', 'consternation', 'mirage', 'haunted',
   'sulphurFumes', 'ashRain', 'ashRainCastle', 'ashy', 'arrowSlits', 'arrowSlitHit', 'awash', 'volley', 'volleyHit', 'volleyCastle']);;
 const FIELD2_HIT = {landslideHit:['🪨', 'rocks'], crushingHit:['🫧', 'the crushing depths'], hailHit:['🌨️', 'the hail'], glassHit:['💎', 'flying glass'], lavaSpoutHit:['♨️', 'the lava spout'], leylinesHit:['✴️', 'the ley lines'], arrowSlitHit:['🏹', 'an arrow from the walls']};;
 Object.assign(FIELD2_HIT, {thunderHit:['🌩️', 'lightning']});;
 ['sporeCloud', 'thunderstorm', 'thunderHit', 'tangledRoots', 'graspingBriars'  , 'quicksand', 'quicksandSink'  , 'funkySpores', 'icefall', 'icefallHit'  ].forEach(k=> FIELD2_OWN_TICKS.add(k));;
 if(typeof document !== 'undefined' && !document.getElementById('qsCss')){ try{ const st = document.createElement('style'); st.id = 'qsCss'; st.textContent = '@keyframes qsSink{0%{transform:translateY(0);opacity:1;filter:none}60%{opacity:.85;filter:sepia(.8) saturate(1.4)}100%{transform:translateY(38%) scale(.92);opacity:0;filter:sepia(1) saturate(1.6)}}.board-card.qs-sink .card-tile{animation:qsSink 1s ease-in forwards;box-shadow:0 10px 18px -6px rgba(194,150,80,.9)}.abadge.qs-pip{background:rgba(194,150,80,.35);box-shadow:0 0 0 1px rgba(214,170,90,.8) inset}@media (prefers-reduced-motion: reduce){.board-card.qs-sink .card-tile{animation:none;opacity:.4}}'; (document.head || document.documentElement).appendChild(st); }catch(e){} };
-const TF20_FIELDS = new Set(['gatorChannels', 'highBranches', 'mudFlats', 'stalactites', 'stalactiteHit', 'timberfall', 'timberfallHit', 'desertChill']);;
 const SK2_RES_TX = {lumber: n=> TX('ui.sk2-res-lumber', {n}), stone: n=> TX('ui.sk2-res-stone', {n}), metal: n=> TX('ui.sk2-res-metal', {n}), uranium: n=> TX('ui.sk2-res-uranium', {n})};;
 const sk2ResList = list=> (list || []).map(t=> (SK2_RES_TX[t.res] || SK2_RES_TX.lumber)(t.n)).join(', ');;
 const FX_BATCHES = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'V'];;
 const EN2_BOOM = {}, EN2_BOOM_FLIGHTS = {};;
 const EN7_GUARD_TILT = 10;;
-const EN2_CLAW_SVG = '<svg viewBox="0 0 64 48" width="100%" height="100%" style="display:block;overflow:visible"><g class="en2-jaw-top"><path d="M10 26 C 14 6, 40 0, 58 12 C 46 12, 34 16, 26 26 Z" fill="#e2552d" stroke="#7a1f0c" stroke-width="2.5" stroke-linejoin="round"/></g><g class="en2-jaw-bot"><path d="M10 26 C 18 40, 40 44, 54 34 C 42 32, 32 30, 26 26 Z" fill="#c43d1c" stroke="#7a1f0c" stroke-width="2.5" stroke-linejoin="round"/></g><circle cx="12" cy="26" r="7" fill="#e2552d" stroke="#7a1f0c" stroke-width="2.5"/></svg>';;
 const FX1206 = {
   forge:    {sk:['forgeWeapon', '.ab-trig'], c:'#ffb070', cue:'forgeRing', at:200},
   excavate: {sk:['unearth', 'excavate'], c:'#e2cf9f', cue:'fossilDig', at:0},
@@ -8392,7 +7743,6 @@ const FX1206_CUES = {
   climbScuff(P){ [0, 0.2, 0.4].forEach((d, i)=> P.fnoise(0.05, 0.04, {type:'bandpass', freq:900 + i*350, q:2, attack:0.002, delay:d})); P.sweep(420, 840, 0.5, 'triangle', 0.012); P.tone(1320, 0.06, 'triangle', 0.02, 0.58); },
 };;
 try{ fx1206Install(SoundKit); }catch(e){};
-const FX1206_SEEN = new WeakSet();;
 const VFX7_LOOKS = {
   stillWater:    [{s:'ring', c:'#c4ecef', n:4, z:[16, 26], x:[.12, .88], y:[.45, .85], g:3.4, ms:[1900, 2700], o:.6, st:380}],
   seaSurge:      [{s:'band', c:'#e6f6ff', n:2, z:[10, 16], x:[.5, .5], y:[.92, .96], dy:[-.5, -.4], ms:[1700, 2100], o:.4, st:420}, {s:'dot', c:'#ffffff', n:5, z:[3, 5], y:[.5, .9], dy:[-.2, -.1], ms:[900, 1300], o:.8}],
@@ -8443,17 +7793,7 @@ const VFX7_LOOKS = {
   lose:       [{s:'dot', c:'#8d8a96', n:8, z:[3, 6], y:[0, .1], dx:[-.05, .05], dy:[.5, .8], w:10, ms:[2400, 3200], o:.7, st:140}, {s:'wisp', c:'#6e6a78', n:2, z:[50, 80], y:[.85, .95], dx:[.05, .1], ms:[2400, 2800], o:.3, st:400}],
   castleDust: [{s:'wisp', c:'#cdbb9a', n:5, z:[24, 40], x:[.1, .9], y:[.7, .92], dy:[-.5, -.3], g:1.8, ms:[1000, 1500], o:.6, st:120}, {s:'dot', c:'#a8957a', n:6, z:[3, 6], x:[.1, .9], y:[.6, .9], hop:30, dx:[-.2, .2], ms:[600, 900], o:.9, st:60}],
 };;
-const VFX7_MAPS = {mq:'map2', mc:'map5', mo:'map11', m5:'map17', mpd:'map20', mt:'map21', mi:'map23', r18:'map24', mv:'map26', m22:'map28', m9:'map30', mwg:'map34', mbb:'map35', mjr:'map36'};;
-const VFX7_HIT_C = {physical:'#ffe6b8', fire:'#ff9a4a', heat:'#ff9a4a', water:'#8fd0ff', ice:'#cfeeff', cold:'#cfeeff', poison:'#9be36d', lightning:'#fff08a', electric:'#fff08a', dark:'#b98cff', holy:'#fff2b0', earth:'#c8aa80'};;
-const vfx7HitAt = {a:[]};;
-const vfx7Q = {a:[]};;
 const CD1_SLAM_DMG = 6, CD1_SLOW = {rate:0.5, ms:600, stop:90, push:1.035};;
-const cd1KickAt = {t:0};;
-const CD1_TILE_LIVE = {deepWater:1, lava:1, spores:1, highGround:1, camouflage:1, stage:1};;
-const vfxcLive = {a:[]};;
-const vfxcAt = {a:[]};;
-const vfxcK = n=> fxAtLeast('high') ? n : Math.max(1, Math.round(n*.6));;
-const vfxcDef = id=> (typeof liveCards !== 'undefined' && liveCards[id]) || CARD_DEFS_BASELINE[id] || null;;
 const vfxcMid = r=> [r.left + r.width/2, r.top + r.height/2];;
 const vfxcRing = (x, y, c, big, ms, delay, flat)=>{ const e = vfxcN('fx1206-ring', x, y, [[0, 0, .4, 0], [0, 0, 1, 1], [0, 0, big, 0]], ms, delay, {c}); if(e && flat) e.style.scale = '1 .32'; return e; };;
 const VFXC_LOOKS = {
@@ -8492,20 +7832,9 @@ const VFXC_LOOKS = {
   packLeader(r, r2, sp, K){ const [x, y] = vfxcMid(r); vfxcRing(x, y, '#ffd24a', 3, 460/sp, 0); vfxcRing(x, y, '#ffe9a0', 2, 360/sp, 90/sp);
     VFXC_LOOKS.pack(r, r2, sp, K); }
 };;
-const VFXC_IDS = Object.keys(VFXC_LOOKS);;
-const VFXC_WORDS = [[/poison|envenom/i, '#7bd35a'], [/bleed/i, '#e0554f'], [/stun/i, '#e3a42a'], [/shield|bulwark|armou?r/i, '#6fb4ff'], [/burn|scorch|ablaze/i, '#ff8a3d'], [/freez|frozen|frost|chill/i, '#8fdcff'],
-  [/evaded|dodge|\bmiss/i, '#d8dde6'], [/block/i, '#9aa7b8'], [/weaken|feeble|exposed|wither|curse/i, '#b98cff'], [/confus|tipsy|blind|dizz/i, '#e6a0e0']];;
-const vfxcLanes = new Map();;
 const vfxcSmall = typeof matchMedia === 'function' ? matchMedia('(max-width:560px)') : null;;
-const VFXC_RISE = [[0, 0], [.103, 8], [.25, 22], [.402, 31], [.655, 40.6], [1, 54]];;
-const VFXC_WASH = {dawn:['#f4a37a', '#7fb4e6'], day:['#f1d37a', '#6fb1e8'], dusk:['#e98a4f', '#7b5fc4'], night:['#3c4b9c', '#2f8f9a']};;
-const VFXD_WAIT = {sea:[5000, 8000], bird:[7000, 9000], lizard:[11000, 17000], swamp:[9000, 14000]};;
-const vfxdKinds = new Map();;
-const vfxdT = {t:0};;
-const VFXD_SEEN = new WeakSet();;
 const VFXF_FAMILIES = [['bees', ['bee', 'wasp', 'hornet', 'fly', 'gnat']], ['ants', ['ant', 'insect', 'arachnid', 'myriapod']], ['birds', ['bird']], ['reptiles', ['reptile', 'amphibian']],
   ['canines', ['canid', 'hyaenid']], ['rodents', ['rodent', 'lagomorph']], ['fish', ['fish', 'ocean', 'crustacean', 'cephalopod', 'cnidaria']]];;
-const vfxfFams = new Map();;
 const vfxfEdge = (r, x, y, k)=>{ const [cx, cy] = vfxcMid(r), a = Math.atan2(y - cy, x - cx); return [cx + Math.cos(a)*r.width*.5*k, cy + Math.sin(a)*r.height*.5*k]; };;
 const VFXF_LOOKS = {
   ants(ra, rb, n, T, sp, z){ const [bx, by] = vfxcMid(rb), [x0, y0] = vfxfEdge(ra, bx, by, .8), [x1, y1] = vfxfEdge(rb, x0, y0, .9), dx = x1 - x0, dy = y1 - y0, h = Math.atan2(dy, dx)*57.3, ms = T + 220/sp, t = T/ms;
@@ -8551,10 +7880,7 @@ const VFXF_LOOKS = {
     vfxcRing(bx, by + gy, '#9fdcff', 3.2*z, 360/sp, T, true);
     for(let i = 0; i < nd; i++){ const s = i - (nd - 1)/2; vfxfP('vfxf-drop', bx + s*10*z, by + gy, [[0, 0, 0, z*.6, 0, s*20], [.4, s*14*z, -22*z, z, 1, s*30], [1, s*24*z, 4, z*.8, 0, s*50]], 340/sp, T + 20/sp); } }
 };;
-const VFXF_IDS = Object.keys(VFXF_LOOKS);;
-const AV1_CINE_SEEN_KEY = 'bramblewood_cine_seen_v1';;
 const AV1_CINE_GIMMICK = {coldSnap:'blizzard', hareNap:'aurora', lodgeMend:'aurora', gannetDive:'swarm', inkCloud:'eclipse', undertow:'tidalWave'};;
-const AV1_CINE_FIELD = {hail:'blizzard', thunderstorm:'lightning', landslide:'earthquake', wildfireSweep:'wildfire', ashRain:'eruption', eruption:'eruption', eruptionReset:'eruption'};;
 const AV1_CINE_ROUND1 = [['thunderstorm', 'lightning'], ['wildfire', 'wildfire'], ['ashRain', 'eruption'], ['hail', 'blizzard']];;
 overlayDelegateChanges();;
 let simDecks = {A:{}, B:{}};;
@@ -8568,21 +7894,16 @@ let myriadIncludeLocked = false;;
 const RECENT_OPP_KEY = 'bramblewood_recent_opponents_v1';;
 let simAnyDeckSize = false;;
 const RECENT_OPP_MODE_LABEL = {ai:'Quick Battle', pvp:'PvP', conquest:'Conquest', gauntlet:'Gauntlet', dungeon:'Dungeon', raidOffline:'Raid', raidOnline:'Online Raid', async:'Async', autobattle:'Autobattler', liveRanked:'Ranked', pc:'Pass & Play'};;
-const MATCH_LOG_PVP_MODES = new Set(['pvp', 'async', 'liveRanked', 'pc']);;
 let matchLogTab = null;;
-const PT_REFERENCE_ALLIES = ['otter-centurion','yeti'];;
-const PT_REFERENCE_ENEMIES = ['dolphin-knight','bee-knight','caustic-scorpion'];;
 let powerResults = null;;
 let currentTab = 'home';;
 let forgeSelectedId = null;;
 let forgeCopyPick = {id:null, uid:null};;
 let forgeCentreBusy = false;;
-let forgeFilter = 'all', forgeSearch = '', forgeSort = 'cost', forgeBusy = false;;
-const FORGE_PAGE_SIZE = 60;; let forgePage = 0, forgePageKey = '';;
+let forgeFilter = 'all', forgeSearch = '', forgeSort = 'cost', forgeBusy = false;; let forgePage = 0, forgePageKey = '';;
 const FORGE_DECK_SCOPES = [['all', 'All cards'], ['main', 'In my main deck'], ['decks', 'In any of my decks']];;
 let forgeDeckScope = 'all';;
 { const f = uiSticky('forge'); if(typeof f.filter === 'string') forgeFilter = f.filter; if(typeof f.q === 'string') forgeSearch = f.q; if(typeof f.sort === 'string') forgeSort = f.sort; if(FORGE_DECK_SCOPES.some(([k])=> k === f.deck)) forgeDeckScope = f.deck; };
-const FORGE_SORTS = [['cost','Cost'], ['wait','Wait'], ['attack','Attack'], ['health','Health'], ['rarity','Rarity'], ['level','Level'], ['name','Name']];;
 let forgeMode = 'upgrade';;
 let forgeEnteredAt = 0;;
 let forgeFlareTimer = null;;
@@ -8605,33 +7926,12 @@ const DRAGON_SCALE_NODES = [
   {map:'m11', key:'20-8', line:'The last one, on the Sundered Peak, beside claw marks gouged around a crown-shaped hollow. Whoever took the Crown had wings.',
     hint:'The Sundered Peak. It waits behind the heaviest armour on the mountain.'},
 ];;
-const SCALE_TRAIL_FINALE_REWARD = {card:'egg-red-dragon'};;
-const SCALE_TRAIL_DONE_FLAG = 'scaleTrail:rewarded';;
 let scaleTrailFinaleTimer = null;;
 if(typeof document !== 'undefined') setTimeout(()=>{ try{ if(scaleTrailClaimable()) scaleTrailFinaleSoon(); }catch(e){} }, 6000);;
-const SMITH_RECIPES = [
-  {out:'tempering-stone', needs:{'iron-shard':3, 'river-pearl':1}, cost:{dust:200, gold:200}},
-  {out:'bark-buckler', needs:{'iron-shard':2, 'bramble-sprout':1}, cost:{dust:100, gold:150}},
-  {out:'netmender-harpoon', needs:{'iron-shard':2, 'otter-netmender':1}, cost:{dust:200, gold:300}},
-  {out:'quill-spear', needs:{'iron-shard':2, 'river-pearl':1, 'quillguard':1}, cost:{dust:300, gold:400}},
-  {out:'sunfeather-plume', needs:{'iron-shard':2, 'river-pearl':1, 'petal-fletcher':1}, cost:{dust:400, gold:500}},
-  {out:'siege-hammer', needs:{'iron-shard':3, 'ember-core':1, 'badger-sapper':1}, cost:{dust:600, gold:750}},
-  {out:'dragonscale-mail', needs:{'iron-shard':4, 'ember-core':1, 'dragon-scale':1}, cost:{dust:1500, gold:1500}},
-  {out:'lava-waders', needs:{'iron-shard':2, 'ember-core':1, 'basalt-boar':1}, cost:{dust:300, gold:400}},
-];;
-const FUSE_COPIES = 3;;
 let smithSel = 0;;
-const CRAFT_NEEDS_HELD_TIP = 'You need to have held this card once to craft it.';;
-const FUSE_LADDER = ['common','uncommon','rare','veryrare','superrare','epic'];;
 const SKIRMISH_DROP_CHANCE = 0.07;;
-const SKIRMISH_DROP_RARITY = [[30, [['common', 0.70], ['uncommon', 0.25], ['rare', 0.05]]], [10, [['common', 0.80], ['uncommon', 0.20]]], [0, [['common', 1]]]];;
 const SKIRMISH_DROP_SHIFT = 0.05, SKIRMISH_OWN_SHARE = 0.5;;
 const DROP_CHANCE_PER_ENERGY = SKIRMISH_DROP_CHANCE, DROP_CHANCE_CAP = 0.25;;
-const DROP_PER_ENERGY_RW3 = 0.01;;
-const DROP_SHIELD_BONUS = {elite:0.01, champion:0.01, miniboss:0.01, dungeon:0.01, subboss:0.02, boss:0.03, worldboss:0.04, raidboss:0.04, megaraid:0.04, finalboss:0.04};;
-const SKIRMISH_OWN_DROP_MULT = 3;;
-const SKIRMISH_OWN_REPEAT_DROP = 0.10;;
-const SKIRMISH_OWN_DROP_BY_RARITY = [0.60, 0.50, 0.40, 0.25, 0.20, 0.10, 0.05, 0.04, 0.03, 0.02, 0.01];;
 const RES3_FORGE_TAB_MAP = {upgrade:11, facility:13, fuse:14, raid:15, smith:18, refine:11  , castles:28, enchant:34};;
 const RES3_FORGE_TAB_TEASED = new Set(['castles']);;
 const FORGE_MODES = {
@@ -8651,12 +7951,11 @@ let forgeRaidPick = {raid: null, id: null};;
 const PROMOTE_COST = {gold:300, dust:100};;
 let forgePromotePick = null;;
 const PROMOTION_PAGE_LIVE = false;;
-const FORGE_TEMPER_SPEED = {heat:3.5, hammer:2, quench:3.2, temper:2.2};;
 const COMMUNITY_TABS = [['friends','👥', 'Friends'], ['ranking','🏆', 'Ranking'], ['guild','🛡️', 'Guild']];;
 const homeLockHTML = ()=> `<p class="home-tutorial-lock">🔒 Finish the tutorial to open the map. Your deck, the Nest and the rest open as you win fights there.</p>`;;
 const VL_MENU_KEY = 'bramblewood_main_menu', VL_AGES = [0, 11, 15, 20, 30];;
 const VL = {
-  road: {name: ()=> TX('ui.vl-road'), go: ()=> villageRoad()},
+  road: {name: ()=> 'Road', go: ()=> villageRoad()},
   gate: {name: ()=> TX('ui.ex-title'), go: ()=>{ const p = homePlaces().find(x=> x.k === 'exp'); if(p) p.go(); }},
   camp: {name: ()=> 'Camp', spot: 'deck', grown: ()=> featureUnlocked('nest'), go: ()=> homeGo('deck')},
   market: {name: ()=> 'Market', spot: 'shop', grown: ()=> featureUnlocked('shop3'), go: ()=> homeGo('shop')},
@@ -8686,7 +7985,6 @@ PROGRESS_KEYS.push(RENAME_TICKET_KEY, RENAME_TICKET_GIFT_KEY);;
 const GUILD_OWNER_KEY = 'bramblewood_guild_owner_v1';;
 const RAID_TICKET_ITEM_KEY = 'bramblewood_raid_ticket_items_v1';;
 const RAID_TICKET_ITEM_PRICE = 300, RAID_TICKET_ITEM_CAP = 9;;
-const RAID_TICKET_ITEM_COST = {gold:400, gems:5};;
 PROGRESS_KEYS.push(RAID_TICKET_ITEM_KEY);;
 const RAID_BONUS_TICKET_KEY = 'bramblewood_raid_bonus_tickets_v1';;
 PROGRESS_KEYS.push(RAID_BONUS_TICKET_KEY);;
@@ -8714,7 +8012,6 @@ const RAID_TICKET_SHOP_CHANCE = 0.25, RAID_TICKET_SHOP_KEY = 'bramblewood_shop_r
 PROGRESS_KEYS.push(RAID_TICKET_SHOP_KEY);;
 const KIT_USES_PER_FIGHT = 2, KIT_FADE_MS = 1800;;
 const ITEM_TINT = {draught:'#5fd18a', kindling:'#e0a050', scoutmap:'#6fb6e8', firepot:'#ff7a3a', honeycake:'#f2c14e', whetstone:'#cfd6e0', caltrops:'#e05a6a'};;
-const ITEM_SOUND = {draught:'healTone', kindling:'woodKnock', scoutmap:'mapUnroll', firepot:'fireIgnite', honeycake:'healTone', whetstone:'buffUp', caltrops:'stunTone'};;
 document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('#hudPackBtn'); if(b) openPackPopover(b); });;
 const INV_SEEN_KEY = 'bramblewood_inv_seen_v1';;
 let invSel = null;;
@@ -8751,14 +8048,11 @@ const WILDPATH_TREES = [
   ]},
 ];;
 let wildpathSel = null;;
-const WILDPATH_KEY = 'bramblewood_wildpaths_v1';;
 const WILDPATH_LIVE = new Set(['r1','r2','r3','r4','r5','r6','r7','t1','t2','t3','t4','t5','t6','t7','b1','b2','b3','b4','b5','b6','b7', 'r8','t8','b8'  ]);;
 const WILDPATH_FROM_MAP = 21;;
 const WILDPATH_PER_MAP = 1, WILDPATH_PER_BOSS_S = 2;;
 const WILDPATH_EARN_TIP = '1 Path point for each map you clear, +2 for an S rank on its boss.';;
 const BEER_CAP = 3, BEER_WEEK_KEY = 'bramblewood_beer_week_v1';;
-const TAVERN_RECRUIT_RARITIES = ['common', 'uncommon', 'rare'];;
-const TAVERN_RECRUIT_COST = {common:{dust:150, gold:150}, uncommon:{dust:300, gold:250}, rare:{dust:600, gold:300, mats:{'iron-shard':1}}};;
 const TAVERN_WEEK_KEY = 'bramblewood_tavern_week_v1', TAVERN_OWNED_WEIGHT = 0.5;;
 let deckSubTab = 'list';;
 let deckEditingId = null;;
@@ -8788,7 +8082,6 @@ const PACK_NUMBER_OF = {bronze:1, silver:2, gold:3, rimefire:4, gloomroot:5, wor
 const PACK_COMMON_SHARE = [null, 50, 46, 42, 40, 38, 36, 35, 34, 33, 32, 31, 30];;
 const PACK_UPPER_SHARE = {uncommon:60, rare:32, veryrare:5, superrare:2, epic:1, heroic:0.5, unique:0.3, legendary:0.2, mythic:0.1, ancient:0.05};;
 var PACK_DEFAULT_CARDS = 5;;
-const WORLD1_FROM_MAP = 41;;
 const WORLD1_POOL = 97;;
 const SHOP_PACKS_DEFAULT = [
   {id:'bronze', packNo:1, name:'Hedgerow Pouch', icon:'🌿', cost:{gold:80, gems:0}, collectorCost:{gold:300, gems:0}, cards:5, newGuaranteed:false, dust:0, metal:0, levelChance:0.2, unlockChance:0.04, pool:1  , foilChance:0.01, foilGuaranteed:false},
@@ -8814,9 +8107,6 @@ let cloudShopPacks = null;;
 const SHOP_PACKS_COMING_SOON = new Set([]);;
 const MYSTERY_PACK_ID = 'mystery', MYSTERY_PER_VISIT = 5;;
 const SHOP_PACKS_OVERRIDE_KEY = 'bramblewood_arena_shop_packs_override';;
-const PACK_SALE_MAP = {bronze:3, silver:7, gold:13, rimefire:21, gloomroot:32};;
-const RES3_COLLECTOR_CARDS = 5;;
-const ADMIN_CUR_TAP_STEP = 100;;
 if(typeof document !== 'undefined') document.addEventListener('click', e=>{
   const el = e.target && e.target.closest && e.target.closest('[data-cur-kind]'); if(!el || !adminModeEnabled) return;
   const kind = el.dataset.curKind, r = adminCurrencyTap(kind); if(!r) return;
@@ -8824,14 +8114,9 @@ if(typeof document !== 'undefined') document.addEventListener('click', e=>{
   try{ refreshShopAfford && refreshShopAfford(); }catch(_){} try{ SoundKit.gold && SoundKit.gold(); }catch(_){}
   showToast(TX('ui.eng13-admin-cur-tap', {name: CURRENCY_META[kind].label, from: r.from.toLocaleString('en-US'), to: r.to.toLocaleString('en-US')}), 'ok');
 });;
-const PACK_TINT = {bronze:'#5f8f3e', silver:'#8a4b25', gold:'#b8862b', mystery:'#6b3fa0', hamper:'#9a6a2e'  , world1:'#2f6fa0'  };;
-const SHELF_PROPS = ['🫙','🍯','🕯️','🥐','🧴','🍞','🧪','🪴','🥖','🫖','🧺','🍪'];;
 let shopSelected = null;;
 let shopMode = 'normal';;
-const SHOP_BREAD_KEY = 'bramblewood_shop_bread_v1';;
 const SHOP_KIT_CHANCE = 0.3, SHOP_KIT_KEY = 'bramblewood_shop_kit_v1';;
-const SHOP_KIT_PRICE = {draught:90, kindling:70, scoutmap:100, firepot:140, honeycake:90, whetstone:110, caltrops:100};;
-const PACK_QTY_TIERS = [[10, 8], [25, 14], [50, 19], [100, 29], [250, 44]];;
 let shopQty = {};;
 let pageCameFrom = null;;
 const PAGE_SHORTCUTS = [
@@ -8846,7 +8131,6 @@ const PAGE_SHORTCUTS = [
 const PB_BACK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4.5 5 9l4.5 4.5"/><path d="M5 9h9.5a4.75 4.75 0 0 1 0 9.5H11"/></svg>';;
 var pageBackOverride = null;;
 const NAV4_TITLE = {home: ()=> TX('ui.nav4-main-menu'), map: ()=> TX('ui.nav4-map'), expedition: ()=> TX('ui.ex-title'), arena: ()=> TX('ui.u4-arena'), dungeons: ()=> _t('Dungeons'), codex: ()=> _t('Codex'), camp: ()=> TX('ui.nav4-camp-grounds'), shops: ()=> TX('ui.nav4-shoppes'), profile: ()=> _t('Profile'), admin: ()=> 'Admin'};;
-const nav4Page = (key, ico, name, tab, open)=> ({key, icon: ico, name, open: open || (()=> tabOpen(tab)), go: ()=> switchTab(tab), here: ()=> currentTab === tab});;
 const NAV4_T2 = {
   arena: [
     {key: 'arena', icon: '🏟️', get name(){ return TX('ui.u4-arena'); }, get tip(){ return TX('ui.u4-arena-tip'); }, open: ()=> tabOpen('arena'), go: nav4PlayGo('arena'), here: ()=> currentTab === 'play' && playSubTab === 'arena'},
@@ -8910,46 +8194,6 @@ if(typeof document !== 'undefined'){
 const NAV2_SUBNAVS = '.page-back-bar .pb-shortcuts, .play-subtabs, .codex-sub-tabs, .pl2-arena-tabs';;
 document.addEventListener('click', e=>{ if(e.target && e.target.closest && e.target.closest(NAV2_SUBNAVS)) nav2Sync(); });; window.addEventListener('resize', nav2Sync, {passive: true});;
 try{ const tb = document.querySelector('.topbar'); if(tb && window.ResizeObserver) { let h = 0; new ResizeObserver(()=>{ const v = tb.offsetHeight; if(v && v !== h){ h = v; const w = document.getElementById('appWrap'); if(w) w.style.setProperty('--nav2-bar-h', v + 'px'); } const r = document.querySelector('.cq-pill-row'), m = document.getElementById('conquestMain'); if(r && m) cqBarPlace(m, r); }).observe(tb); } }catch(e){};
-const SHOP_FOLK_PIX = {
-  mouse: {pal:{E:'#8d7f74', p:'#e8a5a5', F:'#b3a597', f:'#968779', K:'#1d140c', w:'#ffffff', n:'#e07a8a', A:'#a8432f', a:'#7a2f22', B:'#5a3a1e'}, rows:[
-    '..EE........EE..',
-    '.EppE......EppE.',
-    '.EppEE....EEppE.',
-    '..EEFFFFFFFFEE..',
-    '...FFFFFFFFFF...',
-    '...FFwKFFwKFF...',
-    '...FFKKFFKKFF...',
-    '...fFFFnnFFFf...',
-    '....fFFFFFFf....',
-    '.....FFFFFF.....',
-    '....AAAAAAAA....',
-    '...FAAAAAAAAF...',
-    '..FFAAAAAAAAFF..',
-    '..FFAAaaaAAAFF..',
-    '...fAAaaaAAAf...',
-    '....AAAAAAAA....',
-    '....FF....FF....',
-    '...BBB....BBB...']},
-  hedgehog: {pal:{S:'#5a3d24', s:'#8a6238', F:'#e8cfa0', f:'#c9ad7e', K:'#1d140c', w:'#ffffff', n:'#2a1a10', A:'#3d6a4a', a:'#2b4d35', B:'#5a3a1e'}, rows:[
-    '................',
-    '....SSSSSS......',
-    '..SSsSSsSSSS....',
-    '.SSSSsSSSsSSS...',
-    'SSsSSSSSsSSSSS..',
-    'SSSSSsSSSSSsSSS.',
-    'SSSSSSSSSSFFFF..',
-    'SSsSSSSSSFFFFFF.',
-    'SSSSSSSSFFwKFFFn',
-    'SSSSSsSSFFKKFFFn',
-    '.SSSSSSSfFFFFFf.',
-    '..SSSSSSSfFFFf..',
-    '...AAAAAAAAAA...',
-    '..fAAAAAAAAAAf..',
-    '...AAAaaaAAAA...',
-    '...AAAAAAAAAA...',
-    '....FF....FF....',
-    '...BBB...BBB....']},
-};;
 const NEST_KEY = 'bramblewood_nest_v1';;
 const NURSE_ICON = '🍼', NURSE_SPEED_PER_POINT = 0.025, NURSE_SPEED_CAP = 0.5;;
 const MAMMAL_SPECIES = ['Canid','Felid','Ursid','Cervid','Suid','Rodent','Lagomorph','Equid','Bovine','Primate','Mammal','Megafauna','Feline','Procyonid','Mustelid','Erinaceid','Herpestid','Hyaenid','Xenarthran','Bat','Pinniped','Cetacean'];;
@@ -8981,23 +8225,12 @@ const NEST_UNLOCKS = [
   {map:20, cost:{gold:2800, dust:600}},
   {map:25, cost:{gold:4000, dust:900}},
 ];;
-const NEST_LEGACY_MAPS = [3, 5, 10, 15, 20, 25, 30];;
-const EGG_FIRST_CHANCE = {skirmish:0.02, elite:0.04, champion:0.04, dungeon:0.04, miniboss:0.06, subboss:0.06, boss:0.10, finalboss:0.10, worldboss:0.20};;
-const EGG_REPEAT_MULT = {skirmish:0.5, elite:0.75, champion:0.75, dungeon:0.75, miniboss:1, subboss:1, boss:1.5, finalboss:1.5, worldboss:2.5};;
 const EGG_MAP1_NODE = '1-3';;
-const KIBBLE_FIRST = {skirmish:1, elite:2, champion:2, dungeon:2, miniboss:2, subboss:2, boss:3, finalboss:3, worldboss:5};;
 const NURTURE_HOURS = 1, NURTURE_COST = {kibble:2, dust:15, gold:10};;
 const NEST_SPECIES_KEY = 'bramblewood_nest_species_v1', NURTURE_KIBBLE_CAP = 8;;
-const NURTURE_COST_TEXT = ()=> `🦴${NURTURE_COST.kibble} ✨${NURTURE_COST.dust} 🍁${NURTURE_COST.gold}`;;
 let nestNurturePrefill = null;;
 let nestOpenYoungOnce = false;;
 const NEST_BABY_ART = {woodland:'fox-kit', bird:'sparrow-chick', otter:'otter-kit', scaly:'snapper-hatchling', bug:'compost-grub', water:'shallows-fry', beast:'bear-cub'};;
-const HATCH_CRACKS = [
-  ['M14,54 L26,47 L35,56 L45,46 L55,57 L65,47 L75,55 L86,49'],
-  ['M45,46 L42,36 L50,29 L46,19', 'M26,47 L23,38 L29,31'],
-  ['M55,57 L59,67 L52,75 L57,86', 'M75,55 L79,64 L74,72', 'M50,29 L58,24 L62,15'],
-];;
-const NEST_GROUNDS = {meadow:['mf', 'ui.uisw1-ground-meadow'], marsh:['mm', 'ui.uisw1-ground-marsh'], mountain:['m10', 'ui.uisw1-ground-mountain']};;
 if(typeof document !== 'undefined') document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('[data-go-promotion]'); if(!b) return; e.preventDefault(); switchTab('promotion'); });;
 const WB_FOILS = [['', 'No foil'], ['holo-pearl', 'Pearl (Rare–Super Rare)'], ['holo-nacre', 'Nacre'], ['holo-rainbow', 'Rainbow (Epic–Quest Unique)'], ['holo-cosmos', 'Cosmos (Legendary+)'], ['holo-hex', 'Hex'], ['holo-etched', 'Etched'], ['holo-ice', 'Cracked ice'], ['holo-gold', 'Gold leaf'], ['holo-reverse', 'Reverse holo'], ['holo-prism', 'Prism'], ['holo-lattice', 'Lattice'], ['holo-aurora', 'Aurora'], ['holo-galaxy', 'Galaxy swirl'], ['holo-molten', 'Molten gold'], ['holo-frost', 'Frost crystal'], ['holo-oilslick', 'Oil slick'], ['holo-sakura', 'Sakura'], ['holo-sparkle', 'Glitter field'], ['holo-scanline', 'Holo scanlines'], ['holo-old', 'Cards of old']];;
 (function wireHolo(){
@@ -9035,9 +8268,6 @@ const WB_FOILS = [['', 'No foil'], ['holo-pearl', 'Pearl (Rare–Super Rare)'], 
 const BASIC_PACK_POOLS = [1];;
 const BASIC_PACK_TIERS = [1, 2, 3, 4, 5];;
 const PACK_RARITY_WEIGHT = {special:0, devlegendary:0, devancient:0, eventlegendary:0, eventrare:0, starter:6, common:6, uncommon:3, quest:0, rare:1.5, veryrare:1, superrare:0.8, epic:0.6, heroic:0.4, unique:0.3, questunique:0, legendary:0.25, mythic:0.1, ancient:0.05};;
-const packRecentPulls = {};;
-const PACK_BUNDLES = [10, 25, 50, 100];;
-const PACK_BUNDLE_DISCOUNT = {10:0.05, 25:0.06, 50:0.07, 100:0.075};;
 const PACK_JACKPOT_CHANCE = 0.002, PACK_GLOW_CHANCE = 0.55;;
 const SPARK_STEP = {special:2, devlegendary:8, devancient:10, eventlegendary:8, eventrare:2, starter:0, common:0, uncommon:1, quest:1, rare:2, veryrare:3, superrare:4, epic:5, heroic:6, unique:7, questunique:7, legendary:8, mythic:9, ancient:10};;
 const PACK_GLINT_P = [5, 10, 20, 25, 35, 50, 72, 99];;
@@ -9069,33 +8299,9 @@ document.addEventListener('click', e=>{
   rewardPackFloat = {rect:{left:r.left, top:r.top, width:r.width, height:r.height}, html: art.outerHTML, at: Date.now()};
 }, true);;
 (function openStashedPacksWhenReady(tries){ setTimeout(()=>{ try{ const defs = getCardDefs(); if(!defs || !Object.keys(defs).length || (!cloudReady && tries < 20) || (stashedPacks() && !packCardPool().length)){   if(tries < 40) openStashedPacksWhenReady(tries + 1); return; } openStashedPacks(); }catch(e){ if(tries < 40) openStashedPacksWhenReady(tries + 1); } }, tries ? 1500 : 2500); })(0);;
-const FACTION_PACK_REPEAT_CHANCE = 0.05;;
 const TRACK_STAGES = ['common', 'uncommon', 'rare'];;
 const TRACK_LATE = ['veryrare', 'superrare'], TRACK_LATE_MAP = 10;;
 const FACTION_POOL_KEY = 'bramblewood_faction_pool_v2';;
-const FACTION_POOL_COPIES = {common:5, uncommon:4, rare:3, veryrare:2, superrare:2};;
-const FACTION_TIER_AT = [10, 20, 30, 40];;
-const FACTION_TIER_ODDS = [ {common:80, uncommon:20}, {common:60, uncommon:30, rare:10}, {common:50, uncommon:30, rare:20}, {common:40, uncommon:30, rare:20, high:10}, {common:30, uncommon:30, rare:25, high:15} ];;
-const FACTION_RARITY_GATES = {
-  common:   {map:0},
-  uncommon: {map:0},
-  rare:     {map:14},
-  veryrare: {map:20, side:'mpd'},
-  superrare:{map:22, side:'mpd'},
-  epic:     {map:26, side:'mpd'},
-  heroic:   {map:30, side:'mpd'},
-  high:     {map:40},
-};;
-const FACTION_RARITY_WEIGHT = {common:100, uncommon:30, rare:10, veryrare:4, superrare:3, epic:2, heroic:1.5, high:1};;
-const FACTION_NEW_CARD_WEIGHT = 3;;
-const PLAIN_REWARDS_UPTO_MAP = 1;;
-const FACTION_REWARD_TRACK = {
-  everyWins: 8,
-  milestone: 1,
-  openingPack: 2,
-  ambushGrowth: 1,
-  achievements: {first_win:1, conquest_5:1, conquest_map:1, conquest_maps_5:2, wins_50:2, collector_100:1, conquest_road:3, world_boss:3},
-};;
 const REWARD_TOKENS = {factionReward:{icon:'🎁', label:'Faction Reward', run:()=> factionReward()  }, factionGrowth:{icon:'🌱', label:'Faction Growth', run:()=> factionGrowth()}, energyCapsule:{icon:'🔋', label:'Energy capsule', item:true, run:()=>{ addEnergyCapsules(1); return null; }},
   raidTicket:{icon:'🎫', label:'Raid Ticket', item:true, run:()=>{ grantRaidTicketItems(1); return null; }}  };;
 const SUBFACTION_JOURNEYS = {
@@ -9106,17 +8312,14 @@ const SUBFACTION_JOURNEYS = {
   deep:  {name:'The Drowned Bell', icon:'🌊', ends:false, steps:[['md','18-4','The sandstorm uncovered an old ship\'s bell, a sea away from any sea.'],['m3','19-5','The sentinel on the spurn heard it ring.'],['m11','20-6','The Constrictor Sovereign swallowed the clapper. The bell\'s sea lies past the Peak.']]},
 };;
 const JOURNEYS_KEY = 'bramblewood_journeys_v1';;
-const JOURNEYS_HIDDEN = true;;
 const MAP_FREE_PACKS = {3:'bronze', 7:'silver', 10:'mystery', 11:'gold', 13:'bronze', 15:'mystery', 16:'silver', 18:'gold', 20:'mystery', 25:'rimefire', 30:'rimefire', 35:'gloomroot', 40:'gloomroot'};;
 const FREE_PACKS_KEY = 'bramblewood_free_packs_v1';;
 const HELD_PACKS_KEY = 'bramblewood_held_packs_v1';;
 const MAP_END_PACKS = true, MAP_END_PACK_CARDS = 5;;
 const REWARD_NEW_FIRST = true;;
 let lastMapEndPacks = null;;
-const BASE_GROWTH_PER_BOSS = 2;;
 let packOpenStop = null;;
 let ui25PackCards = 0;;
-const HOLD_MS = 650;;
 let myGuild = null;;
 let myGuildMembers = null;;
 let guildBrowseList = null;;
@@ -9126,8 +8329,6 @@ let guildBrowseError = false;;
 const GUILD_NAME_MIN = 3, GUILD_NAME_MAX = 24;;
 const GuildM = (typeof BramblewoodGuild!=='undefined') ? BramblewoodGuild : null;;
 const GUILD_SKILLS_SHOW_SOON = true;;
-const GUILD_SKILL_PREVIEW_KEY = 'bramblewood_guild_skill_preview_v1';;
-const GUILD_SKILLS_STALE_MS = 5 * 60 * 1000;;
 let guildSkills = {guildId: null, status: 'idle', levels: {}, seeds: 0, at: 0};;
 const PERSONAL_KEY = 'bramblewood_personal_v1';;
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];;
@@ -9144,10 +8345,6 @@ const RES3_LEVEL_PACK = {pack1:'bronze', pack2:'silver', card:'bronze'};;
 setTimeout(res3CheckLevelTrack, 1200);;
 const RES4_TRAIL_KEY = 'bramblewood_res4_trail_v1';;
 const TRAIL_TIER_COST = 150, TRAIL_TIERS = 30, TRAIL_CHEST_EVERY = 600, TRAIL_CHEST_MAX = 3, TRAIL_CH_POINTS = 50, TRAIL_CH_PER_WEEK = 3, TRAIL_FIRST_WIN = 10;;
-const TRAIL_NOTICE_PTS = {D:10, C:10, B:10, A:20, S:40, SS:60, SSS:100};;
-const TRAIL_DAY_TIERS = [{notices:3, pts:20}, {notices:5, pts:10}, {notices:6, pts:10}];;
-const TRAIL_WEEK_TIER_PTS = [100, 60, 40];;
-const TRAIL_KIT_FALLBACK_GOLD = 40;;
 const TRAIL_CHALLENGES = [
   {id:'units', counter:'unitsDefeated', goal:150, icon:'⚔️', label:'ui.i2-q-units-n'},
   {id:'clears', counter:'conquestWins', goal:12, icon:'🗺️', label:'ui.i2-q-conquest-n'},
@@ -9166,16 +8363,10 @@ const TRAIL_FREE = [
   {dust:150}, {gold:120}, {kit:1}, {metal:2}, {pack:1}, {dust:150}, {gold:150}, {capsule:1}, {dust:110, gold:150}, {chest:1, title:1},
 ];;
 econScaleTable('trail', TRAIL_FREE);;
-const TRAIL_PREMIUM = ['🍂', '🎴', '📦', '🍂', '✨', '📦', '🍂', '😄', '📦', '🐚', '🍂', '📦', '🖼️', '🍂', '📦', '🎫', '🍂', '📦', '👤', '🐚',
-  '🍂', '📦', '✨', '🍂', '📦', '🏔️', '🍂', '📦', '🍂', '🎴'];;
-const RES4_VAN_SVG = `<svg class="tr-van-svg" viewBox="0 0 76 46" aria-hidden="true" focusable="false"><path class="tv-bag" d="M27 7c1-4 4-6 7-5 3-1 6 1 7 5z"/><rect class="tv-rack" x="17" y="6" width="36" height="3" rx="1.5"/><rect class="tv-low" x="4" y="9" width="66" height="27" rx="10"/><path class="tv-top" d="M4 23v-4c0-6 4-10 10-10h46c6 0 10 4 10 10v4z"/><rect class="tv-win" x="10" y="13" width="12" height="8" rx="2"/><rect class="tv-win" x="25" y="13" width="12" height="8" rx="2"/><rect class="tv-win" x="40" y="13" width="12" height="8" rx="2"/><path class="tv-win" d="M56 13h5c3 0 6 2 6 6v2H56z"/><rect class="tv-stripe" x="4" y="24" width="66" height="2.6"/><rect class="tv-door" x="40" y="26.6" width="12" height="8" rx="1.5"/><circle class="tv-light" cx="67.5" cy="29" r="1.7"/><g class="tv-wheel"><circle class="tv-tyre" cx="19" cy="37" r="6.5"/><circle class="tv-hub" cx="19" cy="37" r="2.6"/><rect class="tv-spoke" x="18.4" y="31.5" width="1.2" height="11"/></g><g class="tv-wheel"><circle class="tv-tyre" cx="55" cy="37" r="6.5"/><circle class="tv-hub" cx="55" cy="37" r="2.6"/><rect class="tv-spoke" x="54.4" y="31.5" width="1.2" height="11"/></g></svg>`;;
 let res4TrailPick = null;;
 setTimeout(()=>{ try{ if(res4TrailOpen()) res4TrailState(); }catch(e){} }, 1500);;
-const RESET_KEEP = /^(bramblewood_arena_(adminmode|devmode|admin_infenergy|profile|card_overlay|shop_packs_override)|bramblewood_(dialogue_edits_v1|forge_tier_edits_v1|node_edits_v1|tutorial_cfg_v2|map_layout_v1|ui_flags_v1|card_txns_v1))$/;;
 const PENDING_MAP_RESET_KEY = 'bw_pending_map_reset';;
 setTimeout(applyPendingMapReset, 1200);;
-const UI17_RESET_KEEP = /^(bramblewood_arena_(adminmode|devmode|admin_infenergy|card_overlay|shop_packs_override)|bramblewood_(dialogue_edits_v1|forge_tier_edits_v1|node_edits_v1|tutorial_cfg_v2|map_layout_v1|ui_flags_v1|card_txns_v1|lang_v1|dialogue_speed_v1|story_scenes_v1|battle_music|calm_music|atmosphere_v1|shaders_v1|test_rules_v1|testkit_prefs|fxlib_prefs_v1)|bw_soundMuted)$/;;
-const UI17_NEW_CURRENCIES = {gold:200, gems:20, dust:60, metal:0, raid_points:5};;
 const UI17_RESET_NOTE_KEY = 'bw_ui17_reset_note';;
 setTimeout(()=>{ let n = null; try{ n = localStorage.getItem(UI17_RESET_NOTE_KEY); if(n) localStorage.removeItem(UI17_RESET_NOTE_KEY); }catch(e){}
   if(!n) return; try{ showToast(n === 'ok' ? TX('ui.ui17-fr-done') : TX('ui.ui17-fr-partial', {list: n.slice(5)}), n === 'ok' ? 'ok' : 'warn'); }catch(e){} }, 2500);;
@@ -9192,22 +8383,11 @@ const Social = {
   heartbeat: null,
 };;
 const NPC_FRIENDS_KEY = 'bramblewood_npc_friends_v1';;
-const NPC_FRIEND_PICKS = [
-  {who:'traveller', blurb:'Always one step down the road', hi:['A friend on the road is worth two packs in the cart.', 'Still walking? Good. So am I.']},
-  {who:'golem', blurb:'Keeps the Forge fire', hi:['Cobble. Friend. I keep the fire warm for you.', 'Hm. You came to say hello. Cobble is glad.']},
-  {who:'swiftpaw', blurb:'Otter scout captain', hi:['Knew you had good taste. Race you to the next map!', 'Need a scout? I know every shortcut.']},
-  {who:'aurelia', blurb:'Matriarch of the Sunspire', hi:['The Sunspire remembers its friends. Fly well.', 'You honour us. Visit when the light is gold.']},
-  {who:'hedgehog', blurb:'Collects lost buttons', hi:['Oh! Nobody ever befriends the hedgehog. Thank you!', 'I found a blue button today. Want to see?']},
-  {who:'mouse', blurb:'Courier of the wood', hi:['A friend! Now I have someone to write to.', 'Any letters? I run fast, I promise.']},
-];;
 let npcSuggestRevealed = false;;
 let inviteSettings = {battleMode: null};;
 let myInvitePoll = null;;
-const MARKET_FEE = 0.05;;
 const Market = Object.assign({tab:'browse', q:'', rarity:'', sort:'cheap', listings:null, mine:null, loading:false, sellId:'', sellPrice:20, sellCurrency:'gold'}, (()=>{ const o = uiSticky('market'), out = {}; ['q', 'rarity', 'sort'].forEach(k=>{ if(typeof o[k] === 'string') out[k] = o[k]; }); return out; })());;
-const marketV2Missing = {};;
 let marketEscrowOff = false;;
-const marketBackSeen = new Set();;
 const TUTORIAL_FREE_TABS = new Set(['home','profile','admin']);;
 let currentTabBeforeSwitch = null;;
 const I18nM = (typeof window!=='undefined' && window.BramblewoodI18n) ? window.BramblewoodI18n : null;;
@@ -9413,9 +8593,6 @@ const GHOST_BANNERS = '.conquest-main > .conquest-headline';;
 const caveLamp = {x:0.5, y:0.5, r:150};;
 bwLoop(syncCaveScreen, 400, ()=> document.body.classList.contains('cave-screen'));;
 const CAVE_MASK_OK = (()=>{ try{ return !!(window.CSS && CSS.supports && (CSS.supports('mask-composite', 'intersect') || CSS.supports('-webkit-mask-composite', 'source-in'))); }catch(e){ return false; } })();;
-const caveFiresSeen = {};;
-const CAVE_FIRES_MAX = 3;;
-const UI13_TORCH = {map: 'm4', card: 'torch', flag: 'torch:m4'};;
 let battleWeather = null;;
 const RAIN_BIOME_CHANCE = {swamp:.4, reef:.3, water:.3, beach:.25, forest:.22, meadow:.18, tundra:.08, alpine:.08, desert:.01, paledesert:.01, ash:0, cave:0, forge:0, frostfire:0, savanna:.06, warfield:.08, castle:.08}, RAIN_SEASON_MULT = {spring:1.5, autumn:1.3, summer:.8, winter:.7};;
 var lightningTimer = null;;
@@ -9629,38 +8806,8 @@ const SPEECH_BANKS = {
   castleOnWin: ["Victory is ours!", "Well fought, all of you!", "The Bramble stands!", "We did it!", "Home safe, for now."],
   castleOnLoss: ["We'll rebuild...", "Not our day...", "Regroup — we try again.", "The Bramble falls...", "Next time. For sure."],
 };;
-const SPEECH_CHANCE = 0.28;;
-const SPEECH_COOLDOWN_MS = 2600;;
-const lastSpokeAt = new Map();;
 const bubbleFollowers = new Set();; let bubbleFollowOn = false;;
-const SPEECH_BANK_TO_CUSTOM_TRIGGER = {onSummon:'onSpawn', onAttack:'onAttack', onDeath:'onDeath'};;
-const EMOTE_BANKS = {
-  summon:  ['😤','💪','✨','🫡','😼','🙌'],
-  attack:  ['😠','💢','⚔️','😤','👊','🔥'],
-  hurt:    ['😣','💦','😖','🤕','😬'],
-  hurtBig: ['😵','💥','😫','🤯'],
-  lowHp:   ['😰','🥵','😨','🩹','🙏'],
-  dodge:   ['😜','💨','😎','🤸'],
-  blocked: ['🛡️','😏','💪'],
-  healed:  ['😌','💚','🥰','✨'],
-  frozen:  ['🥶','❄️'],
-  poisoned:['🤢','🤮'],
-  burning: ['🥵','🔥'],
-  kill:    ['😎','🏆','😏','💀','🫡'],
-  dazed:   ['😵‍💫','💫','🥴'],
-  sleepy:  ['😴','💤','🥱'],
-  blinded: ['🙈','😵','🫣'],
-  shocked: ['⚡','😱','🫨'],
-  rage:    ['😡','🤬','💢','👹'],
-  pumped:  ['💪','😤','🔥','✊'],
-  death:   ['😵','💫','👻','🪦'],
-  idle:    ['🥱','🤔','👀','🎵','😴','🙂','🫣'],
-  win:     ['🥳','🎉','😄','🙌','🤩','💃'],
-  loss:    ['😭','😩','😞','🏳️'],
-};;
-const EMOTE_CHANCE = {dazed:.55, sleepy:.6, blinded:.5, shocked:.5, rage:.6, pumped:.4, summon:.35, attack:.22, hurt:.18, hurtBig:.5, lowHp:.45, dodge:.6, blocked:.4, healed:.4, frozen:.5, poisoned:.4, burning:.4, kill:.55, death:.35, idle:.25, win:1, loss:.7};;
 const EMOTE_RARITY = 0.45, EMOTE_GAP_MS = 1400;; let lastEmoteAt = 0;;
-const EMOTE_LAST_HIT = new Map();;
 const CHATTER_GAP_MS = 7000, CHATTER_EMOTES = {kill:1, death:1, hurtBig:1, win:1, loss:1}, chatterLast = {A:0, B:0};;
 var VOICE_LINES_KEY = 'bramblewood_voice_lines', barkBusyUntil = 0;;
 const BARK_KINDS = [
@@ -9670,34 +8817,8 @@ const BARK_KINDS = [
   {key:'trigger', label:'On a skill', hint:'Leaders and bosses only, about 1 in 2.'},
   {key:'idle', label:'Idle', hint:'In the Codex or deck pool when the card is hovered.'},
 ];;
-const BARK_CHANCE = {play:1/3, kill:1/2, death:1/3, trigger:1/2, idle:1/2};;
 const BARK_MAX_LEN = 48, BARK_HOLD_S = 1.08, BARK_SHOW_MS = 1650;;
-const SPEECH_TO_BARK_KIND = {onSpawn:'play', onDeath:'death', onSkill:'trigger', idle:'idle'};;
-const BARK_VOICES = {
-  Rodent:{base:800, rate:17, wave:'square', spread:.22, formant:2.1, gain:.55, drop:.92}, Lagomorph:{base:720, rate:15, wave:'triangle', spread:.22, formant:2.2},
-  Erinaceid:{base:680, rate:15, wave:'triangle', spread:.2, formant:2.2}, Bird:{base:880, rate:16, wave:'sine', spread:.32, formant:2.0, drop:1.05},
-  Bat:{base:1150, rate:18, wave:'square', spread:.2, formant:1.8, gain:.45}, Insect:{base:1250, rate:20, wave:'sawtooth', spread:.1, formant:1.6, gain:.38},
-  Arachnid:{base:980, rate:17, wave:'sawtooth', spread:.12, formant:1.7, gain:.4}, Myriapod:{base:900, rate:18, wave:'sawtooth', spread:.1, formant:1.7, gain:.4},
-  Mustelid:{base:480, rate:13, wave:'triangle', spread:.2, formant:2.4}, Procyonid:{base:520, rate:14, wave:'triangle', spread:.26, formant:2.3},
-  Herpestid:{base:560, rate:15, wave:'triangle', spread:.22, formant:2.3}, Canid:{base:330, rate:11, wave:'sawtooth', spread:.2, formant:2.6, gain:.5},
-  Hyaenid:{base:360, rate:12, wave:'sawtooth', spread:.34, formant:2.5, gain:.5}, Felid:{base:410, rate:11, wave:'triangle', spread:.28, formant:2.3},
-  Feline:{base:410, rate:11, wave:'triangle', spread:.28, formant:2.3}, Primate:{base:210, rate:9, wave:'sawtooth', spread:.22, formant:3.0, gain:.55},
-  Ursid:{base:150, rate:7, wave:'sawtooth', spread:.14, formant:3.4, gain:.6, drop:.8}, Bovine:{base:145, rate:7, wave:'sawtooth', spread:.15, formant:3.2, gain:.55},
-  Cervid:{base:300, rate:10, wave:'triangle', spread:.2, formant:2.6}, Equid:{base:260, rate:10, wave:'sawtooth', spread:.24, formant:2.8, gain:.5},
-  Suid:{base:230, rate:10, wave:'square', spread:.2, formant:2.8, gain:.45}, Megafauna:{base:110, rate:6, wave:'sawtooth', spread:.12, formant:3.6, gain:.6, drop:.8},
-  Xenarthran:{base:230, rate:6, wave:'triangle', spread:.14, formant:2.8, drop:.9}, Pinniped:{base:300, rate:10, wave:'sine', spread:.3, formant:2.6, vibrato:5},
-  Reptile:{base:200, rate:8, wave:'triangle', spread:.12, formant:3.2, drop:.8}, Amphibian:{base:280, rate:10, wave:'square', spread:.18, formant:2.4, gain:.45},
-  Dragon:{base:100, rate:6, wave:'sawtooth', spread:.12, formant:4.2, gain:.65, drop:.75}, Fish:{base:620, rate:12, wave:'sine', spread:.25, formant:2.0, vibrato:9},
-  Mollusc:{base:240, rate:9, wave:'sine', spread:.2, formant:2.8, vibrato:6}, Echinoderm:{base:200, rate:7, wave:'sine', spread:.18, formant:3.0, vibrato:4}  , Crustacean:{base:520, rate:15, wave:'square', spread:.15, formant:2.0, gain:.4},
-  Cnidarian:{base:700, rate:10, wave:'sine', spread:.3, formant:1.9, vibrato:7}, Cetacean:{base:150, rate:6, wave:'sine', spread:.32, formant:3.0, vibrato:4, drop:1.12},
-  Annelid:{base:420, rate:9, wave:'sine', spread:.16, formant:2.2, vibrato:5}, Plant:{base:165, rate:6, wave:'sine', spread:.16, formant:3.2, drop:.92},
-  Elemental:{base:240, rate:10, wave:'square', spread:.05, formant:2.6, gain:.45}, Undead:{base:170, rate:8, wave:'sawtooth', spread:.1, formant:2.2, vibrato:5, gain:.5},
-  Mammal:{base:380, rate:12, wave:'triangle', spread:.2, formant:2.4},
-};;
-const BARK_VOICE_BY_ARCH = {Hummingbird:{base:1150, rate:21, wave:'sine', spread:.34, formant:1.9, drop:1.08}, Owl:{base:430, rate:9, wave:'sine', spread:.2, formant:2.6},
-  Eagle:{base:700, rate:13, wave:'sine', spread:.28, formant:2.1}, Mouse:BARK_VOICES.Rodent, Bear:BARK_VOICES.Ursid, Elephant:BARK_VOICES.Megafauna, Structure:{base:200, rate:9, wave:'square', spread:.04, formant:2.6, gain:.4}};;
-const barkState = {match:null, roundBy:new Map(), arrived:new Set(), killed:new Set()};;
-let barkCurrent = null;; const barkQueue = [];;
+let barkCurrent = null;;
 const HandDrag = (function(){
   const MAX_TILT = 30;
   function tiltAt(x){
@@ -11431,20 +10552,15 @@ if(root) root.BramblewoodRank = api;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));;
 const RANK_KEY = 'bramblewood_rank_v1', RANK_KINDS = ['collection', 'expedition'];;
 const RANK_OPP_TOP = 950, RANK_PEER_TOP = 1200;;
-const RANK_PLACES = ['mq', 'm1', 'mtg', 'msf', 'my', 'mdd', 'mfj', 'mbk', 'mn', 'mz'];;
 const rankNum = v=> Number.isFinite(Number(v)) && v != null ? Number(v) : null;;
 const rankMonth = ()=> new Date().toISOString().slice(0, 7);;
 PROGRESS_KEYS.push(RANK_KEY);; PROGRESS_MERGE_KEYS[RANK_KEY] = rankMerge;;
 const rankFromRating = r=> (r - 1050) / .9, rankToRating = p=> Math.round(1050 + p * .9);;
 const rankLv = sh=> !sh || sh.placement ? 0 : sh.lv != null ? sh.lv : sh.top ? 11 : sh.tier;;
 let rankMissing = false, rankHome = {}, rankHomeAt = {}, rankHomeErr = {}, rankWaitT = null, rankWaited = false;;
-const rankRef = id=> String(id || '').replace(/[^A-Za-z0-9_-]/g, '-').slice(0, 64);;
 const rankOnline = ()=> !rankMissing && !!sbClient && isSignedIn();;
 const rankWaitDone = (kind, s, ref)=> !!s.wait[kind] && s.wait[kind].ref === ref && delete s.wait[kind];;
-const rankLast = (kind, s, out)=>{ out.m = rankMonth(); s.last[kind] = out; return out; };;
 const rankStarts = {}, rankQ = {}, rankEnded = new Set();;
-const rankLine = (kind, job)=> rankQ[kind] = (rankQ[kind] || Promise.resolve()).then(job, job);;
-const RANK_WHY = {win: 'ui.rank2-win', loss: 'ui.rank2-loss', run: 'ui.rank2-run', climb: 'ui.rank2-climb', high: 'ui.rank2-high', bonus: 'ui.rank2-bonus', guard: 'ui.rank2-guard', cap: 'ui.rank2-cap'};;
 const RANK_NOTE = {wait: 'ui.rank2-wait', counting: 'ui.rank2-counting', offline: 'ui.rank2-offline', draw: 'ui.rank2-draw', fast: 'ui.rank2-fast', lapsed: 'ui.rank2-lapsed',
   'gone-free': 'ui.rank2-gone-free', 'gone-place': 'ui.rank2-gone-place', gone: 'ui.rank2-gone'};;
 const rankSg = v=> (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v), rankNoteText = o=> TX(RANK_NOTE[o.note], {n: o.note === 'gone' ? rankSg(o.d | 0) : o.n | 0, max: o.max | 0});;
@@ -11452,7 +10568,6 @@ const rankPips = (n, max)=> `<span class="rank2-pips" aria-hidden="true">${Array
 let rankTab = 'group';;
 if(typeof window !== 'undefined') setTimeout(()=> RANK_KINDS.forEach(k=> rankFlush(k)), 20000);;
 const EXP_ICON = {fight:'⚔️', elite:'💀', event:'❓', peddler:'🛒', camp:'🔥', boss:'👑', rival:'⚔️', lab:'🧪', forge:'⚒️', altar:'🕯️', temple:'🏛️'};;
-const EXP_KW_N = new Set(['armor', 'thorns', 'poison', 'bleed', 'regen', 'shield']);;
 const expSeal = (a, cls)=> `<i class="ex-seal t${a.t}${cls ? ' ' + cls : ''}" aria-hidden="true"><b>${a.icon}</b><s>${'●'.repeat(a.t)}</s></i>`;;
 try{ Object.assign(FIELD_KIND_LOOK, {exMend:['💚', 'forest'], exHardy:['🌱', 'meadow'], exArmour:['🛡️', 'alpine'], exTithe:['💰', 'forest'], exGuards:['🛡️', 'alpine'], exRaptors:['🦅', 'alpine'],
   exChill:['🥶', 'tundra'], exSting:['🌿', 'swamp'], exWetFoe:['💧', 'water']}); }catch(e){};
