@@ -17,8 +17,8 @@ ok(/^\s*invalidateCardDefs\(\);/m.test(fn(app, 'onCardsChanged').split('\n')[1] 
 ok(/\.projectile\{position:fixed; left:0; top:0;/.test(css), '3. .projectile has left / top 0');
 ok(/p\.style\.transition = 'none';[^\n]*\n\s*gsap\.set\(p, \{x:startX-9/.test(fn(app, 'spawnProjectile')), '3. spawnProjectile turns the transition off under GSAP');
 // 4. SoundKit keeps baked cues (tone / sweep / fnoise) and the hit's pitch jitter comes in steps, so its buffers are reused
-ok(/const BAKED = new Map\(\), BAKED_MAX = 200;/.test(app) && /function bakedBuf\(c, key, make\)/.test(app), '4. the baked-cue cache exists');
-ok(/playBuf\(c, bakedBuf\(c, 't' \+ freq/.test(fn(app, 'tone')) && /playBuf\(c, bakedBuf\(c, 's' \+ f0/.test(fn(app, 'sweep')) && /playBuf\(c, bakedBuf\(c, key, \(\)=> fnoiseBuf\(c, dur, o\)\)/.test(fn(app, 'fnoise')), '4. tone, sweep and fnoise play cached buffers');
+ok(/const BAKED = new Map\(\), BAKED_MAX = 200;/.test(app) && /function bakedBuf\(c, key, fn, \.\.\.args\)/.test(app), '4. the baked-cue cache exists');
+ok(/playBuf\(c, bakedBuf\(c, 't' \+ freq/.test(fn(app, 'tone')) && /playBuf\(c, bakedBuf\(c, 's' \+ f0/.test(fn(app, 'sweep')) && /playBuf\(c, bakedBuf\(c, key, fnoiseBuf, dur, o\)/.test(fn(app, 'fnoise')), '4. tone, sweep and fnoise play cached buffers');
 ok(/CUE_JITTER = \{hitAt: 0\.08\}/.test(app) && !/\*j,|\*j\)/.test(app.slice(app.indexOf('    hitAt(dmg, heavy){'), app.indexOf('    materiaForm(){'))), '4. a hit is one set of buffers; its pitch varies at playback (2026-12-31, LAG5)');
 ok(!/function playBaked\(/.test(app), '4. no per-cue buffer copy left');
 // 5. fitted damage numbers are measured together at the end of the task (one layout for a splash's numbers)

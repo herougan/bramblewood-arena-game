@@ -3864,6 +3864,20 @@
    "updated": "2026-12-31T10:47:42",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "SOUNDW1",
+   "kind": "package",
+   "branch": "soundw1",
+   "worktree": "/home/claude/wt-soundw1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T10:48:40",
+   "updated": "2026-12-31T10:48:40",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

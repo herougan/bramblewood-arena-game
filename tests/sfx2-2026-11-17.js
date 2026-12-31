@@ -27,7 +27,7 @@ ok(a.d.every((v, i)=> v === b.d[i]), 'deterministic buffer');
 let plays = 0, t = 1000;
 const stub = {sampleRate: 44100};
 const make = vol=> new Function('c', 'nowFn', 'sfxVolume', 'playBuf', 'bakedBuf', 'ac',
-  'let lastHornAt = 0;\n' + hb + '\nconst Date = {now: nowFn};\nreturn ' + cue.trim().replace(/^rallyHorn\(\)/, 'function()').replace(/,$/, '') + ';')(stub, ()=> t, vol, ()=>{ plays++; }, (c, k, f)=> f(), ()=> stub);
+  'let lastHornAt = 0;\n' + hb + '\nconst Date = {now: nowFn};\nreturn ' + cue.trim().replace(/^rallyHorn\(\)/, 'function()').replace(/,$/, '') + ';')(stub, ()=> t, vol, ()=>{ plays++; }, (c, k, f)=> f(c), ()=> stub);
 const horn = make(1);
 horn(); horn(); horn(); ok(plays === 1, 'three Inspiring triggers in one beat play once, got ' + plays);
 t += 500; horn(); ok(plays === 2, 'plays again after 450 ms');

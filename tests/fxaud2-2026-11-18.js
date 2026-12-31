@@ -40,7 +40,7 @@ has(app, /SoundKit\.shieldTone\(\)/, '2. unitShield plays shieldTone'); has(app,
 has(fxa, /case 'stunPlayer': \{[^\n]*SoundKit\.stunPlayerTone/, '2. stunPlayer plays the bell toll');
 
 // 3. levels: the loud and the quiet cues
-has(app, /playBuf\(c, bakedBuf\(c, 'rallyHorn', \(\)=> hornBuf\(c\)\), 0\.06 \* sfxVolume/, '3. rallyHorn gain 0.06 (was 0.11)');
+has(app, /playBuf\(c, bakedBuf\(c, 'rallyHorn', hornBuf\), 0\.06 \* sfxVolume/, '3. rallyHorn gain 0.06 (was 0.11)');
 has(app, /exposeTone\(\)\{ tone\(760,0\.05,'sawtooth',0\.095\)/, '3. exposeTone +4 dB');
 has(app, /corrodeTone\(\)\{ tone\(500,0\.08,'sawtooth',0\.095\)/, '3. corrodeTone +4 dB');
 has(app, /shellCrackTone\(\)\{ fnoise\(0\.07,0\.055/, '3. shellCrackTone peak tamed');

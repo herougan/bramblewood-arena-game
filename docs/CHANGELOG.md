@@ -3,6 +3,12 @@
 - **Changed to see:** new players see the front screen at once, without the loader and without the title dressing letter by letter; until the app arrives its words are English and emoji use the system font.
 - **Refers to:** (a) Poki's guide: play within seconds (from memory) · (b) Visibility of system status (Nielsen).
 - **Code:** `pieces.first_screen` (the first screen's rules copied to the head, the big sheet after the markup), a static form in `arena_template.html` that `renderEntranceAuth` keeps; tests `opt5a`, `opt5b`.
+## 2026-12-31 Package SOUNDW1: sounds are worked out beside the page (owner 12-30 23:58)
+- **Players:** the first time a sound played, its waveform was computed inside the tap or the hit it belonged to (118 to 328 ms of a tap on a weak phone). A worker does it now; the call takes under 1 ms. Four turns of a fight on Map 20 (4x slower, sound on, two runs each): time over 50 ms a task 3,370 to 2,855 ms, no baking left on the page (about 410 ms before).
+- **How:** `SoundKit.bake` in arena_app.js: cues, the small reverb, the ambience's bed, the music's hall and noise. A cue plays when its samples come, at its place in time; stopped before that, it stays silent. Without workers everything is computed at once, as before.
+- **Found by** `tools/perf/taps.js` (new): taps one of every button on every screen and reads how long the picture takes (`--why` names the functions).
+- **Refers to:** (a) Marvel Snap: a hit never drops a frame · (b) INP: under 200 ms from the finger to the picture.
+
 ## 2026-12-31 Package OPT9: the effects come after the first screen (owner 12-30 23:58)
 - **Players:** the first screen reads 0.4 MB less (3.12 to 2.73; code 10.2 to 8.6 MB). The nine effect files (FX.A to FX.H, then FX.V with the attack cut) come one after another once the loading screen is gone; a fight that starts sooner plays without them, as at Effects "None", and an open map gets its effects when they arrive.
 - **Also:** an effect file writes its styles once when it is read; it did so rule by rule, and each time the browser parsed the whole growing sheet again (151 times in nine files, 50-170 ms a file on a weak phone; now under 50). The 1,260 rules are the same, in the same order.
