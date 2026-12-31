@@ -1,0 +1,112 @@
+{
+ "m5:14-1": {
+  "code": "17-1",
+  "map": "m5",
+  "key": "14-1",
+  "deck": {
+   "acacia-giraffe": 2,
+   "war-panther": 4,
+   "stoneheart-golem": 4,
+   "siege-rhino": 2,
+   "crocodile-ambusher": 1,
+   "howdah-archers": 3
+  },
+  "why": "acacia-giraffe -2, stoat-cutthroat -3, hoopoe-herald -3, war-panther +4, stoneheart-golem +4",
+  "a0": 72.15,
+  "a": 89.3,
+  "target": 90,
+  "lo": 82,
+  "hi": 98,
+  "deck0": {
+   "howdah-archers": 3,
+   "acacia-giraffe": 4,
+   "crocodile-ambusher": 1,
+   "stoat-cutthroat": 3,
+   "hoopoe-herald": 3,
+   "siege-rhino": 2
+  }
+ },
+ "m5:14-2": {
+  "code": "17-2",
+  "map": "m5",
+  "key": "14-2",
+  "deck": {
+   "war-panther": 4,
+   "siege-rhino": 2,
+   "crocodile-ambusher": 1,
+   "stoat-cutthroat": 2,
+   "stoneheart-golem": 3,
+   "skull-vulture": 3
+  },
+  "why": "dust-hyena -2, skull-vulture -1, acacia-giraffe -4, war-panther +4, stoneheart-golem +3",
+  "a0": 67.05,
+  "a": 81,
+  "target": 85,
+  "lo": 77,
+  "hi": 93,
+  "deck0": {
+   "dust-hyena": 2,
+   "skull-vulture": 4,
+   "crocodile-ambusher": 1,
+   "stoat-cutthroat": 2,
+   "acacia-giraffe": 4,
+   "siege-rhino": 2
+  }
+ },
+ "m5:14-3": {
+  "code": "17-3",
+  "map": "m5",
+  "key": "14-3",
+  "deck": {
+   "marula-monkey": 2,
+   "acacia-giraffe": 3,
+   "marula-elephant": 4,
+   "war-panther": 4,
+   "siege-rhino": 1,
+   "crocodile-ambusher": 1
+  },
+  "why": "acacia-giraffe -1, grizzly-vanguard -1, marula-monkey -2, spitting-cobra -1, war-panther +4, siege-rhino +1",
+  "a0": 69.55,
+  "a": 79,
+  "target": 80,
+  "lo": 72,
+  "hi": 88,
+  "deck0": {
+   "acacia-giraffe": 4,
+   "crocodile-ambusher": 1,
+   "grizzly-vanguard": 1,
+   "marula-monkey": 4,
+   "spitting-cobra": 1,
+   "marula-elephant": 4
+  }
+ },
+ "m5:14-5": {
+  "code": "17-5",
+  "map": "m5",
+  "key": "14-5",
+  "deck": {
+   "acacia-giraffe": 4,
+   "marula-elephant": 4,
+   "savanna-cheetah": 2,
+   "stoat-cutthroat": 3,
+   "marula-monkey": 4,
+   "siege-rhino": 2,
+   "skull-vulture": 1
+  },
+  "why": "dust-hyena -3, marula-monkey +1, stoat-cutthroat +1, skull-vulture +1",
+  "a0": 65.4,
+  "a": 69.3,
+  "target": 70,
+  "lo": 62,
+  "hi": 78,
+  "deck0": {
+   "acacia-giraffe": 4,
+   "dust-hyena": 3,
+   "marula-elephant": 4,
+   "marula-monkey": 3,
+   "savanna-cheetah": 2,
+   "siege-rhino": 2,
+   "stoat-cutthroat": 2
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "mp:2-A-2": {
+  "code": "4-2",
+  "map": "mp",
+  "key": "2-A-2",
+  "deck": {
+   "lodge-engineer": 2,
+   "muskrat-reedgatherer": 2,
+   "beaver-builder": 3,
+   "raft-spider": 4,
+   "river-dolphin": 1,
+   "lotus-frog": 1
+  },
+  "why": "duck-paddler -1 / lotus-frog +1",
+  "a0": 83.8,
+  "a": 84.8,
+  "target": 84,
+  "lo": 76,
+  "hi": 92,
+  "deck0": {
+   "lodge-engineer": 2,
+   "muskrat-reedgatherer": 2,
+   "duck-paddler": 1,
+   "beaver-builder": 3,
+   "raft-spider": 4,
+   "river-dolphin": 1
+  }
+ }
+}

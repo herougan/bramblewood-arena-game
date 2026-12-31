@@ -1,0 +1,58 @@
+{
+ "md:18-3": {
+  "code": "19-3",
+  "map": "md",
+  "key": "18-3",
+  "deck": {
+   "antlion-pit": 1,
+   "badger-lumberjack": 1,
+   "gallery-orb-weaver": 4,
+   "dune-jackal": 4,
+   "chuckwalla-waterbearer": 4,
+   "chipmunk-forager": 1
+  },
+  "why": "worker-ant -1, chipmunk-forager +1",
+  "a0": 70.55,
+  "a": 71.3,
+  "target": 78,
+  "lo": 70,
+  "hi": 86,
+  "deck0": {
+   "antlion-pit": 1,
+   "badger-lumberjack": 1,
+   "gallery-orb-weaver": 4,
+   "worker-ant": 1,
+   "dune-jackal": 4,
+   "chuckwalla-waterbearer": 4
+  }
+ },
+ "md:18-5": {
+  "code": "19-5",
+  "map": "md",
+  "key": "18-5",
+  "deck": {
+   "nightjar-drifter": 2,
+   "dune-jackal": 3,
+   "sand-widow": 4,
+   "roadrunner-courier": 4,
+   "caustic-scorpion": 1,
+   "chuckwalla-waterbearer": 3,
+   "chipmunk-forager": 1
+  },
+  "why": "nightjar-drifter +1, chuckwalla-waterbearer -1, bison-bulldozer -1, chipmunk-forager +1",
+  "a0": 73.25,
+  "a": 69,
+  "target": 66,
+  "lo": 58,
+  "hi": 74,
+  "deck0": {
+   "nightjar-drifter": 1,
+   "dune-jackal": 3,
+   "sand-widow": 4,
+   "roadrunner-courier": 4,
+   "caustic-scorpion": 1,
+   "chuckwalla-waterbearer": 4,
+   "bison-bulldozer": 1
+  }
+ }
+}

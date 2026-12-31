@@ -1,0 +1,185 @@
+{
+ "m4:8-2": {
+  "code": "9-2",
+  "map": "m4",
+  "key": "8-2",
+  "deck": {
+   "star-nosed-mole": 2,
+   "gallery-orb-weaver": 4,
+   "ghost-crayfish": 4,
+   "guano-beetle": 4,
+   "cave-olm": 2
+  },
+  "why": "corpse-flower-beetle -1, stalactite-golem -3, guano-beetle +4",
+  "a0": 96.4,
+  "a": 82.8,
+  "target": 85,
+  "lo": 77,
+  "hi": 93,
+  "deck0": {
+   "star-nosed-mole": 2,
+   "cave-olm": 2,
+   "ghost-crayfish": 4,
+   "gallery-orb-weaver": 4,
+   "corpse-flower-beetle": 1,
+   "stalactite-golem": 3
+  }
+ },
+ "m4:8-3": {
+  "code": "9-3",
+  "map": "m4",
+  "key": "8-3",
+  "deck": {
+   "gallery-orb-weaver": 4,
+   "stalactite-golem": 2,
+   "cave-cricket": 1,
+   "cave-olm": 2,
+   "cinder-gecko": 4,
+   "corpse-flower-beetle": 1
+  },
+  "why": "cinder-gecko +1, star-nosed-mole -3, cave-olm +2",
+  "a0": 94.05,
+  "a": 77.5,
+  "target": 80,
+  "lo": 72,
+  "hi": 88,
+  "deck0": {
+   "gallery-orb-weaver": 4,
+   "corpse-flower-beetle": 1,
+   "cinder-gecko": 3,
+   "stalactite-golem": 2,
+   "star-nosed-mole": 3,
+   "cave-cricket": 1
+  }
+ },
+ "m4:8-4": {
+  "code": "9-4",
+  "map": "m4",
+  "key": "8-4",
+  "deck": {
+   "cave-flitter": 2,
+   "ghost-crayfish": 4,
+   "gallery-orb-weaver": 4,
+   "hawthorn-shieldbug": 1,
+   "star-nosed-mole": 1
+  },
+  "why": "cave-flitter +1, stalactite-golem -2, star-nosed-mole +1",
+  "a0": 88.25,
+  "a": 73,
+  "target": 75,
+  "lo": 67,
+  "hi": 83,
+  "deck0": {
+   "cave-flitter": 1,
+   "hawthorn-shieldbug": 1,
+   "stalactite-golem": 2,
+   "gallery-orb-weaver": 4,
+   "ghost-crayfish": 4
+  }
+ },
+ "m4:8-5": {
+  "code": "9-5",
+  "map": "m4",
+  "key": "8-5",
+  "deck": {
+   "star-nosed-mole": 2,
+   "ghost-crayfish": 4,
+   "stalactite-golem": 5,
+   "cinder-gecko": 4,
+   "cave-pseudoscorpion": 1
+  },
+  "why": "star-nosed-mole +1, ghost-crayfish +1, cinder-gecko +1, glow-worm -4, cave-pseudoscorpion +1",
+  "a0": 84.8,
+  "a": 56,
+  "target": 60,
+  "lo": 52,
+  "hi": 68,
+  "deck0": {
+   "star-nosed-mole": 1,
+   "ghost-crayfish": 3,
+   "cinder-gecko": 3,
+   "glow-worm": 4,
+   "stalactite-golem": 5
+  }
+ },
+ "m4:8-6": {
+  "code": "9-6",
+  "map": "m4",
+  "key": "8-6",
+  "deck": {
+   "cave-olm": 1,
+   "echo-screecher": 3,
+   "stalactite-golem": 4,
+   "star-nosed-mole": 4,
+   "ghost-crayfish": 4,
+   "guano-beetle": 2
+  },
+  "why": "echo-screecher +2, gallery-orb-weaver -4, guano-beetle +2",
+  "a0": 81.15,
+  "a": 60.8,
+  "target": 65,
+  "lo": 57,
+  "hi": 73,
+  "deck0": {
+   "cave-olm": 1,
+   "echo-screecher": 1,
+   "stalactite-golem": 4,
+   "gallery-orb-weaver": 4,
+   "ghost-crayfish": 4,
+   "star-nosed-mole": 4
+  }
+ },
+ "m4:8-7": {
+  "code": "9-7",
+  "map": "m4",
+  "key": "8-7",
+  "deck": {
+   "giant-cave-huntsman": 1,
+   "glowworm-cluster": 4,
+   "cave-olm": 4,
+   "cinder-gecko": 4,
+   "glow-worm": 1
+  },
+  "why": "bat only leads 6",
+  "a0": 24.9,
+  "a": 60,
+  "target": 60,
+  "lo": 52,
+  "hi": 68,
+  "deck0": {
+   "vampire-bat": 1,
+   "giant-cave-huntsman": 1,
+   "hawthorn-shieldbug": 1,
+   "gallery-orb-weaver": 3,
+   "cave-olm": 4,
+   "cinder-gecko": 3,
+   "cave-cricket": 1
+  }
+ },
+ "m4:8-8": {
+  "code": "9-8",
+  "map": "m4",
+  "key": "8-8",
+  "deck": {
+   "stalactite-golem": 4,
+   "cave-pseudoscorpion": 2,
+   "gallery-orb-weaver": 4,
+   "ghost-crayfish": 2,
+   "star-nosed-mole": 1,
+   "echo-screecher": 2
+  },
+  "why": "stalactite-golem +1, star-nosed-mole -1, cave-pseudoscorpion -2, echo-screecher +2",
+  "a0": 50,
+  "a": 34.8,
+  "target": 40,
+  "lo": 30,
+  "hi": 49,
+  "deck0": {
+   "stalactite-golem": 3,
+   "star-nosed-mole": 2,
+   "gallery-orb-weaver": 4,
+   "ghost-crayfish": 2,
+   "cave-pseudoscorpion": 4
+  }
+ }
+}

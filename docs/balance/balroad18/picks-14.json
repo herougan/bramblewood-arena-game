@@ -1,0 +1,56 @@
+{
+ "m2:4-4": {
+  "code": "14-4",
+  "map": "m2",
+  "key": "4-4",
+  "deck": {
+   "beaver-lumberjack": 3,
+   "flashlight-fish": 3,
+   "kittiwake-flock": 1,
+   "kraken-spawnling": 3,
+   "pond-algae": 1,
+   "pistol-shrimp": 2,
+   "nurse-shark": 2
+  },
+  "why": "beaver-lumberjack +1, moray-ambusher -1, pistol-shrimp -2, nurse-shark +2",
+  "a0": 80.15,
+  "a": 64.3,
+  "target": 67.5,
+  "lo": 59.5,
+  "hi": 75.5,
+  "deck0": {
+   "beaver-lumberjack": 2,
+   "flashlight-fish": 3,
+   "kittiwake-flock": 1,
+   "kraken-spawnling": 3,
+   "pond-algae": 1,
+   "moray-ambusher": 1,
+   "pistol-shrimp": 4
+  }
+ },
+ "m2:m2-c1": {
+  "code": "14-6",
+  "map": "m2",
+  "key": "m2-c1",
+  "deck": {
+   "pond-algae": 1,
+   "kraken-spawnling": 4,
+   "lions-mane-jelly": 3,
+   "duck-paddler": 1,
+   "nurse-shark": 1
+  },
+  "why": "planarian-splitter -1, nurse-shark +1",
+  "a0": 70.4,
+  "a": 56.8,
+  "target": 60,
+  "lo": 52,
+  "hi": 68,
+  "deck0": {
+   "pond-algae": 1,
+   "kraken-spawnling": 4,
+   "planarian-splitter": 1,
+   "lions-mane-jelly": 3,
+   "duck-paddler": 1
+  }
+ }
+}
