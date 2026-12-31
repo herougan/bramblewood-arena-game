@@ -5917,7 +5917,18 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.plat-no-online": "Online play is not part of this version.",
   "ui.plat-login-help": "That email and password do not match. Signed up with Google? Add a password on our website first (Profile).",
   "ui.opt5-waking": "Waking the woods…",
-  "toast.df1-refit": "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}."
+  "toast.df1-refit": "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}.",
+  "ui.vs1-shelf": "Sort the book by",
+  "ui.vs1-all": "All",
+  "ui.vs1-map": "By map",
+  "ui.vs1-pack": "By pack",
+  "ui.vs1-count": "{n} met · {count} owned · {all} in all",
+  "ui.vs1-fight": "Fight {n}",
+  "ui.vs1-pack-n": "Pack {n}",
+  "ui.vs1-reward": "Map reward",
+  "ui.vs1-pocket": "Not met yet: {where}",
+  "ui.vs1-map-head": "Map {n} · {name}",
+  "ui.vs1-seal": "You own every card here"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 // 2026-12-31 (package OPT15): the built page starts with the texts a start names; the others come with the late files ("words", tools/build/pieces.py words). Asked for one before that, it is read there and then.

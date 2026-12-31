@@ -229,7 +229,7 @@ const esc = s=> String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, 
   ok((end.match(/disabled/g) || []).length === 2 && /data-turn="1" disabled/.test(end) && /data-turn="last" disabled/.test(end), '10. on the last spread › » are off');
   ok(/aria-label="First page"/.test(mid) && /aria-label="Last page"/.test(mid) && /role="group"/.test(mid), '10. labelled for screen readers');
   const ad = fnSrc('albumDraw'), bd = fnSrc('bookDraw');
-  ok(/codexPagerNavHTML\('album'[^;]*\+ `<div class="al-album pg-book[^`]*\$\{codexEdgeTabsHTML\(codexPage, L\.pages, pages\.length\)\}<\/div>`/.test(ad), '10. the album: the page count above, the tabs on the album, no bar below');
+  ok(/codexPagerNavHTML\('album'[^;]*\+ `<div class="al-album pg-book[^`]*\$\{codexEdgeTabsHTML\(codexPage, L\.pages, pages\.length\)\}\$\{ribbons \? vs1RibbonsHTML[^`]*\}<\/div>`/.test(ad) /* VISUI1 2026-12-31: the ribbons hang on the album too */, '10. the album: the page count above, the tabs on the album, no bar below');
   ok(/book\.innerHTML = bookSpreadHTML\(S\.pages, skillBookPage, per, per === 2\)/.test(bd) && /bar\.innerHTML = codexPagerNavHTML\('book'/.test(bd) && /codexEdgeTabsHTML\(first, per, S\.pages\.length\)/.test(fnSrc('bookSpreadHTML')), '10. the book: its tabs on the spread (two pages); UI52: the page count, and on a phone the tabs, in the filter row');
   ok(!/pg-btn|<nav/.test(fnSrc('codexPagerNavHTML')), '10. the old bar\'s buttons are gone');
   // first / last

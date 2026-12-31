@@ -7537,5 +7537,13 @@
  "You play as a guest. Your progress stays on this device.": "Kamu bermain sebagai tamu. Kemajuanmu tetap di perangkat ini.",
  "Online play is not part of this version.": "Main online tidak ada di versi ini.",
  "That email and password do not match. Signed up with Google? Add a password on our website first (Profile).": "Email dan kata sandi tidak cocok. Daftar dengan Google? Tambahkan kata sandi dulu di situs kami (Profil).",
- "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}.": "Dek-mu punya terlalu banyak salinan satu kartu dan sekarang pas lagi. Keluar: {out}. Masuk: {in}."
+ "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}.": "Dek-mu punya terlalu banyak salinan satu kartu dan sekarang pas lagi. Keluar: {out}. Masuk: {in}.",
+ "Sort the book by": "Urutkan buku menurut",
+ "By map": "Per peta",
+ "By pack": "Per paket",
+ "{n} met · {count} owned · {all} in all": "{n} dilihat · {count} dimiliki · {all} semuanya",
+ "Fight {n}": "Duel {n}",
+ "Map reward": "Hadiah peta",
+ "Not met yet: {where}": "Belum dilihat: {where}",
+ "You own every card here": "Semua kartu di sini milik Anda"
 }

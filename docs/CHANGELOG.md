@@ -1,6 +1,15 @@
 ## 2026-12-31 Package OPT18: a guest's first screen no longer waits for the database library
 - **Players:** the first download is another 52 KB smaller (1.38 MB). Signed-in players notice nothing: the library still comes with their page. A guest gets it a moment after the first screen; a tap on the sign-in button waits for it.
 - **Code:** `cloudLib` in arena_app.js, the `lib-cloud` line in assemble_arena.py (written into the page only when the device holds a sign-in). Test: `tests/opt18-2026-12-31.js`.
+## 2026-12-31 VISUI1: the Codex as a book you want to fill (owner items 17 and 12-30 15:23)
+- **Centred:** on a wide screen (1100 px up) the book stands in the middle of the page; the filters stay on the left, in a column that narrows at 1366 (their icons go two to a row).
+- **By map / By pack:** a switch above the book (All is as before, and stays the default). A reached map or pack shows every one of its cards' places: an unmet card is a pocket with "?" and where to look (Fight 4, Pack 1), never a name or a picture; none under a search or a filter, none in Admin Mode. The header reads met / owned / all. From the lists the rewards come from (card sources, map lists, packs): no new table.
+- **Ribbons** on the book's right edge (two pages) take the place of "Go to section": map signs and numbers in road order; one with nothing under the filter goes, the rest keep their places. A phone keeps the list.
+- **Seal:** a map or pack whose every card you own gets a seal on its header, stamped once with a soft knock (a "nod", docs/knowledge/fanfare.md). No reward.
+- Also: on a phone the page title sits under the turn tabs, not between them.
+- Refers to: (a) Hollow Knight's journal, Hearthstone's collection · (b) Zeigarnik effect, visibility of system status (Nielsen).
+- Start: script read 4.406 to 4.411 MB, first download 1.382 to 1.384 MB (tools/perf/weight.js). Test: `tests/visui1-2026-12-31.js`. Pictures: `docs/design/visui1/`. Decisions VISUI1-1 to -3.
+
 ## 2026-12-31 Package OPT15: texts, styles and languages that no first screen needs come after it
 - **Players:** the first download is 0.29 MB smaller (compressed): 3,497 of 5,901 texts, every card's flavour line and 8,100 of 13,000 style rules now follow the loading screen, in under a second on 4G. In another language the first half of the language pack (190 KB instead of 400) is enough for the first screens; the rest follows. Asked for a late text early, the game reads it there and then: nothing is ever shown wrong or in the wrong style.
 - **Code:** `pieces.words`, `pieces.late_styles`, `pieces.packs` (tools/build/pieces.py) decide by what the start's files name; `late-words`, `late-style`, `late-style2` are read first of the late files (late_boot.js); `txHas`, `bwWordsApply`, `loadRest` in the game. A class a start screen needs must be written whole in the code or built from a written beginning (`'rarity-' + x`). Check on every start with the late files never arriving: `tools/perf/app_cover.js --held` now lists late texts and late style rules a start would have needed: none. Test: `tests/opt15-2026-12-31.js`.

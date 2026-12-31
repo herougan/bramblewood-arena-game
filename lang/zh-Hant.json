@@ -7537,5 +7537,13 @@
  "You play as a guest. Your progress stays on this device.": "你正以訪客身分遊玩。進度保存在此裝置上。",
  "Online play is not part of this version.": "此版本不含線上遊玩。",
  "That email and password do not match. Signed up with Google? Add a password on our website first (Profile).": "電子郵件與密碼不符。用 Google 註冊的？請先在我們的網站上新增密碼（個人資料）。",
- "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}.": "你的牌組裡有一張卡超出了張數上限，現已調整好。移出：{out}。加入：{in}。"
+ "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}.": "你的牌組裡有一張卡超出了張數上限，現已調整好。移出：{out}。加入：{in}。",
+ "Sort the book by": "圖鑑分類方式",
+ "By map": "按地圖",
+ "By pack": "按卡包",
+ "{n} met · {count} owned · {all} in all": "見過 {n} · 擁有 {count} · 共 {all}",
+ "Fight {n}": "戰鬥 {n}",
+ "Map reward": "地圖獎勵",
+ "Not met yet: {where}": "尚未見過：{where}",
+ "You own every card here": "這裡的卡牌已全部擁有"
 }

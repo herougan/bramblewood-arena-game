@@ -9518,15 +9518,16 @@ function renderCodexGrid(keepPage){
   // group: unlocked first, then locked, each sorted by the chosen sort.
   const view = !(codexGrouped() && codexSeparateAllowed()) ? 'all' : adminModeEnabled ? (codexFilter.groupBy || 'advance') : 'bands';
   const groups = new Map();
+  const shelf = vs1Shelf(), shelves = shelf ? vs1Shelves(defs, shelf, codexVisible) : null, progress = shelf ? loadConquestProgress() : null, reach = shelf ? playerMapReach() : 0; // VISUI1
   ids.forEach(id=>{
-    const sec = codexViewSectionOf(defs[id], view);
+    const sec = shelf ? (isEasterEgg(defs[id]) ? codexViewSectionOf(defs[id], 'bands') : vs1Section(defs[id], shelf, progress, reach)) : codexViewSectionOf(defs[id], view);
     if(!sec) return;
     if(!groups.has(sec.key)) groups.set(sec.key, {sec, ids:[]});
     groups.get(sec.key).ids.push(id);
   });
   // Skirmish view, admin: list EVERY fight node (empty ones too) so any node's rewards can be set
   // from here.
-  if(view==='skirmish' && adminModeEnabled && !codexFilter.q){
+  if(view==='skirmish' && !shelf && adminModeEnabled && !codexFilter.q){
     CONQUEST_MAPS.forEach((map, mi)=> map.nodes.forEach((node, ni)=>{
       if(node.virtual || !node.deck) return;
       const key = `sk-${map.id}-${node.key}`;
@@ -9536,7 +9537,12 @@ function renderCodexGrid(keepPage){
   if(codexFlatById){ groups.clear(); groups.set('all-by-id', {sec:{key:'all-by-id', order:[0], label:'All cards by number', bare:true}, ids:ids.slice()}); }
   const ordered = [...groups.values()].sort((a,b)=> cmpOrder(a.sec.order, b.sec.order));
   let tileEnv = ''; try{ tileEnv = (adminModeEnabled ? 'A' : '-') + EmojiStyle.active() + '|' + ((window.BramblewoodI18n && window.BramblewoodI18n.current()) || 'en') + '|' + [...hiddenSkillSet()].join(',') + '|'; }catch(e){ tileEnv = String(Math.random()); }
+  const pockets = {}; // VISUI1: '?<id>' -> where to look; only on a shelf with no filter (never in Admin Mode)
+  if(shelves && vs1Unfiltered() && !adminModeEnabled) shelves.slots.forEach(sec=>{ const miss = shelves.miss.get(sec.key) || []; if(!sec.place) return;
+    const g = groups.get(sec.key) || {sec, ids:[]}; if(!g.ids.length && !miss.length) return; g.miss = miss.map(m=> m.id); g.sec.total = g.ids.length + miss.length; miss.forEach(m=>{ pockets[m.id] = m.where; }); groups.set(sec.key, g); });
+  const shelved = [...groups.values()].sort((a,b)=> cmpOrder(a.sec.order, b.sec.order));
   const tileFor = id=>{
+    if(id[0] === '?') return vs1PocketHTML(pockets[id]);
     const d = codexShownDef(id, defs[id]); // 2026-10-19 (package UX): at its base level unless "My best" (the cache key below is this def)
     // 2026-10-13 (user: "There's Hidden, Locked, Unlocked, In Possession ... shown together! Those Locked and Unlocked (0 copies)
     // will be greyed out. Those locked will have a locked symbol on them"): one list; no copies = greyed; locked = 🔒.
@@ -9569,8 +9575,8 @@ function renderCodexGrid(keepPage){
     gEl.classList.toggle('grid-view', !album); gEl.classList.toggle('al-host', album);
     if(album){
       const sortG = g=> g.ids.slice().sort(codexFlatById ? ((x, y)=> (Number(defs[x].numericId)||1e9) - (Number(defs[y].numericId)||1e9) || x.localeCompare(y)) : cmp);
-      const gIds = {}; ordered.forEach(g=>{ gIds[g.sec.key] = g.ids; });
-      { const al = ordered.map(g=> ({sec:g.sec, ids:sortG(g), all:g.ids})); codexNavIds = al.flatMap(g=> g.ids); /* UI27 #17 */ codexDrawAlbum(gEl, al, tileFor, gIds, keepPage === true); }
+      const gIds = {}; shelved.forEach(g=>{ gIds[g.sec.key] = g.ids; });
+      { const al = shelved.map(g=> ({sec:g.sec, ids:sortG(g).concat(g.miss || []), all:g.ids})); codexNavIds = al.flatMap(g=> g.ids).filter(id=> id[0] !== '?'); /* UI27 #17 */ codexDrawAlbum(gEl, al, tileFor, gIds, keepPage === true, shelves && shelves.slots); }
       return;
     }
     codexTurnFn = null; codexAlbumState = null; }
@@ -10029,6 +10035,64 @@ function albumLayout(){
   const host = document.getElementById('codexBody'), w = (host && host.clientWidth) || window.innerWidth || 1200;
   return w >= 960 ? {pages:2, cols:4, rows:4, key:'2x16'} : {pages:1, cols:4, rows:4, key:'1x16'};
 }
+// 2026-12-31 (package VISUI1; refs Hollow Knight's journal, Hearthstone's collection): the book's shelves. "By map" / "By pack" give every card of a
+// reached map or pack its place (an unmet one is a pocket: "?" and where to look, never a name or a picture), from the lists the rewards come from.
+function vs1Shelf(){ return codexViewMode === 'album' && !codexFlatById && (codexFilter.shelf === 'map' || codexFilter.shelf === 'pack') ? codexFilter.shelf : ''; }
+function vs1Unfiltered(){ const f = codexFilter; return !(f.q || f.archetype || f.mechLine || f.phylum || f.animal || f.rarity || f.sub || f.series || f.kind || f.showTest || codexSkillsChosen().length); }
+// The card's section on a shelf: its map (a side map's cards with its parent) or its pack when the player has reached it, else the Codex's usual band.
+function vs1Section(d, shelf, progress, reach){
+  const s = cardSourceOf(d), pt = basicPackTierOf(d), pack = pt > 100 ? pt - 100 : pt;
+  if(shelf === 'map'){
+    const rw = rw3IsReward(d) ? rw3MapOf(d.derivedFrom || d.id).split(':')[0] : '', first = pt ? cardFirstMapList(d) : null, loc = s.kind === 'map' ? s.id : rw || (first && first.loc); // (a map's list also names starter cards: those stay with the Base)
+    let m = loc && CONQUEST_MAPS.find(x=> x.id === loc); if(m && m.sub) m = CONQUEST_MAPS.find(x=> x.id === m.parent);
+    const n = m && !m.reserved && !m.endless && isMapUnlocked(m, progress) ? mapNumberOf(m.id) : null;
+    if(n != null){
+      const code = s.kind === 'map' && s.node ? skirmishCode(s.id, s.node) : '';
+      return {key:'vs1-m-' + m.id, order:[-2, n, 0, ''], label:TX('ui.vs1-map-head', {n, name: m.name}), sign:m.icon, no:n, place:true,
+        where: code ? TX('ui.vs1-fight', {n: code.replace(/^\d+-/, '')}) : pack ? TX('ui.vs1-pack-n', {n: pack}) : TX('ui.vs1-reward'), rank: code || '~' + pack};
+    }
+  } else if(pack && packMapRange(pack)[0] >= 0 && packMapRange(pack)[0] <= reach){
+    const name = packTierName(pack);
+    return {key:'vs1-p-' + pack, order:[-2, pack, 0, ''], label: name ? TX('ui.rw5-cx-pack', {n: pack, name}) : TX('ui.vs1-pack-n', {n: pack}), sign:'📦', no:pack, place:true, where:TX('ui.vs1-pack-n', {n: pack}), rank:''};
+  }
+  return codexViewSectionOf(d, 'bands');
+}
+// Every section of the shelf whatever the filters say (the ribbons' fixed places), and each section's unmet cards.
+function vs1Shelves(defs, shelf, visible){
+  const progress = loadConquestProgress(), reach = playerMapReach(), slots = new Map(), miss = new Map();
+  Object.keys(defs).forEach(id=>{
+    const d = defs[id];
+    if(d.test || d.token || d.cardType === 'materia' || (SPELLS_SHELVED && d.cardType === 'spell') || isEasterEgg(d) || isHofVariant(d)) return;
+    const seen = visible(id); if(!seen && [null, 'secret'].includes(cardObtainableFrom(d))) return; // (every unmet card is "hidden"; a pocket shows nothing of it, secret ones have no pocket)
+    const sec = vs1Section(d, shelf, progress, reach); if(!sec || (!seen && !sec.place)) return;
+    if(!slots.has(sec.key)) slots.set(sec.key, sec);
+    if(!seen && !adminModeEnabled){ if(!miss.has(sec.key)) miss.set(sec.key, []); miss.get(sec.key).push({id:'?' + id, where:sec.where, rank:sec.rank + '|' + String(d.numericId || 0).padStart(6, '0')}); }
+  });
+  miss.forEach(l=> l.sort((a, b)=> a.rank.localeCompare(b.rank, undefined, {numeric:true})));
+  return {slots:[...slots.values()].sort((a, b)=> cmpOrder(a.order, b.order)), miss};
+}
+function vs1PocketHTML(where){ return `<div class="al-slot cx-pocket" role="img" aria-label="${escapeAttr(TX('ui.vs1-pocket', {where}))}"><b aria-hidden="true">?</b><small aria-hidden="true">${escapeHtml(where)}</small></div>`; }
+function vs1ShelfSwitchHTML(){
+  if(codexFlatById) return '';
+  const on = vs1Shelf();
+  return `<div class="cx-shelf" role="group" aria-label="${escapeAttr(TX('ui.vs1-shelf'))}">${[['', 'ui.vs1-all'], ['map', 'ui.vs1-map'], ['pack', 'ui.vs1-pack']].map(([k, key])=> `<button type="button" class="btn small ${on === k ? 'primary' : 'ghost'}" data-shelf="${k}" aria-pressed="${on === k}">${escapeHtml(TX(key))}</button>`).join('')}</div>`;
+}
+// Ribbons on the book's edge (two pages only; a phone keeps the list): one with nothing under the filter goes, the others stay where they were.
+function vs1RibbonsHTML(slots, sections, shown){
+  return `<nav class="cx-ribbons" aria-label="${escapeAttr(TX('ui.codex-go-to-section'))}"><div class="cx-ribbons-in">${slots.map(s=>{ const at = sections.find(x=> x.key === s.key);
+    if(!at) return '<span class="cx-rb-gap" aria-hidden="true"></span>';
+    const on = shown.includes(s.key);
+    return `<button type="button" class="cx-rb${on ? ' cx-rb-on' : ''}" data-ribbon="${at.page}" title="${escapeAttr(s.label)}" aria-label="${escapeAttr(s.label)}"${on ? ' aria-current="true"' : ''}><span aria-hidden="true">${escapeHtml(s.sign || '✦')}</span><b aria-hidden="true">${s.no == null ? '' : s.no}</b></button>`; }).join('')}</div></nav>`;
+}
+// A section whose every card is owned: a seal on its header; the first time it is seen, it stamps with a soft knock (fanfare.md: a nod).
+function vs1SealCue(gridEl){
+  const seals = gridEl.querySelectorAll('[data-seal]'); if(!seals.length) return;
+  let had = []; try{ had = JSON.parse(localStorage.getItem('bramblewood_codex_sealed_v1')) || []; }catch(e){}
+  const fresh = [...seals].filter(el=> !had.includes(el.dataset.seal)); if(!fresh.length) return;
+  fresh.forEach(el=>{ el.classList.add('al-seal-new'); had.push(el.dataset.seal); });
+  try{ localStorage.setItem('bramblewood_codex_sealed_v1', JSON.stringify([...new Set(had)])); }catch(e){}
+  try{ SoundKit.woodKnock(); }catch(e){}
+}
 // groups [{sec, ids (sorted), all}] -> album pages [{sec, ids, all, cont}]: a section starts a page; a long one runs on (cont).
 function albumPaginate(groups, per, cols){
   // 2026-11-18 (UI60, owner 21:32: "when you can fit multiple sections in one page, please do ... avoids every page having 1-2 cards"): a page is {parts:[{sec, ids, all, cont}], ids (all its cards), sec/all/cont of the first part}.
@@ -10045,14 +10109,14 @@ function albumPaginate(groups, per, cols){
   });
   return pages;
 }
-function codexDrawAlbum(gridEl, groups, tileFor, groupIds, keepPage){
+function codexDrawAlbum(gridEl, groups, tileFor, groupIds, keepPage, slots){
   if(gridEl._cxMore){ try{ gridEl._cxMore(); }catch(e){} gridEl._cxMore = null; } // a grid draw's chunks stop
   const L = albumLayout(), pages = albumPaginate(groups, L.cols * L.rows, L.cols);
   // a redraw for another layout (a resize) keeps the first card in view
   const prev = codexAlbumState, firstId = keepPage && prev && prev.L.key !== L.key && prev.pages[codexPage] ? prev.pages[codexPage].ids[0] : null;
   if(!keepPage) codexPage = 0;
   if(firstId){ const i = pages.findIndex(p=> p.ids.includes(firstId)); if(i >= 0) codexPage = i; }
-  codexAlbumState = {pages, L, tileFor, groupIds, groups, gridEl};
+  codexAlbumState = {pages, L, tileFor, groupIds, groups, gridEl, slots};
   codexWireGridClick(gridEl); codexWireSwipe(gridEl);
   albumDraw();
 }
@@ -10073,8 +10137,8 @@ function albumPageHTML(p, i, side){
     const title = sec.bare ? TX('ui.codex-album-title') : sec.label + (q.cont ? ' ' + TX('ui.codex-cont') : '');
     const rowEnd = Math.ceil(q.ids.length / cols) * cols - q.ids.length;
     const fill = !last ? rowEnd : parts.length === 1 ? per - q.ids.length : rowEnd + Math.max(0, Math.floor(S.L.rows - rowsUsed)) * cols; // the last part pads the page to full height; the others only finish their row
-    const sleeves = q.ids.map(id=> `<div class="al-sleeve">${S.tileFor(id)}</div>`).join('') + '<div class="al-slot" aria-hidden="true"></div>'.repeat(Math.max(0, fill));
-    return `<header class="al-head${k ? ' al-head-next' : ''}"><span class="al-sec"${sec.tip ? ' title="' + escapeAttr(sec.tip) + '"' : '' /* 2026-10-19 (package CX): the detail as a tooltip */}>${escapeHtml(title)}</span><span class="al-count">${escapeHtml(TX('ui.codex-section-seen', {n: q.all.length, count: owned}))}</span>${editBtn}${getAll}</header>
+    const sleeves = q.ids.map(id=> id[0] === '?' ? S.tileFor(id) /* VISUI1: a pocket is its own slot */ : `<div class="al-sleeve">${S.tileFor(id)}</div>`).join('') + '<div class="al-slot" aria-hidden="true"></div>'.repeat(Math.max(0, fill));
+    return `<header class="al-head${k ? ' al-head-next' : ''}"><span class="al-sec"${sec.tip ? ' title="' + escapeAttr(sec.tip) + '"' : '' /* 2026-10-19 (package CX): the detail as a tooltip */}>${escapeHtml(title)}</span><span class="al-count">${escapeHtml(sec.total ? TX('ui.vs1-count', {n: q.all.length, count: owned, all: sec.total}) : TX('ui.codex-section-seen', {n: q.all.length, count: owned}))}</span>${sec.total && owned === sec.total && !q.cont ? `<span class="al-seal" data-seal="${escapeAttr(sec.key)}" role="img" title="${escapeAttr(TX('ui.vs1-seal'))}" aria-label="${escapeAttr(TX('ui.vs1-seal'))}">✓</span>` : ''}${editBtn}${getAll}</header>
     <div class="al-grid" style="--al-cols:${cols}; --al-sar:${codexSleeveAR[S.L.key] || .66}">${sleeves}</div>`;
   }).join('');
   return `<section class="al-page pg-${side}" aria-label="${escapeAttr(TX('ui.codex-page-of', {n: i + 1, total: S.pages.length}))}">${body}<footer class="al-foot">${i + 1}</footer></section>`;
@@ -10089,8 +10153,12 @@ function albumDraw(){
   const sections = []; pages.forEach((p, i)=> (p.parts || [p]).forEach(q=>{ if(!q.cont && !q.sec.bare && !sections.some(s=> s.key === q.sec.key)) sections.push({key:q.sec.key, label:q.sec.label, page:i}); })); // UI60: a page can hold several sections
   // 2026-10-19 (package CX, owner 14:07: "The goto previous or next page buttons should be on the books themselves"): the page
   // count and "Go to section" sit above the album; ‹ « and › » are tabs on its outer edges (no bar below).
-  gridEl.innerHTML = codexPagerNavHTML('album', codexPage, L.pages, pages.length, sections)
-    + `<div class="al-album pg-book al-${sides.length === 2 ? 'two' : 'one'}">${sides.map((sd, k)=> albumPageHTML(pages[codexPage + k], codexPage + k, sd)).join(sides.length === 2 ? '<div class="al-spine" aria-hidden="true"></div>' : '')}${codexEdgeTabsHTML(codexPage, L.pages, pages.length)}</div>`;
+  const ribbons = L.pages === 2 && S.slots; // VISUI1: the ribbons take the list's place on a wide screen
+  gridEl.innerHTML = vs1ShelfSwitchHTML() + codexPagerNavHTML('album', codexPage, L.pages, pages.length, ribbons ? [] : sections)
+    + `<div class="al-album pg-book al-${sides.length === 2 ? 'two' : 'one'}">${sides.map((sd, k)=> albumPageHTML(pages[codexPage + k], codexPage + k, sd)).join(sides.length === 2 ? '<div class="al-spine" aria-hidden="true"></div>' : '')}${codexEdgeTabsHTML(codexPage, L.pages, pages.length)}${ribbons ? vs1RibbonsHTML(S.slots, sections, pages.slice(codexPage, codexPage + L.pages).flatMap(p=> (p.parts || [p]).map(q=> q.sec.key))) : ''}</div>`;
+  gridEl.querySelectorAll('[data-shelf]').forEach(b=> b.addEventListener('click', ()=>{ codexFilter.shelf = b.dataset.shelf; renderCodexGrid(); }));
+  gridEl.querySelectorAll('[data-ribbon]').forEach(b=> b.addEventListener('click', ()=> albumGo(+b.dataset.ribbon)));
+  vs1SealCue(gridEl);
   // 2026-12-09 (package PERFCODEX2): the sleeve's proportions are read after this frame's layout (a forced layout in the middle of the open cost about 200 ms on a slow phone) unless an empty slot is waiting for them
   const measureAR = ()=>{
   try{ const sl = gridEl.querySelector('.al-sleeve'); if(sl){ const q = sl.getBoundingClientRect(); if(q.width > 20 && q.height > 20){ const ar = Math.round(q.width / q.height * 1000) / 1000; if(Math.abs((codexSleeveAR[L.key] || 0) - ar) > .004){ codexSleeveAR[L.key] = ar; try{ localStorage.setItem('bramblewood_sleeve_ar_v1', JSON.stringify(codexSleeveAR)); }catch(e){} gridEl.querySelectorAll('.al-grid').forEach(g=> g.style.setProperty('--al-sar', String(ar))); } } } }catch(e){} // VIS5 (L12): the empty slots' proportions
@@ -10210,7 +10278,7 @@ document.addEventListener('keydown', e=>{
 // A resize that changes the layout (two pages / one, 3 or 2 across) packs the pages again.
 { let t = null; window.addEventListener('resize', ()=>{ clearTimeout(t); t = setTimeout(()=>{ try{
   if(typeof currentTab === 'undefined' || currentTab !== 'codex') return;
-  const A = codexAlbumState; if(A && A.gridEl.isConnected && albumLayout().key !== A.L.key){ codexDrawAlbum(A.gridEl, A.groups, A.tileFor, A.groupIds, true); return; }
+  const A = codexAlbumState; if(A && A.gridEl.isConnected && albumLayout().key !== A.L.key){ codexDrawAlbum(A.gridEl, A.groups, A.tileFor, A.groupIds, true, A.slots); return; }
   const B = codexBookState; if(B && B.L && document.getElementById('bkBook') && (bookLayout().key !== B.L.key || Math.abs((window.innerWidth||0) - (B.vw||0)) > 40 || Math.abs((window.innerHeight||0) - (B.vh||0)) > 80)) bookBuild(true); }catch(e){} }, 180); }); }
 // Hall of Fame tab (2026-10-02): Classic and Antique variants, each tagged with what it's a variant
 // of; Antiques show their improvement and (admin) their balance-check result; drafts are

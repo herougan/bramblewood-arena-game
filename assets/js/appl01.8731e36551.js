@@ -293,13 +293,13 @@ function albumPaginate(groups, per, cols){
   });
   return pages;
 }
-function codexDrawAlbum(gridEl, groups, tileFor, groupIds, keepPage){
+function codexDrawAlbum(gridEl, groups, tileFor, groupIds, keepPage, slots){
   if(gridEl._cxMore){ try{ gridEl._cxMore(); }catch(e){} gridEl._cxMore = null; }
   const L = albumLayout(), pages = albumPaginate(groups, L.cols * L.rows, L.cols);
   const prev = codexAlbumState, firstId = keepPage && prev && prev.L.key !== L.key && prev.pages[codexPage] ? prev.pages[codexPage].ids[0] : null;
   if(!keepPage) codexPage = 0;
   if(firstId){ const i = pages.findIndex(p=> p.ids.includes(firstId)); if(i >= 0) codexPage = i; }
-  codexAlbumState = {pages, L, tileFor, groupIds, groups, gridEl};
+  codexAlbumState = {pages, L, tileFor, groupIds, groups, gridEl, slots};
   codexWireGridClick(gridEl); codexWireSwipe(gridEl);
   albumDraw();
 }

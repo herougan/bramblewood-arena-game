@@ -7536,5 +7536,13 @@
  "You play as a guest. Your progress stays on this device.": "Du spielst als Gast. Dein Fortschritt bleibt auf diesem Gerät.",
  "Online play is not part of this version.": "Online-Spiel gehört nicht zu dieser Version.",
  "That email and password do not match. Signed up with Google? Add a password on our website first (Profile).": "E-Mail und Passwort passen nicht zusammen. Mit Google angemeldet? Lege zuerst auf unserer Website ein Passwort fest (Profil).",
- "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}.": "Dein Deck hatte zu viele Exemplare einer Karte und passt jetzt wieder. Raus: {out}. Rein: {in}."
+ "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}.": "Dein Deck hatte zu viele Exemplare einer Karte und passt jetzt wieder. Raus: {out}. Rein: {in}.",
+ "Sort the book by": "Buch sortieren nach",
+ "By map": "Nach Karte",
+ "By pack": "Nach Pack",
+ "{n} met · {count} owned · {all} in all": "{n} gesehen · {count} im Besitz · {all} insgesamt",
+ "Fight {n}": "Kampf {n}",
+ "Map reward": "Kartenlohn",
+ "Not met yet: {where}": "Noch nicht gesehen: {where}",
+ "You own every card here": "Du besitzt hier jede Karte"
 }

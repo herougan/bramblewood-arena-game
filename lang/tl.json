@@ -7536,5 +7536,13 @@
  "You play as a guest. Your progress stays on this device.": "Naglalaro ka bilang bisita. Nasa device na ito ang progreso mo.",
  "Online play is not part of this version.": "Wala sa bersyong ito ang online na laro.",
  "That email and password do not match. Signed up with Google? Add a password on our website first (Profile).": "Hindi tugma ang email at password. Nag-sign up gamit ang Google? Magdagdag muna ng password sa website namin (Profile).",
- "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}.": "Sobra ang kopya ng isang card sa deck mo at tama na ulit ito. Inalis: {out}. Idinagdag: {in}."
+ "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}.": "Sobra ang kopya ng isang card sa deck mo at tama na ulit ito. Inalis: {out}. Idinagdag: {in}.",
+ "Sort the book by": "Ayusin ang aklat ayon sa",
+ "By map": "Ayon sa mapa",
+ "By pack": "Ayon sa pack",
+ "{n} met · {count} owned · {all} in all": "{n} nakita · {count} sa iyo · {all} lahat",
+ "Fight {n}": "Laban {n}",
+ "Map reward": "Gantimpala",
+ "Not met yet: {where}": "Hindi pa nakikita: {where}",
+ "You own every card here": "Nasa iyo na ang lahat ng card dito"
 }

@@ -7538,5 +7538,13 @@
  "You play as a guest. Your progress stays on this device.": "நீங்கள் விருந்தினராக விளையாடுகிறீர்கள். உங்கள் முன்னேற்றம் இந்தச் சாதனத்தில் இருக்கும்.",
  "Online play is not part of this version.": "இணைய விளையாட்டு இந்தப் பதிப்பில் இல்லை.",
  "That email and password do not match. Signed up with Google? Add a password on our website first (Profile).": "மின்னஞ்சலும் கடவுச்சொல்லும் பொருந்தவில்லை. Google மூலம் பதிவு செய்தீர்களா? முதலில் எங்கள் இணையதளத்தில் கடவுச்சொல்லைச் சேர்க்கவும் (சுயவிவரம்).",
- "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}.": "உங்கள் டெக்கில் ஒரு அட்டையின் நகல்கள் அதிகமாக இருந்தன; இப்போது சரியாகிவிட்டது. வெளியே: {out}. உள்ளே: {in}."
+ "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}.": "உங்கள் டெக்கில் ஒரு அட்டையின் நகல்கள் அதிகமாக இருந்தன; இப்போது சரியாகிவிட்டது. வெளியே: {out}. உள்ளே: {in}.",
+ "Sort the book by": "புத்தகத்தை வரிசைப்படுத்து",
+ "By map": "வரைபடப்படி",
+ "By pack": "பொதிப்படி",
+ "{n} met · {count} owned · {all} in all": "{n} பார்த்தவை · {count} உங்களுடையவை · மொத்தம் {all}",
+ "Fight {n}": "போர் {n}",
+ "Map reward": "வரைபடப் பரிசு",
+ "Not met yet: {where}": "இன்னும் பார்க்கவில்லை: {where}",
+ "You own every card here": "இங்குள்ள எல்லா அட்டைகளும் உங்களிடம் உள்ளன"
 }

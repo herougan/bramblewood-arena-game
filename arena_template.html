@@ -12486,7 +12486,10 @@ html[data-fx="none"] .card-tile > .ui3-tint{display:none;}
 /* A Full card always shows its name (the name is hidden on a tile under 70px, for the board; CS-5 keeps that for Compact only) */
 @container (max-width: 70px){ .card-tile[data-size="full"] .nm{display:flex;} }
 /* At 1366 the Codex's two album pages need 1274px for 8 Full cards a row (the column is 80% of the window, 1093px) */
-@media (min-width:1100px){ body:is([data-tab="codex"], #_) .content-wrap{max-width:min(1330px, 98vw);} }
+/* 2026-12-31 (VISUI1, owner item 17 "Please centre the codex"): the filters' column has a twin on the right (the ribbons hang there), so the book stands in the middle */
+@media (min-width:1100px){ body:is([data-tab="codex"], #_) .content-wrap{max-width:min(1560px, 98vw);}
+  #view-codex #codexBody.nav2-railed{--cx-rail:clamp(124px, calc(50vw - 560px), 216px); grid-template-columns:var(--cx-rail) minmax(0, 1fr) var(--cx-rail); column-gap:14px;}
+  #view-codex #codexBody .nav2-rail .ib-icons{flex-wrap:wrap; gap:6px; justify-content:center;} }
 /* UI54:BEGIN (2026-11-14, package UI54, owner 11:11): the Codex is a place like the Nest (library shelves, a sign), and its Maps page has side-map scrolls that unroll */
 #view-codex.codex-scene:not(.is-forge){position:relative; padding:64px clamp(10px,2.4vw,32px) 22px; border-radius:22px; margin-top:4px; isolation:isolate;
   background:
@@ -12737,9 +12740,23 @@ html[data-fx="none"] .card-tile > .ui3-tint{display:none;}
 #codexGrid.al-host .card-tile.cx-editable{cursor:pointer;}
 .al-foot{width:fit-content; margin-left:auto; margin-right:auto; background:var(--surface); border-radius:999px; /* 2026-12-16 (package A11Y2): as .bk-foot */ text-align:center; font:700 12px/1 'Baloo 2',system-ui,sans-serif; color:var(--ink-muted); padding:4px 12px; margin-top:20px;} /* 2026-12-16 (package UISWEEP4): the last row's skill pips hang below its cards and met the page number */
 .al-head-next{margin-top:14px;} .al-page .al-grid:not(:last-of-type){flex:0 0 auto;} /* 2026-11-18 (UI60): a page can hold several sections, each with its own title and divider */
+/* 2026-12-31 (VISUI1): empty pockets, the shelf switch, the ribbons on the book's edge, a full section's seal */
+.cx-pocket{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-width:0; padding:2px; overflow:hidden; text-align:center; border:2px dashed color-mix(in srgb, var(--ink) 32%, transparent); border-radius:8px; color:var(--ink-muted); background:color-mix(in srgb, var(--ink) 6%, transparent);}
+.cx-pocket b{font:800 26px/1 'Baloo 2',system-ui,sans-serif;} .cx-pocket small{font:700 11px/1.2 'Baloo 2',system-ui,sans-serif; max-width:100%; overflow-wrap:anywhere;}
+.cx-shelf{display:flex; flex-wrap:wrap; justify-content:center; gap:4px; width:fit-content; max-width:100%; margin:0 auto 8px; padding:3px; border-radius:14px; background:var(--surface); border:1px solid var(--surface-border);}
+.cx-ribbons{position:absolute; left:100%; top:16px; bottom:16px; z-index:8;}
+.cx-ribbons-in{position:sticky; top:12px; display:grid; grid-template-columns:repeat(2, 52px); gap:4px 2px;}
+.cx-rb{display:flex; align-items:center; justify-content:center; gap:3px; height:32px; padding:0 4px; border:1px solid var(--surface-border); border-left:0; border-radius:0 9px 9px 0; background:var(--surface-2); color:var(--ink); font:800 12px/1 'Baloo 2',system-ui,sans-serif; cursor:pointer; box-shadow:0 2px 5px rgba(0,0,0,.3);}
+.cx-rb:hover{filter:brightness(1.08);} .cx-rb:focus-visible{outline:3px solid var(--accent); outline-offset:1px;}
+.cx-rb-on{background:var(--accent-strong); color:var(--accent-ink);}
+.al-seal{display:inline-grid; place-items:center; width:24px; height:24px; flex:none; border-radius:50%; background:var(--accent-strong); color:var(--accent-ink); font:800 14px/1 'Baloo 2',system-ui,sans-serif; box-shadow:0 0 0 2px var(--accent), 0 2px 4px rgba(0,0,0,.3);}
+.al-seal-new{animation:vs1Stamp .42s ease-out;}
+@keyframes vs1Stamp{from{opacity:0; transform:scale(1.8);} to{opacity:1; transform:scale(1);}}
+@media (prefers-reduced-motion: reduce){ .al-seal-new{animation:none;} }
 @media (max-width:560px){ .al-album{padding:6px;} .al-page{padding:8px 6px 6px;} .al-grid{gap:5px; --al-sleeve-x:3px;}
   /* 2026-10-19 (package CX, owner 14:07: "Show 16 cards on each page"): 4 × 4 on a phone too, in thinner sleeves */
-  .al-sleeve{padding:3px 3px 7px; border-radius:6px;} .al-head .al-sec{font-size:15px;} }
+  .al-sleeve{padding:3px 3px 7px; border-radius:6px;} .al-head .al-sec{font-size:15px;}
+  .al-album .al-page.pg-single > .al-head:first-child{margin-top:44px; padding-left:2px; padding-right:2px;} /* 2026-12-31 (VISUI1): the title sits under the turn tabs, not between them */ }
 
 /* the skill filter (2026-10-18, package C, owner 23:21: "add a way to filter by skills in codex") */
 #codexToolbar > .cx-skill-panel{flex:1 1 100%; order:99; padding:10px 12px; border-radius:12px; background:var(--surface); border:1px solid var(--surface-border); color:var(--ink); box-shadow:0 6px 18px rgba(0,0,0,.18);}
@@ -16531,7 +16548,7 @@ body.conquest-full:not(.conquest-immersive) #conquestMapList.conquest-maps{paddi
   #view-home .home-menu > *{grid-column:1 / -1;}
   #view-home .home-menu > .home-grid{grid-column:1; grid-row:4; width:100%; margin:0;}
   #view-home .home-menu-title{margin-bottom:4px;}
-  body[data-tab="codex"] .content-wrap{max-width:min(1330px, 100%);}
+  body[data-tab="codex"] .content-wrap{max-width:min(1560px, 100%);}
   #codexBody.nav2-railed{display:grid; grid-template-columns:minmax(196px, 236px) minmax(0, 1fr); column-gap:18px; align-items:start;}
   #codexBody.nav2-railed > *{grid-column:2;}
   #codexBody > .nav2-rail{grid-column:1; grid-row:1 / span 9; position:sticky; top:8px; display:flex; flex-direction:column; gap:10px;}

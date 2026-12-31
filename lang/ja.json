@@ -7537,5 +7537,13 @@
  "You play as a guest. Your progress stays on this device.": "ゲストとしてプレイ中です。進行状況はこの端末に残ります。",
  "Online play is not part of this version.": "このバージョンにオンラインプレイはありません。",
  "That email and password do not match. Signed up with Google? Add a password on our website first (Profile).": "メールアドレスとパスワードが一致しません。Google で登録した場合は、先に公式サイトのプロフィールでパスワードを追加してください。",
- "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}.": "デッキに枚数の上限を超えたカードがあったので、直しました。外したカード：{out}。入れたカード：{in}。"
+ "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}.": "デッキに枚数の上限を超えたカードがあったので、直しました。外したカード：{out}。入れたカード：{in}。",
+ "Sort the book by": "図鑑の並び方",
+ "By map": "マップ別",
+ "By pack": "パック別",
+ "{n} met · {count} owned · {all} in all": "遭遇 {n}・所持 {count}・全 {all}",
+ "Fight {n}": "戦闘 {n}",
+ "Map reward": "マップ報酬",
+ "Not met yet: {where}": "未遭遇：{where}",
+ "You own every card here": "ここのカードはすべて所持"
 }

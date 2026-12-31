@@ -840,13 +840,14 @@ function renderCodexGrid(keepPage){
   codexLadderUpdate(defs, Object.keys(defs), codexVisible); filterSheetSync(ids.length);
   const view = !(codexGrouped() && codexSeparateAllowed()) ? 'all' : adminModeEnabled ? (codexFilter.groupBy || 'advance') : 'bands';
   const groups = new Map();
+  const shelf = vs1Shelf(), shelves = shelf ? vs1Shelves(defs, shelf, codexVisible) : null, progress = shelf ? loadConquestProgress() : null, reach = shelf ? playerMapReach() : 0;
   ids.forEach(id=>{
-    const sec = codexViewSectionOf(defs[id], view);
+    const sec = shelf ? (isEasterEgg(defs[id]) ? codexViewSectionOf(defs[id], 'bands') : vs1Section(defs[id], shelf, progress, reach)) : codexViewSectionOf(defs[id], view);
     if(!sec) return;
     if(!groups.has(sec.key)) groups.set(sec.key, {sec, ids:[]});
     groups.get(sec.key).ids.push(id);
   });
-  if(view==='skirmish' && adminModeEnabled && !codexFilter.q){
+  if(view==='skirmish' && !shelf && adminModeEnabled && !codexFilter.q){
     CONQUEST_MAPS.forEach((map, mi)=> map.nodes.forEach((node, ni)=>{
       if(node.virtual || !node.deck) return;
       const key = `sk-${map.id}-${node.key}`;
@@ -856,7 +857,12 @@ function renderCodexGrid(keepPage){
   if(codexFlatById){ groups.clear(); groups.set('all-by-id', {sec:{key:'all-by-id', order:[0], label:'All cards by number', bare:true}, ids:ids.slice()}); }
   const ordered = [...groups.values()].sort((a,b)=> cmpOrder(a.sec.order, b.sec.order));
   let tileEnv = ''; try{ tileEnv = (adminModeEnabled ? 'A' : '-') + EmojiStyle.active() + '|' + ((window.BramblewoodI18n && window.BramblewoodI18n.current()) || 'en') + '|' + [...hiddenSkillSet()].join(',') + '|'; }catch(e){ tileEnv = String(Math.random()); }
+  const pockets = {};
+  if(shelves && vs1Unfiltered() && !adminModeEnabled) shelves.slots.forEach(sec=>{ const miss = shelves.miss.get(sec.key) || []; if(!sec.place) return;
+    const g = groups.get(sec.key) || {sec, ids:[]}; if(!g.ids.length && !miss.length) return; g.miss = miss.map(m=> m.id); g.sec.total = g.ids.length + miss.length; miss.forEach(m=>{ pockets[m.id] = m.where; }); groups.set(sec.key, g); });
+  const shelved = [...groups.values()].sort((a,b)=> cmpOrder(a.sec.order, b.sec.order));
   const tileFor = id=>{
+    if(id[0] === '?') return vs1PocketHTML(pockets[id]);
     const d = codexShownDef(id, defs[id]);
     const owned = (myCardCopies[id]||[]).length > 0;
     let sig = ''; try{ const ra = cardRevealAfter(d); sig = tileEnv + (owned ? 'o' : '-') + (liveCards[id] ? 'e' : '-') + (ra ? (revealAfterMet(ra) ? 'R' : 'r') : '-') + '|' + ui18LateSkillFlags(id, d) + '|' + JSON.stringify(d); }catch(e){ sig = ''; }
@@ -877,8 +883,8 @@ function renderCodexGrid(keepPage){
     gEl.classList.toggle('grid-view', !album); gEl.classList.toggle('al-host', album);
     if(album){
       const sortG = g=> g.ids.slice().sort(codexFlatById ? ((x, y)=> (Number(defs[x].numericId)||1e9) - (Number(defs[y].numericId)||1e9) || x.localeCompare(y)) : cmp);
-      const gIds = {}; ordered.forEach(g=>{ gIds[g.sec.key] = g.ids; });
-      { const al = ordered.map(g=> ({sec:g.sec, ids:sortG(g), all:g.ids})); codexNavIds = al.flatMap(g=> g.ids);   codexDrawAlbum(gEl, al, tileFor, gIds, keepPage === true); }
+      const gIds = {}; shelved.forEach(g=>{ gIds[g.sec.key] = g.ids; });
+      { const al = shelved.map(g=> ({sec:g.sec, ids:sortG(g).concat(g.miss || []), all:g.ids})); codexNavIds = al.flatMap(g=> g.ids).filter(id=> id[0] !== '?');   codexDrawAlbum(gEl, al, tileFor, gIds, keepPage === true, shelves && shelves.slots); }
       return;
     }
     codexTurnFn = null; codexAlbumState = null; }
@@ -1101,8 +1107,8 @@ function albumPageHTML(p, i, side){
     const title = sec.bare ? TX('ui.codex-album-title') : sec.label + (q.cont ? ' ' + TX('ui.codex-cont') : '');
     const rowEnd = Math.ceil(q.ids.length / cols) * cols - q.ids.length;
     const fill = !last ? rowEnd : parts.length === 1 ? per - q.ids.length : rowEnd + Math.max(0, Math.floor(S.L.rows - rowsUsed)) * cols;
-    const sleeves = q.ids.map(id=> `<div class="al-sleeve">${S.tileFor(id)}</div>`).join('') + '<div class="al-slot" aria-hidden="true"></div>'.repeat(Math.max(0, fill));
-    return `<header class="al-head${k ? ' al-head-next' : ''}"><span class="al-sec"${sec.tip ? ' title="' + escapeAttr(sec.tip) + '"' : ''  }>${escapeHtml(title)}</span><span class="al-count">${escapeHtml(TX('ui.codex-section-seen', {n: q.all.length, count: owned}))}</span>${editBtn}${getAll}</header>
+    const sleeves = q.ids.map(id=> id[0] === '?' ? S.tileFor(id)   : `<div class="al-sleeve">${S.tileFor(id)}</div>`).join('') + '<div class="al-slot" aria-hidden="true"></div>'.repeat(Math.max(0, fill));
+    return `<header class="al-head${k ? ' al-head-next' : ''}"><span class="al-sec"${sec.tip ? ' title="' + escapeAttr(sec.tip) + '"' : ''  }>${escapeHtml(title)}</span><span class="al-count">${escapeHtml(sec.total ? TX('ui.vs1-count', {n: q.all.length, count: owned, all: sec.total}) : TX('ui.codex-section-seen', {n: q.all.length, count: owned}))}</span>${sec.total && owned === sec.total && !q.cont ? `<span class="al-seal" data-seal="${escapeAttr(sec.key)}" role="img" title="${escapeAttr(TX('ui.vs1-seal'))}" aria-label="${escapeAttr(TX('ui.vs1-seal'))}">✓</span>` : ''}${editBtn}${getAll}</header>
     <div class="al-grid" style="--al-cols:${cols}; --al-sar:${codexSleeveAR[S.L.key] || .66}">${sleeves}</div>`;
   }).join('');
   return `<section class="al-page pg-${side}" aria-label="${escapeAttr(TX('ui.codex-page-of', {n: i + 1, total: S.pages.length}))}">${body}<footer class="al-foot">${i + 1}</footer></section>`;
@@ -1114,8 +1120,12 @@ function albumDraw(){
   if(!pages.length){ gridEl.innerHTML = `<div class="cx-view-hint">${escapeHtml(TX('ui.codex-no-cards'))}</div>`; codexTurnFn = null; return; }
   const sides = L.pages === 2 ? ['left', 'right'] : ['single'];
   const sections = []; pages.forEach((p, i)=> (p.parts || [p]).forEach(q=>{ if(!q.cont && !q.sec.bare && !sections.some(s=> s.key === q.sec.key)) sections.push({key:q.sec.key, label:q.sec.label, page:i}); }));
-  gridEl.innerHTML = codexPagerNavHTML('album', codexPage, L.pages, pages.length, sections)
-    + `<div class="al-album pg-book al-${sides.length === 2 ? 'two' : 'one'}">${sides.map((sd, k)=> albumPageHTML(pages[codexPage + k], codexPage + k, sd)).join(sides.length === 2 ? '<div class="al-spine" aria-hidden="true"></div>' : '')}${codexEdgeTabsHTML(codexPage, L.pages, pages.length)}</div>`;
+  const ribbons = L.pages === 2 && S.slots;
+  gridEl.innerHTML = vs1ShelfSwitchHTML() + codexPagerNavHTML('album', codexPage, L.pages, pages.length, ribbons ? [] : sections)
+    + `<div class="al-album pg-book al-${sides.length === 2 ? 'two' : 'one'}">${sides.map((sd, k)=> albumPageHTML(pages[codexPage + k], codexPage + k, sd)).join(sides.length === 2 ? '<div class="al-spine" aria-hidden="true"></div>' : '')}${codexEdgeTabsHTML(codexPage, L.pages, pages.length)}${ribbons ? vs1RibbonsHTML(S.slots, sections, pages.slice(codexPage, codexPage + L.pages).flatMap(p=> (p.parts || [p]).map(q=> q.sec.key))) : ''}</div>`;
+  gridEl.querySelectorAll('[data-shelf]').forEach(b=> b.addEventListener('click', ()=>{ codexFilter.shelf = b.dataset.shelf; renderCodexGrid(); }));
+  gridEl.querySelectorAll('[data-ribbon]').forEach(b=> b.addEventListener('click', ()=> albumGo(+b.dataset.ribbon)));
+  vs1SealCue(gridEl);
   const measureAR = ()=>{
   try{ const sl = gridEl.querySelector('.al-sleeve'); if(sl){ const q = sl.getBoundingClientRect(); if(q.width > 20 && q.height > 20){ const ar = Math.round(q.width / q.height * 1000) / 1000; if(Math.abs((codexSleeveAR[L.key] || 0) - ar) > .004){ codexSleeveAR[L.key] = ar; try{ localStorage.setItem('bramblewood_sleeve_ar_v1', JSON.stringify(codexSleeveAR)); }catch(e){} gridEl.querySelectorAll('.al-grid').forEach(g=> g.style.setProperty('--al-sar', String(ar))); } } } }catch(e){}
   };
