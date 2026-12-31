@@ -24,6 +24,7 @@ function __bwLate(urls, fns, objs){
   function read(part, who){
     if(__bwLateIn[part]) return;
     if(leaving){ freeze(); throw new Error('not read while the page is closing: ' + part); } // a half answer must not be saved
+    if(/^appl/.test(part)) ['words', 'style'].forEach(p=>{ if(urls[p]) read(p, who); }); // OPT15: what the late functions say and wear, ahead of them
     window.__bwLateSync.push(part + (who ? ' ' + who : '') + ' ' + String(new Error().stack || '').split('\n').slice(3, 6).map(l=> l.trim()).join(' < '));
     let text = null;
     for(let i = 0; i < 2 && text === null; i++){ try{ const x = new XMLHttpRequest(); x.open('GET', urls[part] + (i ? '?r=' + Date.now() : ''), false); x.send(); if(x.status === 200) text = x.responseText; }catch(e){} }
