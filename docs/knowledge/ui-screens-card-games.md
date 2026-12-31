@@ -58,3 +58,13 @@ Page reading stopped after 11 pages (it asked the owner for a click), and an age
 - No layout source for Monster Train and Inscryption: left off the boards.
 - No source for profile pages, and none for how many things each game shows on a screen; counts on the boards are ours, for our own pages only.
 - Unread: Hearthstone's GDC talks (video, nothing about layout in the articles), https://medium.com/n3twork/choreographed-emotion-6-steps-to-a-great-card-reveal-ux-a6e6bb8487dd, the first to read when page reading is allowed again.
+
+## Deck editors (2027-01-01, package EDITOR2)
+Search result titles and links only for the new searches (no page text read), so they point at problems, not at layouts.
+- Marvel Snap [read earlier, above]: the deck is built inside the collection page; tapping a card in the deck offers Remove.
+- MTG Arena, player requests (titles): let the deck list be minimised on a phone; use the screen space better. https://feedback.wizards.com/forums/918667-mtg-arena-bugs-product-suggestions/suggestions/49303730-allow-mobile-deckbuilding-to-minimize-decklist · https://feedback.wizards.com/forums/918667-mtg-arena-bugs-product-suggestions/suggestions/46598554-ux-improvemenrt-optimize-use-of-screen-space
+- Hearthstone, player complaint (title): the interface is disorganised and bloated. https://us.forums.blizzard.com/en/hearthstone/t/hearthstone-ui-disorganized-and-bloated/103027
+- Further reading, unread: https://gamasutra.com/design/designing-for-deck-building-in-video-games · https://discover.therookies.co/2020/02/24/game-design-ux-best-practices-detailed-breakdown-of-clash-royale/ · https://www.gamepressure.com/legends-of-runeterra/user-interface/zecf3b
+- Not found: a sourced layout for Legends of Runeterra's or Balatro's deck view.
+
+For us: the pool is the work, the deck is the status. The deck shrinks to one strip that stays, the header cards shrink, and no second row of controls stands above the pool.
