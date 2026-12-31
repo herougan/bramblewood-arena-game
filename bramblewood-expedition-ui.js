@@ -376,7 +376,7 @@ function expUnlocked(meta){ const R = BramblewoodRogue, ctx = expeditionCtx(), p
 function expV4Id(id, side, tag){ const base = referenceBaseDefs(); if(matchState || !base[id]) return id; const tmp = {};
   expeditionArmyDeck(Object.assign(expV4Side(side || {}, 1), {army: {[id]: 1}, levels: {[id]: EXP_LEVEL}}), base, tmp);
   const d = Object.values(tmp)[0]; if(!d) return id; const xid = d.id + (tag || '~ex'), o = Object.assign({}, d, {id: xid});
-  if(JSON.stringify(matchDefsOverlay[xid]) !== JSON.stringify(o)){ matchDefsOverlay[xid] = o; matchDefsChanged(); }
+  if(JSON.stringify(matchDefsOverlay[xid]) !== JSON.stringify(o)){ matchDefsOverlay[xid] = o; invalidateCardDefs(true); }
   return xid; }
 function expV4Def(id, run){ const x = expV4Id(id, run); return getCardDefs()[x] || referenceBaseDefs()[id]; } // registered before the defs are read (a first render showed the base card)
 function expV4Tile(id, run, attrs, sel){ const d = expV4Def(id, run); if(!d) return ''; return `<button type="button" class="ex-offer${sel ? ' sel' : ''}" ${attrs} aria-pressed="${!!sel}">${cardTileHTML(d, {inPlay: true})}</button>`; }

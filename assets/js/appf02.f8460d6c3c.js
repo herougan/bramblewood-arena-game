@@ -1462,7 +1462,7 @@ function startConquestMatch(mapId, nodeKey, opts){
   const fightSession = takeFightTicket('conquest', mapId + ':' + nodeKey);
   matchDefsOverlay = {}; const levelledDeck = levelledEnemyDeck(node, node.deck); matchLeaderGrantMap = prepareLeaderGrants(node);
   const myOwnedDeck = refPlay ? refPartsDeck(refPlay.parts, referenceBaseDefs(), matchDefsOverlay) : ownedDeckForMatch(myDeckCounts);
-  if(refPlay) matchDefsChanged();
+  if(refPlay) invalidateCardDefs(true);
   const aiLevel = cpuAiLevelForNode(mapId, node);
   const engine = makeSimEngine(getCardDefs(), nextMatchRng(), {recordEvents:true, battleMode, rules: fightRules(mapId, node), aiLevel});
   const sideOf = id=> id===1?'A':'B';

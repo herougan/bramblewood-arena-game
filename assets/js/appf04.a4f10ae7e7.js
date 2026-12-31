@@ -74,10 +74,10 @@ function currentCardDataHash(){
   return _cardHashMemo.hash;
 }
 function cheat2FightStart(deck){
-  const d = {}, lv = {}, missing = [], hero = typeof HERO_ID !== 'undefined' ? HERO_ID : 'hero';
+  const d = {}, lv = {}, missing = [], hero = typeof HERO_ID !== 'undefined' ? HERO_ID : 'hero', defs = typeof getCardDefs === 'function' ? getCardDefs() : {};
   Object.keys(deck || {}).forEach(id=>{ const n = deck[id] | 0; if(n <= 0) return; d[id] = n; if(id === hero || /[~@]/.test(id)) return;
     try{ if(typeof deckCopyEntries === 'function') lv[id] = deckCopyEntries(id, n).map(e=> e.gem ? [e.L, e.gem] : e.L); }catch(e){}
-    try{ if(typeof ownedCopiesOf === 'function' && typeof getCardDefs === 'function' && getCardDefs()[id] && ownedCopiesOf(id) === 0
+    try{ if(typeof ownedCopiesOf === 'function' && defs[id] && ownedCopiesOf(id) === 0
       && !(typeof isUnlimitedCard === 'function' && isUnlimitedCard(id))) missing.push(id); }catch(e){} });
   cheat2Mem.fight = {at: Date.now(), deck: d, lv, missing};
 }

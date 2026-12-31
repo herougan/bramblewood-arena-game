@@ -223,7 +223,7 @@ function baseCardDefs(){
   const out = buildCardDefs(); _baseDefs = {sig, out, live: new Map(Object.keys(liveCards).map(id=> [id, liveCards[id]]))};
   return out;
 }
-function invalidateCardDefs(){ _cardDefsCache = null; _baseDefs = null; }
+function invalidateCardDefs(fightOnly){ _cardDefsCache = null; if(!fightOnly) _baseDefs = null; }
 function buildStandardDefs(){
   if(_stdDefsCache) return _stdDefsCache;
   const src = Object.assign({}, CARD_DEFS_BASELINE, liveCards); Object.keys(liveDeletes).forEach(id=>{ delete src[id]; });

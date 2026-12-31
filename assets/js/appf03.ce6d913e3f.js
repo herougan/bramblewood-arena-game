@@ -1395,7 +1395,7 @@ function levelledEnemyDeck(node, deck){
     if(b.levelSkills || b.levelBonus || lvl < 1) matchDefsOverlay[did].effects = effectsAtLevel(b, lvl, b.levelSkills ? null : matchDefsOverlay[did].effects);
     out[did] = (out[did]||0) + n;
   });
-  matchDefsChanged();
+  invalidateCardDefs(true);
   return out;
 }
 function expeditionCtx(){ const defs = referenceBaseDefs(), m = expeditionCtx.memo; if(m && m.defs === defs) return m; return (expeditionCtx.memo = {defs, road: BramblewoodRogue.roadFrom(mainConquestMaps(), mapPoolIds), lv10: id=>{ const b = defs[id]; return b ? statsBeyondLevel(b, Math.max(cardBaseLevel(b), EXP_LEVEL)) : null; }}); }
@@ -1681,7 +1681,7 @@ function fxlEntry(){ return fxlEntries().find(x=> x.id === fxLib.sel); }
 function fxlBuildStage(){
   const entry = fxlEntry(); fxLib.sc = fxlPrepare(entry); const sc = fxLib.sc; fxLib.played = false;
   fxlSweep();
-  matchDefsOverlay = fxlDefs(sc, false); matchDefsChanged();
+  matchDefsOverlay = fxlDefs(sc, false); invalidateCardDefs(true);
   const {E, P} = fxlNewEngine(sc, matchDefsOverlay, Math.random), so = id=> id===1?'A':'B', stats = {};
   const rs = sc.rules && Object.keys(sc.rules).length ? {id:'fxlib', name: entry.name, icon: entry.icon, text: entry.field ? entry.field.text() : '', rules: sc.rules} : null;
   storyBeforeFight();
