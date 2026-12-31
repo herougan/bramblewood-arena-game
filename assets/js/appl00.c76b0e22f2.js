@@ -50,13 +50,6 @@ function getDraftableIds(includeHidden){
   const defs = getCardDefs();
   return Object.keys(defs).filter(id=>!defs[id].token && !defs[id].test && !defs[id].hero && defs[id].cardType!=='materia' && !defs[id].derivedFrom && (includeHidden || !isCardHiddenForPlayer(defs[id])) && !hofBlocked(defs[id], defs));
 }
-function hofBlocked(d, defs){
-  if(!isHofVariant(d)) return false;
-  if(d.hallOfFame.draft) return true;
-  if(d.hallOfFame.variant==='antique') return !antiqueCheck(d, defs || getCardDefs()).ok;
-  return false;
-}
-function nowIso(){ return new Date().toISOString(); }
 async function logTxn(entry){
   entry.at = nowIso();
   entry.source = entry.source || 'Codex';
@@ -254,27 +247,6 @@ function settleBlossoms(m){
   if(n > 0){ grantCurrency('blossoms', n); m.conquestBlossomsEarned = (m.conquestBlossomsEarned || 0) + n; }
   return n;
 }
-function saveUnlockedCardIds(skipCloudPush){ try{ localStorage.setItem('bramblewood_arena_unlocked', JSON.stringify(Array.from(myUnlockedCardIds))); }catch(e){} if(!skipCloudPush) cloudPushCardLevels(); }
-function unlockCardForPlayer(id, source, copyOpts){
-  if(!id || !CARD_DEFS_BASELINE[id] && !liveCards[id]) return false;
-  if(isEasterEgg(liveCards[id] || CARD_DEFS_BASELINE[id]) && !EASTER_EGG_GRANT_SOURCES.has(source)) return false;
-  { const pd = liveCards[id] || CARD_DEFS_BASELINE[id]; if(pd && (pd.cost||0) > 0 && !UNATTAINABLE_ADMIN_SOURCES.has(source) && !isTutorialCopySource(source) && !pitchingUnlocked()){
-      const held = loadPitchHeld(); held.push({id, source}); try{ localStorage.setItem(PITCH_HELD_KEY, JSON.stringify(held)); }catch(e){} return false; } }
-  { const ud = liveCards[id] || CARD_DEFS_BASELINE[id]; if(isUnattainable(ud) && !UNATTAINABLE_ADMIN_SOURCES.has(source) && !(source === 'mysteryEgg' && isEasterEgg(ud))) return false; }
-  grantCardCopy(id, copyOpts);
-  if(isTutorialCopySource(source)) tutorialCopyLevel0(id);
-  else factionCopyLevel0(id);
-  if(!isTutorialCopySource(source)){ babyCopyLevel0(id); eggChoiceForNewCopy(id); }
-  noteSighted([id]);
-  noteGainedForSwap(id, source);
-  if(myUnlockedCardIds.has(id)) return false;
-  myUnlockedCardIds.add(id);
-  saveUnlockedCardIds();
-  const d = getCardDefs()[id] || {};
-  logTxn({action:'unlocked', cardId:id, cardName:d.name, icon:d.icon, source: CARD_UNLOCK_SOURCES[source]||source||'Unknown', before:null, after:null});
-  try{ if(canLeadDef(d) && source !== 'admin' && !loadDialogueFlags()['lesson:leaders']){ setDialogueFlag('lesson:leaders', true); pendingLeaderLesson = id; setTimeout(maybeLeaderLesson, 1500); } }catch(e){}
-  return true;
-}
 function lumberDrawNudges(m){
   if(!m || m.over || m.adminTest || m.mode==='sandbox' || !pitchAllowedIn(m) || m.players[1] == null) return;
   const me = m.players[viewerHandPid(m)] || m.players[1], defs = getCardDefs();
@@ -332,7 +304,6 @@ function heroAwardBattle(m){
   myHero.battles = (myHero.battles||0) + 1; if(won) myHero.wins = (myHero.wins||0) + 1;
   heroGainXp((won ? 30 : 10) + (won && played ? 10 : 0), won ? 'victory' : 'experience', 'battle');
 }
-function copySocketGem(id, uid){ const m = myCardSockets[id]; const k = m && uid ? m[uid] : null; return k && gemValid(k) ? k : null; }
 function deckLevelFrom(counts, levelOf, leaders, cap){
   const defs = getCardDefs();
   const one = id=>{ const k = String(id).split('~')[0], d = defs[k]; if(!d) return 0; return ratingWeightOf(d) * ratingLevelFactor(levelOf(k), cap); };
@@ -376,8 +347,6 @@ function fkVfx(ev){
     else if((ev.grant || []).includes('quick')){ floatText(el, ic + ' ' + TX('ui.fk-float-quick'), 'quick'); SoundKit.quick && SoundKit.quick(); } }catch(e){}
   el.classList.add('boon-touched'); setTimeout(()=> el.classList.remove('boon-touched'), 900);
 }
-function resolvedMatchIds(){ try{ const a = JSON.parse(localStorage.getItem(RESOLVED_MATCH_KEY) || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
-function matchAlreadyResolved(uid){ return !!uid && resolvedMatchIds().includes(uid); }
 function matchRewardSettled(m){ return !m || !m.resultDecided || !!m.rewardRecorded; }
 function lockResultButtonsUntilRecorded(m){
   if(matchRewardSettled(m)) return;
@@ -4029,7 +3998,6 @@ function renderVfxForEvent(ev){
   if(ev.type==='play' && ev.leader && !ev.gladiator && ev.side !== (viewerHandPid(matchState)===1 ? 'A' : 'B')){ const at = enemyLeaderLandMs(); noteMatchFx(at + LEADER_THRONE_WAIT_MS); setTimeout(()=> leaderThroneVfx(ev.uid, {enemy:true, defId:ev.defId, landed:true}), at); }
   if(ev.type==='play' && !ev.reserve && ev.uid != null){ const u = ev.uid, dId = ev.defId, lead = !!ev.leader; setTimeout(()=>{ try{ maybeBark(u, 'play', {defId:dId, leader:lead}); }catch(e){} }, lead ? 380 + LEADER_THRONE_FX_MS + 200 : 650); }
 }
-function loadRecentOpponents(){ try{ return JSON.parse(localStorage.getItem(RECENT_OPP_KEY)||'[]') || []; }catch(e){ return []; } }
 function opponentDeckFromMatch(m){
   if(m.mode==='conquest' && m.conquestNode && m.conquestNode.deck) return Object.assign({}, m.conquestNode.deck);
   if((m.mode==='raidOffline' || m.mode==='raidOnline') && m.raidBoss) return Object.assign({}, m.raidBoss.deck || (m.raidBoss.stats||{}).deck || {});
@@ -4048,14 +4016,7 @@ function recordRecentOpponent(entry){
   list.unshift(Object.assign({at: Date.now()}, entry));
   try{ localStorage.setItem(RECENT_OPP_KEY, JSON.stringify(list.slice(0, 40))); }catch(e){}
 }
-function saveItems(o){ try{ localStorage.setItem(ITEMS_KEY, JSON.stringify(o)); }catch(e){} }
 function kitUsesUsed(m){ return m ? (m.itemsUsed|0) : 0; }
-function packCardReached(d, reach){
-  if(reach === Infinity) return true;
-  const s = cardSourceOf(d); if(!basicPackTierOf(d) && (s.kind !== 'pack' || Number(s.tier) === 11)) return true;
-  { const f = cardFirstMapList(d), pt = f ? null : basicPackTierOf(d); if(f ? reach < f.n : pt && reach < (PACK_TIER_FROM_MAP[pt] != null ? PACK_TIER_FROM_MAP[pt] : packMapRange(pt)[0])) return false; }
-  return rarityRevealedForPlayer(d.rarity, reach);
-}
 function packCoverArt(pack, k){
   const ids = packCoverCandidates(pack); if(!ids.length) return '';
   const defs = getCardDefs();

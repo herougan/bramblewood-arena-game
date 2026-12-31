@@ -17,6 +17,12 @@ function e22FortifyParts(v){ const out = {}; if(!v) return out;
     const k = /health|hp/.test(t) ? 'health' : /thorn/.test(t) ? 'thorns' : /regen/.test(t) ? 'regen' : /bolt/.test(t) ? 'bolt' : /shield/.test(t) ? 'shield' : /armou?r/.test(t) ? 'armor' : null;
     if(k && n > 0) out[k] = (out[k]||0) + n; }); return out; }
 function e22ResOf(e){ const r = e && typeof e.deliveryRes === 'string' ? e.deliveryRes.toLowerCase().replace(/s$/, '') : 'lumber'; return E22_RES.includes(r) ? r : 'lumber'; }
+function eng23MigrateDelivery(d){ const e = d && d.effects; if(!e || !(e.stockpile || e.onReadyGold || e.pearl || e.pearlBed) || e.delivery || e.deliveryEvery) return d;
+  const fx = Object.assign({}, e); if(fx.stockpile){ fx.delivery = fx.stockpile === true ? 1 : fx.stockpile; delete fx.stockpile; }
+  if(fx.onReadyGold){ fx.deliveryEvery = fx.onReadyGold === true ? 1 : fx.onReadyGold; delete fx.onReadyGold; }
+  if(fx.pearl){ fx.delivery = fx.pearl === true ? 1 : fx.pearl; fx.deliveryRes = 'pearl'; delete fx.pearl; }
+  else if(fx.pearlBed){ fx.deliveryEvery = fx.pearlBed === true ? 1 : fx.pearlBed; fx.deliveryRes = 'pearl'; delete fx.pearlBed; }
+  return Object.assign({}, d, {effects: fx}); }
 function proLateSideLevel(mapId){
   const m = CONQUEST_MAPS.find(x=> x.id === mapId); if(!m || !m.sub) return null; const own = mapNumberOf(mapId), open = mapUnlockNumberOf(mapId); if(!(open > own)) return null;
   const main = mainConquestMaps().find(x=> mapNumberOf(x.id) === open); if(!main) return null; const fights = roadCurveFights(main); if(!fights.length) return null;
@@ -78,6 +84,10 @@ async function checkGameVersion(force){
   return 'ok';
 }
 function bwSwOn(){ try{ if(bwSwStop || !navigator.serviceWorker || location.protocol !== 'https:' || window.top !== window || (navigator.connection || {}).saveData) return; if(/[?&]nosw\b/.test(location.search)) return bwSwOff(); navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(()=>{}); }catch(e){} }
+function loadStandardDeck(){
+  try{ const raw = localStorage.getItem(STANDARD_DECK_KEY); if(raw) return JSON.parse(raw)||{}; }catch(e){}
+  const out = {}; Object.keys(myDeckCounts||{}).forEach(id=>{ if(id!==HERO_ID) out[id] = myDeckCounts[id]; }); return out;
+}
 function getCardDefs0(){
   if(standardMatchActive) return buildStandardDefs();
   const sig = _cardDefsSignature();
@@ -127,6 +137,20 @@ function mapUnlockNumberOf(mapId, seen){
   return Math.max(n || 0, an || 0);
 }
 function mainConquestMaps(){ return (typeof CONQUEST_MAPS!=='undefined' ? CONQUEST_MAPS : []).filter(m=> !m.sub); }
+function onCardsChanged(){
+  invalidateCardDefs();
+  if(currentTab==='codex') renderCodex();
+  if(currentTab==='deck' && deckSubTab==='sim') { renderSimPools(); }
+  if(currentTab==='play') { renderHand(); renderBoard(); }
+}
+function dropStaleArtPath(id, d){
+  if(!d || typeof d.art !== 'string') return d;
+  const m = /^assets\/cards\/([^/?.]+)\.(png|webp|jpe?g)(\?|$)/.exec(d.art);
+  if(!m || m[1] !== id) return d;
+  const base = CARD_DEFS_BASELINE[id]; if(!base || !base.art) return d;
+  return Object.assign({}, d, {art: base.art});
+}
+function net1OvrSlim(r){ return r.deleted ? r : {id: r.id, data: r.data, deleted: r.deleted, deleted_snapshot: null, updated_at: r.updated_at}; }
 function net1OvrCacheWrite(rows, at, merge){
   try{
     let cache = merge ? JSON.parse(localStorage.getItem(NET1_OVR_CACHE_KEY) || 'null') : {build: NET1_OVR_FMT, at, rows: {}};
@@ -134,6 +158,16 @@ function net1OvrCacheWrite(rows, at, merge){
     rows.forEach(r=>{ if(r && typeof r.id === 'string') cache.rows[r.id] = net1OvrSlim(r); });
     localStorage.setItem(NET1_OVR_CACHE_KEY, JSON.stringify(cache));
   }catch(e){ try{ localStorage.removeItem(NET1_OVR_CACHE_KEY); }catch(e2){} }
+}
+function applyOverrideRow(r){
+  if(!r || typeof r.id !== 'string') return null;
+  ovrOnPage[r.id] = r.updated_at;
+  if(r.id.startsWith('__cfg:')){ applyCloudCfgRow(r); return 'cfg'; }
+  if(CARD_ID_RENAMED[r.id]) return null;
+  cloudOverrideIds.add(r.id);
+  if(r.deleted){ liveDeletes[r.id] = true; liveTombstones[r.id] = {id:r.id, __deleted:true, deletedSnapshot:r.deleted_snapshot, deletedAt:r.updated_at}; delete liveCards[r.id]; }
+  else { const d = r.data && cloudCardData(r); if(d) liveCards[r.id] = d; else delete liveCards[r.id]; delete liveDeletes[r.id]; delete liveTombstones[r.id]; }
+  return 'card';
 }
 function menuMusicVolume(){ return musicLevel(CALM_MUSIC_KEY, 0.6); }
 function ambienceKindForMatch(m){
@@ -467,6 +501,7 @@ function loadMatchStats(){
   }catch(e){}
   return {played:0, wins:0, losses:0, draws:0, curStreak:0, curStreakType:null, bestWinStreak:0};
 }
+function ui12WhenCloudSettles(fn){ if(!ui12CloudLoading()){ fn(); return; } const t0 = Date.now(); const iv = setInterval(()=>{ if(!ui12CloudLoading() || Date.now() - t0 > 30000){ clearInterval(iv); try{ fn(); }catch(e){ console.error(e); } } }, 150); }
 function isHostedOnline(){ try{ return /^https?:$/.test(location.protocol); }catch(e){ return false; } }
 function setCloudPill(ok, label){ refreshAccountUI(); }
 async function applySessionIdentityInner(user){
@@ -510,7 +545,46 @@ async function applySessionIdentityInner(user){
   if(cloudSyncSettled() && isSignedIn() && fix3SignupPending(uid)){ fix3SetSignupPending(null); try{ livePushProgress(true); }catch(e){} }
   try{ if(cloudSyncSettled() && isSignedIn() && !hasChosenName()) setTimeout(()=>{ if(!hasChosenName()) openNamePrompt(); }, 600); }catch(e){}
 }
+function showNameLenMsg(input, msgEl, onSubmit){
+  if(!input || !msgEl) return;
+  const v = String(input.value || '').trim(), ok = nameLongEnough(v);
+  if(ok || (!onSubmit && msgEl.hidden)){ msgEl.hidden = true; input.removeAttribute('aria-invalid'); input.classList.remove('name-too-short'); return; }
+  msgEl.textContent = v ? `Names need at least ${NAME_MIN_LEN} characters (${Array.from(v).length} so far).` : `Pick a name of at least ${NAME_MIN_LEN} characters.`;
+  msgEl.hidden = false; input.setAttribute('aria-invalid', 'true'); input.classList.add('name-too-short');
+  if(onSubmit && !(input._bwShookAt && Date.now() - input._bwShookAt < 200)){ input._bwShookAt = Date.now(); input.classList.remove('name-shake'); void input.offsetWidth; input.classList.add('name-shake'); try{ SoundKit.deny && SoundKit.deny(); }catch(e){} }
+}
 function cloudTestOffline(){ try{ return !!navigator.webdriver && !window.__bwAllowCloud; }catch(e){ return false; } }
+function resetCloudIdentity(){
+  cloudUserId = null; cloudIsAnonymous = true; cloudUserEmail = null; cloudUserLabel = null; cloudUserAvatar = null;
+  cloudSessionUser = null;
+  if(typeof socialTeardown==='function') socialTeardown();
+  cloudCardAdmin = false; try{ syncAdminModeToAccount(); }catch(e){}
+  try{ cloudPremium = false; }catch(e){}
+  if(typeof matchHistoryList!=='undefined') matchHistoryList = null;
+  setCloudPill(true, 'Playing as guest — progress saved on this device');
+}
+async function signOutAndSwitch(){
+  const real = isSignedIn();
+  await cloudSignOut();
+  if(real){ try{ Object.keys(localStorage).filter(k=> /^(bramblewood|bw_)/.test(k) && !DEVICE_SETTING_KEYS.test(k) && k !== FIGHT_PAY_KEY).forEach(k=> localStorage.removeItem(k)); sessionStorage.clear(); }catch(e){} }
+  location.reload();
+}
+async function walletSettle(cur, uid, load){
+  if(!walletMine(cur, uid, load) && walletRec(uid)){ const { data, error } = await walletAsk(uid); if(error || !data || uid !== cloudUserId) return null; cur = data; }
+  if(walletMine(cur, uid, load)){ walletKnow(cur, uid); return true; }
+  walletTake(cur, uid); return false;
+}
+function walletTake(cur, uid){
+  myCurrencies = {gold:Number(cur.gold)||0, gems:Number(cur.gems)||0, dust:Number(cur.dust)||0, metal:Number(cur.metal)||0,
+    raidPoints: cur.raid_points!=null ? Number(cur.raid_points) : 3, raidPointsUpdatedAt: cur.raid_points_updated_at || null,
+    kroon: Number((myCurrencies && myCurrencies.kroon) || 0), laurels: Number((myCurrencies && myCurrencies.laurels) || 0),
+    kibble: Number((myCurrencies && myCurrencies.kibble) || 0), food: Number((myCurrencies && myCurrencies.food) || 0), beer: Number((myCurrencies && myCurrencies.beer) || 0),
+    raidShards: cur.raid_shards && typeof cur.raid_shards === 'object' && (Object.keys(cur.raid_shards).length || walletRec(uid)) ? raidShardsClean(cur.raid_shards) : raidShardsClean(myCurrencies && myCurrencies.raidShards),
+    blossoms: cur.blossoms != null ? Math.max(0, Number(cur.blossoms)||0) : Math.max(0, Number((myCurrencies && myCurrencies.blossoms) || 0))};
+  walletSeenAt = Date.now(); walletPut({uid, at: cur.updated_at, b: walletRow(cur), s: [], t: null}); saveCurrencies(true);
+}
+function walletGranted(kind, n){ const v = walletAny(); if(v && kind in WALLET_CAP){ v.g = v.g || {}; v.g[kind] = (Number(v.g[kind]) || 0) + n; walletPut(v); } }
+function cloudShardsRefused(error){ return !!error && error.code !== 'PGRST204' && error.code !== '42703' && /raid_shards/i.test(error.message || '') && !/could not find|column/i.test(error.message || ''); }
 function cloudPushCurrencies(){
   if(!sbClient || !isSignedIn() || !cloudSyncSettled()) return;
   if(cloudCurPushQueued) return cloudCurPushQueued;
@@ -543,6 +617,18 @@ function net1Serial(key, job){
   s.flight = tail;
   return p;
 }
+async function cloudCardRows(uid, cols){
+  const rows = [];
+  for(;;){
+    let q = sbClient.from('player_card_unlocks').select(cols, {count: 'exact'}).eq('profile_id', uid); if(rows.length) q = q.gt('card_id', rows[rows.length - 1].card_id);
+    const { data, error, count } = await q.order('card_id');
+    if(error || !Array.isArray(data)) return {data: null, error: error || {message: 'no card rows'}};
+    rows.push(...data);
+    if(data.length >= (Number.isFinite(count) ? count : data.length < 1000 ? 0 : Infinity)) return {data: rows, error: null};
+    if(!data.length) return {data: null, error: {message: 'card rows cut short'}};
+  }
+}
+function deckSyncTomb(id, now){ if(!id) return; const t = deckSyncRead(deckSyncKey(DECK_SYNC_TOMBS_KEY)); t[id] = now || Date.now(); deckSyncWrite(deckSyncKey(DECK_SYNC_TOMBS_KEY), t); }
 function deckSyncFlush(){
   if(deckSyncTimer){ clearTimeout(deckSyncTimer); deckSyncTimer = null; }
   if(!sbClient || !isSignedIn()){ setDeckSyncState('idle'); return Promise.resolve(); }
@@ -596,6 +682,18 @@ function deckSyncFlush(){
   });
   return deckSyncInFlight;
 }
+async function fix3AfterSignIn(stay){
+  if(cloudIdentityJob){ try{ await cloudIdentityJob; }catch(e){} }
+  if(!isSignedIn() || !cloudSyncSettled() || fix3AfterSignInBusy) return; fix3AfterSignInBusy = true;
+  try{ await Promise.all([cloudPushCurrencies(), cloudPushCardLevels(), cloudPushDecks(true)]); }catch(e){}
+  try{ livePushProgress(true); }catch(e){}
+  fix3AfterSignInBusy = false;
+  let sp = null; try{ sp = JSON.parse(sessionStorage.getItem(FIX3_AUTH_RETURN_KEY) || 'null'); sessionStorage.removeItem(FIX3_AUTH_RETURN_KEY); }catch(e){}
+  if(!sp && !stay && typeof currentTab !== 'undefined' && currentTab === 'profile' && fix3AuthReturn) sp = fix3AuthReturn;
+  fix3AuthReturn = null;
+  if(stay || !sp || !sp.tab || (typeof matchState !== 'undefined' && matchState && !matchState.over)) return;
+  try{ if(sp.tab === 'play'){ if(sp.sub) playSubTab = sp.sub; if(sp.map && CONQUEST_MAPS.some(m=> m.id === sp.map)) conquestSelectedMap = sp.map; } switchTab(sp.tab); }catch(e){}
+}
 function energyMax(){ return ENERGY_MAX_BASE + STAMINA_ORDER.reduce((s, w)=> s + STAMINA_PLACES[w].each * placeStamina(w), 0); }
 function ui17InfEnergyStored(){ try{ return localStorage.getItem(UI17_INF_ENERGY_KEY) === '1'; }catch(e){ return false; } }
 function storeRaidTicketBox(b){
@@ -615,6 +713,8 @@ function saveCardLevels(skipCloudPush){ try{ localStorage.setItem('bramblewood_a
 function hatchlingIds(){ if(!window.__bwHatch){ try{ window.__bwHatch = new Set(JSON.parse(localStorage.getItem('bramblewood_hatchlings_v1') || '[]')); }catch(e){ window.__bwHatch = new Set(); } } return window.__bwHatch; }
 function copiesOtherTab(){ try{ return localStorage.getItem('bramblewood_arena_card_copies') !== copiesSavedText; }catch(e){ return false; } }
 function isBaseSourceCard(id){ const d = copyBaseDef(id); try{ return !!d && cardSourceOf(d).kind === 'base'; }catch(e){ return false; } }
+function copyPaidLevels(id, c){ return Math.max(0, copyLevel(id, c) - copyBaseLevelOf(id)); }
+function bestCopyIdx(id){ const o = copyOrder(id); return o.length ? o[0] : -1; }
 function topCopyLevel(id){ const a = myCardCopies[id] || []; let t = -1; a.forEach(c=>{ const L = copyLevel(id, c); if(L > t) t = L; }); return t; }
 function grandfatherBaseCopies(){
   try{ if(localStorage.getItem(PG_BASE_COPIES_KEY)) return; }catch(e){ return; }
@@ -624,8 +724,28 @@ function grandfatherBaseCopies(){
     localStorage.setItem(PG_BASE_COPIES_KEY, '1'); }catch(e){}
 }
 function syncTestRules(){ try{ const o = {}; TEST_RULE_DEFS.forEach(r=>{ o[r.key] = testRuleOn(r.key); }); globalThis.BramblewoodTestRules = o; }catch(e){} }
+function castleCreditMigrate(){
+  const cr = loadJSONKey(CASTLE_CREDIT_KEY); let ch = false;
+  Object.keys(cr).forEach(id=>{ const c = cr[id]; if(!c || c.v === 2) return; ch = true;
+    cr[id] = {v: 2, blossoms: Math.round((c.dust|0) * BRAMBLE_COST.blossomsPerDust), dust: Math.round((c.dust|0) * BRAMBLE_COST.normalShare), gold: Math.round((c.gold|0) * BRAMBLE_COST.normalShare)}; });
+  if(ch) try{ localStorage.setItem(CASTLE_CREDIT_KEY, JSON.stringify(cr)); }catch(e){}
+  return cr;
+}
+function saveMyDeck(){ if(deckDraftActive()) return markDeckDirty(); try{ localStorage.setItem('bramblewood_arena_deck', JSON.stringify(myDeckCounts)); }catch(e){} try{ saveDeckLooks(); }catch(e){}   if(typeof syncActiveDeckFromGlobals==='function') syncActiveDeckFromGlobals(); }
 function deckLeaderIdOf(d){ let ld = null; try{ ld = d && d.leaderId && getCardDefs()[d.leaderId]; }catch(e){} return ld && !(!ld.cardType || ld.cardType === 'unit') ? DECK_DEFAULT_LEADER_ID : ((d && d.leaderId) || DECK_DEFAULT_LEADER_ID); }
 function loadHero(){ try{ const h = JSON.parse(localStorage.getItem(HERO_KEY)||'null'); if(h && HERO_PEOPLES[h.people]) return heroXpMigrate(Object.assign({xp:0, alloc:{atk:0,hp:0,speed:0}, picks:{}, materia:{}, battles:0, wins:0}, h)); }catch(e){} return null; }
+function heroXpToNext(L){ return Math.round(10 + 1.5*L + 0.04*L*L); }
+function heroXpSections(L){ const need = heroXpToNext(L), a = Math.round(need / 3); return {need, battle: a, materia: a, either: need - 2 * a}; }
+function heroSkillValue(L){ return 1 + Math.floor(L/25); }
+function heroRarityForLevel(L){ let r = 'common'; HERO_RARITY_STEPS.forEach(([at, k])=>{ if(L >= at) r = k; }); return r; }
+function materiaStore(){
+  if(!myMateria){ myMateria = {}; try{ if(typeof myHero!=='undefined' && myHero && myHero.materia) Object.assign(myMateria, myHero.materia); }catch(e){} saveMateria(); }
+  return myMateria;
+}
+function socketGemOfCopy(id, c){ return c && c.uid ? copySocketGem(id, c.uid) : null; }
+function clearMyProfile(){ try{ localStorage.removeItem('bramblewood_arena_profile'); }catch(e){} myProfile = null; }
+function loadGauntletStreak(){ try{ return Number(localStorage.getItem(GAUNTLET_STREAK_KEY))||0; }catch(e){ return 0; } }
+function loadGauntletBest(){ try{ return Number(localStorage.getItem(GAUNTLET_BEST_KEY))||0; }catch(e){ return 0; } }
 async function pollLiveQueue(){
   if(!liveQueueing) return;
   if(!liveQueueDeckOk()){ cancelLiveRankedQueue(); return; }
@@ -650,6 +770,10 @@ function liveRefuse(cfg, errs){
   showToast(TX('toast.rankdeck1-refused'), 'error'); renderArenaSubTabIfOpen();
 }
 function liveReportCancel(){ if(liveReportTimer){ clearTimeout(liveReportTimer); liveReportTimer = null; } }
+function loadAsyncGhosts(){ try{ return JSON.parse(localStorage.getItem(ASYNC_GHOSTS_KEY)||'[]') || []; }catch(e){ return []; } }
+function liveTableMissing(error){ return !!error && (/does not exist|schema cache|relation/i.test(error.message||'') || error.code==='42P01' || error.code==='PGRST205'); }
+function sf1Saves(d){ try{ const o = JSON.parse((d && d[SF1_SAVES]) || '{}'); return o && typeof o === 'object' ? o : {}; }catch(e){ return {}; } }
+function sf1Last(last, row){ const at = sf1Saves(row)[sf1Device()]; return (sf1Open(last).find(q=> Date.parse(q.at) === at)) || last; }
 async function livePullProgress(){
   if(!sbClient || !cloudUserId) return false;
   if(LiveData.available===false) return true;
@@ -827,6 +951,11 @@ function refreshLevelBadge(){ const el = document.getElementById('playerLevelBad
   try{ res3CheckLevelTrack(); }catch(e){} }
 function saveQuestState(q){ try{ localStorage.setItem(QUESTS_KEY, JSON.stringify(q)); }catch(e){} }
 function dailyNoticeProgress(q, x){ return Math.max(0, Math.min(x.goal, ((q.daily||{})[x.counter]||0) - (x.base||0))); }
+function loadAbRun(){ try{ return JSON.parse(localStorage.getItem(AB_RUN_KEY)||'null'); }catch(e){ return null; } }
+function loadPvpDecks(){ try{ return JSON.parse(localStorage.getItem(PVP_DECKS_KEY)||'[]') || []; }catch(e){ return []; } }
+function loadAsyncMatchState(){
+  try{ const raw = localStorage.getItem(ASYNC_MATCH_KEY); return raw ? JSON.parse(raw) : null; }catch(e){ return null; }
+}
 function resumeAbandonedMatchNow(){
   const snap = loadResumeSnapshot(); if(!snap) return false;
   if(snap.mode === 'coop') return gdResumeRun(snap);
@@ -963,6 +1092,12 @@ function cardRewardRankFor(mapId, node, cardId){
   return RANK_ORDER[Math.min(i, RANK_ORDER.indexOf(CARD_RANK_CAP))];
 }
 function dockKicker(map, node){ const stops = map.nodes.filter(n=> n.kind !== 'tutorial' && !(n.chance > 0) && !n.secret && !n.ambush), i = stops.indexOf(node); return i < 0 ? '' : TX('ui.uiux1d2-fightn', {n: i + 1, m: stops.length}); }
+function wireRaidHub(body){
+  (body || document).querySelectorAll('[data-raid-open]').forEach(b=> b.addEventListener('click', ()=>{ selectedRaidId = b.dataset.raidOpen; raidView = 'raid'; renderRaidSubTab(document.getElementById('playSubBody')); try{ window.scrollTo({top: 0}); }catch(e){} }));
+  (body || document).querySelectorAll('.raid-hub [data-raid-claim]').forEach(b=> b.addEventListener('click', ()=>{
+    const def = liveRaidDefs().find(d=> d.id === b.dataset.raidId) || activeRaidDef(); if(!def) return;
+    claimRaidReward(def, raidClaimsFor(def)[+b.dataset.raidClaim]); renderRaidSubTab(document.getElementById('playSubBody')); }));
+}
 function healTutorial2Flag(){
   try{ if(loadTutorial2Done() && loadTutorialDone()) return false;
     const done = (loadConquestProgress().completed || []).map(String);
@@ -1123,6 +1258,18 @@ async function fxlPlay(){
       const p = fxLib.pending; fxLib.pending = null; if(p) p(); }
   }
 }
+function raidAttemptRowHTML(a){
+  const who = a.profile_id ? 'a player' : 'a placeholder deck';
+  const resultCls = a.result==='win' ? 'raid-attempt-win' : 'raid-attempt-loss';
+  const when = a.fought_at ? new Date(a.fought_at).toLocaleString() : '';
+  const boss = (cloudRaidBosses||[]).find(b=>b.id===a.boss_id);
+  return `<div class="raid-attempt-row ${resultCls}">
+    <span class="raid-attempt-result">${a.result==='win'?'🏆':'💀'}</span>
+    <span class="raid-attempt-desc">${who} fought <b>${boss?escapeHtml(boss.name):escapeHtml(a.boss_id)}</b> — ${a.result==='win'?'won':'lost'}${a.rounds?` in ${a.rounds} rounds`:''}</span>
+    <span class="raid-attempt-when">${when}</span>
+  </div>`;
+}
+function saveDeckLooks(){ try{ localStorage.setItem(DECK_LOOKS_KEY, JSON.stringify(deckLooksAll())); }catch(e){} }
 function cardLookOf(m, uid, defId){
   if(!m || uid == null || !defId || !lookModeOk(m)) return '';
   m.cardLooks = m.cardLooks || {}; const k = String(uid), had = m.cardLooks[k];
@@ -1624,6 +1771,15 @@ function vis3RampartStep(ev, hitAt, dies){
   if(!dies) setTimeout(()=>{ gsap.to(u, {left:'0px', top:'0px', duration:.34, ease:'sine.inOut', onComplete:()=>{ u.style.left = ''; u.style.top = ''; if(pos0 === 'static') u.style.position = ''; u.style.zIndex = ''; u.classList.remove('vis3-blocking'); }}); }, hitAt + 540);
 }
 function fx1206Install(S){ if(S && S.prim && !S.__fx1206){ S.__fx1206 = true; Object.keys(FX1206_CUES).forEach(k=>{ if(typeof S[k] !== 'function') S[k] = (...a)=>{ try{ FX1206_CUES[k](S.prim, ...a); }catch(e){} }; }); } return S; }
+function wireMatchLogPanel(root){
+  const box = (root || document).querySelector('#matchLogPanel'); if(!box) return;
+  box.querySelectorAll('[data-ml-tab]').forEach(b=> b.addEventListener('click', ()=>{
+    matchLogTab = b.dataset.mlTab;
+    box.querySelectorAll('[data-ml-tab]').forEach(t=>{ const on = t.dataset.mlTab === matchLogTab; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', String(on)); });
+    box.querySelectorAll('[data-ml-list]').forEach(l=>{ l.hidden = l.dataset.mlList !== matchLogTab; });
+  }));
+  box.querySelectorAll('[data-ro-view]').forEach(b=> b.addEventListener('click', ()=> openRecentOpponentDeck(+b.dataset.roView)));
+}
 function forgeReady(id){ const L = getCardLevel(id); if(PROMOTION_PAGE_LIVE && promotionTargets(id).length && L >= Math.max(1, Number((getCardDefs()[id]||{}).promoteAt)||3) && myCurrencies.gold >= PROMOTE_COST.gold && myCurrencies.dust >= PROMOTE_COST.dust) return true; if(L < 10 && L >= playerLevelCap(id)) return false;   return L < 10 ? canAffordLevelUp(L, id) : (limitBreakState(id).ok || (nextPrestigeTier(id) ? canAffordPrestige(id) : false)); }
 function syncCommunityTabs(tab){
   if(tab !== 'friends') try{ npcSuggestRevealed = false; }catch(e){}
@@ -1647,6 +1803,13 @@ function homeNextFight(){
         return {map, node: vis[at].n, stops: all.slice(from, from + 4).map(n=> vis.some(x=> x.n === n) ? n : {hidden: true}), done: at}; } }
   }catch(e){}
   return null;
+}
+function loadItems(){
+  let o = null; try{ o = JSON.parse(localStorage.getItem(ITEMS_KEY)||'null'); }catch(e){}
+  if(!o || typeof o !== 'object') o = {counts:{}, day:null};
+  o.counts = o.counts || {};
+  if(featureUnlockedSafe('fieldkit') && o.day == null){ Object.entries(ITEM_REFILL).forEach(([id, n])=>{ o.counts[id] = Math.min(ITEM_CAP, (o.counts[id]||0) + 2*n); }); o.day = 'starter'; saveItems(o); }
+  return o;
 }
 function itemsHudHTML(m){
   if(!itemsUsableIn(m)) return '';
@@ -1690,6 +1853,47 @@ function renderWildpaths(){
   root.querySelectorAll('[data-wp]').forEach(g=> g.addEventListener('pointerdown', e=>{ if(e.pointerType === 'touch') renderWildpaths.tapTip = true; }));
   if(!renderWildpaths.tipWired){ renderWildpaths.tipWired = true; addEventListener('scroll', ()=>{ const t = document.getElementById('wpTip'); if(t) t.hidden = true; }, {passive:true, capture:true}); }
 }
+function renderDeckSectionInner(){
+  const root = document.getElementById('view-deck'); pageBackOverride = null;
+  setTimeout(()=> addTentPoles(root), 0);
+  if(!deckEditingId && !deckShowList && deckSubTab==='list' && myDecks.some(d=> d.id===activeDeckId)) deckEditingId = activeDeckId;
+  if(deckEditingId){
+    if(activeDeckId!==deckEditingId){ endDeckDraft(); switchActiveDeck(deckEditingId); }
+    deckDraftOn = true;
+    document.getElementById('deckSaveBar')?.remove();
+    root.innerHTML = `<div class="play-subtabs-row deck-switch-row">
+        <div class="deck-switcher" role="tablist" aria-label="Your decks">
+          ${myDecks.map(d=> `<button type="button" class="deck-chip ${d.id===deckEditingId?'on':''}" data-switchdeck="${d.id}" role="tab" aria-selected="${d.id===deckEditingId}"${d.id===deckEditingId?' title="Click to rename"':''}>${d.id===mainDeckId?'<span class="dc-star" title="Main deck: the one you play with">★</span>':''}${escapeHtml(d.name)}${deckIsLegal(d)?'':'<span class="dc-warn" title="Not ready to play: needs exactly '+DECK_SIZE+' cards">!</span>'}</button>`).join('')}
+          <button type="button" class="deck-chip deck-chip-new" id="deckNewChip" title="New deck" aria-label="New deck">➕</button>
+        </div>
+        <div class="play-subtabs-actions">
+          ${deckEditingId===mainDeckId ? `<span class="deck-main-tag ne-main-tag" title="${escapeAttr(TX('ui.ui4-main-deck-sub'))}"><b>★ ${escapeHtml(TX('ui.ui4-main-deck'))}</b><small>${escapeHtml(TX('ui.ui4-main-deck-sub'))}</small></span>`   : '<button type="button" class="btn small" id="deckMakeMainBtn" title="Play with this deck">★ Make main deck</button>'}
+          <button type="button" class="btn small ghost" id="deckListBtn" title="${escapeAttr(TX('ui.deck2-my-decks'))}" aria-label="${escapeAttr(TX('ui.deck2-my-decks'))}">☰</button>
+          ${(()=>{ const only = myDecks.length <= 1, tip = TX(only ? 'ui.ui51-deck-delete-only' : 'ui.ui51-deck-delete-tip'); return `<button type="button" class="btn small ghost dm-delete" id="deckDeleteBtn" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}"${only ? ' aria-disabled="true"' : ''}>🗑</button>`; })()  }
+        </div>
+      </div>
+      <div id="deckBuilderBody"></div>`;
+    root.querySelectorAll('[data-switchdeck]').forEach(b=> b.addEventListener('click', ()=>{ if(b.dataset.switchdeck === deckEditingId){ startDeckRename(b, b.dataset.switchdeck); return; } deckLeaveGuard(()=>{ endDeckDraft(); deckEditingId = b.dataset.switchdeck; renderDeckSection(); }); }));
+    document.getElementById('deckNewChip').addEventListener('click', e=>{ if(deckSlotDenied(e.currentTarget)) return;   deckLeaveGuard(()=>{ endDeckDraft(); const d = createNewDeck(); deckEditingId = d.id; renderDeckSection(); }); });
+    const mm = document.getElementById('deckMakeMainBtn');
+    if(mm) mm.addEventListener('click', ()=>{ if(deckDirty) commitDeckDraft(); setMainDeck(deckEditingId); SoundKit.codeImport && SoundKit.codeImport(); renderDeckSection(); });
+    armDeckDelete(document.getElementById('deckDeleteBtn'), deckEditingId, ()=>{ deckEditingId = null; deckShowList = true; renderDeckSection(); }, ()=>{ discardDeckDraft(); endDeckDraft(); });
+    pageBackOverride = ()=> deckLeaveGuard(()=>{ endDeckDraft(); deckEditingId = null; deckShowList = true; deckHeroView = false; renderDeckSection(); });
+    document.getElementById('deckListBtn').addEventListener('click', pageBackOverride);
+    renderPlayerSubTab(document.getElementById('deckBuilderBody'));
+    { const sv = document.getElementById('deckSaveBtn'), dc = document.getElementById('deckDiscardBtn');
+      if(sv) sv.addEventListener('click', ()=>{ commitDeckDraft(); showToast(TX('toast.deck-saved'), 'ok'); renderDeckSection(); });
+      if(dc) dc.addEventListener('click', ()=>{ discardDeckDraft(); renderDeckSection(); }); }
+    return;
+  }
+  endDeckDraft();
+  root.innerHTML = '<div id="deckSubBody"></div>';
+  const body = document.getElementById('deckSubBody');
+  if(deckSubTab==='sim' && !adminEntryVisible()) deckSubTab = 'list';
+  if(deckSubTab==='sim'){ body.innerHTML = '<div id="view-sim"></div>'; renderSim(); return; }
+  renderDeckListTab(body);
+}
+function bwAsk(text, okLabel){ const t = String(text), i = t.search(/[?.!]\s/); return bwConfirm({title: i < 0 ? t : t.slice(0, i + 1), body: i < 0 ? '' : t.slice(i + 2), okLabel, centre: true}); }
 function bwSheetClose(){ if(bwSheetCur) bwSheetCur(); }
 function getShopPacks(){
   const withNew = list=> list.concat(SHOP_PACKS_DEFAULT.filter(d=> !list.some(p=> p && p.id === d.id))).map(normalizePack);
@@ -1728,22 +1932,157 @@ function handCentre(again){
 function nav2Sync(){ requestAnimationFrame(()=>{ document.querySelectorAll(NAV2_SUBNAVS).forEach(syncSubtabsFade);
   const t = document.getElementById('pbTitle'), v = document.getElementById('view-' + currentTab); nav3Sync(); if(!t) return;
   t.textContent = nav4Title(currentTab); }); }
+function renderShop(){
+  try{ (window.requestIdleCallback || setTimeout)(()=>{ ensureGroup('pack').catch(()=>{}); }); }catch(e){}
+  const root = document.getElementById('view-shop'); if(currentTab === 'shop') try{ refreshPageBar('shop'); }catch(e){}
+  try{ ensureMarketStreet(); }catch(e){}
+  const signedInShop = isSignedIn();
+  const prem = shopMode === 'premium';
+  const merchants = merchantsUnlocked();
+  root.innerHTML = `${cartDoodadsHTML()}<div class="panel"><h2 class="sr-only">${merchants.length >= 2 ? '🏮' : '🛒'} ${shopsTitle()}</h2>${nav1ShopTabsHTML()  }
+      <details class="uxd-info"><summary aria-label="${escapeAttr(TX('ui.uxd-more'))}"><span>${escapeHtml(TX('ui.uxd-shop-short'))}</span><i aria-hidden="true">ⓘ</i></summary><p class="panel-sub">${merchants.length >= 2 ? `${merchants.map(sp=> sp.icon + ' ' + escapeHtml(sp.name)).join(' and ')} share a counter. ` : ''}${escapeHtml(TX('ui.rw5-shop-sub'))}</p></details><!-- 2026-12-07 (UXD): one short line, the long explainer behind an info toggle --> <!-- 2026-10-23 (package RW5): each pack its own pool; was "Packs of cards from Pack 1 (N cards)" -->
+      ${signedInShop ? '' : `<div class="shop-guest-cta"><span>🔒 ${Number(myCurrencies && myCurrencies.gold) > 0 ? escapeHtml(TX('ui.econ4-guest-leaves', {n: Math.floor(Number(myCurrencies.gold)).toLocaleString()})) : "Sign in to open packs — it's free."}</span><button type="button" class="btn" id="shopSignInBtn">Sign in</button></div>`}
+      <div class="forge-currency-row" id="shopCurrencyRow">${shopCurrencyRowInnerHTML()}</div>${typeof ui29ShopBarHTML === 'function' ? ui29ShopBarHTML() : ''  }
+    </div>
+    <div class="shop-pack-grid" id="shopPackGrid"></div>
+    ${prem ? '' : wanderingMerchantShopHTML()  }
+    <div class="panel shop-reveal-panel" id="shopRevealPanel" hidden>
+      <div class="forge-preview-wrap" id="shopRevealMount"></div>
+      <p id="shopRevealText"></p>
+    </div>
+    <!-- Flea Market: originally shipped 2026-09-25 as a deliberately disabled "Coming Soon"
+         stub button (per that day's request). Reverted 2026-09-29 — the live game should never
+         tell a player a feature isn't live yet, so a real-but-inert stub is no longer the right
+         call. Trading still isn't implemented, so the panel is hidden entirely until it is,
+         rather than shown as a greyed-out promise. See receiveLockedCard()'s own comment for the
+         "arrives locked" data model this would eventually feed into. -->
+    `;
+  root.classList.toggle('is-premium-shop', prem);
+  root.querySelectorAll('[data-nav1shop]').forEach(b=> b.onclick = ()=>{ if(shopMode === b.dataset.nav1shop) return; try{ SoundKit.woodKnock && SoundKit.woodKnock(); }catch(e){} placeSwap('shop', shopMode === 'premium' ? 'premium' : 'shop', ()=>{ shopMode = b.dataset.nav1shop; shopSelected = null; renderShop(); }, {repeat: true}); });
+  if(prem){
+    const g = document.getElementById('shopPackGrid'), has = shelfRows().length > 0;
+    if(!has) g.innerHTML = `<div class="panel"><p class="panel-sub">${escapeHtml(TX('ui.shop1-premium-empty'))}</p></div>`; else renderShopShelves(g, isSignedIn());
+    const sib2 = document.getElementById('shopSignInBtn'); if(sib2) sib2.onclick = ()=> requireSignIn('to open packs', ()=> renderShop());
+    return;
+  }
+  const grid = document.getElementById('shopPackGrid');
+  const signedIn = isSignedIn();
+  const pool = packCardPool();
+  if(!pool.length){ grid.innerHTML = `<div class="panel"><p class="panel-sub">New packs are coming soon.</p></div>`; wireWanderingMerchantShop(root); return; }
+  renderShopShelves(grid, signedIn);
+  try{ if(typeof ui29WireShop === 'function') ui29WireShop(root); }catch(e){}
+  const sib = document.getElementById('shopSignInBtn'); if(sib) sib.onclick = ()=> requireSignIn('to open packs', ()=> renderShop());
+  wireWanderingMerchantShop(root);
+}
 function packPoolOf(d){ const src = cardSourceOf(d); if(src.kind==='pack' && !isBasicPackSource(src)) return parseInt(src.tier, 10) || 1; return basicPackTierOf(d); }
 function packLevelUpsHTML(){ return ensureGroup("pack").then(()=> packLevelUpsHTML.apply(this, arguments)); }
 function loadFactionPacks(){ const out = {}; try{ const o = JSON.parse(localStorage.getItem(FACTION_PACKS_KEY) || '{}'); Object.keys(FACTION_PACKS).forEach(k=> out[k] = Math.max(0, (o[k]|0))); }catch(e){ Object.keys(FACTION_PACKS).forEach(k=> out[k] = 0); } return out; }
+function myFactionPackId(){ const f = (typeof loadFactionChoice === 'function') ? loadFactionChoice() : 'otters'; if(f === 'hummingbirds') return 'hummingbird'; if(f === 'both') return (Math.random() < 0.5 ? 'otter' : 'hummingbird'); return 'otter'; }
+function factionPoolCopiesOf(d){ return !d ? 0 : maxCopiesForRarity(d.rarity === 'starter' ? 'common' : d.rarity); }
 function mapRewardNodeKey(map){ if(!map || !map.nodes) return null; const e = map.nodes.find(n=> n.ender); if(e) return e.key; const b = map.nodes.slice().reverse().find(n=> ['boss','finalboss'].includes(baseKind(n.kind||''))); return (b || map.nodes[map.nodes.length - 1] || {}).key || null; }
 function mapEndPackRefs(mapId, node){
   if(!MAP_END_PACKS || !node) return [];
   const mains = mainConquestMaps(), idx = mains.findIndex(m=> m.id === mapId); if(idx < 0 || mapRewardNodeKey(mains[idx]) !== node.key) return [];
   return [{kind:'end', id: mapEndPackId(idx)}, {kind:'faction', id:'mine'}];
 }
+function resetGuildSkills(){ guildSkills = {guildId: null, status: 'idle', levels: {}, seeds: 0, at: Date.now()}; }
+function guildShopPanelHTML(){
+  const owner = ownsGuild(), full = shopTicketFull(), price = RENAME_TICKET_PRICE, afford = (myCurrencies.gold||0) >= price;
+  return `<div class="panel rw5-guild-shop" id="guildShopPanel"><h2>🛒 ${escapeHtml(TX('ui.rw5-guild-shop'))}</h2><p class="panel-sub">${escapeHtml(TX(owner ? 'ui.rw5-guild-shop-sub' : 'ui.rw5-guild-shop-member'))}</p>
+    <div class="rw5-gs-row"><span class="rw5-gs-ico" aria-hidden="true">${RENAME_TICKET.icon}</span><span class="rw5-gs-text"><b>${escapeHtml(RENAME_TICKET.name)}</b><small>${escapeHtml(TX('ui.rename-ticket-shop-line'))} ${escapeHtml(TX('ui.rename-ticket-you-carry', {n: renameTickets(), cap: RENAME_TICKET_CAP}))}</small></span>
+      <span class="shelf-tag">${shelfPriceHTML({gold:price, gems:0})}</span>
+      ${owner ? (full ? `<span class="sd-why">${escapeHtml(TX('ui.rename-ticket-full', {cap: RENAME_TICKET_CAP}))}</span>` : `<button type="button" class="btn primary small" id="guildShopBuyTicket" ${afford ? '' : 'aria-disabled="true"'}>${afford ? escapeHtml(TX('ui.rw5-buy')) : escapeHtml(TX('ui.rw5-need-leaves', {n: price - (myCurrencies.gold||0)}))}</button>`) : ''}</div></div>`;
+}
+function wireGuildShop(root){
+  const b = root && root.querySelector('#guildShopBuyTicket'); if(!b) return;
+  b.onclick = ()=>{
+    if(!ownsGuild() || shopTicketFull() || (myCurrencies.gold||0) < RENAME_TICKET_PRICE){ denyShake(b); try{ SoundKit.deny && SoundKit.deny(); }catch(e){} return; }
+    myCurrencies.gold -= RENAME_TICKET_PRICE; saveCurrencies(); addRenameTickets(1);
+    try{ SoundKit.shelfPick(); SoundKit.gold && SoundKit.gold(); }catch(e){}
+    showToast(TX('toast.rename-ticket-bought', {n: renameTickets()}), 'ok'); renderGuild(); };
+}
+function guildBrowseCreatePanelHTML(){
+  return `<div class="panel">
+      <h2>🛡️ Create a Guild</h2>
+      <p class="panel-sub">You're not in a guild yet. Start your own, or join one below.</p>
+      <form id="guildCreateForm" class="cloud-link-form">
+        <input id="guildNameInput" placeholder="Guild name (3-24 characters)" minlength="3" maxlength="24" required>
+        <input id="guildTagInput" placeholder="Tag (2-5 characters, e.g. OAK)" minlength="2" maxlength="5" required>
+        <input id="guildIconInput" placeholder="Icon emoji (optional, default 🛡️)" maxlength="4">
+        <button type="submit" class="btn primary">Create Guild</button>
+        <div class="panel-sub" id="guildCreateMsg"></div>
+      </form>
+    </div>
+    <div class="panel">
+      <h2>🔍 Join a Guild</h2>
+      <div id="guildBrowseList">${guildBrowseList===null ? '<div class="empty-hint">Loading guilds…</div>'
+        : guildBrowseError ? netErrorHTML(TX('net.guild-list-failed'), 'guildList', ()=>{ guildBrowseList = null; guildBrowseError = false; renderGuild(); })
+        : guildBrowseListHTML(guildBrowseList)}</div>
+    </div>`;
+}
 function loadPersonal(){ try{ return JSON.parse(localStorage.getItem(PERSONAL_KEY) || '{}') || {}; }catch(e){ return {}; } }
+function profileCollectionCardHTML(){
+  const c = collectionScoreInfo();
+  return `<button type="button" class="panel pf-achv-card pf-score-card" id="pfScoreBtn" title="${escapeAttr(TX('ui.score-open-codex'))}">
+    <span class="pf-achv-ico" aria-hidden="true">📚</span>
+    <span class="pf-achv-body"><b>${escapeHtml(TX('ui.score-title'))}: ${c.score} / ${c.max}</b><small>${escapeHtml(TX('ui.score-cards', {n: c.owned, total: c.total}))} · ${escapeHtml(TX('ui.score-brambles', {n: c.brambles, total: c.bramblesTotal}))}</small>
+      <span class="pf-tile-bar"><span style="width:${c.pct}%"></span></span></span>
+    <span class="pf-go" aria-hidden="true">›</span>
+  </button>`;
+}
 function res4TrailDrawChallenges(week){
   const pool = TRAIL_CHALLENGES.filter(c=> !c.needs || featureUnlockedSafe(c.needs)), r = seededRng(hashStr('trail:' + week)), out = [];
   const left = pool.slice(); while(out.length < TRAIL_CH_PER_WEEK && left.length) out.push(left.splice(Math.floor(r() * left.length), 1)[0].id);
   return out;
 }
 function res4TrailOpen(){ try{ return loadTutorialDone() || adminModeEnabled || devModeEnabled; }catch(e){ return false; } }
+function profileHeroHTML(){
+  const av = loadAvatar(), L = playerLevelInfo();
+  const name = myProfile ? myProfile.name : 'Guest';
+  return `<section class="pf-hero" ${ui16LookAttrs(av)  }>${cos2DecoHTML(av)  }
+    <button type="button" class="pf-avatar-btn" id="pfAvatarBtn" title="${escapeAttr(TX('ui.ui16-edit-card'))}" aria-label="${escapeAttr(TX('ui.ui16-edit-card'))} (${escapeAttr(avatarTitleLabel(av))})">
+      <span class="pf-title">${escapeHtml(avatarTitleLabel(av))}</span>
+      <span class="pf-avatar">${avatarHTML(av, 104)}</span>
+      <span class="pf-edit" aria-hidden="true">✏️</span>
+    </button>
+    <div class="pf-who">
+      <h2 class="pf-name ui16-name">${ui16NameHTML(av, name)}</h2>
+      ${cloudCardAdmin ? '<span class="admin-badge">🛡 Admin</span>' : ''}
+    </div>
+    <div class="pf-rank" title="${escapeAttr(_t('Ranking'))}">
+      <span class="conquest-rank-badge">🏅 ${escapeHtml(rankLabel('collection'))}</span>
+    </div>
+    ${cos2StripHTML()  }
+  </section>`;
+}
+function profileAchievementsCardHTML(){
+  const ctx = achievementContext();
+  const claimed = ACHIEVEMENT_DEFS.filter(d=> myClaimedAchievements.has(d.id)).length;
+  const ready = ACHIEVEMENT_DEFS.filter(d=> { const st = achievementStatus(d, ctx); return st.claimable && !st.claimed; }).length;
+  return `<button type="button" class="panel pf-achv-card" id="pfAchvBtn">
+    <span class="pf-achv-ico">🏆</span>
+    <span class="pf-achv-body"><b>Achievements</b><small>${claimed}/${ACHIEVEMENT_DEFS.length} claimed${ready ? ` · <em>${ready} ready to claim</em>` : ''}</small>
+      <span class="pf-tile-bar"><span style="width:${Math.round(claimed/ACHIEVEMENT_DEFS.length*100)}%"></span></span></span>
+    <span class="pf-go" aria-hidden="true">›</span>
+  </button>`;
+}
+function openCharacterEditor(){
+  let ov = document.getElementById('pfCharOverlay');
+  if(!ov){ ov = document.createElement('div'); ov.id = 'pfCharOverlay'; ov.className = 'modal-overlay'; document.body.appendChild(ov); }
+  ov.innerHTML = `<div class="modal pf-char-modal" role="dialog" aria-label="Your character"><button type="button" class="modal-close-btn" id="pfCharClose" aria-label="Close">✕</button>${avatarCustomizerHTML()}</div>`;
+  ov.hidden = false;
+  wireAvatarCustomizer();
+  const close = ()=>{ ov.hidden = true; ov.innerHTML = ''; document.removeEventListener('keydown', onKey, true); if(currentTab==='profile') renderProfile(); };
+  const onKey = e=>{ if(e.key==='Escape'){ e.stopImmediatePropagation(); close(); } };
+  document.addEventListener('keydown', onKey, true);
+  ov.querySelector('#pfCharClose').onclick = close;
+  ov.onclick = e=>{ if(e.target===ov) close(); };
+}
+function wireTutorialReset(root){
+  root.querySelectorAll('[data-tutreset]').forEach(btn=>{ const label = btn.textContent; btn.addEventListener('click', ()=>{
+    if(!btn.dataset.armed){ btn.dataset.armed = '1'; btn.textContent = TX('ui.mp-reset-confirm'); setTimeout(()=>{ if(btn.isConnected){ delete btn.dataset.armed; btn.textContent = label; } }, 4000); return; }
+    delete btn.dataset.armed; btn.textContent = label; resetTutorials(btn.dataset.tutreset === 'all'); showToast(TX('ui.ui52-reset-done'), 'ok'); }); });
+}
 async function socialRefresh(){
   if(!Social.ready) return;
   let data, error;

@@ -24,6 +24,11 @@ function e22Head(k, v, e){
   if(k === 'deliveryEvery') return TX('ui.e22-delivery-every-head', {res: e22ResName(e22ResOf(e)), n: numOr(v, 1)});
   if(k === 'tribeDelivery') return TX('ui.eng25-tribe-delivery-head', {tribe: eng25TribeOf(v), res: e22ResName(e22ResOf({deliveryRes: e && e.tribeDeliveryRes}))});
   return null; }
+function sk1MigrateSiege(c){
+  const e = c && c.effects; if(!e || e.demolisher == null) return c;
+  const ne = Object.assign({}, e), d = numOr(e.demolisher, 2), s = e.siege ? numOr(e.siege, 2) : 0; delete ne.demolisher; if(d > 0 || s > 0) ne.siege = Math.max(d, s);
+  return Object.assign({}, c, {effects: ne});
+}
 function rarityIntroMap(r){ const k = ROAD_RARITY_STEPS[roadRarityStep(r)]; return ROAD_MAIN_FROM[k] != null ? ROAD_MAIN_FROM[k] : RARITY_INTRO[k] != null ? RARITY_INTRO[k] : 0; }
 function isStructure(d){ return archetypesOf(d).includes('Structure') || d.type==='Structure'; }
 function cardBackingKind(d){
@@ -79,6 +84,22 @@ function tutSideNodeGated(map, node){
     return (mapsPassed() + 1) < TUT_SIDE_GATE[node.key];
   }catch(e){ return false; }
 }
+function nowIso(){ return new Date().toISOString(); }
+function cloudCardData(r){ const d = cloudCardData0(r); if(d && d.source && d.source.kind === 'map' && typeof d.source.node === 'string'){ const k = migrateNodeKey(d.source.id, d.source.node); if(k !== d.source.node) return Object.assign({}, d, {source: Object.assign({}, d.source, {node: k})}); } return d; }
+function cloudCardData0(r){ return keepNewBaselineFields(r && r.id, dropCataphractOnReady(r && r.id, cloudCardData00(r))); }
+function keepNewBaselineFields(id, d){
+  const base = id && CARD_DEFS_BASELINE[id]; if(!d || !base) return d;
+  const add = BASELINE_ONLY_FIELDS.filter(k=> base[k] != null && d[k] == null); if(!add.length) return d;
+  const out = Object.assign({}, d); add.forEach(k=> out[k] = base[k]); return out;
+}
+function cloudCardData00(r){
+  const d0 = r && r.data; if(!d0 || !d0.__patch) return migrateWorthyToBounty(dropStaleArtPath(r && r.id, d0));
+  const d = d0;
+  const base = CARD_DEFS_BASELINE[r.id]; if(!base) return null;
+  const out = Object.assign({}, base);
+  Object.keys(d).forEach(k=>{ if(k !== '__patch' && k !== '__ledger') out[k] = d[k]; });
+  return migrateWorthyToBounty(out);
+}
 async function pollCloudOverrides(){
   if(!sbClient || document.hidden || (ovrListed && !cloudOverridesSince)) return;
   if(Date.now() - net1OvrPolledAt < SAVEFAST1_OVR_GAP_MS) return;
@@ -101,10 +122,36 @@ async function pollCloudOverrides(){
     }
   }catch(e){}
 }
+function applyCloudCfgRow(r){
+  const mn = /^__cfg:map-nodes:(.+)$/.exec(r.id);
+  if(mn){ applyCloudNodeEdits(mn[1], r); return; }
+  const mpm = /^__cfg:map-pools:(.+)$/.exec(r.id);
+  if(mpm){ applyCloudMapPools(mpm[1], r); return; }
+  if(r.id === '__cfg:map-focus'){ mapFocusCfg = (r.deleted || !r.data) ? null : (r.data.focus || null); return; }
+  const cw = /^__cfg:card-wants:(.+)$/.exec(r.id);
+  if(cw){ try{ ar1ApplyRow(cw[1], r); }catch(e){} return; }
+  const mpk = /^__cfg:map-picks:(.+)$/.exec(r.id);
+  if(mpk){ try{ applyCloudMapPicks(mpk[1], r); }catch(e){} return; }
+  const mr = /^__cfg:raid:(.+)$/.exec(r.id);
+  if(mr){ applyCloudRaidDef(mr[1], r); return; }
+  if(r.id==='__cfg:tutorial'){ applyCloudTutorialCfg(r); return; }
+  if(r.id==='__cfg:dialogues'){ dialogueEdits = (r.deleted || !r.data) ? {} : (r.data.edits || {}); saveDialogueEdits(); return; }
+  if(r.id==='__cfg:shop-packs'){ applyCloudShopPacks(r); return; }
+  if(r.id==='__cfg:reward3'){ applyCloudReward3(r); return; }
+  if(r.id==='__cfg:pack-set'){ applyCloudPackSet(r); return; }
+  if(r.id==='__cfg:forge-tiers'){ applyCloudForgeTiers(r); return; }
+  const m = /^__cfg:map-layout:(.+)$/.exec(r.id);
+  if(!m) return;
+  if(r.deleted || !r.data || !r.data.positions) delete mapLayoutOverrides[m[1]];
+  else mapLayoutOverrides[m[1]] = migrateLayoutPositions(m[1], r.data.positions);
+  persistMapLayouts();
+  try{ if(document.getElementById('conquestCanvas') && !conquestLayoutEdit) renderPlay(); }catch(e){}
+}
 function musicLevel(key, def){ try{ const v = localStorage.getItem(key); if(v === 'off') return 0; if(v === 'on' || v == null) return def; const n = Number(v); return isFinite(n) ? Math.max(0, Math.min(1, n)) : def; }catch(e){ return def; } }
 function bwAudioWake(){ try{ if(document.hidden || SoundKit.getMasterVolume() <= 0) return; const c = SoundKit.audioContext();
   if(c && c.state !== 'running' && c.state !== 'closed') c.resume().then(()=> bwLoopWake(false), ()=>{}); }catch(e){} }
 function eng27FortOf(side){ const m = matchState; if(!m || (side !== 'A' && side !== 'B')) return null; if(m.eng27Fort && m.eng27Fort[side] !== undefined) return m.eng27Fort[side]; const pl = m.players && m.players[side === 'A' ? 1 : 2]; return (pl && pl.eng27Fort) || null; }
+function uiStickyNoText(o){ const out = Object.assign({}, o || {}); UI_STICKY_TEXT_KEYS.forEach(k=> delete out[k]); return out; }
 function uiSticky(page){ const o = uiStickyAll()[page]; return o && typeof o === 'object' ? uiStickyNoText(o) : {}; }
 function resetTextFilterState(){
   const z = f=>{ try{ f(); }catch(e){} };
@@ -320,6 +367,12 @@ function cloudAskAll(uid){
 }
 function nameLongEnough(name){ return Array.from(String(name || '').trim()).length >= NAME_MIN_LEN; }
 function hasChosenName(){ try{ if(localStorage.getItem(NAME_CHOSEN_KEY) === '1') return true; }catch(e){} return !!(myProfile && myProfile.name && myProfile.name !== 'Woodland Warrior'); }
+async function walletRead(){
+  const uid = cloudUserId; if(!sbClient || !isSignedIn() || !cloudSyncSettled()) return;
+  try{ await walletIdle(); const { data, error } = await walletAsk(uid);
+    if(error || !data || uid !== cloudUserId || cloudCurPushInFlight) return;
+    await walletSettle(data, uid); }catch(e){}
+}
 function net1CardSeed(rows){ const m = net1CardSent(); m.clear(); (rows || []).forEach(r=>{ if(r && r.card_id) m.set(r.card_id, net1CardRowKey(r)); }); }
 function sync2BaseHold(rows, whole, uid){
   uid = ((rows || []).find(r=> r && r.profile_id) || {}).profile_id || uid; if(!uid) return;
@@ -329,7 +382,68 @@ function sync2BaseHold(rows, whole, uid){
   try{ localStorage.setItem(SYNC2_BASE_KEY + ':synced:' + uid, '1'); localStorage.setItem(k, JSON.stringify(b)); }catch(e){ try{ localStorage.removeItem(k); }catch(e2){} }
 }
 function deckSyncSeed(decks){ deckSyncHashes = {}; (decks || []).forEach(d=>{ if(d && d.id) deckSyncHashes[d.id] = deckContentHash(d); }); }
+function deckFromRow(r){
+  const raw = (r.counts && typeof r.counts === 'object' && !Array.isArray(r.counts)) ? r.counts : {}, counts = {};
+  Object.keys(raw).forEach(k=>{ if(k !== DECK_META_KEY && typeof raw[k] === 'number') counts[k] = raw[k]; });
+  const meta = raw[DECK_META_KEY] && typeof raw[DECK_META_KEY] === 'object' ? raw[DECK_META_KEY] : null;
+  const d = {id: r.id, name: r.name || 'Deck', characterId: r.character_id || null, leaderId: r.leader_id || null,
+    counts, updatedAt: Date.parse(r.updated_at) || 0};
+  if(r.looks && typeof r.looks === 'object') d.looks = r.looks;
+  else if(meta && meta.looks && typeof meta.looks === 'object' && !Array.isArray(meta.looks)) d.looks = meta.looks;
+  if(r.deleted_at) d.deletedAt = Date.parse(r.deleted_at) || 1;
+  return d;
+}
 function deckSyncPending(decks, seen){ return (decks || []).filter(d=> d && DECK_UUID_RE.test(String(d.id || '')) && Number(seen[d.id]) !== Number(d.updatedAt)); }
+function deckSyncNetError(error){ return !error || error.name === 'TypeError' || /fetch|network|timeout|offline|Load failed/i.test(String(error.message || error)) || error.status === 0; }
+function fix3AuthRedirectUrl(){ try{ return location.href.split('#')[0].split('?')[0]; }catch(e){ return undefined; } }
+function authErrorText(err, mode){
+  const raw = ((err && err.message) || '').toLowerCase();
+  if(raw.includes('invalid login credentials')) return 'Wrong email or password. If you signed up with Google, use “Sign in with Google” — you can add a password from your Profile afterwards.';
+  if(raw.includes('already registered') || raw.includes('already been registered') || raw.includes('already exists')) return 'That email already has an account — use Login (or Sign in with Google if that’s how you signed up).';
+  if(raw.includes('email not confirmed')) return 'Check your inbox and confirm your email first, then Login.';
+  if(raw.includes('password')) return (err && err.message) || 'Password must be at least 8 characters.';
+  return (err && err.message) || (mode==='create' ? 'Could not create your account — try again.' : 'Login failed — try again.');
+}
+function wireAuthForm(prefix, onSuccess){
+  const msgEl = document.getElementById(prefix+'Msg');
+  const showMsg = (text, isError)=>{ if(!msgEl) return; msgEl.hidden = false; msgEl.textContent = text; msgEl.classList.toggle('error', !!isError); };
+  const formEl = document.getElementById(prefix + 'AuthForm'), gate = formEl && formEl.closest('#authGateOverlay'); let workingOn = false;
+  const working = on=>{ if(on === workingOn) return; workingOn = on; if(formEl) formEl.inert = on; if(gate) gate.hidden = on; cloudAuthBusyAdd(on ? 1 : -1);
+    if(on && !gate) showMsg(TX('ui.ui12-loading-save'), false); else if(!on && !gate && msgEl && !msgEl.classList.contains('error')) msgEl.hidden = true;
+    const sp = document.getElementById('splashScreen'); if(on && gate && (!sp || sp.hidden)) showToast(TX('ui.ui12-loading-save')); };
+  const g = document.getElementById(prefix+'GoogleBtn');
+  if(g) g.addEventListener('click', async ()=>{ if(g.disabled) return; try{ await cloudSignInWithGoogle(); }catch(err){ showMsg(authErrorText(err), true); } });
+  { const host = document.getElementById(prefix + 'GsiHost');
+    if(g && host && !g.disabled){ g.hidden = true;
+      gsiMountButton(host, ()=>{ working(false); onSuccess('login'); }, err=>{ working(false); showMsg(authErrorText(err), true); }, ()=> working(true)).then(ok=>{
+        if(!document.body.contains(g)) return;
+        if(ok){ g.classList.remove('gsi-btn'); g.classList.add('auth-other-link'); g.textContent = TX('ui.ui10-other-signin'); g.hidden = false; host.hidden = false; }
+        else { host.hidden = true; g.hidden = false; } }); } }
+  const vals = ()=> ({email:(document.getElementById(prefix+'Email')||{}).value?.trim()||'', password:(document.getElementById(prefix+'Password')||{}).value||''});
+  const form = document.getElementById(prefix+'EmailForm');
+  if(form) form.addEventListener('submit', async e=>{
+    e.preventDefault();
+    const {email, password} = vals();
+    if(!email || !password){ showMsg('Enter your email and password.', true); return; }
+    if(!(await bwAsk(TX('dialog.logging-in-loads-that-account-s')))) return;
+    working(true);
+    try{ await cloudSignIn(email, password); matchHistoryList = null; working(false); onSuccess('login'); }
+    catch(err){ working(false); showMsg(authErrorText(err,'login'), true); }
+  });
+  const create = document.getElementById(prefix+'CreateBtn');
+  if(create) create.addEventListener('click', async ()=>{
+    const {email, password} = vals();
+    if(!email || password.length<8){ showMsg('Enter an email and a password of 8+ characters.', true); return; }
+    working(true);
+    try{
+      const data = await cloudLinkEmail(email, password);
+      working(false);
+      if(data && data.user && Array.isArray(data.user.identities) && data.user.identities.length===0){ showMsg(authErrorText({message:'already registered'}), true); return; }
+      if(data && !data.session && data.user && !data.user.email_confirmed_at){ showMsg(TX('ui.fix3-confirm-email'), false); return; }
+      onSuccess('create');
+    }catch(err){ working(false); showMsg(authErrorText(err,'create'), true); }
+  });
+}
 async function maybeRemindSignIn(){
   if(signInReminderShownThisLoad) return;
   try{ if(sessionStorage.getItem('bw_signin_later')) return; }catch(e){}
@@ -380,6 +494,7 @@ function loadCurrencies(){
   return {gold:200, gems:20, dust:60, metal:0, raidPoints:5, raidPointsUpdatedAt:null, kibble:4};
 }
 function econScale(src, kind, n){ n = Number(n) || 0; if(n <= 0) return 0; const m = econMult(src, kind); return m === 1 ? n : Math.max(1, Math.round(n * m)); }
+function blossomsShown(){ try{ return blossomsOpen() || ((myCurrencies && myCurrencies.blossoms) || 0) > 0; }catch(e){ return false; } }
 function nodeEnergyCost(mapOrId, node){
   if(!node || node.kind==='tutorial') return 0;
   const map = typeof mapOrId === 'string' ? CONQUEST_MAPS.find(m=> m.id===mapOrId) : (mapOrId || CONQUEST_MAPS.find(m=> (m.nodes||[]).includes(node)));
@@ -441,6 +556,9 @@ function copyModelSync(id){
   else if(top > want && (top > 0 || myCardLevels[id] != null)) myCardLevels[id] = top;
   return a;
 }
+function copyRekey(id, c, u){ const old = c.uid; c.uid = u; if(!old || old === u) return;
+  const m = typeof myCardSockets !== 'undefined' && myCardSockets[id]; if(m && m[old] != null && m[u] == null){ m[u] = m[old]; delete m[old]; try{ saveCardSockets(); }catch(e){} }
+  try{ const p = typeof deckLooksAll === 'function' && deckLooksAll()['~picks']; if(p && Array.isArray(p[id]) && p[id].includes(old)){ p[id] = p[id].map(x=> x === old ? u : x); saveDeckLooks(); } }catch(e){} }
 function cloudApplyCopyLevels(rows, base){
   if(!copyModelOn()) return 0; let changed = 0; const otherTab = typeof copiesOtherTab === 'function' && copiesOtherTab();
   const lv = x=> Math.max(0, Math.min(LIMIT_BREAK_LEVEL, x | 0)), fin = e=> typeof e.f === 'string' && /^[a-z]{2,12}$/.test(e.f) ? e.f : undefined;
@@ -495,7 +613,54 @@ function loadMyDeck(){
 }
 function deckTotal(counts){ return Object.values(counts||{}).reduce((a,b)=> a + (typeof b === 'number' ? b : 0), 0); }
 function getActiveDeck(){ return myDecks.find(d=>d.id===activeDeckId) || myDecks[0]; }
+function heroXpMigrate(h){
+  if(h && h.xpv !== 2){ const old = heroLevelFromXp(Number(h.xp) || 0); h.lvBase = old.level; h.xpB = old.into; h.xpM = 0; h.xpv = 2; }
+  return h;
+}
+function heroDef(){
+  const h = myHero; if(!h) return null;
+  const P = HERO_PEOPLES[h.people], L = heroLevelOf(h).level;
+  const effects = {};
+  Object.values(h.picks).forEach(k=>{
+    const sd = heroSkillDef(k); if(!sd) return;
+    if(sd.build) Object.assign(effects, sd.build(heroSkillValue(L)));
+    else effects[k] = sd.kind==='boolean' ? true : heroSkillValue(L);
+  });
+  const artDef = CARD_DEFS_BASELINE[P.art] || {};
+  return {id:HERO_ID, name: h.name || P.label, icon: P.icon, art: artDef.art || '', hero:true, heroLevel:L,
+    attack: P.base.attack + h.alloc.atk, health: P.base.health + h.alloc.hp,
+    cost: 1 + (L>=20) + (L>=50) + (L>=80), wait: Math.max(0, 1 - h.alloc.speed),
+    rarity: heroRarityForLevel(L), archetypes: P.archetypes.slice(), effects, locked:false,
+    flavor: `${P.label} · Level ${L}. Built by your own hand, one battle at a time.`};
+}
 function saveCardSockets(){ try{ localStorage.setItem(SOCKETS_KEY, JSON.stringify(myCardSockets)); }catch(e){} }
+function gemValid(k){ const p = gemParts(k); return p.length > 0 && p.every(x=> ENCHANTS[x]); }
+function socketGemStats(base, kind){ const e = gemEnchant(kind) || {};
+  return {attack: base.attack != null ? base.attack + (e.atk||0) : base.attack, health: base.health != null ? base.health + (e.hp||0) : base.health,
+    enchant: kind, socketGem: kind, fx: e.fx ? Object.assign({}, base.fx||{}, e.fx) : base.fx}; }
+function socketsNormalize(id){
+  const m = myCardSockets[id]; if(!m) return m; const a = myCardCopies[id] || [], have = new Set(a.map(c=> c && c.uid).filter(Boolean));
+  let changed = false;
+  Object.keys(m).forEach(u=>{ if(!gemValid(m[u])){ delete m[u]; changed = true; } });
+  const orphans = Object.keys(m).filter(u=> !have.has(u));
+  if(orphans.length && a.length){ const order = copyOrder(id);
+    orphans.forEach(u=>{ const i = order.find(k=> a[k] && a[k].uid && !m[a[k].uid]); if(i == null) return; m[a[i].uid] = m[u]; delete m[u]; changed = true; }); }
+  if(!Object.keys(m).length){ delete myCardSockets[id]; changed = true; }
+  if(changed) saveCardSockets();
+  return myCardSockets[id];
+}
+function loadAsyncRun(){ try{ const r = JSON.parse(localStorage.getItem(ASYNC_RUN_KEY)||'null'); return r && typeof r.wins==='number' ? r : null; }catch(e){ return null; } }
+function progressUnionCloud(cloud){
+  let ahead = false;
+  Object.keys(PROGRESS_MERGE_KEYS).forEach(k=>{ try{
+    const mine = localStorage.getItem(k), theirs = cloud && typeof cloud[k] === 'string' ? cloud[k] : null;
+    const m = theirs == null ? mine : PROGRESS_MERGE_KEYS[k](mine, theirs);
+    if(m != null && m !== mine){ localStorage.setItem(k, m); expeditionSaveChanged(k); }
+    if(m != null && m !== theirs) ahead = true; }catch(e){} });
+  try{ myDiscoveredCardIds = new Set(JSON.parse(localStorage.getItem(DISCOVERED_KEY)||'[]')); }catch(e){}
+  mySeenCardIds = null;
+  return ahead;
+}
 function expeditionLateDraw(){ try{ if(expeditionOpen() && !matchState){ if(currentTab === 'home') renderHome(); else if(currentTab === 'play') renderPlay(); } }catch(e){} }
 function progressPushAllowed(localScore, cloudScore, shrinkOk){ return !!shrinkOk || !(Number(cloudScore) > Number(localScore)); }
 function dialogueSpeed(){ try{ const v = localStorage.getItem(DIALOGUE_SPEED_KEY); return DIALOGUE_SPEEDS[v] ? v : 'medium'; }catch(e){ return 'medium'; } }
@@ -631,6 +796,8 @@ function artReviewBadgeHTML(d){
   return `<div class="ed-art-badge" title="${escapeAttr(TX('ui.ed-art-rejected-tip', {reason: r.reason || '-'}))}" aria-label="${escapeAttr(TX('ui.ed-art-rejected'))}">🚫</div>`;
 }
 function edRealNode(node){ if(!node) return node; try{ if(mapOfNode(node)) return node; }catch(e){} try{ return CONQUEST_MAPS.flatMap(m=> m.nodes || []).find(n=> n.key === node.key) || node; }catch(e){ return node; } }
+function resolvedMatchIds(){ try{ const a = JSON.parse(localStorage.getItem(RESOLVED_MATCH_KEY) || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+function matchAlreadyResolved(uid){ return !!uid && resolvedMatchIds().includes(uid); }
 function mpMapById(id){ return CONQUEST_MAPS.find(m=> m.id === id) || null; }
 function mapPoolTiers(mapId){
   const sc = mapPoolScope(mapId), out = (sc.sub && !MP_PARENT_POOL_SUBS.has(mapId)) ? [] : [{key: 'cards', ids: sc.ent.cards, label: TX('ui.mp-t-map')}];
@@ -648,6 +815,7 @@ function pl1XpOnMapSoon(tries){
     if(onMap && !busy) pl1XpOnMapShow(); else pl1XpOnMapSoon(tries + 1); }catch(e){ pl1XpPending = null; pl2SaveXpPending(); } }, tries ? 300 : 500);
 }
 function pl2HasMapMoments(mapId){ return pl2LoadMoments().some(x=> x.map === mapId); }
+function dopa2On(fn){ return dopaFxLevel() !== 'none' && !!(window.FX && FX.V && typeof FX.V[fn] === 'function'); }
 function visibleQuestTiers(kind, q){
   const claimed = kind==='daily' ? q.claimedDaily : q.claimedWeekly;
   const out = [];
@@ -657,6 +825,7 @@ function visibleQuestTiers(kind, q){
   }
   return out;
 }
+function loadAbGhosts(){ try{ return JSON.parse(localStorage.getItem(AB_GHOSTS_KEY)||'[]') || []; }catch(e){ return []; } }
 function abFight(body, run){
   const pool = abPool(run.wins);
   const faced = run.history.map(h=> h.oppOwner).filter(Boolean);
@@ -677,6 +846,14 @@ function abFight(body, run){
   run.phase = 'result';
   saveAbRun(run);
   renderAutobattleSubTab(body);
+}
+function loadPvpTickets(){
+  let t = null; try{ t = JSON.parse(localStorage.getItem(PVP_TICKETS_KEY)||'null'); }catch(e){}
+  const now = Date.now();
+  if(!t || typeof t.count !== 'number'){ t = {count: (t && t.day===localDayKey()) ? Math.max(0, PVP_TICKETS_PER_DAY - (t.used|0)) : PVP_TICKETS_PER_DAY, at: now}; }
+  if(t.count >= PVP_TICKETS_PER_DAY) t.at = now;
+  else { const k = Math.floor((now - (t.at||now)) / PVP_TICKET_REGEN_MS); if(k > 0){ t.count = Math.min(PVP_TICKETS_PER_DAY, t.count + k); t.at = t.count >= PVP_TICKETS_PER_DAY ? now : (t.at + k * PVP_TICKET_REGEN_MS); } }
+  return t;
 }
 function applyPaleDesertTexts(){
   if(typeof TX !== 'function') return;
@@ -728,6 +905,11 @@ function applyRoadKinds(){
 }
 function baseKind(k){ return KIND_BASE[k] || k; }
 function conquestNodeId(mapId, nodeKey){ return `${mapId}:${nodeKey}`; }
+function mapsk3OwedOf(p){ const done = new Set(p.completed || []), mq = CONQUEST_MAPS.find(m=> m.id === 'mq'), mb = CONQUEST_MAPS.find(m=> m.id === 'mb'), out = [];
+  if(!mq || !mb) return out; const ran = (m, key)=> done.has(conquestNodeId(m.id, key));
+  if(ran(mq, mapRewardNodeKey(mq)) && !ran(mb, mapRewardNodeKey(mb))) out.push('pack3');
+  if(mq.nodes.some(n=> ran(mq, n.key)) && !mb.nodes.some(n=> ran(mb, n.key))) out.push('egg');
+  return out; }
 function isMapUnlocked(map, progress){
   if(map.reserved) return false;
   if(!map.sub && map.preview && !(typeof adminModeEnabled !== 'undefined' && adminModeEnabled)) return false;
@@ -1887,6 +2069,7 @@ function adminReelBtn(root){
   const b = document.createElement('button'); b.type = 'button'; b.className = 'hv2-chip'; b.id = 'adminReelBtn'; b.translate = false;
   b.innerHTML = '<span aria-hidden="true">🎬</span><b>Effects reel</b>'; b.addEventListener('click', adminReelOpen); host.appendChild(b);
 }
+function saveItems(o){ try{ localStorage.setItem(ITEMS_KEY, JSON.stringify(o)); }catch(e){} }
 function adminRaidTicketsHTML(where){
   if(!adminAllowed()) return '';
   const n = currentRaidPoints();
@@ -1920,6 +2103,7 @@ function packCardPool(defs, pool, exact, gated){
   base.l = Object.keys(defs).filter(id=>{ const d = defs[id]; if(d.derivedFrom || /@(lv|p)\d/.test(id)) return false;   if(d.token || d.test || isUnattainable(d) || isEasterEgg(d)   || hofBlocked(d, defs) || (SPELLS_SHELVED && d.cardType === 'spell') || isEquipmentDef(d)) return false; return true; }).map(id=> [id, packPoolOf(defs[id])]).filter(x=> x[1]); }
   return base.l.filter(([id, n])=> !(early && (defs[id].cost||0) > 0) && (!pool || (ok ? ok.has(n) : n === pool)) && packCardReached(defs[id], reach)).map(x=> x[0]);
 }
+function loadSubfactions(){ try{ return new Set(JSON.parse(localStorage.getItem(SUBFACTIONS_KEY) || '[]')); }catch(e){ return new Set(); } }
 function factionReward(rnd){
   const st = loadFactionPool(), id = faction2OwnDraw(st, rnd); if(!id) return null; saveFactionPool(st);
   return grantOne(id, 'factionReward') ? id : null;
@@ -1933,6 +2117,43 @@ function factionGrowth(rnd){
   return grantOne(pick, 'factionGrowth') ? pick : null;
 }
 function ui17BuyAgainHTML(){ return ensureGroup("pack").then(()=> ui17BuyAgainHTML.apply(this, arguments)); }
+function netErrText(err){ const raw = String((err && (err.message || err.details)) || ''); return raw || TX('net.something-went-wrong'); }
+async function loadGuildBrowseList(){
+  if(!sbClient) return;
+  try{
+    const { data, error } = await sbClient.from('guilds').select('id,name,tag,icon,created_by').order('name', {ascending:true}).limit(50);
+    if(error) throw error;
+    guildBrowseList = data || []; guildBrowseError = false;
+  }catch(e){ guildBrowseList = []; guildBrowseError = true; }
+  if(currentTab==='guild' && !myGuild) renderGuild();
+}
+function guildRosterPanelHTML(guild, members){
+  const mine = members.find(m=>m.profile_id===cloudUserId);
+  const isOwner = mine && mine.role==='owner';
+  return `<div class="panel">
+      <h2>${escapeHtml(guild.icon)} ${escapeHtml(guild.name)} <span class="panel-sub-inline">[${escapeHtml(guild.tag)}]</span></h2>
+      <p class="panel-sub">${members.length} member${members.length===1?'':'s'}${isOwner?' — you founded this guild.':'.'}</p>
+      <div class="guild-actions-row">
+        <!-- Guild Fight (2026-09-29): hidden rather than shown as a disabled/"coming soon" stub —
+             per explicit directive, the live game should never tell a player a feature isn't live
+             yet. The mechanic still isn't designed, so it simply doesn't appear here until it is;
+             no not-wired button or "coming soon" alert should ship in its place. -->
+        ${isOwner ? `<button class="btn" id="guildRenameBtn" title="${escapeAttr(TX('ui.guild-rename-btn-tip'))}">✏️ Rename guild <small>· 1 🎫 (${renameTickets()})</small></button>` : ''  }
+        <button class="btn" id="guildLeaveBtn">🚪 Leave Guild</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>👥 Roster</h2>
+      <div class="rank-table">
+        <div class="rank-row rank-row-3col rank-row-head"><span>Player</span><span>Role</span><span>Rating</span></div>
+        ${members.map(m=>`<div class="rank-row rank-row-3col ${m.profile_id===cloudUserId?'is-me':''}">
+          <span>${escapeHtml((m.profiles&&m.profiles.display_name)||'Woodland Warrior')}${m.profile_id===cloudUserId?' (you)':''}</span>
+          <span>${m.role==='owner'?'👑 Owner':'Member'}</span>
+          <span>${Math.round((m.profiles&&m.profiles.rating)||RANK_MEAN)}</span>
+        </div>`).join('')}
+      </div>
+    </div>`;
+}
 function checkBirthdayGift(){
   const p = loadPersonal(); if(!p.birthday) return;
   const now = new Date(), today = `${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
@@ -1942,6 +2163,15 @@ function checkBirthdayGift(){
   try{ showToast(TX('toast.happy-birthday-the-bramblewood-left-you', {v1: cloudUserLabel ? ', ' + String(cloudUserLabel).split(' ')[0] : '', gold: BIRTHDAY_GIFT.gold, gems: BIRTHDAY_GIFT.gems}), 'ok'); SoundKit.win && SoundKit.win(); }catch(e){}
 }
 function res3LevelTrackState(){ try{ const v = JSON.parse(localStorage.getItem(RES3_LEVEL_TRACK_KEY) || 'null'); return v && typeof v.granted === 'number' ? v : null; }catch(e){ return null; } }
+function profileAccountHTML(extra){
+  const on = isSignedIn();
+  const body = !on ? `<span class="sr-only" id="cloudSyncStatusLine"></span>${authFormHTML('profile')}` : `<p class="pf-acct-line">${cloudUserEmail ? escapeHtml(cloudUserEmail) + ' · ' : ''}<span id="cloudSyncStatusLine">Checking…</span></p>
+    ${userHasPasswordIdentity() ? '' : `<details class="add-password"><summary>Add a password (to also log in with email)</summary>
+      <form id="addPasswordForm" class="auth-email-form"><input id="addPasswordInput" type="password" placeholder="New password (8+ characters)" autocomplete="new-password" minlength="8"><div class="auth-actions"><button type="submit" class="btn primary">Save password</button></div><div class="cloud-link-msg" id="addPasswordMsg" hidden></div></form></details>`}`;
+  return `<details class="panel pf-account" id="cloudAccountPanel"><summary><span class="pf-dot${on ? ' ok' : ''}" aria-hidden="true"></span>${on ? `<b>${escapeHtml(cloudUserLabel || 'Your account')}</b>` : `<b>${escapeHtml(TX('ui.pf-signin'))}</b>`}<span class="pf-go" aria-hidden="true">›</span></summary>
+    ${body}${extra}
+  </details>`;
+}
 async function socialInit(){
   socialTeardown();
   if(!sbClient || !isSignedIn()) { Social.checked = true; Social.ready = false; return; }

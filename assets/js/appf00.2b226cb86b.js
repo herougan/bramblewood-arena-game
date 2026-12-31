@@ -1,4 +1,13 @@
 
+function migrateNodeEditSet(mapId, ed){
+  if(!ed || typeof ed !== 'object') return ed;
+  const fixReq = o=> (o && Array.isArray(o.requires)) ? Object.assign({}, o, {requires: o.requires.map(k=> migrateNodeKey(mapId, k))}) : o;
+  const out = Object.assign({}, ed);
+  if(ed.patches && typeof ed.patches === 'object'){ out.patches = {}; Object.keys(ed.patches).forEach(k=>{ out.patches[migrateNodeKey(mapId, k)] = fixReq(ed.patches[k]); }); }
+  if(Array.isArray(ed.added)) out.added = ed.added.map(n=> fixReq(n && typeof n === 'object' ? Object.assign({}, n, {key: migrateNodeKey(mapId, n.key)}) : n));
+  if(Array.isArray(ed.removed)) out.removed = ed.removed.map(k=> migrateNodeKey(mapId, k));
+  return out;
+}
 function migrateNodeIdsDeep(v){
   if(typeof v === 'string') return migrateNodeIdString(v);
   if(Array.isArray(v)) return v.map(migrateNodeIdsDeep);
@@ -12,6 +21,23 @@ function migrateNodeIdsDeep(v){
 function icoParts(s){ s = String(s || ''); if(s.length < 2 || typeof Intl === 'undefined' || !Intl.Segmenter || /^\p{Extended_Pictographic}\uFE0F?$/u.test(s)) return [s]; const g = [...(icoSeg || (icoSeg = new Intl.Segmenter(undefined, {granularity:'grapheme'}))).segment(s)].map(x=> x.segment);
   return g.length > 1 && g.every(x=> /\p{Extended_Pictographic}/u.test(x)) ? g : [s]; }
 function transformGainOfApp(tf){ const g = tf && tf.gain; return (g && typeof g === 'object' && Object.keys(g).length) ? g : ((tf && TRANSFORM_GAIN_APP[tf.name]) || {}); }
+function eng17MigrateHatchling(c, baseline){
+  if(!c) return c; const baby = c.kind === 'baby' || (!('kind' in c) && baseline && baseline.kind === 'baby');
+  const e = c.effects || {}, ls = c.levelSkills || null, l1 = ls && (ls[1] || ls['1']), l0 = ls && (ls[0] || ls['0']);
+  const hasFodderKey = e.fodder != null || !!(l1 && l1.fodder != null) || !!(l0 && l0.fodder != null);
+  const babyStem = baby && l1 && l1.stem === true && !l1.stemGrant;
+  const babyOld1 = baby && l1 && (l1.hatchling || l1.fodder != null);
+  const needs = hasFodderKey || babyStem || (baby && !!(l0 && (l0.hatchling || l0.fodder != null))) || (baby && !(l1 && l1.hatchling));
+  if(!needs) return c;
+  const out = Object.assign({}, c), ne = Object.assign({}, e);
+  if(ne.fodder != null){ if(ne.fodder) ne.hatchling = true; delete ne.fodder; } out.effects = ne;
+  const nls = Object.assign({}, ls || {});
+  if(baby){ const n1 = Object.assign({}, l1 || {}), n0 = Object.assign({}, l0 || {}); delete nls['1']; delete nls['0'];
+    delete n1.fodder; if(n1.stem === true && !n1.stemGrant) delete n1.stem; delete n0.fodder; delete n0.hatchling;
+    n1.hatchling = true; nls[1] = n1; if(Object.keys(n0).length) nls[0] = n0; out.levelSkills = nls; }
+  else if(l1 && l1.fodder != null){ const n1 = Object.assign({}, l1); delete nls['1']; delete n1.fodder; n1.hatchling = true; nls[1] = n1; out.levelSkills = nls; }
+  return out;
+}
 function thrNApp(k, e){ const v = e && e[k]; return (v === true || v == null || !(Number(v) > 0)) ? THR_APP[k].n : Math.round(Number(v)); }
 function bloom2HugePill(m, me){ if(!me || !(me.hugeLock || me.hugeOwed > 0)) return ''; const now = !!me.hugeLock && !(me.hugeOwed > 0);
   return `<span class="hud-pill bloom2-huge-pill" title="${escapeAttr(TX('ui.bloom2-huge-pill-tip'))}">🦣 ${escapeHtml(TX(now ? 'ui.bloom2-huge-pill' : 'ui.bloom2-huge-next-pill'))}</span>`; }
@@ -207,6 +233,118 @@ function resetPageFilters(){
   z(()=>{ Object.assign(brambleFilter, {origin:'', fx:'', own:''}); }); z(()=>{ Market.rarity = ''; });
 }
 function fxLevelShown(){ try{ if(matchState && matchState.finishing) return 'none'; }catch(e){}   const v = fxLevelSetting(); return (fxStyle() === 'minimal' && FX_ORDER.indexOf(v) > 1) ? 'low' : v; }
+function renderCodex(){
+  syncTextFilterPage();
+  if(codexSubTab !== 'skills') cxSideClose(true);
+  try{ if(phylaUnlocked() && !adminModeEnabled) setTimeout(()=>{ try{ playDialogue('unlock_phyla', {once:true}); }catch(e){} }, 600); }catch(e){}
+  try{ if(!loadDialogueFlags()[RARITY_LESSON_FLAG]) setTimeout(()=>{ try{ maybeRarityLesson(); }catch(e){} }, 900); }catch(e){}
+  if((codexSubTab==='deleted' || codexSubTab==='txns' || codexSubTab==='reference') && !adminModeEnabled){ codexSubTab = 'browse'; }
+  if(codexSubTab==='forge' && !tabOpen('forge')) codexSubTab = 'browse';
+  const root = document.getElementById('view-codex');
+  root.classList.toggle('is-forge', codexSubTab === 'forge');
+  root.innerHTML = codexShell();
+  try{ refreshPageBar('codex'); }catch(e){}
+  root.querySelectorAll('[data-codextab]').forEach(b=> b.addEventListener('click', ()=>{
+    const order = [...root.querySelectorAll('[data-codextab]')].map(x=> x.getAttribute('data-codextab'));
+    const next = b.getAttribute('data-codextab'), dir = order.indexOf(next) >= order.indexOf(codexSubTab) ? 'fwd' : 'back';
+    if(next === codexSubTab) return;
+    codexSubTab = next; renderCodex(); codexPageTurn(dir);
+  }));
+  const toDeckBtn = document.getElementById('codexToDeckBtn');
+  if(toDeckBtn) toDeckBtn.addEventListener('click', ()=> switchTab('deck'));
+  codexTurnFn = null; codexAlbumState = null;
+  { const sc = document.getElementById('codexScore'); if(sc && codexSubTab === 'browse') setTimeout(()=>{ try{ if(!sc.isConnected) return; sc.innerHTML = collectionScoreBarHTML(); wireCollectionScoreBar(sc); }catch(e){} }, 60); }
+  const body = document.getElementById('codexBody');
+  body.classList.remove('nav2-railed');
+  if(codexSubTab==='brambles'){ body.innerHTML = bramblesTabHTML(); wireCardTileFlourish(body); wireBramblesTab(body); return; }
+  if(codexSubTab==='forge' && !tabOpen('forge')) codexSubTab = 'browse';
+  if(codexSubTab==='forge'){ body.innerHTML = '<div id="view-forge"></div>'; renderForge(); return; }
+  try{ if(Ambience.current()==='forge') Ambience.stop(); forgeEnteredAt = 0; }catch(e){}
+  if(codexSubTab==='skills' && !tabOpen('skillcodex')) codexSubTab = 'browse';
+  if(codexSubTab==='maps' && !tabOpen('mapcodex')) codexSubTab = 'browse';
+  if(codexSubTab==='skills'){ renderSkillBook(body); return; }
+  if(codexSubTab==='maps'){ body.innerHTML = mapCodexHTML(); wireMapCodex(body); storyTwoShelf(body);   return; }
+  if(codexSubTab==='reference'){ body.innerHTML = referenceHTML(); return; }
+  if(codexSubTab==='puzzles'){ pzCall('pzCodex', body).then(()=>{ if(codexSubTab === 'puzzles' && !body.firstChild) body.innerHTML = `<p class="panel-sub">${escapeHtml(TX('ui.pz-offline'))}</p>`; }); return; }
+  if(codexSubTab==='halloffame'){
+    body.innerHTML = hallOfFameTabHTML();
+    body.querySelectorAll('.hof-tile .card-tile').forEach(t=> t.addEventListener('click', ()=> openCardDetail(t.getAttribute('data-defid'), {generic:true})));
+    return;
+  }
+  if(codexSubTab==='deleted' && adminModeEnabled){ renderDeletedTab(body); return; }
+  if(codexSubTab==='txns' && adminModeEnabled){ renderTxnsTab(body); return; }
+  const defs = getCardDefs();
+  const archetypes = [...new Set(Object.values(defs).flatMap(d=>archetypesOf(d)))].sort();
+  body.classList.add('nav2-railed');
+  body.innerHTML = `<div class="nav2-rail">${''  }
+    ${iconBarHTML({primary: codexLadderHTML(defs), search: {open: !!codexFilter.q, html: `<input data-text-filter autocomplete="off" id="cxSearch" type="text" aria-label="${escapeAttr(TX('ui.uiux1b-search'))}" placeholder="Search card name…" value="${escapeAttr(codexFilter.q)}">`}, sort: true, filters: {count: codexFilterCount(), id: 'cxFiltersToggle'}, overflow: true})  }
+    <div class="codex-toolbar cx-holder" id="codexToolbar" hidden>
+      <select id="cxArch" aria-label="${escapeAttr(TX('ui.tx-type'))}">${txTypeOptionsHTML(defs, codexFilter.archetype)  }</select>
+      <select id="cxAnimal" aria-label="${escapeAttr(TX('ui.codex-animal-filter'))}"><option value="">🐾 ${escapeHtml(TX('ui.codex-all-animals'))}</option>${codexAnimalOptionsHTML(defs)}</select>${''  }
+      ${phylaUnlocked() ? `<select id="cxPhylum" aria-label="${escapeAttr(TX('ui.tx-phylum'))}"><option value="">🧬 ${escapeHtml(TX('ui.tx-all-phyla'))}</option>${[...new Set(Object.values(SPECIES_PHYLUM))].sort().map(ph=> `<option value="${ph}" ${codexFilter.phylum===ph?'selected':''}>${PHYLUM_ICON[ph]||'🧬'} ${ph}</option>`).join('')}</select>` : ''}
+      <select id="cxRarity" aria-label="${escapeAttr(TX('ui.codex-all-rarities'))}"><option value="">${escapeHtml(TX('ui.codex-all-rarities'))}</option>${(()=>{ const have = new Set(Object.values(defs).map(d=> d.rarity || 'common')); return RARITY_DEFS.filter(r=> have.has(r.key)).map(r=> `<option value="${r.key}" ${codexFilter.rarity===r.key?'selected':''}>${escapeHtml(r.label)}</option>`).join(''); })()}</select>${''  }
+      <select id="cxSeries" aria-label="${escapeAttr(TX('ui.packs4c-series'))}" title="${escapeAttr(TX('ui.packs4c-series-tip'))}">${[['', TX('ui.packs4c-all-series')], ['series0', TX('ui.packs4c-series-0')], ['factions', TX('ui.packs4c-factions')]].map(([k, l])=> `<option value="${k}" ${(codexFilter.series||'')===k?'selected':''}>${escapeHtml(l)}</option>`).join('')}</select>${''  }
+      <select id="cxSub" aria-label="${escapeAttr(TX('ui.subfac-filter'))}" title="${escapeAttr(TX('ui.subfac-filter-tip'))}">${[['', TX('ui.subfac-all')]].concat(Object.keys(SUBFACTIONS).map(k=> [k, SUBFACTIONS[k].icon + ' ' + SUBFACTIONS[k].name()])).map(([k, l])=> `<option value="${k}" ${(codexFilter.sub||'')===k?'selected':''}>${escapeHtml(l)}</option>`).join('')}</select>${''  }
+      <button type="button" class="btn small cx-skill-btn" id="cxSkillBtn" aria-expanded="false" aria-controls="cxSkillPanel">✨ ${escapeHtml(TX('ui.codex-skill-filter'))}<b class="cx-fcount" ${codexSkillsChosen().length ? '' : 'hidden'}>${codexSkillsChosen().length}</b></button>
+      <div class="cx-skill-panel" id="cxSkillPanel" hidden></div>${''  }
+      <select id="cxMechLine" title="Archetype (resource line) filter"><option value="">All archetypes</option>${Object.entries(MECH_LINE_LABEL).filter(([k])=>k!=='none').map(([k,label])=>`<option value="${k}" ${codexFilter.mechLine===k?'selected':''}>${label}</option>`).join('')}</select>
+      <select id="cxSort" aria-label="${escapeAttr(TX('ui.tx-sort'))}">${cfSortOptionsHTML(codexFilter.sort, (phylaUnlocked() ? [['phylum', ()=> TX('ui.tx-sort-phylum')]] : []).concat([['advance', ()=> TX('ui.tx-sort-advance')]]))  }</select>
+      <button type="button" class="btn small" id="cxSortDir">${escapeHtml(cfDirLabel(codexFilter.dir))}</button>
+      ${codexSeparateAllowed() ? `<button type="button" class="btn small ${codexGrouped() ? 'primary' : ''}" id="cxSeparate" aria-pressed="${codexGrouped()}" title="Split the Codex by where cards come from">${codexGrouped() ? '🗂️ Separated' : '🗂️ All together'}</button>` : ''}
+      <select id="cxGroupBy" title="Split the Codex by where cards come from" ${adminModeEnabled && codexGrouped() ? '' : 'hidden'}>
+        <option value="advance" ${(codexFilter.groupBy||'advance')==='advance'?'selected':''}>View by: Advancement</option>
+        <option value="tiers" ${codexFilter.groupBy==='tiers'?'selected':''}>View by: Tiers</option>
+        <option value="skirmish" ${codexFilter.groupBy==='skirmish'?'selected':''}>View by: Skirmishes</option>
+        <option value="pack" ${codexFilter.groupBy==='pack'?'selected':''}>View by: Card packs</option>
+        <option value="event" ${codexFilter.groupBy==='event'?'selected':''}>View by: Events</option>
+        ${adminModeEnabled ? `<option value="unassigned" ${codexFilter.groupBy==='unassigned'?'selected':''}>View by: Unassigned</option>` : ''}
+      </select>
+      ${adminModeEnabled ? `<label class="cx-test-toggle u4-switch ${codexShowUnseen ? 'is-on' : ''}" title="Admin: also show cards this account hasn't seen yet"><input type="checkbox" role="switch" id="cxShowUnseen" ${codexShowUnseen ? 'checked' : ''}> 👁 Show unseen</label>` : ''}
+      <label class="cx-test-toggle u4-switch ${codexFlatById ? 'is-on' : ''}" title="One list of every card, by card number, 40 a page (no sections)"><input type="checkbox" role="switch" id="cxFlatById" ${codexFlatById ? 'checked' : ''}> 🔢 All by ID</label>
+      <select id="cxViewMode" title="Grid display density">
+        <option value="album" ${codexViewMode==='album'?'selected':''}>${escapeHtml(TX('ui.codex-view-album'))}</option>
+        <option value="compressed" ${codexViewMode==='compressed'?'selected':''}>View: Compressed</option>
+        <option value="full" ${codexViewMode==='full'?'selected':''}>View: Full Art</option>
+      </select>
+      ${devModeEnabled ? `<label class="cx-test-toggle u4-switch ${codexFilter.showTest ? 'is-on' : ''}" title="Show only test cards. They are hidden from the Codex by default."><input type="checkbox" role="switch" id="cxShowTest" ${codexFilter.showTest?'checked':''}> 🧪 Test cards</label>` : ''}
+    </div>
+    <div class="cx-holder" id="cxKindHolder" hidden>${codexKindRowHTML()  }</div></div>
+    <div class="cx-skill-active" id="cxSkillActive" hidden></div>
+    <span id="codexResultCount"></span>
+    <div class="${codexViewMode==='album' ? 'al-host' : 'grid-view'} ${codexViewMode==='full'?'full-art':''}" id="codexGrid"></div>
+    ${(codexStatsDefs = defs, codexStatsHTML(defs))}`;
+  { let t = null; document.getElementById('cxSearch').addEventListener('input', e=>{ codexFilter.q = e.target.value; clearTimeout(t); t = setTimeout(renderCodexGrid, 120); }); }
+  { const sep = document.getElementById('cxSeparate'); if(sep) sep.onclick = ()=>{ codexSeparate = !codexGrouped(); try{ localStorage.setItem('bramblewood_codex_separate', codexSeparate ? '1' : '0'); }catch(e){} sep.classList.toggle('primary', codexSeparate); sep.setAttribute('aria-pressed', codexSeparate); sep.textContent = codexSeparate ? '🗂️ Separated' : '🗂️ All together'; const gb = document.getElementById('cxGroupBy'); if(gb) gb.hidden = !(adminModeEnabled && codexSeparate); renderCodexGrid(); }; }
+  wireCodexIconBar(body);
+  document.getElementById('cxGroupBy').addEventListener('change', e=>{ codexFilter.groupBy = e.target.value; renderCodexGrid(); });
+  { const su = document.getElementById('cxShowUnseen'); if(su) su.addEventListener('change', ()=>{ codexShowUnseen = su.checked; renderCodexGrid(); }); }
+  { const fb = document.getElementById('cxFlatById'); if(fb) fb.addEventListener('change', ()=>{ codexFlatById = fb.checked; try{ localStorage.setItem('bramblewood_codex_flat_v1', codexFlatById ? '1' : '0'); }catch(e){} codexPage = 0; renderCodexGrid(); }); }
+  u4WireToggles(document.getElementById('codexToolbar'));
+  document.getElementById('cxArch').addEventListener('change', e=>{ codexFilter.archetype = e.target.value; renderCodexGrid(); });
+  document.getElementById('cxMechLine').addEventListener('change', e=>{ codexFilter.mechLine = e.target.value; renderCodexGrid(); });
+  { const ph = document.getElementById('cxPhylum'); if(ph) ph.addEventListener('change', e=>{ codexFilter.phylum = e.target.value; renderCodexGrid(); }); }
+  { const an = document.getElementById('cxAnimal'); if(an) an.addEventListener('change', e=>{ codexFilter.animal = e.target.value; renderCodexGrid(); }); }
+  document.getElementById('cxSort').addEventListener('change', e=>{ codexFilter.sort = e.target.value; renderCodexGrid(); });
+  document.getElementById('cxSortDir').addEventListener('click', (e)=>{
+    codexFilter.dir = codexFilter.dir==='desc'?'asc':'desc';
+    e.currentTarget.textContent = cfDirLabel(codexFilter.dir);
+    renderCodexGrid();
+  });
+  document.getElementById('cxViewMode').addEventListener('change', e=>{
+    const was = codexViewMode; codexViewMode = e.target.value; uiStickySave('codexView', {mode: codexViewMode === 'compressed' ? 'grid' : codexViewMode});
+    document.getElementById('codexGrid').classList.toggle('full-art', codexViewMode==='full');
+    if((was === 'album') !== (codexViewMode === 'album')) renderCodexGrid();
+  });
+  { const su = document.getElementById('cxSub'); if(su) su.addEventListener('change', e=>{ codexFilter.sub = e.target.value; codexFilterBadge(); renderCodexGrid(); }); }
+  { const se = document.getElementById('cxSeries'); if(se) se.addEventListener('change', e=>{ codexFilter.series = e.target.value; codexFilterBadge(); renderCodexGrid(); }); }
+  { const ra = document.getElementById('cxRarity'); if(ra) ra.addEventListener('change', e=>{ codexFilter.rarity = e.target.value; codexFilterBadge(); renderCodexGrid(); }); }
+  wireCodexSkillFilter();
+  wireCodexKindRow();
+  edCodexCreateBtn(body);
+  const cxShowTest = document.getElementById('cxShowTest');
+  if(cxShowTest) cxShowTest.addEventListener('change', e=>{ codexFilter.showTest = e.target.checked; renderCodexGrid(); });
+  renderCodexGrid();
+}
 function ui3TintHTML(d){
   const t = ui3TintKeys(d); if(!t.length) return '';
   return `<i class="ui3-tint" aria-hidden="true" data-tint="${t.map(x=> x[0]).join(' ')}" style="${t.map((x, i)=> `--t${i + 1}:${x[1]}`).join(';')}"></i>`;
@@ -280,6 +418,7 @@ function triggerIsOff(t, live, d){ return !!(live && (live.wait>0 || live.stunne
 function trigLeadIcon(t){ const on = t && t.on; return on === 'perTurn' ? '🕐' : on === 'onSacrifice' ? '🦷' : on === 'onPitch' ? '🃏' : eng28DeathTrig(t) ? '💀' : on === 'onSpawn' ? '⬆️' : on === 'onPlay' ? '🐾'   : '⚡'; }
 function cp1Sig(m, rows, pid){ try{ const eng = m.engine; if(!eng || !eng.pipProgress) return ''; let o = '';
   [].concat(rows.left, rows.center, rows.right).forEach(c=>{ if(c && c.hp > 0 && c.defId) o += eng.pipProgress(m.players, pid, c).map(r=> r.left).join(',') + ';'; }); return o.replace(/[;,]/g, '') ? o : ''; }catch(e){ return ''; } }
+function loadCardStats(){ try{ const o = JSON.parse(localStorage.getItem(CARD_STATS_KEY) || 'null'); if(o && typeof o === 'object' && !Array.isArray(o)) return o; }catch(e){} return {}; }
 function nodeRewardCardIds(mapId, nodeKey){
   const defs = getCardDefs();
   return Object.keys(defs).filter(id=>{ const s = cardSourceOf(defs[id]); return s.kind==='map' && s.id===mapId && s.node===nodeKey && !isUnattainable(defs[id]) && !isEquipmentDef(defs[id]) && !isEasterEgg(defs[id]); });
@@ -295,6 +434,11 @@ function mountEditorSide(){ return ensureGroup("admin").then(()=> mountEditorSid
 function renderEditorInner(){ return ensureGroup("admin").then(()=> renderEditorInner.apply(this, arguments)); }
 function eng39KindOf(){ return ensureGroup("admin").then(()=> eng39KindOf.apply(this, arguments)); }
 function readEditorFormIntoCard(){ return ensureGroup("admin").then(()=> readEditorFormIntoCard.apply(this, arguments)); }
+function cloudAuthBusyAdd(d){ cloudAuthBusy = Math.max(0, cloudAuthBusy + d); if(d > 0) cloudAuthBusyAt = Date.now(); cloudPendingChanged(); }
+function ui12ScheduleCloudRetry(uid){
+  const wait = ui12CloudRetryN < 6 ? 15000 : 60000; ui12CloudRetryN++;
+  setTimeout(()=>{ if(cloudUserId === uid && !cloudSyncSettled() && cloudSessionUser && cloudSessionUser.id === uid) applySessionIdentity(cloudSessionUser).then(()=>{ if(cloudSyncSettled()) fix3AfterSignIn(true); }); }, wait);
+}
 function isSignedIn(){ return !!cloudUserId && !cloudIsAnonymous; }
 function cloudMe(uid, cols){ return sbClient.from('profiles').update({last_seen_at: new Date().toISOString()}).eq('id', uid).eq('invites.status', 'pending').gte('invites.created_at', cloudSince()).select(cols).maybeSingle(); }
 function cloudAnswer(k, uid){ const c = cloudAsked, p = c && c.uid === uid && Date.now() - c.at < 20000 && c[k]; if(!p) return CLOUD_ASK[k](uid); c[k] = null; return p; }
@@ -305,6 +449,7 @@ function walletStep(w, rec){ if(typeof cloudCardAdmin !== 'undefined' && cloudCa
   const up = k=> w[k] - Number(rec.b[k]), over = Object.keys(WALLET_CAP).filter(k=> k in w && rec.b[k] != null && up(k) > WALLET_CAP[k]); if(!over.length || over.some(k=> up(k) > WALLET_CAP[k] + (Number((rec.g || {})[k]) || 0))) return w;
   const o = Object.assign({}, w); over.forEach(k=>{ o[k] = Number(rec.b[k]) + WALLET_CAP[k]; }); return o; }
 function walletFresh(){ if(Math.abs(Date.now() - walletSeenAt) < 60000 || !walletRec(cloudUserId) || cloudCurPushInFlight || cloudLooking) return; if(cloudJoined) cloudLook(10000); else { walletSeenAt = Date.now(); walletRead(); } }
+async function walletBooked(ask, did){ try{ cloudPushCurrencies(); await walletIdle(); }catch(e){} const r = await ask(); if(did(r)) await walletRead(); return r; }
 async function cloudPullState(){
   if(!sbClient || !cloudUserId) return false;
   let ok = true;
@@ -339,6 +484,7 @@ async function cloudPullState(){
   try{ await deckSyncPull('load'); }catch(e){}
   return ok;
 }
+function cloudBlossomsColumnMissing(error){ return !!error && /blossoms/i.test(error.message || ''); }
 function net1Stable(v){ return Array.isArray(v) ? '[' + v.map(net1Stable).join(',') + ']' : v && typeof v === 'object' ? '{' + Object.keys(v).sort().map(k=> JSON.stringify(k) + ':' + net1Stable(v[k])).join(',') + '}' : JSON.stringify(v === undefined ? null : v); }
 function cloudPushDecks(now){
   if(!sbClient || !isSignedIn()) return;
@@ -355,6 +501,7 @@ function deckSyncTouch(decks, now){
     next[d.id] = h; });
   deckSyncHashes = next; return n;
 }
+function deckSyncRetrySoon(){ if(deckSyncRetryTimer) return; deckSyncRetryTimer = setTimeout(()=>{ deckSyncRetryTimer = null; if(isSignedIn()) deckSyncPull('retry'); }, DECK_SYNC_RETRY_MS); }
 function deckSyncOnWake(){
   if(!isSignedIn() || (typeof document !== 'undefined' && document.hidden)) return;
   const t = Date.now(); if(t - deckSyncLastWake < DECK_SYNC_WAKE_MS) return; deckSyncLastWake = t;
@@ -362,7 +509,16 @@ function deckSyncOnWake(){
   deckSyncPull('wake');
 }
 function fix3SignupPending(uid){ try{ const v = localStorage.getItem(FIX3_SIGNUP_PENDING_KEY); return !!v && !!uid && v === String(uid); }catch(e){ return false; } }
+function fix3RememberAuthReturn(){ try{ const sp = fix3AuthSpot(); if(sp) sessionStorage.setItem(FIX3_AUTH_RETURN_KEY, JSON.stringify(sp)); }catch(e){} }
 function saveRatingLocal(){ try{ localStorage.setItem('bramblewood_arena_rating', String(myRating)); }catch(e){} soonCheckMilestones(); }
+function grantCurrency(kind, amount){
+  walletAdopt();
+  if(!CURRENCY_META[kind] || !(amount>0)) return;
+  if(kind === 'kroon' && KROONI_RETIRED) return;
+  myCurrencies[kind] = (myCurrencies[kind]||0) + amount; walletGranted(kind, amount);
+  try{ if(typeof cheat2NoteGrant === 'function') cheat2NoteGrant(kind, amount); }catch(e){}
+  saveCurrencies();
+}
 function econMult(src, kind){ if(kind && ECON_HALVED_KINDS.indexOf(kind) < 0) return 1; const m = ECON_INCOME_MULT[src]; return m == null ? 1 : m; }
 function econScaleTable(src, t){ const one = r=>{ if(r && typeof r === 'object') Object.keys(r).forEach(k=>{ if(typeof r[k] === 'number' && ECON_HALVED_KINDS.indexOf(k) >= 0) r[k] = econScale(src, k, r[k]); }); };
   if(Array.isArray(t)) t.forEach(one); else if(t && typeof t === 'object') Object.keys(t).forEach(k=> one(t[k])); return t; }
@@ -414,10 +570,12 @@ function pitchingUnlocked(){
   if(open){ try{ localStorage.setItem(PITCH_OPEN_KEY, '1'); }catch(e){} }
   return open;
 }
+function loadPitchHeld(){ try{ return JSON.parse(localStorage.getItem(PITCH_HELD_KEY) || '[]'); }catch(e){ return []; } }
 function loadCardCopies(){
   try{ const raw = localStorage.getItem('bramblewood_arena_card_copies'); if(raw){ const obj = JSON.parse(raw); if(obj && typeof obj==='object') return obj; } }catch(e){}
   return {};
 }
+function copyIsPlain(c){ return !(c && (c.foil || c.shiny || c.skin)) && !(c && c.uid && typeof socketGemByUid === 'function' && socketGemByUid(c.uid)); }
 function copyModelOn(){ try{ return ensureCopyModel(); }catch(e){ return false; } }
 function bwAdminWarm(){ if(adminModeEnabled) setTimeout(()=> ensureGroup('admin').catch(()=>{}), 0); }
 function testRuleOn(k){ try{ return !!(adminModeEnabled && testRulesStored()[k]); }catch(e){ return false; } }
@@ -432,7 +590,31 @@ function migrateRenamedCardIds(){
 function castleLeveled(base, L){ return base ? Object.assign({}, base, {health: (base.health||30) + L, level: L}) : base; }
 function myCastleDef(){ const base = CHARACTER_DEFS[myCharacterId] || CHARACTER_DEFS['castle']; return brambleChar(castleLeveled(base, castleLevelOf(base && base.id))); }
 function saveMyDecks(skipCloudPush){ try{ deckSyncTouch(myDecks); }catch(e){}   try{ localStorage.setItem('bramblewood_arena_decks', JSON.stringify(myDecks)); }catch(e){} if(!skipCloudPush) cloudPushDecks(); }
+function switchActiveDeck(id){
+  const d = myDecks.find(x=>x.id===id);
+  if(!d) return;
+  activeDeckId = id; saveActiveDeckId();
+  myDeckCounts = Object.assign({}, d.counts||{}); myDeckLooks = d.looks ? JSON.parse(JSON.stringify(d.looks)) : legacyDeckLooks(myDeckCounts);
+  myCharacterId = d.characterId || 'castle';
+  myLeaderId = deckLeaderIdOf(d);
+  deckGlobalsLoading = true;
+  try{ saveMyDeck(); saveMyCharacter(); saveMyLeader(); } finally { deckGlobalsLoading = false; }
+}
 function saveCardEnchants(){ try{ localStorage.setItem('bramblewood_enchants_v1', JSON.stringify(myCardEnchants)); }catch(e){} }
+function cardHasSocket(d){ return socketSlotsOf(d) > 0; }
+function socketSlotsOf(d){ if(!d || d.token || d.hero || d.cardType   || d.field || (d.attack == null && d.health == null)) return 0;
+  return (SOCKET_RANKS.includes(socketRankOf(d)) ? 1 : 0) + socketExtraOf(d); }
+function gemParts(k){ return k ? String(k).split('+').filter(x=> x) : []; }
+function socketGemOfBest(id){ socketsNormalize(id); const a = myCardCopies[id] || [], i = bestCopyIdx(id); return i >= 0 ? socketGemOfCopy(id, a[i]) : null; }
+function loadDungeonRun(){
+  try{
+    const raw = localStorage.getItem(DUNGEON_RUN_KEY);
+    if(!raw) return null;
+    const parsed = JSON.parse(raw);
+    if(!parsed || typeof parsed.deckCounts!=='object' || !(parsed.stage>=1)) return null;
+    return parsed;
+  }catch(e){ return null; }
+}
 function myGhostOwnerId(){ return cloudUserId || 'local-player'; }
 function progressSnapshot(){ const d = {}; PROGRESS_KEYS.forEach(k=>{ try{ const v = localStorage.getItem(k); if(v!=null) d[k] = v; }catch(e){} }); return d; }
 function progressScore(snap){
@@ -448,6 +630,18 @@ function progressScore(snap){
 function sf1ProgressDelta(k, snap){
   const set = {}; Object.keys(snap).forEach(n=>{ if(sf1Print(snap[n]) !== k[n]) set[n] = snap[n]; });
   return {set, unset: PROGRESS_KEYS.filter(n=> k[n] && !(n in snap))};
+}
+function questsJoin(a, b){
+  let A = null, B = null; try{ A = JSON.parse(a); B = JSON.parse(b); }catch(e){} if(!A || !B || typeof A !== 'object' || typeof B !== 'object') return a;
+  const o = Object.assign({}, B, A), both = (x, y)=> Array.from(new Set([].concat(x || [], y || []))), later = (x, y)=> String(x || '') > String(y || ''), take = l=> l.forEach(k=>{ o[k] = B[k]; });
+  if(later(B.week, A.week)) take(['week', 'weekly', 'claimedWeekly']);
+  else if(A.week && A.week === B.week){ o.claimedWeekly = both(A.claimedWeekly, B.claimedWeekly); o.weekly = Object.assign({}, A.weekly); Object.entries(B.weekly || {}).forEach(([k, v])=>{ if(!(o.weekly[k] >= v)) o.weekly[k] = v; }); }
+  if(later(B.day, A.day)) take(['day', 'daily', 'claimedDaily', 'dailyList', 'swapUsed']);
+  else if(A.day && A.day === B.day){ const n = (q, x)=> (q.daily || {})[x.counter] || 0, done = (q, x)=> Math.max(0, Math.min(x.goal, n(q, x) - (x.base || 0))), at = (x, p)=> Object.assign({}, x, {base: n(A, x) - p}), L = (A.dailyList || []).slice();
+    (B.dailyList || []).forEach(y=>{ const i = L.findIndex(x=> x.slot === y.slot), x = L[i];
+      if(!x) L.push(at(y, done(B, y))); else if(x.id === y.id) L[i] = at(x, Math.max(done(A, x), done(B, y))); else if(!(A.claimedDaily || []).includes(x.id) && ((B.claimedDaily || []).includes(y.id) || (B.swapUsed && !A.swapUsed))) L[i] = at(y, done(B, y)); });
+    o.dailyList = L; o.claimedDaily = both(A.claimedDaily, B.claimedDaily); o.swapUsed = !!(A.swapUsed || B.swapUsed); }
+  return JSON.stringify(o);
 }
 async function sf1ProgressSend(uid, snap, h, now, shrinkOk){
   const T = ()=> sbClient.from('player_progress'), at = new Date(now).toISOString(), last = sf1ProgressMarkOf(uid, true), mark = shrinkOk ? null : sf1ProgressMarkOf(uid);
@@ -959,6 +1153,7 @@ function mapBossNode(map){
   return fb[fb.length - 1] || bs[bs.length - 1] || null;
 }
 function mapUsesSheet(map, node){ return !!node && !adminModeEnabled && conquestDetailsKey !== node.key && !node.pro && !node.virtual && node.kind !== 'tutorial' && !map.endless && !map.tower && !isDailyDungeonMap(map) && !node.skirm && !c13NodeIsAdminTest(map.id); }
+function activeRaidDef(){ const live = liveRaidDefs(); return live.find(d=> d.id === selectedRaidId) || live[0] || null; }
 function loadRaidLocalRestarts(){ try{ return JSON.parse(localStorage.getItem(RAID_RESTARTS_KEY) || '[]') || []; }catch(e){ return []; } }
 function myRaidInstance(def, cycle){ const n = raidInstanceMap()[def.id + ':' + cycle] | 0; return n > 1 ? n : 1; }
 function currentRaidAttempts(def, cycle, inst){
@@ -967,6 +1162,20 @@ function currentRaidAttempts(def, cycle, inst){
   return live.concat(raidOwnAttempts(def, cycle).filter(a=> !a.pushed)).filter(a=> (a.instance || 1) === inst);
 }
 function raidStageText(stage){ return RaidM && RaidM.describeStage ? RaidM.describeStage(stage, raidStageOpts()) : ''; }
+function wireRaidPanel(){
+  const def = activeRaidDef(); if(!def) return;
+  document.querySelectorAll('[data-raid-part]').forEach(b=> b.addEventListener('click', ()=>{ if(b.classList.contains('is-blocked')){ showToast(raidNoTicketsText(), 'error'); return; } startRaidPartMatch(def, b.dataset.raidPart); }));
+  document.querySelectorAll('.raid2-panel [data-raid-hub]').forEach(b=> b.addEventListener('click', ()=>{ raidView = 'hub'; renderRaidSubTab(document.getElementById('playSubBody')); }));
+  document.querySelectorAll('.raid2-panel [data-raid-restart]').forEach(b=> b.addEventListener('click', async ()=>{ if(await confirmAdminRestartRaid(def)) renderRaidSubTab(document.getElementById('playSubBody')); }));
+  document.querySelectorAll('[data-raid-leader]').forEach(b=> b.addEventListener('click', ()=> openLoadoutPicker('leader', {raidDef: def})));
+  const claims = raidClaimsFor(def);
+  document.querySelectorAll('.raid2-panel [data-raid-claim]').forEach(b=> b.addEventListener('click', ()=>{ claimRaidReward(def, claims[+b.dataset.raidClaim]); renderRaidSubTab(document.getElementById('playSubBody')); }));
+  const eb = document.getElementById('raidEditBtn'); if(eb) eb.addEventListener('click', ()=> openRaidEditor(def.id));
+  document.querySelectorAll('[data-raid-admin-dmg]').forEach(b=> b.addEventListener('click', async ()=>{ if(!adminModeEnabled) return; b.disabled = true;
+    try{ const r = await adminRaidDamage(def, Number(b.dataset.raidAdminDmg)); showToast(TX('toast.admin-raid-damage-dealt', {toLocaleString: r.dealt.toLocaleString(raidLocale()), v2: r.live ? ' (live)' : ' (this browser only)'}), 'ok'); }catch(e){ showToast((TX('toast.admin-damage-failed') + ' ') + ((e && e.message) || e), 'error'); }
+    renderRaidSubTab(document.getElementById('playSubBody')); }));
+  try{ fxHook('raidPanel', document.querySelector('.raid2-panel'), def); }catch(e){}
+}
 function raidBossBR(def, f, b){
   const defs = Object.assign({}, getCardDefs(), (b && b.overlay) || {}), cfg = (b && b.cfg) || {}, deck = cfg.deck || (f && f.deck) || {};
   const rows = Math.max(1, (cfg.rows || 3) | 0), n = Object.values(deck).reduce((a, c)=> a + (c|0), 0);
@@ -982,6 +1191,22 @@ function raidBossBR(def, f, b){
   const decks = rows * perDeck;
   return {total: Math.max(0, Math.round(decks + setUp + bossUnits + commons)), rows, perDeck: Math.round(perDeck), decks: Math.round(decks), setUp: Math.round(setUp), setUpCards: start.length,
     bossUnits: Math.round(bossUnits), bossUnitN, hpBonus: bonus, commons: Math.round(commons), commonN};
+}
+function renderRaidSubTab(body){
+  try{ if(loadDialogueFlags()['raidgate_note']) setDialogueFlag('raidgate_note', false); }catch(e){}
+  const wrapEl = document.getElementById('appWrap');
+  if(wrapEl) wrapEl.classList.remove('wide-map');
+  body.innerHTML = `
+    ${(RaidM && activeRaidDef()) ? (raidView === 'raid' ? raidPanelHTML() : raidHubHTML()) : offlineRaidPanelHTML()  }
+    ${ONLINE_RAID_VISIBLE ? `<details class="online-raid-details"><summary>🌐 Online Raid (needs sign-in)</summary><div id="onlineRaidBody"></div></details>` : ''}
+    <section class="rh-later"><h3>${escapeHtml(TX('ui.uiswarm1-raid-later'))}</h3>
+      <ul>${RAID_PREVIEWS.map(p=> `<li title="${escapeAttr(p.blurb)}"><i aria-hidden="true">${p.icon}</i><span>${p.name}</span></li>`).join('')}</ul>
+    </section>`; 
+  const onlineBody = document.getElementById('onlineRaidBody');
+  if(onlineBody) renderOnlineRaidPanel(onlineBody);
+  const orBtn = document.getElementById('offlineRaidFightBtn');
+  if(orBtn) orBtn.addEventListener('click', startOfflineRaidMatch);
+  if(raidView === 'raid') wireRaidPanel(); else wireRaidHub(body);
 }
 function loadFactionChoice(){ try{ return localStorage.getItem('bramblewood_arena_faction') || null; }catch(e){ return null; } }
 function saveTutorialStage(n){ try{ localStorage.setItem('bramblewood_arena_tutorial_stage', String(n)); }catch(e){} }
@@ -1058,6 +1283,8 @@ function startTutorialMatch(stage, arrangedIds, opts){
   switchTab('play');
   if(matchState.pendingLeaderId){ const m = matchState; setTimeout(()=> tutorialLeaderJoin(m), 1100); }
 }
+function isFactionPoolDef(d){ const s = d && cardSourceOf(d); return !!(s && s.kind === 'pack' && (parseInt(s.tier, 10) || 1) === 11); }
+function fightPayTake(id){ const v = fightPayRead(); if(!v[id]) return false; delete v[id]; fightPayPut(v); return !fightPayRead()[id]; }
 async function fightPayResume(){
   const uid = cloudUserId;
   for(const [id, e] of Object.entries(fightPayRead())){ if(!e || e.uid !== uid || fightPayOwn.has(id)) continue;
@@ -1108,6 +1335,7 @@ function bossEntrance(node, lair){
   }
   try{ if(battleWeather && battleWeather.wave){ const b = bf.getBoundingClientRect(), c = castle && castle.getBoundingClientRect(); if(c) battleWeather.wave((c.left + c.width/2 - b.left)/b.width, Math.max(0.05, (c.bottom - b.top)/b.height), [1, 0.7, 0.45], 1, 900); } }catch(e){}
 }
+function skaud1RetireDef(d){ const L = eng35Lib(); return L && L.retireDef && d ? L.retireDef(d) : d; }
 function flairLairMatch(m){ try{ const cn = m && m.mode === 'conquest' && m.conquestNode; if(!cn) return false; const map = CONQUEST_MAPS.find(x=> x.id === cn.mapId); return flairLairNode(map, map && map.nodes.find(n=> n.key === cn.nodeId)); }catch(e){ return false; } }
 function vis3NodeFrameHTML(node){
   const b = baseKind(node && node.kind || '');
@@ -1146,6 +1374,37 @@ async function loadRaidBosses(){
     cloudRaidBosses = data || []; cloudRaidBossesError = false;
   }catch(e){ cloudRaidBosses = []; cloudRaidBossesError = true; }
   if(document.getElementById('playSubBody') && playSubTab==='raid' && !matchState) renderRaidSubTab(document.getElementById('playSubBody'));
+}
+function renderOnlineRaidFeed(){
+  const el = document.getElementById('onlineRaidFeed');
+  if(!el) return;
+  const rows = cloudRecentRaidAttempts;
+  el.innerHTML = (rows===null) ? `<div class="empty-hint">Loading recent attempts…</div>`
+    : (rows.length ? rows.map(raidAttemptRowHTML).join('') : `<div class="empty-hint">No attempts logged yet — be the first!</div>`);
+  if(rows && rows.length) try{ fxHook('raidFeed', el); }catch(e){}
+}
+function renderOnlineRaidPanel(body){
+  const rp = currentRaidPoints();
+  const rpNextMs = msUntilNextRaidPointTick();
+  const rpLine = rpNextMs===null ? `${rp}/${RAID_POINTS_MAX}` : `${rp}/${RAID_POINTS_MAX} ${clockText(rpNextMs)}`;
+  body.innerHTML = `
+    <div class="panel online-raid-panel">
+      <h2>🌐 Online Raid</h2>
+      <p class="panel-sub">Fixed-strength Raid Bosses, open to everyone right away — your rank: <b>${escapeHtml(rankLabel('collection'))}</b>. Each attempt costs ${RAID_POINTS_COST}🎫 Raid Point and ${ENERGY_COST.onlineRaid}⚡ Energy.</p>
+      <div class="energy-pill raid-points-pill ${rp<RAID_POINTS_COST?'energy-low':''}" title="Raid Points: needed for Online Raid attempts. Refills 1 every 6 hours.">${rpLine.replace(/^(\d+\/\d+)/, '$1🎫')}</div>
+      ${cloudRaidBosses===null ? `<div class="empty-hint">Loading raid bosses…</div>`
+        : (cloudRaidBosses.length ? `<div class="conquest-nodes" id="onlineRaidNodeList">${cloudRaidBosses.map(onlineRaidBossCardHTML).join('')}</div>`
+          : `<div class="empty-hint">${cloudRaidBossesError ? 'Couldn’t reach the raid server right now — try again shortly.' : 'No raid is open right now. The next one is on its way — see “Coming Up” below.'}</div>`)}
+    </div>
+    <div class="panel online-raid-feed-panel"><h2>📜 Recent Attempts</h2>
+      <div id="onlineRaidFeed" class="raid-attempts-feed"><div class="empty-hint">Loading recent attempts…</div></div>
+    </div>`;
+  document.querySelectorAll('#onlineRaidNodeList .cn-fight').forEach(btn=>{
+    const bossId = btn.getAttribute('data-bossid');
+    btn.addEventListener('click', ()=> requireSignIn('to fight in Online Raid', ()=> startRaidMatch(bossId)));
+  });
+  setCloudPill(cloudReady, cloudReady ? (isSignedIn()?'Cloud sync active':'Playing as guest — sign in to sync and fight') : '');
+  loadRecentRaidAttempts();
 }
 function deckCopyProblem(counts){
   const defs = getCardDefs();
@@ -1758,6 +2017,11 @@ async function forgePromote(btn){
   forgeBusy = false; forgePromotePick = null; forgeSelectedId = to; renderForge();
   showToast(TX('toast.was-promoted-to', {name: escapeHtml(d.name), v2: escapeHtml(defs[to].name), v3: changed ? ' Your decks have the new card.' : ''}), 'ok');
 }
+function giftFounderRenameTicket(guild){
+  if(!guild || !(Date.parse(guild.created_at) < RENAME_TICKET_GIFT_BEFORE)) return false;
+  try{ if(localStorage.getItem(RENAME_TICKET_GIFT_KEY) === '1') return false; localStorage.setItem(RENAME_TICKET_GIFT_KEY, '1'); }catch(e){ return false; }
+  addRenameTickets(1); return true;
+}
 function wireHomeMenuFlourish(root){
   root.querySelectorAll('.home-menu-btn, .home-menu-btn-small').forEach(btn=>{
     const maxTilt = btn.classList.contains('home-menu-btn') ? 10 : 6;
@@ -1863,8 +2127,136 @@ function fightRailSync(){
   { const mk = ()=>{ const bf2 = document.getElementById('battlefieldEl'); if(!bf2 || innerWidth < 900) return; const v = Math.max(10, Math.round(innerWidth - bf2.getBoundingClientRect().right - 82)) + 'px', st = document.documentElement.style; if(st.getPropertyValue('--rail-r') !== v) st.setProperty('--rail-r', v); }; mk(); requestAnimationFrame(mk); }
 }
 function packGlint(){ return ensureGroup("pack").then(()=> packGlint.apply(this, arguments)); }
+function factionCardsOfMine(){
+  const defs = getCardDefs(), fp = FACTION_PACKS[myFactionPackId()]; if(!fp) return [];
+  const want = fp.faction === 'hummingbirds' ? 'tribes' : '';
+  return Object.keys(defs).filter(id=>{ const d = defs[id]; if(!d || d.token || d.test || isUnattainable(d)) return false; const src = cardSourceOf(d); if(src.kind !== 'pack' || (parseInt(src.tier, 10)||1) !== 11) return false; const side = src.side || ''; return side === want || side === 'shared'; });
+}
+function loadJourneys(){ try{ const o = JSON.parse(localStorage.getItem(JOURNEYS_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; } }
 function armouryOpen(){ try{ if(featureUnlocked('deck')) return true; const sp = FEATURE_SPOTS.find(x=> x.key === 'deck'); return !!(sp && spotAvailable(sp, loadConquestProgress())); }catch(e){ return true; } }
 function openPackAnimation(){ return ensureGroup("pack").then(()=> openPackAnimation.apply(this, arguments)); }
+async function myGuildRead(cols){
+  const { data, error } = await sbClient.from('guild_members').select(`guild:guilds(${cols}levels:guild_skill_levels(skill,level),seeds:guild_seeds(seeds))`).eq('profile_id', cloudUserId).maybeSingle();
+  if(error) throw error; if(!data || !data.guild) return null;
+  const { levels, seeds, ...guild } = data.guild, s = Array.isArray(seeds) ? seeds[0] : seeds;
+  if(GuildM) guildSkills = {guildId: guild.id, status: 'live', levels: GuildM.normaliseLevels(levels || []), seeds: Math.max(0, Number(s && s.seeds) || 0), at: Date.now()};
+  return guild;
+}
+async function loadMyGuild(){
+  guildDataLoaded = false; guildLoadError = false;
+  if(!sbClient || !cloudUserId){ myGuild=null; myGuildMembers=null; guildDataLoaded=true; if(currentTab==='guild') renderGuild(); return; }
+  try{
+    const guild = await myGuildRead('*,members:guild_members(profile_id,role,joined_at,profiles(display_name,rating)),');
+    if(!guild){
+      myGuild = null; myGuildMembers = null; noteGuildOwner(false);
+      resetGuildSkills();
+      loadGuildBrowseList();
+    } else {
+      const { members, ...g } = guild; myGuild = g;
+      myGuildMembers = (members || []).sort((x, y)=> String(x.joined_at) < String(y.joined_at) ? -1 : 1);
+      const me = myGuildMembers.find(m=> m.profile_id===cloudUserId);
+      noteGuildOwner(!!(me && me.role === 'owner'));
+      if(me && me.role==='owner' && giftFounderRenameTicket(g)) setTimeout(()=>{ try{ showToast(TX('toast.rename-ticket-gift'), 'ok'); }catch(e){} }, 600);
+    }
+  }catch(e){ myGuild=null; myGuildMembers=null; guildLoadError = true; }
+  guildDataLoaded = true;
+  if(currentTab==='guild') renderGuild();
+}
+async function joinGuild(guildId){
+  if(!sbClient || !cloudUserId) return {error:'Not signed in.'};
+  const g = (guildBrowseList||[]).find(x=> x.id===guildId);
+  const role = g && g.created_by===cloudUserId ? 'owner' : 'member';
+  const { error } = await sbClient.from('guild_members').insert({guild_id: guildId, profile_id: cloudUserId, role});
+  if(error) return {error: /duplicate/i.test(error.message) ? 'You\'re already in a guild — leave it first.' : error.message};
+  return {ok:true};
+}
+async function loadGuildSkills(guildId){
+  if(!GuildM || !sbClient || !guildId){ guildSkills = {guildId: guildId || null, status: 'idle', levels: {}, seeds: 0, at: Date.now()}; return guildSkills; }
+  guildSkills = Object.assign({}, guildSkills, {guildId, status: 'loading'});
+  let next;
+  try{
+    const { data, error } = await sbClient.from('guild_skill_levels').select('skill, level').eq('guild_id', guildId);
+    if(error) next = {guildId, status: GuildM.notAppliedError(error) ? 'missing' : 'error', levels: {}, seeds: 0};
+    else {
+      const s = await sbClient.from('guild_seeds').select('seeds').eq('guild_id', guildId).maybeSingle();
+      next = {guildId, status: 'live', levels: GuildM.normaliseLevels(data || []), seeds: Math.max(0, Number(s && s.data && s.data.seeds) || 0)};
+    }
+  }catch(e){ next = {guildId, status: 'error', levels: {}, seeds: 0}; }
+  guildSkills = Object.assign(next, {at: Date.now()});
+  return guildSkills;
+}
+function renderGuild(){
+  const root = document.getElementById('view-guild');
+  if(!isSignedIn()){
+    root.innerHTML = `
+      <div class="panel"><h2>🛡️ Guilds</h2>
+        <p class="panel-sub">${ONLINE_RAID_VISIBLE ? 'Sign in to create or join a guild — membership syncs across devices, same as Online Raid and the Shop.' : escapeHtml(TX('ui.guild-sign-in-syncs'))}</p>
+        <button class="btn primary" id="guildSignInBtn">🔑 Sign in</button>
+      </div>`;
+    document.getElementById('guildSignInBtn').addEventListener('click', ()=> requireSignIn('to create or join a guild', ()=>{ refreshAuthGateUI(); loadMyGuild(); }));
+    return;
+  }
+  if(!guildDataLoaded){
+    root.innerHTML = `<div class="panel"><div class="empty-hint">Loading your guild…</div></div>`;
+    loadMyGuild();
+    return;
+  }
+  if(guildLoadError){
+    root.innerHTML = `<div class="panel"><h2>🛡️ Guilds</h2>${netErrorHTML(TX('net.guild-failed'), 'guild', ()=>{ guildLoadError = false; guildDataLoaded = false; guildBrowseList = null; renderGuild(); })}</div>`;
+    return;
+  }
+  root.innerHTML = `
+    ${myGuild ? guildRosterPanelHTML(myGuild, myGuildMembers||[]) + guildSkillsPanelHTML(myGuild, myGuildMembers||[])   + guildShopPanelHTML()   : guildBrowseCreatePanelHTML()}`;
+  if(myGuild){
+    wireGuildShop(root);
+    const renameBtn = document.getElementById('guildRenameBtn');
+    wireGuildSkills(root);
+    if(renameBtn) renameBtn.addEventListener('click', openGuildRenameDialog);
+    const leaveBtn = document.getElementById('guildLeaveBtn');
+    if(leaveBtn) leaveBtn.addEventListener('click', async ()=>{
+      if(!(await bwAsk(TX('dialog.leave-you-can-rejoin-or-found', {name: myGuild.name})))) return;
+      leaveBtn.disabled = true;
+      const res = await leaveGuild();
+      if(res.error){ leaveBtn.disabled = false; showToast(TX('toast.couldn-t-leave-the-guild', {err: res.error}), 'error'); return; }
+      myGuild=null; myGuildMembers=null;
+      loadMyGuild();
+    });
+  } else {
+    const form = document.getElementById('guildCreateForm');
+    if(form) form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('guildNameInput').value.trim();
+      const tag = document.getElementById('guildTagInput').value.trim().toUpperCase();
+      const icon = document.getElementById('guildIconInput').value.trim() || '🛡️';
+      const msgEl = document.getElementById('guildCreateMsg');
+      msgEl.textContent = 'Creating…'; msgEl.classList.remove('is-err');
+      let res;
+      try{ res = await createGuild(name, tag, icon); }catch(err){ res = {error: netErrText(err)}; }
+      if(res.error){
+        msgEl.textContent = res.error; msgEl.classList.add('is-err');
+        showToast(res.error, 'error');
+        if(res.halfDone) loadGuildBrowseList();
+        return;
+      }
+      myGuild=null; myGuildMembers=null;
+      loadMyGuild();
+    });
+    if(guildBrowseList===null) loadGuildBrowseList();
+    root.querySelectorAll('[data-joinguild]').forEach(b=> b.addEventListener('click', async ()=>{
+      b.disabled = true; b.textContent = 'Joining…';
+      let res;
+      try{ res = await joinGuild(b.getAttribute('data-joinguild')); }catch(err){ res = {error: netErrText(err)}; }
+      if(res.error){ showToast(res.error, 'error'); b.disabled=false; b.textContent='Join'; return; }
+      myGuild=null; myGuildMembers=null;
+      loadMyGuild();
+    }));
+  }
+}
+function aboutYouHTML(){
+  const p = loadPersonal(); const [bm, bd] = (p.birthday || '').split('-').map(Number);
+  return `<div class="ay-row"><span>🎂 Birthday</span><select id="ayBMonth" aria-label="Birthday month"><option value="">Month</option>${MONTHS.map((m, i)=> `<option value="${i+1}" ${bm===i+1?'selected':''}>${m}</option>`).join('')}</select>
+      <select id="ayBDay" aria-label="Birthday day"><option value="">Day</option>${Array.from({length:31}, (_, i)=> `<option value="${i+1}" ${bd===i+1?'selected':''}>${i+1}</option>`).join('')}</select></div>`;
+}
 function res3SaveLevelTrack(v){ try{ localStorage.setItem(RES3_LEVEL_TRACK_KEY, JSON.stringify(v)); }catch(e){} }
 function res4MonthKey(d){ d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
 function res4TrailSave(st){ try{ localStorage.setItem(RES4_TRAIL_KEY, JSON.stringify(st)); }catch(e){} }
@@ -1879,6 +2271,41 @@ function socialTeardown(){
   try{ if(GD.inviteSub && sbClient) sbClient.removeChannel(GD.inviteSub); }catch(e){} try{ GD.inviteSub = null; GD.invites = []; }catch(e){}
   Social.rows = []; Social.online = new Set(); Social.incomingInvites = []; Social.myCode = null; Social.outgoingInvite = null; Social.listError = false;
   hideInviteBanner();
+}
+function renderFriends(){
+  const root = document.getElementById('view-friends'); if(!root) return;
+  if(!isSignedIn()){
+    root.innerHTML = `<div class="panel fr-panel"><h2>👥 Friends</h2><p class="panel-sub">Add friends, see who’s online, and invite them to private matches.</p><button type="button" class="btn primary" id="frSignInBtn">Sign in to use Friends</button>
+      <div id="frExtras">${friendsExtrasHTML(0)}</div></div>`;
+    document.getElementById('frSignInBtn').onclick = ()=> requireSignIn('to use Friends', ()=>{ switchTab('friends'); });
+    wireFriendsExtras(root);
+    return;
+  }
+  if(!Social.ready){
+    const notReady = !Social.checked ? '<p class="panel-sub">Connecting…</p>'
+      : Social.initError==='network' ? netErrorHTML(TX('net.friends-failed'), 'friends', ()=>{ Social.checked = false; Social.initError = null; renderFriends(); })
+      : '<p class="panel-sub">Friends aren’t switched on yet — the database update still needs to be applied.</p>';
+    root.innerHTML = `<div class="panel fr-panel"><h2>👥 Friends</h2>${notReady}<div id="frExtras">${friendsExtrasHTML(0)}</div></div>`;
+    wireFriendsExtras(root);
+    if(!Social.checked) socialInit().then(()=>{ if(currentTab==='friends') renderFriends(); });
+    return;
+  }
+  socialLive(); cloudLook(10000);
+  net1RefreshFriendsSeen();
+  root.innerHTML = `<div class="panel fr-panel">
+      <div class="fr-head"><h2>👥 Friends</h2>
+        <div class="fr-code" title="Share this so friends can add you">Your code <b id="frMyCode">${escapeHtml(Social.myCode||'——')}</b> <button type="button" class="btn small ghost" id="frCopyCode">Copy</button></div></div>
+      <form class="fr-search" id="frSearchForm" role="search">
+        <input data-text-filter autocomplete="off" type="search" id="frSearchInput" placeholder="Friend code or player name" value="${escapeAttr(Social.searchTerm)}" aria-label="Friend code or player name">
+        <button type="submit" class="btn primary">Search</button>
+      </form>
+      <div id="frSearchResults">${searchResultsHTML()}</div>
+      <div id="frLists">${friendsListHTML()}</div>
+      ${Social.outgoingInvite ? `<div class="fr-waiting" id="frWaiting">⏳ Waiting for <b>${escapeHtml(((Registry.users._cache.get(Social.outgoingInvite.to_id)||{}).display_name)||'your friend')}</b> to accept… <button type="button" class="btn small ghost" id="frCancelInvite">Cancel invite</button></div>` : ''}
+      <div id="frExtras">${friendsExtrasHTML(socialBuckets().friends.length)}</div>
+    </div>`;
+  wireFriends();
+  wireFriendsExtras(root);
 }
 async function socialLoadInvites(){
   if(!Social.ready) return;
