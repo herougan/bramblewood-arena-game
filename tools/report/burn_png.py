@@ -2,7 +2,7 @@
 # 2026-12-30 (owner 19:06: "Do a burn chart and take your time optimising the game"): draws the burn-down of docs/perf/burn.json (points left a day,
 # beside the even pace) and, on the right, the measures: before, now, target. Same fonts and colours as roadmap_png.py.
 #   python3 tools/report/burn_png.py --out /tmp/burn.png [--today 2026-12-30]
-# An item counts as done on its "done" date (live, measured); "built" = ready on the batch, not live yet: the hollow dot under today's (2026-12-31). "measures": [{name, start, now, target, unit, note}]; lower is better.
+# "built" on a measure: its value on the batch. An item counts as done on its "done" date (live, measured); "built" = ready on the batch, not live yet: the hollow dot under today's (2026-12-31). "measures": [{name, start, now, target, unit, note}]; lower is better.
 import argparse, datetime as dt, json, os, sys
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -42,19 +42,21 @@ def main():
     if wait: # built, waiting for the release
         c2 = Y(r - wait) * S; d.line([(cx, cy + 9 * S), (cx, c2 - 7 * S)], fill=DONE, width=2 * S); d.ellipse([cx - 6 * S, c2 - 6 * S, cx + 6 * S, c2 + 6 * S], outline=DONE, width=3 * S); T(X(now) + 14, Y(r - wait) - 8, f"{r - wait} once released", f(body, 13), DONE)
     mx = 670; T(mx, 96, "What it is for", f(bold, 18)); cols = (mx, 930, 1020, 1160)
-    for c, t, an in ((cols[1], "Today", "ra"), (cols[2], "Target", "ra"), (cols[3], "Better by", "ra")): T(c, 128, t, f(body, 13), MUTED, an)
+    for c, t, an in ((cols[1], "Live", "ra"), (cols[2], "Built", "ra"), (cols[3], "Target", "ra")): T(c, 128, t, f(body, 13), MUTED, an)
     y = 152
     for m in b.get("measures", []):
         d.line([(mx * S, (y - 6) * S), (1160 * S, (y - 6) * S)], fill="#E6DFCB", width=S)
         T(mx, y, m["name"], f(bold, 15)); T(mx, y + 22, m.get("note", ""), f(body, 12), MUTED)
-        T(cols[1], y + 4, f'{num(m["now"])} {m["unit"]}', f(bold, 16), INK, "ra"); T(cols[2], y + 4, f'{num(m["target"])} {m["unit"]}', f(bold, 16), DONE, "ra")
-        T(cols[3], y + 4, f'{m["now"] / m["target"]:.0f}x', f(bold, 16), INK, "ra"); y += 52
+        T(cols[1], y + 4, f'{num(m["now"])} {m["unit"]}', f(bold, 16), INK, "ra"); T(cols[3], y + 4, f'{num(m["target"])} {m["unit"]}', f(bold, 16), MUTED, "ra")
+        if m.get("built") is not None: T(cols[2], y + 4, f'{num(m["built"])} {m["unit"]}', f(bold, 16), DONE, "ra") # ready on the batch, not live yet
+        y += 52
     y = max(y + 8, 440); T(mx, y, "Points by area", f(body, 13), MUTED); y += 22
     areas = list(dict.fromkeys(i["area"] for i in items)); big = max(sum(i["pts"] for i in items if i["area"] == k) for k in areas)
     for k in areas:
-        t = sum(i["pts"] for i in items if i["area"] == k); q = sum(i["pts"] for i in items if i["area"] == k and i["done"]); w = 300 * t / big
+        t = sum(i["pts"] for i in items if i["area"] == k); q = sum(i["pts"] for i in items if i["area"] == k and i["done"]); u = q + sum(i["pts"] for i in items if i["area"] == k and i.get("built") and not i["done"]); w = 300 * t / big
         T(mx, y + 6, k, f(body, 13), INK, "lm"); d.rounded_rectangle([(mx + 90) * S, y * S, (mx + 90 + w) * S, (y + 12) * S], 4 * S, fill=TODO)
+        if u > q: d.rounded_rectangle([(mx + 90) * S, y * S, (mx + 90 + 300 * u / big) * S, (y + 12) * S], 4 * S, fill="#B7D3AE") # built
         if q: d.rounded_rectangle([(mx + 90) * S, y * S, (mx + 90 + 300 * q / big) * S, (y + 12) * S], 4 * S, fill=DONE)
-        T(mx + 100 + w, y + 6, f"{q} of {t}", f(body, 12), MUTED, "lm"); y += 20
+        T(mx + 100 + w, y + 6, f"{q} of {t}" + (f", {u - q} built" if u > q else ""), f(body, 12), MUTED, "lm"); y += 20
     im.resize((1200, 640), Image.LANCZOS).save(a.out); print(a.out, f"{left}/{total}")
 if __name__ == "__main__": main()
