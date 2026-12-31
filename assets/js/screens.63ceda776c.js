@@ -1063,7 +1063,7 @@ const kfDone = new Set();
 function css(kind){
   if(!doc) return;
   if(!styleEl){ styleEl = doc.getElementById('bww-style'); if(!styleEl){ styleEl = doc.createElement('style'); styleEl.id = 'bww-style'; styleEl.textContent = CSS; (doc.head || doc.documentElement).appendChild(styleEl); } }
-  if(kind && !kfDone.has(kind)){ kfDone.add(kind); styleEl.textContent += lanes(kind).map(kfText).join('\n') + '\n'; }
+  if(kind && !kfDone.has(kind)){ kfDone.add(kind); const k = doc.createElement('style'); k.textContent = lanes(kind).map(kfText).join('\n'); styleEl.after(k); }
 }
 const S = {map: null, kind: null, amb: null, ambKind: null, ambN: 0, t0: 0, beat: null};
 const now = ()=> (typeof performance !== 'undefined' ? performance.now() : Date.now());

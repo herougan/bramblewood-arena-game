@@ -188,7 +188,7 @@ const kfDone = new Set();
 function css(kind){
   if(!doc) return;
   if(!styleEl){ styleEl = doc.getElementById('bww-style'); if(!styleEl){ styleEl = doc.createElement('style'); styleEl.id = 'bww-style'; styleEl.textContent = CSS; (doc.head || doc.documentElement).appendChild(styleEl); } }
-  if(kind && !kfDone.has(kind)){ kfDone.add(kind); styleEl.textContent += lanes(kind).map(kfText).join('\n') + '\n'; }
+  if(kind && !kfDone.has(kind)){ kfDone.add(kind); const k = doc.createElement('style'); k.textContent = lanes(kind).map(kfText).join('\n'); styleEl.after(k); } // 2026-12-31 (OPT9): a small sheet of its own (+= parsed the whole one again)
 }
 
 // ---- state ----

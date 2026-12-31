@@ -22,14 +22,10 @@ function overHost(){
   const po = document.getElementById('packOpenOverlay');
   return po && po.isConnected && !po.hidden && po.classList.contains('po2') && !po.classList.contains('fxl-po') ? po : document.body;
 }
-const cssDone = new Set();
-function css(key, text){
-  if(cssDone.has(key)) return; cssDone.add(key);
-  let s = document.getElementById('fx-' + TAG + '-style');
-  if(!s){ s = document.createElement('style'); s.id = 'fx-' + TAG + '-style'; document.head.appendChild(s);
-    s.textContent = `.fx${TAG}{position:fixed; left:0; top:0; pointer-events:none; z-index:1200;}\n`; }
-  s.textContent += '\n/* ' + key + ' */\n' + text;
-}
+const cssDone = new Set(); let cssEl = null, cssQ = [`.fx${TAG}{position:fixed; left:0; top:0; pointer-events:none; z-index:1200;}\n`];
+function cssAdd(text){ const s = document.createElement('style'); s.textContent = text; if(cssEl) cssEl.after(s); else{ s.id = 'fx-' + TAG + '-style'; document.head.appendChild(s); } cssEl = s; }
+function css(key, text){ if(cssDone.has(key)) return; cssDone.add(key); text = '\n/* ' + key + ' */\n' + text; if(cssQ) cssQ.push(text); else cssAdd(text); }
+Promise.resolve().then(()=>{ const q = cssQ; cssQ = null; cssAdd(q.join('')); });
 Object.assign(M, {css, layer, later, wait, centre, tileOf, rnd});
 M.hooks = M.hooks || {};
 const hr = (i, k)=>{ const x = Math.sin((i + 1)*127.1 + (k || 0)*311.7)*43758.5453; return x - Math.floor(x); };
