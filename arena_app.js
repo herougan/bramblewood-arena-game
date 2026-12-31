@@ -72774,7 +72774,7 @@ function dressEntrance(splash){
   const fan = document.getElementById('entranceFan');
   const defs = getCardDefs();
   const withArt = id=> defs[id] && defs[id].art && !defs[id].token && !defs[id].test && !defs[id].hero;
-  const pool = Object.keys(defs).filter(withArt);
+  const pool = Object.keys(defs).filter(id=> withArt(id) && !/x-bw,/.test(defs[id].art)); // PLATFORM1: not a picture that would bring a pack of forty
   const rare = pool.filter(id=> RARITY_TIER_BANDS.indexOf(defs[id].rarity||'common') >= RARITY_TIER_BANDS.indexOf('rare'));
   const pickFrom = (arr, not)=>{ const a = arr.filter(x=> !not.includes(x)); return a.length ? a[Math.floor(Math.random()*a.length)] : null; };
   // 2026-10-12 (user: "Show more cards during the card preview before you login"): five cards (three on a phone).

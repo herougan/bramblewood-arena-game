@@ -31,6 +31,14 @@ FILE = re.compile(r"(?:assets|art|fonts|licenses)/[\w./-]+\.(?:png|webp|jpe?g|sv
 # names the game puts together at run time: 'art/<folder>/' + key. A new folder here that this table does not know stops the tool.
 RUNTIME = {"art/portraits/": "art/portraits/*.png", "art/expedition/": "art/expedition/*.webp", "fonts/script/": None, "art/fields/": None, "art/": None}  # fields: FIELD_ART's built names; art/: ART_V
 
+# cards seen before and in the first fights whatever their map: the title, the two sides, the starting decks and the tutorial's rivals (measured 2026-12-31 on phone and desktop, both
+# sides; tests/platform1 fails when the first fight asks for a pack)
+EARLY = set("""otter-centurion dominion-nestguard otter-riverguard otter-shieldback anvilwhisker-otter clap-net-trapper helmeted-otter crimson-wing-duelist-cadet cobalt-talon-skirmisher daily-post
+  hush-wing-spy duckling pond-duck cottontail pond-trout silver-minnow acorn-chipmunk chipmunk-forager earthworm harvest-mouse meadow-frog otter-kit river-carp fleetfootd violet-vane-fletcher
+  crimson-wing-recruit honey-bee burrow-rabbit duck-paddler farm-dog sheep bee-drone bee-knight rabbit-kit river-warden otter-guard sunspire-envoy riverwing-envoy meerkat-wayfarer
+  sunthroat-courier mosswing-laborer otter-paddler""".split())
+SINGLE_UP_TO = 2  # a portal keeps the pictures of Maps 0 to 2 as files of their own, the rest travel forty to a pack in the order of the road
+
 def die(msg):
     raise SystemExit("release.py: " + msg)
 
@@ -55,7 +63,7 @@ def card_ranks():
         src = c.get("source") if isinstance(c.get("source"), dict) else {}
         if c.get("basicSet"): low(c["id"], 0)
         elif src.get("map"): low(c["id"], num.get(src["map"], 60))
-    return rank
+    return dict(rank, **{c: 0 for c in EARLY})
 
 def build(target, out, sdk=False):
     T = TARGETS[target]; portal = T["flags"].get("portal")
@@ -69,6 +77,7 @@ def build(target, out, sdk=False):
     urls = json.loads(one(page, r"__BW_URLS=(\{.*?\});</script>", "the list of late files").group(1))
     urls = {k: {n: u for n, u in v.items() if u in pieces} for k, v in urls.items()}  # without an address the game takes a table as absent and asks for nothing
     page = re.sub(r"(__BW_URLS=)\{.*?\}(;</script>)", lambda m: m.group(1) + json.dumps(urls) + m.group(2), page, count=1, flags=re.S)
+    page = re.sub(r"assets/js/engine-text\.[0-9a-f]+\.js", "", page)  # the Admin simulator's
     texts = {p: rd(p) for p in sorted(pieces) if p.startswith("assets/js/")}
     texts["fonts/fonts.css"] = rd("fonts/fonts.css")
     name = lambda n: one("\n".join(texts), r"(assets/js/%s\.[0-9a-f]+\.js)" % n, n).group(1)
@@ -95,7 +104,7 @@ def build(target, out, sdk=False):
         texts["fonts/fonts.css"] = re.sub(r"url\(((?:nunito|baloo-2)-latin-var\.woff2|lilita-one-latin-400-normal\.woff2|medievalsharp-latin-400-normal\.woff2)\)", lambda m: "url(data:font/woff2;base64,%s)" % base64.b64encode(open(os.path.join(ROOT, "fonts", m.group(1)), "rb").read()).decode(), texts["fonts/fonts.css"])
         need -= {f for f in need if re.fullmatch(r"fonts/((nunito|baloo-2)-latin-var|(lilita-one|medievalsharp)-latin-400-normal)\.woff2", f)}
         rank = card_ranks(); pics = sorted((f for f in need if f.startswith("assets/cards/")), key=lambda f: (rank.get(os.path.basename(f).rsplit(".", 1)[0], 99), f))
-        late = [f for f in pics if rank.get(os.path.basename(f).rsplit(".", 1)[0], 99) > 3]
+        late = [f for f in pics if rank.get(os.path.basename(f).rsplit(".", 1)[0], 99) > SINGLE_UP_TO]
         packs = [late[i:i + 40] for i in range(0, len(late), 40)]; need -= set(late); c = name("cards")
         for f in late:
             texts[c], n = re.subn(re.escape(f) + r"(\?v=[0-9a-f]+)?", "data:image/x-bw," + os.path.basename(f).rsplit(".", 1)[0], texts[c])

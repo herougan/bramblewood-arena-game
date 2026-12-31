@@ -16,7 +16,7 @@ window.BW_TARGET = __TARGET__;
     const say = ev=>{ P.log.push(ev); const s = sdk(); if(!s) return; ready = ready || Promise.resolve().then(()=> s.init.init()).catch(()=>{}); ready.then(()=>{ const x = sdk(); if(x[ev]) x.go[x[ev]](); }).catch(()=>{}); };
     const shown = q=> [...D.querySelectorAll(q)].some(o=> !o.hidden && o.getClientRects().length);
     const playing = ()=> D.body.classList.contains('bw-in-match') && !D.body.classList.contains('match-ended') && !D.hidden && !shown('.modal-overlay, .settings-panel');
-    const set = v=>{ if(v !== on){ on = v; say(v ? 'start' : 'stop'); } }, stopped = ()=>{ if(on && !playing()) set(false); }, touched = ()=> setTimeout(()=> set(playing()), 200);
+    const set = v=>{ if(v !== on){ on = v; say(v ? 'start' : 'stop'); } }, stopped = ()=>{ if(on && !playing()) set(false); }, touched = ()=>{ if(playing()) set(true); setTimeout(stopped, 250); };
     say('begin'); addEventListener('pointerdown', touched, true); addEventListener('keydown', touched, true); D.addEventListener('visibilitychange', stopped);
     D.addEventListener('DOMContentLoaded', ()=> new MutationObserver(stopped).observe(D.body, {attributes: true, attributeFilter: ['class']}));
     addEventListener('load', ()=>{ const t = setInterval(()=>{ if(!D.getElementById('bwLoader')){ clearInterval(t); say('loaded'); } }, 200); });
