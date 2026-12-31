@@ -861,13 +861,14 @@ if not INLINE:
     _app_text, _build_tag = pieces.lift(_app_text)
     _app_text, _tables = pieces.data_out(_app_text)
     _others += list(_sp["groups"].values()) + [_tail, _story2_src, _pz_text, _vr.bundle()]
-    _ftags, _aurls, _afns = pieces.app_tags(_minify(_app_text, "js"), _js_asset, SCRATCH, _others)
+    _ftags, _aurls, _afns = pieces.app_tags(_minify(_app_text, "js"), _js_asset, SCRATCH, _others, out[:_a] + out[_b:])
     _lurls.update(_aurls); _lfns.update(_afns)
     if out.count("__BW_LATE_BOOT__") != 1: raise SystemExit("OPT5: no place for the late boot")
     _start = out[:_a] + out[_b:] + open(SCRATCH + "tools/build/late_boot.js", encoding="utf-8").read() + "".join(open(SCRATCH + _f, encoding="utf-8").read() for _f in _re.findall(r'src="(assets/js/[^"]+)"', _eng_tags + _ftags))
     _first, _late_words = pieces.words(_texts, _tables, _start)
     _lurls["words"] = _js_asset("late-words", _late_words); _lurls["style"] = "__BW_STYLE_URL__"; _lurls["style2"] = "__BW_STYLE2_URL__"
     _lang = pieces.packs(_packs, _start + _first, lambda rel, js: asset_url(rel, js.encode("utf-8"), "text/javascript"))
+    _lurls["flip"] = _js_asset("late-flip", gsap_flip_src + "\n;try{gsap.registerPlugin(Flip);}catch(e){}\n__bwLateIn.flip=1;\n")  # OPT17: GSAP's Flip moves cards on a board of rows: no start screen has one
     _boot = "<script>window.__BW_LANG=%s;</script>\n" % json.dumps(_lang) + pieces.boot_tag(SCRATCH, _lurls, _lfns, _lobjs)
     _app_tags = "\n".join([_build_tag, pieces.data_tags(_tables, _js_asset), _ftags])
     out = out[:_a] + _app_tags + out[_b + len("\n</script>"):]
@@ -886,10 +887,10 @@ if not INLINE:
     _h = out.index('<script id="bwEngineBlock"')
     # 2026-12-31 (OPT1): the styles stay inline. As linked sheets (pieces.styles_out, kept for OPT5's critical sheet) they blocked the first
     # paint while sharing the line with every script: 16.5 s against 2.1 s on the slow phone (tools/perf/start_wait.js).
-    for _ln, _lt in (("lib-gsap", gsap_src), ("lib-flip", gsap_flip_src), ("lib-cloud", supabase_src)):  # 2026-12-31 (OPT1): not "supabase" in the file name: a filter or a test that blocks that word must not lose the library
+    for _ln, _lt in (("lib-gsap", gsap_src), ("", gsap_flip_src), ("lib-cloud", supabase_src)):  # 2026-12-31 (OPT1): not "supabase" in the file name: a filter or a test that blocks that word must not lose the library
         _whole = "<script>\n%s\n</script>" % _lt
         if out.count(_whole) != 1: raise SystemExit("OPT1: the %s script block is not where it was" % _ln)
-        out = out.replace(_whole, pieces.tag(_js_asset(_ln, _lt)))
+        out = out.replace(_whole, pieces.tag(_js_asset(_ln, _lt)) if _ln else "")
     if out.count("<head>") != 1: raise SystemExit("OPT1: no <head>")
     out = out.replace("<head>", "<head>\n" + pieces.NOTE, 1)
     out, _late_css = pieces.late_styles(pieces.first_screen(out), "".join(open(SCRATCH + _f, encoding="utf-8").read() for _f in _re.findall(r'src="(assets/js/[^"]+)"', out) if os.path.exists(SCRATCH + _f)))

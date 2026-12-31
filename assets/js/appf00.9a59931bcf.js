@@ -816,7 +816,7 @@ function bwGroupScript(name, retry){
     const s = document.createElement('script'); s.src = BW_GROUP_URLS[name] + (retry === 0 ? '?r=' + Date.now() : '');
     s.onload = ()=> res();
     s.onerror = ()=>{ delete BW_GROUP_PENDING[name]; s.remove(); if(retry === 0) rej(new Error('script group did not load: ' + name)); else setTimeout(()=> bwGroupScript(name, 0).then(res, rej), 700); };
-    if(/^(fx-|boardfx)/.test(name) || typeof bwLateAll !== 'function') document.head.appendChild(s); else bwLateAll('style2').then(()=> document.head.appendChild(s), s.onerror); }));
+    if(/^(fx-|boardfx)/.test(name) || typeof bwLateAll !== 'function') document.head.appendChild(s); else bwLateAll('applc').then(()=> document.head.appendChild(s), s.onerror); }));
 }
 async function checkSkirmishCurve(mapId, nodes, o){
   o = o || {};

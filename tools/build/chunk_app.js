@@ -5,7 +5,7 @@
 // 2026-12-31 (package OPT5 B2): the functions no start runs (tools/build/app_late.json, measured by tools/perf/app_cover.js) go to "appl" files read
 // after the loading screen; a synchronous stand-in takes each one's place (late_boot.js). A function added since the measuring stays.
 // usage: chunk_app.js <app_late.json> <other scripts.json>. stdin: the script. stdout: {files: [[name, text], ...] (load order),
-// order: [[file, characters], ...] (puts the script back together), late: {file: [names]}}.
+// order: [[file, characters], ...] (puts the script back together), late: {file: [names]}}. A third argument is a file with the page's own text (its handlers name functions and constants).
 'use strict';
 function load(){ for(const p of ['acorn', __dirname + '/../node_modules/acorn', '/opt/npm-tools/node_modules/acorn']){ try{ return require(p); }catch(e){} } throw new Error('acorn not found'); }
 const fs = require('fs'), acorn = load(), parse = s=> acorn.parse(s, {ecmaVersion: 'latest', sourceType: 'script', allowReturnOutsideFunction: true, allowHashBang: true});
@@ -45,11 +45,21 @@ saved.forEach(n=> keep.add(n));
 for(const t of (otherFile ? JSON.parse(fs.readFileSync(otherFile, 'utf8')) : [])){ const a = parse(t); for(const n of a.body){ if(n.type === 'FunctionDeclaration') keep.add(n.id.name); if(n.type === 'VariableDeclaration') n.declarations.forEach(d=> hold(d.id)); } walk(a); }
 
 const fnv = s=>{ let h = 2166136261; for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
-const APP = N + L, files = Array.from({length: APP + 1}, ()=> ''), order = [], moved = Array.from({length: L}, ()=> []);
-const name = i=> i === APP ? 'app' : i < N ? 'appf' + String(i).padStart(2, '0') : 'appl' + String(i - N).padStart(2, '0');
+// 2026-12-31 (package OPT17): a constant that only late functions (or other such constants) name, and whose value is written out plainly (no call but TX and
+// array helpers: nothing happens when it is read), goes to "applc", read ahead of the late functions. A name counts wherever a start file has the word.
+const lateFn = n=> n.type === 'FunctionDeclaration' && Object.prototype.hasOwnProperty.call(want, n.id.name) && !keep.has(n.id.name), W = t=> t.match(/[A-Za-z_$][\w$]*/g) || [];
+const plain = n=>{ if(!n) return true; switch(n.type){ case 'Literal': case 'FunctionExpression': case 'ArrowFunctionExpression': case 'Identifier': return true; case 'TemplateLiteral': return n.expressions.every(plain); case 'SpreadElement': case 'UnaryExpression': return n.operator !== 'delete' && plain(n.argument);
+  case 'ArrayExpression': return n.elements.every(plain); case 'ObjectExpression': return n.properties.every(p=> plain(p.type === 'SpreadElement' ? p.argument : p.value)); case 'BinaryExpression': case 'LogicalExpression': return plain(n.left) && plain(n.right); case 'ConditionalExpression': return plain(n.test) && plain(n.consequent) && plain(n.alternate);
+  case 'MemberExpression': return plain(n.object); case 'NewExpression': return /^(Set|Map|WeakMap|WeakSet)$/.test(n.callee.name) && n.arguments.every(plain);
+  case 'CallExpression': return (n.callee.name === 'TX' || n.callee.type === 'MemberExpression' && /^(map|filter|join|concat|keys|values|entries|fromEntries|slice|split|from)$/.test(n.callee.property.name) && plain(n.callee)) && n.arguments.every(plain); default: return false; } };
+const consts = new Map(), lateConst = new Set(); let startText = (otherFile ? JSON.parse(fs.readFileSync(otherFile, 'utf8')).join('\n') : '') + (process.argv[4] ? fs.readFileSync(process.argv[4], 'utf8') : '');
+for(const n of ast.body){ if(lateFn(n)) continue; const d = n.type === 'VariableDeclaration' && n.kind === 'const' && n.declarations.length === 1 && n.declarations[0]; if(d && d.id.type === 'Identifier' && plain(d.init)) consts.set(d.id.name, {n, words: new Set(W(src.slice(d.id.end, n.end)))}); else startText += '\n' + src.slice(n.start, n.end); }
+if(listFile){ const seen = new Set(W(startText)), q = [...consts].filter(([k])=> seen.has(k)); for(const [k] of q) seen.add(k); while(q.length){ const [, c] = q.pop(); for(const w of c.words) if(consts.has(w) && !seen.has(w)){ seen.add(w); q.push([w, consts.get(w)]); } } for(const k of consts.keys()) if(!seen.has(k)) lateConst.add(k); }
+const CON = N + L, APP = CON + 1, files = Array.from({length: APP + 1}, ()=> ''), order = [], moved = Array.from({length: L}, ()=> []);
+const name = i=> i === APP ? 'app' : i === CON ? 'applc' : i < N ? 'appf' + String(i).padStart(2, '0') : 'appl' + String(i - N).padStart(2, '0');
 let at = 0;
 // in "app" a ";" follows each statement (two that had a function between them must not run together); order's length leaves it out
-const put = (i, end)=>{ const t = src.slice(at, end); files[i] += i === APP ? t + ';' : t; order.push([i, t.length]); at = end; };
-for(const n of ast.body){ let i = APP; if(n.type === 'FunctionDeclaration'){ const f = n.id.name, p = Object.prototype.hasOwnProperty.call(want, f) && !keep.has(f) ? want[f] : null; if(p !== null){ moved[p].push(f); i = N + p; } else i = fnv(f) % N; } put(i, n.end); }
+const put = (i, end)=>{ const t = src.slice(at, end); files[i] += i >= CON ? t + ';' : t; order.push([i, t.length]); at = end; };
+for(const n of ast.body){ let i = APP; if(n.type === 'FunctionDeclaration'){ const f = n.id.name, p = Object.prototype.hasOwnProperty.call(want, f) && !keep.has(f) ? want[f] : null; if(p !== null){ moved[p].push(f); i = N + p; } else i = fnv(f) % N; } else if(n.type === 'VariableDeclaration' && n.declarations[0].id.type === 'Identifier' && lateConst.has(n.declarations[0].id.name)) i = CON; put(i, n.end); }
 if(at < src.length) put(APP, src.length);
-process.stdout.write(JSON.stringify({files: files.map((t, i)=> [name(i), t]), order, late: Object.fromEntries(moved.map((l, i)=> [name(N + i), l]))}));
+process.stdout.write(JSON.stringify({files: files.map((t, i)=> [name(i), t]), order, late: Object.assign(lateConst.size ? {applc: []} : {}, Object.fromEntries(moved.map((l, i)=> [name(N + i), l])))}));

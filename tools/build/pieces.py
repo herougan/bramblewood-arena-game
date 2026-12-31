@@ -135,20 +135,22 @@ def packs(packs, start, asset):
 
 def boot_tag(root, urls, fns, objs):
     """The page's script that knows the late files, in the order they are read."""
-    order = [k for k in ("words", "style", "style2", "engine", "appl00", "core", "fx", "appl01", "appl02", "appl03") if k in urls]
+    order = [k for k in ("words", "style", "style2", "applc", "flip", "engine", "appl00", "core", "fx", "screens", "appl01", "appl02", "appl03") if k in urls]
     assert len(order) == len(urls), urls
     boot = open(root + "tools/build/late_boot.js", encoding="utf-8").read()
     boot = "\n".join(x for x in boot.split("\n") if not x.lstrip().startswith("//"))
     return "<script id=\"bwLateBoot\">%s__bwLate(%s,%s,%s);</script>" % (boot, json.dumps({k: urls[k] for k in order}), json.dumps({k: " ".join(v) for k, v in fns.items()}, separators=(",", ":")), json.dumps(objs))
 
-def app_tags(app_min, js_asset, root, others):
+def app_tags(app_min, js_asset, root, others, page=""):
     """The minified app script cut into function files and the rest; the order goes to tests/lib/built-order.json.
     Returns (tags, {late part: url}, {late part: [names]})."""
     env = dict(os.environ); env.setdefault("NODE_PATH", "/opt/npm-tools/node_modules")
     with tempfile.TemporaryDirectory() as td:
         with open(td + "/others.json", "w", encoding="utf-8") as f:
             json.dump(others, f)
-        r = subprocess.run(["node", root + "tools/build/chunk_app.js", root + "tools/build/app_late.json", td + "/others.json"], input=app_min.encode("utf-8"), capture_output=True, env=env)
+        with open(td + "/page.html", "w", encoding="utf-8") as f:
+            f.write(page)
+        r = subprocess.run(["node", root + "tools/build/chunk_app.js", root + "tools/build/app_late.json", td + "/others.json", td + "/page.html"], input=app_min.encode("utf-8"), capture_output=True, env=env)
     if r.returncode != 0:
         raise SystemExit("chunk_app failed:\n" + r.stderr.decode("utf-8", "replace")[:2000])
     d = json.loads(r.stdout.decode("utf-8"))
@@ -163,7 +165,8 @@ def app_tags(app_min, js_asset, root, others):
     with open(root + "tests/lib/built-order.json", "w", encoding="utf-8") as f:
         f.write('{"files":%s,"order":[\n' % json.dumps(names))
         f.write(",\n".join(json.dumps(x) for x in d["order"]) + "\n]}\n")
-    return "\n".join(tags), urls, d["late"]
+    tags.append("<script>window.__bwLateAfter&&__bwLateAfter()</script>")  # over file:// the late constants come behind the app they are made from
+    return "\n".join(tags), urls, {k: v for k, v in d["late"].items() if v}
 
 def _rules(css):
     """Top-level rules of a comment-free stylesheet (braces and strings respected)."""

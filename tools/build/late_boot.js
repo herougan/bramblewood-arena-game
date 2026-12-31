@@ -24,7 +24,7 @@ function __bwLate(urls, fns, objs){
   function read(part, who){
     if(__bwLateIn[part]) return;
     if(leaving){ freeze(); throw new Error('not read while the page is closing: ' + part); } // a half answer must not be saved
-    if(/^appl/.test(part)) ['words', 'style', 'style2'].forEach(p=>{ if(urls[p]) read(p, who); }); // OPT15: what the late functions say and wear, ahead of them
+    if(/^appl/.test(part)) ['words', 'style', 'style2', 'applc'].forEach(p=>{ if(urls[p] && p !== part) read(p, who); }); // OPT15, OPT17: what the late functions say, wear and look up, ahead of them
     window.__bwLateSync.push(part + (who ? ' ' + who : '') + ' ' + String(new Error().stack || '').split('\n').slice(3, 6).map(l=> l.trim()).join(' < '));
     let text = null;
     for(let i = 0; i < 2 && text === null; i++){ try{ const x = new XMLHttpRequest(); x.open('GET', urls[part] + (i ? '?r=' + Date.now() : ''), false); x.send(); if(x.status === 200) text = x.responseText; }catch(e){} }
@@ -60,5 +60,5 @@ function __bwLate(urls, fns, objs){
       ownKeys: ()=> Reflect.ownKeys(real()), getOwnPropertyDescriptor: (t, k)=>{ const d = Object.getOwnPropertyDescriptor(real(), k); if(d) d.configurable = true; return d; }});
     window[name] = proxy;
   }
-  if(location.protocol === 'file:') for(const p of parts) document.write('<script src="' + urls[p] + '" onerror="bwPartMissing(this)"><\/script>'); // no synchronous read over file://: with the page
+  if(location.protocol === 'file:'){ const w = p=> document.write('<script src="' + urls[p] + '" onerror="bwPartMissing(this)"><\/script>'); parts.forEach(p=> p !== 'applc' && w(p)); window.__bwLateAfter = ()=> w('applc'); } // no synchronous read over file://: with the page
 }
