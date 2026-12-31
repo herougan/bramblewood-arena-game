@@ -12,3 +12,8 @@ Branch `village2` from batch-1023e 585efaeaa. Brief: /home/claude/briefs/village
 - Gone: Camp > Village (`view-village`), `scene.webp` and `buildings.webp` leave `art/` (sources of the wayside art: `art_staging/village/`).
 
 ## Done
+- Step 1, 12-31 20:55. In the batch up to b2bd3bde4 (merge dfeeed274); after it: 51438fddc, 25ac6cd34, f5d6f53d7, 6a06cfc25, the merge 393104765 and this note.
+- Numbers against the batch before the village (dfeeed274^1): script at start 4.407 -> 4.419 MB, first download 1.382 -> 1.388 MB, scene file 9.6 KB, pictures 43 KB. At rest 0 script frames a second.
+- `ensureGroup` holds every group script until the late texts are in (OPT15); `village` is exempt, its texts and styles stay in the start because the code composes their names (`'ui.vl-' + k`, `vl-${hour}`). Keep both, or Home stands empty for a second.
+- Open: the road page reads a late file for its enemy cards on a lived-in save (`parseBloomCopyText`), not Home's. `docs/design/village2/sheet.webp` was taken before the dark energy coin, "Road" and the moved boat.
+- Next: step 2, the moments (`vlPlay`, `vlSkip` and the flags `vl:*` are there; the welcome uses them).

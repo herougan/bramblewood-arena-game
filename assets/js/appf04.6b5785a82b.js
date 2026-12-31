@@ -2499,7 +2499,7 @@ function homePlaces(){
 function villageMenuSet(v){ try{ localStorage.setItem(VL_MENU_KEY, v); }catch(e){} if(v === 'village' && nav3Layout() !== 'A') nav3SetLayout('A'); else{ nav3Apply(); if(currentTab === 'home') renderHome(); } }
 function villageAge(){ const m = mainConquestMaps(), i = VL_AGES.slice(1).reverse().findIndex(n=> m[n] && conquestMapCleared(m[n].id)); return i < 0 ? 0 : 4 - i; }
 function villageLamps(){
-  clearTimeout(villageLamps.t); if(villageOn() && !villageLate()){ villageLamps.t = setTimeout(villageLamps, 800); return; }
+  clearTimeout(villageLamps.t); if(villageOn() && !lateReady()){ villageLamps.t = setTimeout(villageLamps, 800); return; }
   const lit = villageOn() ? villageLit() : {}, put = (b, k, name)=>{ const has = b.querySelector('.vl-lan'); if(!!lit[k] === !!has) return; if(has){ has.remove(); b.removeAttribute('aria-label'); if(name) b.setAttribute('aria-label', name); }
     else{ b.insertAdjacentHTML('beforeend', VL_LAMP); b.setAttribute('aria-label', vlT('lit', {place: _t(name || VL[k].name())})); } };
   document.querySelectorAll('#nav3Tabs [data-n3]').forEach(b=>{ const k = VL_BAR[b.dataset.n3]; if(k) put(b, k); }); const av = document.getElementById('nav3Avatar'); if(av) put(av, 'you', TX('ui.home-profile'));
@@ -2509,7 +2509,7 @@ function renderHome(){
   const root = document.getElementById('view-home'), vl = villageOn(); document.body.classList.toggle('vl-on', vl);
   const arenaHome = tabOpen('arena') && featureUnlocked('arena');
   const raidHome = tabOpen('raid') && featureUnlocked('raid'), dgHome = dungeonsTabOpen();
-  const drLabel = raidHome && dgHome ? TX('ui.nav1-dungeons-raids') : raidHome ? (()=>{ try{ return liveRaidDefs().length >= 2 ? 'Raids' : 'Raid'; }catch(e){ return 'Raid'; } })() : dungeonTabLabel();
+  const drLabel = nav3Layout() === 'A' ? ''   : raidHome && dgHome ? TX('ui.nav1-dungeons-raids') : raidHome ? (()=>{ try{ return liveRaidDefs().length >= 2 ? 'Raids' : 'Raid'; }catch(e){ return 'Raid'; } })() : dungeonTabLabel();
   const rsnap = (!matchState && loadTutorialDone()) ? loadResumeSnapshot() : null;
   const rejoin = rsnap ? `${(rsnap.conquestNode && rsnap.conquestNode.name) || RESUME_MODE_LABEL[rsnap.mode] || 'Your fight'} · round ${rsnap.round||1}` : '';
   root.innerHTML = vl ? homeVillageHTML(rejoin) : `${homeSceneHTML()}
@@ -2541,7 +2541,7 @@ function renderHome(){
   wireHomeScene(root);
   try{ mountSceneShader(root.querySelector('.hs-back'), {scale: 0.5, intensity: 0.8}); }catch(e){}
   startTipTicker(document.getElementById('homeTipTicker')); }
-  setTimeout(()=>{ if((loadConquestProgress().completed || []).some(x=> !/^(m1|mtut):/.test(x))) pzCall('pzHome'); }, 1500);
+  setTimeout(()=>{ if((loadConquestProgress().completed || []).some(x=> !/^(m1|mtut):/.test(x))) whenLate(()=> pzCall('pzHome')); }, 1500);
 }
 function homeGo(tab, sub){
   if(tab === 'play') playSubTab = sub || 'conquest';

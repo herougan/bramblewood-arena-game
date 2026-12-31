@@ -1016,6 +1016,7 @@ async function refreshPremiumFlag(){
 function refreshTopbarDungeonKey(tab){
   const b = document.getElementById('dungeonKeyBtnTop'); if(!b) return;
   const show = dailyDungeonsOpen() || tabOpen('raid'); b.hidden = !show; if(!show) return;
+  if(!lateReady()){ clearTimeout(refreshTopbarDungeonKey.t); refreshTopbarDungeonKey.t = setTimeout(refreshTopbarDungeonKey, 800); return; }
   const k = dungeonKeyBadge(dungeonTicketsLeft());
   b.title = k.tip; b.setAttribute('aria-label', k.tip); b.classList.toggle('is-empty', k.empty); const c = b.querySelector('.dk-n'); if(c) c.textContent = k.text;
 }
@@ -2696,7 +2697,7 @@ function expMenuLine(){ try{ const R = BramblewoodRogue, run = expeditionLoad().
   if(run && !run.over && expIsV4(run)) return TX('ui.ex4-note', {r: run.round, w: run.wins, max: R.EX.WIN});
   const tw = expTwistInfo(R.dayOf(dungeonDayIndex()).twist); return tw.icon + ' ' + tw.name + ' · ' + expChangesIn(); }catch(e){ return ''; } }
 function villageNight(){ return currentTimeOfDay() === 'night' || loadAtmosphere() === 'moonlit'; }
-function villageLate(){ return !window.bwLateIn || bwLateIn(); }
+function whenLate(f){ if(lateReady()) f(); else setTimeout(()=> whenLate(f), 500); }
 function vlT(k, o){ const s = TX('ui.vl-' + k, o); try{ return BramblewoodI18n.translate(s) || s; }catch(e){ return s; } }
 function villageRoad(){ const nf = homeNextFight(); if(nf){ conquestSelectedMap = nf.map.id; conquestSelectedNodeKey = null; } homeGo('play'); }
 function villageYouRows(){ const r = homeReadyCount(), t = k=> COMMUNITY_TABS.find(x=> x[0] === k);
