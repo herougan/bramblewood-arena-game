@@ -2724,7 +2724,8 @@ async function forgePrestige(btn){
     return forgeSmithAnimation(beforeHTML, afterHTML, true); }); }catch(e){}
   forgeBusy = false; renderForge();
 }
-function expMenuLine(){ try{ const R = BramblewoodRogue, run = expeditionLoad().run;
+function expMenuLine(){ if(typeof bwLateIn === 'function' && !bwLateIn(['mods'])){ bwLateAll('mods').then(()=>{ if(currentTab === 'home' && document.getElementById('homeAscendBtn')) renderHome(); }); return ''; }
+  try{ const R = BramblewoodRogue, run = expeditionLoad().run;
   if(run && !run.over && expIsV4(run)) return TX('ui.ex4-note', {r: run.round, w: run.wins, max: R.EX.WIN});
   const tw = expTwistInfo(R.dayOf(dungeonDayIndex()).twist); return tw.icon + ' ' + tw.name + ' · ' + expChangesIn(); }catch(e){ return ''; } }
 function villageNight(){ return currentTimeOfDay() === 'night' || loadAtmosphere() === 'moonlit'; }

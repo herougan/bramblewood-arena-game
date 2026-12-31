@@ -135,7 +135,7 @@ def packs(packs, start, asset):
 
 def boot_tag(root, urls, fns, objs):
     """The page's script that knows the late files, in the order they are read."""
-    order = [k for k in ("words", "style", "style2", "applc", "flip", "engine", "appl00", "core", "fx", "screens", "appl01", "appl02", "appl03") if k in urls]
+    order = [k for k in ("words", "style", "style2", "applc", "flip", "engine", "appl00", "core", "fx", "screens", "mods", "appl01", "appl02", "appl03") if k in urls]
     assert len(order) == len(urls), urls
     boot = open(root + "tools/build/late_boot.js", encoding="utf-8").read()
     boot = "\n".join(x for x in boot.split("\n") if not x.lstrip().startswith("//"))

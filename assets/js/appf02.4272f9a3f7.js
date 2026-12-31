@@ -2002,7 +2002,7 @@ function cos2SyncAvatar(){
 }
 function cos2Boot(){
   COS.migrateAvatar(loadAvatar());
-  try{ expCosSync(); }catch(e){}
+  (typeof bwLateAll === 'function' ? bwLateAll('mods') : Promise.resolve()).then(()=> expCosSync()).catch(()=>{});
   const r = COS.catchUp(cos2Ctx()), n = r.granted.length + r.packs.length;
   cos2SyncAvatar();
   if(n && !cos2Toasted){ cos2Toasted = true; showToast(TX('ui.cos2-toast-catchup', {n}), 'ok'); }

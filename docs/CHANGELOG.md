@@ -4,6 +4,9 @@
 - **Numbers:** over 195 fights a held leader goes from 9.0 points lost to 1.6 won; the road read with a leader has 237 of 304 fights in band and 2 beyond 20 (was 181 and 38). The road measure itself is the same game for game (315 fights). PRO marks taken again: the reference ladder wins 27% of PRO fights (was 22%, target 15-30).
 - **Checks:** test `leader2` (fails on the old engine); `fix6` reads the new rule; Tool: `tools/cpu/leader1_2026_12_31.js`.
 
+## 2027-01-01 OPT21: the Expedition's rules, the deck check and the story stage come after the first screen (owner 12-30 23:58)
+- First download 1.396 to 1.343 MB, script read at the start 4.44 to 4.25 MB (`tools/perf/weight.js`). The start only needs the names of two of their saves. Same game: each comes ahead of need, right after the first screen. Test: `tests/opt21-2027-01-01.js`.
+
 ## 2026-12-31 Package FOLD11: your own card edits are in the game (saved in the live editor 12-27 to 12-31)
 - **Your cards, as you set them:** House Cat 4/5 and Farm Dog 3/8, both Wait 1; Duck Paddler 2/9, Wait 1; Chipmunk 2/7; Honey Bee 1/4, Diurnal, flies from Level 1; Wood Ant draws from Level 0; Field Vole 2/5; Pigeon Peon 2/7 Foraging; Fiddler Crab Swarm without Crab Claws; Song Thrush 1/8 Nursing 2, Inspiring 1; Lucky Hopper 3/4 without Guardian; Springtail heals 3 when it arrives; Millipede draws a card each turn; Pill Bug hardens when hit.
 - **Your lists:** Field Vole and Pigeon Peon on Map 0; Forager Ant, Bee Drone, Springtail, Millipede, Pill Bug, Chipmunk and Wood Ant on Map 1; Sanderling on Map 2.

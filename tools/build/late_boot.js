@@ -63,7 +63,7 @@ function __bwLate(urls, fns, objs){
     const stub = function(){ read(part, name); const f = window[name]; if(f === stub) throw new Error('late function missing: ' + name); return f.apply(this, arguments); }; window[name] = stub; }
   for(const [name, part] of Object.entries(objs)){
     let proxy = null; const real = ()=>{ read(part); const o = window[name]; if(o === proxy) throw new Error('late object missing: ' + name); return o; };
-    proxy = new Proxy({}, {get: (t, k)=> real()[k], set: (t, k, v)=>{ real()[k] = v; return true; }, has: (t, k)=> k in real(), deleteProperty: (t, k)=> delete real()[k],
+    proxy = new Proxy({}, {get: (t, k)=> name === 'StoryUI' && !__bwLateIn[part] && /^(dismiss|staging|end)$/.test(k) ? ()=>{} /* OPT21: no line has been spoken yet: nothing to put away */ : real()[k], set: (t, k, v)=>{ real()[k] = v; return true; }, has: (t, k)=> k in real(), deleteProperty: (t, k)=> delete real()[k],
       ownKeys: ()=> Reflect.ownKeys(real()), getOwnPropertyDescriptor: (t, k)=>{ const d = Object.getOwnPropertyDescriptor(real(), k); if(d) d.configurable = true; return d; }});
     window[name] = proxy;
   }
