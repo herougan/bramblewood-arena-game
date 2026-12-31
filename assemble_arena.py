@@ -66,7 +66,7 @@ _exp = json.loads(_page_json("canonical/expedition-progress.json", ("_about", "l
 _exp["items"] = [{"id": it["id"], "source": {k: it["source"][k] for k in ("from", "level") if k in it["source"]}}
                  for c in json.load(open(SCRATCH + "canonical/cosmetics.json", encoding="utf-8"))["categories"].values()
                  for it in c["items"] if it["source"]["kind"] == "expedition"]  # 2026-12-25 (EXPASYNC5L-2): the items moved to cosmetics.json
-app_src += "\nvar __EXPROGRESS__ = " + json.dumps(_exp, ensure_ascii=False, separators=(",", ":")) + ";\n" + open(SCRATCH + "bramblewood-exprogress.js", encoding="utf-8").read()
+app_src += "\n(function(root){ root.__EXPROGRESS__ = " + json.dumps(_exp, ensure_ascii=False, separators=(",", ":")) + "; })(window);\n" + open(SCRATCH + "bramblewood-exprogress.js", encoding="utf-8").read()
 # 2026-12-25 (package PUZZLE-CORE): World 1's 43 puzzles (BramblewoodPuzzle: registry, open, scoring, save + merge, reward once, Codex rows),
 # canonical/puzzles.json without its notes, the same way: the app's screens (PUZZLE2-4) call it at run time, nothing at load
 # 2026-12-25 (package PUZZLE2): the module stays in the app script (the save merge runs at boot); the data and the screens (bramblewood-puzzle-ui.js)
@@ -867,7 +867,9 @@ if not INLINE:
     _app_text, _build_tag = pieces.lift(_app_text)
     _app_text, _tables = pieces.data_out(_app_text)
     _others += list(_sp["groups"].values()) + [_tail, _story2_src, _pz_text, _vr.bundle()]
-    _ftags, _aurls, _afns = pieces.app_tags(_minify(_app_text, "js"), _js_asset, SCRATCH, _others, out[:_a] + out[_b:])
+    # 2027-01-01 (OPT21): the Expedition's model and progress, the deck check and the story stage leave the app script for a late file (53 KB sent)
+    _am = {"mods": _minify(_app_text, "js")}; _mu, _mf, _mo = pieces.late(_am, _js_asset, SCRATCH); _lurls.update(_mu); _lobjs.update(_mo)
+    _ftags, _aurls, _afns = pieces.app_tags(_am["mods"], _js_asset, SCRATCH, _others, out[:_a] + out[_b:])
     _lurls.update(_aurls); _lfns.update(_afns)
     if out.count("__BW_LATE_BOOT__") != 1: raise SystemExit("OPT5: no place for the late boot")
     _start = out[:_a] + out[_b:] + open(SCRATCH + "tools/build/late_boot.js", encoding="utf-8").read() + "".join(open(SCRATCH + _f, encoding="utf-8").read() for _f in _re.findall(r'src="(assets/js/[^"]+)"', _eng_tags + _ftags))

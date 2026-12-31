@@ -146,15 +146,15 @@ ok(/if\(mode==='rogue'\)\{ expView = 'play'; playSubTab = 'expedition'; endMatch
 // ---- 4. the save's merge key: registered after the module loads (the page's order: the app script, then the module at its end)
 ok(/app_src \+= "\\n" \+ open\(SCRATCH \+ "bramblewood-rogue\.js"/.test(fs.readFileSync(path.join(ROOT, 'assemble_arena.py'), 'utf8')), 'the build puts the module after the app');
 (async ()=>{
-  const reg = B.grab('expeditionRegisterSave'), line = 'Promise.resolve().then(expeditionRegisterSave);';
+  const consts = /^const EXP_SAVE_KEY = .*$/m.exec(app)[0] /* 2027-01-01 (OPT21): the two keys by name */, reg = B.grab('expeditionRegisterSave'), line = 'Promise.resolve().then(expeditionRegisterSave);';
   ok(app.includes(reg + '\n' + line), 'the app registers on a microtask, not at once');
   const sb = {console}; vm.createContext(sb);
-  vm.runInContext('var PROGRESS_KEYS = [], PROGRESS_MERGE_KEYS = {}; var early = false;\n' + reg + '\n' + line + '\nearly = PROGRESS_KEYS.length > 0;\n' + fs.readFileSync(path.join(ROOT, 'bramblewood-rogue.js'), 'utf8'), sb);
+  vm.runInContext('var PROGRESS_KEYS = [], PROGRESS_MERGE_KEYS = {}; var early = false;\n' + consts + '\n' + reg + '\n' + line + '\nearly = PROGRESS_KEYS.length > 0;\n' + fs.readFileSync(path.join(ROOT, 'bramblewood-rogue.js'), 'utf8'), sb);
   ok(sb.early === false && typeof sb.BramblewoodRogue === 'object', 'nothing registered while the script runs; the module is there by its end');
   await new Promise(r=> setImmediate(r));
-  ok(sb.PROGRESS_KEYS.includes(KEY) && sb.PROGRESS_MERGE_KEYS[KEY] === sb.BramblewoodRogue.mergeSave, 'after load: the key is in the progress blob with its merge');
+  ok(sb.PROGRESS_KEYS.includes(KEY) && sb.PROGRESS_MERGE_KEYS[KEY](null, JSON.stringify({v: 1})) === sb.BramblewoodRogue.mergeSave(null, JSON.stringify({v: 1})), 'after load: the key is in the progress blob with its merge');
   ok(vm.runInContext('expeditionRegisterSave() && PROGRESS_KEYS.filter(k=> k === "' + KEY + '").length === 1', sb), 'registering again adds no second key');
-  const sb2 = {console}; vm.createContext(sb2); vm.runInContext('var PROGRESS_KEYS = [], PROGRESS_MERGE_KEYS = {};\n' + reg + '\nvar r = expeditionRegisterSave();', sb2);
+  const sb2 = {console}; vm.createContext(sb2); vm.runInContext('var PROGRESS_KEYS = [], PROGRESS_MERGE_KEYS = {};\n' + consts + '\n' + reg + '\nvar r = expeditionRegisterSave();', sb2);
   ok(sb2.r === false && !sb2.PROGRESS_KEYS.length, 'without the module nothing is registered (no crash)');
   // a guest's run survives the pull into an account that has none (the merge the pull runs)
   const guest = JSON.stringify({meta: R.newMeta(), run: runAtFight('guest')}), merged = JSON.parse(sb.PROGRESS_MERGE_KEYS[KEY](guest, JSON.stringify({meta: R.newMeta(), run: null})));
