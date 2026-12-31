@@ -62,7 +62,7 @@ async function browser(){
         ok(/"quit":true/.test(had || '') && left, `${t} ${name}: won, and the win screen's Quit leaves the fight (${had}, left: ${left})`);
         await go(name, "(()=>{ if(matchState) endMatch(); switchTab('home'); return 1; })()", 600); };
       await go('home', `(()=>{ switchTab('home'); ${skip} return 1; })()`);
-      ok(await go('toast cap', "(()=>{ for(let i = 0; i < 10; i++) showToast('console1 ' + i, 'ok'); const h = document.getElementById('toastHost'); return h.children.length === 1 && toastQ.length === 3 && /console1 9/.test(toastQ[2][0]); })()", 200), `${t} of ten toasts at once one shows and the newest 3 wait`); await go('toasts gone', "(()=>{ toastQ.length = 0; return 1; })()", 100);
+      ok(await go('toast cap', "(()=>{ for(let i = 0; i < 10; i++) showToast('console1 ' + i, 'ok'); const h = document.getElementById('toastHost'); return h.children.length === 1 && toastQ.length === 3 && /console1 9/.test(toastQ[2].message); })()", 200), `${t} of ten toasts at once one shows and the newest 3 wait`); await go('toasts gone', "(()=>{ toastQ.length = 0; return 1; })()", 100);
       const conq = k=> `(()=>{ const m = CONQUEST_MAPS.find(m=> mapNumberOf(m.id)===${k} && !m.sub); conquestSelectedMap = m.id; playSubTab='conquest'; switchTab('play'); startConquestMatch(m.id, m.nodes.find(n=> n.kind==='skirmish').key, {skipEnergyCost:true}); return 1; })()`;
       await fight('Map 0 fight', conq(0));
       await fight('Map 5 fight', conq(5));

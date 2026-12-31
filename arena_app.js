@@ -15844,27 +15844,33 @@ function refreshAccountUI(){
 // 2026-10-18 (WP4): Home's Profile tile (#homeProfileBtn) is no longer drawn, so refreshAccountUI's branch for it and
 // homeProfileBtnInner() went.
 // 2026-12-31 (package FIRSTHOUR2): one message at a time on every screen size, the next when the first is gone. (Before: four at once on a computer; on a phone a new one threw the old one out unread.)
-// While another waits, the one up stays its reading time and no longer; at most 3 wait (the oldest ordinary one is dropped); an error or a warning goes up at once in an ordinary one's place.
+// While another waits, the one up stays its reading time and no longer; at most 3 wait (the oldest ordinary one is dropped). An error or a warning goes up at once in an ordinary one's place. An ordinary one
+// waits (30 s at most) while a guide tip, a map's name or a scene speaks; one said on the road waits until a fight is over; one with a tab (o.tab: it points at something there) waits for that page.
 const toastQ = [], toastUrgent = k=> /error|warn/.test(k || ''); let toastTimer = 0;
 function toastTurn(){
   clearTimeout(toastTimer); const host = document.getElementById('toastHost'), t = host && host.firstElementChild;
-  if(!t){ const n = toastQ.shift(); if(n) showToast(n[0], n[1]); return; } if(t._out) return;
+  if(!t){ if(!toastQ.length) return; const quiet = document.querySelector('.coach-tip, .sty-stage, .way-scene, .pz-screen') || mapTitleHold(), i = toastQ.findIndex(q=> toastUrgent(q.kind) || !(quiet && Date.now() - q.at < 30000 || q.road && matchState || q.tab && q.tab !== currentTab));
+    if(i < 0) toastTimer = setTimeout(toastTurn, 700); else toastShow(toastQ.splice(i, 1)[0]); return; } if(t._out) return;
   const left = t._at + (toastQ.length ? Math.min(4500, 900 + t.textContent.length * 55) : 4500) - Date.now();
   if(left > 0){ toastTimer = setTimeout(toastTurn, left); return; }
   t._out = true; t.classList.remove('show'); setTimeout(()=>{ t.remove(); stackSync(); toastTurn(); }, 400);
 }
-function showToast(message, kind, held){
-  if(!toastUrgent(kind) && (held || 0) < 25 && (document.querySelector('.coach-tip, .sty-stage') || mapTitleHold())){ setTimeout(()=> showToast(message, kind, (held || 0) + 1), 1200); return; } // 2026-12-25 (CRIT2-5): one at a time, a guide tip first; 2026-12-31 (FIRSTHOUR2): and a map's name
+function toastCut(t){ if(!t._out && Date.now() - t._at < 1500) toastQ.unshift(t._q); t.remove(); } // not read yet: once more afterwards
+function showToast(message, kind, o){
+  const host = document.getElementById('toastHost'), up = host && host.firstElementChild, q = {message, kind, at: Date.now(), road: !matchState, tab: o && o.tab};
+  if(up && !up._out && up._q.message === message){ up._at = Date.now(); toastTurn(); return; } // the same words again: they stay, not twice
+  if(toastQ.some(x=> x.message === message)) return; if(up && toastUrgent(kind) && !toastUrgent(up._q.kind)) toastCut(up);
+  if(toastUrgent(kind)) toastQ.unshift(q); else toastQ.push(q); toastTurn();
+  while(toastQ.length > 3) toastQ.splice(Math.max(0, toastQ.findIndex(x=> !toastUrgent(x.kind))), 1);
+}
+function toastShow(q){
+  const message = q.message, kind = q.kind;
   let host = document.getElementById('toastHost');
   if(!host){ host = document.createElement('div'); host.id = 'toastHost'; host.className = 'toast-host'; document.body.appendChild(host); }
-  const up = host.firstElementChild, cuts = up && toastUrgent(kind) && !toastUrgent(up._kind);
-  if(up && !up._out && up._msg === message){ up._at = Date.now(); toastTurn(); return; } // the same words again: they stay, not twice
-  if(up && !cuts){ if(toastQ.some(q=> q[0] === message)) return; toastQ.push([message, kind]); while(toastQ.length > 3){ const i = toastQ.findIndex(q=> !toastUrgent(q[1])); toastQ.splice(Math.max(0, i), 1); } toastTurn(); return; }
-  if(up){ if(!up._out && Date.now() - up._at < 1500) toastQ.unshift([up._msg, up._kind]); up.remove(); } // it had not been read yet: once more afterwards
   // 2026-10-07 playtest: over the results screen, toasts sat on top of Next / Play again. They go to the top while it's up.
   host.classList.toggle('at-top', !!document.querySelector('.winloss-overlay'));
   const t = document.createElement('div');
-  t.className = 'toast' + (kind ? ' toast-'+kind : ''); t._kind = kind; t._msg = message; t._at = Date.now(); // _msg: the page translator changes the text on screen
+  t.className = 'toast' + (kind ? ' toast-'+kind : ''); t._q = q; t._at = Date.now(); // _q: the page translator changes the text on screen
   t.setAttribute('role', 'status');
   t.textContent = message;
   host.appendChild(t);
@@ -22175,12 +22181,13 @@ function rel3CloseOnTabChange(){
   try{ if(window.StoryUI && StoryUI.dismiss) StoryUI.dismiss('tab'); }catch(e){}
   storyClearDock();
   document.querySelectorAll('.speech-bubble').forEach(b=> b.remove()); try{ bubbleFollowers.clear(); }catch(e){}
+  document.querySelectorAll('.fxg-title-stage').forEach(e=> e.remove()); mapTitleHoldUntil = 0; mapTitleDue = false; // 2026-12-31 (FIRSTHOUR2): a map's name ribbon flew on over the village's bar
   const sw = document.getElementById('deckSwapOverlay'); if(sw && sw.querySelector('#dsKeep')) sw.remove();
 }
 // 2026-12-18 (STORYSAFE1): the dock's lines leave and a running conversation stops (shared by a tab change and a fight start); the tutorials' own conversations stay
 function storyClearDock(){ if(loadTutorialDone() && loadTutorial2Done()){ dialogueEpoch++; try{ if(dialogueAdvance) dialogueAdvance(false); }catch(e){} const dl = document.querySelector('#dialogueDock .dlg-lines'); if(dl) dl.replaceChildren(); } }
 // 2026-12-18 (STORYSAFE1): a fight starting by any route (every starter calls this before it sets matchState) closes the stage first and the dock's lines too; the stage never sits over a board
-function storyBeforeFight(){ try{ if(window.StoryUI && StoryUI.dismiss) StoryUI.dismiss('fight'); storyClearDock(); }catch(e){} }
+function storyBeforeFight(){ try{ document.querySelectorAll('#toastHost .toast').forEach(t=>{ if(t._q.road && !toastUrgent(t._q.kind)) toastCut(t); }); clearTimeout(toastTimer); toastTimer = setTimeout(toastTurn, 1500); /* 2026-12-31 (FIRSTHOUR2): the road's news lay over the first hand */ if(window.StoryUI && StoryUI.dismiss) StoryUI.dismiss('fight'); storyClearDock(); }catch(e){} }
 let dialogueAdvance = null; // ends the current wait early; resolves true when it was a tap
 function dialogueWait(ms){ return new Promise(res=>{ let t = 0, left = ms; const done = tapped=>{ clearTimeout(t); if(dialogueAdvance === done) dialogueAdvance = null; res(!!tapped); };
   const step = ()=>{ const d = Math.min(250, left); t = setTimeout(()=>{ if(!dlgHeld()) left -= d; if(left > 0) step(); else done(false); }, d); }; step(); dialogueAdvance = done; }); } // 2026-12-25: a hidden line's clock holds
@@ -23099,7 +23106,7 @@ function rel2TellMurgle(){
 function rel2FirstMapHint(){
   try{ if(matchState || conquestSelectedMap !== 'm1' || !loadTutorial2Done() || loadDialogueFlags()['rel2_map0_hint']) return;
     if(loadConquestProgress().completed.includes(conquestNodeId('m1', '0-1'))) return;
-    setDialogueFlag('rel2_map0_hint', true); setTimeout(()=> showToast(TX('ui.rel2-map0-hint'), 'ok'), 900);
+    setDialogueFlag('rel2_map0_hint', true); setTimeout(()=> showToast(TX('ui.rel2-map0-hint'), 'ok', {tab: 'play'}), 900);
   }catch(e){}
 }
 function subMapEntrancesHTML(map, progress){
@@ -33468,7 +33475,7 @@ function renderConquestSubTab(body){
   // The world is hidden at first (2026-10-12, user: "When you defeat the 2nd map for the first time, you also see the world
   // expand, then you get to see the world map... (otherwise its hidden till then)"): no map list, no world map button.
   const worldOpen = worldRevealed();
-  if(worldOpen && !loadDialogueFlags()['world_revealed_toast'] && !adminModeEnabled){ setDialogueFlag('world_revealed_toast', true); setTimeout(()=>{ try{ if(currentTab !== 'play' || matchState){ setDialogueFlag('world_revealed_toast', false); return; } /* 2026-12-31 (FIRSTHOUR2): it points at the map's name: said again on the next visit when the player has left */ showToast(TX('toast.the-world-opens-up-every-map'), 'ok'); /* 2026-10-19 (package U3): phones have the map strip again, along the top (desktop: the list on the left) */ SoundKit.mapOpen(); }catch(e){} }, 600); }
+  if(worldOpen && !loadDialogueFlags()['world_revealed_toast'] && !adminModeEnabled){ setDialogueFlag('world_revealed_toast', true); setTimeout(()=>{ try{ showToast(TX('toast.the-world-opens-up-every-map'), 'ok', {tab: 'play'}); /* 2026-12-31 (FIRSTHOUR2): it points at the map's name, not at the village */ /* 2026-10-19 (package U3): phones have the map strip again, along the top (desktop: the list on the left) */ SoundKit.mapOpen(); }catch(e){} }, 600); }
   document.body.classList.toggle('world-hidden', !worldOpen);
   // 2026-10-17 (user: "Tutorial only: You see the tutorials placed left and right (T1  T2), not anymore"): on the Tutorial map itself
   // T-0 and T-1 show as they always will (their own spots, the trail between them); only the Outskirts keep the opening look.
@@ -71196,7 +71203,7 @@ function res3GrantLevelReward(k, L, quiet){
 function ui23LevelCardShown(results, L){
   const defs = getCardDefs(), list = results.filter(r=> r && defs[r.id]); if(!list.length) return;
   const wl = document.querySelector('.winloss-overlay');
-  if(!wl){ if(matchState){ setTimeout(()=> ui23LevelCardShown(results, L), 1500); return; } /* 2026-12-31 (FIRSTHOUR2): it lay over the hand in the next fight */ list.forEach(r=>{ try{ showToast('⭐ ' + TX('ui.ui23-level-card', {n: L, name: defs[r.id].name}), 'ok'); }catch(e){} }); return; }
+  if(!wl){ if(matchState){ setTimeout(()=> ui23LevelCardShown(results, L), 1500); return; } /* 2026-12-31 (FIRSTHOUR2): it lay over the next fight's hand */ list.forEach(r=>{ try{ showToast('⭐ ' + TX('ui.ui23-level-card', {n: L, name: defs[r.id].name}), 'ok'); }catch(e){} }); return; }
   const tiles = list.map(r=> `<div class="rw-card is-unlock unlocked shown ui23-level-card" data-tip="${escapeAttr(TX('ui.ui23-level-card', {n: L, name: defs[r.id].name}))}">${cardTileHTML(defs[r.id], {inPlay:true, size:'full'})}${ui23CardTagsHTML(!!r.seenNew, !!r.isNew, 'rw-new')}</div>`).join('');
   const fan = wl.querySelector('.rw-unlocks .res3-fan');
   if(fan) fan.insertAdjacentHTML('beforeend', tiles);

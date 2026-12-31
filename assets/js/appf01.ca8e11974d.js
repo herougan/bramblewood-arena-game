@@ -363,17 +363,20 @@ function refreshAccountUI(){
     nameInput.value = cloudUserLabel.split(' ')[0].slice(0,24);
   }
 }
-function showToast(message, kind, held){
-  if(!toastUrgent(kind) && (held || 0) < 25 && (document.querySelector('.coach-tip, .sty-stage') || mapTitleHold())){ setTimeout(()=> showToast(message, kind, (held || 0) + 1), 1200); return; }
+function showToast(message, kind, o){
+  const host = document.getElementById('toastHost'), up = host && host.firstElementChild, q = {message, kind, at: Date.now(), road: !matchState, tab: o && o.tab};
+  if(up && !up._out && up._q.message === message){ up._at = Date.now(); toastTurn(); return; }
+  if(toastQ.some(x=> x.message === message)) return; if(up && toastUrgent(kind) && !toastUrgent(up._q.kind)) toastCut(up);
+  if(toastUrgent(kind)) toastQ.unshift(q); else toastQ.push(q); toastTurn();
+  while(toastQ.length > 3) toastQ.splice(Math.max(0, toastQ.findIndex(x=> !toastUrgent(x.kind))), 1);
+}
+function toastShow(q){
+  const message = q.message, kind = q.kind;
   let host = document.getElementById('toastHost');
   if(!host){ host = document.createElement('div'); host.id = 'toastHost'; host.className = 'toast-host'; document.body.appendChild(host); }
-  const up = host.firstElementChild, cuts = up && toastUrgent(kind) && !toastUrgent(up._kind);
-  if(up && !up._out && up._msg === message){ up._at = Date.now(); toastTurn(); return; }
-  if(up && !cuts){ if(toastQ.some(q=> q[0] === message)) return; toastQ.push([message, kind]); while(toastQ.length > 3){ const i = toastQ.findIndex(q=> !toastUrgent(q[1])); toastQ.splice(Math.max(0, i), 1); } toastTurn(); return; }
-  if(up){ if(!up._out && Date.now() - up._at < 1500) toastQ.unshift([up._msg, up._kind]); up.remove(); }
   host.classList.toggle('at-top', !!document.querySelector('.winloss-overlay'));
   const t = document.createElement('div');
-  t.className = 'toast' + (kind ? ' toast-'+kind : ''); t._kind = kind; t._msg = message; t._at = Date.now();
+  t.className = 'toast' + (kind ? ' toast-'+kind : ''); t._q = q; t._at = Date.now();
   t.setAttribute('role', 'status');
   t.textContent = message;
   host.appendChild(t);
