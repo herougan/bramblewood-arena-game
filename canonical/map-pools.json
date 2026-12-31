@@ -392,7 +392,10 @@
   "2026-12-24 (MAPSK3) drop hawk-arrowkeeper off mc special: the owner's Hawk Arrowkeeper keeps Dogfighter and moves with it to Map 38 (MAPSK3 review)",
   "2026-12-24 (MAPSK3) add hawk-arrowkeeper on m21: the owner's Hawk Arrowkeeper keeps Dogfighter and moves with it to Map 38 (MAPSK3 review)",
   "2026-12-24 (MAPSK3) drop old-shell off mb special: the owner's Old Shell keeps Guardian and moves to Clovermead, Map 3, where Guardian premieres (MAPSK3 review)",
-  "2026-12-24 (MAPSK3) add old-shell on mq: the owner's Old Shell keeps Guardian and moves to Clovermead, Map 3, where Guardian premieres (MAPSK3 review)"
+  "2026-12-24 (MAPSK3) add old-shell on mq: the owner's Old Shell keeps Guardian and moves to Clovermead, Map 3, where Guardian premieres (MAPSK3 review)",
+  "2026-12-31 BALROAD18 add adder-ambusher to mcq: a Rare whose skills the road has already introduced; the first fight may debut one skill only, and every other Rare of the list brings a second",
+  "2026-12-31 BALROAD18 add adder-ambusher to mbc: a Rare whose skills the road has already introduced; the first fight may debut one skill only, and every other Rare of the list brings a second",
+  "2026-12-31 BALROAD18 add feral-tuskboar to mtr: a Rare whose skills the road has already introduced; the first fight may debut one skill only, and every other Rare of the list brings a second"
  ],
  "maps": {
   "m1": {
@@ -1829,7 +1832,8 @@
     "magpie-collector",
     "ore-smelter-mole",
     "badger-sapper",
-    "pika-hoarder"
+    "pika-hoarder",
+    "adder-ambusher"
    ],
    "submaps": {},
    "special": []
@@ -1902,7 +1906,8 @@
     "skull-vulture",
     "bison-bulldozer",
     "corpse-flower-beetle",
-    "barrow-leech-bat"
+    "barrow-leech-bat",
+    "feral-tuskboar"
    ],
    "submaps": {},
    "special": []
@@ -1923,7 +1928,8 @@
     "dire-wolf-fossil",
     "ravenous-wolverine",
     "skull-vulture",
-    "tasmanian-devil"
+    "tasmanian-devil",
+    "adder-ambusher"
    ],
    "submaps": {},
    "special": []

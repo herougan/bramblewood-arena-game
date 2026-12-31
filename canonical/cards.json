@@ -4551,8 +4551,7 @@
       "10": {
         "attack": 1
       }
-    },
-    "unattainable": true
+    }
   },
   {
     "id": "constrictor-coil",
@@ -9617,7 +9616,6 @@
       "Suid"
     ],
     "animal": "boar",
-    "unattainable": true,
     "art": "art/cards/feral-tuskboar.png",
     "source": {
       "kind": "pack",
