@@ -24,3 +24,6 @@ A check that pins yesterday's numbers reads the data or gets a dated reason; a r
 
 ## 2027-01-01
 - 00:15 (a) Leaders of other CPU seats: shared dungeons and raids open with every seat's leader on the board (coop.js buildFight, CPU companions too), the Autobattler spawns it, the Expedition's rivals set leaderPlan and PvP ghosts go through dealPlayerLeader: all have LEADER2's rule or never spend a turn on a leader. Nothing to change.
+- 00:20-01:10 (2) HPBACK1: 28 Healths back, 4-3 to the owner's 5. Kept beside his five: 2-1 and 2-B-1 (his "Apply them", 11-15: EDGE2-1, SIDE4-1). 5-4 has its own Health since 12-16 (BALROAD6-1) and stays. Before the new decks 13 fights were 10-36 too hard; after: 265 / 277 / 0. 17-2 72.8 / 77.8 / 73.3 on three seeds (target 85), no better deck in 465; deck size does nothing.
+- LEADER2 past Map 40: the series player holds the Rivergate Tribune, so those fights did move (0.6 on average, 98 fights, 24 beyond 20 before and after); "road identical" was Maps 0-40.
+- 01:15 (4) 2-5 solved by (2). 45-3 87.6 -> 78.4 (four seeds, target 70.6), 39-7 47.4 -> 44.3 (target 32.5): no deck of its list, up to 20 cards, gets nearer; Shield is the lever left (rule 20, up to 40 allowed on Maps 21-40 by MAPRM2-ROAD-2).

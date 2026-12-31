@@ -1,3 +1,10 @@
+## 2027-01-01 Package HPBACK1: brambles have their own Health again; new decks carry the difficulty
+- **Players:** 28 fights whose bramble had been cut to 3-12 Health since 11-20 play it at its own Health again, most of them on Maps 9, 14, 17 and 19. Your own cuts stay (Toad Hollow, Cottonmouth Bog, Cetacean Pod at your 5, The Drowned Colossus, Rock Pool Raiders, Drip Tunnel). HPBACK1-1.
+- **Decks:** 34 fights changed: Maps 2, 14, 17, 19, all of Map 47 and most of Map 43. The Springbok Pronker joins Map 17's fights (Hyena Chorus needed a weaker card). Ashen X (39-7) and Frozen Lava Flow (45-3) grow to 19 and 17 cards.
+- **Numbers:** 400 games a fight, seed 730041: Maps 0-40 265 of 281 in band, 277 within 10, none beyond 20 (266 / 278 / 0 before). Maps 41-56: 56 of 115 within 10 (was 42).
+- **Skills re-measured at 1,000 fights:** Frostbite on cold ground 1.18 (price 1.2), Poison 2 4.52 (4.75), Parasite -1.29 (-1.61), Poison 2 with Parasite 2.73: prices right. @@MOMENTUM@@
+- **Tools:** `tools/balroad17/mapsolve.js run` plays the road's own player past Map 40. `level-curve` lists only your own lowered Healths.
+
 ## 2026-12-31 Package LEADER2: Auto-play no longer throws its first turn at your leader
 - **Players:** on Auto-play your leader comes out when it is the best play of the turn, not always first. With the Wandering Traveller a deck wins about 9 points more often than before; a strong leader still opens the fight.
 - **Cause:** a turn has one play, and a seat the engine plays for you (Auto-play, the sims' reference player, a PvP ghost) spent it on a payable leader over any better card. Now the leader is one more option of the CPU's planner, with its slot (`bramblewood-engine.js`, LEADER2-1). The enemy's leaders keep their rule, so the road plays as before. The Wandering Traveller keeps its numbers (LEADER2-2).
