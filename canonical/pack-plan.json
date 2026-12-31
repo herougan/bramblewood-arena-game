@@ -635,7 +635,7 @@
    "todayRule": "Pack 3: first map list on Maps 14-20, plus pack-extras \"3\" (empty)",
    "zone": "C",
    "current": {
-    "count": 88,
+    "count": 87,
     "cards": [
      "acacia-giraffe",
      "antlion-pit",
@@ -715,7 +715,6 @@
      "silverback-brawler",
      "skull-vulture",
      "snapgun-shrimp",
-     "springbok-pronker",
      "stoat-cutthroat",
      "stoneheart-golem",
      "swordfish-spearman",
@@ -728,7 +727,7 @@
     ]
    },
    "inProposedZone": {
-    "count": 72,
+    "count": 71,
     "cards": [
      "acacia-giraffe",
      "antlion-pit",
@@ -794,7 +793,6 @@
      "silverback-brawler",
      "skull-vulture",
      "snapgun-shrimp",
-     "springbok-pronker",
      "stoat-cutthroat",
      "stoneheart-golem",
      "tidefolk-harpooner",
@@ -932,7 +930,7 @@
      }
     ]
    },
-   "proposedCount": 82
+   "proposedCount": 81
   },
   "mystery": {
    "kind": "shop",
@@ -971,7 +969,7 @@
    "todayRule": "PACKFAC1 (2026-12-16): pool 97 = every card of Packs 1-5 plus the 8 Hamper cards (pool 98); 5 cards, 135 Maple Leaves, Pack 6 odds; sold and shown first once Map 41 is cleared",
    "zone": null,
    "current": {
-    "count": 415,
+    "count": 414,
     "cards": [
      "acacia-giraffe",
      "acorn-pelter-squirrel",
@@ -1330,7 +1328,6 @@
      "sperm-whale-elder",
      "spitfire-sawfly-grubs",
      "spitting-spider",
-     "springbok-pronker",
      "springtail-hopper",
      "squires-mount",
      "stable-colt",
@@ -1394,7 +1391,7 @@
     "add": [],
     "remove": []
    },
-   "proposedCount": 415
+   "proposedCount": 414
   },
   "pack4": {
    "kind": "unsold",
@@ -2272,9 +2269,9 @@
   "sourcesToday": {
    "faction": 85,
    "skirmish-unique": 154,
-   "pack": 397,
+   "pack": 396,
    "base": 24,
-   "none": 217,
+   "none": 218,
    "reward": 16,
    "pack-unique": 26,
    "starter": 18,
@@ -2283,9 +2280,9 @@
   "sourcesProposed": {
    "faction": 86,
    "skirmish-unique": 154,
-   "pack": 426,
+   "pack": 425,
    "base": 24,
-   "none": 189,
+   "none": 190,
    "achievement": 17,
    "pack-unique": 20,
    "starter": 18,
@@ -2310,12 +2307,12 @@
     "proposed": 71
    },
    "gold": {
-    "now": 88,
-    "inProposedZone": 72,
+    "now": 87,
+    "inProposedZone": 71,
     "add": 13,
     "remove": 1,
     "movedIn": 0,
-    "proposed": 82
+    "proposed": 81
    },
    "mystery": {
     "now": 10,
@@ -2325,11 +2322,11 @@
     "proposed": 10
    },
    "world1": {
-    "now": 415,
+    "now": 414,
     "add": 0,
     "remove": 0,
     "movedIn": 0,
-    "proposed": 415
+    "proposed": 414
    },
    "pack4": {
     "now": 94,
@@ -2410,6 +2407,7 @@
     "platypus-spur",
     "anaconda-coil",
     "oilbird",
+    "springbok-pronker",
     "marshal-tuskwell",
     "signal-crayfish",
     "grass-snake",
@@ -2438,7 +2436,7 @@
     "giant-otter"
    ],
    "onNoList": "161 cards (ids under sources, flag \"unobtainable: on no map list\")",
-   "afterProposal": 189
+   "afterProposal": 190
   },
   "skirmishUniqueInPack": {
    "today": [],
@@ -9366,19 +9364,11 @@
    }
   },
   "springbok-pronker": {
-   "source": "pack",
+   "source": "none",
    "where": [
-    "pack:gold",
-    "pack:world1",
     "list:m5@17"
    ],
-   "proposed": {
-    "source": "pack",
-    "where": [
-     "pack:gold",
-     "list:m5@17"
-    ]
-   }
+   "flag": "unobtainable: on a map list (an enemy card only)"
   },
   "supernova-jelly": {
    "source": "none",

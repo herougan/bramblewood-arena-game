@@ -717,8 +717,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 54.7,
-   "expected": 29.6,
-   "forBudget": 25.1
+   "expected": 29.7,
+   "forBudget": 25
   },
   {
    "id": "adder-ambusher",
@@ -1505,7 +1505,7 @@
   },
   {
    "id": "anaconda-coil",
-   "name": "Green Anaconda",
+   "name": "Anaconda",
    "rarity": "rare",
    "cost": 1,
    "wait": 2,
@@ -1742,7 +1742,7 @@
   },
   {
    "id": "andean-hillstar",
-   "name": "Andean Hillstar",
+   "name": "Hillstar",
    "rarity": "rare",
    "cost": 0,
    "wait": 1,
@@ -1974,8 +1974,8 @@
    "N": 32.83,
    "scope": "extra",
    "power": 29.4,
-   "expected": 35.7,
-   "forBudget": -6.3
+   "expected": 35.8,
+   "forBudget": -6.4
   },
   {
    "id": "ant-scout",
@@ -2051,8 +2051,8 @@
    },
    "N": 9.04,
    "power": 20.4,
-   "expected": 26.7,
-   "forBudget": -6.3
+   "expected": 26.8,
+   "forBudget": -6.4
   },
   {
    "id": "ant-warrior",
@@ -2361,8 +2361,8 @@
    },
    "N": 16.72,
    "power": 84.1,
-   "expected": 29.6,
-   "forBudget": 54.5
+   "expected": 29.7,
+   "forBudget": 54.4
   },
   {
    "id": "anvilwhisker-otter",
@@ -2920,7 +2920,7 @@
   },
   {
    "id": "armadillo-guard",
-   "name": "Nine-banded Armadillo",
+   "name": "Armadillo",
    "rarity": "common",
    "cost": 1,
    "wait": 0,
@@ -3153,7 +3153,7 @@
   },
   {
    "id": "ash-cloud-condor",
-   "name": "Andean Condor",
+   "name": "Condor",
    "rarity": "rare",
    "cost": 1,
    "wait": 1,
@@ -3386,8 +3386,8 @@
    "N": 25.42,
    "scope": "extra",
    "power": 86.5,
-   "expected": 32.9,
-   "forBudget": 53.6
+   "expected": 33,
+   "forBudget": 53.5
   },
   {
    "id": "ashbone-ghoul",
@@ -3465,8 +3465,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 15.2,
-   "expected": 29.6,
-   "forBudget": -14.4
+   "expected": 29.7,
+   "forBudget": -14.5
   },
   {
    "id": "ashmantle-fiend",
@@ -3625,8 +3625,8 @@
    "N": 23.31,
    "scope": "extra",
    "power": 42.8,
-   "expected": 32.1,
-   "forBudget": 10.7
+   "expected": 32.2,
+   "forBudget": 10.6
   },
   {
    "id": "aye-aye-prowler",
@@ -3703,8 +3703,8 @@
    "N": 23.55,
    "scope": "extra",
    "power": 58.8,
-   "expected": 32.2,
-   "forBudget": 26.6
+   "expected": 32.3,
+   "forBudget": 26.5
   },
   {
    "id": "baby-bat",
@@ -4335,7 +4335,7 @@
   },
   {
    "id": "bamboo-pit-viper",
-   "name": "Bamboo Pit Viper",
+   "name": "Bamboo Viper",
    "rarity": "uncommon",
    "cost": 1,
    "wait": 1,
@@ -4568,7 +4568,7 @@
   },
   {
    "id": "banded-sea-krait",
-   "name": "Banded Sea Krait",
+   "name": "Sea Krait",
    "rarity": "uncommon",
    "cost": 1,
    "wait": 1,
@@ -4646,7 +4646,7 @@
   },
   {
    "id": "bar-headed-goose-leader",
-   "name": "Bar-headed Goose",
+   "name": "Mountain Goose",
    "rarity": "rare",
    "cost": 1,
    "wait": 1,
@@ -5109,8 +5109,8 @@
    "N": 19.87,
    "scope": "extra",
    "power": 10.7,
-   "expected": 30.8,
-   "forBudget": -20.1
+   "expected": 30.9,
+   "forBudget": -20.2
   },
   {
    "id": "barrel-cactus",
@@ -5654,8 +5654,8 @@
    },
    "N": 17.73,
    "power": 32.9,
-   "expected": 30,
-   "forBudget": 2.9
+   "expected": 30.1,
+   "forBudget": 2.8
   },
   {
    "id": "bearded-seal",
@@ -5733,8 +5733,8 @@
    "N": 25.94,
    "scope": "extra",
    "power": 49.2,
-   "expected": 33.1,
-   "forBudget": 16.1
+   "expected": 33.2,
+   "forBudget": 16
   },
   {
    "id": "beaver-builder",
@@ -5967,8 +5967,8 @@
    },
    "N": 16.72,
    "power": 24.3,
-   "expected": 29.6,
-   "forBudget": -5.3
+   "expected": 29.7,
+   "forBudget": -5.4
   },
   {
    "id": "bee-drone",
@@ -6045,8 +6045,8 @@
    },
    "N": 14.32,
    "power": 75,
-   "expected": 28.7,
-   "forBudget": 46.3
+   "expected": 28.8,
+   "forBudget": 46.2
   },
   {
    "id": "bee-forager",
@@ -6123,12 +6123,12 @@
    },
    "N": 9.04,
    "power": 24.2,
-   "expected": 26.7,
-   "forBudget": -2.5
+   "expected": 26.8,
+   "forBudget": -2.6
   },
   {
    "id": "bee-knight",
-   "name": "Western Honey Bee",
+   "name": "Guard Bee",
    "rarity": "common",
    "cost": 0,
    "wait": 0,
@@ -6276,8 +6276,8 @@
    },
    "N": 12.96,
    "power": 27.9,
-   "expected": 28.2,
-   "forBudget": -0.3
+   "expected": 28.3,
+   "forBudget": -0.4
   },
   {
    "id": "bee-swarmling",
@@ -6671,8 +6671,8 @@
    "N": 31.49,
    "scope": "extra",
    "power": 58.8,
-   "expected": 35.2,
-   "forBudget": 23.6
+   "expected": 35.3,
+   "forBudget": 23.5
   },
   {
    "id": "berserker-boar",
@@ -6749,8 +6749,8 @@
    "N": 30.96,
    "scope": "extra",
    "power": 38.9,
-   "expected": 35,
-   "forBudget": 3.9
+   "expected": 35.1,
+   "forBudget": 3.8
   },
   {
    "id": "birdlime-dauber",
@@ -6832,7 +6832,7 @@
   },
   {
    "id": "bison-bulldozer",
-   "name": "American Bison",
+   "name": "Bison",
    "rarity": "common",
    "cost": 1,
    "wait": 1,
@@ -6985,8 +6985,8 @@
    "N": 64.82,
    "scope": "extra",
    "power": 16.3,
-   "expected": 47.9,
-   "forBudget": -31.6
+   "expected": 47.8,
+   "forBudget": -31.5
   },
   {
    "id": "blackmass-acolyte",
@@ -7299,8 +7299,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 16.4,
-   "expected": 29.6,
-   "forBudget": -13.2
+   "expected": 29.7,
+   "forBudget": -13.3
   },
   {
    "id": "blizzard",
@@ -7611,8 +7611,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 23.6,
-   "expected": 29.6,
-   "forBudget": -6
+   "expected": 29.7,
+   "forBudget": -6.1
   },
   {
    "id": "blue-dragon",
@@ -8162,8 +8162,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 50.2,
-   "expected": 29.6,
-   "forBudget": 20.6
+   "expected": 29.7,
+   "forBudget": 20.5
   },
   {
    "id": "bog-revenant",
@@ -8716,7 +8716,7 @@
   },
   {
    "id": "booming-bittern",
-   "name": "Eurasian Bittern",
+   "name": "Bittern",
    "rarity": "uncommon",
    "cost": 1,
    "wait": 1,
@@ -9960,8 +9960,8 @@
    "N": 23.55,
    "scope": "extra",
    "power": 23.9,
-   "expected": 32.2,
-   "forBudget": -8.3
+   "expected": 32.3,
+   "forBudget": -8.4
   },
   {
    "id": "bumblebee-queen",
@@ -10270,8 +10270,8 @@
    "N": 35.46,
    "scope": "extra",
    "power": 20.3,
-   "expected": 36.7,
-   "forBudget": -16.4
+   "expected": 36.8,
+   "forBudget": -16.5
   },
   {
    "id": "caddisfly-casemaker",
@@ -11691,8 +11691,8 @@
    },
    "N": 14.56,
    "power": 24.5,
-   "expected": 28.8,
-   "forBudget": -4.3
+   "expected": 28.9,
+   "forBudget": -4.4
   },
   {
    "id": "cave-flitter",
@@ -11770,8 +11770,8 @@
    },
    "N": 14.56,
    "power": 12.2,
-   "expected": 28.8,
-   "forBudget": -16.6
+   "expected": 28.9,
+   "forBudget": -16.7
   },
   {
    "id": "cave-olm",
@@ -11926,8 +11926,8 @@
    },
    "N": 14.56,
    "power": 95.5,
-   "expected": 28.8,
-   "forBudget": 66.7
+   "expected": 28.9,
+   "forBudget": 66.6
   },
   {
    "id": "cave-swiftlet",
@@ -12708,8 +12708,8 @@
    "N": 26.99,
    "scope": "extra",
    "power": 82.9,
-   "expected": 33.5,
-   "forBudget": 49.4
+   "expected": 33.6,
+   "forBudget": 49.3
   },
   {
    "id": "chipmunk-skirmisher",
@@ -12947,7 +12947,7 @@
   },
   {
    "id": "cinder-gecko",
-   "name": "Tokay Gecko",
+   "name": "Gecko",
    "rarity": "common",
    "cost": 0,
    "wait": 0,
@@ -13019,12 +13019,12 @@
    },
    "N": 14.56,
    "power": 19.3,
-   "expected": 28.8,
-   "forBudget": -9.5
+   "expected": 28.9,
+   "forBudget": -9.6
   },
   {
    "id": "cinder-hornet",
-   "name": "European Hornet",
+   "name": "Hornet",
    "rarity": "common",
    "cost": 2,
    "wait": 0,
@@ -13491,8 +13491,8 @@
    "N": 25.94,
    "scope": "extra",
    "power": 35.3,
-   "expected": 33.1,
-   "forBudget": 2.2
+   "expected": 33.2,
+   "forBudget": 2.1
   },
   {
    "id": "cliff-swallow",
@@ -13727,8 +13727,8 @@
    },
    "N": 14.56,
    "power": 39.1,
-   "expected": 28.8,
-   "forBudget": 10.3
+   "expected": 28.9,
+   "forBudget": 10.2
   },
   {
    "id": "clownfish-scout",
@@ -14116,8 +14116,8 @@
    },
    "N": 12.96,
    "power": 22.2,
-   "expected": 28.2,
-   "forBudget": -6
+   "expected": 28.3,
+   "forBudget": -6.1
   },
   {
    "id": "coelacanth",
@@ -14430,8 +14430,8 @@
    },
    "N": 20.92,
    "power": 30.4,
-   "expected": 31.2,
-   "forBudget": -0.8
+   "expected": 31.3,
+   "forBudget": -0.9
   },
   {
    "id": "colony",
@@ -14508,8 +14508,8 @@
    "N": 19.05,
    "scope": "extra",
    "power": 40,
-   "expected": 30.5,
-   "forBudget": 9.5
+   "expected": 30.6,
+   "forBudget": 9.4
   },
   {
    "id": "colossal-squid",
@@ -14592,7 +14592,7 @@
   },
   {
    "id": "common-eider",
-   "name": "Common Eider",
+   "name": "Eider",
    "rarity": "common",
    "cost": 0,
    "wait": 1,
@@ -14667,12 +14667,12 @@
    "N": 26.76,
    "scope": "extra",
    "power": 66.7,
-   "expected": 33.4,
-   "forBudget": 33.3
+   "expected": 33.5,
+   "forBudget": 33.2
   },
   {
    "id": "common-wasp",
-   "name": "Common Wasp",
+   "name": "Wasp",
    "rarity": "common",
    "cost": 0,
    "wait": 0,
@@ -14744,8 +14744,8 @@
    },
    "N": 14.56,
    "power": 29.2,
-   "expected": 28.8,
-   "forBudget": 0.4
+   "expected": 28.9,
+   "forBudget": 0.3
   },
   {
    "id": "compost-grub",
@@ -14899,8 +14899,8 @@
    },
    "N": 16.72,
    "power": 22.5,
-   "expected": 29.6,
-   "forBudget": -7.1
+   "expected": 29.7,
+   "forBudget": -7.2
   },
   {
    "id": "conch-herald",
@@ -15218,7 +15218,7 @@
   },
   {
    "id": "constrictor-coil",
-   "name": "Burmese Python",
+   "name": "Python",
    "rarity": "common",
    "cost": 2,
    "wait": 2,
@@ -15368,8 +15368,8 @@
    },
    "N": 21.45,
    "power": 59.2,
-   "expected": 31.4,
-   "forBudget": 27.8
+   "expected": 31.5,
+   "forBudget": 27.7
   },
   {
    "id": "coral-polyp-colony",
@@ -15485,9 +15485,9 @@
    "startsAt0": false,
    "budget": {
     "N": 29.56,
-    "S": 2,
-    "x1": 29,
-    "x2": 61,
+    "S": 1.2,
+    "x1": 28.2,
+    "x2": 60.36,
     "N2": 152.43,
     "ok": true
    },
@@ -15604,8 +15604,8 @@
    },
    "N": 16.72,
    "power": 25.3,
-   "expected": 29.6,
-   "forBudget": -4.3
+   "expected": 29.7,
+   "forBudget": -4.4
   },
   {
    "id": "corpse-flower-beetle",
@@ -15914,8 +15914,8 @@
    },
    "N": 14.32,
    "power": 20.2,
-   "expected": 28.7,
-   "forBudget": -8.5
+   "expected": 28.8,
+   "forBudget": -8.6
   },
   {
    "id": "creeper",
@@ -16228,8 +16228,8 @@
    },
    "N": 12.96,
    "power": 22.2,
-   "expected": 28.2,
-   "forBudget": -6
+   "expected": 28.3,
+   "forBudget": -6.1
   },
   {
    "id": "crimson-wing-duelmaster",
@@ -16388,7 +16388,7 @@
   },
   {
    "id": "crocodile-ambusher",
-   "name": "Nile Crocodile",
+   "name": "Crocodile",
    "rarity": "common",
    "cost": 2,
    "wait": 3,
@@ -16613,8 +16613,8 @@
    "N": 19.33,
    "scope": "extra",
    "power": 8.1,
-   "expected": 30.6,
-   "forBudget": -22.5
+   "expected": 30.7,
+   "forBudget": -22.6
   },
   {
    "id": "crown-of-thorns-star",
@@ -16853,7 +16853,7 @@
   },
   {
    "id": "cuttlefish-illusionist",
-   "name": "Common Cuttlefish",
+   "name": "Cuttlefish",
    "rarity": "common",
    "cost": 1,
    "wait": 1,
@@ -17161,8 +17161,8 @@
    "N": 25.94,
    "scope": "extra",
    "power": 18.5,
-   "expected": 33.1,
-   "forBudget": -14.6
+   "expected": 33.2,
+   "forBudget": -14.7
   },
   {
    "id": "dam-wall",
@@ -17394,8 +17394,8 @@
    "N": 39.43,
    "scope": "extra",
    "power": 26.2,
-   "expected": 38.2,
-   "forBudget": -12
+   "expected": 38.3,
+   "forBudget": -12.1
   },
   {
    "id": "demo-panda",
@@ -17629,8 +17629,8 @@
    },
    "N": 34.41,
    "power": 22.4,
-   "expected": 36.3,
-   "forBudget": -13.9
+   "expected": 36.4,
+   "forBudget": -14
   },
   {
    "id": "dhole-runner",
@@ -18097,8 +18097,8 @@
    },
    "N": 14.56,
    "power": 31.3,
-   "expected": 28.8,
-   "forBudget": 2.5
+   "expected": 28.9,
+   "forBudget": 2.4
   },
   {
    "id": "dragonscale-mail",
@@ -22607,8 +22607,8 @@
    },
    "N": 14.56,
    "power": 28.6,
-   "expected": 28.8,
-   "forBudget": -0.2
+   "expected": 28.9,
+   "forBudget": -0.3
   },
   {
    "id": "field-mouse",
@@ -23391,8 +23391,8 @@
    "N": 23.31,
    "scope": "extra",
    "power": 41.1,
-   "expected": 32.1,
-   "forBudget": 9
+   "expected": 32.2,
+   "forBudget": 8.9
   },
   {
    "id": "fishing-cat",
@@ -24334,8 +24334,8 @@
    "N": 39.43,
    "scope": "extra",
    "power": 86.9,
-   "expected": 38.2,
-   "forBudget": 48.7
+   "expected": 38.3,
+   "forBudget": 48.6
   },
   {
    "id": "ford-kingfisher",
@@ -24690,9 +24690,9 @@
    "startsAt0": false,
    "budget": {
     "N": 34.58,
-    "S": 1.5,
-    "x1": 23.5,
-    "x2": 40.56,
+    "S": 0.7,
+    "x1": 22.7,
+    "x2": 40.12,
     "N2": 208.6,
     "ok": true
    },
@@ -24807,8 +24807,8 @@
    },
    "N": 14.56,
    "power": 16.6,
-   "expected": 28.8,
-   "forBudget": -12.2
+   "expected": 28.9,
+   "forBudget": -12.3
   },
   {
    "id": "fox-sharpshot",
@@ -25432,8 +25432,8 @@
    "N": 30.96,
    "scope": "extra",
    "power": 26.1,
-   "expected": 35,
-   "forBudget": -8.9
+   "expected": 35.1,
+   "forBudget": -9
   },
   {
    "id": "frostbitten-wolverine",
@@ -25744,8 +25744,8 @@
    "N": 25.94,
    "scope": "extra",
    "power": 43.1,
-   "expected": 33.1,
-   "forBudget": 10
+   "expected": 33.2,
+   "forBudget": 9.9
   },
   {
    "id": "full-moon",
@@ -26529,12 +26529,12 @@
    "N": 25.94,
    "scope": "extra",
    "power": 41.4,
-   "expected": 33.1,
-   "forBudget": 8.3
+   "expected": 33.2,
+   "forBudget": 8.2
   },
   {
    "id": "gannet-nestweaver",
-   "name": "Northern Gannet",
+   "name": "Gannet",
    "rarity": "common",
    "cost": 0,
    "wait": 1,
@@ -26607,8 +26607,8 @@
    },
    "N": 16.72,
    "power": 25.3,
-   "expected": 29.6,
-   "forBudget": -4.3
+   "expected": 29.7,
+   "forBudget": -4.4
   },
   {
    "id": "garden-snail",
@@ -26764,8 +26764,8 @@
    },
    "N": 14.56,
    "power": 55.3,
-   "expected": 28.8,
-   "forBudget": 26.5
+   "expected": 28.9,
+   "forBudget": 26.4
   },
   {
    "id": "gatling-hog",
@@ -27156,8 +27156,8 @@
    },
    "N": 27.28,
    "power": 72.5,
-   "expected": 33.6,
-   "forBudget": 38.9
+   "expected": 33.7,
+   "forBudget": 38.8
   },
   {
    "id": "giant-otter",
@@ -27630,8 +27630,8 @@
    "N": 30.96,
    "scope": "extra",
    "power": 26.3,
-   "expected": 35,
-   "forBudget": -8.7
+   "expected": 35.1,
+   "forBudget": -8.8
   },
   {
    "id": "glacier-yak",
@@ -27865,8 +27865,8 @@
    "N": 28.86,
    "scope": "extra",
    "power": 25.7,
-   "expected": 34.2,
-   "forBudget": -8.5
+   "expected": 34.3,
+   "forBudget": -8.6
   },
   {
    "id": "glass-golem",
@@ -28172,8 +28172,8 @@
    "N": 20.4,
    "scope": "extra",
    "power": 88.8,
-   "expected": 31,
-   "forBudget": 57.8
+   "expected": 31.1,
+   "forBudget": 57.7
   },
   {
    "id": "glimmer-spider",
@@ -28251,8 +28251,8 @@
    "N": 25.94,
    "scope": "extra",
    "power": 48.8,
-   "expected": 33.1,
-   "forBudget": 15.7
+   "expected": 33.2,
+   "forBudget": 15.6
   },
   {
    "id": "glintsnatch-magpie",
@@ -28330,8 +28330,8 @@
    },
    "N": 17.48,
    "power": 34.6,
-   "expected": 29.9,
-   "forBudget": 4.7
+   "expected": 30,
+   "forBudget": 4.6
   },
   {
    "id": "gloom-gibbon",
@@ -28447,9 +28447,9 @@
    "startsAt0": false,
    "budget": {
     "N": 46.08,
-    "S": 4.45,
-    "x1": 40.33,
-    "x2": 82.23,
+    "S": 3.65,
+    "x1": 39.53,
+    "x2": 80.61,
     "N2": 370.41,
     "ok": true
    },
@@ -29280,7 +29280,7 @@
   },
   {
    "id": "goliath-birdeater",
-   "name": "Goliath Birdeater",
+   "name": "Birdeater Spider",
    "rarity": "rare",
    "cost": 1,
    "wait": 1,
@@ -29907,7 +29907,7 @@
   },
   {
    "id": "grass-viper",
-   "name": "European Adder",
+   "name": "Heath Adder",
    "rarity": "uncommon",
    "cost": 0,
    "wait": 0,
@@ -30221,7 +30221,7 @@
   },
   {
    "id": "great-barracuda",
-   "name": "Great Barracuda",
+   "name": "Barracuda",
    "rarity": "rare",
    "cost": 1,
    "wait": 1,
@@ -30256,9 +30256,9 @@
    "startsAt0": false,
    "budget": {
     "N": 28.04,
-    "S": 2.45,
-    "x1": 27.45,
-    "x2": 53.5,
+    "S": 1.65,
+    "x1": 26.65,
+    "x2": 52.68,
     "N2": 137.16,
     "ok": true
    },
@@ -30301,7 +30301,7 @@
   },
   {
    "id": "great-crested-grebe",
-   "name": "Great Crested Grebe",
+   "name": "Grebe",
    "rarity": "common",
    "cost": 1,
    "wait": 1,
@@ -30374,8 +30374,8 @@
    },
    "N": 19.87,
    "power": 36.4,
-   "expected": 30.8,
-   "forBudget": 5.6
+   "expected": 30.9,
+   "forBudget": 5.5
   },
   {
    "id": "great-gate",
@@ -30537,7 +30537,7 @@
   },
   {
    "id": "great-skua",
-   "name": "Great Skua",
+   "name": "Skua",
    "rarity": "common",
    "cost": 1,
    "wait": 1,
@@ -30695,7 +30695,7 @@
   },
   {
    "id": "green-backed-firecrown",
-   "name": "Green-backed Firecrown",
+   "name": "Firecrown",
    "rarity": "rare",
    "cost": 1,
    "wait": 1,
@@ -31401,7 +31401,7 @@
   },
   {
    "id": "grotto-lobster",
-   "name": "European Lobster",
+   "name": "Lobster",
    "rarity": "rare",
    "cost": 1,
    "wait": 2,
@@ -31634,8 +31634,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 2.9,
-   "expected": 29.6,
-   "forBudget": -26.7
+   "expected": 29.7,
+   "forBudget": -26.8
   },
   {
    "id": "guano-beetle",
@@ -32260,8 +32260,8 @@
    "N": 24.11,
    "scope": "extra",
    "power": 46.2,
-   "expected": 32.4,
-   "forBudget": 13.8
+   "expected": 32.5,
+   "forBudget": 13.7
   },
   {
    "id": "harvest-mouse",
@@ -32572,8 +32572,8 @@
    },
    "N": 14.85,
    "power": 19.2,
-   "expected": 28.9,
-   "forBudget": -9.7
+   "expected": 29,
+   "forBudget": -9.8
   },
   {
    "id": "heartwood-treant",
@@ -33037,8 +33037,8 @@
    },
    "N": 14.56,
    "power": 14,
-   "expected": 28.8,
-   "forBudget": -14.8
+   "expected": 28.9,
+   "forBudget": -14.9
   },
   {
    "id": "hedgerow-shrew",
@@ -33432,7 +33432,7 @@
   },
   {
    "id": "himalayan-jumping-spider",
-   "name": "Himalayan Jumping Spider",
+   "name": "Jumping Spider",
    "rarity": "rare",
    "cost": 0,
    "wait": 1,
@@ -33978,7 +33978,7 @@
   },
   {
    "id": "hooded-pitohui",
-   "name": "Hooded Pitohui",
+   "name": "Poison Songbird",
    "rarity": "rare",
    "cost": 0,
    "wait": 1,
@@ -34594,8 +34594,8 @@
    },
    "N": 16.19,
    "power": 45.8,
-   "expected": 29.4,
-   "forBudget": 16.4
+   "expected": 29.5,
+   "forBudget": 16.3
   },
   {
    "id": "humpback-elder",
@@ -35027,9 +35027,9 @@
    "startsAt0": false,
    "budget": {
     "N": 32.48,
-    "S": 4.39,
-    "x1": 24.39,
-    "x2": 37.82,
+    "S": 3.59,
+    "x1": 23.59,
+    "x2": 36.22,
     "N2": 184.03,
     "ok": true
    },
@@ -35224,8 +35224,8 @@
    "N": 25.94,
    "scope": "extra",
    "power": 55.9,
-   "expected": 33.1,
-   "forBudget": 22.8
+   "expected": 33.2,
+   "forBudget": 22.7
   },
   {
    "id": "ice-worm",
@@ -35303,8 +35303,8 @@
    "N": 20.4,
    "scope": "extra",
    "power": 68.4,
-   "expected": 31,
-   "forBudget": 37.4
+   "expected": 31.1,
+   "forBudget": 37.3
   },
   {
    "id": "icefletch-fox",
@@ -35382,8 +35382,8 @@
    "N": 25.94,
    "scope": "extra",
    "power": 56.8,
-   "expected": 33.1,
-   "forBudget": 23.7
+   "expected": 33.2,
+   "forBudget": 23.6
   },
   {
    "id": "imperator-of-rivergate",
@@ -35624,7 +35624,7 @@
   },
   {
    "id": "inland-taipan",
-   "name": "Inland Taipan",
+   "name": "Taipan",
    "rarity": "rare",
    "cost": 2,
    "wait": 2,
@@ -36566,7 +36566,7 @@
   },
   {
    "id": "jay-pilferer",
-   "name": "Eurasian Jay",
+   "name": "Jay",
    "rarity": "common",
    "cost": 1,
    "wait": 0,
@@ -37194,7 +37194,7 @@
   },
   {
    "id": "kraken-spawnling",
-   "name": "Giant Pacific Octopus",
+   "name": "Giant Octopus",
    "rarity": "common",
    "cost": 3,
    "wait": 2,
@@ -37344,8 +37344,8 @@
    },
    "N": 16.43,
    "power": 56.2,
-   "expected": 29.5,
-   "forBudget": 26.7
+   "expected": 29.6,
+   "forBudget": 26.6
   },
   {
    "id": "laden-hummingbird",
@@ -37501,8 +37501,8 @@
    },
    "N": 14.56,
    "power": 18.6,
-   "expected": 28.8,
-   "forBudget": -10.2
+   "expected": 28.9,
+   "forBudget": -10.3
   },
   {
    "id": "lamprey",
@@ -38203,8 +38203,8 @@
    "N": 20.4,
    "scope": "extra",
    "power": 18.5,
-   "expected": 31,
-   "forBudget": -12.5
+   "expected": 31.1,
+   "forBudget": -12.6
   },
   {
    "id": "leafy-sea-dragon",
@@ -38515,8 +38515,8 @@
    "N": 31.49,
    "scope": "extra",
    "power": 63.6,
-   "expected": 35.2,
-   "forBudget": 28.4
+   "expected": 35.3,
+   "forBudget": 28.3
   },
   {
    "id": "leopard-slug",
@@ -39064,7 +39064,7 @@
   },
   {
    "id": "long-billed-starthroat",
-   "name": "Long-billed Starthroat",
+   "name": "Starthroat",
    "rarity": "rare",
    "cost": 0,
    "wait": 1,
@@ -39683,8 +39683,8 @@
    "N": 19.87,
    "scope": "extra",
    "power": 22.6,
-   "expected": 30.8,
-   "forBudget": -8.2
+   "expected": 30.9,
+   "forBudget": -8.3
   },
   {
    "id": "maggot-swarmling",
@@ -39917,8 +39917,8 @@
    "N": 39.43,
    "scope": "extra",
    "power": 24.6,
-   "expected": 38.2,
-   "forBudget": -13.6
+   "expected": 38.3,
+   "forBudget": -13.7
   },
   {
    "id": "magma-vent",
@@ -40307,8 +40307,8 @@
    "N": 25.94,
    "scope": "extra",
    "power": 31.7,
-   "expected": 33.1,
-   "forBudget": -1.4
+   "expected": 33.2,
+   "forBudget": -1.5
   },
   {
    "id": "malachite-golem",
@@ -40549,8 +40549,8 @@
    },
    "N": 21.45,
    "power": 40.5,
-   "expected": 31.4,
-   "forBudget": 9.1
+   "expected": 31.5,
+   "forBudget": 9
   },
   {
    "id": "mammoth-fossil",
@@ -40782,8 +40782,8 @@
    },
    "N": 21.45,
    "power": 33.3,
-   "expected": 31.4,
-   "forBudget": 1.9
+   "expected": 31.5,
+   "forBudget": 1.8
   },
   {
    "id": "mangrove-manatee",
@@ -41563,8 +41563,8 @@
    },
    "N": 16.72,
    "power": 42.3,
-   "expected": 29.6,
-   "forBudget": 12.7
+   "expected": 29.7,
+   "forBudget": 12.6
   },
   {
    "id": "marsh-wisp",
@@ -41642,8 +41642,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 43.7,
-   "expected": 29.6,
-   "forBudget": 14.1
+   "expected": 29.7,
+   "forBudget": 14
   },
   {
    "id": "marshal-of-rivergate",
@@ -42111,8 +42111,8 @@
    "N": 25.42,
    "scope": "extra",
    "power": 28.9,
-   "expected": 32.9,
-   "forBudget": -4
+   "expected": 33,
+   "forBudget": -4.1
   },
   {
    "id": "meadow-frog",
@@ -42421,8 +42421,8 @@
    "N": 19.87,
    "scope": "extra",
    "power": 43.2,
-   "expected": 30.8,
-   "forBudget": 12.4
+   "expected": 30.9,
+   "forBudget": 12.3
   },
   {
    "id": "meerkat-wayfarer",
@@ -42500,8 +42500,8 @@
    },
    "N": 16.72,
    "power": 24.4,
-   "expected": 29.6,
-   "forBudget": -5.2
+   "expected": 29.7,
+   "forBudget": -5.3
   },
   {
    "id": "megalodon-fossil",
@@ -42964,8 +42964,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 69.9,
-   "expected": 29.6,
-   "forBudget": 40.3
+   "expected": 29.7,
+   "forBudget": 40.2
   },
   {
    "id": "mire-witch-heron",
@@ -43043,8 +43043,8 @@
    "N": 19.87,
    "scope": "extra",
    "power": 15,
-   "expected": 30.8,
-   "forBudget": -15.8
+   "expected": 30.9,
+   "forBudget": -15.9
   },
   {
    "id": "mirror-moth",
@@ -43510,8 +43510,8 @@
    },
    "N": 21.74,
    "power": 19.3,
-   "expected": 31.5,
-   "forBudget": -12.2
+   "expected": 31.6,
+   "forBudget": -12.3
   },
   {
    "id": "monarch-wingblade",
@@ -43745,8 +43745,8 @@
    "N": 25.42,
    "scope": "extra",
    "power": 35,
-   "expected": 32.9,
-   "forBudget": 2.1
+   "expected": 33,
+   "forBudget": 2
   },
   {
    "id": "moon-jelly",
@@ -44135,8 +44135,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 58,
-   "expected": 29.6,
-   "forBudget": 28.4
+   "expected": 29.7,
+   "forBudget": 28.3
   },
   {
    "id": "moray-ambusher",
@@ -44214,8 +44214,8 @@
    },
    "N": 27.28,
    "power": 8.7,
-   "expected": 33.6,
-   "forBudget": -24.9
+   "expected": 33.7,
+   "forBudget": -25
   },
   {
    "id": "mosquito-cloud",
@@ -44292,8 +44292,8 @@
    },
    "N": 14.56,
    "power": 39.6,
-   "expected": 28.8,
-   "forBudget": 10.8
+   "expected": 28.9,
+   "forBudget": 10.7
   },
   {
    "id": "mossmother-newt",
@@ -44370,8 +44370,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 31.5,
-   "expected": 29.6,
-   "forBudget": 1.9
+   "expected": 29.7,
+   "forBudget": 1.8
   },
   {
    "id": "mosswing-laborer",
@@ -44445,8 +44445,8 @@
    },
    "N": 9.04,
    "power": 4.2,
-   "expected": 26.7,
-   "forBudget": -22.5
+   "expected": 26.8,
+   "forBudget": -22.6
   },
   {
    "id": "mother-carrier",
@@ -45386,8 +45386,8 @@
    },
    "N": 16.72,
    "power": 16.7,
-   "expected": 29.6,
-   "forBudget": -12.9
+   "expected": 29.7,
+   "forBudget": -13
   },
   {
    "id": "myxozoan",
@@ -45464,8 +45464,8 @@
    },
    "N": 14.56,
    "power": 20.3,
-   "expected": 28.8,
-   "forBudget": -8.5
+   "expected": 28.9,
+   "forBudget": -8.6
   },
   {
    "id": "naked-mole-rat-digger",
@@ -45938,7 +45938,7 @@
   },
   {
    "id": "nene-goose",
-   "name": "Nene Goose",
+   "name": "Island Goose",
    "rarity": "uncommon",
    "cost": 1,
    "wait": 1,
@@ -46012,8 +46012,8 @@
    "N": 33.88,
    "scope": "extra",
    "power": 51.9,
-   "expected": 36.1,
-   "forBudget": 15.8
+   "expected": 36.2,
+   "forBudget": 15.7
   },
   {
    "id": "nest",
@@ -46397,8 +46397,8 @@
    },
    "N": 20.92,
    "power": 78.6,
-   "expected": 31.2,
-   "forBudget": 47.4
+   "expected": 31.3,
+   "forBudget": 47.3
   },
   {
    "id": "night-algae",
@@ -46475,8 +46475,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 5.8,
-   "expected": 29.6,
-   "forBudget": -23.8
+   "expected": 29.7,
+   "forBudget": -23.9
   },
   {
    "id": "night-monkey-lookout",
@@ -46554,8 +46554,8 @@
    "N": 20.4,
    "scope": "extra",
    "power": 84.4,
-   "expected": 31,
-   "forBudget": 53.4
+   "expected": 31.1,
+   "forBudget": 53.3
   },
   {
    "id": "night-watchman",
@@ -46633,8 +46633,8 @@
    "N": 20.16,
    "scope": "extra",
    "power": 94.7,
-   "expected": 30.9,
-   "forBudget": 63.8
+   "expected": 31,
+   "forBudget": 63.7
   },
   {
    "id": "nightgrazer-tapir",
@@ -47028,8 +47028,8 @@
    },
    "N": 27.28,
    "power": 24.6,
-   "expected": 33.6,
-   "forBudget": -9
+   "expected": 33.7,
+   "forBudget": -9.1
   },
   {
    "id": "nutria-reedcutter",
@@ -47502,7 +47502,7 @@
   },
   {
    "id": "octopus-tactician",
-   "name": "Common Octopus",
+   "name": "Octopus",
    "rarity": "uncommon",
    "cost": 2,
    "wait": 2,
@@ -47659,7 +47659,7 @@
   },
   {
    "id": "okapi",
-   "name": "Stripeleg Okapi",
+   "name": "Okapi",
    "rarity": "uncommon",
    "cost": 1,
    "wait": 2,
@@ -47693,9 +47693,9 @@
    "startsAt0": false,
    "budget": {
     "N": 37.79,
-    "S": 1.77,
-    "x1": 29.77,
-    "x2": 64.78,
+    "S": 0.97,
+    "x1": 28.97,
+    "x2": 64.24,
     "N2": 249.12,
     "ok": true
    },
@@ -48290,7 +48290,7 @@
   },
   {
    "id": "opossum-faker",
-   "name": "Virginia Opossum",
+   "name": "Opossum",
    "rarity": "common",
    "cost": 1,
    "wait": 1,
@@ -48991,8 +48991,8 @@
    },
    "N": 16.72,
    "power": 18.6,
-   "expected": 29.6,
-   "forBudget": -11
+   "expected": 29.7,
+   "forBudget": -11.1
   },
   {
    "id": "otter-flag-bearer",
@@ -49645,9 +49645,9 @@
    "startsAt0": false,
    "budget": {
     "N": 20.86,
-    "S": 1.77,
-    "x1": 19.77,
-    "x2": 27.78,
+    "S": 0.97,
+    "x1": 18.97,
+    "x2": 27.24,
     "N2": 64.52,
     "ok": true
    },
@@ -50157,8 +50157,8 @@
    "N": 19.87,
    "scope": "extra",
    "power": 18.3,
-   "expected": 30.8,
-   "forBudget": -12.5
+   "expected": 30.9,
+   "forBudget": -12.6
   },
   {
    "id": "oystercatcher",
@@ -50234,8 +50234,8 @@
    },
    "N": 19.87,
    "power": 14.5,
-   "expected": 30.8,
-   "forBudget": -16.3
+   "expected": 30.9,
+   "forBudget": -16.4
   },
   {
    "id": "pack-mule",
@@ -50475,7 +50475,7 @@
   },
   {
    "id": "pale-oryx",
-   "name": "Arabian Oryx",
+   "name": "Oryx",
    "rarity": "uncommon",
    "cost": 1,
    "wait": 1,
@@ -50940,8 +50940,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 27.8,
-   "expected": 29.6,
-   "forBudget": -1.8
+   "expected": 29.7,
+   "forBudget": -1.9
   },
   {
    "id": "peak-condor",
@@ -52121,8 +52121,8 @@
    },
    "N": 14.32,
    "power": 33.4,
-   "expected": 28.7,
-   "forBudget": 4.7
+   "expected": 28.8,
+   "forBudget": 4.6
   },
   {
    "id": "pincushion-urchin",
@@ -52277,8 +52277,8 @@
    },
    "N": 23.84,
    "power": 39,
-   "expected": 32.3,
-   "forBudget": 6.7
+   "expected": 32.4,
+   "forBudget": 6.6
   },
   {
    "id": "pinecone-crossbill",
@@ -52517,7 +52517,7 @@
   },
   {
    "id": "piranha-shoal",
-   "name": "Red-bellied Piranha",
+   "name": "Piranha",
    "rarity": "uncommon",
    "cost": 1,
    "wait": 0,
@@ -52591,8 +52591,8 @@
    "N": 17.24,
    "scope": "extra",
    "power": 29.3,
-   "expected": 29.8,
-   "forBudget": -0.5
+   "expected": 29.9,
+   "forBudget": -0.6
   },
   {
    "id": "pistol-shrimp",
@@ -53136,8 +53136,8 @@
    "N": 19.87,
    "scope": "extra",
    "power": 19.4,
-   "expected": 30.8,
-   "forBudget": -11.4
+   "expected": 30.9,
+   "forBudget": -11.5
   },
   {
    "id": "poison-dart-frog",
@@ -53215,8 +53215,8 @@
    "N": 23.55,
    "scope": "extra",
    "power": 20.4,
-   "expected": 32.2,
-   "forBudget": -11.8
+   "expected": 32.3,
+   "forBudget": -11.9
   },
   {
    "id": "polar-bear",
@@ -53604,8 +53604,8 @@
    },
    "N": 16.43,
    "power": 37.3,
-   "expected": 29.5,
-   "forBudget": 7.8
+   "expected": 29.6,
+   "forBudget": 7.7
   },
   {
    "id": "pond-trout",
@@ -54694,8 +54694,8 @@
    },
    "N": 19.87,
    "power": 25.5,
-   "expected": 30.8,
-   "forBudget": -5.3
+   "expected": 30.9,
+   "forBudget": -5.4
   },
   {
    "id": "pumice-beetle",
@@ -54851,8 +54851,8 @@
    "N": 19.05,
    "scope": "extra",
    "power": 87.9,
-   "expected": 30.5,
-   "forBudget": 57.4
+   "expected": 30.6,
+   "forBudget": 57.3
   },
   {
    "id": "purple-sea-urchin",
@@ -54929,12 +54929,12 @@
    },
    "N": 16.72,
    "power": 25.4,
-   "expected": 29.6,
-   "forBudget": -4.2
+   "expected": 29.7,
+   "forBudget": -4.3
   },
   {
    "id": "pyrenean-desman",
-   "name": "Pyrenean Desman",
+   "name": "Desman",
    "rarity": "uncommon",
    "cost": 0,
    "wait": 1,
@@ -55091,7 +55091,7 @@
   },
   {
    "id": "quarry-mole",
-   "name": "European Mole",
+   "name": "Mole",
    "rarity": "common",
    "cost": 1,
    "wait": 1,
@@ -55164,8 +55164,8 @@
    },
    "N": 21.97,
    "power": 39.7,
-   "expected": 31.6,
-   "forBudget": 8.1
+   "expected": 31.7,
+   "forBudget": 8
   },
   {
    "id": "quarry-troll",
@@ -55242,8 +55242,8 @@
    "N": 31.49,
    "scope": "extra",
    "power": 30.8,
-   "expected": 35.2,
-   "forBudget": -4.4
+   "expected": 35.3,
+   "forBudget": -4.5
   },
   {
    "id": "quicksand-queen",
@@ -55398,8 +55398,8 @@
    "N": 25.94,
    "scope": "extra",
    "power": 63.1,
-   "expected": 33.1,
-   "forBudget": 30
+   "expected": 33.2,
+   "forBudget": 29.9
   },
   {
    "id": "quill-spear",
@@ -56409,8 +56409,8 @@
    },
    "N": 19.87,
    "power": 25,
-   "expected": 30.8,
-   "forBudget": -5.8
+   "expected": 30.9,
+   "forBudget": -5.9
   },
   {
    "id": "rainmaker-frog",
@@ -56970,7 +56970,7 @@
   },
   {
    "id": "red-backed-salamander",
-   "name": "Red-backed Salamander",
+   "name": "Forest Salamander",
    "rarity": "common",
    "cost": 0,
    "wait": 1,
@@ -57042,12 +57042,12 @@
    },
    "N": 16.72,
    "power": 32.9,
-   "expected": 29.6,
-   "forBudget": 3.3
+   "expected": 29.7,
+   "forBudget": 3.2
   },
   {
    "id": "red-billed-chough",
-   "name": "Red-billed Chough",
+   "name": "Chough",
    "rarity": "common",
    "cost": 0,
    "wait": 1,
@@ -57122,8 +57122,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 90.2,
-   "expected": 29.6,
-   "forBudget": 60.6
+   "expected": 29.7,
+   "forBudget": 60.5
   },
   {
    "id": "red-dragon",
@@ -57285,7 +57285,7 @@
   },
   {
    "id": "redwood-woodpecker",
-   "name": "Pileated Woodpecker",
+   "name": "Crested Woodpecker",
    "rarity": "uncommon",
    "cost": 1,
    "wait": 1,
@@ -57357,8 +57357,8 @@
    },
    "N": 23.84,
    "power": 33.1,
-   "expected": 32.3,
-   "forBudget": 0.8
+   "expected": 32.4,
+   "forBudget": 0.7
   },
   {
    "id": "reed-dart-bittern",
@@ -57519,7 +57519,7 @@
   },
   {
    "id": "reef-manta-glider",
-   "name": "Reef Manta Ray",
+   "name": "Manta Ray",
    "rarity": "common",
    "cost": 2,
    "wait": 1,
@@ -57751,8 +57751,8 @@
    },
    "N": 34.41,
    "power": 26.9,
-   "expected": 36.3,
-   "forBudget": -9.4
+   "expected": 36.4,
+   "forBudget": -9.5
   },
   {
    "id": "rimefire-salamander",
@@ -57992,7 +57992,7 @@
   },
   {
    "id": "rinkhals-spitter",
-   "name": "Rinkhals",
+   "name": "Collared Cobra",
    "rarity": "rare",
    "cost": 1,
    "wait": 1,
@@ -58302,7 +58302,7 @@
   },
   {
    "id": "river-mink",
-   "name": "American Mink",
+   "name": "Mink",
    "rarity": "uncommon",
    "cost": 1,
    "wait": 1,
@@ -58692,8 +58692,8 @@
    "N": 29.91,
    "scope": "extra",
    "power": 58.4,
-   "expected": 34.6,
-   "forBudget": 23.8
+   "expected": 34.7,
+   "forBudget": 23.7
   },
   {
    "id": "rivergate-consul",
@@ -59552,7 +59552,7 @@
   },
   {
    "id": "roadrunner-courier",
-   "name": "Greater Roadrunner",
+   "name": "Roadrunner",
    "rarity": "common",
    "cost": 1,
    "wait": 0,
@@ -60098,7 +60098,7 @@
   },
   {
    "id": "roosevelt-elk",
-   "name": "Roosevelt Elk",
+   "name": "Elk",
    "rarity": "common",
    "cost": 2,
    "wait": 1,
@@ -60253,7 +60253,7 @@
   },
   {
    "id": "roseate-spoonbill",
-   "name": "Roseate Spoonbill",
+   "name": "Spoonbill",
    "rarity": "common",
    "cost": 1,
    "wait": 1,
@@ -60327,8 +60327,8 @@
    "N": 19.87,
    "scope": "extra",
    "power": 17.4,
-   "expected": 30.8,
-   "forBudget": -13.4
+   "expected": 30.9,
+   "forBudget": -13.5
   },
   {
    "id": "rot-swollen-carcass",
@@ -60642,7 +60642,7 @@
   },
   {
    "id": "saiga",
-   "name": "Steppe Saiga",
+   "name": "Saiga",
    "rarity": "common",
    "cost": 1,
    "wait": 1,
@@ -61106,8 +61106,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 55.8,
-   "expected": 29.6,
-   "forBudget": 26.2
+   "expected": 29.7,
+   "forBudget": 26.1
   },
   {
    "id": "sand-widow",
@@ -61341,12 +61341,12 @@
    "N": 19.87,
    "scope": "extra",
    "power": 30.2,
-   "expected": 30.8,
-   "forBudget": -0.6
+   "expected": 30.9,
+   "forBudget": -0.7
   },
   {
    "id": "sandstorm-roc",
-   "name": "Griffon Vulture",
+   "name": "Vulture",
    "rarity": "common",
    "cost": 2,
    "wait": 2,
@@ -61496,8 +61496,8 @@
    },
    "N": 23.55,
    "power": 51.9,
-   "expected": 32.2,
-   "forBudget": 19.7
+   "expected": 32.3,
+   "forBudget": 19.6
   },
   {
    "id": "sawfish",
@@ -62048,12 +62048,12 @@
    },
    "N": 32.83,
    "power": 21,
-   "expected": 35.7,
-   "forBudget": -14.7
+   "expected": 35.8,
+   "forBudget": -14.8
   },
   {
    "id": "secretary-bird-stomper",
-   "name": "Secretary Bird Stomper",
+   "name": "Secretary Bird",
    "rarity": "rare",
    "cost": 2,
    "wait": 1,
@@ -62362,8 +62362,8 @@
    },
    "N": 21.21,
    "power": 49.5,
-   "expected": 31.3,
-   "forBudget": 18.2
+   "expected": 31.4,
+   "forBudget": 18.1
   },
   {
    "id": "shallows-fry",
@@ -62669,8 +62669,8 @@
    },
    "N": 16.72,
    "power": 36.3,
-   "expected": 29.6,
-   "forBudget": 6.7
+   "expected": 29.7,
+   "forBudget": 6.6
   },
   {
    "id": "shellwright-apprentice",
@@ -63060,8 +63060,8 @@
    "N": 25.94,
    "scope": "extra",
    "power": 13.8,
-   "expected": 33.1,
-   "forBudget": -19.3
+   "expected": 33.2,
+   "forBudget": -19.4
   },
   {
    "id": "shoal-shark",
@@ -63294,8 +63294,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 20.3,
-   "expected": 29.6,
-   "forBudget": -9.3
+   "expected": 29.7,
+   "forBudget": -9.4
   },
   {
    "id": "shrine-bell-ringer",
@@ -63373,8 +63373,8 @@
    "N": 19.87,
    "scope": "extra",
    "power": 11.2,
-   "expected": 30.8,
-   "forBudget": -19.6
+   "expected": 30.9,
+   "forBudget": -19.7
   },
   {
    "id": "shrine-high-priest",
@@ -63452,8 +63452,8 @@
    "N": 19.87,
    "scope": "extra",
    "power": 11.2,
-   "expected": 30.8,
-   "forBudget": -19.6
+   "expected": 30.9,
+   "forBudget": -19.7
   },
   {
    "id": "siege-hammer",
@@ -63610,7 +63610,7 @@
   },
   {
    "id": "signal-crayfish",
-   "name": "Signal Crayfish",
+   "name": "Crayfish",
    "rarity": "uncommon",
    "cost": 1,
    "wait": 1,
@@ -63759,8 +63759,8 @@
    },
    "N": 9.04,
    "power": 10.7,
-   "expected": 26.7,
-   "forBudget": -16
+   "expected": 26.8,
+   "forBudget": -16.1
   },
   {
    "id": "silverback-brawler",
@@ -63994,8 +63994,8 @@
    "N": 25.94,
    "scope": "extra",
    "power": 21.5,
-   "expected": 33.1,
-   "forBudget": -11.6
+   "expected": 33.2,
+   "forBudget": -11.7
   },
   {
    "id": "skylark",
@@ -64071,8 +64071,8 @@
    },
    "N": 16.72,
    "power": 18.6,
-   "expected": 29.6,
-   "forBudget": -11
+   "expected": 29.7,
+   "forBudget": -11.1
   },
   {
    "id": "sleepless-shrew",
@@ -64381,8 +64381,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 40.1,
-   "expected": 29.6,
-   "forBudget": 10.5
+   "expected": 29.7,
+   "forBudget": 10.4
   },
   {
    "id": "smoke-raccoon",
@@ -64459,8 +64459,8 @@
    "N": 25.94,
    "scope": "extra",
    "power": 39.3,
-   "expected": 33.1,
-   "forBudget": 6.2
+   "expected": 33.2,
+   "forBudget": 6.1
   },
   {
    "id": "smoke-screen",
@@ -65008,8 +65008,8 @@
    "N": 25.94,
    "scope": "extra",
    "power": 37.1,
-   "expected": 33.1,
-   "forBudget": 4
+   "expected": 33.2,
+   "forBudget": 3.9
   },
   {
    "id": "snow-ermine",
@@ -65479,8 +65479,8 @@
    "N": 19.87,
    "scope": "extra",
    "power": 13.1,
-   "expected": 30.8,
-   "forBudget": -17.7
+   "expected": 30.9,
+   "forBudget": -17.8
   },
   {
    "id": "soldier-ant",
@@ -65631,8 +65631,8 @@
    "N": 22.5,
    "scope": "extra",
    "power": 8.3,
-   "expected": 31.8,
-   "forBudget": -23.5
+   "expected": 31.9,
+   "forBudget": -23.6
   },
   {
    "id": "spectral-tarsier",
@@ -65710,8 +65710,8 @@
    "N": 23.55,
    "scope": "extra",
    "power": 26.8,
-   "expected": 32.2,
-   "forBudget": -5.4
+   "expected": 32.3,
+   "forBudget": -5.5
   },
   {
    "id": "sperm-whale-elder",
@@ -65867,8 +65867,8 @@
    "N": 19.87,
    "scope": "extra",
    "power": 19.6,
-   "expected": 30.8,
-   "forBudget": -11.2
+   "expected": 30.9,
+   "forBudget": -11.3
   },
   {
    "id": "sphinx",
@@ -66180,8 +66180,8 @@
    "N": 25.94,
    "scope": "extra",
    "power": 59.3,
-   "expected": 33.1,
-   "forBudget": 26.2
+   "expected": 33.2,
+   "forBudget": 26.1
   },
   {
    "id": "spring-rain",
@@ -66261,7 +66261,7 @@
   },
   {
    "id": "springbok-pronker",
-   "name": "Springbok Pronker",
+   "name": "Springbok",
    "rarity": "common",
    "cost": 1,
    "wait": 0,
@@ -66290,17 +66290,17 @@
    ],
    "verdict": "ok",
    "locked": true,
-   "source": "pack",
+   "source": "base",
    "startsAt0": false,
    "budget": {
-    "N": 19.11,
+    "N": 16.07,
     "S": 0,
     "x1": 15.34,
     "x2": 16.52,
-    "N2": 63.71,
+    "N2": 45.05,
     "ok": true
    },
-   "map": 13,
+   "map": 0,
    "rarityClass": "common",
    "measuredAt": 1,
    "byPhase": {
@@ -66331,10 +66331,11 @@
      7
     ]
    },
-   "N": 19.11,
+   "N": 16.07,
+   "scope": "extra",
    "power": 22.7,
-   "expected": 30.6,
-   "forBudget": -7.9
+   "expected": 29.4,
+   "forBudget": -6.7
   },
   {
    "id": "springtail-hopper",
@@ -66565,8 +66566,8 @@
    },
    "N": 14.32,
    "power": 28.2,
-   "expected": 28.7,
-   "forBudget": -0.5
+   "expected": 28.8,
+   "forBudget": -0.6
   },
   {
    "id": "stag-beetle",
@@ -66877,8 +66878,8 @@
    },
    "N": 14.56,
    "power": 22.2,
-   "expected": 28.8,
-   "forBudget": -6.6
+   "expected": 28.9,
+   "forBudget": -6.7
   },
   {
    "id": "starfall-owl",
@@ -67035,8 +67036,8 @@
    "N": 25.94,
    "scope": "extra",
    "power": 63.9,
-   "expected": 33.1,
-   "forBudget": 30.8
+   "expected": 33.2,
+   "forBudget": 30.7
   },
   {
    "id": "static-fennec",
@@ -67905,8 +67906,8 @@
    "N": 25.94,
    "scope": "extra",
    "power": 14.1,
-   "expected": 33.1,
-   "forBudget": -19
+   "expected": 33.2,
+   "forBudget": -19.1
   },
   {
    "id": "sulfur-cinder-moth",
@@ -68611,8 +68612,8 @@
    },
    "N": 16.72,
    "power": 16.2,
-   "expected": 29.6,
-   "forBudget": -13.4
+   "expected": 29.7,
+   "forBudget": -13.5
   },
   {
    "id": "sunfeather-viceroy",
@@ -69006,8 +69007,8 @@
    },
    "N": 25.94,
    "power": 46.9,
-   "expected": 33.1,
-   "forBudget": 13.8
+   "expected": 33.2,
+   "forBudget": 13.7
   },
   {
    "id": "sunspire-high-cantor",
@@ -69243,8 +69244,8 @@
    "N": 29.91,
    "scope": "extra",
    "power": 71.2,
-   "expected": 34.6,
-   "forBudget": 36.6
+   "expected": 34.7,
+   "forBudget": 36.5
   },
   {
    "id": "sunthroat-courier",
@@ -69404,7 +69405,7 @@
   },
   {
    "id": "swamp-alligator",
-   "name": "American Alligator",
+   "name": "Alligator",
    "rarity": "common",
    "cost": 2,
    "wait": 2,
@@ -69555,8 +69556,8 @@
    },
    "N": 14.56,
    "power": 32.2,
-   "expected": 28.8,
-   "forBudget": 3.4
+   "expected": 28.9,
+   "forBudget": 3.3
   },
   {
    "id": "swarm-matriarch",
@@ -69634,8 +69635,8 @@
    },
    "N": 23.84,
    "power": 54,
-   "expected": 32.3,
-   "forBudget": 21.7
+   "expected": 32.4,
+   "forBudget": 21.6
   },
   {
    "id": "swift-fox",
@@ -69753,9 +69754,9 @@
    "startsAt0": false,
    "budget": {
     "N": 24.66,
-    "S": 1.5,
-    "x1": 23.58,
-    "x2": 28.16,
+    "S": 0.7,
+    "x1": 22.78,
+    "x2": 27.72,
     "N2": 90.17,
     "ok": true
    },
@@ -70027,8 +70028,8 @@
    "N": 23.31,
    "scope": "extra",
    "power": 35.9,
-   "expected": 32.1,
-   "forBudget": 3.8
+   "expected": 32.2,
+   "forBudget": 3.7
   },
   {
    "id": "tailwind",
@@ -70260,8 +70261,8 @@
    },
    "N": 21.21,
    "power": 36.4,
-   "expected": 31.3,
-   "forBudget": 5.1
+   "expected": 31.4,
+   "forBudget": 5
   },
   {
    "id": "talon-archer",
@@ -70340,8 +70341,8 @@
    },
    "N": 25.94,
    "power": 57.9,
-   "expected": 33.1,
-   "forBudget": 24.8
+   "expected": 33.2,
+   "forBudget": 24.7
   },
   {
    "id": "talus-pika",
@@ -70424,7 +70425,7 @@
   },
   {
    "id": "tapir",
-   "name": "Lowland Tapir",
+   "name": "Tapir",
    "rarity": "uncommon",
    "cost": 1,
    "wait": 2,
@@ -70889,8 +70890,8 @@
    },
    "N": 20.92,
    "power": 83,
-   "expected": 31.2,
-   "forBudget": 51.8
+   "expected": 31.3,
+   "forBudget": 51.7
   },
   {
    "id": "termite-forager",
@@ -71204,7 +71205,7 @@
   },
   {
    "id": "testudo-tortoise",
-   "name": "Hermann's Tortoise",
+   "name": "Tortoise",
    "rarity": "rare",
    "cost": 2,
    "wait": 2,
@@ -71395,9 +71396,9 @@
    "startsAt0": false,
    "budget": {
     "N": 28.92,
-    "S": 1.5,
-    "x1": 32.5,
-    "x2": 80.56,
+    "S": 0.7,
+    "x1": 31.7,
+    "x2": 80.12,
     "N2": 145.9,
     "ok": false
    },
@@ -72377,8 +72378,8 @@
    "N": 19.05,
    "scope": "extra",
    "power": 83.8,
-   "expected": 30.5,
-   "forBudget": 53.3
+   "expected": 30.6,
+   "forBudget": 53.2
   },
   {
    "id": "tidefolk-harpooner",
@@ -73005,7 +73006,7 @@
   },
   {
    "id": "toucan-courier",
-   "name": "Toco Toucan",
+   "name": "Toucan",
    "rarity": "common",
    "cost": 0,
    "wait": 0,
@@ -73080,8 +73081,8 @@
    "N": 20.4,
    "scope": "extra",
    "power": 54.5,
-   "expected": 31,
-   "forBudget": 23.5
+   "expected": 31.1,
+   "forBudget": 23.4
   },
   {
    "id": "trapdoor-spider",
@@ -73238,8 +73239,8 @@
    "N": 20.4,
    "scope": "extra",
    "power": 23,
-   "expected": 31,
-   "forBudget": -8
+   "expected": 31.1,
+   "forBudget": -8.1
   },
   {
    "id": "trebuchet-crew",
@@ -73316,8 +73317,8 @@
    "N": 38.9,
    "scope": "extra",
    "power": 9.3,
-   "expected": 38,
-   "forBudget": -28.7
+   "expected": 38.1,
+   "forBudget": -28.8
   },
   {
    "id": "trickster-fox",
@@ -74252,8 +74253,8 @@
    "N": 25.42,
    "scope": "extra",
    "power": 40.2,
-   "expected": 32.9,
-   "forBudget": 7.3
+   "expected": 33,
+   "forBudget": 7.2
   },
   {
    "id": "turtle-bastion",
@@ -75195,7 +75196,7 @@
   },
   {
    "id": "venomlord-serpent",
-   "name": "Gaboon Viper",
+   "name": "Leaf Viper",
    "rarity": "common",
    "cost": 3,
    "wait": 3,
@@ -75346,8 +75347,8 @@
    "N": 25.42,
    "scope": "extra",
    "power": 36.8,
-   "expected": 32.9,
-   "forBudget": 3.9
+   "expected": 33,
+   "forBudget": 3.8
   },
   {
    "id": "vigil-owl",
@@ -75506,8 +75507,8 @@
    "N": 22.5,
    "scope": "extra",
    "power": 94.9,
-   "expected": 31.8,
-   "forBudget": 63.1
+   "expected": 31.9,
+   "forBudget": 63
   },
   {
    "id": "violet-vane-fletcher",
@@ -75902,8 +75903,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 17.5,
-   "expected": 29.6,
-   "forBudget": -12.1
+   "expected": 29.7,
+   "forBudget": -12.2
   },
   {
    "id": "walrus-icebreaker",
@@ -76602,8 +76603,8 @@
    },
    "N": 16.43,
    "power": 34.9,
-   "expected": 29.5,
-   "forBudget": 5.4
+   "expected": 29.6,
+   "forBudget": 5.3
   },
   {
    "id": "water-scorpion",
@@ -76681,8 +76682,8 @@
    "N": 19.87,
    "scope": "extra",
    "power": 18.1,
-   "expected": 30.8,
-   "forBudget": -12.7
+   "expected": 30.9,
+   "forBudget": -12.8
   },
   {
    "id": "water-shrew",
@@ -76758,8 +76759,8 @@
    },
    "N": 14.85,
    "power": 13.1,
-   "expected": 28.9,
-   "forBudget": -15.8
+   "expected": 29,
+   "forBudget": -15.9
   },
   {
    "id": "water-vole",
@@ -76913,8 +76914,8 @@
    },
    "N": 23.84,
    "power": 42.2,
-   "expected": 32.3,
-   "forBudget": 9.9
+   "expected": 32.4,
+   "forBudget": 9.8
   },
   {
    "id": "weaver-bird",
@@ -77543,8 +77544,8 @@
    "N": 21.46,
    "scope": "extra",
    "power": 25.8,
-   "expected": 31.4,
-   "forBudget": -5.6
+   "expected": 31.5,
+   "forBudget": -5.7
   },
   {
    "id": "wolf-pack-runner",
@@ -77858,8 +77859,8 @@
    "N": 25.94,
    "scope": "extra",
    "power": 47.8,
-   "expected": 33.1,
-   "forBudget": 14.7
+   "expected": 33.2,
+   "forBudget": 14.6
   },
   {
    "id": "woodcock-lookout",
@@ -77937,8 +77938,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 41.7,
-   "expected": 29.6,
-   "forBudget": 12.1
+   "expected": 29.7,
+   "forBudget": 12
   },
   {
    "id": "woodland-brawler",
@@ -78015,8 +78016,8 @@
    "N": 33.88,
    "scope": "extra",
    "power": 48.9,
-   "expected": 36.1,
-   "forBudget": 12.8
+   "expected": 36.2,
+   "forBudget": 12.7
   },
   {
    "id": "woodland-caribou",
@@ -78093,8 +78094,8 @@
    "N": 25.94,
    "scope": "extra",
    "power": 28.8,
-   "expected": 33.1,
-   "forBudget": -4.3
+   "expected": 33.2,
+   "forBudget": -4.4
   },
   {
    "id": "woodpecker-finch",
@@ -78328,8 +78329,8 @@
    },
    "N": 9.04,
    "power": 12.6,
-   "expected": 26.7,
-   "forBudget": -14.1
+   "expected": 26.8,
+   "forBudget": -14.2
   },
   {
    "id": "wound-reaver",
@@ -78489,7 +78490,7 @@
   },
   {
    "id": "yellow-bellied-sea-snake",
-   "name": "Yellow-bellied Sea Snake",
+   "name": "Sea Snake",
    "rarity": "rare",
    "cost": 1,
    "wait": 1,
@@ -78799,8 +78800,8 @@
    "N": 31.49,
    "scope": "extra",
    "power": 64.6,
-   "expected": 35.2,
-   "forBudget": 29.4
+   "expected": 35.3,
+   "forBudget": 29.3
   },
   {
    "id": "yeti-tracker",
@@ -78886,7 +78887,7 @@
   "maxMap": 20,
   "rule": "card-obtain-maps.json map <= 20, plus unlisted faction / Starter / Base-source cards and unlisted (Map 0) cards the game hands out; --scope=all: also every other playable card (rows marked scope \"extra\": Map 21+, in no list, tokens, fields, pool candidates), left out of the advanced pool and the fit",
   "cards": 1005,
-  "maps0to20": 406
+  "maps0to20": 405
  },
  "env": {
   "phases": {
@@ -78898,9 +78899,9 @@
  },
  "fit": {
   "formula": "expected = a + b × N",
-  "a": 23.314,
-  "b": 0.379,
-  "n": 398,
+  "a": 23.352,
+  "b": 0.378,
+  "n": 397,
   "r2": 0.029,
   "rmse": 17.1,
   "leftOut": [
