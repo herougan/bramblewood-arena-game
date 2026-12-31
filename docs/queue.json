@@ -4312,6 +4312,20 @@
    "updated": "2027-01-01T03:17:39",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "OPT22",
+   "kind": "package",
+   "branch": "OPT22-m",
+   "worktree": "/home/claude/wt-OPT22-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T05:06:06",
+   "updated": "2027-01-01T05:06:06",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
