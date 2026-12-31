@@ -77,6 +77,12 @@ def build(target, out, sdk=False):
     urls = json.loads(one(page, r"__BW_URLS=(\{.*?\});</script>", "the list of late files").group(1))
     urls = {k: {n: u for n, u in v.items() if u in pieces} for k, v in urls.items()}  # without an address the game takes a table as absent and asks for nothing
     page = re.sub(r"(__BW_URLS=)\{.*?\}(;</script>)", lambda m: m.group(1) + json.dumps(urls) + m.group(2), page, count=1, flags=re.S)
+    # OPT5 B2 reads its late files by a synchronous request when something needs them early: a sandboxed frame refuses that, and no app scheme promises it. So a packed page has them
+    # from the start, as late_boot.js does over file://
+    late = re.search(r'<script id="bwLateBoot">.*?</script>', page, re.S)
+    if late:
+        files = json.JSONDecoder().raw_decode(page, page.rindex("__bwLate(", 0, late.end()) + len("__bwLate("))[0]
+        page = page[:late.end()] + "".join('\n<script src="%s" onerror="bwPartMissing(this)"></script>' % u for u in files.values()) + page[late.end():]
     page = re.sub(r"assets/js/engine-text\.[0-9a-f]+\.js", "", page)  # the Admin simulator's
     texts = {p: rd(p) for p in sorted(pieces) if p.startswith("assets/js/")}
     texts["fonts/fonts.css"] = rd("fonts/fonts.css")
