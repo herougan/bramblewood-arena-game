@@ -9511,7 +9511,6 @@ function res4TrailEarn(st, n, why, vars){
 function res4TrailOnWeeklyTier(idx){
   const st = res4TrailState(); if(st.weekTiers.includes(idx)) return; st.weekTiers.push(idx); res4TrailEarn(st, TRAIL_WEEK_TIER_PTS[idx] || 0, 'ui.res4-why-week', {n: idx + 1});
 }
-function res4TrailChallengeProgress(c, q){ q = q || loadQuestState(); return Math.min(c.goal, (q.weekly || {})[c.counter] || 0); }
 function res4TrailGrantTier(t, st, month){
   const r = TRAIL_FREE[t - 1] || {}, cur = {};
   ['gold', 'dust', 'kibble', 'metal'].forEach(k=>{ if(r[k]){ grantCurrency(k, r[k]); cur[k] = (cur[k] || 0) + r[k]; } });
