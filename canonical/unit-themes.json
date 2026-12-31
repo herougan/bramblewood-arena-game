@@ -6264,7 +6264,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 8,
+     "mw": 9,
      "m8": 15,
      "ms": 6
     }
@@ -9950,7 +9950,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 18,
+     "mw": 16,
      "m8": 4,
      "m10": 4,
      "mm": 10
@@ -15419,7 +15419,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mtg": 8
+     "mtg": 12
     }
    },
    "source": null,
@@ -35357,7 +35357,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 2
+     "mw": 4
     }
    },
    "source": "pack",
@@ -35738,7 +35738,7 @@
      "mf": 12,
      "mb": 1,
      "mh": 2,
-     "mtg": 2,
+     "mtg": 1,
      "m6": 2,
      "muc": 3
     }
@@ -43490,7 +43490,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 9
+     "mw": 8
     }
    },
    "source": "pack",
@@ -52496,7 +52496,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mtg": 12
+     "mtg": 9
     }
    },
    "source": "pack",

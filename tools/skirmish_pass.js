@@ -771,6 +771,7 @@ if(CMD === 'moves'){ // 2026-10-24 (package BAL3): the curve's candidate moves f
     const re = new RegExp(`(\\{ ?key:\\s*['"]${x.key.replace(/[-]/g, '\\-')}['"],[^\\n]*)`); const mm = s.match(re); if(!mm){ console.log('not found', x.key); continue; }
     let line = mm[1];
     const was = (line.match(/deck:(\{[^}]*\})/) || [])[1];
+    if(x.deck && x.note) line = line.replace(/; deck \(was \{[^}]*\}\)/g, ''); // 2026-12-31 (FOLD11): only the newest note keeps the deck it replaced; git has the older ones (they were 1.1 MB of the app file)
     if(x.deck) line = line.replace(/deck:\{[^}]*\}/, ()=> 'deck:' + JSON.stringify(x.deck) + (x.note ? ` /* ${x.note.replace(/\*\//g, '')}${was ? '; deck (was ' + was + ')' : ''} */` : ''));
     { const at = x.deck && G.CONQUEST_MAPS.map(m=> [m, (m.nodes || []).find(z=> z.key === x.key)]).find(z=> z[1]), br = at ? require('./lib/deck_rules.js').hard(G, CARD_DEFS_BASELINE, at[0].id, at[1], x.deck) : []; if(br.length){ console.log('refused', x.key + ':', br.join('; ')); process.exitCode = 1; continue; } } // 2026-12-31 (BALROAD18): the Rare share, SKLEAD1, the copy limits
     if(x.enemyLevel != null){ try{ NL.guard(x, 'apply'); }catch(e){ console.log(e.message); continue; } } // 2026-12-04 (ROAD53): a fix may clear a level, never set one
