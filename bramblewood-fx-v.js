@@ -2978,6 +2978,7 @@ M.zoneCoins = function(from, to, o){ if(!from || !to || !from.width || !to.width
   for(let i = 0; i < n; i++){ const b = vrRun(document.body, f, px, x0.toFixed(1) + 'px', y0.toFixed(1) + 'px', [560/sp], 0), s = (i - (n - 1)/2)*from.width*.22, up = -from.height*(.35 + .08*(i % 2)); if(!b) continue;
     b.animate([{transform: 'translate(0px, 0px)', opacity: 1, easing: 'cubic-bezier(.2,.7,.4,1)'}, {transform: `translate(${s.toFixed(1)}px, ${up.toFixed(1)}px)`, opacity: 1, offset: .32, easing: 'cubic-bezier(.6,0,.9,.6)'}, {transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`, opacity: 1, offset: .96}, {transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`, opacity: 0}], {duration: (420 + i*24)/sp, fill: 'forwards'}); }
   return n; };
+M.zoneCue = k=>{ const S = soundKit(); if(S && typeof S[k] === 'function') S[k](); }; // registers this file's cues first: a zone may be the first thing heard
 Object.assign(CUES, { // one sound a family: a good zone, a bad one, one that moves or changes the light, a curse, a bounty
   zoneGood(P){ P.tone(523, 0.12, 'triangle', 0.035); P.tone(784, 0.18, 'sine', 0.03, 0.07); P.fnoise(0.1, 0.02, {type:'highpass', freq:3200, attack:0.02}); },
   zoneBad(P){ P.sweep(300, 130, 0.18, 'triangle', 0.05); P.fnoise(0.12, 0.05, {type:'bandpass', freq:700, freqEnd:260, q:1.2, attack:0.004}); },

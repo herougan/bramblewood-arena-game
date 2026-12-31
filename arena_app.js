@@ -60666,11 +60666,11 @@ function zoneFilm(el, kind, m, at){ const z = ZONE_LOOK[kind]; return z ? vrLook
 function zoneFellAt(uid){ const el = boardCardEl(uid), r = el && el.getBoundingClientRect(); return r && r.width ? r : ((matchState && matchState._fellAt) || {})[uid] || null; } // where a unit stands, or stood as it fell
 const zoneSndAt = {}; // three zones that act in the same breath make one sound
 function zoneSnd(kind){ const g = (ZONE_LOOK[kind] || {}).good, k = kind === 'curse' || kind === 'bounty' ? 'zoneBad' : g === 1 ? 'zoneGood' : g === 0 ? 'zoneMove' : 'zoneBad'; zoneCue(k); }
-function zoneCue(k){ const now = performance.now(); if(now - (zoneSndAt[k] || -1e9) < 140) return; zoneSndAt[k] = now; try{ if(SoundKit[k]) SoundKit[k](); }catch(e){} }
+function zoneCue(k){ const now = performance.now(); if(now - (zoneSndAt[k] || -1e9) < 140) return; zoneSndAt[k] = now; try{ FX.V.zoneCue(k); }catch(e){} }
 // the card's own number follows at once (it kept the old Health until the round's last redraw): d = -damage or +heal, on the replay's copy while a round plays
 function zoneHp(uid, d){ const m = matchState, c = m && m.replayRows && m.replayCards && m.replayCards[uid]; if(c) c.hp = Math.max(0, d > 0 ? Math.min(Math.max(c.maxHp || 0, c.hp), c.hp + d) : c.hp + d); try{ updateCardHpDisplay(uid); }catch(e){} }
 const ZONE_FX = {
-  lay: (el, ev)=>{ if(!zoneFilm(el, ev.kind, 'lay') && fxAtLeast('low')) floatText(el, EQ_FLOOR_ICON[ev.kind], 'buff'); zoneSnd(ev.kind); },
+  lay: (el, ev)=>{ if(!ZONE_LOOK[ev.kind]) return; /* the older tiles have looks of their own (FX.V.tileLay) */ if(!zoneFilm(el, ev.kind, 'lay') && fxAtLeast('low')) floatText(el, EQ_FLOOR_ICON[ev.kind], 'buff'); zoneSnd(ev.kind); },
   act: (el, ev)=>{ const f = zoneFilm(el, ev.kind, 'act'), n = ev.heal ? '+' + ev.heal : ev.curse ? '' + ev.total : ''; if(n || !f) floatText(el, (f ? '' : EQ_FLOOR_ICON[ev.kind] + ' ') + n, ev.heal || ev.off ? 'heal' : 'debuff'); if(ev.heal) zoneHp(ev.uid, ev.heal); zoneSnd(ev.kind); }, // the film is the sign; the emoji stands in when none is drawn
   end: (el, ev)=>{ zoneFilm(el, ev.kind, 'end'); if(ev.why === 'disarm') floatText(el, SKILL_ICON.defuse, 'buff'); },
   swap: el=> floatText(el, ZONE_LOOK.teleport.icon, 'buff'),
@@ -60679,7 +60679,7 @@ const ZONE_FX = {
 function zoneFxPay(ev){ const u = ev.uid != null ? ev.uid : ev.fromUid; try{ return ZONE_FX.pay(zoneFellAt(u), ev); }catch(e){ return false; } }
 // Teleport (ZONEFX): both units sink into their doors, the row is drawn again in its new order, both come up at the other end in the same frame. 0.11 s down, 0.24 s up
 function zoneTeleport(ev){
-  const m = matchState, rr = m && m.replayRows && m.replayRows[ev.pid], els = ev.moves.map(x=> boardCardEl(x.uid)), move = vfx7Draws() && hasGsap() && !reducedMotion(), sp = vfx7Speed(); zoneCue('zoneMove');
+  const m = matchState, rr = m && m.replayRows && m.replayRows[ev.pid], els = (ev.moves || []).map(x=> boardCardEl(x.uid)), move = vfx7Draws() && hasGsap() && !reducedMotion(), sp = vfx7Speed(); zoneCue('zoneMove');
   const swap = ()=>{ if(matchState !== m) return; const to = u=> (ev.moves.find(x=> String(x.uid) === String(u)) || {}).to, slotOf = u=>{ const t = to(u); if(t != null) return t; const c = m.replayCards && m.replayCards[u]; return c && c.slot != null ? c.slot : 0; };
     ev.moves.forEach(x=>{ if(m.replayCards && m.replayCards[x.uid]) m.replayCards[x.uid].slot = x.to; });
     if(rr){ const all = ['left','center','right'].flatMap(l=> rr[l]), by = (a, b)=> Math.abs(slotOf(a)) - Math.abs(slotOf(b)); rr.center = all.filter(u=> slotOf(u) === 0); rr.left = all.filter(u=> slotOf(u) < 0).sort(by); rr.right = all.filter(u=> slotOf(u) > 0).sort(by); }
@@ -60687,7 +60687,7 @@ function zoneTeleport(ev){
     try{ renderBoard({collapseLandingUids:[]}); }catch(e){}
     ev.moves.forEach(x=>{ const e = boardCardEl(x.uid), t = e && e.querySelector('.card-tile'); if(!e) return; if(!move || !t){ zoneFx('swap', 'teleport', e, ev); return; } zoneFilm(e, 'teleport', 'lay');
       gsap.fromTo(t, {scaleX:.7, scaleY:.05, transformOrigin:'50% 100%'}, {scaleX:1, scaleY:1, duration:.24/sp, ease:'back.out(1.6)', clearProps:'transform,transformOrigin'}); }); };
-  if(!move || !els.some(Boolean)) return swap();
+  if(!els.length) return; if(!move || !els.some(Boolean)) return swap();
   els.forEach(e=>{ const t = e && e.querySelector('.card-tile'); if(!t) return; zoneFilm(e, 'teleport', 'end'); gsap.killTweensOf(t); gsap.fromTo(t, {scaleX:1, scaleY:1, transformOrigin:'50% 100%'}, {scaleX:.7, scaleY:.05, duration:.11/sp, ease:'power2.in'}); });
   setTimeout(swap, 125/sp); // the event's own beat is 150 ms: nothing waits for this
 }
@@ -60700,7 +60700,7 @@ function zoneReplay(ev){ const c = currentCardByUid(ev.uid); if(!c) return;
 function eqVfx(ev){
   if(ev.type === 'floorTick' && (ev.off || ev.curse || ev.bleed || ev.status)) zoneReplay(ev);
   if(ev.type === 'equipReady'){ const el = boardCardEl(ev.uid); if(el) floatText(el, `⚒️ +${ev.attack}/+${ev.health}`, 'buff'); }
-  else if(ev.type === 'floorTick' && ev.dmg > 0){ const el = boardCardEl(ev.uid); if(el) dnFloat(el, ev.dmg, {type: ev.dmgType, mods: ev.mods}); } /* DN2 */
+  else if(ev.type === 'floorTick' && ev.dmg > 0){ const el = boardCardEl(ev.uid); if(el) dnFloat(el, ev.dmg, {type: ev.dmgType, mods: ev.mods}); if(ZONE_LOOK[ev.kind]){ zoneFilm(el, ev.kind, 'act'); zoneSnd(ev.kind); } } /* DN2 */
   else if(ev.type === 'floorTick' && ZONE_LOOK[ev.kind] && !ev.dmg && !ev.poison) zoneFx('act', ev.kind, boardCardEl(ev.uid), ev);
   else if(ev.type === 'teleport') zoneTeleport(ev);
   else if(ev.type === 'curseBurst'){ zoneFilm(null, 'curse', 'burst', zoneFellAt(ev.uid)); zoneCue('zoneCurse'); ev.hits.forEach(x=> zoneFx('burst', 'curse', boardCardEl(x.uid), x)); }
@@ -60709,7 +60709,7 @@ function eqVfx(ev){
   // TILES1-CORE (2026-12-13): a tile's status or Wait on its unit, a tile laid (its icon pops on the slot), a tile blown away (a gust puff)
   else if(ev.type === 'floorTick' && (ev.action === 'status' || ev.action === 'wait')){ const el = boardCardEl(ev.uid); if(el) floatText(el, `${EQ_FLOOR_ICON[ev.kind] || ''} ${ev.status === 'wet' ? '💧' : ev.status === 'confused' ? '😵‍💫' : '⏳+' + (ev.wait || 1)}`, 'debuff');
     if(el && ev.kind === 'mud' && ev.action === 'wait'){ cd1MudSplat(el); try{ SoundKit.at(el, ()=> SoundKit.mudSplat()); }catch(e){} } } // 2026-12-14 (package CD1): Mud splats as the unit wades in
-  else if(ev.type === 'floorSet' && !(ev.hidden && tiles1Hidden(ev.side === 'B' ? 2 : 1))){ const el = w2CellEl(ev.pid, ev.slot) || boardCardEl((tiles1UnitAt(ev.pid, ev.slot) || {}).uid); if(el && fxAtLeast('low') && !ZONE_LOOK[ev.kind]) floatText(el, EQ_FLOOR_ICON[ev.kind] || '⚠️', 'buff'); zoneFx('lay', ev.kind, el, ev); try{ if(!coachSeen.has('zone-' + ev.kind)) markCoachSeen('zone-' + ev.kind); }catch(e){} } // + the Codex's Zones chapter knows it now (ZONES2)
+  else if(ev.type === 'floorSet' && !(ev.hidden && tiles1Hidden(ev.side === 'B' ? 2 : 1))){ const el = w2CellEl(ev.pid, ev.slot) || boardCardEl((tiles1UnitAt(ev.pid, ev.slot) || {}).uid) || boardCardEl(ev.uid); if(el && fxAtLeast('low') && !ZONE_LOOK[ev.kind]) floatText(el, EQ_FLOOR_ICON[ev.kind] || '⚠️', 'buff'); zoneFx('lay', ev.kind, el, ev); try{ if(!coachSeen.has('zone-' + ev.kind)) markCoachSeen('zone-' + ev.kind); }catch(e){} } // + the Codex's Zones chapter knows it now (ZONES2)
   else if(ev.type === 'floorEnd' && ZONE_LOOK[ev.kind] && ev.why !== 'wind') zoneFx('end', ev.kind, w2CellEl(ev.pid, ev.slot) || boardCardEl((tiles1UnitAt(ev.pid, ev.slot) || {}).uid), ev);
   else if(ev.type === 'floorEnd' && ev.why === 'wind'){ const el = w2CellEl(ev.pid, ev.slot) || boardCardEl((tiles1UnitAt(ev.pid, ev.slot) || {}).uid); if(el && fxAtLeast('low')) floatText(el, '🌬️', 'buff'); try{ SoundKit.swipeTone(); }catch(e){} }
 }

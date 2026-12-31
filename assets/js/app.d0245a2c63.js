@@ -7452,7 +7452,7 @@ if(typeof document !== 'undefined') document.addEventListener('click', e=>{ cons
   e.preventDefault(); e.stopImmediatePropagation(); zonePeek(t); }, true);;
 const zoneSndAt = {};;
 const ZONE_FX = {
-  lay: (el, ev)=>{ if(!zoneFilm(el, ev.kind, 'lay') && fxAtLeast('low')) floatText(el, EQ_FLOOR_ICON[ev.kind], 'buff'); zoneSnd(ev.kind); },
+  lay: (el, ev)=>{ if(!ZONE_LOOK[ev.kind]) return;   if(!zoneFilm(el, ev.kind, 'lay') && fxAtLeast('low')) floatText(el, EQ_FLOOR_ICON[ev.kind], 'buff'); zoneSnd(ev.kind); },
   act: (el, ev)=>{ const f = zoneFilm(el, ev.kind, 'act'), n = ev.heal ? '+' + ev.heal : ev.curse ? '' + ev.total : ''; if(n || !f) floatText(el, (f ? '' : EQ_FLOOR_ICON[ev.kind] + ' ') + n, ev.heal || ev.off ? 'heal' : 'debuff'); if(ev.heal) zoneHp(ev.uid, ev.heal); zoneSnd(ev.kind); },
   end: (el, ev)=>{ zoneFilm(el, ev.kind, 'end'); if(ev.why === 'disarm') floatText(el, SKILL_ICON.defuse, 'buff'); },
   swap: el=> floatText(el, ZONE_LOOK.teleport.icon, 'buff'),
