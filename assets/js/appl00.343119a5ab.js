@@ -3091,7 +3091,7 @@ function pushNeighborCards(el, opts){
 function playLandingImpact(uid){
   try{ window.snapGuardWake && window.snapGuardWake(); }catch(e){}
   const el = boardCardEl(uid); if(!el) return;
-  const rcL = matchState && matchState.replayCards && matchState.replayCards[uid] || currentCardByUid(uid), hpL = (rcL && rcL.maxHp) || 0, w = vrWeight(hpL);
+  const rcL = matchState && matchState.replayCards && matchState.replayCards[uid] || currentCardByUid(uid) || currentCardByUid(+uid)  , hpL = rcL ? Math.max(rcL.hp || 0, rcL.maxHp || 0) : 0, w = vrWeight(hpL);
   el.style.setProperty('--lx', [1.06, 1.12, 1.18, 1.25][w]); el.style.setProperty('--ly', [.93, .84, .76, .68][w]);
   el.classList.add('landing-impact');
   setTimeout(()=>{ el.classList.remove('landing-impact'); settleRestPose(el);   }, 300);

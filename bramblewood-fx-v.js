@@ -2749,7 +2749,7 @@ function vfxhEvent(ev, env, o, rm){
 // ===== 18. VFXRUN1 (2027-01-01, owner 01-01 02:34): the moments of a fight a player sees most. docs/knowledge/combat-juice.md, docs/design/vfxrun1-log-2027-01-01.md.
 // Each look is one FILM: its frames painted side by side on a small canvas (once per kind and size, then copied), shown through a box inside the unit's own card and stepped by transform. Two nodes a blow, no
 // read of the page, nothing left behind. It lies under the damage number (z 40) and over the art. Low: the flash and the star, no bits. Reduced motion and None never get here (vrLook in arena_app.js).
-css('vr1', `.fxv-film{position:absolute; display:block; overflow:hidden; pointer-events:none; contain:strict; z-index:25;} .fxv-film > canvas{display:block; image-rendering:pixelated;} .fxv-film ~ .dmg-float .df-burst{visibility:hidden;}`); // the star stands for the number's soft burst
+css('vr1', `.fxv-film{position:absolute; display:block; overflow:hidden; pointer-events:none; contain:strict; z-index:25;} .fxv-film > canvas{display:block;} .fxv-film ~ .dmg-float .df-burst{visibility:hidden;}`); // the star stands for the number's soft burst
 const VR_C = {bleed: ['#ffe3dc', '#ff4638', '#96101e'], physical: ['#ffffff', '#ffe08a', '#f08a2c'], heat: ['#fff6c0', '#ffb02e', '#e23a16'], cold: ['#ffffff', '#bdeaff', '#3f9fe8'], shock: ['#ffffff', '#fff06a', '#f5a800'], poison: ['#f0ffb8', '#93e34c', '#35851f'],
   acid: ['#fbffc0', '#d4ee3a', '#7d9a12'], decay: ['#e8d8c0', '#a08060', '#54402e'], water: ['#ffffff', '#9fdcff', '#2f86d6'], magic: ['#ffffff', '#e0b0ff', '#9546ff'], steel: ['#ffffff', '#d3dfec', '#7f90a8'], crit: ['#ffffff', '#ffe45c', '#ff5a1f'], bark: ['#f3e2bd', '#b98a54', '#6a4526'], dust: ['#fff6e2', '#e6d3ab', '#b39a70']};
 const VR_RIM = '#2a140c';
@@ -2766,7 +2766,7 @@ function vrPaint(kind, k, up, n, s){
       for(let j = -h; j <= h; j += .5) p(cx*r - cy*(j + z), cy*r + cx*(j + z) + b, C[u < .4 ? 0 : u < .75 ? 1 : 2]); } };
     const gash = (o, x0, x1, w)=>{ for(let x = x0; x <= x1; x += .4){ const m = 1 - Math.abs((x - (x0 + x1)/2)/((x1 - x0)/2)); for(let j = 0; j <= w*m; j += .5) p(S(x), S(x*.62*-up + o) + j, C[m > .6 ? 0 : m > .3 ? 1 : 2]); } };
     const grow = f === 1 ? 1 : 1.12, from = f === 1 ? 1.5 : 6;
-    if(f === 0) disc(0, 0, Math.round(S(3.4)), C[0]);
+    if(f === 0){ disc(0, 0, Math.round(S(2.6)), C[1]); for(let i = 0; i < 4; i++) ray(Math.PI/4 + i*Math.PI/2, S(1), S(6), S(2.4)); disc(0, 0, Math.round(S(1.4)), C[0]); } // a spark with four points (a bare white diamond read as a loading fault)
     else if(f < 3){
       if(kind === 'poison' || kind === 'acid' || kind === 'decay') [[-4, 1, 2.2], [3.5, -2, 3], [1.5, 4.5, 1.6], [-2, -5, 1.6], [6, 3, 1.2]].forEach(([x, y, r])=> ring(S(x*(f === 1 ? .85 : 1.35)), S(y*(f === 1 ? .85 : 1.35) + (kind === 'poison' ? -1 : 1)*(f - 1)*2), Math.max(1, Math.round(S(r*(f === 1 ? 1 : .8))))));
       else if(kind === 'heat') for(let i = 0; i < 5; i++) ray(-Math.PI/2 + (i - 2)*.48, S(from), S([7, 9, 11, 9, 7][i]*grow), S(3.4));
@@ -2787,7 +2787,7 @@ function vrFilm(key, paint){ let f = VR_FILMS.get(key); if(f) return f; const d 
 // ms: how long each frame stands; a shorter list shows only the first frames. px: page pixels a grid cell. On the page itself (host: body) it is fixed; hold: the last frame stays that long
 function vrRun(host, f, px, x, y, ms, hold){
   const b = document.createElement('i'), c = document.createElement('canvas'), W = f.W*px, H = f.H*px, T = ms.reduce((a, v)=> a + v, 0); let at = 0; b.className = 'fxv-film'; b.setAttribute('aria-hidden', 'true');
-  c.width = f.c.width; c.height = f.H; c.getContext('2d').drawImage(f.c, 0, 0); c.style.cssText = `width:${W*f.n}px; height:${H}px;`;
+  c.width = f.c.width; c.height = f.H; c.getContext('2d').drawImage(f.c, 0, 0); c.style.cssText = `width:${W*f.n}px; height:${H}px; image-rendering:pixelated;`; /* here, not in the style: .battlefield.has-floor-art * says auto and wins */
   b.style.cssText = `width:${W}px; height:${H}px; left:${x}; top:${y}; margin:${-f.ay*px}px 0 0 ${-f.ax*px}px;${host === document.body ? ' position:fixed; z-index:1190;' : ''}`; b.append(c); host.append(b);
   const kf = ms.map((v, i)=>{ const k = {transform: `translateX(${-i*W}px)`, offset: at/T, easing: 'step-end'}; at += v; return k; }).concat({transform: `translateX(${-(ms.length - 1)*W}px)`, offset: 1});
   const a = c.animate(kf, {duration: T, fill: 'forwards'}), end = ()=> b.remove(); a.oncancel = end; a.onfinish = ()=> hold ? setTimeout(end, hold) : end(); setTimeout(end, T + (hold || 0) + 600); return b; }

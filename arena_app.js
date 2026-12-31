@@ -57526,7 +57526,7 @@ function playLandingImpact(uid){
   try{ window.snapGuardWake && window.snapGuardWake(); }catch(e){}
   const el = boardCardEl(uid); if(!el) return;
   // 2027-01-01 (VFXRUN1): a landing weighs what the unit weighs (vrWeight): the squash, the neighbours' shove, the dust, a cracked ground and a short stop from 15 Health on. The same time for all.
-  const rcL = matchState && matchState.replayCards && matchState.replayCards[uid] || currentCardByUid(uid), hpL = (rcL && rcL.maxHp) || 0, w = vrWeight(hpL);
+  const rcL = matchState && matchState.replayCards && matchState.replayCards[uid] || currentCardByUid(uid) || currentCardByUid(+uid) /* a flight passes the uid as text */, hpL = rcL ? Math.max(rcL.hp || 0, rcL.maxHp || 0) : 0, w = vrWeight(hpL); // a card just played carries no maxHp yet
   el.style.setProperty('--lx', [1.06, 1.12, 1.18, 1.25][w]); el.style.setProperty('--ly', [.93, .84, .76, .68][w]);
   el.classList.add('landing-impact');
   // 2026-09-17, per explicit request ("remove the fight explosion effect on SUMMON, it's out

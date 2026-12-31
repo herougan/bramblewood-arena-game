@@ -1,3 +1,12 @@
+## 2027-01-01 Package VFXRUN1: the five moments of a fight you see most
+- **A blow lands.** The attacker reaches its target, and in that same frame come a short stop, a tint on the picture, a pixel star and the number. Each kind of damage has its own shape: flames, a snow star, bolts, bubbles, drips, a splash. A blocked blow shows a steel one.
+- **Hard blows look hard.** Stop, star and kick grow with the damage: 50 ms at 1-3, 80 at 4-7, 110-150 from 8 on. The field kicks against the blow. The big soft ring over the neighbours is gone, and the target no longer turns into a white card.
+- **Heavy units land heavily.** Up to 5 Health a tap and a puff; above 14 the ground cracks; above 20 the neighbours jump and the field shakes. Dust, snow or water, by the map.
+- **A death leaves the board clean.** Its leaves are gone about half a second after it falls; they used to hang over the next blow.
+- **The last blow breaks the bramble.** It cracks at once and stays cracked until it sinks, and no black bar covers it any more.
+- No fight takes longer: the stops lie inside the old times. Effects Low keeps the tint and the star, None and reduced motion keep the number and the sound.
+- **Refers to:** (a) Nuclear Throne (the kick against the blow), Hearthstone (landings by weight), Balatro (the signal tells the size) · (b) Disney's anticipation, squash and follow-through; response matched to the feat (Juice it or lose it). Read first: `docs/knowledge/combat-juice.md`.
+- **Code:** `bramblewood-fx-v.js` section 18 (`contact`, `land`, `fell`, `shatter`); `vrBlow`, `vrLook`, `cd1StopMs`, `vrShakeFree` (one shake at a time), `playLandingImpact` in `arena_app.js`. The engine is untouched. Test: `tests/vfxrun1-2027-01-01.js`. Log: `docs/design/vfxrun1-log-2027-01-01.md`; pictures: `docs/design/vfxrun1/`. Decisions VFXRUN1-1 to -3.
 ## 2026-12-31 Package FIRSTHOUR2: the first fifteen minutes say one thing at a time
 A script played a new player's whole way on the built page (name, side, both lessons, Map 0, the first pack, the village, a lost fight, the next day; phone and computer, both sides, English and German, reduced motion).
 - **Players, one message at a time:** on every screen size one toast shows, the next when it is gone (it was four at once on a computer; on a phone a new one threw the old one out unread). An error comes at once. Toasts wait for a guide tip, a map's name and a story scene; the road's news waits for the end of a fight (it lay over your first hand); a hint about the road waits until you are on the road.
