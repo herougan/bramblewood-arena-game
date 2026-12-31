@@ -7967,7 +7967,7 @@ const VL = {
   arena: {name: ()=> TX('ui.u4-arena'), spot: 'arena', grown: ()=> featureUnlocked('gauntlet'), go: ()=>{ exitConquestImmersive(); homeGo('play', 'arena'); if(currentTab === 'play') renderPlay(); }},
   tavern: {name: ()=> 'Tavern', spot: 'tavern', grown: ()=> !!loadDialogueFlags()['vl:recruit'] || villageAge() > 1  , go: ()=> openTavern()}};;
 let villageDoorK = '', villageLost = 0;;
-const VL_LAMP = '<svg class="vl-lan" viewBox="0 0 11 13" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h3v1h1v1h1v1h1v8H9v1H2v-1H1V3h1V2h1V1h1z"/><path fill="#f2c94c" d="M3 4h5v6H3z"/><path fill="#fff6e4" d="M4 5h2v3H4z"/><path fill="#e8a04a" d="M3 9h5v1H3z"/></svg>';;
+const VL_LAMP = '<svg class="vl-lan" viewBox="0 0 11 14" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h3v1h1v2h1v1h1v1h-9v-1h1v-1h1v-2h1v2h3v-2h-3zM1 5h9v6h-9zM1 11h9v1h-1v2h-7v-2h-1z"/><path fill="#f7cf57" d="M2 5h7v6h-7z"/><path fill="#fff6e4" d="M4 6h3v3h-3z"/><path fill="#e8963a" d="M2 10h7v1h-7z"/></svg>';;
 bwLoop(()=> villageLamps(), 20000, ()=> currentTab === 'home' && !matchState && villageOn());;
 const HOME_OTTER_ART = "", HOME_BIRD_ART = "";;
 let homeSceneBound = false;;

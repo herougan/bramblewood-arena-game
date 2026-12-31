@@ -66366,7 +66366,7 @@ let villageDoorK = '', villageLost = 0; // villageLost: -1 a fight was just lost
 function villageDoor(spot){ const k = villageOn() && Object.keys(VL).find(x=> VL[x].spot === spot.key); if(!k || !villageState().won.includes(k)) return false; villageDoorK = k; exitConquestImmersive(); switchTab('home'); return true; }
 function villageSheet(k){ return Promise.resolve(renderVillage(k)).catch(()=>{}); } // without the scene's file (offline) the bar and Fight still work; the table above runs at load: a name used there would keep the scene out of its group
 function villageRoad(){ const nf = homeNextFight(); if(nf){ conquestSelectedMap = nf.map.id; conquestSelectedNodeKey = null; } homeGo('play'); }
-const VL_LAMP = '<svg class="vl-lan" viewBox="0 0 11 13" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h3v1h1v1h1v1h1v8H9v1H2v-1H1V3h1V2h1V1h1z"/><path fill="#f2c94c" d="M3 4h5v6H3z"/><path fill="#fff6e4" d="M4 5h2v3H4z"/><path fill="#e8a04a" d="M3 9h5v1H3z"/></svg>';
+const VL_LAMP = '<svg class="vl-lan" viewBox="0 0 11 14" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h3v1h1v2h1v1h1v1h-9v-1h1v-1h1v-2h1v2h3v-2h-3zM1 5h9v6h-9zM1 11h9v1h-1v2h-7v-2h-1z"/><path fill="#f7cf57" d="M2 5h7v6h-7z"/><path fill="#fff6e4" d="M4 6h3v3h-3z"/><path fill="#e8963a" d="M2 10h7v1h-7z"/></svg>';
 // the lanterns in the bar, on your picture and in the scene; asked when a page opens, when the Notices close, once the late files are in, and every 20 s on Home (an egg hatches while you look)
 function villageLamps(){
   clearTimeout(villageLamps.t); if(villageOn() && !lateReady()){ villageLamps.t = setTimeout(villageLamps, 800); return; }
@@ -68227,7 +68227,7 @@ function nav3MoreSheet(){
 // The avatar's menu always has the Energy count and its panel.
 function nav3Coins(){ const c = document.getElementById('nav3Coins'); if(!c) return;
   if(!(matchState && !matchState.over)){ document.body.classList.toggle('res-leaves', nav4Of(currentTab) === 'shops' || currentTab === 'nest' || currentTab === 'guild' /* the Rename Ticket */ || (currentTab === 'codex' && codexSubTab === 'forge'));
-    document.body.classList.toggle('res-energy', currentEnergy() < mapEnergyBase(mainConquestMaps().findIndex(x=> x.id === conquestSelectedMap))[1] /* less than a fight costs on the map you are on */ || (currentTab === 'play' && ['raid', 'dungeons'].includes(playSubTab)) || [...document.querySelectorAll('button[data-energy-cost]')].some(b=> +b.dataset.energyCost > 0 && !b.closest('[hidden]') && (b.checkVisibility ? b.checkVisibility() : b.getClientRects().length)) /* 2026-12-31 (LAG6): asked without laying the page out */); }
+    document.body.classList.toggle('res-energy', currentEnergy() < mapEnergyBase(mainConquestMaps().findIndex(x=> x.id === conquestSelectedMap))[1] /* less than a fight costs on the map you are on */ || (currentTab === 'play' && ['raid', 'dungeons'].includes(playSubTab)) || !!document.querySelector('.vl-greet') /* 2026-12-31 (VILLAGE2): the Fight bar is only away while a keeper talks */ || [...document.querySelectorAll('button[data-energy-cost]')].some(b=> +b.dataset.energyCost > 0 && !b.closest('[hidden]') && (b.checkVisibility ? b.checkVisibility() : b.getClientRects().length)) /* 2026-12-31 (LAG6): asked without laying the page out */); }
   const h = `${mapleLeafIconHTML()} ${(myCurrencies && myCurrencies.gold) || 0}`; htmlOnce(c, h); }
 function nav3Mount(){
   if(document.getElementById('nav3Tabs')) return;

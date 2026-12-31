@@ -109,11 +109,12 @@ function vlOpening(k, met){
     ()=>{ if(!stands) stand(); const g = q('.vl-glow.is-now'); if(g) g.classList.add('is-gone'); vlGreet(el, k, spot, met); });
 }
 function vlGreet(el, k, spot, met){
-  const dock = el.querySelector('.vl-dock'), keep = [...dock.childNodes], L = !met && spot.dialogue ? (dialogueScript(spot.dialogue) || {lines: []}).lines : [], line = L.find(l=> l.text), yes = L.find(l=> l.options), who = line && speakerFor(line.who), d = who && who.card && getCardDefs()[who.card], face = who && ['traveller', 'shieldback', 'swiftpaw', 'vesper'].includes(line.who) ? `<img src="${escapeAttr(artUrl('portraits/' + line.who))}" alt="">` : d ? cardIcoHTML(d) : escapeHtml(spot.icon);
+  const world = el.querySelector('.vl-world'), dock = el.querySelector('.vl-dock'), keep = [...dock.childNodes], L = !met && spot.dialogue ? (dialogueScript(spot.dialogue) || {lines: []}).lines : [], line = L.find(l=> l.text), yes = L.find(l=> l.options), who = line && speakerFor(line.who), d = who && who.card && getCardDefs()[who.card], face = who && ['traveller', 'shieldback', 'swiftpaw', 'vesper'].includes(line.who) ? `<img src="${escapeAttr(artUrl('portraits/' + line.who))}" alt="">` : d ? cardIcoHTML(d) : escapeHtml(spot.icon);
   dock.classList.add('vl-greet'); dock.innerHTML = `<span class="vl-foe" aria-hidden="true">${face}</span><p role="status"><small>${escapeHtml(_t(who ? who.name : VL[k].name()))}</small><b>${escapeHtml(line ? _t(line.text) : _t(VL[k].name()))}</b></p><button type="button" class="vl-go">${escapeHtml(yes ? _t(yes.options[0].label) : TX('ui.way-in'))}</button><button type="button" class="vl-x" aria-label="${escapeAttr(_t('Close'))}">✕</button>`;
-  const back = ()=>{ dock.classList.remove('vl-greet'); dock.replaceChildren(...keep); };
+  const back = ()=>{ dock.classList.remove('vl-greet'); dock.replaceChildren(...keep); el.style.removeProperty('--vl-up'); };
   dock.querySelector('.vl-x').onclick = ()=>{ back(); try{ SoundKit.uiBack(); }catch(e){} };
   dock.querySelector('.vl-go').onclick = ()=>{ back(); VL[k].go(); if(spot.key === 'deck') setTimeout(()=>{ try{ if(releaseHeldPacks()) fxHook('heldPacks', 1); }catch(e){} }, 1200); };
+  { const sg = el.querySelector(`.vl-sg[data-vl="${k}"]`), x = world.offsetLeft + sg.offsetLeft, up = x + sg.offsetWidth > dock.offsetLeft && x < dock.offsetLeft + dock.offsetWidth ? Math.min(world.offsetTop + sg.offsetTop + sg.offsetHeight + 8 - dock.offsetTop, dock.offsetWidth > innerWidth - 40 ? 999   : world.offsetTop + world.offsetHeight - el.offsetHeight) : 0; if(up > 0) el.style.setProperty('--vl-up', -up + 'px'); }
   if(!met) dock.querySelector('.vl-go').focus({preventScroll: true});
 }
 function vlComeOfAge(el, was){
