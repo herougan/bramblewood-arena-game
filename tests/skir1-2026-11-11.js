@@ -114,7 +114,7 @@ for (const m of L.maps()) for (const n of L.fightsOf(m)) {
   const size0 = sk ? L.size(sk.deck) : p.size;
   // 2026-12-04 (ROAD52): ROAD51-1 a (decided 12-03) grows Clovermead's run-dry decks to 15 cards from its list; 1-A-4 (code 2-4) kept it on fresh seeds
   const ROAD51_GROW15 = new Set(['1-A-4']);
-  ok(L.size(d) === size0 || (f.side && L.size(d) < size0) || (ROADFIX8_GROW.has(code) && L.size(d) <= 20) || (ROAD51_GROW15.has(code) && L.size(d) === 15),`${code}: deck size kept (${size0}${sk ? ', SKDESIGN1' : ''})`); // 2026-11-15 (BALREL1, SIDE2-2 e): side decks may be smaller
+  ok(L.size(d) === size0 || (f.side && L.size(d) < size0) || (ROADFIX8_GROW.has(code) && L.size(d) <= 20) || (ROAD51_GROW15.has(code) && L.size(d) === 15) || (code === '2-1' && L.size(d) === 13) /* 2026-12-31 (FOLD11): on the owner's Map 2 list no 20-card deck reads above 80% (target 90, his first fight there); 13 cards read 85 / 84 */,`${code}: deck size kept (${size0}${sk ? ', SKDESIGN1' : ''})`); // 2026-11-15 (BALREL1, SIDE2-2 e): side decks may be smaller
   ids.forEach(id => ok(f.pool.includes(id) || SIDE2_OPEN[code], `${code}: ${id} is from the fight's pool (its map's list, its own first-clear cards or leaders, in the rarity cap)`));
   ok(ids.length >= f.dMin && ids.length <= f.dMax, `${code}: ${ids.length} different cards (${f.dMin}-${f.dMax})`);
   ids.forEach(id => ok(d[id] <= f.cap(id), `${code}: ${id} x${d[id]} within its cap ${f.cap(id)}`));
