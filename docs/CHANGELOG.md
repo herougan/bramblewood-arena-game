@@ -1,3 +1,11 @@
+## 2026-12-31 Package FOLD11: your own card edits are in the game (saved in the live editor 12-27 to 12-31)
+- **Your cards, as you set them:** House Cat 4/5 and Farm Dog 3/8, both Wait 1; Duck Paddler 2/9, Wait 1; Chipmunk 2/7; Honey Bee 1/4, Diurnal, flies from Level 1; Wood Ant draws from Level 0; Field Vole 2/5; Pigeon Peon 2/7 Foraging; Fiddler Crab Swarm without Crab Claws; Song Thrush 1/8 Nursing 2, Inspiring 1; Lucky Hopper 3/4 without Guardian; Springtail heals 3 when it arrives; Millipede draws a card each turn; Pill Bug hardens when hit.
+- **Your lists:** Field Vole and Pigeon Peon on Map 0; Forager Ant, Bee Drone, Springtail, Millipede, Pill Bug, Chipmunk and Wood Ant on Map 1; Sanderling on Map 2.
+- **Moved on** (FOLD11-1): Mole Cricket Megaphone to The Morel Hollow (7-1's reward), Hazel Coppice to Redwood Giants, Collector Urchin (1/10) to Coral Current, Water Vole to Gatorback Swamp. The Millipede is 1-5's reward. Windfall Orchard gets the Hawthorn Shieldbug as its defender. Two puzzles give the Fulmar and the Hedge Weasel.
+- **Fights:** 38 decks of Maps 0-6, 8, 12 and 16 are legal on the new lists and back in their bands; Map 0 shows one new skill a fight (Regeneration, Swarm, Foraging, Cure). 2-1 plays 13 cards (was 20), 3-2 15 (was 11).
+- **Numbers:** @@NUMBERS@@
+- **Checks:** his cards sit on one owner list (`tests/lib/known-out-of-band.js` FOLD11) that the budget, premiere and level checks read; the re-fit never touches them.
+
 ## 2026-12-31 Package BALROAD18b (item 5): the PRO decks and the lists' own rules, Maps 5-40
 - **Players:** the PRO, Basic PRO and weak decks of all 41 maps with PRO fights are searched again on today's lists. On 87 fights a card the map did not bring plays one copy again, so a map's fights are its own cards' again. Map 53 pays the Rafflesia (back in play, 2/11), Map 55 the Malachite Golem; the first clears of 12-3, 65-1, 29-5 and 20-4 pay a card new on their map.
 - **Cards:** Tithe Collector, Flagellant Vulture and Chained Binturong lose the Devil tag (BALROAD18-6). A level bonus of Ur-Elk, Glass Octopus and Border Collie comes later (their levels were over the budget); Thunder Lizard sits in Pack 5.
