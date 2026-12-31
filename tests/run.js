@@ -254,7 +254,7 @@ function runOne(t) {
     // 2026-12-05 (PERF1205d): the built page names its engine / app scripts as external files; this preload makes a test's fs.readFileSync(index.html) see them inline again (tests/lib/built-page.js)
     const env = /^node/.test(t.cmd) ? { ...process.env, NODE_OPTIONS: ((process.env.NODE_OPTIONS || '') + ' --require ' + path.join(ROOT, 'tests', 'lib', 'built-page.js') + ' --require ' + path.join(ROOT, 'tools', 'lib', 'gzfs.js')).trim() } : process.env;
     const p = locked ? spawn('bash', [path.join(ROOT, 'tools/pipeline/locked.sh'), '--class', TIMED(t) ? 'ui' : 'test', t.cmd, ...argv], { cwd: ROOT, env, detached: true })
-      : spawn(t.cmd, argv, { cwd: ROOT, env });
+      : spawn('nice', ['-n', '15', t.cmd, ...argv], { cwd: ROOT, env }); // 2026-12-31: a test that only computes gives way to the browser beside it (a fight measured with five of them running read twice as slow)
     let out = '';
     // 2026-11-12: a hung test stalled the 11-12 suite for its whole 2-hour limit; one test may take 10 min (BW_TEST_TIMEOUT seconds), then it fails
     const cap = Math.max(TEST_TIMEOUT, TEST_CAPS[t.file] || 0), stop = why => { out += `\n(${why})`; try { locked ? process.kill(-p.pid, 'SIGKILL') : p.kill('SIGKILL'); } catch (e) { } };
