@@ -1123,6 +1123,15 @@ function dungeonKeyBadge(n){
   return {n, text: String(n), empty: n <= 0, tip: `${dungeonTabLabel()} · ${n > 0 ? TX('ui.dungeon-keys-count', {n, cap: dungeonKeyCap()}) : dungeonNoKeysText()}`};
 }
 function gdOpenTypes(){ return CoopM ? Object.keys(CoopM.DUNGEONS).filter(id=> gdPlayerOpen(id)) : []; }
+function gdFindBeat(){ const F = GD.find; if(!F || !F.net || F.met) return; F.beat = Date.now(); F.net.send({t: 'look', from: F.me, since: F.t0, typeId: F.typeId, hash: GD.defsHash}); }
+function gdFindClock(){ const n = Math.max(0, Math.floor((Date.now() - (GD.find ? GD.find.t0 : Date.now())) / 1000)); return Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0'); }
+async function gdFindCpu(){
+  const F = GD.find; if(!F) return; const typeId = F.typeId; gdFindStop(); if(GD.s){ try{ GD.s.leave(); }catch(e){} GD.s = null; } GD.phase = 'closed';
+  await gdCreate(true, typeId); if(GD.s && GD.kind === 'solo') gdFindStart(); else if(!GD.s) gdHide();
+}
+function gdFindLost(){
+  const F = GD.find; if(!F) return; if(F.met) gdFindDrop(); if(F.net) try{ F.net.close(); }catch(e){} F.net = null; F.why = 'lost'; F.ask = true; gdRender();
+}
 function dungeon2Travel(m){
   const bf = document.getElementById('battlefieldEl'); if(!bf || gdType(m.coop.T.typeId).transit !== 'lanterns' || reducedMotion() || fxLevel() === 'none') return;
   bf.querySelectorAll(':scope > .dg2-travel').forEach(e=> e.remove());

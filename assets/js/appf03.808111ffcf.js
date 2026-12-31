@@ -1012,6 +1012,13 @@ function dungeonGoldLeavesPreview(mapId, node){
 }
 function gdPlayerOpen(id){ try{ if(!CoopM) return false; if(!id) return gdOpenTypes().length > 0; const d = CoopM.DUNGEONS[id]; if(!d) return false;
   if(dungeonsAdminView()) return true; if(d.preview || !tutorialFullyDone()) return false; return mapsPassed() >= (id === 'hollow' ? GD_OPEN_AFTER_MAP : d.mapNumber == null ? Infinity : d.mapNumber); }catch(e){ return false; } }
+function gdFindStop(){ const F = GD.find; if(!F) return; clearInterval(F.timer); if(F.net) try{ F.net.close(); }catch(e){} GD.find = null; }
+function gdFindAct(a){
+  if(!GD.find) return;
+  if(a === 'leave') return gdClose(true);
+  if(a === 'cpu') return gdFindCpu();
+  if(a === 'keep'){ GD.find.ask = false; GD.find.kept = true; if(!GD.find.net) gdFindListen(); return gdRender(); }
+}
 function freeRetryLost(){ try{ return JSON.parse(localStorage.getItem(FREE_RETRY_KEY) || '[]'); }catch(e){ return []; } }
 function tierNum(n){ return n > 40 ? 3 : n >= 21 ? 2 : 1; }
 function cqBarPlace(mainEl, row){
