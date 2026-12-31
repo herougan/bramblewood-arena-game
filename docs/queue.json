@@ -4116,6 +4116,20 @@
    "updated": "2026-12-31T22:56:10",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "TESTDEBT13",
+   "kind": "package",
+   "branch": "td13-m",
+   "worktree": "/home/claude/wt-td13-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T22:57:36",
+   "updated": "2026-12-31T22:57:36",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

@@ -69,7 +69,7 @@ ok(/window\.FX\.E\.nodeRankEmblem = res3RankEmblemFlight/.test(src) && /node\.ge
   ok(/if\(!st\)\{ st = \{granted: L\}; res3SaveLevelTrack\(st\); return; \}/.test(g), 'B1. a save from before starts the track where it is (no back pay)');
   ok(/if\(!armouryOpen\(\)\)\{ holdPackForArmoury\(\{kind:'res3level'/.test(fnSrc('res3GrantLevelReward')) && /ref\.kind === 'res3level'\) res3GrantLevelReward/.test(fnSrc('releaseHeldPacks')), 'B1. before the Armoury, level rewards wait with the held packs');
   ok(/res3CheckLevelTrack\(\)/.test(fnSrc('refreshLevelBadge')), 'B1. a level up pays its rewards');
-  ok(/\$\{res3LevelTrackHTML\(\)/.test(fnSrc('renderProfile')) && /\.res3-lt-now\{flex:0 0 25%;/.test(tpl), 'R9. the Profile bar: the level in the left quarter, the next levels and rewards to the right'); }
+  ok(/\$\{res3LevelTrackHTML\((rewardPackBoosterHTML)?\)/ /* 2026-12-31 (PACKART1): the painted pack is handed in */.test(fnSrc('renderProfile')) && /\.res3-lt-now\{flex:0 0 25%;/.test(tpl), 'R9. the Profile bar: the level in the left quarter, the next levels and rewards to the right'); }
 
 // ---------------- B3 ----------------
 ok(/const GD_OPEN_AFTER_MAP = 16;/.test(src) && /get name\(\)\{ return gdThemedName\(\); \}/.test(src) && texts.TEXT[/GD_THEMED_NAME = \{hollow: '([^']+)'\}/.exec(src)[1]] === 'The Tidelock Vault', 'B3. the Group Dungeon on Map 16, by its themed name'); // 2026-10-26 (RES4, RES3-4): aqua-themed, was The Warren Heist

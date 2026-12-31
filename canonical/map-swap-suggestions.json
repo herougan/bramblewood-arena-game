@@ -5,9 +5,9 @@
   "add": 1,
   "addCards": 0,
   "addConcept": 1,
-  "rm": 5,
+  "rm": 10,
   "rmMove": 3,
-  "rmKeep": 0,
+  "rmKeep": 5,
   "rmDrop": 2,
   "rmStuck": 0
  },
@@ -22,7 +22,40 @@
    "newHere": 15,
    "target": 10,
    "add": [],
-   "remove": []
+   "remove": [
+    {
+     "key": "diurnal",
+     "skill": "Diurnal",
+     "card": "honey-bee",
+     "cardName": "Honey Bee",
+     "kind": "keep",
+     "to": null,
+     "also": null,
+     "text": "keep Honey Bee on Map 0",
+     "why": "on the owner's own list for Map 0 (his picks of 2026-12-27 to 29)",
+     "yes": [],
+     "no": [],
+     "keys": [
+      "diurnal"
+     ]
+    },
+    {
+     "key": "diurnal",
+     "skill": "Diurnal",
+     "card": "field-vole",
+     "cardName": "Field Vole",
+     "kind": "keep",
+     "to": null,
+     "also": null,
+     "text": "keep Field Vole on Map 0",
+     "why": "on the owner's own list for Map 0 (his picks of 2026-12-27 to 29)",
+     "yes": [],
+     "no": [],
+     "keys": [
+      "diurnal"
+     ]
+    }
+   ]
   },
   {
    "n": 1,
@@ -53,6 +86,22 @@
      ],
      "keys": [
       "slow"
+     ]
+    },
+    {
+     "key": "flying",
+     "skill": "Flying",
+     "card": "bee-drone",
+     "cardName": "Bee Drone",
+     "kind": "keep",
+     "to": null,
+     "also": null,
+     "text": "keep Bee Drone on Map 1",
+     "why": "on the owner's own list for Map 1 (his picks of 2026-12-27 to 29)",
+     "yes": [],
+     "no": [],
+     "keys": [
+      "flying"
      ]
     }
    ],
@@ -85,7 +134,40 @@
    "newHere": 11,
    "target": 11,
    "add": [],
-   "remove": []
+   "remove": [
+    {
+     "key": "delivery",
+     "skill": "Delivery",
+     "card": "beachcomber-sanderling",
+     "cardName": "Sanderling",
+     "kind": "keep",
+     "to": null,
+     "also": null,
+     "text": "keep Sanderling on Map 2",
+     "why": "on the owner's own list for Map 2 (his picks of 2026-12-27 to 29)",
+     "yes": [],
+     "no": [],
+     "keys": [
+      "delivery"
+     ]
+    },
+    {
+     "key": "nursing",
+     "skill": "Nursing",
+     "card": "anvil-thrush",
+     "cardName": "Song Thrush",
+     "kind": "keep",
+     "to": null,
+     "also": null,
+     "text": "keep Song Thrush on Map 2",
+     "why": "on the owner's own list for Map 2 (his picks of 2026-12-27 to 29)",
+     "yes": [],
+     "no": [],
+     "keys": [
+      "nursing"
+     ]
+    }
+   ]
   },
   {
    "n": 3,

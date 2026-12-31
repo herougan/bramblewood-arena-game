@@ -53,13 +53,14 @@ const sig = g => E.boardSignature(g.P) + '|' + [1, 2].map(p => [g.P[p].hq.hp, g.
       const r = L.playSeats(ctx, L.seedOf(ctx, k), seat === 1 ? 3 : 2, seat === 1 ? 2 : 3, { after(p, g, lv) { if (lv === 3) { const s = g.engine.aiSimParams(); looks = s.looks; playouts = s.playouts; } } });
       games++; score += seat === 1 ? r.res : 1 - r.res; ms3 += r.ms[seat]; ms2 += r.ms[3 - seat]; } }
   // the same decision by both levels: level 2 plays the game, and at each seat-1 turn from round 3 a level-3 copy of the state (a replay) picks
-  const ctx = L.mirrorCtx(pick[0]), seed = L.seedOf(ctx, 0), O = L.O, gm = L.game(), spec = { level: 1, ai: 2, beeTank: false };
+  for (const d of ds.filter(x => /PRO-1$/.test(x.id))) { if (differ >= 2 && states >= 14) break; // 2026-12-31 (TESTDEBT13): deck after deck, not the first one's 7 turns (they agree in 5 of 6 turns: 43 of 259 differed over the 20 decks)
+  const ctx = L.mirrorCtx(d), seed = L.seedOf(ctx, 0), O = L.O, gm = L.game(), spec = { level: 1, ai: 2, beeTank: false };
   const pickAt = (lv, kk) => { let n = 0, out = null; O.playGame(gm, spec, ctx, ctx.mine, true, seed, null, { turn(p, g) { if (p !== 1) return false; if (n++ !== kk) return false;
     const before = new Set(g.P[1].hand.map(h => h.uid)); g.engine.setAiLevel(lv); g.engine.aiTakeTurn(g.P, g.sideOf, 1, g.st, null); out = g.r + ':' + g.P[1].hand.map(h => h.uid).join('.') + '|' + E.boardSignature(g.P); return true; }, stop: () => out != null }); return out; };
-  for (let kk = 2; kk < 9; kk++) { const a = pickAt(2, kk), b = pickAt(3, kk); if (a == null || b == null) break; states++; if (a !== b) differ++; }
+  for (let kk = 1; kk < 8; kk++) { const a = pickAt(2, kk), b = pickAt(3, kk); if (a == null || b == null) break; states++; if (a !== b) differ++; } }
   console.log(`     20 mirrors: level 3 scored ${(score / games * 100).toFixed(1)}% vs level 2 (a smoke sample; the measure is the bench's 2,000), ${looks} looks / ${playouts} play-outs in the last game; AI time ${(ms3 / games).toFixed(0)} vs ${(ms2 / games).toFixed(0)} ms a game`);
   ok(looks > 0 && playouts >= 2 * looks, 'it looks ahead (' + looks + ' looks, ' + playouts + ' play-outs in a game)');
-  ok(states >= 5 && differ >= 1, `on level 2's own states it picks differently some of the time (${differ} of ${states} turns from the third)`); }
+  ok(states >= 14 && differ >= 2, `on level 2's own states it picks differently some of the time (${differ} of ${states} turns)`); }
 
 // (5) a card sample: no crash, no stall (4 copies + a plain filler deck, mirrored, level 3 both seats and vs level 2)
 { const gm = L.game(), defs = gm.G.referenceBaseDefs(), castle = { id: 'castle', name: 'Bramble', icon: '🏰', health: 15, rarity: 'common', archetypes: ['Castle'], effects: {} };

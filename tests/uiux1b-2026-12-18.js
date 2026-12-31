@@ -51,7 +51,7 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x'
       await pg.keyboard.press('Escape'); await pg.waitForTimeout(300);
       ok(await pg.evaluate(()=> !!document.getElementById('codexToolbar').contains(document.getElementById('cxRarity'))), `${w}: controls go home when the sheet closes`);
       const rk = await pg.evaluate(()=> document.querySelector('.cx-rung:not([hidden])').dataset.rung); await pg.click(`.cx-rung[data-rung="${rk}"]`); ok(await pg.evaluate(k=> codexFilter.rarity === k && document.querySelector('.cx-rung[aria-pressed="true"] .cx-rl').offsetWidth > 0, rk), `${w}: a gem sets the rarity and shows its name`);
-      for(const k of ['sort', 'more']){ await pg.click(`[data-ib="${k}"]`); await pg.waitForTimeout(300); const r = await C.measure(pg, '.bw-sheet'); ok(r.maxRow <= 3, `${w}: ${k} sheet longest row ${r.maxRow}`); await pg.keyboard.press('Escape'); await pg.waitForTimeout(200); }
+      for(const k of w < 560 ? ['more'] /* 2026-12-31 (VISUI1): on a phone sorting is in the ⋯ sheet */ : ['sort', 'more']){ await pg.click(`[data-ib="${k}"]`); await pg.waitForTimeout(300); const r = await C.measure(pg, '.bw-sheet'); ok(r.maxRow <= 3, `${w}: ${k} sheet longest row ${r.maxRow}`); await pg.keyboard.press('Escape'); await pg.waitForTimeout(200); }
     });
   }
   ok(!errs.length, 'no page errors ' + errs.slice(0, 2));
