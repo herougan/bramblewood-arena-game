@@ -15017,7 +15017,23 @@ html[data-layout] #appWrap:not(.in-match) #view-deck .deck-switch-row{margin-top
 #view-deck .cf-panel .ui35-view{align-self:center;}
 .de-deck, .de-pool{min-width:0;}
 @media (min-width:900px){ .deckbuilder-panel{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:18px; align-items:start;} .deck-top{grid-column:1/-1;} }
+/* 2027-01-01 (EDITOR2): the deck stays in sight as one strip while the pool scrolls */
+#view-deck .de-deck{position:sticky; top:0; z-index:6; align-self:start; background:var(--surface); border-radius:0 0 12px 12px;}
+.de-deck .deck-list-mini.is-all{max-height:50vh; overflow:auto;}
+.ed2-mini{display:inline-flex; align-items:center; gap:8px; min-width:0;}
+.ed2-lead{position:relative; width:44px; height:44px; flex:0 0 auto; padding:0; overflow:hidden; border-radius:50%; border:2px solid var(--accent); background:var(--surface-2); cursor:pointer;}
+.ed2-lead img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+.ed2-curve{display:inline-flex; align-items:flex-end; gap:2px; height:32px;}
+.ed2-curve i{display:flex; flex-direction:column; align-items:center; justify-content:flex-end; width:11px; font-style:normal;}
+.ed2-curve b{width:100%; min-height:2px; background:var(--accent); border-radius:2px;}
+.ed2-curve small{font-size:12px; line-height:1; color:var(--ink-muted); white-space:nowrap;}
+.ed2-el{font-size:12px; font-weight:800; white-space:nowrap;}
+@media (min-width:900px){ #view-deck .de-deck{top:8px; max-height:calc(100vh - 16px); overflow:auto;} }
 @media (max-width:560px){
+  /* EDITOR2: the deck's chips and its three buttons on one row; the star on the chip says "main"; the bramble and the leader are small */
+  .deck-switch-row{flex-wrap:nowrap !important;} .deck-switch-row .deck-switcher{flex:1 1 auto; min-width:0; overflow-x:auto; flex-wrap:nowrap;} .deck-switch-row .ne-main-tag{display:none !important;}
+  .deck-top:not(.is-stats) .dt-tile, .deck-top:not(.is-stats) .dt-tile .card-tile{width:44px !important;} .deck-top:not(.is-stats) .dt-cap{display:none;}
+  #deckSwapBtn .ed2-txt{display:none;} #deckSwapBtn{min-width:44px; justify-content:center;} .ed2-mini{gap:6px; order:0;}
   .deck-top:not(.is-stats){flex-direction:row; align-items:center; gap:10px; padding:4px 10px; margin-bottom:4px;} /* 2026-12-25 (BATCHFIX2): was 10 / 8, the first pool card ended 3 px short of the first screen on CI fonts */
   .deck-top:not(.is-stats) .dt-info h2{text-align:left; font-size:18px;}
   #view-deck .deck-switch-row{margin-bottom:8px;}
