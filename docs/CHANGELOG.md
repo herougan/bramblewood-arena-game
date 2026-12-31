@@ -4,6 +4,10 @@
 - Refers to: (a) Deep Rock Galactic / Left 4 Dead style bot seats · (b) visibility of system status (Nielsen).
 - **Code:** arena_app.js, DUNGEONQ1 block. Test: `dungeonq1`. Pictures: `docs/design/materia2/dq-*`.
 
+## 2026-12-31 NAMES2: plain names for Rare cards and below (owner C-3, 12-30 02:31)
+- 59 cards lose the field guide's first word: Eurasian Jay is Jay, Himalayan Jumping Spider is Jumping Spider, Giant Pacific Octopus is Giant Octopus, Rinkhals is Collared Cobra. Ids, art, numbers and skills stay. All 12 languages.
+- `tools/names2_2026_12_31.py` (table `.ren.txt`, translations `.tr.txt`) can run again after a merge that brings an old name back. Decision NAMES2-1. Refers to: (a) Magic and Hearthstone, commons with one plain noun · (b) Recognition rather than recall (Nielsen).
+
 ## 2026-12-31 Package TESTDEBT12 + FOGEDGE1: what the whole suite found
 - **Players:** the fog over what is ahead on a map ends in banks of cloud, no longer in a straight line across the painting. A language changed in the middle of the game arrives whole (half of a page stood in English for a moment). The sentence that greets a new player on the road says where the maps are today (behind the map's name).
 - **Tests and tools:** eleven checks follow today's code (sounds, poison plate, effects reel, Bloom pip, ribbon, numbers on one card, guards, the perf lab's taps); every size ceiling is down to today's build.
