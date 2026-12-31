@@ -115,7 +115,7 @@ const deck = ['zoneHealing', 'unit', 'zoneCurseFight', 'big', 'zoneCurse', 'zone
 const setUp = seed=>{ const g = mk(seed); [1, 2].forEach(p=>{ g.P[p].deck = deck.concat(deck); }); return g; };
 const round = (g, ev)=>{ start(g, ev); [1, 2].forEach(p=>{ g.P[p].playedThisTurn = false; g.e.draw(g.P[p], g.r === 1 ? 3 : 1, so(p), {}, ev); g.e.aiTakeTurn(g.P, so, p, {}, ev); }); return fight(g, ev); };
 { const run = s=>{ const g = setUp(s), ev = []; for(let r = 0; r < 25; r++) if(round(g, ev)) break; return JSON.stringify(ev); }; let kinds = new Set(); ok([1, 2, 3, 4, 5, 6].every(s=>{ const a = run(s); JSON.parse(a).forEach(x=> kinds.add(x.type)); return a === run(s); }), '9. the same seed gives the same fight, event for event');
-  ok(['floorSet', 'floorTick', 'teleport', 'injury', 'curseBurst'].every(k=> kinds.has(k)), '9. with the zones at work in it (' + [...kinds].filter(k=> /floor|tele|inj|curse|gold/.test(k)) + ')'); }
+  ok(['floorSet', 'floorTick', 'floorEnd', 'teleport', 'injury', 'gold'].every(k=> kinds.has(k)), '9. with the zones at work in it (' + [...kinds].filter(k=> /floor|tele|inj|curse|gold/.test(k)) + ')'); }
 { const g = setUp(7), J = x=> JSON.parse(JSON.stringify(x)); for(let r = 0; r < 4; r++) round(g, []); lay(g, 1, 6, 'poison', 1, {rounds:'once'}); lay(g, 1, -6, 'teleport', 1, {pair:-4, rounds:5});
   const h = mk(99); h.P = J(g.P); h.r = g.r; Object.keys(g.e.derivedDefs || {}).forEach(k=>{ defs[k] = g.e.derivedDefs[k]; }); h.e.resumeAt(h.P, g.r, J(g.e.getFloors()));
   ok(JSON.stringify(h.e.getFloors()) === JSON.stringify(g.e.getFloors()) && Object.keys(h.e.getFloors()).length >= 3, '9. a saved fight comes back with its tiles, pairs and lives'); for(let r = 0; r < 4; r++) round(h, []);
