@@ -11,7 +11,7 @@ self.addEventListener('activate', e=> e.waitUntil((async()=>{
   await meta.put('/bw-pieces', new Response(JSON.stringify({now: PIECES, prev}))); const c = await caches.open(FILES), kept = await meta.match('/'), keep = new Set(PIECES.concat(prev, kept ? named(await kept.text()) : [])), all = await c.keys();
   await Promise.all(all.filter((r, i)=>{ const p = new URL(r.url).pathname; return isPiece(p) ? !keep.has(p) : i < all.length - MAX_FILES; }).map(r=> c.delete(r)));
 })()));
-const named = html=> [...html.matchAll(/(?:src|href)="(assets\/js\/[^"?]+|page\d+\.[0-9a-f]+\.css)"/g)].map(m=> '/' + m[1]);
+const named = html=> [...new Set([...html.matchAll(/"(assets\/js\/(?!admin-|card-notes|pro-fights|skill-costs|ref-decks|engine-text|grp-admin|grp-vfxreel)[^"?]+\.js|page\d+\.[0-9a-f]+\.css)"/g)].map(m=> '/' + m[1]))];
 async function take(paths){ const c = await caches.open(FILES), todo = [];
   for(const p of paths) if(!(await c.match(p))) todo.push(p);
   await Promise.all([0, 1, 2, 3].map(async()=>{ while(todo.length){ const p = todo.shift(); await c.add(new Request(p, {cache: 'force-cache'})).catch(()=> c.add(new Request(p, {cache: 'reload'}))); } })); }

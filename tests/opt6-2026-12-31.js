@@ -13,6 +13,7 @@ const sleep = ms=> new Promise(r=> setTimeout(r, ms));
   try{
     const src = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'), pieces = JSON.parse(/PIECES = (\[[^\]]*\])/.exec(src)[1]), html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
     ok(pieces.length > 5 && pieces.every(p=> fs.existsSync(path.join(ROOT, p))) && !pieces.some(p=> /admin|card-notes|pro-fights|vfxreel|engine-text|skill-costs/.test(p)), `sw.js lists ${pieces.length} pieces, all there, none Admin-only`);
+    const named = new Function('html', 'return ' + /const named = html=> (.*?);?(?: \/\/.*)?\n/.exec(src)[1])(html); ok(named.length === pieces.length && named.every(p=> pieces.includes(p)), `the worker finds the same ${named.length} pieces in the page itself, the late ones too (a kept page newer than its worker)`);
     let pg = await go(); ok(!(await pg.evaluate(()=> !!navigator.serviceWorker.controller)), 'the first visit starts without a worker'); const early = log.filter(u=> u.startsWith('/sw.js')).length; ok(early === 0, 'the worker is not asked for while the game starts');
     await pg.waitForFunction(()=> navigator.serviceWorker.controller, null, {timeout: 60000});
     const have = await pg.evaluate(async()=>{ const f = await (await caches.open('bw-files-v1')).keys(), p = await (await caches.open('bw-page-v1')).keys(); return {f: f.map(r=> new URL(r.url).pathname), p: p.map(r=> new URL(r.url).pathname)}; });

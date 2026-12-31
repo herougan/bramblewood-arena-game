@@ -24,7 +24,7 @@ self.addEventListener('activate', e=> e.waitUntil((async()=>{
   await meta.put('/bw-pieces', new Response(JSON.stringify({now: PIECES, prev}))); const c = await caches.open(FILES), kept = await meta.match('/'), keep = new Set(PIECES.concat(prev, kept ? named(await kept.text()) : [])), all = await c.keys(); // the kept page may already be a newer one than this worker
   await Promise.all(all.filter((r, i)=>{ const p = new URL(r.url).pathname; return isPiece(p) ? !keep.has(p) : i < all.length - MAX_FILES; }).map(r=> c.delete(r)));
 })()));
-const named = html=> [...html.matchAll(/(?:src|href)="(assets\/js\/[^"?]+|page\d+\.[0-9a-f]+\.css)"/g)].map(m=> '/' + m[1]);
+const named = html=> [...new Set([...html.matchAll(/"(assets\/js\/(?!admin-|card-notes|pro-fights|skill-costs|ref-decks|engine-text|grp-admin|grp-vfxreel)[^"?]+\.js|page\d+\.[0-9a-f]+\.css)"/g)].map(m=> '/' + m[1]))]; // 2026-12-31: the files read after the first screen too (they stand in the page's list, not in a src): offline a kept page needs them
 // puts what is missing on the device, four at a time; throws when one cannot be had. The second try goes past the browser's cache: the host sends a missing file's 404 with a year's
 // max-age, so one asked for during a deploy would stay missing
 async function take(paths){ const c = await caches.open(FILES), todo = [];
