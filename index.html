@@ -12943,7 +12943,7 @@ html[data-layout="A"] #nav3Tabs .n3l{max-width:100%; overflow:hidden; text-overf
 .vl{position:fixed; inset:0; left:var(--n3-rail); z-index:50; overflow:hidden; background:#8b9249; color:#fff6e4; font:700 15px/1.3 'Nunito', system-ui, sans-serif; user-select:none; -webkit-user-select:none;}
 .vl-night .vl{background:#3f4e47;}
 .vl-view{position:absolute; inset:0; overflow:hidden; isolation:isolate;}
-.vl-world{position:absolute;} .vl-world > *, .vl-gull > *{position:absolute;} .vl-world i, .vl-world canvas, .vl-gull, .vl-dim{pointer-events:none;}
+.vl-world{position:absolute; isolation:isolate;} .vl-world > *, .vl-gull > *{position:absolute;} .vl-world i, .vl-world canvas, .vl-gull, .vl-dim{pointer-events:none;}
 .vl-ground, .vl-under{inset:0; width:100%; height:100%; image-rendering:pixelated;} .vl-ground{background-size:100% 100%;}
 .vl-p{background-image:var(--sheet); background-size:calc(340 * var(--k)) auto; background-repeat:no-repeat; image-rendering:pixelated; opacity:0; transition:opacity .25s;} .is-in .vl-p{opacity:1;}
 .vl-face{image-rendering:pixelated;}
@@ -12967,14 +12967,16 @@ html[data-layout="A"] #nav3Tabs .n3l{max-width:100%; overflow:hidden; text-overf
 @media (min-width:900px){ .vl-sg > span{font-size:17px;} .vl-hit.is-plot .vl-sg > span{font-size:15px;} .vl-hit.is-won .vl-sg > span{font-size:17px;} }
 @media not all and (min-width:768px){ .vl{bottom:calc(50px + env(safe-area-inset-bottom, 0px));} }
 #nav3Tabs button[hidden]{display:none !important;}
-#nav3Tabs .vl-lan{position:absolute; left:calc(50% + 6px); top:2px; width:18px; height:21px; margin:0;} #nav3Tabs button{position:relative;} #nav3Avatar .vl-lan{position:absolute; right:-6px; top:-6px; width:18px; height:21px; margin:0;}
-html[data-layout="A"] body.vl-on[data-tab="home"] #nav3Tabs{background:#4a3520 var(--vl-plank) 0 0/144px 100%; image-rendering:pixelated; border-top:3px solid #2f2013; box-shadow:none;}
+#nav3Tabs .vl-lan{position:absolute; left:calc(50% + 6px); top:2px; width:18px; height:21px; margin:0;} #nav3Tabs button{position:relative;} #nav3Avatar .vl-lan{position:absolute; right:-5px; top:-3px; width:18px; height:21px; margin:0;}
+html[data-layout="A"] body.vl-on[data-tab="home"] #nav3Tabs{background:#4a3520 var(--vl-plank) 0 0/144px 100%; image-rendering:pixelated; border-top:0; box-shadow:inset 0 3px 0 #2f2013;}
 html[data-layout="A"] body.vl-on[data-tab="home"] #nav3Tabs button{color:#e8d3a6;} html[data-layout="A"] body.vl-on[data-tab="home"] #nav3Tabs button.is-here{color:#ffd98a;} html[data-layout="A"] body.vl-on[data-tab="home"] #nav3Tabs button.is-here .n3i{background:#e8c15c; border-color:#2f2013;}
 html[data-layout="A"] body.vl-night[data-tab="home"] #nav3Tabs{background-color:#8a8296; background-blend-mode:multiply;}
 html[data-layout="A"] body.vl-on[data-tab="home"] #brandHomeBtn{color:#fff6e4;}
-html[data-layout="A"] body.vl-on[data-tab="home"] #n5Ctrls > :is(#energyPill, #nav3Coins, #nav3Avatar){background-color:#4a3520; color:#fff6e4; border-radius:8px;}
+html[data-layout="A"] body.vl-on[data-tab="home"] #n5Ctrls > :is(#energyPill, #nav3Coins, #nav3Avatar){background:#4a3520; color:#fff6e4; border:2px solid #2f2013; border-radius:8px; box-shadow:inset 0 2px 0 #7d5a35; background-clip:border-box; margin:0;} html[data-layout="A"] body.vl-on[data-tab="home"] #n5Ctrls > :is(#nav3Avatar, #energyPill){height:44px !important;} html[data-layout="A"] body.vl-on[data-tab="home"] #n5Ctrls > #nav3Avatar{width:44px;}
+body.vl-on[data-tab="home"] #atmoTint{display:none;} .vl-view::after{content:''; position:absolute; inset:0; z-index:3; pointer-events:none; mix-blend-mode:multiply; opacity:0;}
+body[data-atmo="live"][data-tod="dawn"] .vl-view::after{opacity:.42; background:radial-gradient(ellipse at 15% 0%, rgb(255,236,228), rgb(246,196,200) 55%, rgb(214,180,210) 100%);} body[data-atmo="live"][data-tod="dusk"] .vl-view::after{opacity:.5; background:radial-gradient(ellipse at 85% 5%, rgb(255,226,170), rgb(240,170,110) 50%, rgb(170,110,110) 100%);}
 @media (min-width:768px){
-  html[data-layout="A"] body.vl-on[data-tab="home"] #nav3Tabs{border-top:0; border-right:4px solid #2f2013; background-size:144px 58px; background-position:0 6px;}
+  html[data-layout="A"] body.vl-on[data-tab="home"] #nav3Tabs{border-right:4px solid #2f2013; box-shadow:none; background-size:144px 58px; background-position:0 6px;}
   html[data-layout="A"] body.vl-on[data-tab="home"] #nav3Tabs button.is-here{background:rgba(0,0,0,.35);}
 }
 @media not all and (min-width:768px){ body.vl-on[data-tab="home"] #brandHomeBtn{display:none;} }
@@ -13971,21 +13973,21 @@ window.__bwEngineText = function(){ return new Promise(function(res, rej){
 <script src="assets/js/lib-flip.d2d2f30a87.js" onerror="bwPartMissing(this)"></script>
 <script>if(typeof gsap!=='undefined' && typeof Flip!=='undefined'){ gsap.registerPlugin(Flip); }</script>
 <script src="assets/js/lib-cloud.84ee9bf456.js" onerror="bwPartMissing(this)"></script>
-<script id="bwBuild">const BUILD_ID="e79bc3390924",BUILD_CARD_HASH="d7250d81c585d1d79a04bf97148eb181475adafe7e1fdf5d4e26319f80a25f19",__BW_URLS={"data":{"ref-decks": "assets/js/ref-decks.2fadad16b5.js", "skill-costs": "assets/js/skill-costs.3778933621.js", "card-notes": "assets/js/card-notes.f5abf22649.js", "admin-data": "assets/js/admin-data.6fcb960d62.js", "pro-fights": "assets/js/pro-fights.88a2a034bf.js"},"group":{"admin": "assets/js/grp-admin.7fea96c300.js", "expedition": "assets/js/grp-expedition.bd0a410e18.js", "village": "assets/js/grp-village.7bf4570dee.js", "pack": "assets/js/grp-pack.3e5e344815.js", "fx-a": "assets/js/fx-a.15fe837909.js", "fx-b": "assets/js/fx-b.fc46f34d44.js", "fx-c": "assets/js/fx-c.facfba5b0e.js", "fx-d": "assets/js/fx-d.f11955696a.js", "fx-e": "assets/js/fx-e.6bbe89c571.js", "fx-f": "assets/js/fx-f.8b0b967af2.js", "fx-g": "assets/js/fx-g.1ff084c082.js", "fx-h": "assets/js/fx-h.57b16fa7cc.js", "boardfx": "assets/js/boardfx.a1eb23d406.js", "story2": "assets/js/grp-story2.e18f69eb64.js", "puzzle": "assets/js/grp-puzzle.d814264fd1.js", "vfxreel": "assets/js/grp-vfxreel.3eeab88aa4.js"}};</script>
+<script id="bwBuild">const BUILD_ID="a1dd65f25ffe",BUILD_CARD_HASH="d7250d81c585d1d79a04bf97148eb181475adafe7e1fdf5d4e26319f80a25f19",__BW_URLS={"data":{"ref-decks": "assets/js/ref-decks.2fadad16b5.js", "skill-costs": "assets/js/skill-costs.3778933621.js", "card-notes": "assets/js/card-notes.f5abf22649.js", "admin-data": "assets/js/admin-data.6fcb960d62.js", "pro-fights": "assets/js/pro-fights.88a2a034bf.js"},"group":{"admin": "assets/js/grp-admin.7fea96c300.js", "expedition": "assets/js/grp-expedition.bd0a410e18.js", "village": "assets/js/grp-village.59669c17dd.js", "pack": "assets/js/grp-pack.3e5e344815.js", "fx-a": "assets/js/fx-a.15fe837909.js", "fx-b": "assets/js/fx-b.fc46f34d44.js", "fx-c": "assets/js/fx-c.facfba5b0e.js", "fx-d": "assets/js/fx-d.f11955696a.js", "fx-e": "assets/js/fx-e.6bbe89c571.js", "fx-f": "assets/js/fx-f.8b0b967af2.js", "fx-g": "assets/js/fx-g.1ff084c082.js", "fx-h": "assets/js/fx-h.57b16fa7cc.js", "boardfx": "assets/js/boardfx.a1eb23d406.js", "story2": "assets/js/grp-story2.e18f69eb64.js", "puzzle": "assets/js/grp-puzzle.d814264fd1.js", "vfxreel": "assets/js/grp-vfxreel.3eeab88aa4.js"}};</script>
 <script src="assets/js/cards.ec9f788317.js" onerror="bwPartMissing(this)"></script>
 <script src="assets/js/tables.ca13227245.js" onerror="bwPartMissing(this)"></script>
 <script src="assets/js/appf00.b8fb04e99f.js" onerror="bwPartMissing(this)"></script>
-<script src="assets/js/appf01.0d2336aa7d.js" onerror="bwPartMissing(this)"></script>
-<script src="assets/js/appf02.e59f09d76f.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/appf01.28beb0672b.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/appf02.eeffa2c4e0.js" onerror="bwPartMissing(this)"></script>
 <script src="assets/js/appf03.089c93fb67.js" onerror="bwPartMissing(this)"></script>
 <script src="assets/js/appf04.759bf9edab.js" onerror="bwPartMissing(this)"></script>
 <script src="assets/js/appf05.061abb114f.js" onerror="bwPartMissing(this)"></script>
 <script src="assets/js/appf06.6dad219b83.js" onerror="bwPartMissing(this)"></script>
-<script src="assets/js/appf07.2e7c539842.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/appf07.27298ffcfd.js" onerror="bwPartMissing(this)"></script>
 <script src="assets/js/appf08.da4307aac5.js" onerror="bwPartMissing(this)"></script>
 <script src="assets/js/appf09.be16a1359a.js" onerror="bwPartMissing(this)"></script>
-<script src="assets/js/appf10.1f22ec034f.js" onerror="bwPartMissing(this)"></script>
-<script src="assets/js/appf11.c87f44313d.js" onerror="bwPartMissing(this)"></script>
-<script id="bwAppBlock" src="assets/js/app.4efe0c3ce5.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/appf10.f3a656f25d.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/appf11.fd20468ddc.js" onerror="bwPartMissing(this)"></script>
+<script id="bwAppBlock" src="assets/js/app.0d6b600d84.js" onerror="bwPartMissing(this)"></script>
 </body>
 </html>

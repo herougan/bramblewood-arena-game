@@ -2467,7 +2467,7 @@ function homeVillageHTML(rejoin){
   if(nf){ cost = n.virtual || n.pro ? 0 : fightEnergyCost(nf.map, n); can = currentEnergy() >= cost; face = n.icon || face;
     try{ const id = conquestDeckRevealed(nf.map, n, p) || leadersShownFor(n, nf.map.id).length ? skirmishLeadersOf(n, nf.map.id)[0] || nodeShowcaseId(n) : null, d = id && getCardDefs()[id]; if(d && d.art) face = cardIcoHTML(d); }catch(e){} }
   if(rejoin) act = `<button type="button" class="vl-go" id="homeRejoinBtn">${escapeHtml(_t('Continue'))} ▶️</button>`;
-  else if(nf) act = `<button type="button" class="vl-go" id="homeFightBtn" data-energy-cost="${cost}"${can ? '' : ' aria-disabled="true"'} aria-label="${escapeAttr(_t('Fight') + ' · ' + cost + '⚡')}">${escapeHtml(_t('Fight'))} ⚔️ <span>${cost}⚡</span></button>`;
+  else if(nf) act = `<button type="button" class="vl-go" id="homeFightBtn" data-energy-cost="${cost}"${can ? '' : ' aria-disabled="true"'} aria-label="${escapeAttr(_t('Fight') + ' · ' + cost + '⚡')}">${escapeHtml(_t('Fight'))} ⚔️</button>`;
   else act = `<button type="button" class="vl-go" data-hometab="play">${escapeHtml(_t('Play'))} ⚔️</button>`;
   const small = rejoin ? '' : nf ? TX('ui.vl-at', {n: mapNumberOf(nf.map.id), i: nf.done + 1, m: nf.map.nodes.filter(x=> x.kind !== 'tutorial').length}) : '', name = rejoin || (nf ? n.name : TX('ui.vl-road'));
   return `<div class="vl"><div class="vl-view"><div class="vl-world"></div></div><button type="button" class="vl-plate" id="vlAge" aria-haspopup="dialog">${escapeHtml(TX('ui.vl-age-' + villageStage()))}</button>
@@ -3075,5 +3075,3 @@ function rankWaitOnce(kind){
   if(rankWaitT || rankWaited) return;
   rankWaitT = setTimeout(()=>{ rankWaitT = null; rankWaited = true; if(!sbClient && isSignedIn()) rankHomeErr[kind] = true; if(currentTab === 'ranking') renderRanking(); }, 2500);
 }
-function villageAges(){ const now = villageStage();
-  bwSheet({title: TX('ui.vl-grows'), body: `<p class="panel-sub">${escapeHtml(TX('ui.vl-grows-sub'))}</p><ol class="vl-ages">${VL_AGES.map((n, i)=>{ if(i > now + 1) return ''; return `<li class="${i === now ? 'is-now' : i > now ? 'is-next' : ''}"${i === now ? ' aria-current="step"' : ''}><span aria-hidden="true">${i > now ? '🔒' : '🏘️'}</span><span><b>${escapeHtml(TX('ui.vl-age-' + i))}</b><small>${escapeHtml(TX('ui.vl-age-line-' + i))}</small></span>${i > now ? `<em>${escapeHtml(TX('ui.vl-after', {n}))}</em>` : ''}</li>`; }).join('')}</ol>`}); }

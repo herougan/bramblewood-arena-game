@@ -22094,15 +22094,15 @@ let dialogueAdvance = null; // ends the current wait early; resolves true when i
 function dialogueWait(ms){ return new Promise(res=>{ let t = 0, left = ms; const done = tapped=>{ clearTimeout(t); if(dialogueAdvance === done) dialogueAdvance = null; res(!!tapped); };
   const step = ()=>{ const d = Math.min(250, left); t = setTimeout(()=>{ if(!dlgHeld()) left -= d; if(left > 0) step(); else done(false); }, d); }; step(); dialogueAdvance = done; }); } // 2026-12-25: a hidden line's clock holds
 // 2026-12-25 (UISWARM1, CRIT2-5): toasts, guide bubbles and the sign-in banner are one stack: one at a time (toast, then bubble, then banner), none over a button
-function stackFree(el, b){ // the top at which box b crosses no control, or null
-  const ctl = [...document.querySelectorAll('button, a[href], input, select, [role="button"], .card-tile')].filter(c=> !c.closest('.dialogue-dock, .toast-host, .signin-banner')).map(c=> c.getBoundingClientRect()).filter(r=> r.width && r.height && r.right > b.left && r.left < b.right && r.bottom > 0 && r.top < innerHeight);
+function stackFree(el, b, free){ // the top at which box b crosses no control (free: these do not count), or null
+  const ctl = [...document.querySelectorAll('button, a[href], input, select, [role="button"], .card-tile')].filter(c=> !c.closest('.dialogue-dock, .toast-host, .signin-banner' + (free || ''))).map(c=> c.getBoundingClientRect()).filter(r=> r.width && r.height && r.right > b.left && r.left < b.right && r.bottom > 0 && r.top < innerHeight);
   for(let y = b.top, i = 0; y >= 0; i++){ const hit = ctl.filter(r=> r.top < y + b.height && r.bottom > y); if(!hit.length) return y; y = i ? Math.min(...hit.map(r=> r.top)) - b.height - 4 : innerHeight - b.height - 4; }
   return null;
 }
 function stackPlace(el, inner){ // moves el only when its own place crosses a control; false = no free place
   el.style.removeProperty('top'); el.style.removeProperty('bottom');
   const n = inner || el; if(!n.offsetHeight) return true;
-  const rs = (el.id === 'toastHost' ? [...el.children] : [n]).map(c=> c.getBoundingClientRect()) /* 2026-12-25: the toasts you see, not their full-width host */, off = inner ? inner.offsetTop : 0, slide = el.id === 'toastHost' ? 10 : 0 /* 2026-12-25 (POLISH5): .toast slides up from 10 px low; a slow frame left it there, over the tile under it */, b = {left: Math.min(...rs.map(r=> r.left)), right: Math.max(...rs.map(r=> r.right)), top: el.offsetTop + off, height: n.offsetHeight + slide}, y = stackFree(el, b);
+  const rs = (el.id === 'toastHost' ? [...el.children] : [n]).map(c=> c.getBoundingClientRect()) /* 2026-12-25: the toasts you see, not their full-width host */, off = inner ? inner.offsetTop : 0, slide = el.id === 'toastHost' ? 10 : 0 /* 2026-12-25 (POLISH5): .toast slides up from 10 px low; a slow frame left it there, over the tile under it */, b = {left: Math.min(...rs.map(r=> r.left)), right: Math.max(...rs.map(r=> r.right)), top: el.offsetTop + off, height: n.offsetHeight + slide}, y = stackFree(el, b) ?? (document.querySelector('.vl-hit') ? stackFree(el, b, ', .vl-hit') : null); // 2026-12-31 (VILLAGE2): a full village has no gap; over a place, never over Fight
   if(y === null) return false;
   if(Math.abs(y - b.top) > 1){ el.style.setProperty('top', (y - off) + 'px', 'important'); el.style.setProperty('bottom', 'auto', 'important'); }
   return true;
@@ -66167,7 +66167,7 @@ const VL = {
   gate: {name: ()=> TX('ui.ex-title'), go: ()=>{ const p = homePlaces().find(x=> x.k === 'exp'); if(p) p.go(); }},
   camp: {name: ()=> 'Camp', spot: 'deck', grown: ()=> featureUnlocked('nest'), go: ()=> homeGo('deck')},
   market: {name: ()=> 'Market', spot: 'shop', grown: ()=> featureUnlocked('shop3'), go: ()=> homeGo('shop')},
-  notice: {name: ()=> TX('ui.vl-notice'), spot: 'quests', grown: ()=> featureUnlocked('questboard'), go: ()=> villageNotice()},
+  notice: {name: ()=> TX('ui.vl-notice'), spot: 'quests', grown: ()=> featureUnlocked('questboard'), go: ()=> villageSheet('notice')},
   library: {name: ()=> TX('ui.vl-library'), spot: 'codex', grown: ()=> featureUnlocked('mapcodex'), go: ()=> homeGo('codex')},
   arena: {name: ()=> TX('ui.u4-arena'), spot: 'arena', grown: ()=> featureUnlocked('gauntlet'), go: ()=>{ exitConquestImmersive(); homeGo('play', 'arena'); if(currentTab === 'play') renderPlay(); }},
   tavern: {name: ()=> 'Tavern', spot: 'tavern', grown: ()=> !!loadDialogueFlags()['vl:recruit'] || villageStage() > 1 /* a save from before the flag */, go: ()=> openTavern()}};
@@ -66197,6 +66197,7 @@ function villageGo(k, el){
   if(S.at[k] !== 1){ (S.lit[k] || VL[k].go)(); return; }
   if(S.won.includes(k)) activateSpot(FEATURE_SPOTS.find(x=> x.key === VL[k].spot)); else{ if(el) denyShake(el); showToast(TX('toast.that-opens-up-later-keep-pushing')); } // a won plot: the same first meeting as on the road
 }
+function villageSheet(k){ return renderVillage(k); } // the table above runs at load: a name used there would keep the scene out of its group
 function villageRoad(){ const nf = homeNextFight(); if(nf){ conquestSelectedMap = nf.map.id; conquestSelectedNodeKey = null; } homeGo('play'); }
 const VL_LAMP = '<svg class="vl-lan" viewBox="0 0 11 13" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h3v1h1v1h1v1h1v8H9v1H2v-1H1V3h1V2h1V1h1z"/><path fill="#f2c94c" d="M3 4h5v6H3z"/><path fill="#fff6e4" d="M4 5h2v3H4z"/><path fill="#e8a04a" d="M3 9h5v1H3z"/></svg>';
 // the lantern in the bar and on your picture (the scene draws its own); asked when a page opens and when the Notices close
@@ -66210,7 +66211,7 @@ function homeVillageHTML(rejoin){
   if(nf){ cost = n.virtual || n.pro ? 0 : fightEnergyCost(nf.map, n); can = currentEnergy() >= cost; face = n.icon || face;
     try{ const id = conquestDeckRevealed(nf.map, n, p) || leadersShownFor(n, nf.map.id).length ? skirmishLeadersOf(n, nf.map.id)[0] || nodeShowcaseId(n) : null, d = id && getCardDefs()[id]; if(d && d.art) face = cardIcoHTML(d); }catch(e){} }
   if(rejoin) act = `<button type="button" class="vl-go" id="homeRejoinBtn">${escapeHtml(_t('Continue'))} ▶️</button>`;
-  else if(nf) act = `<button type="button" class="vl-go" id="homeFightBtn" data-energy-cost="${cost}"${can ? '' : ' aria-disabled="true"'} aria-label="${escapeAttr(_t('Fight') + ' · ' + cost + '⚡')}">${escapeHtml(_t('Fight'))} ⚔️ <span>${cost}⚡</span></button>`;
+  else if(nf) act = `<button type="button" class="vl-go" id="homeFightBtn" data-energy-cost="${cost}"${can ? '' : ' aria-disabled="true"'} aria-label="${escapeAttr(_t('Fight') + ' · ' + cost + '⚡')}">${escapeHtml(_t('Fight'))} ⚔️</button>`; // the cost is put on it from data-energy-cost, as on every Fight
   else act = `<button type="button" class="vl-go" data-hometab="play">${escapeHtml(_t('Play'))} ⚔️</button>`;
   const small = rejoin ? '' : nf ? TX('ui.vl-at', {n: mapNumberOf(nf.map.id), i: nf.done + 1, m: nf.map.nodes.filter(x=> x.kind !== 'tutorial').length}) : '', name = rejoin || (nf ? n.name : TX('ui.vl-road'));
   return `<div class="vl"><div class="vl-view"><div class="vl-world"></div></div><button type="button" class="vl-plate" id="vlAge" aria-haspopup="dialog">${escapeHtml(TX('ui.vl-age-' + villageStage()))}</button>
@@ -66239,7 +66240,7 @@ function renderHome(){
         : loadTutorialDone() || adminModeEnabled || devModeEnabled ? homeV2HTML({rejoin, arenaHome, raidHome, dgHome, drLabel}) /* 2026-12-18 (UIUX1-C): ribbon, sheet, chips, tray; the list of 7 is in More */ : homeLockHTML()}
       <p class="home-discover-hint tip-ticker" id="homeTipTicker" aria-live="polite"></p>
     </div>`;
-  if(vl){ document.body.classList.toggle('vl-night', currentTimeOfDay() === 'night' || loadAtmosphere() === 'moonlit'); root.querySelector('#vlAge').onclick = ()=>{ try{ SoundKit.woodKnock(); }catch(e){} villageAges(); }; villageLamps(); renderVillage(root.querySelector('.vl')); }
+  if(vl){ document.body.classList.toggle('vl-night', currentTimeOfDay() === 'night' || loadAtmosphere() === 'moonlit'); root.querySelector('#vlAge').onclick = ()=>{ try{ SoundKit.woodKnock(); }catch(e){} villageSheet('ages'); }; villageLamps(); renderVillage(root.querySelector('.vl')); }
   else{ nav5Wire(root); adminReelBtn(root); }
   root.querySelectorAll('[data-hometab]').forEach(b=> b.addEventListener('click', ()=>{ const t = b.getAttribute('data-hometab');
     if(t === 'tavern') openTavern(); else homeGo(t); }));
@@ -68006,11 +68007,11 @@ function nav3SetLayout(v){ try{ localStorage.setItem(NAV3_KEY, v); }catch(e){} n
 // 2026-12-18 (UIUX1-A, owner 12-18 01:05 "Execute on the choices we made"): A is the default; the phone bar is Home, Map, Camp, Shop, More; the rail (768 px up) lists the Tier 1 places, Profile and Settings at the foot.
 const nav3Is = (...secs)=> ()=> secs.includes(nav4Of(currentTab));
 const NAV3_TABS = [
-  {k: 'road', ico: '🗺️', label: ()=> TX('ui.nav4-map'), here: nav3Is('map'), root: true,
+  {k: 'road', ico: '🗺️', label: ()=> villageOn() ? _t('Road') : TX('ui.nav4-map'), here: nav3Is('map'), root: true,
     go: ()=>{ if(currentTab === 'play' && playSubTab === 'conquest') return; ui14GoToMap(); }},
-  {k: 'codex', ico: '📖', label: ()=> _t('Codex'), cls: 'n3-rail', open: 'codex', go: ()=> homeGo('codex'), here: nav3Is('codex'), root: true},
+  {k: 'codex', ico: '📖', label: ()=> villageOn() ? TX('ui.vl-library') : _t('Codex'), cls: 'n3-rail', open: 'codex', go: ()=> homeGo('codex'), here: nav3Is('codex'), root: true},
   {k: 'camp', ico: '⛺', label: ()=> _t('Camp'), open: 'deck' /* 2026-12-24 (E2E-RPG-1): shown locked until the Camp opens (was shown open; a tap only said "That opens up later") */, go: ()=> homeGo('deck'), here: nav3Is('camp'), root: true},
-  {k: 'shop', ico: '🛒', label: ()=> _t('Shop'), open: 'shop', go: ()=> homeGo('shop'), here: nav3Is('shops'), root: true},
+  {k: 'shop', ico: '🛒', label: ()=> villageOn() ? _t('Market') : _t('Shop'), open: 'shop', go: ()=> homeGo('shop'), here: nav3Is('shops'), root: true},
   {k: 'arena', ico: '🏟️', label: ()=> TX('ui.u4-arena'), cls: 'n3-rail', open: 'arena', go: ()=>{ exitConquestImmersive(); homeGo('play', 'arena'); if(currentTab === 'play') renderPlay(); }, here: nav3Is('arena'), root: true},
   {k: 'dungeons', ico: '🗝️', label: ()=> _t('Dungeons'), cls: 'n3-rail', ok: ()=> dailyDungeonsOpen() || tabOpen('raid'), go: ()=> openDungeonsFromKey(), here: nav3Is('dungeons')},
   {k: 'profile', ico: '👤', label: ()=> _t('Profile'), cls: 'n3-rail n3-foot', go: ()=> switchTab('profile'), here: nav3Is('profile')},

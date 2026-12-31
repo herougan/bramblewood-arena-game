@@ -3683,9 +3683,3 @@ function rankRowsHTML(rows){
 }
 function expWhoText(f){ return TX('ui.ex-who-' + (/^skill:/.test(f) ? f.slice(6) : f)); }
 function renderVillage(){ return ensureGroup("village").then(()=> renderVillage.apply(this, arguments)); }
-function villageNotice(){
-  const r = homeReadyCount(), pl = homePlaces(), row = (ico, name, go, n)=> ({ico, name, go, n}), of = k=>{ const p = pl.find(x=> x.k === k); return p ? [row(p.ico, p.label, p.go, p.n)] : []; };
-  const rows = [...of('quests'), ...(res4TrailOpen() ? [row('🚐', TX('ui.res4-trail-name'), ()=> switchTab('trail'), res4TrailClaimable())] : []), ...(dungeonsTabOpen() || dailyDungeonsOpen() ? [row('🗝️', 'Dungeons', ()=> openDungeonsFromKey())] : []), ...(tabOpen('raid') && featureUnlocked('raid') ? [row('🐲', raidTabLabel(), ()=> homeGo('play', 'raid'))] : []), ...of('murgle')];
-  bwSheet({title: TX('ui.vl-notice'), body: `<div class="n3-more-list">${rows.map((x, i)=> `<button type="button" class="n3-more-it" data-i="${i}"><span aria-hidden="true">${x.ico}</span>${escapeHtml(_t(x.name))}${x.n ? `<b class="n3-more-n">${x.n}</b>` : ''}</button>`).join('')}</div>`,
-    onOpen: el=> el.addEventListener('click', e=>{ const b = e.target.closest('[data-i]'); if(b){ bwSheetClose(); setTimeout(rows[+b.dataset.i].go, 0); } })});
-}

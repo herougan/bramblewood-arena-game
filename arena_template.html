@@ -16689,7 +16689,7 @@ html[data-layout="A"] #nav3Tabs .n3l{max-width:100%; overflow:hidden; text-overf
 .vl{position:fixed; inset:0; left:var(--n3-rail); z-index:50; overflow:hidden; background:#8b9249; color:#fff6e4; font:700 15px/1.3 'Nunito', system-ui, sans-serif; user-select:none; -webkit-user-select:none;}
 .vl-night .vl{background:#3f4e47;}
 .vl-view{position:absolute; inset:0; overflow:hidden; isolation:isolate;}
-.vl-world{position:absolute;} .vl-world > *, .vl-gull > *{position:absolute;} .vl-world i, .vl-world canvas, .vl-gull, .vl-dim{pointer-events:none;}
+.vl-world{position:absolute; isolation:isolate;} .vl-world > *, .vl-gull > *{position:absolute;} .vl-world i, .vl-world canvas, .vl-gull, .vl-dim{pointer-events:none;}
 .vl-ground, .vl-under{inset:0; width:100%; height:100%; image-rendering:pixelated;} .vl-ground{background-size:100% 100%;}
 .vl-p{background-image:var(--sheet); background-size:calc(340 * var(--k)) auto; background-repeat:no-repeat; image-rendering:pixelated; opacity:0; transition:opacity .25s;} .is-in .vl-p{opacity:1;}
 .vl-face{image-rendering:pixelated;}
@@ -16716,14 +16716,17 @@ html[data-layout="A"] #nav3Tabs .n3l{max-width:100%; overflow:hidden; text-overf
 @media not all and (min-width:768px){ .vl{bottom:calc(50px + env(safe-area-inset-bottom, 0px));} }
 /* the game's own bars on this page */
 #nav3Tabs button[hidden]{display:none !important;}
-#nav3Tabs .vl-lan{position:absolute; left:calc(50% + 6px); top:2px; width:18px; height:21px; margin:0;} #nav3Tabs button{position:relative;} #nav3Avatar .vl-lan{position:absolute; right:-6px; top:-6px; width:18px; height:21px; margin:0;}
-html[data-layout="A"] body.vl-on[data-tab="home"] #nav3Tabs{background:#4a3520 var(--vl-plank) 0 0/144px 100%; image-rendering:pixelated; border-top:3px solid #2f2013; box-shadow:none;}
+#nav3Tabs .vl-lan{position:absolute; left:calc(50% + 6px); top:2px; width:18px; height:21px; margin:0;} #nav3Tabs button{position:relative;} #nav3Avatar .vl-lan{position:absolute; right:-5px; top:-3px; width:18px; height:21px; margin:0;}
+html[data-layout="A"] body.vl-on[data-tab="home"] #nav3Tabs{background:#4a3520 var(--vl-plank) 0 0/144px 100%; image-rendering:pixelated; border-top:0; box-shadow:inset 0 3px 0 #2f2013;}
 html[data-layout="A"] body.vl-on[data-tab="home"] #nav3Tabs button{color:#e8d3a6;} html[data-layout="A"] body.vl-on[data-tab="home"] #nav3Tabs button.is-here{color:#ffd98a;} html[data-layout="A"] body.vl-on[data-tab="home"] #nav3Tabs button.is-here .n3i{background:#e8c15c; border-color:#2f2013;}
 html[data-layout="A"] body.vl-night[data-tab="home"] #nav3Tabs{background-color:#8a8296; background-blend-mode:multiply;}
 html[data-layout="A"] body.vl-on[data-tab="home"] #brandHomeBtn{color:#fff6e4;}
-html[data-layout="A"] body.vl-on[data-tab="home"] #n5Ctrls > :is(#energyPill, #nav3Coins, #nav3Avatar){background-color:#4a3520; color:#fff6e4; border-radius:8px;}
+html[data-layout="A"] body.vl-on[data-tab="home"] #n5Ctrls > :is(#energyPill, #nav3Coins, #nav3Avatar){background:#4a3520; color:#fff6e4; border:2px solid #2f2013; border-radius:8px; box-shadow:inset 0 2px 0 #7d5a35; background-clip:border-box; margin:0;} html[data-layout="A"] body.vl-on[data-tab="home"] #n5Ctrls > :is(#nav3Avatar, #energyPill){height:44px !important;} html[data-layout="A"] body.vl-on[data-tab="home"] #n5Ctrls > #nav3Avatar{width:44px;}
+/* the hour: on this page the tint lies on the scene only, never on the bars or the Fight button; the night has its own pictures */
+body.vl-on[data-tab="home"] #atmoTint{display:none;} .vl-view::after{content:''; position:absolute; inset:0; z-index:3; pointer-events:none; mix-blend-mode:multiply; opacity:0;}
+body[data-atmo="live"][data-tod="dawn"] .vl-view::after{opacity:.42; background:radial-gradient(ellipse at 15% 0%, rgb(255,236,228), rgb(246,196,200) 55%, rgb(214,180,210) 100%);} body[data-atmo="live"][data-tod="dusk"] .vl-view::after{opacity:.5; background:radial-gradient(ellipse at 85% 5%, rgb(255,226,170), rgb(240,170,110) 50%, rgb(170,110,110) 100%);}
 @media (min-width:768px){
-  html[data-layout="A"] body.vl-on[data-tab="home"] #nav3Tabs{border-top:0; border-right:4px solid #2f2013; background-size:144px 58px; background-position:0 6px;} /* one board a row */
+  html[data-layout="A"] body.vl-on[data-tab="home"] #nav3Tabs{border-right:4px solid #2f2013; box-shadow:none; background-size:144px 58px; background-position:0 6px;} /* one board a row */
   html[data-layout="A"] body.vl-on[data-tab="home"] #nav3Tabs button.is-here{background:rgba(0,0,0,.35);}
 }
 @media not all and (min-width:768px){ body.vl-on[data-tab="home"] #brandHomeBtn{display:none;} }
