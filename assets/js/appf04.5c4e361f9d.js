@@ -2521,7 +2521,7 @@ function villageLamps(){
   clearTimeout(villageLamps.t); if(villageOn() && !lateReady()){ villageLamps.t = setTimeout(villageLamps, 800); return; }
   const lit = villageOn() ? villageLit() : {}, put = (b, k, name)=>{ const has = b.querySelector('.vl-lan'); if(!!lit[k] === !!has) return; if(has){ has.remove(); b.removeAttribute('aria-label'); if(name) b.setAttribute('aria-label', name); }
     else{ b.insertAdjacentHTML('beforeend', VL_LAMP); b.setAttribute('aria-label', vlT('lit', {place: _t(name || VL[k].name())})); } };
-  document.querySelectorAll('#nav3Tabs [data-n3]').forEach(b=>{ const k = VL_BAR[b.dataset.n3]; if(k) put(b, k); }); const av = document.getElementById('nav3Avatar'); if(av) put(av, 'you', TX('ui.home-profile'));
+  document.querySelectorAll('#nav3Tabs [data-n3]').forEach(b=>{ const k = VL_BAR[b.dataset.n3]; if(k) put(b, k); }); const av = document.getElementById('nav3Avatar'); if(av) put(av, 'you', av.title || TX('ui.home-profile'));
   const el = document.querySelector('#view-home .vl'), of = o=> Object.keys(o).sort().join(); if(el && el.vl && currentTab === 'home' && !matchState && of(el.vl.S.lit) !== of(lit)) villageSheet(el);
 }
 function renderHome(){
@@ -2541,7 +2541,7 @@ function renderHome(){
         : loadTutorialDone() || adminModeEnabled || devModeEnabled ? homeV2HTML({rejoin, arenaHome, raidHome, dgHome, drLabel})   : homeLockHTML()}
       <p class="home-discover-hint tip-ticker" id="homeTipTicker" aria-live="polite"></p>
     </div>`;
-  if(vl){ document.body.classList.toggle('vl-night', villageNight()); root.querySelector('#vlAge').onclick = ()=>{ try{ SoundKit.woodKnock(); }catch(e){} villageSheet('ages'); }; villageLamps(); villageSheet(root.querySelector('.vl')); }
+  if(vl){ document.body.classList.toggle('vl-night', villageNight()); villageLevel(); root.querySelector('#vlAge').onclick = ()=>{ try{ SoundKit.woodKnock(); }catch(e){} villageSheet('ages'); }; villageLamps(); villageSheet(root.querySelector('.vl')); }
   else{ nav5Wire(root); adminReelBtn(root); }
   root.querySelectorAll('[data-hometab]').forEach(b=> b.addEventListener('click', ()=>{ const t = b.getAttribute('data-hometab');
     if(t === 'tavern') openTavern(); else homeGo(t); }));
@@ -2729,6 +2729,15 @@ function wireAboutYou(){
   };
   m.addEventListener('change', save); d.addEventListener('change', save);
 }
+function chromaTap(id, btn){
+  const s = collLoad(), c = collectionStats(); if(!c.ids.includes(id)) return false;
+  if(s.on.includes(id)){ const i = s.off.indexOf(id); if(i < 0) s.off.push(id); else s.off.splice(i, 1); collSave(s); return true; }
+  const free = collPicks(s, collLevel(collScore(c.ids, s))) > 0, price = chromaPrice(getCardDefs()[id]);
+  if(!free && (myCurrencies.dust || 0) < price){ showToast(TX('ui.col-short')); return false; }
+  if(btn && !btn.dataset.armed){ btn.dataset.armed = '1'; btn.textContent = TX('ui.col-confirm'); return false; }
+  if(free) s.used++; else { myCurrencies.dust -= price; saveCurrencies(); }
+  s.on.push(id); collSave(s); return true;
+}
 function res3LevelRewardName(k){ if(k === 'card') return TX('ui.res3-lt-card'); if(k === 'faction') return (FACTION_PACKS[myFactionPackIdSafe()] || {}).name || TX('ui.res3-lt-faction');
   if(k === 'leaves') return TX('ui.res4-lt-leaves', {gold: RES4_LEVEL_LEAVES.gold, dust: RES4_LEVEL_LEAVES.dust});
   const p = getShopPacks().find(x=> x.id === res4LevelPackId(k)); return p ? p.name : k; }
@@ -2823,6 +2832,7 @@ function renderFriendsListOnly(){ const el = document.getElementById('frLists');
 function rpcMissing(err){ const code = String((err && err.code) || ''), msg = String((err && (err.message || err.details)) || ''); return code === 'PGRST202' || code === '42883' || /could not find the function/i.test(msg); }
 function switchTab(tab, covered){
   walletFresh();
+  setTimeout(()=>{ try{ collCheck(); }catch(e){} }, 900);
   if(tab === 'deck' && matchState && !matchState.over) return;
   if(!covered && !matchState && typeof currentTab !== 'undefined' && currentTab && tab !== currentTab && !(currentTab === 'deck' && deckDirty) && !tutorialGateBlocks(tab) && (tab === 'home' || tab === 'play' || tabOpen(tab))
      && (['nest','stomp','inventory'].includes(tab) || (tab === 'shop' && shopMode === 'premium')) && !placeCoverPending){

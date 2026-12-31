@@ -1673,6 +1673,7 @@ function nav5MenuHTML(o){
   </div>`;
 }
 function villageMenuValue(){ try{ return nav3Layout() === 'A' && localStorage.getItem(VL_MENU_KEY) !== 'list' ? 'village' : 'list'; }catch(e){ return 'list'; } }
+function villageDoor(spot){ const k = villageOn() && Object.keys(VL).find(x=> VL[x].spot === spot.key); if(!k || !villageState().won.includes(k)) return false; villageDoorK = k; exitConquestImmersive(); switchTab('home'); return true; }
 function wireHomeScene(root){
   if(homeSceneBound) return; homeSceneBound = true;
   if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1722,7 +1723,7 @@ function nav4Of(tab){
 function uxbPageEnter(el){ if(!el || !el.animate || reducedMotion() || !fxAtLeast('low') || document.hidden) return; try{ const full = document.body.classList.contains('conquest-full') || (el.id === 'view-home' && villageOn())  ;   el.animate(full ? [{opacity: 0}, {opacity: 1}] : [{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}], {duration: 180, easing: 'ease-out'}); }catch(e){} }
 function nav3Coins(){ const c = document.getElementById('nav3Coins'); if(!c) return;
   if(!(matchState && !matchState.over)){ document.body.classList.toggle('res-leaves', nav4Of(currentTab) === 'shops' || currentTab === 'nest' || currentTab === 'guild'   || (currentTab === 'codex' && codexSubTab === 'forge'));
-    document.body.classList.toggle('res-energy', currentEnergy() < mapEnergyBase(mainConquestMaps().findIndex(x=> x.id === conquestSelectedMap))[1]   || (currentTab === 'play' && ['raid', 'dungeons'].includes(playSubTab)) || [...document.querySelectorAll('button[data-energy-cost]')].some(b=> +b.dataset.energyCost > 0 && !b.closest('[hidden]') && (b.checkVisibility ? b.checkVisibility() : b.getClientRects().length))  ); }
+    document.body.classList.toggle('res-energy', currentEnergy() < mapEnergyBase(mainConquestMaps().findIndex(x=> x.id === conquestSelectedMap))[1]   || (currentTab === 'play' && ['raid', 'dungeons'].includes(playSubTab)) || !!document.querySelector('.vl-greet')   || [...document.querySelectorAll('button[data-energy-cost]')].some(b=> +b.dataset.energyCost > 0 && !b.closest('[hidden]') && (b.checkVisibility ? b.checkVisibility() : b.getClientRects().length))  ); }
   const h = `${mapleLeafIconHTML()} ${(myCurrencies && myCurrencies.gold) || 0}`; htmlOnce(c, h); }
 function handPose(v){ const d = document.documentElement.dataset; if((d.hand || '') !== v){ if(v) d.hand = v; else delete d.hand; } }
 function packSlotPack(pack, pool, n){ return Object.assign({}, getShopPacks().find(p=> !p.slots && PACK_TIER_POOL[p.id] === pool) || {pool, rarityWeights: pack.rarityWeights}, {cards: n}); }
@@ -1798,6 +1799,11 @@ function creditFreePack(id){
 }
 function holdPackForArmoury(ref){ try{ const a = JSON.parse(localStorage.getItem(HELD_PACKS_KEY) || '[]'); a.push(ref); localStorage.setItem(HELD_PACKS_KEY, JSON.stringify(a)); }catch(e){} }
 function openPackView(){ return ensureGroup("pack").then(()=> openPackView.apply(this, arguments)); }
+function collLoad(){ let raw = null; try{ raw = localStorage.getItem(COLL_KEY); }catch(e){}
+  if(raw !== collRaw || !collState){ collRaw = raw; let s = {}; try{ s = JSON.parse(raw) || {}; }catch(e){} collState = {on: s.on || [], off: s.off || [], used: s.used | 0, top: s.top | 0}; }
+  return collState; }
+function chromaCls(id){ const s = collLoad(); return s.on.includes(id) && !s.off.includes(id) ? ' is-chroma' : ''; }
+function collNextText(c){ return TX('ui.col-level', {n: c.level}) + ' · ' + TX('ui.col-next', {n: c.next - c.score, m: c.level + 1}); }
 function res3LevelRewardsAt(L){
   L = L | 0; if(L < 1) return []; let row = null;
   RES3_LEVEL_TRACK.forEach(r=>{ if(L >= r.from) row = r; });

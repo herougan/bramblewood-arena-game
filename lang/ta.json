@@ -7586,5 +7586,17 @@
  "The connection was lost.": "இணைப்பு துண்டிக்கப்பட்டது.",
  "Sign in to find players.": "வீரர்களைக் கண்டறிய உள்நுழையவும்.",
  "No online play here.": "இங்கே இணைய விளையாட்டு இல்லை.",
- "Party: {names}": "குழு: {names}"
+ "Party: {names}": "குழு: {names}",
+ "Collection level {n}": "தொகுப்பு நிலை {n}",
+ "{n} to level {m}": "நிலை {m}-க்கு இன்னும் {n}",
+ "10 a card · 1 a card level · 5 a gem · 2 a chromatic look": "அட்டைக்கு 10 · அட்டை நிலைக்கு 1 · ரத்தினத்துக்கு 5 · நிறத் தோற்றத்துக்கு 2",
+ "+{n} collection": "+{n} தொகுப்பு",
+ "Chromatic look": "நிறத் தோற்றம்",
+ "Chromatic look: on": "நிறத் தோற்றம்: இயக்கத்தில்",
+ "Chromatic look: off": "நிறத் தோற்றம்: அணைக்கப்பட்டது",
+ "free ({n} left)": "இலவசம் ({n} உள்ளது)",
+ "Tap again to unlock": "திறக்க மீண்டும் தட்டவும்",
+ "Not enough Magic Dust.": "மாயத் தூள் போதவில்லை.",
+ "The Wandering Traveller wears its chromatic look": "அலையும் பயணி தன் நிறத் தோற்றத்தை அணிந்துள்ளார்",
+ "Free chromatic looks to choose: {n}": "தேர்ந்தெடுக்க இலவச நிறத் தோற்றங்கள்: {n}"
 }

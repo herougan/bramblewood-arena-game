@@ -7585,5 +7585,17 @@
  "The connection was lost.": "Koneksi terputus.",
  "Sign in to find players.": "Masuk untuk mencari pemain.",
  "No online play here.": "Tidak ada permainan daring di sini.",
- "Party: {names}": "Tim: {names}"
+ "Party: {names}": "Tim: {names}",
+ "Collection level {n}": "Level koleksi {n}",
+ "{n} to level {m}": "{n} lagi ke level {m}",
+ "10 a card · 1 a card level · 5 a gem · 2 a chromatic look": "10 per kartu · 1 per level · 5 per permata · 2 per tampilan kroma",
+ "+{n} collection": "+{n} koleksi",
+ "Chromatic look": "Tampilan kroma",
+ "Chromatic look: on": "Tampilan kroma: aktif",
+ "Chromatic look: off": "Tampilan kroma: mati",
+ "free ({n} left)": "gratis (sisa {n})",
+ "Tap again to unlock": "Ketuk lagi untuk membuka",
+ "Not enough Magic Dust.": "Debu Ajaib tidak cukup.",
+ "The Wandering Traveller wears its chromatic look": "Pengelana kini memakai tampilan kromanya",
+ "Free chromatic looks to choose: {n}": "Tampilan kroma gratis untuk dipilih: {n}"
 }

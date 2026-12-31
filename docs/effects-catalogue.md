@@ -2644,3 +2644,9 @@ Owner 2026-12-24 15:49 ("my favourite type of box opening is gilded chest. Excep
 
 ## 2026-12-31 (package TRANSIT1): page openings
 `PAGE_OPEN` in `bramblewood-ui-places.js`: codex (cover, leaf, 300 ms), deck (door, cloth, 300), shop (flaps, bell, 300), arena (gates, cheer, 360), dungeons (stone steps, deep echo, 375). Transform and opacity only; once a minute a page; a tap or key ends it; reduced motion: 225 ms cross-fade. Not in the Effects Lab.
+## 2026-12-31 additions (package VILLAGE2): the village's moments [CSS + one small canvas]
+`vlPlay(steps, end)` in `bramblewood-village.js`: a list of [ms, step, sound]; a tap ends it, reduced motion and Effects "None" show the end with the same sounds. Transform and opacity only; the squares share one canvas in art pixels, at most 90, 30 pictures a second, then nothing asks for frames.
+- ✅ **A place opens** (`vlOpening`, 3.2 s, once ever; the second in a visit 0.6 s): `lockBreak`, three `markShell`, `growthSwell`, `unlockChime`; then the keeper's line (`vlGreet`).
+- ✅ **A new age** (`vlComeOfAge`, 5.6 s, four in the game): `storyLetterbox`, `pawnStep`, `leaderFanfare`, `featherFlutter`; banner and leaves.
+- ✅ **A place grows** (`vlGrow`, 1.2 s) · **first look** (`vlFirst`, 1.2 s, the leaves part) · **an old save's first visit** (`vlWelcome`, 2.6 s, one light down the road).
+- Not in the Effects Lab: they need the scene; `docs/design/village2/strip.js` shows them frame by frame.

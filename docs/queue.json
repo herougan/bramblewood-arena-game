@@ -4056,8 +4056,8 @@
    "brief": "",
    "log": "",
    "status": "running",
-   "started": "2026-12-31T20:55:16",
-   "updated": "2026-12-31T20:55:16",
+   "started": "2027-01-01T01:00:45",
+   "updated": "2027-01-01T01:00:45",
    "last_log_line": "",
    "review": "SHIP"
   },
@@ -4184,6 +4184,34 @@
    "status": "running",
    "started": "2027-01-01T00:15:40",
    "updated": "2027-01-01T00:15:40",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "ENERGYTEXT",
+   "kind": "package",
+   "branch": "en-m",
+   "worktree": "/home/claude/wt-en-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T01:06:18",
+   "updated": "2027-01-01T01:06:19",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "COLLECT1A",
+   "kind": "package",
+   "branch": "c1a-m",
+   "worktree": "/home/claude/wt-c1a-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T01:19:01",
+   "updated": "2027-01-01T01:19:01",
    "last_log_line": "",
    "review": "SHIP"
   }

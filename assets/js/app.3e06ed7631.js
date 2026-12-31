@@ -4495,6 +4495,7 @@ const PROGRESS_MERGE_KEYS = {
 PROGRESS_MERGE_KEYS['bramblewood_dialogue_flags_v1'] = (a, b)=>{ const rd = x=>{ try{ const o = JSON.parse(x || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; }catch(e){ return {}; } };
   const A = rd(a), B = rd(b), out = Object.assign({}, B, A); Object.keys(B).forEach(k=>{ if(B[k] === true && /^(seen|s1l|boss|tw):/.test(k)) out[k] = true; }); return JSON.stringify(out); };;
 PROGRESS_KEYS.push(SEEN_KEY);; PROGRESS_MERGE_KEYS[SEEN_KEY] = PROGRESS_MERGE_KEYS['bramblewood_arena_discovered'];;
+PROGRESS_KEYS.push('bramblewood_coll_v1');; PROGRESS_MERGE_KEYS['bramblewood_coll_v1'] = (a, b)=>{ const x = JSON.parse(a || '{}') || {}, y = JSON.parse(b || '{}') || {}; return JSON.stringify({on: [...new Set([...(x.on || []), ...(y.on || [])])], off: x.off || [], used: Math.max(x.used | 0, y.used | 0), top: Math.max(x.top | 0, y.top | 0)}); };;
 PROGRESS_KEYS.push(UI_FILTERS_KEY, 'bramblewood_codex_separate', 'bramblewood_codex_flat_v1', CODEX_LEVEL_KEY);;
 try{ STAMINA_ORDER.forEach(w=>{ const k = STAMINA_PLACES[w].key; PROGRESS_KEYS.push(k); PROGRESS_MERGE_KEYS[k] = (a, b)=> String(Math.max(parseInt(a, 10) || 0, parseInt(b, 10) || 0)); }); }catch(e){};
 PROGRESS_KEYS.push('bramblewood_cine_seen_v1');; PROGRESS_MERGE_KEYS['bramblewood_cine_seen_v1'] = PROGRESS_MERGE_KEYS['bramblewood_arena_discovered'];;
@@ -7971,7 +7972,8 @@ const VL = {
   library: {name: ()=> TX('ui.vl-library'), spot: 'codex', grown: ()=> featureUnlocked('mapcodex'), go: ()=> homeGo('codex')},
   arena: {name: ()=> TX('ui.u4-arena'), spot: 'arena', grown: ()=> featureUnlocked('gauntlet'), go: ()=>{ exitConquestImmersive(); homeGo('play', 'arena'); if(currentTab === 'play') renderPlay(); }},
   tavern: {name: ()=> 'Tavern', spot: 'tavern', grown: ()=> !!loadDialogueFlags()['vl:recruit'] || villageAge() > 1  , go: ()=> openTavern()}};;
-const VL_LAMP = '<svg class="vl-lan" viewBox="0 0 11 13" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h3v1h1v1h1v1h1v8H9v1H2v-1H1V3h1V2h1V1h1z"/><path fill="#f2c94c" d="M3 4h5v6H3z"/><path fill="#fff6e4" d="M4 5h2v3H4z"/><path fill="#e8a04a" d="M3 9h5v1H3z"/></svg>';;
+let villageDoorK = '', villageLost = 0;;
+const VL_LAMP = '<svg class="vl-lan" viewBox="0 0 11 14" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h3v1h1v2h1v1h1v1h-9v-1h1v-1h1v-2h1v2h3v-2h-3zM1 5h9v6h-9zM1 11h9v1h-1v2h-7v-2h-1z"/><path fill="#f7cf57" d="M2 5h7v6h-7z"/><path fill="#fff6e4" d="M4 6h3v3h-3z"/><path fill="#e8963a" d="M2 10h7v1h-7z"/></svg>';;
 bwLoop(()=> villageLamps(), 20000, ()=> currentTab === 'home' && !matchState && villageOn());;
 const HOME_OTTER_ART = "", HOME_BIRD_ART = "";;
 let homeSceneBound = false;;
@@ -8343,6 +8345,13 @@ const PERSONAL_KEY = 'bramblewood_personal_v1';;
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];;
 const BIRTHDAY_GIFT = {gold: 300, gems: 25};;
 setTimeout(()=>{ try{ checkBirthdayGift(); }catch(e){} }, 4000);;
+var COLL_KEY = 'bramblewood_coll_v1', COLL_FIRST = 110, COLL_STEP = 60, CHROMA_UNIT = 8, COLL_GIFT = 'wandering-traveller';;
+var CHROMA_RANKS = ['common','uncommon','rare','veryrare','superrare','epic','heroic','unique','legendary','mythic','ancient','divine','void','daemonic'];;
+var collRaw, collState;;
+const cardPoints = id=> 10 + Math.max(0, getCardLevel(id) - 1);;
+const collLevel = n=> n < COLL_FIRST ? 0 : 1 + Math.floor((n - COLL_FIRST) / COLL_STEP);;
+const collPicks = (s, lv)=> Math.max(0, Math.max(s.top, lv) - 1 - s.used);;
+const chromaPrice = d=> CHROMA_UNIT * (Math.max(0, CHROMA_RANKS.indexOf(socketRankOf(d))) + 1);;
 const RES3_LEVEL_TRACK = [
   {from:1, give:[['card']]},
   {from:5, give:[['card', 'faction']]},
