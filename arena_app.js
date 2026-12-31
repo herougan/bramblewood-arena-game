@@ -2410,6 +2410,8 @@ const ZONE_SK = {zoneHealing:['healing', 'own'], zoneCleansing:['cleansing', 'ow
   zoneSpikes:['spikes', 'foe'], zoneSlime:['acidSlime', 'hit'], zoneWeb:['web', 'foe'], zonePowder:['powder', 'foe'], zonePutrid:['putrid', 'death'], zonePoison:['poison', 'foe'], zoneFire:['lava', 'hit'], zoneMud:['mud', 'foe'],
   zoneSpores:['spores', 'death'], zoneWater:['deepWater', 'foe'], zoneBounty:['bounty', 'foe'], zoneMist:['mist', 'own'], zoneSun:['sun', 'own'], zoneShade:['shade', 'own'], zonePuddle:['puddle', 'own'], zoneTeleport:['teleport', 'own'],
   zonePower:['power', 'own'], zoneCurse:['curse', 'foe']};
+// ZONEFX (2027-01-01, the coordinator: "one sign per zone"): the zone's own pixel sign (FX.V.zoneSign); the emoji inside shows until the late file is in, and where only text fits (the log)
+function zoneSignHTML(k){ const z = ZONE_LOOK[k]; if(!z) return ''; let on = 0; try{ on = window.FX && FX.V && FX.V.zoneSign && FX.V.zoneSign(k, z.c, z.good); }catch(e){} return `<i class="zn-sg zs-${k}${on ? ' on' : ''}" aria-hidden="true">${on ? '' : z.icon}</i>`; }
 const ZONE_TX = k=> k === 'acidSlime' ? 'slime' : k === 'deepWater' ? 'water' : k; // a kind's name in its text keys
 const ZONE_NO_N = new Set(['web', 'spores', 'mist', 'sun', 'shade', 'puddle', 'teleport']); // the kinds with no number of their own
 const ZONE_LIVES = [3, 'once', 1, 2, 4, 5, 'fight'], zoneN0 = k=> k === 'healing' || k === 'lava' ? 2 : 1; // the engine's EQ_DEF numbers
@@ -2424,6 +2426,7 @@ Object.keys(ZONE_SK).forEach(k=>{ const kind = ZONE_SK[k][0];
 PASSIVE_DEFS.push({key:'defuse', category:'passive', label:TX('ui.zones1-disarm'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.zones2-disarm', {n: numOr(v, 1), s: numOr(v, 1) === 1 ? '' : 's'}), get:e=> e.defuse ? numOr(e.defuse, 1) : undefined});
 Object.keys(ZONE_SK).forEach(k=>{ const z = ZONE_LOOK[ZONE_SK[k][0]]; SKILL_ICON[k] = z ? z.icon : ({zonePoison:'🛢️', zoneFire:'🪔', zoneMud:'🐖', zoneSpores:'🪷', zoneWater:'🚿'})[k]; });
 SKILL_ICON.defuse = '✂️';
+Object.keys(ZONE_SK).forEach(k=>{ const z = ZONE_SK[k][0]; if(ZONE_LOOK[z]) ICON_ART[k.toLowerCase()] = {get html(){ return zoneSignHTML(z); }}; }); // ZONEFX: a card that lays a zone shows the zone's sign
 ACTION_DEFS.push({key:'defuse', get label(){ return TX('ui.zones1-disarm'); }, fields:['amount'], get desc(){ return TX('ui.zones1-disarm-desc'); }}); // ZONES1 (2027-01-01): Disarm N
 ACTION_DEFS.push({key:'grantFastForward', get label(){ return TX('ui.eng23-act-ff'); }, fields:['amount', 'who', 'sub'], subOptions:['adjacent', 'random', 'all'], get desc(){ return TX('ui.eng23-act-ff-desc'); }});
 // A live edit (card_overrides) saved before ENG22 still holds Stockpile N / onReadyGold N (the Beaver Lumberjack's row, 11-03 14:49, reads
@@ -11818,7 +11821,7 @@ function skillBookEntriesNow(){
     const ans = (SKILL_COUNTERS[p.key]||[]).map(k=>{ const pd = PASSIVE_DEFS.find(x=> x.key===k); return pd ? `${ic(k)}${escapeHtml(pd.label)}` : escapeHtml(SKILL_COUNTER_EXTRA[k] || k); });
     if(p.codexNote) txt += ' ' + p.codexNote; // 2026-10-17: a sentence only the Codex shows (Bloodlust's Ambush note)
     { const cx = typeof SKILL_CODEX_NOTE !== 'undefined' && SKILL_CODEX_NOTE[p.key]; if(cx) txt += ' ' + cx(); } // 2026-10-18 (package D): what the terse card line left out
-    return {ch:'sk', key:p.key, icon:SKILL_ICON[p.key] || '✨', name:p.label, legendary:!!p.legendary /* 2026-10-18 (owner 23:05): the gold Legendary tag */, html:keywordizeHTML(escapeHtml(txt)), ans:ans.join(', '),
+    return {ch:'sk', key:p.key, icon:(ZONE_SK[p.key] && zoneSignHTML(ZONE_SK[p.key][0])) || SKILL_ICON[p.key] || '✨', name:p.label, legendary:!!p.legendary /* 2026-10-18 (owner 23:05): the gold Legendary tag */, html:keywordizeHTML(escapeHtml(txt)), ans:ans.join(', '),
       find:(p.label + ' ' + p.key + ' ' + (p.legendary ? TX('ui.legendary-ability') + ' ' : '') + txt + ' ' + ans.join(' ')).replace(/<[^>]*>/g, ' ').toLowerCase()}; });
   // 2026-11-07 (package UI24 #12, owner 11-06 23:35: "Codex skill list: one entry per skill (Tally and Throng appear twice, once per threshold)"): a skill with a
   // Grant twin (Tally and Tally's Grant, Throng, Requiem ... Tide) is one entry, under the first one's key. A threshold skill lists its thresholds (its default and
@@ -11851,7 +11854,7 @@ function skillBookEntriesNow(){
   { const zn = Object.keys(EQ_KIND_NAME).filter(k=> k !== 'scorch').map(k=>{ const sk = Object.keys(ZONE_SK).find(x=> ZONE_SK[x][0] === k), n = zoneN0(k); if(!(adminModeEnabled || coachSeen.has('zone-' + k) || (sk && met.has(sk)))) return null;
       const full = ZONE_LOOK[k] || sk ? zoneRule(k, n) : EQ_FLOOR_RULE[k]({n}), p = sk && PASSIVE_DEFS.find(x=> x.key === sk);
       const txt = full + (['fragile', 'spikes', 'acidSlime', 'web', 'puddle', 'poison', 'lava', 'mud', 'deepWater'].includes(k) ? ' ' + TX('ui.zones2-flyers') : '') + (p ? ' ' + TX('ui.zones2-from', {skill: p.label}) : '') + (k === 'curse' ? ' ' + TX('ui.zones2-curse') + ': ' + TX('ui.zones2-curse-what') : '');
-      return {ch:'zn', key:'zone-' + k, icon:EQ_FLOOR_ICON[k], name:EQ_KIND_NAME[k](), html:keywordizeHTML(escapeHtml(txt)), ans:'', find:(EQ_KIND_NAME[k]() + ' ' + txt).toLowerCase()}; }).filter(Boolean).sort((a, b)=> a.name.localeCompare(b.name));
+      return {ch:'zn', key:'zone-' + k, icon:zoneSignHTML(k) || EQ_FLOOR_ICON[k], name:EQ_KIND_NAME[k](), html:keywordizeHTML(escapeHtml(txt)), ans:'', find:(EQ_KIND_NAME[k]() + ' ' + txt).toLowerCase()}; }).filter(Boolean).sort((a, b)=> a.name.localeCompare(b.name));
     if(zn.length) out.push({ch:'zn', key:'zone-life', icon:'⏳', name:TX('ui.zones2-life'), html:escapeHtml(TX('ui.zones2-about')), ans:'', find:(TX('ui.zones2-life') + ' ' + TX('ui.zones2-about')).toLowerCase()}, ...zn); }
   // Field effects you have seen happen, on the maps you have reached (as the Maps tab learns them).
   const pr = loadConquestProgress(), rows = new Map();
@@ -57019,7 +57022,7 @@ CHIP_FALLBACK_SKILLS.push('spawner', 'banner', 'warcry', 'shieldwall', 'corpsefe
 function replayGuardSnap(c){ c = c || {}; return {shield:c.shield||0, tempHp:c.tempHp||0, shellUntil:c.shellUntil, shellArmor:c.shellArmor||0, thornsBonus:c.thornsBonus||0, smoke:c.smoke||0, exposed:c.exposed||0}; }
 function sk3Snap(c){ const o = {}; if(c) ['silenced', 'stymied', 'exhaust', 'petrifyLeft', 'grounded', 'stench', 'curse' /* ZONES2 */].forEach(k=>{ if(c[k] > 0) o[k] = c[k]; }); return o; }
 function sk3StatusBadges(c, badges){
-  if(c.curse > 0) badges.push(`<span class="abadge zn-curse" style="color:#6d28d9" title="${escapeAttr(TX('ui.zones2-curse') + ' ' + c.curse + ': ' + TX('ui.zones2-curse-tip', {n: c.curse}))}">${ZONE_LOOK.curse.icon}${c.curse}</span>`); // ZONES2 (2027-01-01)
+  if(c.curse > 0) badges.push(`<span class="abadge zn-curse" style="color:#6d28d9" title="${escapeAttr(TX('ui.zones2-curse') + ' ' + c.curse + ': ' + TX('ui.zones2-curse-tip', {n: c.curse}))}">${zoneSignHTML('curse')}${c.curse}</span>`); // ZONES2 (2027-01-01)
   if(c.silenced > 0) badges.push(`<span class="abadge sk3-silenced" title="${escapeAttr(TX('ui.sk3-tip-silenced', {n: c.silenced}))}">🚫${c.silenced}</span>`);
   if(c.stymied > 0) badges.push(`<span class="abadge sk3-stymied" title="${escapeAttr(TX('ui.sk3-tip-stymied', {n: c.stymied}))}">⏸️${c.stymied}</span>`);
   if(c.exhaust > 0) badges.push(`<span class="abadge sk3-exhaust" title="${escapeAttr(TX('ui.sk3-tip-exhaust', {n: c.exhaust}))}">😫${c.exhaust}</span>`);
@@ -60609,12 +60612,12 @@ function eqResistText(k, v){ if(k !== 'resist' || !Array.isArray(v)) return ''; 
 // rounds left, a solid rim = the whole fight. The tip says it in words (hover; a tap on touch, zonePeek).
 function zoneTileHTML(f){
   const z = ZONE_LOOK[f.kind], tip = (EQ_FLOOR_TIP[f.kind] || EQ_FLOOR_TIP.rubble)(f), sg = z ? (z.good === 1 ? '+' : z.good === 0 ? '' : '−') : '';
-  return `<span class="eq-floor eq-floor-${f.kind}${z ? ' zn' : ''} zn-${f.once ? 'once' : f.rounds == null ? 'fight' : 'rounds'}"${z ? ` style="--zn:${z.c}"` : ''} role="img" aria-label="${escapeAttr(tip)}" title="${escapeAttr(tip)}">${sg ? `<i class="zn-sign" aria-hidden="true">${sg}</i>` : ''}${z ? `<span class="zn-ico">${z.icon}</span>` : EQ_FLOOR_ICON[f.kind] || '⚠️'}${f.rounds != null ? `<small>${f.rounds}</small>` : ''}</span>`; }
+  return `<span class="eq-floor eq-floor-${f.kind}${z ? ' zn' : ''} zn-${f.once ? 'once' : f.rounds == null ? 'fight' : 'rounds'}"${z ? ` style="--zn:${z.c}"` : ''} role="img" aria-label="${escapeAttr(tip)}" title="${escapeAttr(tip)}">${sg ? `<i class="zn-sign" aria-hidden="true">${sg}</i>` : ''}${z ? `<span class="zn-ico">${zoneSignHTML(f.kind)}</span>` : EQ_FLOOR_ICON[f.kind] || '⚠️'}${f.rounds != null ? `<small>${f.rounds}</small>` : ''}</span>`; }
 // ZONEFX (2027-01-01): the zone's ground, a still pixel picture behind the card and a little past its foot (FX.V.zoneGround, bramblewood-fx-v.js section 19). It says what lies there, so it shows at every Effects level; '' until the late file is in (the tint stays)
 function zoneGroundHTML(k){ const z = ZONE_LOOK[k]; try{ return z && window.FX && FX.V && FX.V.zoneGround && FX.V.zoneGround(k, z.c, z.good) ? `<span class="zn-ground zn-g-${k}" aria-hidden="true"></span>` : ''; }catch(e){ return ''; } }
 let zonePeekEl = null;
 function zonePeekOff(){ if(zonePeekEl){ zonePeekEl.remove(); zonePeekEl = null; } }
-function zonePeek(tile){ zonePeekOff(); const r = tile.getBoundingClientRect(), p = zonePeekEl = document.createElement('div'); p.className = 'u3-chip-peek zn-peek'; p.setAttribute('role', 'tooltip'); p.textContent = tile.getAttribute('aria-label') || ''; document.body.appendChild(p);
+function zonePeek(tile){ zonePeekOff(); const r = tile.getBoundingClientRect(), p = zonePeekEl = document.createElement('div'); p.className = 'u3-chip-peek zn-peek'; p.setAttribute('role', 'tooltip'); p.textContent = tile.getAttribute('aria-label') || ''; { const k = (/eq-floor-(\w+)/.exec(tile.className) || [])[1], s = zoneSignHTML(k); if(s) p.insertAdjacentHTML('afterbegin', s); } document.body.appendChild(p);
   const w = p.offsetWidth, h = p.offsetHeight; p.style.left = Math.max(w / 2 + 8, Math.min(innerWidth - w / 2 - 8, r.left + r.width / 2)) + 'px'; p.style.top = (r.top - h - 8 > 8 ? r.top - h - 8 : r.bottom + 8) + 'px'; setTimeout(()=>{ if(zonePeekEl === p) zonePeekOff(); }, 4000); }
 if(typeof document !== 'undefined') document.addEventListener('click', e=>{ const t = e.target && e.target.closest && e.target.closest('.eq-floor'); if(!t){ zonePeekOff(); return; }
   if(document.body.classList.contains('bw-holding') || document.body.classList.contains('eq-hz-holding')) return; // a card in the hand: the tap is for the slot
@@ -60664,12 +60667,14 @@ function zoneFellAt(uid){ const el = boardCardEl(uid), r = el && el.getBoundingC
 const zoneSndAt = {}; // three zones that act in the same breath make one sound
 function zoneSnd(kind){ const g = (ZONE_LOOK[kind] || {}).good, k = kind === 'curse' || kind === 'bounty' ? 'zoneBad' : g === 1 ? 'zoneGood' : g === 0 ? 'zoneMove' : 'zoneBad'; zoneCue(k); }
 function zoneCue(k){ const now = performance.now(); if(now - (zoneSndAt[k] || -1e9) < 140) return; zoneSndAt[k] = now; try{ if(SoundKit[k]) SoundKit[k](); }catch(e){} }
+// the card's own number follows at once (it kept the old Health until the round's last redraw): d = -damage or +heal, on the replay's copy while a round plays
+function zoneHp(uid, d){ const m = matchState, c = m && m.replayRows && m.replayCards && m.replayCards[uid]; if(c) c.hp = Math.max(0, d > 0 ? Math.min(Math.max(c.maxHp || 0, c.hp), c.hp + d) : c.hp + d); try{ updateCardHpDisplay(uid); }catch(e){} }
 const ZONE_FX = {
-  lay: (el, ev)=>{ zoneFilm(el, ev.kind, 'lay'); zoneSnd(ev.kind); },
-  act: (el, ev)=>{ zoneFilm(el, ev.kind, 'act'); floatText(el, `${EQ_FLOOR_ICON[ev.kind]}${ev.heal ? ' +' + ev.heal : ev.curse ? ' ' + ev.total : ''}`, ev.heal || ev.off ? 'heal' : 'debuff'); zoneSnd(ev.kind); },
+  lay: (el, ev)=>{ if(!zoneFilm(el, ev.kind, 'lay') && fxAtLeast('low')) floatText(el, EQ_FLOOR_ICON[ev.kind], 'buff'); zoneSnd(ev.kind); },
+  act: (el, ev)=>{ const f = zoneFilm(el, ev.kind, 'act'), n = ev.heal ? '+' + ev.heal : ev.curse ? '' + ev.total : ''; if(n || !f) floatText(el, (f ? '' : EQ_FLOOR_ICON[ev.kind] + ' ') + n, ev.heal || ev.off ? 'heal' : 'debuff'); if(ev.heal) zoneHp(ev.uid, ev.heal); zoneSnd(ev.kind); }, // the film is the sign; the emoji stands in when none is drawn
   end: (el, ev)=>{ zoneFilm(el, ev.kind, 'end'); if(ev.why === 'disarm') floatText(el, SKILL_ICON.defuse, 'buff'); },
   swap: el=> floatText(el, ZONE_LOOK.teleport.icon, 'buff'),
-  burst: (el, ev)=>{ const cu = currentCardByUid(ev.uid); if(vrLook('contact', el, {dmg:ev.dmg, type:'curse', stop:50, kill: !!(cu && !(cu.hp - ev.dmg > 0))}) && vfx7Draws()) cd1Flash(el, 0, 'magic', ev.dmg); dnFloat(el, ev.dmg, {type:'curse', mods:ev.mods}); },
+  burst: (el, ev)=>{ const cu = currentCardByUid(ev.uid); if(vrLook('contact', el, {dmg:ev.dmg, type:'curse', stop:50, kill: !!(cu && !(cu.hp - ev.dmg > 0))}) && vfx7Draws()) cd1Flash(el, 0, 'magic', ev.dmg); dnFloat(el, ev.dmg, {type:'curse', mods:ev.mods}); zoneHp(ev.uid, -(ev.dmg || 0)); },
   pay: (r, ev)=>{ const to = hqTileEl(ev.side), t = to && to.getBoundingClientRect(); zoneCue('zoneBounty'); return !!(r && t && window.FX && FX.V && FX.V.zoneCoins && !document.hidden && fxAtLeast('low') && !reducedMotion() && FX.V.zoneCoins(r, t, {n:ev.amount, level:fxLevel(), speed:vfx7Speed()})); }};
 function zoneFxPay(ev){ const u = ev.uid != null ? ev.uid : ev.fromUid; try{ return ZONE_FX.pay(zoneFellAt(u), ev); }catch(e){ return false; } }
 // Teleport (ZONEFX): both units sink into their doors, the row is drawn again in its new order, both come up at the other end in the same frame. 0.11 s down, 0.24 s up
@@ -60704,7 +60709,7 @@ function eqVfx(ev){
   // TILES1-CORE (2026-12-13): a tile's status or Wait on its unit, a tile laid (its icon pops on the slot), a tile blown away (a gust puff)
   else if(ev.type === 'floorTick' && (ev.action === 'status' || ev.action === 'wait')){ const el = boardCardEl(ev.uid); if(el) floatText(el, `${EQ_FLOOR_ICON[ev.kind] || ''} ${ev.status === 'wet' ? '💧' : ev.status === 'confused' ? '😵‍💫' : '⏳+' + (ev.wait || 1)}`, 'debuff');
     if(el && ev.kind === 'mud' && ev.action === 'wait'){ cd1MudSplat(el); try{ SoundKit.at(el, ()=> SoundKit.mudSplat()); }catch(e){} } } // 2026-12-14 (package CD1): Mud splats as the unit wades in
-  else if(ev.type === 'floorSet' && !(ev.hidden && tiles1Hidden(ev.side === 'B' ? 2 : 1))){ const el = w2CellEl(ev.pid, ev.slot) || boardCardEl((tiles1UnitAt(ev.pid, ev.slot) || {}).uid); if(el && fxAtLeast('low')) floatText(el, EQ_FLOOR_ICON[ev.kind] || '⚠️', 'buff'); zoneFx('lay', ev.kind, el, ev); try{ if(!coachSeen.has('zone-' + ev.kind)) markCoachSeen('zone-' + ev.kind); }catch(e){} } // + the Codex's Zones chapter knows it now (ZONES2)
+  else if(ev.type === 'floorSet' && !(ev.hidden && tiles1Hidden(ev.side === 'B' ? 2 : 1))){ const el = w2CellEl(ev.pid, ev.slot) || boardCardEl((tiles1UnitAt(ev.pid, ev.slot) || {}).uid); if(el && fxAtLeast('low') && !ZONE_LOOK[ev.kind]) floatText(el, EQ_FLOOR_ICON[ev.kind] || '⚠️', 'buff'); zoneFx('lay', ev.kind, el, ev); try{ if(!coachSeen.has('zone-' + ev.kind)) markCoachSeen('zone-' + ev.kind); }catch(e){} } // + the Codex's Zones chapter knows it now (ZONES2)
   else if(ev.type === 'floorEnd' && ZONE_LOOK[ev.kind] && ev.why !== 'wind') zoneFx('end', ev.kind, w2CellEl(ev.pid, ev.slot) || boardCardEl((tiles1UnitAt(ev.pid, ev.slot) || {}).uid), ev);
   else if(ev.type === 'floorEnd' && ev.why === 'wind'){ const el = w2CellEl(ev.pid, ev.slot) || boardCardEl((tiles1UnitAt(ev.pid, ev.slot) || {}).uid); if(el && fxAtLeast('low')) floatText(el, '🌬️', 'buff'); try{ SoundKit.swipeTone(); }catch(e){} }
 }
@@ -60757,7 +60762,7 @@ document.addEventListener('click', e=>{ const t = e.target && e.target.closest &
   @media (min-width: 561px) and (max-height: 800px){ .board-card > .zn-ground{bottom:-17%;} } /* a low window: your Health bar runs close under the row */
   @media (max-width: 560px){ .board-card[data-uid] > .zn-ground + .eq-floor.zn .zn-sign{display:none;} } /* a phone: the ground's edge says good or bad, and the sign keeps off the unit's own badge */
   .board-card .zn-sign{font-style:normal; font-weight:900; font-size:14px; line-height:1; color:#fff; text-shadow:0 0 2px #000, 0 1px 2px #000;}
-  .board-card .zn-ico{font-size:15px; line-height:1; padding:1px 3px; border-radius:6px; background:rgba(20,14,8,.82);} /* the sign reads on any colour */
+  .board-card .zn-ico{font-size:15px; line-height:1; padding:1px 3px; border-radius:6px; background:rgba(20,14,8,.82);} .board-card .zn-ico:has(> .on){padding:0; background:none; display:flex;} /* the sign reads on any colour: it brings its own plate (ZONEFX) */
   .board-card .eq-floor::after{content:''; position:absolute; inset:-9px;} /* a finger's room */
   .board-card .eq-lone{position:absolute; left:50%; bottom:30%; transform:translateX(-50%); font-size:20px; visibility:visible; z-index:2; filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));}
   .board-card .eq-under{position:absolute; left:50%; bottom:-9px; transform:translateX(-50%); font-size:13px; line-height:16px; padding:0 4px; border-radius:8px; background:rgba(45,32,20,.88); border:1px solid rgba(255,214,140,.6); visibility:visible; z-index:4;}
@@ -60766,9 +60771,9 @@ document.addEventListener('click', e=>{ const t = e.target && e.target.closest &
   @media (prefers-reduced-motion: reduce){ .board-card .eq-under.is-equipping{animation:none;} }
   .board-card[data-uid] > .eq-floor{left:-5px; right:auto; top:auto; bottom:-9px; height:auto; padding:2px 5px; z-index:5; border:1px solid rgba(255,255,255,.35); align-items:center;}
   .board-card[data-uid] > .eq-floor.zn{background:var(--zn); border-width:2px; bottom:-19px; padding:1px 3px;} /* under the frame: the Attack stays readable */
-  @media (max-width: 560px){ .board-card[data-uid] > .eq-floor.zn{bottom:-16px; gap:1px;} .board-card[data-uid] > .eq-floor.zn .zn-ico{font-size:12px; padding:0 2px;} .board-card[data-uid] > .eq-floor.zn .zn-sign{font-size:12px;} }
+  @media (max-width: 560px){ .board-card[data-uid] > .eq-floor.zn{bottom:-19px; left:-7px; gap:1px; padding:0 2px;} .board-card[data-uid] > .eq-floor.zn .zn-ico{font-size:12px; padding:0 2px;} .board-card[data-uid] > .eq-floor.zn .zn-sign{font-size:12px;} }
   .board-card[data-uid] > .eq-floor.zn-once{border-color:#fff8e6;} .board-card[data-uid] > .eq-floor.zn-rounds{border-color:rgba(255,255,255,.35);} .board-card[data-uid] > .eq-floor.zn-fight{border-color:#ffe9a8;}
-  .zn-peek{white-space:normal; max-width:min(280px, calc(100vw - 16px)); text-align:center;}
+  .zn-peek .zn-sg{margin-right:6px;} .zn-peek{white-space:normal; max-width:min(280px, calc(100vw - 16px)); text-align:center;}
   .board-card.slot-target:has(> .eq-floor, > .eq-lone){opacity:1;}
   body:not(.bw-holding) .board-card.slot-target:has(> .eq-floor, > .eq-lone){border-color:transparent; background:none;}
   body:not(.bw-holding) .board-card.slot-target:has(> .eq-floor, > .eq-lone) .slot-target-plus{opacity:0;}
