@@ -7,6 +7,12 @@ A script played a new player's whole way on the built page (name, side, both les
 - **Other languages:** guide tips were half English ("Fliegend: Dodges half von all attacks from units without Fliegend"); skill and status tips, the reward window, a title won, the rival's line, defeat quotes and the swap question are whole sentences again. The Wandering Traveller speaks 12 languages.
 - **Refers to:** (a) Clash Royale's and Marvel Snap's first minutes · (b) Hick's law, one thing at a time; visibility of system status (Nielsen).
 - **Code:** `showToast` / `toastTurn` (one queue decides who speaks), `storyGuideArrive`, `passiveTipCandidates`, `queueMultiDeckSwap`. The walk: `docs/design/firsthour2/walk.js`; list, times and pictures: `docs/design/firsthour2-log-2026-12-31.md`. Test: `tests/firsthour2-2026-12-31.js`. Decisions FIRSTHOUR2-1 to -4.
+## 2026-12-31 Package DUNGEONQ1: Play on a shared dungeon searches, then asks about CPU companions (owner C-7)
+- **Player:** Play on a two-player dungeon looks for a partner at once, with a clock and the two seats. After 17 s alone, one question: go with a CPU companion, or keep looking. Signed out, offline or with no server, the question comes straight away. Leave is one tap; a lost connection says so. The result names the party.
+- **Matching:** signed-in searchers meet on an open channel per dungeon, with no new table and no SQL, so two strangers can be matched (friend rooms stay friends-only; DUNGEONQ1-1).
+- Refers to: (a) Deep Rock Galactic / Left 4 Dead style bot seats · (b) visibility of system status (Nielsen).
+- **Code:** arena_app.js, DUNGEONQ1 block. Test: `dungeonq1`. Pictures: `docs/design/materia2/dq-*`.
+
 ## 2026-12-31 Package TESTDEBT12 + FOGEDGE1: what the whole suite found
 - **Players:** the fog over what is ahead on a map ends in banks of cloud, no longer in a straight line across the painting. A language changed in the middle of the game arrives whole (half of a page stood in English for a moment). The sentence that greets a new player on the road says where the maps are today (behind the map's name).
 - **Tests and tools:** eleven checks follow today's code (sounds, poison plate, effects reel, Bloom pip, ribbon, numbers on one card, guards, the perf lab's taps); every size ceiling is down to today's build.

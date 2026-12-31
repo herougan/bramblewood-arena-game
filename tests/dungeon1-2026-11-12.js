@@ -147,7 +147,7 @@ const boardUids = pl=> [...pl.row.left, ...pl.row.center, ...pl.row.right].filte
 
   // ---- 7. the page wiring and the texts
   [/function gdLobbyHTML\(\)\{[\s\S]{0,600}dg = gdType\(id\)/, /class="dg1-banner"/, /class="dg1-track"/, /data-gd-act="switch"/, /<details class="dg1-more">/, /CoopM\.runFactor\(w, n\)/,
-   /if\(a === 'switch'\)\{[\s\S]{0,200}S\.setType\(t\)/, /function groupDungeonCardsHTML\(\)/, /gdCreate\(k === 'solo', b\.dataset\.gdType\)/, /function pl2OpenCoopPop\(id\)/,
+   /if\(a === 'switch'\)\{[\s\S]{0,200}S\.setType\(t\)/, /function groupDungeonCardsHTML\(\)/, /if\(k === 'solo'\) return gdSearch\(b\.dataset\.gdType\);[\s\S]{0,80}gdCreate\(false, b\.dataset\.gdType\)/, /function pl2OpenCoopPop\(id\)/,
    /FEATURE_SPOTS\.push\(\{key:'coop-' \+ d\.id/, /m\.coop && over && !dungeonAdvanced && m\.forcedWinner == null && m\.players\[1\]\.hq\.hp > 0 && m\.players\[2\]\.hq\.hp <= 0 && fightSafe\(\(\)=> dungeon1Advance\(m\)/,
    /await dungeon1PartBanner\(m\.coop\.T\)/, /CoopM\.advancePart\(T\)/, /&& !m\.coop \/\* DUNGEON1: a run's parts go past turn 20/, /const off = m\.coopRoundOffset \| 0/, /CoopM\.runPay\(T\.typeId, T\.partLog \|\| \[\]\)/, /CoopM\.allOverlays\(T\.typeId, sd\)/]
     .forEach(re=> ok(re.test(app), 'page: ' + re.source.slice(0, 70)));
