@@ -1073,7 +1073,7 @@ function gdFindHTML(){
   const can = !F.why || F.why === 'lost';
   const seats = Array.from({length: n}, (_, i)=>{ const x = r && r.seats[i], mine = x ? x.peerId === F.me : !r && i === 0;
     const name = mine ? gdMyName() : x ? (x.name || '?') : F.ask ? TX('ui.coop2-cpu-name') : TX('ui.ar3-seat-empty');
-    return `<div class="gd-seat seat-${i} ${mine ? 'is-me' : x ? 'is-ready' : 'is-empty'}"><span class="gd-seat-where">${escapeHtml(TX('ui.coop2-seat-' + i))}</span><span class="dg1-seat-plus" aria-hidden="true">${mine || x ? '🧑' : F.ask ? '🤖' : '🔍'}</span><b>${escapeHtml(name)}</b></div>`; }).join('');
+    return `<div class="gd-seat seat-${i} ${mine ? 'is-me' : x ? 'is-ready' : 'is-empty'}"><span class="gd-seat-where">${escapeHtml(TX('ui.coop2-seat-' + i))}</span><span class="dg1-seat-plus" aria-hidden="true">${mine || x ? '👤' : F.ask ? '🤖' : '🔍'}</span><b>${escapeHtml(name)}</b></div>`; }).join('');
   const head = F.met && r && r.seats.every(Boolean) ? TX('ui.dq-found') : TX('ui.dq-searching');
   return `<header class="gd-head"><div class="gd-title"><b>👥 ${escapeHtml(gdThemedName(F.typeId))}</b></div><button type="button" class="btn small gd-leave" data-gd-find="leave">${escapeHtml(TX('ui.ar3-leave'))}</button></header>
     <div class="gd-find"><p class="gd-find-state" role="status">${escapeHtml(why || head)}</p>${F.why ? '' : `<p class="gd-find-clock" id="gdFindClock" aria-hidden="true">${gdFindClock()}</p>`}
