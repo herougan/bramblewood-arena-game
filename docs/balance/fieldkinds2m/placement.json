@@ -33,6 +33,7 @@
    ],
    "fights": "all",
    "byFight": {
+    "1-2": [],
     "1-5": []
    },
    "palette": [
@@ -40,12 +41,12 @@
    ],
    "from": {
     "1-1": "v1",
-    "1-2": "v1",
+    "1-2": "none",
     "1-3": "v1",
     "1-4": "v1",
     "1-5": "none"
    },
-   "reason": "meadowDash on 1-1..1-4 (under a point); off the boss 1-5, which it took from 38 to 30 on both seeds (band 30-49)."
+   "reason": "meadowDash on 1-1..1-4 (under a point); off the boss 1-5, which it took from 38 to 30 on both seeds (band 30-49). 2026-12-31 (FOLD11): off 1-2, whose deck, the Map reference and the Fave decks hold no Rabbit since the owner's Map 1 list."
   },
   {
    "map": 2,

@@ -1174,6 +1174,23 @@ function exitConquestImmersive(){
   try{ if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(()=>{}); }catch(e){}
 }
 function dungeonTabLabel(progress){ const u = unlockedDailyDungeons(progress); return (u.length === 1 && fix9DungeonMembers() <= 1) ? u[0].name : TX('ui.ui6-dailies'); }
+function gdFindTransport(typeId){ if(!sbClient || BW.packed || navigator.onLine === false || !isSignedIn()) return null; return CoopM.supabaseTransport(sbClient, 'find-' + typeId, {clean: netClean}); }
+function gdFindPeerId(){ return (sbClient && isSignedIn() && cloudUserId) || gdLocalPeerId(); }
+function gdSearch(typeId){
+  if(!CoopM) return; if(GD.s || GD.find) return gdShow();
+  if(expeditionGuardStart(()=> gdSearch(typeId))) return;
+  GD.typeId = CoopM.DUNGEONS[typeId] ? typeId : 'hollow';
+  if(!gdDeckOk() || !gdEnergyOk()) return;
+  gdDefs();
+  GD.find = {typeId: GD.typeId, t0: Date.now(), me: gdFindPeerId(), net: null, met: null, ask: false, kept: false, why: '', beat: 0, askMs: GD_FIND_ASK_MS, timer: null};
+  if(!gdFindOffWired){ gdFindOffWired = true; window.addEventListener('offline', gdFindLost); }
+  GD.phase = 'search'; gdFindListen(); GD.find.timer = setInterval(gdFindTick, 1000); gdShow();
+}
+function gdFindMeet(code, host){
+  const F = GD.find; F.met = {host, at: Date.now(), both: false, ready: false, goAt: 0};
+  gdBegin('live', code, host, {transport: gdRoomTransport(code), peerId: F.me, maxHumans: gdPlayers(F.typeId), auto: true});
+  gdRender();
+}
 function dungeon1Advance(m){
   const T = m && m.coop && m.coop.T; if(!T || !CoopM.hasNextPart(T)) return null;
   const adv = CoopM.advancePart(T); if(!adv) return null;

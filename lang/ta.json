@@ -7575,5 +7575,17 @@
  "Map reward": "வரைபடப் பரிசு",
  "Not met yet: {where}": "இன்னும் பார்க்கவில்லை: {where}",
  "You own every card here": "இங்குள்ள எல்லா அட்டைகளும் உங்களிடம் உள்ளன",
- "The world opens up: tap the map's name to pick another map, or 🧭 to see them all.": "உலகம் திறக்கிறது: வேறு வரைபடத்தைத் தேர்வுசெய்ய வரைபடத்தின் பெயரைத் தட்டுங்கள், எல்லாவற்றையும் காண 🧭 தட்டுங்கள்."
+ "The world opens up: tap the map's name to pick another map, or 🧭 to see them all.": "உலகம் திறக்கிறது: வேறு வரைபடத்தைத் தேர்வுசெய்ய வரைபடத்தின் பெயரைத் தட்டுங்கள், எல்லாவற்றையும் காண 🧭 தட்டுங்கள்.",
+ "Looking for a partner": "கூட்டாளியைத் தேடுகிறது",
+ "Partner found. Starting…": "கூட்டாளி கிடைத்தார். தொடங்குகிறது…",
+ "Nobody yet. Go with companions from the CPU?": "இன்னும் யாரும் இல்லை. CPU துணைகளுடன் செல்லலாமா?",
+ "Go with companions from the CPU?": "CPU துணைகளுடன் செல்லலாமா?",
+ "Yes, start": "ஆம், தொடங்கு",
+ "Keep looking": "தொடர்ந்து தேடு",
+ "Start with CPU": "CPU-உடன் தொடங்கு",
+ "You are offline.": "நீங்கள் இணைப்பில் இல்லை.",
+ "The connection was lost.": "இணைப்பு துண்டிக்கப்பட்டது.",
+ "Sign in to find players.": "வீரர்களைக் கண்டறிய உள்நுழையவும்.",
+ "No online play here.": "இங்கே இணைய விளையாட்டு இல்லை.",
+ "Party: {names}": "குழு: {names}"
 }

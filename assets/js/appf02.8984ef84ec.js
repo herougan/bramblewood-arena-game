@@ -1047,6 +1047,41 @@ function loadDungeonTickets(){
   if(ch) saveDungeonTickets(s);
   return s;
 }
+function gdFindListen(){
+  const F = GD.find; if(!F) return; if(F.net) try{ F.net.close(); }catch(e){}
+  F.net = gdFindTransport(F.typeId); F.why = '';
+  if(!F.net){ F.ask = true; F.why = navigator.onLine === false ? 'offline' : (!sbClient || BW.packed) ? 'noserver' : 'signedout'; return; }
+  F.net.onMessage(gdFindMsg); gdFindBeat();
+}
+function gdFindTick(){
+  const F = GD.find; if(!F) return; const now = Date.now(), M = F.met, S = GD.s;
+  if(!M){
+    if(now - F.beat >= GD_FIND_BEAT_MS) gdFindBeat();
+    if(!F.ask && !F.kept && now - F.t0 >= F.askMs){ F.ask = true; return gdRender(); }
+  } else if(S){
+    const here = !!(S.room && S.room.seats.filter(x=> x && !x.cpu && x.connected !== false).length > 1);
+    if(here) M.both = true;
+    else if(M.both || now - M.at > GD_FIND_MEET_MS){ gdFindDrop(); return gdRender(); }
+    else if(!M.host) S.rejoinHello();
+    if(here && !M.host && !M.ready){ M.ready = true; S.setReady(true, publicDeck(myDeckCounts), matchLeaderId()); }
+    if(here && M.host && S.canStart()){ M.goAt = M.goAt || now + GD_FIND_GO_MS; if(now >= M.goAt) return gdFindStart(); }
+  }
+  const c = document.getElementById('gdFindClock'); if(c) c.textContent = gdFindClock();
+}
+function gdFindHTML(){
+  const F = GD.find, r = GD.s && GD.s.room, n = gdPlayers(F.typeId), why = F.why === 'offline' ? TX('ui.dq-offline') : F.why === 'lost' ? TX('ui.dq-lost') : F.why === 'signedout' ? TX('ui.dq-signedout') : F.why === 'noserver' ? TX('ui.dq-noserver') : '';
+  const can = !F.why || F.why === 'lost';
+  const seats = Array.from({length: n}, (_, i)=>{ const x = r && r.seats[i], mine = x ? x.peerId === F.me : !r && i === 0;
+    const name = mine ? gdMyName() : x ? (x.name || '?') : F.ask ? TX('ui.coop2-cpu-name') : TX('ui.ar3-seat-empty');
+    return `<div class="gd-seat seat-${i} ${mine ? 'is-me' : x ? 'is-ready' : 'is-empty'}"><span class="gd-seat-where">${escapeHtml(TX('ui.coop2-seat-' + i))}</span><span class="dg1-seat-plus" aria-hidden="true">${mine || x ? '🧑' : F.ask ? '🤖' : '🔍'}</span><b>${escapeHtml(name)}</b></div>`; }).join('');
+  const head = F.met && r && r.seats.every(Boolean) ? TX('ui.dq-found') : TX('ui.dq-searching');
+  return `<header class="gd-head"><div class="gd-title"><b>👥 ${escapeHtml(gdThemedName(F.typeId))}</b></div><button type="button" class="btn small gd-leave" data-gd-find="leave">${escapeHtml(TX('ui.ar3-leave'))}</button></header>
+    <div class="gd-find"><p class="gd-find-state" role="status">${escapeHtml(why || head)}</p>${F.why ? '' : `<p class="gd-find-clock" id="gdFindClock" aria-hidden="true">${gdFindClock()}</p>`}
+      <div class="gd-seats-grid gd-find-seats" style="--dg1-seats:${n}">${seats}</div>
+      ${F.met ? '' : F.ask ? `<div class="gd-find-ask" role="alertdialog" aria-labelledby="gdFindQ"><p id="gdFindQ">${escapeHtml(TX(F.why ? 'ui.dq-ask-offline' : 'ui.dq-ask'))}</p><button type="button" class="btn primary" data-gd-find="cpu">🤖 ${escapeHtml(TX('ui.dq-yes'))}</button>${can ? `<button type="button" class="btn" data-gd-find="keep">${escapeHtml(TX('ui.dq-keep'))}</button>` : ''}</div>`
+        : F.kept ? `<button type="button" class="btn" data-gd-find="cpu">🤖 ${escapeHtml(TX('ui.dq-cpu'))}</button>` : ''}
+    </div>`;
+}
 function fightEnergyCost(mapOrId, node){ if(towerFloorCleared(node) || freeRetry(mapOrId, node)) return 0; return nodeEnergyCost(mapOrId, node) || 1; }
 function loadRaidPartAttempts(){ try{ return JSON.parse(localStorage.getItem(RAID_PART_ATTEMPTS_KEY)||'[]') || []; }catch(e){ return []; } }
 function raidRestartsFor(def, cycle, inst){

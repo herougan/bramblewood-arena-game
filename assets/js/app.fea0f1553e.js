@@ -6513,8 +6513,11 @@ document.addEventListener('click', e=>{
   if(k === 'show') return gdShow();
   if(k === 'private') return gdPrivateOpen(b.dataset.gdType);
   if(k === 'join'){ const card = b.closest('.dg-card'), inp = (card && card.querySelector('.gd-code-in')) || document.getElementById('gdJoinCode'); return gdJoin(String(b.dataset.code || (inp && inp.value) || '').trim().toUpperCase()); }
-  gdCreate(k === 'solo', b.dataset.gdType);
+  if(k === 'solo') return gdSearch(b.dataset.gdType);
+  gdCreate(false, b.dataset.gdType);
 });;
+const GD_FIND_ASK_MS = 17000, GD_FIND_BEAT_MS = 2000, GD_FIND_MEET_MS = 9000, GD_FIND_GO_MS = 2500;;
+let gdFindOffWired = false;;
 const DUNGEON1_BANNER_MS = 2600;;
 const GD_FULL_PAY_PER_DAY = 1, GD_REPEAT_PAY_MULT = 0.2, GD_DUO_PAY_MULT = 1.25, GD_PAY_DAY_KEY = 'bramblewood_gd_pay_day_v1';;
 const FREE_RETRY_KEY = 'bramblewood_free_retry_v1';;

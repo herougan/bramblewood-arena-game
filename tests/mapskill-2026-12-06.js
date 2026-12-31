@@ -53,7 +53,7 @@ async function browser() {
     ok(F.cls && /is-focus-remove/.test(F.cls) && !F.pill, '2. Forestry on Map 0 is To remove, as any skill its sheet lacks (EDITMAP1, 2026-12-31: the owner\'s table gives it to Map 21): ' + JSON.stringify(F));
     ok(D[0].legend.length === 4 && !D[0].legend.some(t => /include|suggest/i.test(t)), '2. SKALIGN1: the legend has 4 entries (new, to add, to remove, carried): ' + D[0].legend);
     const G = D.find(d => d.id === 'mc'), carried = G.keys.filter((k, i) => G.cats[i] === 5);
-    ok(G && G.keys[0] === 'flying' && carried.length > 0, '2. Gannet Cliffs (wind, alpine): Flying is the first tile of the sheet list (NEW!): ' + carried.slice(0, 4));
+    ok(G && G.keys.slice(0, 6).includes('flying') && carried.length > 0 /* 2026-12-31 (FOLD11): the owner's Honey Bee brings Flying on Map 0, so it is no NEW! here */, '2. Gannet Cliffs (wind, alpine): Flying is among the first tiles of the sheet list: ' + carried.slice(0, 4));
     const SL = await pg.evaluate(() => { const e = (SKILL_CLASSES.suggestLord || []).find(x => mainConquestMaps().some(m => mapNumberOf(m.id) === x.map)); if (!e) return null; const m = mainConquestMaps().find(m => mapNumberOf(m.id) === e.map); pk1OpenMapCards(m.id);
       const lis = [...document.querySelectorAll('#ui19McSkills .ui19-sk-list > li')], li = lis.find(x => x.dataset.ui19Skill === e.id), last = lis[lis.length - 1];
       const rk = SKILL_CLASSES.ranked.indexOf(e.id); return { id: e.id, has: !!li, pill: !!(li && li.querySelector('.ui35-pill.is-sug-lord')), yellow: !!(li && /is-(lord|sig)/.test(li.className)), rk }; });
