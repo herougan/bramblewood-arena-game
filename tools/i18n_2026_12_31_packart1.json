@@ -1,0 +1,5 @@
+{"tx": {
+ "ui.pk-inside": {"en": "What can be inside", "fr": "Ce qu’il peut contenir", "de": "Was drin sein kann", "es": "Qué puede haber dentro", "it": "Cosa può esserci dentro", "pt": "O que pode vir dentro", "tl": "Ano ang puwedeng laman", "ta": "உள்ளே என்ன இருக்கலாம்", "id": "Isi yang mungkin", "zh-Hans": "里面可能有什么", "zh-Hant": "裡面可能有什麼", "ja": "中に入っているかも", "ko": "들어 있을 수 있는 것"},
+ "ui.pk-each": {"en": "Chance for each card", "fr": "Chance pour chaque carte", "de": "Chance je Karte", "es": "Probabilidad por carta", "it": "Probabilità per carta", "pt": "Chance por carta", "tl": "Tsansa sa bawat baraha", "ta": "ஒவ்வொரு அட்டைக்கும் வாய்ப்பு", "id": "Peluang tiap kartu", "zh-Hans": "每张卡的概率", "zh-Hant": "每張卡的機率", "ja": "カード1枚ごとの確率", "ko": "카드 한 장당 확률"},
+ "ui.pk-turn": {"en": "Turn it over", "fr": "Retourner", "de": "Umdrehen", "es": "Dar la vuelta", "it": "Gira", "pt": "Virar", "tl": "Baligtarin", "ta": "திருப்பு", "id": "Balikkan", "zh-Hans": "翻过来", "zh-Hant": "翻過來", "ja": "裏返す", "ko": "뒤집기"}
+}}

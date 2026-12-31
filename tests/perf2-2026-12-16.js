@@ -31,13 +31,13 @@ ok(/Promise\.resolve\(openPackAnimation\([\s\S]*?\)\)\.catch\(e=>\{[^}]*packPres
 ok(/function packPressClose\(\)\{[^\n]*hidden = true[^\n]*remove\('po2-open'\)/.test(app), '7. packPressClose hides the overlay and clears po2-open');
 const runAt = bp.indexOf('const run = ()=>{');
 const guard = bp.slice(runAt, bp.indexOf('purchasePackOnce(', runAt));
-ok(/packOnSale\(pack\) \|\| !isSignedIn\(\) \|\| !canAffordPacks\(pack, qty\)/.test(guard) && /wandererState\(\)\.bought/.test(guard) && guard.indexOf('canAffordPacks') < guard.indexOf('myCurrencies'), '8. run() re-checks sale, sign-in, funds and the merchant deal before any money moves');
+ok(/packOnSale\(pack\) \|\| !packsOpen\(\) \|\| !canAffordPacks\(pack, qty\)/.test(guard) && /wandererState\(\)\.bought/.test(guard) && guard.indexOf('canAffordPacks') < guard.indexOf('myCurrencies'), '8. run() re-checks sale, sign-in, funds and the merchant deal before any money moves');
 const pf = fn('packPressFeedback');
-ok(pf.indexOf("add('po2-open')") > 0 && pf.indexOf("add('po2-open')") < pf.indexOf('packCoverArt('), '9. po2-open is set before packCoverArt (defs kept for the opener)');
+ok(pf.indexOf("add('po2-open')") > 0 && !/getCardDefs|packCardPool|packCoverArt/.test(pf), '9. the press sets po2-open and reads no card at all (2026-12-31, PACKART1: painted packs)');
 // a run of the stub: behaviour, with the opener rejecting
 { const vm = require('vm'); const src = bp + '\n' + fn('packPressClose');
   let closed = 0, bought = 0; const base = {document: {hidden: true, getElementById: ()=> ({hidden: true, querySelector: ()=> null, innerHTML: 'x'}), documentElement: {classList: {remove(){ closed++; }}}}, console: {error(){}}, Promise, setTimeout, requestAnimationFrame: f=> f(),
-    shopPacksAll: ()=> [{id: 'p', name: 'P', icon: 'i', cost: {gold: 1}}], packOnSale: ()=> true, isSignedIn: ()=> true, packPoolReady: ()=> true, wandererState: ()=> ({}), mysteryPacksLeft: ()=> 1, MYSTERY_PACK_ID: 'm',
+    shopPacksAll: ()=> [{id: 'p', name: 'P', icon: 'i', cost: {gold: 1}}], packOnSale: ()=> true, packsOpen: ()=> true /* PLATFORM1 (12-31): was isSignedIn */, packPoolReady: ()=> true, wandererState: ()=> ({}), mysteryPacksLeft: ()=> 1, MYSTERY_PACK_ID: 'm',
     packPressFeedback(){}, SoundKit: {coinRegister(){}}, myCurrencies: {gold: 9, gems: 0}, saveCurrencies(){}, saveCardLevels(){}, rollPackCastle: ()=> null, bumpQuestCounter(){}, refreshShopAfford(){}, noteMysteryBought(){}, packSetCost: ()=> ({gold: 0, gems: 0}),
     denyShake(){}, showToast(){}, TX: x=> x, packCardPool: ()=> [], saveWandererState(){}, Math};
   const mk = o=>{ const c = Object.assign({}, base, o); vm.createContext(c); vm.runInContext(src + '\nthis.buyPack = buyPack;', c); return c; };

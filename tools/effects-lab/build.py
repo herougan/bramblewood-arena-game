@@ -843,7 +843,7 @@ import shutil as _sh
 _sh.copy(f'{ROOT}/tools/effects-lab/effects-lab.js', f'{ROOT}/.fxcat/effects-lab.js')
 # 2026-10-15: the catalogue's stages show the game's own art (card art, the castle, the map ground, the pack art), so every
 # asset the fixtures point at is copied from the game's assets/ beside the page (.fxcat/assets/ → the hub root).
-_need = set(re.findall(r'assets/((?:cards|castles|maps|fx|tex|fields)/[\w.-]+?\.(?:png|webp|jpg|jpeg|gif|svg))', fixtures_js)) | {'maps/m1.png'}
+_need = set(re.findall(r'assets/((?:cards|castles|maps|fx|tex|fields|packs)/[\w.-]+?\.(?:png|webp|jpg|jpeg|gif|svg))', fixtures_js)) | {'maps/m1.png'}
 # 2026-10-17: the Environment-card pictures the lab's field-effect entries show (the 10-16/10-17 fields borrow these until theirs exist)
 _need |= {'fields/' + f + '.png' for f in ['rain', 'misty', 'eruption', 'gale', 'frost', 'sandstorm', 'lavatide', 'freezing', 'twilight']}
 # 2026-10-15 (batch E): every map's art (≈350 KB), so the map stage can be dressed as any map (map-theme-<id>) without 404s.
