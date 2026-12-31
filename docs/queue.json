@@ -4270,6 +4270,20 @@
    "updated": "2027-01-01T03:12:31",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "TESTDEBT16",
+   "kind": "package",
+   "branch": "td16-m",
+   "worktree": "/home/claude/wt-td16-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T03:14:29",
+   "updated": "2027-01-01T03:14:29",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
