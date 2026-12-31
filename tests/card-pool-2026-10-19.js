@@ -16,6 +16,7 @@
 // docs/balance/thematic-placed-2026-10-19.json, which keeps each one's pool map and slot). The make-up checks (1, 2, 5) read the
 // whole AN set, placed or not, with its pool map from that record; the out-of-the-game checks (3, 4) read the cards still in the pool.
 'use strict';
+require('../tools/lib/gzfs.js'); require('./lib/built-page.js'); // 2027-01-01 (TESTDEBT18): run by hand it also finds the packed measure files and the scripts index.html names (tests/run.js loads both itself)
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..'); const { redesigned } = require('./lib/redesign.js');
 // 2026-11-24 (TESTFIX10): 13 checks of this 10-19 pool test had drifted red before today's packages (the same 13 fail on the commit before CARDS1): the owner's live

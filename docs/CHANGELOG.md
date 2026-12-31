@@ -1,3 +1,15 @@
+## 2027-01-01 Package TESTDEBT18: what the release candidate's failing tests found
+- **Players, messages:** a setting you change answers at once, also while a guide tip is up and in a fight's first seconds (a map's name held it back for up to 5 s). The road's hint ("Win 0-1 and 0-2 to open your Camp") no longer lies over your first fight; it waits for the road.
+- **Players, chests:** on a 360 px phone six long names were cut off under their card ("Rivergate Quartermaster"): whole now.
+- **Players, materials:** tap a material right after a swipe and its name stays up; the swipe's last scroll shut it as it opened.
+- **Phone app:** a save the system lost twice in one session comes back both times (it came back once only).
+- **Tests that follow the game** (package that changed it): `mapact1` waits for the last app files before it puts its stand-ins in (OPT21), `expasync5` takes the Twin Figurine's copies (EXLOOK2) and waits for the day's line (OPT21), `visui1` meets a card as the game does (FOLD11), `extour1` has the road's hint told before (FIRSTHOUR2), NAMES2-1 sits in the group game. The Effects Lab's speech bubbles have a translator again; the game always had one.
+- **Tests on a slow runner:** `uifix3` waits for the first crown to go, `chest4` counts what the chest asks to ring (two late timers fall inside the sound kit's 45 ms), `platform1` waits for the two pictures just drawn, `dopa2` for a free page, `uiux1e` for the settings panel. No bound changed.
+- **Size:** 236 old review pictures (`docs/screens`, `docs/release`, `docs/design`, `docs/ui-review` and others, each over 50 KB) stored at WebP quality 72: 18.5 MB less, same names and sizes, none dropped.
+- **Budgets:** the village's file 27.6 -> 40.4 kB (VILLAGE2's moments, every function in use), the engine 140.8 -> 149.6 kB (ZONES1 / 2, Injury). Lag scan: the new findings read one by one, no leak (one click listener for the page's life; the search's timer ends in `gdFindStop`), baseline renewed.
+- `card-pool` and `eng34` also run by hand; `tests/run.js` always unpacked those files for them, so GitHub had nothing to say.
+- **Code:** `toastTurn`, `showToast` (`reply`), `matPop` in `arena_app.js`; one line each in `bramblewood-fx-v.js` and `tools/build/release-head.js`. New checks: `tests/firsthour2-2026-12-31.js`.
+
 ## 2027-01-01 Package ZONES2, parts 1-3: the zones in the player's hands
 - **Names, one word each** (suggestions): Wellspring, Bathe, Palisade, Whetstone, Undermine, Weary, Caltrops, Slime, Webbing, Dusting, Putrid, Taint, Firebrand, Mudsling, Spores, Drench, Wanted, Haze, Clearing, Gloom, Splash, Burrow, Dynamo, Jinx; and Disarm. Each with a line and an icon, 12 languages.
 - **On the board:** a zone shows its icon, a + or − for whoever stands there, and its life on the rim: dashed is once, a number is rounds, solid is the whole fight. Hover or tap it and it says what it does and how long. A cursed unit carries its number.
