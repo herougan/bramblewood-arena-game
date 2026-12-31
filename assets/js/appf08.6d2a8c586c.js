@@ -1074,7 +1074,7 @@ function applyNodeEdits(){
   try{ const p1 = nodeEdits.m1 && nodeEdits.m1.patches; if(p1 && (p1.tutorial || p1.tutorial2)){ const t = nodeEdits.mtut = nodeEdits.mtut || {}; t.patches = t.patches || {}; ['tutorial','tutorial2'].forEach(k=>{ if(p1[k] && !t.patches[k]) t.patches[k] = p1[k]; delete p1[k]; }); } }catch(e){}
   CONQUEST_MAPS.forEach((map, mi)=>{
     const bmap = c13IsAdminMap(map) ? C13_ADMIN_BASE.find(x=> x.id === map.id) : CONQUEST_MAPS_BASELINE[mi];
-    const base = bmap ? JSON.parse(JSON.stringify(bmap.nodes)) : [];
+    const base = !bmap ? [] : bmap === CONQUEST_MAPS_BASELINE[mi] ? bmap.nodes : JSON.parse(JSON.stringify(bmap.nodes));
     const ed = nodeEdits[map.id] || {};
     const nodes = base.slice(); JSON.parse(JSON.stringify(ed.added||[])).forEach(a=>{ const b = a && nodes.find(n=> n.key === a.key); if(b) Object.assign(b, a); else nodes.push(a); });
     nodes.forEach(n=>{ const p = (ed.patches||{})[n.key]; if(p) Object.assign(n, stripRuntimeNodeFields(JSON.parse(JSON.stringify(p)))); });

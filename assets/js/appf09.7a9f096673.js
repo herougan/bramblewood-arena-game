@@ -3294,9 +3294,10 @@ function wireSettingsButton(idSuffix){
   }
   const shSel = document.getElementById('shaderSelect'+idSuffix);
   if(shSel){
-    const can = !!(ShaderM && ShaderM.isSupported());
-    shSel.innerHTML = can ? `<option value="on">On</option><option value="off">Off</option>` : `<option value="off">Not supported on this device</option>`;
-    shSel.disabled = !can; shSel.value = shadersEnabled() ? 'on' : 'off';
+    const fill = ()=>{ const can = !!(ShaderM && ShaderM.isSupported());
+      shSel.innerHTML = can ? `<option value="on">On</option><option value="off">Off</option>` : `<option value="off">Not supported on this device</option>`;
+      shSel.disabled = !can; shSel.value = shadersEnabled() ? 'on' : 'off'; };
+    if(typeof requestIdleCallback === 'function') requestIdleCallback(fill, {timeout: 1500}); else fill();
     shSel.addEventListener('change', ()=> setShadersEnabled(shSel.value === 'on'));
   }
   const srSel = document.getElementById('soundReducedSelect'+idSuffix);
