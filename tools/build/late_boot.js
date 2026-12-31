@@ -47,11 +47,13 @@ function __bwLate(urls, fns, objs){
   const fight = ['engine', 'appl00'].filter(p=> urls[p]);
   window.bwLateIn = want=> (want || parts).every(p=> __bwLateIn[p]);
   // all of them, or as far as the named one, in order
-  window.bwLateAll = upto=> parts.slice(0, upto ? parts.indexOf(upto) + 1 : parts.length).reduce((q, p)=> q.then(()=> ahead(p)), Promise.resolve());
+  // OPT17: between two files the page gets its turn (a tap, a frame), unless somebody waits for a fight
+  let hurry = false; const turn = ()=> hurry || new Promise(r=> window.requestIdleCallback ? requestIdleCallback(()=> r(), {timeout: 400}) : setTimeout(r, 30));
+  window.bwLateAll = upto=> parts.slice(0, upto ? parts.indexOf(upto) + 1 : parts.length).reduce((q, p)=> q.then(()=> __bwLateIn[p] || Promise.resolve(turn()).then(()=> ahead(p))), Promise.resolve());
   // A fight a player just asked for waits for the files with the page alive; a call nobody pressed for goes the synchronous way above.
   window.bwLateGate = (fn, refused)=>{ let waiting = false; return function(){
     if(window.bwLateIn(fight) || performance.now() - typed > 8000) return fn.apply(this, arguments);
-    if(waiting) return true; waiting = true;
+    if(waiting) return true; waiting = hurry = true;
     const self = this, args = arguments, go = ()=>{ waiting = false; if(fn.apply(self, args) === false && refused) refused(); };
     try{ showToast(TX('ui.opt5-waking')); }catch(e){}
     window.bwLateAll('appl00').then(go, go); return true; }; };
