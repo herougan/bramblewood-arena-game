@@ -4,7 +4,8 @@
 - **19 new zones,** on no card yet: Healing, Cleansing, Armor, Sharpening, Fragile, Weak, Spikes, Acid Slime, Web, Powder, Putrid Remains, Bounty, Mist, Sun, Shade, Puddle, Teleport, Power, Curse. 24 zone skills lay them and the older tiles; **Disarm N** clears them.
 - **The CPU** steps on good zones, keeps off bad ones, and knows what laying and clearing them is worth.
 - **A fight you come back to keeps its tiles** (they were lost on a reload; a field's channels were dug again in other places).
-- **Unchanged:** every fight without those two cards. The zones' looks, rule texts and Codex page are step 2, prices and carriers step 3.
+- **Numbers:** the two cards' 21 fights at 400 games, old against new, seed 9100: 17 the same, mean -0.1 points, most -1.2 (17-A-3), none changes band. Card matrix: 0 failures, 30 changed results, every one with the Wolverine or the Ember Jackal in it (it sets units on the board without playing them, so they are whole now).
+- **Unchanged:** every fight without those two cards (199 mixed fights event for event; 28 fights of four maps at 6 games). The zones' looks, rule texts and Codex page are step 2, prices and carriers step 3.
 - Refers to: (a) Into the Breach's and Faeria's tiles, Runeterra's landmarks (titles only: `docs/knowledge/zones.md`) · (b) one tile a slot and one number a tile (Hick's law).
 - **Code:** `TILE_KINDS`, `layTile`, `endFloor`, `ZONE_SKILLS`, `teleportTick`, `curseBurst`, `defuseList`, `aiTileWorth` in the engine; families in `canonical/skill-params.json`. Test: `tests/zones1-2027-01-01.js`. Decisions INJURY1-1, ZONES1-1 to -8.
 ## 2026-12-31 Package FIRSTHOUR2: the first fifteen minutes say one thing at a time
