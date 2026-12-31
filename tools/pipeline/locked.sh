@@ -28,7 +28,8 @@ case "$CLASS" in
       if flock $W 9; then exec 8>&-; break; elif flock $W 8; then exec 9>&-; LOCK="$LANE2"; break; fi
       W="-w 3"
     done ;;
-  ui) exec 8>>"$LANE2"; flock 9; flock 8 ;;
+  ui) exec 8>>"$LANE2"; TRY=45 GIVEN=0 # both lanes; three times it gives the first one back when the other is busy for long (2026-12-31: a 13 minute test kept both lanes shut), then it waits holding it
+    until flock 9 && flock -w $TRY 8; do flock -u 9; sleep 4; [ $((++GIVEN)) -ge 3 ] && TRY=86400; done ;;
   *) flock 9 ;;
 esac
 : > "$LOCK"; echo "locked [$CLASS] '$*' pid $$ since $(date +%H:%M:%S) in $ROOT" >> "$LOCK"
