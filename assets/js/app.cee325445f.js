@@ -4152,6 +4152,7 @@ let cloudLookAt = 0, cloudLooking = false;;
 const NAME_MIN_LEN = 3;;
 const NAME_CHOSEN_KEY = 'bramblewood_name_chosen_v1';;
 const CLOUD_ANON_REFUSED_KEY = 'bw_anon_refused_at';;
+const cloudLib = ()=> BW.server && typeof supabase === 'undefined' ? ensureGroup('lib-cloud').catch(()=>{}) : null;;
 const DEVICE_SETTING_KEYS = /^(bw_(music|sfx|voice|master)Volume|bw_soundReduced|bramblewood_fx_level|bramblewood_deck_stackfx)$/;;
 const WALLET_KEY = 'bw_wallet_v1', WALLET_TEXT_KEY = 'bramblewood_arena_currencies';;
 let walletMem = null, walletTab = null, walletSeenAt = 0;;

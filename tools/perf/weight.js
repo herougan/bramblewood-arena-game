@@ -8,7 +8,7 @@ function weigh(root){
   const rd = f=> fs.readFileSync.real ? fs.readFileSync.real.call(fs, path.join(root, f)) : fs.readFileSync(path.join(root, f));
   const br = b=> zlib.brotliCompressSync(b, {params: {[zlib.constants.BROTLI_PARAM_QUALITY]: 5}}).length;
   const page = rd('index.html'), html = page.toString('utf8');
-  const scripts = [...html.matchAll(/<script[^>]*? src="(assets\/[^"]+)"/g)].map(m=> m[1]);
+  const scripts = [...html.matchAll(/(?<!write\(')<script[^>]*? src="(assets\/[^"]+)"/g)] /* not one a line of script writes for a signed-in device (OPT18) */.map(m=> m[1]);
   const sheets = [...html.matchAll(/<link rel="stylesheet"[^>]*? href="(page\d+\.[0-9a-f]+\.css)"/g)].map(m=> m[1]);
   let script = 0; for(const m of html.matchAll(/<script(?![^>]* src=)[^>]*>([\s\S]*?)<\/script>/g)) script += Buffer.byteLength(m[1]);
   let download = br(page); const appf = [];

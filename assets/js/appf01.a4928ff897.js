@@ -383,6 +383,7 @@ async function initCloudSync(){
     const m = both.match(/(?:^|&)error_description=([^&]*)/) || both.match(/(?:^|&)error=([^&]*)/);
     if(m) oauthError = decodeURIComponent(m[1].replace(/\+/g,' '));
   }catch(e){}
+  const lib = cloudLib(); if(lib) await lib;
   try{
     if(!BW.server || typeof supabase === 'undefined' || !supabase.createClient){ setCloudPill(false, 'cloud SDK failed to load'); return; }
     sbClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {global: {fetch: (...a)=> ui17CountingFetch(...a)}});
@@ -469,6 +470,7 @@ function cloudPushRating(){
   return sbClient.from('profiles').update({ rating: myRating }).eq('id', cloudUserId).then(()=>{}, ()=>{});
 }
 async function cloudSignInWithGoogle(){
+  if(!sbClient) await cloudLib();
   if(!sbClient) throw new Error('Cloud sync is not available right now.');
   fix3RememberAuthReturn();
   const { error } = await sbClient.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.href.split('#')[0] } });

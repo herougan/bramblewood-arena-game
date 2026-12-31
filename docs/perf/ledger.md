@@ -30,7 +30,8 @@ Tools: `tools/perf/start_wait.js` (what a player waits, three devices), `tools/p
 | A23 | The painting's depth picture | 17 KB in every first download, read by nobody since 10-12 | gone | OPT14 | gone |
 | A24 | Constants, two modules and GSAP's row animation that only late code names | about 50 KB sent | after the start | OPT17 | first download 1.46 to 1.43 MB |
 | A25 | Emoji sheets of a first visit | 6 sheets, 455 KB, five of them for a few symbols of the faction screen | the first sheet holds them (`tools/emoji/order.py` walks the whole first visit now) | open: run it after VILLAGE2, the Home changes | |
-| A26 | The database library for a guest | 52 KB before the game works | after it, before the first call | open | |
+| A26 | The database library for a guest | 52 KB before the game works | after the first screen; with the page only for a device that holds a sign-in; the sign-in button waits for it | OPT18 | first download 1.43 to 1.38 MB, script read at the start 4.62 to 4.41 MB |
+| A27 | A new player's wait, all of the above together (`start_wait.js`, first visit, the batch before OPT15 against after OPT17) | weak phone: works after 12.6 s, usable 16.4, 2.85 MB; good phone 2.2 and 2.7 s | | OPT5, OPT15, OPT17 | weak phone 6.8 and 6.8 s, 1.19 MB; good phone 1.4 and 3.0 s (live: 22.2 and 7.6 s) |
 | A17 | Shorter names in the scripts (esbuild) | saves 250 KB (9%) | only as a build step on the host: the tests read the scripts as they are written. After a release, if A16 is not enough. Whitespace alone: 118 KB | open | |
 | A18 | Files packed harder than the host does | brotli 11 instead of 5 saves 208 KB (11%) of the scripts | the host sends a `.br` file as it is, but users report scripts packed twice (`br, br`), which Safari cannot read (https://community.vercel.com/t/breaking-change-pre-compressed-assets-re-compressed-at-the-edge/18744): not worth a game that does not start on iPhones | left alone | |
 

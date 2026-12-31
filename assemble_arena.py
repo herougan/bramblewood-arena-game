@@ -855,6 +855,7 @@ if not INLINE:
     import vfxreel as _vr
     _group_urls["vfxreel"] = _js_asset("grp-vfxreel", _minify(_vr.bundle(), "js"))
     for _g, _rep in _sp["report"].items(): print("group %s: %d functions, %d KB moved, entries %s, kept back %s" % (_g, _rep["functions"], _rep["bytes"] // 1024, _rep["entries"], _rep["droppedFromGroup"]))
+    _group_urls["lib-cloud"] = _js_asset("lib-cloud", supabase_src)  # 2026-12-31 (OPT18): "cloud", not the vendor's name: a filter or a test that blocks that word must not lose the library
     _G0, _G1 = "/*BW-GROUP-URLS*/", "/*BW-GROUP-URLS-END*/"
     _app_text = _sp["app"]; _ga = _app_text.index(_G0) + len(_G0); _gb = _app_text.index(_G1, _ga)
     _app_text = _app_text[:_ga] + json.dumps(_group_urls) + _app_text[_gb:]
@@ -887,9 +888,12 @@ if not INLINE:
     _h = out.index('<script id="bwEngineBlock"')
     # 2026-12-31 (OPT1): the styles stay inline. As linked sheets (pieces.styles_out, kept for OPT5's critical sheet) they blocked the first
     # paint while sharing the line with every script: 16.5 s against 2.1 s on the slow phone (tools/perf/start_wait.js).
-    for _ln, _lt in (("lib-gsap", gsap_src), ("", gsap_flip_src), ("lib-cloud", supabase_src)):  # 2026-12-31 (OPT1): not "supabase" in the file name: a filter or a test that blocks that word must not lose the library
+    for _ln, _lt in (("lib-gsap", gsap_src), ("", gsap_flip_src), ("lib-cloud", supabase_src)):
         _whole = "<script>\n%s\n</script>" % _lt
         if out.count(_whole) != 1: raise SystemExit("OPT1: the %s script block is not where it was" % _ln)
+        if _ln == "lib-cloud":  # OPT18: with the page only for a device that holds a sign-in (cloudLib, arena_app.js, brings it for the others)
+            out = out.replace(_whole, "<script>try{ if(Object.keys(localStorage).some(k=> /^sb-.*-auth-token/.test(k))) document.write('%s'); }catch(e){}</script>" % pieces.tag(_group_urls[_ln]).replace("</", "<\\/"))
+            continue
         out = out.replace(_whole, pieces.tag(_js_asset(_ln, _lt)) if _ln else "")
     if out.count("<head>") != 1: raise SystemExit("OPT1: no <head>")
     out = out.replace("<head>", "<head>\n" + pieces.NOTE, 1)

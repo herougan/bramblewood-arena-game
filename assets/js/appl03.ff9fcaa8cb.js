@@ -975,6 +975,7 @@ async function gsiHandleCredential(response, rawNonce){
   } finally { cloudAuthBusyAdd(-1); }
 }
 async function gsiMountButton(host, onDone, onError, onStart){
+  if(host && !sbClient) await cloudLib();
   if(!host || !sbClient) return false;
   let g; try{ g = await gsiLoad(); }catch(e){ return false; }
   try{

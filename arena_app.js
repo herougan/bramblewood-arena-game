@@ -15980,6 +15980,8 @@ const CLOUD_ANON_REFUSED_KEY = 'bw_anon_refused_at';
 // 2026-12-16 (TESTNET1, SECREV2: 5,216 of 7,965 refused anonymous sign-ins a day came from test runs): automated browsers (navigator.webdriver) never call the live project; window.__bwAllowCloud opts in.
 function cloudTestOffline(){ try{ return !!navigator.webdriver && !window.__bwAllowCloud; }catch(e){ return false; } }
 function cloudAnonRefusedRecently(){ try{ const t = +localStorage.getItem(CLOUD_ANON_REFUSED_KEY); return t > 0 && Date.now() - t < 864e5 && Date.now() >= t; }catch(e){ return false; } }
+// 2026-12-31 (package OPT18): the database library (52 KB sent) comes with the page only when this device holds a sign-in; everyone else gets it after the first screen
+const cloudLib = ()=> BW.server && typeof supabase === 'undefined' ? ensureGroup('lib-cloud').catch(()=>{}) : null;
 async function initCloudSync(){
   // Coming back from Google (2026-10-02): Supabase hands the result back in the URL — tokens on
   // success, error/error_description on failure (e.g. the player cancelled on Google's screen).
@@ -15991,6 +15993,7 @@ async function initCloudSync(){
     const m = both.match(/(?:^|&)error_description=([^&]*)/) || both.match(/(?:^|&)error=([^&]*)/);
     if(m) oauthError = decodeURIComponent(m[1].replace(/\+/g,' '));
   }catch(e){}
+  const lib = cloudLib(); if(lib) await lib;
   try{
     if(!BW.server || typeof supabase === 'undefined' || !supabase.createClient){ setCloudPill(false, 'cloud SDK failed to load'); return; }
     sbClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {global: {fetch: (...a)=> ui17CountingFetch(...a)}}); // 2026-11-03 (package UI17): counts request errors for Admin -> Players
@@ -16706,6 +16709,7 @@ async function cloudSignIn(email, password){
 // tokens in the URL fragment. Gated at the call site on isHostedOnline() (see that function's own
 // comment) since this can never complete against a local file:// copy of the build.
 async function cloudSignInWithGoogle(){
+  if(!sbClient) await cloudLib();
   if(!sbClient) throw new Error('Cloud sync is not available right now.');
   fix3RememberAuthReturn(); // 2026-10-25 (package FIX3, G7): back to this screen after Google
   const { error } = await sbClient.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.href.split('#')[0] } });
@@ -16755,6 +16759,7 @@ async function gsiHandleCredential(response, rawNonce){
 }
 // mounts Google's button in `host`; resolves true when drawn, false when the script is unavailable (the caller then shows the redirect button)
 async function gsiMountButton(host, onDone, onError, onStart){
+  if(host && !sbClient) await cloudLib();
   if(!host || !sbClient) return false;
   let g; try{ g = await gsiLoad(); }catch(e){ return false; }
   try{
