@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 2027-01-01 (package EXMODES): whole Wilds runs on the real engine by the model's own bots (skill 0 random, 1 plain, 2 good, 3 strong), every fight as the page plays it
 // (tools/rogue/fight.js), your seat on the road measure's pilot (CPU 2, as a rival's; --ai 1 the weaker one). The same seeds for every skill.
-//   node tools/rogue/wilds.js run --runs N [--skills 1,2,3] [--step K] [--seed S] [--shard i --of n] [--set JSON (a patch on R.WILDS)] [--secs S] --out rows.jsonl
+//   node tools/rogue/wilds.js run --runs N [--skills 1,2,3] [--step K] [--seed S] [--shard i --of n] [--set JSON (a patch on R.WILDS)] [--way JSON (on R.WAY, the strong bot's map)] [--secs S] [--even: each leader as often] --out rows.jsonl
 //   node tools/rogue/wilds.js sum rows.jsonl [--picks]          a run already in --out is skipped, so a long measure goes in short turns under tools/pipeline/locked.sh --class sim
 'use strict';
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..', '..');
@@ -10,8 +10,8 @@ const NAMES = ['random', 'plain', 'good', 'strong'], clone = o=> JSON.parse(JSON
 // Minutes (sim.js): 18 s a round, 6 s an opener or coin, 8 s a pick, 25 s a power, an event or a Peddler, 30 s the start, 4 s a look at the map.
 const SEC = {round: 18, coin: 6, steps: 8, act: 25, camp: 20, event: 20, shop: 30, map: 4, start: 30};
 const deep = (a, b)=>{ Object.keys(b || {}).forEach(k=>{ if(b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && a[k]) deep(a[k], b[k]); else a[k] = clone(b[k]); }); };
-function play(seed, skill, step, ai){
-  const cx = {defs: S.ctx.defs, road: S.ctx.road, lv10: S.ctx.lv10}, run = R.newRun(seed, null, 0, R.LOOP_V, 0, {mode: 'wilds', step}), out = {seed, skill, step, f: [], o: [], stops: []}; let sec = SEC.start, shop = -1;
+function play(seed, skill, step, ai, lead){
+  const cx = {defs: S.ctx.defs, road: S.ctx.road, lv10: S.ctx.lv10}, run = R.newRun(seed, null, 0, R.LOOP_V, 0, {mode: 'wilds', step, unlocked: lead ? {leaders: [lead]} : undefined}), out = {seed, skill, step, f: [], o: [], stops: []}; let sec = SEC.start, shop = -1;
   for(let g = 0; g < 4000 && !run.over; g++){ const p = run.pending;
     if(p.k === 'fight'){ const hp0 = run.hp, w = +R.worth(cx, run).toFixed(2), x = F.fight(cx, run, {aiA: ai}); sec += SEC.coin + x.rounds * SEC.round; out.f.push([run.act, run.row, p.kind, p.foe.wild, x.res === true ? 1 : 0, hp0, x.hp, x.rounds, run.maxHp, w]); if(!R.fightDone(cx, run, x.res, x.hp, 0, x.facts)) throw new Error('fightDone'); continue; }
     const was = run.log.length, q = clone(p), at = run.done; if(!R.botAnswer(cx, run, skill)) throw new Error('stuck at ' + p.k + ' ' + seed); const c = run.log[was];
@@ -32,9 +32,9 @@ function sum(rows, picks){ const L = [];
   return L.join('\n'); }
 const arg = (k, d)=>{ const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 if(require.main === module){
-  if(process.argv[2] === 'run'){ const n = +arg('runs', 20), out = arg('out', null), v = arg('v', 'base'), step = +arg('step', 0), seed = arg('seed', 'w'), ai = +arg('ai', 2), sh = +arg('shard', 0), of = +arg('of', 1), end = Date.now() + 1000 * +arg('secs', 1e6), rows = [], had = new Set(); deep(R.WILDS, JSON.parse(arg('set', '{}')));
+  if(process.argv[2] === 'run'){ const n = +arg('runs', 20), out = arg('out', null), v = arg('v', 'base'), step = +arg('step', 0), seed = arg('seed', 'w'), ai = +arg('ai', 2), sh = +arg('shard', 0), of = +arg('of', 1), end = Date.now() + 1000 * +arg('secs', 1e6), rows = [], had = new Set(); deep(R.WILDS, JSON.parse(arg('set', '{}'))); deep(R.WAY, JSON.parse(arg('way', '{}')));
     if(out && fs.existsSync(out)) fs.readFileSync(out, 'utf8').split('\n').filter(Boolean).map(l=> JSON.parse(l)).forEach(r=> had.add([r.v, r.step, r.skill, r.seed].join('|'))); let left = 0;
-    for(let i = sh; i < n; i += of) for(const k of arg('skills', '1,2,3').split(',').map(Number)){ const sd = seed + i; if(had.has([v, step, k, sd].join('|'))) continue; if(Date.now() > end){ left++; continue; } const r = Object.assign({v}, play(sd, k, step, ai)); if(out) fs.appendFileSync(out, JSON.stringify(r) + '\n'); else rows.push(r); }
+    for(let i = sh; i < n; i += of) for(const k of arg('skills', '1,2,3').split(',').map(Number)){ const sd = seed + i; if(had.has([v, step, k, sd].join('|'))) continue; if(Date.now() > end){ left++; continue; } const r = Object.assign({v}, play(sd, k, step, ai, process.argv.includes('--even') ? Object.keys(R.LEADERS).sort()[i % 6] : null)); if(out) fs.appendFileSync(out, JSON.stringify(r) + '\n'); else rows.push(r); }
     console.log(out ? 'runs left: ' + left : sum(rows, false)); }
   else if(process.argv[2] === 'sum') console.log(sum(process.argv.slice(3).filter(x=> !x.startsWith('--')).flatMap(f=> fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l=> JSON.parse(l))), process.argv.includes('--picks')));
   else console.log('usage: wilds.js run|sum (see the header)'); }
