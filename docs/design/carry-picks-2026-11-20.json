@@ -8,7 +8,7 @@
    "crossed-eyes",
    "honey-bee",
    "earthworm",
-   "house-cat",
+   "cottontail",
    "silver-minnow",
    "cottontail",
    "rabbit-kit",
@@ -302,7 +302,7 @@
    "ant-scout",
    "bee-knight",
    "honey-bee",
-   "house-cat",
+   "cottontail",
    "duck-paddler",
    "robin-redbreast",
    "bee-drone",
@@ -540,8 +540,8 @@
    "why": "Earthworm turns the soil under the hedge"
   },
   {
-   "id": "field-vole",
-   "why": "Field vole runs the hedge bottoms"
+   "id": "cottontail",
+   "why": "Cottontail grazes under the hedge"
   }
  ],
  "mq": [

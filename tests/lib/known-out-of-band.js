@@ -23,4 +23,8 @@ const SKMEASURE2 = ['malachite-golem', 'snow-ermine', 'sperm-whale-elder', 'ice-
 // is now written ambush: 3 and priced as 3 (1.21, was Ambush 1's 0.30): use 0.971 -> 1.006 of N; the nine price moves pushed no card out (refit dry)
 SKMEASURE2.push('subterraneaner');
 KNOWN.push(...SKMEASURE2.filter(id=> !KNOWN.includes(id)));
-module.exports = { KNOWN, SKMEASURE2, isKnown: id => KNOWN.includes(id) };
+// 2026-12-31 (FOLD11, decision FOLD11-1): the owner's own 14 redesigns, saved live 12-27 to 12-31. He set their skills and numbers himself and may sit outside the budget and before a skill's
+// premiere (owner 12-06 11:30: "Skill budget is only a guide, not a real gate"); tools/pipeline/config.json refit.ownerCards holds them too, so no re-fit touches them.
+const FOLD11 = ['house-cat', 'farm-dog', 'duck-paddler', 'chipmunk-forager', 'honey-bee', 'worker-ant', 'field-vole', 'pigeon-peon', 'fiddler-crab-swarm', 'anvil-thrush', 'lucky-hopper', 'springtail-hopper', 'millipede-hauler', 'pill-bug'];
+KNOWN.push(...FOLD11.filter(id=> !KNOWN.includes(id)));
+module.exports = { KNOWN, FOLD11, SKMEASURE2, isKnown: id => KNOWN.includes(id) };

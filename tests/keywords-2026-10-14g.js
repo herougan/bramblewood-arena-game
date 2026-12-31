@@ -40,7 +40,7 @@ function put(e, P, pid, id, slot, ev){ const pl = P[pid]; e.debugSpawnCard(P, so
 { const crabs = Object.values(base).filter(d=> (d.species||[]).includes('Crustacean') || /crab/i.test(d.name||''));
   // 2026-10-17 (user: "for all crabs with fork - change them to crab claws"): reversed: no crab Forks; those that did have Crab Claws.
   ok(!crabs.some(d=> d.effects && d.effects.fork), 'no crab Forks');
-  ['sulfur-vent-crab', 'tidepool-trapper-crab' /* 2026-12-01 (SKILLVAR1): open-ocean-hermit-crab → tidepool-trapper-crab */, 'fiddler-crab-swarm'].forEach(id=> ok(base[id].effects.crabClaws === true && !base[id].effects.fork, `${id}: Crab Claws instead of Fork`)); }
+  ['sulfur-vent-crab', 'tidepool-trapper-crab' /* 2026-12-01 (SKILLVAR1): open-ocean-hermit-crab → tidepool-trapper-crab */ /* 2026-12-31 (FOLD11): the owner took Crab Claws off the Fiddler Crab Swarm */].forEach(id=> ok(base[id].effects.crabClaws === true && !base[id].effects.fork, `${id}: Crab Claws instead of Fork`)); }
 { const src = fs.readFileSync(path.join(__dirname, '..', 'arena_app.js'), 'utf8');
   ok(/\{key:'crabClaws', category:'passive', label:'Crab Claws'/.test(src), 'Crab Claws is back in "+ Add Skill" (2026-10-15, user: "Crab claws can be, attack a random unit L or R")');
   ok(/const gateOk = x => row\.key===x\.key \|\| \(!x\.hidden/.test(src), 'the editor picker leaves hidden skills out');
