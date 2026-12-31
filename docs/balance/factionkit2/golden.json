@@ -1,1 +1,0 @@
-{"about":"card matrix golden after FACTIONKIT2","variants":[{"id":"cm","cmd":["tests/card-matrix.js","--update"],"files":["tests/golden/card-matrix.json.gz"]}]}

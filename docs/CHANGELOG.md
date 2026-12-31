@@ -14,6 +14,7 @@ A script played a new player's whole way on the built page (name, side, both les
 - **PT1-1:** an untouched deck wins 1-3 / 1-4 / 1-5 at 79 / 72 / 31% (Otters) and 74 / 68 / 28% (Hummingbirds), all above half the target.
 - **Measured on the way:** without Flying the Hummingbirds would win 25 points less on Maps 0-4, so Flying keeps its price. The starting decks and the live tutorial row are unchanged.
 - **Also:** Ashen X (39-7) has Shield 39 (was 20, BALROAD18-10). Tool: `tools/factionkit2/kit_2027_01_01.js`. The Hummingbird comparison decks of 12-25 (`gd4-hb`) are older than this week's cards: rebuild before use.
+- **Golden fights:** 171 of 39,920 changed, all with one of four cards whose numbers moved since the last golden (these two, the Springbok's list and the Rinkhals of the batch) or a random deck holding one.
 
 ## 2027-01-01 Package JOURNEY1: two stories told by three cards each (owner C-2)
 - **Player:** Otter Kit, Otter Ferryman, Rivergate Consul, and Greyplume Fledgling, Sunthroat Courier, Sunspire Choirmother show "Their story" on their card page: three portraits and a line each, unmet ones dark. With both stories on one board the Otter says one line, once a fight.
