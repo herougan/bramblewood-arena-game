@@ -3934,6 +3934,20 @@
    "updated": "2026-12-31T13:32:26",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "OPT6B",
+   "kind": "package",
+   "branch": "small2",
+   "worktree": "/home/claude/wt-small2",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T13:38:29",
+   "updated": "2026-12-31T13:38:29",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
