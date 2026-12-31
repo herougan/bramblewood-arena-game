@@ -1051,7 +1051,7 @@ function gdFindListen(){
   const F = GD.find; if(!F) return; if(F.net) try{ F.net.close(); }catch(e){}
   F.net = gdFindTransport(F.typeId); F.why = '';
   if(!F.net){ F.ask = true; F.why = navigator.onLine === false ? 'offline' : (!sbClient || BW.packed) ? 'noserver' : 'signedout'; return; }
-  F.net.onMessage(gdFindMsg); gdFindBeat();
+  F.net.onMessage(gdFindMsg); gdFindWatch(F.net); gdFindBeat();
 }
 function gdFindTick(){
   const F = GD.find; if(!F) return; const now = Date.now(), M = F.met, S = GD.s;

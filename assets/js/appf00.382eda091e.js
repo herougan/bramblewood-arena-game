@@ -1186,9 +1186,10 @@ function gdSearch(typeId){
   if(!gdFindOffWired){ gdFindOffWired = true; window.addEventListener('offline', gdFindLost); }
   GD.phase = 'search'; gdFindListen(); GD.find.timer = setInterval(gdFindTick, 1000); gdShow();
 }
+function gdFindWatch(T){ const F = GD.find; if(T && T.onStatus) T.onStatus(()=>{ if(GD.find === F) gdFindLost(); }); return T; }
 function gdFindMeet(code, host){
   const F = GD.find; F.met = {host, at: Date.now(), both: false, ready: false, goAt: 0};
-  gdBegin('live', code, host, {transport: gdRoomTransport(code), peerId: F.me, maxHumans: gdPlayers(F.typeId), auto: true});
+  gdBegin('live', code, host, {transport: gdFindWatch(gdRoomTransport(code)), peerId: F.me, maxHumans: gdPlayers(F.typeId), auto: true});
   gdRender();
 }
 function dungeon1Advance(m){

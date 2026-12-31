@@ -31984,8 +31984,10 @@ function gdFindListen(){
   const F = GD.find; if(!F) return; if(F.net) try{ F.net.close(); }catch(e){}
   F.net = gdFindTransport(F.typeId); F.why = '';
   if(!F.net){ F.ask = true; F.why = navigator.onLine === false ? 'offline' : (!sbClient || BW.packed) ? 'noserver' : 'signedout'; return; }
-  F.net.onMessage(gdFindMsg); gdFindBeat();
+  F.net.onMessage(gdFindMsg); gdFindWatch(F.net); gdFindBeat();
 }
+// a channel of this search that fails while the browser stays online is a lost connection too
+function gdFindWatch(T){ const F = GD.find; if(T && T.onStatus) T.onStatus(()=>{ if(GD.find === F) gdFindLost(); }); return T; }
 function gdFindBeat(){ const F = GD.find; if(!F || !F.net || F.met) return; F.beat = Date.now(); F.net.send({t: 'look', from: F.me, since: F.t0, typeId: F.typeId, hash: GD.defsHash}); }
 function gdFindMsg(m){
   const F = GD.find; if(!F || !F.net || F.met || !m || !m.from || m.from === F.me || m.typeId !== F.typeId || m.hash !== GD.defsHash) return;
@@ -31995,7 +31997,7 @@ function gdFindMsg(m){
 }
 function gdFindMeet(code, host){
   const F = GD.find; F.met = {host, at: Date.now(), both: false, ready: false, goAt: 0};
-  gdBegin('live', code, host, {transport: gdRoomTransport(code), peerId: F.me, maxHumans: gdPlayers(F.typeId), auto: true});
+  gdBegin('live', code, host, {transport: gdFindWatch(gdRoomTransport(code)), peerId: F.me, maxHumans: gdPlayers(F.typeId), auto: true});
   gdRender();
 }
 // the partner left, or never arrived: back to looking
