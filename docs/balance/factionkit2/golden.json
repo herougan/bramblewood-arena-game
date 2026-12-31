@@ -1,0 +1,1 @@
+{"about":"card matrix golden on the merged engine","variants":[{"id":"cm","cmd":["tests/card-matrix.js","--update"],"files":["tests/golden/card-matrix.json.gz"]}]}
