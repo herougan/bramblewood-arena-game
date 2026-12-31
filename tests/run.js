@@ -246,6 +246,10 @@ const TIMED = t => SOLO.has(t.file) || /perf|lag\d|startcost|stage|opt\d|animspe
 const SELF_LOCK = new Set(['tests/e2e/rpg_flow_2026_12_24.py']);
 const isBrowser = t => { try { return isE2E(t) || /playwright|chromium/.test(fs.readFileSync(path.join(ROOT, t.file), 'utf8')); } catch (e) { return false; } };
 const lockHolder = () => { try { return fs.readFileSync(path.join(CACHE_DIR, '..', 'bramble-pipeline.lock'), 'utf8').trim(); } catch (e) { return '?'; } };
+// 2026-12-31: while a timing job (class ui, of any worktree) holds the browser line, this run's computing tests stand still: with them on the other core a fight's script time read 35 s, alone 17 s
+const COMPUTING = new Set(), LINE = path.join(CACHE_DIR, '..', 'bramble-pipeline.lock');
+const timing = () => { try { return /^locked \[ui\]/.test(fs.readFileSync(LINE, 'utf8')) && require('child_process').spawnSync('flock', ['-n', LINE, 'true']).status === 1; } catch (e) { return false; } };
+if (LOCK_UI) { let still = false; setInterval(() => { const now = COMPUTING.size > 0 && timing(); if (now === still && !now) return; still = now; COMPUTING.forEach(k => k.hold(now)); }, 1500).unref(); }
 function runOne(t) {
   return new Promise(resolve => {
     let t0 = Date.now();
@@ -254,17 +258,19 @@ function runOne(t) {
     // 2026-12-05 (PERF1205d): the built page names its engine / app scripts as external files; this preload makes a test's fs.readFileSync(index.html) see them inline again (tests/lib/built-page.js)
     const env = /^node/.test(t.cmd) ? { ...process.env, NODE_OPTIONS: ((process.env.NODE_OPTIONS || '') + ' --require ' + path.join(ROOT, 'tests', 'lib', 'built-page.js') + ' --require ' + path.join(ROOT, 'tools', 'lib', 'gzfs.js')).trim() } : process.env;
     const p = locked ? spawn('bash', [path.join(ROOT, 'tools/pipeline/locked.sh'), '--class', TIMED(t) ? 'ui' : 'test', t.cmd, ...argv], { cwd: ROOT, env, detached: true })
-      : spawn(t.cmd, argv, { cwd: ROOT, env });
+      : spawn('nice', ['-n', '15', t.cmd, ...argv], { cwd: ROOT, env }); // 2026-12-31: a test that only computes gives way to the browser beside it (a fight measured with five of them running read twice as slow)
     let out = '';
     // 2026-11-12: a hung test stalled the 11-12 suite for its whole 2-hour limit; one test may take 10 min (BW_TEST_TIMEOUT seconds), then it fails
     const cap = Math.max(TEST_TIMEOUT, TEST_CAPS[t.file] || 0), stop = why => { out += `\n(${why})`; try { locked ? process.kill(-p.pid, 'SIGKILL') : p.kill('SIGKILL'); } catch (e) { } };
     let kill = setTimeout(() => stop(locked ? `no lock after ${LOCK_WAIT}s: ${lockHolder()}` : `killed after ${cap}s`), (locked ? LOCK_WAIT : cap) * 1000);
+    const self = { still: 0, hold(on) { if (locked || !!self.still === on) return; try { p.kill(on ? 'SIGSTOP' : 'SIGCONT'); } catch (e) { } if (on) { self.still = Date.now(); clearTimeout(kill); } else { t0 += Date.now() - self.still; self.still = 0; kill = setTimeout(() => stop(`killed after ${cap}s`), Math.max(5000, cap * 1000 - (Date.now() - t0))); } } };
+    if (!locked) COMPUTING.add(self);
     let held = false;
     const seen = d => { if (locked && !held && /locked\.sh: holding the lock/.test(d)) { held = true; clearTimeout(kill); t0 = Date.now(); kill = setTimeout(() => stop(`killed after ${cap}s`), cap * 1000); } };
     p.stdout.on('data', d => { out += d; if (out.length > 400000) out = out.slice(-200000); });
     p.stderr.on('data', d => { seen(String(d)); out += d; if (out.length > 400000) out = out.slice(-200000); });
     p.on('close', code => {
-      clearTimeout(kill);
+      COMPUTING.delete(self); clearTimeout(kill);
       const secs = (Date.now() - t0) / 1000;
       timings[t.name] = secs;
       results.push({ t, code, secs, out });
