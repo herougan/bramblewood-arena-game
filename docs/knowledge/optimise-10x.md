@@ -77,3 +77,9 @@ Owner 12-30 19:06. Read 2026-12-30 (search extracts).
 ## Code read on first touch (2026-12-31, OPT5 B2)
 - A synchronous request with its text put into an inline script keeps a late function's behaviour exactly (order, value, `this`) under a CSP without `unsafe-eval`; it freezes the page while it reads, so it is only the net, and the normal way is to load ahead. Refused by browsers while a page is closing, so nothing may need it there.
 - Measured here: no start path (guest, named, signed in, other language, resume, veteran) reads one (`__bwLateSync`, test `opt5c`).
+
+## A tap that answers, and a redraw that keeps its nodes (searched 2027-01-01, OPT22; titles and links only, pages not read)
+- INP and yielding after the first paint: https://web.dev/articles/optimize-inp · https://groups.google.com/g/web-vitals-feedback/c/09iM2JboIkc
+- Keyed lists without a framework (morphdom, lit's `repeat`): https://npmjs.com/morphdom · https://lit.dev/docs/templates/lists · https://github.com/bigskysoftware/idiomorph/
+- A moved node loses state unless moved with `moveBefore()` (from the titles): https://developer.chrome.com/blog/movebefore-api
+- Our rules (our own judgment, not read from these pages): pressed state and the tapped place first, the work after one frame (`requestAnimationFrame` then `setTimeout 0`); no library; keep a node only when the markup it was built from is equal, never patch inside it; a node that stays in its place is not re-inserted (focus, running animations); anything an effect wrote on a kept node is reset before reuse.

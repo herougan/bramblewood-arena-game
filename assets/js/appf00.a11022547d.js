@@ -347,23 +347,6 @@ function renderCodex(){
   if(cxShowTest) cxShowTest.addEventListener('change', e=>{ codexFilter.showTest = e.target.checked; renderCodexGrid(); });
   renderCodexGrid();
 }
-function vs1Section(d, shelf, progress, reach){
-  const s = cardSourceOf(d), pt = basicPackTierOf(d), pack = pt > 100 ? pt - 100 : pt;
-  if(shelf === 'map'){
-    const rw = rw3IsReward(d) ? rw3MapOf(d.derivedFrom || d.id).split(':')[0] : '', first = pt ? cardFirstMapList(d) : null, loc = s.kind === 'map' ? s.id : rw || (first && first.loc);
-    let m = loc && CONQUEST_MAPS.find(x=> x.id === loc); if(m && m.sub) m = CONQUEST_MAPS.find(x=> x.id === m.parent);
-    const n = m && !m.reserved && !m.endless && isMapUnlocked(m, progress) ? mapNumberOf(m.id) : null;
-    if(n != null){
-      const code = s.kind === 'map' && s.node ? skirmishCode(s.id, s.node) : '';
-      return {key:'vs1-m-' + m.id, order:[-2, n, 0, ''], label:TX('ui.vs1-map-head', {n, name: m.name}), sign:m.icon, no:n, place:true,
-        where: code ? TX('ui.vs1-fight', {n: code.replace(/^\d+-/, '')}) : pack ? TX('ui.vs1-pack-n', {n: pack}) : TX('ui.vs1-reward'), rank: code || '~' + pack};
-    }
-  } else if(pack && packMapRange(pack)[0] >= 0 && packMapRange(pack)[0] <= reach){
-    const name = packTierName(pack);
-    return {key:'vs1-p-' + pack, order:[-2, pack, 0, ''], label: name ? TX('ui.rw5-cx-pack', {n: pack, name}) : TX('ui.vs1-pack-n', {n: pack}), sign:'📦', no:pack, place:true, where:TX('ui.vs1-pack-n', {n: pack}), rank:''};
-  }
-  return codexViewSectionOf(d, 'bands');
-}
 function ui3TintHTML(d){
   const t = ui3TintKeys(d); if(!t.length) return '';
   return `<i class="ui3-tint" aria-hidden="true" data-tint="${t.map(x=> x[0]).join(' ')}" style="${t.map((x, i)=> `--t${i + 1}:${x[1]}`).join(';')}"></i>`;
@@ -963,7 +946,6 @@ function loadErrands(){
   if(e.offerDay !== today){ e.offers = []; e.offerDay = today; }
   return e;
 }
-function errandsOpen(){ return featureUnlocked('questboard') || (typeof adminModeEnabled !== 'undefined' && adminModeEnabled); }
 function nightOnClock(d){ const h = (d || new Date()).getHours(); return h >= 20 || h < 6; }
 function refreshHiddenSkirmishes(){
   const progress = loadConquestProgress(), st = hiddenState(), fresh = [];
@@ -1175,24 +1157,6 @@ function exitConquestImmersive(){
   try{ if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(()=>{}); }catch(e){}
 }
 function dungeonTabLabel(progress){ const u = unlockedDailyDungeons(progress); return (u.length === 1 && fix9DungeonMembers() <= 1) ? u[0].name : TX('ui.ui6-dailies'); }
-function gdFindTransport(typeId){ if(!sbClient || BW.packed || navigator.onLine === false || !isSignedIn()) return null; return CoopM.supabaseTransport(sbClient, 'find-' + typeId, {clean: netClean}); }
-function gdFindPeerId(){ return (sbClient && isSignedIn() && cloudUserId) || gdLocalPeerId(); }
-function gdSearch(typeId){
-  if(!CoopM) return; if(GD.s || GD.find) return gdShow();
-  if(expeditionGuardStart(()=> gdSearch(typeId))) return;
-  GD.typeId = CoopM.DUNGEONS[typeId] ? typeId : 'hollow';
-  if(!gdDeckOk() || !gdEnergyOk()) return;
-  gdDefs();
-  GD.find = {typeId: GD.typeId, t0: Date.now(), me: gdFindPeerId(), net: null, met: null, ask: false, kept: false, why: '', beat: 0, askMs: GD_FIND_ASK_MS, timer: null};
-  if(!gdFindOffWired){ gdFindOffWired = true; window.addEventListener('offline', gdFindLost); }
-  GD.phase = 'search'; gdFindListen(); GD.find.timer = setInterval(gdFindTick, 1000); gdShow();
-}
-function gdFindWatch(T){ const F = GD.find; if(T && T.onStatus) T.onStatus(()=>{ if(GD.find === F) gdFindLost(); }); return T; }
-function gdFindMeet(code, host){
-  const F = GD.find; F.met = {host, at: Date.now(), both: false, ready: false, goAt: 0};
-  gdBegin('live', code, host, {transport: gdFindWatch(gdRoomTransport(code)), peerId: F.me, maxHumans: gdPlayers(F.typeId), auto: true});
-  gdRender();
-}
 function dungeon1Advance(m){
   const T = m && m.coop && m.coop.T; if(!T || !CoopM.hasNextPart(T)) return null;
   const adv = CoopM.advancePart(T); if(!adv) return null;
@@ -1384,7 +1348,6 @@ function factionCopyLevel0(id){
     c.level = 0; c.lv0 = 1; if(cardBaseLevel(d) > 0) c.hatch = 1;
     tutorialHatchlingIfAllZero(id); saveCardCopies(); }catch(e){}
 }
-function isEggChoiceDef(d){ return !!(isBabyLevelDef(d) && d.hatchInto); }
 function fightPayTake(id){ const v = fightPayRead(); if(!v[id]) return false; delete v[id]; fightPayPut(v); return !fightPayRead()[id]; }
 async function fightPayResume(){
   const uid = cloudUserId;
@@ -1409,7 +1372,6 @@ function roadMapOfFight(node){
   if(map.endless && !map.tower && node.floor > 1) no += (node.floor - 1) * ENDLESS_FLOOR_CURVE.floorMaps;
   return no;
 }
-function expeditionLoad(){ let raw = null; try{ raw = localStorage.getItem(BramblewoodRogue.KEY); }catch(e){} return BramblewoodRogue.parseSave(raw); }
 function bossEntrance(node, lair){
   if(!node || !fxAtLeast('low')) return;
   try{ SoundKit.bossRumble && SoundKit.bossRumble(); }catch(e){}
@@ -2003,7 +1965,6 @@ function cos2ShowSoon(tries){
     if(ready) cos2Reveal(cos2Pending.shift()); else cos2ShowSoon(tries + 1); }, tries ? 400 : 900);
 }
 function expCosSync(p){ p = p || expProgPeek(); if(!p) return; const owned = COS.load().owned; BramblewoodExProgress.itemsEarned(p).forEach(id=>{ if(!owned[id]) COS.grant(id, 'expedition'); }); }
-function uxgSeen(k, max){ try{ const o = JSON.parse(localStorage.getItem(UXG_KEY) || '{}'); return (o[k] || 0) >= (max || 1); }catch(e){ return false; } }
 function pl2BrambleMendFx(el){
   const tile = pl2BrambleTile(el); if(!tile || reducedMotion()) return;
   pl2BrambleChips(tile, {n: 5, dir: 'in'});
@@ -2084,7 +2045,6 @@ function av1CineOmenSync(m){
   const key = (m.round || 1) + ':' + name, fresh = m._av1Omen !== key; m._av1Omen = key;
   BramblewoodCinematic.omen(name, host, {held: !fresh, quiet: !fresh, reduced: reducedMotion()});
 }
-function matKey(e){ if(e.key === 'Escape'){ matPopClose(); return; } if((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('mat-tap')){ e.preventDefault(); e.stopPropagation(); matPop(e.target); } }
 function scaleFlagKey(n){ return 'scale:' + n.map + ':' + n.key; }
 function scaleTrailComplete(){ return scalesFound().length >= DRAGON_SCALE_NODES.length; }
 function res3ForgeTabOpen(k, mapOverride){
@@ -2283,15 +2243,6 @@ function purchasePackOnce(pack, prepaid, opts){
 }
 function saveFactionPacks(o){ try{ localStorage.setItem(FACTION_PACKS_KEY, JSON.stringify(o)); }catch(e){} }
 function queuePackReveal(pack, o){ packRevealQueue.push({pack, o}); schedulePackReveals(); }
-function packRevealReady(){
-  const ov = document.getElementById('packOpenOverlay'); if(ov && !ov.hidden) return false;
-  { const ag = document.getElementById('authGateOverlay'); if((ag && !ag.hidden) || document.querySelector('.bw-sheet-ov')) return false; }
-  if(typeof matchState !== 'undefined' && matchState) return false;
-  if(document.querySelector('.winloss-overlay')) return false;
-  if(packHoldForReplay && Date.now() - packHoldForReplay < 6000) return false;
-  try{ if(document.querySelector('.map-veil, .pl1-xp-float') || mapTitleHold() || (pl1XpPending && currentTab === 'play'   && Date.now() - pl1XpPending.at < 15000 && !(typeof matchState !== 'undefined' && matchState))) return false; }catch(e){}
-  return true;
-}
 function factionCardsOfMine(){
   const defs = getCardDefs(), fp = FACTION_PACKS[myFactionPackId()]; if(!fp) return [];
   const want = fp.faction === 'hummingbirds' ? 'tribes' : '';
@@ -2448,14 +2399,16 @@ function aboutYouHTML(){
   return `<div class="ay-row"><span>🎂 Birthday</span><select id="ayBMonth" aria-label="Birthday month"><option value="">Month</option>${MONTHS.map((m, i)=> `<option value="${i+1}" ${bm===i+1?'selected':''}>${m}</option>`).join('')}</select>
       <select id="ayBDay" aria-label="Birthday day"><option value="">Day</option>${Array.from({length:31}, (_, i)=> `<option value="${i+1}" ${bd===i+1?'selected':''}>${i+1}</option>`).join('')}</select></div>`;
 }
-function collSave(s){ collRaw = undefined; try{ localStorage.setItem(COLL_KEY, JSON.stringify(s)); }catch(e){} try{ livePushProgress(true); }catch(e){} }
-function chromaBtnHTML(id){
-  const s = collLoad(), c = collectionStats(); if(!c.ids.includes(id)) return '';
-  const has = s.on.includes(id), off = s.off.includes(id), free = !has && collPicks(s, collLevel(collScore(c.ids, s)));
-  const span = t=> '<span>' + escapeHtml(t) + '</span>';
-  const txt = has ? span(TX(off ? 'ui.col-look-off' : 'ui.col-look-on')) : span(TX('ui.col-look')) + ' · ' + span(free ? TX('ui.col-free', {n: free}) : '✨ ' + chromaPrice(getCardDefs()[id]));
-  return `<button type="button" class="c2-generic coll-look" id="collLookBtn"${has ? ` aria-pressed="${!off}"` : ''}>🌈 ${txt}</button>`;
+function collectionStats(){
+  const defs = getCardDefs();
+  const ids = Object.keys(defs).filter(id=> { const d = defs[id]; return d && !d.token && !d.test && !d.hero && d.cardType !== 'materia' && !isHofVariant(d) && !d.derivedFrom && !(SPELLS_SHELVED && d.cardType === 'spell'); });
+  const owned = ids.filter(id=> (!defs[id].locked && !isCardHiddenForPlayer(defs[id])) || (myCardCopies[id]||[]).length);
+  const levelSum = owned.reduce((t, id)=> t + getCardLevel(id), 0);
+  const SKINS_PER_CARD = 2;
+  const skins = owned.length + owned.filter(id=> (myCardCopies[id]||[]).some(c=> c && c.foil)).length;
+  return {ids: owned, total: ids.length, owned: owned.length, levelSum, levelMax: ids.length*10, skins, skinTotal: ids.length*SKINS_PER_CARD};
 }
+function collSave(s){ collRaw = undefined; try{ localStorage.setItem(COLL_KEY, JSON.stringify(s)); }catch(e){} try{ livePushProgress(true); }catch(e){} }
 function myFactionPackIdSafe(){ try{ const f = loadFactionChoice(); return f === 'hummingbirds' ? 'hummingbird' : 'otter'; }catch(e){ return 'otter'; } }
 function res3SaveLevelTrack(v){ try{ localStorage.setItem(RES3_LEVEL_TRACK_KEY, JSON.stringify(v)); }catch(e){} }
 function res4MonthKey(d){ d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }

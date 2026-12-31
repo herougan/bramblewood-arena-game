@@ -13,6 +13,9 @@ const TAG_SUGGESTIONS = [
   'Insect','Mammal','Bird','Reptile','Amphibian','Fish','Arachnid','Crustacean','Mollusk','Mythical','Undead',
   'Deep Sea','Forest','Mountain','Desert','Arctic','Plains','Swamp','Cave','Sky','Ruins','River',
 ];;
+const ROAD_NEVER = ['ancient', 'divine', 'void', 'daemonic'];;
+const SIDE_RARITY_INTRO = {me:'epic', mx:'heroic'};;
+const ROAD_EPIC_HEROIC_FROM = ROAD_MAIN_FROM.epic;;
 const BAL2_FIRST_RARE_MAP = 5;;
 const SKILL_COUNTERS = {
   changeling: ['keenEye'],
@@ -230,9 +233,6 @@ const LEVEL_STAT_STEPS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];;
 const FORGE_MEAN_GAIN = [[0, 1], [0.025, 2], [0.026, 3], [0.184, 4], [0.184, 5], [0.192, 6], [0.391, 7], [0.392, 8], [0.402, 9], [0.607, 10], [0.71, 11]];;
 const LEGACY_LEVEL_GAIN = [[0, 1], [0.10, 3], [0.20, 6], [0.30, 9], [0.35, 10], [0.45, 11]];;
 const REF_PREPARED_SIGHT = {max: 2, cards: ['star-nosed-mole', 'cave-olm']};;
-const DOPA_BUSY = '.fxv-chest, #packOpenOverlay, #deckSwapOverlay, .rr-stage, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen, #bwLoader, .name-prompt-overlay';;
-const DOPA_SOFT = '.rr-ico, .qf-ribbon';;
-const DOPA_AFTER_LEVEL = '.fxf-lvlh, .pl1-xp-float';;
 const MEDAL_ICONS = ['🥉','🥈','🥇','💠'];;
 const QUEST_SHOWN_RANKS = new Set(['A','S','SS','SSS']);;
 const QUEST_KIT_ITEMS = {daily:{A:1, S:1, SS:2, SSS:3}, weekly:[3, 2, 1]};;
@@ -272,9 +272,8 @@ const SWAP_CLEAR_MARGIN = 0.1;;
 const MULTI_SWAP_FIRST_FLAG = 'swap:multiFirst';;
 const MULTI_SWAP_AGAIN_MS = 800;;
 const RAID_BOSSES = __BW_J.RAID_BOSSES;;
-const RAID_CLAIMS_KEY = 'bramblewood_raid_claims_v1';;
 const raidInstanceAsked = {};;
-const RAID_READ_TRIES = 3;;
+const _raidNowCache = {};;
 const RAID_CLAIM_CUR_WEIGHT = {gold:1, dust:2, metal:3, gems:3, kroon:3};;
 const RAID_CLAIM_CARD_WEIGHT = {starter:2, common:2, uncommon:3, rare:3, veryrare:4, superrare:4, epic:4, heroic:5, legendary:5, mythic:5};;
 const raidAllyCache = {};;
@@ -609,6 +608,7 @@ const DECK_PROMPT_FLOORS = [
   {level:1600, floor:'heroic'},
   {level:2600, floor:null},
 ];;
+const UXG_KEY = 'bramblewood_uxg_seen_v1';;
 const CHEST1_CUR_RARITY = {gold: 'common', dust: 'uncommon', gems: 'rare', blossoms: 'uncommon', metal: 'uncommon', food: 'common'};;
 const SK3_STATUS_FIELD = {silence:'silenced', stymie:'stymied', exhaust:'exhaust', petrify:'petrifyLeft', magnet:'grounded', stench:'stench', smokeScreen:'smoke', vulnerable:'shocked'};;
 const UI32_LOG_FIELD = {tide: 'ui.ui32-log-tide-soak', drain: 'ui.ui32-log-drain'};;
@@ -661,9 +661,6 @@ const FUTURE_MAPS = [
 const POSITION_BEAM_AIM_MS = {centre: 620, side: 520, edge: 760};;
 const STATUS_ORBIT = {stun:'★', stunOnHit:'★', stagger:'✦', tipsy:'🫧', bludgeon:'🔨'};;
 const VIS3_PIP_OFF = new Map();;
-const EQ_KIND_NAME = {ice:()=> TX('ui.eq-kind-ice'), lava:()=> TX('ui.eq-kind-lava'), poison:()=> TX('ui.eq-kind-poison'), gas:()=> TX('ui.eq-kind-gas'), rubble:()=> TX('ui.eq-kind-rubble'),
-  trap:()=> TX('ui.tiles1-kind-trap'), scorch:()=> TX('ui.eq-kind-lava'), deepWater:()=> TX('ui.tiles1-kind-deep-water'), mud:()=> TX('ui.tiles1-kind-mud'), highGround:()=> TX('ui.tiles1-kind-high-ground'),
-  spores:()=> TX('ui.tiles1-kind-spores'), camouflage:()=> TX('ui.tiles1-kind-camouflage'), stage:()=> TX('ui.tiles1-kind-stage')};;
 const VIS3_UNIT_HPBAR = false;;
 const ENG32_TILTS = [-5, -3, 3, 5];;
 const W2_BROKE_NAME = {armor:'Armor', flying:'Flying', swimmer:'Swimmer', burrow:'Burrow', trigger:'a trigger'};;
@@ -726,6 +723,7 @@ const ITEM_SOUND = {draught:'healTone', kindling:'woodKnock', scoutmap:'mapUnrol
 const WILDPATH_KEY = 'bramblewood_wildpaths_v1';;
 const TAVERN_RECRUIT_RARITIES = ['common', 'uncommon', 'rare'];;
 const TAVERN_RECRUIT_COST = {common:{dust:150, gold:150}, uncommon:{dust:300, gold:250}, rare:{dust:600, gold:300, mats:{'iron-shard':1}}};;
+const PACK_COMMON_SHARE = [null, 50, 46, 42, 40, 38, 36, 35, 34, 33, 32, 31, 30];;
 const WORLD1_FROM_MAP = 41;;
 const PACK_SALE_MAP = {bronze:3, silver:7, gold:13, rimefire:21, gloomroot:32};;
 const RES3_COLLECTOR_CARDS = 5;;
@@ -822,6 +820,7 @@ const HOLD_MS = 650;;
 const GUILD_SKILL_PREVIEW_KEY = 'bramblewood_guild_skill_preview_v1';;
 const GUILD_SKILLS_STALE_MS = 5 * 60 * 1000;;
 const collAt = lv=> COLL_FIRST + (lv - 1) * COLL_STEP;;
+const chromaPrice = d=> CHROMA_UNIT * (Math.max(0, CHROMA_RANKS.indexOf(socketRankOf(d))) + 1);;
 const TRAIL_NOTICE_PTS = {D:10, C:10, B:10, A:20, S:40, SS:60, SSS:100};;
 const TRAIL_DAY_TIERS = [{notices:3, pts:20}, {notices:5, pts:10}, {notices:6, pts:10}];;
 const TRAIL_WEEK_TIER_PTS = [100, 60, 40];;
@@ -908,4 +907,5 @@ const rankLast = (kind, s, out)=>{ out.m = rankMonth(); s.last[kind] = out; retu
 const rankLine = (kind, job)=> rankQ[kind] = (rankQ[kind] || Promise.resolve()).then(job, job);;
 const RANK_WHY = {win: 'ui.rank2-win', loss: 'ui.rank2-loss', run: 'ui.rank2-run', climb: 'ui.rank2-climb', high: 'ui.rank2-high', bonus: 'ui.rank2-bonus', guard: 'ui.rank2-guard', cap: 'ui.rank2-cap'};;
 const EXP_KW_N = new Set(['armor', 'thorns', 'poison', 'bleed', 'regen', 'shield']);;
+const EXP_TWIST_ICON = {sunlit: '☀️', moonlit: '🌙', highWater: '🌊', mendingGround: '💚', raptorRoost: '🦅', nettles: '🌿', bounty: '💰', plenty: '🎴', bargains: '🏷️', vanguard: '🃏'};;
 __bwLateIn.applc=1;

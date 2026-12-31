@@ -1,3 +1,18 @@
+## 2027-01-01 Package OPT22: slow buttons show at once that they heard you
+- **Players (touch):** Fight, Edit Deck, Trail, the bottom bar, Main Menu, the Codex's tabs, cards and Reveal stats look pressed right after the tap, then do their work. The work itself takes as long as before.
+- **Measured** (`tools/perf/taps.js`, 4x, medians of 3, busy machine): ledger row C13. Most are still over 200 ms.
+- **Code:** arena_app.js `OPT22_SLOW` (one window listener: paint, then the same click again; mouse, keys and scripts unchanged), `.bw-tapped`. Test: `opt22`. The fight redraw (C5) was not touched.
+
+## 2027-01-01 Package ZONES1 + INJURY1, step 1: the rules of zones on the slots, and Injury as a hit (owner 01-01 03:41)
+- **Injury N** (was Injured): the card takes N damage when you play it, with a number and a log line. Armor and Shields don't stop it; it never kills its own card. A spawned, mustered, revived or summoned unit is whole. Only the Wolverine and the Ember Jackal carry it.
+- **A tile lies once, for N rounds, or the whole fight:** any kind, the card says which.
+- **19 new zones,** on no card yet: Healing, Cleansing, Armor, Sharpening, Fragile, Weak, Spikes, Acid Slime, Web, Powder, Putrid Remains, Bounty, Mist, Sun, Shade, Puddle, Teleport, Power, Curse. 24 zone skills lay them and the older tiles; **Disarm N** clears them.
+- **The CPU** steps on good zones, keeps off bad ones, and knows what laying and clearing them is worth.
+- **A fight you come back to keeps its tiles** (they were lost on a reload; a field's channels were dug again in other places).
+- **Numbers:** the two cards' 21 fights at 400 games, old against new, seed 9100: 17 the same, mean -0.1 points, most -1.2 (17-A-3), none changes band. Card matrix: 0 failures, 30 changed results, every one with the Wolverine or the Ember Jackal in it (it sets units on the board without playing them, so they are whole now).
+- **Unchanged:** every fight without those two cards (199 mixed fights event for event; 28 fights of four maps at 6 games). The zones' looks, rule texts and Codex page are step 2, prices and carriers step 3.
+- Refers to: (a) Into the Breach's and Faeria's tiles, Runeterra's landmarks (titles only: `docs/knowledge/zones.md`) · (b) one tile a slot and one number a tile (Hick's law).
+- **Code:** `TILE_KINDS`, `layTile`, `endFloor`, `ZONE_SKILLS`, `teleportTick`, `curseBurst`, `defuseList`, `aiTileWorth` in the engine; families in `canonical/skill-params.json`. Test: `tests/zones1-2027-01-01.js`. Decisions INJURY1-1, ZONES1-1 to -8.
 ## 2026-12-31 Package FIRSTHOUR2: the first fifteen minutes say one thing at a time
 A script played a new player's whole way on the built page (name, side, both lessons, Map 0, the first pack, the village, a lost fight, the next day; phone and computer, both sides, English and German, reduced motion).
 - **Players, one message at a time:** on every screen size one toast shows, the next when it is gone (it was four at once on a computer; on a phone a new one threw the old one out unread). An error comes at once. Toasts wait for a guide tip, a map's name and a story scene; the road's news waits for the end of a fight (it lay over your first hand); a hint about the road waits until you are on the road.

@@ -206,15 +206,6 @@ function pixelReveal(ms){
 }
 function codexReloadSticky(){ try{ const o = uiSticky('codex'); delete o.showTest; Object.assign(codexFilter, o); codexViewMode = codexViewModeStored(); codexSeparate = codexSeparateStored(); codexFlatById = localStorage.getItem('bramblewood_codex_flat_v1') === '1'; }catch(e){} }
 function skillDefOf(key){ return SKILL_DEFS.find(x=> x.key === key) || PASSIVE_DEFS.find(x=> x.key === key) || null; }
-function vs1PlaceSwitch(){
-  document.querySelectorAll('#view-codex .cx-shelf').forEach(e=> e.remove());
-  const mq = window.matchMedia('(max-width:560px)'), phone = mq.matches, host = phone ? document.querySelector('#codexBody .ib-bar') : document.getElementById('cxTopSlot');
-  if(!mq._vs1 && mq.addEventListener){ mq._vs1 = window._vs1mq = mq; mq.addEventListener('change', ()=>{ if(currentTab === 'codex' && codexSubTab === 'browse') renderCodex(); }); }
-  if(!host || codexViewMode !== 'album' || codexFlatById) return;
-  const on = vs1Shelf();
-  host.insertAdjacentHTML('afterbegin', `<div class="cx-shelf" role="group" aria-label="${escapeAttr(TX('ui.vs1-shelf'))}">${[['', 'ui.vs1-all', 'ui.vs1-all'], ['map', 'ui.vs1-map', 'ui.vs1-s-map'], ['pack', 'ui.vs1-pack', 'ui.vs1-s-pack']].map(([k, full, short])=> `<button type="button" class="btn small ghost${on === k ? ' cx-seg-on' : ''}" data-shelf="${k}" aria-pressed="${on === k}" aria-label="${escapeAttr(TX(full))}">${escapeHtml(TX(phone ? short : full))}</button>`).join('')}</div>`);
-  host.querySelectorAll('[data-shelf]').forEach(b=> b.addEventListener('click', ()=>{ const k = b.dataset.shelf; codexFilter.shelf = k; renderCodexGrid(); const now = document.querySelector('#view-codex [data-shelf="' + k + '"]'); if(now) now.focus(); }));
-}
 function cssLum(c){ const m = String(c || '').match(/rgba?\(([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)(?:[ ,/]+([\d.]+))?/); if(!m) return null;
   if(m[4] != null && +m[4] < .05) return null; const f = v=>{ v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); };
   return .2126 * f(+m[1]) + .7152 * f(+m[2]) + .0722 * f(+m[3]); }
@@ -513,6 +504,7 @@ function stackSync(){ try{
   if(dock){ dock.classList.toggle('is-under', busy); if(!busy && !dock.classList.contains('is-tip')) stackPlace(dock, dock.querySelector('.dlg-lines')); }
   if(ban) ban.classList.toggle('is-under', busy || !!(dock && dock.querySelector('.dlg-line')) || !stackPlace(ban));
 }catch(e){} }
+function s1lBusy(){ try{ return !!(storyWindowUp() || document.querySelector('#toastHost .toast')   || mapTitleHold() || window.__pl2MapReturnBusy || (matchState && !matchState.over) || (window.StoryUI && StoryUI.staging && StoryUI.staging()) || dialoguesPending.size); }catch(e){ return false; } }
 function storyBaronBark(m){
   if(!m || !m.conquestNode || m.conquestNode.mapId !== 'mf' || m.conquestNode.nodeId !== '1-5') return;
   const g = bossGimmickDefOf('thistlePrick'), r = matchFieldRules(m) || {}, E = m.engine, side = r.bossSide === 'A' ? 'A' : 'B';
@@ -716,14 +708,6 @@ function grantSkirmishKitItem(energy, rng){
 }
 function medalTier(counter, value){ const m = STAT_MEDALS.find(x=> x.counter===counter); let t = -1; if(m) m.steps.forEach((s,i)=>{ if(value>=s) t = i; }); return t; }
 function claimableErrandCount(){ try{ return loadErrands().active.filter(x=> errandProgress(x) >= x.goal).length; }catch(_){ return 0; } }
-function noticeDoors(){
-  const out = [], add = (k, art, name, sub, lit, go)=> out.push({k, art, name, sub, lit, go}), on = f=>{ try{ f(); }catch(e){} };
-  on(()=>{ if(res4TrailOpen()) add('trek', '🚐', TX('ui.res4-trail-name'), res4TrailTier(res4TrailState().pts) + '/' + TRAIL_TIERS, res4TrailClaimable() > 0, ()=> switchTab('trail')); });
-  on(()=>{ const keys = dailyDungeonsOpen(); if(keys || dungeonsTabOpen()) add('dungeons', areaSpriteHTML('dungeon', '🗝️'), 'Dungeons', keys ? '🗝️ ' + dungeonTicketsLeft() : '', false, ()=> keys || tabOpen('raid') ? openDungeonsFromKey() : homeGo('play', 'dungeons')); });
-  on(()=>{ const d = tabOpen('raid') && featureUnlocked('raid') && liveRaidDefs()[0]; if(!d) return; const st = currentRaidStateFor(d); add('raid', areaSpriteHTML('raid', '🐲'), raidTabLabel(), st.total ? '❤️ ' + Math.max(0, Math.min(100, Math.round(100 * st.remaining / st.total))) + '%' : '', liveRaidDefs().some(x=> raidClaimsFor(x).length), ()=> homeGo('play', 'raid')); });
-  on(()=>{ const p = homePlaces().find(x=> x.k === 'murgle'); if(p) add('murgle', p.ico, p.label, '', false, p.go); });
-  return out;
-}
 function loadPvpStdDecks(){ try{ return JSON.parse(localStorage.getItem(PVP_STD_DECKS_KEY)||'[]') || []; }catch(e){ return []; } }
 function loadResumeSnapshot(){
   try{ const snap = JSON.parse(localStorage.getItem(RESUME_KEY)||'null'); if(!snap || !snap.players || !RESUMABLE_MODES.has(snap.mode)) return null;
@@ -991,13 +975,6 @@ function unlockedDailyDungeons(progress){
   }catch(e){ return []; }
 }
 function dungeonsAdminView(){ return (typeof adminModeEnabled !== 'undefined' && adminModeEnabled) || (typeof devModeEnabled !== 'undefined' && devModeEnabled); }
-function gdRoomTransport(code){ return CoopM.supabaseTransport(sbClient, 'auto-' + code, {clean: netClean}); }
-function gdFindMsg(m){
-  const F = GD.find; if(!F || !F.net || F.met || !m || !m.from || m.from === F.me || m.typeId !== F.typeId || m.hash !== GD.defsHash) return;
-  if(m.t === 'look' && (F.t0 < m.since || (F.t0 === m.since && F.me < m.from))){ const code = CoopM.newRoomCode(); F.net.send({t: 'come', from: F.me, to: m.from, code, typeId: F.typeId, hash: GD.defsHash}); gdFindMeet(code, true); }
-  else if(m.t === 'come' && m.to === F.me && /^[A-Z0-9]{6}$/.test(m.code)) gdFindMeet(m.code, false);
-}
-function gdFindDrop(){ const F = GD.find, S = GD.s; if(S){ try{ S.leave(); }catch(e){} GD.s = null; } if(!F) return; F.met = null; GD.phase = 'search'; }
 function gdRenderCoopBar(){
   const m = matchState, S = GD.s;
   let bar = document.getElementById('coopBar');
@@ -1011,22 +988,6 @@ function gdRenderCoopBar(){
   const line = m.resolving ? '' : pend && !CoopM.seatDone(T, m.coop.seat) ? TX('ui.coop2-pending') : myDone ? (waitingFor.length ? TX('ui.coop2-waiting', {names: waitingFor.map(gdSeatName).join(', ')}) : '') : TX('ui.coop2-your-turn');
   const part = `<span class="coop-chip dg1-part-chip">${escapeHtml(TX('ui.ar3-floor', {n: T.floorIdx + 1, total: gdPartCount(T.typeId)}))} · ${escapeHtml(TX('ui.u3-turn', {n: Math.max(1, T.round - (T.partStart || 1) + 1) + '/' + CoopM.partTurns(T.typeId, T.floorIdx)}))  } · ${escapeHtml(gdFloorName(T.floorIdx, T.typeId))}</span>`;
   bar.innerHTML = `<span class="coop-chips">${part}${chips}</span>${line ? `<small class="coop-line">${escapeHtml(line)}</small>` : ''}`;
-}
-function startTipTicker(el, tips){
-  if(!el || el.dataset.ticking) return; el.dataset.ticking = '1';
-  const list = tips || GAME_TIPS;
-  const order = tips ? list.slice() : list.slice().sort(()=> Math.random() - .5);
-  let i = 0;
-  const show = ()=>{
-    if(!el.isConnected) return;
-    if(document.hidden || fxaud2InMatch()){ setTimeout(show, 2000); return; }
-    const next = order[i++ % order.length];
-    const out = el.querySelector('.tip-line:not(.tip-out)');
-    if(out){ try{ out.style.translate = getComputedStyle(out).translate; }catch(e){} out.classList.add('tip-out'); setTimeout(()=> out.remove(), 450); }
-    setTimeout(()=>{ if(!el.isConnected) return; const line = document.createElement('span'); line.className = 'tip-line'; line.textContent = next; el.appendChild(line); }, out ? 280 : 0);
-    setTimeout(show, 14000);
-  };
-  show();
 }
 function rarityAtLeastRare(r){
   const d = RARITY_DEFS.find(x=> x.key === r), key = d ? (d.as || d.key) : 'common';
@@ -1471,16 +1432,6 @@ async function checkWorldEvents(){
       setTimeout(()=>{ try{ showToast(txt, 'ok'); }catch(e){} }, delay); delay += 3200; });
     try{ localStorage.setItem(WORLD_EVENTS_SEEN_KEY, String(last)); }catch(e){}
   }catch(e){}
-}
-function currentRaidStateFor(def, now, opts){
-  now = now || Date.now(); opts = opts || {};
-  const cycle = opts.cycle != null ? opts.cycle : RaidM.cycleOf(now), inst = myRaidInstance(def, cycle);
-  const attempts = currentRaidAttempts(def, cycle, inst).concat(opts.extra || []), restarts = raidRestartsFor(def, cycle, inst);
-  const key = [cycle, inst, attempts.length, attempts.reduce((t, a)=> t + (a.contribution | 0), 0), restarts.join(','), Math.floor(now / 30000), JSON.stringify([def.parts, def.standIns, def.respawnHours, def.stages])].join('|');
-  const c = _raidNowCache[def.id]; if(c && c.key === key) return c.st;
-  const st = Object.assign(RaidM.raidNow(def, attempts, now, {cycle, restarts}), {instance: inst});
-  _raidNowCache[def.id] = {key, st};
-  return st;
 }
 function raidPanelHTML(){
   if(!RaidM) return '';
@@ -2507,7 +2458,6 @@ function en2GuardStepIn(ev){
 function loadRecentOpponents(){ try{ return JSON.parse(localStorage.getItem(RECENT_OPP_KEY)||'[]') || []; }catch(e){ return []; } }
 function matTileHTML(d, o){ const admin = typeof adminModeEnabled !== 'undefined' && adminModeEnabled;
   return `<div class="mat-tile" data-defid="${escapeAttr(d.id)}">${matIconHTML(d.id, {size: 'xl', n: o && o.n, tap: !admin})}</div>`; }
-function matPopClose(){ const p = document.getElementById('matPop'); if(p) p.remove(); }
 function scalesFound(){ const f = loadDialogueFlags(); return DRAGON_SCALE_NODES.filter(n=> f[scaleFlagKey(n)]); }
 function scaleNodeAt(mapId, key){ return DRAGON_SCALE_NODES.find(n=> n.map===mapId && n.key===key) || null; }
 function homePlaces(){
@@ -2523,7 +2473,6 @@ function homePlaces(){
   try{ if(rel2MurgleOpen()) add('murgle', '🐸', 'Murgle Mayhem', 0, ()=>{ conquestSelectedMap = 'm8'; conquestSelectedNodeKey = null; playSubTab = 'conquest'; switchTab('play'); }); }catch(e){}
   return out;
 }
-function villageMenuSet(v){ try{ localStorage.setItem(VL_MENU_KEY, v); }catch(e){} if(v === 'village' && nav3Layout() !== 'A') nav3SetLayout('A'); else{ nav3Apply(); if(currentTab === 'home') renderHome(); } }
 function villageAge(){ const m = mainConquestMaps(), i = VL_AGES.slice(1).reverse().findIndex(n=> m[n] && conquestMapCleared(m[n].id)); return i < 0 ? 0 : 4 - i; }
 function villageLamps(){
   clearTimeout(villageLamps.t); if(villageOn() && !lateReady()){ villageLamps.t = setTimeout(villageLamps, 800); return; }
@@ -2578,7 +2527,6 @@ function homeGo(tab, sub){
   switchTab(tab);
 }
 function itemsUsableIn(m){ return !!m && !m.over && ITEM_PVE_MODES.has(m.mode) && !m.testKit && featureUnlockedSafe('fieldkit'); }
-function packCommonShare(no){ if(!(no > 0)) return null; return no < PACK_COMMON_SHARE.length ? PACK_COMMON_SHARE[no] : 30; }
 function saveShopPacksOverride(){ return ensureGroup("admin").then(()=> saveShopPacksOverride.apply(this, arguments)); }
 function currencyPillHTML(kind, extraCls){
   const meta = CURRENCY_META[kind] || {glyph:'', label:kind};
@@ -2652,7 +2600,6 @@ function factionPackPool(fp, which){
   const ofPeople = id=>{ try{ const ps = peopleOfCard(defs[id]); return fp.people === 'folk' ? (ps.size === 0 || ps.has('folk')) : ps.has(fp.people); }catch(e){ return false; } };
   return packCardPool(defs, 'basic', false, true).filter(ofPeople);
 }
-function faction2SideIds(side){ const want = side === 'hummingbirds' ? 'tribes' : side === 'generic' ? 'shared' : '', defs = getCardDefs(); return factionPoolCardIds().filter(id=> ((cardSourceOf(defs[id]).side) || '') === want); }
 function freePacksPayOwed(){ const done = loadConquestProgress().completed || [], f = loadDialogueFlags(), mains = mainConquestMaps();
   const due = [25, 30, 35, 40].filter(n=> mains[n] && !f['boss:pack' + n] && done.includes(conquestNodeId(mains[n].id, mapRewardNodeKey(mains[n]))));
   due.forEach(n=>{ setDialogueFlag('boss:pack' + n, true); holdPackForArmoury({kind:'free', id:MAP_FREE_PACKS[n]}); }); return due.length; }
@@ -2736,21 +2683,6 @@ function wireAboutYou(){
     savePersonal(p); checkBirthdayGift();
   };
   m.addEventListener('change', save); d.addEventListener('change', save);
-}
-function journeyStripHTML(id){
-  const side = [0, 1].find(i=> JOURNEY3.some(p=> p[i] === id)); if(side == null) return '';
-  const defs = getCardDefs(), met = seenCardIds();
-  return `<div class="j3" role="group" aria-label="${escapeAttr(TX('ui.j3-title'))}"><b>${escapeHtml(TX('ui.j3-title'))}</b><ol>${JOURNEY3.map(p=>{ const c = p[side], d = defs[c]; if(!d) return ''; const m = c === id || met.has(c);
-    return `<li class="${m ? '' : 'j3-unmet'}"><button type="button" data-j3="${c}"${c === id ? ' aria-current="true"' : ''}${m && c !== id ? '' : ' disabled'} aria-label="${escapeAttr(m ? d.name : TX('ui.j3-unmet'))}">${cardIcoHTML(m ? d : Object.assign({}, d, {name: ''}), true)}</button><span>${escapeHtml(m ? TX('ui.j3-' + c) : TX('ui.j3-unmet'))}</span></li>`; }).join('')}</ol></div>`;
-}
-function chromaTap(id, btn){
-  const s = collLoad(), c = collectionStats(); if(!c.ids.includes(id)) return false;
-  if(s.on.includes(id)){ const i = s.off.indexOf(id); if(i < 0) s.off.push(id); else s.off.splice(i, 1); collSave(s); return true; }
-  const free = collPicks(s, collLevel(collScore(c.ids, s))) > 0, price = chromaPrice(getCardDefs()[id]);
-  if(!free && (myCurrencies.dust || 0) < price){ showToast(TX('ui.col-short')); return false; }
-  if(btn && !btn.dataset.armed){ btn.dataset.armed = '1'; btn.textContent = TX('ui.col-confirm'); return false; }
-  if(free) s.used++; else { myCurrencies.dust -= price; saveCurrencies(); }
-  s.on.push(id); collSave(s); return true;
 }
 function res3LevelRewardName(k){ if(k === 'card') return TX('ui.res3-lt-card'); if(k === 'faction') return (FACTION_PACKS[myFactionPackIdSafe()] || {}).name || TX('ui.res3-lt-faction');
   if(k === 'leaves') return TX('ui.res4-lt-leaves', {gold: RES4_LEVEL_LEAVES.gold, dust: RES4_LEVEL_LEAVES.dust});
@@ -2972,4 +2904,3 @@ function rankState(kind, s){
   return st;
 }
 function rankAtLeastName(r){ const i = BramblewoodRank.config().ladder.names.findIndex(n=> n.toLowerCase() === String(r || '').toLowerCase()), st = rankState('collection'); return i >= 0 && Math.max(st.best | 0, rankLv(BramblewoodRank.shown(st))) > i; }
-function expChangesIn(){ const t = new Date(), ms = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1) - t; return TX('ui.ex4-changes', {h: Math.floor(ms / 36e5), m: Math.floor(ms % 36e5 / 6e4)}); }

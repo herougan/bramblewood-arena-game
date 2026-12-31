@@ -19,12 +19,17 @@ Open items only: one short line each, with its package id, under the roadmap mil
   - [ ] PLAT-5: Google sign-in in the apps through the phone's own browser (a link back into the app), so a Google player needs no password.
   - [ ] PLAT-6: Poki allows no splash screen; ours asks for a name before the first fight. Look at it when the owner wants to apply there.
   - [ ] PLAT-7: the desktop's Asian letters miss 96 to 342 characters of newer texts (system font instead): `electron/fonts/build_fonts.py`.
-### 12-31 state (20:55, for a restart)
-- In the batch: OPT5 step 2, OPT15, OPT17, OPT18, OPT19, BALROAD18b item 5, PACKART1, VILLAGE2 step 1 (b2bd3bde4), TESTDEBT12 (nine checks). First download 1.39 MB (live 4.8 with pictures).
-- [ ] **FOLD11 (blocks the next release):** the owner's 14 live card edits of 12-27 .. 12-31 and his picks for Maps 0, 1, 2 and 4; in balroad18b (road with his cards: 266 of 281 in band, 278 within 10, none beyond 20). Owner 20:04: "Its ok, your pass is for general design. I will do fine tuning." -> his cards keep his numbers. After the release: `supabase/proposed/20261231_clear_fold11.sql`.
-- Running: VILLAGE2 (wt-cardface1: hand-back of step 1's last commits, then the moments), VISUI1 + TRANSIT1 (wt-opt5), MATERIA2 + DUNGEONQ1 (wt-opt1, brief `briefs/materia2.md`), balroad18b (wt-balroad17: FOLD11 and six data tests, then the lowered Healths, item 6, 39-7, fun decks).
+### 01-01 state (03:30, for a restart)
+- In the batch (batch-1023e, not live; live is a97990ccd of 12-30): FOLD11, MATERIA2, DUNGEONQ1, LEADER2, NAMES2, VILLAGE2 (complete), COLLECT1A, OPT5 .. OPT21, FIRSTHOUR2, JOURNEY1, HPBACK1, TESTDEBT12 .. 16. Road Maps 0-40: 265 of 281 in band, 277 within 10, none beyond 20. First download 1.35 MB of page and scripts (live 4.8 with pictures).
+- Release question asked 12-31 17:10, 20:06, 01-01 02:44 and 03:25; no yes yet ("continue" is not one). After the release: `supabase/proposed/20261231_clear_fold11.sql`.
+- Before the release question is worth a yes: late functions measured on the joined batch (branch rc9, wt-rc), smoke, the whole suite on GitHub on that head. Tests known from run 52976549077 and fixed since: see CHANGELOG TESTDEBT12 .. 17.
+- Running: VFXRUN1 (wt-opt5: five fight moments), EDITOR2 (wt-opt1: the deck editor), OPT22 (wt-opt2: slow buttons and the fight redraw, ledger C13 and C5), balroad18b (wt-balroad17: 39-7, 43-8, then FACTIONKIT2 + PT1-1 / PT1-4, then decks for fun). Briefs in /home/claude/briefs/.
+- **Release: the owner said yes (01-01 03:43): 12:00 SGT or later, after the running packages are finished, merged and tested ("no need to rush").** Scheduled task "Release from 12:00".
+- [ ] Owner 01-01 03:41: Injury back on Maps 0-40 (now: damage to itself when played) and slot zones -> ZONES1 + INJURY1, design docs/design/zones1-2027-01-01.md; step 1 rules (wt-skills3, branch zones1), step 2 looks, sounds, Codex page, step 3 prices and carriers on Maps 0-40.
+- [ ] Owner 01-01 03:43: VFX and SFX wherever missing, activities included -> EXFX1 + FXGAPS1 (wt-cardface1, exfx1). Two Expedition modes, async and true roguelite -> EXMODES (wt-perfpack1, exmodes). Sound and music less "AI" -> SOUND3 (wt-opt6, sound3); a music connector is his to add (ElevenLabs' hosted server, Epidemic Sound).
+- [ ] MAPS50-1..3: his answers on docs/design/maps50-2027-01-01.md.
 - [ ] PLAT-8: a packed game for itch.io holds 989 of 1,000 files: bundle `art/tentative`, `assets/fields` or the battlefields before more art goes in.
-- [ ] Release question asked 12-31 17:10 and 20:06, no yes yet. The whole suite on GitHub (run 52961099482, batch before FOLD11): 26 tests failed, nine fixed (TESTDEBT12), seven with FOLD11; left: `rank2`, `uisweep4`, `perflab1`, `mapact1`, `guardz1`, `lagscan1`, `uiswarm1-editor` (known).
+- Next when a slot is free: MAPS50-DESIGN with LORE0100-F1..F7, SUBDROP1, COLLECT1 B-F, FIRSTHOUR2's leftovers (431 leader lines are English only; tips on "+N Attack"), the art run (journey1's six prompts, map arts; needs the owner's computer).
 ### Owner messages 12-31 00:00-00:03: EDITMAP1 (built 12-31, on batch-1023e): Swarm's types, Swarm (skill), the editor's skill lists by map, "Not suggested"
 ### Owner messages 12-27 to 12-30 (about 45 asks): word for word, with the package plan, in `docs/owner/messages-2026-12-27-to-30.md`
 - [ ] **RELEASE1230 is live (12-30 21:16, a97990ccd; canary 390 and 1366 clean; hub published; River Dolphin's old live row cleared). Road Maps 0-20 after it: 135 of 157 in band, 143 within 10, 3 beyond 20 (17-2 -25, 17-1 -22, 9-7 -21). Deck editor on GitHub's runner: the first pool card starts at 771 of 844 px (704 here): goes with DESIGNS5's proposal for that page. Leftovers: hub4's search file 3 kB over 2.5 MB, story1stage 14.2 of 12.5 ms on GitHub.
@@ -34,11 +39,11 @@ The greater items, in order (owner 12-30 17:40: "Continue the greater action ite
   2. BALROAD17 part 2: done 12-31 (branch balroad17, BALROAD17-5..9): Maps 21-40 read 128 and 129 of 139 in band on two fresh seeds, none beyond 20 (live 76 and 11).
   2b. **OPT10X (owner 12-30 19:06: "Do a burn chart and take your time optimising the game ..."):** 24 jobs, 96 points, `docs/perf/burn.json`; chart `tools/report/burn_png.py`, in every report until done; knowledge optimise-10x.md; the start's cost `tools/perf/start_cost.py`. Order: OPT1 (O1, O3, O5, O7, O23 the script in parts), OPT2 (O10, O11, O13 the server's part, SQL only as proposals), OPT3 (O2, O4 pages when opened), OPT4 (O6, O8, O9), OPT5 (O14-O16), OPT6 (O17-O22 platforms). Owner's calls: the database's region (O12), PERFTEL1-1 (O24).
   3. DESIGNS5: labelled screenshots of every page (numbers to point at), the same pages in other games, the principles used, 20 normal-card designs (12-27 items 1 and 16).
-  4. VILLAGE1 designed (12-30 22:00; clickable: https://claude.ai/artifact/6cR86xwaREThxoPuoAPjoc; docs/design/village1-2026-12-30.md). Next VILLAGE2: build it, after OPT1 is merged (both move arena_app.js). Open: bars wood (pick) or cream; on a phone the places crowd the upper half, spread them down; translations of Notice Board and Library; the perf check.
-  5. VISUI1 + TRANSIT1: the Codex book and centre, then page transitions with sound (items 13, 17).
-  6. PACKART1: the painted packs and their 2D opening (item 25).
-  7. FACTIONKIT2 + PT1-1 / PT1-4: a fair first hour for Hummingbirds and unedited decks.
-  8. MATERIA2, COLLECT1, JOURNEY1, NAMES2, DUNGEONQ1 (items 2, 29, C-2, C-3, C-7).
+  4. (done 01-01: VILLAGE2) VILLAGE1 designed (12-30 22:00; clickable: https://claude.ai/artifact/6cR86xwaREThxoPuoAPjoc; docs/design/village1-2026-12-30.md). Next VILLAGE2: build it, after OPT1 is merged (both move arena_app.js). Open: bars wood (pick) or cream; on a phone the places crowd the upper half, spread them down; translations of Notice Board and Library; the perf check.
+  5. (done 12-31) VISUI1 + TRANSIT1: the Codex book and centre, then page transitions with sound (items 13, 17).
+  6. (done 12-31) PACKART1: the painted packs and their 2D opening (item 25).
+  7. (running) FACTIONKIT2 + PT1-1 / PT1-4: a fair first hour for Hummingbirds and unedited decks.
+  8. (done 01-01; COLLECT1 has parts B-F left) MATERIA2, COLLECT1, JOURNEY1, NAMES2, DUNGEONQ1 (items 2, 29, C-2, C-3, C-7).
   9. MAPS50-DESIGN with LORE0100-F1..F7: Maps 41-60 as one walk.
   10. TESTDEBT6 (A7: no known failing test; 49 on the live version), then SUBDROP1.
 - [ ] Wave 1 (running): NAVMAP2, MAPCARDS3, FIRSTHOUR1, BALROAD17 part 1. Wave 2: BATTLE3, EXBAL2 -> EXLOOK2, SKILLS2, DESIGNS5. Wave 3: TRANSIT1, MATERIA2, ART33, PERFPACK1, NETSTAY1, COLLECT1, JOURNEY1, NAMES2, DUNGEONQ1.

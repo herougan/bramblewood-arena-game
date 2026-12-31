@@ -22,7 +22,7 @@ const V = rd('bramblewood-fx-v.js'), F = rd('bramblewood-fx-f.js'), app = rd('ar
 const blk = app.slice(app.indexOf('// DOPA1:BEGIN'), app.indexOf('// DOPA1:END'));
 ok(blk.length > 1000 && ['function dopaRankNote', 'function dopaAchvCheck', 'function dopaItemGot', 'function dopaQueue', 'function dopaFree'].every(k=> blk.includes(k)), 'the DOPA1 block in arena_app.js');
 ok(!/dopaRankNote/.test(app.split('function saveRatingLocal')[1].split('\n')[0]) && /dopaRankNote\(as\(b\), as\(a\), /.test(fs.readFileSync(path.join(ROOT, 'bramblewood-rank-ui.js'), 'utf8')), 'the moment follows the rank (rankMoment), not the old Elo'); // 2026-12-25 (RANK2)
-ok(/milestoneCheckTimer = setTimeout\(\(\)=>\{ try\{ checkXpMilestones\(\); \}catch\(e\)\{\} try\{ dopaAchvCheck\(\); \}catch\(e\)\{\}/.test(app), 'the milestone check also looks for new achievements');
+ok(/milestoneCheckTimer = setTimeout\(\(\)=>\{ try\{ checkXpMilestones\(\); \}catch\(e\)\{\} (whenLate\(\(\)=>\{ )?try\{ dopaAchvCheck\(\); \}catch\(e\)\{\}/.test(app), 'the milestone check also looks for new achievements');
 ok(/if\(got\.length\) dopaItemGot\(got, 1200\);/.test(app) && !/if\(got\.length\) setTimeout\(\(\)=>\{ try\{ showToast\(TX\('toast\.field-kit'/.test(app), 'grantKitItems: the moment (dopaItemGot), not the toast');
 ok(/add\(c=> c\.querySelector\('\.rw-kit:not\(\.rw-token\)'\), el=>\{ const V = root\.FX && root\.FX\.V; if\(V && V\.itemGet\)/.test(F) && /M\.achvUnlocked\(el\); later\(\(\)=> env\.sound\('achievement'\), 650\);/.test(F), 'results: a kit item found springs out of its chip; the achievement medal has its chime');
 const KEYS = {'ui.dopa1-rank-up': 'Rank up!', 'ui.dopa1-new-tier': 'New tier!', 'ui.dopa1-achv': 'Achievement unlocked'};

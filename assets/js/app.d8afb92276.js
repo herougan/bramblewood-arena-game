@@ -1161,6 +1161,7 @@ sk1Patch(PASSIVE_DEFS, 'guardian', {desc:()=> TX('ui.e22-guardian')});;
 PASSIVE_DEFS.push({key:'skitter', category:'passive', label:TX('ui.eng23-skitter-name'), kind:'boolean', desc:()=> TX('ui.eng23-skitter'), codexNote:TX('ui.eng23-skitter-codex')});;
 Object.assign(SKILL_ICON, {skitter:'🐾'});;
 ACTION_DEFS.push({key:'layTile', get label(){ return TX('ui.tiles1-act-lay'); }, fields:['tileKind', 'amount', 'who'], whoOptions:['enemy', 'self'], get desc(){ return TX('ui.tiles1-act-lay-desc'); }});;
+ACTION_DEFS.push({key:'defuse', get label(){ return TX('ui.zones1-disarm'); }, fields:['amount'], get desc(){ return TX('ui.zones1-disarm-desc'); }});;
 ACTION_DEFS.push({key:'grantFastForward', get label(){ return TX('ui.eng23-act-ff'); }, fields:['amount', 'who', 'sub'], subOptions:['adjacent', 'random', 'all'], get desc(){ return TX('ui.eng23-act-ff-desc'); }});;
 sk1Patch(PASSIVE_DEFS, 'pearlBed', {hidden:true, retired:true});;
 const KINGLY_DEFAULT_APP = {tribute: 1, armor: 2};;
@@ -1369,10 +1370,7 @@ const RARITY_MAX_COPIES = {
 const ROAD_RARITY_STEPS = ['common', 'uncommon', 'rare', 'veryrare', 'superrare', 'epic', 'heroic', 'unique', 'legendary', 'mythic', 'ancient', 'divine', 'void', 'daemonic'];;
 const ROAD_RARITY_ALIAS = {starter:'common', quest:'uncommon', questunique:'unique', special:'rare', eventrare:'rare', devlegendary:'legendary', eventlegendary:'legendary', devancient:'ancient'};;
 const RARITY_INTRO = {common:0, uncommon:1, rare:5, veryrare:10, superrare:20, epic:21, heroic:21, unique:30, legendary:40, mythic:60};;
-const ROAD_NEVER = ['ancient', 'divine', 'void', 'daemonic'];;
-const SIDE_RARITY_INTRO = {me:'epic', mx:'heroic'};;
 const ROAD_MAIN_FROM = {epic:22, heroic:25};;
-const ROAD_EPIC_HEROIC_FROM = ROAD_MAIN_FROM.epic;;
 const SPLASH_EFFECT_DEFS = [
   {key:'none', label:'None'},
   {key:'foil', label:'✨ Foil', gradient:['#f72585','#4cc9f0']},
@@ -5512,6 +5510,9 @@ let pl1XpPending = (()=>{ try{ const v = JSON.parse(localStorage.getItem(PL2_XP_
 const PL2_MOMENTS_KEY = 'bramblewood_pl2_map_moments_v1';;
 setTimeout(()=>{ try{ if(pl1XpPending) pl1XpOnMapSoon(); }catch(e){} }, 2500);;
 var milestoneCheckTimer = null;;
+const DOPA_BUSY = '.fxv-chest, #packOpenOverlay, #deckSwapOverlay, .rr-stage, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen, #bwLoader, .name-prompt-overlay';;
+const DOPA_SOFT = '.rr-ico, .qf-ribbon';;
+const DOPA_AFTER_LEVEL = '.fxf-lvlh, .pl1-xp-float';;
 const DOPA_AGAIN = new Set(['rank', 'achv', 'level']);;
 let dopaQ = [], dopaQT = null, dopaTap = null, dopaResultsAt = 0, dopaItems = null, dopaCurJob = null;;
 if(typeof document !== 'undefined') document.addEventListener('pointerdown', e=>{ dopaTap = {x: e.clientX, y: e.clientY, t: performance.now()}; }, {capture: true, passive: true});;
@@ -6582,6 +6583,7 @@ const ONLINE_RAID_VISIBLE = false;;
 const RAID_DEFS_BASE = __BW_J.RAID_DEFS_BASE;;
 const RAID_DEFS_KEY = 'bramblewood_raid_defs_v1';;
 const RAID_PART_ATTEMPTS_KEY = 'bramblewood_raid_part_attempts_v1';;
+const RAID_CLAIMS_KEY = 'bramblewood_raid_claims_v1';;
 const RaidM = (typeof BramblewoodRaid!=='undefined') ? BramblewoodRaid : null;;
 let raidDefEdits = {};;
 try{ raidDefEdits = JSON.parse(localStorage.getItem(RAID_DEFS_KEY)||'{}') || {}; }catch(e){ raidDefEdits = {}; };
@@ -6604,7 +6606,7 @@ const RAID_STRUCK_KEY = 'bw_raid_struck_v1';;
 setTimeout(()=>{ net1WorldCheck(); bwLoop(net1WorldCheck, NET1_WORLD_MS); }, 20000);;
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && net1WorldCheckAt && Date.now() - net1WorldCheckAt >= NET1_WORLD_MS) net1WorldCheck(); });;
 window.addEventListener('focus', ()=>{ if(!document.hidden && net1WorldCheckAt && Date.now() - net1WorldCheckAt >= NET1_WORLD_MS) net1WorldCheck(); });;
-const _raidNowCache = {};;
+const RAID_READ_TRIES = 3;;
 if(typeof document !== 'undefined') document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('[data-rw3-card]'); if(!b || b.closest('.fxf-rcs')) return; openRaidRewardCard(b.getAttribute('data-rw3-card')); });;
 const TrenchM = (typeof BramblewoodTrench!=='undefined') ? BramblewoodTrench : null;;
 const RAID_BOSS_ATK = 0.6, RAID_BOSS_HP = 0.7;;
@@ -7463,7 +7465,6 @@ let p3FarewellAt = 0;;
 const ANIM2_K = {gap: 0.6, swing: 0.6, cue: 0.4, windup: 0.5, strike: 0.7};;
 let ANIM2_NOW = false;;
 let VIS4_AVA = null;;
-const UXG_KEY = 'bramblewood_uxg_seen_v1';;
 document.addEventListener('keydown', e=>{
   const t = e.target; if(!t || !t.matches || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
   if(e.key === 'Enter' || e.key === ' '){ if(t.matches('.energy-pill:not(.raid-points-pill), .wls-compact > span, .board-card.slot-target, #leaderWidget.summonable'  )){ e.preventDefault(); t.click(); } return; }
@@ -7583,9 +7584,14 @@ html[data-fx="none"] .vis3-trap-ring.vis3-trap-ring i{animation:none; opacity:.2
 .card-tile.holo-nacre{box-shadow:inset 0 0 0 2px rgba(238,200,140,.7), 0 0 10px rgba(255,214,200,.35);}
 `; (document.head || document.documentElement).appendChild(st); }catch(e){} })();;
 const EQ_FLOOR_ICON = {ice:'🧊', lava:'🔥', poison:'🫧', gas:'☁️', rubble:'🪨', trap:'🪤', scorch:'🔥', deepWater:'🌊', mud:'🟤', highGround:'⛰️', spores:'🍄', camouflage:'🌿', stage:'🎭'};;
+const EQ_KIND_NAME = {ice:()=> TX('ui.eq-kind-ice'), lava:()=> TX('ui.eq-kind-lava'), poison:()=> TX('ui.eq-kind-poison'), gas:()=> TX('ui.eq-kind-gas'), rubble:()=> TX('ui.eq-kind-rubble'),
+  trap:()=> TX('ui.tiles1-kind-trap'), scorch:()=> TX('ui.eq-kind-lava'), deepWater:()=> TX('ui.tiles1-kind-deep-water'), mud:()=> TX('ui.tiles1-kind-mud'), highGround:()=> TX('ui.tiles1-kind-high-ground'),
+  spores:()=> TX('ui.tiles1-kind-spores'), camouflage:()=> TX('ui.tiles1-kind-camouflage'), stage:()=> TX('ui.tiles1-kind-stage')};;
 const EQ_FLOOR_RULE = {ice:f=> TX('ui.eq-floor-ice'), lava:f=> TX('ui.eq-floor-lava', {n:f.n}), poison:f=> TX('ui.eq-floor-poison', {n:f.n}), gas:f=> TX('ui.eq-floor-gas', {n:f.n}), rubble:f=> TX('ui.eq-floor-rubble'),
   trap:f=> TX('ui.eq-floor-trap', {n:f.n}), scorch:f=> TX('ui.eq-floor-scorch', {n:f.n}), deepWater:f=> TX('ui.eq-floor-deep-water', {n:f.n}), mud:f=> TX('ui.eq-floor-mud', {n:f.n}), highGround:f=> TX('ui.eq-floor-high-ground', {n:f.n}),
   spores:f=> TX('ui.eq-floor-spores'), camouflage:f=> TX('ui.eq-floor-camouflage'), stage:f=> TX('ui.eq-floor-stage')};;
+const ZONE_LOOK = {healing:'💚', cleansing:'🧼', armoured:'🛡️', sharpening:'🗡️', fragile:'🪟', weak:'🪶', spikes:'🩸', acidSlime:'🧪', web:'🕸️', powder:'💫', putrid:'🦨', bounty:'🪙', mist:'🌁', sun:'☀️', shade:'🌙', puddle:'💧', teleport:'🌀', power:'⚡', curse:'🔮'};;
+Object.keys(ZONE_LOOK).forEach(k=>{ EQ_FLOOR_ICON[k] = ZONE_LOOK[k]; EQ_KIND_NAME[k] = ()=> TX('ui.zones1-kind-' + (k === 'acidSlime' ? 'slime' : k)); EQ_FLOOR_RULE[k] = f=> EQ_KIND_NAME[k]() + ' ' + f.n; });;
 const EQ_FLOOR_TIP = {};; Object.keys(EQ_FLOOR_RULE).forEach(k=>{ EQ_FLOOR_TIP[k] = f=> EQ_FLOOR_RULE[k](f) + (f.once ? '' : ' · ' + (f.rounds == null ? TX('ui.tiles1-all-fight') : TX('ui.tiles1-left', {r:f.rounds}))); });;
 const EQ_HZ_TEXT = {ice:h=> TX('ui.eq-hz-ice', {r:h.rounds}), lava:h=> TX('ui.eq-hz-lava', {r:h.rounds, n:h.n}), poison:h=> TX('ui.eq-hz-poison', {r:h.rounds, n:h.n}),
   gas:h=> TX('ui.eq-hz-gas', {r:h.rounds, n:h.n}), rubble:h=> TX('ui.eq-hz-rubble', {r:h.rounds})};;
@@ -8072,7 +8078,6 @@ let stompLoadTries = 0;;
 let bwSheetCur = null;;
 const PACK_MATERIA_PCT = {bronze:1.5, mystery:2, silver:3, gold:4.5, rimefire:6, gloomroot:7.5, hamper:10, world1:9  };;
 const PACK_NUMBER_OF = {bronze:1, silver:2, gold:3, rimefire:4, gloomroot:5, world1:6  };;
-const PACK_COMMON_SHARE = [null, 50, 46, 42, 40, 38, 36, 35, 34, 33, 32, 31, 30];;
 const PACK_UPPER_SHARE = {uncommon:60, rare:32, veryrare:5, superrare:2, epic:1, heroic:0.5, unique:0.3, legendary:0.2, mythic:0.1, ancient:0.05};;
 var PACK_DEFAULT_CARDS = 5;;
 const WORLD1_POOL = 97;;
@@ -8334,7 +8339,6 @@ var collRaw, collState;;
 const cardPoints = id=> 10 + Math.max(0, getCardLevel(id) - 1);;
 const collLevel = n=> n < COLL_FIRST ? 0 : 1 + Math.floor((n - COLL_FIRST) / COLL_STEP);;
 const collPicks = (s, lv)=> Math.max(0, Math.max(s.top, lv) - 1 - s.used);;
-const chromaPrice = d=> CHROMA_UNIT * (Math.max(0, CHROMA_RANKS.indexOf(socketRankOf(d))) + 1);;
 const RES3_LEVEL_TRACK = [
   {from:1, give:[['card']]},
   {from:5, give:[['card', 'faction']]},
@@ -8414,6 +8418,16 @@ let placeCoverPending = null;;
     }
   }).observe(document.body, {childList: true});
 })();;
+const OPT22_SLOW = '#nav3Tabs [data-n3], #brandHomeBtn, #nav3Trek, #homeFightBtn, [data-editdeck], [data-codextab], [onclick="toggleCodexStats()"], #codexGrid .card-tile[data-defid]';;
+let opt22Waiting = null;;
+if(typeof window !== 'undefined' && window.addEventListener) window.addEventListener('click', e=>{
+  if(!e.isTrusted || e.pointerType !== 'touch') return;
+  const at = e.target, b = at && at.closest && at.closest(OPT22_SLOW); if(!b) return;
+  e.stopImmediatePropagation(); e.preventDefault(); if(opt22Waiting) return;
+  opt22Waiting = b; b.classList.add('bw-tapped');
+  const go = ()=>{ opt22Waiting = null; b.classList.remove('bw-tapped'); at.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true, composed: true, view: window, detail: 1, clientX: e.clientX, clientY: e.clientY})); };
+  requestAnimationFrame(()=> setTimeout(go, 0));
+}, true);;
 document.getElementById('brandHomeBtn').addEventListener('click', ()=>{ if(currentTab === 'home') return; try{ SoundKit.woodKnock(); }catch(e){} exitConquestImmersive(); switchTab('home'); });;
 document.getElementById('ui14MapNavBtn').addEventListener('click', ui14GoToMap);;
 refreshEnergyHud();; nav3Sync();;
@@ -9485,7 +9499,6 @@ const expNeed = (run, o)=> o.id === 'train' ? Math.min(BramblewoodRogue.EX.TRAIN
 const expAnswer = (run, x, ids)=>{ const n = expNeed(run, x.o); return Object.assign({pick: run.pending.k === 'camp' ? x.key : Number(x.key)}, x.o.id === 'train' || n > 1 ? {cards: ids.slice()} : n ? {card: ids[0]} : {}); };;
 let expTutOpen = null;; const expTutAsked = new Set();;
 let expLeaderSel = 0, expStartSel = [];;
-const EXP_TWIST_ICON = {sunlit: '☀️', moonlit: '🌙', highWater: '🌊', mendingGround: '💚', raptorRoost: '🦅', nettles: '🌿', bounty: '💰', plenty: '🎴', bargains: '🏷️', vanguard: '🃏'};;
 const EXP_TWIST_COLOR = {sunlit: '#d9a22b', moonlit: '#5a6fb0', highWater: '#2f8a9c', mendingGround: '#5f8f4a', raptorRoost: '#8a6a48', nettles: '#4f7a35', bounty: '#b07a20', plenty: '#a0522d', bargains: '#7a5a9a', vanguard: '#a33b2f'};;
 const expS = n=> n === 1 ? '' : 's';;
 const expMissionN = M=> M.n != null ? M.n : M.fight ? (M.fight.max != null ? M.fight.max : M.fight.min) : 0;;
