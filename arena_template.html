@@ -8370,7 +8370,7 @@
   .po2-burst{position:absolute; left:-45%; right:-45%; top:-26%; height:76%; background:radial-gradient(closest-side, #fff 8%, var(--best) 44%, transparent); opacity:calc(var(--tear) * .7); pointer-events:none;}
   .po2-pack.is-open .po2-burst{animation:po2Burst .6s ease-out forwards;} @keyframes po2Burst{0%{transform:scale(.7); opacity:.6} 25%{transform:none; opacity:1} 100%{transform:scale(1.25); opacity:0}}
   .po2-rise{position:absolute; left:12%; right:12%; top:14%; aspect-ratio:4/5;}
-  .po2-rise i{position:absolute; inset:0; border-radius:6%; box-shadow:0 2px 6px rgba(0,0,0,.45); transition:transform .32s cubic-bezier(.2,.9,.25,1.12) .04s;}
+  .po2-pack .po2-rise i{position:absolute; inset:0; display:grid; place-items:center; border-radius:6%; font:normal calc(var(--pw) * .23)/1 system-ui; box-shadow:0 2px 6px rgba(0,0,0,.45); transition:transform .32s cubic-bezier(.2,.9,.25,1.12) .04s;}
   .po2-pack.is-open .po2-rise i{transform:translate(calc(var(--i) * 13%), -56%) rotate(calc(var(--i) * 8deg));}
   .po2-pack.is-rising .po2-rise i{transform:translate(calc(var(--i) * 4%), -6%) rotate(calc(var(--i) * 3deg)) scale(1.5); transition:transform .34s ease-in-out .14s;}
   .po2-pack.is-open .po2-wrap{transform:perspective(700px) rotateX(-8deg);}
@@ -11176,7 +11176,7 @@
     background:repeating-linear-gradient(0deg, #b98a50 0 22px, #a67942 22px 24px), #b98a50; border:4px solid #6e4a22; box-shadow:inset 0 0 0 6px rgba(80,50,20,.25);}
   .po2-crate-body b{font:900 54px/1 'Baloo 2',system-ui,sans-serif; color:#fff3d8; text-shadow:0 3px 0 #6e4a22;} .po2-crate-body small{font:800 14px 'Baloo 2',system-ui,sans-serif; color:#fff3d8;}
   .po2-crate-lid{position:absolute; left:-4%; right:-4%; top:4%; height:20%; border-radius:8px; background:linear-gradient(180deg, #c99a5c, #94683a); border:4px solid #6e4a22; transform-origin:8% 100%; transition:transform .6s cubic-bezier(.5,-.3,.4,1.4);}
-  .po2-crate-stamp{position:absolute; right:10%; bottom:10%; font-size:34px; rotate:-12deg; opacity:.85;}
+  .po2-crate-stamp{position:absolute; right:7%; top:30%; rotate:9deg;} .po2-crate-stamp .booster{--bw:46px;}
   .po2-crate.is-open .po2-crate-lid{transform:rotate(-38deg) translateY(-30px);}
   .po2-crate.is-open{animation:po2CrateShake .45s ease;}
   @keyframes po2CrateShake{25%{transform:rotate(-2deg);} 50%{transform:rotate(2deg);} 75%{transform:rotate(-1deg);}}

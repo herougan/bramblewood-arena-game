@@ -787,6 +787,7 @@ run node tests/e2e/opt2_calls_2026_12_31.js   # 2026-12-31 (package OPT2, object
 run node tests/e2e/opt2_wallet_2026_12_31.js   # 2026-12-31 (package OPT2 part B; playwright): the wallet in a real browser against a local stand-in server: a closed tab, F5, two tabs, two devices, no connection, a full reset
 run node tests/e2e/opt2_leave_2026_12_31.js   # 2026-12-31 (package OPT2 part B; playwright): a save under way when the tab closes still reaches the server
 run node tests/packhold1-2026-12-30.js   # 2026-12-30 (package PACKHOLD1; playwright): Done is held (its border fills) and skips to every card of every waiting pack, Next goes on; tap, keyboard, screen reader
+run node tests/packart1-2026-12-31.js   # 2026-12-31 (package PACKART1; playwright): painted packs load with the Shop, stay apart in grey, turn over with true chances, tear from the hand; reduced motion fades
 run node tests/lag4-2026-12-31.js   # 2026-12-31 (package LAG4): no rule on the style attribute, the hand's variables on its row, nothing asks for frames forever, emoji offsets from the table
 run node tests/lag6-2026-12-31.js   # 2026-12-31 (package LAG6): what a page change must not do; the packs' cards in one walk
 run node tests/opt9-2026-12-31.js   # 2026-12-31 (package OPT9): the effect files come after the first screen, with the game's patches; a fight without them

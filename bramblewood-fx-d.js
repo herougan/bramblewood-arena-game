@@ -1877,20 +1877,20 @@ M.hooks.boardRowsBuilt = function(bf, env){
 };
 // Packs.
 let curPack = null;
+// 2026-10-16 (user: "Card backings -> 4 types…"): a back that already carries its card type's pixel-art backing
+// (.bw-back.bk-*) keeps it; a faction pack's own back only re-dresses its unit cards.
+function dressBacks(els){ const id = String(curPack && curPack.id || '').replace(/^fp-/, ''), key = BACKS[id] ? id : 'acorn';
+  els.forEach(b=>{ if(b.classList.contains('bw-back')){ if(key === 'acorn' || !b.classList.contains('bk-unit')) return; b.classList.remove('bw-back', 'bk-unit'); } M.cardBack(b, key); }); }
 M.hooks.packShown = function(packEl, pack, o, env){
   curPack = pack || null; // 2026-12-31 (PACKART1): no seal, band or question marks over the painted wrapper (M.packDress stays in the Effects Lab)
+  if(packEl) dressBacks(packEl.querySelectorAll('.po2-rise i')); // the cards in the pack show the back they are dealt with
 };
 M.hooks.packTorn = function(packEl, pack, o, env){ if(packEl && env.fxAtLeast('med')) M.packTear(packEl, pack || curPack); };
 M.hooks.packCardUp = function(card, r, d, env){
   if(!card) return;
   clearReveal();
   const deck = card.parentNode;
-  if(deck && !deck.__fxdBacks){ deck.__fxdBacks = true; const id = String(curPack && curPack.id || '').replace(/^fp-/, ''); const key = BACKS[id] ? id : 'acorn';
-    // 2026-10-16 (user: "Card backings -> 4 types…"): a back that already carries its card type's pixel-art backing
-    // (.bw-back.bk-*) keeps it; a faction pack's own back only re-dresses its unit cards.
-    deck.querySelectorAll('.po2-back').forEach(b=>{
-      if(b.classList.contains('bw-back')){ if(key === 'acorn' || !b.classList.contains('bk-unit')) return; b.classList.remove('bw-back', 'bk-unit'); }
-      M.cardBack(b, key); }); }
+  if(deck && !deck.__fxdBacks){ deck.__fxdBacks = true; dressBacks(deck.querySelectorAll('.po2-back')); }
   const k = rarityKey(d); if(TOP.includes(k) && env.fxAtLeast('med') && !card.__fxdTease) M.packTease(card, k);
 };
 M.hooks.packCardRevealed = function(card, r, d, env){
