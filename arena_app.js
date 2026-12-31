@@ -24782,8 +24782,7 @@ let bwAdminGroupP = null;
 let bwFxP = null;
 function bwFx(){
   // 2026-12-31 (OPT5 B2): the late parts of the engine block come first (bwLateAll, tools/build/late_boot.js), then the effects
-  const late = typeof bwLateAll === 'function' ? bwLateAll() : Promise.resolve();
-  return bwFxP || (bwFxP = ['fx-a', 'fx-b', 'fx-c', 'fx-d', 'fx-e', 'fx-f', 'fx-g', 'fx-h', 'boardfx'].reduce((p, k)=> p.then(()=> ensureGroup(k)), late).then(()=>{
+  return bwFxP || (bwFxP = ['fx-a', 'fx-b', 'fx-c', 'fx-d', 'fx-e', 'fx-f', 'fx-g', 'fx-h', 'boardfx'].reduce((p, k)=> p.then(()=> ensureGroup(k)), typeof bwLateAll === 'function' ? bwLateAll() : Promise.resolve()).then(()=>{
     if(!BW_GROUP_URLS['fx-a']) return; // a source / inline build has them from the start
     [fx9PatchFx, en2PatchInFlight, vis4PatchShieldFx, ui23InstallSkyFx, ui4PatchCastleShieldFx, installFxStylePicks, en3PatchGuardPull, res3InstallRankFlight, fix3WrapSproutPop].forEach(f=>{ try{ f(); }catch(e){} });
     try{ const cv = document.getElementById('conquestCanvas'), map = CONQUEST_MAPS.find(m=> m.id === conquestSelectedMap); if(currentTab === 'play' && playSubTab === 'conquest' && !matchState && cv && cv.offsetParent && map) fxHook('mapShown', conquestShaderHost(), map, cv, loadConquestProgress()); }catch(e){}
@@ -24816,7 +24815,7 @@ resumeAbandonedMatchNow = function(){ const s = loadResumeSnapshot(), k = s && s
 // 2026-12-31 (OPT5 B2): a fight asked for in the first seconds waits for the late files with the page alive (a source / inline build has none)
 if(typeof bwLateGate === 'function'){
   startConquestMatch = bwLateGate(startConquestMatch); startTutorialMatch = bwLateGate(startTutorialMatch); startMatch = bwLateGate(startMatch); resumeAsyncMatch = bwLateGate(resumeAsyncMatch);
-  resumeAbandonedMatchNow = bwLateGate(resumeAbandonedMatchNow); abFight = bwLateGate(abFight); startLiveRankedMatch = bwLateGate(startLiveRankedMatch); startDungeonFight = bwLateGate(startDungeonFight);
+  resumeAbandonedMatchNow = bwLateGate(resumeAbandonedMatchNow, ()=> renderHome()); abFight = bwLateGate(abFight); startLiveRankedMatch = bwLateGate(startLiveRankedMatch); startDungeonFight = bwLateGate(startDungeonFight);
   startOfflineRaidMatch = bwLateGate(startOfflineRaidMatch); startRaidPartMatch = bwLateGate(startRaidPartMatch); startRaidMatch = bwLateGate(startRaidMatch); startExpeditionFight = bwLateGate(startExpeditionFight);
   expeditionStartV4 = bwLateGate(expeditionStartV4); startSandboxMatch = bwLateGate(startSandboxMatch);
 }

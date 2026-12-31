@@ -37,10 +37,10 @@ function __bwLate(urls, fns, objs){
   window.bwLateIn = ()=> parts.every(p=> __bwLateIn[p]);
   window.bwLateAll = ()=> all || (all = parts.reduce((q, p)=> q.then(()=> ahead(p)), Promise.resolve()).catch(e=>{ all = null; throw e; }));
   // A fight a player just asked for waits for the files with the page alive; a call nobody pressed for goes the synchronous way above.
-  window.bwLateGate = fn=>{ let waiting = false; return function(){
+  window.bwLateGate = (fn, refused)=>{ let waiting = false; return function(){
     if(window.bwLateIn() || performance.now() - typed > 8000) return fn.apply(this, arguments);
     if(waiting) return true; waiting = true;
-    const self = this, args = arguments, go = ()=>{ waiting = false; fn.apply(self, args); };
+    const self = this, args = arguments, go = ()=>{ waiting = false; if(fn.apply(self, args) === false && refused) refused(); };
     try{ showToast('Waking the woods…'); }catch(e){}
     window.bwLateAll().then(go, go); return true; }; };
   for(const [name, part] of Object.entries(fns)) window[name] = function(){ read(part); return window[name].apply(this, arguments); }; // the file's own declaration takes this place

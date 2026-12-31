@@ -5692,7 +5692,7 @@ resumeAbandonedMatchNow = function(){ const s = loadResumeSnapshot(), k = s && s
   return true; };;
 if(typeof bwLateGate === 'function'){
   startConquestMatch = bwLateGate(startConquestMatch); startTutorialMatch = bwLateGate(startTutorialMatch); startMatch = bwLateGate(startMatch); resumeAsyncMatch = bwLateGate(resumeAsyncMatch);
-  resumeAbandonedMatchNow = bwLateGate(resumeAbandonedMatchNow); abFight = bwLateGate(abFight); startLiveRankedMatch = bwLateGate(startLiveRankedMatch); startDungeonFight = bwLateGate(startDungeonFight);
+  resumeAbandonedMatchNow = bwLateGate(resumeAbandonedMatchNow, ()=> renderHome()); abFight = bwLateGate(abFight); startLiveRankedMatch = bwLateGate(startLiveRankedMatch); startDungeonFight = bwLateGate(startDungeonFight);
   startOfflineRaidMatch = bwLateGate(startOfflineRaidMatch); startRaidPartMatch = bwLateGate(startRaidPartMatch); startRaidMatch = bwLateGate(startRaidMatch); startExpeditionFight = bwLateGate(startExpeditionFight);
   expeditionStartV4 = bwLateGate(expeditionStartV4); startSandboxMatch = bwLateGate(startSandboxMatch);
 };
