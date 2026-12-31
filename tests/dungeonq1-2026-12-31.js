@@ -69,6 +69,14 @@ const SHOTS = process.env.DQ_SHOTS; // a folder: keep the pictures of the search
       await a.evaluate(()=> window.dispatchEvent(new Event('offline'))); s = await state(a);
       ok(s.ask && /connection was lost/.test(s.msg) && s.cpu && s.keep, 'a lost connection says so and offers both ways: ' + JSON.stringify(s));
       await tap(a, 'leave'); s = await state(a); ok(!s.shown && !s.find, 'and Leave works from there'); await ctx.close(); }
+    // 4b. the channel fails while the browser stays online; our own close says nothing
+    { const {ctx, pg} = await fresh(); await online(pg);
+      await pg.evaluate(()=>{ window.__st = null; const sb = {channel: ()=> ({on(){ return this; }, subscribe(f){ window.__st = f; return this; }, send(){}}), removeChannel(){ window.__st('CLOSED'); }};
+        window.gdFindTransport = t=> BramblewoodCoop.supabaseTransport(sb, 'find-' + t, {}); });
+      await play(pg); await pg.evaluate(()=> window.__st('SUBSCRIBED')); let s = await state(pg); ok(s.find && !s.ask, 'subscribed: still looking');
+      await pg.evaluate(()=> window.__st('CHANNEL_ERROR')); s = await state(pg);
+      ok(s.ask && /connection was lost/.test(s.msg) && s.keep, 'a channel error says lost, once, with both ways on: ' + JSON.stringify(s));
+      await tap(pg, 'keep'); await tap(pg, 'leave'); s = await state(pg); ok(!s.shown && !s.find, 'closing our own channel is not a loss'); await ctx.close(); }
     // 5. offline at Play: straight to the question; Leave spends nothing
     { const {ctx, pg} = await fresh({lang: 'de', vp: {width: 360, height: 740}}); await ctx.setOffline(true); const e0 = await pg.evaluate(()=> currentEnergy()); await play(pg); await pg.waitForTimeout(700);
       const s = await state(pg); ok(s.ask && s.msg.length > 5 && !/You are offline/.test(s.msg) && s.wide <= 360, 'offline: straight to the question, in German, at 360: ' + JSON.stringify(s));

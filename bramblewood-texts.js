@@ -362,7 +362,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.book-empty": "Nothing here yet. Skills and field effects appear once you've seen them.",
   "ui.book-hint-q": "You'll meet this one on the road soon.",
   "ui.score-title": "Collection score",
-  "ui.score-sub": "Every card you own, added up by its level",
+  "ui.score-sub": "10 a card · 1 a card level · 5 a gem · 2 a chromatic look",
   "ui.score-cards": "{n} of {total} cards",
   "ui.score-brambles": "{n} of {total} brambles",
   "ui.score-achievements": "{n} of {total} achievements",
@@ -886,7 +886,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "results.i-cannot-tell-a-lie-that": "I cannot tell a lie: that was a bad Wait 3.",
   "results.george-washingtoad": "George Washingtoad",
   "results.eureka-i-have-found-another-way": "Eureka! I have found another way to lose. Next, the way to win.",
-  "results.the-best-laid-plans-of-mice": "The best-laid plans of mice and otters often meet a Western Honey Bee.",
+  "results.the-best-laid-plans-of-mice": "The best-laid plans of mice and otters often meet a Guard Bee.",
   "results.robert-burrows": "Robert Burrows",
   "results.a-win-by-a-thread-ranks": "A win by a thread. Ranks grade the bramble Health you keep: lose less of it for a better rank.",
   "results.well-fought-keep-90-of-your": "Well fought. Keep 90% of your bramble and it becomes S.",
@@ -5971,7 +5971,18 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.dq-lost": "The connection was lost.",
   "ui.dq-signedout": "Sign in to find players.",
   "ui.dq-noserver": "No online play here.",
-  "ui.dq-party": "Party: {names}"
+  "ui.dq-party": "Party: {names}",
+  "ui.col-level": "Collection level {n}",
+  "ui.col-next": "{n} to level {m}",
+  "ui.col-gain": "+{n} collection",
+  "ui.col-look": "Chromatic look",
+  "ui.col-look-on": "Chromatic look: on",
+  "ui.col-look-off": "Chromatic look: off",
+  "ui.col-free": "free ({n} left)",
+  "ui.col-confirm": "Tap again to unlock",
+  "ui.col-short": "Not enough Magic Dust.",
+  "ui.col-gift-first": "The Wandering Traveller wears its chromatic look",
+  "ui.col-gift": "Free chromatic looks to choose: {n}"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 // 2026-12-31 (package OPT15): the built page starts with the texts a start names; the others come with the late files ("words", tools/build/pieces.py words). Asked for one before that, it is read there and then.

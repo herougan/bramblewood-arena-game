@@ -32,6 +32,7 @@ Tools: `tools/perf/start_wait.js` (what a player waits, three devices), `tools/p
 | A25 | Symbol sheets of a first visit (name, side, first lesson; `/tmp/opt9/emoji.js`) | 7 requests, 587 KB, five sheets for a few symbols | the first sheet holds the whole way in; the others when a symbol of theirs shows, after the late files | OPT19 | 2 sheets, 171 KB |
 | A26 | The database library for a guest | 52 KB before the game works | after the first screen; with the page only for a device that holds a sign-in; the sign-in button waits for it | OPT18 | first download 1.43 to 1.38 MB, script read at the start 4.62 to 4.41 MB |
 | A27 | A new player's wait, all of the above together (`start_wait.js`, first visit, the batch before OPT15 against after OPT17) | weak phone: works after 12.6 s, usable 16.4, 2.85 MB; good phone 2.2 and 2.7 s | | OPT5, OPT15, OPT17 | weak phone 6.8 and 6.8 s, 1.19 MB; good phone 1.4 and 3.0 s (live: 22.2 and 7.6 s) |
+| A28 | The Expedition's model and progress, the deck check, the story stage | 53 KB sent, 197 KB read, none of it run by a start | a late file of their own; the two save keys the start needs are written out | OPT21 | first download 1.396 to 1.343 MB |
 | A17 | Shorter names in the scripts (esbuild) | saves 250 KB (9%) | only as a build step on the host: the tests read the scripts as they are written. After a release, if A16 is not enough. Whitespace alone: 118 KB | open | |
 | A18 | Files packed harder than the host does | brotli 11 instead of 5 saves 208 KB (11%) of the scripts | the host sends a `.br` file as it is, but users report scripts packed twice (`br, br`), which Safari cannot read (https://community.vercel.com/t/breaking-change-pre-compressed-assets-re-compressed-at-the-edge/18744): not worth a game that does not start on iPhones | left alone | |
 
@@ -68,6 +69,9 @@ Last 24 h, edge log, one account in Admin Mode. Per-call table: `docs/perf/serve
 | C12 | Effect files write their styles rule by rule | 151 parses of growing sheets, 50-170 ms a file at 4x | once a file | OPT9 | under 50 ms a file, same 1,260 rules |
 | C13 | Every button (`tools/perf/taps.js`, 4x) | Home, map, deck: half answer within 128 ms, nine in ten 416; Codex and Forge 224 / 344; Shop and Nest 128 / 288; a fight 104 / 416 | under 200 (INP), slow ones by name | open: Codex tab 520, first card 430, Edit Deck 416 | |
 | C14 | Ten fights in one page (`tools/perf/leak3.js`) | nodes 6,432 to 6,457, listeners 737 to 724, heap 22.6 to 28.1 MB | nothing grows | closed | |
+| C17 | The board guard's reads, every frame (`/tmp/opt9/guard.js`: as it is, off, read after layout) | 4 of 33 s of three turns are charged to it | not its own: the frame's style pass is due anyway (1,578 passes with it, 1,534 without; reading later costs more) | left alone | |
+| C18 | The fight's parked buttons are fitted after every round | three layouts, 120-170 ms at 4x | nothing to fit in layouts A and C | OPT20 | 0 |
+| C19 | A second of music laid out in one task | 30-110 ms at 4x, 30 to 60 times a piece | 5 ms steps | OPT20 | steps of 5 ms, same samples |
 | C7 | AVIF for the paintings | 24 paintings, equal likeness (SSIM .991): 18% smaller, 20x slower to encode, heavier to decode | not worth it | | |
 
 ## D. Database (advisors 2026-12-30)

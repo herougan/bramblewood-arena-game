@@ -14,7 +14,8 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x'
     await C.session(w, "switchTab('codex')", async pg=>{
       pg.on('pageerror', e=> errs.push(String(e)));
       const icons = await pg.evaluate(()=> [...document.querySelectorAll('#view-codex .ib-btn')].map(b=>{ const r = b.getBoundingClientRect(); return {k: b.dataset.ib, l: b.getAttribute('aria-label'), t: b.title, w: Math.round(r.width), h: Math.round(r.height)}; }));
-      ok(icons.map(i=> i.k).join() === 'search,sort,filters,more', `${w}: four icons in order (${icons.map(i=> i.k)})`);
+      if(w < 560) icons.splice(icons.findIndex(i=> i.k === 'sort' && !i.w), 1); // 2026-12-31 (VISUI1): on a phone Sort is in the ⋯ sheet
+      ok(icons.map(i=> i.k).join() === (w < 560 ? 'search,filters,more' : 'search,sort,filters,more'), `${w}: the icons in order (${icons.map(i=> i.k)})`);
       icons.forEach(i=> ok(i.l && i.t && i.w >= 44 && i.h >= 44, `${w}: ${i.k} has label, title, 44 px (${i.w}x${i.h})`));
       const rungs = await pg.evaluate(()=> [...document.querySelectorAll('.cx-rung')].map(b=> b.dataset.rung));
       const order = await pg.evaluate(()=> RARITY_DEFS.map(r=> r.key));

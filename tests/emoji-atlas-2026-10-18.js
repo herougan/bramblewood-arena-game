@@ -69,7 +69,7 @@ function makeCtx(opts){
     URL: {createObjectURL: ()=> 'blob:svg-' + (++ctx.__n), revokeObjectURL(){}}, __n: 0,
     localStorage: {getItem: k=> (k in store ? store[k] : null), setItem: (k, v)=>{ store[k] = String(v); }},
     Image: class { set src(v){ this._s = v; setTimeout(()=> opts.sheetLoads && !(opts.fail && v.includes('-atlas-' + opts.fail + '-')) ? this.onload && this.onload() : this.onerror && this.onerror(), 0); } get src(){ return this._s; } decode(){ return Promise.resolve(); } },
-    document: {documentElement: {dataset: {}}, head, body: null, getElementById: id=> els[id] || null, createElement: mk, querySelectorAll: ()=> []},
+    document: {documentElement: {dataset: {}}, head, body: null, getElementById: id=> els[id] || null, createElement: mk, querySelectorAll: q=> (q === 'img.emo' && opts.shown) || []},
     MutationObserver: undefined, NodeFilter: {SHOW_TEXT: 4},
   };
   ctx.window.BW_EMOJI_SETS = undefined;
@@ -110,8 +110,8 @@ function makeCtx(opts){
     ok(!E.usesSheet() && !els.bwEmojiAtlas && E.html('🦦') === '🦦', 'System: no sheet, no stylesheet, plain emoji');
   }
   // OPT3 (2026-12-31): a later part that cannot be had: its emoji come from the SVG file, the others stay on the sheet
-  { const {ctx} = makeCtx({sheetLoads: true, fail: 1}), E = ctx.EmojiStyle; await E.apply(); const ch = k=> String.fromCodePoint(...k.split('-').map(h=> parseInt(h, 16))), P = ctx.EMOJI_ATLAS.fluent.parts, k1 = P[1].keys.find(k=> !k.includes('-')), k0 = P[0].keys.find(k=> !k.includes('-'));
-    const a = E.html(ch(k1)); await new Promise(r=> setTimeout(r, 60)); const b = E.html(ch(k1));
+  { const shown = [], {ctx} = makeCtx({sheetLoads: true, fail: 1, shown}), E = ctx.EmojiStyle; await E.apply(); const ch = k=> String.fromCodePoint(...k.split('-').map(h=> parseInt(h, 16))), P = ctx.EMOJI_ATLAS.fluent.parts, k1 = P[1].keys.find(k=> !k.includes('-')), k0 = P[0].keys.find(k=> !k.includes('-'));
+    const a = E.html(ch(k1)); shown.push({className: 'emo e-' + k1, offsetWidth: 18}); await new Promise(r=> setTimeout(r, 1700)); /* 2026-12-31 (OPT19): a later sheet is asked for after 1.5 s, and only for a symbol on screen */ const b = E.html(ch(k1));
     ok(/ emo e-/.test(a) && !/ emo e-/.test(b) && /blob:svg/.test(b) && / emo e-/.test(E.html(ch(k0))), `part 1 fails: ${k1} is drawn from its SVG, ${k0} stays on the sheet`); }
   // no sheet in the build: the old SVG path
   for(const how of ['no sheet', 'sheet fails to load']){
@@ -157,7 +157,7 @@ function makeCtx(opts){
   ok(/img\.tw-emoji\.emo\{[^}]*background-repeat:no-repeat/.test(tpl), 'arena_template.html styles img.tw-emoji.emo');
   ok(/def emoji_atlases\(\):/.test(fs.readFileSync(path.join(ROOT, 'assemble_arena.py'), 'utf8')), 'assemble_arena.py builds the sheets in emoji_atlases()');
   { // 2026-12-31 (OPT8): the first screens and the first fights have a sheet each; what the fight's bar shows is in one of them
-    const o = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/emoji/order.json'), 'utf8')), first = new Set(o.start.concat(o.fight)); ok(o.start.length < 100 && o.fight.length < 100 && first.size === o.start.length + o.fight.length && !o.play.some(k=> first.has(k)), 'start, fight and play share no emoji, the first two stay small');
+    const o = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/emoji/order.json'), 'utf8')), first = new Set(o.start.concat(o.fight)); ok(o.start.length < 130 /* 111 since the village is the main menu (VILLAGE2) */ && o.fight.length < 100 && first.size === o.start.length + o.fight.length && !o.play.some(k=> first.has(k)), 'start, fight and play share no emoji, the first two stay small');
     const away = ['2694', '2764', '1fa99', '270b', '1f451', '1f392', '1f480', '26a1'].filter(k=> !first.has(k)); ok(!away.length, 'the fight bar draws from the first two sheets (tools/emoji/order.py): ' + away.join());
     const app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8'), pre = app.slice(app.indexOf('function preloadFightAssets('), app.indexOf('function artPosOf(')); ok(/own\.has\(f\) && fieldArtOf\(k\)/.test(pre) && !/Object\.values\(FIELD_EFFECT_ART_KEY\)/.test(pre), 'a fight loads the weather cards it can meet, not all five'); }
   console.log(`emoji-atlas: ${n - fail}/${n} passed`);

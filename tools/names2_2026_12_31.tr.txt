@@ -1,0 +1,59 @@
+Alligator|Alligator|Alligator|Aligátor|Alligatore|Aligátor|Aligeytor|அலிகேட்டர்|Aligator|短吻鳄|短吻鱷|アリゲーター|앨리게이터
+Bison|Bison|Bison|Bisonte|Bisonte|Bisão|Bison|பைசன்|Bison|野牛|野牛|バイソン|들소
+Mink|Vison|Nerz|Visón|Visone|Vison|Mink|மிங்க்|Mink|水貂|水貂|ミンク|밍크
+Condor|Condor|Kondor|Cóndor|Condor|Condor|Kondor|கான்டோர்|Kondor|神鹫|神鷲|コンドル|콘도르
+Hillstar|Étoile des collines|Bergstern|Estrella de los cerros|Stella dei colli|Estrela-das-colinas|Bituin ng Burol|மலை நட்சத்திரச் சிட்டு|Bintang Bukit|山地星蜂鸟|山地星蜂鳥|ヤマハチドリ|언덕별벌새
+Oryx|Oryx|Oryx|Órix|Orice|Órix|Oryx|ஓரிக்ஸ்|Oryx|剑羚|劍羚|オリックス|오릭스
+Mountain Goose|Oie des montagnes|Berggans|Ganso de montaña|Oca di montagna|Ganso-da-montanha|Gansa ng Bundok|மலை வாத்து|Angsa Gunung|高山雁|高山雁|高山のガン|산기러기
+Bamboo Viper|Vipère des bambous|Bambusotter|Víbora del bambú|Vipera del bambù|Víbora-do-bambu|Ulupong ng Kawayan|மூங்கில் விரியன்|Ular Bambu|竹叶青|竹葉青|タケハブ|대나무살무사
+Sea Krait|Tricot rayé|Plattschwanz|Serpiente marina anillada|Serpente marina ad anelli|Cobra-marinha-listrada|Balingkit|கடல் கட்டுவிரியன்|Ular Laut Belang|环纹海蛇|環紋海蛇|エラブウミヘビ|바다우산뱀
+Python|Python|Python|Pitón|Pitone|Píton|Sawa|மலைப்பாம்பு|Piton|蟒蛇|蟒蛇|ニシキヘビ|비단뱀
+Cuttlefish|Seiche|Sepia|Sepia|Seppia|Choco|Bagulan|கணவாய்|Sotong|墨鱼|墨魚|コウイカ|갑오징어
+Eider|Eider|Eiderente|Eider|Edredone|Êider|Eider|ஈடர் வாத்து|Eider|绒鸭|絨鴨|ケワタガモ|솜털오리
+Octopus|Pieuvre|Krake|Pulpo|Polpo|Polvo|Pugita|எண்காலி|Gurita|章鱼|章魚|タコ|문어
+Wasp|Guêpe|Wespe|Avispa|Vespa|Vespa|Putakti|குளவி|Tawon|黄蜂|黃蜂|ハチ|땅벌
+Bittern|Butor|Rohrdommel|Avetoro|Tarabuso|Abetouro|Bakaw-tambo|நாணல் கொக்கு|Bambangan|麻鳽|麻鷺|サンカノゴイ|알락해오라기
+Jay|Geai|Häher|Arrendajo|Ghiandaia|Gaio|Jay|ஜே பறவை|Burung Jay|松鸦|松鴉|カケス|어치
+Heath Adder|Vipère des landes|Heideotter|Víbora del brezal|Vipera della brughiera|Víbora-da-charneca|Ulupong ng Parang|புல்வெளி விரியன்|Ular Padang|荒原蝰|荒原蝰|ヒースクサリヘビ|황야살무사
+Hornet|Frelon|Hornisse|Avispón|Calabrone|Vespão|Putakting Malaki|பெருங்குளவி|Tabuhan|大黄蜂|大黃蜂|スズメバチ|말벌
+Lobster|Homard|Hummer|Bogavante|Astice|Lavagante|Ulang|பெரு இறால்|Lobster|龙虾|龍蝦|ロブスター|바닷가재
+Mole|Taupe|Maulwurf|Topo|Talpa|Toupeira|Mole|துன்னெலி|Tikus Mondok|鼹鼠|鼴鼠|モグラ|두더지
+Leaf Viper|Vipère des feuilles|Laubviper|Víbora de hojarasca|Vipera delle foglie|Víbora-das-folhas|Ulupong ng Dahon|இலை விரியன்|Ular Daun|枯叶蝰|枯葉蝰|カレハクサリヘビ|낙엽살무사
+Giant Octopus|Pieuvre géante|Riesenkrake|Pulpo gigante|Polpo gigante|Polvo-gigante|Higanteng Pugita|ராட்சத எண்காலி|Gurita Raksasa|巨型章鱼|巨型章魚|オオダコ|대왕문어
+Birdeater Spider|Mygale mangeuse d’oiseaux|Vogelspinne|Araña pajarera|Ragno mangiauccelli|Aranha-golias|Gagambang Kain-ibon|பறவையுண்ணிச் சிலந்தி|Laba-laba Pemakan Burung|捕鸟蛛|捕鳥蛛|トリクイグモ|새잡이거미
+Barracuda|Barracuda|Barrakuda|Barracuda|Barracuda|Barracuda|Barakuda|ஊழி மீன்|Barakuda|梭子鱼|梭子魚|バラクーダ|바라쿠다
+Grebe|Grèbe|Lappentaucher|Somormujo|Svasso|Mergulhão|Grebe|முக்குளிப்பான்|Titihan|䴙䴘|鸊鷉|カイツブリ|논병아리
+Skua|Labbe|Raubmöwe|Págalo|Stercorario|Moleiro|Skua|ஸ்குவா|Camar Kejar|贼鸥|賊鷗|トウゾクカモメ|도둑갈매기
+Roadrunner|Coureur des routes|Rennkuckuck|Correcaminos|Corridore della strada|Papa-léguas|Roadrunner|சாலை ஓட்டக் குயில்|Roadrunner|走鹃|走鵑|ロードランナー|로드러너
+Anaconda|Anaconda|Anakonda|Anaconda|Anaconda|Anaconda|Anakonda|அனகோண்டா|Anakonda|水蟒|水蟒|アナコンダ|아나콘다
+Firecrown|Couronne de feu|Feuerkrone|Corona de fuego|Corona di fuoco|Coroa-de-fogo|Koronang Apoy|தீக்கிரீடச் சிட்டு|Mahkota Api|火冠蜂鸟|火冠蜂鳥|ヒノカンムリハチドリ|불꽃왕관벌새
+Vulture|Vautour|Geier|Buitre|Avvoltoio|Abutre|Buwitre|கழுகு|Burung Nasar|秃鹫|禿鷲|ハゲワシ|독수리
+Tortoise|Tortue terrestre|Landschildkröte|Tortuga de tierra|Testuggine|Jabuti|Pagong-lupa|நில ஆமை|Kura-kura Darat|陆龟|陸龜|リクガメ|육지거북
+Jumping Spider|Araignée sauteuse|Springspinne|Araña saltarina|Ragno saltatore|Aranha-saltadora|Gagambang Tumatalon|தாவும் சிலந்தி|Laba-laba Pelompat|跳蛛|跳蛛|ハエトリグモ|깡충거미
+Poison Songbird|Oiseau chanteur toxique|Giftsänger|Pájaro cantor venenoso|Uccello canoro velenoso|Pássaro-canoro-venenoso|Makamandag na Ibong-awit|நச்சுப் பாடும் பறவை|Burung Kicau Beracun|毒鸣鸟|毒鳴鳥|毒の歌鳥|독노래새
+Taipan|Taïpan|Taipan|Taipán|Taipan|Taipan|Taipan|டைபான்|Taipan|太攀蛇|太攀蛇|タイパン|타이판
+Starthroat|Gorge étoilée|Sternkehlchen|Garganta estrellada|Gola stellata|Garganta-estrelada|Leeg-bituin|நட்சத்திரக் கழுத்துச் சிட்டு|Leher Bintang|星喉蜂鸟|星喉蜂鳥|ホシノドハチドリ|별목벌새
+Tapir|Tapir|Tapir|Tapir|Tapiro|Anta|Tapir|டாபிர்|Tapir|貘|貘|バク|맥
+Island Goose|Oie des îles|Inselgans|Ganso isleño|Oca delle isole|Ganso-das-ilhas|Gansa ng Isla|தீவு வாத்து|Angsa Pulau|海岛雁|海島雁|島のガン|섬기러기
+Crocodile|Crocodile|Krokodil|Cocodrilo|Coccodrillo|Crocodilo|Buwaya|முதலை|Buaya|鳄鱼|鱷魚|クロコダイル|악어
+Armadillo|Tatou|Gürteltier|Armadillo|Armadillo|Tatu|Armadilyo|ஆர்மடில்லோ|Armadilo|犰狳|犰狳|アルマジロ|아르마딜로
+Gannet|Fou de Bassan|Tölpel|Alcatraz|Sula|Ganso-patola|Gannet|கடல் வாத்துப் பறவை|Angsa Batu|鲣鸟|鰹鳥|カツオドリ|가넷
+Crested Woodpecker|Pic huppé|Haubenspecht|Pájaro carpintero crestado|Picchio crestato|Pica-pau-de-crista|Karpinterong may Palong|கொண்டை மரங்கொத்தி|Pelatuk Jambul|冠啄木鸟|冠啄木鳥|カンムリキツツキ|볏딱따구리
+Desman|Desman|Desman|Desmán|Desman|Toupeira-d'água|Desman|டெஸ்மன்|Desman|水鼹|水鼴|デスマン|데스만
+Forest Salamander|Salamandre des forêts|Waldsalamander|Salamandra del bosque|Salamandra dei boschi|Salamandra-da-floresta|Salamandra ng Gubat|காட்டு சலமாண்டர்|Salamander Hutan|林地蝾螈|林地蠑螈|森のサンショウウオ|숲도롱뇽
+Piranha|Piranha|Piranha|Piraña|Piranha|Piranha|Piranya|பிரானா|Piranha|食人鱼|食人魚|ピラニア|피라냐
+Chough|Crave|Alpenkrähe|Chova|Gracchio|Gralha|Chough|சிவப்பலகுக் காகம்|Gagak Paruh Merah|山鸦|山鴉|ベニハシガラス|붉은부리까마귀
+Manta Ray|Raie manta|Manta|Mantarraya|Manta|Jamanta|Manta|மந்தா திருக்கை|Pari Manta|蝠鲼|蝠鱝|マンタ|만타가오리
+Collared Cobra|Cobra à collier|Ringhalskobra|Cobra de collar|Cobra dal collare|Cobra-de-colar|Kobrang may Kuwelyo|கழுத்துப்பட்டை நாகம்|Kobra Kalung|环颈眼镜蛇|環頸眼鏡蛇|クビワコブラ|목띠코브라
+Elk|Wapiti|Wapiti|Uapití|Wapiti|Uapiti|Elk|எல்க் மான்|Rusa Elk|马鹿|馬鹿|ワピチ|엘크
+Spoonbill|Spatule|Löffler|Espátula|Spatola|Colhereiro|Tagakutsara|துடுப்பு வாயன்|Ibis Sendok|琵鹭|琵鷺|ヘラサギ|저어새
+Secretary Bird|Serpentaire|Sekretär|Secretario|Serpentario|Secretário|Ibong Kalihim|பாம்புண்ணிக் கழுகு|Burung Sekretaris|蛇鹫|蛇鷲|ヘビクイワシ|뱀잡이수리
+Crayfish|Écrevisse|Flusskrebs|Cangrejo de río|Gambero di fiume|Lagostim|Krayfis|நன்னீர் இறால்|Udang Karang|小龙虾|小龍蝦|ザリガニ|가재
+Springbok|Springbok|Springbock|Gacela saltarina|Antilope saltante|Cabra-de-leque|Springbok|துள்ளும் மான்|Springbok|跳羚|跳羚|スプリングボック|스프링복
+Saiga|Saïga|Saiga|Saiga|Saiga|Saiga|Saiga|சைகா|Saiga|高鼻羚羊|高鼻羚羊|サイガ|사이가
+Okapi|Okapi|Okapi|Okapi|Okapi|Ocapi|Okapi|ஒகாப்பி|Okapi|霍加狓|霍加狓|オカピ|오카피
+Gecko|Gecko|Gecko|Geco|Geco|Osga|Tuko|பல்லி|Tokek|壁虎|壁虎|ヤモリ|도마뱀붙이
+Toucan|Toucan|Tukan|Tucán|Tucano|Tucano|Tukan|டூக்கான்|Tukan|巨嘴鸟|巨嘴鳥|オオハシ|큰부리새
+Opossum|Opossum|Opossum|Zarigüeya|Opossum|Gambá|Oposum|ஓபோசம்|Oposum|负鼠|負鼠|オポッサム|주머니쥐
+Guard Bee|Abeille gardienne|Wächterbiene|Abeja guardiana|Ape guardiana|Abelha-guarda|Pukyutang Bantay|காவல் தேனீ|Lebah Penjaga|守卫蜂|守衛蜂|門番ミツバチ|문지기벌
+Sea Snake|Serpent de mer|Seeschlange|Serpiente marina|Serpente marino|Cobra-marinha|Ahas-dagat|கடல் பாம்பு|Ular Laut|海蛇|海蛇|ウミヘビ|바다뱀

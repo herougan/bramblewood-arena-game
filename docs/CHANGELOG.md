@@ -4,12 +4,32 @@
 - **Numbers:** 400 games a fight, seed 730041: Maps 0-40 265 of 281 in band, 277 within 10, none beyond 20 (266 / 278 / 0 before). Maps 41-56: 56 of 115 within 10 (was 42).
 - **Skills re-measured at 1,000 fights:** Frostbite on cold ground 1.18 (price 1.2), Poison 2 4.52 (4.75), Parasite -1.29 (-1.61), Poison 2 with Parasite 2.73: prices right. Momentum 1.5 -> 0.7: 0.68 on hard hitters, 0.22 on plain bodies.
 - **Tools:** `tools/balroad17/mapsolve.js run` plays the road's own player past Map 40. `level-curve` lists only your own lowered Healths.
+## 2026-12-31 Package VILLAGE2, step 2: the village answers (owner 12-30 17:42)
+- **Players:** a place you won is yours to open. Tap "Open the Market": the ropes fall, the stall goes up in three knocks, its sign swings, the path reaches the door, and its keeper says a first line where the Fight bar was, with one answer that goes in. A keeper you just met on the road does not say hello twice: the house goes up at home, then you go in.
+- **A new age** plays when you come home, once each, four in the whole game: dusk falls, the paths are laid anew, lamps and flowers rise from the far end of the road, every house hops, and a banner names it ("The Estate. The land is yours."), with falling leaves. A place that grew springs up in its new shape.
+- **First visits:** a new player's leaves part and the fire catches; an old save finds everything standing, and one light runs down the road from house to house.
+- **It never holds you up:** any tap ends a moment and still does what it hit; one big moment a visit, the rest wait; nothing plays by itself after a lost fight; each is noted as seen before its first frame. Reduced motion and Effects "None" show the end at once.
+- **Your level** is a ring round your picture with the number on a wooden tag; it grows once after a fight that gave XP.
+- **The energy cost** is plain text on every Fight button (owner 10-12: "don't wrap the lightning cost in a pill"), with a thin dark edge round the yellow sign so it reads on the yellow button. VILLAGE2-4.
+- **Refers to:** (a) Hearthstone Mercenaries' village, Darkest Dungeon's hamlet, Clash Royale's level badge · (b) Peak-end rule, goal gradient, visibility of system status (Nielsen). Read first: `docs/knowledge/fanfare.md`, `village-hub.md`.
+- **Code:** `vlPlay`, `vlOpening`, `vlGreet`, `vlComeOfAge`, `vlGrow`, `vlFirst`, `vlWelcome` in `bramblewood-village.js`; `villageDoor`, `villageLost`, `villageLevel` in `arena_app.js`. Test: `tests/village2-2026-12-31.js`. Pictures: `docs/design/village2/` (`strip.js` makes the strips).
+## 2026-12-31 Package COLLECT1A: the collection score, its level and chromatic looks (owner item 29)
+- **Player:** the score is now 10 a card, 1 a card level above the first, 5 a socketed gem (7 if refined) and 2 a chromatic look. It has a level (1 at 110, one more every 60) with the distance to the next, under every Codex tab and on the Profile.
+- **Chromatic looks:** every card's own art, recoloured in CSS with a light rim. Magic Dust, 8 for a Common and 8 more per rank; one unlock covers every copy; on / off on the card's page. The Wandering Traveller's comes free at level 1, and each later level gives one free look to choose.
+- Newly won cards say what they add ("+10 collection") on the results and pack summaries; a new level is told once, a tap skips it, never over a fight.
+- Also: a search channel that fails while online now says the connection was lost (DUNGEONQ1 follow-up); `dk` test stubs MATERIA2's icon.
+- Refers to: (a) Marvel Snap's Collection Level, Pokemon TCG Pocket's flair · (b) visibility of system status and recognition over recall (Nielsen); celebrate by size (fanfare.md).
+- **Code:** arena_app.js, COLLECT1A block. Tests: `collect1a`. Curve: `tools/collect1a_curve.js`. Pictures: `docs/design/collect1a/`.
+- **Proposals, not built:** community art skins (needs a submission form, a review queue and a box drop); themed skill names (needs a per-player name store and a text filter).
 
 ## 2026-12-31 Package LEADER2: Auto-play no longer throws its first turn at your leader
 - **Players:** on Auto-play your leader comes out when it is the best play of the turn, not always first. With the Wandering Traveller a deck wins about 9 points more often than before; a strong leader still opens the fight.
 - **Cause:** a turn has one play, and a seat the engine plays for you (Auto-play, the sims' reference player, a PvP ghost) spent it on a payable leader over any better card. Now the leader is one more option of the CPU's planner, with its slot (`bramblewood-engine.js`, LEADER2-1). The enemy's leaders keep their rule, so the road plays as before. The Wandering Traveller keeps its numbers (LEADER2-2).
 - **Numbers:** over 195 fights a held leader goes from 9.0 points lost to 1.6 won; the road read with a leader has 237 of 304 fights in band and 2 beyond 20 (was 181 and 38). The road measure itself is the same game for game (315 fights). PRO marks taken again: the reference ladder wins 27% of PRO fights (was 22%, target 15-30).
 - **Checks:** test `leader2` (fails on the old engine); `fix6` reads the new rule; Tool: `tools/cpu/leader1_2026_12_31.js`.
+
+## 2027-01-01 OPT21: the Expedition's rules, the deck check and the story stage come after the first screen (owner 12-30 23:58)
+- First download 1.396 to 1.343 MB, script read at the start 4.44 to 4.25 MB (`tools/perf/weight.js`). The start only needs the names of two of their saves. Same game: each comes ahead of need, right after the first screen. Test: `tests/opt21-2027-01-01.js`.
 
 ## 2026-12-31 Package FOLD11: your own card edits are in the game (saved in the live editor 12-27 to 12-31)
 - **Your cards, as you set them:** House Cat 4/5 and Farm Dog 3/8, both Wait 1; Duck Paddler 2/9, Wait 1; Chipmunk 2/7; Honey Bee 1/4, Diurnal, flies from Level 1; Wood Ant draws from Level 0; Field Vole 2/5; Pigeon Peon 2/7 Foraging; Fiddler Crab Swarm without Crab Claws; Song Thrush 1/8 Nursing 2, Inspiring 1; Lucky Hopper 3/4 without Guardian; Springtail heals 3 when it arrives; Millipede draws a card each turn; Pill Bug hardens when hit.
@@ -23,6 +43,14 @@
 - **Matching:** signed-in searchers meet on an open channel per dungeon, with no new table and no SQL, so two strangers can be matched (friend rooms stay friends-only; DUNGEONQ1-1).
 - Refers to: (a) Deep Rock Galactic / Left 4 Dead style bot seats · (b) visibility of system status (Nielsen).
 - **Code:** arena_app.js, DUNGEONQ1 block. Test: `dungeonq1`. Pictures: `docs/design/materia2/dq-*`.
+
+## 2026-12-31 OPT20: less work inside a round, music laid out in small steps (owner 12-30 23:58)
+- The fight's old button row is parked off the screen in today's layout but was still measured after every round (three layouts, 120-170 ms on a weak phone). Not any more.
+- The music maker lays out a second of notes in 5 ms steps with the page's turn between them; it was one task of 30-110 ms. Same samples (`tests/opt20-2026-12-31.js`).
+- `tests/run.js`: December's opt tests check behaviour, so they take one browser lane, not both.
+## 2026-12-31 NAMES2: plain names for Rare cards and below (owner C-3, 12-30 02:31)
+- 59 cards lose the field guide's first word: Eurasian Jay is Jay, Himalayan Jumping Spider is Jumping Spider, Giant Pacific Octopus is Giant Octopus, Rinkhals is Collared Cobra. Ids, art, numbers and skills stay. All 12 languages.
+- `tools/names2_2026_12_31.py` (table `.ren.txt`, translations `.tr.txt`) can run again after a merge that brings an old name back. Decision NAMES2-1. Refers to: (a) Magic and Hearthstone, commons with one plain noun · (b) Recognition rather than recall (Nielsen).
 
 ## 2026-12-31 Package TESTDEBT12 + FOGEDGE1: what the whole suite found
 - **Players:** the fog over what is ahead on a map ends in banks of cloud, no longer in a straight line across the painting. A language changed in the middle of the game arrives whole (half of a page stood in English for a moment). The sentence that greets a new player on the road says where the maps are today (behind the map's name).
