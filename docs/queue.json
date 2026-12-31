@@ -4046,6 +4046,20 @@
    "updated": "2026-12-31T19:23:49",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "VILLAGE2",
+   "kind": "package",
+   "branch": "village2-m",
+   "worktree": "/home/claude/wt-village2-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T19:26:35",
+   "updated": "2026-12-31T19:26:35",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

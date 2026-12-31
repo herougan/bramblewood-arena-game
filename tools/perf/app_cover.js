@@ -28,7 +28,7 @@ const wait = (pg, ms)=> pg.waitForTimeout(ms);
 const click = async (pg, sel)=>{ try{ await pg.click(sel, {timeout: 4000}); return true; }catch(e){ return false; } };
 const ev = async (pg, code)=>{ try{ await pg.evaluate(code); }catch(e){ console.log('  step failed:', code.slice(0, 60), e.message.split('\n')[0].slice(0, 100)); } };
 async function firstVisit(pg){ await wait(pg, 5000); await click(pg, '#loginSubmitBtn'); await wait(pg, 4000); await click(pg, '#factionOtterBtn'); await wait(pg, 6000); await pg.mouse.click(200, 400); await wait(pg, 2000); }
-async function returning(pg){ await wait(pg, 7000); if(!await click(pg, '#homeExploreBtn')) console.log('  the map was not opened'); await wait(pg, 4000); await click(pg, '#brandHomeBtn'); await wait(pg, 2000); }
+async function returning(pg){ await wait(pg, 7000); if(!await click(pg, '.vl-hit[data-vl="road"], #homeExploreBtn') /* 2026-12-31 (VILLAGE2) */) console.log('  the map was not opened'); await wait(pg, 4000); await click(pg, '#brandHomeBtn'); await wait(pg, 2000); }
 // everything opened up, as a player well down the road sees it (a locked screen draws nothing)
 const open = async pg=>{ await wait(pg, 6000); await ev(pg, "FEATURE_SPOTS.forEach(s=>{ try{ unlockFeature(s.key); }catch(e){} }); Object.keys(getCardDefs()).slice(0, 80).forEach(k=>{ try{ unlockCardForPlayer(k); }catch(e){} })"); await pg.reload(); await wait(pg, 8000); };
 const fight = async pg=>{ await open(pg);

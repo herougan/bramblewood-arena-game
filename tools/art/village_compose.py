@@ -147,7 +147,7 @@ def check(shape, m, names=None, extra=lambda k: 0):
     for i, (n, x, y, k) in enumerate(items):
         t, l, rr, b = _box(n, x, y)
         if k and t < bar - .5: bad.append(f'{k} reaches the top bar by {bar - t:.0f} px')
-        if n.startswith(('windmill', 'lighthouse', 'nest', 'statue', 'forge', 'stall')) or k:
+        if n.startswith(('windmill', 'lighthouse', 'boat', 'nest', 'statue', 'forge', 'stall')) or k:
             if l < x0 or rr > x1 or b > y1 or t < y0 or b > (fight if shape == 'tall' or rr > right else y1) - 2: bad.append(f'{k or n} is cut or runs under a bar')
     for k, t, _ in T:
         for i in solid:
