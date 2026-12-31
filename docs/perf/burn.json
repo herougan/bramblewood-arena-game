@@ -30,15 +30,17 @@
    "id": "O4",
    "area": "Load",
    "pts": 3,
-   "what": "Styles split by page",
-   "done": null
+   "what": "Styles split by page: the first screen's first, the rest behind it",
+   "done": null,
+   "built": "2026-12-31"
   },
   {
    "id": "O5",
    "area": "Load",
    "pts": 3,
-   "what": "Effects library loads with the first fight",
-   "done": null
+   "what": "Effects library after the first screen (with the first fight at the latest)",
+   "done": null,
+   "built": "2026-12-31"
   },
   {
    "id": "O6",
@@ -61,7 +63,8 @@
    "area": "Bandwidth",
    "pts": 3,
    "what": "Card and field pictures as WebP / AVIF, sized for the tile",
-   "done": null
+   "done": null,
+   "built": "2026-12-31"
   },
   {
    "id": "O9",
@@ -182,13 +185,22 @@
  ],
  "measures": [
   {
+   "name": "A new player's button answers",
+   "note": "weak phone, first visit, from opening the page",
+   "start": 18.0,
+   "now": 18.0,
+   "target": 1.0,
+   "unit": "s",
+   "built": 0.8
+  },
+  {
    "name": "Script read at start",
    "note": "characters of code the page reads before it works",
    "start": 10.9,
    "now": 10.9,
    "target": 1.5,
    "unit": "MB",
-   "built": 10.2
+   "built": 8.7
   },
   {
    "name": "First download",
@@ -197,7 +209,7 @@
    "now": 4.8,
    "target": 1.2,
    "unit": "MB",
-   "built": 3.1
+   "built": 2.7
   },
   {
    "name": "Download after an update",
