@@ -5911,7 +5911,11 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.em-rest": "Not unlocked here yet",
   "ui.em-only": "Only skills unlocked on",
   "ui.em-only-tip": "The skill lists show this map's new skills and the ones carried from earlier maps. Off: every skill.",
-  "ui.em-not-tip": "A card here carries this skill, but it does not belong on this map."
+  "ui.em-not-tip": "A card here carries this skill, but it does not belong on this map.",
+  "ui.plat-nosave": "This page cannot keep your progress: it ends when you close the game.",
+  "ui.plat-guest": "You play as a guest. Your progress stays on this device.",
+  "ui.plat-no-online": "Online play is not part of this version.",
+  "ui.plat-login-help": "That email and password do not match. Signed up with Google? Add a password on our website first (Profile)."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 function TX(key, vars){

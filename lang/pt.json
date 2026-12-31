@@ -7531,5 +7531,9 @@
  "The skill lists show this map's new skills and the ones carried from earlier maps. Off: every skill.": "As listas mostram as habilidades novas deste mapa e as de mapas anteriores. Desligado: todas.",
  "A card here carries this skill, but it does not belong on this map.": "Uma carta daqui tem esta habilidade, mas ela não combina com este mapa.",
  "Parts: +N Health, Thorns N, Regen N, Bolt N, +N Shield, Armor N. Several add up (Armor: 2 at most).": "Partes: +N Vida, Espinhos N, Regen N, Virote N, +N Escudo, Armadura N. Somam-se (Armadura: no máximo 2).",
- "Your bramble gets the parts named on it for the rest of the fight, even after this unit dies: +Health, Thorns, Regen, Bolt, Shield or Armor. Several add up (Armor: 2 at most).": "O teu silvado recebe as partes indicadas na carta até ao fim do combate, mesmo depois de esta unidade morrer: +Vida, Espinhos, Regen., Projétil, Escudo ou Armadura. Várias somam (Armadura: no máximo 2)."
+ "Your bramble gets the parts named on it for the rest of the fight, even after this unit dies: +Health, Thorns, Regen, Bolt, Shield or Armor. Several add up (Armor: 2 at most).": "O teu silvado recebe as partes indicadas na carta até ao fim do combate, mesmo depois de esta unidade morrer: +Vida, Espinhos, Regen., Projétil, Escudo ou Armadura. Várias somam (Armadura: no máximo 2).",
+ "This page cannot keep your progress: it ends when you close the game.": "Esta página não guarda o teu progresso: ele acaba quando fechas o jogo.",
+ "You play as a guest. Your progress stays on this device.": "Jogas como convidado. O teu progresso fica neste dispositivo.",
+ "Online play is not part of this version.": "O jogo online não faz parte desta versão.",
+ "That email and password do not match. Signed up with Google? Add a password on our website first (Profile).": "Esse e-mail e essa palavra-passe não coincidem. Registaste-te com o Google? Adiciona primeiro uma palavra-passe no nosso site (Perfil)."
 }
