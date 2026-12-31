@@ -392,7 +392,7 @@
     "archetypes": [
       "Bee"
     ],
-    "creatorNote": "2026-10-17 (balance pass): 0/5 -> 0/6 (win-rate: below its band (52-75%)). 2026-10-18 (balance pass 2): 0/6 -> 0/7 (below its band (52-75%); 15% -> 40% at 40 games). 2026-10-19 retune (server override folded): was 0/5 rare (live server version of 2026-10-12; within budget, kept: 2A+H+S 71% -> 71% of N 23.87). 2026-10-19 halve (BF5): was 0/5. 2026-11-06 (CONTENT12, CONTENT11-2 a): the owner's live edit of 2026-11-02 folded in (health 6). 2026-11-16 (FOLD5, CONTENT11-2 a): the owner's live edit of 2026-11-07 folded in (attack 1, health 5, effects {\"flying\":true,\"triggers\":[{\"do\":\"spawnCard\",\"on\":\"onAttacked\",\"count\":1,\"defId\":\"bee-swarmling\"}]}). 2026-11-18 (FOLD7, owner 21:22 \"consider my edits\"): the owner's live edit of 2026-11-18 folded in (health 4, effects {\"flying\":true,\"triggers\":[{\"do\":\"spawnCard\",\"on\":\"onAttack\",\"count\":1,\"defId\":\"bee-swarmling\"}]}). 2026-12-31 (FOLD11): source null -> {\"kind\":\"map\",\"id\":\"mf\",\"node\":\"1-5\"} (the Thistle Baron's own reward, in the Hazel Coppice's place).",
+    "creatorNote": "2026-10-17 (balance pass): 0/5 -> 0/6 (win-rate: below its band (52-75%)). 2026-10-18 (balance pass 2): 0/6 -> 0/7 (below its band (52-75%); 15% -> 40% at 40 games). 2026-10-19 retune (server override folded): was 0/5 rare (live server version of 2026-10-12; within budget, kept: 2A+H+S 71% -> 71% of N 23.87). 2026-10-19 halve (BF5): was 0/5. 2026-11-06 (CONTENT12, CONTENT11-2 a): the owner's live edit of 2026-11-02 folded in (health 6). 2026-11-16 (FOLD5, CONTENT11-2 a): the owner's live edit of 2026-11-07 folded in (attack 1, health 5, effects {\"flying\":true,\"triggers\":[{\"do\":\"spawnCard\",\"on\":\"onAttacked\",\"count\":1,\"defId\":\"bee-swarmling\"}]}). 2026-11-18 (FOLD7, owner 21:22 \"consider my edits\"): the owner's live edit of 2026-11-18 folded in (health 4, effects {\"flying\":true,\"triggers\":[{\"do\":\"spawnCard\",\"on\":\"onAttack\",\"count\":1,\"defId\":\"bee-swarmling\"}]}). 2026-12-31 (FOLD11): on Thistlewood's list by the owner's picks: a card of Pack 1 (it had no source and was out of play).",
     "devilryCost": 0,
     "mechanicLine": "none",
     "splashEffect": "none",
@@ -409,9 +409,9 @@
       }
     },
     "source": {
-      "kind": "map",
-      "id": "mf",
-      "node": "1-5"
+      "kind": "pack",
+      "tier": 1,
+      "map": "mf"
     }
   },
   {
@@ -27256,9 +27256,9 @@
     },
     "flavor": "The beetles and ants call it the cart. It never complains, and it never stops.",
     "source": {
-      "kind": "pack",
-      "tier": 1,
-      "map": "mf"
+      "kind": "map",
+      "id": "mf",
+      "node": "1-5"
     },
     "dmgType": "physical",
     "resist": [],
@@ -27267,7 +27267,7 @@
     "numericId": 521,
     "uuid": "f6ba652c-6e25-4956-a3a2-2ab6ea4717eb",
     "art": "art/cards/millipede-hauler.png",
-    "creatorNote": "2026-10-19 (card pass, package CB): 2/16 -> 1/16 (above its uncommon band (45-68%); 76.8% -> 54.3% at 400 games, band 45-68%). 2026-10-21 (BF5, two skills at most): cut darksight; keeps armor + onDeathSpawn. 2026-10-19 halve (BF5): was 1/16. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/8. 2026-10-21 human pass I (owner's hub skill costs): 1/17 -> 1/16. 2026-11-02 BAL9 rewards: the skirmish-exclusive reward of mu:7-1 (was truffle-piglet: on no list (cut by THEME4)); a new card of that map, picked at random (seeded) inside the fight's uncommon cap 2026-11-18 (DATAFIX): source pack m4 tier 2 -> map mu 7-1 (reward slots moved to cards new on their map, rarities at the list's cap; rewards-pass, bal9 JJ12). 2026-11-18 LVL10 (owner 21:22): armor from Level 4; Level 1 re-fit 1/16 -> 1/18. 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 95% L3 90% L10 100%! -> L1 95% L3 90% L10 98%; 1/18 -> 1/18; levelBonus 4:0/1 5:0/1 7:0/2 8:0/1 10:0/2 -> 5:0/1 7:0/2 8:0/1 10:0/2 (skills and their levels kept). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/18 -> 3/12 (Level 10 1/24 -> 4/13); armor 1 -> 1, L7 2; use L1 95% L3 91% L10 97%. 2026-12-06 (NAME1): first sighting of millipede; was Millipede Hauler. 2026-12-10 (RD1, owner 12-10 00:23: \"redesign, rebalance, reassign ALL the cards\"; SKDIST3 premieres): On Perish spawn (Map 13) -> Armor 1 (2 at Level 7) from Level 1, Delivery 1 from Level 3: the armoured cart that hauls for the ants; stats kept; use L1 96% L3 89% L10 94% -> L1 86% L3 88% L10 89%. 2026-12-10 (RD5, card power v3 400 games against the rarity band; owner 12-10 00:23: \"redesign, rebalance, reassign ALL the cards\"): power 40.3% weak (uncommon band 45-68), budget room: +2 Health; 3/12 -> 3/14; use L1 86% L3 88% L10 89% -> L1 93% L3 95% L10 95%. 2026-12-31 (FOLD11): the owner's live edit of 2026-12-28 folded in (effects {\"armor\":1} -> {\"triggers\":[{\"do\":\"drawCard\",\"on\":\"perTurn\",\"count\":1}]}). 2026-12-31 (FOLD11): source {\"kind\":\"map\",\"id\":\"mu\",\"node\":\"7-1\"} -> {\"kind\":\"pack\",\"tier\":1,\"map\":\"mf\"} (first met on Map 1).",
+    "creatorNote": "2026-10-19 (card pass, package CB): 2/16 -> 1/16 (above its uncommon band (45-68%); 76.8% -> 54.3% at 400 games, band 45-68%). 2026-10-21 (BF5, two skills at most): cut darksight; keeps armor + onDeathSpawn. 2026-10-19 halve (BF5): was 1/16. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/8. 2026-10-21 human pass I (owner's hub skill costs): 1/17 -> 1/16. 2026-11-02 BAL9 rewards: the skirmish-exclusive reward of mu:7-1 (was truffle-piglet: on no list (cut by THEME4)); a new card of that map, picked at random (seeded) inside the fight's uncommon cap 2026-11-18 (DATAFIX): source pack m4 tier 2 -> map mu 7-1 (reward slots moved to cards new on their map, rarities at the list's cap; rewards-pass, bal9 JJ12). 2026-11-18 LVL10 (owner 21:22): armor from Level 4; Level 1 re-fit 1/16 -> 1/18. 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 95% L3 90% L10 100%! -> L1 95% L3 90% L10 98%; 1/18 -> 1/18; levelBonus 4:0/1 5:0/1 7:0/2 8:0/1 10:0/2 -> 5:0/1 7:0/2 8:0/1 10:0/2 (skills and their levels kept). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/18 -> 3/12 (Level 10 1/24 -> 4/13); armor 1 -> 1, L7 2; use L1 95% L3 91% L10 97%. 2026-12-06 (NAME1): first sighting of millipede; was Millipede Hauler. 2026-12-10 (RD1, owner 12-10 00:23: \"redesign, rebalance, reassign ALL the cards\"; SKDIST3 premieres): On Perish spawn (Map 13) -> Armor 1 (2 at Level 7) from Level 1, Delivery 1 from Level 3: the armoured cart that hauls for the ants; stats kept; use L1 96% L3 89% L10 94% -> L1 86% L3 88% L10 89%. 2026-12-10 (RD5, card power v3 400 games against the rarity band; owner 12-10 00:23: \"redesign, rebalance, reassign ALL the cards\"): power 40.3% weak (uncommon band 45-68), budget room: +2 Health; 3/12 -> 3/14; use L1 86% L3 88% L10 89% -> L1 93% L3 95% L10 95%. 2026-12-31 (FOLD11): the owner's live edit of 2026-12-28 folded in (effects {\"armor\":1} -> {\"triggers\":[{\"do\":\"drawCard\",\"on\":\"perTurn\",\"count\":1}]}). 2026-12-31 (FOLD11): 7-1's reward -> the Thistle Baron's (1-5): first met on Map 1 by the owner's picks.",
     "levelSkills": {
       "3": {
         "delivery": 1

@@ -97,6 +97,7 @@
      "anvil-thrush",
      "beachcomber-sanderling",
      "beaver-builder",
+     "bee-drone",
      "bramble-sprout",
      "buck-brawler",
      "chipmunk-cavalry",
@@ -128,7 +129,6 @@
      "lotus-frog",
      "man-o-war",
      "marsh-mallow-hare",
-     "millipede-hauler",
      "muskrat-reedgatherer",
      "nutria-reedcutter",
      "open-ocean-hermit-crab",
@@ -167,6 +167,7 @@
      "barrow-leech-bat",
      "beachcomber-sanderling",
      "beaver-builder",
+     "bee-drone",
      "bramble-sprout",
      "buck-brawler",
      "chipmunk-cavalry",
@@ -194,7 +195,6 @@
      "lotus-frog",
      "marsh-mallow-hare",
      "matamata",
-     "millipede-hauler",
      "mosquito-cloud",
      "muskrat-reedgatherer",
      "myxozoan",
@@ -1003,6 +1003,7 @@
      "bearded-seal",
      "beaver-builder",
      "beaver-feller",
+     "bee-drone",
      "beetle-battering-ram",
      "beluga",
      "berserker-boar",
@@ -1208,7 +1209,6 @@
      "matamata",
      "megalodon-fossil",
      "migration-leader",
-     "millipede-hauler",
      "moat-snapper",
      "moon-jelly",
      "moonlit-assassin-bug",
@@ -2614,11 +2614,19 @@
    ]
   },
   "bee-drone": {
-   "source": "skirmish-unique",
+   "source": "pack",
    "where": [
-    "skirmish:mf 1-5",
+    "pack:bronze",
+    "pack:world1",
     "list:mf@1"
-   ]
+   ],
+   "proposed": {
+    "source": "pack",
+    "where": [
+     "pack:bronze",
+     "list:mf@1"
+    ]
+   }
   },
   "caustic-scorpion": {
    "source": "pack",
@@ -7495,23 +7503,13 @@
    }
   },
   "millipede-hauler": {
-   "source": "pack",
+   "source": "skirmish-unique",
    "where": [
-    "pack:bronze",
-    "pack:world1",
+    "skirmish:mf 1-5",
     "list:mf@1",
     "list:mu@8",
     "list:mz@10"
-   ],
-   "proposed": {
-    "source": "pack",
-    "where": [
-     "pack:bronze",
-     "list:mf@1",
-     "list:mu@8",
-     "list:mz@10"
-    ]
-   }
+   ]
   },
   "thorny-devil": {
    "source": "pack",
