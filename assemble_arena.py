@@ -221,12 +221,12 @@ def emoji_atlases():
             except Exception as e: print("emoji atlas: rebuild failed (%s); %s stays SVG" % (e, name))
         if not current(): continue
         meta = json.load(open(meta_fp, encoding="utf-8"))
-        # 2026-12-31 (OPT3): the sheet is cut in parts by tools/emoji/order.json: what the first screens show, what a fight and the other pages show, the rest by 60.
+        # 2026-12-31 (OPT3): the sheet is cut in parts by tools/emoji/order.json: what the first screens show, what the first fights show (OPT8), what later fights and the other pages show, the rest by 60.
         # The browser fetches a part when an emoji of it is on screen (one 704 KB sheet came before the first picture could show)
         import io
         from PIL import Image
         sheet, ord_, ks = Image.open(img_fp).convert("RGBA"), json.load(open(SCRATCH + "tools/emoji/order.json", encoding="utf-8")), meta["keys"]
-        groups = [[k for k in ord_[g] if k in ks] for g in ("start", "play")]; rest = [k for k in ks if k not in groups[0] and k not in groups[1]]
+        groups = [[k for k in ord_.get(g, []) if k in ks] for g in ("start", "fight", "play")]; rest = [k for k in ks if not any(k in g for g in groups)]
         meta["parts"] = []
         for n, keys in enumerate(groups + [rest[i:i + 60] for i in range(0, len(rest), 60)]):
             if not keys: continue

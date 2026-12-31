@@ -156,6 +156,10 @@ function makeCtx(opts){
   // ---- 3. the CSS
   ok(/img\.tw-emoji\.emo\{[^}]*background-repeat:no-repeat/.test(tpl), 'arena_template.html styles img.tw-emoji.emo');
   ok(/def emoji_atlases\(\):/.test(fs.readFileSync(path.join(ROOT, 'assemble_arena.py'), 'utf8')), 'assemble_arena.py builds the sheets in emoji_atlases()');
+  { // 2026-12-31 (OPT8): the first screens and the first fights have a sheet each; what the fight's bar shows is in one of them
+    const o = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/emoji/order.json'), 'utf8')), first = new Set(o.start.concat(o.fight)); ok(o.start.length < 100 && o.fight.length < 100 && first.size === o.start.length + o.fight.length && !o.play.some(k=> first.has(k)), 'start, fight and play share no emoji, the first two stay small');
+    const away = ['2694', '2764', '1fa99', '270b', '1f451', '1f392', '1f480', '26a1'].filter(k=> !first.has(k)); ok(!away.length, 'the fight bar draws from the first two sheets (tools/emoji/order.py): ' + away.join());
+    const app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8'), pre = app.slice(app.indexOf('function preloadFightAssets('), app.indexOf('function artPosOf(')); ok(/own\.has\(f\) && fieldArtOf\(k\)/.test(pre) && !/Object\.values\(FIELD_EFFECT_ART_KEY\)/.test(pre), 'a fight loads the weather cards it can meet, not all five'); }
   console.log(`emoji-atlas: ${n - fail}/${n} passed`);
   process.exit(fail ? 1 : 0);
 })();

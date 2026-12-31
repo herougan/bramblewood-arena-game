@@ -1,3 +1,8 @@
+## 2026-12-31 Package OPT8: the first fight's pictures (owner 12-30 23:58)
+- **Players:** the first fight downloads 78 KB instead of 1,184 KB, and Map 1's page 197 instead of 315 (`tools/emoji/order.py` plays two rounds on Maps 0-3 and puts what it sees in one sheet; the fight asked for nine sheets for twenty symbols). On Map 20 a fight with new cards takes 586 KB.
+- **Weather cards:** a fight loads the pictures of its own field and of the cards in it, not all five (347 KB); another one loads when it is drawn.
+- **Refers to:** (a) Poki's guide: first play before the rest · (b) load what the player will see next, nothing else.
+
 ## 2026-12-31 BATTLE3-a: the poison goo behind the numbers (with CARDFACE1)
 - **Players:** the poison pool on a unit, and the bubbles of a lethal dose, now lie behind the Attack and Health; the numbers stay clear.
 - **Refers to:** (a) Slay the Spire, exact numbers always readable (from memory) · (b) Visibility of system status (Nielsen).

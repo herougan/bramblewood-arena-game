@@ -20,7 +20,7 @@ Tools: `tools/perf/start_wait.js` (what a player waits, three devices), `tools/p
 | A11 | Second visit | page and version asked again, all scripts compiled again | from the device (service worker), checked behind | OPT6 | weak phone, second visit: usable after 4.2 s (was 15.5), offline in about 1 s |
 | A12 | Google sign-in script | loaded when? | only when the sign-in panel opens | OPT2 list | only when the sign-in panel opens |
 | A13 | `version.json` | every 20 min and on return | keep (0.1 KB), join with the card-changes check | OPT2 | kept: 0.1 KB every 20 min |
-| A14 | Fight pictures (floors, frames, scenes) | not measured yet | measure one fight | OPT4 | |
+| A14 | Fight pictures (floors, frames, scenes, symbols, weather cards) | first fight 1,184 KB, of it nine symbol sheets 652 and five weather cards 347 | the fight's own | OPT8 | first fight 78 KB (Map 1's page 197, was 315); Map 20 with new cards 586 KB |
 
 ## B. Server (Supabase, us-east-1; 24 ms of work, 240 ms a trip from Singapore)
 Last 24 h, edge log, one account in Admin Mode. Per-call table: `docs/perf/server-calls.md` (OPT2).

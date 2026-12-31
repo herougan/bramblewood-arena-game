@@ -10291,7 +10291,9 @@ function preloadFightAssets(m){
     Object.keys(d.effects || {}).forEach(k=>{ if(typeof SKILL_ICON !== 'undefined' && SKILL_ICON[k]) glyphs.add(SKILL_ICON[k]); }); });
   [1, 2].forEach(p=>{ const ch = m.players && m.players[p] && m.players[p].character; if(ch && ch.art) urls.add(ch.art); if(ch && ch.icon) glyphs.add(ch.icon); });
   try{ const fr = matchFieldRules(m); matchFieldCondRows(m, fr).forEach(row=>{ const a = fieldArtOf(fieldArtKeyOfRow(row, fr)); if(a) urls.add(a); }); }catch(e){}
-  try{ Object.values(FIELD_EFFECT_ART_KEY).forEach(k=>{ const a = fieldArtOf(k); if(a) urls.add(a); }); }catch(e){}
+  // 2026-12-31 (OPT8): the weather cards of this fight's field and of the cards in it; all five (347 KB) came with every first fight. Another one loads when it is drawn
+  try{ const own = new Set([(matchFieldRules(m) || {}).field]); ids.forEach(id=>{ const d = defs[id]; if(d.field) own.add(d.field.id); if((d.effects || {}).rainmaker) own.add('rain'); });
+    Object.entries(FIELD_EFFECT_ART_KEY).forEach(([f, k])=>{ const a = own.has(f) && fieldArtOf(k); if(a) urls.add(a); }); }catch(e){}
   try{ Object.values(CARD_BACKINGS).forEach(b=>{ if(b && b.art) urls.add(b.art); }); }catch(e){}
   try{ if([...ids].some(id=>{ const e = defs[id].effects || {}; return e.arrow || e.fireArrow || e.iceArrow; })){ if(ARROW_PNG) urls.add(ARROW_PNG); if(FIRE_ARROW_PNG) urls.add(FIRE_ARROW_PNG); } }catch(e){}
   urls.forEach(u=>{ if(!u || /^art\//.test(u)) return; try{ const img = new Image(); img.decoding = 'async'; img.src = u; if(img.decode) img.decode().catch(()=>{}); fightPreloadHold.push(img); }catch(e){} });
