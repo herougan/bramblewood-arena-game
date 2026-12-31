@@ -50,7 +50,10 @@ function getDraftableIds(includeHidden){
   const defs = getCardDefs();
   return Object.keys(defs).filter(id=>!defs[id].token && !defs[id].test && !defs[id].hero && defs[id].cardType!=='materia' && !defs[id].derivedFrom && (includeHidden || !isCardHiddenForPlayer(defs[id])) && !hofBlocked(defs[id], defs));
 }
+<<<<<<<< HEAD:assets/js/appl00.853ff21805.js
 function nowIso(){ return new Date().toISOString(); }
+========
+>>>>>>>> opt5c:assets/js/appl00.c76b0e22f2.js
 async function logTxn(entry){
   entry.at = nowIso();
   entry.source = entry.source || 'Codex';
@@ -248,6 +251,7 @@ function settleBlossoms(m){
   if(n > 0){ grantCurrency('blossoms', n); m.conquestBlossomsEarned = (m.conquestBlossomsEarned || 0) + n; }
   return n;
 }
+<<<<<<<< HEAD:assets/js/appl00.853ff21805.js
 function unlockCardForPlayer(id, source, copyOpts){
   if(!id || !CARD_DEFS_BASELINE[id] && !liveCards[id]) return false;
   if(isEasterEgg(liveCards[id] || CARD_DEFS_BASELINE[id]) && !EASTER_EGG_GRANT_SOURCES.has(source)) return false;
@@ -268,6 +272,8 @@ function unlockCardForPlayer(id, source, copyOpts){
   try{ if(canLeadDef(d) && source !== 'admin' && !loadDialogueFlags()['lesson:leaders']){ setDialogueFlag('lesson:leaders', true); pendingLeaderLesson = id; setTimeout(maybeLeaderLesson, 1500); } }catch(e){}
   return true;
 }
+========
+>>>>>>>> opt5c:assets/js/appl00.c76b0e22f2.js
 function lumberDrawNudges(m){
   if(!m || m.over || m.adminTest || m.mode==='sandbox' || !pitchAllowedIn(m) || m.players[1] == null) return;
   const me = m.players[viewerHandPid(m)] || m.players[1], defs = getCardDefs();
@@ -4038,12 +4044,6 @@ function recordRecentOpponent(entry){
   try{ localStorage.setItem(RECENT_OPP_KEY, JSON.stringify(list.slice(0, 40))); }catch(e){}
 }
 function kitUsesUsed(m){ return m ? (m.itemsUsed|0) : 0; }
-function packCardReached(d, reach){
-  if(reach === Infinity) return true;
-  const s = cardSourceOf(d); if(!basicPackTierOf(d) && (s.kind !== 'pack' || Number(s.tier) === 11)) return true;
-  { const f = cardFirstMapList(d), pt = f ? null : basicPackTierOf(d); if(f ? reach < f.n : pt && reach < (PACK_TIER_FROM_MAP[pt] != null ? PACK_TIER_FROM_MAP[pt] : packMapRange(pt)[0])) return false; }
-  return rarityRevealedForPlayer(d.rarity, reach);
-}
 function packCoverArt(pack, k){
   const ids = packCoverCandidates(pack); if(!ids.length) return '';
   const defs = getCardDefs();

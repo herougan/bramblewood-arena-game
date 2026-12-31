@@ -474,6 +474,7 @@ function antiqueCheck(d, defs){
   }
   return {ok:true};
 }
+<<<<<<<< HEAD:assets/js/appl02.82e836b61a.js
 function cloudCardData0(r){ return keepNewBaselineFields(r && r.id, dropCataphractOnReady(r && r.id, cloudCardData00(r))); }
 function keepNewBaselineFields(id, d){
   const base = id && CARD_DEFS_BASELINE[id]; if(!d || !base) return d;
@@ -488,6 +489,8 @@ function cloudCardData00(r){
   Object.keys(d).forEach(k=>{ if(k !== '__patch' && k !== '__ledger') out[k] = d[k]; });
   return migrateWorthyToBounty(out);
 }
+========
+>>>>>>>> opt5c:assets/js/appl02.e7a3009ad9.js
 function persistMapLayouts(){ try{ localStorage.setItem(MAP_LAYOUT_KEY, JSON.stringify(mapLayoutOverrides)); }catch(e){} }
 async function publishMapLayout(mapId){
   const positions = mapLayoutOverrides[mapId] || null;
@@ -790,7 +793,6 @@ function codexStatsHTML(defs){
 }
 function refreshCodexStats(){ const box = document.getElementById('codexStatsBox'); if(box) box.outerHTML = codexStatsHTML(codexStatsDefs || getCardDefs()); }
 function saveCodexFilters(){ const o = Object.assign({}, codexFilter); delete o.showTest; uiStickySave('codex', o); }
-function codexReloadSticky(){ try{ const o = uiSticky('codex'); delete o.showTest; Object.assign(codexFilter, o); codexViewMode = codexViewModeStored(); codexSeparate = codexSeparateStored(); codexFlatById = localStorage.getItem('bramblewood_codex_flat_v1') === '1'; }catch(e){} }
 function codexCardKind(d){
   if(!d) return 'creature';
   if(d.cardType === 'equipment') return 'equipment';
@@ -2002,6 +2004,7 @@ function wireAchievementsPanel(){
     });
   });
 }
+<<<<<<<< HEAD:assets/js/appl02.82e836b61a.js
 function cloudAuthBusyAdd(d){ cloudAuthBusy = Math.max(0, cloudAuthBusy + d); if(d > 0) cloudAuthBusyAt = Date.now(); cloudPendingChanged(); }
 function ui12ScheduleCloudRetry(uid){
   const wait = ui12CloudRetryN < 6 ? 15000 : 60000; ui12CloudRetryN++;
@@ -2070,6 +2073,8 @@ async function cloudSignIn(email, password){
   setCloudPill(true, 'Cloud sync active');
   return data;
 }
+========
+>>>>>>>> opt5c:assets/js/appl02.e7a3009ad9.js
 function gsiLoad(timeoutMs){
   if(typeof window !== 'undefined' && window.google && window.google.accounts && window.google.accounts.id) return Promise.resolve(window.google);
   if(gsiLoadPromise) return gsiLoadPromise;
@@ -2087,7 +2092,6 @@ function gsiLoad(timeoutMs){
 }
 function gsiRandomNonce(){ const a = new Uint8Array(16); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach((_, i)=>{ a[i] = Math.floor(Math.random() * 256); }); return [...a].map(b=> b.toString(16).padStart(2, '0')).join(''); }
 async function gsiSha256Hex(text){ const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)); return [...new Uint8Array(buf)].map(b=> b.toString(16).padStart(2, '0')).join(''); }
-function fix3RememberAuthReturn(){ try{ const sp = fix3AuthSpot(); if(sp) sessionStorage.setItem(FIX3_AUTH_RETURN_KEY, JSON.stringify(sp)); }catch(e){} }
 function authFormHTML(prefix){
   const online = isHostedOnline();
   return `<div class="auth-form" id="${prefix}AuthForm">
@@ -2135,14 +2139,6 @@ function updateRatingForRaid(rating, bossStrength, won){
   const expected = 1/(1+Math.pow(10, (oppRating-rating)/400));
   const delta = Math.round(K * ((won?1:0) - expected));
   return {newRating: rating + delta, delta};
-}
-function grantCurrency(kind, amount){
-  walletAdopt();
-  if(!CURRENCY_META[kind] || !(amount>0)) return;
-  if(kind === 'kroon' && KROONI_RETIRED) return;
-  myCurrencies[kind] = (myCurrencies[kind]||0) + amount; walletGranted(kind, amount);
-  try{ if(typeof cheat2NoteGrant === 'function') cheat2NoteGrant(kind, amount); }catch(e){}
-  saveCurrencies();
 }
 function econPay(src, kind, n){
   n = Number(n) || 0; if(n <= 0) return 0; const m = econMult(src, kind); if(m === 1) return Math.round(n);
@@ -2592,16 +2588,6 @@ function renderBrambleGrid(){
   const cl = document.getElementById('brClear'); if(cl) cl.onclick = ()=>{ brambleFilter = {q:'', origin:'', fx:'', own:'', sort:''}; uiStickySave('brambles', brambleFilter); renderCodex(); };
   try{ wireCardTileFlourish(grid); }catch(e){}
 }
-function switchActiveDeck(id){
-  const d = myDecks.find(x=>x.id===id);
-  if(!d) return;
-  activeDeckId = id; saveActiveDeckId();
-  myDeckCounts = Object.assign({}, d.counts||{}); myDeckLooks = d.looks ? JSON.parse(JSON.stringify(d.looks)) : legacyDeckLooks(myDeckCounts);
-  myCharacterId = d.characterId || 'castle';
-  myLeaderId = deckLeaderIdOf(d);
-  deckGlobalsLoading = true;
-  try{ saveMyDeck(); saveMyCharacter(); saveMyLeader(); } finally { deckGlobalsLoading = false; }
-}
 function deckSlotsOwned(){
   let n = 0; try{ n = parseInt(localStorage.getItem(DECK_SLOTS_KEY) || '0', 10) || 0; }catch(e){}
   const have = (typeof myDecks !== 'undefined' && myDecks) ? myDecks.length : 1;
@@ -2631,6 +2617,7 @@ function renameDeck(id, name){
   saveMyDecks();
 }
 function saveHero(){ try{ localStorage.setItem(HERO_KEY, JSON.stringify(myHero)); }catch(e){} try{ soonCheckMilestones(); }catch(e){} }
+<<<<<<<< HEAD:assets/js/appl02.82e836b61a.js
 function heroXpState(h){
   let L = Math.max(1, Math.min(HERO_MAX_LEVEL, (h && h.lvBase) | 0 || 1)), B = Math.max(0, Number(h && h.xpB) || 0), M = Math.max(0, Number(h && h.xpM) || 0);
   while(L < HERO_MAX_LEVEL){
@@ -2647,6 +2634,8 @@ function heroXpState(h){
   const into = fB + fM + eM + eB;
   return {level: L, max: false, need: s.need, into, sec: s, fill: {battle: fB, materia: fM, eitherM: eM, eitherB: eB}, wait: {battle: waitB, materia: waitM}};
 }
+========
+>>>>>>>> opt5c:assets/js/appl02.e7a3009ad9.js
 function heroPointsSpent(h){ return h.alloc.atk*HERO_COSTS.atk + h.alloc.hp*HERO_COSTS.hp + h.alloc.speed*HERO_COSTS.speed; }
 function heroPointsFree(h){ return heroPointsForLevel(heroLevelOf(h).level) - heroPointsSpent(h); }
 function heroSkillOffer(h, atLevel){
@@ -2684,7 +2673,10 @@ function heroHallLevelFlourish(body){
   card.classList.remove('is-levelling'); void card.offsetWidth; card.classList.add('is-levelling');
   setTimeout(()=> card.classList.remove('is-levelling'), 1500);
 }
+<<<<<<<< HEAD:assets/js/appl02.82e836b61a.js
 function reloadCardSockets(){ try{ const o = JSON.parse(localStorage.getItem(SOCKETS_KEY)||'{}'); myCardSockets = o && typeof o === 'object' ? o : {}; }catch(e){ myCardSockets = {}; } }
+========
+>>>>>>>> opt5c:assets/js/appl02.e7a3009ad9.js
 function gemFuseProblem(kind){ if(!MATERIA_KINDS.some(m=> m.id === kind)) return 'no-gem'; if((materiaStore()[kind]||0) < 2) return 'few'; if(!canAffordCost(GEM_FUSE_COST)) return 'short'; return null; }
 function socketKind(k){ const m = MATERIA_KINDS.find(x=> x.id === k); if(m) return m; const p = gemParts(k);
   if(p.length > 1) return socketKind(p[0]); const b = /^(\w+)2$/.exec(k || ''), bm = b && MATERIA_KINDS.find(x=> x.id === b[1]); return bm ? {id: k, icon: bm.icon, name: bm.name, greater: true, base: bm.id} : null; }
@@ -2972,6 +2964,7 @@ function livePushRaidAttempt(a, onDone){
   sbClient.from('raid_week_attempts').insert({boss_id: a.bossId, cycle: a.cycle, owner_id: cloudUserId, display_name: a.name, avatar: a.avatar, deck: publicDeck(a.deck), damage: Math.max(0, Math.min(10000, a.damage|0)), won: !!a.won})
     .then(({error})=>{ if(liveTableMissing(error)) LiveData.available = false; onDone && onDone(!error); }, ()=> onDone && onDone(false));
 }
+<<<<<<<< HEAD:assets/js/appl02.82e836b61a.js
 function progressUnionCloud(cloud){
   let ahead = false;
   Object.keys(PROGRESS_MERGE_KEYS).forEach(k=>{ try{
@@ -2983,6 +2976,8 @@ function progressUnionCloud(cloud){
   mySeenCardIds = null;
   return ahead;
 }
+========
+>>>>>>>> opt5c:assets/js/appl02.e7a3009ad9.js
 function setDialogueSpeed(v){ try{ localStorage.setItem(DIALOGUE_SPEED_KEY, DIALOGUE_SPEEDS[v] ? v : 'medium'); }catch(e){} }
 function dialogueSpeedMul(){ return DIALOGUE_SPEEDS[dialogueSpeed()] || 1; }
 function dialogueWait(ms){ return new Promise(res=>{ let t = 0, left = ms; const done = tapped=>{ clearTimeout(t); if(dialogueAdvance === done) dialogueAdvance = null; res(!!tapped); };
@@ -3338,7 +3333,6 @@ function dopaItemGot(ids, delay){
     dopaItems = items.slice();
     if(!dopaQueue('item', ()=>{ const list = dopaItems; dopaItems = null; return FX.V.itemGet(list, {at: tap, level}); })) dopaItems = null; }, delay);
 }
-function dopa2On(fn){ return dopaFxLevel() !== 'none' && !!(window.FX && FX.V && typeof FX.V[fn] === 'function'); }
 function dopa2AchvStamp(ids, rush, done){
   if(!dopa2On('achvStamp')) return false;
   const level = dopaFxLevel(), sr = ids.map(id=> (ACHIEVEMENT_DEFS.find(d=> d.id === id) || {}).title || id).join(', ');
@@ -5448,7 +5442,6 @@ function takeFightTicket(mode, nodeKey){
   return t.id;
 }
 function fightPayPut(v){ try{ if(Object.keys(v).length) localStorage.setItem(FIGHT_PAY_KEY, JSON.stringify(v)); else localStorage.removeItem(FIGHT_PAY_KEY); }catch(e){} }
-function fightPayTake(id){ const v = fightPayRead(); if(!v[id]) return false; delete v[id]; fightPayPut(v); return !fightPayRead()[id]; }
 function advanceDungeonWave(m, carry){
   const d = m.dungeon, P2 = m.players[2], E = m.engine; if(!d) return;
   d.wave++; d.startRound = m.round + 1;
@@ -10538,42 +10531,6 @@ function wireFriendsExtras(root){
   const sug = box.querySelector('#frSuggest.is-waiting');
   if(sug) setTimeout(()=>{ if(!sug.isConnected) return; npcSuggestRevealed = true; sug.hidden = false; sug.classList.remove('is-waiting'); sug.classList.add('is-in'); }, 1000);
 }
-function renderFriends(){
-  const root = document.getElementById('view-friends'); if(!root) return;
-  if(!isSignedIn()){
-    root.innerHTML = `<div class="panel fr-panel"><h2>👥 Friends</h2><p class="panel-sub">Add friends, see who’s online, and invite them to private matches.</p><button type="button" class="btn primary" id="frSignInBtn">Sign in to use Friends</button>
-      <div id="frExtras">${friendsExtrasHTML(0)}</div></div>`;
-    document.getElementById('frSignInBtn').onclick = ()=> requireSignIn('to use Friends', ()=>{ switchTab('friends'); });
-    wireFriendsExtras(root);
-    return;
-  }
-  if(!Social.ready){
-    const notReady = !Social.checked ? '<p class="panel-sub">Connecting…</p>'
-      : Social.initError==='network' ? netErrorHTML(TX('net.friends-failed'), 'friends', ()=>{ Social.checked = false; Social.initError = null; renderFriends(); })
-      : '<p class="panel-sub">Friends aren’t switched on yet — the database update still needs to be applied.</p>';
-    root.innerHTML = `<div class="panel fr-panel"><h2>👥 Friends</h2>${notReady}<div id="frExtras">${friendsExtrasHTML(0)}</div></div>`;
-    wireFriendsExtras(root);
-    if(!Social.checked) socialInit().then(()=>{ if(currentTab==='friends') renderFriends(); });
-    return;
-  }
-  socialLive(); cloudLook(10000);
-  net1RefreshFriendsSeen();
-  root.innerHTML = `<div class="panel fr-panel">
-      <div class="fr-head"><h2>👥 Friends</h2>
-        <div class="fr-code" title="Share this so friends can add you">Your code <b id="frMyCode">${escapeHtml(Social.myCode||'——')}</b> <button type="button" class="btn small ghost" id="frCopyCode">Copy</button></div></div>
-      <form class="fr-search" id="frSearchForm" role="search">
-        <input data-text-filter autocomplete="off" type="search" id="frSearchInput" placeholder="Friend code or player name" value="${escapeAttr(Social.searchTerm)}" aria-label="Friend code or player name">
-        <button type="submit" class="btn primary">Search</button>
-      </form>
-      <div id="frSearchResults">${searchResultsHTML()}</div>
-      <div id="frLists">${friendsListHTML()}</div>
-      ${Social.outgoingInvite ? `<div class="fr-waiting" id="frWaiting">⏳ Waiting for <b>${escapeHtml(((Registry.users._cache.get(Social.outgoingInvite.to_id)||{}).display_name)||'your friend')}</b> to accept… <button type="button" class="btn small ghost" id="frCancelInvite">Cancel invite</button></div>` : ''}
-      <div id="frExtras">${friendsExtrasHTML(socialBuckets().friends.length)}</div>
-    </div>`;
-  wireFriends();
-  wireFriendsExtras(root);
-}
-function renderFriendsListOnly(){ const el = document.getElementById('frLists'); if(el){ el.innerHTML = friendsListHTML(); } }
 async function socialRemove(otherId){
   const r = Social.rows.find(r=> (r.requester_id===otherId && r.addressee_id===cloudUserId) || (r.addressee_id===otherId && r.requester_id===cloudUserId));
   if(!r) return;
@@ -10603,7 +10560,6 @@ async function cancelMyInvite(){
 }
 function marketCurrencies(){ return Object.keys(CURRENCY_META).filter(k=> k==='gold' || k==='gems').map(k=> Object.assign({id:k}, CURRENCY_META[k])); }
 function marketNet(price){ return Math.max(1, Math.floor((Math.floor(Number(price)||0) * Math.round((1-MARKET_FEE)*100)) / 100)); }
-function rpcMissing(err){ const code = String((err && err.code) || ''), msg = String((err && (err.message || err.details)) || ''); return code === 'PGRST202' || code === '42883' || /could not find the function/i.test(msg); }
 async function rpcV2(name, args){
   if(!marketV2Missing[name]){
     const r = await sbClient.rpc(name + '_v2', args);

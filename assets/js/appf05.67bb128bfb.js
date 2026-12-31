@@ -150,6 +150,10 @@ function dropStaleArtPath(id, d){
   const base = CARD_DEFS_BASELINE[id]; if(!base || !base.art) return d;
   return Object.assign({}, d, {art: base.art});
 }
+<<<<<<<< HEAD:assets/js/appf05.67bb128bfb.js
+========
+function net1OvrSlim(r){ return r.deleted ? r : {id: r.id, data: r.data, deleted: r.deleted, deleted_snapshot: null, updated_at: r.updated_at}; }
+>>>>>>>> opt5c:assets/js/appf05.afc24f2c23.js
 function net1OvrCacheWrite(rows, at, merge){
   try{
     let cache = merge ? JSON.parse(localStorage.getItem(NET1_OVR_CACHE_KEY) || 'null') : {build: NET1_OVR_FMT, at, rows: {}};
@@ -544,13 +548,52 @@ async function applySessionIdentityInner(user){
   if(cloudSyncSettled() && isSignedIn() && fix3SignupPending(uid)){ fix3SetSignupPending(null); try{ livePushProgress(true); }catch(e){} }
   try{ if(cloudSyncSettled() && isSignedIn() && !hasChosenName()) setTimeout(()=>{ if(!hasChosenName()) openNamePrompt(); }, 600); }catch(e){}
 }
+function showNameLenMsg(input, msgEl, onSubmit){
+  if(!input || !msgEl) return;
+  const v = String(input.value || '').trim(), ok = nameLongEnough(v);
+  if(ok || (!onSubmit && msgEl.hidden)){ msgEl.hidden = true; input.removeAttribute('aria-invalid'); input.classList.remove('name-too-short'); return; }
+  msgEl.textContent = v ? `Names need at least ${NAME_MIN_LEN} characters (${Array.from(v).length} so far).` : `Pick a name of at least ${NAME_MIN_LEN} characters.`;
+  msgEl.hidden = false; input.setAttribute('aria-invalid', 'true'); input.classList.add('name-too-short');
+  if(onSubmit && !(input._bwShookAt && Date.now() - input._bwShookAt < 200)){ input._bwShookAt = Date.now(); input.classList.remove('name-shake'); void input.offsetWidth; input.classList.add('name-shake'); try{ SoundKit.deny && SoundKit.deny(); }catch(e){} }
+}
 function cloudTestOffline(){ try{ return !!navigator.webdriver && !window.__bwAllowCloud; }catch(e){ return false; } }
+<<<<<<<< HEAD:assets/js/appf05.67bb128bfb.js
+========
+function resetCloudIdentity(){
+  cloudUserId = null; cloudIsAnonymous = true; cloudUserEmail = null; cloudUserLabel = null; cloudUserAvatar = null;
+  cloudSessionUser = null;
+  if(typeof socialTeardown==='function') socialTeardown();
+  cloudCardAdmin = false; try{ syncAdminModeToAccount(); }catch(e){}
+  try{ cloudPremium = false; }catch(e){}
+  if(typeof matchHistoryList!=='undefined') matchHistoryList = null;
+  setCloudPill(true, 'Playing as guest — progress saved on this device');
+}
+>>>>>>>> opt5c:assets/js/appf05.afc24f2c23.js
 async function signOutAndSwitch(){
   const real = isSignedIn();
   await cloudSignOut();
   if(real){ try{ Object.keys(localStorage).filter(k=> /^(bramblewood|bw_)/.test(k) && !DEVICE_SETTING_KEYS.test(k) && k !== FIGHT_PAY_KEY).forEach(k=> localStorage.removeItem(k)); sessionStorage.clear(); }catch(e){} }
   location.reload();
 }
+<<<<<<<< HEAD:assets/js/appf05.67bb128bfb.js
+========
+async function walletSettle(cur, uid, load){
+  if(!walletMine(cur, uid, load) && walletRec(uid)){ const { data, error } = await walletAsk(uid); if(error || !data || uid !== cloudUserId) return null; cur = data; }
+  if(walletMine(cur, uid, load)){ walletKnow(cur, uid); return true; }
+  walletTake(cur, uid); return false;
+}
+function walletTake(cur, uid){
+  myCurrencies = {gold:Number(cur.gold)||0, gems:Number(cur.gems)||0, dust:Number(cur.dust)||0, metal:Number(cur.metal)||0,
+    raidPoints: cur.raid_points!=null ? Number(cur.raid_points) : 3, raidPointsUpdatedAt: cur.raid_points_updated_at || null,
+    kroon: Number((myCurrencies && myCurrencies.kroon) || 0), laurels: Number((myCurrencies && myCurrencies.laurels) || 0),
+    kibble: Number((myCurrencies && myCurrencies.kibble) || 0), food: Number((myCurrencies && myCurrencies.food) || 0), beer: Number((myCurrencies && myCurrencies.beer) || 0),
+    raidShards: cur.raid_shards && typeof cur.raid_shards === 'object' && (Object.keys(cur.raid_shards).length || walletRec(uid)) ? raidShardsClean(cur.raid_shards) : raidShardsClean(myCurrencies && myCurrencies.raidShards),
+    blossoms: cur.blossoms != null ? Math.max(0, Number(cur.blossoms)||0) : Math.max(0, Number((myCurrencies && myCurrencies.blossoms) || 0))};
+  walletSeenAt = Date.now(); walletPut({uid, at: cur.updated_at, b: walletRow(cur), s: [], t: null}); saveCurrencies(true);
+}
+function walletGranted(kind, n){ const v = walletAny(); if(v && kind in WALLET_CAP){ v.g = v.g || {}; v.g[kind] = (Number(v.g[kind]) || 0) + n; walletPut(v); } }
+function cloudShardsRefused(error){ return !!error && error.code !== 'PGRST204' && error.code !== '42703' && /raid_shards/i.test(error.message || '') && !/could not find|column/i.test(error.message || ''); }
+>>>>>>>> opt5c:assets/js/appf05.afc24f2c23.js
 function cloudPushCurrencies(){
   if(!sbClient || !isSignedIn() || !cloudSyncSettled()) return;
   if(cloudCurPushQueued) return cloudCurPushQueued;
@@ -583,6 +626,18 @@ function net1Serial(key, job){
   s.flight = tail;
   return p;
 }
+async function cloudCardRows(uid, cols){
+  const rows = [];
+  for(;;){
+    let q = sbClient.from('player_card_unlocks').select(cols, {count: 'exact'}).eq('profile_id', uid); if(rows.length) q = q.gt('card_id', rows[rows.length - 1].card_id);
+    const { data, error, count } = await q.order('card_id');
+    if(error || !Array.isArray(data)) return {data: null, error: error || {message: 'no card rows'}};
+    rows.push(...data);
+    if(data.length >= (Number.isFinite(count) ? count : data.length < 1000 ? 0 : Infinity)) return {data: rows, error: null};
+    if(!data.length) return {data: null, error: {message: 'card rows cut short'}};
+  }
+}
+function deckSyncTomb(id, now){ if(!id) return; const t = deckSyncRead(deckSyncKey(DECK_SYNC_TOMBS_KEY)); t[id] = now || Date.now(); deckSyncWrite(deckSyncKey(DECK_SYNC_TOMBS_KEY), t); }
 function deckSyncFlush(){
   if(deckSyncTimer){ clearTimeout(deckSyncTimer); deckSyncTimer = null; }
   if(!sbClient || !isSignedIn()){ setDeckSyncState('idle'); return Promise.resolve(); }
@@ -685,9 +740,17 @@ function castleCreditMigrate(){
   if(ch) try{ localStorage.setItem(CASTLE_CREDIT_KEY, JSON.stringify(cr)); }catch(e){}
   return cr;
 }
+<<<<<<<< HEAD:assets/js/appf05.67bb128bfb.js
 function deckLeaderIdOf(d){ let ld = null; try{ ld = d && d.leaderId && getCardDefs()[d.leaderId]; }catch(e){} return ld && !(!ld.cardType || ld.cardType === 'unit') ? DECK_DEFAULT_LEADER_ID : ((d && d.leaderId) || DECK_DEFAULT_LEADER_ID); }
 function loadHero(){ try{ const h = JSON.parse(localStorage.getItem(HERO_KEY)||'null'); if(h && HERO_PEOPLES[h.people]) return heroXpMigrate(Object.assign({xp:0, alloc:{atk:0,hp:0,speed:0}, picks:{}, materia:{}, battles:0, wins:0}, h)); }catch(e){} return null; }
 function heroXpToNext(L){ return Math.round(10 + 1.5*L + 0.04*L*L); }
+========
+function saveMyDeck(){ if(deckDraftActive()) return markDeckDirty(); try{ localStorage.setItem('bramblewood_arena_deck', JSON.stringify(myDeckCounts)); }catch(e){} try{ saveDeckLooks(); }catch(e){}   if(typeof syncActiveDeckFromGlobals==='function') syncActiveDeckFromGlobals(); }
+function deckLeaderIdOf(d){ let ld = null; try{ ld = d && d.leaderId && getCardDefs()[d.leaderId]; }catch(e){} return ld && !(!ld.cardType || ld.cardType === 'unit') ? DECK_DEFAULT_LEADER_ID : ((d && d.leaderId) || DECK_DEFAULT_LEADER_ID); }
+function loadHero(){ try{ const h = JSON.parse(localStorage.getItem(HERO_KEY)||'null'); if(h && HERO_PEOPLES[h.people]) return heroXpMigrate(Object.assign({xp:0, alloc:{atk:0,hp:0,speed:0}, picks:{}, materia:{}, battles:0, wins:0}, h)); }catch(e){} return null; }
+function heroXpToNext(L){ return Math.round(10 + 1.5*L + 0.04*L*L); }
+function heroXpSections(L){ const need = heroXpToNext(L), a = Math.round(need / 3); return {need, battle: a, materia: a, either: need - 2 * a}; }
+>>>>>>>> opt5c:assets/js/appf05.afc24f2c23.js
 function heroSkillValue(L){ return 1 + Math.floor(L/25); }
 function heroRarityForLevel(L){ let r = 'common'; HERO_RARITY_STEPS.forEach(([at, k])=>{ if(L >= at) r = k; }); return r; }
 function materiaStore(){
@@ -723,6 +786,12 @@ function liveRefuse(cfg, errs){
 }
 function liveReportCancel(){ if(liveReportTimer){ clearTimeout(liveReportTimer); liveReportTimer = null; } }
 function loadAsyncGhosts(){ try{ return JSON.parse(localStorage.getItem(ASYNC_GHOSTS_KEY)||'[]') || []; }catch(e){ return []; } }
+<<<<<<<< HEAD:assets/js/appf05.67bb128bfb.js
+========
+function liveTableMissing(error){ return !!error && (/does not exist|schema cache|relation/i.test(error.message||'') || error.code==='42P01' || error.code==='PGRST205'); }
+function sf1Saves(d){ try{ const o = JSON.parse((d && d[SF1_SAVES]) || '{}'); return o && typeof o === 'object' ? o : {}; }catch(e){ return {}; } }
+function sf1Last(last, row){ const at = sf1Saves(row)[sf1Device()]; return (sf1Open(last).find(q=> Date.parse(q.at) === at)) || last; }
+>>>>>>>> opt5c:assets/js/appf05.afc24f2c23.js
 async function livePullProgress(){
   if(!sbClient || !cloudUserId) return false;
   if(LiveData.available===false) return true;
@@ -1802,6 +1871,49 @@ function renderWildpaths(){
   root.querySelectorAll('[data-wp]').forEach(g=> g.addEventListener('pointerdown', e=>{ if(e.pointerType === 'touch') renderWildpaths.tapTip = true; }));
   if(!renderWildpaths.tipWired){ renderWildpaths.tipWired = true; addEventListener('scroll', ()=>{ const t = document.getElementById('wpTip'); if(t) t.hidden = true; }, {passive:true, capture:true}); }
 }
+<<<<<<<< HEAD:assets/js/appf05.67bb128bfb.js
+========
+function renderDeckSectionInner(){
+  const root = document.getElementById('view-deck'); pageBackOverride = null;
+  setTimeout(()=> addTentPoles(root), 0);
+  if(!deckEditingId && !deckShowList && deckSubTab==='list' && myDecks.some(d=> d.id===activeDeckId)) deckEditingId = activeDeckId;
+  if(deckEditingId){
+    if(activeDeckId!==deckEditingId){ endDeckDraft(); switchActiveDeck(deckEditingId); }
+    deckDraftOn = true;
+    document.getElementById('deckSaveBar')?.remove();
+    root.innerHTML = `<div class="play-subtabs-row deck-switch-row">
+        <div class="deck-switcher" role="tablist" aria-label="Your decks">
+          ${myDecks.map(d=> `<button type="button" class="deck-chip ${d.id===deckEditingId?'on':''}" data-switchdeck="${d.id}" role="tab" aria-selected="${d.id===deckEditingId}"${d.id===deckEditingId?' title="Click to rename"':''}>${d.id===mainDeckId?'<span class="dc-star" title="Main deck: the one you play with">★</span>':''}${escapeHtml(d.name)}${deckIsLegal(d)?'':'<span class="dc-warn" title="Not ready to play: needs exactly '+DECK_SIZE+' cards">!</span>'}</button>`).join('')}
+          <button type="button" class="deck-chip deck-chip-new" id="deckNewChip" title="New deck" aria-label="New deck">➕</button>
+        </div>
+        <div class="play-subtabs-actions">
+          ${deckEditingId===mainDeckId ? `<span class="deck-main-tag ne-main-tag" title="${escapeAttr(TX('ui.ui4-main-deck-sub'))}"><b>★ ${escapeHtml(TX('ui.ui4-main-deck'))}</b><small>${escapeHtml(TX('ui.ui4-main-deck-sub'))}</small></span>`   : '<button type="button" class="btn small" id="deckMakeMainBtn" title="Play with this deck">★ Make main deck</button>'}
+          <button type="button" class="btn small ghost" id="deckListBtn" title="${escapeAttr(TX('ui.deck2-my-decks'))}" aria-label="${escapeAttr(TX('ui.deck2-my-decks'))}">☰</button>
+          ${(()=>{ const only = myDecks.length <= 1, tip = TX(only ? 'ui.ui51-deck-delete-only' : 'ui.ui51-deck-delete-tip'); return `<button type="button" class="btn small ghost dm-delete" id="deckDeleteBtn" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}"${only ? ' aria-disabled="true"' : ''}>🗑</button>`; })()  }
+        </div>
+      </div>
+      <div id="deckBuilderBody"></div>`;
+    root.querySelectorAll('[data-switchdeck]').forEach(b=> b.addEventListener('click', ()=>{ if(b.dataset.switchdeck === deckEditingId){ startDeckRename(b, b.dataset.switchdeck); return; } deckLeaveGuard(()=>{ endDeckDraft(); deckEditingId = b.dataset.switchdeck; renderDeckSection(); }); }));
+    document.getElementById('deckNewChip').addEventListener('click', e=>{ if(deckSlotDenied(e.currentTarget)) return;   deckLeaveGuard(()=>{ endDeckDraft(); const d = createNewDeck(); deckEditingId = d.id; renderDeckSection(); }); });
+    const mm = document.getElementById('deckMakeMainBtn');
+    if(mm) mm.addEventListener('click', ()=>{ if(deckDirty) commitDeckDraft(); setMainDeck(deckEditingId); SoundKit.codeImport && SoundKit.codeImport(); renderDeckSection(); });
+    armDeckDelete(document.getElementById('deckDeleteBtn'), deckEditingId, ()=>{ deckEditingId = null; deckShowList = true; renderDeckSection(); }, ()=>{ discardDeckDraft(); endDeckDraft(); });
+    pageBackOverride = ()=> deckLeaveGuard(()=>{ endDeckDraft(); deckEditingId = null; deckShowList = true; deckHeroView = false; renderDeckSection(); });
+    document.getElementById('deckListBtn').addEventListener('click', pageBackOverride);
+    renderPlayerSubTab(document.getElementById('deckBuilderBody'));
+    { const sv = document.getElementById('deckSaveBtn'), dc = document.getElementById('deckDiscardBtn');
+      if(sv) sv.addEventListener('click', ()=>{ commitDeckDraft(); showToast(TX('toast.deck-saved'), 'ok'); renderDeckSection(); });
+      if(dc) dc.addEventListener('click', ()=>{ discardDeckDraft(); renderDeckSection(); }); }
+    return;
+  }
+  endDeckDraft();
+  root.innerHTML = '<div id="deckSubBody"></div>';
+  const body = document.getElementById('deckSubBody');
+  if(deckSubTab==='sim' && !adminEntryVisible()) deckSubTab = 'list';
+  if(deckSubTab==='sim'){ body.innerHTML = '<div id="view-sim"></div>'; renderSim(); return; }
+  renderDeckListTab(body);
+}
+>>>>>>>> opt5c:assets/js/appf05.afc24f2c23.js
 function bwAsk(text, okLabel){ const t = String(text), i = t.search(/[?.!]\s/); return bwConfirm({title: i < 0 ? t : t.slice(0, i + 1), body: i < 0 ? '' : t.slice(i + 2), okLabel, centre: true}); }
 function bwSheetClose(){ if(bwSheetCur) bwSheetCur(); }
 function getShopPacks(){
@@ -1841,6 +1953,48 @@ function handCentre(again){
 function nav2Sync(){ requestAnimationFrame(()=>{ document.querySelectorAll(NAV2_SUBNAVS).forEach(syncSubtabsFade);
   const t = document.getElementById('pbTitle'), v = document.getElementById('view-' + currentTab); nav3Sync(); if(!t) return;
   t.textContent = nav4Title(currentTab); }); }
+function renderShop(){
+  try{ (window.requestIdleCallback || setTimeout)(()=>{ ensureGroup('pack').catch(()=>{}); }); }catch(e){}
+  const root = document.getElementById('view-shop'); if(currentTab === 'shop') try{ refreshPageBar('shop'); }catch(e){}
+  try{ ensureMarketStreet(); }catch(e){}
+  const signedInShop = isSignedIn();
+  const prem = shopMode === 'premium';
+  const merchants = merchantsUnlocked();
+  root.innerHTML = `${cartDoodadsHTML()}<div class="panel"><h2 class="sr-only">${merchants.length >= 2 ? '🏮' : '🛒'} ${shopsTitle()}</h2>${nav1ShopTabsHTML()  }
+      <details class="uxd-info"><summary aria-label="${escapeAttr(TX('ui.uxd-more'))}"><span>${escapeHtml(TX('ui.uxd-shop-short'))}</span><i aria-hidden="true">ⓘ</i></summary><p class="panel-sub">${merchants.length >= 2 ? `${merchants.map(sp=> sp.icon + ' ' + escapeHtml(sp.name)).join(' and ')} share a counter. ` : ''}${escapeHtml(TX('ui.rw5-shop-sub'))}</p></details><!-- 2026-12-07 (UXD): one short line, the long explainer behind an info toggle --> <!-- 2026-10-23 (package RW5): each pack its own pool; was "Packs of cards from Pack 1 (N cards)" -->
+      ${signedInShop ? '' : `<div class="shop-guest-cta"><span>🔒 ${Number(myCurrencies && myCurrencies.gold) > 0 ? escapeHtml(TX('ui.econ4-guest-leaves', {n: Math.floor(Number(myCurrencies.gold)).toLocaleString()})) : "Sign in to open packs — it's free."}</span><button type="button" class="btn" id="shopSignInBtn">Sign in</button></div>`}
+      <div class="forge-currency-row" id="shopCurrencyRow">${shopCurrencyRowInnerHTML()}</div>${typeof ui29ShopBarHTML === 'function' ? ui29ShopBarHTML() : ''  }
+    </div>
+    <div class="shop-pack-grid" id="shopPackGrid"></div>
+    ${prem ? '' : wanderingMerchantShopHTML()  }
+    <div class="panel shop-reveal-panel" id="shopRevealPanel" hidden>
+      <div class="forge-preview-wrap" id="shopRevealMount"></div>
+      <p id="shopRevealText"></p>
+    </div>
+    <!-- Flea Market: originally shipped 2026-09-25 as a deliberately disabled "Coming Soon"
+         stub button (per that day's request). Reverted 2026-09-29 — the live game should never
+         tell a player a feature isn't live yet, so a real-but-inert stub is no longer the right
+         call. Trading still isn't implemented, so the panel is hidden entirely until it is,
+         rather than shown as a greyed-out promise. See receiveLockedCard()'s own comment for the
+         "arrives locked" data model this would eventually feed into. -->
+    `;
+  root.classList.toggle('is-premium-shop', prem);
+  root.querySelectorAll('[data-nav1shop]').forEach(b=> b.onclick = ()=>{ if(shopMode === b.dataset.nav1shop) return; try{ SoundKit.woodKnock && SoundKit.woodKnock(); }catch(e){} placeSwap('shop', shopMode === 'premium' ? 'premium' : 'shop', ()=>{ shopMode = b.dataset.nav1shop; shopSelected = null; renderShop(); }, {repeat: true}); });
+  if(prem){
+    const g = document.getElementById('shopPackGrid'), has = shelfRows().length > 0;
+    if(!has) g.innerHTML = `<div class="panel"><p class="panel-sub">${escapeHtml(TX('ui.shop1-premium-empty'))}</p></div>`; else renderShopShelves(g, isSignedIn());
+    const sib2 = document.getElementById('shopSignInBtn'); if(sib2) sib2.onclick = ()=> requireSignIn('to open packs', ()=> renderShop());
+    return;
+  }
+  const grid = document.getElementById('shopPackGrid');
+  const signedIn = isSignedIn();
+  const pool = packCardPool();
+  if(!pool.length){ grid.innerHTML = `<div class="panel"><p class="panel-sub">New packs are coming soon.</p></div>`; wireWanderingMerchantShop(root); return; }
+  renderShopShelves(grid, signedIn);
+  try{ if(typeof ui29WireShop === 'function') ui29WireShop(root); }catch(e){}
+  const sib = document.getElementById('shopSignInBtn'); if(sib) sib.onclick = ()=> requireSignIn('to open packs', ()=> renderShop());
+  wireWanderingMerchantShop(root);
+}
 function packPoolOf(d){ const src = cardSourceOf(d); if(src.kind==='pack' && !isBasicPackSource(src)) return parseInt(src.tier, 10) || 1; return basicPackTierOf(d); }
 function packLevelUpsHTML(){ return ensureGroup("pack").then(()=> packLevelUpsHTML.apply(this, arguments)); }
 function loadFactionPacks(){ const out = {}; try{ const o = JSON.parse(localStorage.getItem(FACTION_PACKS_KEY) || '{}'); Object.keys(FACTION_PACKS).forEach(k=> out[k] = Math.max(0, (o[k]|0))); }catch(e){ Object.keys(FACTION_PACKS).forEach(k=> out[k] = 0); } return out; }

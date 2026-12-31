@@ -84,7 +84,26 @@ function tutSideNodeGated(map, node){
     return (mapsPassed() + 1) < TUT_SIDE_GATE[node.key];
   }catch(e){ return false; }
 }
+<<<<<<<< HEAD:assets/js/appf02.325ce48ece.js
 function cloudCardData(r){ const d = cloudCardData0(r); if(d && d.source && d.source.kind === 'map' && typeof d.source.node === 'string'){ const k = migrateNodeKey(d.source.id, d.source.node); if(k !== d.source.node) return Object.assign({}, d, {source: Object.assign({}, d.source, {node: k})}); } return d; }
+========
+function nowIso(){ return new Date().toISOString(); }
+function cloudCardData(r){ const d = cloudCardData0(r); if(d && d.source && d.source.kind === 'map' && typeof d.source.node === 'string'){ const k = migrateNodeKey(d.source.id, d.source.node); if(k !== d.source.node) return Object.assign({}, d, {source: Object.assign({}, d.source, {node: k})}); } return d; }
+function cloudCardData0(r){ return keepNewBaselineFields(r && r.id, dropCataphractOnReady(r && r.id, cloudCardData00(r))); }
+function keepNewBaselineFields(id, d){
+  const base = id && CARD_DEFS_BASELINE[id]; if(!d || !base) return d;
+  const add = BASELINE_ONLY_FIELDS.filter(k=> base[k] != null && d[k] == null); if(!add.length) return d;
+  const out = Object.assign({}, d); add.forEach(k=> out[k] = base[k]); return out;
+}
+function cloudCardData00(r){
+  const d0 = r && r.data; if(!d0 || !d0.__patch) return migrateWorthyToBounty(dropStaleArtPath(r && r.id, d0));
+  const d = d0;
+  const base = CARD_DEFS_BASELINE[r.id]; if(!base) return null;
+  const out = Object.assign({}, base);
+  Object.keys(d).forEach(k=>{ if(k !== '__patch' && k !== '__ledger') out[k] = d[k]; });
+  return migrateWorthyToBounty(out);
+}
+>>>>>>>> opt5c:assets/js/appf02.8ae7370f34.js
 async function pollCloudOverrides(){
   if(!sbClient || document.hidden || (ovrListed && !cloudOverridesSince)) return;
   if(Date.now() - net1OvrPolledAt < SAVEFAST1_OVR_GAP_MS) return;
@@ -352,6 +371,12 @@ function cloudAskAll(uid){
 }
 function nameLongEnough(name){ return Array.from(String(name || '').trim()).length >= NAME_MIN_LEN; }
 function hasChosenName(){ try{ if(localStorage.getItem(NAME_CHOSEN_KEY) === '1') return true; }catch(e){} return !!(myProfile && myProfile.name && myProfile.name !== 'Woodland Warrior'); }
+async function walletRead(){
+  const uid = cloudUserId; if(!sbClient || !isSignedIn() || !cloudSyncSettled()) return;
+  try{ await walletIdle(); const { data, error } = await walletAsk(uid);
+    if(error || !data || uid !== cloudUserId || cloudCurPushInFlight) return;
+    await walletSettle(data, uid); }catch(e){}
+}
 function net1CardSeed(rows){ const m = net1CardSent(); m.clear(); (rows || []).forEach(r=>{ if(r && r.card_id) m.set(r.card_id, net1CardRowKey(r)); }); }
 function sync2BaseHold(rows, whole, uid){
   uid = ((rows || []).find(r=> r && r.profile_id) || {}).profile_id || uid; if(!uid) return;
@@ -373,6 +398,11 @@ function deckFromRow(r){
   return d;
 }
 function deckSyncPending(decks, seen){ return (decks || []).filter(d=> d && DECK_UUID_RE.test(String(d.id || '')) && Number(seen[d.id]) !== Number(d.updatedAt)); }
+<<<<<<<< HEAD:assets/js/appf02.325ce48ece.js
+========
+function deckSyncNetError(error){ return !error || error.name === 'TypeError' || /fetch|network|timeout|offline|Load failed/i.test(String(error.message || error)) || error.status === 0; }
+function fix3AuthRedirectUrl(){ try{ return location.href.split('#')[0].split('?')[0]; }catch(e){ return undefined; } }
+>>>>>>>> opt5c:assets/js/appf02.8ae7370f34.js
 function authErrorText(err, mode){
   const raw = ((err && err.message) || '').toLowerCase();
   if(raw.includes('invalid login credentials')) return 'Wrong email or password. If you signed up with Google, use “Sign in with Google” — you can add a password from your Profile afterwards.';
@@ -627,6 +657,20 @@ function socketsNormalize(id){
   return myCardSockets[id];
 }
 function loadAsyncRun(){ try{ const r = JSON.parse(localStorage.getItem(ASYNC_RUN_KEY)||'null'); return r && typeof r.wins==='number' ? r : null; }catch(e){ return null; } }
+<<<<<<<< HEAD:assets/js/appf02.325ce48ece.js
+========
+function progressUnionCloud(cloud){
+  let ahead = false;
+  Object.keys(PROGRESS_MERGE_KEYS).forEach(k=>{ try{
+    const mine = localStorage.getItem(k), theirs = cloud && typeof cloud[k] === 'string' ? cloud[k] : null;
+    const m = theirs == null ? mine : PROGRESS_MERGE_KEYS[k](mine, theirs);
+    if(m != null && m !== mine){ localStorage.setItem(k, m); expeditionSaveChanged(k); }
+    if(m != null && m !== theirs) ahead = true; }catch(e){} });
+  try{ myDiscoveredCardIds = new Set(JSON.parse(localStorage.getItem(DISCOVERED_KEY)||'[]')); }catch(e){}
+  mySeenCardIds = null;
+  return ahead;
+}
+>>>>>>>> opt5c:assets/js/appf02.8ae7370f34.js
 function expeditionLateDraw(){ try{ if(expeditionOpen() && !matchState){ if(currentTab === 'home') renderHome(); else if(currentTab === 'play') renderPlay(); } }catch(e){} }
 function progressPushAllowed(localScore, cloudScore, shrinkOk){ return !!shrinkOk || !(Number(cloudScore) > Number(localScore)); }
 function dialogueSpeed(){ try{ const v = localStorage.getItem(DIALOGUE_SPEED_KEY); return DIALOGUE_SPEEDS[v] ? v : 'medium'; }catch(e){ return 'medium'; } }
@@ -781,6 +825,7 @@ function pl1XpOnMapSoon(tries){
     if(onMap && !busy) pl1XpOnMapShow(); else pl1XpOnMapSoon(tries + 1); }catch(e){ pl1XpPending = null; pl2SaveXpPending(); } }, tries ? 300 : 500);
 }
 function pl2HasMapMoments(mapId){ return pl2LoadMoments().some(x=> x.map === mapId); }
+function dopa2On(fn){ return dopaFxLevel() !== 'none' && !!(window.FX && FX.V && typeof FX.V[fn] === 'function'); }
 function visibleQuestTiers(kind, q){
   const claimed = kind==='daily' ? q.claimedDaily : q.claimedWeekly;
   const out = [];

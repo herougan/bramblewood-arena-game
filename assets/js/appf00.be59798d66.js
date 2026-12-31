@@ -434,6 +434,11 @@ function mountEditorSide(){ return ensureGroup("admin").then(()=> mountEditorSid
 function renderEditorInner(){ return ensureGroup("admin").then(()=> renderEditorInner.apply(this, arguments)); }
 function eng39KindOf(){ return ensureGroup("admin").then(()=> eng39KindOf.apply(this, arguments)); }
 function readEditorFormIntoCard(){ return ensureGroup("admin").then(()=> readEditorFormIntoCard.apply(this, arguments)); }
+function cloudAuthBusyAdd(d){ cloudAuthBusy = Math.max(0, cloudAuthBusy + d); if(d > 0) cloudAuthBusyAt = Date.now(); cloudPendingChanged(); }
+function ui12ScheduleCloudRetry(uid){
+  const wait = ui12CloudRetryN < 6 ? 15000 : 60000; ui12CloudRetryN++;
+  setTimeout(()=>{ if(cloudUserId === uid && !cloudSyncSettled() && cloudSessionUser && cloudSessionUser.id === uid) applySessionIdentity(cloudSessionUser).then(()=>{ if(cloudSyncSettled()) fix3AfterSignIn(true); }); }, wait);
+}
 function isSignedIn(){ return !!cloudUserId && !cloudIsAnonymous; }
 function cloudMe(uid, cols){ return sbClient.from('profiles').update({last_seen_at: new Date().toISOString()}).eq('id', uid).eq('invites.status', 'pending').gte('invites.created_at', cloudSince()).select(cols).maybeSingle(); }
 function cloudAnswer(k, uid){ const c = cloudAsked, p = c && c.uid === uid && Date.now() - c.at < 20000 && c[k]; if(!p) return CLOUD_ASK[k](uid); c[k] = null; return p; }
@@ -444,6 +449,7 @@ function walletStep(w, rec){ if(typeof cloudCardAdmin !== 'undefined' && cloudCa
   const up = k=> w[k] - Number(rec.b[k]), over = Object.keys(WALLET_CAP).filter(k=> k in w && rec.b[k] != null && up(k) > WALLET_CAP[k]); if(!over.length || over.some(k=> up(k) > WALLET_CAP[k] + (Number((rec.g || {})[k]) || 0))) return w;
   const o = Object.assign({}, w); over.forEach(k=>{ o[k] = Number(rec.b[k]) + WALLET_CAP[k]; }); return o; }
 function walletFresh(){ if(Math.abs(Date.now() - walletSeenAt) < 60000 || !walletRec(cloudUserId) || cloudCurPushInFlight || cloudLooking) return; if(cloudJoined) cloudLook(10000); else { walletSeenAt = Date.now(); walletRead(); } }
+async function walletBooked(ask, did){ try{ cloudPushCurrencies(); await walletIdle(); }catch(e){} const r = await ask(); if(did(r)) await walletRead(); return r; }
 async function cloudPullState(){
   if(!sbClient || !cloudUserId) return false;
   let ok = true;
@@ -478,6 +484,7 @@ async function cloudPullState(){
   try{ await deckSyncPull('load'); }catch(e){}
   return ok;
 }
+function cloudBlossomsColumnMissing(error){ return !!error && /blossoms/i.test(error.message || ''); }
 function net1Stable(v){ return Array.isArray(v) ? '[' + v.map(net1Stable).join(',') + ']' : v && typeof v === 'object' ? '{' + Object.keys(v).sort().map(k=> JSON.stringify(k) + ':' + net1Stable(v[k])).join(',') + '}' : JSON.stringify(v === undefined ? null : v); }
 function cloudPushDecks(now){
   if(!sbClient || !isSignedIn()) return;
@@ -494,6 +501,7 @@ function deckSyncTouch(decks, now){
     next[d.id] = h; });
   deckSyncHashes = next; return n;
 }
+function deckSyncRetrySoon(){ if(deckSyncRetryTimer) return; deckSyncRetryTimer = setTimeout(()=>{ deckSyncRetryTimer = null; if(isSignedIn()) deckSyncPull('retry'); }, DECK_SYNC_RETRY_MS); }
 function deckSyncOnWake(){
   if(!isSignedIn() || (typeof document !== 'undefined' && document.hidden)) return;
   const t = Date.now(); if(t - deckSyncLastWake < DECK_SYNC_WAKE_MS) return; deckSyncLastWake = t;
@@ -501,7 +509,16 @@ function deckSyncOnWake(){
   deckSyncPull('wake');
 }
 function fix3SignupPending(uid){ try{ const v = localStorage.getItem(FIX3_SIGNUP_PENDING_KEY); return !!v && !!uid && v === String(uid); }catch(e){ return false; } }
+function fix3RememberAuthReturn(){ try{ const sp = fix3AuthSpot(); if(sp) sessionStorage.setItem(FIX3_AUTH_RETURN_KEY, JSON.stringify(sp)); }catch(e){} }
 function saveRatingLocal(){ try{ localStorage.setItem('bramblewood_arena_rating', String(myRating)); }catch(e){} soonCheckMilestones(); }
+function grantCurrency(kind, amount){
+  walletAdopt();
+  if(!CURRENCY_META[kind] || !(amount>0)) return;
+  if(kind === 'kroon' && KROONI_RETIRED) return;
+  myCurrencies[kind] = (myCurrencies[kind]||0) + amount; walletGranted(kind, amount);
+  try{ if(typeof cheat2NoteGrant === 'function') cheat2NoteGrant(kind, amount); }catch(e){}
+  saveCurrencies();
+}
 function econMult(src, kind){ if(kind && ECON_HALVED_KINDS.indexOf(kind) < 0) return 1; const m = ECON_INCOME_MULT[src]; return m == null ? 1 : m; }
 function econScaleTable(src, t){ const one = r=>{ if(r && typeof r === 'object') Object.keys(r).forEach(k=>{ if(typeof r[k] === 'number' && ECON_HALVED_KINDS.indexOf(k) >= 0) r[k] = econScale(src, k, r[k]); }); };
   if(Array.isArray(t)) t.forEach(one); else if(t && typeof t === 'object') Object.keys(t).forEach(k=> one(t[k])); return t; }
@@ -573,6 +590,16 @@ function migrateRenamedCardIds(){
 function castleLeveled(base, L){ return base ? Object.assign({}, base, {health: (base.health||30) + L, level: L}) : base; }
 function myCastleDef(){ const base = CHARACTER_DEFS[myCharacterId] || CHARACTER_DEFS['castle']; return brambleChar(castleLeveled(base, castleLevelOf(base && base.id))); }
 function saveMyDecks(skipCloudPush){ try{ deckSyncTouch(myDecks); }catch(e){}   try{ localStorage.setItem('bramblewood_arena_decks', JSON.stringify(myDecks)); }catch(e){} if(!skipCloudPush) cloudPushDecks(); }
+function switchActiveDeck(id){
+  const d = myDecks.find(x=>x.id===id);
+  if(!d) return;
+  activeDeckId = id; saveActiveDeckId();
+  myDeckCounts = Object.assign({}, d.counts||{}); myDeckLooks = d.looks ? JSON.parse(JSON.stringify(d.looks)) : legacyDeckLooks(myDeckCounts);
+  myCharacterId = d.characterId || 'castle';
+  myLeaderId = deckLeaderIdOf(d);
+  deckGlobalsLoading = true;
+  try{ saveMyDeck(); saveMyCharacter(); saveMyLeader(); } finally { deckGlobalsLoading = false; }
+}
 function saveCardEnchants(){ try{ localStorage.setItem('bramblewood_enchants_v1', JSON.stringify(myCardEnchants)); }catch(e){} }
 function cardHasSocket(d){ return socketSlotsOf(d) > 0; }
 function socketSlotsOf(d){ if(!d || d.token || d.hero || d.cardType   || d.field || (d.attack == null && d.health == null)) return 0;
@@ -1257,6 +1284,10 @@ function startTutorialMatch(stage, arrangedIds, opts){
   if(matchState.pendingLeaderId){ const m = matchState; setTimeout(()=> tutorialLeaderJoin(m), 1100); }
 }
 function isFactionPoolDef(d){ const s = d && cardSourceOf(d); return !!(s && s.kind === 'pack' && (parseInt(s.tier, 10) || 1) === 11); }
+<<<<<<<< HEAD:assets/js/appf00.be59798d66.js
+========
+function fightPayTake(id){ const v = fightPayRead(); if(!v[id]) return false; delete v[id]; fightPayPut(v); return !fightPayRead()[id]; }
+>>>>>>>> opt5c:assets/js/appf00.2b226cb86b.js
 async function fightPayResume(){
   const uid = cloudUserId;
   for(const [id, e] of Object.entries(fightPayRead())){ if(!e || e.uid !== uid || fightPayOwn.has(id)) continue;
@@ -2243,6 +2274,41 @@ function socialTeardown(){
   try{ if(GD.inviteSub && sbClient) sbClient.removeChannel(GD.inviteSub); }catch(e){} try{ GD.inviteSub = null; GD.invites = []; }catch(e){}
   Social.rows = []; Social.online = new Set(); Social.incomingInvites = []; Social.myCode = null; Social.outgoingInvite = null; Social.listError = false;
   hideInviteBanner();
+}
+function renderFriends(){
+  const root = document.getElementById('view-friends'); if(!root) return;
+  if(!isSignedIn()){
+    root.innerHTML = `<div class="panel fr-panel"><h2>👥 Friends</h2><p class="panel-sub">Add friends, see who’s online, and invite them to private matches.</p><button type="button" class="btn primary" id="frSignInBtn">Sign in to use Friends</button>
+      <div id="frExtras">${friendsExtrasHTML(0)}</div></div>`;
+    document.getElementById('frSignInBtn').onclick = ()=> requireSignIn('to use Friends', ()=>{ switchTab('friends'); });
+    wireFriendsExtras(root);
+    return;
+  }
+  if(!Social.ready){
+    const notReady = !Social.checked ? '<p class="panel-sub">Connecting…</p>'
+      : Social.initError==='network' ? netErrorHTML(TX('net.friends-failed'), 'friends', ()=>{ Social.checked = false; Social.initError = null; renderFriends(); })
+      : '<p class="panel-sub">Friends aren’t switched on yet — the database update still needs to be applied.</p>';
+    root.innerHTML = `<div class="panel fr-panel"><h2>👥 Friends</h2>${notReady}<div id="frExtras">${friendsExtrasHTML(0)}</div></div>`;
+    wireFriendsExtras(root);
+    if(!Social.checked) socialInit().then(()=>{ if(currentTab==='friends') renderFriends(); });
+    return;
+  }
+  socialLive(); cloudLook(10000);
+  net1RefreshFriendsSeen();
+  root.innerHTML = `<div class="panel fr-panel">
+      <div class="fr-head"><h2>👥 Friends</h2>
+        <div class="fr-code" title="Share this so friends can add you">Your code <b id="frMyCode">${escapeHtml(Social.myCode||'——')}</b> <button type="button" class="btn small ghost" id="frCopyCode">Copy</button></div></div>
+      <form class="fr-search" id="frSearchForm" role="search">
+        <input data-text-filter autocomplete="off" type="search" id="frSearchInput" placeholder="Friend code or player name" value="${escapeAttr(Social.searchTerm)}" aria-label="Friend code or player name">
+        <button type="submit" class="btn primary">Search</button>
+      </form>
+      <div id="frSearchResults">${searchResultsHTML()}</div>
+      <div id="frLists">${friendsListHTML()}</div>
+      ${Social.outgoingInvite ? `<div class="fr-waiting" id="frWaiting">⏳ Waiting for <b>${escapeHtml(((Registry.users._cache.get(Social.outgoingInvite.to_id)||{}).display_name)||'your friend')}</b> to accept… <button type="button" class="btn small ghost" id="frCancelInvite">Cancel invite</button></div>` : ''}
+      <div id="frExtras">${friendsExtrasHTML(socialBuckets().friends.length)}</div>
+    </div>`;
+  wireFriends();
+  wireFriendsExtras(root);
 }
 async function socialLoadInvites(){
   if(!Social.ready) return;

@@ -190,6 +190,7 @@ function pixelReveal(ms){
   };
   requestAnimationFrame(step);
 }
+function codexReloadSticky(){ try{ const o = uiSticky('codex'); delete o.showTest; Object.assign(codexFilter, o); codexViewMode = codexViewModeStored(); codexSeparate = codexSeparateStored(); codexFlatById = localStorage.getItem('bramblewood_codex_flat_v1') === '1'; }catch(e){} }
 function skillDefOf(key){ return SKILL_DEFS.find(x=> x.key === key) || PASSIVE_DEFS.find(x=> x.key === key) || null; }
 function cssLum(c){ const m = String(c || '').match(/rgba?\(([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)(?:[ ,/]+([\d.]+))?/); if(!m) return null;
   if(m[4] != null && +m[4] < .05) return null; const f = v=>{ v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); };
@@ -235,9 +236,31 @@ function loadClaimedAchievements(){
   try{ const raw = localStorage.getItem('bramblewood_arena_achievements'); if(raw){ const arr = JSON.parse(raw); if(Array.isArray(arr)) return new Set(arr); } }catch(e){}
   return new Set();
 }
+function openNamePrompt(){
+  if(document.getElementById('namePromptOverlay')) return;
+  const guess = (myProfile && myProfile.name && myProfile.name !== 'Woodland Warrior') ? myProfile.name : (cloudUserLabel && cloudUserLabel !== cloudUserEmail ? cloudUserLabel.split(' ')[0] : '');
+  const ov = document.createElement('div'); ov.id = 'namePromptOverlay'; ov.className = 'name-prompt-overlay';
+  ov.innerHTML = `<form class="name-prompt" role="dialog" aria-modal="true" aria-labelledby="npTitle" autocomplete="off" novalidate>
+    <div class="np-ico" aria-hidden="true">🌰</div>
+    <h2 id="npTitle">What should we call you?</h2>
+    <p>This is the name other players see on raids, friend lists and the Arena.</p>
+    <input id="npInput" type="text" maxlength="24" minlength="${NAME_MIN_LEN}" placeholder="Your warband name" value="${escapeAttr(guess.slice(0,24))}" aria-label="Your name" aria-describedby="npNameMsg" required>
+    <p class="name-len-msg" id="npNameMsg" role="alert" aria-live="polite" hidden></p>
+    <button type="submit" class="btn primary big">Save my name</button></form>`;
+  document.body.appendChild(ov);
+  const inp = ov.querySelector('#npInput'); setTimeout(()=>{ inp.focus(); inp.select(); }, 50);
+  inp.addEventListener('input', ()=> showNameLenMsg(inp, ov.querySelector('#npNameMsg'), false));
+  ov.querySelector('form').addEventListener('submit', async e=>{ e.preventDefault(); const name = inp.value.trim().slice(0,24); if(!nameLongEnough(name)){ showNameLenMsg(inp, ov.querySelector('#npNameMsg'), true); inp.focus(); return; }
+    saveMyProfile(Object.assign({}, myProfile||{}, {name})); markNameChosen(); ov.remove();
+    let nameErr = null;
+    try{ if(sbClient && cloudUserId){ const { error } = await sbClient.from('profiles').update({display_name: name}).eq('id', cloudUserId); nameErr = error || null; } }catch(err){ nameErr = err; }
+    try{ renderEntranceAuth(); }catch(err){} showToast(TX('toast.welcome-to-the-grove', {name}), 'ok');
+    if(nameErr) showToast(TX('toast.name-saved-here-not-online', {err: netErrText(nameErr)}), 'error'); });
+}
 function cloudAnonRefusedRecently(){ try{ const t = +localStorage.getItem(CLOUD_ANON_REFUSED_KEY); return t > 0 && Date.now() - t < 864e5 && Date.now() >= t; }catch(e){ return false; } }
 function walletRec(uid){ const v = walletAny(); return v && uid && v.uid === uid && v.at && v.b && Array.isArray(v.s) ? v : null; }
 function walletAdopt(){ let t = null; try{ t = localStorage.getItem(WALLET_TEXT_KEY); }catch(e){} if(!t || t === walletTab) return; walletTab = t; myCurrencies = loadCurrencies(); try{ cheat2Rebase(myCurrencies); }catch(e){} }
+function walletIdle(){ return Promise.race([cloudCurPushInFlight || 0, new Promise(res=> setTimeout(res, 5000))]); }
 function net1CardRowKey(r){ return (Number(r.level) || 0) + '|' + (r && 'copies' in r ? net1Stable(r.copies) : '-'); }
 function deckSyncKey(base){ return base + ':' + (cloudUserId || 'guest'); }
 function deckSyncWrite(key, v){ try{ localStorage.setItem(key, JSON.stringify(v)); }catch(e){} }
@@ -284,6 +307,39 @@ function deckSyncPull(reason){
   return deckSyncPulling;
 }
 function setDeckSyncState(s){ deckSyncState = s; }
+<<<<<<<< HEAD:assets/js/appf04.b88dea0667.js
+========
+function fix3SetSignupPending(uid){ try{ if(uid) localStorage.setItem(FIX3_SIGNUP_PENDING_KEY, String(uid)); else localStorage.removeItem(FIX3_SIGNUP_PENDING_KEY); }catch(e){} }
+async function cloudLinkEmail(email, password){
+  if(!sbClient) throw new Error('Cloud sync is not available right now.');
+  let data, error;
+  if(cloudUserId && cloudIsAnonymous){
+    ({ data, error } = await sbClient.auth.updateUser({ email, password }, { emailRedirectTo: fix3AuthRedirectUrl() }));
+  } else {
+    ({ data, error } = await sbClient.auth.signUp({ email, password, options: { emailRedirectTo: fix3AuthRedirectUrl() } }));
+  }
+  if(error) throw error;
+  if(data && data.user && !data.session && !(cloudUserId && cloudIsAnonymous)){ fix3SetSignupPending(data.user.id); fix3RememberAuthReturn(); return data; }
+  cloudIsAnonymous = false;
+  if(data && data.user) await applySessionIdentity(data.user);
+  try{ await Promise.all([cloudPushCurrencies(), cloudPushCardLevels(), cloudPushDecks(true), cloudPushRating()]); }catch(e){}
+  try{ livePushProgress(true); }catch(e){}
+  fix3SetSignupPending(null);
+  cloudReady = true;
+  setCloudPill(true, 'Cloud sync active');
+  return data;
+}
+async function cloudSignIn(email, password){
+  if(!sbClient) throw new Error('Cloud sync is not available right now.');
+  const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
+  if(error) throw error;
+  cloudIsAnonymous = false;
+  await applySessionIdentity(data.user);
+  cloudReady = true;
+  setCloudPill(true, 'Cloud sync active');
+  return data;
+}
+>>>>>>>> opt5c:assets/js/appf04.1e0b33a9a4.js
 function requireSignIn(reason, onSuccess){
   if(isSignedIn()){ onSuccess(); return; }
   authGatePendingAction = onSuccess;
@@ -351,7 +407,28 @@ function deckGlobalsFromActive(){
   myLeaderId = deckLeaderIdOf(d);
   try{ localStorage.setItem('bramblewood_arena_character', myCharacterId); localStorage.setItem('bramblewood_arena_leader', myLeaderId); }catch(e){}
 }
+<<<<<<<< HEAD:assets/js/appf04.b88dea0667.js
 function heroLevelOf(h){ const st = heroXpState(h); return {level: st.level, into: Math.floor(st.into), need: st.need}; }
+========
+function heroXpState(h){
+  let L = Math.max(1, Math.min(HERO_MAX_LEVEL, (h && h.lvBase) | 0 || 1)), B = Math.max(0, Number(h && h.xpB) || 0), M = Math.max(0, Number(h && h.xpM) || 0);
+  while(L < HERO_MAX_LEVEL){
+    const s = heroXpSections(L);
+    if(B < s.battle || M < s.materia) break;
+    const oB = B - s.battle, oM = M - s.materia, fromM = Math.min(oM, s.either), needB = (s.either - fromM) / HERO_XP_EITHER_BATTLE;
+    if(oB + 1e-9 < needB) break;
+    B = Math.max(0, oB - needB); M = oM - fromM; L++;
+  }
+  if(L >= HERO_MAX_LEVEL) return {level: HERO_MAX_LEVEL, max: true, need: 0, into: 0, sec: null};
+  const s = heroXpSections(L), fB = Math.min(B, s.battle), fM = Math.min(M, s.materia), oB = B - fB, oM = M - fM;
+  const eM = Math.min(oM, s.either), eB = Math.min(s.either - eM, oB * HERO_XP_EITHER_BATTLE);
+  const waitB = Math.max(0, oB - eB / HERO_XP_EITHER_BATTLE), waitM = Math.max(0, oM - eM);
+  const into = fB + fM + eM + eB;
+  return {level: L, max: false, need: s.need, into, sec: s, fill: {battle: fB, materia: fM, eitherM: eM, eitherB: eB}, wait: {battle: waitB, materia: waitM}};
+}
+function heroLevelOf(h){ const st = heroXpState(h); return {level: st.level, into: Math.floor(st.into), need: st.need}; }
+function reloadCardSockets(){ try{ const o = JSON.parse(localStorage.getItem(SOCKETS_KEY)||'{}'); myCardSockets = o && typeof o === 'object' ? o : {}; }catch(e){ myCardSockets = {}; } }
+>>>>>>>> opt5c:assets/js/appf04.1e0b33a9a4.js
 function copySocketGem(id, uid){ const m = myCardSockets[id]; const k = m && uid ? m[uid] : null; return k && gemValid(k) ? k : null; }
 function socketGemByUid(uid){ if(!uid) return null; for(const id in myCardSockets){ const k = myCardSockets[id] && myCardSockets[id][uid]; if(k && gemValid(k)) return k; } return null; }
 function loadMyProfile(){
@@ -2429,6 +2506,12 @@ function decorateHolo(root){
   });
   try{ if(window.ProcFX) ProcFX.decorateOld(root || document); }catch(e){}
 }
+function packCardReached(d, reach){
+  if(reach === Infinity) return true;
+  const s = cardSourceOf(d); if(!basicPackTierOf(d) && (s.kind !== 'pack' || Number(s.tier) === 11)) return true;
+  { const f = cardFirstMapList(d), pt = f ? null : basicPackTierOf(d); if(f ? reach < f.n : pt && reach < (PACK_TIER_FROM_MAP[pt] != null ? PACK_TIER_FROM_MAP[pt] : packMapRange(pt)[0])) return false; }
+  return rarityRevealedForPlayer(d.rarity, reach);
+}
 function freePacksPayOwed(){ const done = loadConquestProgress().completed || [], f = loadDialogueFlags(), mains = mainConquestMaps();
   const due = [25, 30, 35, 40].filter(n=> mains[n] && !f['boss:pack' + n] && done.includes(conquestNodeId(mains[n].id, mapRewardNodeKey(mains[n]))));
   due.forEach(n=>{ setDialogueFlag('boss:pack' + n, true); holdPackForArmoury({kind:'free', id:MAP_FREE_PACKS[n]}); }); return due.length; }
@@ -2597,6 +2680,8 @@ function refreshFriendsBadge(){
   document.querySelectorAll('[data-hometab="friends"] .home-badge').forEach(b=> b.remove());
   if(n>0) document.querySelectorAll('[data-hometab="friends"]').forEach(btn=>{ const s = document.createElement('span'); s.className = 'home-badge'; s.textContent = n; btn.appendChild(s); });
 }
+function renderFriendsListOnly(){ const el = document.getElementById('frLists'); if(el){ el.innerHTML = friendsListHTML(); } }
+function rpcMissing(err){ const code = String((err && err.code) || ''), msg = String((err && (err.message || err.details)) || ''); return code === 'PGRST202' || code === '42883' || /could not find the function/i.test(msg); }
 function switchTab(tab, covered){
   walletFresh();
   if(tab === 'deck' && matchState && !matchState.over) return;

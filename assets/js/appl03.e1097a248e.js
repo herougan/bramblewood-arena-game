@@ -247,6 +247,7 @@ function packPoolSection(k){ const row = k >= 1 && k <= 10 && typeof PACK_SCHEDU
 function packTierName(t){ const id = Object.keys(PACK_TIER_POOL).find(k=> PACK_TIER_POOL[k] === t); const p = id && SHOP_PACKS_DEFAULT.find(x=> x.id === id); return p ? p.name : null; }
 function cmpOrder(a,b){ for(let i=0;i<4;i++){ if(a[i]<b[i]) return -1; if(a[i]>b[i]) return 1; } return 0; }
 function isHofVariant(d){ return !!(d && d.hallOfFame && (d.hallOfFame.variant==='classic' || d.hallOfFame.variant==='antique')); }
+<<<<<<<< HEAD:assets/js/appl03.e1097a248e.js
 function dropCataphractOnReady(id, d){
   if(id !== 'cataphract-destrier' || !d || !d.effects || typeof d.effects !== 'object') return d;
   const e = d.effects, trs = Array.isArray(e.triggers) ? e.triggers : null;
@@ -256,6 +257,8 @@ function dropCataphractOnReady(id, d){
   return Object.assign({}, d, {effects: fx});
 }
 function net1OvrSlim(r){ return r.deleted ? r : {id: r.id, data: r.data, deleted: r.deleted, deleted_snapshot: null, updated_at: r.updated_at}; }
+========
+>>>>>>>> opt5c:assets/js/appl03.f87d5a0eee.js
 function applyCloudNodeEdits(mapId, r){
   const localAt = (nodeEdits[mapId] && nodeEdits[mapId]._localAt) || 0, cloudAt = Date.parse(r.updated_at || '') || 0;
   if(localAt && localAt > cloudAt){ setTimeout(()=>{ if(cloudCardAdmin) publishNodeEdits(mapId); }, 4000); return; }
@@ -268,18 +271,6 @@ async function publishNodeEdits(mapId){
   const edits = nodeEdits[mapId];
   const row = edits ? {data:{kind:'map-nodes', mapId, edits}, deleted:false, deleted_snapshot:null} : {data:null, deleted:true, deleted_snapshot:null};
   return cloudWriteCardOverride(`__cfg:map-nodes:${mapId}`, row);
-}
-async function cloudWriteCardOverride(id, row){
-  if(!cloudCardAdmin || !sbClient) return false;
-  try{
-    const at = nowIso(), { error } = await sbClient.from('card_overrides').upsert(Object.assign({id, updated_at: at, updated_by: cloudUserId}, row));
-    if(error) throw error;
-    cloudOverrideIds.add(id); ovrOnPage[id] = at; net1OvrCacheWrite([Object.assign({id, updated_at: at, data: null, deleted: false}, row)], 0, true);
-    return true;
-  }catch(e){
-    showToast(TX('toast.couldn-t-publish-this-edit-saved', {v1: (e && e.message) || 'network error'}), 'error');
-    return false;
-  }
 }
 async function restoreCard(id){
   const tomb = liveTombstones[id];
@@ -1057,6 +1048,7 @@ function ui36AchvCards(){ try{ const o = JSON.parse(localStorage.getItem(UI36_CA
 function ui36AchvCardCount(def){ return achievementFactionCards(def.id) + (Array.isArray(def.cardIds) ? def.cardIds.length : 0); }
 function achvRewardKinds(def){ return Object.keys(def.reward).concat(ui36AchvCardCount(def) ? ['cards'] : [], cos2AchvChipsHTML(def.id) ? ['cosmetics'] : []); }
 function achvRewardName(kind){ return kind === 'cards' || kind === 'cosmetics' ? TX('ui.achv2-' + kind) : _t((CURRENCY_META[kind] || {}).label || kind); }
+<<<<<<<< HEAD:assets/js/appl03.e1097a248e.js
 function showNameLenMsg(input, msgEl, onSubmit){
   if(!input || !msgEl) return;
   const v = String(input.value || '').trim(), ok = nameLongEnough(v);
@@ -1116,23 +1108,13 @@ async function cloudCardRows(uid, cols){
     if(!data.length) return {data: null, error: {message: 'card rows cut short'}};
   }
 }
+========
+>>>>>>>> opt5c:assets/js/appl03.f87d5a0eee.js
 async function sync2ReadBeforeSpend(ids){
   try{ if(!(sbClient && isSignedIn() && cloudSyncSettled() && cloudCopiesColumn !== false && copyModelReady && ids && ids.length)) return;
     const read = sync2BeforePush(ids).catch(()=> false); let late = true;
     await Promise.race([read.then(()=>{ late = false; }), new Promise(r=> setTimeout(r, SYNC2_SPEND_WAIT_MS))]);
     if(late) read.then(ok=>{ if(ok && typeof cloudPushCardLevels === 'function') cloudPushCardLevels(); }); }catch(e){}
-}
-function cloudCopiesColumnMissing(error){ return !!error && (/copies/i.test(error.message || '') || error.code === 'PGRST204' || error.code === '42703'); }
-function deckSyncTomb(id, now){ if(!id) return; const t = deckSyncRead(deckSyncKey(DECK_SYNC_TOMBS_KEY)); t[id] = now || Date.now(); deckSyncWrite(deckSyncKey(DECK_SYNC_TOMBS_KEY), t); }
-function cloudPushRating(){
-  if(!sbClient || !isSignedIn() || !cloudSyncSettled()) return;
-  return sbClient.from('profiles').update({ rating: myRating }).eq('id', cloudUserId).then(()=>{}, ()=>{});
-}
-async function cloudSignInWithGoogle(){
-  if(!sbClient) throw new Error('Cloud sync is not available right now.');
-  fix3RememberAuthReturn();
-  const { error } = await sbClient.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.href.split('#')[0] } });
-  if(error) throw error;
 }
 async function gsiHandleCredential(response, rawNonce){
   if(!sbClient) throw new Error('Cloud sync is not available right now.');
@@ -1157,8 +1139,11 @@ async function gsiMountButton(host, onDone, onError, onStart){
     return true;
   }catch(e){ return false; }
 }
+<<<<<<<< HEAD:assets/js/appl03.e1097a248e.js
 function fix3AuthSpot(){ const from = (typeof currentTab !== 'undefined' && currentTab !== 'profile') ? currentTab : (fix3AuthReturn && fix3AuthReturn.tab) || null;
   return from ? {tab: from, sub: typeof playSubTab !== 'undefined' ? playSubTab : null, map: typeof conquestSelectedMap !== 'undefined' ? conquestSelectedMap : null} : null; }
+========
+>>>>>>>> opt5c:assets/js/appl03.f87d5a0eee.js
 function userHasPasswordIdentity(){
   try{ const u = cloudSessionUser; return !!(u && (u.identities||[]).some(i=>i.provider==='email')); }catch(e){ return true; }
 }
@@ -1486,8 +1471,6 @@ function forgeUpgradeHTML(){
     ${adminModeEnabled ? `<button type="button" class="btn small ghost" id="forgeTierEditBtn">✏️ Edit tier prices</button>` : ''}
   </div>`;
 }
-function saveMyCharacter(){ if(deckDraftActive()) return markDeckDirty(); try{ localStorage.setItem('bramblewood_arena_character', myCharacterId); }catch(e){} if(typeof syncActiveDeckFromGlobals==='function') syncActiveDeckFromGlobals(); }
-function saveMyLeader(){ if(deckDraftActive()) return markDeckDirty(); try{ if(myLeaderId) localStorage.setItem('bramblewood_arena_leader', myLeaderId); else localStorage.removeItem('bramblewood_arena_leader'); }catch(e){} if(typeof syncActiveDeckFromGlobals==='function') syncActiveDeckFromGlobals(); }
 function rollCastleDrop(mapId, node){
   const map = CONQUEST_MAPS.find(m=> m.id === mapId); if(!map || !node) return null;
   const home = map.sub ? map.parent : map.id, k = baseKind(node.kind || 'skirmish');
@@ -1682,7 +1665,6 @@ function wireBramblesTab(body){
   u4WireToggles(body.querySelector('.ux2-br-bar'));
   renderBrambleGrid();
 }
-function saveMyDeck(){ if(deckDraftActive()) return markDeckDirty(); try{ localStorage.setItem('bramblewood_arena_deck', JSON.stringify(myDeckCounts)); }catch(e){} try{ saveDeckLooks(); }catch(e){}   if(typeof syncActiveDeckFromGlobals==='function') syncActiveDeckFromGlobals(); }
 function randomAiDeck(){
   const defs = getCardDefs();
   const pool = getDraftableIds(true).filter(id=>!defs[id].locked);
@@ -1716,7 +1698,6 @@ function deckSizeBadgeHTML(counts){
   let copyPill = ''; if(counts === myDeckCounts){ try{ const p = deckCopyProblem(counts); if(p) copyPill = ` <span class="deck-size-warn-pill">${escapeHtml(deckCopyProblemText(p))}</span>`; }catch(e){} }
   return `${countHTML}${warnPillHTML}${rankPill}${copyPill}`;
 }
-function setMainDeck(id){ if(!myDecks.find(d=> d.id===id)) return; mainDeckId = id; try{ localStorage.setItem('bramblewood_arena_main_deck', id); }catch(e){} }
 function deckIsLegal(d){ return !!d && deckTotal(d.counts||{}) === DECK_SIZE; }
 function syncActiveDeckFromGlobals(){
   if(deckGlobalsLoading) return;
@@ -1746,7 +1727,10 @@ function deleteDeck(id){
   if(activeDeckId===id) switchActiveDeck(mainDeckId || myDecks[0].id);
   return true;
 }
+<<<<<<<< HEAD:assets/js/appl03.e1097a248e.js
 function heroXpSections(L){ const need = heroXpToNext(L), a = Math.round(need / 3); return {need, battle: a, materia: a, either: need - 2 * a}; }
+========
+>>>>>>>> opt5c:assets/js/appl03.f87d5a0eee.js
 function heroXpBarHTML(h){
   const st = heroXpState(h); if(st.max) return '';
   const s = st.sec, f = st.fill, pct = (n, of)=> of > 0 ? Math.max(0, Math.min(100, n / of * 100)).toFixed(1) : '0', r = n=> Math.floor(n + 1e-9);
@@ -2004,12 +1988,12 @@ function asyncRunSummaryHTML(){
   const pool = asyncStagePool(stage);
   return `<span class="async-run-line">${run ? `Run: <b>${run.wins}W–${run.losses}L</b> · Stage ${stage+1}/${Ghosts.ASYNC.MAX_WINS}` : `New run · up to ${Ghosts.ASYNC.MAX_WINS} wins, ${Ghosts.ASYNC.MAX_LOSSES} losses ends it`} · ${pool.active} decks at this stage</span>`;
 }
-function liveTableMissing(error){ return !!error && (/does not exist|schema cache|relation/i.test(error.message||'') || error.code==='42P01' || error.code==='PGRST205'); }
 function liveRowToGhost(mode, r){
   const base = {owner: r.owner_id, name: r.display_name || 'Player', avatar: r.avatar || null, stage: r.stage, at: Date.parse(r.recorded_at)||0, source:'player'};
   return mode==='pvp' ? Object.assign(base, {deck: (r.payload||{}).deck || {}, rating: (r.payload||{}).rating, deckLevel: (r.payload||{}).deckLevel, format: (r.payload||{}).format || undefined  }) : Object.assign({}, r.payload||{}, base);
 }
 function pzCall(fn, ...a){ return ensureGroup('puzzle').then(()=> window[fn] && window[fn](...a)).catch(e=> console.error('[puzzle]', e)); }
+<<<<<<<< HEAD:assets/js/appl03.e1097a248e.js
 function sf1Saves(d){ try{ const o = JSON.parse((d && d[SF1_SAVES]) || '{}'); return o && typeof o === 'object' ? o : {}; }catch(e){ return {}; } }
 function sf1Last(last, row){ const at = sf1Saves(row)[sf1Device()]; return (sf1Open(last).find(q=> Date.parse(q.at) === at)) || last; }
 function progressReload(){
@@ -2029,6 +2013,8 @@ function netRedraw(){
   else return;
   window.scrollTo(0, y);
 }
+========
+>>>>>>>> opt5c:assets/js/appl03.f87d5a0eee.js
 function factionVoice(){ const f = loadFactionChoice(); return f === 'hummingbirds' ? 'aurelia' : f === 'otters' ? 'shieldback' : (Math.random() < 0.5 ? 'shieldback' : 'aurelia'); }
 function playFactionWarning(text){ const id = 'warn:' + text.slice(0, 24); DIALOGUES[id] = {lines:[{who:factionVoice(), text}]}; return playDialogue(id); }
 function saveDialogueEdits(){ try{ localStorage.setItem(DIALOGUE_EDITS_KEY, JSON.stringify(dialogueEdits)); }catch(e){} }
@@ -2050,7 +2036,6 @@ function storyBossStage(mapId, nodeKey, node, opts){
 function s1lTx(k){ return TX('ui.s1l-' + k); }
 function s1lWho(w){ return factionVoice() === 'aurelia' ? ({shieldback:'aurelia', swiftpaw:'vesper'}[w] || w) : w; }
 function s1lEnderDone(map){ const e = mapEnderNodeOf(map.id); return !!(e && (loadConquestProgress().completed || []).includes(conquestNodeId(map.id, e.key))); }
-function storyWindowUp(){ try{ return [...document.querySelectorAll('.map-veil, .fxg-title-stage, .winloss-overlay, #deckSwapOverlay, .modal-overlay, .ds2-overlay, #packOpenOverlay, .rr-stage, [role="dialog"]:not(.sty-stage)')].some(e=> !e.hidden && !e.closest('[hidden]') && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden'); }catch(e){ return false; } }
 async function s1lWhenFree(map, hold){ for(let i = 0; i < 75; i++){ if(currentTab !== 'play' || playSubTab !== 'conquest' || conquestSelectedMap !== map.id) return false; if(hold && hold()) i--; else if(!s1lBusy()) return true; await sleep(400); } return false; }
 async function s1lPlay(map, rows, o){
   if(s1lRun) return; s1lRun = true;
@@ -2616,7 +2601,6 @@ function pl1NoteXpForMap(m){
 function pl2StackAttrs(label){ return ' tabindex=0 role=group aria-label="' + escapeAttr(label) + '"'; }
 function pl2SaveMoments(l){ try{ if(l.length) localStorage.setItem(PL2_MOMENTS_KEY, JSON.stringify(l.slice(-30))); else localStorage.removeItem(PL2_MOMENTS_KEY); }catch(e){} }
 function pl2TakeMapMoments(mapId){ const l = pl2LoadMoments(), mine = l.filter(x=> x.map === mapId); if(mine.length) pl2SaveMoments(l.filter(x=> x.map !== mapId)); return mine; }
-function dopaFxLevel(){ const f = fxLevel(); return f === 'none' ? 'none' : reducedMotion() ? 'reduced' : f; }
 function dopaFree(kind, j){
   if(document.hidden || (window.FX && FX.V && FX.V.dopaState && FX.V.dopaState().open) || rel3MomentOn()) return false;
   if(kind === 'level' && j && document.querySelector('.fxf-lvlh')) j.star = 2;
@@ -6285,6 +6269,7 @@ async function openAdminUserList(){
   return ov;
 }
 function skinsOwnedFor(id){ try{ return window.UnitFX ? UnitFX.skinsFor(id).filter(k=> k.owned) : []; }catch(e){ return []; } }
+<<<<<<<< HEAD:assets/js/appl03.e1097a248e.js
 function legacyDeckLooks(counts){
   const o = {};
   Object.keys(counts || {}).forEach(id=>{ const n = counts[id] | 0; if(n <= 0) return; const l = {};
@@ -6293,6 +6278,8 @@ function legacyDeckLooks(counts){
     if(Object.keys(l).length) o[id] = l; });
   return o;
 }
+========
+>>>>>>>> opt5c:assets/js/appl03.f87d5a0eee.js
 function deckLooksFor(id, counts){
   counts = counts || myDeckCounts || {};
   const n = counts[id] | 0, st = lookStock(id), raw = deckLooksAll()[id] || {}, out = {};
@@ -10843,23 +10830,6 @@ function tavernRecruit(id){
   Object.entries(c.mats||{}).forEach(([m, n])=> spendCopies(m, n));
   unlockCardForPlayer(id, 'tavern'); tavernMarkTaken(id);
   return 'ok';
-}
-function openTavern(){
-  try{ settleWeeklyBeer(); }catch(e){}
-  let ov = document.getElementById('tavernOverlay'); if(!ov){ ov = document.createElement('div'); ov.id = 'tavernOverlay'; ov.className = 'modal-overlay'; document.body.appendChild(ov); }
-  const wasOpen = !ov.hidden && !!ov.innerHTML;
-  const close = ()=>{ ov.hidden = true; ov.innerHTML = ''; tavernTab = 'recruit'; if(currentTab === 'home') try{ renderHome(); }catch(e){} else if(currentTab === 'deck') try{ renderDeckSection(); }catch(e){} };
-  const draw = ()=>{ ov.innerHTML = `<div class="modal tavern-modal" role="dialog" aria-label="The Tavern"><div class="modal-head-row"><h2>🍺 The Tavern</h2><button class="modal-close-btn" id="tvClose" aria-label="Close">✕</button></div>
-      ${neWalletHTML(['gold', 'dust', 'beer'])  }
-      ${facilityTabsHTML('tavern', tavernTab, [['recruit', TX('ui.tavern-tab-recruit')], ['upgrades', '⬆️ ' + TX('ui.upgrades-tab')]])  }
-      ${tavernTab === 'upgrades' ? `<div class="facility-upgrades" id="tavernUpgradesTab">${staminaPanelHTML('tavern')}${deckSlotPanelHTML('tavern')  }</div>` : tavernBeerHTML() + tavernRecruitHTML()}</div>`;
-    ov.hidden = false; ov.querySelector('#tvClose').onclick = close;
-    wireStamina(ov, draw); wireDeckSlots(ov, draw);
-    ov.querySelectorAll('[data-tv-recruit]').forEach(b=> b.onclick = ()=>{ const id = b.dataset.tvRecruit, r = tavernRecruit(id);
-      if(r === 'ok'){ const d = getCardDefs()[id] || {}; showToast(TX('toast.joins-you', {v1: d.name || 'A new card'}), 'ok'); try{ SoundKit.unlockChime && SoundKit.unlockChime(); }catch(e){} draw(); }
-      else { denyShake(b); showToast(r === 'beer' ? TX('toast.you-need-a-beer-to-recruit') : r === 'gone' ? TX('toast.that-one-has-moved-on') : TX('toast.not-enough-to-recruit-yet'), 'warn'); } }); };
-  draw(); ov.onclick = e=>{ if(e.target === ov) close(); };
-  if(!wasOpen) fxHook('tavernOpen', ov.querySelector('.tavern-modal'));
 }
 function renderSettingsLinks(){
   const el = document.getElementById('settingsLinks'); if(!el) return;
