@@ -4298,6 +4298,20 @@
    "updated": "2027-01-01T03:16:36",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "HPBACK1",
+   "kind": "package",
+   "branch": "hb-m",
+   "worktree": "/home/claude/wt-hb-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T03:17:39",
+   "updated": "2027-01-01T03:17:39",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

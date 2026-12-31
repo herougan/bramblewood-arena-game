@@ -35909,16 +35909,12 @@
       "Deer",
       "Savanna"
     ],
-    "creatorNote": "2026-10-16: one card for Prey, a skill that was on no card (\"Add 1 card for all our no-card skills\"). Art to come; placed 2026-10-16 on 14-1 Zebra Stampede (Savanna Reaches), its card reward (suggested: Map 12). 2026-10-17 (balance pass): 3/5 -> 4/5 (win-rate: below its band (35-60%)). 2026-10-19 retune (v5 L/10): was 4/5 (well under: 2A+H+S 44.5% -> 68.4% of N 29.24). 2026-10-19 halve (BF5): was 6/8. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 3/4. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/11 -> 2/12. 2026-11-18 (SKAUD1, OWN-1117-3: merged skills, docs/design/skaud1-2026-11-17.json): 2/12 -> 2/7, inside its budget with the survivor skill. 2026-12-31 (NAMES2): plain name; was Springbok Pronker.",
+    "creatorNote": "2026-10-16: one card for Prey, a skill that was on no card (\"Add 1 card for all our no-card skills\"). Art to come; placed 2026-10-16 on 14-1 Zebra Stampede (Savanna Reaches), its card reward (suggested: Map 12). 2026-10-17 (balance pass): 3/5 -> 4/5 (win-rate: below its band (35-60%)). 2026-10-19 retune (v5 L/10): was 4/5 (well under: 2A+H+S 44.5% -> 68.4% of N 29.24). 2026-10-19 halve (BF5): was 6/8. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 3/4. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/11 -> 2/12. 2026-11-18 (SKAUD1, OWN-1117-3: merged skills, docs/design/skaud1-2026-11-17.json): 2/12 -> 2/7, inside its budget with the survivor skill. 2026-12-31 (NAMES2): plain name; was Springbok Pronker. 2027-01-01 (HPBACK1): its pack source (tier 3, m5) off: a fights-only card of Map 17 (special list), in no pack; its puzzle still gives it.",
     "devilryCost": 0,
     "mechanicLine": "none",
     "splashEffect": "none",
-    "source": {
-      "kind": "pack",
-      "tier": 3,
-      "map": "m5"
-    },
     "art": "art/cards/springbok-pronker.png",
+    "awaitingSource": true,
     "unattainable": true,
     "levelBonus": {
       "4": {

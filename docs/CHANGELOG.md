@@ -22,6 +22,12 @@ A script played a new player's whole way on the built page (name, side, both les
 - **The More sheet is gone from the village.** The old List keeps it.
 - **Refers to:** (a) Hearthstone Mercenaries' village (one place, one job) · (b) Fitts's law, recognition over recall, visibility of system status (Nielsen). Read first: `docs/knowledge/village-hub.md`.
 - **Code:** `noticeDoors`, `noticeDoorsHTML`, `openQuestsModal`, `villageLit` in `arena_app.js`; `villageNotice` is gone. Decision VILLAGE2-5. Test: `tests/village2-2026-12-31.js`. Pictures: `docs/design/village2/board.webp`, `dark.webp`.
+## 2027-01-01 Package HPBACK1: brambles have their own Health again; new decks carry the difficulty
+- **Players:** 28 fights whose bramble had been cut to 3-12 Health since 11-20 play it at its own Health again, most of them on Maps 9, 14, 17 and 19. Your own cuts stay (Toad Hollow, Cottonmouth Bog, Cetacean Pod at your 5, The Drowned Colossus, Rock Pool Raiders, Drip Tunnel). HPBACK1-1.
+- **Decks:** 34 fights changed: Maps 2, 14, 17, 19, all of Map 47 and most of Map 43. The Springbok joins Map 17's fights (Hyena Chorus needed a weaker card). Ashen X (39-7) and Frozen Lava Flow (45-3) grow to 19 and 17 cards.
+- **Numbers:** 400 games a fight, seed 730041: Maps 0-40 265 of 281 in band, 277 within 10, none beyond 20 (266 / 278 / 0 before). Maps 41-56: 56 of 115 within 10 (was 42).
+- **Skills re-measured at 1,000 fights:** Frostbite on cold ground 1.18 (price 1.2), Poison 2 4.52 (4.75), Parasite -1.29 (-1.61), Poison 2 with Parasite 2.73: prices right. Momentum 1.5 -> 0.7: 0.68 on hard hitters, 0.22 on plain bodies.
+- **Tools:** `tools/balroad17/mapsolve.js run` plays the road's own player past Map 40. `level-curve` lists only your own lowered Healths.
 ## 2026-12-31 Package VILLAGE2, step 2: the village answers (owner 12-30 17:42)
 - **Players:** a place you won is yours to open. Tap "Open the Market": the ropes fall, the stall goes up in three knocks, its sign swings, the path reaches the door, and its keeper says a first line where the Fight bar was, with one answer that goes in. A keeper you just met on the road does not say hello twice: the house goes up at home, then you go in.
 - **A new age** plays when you come home, once each, four in the whole game: dusk falls, the paths are laid anew, lamps and flowers rise from the far end of the road, every house hops, and a banner names it ("The Estate. The land is yours."), with falling leaves. A place that grew springs up in its new shape.
