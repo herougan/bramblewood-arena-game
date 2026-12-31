@@ -1557,10 +1557,10 @@ M.packTear = function(packEl, pack){
   const g = G(); if(!packEl || !g) return Promise.resolve(); const strip = packEl.querySelector('.po2-strip') || packEl; const c = centre(strip), id = String(pack && pack.id || '').replace(/^fp-/, '');
   const look = {bronze:['#e0a05a', '#8a4f1e', '#ffd7a0'], silver:['#ffffff', '#c8d2e0', '#8a96a8'], gold:['#ffe08a', '#ffc83a', '#fff4c2'], mystery:['#b48ce8', '#ff7ad0', '#7ad0ff', '#fff6a0'],
     otter:['#7ac8ff', '#c8ecff', '#3a8ac8'], hummingbird:['#e3197a', '#14c4c4', '#8fd61c', '#ff8a1a'], hive:['#ffd45a', '#e8961a'], deep:['#7ac8ff', '#2a5a7a'], beast:['#8a6a4a', '#c8a070'], road:['#d8b070', '#6a4a2a'], folk:['#e8e0a0', '#8ab05a']}[id] || ['#fff3c0', '#ffd27a', '#ffffff'];
-  if(id === 'gold' || id === 'otter' || id === 'hummingbird'){ packCss(); const ico = id === 'gold' ? '🪙' : id === 'otter' ? '💧' : '🪶'; const es = [];
-    for(let k = 0; k < 9; k++){ const e = layer('fxd-ico'); e.textContent = ico; es.push(e); g.set(e, {x:c.x + rnd(-c.w*.4, c.w*.4), y:c.y}); }
-    g.to(es, {x:()=> '+=' + rnd(-90, 90), y:()=> '-=' + rnd(40, 110), rotation:()=> rnd(-180, 180), duration:.45, ease:'power2.out'});
-    g.to(es, {y:'+=' + 160, opacity:0, duration:.6, delay:.45, ease:'power2.in', onComplete:()=> es.forEach(e=> e.remove())}); }
+  if(id === 'gold' || id === 'otter' || id === 'hummingbird'){ packCss(); const ico = id === 'gold' ? '🪙' : id === 'otter' ? '💧' : '🪶';
+    // 2026-12-31 (PACKART1): each springs out of the gap on its own arc and falls, small and unseen until it leaves (they stood in one row at the tear)
+    for(let k = 0; k < 9; k++){ const e = layer('fxd-ico'), side = (k - 4) / 4, up = rnd(70, 190), t = rnd(.3, .44), at = rnd(0, .12), x = c.x + side*c.w*.3; e.textContent = ico; g.set(e, {x, y:c.y + rnd(0, 14), scale:.2, opacity:0});
+      g.timeline({delay:at, onComplete:()=> e.remove()}).to(e, {opacity:1, scale:rnd(.7, 1.25), duration:.1}, 0).to(e, {x:x + side*rnd(50, 150) + rnd(-26, 26), rotation:rnd(-160, 160), duration:t*2.1, ease:'none'}, 0).to(e, {y:'-=' + up, duration:t, ease:'power2.out'}, 0).to(e, {y:'+=' + (up + 140), opacity:0, duration:t*1.1, ease:'power2.in'}, t); } }
   return burstAt(c.x, c.y, 18, look, {r0:40, r1:130, fall:30, size:id === 'silver' ? 4 : 5, dur:.8});
 };
 // The old opener's shake (pack-legacy-shake): A the old CSS shake, B a building shake with light leaking from the seams.

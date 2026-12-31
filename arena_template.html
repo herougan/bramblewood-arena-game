@@ -8420,7 +8420,8 @@
   .po2-pile{position:absolute; inset:0; z-index:-3; pointer-events:none;}
   .po2-pile-pack{position:absolute; inset:0; transform:translate(calc(var(--j) * 16px), calc(var(--j) * -10px)) rotate(calc(var(--j) * 3.4deg)); filter:brightness(calc(1 - var(--j) * .1)); transition:transform .4s ease;}
   .po2-pile-pack img{display:block; width:100%; height:100%;}
-  .po2-pile-n{margin-top:14px; font:800 13px 'Nunito',system-ui,sans-serif; letter-spacing:.04em; color:#fff; opacity:.85; text-align:center;}
+  .po2-pile-n{margin-top:14px; font:800 13px 'Nunito',system-ui,sans-serif; letter-spacing:.04em; color:#fff; opacity:.85; text-align:center; transition:opacity .1s linear;}
+  .po2-pile-wrap:has(.po2-pack.is-open) ~ .po2-pile-n{opacity:0;} /* 2026-12-31 (PACKART1): out of the way of the wrapper that drops */
   .po2-pack.is-rising ~ .po2-pile, .po2-pile-wrap:has(.po2-pack.is-rising) .po2-pile-pack:first-child{transform:translate(0, 0) rotate(0deg);}
   /* the reward pack lifting off the results screen into the opener */
   .rw-pack-fly{position:fixed; z-index:10060; pointer-events:none; display:flex; align-items:center; justify-content:center; will-change:transform;}
