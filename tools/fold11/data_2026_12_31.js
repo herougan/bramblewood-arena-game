@@ -2,6 +2,7 @@
 // 2026-12-31 (package FOLD11): what follows from the owner's 14 card edits and his picks for Maps 0, 1, 2 and 4 (docs/balance/server-overrides/card-overrides-dump-2026-12-31.json): the dated
 // list notes, where each card comes from now, the four cards he took off their map, the rewards of 1-5 and 7-1, the owner-card list. Run once: node tools/fold11/data_2026_12_31.js
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), ROOT = path.resolve(__dirname, '..', '..'), rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), D = '2026-12-31';
 const cards = JSON.parse(rd('canonical/cards.json')), by = Object.fromEntries(cards.map(c => [c.id, c])), PF = 'canonical/map-pools.json', P = JSON.parse(rd(PF));
 if (P._changes.some(x => /\(FOLD11\)/.test(x))) throw new Error('already run');

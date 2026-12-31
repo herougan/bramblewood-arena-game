@@ -36,6 +36,7 @@ function __bwLate(urls, fns, objs){
   function ahead(part){
     if(__bwLateIn[part]) return Promise.resolve();
     // OPT17: the constants cannot be declared twice (a synchronous read may come first), so their text is fetched and put in only if they are still missing
+    if(part === 'applc' && location.protocol === 'file:') return new Promise(r=>{ const t = setInterval(()=>{ if(__bwLateIn.applc){ clearInterval(t); r(); } }, 50); }); // 2026-12-31 (TESTDEBT13): from disk it comes with the page (__bwLateAfter); no fetch there
     if(part === 'applc'){ const get = q=> fetch(urls[part] + q).then(r=> r.ok ? r.text() : Promise.reject(new Error('late part: ' + part)));
       return pending[part] || (pending[part] = get('').catch(()=> new Promise(r=> setTimeout(r, 1000)).then(()=> get('?r=' + Date.now()))).then(t=>{ if(!__bwLateIn[part]) put(t); }).catch(e=>{ delete pending[part]; throw e; })); }
     return pending[part] || (pending[part] = new Promise((res, rej)=>{

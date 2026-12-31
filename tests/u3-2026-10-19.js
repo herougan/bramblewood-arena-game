@@ -40,7 +40,7 @@ ok(/TX\('ui\.u3-map-chip-tip-cleared', \{n: num, name: map\.name\}\)/.test(rc) &
 ok(/u3FitMapStrip\(\); u3WireChipPeek\(listEl\)/.test(rc), '2. the strip is fitted beside the cluster and its chips peek on a hold');
 ok(/@media \(max-width:899px\)\{\s*body\.conquest-full \.conquest-maps\{padding:12px 8px 4px !important;/.test(u3) && /body\.conquest-full \.conquest-map-item \.cmi-body\{display:none;\}/.test(u3), '2. phones: the strip on the top line, chips without the name block');
 ok(!/#conquestMapList\{display:none !important;\}/.test(tpl.match(/<style id="nvStyles">([^]*?)<\/style>/)[1]), '2. NV\'s phone-only "no strip" is gone');
-ok(/'toast\.the-world-opens-up-phone'/.test(src) && /along the top/.test(TEXT['toast.the-world-opens-up-phone']) && /on the left/.test(TEXT['toast.the-world-opens-up-every-map']), '2. the world toast: phones "along the top", desktop "on the left"');
+ok(/'toast\.the-world-opens-up-every-map'/.test(src) && /tap the map's name/.test(TEXT['toast.the-world-opens-up-every-map']), "2. the world toast names the map's name as the door"); // 2026-12-31 (NAVMAP2): one list behind the title, one text for every screen
 { // the hold logic: a 450 ms timer, cancelled past 10 px, the click after a hold dropped
   const w = B.grab('u3WireChipPeek');
   ok(/}, 450\);/.test(w) && /Math\.hypot\(e\.clientX - x0, e\.clientY - y0\) > 10/.test(w) && /if\(held\)\{ held = false; e\.stopPropagation\(\); e\.preventDefault\(\); \}/.test(w), '2. touch-and-hold: 450 ms, a move cancels it, its click is dropped'); }
@@ -111,7 +111,7 @@ ok(/const x = hqFillEndX\(rib, bar\), y = bar\.top \+ bar\.height\/2;/.test(B.gr
 
 // ---- texts and packs
 const KEYS = ['ui.u3-map-chip-tip', 'ui.u3-map-chip-tip-cleared', 'ui.u3-map-chip-tip-locked', 'ui.u3-map-chip-world', 'ui.u3-turn', 'ui.u3-turns-left', 'ui.u3-last-turn', 'ui.u3-goliath-bramble',
-  'ui.u3-bramble-kicker', 'ui.u3-bramble-vs', 'ui.u3-smack-desc', 'ui.u3-sweep-desc', 'toast.the-world-opens-up-phone'];
+  'ui.u3-bramble-kicker', 'ui.u3-bramble-vs', 'ui.u3-smack-desc', 'ui.u3-sweep-desc'];
 KEYS.forEach(k=> ok(typeof TEXT[k] === 'string' && src.includes(`'${k}'`), `TX ${k} is in the table and used`));
 for(const c of ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko']){
   const pack = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', c + '.json'), 'utf8'));
