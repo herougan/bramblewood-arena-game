@@ -18,25 +18,27 @@
 
 ## Screens
 
-`switchTab(tab)` (renders through `safeRender`): home → `renderHome`, codex → `renderCodex`, play → `renderPlay`, deck → `renderDeckSection`, shop → `renderShop`, nest → `renderNest`, promotion → `renderPromotionPage`, market → `renderFleaMarket`, profile → `renderProfile`, ranking → `renderRanking`, achievements → `renderAchievementsPage`, trail → `renderTrailPage`, stomp → `renderStomp`, paths → `renderWildpaths`, guild → `renderGuild`, friends → `renderFriends`, village → `renderVillage`, admin → `renderAdmin`
-`renderPlay` by `playSubTab`: dungeons → `renderDungeonsSubTab`, arena → `renderArenaSubTab`, practice → `renderPracticeSubTab`, raid → `renderRaidSubTab`, autobattle → `renderAutobattleSubTab`, expedition → `renderExpeditionSubTab`, sandbox → `renderSandboxSubTab`, conquest → `renderConquestSubTab`
+`switchTab(tab)` (renders through `safeRender`): home → `renderHome`, codex → `renderCodex`, play → `renderPlay`, deck → `renderDeckSection`, shop → `renderShop`, nest → `renderNest`, promotion → `renderPromotionPage`, market → `renderFleaMarket`, profile → `renderProfile`, ranking → `renderRanking`, achievements → `renderAchievementsPage`, trail → `renderTrailPage`, stomp → `renderStomp`, paths → `renderWildpaths`, guild → `renderGuild`, friends → `renderFriends`, admin → `renderAdmin`
+`renderPlay` by `playSubTab`: dungeons → `renderDungeonsSubTab`, arena → `liveRefreshGhosts`, practice → `renderPracticeSubTab`, raid → `renderRaidSubTab`, autobattle → `liveRefreshGhosts`, expedition → `renderExpeditionSubTab`, sandbox → `renderSandboxSubTab`, conquest → `renderConquestSubTab`
 `renderCodex` by `codexSubTab`: brambles → `bramblesTabHTML`, skills → `renderSkillBook`, maps → `mapCodexHTML`, reference → `referenceHTML`, puzzles → `pzCall`, halloffame → `hallOfFameTabHTML`, deleted → `renderDeletedTab`, txns → `renderTxnsTab`
 
 ## Most-called helpers in arena_app.js (reuse before writing a new one)
 
-`escapeHtml` 2021, `escapeAttr` 1474, `getCardDefs` 680, `numOr` 438, `boardCardEl` 396, `showToast` 335, `reducedMotion` 300, `floatText` 222, `fxAtLeast` 204, `fnoise` 199, `hasGsap` 164, `iconHTML` 153, `cardTileHTML` 140, `switchTab` 131, `mapNumberOf` 126, `fightSafe` 105, `sk1Patch` 95, `loadConquestProgress` 90, `denyShake` 89, `conquestNodeId` 89, `sleep` 80, `isSignedIn` 80, `hqTileEl` 76, `cardBaseLevel` 76, `renderBoard` 73, `fxHook` 72, `viewerHandPid` 71, `mainConquestMaps` 66, `baseKind` 65, `findConquestNode` 63, `grantText` 61, `fxLevel` 61, `grantCurrency` 59, `tabOpen` 57, `loadTutorialDone` 56, `loadDialogueFlags` 56, `renderPlay` 55, `updateCardStatusDisplay` 52, `updateCardHpDisplay` 51, `parseGrantText` 50, `mapIdAt` 49, `unlockCardForPlayer` 48, `saveCurrencies` 48, `skillDefOf` 45, `deckTotal` 45, `setDialogueFlag` 44, `isMapUnlocked` 44, `dnFloat` 44, `renderForge` 43, `animMs` 41, `maxCopiesForRarity` 40, `loadTutorial2Done` 40, `featureUnlocked` 36, `dnLogNum` 36, `cardSourceOf` 36, `blip` 36, `loadFactionChoice` 35, `copyLevel` 35, `copyModelOn` 34, `conquestMapCleared` 34
+`escapeHtml` 2033, `escapeAttr` 1484, `getCardDefs` 682, `numOr` 438, `boardCardEl` 396, `showToast` 340, `reducedMotion` 300, `floatText` 222, `fxAtLeast` 204, `fnoise` 199, `hasGsap` 163, `iconHTML` 153, `cardTileHTML` 140, `switchTab` 135, `mapNumberOf` 129, `fightSafe` 105, `sk1Patch` 95, `loadConquestProgress` 93, `denyShake` 91, `conquestNodeId` 90, `sleep` 80, `isSignedIn` 77, `hqTileEl` 76, `cardBaseLevel` 76, `renderBoard` 73, `fxHook` 73, `viewerHandPid` 71, `mainConquestMaps` 67, `tabOpen` 66, `baseKind` 65, `findConquestNode` 63, `grantText` 61, `fxLevel` 61, `grantCurrency` 58, `loadTutorialDone` 57, `loadDialogueFlags` 57, `renderPlay` 56, `updateCardStatusDisplay` 52, `updateCardHpDisplay` 51, `parseGrantText` 50, `mapIdAt` 49, `unlockCardForPlayer` 48, `saveCurrencies` 48, `skillDefOf` 46, `setDialogueFlag` 45, `deckTotal` 45, `isMapUnlocked` 44, `featureUnlocked` 44, `dnFloat` 44, `renderForge` 43, `animMs` 41, `maxCopiesForRarity` 40, `loadTutorial2Done` 40, `invalidateCardDefs` 38, `dnLogNum` 36, `cardSourceOf` 36, `blip` 36, `loadFactionChoice` 35, `copyLevel` 35, `copyModelOn` 34
 
 ## Blocks that tests cut out and evaluate (keep the `NAME:BEGIN` / `NAME:END` lines; edit inside them with care)
 
 - `ROAD_RARITY`: card-pool-2026-10-19.js, decisions-2026-10-18.js, faction2-2026-12-01.js, pale-desert-2026-10-19.js
 - `CHEAT2`: cheat2-2026-11-16.js
-- `NET1_OVR`: net1-2026-11-12.js, savefast1-2026-12-16.js
+- `NET1_OVR`: net1-2026-11-12.js, opt2e-2026-12-31.js, savefast1-2026-12-16.js
 - `MUSIC2`: music2-2026-12-07.js
 - `CODEX_ANIMAL_UT`: animal-tags-2026-10-19.js
 - `CODEX_UX`: ux-2026-10-19.js
 - `UI18_CODEX_SKILLS`: ui18-2026-11-03.js
 - `CARDSTAT2`: no test names it
 - `UI36_ACHVCARDS`: no test names it
+- `CLOUD_READS`: fixpack1-2026-11-26.js, opt2b-2026-12-31.js, opt2c-2026-12-31.js, opt2d-2026-12-31.js
+- `WALLET_OPT2`: opt2b-2026-12-31.js, secrev3-2026-12-16.js, ui12-save-guard-2026-10-31.js
 - `NET1_CARDS`: net1-2026-11-12.js, secdb1c-2026-12-09.js, secrev3-2026-12-16.js, sync2-2026-12-15.js
 - `SYNC2`: secrev3-2026-12-16.js, sync2-2026-12-15.js
 - `DECK_SYNC_SY`: deck-sync-2026-10-19.js
@@ -52,8 +54,8 @@
 - `SECDB1C_LIVE`: secdb1c-2026-12-09.js
 - `SECREV3_DISPUTE`: secrev3-2026-12-16.js
 - `SYNC3`: no test names it
-- `SAVE_GUARD_UI12`: fixpack1-2026-11-26.js, savefast1-2026-12-16.js, sync3-2026-12-16.js, ui12-save-guard-2026-10-31.js
-- `SAVEFAST1_PROGRESS`: savefast1-2026-12-16.js, sync3-2026-12-16.js
+- `SAVE_GUARD_UI12`: fixpack1-2026-11-26.js, opt2c-2026-12-31.js, savefast1-2026-12-16.js, sync3-2026-12-16.js
+- `SAVEFAST1_PROGRESS`: fixpack1-2026-11-26.js, opt2c-2026-12-31.js, savefast1-2026-12-16.js, sync3-2026-12-16.js
 - `STORY1STAGE`: no test names it
 - `STORY1LINES`: story1lines-2026-12-17.js
 - `STORY2`: story2-2026-12-25.js
@@ -85,6 +87,7 @@
 - `SCALE_TRAIL`: scale-trail-2026-10-18.js
 - `FORGE_FG`: fg-2026-10-19.js
 - `NAV5`: no test names it
+- `VILLAGE2`: no test names it
 - `NAV4`: nav4-2026-12-06.js
 - `UX1207`: poll1-2026-11-17.js, ux1207-2026-12-07.js, uxd-2026-12-07.js
 - `UXB`: uxb-2026-12-07.js
@@ -105,5 +108,5 @@
 
 ## Saved state
 
-186 localStorage key constants: `grep -n "_KEY = '" arena_app.js`. The cloud save is the `PROGRESS_KEYS` blob
+191 localStorage key constants: `grep -n "_KEY = '" arena_app.js`. The cloud save is the `PROGRESS_KEYS` blob
 (docs/guides/networking-api.md).
