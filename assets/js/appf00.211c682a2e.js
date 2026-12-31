@@ -1467,6 +1467,12 @@ function renderOnlineRaidPanel(body){
   setCloudPill(cloudReady, cloudReady ? (isSignedIn()?'Cloud sync active':'Playing as guest — sign in to sync and fight') : '');
   loadRecentRaidAttempts();
 }
+function clampDeckToLimits(counts, leaderId){
+  const defs = getCardDefs(), out = {}, cut = [];
+  Object.keys(counts || {}).forEach(id=>{ const n = Math.max(0, Math.round(Number(counts[id]) || 0)); if(!n || !defs[id]) return;
+    const lim = id === leaderId ? 0 : deckCopyLimit(id, defs); const k = Math.min(n, lim); if(k < n) cut.push({id, from: n, to: k}); if(k > 0) out[id] = k; });
+  return {counts: out, cut};
+}
 function deckCopyProblem(counts){
   const defs = getCardDefs();
   for(const id of Object.keys(counts || {})){ const n = counts[id] | 0, d = defs[id]; if(!d || n <= 0 || id === HERO_ID) continue;
