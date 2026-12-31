@@ -838,6 +838,8 @@ if not INLINE:
     _sp["groups"]["admin"] += _adm_text + "\n"
     _group_urls = {g: _js_asset("grp-" + g, _minify(t, "js")) for g, t in _sp["groups"].items()}
     _group_urls.update(_fx_urls)
+    # 2026-12-30 (OPT1): the board effects written as modules at the end of the app script (the attack cut, FX.V) are a file of their own; 2026-12-31 (OPT9): read with the other effects
+    _app0, _tail = _sp["app"].split("/*BW-TAIL*/\n"); _sp["app"] = _app0; _group_urls["boardfx"] = _js_asset("boardfx", _minify(_tail, "js"))
     _group_urls["story2"] = _js_asset("grp-story2", _minify(_story2_src, "js"))
     _group_urls["puzzle"] = _js_asset("grp-puzzle", _minify(_pz_text, "js"))
     # 2026-12-25 (package VFXREEL1): the Admin effects reel (tools/build/vfxreel.py), fetched only when an admin opens it from Home
@@ -849,10 +851,8 @@ if not INLINE:
     _app_text = _sp["app"]; _ga = _app_text.index(_G0) + len(_G0); _gb = _app_text.index(_G1, _ga)
     _app_text = _app_text[:_ga] + json.dumps(_group_urls) + _app_text[_gb:]
     _app_text, _build_tag = pieces.lift(_app_text)
-    # 2026-12-30 (OPT1): the board effects written as modules at the end of the app script are a file of their own, read after it as before
-    _app_text, _tail = _app_text.split("/*BW-TAIL*/\n")
     _app_text, _tables = pieces.data_out(_app_text)
-    _app_tags = "\n".join([_build_tag, pieces.data_tags(_tables, _js_asset), pieces.app_tags(_minify(_app_text, "js"), _js_asset, SCRATCH), pieces.tag(_js_asset("boardfx", _minify(_tail, "js")))])
+    _app_tags = "\n".join([_build_tag, pieces.data_tags(_tables, _js_asset), pieces.app_tags(_minify(_app_text, "js"), _js_asset, SCRATCH)])
     out = out[:_a] + _app_tags + out[_b + len("\n</script>"):]
     # the stylesheets (all ahead of the first script): same stripping
     _h = out.index('<script id="bwEngineBlock"')

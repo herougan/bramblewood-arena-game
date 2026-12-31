@@ -39,7 +39,7 @@ function readBuilt(file){
   // 2026-12-09 (package LOAD2): the deferred screen groups (assets/js/grp-<name>.<hash>.js) go behind the app text, in the same script: their function declarations replace the app's stubs, so a test that reads or evaluates the page sees the whole app
   const groups = js(/^grp-(?!vfxreel).*\.[0-9a-f]+\.js$/) /* 2026-12-25 (VFXREEL1): not the Admin effects reel, it is the Effects Lab's demos, no part of the app */ .map(f=> '\n' + text(f)).join('');
   const block = '<script id="bwAppBlock">\n' + appText() + groups + '\n</script>';
-  html = html.replace(/<script id="bwBuild">[\s\S]*?<\/script>[\s\S]*<script src="assets\/js\/boardfx\.[^>]*><\/script>/, ()=> data + '\n' + block);
+  html = html.replace(/<script id="bwBuild">[\s\S]*?<\/script>[\s\S]*<script id="bwAppBlock" src=[^>]*><\/script>/, ()=> data + '\n' + block);
   return html;
 }
 if(!fs.__bwBuiltPatched && !process.env.BW_RAW_PAGE){

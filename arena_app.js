@@ -24753,11 +24753,11 @@ function bwGate(names, fn, when){ return function(){
 // ensureGroup(name) and then calls the real one the group script declares (a later script's function declaration replaces the stub). A source / inline build has no URLs: nothing moves.
 const BW_GROUP_URLS = /*BW-GROUP-URLS*/{}/*BW-GROUP-URLS-END*/, BW_GROUP_PENDING = {};
 let bwAdminGroupP = null;
-// 2026-12-31 (package OPT9): the effect files FX.A to FX.H (300 KB sent) come one after another once the loading screen is gone, or with the first effect asked for. Until then
+// 2026-12-31 (package OPT9): the effect files (FX.A to FX.H, then FX.V and the attack cut: 380 KB sent) come one after another once the loading screen is gone, or with the first effect asked for. Until then
 // fxHook and the fight's events play without them, as at Effects "None". The game's own patches on them run again when they are in; an open map gets its effects then.
 let bwFxP = null;
 function bwFx(){
-  return bwFxP || (bwFxP = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].reduce((p, k)=> p.then(()=> ensureGroup('fx-' + k)), Promise.resolve()).then(()=>{
+  return bwFxP || (bwFxP = ['fx-a', 'fx-b', 'fx-c', 'fx-d', 'fx-e', 'fx-f', 'fx-g', 'fx-h', 'boardfx'].reduce((p, k)=> p.then(()=> ensureGroup(k)), Promise.resolve()).then(()=>{
     if(!BW_GROUP_URLS['fx-a']) return; // a source / inline build has them from the start
     [fx9PatchFx, en2PatchInFlight, vis4PatchShieldFx, ui23InstallSkyFx, ui4PatchCastleShieldFx, installFxStylePicks, en3PatchGuardPull, res3InstallRankFlight, fix3WrapSproutPop].forEach(f=>{ try{ f(); }catch(e){} });
     try{ const cv = document.getElementById('conquestCanvas'), map = CONQUEST_MAPS.find(m=> m.id === conquestSelectedMap); if(currentTab === 'play' && playSubTab === 'conquest' && !matchState && cv && cv.offsetParent && map) fxHook('mapShown', conquestShaderHost(), map, cv, loadConquestProgress()); }catch(e){}
