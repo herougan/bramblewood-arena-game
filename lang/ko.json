@@ -567,7 +567,6 @@
  "Collector {name}": "컬렉터 {name}",
  "Colony": "군락",
  "Combining Wait and Cost": "대기와 비용을 함께",
- "Comes into play with {n} damage already on it (at least 1 Health left). It can be healed.": "이미 {n} 피해를 입은 채로 등장한다 (체력은 최소 1 남는다). 회복할 수 있다.",
  "Coming later": "추후 공개",
  "Coming soon": "곧 공개",
  "Community": "커뮤니티",
@@ -1314,7 +1313,6 @@
  "In {season}: {skills}.": "{season}에: {skills}.",
  "In {t} upkeep{s}: explodes once for {d} damage to the foe facing it, or the bramble.": "{t} 유지 단계 후: 한 번 폭발해 마주한 적이나 덤불에 피해 {d}.",
  "Initiative: whoever holds the coin hits first. It swaps every round.": "선공: 동전을 가진 쪽이 먼저 쳐요. 매 라운드 바뀌어요.",
- "Injured": "부상",
  "Insanity is playing the same deck and expecting a different bramble.": "광기란 같은 덱으로 다른 덤불을 기대하는 것이다.",
  "Insect": "곤충",
  "Insect Swarmling": "곤충 떼",
@@ -5840,7 +5838,6 @@
  "Rain and ice at the Marshal's! Every unit heals 2 a round, and Slippery spoils some swings.": "원수에겐 비와 얼음이 있어요! 모든 유닛이 매 라운드 2씩 회복하고, 미끄러움이 일부 공격을 망칩니다.",
  "Goats dance on these ledges! Field and terrain hazards pass a Mountain Climber by.": "염소들이 이 바위턱 위에서 춤을 춰요! 필드와 지형의 위험은 등반가를 비껴갑니다.",
  "Echoes at the Warden's! From round 2, a unit a side is Frightened and skips its attack.": "파수꾼에겐 메아리가 있어요! 2라운드부터 양쪽 유닛 하나씩이 겁에 질려 공격을 건너뜁니다.",
- "Even wolverines limp in here! Injured units arrive hurt, never below 1 Health, and can heal.": "여기선 울버린도 절뚝거려요! 부상 유닛은 다친 채 나오지만 체력은 1 아래로 내려가지 않고, 치료도 됩니다.",
  "Sandstorm at the Valley Lord's: attacks at units miss 1 in 4, unless a Dry unit throws them.": "계곡 군주에겐 모래폭풍이 있어요. 유닛에 대한 공격이 4번에 1번 빗나가죠. 건조 유닛이 쏘는 경우는 빼고요.",
  "These boars wallow in tar! Corrode's hits strip Armor for good; shells won't stay shells.": "이 멧돼지들은 타르에서 뒹굴어요! 부식 공격은 갑옷을 영구히 벗겨내요. 껍데기가 껍데기로 남지 않죠.",
  "Sulphur Fumes here! From round 2, all deal 1 less, save Dry, Flying and fire-resistant units.": "여기엔 유황 연기가 있어요! 2라운드부터 모두 피해가 1 줄어요. 건조, 비행, 화염 저항 유닛은 빼고요.",
@@ -7622,5 +7619,9 @@
  "Old trick from the road.": "길에서 배운 오래된 수법이지.",
  "Learned that three maps back.": "지도 세 장 전에 배웠지.",
  "Got a spare sandwich?": "샌드위치 남는 거 있어?",
- "Every path's a good path.": "모든 길은 좋은 길이야."
+ "Every path's a good path.": "모든 길은 좋은 길이야.",
+ "Injury": "상처",
+ "When you play it, it takes {n} damage (at least 1 Health left). Armor and Shields don't stop it; it can be healed.": "내면 스스로 {n} 피해를 받는다 (체력은 최소 1 남는다). 방어구와 보호막으로 막을 수 없다. 회복할 수 있다.",
+ "Even wolverines limp in here! Units with Injury get hurt when you play them, never below 1 Health, and can heal.": "여기선 울버린도 절뚝거려요! 상처가 있는 유닛은 낼 때 다치지만 체력은 1 아래로 내려가지 않고, 치료도 됩니다.",
+ "{unit} takes {n} from its Injury.": "{unit}이(가) 상처로 {n} 피해를 받았다."
 }

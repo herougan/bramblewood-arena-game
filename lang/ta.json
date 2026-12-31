@@ -567,7 +567,6 @@
  "Collector {name}": "சேகரிப்பாளர் {name}",
  "Colony": "குடியிருப்பு",
  "Combining Wait and Cost": "காத்திருப்பும் விலையும் சேர்ந்து",
- "Comes into play with {n} damage already on it (at least 1 Health left). It can be healed.": "ஏற்கனவே {n} சேதத்துடன் ஆட்டத்தில் நுழைகிறது (குறைந்தது 1 உயிர் மீதமிருக்கும்). அதைக் குணப்படுத்தலாம்.",
  "Coming later": "பின்னர் வரும்",
  "Coming soon": "விரைவில்",
  "Community": "சமூகம்",
@@ -1314,7 +1313,6 @@
  "In {season}: {skills}.": "{season} காலத்தில்: {skills}.",
  "In {t} upkeep{s}: explodes once for {d} damage to the foe facing it, or the bramble.": "{t} பராமரிப்புகளில்: ஒருமுறை வெடிக்கும், எதிரே உள்ள எதிரிக்கு அல்லது முட்புதருக்கு {d} சேதம்.",
  "Initiative: whoever holds the coin hits first. It swaps every round.": "முன்முயற்சி: நாணயம் யாரிடம் உள்ளதோ அவர் முதலில் தாக்குவார். ஒவ்வொரு சுற்றும் மாறும்.",
- "Injured": "காயமுற்றது",
  "Insanity is playing the same deck and expecting a different bramble.": "அதே அடுக்கை ஆடி வேறு முட்புதரை எதிர்பார்ப்பதுதான் பைத்தியக்காரத்தனம்.",
  "Insect": "பூச்சி",
  "Insect Swarmling": "பூச்சிக் கூட்டம்",
@@ -5840,7 +5838,6 @@
  "Rain and ice at the Marshal's! Every unit heals 2 a round, and Slippery spoils some swings.": "மார்ஷலிடம் மழையும் பனியும்! ஒவ்வோர் அலகும் சுற்றுக்கு 2 குணமாகும், வழுக்கல் சில அடிகளைக் கெடுக்கும்.",
  "Goats dance on these ledges! Field and terrain hazards pass a Mountain Climber by.": "இந்தப் பாறை விளிம்புகளில் ஆடுகள் நடனமாடுகின்றன! களத்தின், நிலத்தின் ஆபத்துகள் மலையேறியைத் தாண்டிச் செல்லும்.",
  "Echoes at the Warden's! From round 2, a unit a side is Frightened and skips its attack.": "காவலனிடம் எதிரொலிகள்! சுற்று 2 முதல் இரு பக்கமும் ஓர் அலகு அஞ்சி தன் தாக்குதலைத் தவிர்க்கும்.",
- "Even wolverines limp in here! Injured units arrive hurt, never below 1 Health, and can heal.": "இங்கே ஓநாய்க்கரடிகளும் தாங்கி நடக்கின்றன! காயமுற்ற அலகுகள் காயத்துடன் வரும், 1 உயிருக்குக் கீழ் இல்லை, குணமாகவும் முடியும்.",
  "Sandstorm at the Valley Lord's: attacks at units miss 1 in 4, unless a Dry unit throws them.": "பள்ளத்தாக்கு அதிபதியிடம் மணற்புயல்: அலகுகள் மீதான தாக்குதல்கள் 4-இல் 1 முறை தவறும், உலர்ந்த அலகு தாக்கினால் தவிர.",
  "These boars wallow in tar! Corrode's hits strip Armor for good; shells won't stay shells.": "இந்தக் காட்டுப்பன்றிகள் தாரில் புரள்கின்றன! அரிப்பின் அடிகள் கவசத்தை நிரந்தரமாக அகற்றும்; ஓடுகள் ஓடுகளாக இருக்காது.",
  "Sulphur Fumes here! From round 2, all deal 1 less, save Dry, Flying and fire-resistant units.": "இங்கே கந்தகப் புகை! சுற்று 2 முதல் எல்லோரும் 1 குறைவாகத் தாக்குவர், உலர்ந்த, பறக்கும், தீ எதிர்க்கும் அலகுகளைத் தவிர.",
@@ -7622,5 +7619,9 @@
  "Old trick from the road.": "பயணத்தில் கற்ற பழைய தந்திரம்.",
  "Learned that three maps back.": "மூன்று வரைபடங்களுக்கு முன் கற்றது.",
  "Got a spare sandwich?": "ஒரு சாண்ட்விச் மிச்சமா?",
- "Every path's a good path.": "எல்லாப் பாதையும் நல்ல பாதையே."
+ "Every path's a good path.": "எல்லாப் பாதையும் நல்ல பாதையே.",
+ "Injury": "காயம்",
+ "When you play it, it takes {n} damage (at least 1 Health left). Armor and Shields don't stop it; it can be healed.": "நீங்கள் இதை ஆடும்போது, இது {n} சேதம் பெறும் (குறைந்தது 1 உயிர் மீதமிருக்கும்). கவசமும் கேடயமும் தடுக்காது; குணப்படுத்தலாம்.",
+ "Even wolverines limp in here! Units with Injury get hurt when you play them, never below 1 Health, and can heal.": "இங்கே ஓநாய்க்கரடிகளும் நொண்டி நடக்கின்றன! காயம் உள்ள அலகுகள் ஆடும்போது சேதமடையும், 1 உயிருக்குக் கீழ் இல்லை, குணமாகவும் முடியும்.",
+ "{unit} takes {n} from its Injury.": "{unit} தன் காயத்தால் {n} சேதம் பெற்றது."
 }

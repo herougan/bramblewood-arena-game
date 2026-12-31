@@ -567,7 +567,6 @@
  "Collector {name}": "{name} de coleccionista",
  "Colony": "Colonia",
  "Combining Wait and Cost": "Combinar Espera y Coste",
- "Comes into play with {n} damage already on it (at least 1 Health left). It can be healed.": "Entra en juego con {n} de daño ya encima (le queda al menos 1 de Salud). Se puede curar.",
  "Coming later": "Más adelante",
  "Coming soon": "Próximamente",
  "Community": "Comunidad",
@@ -1313,7 +1312,6 @@
  "In {season}: {skills}.": "En {season}: {skills}.",
  "In {t} upkeep{s}: explodes once for {d} damage to the foe facing it, or the bramble.": "En {t} mantenimiento{s}: explota una vez, {d} de daño al enemigo de enfrente o al zarzal.",
  "Initiative: whoever holds the coin hits first. It swaps every round.": "Iniciativa: quien tiene la moneda golpea primero. Cambia cada ronda.",
- "Injured": "Herido",
  "Insanity is playing the same deck and expecting a different bramble.": "La locura es jugar el mismo mazo y esperar otro zarzal.",
  "Insect": "Insecto",
  "Insect Swarmling": "Enjambre de insectos",
@@ -5837,7 +5835,6 @@
  "Rain and ice at the Marshal's! Every unit heals 2 a round, and Slippery spoils some swings.": "¡Lluvia y hielo en casa del Mariscal! Cada unidad cura 2 por ronda, y Resbaladizo arruina algunos golpes.",
  "Goats dance on these ledges! Field and terrain hazards pass a Mountain Climber by.": "¡Las cabras bailan en estas cornisas! Los peligros del campo y del terreno esquivan a una Montañera.",
  "Echoes at the Warden's! From round 2, a unit a side is Frightened and skips its attack.": "¡Ecos en casa del Guardián! Desde la ronda 2, una unidad por bando se asusta y se salta su ataque.",
- "Even wolverines limp in here! Injured units arrive hurt, never below 1 Health, and can heal.": "¡Hasta los glotones cojean aquí! Las unidades Heridas llegan maltrechas, nunca bajo 1 de Salud, y pueden curarse.",
  "Sandstorm at the Valley Lord's: attacks at units miss 1 in 4, unless a Dry unit throws them.": "Tormenta de arena en casa del Señor del valle: los ataques a unidades fallan 1 de cada 4, salvo si los lanza una unidad Seca.",
  "These boars wallow in tar! Corrode's hits strip Armor for good; shells won't stay shells.": "¡Estos jabalíes se revuelcan en alquitrán! Los golpes de Corrosión quitan Armadura para siempre; los caparazones no seguirán siéndolo.",
  "Sulphur Fumes here! From round 2, all deal 1 less, save Dry, Flying and fire-resistant units.": "¡Vapores de azufre aquí! Desde la ronda 2, todos hacen 1 menos, salvo unidades Secas, voladoras y resistentes al fuego.",
@@ -7620,5 +7617,9 @@
  "Old trick from the road.": "Un viejo truco del camino.",
  "Learned that three maps back.": "Lo aprendí hace tres mapas.",
  "Got a spare sandwich?": "¿Te sobra un bocadillo?",
- "Every path's a good path.": "Todo camino es bueno."
+ "Every path's a good path.": "Todo camino es bueno.",
+ "Injury": "Herida",
+ "When you play it, it takes {n} damage (at least 1 Health left). Armor and Shields don't stop it; it can be healed.": "Al jugarla, recibe {n} de daño (le queda al menos 1 de Salud). Armadura y Escudos no lo detienen; se puede curar.",
+ "Even wolverines limp in here! Units with Injury get hurt when you play them, never below 1 Health, and can heal.": "¡Hasta los glotones cojean aquí! Las unidades con Herida se dañan al jugarlas, nunca bajo 1 de Salud, y pueden curarse.",
+ "{unit} takes {n} from its Injury.": "{unit} recibe {n} por su Herida."
 }

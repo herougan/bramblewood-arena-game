@@ -61440,6 +61440,7 @@ function devilPayLogText(ev, nm){
   const who = mode ? (ev.side === 'A' ? "Player 1's" : "Player 2's") : yours;
   if(ev.type === 'penance') return {cls:'', text:`⛧ Penance: ${nm(ev.defId)} is paid for with ${who} bramble (−${ev.dmg}${ev.dmg < ev.amount ? ` of ${ev.amount}: a bramble never pays below 1` : ''}).`};
   if(ev.type === 'bloodTithe') return {cls:'', text: ev.castle ? `⛧ Blood Tithe: no ally to pay for ${nm(ev.defId)}, so ${who} bramble pays (−${ev.dmg}).` : `⛧ Blood Tithe: ${nm(ev.targetDefId)} pays for ${nm(ev.defId)} in blood (−${ev.dmg}).`};
+  if(ev.type === 'injury') return {cls:'', text: TX('ui.injury1-log', {unit: nm(ev.defId), n: ev.dmg})}; // INJURY1 (2027-01-01)
   if(ev.type === 'ambush') return {cls:'', text:`👀 ${nm(ev.defId)} ambushes ${nm(ev.targetDefId)} as it ${ev.moved ? 'moves in' : 'arrives'} (${ev.amount}).`}; // + moved in (2026-10-17)
   // 2026-10-16 (skills 2): Amore, Fire on hit and its Burn 1 Lumber, On Pitch.
   if(ev.type === 'amore') return {cls:'heal', text:`💕 ${nm(ev.defId)} and ${nm(ev.mateDefId)} fall in love: +0/+${ev.hp} and Regenerate ${ev.regen} each.`};
@@ -61485,8 +61486,9 @@ function ambushEcho(cardEl){
 }
 function devilPayVfx(ev){
   if(ev && matchState && ['amore', 'amoreBroken', 'lumberBurn', 'fireHit'].includes(ev.type)) return skills2Vfx(ev); // 2026-10-16 (skills 2)
-  if(!ev || !matchState || (ev.type !== 'penance' && ev.type !== 'bloodTithe' && ev.type !== 'ambush')) return;
+  if(!ev || !matchState || (ev.type !== 'penance' && ev.type !== 'bloodTithe' && ev.type !== 'ambush' && ev.type !== 'injury')) return;
   const snd = k=>{ try{ SoundKit[k] && SoundKit[k](); }catch(e){} };
+  if(ev.type === 'injury'){ w2Later(520, ()=>{ const el = boardCardEl(ev.uid); if(!el) return; snd('thud'); try{ dnFloat(el, ev.dmg, {}); updateCardHpDisplay(ev.uid); }catch(e){} }); return; } // INJURY1 (2027-01-01)
   if(ev.type === 'ambush') return; // its look is the strike (the 'hit' with ambush:true): the lunge, the stab tone and "🗡 Ambush!"
   // After a play the board is re-rendered: look the castle or the ally up a moment later (w2Later), with what it paid.
   w2Later(ev.type === 'bloodTithe' && !ev.castle ? 520 : 480, ()=>{

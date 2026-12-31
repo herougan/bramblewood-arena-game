@@ -1064,11 +1064,6 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     board.bound = 0; board._boundJustSet = false; board.boundDmg = 0; board.tangled = 0; board._tangledJustSet = false; /* ENG9 (2026-10-26): Tangled */ board.toxin = 0; board.gpoison = 0; /* EN4 (2026-10-23): Greater Poison */
     if(def.effects && def.effects.invincible) board.invincible = w2N(def, 'invincible');
     if(def.effects && def.effects.invisible) board.invisible = w2N(def, 'invisible');
-    // Injured N (2026-10-21, package BF6; owner: "comes in with damage already on it (can be healed). This counts as −N × 0.99."): it
-    // enters play with N damage already taken, its Health max − N but never below 1; its max stays, so any heal brings it back up.
-    // Every way into play makes its unit here, so a played, spawned or revived copy is injured alike; later arrival bonuses add to both.
-    { const inj = def.effects && def.effects.injured, n = inj === true ? 1 : Math.max(0, Math.floor(Number(inj) || 0));
-      if(n > 0){ board.hp = Math.max(1, board.maxHp - n); board.injured = n; } }
     if(def.effects && def.effects.hibernate) board.hibernateLeft = SKNEW1.hibernateRounds; // SKNEW1 (2026-12-12): Hibernate, asleep its first rounds (en6HibernateSync)
     selfInflict(board);
     return board;
@@ -5533,6 +5528,14 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(fdef && fdef.effects && fdef.effects.leader) eng26ApplyLeaderBoon(pl, boardCard); // ENG26 (2026-11-06): a Leader played from the hand
     return boardCard;
   }
+  // Injury N (INJURY1, 2027-01-01, owner 03:41: "it inflicts dmg to the card on play"; key injured): a card played from the hand (an evolute and a
+  // Parasite too) takes N as it lands, before anything else happens to it. A real hit: Shell, Rage, Riled and At Half Health answer it. It is the
+  // card's price, so Armor and Shields don't stop it and it never drops the card below 1. A spawned, mustered, revived or copied unit is not hurt.
+  function injuryOf(d, hp){ const v = d && d.effects && d.effects.injured; return !v ? 0 : Math.max(0, Math.min(v === true ? 1 : Math.floor(Number(v) || 0), hp - 1)); }
+  function injurySelf(sideOf, pid, c, stats, events){
+    const n = injuryOf(CARD_DEFS[c.defId], c.hp); if(!(n > 0)) return;
+    const dmg = applyDamage(c, n, {dmgType:'true', raw:true, noteHit:true, shell:true}).dmg; ensureStat(stats, sideOf(pid), c.defId).taken += dmg;
+    if(recordEvents && events) events.push({type:'injury', side:sideOf(pid), uid:c.uid, defId:c.defId, dmg, hp:c.hp}); }
   // PLAY_PREVIEW (2026-10-23, package UI4, owner 01:57 #11: "You cards in hand can show blue numbers for their simulated numbers if you WOULD
   // play them. E.g. if Swarm - your ant scout would show 5 let's say, if there were 3 ants on the board"): the Attack and Health a hand card
   // would have on the board if it were played now, by the engine's own rules: it enters a copy of the board (arrivalBoardCard, the slot a
@@ -5558,7 +5561,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       syncPhaseStats(clone, sideOf, null);
       let atk = Math.max(0, effAtk(c) + swarmBonus(c) + defianceBonus(c) + phaseBonus(c) + (c.inspired||0) + tideAtk(c) - chokeOf(c));
       if(isRaging(c) && !quietOn()) atk *= 2;
-      return {atk: Math.round(atk), hp: c.hp, maxHp: c.maxHp, wait: c.wait};
+      return {atk: Math.round(atk), hp: c.hp - injuryOf(fdef, c.hp), maxHp: c.maxHp, wait: c.wait};
     }catch(e){ return null; }
     finally{
       uidCounter = u0; curPlayers = cur0; fullMoonWas = fm0;
@@ -5653,6 +5656,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       boardCard.slot = side; pl.reserve[resRow-1][side] = boardCard;
       ensureStat(stats, sideOf(playerId), hc.defId).played++;
       if(recordEvents && events) events.push({type:'play', side:sideOf(playerId), defId:hc.defId, uid:boardCard.uid, reserve:resRow, slot:side}); eng26LeaderBoonEvent(boardCard, sideOf(playerId), events); /* ENG26 */
+      injurySelf(sideOf, playerId, boardCard, stats, events);
       return true;
     }
     let actualSide;
@@ -5661,6 +5665,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     ensureStat(stats, sideOf(playerId), hc.defId).played++;
     if(recordEvents && events) events.push({type:'play', side:sideOf(playerId), defId:hc.defId, uid:boardCard.uid, boardSide:actualSide, slot:boardCard.slot, consterned: boardCard.consterned || undefined}); eng26LeaderBoonEvent(boardCard, sideOf(playerId), events); /* ENG26 */ // + Consternation (2026-10-16)
     if(boardCard.vanguardUp && recordEvents && events) events.push({type:'statusFx', kind:'vanguard', side:sideOf(playerId), attDefId:boardCard.defId, attUid:boardCard.uid, targetSide:sideOf(playerId), targetDefId:boardCard.defId, targetUid:boardCard.uid, amount:boardCard.vanguardUp}); // Vanguard (2026-10-17)
+    injurySelf(sideOf, playerId, boardCard, stats, events);
     boardCard._readyAtPlay = true; // ENG10 (2026-10-26, ENG9-7): its Wait-0 Ready comes from readyOnArrival below, not from applyOnSpawnEffects
     arriveWithCoin(players, sideOf, playerId, boardCard, stats, events);
     // Chained (Devilry, 2026-09-17, per explicit request: "other ways like when opponent unit
@@ -5904,7 +5909,6 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(chargeOf(nd) && !(boardCard.wait > 0)) boardCard.chargeLeft = chargeOf(nd).n;
     if(e.invincible) boardCard.invincible = w2N(nd, 'invincible');
     if(e.invisible) boardCard.invisible = w2N(nd, 'invisible');
-    { const inj = e.injured, n = inj === true ? 1 : Math.max(0, Math.floor(Number(inj) || 0)); if(n > 0){ boardCard.hp = Math.max(1, boardCard.hp - n); boardCard.injured = n; } }
     selfInflict(boardCard);
     if(recordEvents && events) events.push({type:'mimic', side:sideOf(playerId), uid:boardCard.uid, defId:id, fromDefId:base.id, allyUid:ally.uid, allyDefId:ally.defId,
       atk:boardCard.atk, hp:boardCard.hp, maxHp:boardCard.maxHp});
@@ -6019,6 +6023,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const slot = base.slot, lane = findCardSide(pl, base.uid);
     if(recordEvents && events) events.push({type:'evolve', side:sideOf(playerId), uid:base.uid, defId:newId, cardId: evoStackId(newId), fromDefId, stage: evoStageOf(CARD_DEFS[newId]),
       stack: base.evoStack.slice(), atk:base.atk, hp:base.hp, maxHp:base.maxHp, wait:base.wait, slot, boardSide: lane, stem: stem ? {attack:sa, health:sh, skills:Object.keys(stem)} : null});
+    injurySelf(sideOf, playerId, base, stats, events);
     applyOnSpawnEffects(players, sideOf, playerId, base, stats, events);
     fireSpawnFamilyTriggers(players, sideOf, playerId, base, stats, events, 'played');
     const opponent = players[otherId(playerId)];
@@ -6749,6 +6754,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     ensureStat(stats, sideOf(pid), nc.defId).played++;
     if(recordEvents && events) events.push({type:'parasiteAttach', side:sideOf(pid), uid:nc.uid, defId:nc.defId, atk:nc.atk, hp:nc.hp, maxHp:nc.maxHp, wait:nc.wait || 0,
       targetSide:sideOf(otherId(pid)), targetUid:host.uid, targetDefId:host.defId, slot:host.slot});
+    injurySelf(sideOf, pid, nc, stats, events);
     return true;
   }
   // Gorge (ENG10, 2026-10-26, PROP1-3, owner on OWN-Q4: "Maybe it makes parasites act twice or something"; 10-26 11:19 "Fester okay"): the

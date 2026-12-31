@@ -567,7 +567,6 @@
  "Collector {name}": "Collector {name}",
  "Colony": "Kolonya",
  "Combining Wait and Cost": "Pagsasama ng Hintay at Halaga",
- "Comes into play with {n} damage already on it (at least 1 Health left). It can be healed.": "Pumapasok sa laro na may {n} pinsala na (may natitirang hindi bababa sa 1 Buhay). Maaari itong pagalingin.",
  "Coming later": "Darating pa",
  "Coming soon": "Malapit na",
  "Community": "Komunidad",
@@ -1314,7 +1313,6 @@
  "In {season}: {skills}.": "Sa {season}: {skills}.",
  "In {t} upkeep{s}: explodes once for {d} damage to the foe facing it, or the bramble.": "Sa loob ng {t} upkeep: sumasabog nang isang beses, {d} pinsala sa kaharap na kaaway, o sa dawag.",
  "Initiative: whoever holds the coin hits first. It swaps every round.": "Inisyatiba: kung sino ang may hawak ng barya ang unang tatama. Nagpapalit ito bawat round.",
- "Injured": "Sugatan",
  "Insanity is playing the same deck and expecting a different bramble.": "Kabaliwan ang laruin ang parehong deck at umasang iba ang dawag.",
  "Insect": "Insekto",
  "Insect Swarmling": "Kuyog ng Insekto",
@@ -5838,7 +5836,6 @@
  "Rain and ice at the Marshal's! Every unit heals 2 a round, and Slippery spoils some swings.": "Ulan at yelo kay Marshal! Gumagaling ang bawat yunit ng 2 kada round, at sinisira ng Madulas ang ilang hampas.",
  "Goats dance on these ledges! Field and terrain hazards pass a Mountain Climber by.": "Sumasayaw ang mga kambing sa mga gilid na ito! Nilalampasan ng panganib ng larangan at lupa ang Mountain Climber.",
  "Echoes at the Warden's! From round 2, a unit a side is Frightened and skips its attack.": "Alingawngaw kay Tagapagbantay! Mula round 2, isang yunit sa bawat panig ang natatakot at hindi umaatake.",
- "Even wolverines limp in here! Injured units arrive hurt, never below 1 Health, and can heal.": "Pati mga wolverine ay pilay dito! Dumarating na sugatan ang mga Sugatan, hindi bababa sa 1 Buhay, at maaaring gumaling.",
  "Sandstorm at the Valley Lord's: attacks at units miss 1 in 4, unless a Dry unit throws them.": "Bagyo ng Buhangin kay Panginoon ng Lambak: nagmimintis nang 1 sa 4 ang atake sa yunit, maliban kung Tuyo ang yunit na umaatake.",
  "These boars wallow in tar! Corrode's hits strip Armor for good; shells won't stay shells.": "Naglulublob sa alkitran ang mga baboy-ramo! Permanenteng inaalis ng hampas ng Corrode ang Baluti; hindi mananatiling kabibe ang kabibe.",
  "Sulphur Fumes here! From round 2, all deal 1 less, save Dry, Flying and fire-resistant units.": "Usok ng Asupre dito! Mula round 2, bawas 1 ang pinsala ng lahat, maliban sa Tuyo, lumilipad at lumalaban sa apoy.",
@@ -7620,5 +7617,9 @@
  "Old trick from the road.": "Lumang diskarte sa daan.",
  "Learned that three maps back.": "Natutunan ko 'yan tatlong mapa na ang nakaraan.",
  "Got a spare sandwich?": "May sobra ka bang sandwich?",
- "Every path's a good path.": "Bawat landas ay mabuti."
+ "Every path's a good path.": "Bawat landas ay mabuti.",
+ "Injury": "Sugat",
+ "When you play it, it takes {n} damage (at least 1 Health left). Armor and Shields don't stop it; it can be healed.": "Kapag nilaro mo ito, tatanggap ito ng {n} pinsala (hindi bababa sa 1 Buhay ang matitira). Hindi ito napipigilan ng Baluti at Kalasag; maaari itong pagalingin.",
+ "Even wolverines limp in here! Units with Injury get hurt when you play them, never below 1 Health, and can heal.": "Pati mga wolverine ay pilay dito! Nasasaktan ang mga yunit na may Sugat kapag nilaro, hindi bababa sa 1 Buhay, at maaaring gumaling.",
+ "{unit} takes {n} from its Injury.": "Tumanggap ng {n} si {unit} mula sa Sugat nito."
 }

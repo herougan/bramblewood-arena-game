@@ -567,7 +567,6 @@
  "Collector {name}": "{name} Kolektor",
  "Colony": "Koloni",
  "Combining Wait and Cost": "Menggabungkan Tunggu dan Biaya",
- "Comes into play with {n} damage already on it (at least 1 Health left). It can be healed.": "Masuk ke permainan dengan {n} kerusakan yang sudah ada (tersisa minimal 1 Nyawa). Bisa disembuhkan.",
  "Coming later": "Segera hadir",
  "Coming soon": "Segera hadir",
  "Community": "Komunitas",
@@ -1314,7 +1313,6 @@
  "In {season}: {skills}.": "Saat {season}: {skills}.",
  "In {t} upkeep{s}: explodes once for {d} damage to the foe facing it, or the bramble.": "Dalam {t} giliran perawatan: meledak sekali, {d} kerusakan ke musuh di hadapannya, atau ke semak.",
  "Initiative: whoever holds the coin hits first. It swaps every round.": "Inisiatif: yang memegang koin menyerang lebih dulu. Bergantian tiap ronde.",
- "Injured": "Terluka",
  "Insanity is playing the same deck and expecting a different bramble.": "Kegilaan adalah memainkan dek yang sama dan berharap semaknya berbeda.",
  "Insect": "Serangga",
  "Insect Swarmling": "Serangga Kawanan",
@@ -5839,7 +5837,6 @@
  "Rain and ice at the Marshal's! Every unit heals 2 a round, and Slippery spoils some swings.": "Hujan dan es di tempat Marsekal! Setiap unit pulih 2 per ronde, dan Licin menggagalkan beberapa serangan.",
  "Goats dance on these ledges! Field and terrain hazards pass a Mountain Climber by.": "Kambing menari di tebing ini! Bahaya medan dan tanah melewati Pendaki Gunung begitu saja.",
  "Echoes at the Warden's! From round 2, a unit a side is Frightened and skips its attack.": "Gema di tempat Penjaga! Mulai ronde 2, satu unit per sisi ketakutan dan melewatkan serangannya.",
- "Even wolverines limp in here! Injured units arrive hurt, never below 1 Health, and can heal.": "Bahkan wolverine pincang di sini! Unit Terluka datang dalam keadaan terluka, tak pernah di bawah 1 Nyawa, dan bisa sembuh.",
  "Sandstorm at the Valley Lord's: attacks at units miss 1 in 4, unless a Dry unit throws them.": "Badai Pasir di tempat Penguasa Lembah: serangan ke unit meleset 1 dari 4, kecuali unit Kering yang melancarkannya.",
  "These boars wallow in tar! Corrode's hits strip Armor for good; shells won't stay shells.": "Babi hutan ini berkubang di ter! Pukulan Korosi melucuti Zirah selamanya; cangkang tak akan tetap cangkang.",
  "Sulphur Fumes here! From round 2, all deal 1 less, save Dry, Flying and fire-resistant units.": "Asap Belerang di sini! Mulai ronde 2, semua memberi 1 lebih sedikit, kecuali unit Kering, Terbang, dan tahan api.",
@@ -7621,5 +7618,9 @@
  "Old trick from the road.": "Trik lama dari perjalanan.",
  "Learned that three maps back.": "Kupelajari tiga peta yang lalu.",
  "Got a spare sandwich?": "Punya roti lapis lebih?",
- "Every path's a good path.": "Semua jalan itu baik."
+ "Every path's a good path.": "Semua jalan itu baik.",
+ "Injury": "Cedera",
+ "When you play it, it takes {n} damage (at least 1 Health left). Armor and Shields don't stop it; it can be healed.": "Saat kamu memainkannya, ia menerima {n} kerusakan (tersisa minimal 1 Nyawa). Zirah dan Perisai tidak menahannya; bisa disembuhkan.",
+ "Even wolverines limp in here! Units with Injury get hurt when you play them, never below 1 Health, and can heal.": "Bahkan wolverine pincang di sini! Unit dengan Cedera terluka saat dimainkan, tak pernah di bawah 1 Nyawa, dan bisa sembuh.",
+ "{unit} takes {n} from its Injury.": "{unit} menerima {n} dari Cederanya."
 }
