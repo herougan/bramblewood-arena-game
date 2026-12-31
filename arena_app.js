@@ -71290,8 +71290,8 @@ function chromaTap(id, btn){
 // A new Collection level, once, after something the player did: never over a fight, a window or the tutorial (fanfare.md size 2: a tap skips).
 function collCheck(){
   if(typeof bwLateIn === 'function' && !bwLateIn()){ bwWhenLate(()=> setTimeout(collCheck, 900)); return; } // 2027-01-01 (OPT21): counting the collection waits for the late files, it stopped every start for four of them
-  if((matchState && !matchState.over) || document.querySelector('.coll-up,.pass-overlay,.rr-stage,#cardDetailOverlay:not([hidden]),#packOpenOverlay:not([hidden])')) return;
-  try{ if(!localStorage.getItem('bramblewood_arena_tutorial_done')) return; }catch(e){}
+  if((matchState && !matchState.over) || document.querySelector('.coll-up,.pass-overlay,.rr-stage,#cardDetailOverlay:not([hidden]),#packOpenOverlay:not([hidden]),.starter-modal,.coach-tip') || s1lBusy()) return;
+  if(!loadTutorialDone() || !loadTutorial2Done()) return; // 2027-01-01 (FIRSTHOUR2): both lessons, and nothing else speaking: it lay on "Take my deck" after the first one
   const s = collLoad(), c = collectionStats(), lv = collLevel(collScore(c.ids, s)); if(lv <= s.top) return;
   const first = !s.top; s.top = lv; if(!s.on.includes(COLL_GIFT) && c.ids.includes(COLL_GIFT)) s.on.push(COLL_GIFT); collSave(s);
   const picks = collPicks(s, lv), el = document.createElement('button'); el.type = 'button'; el.className = 'coll-up';

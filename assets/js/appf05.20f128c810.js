@@ -2214,8 +2214,8 @@ function loadPersonal(){ try{ return JSON.parse(localStorage.getItem(PERSONAL_KE
 function collGainHTML(ids){ let n = 0; [...new Set(ids)].forEach(id=>{ n += cardPoints(id); }); return n ? `<p class="coll-gain">${escapeHtml(TX('ui.col-gain', {n}))}</p>` : ''; }
 function collCheck(){
   if(typeof bwLateIn === 'function' && !bwLateIn()){ bwWhenLate(()=> setTimeout(collCheck, 900)); return; }
-  if((matchState && !matchState.over) || document.querySelector('.coll-up,.pass-overlay,.rr-stage,#cardDetailOverlay:not([hidden]),#packOpenOverlay:not([hidden])')) return;
-  try{ if(!localStorage.getItem('bramblewood_arena_tutorial_done')) return; }catch(e){}
+  if((matchState && !matchState.over) || document.querySelector('.coll-up,.pass-overlay,.rr-stage,#cardDetailOverlay:not([hidden]),#packOpenOverlay:not([hidden]),.starter-modal,.coach-tip') || s1lBusy()) return;
+  if(!loadTutorialDone() || !loadTutorial2Done()) return;
   const s = collLoad(), c = collectionStats(), lv = collLevel(collScore(c.ids, s)); if(lv <= s.top) return;
   const first = !s.top; s.top = lv; if(!s.on.includes(COLL_GIFT) && c.ids.includes(COLL_GIFT)) s.on.push(COLL_GIFT); collSave(s);
   const picks = collPicks(s, lv), el = document.createElement('button'); el.type = 'button'; el.className = 'coll-up';

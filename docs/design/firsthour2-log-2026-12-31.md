@@ -12,6 +12,7 @@ Refers to: (a) Clash Royale's and Marvel Snap's first minutes · (b) Hick's law,
 ## What a new player stumbled over, worst first
 | # | What | Seen in | Now |
 |---|---|---|---|
+| 0 | Found in the last runs. The way on was out of sight on the results: at 1366 x 768 "Claim Rewards" of lesson 1, since COLLECT1A's "+20 collection" line (a new player could not leave the first lesson without finding out that the window scrolls); on a phone Next and Back to the map after every own win, older than today | walk of 01-01 | fixed: the buttons stay at the window's foot; the walk checks every results screen |
 | 1 | The farewell of the lessons ("That's everything I can teach you", "Training is over, I'm ready") opened inside the first own fight, lay on its results and on the map's Fight button, and came back after a defeat two fights later | phone 35-43, 74-76 | fixed: on the map only, never in a fight, over once a fight is won |
 | 2 | In German the guide tips were half English: "Fliegend: Dodges half von all attacks from units without Fliegend", "Nass: erleidet 1 more durch lightning" | German phone 21, 31, 38-40 | fixed for all 12 languages: name and sentence are translated whole |
 | 3 | First visit to the road: two messages on top of a scene, both about Energy, the second about the Trek | computer 31, 32 | fixed: one hint, after the map's name and the scene |
@@ -26,6 +27,8 @@ Refers to: (a) Clash Royale's and Marvel Snap's first minutes · (b) Hick's law,
 | 12 | "Your BR", "Their BR": a word nobody explained | phone 33 | fixed: Battle rating |
 | 13 | "Effects lowered for smoother play" during the first lesson | phone 6 | fixed: silent in a lesson (the setting still changes) |
 | 14 | A map's red name ribbon flew on over the village's bar; "tap the map's name" was said in the village | computer 56 | fixed |
+| 17 | "Collection level 2 ... The Wandering Traveller wears its chromatic look" lay on the first deck's button, before the player had met him (COLLECT1A) | phone, 01-01 | fixed: after both lessons, and when nothing else speaks |
+| 16 | The farewell scene opened on top of the road's hint when the hint came first | computer, 01-01 | fixed: a scene waits for a message as a message waits for a scene |
 | 15 | More English in German: "3 more cards!", the title won, the rival's line, defeat quotes, "Swap X for Y", the leader's speech bubbles, one defeat tip | German phone | fixed (new texts: only the Traveller's ten lines, 12 languages; tl, ta, ja, ko are drafts) |
 
 ## Seconds and taps from the start of the page (game clock; the script's reading pace)
@@ -54,6 +57,8 @@ The pack is won in Map 0's second fight. A player who presses "Next" on the resu
 - A level's gift is told after a later level was already shown (the gifts are paid when the results close).
 - For the village's owner (VILLAGE2 step 2): on a computer the "Market · Map 3" sign stands at the lower edge beside the Fight bar, partly under it at 1366 x 768.
 - For FOLD11: a Hummingbird deck at Map 0's second fight once lost after the enemy stood at 1 Health in round 3 (rain healed it over 11 rounds). One case, no measure.
+
+- `tests/dopa1` ("the milestone check also looks for new achievements", a pin on a line VILLAGE2 changed) and `tests/dopa2` ("a claim plays at once over a non-blocking moment") fail; dopa2 fails the same way on the plain batch fbf9c4ee9 without this package.
 
 ## Proposals (live tutorial row)
 None: nothing I saw needs other tutorial decks, Health or rewards.

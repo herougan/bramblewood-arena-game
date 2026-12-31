@@ -41,9 +41,10 @@ ok(/\.vl-night \.vl-sg\.is-won > span\{background:#e8c15c; color:#2a1c08;/.test(
   eq(errs, [], 'no page errors');
   // ---- the walk, both sides, both sizes: to the first own fight, the first pack and the village
   const out = path.join(__dirname, 'out', 'firsthour2');
-  for(const [side, size] of [['otters', '390x844'], ['hummingbirds', '1366x768']]){ const name = side + '-' + size.split('x')[0], r = spawnSync('node', [path.join(ROOT, 'docs/design/firsthour2/walk.js'), '--name', name, '--side', side, '--size', size, '--out', out, '--wins', '2', '--until', 'village', '--fast', '8', '--max', '4'], {encoding: 'utf8', timeout: 280000, maxBuffer: 1e8});
+  for(const [side, size] of [['otters', '390x844'], ['hummingbirds', '1366x768']]){ const name = side + '-' + size.split('x')[0], r = spawnSync('node', [path.join(ROOT, 'docs/design/firsthour2/walk.js'), '--name', name, '--side', side, '--size', size, '--out', out, '--wins', '2', '--until', 'village', '--fast', '8', '--quick', '--max', '4'], {encoding: 'utf8', timeout: 280000, maxBuffer: 1e8});
     let L = null; try{ L = JSON.parse(fs.readFileSync(path.join(out, name, 'log.json'), 'utf8')); }catch(e){} if(!L){ ok(false, `${name}: the walk ended without a result: ${(r.stdout + r.stderr).slice(-400)}`); continue; }
     for(const k of ['side', 'lesson 1', 'lesson 2', 'first own fight', 'first pack', 'village free']) ok(!!L.marks[k], `${name}: reaches ${k} (${Object.keys(L.marks).join(', ')})`);
+    ok(!L.msgs.some(m=> m.k === 'coll' && m.s0 < (L.marks['lesson 2'] || {s: 1e9}).s), name + ': no collection level before the second lesson');
     eq(L.walls.filter(x=> /way on out of sight/.test(x.what)), [], name + ': the way on is in view on every results screen');
     eq(L.walls.filter(x=> !/no answer to a tap/.test(x.what)), [], name + ': no dead end'); eq(L.errors, [], name + ': no page errors'); eq(Object.entries(L.together).filter(([k])=> !/bubble|xp|veil/.test(k)) /* a card's bark, the XP bar and the map's loading screen are no messages */, [], name + ': never two messages together');
     ok(!L.msgs.some(m=> m.k === 'line' && m.s0 > L.marks['first own fight'].s && m.s0 < L.marks['fight Thicket Swarm'].s && /quiet road|Training is over/.test(m.text)), name + ': no farewell in the first own fight'); }
