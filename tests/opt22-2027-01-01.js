@@ -28,6 +28,9 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c) fail++; console.log((c ? '
     const before = await pg.evaluate(()=> codexStatsOpen); await stats.click(); ok(await pg.evaluate(()=> codexStatsOpen) !== before, 'a mouse click is not held back');
     const tab = pg.locator('#nav3Tabs [data-n3]:visible').first(), from = await pg.evaluate(()=> currentTab); await tab.tap(); await pg.waitForTimeout(1500);
     ok(await pg.evaluate(()=> currentTab) !== from, 'a tap on the bottom bar still goes there');
+    await pg.evaluate(()=> switchTab('deck')); await pg.waitForTimeout(1500); const edit = pg.locator('[data-editdeck]:visible').first(), had = await pg.evaluate(()=> !!document.getElementById('myDeckPool'));
+    await edit.tap(); const opened = await pg.waitForFunction("!!document.getElementById('myDeckPool')", null, {timeout: 20000}).then(()=> true, ()=> false); ok(!had && opened, 'a tap on Edit Deck opens the editor');
+    await pg.evaluate(()=> switchTab('home')); await pg.waitForTimeout(1500); await pg.locator('#homeFightBtn:visible').first().tap(); ok(await pg.waitForFunction("!!matchState", null, {timeout: 20000}).then(()=> true, ()=> false), 'a tap on Fight starts the fight');
     ok(!errs.length, 'no page error ' + errs.join(' | '));
   }finally{ await b.close(); S.srv.close(); }
 })().catch(e=>{ fail++; console.log('  x ' + (e.stack || e)); }).finally(()=>{ console.log(`opt22: ${n - fail}/${n} passed`); process.exit(fail ? 1 : 0); });
