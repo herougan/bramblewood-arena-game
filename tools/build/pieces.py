@@ -118,7 +118,7 @@ def app_tags(app_min, js_asset, root, others):
     d = json.loads(r.stdout.decode("utf-8"))
     tags, names, urls = [], [], {}
     for name, text in d["files"]:
-        url = js_asset(name, GUARD + text if name == "app" else text)
+        url = js_asset(name, GUARD + text if name == "app" else text + "\n__bwLateIn.%s=1;\n" % name if name in d["late"] else text)  # a late file says it is in
         names.append(name)
         if name in d["late"]:
             urls[name] = url

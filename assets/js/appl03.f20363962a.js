@@ -13239,3 +13239,4 @@ function expeditionBack(){ const body = document.getElementById('playSubBody'); 
   if(expView === 'front'){ homeGo('home'); return true; }
   if(expView === 'play' && expMapOpen && (((expeditionLoad().run || {}).pending) || {}).k === 'shop') expMapOpen = false; else { expView = expView === 'card' ? 'profile' : 'front'; expSelect = null; expArmyOpen = false; }
   renderExpeditionSubTab(body); return true; }
+__bwLateIn.appl03=1;

@@ -15507,3 +15507,4 @@ function rankRunDone(run){
 }
 function expSkillText(k, v){ return EXP_KW_N.has(k) ? TX('ui.ex-kw-' + k, {n: v}) : TX('ui.ex-kw-' + k); }
 function expIsV4(run){ return !!run && run.v === BramblewoodRogue.ROUND_V; }
+__bwLateIn.appl02=1;
