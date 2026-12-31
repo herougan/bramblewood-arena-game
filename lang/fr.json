@@ -7674,7 +7674,6 @@
  "Curse +{n} each round.": "Malédiction +{n} à chaque round.",
  "Curse": "Malédiction",
  "Deals and takes {n} more on each hit. When it dies, every other unit takes {n}.": "Inflige et subit {n} de plus à chaque coup. Quand elle meurt, toutes les autres unités subissent {n}.",
- "deals and takes that much more on each hit; when the unit dies, every other unit takes that much.": "inflige et subit d'autant plus à chaque coup ; quand l'unité meurt, toutes les autres subissent autant.",
  "Zones": "Zones",
  "One zone a slot; it works on any unit there, yours or not. The rim says how long it stays: dashed is once, a number is rounds, solid is the whole fight. A new zone takes the old one's place.": "Une zone par emplacement ; elle agit sur toute unité présente, à vous ou non. Le bord dit sa durée : en tirets, une fois ; un nombre, les rounds ; plein, tout le combat. Une nouvelle zone remplace l'ancienne.",
  "Flyers are above it.": "Les volants passent au-dessus.",
@@ -7701,6 +7700,7 @@
  "Burrow": "Terrier",
  "Dynamo": "Dynamo",
  "Jinx": "Sortilège",
- "for {n} round{s}": "pendant {n} rounds",
- "When played, clears {n} zone{s}: under it first, then the nearest enemy ones.": "Une fois jouée, retire {n} zones : d'abord sous elle, puis les plus proches de l'ennemi."
+ "for {n} round{s}": "pendant {n} manches",
+ "When played, clears {n} zone{s}: under it first, then the nearest enemy ones.": "Une fois jouée, retire {n} zones : d'abord sous elle, puis les plus proches de l'ennemi.",
+ "each hit deals and takes that much more; at its death, every other unit takes that much.": "inflige et subit d'autant plus à chaque coup ; quand l'unité meurt, toutes les autres subissent autant."
 }

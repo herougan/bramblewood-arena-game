@@ -77,16 +77,16 @@
   ],
   "ui.zones2-rounds": [
    "for {n} round{s}",
-   "pendant {n} rounds",
+   "pendant {n} manches",
    "für {n} Runden",
    "durante {n} rondas",
    "per {n} round",
-   "por {n} rodadas",
-   "sa {n} round",
+   "por {n} rondas",
+   "nang {n} round",
    "{n} சுற்றுகளுக்கு",
    "selama {n} ronde",
-   "持续 {n} 回合",
-   "持續 {n} 回合",
+   "{n}回合",
+   "{n}回合",
    "{n}ラウンド",
    "{n}라운드 동안"
   ],
@@ -496,7 +496,7 @@
    "때릴 때도 맞을 때도 {n} 더. 죽으면 다른 모든 유닛이 {n} 피해를 받는다."
   ],
   "ui.zones2-curse-what": [
-   "deals and takes that much more on each hit; when the unit dies, every other unit takes that much.",
+   "each hit deals and takes that much more; at its death, every other unit takes that much.",
    "inflige et subit d'autant plus à chaque coup ; quand l'unité meurt, toutes les autres subissent autant.",
    "teilt pro Treffer so viel mehr aus und nimmt so viel mehr; stirbt die Einheit, nimmt jede andere ebenso viel.",
    "hace y recibe esa cantidad de más en cada golpe; al morir la unidad, todas las demás reciben lo mismo.",

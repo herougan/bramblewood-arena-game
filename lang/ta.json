@@ -7675,7 +7675,6 @@
  "Curse +{n} each round.": "ஒவ்வொரு சுற்றும் சாபம் +{n}.",
  "Curse": "சாபம்",
  "Deals and takes {n} more on each hit. When it dies, every other unit takes {n}.": "ஒவ்வோர் அடிக்கும் {n} கூடுதலாகக் கொடுக்கும், பெறும். இறக்கும்போது மற்ற எல்லா அலகுகளும் {n} பெறும்.",
- "deals and takes that much more on each hit; when the unit dies, every other unit takes that much.": "ஒவ்வோர் அடிக்கும் அவ்வளவு கூடுதலாகக் கொடுக்கும், பெறும்; அலகு இறக்கும்போது மற்ற எல்லாம் அவ்வளவு பெறும்.",
  "Zones": "மண்டலங்கள்",
  "One zone a slot; it works on any unit there, yours or not. The rim says how long it stays: dashed is once, a number is rounds, solid is the whole fight. A new zone takes the old one's place.": "ஓர் இடத்துக்கு ஒரு மண்டலம்; அங்குள்ள எந்த அலகையும் பாதிக்கும், உங்களுடையதோ இல்லையோ. விளிம்பு காலத்தைச் சொல்லும்: இடைவெட்டு ஒரு முறை, எண் சுற்றுகள், முழுக்கோடு முழுப் போர். புதிய மண்டலம் பழையதை மாற்றும்.",
  "Flyers are above it.": "பறப்பவை அதன் மேலே.",
@@ -7703,5 +7702,6 @@
  "Dynamo": "டைனமோ",
  "Jinx": "மாந்திரீகம்",
  "for {n} round{s}": "{n} சுற்றுகளுக்கு",
- "When played, clears {n} zone{s}: under it first, then the nearest enemy ones.": "ஆடும்போது {n} மண்டலங்களை நீக்கும்: முதலில் தன் கீழ், பின் அருகிலுள்ள எதிரியுடையவை."
+ "When played, clears {n} zone{s}: under it first, then the nearest enemy ones.": "ஆடும்போது {n} மண்டலங்களை நீக்கும்: முதலில் தன் கீழ், பின் அருகிலுள்ள எதிரியுடையவை.",
+ "each hit deals and takes that much more; at its death, every other unit takes that much.": "ஒவ்வோர் அடிக்கும் அவ்வளவு கூடுதலாகக் கொடுக்கும், பெறும்; அலகு இறக்கும்போது மற்ற எல்லாம் அவ்வளவு பெறும்."
 }

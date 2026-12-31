@@ -6050,7 +6050,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.zones2-r-curse": "Curse +{n} each round.",
   "ui.zones2-curse": "Curse",
   "ui.zones2-curse-tip": "Deals and takes {n} more on each hit. When it dies, every other unit takes {n}.",
-  "ui.zones2-curse-what": "deals and takes that much more on each hit; when the unit dies, every other unit takes that much.",
+  "ui.zones2-curse-what": "each hit deals and takes that much more; at its death, every other unit takes that much.",
   "ui.zones2-page": "Zones",
   "ui.zones2-about": "One zone a slot; it works on any unit there, yours or not. The rim says how long it stays: dashed is once, a number is rounds, solid is the whole fight. A new zone takes the old one's place.",
   "ui.zones2-flyers": "Flyers are above it.",

@@ -7674,7 +7674,6 @@
  "Curse +{n} each round.": "每回合詛咒 +{n}。",
  "Curse": "詛咒",
  "Deals and takes {n} more on each hit. When it dies, every other unit takes {n}.": "每次命中多造成並多承受 {n} 點傷害。死亡時，所有其他單位受到 {n} 點傷害。",
- "deals and takes that much more on each hit; when the unit dies, every other unit takes that much.": "每次命中多造成並多承受相應傷害；該單位死亡時，所有其他單位受到同樣的傷害。",
  "Zones": "區域",
  "One zone a slot; it works on any unit there, yours or not. The rim says how long it stays: dashed is once, a number is rounds, solid is the whole fight. A new zone takes the old one's place.": "每個格位一個區域，對其中任何單位都生效，不分敵我。邊框表示時長：虛線為一次性，數字為回合數，實線為整場戰鬥。新區域會取代舊區域。",
  "Flyers are above it.": "飛行單位在其上方，不受影響。",
@@ -7701,6 +7700,7 @@
  "Burrow": "地洞",
  "Dynamo": "發電機",
  "Jinx": "厄運",
- "for {n} round{s}": "持續 {n} 回合",
- "When played, clears {n} zone{s}: under it first, then the nearest enemy ones.": "打出時清除 {n} 個區域：先清除腳下的，再清除最近的敵方區域。"
+ "for {n} round{s}": "{n}回合",
+ "When played, clears {n} zone{s}: under it first, then the nearest enemy ones.": "打出時清除 {n} 個區域：先清除腳下的，再清除最近的敵方區域。",
+ "each hit deals and takes that much more; at its death, every other unit takes that much.": "每次命中多造成並多承受相應傷害；該單位死亡時，所有其他單位受到同樣的傷害。"
 }

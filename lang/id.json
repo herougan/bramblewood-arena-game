@@ -7674,7 +7674,6 @@
  "Curse +{n} each round.": "Kutukan +{n} tiap ronde.",
  "Curse": "Kutukan",
  "Deals and takes {n} more on each hit. When it dies, every other unit takes {n}.": "Memberi dan menerima {n} lebih banyak tiap pukulan. Saat mati, semua unit lain menerima {n}.",
- "deals and takes that much more on each hit; when the unit dies, every other unit takes that much.": "memberi dan menerima sebanyak itu lebih tiap pukulan; saat unit mati, semua unit lain menerima sebanyak itu.",
  "Zones": "Zona",
  "One zone a slot; it works on any unit there, yours or not. The rim says how long it stays: dashed is once, a number is rounds, solid is the whole fight. A new zone takes the old one's place.": "Satu zona tiap petak; berlaku bagi unit mana pun di sana, milikmu atau bukan. Tepinya menunjukkan lamanya: putus-putus sekali, angka berarti ronde, utuh sepanjang pertarungan. Zona baru menggantikan yang lama.",
  "Flyers are above it.": "Unit terbang berada di atasnya.",
@@ -7702,5 +7701,6 @@
  "Dynamo": "Dinamo",
  "Jinx": "Guna-guna",
  "for {n} round{s}": "selama {n} ronde",
- "When played, clears {n} zone{s}: under it first, then the nearest enemy ones.": "Saat dimainkan, menghapus {n} zona: di bawahnya dulu, lalu milik musuh terdekat."
+ "When played, clears {n} zone{s}: under it first, then the nearest enemy ones.": "Saat dimainkan, menghapus {n} zona: di bawahnya dulu, lalu milik musuh terdekat.",
+ "each hit deals and takes that much more; at its death, every other unit takes that much.": "memberi dan menerima sebanyak itu lebih tiap pukulan; saat unit mati, semua unit lain menerima sebanyak itu."
 }

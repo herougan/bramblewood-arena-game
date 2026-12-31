@@ -7673,7 +7673,6 @@
  "Curse +{n} each round.": "Fluch +{n} pro Runde.",
  "Curse": "Fluch",
  "Deals and takes {n} more on each hit. When it dies, every other unit takes {n}.": "Teilt pro Treffer {n} mehr aus und nimmt {n} mehr. Stirbt sie, nimmt jede andere Einheit {n}.",
- "deals and takes that much more on each hit; when the unit dies, every other unit takes that much.": "teilt pro Treffer so viel mehr aus und nimmt so viel mehr; stirbt die Einheit, nimmt jede andere ebenso viel.",
  "Zones": "Zonen",
  "One zone a slot; it works on any unit there, yours or not. The rim says how long it stays: dashed is once, a number is rounds, solid is the whole fight. A new zone takes the old one's place.": "Eine Zone pro Platz; sie wirkt auf jede Einheit dort, ob deine oder nicht. Der Rand zeigt die Dauer: gestrichelt einmalig, eine Zahl Runden, durchgezogen der ganze Kampf. Eine neue Zone ersetzt die alte.",
  "Flyers are above it.": "Flieger sind darüber.",
@@ -7701,5 +7700,6 @@
  "Dynamo": "Dynamo",
  "Jinx": "Verhexen",
  "for {n} round{s}": "für {n} Runden",
- "When played, clears {n} zone{s}: under it first, then the nearest enemy ones.": "Beim Ausspielen entfernt sie {n} Zonen: zuerst unter sich, dann die nächsten des Gegners."
+ "When played, clears {n} zone{s}: under it first, then the nearest enemy ones.": "Beim Ausspielen entfernt sie {n} Zonen: zuerst unter sich, dann die nächsten des Gegners.",
+ "each hit deals and takes that much more; at its death, every other unit takes that much.": "teilt pro Treffer so viel mehr aus und nimmt so viel mehr; stirbt die Einheit, nimmt jede andere ebenso viel."
 }

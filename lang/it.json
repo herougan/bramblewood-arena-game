@@ -7674,7 +7674,6 @@
  "Curse +{n} each round.": "Maledizione +{n} ogni round.",
  "Curse": "Maledizione",
  "Deals and takes {n} more on each hit. When it dies, every other unit takes {n}.": "Infligge e subisce {n} in più a ogni colpo. Quando muore, ogni altra unità subisce {n}.",
- "deals and takes that much more on each hit; when the unit dies, every other unit takes that much.": "infligge e subisce altrettanto in più a ogni colpo; quando l'unità muore, ogni altra subisce altrettanto.",
  "Zones": "Zone",
  "One zone a slot; it works on any unit there, yours or not. The rim says how long it stays: dashed is once, a number is rounds, solid is the whole fight. A new zone takes the old one's place.": "Una zona per spazio; agisce su ogni unità lì, tua o no. Il bordo dice quanto dura: tratteggiato una volta, un numero i round, pieno tutto lo scontro. Una zona nuova prende il posto della vecchia.",
  "Flyers are above it.": "I volanti ci passano sopra.",
@@ -7702,5 +7701,6 @@
  "Dynamo": "Dinamo",
  "Jinx": "Malocchio",
  "for {n} round{s}": "per {n} round",
- "When played, clears {n} zone{s}: under it first, then the nearest enemy ones.": "Quando giocata, toglie {n} zone: prima sotto di sé, poi le nemiche più vicine."
+ "When played, clears {n} zone{s}: under it first, then the nearest enemy ones.": "Quando giocata, toglie {n} zone: prima sotto di sé, poi le nemiche più vicine.",
+ "each hit deals and takes that much more; at its death, every other unit takes that much.": "infligge e subisce altrettanto in più a ogni colpo; quando l'unità muore, ogni altra subisce altrettanto."
 }

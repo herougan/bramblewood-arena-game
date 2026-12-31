@@ -1,3 +1,10 @@
+## 2027-01-01 Package ZONES2, parts 1-3: the zones in the player's hands
+- **Names, one word each** (suggestions): Wellspring, Bathe, Palisade, Whetstone, Undermine, Weary, Caltrops, Slime, Webbing, Dusting, Putrid, Taint, Firebrand, Mudsling, Spores, Drench, Wanted, Haze, Clearing, Gloom, Splash, Burrow, Dynamo, Jinx; and Disarm. Each with a line and an icon, 12 languages.
+- **On the board:** a zone shows its icon, a + or − for whoever stands there, and its life on the rim: dashed is once, a number is rounds, solid is the whole fight. Hover or tap it and it says what it does and how long. A cursed unit carries its number.
+- **Codex:** a Zones chapter in the Skills book, with the zones you have seen lie or whose skill you have met. **Card editor:** every zone skill with N and how long; Lay Tile has the same choice.
+- **A Bounty zone pays Lumber,** and Gold only to a side that has a use for it (Barter, Gilded).
+- Refers to: (a) Into the Breach (titles only, `docs/knowledge/zones.md`) · (b) recognition over recall; colour never alone (WCAG 1.4.1).
+- **Code:** `ZONE_LOOK`, `ZONE_SK`, `zoneTileHTML`, and `ZONE_FX`, the one table of moments (lay, act, end, swap, burst) for the effects and sounds to come. Tests: `zones1` (132), `tests/e2e/zones2_2027_01_01.py`. Decisions ZONES2-1, ZONES2-2.
 ## 2027-01-01 Package OPT22: slow buttons show at once that they heard you
 - **Players (touch):** Fight, Edit Deck, Trail, the bottom bar, Main Menu, the Codex's tabs, cards and Reveal stats look pressed right after the tap, then do their work. The work itself takes as long as before.
 - **Measured** (`tools/perf/taps.js`, 4x, medians of 3, busy machine): ledger row C13. Most are still over 200 ms.

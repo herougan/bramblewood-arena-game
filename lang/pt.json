@@ -7674,7 +7674,6 @@
  "Curse +{n} each round.": "Maldição +{n} por rodada.",
  "Curse": "Maldição",
  "Deals and takes {n} more on each hit. When it dies, every other unit takes {n}.": "Causa e sofre {n} a mais em cada golpe. Ao morrer, todas as outras unidades sofrem {n}.",
- "deals and takes that much more on each hit; when the unit dies, every other unit takes that much.": "causa e sofre esse tanto a mais em cada golpe; quando a unidade morre, todas as outras sofrem o mesmo.",
  "Zones": "Zonas",
  "One zone a slot; it works on any unit there, yours or not. The rim says how long it stays: dashed is once, a number is rounds, solid is the whole fight. A new zone takes the old one's place.": "Uma zona por espaço; age em qualquer unidade ali, sua ou não. A borda diz quanto dura: tracejada, uma vez; um número, as rodadas; cheia, o combate todo. Uma zona nova toma o lugar da antiga.",
  "Flyers are above it.": "Voadores passam por cima.",
@@ -7701,6 +7700,7 @@
  "Burrow": "Toca",
  "Dynamo": "Dínamo",
  "Jinx": "Azar",
- "for {n} round{s}": "por {n} rodadas",
- "When played, clears {n} zone{s}: under it first, then the nearest enemy ones.": "Ao ser jogada, remove {n} zonas: primeiro sob ela, depois as inimigas mais próximas."
+ "for {n} round{s}": "por {n} rondas",
+ "When played, clears {n} zone{s}: under it first, then the nearest enemy ones.": "Ao ser jogada, remove {n} zonas: primeiro sob ela, depois as inimigas mais próximas.",
+ "each hit deals and takes that much more; at its death, every other unit takes that much.": "causa e sofre esse tanto a mais em cada golpe; quando a unidade morre, todas as outras sofrem o mesmo."
 }

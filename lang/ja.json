@@ -7674,7 +7674,6 @@
  "Curse +{n} each round.": "毎ラウンド呪い +{n}。",
  "Curse": "呪い",
  "Deals and takes {n} more on each hit. When it dies, every other unit takes {n}.": "当てるたび、受けるたびに +{n}。死亡時、他の全ユニットに {n} ダメージ。",
- "deals and takes that much more on each hit; when the unit dies, every other unit takes that much.": "当てるたび、受けるたびにその分だけ増える。死亡時、他の全ユニットに同じダメージ。",
  "Zones": "ゾーン",
  "One zone a slot; it works on any unit there, yours or not. The rim says how long it stays: dashed is once, a number is rounds, solid is the whole fight. A new zone takes the old one's place.": "1マスに1つ。敵味方を問わず、そこにいるユニットに効く。縁が長さを示す：破線は1回だけ、数字はラウンド数、実線は戦闘中ずっと。新しいゾーンは古いものと入れ替わる。",
  "Flyers are above it.": "飛行ユニットは上を通る。",
@@ -7702,5 +7701,6 @@
  "Dynamo": "ダイナモ",
  "Jinx": "ジンクス",
  "for {n} round{s}": "{n}ラウンド",
- "When played, clears {n} zone{s}: under it first, then the nearest enemy ones.": "プレイ時、ゾーンを {n} つ取り除く。まず足元、次に近い敵のもの。"
+ "When played, clears {n} zone{s}: under it first, then the nearest enemy ones.": "プレイ時、ゾーンを {n} つ取り除く。まず足元、次に近い敵のもの。",
+ "each hit deals and takes that much more; at its death, every other unit takes that much.": "当てるたび、受けるたびにその分だけ増える。死亡時、他の全ユニットに同じダメージ。"
 }

@@ -7673,7 +7673,6 @@
  "Curse +{n} each round.": "Sumpa +{n} bawat round.",
  "Curse": "Sumpa",
  "Deals and takes {n} more on each hit. When it dies, every other unit takes {n}.": "Dagdag na {n} ang ibinibigay at tinatanggap sa bawat tama. Kapag namatay, tatanggap ng {n} ang lahat ng ibang unit.",
- "deals and takes that much more on each hit; when the unit dies, every other unit takes that much.": "ganoon karaming dagdag ang ibinibigay at tinatanggap sa bawat tama; kapag namatay ang unit, ganoon din ang tatanggapin ng lahat ng iba.",
  "Zones": "Mga Sona",
  "One zone a slot; it works on any unit there, yours or not. The rim says how long it stays: dashed is once, a number is rounds, solid is the whole fight. A new zone takes the old one's place.": "Isang sona bawat puwesto; tumatalab sa alinmang unit doon, sa iyo man o hindi. Sinasabi ng gilid ang tagal: putol-putol ay isang beses, ang bilang ay mga round, buo ay buong laban. Pinapalitan ng bagong sona ang luma.",
  "Flyers are above it.": "Nasa itaas nito ang mga lumilipad.",
@@ -7700,6 +7699,7 @@
  "Burrow": "Lungga",
  "Dynamo": "Dinamo",
  "Jinx": "Balis",
- "for {n} round{s}": "sa {n} round",
- "When played, clears {n} zone{s}: under it first, then the nearest enemy ones.": "Kapag nilaro, nag-aalis ng {n} sona: una ang nasa ilalim, saka ang pinakamalapit na sa kalaban."
+ "for {n} round{s}": "nang {n} round",
+ "When played, clears {n} zone{s}: under it first, then the nearest enemy ones.": "Kapag nilaro, nag-aalis ng {n} sona: una ang nasa ilalim, saka ang pinakamalapit na sa kalaban.",
+ "each hit deals and takes that much more; at its death, every other unit takes that much.": "ganoon karaming dagdag ang ibinibigay at tinatanggap sa bawat tama; kapag namatay ang unit, ganoon din ang tatanggapin ng lahat ng iba."
 }
