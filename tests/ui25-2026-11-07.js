@@ -26,7 +26,7 @@ ok(/cnp-rw-card is-mystery[^`]*data-zoom-tip="\$\{escapeAttr\(mysteryTip\)\}"[^`
 ok(!/ui\.ui25-achv-cards/.test(app) && /function ui27RevealAchvCards/.test(app), '2 (UI27): no "cards to claim" chip; the claim shows the cards');
 // 5: one message per win and per sitting of packs
 ok(/nWon = \(m\.conquestCardsEarned\|\|\[\]\)\.length \+/.test(app) && /toast\.card-added-to-your-collection', \{n: nWon/.test(app), '5: one message for a win, N = all its cards');
-ok(/ui25PackCards \+= opened\.reduce/.test(app) && /if\(!opts\.moreAfter\)/.test(app), '5: packs add up and show one message when no set follows');
+ok(/ui25PackCards \+= opened\.(reduce|concat)\(/ /* PACKHOLD1: the sets after it too */.test(app) && /if\(!opts\.moreAfter\)/.test(app), '5: packs add up and show one message when no set follows');
 // 6: the level badge fills (and respects Effects None)
 ok(/function ui25AnimateBadge/.test(app) && /fxLevel\(\) !== 'none' && !reducedMotion\(\)\) ui25AnimateBadge/.test(app), '6: the XP badge animates unless Effects is None / reduced motion');
 ok(/to\.level > from\.level/.test(app) && /'100%'/.test(app), '6: it fills across a level-up');

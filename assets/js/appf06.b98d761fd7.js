@@ -897,7 +897,7 @@ function bwData(name){
 function ensureGroup(name, retry){
   if(!BW_GROUP_URLS[name]) return Promise.resolve();
   if(name === 'vfxreel') return bwFx().then(()=> bwGroupScript(name, retry));
-  if(name === 'admin') return bwAdminGroupP || (bwAdminGroupP = Promise.all(['admin-data', 'pro-fights'].map(bwData)).then(()=> bwGroupScript(name, retry)).catch(e=>{ bwAdminGroupP = null; try{ showToast('The admin tables did not load. Try again.', 'warn'); }catch(x){} throw e; }));
+  if(name === 'admin') return bwAdminGroupP || (bwAdminGroupP = Promise.all(['admin-data', 'pro-fights'].map(bwData)).then(()=> bwGroupScript(name, retry)).catch(e=>{ bwAdminGroupP = null; try{ showToast(TX('net.something-went-wrong'), 'warn'); }catch(x){} throw e; }));
   return bwGroupScript(name, retry);
 }
 function bwGroupScript(name, retry){

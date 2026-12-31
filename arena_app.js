@@ -24793,7 +24793,7 @@ function ensureGroup(name, retry){
   // 2026-12-30 (OPT1): the admin screens come with their tables. A table that does not load stops the opener: a window on empty
   // tables would publish wrong picks (review: m10's Yes as 1 yes / 0 no instead of 24 / 3). The next call tries again.
   // One promise for every admin call: a chain per call let "open the editor" finish ahead of the "close" asked before it.
-  if(name === 'admin') return bwAdminGroupP || (bwAdminGroupP = Promise.all(['admin-data', 'pro-fights'].map(bwData)).then(()=> bwGroupScript(name, retry)).catch(e=>{ bwAdminGroupP = null; try{ showToast('The admin tables did not load. Try again.', 'warn'); }catch(x){} throw e; }));
+  if(name === 'admin') return bwAdminGroupP || (bwAdminGroupP = Promise.all(['admin-data', 'pro-fights'].map(bwData)).then(()=> bwGroupScript(name, retry)).catch(e=>{ bwAdminGroupP = null; try{ showToast(TX('net.something-went-wrong'), 'warn'); }catch(x){} throw e; }));
   return bwGroupScript(name, retry);
 }
 function bwGroupScript(name, retry){
@@ -24809,7 +24809,7 @@ renderAdmin = bwGate(['ref-decks'], renderAdmin); startProFight = bwGate(['ref-d
 const resumeAbandonedMatchRaw = resumeAbandonedMatchNow;
 resumeAbandonedMatchNow = function(){ const s = loadResumeSnapshot(), k = s && s.conquestNode && s.conquestNode.nodeId;
   if(bwDataReady('pro-fights') || !PRO_KEY_RE.test(k || '')) return resumeAbandonedMatchRaw();
-  bwData('pro-fights').then(()=>{ if(!resumeAbandonedMatchRaw()) renderHome(); }).catch(()=>{ showToast('The fight did not load. Try again.', 'warn'); renderHome(); });
+  bwData('pro-fights').then(()=>{ if(!resumeAbandonedMatchRaw()) renderHome(); }).catch(()=>{ showToast(TX('net.something-went-wrong'), 'warn'); renderHome(); });
   return true; };
 checkSkirmishCurve = bwGate(['ref-decks'], checkSkirmishCurve); runSkirmishCurveCheck = bwGate(['ref-decks'], runSkirmishCurveCheck);
 renderConquestSubTab = bwGate(['ref-decks', 'pro-fights'], renderConquestSubTab, ()=> adminModeEnabled || PRO_KEY_RE.test(conquestSelectedNodeKey || ''));
