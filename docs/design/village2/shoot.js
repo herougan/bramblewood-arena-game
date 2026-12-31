@@ -13,6 +13,7 @@ const SEED = o=>{ const mains = mainConquestMaps(), p = loadConquestProgress(), 
   const u = {unlocked: {}, sched1012: 1, pack1012: 1}; FEATURE_SPOTS.forEach(sp=>{ if(spotAvailable(sp, p) && !(o.shut || []).includes(sp.key)) u.unlocked[sp.key] = true; }); saveUnlocks(u);
   const f = loadDialogueFlags(); FEATURE_SPOTS.forEach(sp=>{ if(u.unlocked[sp.key]) f['seen:' + sp.dialogue] = 1; }); ['rel2_murgle_told', 'raidgate_note'].forEach(k=>{ f[k] = 1; });
   // what the village has shown already: everything, but `news` (camp, market2, forge, age1 ...); fresh: it was never open
+  Object.keys(f).filter(k=> k.startsWith('vl:')).forEach(k=>{ delete f[k]; }); // this page may have drawn the village already
   if(!o.fresh){ const G = {camp: 'nest', market: 'shop3', notice: 'questboard', library: 'mapcodex', arena: 'gauntlet'}, P = {camp: 'deck', market: 'shop', notice: 'quests', library: 'codex', arena: 'arena', tavern: 'tavern'}; ['on', 'forge', 'age1', 'age2', 'age3', 'age4', 'tavern2', ...Object.keys(P).filter(k=> u.unlocked[P[k]]), ...Object.keys(G).filter(k=> u.unlocked[G[k]]).map(k=> k + '2')].forEach(k=>{ if(!(o.news || []).includes(k)) f['vl:' + k] = 1; }); }
   localStorage.setItem(DIALOGUE_FLAGS_KEY, JSON.stringify(f)); localStorage.setItem('bw_vl_seeded', '1');
   if(o.egg) localStorage.setItem(NEST_KEY, JSON.stringify({eggs: [{species: 'bear', hatchAt: 1}], built: 1})); if(o.menu) localStorage.setItem('bramblewood_main_menu', o.menu); };

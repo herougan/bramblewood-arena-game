@@ -5494,8 +5494,9 @@
      in that sense, just a tier. */
   /* Energy cost on every fight button (2026-10-11, user: "The energy cost is not clear in the Play button(s) across the
      post-mission windows or in conquest mode"): any button carrying data-energy-cost shows it as a small pill. */
-  /* 2026-10-12 (user: "don't wrap the lightning cost in a pill. Just Fight <Attack symbol> <space> <space> N <lightning symbol>"): plain text */
-  button[data-energy-cost]::after{content:"\00a0\00a0" attr(data-energy-cost) "⚡"; display:inline; margin:0; padding:0; background:none; border:0; font-weight:800; white-space:nowrap;}
+  /* 2026-10-12 (user: "don't wrap the lightning cost in a pill. Just Fight <Attack symbol> <space> <space> N <lightning symbol>"): plain text
+     2026-12-31 (VILLAGE2-4): a dark coin again, as the plain yellow sign could not be read on the yellow button; to go back, take the background and padding out here */
+  button[data-energy-cost]::after{content:attr(data-energy-cost) "⚡"; display:inline-block; margin:0 0 0 .45em; padding:.12em .5em; background:#2f2013; color:#fff6e4; border:0; border-radius:999px; font-size:.85em; font-weight:800; line-height:1.35; white-space:nowrap;}
   button[data-energy-cost="0"]::after, button[data-energy-cost=""]::after{display:none;}
   button[data-energy-cost]:disabled::after{color:#ffb4a8;}
   .energy-pill:not(.raid-points-pill){cursor:pointer;}
@@ -16689,7 +16690,7 @@ html[data-layout="A"] #nav3Tabs .n3l{max-width:100%; overflow:hidden; text-overf
 .vl-dock{left:8px; right:8px; bottom:8px; display:flex; align-items:center; gap:12px; min-height:76px; box-sizing:border-box; padding:10px; border-radius:10px;}
 .vl-foe{flex:none; display:grid; place-items:center; width:56px; height:56px; overflow:hidden; border-radius:10px; background:#2f2013; font-size:30px;} .vl-foe .card-art-img{width:100%; height:100%; object-fit:cover; image-rendering:auto;}
 .vl-dock p{flex:1; min-width:0; margin:0;} .vl-dock small{display:block; color:#e8d3a6; font-size:13px;} .vl-dock p b{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; hyphens:auto; font:800 18px/1.3 'Baloo 2', system-ui, sans-serif;}
-.vl-go{flex:none; min-height:52px; padding:0 16px; border:0; border-radius:14px; background:#e8c15c; color:#2a1c08; box-shadow:0 4px 0 #a87d1d; font:800 18px 'Baloo 2', system-ui, sans-serif; white-space:nowrap; cursor:pointer; touch-action:manipulation;} .vl-go[data-energy-cost]::after{content:attr(data-energy-cost) "⚡"; margin-left:8px; padding:4px 8px; border-radius:999px; background:#2f2013; color:#fff6e4; font-size:15px;} /* a dark coin: the yellow sign was lost on the yellow button */
+.vl-go{flex:none; min-height:52px; padding:0 16px; border:0; border-radius:14px; background:#e8c15c; color:#2a1c08; box-shadow:0 4px 0 #a87d1d; font:800 18px 'Baloo 2', system-ui, sans-serif; white-space:nowrap; cursor:pointer; touch-action:manipulation;}
 .vl-go:active{transform:translateY(3px); box-shadow:0 1px 0 #a87d1d;} .vl-go:focus-visible{outline:3px solid #fff6e4; outline-offset:3px;} .vl-go[aria-disabled="true"]{background:#b9a886; box-shadow:0 4px 0 #7d6f55;}
 .vl-night .vl-sg > span{background:#332c21;} .vl-night .vl-sg.is-plot > span{background:#26211a; color:#d8cdb8;} .vl-night .vl-sg.is-won > span{background:#e8c15c;} .vl-night .vl-plate, .vl-night .vl-dock{background-color:#8a8296; background-blend-mode:multiply;}
 @media (min-width:768px){ .vl-dock{left:auto; right:16px; bottom:16px; width:min(416px, calc(100% - 32px));} .vl-plate{top:calc(10px + env(safe-area-inset-top, 0px)); left:16px;} }
@@ -16768,7 +16769,7 @@ html[data-fx="none"] :is(.vl-world *, .vl-lan){animation:none !important;} html[
 .hv2-back{display:grid; place-items:center; aspect-ratio:4/5; border-radius:8px; border:2px solid var(--accent); background:repeating-linear-gradient(45deg, var(--surface-3) 0 4px, var(--surface-2) 4px 9px); color:var(--ink-muted); font:800 22px 'Baloo 2', system-ui, sans-serif; cursor:default;}
 .hv2-flavor{margin:0; font-size:13px; font-style:italic; color:var(--ink-soft);}
 .hv2-reward{display:flex; justify-content:center; min-height:0; padding:6px; border-radius:12px; background:var(--map-ground);} /* the strip is drawn for a dark panel */
-.hv2-fight{min-height:52px; display:flex; align-items:center; justify-content:center; gap:10px; font-size:18px; width:100%;} .hv2-fight small{font-size:13px; opacity:.85;}
+.hv2-fight{min-height:52px; display:flex; align-items:center; justify-content:center; gap:10px; font-size:18px; width:100%;} .hv2-fight.hv2-fight::after{margin:0;} /* 2026-12-31 (VILLAGE2): the row's gap sets the coin apart; both together sent the swords to a second line in German at 360 px */ .hv2-fight small{font-size:13px; opacity:.85;}
 .hv2-chips{display:flex; gap:8px; flex-wrap:wrap;}
 .hv2-chip{display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:0 12px; border-radius:999px; background:var(--surface-2); border:1px solid var(--surface-border); color:var(--ink); font:700 14px 'Baloo 2', system-ui, sans-serif; cursor:pointer;}
 .hv2-tray{display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-start;} /* 7 places in layout C wrap to a second row */
@@ -16887,7 +16888,7 @@ html body.conquest-full .conquest-layout .conquest-main.cq-trail{padding-top:var
 }
 @media (max-width:767px){ .map-dock{bottom:calc(64px + env(safe-area-inset-bottom, 0px)); max-height:40%; padding:8px 8px 10px; display:flex; gap:6px; align-items:flex-end;}
   .map-dock .hv2-sheet{flex:1 1 auto; min-width:0; display:grid; grid-template-columns:auto minmax(0, 1fr); gap:4px 10px; align-content:center; padding:8px;}
-  .map-dock .hv2-cards{grid-column:1; grid-row:1 / span 3; align-self:center;} .map-dock .hv2-sheet > :not(.hv2-cards){grid-column:2; margin:0;} .map-dock .hv2-flavor{display:none;} .map-dock .hv2-fight{min-height:44px;}
+  .map-dock .hv2-cards{grid-column:1; grid-row:1 / span 3; align-self:center;} .map-dock .hv2-sheet > :not(.hv2-cards){grid-column:2; margin:0;} .map-dock .hv2-flavor{display:none;} .map-dock .hv2-fight{min-height:44px; gap:6px; padding-inline:8px;}
   .map-dock-details{flex:none; margin:0; padding:0 8px; min-height:44px;} .map-dock .hv2-card:nth-child(n+2){display:none;} /* one enemy card (or one card back) */
   .map-boss{gap:2px;}
   html body.conquest-full .conquest-layout .conquest-main.cq-trail{padding-bottom:calc(72px + var(--dock-h, 150px) + env(safe-area-inset-bottom, 0px)) !important;}
