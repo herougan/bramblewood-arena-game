@@ -69,7 +69,7 @@ function makeCtx(opts){
     URL: {createObjectURL: ()=> 'blob:svg-' + (++ctx.__n), revokeObjectURL(){}}, __n: 0,
     localStorage: {getItem: k=> (k in store ? store[k] : null), setItem: (k, v)=>{ store[k] = String(v); }},
     Image: class { set src(v){ this._s = v; setTimeout(()=> opts.sheetLoads && !(opts.fail && v.includes('-atlas-' + opts.fail + '-')) ? this.onload && this.onload() : this.onerror && this.onerror(), 0); } get src(){ return this._s; } decode(){ return Promise.resolve(); } },
-    document: {documentElement: {dataset: {}}, head, body: null, getElementById: id=> els[id] || null, createElement: mk, querySelectorAll: ()=> []},
+    document: {documentElement: {dataset: {}}, head, body: null, getElementById: id=> els[id] || null, createElement: mk, querySelectorAll: ()=> opts.shown || []},
     MutationObserver: undefined, NodeFilter: {SHOW_TEXT: 4},
   };
   ctx.window.BW_EMOJI_SETS = undefined;
@@ -110,8 +110,8 @@ function makeCtx(opts){
     ok(!E.usesSheet() && !els.bwEmojiAtlas && E.html('🦦') === '🦦', 'System: no sheet, no stylesheet, plain emoji');
   }
   // OPT3 (2026-12-31): a later part that cannot be had: its emoji come from the SVG file, the others stay on the sheet
-  { const {ctx} = makeCtx({sheetLoads: true, fail: 1}), E = ctx.EmojiStyle; await E.apply(); const ch = k=> String.fromCodePoint(...k.split('-').map(h=> parseInt(h, 16))), P = ctx.EMOJI_ATLAS.fluent.parts, k1 = P[1].keys.find(k=> !k.includes('-')), k0 = P[0].keys.find(k=> !k.includes('-'));
-    const a = E.html(ch(k1)); await new Promise(r=> setTimeout(r, 60)); const b = E.html(ch(k1));
+  { const shown = [], {ctx} = makeCtx({sheetLoads: true, fail: 1, shown}), E = ctx.EmojiStyle; await E.apply(); const ch = k=> String.fromCodePoint(...k.split('-').map(h=> parseInt(h, 16))), P = ctx.EMOJI_ATLAS.fluent.parts, k1 = P[1].keys.find(k=> !k.includes('-')), k0 = P[0].keys.find(k=> !k.includes('-'));
+    const a = E.html(ch(k1)); shown.push({className: 'emo e-' + k1, offsetWidth: 18}); await new Promise(r=> setTimeout(r, 1700)); /* 2026-12-31 (OPT19): a later sheet is asked for after 1.5 s, and only for a symbol on screen */ const b = E.html(ch(k1));
     ok(/ emo e-/.test(a) && !/ emo e-/.test(b) && /blob:svg/.test(b) && / emo e-/.test(E.html(ch(k0))), `part 1 fails: ${k1} is drawn from its SVG, ${k0} stays on the sheet`); }
   // no sheet in the build: the old SVG path
   for(const how of ['no sheet', 'sheet fails to load']){
