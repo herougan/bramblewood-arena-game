@@ -16,6 +16,15 @@ A script played a new player's whole way on the built page (name, side, both les
 - **The energy cost** is plain text on every Fight button (owner 10-12: "don't wrap the lightning cost in a pill"), with a thin dark edge round the yellow sign so it reads on the yellow button. VILLAGE2-4.
 - **Refers to:** (a) Hearthstone Mercenaries' village, Darkest Dungeon's hamlet, Clash Royale's level badge · (b) Peak-end rule, goal gradient, visibility of system status (Nielsen). Read first: `docs/knowledge/fanfare.md`, `village-hub.md`.
 - **Code:** `vlPlay`, `vlOpening`, `vlGreet`, `vlComeOfAge`, `vlGrow`, `vlFirst`, `vlWelcome` in `bramblewood-village.js`; `villageDoor`, `villageLost`, `villageLevel` in `arena_app.js`. Test: `tests/village2-2026-12-31.js`. Pictures: `docs/design/village2/` (`strip.js` makes the strips).
+## 2026-12-31 Package COLLECT1A: the collection score, its level and chromatic looks (owner item 29)
+- **Player:** the score is now 10 a card, 1 a card level above the first, 5 a socketed gem (7 if refined) and 2 a chromatic look. It has a level (1 at 110, one more every 60) with the distance to the next, under every Codex tab and on the Profile.
+- **Chromatic looks:** every card's own art, recoloured in CSS with a light rim. Magic Dust, 8 for a Common and 8 more per rank; one unlock covers every copy; on / off on the card's page. The Wandering Traveller's comes free at level 1, and each later level gives one free look to choose.
+- Newly won cards say what they add ("+10 collection") on the results and pack summaries; a new level is told once, a tap skips it, never over a fight.
+- Also: a search channel that fails while online now says the connection was lost (DUNGEONQ1 follow-up); `dk` test stubs MATERIA2's icon.
+- Refers to: (a) Marvel Snap's Collection Level, Pokemon TCG Pocket's flair · (b) visibility of system status and recognition over recall (Nielsen); celebrate by size (fanfare.md).
+- **Code:** arena_app.js, COLLECT1A block. Tests: `collect1a`. Curve: `tools/collect1a_curve.js`. Pictures: `docs/design/collect1a/`.
+- **Proposals, not built:** community art skins (needs a submission form, a review queue and a box drop); themed skill names (needs a per-player name store and a text filter).
+
 ## 2026-12-31 Package LEADER2: Auto-play no longer throws its first turn at your leader
 - **Players:** on Auto-play your leader comes out when it is the best play of the turn, not always first. With the Wandering Traveller a deck wins about 9 points more often than before; a strong leader still opens the fight.
 - **Cause:** a turn has one play, and a seat the engine plays for you (Auto-play, the sims' reference player, a PvP ghost) spent it on a payable leader over any better card. Now the leader is one more option of the CPU's planner, with its slot (`bramblewood-engine.js`, LEADER2-1). The enemy's leaders keep their rule, so the road plays as before. The Wandering Traveller keeps its numbers (LEADER2-2).

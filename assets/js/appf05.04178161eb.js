@@ -2211,11 +2211,22 @@ function guildBrowseCreatePanelHTML(){
     </div>`;
 }
 function loadPersonal(){ try{ return JSON.parse(localStorage.getItem(PERSONAL_KEY) || '{}') || {}; }catch(e){ return {}; } }
+function collGainHTML(ids){ let n = 0; [...new Set(ids)].forEach(id=>{ n += cardPoints(id); }); return n ? `<p class="coll-gain">${escapeHtml(TX('ui.col-gain', {n}))}</p>` : ''; }
+function collCheck(){
+  if((matchState && !matchState.over) || document.querySelector('.coll-up,.pass-overlay,.rr-stage,#cardDetailOverlay:not([hidden]),#packOpenOverlay:not([hidden])')) return;
+  try{ if(!localStorage.getItem('bramblewood_arena_tutorial_done')) return; }catch(e){}
+  const s = collLoad(), c = collectionStats(), lv = collLevel(collScore(c.ids, s)); if(lv <= s.top) return;
+  const first = !s.top; s.top = lv; if(!s.on.includes(COLL_GIFT) && c.ids.includes(COLL_GIFT)) s.on.push(COLL_GIFT); collSave(s);
+  const picks = collPicks(s, lv), el = document.createElement('button'); el.type = 'button'; el.className = 'coll-up';
+  el.innerHTML = `<b>🌈 ${escapeHtml(TX('ui.col-level', {n: lv}))}</b>${first ? `<span>${escapeHtml(TX('ui.col-gift-first'))}</span>` : ''}${picks ? `<span>${escapeHtml(TX('ui.col-gift', {n: picks}))}</span>` : ''}`;
+  el.onclick = ()=> el.remove(); document.body.appendChild(el); setTimeout(()=> el.remove(), 3500);
+  try{ SoundKit.unlock && SoundKit.unlock(); }catch(e){}
+}
 function profileCollectionCardHTML(){
   const c = collectionScoreInfo();
   return `<button type="button" class="panel pf-achv-card pf-score-card" id="pfScoreBtn" title="${escapeAttr(TX('ui.score-open-codex'))}">
     <span class="pf-achv-ico" aria-hidden="true">📚</span>
-    <span class="pf-achv-body"><b>${escapeHtml(TX('ui.score-title'))}: ${c.score} / ${c.max}</b><small>${escapeHtml(TX('ui.score-cards', {n: c.owned, total: c.total}))} · ${escapeHtml(TX('ui.score-brambles', {n: c.brambles, total: c.bramblesTotal}))}</small>
+    <span class="pf-achv-body"><b>${escapeHtml(TX('ui.score-title'))}: ${c.score}</b><small>${escapeHtml(collNextText(c))}</small><small>${escapeHtml(TX('ui.score-cards', {n: c.owned, total: c.total}))} · ${escapeHtml(TX('ui.score-brambles', {n: c.brambles, total: c.bramblesTotal}))}</small>
       <span class="pf-tile-bar"><span style="width:${c.pct}%"></span></span></span>
     <span class="pf-go" aria-hidden="true">›</span>
   </button>`;

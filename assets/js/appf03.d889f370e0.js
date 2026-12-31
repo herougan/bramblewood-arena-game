@@ -1799,6 +1799,11 @@ function creditFreePack(id){
 }
 function holdPackForArmoury(ref){ try{ const a = JSON.parse(localStorage.getItem(HELD_PACKS_KEY) || '[]'); a.push(ref); localStorage.setItem(HELD_PACKS_KEY, JSON.stringify(a)); }catch(e){} }
 function openPackView(){ return ensureGroup("pack").then(()=> openPackView.apply(this, arguments)); }
+function collLoad(){ let raw = null; try{ raw = localStorage.getItem(COLL_KEY); }catch(e){}
+  if(raw !== collRaw || !collState){ collRaw = raw; let s = {}; try{ s = JSON.parse(raw) || {}; }catch(e){} collState = {on: s.on || [], off: s.off || [], used: s.used | 0, top: s.top | 0}; }
+  return collState; }
+function chromaCls(id){ const s = collLoad(); return s.on.includes(id) && !s.off.includes(id) ? ' is-chroma' : ''; }
+function collNextText(c){ return TX('ui.col-level', {n: c.level}) + ' · ' + TX('ui.col-next', {n: c.next - c.score, m: c.level + 1}); }
 function res3LevelRewardsAt(L){
   L = L | 0; if(L < 1) return []; let row = null;
   RES3_LEVEL_TRACK.forEach(r=>{ if(L >= r.from) row = r; });

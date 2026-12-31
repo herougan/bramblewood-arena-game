@@ -821,6 +821,7 @@ const BASE_GROWTH_PER_BOSS = 2;;
 const HOLD_MS = 650;;
 const GUILD_SKILL_PREVIEW_KEY = 'bramblewood_guild_skill_preview_v1';;
 const GUILD_SKILLS_STALE_MS = 5 * 60 * 1000;;
+const collAt = lv=> COLL_FIRST + (lv - 1) * COLL_STEP;;
 const TRAIL_NOTICE_PTS = {D:10, C:10, B:10, A:20, S:40, SS:60, SSS:100};;
 const TRAIL_DAY_TIERS = [{notices:3, pts:20}, {notices:5, pts:10}, {notices:6, pts:10}];;
 const TRAIL_WEEK_TIER_PTS = [100, 60, 40];;
