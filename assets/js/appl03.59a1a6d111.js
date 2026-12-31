@@ -8551,11 +8551,12 @@ function matchPlayRows(m){ if(!m) return 'any'; if(m.raidFull) return 'own'; ret
 function playRowsNoteText(v){ return v === 'any' ? TX('ui.play-rows-any-note') : TX('ui.play-rows-own-note'); }
 function playRowsSelectHTML(id, v){ v = PLAY_ROWS.includes(v) ? v : PLAY_ROWS_DEFAULT;
   return `<select id="${escapeAttr(id)}"><option value="own"${v === 'own' ? ' selected' : ''}>${escapeHtml(TX('ui.play-rows-own'))}</option><option value="any"${v === 'any' ? ' selected' : ''}>${escapeHtml(TX('ui.play-rows-any'))}</option></select>`; }
-function hitExplosionVfx(uid, dmgType, attDefId){
+function hitExplosionVfx(uid, dmgType, attDefId, drawn){
   const el = boardCardEl(uid); if(!el) return;
   const burst = document.createElement('div');
   const elemGlyph = ELEMENTAL_BURST_GLYPH[dmgType];
   let fencer = false; try{ const ad = attDefId && getCardDefs()[attDefId]; fencer = !!(ad && ad.effects && ad.effects.fencing); }catch(e){}
+  if(drawn && !fencer) return;
   burst.className = 'fx-burst hit-burst' + (elemGlyph ? ` fx-burst-elemental fx-burst-${dmgType}` : '');
   burst.textContent = elemGlyph || (fencer ? '🤺' : '💥');
   burst.style.left = (25 + Math.random()*50).toFixed(1)+'%';
@@ -8682,7 +8683,7 @@ function animateAttacker(attUid, isMine, opts){
   if(attUid==null) return;
   const el = boardCardEl(attUid);
   if(!el) return;
-  const {windup, strike} = animMs();
+  const {windup, strike, impactPad} = animMs();
   const tile = el.querySelector('.card-tile') || el;
   if(hasGsap()){
     const dir = isMine ? 1 : -1;
@@ -8712,9 +8713,9 @@ function animateAttacker(attUid, isMine, opts){
         return;
       }
       tl
-        .to(tile, {y:dir*9, x:leanX*0.35, rotation:rot*0.4, scale:.95, duration:windup/1000, ease:'power2.in'})
-        .to(tile, {y:dir*-15, x:leanX, rotation:rot, scale:opts.toCastle?1.1:1.06, duration:(strike*0.55)/1000, ease:'back.out(3)'})
-        .to(tile, {y:0, x:0, rotation:0, scale:1, duration:(strike*0.45)/1000, ease:'power2.out', clearProps:'transform'});
+        .to(tile, {y:dir*11, x:leanX*-0.25, rotation:rot*-0.3, scale:.94, duration:windup/1000, ease:'power3.out'})
+        .to(tile, {y:dir*-(opts.reach || 20), x:leanX, rotation:rot, scale:opts.toCastle?1.1:1.06, duration:(impactPad*.92)/1000, ease:'power3.in'})
+        .to(tile, {y:0, x:0, rotation:0, scale:1, duration:Math.max(.08, (strike - impactPad*.92)/1000), ease:'power2.inOut', clearProps:'transform'});
     }
   } else {
     const windupCls = isMine ? 'windup-mine' : 'windup-enemy';
@@ -8933,12 +8934,12 @@ function dnMarkSound(el, key){
   if(dnMarkLast[key] && now - dnMarkLast[key] < 45) return; dnMarkLast[key] = now;
   try{ SoundKit.at ? SoundKit.at(el, ()=> SoundKit[cue]()) : SoundKit[cue](); }catch(e){}
 }
-function flashDmg(uid, dmg, blocked, dmgType, crit, mods, attDefId, slam){
+function flashDmg(uid, dmg, blocked, dmgType, crit, mods, attDefId, slam, drawn){
   const el = boardCardEl(uid);
   if(!el) return;
   recoilEl(el, blocked ? 0.6 : crit ? 1.5 : 0.8 + Math.min(0.6, (dmg||1)/10));
   dnFloat(el, dmg, {type: dmgType, crit, mods, blocked, fit: true, slam});
-  hitExplosionVfx(uid, dmgType, attDefId);
+  hitExplosionVfx(uid, dmgType, attDefId, drawn);
   try{ const c = currentCardByUid(uid), d = c && getCardDefs()[c.defId]; if(d && d.effects && d.effects.flying && !blocked){ featherBurst(el); SoundKit.featherFlutter(); } }catch(e){}
 }
 function statPillPulse(uid, dir, which){
@@ -9153,7 +9154,7 @@ function battlefieldShake(t){
   const lv = fxLevel(); if(lv === 'low' || lv === 'none') return false;
   const now = performance.now(); if(now - lastBigShakeAt < 150) return false;
   const bf = document.querySelector('.battlefield') || document.getElementById('battlefieldEl'); if(!bf) return false;
-  lastBigShakeAt = now;
+  if(!vrShakeFree(Math.min(1, t), 250 + 350*Math.min(1, t))) return false; lastBigShakeAt = now;
   const k = lv === 'med' ? 0.6 : 1;
   const amp = (1 + 9*Math.min(1, t))*k, rot = (0.15 + 0.85*Math.min(1, t))*k, dur = 0.25 + 0.35*Math.min(1, t);
   const n = Math.max(5, Math.round(dur / 0.045)), kf = [];
@@ -9167,8 +9168,8 @@ function bigBlowShake(ev){
   if(ev.type==='hit' || ev.type==='hitHQ') return;
   let hp = 0;
   const defs = getCardDefs();
-  if(ev.type==='play' && !ev.reserve){ const rc = matchState && matchState.replayCards && matchState.replayCards[ev.uid]; hp = (rc && rc.maxHp) || ((defs[ev.defId]||{}).health) || 0; }
-  else if(ev.type==='spawn'){ hp = (defs[ev.defId]||{}).health || 0; }
+  if(ev.type==='spawn'){
+ hp = (defs[ev.defId]||{}).health || 0; }
   else if(ev.type==='hatch'){ hp = ev.hp || ((defs[ev.defId]||{}).health) || 0; }
   if(hp > 20) battlefieldShake(shakeStrengthForArrival(hp));
 }
@@ -9943,21 +9944,9 @@ function vfx1207Round(ev){
   run.forEach((id, i)=> fx1206Later(()=>{ if(matchState !== m || !vfx7Draws()) return; const bf = document.getElementById('battlefieldEl'), r = bf && bf.getBoundingClientRect(); if(r && r.width) vfx7Burst(id, r, {level:fxLevel(), speed:sp, salt:ev.round | 0}); }, 250 + i*350/sp));
 }
 function vfx7Speed(){ return Math.max(1, (matchState && matchState.speedMult) || 1); }
-function vfx7Hit(el, dmg, o){
-  o = o || {}; if(!el || o.blocked || !(dmg > 0) || !vfx7Draws()) return 0;
-  const tier = o.crit ? 3 : (o.hq || dmg >= 8) ? 2 : dmg >= 4 ? 1 : 0; if(!tier) return 0;
-  const now = performance.now(); const hq = vfx7HitAt.a; while(hq.length && now - hq[0] > 400) hq.shift(); if(hq.length >= 6) return 0; hq.push(now);
-  const rays = tier >= 2 && fxAtLeast('high');
-  vfx7Later(el, r=>{ const c = VFX7_HIT_C[o.type] || VFX7_HIT_C.physical, x = r.left + r.width/2, y = r.top + r.height/2, sp = vfx7Speed(), S = v=> `scale(${v})`, big = [0, 2.1, 3, 3.8][tier];
-    fx1206Node('fx1206-ring', x, y, [{transform:S(.4), opacity:0}, {transform:S(.9), opacity:1, offset:.2}, {transform:S(big), opacity:0}], 340/sp, 0).style.setProperty('--c', c);
-    if(o.crit) fx1206Node('fx1206-ring', x, y, [{transform:S(.3), opacity:0}, {transform:S(.8), opacity:1, offset:.2}, {transform:S(big*1.3), opacity:0}], 420/sp, 70/sp).style.setProperty('--c', '#ffd36a');
-    if(rays){ const R = v=> `scale(${v}) rotate(`;
-      for(let i = 0; i < (tier === 3 ? 2 : 1); i++) fx1206Node('vfx7-rays', x, y, [{transform:R(.4) + (i*15) + 'deg)', opacity:0}, {transform:R(1) + (i*15 + 10) + 'deg)', opacity:1, offset:.3}, {transform:R(Math.max(1.6, r.width/34)) + (i*15 + 25) + 'deg)', opacity:0}], 320/sp, i*40/sp, '', 'ease-out').style.setProperty('--c', o.crit ? '#ffe28a' : c); } });
-  return tier;
-}
-function vfx7Land(el, hp){
+function vfx7Land(el, hp, drawn){
   if(!el || !vfx7Draws()) return 0;
-  vfx7Later(el, r=>{ const x = r.left + r.width/2, y = r.bottom - r.height*.06, sp = vfx7Speed(), big = hp > 15 ? 3.4 : 2.4, S = v=> `scale(${v}, ${(v*.32).toFixed(2)})`;
+  if(!drawn) vfx7Later(el, r=>{ const x = r.left + r.width/2, y = r.bottom - r.height*.06, sp = vfx7Speed(), big = hp > 15 ? 3.4 : 2.4, S = v=> `scale(${v}, ${(v*.32).toFixed(2)})`;
     fx1206Node('fx1206-ring', x, y, [{transform:S(.4), opacity:0}, {transform:S(.9), opacity:.9, offset:.2}, {transform:S(big), opacity:0}], 380/sp, 60/sp).style.setProperty('--c', '#e6d6b4');
     if(fxAtLeast('high')) for(let i = 0; i < 2; i++){ const dx = (i ? 1 : -1)*r.width*.45;
       fx1206Node('vfx7-dust', x, y, [{transform:'translate(0,0) scale(.5)', opacity:0}, {transform:`translate(${(dx*.5).toFixed(1)}px, -6px) scale(1)`, opacity:.9, offset:.3}, {transform:`translate(${dx.toFixed(1)}px, -2px) scale(1.3)`, opacity:0}], 420/sp, 60/sp, '', 'ease-out'); } });
@@ -9977,19 +9966,18 @@ function vfx7End(kind, battlefield, tiles){
   return n;
 }
 function cd1Kill(ev){ const rc = ev && ev.type === 'hit' && matchState && matchState.replayCards && matchState.replayCards[ev.targetUid]; return !!(rc && rc.hp > 0 && (ev.dmg || 0) > 0 && rc.hp - ev.dmg <= 0); }
-function cd1StopMs(dmg, kill){ return Math.min(90, 60 + Math.max(0, (dmg || 0) - CD1_SLAM_DMG)*4 + (kill ? 15 : 0)); }
-function cd1Flash(el, kill){
+function cd1StopMs(dmg, kill){ const d = dmg || 0; return (d >= 8 ? Math.min(150, 110 + (d - 8)*8) : d >= 4 ? 80 : 50) + (kill ? 15 : 0); }
+function cd1Flash(el, kill, type, dmg){
   const t = (el.querySelector && el.querySelector('.card-tile')) || el; if(!t || !t.animate) return 0;
-  const f = document.createElement('span'); f.className = 'cd1-flash'; f.setAttribute('aria-hidden', 'true'); t.appendChild(f);
-  const o = kill ? .95 : .85, a = f.animate([{opacity:o}, {opacity:o, offset:.3}, {opacity:0}], {duration: kill ? 150 : 110, easing:'ease-out'});
+  const f = document.createElement('span'); f.className = 'cd1-flash'; f.setAttribute('aria-hidden', 'true'); if(VR_FLASH[type]) f.style.backgroundColor = VR_FLASH[type]; (t.querySelector(':scope > .ico') || t).appendChild(f);
+  const o = kill ? .95 : dmg >= 8 ? .8 : dmg >= 4 ? .65 : .5, a = f.animate([{opacity:o}, {opacity:o, offset:.55}, {opacity:0}], {duration: 60});
   a.onfinish = a.oncancel = ()=> f.remove(); setTimeout(()=> f.remove(), 1000);
   return 1;
 }
 function cd1Kick(el, dmg, kill){
   const bf = document.querySelector('.battlefield'); if(!bf || !bf.animate) return 0;
-  const now = performance.now(); if(now - cd1KickAt.t < 150) return 0; cd1KickAt.t = now;
-  const d = Math.max(0, dmg || 0), big = shakeStrengthForHit(d), k = fxAtLeast('high') ? 1 : .6, up = el.closest && el.closest('#rowEnemy, [data-row="enemy"]') ? -1 : 1;
-  const a = Math.min(10, 1.5 + .15*Math.min(d, 15) + 7.5*big + (kill ? 1 : 0))*k, sx = (Math.random() < .5 ? -1 : 1)*a*.35, P = (x, y)=> `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+  const d = Math.max(0, dmg || 0), big = shakeStrengthForHit(d), k = fxAtLeast('high') ? 1 : .6, up = el.closest && el.closest('#rowEnemy, [data-row="enemy"]') ? 1 : -1;
+  const a = Math.min(10, 1.5 + .15*Math.min(d, 15) + 7.5*big + (kill ? 1 : 0))*k, sx = (Math.random() < .5 ? -1 : 1)*a*.35, P = (x, y)=> `${x.toFixed(1)}px ${y.toFixed(1)}px`; if(!vrShakeFree(a/10, 180 + 8*Math.min(d, 15) + 250*big)) return 0;
   bf.animate([{translate:'0px 0px'}, {translate:P(sx, up*a), offset:.18}, {translate:P(-sx*.6, -up*a*.55), offset:.42}, {translate:P(sx*.3, up*a*.25), offset:.68}, {translate:'0px 0px'}],
     {duration: 180 + 8*Math.min(d, 15) + 250*big, easing:'ease-out', composite:'add'});
   return 1;
@@ -10002,10 +9990,10 @@ function cd1Fells(ev){
   return shown - Math.max(0, (ev.dmg || 0) - sh) <= 0;
 }
 function cd1Vignette(ms, side){
-  const v = document.createElement('div'); v.className = 'cd1-vignette'; v.setAttribute('aria-hidden', 'true'); v.innerHTML = '<i class="cd1-bar"></i><i class="cd1-bar is-low"></i>'; document.body.appendChild(v);
+  const v = document.createElement('div'); v.className = 'cd1-vignette'; v.setAttribute('aria-hidden', 'true'); v.innerHTML = side === 'A' ? '<i class="cd1-bar"></i>' : '<i class="cd1-bar is-low"></i>'; document.body.appendChild(v);
   const T = ms + 250, hold = (a, b)=> [a, Object.assign({}, b, {offset:.2}), Object.assign({}, b, {offset:.72}), a];
   const out = [v.animate([{opacity:0}, {opacity:1, offset:.15}, {opacity:1, offset:.7}, {opacity:0}], {duration:T, easing:'ease-out'})];
-  v.querySelectorAll('.cd1-bar').forEach((b, i)=> out.push(b.animate(hold({translate:`0 ${i ? 100 : -100}%`}, {translate:'0 0'}), {duration:T, easing:'ease-in-out'})));
+  v.querySelectorAll('.cd1-bar').forEach((b, i)=> out.push(b.animate(hold({translate:`0 ${b.classList.contains('is-low') ? 100 : -100}%`}, {translate:'0 0'}), {duration:T, easing:'ease-in-out'})));
   out[0].onfinish = out[0].oncancel = ()=> v.remove(); setTimeout(()=> v.remove(), ms + 2000);
   const inner = document.getElementById('battlefieldInner'); if(!inner || !inner.animate) return out;
   const s = CD1_SLOW.push, dy = side === 'A' ? -(s - 1)*inner.getBoundingClientRect().height : 0;

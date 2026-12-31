@@ -1870,7 +1870,7 @@ function fallDeathVfx(el, ms){
       .fromTo([t, oe].filter(Boolean), {rotationX:0, y:0, filter:'grayscale(0) brightness(1)'},
         {rotationX:86, y:10, filter:'grayscale(.8) brightness(.75)', transformPerspective:560, transformOrigin:hinge, duration:fall, ease:'power2.in'})
       .fromTo([t, oe].filter(Boolean), {opacity:1}, {opacity:0, duration:fall, ease:'power4.in'}, 0)
-      .add(()=>{ biomePuff(el); impactDust(el); try{ SoundKit.knockOut(); }catch(e){} }, fall*.94);
+      .add(()=>{ biomePuff(el); if(!vrLook('fell', el, {ground: vrGround()})) impactDust(el); try{ SoundKit.knockOut(); }catch(e){} }, fall*.94);
   }
   return true;
 }
@@ -1965,6 +1965,7 @@ function cos2ShowSoon(tries){
     if(ready) cos2Reveal(cos2Pending.shift()); else cos2ShowSoon(tries + 1); }, tries ? 400 : 900);
 }
 function expCosSync(p){ p = p || expProgPeek(); if(!p) return; const owned = COS.load().owned; BramblewoodExProgress.itemsEarned(p).forEach(id=>{ if(!owned[id]) COS.grant(id, 'expedition'); }); }
+function vrGround(){ try{ const k = ShaderM.MAP_KIND[matchState.conquestNode.mapId]; return k === 5 ? 'snow' : k === 1 || k === 6 ? 'water' : 'dust'; }catch(e){ return 'dust'; } }
 function pl2BrambleMendFx(el){
   const tile = pl2BrambleTile(el); if(!tile || reducedMotion()) return;
   pl2BrambleChips(tile, {n: 5, dir: 'in'});

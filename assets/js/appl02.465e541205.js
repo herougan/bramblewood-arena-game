@@ -10154,11 +10154,15 @@ function pushNeighborCards(el, opts){
 function playLandingImpact(uid){
   try{ window.snapGuardWake && window.snapGuardWake(); }catch(e){}
   const el = boardCardEl(uid); if(!el) return;
+  const rcL = matchState && matchState.replayCards && matchState.replayCards[uid] || currentCardByUid(uid) || currentCardByUid(+uid)  , hpL = rcL ? Math.max(rcL.hp || 0, rcL.maxHp || 0) : 0, w = vrWeight(hpL);
+  el.style.setProperty('--lx', [1.06, 1.12, 1.18, 1.25][w]); el.style.setProperty('--ly', [.93, .84, .76, .68][w]);
   el.classList.add('landing-impact');
   setTimeout(()=>{ el.classList.remove('landing-impact'); settleRestPose(el);   }, 300);
-  pushNeighborCards(el, {distance:8, durationMs:220});
+  pushNeighborCards(el, {distance: [4, 7, 12, 18][w], durationMs:220});
   waterRippleAt(el);
-  try{ const rc = matchState && matchState.replayCards && matchState.replayCards[uid]; vfx7Land(el, (rc && rc.maxHp) || 0); }catch(e){}
+  if(w > 1 && !cd1Calm()) hitStop(w > 2 ? 90 : 45);
+  if(hpL > 20) battlefieldShake(shakeStrengthForArrival(hpL));
+  try{ vfx7Land(el, hpL, vrLook('land', el, {w, ground: vrGround()})); }catch(e){}
   try{ p3Landed(el); }catch(e){}
 }
 function armOnFrames(fn){ try{ requestAnimationFrame(()=> requestAnimationFrame(()=>{ try{ fn(); }catch(e){} })); }catch(e){ try{ fn(); }catch(_){} } }
@@ -10231,7 +10235,7 @@ function bossRowPlayFx(uid, i){
   setTimeout(()=>{ const c = boardCardEl(uid) || el; if(!handFlightProxy(c, uid, {x: r.left + r.width/2 + (i ? 30 : -30), y: Math.max(-60, r.top - 150), kind:'hand', w: w || null, rotate: i ? 8 : -8})) c.style.visibility = ''; }, 90 * (i + 1));
 }
 function playHandSummonGlow(uid){
-  const el = boardCardEl(uid); if(!el) return;
+  const el = boardCardEl(uid); if(!el || el.querySelector(':scope > .fxv-film')) return;
   const ring = document.createElement('div');
   ring.className = 'fx-burst summon-glow-ring';
   el.appendChild(ring);
@@ -10248,7 +10252,7 @@ function playHandSummonGlow(uid){
 }
 function playEarthquake(tier){
   const el = document.querySelector('.battlefield');
-  if(!el) return;
+  if(!el || !vrShakeFree(tier >= 4 ? .8 : .5, 480)) return;
   el.classList.remove('earthquake', 'earthquake-big'); void el.offsetWidth;
   el.classList.add('earthquake'); if(tier >= 4) el.classList.add('earthquake-big');
   setTimeout(()=> el.classList.remove('earthquake', 'earthquake-big'), 500);
@@ -10543,8 +10547,8 @@ function impactSquash(el, dmg){
   const away = b ? ((r.top + r.height/2) < (b.top + b.height/2) ? -1 : 1) : 1;
   const k = Math.min(1, 0.45 + (dmg||1)/10);
   gsap.timeline()
-    .to(tile, {scaleX:1 + 0.07*k, scaleY:1 - 0.09*k, y:away*6*k, duration:0.06, ease:'power2.out'})
-    .to(tile, {scaleX:1, scaleY:1, y:0, duration:0.38, ease:'elastic.out(1, 0.45)', clearProps:'transform'});
+    .set(tile, {scaleX:1 + 0.09*k, scaleY:1 - 0.11*k, y:away*7*k})
+    .to(tile, {scaleX:1, scaleY:1, y:0, duration:0.4, ease:'elastic.out(1, 0.45)', clearProps:'transform'});
 }
 function hitStop(ms){
   if(!hasGsap() || reducedMotion()) return;
@@ -11427,20 +11431,11 @@ function vfx7Burst(id, box, o){
 function vfx7Later(el, draw){ vfx7Q.a.push([el, draw]); if(vfx7Q.a.length > 1) return;
   Promise.resolve().then(()=>{ const q = vfx7Q.a.splice(0), rs = q.map(([e])=>{ const t = (e.querySelector && e.querySelector('.card-tile')) || e; return t.getBoundingClientRect(); });
     q.forEach(([e, d], k)=>{ if(rs[k].width) try{ d(rs[k]); }catch(err){} }); }); }
-function vfx7Death(el){
-  if(!el || !vfx7Draws()) return 0; const n = fxAtLeast('high') ? 3 : 1;
-  vfx7Later(el, r=>{ const x = r.left + r.width/2, y = r.top + r.height/2, sp = vfx7Speed(), S = v=> `scale(${v}, ${(v*.32).toFixed(2)})`;
-    fx1206Node('fx1206-ring', x, r.bottom - r.height*.06, [{transform:S(.4), opacity:0}, {transform:S(.9), opacity:.8, offset:.2}, {transform:S(2.6), opacity:0}], 420/sp, 0).style.setProperty('--c', '#cbb89a');
-    for(let i = 0; i < n; i++){ const dx = (i - (n - 1)/2)*r.width*.22, up = r.height*(.5 + (i%3)*.15);
-      fx1206Node('vfx7-mote', x + dx, y + r.height*.2, [{transform:'translateY(0) scale(.5)', opacity:0}, {transform:`translateY(${(-up*.4).toFixed(0)}px) scale(1)`, opacity:.9, offset:.3}, {transform:`translateY(${(-up).toFixed(0)}px) scale(.4)`, opacity:0}], (700 + i*80)/sp, i*40/sp, '', 'ease-out'); } });
-  return n;
-}
 function cd1Calm(){ return !hasGsap() || reducedMotion() || fxStyle() === 'minimal' || ((matchState && matchState.speedMult) || 1) > 1; }
 function cd1IsSlam(ev, kill){ const d = (ev && ev.dmg) || 0; return !!(ev && ev.type === 'hit' && !ev.armorBlocked && d > 0 && (d >= CD1_SLAM_DMG || kill)); }
 function cd1Slam(ev, el, kill){
   if(!el || !cd1IsSlam(ev, kill)) return 0;
-  if(!cd1Calm()) hitStop(cd1StopMs(ev.dmg, kill));
-  if(vfx7Draws()){ cd1Flash(el, kill); cd1Kick(el, ev.dmg, kill); }
+  if(vfx7Draws()) cd1Kick(el, ev.dmg, kill);
   return 1;
 }
 function cd1Finale(ev){
@@ -11616,7 +11611,7 @@ function renderVfxForEvent(ev){
   if(ev.type==='hit' || ev.type==='hitHQ' || ev.type==='evaded'){
     const attEl = boardCardEl(ev.attUid);
     const targetEl = ev.type==='hitHQ' ? hqTileEl(ev.targetSide) : boardCardEl(ev.targetUid);
-    let leanX = 0;
+    let leanX = 0, reach = 0;
     if(attEl && targetEl){
       if(ev.type==='hitHQ'){
         leanX = 0;
@@ -11624,6 +11619,7 @@ function renderVfxForEvent(ev){
         const attRect = attEl.getBoundingClientRect(), targetRect = targetEl.getBoundingClientRect();
         const dx = (targetRect.left+targetRect.width/2) - (attRect.left+attRect.width/2);
         leanX = Math.max(-16, Math.min(16, dx*0.12));
+        const vrK = attEl.offsetWidth ? attRect.width/attEl.offsetWidth : 1, gap = Math.abs((targetRect.top + targetRect.bottom - attRect.top - attRect.bottom)/2) - (attRect.height + targetRect.height)/2; reach = Math.max(16, Math.min(90, gap/(vrK || 1)));
       }
     }
     const scaredOf = (()=>{ try{ const td = ev.targetDefId && getCardDefs()[ev.targetDefId]; return !!(td && td.effects && (td.effects.scare || td.effects.intimidate  )) && ev.type!=='hitHQ'; }catch(e){ return false; } })();
@@ -11633,7 +11629,7 @@ function renderVfxForEvent(ev){
       SkillFX.pounceOnto(attEl, targetEl, {impact: am0.windup + am0.impactPad, scale: attEl.closest('#battlefieldInner') && battlefieldScale > 0 ? bfEffScale() : 1});
       setTimeout(()=>{ attackingUids.delete(String(ev.attUid)); attEl.classList.remove('is-attacking', 'is-pouncing'); }, am0.windup + am0.impactPad + 700);
     }
-    else if(!ev.ranged && !ev._cleave && quickImpactMs(ev) == null && !forkLaterLine(ev)) animateAttacker(ev.attUid, isMine, {leanX, sweep: !!ev.sweep, toCastle: ev.type==='hitHQ', scared: scaredOf, short: !!ev.ambush  });
+    else if(!ev.ranged && !ev._cleave && quickImpactMs(ev) == null && !forkLaterLine(ev)) animateAttacker(ev.attUid, isMine, {leanX, reach, sweep: !!ev.sweep, toCastle: ev.type==='hitHQ', scared: scaredOf, short: !!ev.ambush  });
     const {windup, projectile, impactPad} = animMs();
     const pa = matchState.pendingArrow;
     const arrowShot = !!(ev.ranged && pa && String(pa.uid)===String(ev.attUid));
@@ -11684,10 +11680,11 @@ function renderVfxForEvent(ev){
         try{ if(!reducedMotion() && fxAtLeast('low')) UnitFX.hitMark(ufx.hit, targetEl); if(SoundKit[ufx.hit]) SoundKit.at(targetEl, ()=> SoundKit[ufx.hit]()); }catch(e){}
       }
       const cd1K = cd1Kill(ev), cd1S = cd1IsSlam(ev, cd1K);
+      const vrC = ev.type==='hit' ? vrBlow(ev, targetEl, cd1K) : 0, cd1K2 = cd1Fells(ev);
       { const heavy = ev.type==='hitHQ' || (ev.dmg||0) >= 8;
         if(ev.type==='hit') impactSquash(targetEl, ev.dmg||0);
         const cd1 = ev.type==='hit' ? cd1Slam(ev, targetEl, cd1K) : cd1Finale(ev);
-        if(heavy && !cd1) hitStop(70);
+        if(ev.type==='hitHQ' && !cd1) hitStop(cd1StopMs(Math.max(4, ev.dmg || 0)));
         if(heavy && cd1 !== 2) try{ Ambience.duck(0.45, 350); }catch(e){} }
       if(ev.type==='hit' || ev.type==='hitHQ') maybeEmote(ev.attUid, 'attack');
       if(ev.type==='hit' && ev.targetUid!=null) EMOTE_LAST_HIT.set(String(ev.targetUid), {by:ev.attUid, round:(matchState && matchState.round) || 0});
@@ -11697,9 +11694,9 @@ function renderVfxForEvent(ev){
         if(tc && tc.hp > 0) maybeEmote(ev.targetUid, ev.armorBlocked && !(ev.dmg>0) ? 'blocked' : (ev.dmgType==='heat' && Math.random()<0.5) ? 'burning' : (tc && mx && tc.hp > 0 && tc.hp <= mx*0.25) ? 'lowHp' : (ev.crit || (ev.dmg||0) >= 8) ? 'hurtBig' : 'hurt'); }catch(e){} }
       if(ev.armorBlocked) SoundKit.clang();
       if(ev.type==='hitHQ'){
-        hqHitBigVfx(targetEl, ev.dmg);
-        dnFloat(hqRibbonFloatAnchor(ev.targetSide) || targetEl, ev.dmg, {type: ev.dmgType, crit: ev.crit, mods: ev.bulwark > 0 ? ['armor'] : null, blocked: ev.bulwark > 0, addCls:'hq-big', fit:false});
-        try{ vfx7Hit(targetEl, ev.dmg, {crit: ev.crit, blocked: ev.bulwark > 0 && !(ev.dmg > 0), type: ev.dmgType, hq: true}); }catch(e){}
+        hqHitBigVfx(targetEl, ev.dmg, ev, cd1K2);
+        const rib = hqRibbonFloatAnchor(ev.targetSide); if(rib) vrLook('contact', rib, {dmg: Math.max(8, ev.dmg || 0), type: ev.dmgType, crit: ev.crit, kill: !!cd1K2, stop: 90, up: ev.targetSide !== 'A', px: innerWidth < 700 ? 2 : 3, y: '0px'});
+        dnFloat(rib || targetEl, ev.dmg, {type: ev.dmgType, crit: ev.crit, mods: ev.bulwark > 0 ? ['armor'] : null, blocked: ev.bulwark > 0, addCls:'hq-big', fit:false});
         try{ vfxcImpact(ev); }catch(e){}
         const mm = matchState;
         displayHqDamage(mm, ev.targetSide, ev.dmg);
@@ -11709,9 +11706,8 @@ function renderVfxForEvent(ev){
         { const bon = ev.type === 'hit' ? fightSafe(()=> ui14HitBonus(ev), 'ui14HitBonus') : null;
           const vn = ev.type === 'hit' ? fightSafe(()=> ui32VenomOnly(ev), 'ui32VenomOnly') : 0;
           if(vn > 0){ const tel = boardCardEl(ev.targetUid); if(tel){ try{ recoilEl(tel, 0.6); floatText(tel, TX('ui.en7-float-poison', {n: vn}), 'poison'); SoundKit.poisonApply(); }catch(e){} } }
-          else flashDmg(ev.targetUid, bon ? ev.dmg - bon.n : ev.dmg, ev.armorBlocked, ev.dmgType, ev.crit && !ev.ambush, ev.mods, ev.attDefId, cd1S ? (cd1K ? 'kill' : 1) : 0);
+          else flashDmg(ev.targetUid, bon ? ev.dmg - bon.n : ev.dmg, ev.armorBlocked, ev.dmgType, ev.crit && !ev.ambush, ev.mods, ev.attDefId, cd1S ? (cd1K ? 'kill' : 1) : 0, vrC);
           if(vn <= 0 && ev.type === 'hit' && Array.isArray(ev.mods) && ev.mods.includes('feeble')) try{ vfx7Feeble(boardCardEl(ev.attUid)); }catch(e){}
-          if(vn <= 0) try{ vfx7Hit(boardCardEl(ev.targetUid), ev.dmg, {crit: ev.crit && !ev.ambush, blocked: ev.armorBlocked, type: ev.dmgType}); }catch(e){}
           if(vn <= 0) try{ vfxcImpact(ev); }catch(e){}
           if(vn <= 0 && ev.crit && !ev.ambush) try{ vfxcCaveEcho(boardCardEl(ev.targetUid), true); }catch(e){}
           if(bon) ui14BonusHitVfx(ev.targetUid, bon); }

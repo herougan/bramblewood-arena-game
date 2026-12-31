@@ -1753,14 +1753,14 @@ function leafPuff(el, glyphsIn){
   if(!el || !hasGsap()) return;
   const r = el.getBoundingClientRect();
   const glyphs = glyphsIn || ['🍂','🍃','🍂','·','·','🍁'];
-  const ps = []; for(let i = 0; i < 12; i++){ const p = document.createElement('span'); p.className = 'leaf-puff'; p.textContent = glyphs[i % glyphs.length]; p.setAttribute('aria-hidden','true'); p.style.opacity = '1'; document.body.appendChild(p); ps.push(fxShown(p)); }
+  const ps = []; for(let i = 0; i < 7; i++){ const p = document.createElement('span'); p.className = 'leaf-puff'; p.textContent = glyphs[i % glyphs.length]; p.setAttribute('aria-hidden','true'); p.style.opacity = '1'; document.body.appendChild(p); ps.push(fxShown(p)); }
   fix3GsapPrime(ps);
-  for(let i = 0; i < 12; i++){
+  for(let i = 0; i < 7; i++){
     const p = ps[i];
     const x = r.left + r.width*(0.2 + Math.random()*0.6), y = r.top + r.height*(0.55 + Math.random()*0.35);
     gsap.set(p, {x, y, opacity:1, scale:.6 + Math.random()*.5, rotation:Math.random()*360});
-    gsap.to(p, {x:`+=${(Math.random()*2 - 1)*60}`, y:`-=${20 + Math.random()*40}`, rotation:`+=${Math.random()*240 - 120}`, duration:.5 + Math.random()*.3, ease:'power2.out'});
-    gsap.to(p, {y:`+=${30 + Math.random()*30}`, opacity:0, duration:.6, delay:.45 + Math.random()*.2, ease:'power1.in', onComplete:()=> p.remove()});
+    gsap.to(p, {x:`+=${(Math.random()*2 - 1)*60}`, y:`-=${20 + Math.random()*40}`, rotation:`+=${Math.random()*240 - 120}`, duration:.24 + Math.random()*.06, ease:'power2.out'});
+    gsap.to(p, {y:`+=${26 + Math.random()*20}`, opacity:0, duration:.25, delay:.24 + Math.random()*.06, ease:'power1.in', onComplete:()=> p.remove()});
   }
 }
 function leaderThroneVfx(uid, opts){

@@ -668,10 +668,8 @@ const TF20_FIELDS = new Set(['gatorChannels', 'highBranches', 'mudFlats', 'stala
 const EN2_CLAW_SVG = '<svg viewBox="0 0 64 48" width="100%" height="100%" style="display:block;overflow:visible"><g class="en2-jaw-top"><path d="M10 26 C 14 6, 40 0, 58 12 C 46 12, 34 16, 26 26 Z" fill="#e2552d" stroke="#7a1f0c" stroke-width="2.5" stroke-linejoin="round"/></g><g class="en2-jaw-bot"><path d="M10 26 C 18 40, 40 44, 54 34 C 42 32, 32 30, 26 26 Z" fill="#c43d1c" stroke="#7a1f0c" stroke-width="2.5" stroke-linejoin="round"/></g><circle cx="12" cy="26" r="7" fill="#e2552d" stroke="#7a1f0c" stroke-width="2.5"/></svg>';;
 const FX1206_SEEN = new WeakSet();;
 const VFX7_MAPS = {mq:'map2', mc:'map5', mo:'map11', m5:'map17', mpd:'map20', mt:'map21', mi:'map23', r18:'map24', mv:'map26', m22:'map28', m9:'map30', mwg:'map34', mbb:'map35', mjr:'map36'};;
-const VFX7_HIT_C = {physical:'#ffe6b8', fire:'#ff9a4a', heat:'#ff9a4a', water:'#8fd0ff', ice:'#cfeeff', cold:'#cfeeff', poison:'#9be36d', lightning:'#fff08a', electric:'#fff08a', dark:'#b98cff', holy:'#fff2b0', earth:'#c8aa80'};;
-const vfx7HitAt = {a:[]};;
 const vfx7Q = {a:[]};;
-const cd1KickAt = {t:0};;
+const VR_FLASH = {heat:'#ffd98a', cold:'#dff4ff', water:'#d3ecff', shock:'#fff9b8', poison:'#dcffae', acid:'#f2ffb0', decay:'#e0c9a6', magic:'#efd6ff'};;
 const CD1_TILE_LIVE = {deepWater:1, lava:1, spores:1, highGround:1, camouflage:1, stage:1};;
 const vfxcLive = {a:[]};;
 const vfxcAt = {a:[]};;
