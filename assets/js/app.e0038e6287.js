@@ -1161,6 +1161,7 @@ sk1Patch(PASSIVE_DEFS, 'guardian', {desc:()=> TX('ui.e22-guardian')});;
 PASSIVE_DEFS.push({key:'skitter', category:'passive', label:TX('ui.eng23-skitter-name'), kind:'boolean', desc:()=> TX('ui.eng23-skitter'), codexNote:TX('ui.eng23-skitter-codex')});;
 Object.assign(SKILL_ICON, {skitter:'🐾'});;
 ACTION_DEFS.push({key:'layTile', get label(){ return TX('ui.tiles1-act-lay'); }, fields:['tileKind', 'amount', 'who'], whoOptions:['enemy', 'self'], get desc(){ return TX('ui.tiles1-act-lay-desc'); }});;
+ACTION_DEFS.push({key:'defuse', get label(){ return TX('ui.zones1-disarm'); }, fields:['amount'], get desc(){ return TX('ui.zones1-disarm-desc'); }});;
 ACTION_DEFS.push({key:'grantFastForward', get label(){ return TX('ui.eng23-act-ff'); }, fields:['amount', 'who', 'sub'], subOptions:['adjacent', 'random', 'all'], get desc(){ return TX('ui.eng23-act-ff-desc'); }});;
 sk1Patch(PASSIVE_DEFS, 'pearlBed', {hidden:true, retired:true});;
 const KINGLY_DEFAULT_APP = {tribute: 1, armor: 2};;
@@ -7583,9 +7584,14 @@ html[data-fx="none"] .vis3-trap-ring.vis3-trap-ring i{animation:none; opacity:.2
 .card-tile.holo-nacre{box-shadow:inset 0 0 0 2px rgba(238,200,140,.7), 0 0 10px rgba(255,214,200,.35);}
 `; (document.head || document.documentElement).appendChild(st); }catch(e){} })();;
 const EQ_FLOOR_ICON = {ice:'🧊', lava:'🔥', poison:'🫧', gas:'☁️', rubble:'🪨', trap:'🪤', scorch:'🔥', deepWater:'🌊', mud:'🟤', highGround:'⛰️', spores:'🍄', camouflage:'🌿', stage:'🎭'};;
+const EQ_KIND_NAME = {ice:()=> TX('ui.eq-kind-ice'), lava:()=> TX('ui.eq-kind-lava'), poison:()=> TX('ui.eq-kind-poison'), gas:()=> TX('ui.eq-kind-gas'), rubble:()=> TX('ui.eq-kind-rubble'),
+  trap:()=> TX('ui.tiles1-kind-trap'), scorch:()=> TX('ui.eq-kind-lava'), deepWater:()=> TX('ui.tiles1-kind-deep-water'), mud:()=> TX('ui.tiles1-kind-mud'), highGround:()=> TX('ui.tiles1-kind-high-ground'),
+  spores:()=> TX('ui.tiles1-kind-spores'), camouflage:()=> TX('ui.tiles1-kind-camouflage'), stage:()=> TX('ui.tiles1-kind-stage')};;
 const EQ_FLOOR_RULE = {ice:f=> TX('ui.eq-floor-ice'), lava:f=> TX('ui.eq-floor-lava', {n:f.n}), poison:f=> TX('ui.eq-floor-poison', {n:f.n}), gas:f=> TX('ui.eq-floor-gas', {n:f.n}), rubble:f=> TX('ui.eq-floor-rubble'),
   trap:f=> TX('ui.eq-floor-trap', {n:f.n}), scorch:f=> TX('ui.eq-floor-scorch', {n:f.n}), deepWater:f=> TX('ui.eq-floor-deep-water', {n:f.n}), mud:f=> TX('ui.eq-floor-mud', {n:f.n}), highGround:f=> TX('ui.eq-floor-high-ground', {n:f.n}),
   spores:f=> TX('ui.eq-floor-spores'), camouflage:f=> TX('ui.eq-floor-camouflage'), stage:f=> TX('ui.eq-floor-stage')};;
+const ZONE_LOOK = {healing:'💚', cleansing:'🧼', armoured:'🛡️', sharpening:'🗡️', fragile:'🪟', weak:'🪶', spikes:'🩸', acidSlime:'🧪', web:'🕸️', powder:'💫', putrid:'🦨', bounty:'🪙', mist:'🌁', sun:'☀️', shade:'🌙', puddle:'💧', teleport:'🌀', power:'⚡', curse:'🔮'};;
+Object.keys(ZONE_LOOK).forEach(k=>{ EQ_FLOOR_ICON[k] = ZONE_LOOK[k]; EQ_KIND_NAME[k] = ()=> TX('ui.zones1-kind-' + (k === 'acidSlime' ? 'slime' : k)); EQ_FLOOR_RULE[k] = f=> EQ_KIND_NAME[k]() + ' ' + f.n; });;
 const EQ_FLOOR_TIP = {};; Object.keys(EQ_FLOOR_RULE).forEach(k=>{ EQ_FLOOR_TIP[k] = f=> EQ_FLOOR_RULE[k](f) + (f.once ? '' : ' · ' + (f.rounds == null ? TX('ui.tiles1-all-fight') : TX('ui.tiles1-left', {r:f.rounds}))); });;
 const EQ_HZ_TEXT = {ice:h=> TX('ui.eq-hz-ice', {r:h.rounds}), lava:h=> TX('ui.eq-hz-lava', {r:h.rounds, n:h.n}), poison:h=> TX('ui.eq-hz-poison', {r:h.rounds, n:h.n}),
   gas:h=> TX('ui.eq-hz-gas', {r:h.rounds, n:h.n}), rubble:h=> TX('ui.eq-hz-rubble', {r:h.rounds})};;
