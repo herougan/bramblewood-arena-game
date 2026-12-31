@@ -44,7 +44,7 @@ Refers to: (a) Clash Royale's and Marvel Snap's first minutes · (b) Hick's law,
 The pack is won in Map 0's second fight. A player who presses "Next" on the results keeps his packs until he leaves them (his rule, 10-17), so the pack's time depends on that choice, not on the build. No page error in any run. No dead end: "no answer to a tap" in the logs is a tap on the page already open, or one that only hurried an animation.
 
 ## Pictures
-`docs/design/firsthour2/`: `before-after-phone.webp`, `before-after-computer.webp`, `before-after-german.webp`; one strip per run: `run-otters-390.webp`, `run-hummingbirds-1366.webp`, `run-german-390.webp`, `run-german-1366.webp`, `run-reduced-motion-1366.webp`. The first runs were taken before the last fixes; the strips say so.
+`docs/design/firsthour2/`: `before-after-phone.webp`, `before-after-computer.webp`, `before-after-german.webp`, `results-way-on.webp`; one strip per run: `run-otters-390.webp`, `run-hummingbirds-1366.webp`, `run-german-390.webp`, `run-german-1366.webp`, `run-reduced-motion-1366.webp`. The first runs were taken before the last fixes; the strips say so.
 
 ## Left, with the reason
 - A card's pop-up in a fight mixes languages for some skills ("Schwarm — +1 Attack for every ally ..."): the line starts with a dash, so the pack does not know it. One place: `i18nHtmlText` could look the text up without a leading "— ". Found in the last run; not changed, so that the tested build is the one handed over.
