@@ -2407,6 +2407,7 @@
     "platypus-spur",
     "anaconda-coil",
     "oilbird",
+    "springbok-pronker",
     "marshal-tuskwell",
     "signal-crayfish",
     "grass-snake",
@@ -2434,7 +2435,7 @@
     "takin",
     "giant-otter"
    ],
-   "onNoList": "162 cards (ids under sources, flag \"unobtainable: on no map list\")",
+   "onNoList": "161 cards (ids under sources, flag \"unobtainable: on no map list\")",
    "afterProposal": 190
   },
   "skirmishUniqueInPack": {
@@ -9364,8 +9365,11 @@
   },
   "springbok-pronker": {
    "source": "none",
-   "where": [],
-   "flag": "unobtainable: on no map list"
+   "where": [
+    "list:m5@17"
+   ],
+   "flag": "unobtainable: on a map list (an enemy card only)",
+   "awaitingSource": true
   },
   "supernova-jelly": {
    "source": "none",

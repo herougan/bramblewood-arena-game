@@ -1,0 +1,5 @@
+{"tx": {
+ "ui.nb-next": ["next notice in {t}", "prochaine annonce dans {t}", "nächster Aushang in {t}", "próximo aviso en {t}", "prossimo avviso tra {t}", "próximo aviso em {t}", "susunod na paskil sa {t}", "அடுத்த அறிவிப்பு {t} இல்", "pengumuman berikutnya dalam {t}", "下一条告示：{t}后", "下一則告示：{t}後", "次の掲示まで {t}", "다음 게시까지 {t}"],
+ "ui.nb-new": ["new notices in {t}", "nouvelles annonces dans {t}", "neue Aushänge in {t}", "nuevos avisos en {t}", "nuovi avvisi tra {t}", "novos avisos em {t}", "mga bagong paskil sa {t}", "புதிய அறிவிப்புகள் {t} இல்", "pengumuman baru dalam {t}", "新告示：{t}后", "新告示：{t}後", "新しい掲示まで {t}", "새 게시까지 {t}"]},
+ "pack": {
+ "Offered": ["Proposée", "Angeboten", "Ofrecido", "Offerto", "Oferecido", "Inaalok", "வழங்கப்பட்டது", "Ditawarkan", "可接", "可接", "依頼", "제안됨"]}}

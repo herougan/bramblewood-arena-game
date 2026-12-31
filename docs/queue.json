@@ -4242,6 +4242,76 @@
    "updated": "2027-01-01T01:53:13",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "FIRSTHOUR2",
+   "kind": "package",
+   "branch": "fh2-m",
+   "worktree": "/home/claude/wt-fh2-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T03:09:49",
+   "updated": "2027-01-01T03:09:49",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "JOURNEY1",
+   "kind": "package",
+   "branch": "j1-m",
+   "worktree": "/home/claude/wt-j1-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T03:12:30",
+   "updated": "2027-01-01T03:12:31",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "TESTDEBT16",
+   "kind": "package",
+   "branch": "td16-m",
+   "worktree": "/home/claude/wt-td16-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T03:14:29",
+   "updated": "2027-01-01T03:14:29",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "VILLAGE2C",
+   "kind": "package",
+   "branch": "v2s3-m",
+   "worktree": "/home/claude/wt-v2s3-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T03:16:36",
+   "updated": "2027-01-01T03:16:36",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "HPBACK1",
+   "kind": "package",
+   "branch": "hb-m",
+   "worktree": "/home/claude/wt-hb-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T03:17:39",
+   "updated": "2027-01-01T03:17:39",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

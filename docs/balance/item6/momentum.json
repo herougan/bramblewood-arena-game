@@ -1,0 +1,1 @@
+{"about":"Momentum on bodies that kill","variants":[{"id":"mok","cmd":["tools/pipeline/run.js","measure","--only","momentum","--fights","1000","--force","--ctx-tag","killers","--carriers","stoat-cutthroat,mouse-sapper,muskrat-lodgekeeper,war-panther,otter-centurion,savanna-cheetah"],"files":["docs/balance/pipeline/measures.json"]}]}

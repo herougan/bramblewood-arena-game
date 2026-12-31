@@ -1505,7 +1505,7 @@
   },
   {
    "id": "anaconda-coil",
-   "name": "Green Anaconda",
+   "name": "Anaconda",
    "rarity": "rare",
    "cost": 1,
    "wait": 2,
@@ -1742,7 +1742,7 @@
   },
   {
    "id": "andean-hillstar",
-   "name": "Andean Hillstar",
+   "name": "Hillstar",
    "rarity": "rare",
    "cost": 0,
    "wait": 1,
@@ -2920,7 +2920,7 @@
   },
   {
    "id": "armadillo-guard",
-   "name": "Nine-banded Armadillo",
+   "name": "Armadillo",
    "rarity": "common",
    "cost": 1,
    "wait": 0,
@@ -3153,7 +3153,7 @@
   },
   {
    "id": "ash-cloud-condor",
-   "name": "Andean Condor",
+   "name": "Condor",
    "rarity": "rare",
    "cost": 1,
    "wait": 1,
@@ -4335,7 +4335,7 @@
   },
   {
    "id": "bamboo-pit-viper",
-   "name": "Bamboo Pit Viper",
+   "name": "Bamboo Viper",
    "rarity": "uncommon",
    "cost": 1,
    "wait": 1,
@@ -4568,7 +4568,7 @@
   },
   {
    "id": "banded-sea-krait",
-   "name": "Banded Sea Krait",
+   "name": "Sea Krait",
    "rarity": "uncommon",
    "cost": 1,
    "wait": 1,
@@ -4646,7 +4646,7 @@
   },
   {
    "id": "bar-headed-goose-leader",
-   "name": "Bar-headed Goose",
+   "name": "Mountain Goose",
    "rarity": "rare",
    "cost": 1,
    "wait": 1,
@@ -6128,7 +6128,7 @@
   },
   {
    "id": "bee-knight",
-   "name": "Western Honey Bee",
+   "name": "Guard Bee",
    "rarity": "common",
    "cost": 0,
    "wait": 0,
@@ -6832,7 +6832,7 @@
   },
   {
    "id": "bison-bulldozer",
-   "name": "American Bison",
+   "name": "Bison",
    "rarity": "common",
    "cost": 1,
    "wait": 1,
@@ -8716,7 +8716,7 @@
   },
   {
    "id": "booming-bittern",
-   "name": "Eurasian Bittern",
+   "name": "Bittern",
    "rarity": "uncommon",
    "cost": 1,
    "wait": 1,
@@ -12947,7 +12947,7 @@
   },
   {
    "id": "cinder-gecko",
-   "name": "Tokay Gecko",
+   "name": "Gecko",
    "rarity": "common",
    "cost": 0,
    "wait": 0,
@@ -13024,7 +13024,7 @@
   },
   {
    "id": "cinder-hornet",
-   "name": "European Hornet",
+   "name": "Hornet",
    "rarity": "common",
    "cost": 2,
    "wait": 0,
@@ -14592,7 +14592,7 @@
   },
   {
    "id": "common-eider",
-   "name": "Common Eider",
+   "name": "Eider",
    "rarity": "common",
    "cost": 0,
    "wait": 1,
@@ -14672,7 +14672,7 @@
   },
   {
    "id": "common-wasp",
-   "name": "Common Wasp",
+   "name": "Wasp",
    "rarity": "common",
    "cost": 0,
    "wait": 0,
@@ -15218,7 +15218,7 @@
   },
   {
    "id": "constrictor-coil",
-   "name": "Burmese Python",
+   "name": "Python",
    "rarity": "common",
    "cost": 2,
    "wait": 2,
@@ -15485,9 +15485,9 @@
    "startsAt0": false,
    "budget": {
     "N": 29.56,
-    "S": 2,
-    "x1": 29,
-    "x2": 61,
+    "S": 1.2,
+    "x1": 28.2,
+    "x2": 60.36,
     "N2": 152.43,
     "ok": true
    },
@@ -16388,7 +16388,7 @@
   },
   {
    "id": "crocodile-ambusher",
-   "name": "Nile Crocodile",
+   "name": "Crocodile",
    "rarity": "common",
    "cost": 2,
    "wait": 3,
@@ -16853,7 +16853,7 @@
   },
   {
    "id": "cuttlefish-illusionist",
-   "name": "Common Cuttlefish",
+   "name": "Cuttlefish",
    "rarity": "common",
    "cost": 1,
    "wait": 1,
@@ -24690,9 +24690,9 @@
    "startsAt0": false,
    "budget": {
     "N": 34.58,
-    "S": 1.5,
-    "x1": 23.5,
-    "x2": 40.56,
+    "S": 0.7,
+    "x1": 22.7,
+    "x2": 40.12,
     "N2": 208.6,
     "ok": true
    },
@@ -26534,7 +26534,7 @@
   },
   {
    "id": "gannet-nestweaver",
-   "name": "Northern Gannet",
+   "name": "Gannet",
    "rarity": "common",
    "cost": 0,
    "wait": 1,
@@ -28447,9 +28447,9 @@
    "startsAt0": false,
    "budget": {
     "N": 46.08,
-    "S": 4.45,
-    "x1": 40.33,
-    "x2": 82.23,
+    "S": 3.65,
+    "x1": 39.53,
+    "x2": 80.61,
     "N2": 370.41,
     "ok": true
    },
@@ -29280,7 +29280,7 @@
   },
   {
    "id": "goliath-birdeater",
-   "name": "Goliath Birdeater",
+   "name": "Birdeater Spider",
    "rarity": "rare",
    "cost": 1,
    "wait": 1,
@@ -29907,7 +29907,7 @@
   },
   {
    "id": "grass-viper",
-   "name": "European Adder",
+   "name": "Heath Adder",
    "rarity": "uncommon",
    "cost": 0,
    "wait": 0,
@@ -30221,7 +30221,7 @@
   },
   {
    "id": "great-barracuda",
-   "name": "Great Barracuda",
+   "name": "Barracuda",
    "rarity": "rare",
    "cost": 1,
    "wait": 1,
@@ -30256,9 +30256,9 @@
    "startsAt0": false,
    "budget": {
     "N": 28.04,
-    "S": 2.45,
-    "x1": 27.45,
-    "x2": 53.5,
+    "S": 1.65,
+    "x1": 26.65,
+    "x2": 52.68,
     "N2": 137.16,
     "ok": true
    },
@@ -30301,7 +30301,7 @@
   },
   {
    "id": "great-crested-grebe",
-   "name": "Great Crested Grebe",
+   "name": "Grebe",
    "rarity": "common",
    "cost": 1,
    "wait": 1,
@@ -30537,7 +30537,7 @@
   },
   {
    "id": "great-skua",
-   "name": "Great Skua",
+   "name": "Skua",
    "rarity": "common",
    "cost": 1,
    "wait": 1,
@@ -30695,7 +30695,7 @@
   },
   {
    "id": "green-backed-firecrown",
-   "name": "Green-backed Firecrown",
+   "name": "Firecrown",
    "rarity": "rare",
    "cost": 1,
    "wait": 1,
@@ -31401,7 +31401,7 @@
   },
   {
    "id": "grotto-lobster",
-   "name": "European Lobster",
+   "name": "Lobster",
    "rarity": "rare",
    "cost": 1,
    "wait": 2,
@@ -33432,7 +33432,7 @@
   },
   {
    "id": "himalayan-jumping-spider",
-   "name": "Himalayan Jumping Spider",
+   "name": "Jumping Spider",
    "rarity": "rare",
    "cost": 0,
    "wait": 1,
@@ -33978,7 +33978,7 @@
   },
   {
    "id": "hooded-pitohui",
-   "name": "Hooded Pitohui",
+   "name": "Poison Songbird",
    "rarity": "rare",
    "cost": 0,
    "wait": 1,
@@ -35027,9 +35027,9 @@
    "startsAt0": false,
    "budget": {
     "N": 32.48,
-    "S": 4.39,
-    "x1": 24.39,
-    "x2": 37.82,
+    "S": 3.59,
+    "x1": 23.59,
+    "x2": 36.22,
     "N2": 184.03,
     "ok": true
    },
@@ -35624,7 +35624,7 @@
   },
   {
    "id": "inland-taipan",
-   "name": "Inland Taipan",
+   "name": "Taipan",
    "rarity": "rare",
    "cost": 2,
    "wait": 2,
@@ -36566,7 +36566,7 @@
   },
   {
    "id": "jay-pilferer",
-   "name": "Eurasian Jay",
+   "name": "Jay",
    "rarity": "common",
    "cost": 1,
    "wait": 0,
@@ -37194,7 +37194,7 @@
   },
   {
    "id": "kraken-spawnling",
-   "name": "Giant Pacific Octopus",
+   "name": "Giant Octopus",
    "rarity": "common",
    "cost": 3,
    "wait": 2,
@@ -39064,7 +39064,7 @@
   },
   {
    "id": "long-billed-starthroat",
-   "name": "Long-billed Starthroat",
+   "name": "Starthroat",
    "rarity": "rare",
    "cost": 0,
    "wait": 1,
@@ -45938,7 +45938,7 @@
   },
   {
    "id": "nene-goose",
-   "name": "Nene Goose",
+   "name": "Island Goose",
    "rarity": "uncommon",
    "cost": 1,
    "wait": 1,
@@ -47502,7 +47502,7 @@
   },
   {
    "id": "octopus-tactician",
-   "name": "Common Octopus",
+   "name": "Octopus",
    "rarity": "uncommon",
    "cost": 2,
    "wait": 2,
@@ -47659,7 +47659,7 @@
   },
   {
    "id": "okapi",
-   "name": "Stripeleg Okapi",
+   "name": "Okapi",
    "rarity": "uncommon",
    "cost": 1,
    "wait": 2,
@@ -47693,9 +47693,9 @@
    "startsAt0": false,
    "budget": {
     "N": 37.79,
-    "S": 1.77,
-    "x1": 29.77,
-    "x2": 64.78,
+    "S": 0.97,
+    "x1": 28.97,
+    "x2": 64.24,
     "N2": 249.12,
     "ok": true
    },
@@ -48290,7 +48290,7 @@
   },
   {
    "id": "opossum-faker",
-   "name": "Virginia Opossum",
+   "name": "Opossum",
    "rarity": "common",
    "cost": 1,
    "wait": 1,
@@ -49645,9 +49645,9 @@
    "startsAt0": false,
    "budget": {
     "N": 20.86,
-    "S": 1.77,
-    "x1": 19.77,
-    "x2": 27.78,
+    "S": 0.97,
+    "x1": 18.97,
+    "x2": 27.24,
     "N2": 64.52,
     "ok": true
    },
@@ -50475,7 +50475,7 @@
   },
   {
    "id": "pale-oryx",
-   "name": "Arabian Oryx",
+   "name": "Oryx",
    "rarity": "uncommon",
    "cost": 1,
    "wait": 1,
@@ -52517,7 +52517,7 @@
   },
   {
    "id": "piranha-shoal",
-   "name": "Red-bellied Piranha",
+   "name": "Piranha",
    "rarity": "uncommon",
    "cost": 1,
    "wait": 0,
@@ -54934,7 +54934,7 @@
   },
   {
    "id": "pyrenean-desman",
-   "name": "Pyrenean Desman",
+   "name": "Desman",
    "rarity": "uncommon",
    "cost": 0,
    "wait": 1,
@@ -55091,7 +55091,7 @@
   },
   {
    "id": "quarry-mole",
-   "name": "European Mole",
+   "name": "Mole",
    "rarity": "common",
    "cost": 1,
    "wait": 1,
@@ -56970,7 +56970,7 @@
   },
   {
    "id": "red-backed-salamander",
-   "name": "Red-backed Salamander",
+   "name": "Forest Salamander",
    "rarity": "common",
    "cost": 0,
    "wait": 1,
@@ -57047,7 +57047,7 @@
   },
   {
    "id": "red-billed-chough",
-   "name": "Red-billed Chough",
+   "name": "Chough",
    "rarity": "common",
    "cost": 0,
    "wait": 1,
@@ -57285,7 +57285,7 @@
   },
   {
    "id": "redwood-woodpecker",
-   "name": "Pileated Woodpecker",
+   "name": "Crested Woodpecker",
    "rarity": "uncommon",
    "cost": 1,
    "wait": 1,
@@ -57519,7 +57519,7 @@
   },
   {
    "id": "reef-manta-glider",
-   "name": "Reef Manta Ray",
+   "name": "Manta Ray",
    "rarity": "common",
    "cost": 2,
    "wait": 1,
@@ -57992,7 +57992,7 @@
   },
   {
    "id": "rinkhals-spitter",
-   "name": "Rinkhals",
+   "name": "Collared Cobra",
    "rarity": "rare",
    "cost": 1,
    "wait": 1,
@@ -58302,7 +58302,7 @@
   },
   {
    "id": "river-mink",
-   "name": "American Mink",
+   "name": "Mink",
    "rarity": "uncommon",
    "cost": 1,
    "wait": 1,
@@ -59552,7 +59552,7 @@
   },
   {
    "id": "roadrunner-courier",
-   "name": "Greater Roadrunner",
+   "name": "Roadrunner",
    "rarity": "common",
    "cost": 1,
    "wait": 0,
@@ -60098,7 +60098,7 @@
   },
   {
    "id": "roosevelt-elk",
-   "name": "Roosevelt Elk",
+   "name": "Elk",
    "rarity": "common",
    "cost": 2,
    "wait": 1,
@@ -60253,7 +60253,7 @@
   },
   {
    "id": "roseate-spoonbill",
-   "name": "Roseate Spoonbill",
+   "name": "Spoonbill",
    "rarity": "common",
    "cost": 1,
    "wait": 1,
@@ -60642,7 +60642,7 @@
   },
   {
    "id": "saiga",
-   "name": "Steppe Saiga",
+   "name": "Saiga",
    "rarity": "common",
    "cost": 1,
    "wait": 1,
@@ -61346,7 +61346,7 @@
   },
   {
    "id": "sandstorm-roc",
-   "name": "Griffon Vulture",
+   "name": "Vulture",
    "rarity": "common",
    "cost": 2,
    "wait": 2,
@@ -62053,7 +62053,7 @@
   },
   {
    "id": "secretary-bird-stomper",
-   "name": "Secretary Bird Stomper",
+   "name": "Secretary Bird",
    "rarity": "rare",
    "cost": 2,
    "wait": 1,
@@ -63610,7 +63610,7 @@
   },
   {
    "id": "signal-crayfish",
-   "name": "Signal Crayfish",
+   "name": "Crayfish",
    "rarity": "uncommon",
    "cost": 1,
    "wait": 1,
@@ -66261,7 +66261,7 @@
   },
   {
    "id": "springbok-pronker",
-   "name": "Springbok Pronker",
+   "name": "Springbok",
    "rarity": "common",
    "cost": 1,
    "wait": 0,
@@ -66290,7 +66290,7 @@
    ],
    "verdict": "ok",
    "locked": true,
-   "source": "pack",
+   "source": "base",
    "startsAt0": false,
    "budget": {
     "N": 16.07,
@@ -69405,7 +69405,7 @@
   },
   {
    "id": "swamp-alligator",
-   "name": "American Alligator",
+   "name": "Alligator",
    "rarity": "common",
    "cost": 2,
    "wait": 2,
@@ -69754,9 +69754,9 @@
    "startsAt0": false,
    "budget": {
     "N": 24.66,
-    "S": 1.5,
-    "x1": 23.58,
-    "x2": 28.16,
+    "S": 0.7,
+    "x1": 22.78,
+    "x2": 27.72,
     "N2": 90.17,
     "ok": true
    },
@@ -70425,7 +70425,7 @@
   },
   {
    "id": "tapir",
-   "name": "Lowland Tapir",
+   "name": "Tapir",
    "rarity": "uncommon",
    "cost": 1,
    "wait": 2,
@@ -71205,7 +71205,7 @@
   },
   {
    "id": "testudo-tortoise",
-   "name": "Hermann's Tortoise",
+   "name": "Tortoise",
    "rarity": "rare",
    "cost": 2,
    "wait": 2,
@@ -71396,9 +71396,9 @@
    "startsAt0": false,
    "budget": {
     "N": 28.92,
-    "S": 1.5,
-    "x1": 32.5,
-    "x2": 80.56,
+    "S": 0.7,
+    "x1": 31.7,
+    "x2": 80.12,
     "N2": 145.9,
     "ok": false
    },
@@ -73006,7 +73006,7 @@
   },
   {
    "id": "toucan-courier",
-   "name": "Toco Toucan",
+   "name": "Toucan",
    "rarity": "common",
    "cost": 0,
    "wait": 0,
@@ -75196,7 +75196,7 @@
   },
   {
    "id": "venomlord-serpent",
-   "name": "Gaboon Viper",
+   "name": "Leaf Viper",
    "rarity": "common",
    "cost": 3,
    "wait": 3,
@@ -78490,7 +78490,7 @@
   },
   {
    "id": "yellow-bellied-sea-snake",
-   "name": "Yellow-bellied Sea Snake",
+   "name": "Sea Snake",
    "rarity": "rare",
    "cost": 1,
    "wait": 1,

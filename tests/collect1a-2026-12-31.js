@@ -63,6 +63,12 @@ const SHOTS = process.env.COLL_SHOTS;
       const line = await pg.evaluate(a=>{ unlockCardForPlayer(a[0], 'adminGrant'); const h = document.createElement('div'); h.innerHTML = rewardsPanelHTML({rewardCardIds: [a[0]]});
         const k = document.createElement('div'); k.innerHTML = rewardsPanelHTML({rewardCardIds: [a[1]]}); return [(h.querySelector('.coll-gain') || {}).textContent, !!k.querySelector('.coll-gain')]; }, [g.rest[0], g.pick[0]]);
       ok(line[0] === '+10 collection' && line[1] === false, 'a new card adds its line, a second copy none: ' + JSON.stringify(line));
+      // 4b. the same line on a pack's summary: the new card counts, the second copy does not
+      await pg.evaluate(a=>{ unlockCardForPlayer(a[0], 'adminGrant'); openPackAnimation({id: 'test', name: 'Test pack', icon: '🎁'}, [{results: [{id: a[0], isNew: true}, {id: a[1], isNew: false}]}], {bundle: true}); }, [g.rest[3], g.pick[0]]);
+      await pg.click('#packOpenOverlay #poSkip', {timeout: 8000}); await pg.waitForSelector('#packOpenOverlay #poDone', {timeout: 8000});
+      const packLine = await pg.evaluate(()=> [...document.querySelectorAll('#packOpenOverlay .coll-gain')].map(x=> x.textContent));
+      ok(packLine.length === 1 && packLine[0] === '+10 collection', 'the pack summary says what its new card adds: ' + JSON.stringify(packLine));
+      await shot(pg, 'pack-summary'); await pg.click('#packOpenOverlay #poDone'); await pg.waitForTimeout(400);
       // 5. the level, once
       const up = ()=> pg.evaluate(()=>{ collCheck(); return [...document.querySelectorAll('.coll-up')].map(x=> x.textContent); });
       ok((await up()).length === 0, 'nothing is told during the tutorial');
@@ -98,6 +104,10 @@ const SHOTS = process.env.COLL_SHOTS;
       const t = await pg.evaluate(()=> ({up: (document.querySelector('.coll-up') || {}).textContent || '', w: document.documentElement.scrollWidth, anim: getComputedStyle(document.querySelector('.coll-up') || document.body).animationName}));
       ok(t.up && !/Collection level/.test(t.up) && t.w <= 360 && t.anim === 'none', `${lang}: the level in its own words at 360, still: ` + JSON.stringify(t));
       if(SHOTS) await pg.screenshot({path: path.join(SHOTS, `level-up-${lang}-360-dark.png`)});
+      // the joined lines (look button, level and the way on) read in the language too, not only the single ones
+      const english = await pg.evaluate(async()=>{ const id = collectionStats().ids.find(i=> i !== 'wandering-traveller'); openCardDetail(id, {codex: true}); await new Promise(r=> setTimeout(r, 900));
+        const a = document.getElementById('collLookBtn').textContent; document.getElementById('cdCloseXBtn').click(); switchTab('codex'); await new Promise(r=> setTimeout(r, 1800)); return [a, (document.querySelector('.cx-score-n') || {}).textContent]; });
+      ok(!/Chromatic/.test(english[0]) && !/Collection level|to level/.test(english[1]), `${lang}: the look button and the Codex foot: ${english}`);
       await ctx.close(); }
     ok(!errs.length, 'no page errors: ' + errs.slice(0, 3).join(' | '));
   }finally{ await b.close(); srv.close(); }
