@@ -449,6 +449,7 @@ const ENG36_STATUS = {
 };
 ACTION_KEYS.push('grantFastForward'); // ENG23 (2026-11-04): Grant Fast-forward N (fast-forward tokens), on no card
 ACTION_KEYS.push('forage'); // ENG25 (2026-11-05, owner 23:35 #6): Forage N, the unit gathers N Berries (a full basket of 3 heals an ally 3)
+ACTION_KEYS.push('defuse'); // ZONES1 (2027-01-01): Disarm N, clears N tiles (key 'disarm' is Pickpocket's: it takes a weapon)
 ACTION_KEYS.push('layTile'); // TILES1-CORE (2026-12-13): Lay Tile {kind} N, one action for every tile skill
 // Package BX (2026-10-21): Arrow N as an action (the Arrow skill's shot: the enemy facing it, else the nearest, else the bramble)
 
@@ -6394,6 +6395,15 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     teleport: {flyers:true, w:0, pair:true}});
   Object.keys(TILE_KINDS).forEach(k=>{ TILE_KINDS[k].zone = TILE_KINDS[k].w != null; });
   { const w = {ice:-.1, rubble:-.3, lava:-.35, poison:-.4, gas:-.4, trap:-.3, scorch:-.3, deepWater:-.25, mud:-.4, spores:-.5, highGround:.15, camouflage:.2, stage:.1}; Object.keys(w).forEach(k=>{ TILE_KINDS[k].w = w[k]; }); }
+  // The zone skills, one keyword each over the Lay Tile action: `key: N`, `key + 'Life'` = how long the tile lies ('once', N rounds,
+  // 'fight'; 3 rounds left out). [tile, where]: own = when played, its own slot; foe = when played, the enemy slot facing it; hit = under the unit its melee
+  // hits; death = as it dies, the enemy slot facing it (the moments TILESPLAN1 gave these tiles). Defuse N (shown as Disarm; the old skill of that name
+  // reads as Pickpocket, so its key is taken): when played, clears N tiles (defuseTiles).
+  const ZONE_SKILLS = {zoneHealing:['healing', 'own'], zoneCleansing:['cleansing', 'own'], zoneArmoured:['armoured', 'own'], zoneSharpening:['sharpening', 'own'], zoneFragile:['fragile', 'foe'], zoneWeak:['weak', 'foe'],
+    zoneSpikes:['spikes', 'foe'], zoneSlime:['acidSlime', 'hit'], zoneWeb:['web', 'foe'], zonePowder:['powder', 'foe'], zonePutrid:['putrid', 'death'], zonePoison:['poison', 'foe'], zoneFire:['lava', 'hit'], zoneMud:['mud', 'foe'],
+    zoneSpores:['spores', 'death'], zoneWater:['deepWater', 'foe'], zoneBounty:['bounty', 'foe'], zoneMist:['mist', 'own'], zoneSun:['sun', 'own'], zoneShade:['shade', 'own'], zonePuddle:['puddle', 'own'], zoneTeleport:['teleport', 'own'],
+    zonePower:['power', 'own'], zoneCurse:['curse', 'foe']};
+  const ZONE_WHERE = {own:{on:'onSpawn', who:'self'}, foe:{on:'onSpawn', who:'enemy'}, hit:{on:'onHit', who:'enemy', sub:'subject'}, death:{on:'onDeath', who:'enemy'}};
   const TILE_ALIAS = {hotCoal:'lava', poisonPool:'poison', confusionSpores:'spores'};
   const tileKind = k=> TILE_ALIAS[k] || k;
   const EQ_KINDS = Object.keys(TILE_KINDS); // the kinds a hazard card may lay
@@ -6445,6 +6455,14 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(recordEvents && events) events.push({type:'floorEnd', kind:f.kind, side:sideOf(pid), pid, slot, why: why || undefined, field: f.field || undefined /* TILES1-FIELDS20 */, byUid: by ? by.uid : undefined, byDefId: by ? by.defId : undefined});
     if(f.pair && (floors[f.pair] || {}).pair === k) endFloor(f.pair, why, sideOf, events, by); // both ends go together
     const row = TILE_KINDS[f.kind] || {}; if(row.atk || row.plus || row.sky) trDirty = true; }
+  // Disarm N (ZONES1, design D; key defuse): the tile under the unit first, then the tiles the enemy laid, nearest first (its own row before the enemy's, then
+  // left to right); a good or neutral tile its own side laid stays, and so do a field's tiles elsewhere. Both ends of a Teleport are one tile. A cleared
+  // Trap does not spring. Returns the floor keys, for the action and the CPU.
+  function defuseList(pid, slot, n){ const here = pid + ':s' + slot, out = [];
+    Object.keys(floors).filter(k=> floors[k].by !== pid ? k === here || !floors[k].field : k === here && TILE_KINDS[floors[k].kind].w < 0)
+      .map(k=> [k, k === here ? -1 : Math.abs(Number(k.split(':s')[1]) - slot), k.startsWith(pid + ':') ? 0 : 1, Number(k.split(':s')[1])]).sort((a, b)=> a[1] - b[1] || a[2] - b[2] || a[3] - b[3])
+      .forEach(([k])=>{ if(out.length < n && !out.includes(floors[k].pair)) out.push(k); });
+    return out; }
   // One-time tiles that act for as long as a unit stands on them (High Ground, an Armor zone ...) serve one unit: the first to stand there (f.held). They are
   // spent when it leaves the slot or dies; the others when they first do something to a unit (tileSpent).
   const tileHolds = f=> tileStands(f) || !TILE_KINDS[f.kind].trigs;
@@ -6691,12 +6709,32 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function aiEquipPlay(players, sideOf, aiId, hc, stats, events){ const ai = players[aiId];
     const tgt = allLive(ai).filter(eqCarrier).sort((a, b)=> (effAtk(b) + b.hp) - (effAtk(a) + a.hp))[0]; if(!tgt) return false;
     return equip(players, sideOf, aiId, tgt.uid, hc.uid, stats, events); }
+  // ZONES1 (2027-01-01): what tile f is worth to a unit of card defId standing on it, in slot points: w x N x the rounds it still lies (4 at most, 1 for a
+  // one-time tile). 0 for a unit above it, one it can't hurt, or (Power) one with nothing electrical. The CPU's one number for a tile: where to stand,
+  // what a zone skill is worth, what to disarm.
+  function aiTileWorth(f, defId){ const row = f && TILE_KINDS[f.kind], d = CARD_DEFS[defId] || {}, e = d.effects || {}; if(!row || !row.w || (!f.flyers && (e.flying || e.mountainClimber))) return 0;
+    if((f.kind === 'deepWater' && isTideDef(d)) || ((f.kind === 'poison' || f.kind === 'gas') && resistFactor(defId, 'poison') === 0) || (f.kind === 'lava' && resistFactor(defId, 'heat') === 0) || (f.kind === 'power' && !ZAP_KEYS.some(k=> e[k]))) return 0;
+    return row.w * f.n * (f.once ? 1 : Math.min(4, f.rounds == null ? 4 : f.rounds)); }
+  // the tile on the CPU's own slot sl, for the card it would put there; only a tile a skill laid is read (f.zone). A Disarm unit clears a bad one.
+  function aiStandWorth(aiId, defId, sl){ const f = floorAt(aiId, sl), v = f && f.zone && !(f.hidden && f.by !== aiId) ? aiTileWorth(f, defId) : 0; return v < 0 && effectsOf({defId}).defuse ? 0 : v; }
+  // what the card's own tile skills do from slot sl (null: anywhere): a tile on its own side by what it is worth to this card (as it dies: to nobody yet),
+  // one on the enemy's by the unit facing it (none, or not known: 0.4, one may come); Disarm by the tiles it would clear.
+  function aiLayWorth(players, aiId, defId, sl){ const d = CARD_DEFS[defId], foe = players[otherId(aiId)]; let v = 0;
+    trigsOf(d).forEach(t=>{
+      if(t.do === 'layTile'){ const kind = tileKind(t.kind || t.tile), row = TILE_KINDS[kind], mine = t.who === 'self' || t.who === 'ally'; if(!row) return;
+        const f = {kind, n: eqN(t.amount, EQ_DEF[kind]), flyers: row.flyers, once: t.rounds === 'once', rounds: t.rounds === 'fight' ? null : Number(t.rounds) || EQ_DEF.hazardRounds}, u = !mine && sl != null ? aiFront(foe, sl) : null;
+        v += mine ? aiTileWorth(f, defId) : u ? -aiTileWorth(f, u.defId) : -0.4 * row.w * f.n; }
+      else if(t.do === 'defuse') v += defuseList(aiId, sl || 0, t.amount || 1).filter(k=> !(floors[k].hidden && floors[k].by !== aiId)).reduce((a, k)=> a + Math.abs(aiTileWorth(floors[k], defId)) + 0.2, 0); });
+    return v; }
   // Hazards: Lava / Poison / Gas under the strongest enemy unit they can hurt (not one already standing in the same hazard); Ice on the
   // enemy's own best open slot (where its next card would go); Rubble on the open enemy slot facing the CPU's strongest unit (so nothing
-  // can be played to block it), else the enemy's open slot nearest the centre. {pid, slot, score} or null.
+  // can be played to block it), else the enemy's open slot nearest the centre. A zone (ZONES1): a good one under its own strongest unit, a bad one as Lava. {pid, slot, score} or null.
   function aiHazardPick(players, aiId, defId){
     const hz = hazardOf(CARD_DEFS[defId]), foeId = otherId(aiId), foe = players[foeId], ai = players[aiId]; if(!foe || !ai || !slotMode) return null;
     const ok = hazardTargets(players, aiId, defId), can = (p, s)=> ok.some(t=> t.pid === p && t.slot === s);
+    if(TILE_KINDS[hz.kind].zone){ const w = TILE_KINDS[hz.kind].w, tp = w < 0 ? foeId : aiId, pick = (w < 0 ? aiFoes(allLive(foe)) : allLive(ai)).filter(c=> can(tp, c.slot) && !floorAt(tp, c.slot) && aiTileWorth(hz, c.defId))
+        .sort((a, b)=> (effAtk(b) + b.hp * 0.5) - (effAtk(a) + a.hp * 0.5))[0];
+      return pick ? {pid:tp, slot:pick.slot, score: 1 + Math.abs(aiTileWorth(hz, pick.defId)) + effAtk(pick) * 0.2} : null; }
     if(hz.kind === 'lava' || hz.kind === 'poison' || hz.kind === 'gas'){
       const pick = aiFoes(allLive(foe)).filter(c=> !floorImmune(c, hz) && !(hz.kind !== 'lava' && poisonProof(c)) && can(foeId, c.slot) && !((floorAt(foeId, c.slot) || {}).kind === hz.kind))
         .sort((a, b)=> (effAtk(b) + b.hp * 0.5) - (effAtk(a) + a.hp * 0.5))[0];
@@ -6709,7 +6747,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     return {pid:foeId, slot:open[0], score: 2.5};
   }
   function aiHazardWorth(players, aiId, defId){ const p = aiHazardPick(players, aiId, defId); return p ? p.score : -99; }
-  const EQ_API = {layTile, TILE_KINDS, TILE_ALIAS, tileGrantOf /* TILES1-CORE (2026-12-13) */, getFloors, floorAt, equipSlotsFor, placeEquipment, hazardTargets, placeHazard, hazardOf, slotEntries, floorScan, eqArrowBonus, aiHazardPick, EQ_DEF, loneEquipAt,
+  const EQ_API = {layTile, TILE_KINDS, TILE_ALIAS, tileGrantOf /* TILES1-CORE (2026-12-13) */, getFloors, floorAt, equipSlotsFor, placeEquipment, hazardTargets, placeHazard, hazardOf, slotEntries, floorScan, aiTileWorth, aiLayWorth, defuseList, ZONE_SKILLS /* ZONES1 (2027-01-01) */, eqArrowBonus, aiHazardPick, EQ_DEF, loneEquipAt,
     get EQ2_DEF(){ return EQ2_DEF; }, eqDurMaxOf, eq2Wear, parasiteTargets, parasiteReach, isParasiteDef, eq2ParasitePick, eq2DivePick /* 2026-10-24 (package EQ2) */};
   // ==== end Package EQ ==========================================================================================================
   // ==== Package EQ2 (2026-10-24): equipment durability, Dive, Bolster (temporary Health), Parasite ==============================
@@ -7075,16 +7113,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     hardenDeath:['onDeath', 'harden', 'ally', 'beside'], emboldenPlay:['onSpawn', 'embolden', 'ally', 'beside'], emboldenDeath:['onDeath', 'embolden', 'ally', 'beside']};
   const SK3B_KEYS = Object.keys(SK3B_FORMS);
   const sk1TrigMemo = new WeakMap();
-  // ==== ZONES1 (2027-01-01): the zone skills, one keyword each over the Lay Tile action: `key: N`, `key + 'Life'` = how long the tile lies ('once', N rounds,
-  // 'fight'; 3 rounds left out). [tile, where]: own = when played, its own slot; foe = when played, the enemy slot facing it; hit = under the unit its melee
-  // hits; death = as it dies, the enemy slot facing it (the moments TILESPLAN1 gave these tiles). Defuse N (shown as Disarm; the old skill of that name
-  // reads as Pickpocket, so its key is taken): when played, clears N tiles (defuseTiles). ====
-  const ZONE_SKILLS = {zoneHealing:['healing', 'own'], zoneCleansing:['cleansing', 'own'], zoneArmoured:['armoured', 'own'], zoneSharpening:['sharpening', 'own'], zoneFragile:['fragile', 'foe'], zoneWeak:['weak', 'foe'],
-    zoneSpikes:['spikes', 'foe'], zoneSlime:['acidSlime', 'hit'], zoneWeb:['web', 'foe'], zonePowder:['powder', 'foe'], zonePutrid:['putrid', 'death'], zonePoison:['poison', 'foe'], zoneFire:['lava', 'hit'], zoneMud:['mud', 'foe'],
-    zoneSpores:['spores', 'death'], zoneWater:['deepWater', 'foe'], zoneBounty:['bounty', 'foe'], zoneMist:['mist', 'own'], zoneSun:['sun', 'own'], zoneShade:['shade', 'own'], zonePuddle:['puddle', 'own'], zoneTeleport:['teleport', 'own'],
-    zonePower:['power', 'own'], zoneCurse:['curse', 'foe']};
-  const ZONE_WHERE = {own:{on:'onSpawn', who:'self'}, foe:{on:'onSpawn', who:'enemy'}, hit:{on:'onHit', who:'enemy', sub:'subject'}, death:{on:'onDeath', who:'enemy'}};
-  const zoneMemo = new WeakMap();
+  const zoneMemo = new WeakMap(); // ZONES1 (2027-01-01): ZONE_SKILLS and Disarm as triggers
   function zoneTrigs(e, list){ let ks = null; for(const k in e) if(e[k] && (k === 'defuse' || ZONE_SKILLS[k])) (ks || (ks = [])).push(k); if(!ks) return list;
     const key = ks.map(k=> k + e[k] + '/' + e[k + 'Life']).join('|'), m = zoneMemo.get(e); if(m && m.src === list && m.key === key) return m.out;
     const out = list.concat(ks.map(k=>{ const z = ZONE_SKILLS[k]; return z ? Object.assign({do:'layTile', kind:z[0], amount:e[k], rounds:e[k + 'Life'], keyword:k}, ZONE_WHERE[z[1]]) : {on:'onSpawn', do:'defuse', amount:numN(e[k], 1), keyword:k}; }));
@@ -9673,6 +9702,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           else applyTargetedStatus(players, sideOf, playerId, boardCard, who === 'enemy' ? 'ally' : who, sub, n, stats, events, mySide, 'grantFastForward', c=>{ eng23GrantFF(c, n); });
           break;
         }
+        case 'defuse': if(boardCard && Number.isInteger(boardCard.slot)) defuseList(playerId, boardCard.slot, t.amount || 1).forEach(k=> endFloor(k, 'disarm', sideOf, events, boardCard)); break;
         // Lay Tile {kind} N (TILES1-CORE, 2026-12-13; TILESPLAN1: every tile skill is this action under a keyword): t.kind (a TILE_KINDS kind or
         // alias), amount N; who 'enemy' (default: the enemy slot facing it) or 'self' / 'ally' (its own slot); sub 'subject' = under the unit the
         // trigger is about (On Hit: the unit hit); row 1-3 (the slot, then the one to its right, then the one to its left); empty: only an empty
@@ -9950,8 +9980,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const prayN = prayerNOf({defId});
     if(prayN > 0 && !aiSmartest()){ const safe = legal.filter(sl=>{ const f = across(sl); return !f || !aiCanSwing(f) || (f.atk || 0) < hp; }); if(safe.length) legal = safe; }
     // TILES1-FIELDS20 (2026-12-14): every CPU level keeps a unit out of a field's Deep Water (unless it is Tide or Flying) and a field's Mud
-    // (unless Flying) while a dry slot is legal; a tile a card laid is not read here (as before)
-    { const bad = sl=>{ const f = floorAt(aiId, sl); if(!f || !f.field || (d.effects || {}).flying) return false; return f.kind === 'mud' || (f.kind === 'deepWater' && !isTideDef(d)); };
+    // (unless Flying) while a dry slot is legal; a tile a hazard card or a Trap laid is not read here (as before); a zone skill's is (ZONES1, 2027-01-01)
+    { const bad = sl=>{ const f = floorAt(aiId, sl); if(f && f.zone && !f.field) return aiStandWorth(aiId, defId, sl) < 0; if(!f || !f.field || (d.effects || {}).flying) return false; return f.kind === 'mud' || (f.kind === 'deepWater' && !isTideDef(d)); };
       const dry = legal.filter(sl=> !bad(sl)); if(dry.length && dry.length < legal.length) legal = dry; }
     const open = legal.filter(sl=> !across(sl));
     if(foe.hq && open.length){
@@ -9967,6 +9997,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         const kills = atk > 0 && atk + aiBonusVs(d, f) >= (f.hp || 0), lives = hp > (f.atk || 0); // + Hunter / Executioner / Detonate / Shatter (2026-10-19, GI)
         return (kills || lives) ? {sl, score: (kills ? 2 : 0) + (lives ? 1 : 0) + rnd() * 0.5} : null; }).filter(Boolean);
       if(fights.length) return fights.reduce((a, b)=> b.score > a.score ? b : a).sl; }
+      { const good = legal.filter(sl=> aiStandWorth(aiId, defId, sl) > 0); if(good.length) legal = good; } // ZONES1
       return aiLanePick(foe, legal); } // EN2 (2026-10-23): no longer uniform: the middle and contested lanes weigh more
     if(rnd() < 0.75){
       // 2026-10-18 (engine parity, R3-WP1): the field's rules count, mildly. A swing that will often miss (the dark, Sun-shy, Night-
@@ -10068,7 +10099,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(t.do === 'muster'){ if(t.who === 'enemy') v -= (foe.hand || []).length ? 2 : 0; else { const fits = ai.hand.filter(h=> h.defId !== defId && musterFits(h.defId, t.fit)); if(fits.length && t.on !== 'onDeath') v += 1 + 0.15 * Math.max(...fits.map(h=>{ const x = CARD_DEFS[h.defId]; return (x.attack || 0) * 2 + (x.health || 0) * 0.5; })); } }
       if(FLURRY_ACTS.includes(t.do) && t.times > 1) v += (flurryN(t.times) - 1) * (Number(t.amount) || 1) * 0.4; });
     if(e.arrowCount > 1) v += (flurryN(e.arrowCount) - 1) * numN(e.arrow || e.archer, 1) * 0.4;
-    return v; }
+    return v + aiLayWorth(players, aiId, defId, null); } // ZONES1: the tiles it lays or clears
   // Can this board unit swing at whatever faces it this round? (2026-10-18, the smartest CPU's look across the board.)
   function aiCanSwing(c){ return !!c && (c.atk || 0) > 0 && !(c.wait > 0) && !c.chained && !inRitual(c) /* ENG-RC1 */ && !c.stunned && !(c.frozen > 0) && !dozing(c) && !(c.paralyzed > 0) && !c.cageOf; }
   // How likely that swing is (2026-10-19, package FZ): a Confused unit fumbles its action 1 in 2.
@@ -10109,7 +10140,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       s += aiPowderVs(d, f); // POWDER1 (2026-11-17): its powder on the unit facing it
       if((d.effects||{}).sonar && effectsOf(f).stealth) s += 1 + Math.min(Math.max(0, f.atk || 0), 8) * blockW; // ECHO1 (2026-12-12): it stops the Stealth swing facing it
       return s; };
-    return score;
+    const lay0 = aiLayWorth(players, aiId, defId, null); // in the card's own worth already (aiGiWorth)
+    return sl=> score(sl) + aiStandWorth(aiId, defId, sl) + aiLayWorth(players, aiId, defId, sl) - lay0; // ZONES1: the tile there, and how much more its own tile skill does from there
   }
   // AI3 (2026-10-26, owner #26: "Does the AI consider triggering bloom? ... Play card A, B, C or just pitch and then for each decision -
   // where. Then which is the best decision"): the turn planner's pieces (aiPlanPlay, below).

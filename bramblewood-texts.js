@@ -1378,7 +1378,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.sk2n-quarry": "Quarry",
   "ui.sk2n-smelter": "Refining",
   "ui.sk2n-pickpocket": "Pickpocket",
-  "ui.sk2n-disarm": "Disarm",
+  "ui.sk2n-disarm": "Pickpocket",
   "ui.sk2n-sabotage": "Sabotage",
   "ui.sk2n-arson": "Arson",
   "ui.sk2n-fortification": "Build",
@@ -5995,7 +5995,28 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.j3-say-1": "Going across? For you it is free.",
   "ui.j3-say-2": "Sing the river one. You know which.",
   "ui.j3-say-3": "I know that song.",
-  "ui.injury1-log": "🩹 {unit} takes {n} from its Injury."
+  "ui.injury1-log": "🩹 {unit} takes {n} from its Injury.",
+  "ui.zones1-disarm": "Disarm",
+  "ui.zones1-disarm-desc": "Clears N tiles: the one under it first, then the nearest the enemy laid. Your own good tiles stay.",
+  "ui.zones1-kind-healing": "Healing zone",
+  "ui.zones1-kind-cleansing": "Cleansing zone",
+  "ui.zones1-kind-armoured": "Armor zone",
+  "ui.zones1-kind-sharpening": "Sharpening zone",
+  "ui.zones1-kind-fragile": "Fragile zone",
+  "ui.zones1-kind-weak": "Weak zone",
+  "ui.zones1-kind-spikes": "Spikes",
+  "ui.zones1-kind-slime": "Acid Slime",
+  "ui.zones1-kind-web": "Web zone",
+  "ui.zones1-kind-powder": "Powder zone",
+  "ui.zones1-kind-putrid": "Putrid Remains",
+  "ui.zones1-kind-bounty": "Bounty zone",
+  "ui.zones1-kind-mist": "Mist zone",
+  "ui.zones1-kind-sun": "Sunny spot",
+  "ui.zones1-kind-shade": "Shady spot",
+  "ui.zones1-kind-puddle": "Puddle",
+  "ui.zones1-kind-teleport": "Teleport zone",
+  "ui.zones1-kind-power": "Power zone",
+  "ui.zones1-kind-curse": "Curse zone"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 // 2026-12-31 (package OPT15): the built page starts with the texts a start names; the others come with the late files ("words", tools/build/pieces.py words). Asked for one before that, it is read there and then.
