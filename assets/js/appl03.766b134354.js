@@ -7965,10 +7965,10 @@ function vfx7Feeble(el){
   return 1;
 }
 function cd1StopMs(dmg, kill){ const d = dmg || 0; return (d >= 8 ? Math.min(150, 110 + (d - 8)*8) : d >= 4 ? 80 : 50) + (kill ? 15 : 0); }
-function cd1Flash(el, kill, type){
+function cd1Flash(el, kill, type, dmg){
   const t = (el.querySelector && el.querySelector('.card-tile')) || el; if(!t || !t.animate) return 0;
-  const f = document.createElement('span'); f.className = 'cd1-flash'; f.setAttribute('aria-hidden', 'true'); if(VR_FLASH[type]) f.style.backgroundColor = VR_FLASH[type]; t.appendChild(f);
-  const o = kill ? .95 : .8, a = f.animate([{opacity:o}, {opacity:o, offset:.55}, {opacity:0}], {duration: 60});
+  const f = document.createElement('span'); f.className = 'cd1-flash'; f.setAttribute('aria-hidden', 'true'); if(VR_FLASH[type]) f.style.backgroundColor = VR_FLASH[type]; (t.querySelector(':scope > .ico') || t).appendChild(f);
+  const o = kill ? .95 : dmg >= 8 ? .8 : dmg >= 4 ? .65 : .5, a = f.animate([{opacity:o}, {opacity:o, offset:.55}, {opacity:0}], {duration: 60});
   a.onfinish = a.oncancel = ()=> f.remove(); setTimeout(()=> f.remove(), 1000);
   return 1;
 }

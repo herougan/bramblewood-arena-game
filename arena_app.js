@@ -62360,16 +62360,16 @@ function cd1Slam(ev, el, kill){
 // VFXRUN1: a blow meets a unit. In one call, so in one frame: the stop, the flash on the art, the contact's star (its own shape for each kind of damage) and, by the caller, sound and number. 1 when the star is drawn
 function vrBlow(ev, el, kill){
   if(!el || ev.type !== 'hit') return 0; const blocked = !!ev.armorBlocked || !(ev.dmg > 0), stop = cd1StopMs(blocked ? 1 : ev.dmg, kill), calm = cd1Calm(), up = !!(el.closest && el.closest('#rowEnemy, [data-row="enemy"]'));
-  if(!calm) hitStop(stop); if(!blocked && vfx7Draws()) cd1Flash(el, kill, ev.dmgType);
+  if(!calm) hitStop(stop); if(!blocked && vfx7Draws()) cd1Flash(el, kill, ev.dmgType, ev.dmg);
   if(!blocked && !calm && ev.dmg >= 8 && fxAtLeast('high')) try{ pushNeighborCards(el, {distance: 5, durationMs: 200}); }catch(e){} // the neighbours feel a heavy one
   return vrLook('contact', el, {dmg: ev.dmg, type: ev.dmgType, crit: ev.crit && !ev.ambush, kill, blocked, up, stop: calm ? 0 : stop});
 }
 // the impact frame: the target's art (never its numbers) takes the blow's colour for two frames (one WAAPI opacity, no filter)
 const VR_FLASH = {heat:'#ffd98a', cold:'#dff4ff', water:'#d3ecff', shock:'#fff9b8', poison:'#dcffae', acid:'#f2ffb0', decay:'#e0c9a6', magic:'#efd6ff'};
-function cd1Flash(el, kill, type){
+function cd1Flash(el, kill, type, dmg){ // the picture stays readable under a light blow, a kill whites it out
   const t = (el.querySelector && el.querySelector('.card-tile')) || el; if(!t || !t.animate) return 0;
-  const f = document.createElement('span'); f.className = 'cd1-flash'; f.setAttribute('aria-hidden', 'true'); if(VR_FLASH[type]) f.style.backgroundColor = VR_FLASH[type]; t.appendChild(f);
-  const o = kill ? .95 : .8, a = f.animate([{opacity:o}, {opacity:o, offset:.55}, {opacity:0}], {duration: 60});
+  const f = document.createElement('span'); f.className = 'cd1-flash'; f.setAttribute('aria-hidden', 'true'); if(VR_FLASH[type]) f.style.backgroundColor = VR_FLASH[type]; (t.querySelector(':scope > .ico') || t).appendChild(f);
+  const o = kill ? .95 : dmg >= 8 ? .8 : dmg >= 4 ? .65 : .5, a = f.animate([{opacity:o}, {opacity:o, offset:.55}, {opacity:0}], {duration: 60});
   a.onfinish = a.oncancel = ()=> f.remove(); setTimeout(()=> f.remove(), 1000);
   return 1;
 }

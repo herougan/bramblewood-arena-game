@@ -2640,7 +2640,7 @@ function en3PatchGuardPull(){ try{ if(!(window.FX && FX.A && FX.A.guardPull) || 
     return new Promise(r=> setTimeout(r, 900)); }; }catch(e){} }
 function vrBlow(ev, el, kill){
   if(!el || ev.type !== 'hit') return 0; const blocked = !!ev.armorBlocked || !(ev.dmg > 0), stop = cd1StopMs(blocked ? 1 : ev.dmg, kill), calm = cd1Calm(), up = !!(el.closest && el.closest('#rowEnemy, [data-row="enemy"]'));
-  if(!calm) hitStop(stop); if(!blocked && vfx7Draws()) cd1Flash(el, kill, ev.dmgType);
+  if(!calm) hitStop(stop); if(!blocked && vfx7Draws()) cd1Flash(el, kill, ev.dmgType, ev.dmg);
   if(!blocked && !calm && ev.dmg >= 8 && fxAtLeast('high')) try{ pushNeighborCards(el, {distance: 5, durationMs: 200}); }catch(e){}
   return vrLook('contact', el, {dmg: ev.dmg, type: ev.dmgType, crit: ev.crit && !ev.ambush, kill, blocked, up, stop: calm ? 0 : stop});
 }
