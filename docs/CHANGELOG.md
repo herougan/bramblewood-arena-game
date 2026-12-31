@@ -5,7 +5,7 @@
 - **On a phone** a finished weekly notice comes before the day's open ones; the Board's times and swaps are now translated.
 - **The More sheet is gone from the village.** The old List keeps it.
 - **Refers to:** (a) Hearthstone Mercenaries' village (one place, one job) · (b) Fitts's law, recognition over recall, visibility of system status (Nielsen). Read first: `docs/knowledge/village-hub.md`.
-- **Code:** `noticeDoors`, `noticeDoorsHTML`, `openQuestsModal`, `villageLit` in `arena_app.js`; `villageNotice` is gone. Decision VILLAGE2-5. Test: `tests/village2-2026-12-31.js`. Pictures: `docs/design/village2/board.webp`.
+- **Code:** `noticeDoors`, `noticeDoorsHTML`, `openQuestsModal`, `villageLit` in `arena_app.js`; `villageNotice` is gone. Decision VILLAGE2-5. Test: `tests/village2-2026-12-31.js`. Pictures: `docs/design/village2/board.webp`, `dark.webp`.
 ## 2026-12-31 Package VILLAGE2, step 2: the village answers (owner 12-30 17:42)
 - **Players:** a place you won is yours to open. Tap "Open the Market": the ropes fall, the stall goes up in three knocks, its sign swings, the path reaches the door, and its keeper says a first line where the Fight bar was, with one answer that goes in. A keeper you just met on the road does not say hello twice: the house goes up at home, then you go in.
 - **A new age** plays when you come home, once each, four in the whole game: dusk falls, the paths are laid anew, lamps and flowers rise from the far end of the road, every house hops, and a banner names it ("The Estate. The land is yours."), with falling leaves. A place that grew springs up in its new shape.
