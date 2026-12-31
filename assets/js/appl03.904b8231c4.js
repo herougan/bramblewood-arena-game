@@ -8600,13 +8600,6 @@ function pl2BrambleHitFx(el, tier){
   }
   pl2BrambleChips(tile, {n: 2 + 2 * Math.min(4, tier || 1), dir: 'out'});
 }
-function denyShake(el){
-  if(!el) return;
-  el.classList.remove('deny-shake'); void el.offsetWidth;
-  el.classList.add('deny-shake');
-  setTimeout(()=> el.classList.remove('deny-shake'), 420);
-  SoundKit.deny();
-}
 function bloomCopyVfx(srcUid, copyUid){
   if(!fxAtLeast('low') || ui27Away()) return;
   setTimeout(()=>{ const el = boardCardEl(copyUid), src = boardCardEl(srcUid); if(!el) return;

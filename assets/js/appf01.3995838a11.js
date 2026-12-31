@@ -2404,6 +2404,13 @@ function allyPlayFx(uid, opts){
   };
   requestAnimationFrame(go);
 }
+function denyShake(el){
+  if(!el) return;
+  el.classList.remove('deny-shake'); void el.offsetWidth;
+  el.classList.add('deny-shake');
+  setTimeout(()=> el.classList.remove('deny-shake'), 420);
+  SoundKit.deny();
+}
 function sporePuffVfx(el, o){
   o = o || {}; if(!el || !el.isConnected || !fxAtLeast('low') || !el.animate) return;
   const r = ui23Rect(el.getBoundingClientRect()); if(!r) return;
