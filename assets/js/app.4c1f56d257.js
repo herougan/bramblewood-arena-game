@@ -4100,11 +4100,11 @@ const SKIRMISH_FIRST_PACK_CARDS = {
   'mcm:26-2': 'elephant',
   'mcm:26-3': 'alley-cat',
   'msn:30-1': 'night-monkey-lookout',
+  'msn:30-2': 'okapi',
   'msn:30-3': 'voltwing-bat',
   'mi:17-A-1': 'arctic-cod',
 };;
 const SKIRMISH_FIRST_PACKS = {
-  'msn:30-5': {kind:'free', id:'gloomroot'},
   'mi:17-A-5': {kind:'free', id:'gold'},
   'mi:17-A-6': {kind:'free', id:'gold'},
   'mwg:34-2': {kind:'free', id:'gold'},
@@ -6180,7 +6180,7 @@ const CONQUEST_MAPS = [
       { key:"69-4", kind:"skirmish", name:"Harbinger Ridge", icon:"🦅", leaders:["ent"], showcase:"ent", deck:{"ent":3,"night-watchman":3,"tasmanian-devil":3,"ammonite-fossil":4,"skull-vulture":1,"sabretooth-fossil":1}          , requires:["69-3"]   },
       { key:"69-5", kind:"elite", name:"Carrion Court", icon:"🪶", leaders:["ossuary-lammergeier"], showcase:"ossuary-lammergeier", deck:{"ossuary-lammergeier":1,"ravenous-wolverine":3,"tasmanian-devil":3,"badger-trench-digger":4,"ammonite-fossil":4,"raptor-fossil":2,"sabretooth-fossil":1}          , requires:["69-4"]   },
       { key:"69-6", kind:"elite", name:"The Sleeper's Hall", icon:"🕳️", leaders:["ember-jackal"], showcase:"sabretooth-fossil"  , deck:{"pangolin-roller":1,"ember-jackal":3,"sabretooth-fossil":4,"badger-trench-digger":5,"night-watchman":3,"trilobite-fossil":1,"raptor-fossil":2}        , requires:["69-5"]   },
-      { key:"69-7", kind:"miniboss", name:"The Bone Keeper", icon:"👑", leaders:["ossuary-lammergeier"], showcase:"ossuary-lammergeier", deck:{"ossuary-lammergeier":1,"badger-trench-digger":4,"ent":2,"flagellant-vulture":3,"night-watchman":3,"tasmanian-devil":3,"raptor-fossil":4}      , requires:["69-6"]   },
+      { key:"69-7", kind:"miniboss", name:"The Bone Keeper", icon:"👑", leaders:["ossuary-lammergeier"], showcase:"night-watchman"  , deck:{"ossuary-lammergeier":1,"badger-trench-digger":4,"ent":2,"flagellant-vulture":3,"night-watchman":3,"tasmanian-devil":3,"raptor-fossil":4}      , requires:["69-6"]   },
     ]},
   { id:"mrf", unlockAfter:"mbc", mapField:{arrowSlits:true}, name:"The Watchtowers"  , icon:"🏰", blurb:"A line of stone towers on the frontier — every wall braced, every blade sharpened, every attack answered.", sequential:true,
     nodes: [
@@ -6411,7 +6411,7 @@ const CONQUEST_MAPS = [
       { key:"30-2", kind:"skirmish", name:"The Flooded Trail", icon:"🌊", leaders:["okapi"], showcase:"electric-catfish", deck:{"electric-catfish":3,"voltaic-eel":3,"okapi":4,"kakapo":3,"night-monkey-lookout":3}, requires:["30-1"]   },
       { key:"30-3", kind:"skirmish", name:"Lightning Snag", icon:"⚡", leaders:["pale-oryx"], showcase:"pale-oryx", deck:{"voltwing-bat":4,"spectral-tarsier":5,"kakapo":3,"okapi":4}, requires:["30-2"]     },
       { key:"30-4", kind:"elite", name:"Sheet Rain", icon:"🌧️", leaders:["fossa-ambusher"], showcase:"fossa-ambusher", deck:{"fossa-ambusher":3,"margay":3,"voltwing-bat":4,"night-monkey-lookout":4,"voltaic-eel":3}, requires:["30-3"]   },
-      { key:"30-5", kind:"skirmish", name:"Glow in the Dark", icon:"🍄", leaders:["kakapo"], showcase:"kakapo", deck:{"kakapo":3,"spectral-tarsier":4,"inkcoat-jaguar":2,"pale-oryx":4,"okapi":3}  , requires:["30-4"]   },
+      { key:"30-5", kind:"skirmish", name:"Glow in the Dark", icon:"🍄", leaders:["kakapo"], showcase:"kakapo", deck:{"kakapo":3,"spectral-tarsier":4,"inkcoat-jaguar":2,"pale-oryx":2,"okapi":3,"rafflesia":2}    , requires:["30-4"]   },
       { key:"30-6", kind:"elite", name:"The Eye of the Storm", icon:"🌀", leaders:["gloomcanopy-harpy"], showcase:"gloomcanopy-harpy", deck:{"gloomcanopy-harpy":1,"fossa-ambusher":3,"electric-catfish":3,"voltwing-bat":4,"margay":3,"okapi":3}, requires:["30-5"]   },
       { key:"30-7", kind:"miniboss", name:"The Storm Caller", icon:"👑", leaders:["inkcoat-jaguar"], showcase:"inkcoat-jaguar", deck:{"inkcoat-jaguar":2,"gloomcanopy-harpy":1,"voltaic-eel":3,"pale-oryx":4,"fossa-ambusher":3,"voltwing-bat":4}  , requires:["30-6"]   },
     ]},

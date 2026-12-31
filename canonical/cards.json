@@ -29852,7 +29852,7 @@
     "cost": 1,
     "wait": 0,
     "attack": 2,
-    "health": 6,
+    "health": 11,
     "flavor": "The biggest flower in the forest, and it smells like a week-old carcass. Whatever stands across from it slowly loses the will to fight.",
     "locked": true,
     "archetypes": [
@@ -29882,12 +29882,12 @@
     "resist": [],
     "tags": [],
     "source": {
-      "kind": "pack",
-      "tier": 1
+      "kind": "map",
+      "id": "msn",
+      "node": "30-5"
     },
-    "unattainable": true,
     "art": "art/cards/rafflesia.png",
-    "creatorNote": "2026-10-19 (card pass, package CB): 0/13 -> 1/15 (below its rare band (52-75%); the nearest budget-legal step, toward the band; 19% -> 49.8% at 400 games, band 52-75%); source: the basic pack pool (Hedgerow Pouch, Tidemire Chest, Highcrest Case) (a 2026-10-14 design card with no fight of its own). 2026-10-19 halve (BF5): was 1/15. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/2 (flag: its skills leave no room; at the floor of its shape, skills kept). 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 1/1 -> 2/2. 2026-10-26 (package ENG10): type Rainforest/Flora -> Rainforest/Flower (owner ENG9-5: \"Can existing Funghi have a type of mushroom? Then flora is the phyla, and trees, fruits, flowers etc are the type.\"). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/2 -> 1/4 (Level 10 2/8 -> 2/8); use L1 78% L3 73% L10 87%. 2026-12-18 (CARDFIXB re-fit, TESTDEBT4-B1): under L1 55% L3 52% L10 62% -> L1 75% L3 70% L10 77%; 1/4 -> 2/6 (skills and their levels kept).",
+    "creatorNote": "2026-10-19 (card pass, package CB): 0/13 -> 1/15 (below its rare band (52-75%); the nearest budget-legal step, toward the band; 19% -> 49.8% at 400 games, band 52-75%); source: the basic pack pool (Hedgerow Pouch, Tidemire Chest, Highcrest Case) (a 2026-10-14 design card with no fight of its own). 2026-10-19 halve (BF5): was 1/15. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/2 (flag: its skills leave no room; at the floor of its shape, skills kept). 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 1/1 -> 2/2. 2026-10-26 (package ENG10): type Rainforest/Flora -> Rainforest/Flower (owner ENG9-5: \"Can existing Funghi have a type of mushroom? Then flora is the phyla, and trees, fruits, flowers etc are the type.\"). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/2 -> 1/4 (Level 10 2/8 -> 2/8); use L1 78% L3 73% L10 87%. 2026-12-18 (CARDFIXB re-fit, TESTDEBT4-B1): under L1 55% L3 52% L10 62% -> L1 75% L3 70% L10 77%; 1/4 -> 2/6 (skills and their levels kept). 2026-12-31 (BALROAD18b): back in play as 30-5 Glow in the Dark's own reward, on Storm Night's list (Map 53 had no skirmish-only card; rw3); was out of play. 2/6 -> 2/11 (Map 53's budget).",
     "levelBonus": {
       "4": {
         "attack": 1,
@@ -51369,7 +51369,7 @@
     "flavor": "Zebra legs, giraffe kin, and ears that hear a leopard coming.",
     "numericId": 9248,
     "uuid": "ee8fb489-41f7-57f5-8a57-036c902b530d",
-    "creatorNote": "2026-11-26 (package NEWCARDS1, docs/design/newcards1-2026-11-26.md): new ART16 species. Keen Sense: huge ears in dense forest; Confuse: its zebra-striped legs break up its outline in the shade. Level 1 fit by the budget at Map 0 (rarity uncommon); proposed home Map 12. 2026-11-28 (CARDFIX1, owner 11-27 09:47 settled decisions): NEWCARDS1-2 a: rated strong at 400 games (winRate over its band); trimmed toward fair, Level 1 fill 87-97% -> about 77%, shape and skills unchanged; was 3/14 {\"keenSense\":true,\"confuse\":{\"chance\":50,\"duration\":2}}. 2026-12-01 (MAPORDER1-D): PACKS2: a Pack 5 pack-only extra (was {}). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): under L1 58% L3 54% L10 67% -> L1 67% L3 62% L10 74%; 2/11 -> 2/14 (skills and their levels kept). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/14 -> 3/11 (Level 10 3/21 -> 5/15); use L1 67% L3 62% L10 74%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 3/11 -> 4/16 (Level 10 5/15 -> 6/20); use L1 67% L3 62% L10 74% -> L1 91% L3 94% L10 92%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the msn list (a pack card of that map). 2026-12-24 (MAPRM2): Confuse is on no map row; Momentum (Map 53 row) instead; 4/16 -> 4/16. 2026-12-31 (BALROAD18): source {\"kind\":\"pack\",\"tier\":7,\"map\":\"msn\"} -> 30-2's own reward (Map 53 had no skirmish-only card; rw3).",
+    "creatorNote": "2026-11-26 (package NEWCARDS1, docs/design/newcards1-2026-11-26.md): new ART16 species. Keen Sense: huge ears in dense forest; Confuse: its zebra-striped legs break up its outline in the shade. Level 1 fit by the budget at Map 0 (rarity uncommon); proposed home Map 12. 2026-11-28 (CARDFIX1, owner 11-27 09:47 settled decisions): NEWCARDS1-2 a: rated strong at 400 games (winRate over its band); trimmed toward fair, Level 1 fill 87-97% -> about 77%, shape and skills unchanged; was 3/14 {\"keenSense\":true,\"confuse\":{\"chance\":50,\"duration\":2}}. 2026-12-01 (MAPORDER1-D): PACKS2: a Pack 5 pack-only extra (was {}). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): under L1 58% L3 54% L10 67% -> L1 67% L3 62% L10 74%; 2/11 -> 2/14 (skills and their levels kept). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/14 -> 3/11 (Level 10 3/21 -> 5/15); use L1 67% L3 62% L10 74%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 3/11 -> 4/16 (Level 10 5/15 -> 6/20); use L1 67% L3 62% L10 74% -> L1 91% L3 94% L10 92%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the msn list (a pack card of that map). 2026-12-24 (MAPRM2): Confuse is on no map row; Momentum (Map 53 row) instead; 4/16 -> 4/16.",
     "art": "art/cards/okapi.png",
     "levelBonus": {
       "3": {
@@ -51384,9 +51384,9 @@
       }
     },
     "source": {
-      "kind": "map",
-      "id": "msn",
-      "node": "30-2"
+      "kind": "pack",
+      "tier": 7,
+      "map": "msn"
     }
   },
   {
