@@ -1052,8 +1052,9 @@ function supabaseTransport(sb, room, opts){
   const clean = (opts && typeof opts.clean === 'function') ? opts.clean : (x=> x);
   const fns = [], ch = sb.channel('coop-room-' + room, {config: Object.assign({broadcast: {self: false}}, opts && opts.private ? {private: true} : {})});
   ch.on('broadcast', {event: 'coop'}, ({payload})=>{ const msg = clean(payload); fns.forEach(fn=>{ try{ fn(msg); }catch(err){ console.error('coop', err); } }); });
-  ch.subscribe();
-  return {kind: 'live', send(msg){ try{ const r = ch.send({type: 'broadcast', event: 'coop', payload: msg}); if(r && r.catch) r.catch(()=>{}); }catch(e){} }, onMessage(fn){ fns.push(fn); }, close(){ try{ sb.removeChannel(ch); }catch(e){} }};
+  let shut = false; const down = [];
+  ch.subscribe(st=>{ if(!shut && (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT' || st === 'CLOSED')) down.forEach(fn=> fn(st)); });
+  return {kind: 'live', onStatus(fn){ down.push(fn); }, send(msg){ try{ const r = ch.send({type: 'broadcast', event: 'coop', payload: msg}); if(r && r.catch) r.catch(()=>{}); }catch(e){} }, onMessage(fn){ fns.push(fn); }, close(){ shut = true; try{ sb.removeChannel(ch); }catch(e){} }};
 }
 const PING_MS = 2000, DROP_MS = 8000, BATCH_MS = 120;
 function tableFor(start, idx, deps, rest){

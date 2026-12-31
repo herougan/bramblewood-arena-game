@@ -4200,6 +4200,20 @@
    "updated": "2027-01-01T01:06:19",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "COLLECT1A",
+   "kind": "package",
+   "branch": "c1a-m",
+   "worktree": "/home/claude/wt-c1a-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T01:19:01",
+   "updated": "2027-01-01T01:19:01",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

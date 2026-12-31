@@ -10967,7 +10967,7 @@ function cardTileHTML(d, opts){
       ${live.bottomHTML||''}
     </div>`;
   }
-  return `<div class="card-tile ${cardFrameClasses(d, opts) /* 2026-10-16: the frame of its kind (fr-*) and archetype (ar-*), see CARD_ARCH_FRAMES */} ${d.field?'is-field':''} ${isDevilryDef(d)?'is-devilry':''} ${(d.effects||{}).supreme?'is-supreme':''} ${rarityTierClass(d.rarity)} ${locked?'locked':''} ${d.token && !inMatch?'is-token':''} ${d.art?(d.artExtended?'art-extended':'art-framed'):'no-art'} ${foilClass(d)} ${isCastle?'is-castle':''}${crackCls} ${magnetic?'card-tile-magnetic':''} ${biomeClass(d)} ${d.prestigeClass||''} ${opts.extraClass||''}" data-defid="${d.id}"${cardSizeAttr(opts)} ${opts.extraAttrs||''} style="--rarity-a:${rA}; --rarity-b:${rB}${/\bis-shiny\b/.test(opts.extraClass||'') ? `; --shiny-hue:${shinyHue(d.id)}deg` : ''}">
+  return `<div class="card-tile ${cardFrameClasses(d, opts) /* 2026-10-16: the frame of its kind (fr-*) and archetype (ar-*), see CARD_ARCH_FRAMES */} ${d.field?'is-field':''} ${isDevilryDef(d)?'is-devilry':''} ${(d.effects||{}).supreme?'is-supreme':''} ${rarityTierClass(d.rarity)} ${locked?'locked':''} ${d.token && !inMatch?'is-token':''} ${d.art?(d.artExtended?'art-extended':'art-framed'):'no-art'} ${foilClass(d)} ${isCastle?'is-castle':''}${crackCls} ${magnetic?'card-tile-magnetic':''} ${biomeClass(d)} ${d.prestigeClass||''} ${opts.extraClass||''}${chromaCls(d.id)}" data-defid="${d.id}"${cardSizeAttr(opts)} ${opts.extraAttrs||''} style="--rarity-a:${rA}; --rarity-b:${rB}${/\bis-shiny\b/.test(opts.extraClass||'') ? `; --shiny-hue:${shinyHue(d.id)}deg` : ''}">
     ${hand && hand.whyNot?`<div class="whynot-tag">${escapeHtml(hand.whyNot)}</div>`:''}${hand && hasSacrificeTrigger(d) ? SAC_TEETH_HTML : ''}
     ${locked?'<div class="lockbadge">🔒</div>':''}
     ${'' /* 2026-10-15 (user: "Spawn shouldn't need that top right hand corner pill."): no "🔁 Spawn" corner pill on tokens */}
@@ -12887,6 +12887,7 @@ function openCardDetail(defId, opts){
       ${fromCodex ? neCodexCopiesHTML(defId) : '' /* 2026-10-24 (package NE, owner 17:01 #12) */}
       ${d.flavor?`<div class="flavor">${d.flavor}</div>`:''}
       ${noteHTML}
+      ${isUnit ? '' : chromaBtnHTML(defId)}
       ${c2 ? `<button type="button" class="c2-generic" id="c2GenericBtn">${escapeHtml(TX('ui.card2-generic'))} ›</button>` : ''}
       ${statsHTML ? `<details class="cd-stats-more"><summary>${escapeHtml(TX('ui.deck2-stats'))}</summary>${statsHTML}</details>` : ''}
       ${isUnit ? '' : adminModeEnabled ? codexPlacementHTML(d) + artReviewDetailHTML(d0 || d) /* 2026-10-21 (package ED, #14): Art rejected */ : `<div class="cd-where"><span class="cd-where-k">Where to get it</span> ${escapeHtml(cardWhereToGetText(d))}</div>`}
@@ -12913,6 +12914,7 @@ function openCardDetail(defId, opts){
   cardDetailCtl = mountDetailView(overlay.querySelector('.cd-dc'), d, cdSt); // 2026-10-30 (package CS-C)
   try{ window.BramblewoodShaders && BramblewoodShaders.foil(shadersEnabled() && fxAtLeast('med') ? overlay.querySelector('.cd-dc .dc-front .ico') : null, {tier: cardRarityTier(d), shiny: !!cdSt.finish || (c2 || isUnit ? cdSt.shiny : typeof myCardCopies !== 'undefined' && (myCardCopies[defId] || []).some(c=> c && c.shiny))}); }catch(e){} // 2026-12-07 (package VFXE): the holographic foil shader (Effects Medium and up, shaders on)
   overlay.querySelectorAll('[data-cdlv]').forEach(b=> b.addEventListener('click', ()=>{ const L = Number(b.dataset.cdlv); openCardDetail(defId, Object.assign({}, opts, {level: L})); const n = overlay.querySelector(`[data-cdlv="${L}"]`); if(n) n.focus({preventScroll:true}); })); // 2026-12-23 (CARD2)
+  { const g = overlay.querySelector('#collLookBtn'); if(g) g.addEventListener('click', ()=>{ if(chromaTap(defId, g)) openCardDetail(defId, opts); }); } // 2026-12-31 (COLLECT1A)
   { const g = overlay.querySelector('#c2GenericBtn'); if(g) g.addEventListener('click', ()=> openCardDetail(defId, Object.assign({}, opts, {copy: null, codex: true}))); }
   if(adminModeEnabled && !isUnit) wireCodexPlacement(defId);
   if(adminModeEnabled && !isUnit) wireArtReviewDetail(defId, ()=>{ if(cardDetailOpenId === defId && !overlay.hidden) openCardDetail(defId, opts); }); // 2026-10-21 (package ED)
@@ -21268,6 +21270,8 @@ PROGRESS_MERGE_KEYS['bramblewood_dialogue_flags_v1'] = (a, b)=>{ const rd = x=>{
   const A = rd(a), B = rd(b), out = Object.assign({}, B, A); Object.keys(B).forEach(k=>{ if(B[k] === true && /^(seen|s1l|boss|tw):/.test(k)) out[k] = true; }); return JSON.stringify(out); }; // true wins only for the once-only story flags; the rest (raidgate_note, lesson:*) keep this device's value
 // 2026-10-18 (package C): the Codex's seen cards follow the account, merged as a union like the discoveries.
 PROGRESS_KEYS.push(SEEN_KEY); PROGRESS_MERGE_KEYS[SEEN_KEY] = PROGRESS_MERGE_KEYS['bramblewood_arena_discovered'];
+// 2026-12-31 (COLLECT1A): the looks travel with the save; two devices keep both sets and the higher counts (the key's name: COLL_KEY is declared further down)
+PROGRESS_KEYS.push('bramblewood_coll_v1'); PROGRESS_MERGE_KEYS['bramblewood_coll_v1'] = (a, b)=>{ const x = JSON.parse(a || '{}') || {}, y = JSON.parse(b || '{}') || {}; return JSON.stringify({on: [...new Set([...(x.on || []), ...(y.on || [])])], off: x.off || [], used: Math.max(x.used | 0, y.used | 0), top: Math.max(x.top | 0, y.top | 0)}); };
 // 2026-11-26 (FIXPACK1): the Codex's (and every page's) filters, sort and view toggles follow the account too; the newer blob wins
 PROGRESS_KEYS.push(UI_FILTERS_KEY, 'bramblewood_codex_separate', 'bramblewood_codex_flat_v1', CODEX_LEVEL_KEY);
 // 2026-12-16 (owner 19:01: "My max energy is 20 instead of 35"): the Nest / Forge / Tavern Energy steps follow the account (they stayed on the device); two devices keep the higher count
@@ -31987,8 +31991,10 @@ function gdFindListen(){
   const F = GD.find; if(!F) return; if(F.net) try{ F.net.close(); }catch(e){}
   F.net = gdFindTransport(F.typeId); F.why = '';
   if(!F.net){ F.ask = true; F.why = navigator.onLine === false ? 'offline' : (!sbClient || BW.packed) ? 'noserver' : 'signedout'; return; }
-  F.net.onMessage(gdFindMsg); gdFindBeat();
+  F.net.onMessage(gdFindMsg); gdFindWatch(F.net); gdFindBeat();
 }
+// a channel of this search that fails while the browser stays online is a lost connection too
+function gdFindWatch(T){ const F = GD.find; if(T && T.onStatus) T.onStatus(()=>{ if(GD.find === F) gdFindLost(); }); return T; }
 function gdFindBeat(){ const F = GD.find; if(!F || !F.net || F.met) return; F.beat = Date.now(); F.net.send({t: 'look', from: F.me, since: F.t0, typeId: F.typeId, hash: GD.defsHash}); }
 function gdFindMsg(m){
   const F = GD.find; if(!F || !F.net || F.met || !m || !m.from || m.from === F.me || m.typeId !== F.typeId || m.hash !== GD.defsHash) return;
@@ -31998,7 +32004,7 @@ function gdFindMsg(m){
 }
 function gdFindMeet(code, host){
   const F = GD.find; F.met = {host, at: Date.now(), both: false, ready: false, goAt: 0};
-  gdBegin('live', code, host, {transport: gdRoomTransport(code), peerId: F.me, maxHumans: gdPlayers(F.typeId), auto: true});
+  gdBegin('live', code, host, {transport: gdFindWatch(gdRoomTransport(code)), peerId: F.me, maxHumans: gdPlayers(F.typeId), auto: true});
   gdRender();
 }
 // the partner left, or never arrived: back to looking
@@ -49021,7 +49027,7 @@ function boardCardHTML(c, defs, opts){
   // 2026-10-26 (package VIS3, V2; owner #15: "The copy created by fungal colossus should have a token background."): a Bloom copy and an
   // Undead unit back as a token (ENG9) wear the token look (is-token) like a printed token card.
   return withOwnerEdgeInTile(`<div class="board-card ${fog ? fogWrapClasses(fog) : ''} ${cageCls} ${raging && !fog ?'raging':''} ${flies?'is-flying':''} ${floats?'is-floating':''} ${lightHTML?'has-light ':''}${guards?'has-guard ' + fx9GuardCls(c) /* FX9 #5: plates only while it can guard */:''} ${angelic?'has-wings':winged?'has-revive':''}${statusClassesShown} ${(d.token || c.token || c.bloomCopy || c.undeadToken)?'is-token':''} ${opts.extraClass||''} ${(matchState && matchState.testKit && testKit && c.uid===testKit.subjectUid)?'tk-subject':''}${c.evoStack && c.evoStack.length ? ' has-evo-stack' : ''}" data-defid="${c.defId}" data-uid="${c.uid}" data-flip-id="${c.uid}"${opts.danceStyle||''}>
-    ${fog ? '' : evoStackHTML(c, defs)}${fog ? '' : trCrownHTML(c, d)}${leaderMarkHTML(c, d, opts.pid)}${(!fog && c.transformed && trTfName(d) === 'gilded') ? TR_SHEEN : ''}${c.fuse > 0 && !fog ? `<div class="fuse-badge${c.fuse === 1 ? ' is-last' : ''}" title="Dynamite: it blows up in ${c.fuse} round${c.fuse===1?'':'s'}" aria-label="Dynamite fuse ${c.fuse}">🧨${c.fuse}</div>` : ''}<span class="fx-under" aria-hidden="true"></span>${lightHTML}${guardHTML}${wingHTML}${flies?'<span class="fly-shadow" aria-hidden="true"></span><div class="fly-body">':floats?'<span class="fly-shadow is-float" aria-hidden="true"></span><div class="fly-body float-body">':''}${cardTileHTML(fightTreatedDef(d.id ? d : Object.assign({id:c.defId}, d), opts.pid), {inPlay:true, size:'compact' /* 2026-10-30 (CS-D): only the inner tile; the .board-card wrapper (Flip, uids) is unchanged */, fog: fog ? fogTileOpts(fog) : null, extraClass: (shinyU ? 'is-shiny ' : '') + fightTreatmentClass(opts.pid) + (fog || caged || !lookModeOk(matchState) ? '' : p3TileCls(c.defId, 'board', opts.pid)) /* 2026-12-02 (package PERSONAL3): a skin's / finish's rim */, live:{
+    ${fog ? '' : evoStackHTML(c, defs)}${fog ? '' : trCrownHTML(c, d)}${leaderMarkHTML(c, d, opts.pid)}${(!fog && c.transformed && trTfName(d) === 'gilded') ? TR_SHEEN : ''}${c.fuse > 0 && !fog ? `<div class="fuse-badge${c.fuse === 1 ? ' is-last' : ''}" title="Dynamite: it blows up in ${c.fuse} round${c.fuse===1?'':'s'}" aria-label="Dynamite fuse ${c.fuse}">🧨${c.fuse}</div>` : ''}<span class="fx-under" aria-hidden="true"></span>${lightHTML}${guardHTML}${wingHTML}${flies?'<span class="fly-shadow" aria-hidden="true"></span><div class="fly-body">':floats?'<span class="fly-shadow is-float" aria-hidden="true"></span><div class="fly-body float-body">':''}${cardTileHTML(fightTreatedDef(d.id ? d : Object.assign({id:c.defId}, d), opts.pid), {inPlay:true, size:'compact' /* 2026-10-30 (CS-D): only the inner tile; the .board-card wrapper (Flip, uids) is unchanged */, fog: fog ? fogTileOpts(fog) : null, extraClass: (shinyU ? 'is-shiny ' : '') + (matchState && opts.pid === viewerHandPid(matchState) ? chromaCls(c.defId) : '') + fightTreatmentClass(opts.pid) + (fog || caged || !lookModeOk(matchState) ? '' : p3TileCls(c.defId, 'board', opts.pid)) /* 2026-12-02 (package PERSONAL3): a skin's / finish's rim */, live:{
       armor: liveArmorOf(c), waitHTML: c.frozen>0 ? waitBadgeHTML((c.wait||0) + c.frozen, d.wait, c.frozen) : c.wait>0 ? waitBadgeHTML(c.wait, d.wait) : chargeBadgeHTML(c, d), wait: c.wait||0, /* freeze counters ride on the clock; a Ready Charge unit shows its charge clock (2026-10-14) */ uid: c.uid, firedOnce: c.firedOnce || null, stunned: !!c.stunned, frozen: c.frozen||0, asleep: c.asleep||0, speed: c.speed != null ? c.speed : null, _hasteQuick: !!c._hasteQuick, diveAloft: c.diveAloft != null ? c.diveAloft : null /* HASTENUI (2026-12-09): for the Quick boot (quickLiveFx) */, inBloom: !!c.inBloom, bloomed: !!c.bloomed, bloomCopy: !!c.bloomCopy /* BL */, packChain: c.packChain||0, packChainBonus: c.packChainBonus||0, pid: opts.pid, blind: c.blind||0 /* 2026-10-29 (UI3, S2) */, shieldAmt: vis3ShieldAmount(c) /* 2026-10-31 (UI11, FF1): the Shield chip on the south edge */, cowering: !!c.cowering /* ENG15 (FF6) */, en5On: c.en5On != null ? c.en5On : (c._en5On || ''), ctxOn: c.ctxOn != null ? c.ctxOn : (c._ctxOn || '') /* ENG25 (2026-11-05, #7): the lit state chips */, atkLabel, atkZero, hp: hpStatHTML(ui23HeartOf(c), c.hp, c.maxHp, ownDefOf(d).health) /* UI23 (2026-11-06, #1/#18) */, fallbackName: c.defId,
       overlaysHTML: fog ? '' : overlaysHTML,
       bottomHTML: fog ? '' : statusChipsHTML(badges), // the status chips on the card's top edge (2026-10-19, package TS)
@@ -56429,6 +56435,8 @@ function rewardsPanelHTML(m){
   // into two equal halves, the cards on the left and everything else on the right, each centred.
   // 2026-10-26 (package RES3, R2): the cards' column holds Cards won and New cards seen; the other column what opened and the Rewards.
   const isCardSec = x=> x.startsWith('<div class="rw-sec rw-unlocks"') || x.startsWith('<div class="rw-sec rw-seen-cards"') || x.startsWith('<div class="rw-sec rw-packs"'); // + the packs (UI23 #27)
+  // 2026-12-31 (COLLECT1A): what the cards newly owned add to the collection score, under them
+  { const g = collGainHTML(m._ui23Owned ? [...firstGot].filter(id=> !eggCards.includes(id)) : cards.filter(id=> (myCardCopies[id] || []).length === 1)); if(g) secs.splice(1, 0, `<div class="rw-sec rw-packs" data-coll>${g}</div>`); }
   const cardSecs = secs.filter(isCardSec), rest = secs.filter(x=> !isCardSec(x));
   if(cardSecs.length && rest.length){
     return `<div class="rw-panel winloss-conquest-rewards has-split"><div class="rw-half rw-half-cards res3-col">${cardSecs.join('')}</div><div class="rw-half rw-half-side">${rest.join('')}</div></div>`;
@@ -70439,10 +70447,12 @@ function openPackAnimation(pack, opened, opts){
     // set moves on to the next set. With several kinds of packs, the last pack's summary leads to one page of every card (showSession).
     const more = Math.max(0, opts.moreAfter|0), prior = (opts.priorOpened || []).length && phase !== 'session';
     // 2026-12-30 (PACKHOLD1): between two sets "Done" and "Next pack" did the same thing. "Next" goes on; "Done", held, skips to every card of every pack, the waiting ones too
-    if(left > 0 || more > 0) return `<div class="po-actions po-two"><button type="button" class="po2-glass po-hold" id="poDone" title="${escapeAttr(TX('ui.po-hold-tip'))}" aria-label="${escapeAttr(TX('ui.fx4-swap-done') + '. ' + TX('ui.po-hold-tip'))}">${escapeHtml(TX('ui.fx4-swap-done'))}<small>${escapeHtml(TX('ui.po-hold'))}</small></button><button type="button" class="btn primary" id="${left > 0 ? 'poNext' : 'poNextSet'}" aria-label="${escapeAttr(TX('ui.pl1-next-pack', {n: left + more}))}">${escapeHtml(TX('ui.ui27-next'))}<small>${escapeHtml(TX('ui.po-left', {n: left + more}))}</small></button></div>`;
-    if(prior) return `<div class="po-actions"><button type="button" class="po2-glass" id="poDone">Done</button><button type="button" class="btn primary" id="poSession">${escapeHtml(TX('ui.pl1-all-packs', {n: sessionPacks().length}))}</button></div>`;
+    // 2026-12-31 (COLLECT1A): "+N collection" for this summary's newly owned cards
+    const gain = collGainHTML((phase === 'session' ? sessionPacks().map(x=> x.o) : [opened[packIdx]]).flatMap(o=> (o && o.results) || []).filter(r=> r.isNew).map(r=> r.id));
+    if(left > 0 || more > 0) return gain + `<div class="po-actions po-two"><button type="button" class="po2-glass po-hold" id="poDone" title="${escapeAttr(TX('ui.po-hold-tip'))}" aria-label="${escapeAttr(TX('ui.fx4-swap-done') + '. ' + TX('ui.po-hold-tip'))}">${escapeHtml(TX('ui.fx4-swap-done'))}<small>${escapeHtml(TX('ui.po-hold'))}</small></button><button type="button" class="btn primary" id="${left > 0 ? 'poNext' : 'poNextSet'}" aria-label="${escapeAttr(TX('ui.pl1-next-pack', {n: left + more}))}">${escapeHtml(TX('ui.ui27-next'))}<small>${escapeHtml(TX('ui.po-left', {n: left + more}))}</small></button></div>`;
+    if(prior) return gain + `<div class="po-actions"><button type="button" class="po2-glass" id="poDone">Done</button><button type="button" class="btn primary" id="poSession">${escapeHtml(TX('ui.pl1-all-packs', {n: sessionPacks().length}))}</button></div>`;
     const again = ui17BuyAgainHTML(opts.buyAgain); // 2026-11-03 (package UI17)
-    return `<div class="po-actions">${nestBtn}<button type="button" class="btn ${again && !/disabled/.test(again) ? '' : 'primary'}" id="poDone">Done</button>${again}</div>`;
+    return gain + `<div class="po-actions">${nestBtn}<button type="button" class="btn ${again && !/disabled/.test(again) ? '' : 'primary'}" id="poDone">Done</button>${again}</div>`;
   };
   let restSets = []; // PACKHOLD1: the sets still waiting in the queue when "Done" was held
   const flat = gs=> [].concat(...gs.map(g=> g.opened.map(o=> ({pack: g.pack, o})))), sessionPacks = ()=> flat(opts.priorOpened || []).concat(opened.map(o=> ({pack, o})), flat(restSets));
@@ -71214,25 +71224,72 @@ function collectionStats(){
   // one; owning a foil copy unlocks the foil. More finishes will add to the total.
   const SKINS_PER_CARD = 2;
   const skins = owned.length + owned.filter(id=> (myCardCopies[id]||[]).some(c=> c && c.foil)).length;
-  return {total: ids.length, owned: owned.length, levelSum, levelMax: ids.length*10, skins, skinTotal: ids.length*SKINS_PER_CARD};
+  return {ids: owned, total: ids.length, owned: owned.length, levelSum, levelMax: ids.length*10, skins, skinTotal: ids.length*SKINS_PER_CARD};
 }
-// Collection score (2026-10-18, package C, owner 20:31: "overall collection score listed at the btm and in profile w/ achievements";
-// 20:36: "the collection score should only count what the player owns"). One number, the game's Collection level: every card you own
-// added up by its Forge level (collectionStats().levelSum, which the deck offer's rarity floor already reads), out of 10 a card. The
-// cards, brambles and achievements next to it are counts only. Shown under every Codex tab (collectionScoreBarHTML) and on the
-// Profile beside the achievements (profileCollectionCardHTML).
+// COLLECT1A:BEGIN
+// 2026-12-31 (package COLLECT1A, owner item 29: "Collection score: 10 for card, 1 for each level; 5 for each socket gem, 2 per add. Levrl. Chromat skins:
+// free for traveller at 110+; Counts as 2 cs"): one number, its level (rewards are looks only) and the chromatic looks (docs/knowledge/collection-score.md).
+// Shown under every Codex tab and on the Profile. The new sum is never below the old one (a card was its level, at most 11; it is now 10 + the levels above 1).
+var COLL_KEY = 'bramblewood_coll_v1', COLL_FIRST = 110, COLL_STEP = 60, CHROMA_UNIT = 8, COLL_GIFT = 'wandering-traveller';
+var CHROMA_RANKS = ['common','uncommon','rare','veryrare','superrare','epic','heroic','unique','legendary','mythic','ancient','divine','void','daemonic'];
+var collRaw, collState;
+// on = looks unlocked, off = switched off, used = free picks spent, top = the highest level reached (its picks are never taken back)
+function collLoad(){ let raw = null; try{ raw = localStorage.getItem(COLL_KEY); }catch(e){}
+  if(raw !== collRaw || !collState){ collRaw = raw; let s = {}; try{ s = JSON.parse(raw) || {}; }catch(e){} collState = {on: s.on || [], off: s.off || [], used: s.used | 0, top: s.top | 0}; }
+  return collState; }
+function collSave(s){ collRaw = undefined; try{ localStorage.setItem(COLL_KEY, JSON.stringify(s)); }catch(e){} try{ livePushProgress(true); }catch(e){} }
+const cardPoints = id=> 10 + Math.max(0, getCardLevel(id) - 1);
+function collScore(ids, s){
+  let gems = 0; try{ Object.values(myCardSockets || {}).forEach(o=> Object.values(o || {}).forEach(k=> String(k).split('+').forEach(g=>{ if(g) gems += /2$/.test(g) ? 7 : 5; }))); }catch(e){}
+  return ids.reduce((t, id)=> t + cardPoints(id), 0) + gems + s.on.length * 2;
+}
+const collLevel = n=> n < COLL_FIRST ? 0 : 1 + Math.floor((n - COLL_FIRST) / COLL_STEP);
+const collAt = lv=> COLL_FIRST + (lv - 1) * COLL_STEP;
+const collPicks = (s, lv)=> Math.max(0, Math.max(s.top, lv) - 1 - s.used);
+const chromaPrice = d=> CHROMA_UNIT * (Math.max(0, CHROMA_RANKS.indexOf(socketRankOf(d))) + 1);
+function chromaCls(id){ const s = collLoad(); return s.on.includes(id) && !s.off.includes(id) ? ' is-chroma' : ''; }
+// one quiet line for cards just won ("+10 collection"): the ids the player did not own before
+function collGainHTML(ids){ let n = 0; [...new Set(ids)].forEach(id=>{ n += cardPoints(id); }); return n ? `<p class="coll-gain">${escapeHtml(TX('ui.col-gain', {n}))}</p>` : ''; }
+function chromaBtnHTML(id){
+  const s = collLoad(), c = collectionStats(); if(!c.ids.includes(id)) return '';
+  const has = s.on.includes(id), off = s.off.includes(id), free = !has && collPicks(s, collLevel(collScore(c.ids, s)));
+  const txt = has ? TX(off ? 'ui.col-look-off' : 'ui.col-look-on') : TX('ui.col-look') + ' · ' + (free ? TX('ui.col-free', {n: free}) : '✨ ' + chromaPrice(getCardDefs()[id]));
+  return `<button type="button" class="c2-generic coll-look" id="collLookBtn"${has ? ` aria-pressed="${!off}"` : ''}>🌈 ${escapeHtml(txt)}</button>`;
+}
+// unlock (tap twice; a free pick first, else Magic Dust), then on / off. One unlock covers every copy: it is kept by card, not by copy.
+function chromaTap(id, btn){
+  const s = collLoad(), c = collectionStats(); if(!c.ids.includes(id)) return false;
+  if(s.on.includes(id)){ const i = s.off.indexOf(id); if(i < 0) s.off.push(id); else s.off.splice(i, 1); collSave(s); return true; }
+  const free = collPicks(s, collLevel(collScore(c.ids, s))) > 0, price = chromaPrice(getCardDefs()[id]);
+  if(!free && (myCurrencies.dust || 0) < price){ showToast(TX('ui.col-short')); return false; }
+  if(btn && !btn.dataset.armed){ btn.dataset.armed = '1'; btn.textContent = TX('ui.col-confirm'); return false; }
+  if(free) s.used++; else { myCurrencies.dust -= price; saveCurrencies(); }
+  s.on.push(id); collSave(s); return true;
+}
+// A new Collection level, once, after something the player did: never over a fight, a window or the tutorial (fanfare.md size 2: a tap skips).
+function collCheck(){
+  if((matchState && !matchState.over) || document.querySelector('.coll-up,.pass-overlay,.rr-stage,#cardDetailOverlay:not([hidden]),#packOpenOverlay:not([hidden])')) return;
+  try{ if(!localStorage.getItem('bramblewood_arena_tutorial_done')) return; }catch(e){}
+  const s = collLoad(), c = collectionStats(), lv = collLevel(collScore(c.ids, s)); if(lv <= s.top) return;
+  const first = !s.top; s.top = lv; if(!s.on.includes(COLL_GIFT) && c.ids.includes(COLL_GIFT)) s.on.push(COLL_GIFT); collSave(s);
+  const picks = collPicks(s, lv), el = document.createElement('button'); el.type = 'button'; el.className = 'coll-up';
+  el.innerHTML = `<b>🌈 ${escapeHtml(TX('ui.col-level', {n: lv}))}</b>${first ? `<span>${escapeHtml(TX('ui.col-gift-first'))}</span>` : ''}${picks ? `<span>${escapeHtml(TX('ui.col-gift', {n: picks}))}</span>` : ''}`;
+  el.onclick = ()=> el.remove(); document.body.appendChild(el); setTimeout(()=> el.remove(), 3500);
+  try{ SoundKit.unlock && SoundKit.unlock(); }catch(e){}
+}
 function collectionScoreInfo(){
-  const c = collectionStats();
+  const c = collectionStats(), s = collLoad(), score = collScore(c.ids, s), level = collLevel(score), from = level ? collAt(level) : 0, next = collAt(level + 1);
   let brambles = 0, bramblesTotal = 0, achv = 0, achvTotal = 0, ready = 0;
   try{ Object.values(CHARACTER_DEFS).forEach(ch=>{ if(!ch) return; bramblesTotal++; if(castleUnlocked(ch)) brambles++; }); }catch(e){}
   try{ achvTotal = ACHIEVEMENT_DEFS.length; achv = ACHIEVEMENT_DEFS.filter(d=> myClaimedAchievements.has(d.id)).length;
     const ctx = achievementContext(); ready = ACHIEVEMENT_DEFS.filter(d=>{ const st = achievementStatus(d, ctx); return st.claimable && !st.claimed; }).length; }catch(e){}
-  return {score: c.levelSum, max: c.levelMax, pct: c.levelMax ? Math.round(c.levelSum / c.levelMax * 100) : 0, owned: c.owned, total: c.total, brambles, bramblesTotal, achv, achvTotal, ready};
+  return {score, level, next, pct: Math.max(0, Math.min(100, Math.round((score - from) / (next - from) * 100))), owned: c.owned, total: c.total, brambles, bramblesTotal, achv, achvTotal, ready};
 }
+function collNextText(c){ return TX('ui.col-level', {n: c.level}) + ' · ' + TX('ui.col-next', {n: c.next - c.score, m: c.level + 1}); }
 function collectionScoreBarHTML(){
   const c = collectionScoreInfo();
   return `<div class="cx-score" role="group" aria-label="${escapeAttr(TX('ui.score-title'))}"><span class="cx-score-ico" aria-hidden="true">📚</span>
-    <div class="cx-score-main"><span class="cx-score-k">${escapeHtml(TX('ui.score-title'))}</span><span class="cx-score-n"><b>${c.score}</b> / ${c.max}</span>
+    <div class="cx-score-main"><span class="cx-score-k">${escapeHtml(TX('ui.score-title'))}</span><span class="cx-score-n"><b>${c.score}</b> ${escapeHtml(collNextText(c))}</span>
       <span class="pf-tile-bar"><span style="width:${c.pct}%"></span></span><small>${escapeHtml(TX('ui.score-sub'))}</small></div>
     <ul class="cx-score-facts"><li>🗂️ ${escapeHtml(TX('ui.score-cards', {n: c.owned, total: c.total}))}</li><li>🏰 ${escapeHtml(TX('ui.score-brambles', {n: c.brambles, total: c.bramblesTotal}))}</li>
       <li><button type="button" class="cx-score-achv" data-goachv>🏆 ${escapeHtml(TX('ui.score-achievements', {n: c.achv, total: c.achvTotal}))}${c.ready ? ` · <em>${escapeHtml(TX('ui.score-ready', {n: c.ready}))}</em>` : ''}</button></li></ul></div>`;
@@ -71242,11 +71299,12 @@ function profileCollectionCardHTML(){
   const c = collectionScoreInfo();
   return `<button type="button" class="panel pf-achv-card pf-score-card" id="pfScoreBtn" title="${escapeAttr(TX('ui.score-open-codex'))}">
     <span class="pf-achv-ico" aria-hidden="true">📚</span>
-    <span class="pf-achv-body"><b>${escapeHtml(TX('ui.score-title'))}: ${c.score} / ${c.max}</b><small>${escapeHtml(TX('ui.score-cards', {n: c.owned, total: c.total}))} · ${escapeHtml(TX('ui.score-brambles', {n: c.brambles, total: c.bramblesTotal}))}</small>
+    <span class="pf-achv-body"><b>${escapeHtml(TX('ui.score-title'))}: ${c.score}</b><small>${escapeHtml(collNextText(c))}</small><small>${escapeHtml(TX('ui.score-cards', {n: c.owned, total: c.total}))} · ${escapeHtml(TX('ui.score-brambles', {n: c.brambles, total: c.bramblesTotal}))}</small>
       <span class="pf-tile-bar"><span style="width:${c.pct}%"></span></span></span>
     <span class="pf-go" aria-hidden="true">›</span>
   </button>`;
 }
+// COLLECT1A:END
 // ==== Package RES3 (2026-10-26), B1 and R9: the level reward track and the Profile's level bar.
 // B1 (owner #3: "level 5 onwards reward packs, like faction, then pack 1, faction then pack 1, eventually pack 2 ... (singles for lvl 1-5)
 // Starting at level 0, reaching lvl after the tutorials"): Level 0 until the tutorials are done (playerLevelInfo), Level 1 after them. One
@@ -72581,6 +72639,7 @@ function placeSwap(kind, skin, swap, opts){
 })();
 function switchTab(tab, covered){
   walletFresh(); // OPT2 (2026-12-31): in step before anything is bought or played
+  setTimeout(()=>{ try{ collCheck(); }catch(e){} }, 900); // 2026-12-31 (COLLECT1A): a new Collection level, told on the next page
   if(tab === 'deck' && matchState && !matchState.over) return; // 2026-12-25 (CRIT1-2, QA check): the deck editor never opens over a live fight
   if(!covered && !matchState && typeof currentTab !== 'undefined' && currentTab && tab !== currentTab && !(currentTab === 'deck' && deckDirty) && !tutorialGateBlocks(tab) && (tab === 'home' || tab === 'play' || tabOpen(tab))
      && (['nest','stomp','inventory'].includes(tab) || (tab === 'shop' && shopMode === 'premium')) && !placeCoverPending){ // TRANSIT1 (2026-12-31): the Codex, the Camp and the Shop are drawn at once and then uncovered (PAGE_OPEN, ui-places)

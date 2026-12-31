@@ -7585,5 +7585,17 @@
  "The connection was lost.": "La connexion a été perdue.",
  "Sign in to find players.": "Connectez-vous pour trouver des joueurs.",
  "No online play here.": "Pas de jeu en ligne ici.",
- "Party: {names}": "Équipe : {names}"
+ "Party: {names}": "Équipe : {names}",
+ "Collection level {n}": "Niveau de collection {n}",
+ "{n} to level {m}": "encore {n} pour le niveau {m}",
+ "10 a card · 1 a card level · 5 a gem · 2 a chromatic look": "10 par carte · 1 par niveau · 5 par gemme · 2 par aspect chromatique",
+ "+{n} collection": "+{n} en collection",
+ "Chromatic look": "Aspect chromatique",
+ "Chromatic look: on": "Aspect chromatique : activé",
+ "Chromatic look: off": "Aspect chromatique : désactivé",
+ "free ({n} left)": "gratuit (reste {n})",
+ "Tap again to unlock": "Touchez encore pour débloquer",
+ "Not enough Magic Dust.": "Pas assez de poussière magique.",
+ "The Wandering Traveller wears its chromatic look": "Le Voyageur errant porte son aspect chromatique",
+ "Free chromatic looks to choose: {n}": "Aspects chromatiques gratuits à choisir : {n}"
 }
