@@ -3057,6 +3057,11 @@ function raidCraftAnimation(v, raid){
     setTimeout(()=>{ v.classList.remove('is-crafting'); resolve(); }, 1400);
   });
 }
+function villageGo(k, el){
+  if(matchState && !matchState.over) return; const S = villageState(); try{ SoundKit.woodKnock(); }catch(e){}
+  if(S.at[k] !== 1){ (S.lit[k] || VL[k].go)(); return; }
+  if(S.won.includes(k)) activateSpot(FEATURE_SPOTS.find(x=> x.key === VL[k].spot)); else{ if(el) denyShake(el); showToast(TX('toast.that-opens-up-later-keep-pushing')); }
+}
 function adminSetRaidTickets(n){
   if(!adminAllowed()) return null;
   settleRaidPoints();
@@ -3529,3 +3534,6 @@ function expFxLines(fx){
     Object.keys(m.add || {}).forEach(k=> out.push(TX('ui.ex-fx-army-k', {who, skill: expSkillText(k, m.add[k])}))); }
   return out;
 }
+function vlPlay(steps, end){ vlSkip(); const timers = [], fin = ()=>{ timers.forEach(clearTimeout); vlPlay.end = null; end(); }, cue = n=>{ try{ if(n && SoundKit[n]) SoundKit[n](); }catch(e){} };
+  if(reducedMotion() || !fxAtLeast('low') || document.hidden){ cue(steps[0][2]); end(); return; }
+  vlPlay.end = fin; steps.forEach(([ms, f, c])=> timers.push(setTimeout(()=>{ cue(c); if(f) f(); }, ms))); timers.push(setTimeout(fin, steps.at(-1)[0])); }

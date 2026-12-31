@@ -924,7 +924,7 @@ function openQuestsModal(focus){
   if(opening) questBoardEntrance(overlay.querySelector('.quests-modal'));
   fxHook('questBoardOpen', overlay.querySelector('.quests-modal'), opening);
   overlay.querySelector('.quests-modal').scrollTop = prevScroll;
-  const close = ()=>{ overlay.hidden = true; overlay.innerHTML = ''; if(questsKeyHandler){ document.removeEventListener('keydown', questsKeyHandler); questsKeyHandler = null; } };
+  const close = ()=>{ overlay.hidden = true; overlay.innerHTML = ''; if(questsKeyHandler){ document.removeEventListener('keydown', questsKeyHandler); questsKeyHandler = null; } if(villageOn()) currentTab === 'home' ? renderHome() : villageLamps();   };
   if(questsKeyHandler) document.removeEventListener('keydown', questsKeyHandler);
   questsKeyHandler = e=>{ if(e.key==='Escape') close(); };
   document.addEventListener('keydown', questsKeyHandler);
@@ -2774,7 +2774,7 @@ function nav4Of(tab){
   if(tab === 'play') return ['arena', 'practice', 'autobattle', 'sandbox'].includes(playSubTab) ? 'arena' : ['raid', 'dungeons'].includes(playSubTab) ? 'dungeons' : playSubTab === 'expedition' ? 'expedition'   : 'map';
   if(tab === 'codex') return codexSubTab === 'forge' ? 'camp' : 'codex';
   if(tab === 'trail') return 'map';
-  if(['deck', 'nest', 'stomp', 'inventory', 'paths', 'promotion', 'village'].includes(tab)) return 'camp';
+  if(['deck', 'nest', 'stomp', 'inventory', 'paths', 'promotion'].includes(tab)) return 'camp';
   if(['shop', 'market'].includes(tab)) return 'shops';
   if(['profile', 'achievements', 'friends', 'ranking', 'guild'].includes(tab)) return 'profile';
   return tab;

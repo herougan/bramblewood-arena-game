@@ -5916,7 +5916,29 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.plat-guest": "You play as a guest. Your progress stays on this device.",
   "ui.plat-no-online": "Online play is not part of this version.",
   "ui.plat-login-help": "That email and password do not match. Signed up with Google? Add a password on our website first (Profile).",
-  "ui.opt5-waking": "Waking the woods…"
+  "ui.opt5-waking": "Waking the woods…",
+  "ui.vl-road": "The road",
+  "ui.vl-notice": "Notice Board",
+  "ui.vl-library": "Library",
+  "ui.vl-open": "Open the {place}",
+  "ui.vl-camp-wait": "{place} · {n}/{m} wins",
+  "ui.vl-plot": "{place} · Map {n}",
+  "ui.vl-lit": "{place}, something to collect",
+  "ui.vl-at": "Map {n} · {i} of {m}",
+  "ui.vl-age-0": "The Clearing",
+  "ui.vl-age-1": "The Estate",
+  "ui.vl-age-2": "The Hamlet",
+  "ui.vl-age-3": "The Village",
+  "ui.vl-age-4": "The Town",
+  "ui.vl-age-line-0": "A fire, a road, room to grow.",
+  "ui.vl-age-line-1": "The land is yours.",
+  "ui.vl-age-line-2": "The first boat comes in.",
+  "ui.vl-age-line-3": "The whole square is dressed.",
+  "ui.vl-age-line-4": "Ships steer by your light.",
+  "ui.vl-grows": "How the village grows",
+  "ui.vl-grows-sub": "Each step comes from a fight you win.",
+  "ui.vl-after": "After Map {n}",
+  "ui.vl-menu-list": "List"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 function TX(key, vars){

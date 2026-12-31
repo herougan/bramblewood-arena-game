@@ -3285,6 +3285,11 @@ function homeV2HTML(o){
     : `<section class="hv2-sheet"><button type="button" class="btn primary hv2-fight home-play home-tile" data-hometab="play"><span>${escapeHtml(_t('Play'))} ⚔️</span></button></section>`;
   return `<div class="hv2">${nf ? homeRibbonHTML(nf) : ''}${play}${homeChipsHTML()}${homeTrayHTML(places)}</div>`;
 }
+function villageStage(){ const m = mainConquestMaps(), i = VL_AGES.slice(1).reverse().findIndex(n=> m[n] && conquestMapCleared(m[n].id)); return i < 0 ? 0 : 4 - i; }
+function villageYouRows(){ const r = homeReadyCount(), t = k=> COMMUNITY_TABS.find(x=> x[0] === k);
+  return [['🏅', _t('Achievements'), ()=> homeGo('achievements'), r.a], ...['friends', 'ranking', 'guild'].filter(k=> tabOpen(k)).map(k=> [t(k)[1], _t(t(k)[2]), ()=> switchTab(k)]),
+    ...(expeditionOpen() && !tabOpen('deck') ? [['🌲', TX('ui.ex-title'), VL.gate.go]] : []), ...(res4TrailOpen() && !tabOpen('quests') ? [['🚐', TX('ui.res4-trail-name'), ()=> switchTab('trail'), res4TrailClaimable()]] : []),
+    ...(adminModeEnabled ? [['🎬', 'Effects reel', adminReelOpen]] : [])]; }
 function homeSceneHTML(){
   return `<div class="home-scene" aria-hidden="true">
     <div class="hs-layer hs-back" data-depth="0.015"></div>
@@ -3315,7 +3320,7 @@ function tavernRecruit(id){
   const c = tavernRecruitCost(id);
   myCurrencies.beer -= 1; myCurrencies.dust -= (c.dust||0); myCurrencies.gold -= (c.gold||0); saveCurrencies();
   Object.entries(c.mats||{}).forEach(([m, n])=> spendCopies(m, n));
-  unlockCardForPlayer(id, 'tavern'); tavernMarkTaken(id);
+  unlockCardForPlayer(id, 'tavern'); tavernMarkTaken(id); setDialogueFlag('vl:recruit', 1);
   return 'ok';
 }
 function deckSaveBarHTML(){ return `<div class="deck-savebar ${deckDirty?'is-dirty':''}" id="deckSaveBar" role="status"><span class="dsb-state">${deckDirty?'Unsaved changes':'All changes saved'}</span><button type="button" class="btn small ghost" id="deckDiscardBtn" ${deckDirty?'':'disabled'}>Discard</button><button type="button" class="btn small primary" id="deckSaveBtn" ${deckDirty?'':'disabled'}>💾 Save deck</button></div>`; }
@@ -3346,7 +3351,6 @@ function shelfDetailHTML(p, qty){
     <span class="sd-line">${what}</span><span class="sd-line">${from}${p.foilChance ? ` ${fmtDropPct(+p.foilChance)} foil per card.` : ''}</span>
     <span class="sd-price">${shelfPriceHTML(c)}${c.discount ? ` <small>(${Math.round(c.discount*1000)/10}% off)</small>` : ''}</span>${st ? `<span class="sd-why">${escapeHtml(st.why)}</span>` : ''}`;
 }
-function villageStage(){ const m = mainConquestMaps(), i = [20, 15, 13, 11].findIndex(n=> m[n] && conquestMapCleared(m[n].id)); return i < 0 ? 0 : 4 - i; }
 function nav3SetLayout(v){ try{ localStorage.setItem(NAV3_KEY, v); }catch(e){} nav3Apply(); try{ if(currentTab === 'home') renderHome(); refreshPageBar(); }catch(e){} }
 function marketStreetHTML(){
   const house = (x, w, h, wall, roof, o)=> `<div class="ms-house" style="left:${x}%; width:${w}px; height:${h}px; --wall:${wall}; --roof:${roof};">
@@ -3679,3 +3683,9 @@ function rankRowsHTML(rows){
 }
 function expWhoText(f){ return TX('ui.ex-who-' + (/^skill:/.test(f) ? f.slice(6) : f)); }
 function renderVillage(){ return ensureGroup("village").then(()=> renderVillage.apply(this, arguments)); }
+function villageNotice(){
+  const r = homeReadyCount(), pl = homePlaces(), row = (ico, name, go, n)=> ({ico, name, go, n}), of = k=>{ const p = pl.find(x=> x.k === k); return p ? [row(p.ico, p.label, p.go, p.n)] : []; };
+  const rows = [...of('quests'), ...(res4TrailOpen() ? [row('🚐', TX('ui.res4-trail-name'), ()=> switchTab('trail'), res4TrailClaimable())] : []), ...(dungeonsTabOpen() || dailyDungeonsOpen() ? [row('🗝️', 'Dungeons', ()=> openDungeonsFromKey())] : []), ...(tabOpen('raid') && featureUnlocked('raid') ? [row('🐲', raidTabLabel(), ()=> homeGo('play', 'raid'))] : []), ...of('murgle')];
+  bwSheet({title: TX('ui.vl-notice'), body: `<div class="n3-more-list">${rows.map((x, i)=> `<button type="button" class="n3-more-it" data-i="${i}"><span aria-hidden="true">${x.ico}</span>${escapeHtml(_t(x.name))}${x.n ? `<b class="n3-more-n">${x.n}</b>` : ''}</button>`).join('')}</div>`,
+    onOpen: el=> el.addEventListener('click', e=>{ const b = e.target.closest('[data-i]'); if(b){ bwSheetClose(); setTimeout(rows[+b.dataset.i].go, 0); } })});
+}

@@ -8654,6 +8654,17 @@ const PROMOTION_PAGE_LIVE = false;;
 const FORGE_TEMPER_SPEED = {heat:3.5, hammer:2, quench:3.2, temper:2.2};;
 const COMMUNITY_TABS = [['friends','👥', 'Friends'], ['ranking','🏆', 'Ranking'], ['guild','🛡️', 'Guild']];;
 const homeLockHTML = ()=> `<p class="home-tutorial-lock">🔒 Finish the tutorial to open the map. Your deck, the Nest and the rest open as you win fights there.</p>`;;
+const VL_MENU_KEY = 'bramblewood_main_menu', VL_AGES = [0, 11, 15, 20, 30];;
+const VL = {
+  road: {name: ()=> TX('ui.vl-road'), go: ()=> villageRoad()},
+  gate: {name: ()=> TX('ui.ex-title'), go: ()=>{ const p = homePlaces().find(x=> x.k === 'exp'); if(p) p.go(); }},
+  camp: {name: ()=> 'Camp', spot: 'deck', grown: ()=> featureUnlocked('nest'), go: ()=> homeGo('deck')},
+  market: {name: ()=> 'Market', spot: 'shop', grown: ()=> featureUnlocked('shop3'), go: ()=> homeGo('shop')},
+  notice: {name: ()=> TX('ui.vl-notice'), spot: 'quests', grown: ()=> featureUnlocked('questboard'), go: ()=> villageNotice()},
+  library: {name: ()=> TX('ui.vl-library'), spot: 'codex', grown: ()=> featureUnlocked('mapcodex'), go: ()=> homeGo('codex')},
+  arena: {name: ()=> TX('ui.u4-arena'), spot: 'arena', grown: ()=> featureUnlocked('gauntlet'), go: ()=>{ exitConquestImmersive(); homeGo('play', 'arena'); if(currentTab === 'play') renderPlay(); }},
+  tavern: {name: ()=> 'Tavern', spot: 'tavern', grown: ()=> !!loadDialogueFlags()['vl:recruit'] || villageStage() > 1  , go: ()=> openTavern()}};;
+const VL_LAMP = '<svg class="vl-lan" viewBox="0 0 11 13" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h3v1h1v1h1v1h1v8H9v1H2v-1H1V3h1V2h1V1h1z"/><path fill="#f2c94c" d="M3 4h5v6H3z"/><path fill="#fff6e4" d="M4 5h2v3H4z"/><path fill="#e8a04a" d="M3 9h5v1H3z"/></svg>';;
 const HOME_OTTER_ART = "", HOME_BIRD_ART = "";;
 let homeSceneBound = false;;
 const ITEM_DEFS = {
@@ -8831,7 +8842,6 @@ const PAGE_SHORTCUTS = [
   {key:'inventory', icon:'🎒', get name(){ return TX('ui.nav4-chest'); }, open:()=> tabOpen('inventory'), go:()=> switchTab('inventory'), here:t=> t==='inventory'},
   {key:'sim', icon:'📊', get name(){ return _t('Simulator'); }, open:()=> tabOpen('deck') && adminEntryVisible(), go:()=> nav4DeckGo('sim'), here:t=> t==='deck' && deckSubTab === 'sim'},
   {key:'paths', get icon(){ return wildpathsLogoSVG(18); }, name:'Wildpaths', open:()=> wildpathsOpen(), go:()=> switchTab('paths'), here:t=> t==='paths'},
-  {key:'village', icon:'🏘️', get name(){ return _t('Village'); }, open:()=> villageStage() > 0, go:()=> switchTab('village'), here:t=> t==='village'},
 ];;
 const PB_BACK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4.5 5 9l4.5 4.5"/><path d="M5 9h9.5a4.75 4.75 0 0 1 0 9.5H11"/></svg>';;
 var pageBackOverride = null;;
@@ -8877,8 +8887,14 @@ const NAV3_TABS = [
   {k: 'dungeons', ico: '🗝️', label: ()=> _t('Dungeons'), cls: 'n3-rail', ok: ()=> dailyDungeonsOpen() || tabOpen('raid'), go: ()=> openDungeonsFromKey(), here: nav3Is('dungeons')},
   {k: 'profile', ico: '👤', label: ()=> _t('Profile'), cls: 'n3-rail n3-foot', go: ()=> switchTab('profile'), here: nav3Is('profile')},
   {k: 'settings', ico: '⚙️', label: ()=> _t('Settings'), cls: 'n3-rail', go: ()=> setTimeout(()=> document.getElementById('settingsBtn').click(), 0), here: ()=> !!(SETTINGS_OPEN && SETTINGS_OPEN.size)},
+  {k: 'home', vl: 1, ico: '🏘️', label: ()=> _t('Village'), go: ()=>{ if(currentTab !== 'home'){ exitConquestImmersive(); switchTab('home'); } }, here: ()=> currentTab === 'home'},
+  {k: 'notice', vl: 1, ico: '📌', label: ()=> innerWidth < 768 ? 'Notices' : TX('ui.vl-notice'), open: 'quests', place: 'notice', here: nav3Is('dungeons'), root: true},
+  {k: 'tavern', vl: 1, ico: '🍺', label: ()=> 'Tavern', cls: 'n3-rail', ok: ()=> featureUnlocked('tavern'), place: 'tavern', here: ()=> false},
+  {k: 'gate', vl: 1, ico: '🌲', label: ()=> TX('ui.ex-title'), cls: 'n3-rail', ok: ()=> expeditionOpen() && tabOpen('deck'), place: 'gate', here: nav3Is('expedition')},
   {k: 'more', ico: '⋯', label: ()=> TX('ui.uiux1a-more'), cls: 'n3-more', go: ()=> nav3MoreSheet(), here: nav3Is('codex', 'arena', 'dungeons', 'profile')}];;
 const nav3Locked = t=> t.ok ? !t.ok() : !!(t.open && !tabOpen(t.open));;
+const VL_BAR = {home: '', road: 'road', notice: 'notice', camp: 'camp', shop: 'market', arena: 'arena', codex: 'library', tavern: 'tavern', gate: 'gate', profile: '', settings: ''};;
+const nav3Rows = ()=> villageOn() ? Object.keys(VL_BAR).map(k=> NAV3_TABS.find(t=> t.k === k)) : NAV3_TABS.filter(t=> !t.vl);;
 const NAV3_MORE_ICO = {fsBtn: '🖥️', settingsBtnHud: '⚙️', forfeitMatchBtn: '🏳️', adminWinBtn: '🏆', adminEditModeBtn: '✏️', autoplayBtn: '🤖', quitMatchBtn: '🚪'};;
 const handVars = {};;
 let handBoxC = null;;
@@ -12112,4 +12128,5 @@ S.demo = function(host, script, opts){
   })();
 };
 })(typeof window !== 'undefined' ? window : globalThis);;
+const vlPic = (k, S)=> k === 'gate' ? 'gate' : k === 'road' ? 'signpost' : S.at[k] === 1 ? (S.won.includes(k) ? 'plot-b' : 'plot') : k + '-' + (S.at[k] - 1);;
 ;

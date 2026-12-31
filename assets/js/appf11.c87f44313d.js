@@ -2462,6 +2462,17 @@ function homeTrayHTML(places){
   const sp = {arena: 'arena', raid: 'raid', dungeon: 'dungeon', camp: 'nest', shop: 'market', forge: 'forge'};
   return `<nav class="hv2-tray" aria-label="${escapeAttr(TX('ui.uiux1c-places'))}">${places.map(p=> `<button type="button" class="hv2-place" ${p.id ? `id="${p.id}"` : `data-hometab="${p.tab}"`} aria-label="${escapeAttr(p.label)}" title="${escapeAttr(p.label)}">${areaSpriteHTML(sp[p.art], p.ico)}</button>`).join('')}<button type="button" class="hv2-place hv2-more" id="homeMoreBtn" aria-label="${escapeAttr(TX('ui.uiux1a-more'))}" title="${escapeAttr(TX('ui.uiux1a-more'))}"><span aria-hidden="true">⋯</span></button></nav>`;
 }
+function homeVillageHTML(rejoin){
+  const nf = homeNextFight(), n = nf && nf.node, p = loadConquestProgress(); let face = '⚔️', cost = 0, can = true, act;
+  if(nf){ cost = n.virtual || n.pro ? 0 : fightEnergyCost(nf.map, n); can = currentEnergy() >= cost; face = n.icon || face;
+    try{ const id = conquestDeckRevealed(nf.map, n, p) || leadersShownFor(n, nf.map.id).length ? skirmishLeadersOf(n, nf.map.id)[0] || nodeShowcaseId(n) : null, d = id && getCardDefs()[id]; if(d && d.art) face = cardIcoHTML(d); }catch(e){} }
+  if(rejoin) act = `<button type="button" class="vl-go" id="homeRejoinBtn">${escapeHtml(_t('Continue'))} ▶️</button>`;
+  else if(nf) act = `<button type="button" class="vl-go" id="homeFightBtn" data-energy-cost="${cost}"${can ? '' : ' aria-disabled="true"'} aria-label="${escapeAttr(_t('Fight') + ' · ' + cost + '⚡')}">${escapeHtml(_t('Fight'))} ⚔️ <span>${cost}⚡</span></button>`;
+  else act = `<button type="button" class="vl-go" data-hometab="play">${escapeHtml(_t('Play'))} ⚔️</button>`;
+  const small = rejoin ? '' : nf ? TX('ui.vl-at', {n: mapNumberOf(nf.map.id), i: nf.done + 1, m: nf.map.nodes.filter(x=> x.kind !== 'tutorial').length}) : '', name = rejoin || (nf ? n.name : TX('ui.vl-road'));
+  return `<div class="vl"><div class="vl-view"><div class="vl-world"></div></div><button type="button" class="vl-plate" id="vlAge" aria-haspopup="dialog">${escapeHtml(TX('ui.vl-age-' + villageStage()))}</button>
+    <section class="vl-dock" aria-label="${escapeAttr(TX('ui.uiux1c-next'))}"><span class="vl-foe" aria-hidden="true">${face}</span><p>${small ? `<small>${escapeHtml(small)}</small>` : ''}<b>${escapeHtml(name || '')}</b></p>${act}</section></div>`;
+}
 function loadItems(){
   let o = null; try{ o = JSON.parse(localStorage.getItem(ITEMS_KEY)||'null'); }catch(e){}
   if(!o || typeof o !== 'object') o = {counts:{}, day:null};
@@ -3064,3 +3075,5 @@ function rankWaitOnce(kind){
   if(rankWaitT || rankWaited) return;
   rankWaitT = setTimeout(()=>{ rankWaitT = null; rankWaited = true; if(!sbClient && isSignedIn()) rankHomeErr[kind] = true; if(currentTab === 'ranking') renderRanking(); }, 2500);
 }
+function villageAges(){ const now = villageStage();
+  bwSheet({title: TX('ui.vl-grows'), body: `<p class="panel-sub">${escapeHtml(TX('ui.vl-grows-sub'))}</p><ol class="vl-ages">${VL_AGES.map((n, i)=>{ if(i > now + 1) return ''; return `<li class="${i === now ? 'is-now' : i > now ? 'is-next' : ''}"${i === now ? ' aria-current="step"' : ''}><span aria-hidden="true">${i > now ? '🔒' : '🏘️'}</span><span><b>${escapeHtml(TX('ui.vl-age-' + i))}</b><small>${escapeHtml(TX('ui.vl-age-line-' + i))}</small></span>${i > now ? `<em>${escapeHtml(TX('ui.vl-after', {n}))}</em>` : ''}</li>`; }).join('')}</ol>`}); }

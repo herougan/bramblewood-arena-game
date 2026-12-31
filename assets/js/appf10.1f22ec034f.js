@@ -4217,14 +4217,19 @@ function homePlaces(){
   try{ if(rel2MurgleOpen()) add('murgle', '🐸', 'Murgle Mayhem', 0, ()=>{ conquestSelectedMap = 'm8'; conquestSelectedNodeKey = null; playSubTab = 'conquest'; switchTab('play'); }); }catch(e){}
   return out;
 }
+function villageLamps(lit){
+  lit = villageOn() ? lit || villageLit() : {}; const put = (b, k, name)=>{ const has = b.querySelector('.vl-lan'); if(!!lit[k] === !!has) return; if(has){ has.remove(); b.removeAttribute('aria-label'); if(name) b.setAttribute('aria-label', name); }
+    else{ b.insertAdjacentHTML('beforeend', VL_LAMP); b.setAttribute('aria-label', _t(TX('ui.vl-lit'), {place: _t(name || VL[k].name())})); } };
+  document.querySelectorAll('#nav3Tabs [data-n3]').forEach(b=>{ const k = VL_BAR[b.dataset.n3]; if(k) put(b, k); }); const av = document.getElementById('nav3Avatar'); if(av) put(av, 'you', TX('ui.home-profile'));
+}
 function renderHome(){
-  const root = document.getElementById('view-home');
+  const root = document.getElementById('view-home'), vl = villageOn(); document.body.classList.toggle('vl-on', vl);
   const arenaHome = tabOpen('arena') && featureUnlocked('arena');
   const raidHome = tabOpen('raid') && featureUnlocked('raid'), dgHome = dungeonsTabOpen();
   const drLabel = raidHome && dgHome ? TX('ui.nav1-dungeons-raids') : raidHome ? (()=>{ try{ return liveRaidDefs().length >= 2 ? 'Raids' : 'Raid'; }catch(e){ return 'Raid'; } })() : dungeonTabLabel();
   const rsnap = (!matchState && loadTutorialDone()) ? loadResumeSnapshot() : null;
   const rejoin = rsnap ? `${(rsnap.conquestNode && rsnap.conquestNode.name) || RESUME_MODE_LABEL[rsnap.mode] || 'Your fight'} · round ${rsnap.round||1}` : '';
-  root.innerHTML = `${homeSceneHTML()}
+  root.innerHTML = vl ? homeVillageHTML(rejoin) : `${homeSceneHTML()}
     <div class="home-menu is-hv2${nav3Layout() === 'A' ? ' is-n5' : ''}">
       <div class="home-menu-mark">🌰</div>
       <h1 class="home-menu-title">Bramblewood Arena</h1>
@@ -4234,7 +4239,8 @@ function renderHome(){
         : loadTutorialDone() || adminModeEnabled || devModeEnabled ? homeV2HTML({rejoin, arenaHome, raidHome, dgHome, drLabel})   : homeLockHTML()}
       <p class="home-discover-hint tip-ticker" id="homeTipTicker" aria-live="polite"></p>
     </div>`;
-  nav5Wire(root); adminReelBtn(root);
+  if(vl){ document.body.classList.toggle('vl-night', currentTimeOfDay() === 'night' || loadAtmosphere() === 'moonlit'); root.querySelector('#vlAge').onclick = ()=>{ try{ SoundKit.woodKnock(); }catch(e){} villageAges(); }; villageLamps(); renderVillage(root.querySelector('.vl')); }
+  else{ nav5Wire(root); adminReelBtn(root); }
   root.querySelectorAll('[data-hometab]').forEach(b=> b.addEventListener('click', ()=>{ const t = b.getAttribute('data-hometab');
     if(t === 'tavern') openTavern(); else homeGo(t); }));
   setTimeout(()=>{ try{ if(currentTab === 'home') rel2TellMurgle(); }catch(e){} }, 1200);
@@ -4248,10 +4254,10 @@ function renderHome(){
   { const fg = document.getElementById('homeForgeBtn'); if(fg) fg.addEventListener('click', ()=>{ codexSubTab = 'forge'; switchTab('codex'); }) }
   const rb = document.getElementById('homeRaidBtn'); if(rb) rb.addEventListener('click', ()=> homeGo('play', raidHome ? 'raid' : 'dungeons'));
   setTimeout(()=>{ try{ checkXpMilestones(); }catch(e){} }, 900);
-  wireHomeMenuFlourish(root);
+  if(!vl){ wireHomeMenuFlourish(root);
   wireHomeScene(root);
   try{ mountSceneShader(root.querySelector('.hs-back'), {scale: 0.5, intensity: 0.8}); }catch(e){}
-  startTipTicker(document.getElementById('homeTipTicker'));
+  startTipTicker(document.getElementById('homeTipTicker')); }
   setTimeout(()=>{ if((loadConquestProgress().completed || []).some(x=> !/^(m1|mtut):/.test(x))) pzCall('pzHome'); }, 1500);
 }
 function shopRaidTicketShelfHTML(i, selected){
