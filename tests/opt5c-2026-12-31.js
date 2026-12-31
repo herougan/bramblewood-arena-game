@@ -24,7 +24,7 @@ addEventListener('load', ()=> setTimeout(()=>{ if(!window.__timerAsk) return; tr
   try{ localStorage.setItem('opt5c_save', __ask.hash()); __got.save = localStorage.getItem('opt5c_save'); }catch(x){ __got.save = 'threw ' + x.message; } }, 1500));`;
 (async()=>{
   const late = fs.readdirSync(path.join(L.ROOT, 'assets/js')).filter(f=> /^late-/.test(f));
-  const appl = fs.readdirSync(path.join(L.ROOT, 'assets/js')).filter(f=> /^appl\d/.test(f));
+  const appl = fs.readdirSync(path.join(L.ROOT, 'assets/js')).filter(f=> /^appl/.test(f));
   ok(late.length === 8 && appl.length === 5 /* OPT15, OPT17 */, 'eight late files of the page, five of the app ' + late.concat(appl).join(' '));
   // the stand-in by itself (late_boot.js in a bare page): the same this and arguments reach the function, its return and its exception come back
   { const vm = require('vm'), w = {addEventListener(){}, location: {protocol: 'http:'}, performance: {now: ()=> 0}}; let read = 0; const c = vm.createContext(w); w.window = w;
