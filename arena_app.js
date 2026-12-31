@@ -15845,11 +15845,11 @@ function refreshAccountUI(){
 // homeProfileBtnInner() went.
 // 2026-12-31 (package FIRSTHOUR2): one message at a time on every screen size, the next when the first is gone. (Before: four at once on a computer; on a phone a new one threw the old one out unread.)
 // While another waits, the one up stays its reading time and no longer; at most 3 wait (the oldest ordinary one is dropped). An error or a warning goes up at once in an ordinary one's place. An ordinary one
-// waits (30 s at most) while a guide tip, a map's name or a scene speaks; one said on the road waits until a fight is over; one with a tab (o.tab: it points at something there) waits for that page.
+// waits (30 s at most) while a guide tip, a map's name, a scene or the swap window speaks; one said on the road waits until a fight is over; one with a tab (o.tab: it points at something there) waits for that page.
 const toastQ = [], toastUrgent = k=> /error|warn/.test(k || ''); let toastTimer = 0;
 function toastTurn(){
   clearTimeout(toastTimer); const host = document.getElementById('toastHost'), t = host && host.firstElementChild;
-  if(!t){ if(!toastQ.length) return; const quiet = document.querySelector('.coach-tip, .sty-stage, .way-scene, .pz-screen') || mapTitleHold(), i = toastQ.findIndex(q=> toastUrgent(q.kind) || !(quiet && Date.now() - q.at < 30000 || q.road && matchState || q.tab && q.tab !== currentTab));
+  if(!t){ if(!toastQ.length) return; const quiet = document.querySelector('.coach-tip, .sty-stage, .way-scene, .pz-screen, #deckSwapOverlay') || mapTitleHold(), i = toastQ.findIndex(q=> toastUrgent(q.kind) || !(quiet && Date.now() - q.at < 30000 || q.road && matchState || q.tab && q.tab !== currentTab));
     if(i < 0) toastTimer = setTimeout(toastTurn, 700); else toastShow(toastQ.splice(i, 1)[0]); return; } if(t._out) return;
   const left = t._at + (toastQ.length ? Math.min(4500, 900 + t.textContent.length * 55) : 4500) - Date.now();
   if(left > 0){ toastTimer = setTimeout(toastTurn, left); return; }
@@ -22206,7 +22206,7 @@ function stackPlace(el, inner){ // moves el only when its own place crosses a co
   if(Math.abs(y - b.top) > 1){ el.style.setProperty('top', (y - off) + 'px', 'important'); el.style.setProperty('bottom', 'auto', 'important'); }
   return true;
 }
-function stackBusy(){ const h = document.getElementById('toastHost'); return !!(h && h.firstElementChild) || !!document.querySelector('.coach-tip') || [...document.querySelectorAll('.modal-overlay:not([hidden]):not(#dialogueEditorOverlay), .way-scene, .pz-screen' /* 2026-12-25 (STORY2 review): a map stop's scene, a puzzle */)].some(o=> o.getClientRects().length); }
+function stackBusy(){ const h = document.getElementById('toastHost'); return !!(h && h.firstElementChild) || !!document.querySelector('.coach-tip, #deckSwapOverlay' /* 2026-12-31 (FIRSTHOUR2): the Marshal spoke behind it, unread */) || [...document.querySelectorAll('.modal-overlay:not([hidden]):not(#dialogueEditorOverlay), .way-scene, .pz-screen' /* 2026-12-25 (STORY2 review): a map stop's scene, a puzzle */)].some(o=> o.getClientRects().length); }
 function stackSync(){ try{
   const $ = id=> document.getElementById(id), dock = $('dialogueDock'), host = $('toastHost'), ban = $('signInBanner'), busy = stackBusy();
   if(host && host.firstElementChild) stackPlace(host); // no free place: a toast or bubble keeps its default spot
@@ -26368,7 +26368,7 @@ function checkXpMilestones(){
 // (FX.V.rankUp / achvPop / itemGet, docs/design/dopa1-audit-2026-12-23.md), one at a time, never over a chest, the pack opener, a reward reveal, a
 // story or the first-deck window. A fight's rank-up plays over its results once they have shown for a moment; achievements a fight completes stay
 // with its results chip (newAchievementsChipHTML), the ones completed elsewhere pop where you are. Effects None: the old toast.
-const DOPA_BUSY = '.fxv-chest, #packOpenOverlay, .rr-stage, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen, #bwLoader, .name-prompt-overlay'; // shown ones only (dopaFree). 2026-12-23 (DOPA1 review): the boot loader / name prompt count too
+const DOPA_BUSY = '.fxv-chest, #packOpenOverlay, #deckSwapOverlay, .rr-stage, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen, #bwLoader, .name-prompt-overlay'; // shown ones only (dopaFree). 2026-12-23 (DOPA1 review): the boot loader / name prompt count too
 const DOPA_SOFT = '.rr-ico, .qf-ribbon'; // a claim's reward rush and ribbon: the moments wait for them; a claim (DOPA2) does not
 const DOPA_AFTER_LEVEL = '.fxf-lvlh, .pl1-xp-float'; // 2026-12-24 (DOPA2): a level's gifts also wait for its "Level N!" star and the map's XP bar
 const DOPA_AGAIN = new Set(['rank', 'achv', 'level']); // 2026-12-24 (DOPA2): a moment a claim cut short plays again after it (the item moment's list is spent)
