@@ -8998,7 +8998,7 @@ var FxAutoLower = (function(){
     if(i <= 1){ done = true; stop(); return; }                 // already Low (or None): nothing left to lower
     setFxLevel(FX_ORDER[i - 1]);
     try{ document.querySelectorAll('select[id^="fxSelect"]').forEach(x=>{ x.value = fxLevelSetting(); }); }catch(e){}
-    try{ showToast(TX('toast.effectsLowered')); }catch(e){}
+    try{ if(!(matchState && matchState.mode === 'tutorial')) showToast(TX('toast.effectsLowered')); }catch(e){} // 2026-12-31 (FIRSTHOUR2): in a lesson only the lesson speaks
     try{ if(window.__fxDebug) console.info('FxAutoLower: ' + lv + ' -> ' + FX_ORDER[i - 1] + ', avg ' + avg.toFixed(1) + ' ms'); }catch(e){}
   };
   return {
@@ -15842,24 +15842,33 @@ function refreshAccountUI(){
 }
 // 2026-10-18 (WP4): Home's Profile tile (#homeProfileBtn) is no longer drawn, so refreshAccountUI's branch for it and
 // homeProfileBtnInner() went.
+// 2026-12-31 (package FIRSTHOUR2): one message at a time on every screen size, the next when the first is gone. (Before: four at once on a computer; on a phone a new one threw the old one out unread.)
+// While another waits, the one up stays its reading time and no longer; at most 3 wait (the oldest ordinary one is dropped); an error or a warning goes up at once in an ordinary one's place.
+const toastQ = [], toastUrgent = k=> /error|warn/.test(k || ''); let toastTimer = 0;
+function toastTurn(){
+  clearTimeout(toastTimer); const host = document.getElementById('toastHost'), t = host && host.firstElementChild;
+  if(!t){ const n = toastQ.shift(); if(n) showToast(n[0], n[1]); return; } if(t._out) return;
+  const left = t._at + (toastQ.length ? Math.min(4500, 900 + t.textContent.length * 55) : 4500) - Date.now();
+  if(left > 0){ toastTimer = setTimeout(toastTurn, left); return; }
+  t._out = true; t.classList.remove('show'); setTimeout(()=>{ t.remove(); stackSync(); toastTurn(); }, 400);
+}
 function showToast(message, kind, held){
-  if(!/error|warn/.test(kind || '') && (held || 0) < 8 && document.querySelector('.coach-tip')){ setTimeout(()=> showToast(message, kind, (held || 0) + 1), 1200); return; } // 2026-12-25 (CRIT2-5): one at a time, a guide tip first
+  if(!toastUrgent(kind) && (held || 0) < 25 && (document.querySelector('.coach-tip, .sty-stage') || mapTitleHold())){ setTimeout(()=> showToast(message, kind, (held || 0) + 1), 1200); return; } // 2026-12-25 (CRIT2-5): one at a time, a guide tip first; 2026-12-31 (FIRSTHOUR2): and a map's name
   let host = document.getElementById('toastHost');
   if(!host){ host = document.createElement('div'); host.id = 'toastHost'; host.className = 'toast-host'; document.body.appendChild(host); }
+  const up = host.firstElementChild, cuts = up && toastUrgent(kind) && !toastUrgent(up._kind);
+  if(up && !up._out && up._msg === message){ up._at = Date.now(); toastTurn(); return; } // the same words again: they stay, not twice
+  if(up && !cuts){ if(toastQ.some(q=> q[0] === message)) return; toastQ.push([message, kind]); while(toastQ.length > 3){ const i = toastQ.findIndex(q=> !toastUrgent(q[1])); toastQ.splice(Math.max(0, i), 1); } toastTurn(); return; }
+  if(up){ if(!up._out && Date.now() - up._at < 1500) toastQ.unshift([up._msg, up._kind]); up.remove(); } // it had not been read yet: once more afterwards
   // 2026-10-07 playtest: over the results screen, toasts sat on top of Next / Play again. They go to the top while it's up.
   host.classList.toggle('at-top', !!document.querySelector('.winloss-overlay'));
   const t = document.createElement('div');
-  t.className = 'toast' + (kind ? ' toast-'+kind : '');
+  t.className = 'toast' + (kind ? ' toast-'+kind : ''); t._kind = kind; t._msg = message; t._at = Date.now(); // _msg: the page translator changes the text on screen
   t.setAttribute('role', 'status');
   t.textContent = message;
-  // 2026-11-19 (package CONSOLE1): a burst (many levels at once) stacked 20+ toasts over the whole screen; the newest 4 stay. 2026-12-16 (package UISWEEP4): 1 on a phone (the first visit's three toasts covered the map's lower nodes); the oldest ordinary toast goes first, and an error or warning is never pushed out by an ordinary one
-  const cap = innerWidth <= 560 ? 1 : 4, urgent = el=> /toast-(error|warn)/.test(el.className), isUrgent = kind === 'error' || kind === 'warn';
-  if(!isUrgent && host.children.length >= cap && cap === 1 && urgent(host.firstElementChild)){ setTimeout(()=> showToast(message, kind), 1200); return; } // held until the error / warning has gone
-  while(host.children.length >= cap){ const v = [...host.children].find(c=> !urgent(c)) || host.firstElementChild; v.remove(); }
   host.appendChild(t);
   try{ fxHook('toast', t, message, kind); }catch(e){} // 2026-10-15 batch F: a glint, and the big moments that are still toasts get theirs
-  requestAnimationFrame(()=> t.classList.add('show')); stackSync();
-  setTimeout(()=>{ t.classList.remove('show'); setTimeout(()=>{ t.remove(); stackSync(); }, 400); }, 4500);
+  requestAnimationFrame(()=> t.classList.add('show')); stackSync(); toastTurn();
 }
 let cloudSessionUser = null;
 // 2026-10-31 (package UI12, GG2): one identity job per account at a time (Google's button and onAuthStateChange both reach here); the front
@@ -17041,6 +17050,7 @@ async function maybeRemindSignIn(){
   if(isSignedIn() || !sbClient || !BW.signIn || !(isHostedOnline() || BW.packed)) return;
   if(!tutorialFullyDone()) return; // re-check: the player may have moved on while cloud init finished
   if(typeof matchState!=='undefined' && matchState) return; // never interrupt a live fight
+  if(currentTab !== 'home') return; // 2026-12-31 (FIRSTHOUR2): the player was quicker than the answer and is on the road, where the map's name and its first hint are due
   const overlay = document.getElementById('authGateOverlay');
   if(!overlay || !overlay.hidden) return; // some other sign-in prompt is already up
   signInReminderShownThisLoad = true;
@@ -22615,7 +22625,8 @@ async function s1lPlay(map, rows, o){
 // a map is shown: its unplayed arrival lines (Map 0's wait for the Outskirts reveal, which plays them first), and the far roads' tip once an ender there is beaten
 function storyGuideArrive(map, o){
   try{ if(!map || !loadTutorialDone() || s1lRun) return; const n = map.sub ? null : mapNumberOf(map.id);
-    { const f0 = loadDialogueFlags(); if(f0['tw:pending'] && !f0['seen:training_wheels_off'] && !dialoguesPending.has('training_wheels_off')){ // 2026-12-18 (STORYSAFE1): a refresh mid-beat leaves it unseen: it plays once from the next map visit
+    { const f0 = loadDialogueFlags(); if(f0['tw:pending'] && !f0['seen:training_wheels_off'] && (loadConquestProgress().completed || []).some(x=> x.startsWith('m1:'))) setDialogueFlag('seen:training_wheels_off', true); // 2026-12-31 (FIRSTHOUR2): "training is over" is no news after a fight won
+      else if(f0['tw:pending'] && !f0['seen:training_wheels_off'] && !dialoguesPending.has('training_wheels_off')){ // 2026-12-18 (STORYSAFE1): a refresh mid-beat leaves it unseen: it plays once from the next map visit
         s1lWhenFree(map).then(ok=>{ if(ok) playDialogue('training_wheels_off', {stage:true, once:true}); }); return; } }
     if(n === 0 && !(o && o.now) && !loadDialogueFlags()['seen:outskirts_reveal']) return;
     if(!(o && o.now) && storyTwoArrive(map)) return; // 2026-12-25 (STORY2): a story beat just reached goes first; the map's own lines come with the next visit
@@ -33412,7 +33423,6 @@ function openMapSheet(map, node, body){
 }
 function renderConquestSubTab(body){
   if(body && !body.isConnected) return; // 2026-12-08 (TESTFIX38): AUDIT2's bwGate can run this after the ref-decks file loads, when the view it was given has been replaced (the newer render draws it; this one threw on a null map list)
-  try{ uxgMapHint(); }catch(_){} // 2026-12-08 (UXG)
   // Until Tutorial II is won, the road starts in the Tutorial side map (2026-10-13).
   // 2026-10-22 (package TU, owner 11:58: "After completing T1, it doesn't progress. It's stuck there. (It might be because I reset my
   // account"): Admin Mode used to skip this, and Reset all keeps Admin Mode, so an admin's fresh account won T-0 and was sent to the
@@ -33457,7 +33467,7 @@ function renderConquestSubTab(body){
   // The world is hidden at first (2026-10-12, user: "When you defeat the 2nd map for the first time, you also see the world
   // expand, then you get to see the world map... (otherwise its hidden till then)"): no map list, no world map button.
   const worldOpen = worldRevealed();
-  if(worldOpen && !loadDialogueFlags()['world_revealed_toast'] && !adminModeEnabled){ setDialogueFlag('world_revealed_toast', true); setTimeout(()=>{ try{ showToast(TX('toast.the-world-opens-up-every-map'), 'ok'); /* 2026-10-19 (package U3): phones have the map strip again, along the top (desktop: the list on the left) */ SoundKit.mapOpen(); }catch(e){} }, 600); }
+  if(worldOpen && !loadDialogueFlags()['world_revealed_toast'] && !adminModeEnabled){ setDialogueFlag('world_revealed_toast', true); setTimeout(()=>{ try{ if(currentTab !== 'play' || matchState){ setDialogueFlag('world_revealed_toast', false); return; } /* 2026-12-31 (FIRSTHOUR2): it points at the map's name: said again on the next visit when the player has left */ showToast(TX('toast.the-world-opens-up-every-map'), 'ok'); /* 2026-10-19 (package U3): phones have the map strip again, along the top (desktop: the list on the left) */ SoundKit.mapOpen(); }catch(e){} }, 600); }
   document.body.classList.toggle('world-hidden', !worldOpen);
   // 2026-10-17 (user: "Tutorial only: You see the tutorials placed left and right (T1  T2), not anymore"): on the Tutorial map itself
   // T-0 and T-1 show as they always will (their own spots, the trail between them); only the Outskirts keep the opening look.
@@ -40558,7 +40568,7 @@ function showVersusOpener(map, node, myChar, enemyChar){
       <div class="vs-portrait ui14-vs-round">${avatarHTML(myAv, 84)}</div>
       <div class="vs-name ui16-name">${ui16NameHTML(myAv, myProfile ? myProfile.name : 'You')}</div>
       <div class="ui14-vs-map">🏰 ${escapeHtml(myChar && myChar.name || 'Bramble')}${deck ? ' · ' + escapeHtml(deck.name) : ''}</div>
-      ${(()=>{ try{ return `<div class="vs-lvl is-mine" title="Your battle rating"><small>Your BR</small><b>⚔ ${ui23MyBR()}</b></div>`; }catch(e){ return ''; } })()}
+      ${(()=>{ try{ return `<div class="vs-lvl is-mine" title="Your battle rating"><small>${escapeHtml(TX('ui.deck2-rating'))}</small><b>⚔ ${ui23MyBR()}</b></div>`; }catch(e){ return ''; } })()}
     </div>
     <div class="vs-mid"><span class="vs-mark">VS</span></div>
     <div class="vs-side vs-them ui14-vs-card ui16-vs-them${ui16Stage ? ' has-art' : ''}"${bgStyle}>
@@ -40566,7 +40576,7 @@ function showVersusOpener(map, node, myChar, enemyChar){
       <div class="ui14-vs-kicker vs-kind${isBoss ? ' vis3-kind-boss' : isElite ? ' vis3-kind-elite' : ''}">${map ? escapeHtml(skirmishCode(map.id, node.key)) + ' · ' : ''}${kindLabel}</div>
       ${ui16Stage || `<div class="vs-portrait vs-rival-ico ui14-vs-round" aria-hidden="true">${escapeHtml(node.icon || (enemyChar && enemyChar.icon) || '⚔️')}${isBoss && !/raid|final|world|mega/.test(node.kind || '') ? '<span class="vis3-skull-frame"></span>' : isElite ? '<span class="vis3-elite-frame"></span>' : ''}</div>`}
       <div class="vs-name">${escapeHtml(node.name)}</div>
-      ${(()=>{ try{ const ev = enemyDeckLevel(node), mine = ui23MyBR(); return `<div class="vs-lvl ${deckLevelGapClass(ev, mine)}" title="Enemy battle rating"><small>Their BR</small><b>⚔ ${ev}</b></div>`; }catch(e){ return ''; } })()}
+      ${(()=>{ try{ const ev = enemyDeckLevel(node), mine = ui23MyBR(); return `<div class="vs-lvl ${deckLevelGapClass(ev, mine)}" title="Enemy battle rating"><small>${escapeHtml(TX('ui.deck2-rating'))}</small><b>⚔ ${ev}</b></div>`; }catch(e){ return ''; } })()}
       ${'' /* UI16 (2026-11-02, note 9): no facts line any more (people, castle Health and Armour, leaders, CPU) */}
       <div class="vs-taunt">“${escapeHtml(tauntLine)}”</div>
       <i class="ui14-vs-timer" aria-hidden="true"><i style="animation-duration:${hold}ms"></i></i>
@@ -45450,7 +45460,7 @@ function renderMatchUI(){
           if(first && pick === 'both'){ try{ const bonus = (tutorialCfg && tutorialCfg.bothBonus) || STARTER_CFG_DEFAULT.bothBonus, b = getCardDefs()[bonus];
             if(b){ unlockCardForPlayer(b.id, 'tutorialBonus'); setTimeout(()=> showToast(TX('toast.for-choosing-both-joins-your-collection', {name: b.name}), 'ok'), 2600); }
             setTimeout(()=>{ try{ playDialogue('both_peace'); }catch(e){} }, 4200); }catch(e){} }
-          if(first){ let tw = 0; const twGo = ()=>{ try{ if(++tw < 60 && (storyWindowUp() || mapTitleHold() || window.__pl2MapReturnBusy)) return setTimeout(twGo, 400); playDialogue('training_wheels_off', {stage:true, once:true}); }catch(e){} }; setDialogueFlag('tw:pending', true); setTimeout(twGo, 900); } // 2026-12-17 (STORY1-STAGE): the first meeting after the tutorial's fights, on the stage once the map title, the veil and any window are gone (pl1XpOnMapSoon's busy check)
+          if(first){ let tw = 0; const twGo = ()=>{ try{ if(matchState) return; if(++tw < 60 && (storyWindowUp() || mapTitleHold() || window.__pl2MapReturnBusy)) return setTimeout(twGo, 400); playDialogue('training_wheels_off', {stage:true, once:true}); }catch(e){} }; setDialogueFlag('tw:pending', true); setTimeout(twGo, 900); } /* 2026-12-31 (FIRSTHOUR2): a player who taps Fight at once met it in the dock of his first fight, over its results and over the map; the next map visit has it (storyGuideArrive) */ // 2026-12-17 (STORY1-STAGE): the first meeting after the tutorial's fights, on the stage once the map title, the veil and any window are gone (pl1XpOnMapSoon's busy check)
         };
         // 2026-10-16: out of the fight first; the "two more cards" window pops in a moment later.
         // 2026-10-18 (package T, owner: "The bramblewood outskirts map title should wait till the player puts their new cards into the
@@ -53025,8 +53035,7 @@ async function resolveRoundCore(opts){
       // Errands (2026-10-12): sometimes someone on the road asks a favour once the result screen has settled.
       setTimeout(()=>{ try{ maybeOfferErrand(); }catch(e){} }, 2600);
       setTimeout(()=>{ try{ maybeOpenPitching(); }catch(e){} }, 3400); // held Lumber-cost cards arrive once pitching opens (2026-10-12)
-      // 2026-11-07 (package UI25, owner 07:55 #5): all the cards this win added are one message, N = their total (no per-card messages).
-      try{ const nWon = (m.conquestCardsEarned||[]).length + ((m.conquestBaseGrowth && m.conquestBaseGrowth.copies) || []).length; if(nWon > 0) setTimeout(()=>{ try{ showToast(TX('toast.card-added-to-your-collection', {n: nWon, s: nWon===1?'':'s'}), 'ok'); }catch(e){} }, 1200); }catch(e){}
+      // 2026-11-07 (package UI25, owner 07:55 #5): all the cards this win added are one message. 2026-12-31 (FIRSTHOUR2): that message is the results' own "Cards won"; the toast that said it again lay over their title and over the card's reveal
       { const d = diffUnlocks(unlockBefore, snapshotUnlocks(), m); m.unlockedFights = d.fights; m.unlockedActivities = d.acts; m.nextBattle = pickNextBattle(m, d.fights);
         m.openedMap = (d.acts.map(a=> CONQUEST_MAPS.find(x=> x.id === a.mapId)).find(x=> x && !x.sub) || {}).id || null; } // 2026-12-30 (NAVMAP2, A3)
       // Metal (item #6): "defeating the enemy leader" — every Boss/Raid Boss node is a named
@@ -56540,7 +56549,6 @@ document.addEventListener('keydown', e=>{
   const ok = document.querySelector('.coach-tip:not(.is-blocking) .coach-ok'); if(ok && !(window.BWA11y && BWA11y.stack().length)) ok.click();
 });
 function uxgLegendHTML(){ if(uxgSeen('legend', 3)) return ''; uxgBump('legend'); return `<p class="uxg-legend">${escapeHtml(TX('ui.uxg-stats-legend'))}</p>`; }
-function uxgMapHint(){ if(!loadTutorial2Done() || uxgSeen('map')) return; uxgBump('map'); setTimeout(()=> showToast(TX('ui.uxg-map-hint')), 1800); }
 document.addEventListener('click', e=>{ const t = e.target.closest && e.target.closest('.wls-compact > span'); if(t && t.title) showToast(t.title); });
 // 2026-09-26 ("is there any reward animation for finishing a skirmish, do it"): the win/loss
 // modal's own mount already pops in with a spring overshoot (see the hasGsap() block in
@@ -66362,7 +66370,7 @@ function renderHome(){
   if(!vl){ wireHomeMenuFlourish(root);
   wireHomeScene(root);
   try{ mountSceneShader(root.querySelector('.hs-back'), {scale: 0.5, intensity: 0.8}); }catch(e){}
-  startTipTicker(document.getElementById('homeTipTicker')); }
+  if(loadTutorialDone()) startTipTicker(document.getElementById('homeTipTicker')); } // 2026-12-31 (FIRSTHOUR2): "PvP tickets come back one an hour" was the first sentence a new player read
   setTimeout(()=>{ if((loadConquestProgress().completed || []).some(x=> !/^(m1|mtut):/.test(x))) whenLate(()=> pzCall('pzHome')); }, 1500); // 2026-12-25 (package PUZZLE2): a new player fetches nothing
 }
 // Home buttons go where they say (2026-10-15, user: "The home screen's buttons don't get you to where they point anymore. Instead,
@@ -69338,7 +69346,7 @@ function packRevealReady(){
   // never showed; it went straight to the swap window"): root cause, the packs opened the moment the results closed, while the new map's
   // veil and title banner were still due or playing (mapTitleHold), so the opener sat under / behind the banner, and a tap meant for the
   // banner landed on the opener. The order is now banner, then packs, then the swap window (which already waits for both).
-  try{ if(document.querySelector('.map-veil, .pl1-xp-float') || mapTitleHold() || (pl1XpPending && Date.now() - pl1XpPending.at < 15000 && !(typeof matchState !== 'undefined' && matchState))) return false; }catch(e){}
+  try{ if(document.querySelector('.map-veil, .pl1-xp-float') || mapTitleHold() || (pl1XpPending && currentTab === 'play' /* 2026-12-31 (FIRSTHOUR2): it fills on the map; on Home the pack came after 10 silent seconds */ && Date.now() - pl1XpPending.at < 15000 && !(typeof matchState !== 'undefined' && matchState))) return false; }catch(e){}
   return true;
 }
 // 2026-10-17 (user: "If you win a reward, and you press play again instead, you play again. At the end of playing, you open all the
@@ -71130,7 +71138,7 @@ function res3GrantLevelReward(k, L, quiet){
 function ui23LevelCardShown(results, L){
   const defs = getCardDefs(), list = results.filter(r=> r && defs[r.id]); if(!list.length) return;
   const wl = document.querySelector('.winloss-overlay');
-  if(!wl){ list.forEach(r=>{ try{ showToast('⭐ ' + TX('ui.ui23-level-card', {n: L, name: defs[r.id].name}), 'ok'); }catch(e){} }); return; }
+  if(!wl){ if(matchState){ setTimeout(()=> ui23LevelCardShown(results, L), 1500); return; } /* 2026-12-31 (FIRSTHOUR2): it lay over the hand in the next fight */ list.forEach(r=>{ try{ showToast('⭐ ' + TX('ui.ui23-level-card', {n: L, name: defs[r.id].name}), 'ok'); }catch(e){} }); return; }
   const tiles = list.map(r=> `<div class="rw-card is-unlock unlocked shown ui23-level-card" data-tip="${escapeAttr(TX('ui.ui23-level-card', {n: L, name: defs[r.id].name}))}">${cardTileHTML(defs[r.id], {inPlay:true, size:'full'})}${ui23CardTagsHTML(!!r.seenNew, !!r.isNew, 'rw-new')}</div>`).join('');
   const fan = wl.querySelector('.rw-unlocks .res3-fan');
   if(fan) fan.insertAdjacentHTML('beforeend', tiles);

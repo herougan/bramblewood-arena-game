@@ -4122,7 +4122,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.engprev-sure-miss": "This swing always misses {name}",
   "ui.uxg-stats-legend": "Damage you dealt, damage you took, your biggest hit in one round.",
   "ui.uxg-trek-tip": "🚐 Trek: a monthly pass with steady rewards.",
-  "ui.uxg-map-hint": "⚡ Fights cost Energy (1 back every 5 min). The 🚐 is a monthly rewards pass.",
   "ui.uxh-field-q": "A field effect changes how the fight plays. Its details unlock once you meet it in a fight.",
   "ui.skn-desperado": "Desperado",
   "ui.sk-desperado": "At a quarter of its Health or less: strikes twice and takes double damage.",

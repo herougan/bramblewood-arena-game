@@ -8,8 +8,7 @@ ok(/\/\* UXF:END \*\/\n\/\* UXG:BEGIN[\s\S]*\/\* UXG:END \*\//.test(tpl), 'UXG b
 ok(/\$\{uxgLegendHTML\(\)\}/.test(app) && /function uxgLegendHTML/.test(app), 'the fight stats carry a legend for the first results screens');
 ok(/id="uxgMapBtn"/.test(app) && /\['uxgMapBtn', 'wlNextMapBtn'\]\.forEach/.test(app), 'conquest results have a visible Back to the map button');
 ok(/trek\.title = TX\('ui\.uxg-trek-tip'\)/.test(app), 'the Trek icon has a tip'); // 2026-12-30 (NAVMAP2): no Road chip any more
-ok(/uxgMapHint\(\)/.test(app) && /uxgSeen\('map'\)/.test(app), 'the map says once what Energy and the Trek are');
-for(const k of ['stats-legend', 'trek-tip', 'map-hint']){ ok(tx.includes('"ui.uxg-' + k + '"'), 'text ui.uxg-' + k); }
-const fr = JSON.parse(R('lang/fr.json')); ok(fr['Fights cost Energy (1 back every 5 min). The 🚐 is a monthly rewards pass.'], 'fr row for the map hint');
+ok(!/uxgMapHint/.test(app) && /rel2_map0_hint/.test(app) && /Each fight costs ⚡ Energy/.test(tx), 'the first road visit has one hint, which names Energy'); // 2026-12-31 (FIRSTHOUR2): it had two at once, the second about the Trek
+for(const k of ['stats-legend', 'trek-tip']){ ok(tx.includes('"ui.uxg-' + k + '"'), 'text ui.uxg-' + k); }
 ok(/^## 2026-12-08 Package UXG/m.test(log), 'CHANGELOG entry'); // 2026-12-08 (coordinator): by heading; later entries push it past the first 4000 characters
 console.log(fail ? fail + ' failed' : 'uxg: all ok'); process.exit(fail ? 1 : 0);

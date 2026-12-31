@@ -3620,7 +3620,7 @@ var FxAutoLower = (function(){
     if(i <= 1){ done = true; stop(); return; }
     setFxLevel(FX_ORDER[i - 1]);
     try{ document.querySelectorAll('select[id^="fxSelect"]').forEach(x=>{ x.value = fxLevelSetting(); }); }catch(e){}
-    try{ showToast(TX('toast.effectsLowered')); }catch(e){}
+    try{ if(!(matchState && matchState.mode === 'tutorial')) showToast(TX('toast.effectsLowered')); }catch(e){}
     try{ if(window.__fxDebug) console.info('FxAutoLower: ' + lv + ' -> ' + FX_ORDER[i - 1] + ', avg ' + avg.toFixed(1) + ' ms'); }catch(e){}
   };
   return {
@@ -4126,6 +4126,7 @@ let ui12CloudInitDone = false;;
 let ui12ExpectCloud = ui12OauthReturning;;
 const ui12LoadT0 = Date.now();;
 let ui12CloudRetryN = 0;;
+const toastQ = [], toastUrgent = k=> /error|warn/.test(k || '');; let toastTimer = 0;;
 let cloudSessionUser = null;;
 let cloudOwnProfileRead = null;;
 const CLOUD_FR = c=> `asked:friendships!friendships_requester_id_fkey(${c}),got:friendships!friendships_addressee_id_fkey(${c}),invites:match_invites!match_invites_to_id_fkey`, CLOUD_WHO = 'id,display_name,rating,friend_code,last_seen_at';;

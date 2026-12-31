@@ -1786,7 +1786,7 @@ function res4LevelPackId(k){ return k === 'packT' ? res4PackTierId() : RES3_LEVE
 function ui23LevelCardShown(results, L){
   const defs = getCardDefs(), list = results.filter(r=> r && defs[r.id]); if(!list.length) return;
   const wl = document.querySelector('.winloss-overlay');
-  if(!wl){ list.forEach(r=>{ try{ showToast('⭐ ' + TX('ui.ui23-level-card', {n: L, name: defs[r.id].name}), 'ok'); }catch(e){} }); return; }
+  if(!wl){ if(matchState){ setTimeout(()=> ui23LevelCardShown(results, L), 1500); return; }   list.forEach(r=>{ try{ showToast('⭐ ' + TX('ui.ui23-level-card', {n: L, name: defs[r.id].name}), 'ok'); }catch(e){} }); return; }
   const tiles = list.map(r=> `<div class="rw-card is-unlock unlocked shown ui23-level-card" data-tip="${escapeAttr(TX('ui.ui23-level-card', {n: L, name: defs[r.id].name}))}">${cardTileHTML(defs[r.id], {inPlay:true, size:'full'})}${ui23CardTagsHTML(!!r.seenNew, !!r.isNew, 'rw-new')}</div>`).join('');
   const fan = wl.querySelector('.rw-unlocks .res3-fan');
   if(fan) fan.insertAdjacentHTML('beforeend', tiles);

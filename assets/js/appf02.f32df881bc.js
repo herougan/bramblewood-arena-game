@@ -462,6 +462,7 @@ async function maybeRemindSignIn(){
   if(isSignedIn() || !sbClient || !BW.signIn || !(isHostedOnline() || BW.packed)) return;
   if(!tutorialFullyDone()) return;
   if(typeof matchState!=='undefined' && matchState) return;
+  if(currentTab !== 'home') return;
   const overlay = document.getElementById('authGateOverlay');
   if(!overlay || !overlay.hidden) return;
   signInReminderShownThisLoad = true;
@@ -1981,7 +1982,6 @@ function res3FanHTML(tiles, kind){
     return `<div class="res3-g is-stack" style="--c:${behind}" role="group" aria-label="${escapeAttr(g[0].name + ' ×' + n)}">${Array.from({length: behind}, (_, i)=> `<div class="res3-copy" style="--k:${behind - i}" aria-hidden="true">${copy}</div>`).join('')}${g[0].html}<b class="res3-n" aria-hidden="true">×${n}</b></div>`; });
   return `<div class="rw-cards res3-fan res3-fan-${kind}" style="--g:${groups.length}">${groups.join('')}</div>`;
 }
-function uxgMapHint(){ if(!loadTutorial2Done() || uxgSeen('map')) return; uxgBump('map'); setTimeout(()=> showToast(TX('ui.uxg-map-hint')), 1800); }
 function pinBattleLog(log, force){ log = log || document.getElementById('battleLog'); if(force) battleLogPinned = true; if(log && battleLogPinned){ log.scrollTop = log.scrollHeight; log._setTop = log.scrollTop; } }
 function shakeEl(el){
   if(!el) return;

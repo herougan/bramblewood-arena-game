@@ -516,6 +516,13 @@ function loadMatchStats(){
 function ui12WhenCloudSettles(fn){ if(!ui12CloudLoading()){ fn(); return; } const t0 = Date.now(); const iv = setInterval(()=>{ if(!ui12CloudLoading() || Date.now() - t0 > 30000){ clearInterval(iv); try{ fn(); }catch(e){ console.error(e); } } }, 150); }
 function isHostedOnline(){ try{ return /^https?:$/.test(location.protocol); }catch(e){ return false; } }
 function setCloudPill(ok, label){ refreshAccountUI(); }
+function toastTurn(){
+  clearTimeout(toastTimer); const host = document.getElementById('toastHost'), t = host && host.firstElementChild;
+  if(!t){ const n = toastQ.shift(); if(n) showToast(n[0], n[1]); return; } if(t._out) return;
+  const left = t._at + (toastQ.length ? Math.min(4500, 900 + t.textContent.length * 55) : 4500) - Date.now();
+  if(left > 0){ toastTimer = setTimeout(toastTurn, left); return; }
+  t._out = true; t.classList.remove('show'); setTimeout(()=>{ t.remove(); stackSync(); toastTurn(); }, 400);
+}
 async function applySessionIdentityInner(user){
   if(cloudSyncSettledUid !== user.id) cloudSyncSettledUid = null;
   const uid = user.id;

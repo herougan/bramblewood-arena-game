@@ -10,7 +10,7 @@ const ROOT = path.join(__dirname, '..');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
 ok(/console1-2026-11-19/.test(fs.readFileSync(path.join(ROOT, 'tests/run-all.sh'), 'utf8')), 'run-all.sh lists this test');
 ok(/package CONSOLE1/.test(fs.readFileSync(path.join(ROOT, 'docs/CHANGELOG.md'), 'utf8')), 'CHANGELOG entry');
-ok(/const cap = innerWidth <= 560 \? 1 : 4,/.test(fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8')) && /while\(host\.children\.length >= cap\)/.test(fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8')), 'toasts: at most 4 on screen (1 on a phone) (a burst of level rewards covered the screen)');
+ok(/while\(toastQ\.length > 3\)/.test(fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8')), 'toasts: one on screen, at most 3 waiting (a burst of level rewards covered the screen)'); // 2026-12-31 (FIRSTHOUR2): was 4 at once, 1 on a phone
 
 // offline noise: a request the sandbox aborts, and the cloud layer saying so
 const NOISE = [/Failed to load resource/i, /net::ERR_(FAILED|INTERNET_DISCONNECTED|NAME_NOT_RESOLVED|BLOCKED)/i, /supabase|realtime|websocket|\bauth\b|auth\/v1|AuthApiError|AuthRetryableFetchError/i, /Failed to fetch|NetworkError|Load failed/i];
@@ -62,7 +62,7 @@ async function browser(){
         ok(/"quit":true/.test(had || '') && left, `${t} ${name}: won, and the win screen's Quit leaves the fight (${had}, left: ${left})`);
         await go(name, "(()=>{ if(matchState) endMatch(); switchTab('home'); return 1; })()", 600); };
       await go('home', `(()=>{ switchTab('home'); ${skip} return 1; })()`);
-      ok(await go('toast cap', "(()=>{ for(let i = 0; i < 10; i++) showToast('console1 ' + i, 'ok'); const h = document.getElementById('toastHost'); return h.children.length <= 4 && /console1 9/.test(h.lastElementChild.textContent); })()", 200), `${t} ten toasts at once leave the newest 4 on screen`);
+      ok(await go('toast cap', "(()=>{ for(let i = 0; i < 10; i++) showToast('console1 ' + i, 'ok'); const h = document.getElementById('toastHost'); return h.children.length === 1 && toastQ.length === 3 && /console1 9/.test(toastQ[2][0]); })()", 200), `${t} of ten toasts at once one shows and the newest 3 wait`); await go('toasts gone', "(()=>{ toastQ.length = 0; return 1; })()", 100);
       const conq = k=> `(()=>{ const m = CONQUEST_MAPS.find(m=> mapNumberOf(m.id)===${k} && !m.sub); conquestSelectedMap = m.id; playSubTab='conquest'; switchTab('play'); startConquestMatch(m.id, m.nodes.find(n=> n.kind==='skirmish').key, {skipEnergyCost:true}); return 1; })()`;
       await fight('Map 0 fight', conq(0));
       await fight('Map 5 fight', conq(5));
