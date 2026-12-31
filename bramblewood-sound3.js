@@ -14,9 +14,9 @@ const Sound3 = (()=>{
     const ab = await res.arrayBuffer(), OC = window.OfflineAudioContext || window.webkitOfflineAudioContext; let c; try{ c = new OC(1, 1, m.sr); }catch(e){ c = new OC(1, 1, SR); } // decoded at the file's own rate: a third less memory than at the speaker's
     const t1 = performance.now(), all = await new Promise((ok, no)=>{ const p = c.decodeAudioData(ab, ok, no); if(p && p.catch) p.catch(no); }), t2 = performance.now();
     const x = all.getChannelData(0), sr = all.sampleRate; let k = 0; for(let i = 1; i < sr*0.18; i++) if(x[i] > x[k]) k = i; if(x[k] < 0.3) throw new Error('no sync click'); const off = k - Math.round(0.05*sr);
-    let busy = 0, worst = 0, s0 = performance.now(); const lap = ()=>{ const d = performance.now() - s0; busy += d; worst = Math.max(worst, d); }; for(const z of row){ const a = Math.max(0, off + Math.round(z[0]*sr)), n = Math.min(x.length - a, Math.round(z[1]*sr)), b = c.createBuffer(1, n, sr); b.getChannelData(0).set(x.subarray(a, a + n)); z.buf = b;
+    let busy = 0, worst = 0, laps = 0, s0 = performance.now(); const lap = ()=>{ const d = performance.now() - s0; busy += d; laps++; worst = Math.max(worst, d); }; for(const z of row){ const a = Math.max(0, off + Math.round(z[0]*sr)), n = Math.min(x.length - a, Math.round(z[1]*sr)), b = c.createBuffer(1, n, sr); b.getChannelData(0).set(x.subarray(a, a + n)); z.buf = b;
       if(performance.now() - s0 > 4){ lap(); await new Promise(r=> setTimeout(r, 0)); s0 = performance.now(); } }
-    lap(); return {bytes: m.bytes, fetch: Math.round(t1 - t0), decode: Math.round(t2 - t1), page: Math.round(busy), worst: Math.round(worst), pieces: row.length}; }
+    lap(); return {bytes: m.bytes, fetch: Math.round(t1 - t0), decode: Math.round(t2 - t1), page: Math.round(busy), worst: Math.round(worst), laps, pieces: row.length}; }
 
   // ---- the cues
   const sizeOf = (dmg, heavy, castle)=> castle ? 'hitHQ' : heavy || dmg >= 8 ? 'hitL' : dmg >= 4 ? 'hitM' : 'hitS';
