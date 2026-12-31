@@ -22,8 +22,9 @@ Tools: `tools/perf/start_wait.js` (what a player waits, three devices), `tools/p
 | A13 | `version.json` | every 20 min and on return | keep (0.1 KB), join with the card-changes check | OPT2 | kept: 0.1 KB every 20 min |
 | A14 | Fight pictures (floors, frames, scenes, symbols, weather cards) | first fight 1,184 KB, of it nine symbol sheets 652 and five weather cards 347 | the fight's own | OPT8 | first fight 78 KB (Map 1's page 197, was 315); Map 20 with new cards 586 KB |
 | A15 | The first screen itself | paints after 1.5 s, a new player's button answers after 16.7 s (weak phone) | the page's own form, its few styles first | OPT5 A | 0.5 s and 0.8 s; the game behind the tap 22.2 to 19.9 s (good phone 7.6 to 6.1) |
-| A16 | Engine, simulator helpers, skill effects | 331 KB sent, of which the start runs 10 + 7 + 3 functions of 723 (`/tmp/opt9/cov.js`, guest and Home) | after the first screen, with a synchronous safety net | OPT5 B2 | running |
-| A17 | Shorter names in the scripts (esbuild) | saves 250 KB (9%) | only as a build step on the host: the tests read the scripts as they are written. After a release, if A16 is not enough | open | |
+| A16 | Engine, simulator helpers, skill effects | 331 KB sent, of which the start runs 10 + 7 + 3 functions of 723 (`/tmp/opt9/cov.js`, guest and Home) | after the first screen, with a synchronous safety net | OPT5 B2 | 229 KB leave the start (first download 2.73 to 2.51 MB, script 8.65 to 7.65); weak phone usable 18.3 to 12.5 s; 0 synchronous reads on 14 starts. Next: the app's functions that no start runs |
+| A17 | Shorter names in the scripts (esbuild) | saves 250 KB (9%) | only as a build step on the host: the tests read the scripts as they are written. After a release, if A16 is not enough. Whitespace alone: 118 KB | open | |
+| A18 | Files packed harder than the host does | brotli 11 instead of 5 saves 208 KB (11%) of the scripts | the host sends a `.br` file as it is, but users report scripts packed twice (`br, br`), which Safari cannot read (https://community.vercel.com/t/breaking-change-pre-compressed-assets-re-compressed-at-the-edge/18744): not worth a game that does not start on iPhones | left alone | |
 
 ## B. Server (Supabase, us-east-1; 24 ms of work, 240 ms a trip from Singapore)
 Last 24 h, edge log, one account in Admin Mode. Per-call table: `docs/perf/server-calls.md` (OPT2).

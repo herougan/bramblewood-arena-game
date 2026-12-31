@@ -200,7 +200,7 @@
    "now": 10.9,
    "target": 1.5,
    "unit": "MB",
-   "built": 8.7
+   "built": 7.6
   },
   {
    "name": "First download",
@@ -209,7 +209,7 @@
    "now": 4.8,
    "target": 1.2,
    "unit": "MB",
-   "built": 2.7
+   "built": 2.5
   },
   {
    "name": "Download after an update",
