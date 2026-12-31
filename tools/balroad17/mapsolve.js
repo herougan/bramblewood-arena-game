@@ -19,7 +19,7 @@ const size = d => Object.values(d).reduce((t, k) => t + k, 0), _k = new WeakMap(
 const [mLo, mHi] = arg('maps', '21-40').split('-').map(Number), only = (arg('fights', '') || '').split(',').filter(Boolean), picks = arg('picks') ? JSON.parse(fs.readFileSync(path.resolve(arg('picks')), 'utf8')) : {};
 let rs = (+arg('seed', 1) * 7919 + 13) >>> 0; const rand = () => { rs = (rs + 0x6D2B79F5) >>> 0; let t = rs; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }, pickOf = a => a[Math.floor(rand() * a.length)];
 // the fights of the range, their win rate now (the mean of the base files' seeds)
-const base = {}; if (arg('base')) rowsOf(arg('base')).forEach(r => { if (r.target == null || !r.curve || r.endless || r.map === 'mjd' || at(r) < mLo || at(r) > mHi) return; const k = r.map + ':' + r.key, o = base[k] = base[k] || Object.assign({}, r, { w: [] }); o.w.push(r.win); });
+const base = {}; if (arg('base')) rowsOf(arg('base')).forEach(r => { if (r.target == null || !r.curve || r.endless || (r.map === 'mjd' && !only.includes(r.code)) || at(r) < mLo || at(r) > mHi) return; const k = r.map + ':' + r.key, o = base[k] = base[k] || Object.assign({}, r, { w: [] }); o.w.push(r.win); });
 Object.values(base).forEach(o => { o.win = o.w.reduce((a, b) => a + b, 0) / o.w.length; });
 const maps = {}; Object.entries(base).forEach(([k, b]) => { (maps[b.map] = maps[b.map] || []).push(k); });
 const nodeOf = b => { const m = G.CONQUEST_MAPS.find(x => x.id === b.map); return { m, n: m.nodes.find(x => x.key === b.key) }; };
