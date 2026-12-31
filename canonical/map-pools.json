@@ -418,7 +418,8 @@
   "2026-12-31 (FOLD11) add collector-urchin on m7: off Pebble Beach by the owner's picks; an urchin among the corals, its Tide, Armor and Thorns already met (Maps 2, 2, 1)",
   "2026-12-31 (FOLD11) add hazel-coppice on mr: off Thistlewood by the owner's picks; a hazel under the redwoods, its Diurnal already met (Map 1)",
   "2026-12-31 (FOLD11) add mole-cricket-megaphone on mu: off Thistlewood by the owner's picks; a burrowing insect of the Hollow, its Inspire already met (Map 1)",
-  "2026-12-31 (FOLD11) drop field-vole off ml: first met on Map 0 now"
+  "2026-12-31 (FOLD11) drop field-vole off ml: first met on Map 0 now",
+  "2026-12-31 (FOLD11) add hawthorn-shieldbug on mtg: the orchard's defender (JJ28), since the owner took Guardian off the Lucky Hopper; its skills already met (Maps 3, 2)"
  ],
  "maps": {
   "m1": {
@@ -1681,7 +1682,8 @@
     "bee-forager",
     "bee-sentry",
     "dormouse",
-    "hedgehog-scout"
+    "hedgehog-scout",
+    "hawthorn-shieldbug"
    ],
    "submaps": {},
    "special": []

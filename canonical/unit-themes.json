@@ -1846,7 +1846,9 @@
     "home": [
      "mf"
     ],
-    "fights": {}
+    "fights": {
+     "mf": 2
+    }
    },
    "source": "map",
    "why": {
@@ -2081,7 +2083,7 @@
    "faction": "hives",
    "size": "tiny",
    "stage": 1,
-   "firstMap": 1,
+   "firstMap": 0,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -2105,7 +2107,7 @@
     "home": [],
     "fights": {}
    },
-   "source": "pack",
+   "source": null,
    "why": {
     "biome": "type Ants",
     "family": "species Insect",
@@ -2147,7 +2149,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mf": 12
+     "mf": 13
     }
    },
    "source": "pack",
@@ -15314,7 +15316,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mf": 12
+     "mf": 8
     }
    },
    "source": "pack",
@@ -25401,8 +25403,7 @@
    "rarity": "uncommon",
    "biomes": [
     "caves",
-    "meadow-forest",
-    "fungal"
+    "meadow-forest"
    ],
    "family": "myriapod",
    "sub": "Myriapod",
@@ -25411,8 +25412,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "medium",
-   "stage": 2,
-   "firstMap": 8,
+   "stage": 1,
+   "firstMap": 1,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -25435,12 +25436,12 @@
    "maps": {
     "home": [],
     "fights": {
-     "mu": 4
+     "mf": 4
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Cave; type Forest; fights mostly on fungal",
+    "biome": "type Cave; type Forest",
     "family": "species Myriapod",
     "faction": "default"
    }
@@ -37896,7 +37897,7 @@
    "faction": "wild",
    "size": "tiny",
    "stage": 1,
-   "firstMap": 3,
+   "firstMap": 1,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -37918,6 +37919,7 @@
    "maps": {
     "home": [],
     "fights": {
+     "mf": 4,
      "mq": 4
     }
    },
@@ -43188,7 +43190,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 1,
-   "firstMap": 1,
+   "firstMap": 2,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -43210,9 +43212,7 @@
    ],
    "maps": {
     "home": [],
-    "fights": {
-     "mf": 4
-    }
+    "fights": {}
    },
    "source": "pack",
    "why": {
@@ -46972,7 +46972,7 @@
      "mf"
     ],
     "fights": {
-     "mf": 3
+     "mf": 4
     }
    },
    "source": "map",
@@ -47097,8 +47097,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "fungal",
-    "meadow-forest"
+    "fungal"
    ],
    "family": "insect",
    "sub": "Insect",
@@ -47107,8 +47106,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 1,
-   "firstMap": 1,
+   "stage": 2,
+   "firstMap": 8,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -47133,12 +47132,12 @@
      "mu"
     ],
     "fights": {
-     "mf": 4
+     "mu": 4
     }
    },
    "source": "map",
    "why": {
-    "biome": "home map mu; fights mostly on meadow-forest",
+    "biome": "home map mu",
     "family": "species Insect",
     "faction": "default"
    }
@@ -50812,7 +50811,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 1,
-    "health": 6,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -54349,12 +54348,10 @@
    "nameProposal": true,
    "icon": "🐛",
    "status": "proposed",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "biomes": [
     "caves",
-    "meadow-forest",
-    "fungal",
-    "volcanic-ash"
+    "meadow-forest"
    ],
    "family": "myriapod",
    "sub": "Myriapod",
@@ -54363,13 +54360,13 @@
    "subtype": null,
    "faction": "wild",
    "size": "large",
-   "stage": 4,
-   "firstMap": 40,
+   "stage": 2,
+   "firstMap": 9,
    "body": {
     "cost": 2,
     "wait": 2,
     "attack": 3,
-    "health": 16,
+    "health": 15,
     "dmg": "physical",
     "resist": []
    },
@@ -54381,7 +54378,7 @@
    ],
    "maps": {
     "home": [
-     "m11"
+     "mn"
     ],
     "fights": {}
    },
@@ -54397,12 +54394,12 @@
     "rarityStep": 1,
     "eff": {
      "attack": 1,
-     "health": 1.14
+     "health": 1.07
     },
-    "N": 31.71,
-    "N2": 175.41,
-    "x1": 25,
-    "x2": 48,
+    "N": 30.49,
+    "N2": 162.17,
+    "x1": 24,
+    "x2": 45,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -54413,7 +54410,7 @@
      "cost": 2,
      "wait": 2,
      "attack": 4,
-     "health": 17
+     "health": 16
     },
     "baseSkills": [
      [
@@ -54421,12 +54418,12 @@
       "perTurn→drawCard"
      ]
     ],
-    "map": "m11",
-    "mapName": "The Sundered Peak",
-    "mapNo": 40
+    "map": "mn",
+    "mapName": "The Glimmer Depths",
+    "mapNo": 9
    },
    "why": {
-    "biome": "Millipede's ground, later on The Sundered Peak (Map 40)",
+    "biome": "Millipede's ground, later on The Glimmer Depths (Map 9)",
     "family": "from Millipede",
     "faction": "from Millipede"
    }
@@ -55463,8 +55460,8 @@
    "body": {
     "cost": 1,
     "wait": 2,
-    "attack": 2,
-    "health": 16,
+    "attack": 1,
+    "health": 19,
     "dmg": "physical",
     "resist": []
    },
@@ -55491,13 +55488,13 @@
     "wait": 1,
     "rarityStep": 2,
     "eff": {
-     "attack": 2,
-     "health": 2.67
+     "attack": 1,
+     "health": 1.9
     },
     "N": 27.91,
     "N2": 135.89,
     "x1": 22,
-    "x2": 32,
+    "x2": 19,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -55508,7 +55505,7 @@
      "cost": 1,
      "wait": 2,
      "attack": 2,
-     "health": 12
+     "health": 18
     },
     "baseSkills": [
      [
@@ -57846,37 +57843,38 @@
    }
   },
   {
-   "id": "elder-hazel-coppice",
-   "name": "Old Hazel Coppice",
-   "internalName": "Elder Hazel Coppice",
+   "id": "elder-victoria-regia",
+   "name": "Old Victoria Regia",
+   "internalName": "Elder Victoria Regia",
    "nameProposal": true,
-   "icon": "🌳",
+   "icon": "🪷",
    "status": "proposed",
-   "rarity": "rare",
+   "rarity": "veryrare",
    "biomes": [
-    "meadow-forest"
+    "meadow-forest",
+    "river"
    ],
    "family": "plant",
    "sub": "Plant",
-   "animal": "dormouse",
-   "animalGroup": "mouse",
+   "animal": "frog",
+   "animalGroup": "frog",
    "subtype": "plant",
    "faction": "wild",
-   "size": "large",
+   "size": "huge",
    "stage": 4,
    "firstMap": 49,
    "body": {
-    "cost": 1,
-    "wait": 1,
-    "attack": 1,
-    "health": 15,
+    "cost": 2,
+    "wait": 3,
+    "attack": 4,
+    "health": 18,
     "dmg": "physical",
     "resist": []
    },
    "skills": [],
    "types": [
-    "Tree",
-    "Forest",
+    "Flora",
+    "Pond",
     "Plant"
    ],
    "maps": {
@@ -57888,7 +57886,7 @@
    "source": null,
    "variant": {
     "tier": "elder",
-    "of": "hazel-coppice",
+    "of": "victoria-regia",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
@@ -57896,13 +57894,13 @@
     "wait": 1,
     "rarityStep": 2,
     "eff": {
-     "attack": 1,
-     "health": 2.14
+     "attack": 1.33,
+     "health": 1.64
     },
-    "N": 23.32,
-    "N2": 94.87,
-    "x1": 18,
-    "x2": 15,
+    "N": 38.15,
+    "N2": 253.89,
+    "x1": 30,
+    "x2": 72,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -57910,14 +57908,18 @@
       "attack": 1.8,
       "health": 2
      },
-     "cost": 1,
-     "wait": 1,
-     "attack": 2,
-     "health": 14
+     "cost": 2,
+     "wait": 3,
+     "attack": 5,
+     "health": 20
     },
     "baseSkills": [
      [
-      "diurnal",
+      "bulldoze",
+      1
+     ],
+     [
+      "thorns",
       1
      ]
     ],
@@ -57926,9 +57928,9 @@
     "mapNo": 49
    },
    "why": {
-    "biome": "Hazel Coppice's ground, later on The Old Bramble (Map 49)",
-    "family": "from Hazel Coppice",
-    "faction": "from Hazel Coppice"
+    "biome": "Victoria Regia's ground, later on The Old Bramble (Map 49)",
+    "family": "from Victoria Regia",
+    "faction": "from Victoria Regia"
    }
   },
   {

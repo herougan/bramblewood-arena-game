@@ -696,7 +696,7 @@
     "mechanicLine": "none",
     "splashEffect": "none",
     "art": "art/cards/forager-ant.png",
-    "creatorNote": "2026-10-19 retune (server override folded): was 1/4 common (live server version of 2026-10-12; well under: 2A+H+S 34% -> 67% of N 21.8). 2026-10-21 (BF5): the owner's live edit of 2026-10-20 folded in (2/16; the file had 2/9 before the halving). 2026-10-19 halve (BF5): was 2/16. 2026-10-21 human pass I (owner's hub skill costs): 1/6 -> 1/7. 2026-10-31 SKILL2 re-fit: 1/7 -> 1/6, the skill re-pricing (BUDGET2-1) pushed it over (cap-1 use 0.91 of N before SKILL2, 1.08 with the new skill prices, now 0.99). 2026-11-06 (CONTENT12, CONTENT11-2 a): the owner's live edit of 2026-11-05 folded in (health 5, effects {\"triggers\":[{\"do\":\"gain\",\"on\":\"onAttack\",\"amount\":1,\"resource\":\"lumber\"}]}). 2026-12-03 (BUDGET3b re-fit, owner 07:41 on BUDGET3-1: \"Decision for 11 cards: a.\"): over L1 85% L3 79% L10 97% -> L1 85% L3 79% L10 97%; 1/5 -> 1/5; levelBonus 4:0/2 7:1/0 10:0/1 -> 4:0/1 7:1/0 8:0/1 10:0/1 (skills and their levels kept). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/5 -> 1/4 (Level 10 2/8 -> 2/8); use L1 77% L3 72% L10 97%. 2026-12-03 (BUFF1b, BUFF1-1 a: the owner's weak cards buffed the same way, numbers into range): 1/4 -> 1/5 (Level 10 2/8 -> 2/8); use L1 77% L3 72% L10 97% -> L1 85% L3 79% L10 97% (as far as its caps allow). 2026-12-31 (FOLD11): source null -> {\"kind\":\"pack\",\"tier\":1,\"map\":\"mf\"} (first met on Map 1).",
+    "creatorNote": "2026-10-19 retune (server override folded): was 1/4 common (live server version of 2026-10-12; well under: 2A+H+S 34% -> 67% of N 21.8). 2026-10-21 (BF5): the owner's live edit of 2026-10-20 folded in (2/16; the file had 2/9 before the halving). 2026-10-19 halve (BF5): was 2/16. 2026-10-21 human pass I (owner's hub skill costs): 1/6 -> 1/7. 2026-10-31 SKILL2 re-fit: 1/7 -> 1/6, the skill re-pricing (BUDGET2-1) pushed it over (cap-1 use 0.91 of N before SKILL2, 1.08 with the new skill prices, now 0.99). 2026-11-06 (CONTENT12, CONTENT11-2 a): the owner's live edit of 2026-11-05 folded in (health 5, effects {\"triggers\":[{\"do\":\"gain\",\"on\":\"onAttack\",\"amount\":1,\"resource\":\"lumber\"}]}). 2026-12-03 (BUDGET3b re-fit, owner 07:41 on BUDGET3-1: \"Decision for 11 cards: a.\"): over L1 85% L3 79% L10 97% -> L1 85% L3 79% L10 97%; 1/5 -> 1/5; levelBonus 4:0/2 7:1/0 10:0/1 -> 4:0/1 7:1/0 8:0/1 10:0/1 (skills and their levels kept). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/5 -> 1/4 (Level 10 2/8 -> 2/8); use L1 77% L3 72% L10 97%. 2026-12-03 (BUFF1b, BUFF1-1 a: the owner's weak cards buffed the same way, numbers into range): 1/4 -> 1/5 (Level 10 2/8 -> 2/8); use L1 77% L3 72% L10 97% -> L1 85% L3 79% L10 97% (as far as its caps allow). 2026-12-31 (FOLD11): on Thistlewood's list by the owner's picks; it stays a Base card (every player has it).",
     "levelBonus": {
       "7": {
         "attack": 1,
@@ -708,11 +708,6 @@
       "10": {
         "health": 1
       }
-    },
-    "source": {
-      "kind": "pack",
-      "tier": 1,
-      "map": "mf"
     }
   },
   {

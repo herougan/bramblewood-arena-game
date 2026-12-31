@@ -536,12 +536,12 @@
  "_yesRead": "card_overrides __cfg:map-picks:* rows, read-only, 2026-11-20",
  "mf": [
   {
-   "id": "worker-ant",
-   "why": "Wood ants join the soldier ants"
+   "id": "earthworm",
+   "why": "Earthworm turns the soil under the hedge"
   },
   {
-   "id": "chipmunk-forager",
-   "why": "Chipmunk rides with the Chipmunk Cavalry"
+   "id": "field-vole",
+   "why": "Field vole runs the hedge bottoms"
   }
  ],
  "mq": [

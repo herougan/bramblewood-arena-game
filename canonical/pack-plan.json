@@ -91,7 +91,7 @@
    "todayRule": "Pack 1: basic-pack cards whose first map list opens on Maps 0-6 (PACK_MAPS_PER_TIER 7), plus canonical/pack-extras.json \"1\" (empty)",
    "zone": "A",
    "current": {
-    "count": 64,
+    "count": 63,
     "cards": [
      "anhinga-spearbird",
      "anvil-thrush",
@@ -113,7 +113,6 @@
      "farm-dog",
      "fiddler-crab-swarm",
      "field-vole",
-     "forager-ant",
      "gannet-nestweaver",
      "glintsnatch-magpie",
      "great-crested-grebe",
@@ -160,7 +159,7 @@
     ]
    },
    "inProposedZone": {
-    "count": 63,
+    "count": 62,
     "cards": [
      "alligator-gar",
      "anhinga-spearbird",
@@ -182,7 +181,6 @@
      "farm-dog",
      "fiddler-crab-swarm",
      "field-vole",
-     "forager-ant",
      "gannet-nestweaver",
      "grey-seal-bull",
      "gull-thief",
@@ -363,7 +361,7 @@
      }
     ]
    },
-   "proposedCount": 73
+   "proposedCount": 72
   },
   "silver": {
    "kind": "shop",
@@ -971,7 +969,7 @@
    "todayRule": "PACKFAC1 (2026-12-16): pool 97 = every card of Packs 1-5 plus the 8 Hamper cards (pool 98); 5 cards, 135 Maple Leaves, Pack 6 odds; sold and shown first once Map 41 is cleared",
    "zone": null,
    "current": {
-    "count": 415,
+    "count": 414,
     "cards": [
      "acacia-giraffe",
      "acorn-pelter-squirrel",
@@ -1101,7 +1099,6 @@
      "firetail-trickster",
      "fishing-cat",
      "flashlight-fish",
-     "forager-ant",
      "fox-kit",
      "fox-warchief",
      "frost-thistle-lynx",
@@ -1394,7 +1391,7 @@
     "add": [],
     "remove": []
    },
-   "proposedCount": 415
+   "proposedCount": 414
   },
   "pack4": {
    "kind": "unsold",
@@ -1990,7 +1987,7 @@
    "todayRule": "cardSourceOf kind \"base\" (no source, or unlocked); one copy of each (bar the tutorial base) is in the faction pool",
    "zone": null,
    "current": {
-    "count": 42,
+    "count": 43,
     "cards": [
      "acorn-chipmunk",
      "ant-scout",
@@ -2010,6 +2007,7 @@
      "duckling",
      "earthworm",
      "fleetfootd",
+     "forager-ant",
      "garden-snail",
      "greyplume-fledgling",
      "guppy",
@@ -2040,7 +2038,7 @@
     "add": [],
     "remove": []
    },
-   "proposedCount": 42
+   "proposedCount": 43
   }
  },
  "achievements": {
@@ -2271,8 +2269,8 @@
   "sourcesToday": {
    "faction": 85,
    "skirmish-unique": 154,
-   "pack": 397,
-   "base": 23,
+   "pack": 396,
+   "base": 24,
    "none": 218,
    "reward": 16,
    "pack-unique": 26,
@@ -2282,8 +2280,8 @@
   "sourcesProposed": {
    "faction": 86,
    "skirmish-unique": 154,
-   "pack": 426,
-   "base": 23,
+   "pack": 425,
+   "base": 24,
    "none": 190,
    "achievement": 17,
    "pack-unique": 20,
@@ -2293,12 +2291,12 @@
   },
   "packCounts": {
    "bronze": {
-    "now": 64,
-    "inProposedZone": 63,
+    "now": 63,
+    "inProposedZone": 62,
     "add": 11,
     "remove": 0,
     "movedIn": 3,
-    "proposed": 73
+    "proposed": 72
    },
    "silver": {
     "now": 69,
@@ -2324,11 +2322,11 @@
     "proposed": 10
    },
    "world1": {
-    "now": 415,
+    "now": 414,
     "add": 0,
     "remove": 0,
     "movedIn": 0,
-    "proposed": 415
+    "proposed": 414
    },
    "pack4": {
     "now": 94,
@@ -2367,11 +2365,11 @@
     "proposed": 18
    },
    "base": {
-    "now": 42,
+    "now": 43,
     "add": 0,
     "remove": 0,
     "movedIn": 0,
-    "proposed": 42
+    "proposed": 43
    }
   }
  },
@@ -2669,19 +2667,12 @@
    "flag": "unobtainable: on no map list"
   },
   "forager-ant": {
-   "source": "pack",
+   "source": "base",
    "where": [
-    "pack:bronze",
-    "pack:world1",
+    "base",
+    "faction-pool:base (1 copy)",
     "list:mf@1"
-   ],
-   "proposed": {
-    "source": "pack",
-    "where": [
-     "pack:bronze",
-     "list:mf@1"
-    ]
-   }
+   ]
   },
   "soldier-ant": {
    "source": "pack",
@@ -10965,7 +10956,8 @@
     "first-clear:mu:7-3",
     "list:mu@8",
     "list:mz@10",
-    "list:m4@9"
+    "list:m4@9",
+    "list:mtg@11"
    ],
    "proposed": {
     "source": "pack",
@@ -10974,7 +10966,8 @@
      "first-clear:mu:7-3",
      "list:mu@8",
      "list:mz@10",
-     "list:m4@9"
+     "list:m4@9",
+     "list:mtg@11"
     ]
    }
   },
