@@ -272,7 +272,8 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=0d8420e165", "es": "assets/lang/es.js?v=408e2e1249", "fr": "assets/lang/fr.js?v=34cea65905", "id": "assets/lang/id.js?v=beff09ea1c", "it": "assets/lang/it.js?v=6ef47c551a", "ja": "assets/lang/ja.js?v=6b29d65216", "ko": "assets/lang/ko.js?v=cdb693dee2", "pt": "assets/lang/pt.js?v=d19772aa52", "ta": "assets/lang/ta.js?v=911d2f1a61", "tl": "assets/lang/tl.js?v=cdd8abc01b", "zh-Hans": "assets/lang/zh-Hans.js?v=1f3c96462b", "zh-Hant": "assets/lang/zh-Hant.js?v=f6be115ce3"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{}'); }catch(e){ return {}; } })();
+const packUrl = (code, part)=> ((window.__BW_LANG || {})[part] || (part === 'first' ? PACK_URLS : {}))[code];
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -359,11 +360,20 @@ function setFont(code){
 function loadPack(code){
   return new Promise(res=>{
     if(code === 'en' || window.BW_LANG_PACKS[code]) return res(window.BW_LANG_PACKS[code] || null);
-    const url = PACK_URLS[code]; if(!url) return res(null);
+    const url = packUrl(code, 'first'); if(!url) return res(null);
     const s = document.createElement('script'); s.src = url; s.async = true;
     s.onload = ()=> res(window.BW_LANG_PACKS[code] || null); s.onerror = ()=> res(null);
     document.head.appendChild(s);
   });
+}
+const restIn = {};
+function loadRest(code, again){
+  if(!packUrl(code, 'rest') || restIn[code] || lang !== code) return; restIn[code] = 1;
+  (typeof window.bwLateAll === 'function' ? window.bwLateAll().catch(()=>{}) : Promise.resolve()).then(()=>{
+    const s = document.createElement('script'); s.src = packUrl(code, 'rest') + (again ? '&r=' + Date.now() : ''); s.async = true;
+    s.onload = ()=>{ if(lang !== code) return; trPack = null; applying = true; try{ walk(document.body); } finally { applying = false; } };
+    s.onerror = ()=>{ s.remove(); restIn[code] = 0; setTimeout(()=> loadRest(code, true), 15000); };
+    document.head.appendChild(s); });
 }
 const listeners = [];
 async function set(code){
@@ -376,6 +386,7 @@ async function set(code){
   applying = true; try{ walk(document.body); } finally { applying = false; }
   if(lang !== 'en') observe();
   listeners.forEach(fn=>{ try{ fn(lang); }catch(e){} });
+  loadRest(lang);
   return lang;
 }
 const api = {

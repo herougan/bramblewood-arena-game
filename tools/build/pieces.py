@@ -116,6 +116,23 @@ def words(texts, tables, start):
     rest = {k: v for k, v in texts.items() if k not in first}
     return js(first), "Object.assign(BW_TEXT,JSON.parse(%s));\nwindow.__BW_WORDS=JSON.parse(%s);\nif(typeof bwWordsApply==='function')bwWordsApply();\n__bwLateIn.words=1;\n" % (_js_string(js(rest)), _js_string(js(out)))
 
+def packs(packs, start, asset):
+    """2026-12-31 (package OPT15): each language pack in two files. First: the rows whose English stands in the start's files or texts (every three words
+    of it in a row; a text search of 13,000 rows takes 35 s). Then the rest, read after the late files (loadRest in bramblewood-i18n.js)."""
+    word = re.compile(r"\w+"); w = word.findall(start.replace("\\n", " "))
+    seen = {1: set(w), 2: set(zip(w, w[1:])), 3: set(zip(w, w[1:], w[2:]))}
+    def first(k):
+        q = word.findall(k)
+        return all(t in seen[3] for t in zip(q, q[1:], q[2:])) if len(q) > 2 else tuple(q) in seen[2] if len(q) == 2 else not q or q[0] in seen[1]
+    urls = {"first": {}, "rest": {}}; is_first = {}
+    for code, pack in packs.items():
+        for k in pack:
+            if k not in is_first: is_first[k] = first(k)
+        for part, js in (("first", "(window.BW_LANG_PACKS=window.BW_LANG_PACKS||{})[%s]=%s;\n"), ("rest", "Object.assign(window.BW_LANG_PACKS[%s],%s);\n")):
+            rows = {k: v for k, v in pack.items() if is_first[k] == (part == "first")}
+            urls[part][code] = asset("lang/%s.js" % code if part == "first" else "lang/%s.rest.js" % code, js % (json.dumps(code), json.dumps(rows, ensure_ascii=False, separators=(",", ":"))))
+    return urls
+
 def boot_tag(root, urls, fns, objs):
     """The page's script that knows the late files, in the order they are read."""
     order = [k for k in ("words", "style", "style2", "engine", "appl00", "core", "fx", "appl01", "appl02", "appl03") if k in urls]

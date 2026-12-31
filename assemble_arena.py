@@ -161,7 +161,7 @@ def data_uri_to_asset(rel_base, uri):
 # Language packs (2026-10-05): lang/<code>.json -> assets/lang/<code>.js, loaded on demand by
 # bramblewood-i18n.js (or all inlined with BW_INLINE=1).
 import glob as _glob
-_pack_urls, _inline_packs = {}, []
+_inline_packs, _packs = [], {}
 # 2026-10-18 (audit I2: about 360 card names were in no pack): card names live in their own files, lang/cards/<code>.json (same
 # {"English": "translation"} shape), merged into each built pack here; the main pack wins on a clash so a hand edit there sticks.
 # Both the assets/lang/<code>.js file and the BW_INLINE=1 copy are made from the merged pack. tools/i18n_cards.py reports coverage.
@@ -175,8 +175,8 @@ for _code in _pack_codes:
         if os.path.exists(_fp): _pack.update(json.load(open(_fp, encoding="utf-8")))
     _js = "(window.BW_LANG_PACKS=window.BW_LANG_PACKS||{})[%s]=%s;\n" % (json.dumps(_code), json.dumps(_pack, ensure_ascii=False, separators=(",", ":")))
     if INLINE: _inline_packs.append(_js)
-    else: _pack_urls[_code] = asset_url("lang/%s.js" % _code, _js.encode("utf-8"), "text/javascript")
-ghosts_src = ("".join(_inline_packs) if INLINE else "") + ghosts_src.replace("__LANG_PACK_URLS__", json.dumps(_pack_urls).replace("\\", "\\\\").replace("'", "\\'"), 1)
+    else: _packs[_code] = _pack  # written at the end, in two parts, once it is known what the start holds in English (pieces.packs)
+ghosts_src = ("".join(_inline_packs) if INLINE else "") + ghosts_src.replace("__LANG_PACK_URLS__", "{}", 1)
 # Emoji sets (2026-10-17, user: "For Emoji - use the best and free one ... fluent flat"): tools/emoji/sets/<set>.json (made by
 # tools/emoji/build_sets.py: only the ~540 emoji the game uses, svgo'd) -> assets/emoji/<set>.js, one file per set, which
 # EmojiStyle in arena_app.js loads only when that set is in use (Fluent Flat is the default). No CDN. Under BW_INLINE=1 they
@@ -869,7 +869,8 @@ if not INLINE:
     _start = out[:_a] + out[_b:] + open(SCRATCH + "tools/build/late_boot.js", encoding="utf-8").read() + "".join(open(SCRATCH + _f, encoding="utf-8").read() for _f in _re.findall(r'src="(assets/js/[^"]+)"', _eng_tags + _ftags))
     _first, _late_words = pieces.words(_texts, _tables, _start)
     _lurls["words"] = _js_asset("late-words", _late_words); _lurls["style"] = "__BW_STYLE_URL__"; _lurls["style2"] = "__BW_STYLE2_URL__"
-    _boot = pieces.boot_tag(SCRATCH, _lurls, _lfns, _lobjs)
+    _lang = pieces.packs(_packs, _start + _first, lambda rel, js: asset_url(rel, js.encode("utf-8"), "text/javascript"))
+    _boot = "<script>window.__BW_LANG=%s;</script>\n" % json.dumps(_lang) + pieces.boot_tag(SCRATCH, _lurls, _lfns, _lobjs)
     _app_tags = "\n".join([_build_tag, pieces.data_tags(_tables, _js_asset), _ftags])
     out = out[:_a] + _app_tags + out[_b + len("\n</script>"):]
     out = out.replace("__BW_LATE_BOOT__", _boot, 1)
