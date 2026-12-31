@@ -971,6 +971,7 @@ function dopaPump(){
 }
 function refreshLevelBadge(){ const el = document.getElementById('playerLevelBadge'); const L = playerLevelInfo(), prev = ui25LastBadge; ui25LastBadge = L;
   if(el){ el.outerHTML = levelBadgeHTML(L); try{ if(prev && (L.level > prev.level || (L.level === prev.level && L.into > prev.into)) && fxLevel() !== 'none' && !reducedMotion()) ui25AnimateBadge(document.getElementById('playerLevelBadge'), prev, L); }catch(e){} }
+  if(currentTab === 'home') try{ villageLevel(); }catch(e){}
   try{ res3CheckLevelTrack(); }catch(e){} }
 function saveQuestState(q){ try{ localStorage.setItem(QUESTS_KEY, JSON.stringify(q)); }catch(e){} }
 function bumpQuestCounter(counter, n){
@@ -1908,7 +1909,17 @@ function homeNextFight(){
 function villageGo(k, el){
   if(matchState && !matchState.over) return; const S = villageState(); try{ SoundKit.woodKnock(); }catch(e){}
   if(S.at[k] !== 1){ (S.lit[k] || VL[k].go)(); return; }
-  if(S.won.includes(k)) activateSpot(FEATURE_SPOTS.find(x=> x.key === VL[k].spot)); else{ if(el) denyShake(el); showToast(TX('toast.that-opens-up-later-keep-pushing')); }
+  if(S.won.includes(k)){ if(!el && featureUnlocked(VL[k].spot)) VL[k].go(); else villageSheet('open:' + k); }
+  else{ if(el) denyShake(el); showToast(TX('toast.that-opens-up-later-keep-pushing')); }
+}
+function villageLevel(){
+  const av = document.getElementById('nav3Avatar'); if(!av || !villageOn()) return; const L = playerLevelInfo(), was = villageLevel.was; villageLevel.was = L;
+  if(!av.querySelector('.vl-ring')) av.insertAdjacentHTML('beforeend', '<svg class="vl-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><circle cx="22" cy="22" r="20" pathLength="100"/></svg><b class="vl-lvl" aria-hidden="true"></b>');
+  const ring = av.querySelector('.vl-ring').lastChild, tag = av.querySelector('.vl-lvl'), at = x=> Math.max(0, Math.min(100, Math.round(100 * x.into / x.need))), dash = p=> p + ' 100', put = ()=>{ ring.style.strokeDasharray = dash(at(L)); tag.textContent = L.level; };
+  av.title = `${TX('ui.home-profile')} · ${_t('Level {n}', {n: L.level})} · ${L.into}/${L.need} XP`; if(!av.querySelector('.vl-lan')) av.setAttribute('aria-label', av.title);
+  if(!was || !(L.level > was.level || (L.level === was.level && L.into > was.into)) || reducedMotion() || !fxAtLeast('low') || !ring.animate){ put(); return; }
+  const run = (a, b, then)=>{ ring.style.strokeDasharray = dash(b); const an = ring.animate([{strokeDasharray: dash(a)}, {strokeDasharray: dash(b)}], {duration: 650, delay: 250, fill: 'backwards', easing: 'ease-out'}); if(then) an.onfinish = then; };
+  if(L.level > was.level){ tag.textContent = was.level; run(at(was), 100, ()=>{ if(villageLevel.was !== L) return; put(); run(0, at(L)); tag.animate([{transform: 'translateX(-50%) scale(1.5)'}, {transform: 'translateX(-50%)'}], {duration: 300}); }); } else{ tag.textContent = L.level; run(at(was), at(L)); }
 }
 function homeVillageHTML(rejoin){
   const nf = homeNextFight(), n = nf && nf.node, hour = villageNight() ? 'night' : currentTimeOfDay(); let face = '⚔️', cost = 0, can = true, act;
@@ -1918,7 +1929,7 @@ function homeVillageHTML(rejoin){
   else if(nf) act = `<button type="button" class="vl-go" id="homeFightBtn" data-energy-cost="${cost}"${can ? '' : ' aria-disabled="true"'} aria-label="${escapeAttr(_t('Fight') + ' · ' + cost + '⚡')}">${escapeHtml(_t('Fight'))} ⚔️</button>`;
   else act = `<button type="button" class="vl-go" data-hometab="play">${escapeHtml(_t('Play'))} ⚔️</button>`;
   const small = rejoin ? '' : nf ? TX('ui.vl-at', {n: mapNumberOf(nf.map.id), i: nf.done + 1, m: nf.map.nodes.filter(x=> x.kind !== 'tutorial').length}) : '', name = rejoin || (nf ? n.name : 'Road');
-  return `<div class="vl vl-${hour}"><div class="vl-view"><div class="vl-world"></div></div><button type="button" class="vl-plate" id="vlAge" aria-haspopup="dialog">${escapeHtml(TX('ui.vl-age-' + villageAge()))}</button>
+  return `<div class="vl vl-${hour}"><div class="vl-view"><div class="vl-world"></div></div><button type="button" class="vl-plate" id="vlAge" aria-haspopup="dialog">${escapeHtml(TX('ui.vl-age-' + villageState().stage))}</button>
     <section class="vl-dock" aria-label="${escapeAttr(TX('ui.uiux1c-next'))}"><span class="vl-foe" aria-hidden="true">${face}</span><p>${small ? `<small>${escapeHtml(small)}</small>` : ''}<b>${escapeHtml(name || '')}</b></p>${act}</section></div>`;
 }
 function loadItems(){
@@ -2503,6 +2514,3 @@ function expFxLines(fx){
     Object.keys(m.add || {}).forEach(k=> out.push(TX('ui.ex-fx-army-k', {who, skill: expSkillText(k, m.add[k])}))); }
   return out;
 }
-function vlPlay(steps, end){ vlSkip(); const timers = [], fin = ()=>{ timers.forEach(clearTimeout); vlPlay.end = null; end(); }, cue = n=>{ try{ if(n && SoundKit[n]) SoundKit[n](); }catch(e){} };
-  if(reducedMotion() || !fxAtLeast('low') || document.hidden){ cue(steps[0][2]); end(); return; }
-  vlPlay.end = fin; steps.forEach(([ms, f, c])=> timers.push(setTimeout(()=>{ cue(c); if(f) f(); }, ms))); timers.push(setTimeout(fin, steps.at(-1)[0])); }

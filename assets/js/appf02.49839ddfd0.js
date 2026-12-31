@@ -2139,9 +2139,11 @@ function adminReelBtn(root){
 }
 function villageOn(){ try{ return nav3Layout() === 'A' && localStorage.getItem(VL_MENU_KEY) !== 'list' && loadTutorialDone(); }catch(e){ return false; } }
 function villageState(){
-  const u = loadUnlocks().unlocked, p = loadConquestProgress(), S = {stage: villageAge(), at: {road: 2}, won: [], map: {}, forge: featureUnlocked('forge'), lit: villageLit(), night: villageNight()}; let next = false;
-  for(const k of ['camp', 'market', 'notice', 'library', 'arena', 'tavern']){ const sp = FEATURE_SPOTS.find(x=> x.key === VL[k].spot), open = !!u[sp.key], won = !open && spotAvailable(sp, p); S.map[k] = sp.mapNumber;
-    S.at[k] = open ? (VL[k].grown() ? 3 : 2) : won || !next ? 1 : 0; if(won) S.won.push(k); else if(!open) next = true;
+  const u = loadUnlocks().unlocked, p = loadConquestProgress(), f = loadDialogueFlags(), seen = k=> !f['vl:on'] || !!f['vl:' + k], age = villageAge(); let next = false;
+  const S = {stage: [4, 3, 2, 1].find(i=> i <= age && seen('age' + i)) || 0, age, at: {road: 2}, won: [], grow: [], map: {}, forge: !!u.forge && seen('forge'), lit: villageLit(), night: villageNight()};
+  if(u.forge && !S.forge) S.grow.push('forge');
+  for(const k of ['camp', 'market', 'notice', 'library', 'arena', 'tavern']){ const sp = FEATURE_SPOTS.find(x=> x.key === VL[k].spot), open = !!u[sp.key] && seen(k), won = !open && (!!u[sp.key] || spotAvailable(sp, p)), big = open && VL[k].grown(); S.map[k] = sp.mapNumber; if(big && !seen(k + '2')) S.grow.push(k);
+    S.at[k] = open ? (big && seen(k + '2') ? 3 : 2) : won || !next ? 1 : 0; if(won) S.won.push(k); else if(!open) next = true;
     if(k === 'camp'){ const f = spotAfterKeys(sp); S.camp = {n: f.filter(x=> p.completed.includes(conquestNodeId(sp.map, x))).length, m: f.length}; } }
   if(S.at.camp > 1 && expeditionOpen()) S.at.gate = 2;
   return S;
@@ -2393,4 +2395,3 @@ function dressEntrance(splash){
   }, 7000);
 }
 function mountEntranceShaders(){ document.querySelectorAll('.splash .entrance-bg').forEach(el=> mountSceneShader(el)); }
-function vlSkip(){ if(vlPlay.end) vlPlay.end(); }

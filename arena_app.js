@@ -26407,6 +26407,7 @@ function ui25AnimateBadge(el, from, to){
 }
 function refreshLevelBadge(){ const el = document.getElementById('playerLevelBadge'); const L = playerLevelInfo(), prev = ui25LastBadge; ui25LastBadge = L;
   if(el){ el.outerHTML = levelBadgeHTML(L); try{ if(prev && (L.level > prev.level || (L.level === prev.level && L.into > prev.into)) && fxLevel() !== 'none' && !reducedMotion()) ui25AnimateBadge(document.getElementById('playerLevelBadge'), prev, L); }catch(e){} }
+  if(currentTab === 'home') try{ villageLevel(); }catch(e){} // 2026-12-31 (VILLAGE2)
   try{ res3CheckLevelTrack(); }catch(e){} } // + RES3 (2026-10-26, B1): pays the level track
 // ---- Quests & statistics medals (2026-10-03, explicit: "Limited rewards to stop burnout. Daily
 // quests: Use 40 energy on Skirmishes, Use 3 tickets in PVP, Defeat 12 units. Then the next tier
@@ -44065,6 +44066,7 @@ function leaveMatchResumable(){
 function endMatch(opts){
   if(matchState && matchState.fxLib){ closeEffectsLibrary(); return; } // 🔬 the Effects library has no result to record (2026-10-14)
   if(matchState && matchState.coop && !(opts && opts.coopKeep)){ try{ gdClose(true); }catch(e){} return; } // 2026-10-28 (package COOP2): leaving a group-dungeon fight leaves its room (gdClose ends the match)
+  if(matchState) villageLost = matchState.winner === 1 ? 0 : -1; // 2026-12-31 (VILLAGE2)
   try{ packHoldForReplay = 0; }catch(e){} // 2026-10-17: leaving a fight lets held packs open (a Play again sets the hold again)
   standardMatchActive = false;
   if(matchState && matchState.openedMap) mapPaidNote(matchState); // 2026-12-30 (NAVMAP2)
@@ -66197,9 +66199,11 @@ const VL = {
 function villageNight(){ return currentTimeOfDay() === 'night' || loadAtmosphere() === 'moonlit'; }
 // what stands: 0 nothing, 1 a plot (the next one, or a fight won and not yet opened), 2 simple, 3 grown
 function villageState(){
-  const u = loadUnlocks().unlocked, p = loadConquestProgress(), S = {stage: villageAge(), at: {road: 2}, won: [], map: {}, forge: featureUnlocked('forge'), lit: villageLit(), night: villageNight()}; let next = false;
-  for(const k of ['camp', 'market', 'notice', 'library', 'arena', 'tavern']){ const sp = FEATURE_SPOTS.find(x=> x.key === VL[k].spot), open = !!u[sp.key], won = !open && spotAvailable(sp, p); S.map[k] = sp.mapNumber;
-    S.at[k] = open ? (VL[k].grown() ? 3 : 2) : won || !next ? 1 : 0; if(won) S.won.push(k); else if(!open) next = true;
+  const u = loadUnlocks().unlocked, p = loadConquestProgress(), f = loadDialogueFlags(), seen = k=> !f['vl:on'] || !!f['vl:' + k], age = villageAge(); let next = false; // vl:<place>, <place>2, forge, age<n>: shown in the village already; before the first visit (vl:on) everything counts as seen
+  const S = {stage: [4, 3, 2, 1].find(i=> i <= age && seen('age' + i)) || 0, age, at: {road: 2}, won: [], grow: [], map: {}, forge: !!u.forge && seen('forge'), lit: villageLit(), night: villageNight()};
+  if(u.forge && !S.forge) S.grow.push('forge');
+  for(const k of ['camp', 'market', 'notice', 'library', 'arena', 'tavern']){ const sp = FEATURE_SPOTS.find(x=> x.key === VL[k].spot), open = !!u[sp.key] && seen(k), won = !open && (!!u[sp.key] || spotAvailable(sp, p)), big = open && VL[k].grown(); S.map[k] = sp.mapNumber; if(big && !seen(k + '2')) S.grow.push(k);
+    S.at[k] = open ? (big && seen(k + '2') ? 3 : 2) : won || !next ? 1 : 0; if(won) S.won.push(k); else if(!open) next = true;
     if(k === 'camp'){ const f = spotAfterKeys(sp); S.camp = {n: f.filter(x=> p.completed.includes(conquestNodeId(sp.map, x))).length, m: f.length}; } }
   if(S.at.camp > 1 && expeditionOpen()) S.at.gate = 2;
   return S;
@@ -66219,12 +66223,16 @@ function villageLit(){
 }
 // a text with a name in it, in the player's language now: the signs are measured before the page translator sees them
 function vlT(k, o){ const s = TX('ui.vl-' + k, o); try{ return BramblewoodI18n.translate(s) || s; }catch(e){ return s; } }
-// one tap on a place, in the scene or in the bar
+// one tap on a place, in the scene (el: its sign) or in the bar
 function villageGo(k, el){
   if(matchState && !matchState.over) return; const S = villageState(); try{ SoundKit.woodKnock(); }catch(e){}
   if(S.at[k] !== 1){ (S.lit[k] || VL[k].go)(); return; }
-  if(S.won.includes(k)) activateSpot(FEATURE_SPOTS.find(x=> x.key === VL[k].spot)); else{ if(el) denyShake(el); showToast(TX('toast.that-opens-up-later-keep-pushing')); } // a won plot: the same first meeting as on the road
+  if(S.won.includes(k)){ if(!el && featureUnlocked(VL[k].spot)) VL[k].go(); else villageSheet('open:' + k); } // the bar goes in; the plot goes up first
+  else{ if(el) denyShake(el); showToast(TX('toast.that-opens-up-later-keep-pushing')); }
 }
+// the other door: a place met on the road (waySpot's last button) goes up in the village, then you go in. False: not a place of the village, or it stands
+let villageDoorK = '', villageLost = 0; // villageLost: -1 a fight was just lost or left; then the visit (tabSwitchSeq) on which nothing plays (rule 6)
+function villageDoor(spot){ const k = villageOn() && Object.keys(VL).find(x=> VL[x].spot === spot.key); if(!k || !villageState().won.includes(k)) return false; villageDoorK = k; exitConquestImmersive(); switchTab('home'); return true; }
 function villageSheet(k){ return Promise.resolve(renderVillage(k)).catch(()=>{}); } // without the scene's file (offline) the bar and Fight still work; the table above runs at load: a name used there would keep the scene out of its group
 function villageRoad(){ const nf = homeNextFight(); if(nf){ conquestSelectedMap = nf.map.id; conquestSelectedNodeKey = null; } homeGo('play'); }
 const VL_LAMP = '<svg class="vl-lan" viewBox="0 0 11 13" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h3v1h1v1h1v1h1v8H9v1H2v-1H1V3h1V2h1V1h1z"/><path fill="#f2c94c" d="M3 4h5v6H3z"/><path fill="#fff6e4" d="M4 5h2v3H4z"/><path fill="#e8a04a" d="M3 9h5v1H3z"/></svg>';
@@ -66233,10 +66241,20 @@ function villageLamps(){
   clearTimeout(villageLamps.t); if(villageOn() && !lateReady()){ villageLamps.t = setTimeout(villageLamps, 800); return; }
   const lit = villageOn() ? villageLit() : {}, put = (b, k, name)=>{ const has = b.querySelector('.vl-lan'); if(!!lit[k] === !!has) return; if(has){ has.remove(); b.removeAttribute('aria-label'); if(name) b.setAttribute('aria-label', name); }
     else{ b.insertAdjacentHTML('beforeend', VL_LAMP); b.setAttribute('aria-label', vlT('lit', {place: _t(name || VL[k].name())})); } };
-  document.querySelectorAll('#nav3Tabs [data-n3]').forEach(b=>{ const k = VL_BAR[b.dataset.n3]; if(k) put(b, k); }); const av = document.getElementById('nav3Avatar'); if(av) put(av, 'you', TX('ui.home-profile'));
+  document.querySelectorAll('#nav3Tabs [data-n3]').forEach(b=>{ const k = VL_BAR[b.dataset.n3]; if(k) put(b, k); }); const av = document.getElementById('nav3Avatar'); if(av) put(av, 'you', av.title || TX('ui.home-profile'));
   const el = document.querySelector('#view-home .vl'), of = o=> Object.keys(o).sort().join(); if(el && el.vl && currentTab === 'home' && !matchState && of(el.vl.S.lit) !== of(lit)) villageSheet(el);
 }
 bwLoop(()=> villageLamps(), 20000, ()=> currentTab === 'home' && !matchState && villageOn());
+// your level on the main menu: a thin ring of XP round your picture, the number on a wooden tag. It grows once, from what Home showed last (the level-up itself was cheered on the result screen: rule 5)
+function villageLevel(){
+  const av = document.getElementById('nav3Avatar'); if(!av || !villageOn()) return; const L = playerLevelInfo(), was = villageLevel.was; villageLevel.was = L;
+  if(!av.querySelector('.vl-ring')) av.insertAdjacentHTML('beforeend', '<svg class="vl-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><circle cx="22" cy="22" r="20" pathLength="100"/></svg><b class="vl-lvl" aria-hidden="true"></b>');
+  const ring = av.querySelector('.vl-ring').lastChild, tag = av.querySelector('.vl-lvl'), at = x=> Math.max(0, Math.min(100, Math.round(100 * x.into / x.need))), dash = p=> p + ' 100', put = ()=>{ ring.style.strokeDasharray = dash(at(L)); tag.textContent = L.level; };
+  av.title = `${TX('ui.home-profile')} · ${_t('Level {n}', {n: L.level})} · ${L.into}/${L.need} XP`; if(!av.querySelector('.vl-lan')) av.setAttribute('aria-label', av.title);
+  if(!was || !(L.level > was.level || (L.level === was.level && L.into > was.into)) || reducedMotion() || !fxAtLeast('low') || !ring.animate){ put(); return; }
+  const run = (a, b, then)=>{ ring.style.strokeDasharray = dash(b); const an = ring.animate([{strokeDasharray: dash(a)}, {strokeDasharray: dash(b)}], {duration: 650, delay: 250, fill: 'backwards', easing: 'ease-out'}); if(then) an.onfinish = then; };
+  if(L.level > was.level){ tag.textContent = was.level; run(at(was), 100, ()=>{ if(villageLevel.was !== L) return; put(); run(0, at(L)); tag.animate([{transform: 'translateX(-50%) scale(1.5)'}, {transform: 'translateX(-50%)'}], {duration: 300}); }); } else{ tag.textContent = L.level; run(at(was), at(L)); }
+}
 function homeVillageHTML(rejoin){
   const nf = homeNextFight(), n = nf && nf.node, hour = villageNight() ? 'night' : currentTimeOfDay(); let face = '⚔️', cost = 0, can = true, act;
   if(nf){ cost = n.virtual || n.pro ? 0 : fightEnergyCost(nf.map, n); can = currentEnergy() >= cost; face = n.icon || face;
@@ -66245,7 +66263,7 @@ function homeVillageHTML(rejoin){
   else if(nf) act = `<button type="button" class="vl-go" id="homeFightBtn" data-energy-cost="${cost}"${can ? '' : ' aria-disabled="true"'} aria-label="${escapeAttr(_t('Fight') + ' · ' + cost + '⚡')}">${escapeHtml(_t('Fight'))} ⚔️</button>`; // the cost is put on it from data-energy-cost, as on every Fight
   else act = `<button type="button" class="vl-go" data-hometab="play">${escapeHtml(_t('Play'))} ⚔️</button>`;
   const small = rejoin ? '' : nf ? TX('ui.vl-at', {n: mapNumberOf(nf.map.id), i: nf.done + 1, m: nf.map.nodes.filter(x=> x.kind !== 'tutorial').length}) : '', name = rejoin || (nf ? n.name : 'Road');
-  return `<div class="vl vl-${hour}"><div class="vl-view"><div class="vl-world"></div></div><button type="button" class="vl-plate" id="vlAge" aria-haspopup="dialog">${escapeHtml(TX('ui.vl-age-' + villageAge()))}</button>
+  return `<div class="vl vl-${hour}"><div class="vl-view"><div class="vl-world"></div></div><button type="button" class="vl-plate" id="vlAge" aria-haspopup="dialog">${escapeHtml(TX('ui.vl-age-' + villageState().stage))}</button>
     <section class="vl-dock" aria-label="${escapeAttr(TX('ui.uiux1c-next'))}"><span class="vl-foe" aria-hidden="true">${face}</span><p>${small ? `<small>${escapeHtml(small)}</small>` : ''}<b>${escapeHtml(name || '')}</b></p>${act}</section></div>`;
 }
 // the avatar's rows in village mode: you, and the people; the Expedition and the Trek until their place stands
@@ -66271,7 +66289,7 @@ function renderHome(){
         : loadTutorialDone() || adminModeEnabled || devModeEnabled ? homeV2HTML({rejoin, arenaHome, raidHome, dgHome, drLabel}) /* 2026-12-18 (UIUX1-C): ribbon, sheet, chips, tray; the list of 7 is in More */ : homeLockHTML()}
       <p class="home-discover-hint tip-ticker" id="homeTipTicker" aria-live="polite"></p>
     </div>`;
-  if(vl){ document.body.classList.toggle('vl-night', villageNight()); root.querySelector('#vlAge').onclick = ()=>{ try{ SoundKit.woodKnock(); }catch(e){} villageSheet('ages'); }; villageLamps(); villageSheet(root.querySelector('.vl')); }
+  if(vl){ document.body.classList.toggle('vl-night', villageNight()); villageLevel(); root.querySelector('#vlAge').onclick = ()=>{ try{ SoundKit.woodKnock(); }catch(e){} villageSheet('ages'); }; villageLamps(); villageSheet(root.querySelector('.vl')); }
   else{ nav5Wire(root); adminReelBtn(root); }
   root.querySelectorAll('[data-hometab]').forEach(b=> b.addEventListener('click', ()=>{ const t = b.getAttribute('data-hometab');
     if(t === 'tavern') openTavern(); else homeGo(t); }));

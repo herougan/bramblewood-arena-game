@@ -6004,6 +6004,7 @@ function leaveMatchResumable(){
 function endMatch(opts){
   if(matchState && matchState.fxLib){ closeEffectsLibrary(); return; }
   if(matchState && matchState.coop && !(opts && opts.coopKeep)){ try{ gdClose(true); }catch(e){} return; }
+  if(matchState) villageLost = matchState.winner === 1 ? 0 : -1;
   try{ packHoldForReplay = 0; }catch(e){}
   standardMatchActive = false;
   if(matchState && matchState.openedMap) mapPaidNote(matchState);
