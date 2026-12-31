@@ -45,5 +45,5 @@ ok(/bwDrawSoon\(ambLoop\)/.test(rd('bramblewood-fx-e.js')), 'the map\'s air draw
 // 6. the pills are written when they change, not every second
 { const f = new Function(A.slice(A.indexOf('function htmlOnce('), A.indexOf('\n', A.indexOf('function htmlOnce('))) + '; return htmlOnce;')(); let w = 0; const el = {set innerHTML(v){ w++; }}; f(el, 'a'); f(el, 'a'); f(null, 'a'); f(el, 'b'); ok(w === 2 && !/innerHTML *!== *(html|h)\b/.test(noCom(A)), 'htmlOnce writes the same markup once'); }
 // 7. sounds (LAG5): a warmed cue goes into the queue, one buffer an idle moment, both noise takes; the castle's hit is warmed
-ok(/if\(warming\)\{ bakeQ\.push\(\[key, make\]\); return null; \}/.test(A) && /if\(warming\)\{ \[0, 1\]\.forEach\(t=> bakedBuf\(c, base \+ t/.test(A) && /curHQ = true; try\{ K\.hitAt\(4, true\); \}finally\{ curHQ = false; \}/.test(A), 'the first hits of a fight find their sounds baked');
+ok(/if\(warming\)\{ bakeQ\.push\(\[key, fn, \.\.\.args\]\); return null; \}/ /* SOUNDW1: the baker takes its arguments */.test(A) && /if\(warming\)\{ \[0, 1\]\.forEach\(t=> bakedBuf\(c, base \+ t/.test(A) && /curHQ = true; try\{ K\.hitAt\(4, true\); \}finally\{ curHQ = false; \}/.test(A), 'the first hits of a fight find their sounds baked');
 console.log(fail ? `lag4: ${fail} of ${n} FAILED` : `lag4: all ${n} checks passed`); process.exit(fail ? 1 : 0);

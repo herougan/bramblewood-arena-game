@@ -119,7 +119,7 @@ const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell
     pg.on('pageerror', e=> errs.push(String(e))); await pg.route(/^https?:\/\/(?!127\.0\.0\.1)/, r=> r.abort());
     await pg.addInitScript("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1');");
     await pg.goto('http://127.0.0.1:' + srv.address().port + '/index.html', {waitUntil: 'domcontentloaded', timeout: 180000});
-    await pg.waitForFunction("typeof abilityBadges === 'function' && typeof pips2State === 'function'", null, {timeout: 180000});
+    await pg.waitForFunction("typeof abilityBadges === 'function' && typeof pips2State === 'function' && (typeof bwLateIn !== 'function' || bwLateIn())", null, {timeout: 180000});
     const st = await pg.evaluate(()=>{ const bc = {when: ['death']}, E = {effectsOf: ()=> ({bloomCopy: bc}), bloomCopyConds: x=> x.when};
       matchState = {engine: E, players: {}}; let cur = null; const real = currentCardByUidSafe; window.currentCardByUidSafe = ()=> cur; // eslint-disable-line
       const html = (over, lv)=>{ cur = Object.assign({uid: 1, defId: 'x', hp: 1, maxHp: 1, wait: 0}, over); const t = document.createElement('div');
