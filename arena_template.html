@@ -15,6 +15,7 @@
     --accent:#8e5418; --accent-strong:#7d4a15; --accent-ink:#fff6e4;
     --banner:#3f5c3a; --banner-2:#2f4a2c; --banner-ink:#eee6cd;
     --attack:#a5342a; --health:#3d6e2e; --clear:#5fae4a; --clear-ink:#1f6b17; --map-ground:#1b2418; /* 2026-12-17 (MAPUI1) */
+    --mat-fire:#ff7a33; --mat-water:#35a7f0; --mat-grove:#4cc25b; --mat-earth:#bfa988; --mat-arcane:#b56cff; --mat-plate:#1c1610; /* MATERIA2: a material's family colours and its plate */
     --el-fire:#9c3312; --el-ice:#0d5679; --el-water:#1b4c94; --el-shock:#6a4d00; --el-poison:#335a1c; --el-acid:#485600; --el-magic:#3145a8; /* 2026-12-24 (CODEX3): element text, 4.5:1 on the cream surfaces */
     /* 2026-09-25, per explicit request ("I think the damage counters can be bigger and lighter
        in color"): the on-CARD attack/health badges (.card-tile .atk/.hp below) always sit on the
@@ -161,6 +162,7 @@
       --accent:#d99a4e; --accent-strong:#f0b972; --accent-ink:#2a1c08; --glyph-halo:#fff;
       --banner:#2f4a2c; --banner-2:#1e3220; --banner-ink:#ede4c8;
       --attack:#e17564; --health:#82c25f; --clear:#6fc157; --clear-ink:#1f6b17; --map-ground:#0e140c; --wait:#6fb3e0; --wait-soft:#182634;
+      --mat-fire:#ff7a33; --mat-water:#35a7f0; --mat-grove:#4cc25b; --mat-earth:#bfa988; --mat-arcane:#b56cff; --mat-plate:#1c1610; /* MATERIA2: a material's family colours and its plate */
       --el-fire:#ffa27a; --el-ice:#9bd6ff; --el-water:#86bcff; --el-shock:#ffd447; --el-poison:#93d96e; --el-acid:#c5e05a; --el-magic:#b6c2ff;
       --gold:#e8c15c; --gold-text:#e8c15c; --dust-color:#e06acb; --metal-color:#cbd5e1; --gems-color:#a78bfa; --energy-ink:#e8b04a; --gold-soft:#3a301a; --grave:#a89e8c; --grave-soft:#2c281f;
       --grace:#b28aef; --grace-soft:#2c2338; --exile:#b9ab94; --exile-soft:#2c281f;
@@ -180,6 +182,7 @@
     --accent:#d99a4e; --accent-strong:#f0b972; --accent-ink:#2a1c08; --glyph-halo:#fff;
     --banner:#2f4a2c; --banner-2:#1e3220; --banner-ink:#ede4c8;
     --attack:#e17564; --health:#82c25f; --clear:#6fc157; --clear-ink:#1f6b17; --map-ground:#0e140c; --wait:#6fb3e0; --wait-soft:#182634;
+    --mat-fire:#ff7a33; --mat-water:#35a7f0; --mat-grove:#4cc25b; --mat-earth:#bfa988; --mat-arcane:#b56cff; --mat-plate:#1c1610; /* MATERIA2: a material's family colours and its plate */
       --el-fire:#ffa27a; --el-ice:#9bd6ff; --el-water:#86bcff; --el-shock:#ffd447; --el-poison:#93d96e; --el-acid:#c5e05a; --el-magic:#b6c2ff;
     --gold:#e8c15c; --gold-text:#e8c15c; --dust-color:#e06acb; --metal-color:#cbd5e1; --gems-color:#a78bfa; --energy-ink:#e8b04a; --gold-soft:#3a301a; --grave:#a89e8c; --grave-soft:#2c281f;
     --grace:#b28aef; --grace-soft:#2c2338; --exile:#b9ab94; --exile-soft:#2c281f;
@@ -7640,8 +7643,8 @@
     display:flex; align-items:center; justify-content:center; pointer-events:auto;}
   .card-tile .h1-slot > span{transform:rotate(-45deg); font-size:clamp(8px, 10cqw, 12px); line-height:1;}
   .card-tile .h1-slot.is-full{background:radial-gradient(circle at 35% 30%, #fff8, var(--gem, #f59e0b) 55%, #0006); box-shadow:inset 0 0 0 1.5px #ffe7a8, 0 0 8px var(--gem, #f59e0b);}
-  .h1-slot.mk-ember, .h1-socket-big.mk-ember, .h1-cd-gem.mk-ember{--gem:#ff6a2a;} .h1-slot.mk-tide, .h1-socket-big.mk-tide, .h1-cd-gem.mk-tide{--gem:#2ea8ff;}
-  .h1-slot.mk-grove, .h1-socket-big.mk-grove, .h1-cd-gem.mk-grove{--gem:#3fbf5a;} .h1-slot.mk-stone, .h1-socket-big.mk-stone, .h1-cd-gem.mk-stone{--gem:#a8a29e;}
+  .h1-slot.mk-ember, .h1-socket-big.mk-ember, .h1-cd-gem.mk-ember{--gem:var(--mat-fire);} .h1-slot.mk-tide, .h1-socket-big.mk-tide, .h1-cd-gem.mk-tide{--gem:var(--mat-water);}
+  .h1-slot.mk-grove, .h1-socket-big.mk-grove, .h1-cd-gem.mk-grove{--gem:var(--mat-grove);} .h1-slot.mk-stone, .h1-socket-big.mk-stone, .h1-cd-gem.mk-stone{--gem:var(--mat-earth);}
   .board-card .h1-slot, .hand-card .h1-slot{display:none;}
   .h1-socket-state{display:flex; align-items:center; gap:12px; margin:10px 0 6px; padding:10px 12px; border-radius:12px; border:1px dashed var(--surface-border); background:var(--surface-2);}
   .h1-socket-state.is-full{border-style:solid; border-color:color-mix(in srgb, #e0782a 55%, var(--surface-border));}
@@ -9085,8 +9088,6 @@
   .hero-skill.is-locked{opacity:.55;}
   .hero-skill.is-choose{border:2px dashed #e2553f; background:rgba(255,220,200,.45);}
   .hk-choices{display:flex; flex-wrap:wrap; gap:5px; grid-column:2;}
-  .hero-materia{display:flex; gap:8px; flex-wrap:wrap;}
-  .hero-materia span{font-weight:800; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.55); border:1px solid var(--surface-border); font-variant-numeric:tabular-nums;}
   .hero-dust{opacity:.75; font-weight:700;}
   .hero-stat .hs-label{white-space:nowrap;}
   /* Danger vignette (2026-10-05): castle under 25% (faster under 10%) */
@@ -9205,12 +9206,6 @@
   #view-stomp .hk-choices{grid-area:ch; margin-top:6px; gap:6px;}
   #view-stomp .hk-choices .btn{display:inline-flex; align-items:center; gap:4px;}
   #view-stomp .stomp-empty{padding:8px 10px; margin:0; font-size:13px; border-radius:10px; background:var(--surface-2); border:1px dashed var(--surface-border);}
-  #view-stomp .hero-materia{gap:8px;}
-  #view-stomp .hero-materia span{display:inline-flex; align-items:center; gap:6px; padding:4px 12px 4px 6px; font-family:'Baloo 2',system-ui,sans-serif; font-size:15px; background:var(--surface-2); color:var(--ink);}
-  #view-stomp .hero-materia span::before{content:''; order:-1; width:0; height:0;}
-  #view-stomp .hero-materia span.is-none{opacity:.55;}
-  #view-stomp .hero-materia .mk-ember{box-shadow:inset 0 -3px 0 rgba(255,138,60,.55);} #view-stomp .hero-materia .mk-tide{box-shadow:inset 0 -3px 0 rgba(94,200,255,.55);}
-  #view-stomp .hero-materia .mk-grove{box-shadow:inset 0 -3px 0 rgba(123,227,107,.55);} #view-stomp .hero-materia .mk-stone{box-shadow:inset 0 -3px 0 rgba(216,199,162,.8);}
   #view-stomp #heroCraftBtn{align-self:stretch;}
   #view-stomp .hero-dust{text-align:center;}
   /* the empty state: raise a Hero */
@@ -12869,6 +12864,32 @@ body.pg-has-ds2 #cardPop{z-index:9100 !important;} /* 2026-11-12 (package PERF3)
 @keyframes rrBump{50%{transform:scale(1.12); box-shadow:0 0 0 2px #ffd24a, 0 0 22px rgba(255,210,74,.9);}}
 @media (max-width:560px){ .rr-tally{right:10px; top:calc(env(safe-area-inset-top, 0px) + 56px);} .rr-row b{font-size:17px;} .rr-row i{font-size:19px;} }
 @media (prefers-reduced-motion: reduce){ .rr-tally{transition:opacity .2s;} .rr-row.is-bump{animation:none;} }
+/* MATERIA2 (2026-12-31): a material. Its family's shape (.mat-rim) in its colour, the icon inside, a still glow, the count on it. No card frame. */
+.mat-ico{--ms:42px; --mc:var(--mat-earth); --mshape:polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%); position:relative; isolation:isolate; display:inline-block; flex:none; width:var(--ms); height:var(--ms); line-height:1; vertical-align:middle; font-style:normal;}
+.mat-ico.mat-sm{--ms:21px;} .mat-ico.mat-lg{--ms:54px;} .mat-ico.mat-xl{--ms:88px;}
+.mat-fam-fire{--mc:var(--mat-fire); --mshape:polygon(50% 0, 100% 27%, 100% 73%, 50% 100%, 0 73%, 0 27%);} .mat-fam-water{--mc:var(--mat-water); --mshape:circle(50%);}
+.mat-fam-grove{--mc:var(--mat-grove); --mshape:polygon(45% 0, 100% 0, 100% 55%, 88% 78%, 55% 100%, 0 100%, 0 45%, 12% 22%);} .mat-fam-earth{--mc:var(--mat-earth);}
+.mat-fam-arcane{--mc:var(--mat-arcane); --mshape:polygon(50% 0, 65% 14%, 85% 15%, 86% 35%, 100% 50%, 86% 65%, 85% 85%, 65% 86%, 50% 100%, 35% 86%, 15% 85%, 14% 65%, 0 50%, 14% 35%, 15% 15%, 35% 14%);}
+.mat-ico::before{content:''; position:absolute; inset:-24%; z-index:-1; border-radius:50%; background:radial-gradient(closest-side, var(--mc) 55%, transparent); opacity:.75; pointer-events:none;}
+.mat-rim{position:absolute; inset:0; background:var(--mc); clip-path:var(--mshape);}
+.mat-face{position:absolute; inset:max(2px, 7%); display:grid; place-items:center; overflow:hidden; background:var(--mat-plate); clip-path:var(--mshape); font-size:calc(var(--ms) * .52);}
+.mat-ico .mat-face img{width:100%; height:100%; object-fit:cover; scale:1.3;}
+.mat-greater .mat-face{inset:max(4px, 14%);} .mat-greater .mat-rim{background:linear-gradient(135deg, #fff, var(--mc) 40%, var(--mc) 60%, #fff);}
+.mat-n{position:absolute; right:-5px; bottom:-5px; min-width:1.5em; padding:1px 4px; border-radius:999px; background:var(--mat-plate); border:1px solid var(--mc); color:#fff6e2; font:800 12px/1.25 'Baloo 2',system-ui,sans-serif; text-align:center; white-space:nowrap;}
+.mat-none .mat-rim, .mat-none .mat-face{opacity:.45;} .mat-none::before{content:none;}
+.mat-tap{cursor:pointer;} .mat-tap:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:6px;}
+.mat-tile{display:flex; align-items:center; justify-content:center; min-height:100px; padding:4px 14px 8px; margin:0 auto;}
+.mat-pop{position:fixed; z-index:13000; max-width:min(240px, calc(100vw - 16px)); display:flex; flex-direction:column; gap:2px; padding:8px 12px; border-radius:12px; background:var(--surface); color:var(--ink); border:1px solid var(--surface-border); box-shadow:0 8px 24px rgba(0,0,0,.35); font-size:13px; text-align:center;}
+.mat-pop span{color:var(--ink-muted);}
+.mat-loot, .mat-fly{position:fixed; z-index:11000; pointer-events:none;} .mat-fly{left:0; top:0;}
+.inv-slot.is-mat{background:none; border-color:transparent; box-shadow:none;} .inv-slot.is-mat[aria-pressed="true"]{border-color:#ffd36a;} .inv-slot.is-mat.is-empty{filter:none;} .inv-slot.is-mat .inv-slot-ico{font-size:28px;}
+.sm-mats .mat-ico, .forge-materia-bench .mat-ico{margin:5px 6px;} .sm-recipe small .mat-ico{margin:0 1px 0 3px;}
+.sm-need.mat-need{display:inline-block; padding:4px 8px;} .sm-need.mat-need.short .mat-n{border:2px dashed var(--attack);}
+.bc .mat-ico{margin-right:1px; vertical-align:-.35em;} .bc .mat-ico::before, .er-rw-chip .mat-ico::before{content:none;}
+.h1-socket-big.is-mat{transform:none; background:none; border:0; box-shadow:none; width:54px; height:54px;}
+.card-tile .h1-slot.is-full{transform:none; background:none; box-shadow:none; border:0;} .card-tile .h1-slot.is-full .mat-ico{--ms:100%;} .h1-slot.is-full > .mat-ico, .h1-socket-big.is-mat > .mat-ico{transform:none;} .mat-row{margin:4px 0;} .mat-row .mat-ico{margin:5px 6px;}
+.fxv-chest-art .mat-ico{width:100%; height:100%; --ms:54px;} .fxv-chest-art .mat-ico::before{content:none;}
+.loot1-shard .mat-ico{--ms:24px;}
 /* LOOT1 (2026-12-24): the loot magnet's pulse from a tally row; a fight's drop lying where its unit fell (no loop: it lands and stays) */
 .rr-pull{position:fixed; z-index:10067; pointer-events:none; width:150px; height:150px; border-radius:50%; transform:translate(-50%,-50%) scale(.15); opacity:0; border:3px solid rgba(255,214,90,.9); box-shadow:0 0 14px rgba(255,200,60,.7), inset 0 0 14px rgba(255,200,60,.5);}
 .loot1-drop{pointer-events:none; z-index:6; display:flex; align-items:flex-end; justify-content:center;}

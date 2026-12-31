@@ -7560,5 +7560,12 @@
  "Map {n} · {i}/{m}": "地圖 {n} · {i}/{m}",
  "What can be inside": "裡面可能有什麼",
  "Chance for each card": "每張卡的機率",
- "Turn it over": "翻過來"
+ "Turn it over": "翻過來",
+ "Forges gear and raises your Energy.": "用於鍛造裝備、提升能量上限。",
+ "Takes a top card to Lv 7 and beyond.": "讓頂級卡牌升到 7 級以上。",
+ "Smelts Tempering Stone and finer gear.": "用於熔煉淬火石和精良裝備。",
+ "Brought home from raids.": "從團隊突襲中帶回。",
+ "Breaks a castle past its limit; hot gear.": "突破城堡上限，也用於熾熱裝備。",
+ "The last level of a Mythic card.": "用於神話卡牌的最後一級。",
+ "Raises the Forge and its key ring.": "用於升級鍛造爐及其鑰匙串。"
 }

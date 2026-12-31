@@ -7559,5 +7559,12 @@
  "Map {n} · {i}/{m}": "Karte {n} · {i}/{m}",
  "What can be inside": "Was drin sein kann",
  "Chance for each card": "Chance je Karte",
- "Turn it over": "Umdrehen"
+ "Turn it over": "Umdrehen",
+ "Forges gear and raises your Energy.": "Schmiedet Ausrüstung und erhöht deine Energie.",
+ "Takes a top card to Lv 7 and beyond.": "Bringt eine Spitzenkarte auf Lv 7 und höher.",
+ "Smelts Tempering Stone and finer gear.": "Schmilzt Härtestein und feinere Ausrüstung.",
+ "Brought home from raids.": "Aus Raids mitgebracht.",
+ "Breaks a castle past its limit; hot gear.": "Hebt das Limit einer Burg; heiße Ausrüstung.",
+ "The last level of a Mythic card.": "Die letzte Stufe einer Mythischen Karte.",
+ "Raises the Forge and its key ring.": "Verbessert die Schmiede und ihren Schlüsselbund."
 }

@@ -9699,7 +9699,7 @@ function wireCodexGrid(groupIds){
 // C): a click that ends a swipe (the page just turned) doesn't open the card.
 function codexWireGridClick(gridEl){
   if(gridEl._cxClick) return; gridEl._cxClick = true;
-  gridEl.addEventListener('click', e=>{ if(Date.now() - codexSwipedAt < 400) return; const t = e.target && e.target.closest && e.target.closest('.card-tile'); if(t && gridEl.contains(t)) openCardDetail(t.getAttribute('data-defid'), {codex:true}); }); // 2026-10-19 (package UX): at the Codex's level
+  gridEl.addEventListener('click', e=>{ if(Date.now() - codexSwipedAt < 400) return; const t = e.target && e.target.closest && e.target.closest('.card-tile, .mat-tile'); if(t && gridEl.contains(t)) openCardDetail(t.getAttribute('data-defid'), {codex:true}); }); // 2026-10-19 (package UX): at the Codex's level
 }
 // ---- The skill filter (2026-10-18, package C, owner 23:21: "add a way to filter by skills in codex") ----
 // Browse (album, Compressed and Full Art): a ✨ Skills button with the other filters opens a panel of the skills you have seen (the
@@ -10722,7 +10722,7 @@ function socketSlotHTML(d){
   const gems = d.socketGem && typeof gemParts === 'function' ? gemParts(d.socketGem) : [];
   return Array.from({length: Math.min(n, 4)}, (_, i)=>{ const k = gems[i] && typeof socketKind === 'function' ? socketKind(gems[i]) : null, base = k ? (k.base || k.id) : '';
     const tip = k ? TX('ui.h1-slot-full', {gem: socketGemName(k.id)}) : TX('ui.h1-slot-empty');
-    return `<div class="h1-slot ${k ? 'is-full mk-' + base : 'is-empty'}"${i ? ` style="top:calc(38% + ${i * 22}px)"` : ''} title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}" role="img">${k ? `<span>${k.icon}</span>` : ''}</div>`; }).join('');
+    return `<div class="h1-slot ${k ? 'is-full mk-' + base : 'is-empty'}"${i ? ` style="top:calc(38% + ${i * 22}px)"` : ''} title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}" role="img">${k ? matIconHTML(k.id, {size: 'sm', tap: false}) : ''}</div>`; }).join('');
 }
 // 2026-10-29 (package UI3, S5; owner 23:01: "Cards that resist poison, heat, cold should be slightly (very slightly) tinged towards that colour methinks. Those that
 // can see in the dark as well - blue-black. Those who are diurnal and nocturnal are also very slightly tinged yellow or dark blue."): a faint wash and inner glow over
@@ -10827,6 +10827,7 @@ function castleArmorNow(side){ const m = matchState, pl = m && m.players && m.pl
 // CARDSTAT2:END
 function cardTileHTML(d, opts){
   opts = opts||{};
+  if(d.cardType === 'materia' && !(opts.asCard || opts.live || opts.hand)) return matTileHTML(d, opts); // 2026-12-31 (package MATERIA2): an icon, no card frame
   const isCustom = !!liveCards[d.id];
   // opts.inPlay (2026-10-02): a card that's actually yours in this match (e.g. the tutorial's
   // Wandering Traveller leader) never draws the greyed-out "locked" treatment, even if its data
@@ -12695,9 +12696,9 @@ let cardDetailOpenId = null;
 function cardSocketDetailHTML(defId, d, one){ // 2026-12-23 (CARD2): one = {gem}: the socket of the one card shown (your copy, an enemy unit)
   let ok = false; try{ ok = cardHasSocket(d); }catch(e){} if(!ok) return '';
   const a = one ? [] : (myCardCopies[defId] || []).filter(c=> c && c.uid); let parts = [];
-  if(one && one.gem){ const k = socketKind(one.gem); parts.push(`<span class="h1-cd-gem mk-${escapeAttr(one.gem)}">${k ? k.icon : '💎'} ${escapeHtml(socketGemName(one.gem))} <small>${escapeHtml(socketGemFx(one.gem))}</small></span>`); }
+  if(one && one.gem){ const k = socketKind(one.gem); parts.push(`<span class="h1-cd-gem mk-${escapeAttr(one.gem)}">${matIconHTML(one.gem, {size: 'sm', tap: false})} ${escapeHtml(socketGemName(one.gem))} <small>${escapeHtml(socketGemFx(one.gem))}</small></span>`); }
   else if(a.length){ const n = {}; let empty = 0; a.forEach(c=>{ const g = socketGemOfCopy(defId, c); if(g) n[g] = (n[g] || 0) + 1; else empty++; });
-    parts = Object.keys(n).map(g=>{ const k = socketKind(g); return `<span class="h1-cd-gem mk-${escapeAttr(g)}">${k ? k.icon : '💎'} ${escapeHtml(socketGemName(g))}${a.length > 1 ? ' ×' + n[g] : ''} <small>${escapeHtml(socketGemFx(g))}</small></span>`; });
+    parts = Object.keys(n).map(g=>{ const k = socketKind(g); return `<span class="h1-cd-gem mk-${escapeAttr(g)}">${matIconHTML(g, {size: 'sm', tap: false})} ${escapeHtml(socketGemName(g))}${a.length > 1 ? ' ×' + n[g] : ''} <small>${escapeHtml(socketGemFx(g))}</small></span>`; });
     if(empty) parts.push(`<span class="h1-cd-empty">${escapeHtml(a.length > 1 ? TX('ui.h1-detail-empty-n', {n: empty}) : TX('ui.h1-socket-empty'))}</span>`); }
   else parts.push(`<span class="h1-cd-empty">${escapeHtml(TX('ui.h1-socket-empty'))}</span>`);
   return `<div class="cd-where cd-socket"${one ? '' : ` title="${escapeAttr(TX('ui.h1-detail-how'))}"`}><span class="cd-where-k">💎 ${escapeHtml(TX('ui.h1-detail-socket'))}</span> ${parts.join(' ')}</div>`;
@@ -18862,7 +18863,7 @@ function forgeUpgradeHTML(){
     <div class="fu-now" title="${escapeAttr(cur.name + ': tempers to Lv ' + cur.cap + ', cards up to ' + rarName(cur.upTo))}"><b>🏭 Forge</b> <small>Tier ${cur.tier}</small></div>
     ${next ? `<div class="fu-next"><span>Next: <b>${escapeHtml(next.name)}</b>, Lv ${next.cap} and up to ${escapeHtml(rarName(next.upTo))}</span>
       ${c.why === 'map' ? `<span class="fu-gate">🗺️ ${mapLockText(next.map, `Opens at Map ${next.map}`) /* 2026-10-18: Maps 26 and 31 aren't charted yet */}</span>` : ''}
-      <button type="button" class="btn small primary" id="forgeUpgradeBtn" ${c.ok ? '' : 'aria-disabled="true"'}>⬆️ Upgrade the Forge${btnCostHTML(Object.assign({}, next.cost, next.metal ? {metal: next.metal} : {}) /* 2026-11-03 (ECON3, ECON2-8): its Metal */, next.strange ? [{icon:'🔮', need:next.strange, have:ownedCount('strange-materia'), label:strangeMateriaSourceText()}] : [])}</button></div>` : `<div class="fu-next"><span>Fully upgraded. 🔥</span></div>`}
+      <button type="button" class="btn small primary" id="forgeUpgradeBtn" ${c.ok ? '' : 'aria-disabled="true"'}>⬆️ Upgrade the Forge${btnCostHTML(Object.assign({}, next.cost, next.metal ? {metal: next.metal} : {}) /* 2026-11-03 (ECON3, ECON2-8): its Metal */, next.strange ? [{icon: matIconHTML('strange-materia', {size: 'sm', tap: false}), need:next.strange, have:ownedCount('strange-materia'), label:strangeMateriaSourceText()}] : [])}</button></div>` : `<div class="fu-next"><span>Fully upgraded. 🔥</span></div>`}
     ${adminModeEnabled ? `<button type="button" class="btn small ghost" id="forgeTierEditBtn">✏️ Edit tier prices</button>` : ''}
   </div>`;
 }
@@ -19877,7 +19878,7 @@ function materiaBurstVfx(kind){
   const r = btn.getBoundingClientRect();
   const el = document.createElement('div'); el.className = 'materia-burst mk-' + kind.id; el.setAttribute('aria-hidden', 'true');
   el.style.left = (r.left + r.width/2) + 'px'; el.style.top = (r.top - 8) + 'px';
-  el.innerHTML = `<span class="mb-gem">${kind.icon}</span>` + Array.from({length:10}, (_, i)=> `<i style="--a:${i*36}deg; --d:${(i%3)*40}ms"></i>`).join('');
+  el.innerHTML = `<span class="mb-gem">${matIconHTML(kind.id, {size: 'lg', tap: false}) || kind.icon}</span>` + Array.from({length:10}, (_, i)=> `<i style="--a:${i*36}deg; --d:${(i%3)*40}ms"></i>`).join('');
   document.body.appendChild(el); setTimeout(()=> el.remove(), 1400);
 }
 // When the Hero Hall opens after a level-up, the big card gets a rising ring of light once.
@@ -26957,7 +26958,7 @@ function errandsBoardHTML(){
   // task with a progress bar and count, the reward, and a wax-seal Claim once it's done. Offers you let pass wait below.
   const e = loadErrands(), defs = getCardDefs(), seenQ = questSeenSet();
   const portrait = sp=> sp.art ? `<img src="${escapeAttr(sp.art)}" alt="" loading="lazy" decoding="async">` : `<span>${sp.icon||'📌'}</span>`;
-  const rwChips = t=>{ const rw = errandReward(t); return `<span class="er-rw-chip" title="Dust">✨ ${rw.dust}</span><span class="er-rw-chip" title="Maple Leaves">${(CURRENCY_META.gold||{}).glyph||'🍁'} ${rw.gold}</span><span class="er-rw-chip" title="Experience">⭐ 20</span>${t.shard ? `<span class="er-rw-chip" title="Iron Shard">${(defs['iron-shard']||{}).icon||'🔩'} Iron Shard</span>` : ''}`; };
+  const rwChips = t=>{ const rw = errandReward(t); return `<span class="er-rw-chip" title="Dust">✨ ${rw.dust}</span><span class="er-rw-chip" title="Maple Leaves">${(CURRENCY_META.gold||{}).glyph||'🍁'} ${rw.gold}</span><span class="er-rw-chip" title="Experience">⭐ 20</span>${t.shard ? `<span class="er-rw-chip" title="Iron Shard">${matIconHTML('iron-shard', {size: 'sm', tap: false})} Iron Shard</span>` : ''}`; };
   const day = at=>{ try{ return new Date(at).toLocaleDateString(undefined, {day:'numeric', month:'short'}); }catch(_){ return ''; } };
   const writ = (t, who, cls, status, inner, foot, qid, claimId)=>{ const sp = DIALOGUE_SPEAKERS[who] || {};
     return `<article class="er-writ ${cls}" data-qid="${escapeAttr(qid || '')}" ${claimId ? `data-errand-claim="${escapeAttr(claimId)}" role="button" tabindex="0" aria-label="Claim reward"` : ''}>
@@ -31557,7 +31558,7 @@ function dungeonKeyRingHTML(){
   return `<div class="forge-upgrade forge-keyring" role="group" aria-label="${escapeAttr(TX('ui.keyring-title'))}">
     <div class="fu-now" title="${escapeAttr(TX('ui.keyring-tip'))}"><b>${escapeHtml(TX('ui.keyring-title'))}</b> <small>${escapeHtml(TX('ui.keyring-holds', {cap}))}</small></div>
     ${next ? `<div class="fu-next"><span>${escapeHtml(TX('ui.keyring-next', {cap: next.cap}))}</span>
-      <button type="button" class="btn small primary" id="forgeKeyCapBtn" ${c.ok ? '' : 'aria-disabled="true"'}>${escapeHtml(TX('ui.keyring-btn'))}${btnCostHTML(next.cost, next.strange ? [{icon:'🔮', need:next.strange, have:ownedCount('strange-materia'), label:strangeMateriaSourceText()}] : [])}</button></div>`
+      <button type="button" class="btn small primary" id="forgeKeyCapBtn" ${c.ok ? '' : 'aria-disabled="true"'}>${escapeHtml(TX('ui.keyring-btn'))}${btnCostHTML(next.cost, next.strange ? [{icon: matIconHTML('strange-materia', {size: 'sm', tap: false}), need:next.strange, have:ownedCount('strange-materia'), label:strangeMateriaSourceText()}] : [])}</button></div>`
       : `<div class="fu-next"><span>${escapeHtml(TX('ui.keyring-max', {cap}))}</span></div>`}
   </div>`;
 }
@@ -48969,7 +48970,7 @@ function syncUnitLightPools(){
   if(!bf.classList.contains('bf-lantern')){ bf.style.removeProperty('--unit-lights'); return; }
   const r = bf.getBoundingClientRect(); if(!r.width) return;
   const zoom = bf.offsetWidth ? r.width / bf.offsetWidth : 1;
-  const pools = [...bf.querySelectorAll('.board-card .unit-light')].map(sp=>{ const card = sp.closest('.board-card'); const t = card && (card.querySelector('.card-tile') || card); if(!t) return '';
+  const pools = [...bf.querySelectorAll('.board-card .unit-light')].map(sp=>{ const card = sp.closest('.board-card'); const t = card && (card.querySelector('.card-tile, .mat-tile') || card); if(!t) return '';
     const b = t.getBoundingClientRect(); if(!b.width) return '';
     const x = ((b.left + b.width/2) - r.left) / zoom, y = ((b.top + b.height/2) - r.top) / zoom, k = (sp.classList.contains('ul-leader') || sp.classList.contains('ul-foelit')) ? 'leader' : 'aura'; // a unit lit by the lamp facing it: a small hole (2026-10-17)
     // 2026-10-16 (user: "Lantern glow is too bright. but it is also not 'wide' enough"): a Light Aura opens a wider, dimmer hole
@@ -51283,7 +51284,7 @@ function eng21InspNumFx(uid, kind){
 }
 function pl2InspireBurst(card, opts){
   opts = opts || {};
-  const tile = card && (card.querySelector('.card-tile') || card); if(!tile || !tile.isConnected) return null;
+  const tile = card && (card.querySelector('.card-tile, .mat-tile') || card); if(!tile || !tile.isConnected) return null;
   if(typeof fxAtLeast === 'function' && !fxAtLeast('low') && !opts.force) return null;
   const host = document.createElement('div'); host.className = 'pl2-insp'; host.setAttribute('aria-hidden', 'true');
   host.innerHTML = '<i class="pl2-insp-ring"></i><b class="pl2-insp-horn">📯</b><i class="pl2-insp-note">♪</i><i class="pl2-insp-note">♫</i><i class="pl2-insp-note">♪</i>';
@@ -56171,7 +56172,7 @@ function rewardsPanelHTML(m){
     eggCards.forEach(id=>{ const d = defs[id]; if(d) add(id, d, `<div class="rw-card pl2-won rw-egg-card res3-nest-card is-egg" data-tip="${escapeAttr(eggCardRewardNote())}">${cardTileHTML(d, {inPlay:true, size:'full'})}</div>`); });
     if(res3EggId){ const d = defs[res3EggId]; add('egg:' + m.conquestEggDrop, d, `<div class="rw-card pl2-won res3-nest-card is-egg" data-tip="${escapeAttr(eggNeedsNestNote() || TX('results.it-s-in-your-pack-place'))}">${cardTileHTML(d, {inPlay:true, size:'full'})}</div>`); }
     if(res3Baby){ const bi = babyRewardInfo(m.conquestBabyEarned); add('baby:' + bi.type, res3Baby, `<div class="rw-card pl2-won res3-nest-card is-baby" data-baby-type="${escapeAttr(bi.type)}" data-tip="${escapeAttr(escapeHtml(bi.icon) + ' ' + TX('results.fix3-rescued-baby', {type: bi.name.toLowerCase()}) + '. ' + TX('results.it-s-safe-in-your-nest', {v1: bi.name}))}">${cardTileHTML(res3Baby, {inPlay:true, size:'full'})}</div>`); } // G13: babyRewardInfo is the one source of its type and icon
-    pl2Mat.forEach(([id, n])=>{ for(let k = 0; k < Math.max(1, n|0); k++) add(id, defs[id], `<div class="rw-card pl2-won rw-materia-card" data-tip="${escapeAttr(TX('results.materia-for-the-blacksmith-forge'))}">${cardTileHTML(defs[id], {inPlay:true, size:'full'})}</div>`); });
+    pl2Mat.forEach(([id, n])=> tiles.push({key: id, name: defs[id].name, copy: '', html: `<div class="rw-card pl2-won rw-materia-card">${matTileHTML(defs[id], {n: Math.max(1, n|0)})}</div>`})); // MATERIA2: one icon per material, its count on it
     secs.push(`<div class="rw-sec rw-unlocks"><div class="rw-head">${TX('results.cards-won')}</div>${res3FanHTML(tiles, 'won')}
       ${tabOpen('deck') && deckable.length ? `<button type="button" class="btn small rw-to-deck" id="wlToDeckBtn" title="${escapeAttr(TX('results.open-your-deck-to-swap-in', {plural_them: deckable.length===1?'it':'them'}))}">${TX('results.put-in-my-deck', {plural_them: deckable.length===1?'it':'them'})}</button>` : ''}</div>`);
   }
@@ -56417,7 +56418,7 @@ function matchStatsHTML(m){
       ${raidRankEmblemHTML(m.raidRank, m.raidOverwhelmed, 'lg') /* 2026-10-19 (RV2): the fight's rank, emblemed for a win; (NV) the victory hexagon in the raid's ring, for every rank */}<span class="conquest-rank-badge raid-dmg-pill">${m.raidAdminTest ? TX('results.nv-raid-admin-damage', {n: raidNum(m.raidDamageDealt), name: escapeHtml(m.raidBoss.name)}) : m.raidOverwhelmed ? TX('results.nv-raid-overwhelm', {n: raidNum(m.raidDamageDealt), name: escapeHtml(m.raidBoss.name)}) : TX('results.nv-raid-damage', {n: raidNum(m.raidDamageDealt), name: escapeHtml(m.raidBoss.name)})}</span>${m.raidTotalAfter != null ? raidTotalRankBadgeHTML(m.raidTotalAfter, {none: true}) : '' /* 2026-10-21 (package RK): your total raid rank after this fight */}
       ${adminModeEnabled ? raidDamageCalcHTML(m) : '' /* 2026-10-19 (NV): how that number was made; (package RB, owner 12:23: "Do not show the damage formula to players.") admins only */}${m.raidAdminTest ? `<span class="hud-pill nv-admin-test">${escapeHtml(TX('results.nv-admin-win'))}</span>` : ''}
       <span class="hud-pill" title="${escapeAttr(TX('results.shared-raid-hp-left-this-week'))}">${TX('results.hp-left', {raidRemainingAfter: raidNum(m.raidRemainingAfter), v2: m.raidRemainingAfter<=0?' — defeated!':''}) /* 2026-10-19 (package RB): 1,234 */}</span>
-      ${m.raidInk ? `<span class="hud-pill" title="${escapeAttr(TX('results.raid-materia-everyone-who-joins-brings'))}">${TX('results.abyssal-ink', {raidInk: m.raidInk})}</span>` : ''}${m.raidEggDrop ? `<span class="hud-pill rank-bonus-pill" title="${escapeAttr(TX('results.an-egg-found-after-the-raid'))}">${TX('results.an-egg-2', {v1: (EGG_KINDS[m.raidEggDrop]||{}).icon || '🥚'})}</span>` : ''}${'' /* 2026-10-19 (package RW3): the dropped card is no longer a name pill (the owner's "Honeybrew"): it shows as the card, below */}${m.raidBelow ? `<span class="hud-pill" title="${escapeAttr(TX('results.nv-full-reward-tip', {min: m.raidMinDamage}))}">${escapeHtml(TX('results.nv-full-reward-from', {min: m.raidMinDamage, dealt: m.raidBrambleDealt != null ? m.raidBrambleDealt : 0}))}</span>` : ''}
+      ${m.raidInk ? `<span class="hud-pill" title="${escapeAttr(TX('results.raid-materia-everyone-who-joins-brings'))}">${TX('results.abyssal-ink', {raidInk: m.raidInk}).replace('🦑', matIconHTML('abyssal-ink', {size: 'sm', tap: false}))}</span>` : ''}${m.raidEggDrop ? `<span class="hud-pill rank-bonus-pill" title="${escapeAttr(TX('results.an-egg-found-after-the-raid'))}">${TX('results.an-egg-2', {v1: (EGG_KINDS[m.raidEggDrop]||{}).icon || '🥚'})}</span>` : ''}${'' /* 2026-10-19 (package RW3): the dropped card is no longer a name pill (the owner's "Honeybrew"): it shows as the card, below */}${m.raidBelow ? `<span class="hud-pill" title="${escapeAttr(TX('results.nv-full-reward-tip', {min: m.raidMinDamage}))}">${escapeHtml(TX('results.nv-full-reward-from', {min: m.raidMinDamage, dealt: m.raidBrambleDealt != null ? m.raidBrambleDealt : 0}))}</span>` : ''}
       ${orReward && orReward.gold>0 ? `<span class="hud-pill forge-cur-gold">${TX('results.maple-leaves', {mapleLeafIconHTML: mapleLeafIconHTML(), v2: rewardCountSpan(orReward.gold)})}</span>` : ''}
       ${orReward && orReward.dust>0 ? `<span class="hud-pill forge-cur-dust">${TX('results.dust', {v1: rewardCountSpan(orReward.dust)})}</span>` : ''}
       ${m.raidCardDrop && getCardDefs()[m.raidCardDrop] ? `<div class="rw3-drop" title="${escapeAttr((m.winner === 1 ? TX('results.a-card-dropped-for-winning-the') : TX('results.rw2-raid-card-survived')) /* 2026-10-22 (RW2): a survived fight can drop one too */)}"><div class="rw-head">${TX('results.cards-won')}</div>${raidRewardCardHTML(m.raidCardDrop, raidDropFrom(m, m.raidCardDrop))}</div>` : '' /* 2026-10-19 (package RW3): the card won, as a card (art, name, rarity, Pack card), a tap to its details */}
@@ -56548,14 +56549,14 @@ function rewardCardsReveal(){
   let t0 = 0.55 * pace;
   unlocks.forEach((card, i)=>{
     const lock = card.querySelector('.rw-lock'), at = t0 + i*0.9*pace;
-    gsap.set(card.querySelector('.card-tile'), {filter:'grayscale(.8) brightness(.7)'});
+    gsap.set(card.querySelector('.card-tile, .mat-tile'), {filter:'grayscale(.8) brightness(.7)'});
     const tl = gsap.timeline({delay:at}); tl.timeScale(1/pace);
     tl.add(()=>{ splash(card, 'Card unlocked!', 'is-unlock'); try{ SoundKit.newCard(); }catch(e){} });
     // 2026-11-02 (FIX4): a .rw-base-copy tile (a base copy, no padlock) has no .rw-lock; lock.classList threw and broke the reveal. No lock, no padlock steps.
     if(lock) tl.to(lock, {rotation:-14, duration:.06, repeat:5, yoyo:true, ease:'sine.inOut'}, .1)
       .add(()=>{ lock.classList.add('broken'); try{ SoundKit.lockBreak && SoundKit.lockBreak(); }catch(e){} lockShards(lock); }, .5);
-    tl.to(card.querySelector('.card-tile'), {filter:'grayscale(0) brightness(1.35)', duration:.25, ease:'power2.out'}, .5)
-      .to(card.querySelector('.card-tile'), {filter:'grayscale(0) brightness(1)', duration:.4, ease:'power1.out', clearProps:'filter'}, .75)
+    tl.to(card.querySelector('.card-tile, .mat-tile'), {filter:'grayscale(0) brightness(1.35)', duration:.25, ease:'power2.out'}, .5)
+      .to(card.querySelector('.card-tile, .mat-tile'), {filter:'grayscale(0) brightness(1)', duration:.4, ease:'power1.out', clearProps:'filter'}, .75)
       .fromTo(card, {scale:1}, {scale:1.08, duration:.18, yoyo:true, repeat:1, ease:'power2.out', clearProps:'scale'}, .5)
       .add(()=>{ card.classList.add('unlocked'); if(card.classList.contains('is-first-seen')) card.classList.add('shown'); }, .8); // a won card seen for the first time also gets NEW! (2026-10-17)
   });
@@ -56608,6 +56609,7 @@ function chest1Item(html, rarity, n, label, card){ return {card: card || '', isN
 function chest4Face(kind, id){
   if(kind === 'currency') return (CURRENCY_META[id] || {}).glyph || '';
   if(kind === 'egg') return escapeHtml((EGG_KINDS[id] || {}).icon || '🥚');
+  if(kind === 'materia') return matIconHTML(id, {tap: false}); // MATERIA2: the one drawing of a material
   const d = getCardDefs()[id]; if(!d) return '';
   return d.art ? `<img src="${escapeAttr(d.art)}" alt="" draggable="false" decoding="async" data-ico="${escapeAttr(d.icon || (kind === 'materia' ? '💠' : '🃏'))}" onerror="this.replaceWith(this.dataset.ico)">` : escapeHtml(d.icon || (kind === 'materia' ? '💠' : '🃏'));
 }
@@ -56670,6 +56672,7 @@ function loot1Spawn(m, uid, cardEl, mark){
     LOOT1_EL.set(d, h); } // fx9CamHost: it rides the camera and survives the screen's redraws (renderMatchUI keeps #battlefieldInner > .fx9-cam)
   if(mark){ h.style.visibility = 'hidden'; return; }
   d.shown = true; h.style.visibility = '';
+  if(d.shard) try{ const sh = h.querySelector('.loot1-shard'); matLootMoment(sh, LOOT1.shardId, L.drops.filter(x=> x.shard && x.shown).length); if(sh) sh.remove(); }catch(e){} // MATERIA2: it flies to the loot count
   if(!reducedMotion()) try{ h.firstElementChild.animate([{translate: '0px 0px', scale: '.3', opacity: 0}, {translate: '0px -26px', scale: '1.15', opacity: 1, offset: .45}, {translate: '0px 0px', scale: '1', opacity: 1, offset: .75},
     {translate: '0px -6px', scale: '1', opacity: 1, offset: .87}, {translate: '0px 0px', scale: '1', opacity: 1}], {duration: 560, easing: 'ease-out', fill: 'backwards'}); }catch(e){}
   try{ SoundKit.at(cardEl && cardEl.isConnected ? cardEl : h, ()=>{ if(SoundKit.lootPop) SoundKit.lootPop(2); }); }catch(e){}
@@ -57977,7 +57980,7 @@ const FX9_DRAGON_SVG = (()=>{ const wing = 'M118 94C116 70 104 34 82 5C78 22 70 
     + `<ellipse cx='170' cy='100' rx='15' ry='8'/><path d='M160 94L150 84L164 92Z'/><path d='M160 106L150 116L164 108Z'/></g></svg>`;
   return `url("data:image/svg+xml,${encodeURIComponent(s)}")`; })();
 function fx9DragonArrive(el, opts){
-  opts = opts || {}; const card = el && el.closest ? (el.closest('.board-card') || el) : null, t = card && (card.querySelector('.card-tile') || card);
+  opts = opts || {}; const card = el && el.closest ? (el.closest('.board-card') || el) : null, t = card && (card.querySelector('.card-tile, .mat-tile') || card);
   if(!t || !t.isConnected || !t.animate || !fxAtLeast('low')) return Promise.resolve();
   const bf = (opts.host && opts.host.nodeType ? opts.host : null) || card.closest('.battlefield') || document.getElementById('battlefieldEl');
   const n = fx9DragonArrive.n = (fx9DragonArrive.n == null ? Math.floor(Math.random()*4) : fx9DragonArrive.n + 1), dir = FX9_DRAGON_DIRS.includes(opts.dir) ? opts.dir : FX9_DRAGON_DIRS[n % 4];
@@ -64680,10 +64683,64 @@ function forgeFlareUp(){
 // 2026-10-08 (user: "reveal it only when a hero is selected; or if you have a hero, a small button
 // that opens the bigger UI"): no Hero, no bench; with a Hero it's one small button until opened.
 let forgeBenchOpen = false;
+// MATERIA2:BEGIN
+// 2026-12-31 (package MATERIA2, owner 12-27 #2: "I think don't show materia as cards. Show glowing borders around materia icons"): the one drawing of a material,
+// everywhere it shows. The icon on a plate of its family's shape and colour (the shape says the family without the colour), a still glow, the count on it, the
+// name and use on a tap. Card form only where a caller asks for it (cardTileHTML's opts.asCard: a booster or an arcade puzzle that hands one out).
+const MAT_LOOK = {'iron-shard':['earth', ()=> TX('ui.mat-use-iron')], 'tempering-stone':['earth', ()=> TX('ui.mat-use-temper')], 'river-pearl':['water', ()=> TX('ui.mat-use-pearl')],
+  'abyssal-ink':['water', ()=> TX('ui.mat-use-ink')], 'ember-core':['fire', ()=> TX('ui.mat-use-ember')], 'dragon-scale':['fire', ()=> TX('ui.mat-use-scale')], 'strange-materia':['arcane', ()=> TX('ui.mat-use-strange')],
+  ember:['fire'], tide:['water'], grove:['grove'], stone:['earth']}; // the four crystals: their use is socketGemFx
+let matWired = false;
+// {name, use, face, fam, greater} of a material card id or a crystal key ('tide', 'tide2', 'tide+ember'); null for anything else
+function matInfo(key){
+  const gem = String(key || '').split('+')[0].replace(/2$/, ''), look = MAT_LOOK[key] || MAT_LOOK[gem]; if(!look) return null;
+  if(!look[1]){ const k = socketKind(key); return {name: socketGemName(key), use: socketGemFx(key), face: k ? k.icon : '💎', fam: look[0], greater: gem !== String(key)}; }
+  const d = getCardDefs()[key] || {}, ico = escapeHtml(d.icon || '💠');
+  return {name: _t(d.name || key), use: look[1](), fam: look[0], face: d.art ? `<img src="${escapeAttr(d.art)}" alt="" draggable="false" decoding="async" data-ico="${escapeAttr(d.icon || '💠')}" onerror="this.replaceWith(this.dataset.ico)">` : ico};
+}
+// o: {n: the count on it, size: 'sm' (in a line) | 'md' | 'lg' | 'xl', tap: false inside something that already answers a tap}
+function matIconHTML(key, o){
+  o = o || {}; const m = matInfo(key); if(!m) return ''; const tap = o.tap !== false, n = o.n == null ? '' : String(o.n);
+  if(!matWired && typeof document !== 'undefined' && document.addEventListener){ matWired = true; document.addEventListener('click', matTap, true); document.addEventListener('keydown', matKey, true); }
+  return `<span class="mat-ico mat-${o.size || 'md'} mat-fam-${m.fam}${m.greater ? ' mat-greater' : ''}${n === '0' ? ' mat-none' : ''}${tap ? ' mat-tap' : ''}" data-mat="${escapeAttr(key)}"${tap ? ' tabindex="0" role="button"' : ' role="img"'} aria-label="${escapeAttr(m.name + (n ? ': ' + n : ''))}" title="${escapeAttr(m.name)}"><span class="mat-rim" aria-hidden="true"><span class="mat-face">${m.face}</span></span>${n ? `<b class="mat-n" aria-hidden="true">${escapeHtml(n)}</b>` : ''}</span>`;
+}
+// a material where a card tile would stand (a reward, a recipe's output): the big icon, no frame
+function matTileHTML(d, o){ const admin = typeof adminModeEnabled !== 'undefined' && adminModeEnabled; // an admin's tap opens the card, to edit it
+  return `<div class="mat-tile" data-defid="${escapeAttr(d.id)}">${matIconHTML(d.id, {size: 'xl', n: o && o.n, tap: !admin})}</div>`; }
+function matPopClose(){ const p = document.getElementById('matPop'); if(p) p.remove(); }
+function matPop(el){
+  const key = el.getAttribute('data-mat'), m = matInfo(key), was = document.getElementById('matPop'); matPopClose(); if(!m || (was && was._for === el)) return;
+  const p = document.createElement('div'); p.id = 'matPop'; p.className = 'mat-pop'; p.setAttribute('role', 'status'); p._for = el;
+  p.innerHTML = `<b>${escapeHtml(m.name)}</b><span>${escapeHtml(m.use)}</span>`; document.body.appendChild(p);
+  const r = el.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight;
+  p.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width/2 - w/2)) + 'px'; p.style.top = (r.top - h - 8 > 8 ? r.top - h - 8 : r.bottom + 8) + 'px';
+  addEventListener('scroll', matPopClose, {capture: true, once: true});
+}
+function matTap(e){ const el = e.target && e.target.closest && e.target.closest('.mat-tap'); if(!el){ matPopClose(); return; } e.stopPropagation(); e.preventDefault(); matPop(el); }
+function matKey(e){ if(e.key === 'Escape'){ matPopClose(); return; } if((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('mat-tap')){ e.preventDefault(); e.stopPropagation(); matPop(e.target); } }
+// A material dropped in a fight (LOOT1: 1 drop in 200) gets its moment, size "High five" (docs/knowledge/fanfare.md: about 1 s, a tap skips): the icon rises
+// from where the unit fell, glows, and flies to the loot count at the top of the field, which shows how many the fight has dropped. Reduced motion: the count alone.
+function matLootMoment(from, key, count){
+  if(fxLevel() === 'none' || !from || !from.getBoundingClientRect) return;
+  const r = from.getBoundingClientRect(), field = document.getElementById('battlefieldInner'), f = field && field.getBoundingClientRect(); if(!r.width || !f) return;
+  const chip = document.createElement('div'); chip.className = 'mat-loot'; chip.setAttribute('aria-hidden', 'true'); chip.innerHTML = matIconHTML(key, {size: 'lg', tap: false, n: count});
+  chip.style.left = Math.min(innerWidth - 62, f.right - 62) + 'px'; chip.style.top = Math.max(8, f.top + 8) + 'px'; document.body.appendChild(chip);
+  let fly = null; const runs = [], done = ()=>{ removeEventListener('pointerdown', done, true); runs.forEach(a=> a.cancel()); if(fly) fly.remove(); chip.remove(); };
+  addEventListener('pointerdown', done, true);
+  try{ if(SoundKit.lootPop) SoundKit.lootPop(5); }catch(e){}
+  if(reducedMotion() || !chip.animate){ setTimeout(done, 1400); return; }
+  const c = chip.getBoundingClientRect(), x = r.left + r.width/2 - c.width/2, y = r.top + r.height/2 - c.height/2, at = (dx, dy, s)=> `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${s})`;
+  fly = document.createElement('div'); fly.className = 'mat-fly'; fly.setAttribute('aria-hidden', 'true'); fly.innerHTML = matIconHTML(key, {size: 'lg', tap: false}); document.body.appendChild(fly);
+  runs.push(fly.animate([{transform: at(x, y, .4), opacity: 0}, {transform: at(x, y - 54, 1.6), opacity: 1, offset: .3}, {transform: at(x, y - 60, 1.5), opacity: 1, offset: .62}, {transform: at(c.left, c.top, 1), opacity: 1}], {duration: 1050, easing: 'ease-in-out', fill: 'forwards'}));
+  runs.push(chip.animate([{opacity: 0}, {opacity: 0, offset: .5}, {opacity: 1, scale: '1', offset: .72}, {opacity: 1, scale: '1.25', offset: .8}, {opacity: 1, scale: '1', offset: .88}, {opacity: 1}], {duration: 1450, fill: 'both'}));
+  runs[0].onfinish = ()=>{ if(fly) fly.remove(); try{ if(SoundKit.coin) SoundKit.coin(); }catch(e){} };
+  runs[1].onfinish = done;
+}
+// MATERIA2:END
 // 2026-12-25 (UISWARM1-FORGE, board Materia 4): a paper tag, its band the rarity, the count written on it.
 function fgTagHTML(icon, count, rarity, name, extra, show){ return `<span class="fg-tag${extra || ''}" style="--band:${rarityDef(rarity || 'common').color}" title="${escapeAttr(name)}" aria-label="${escapeAttr(name + ' ' + count)}"><i aria-hidden="true">${icon}</i>${show ? `<span>${escapeHtml(name)}</span>` : ''}<b>${count}</b></span>`; }
 function forgeMateriaBenchHTML(){
-  const n = MATERIA_KINDS.map(k=> fgTagHTML(k.icon, materiaStore()[k.id]||0, 'common', k.name)).join('');
+  const n = MATERIA_KINDS.map(k=> matIconHTML(k.id, {n: materiaStore()[k.id]||0})).join(''); // MATERIA2
   const heroLine = myHero ? ` and +${MATERIA_HERO_XP} XP for ${escapeHtml(myHero.name)}` : '';
   return `<div class="forge-materia-bench"><span class="fmb-icon">💎</span><div class="fmb-text"><b>Materia bench</b><small>${MATERIA_DUST_COST} ✨ → one random crystal${heroLine}</small><span class="fg-tags">${n}</span></div><button type="button" class="btn primary small" data-fmb="craft" ${(myCurrencies.dust||0) < MATERIA_DUST_COST ? 'disabled' : ''}>💎 Craft · ${MATERIA_DUST_COST} ✨</button></div>`;
 }
@@ -65056,11 +65113,12 @@ function fuseTargetRarity(r){ const i = FUSE_LADDER.indexOf(r || 'common'); retu
 function blacksmithHTML(){
   const vis = visibleSmithIdx(); if(vis.length && !vis.includes(smithSel)) smithSel = vis[0];
   const defs = getCardDefs(), r = SMITH_RECIPES[Math.min(smithSel, SMITH_RECIPES.length - 1)], out = vis.length ? defs[r.out] : null;
-  const mat = ['iron-shard','river-pearl','tempering-stone','ember-core','dragon-scale'].map(id=> defs[id] ? fgTagHTML(defs[id].icon, ownedCount(id), defs[id].rarity, defs[id].name, '', true) : '').join('');
+  const mat = ['iron-shard','river-pearl','tempering-stone','ember-core','dragon-scale'].map(id=> defs[id] ? matIconHTML(id, {n: ownedCount(id)}) : '').join(''); // MATERIA2
   const lack = x=> Object.entries(x.needs).map(([id, n])=> ({id, n: n - spendableCount(id)})).filter(q=> q.n > 0); // ready first, then what each lacks (board Crafting 1)
   const list = vis.length ? vis.filter(i=> defs[SMITH_RECIPES[i].out]).sort((a, b)=> recipeReady(SMITH_RECIPES[b]) - recipeReady(SMITH_RECIPES[a]) || lack(SMITH_RECIPES[a]).length - lack(SMITH_RECIPES[b]).length).map(i=>{ const x = SMITH_RECIPES[i], d = defs[x.out], ok = recipeReady(x), has = ownedCount(x.out);
-    return `<button type="button" class="sm-recipe ${i===smithSel ? 'on' : ''} ${ok ? 'is-ready' : ''}" data-smith="${i}" aria-pressed="${i===smithSel}" style="--band:${rarityDef(d.rarity||'common').color}" title="${escapeAttr(rarityDef(d.rarity||'common').label)}"><span class="sm-ico">${d.icon}</span><span><b>${escapeHtml(d.name)}</b><small>${lack(x).map(q=> `${(defs[q.id]||{}).icon || '❔'} −${q.n}`).join(' ')}${has ? ` ×${has}` : ''}</small></span>${ok ? '<i class="sm-dot" title="You can craft this">●</i>' : ''}</button>`; }).join('') : '<p class="panel-sub">No recipes yet. Collect Materia and cards on the road, and recipes that use them appear here.</p>';
+    return `<button type="button" class="sm-recipe ${i===smithSel ? 'on' : ''} ${ok ? 'is-ready' : ''}" data-smith="${i}" aria-pressed="${i===smithSel}" style="--band:${rarityDef(d.rarity||'common').color}" title="${escapeAttr(rarityDef(d.rarity||'common').label)}"><span class="sm-ico">${matIconHTML(x.out, {tap: false}) || d.icon}</span><span><b>${escapeHtml(d.name)}</b><small>${lack(x).map(q=> `${matIconHTML(q.id, {size: 'sm', tap: false}) || (defs[q.id]||{}).icon || '❔'} −${q.n}`).join(' ')}${has ? ` ×${has}` : ''}</small></span>${ok ? '<i class="sm-dot" title="You can craft this">●</i>' : ''}</button>`; }).join('') : '<p class="panel-sub">No recipes yet. Collect Materia and cards on the road, and recipes that use them appear here.</p>';
   const needs = out ? Object.entries(r.needs).map(([id, n])=>{ const d = defs[id] || {name:id, icon:'❔'}; const have = spendableCount(id);
+    if(d.cardType === 'materia') return `<span class="sm-need mat-need ${have >= n ? 'ok' : 'short'}" data-defid="${escapeAttr(id)}">${matIconHTML(id, {n: `${Math.min(have, n)}/${n}`, size: 'lg'})}</span>`; // MATERIA2
     return fgTagHTML(d.icon||'', `${Math.min(have, n)}/${n}`, d.rarity, d.name, ` sm-need ${have >= n ? 'ok' : 'short'}" data-defid="${escapeAttr(id)}`, true); }).join('') : '';
   const fz = fuseCandidates();
   return `<section class="smithy" aria-label="Blacksmith">
@@ -65363,7 +65421,7 @@ function btnCostHTML(cost, extra){
   part('🦴', cost.kibble, myCurrencies.kibble||0, 'Kibble');
   part('🍂', cost.gems, myCurrencies.gems||0, 'Gold Leaves');
   part(CURRENCY_META.metal.glyph, cost.metal, myCurrencies.metal||0, TX('ui.econ3-metal')); // 2026-11-03 (ECON3, ECON2-8): the Forge's tier steps
-  Object.entries(cost.mats||{}).forEach(([id, n])=>{ if(defs[id]) part(defs[id].icon, n, ownedCount(id), defs[id].name); });
+  Object.entries(cost.mats||{}).forEach(([id, n])=>{ if(defs[id]) part(matIconHTML(id, {size: 'sm', tap: false}) || defs[id].icon, n, ownedCount(id), defs[id].name); });
   (extra||[]).forEach(x=> part(x.icon, x.need, x.have, x.label));
   return parts.length ? `<span class="btn-cost"><span class="bc-sep" aria-hidden="true">·</span>${parts.join('')}</span>` : '';
 }
@@ -65410,19 +65468,19 @@ function enchantAnvilHTML(id, sel){
     <h3 class="forge-name">${escapeHtml(sel.name)}</h3>
     ${forgeCopyPickerHTML(id)}
     <div class="h1-socket-state ${full ? 'is-full' : 'is-empty'}" data-h1-socket="${full ? 'full' : cur ? 'some' : 'empty'}">
-      <span class="h1-socket-big ${cur ? 'mk-' + cur : ''}" aria-hidden="true">${k ? `<span>${k.icon}</span>` : ''}</span>
+      <span class="h1-socket-big ${cur ? 'is-mat mk-' + cur : ''}" aria-hidden="true">${k ? matIconHTML(cur, {size: 'lg', tap: false}) : ''}</span>
       <div class="h1-socket-txt">${cur ? `<b>${escapeHtml(TX('ui.h1-socket-filled', {gem: socketGemName(cur)}))}</b><small>${escapeHtml(socketGemFx(cur))}</small>` : `<b>${escapeHtml(TX('ui.h1-socket-empty'))}</b><small>${escapeHtml(TX('ui.h1-socket-pick'))}</small>`}</div>
     </div>
     ${cur ? `<button type="button" class="btn forge-act h1-remove" id="forgeSocketRemoveBtn" ${socketRemoveProblem(id, uid) ? 'aria-disabled="true"' : ''} title="${escapeAttr(TX(SOCKET_REMOVE_RETURNS ? 'ui.h1-remove-tip' : 'ui.h1-remove-tip-lost'))}">⛏️ ${escapeHtml(TX('ui.h1-remove'))}${btnCostHTML(remove)}</button>
       <p class="forge-note">${escapeHtml(cap > 1 ? TX('ui.c3-socket-n-note', {n: gemsIn.length, cap}) : TX('ui.h1-socket-full-note'))}</p>` : ''}
-    <div class="ench-grid ${full ? 'is-locked' : ''}">${socketGemChoices().map(m=> `<button type="button" class="ench-opt ${gemsIn.includes(m.id)?'is-on':''}" data-enchant="${m.id}" ${socketApplyProblem(id, uid, m.id) ? 'aria-disabled="true"' : ''}><span class="eo-ico">${m.icon}</span><b>${escapeHtml(socketGemName(m.id))}</b><small>${escapeHtml(socketGemFx(m.id))}</small><span class="eo-have">${escapeHtml(_t('you have {n}', {n:st[m.id]||0}))}</span></button>`).join('')}</div>
+    <div class="ench-grid ${full ? 'is-locked' : ''}">${socketGemChoices().map(m=> `<button type="button" class="ench-opt ${gemsIn.includes(m.id)?'is-on':''}" data-enchant="${m.id}" ${socketApplyProblem(id, uid, m.id) ? 'aria-disabled="true"' : ''}><span class="eo-ico">${matIconHTML(m.id, {tap: false})}</span><b>${escapeHtml(socketGemName(m.id))}</b><small>${escapeHtml(socketGemFx(m.id))}</small><span class="eo-have">${escapeHtml(_t('you have {n}', {n:st[m.id]||0}))}</span></button>`).join('')}</div>
     ${full ? '' : `<p class="forge-note h1-cost-line">${escapeHtml(TX('ui.h1-cost-apply'))}${btnCostHTML(apply)}</p>`}
     ${gemFuseHTML()}`;
 }
 // CONTENT3 (2026-10-26, E14): gem fusion, under the gem choices: two gems of one kind -> one Greater gem of that kind
 function gemFuseHTML(){ const st = materiaStore();
   return `<div class="c3-fuse"><p class="forge-note"><b>${escapeHtml(TX('ui.c3-fuse-title'))}</b> ${escapeHtml(TX('ui.c3-fuse-how'))}</p><div class="ench-grid">${MATERIA_KINDS.map(m=>{ const into = socketKind(m.id + '2');
-    return `<button type="button" class="ench-opt" data-gem-fuse="${m.id}" ${gemFuseProblem(m.id) ? 'aria-disabled="true"' : ''}><span class="eo-ico">${m.icon}${m.icon}</span><b>${escapeHtml(TX('ui.c3-fuse-into', {gem: socketGemName(into.id)}))}</b><small>${escapeHtml(socketGemFx(into.id))}</small><span class="eo-have">${escapeHtml(TX('ui.c3-fuse-have', {n: st[m.id]||0, g: st[into.id]||0}))}</span></button>`; }).join('')}</div>
+    return `<button type="button" class="ench-opt" data-gem-fuse="${m.id}" ${gemFuseProblem(m.id) ? 'aria-disabled="true"' : ''}><span class="eo-ico">${matIconHTML(into.id, {tap: false})}</span><b>${escapeHtml(TX('ui.c3-fuse-into', {gem: socketGemName(into.id)}))}</b><small>${escapeHtml(socketGemFx(into.id))}</small><span class="eo-have">${escapeHtml(TX('ui.c3-fuse-have', {n: st[m.id]||0, g: st[into.id]||0}))}</span></button>`; }).join('')}</div>
     <p class="forge-note h1-cost-line">${escapeHtml(TX('ui.c3-fuse-cost'))}${btnCostHTML(GEM_FUSE_COST)}</p></div>`; }
 function forgeGemFuse(btn){
   if(forgeBusy) return; const kind = btn.dataset.gemFuse, r = btn.getAttribute('aria-disabled')==='true' ? null : gemFuse(kind);
@@ -66739,13 +66797,13 @@ function renderInventory(){
     {key:'raid', icon:raidTicketItemIcon(), count:raidTicketItems(), name:raidTicketItemName(), html: line(TX('ui.raid-ticket-item-desc', {cap: RAID_POINTS_MAX})) + raidTicketUseBtnHTML('primary')},
     {key:'raidbonus', icon:raidBonusTicketIcon(), count:raidBonusTickets(), name:raidBonusTicketName(), html: line(TX('ui.tu2-bonus-ticket-desc')) + raidTicketUseBtnHTML('primary')}], 'tk');
   belts.push(['🎫 Tickets', cap.concat(tk)]);
-  const mat = shown(['iron-shard','river-pearl','tempering-stone','ember-core','dragon-scale','abyssal-ink','strange-materia'].filter(id=> defs[id]).map(id=> ({key:id, icon:defs[id].icon, count:ownedCount(id), name:defs[id].name, html: go('smith', '⚒️ Blacksmith')})), 'mat');
-  const cry = shown(MATERIA_KINDS.map(k=> ({key:k.id, icon:k.icon, count:st[k.id]||0, name:k.name + ' crystal', html: line('for Enchanting') + go('enchant', '💎 Enchant')})), 'cry');
+  const mat = shown(['iron-shard','river-pearl','tempering-stone','ember-core','dragon-scale','abyssal-ink','strange-materia'].filter(id=> defs[id]).map(id=> ({key:id, mat:true, icon:matIconHTML(id, {n: ownedCount(id), size: 'lg', tap: false}), count:ownedCount(id), name:defs[id].name, html: line(matInfo(id).use) + go('smith', '⚒️ Blacksmith')})), 'mat'); // MATERIA2
+  const cry = shown(MATERIA_KINDS.map(k=> ({key:k.id, mat:true, icon:matIconHTML(k.id, {n: st[k.id]||0, size: 'lg', tap: false}), count:st[k.id]||0, name:k.name + ' crystal', html: line(socketGemFx(k.id)) + go('enchant', '💎 Enchant')})), 'cry');
   belts.push(['💠 Materia', mat.concat(cry)]);
   const nest = featureUnlockedSafe('nest') ? go('nest', '🪺 Nest') : line(eggNeedsNestNote());
   belts.push(['🪺 In the Nest', Object.keys(NEST_TYPES).map(t=> ({key:'egg:' + t, icon:NEST_TYPES[t].icon, count:n.eggs.filter(e=> e.kind !== 'nurture' && nestItemType(e)===t).length, name:NEST_TYPES[t].name, html: line('eggs & babies') + nest})).filter(it=> it.count)]);
   const items = belts.flatMap(b=> b[1]);
-  const pouch = it=> `<button type="button" class="inv-slot ${it.count ? '' : 'is-empty'} ${it.isNew ? 'is-new' : ''}" data-inv="${it.key}" aria-pressed="false" title="${escapeAttr(it.name)}" aria-label="${escapeAttr(it.name + ': ' + it.count + (it.isNew ? ', new' : ''))}"><span class="inv-slot-ico" aria-hidden="true">${it.icon}</span><b class="inv-slot-n" aria-hidden="true">${it.count}</b>${it.isNew ? '<span class="inv-new" aria-hidden="true">New!</span>' : ''}</button>`;
+  const pouch = it=> `<button type="button" class="inv-slot ${it.count ? '' : 'is-empty'} ${it.isNew ? 'is-new' : ''}${it.mat ? ' is-mat' : ''}" data-inv="${it.key}" aria-pressed="false" title="${escapeAttr(it.name)}" aria-label="${escapeAttr(it.name + ': ' + it.count + (it.isNew ? ', new' : ''))}"><span class="inv-slot-ico" aria-hidden="true">${it.icon}</span>${it.mat ? '' : `<b class="inv-slot-n" aria-hidden="true">${it.count}</b>`}${it.isNew ? '<span class="inv-new" aria-hidden="true">New!</span>' : ''}</button>`;
   const coins = Object.keys(CURRENCY_META).filter(currencyShown /* 2026-10-23 (TU2): no Krooni for players */).map(k=> `<span class="inv-cell" data-cur-kind="${k}" title="${escapeAttr(CURRENCY_META[k].label)}" aria-label="${escapeAttr(CURRENCY_META[k].label)}">${CURRENCY_META[k].glyph} <b class="inv-n">${myCurrencies[k]||0}</b></span>`).join(''); // ENG13 (2026-10-29): an admin's tap (adminCurrencyTap)
   root.innerHTML = `<div class="inv-win" aria-live="polite"></div>
     ${belts.filter(b=> b[1].length).map(b=> `<div class="inv-belt" role="group" aria-label="${escapeAttr(b[0])}">${b[1].map(pouch).join('')}</div>`).join('') || '<p class="inv-none">Nothing in the kit yet. Win a Conquest fight to find one.</p>'}
@@ -66754,7 +66812,7 @@ function renderInventory(){
   const win = root.querySelector('.inv-win');
   const open = key=>{ const it = items.find(x=> x.key === key); invSel = it ? key : null;
     root.querySelectorAll('[data-inv]').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.inv === invSel)));
-    win.innerHTML = it ? `<div class="inv-flap"><span class="inv-flap-ico" aria-hidden="true">${it.icon}</span><h3>${escapeHtml(it.name)}</h3><b>${it.count}${it.of ? ' / ' + it.of : ''}</b>${it.html}</div>` : '<span class="inv-kit-pack" aria-hidden="true"></span>';
+    win.innerHTML = it ? `<div class="inv-flap"><span class="inv-flap-ico" aria-hidden="true">${it.icon}</span><h3>${escapeHtml(it.name)}</h3>${it.mat ? '' : `<b>${it.count}${it.of ? ' / ' + it.of : ''}</b>`}${it.html}</div>` : '<span class="inv-kit-pack" aria-hidden="true"></span>';
     win.querySelectorAll('[data-inv-go]').forEach(b=> b.onclick = ()=>{ const g = b.dataset.invGo;
       if(g==='smith' || g==='enchant'){ forgeMode = g; codexSubTab = 'forge'; switchTab('codex'); } else switchTab(g); }); };
   root.querySelectorAll('[data-inv]').forEach(b=> b.onclick = ()=> open(b.dataset.inv));
@@ -67245,7 +67303,7 @@ function renderHeroHall(body){
       <section class="panel hero-block"><h3><span class="hb-ico" aria-hidden="true">📘</span>Skills</h3>${noSkills ? `<p class="empty-hint stomp-empty">${escapeHtml(TX('ui.stomp-no-skills', {n: HERO_SKILL_LEVELS[0]}))}</p>` : ''}${skills}</section>
       <section class="panel hero-block"><h3><span class="hb-ico" aria-hidden="true">💎</span>Materia</h3>
         <p class="panel-sub">Craft a crystal from ${MATERIA_DUST_COST} ✨ Dust. Your Hero gains ${MATERIA_HERO_XP} XP each time. Crystals are kept for socketing, coming later.</p>
-        <div class="hero-materia">${MATERIA_KINDS.map(k=> `<span class="mk-${k.id} ${(mats[k.id]||0) ? '' : 'is-none'}" title="${escapeAttr(k.name)}">${k.icon} ${mats[k.id]||0}</span>`).join('')}</div>
+        <div class="fg-tags mat-row">${MATERIA_KINDS.map(k=> matIconHTML(k.id, {n: mats[k.id]||0})).join('')}</div>
         ${noMats ? `<p class="empty-hint stomp-empty">${escapeHtml(TX('ui.stomp-no-materia'))}</p>` : ''}
         <button type="button" class="btn primary" id="heroCraftBtn" ${(myCurrencies.dust||0) < MATERIA_DUST_COST ? 'disabled' : ''}>💎 Craft Materia · ${MATERIA_DUST_COST} ✨</button>
         <small class="hero-dust">You have ${myCurrencies.dust||0} ✨</small>

@@ -7560,5 +7560,12 @@
  "Map {n} · {i}/{m}": "Mappa {n} · {i}/{m}",
  "What can be inside": "Cosa può esserci dentro",
  "Chance for each card": "Probabilità per carta",
- "Turn it over": "Gira"
+ "Turn it over": "Gira",
+ "Forges gear and raises your Energy.": "Forgia equipaggiamento e aumenta la tua Energia.",
+ "Takes a top card to Lv 7 and beyond.": "Porta una carta di punta al Lv 7 e oltre.",
+ "Smelts Tempering Stone and finer gear.": "Fonde Pietra da tempra ed equipaggiamento fine.",
+ "Brought home from raids.": "Si porta a casa dalle incursioni.",
+ "Breaks a castle past its limit; hot gear.": "Supera il limite di un castello; equipaggiamento rovente.",
+ "The last level of a Mythic card.": "L’ultimo livello di una carta Mitica.",
+ "Raises the Forge and its key ring.": "Potenzia la Forgia e il suo portachiavi."
 }

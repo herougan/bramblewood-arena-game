@@ -7560,5 +7560,12 @@
  "Map {n} · {i}/{m}": "マップ {n} · {i}/{m}",
  "What can be inside": "中に入っているかも",
  "Chance for each card": "カード1枚ごとの確率",
- "Turn it over": "裏返す"
+ "Turn it over": "裏返す",
+ "Forges gear and raises your Energy.": "装備を鍛え、エネルギー上限を上げる。",
+ "Takes a top card to Lv 7 and beyond.": "上位カードをLv7以上にする。",
+ "Smelts Tempering Stone and finer gear.": "焼き入れ石や上質な装備を作る。",
+ "Brought home from raids.": "レイドで持ち帰る。",
+ "Breaks a castle past its limit; hot gear.": "城の限界突破と熱い装備に。",
+ "The last level of a Mythic card.": "ミシックカードの最後のレベルに。",
+ "Raises the Forge and its key ring.": "鍛冶場とキーリングを強化する。"
 }
