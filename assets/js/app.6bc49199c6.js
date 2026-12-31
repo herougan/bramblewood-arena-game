@@ -6554,6 +6554,7 @@ const SWAP_MUCH_BETTER_MARGIN = 0.35, SWAP_MUCH_BETTER_MIN_GAIN = 2, SWAP_MUCH_B
 const SWAP_SKIP_SOURCES = new Set(['admin', 'adminGrant', 'test', 'sandbox', 'devGrant', 'tutorialReward', 'tutorialBonus', 'baseGrowth', 'starterDeck', 'materia']);;
 let mapTitleHoldUntil = 0, mapTitleHoldSince = 0;;
 let mapTitleDue = false;;
+const PL1_SWAPPED_OUT_KEY = 'bramblewood_swapped_out_v1';;
 let conquestKeyNav = null;;
 document.addEventListener('keydown', e=>{
   if(e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
@@ -6803,6 +6804,7 @@ const SB_KEY = 'bramblewood_stat_budget_v6', SB_KEY_V5 = 'bramblewood_stat_budge
 const SB_DEFAULT_SKILLS = {penance:'-v', bloodTithe:'-v', shield:0  , flying:0, evasive:0, swift:0, shadow:0, blind:0, bounty:0, quick:2, helmet:2, darksight:1, swimmer:1, diurnal:1, nocturnal:1, crepuscular:1, tide:1, molting:1, dynamite:0, leader:0, armor:'v', poison:'v', thorns:'v', heal:'v', regen:'v', rebuild:'v'  , creative:0  , hunterVs:0  , bleed:'v', snipe:'v', arrows:'v', crabClaws:0, castDarkness:2  , trueStrike:2  , relic:2  , evolute:3, evoluteAlpha:4, evoluteOmega:5, stem:1.6, chrysalis:1.6  , hatchling:1.6  };;
 Object.assign(SB_DEFAULT_SKILLS, (typeof BramblewoodBudget !== 'undefined' && BramblewoodBudget.ENG28_SKILL_PRICES) || {mulligan:-0.1, offspring:0});;
 const SB_HALF_MISS = ['evasive', 'swift', 'flying', 'shadow'];;
+const SB_PAY_DEF = {penance:3, bloodTithe:2};;
 const SKILL_COSTS_TABLE = bwDataInit('skill-costs');;
 let SB_SC = null, sbFbSkills = null;;
 const SB_V3_DEFAULTS = Object.assign({perLevel:2}, typeof BramblewoodBudget !== 'undefined' && BramblewoodBudget.DEFAULTS || {base:10, perRarity:1, perWait:3, perWait2:0.25, perLumber:2, perLumber2:0.2, perRitual:0.5, perMap:0.1, missMult:1.5, levelLinDiv:15, levelDiv:30, zeroPenalty:1, scale:1, plainBonus:1.05, lightBonus:1.02, fragileUse:0.7  });;

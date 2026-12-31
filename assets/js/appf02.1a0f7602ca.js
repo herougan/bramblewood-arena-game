@@ -1261,6 +1261,10 @@ function ownedCopiesOf(id){
   const d = getCardDefs()[id]; if(!d) return 0; if(id === HERO_ID) return 1;
   const n = (myCardCopies[id]||[]).length; return Math.max(n, ((myUnlockedCardIds && myUnlockedCardIds.has(id)) || id === 'wandering-traveller') ? 1 : 0);
 }
+function deckCopyLimit(id, defs){
+  defs = defs || getCardDefs(); const d = defs[id]; if(!d) return 0;
+  return Math.max(0, Math.min(maxCopiesForRarity(((defs[editionRootId(d)] || d).rarity)), maxCopiesForRarity(d.rarity), ownedCopiesOf(id)));
+}
 function deckRefit(){
   const defs = getCardDefs(), was = Object.assign({}, myDeckCounts), r = clampDeckToLimits(was, null), counts = r.counts, inn = {}; if(!r.cut.length || deckDraftActive()) return null;
   const pool = getDraftableIds().filter(id=> defs[id] && !defs[id].locked && id !== myLeaderId && swapEligibleDef(defs[id]) && (!(defs[id].cost > 0) || pitchingUnlocked()) && !pl1SwapNeverOffer(id, defs)).sort((a, b)=> swapStrength(defs[b]) - swapStrength(defs[a]) || a.localeCompare(b));

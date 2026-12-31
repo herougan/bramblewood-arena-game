@@ -508,7 +508,6 @@ function loadMatchStats(){
   return {played:0, wins:0, losses:0, draws:0, curStreak:0, curStreakType:null, bestWinStreak:0};
 }
 function ui12WhenCloudSettles(fn){ if(!ui12CloudLoading()){ fn(); return; } const t0 = Date.now(); const iv = setInterval(()=>{ if(!ui12CloudLoading() || Date.now() - t0 > 30000){ clearInterval(iv); try{ fn(); }catch(e){ console.error(e); } } }, 150); }
-function packsOpen(){ return isSignedIn() || !BW.signIn; }
 function isHostedOnline(){ try{ return /^https?:$/.test(location.protocol); }catch(e){ return false; } }
 function setCloudPill(ok, label){ refreshAccountUI(); }
 async function applySessionIdentityInner(user){
@@ -964,6 +963,12 @@ function soonCheckMilestones(){
   clearTimeout(milestoneCheckTimer);
   milestoneCheckTimer = setTimeout(()=>{ try{ checkXpMilestones(); }catch(e){} try{ dopaAchvCheck(); }catch(e){}   }, 700);
 }
+function dopaPump(){
+  clearTimeout(dopaQT); if(!dopaQ.length) return;
+  const i = dopaQ.findIndex(j=> dopaFree(j.kind, j)); if(i < 0){ dopaQT = setTimeout(dopaPump, 400); return; }
+  const j = dopaQ.splice(i, 1)[0]; let p = null; dopaCurJob = j; try{ p = j.play(); }catch(e){}
+  const next = ()=>{ if(dopaCurJob === j) dopaCurJob = null; dopaQT = setTimeout(dopaPump, 350); }; Promise.resolve(p).then(next, next);
+}
 function refreshLevelBadge(){ const el = document.getElementById('playerLevelBadge'); const L = playerLevelInfo(), prev = ui25LastBadge; ui25LastBadge = L;
   if(el){ el.outerHTML = levelBadgeHTML(L); try{ if(prev && (L.level > prev.level || (L.level === prev.level && L.into > prev.into)) && fxLevel() !== 'none' && !reducedMotion()) ui25AnimateBadge(document.getElementById('playerLevelBadge'), prev, L); }catch(e){} }
   try{ res3CheckLevelTrack(); }catch(e){} }
@@ -1130,6 +1135,11 @@ function cardRewardRankFor(mapId, node, cardId){
   let i = RANK_ORDER.indexOf(nodeIsEliteForRank(node) ? 'S'   : (d && rarityAtLeastRare(d.rarity)) ? 'S' : 'B') + Math.floor(n / CARD_RANK_STEP_MAPS);
   if(node && node.cardRank && /^(B|A|S+)$/.test(node.cardRank)) i = Math.max(i, RANK_ORDER.indexOf(node.cardRank));
   return RANK_ORDER[Math.min(i, RANK_ORDER.indexOf(CARD_RANK_CAP))];
+}
+function swapStrength(d){
+  if(!d) return 0; const cfg = {skills: SB_DEFAULT_SKILLS, halfMiss: SB_HALF_MISS, missMult: 1.5};
+  const A = +d.attack || 0, H = +d.health || 0, S = sbSkillCost(d.effects, cfg), m = sbMissMult(d, cfg), BB = typeof BramblewoodBudget !== 'undefined' ? BramblewoodBudget : null;
+  return BB && BB.capScores ? BB.capScores(A, H, S, d.effects || {}, null, {m}).x1 : Math.round(((2 * A + H) * m + S) * 100) / 100;
 }
 function queueMultiDeckSwap(ids, source){
   try{
@@ -1359,6 +1369,10 @@ function cardLookOf(m, uid, defId){
   for(const key of Object.keys(l)){ if((used[key]||0) < l[key]){ look = key; break; } }
   m.cardLooks[k] = {d: defId, l: look}; return look;
 }
+function deckCopyPicks(id){ const all = deckLooksAll(), p = all['~picks'] && all['~picks'][id]; const a = myCardCopies[id] || [];
+  return Array.isArray(p) ? p.filter(u=> a.some(c=> c && c.uid === u)) : []; }
+function setDeckCopyPicks(id, uids){ const all = deckLooksAll(); const p = all['~picks'] = (all['~picks'] && typeof all['~picks'] === 'object') ? all['~picks'] : {};
+  if(uids && uids.length) p[id] = uids.slice(); else delete p[id]; if(!Object.keys(p).length) delete all['~picks']; }
 function leaderWidgetHTML(m){
   if(!m.leaderDefId) return '';
   if(m.leaderUid!=null) return '';
@@ -1766,6 +1780,7 @@ function cos2Ctx(){
     rankAtLeast: rankAtLeastName,
     bossBeaten: n=> cos2MapFights(n, ['boss', 'finalboss']) > 0, skirmishWins: n=> cos2MapFights(n, ['skirmish']), level: (()=>{ try{ return playerLevelInfo().level; }catch(e){ return 0; } })()};
 }
+function isEggRewardCard(d){ return !!(d && d.hatchInto && (/^egg-/.test(d.id || '') || (d.source && d.source.egg))); }
 function res3MapBannerHTML(mapId, opened){
   const map = CONQUEST_MAPS.find(x=> x.id === mapId); if(!map) return '';
   const n = (map.nodes || []).filter(x=> x.kind !== 'tutorial' && x.kind !== 'raidboss' && !x.hidden).length, num = (()=>{ try{ return mapNumberOf(mapId); }catch(e){ return null; } })();
@@ -1941,6 +1956,8 @@ function renderWildpaths(){
   if(!renderWildpaths.tipWired){ renderWildpaths.tipWired = true; addEventListener('scroll', ()=>{ const t = document.getElementById('wpTip'); if(t) t.hidden = true; }, {passive:true, capture:true}); }
 }
 function grantBeer(n){ const have = myCurrencies.beer||0, add = Math.max(0, Math.min(n, BEER_CAP - have)); if(add > 0){ myCurrencies.beer = have + add; saveCurrencies(); } return add; }
+function deckDraftActive(){ return deckDraftOn; }
+function markDeckDirty(){ if(!deckDirty){ deckDirty = true; } refreshDeckSaveBar(); }
 function renderDeckSectionInner(){
   const root = document.getElementById('view-deck'); pageBackOverride = null;
   setTimeout(()=> addTentPoles(root), 0);

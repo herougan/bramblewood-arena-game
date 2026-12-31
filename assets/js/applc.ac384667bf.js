@@ -271,7 +271,6 @@ const TEACH_KEYS = ['flying', 'swimmer', 'diurnal'];;
 const SWAP_CLEAR_MARGIN = 0.1;;
 const MULTI_SWAP_FIRST_FLAG = 'swap:multiFirst';;
 const MULTI_SWAP_AGAIN_MS = 800;;
-const PL1_SWAPPED_OUT_KEY = 'bramblewood_swapped_out_v1';;
 const RAID_BOSSES = __BW_J.RAID_BOSSES;;
 const RAID_CLAIMS_KEY = 'bramblewood_raid_claims_v1';;
 const raidInstanceAsked = {};;
@@ -366,7 +365,6 @@ const MAPSK_AFF = {biome: {alpine: ['flying', 'arrow', 'dogfighter', 'mountainCl
 const SKILL_COUNTER_TABLE = __BW_J.SKILL_COUNTER_TABLE;; const ui37Timers = {};; const ar1Timers = {};;
 const UI29_OTHER = [['starter', '🌱'], ['base', '🧺'], ['otters', '🦦'], ['hummingbirds', '🐦'], ['shared', '🤝']];;
 const CC_FILLER = ['warren-scout', 'fawn-scout', 'bee-sentry', 'mouse-sapper', 'poison-dart-croaker'];;
-const SB_PAY_DEF = {penance:3, bloodTithe:2};;
 const DECO_KEY = 'bramblewood_decorator_v1';;
 const DECO_PALETTES = {
   default:{label:'Finish default'},

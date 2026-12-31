@@ -94,8 +94,6 @@ function editionCapReached(counts, id, defs){
   if(together >= maxCopiesForRarity(base.rarity)) return true;
   return (counts[id]||0) >= maxCopiesForRarity(d.rarity);
 }
-function deckLeaderIds(){ try{ const l = matchLeaderId(); return l ? [l] : []; }catch(e){ return []; } }
-function deckRankOkOrWarn(counts, leaders){ const t = deckRankProblemText(counts, leaders); if(!t) return true; showToast(t, 'warn'); try{ SoundKit.deny && SoundKit.deny(); }catch(e){} return false; }
 function speciesLine(def){
   const sp = (def && def.species) || []; if(!sp.length) return '';
   const ph = [...new Set(sp.map(speciesPhylum))];
@@ -956,6 +954,7 @@ function ui36AchvCards(){ try{ const o = JSON.parse(localStorage.getItem(UI36_CA
 function ui36AchvCardCount(def){ return achievementFactionCards(def.id) + (Array.isArray(def.cardIds) ? def.cardIds.length : 0); }
 function achvRewardKinds(def){ return Object.keys(def.reward).concat(ui36AchvCardCount(def) ? ['cards'] : [], cos2AchvChipsHTML(def.id) ? ['cosmetics'] : []); }
 function achvRewardName(kind){ return kind === 'cards' || kind === 'cosmetics' ? TX('ui.achv2-' + kind) : _t((CURRENCY_META[kind] || {}).label || kind); }
+function packsOpen(){ return isSignedIn() || !BW.signIn; }
 async function sync2ReadBeforeSpend(ids){
   try{ if(!(sbClient && isSignedIn() && cloudSyncSettled() && cloudCopiesColumn !== false && copyModelReady && ids && ids.length)) return;
     const read = sync2BeforePush(ids).catch(()=> false); let late = true;
@@ -1521,16 +1520,6 @@ function deckSizeBadgeHTML(counts){
   return `${countHTML}${warnPillHTML}${rankPill}${copyPill}`;
 }
 function deckIsLegal(d){ return !!d && deckTotal(d.counts||{}) === DECK_SIZE; }
-function syncActiveDeckFromGlobals(){
-  if(deckGlobalsLoading) return;
-  const d = getActiveDeck();
-  if(!d) return;
-  d.counts = Object.assign({}, myDeckCounts);
-  try{ d.looks = JSON.parse(JSON.stringify(deckLooksAll())); }catch(e){}
-  d.characterId = myCharacterId;
-  d.leaderId = myLeaderId;
-  saveMyDecks();
-}
 function deckSlotDenied(btn){
   if(deckSlotFree()) return false;
   try{ if(btn) denyShake(btn); }catch(e){}
@@ -2318,12 +2307,6 @@ function dopaFree(kind, j){
   if(!free || (pl1XpPending && Date.now() - pl1XpPending.at < 15000) || packs){ j.freeAt = 0; return false; }
   const now = performance.now(); j.freeAt = j.freeAt || now;
   return j.star !== 1 || now - j.freeAt > 1500;
-}
-function dopaPump(){
-  clearTimeout(dopaQT); if(!dopaQ.length) return;
-  const i = dopaQ.findIndex(j=> dopaFree(j.kind, j)); if(i < 0){ dopaQT = setTimeout(dopaPump, 400); return; }
-  const j = dopaQ.splice(i, 1)[0]; let p = null; dopaCurJob = j; try{ p = j.play(); }catch(e){}
-  const next = ()=>{ if(dopaCurJob === j) dopaCurJob = null; dopaQT = setTimeout(dopaPump, 350); }; Promise.resolve(p).then(next, next);
 }
 function dopaRankNote(a, b, big){
   const level = dopaFxLevel(), labels = {title: TX('ui.dopa1-rank-up'), tierUp: TX('ui.dopa1-new-tier'), skip: TX('results.tap-to-skip')};
@@ -3774,11 +3757,6 @@ function teachingCardPick(){
   return null;
 }
 function swapRarityIndex(r){ const i = RARITY_TIER_BANDS.indexOf(r === 'basic' ? 'starter' : (r || 'common')); return i < 0 ? 1 : i; }
-function starterDeckCardIds(){
-  const cfg = (typeof tutorialCfg !== 'undefined' && tutorialCfg) || STARTER_CFG_DEFAULT, out = new Set();
-  ['starterShared', 'starterOtters', 'starterHummingbirds', 'starterBoth', 'starterFiller'].forEach(k=> Object.keys(cfg[k] || STARTER_CFG_DEFAULT[k] || {}).forEach(id=> out.add(id)));
-  return out;
-}
 function noteSwapOfferShown(){ try{ localStorage.setItem(SWAP_OFFERS_KEY, String(swapOffersShown() + 1)); }catch(e){} }
 function cardSkillCount(d){ const e = (d && d.effects) || {}; return Object.keys(e).filter(k=> e[k] != null && e[k] !== false && e[k] !== 0 && e[k] !== '').length; }
 function strictlyDominates(d, o){
@@ -3787,7 +3765,6 @@ function strictlyDominates(d, o){
   if(c(d) > c(o) || w(d) > w(o) || a(d) < a(o) || h(d) < h(o) || cardSkillCount(d) < cardSkillCount(o)) return false;
   return c(d) < c(o) || w(d) < w(o) || a(d) > a(o) || h(d) > h(o);
 }
-function swapCostBracket(d){ const c = (+(d && d.cost) || 0) + 2 * (+(d && d.stoneCost) || 0) + 3 * (+(d && d.metalCost) || 0); return c <= 0 ? 0 : c <= 2 ? 1 : c <= 4 ? 2 : 3; }
 function swapOptsFor(item){ return item && item.teach === 'lumber' ? {anyCost: true, legacy: true} : item && item.forced ? {legacy: true} : null; }
 function deckSwapSuggestion(outId, skip){
   const defs = getCardDefs();
@@ -3821,8 +3798,6 @@ function ds2CrossSwap(root, pairs){
     });
   }catch(e){}
 }
-function pl1SwapNeverOffer(k, defs){ const d = (defs || getCardDefs())[k]; if(!d) return true;
-  return pl1SwappedOut().has(k) || starterDeckCardIds().has(k) || d.rarity === 'starter' || d.rarity === 'basic' || !!d.basic || !!d.tutorial || (d.attack||0) + (d.health||0) <= 3; }
 function mapBossBusy(){ try{ return !!(s1lBusy() || document.querySelector('.fxf-lvlh, .fxf-lvl')); }catch(e){ return false; } }
 function raidBossArt(b){ if(!b) return ''; if(b.art) return b.art; const c = RAID_BOSSES.find(x=> x.id === b.id); return (c && c.art) || ''; }
 function currentOfflineRaid(){
@@ -5887,10 +5862,6 @@ function copyGroupsOf(id){
   if(!groups.size) groups.set('plain', {key:'plain', copy:null, n:0});
   return [...groups.values()].sort((a,b)=> (a.key==='plain' ? -1 : b.key==='plain' ? 1 : a.key.localeCompare(b.key)));
 }
-function deckCopyPicks(id){ const all = deckLooksAll(), p = all['~picks'] && all['~picks'][id]; const a = myCardCopies[id] || [];
-  return Array.isArray(p) ? p.filter(u=> a.some(c=> c && c.uid === u)) : []; }
-function setDeckCopyPicks(id, uids){ const all = deckLooksAll(); const p = all['~picks'] = (all['~picks'] && typeof all['~picks'] === 'object') ? all['~picks'] : {};
-  if(uids && uids.length) p[id] = uids.slice(); else delete p[id]; if(!Object.keys(p).length) delete all['~picks']; }
 function deckCopyUidsFor(id, n){
   const a = myCardCopies[id] || [], out = deckCopyPicks(id).slice(0, Math.max(0, n));
   copyOrder(id).forEach(i=>{ if(out.length < n && a[i] && a[i].uid && !out.includes(a[i].uid)) out.push(a[i].uid); });
@@ -7200,7 +7171,6 @@ function rewardWorthDeckPrompt(id, level){
   if(level === undefined){ try{ level = collectionStats().levelSum; }catch(e){ level = 0; } }
   return Math.max(0, RARITY_TIER_BANDS.indexOf(d.rarity || 'common')) >= collectionRarityFloor(level);
 }
-function isEggRewardCard(d){ return !!(d && d.hatchInto && (/^egg-/.test(d.id || '') || (d.source && d.source.egg))); }
 function eggCardRewardNote(){
   let where = '';
   try{ if(!featureUnlocked('nest')){ const sp = FEATURE_SPOTS.find(x=> x.key === 'nest'), mp = sp && CONQUEST_MAPS.find(x=> x.id === sp.map);
@@ -9094,8 +9064,6 @@ function renderSettingsLinks(){
   const w = document.getElementById('settingsWorkshopBtn'); if(w) w.onclick = ()=>{ closeAnyOpenSettingsPanel(); openWorkshopPage(); };
   const a = document.getElementById('settingsAdminBtn'); if(a) a.onclick = ()=>{ closeAnyOpenSettingsPanel(); switchTab('admin'); };
 }
-function deckDraftActive(){ return deckDraftOn; }
-function markDeckDirty(){ if(!deckDirty){ deckDirty = true; } refreshDeckSaveBar(); }
 function deckSaveBarHTML(){ return `<div class="deck-savebar ${deckDirty?'is-dirty':''}" id="deckSaveBar" role="status"><span class="dsb-state">${deckDirty?'Unsaved changes':'All changes saved'}</span><button type="button" class="btn small ghost" id="deckDiscardBtn" ${deckDirty?'':'disabled'}>Discard</button><button type="button" class="btn small primary" id="deckSaveBtn" ${deckDirty?'':'disabled'}>💾 Save deck</button></div>`; }
 function refreshDeckSaveBar(){
   const bar = document.getElementById('deckSaveBar'); if(!bar) return;
