@@ -16,7 +16,8 @@
    "area": "Load",
    "pts": 8,
    "what": "Script split by page: Home and the road first, Codex / Forge / Shop / Nest / Raid / Expedition when opened",
-   "done": null
+   "done": null,
+   "built": "2026-12-31"
   },
   {
    "id": "O3",
@@ -204,7 +205,7 @@
    "now": 10.9,
    "target": 1.5,
    "unit": "MB",
-   "built": 7.6
+   "built": 4.6
   },
   {
    "name": "First download",
@@ -213,7 +214,7 @@
    "now": 4.8,
    "target": 1.2,
    "unit": "MB",
-   "built": 2.5
+   "built": 1.4
   },
   {
    "name": "Download after an update",
