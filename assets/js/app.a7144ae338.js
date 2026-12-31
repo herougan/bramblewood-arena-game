@@ -7616,11 +7616,14 @@ let zonePeekEl = null;;
 if(typeof document !== 'undefined') document.addEventListener('click', e=>{ const t = e.target && e.target.closest && e.target.closest('.eq-floor'); if(!t){ zonePeekOff(); return; }
   if(document.body.classList.contains('bw-holding') || document.body.classList.contains('eq-hz-holding')) return;
   e.preventDefault(); e.stopImmediatePropagation(); zonePeek(t); }, true);;
+const zoneSndAt = {};;
 const ZONE_FX = {
-  act: (el, ev)=> floatText(el, `${EQ_FLOOR_ICON[ev.kind]}${ev.heal ? ' +' + ev.heal : ev.curse ? ' ' + ev.total : ''}`, ev.heal || ev.off ? 'heal' : 'debuff'),
-  end: (el, ev)=>{ if(ev.why === 'disarm') floatText(el, SKILL_ICON.defuse, 'buff'); },
+  lay: (el, ev)=>{ zoneFilm(el, ev.kind, 'lay'); zoneSnd(ev.kind); },
+  act: (el, ev)=>{ zoneFilm(el, ev.kind, 'act'); floatText(el, `${EQ_FLOOR_ICON[ev.kind]}${ev.heal ? ' +' + ev.heal : ev.curse ? ' ' + ev.total : ''}`, ev.heal || ev.off ? 'heal' : 'debuff'); zoneSnd(ev.kind); },
+  end: (el, ev)=>{ zoneFilm(el, ev.kind, 'end'); if(ev.why === 'disarm') floatText(el, SKILL_ICON.defuse, 'buff'); },
   swap: el=> floatText(el, ZONE_LOOK.teleport.icon, 'buff'),
-  burst: (el, ev)=> dnFloat(el, ev.dmg, {type:'curse', mods:ev.mods})};;
+  burst: (el, ev)=>{ const cu = currentCardByUid(ev.uid); if(vrLook('contact', el, {dmg:ev.dmg, type:'curse', stop:50, kill: !!(cu && !(cu.hp - ev.dmg > 0))}) && vfx7Draws()) cd1Flash(el, 0, 'magic', ev.dmg); dnFloat(el, ev.dmg, {type:'curse', mods:ev.mods}); },
+  pay: (el, ev)=>{ const to = hqTileEl(ev.side), r = el && el.getBoundingClientRect(), t = to && to.getBoundingClientRect(); zoneCue('zoneBounty'); return !!(r && t && window.FX && FX.V && FX.V.zoneCoins && !document.hidden && fxAtLeast('low') && !reducedMotion() && FX.V.zoneCoins(r, t, {n:ev.amount, level:fxLevel(), speed:vfx7Speed()})); }};;
 const ZONE_ST_FIELD = {wet:'water', confused:'confused', webbed:'webbed', stun:'stunned', stench:'stench'};;
 let eqHoldQueued = false;;
 ['dragstart','dragend','drop','click','pointerdown','pointerup','pointercancel','touchend','keyup'].forEach(t=> document.addEventListener(t, eqSyncHolding, true));;
@@ -7650,6 +7653,8 @@ document.addEventListener('click', e=>{ const t = e.target && e.target.closest &
   .board-card .eq-floor.zn{background:linear-gradient(180deg, transparent, var(--zn)); border:2px solid transparent;}
   .board-card .eq-floor.zn-once{border:2px dashed #fff8e6;}
   .board-card .eq-floor.zn-fight{border:2px solid #ffe9a8;}
+  .board-card > .zn-ground{position:absolute; z-index:-1; left:-2px; right:-2px; top:-5%; bottom:-22%; background-size:100% 100%; background-repeat:no-repeat; image-rendering:pixelated !important; pointer-events:none; visibility:visible;} /* ZONEFX (2027-01-01): never wider than the gap between two cards; !important: .has-floor-art * says auto */
+  .board-card:not([data-uid]) > .zn-ground + .eq-floor.zn{left:50%; right:auto; translate:-50% 0; bottom:1%; height:auto; padding:1px 4px; background:var(--zn); align-items:center;} .board-card:not([data-uid]) > .zn-ground + .eq-floor.zn-rounds{border-color:rgba(255,255,255,.35);}
   .board-card .zn-sign{font-style:normal; font-weight:900; font-size:14px; line-height:1; color:#fff; text-shadow:0 0 2px #000, 0 1px 2px #000;}
   .board-card .zn-ico{font-size:15px; line-height:1; padding:1px 3px; border-radius:6px; background:rgba(20,14,8,.82);} /* the sign reads on any colour */
   .board-card .eq-floor::after{content:''; position:absolute; inset:-9px;} /* a finger's room */

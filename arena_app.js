@@ -60566,6 +60566,8 @@ function eqResistText(k, v){ if(k !== 'resist' || !Array.isArray(v)) return ''; 
 function zoneTileHTML(f){
   const z = ZONE_LOOK[f.kind], tip = (EQ_FLOOR_TIP[f.kind] || EQ_FLOOR_TIP.rubble)(f), sg = z ? (z.good === 1 ? '+' : z.good === 0 ? '' : '−') : '';
   return `<span class="eq-floor eq-floor-${f.kind}${z ? ' zn' : ''} zn-${f.once ? 'once' : f.rounds == null ? 'fight' : 'rounds'}"${z ? ` style="--zn:${z.c}"` : ''} role="img" aria-label="${escapeAttr(tip)}" title="${escapeAttr(tip)}">${sg ? `<i class="zn-sign" aria-hidden="true">${sg}</i>` : ''}${z ? `<span class="zn-ico">${z.icon}</span>` : EQ_FLOOR_ICON[f.kind] || '⚠️'}${f.rounds != null ? `<small>${f.rounds}</small>` : ''}</span>`; }
+// ZONEFX (2027-01-01): the zone's ground, a still pixel picture behind the card and a little past its foot (FX.V.zoneGround, bramblewood-fx-v.js section 19). It says what lies there, so it shows at every Effects level; '' until the late file is in (the tint stays)
+function zoneGroundHTML(k){ const z = ZONE_LOOK[k]; try{ return z && window.FX && FX.V && FX.V.zoneGround && FX.V.zoneGround(k, z.c, z.good) ? `<span class="zn-ground zn-g-${k}" aria-hidden="true"></span>` : ''; }catch(e){ return ''; } }
 let zonePeekEl = null;
 function zonePeekOff(){ if(zonePeekEl){ zonePeekEl.remove(); zonePeekEl = null; } }
 function zonePeek(tile){ zonePeekOff(); const r = tile.getBoundingClientRect(), p = zonePeekEl = document.createElement('div'); p.className = 'u3-chip-peek zn-peek'; p.setAttribute('role', 'tooltip'); p.textContent = tile.getAttribute('aria-label') || ''; document.body.appendChild(p);
@@ -60577,7 +60579,7 @@ function eqSlotMarks(pid, sl, c){
   const m = matchState; if(!m || !m.engine || !m.engine.floorAt) return '';
   const defs = getCardDefs(), pl = m.players[pid]; let out = '';
   const f = m.engine.floorAt(pid, sl);
-  if(f && !(f.once && (f.kind === 'trap' || f.kind === 'scorch')) && !(f.hidden && tiles1Hidden(f.by))) out += zoneTileHTML(f) + cd1TileHTML(f.kind); // TILES1-CORE: a trap draws its own pip (w2HazardMark); a field's tile has no count. CD1: its living look
+  if(f && !(f.once && (f.kind === 'trap' || f.kind === 'scorch')) && !(f.hidden && tiles1Hidden(f.by))) out += zoneGroundHTML(f.kind) + zoneTileHTML(f) + cd1TileHTML(f.kind); // TILES1-CORE: a trap draws its own pip (w2HazardMark); a field's tile has no count. CD1: its living look
   const lone = m.engine.loneEquipAt ? m.engine.loneEquipAt(pl, sl) : null;
   if(lone){ const d = defs[lone.defId] || {}, mx = eq2DurMax(lone.defId), du = lone.dur != null ? lone.dur : mx; out += `<span class="eq-lone" title="${escapeAttr(TX('ui.eq-lone-tip', {name: d.name || lone.defId}) + ' ' + TX('ui.eq2-dur', {n: du, max: mx}))}">${d.icon || '⚒️'}${eq2PipsHTML(du, mx)}</span>`; } // + its durability (EQ2, 2026-10-24)
   if(c) out += eq2MarksHTML(pid, c); // 2026-10-24 (package EQ2): the carried piece with its durability pips, the Health bar, the Parasite (was the piece alone, read off the live unit)
@@ -60611,12 +60613,34 @@ function eqLogText(ev, nm){
 }
 // ZONES2 (2027-01-01): every moment of a zone goes through here, so its look and sound have one place to live: ZONE_FX['<moment>'] for all kinds,
 // ZONE_FX['<kind>.<moment>'] for one (it wins). Moments: lay, act, end (ev.why: spent, disarm, replaced, wind, none = its time was up), swap (Teleport), burst
-// (a cursed death), pay (Bounty). fn(el, ev): el = the unit, else the slot. Plain floats until the effects package fills it.
+// (a cursed death, on each unit it strikes), pay (Bounty). fn(el, ev): el = the unit, else the slot.
+// ZONEFX (2027-01-01): the kind's own picture as a short pixel film (0.35 s, FX.V.zoneFilm), its number and its family's sound in one call. Effects None and reduced motion: the number and the sound.
+function zoneFilm(el, kind, m){ const z = ZONE_LOOK[kind]; return z ? vrLook('zoneFilm', el, {kind, m, c:z.c, good:z.good}) : 0; }
+const zoneSndAt = {}; // three zones that act in the same breath make one sound
+function zoneSnd(kind){ const g = (ZONE_LOOK[kind] || {}).good, k = kind === 'curse' || kind === 'bounty' ? 'zoneBad' : g === 1 ? 'zoneGood' : g === 0 ? 'zoneMove' : 'zoneBad'; zoneCue(k); }
+function zoneCue(k){ const now = performance.now(); if(now - (zoneSndAt[k] || -1e9) < 140) return; zoneSndAt[k] = now; try{ if(SoundKit[k]) SoundKit[k](); }catch(e){} }
 const ZONE_FX = {
-  act: (el, ev)=> floatText(el, `${EQ_FLOOR_ICON[ev.kind]}${ev.heal ? ' +' + ev.heal : ev.curse ? ' ' + ev.total : ''}`, ev.heal || ev.off ? 'heal' : 'debuff'),
-  end: (el, ev)=>{ if(ev.why === 'disarm') floatText(el, SKILL_ICON.defuse, 'buff'); },
+  lay: (el, ev)=>{ zoneFilm(el, ev.kind, 'lay'); zoneSnd(ev.kind); },
+  act: (el, ev)=>{ zoneFilm(el, ev.kind, 'act'); floatText(el, `${EQ_FLOOR_ICON[ev.kind]}${ev.heal ? ' +' + ev.heal : ev.curse ? ' ' + ev.total : ''}`, ev.heal || ev.off ? 'heal' : 'debuff'); zoneSnd(ev.kind); },
+  end: (el, ev)=>{ zoneFilm(el, ev.kind, 'end'); if(ev.why === 'disarm') floatText(el, SKILL_ICON.defuse, 'buff'); },
   swap: el=> floatText(el, ZONE_LOOK.teleport.icon, 'buff'),
-  burst: (el, ev)=> dnFloat(el, ev.dmg, {type:'curse', mods:ev.mods})};
+  burst: (el, ev)=>{ const cu = currentCardByUid(ev.uid); if(vrLook('contact', el, {dmg:ev.dmg, type:'curse', stop:50, kill: !!(cu && !(cu.hp - ev.dmg > 0))}) && vfx7Draws()) cd1Flash(el, 0, 'magic', ev.dmg); dnFloat(el, ev.dmg, {type:'curse', mods:ev.mods}); },
+  pay: (el, ev)=>{ const to = hqTileEl(ev.side), r = el && el.getBoundingClientRect(), t = to && to.getBoundingClientRect(); zoneCue('zoneBounty'); return !!(r && t && window.FX && FX.V && FX.V.zoneCoins && !document.hidden && fxAtLeast('low') && !reducedMotion() && FX.V.zoneCoins(r, t, {n:ev.amount, level:fxLevel(), speed:vfx7Speed()})); }};
+function zoneFxPay(ev){ const u = ev.uid != null ? ev.uid : ev.fromUid; try{ return ZONE_FX.pay(boardCardEl(u) || (ev.slot != null && w2CellEl(ev.pid, ev.slot)), ev); }catch(e){ return false; } }
+// Teleport (ZONEFX): both units sink into their doors, the row is drawn again in its new order, both come up at the other end in the same frame. 0.11 s down, 0.24 s up
+function zoneTeleport(ev){
+  const m = matchState, rr = m && m.replayRows && m.replayRows[ev.pid], els = ev.moves.map(x=> boardCardEl(x.uid)), move = vfx7Draws() && hasGsap() && !reducedMotion(), sp = vfx7Speed(); zoneCue('zoneMove');
+  const swap = ()=>{ if(matchState !== m) return; const to = u=> (ev.moves.find(x=> String(x.uid) === String(u)) || {}).to, slotOf = u=>{ const t = to(u); if(t != null) return t; const c = m.replayCards && m.replayCards[u]; return c && c.slot != null ? c.slot : 0; };
+    ev.moves.forEach(x=>{ if(m.replayCards && m.replayCards[x.uid]) m.replayCards[x.uid].slot = x.to; });
+    if(rr){ const all = ['left','center','right'].flatMap(l=> rr[l]), by = (a, b)=> Math.abs(slotOf(a)) - Math.abs(slotOf(b)); rr.center = all.filter(u=> slotOf(u) === 0); rr.left = all.filter(u=> slotOf(u) < 0).sort(by); rr.right = all.filter(u=> slotOf(u) > 0).sort(by); }
+    try{ renderBoard({collapseLandingUids:[]}); }catch(e){}
+    ev.moves.forEach(x=>{ const e = boardCardEl(x.uid), t = e && e.querySelector('.card-tile'); if(!e) return; zoneFx('swap', 'teleport', e, ev); if(!move || !t) return;
+      gsap.killTweensOf(e, 'x,y'); gsap.set(e, {x:0, y:0}); gsap.killTweensOf(t); zoneFilm(e, 'teleport', 'lay'); // no glide across the board: it was under the ground
+      gsap.fromTo(t, {scaleX:.7, scaleY:.05, transformOrigin:'50% 100%'}, {scaleX:1, scaleY:1, duration:.24/sp, ease:'back.out(1.6)', clearProps:'transform,transformOrigin'}); }); };
+  if(!move || !els.some(Boolean)) return swap();
+  els.forEach(e=>{ const t = e && e.querySelector('.card-tile'); if(!t) return; zoneFilm(e, 'teleport', 'end'); gsap.killTweensOf(t); gsap.fromTo(t, {scaleX:1, scaleY:1, transformOrigin:'50% 100%'}, {scaleX:.7, scaleY:.05, duration:.11/sp, ease:'power2.in'}); });
+  setTimeout(swap, 125/sp); // the event's own beat is 150 ms: nothing waits for this
+}
 function zoneFx(moment, kind, el, ev){ const fn = ZONE_FX[kind + '.' + moment] || ZONE_FX[moment]; if(fn && el) try{ fn(el, ev); }catch(e){} }
 const ZONE_ST_FIELD = {wet:'water', confused:'confused', webbed:'webbed', stun:'stunned', stench:'stench'};
 // the replay's copy of the unit follows what the tile did to it (its chips are drawn from that copy)
@@ -60628,8 +60652,8 @@ function eqVfx(ev){
   if(ev.type === 'equipReady'){ const el = boardCardEl(ev.uid); if(el) floatText(el, `⚒️ +${ev.attack}/+${ev.health}`, 'buff'); }
   else if(ev.type === 'floorTick' && ev.dmg > 0){ const el = boardCardEl(ev.uid); if(el) dnFloat(el, ev.dmg, {type: ev.dmgType, mods: ev.mods}); } /* DN2 */
   else if(ev.type === 'floorTick' && ZONE_LOOK[ev.kind] && !ev.dmg && !ev.poison) zoneFx('act', ev.kind, boardCardEl(ev.uid), ev);
-  else if(ev.type === 'teleport') ev.moves.forEach(x=> zoneFx('swap', 'teleport', boardCardEl(x.uid), ev));
-  else if(ev.type === 'curseBurst') ev.hits.forEach(x=> zoneFx('burst', 'curse', boardCardEl(x.uid), x));
+  else if(ev.type === 'teleport') zoneTeleport(ev);
+  else if(ev.type === 'curseBurst'){ zoneFilm(boardCardEl(ev.uid), 'curse', 'burst'); zoneCue('zoneCurse'); ev.hits.forEach(x=> zoneFx('burst', 'curse', boardCardEl(x.uid), x)); }
   else if(ev.type === 'floorTick' && ev.poison > 0){ const el = boardCardEl(ev.uid); if(el) floatText(el, `${EQ_FLOOR_ICON[ev.kind] || ''} ☠${ev.poison}`, 'poison'); }
   else if(ev.type === 'floorSlide'){ const el = boardCardEl(ev.uid); if(el) floatText(el, '⛸️', 'buff'); }
   // TILES1-CORE (2026-12-13): a tile's status or Wait on its unit, a tile laid (its icon pops on the slot), a tile blown away (a gust puff)
@@ -60683,6 +60707,8 @@ document.addEventListener('click', e=>{ const t = e.target && e.target.closest &
   .board-card .eq-floor.zn{background:linear-gradient(180deg, transparent, var(--zn)); border:2px solid transparent;}
   .board-card .eq-floor.zn-once{border:2px dashed #fff8e6;}
   .board-card .eq-floor.zn-fight{border:2px solid #ffe9a8;}
+  .board-card > .zn-ground{position:absolute; z-index:-1; left:-2px; right:-2px; top:-5%; bottom:-22%; background-size:100% 100%; background-repeat:no-repeat; image-rendering:pixelated !important; pointer-events:none; visibility:visible;} /* ZONEFX (2027-01-01): never wider than the gap between two cards; !important: .has-floor-art * says auto */
+  .board-card:not([data-uid]) > .zn-ground + .eq-floor.zn{left:50%; right:auto; translate:-50% 0; bottom:1%; height:auto; padding:1px 4px; background:var(--zn); align-items:center;} .board-card:not([data-uid]) > .zn-ground + .eq-floor.zn-rounds{border-color:rgba(255,255,255,.35);}
   .board-card .zn-sign{font-style:normal; font-weight:900; font-size:14px; line-height:1; color:#fff; text-shadow:0 0 2px #000, 0 1px 2px #000;}
   .board-card .zn-ico{font-size:15px; line-height:1; padding:1px 3px; border-radius:6px; background:rgba(20,14,8,.82);} /* the sign reads on any colour */
   .board-card .eq-floor::after{content:''; position:absolute; inset:-9px;} /* a finger's room */
@@ -63981,7 +64007,8 @@ function renderVfxForEvent(ev){
   // kill (gravity + side variation + a little rotation), sourced from the dying card's own
   // uid (added to the engine's bounty event). 2026-09-22: bounty now pays Lumber (see
   // bramblewood-engine.js), so the drop glyph is 🪵 to match instead of the retired 🪙.
-  if(ev.type==='bounty'){ const src = ev.uid ? boardCardEl(ev.uid) : null; if(ev.uid) itemDropVfx(ev.uid, '🪵'); else SoundKit.gold();
+  const znPaid = ((ev.type==='bounty' && ev.zone) || (ev.type==='gold' && ev.why==='bounty')) && zoneFxPay(ev); // 2027-01-01 (ZONEFX): a Bounty zone's coins
+  if(ev.type==='bounty'){ const src = ev.uid ? boardCardEl(ev.uid) : null; if(znPaid){} else if(ev.uid) itemDropVfx(ev.uid, '🪵'); else SoundKit.gold();
     // 2026-10-15 (user: "The bounty skill doesn't do the +2 animation thing to my lumber count like how pitching does."): the Lumber
     // pill bings, a "+N" jumps off it and a log flies to it from the fallen card, as on a pitch.
     if(ev.amount > 0){ const pillId = 'hudLumberPill' + (matchState && ev.side === matchState.sideOf(viewerHandPid(matchState)) ? '' : 'Enemy');

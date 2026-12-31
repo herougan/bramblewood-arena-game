@@ -2494,6 +2494,8 @@ function w2HazardMark(h){
   if(h.scorch > 0) out.push(`<span class="w2-hazard-mark scorch" title="${escapeAttr(EQ_FLOOR_TIP.scorch({n: h.scorch, once: true}))}">🔥 ${h.scorch}</span>`);
   return out.join('');
 }
+function zoneGroundHTML(k){ const z = ZONE_LOOK[k]; try{ return z && window.FX && FX.V && FX.V.zoneGround && FX.V.zoneGround(k, z.c, z.good) ? `<span class="zn-ground zn-g-${k}" aria-hidden="true"></span>` : ''; }catch(e){ return ''; } }
+function zoneFilm(el, kind, m){ const z = ZONE_LOOK[kind]; return z ? vrLook('zoneFilm', el, {kind, m, c:z.c, good:z.good}) : 0; }
 function field2Vfx(ev){
   if(!ev || !matchState) return; const m = matchState, F = window.SkillFX, bf = document.getElementById('battlefieldEl');
   const fx = lvl=> !reducedMotion() && fxAtLeast(lvl || 'low');

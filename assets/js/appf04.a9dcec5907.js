@@ -2417,6 +2417,20 @@ function zoneTileHTML(f){
   return `<span class="eq-floor eq-floor-${f.kind}${z ? ' zn' : ''} zn-${f.once ? 'once' : f.rounds == null ? 'fight' : 'rounds'}"${z ? ` style="--zn:${z.c}"` : ''} role="img" aria-label="${escapeAttr(tip)}" title="${escapeAttr(tip)}">${sg ? `<i class="zn-sign" aria-hidden="true">${sg}</i>` : ''}${z ? `<span class="zn-ico">${z.icon}</span>` : EQ_FLOOR_ICON[f.kind] || '⚠️'}${f.rounds != null ? `<small>${f.rounds}</small>` : ''}</span>`; }
 function zonePeek(tile){ zonePeekOff(); const r = tile.getBoundingClientRect(), p = zonePeekEl = document.createElement('div'); p.className = 'u3-chip-peek zn-peek'; p.setAttribute('role', 'tooltip'); p.textContent = tile.getAttribute('aria-label') || ''; document.body.appendChild(p);
   const w = p.offsetWidth, h = p.offsetHeight; p.style.left = Math.max(w / 2 + 8, Math.min(innerWidth - w / 2 - 8, r.left + r.width / 2)) + 'px'; p.style.top = (r.top - h - 8 > 8 ? r.top - h - 8 : r.bottom + 8) + 'px'; setTimeout(()=>{ if(zonePeekEl === p) zonePeekOff(); }, 4000); }
+function zoneCue(k){ const now = performance.now(); if(now - (zoneSndAt[k] || -1e9) < 140) return; zoneSndAt[k] = now; try{ if(SoundKit[k]) SoundKit[k](); }catch(e){} }
+function zoneTeleport(ev){
+  const m = matchState, rr = m && m.replayRows && m.replayRows[ev.pid], els = ev.moves.map(x=> boardCardEl(x.uid)), move = vfx7Draws() && hasGsap() && !reducedMotion(), sp = vfx7Speed(); zoneCue('zoneMove');
+  const swap = ()=>{ if(matchState !== m) return; const to = u=> (ev.moves.find(x=> String(x.uid) === String(u)) || {}).to, slotOf = u=>{ const t = to(u); if(t != null) return t; const c = m.replayCards && m.replayCards[u]; return c && c.slot != null ? c.slot : 0; };
+    ev.moves.forEach(x=>{ if(m.replayCards && m.replayCards[x.uid]) m.replayCards[x.uid].slot = x.to; });
+    if(rr){ const all = ['left','center','right'].flatMap(l=> rr[l]), by = (a, b)=> Math.abs(slotOf(a)) - Math.abs(slotOf(b)); rr.center = all.filter(u=> slotOf(u) === 0); rr.left = all.filter(u=> slotOf(u) < 0).sort(by); rr.right = all.filter(u=> slotOf(u) > 0).sort(by); }
+    try{ renderBoard({collapseLandingUids:[]}); }catch(e){}
+    ev.moves.forEach(x=>{ const e = boardCardEl(x.uid), t = e && e.querySelector('.card-tile'); if(!e) return; zoneFx('swap', 'teleport', e, ev); if(!move || !t) return;
+      gsap.killTweensOf(e, 'x,y'); gsap.set(e, {x:0, y:0}); gsap.killTweensOf(t); zoneFilm(e, 'teleport', 'lay');
+      gsap.fromTo(t, {scaleX:.7, scaleY:.05, transformOrigin:'50% 100%'}, {scaleX:1, scaleY:1, duration:.24/sp, ease:'back.out(1.6)', clearProps:'transform,transformOrigin'}); }); };
+  if(!move || !els.some(Boolean)) return swap();
+  els.forEach(e=>{ const t = e && e.querySelector('.card-tile'); if(!t) return; zoneFilm(e, 'teleport', 'end'); gsap.killTweensOf(t); gsap.fromTo(t, {scaleX:1, scaleY:1, transformOrigin:'50% 100%'}, {scaleX:.7, scaleY:.05, duration:.11/sp, ease:'power2.in'}); });
+  setTimeout(swap, 125/sp);
+}
 function eqHeldHazardUid(){
   const m = matchState; if(!m || m.over || m.resolving) return null; const pl = m.players && m.players[viewerHandPid(m)]; if(!pl) return null; const defs = getCardDefs();
   const pick = uid=>{ const hc = uid != null && pl.hand.find(h=> h.uid === uid); return hc && eqIsHazardDef(defs[hc.defId]) ? hc.uid : null; };

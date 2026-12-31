@@ -12213,7 +12213,8 @@ function renderVfxForEvent(ev){
   }
   if(ev.type==='fieldSet'){ try{ const F = matchState && matchState.engine && matchState.engine.FIELDS && matchState.engine.FIELDS[ev.field]; if(F) battleToast(`${F.icon} ${F.name}: ${F.text}`, 'ok', 'field'); }catch(e){} }
   if(ev.type==='elementalEnergy') floatResourceGain(ev, '✨', 'hudElementalEnergyPill', SoundKit.grace);
-  if(ev.type==='bounty'){ const src = ev.uid ? boardCardEl(ev.uid) : null; if(ev.uid) itemDropVfx(ev.uid, '🪵'); else SoundKit.gold();
+  const znPaid = ((ev.type==='bounty' && ev.zone) || (ev.type==='gold' && ev.why==='bounty')) && zoneFxPay(ev);
+  if(ev.type==='bounty'){ const src = ev.uid ? boardCardEl(ev.uid) : null; if(znPaid){} else if(ev.uid) itemDropVfx(ev.uid, '🪵'); else SoundKit.gold();
     if(ev.amount > 0){ const pillId = 'hudLumberPill' + (matchState && ev.side === matchState.sideOf(viewerHandPid(matchState)) ? '' : 'Enemy');
       const from = src ? src.getBoundingClientRect() : null;
       setTimeout(()=>{ if(document.getElementById(pillId)) resourceGainVfx(from || document.getElementById(pillId).getBoundingClientRect(), [{amount:ev.amount, glyph:'🪵', pillId}]);

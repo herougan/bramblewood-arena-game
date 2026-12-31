@@ -2749,8 +2749,8 @@ function vfxhEvent(ev, env, o, rm){
 // ===== 18. VFXRUN1 (2027-01-01, owner 01-01 02:34): the moments of a fight a player sees most. docs/knowledge/combat-juice.md, docs/design/vfxrun1-log-2027-01-01.md.
 // Each look is one FILM: its frames painted side by side on a small canvas (once per kind and size, then copied), shown through a box inside the unit's own card and stepped by transform. Two nodes a blow, no
 // read of the page, nothing left behind. It lies under the damage number (z 40) and over the art. Low: the flash and the star, no bits. Reduced motion and None never get here (vrLook in arena_app.js).
-css('vr1', `.fxv-film{position:absolute; display:block; overflow:hidden; pointer-events:none; contain:strict; z-index:25;} .fxv-film > canvas{display:block;} .fxv-film ~ .dmg-float .df-burst{visibility:hidden;}`); // the star stands for the number's soft burst
-const VR_C = {bleed: ['#ffe3dc', '#ff4638', '#96101e'], physical: ['#ffffff', '#ffe08a', '#f08a2c'], heat: ['#fff6c0', '#ffb02e', '#e23a16'], cold: ['#ffffff', '#bdeaff', '#3f9fe8'], shock: ['#ffffff', '#fff06a', '#f5a800'], poison: ['#f0ffb8', '#93e34c', '#35851f'],
+css('vr1', `.fxv-film{position:absolute; display:block; visibility:visible; overflow:hidden; pointer-events:none; contain:strict; z-index:25;} .fxv-film > canvas{display:block;} .fxv-film ~ .dmg-float .df-burst{visibility:hidden;}`); // the star stands for the number's soft burst
+const VR_C = {curse: ['#f0dcff', '#a855f7', '#4c1d95'], bleed: ['#ffe3dc', '#ff4638', '#96101e'], physical: ['#ffffff', '#ffe08a', '#f08a2c'], heat: ['#fff6c0', '#ffb02e', '#e23a16'], cold: ['#ffffff', '#bdeaff', '#3f9fe8'], shock: ['#ffffff', '#fff06a', '#f5a800'], poison: ['#f0ffb8', '#93e34c', '#35851f'],
   acid: ['#fbffc0', '#d4ee3a', '#7d9a12'], decay: ['#e8d8c0', '#a08060', '#54402e'], water: ['#ffffff', '#9fdcff', '#2f86d6'], magic: ['#ffffff', '#e0b0ff', '#9546ff'], steel: ['#ffffff', '#d3dfec', '#7f90a8'], crit: ['#ffffff', '#ffe45c', '#ff5a1f'], bark: ['#f3e2bd', '#b98a54', '#6a4526'], dust: ['#fff6e2', '#e6d3ab', '#b39a70']};
 const VR_RIM = '#2a140c';
 // cells of one film: {N, f: [colour | 0 per cell] x 6}. k size, up -1 / +1: where the blow goes, n loose bits, s seed
@@ -2824,4 +2824,75 @@ function vrCracks(W, H, s){ const f = []; let q = s*7919 + 11; const rn = ()=> (
   return {W, H, ax: 0, ay: 0, f}; }
 M.shatter = function(el, o){ o = o || {}; const t = tileOf(el), w = t.offsetWidth, h = t.offsetHeight; if(!w || !h) return 0; const px = Math.max(1.5, w/30), W = Math.round(w/px), H = Math.round(h/px);
   vrRun(t, vrFilm(['shatter', W, H].join(), ()=> vrCracks(W, H, 3)), px, '0px', '0px', [50, 60, 60], 2600); return 1; };
+// ===== 19. ZONEFX (2027-01-01, owner 01-01 03:41): the slot zones. docs/design/zones1-2027-01-01.md, docs/design/zonefx-log-2027-01-01.md.
+// The GROUND: one still picture a kind, painted once on a small canvas (26 x 41 cells) and laid behind the card as a background: no node moves, no frame is asked for. Its outline says which way it goes before its
+// colour does: a good zone is a round-cornered plot with a cream rim, a bad one is torn (saw teeth, a black rim), one that is neither has a broken line. A picture in the middle (an empty slot), a row of small ones
+// along the foot (seen under a card). The MOMENTS (lay, act, end, burst) are films like section 18's, made from the same picture.
+const ZN_ART = {
+  healing:   ['....111....|....111....|....111....|....111....|11111w11111|1111www1111|11111w11111|....111....|....111....|....111....|....111....', '..1..|..1..|11111|..1..|..1..'],
+  cleansing: ['..222......|.2...2.....|2.w...2.22.|2.....22..2|2.....22w.2|.2...2.2..2|..222...22.|......2....|..22.2.2...|.2w.2.2....|..22.......', '.11..|1w.1.|1..1.|.11.1|...1w'],
+  armoured:  ['.1...1...1.|112.112.112|112.112.112|33333333333|112.112.112|112.112.112|112.112.112|33333333333|112.112.112|112.112.112|112.112.112', '.1.1.|12121|33333|12121|12121'],
+  sharpening:['.....w.....|....w12....|....w12....|....w12....|....w12....|....w12....|....w12....|.333333333.|....323....|....323....|....333....', '..1..|.111.|11.11|1...1|.....'],
+  power:     ['.......11..|......11...|.....11....|....11.....|...111111..|..111111...|.....11....|....11.....|...11......|..11.......|.1.........', '...1.|..1..|.111.|..1..|.1...'],
+  mist:      ['...........|.111...111.|1...111...1|...........|..222...222|22...222...|...........|.111...111.|1...111...1|...........|..222...222', '.11..|1..11|.....|11..1|..11.'],
+  fragile:   ['1....1.....|.1...1...1.|.11..1..1..|...1.11.1..|....111....|11111w1....|....1111111|...1.1..1..|..1..1...1.|.1..1.....1|....1......', '1..1.|.11..|..111|.1..1|1....'],
+  weak:      ['...11111...|...11111...|...11111...|...11111...|...11111...|11111111111|.111111111.|..1111111..|...11111...|....111....|.....1.....', '1...1|11.11|.111.|..1..|.....'],
+  spikes:    ['.....w.....|.w...1...w.|.1..112..1.|.1..112..1.|112.112.112|112.112.112|112.112.112|11211121112|11211121112|33333333333|...........', '.....|1...1|1.1.1|12121|12121'],
+  acidSlime: ['..1111111..|.11w111111.|11w11111111|11111111111|11211111211|11.111.1111|.1.111..11.|...11....1.|....1......|.1.......1.|....1......', '11111|11211|.1.11|.1..1|...1.'],
+  web:       ['1....1....1|.1...1...1.|..1111111..|..11.1.11..|..1.1w1.1..|11111111111|..1.1w1.1..|..11.1.11..|..1111111..|.1...1...1.|1....1....1', '1.1.1|.111.|11111|.111.|1.1.1'],
+  powder:    ['..1.....1..|.....w.....|1..1...1..1|.....1.....|..1.111.1..|....111....|...11111...|..1111111..|.111111111.|11121112111|33333333333', '1...1|..1..|.1.1.|..1..|1...1'],
+  putrid:    ['..1...1...1|.1...1...1.|1...1...1..|.1...1...1.|..1...1...1|...........|...22222...|.222222222.|22322232222|22222222222|.222222222.', '.1..1|1..1.|.1..1|22222|23232'],
+  bounty:    ['...11111...|..1222221..|.122212221.|12221112221|12111111121|12211111221|12221112221|12211211221|.121222121.|..1222221..|...11111...', '.111.|1.w.1|1www1|1.w.1|.111.'],
+  curse:     ['...........|...11111...|.11.....11.|1...www...1|1..w333w..1|1..w333w..1|1...www...1|.11.....11.|...11111...|...1.1.1...|..1..1..1..', '.111.|1.w.1|1w3w1|1.w.1|.1.1.'],
+  sun:       ['.....1.....|.1...1...1.|..1.....1..|....111....|...1www1...|11.1www1.11|...1www1...|....111....|..1.....1..|.1...1...1.|.....1.....', '1.1.1|.www.|1www1|.www.|1.1.1'],
+  shade:     ['...111.....|..11.....w.|.11........|.11.....w..|111........|111........|111.......1|.111....11.|.111111111.|...11111...|...........', '.11..|11..w|11...|111.1|.111.'],
+  puddle:    ['.....1.....|....111....|...11111...|...1w111...|...11111...|....111....|...........|..1111111..|11.......11|..1111111..|...........', '..1..|.111.|.1w1.|.....|11111'],
+  teleport:  ['...1.......|..11.......|.1111111111|.1111111111|..11.......|...1...1...|.......11..|1111111111.|1111111111.|.......11..|.......1...', '.1...|1111.|.....|.1111|...1.']};
+const znMix = (a, b, t)=>{ const h = c=> [1, 3, 5].map(i=> parseInt(c.slice(i, i + 2), 16)), x = h(a), y = h(b); return '#' + x.map((v, i)=> Math.round(v + (y[i] - v)*t).toString(16).padStart(2, '0')).join(''); };
+const znPal = c=> ({w: '#ffffff', 1: znMix(c, '#fffbe8', .68), 2: znMix(c, '#ffffff', .18), 3: znMix(c, '#140c08', .62)});
+const ZN_DONE = new Set();
+// paints a kind's ground and gives it its style, once. 1 when there is one (the caller then draws <span class="zn-ground zn-g-KIND">). good: 1, 0, undefined = bad (ZONE_LOOK)
+M.zoneGround = function(kind, c, good){
+  if(ZN_DONE.has(kind)) return 1; if(!ZN_ART[kind] || typeof document === 'undefined') return 0;
+  const W = 26, H = 41, cv = document.createElement('canvas'), g = cv.getContext('2d'), pal = znPal(c), bad = good !== 1 && good !== 0; if(!g) return 0; cv.width = W; cv.height = H;
+  const soil = znMix(c, bad ? '#1c1216' : '#5a4a34', bad ? .55 : .3), soil2 = znMix(soil, bad ? '#000000' : '#ffffff', .14), J = [0, 1, 2, 1], cut = [4, 2, 1, 1];
+  const inside = (x, y)=>{ if(x < 0 || y < 0 || x >= W || y >= H) return false; const X = Math.min(x, W - 1 - x), Y = Math.min(y, H - 1 - y); return bad ? X >= J[y % 4] && Y >= J[(x + 2) % 4] : good === 1 ? !(Y < 4 && X < cut[Y]) : true; };
+  const put = (x, y, col)=>{ if(col){ g.fillStyle = col; g.fillRect(x, y, 1, 1); } }, deep = (x, y, n)=>{ for(let dy = -n; dy <= n; dy++) for(let dx = -n; dx <= n; dx++) if(Math.abs(dx) + Math.abs(dy) <= n && !inside(x + dx, y + dy)) return false; return true; };
+  for(let y = 0; y < H; y++) for(let x = 0; x < W; x++){ if(!inside(x, y)) continue; const e1 = !deep(x, y, 1), e2 = !e1 && !deep(x, y, 2);
+    put(x, y, good === 0 ? (e1 ? ((x + y) % 6 < 4 ? pal[1] : null) : (x*7 + y*13) % 17 === 0 ? soil2 : soil) : e1 ? (bad ? '#160b0d' : pal[3]) : e2 ? (bad ? pal[2] : '#ffeebc') : (x*7 + y*13) % 17 === 0 ? soil2 : soil); }
+  const draw = (art, x0, y0, rim)=>{ const r = art.split('|'), at = (x, y)=> r[y] && r[y][x] && r[y][x] !== '.' ? r[y][x] : 0; for(let y = -1; y <= r.length; y++) for(let x = -1; x <= r[0].length; x++){ const v = at(x, y); if(v) put(x0 + x, y0 + y, pal[v]); else if(rim && (at(x - 1, y) || at(x + 1, y) || at(x, y - 1) || at(x, y + 1))) put(x0 + x, y0 + y, pal[3]); } };
+  draw(ZN_ART[kind][0], 7, 11, true); [2, 8, 13, 19].forEach(x=> draw(ZN_ART[kind][1], x, 34, false));
+  let u = ''; try{ u = cv.toDataURL('image/png'); }catch(e){ return 0; } css('zg-' + kind, `.zn-g-${kind}{background-image:url(${u});}`); ZN_DONE.add(kind); return 1; };
+M.ZONE_KINDS = Object.keys(ZN_ART);
+// one moment's film. m: 'lay' the picture stands up out of a spark in a ring; 'act' it comes up out of the ground (good) or down on the unit (bad); 'end' it breaks in four and falls; 'burst' a cursed death, the eye in rings
+function znPaint(kind, c, good, m){
+  const bad = good !== 1 && good !== 0, pal = znPal(c), big = m === 'burst', R = big ? 24 : 14, N = 2*R + 1, art = ZN_ART[kind][0].split('|'), out = [];
+  for(let f = 0; f < 6; f++){ const a = new Array(N*N).fill(0), p = (x, y, col)=>{ x = Math.round(x) + R; y = Math.round(y) + R; if(x >= 0 && y >= 0 && x < N && y < N) a[y*N + x] = col; };
+    const pic = (dy, thin, apart, flat)=>{ for(let y = 0; y < 11; y++) for(let x = 0; x < 11; x++){ const v = art[y][x]; if(!v || v === '.' || (thin && (x + y) % 2)) continue; p(x - 5 + (x < 5 ? -1 : 1)*(apart || 0), (flat ? Math.round((y - 5)/2) + 3 : y - 5) + dy + (y < 5 ? -1 : 1)*(apart ? apart*.6 : 0), pal[v]); } };
+    const ring = (r, col, gap)=>{ const n = Math.ceil(r*9); for(let i = 0; i < n; i++){ const t = i/n*Math.PI*2, k = bad ? r*(Math.floor(i/n*24) % 2 ? .8 : 1) : r; if(gap && Math.floor(i/n*16) % 2) continue; p(Math.cos(t)*k, Math.sin(t)*k, col); } };
+    const bits = (t, up)=>{ for(let i = 0; i < 8; i++){ const s = (i % 2 ? 1 : -1), x = s*(3 + i), y = up*(t*(1.6 + (i*37 % 5)*.3)) + (i*53 % 7) - 3; p(x, y, pal[1 + i % 2]); if(i % 3 === 0 && f < 5) p(x, y + 1, pal[2]); } };
+    const go = good === 1 ? -1 : bad ? 1 : 0;
+    if(m === 'lay'){ if(f === 0) ring(3, pal.w); else if(f === 1){ pic(0, 0, 0, 1); ring(7, pal[1]); } else if(f === 2){ pic(0); ring(11, pal[1]); } else if(f === 3){ pic(0); ring(13, pal[2], 1); } else if(f === 4){ pic(0, 1); bits(2, go || -1); } else bits(4, go || -1); }
+    else if(m === 'act'){ const Y = (good === 1 ? [6, 3, 0, -1, -2] : bad ? [-6, -3, 0, 1, 1] : [2, 0, 0, 0, 0])[f]; if(f < 4) pic(Y, 0, 0, f === 0); else if(f === 4) pic(Y, 1); if(f > 1) bits(f - 1, go || -1); if(f === 2) ring(9, pal[1], 1); }
+    else if(m === 'end'){ if(f === 0) pic(0); else if(f < 4) pic(f*f*.5, f === 3, f); if(f > 2) bits(f - 1, 1); }
+    else { if(f < 5) pic(0, f === 4); [[6], [10, 5], [15, 11], [19, 16], [22, 20], [24]][f].forEach((r, i)=> ring(r, i ? pal[2] : f < 2 ? pal.w : pal[1], f > 2)); }
+    const o = a.slice(); for(let y = 0; y < N; y++) for(let x = 0; x < N; x++) if(!a[y*N + x] && ((x && a[y*N + x - 1]) || (x < N - 1 && a[y*N + x + 1]) || (y && a[(y - 1)*N + x]) || (y < N - 1 && a[(y + 1)*N + x]))) o[y*N + x] = VR_RIM; out.push(o); }
+  return {W: N, H: N, ax: R + .5, ay: R + .5, f: out}; }
+// plays a zone's moment over el (a unit, a slot), on the page itself: a row that is drawn again meanwhile does not take it away. o: kind, c, good, m, level, speed
+M.zoneFilm = function(el, o){ if(!el || !ZN_ART[o.kind]) return 0; const r = tileOf(el).getBoundingClientRect(), low = o.level === 'low', sp = speedOf(o), ms = o.m === 'burst' ? [40, 60, 70, 80, 80, 70] : [40, 60, 90, 80, 60, 50]; if(!r.width) return 0;
+  vrRun(document.body, vrFilm(['zone', o.kind, o.m].join(), ()=> znPaint(o.kind, o.c, o.good, o.m)), Math.max(2, Math.round(r.width/25)), (r.left + r.width/2).toFixed(1) + 'px', (r.top + r.height*(o.m === 'act' ? .32 : .42)).toFixed(1) + 'px', (low ? ms.slice(0, 4) : ms).map(t=> t/sp)); return 1; };
+// a Bounty pays: coins jump off the fallen unit and fly to the killer's bramble, one after the other
+M.zoneCoins = function(from, to, o){ if(!from || !to || !from.width || !to.width) return 0; const n = o.level === 'low' ? 1 : Math.min(6, 2 + (o.n || 1)), sp = speedOf(o), f = vrFilm('zcoin', ()=>{ const pal = znPal('#c98a10'), a = new Array(81).fill(0); '...111...|..12221..|.1222w21.|.12w1w21.|.1221w21.|.12w1w21.|.1222w21.|..12221..|...111...'.split('|').forEach((r, y)=> [...r].forEach((v, x)=>{ if(v !== '.') a[y*9 + x] = v === '1' ? '#7a4a08' : v === 'w' ? '#fff2b8' : '#ffc93c'; })); return {W: 9, H: 9, ax: 4.5, ay: 4.5, f: [a]}; });
+  const px = Math.max(2, Math.round(from.width/38)), x0 = from.left + from.width/2, y0 = from.top + from.height*.45, dx = to.left + to.width/2 - x0, dy = to.top + to.height/2 - y0;
+  for(let i = 0; i < n; i++){ const b = vrRun(document.body, f, px, x0.toFixed(1) + 'px', y0.toFixed(1) + 'px', [560/sp], 0), s = (i - (n - 1)/2)*from.width*.22, up = -from.height*(.35 + .08*(i % 2)); if(!b) continue;
+    b.animate([{transform: 'translate(0px, 0px)', opacity: 1, easing: 'cubic-bezier(.2,.7,.4,1)'}, {transform: `translate(${s.toFixed(1)}px, ${up.toFixed(1)}px)`, opacity: 1, offset: .32, easing: 'cubic-bezier(.6,0,.9,.6)'}, {transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`, opacity: 1, offset: .96}, {transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`, opacity: 0}], {duration: (420 + i*24)/sp, fill: 'forwards'}); }
+  return n; };
+Object.assign(CUES, { // one sound a family: a good zone, a bad one, one that moves or changes the light, a curse, a bounty
+  zoneGood(P){ P.tone(523, 0.12, 'triangle', 0.035); P.tone(784, 0.18, 'sine', 0.03, 0.07); P.fnoise(0.1, 0.02, {type:'highpass', freq:3200, attack:0.02}); },
+  zoneBad(P){ P.sweep(300, 130, 0.18, 'triangle', 0.05); P.fnoise(0.12, 0.05, {type:'bandpass', freq:700, freqEnd:260, q:1.2, attack:0.004}); },
+  zoneMove(P){ P.fnoise(0.22, 0.05, {type:'bandpass', freq:500, freqEnd:2400, q:1.2, attack:0.03}); P.sweep(260, 620, 0.16, 'sine', 0.035, 0.05); },
+  zoneCurse(P){ P.sweep(220, 70, 0.4, 'sawtooth', 0.03); P.tone(311, 0.3, 'sine', 0.03, 0.04); P.fnoise(0.3, 0.07, {type:'lowpass', freq:900, freqEnd:200, attack:0.004}); },
+  zoneBounty(P){ [0, 0.07, 0.14].forEach((d, i)=>{ P.tone(1568 + i*220, 0.07, 'square', 0.014, d); P.tone(2093 + i*220, 0.12, 'sine', 0.025, d + 0.02); }); },
+});
+M.CUES = Object.keys(CUES);
 })(typeof window !== 'undefined' ? window : globalThis);
