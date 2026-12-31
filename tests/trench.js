@@ -59,8 +59,11 @@ for(let i=0;i<12;i++){
 
 // 4. tuning targets (same population tests/raid.js uses): outer parts ~4–5k a fight and rarely
 // overwhelmed; Core ~2–3k and ~never overwhelmed; Exposed Core is the "celebration" push.
+// 2027-01-01 (FACTIONKIT2): 60 fights a part (was 30) and a limit that allows for the draw: the ghost decks come from the whole card list, so every card edit deals them anew (left read 33, 27
+// and 37% in three days against 30%; 24% over 120 fights)
+const N = 60, upTo = lim=> lim + 1.65 * Math.sqrt(lim * (1 - lim) / N);
 function batch(pid, stage){
-  let tot = 0, ow = 0; const n = 30;
+  let tot = 0, ow = 0; const n = N;
   for(let i=0;i<n;i++){ const r = run(pid, i, stage); ow += r.overwhelmed; tot += R.contributionFor(raid, r.dealt, r.overwhelmed, part(pid)); }
   return {avg: tot/n, ow: ow/n};
 }
@@ -71,12 +74,12 @@ console.log('  ' + Object.entries(out).map(([k,v])=> `${k}: ${Math.round(v.avg)}
 // 2026-10-19 (package RB): raid damage is bramble damage x1 now (was x15; the Core x140), capped at 1,000, so the bands are on the new
 // scale: outer parts 500-1,000 a fight (they hit the cap often in the trench's 1,250-Health fight), the Core 20-400. (The trench is benched:
 // admins only.)
-['left','right','tail'].forEach(pid=>{ check(out[pid].avg >= 500 && out[pid].avg <= 1000, `${pid}: average ${Math.round(out[pid].avg)} outside 500–1000`); check(out[pid].ow <= 0.3, `${pid}: overwhelmed too often (${Math.round(out[pid].ow*100)}%)`); });
+['left','right','tail'].forEach(pid=>{ check(out[pid].avg >= 500 && out[pid].avg <= 1000, `${pid}: average ${Math.round(out[pid].avg)} outside 500–1000`); check(out[pid].ow <= upTo(0.3), `${pid}: overwhelmed too often (${Math.round(out[pid].ow*100)}%)`); });
 // 2026-10-28 (RELFIX2): BAL7's card re-balance (M1) took the ghost population's Core average from 27 to 17 (same engine, same trench:
 // measured with the old cards on the new engine, 27). The trench is benched (admins only); the floor is 10 until the owner retunes it
 // (decision RELFIX2-1). Still "hard but not nothing": 10-400.
 check(out.core.avg >= 10 && out.core.avg <= 400, `core: average ${Math.round(out.core.avg)} outside 10–400`);
-check(out.core.ow <= 0.05, `core: overwhelmed ${Math.round(out.core.ow*100)}% — should be near-impossible`);
+check(out.core.ow <= upTo(0.05), `core: overwhelmed ${Math.round(out.core.ow*100)}% — should be near-impossible`);
 check(out.exposed.avg > out.core.avg, 'Exposed core should be easier than the normal core');
 
 // 5. interactive stepper: you play your own row turn by turn

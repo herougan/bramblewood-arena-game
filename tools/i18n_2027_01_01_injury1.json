@@ -1,0 +1,64 @@
+{
+ "tx": {
+  "ui.skn-injured": [
+   "Injury",
+   "Blessure",
+   "Verletzung",
+   "Herida",
+   "Ferita",
+   "Ferimento",
+   "Sugat",
+   "காயம்",
+   "Cedera",
+   "负伤",
+   "負傷",
+   "手負い",
+   "상처"
+  ],
+  "ui.sk-injured": [
+   "When you play it, it takes {n} damage, past Armor and Shields, but keeps at least 1 Health.",
+   "Quand vous la jouez, elle subit {n} dégâts malgré Armure et Boucliers, mais garde au moins 1 Santé.",
+   "Beim Ausspielen nimmt sie {n} Schaden, trotz Rüstung und Schilden, behält aber mindestens 1 Leben.",
+   "Al jugarla, recibe {n} de daño, sin contar Armadura ni Escudos, pero conserva al menos 1 de Salud.",
+   "Quando la giochi, subisce {n} danni, ignorando Armatura e Scudi, ma conserva almeno 1 Salute.",
+   "Ao jogá-la, sofre {n} de dano, ignorando Armadura e Escudos, mas mantém pelo menos 1 de Vida.",
+   "Kapag nilaro mo, tatanggap ito ng {n} pinsala, lampas sa Baluti at Kalasag, pero may matitirang 1 Buhay man lang.",
+   "நீங்கள் ஆடும்போது, கவசமும் கேடயமும் தடுக்காமல் {n} சேதம் பெறும், ஆனால் குறைந்தது 1 உயிர் மிஞ்சும்.",
+   "Saat dimainkan, ia menerima {n} kerusakan menembus Zirah dan Perisai, tetapi tersisa minimal 1 Nyawa.",
+   "从手牌打出时，自身受到 {n} 点伤害，无视护甲和护盾，但至少保留 1 点生命。",
+   "從手牌打出時，自身受到 {n} 點傷害，無視護甲和護盾，但至少保留 1 點生命。",
+   "プレイすると、アーマーとシールドを無視して {n} ダメージを受ける。体力は最低 1 残る。",
+   "내면 방어구와 보호막을 무시하고 {n} 피해를 받지만 체력은 최소 1 남는다."
+  ],
+  "ui.s1l-m29a": [
+   "Even wolverines limp in here! Units with Injury get hurt when you play them, never below 1 Health, and can heal.",
+   "Même les gloutons boitent ici ! Les unités avec Blessure se font mal quand vous les jouez, jamais sous 1 Santé, et peuvent guérir.",
+   "Selbst Vielfraße humpeln hier! Einheiten mit Verletzung tun sich beim Ausspielen weh, nie unter 1 Leben, und können heilen.",
+   "¡Hasta los glotones cojean aquí! Las unidades con Herida se dañan al jugarlas, nunca bajo 1 de Salud, y pueden curarse.",
+   "Qui persino i ghiottoni zoppicano! Le unità con Ferita si fanno male quando le giochi, mai sotto 1 Salute, e possono guarire.",
+   "Aqui até os carcajus mancam! Unidades com Ferimento se machucam ao serem jogadas, nunca abaixo de 1 de Vida, e podem curar.",
+   "Pati mga wolverine ay pilay dito! Nasasaktan ang mga yunit na may Sugat kapag nilaro, hindi bababa sa 1 Buhay, at maaaring gumaling.",
+   "இங்கே ஓநாய்க்கரடிகளும் நொண்டி நடக்கின்றன! காயம் உள்ள அலகுகள் ஆடும்போது சேதமடையும், 1 உயிருக்குக் கீழ் இல்லை, குணமாகவும் முடியும்.",
+   "Bahkan wolverine pincang di sini! Unit dengan Cedera terluka saat dimainkan, tak pernah di bawah 1 Nyawa, dan bisa sembuh.",
+   "连狼獾在这里都一瘸一拐！带有负伤的单位在打出时会受伤，生命不会低于 1，也能治疗。",
+   "連狼獾在這裡都一瘸一拐！帶有負傷的單位在打出時會受傷，生命不會低於 1，也能治療。",
+   "ここじゃクズリでさえ足を引きずる！手負いのユニットはプレイすると傷つくが、体力は1を下回らず、回復もできる。",
+   "여기선 울버린도 절뚝거려요! 상처가 있는 유닛은 낼 때 다치지만 체력은 1 아래로 내려가지 않고, 치료도 됩니다."
+  ],
+  "ui.injury1-log": [
+   "🩹 {unit} takes {n} from its Injury.",
+   "🩹 {unit} subit {n} de sa Blessure.",
+   "🩹 {unit} nimmt {n} durch seine Verletzung.",
+   "🩹 {unit} recibe {n} por su Herida.",
+   "🩹 {unit} subisce {n} dalla sua Ferita.",
+   "🩹 {unit} sofre {n} do seu Ferimento.",
+   "🩹 Tumanggap ng {n} si {unit} mula sa Sugat nito.",
+   "🩹 {unit} தன் காயத்தால் {n} சேதம் பெற்றது.",
+   "🩹 {unit} menerima {n} dari Cederanya.",
+   "🩹 {unit}因负伤受到 {n} 点伤害。",
+   "🩹 {unit}因負傷受到 {n} 點傷害。",
+   "🩹 {unit}は手負いで {n} ダメージを受けた。",
+   "🩹 {unit}이(가) 상처로 {n} 피해를 받았다."
+  ]
+ }
+}

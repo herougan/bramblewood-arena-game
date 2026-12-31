@@ -1,0 +1,20 @@
+// Package VFXRUN1 (2027-01-01): the moments of a fight a player sees most, bramblewood-fx-v.js section 18 (window.FX.V contact, land, fell, shatter). Ids fun-vfxrun1-*; the live game plays them through
+// vrLook (arena_app.js). Keys VR... (Effects High), VRL (Low: flash and star, no bits). Reduced motion and None: nothing is drawn (the number, the still flash of the older looks and the sound stay).
+(function(){
+const R = FXLAB.register, V = ()=> window.FX.V, foe = (ctx, i)=> ctx.board.foe[i == null ? 1 : i], mine = (ctx, i)=> ctx.board.mine[i == null ? 1 : i], after = (ctx, ms)=> ctx.wait(ms || 700);
+const num = (el, d)=>{ if(typeof floatText === 'function') floatText(el, String(d), '', {fit:true, noIcon:true, heavy: d >= 8}); };
+const blow = (ctx, d, type, o)=>{ const el = foe(ctx); V().contact(el, Object.assign({dmg:d, type, up:true, stop:80, level:'high'}, o || {})); num(el, d); try{ SoundKit.hitAt(d, d >= 8); }catch(e){} return after(ctx); };
+const KINDS = [['physical', 'a star'], ['heat', 'flames that rise'], ['cold', 'a snow star'], ['shock', 'zigzag bolts'], ['bleed', 'two gashes'], ['poison', 'bubbles that rise'], ['acid', 'drips that fall'], ['decay', 'brown blots that fall'], ['water', 'a splash'], ['magic', 'a turned star']];
+R({id:'fun-vfxrun1-kind', name:'Contact: one shape for each kind of damage', area:'combat-attack', trigger:'any blow on a unit', stage:'board', inGameHook:'renderVfxForEvent: the impact (vrBlow -> FX.V.contact)',
+  variants: KINDS.map(([k, what])=> ({key:'VR' + k.slice(0, 3).toUpperCase(), label:k + ': ' + what, play:ctx=> blow(ctx, 5, k)})).concat([{key:'VRARM', label:'blocked: a steel star', play:ctx=> blow(ctx, 0, 'physical', {blocked:true})}])});
+R({id:'fun-vfxrun1-size', name:'Contact: the size is the damage', area:'combat-attack', trigger:'any blow on a unit', stage:'board', inGameHook:'vrBlow; the stop is cd1StopMs: 50 / 80 / 110-150 ms, a kill +15',
+  variants:[['VR2', 2, 'light (2)'], ['VR5', 5, 'middle (5)'], ['VR9', 9, 'heavy (9)'], ['VR14', 14, 'the biggest (14)']].map(([key, d, l])=> ({key, label:l, play:ctx=> blow(ctx, d, 'physical')}))
+    .concat([{key:'VRC', label:'a crit (9)', play:ctx=> blow(ctx, 9, 'physical', {crit:true})}, {key:'VRK', label:'a kill (3)', play:ctx=> blow(ctx, 3, 'physical', {kill:true})}, {key:'VRL', label:'Effects Low (9): no bits', play:ctx=> blow(ctx, 9, 'physical', {level:'low'})}])});
+R({id:'fun-vfxrun1-land', name:'Landing: a gnat puffs, a golem splits the ground', area:'combat-attack', trigger:'a unit lands (playLandingImpact)', stage:'board', inGameHook:'playLandingImpact: vrWeight(max Health) 0-3 -> FX.V.land; the ground by the map (vrGround)',
+  variants:[0, 1, 2, 3].map(w=> ({key:'VRW' + w, label:['Health to 5', '6-14', '15-20: cracks, a 45 ms stop', '21 and more: bigger cracks, a 90 ms stop, the field shakes'][w], play:ctx=>{ V().land(mine(ctx), {w, ground:'dust', level:'high'}); return after(ctx); }}))
+    .concat([['snow', 'on snow'], ['water', 'on water']].map(([g, l])=> ({key:'VRG' + g[0].toUpperCase(), label:l, play:ctx=>{ V().land(mine(ctx), {w:2, ground:g, level:'high'}); return after(ctx); }})))});
+R({id:'fun-vfxrun1-fell', name:'Death: it lies down in its own dust', area:'combat-attack', trigger:'the topple lands (fallDeathVfx)', stage:'board', inGameHook:'fallDeathVfx: FX.V.fell beside seven leaves; clean after 0.55 s',
+  variants:[{key:'VRF', label:'dust', play:ctx=>{ V().fell(foe(ctx), {ground:'dust', level:'high'}); return after(ctx); }}]});
+R({id:'fun-vfxrun1-shatter', name:'The blow that fells a bramble: it cracks', area:'combat-attack', trigger:'the bramble hit that ends the fight', stage:'board', inGameHook:'hqHitBigVfx: FX.V.contact on the tile and on the ribbon, FX.V.shatter on its picture until it sinks',
+  variants:[{key:'VRS', label:'star, cracks, stays cracked', play:ctx=>{ const c = ctx.board.castleFoe; if(!c) return; V().contact(c, {dmg:9, type:'physical', up:true, kill:true, stop:120, level:'high', y:'40%'}); V().shatter(c, {level:'high'}); return after(ctx, 1600); }}]});
+})();

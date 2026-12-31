@@ -55,7 +55,7 @@ const expSceneUrl = k=>{ const f = EXP_SCENE[k] || 'marena'; return k === 'forge
 function expSceneSet(k){ document.body.style.setProperty('--ex-dim', ['tree', 'unlocks', 'profile', 'card', 'history', 'end', 'won', 'ten'].includes(k) ? '.6' : '0'); // pages of words need a quieter painting (EXLOOK2: the run's end too, its cream words stood on pale sky)
   document.body.style.setProperty('--ex-art', expSceneUrl(k)); }
 function expHeroHTML(k, title, sub){ const d = referenceBaseDefs()[EXP_HOST[k]];
-  return `<div class="ex-hero">${d && d.art ? `<i class="ex-host" style="background-image:url('${escapeAttr(d.art)}')" aria-hidden="true"></i>` : ''}<h2>${escapeHtml(title)}</h2>${sub ? `<p>${escapeHtml(sub)}</p>` : ''}</div>`; }
+  return `<div class="ex-hero">${d && d.art ? `<i class="ex-host" style="background-image:url('${escapeAttr(d.art)}')" aria-hidden="true">${expIdle(k)}</i>` : ''}<h2>${escapeHtml(title)}</h2>${sub ? `<p>${escapeHtml(sub)}</p>` : ''}</div>`; }
 function expMeBtnHTML(){ const n = BramblewoodExProgress.levelOf(expProgressLoad(expeditionLoad().meta).xp).level;
   return `<button type="button" class="ex-me" data-ex="profile" aria-label="${escapeAttr(TX('ui.exs-profile') + ': ' + TX('ui.ex5-lv', {n}))}">${avatarHTML(loadAvatar(), 38)}<span>${escapeHtml(TX('ui.ex-lv', {n}))}</span></button>`; }
 const expIconBtn = (a, icon, label)=> `<button type="button" class="ex-x" data-ex="${a}" aria-label="${escapeAttr(label)}" title="${escapeAttr(label)}">${icon}</button>`;
@@ -100,7 +100,7 @@ function expShopViewHTML(run){
   const key = [run.id, run.round, run.wins, run.losses, run.draws, run.boss ? 1 : 0].join(':'), drop = key !== expShopSeen && expMoves(); expShopSeen = key;
   const sys = v.sys ? expKindText(v.sys) : '', trim = v.items.find(x=> x.t === 'trim');
   const banner = v.sys && !v.used ? `<button type="button" class="ex7-sys" data-ex="entersys" style="--ex7-art:${escapeAttr(expSceneUrl(v.sys))}">${expHostIcon(v.sys)}<b>${escapeHtml(sys)}</b><span>${escapeHtml(TX('ui.exs-enter'))}</span></button>` : ''; // a run saved in the Shop before EXLOOK2: its system is still to enter
-  return `<div class="ex7-shop${drop ? ' drop' : ''}">${banner || `<h2 class="ex8-h">${escapeHtml(TX('ui.ex-peddler'))}</h2>`}
+  return `<div class="ex7-shop${drop ? ' drop' : ''}">${banner || `<h2 class="ex8-h">${escapeHtml(TX('ui.ex-peddler'))} ${expIdle('shop')}</h2>`}
     <div class="ex7-goods">${v.items.filter(x=> x.t !== 'trim').map(it=> expGoodHTML(run, it)).join('')}</div>
     <div class="ex-row ex7-tools"><button type="button" class="btn" data-ex="reroll" ${v.reroll.ok ? '' : 'disabled'}><span aria-hidden="true">🔄</span> ${escapeHtml(TX('ui.exs-reroll'))} 🐚 ${v.reroll.price}</button>
       ${trim && !trim.sold ? `<button type="button" class="btn" data-ex="trim" data-v="${trim.i}" ${trim.ok ? '' : 'disabled'}><span aria-hidden="true">✂️</span> ${escapeHtml(TX('ui.ex-s-trim'))} 🐚 ${trim.price}</button>` : ''}</div>
@@ -182,7 +182,7 @@ function expOutcomeText(o, run){ const out = []; if(o.maxHp) out.push(TX('ui.ex-
 function expEventHTML(run){
   const R = BramblewoodRogue, id = run.pending.id, e = (R.isWilds(run) ? R.WILD_EVENTS : R.EVENTS).find(x=> x.id === id) || R.EVENTS[0];
   const story = ['bees', 'oak', 'packman'].includes(id) ? TX('ui.exm-ev-' + id) : id === 'toll' ? TX('ui.ex-ev-toll') : id === 'rival' ? TX('ui.ex-ev-rival') : TX('ui.ex-ev-spring');
-  return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">❓</div><p class="ex-story">${escapeHtml(story)}</p><div class="ex-list">${[e.a, e.b].map((o, i)=> `<button type="button" class="ex-line" data-ex="choose" ${expC({pick: i})} ${run.shells + (o.shells || 0) < 0 ? 'disabled' : ''}><span><b class="ex9-bits">${expBits(expOutcomeText(o, run))}</b></span></button>`).join('')}</div></div>`;
+  return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">❓</div><p class="ex-story">${escapeHtml(story)}</p><div class="ex-list">${[e.a, e.b].map((o, i)=> `<button type="button" class="ex-line" data-ex="choose" ${expC({pick: i})} ${run.shells + (o.shells || 0) < 0 ? 'disabled' : ''}><span><b class="exm-bits">${expSpans(expOutcomeText(o, run))}</b></span></button>`).join('')}</div></div>`;
 }
 // ROGUE7 (2026-12-23): an activity option as a line: icon, name, what it does (the Altar's way or the Temple's group beside the name); closed when it can't be done now
 const EXP_OPT_ICON = {mutate:'🧬', transmute:'🔄', clone:'👯', splice:'🧷', distil:'⚗️', catalyst:'✨', stimulant:'💉', compress:'🗜️', culture:'🧫', reagent:'🧪', stabilise:'⚓',
@@ -215,9 +215,10 @@ function expPickNow(run){ const at = [run.id, run.fights, run.done, run.path, ru
   return {opts, x: opts.find(x=> x.key === expPick.key)}; }
 const expAnswer = (run, x, ids)=>{ const n = expNeed(run, x.o); return Object.assign({pick: run.pending.k === 'camp' ? x.key : Number(x.key)}, x.o.id === 'train' || n > 1 ? {cards: ids.slice()} : n ? {card: ids[0]} : {}); };
 function expTargets(run, x, ids){ const n = expNeed(run, x.o); return x.o.id === 'train' ? Object.keys(run.army) : [...new Set(BramblewoodRogue.optTargets(expeditionCtx(), run, x.o, Math.min(ids.length, n - 1)).concat(ids))].sort(); }
+function expTileOf(r, x, tag){ const id = expIsV4(r) ? expV4Id(x, r, tag) : '' /* registered before the defs are read: the pair showed the card of the choice before */, d = id && getCardDefs()[id] || referenceBaseDefs()[x]; return d ? cardTileHTML(d, {inPlay: true}) : ''; } // a card as that run has it
 // a card before and after: its two tiles; gone: struck out; turned into another: a question mark until it is done
 function expChange(a, b, id, known){
-  const own = (r, x)=> r.army[x] | 0, now = own(a, id), then = own(b, id), grew = Object.keys(b.army).find(x=> own(b, x) > own(a, x) && x !== id), tile = (r, x, tag)=>{ const d = expIsV4(r) && getCardDefs()[expV4Id(x, r, tag)] || referenceBaseDefs()[x]; return d ? cardTileHTML(d, {inPlay: true}) : ''; };
+  const own = (r, x)=> r.army[x] | 0, now = own(a, id), then = own(b, id), grew = Object.keys(b.army).find(x=> own(b, x) > own(a, x) && x !== id), tile = expTileOf;
   const n = k=> k > 1 || now !== then ? `<u>×${k}</u>` : '';
   return `<span class="ex8-c${then ? '' : ' gone'}">${tile(a, id, '~exw')}${n(now)}</span>${then < now && !grew ? '' : `<b class="ex8-arrow" aria-hidden="true">→</b><span class="ex8-c">${grew ? known ? tile(b, grew, '~ex') : '<i class="ex8-hid">?</i>' : tile(b, id, '~ex') + n(then)}</span>`}`; }
 function expPowerHTML(run){
@@ -247,7 +248,7 @@ function expShopHTML(run, defs){
     <button type="button" class="btn primary" data-ex="choose" ${expC({leave: true})}>${escapeHtml(TX('ui.ex-leave-shop'))}</button></div>`;
 }
 function renderExpeditionSubTab(body){
-  if(!body || typeof BramblewoodRogue === 'undefined') return;
+  if(!body || typeof BramblewoodRogue === 'undefined') return; expCuesMake(); // EXFX1
   const R = BramblewoodRogue, st = expeditionLoad(), run = st.run, live = run && !run.over, defs = referenceBaseDefs();
   expeditionOnSaveChanged = ()=>{ if(currentTab === 'play' && playSubTab === 'expedition' && !matchState){ const b = document.getElementById('playSubBody'); if(b) renderExpeditionSubTab(b); } }; // a cloud merge redraws the open screen
   if(!(live && !expIsV4(run) && expView === 'play')) return renderExpedition4(body, st); // 2026-12-24 (EXPASYNC5L): the v 4 home and screens; a v 2 run in progress finishes on these (its map, stops and fights)
@@ -263,7 +264,7 @@ function renderExpeditionSubTab(body){
 function expeditionFail(){ showToast(TX('ui.ex-cant'), 'warn'); }
 // One change at a time through expeditionUpdate; a refused move (the model's false) leaves the save as it was.
 function expeditionDo(fn, x){ const R = BramblewoodRogue, ctx = expeditionCtx(), a = expeditionLoad().run, ok = expeditionUpdate(s=> s.run && !!fn(R, ctx, s.run, s)); if(!ok){ expeditionFail(); return false; }
-  const b = expeditionLoad().run; if(a && b && a.id === b.id && b.relics && !b.over){ const t = expGained(a, b, x || {}); if(t){ expTell = t; expDid = [t.icon + ' ' + t.name].concat(t.lines).join(' · '); expCue(t.cue); } // EXLOOK2: said at once
+  const b = expeditionLoad().run; if(a && b && a.id === b.id && b.relics && !b.over){ const t = expGained(a, b, x || {}); if(t){ expTell = t; expDid = [t.icon + ' ' + t.name].concat(t.lines).join(' · '); if(!(t.s || a.pending && a.pending.k === 'shop' && !x.copy) || !expMoves()) expCue(t.cue); } // EXLOOK2: said at once; EXFX1: an activity's scene has its own cues
     const arts = b.relics.filter(id=> !a.relics.includes(id)).length; if(arts || (x && x.o)) expQuestAdd({arts, powers: x && x.o ? 1 : 0}); }
   return true; }
 function expeditionStartRun(make){
@@ -274,6 +275,7 @@ function expeditionStartRun(make){
 }
 function expeditionAct(a, b){
   const R = BramblewoodRogue, v = b.dataset.v, body = document.getElementById('playSubBody'), live = (()=>{ const r = expeditionLoad().run; return !!r && !r.over; })(), draw = ()=> renderExpeditionSubTab(body);
+  const sold = a === 'buy' ? {i: v} : a === 'swap' && expSwap && expSwap.c.buy != null ? {i: expSwap.i} : a === 'selok' && expSelect && expSelect.k === 'trim' ? {trim: expSelect.ids[0]} : a === 'reroll' ? {deal: 1} : null, had = sold && expeditionLoad().run; // EXFX1: what the Shop's own moment needs
   if(a !== 'take' && a !== 'buy' && a !== 'swap') expSwap = null;
   if(a === 'take' || a === 'buy'){ const run = expeditionLoad().run, p = run.pending, i = Number(v), it = a === 'buy' ? R.shopView(expeditionCtx(), run).items.find(x=> x.i === i) : {t: 'card', id: p.steps[0].o[i]};
     if(it.t === 'card' && R.swapTargets(expeditionCtx(), run, it.id).length) expSwap = {i, id: it.id, c: a === 'take' ? {pick: i} : {buy: i}};
@@ -315,12 +317,13 @@ function expeditionAct(a, b){
   else if(a === 'trim'){ expSelect = {need: 1, ids: [], k: 'trim', c: {buy: Number(v)}, key: 'card'}; }
   else if(a === 'mark'){ if(expPick.key !== v) Object.assign(expPick, {key: v, ids: []}); }
   else if(a === 'markcard'){ const run = expeditionLoad().run, need = expNeed(run, expPickNow(run).x.o), k = expPick.ids.indexOf(v); if(k >= 0) expPick.ids = expPick.ids.slice(0, k); else expPick.ids = (need === 1 ? [] : expPick.ids.slice(0, need - 1)).concat(v); }
-  else if(a === 'takeopt'){ const run = expeditionLoad().run, {x} = expPickNow(run), ids = expPick.ids.slice(), c = expAnswer(run, x, ids); if(!expeditionDo((R2, ctx, r)=> R2.choose(ctx, r, c, Date.now()), {o: x.o, ids})) return draw(); }
+  else if(a === 'takeopt'){ const run = expeditionLoad().run, {x} = expPickNow(run), ids = expPick.ids.slice(), c = expAnswer(run, x, ids); if(!expeditionDo((R2, ctx, r)=> R2.choose(ctx, r, c, Date.now()), {o: x.o, ids})) return draw(); if(expScene(expTell, draw)) return void (expTell = null); }
   else if(a === 'selcard'){ const i = expSelect.ids.indexOf(v); if(i >= 0) expSelect.ids.splice(i, 1); else if(expSelect.need === 1) expSelect.ids = [v]; else if(expSelect.ids.length < expSelect.need) expSelect.ids.push(v); }
   else if(a === 'selcancel'){ expSelect = null; }
   else if(a === 'selok'){ const s = expSelect, c = Object.assign({}, s.c, {[s.key]: s.key === 'card' ? s.ids[0] : s.ids.slice()}); if(!expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, c, Date.now()))) return draw(); expSelect = null; }
   else if(a === 'claimpick'){ const id = expeditionClaimPick(Number(v)); if(id) showToast(TX('ui.ex-picked', {name: (referenceBaseDefs()[id] || {}).name || id}), 'good'); else expeditionFail(); }
-  draw();
+  if(sold && expMoves()) expTell = null; // the till says it, and the page's line; no 2 s curtain between two purchases
+  draw(); if(sold) expTillFx(sold, had, expeditionLoad().run);
 }
 // ROGUE6 (2026-12-16): the Expedition's own tutorial, spoken in the dialogue dock by the Wandering Traveller: seven one-tap lines (spec 9, about 29 s read), one more each for the first camp, Peddler and event,
 // "Skip tips" on every step, shown once per player. The flag rides the progress blob (guest or account) and merges to "seen anywhere" / "off anywhere".
@@ -396,7 +399,7 @@ function expLevelHTML(p, tap){ const L = BramblewoodExProgress.levelOf(p.xp), pc
   const tag = tap ? 'button' : 'div'; // 2026-12-25 (EXPASYNC5L-2): on the home the bar itself opens the Trail Tree (owner 12-24 17:09: no button but Start a run)
   return `<${tag} class="ex4-lv${tap ? ` ex5-tap" type="button" data-ex="tree" aria-label="${escapeAttr(TX('ui.ex5-tree') + ': ' + TX('ui.ex5-lv', {n: L.level}))}` : ''}"><b><span class="ex5-frame" aria-hidden="true">${escapeHtml(expLook('ex-badge-frame'))}</span> ${escapeHtml(TX('ui.ex5-lv', {n: L.level}))}</b><span class="ex4-bar" role="img" aria-label="${escapeAttr(TX('ui.res3-lt-xp', {into: L.into, need: L.need}))}"><i style="width:${pct}%"></i></span><small>${escapeHtml(TX('ui.res3-lt-xp', {into: L.into, need: L.need}))}</small></${tag}>`; }
 function expRecHTML(r, big, tap){ const defs = referenceBaseDefs(), lead = r.leader && defs[r.leader], tag = tap ? 'button' : 'div';
-  return `<${tag} class="ex4-rec${big ? ' big' : ''}"${tap ? ` type="button"${tap} aria-label="${escapeAttr(TX('ui.ex4-history') + ': ' + expResultText(r.over, r.wins, r.mode))}"` : ''}>${lead ? expThumb(r.leader, defs, {pop: expV4Id(r.leader)}) : ''}<span><b>${expBits((r.mode === 'wilds' ? [TX('ui.exm-wilds')] : []).concat(expResultText(r.over, r.wins, r.mode)))}</b><small>${escapeHtml(TX('ui.ex4-wld', {w: r.wins, l: r.losses, d: r.draws}))}${r.twist ? ' · ' + escapeHtml(expTwistInfo(r.twist).icon + ' ' + expTwistInfo(r.twist).name) : ''}</small></span><em>${escapeHtml(TX('ui.rel3-xp', {n: r.xp}))}</em></${tag}>`; }
+  return `<${tag} class="ex4-rec${big ? ' big' : ''}"${tap ? ` type="button"${tap} aria-label="${escapeAttr(TX('ui.ex4-history') + ': ' + expResultText(r.over, r.wins, r.mode))}"` : ''}>${lead ? expThumb(r.leader, defs, {pop: expV4Id(r.leader)}) : ''}<span><b>${expSpans((r.mode === 'wilds' ? [TX('ui.exm-wilds')] : []).concat(expResultText(r.over, r.wins, r.mode)))}</b><small>${escapeHtml(TX('ui.ex4-wld', {w: r.wins, l: r.losses, d: r.draws}))}${r.twist ? ' · ' + escapeHtml(expTwistInfo(r.twist).icon + ' ' + expTwistInfo(r.twist).name) : ''}</small></span><em>${escapeHtml(TX('ui.rel3-xp', {n: r.xp}))}</em></${tag}>`; }
 function expV4HomeHTML(st){
   const R = BramblewoodRogue, run = st.run, live = !!run && !run.over, day = dungeonDayIndex(), p = expProgressLoad(st.meta), tw = expTwistInfo(R.dayOf(day).twist);
   const fresh = p.freshDay < day, last = p.hist[0];
@@ -452,7 +455,7 @@ function expV4HudHTML(run){
     <span class="ex-pill" role="img" aria-label="${escapeAttr(TX('ui.ex-shells-aria', {n: run.shells}))}">🐚 ${run.shells}</span>
     ${wild ? '' : `<span class="ex-pill ex-bramble" role="img" aria-label="${escapeAttr(TX('ui.exs-bramble', {n: expBramble(run)}))}" title="${escapeAttr(TX('ui.exs-bramble', {n: expBramble(run)}))}">🌿 ${expBramble(run)}</span>`}
     <button type="button" class="ex-pill ex7-army" data-ex="army" aria-expanded="${expArmyOpen}" aria-label="${escapeAttr(TX('ui.ex-army-aria2', {n, arts: run.relics.length}))}">🃏 ${n}<span> · 🏺 ${run.relics.length}</span></button>${expSetBtn()}</div>
-    ${expArmyOpen ? `<div class="ex-army panel"><div class="ex7-drawer"><span class="ex-act">${tw.icon} <b>${escapeHtml(tw.name)}</b> · ${expBits(wild ? [TX('ui.exm-step', {n: run.step}), TX('ui.exm-seed', {s: run.seed})] : [TX('ui.ex4-round', {n: run.round})])}</span>${expMeBtnHTML()}</div>
+    ${expArmyOpen ? `<div class="ex-army panel"><div class="ex7-drawer"><span class="ex-act">${tw.icon} <b>${escapeHtml(tw.name)}</b> · ${expSpans(wild ? [TX('ui.exm-step', {n: run.step}), TX('ui.exm-seed', {s: run.seed})] : [TX('ui.ex4-round', {n: run.round})])}</span>${expMeBtnHTML()}</div>
     ${run.missions.length ? `<div class="ex4-mss" aria-label="${escapeAttr(TX('ui.ex4-missions'))}">${run.missions.map(m=> expMissionHTML(run, m)).join('')}</div>` : ''}${expKitHTML(run)}${expV4ArmyHTML(run)}</div>` : ''}`;
 }
 // The army with Merge (a copy onto its twin, +1/+1, at any stop above the floor).
@@ -491,7 +494,7 @@ function expV4EndHTML(run, st){
   const more = g ? (g.bundles.length ? chip('unlocks', '✨ ' + escapeHtml(TX('ui.ex4-new-cards', {n: g.bundles.length, s: expS(g.bundles.length)}))) : '') + (g.items ? chip('profile', '✨ ' + escapeHtml(TX('ui.ex4-new-looks', {n: g.items, s: expS(g.items)}))) : '') : '';
   const wild = R.isWilds(run), opened = wild && run.over === 'cleared' && st.meta.n.step === run.step + 1 ? st.meta.n.step : 0;
   return expHeadHTML('end') + `<div class="panel ex-center ex4-end"><p class="ex4-big">${run.wins}</p><p class="ex4-big-l">${escapeHtml(wild ? TX('ui.exm-fights') : TX('ui.ex4-wins-of', {max: R.EX.WIN}))}</p><h2 class="ex5-stamp"><span aria-hidden="true">${escapeHtml(expLook('ex-stamp'))}</span> ${escapeHtml(wild && run.over === 'fell' ? TX('ui.exm-fell') : title)}</h2>${wild ? '' : expTallyHTML(run.wins)}
-    ${wild ? `<p class="ex-sub">${expModeStop(R.stopKey(run))} · ${expBits([TX('ui.exm-step', {n: run.step}), TX('ui.exm-seed', {s: run.seed})])}</p>${opened ? `<p class="ex4-fresh on">🔓 ${expBits([TX('ui.exm-step', {n: opened}), expStepText(opened)])}</p>` : ''}` : `<p class="ex-sub">${escapeHtml(TX('ui.ex4-wld', {w: run.wins, l: run.losses, d: run.draws}))} · ${escapeHtml(TX('ui.ex4-goals-n', {n: run.boss ? run.boss.met.length : 0, max: R.EX.BOSS.GOALS}))} · ${escapeHtml(TX('ui.ex4-missions-n', {n: run.mdone}))}</p>`}
+    ${wild ? `<p class="ex-sub">${expModeStop(R.stopKey(run))} · ${expSpans([TX('ui.exm-step', {n: run.step}), TX('ui.exm-seed', {s: run.seed})])}</p>${opened ? `<p class="ex4-fresh on">🔓 ${expSpans([TX('ui.exm-step', {n: opened}), expStepText(opened)])}</p>` : ''}` : `<p class="ex-sub">${escapeHtml(TX('ui.ex4-wld', {w: run.wins, l: run.losses, d: run.draws}))} · ${escapeHtml(TX('ui.ex4-goals-n', {n: run.boss ? run.boss.met.length : 0, max: R.EX.BOSS.GOALS}))} · ${escapeHtml(TX('ui.ex4-missions-n', {n: run.mdone}))}</p>`}
     ${run.rank ? `<div class="rank2-res">${rankOutHTML(rankRunOut(run))}</div>` : ''}${lv}<button type="button" class="btn ex4-marks" data-ex="tree">🌳 ${tree.marks} ${escapeHtml(next ? TX('ui.ex5-next', {n: next.at - tree.marks}) : TX('ui.ex5-full'))}</button>${gotLead || ach || more ? `<p class="ex-chips">${gotLead}${ach}${more}</p>` : ''}
     <button type="button" class="btn primary big" data-ex="${wild ? 'wilds' : 'new'}">${escapeHtml(TX('ui.ex4-start'))}</button><div class="ex-row"><button type="button" class="btn" data-ex="front">${escapeHtml(TX('ui.ex4-home'))}</button><button type="button" class="btn" data-ex="history">${escapeHtml(TX('ui.ex4-history'))}</button></div></div>${expWeekPickHTML(st.meta)}`;
 }
@@ -560,7 +563,7 @@ function expTutMoment4(run, scr){
 }
 // EXLOOK2:BEGIN (2026-12-30, owner 12-27 21:45 A7, A10, A11, A12; docs/design/exlook2-2026-12-30.md): the path map, the coin flip, the fanfare, the fades, the settings, the day's quests.
 let expMapOpen = false, expTouch = false, expLastScr = '', expTell = null, expLegendT = 0;
-const expCue = n=>{ try{ if(SoundKit[n]) SoundKit[n](); }catch(e){} };
+const expCue = (n, ...a)=>{ try{ if(SoundKit[n]) SoundKit[n](...a); }catch(e){} };
 const EXP_CUES = {way: 'mapOpen', shop: 'merchantBell', act: 'nodeUnlock', camp: 'fireIgnite', boss: 'bossSting', won: 'achievement', end: 'nightSwell'}; // the game's own cues (SoundKit), one as a page opens
 const expPortrait = k=>{ const d = referenceBaseDefs()[k]; return d && d.art ? `url('${d.art}')` : 'none'; };
 const expStopPic = k=> ({lab: expSceneUrl('lab'), altar: expSceneUrl('altar'), temple: expSceneUrl('temple')})[k] || expPortrait(EXP_HOST[k]);
@@ -581,22 +584,22 @@ function expPathHTML(run){
     ${run.pending.k === 'shop' ? `<button type="button" class="btn" data-ex="toshop">${escapeHtml(TX('ui.exs-back-shop'))}</button>` : ''}</div>`;
 }
 // EXMODES:BEGIN (2027-01-01, owner 01-01 03:43; docs/design/exmodes-2027-01-01.md): the Wilds on the same pages: its map's rows, its foes' page, its start, the choice of mode, the tallies.
-const expBits = l=> l.map(t=> `<span>${escapeHtml(t)}</span>`).join(' · '); // each text its own node, so each translates
+const expSpans = l=> l.map(t=> `<span>${escapeHtml(t)}</span>`).join(' · '); // each text its own node, so each translates
 const expStopSay = k=> TX((['fight', 'elite', 'event', 'peddler'].includes(k) ? 'ui.exm-d-' : 'ui.exl-d-') + k);
 // the act's rows as expPathHTML draws them: at the lane walked (here: where you stand), go the lanes open now, near: a stop leads to its neighbours only
 function expWildRows(run){ const R = BramblewoodRogue, map = R.mapOf(run)[run.act - 1], top = R.rowsOf(run), reach = R.reachable(run), went = run.path.slice(-run.row || run.path.length), lane = r=> run.row && r <= run.row ? Number(went[r - 1]) : -1;
   return (run.row ? [] : [{x: [50], you: true, at: 0}]).concat(map.map((ways, i)=> ({x: [17, 50, 83], ways, near: true, at: lane(i + 1), here: i + 1 === run.row, go: reach.filter(x=> x.row === i + 1).map(x=> x.lane)})), [{x: [50], ways: ['boss'], boss: R.wildBoss(run), near: true, at: -1, go: reach.some(x=> x.row === top) ? [0] : []}]); }
 function expWildFightHTML(run, btn){ const p = run.pending, f = p.foe, defs = referenceBaseDefs(), boss = p.kind === 'boss', side = expV4Side(f, 1), art = (f.relics || [])[0], a = art && expRelicInfo(art);
   const face = boss ? `<i class="ex8-boss" aria-hidden="true" style="background-image:${escapeAttr(expPortrait(f.wild))}"></i>` : `<i class="ex-host" aria-hidden="true" style="background-image:${escapeAttr(expPortrait(f.wild))}"></i>`;
-  return `<div class="panel ex-center"><div class="ex-hero">${face}<h2>${escapeHtml(expFoeName(f))}</h2><p>${EXP_ICON[p.kind]} ${expBits([expKindText(p.kind), TX('ui.exm-their', {n: p.hp})])}</p></div>
-    ${f.rule ? `<div class="ex8-prize ex9-rule"><i aria-hidden="true">${(bossGimmickDefOf(f.rule) || {}).icon || '👑'}</i><span>${escapeHtml(TX('ui.c11-' + f.rule + '-name'))}<small>${escapeHtml(TX('ui.c11-' + f.rule))}</small></span></div>` : ''}
+  return `<div class="panel ex-center"><div class="ex-hero">${face}<h2>${escapeHtml(expFoeName(f))}</h2><p>${EXP_ICON[p.kind]} ${expSpans([expKindText(p.kind), TX('ui.exm-their', {n: p.hp})])}</p></div>
+    ${f.rule ? `<div class="ex8-prize exm-rule"><i aria-hidden="true">${(bossGimmickDefOf(f.rule) || {}).icon || '👑'}</i><span>${escapeHtml(TX('ui.c11-' + f.rule + '-name'))}<small>${escapeHtml(TX('ui.c11-' + f.rule))}</small></span></div>` : ''}
     ${a ? `<div class="ex8-prize">${expSeal(a)}<span>${escapeHtml(a.name)}${expArtLines(a.lines)}<small>${escapeHtml(TX('ui.exm-carries'))}</small></span></div>` : ''}
     <div class="ex-thumbs ex4-foe">${(boss ? [f.wild] : []).concat(Object.keys(f.army).sort()).map(id=> expThumb(id, defs, {n: f.army[id] || 1, pop: expV4Id(id, side, '~exf')})).join('')}</div>${btn}</div>`; }
 // The start: the difficulty step (each adds its rule to the ones before) and the seed
 const expStepText = n=>{ const s = BramblewoodRogue.STEPS[n - 1] || {}, k = Object.keys(s)[0], v = Array.isArray(s[k]) ? 0 : Math.abs(s[k]); return TX('ui.exm-s' + n, {n: v}); };
 function expWildStartHTML(run, st){ const R = BramblewoodRogue, max = st.meta.n.step, n = run.step, say = n ? Array.from({length: n}, (_, i)=> expStepText(i + 1)) : [TX('ui.exm-s0')], b = (to, sign, off)=> `<button type="button" class="ex-x" data-ex="step" data-v="${to}" aria-label="${escapeAttr(TX('ui.exm-step', {n: to}))}" ${off ? 'disabled' : ''}>${sign}</button>`;
-  return `<div class="ex9-top"><div class="ex9-start">${max ? b(n - 1, '−', n < 1) : ''}<span><b>${escapeHtml(TX('ui.exm-step', {n}))}</b><small>${expBits(say)}</small></span>${max ? b(n + 1, '+', n >= Math.min(max, R.STEPS.length)) : ''}</div>
-    <button type="button" class="btn ex9-seed" data-ex="seed">🌱 ${escapeHtml(TX('ui.exm-seed', {s: run.seed}))}</button></div>`; }
+  return `<div class="exm-top"><div class="exm-start">${max ? b(n - 1, '−', n < 1) : ''}<span><b>${escapeHtml(TX('ui.exm-step', {n}))}</b><small>${expSpans(say)}</small></span>${max ? b(n + 1, '+', n >= Math.min(max, R.STEPS.length)) : ''}</div>
+    <button type="button" class="btn exm-seed" data-ex="seed">🌱 ${escapeHtml(TX('ui.exm-seed', {s: run.seed}))}</button></div>`; }
 // another step or another seed before the leader is chosen: the same start, dealt again (it is still one run begun)
 function expWildAgain(a, v, draw){ const run = expeditionLoad().run; if(!run || !run.pending || run.pending.k !== 'leader') return;
   const again = (seed, step)=>{ expeditionUpdate(s=>{ if(!s.run || s.run.id !== run.id) return false; const told = s.run.told, max = s.meta.n.step; s.run = BramblewoodRogue.newRun(seed, null, Date.now(), BramblewoodRogue.LOOP_V, run.day, {unlocked: run.unlocked, mode: 'wilds', step: Math.min(max, step)}); if(told) s.run.told = 1; return true; }); expLeaderSel = 0; draw(); };
@@ -606,13 +609,13 @@ function expWildAgain(a, v, draw){ const run = expeditionLoad().run; if(!run || 
   box.querySelector('button').onclick = go; box.querySelector('input').onkeydown = e=>{ if(e.key === 'Enter') go(); }; }
 // The home's choice: a card a mode, one line each; the run in progress is the gold one and goes on
 function expModesHTML(run){ const on = run ? run.v === 4 ? BramblewoodRogue.modeOf(run) : 'old' : null, pic = {rivals: expSceneUrl('fight'), wilds: expSceneUrl('way')};
-  const card = (m, a, names, line)=> `<button type="button" class="ex9-mode${on === m ? ' on' : ''}" data-ex="${a}" style="--ex7-art:${escapeAttr(pic[m] || pic.wilds)}"><b>${expBits(names)}</b><span>${escapeHtml(line)}</span></button>`;
-  return `<div class="ex9-modes">${on === 'old' ? card('old', 'continue', [TX('ui.ex-continue')], expRunNote(run)) : ''}${['rivals', 'wilds'].map(m=> on === m ? card(m, 'continue', [TX('ui.exm-' + m), TX('ui.ex-continue')], expRunNote(run)) : card(m, m === 'wilds' ? 'wilds' : 'new', [TX('ui.exm-' + m)], TX('ui.exm-' + m + '-d'))).join('')}</div>`; }
+  const card = (m, a, names, line)=> `<button type="button" class="exm-mode${on === m ? ' on' : ''}" data-ex="${a}" style="--ex7-art:${escapeAttr(pic[m] || pic.wilds)}"><b>${expSpans(names)}</b><span>${escapeHtml(line)}</span></button>`;
+  return `<div class="exm-modes">${on === 'old' ? card('old', 'continue', [TX('ui.ex-continue')], expRunNote(run)) : ''}${['rivals', 'wilds'].map(m=> on === m ? card(m, 'continue', [TX('ui.exm-' + m), TX('ui.ex-continue')], expRunNote(run)) : card(m, m === 'wilds' ? 'wilds' : 'new', [TX('ui.exm-' + m)], TX('ui.exm-' + m + '-d'))).join('')}</div>`; }
 // "We can see whats more fun": this device's tallies a mode (BramblewoodRogue.modeBegin / modeEnd), on the profile
-function expModeStop(k){ const x = /^a(\d)-(\w+)$/.exec(k); return x ? expBits([TX('ui.ex-act', {n: x[1]})]) + (x[2] === 'map' ? '' : ` <i role="img" aria-label="${escapeAttr(expKindText(x[2]))}" title="${escapeAttr(expKindText(x[2]))}">${EXP_ICON[x[2]]}</i>`) : expBits([TX('ui.ex4-round', {n: k.slice(1)})]); }
+function expModeStop(k){ const x = /^a(\d)-(\w+)$/.exec(k); return x ? expSpans([TX('ui.ex-act', {n: x[1]})]) + (x[2] === 'map' ? '' : ` <i role="img" aria-label="${escapeAttr(expKindText(x[2]))}" title="${escapeAttr(expKindText(x[2]))}">${EXP_ICON[x[2]]}</i>`) : expSpans([TX('ui.ex4-round', {n: k.slice(1)})]); }
 function expModesStatsHTML(meta){ const M = meta.modes || {}, ms = ['rivals', 'wilds'], z = {begun: 0, ended: 0, won: 0, again: 0, at: {}}, c = m=> M[m] || z; if(!ms.some(m=> c(m).begun)) return '';
   const row = k=> `<tr><th scope="row">${escapeHtml(TX('ui.exm-m-' + k))}</th>${ms.map(m=> `<td>${c(m)[k]}</td>`).join('')}</tr>`, ends = m=> Object.keys(c(m).at).sort((a, b)=> c(m).at[b] - c(m).at[a] || (a < b ? -1 : 1)).slice(0, 3).map(k=> `${expModeStop(k)}: <b>${c(m).at[k]}</b>`).join('<br>') || '–';
-  return `<div class="panel"><table class="ex9-table"><thead><tr><td></td>${ms.map(m=> `<th scope="col">${escapeHtml(TX('ui.exm-' + m))}</th>`).join('')}</tr></thead><tbody>${['begun', 'ended', 'won', 'again'].map(row).join('')}<tr><th scope="row">${escapeHtml(TX('ui.exm-m-at'))}</th>${ms.map(m=> `<td>${ends(m)}</td>`).join('')}</tr></tbody></table></div>`; }
+  return `<div class="panel"><table class="exm-table"><thead><tr><td></td>${ms.map(m=> `<th scope="col">${escapeHtml(TX('ui.exm-' + m))}</th>`).join('')}</tr></thead><tbody>${['begun', 'ended', 'won', 'again'].map(row).join('')}<tr><th scope="row">${escapeHtml(TX('ui.exm-m-at'))}</th>${ms.map(m=> `<td>${ends(m)}</td>`).join('')}</tr></tbody></table></div>`; }
 // EXMODES:END
 // The legend: hold Shift; on a touch screen the small "?"
 function expLegendHTML(kinds, wild){ return `<button type="button" class="ex8-q" data-ex="legend" aria-label="${escapeAttr(TX('ui.exl-legend'))}">?</button><div class="ex8-legend" role="note" data-ex="legend"><b>${escapeHtml(TX('ui.exl-legend'))}</b>${kinds.map(k=> `<span><i aria-hidden="true">${EXP_ICON[k]}</i><span><b>${escapeHtml(expKindText(k))}</b>${EXP_HOST[k] || (k === 'boss' && !wild) ? `<small>${escapeHtml(TX('ui.exl-d-' + k))}</small>` : wild && k !== 'boss' ? `<small>${escapeHtml(expStopSay(k))}</small>` : ''}</span></span>`).join('')}</div>`; }
@@ -634,17 +637,18 @@ function expGained(a, b, x){
   if(art){ const r = expRelicInfo(art); out = {kick: TX('ui.exl-new-art'), pic: expSeal(r, 'big'), icon: r.icon, name: r.name, lines: r.lines.slice(), cue: 'rareRise'}; if((R.ARTS[art].fx.addCard || 0) && joined.length) out.lines = [TX('ui.exl-joins', {name: name(joined[0])})]; }
   else if(fld && R.TEMPLE[fld]) out = {kick: TX('ui.exl-new-field'), pic: `<i class="ex8-emo">${R.TEMPLE[fld].i}</i>`, icon: R.TEMPLE[fld].i, name: TX('ui.ex-op-' + fld), lines: expFxLines(R.TEMPLE[fld].fx), cue: 'grace'};
   else if(x.boon) out = {kick: TX('ui.exl-new-boon'), pic: expChange(a, b, x.boon.card), icon: '✨', name: expBoonText(x.boon.b), lines: [name(x.boon.card)], cue: 'nodeUnlock'};
-  else if(x.o){ const t = expOptText(a, x.o); out = {kick: expKindText(a.pending.k === 'camp' ? 'camp' : a.pending.a), pic: x.ids.length ? x.ids.map(id=> expChange(a, b, id, true)).join('') : `<i class="ex8-emo">${x.o.id === 'rest' ? '🛏️' : EXP_OPT_ICON[x.o.id] || '✨'}</i>`, icon: EXP_OPT_ICON[x.o.id] || '🛏️', name: t.name,
+  else if(x.o){ const t = expOptText(a, x.o); out = {kick: expKindText(a.pending.k === 'camp' ? 'camp' : a.pending.a), pic: '' /* EXFX1: its scene draws the cards itself */, icon: EXP_OPT_ICON[x.o.id] || '🛏️', name: t.name,
     lines: x.o.id === 'temper' ? [x.o.s === 'hp' ? TX('ui.ex-fx-hp', {n: R.BR_UP.hp}) : x.o.s === 'mend' ? TX('ui.ex-fx-winHeal', {n: R.BR_UP.mend}) : TX('ui.ex-fx-' + x.o.s, {n: R.BR_UP[x.o.s]})] /* the random stat, shown */ : x.ids.length ? x.ids.map(name).concat(x.o.id === 'transmute' ? joined.map(id=> TX('ui.exl-joins', {name: name(id)})) : []) : t.lines, cue: 'nodeUnlock'}; }
   else if(x.copy) return expDid = `👯 ${name(x.copy)} ×${b.army[x.copy]}`, expCue('cardFlip'), null;
   if(out && hp[0] !== hp[1]) out.lines.push(`🌿 ${hp[0]} → ${hp[1]}`);
+  if(out && x.o){ const k = a.pending.k === 'camp' ? 'camp' : a.pending.a; out.s = {k, o: x.o, ids: x.ids, a, b, art, fld}; out.cue = expFxOf(k).still; } // EXFX1: what its scene shows
   return out; }
 function expFanfare(t){ if(!expMoves()) return; document.querySelectorAll('.ex8-fan').forEach(x=> x.remove());
   const ov = document.createElement('div'); ov.className = 'ex8-fan'; ov.setAttribute('aria-hidden', 'true'); // the page's own line (role status) says it to a reader
   ov.innerHTML = `<div class="ex8-rays"></div><div class="ex8-got"><small>${escapeHtml(t.kick)}</small><div class="ex8-cards">${t.pic}</div><h2>${escapeHtml(t.name)}</h2>${t.lines.map(l=> `<p>${escapeHtml(l)}</p>`).join('')}</div>`;
   document.body.appendChild(ov); ov.onclick = ()=> ov.remove(); ov.addEventListener('animationend', e=>{ if(e.target === ov) ov.remove(); }); }
 // Between pages: out of the dark, 0.3 s; into a power, its place and its name first (0.9 s, a tap skips). None under reduced motion or with Effects off.
-function expAfterDraw(key){ const was = expLastScr; expLastScr = key; if(!was || was === key) return void (expTell && (expFanfare(expTell), expTell = null)); const t = expTell; expTell = null;
+function expAfterDraw(key){ const was = expLastScr; expLastScr = key; if(was && was !== key && expMoves()) expArrive(key); if(!was || was === key) return void (expTell && (expFanfare(expTell), expTell = null)); const t = expTell; expTell = null;
   const p = key.split(':'), cue = EXP_CUES[key] || EXP_CUES[p[0]]; if(cue && !t) expCue(cue); if(t) return expFanfare(t); if(!expMoves()) return;
   document.querySelectorAll('.ex8-fade').forEach(x=> x.remove()); const k = p[0] === 'act' ? p[1] : p[0] === 'camp' ? 'camp' : '', f = document.createElement('div'); f.className = 'ex8-fade' + (k ? ' power' : ''); f.setAttribute('aria-hidden', 'true');
   if(k){ f.style.setProperty('--ex7-art', expSceneUrl(k)); f.innerHTML = `${expHostIcon(k)}<h2>${escapeHtml(expKindText(k))}</h2>`; }
@@ -667,7 +671,7 @@ function expSettings(draw){
       expeditionUpdate(s=> !!s.run && s.run.id === run.id && BramblewoodRogue.abandon(s.run, Date.now())); try{ const sn = loadResumeSnapshot(); if(sn && sn.mode === 'rogue') clearResumeSnapshot(); }catch(err){} // its paused match goes with it
       expView = expIsV4(run) ? 'play' : 'front'; expSelect = null; expMapOpen = false; draw(); }); }; }
 // The phone's Back: one page up; from a run's page to the title (saved); true when it moved
-function expeditionBack(){ const body = document.getElementById('playSubBody'); if(!body) return false;
+function expeditionBack(){ const body = document.getElementById('playSubBody'); if(!body) return false; if(expSceneEnd) return expSceneEnd(), true; // EXFX1: Back ends an activity's scene
   if(expView === 'front'){ homeGo('home'); return true; }
   if(expView === 'play' && expMapOpen && (((expeditionLoad().run || {}).pending) || {}).k === 'shop') expMapOpen = false; else { expView = expView === 'card' ? 'profile' : 'front'; expSelect = null; expArmyOpen = false; }
   renderExpeditionSubTab(body); return true; }
@@ -675,5 +679,76 @@ function expeditionBack(){ const body = document.getElementById('playSubBody'); 
 function expQuestsHTML(p){ const q = BramblewoodExProgress.questsView(p, dungeonDayIndex());
   return `<div class="ex8-quests"><p class="ex-kit-h">${escapeHtml(TX('ui.exl-quests'))}</p>${q.map(x=> `<div class="ex8-quest${x.paid ? ' paid' : ''}"><span>${escapeHtml(expQuestName(x))}${x.old ? ` <small>${escapeHtml(TX('ui.exl-q-old'))}</small>` : ''}</span>${x.paid ? '<b>✓</b>' : x.done ? `<button type="button" class="btn primary small" data-ex="claim" data-v="${escapeAttr(x.key)}">${escapeHtml(TX('ui.exl-q-claim', {n: x.xp}))}</button>` : `<b>${x.have}/${x.n}</b>`}</div>`).join('')}</div>`; }
 // EXLOOK2:END
+// EXFX1:BEGIN (2027-01-01, owner 01-01 03:43 "Vfx sfx too ... Including our activities. Have you improved them yet?"; docs/design/fxgaps1-2027-01-01.md): each activity does its own thing
+// to your card: the Laboratory dips it, the Forge strikes it, the Altar lifts it into the light (or takes it), the Campfire's flames rise round it, the Temple's ground turns under your
+// army, the Shop stamps, pays and hands over. The choice is saved before the scene begins, so a tap ends it at once and the next page answers the next tap. The first time 1.2 s,
+// then 0.95, then 0.75. Reduced motion and Effects None: the line on the next page and one sound, as before.
+// Refers to: (a) Slay the Spire's campfire and forge, Hearthstone's "real and physical" objects · (b) Disney's 12 principles (anticipation, staging, follow-through), Juice (Jonasson and Purho)
+function expFxOf(k){ return { // functions, not tables: they come with the Expedition's own file, so the start carries none of it. at: [part of the scene, cue, ...its arguments]; still: the one sound without motion
+  lab: {still: 'exLift', at: [[.2, 'exDip'], [.36, 'exBrew'], [.6, 'exLift']], p: [['#d8ffc4', .2, 8, 'splash'], ['#d8ffc4', .32, 7, 'rise'], ['#9af0a0', .62, 9, 'splash']]},
+  forge: {still: 'forgeStrike', at: [[.2, 'forgeHit', 0, false], [.38, 'forgeHit', 1, false], [.56, 'forgeHit', 2, true]], p: [['#ffd36a', .2, 7, 'spark'], ['#ffb347', .38, 8, 'spark'], ['#fff0b0', .56, 13, 'spark']]},
+  altar: {still: 'exLight', at: [[.04, 'exRise'], [.56, 'exLight']], gone: [.3, 'exBurn'], p: [['#fff3c4', .56, 12, 'fall']], ash: ['#ff9a3c', .28, 14, 'rise']},
+  camp: {still: 'exFlare', at: [[.3, 'exFlare']], by: {rest: [.52, 'moonHowl'], cook: [.5, 'bubble'], drill: [.62, 'exDrum'], tales: [.5, 'pageTurn']}, p: [['#ffcf5a', .3, 14, 'rise'], ['#ff8a3c', .42, 8, 'rise']]},
+  temple: {still: 'exWave', at: [[.1, 'exWave'], [.58, 'exSeat']], p: [['#d9f0e4', .58, 12, 'splash']]}}[k]; } // EXFX1-FX-END
+function expCuesMake(){ const P = typeof SoundKit !== 'undefined' && SoundKit.prim; if(!P || SoundKit.exDip) return; const {tone, fnoise, sweep} = P; // built from the kit's own parts, behind its gates
+  Object.entries({
+    exDip(){ fnoise(.16, .09, {type: 'lowpass', freq: 1400, freqEnd: 300, attack: .004}); sweep(420, 130, .16, 'sine', .08); },
+    exBrew(){ [0, .07, .13, .2, .25].forEach((d, i)=> sweep(260 + i * 60, 520 + i * 90, .06, 'sine', .045, d)); },
+    exLift(){ sweep(240, 880, .16, 'sine', .06); fnoise(.14, .05, {type: 'bandpass', freq: 1800, freqEnd: 3400, q: 1, attack: .01, delay: .05}); [1319, 1976].forEach((f, i)=> tone(f, .22, 'sine', .03, .12 + i * .06)); },
+    exRise(){ [220, 330, 440].forEach((f, i)=> sweep(f, f * 1.12, .5, 'sine', .022, i * .05)); fnoise(.45, .015, {type: 'bandpass', freq: 900, freqEnd: 2600, q: 1.4, attack: .3}); },
+    exBurn(){ fnoise(.4, .06, {type: 'bandpass', freq: 900, freqEnd: 3200, q: .8, attack: .05, crackle: .12}); sweep(180, 70, .36, 'triangle', .04); },
+    exLight(){ [[784, 0], [988, .04], [1319, .08], [1568, .14]].forEach(([f, d])=> tone(f, .36, 'sine', .03, d)); tone(196, .3, 'triangle', .035); },
+    exFlare(){ fnoise(.34, .1, {type: 'lowpass', freq: 500, freqEnd: 2200, attack: .09, crackle: .05}); sweep(90, 160, .26, 'triangle', .05); [.14, .22, .31].forEach(d=> fnoise(.02, .06, {type: 'highpass', freq: 2600, attack: .001, delay: d})); },
+    exDrum(){ [0, .1, .2].forEach((d, i)=>{ sweep(150 - i * 6, 80, .1, 'sine', .09, d); fnoise(.03, .04, {type: 'lowpass', freq: 900, attack: .001, delay: d}); }); },
+    exWave(){ [0, .13, .26].forEach((d, i)=>{ sweep(98 + i * 24, 70 + i * 18, .16, 'triangle', .07, d); tone(392 * [1, 1.25, 1.5][i], .24, 'sine', .028, d + .02); }); },
+    exSeat(){ sweep(130, 58, .18, 'sine', .1); fnoise(.07, .07, {type: 'lowpass', freq: 700, attack: .002}); tone(1176, .3, 'sine', .025, .06); },
+    exTill(){ [0, .06, .12].forEach((d, i)=> tone(2300 + i * 260, .05, 'triangle', .035, d)); sweep(190, 80, .09, 'sine', .09, .2); fnoise(.05, .08, {type: 'lowpass', freq: 1200, attack: .001, delay: .2}); },
+    exSnip(){ [0, .09].forEach(d=>{ fnoise(.03, .06, {type: 'highpass', freq: 4200, attack: .001, delay: d}); tone(2900, .03, 'square', .012, d); }); fnoise(.12, .03, {type: 'bandpass', freq: 1500, freqEnd: 700, attack: .02, delay: .14}); },
+    exStep(){ sweep(74, 38, .2, 'sine', .16); fnoise(.12, .08, {type: 'lowpass', freq: 320, freqEnd: 120, attack: .003, crackle: .04}); },
+    exTally(i){ tone(523 * Math.pow(2, (i | 0) / 12), .07, 'triangle', .035); },
+    exStamp(){ sweep(220, 60, .14, 'sine', .14); fnoise(.06, .11, {type: 'lowpass', freq: 1600, freqEnd: 400, attack: .001}); fnoise(.16, .03, {type: 'bandpass', freq: 2400, attack: .02, delay: .05}); },
+  }).forEach(([n, f])=>{ SoundKit[n] = f; }); }
+function expProp(c, cls){ return `<i class="ex9-prop ${cls || ''}" style="--c:${c * 10}%"></i>`; } // a cell of art/expedition/props.webp (tools/art/exfx1_props.py)
+// a small sign of life by the host while you choose: bubbles, sparks, a candle, the fire, a ripple, the lantern; it plays about 20 s after the page is drawn, then all is still (no frame when nobody looks)
+function expIdle(k){ return `<span class="ex9life ${k}" aria-hidden="true">${k === 'camp' ? [1, 2, 3].map(c=> expProp(c, 'f' + c)).join('') : k === 'shop' ? expProp(5) : '<b></b><b></b><b></b>'}</span>`; }
+function expRnd(lo, hi){ return Math.round(lo + Math.random() * (hi - lo)); }
+function expBits(list){ return list.map(([c, at, n, how])=> Array.from({length: n}, (_, i)=>{ const side = i % 2 ? 1 : -1, [x, y, l] = how === 'spark' ? [side * expRnd(50, 150), expRnd(-110, 30), 0] : how === 'rise' ? [expRnd(-24, 24), -expRnd(110, 260), expRnd(-70, 70)] : how === 'fall' ? [expRnd(-10, 10), expRnd(60, 150), expRnd(-80, 80)] : [side * expRnd(24, 110), -expRnd(20, 130), side * 30];
+  return `<b class="ex9-p ${how}" style="--c:${c};--dx:${x}px;--dy:${y}px;--l:${l}px;--at:${(at + Math.random() * .06).toFixed(3)};--s:${expRnd(1, 2) * 4}px"></b>`; }).join('')).join(''); }
+let expSceneEnd = null, expMet = ''; const expPlayed = {};
+function expScene(t, done){ const s = t && t.s, F = s && expFxOf(s.k); if(!F || !expMoves()) return false; if(expSceneEnd) expSceneEnd();
+  const {k, o, ids, a, b} = s, own = (r, id)=> r.army[id] | 0, emo = i=> `<i class="ex8-emo">${i}</i>`, joined = Object.keys(b.army).filter(id=> own(b, id) > own(a, id)), n = expPlayed[k] = (expPlayed[k] | 0) + 1, ms = n === 1 ? 1200 : n === 2 ? 950 : 750;
+  const stay = ids.filter(id=> own(b, id)), gone = ids.length > stay.length, face = k === 'camp' && a.leader, icon = k === 'temple' && s.fld ? BramblewoodRogue.TEMPLE[s.fld].i : t.icon, tile = (r, id, tag)=> ()=> expTileOf(r, id, tag), me = [face ? tile(a, a.leader) : ()=> emo(icon)];
+  const go = ids.length ? ids.map(id=> tile(a, id, '~exw')) : o.id === 'culture' ? [] : me; // drawn a card at a time after the tap has answered: a weak phone draws one in 20-40 ms
+  const out = s.art ? [()=> t.pic] : stay.concat(joined.flatMap(id=> Array(own(b, id) - own(a, id)).fill(id))).map(id=> tile(b, id, '~ex'));
+  if(!out.length && o.id !== 'kindle') out.push(...(b.shells > a.shells ? [()=> `<span class="ex9-shell">🐚 +${b.shells - a.shells}</span>`] : gone ? [()=> emo(EXP_OPT_ICON[o.id] || '✨')] : me));
+  const cards = (l, cls)=> `<div class="${cls} n${l.length}">${l.map((h, i)=> `<span class="ex9-c" style="--i:${l.length > 1 ? i * 2 - 1 : 0}"></span>`).join('')}</div>`;
+  const set = {lab: expProp(6, 'back') + expProp(7, 'front'), forge: expProp(0, 'back') + expProp(8, 'hammer'), altar: expProp(4, 'back') + '<i class="ex9-shaft"></i>', camp: [1, 2, 3].map(c=> expProp(c, 'fire f' + c)).join('') + (o.id === 'rest' ? '<i class="ex9-moon"></i>' : ''), temple: ''}[k];
+  const army = k === 'temple' ? [b.leader].concat(Object.keys(b.army)).filter(Boolean).slice(0, 3) : [];
+  const say = ids.length && !s.art && o.id !== 'transmute' ? [t.lines.filter((l, i)=> i < ids.length).join(' + '), ...expOptText(a, o).lines.slice(0, 1), ...t.lines.slice(ids.length)] : t.lines; // the cards, what they got, the bramble
+  const ov = document.createElement('div'); ov.className = `ex9 ex9-${k}${gone ? ' gone' : ''} o-${o.id}`; ov.setAttribute('aria-hidden', 'true'); // the next page's line (role status) says it to a reader
+  ov.style.cssText = `--t:${ms}ms;--ex7-art:${expSceneUrl(k)};--tint:${EXP_TWIST_COLOR[s.fld] || '#c9a24a'}`;
+  ov.innerHTML = `<div class="ex9-set">${set}${k === 'temple' ? army.map((id, i)=> `<span class="ex9-slab" style="--n:${i}">${expProp(9)}${expProp(9, 'lit')}<span class="ex9-c"></span></span>`).join('') + `<span class="ex9-c tok ex9-sign">${emo(icon)}</span>` : cards(go, 'ex9-in') + cards(out, 'ex9-out')}${expBits(F.p.concat(gone && F.ash ? [F.ash] : []))}</div>
+    <div class="ex9-say"><h2>${escapeHtml(t.name)}</h2>${say.slice(0, 3).map(l=> `<p>${escapeHtml(l)}</p>`).join('')}</div>`;
+  const cues = F.at.concat(gone && F.gone ? [F.gone] : [], F.by && F.by[o.id] ? [F.by[o.id]] : []).map(([at, c, ...arg])=> setTimeout(()=>{ try{ if(SoundKit[c]) SoundKit[c](...arg); }catch(e){} }, at * ms));
+  const key = e=>{ if(/^(Enter| |Escape)$/.test(e.key)){ e.preventDefault(); e.stopPropagation(); end(); } }, end = expSceneEnd = ()=>{ if(expSceneEnd !== end) return; expSceneEnd = null; [last].concat(cues).forEach(clearTimeout); removeEventListener('keydown', key, true); ov.remove(); if(currentTab === 'play' && playSubTab === 'expedition') done(); }; // left in between: the page waits, already saved
+  const last = setTimeout(end, ms), put = k === 'temple' ? army.map(id=> tile(b, id, '~ex')) : go.concat(out), at = [...ov.querySelectorAll('.ex9-c:not(.ex9-sign)')], fill = i=>{ if(expSceneEnd !== end || !put[i]) return; const h = put[i](); at[i].innerHTML = h; if(/ex8-emo|ex-seal|ex9-shell/.test(h)) at[i].classList.add('tok'); cues.push(setTimeout(()=> fill(i + 1), 12)); };
+  cues.push(setTimeout(()=> fill(0), 0)); document.body.appendChild(ov); ov.onclick = end; addEventListener('keydown', key, true); return true; }
+// The Shop: Shells hop from your purse to the shelf, the seller's paw comes down on it, the thing flies to your army; Reroll deals the shelf anew; Trim cuts the card in two. Only ghosts over
+// the page (0.6 s, no taps taken), so buying goes on at any speed.
+function expTillFx(x, a, b){ if(!a || !b || expSwap || JSON.stringify([a.army, a.relics, a.patches, a.pending]) === JSON.stringify([b.army, b.relics, b.patches, b.pending])) return; const q = s=> document.querySelector('#playSubBody ' + s); if(!expMoves()) return expCue(x.deal ? 'riffle' : x.trim ? 'exSnip' : 'exTill');
+  if(x.deal){ const g = q('.ex7-goods'); if(g) g.classList.add('deal'); return expCue('riffle'); }
+  const at = e=>{ const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r]; }, ov = document.createElement('div'), purse = q('.ex-hud .ex-pill:nth-child(3)'), deck = q('[data-ex="army"]'); ov.className = 'ex9-till'; ov.setAttribute('aria-hidden', 'true');
+  if(x.trim){ const h = `<span class="ex9-c">${expTileOf(a, x.trim, '~exw')}</span>`; ov.innerHTML = `<div class="ex9-half l">${h}</div><div class="ex9-half r">${h}</div>`; expCue('exSnip'); }
+  else { const btn = q(`[data-ex="buy"][data-v="${x.i}"]`), good = btn && btn.closest('.ex7-good'); if(!good || !purse || !deck) return; const thing = btn.querySelector('.card-tile, .ex-seal, .ex-th') || btn, [gx, gy, r] = at(thing), [px, py] = at(purse), [dx, dy] = at(deck);
+    ov.innerHTML = [0, 1, 2].map(i=> `<b style="left:${px}px;top:${py}px;--dx:${gx - px}px;--dy:${gy - py}px;--d:${i * 60}ms">🐚</b>`).join('') + `<span class="ex9-fly" style="left:${r.left}px;top:${r.top}px;width:${r.width}px;--dx:${dx - gx}px;--dy:${dy - gy}px">${thing.outerHTML}</span><span class="ex9-stamp" style="left:${gx}px;top:${gy}px">${expProp(10)}</span>`; expCue('exTill'); }
+  document.querySelectorAll('.ex9-till').forEach(e=> e.remove()); document.body.appendChild(ov); setTimeout(()=> ov.remove(), 750); }
+// The day's boss walks in: three steps, each nearer and heavier, then its face; the run's end: the wins light one by one and the stamp comes down. On the page itself: a tap is the page's own.
+function expArrive(key){ const page = document.querySelector('#playSubBody .ex'), later = (ms, f)=> setTimeout(()=>{ if(page.isConnected && page.classList.contains('arrive')) f(); }, ms); const run = expeditionLoad().run, met = run && [run.id, run.round, key].join(':'); if(!page || !['boss', 'won', 'end'].includes(key) || expMet === met) return; expMet = met; // once a boss, once a run
+  page.classList.add('arrive'); const calm = ()=> page.classList.remove('arrive'); page.addEventListener('pointerdown', calm, {once: true}); setTimeout(calm, 1500);
+  if(key === 'boss'){ [40, 300, 560].forEach(ms=> later(ms, ()=> expCue('exStep'))); return; }
+  const big = page.querySelector('.ex4-big'), n = big ? parseInt(big.textContent, 10) || 0 : 0, gap = Math.min(70, 600 / Math.max(1, n)); if(!big) return;
+  for(let i = 0; i <= n; i++) later(120 + i * gap, ()=>{ if(i) big.dataset.n = i; if(i) expCue('exTally', i); }); big.dataset.n = 0; later(160 + n * gap, ()=>{ page.classList.add('stamped'); expCue('exStamp'); if(key === 'won') page.querySelector('.ex5-stamp').insertAdjacentHTML('beforeend', expBits([['#e9a13b', 0, 14, 'spark'], ['#c8502e', .02, 10, 'spark'], ['#8fbf5a', .04, 8, 'spark']])); });
+}
+// EXFX1:END
 // EXPASYNC5L:END
 // ROGUE2_UI:END
