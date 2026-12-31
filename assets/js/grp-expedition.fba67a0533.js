@@ -171,7 +171,7 @@ function expPowerOpts(run){ const p = run.pending, camp = p.k === 'camp', list =
 function expPickNow(run){ const at = [run.id, run.fights, run.done, run.path, run.pending.a || 'camp'].join(':'), opts = expPowerOpts(run); if(expPick.at !== at) expPick = {at, key: (opts.find(x=> x.ok) || {}).key, ids: []};
   return {opts, x: opts.find(x=> x.key === expPick.key)}; }
 function expTargets(run, x, ids){ const n = expNeed(run, x.o); return x.o.id === 'train' ? Object.keys(run.army) : [...new Set(BramblewoodRogue.optTargets(expeditionCtx(), run, x.o, Math.min(ids.length, n - 1)).concat(ids))].sort(); }
-function expTileOf(r, x, tag){ const d = expIsV4(r) && getCardDefs()[expV4Id(x, r, tag)] || referenceBaseDefs()[x]; return d ? cardTileHTML(d, {inPlay: true}) : ''; }
+function expTileOf(r, x, tag){ const id = expIsV4(r) ? expV4Id(x, r, tag) : ''  , d = id && getCardDefs()[id] || referenceBaseDefs()[x]; return d ? cardTileHTML(d, {inPlay: true}) : ''; }
 function expChange(a, b, id, known){
   const own = (r, x)=> r.army[x] | 0, now = own(a, id), then = own(b, id), grew = Object.keys(b.army).find(x=> own(b, x) > own(a, x) && x !== id), tile = expTileOf;
   const n = k=> k > 1 || now !== then ? `<u>×${k}</u>` : '';

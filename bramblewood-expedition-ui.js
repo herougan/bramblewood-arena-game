@@ -214,7 +214,7 @@ function expPickNow(run){ const at = [run.id, run.fights, run.done, run.path, ru
   return {opts, x: opts.find(x=> x.key === expPick.key)}; }
 const expAnswer = (run, x, ids)=>{ const n = expNeed(run, x.o); return Object.assign({pick: run.pending.k === 'camp' ? x.key : Number(x.key)}, x.o.id === 'train' || n > 1 ? {cards: ids.slice()} : n ? {card: ids[0]} : {}); };
 function expTargets(run, x, ids){ const n = expNeed(run, x.o); return x.o.id === 'train' ? Object.keys(run.army) : [...new Set(BramblewoodRogue.optTargets(expeditionCtx(), run, x.o, Math.min(ids.length, n - 1)).concat(ids))].sort(); }
-function expTileOf(r, x, tag){ const d = expIsV4(r) && getCardDefs()[expV4Id(x, r, tag)] || referenceBaseDefs()[x]; return d ? cardTileHTML(d, {inPlay: true}) : ''; } // a card as that run has it
+function expTileOf(r, x, tag){ const id = expIsV4(r) ? expV4Id(x, r, tag) : '' /* registered before the defs are read: the pair showed the card of the choice before */, d = id && getCardDefs()[id] || referenceBaseDefs()[x]; return d ? cardTileHTML(d, {inPlay: true}) : ''; } // a card as that run has it
 // a card before and after: its two tiles; gone: struck out; turned into another: a question mark until it is done
 function expChange(a, b, id, known){
   const own = (r, x)=> r.army[x] | 0, now = own(a, id), then = own(b, id), grew = Object.keys(b.army).find(x=> own(b, x) > own(a, x) && x !== id), tile = expTileOf;
