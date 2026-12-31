@@ -1,3 +1,13 @@
+## 2027-01-01 Package ZONEFX: the slot zones look and sound like something
+- **You see where a zone lies.** Each of the 19 zones has its own ground, a still pixel picture on the slot, also under a card. The outline says which way it goes before the colour does: **good** zones are round plots with a cream rim, **bad** ones have a torn, black edge, the rest a broken line.
+- **You see a zone work:** its picture comes up with its number and a sound, and is gone in 0.4 s. A new zone stands up out of a ring; one that ends breaks in four.
+- **Teleport:** both units sink into the ground and come up at each other's place.
+- **Curse:** a cursed unit bursts where it fell; every unit it strikes takes a purple blow, and those it kills fall after it (they used to fall before).
+- **Bounty:** the coins fly from the fallen unit to the killer's bramble; its +N comes as they land.
+- **Five sounds:** good, bad, moving, curse, bounty.
+- No round is longer. Effects None and reduced motion keep the grounds, the numbers and the sounds.
+- **Refers to:** (a) Into the Breach (a tile says what it does before anything moves), Balatro (the pay-out you can hear) · (b) shape before colour; cause before effect. Read first: `docs/knowledge/zones.md`, `docs/knowledge/combat-juice.md`.
+- **Code:** `bramblewood-fx-v.js` section 19 (`zoneGround`, `zoneFilm`, `zoneCoins`); `ZONE_FX`, `zoneTeleport`, `zoneGroundHTML`, `SETTLE_BLOW_TYPES` in `arena_app.js`. The engine is untouched. Test: `tests/zonefx-2027-01-01.js`. Log and pictures: `docs/design/zonefx-log-2027-01-01.md`, `docs/design/zonefx/`. Decision ZONEFX-1.
 ## 2027-01-01 Package ZONES2, parts 1-3: the zones in the player's hands
 - **Names, one word each** (suggestions): Wellspring, Bathe, Palisade, Whetstone, Undermine, Weary, Caltrops, Slime, Webbing, Dusting, Putrid, Taint, Firebrand, Mudsling, Spores, Drench, Wanted, Haze, Clearing, Gloom, Splash, Burrow, Dynamo, Jinx; and Disarm. Each with a line and an icon, 12 languages.
 - **On the board:** a zone shows its icon, a + or − for whoever stands there, and its life on the rim: dashed is once, a number is rounds, solid is the whole fight. Hover or tap it and it says what it does and how long. A cursed unit carries its number.

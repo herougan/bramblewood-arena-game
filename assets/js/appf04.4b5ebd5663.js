@@ -2423,9 +2423,9 @@ function zoneTeleport(ev){
   const swap = ()=>{ if(matchState !== m) return; const to = u=> (ev.moves.find(x=> String(x.uid) === String(u)) || {}).to, slotOf = u=>{ const t = to(u); if(t != null) return t; const c = m.replayCards && m.replayCards[u]; return c && c.slot != null ? c.slot : 0; };
     ev.moves.forEach(x=>{ if(m.replayCards && m.replayCards[x.uid]) m.replayCards[x.uid].slot = x.to; });
     if(rr){ const all = ['left','center','right'].flatMap(l=> rr[l]), by = (a, b)=> Math.abs(slotOf(a)) - Math.abs(slotOf(b)); rr.center = all.filter(u=> slotOf(u) === 0); rr.left = all.filter(u=> slotOf(u) < 0).sort(by); rr.right = all.filter(u=> slotOf(u) > 0).sort(by); }
+    if(m._flipCells) ev.moves.forEach(x=> m._flipCells.set(String(x.uid), ev.pid + ':' + x.to));
     try{ renderBoard({collapseLandingUids:[]}); }catch(e){}
-    ev.moves.forEach(x=>{ const e = boardCardEl(x.uid), t = e && e.querySelector('.card-tile'); if(!e) return; zoneFx('swap', 'teleport', e, ev); if(!move || !t) return;
-      gsap.killTweensOf(e, 'x,y'); gsap.set(e, {x:0, y:0}); gsap.killTweensOf(t); zoneFilm(e, 'teleport', 'lay');
+    ev.moves.forEach(x=>{ const e = boardCardEl(x.uid), t = e && e.querySelector('.card-tile'); if(!e) return; if(!move || !t){ zoneFx('swap', 'teleport', e, ev); return; } zoneFilm(e, 'teleport', 'lay');
       gsap.fromTo(t, {scaleX:.7, scaleY:.05, transformOrigin:'50% 100%'}, {scaleX:1, scaleY:1, duration:.24/sp, ease:'back.out(1.6)', clearProps:'transform,transformOrigin'}); }); };
   if(!move || !els.some(Boolean)) return swap();
   els.forEach(e=>{ const t = e && e.querySelector('.card-tile'); if(!t) return; zoneFilm(e, 'teleport', 'end'); gsap.killTweensOf(t); gsap.fromTo(t, {scaleX:1, scaleY:1, transformOrigin:'50% 100%'}, {scaleX:.7, scaleY:.05, duration:.11/sp, ease:'power2.in'}); });

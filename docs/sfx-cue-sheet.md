@@ -213,3 +213,14 @@ The tile fields of Maps 0-20 (`tf20Vfx` in `arena_app.js`); Mud Flats reuses CD1
 | `stalactiteDrop` | a stalactite falls (`fieldTick stalactites`) | a high crack, a 1.4 kHz to 420 Hz whistle down, a low-passed stony thud on a 95 Hz knock | 0.35 s |
 | `timberFall` | a redwood falls along a column (`fieldTick timberfall`) | a 150 to 95 Hz sawtooth creak, then a low-passed trunk boom on a 55 Hz sine and a crackly scatter of twigs | 1.1 s |
 | `nightChill` | Desert Chill freezes a unit by night (`fieldTick desertChill`, once a round) | a soft falling band-passed hiss (the night wind) and a thin two-note frost chime | 0.45 s |
+
+## ZONEFX cues (2027-01-01, package ZONEFX)
+The slot zones, one a family (`zoneCue` in `arena_app.js`: the same cue at most every 140 ms); recipes in `bramblewood-fx-v.js` section 19.
+
+| Cue | Trigger | Sound | Length |
+|---|---|---|---|
+| `zoneGood` | a good zone is laid or works (Healing, Cleansing, Armoured, Sharpening, Power, Mist) | a fifth on a soft triangle, a breath of air | 0.25 s |
+| `zoneBad` | a bad zone is laid or works | a 300 to 130 Hz fall, a dull crackle | 0.18 s |
+| `zoneMove` | Teleport's swap; Sun, Shade and Puddle | a band-passed whoosh upward with a rising sine | 0.25 s |
+| `zoneCurse` | a cursed unit falls (`curseBurst`) | a 220 to 70 Hz sawtooth fall, a thin minor note, a low burst | 0.4 s |
+| `zoneBounty` | a Bounty zone pays | three coins, each a step higher | 0.28 s |

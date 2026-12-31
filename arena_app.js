@@ -52707,7 +52707,7 @@ async function resolveRoundCore(opts){
       const dyingEl = boardCardEl(ev.uid);
       if(dyingEl){
         const r = dyingEl.getBoundingClientRect();
-        lastDeathOrigin = {x:r.left+r.width/2, y:r.top+r.height/2};
+        lastDeathOrigin = {x:r.left+r.width/2, y:r.top+r.height/2}; (m._fellAt || (m._fellAt = {}))[ev.uid] = r; // ZONEFX: its curse bursts, its bounty pays, a beat after it is gone
         fightSafe(()=> loot1Spawn(m, ev.uid, dyingEl), 'loot1Spawn'); // 2026-12-24 (package LOOT1): its drop pops out where it fell
       }
       removeUidFromReplayRow(ev.side, ev.uid);
@@ -55970,7 +55970,7 @@ function vfxKindOf(ev){
 // last event that still involves that unit, so it topples as soon as the action's last blow lands. It never moves past another blow
 // (so a Sweep, Cleave or Volley still plays as one quick run) nor past anything that names the unit, so a dead unit never shows
 // acting or being hit.
-const SETTLE_BLOW_TYPES = new Set(['hit', 'hitHQ', 'evaded', 'arrow', 'bolt', 'sweepWhiff', 'blindMiss', 'tipsySwing', 'pounce', 'ambush', 'boomerangReturn']);
+const SETTLE_BLOW_TYPES = new Set(['curseBurst' /* ZONEFX (2027-01-01): who dies of it dies after it */, 'hit', 'hitHQ', 'evaded', 'arrow', 'bolt', 'sweepWhiff', 'blindMiss', 'tipsySwing', 'pounce', 'ambush', 'boomerangReturn']);
 function evNamesUid(e, u){
   if(!e) return false;
   if(String(e.uid) === u || String(e.targetUid) === u || String(e.attUid) === u || String(e.nearUid) === u || String(e.fromUid) === u || String(e.thrownBy) === u) return true;
@@ -60613,9 +60613,10 @@ function eqLogText(ev, nm){
 }
 // ZONES2 (2027-01-01): every moment of a zone goes through here, so its look and sound have one place to live: ZONE_FX['<moment>'] for all kinds,
 // ZONE_FX['<kind>.<moment>'] for one (it wins). Moments: lay, act, end (ev.why: spent, disarm, replaced, wind, none = its time was up), swap (Teleport), burst
-// (a cursed death, on each unit it strikes), pay (Bounty). fn(el, ev): el = the unit, else the slot.
+// (a cursed death, on each unit it strikes), pay (Bounty: its first argument is the place the unit fell). fn(el, ev): el = the unit, else the slot.
 // ZONEFX (2027-01-01): the kind's own picture as a short pixel film (0.35 s, FX.V.zoneFilm), its number and its family's sound in one call. Effects None and reduced motion: the number and the sound.
-function zoneFilm(el, kind, m){ const z = ZONE_LOOK[kind]; return z ? vrLook('zoneFilm', el, {kind, m, c:z.c, good:z.good}) : 0; }
+function zoneFilm(el, kind, m, at){ const z = ZONE_LOOK[kind]; return z ? vrLook('zoneFilm', el || (at && document.body), {kind, m, c:z.c, good:z.good, at}) : 0; }
+function zoneFellAt(uid){ const el = boardCardEl(uid), r = el && el.getBoundingClientRect(); return r && r.width ? r : ((matchState && matchState._fellAt) || {})[uid] || null; } // where a unit stands, or stood as it fell
 const zoneSndAt = {}; // three zones that act in the same breath make one sound
 function zoneSnd(kind){ const g = (ZONE_LOOK[kind] || {}).good, k = kind === 'curse' || kind === 'bounty' ? 'zoneBad' : g === 1 ? 'zoneGood' : g === 0 ? 'zoneMove' : 'zoneBad'; zoneCue(k); }
 function zoneCue(k){ const now = performance.now(); if(now - (zoneSndAt[k] || -1e9) < 140) return; zoneSndAt[k] = now; try{ if(SoundKit[k]) SoundKit[k](); }catch(e){} }
@@ -60625,17 +60626,17 @@ const ZONE_FX = {
   end: (el, ev)=>{ zoneFilm(el, ev.kind, 'end'); if(ev.why === 'disarm') floatText(el, SKILL_ICON.defuse, 'buff'); },
   swap: el=> floatText(el, ZONE_LOOK.teleport.icon, 'buff'),
   burst: (el, ev)=>{ const cu = currentCardByUid(ev.uid); if(vrLook('contact', el, {dmg:ev.dmg, type:'curse', stop:50, kill: !!(cu && !(cu.hp - ev.dmg > 0))}) && vfx7Draws()) cd1Flash(el, 0, 'magic', ev.dmg); dnFloat(el, ev.dmg, {type:'curse', mods:ev.mods}); },
-  pay: (el, ev)=>{ const to = hqTileEl(ev.side), r = el && el.getBoundingClientRect(), t = to && to.getBoundingClientRect(); zoneCue('zoneBounty'); return !!(r && t && window.FX && FX.V && FX.V.zoneCoins && !document.hidden && fxAtLeast('low') && !reducedMotion() && FX.V.zoneCoins(r, t, {n:ev.amount, level:fxLevel(), speed:vfx7Speed()})); }};
-function zoneFxPay(ev){ const u = ev.uid != null ? ev.uid : ev.fromUid; try{ return ZONE_FX.pay(boardCardEl(u) || (ev.slot != null && w2CellEl(ev.pid, ev.slot)), ev); }catch(e){ return false; } }
+  pay: (r, ev)=>{ const to = hqTileEl(ev.side), t = to && to.getBoundingClientRect(); zoneCue('zoneBounty'); return !!(r && t && window.FX && FX.V && FX.V.zoneCoins && !document.hidden && fxAtLeast('low') && !reducedMotion() && FX.V.zoneCoins(r, t, {n:ev.amount, level:fxLevel(), speed:vfx7Speed()})); }};
+function zoneFxPay(ev){ const u = ev.uid != null ? ev.uid : ev.fromUid; try{ return ZONE_FX.pay(zoneFellAt(u), ev); }catch(e){ return false; } }
 // Teleport (ZONEFX): both units sink into their doors, the row is drawn again in its new order, both come up at the other end in the same frame. 0.11 s down, 0.24 s up
 function zoneTeleport(ev){
   const m = matchState, rr = m && m.replayRows && m.replayRows[ev.pid], els = ev.moves.map(x=> boardCardEl(x.uid)), move = vfx7Draws() && hasGsap() && !reducedMotion(), sp = vfx7Speed(); zoneCue('zoneMove');
   const swap = ()=>{ if(matchState !== m) return; const to = u=> (ev.moves.find(x=> String(x.uid) === String(u)) || {}).to, slotOf = u=>{ const t = to(u); if(t != null) return t; const c = m.replayCards && m.replayCards[u]; return c && c.slot != null ? c.slot : 0; };
     ev.moves.forEach(x=>{ if(m.replayCards && m.replayCards[x.uid]) m.replayCards[x.uid].slot = x.to; });
     if(rr){ const all = ['left','center','right'].flatMap(l=> rr[l]), by = (a, b)=> Math.abs(slotOf(a)) - Math.abs(slotOf(b)); rr.center = all.filter(u=> slotOf(u) === 0); rr.left = all.filter(u=> slotOf(u) < 0).sort(by); rr.right = all.filter(u=> slotOf(u) > 0).sort(by); }
+    if(m._flipCells) ev.moves.forEach(x=> m._flipCells.set(String(x.uid), ev.pid + ':' + x.to)); // the board's glide takes them for standing there already: they went under the ground, not across the field
     try{ renderBoard({collapseLandingUids:[]}); }catch(e){}
-    ev.moves.forEach(x=>{ const e = boardCardEl(x.uid), t = e && e.querySelector('.card-tile'); if(!e) return; zoneFx('swap', 'teleport', e, ev); if(!move || !t) return;
-      gsap.killTweensOf(e, 'x,y'); gsap.set(e, {x:0, y:0}); gsap.killTweensOf(t); zoneFilm(e, 'teleport', 'lay'); // no glide across the board: it was under the ground
+    ev.moves.forEach(x=>{ const e = boardCardEl(x.uid), t = e && e.querySelector('.card-tile'); if(!e) return; if(!move || !t){ zoneFx('swap', 'teleport', e, ev); return; } zoneFilm(e, 'teleport', 'lay');
       gsap.fromTo(t, {scaleX:.7, scaleY:.05, transformOrigin:'50% 100%'}, {scaleX:1, scaleY:1, duration:.24/sp, ease:'back.out(1.6)', clearProps:'transform,transformOrigin'}); }); };
   if(!move || !els.some(Boolean)) return swap();
   els.forEach(e=>{ const t = e && e.querySelector('.card-tile'); if(!t) return; zoneFilm(e, 'teleport', 'end'); gsap.killTweensOf(t); gsap.fromTo(t, {scaleX:1, scaleY:1, transformOrigin:'50% 100%'}, {scaleX:.7, scaleY:.05, duration:.11/sp, ease:'power2.in'}); });
@@ -60653,7 +60654,7 @@ function eqVfx(ev){
   else if(ev.type === 'floorTick' && ev.dmg > 0){ const el = boardCardEl(ev.uid); if(el) dnFloat(el, ev.dmg, {type: ev.dmgType, mods: ev.mods}); } /* DN2 */
   else if(ev.type === 'floorTick' && ZONE_LOOK[ev.kind] && !ev.dmg && !ev.poison) zoneFx('act', ev.kind, boardCardEl(ev.uid), ev);
   else if(ev.type === 'teleport') zoneTeleport(ev);
-  else if(ev.type === 'curseBurst'){ zoneFilm(boardCardEl(ev.uid), 'curse', 'burst'); zoneCue('zoneCurse'); ev.hits.forEach(x=> zoneFx('burst', 'curse', boardCardEl(x.uid), x)); }
+  else if(ev.type === 'curseBurst'){ zoneFilm(null, 'curse', 'burst', zoneFellAt(ev.uid)); zoneCue('zoneCurse'); ev.hits.forEach(x=> zoneFx('burst', 'curse', boardCardEl(x.uid), x)); }
   else if(ev.type === 'floorTick' && ev.poison > 0){ const el = boardCardEl(ev.uid); if(el) floatText(el, `${EQ_FLOOR_ICON[ev.kind] || ''} ☠${ev.poison}`, 'poison'); }
   else if(ev.type === 'floorSlide'){ const el = boardCardEl(ev.uid); if(el) floatText(el, '⛸️', 'buff'); }
   // TILES1-CORE (2026-12-13): a tile's status or Wait on its unit, a tile laid (its icon pops on the slot), a tile blown away (a gust puff)

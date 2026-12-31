@@ -8387,7 +8387,7 @@ async function resolveRoundCore(opts){
       const dyingEl = boardCardEl(ev.uid);
       if(dyingEl){
         const r = dyingEl.getBoundingClientRect();
-        lastDeathOrigin = {x:r.left+r.width/2, y:r.top+r.height/2};
+        lastDeathOrigin = {x:r.left+r.width/2, y:r.top+r.height/2}; (m._fellAt || (m._fellAt = {}))[ev.uid] = r;
         fightSafe(()=> loot1Spawn(m, ev.uid, dyingEl), 'loot1Spawn');
       }
       removeUidFromReplayRow(ev.side, ev.uid);

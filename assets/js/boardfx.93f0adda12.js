@@ -2746,7 +2746,7 @@ M.zoneGround = function(kind, c, good){
   let u = ''; try{ u = cv.toDataURL('image/png'); }catch(e){ return 0; } css('zg-' + kind, `.zn-g-${kind}{background-image:url(${u});}`); ZN_DONE.add(kind); return 1; };
 M.ZONE_KINDS = Object.keys(ZN_ART);
 function znPaint(kind, c, good, m){
-  const bad = good !== 1 && good !== 0, pal = znPal(c), big = m === 'burst', R = big ? 24 : 14, N = 2*R + 1, art = ZN_ART[kind][0].split('|'), out = [];
+  const bad = good !== 1 && good !== 0, pal = znPal(c), big = m === 'burst', R = big ? 16 : 14, N = 2*R + 1, art = ZN_ART[kind][0].split('|'), out = [];
   for(let f = 0; f < 6; f++){ const a = new Array(N*N).fill(0), p = (x, y, col)=>{ x = Math.round(x) + R; y = Math.round(y) + R; if(x >= 0 && y >= 0 && x < N && y < N) a[y*N + x] = col; };
     const pic = (dy, thin, apart, flat)=>{ for(let y = 0; y < 11; y++) for(let x = 0; x < 11; x++){ const v = art[y][x]; if(!v || v === '.' || (thin && (x + y) % 2)) continue; p(x - 5 + (x < 5 ? -1 : 1)*(apart || 0), (flat ? Math.round((y - 5)/2) + 3 : y - 5) + dy + (y < 5 ? -1 : 1)*(apart ? apart*.6 : 0), pal[v]); } };
     const ring = (r, col, gap)=>{ const n = Math.ceil(r*9); for(let i = 0; i < n; i++){ const t = i/n*Math.PI*2, k = bad ? r*(Math.floor(i/n*24) % 2 ? .8 : 1) : r; if(gap && Math.floor(i/n*16) % 2) continue; p(Math.cos(t)*k, Math.sin(t)*k, col); } };
@@ -2755,10 +2755,10 @@ function znPaint(kind, c, good, m){
     if(m === 'lay'){ if(f === 0) ring(3, pal.w); else if(f === 1){ pic(0, 0, 0, 1); ring(7, pal[1]); } else if(f === 2){ pic(0); ring(11, pal[1]); } else if(f === 3){ pic(0); ring(13, pal[2], 1); } else if(f === 4){ pic(0, 1); bits(2, go || -1); } else bits(4, go || -1); }
     else if(m === 'act'){ const Y = (good === 1 ? [6, 3, 0, -1, -2] : bad ? [-6, -3, 0, 1, 1] : [2, 0, 0, 0, 0])[f]; if(f < 4) pic(Y, 0, 0, f === 0); else if(f === 4) pic(Y, 1); if(f > 1) bits(f - 1, go || -1); if(f === 2) ring(9, pal[1], 1); }
     else if(m === 'end'){ if(f === 0) pic(0); else if(f < 4) pic(f*f*.5, f === 3, f); if(f > 2) bits(f - 1, 1); }
-    else { if(f < 5) pic(0, f === 4); [[6], [10, 5], [15, 11], [19, 16], [22, 20], [24]][f].forEach((r, i)=> ring(r, i ? pal[2] : f < 2 ? pal.w : pal[1], f > 2)); }
+    else { if(f < 5) pic(0, f === 4); [[6], [10, 6], [13, 9], [14, 12], [14], []][f].forEach((r, i)=> ring(r, i ? pal[2] : f < 2 ? pal.w : pal[1], f > 3)); if(f > 2) bits(f, -1); }
     const o = a.slice(); for(let y = 0; y < N; y++) for(let x = 0; x < N; x++) if(!a[y*N + x] && ((x && a[y*N + x - 1]) || (x < N - 1 && a[y*N + x + 1]) || (y && a[(y - 1)*N + x]) || (y < N - 1 && a[(y + 1)*N + x]))) o[y*N + x] = VR_RIM; out.push(o); }
   return {W: N, H: N, ax: R + .5, ay: R + .5, f: out}; }
-M.zoneFilm = function(el, o){ if(!el || !ZN_ART[o.kind]) return 0; const r = tileOf(el).getBoundingClientRect(), low = o.level === 'low', sp = speedOf(o), ms = o.m === 'burst' ? [40, 60, 70, 80, 80, 70] : [40, 60, 90, 80, 60, 50]; if(!r.width) return 0;
+M.zoneFilm = function(el, o){ if(!(el || o.at) || !ZN_ART[o.kind]) return 0; const r = o.at || tileOf(el).getBoundingClientRect(), low = o.level === 'low', sp = speedOf(o), ms = o.m === 'burst' ? [40, 60, 70, 80, 80, 70] : [40, 60, 90, 80, 60, 50]; if(!r.width) return 0;
   vrRun(document.body, vrFilm(['zone', o.kind, o.m].join(), ()=> znPaint(o.kind, o.c, o.good, o.m)), Math.max(2, Math.round(r.width/25)), (r.left + r.width/2).toFixed(1) + 'px', (r.top + r.height*(o.m === 'act' ? .32 : .42)).toFixed(1) + 'px', (low ? ms.slice(0, 4) : ms).map(t=> t/sp)); return 1; };
 M.zoneCoins = function(from, to, o){ if(!from || !to || !from.width || !to.width) return 0; const n = o.level === 'low' ? 1 : Math.min(6, 2 + (o.n || 1)), sp = speedOf(o), f = vrFilm('zcoin', ()=>{ const pal = znPal('#c98a10'), a = new Array(81).fill(0); '...111...|..12221..|.1222w21.|.12w1w21.|.1221w21.|.12w1w21.|.1222w21.|..12221..|...111...'.split('|').forEach((r, y)=> [...r].forEach((v, x)=>{ if(v !== '.') a[y*9 + x] = v === '1' ? '#7a4a08' : v === 'w' ? '#fff2b8' : '#ffc93c'; })); return {W: 9, H: 9, ax: 4.5, ay: 4.5, f: [a]}; });
   const px = Math.max(2, Math.round(from.width/38)), x0 = from.left + from.width/2, y0 = from.top + from.height*.45, dx = to.left + to.width/2 - x0, dy = to.top + to.height/2 - y0;

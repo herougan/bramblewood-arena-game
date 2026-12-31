@@ -7623,7 +7623,7 @@ const ZONE_FX = {
   end: (el, ev)=>{ zoneFilm(el, ev.kind, 'end'); if(ev.why === 'disarm') floatText(el, SKILL_ICON.defuse, 'buff'); },
   swap: el=> floatText(el, ZONE_LOOK.teleport.icon, 'buff'),
   burst: (el, ev)=>{ const cu = currentCardByUid(ev.uid); if(vrLook('contact', el, {dmg:ev.dmg, type:'curse', stop:50, kill: !!(cu && !(cu.hp - ev.dmg > 0))}) && vfx7Draws()) cd1Flash(el, 0, 'magic', ev.dmg); dnFloat(el, ev.dmg, {type:'curse', mods:ev.mods}); },
-  pay: (el, ev)=>{ const to = hqTileEl(ev.side), r = el && el.getBoundingClientRect(), t = to && to.getBoundingClientRect(); zoneCue('zoneBounty'); return !!(r && t && window.FX && FX.V && FX.V.zoneCoins && !document.hidden && fxAtLeast('low') && !reducedMotion() && FX.V.zoneCoins(r, t, {n:ev.amount, level:fxLevel(), speed:vfx7Speed()})); }};;
+  pay: (r, ev)=>{ const to = hqTileEl(ev.side), t = to && to.getBoundingClientRect(); zoneCue('zoneBounty'); return !!(r && t && window.FX && FX.V && FX.V.zoneCoins && !document.hidden && fxAtLeast('low') && !reducedMotion() && FX.V.zoneCoins(r, t, {n:ev.amount, level:fxLevel(), speed:vfx7Speed()})); }};;
 const ZONE_ST_FIELD = {wet:'water', confused:'confused', webbed:'webbed', stun:'stunned', stench:'stench'};;
 let eqHoldQueued = false;;
 ['dragstart','dragend','drop','click','pointerdown','pointerup','pointercancel','touchend','keyup'].forEach(t=> document.addEventListener(t, eqSyncHolding, true));;
@@ -7655,6 +7655,7 @@ document.addEventListener('click', e=>{ const t = e.target && e.target.closest &
   .board-card .eq-floor.zn-fight{border:2px solid #ffe9a8;}
   .board-card > .zn-ground{position:absolute; z-index:-1; left:-2px; right:-2px; top:-5%; bottom:-22%; background-size:100% 100%; background-repeat:no-repeat; image-rendering:pixelated !important; pointer-events:none; visibility:visible;} /* ZONEFX (2027-01-01): never wider than the gap between two cards; !important: .has-floor-art * says auto */
   .board-card:not([data-uid]) > .zn-ground + .eq-floor.zn{left:50%; right:auto; translate:-50% 0; bottom:1%; height:auto; padding:1px 4px; background:var(--zn); align-items:center;} .board-card:not([data-uid]) > .zn-ground + .eq-floor.zn-rounds{border-color:rgba(255,255,255,.35);}
+  @media (min-width: 561px) and (max-height: 800px){ .board-card > .zn-ground{bottom:-17%;} } /* a low window: your Health bar runs close under the row */
   @media (max-width: 560px){ .board-card[data-uid] > .zn-ground + .eq-floor.zn .zn-sign{display:none;} } /* a phone: the ground's edge says good or bad, and the sign keeps off the unit's own badge */
   .board-card .zn-sign{font-style:normal; font-weight:900; font-size:14px; line-height:1; color:#fff; text-shadow:0 0 2px #000, 0 1px 2px #000;}
   .board-card .zn-ico{font-size:15px; line-height:1; padding:1px 3px; border-radius:6px; background:rgba(20,14,8,.82);} /* the sign reads on any colour */
