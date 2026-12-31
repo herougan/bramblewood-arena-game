@@ -396,9 +396,9 @@
   "2026-12-31 BALROAD18 add war-panther to m5: a slow body with no skill: 17-1 and 17-2 stayed 18 points too hard with every legal deck, and only slow 2-Lumber cards make them easier",
   "2026-12-31 BALROAD18 add stoneheart-golem to m5: a slow body with no skill: 17-1 and 17-2 stayed 18 points too hard with every legal deck, and only slow 2-Lumber cards make them easier",
   "2026-12-31 BALROAD18 add nautiloid to mkf: a third Rare for its four skirmishes (Armor and Pierce, both on the road by Map 13)",
-  "2026-12-31 BALROAD18 add dune-packrat to mcq: a Rare carried from Map 20 whose skills the road has already introduced; the first fight may debut one skill only, and every other Rare of the list brings a second",
   "2026-12-31 BALROAD18 add dune-packrat to mbc: a Rare carried from Map 20 whose skills the road has already introduced; the first fight may debut one skill only, and every other Rare of the list brings a second",
-  "2026-12-31 BALROAD18 add dune-packrat to mtr: a Rare carried from Map 20 whose skills the road has already introduced; the first fight may debut one skill only, and every other Rare of the list brings a second"
+  "2026-12-31 BALROAD18 add dune-packrat to mtr: a Rare carried from Map 20 whose skills the road has already introduced; the first fight may debut one skill only, and every other Rare of the list brings a second",
+  "2026-12-31 BALROAD18 add horned-lizard to mcq: carried from Map 20, its skills already introduced; 64-1 may debut one skill only and its other cards fill 14 of 15 slots inside the copy limits"
  ],
  "maps": {
   "m1": {
@@ -1838,7 +1838,7 @@
     "ore-smelter-mole",
     "badger-sapper",
     "pika-hoarder",
-    "dune-packrat"
+    "horned-lizard"
    ],
    "submaps": {},
    "special": []
