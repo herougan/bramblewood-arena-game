@@ -963,7 +963,7 @@
    "todayRule": "PACKFAC1 (2026-12-16): pool 97 = every card of Packs 1-5 plus the 8 Hamper cards (pool 98); 5 cards, 135 Maple Leaves, Pack 6 odds; sold and shown first once Map 41 is cleared",
    "zone": null,
    "current": {
-    "count": 413,
+    "count": 412,
     "cards": [
      "acacia-giraffe",
      "acorn-pelter-squirrel",
@@ -1226,7 +1226,6 @@
      "nutria-reedcutter",
      "oarfish",
      "obsidian-scorpion",
-     "okapi",
      "old-growth-tortoise",
      "old-sturgeon",
      "opah",
@@ -1384,7 +1383,7 @@
     "add": [],
     "remove": []
    },
-   "proposedCount": 413
+   "proposedCount": 412
   },
   "pack4": {
    "kind": "unsold",
@@ -1492,7 +1491,7 @@
     ]
    },
    "inProposedZone": {
-    "count": 228,
+    "count": 227,
     "cards": [
      "acorn-pelter-squirrel",
      "alley-cat",
@@ -1633,7 +1632,6 @@
      "nightshade-moth",
      "obsidian-scorpion",
      "oilbird",
-     "okapi",
      "old-sturgeon",
      "orca-vanguard",
      "owl-sentinel",
@@ -1729,7 +1727,7 @@
     "remove": [],
     "note": "Maps 21-27: not tuned now (owner 11-06, BAL17-2: Maps 0-20 only)."
    },
-   "proposedCount": 228
+   "proposedCount": 227
   },
   "otters": {
    "kind": "faction",
@@ -2316,19 +2314,19 @@
     "proposed": 10
    },
    "world1": {
-    "now": 413,
+    "now": 412,
     "add": 0,
     "remove": 0,
     "movedIn": 0,
-    "proposed": 413
+    "proposed": 412
    },
    "pack4": {
     "now": 94,
-    "inProposedZone": 228,
+    "inProposedZone": 227,
     "add": 0,
     "remove": 0,
     "movedIn": 0,
-    "proposed": 228
+    "proposed": 227
    },
    "otters": {
     "now": 35,
@@ -2432,12 +2430,8 @@
    "afterProposal": 193
   },
   "skirmishUniqueInPack": {
-   "today": [
-    "okapi"
-   ],
-   "proposed": [
-    "okapi"
-   ]
+   "today": [],
+   "proposed": []
   },
   "offTheme": [
    {
@@ -12606,17 +12600,8 @@
    "source": "skirmish-unique",
    "where": [
     "skirmish:msn 30-2",
-    "pack:world1",
     "list:msn@53"
-   ],
-   "proposed": {
-    "source": "skirmish-unique",
-    "where": [
-     "skirmish:msn 30-2",
-     "pack:pack4",
-     "list:msn@53"
-    ]
-   }
+   ]
   },
   "blobfish": {
    "source": "pack-unique",
