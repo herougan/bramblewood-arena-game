@@ -35,4 +35,12 @@ esac
 : > "$LOCK"; echo "locked [$CLASS] '$*' pid $$ since $(date +%H:%M:%S) in $ROOT" >> "$LOCK"
 echo "locked.sh: holding the lock [$CLASS]" >&2 # tests/run.js starts a test's time limit at this line
 export PIPELINE_LOCK_HELD=1 PIPELINE_LOCK_CLASS="$CLASS"
-"$@"
+if [[ "$CLASS" != sim || -n "${PIPELINE_LOCK:-}" ]]; then "$@"; exit $?; fi
+# 2026-12-31: a simulation stands still while something is timed (class ui holds the browser line): with the other core busy a fight's script time read twice what it is
+LINE="$COMMON/bramble-pipeline.lock"; set -m; "$@" & KID=$!; set +m; trap 'kill -CONT -$KID 2>/dev/null; kill -TERM -$KID 2>/dev/null' TERM INT HUP; STILL=
+while kill -0 $KID 2>/dev/null; do
+  if head -c 13 "$LINE" 2>/dev/null | grep -q '^locked \[ui\]' && ! flock -n "$LINE" true; then [[ -n "$STILL" ]] || { kill -STOP -$KID; STILL=1; }
+  elif [[ -n "$STILL" ]]; then kill -CONT -$KID; STILL=; fi
+  sleep 2 & wait $!
+done 2>/dev/null
+wait $KID; exit $?
