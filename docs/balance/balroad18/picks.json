@@ -1684,9 +1684,9 @@
    "pika-hoarder": 4,
    "badger-sapper": 2
   },
-  "why": "ore-smelter-mole -1, gravel-mole -2, marmot-stonecutter +1, badger-sapper +2",
+  "why": "ore-smelter-mole -1, gravel-mole -2, marmot-stonecutter +1, badger-sapper +2; field bonus Fortified",
   "a0": 86.15,
-  "a": 91.3,
+  "a": 75.8,
   "target": 76.6,
   "lo": 68.6,
   "hi": 84.6,
@@ -1695,7 +1695,11 @@
    "prospector-mole": 4,
    "pika-hoarder": 4,
    "gravel-mole": 5
-  }
+  },
+  "kinds": [
+   "caveArmor",
+   "homeArmor"
+  ]
  },
  "mcq:64-3": {
   "code": "26-3",
@@ -1781,15 +1785,15 @@
   "key": "68-2",
   "deck": {
    "grindstone-boar": 3,
-   "skull-vulture": 4,
    "carrion-crow": 3,
-   "bison-bulldozer": 3,
+   "feral-tuskboar": 3,
+   "skull-vulture": 4,
    "barrow-leech-bat": 2,
-   "corpse-flower-beetle": 1
+   "sabretooth-fossil": 1
   },
-  "why": "grindstone-boar -1, raven-scout -3, bison-bulldozer +3, corpse-flower-beetle +1",
+  "why": "grindstone-boar -1, raven-scout -3, feral-tuskboar +3, sabretooth-fossil +1",
   "a0": 64.4,
-  "a": 73,
+  "a": 71.5,
   "target": 70.2,
   "lo": 62.2,
   "hi": 78.2,
@@ -1807,15 +1811,14 @@
   "key": "68-3",
   "deck": {
    "timber-wolf-pack": 4,
-   "basalt-boar": 3,
    "feral-tuskboar": 3,
+   "bison-bulldozer": 2,
    "sabretooth-fossil": 4,
-   "bison-bulldozer": 1,
-   "corpse-flower-beetle": 1
+   "basalt-boar": 3
   },
-  "why": "sabretooth-fossil +2, basalt-boar -1, dire-wolf-fossil -5, feral-tuskboar +3, bison-bulldozer +1",
+  "why": "sabretooth-fossil +2, corpse-flower-beetle -1, basalt-boar -1, dire-wolf-fossil -5, feral-tuskboar +3, bison-bulldozer +2",
   "a0": 67.3,
-  "a": 66.3,
+  "a": 66.5,
   "target": 64,
   "lo": 56,
   "hi": 72,
@@ -1833,14 +1836,15 @@
   "key": "68-4",
   "deck": {
    "raven-scout": 3,
-   "skull-vulture": 4,
+   "carrion-crow": 3,
    "basalt-boar": 3,
-   "feral-tuskboar": 3,
-   "dire-wolf-fossil": 4
+   "skull-vulture": 4,
+   "barrow-leech-bat": 3,
+   "dire-wolf-fossil": 1
   },
-  "why": "carrion-crow -5, barrow-leech-bat -1, basalt-boar +2, dire-wolf-fossil +1, feral-tuskboar +3",
+  "why": "carrion-crow -2, barrow-leech-bat +2, basalt-boar +2, dire-wolf-fossil -2",
   "a0": 58.9,
-  "a": 66.3,
+  "a": 54.8,
   "target": 57.7,
   "lo": 49.7,
   "hi": 65.7,
@@ -1915,15 +1919,15 @@
   "deck": {
    "sandstorm-roc": 4,
    "basalt-boar": 3,
-   "grindstone-boar": 3,
+   "grindstone-boar": 4,
    "flagellant-vulture": 4,
-   "skull-vulture": 1,
    "carrion-crow": 3,
-   "barrow-leech-bat": 2
+   "skull-vulture": 1,
+   "corpse-flower-beetle": 1
   },
-  "why": "grindstone-boar -1, sabretooth-fossil -1, barrow-leech-bat +2",
+  "why": "sabretooth-fossil -1, corpse-flower-beetle +1",
   "a0": 36.25,
-  "a": 46,
+  "a": 33.5,
   "target": 28.2,
   "lo": 20.2,
   "hi": 36.2,
@@ -1975,9 +1979,9 @@
    "skull-vulture": 1,
    "adder-ambusher": 1
   },
-  "why": "night-watchman -1, trilobite-fossil -3, sabretooth-fossil -1, ammonite-fossil +4, adder-ambusher +1",
+  "why": "night-watchman -1, trilobite-fossil -3, sabretooth-fossil -1, ammonite-fossil +4, adder-ambusher +1; field bonus Fortified",
   "a0": 57.3,
-  "a": 67.8,
+  "a": 50,
   "target": 56.1,
   "lo": 48.1,
   "hi": 64.1,
@@ -1988,7 +1992,11 @@
    "tasmanian-devil": 3,
    "skull-vulture": 1,
    "sabretooth-fossil": 1
-  }
+  },
+  "kinds": [
+   "tunnelers",
+   "homeArmor"
+  ]
  },
  "mbc:69-5": {
   "code": "31-5",
@@ -2702,6 +2710,117 @@
    "bogfire-newt": 3,
    "cave-pseudoscorpion": 1,
    "snow-owl-sentinel": 1
+  }
+ },
+ "mx:20-B-1": {
+  "code": "40-A-1",
+  "map": "mx",
+  "key": "20-B-1",
+  "deck": {
+   "fire-salamander": 4,
+   "ash-moth": 5,
+   "basalt-boar": 3,
+   "obsidian-scorpion": 2,
+   "cinder-hornet": 2,
+   "komodo-warlord": 1
+  },
+  "why": "barrow-leech-bat -1, basalt-boar -1, obsidian-scorpion +2",
+  "a0": 87.9,
+  "a": 84,
+  "target": 85,
+  "lo": 73,
+  "hi": 97,
+  "deck0": {
+   "ash-moth": 5,
+   "barrow-leech-bat": 1,
+   "basalt-boar": 4,
+   "cinder-hornet": 2,
+   "fire-salamander": 4,
+   "komodo-warlord": 1
+  }
+ },
+ "mx:20-B-2": {
+  "code": "40-A-2",
+  "map": "mx",
+  "key": "20-B-2",
+  "deck": {
+   "komodo-warlord": 1,
+   "ash-moth": 4,
+   "cave-pseudoscorpion": 2,
+   "vampire-bat": 3,
+   "ember-revenant": 2,
+   "granite-ox-golem": 4
+  },
+  "why": "komodo-warlord -2, barrow-leech-bat -2, cave-pseudoscorpion +1, vampire-bat +1, ember-revenant +2",
+  "a0": 88.8,
+  "a": 74.5,
+  "target": 72.5,
+  "lo": 60.5,
+  "hi": 84.5,
+  "deck0": {
+   "komodo-warlord": 3,
+   "ash-moth": 4,
+   "barrow-leech-bat": 2,
+   "granite-ox-golem": 4,
+   "cave-pseudoscorpion": 1,
+   "vampire-bat": 2
+  }
+ },
+ "mx:20-B-3": {
+  "code": "40-A-3",
+  "map": "mx",
+  "key": "20-B-3",
+  "deck": {
+   "obsidian-scorpion": 3,
+   "cave-pseudoscorpion": 2,
+   "vampire-bat": 3,
+   "basalt-boar": 3,
+   "cinder-hornet": 2,
+   "cataphract-destrier": 1
+  },
+  "why": "vampire-roost -4, komodo-warlord -3, magma-titan -2, cave-pseudoscorpion +2, vampire-bat +3, basalt-boar +3, cataphract-destrier +1",
+  "a0": 99.9,
+  "a": 57.5,
+  "target": 60,
+  "lo": 48,
+  "hi": 72,
+  "deck0": {
+   "obsidian-scorpion": 3,
+   "vampire-roost": 4,
+   "komodo-warlord": 3,
+   "cinder-hornet": 2,
+   "magma-titan": 2
+  }
+ },
+ "mx:20-B-4": {
+  "code": "40-A-4",
+  "map": "mx",
+  "key": "20-B-4",
+  "deck": {
+   "fire-drake-hatchling": 1,
+   "caldera-wyrm": 1,
+   "cave-pseudoscorpion": 1,
+   "obsidian-scorpion": 3,
+   "vampire-bat": 3,
+   "ember-revenant": 2,
+   "barrow-leech-bat": 2,
+   "cinder-hornet": 1
+  },
+  "why": "granite-ox-golem -4, vampire-bat +2, ember-revenant +1, cinder-hornet +1",
+  "a0": 76.75,
+  "a": 16.8,
+  "target": 20,
+  "lo": 8,
+  "hi": 32,
+  "deck0": {
+   "barrow-leech-bat": 2,
+   "caldera-wyrm": 1,
+   "fire-drake-hatchling": 1,
+   "granite-ox-golem": 4,
+   "obsidian-scorpion": 3,
+   "cave-pseudoscorpion": 1,
+   "vampire-bat": 1,
+   "ember-revenant": 1
   }
  }
 }
