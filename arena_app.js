@@ -27041,7 +27041,7 @@ function errandsBoardHTML(){
       <header class="er-band"><span class="er-kind">📜 Quest</span>${qid ? questNewTag(qid, seenQ) : ''}<span class="er-status">${status}</span></header>
       <div class="er-top"><span class="er-portrait" aria-hidden="true">${portrait(sp)}</span>
         <div class="er-titles"><h3 class="er-title">${escapeHtml(t.title || t.label || '')}</h3><div class="er-by">Asked by <b>${escapeHtml(sp.name || who || '')}</b></div></div></div>
-      <blockquote class="er-ask">“${escapeHtml(t.ask || '')}”</blockquote>
+      <blockquote class="er-ask">“<span>${escapeHtml(t.ask || '')}</span>”</blockquote>
       ${inner}
       <div class="er-reward"><span class="er-k">Reward</span><span class="er-rw-chips">${rwChips(t)}</span></div>
       <footer class="er-foot">${foot}</footer>
@@ -27087,7 +27087,7 @@ function questsModalHTML(){
           ${canSwap ? `<button type="button" class="qn-swap" data-swap-id="${x.id}" title="Swap this notice for another, free once a day">🔄 Swap</button>` : ''}</div>
       </div>`; }).join('');
     return `<section class="qn-board qn-daily">
-      <div class="qn-sign"><b>Daily</b><span>${nx != null ? `next notice in ${resetIn(nx)}` : `new notices in ${resetIn(msUntilLocalMidnight())}`}${q.swapUsed ? ' · swap used' : ' · 1 free swap'}</span></div>
+      <div class="qn-sign"><b>Daily</b><span>${escapeHtml(nx != null ? TX('ui.nb-next', {t: resetIn(nx)}) : TX('ui.nb-new', {t: resetIn(msUntilLocalMidnight())}))}</span><span>· ${q.swapUsed ? 'swap used' : '1 free swap'}</span></div>
       <div class="qn-notes">${notes}</div>
     </section>`;
   };
@@ -27171,10 +27171,24 @@ function questsModalShellHTML(dailyBoard, section, nextMon, now){
          ${journeysHTML()}
        </div>`;
   return `<div class="modal quests-modal qn-modal" role="dialog" aria-labelledby="qsTitle">
-    <div class="modal-head-row qn-head"><h2 id="qsTitle">📌 Notices</h2><button class="modal-close-btn" id="qsClose" aria-label="Close">✕</button></div>
+    <div class="modal-head-row qn-head"><h2 id="qsTitle">📌 ${villageOn() ? TX('ui.vl-notice') : 'Notices'}</h2><button class="modal-close-btn" id="qsClose" aria-label="Close">✕</button></div>
     ${tabs}
     ${body}
+    ${villageOn() ? noticeDoorsHTML() : ''}
   </div>`;
+}
+// 2027-01-01 (VILLAGE2, step 3): the Notice Board is the sheet: its notices with their Claim, and at its foot the ways it leads, always in view. In the order they open, so a sign never moves;
+// a lantern and "Claim" on one that has something of yours. The village only: the List has its own ways there. Refers to: Stardew Valley's boards · Hearthstone Mercenaries' Campfire; Fitts's law, recognition over recall.
+function noticeDoors(){
+  const out = [], add = (k, art, name, sub, lit, go)=> out.push({k, art, name, sub, lit, go}), on = f=>{ try{ f(); }catch(e){} };
+  on(()=>{ if(res4TrailOpen()) add('trek', '🚐', TX('ui.res4-trail-name'), res4TrailTier(res4TrailState().pts) + '/' + TRAIL_TIERS, res4TrailClaimable() > 0, ()=> switchTab('trail')); });
+  on(()=>{ const keys = dailyDungeonsOpen(); if(keys || dungeonsTabOpen()) add('dungeons', areaSpriteHTML('dungeon', '🗝️'), 'Dungeons', keys ? '🗝️ ' + dungeonTicketsLeft() : '', false, ()=> keys || tabOpen('raid') ? openDungeonsFromKey() : homeGo('play', 'dungeons')); });
+  on(()=>{ const d = tabOpen('raid') && featureUnlocked('raid') && liveRaidDefs()[0]; if(!d) return; const st = currentRaidStateFor(d); add('raid', areaSpriteHTML('raid', '🐲'), raidTabLabel(), st.total ? '❤️ ' + Math.max(0, Math.min(100, Math.round(100 * st.remaining / st.total))) + '%' : '', liveRaidDefs().some(x=> raidClaimsFor(x).length), ()=> homeGo('play', 'raid')); });
+  on(()=>{ const p = homePlaces().find(x=> x.k === 'murgle'); if(p) add('murgle', p.ico, p.label, '', false, p.go); });
+  return out;
+}
+function noticeDoorsHTML(){
+  const L = noticeDoors(); return L.length ? `<nav class="vl-doors${L.length > 2 ? ' is-many' : ''}" aria-label="${escapeAttr(TX('ui.uiux1c-places'))}">${L.map(x=> `<button type="button" class="vl-door" data-vl-door="${x.k}"${x.lit ? ` aria-label="${escapeAttr(vlT('lit', {place: _t(x.name)}))}"` : ''}><span class="vl-door-art" aria-hidden="true">${x.art}</span><span><b>${escapeHtml(_t(x.name))}</b>${x.lit ? '<small class="is-lit">Claim</small>' : x.sub ? `<small>${escapeHtml(x.sub)}</small>` : ''}</span>${x.lit ? VL_LAMP : ''}</button>`).join('')}</nav>` : '';
 }
 // The swapped notice falling off the board (2026-11-03, package ECON3): questNoteGhost copies the old paper where it hangs (fixed, above the
 // board), questNoteFall swings it off its pin and drops it, fading, while the new roll already sits in the slot underneath. Nothing with
@@ -27242,6 +27256,8 @@ function openQuestsModal(focus){
   document.addEventListener('keydown', questsKeyHandler);
   document.getElementById('qsClose').onclick = close;
   overlay.onclick = e=>{ if(e.target===overlay) close(); };
+  overlay.querySelectorAll('[data-vl-door]').forEach(b=> b.addEventListener('click', ()=>{ const d = noticeDoors().find(x=> x.k === b.dataset.vlDoor); close(); if(d) d.go(); })); // 2027-01-01 (VILLAGE2)
+  if(!opening && villageOn()) villageLamps(); // the lantern goes out with the last claim, while you look
   overlay.querySelectorAll('[data-claim-id]').forEach(b=> b.addEventListener('click', ()=>{ const r = b.getBoundingClientRect(), k = b.dataset.claimKind, id = b.dataset.claimId; const res = claimQuest(k, id); openQuestsModal();
     if(!dopa2NoticeSeal(k, id, r, res)) questRewardFlight(r, res); })); // 2026-12-24 (DOPA2): the seal stamps and cracks before the ribbon
   // 2026-10-31 (UI10, EE1): NEW! goes away when the notice is hovered or clicked (remembered per quest id); Enter / Space on a finished notice claims it
@@ -66417,7 +66433,7 @@ const VL = {
   gate: {name: ()=> TX('ui.ex-title'), go: ()=>{ const p = homePlaces().find(x=> x.k === 'exp'); if(p) p.go(); }},
   camp: {name: ()=> 'Camp', spot: 'deck', grown: ()=> featureUnlocked('nest'), go: ()=> homeGo('deck')},
   market: {name: ()=> 'Market', spot: 'shop', grown: ()=> featureUnlocked('shop3'), go: ()=> homeGo('shop')},
-  notice: {name: ()=> TX('ui.vl-notice'), spot: 'quests', grown: ()=> featureUnlocked('questboard'), go: ()=> villageSheet('notice')},
+  notice: {name: ()=> TX('ui.vl-notice'), spot: 'quests', grown: ()=> featureUnlocked('questboard'), go: ()=> openQuestsModal()},
   library: {name: ()=> TX('ui.vl-library'), spot: 'codex', grown: ()=> featureUnlocked('mapcodex'), go: ()=> homeGo('codex')},
   arena: {name: ()=> TX('ui.u4-arena'), spot: 'arena', grown: ()=> featureUnlocked('gauntlet'), go: ()=>{ exitConquestImmersive(); homeGo('play', 'arena'); if(currentTab === 'play') renderPlay(); }},
   tavern: {name: ()=> 'Tavern', spot: 'tavern', grown: ()=> !!loadDialogueFlags()['vl:recruit'] || villageAge() > 1 /* a save from before the flag */, go: ()=> openTavern()}};
@@ -66439,10 +66455,10 @@ function whenLate(f){ if(lateReady()) f(); else setTimeout(()=> whenLate(f), 500
 function villageLit(){
   const lit = {}; if(!lateReady()) return lit; const put = (k, f, go)=>{ try{ if(!lit[k] && f()) lit[k] = go; }catch(e){} };
   put('camp', ()=> tabOpen('nest') && nestState().eggs.some(e=> e.hatchAt && e.hatchAt <= Date.now()), ()=> switchTab('nest'));
-  put('notice', ()=> tabOpen('quests') && claimableQuestCount() > 0, ()=> openQuestsModal());
+  put('notice', ()=> tabOpen('quests') && claimableQuestCount() > 0, ()=> openQuestsModal(claimableQuestCount() > claimableErrandCount() ? 'notices' : 'errands')); // the tab that has it; the Trek's and the raid's own signs hang at the Board's foot
   put('notice', ()=> tabOpen('quests') && scaleTrailClaimable(), ()=> openQuestsModal('scales'));
-  put(tabOpen('quests') ? 'notice' : 'you', ()=> res4TrailOpen() && res4TrailClaimable() > 0, ()=> switchTab('trail'));
-  put('notice', ()=> tabOpen('raid') && featureUnlocked('raid') && liveRaidDefs().some(d=> raidClaimsFor(d).length), ()=> homeGo('play', 'raid'));
+  put(tabOpen('quests') ? 'notice' : 'you', ()=> res4TrailOpen() && res4TrailClaimable() > 0, ()=> tabOpen('quests') ? openQuestsModal() : switchTab('trail'));
+  put('notice', ()=> tabOpen('raid') && featureUnlocked('raid') && liveRaidDefs().some(d=> raidClaimsFor(d).length), ()=> openQuestsModal());
   put('you', ()=> homeReadyCount().a > 0, ()=> homeGo('achievements'));
   return lit;
 }

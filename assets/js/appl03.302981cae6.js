@@ -2433,7 +2433,7 @@ function errandsBoardHTML(){
       <header class="er-band"><span class="er-kind">📜 Quest</span>${qid ? questNewTag(qid, seenQ) : ''}<span class="er-status">${status}</span></header>
       <div class="er-top"><span class="er-portrait" aria-hidden="true">${portrait(sp)}</span>
         <div class="er-titles"><h3 class="er-title">${escapeHtml(t.title || t.label || '')}</h3><div class="er-by">Asked by <b>${escapeHtml(sp.name || who || '')}</b></div></div></div>
-      <blockquote class="er-ask">“${escapeHtml(t.ask || '')}”</blockquote>
+      <blockquote class="er-ask">“<span>${escapeHtml(t.ask || '')}</span>”</blockquote>
       ${inner}
       <div class="er-reward"><span class="er-k">Reward</span><span class="er-rw-chips">${rwChips(t)}</span></div>
       <footer class="er-foot">${foot}</footer>
@@ -2480,6 +2480,8 @@ function openQuestsModal(focus){
   document.addEventListener('keydown', questsKeyHandler);
   document.getElementById('qsClose').onclick = close;
   overlay.onclick = e=>{ if(e.target===overlay) close(); };
+  overlay.querySelectorAll('[data-vl-door]').forEach(b=> b.addEventListener('click', ()=>{ const d = noticeDoors().find(x=> x.k === b.dataset.vlDoor); close(); if(d) d.go(); }));
+  if(!opening && villageOn()) villageLamps();
   overlay.querySelectorAll('[data-claim-id]').forEach(b=> b.addEventListener('click', ()=>{ const r = b.getBoundingClientRect(), k = b.dataset.claimKind, id = b.dataset.claimId; const res = claimQuest(k, id); openQuestsModal();
     if(!dopa2NoticeSeal(k, id, r, res)) questRewardFlight(r, res); }));
   overlay.querySelectorAll('[data-qid]').forEach(n=>{ const seen = ()=>{ questMarkSeen(n.dataset.qid); const t = n.querySelector('.qn-new'); if(t) t.remove(); };

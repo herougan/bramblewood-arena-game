@@ -5971,7 +5971,9 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.dq-lost": "The connection was lost.",
   "ui.dq-signedout": "Sign in to find players.",
   "ui.dq-noserver": "No online play here.",
-  "ui.dq-party": "Party: {names}"
+  "ui.dq-party": "Party: {names}",
+  "ui.nb-next": "next notice in {t}",
+  "ui.nb-new": "new notices in {t}"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 // 2026-12-31 (package OPT15): the built page starts with the texts a start names; the others come with the late files ("words", tools/build/pieces.py words). Asked for one before that, it is read there and then.

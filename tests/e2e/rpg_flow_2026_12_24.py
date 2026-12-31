@@ -503,7 +503,7 @@ async def menu_place(f, key, label, expect_js, locked_ok=True):
     await f.clear()
     if key == 'dungeons':  # 2026-12-31 (VILLAGE2): on the Notice Board
         if not await f.ev("tabOpen('quests') && (dungeonsTabOpen() || dailyDungeonsOpen())"): f.ok(f'{label}: not open yet, not shown'); return 'locked'
-        await f.tap('#nav3Tabs [data-n3="notice"]', 'the Notice Board'); await pg.wait_for_timeout(600); await f.tap('.bw-sheet .n3-more-it:has-text("Dungeons")', label)
+        await f.tap('#nav3Tabs [data-n3="notice"]', 'the Notice Board'); await pg.wait_for_timeout(600); await f.tap('[data-vl-door="dungeons"]', label)
     elif key == 'profile': await f.tap('#nav3Avatar', 'your picture'); await f.tap('#nav3Menu button:has-text("Profile")', label)
     else:
         place = {'codex': 'library', 'shop': 'market'}.get(key, key)

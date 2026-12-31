@@ -7585,5 +7585,8 @@
  "The connection was lost.": "接続が切れました。",
  "Sign in to find players.": "プレイヤーを探すにはサインインしてください。",
  "No online play here.": "ここではオンラインで遊べません。",
- "Party: {names}": "パーティー: {names}"
+ "Party: {names}": "パーティー: {names}",
+ "next notice in {t}": "次の掲示まで {t}",
+ "new notices in {t}": "新しい掲示まで {t}",
+ "Offered": "依頼"
 }

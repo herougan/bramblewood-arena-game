@@ -3325,7 +3325,7 @@ function questsModalHTML(){
           ${canSwap ? `<button type="button" class="qn-swap" data-swap-id="${x.id}" title="Swap this notice for another, free once a day">🔄 Swap</button>` : ''}</div>
       </div>`; }).join('');
     return `<section class="qn-board qn-daily">
-      <div class="qn-sign"><b>Daily</b><span>${nx != null ? `next notice in ${resetIn(nx)}` : `new notices in ${resetIn(msUntilLocalMidnight())}`}${q.swapUsed ? ' · swap used' : ' · 1 free swap'}</span></div>
+      <div class="qn-sign"><b>Daily</b><span>${escapeHtml(nx != null ? TX('ui.nb-next', {t: resetIn(nx)}) : TX('ui.nb-new', {t: resetIn(msUntilLocalMidnight())}))}</span><span>· ${q.swapUsed ? 'swap used' : '1 free swap'}</span></div>
       <div class="qn-notes">${notes}</div>
     </section>`;
   };
@@ -3392,9 +3392,10 @@ function questsModalShellHTML(dailyBoard, section, nextMon, now){
          ${journeysHTML()}
        </div>`;
   return `<div class="modal quests-modal qn-modal" role="dialog" aria-labelledby="qsTitle">
-    <div class="modal-head-row qn-head"><h2 id="qsTitle">📌 Notices</h2><button class="modal-close-btn" id="qsClose" aria-label="Close">✕</button></div>
+    <div class="modal-head-row qn-head"><h2 id="qsTitle">📌 ${villageOn() ? TX('ui.vl-notice') : 'Notices'}</h2><button class="modal-close-btn" id="qsClose" aria-label="Close">✕</button></div>
     ${tabs}
     ${body}
+    ${villageOn() ? noticeDoorsHTML() : ''}
   </div>`;
 }
 function questNoteGhost(note){

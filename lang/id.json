@@ -7585,5 +7585,8 @@
  "The connection was lost.": "Koneksi terputus.",
  "Sign in to find players.": "Masuk untuk mencari pemain.",
  "No online play here.": "Tidak ada permainan daring di sini.",
- "Party: {names}": "Tim: {names}"
+ "Party: {names}": "Tim: {names}",
+ "next notice in {t}": "pengumuman berikutnya dalam {t}",
+ "new notices in {t}": "pengumuman baru dalam {t}",
+ "Offered": "Ditawarkan"
 }

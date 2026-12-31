@@ -7585,5 +7585,8 @@
  "The connection was lost.": "A conexão caiu.",
  "Sign in to find players.": "Entre para encontrar jogadores.",
  "No online play here.": "Não há jogo online aqui.",
- "Party: {names}": "Grupo: {names}"
+ "Party: {names}": "Grupo: {names}",
+ "next notice in {t}": "próximo aviso em {t}",
+ "new notices in {t}": "novos avisos em {t}",
+ "Offered": "Oferecido"
 }

@@ -7966,7 +7966,7 @@ const VL = {
   gate: {name: ()=> TX('ui.ex-title'), go: ()=>{ const p = homePlaces().find(x=> x.k === 'exp'); if(p) p.go(); }},
   camp: {name: ()=> 'Camp', spot: 'deck', grown: ()=> featureUnlocked('nest'), go: ()=> homeGo('deck')},
   market: {name: ()=> 'Market', spot: 'shop', grown: ()=> featureUnlocked('shop3'), go: ()=> homeGo('shop')},
-  notice: {name: ()=> TX('ui.vl-notice'), spot: 'quests', grown: ()=> featureUnlocked('questboard'), go: ()=> villageSheet('notice')},
+  notice: {name: ()=> TX('ui.vl-notice'), spot: 'quests', grown: ()=> featureUnlocked('questboard'), go: ()=> openQuestsModal()},
   library: {name: ()=> TX('ui.vl-library'), spot: 'codex', grown: ()=> featureUnlocked('mapcodex'), go: ()=> homeGo('codex')},
   arena: {name: ()=> TX('ui.u4-arena'), spot: 'arena', grown: ()=> featureUnlocked('gauntlet'), go: ()=>{ exitConquestImmersive(); homeGo('play', 'arena'); if(currentTab === 'play') renderPlay(); }},
   tavern: {name: ()=> 'Tavern', spot: 'tavern', grown: ()=> !!loadDialogueFlags()['vl:recruit'] || villageAge() > 1  , go: ()=> openTavern()}};;

@@ -7584,5 +7584,8 @@
  "The connection was lost.": "Nawala ang koneksyon.",
  "Sign in to find players.": "Mag-sign in para makahanap ng manlalaro.",
  "No online play here.": "Walang online na laro rito.",
- "Party: {names}": "Grupo: {names}"
+ "Party: {names}": "Grupo: {names}",
+ "next notice in {t}": "susunod na paskil sa {t}",
+ "new notices in {t}": "mga bagong paskil sa {t}",
+ "Offered": "Inaalok"
 }

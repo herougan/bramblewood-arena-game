@@ -2197,10 +2197,10 @@ function lateReady(){ return !window.bwLateIn || bwLateIn(); }
 function villageLit(){
   const lit = {}; if(!lateReady()) return lit; const put = (k, f, go)=>{ try{ if(!lit[k] && f()) lit[k] = go; }catch(e){} };
   put('camp', ()=> tabOpen('nest') && nestState().eggs.some(e=> e.hatchAt && e.hatchAt <= Date.now()), ()=> switchTab('nest'));
-  put('notice', ()=> tabOpen('quests') && claimableQuestCount() > 0, ()=> openQuestsModal());
+  put('notice', ()=> tabOpen('quests') && claimableQuestCount() > 0, ()=> openQuestsModal(claimableQuestCount() > claimableErrandCount() ? 'notices' : 'errands'));
   put('notice', ()=> tabOpen('quests') && scaleTrailClaimable(), ()=> openQuestsModal('scales'));
-  put(tabOpen('quests') ? 'notice' : 'you', ()=> res4TrailOpen() && res4TrailClaimable() > 0, ()=> switchTab('trail'));
-  put('notice', ()=> tabOpen('raid') && featureUnlocked('raid') && liveRaidDefs().some(d=> raidClaimsFor(d).length), ()=> homeGo('play', 'raid'));
+  put(tabOpen('quests') ? 'notice' : 'you', ()=> res4TrailOpen() && res4TrailClaimable() > 0, ()=> tabOpen('quests') ? openQuestsModal() : switchTab('trail'));
+  put('notice', ()=> tabOpen('raid') && featureUnlocked('raid') && liveRaidDefs().some(d=> raidClaimsFor(d).length), ()=> openQuestsModal());
   put('you', ()=> homeReadyCount().a > 0, ()=> homeGo('achievements'));
   return lit;
 }

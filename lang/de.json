@@ -7584,5 +7584,8 @@
  "The connection was lost.": "Die Verbindung ist abgebrochen.",
  "Sign in to find players.": "Melde dich an, um Spieler zu finden.",
  "No online play here.": "Hier gibt es kein Online-Spiel.",
- "Party: {names}": "Gruppe: {names}"
+ "Party: {names}": "Gruppe: {names}",
+ "next notice in {t}": "nächster Aushang in {t}",
+ "new notices in {t}": "neue Aushänge in {t}",
+ "Offered": "Angeboten"
 }

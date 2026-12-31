@@ -7586,5 +7586,8 @@
  "The connection was lost.": "இணைப்பு துண்டிக்கப்பட்டது.",
  "Sign in to find players.": "வீரர்களைக் கண்டறிய உள்நுழையவும்.",
  "No online play here.": "இங்கே இணைய விளையாட்டு இல்லை.",
- "Party: {names}": "குழு: {names}"
+ "Party: {names}": "குழு: {names}",
+ "next notice in {t}": "அடுத்த அறிவிப்பு {t} இல்",
+ "new notices in {t}": "புதிய அறிவிப்புகள் {t} இல்",
+ "Offered": "வழங்கப்பட்டது"
 }

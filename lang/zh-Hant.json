@@ -7585,5 +7585,8 @@
  "The connection was lost.": "連線已中斷。",
  "Sign in to find players.": "登入後即可尋找玩家。",
  "No online play here.": "此處無法線上遊玩。",
- "Party: {names}": "隊伍：{names}"
+ "Party: {names}": "隊伍：{names}",
+ "next notice in {t}": "下一則告示：{t}後",
+ "new notices in {t}": "新告示：{t}後",
+ "Offered": "可接"
 }

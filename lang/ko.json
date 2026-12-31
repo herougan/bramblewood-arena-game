@@ -7586,5 +7586,8 @@
  "The connection was lost.": "연결이 끊어졌습니다.",
  "Sign in to find players.": "플레이어를 찾으려면 로그인하세요.",
  "No online play here.": "여기에서는 온라인 플레이를 할 수 없습니다.",
- "Party: {names}": "파티: {names}"
+ "Party: {names}": "파티: {names}",
+ "next notice in {t}": "다음 게시까지 {t}",
+ "new notices in {t}": "새 게시까지 {t}",
+ "Offered": "제안됨"
 }
