@@ -156,14 +156,24 @@ function rarityRevealedForPlayer(r, reach){
   return reach >= at;
 }
 function editionRootId(d){ return (d && d.hallOfFame && d.hallOfFame.baseId) || (d && d.id); }
+function deckRankBlockFor(counts, id, defs, leaders){ try{ return BramblewoodBudget.deckRankBlock(counts, id, defs, leaders); }catch(e){ return null; } }
 function deckRankLabel(rank){ const rd = typeof RARITY_DEFS !== 'undefined' && RARITY_DEFS.find(r=> r.key === rank); return rd ? rd.label : rank; }
 function deckRankLimitText(b){ return b.rank === 'legendary' ? TX('ui.dr-limit-legendary', {n: b.cap}) : b.rank === 'mythic' ? TX('ui.dr-limit-mythic', {n: b.cap}) : TX('ui.dr-limit-rank', {n: b.cap, rank: _t(deckRankLabel(b.rank))}); }
+function deckRankProblemText(counts, leaders){ let over = []; try{ over = BramblewoodBudget.deckRankOver(counts, getCardDefs(), leaders); }catch(e){}
+  if(!over.length) return ''; const o = over[0]; return TX('toast.dr-deck-over-cap', {rank: _t(deckRankLabel(o.rank)), n: o.n, cap: o.cap, out: o.n - o.cap}); }
 function splashEffectDef(key){ return SPLASH_EFFECT_DEFS.find(s=>s.key===key) || SPLASH_EFFECT_DEFS[0]; }
 function liveAmountValue(mode, liveCard){
   if(!liveCard) return null;
   if(mode==='attack') return liveCard.atk;
   if(mode==='health') return liveCard.hp;
   return null;
+}
+function kwGlossOf(key){
+  if(_kwG.has(key)) return _kwG.get(key);
+  const kw = keywordRegistry().list.find(x=> x.key === key); let g = null;
+  if(kw && kw.gloss) g = {name: kw.gloss.name, c: kw.gloss.c || kw.c, text: kw.gloss.text};
+  else if(kw && key.indexOf('res:') === 0 && KW_RES_TIP[key.slice(4)]) g = {name: key.slice(4), c: kw.c, text: TX(KW_RES_TIP[key.slice(4)])};
+  _kwG.set(key, g); return g;
 }
 function kwPopHide(){ if(kwPopEl) kwPopEl.classList.remove('on'); kwPopFor = null; }
 function abilityListHTML(lines, extra){
@@ -414,6 +424,7 @@ function buildStandardDefs(){
   });
   return (_stdDefsCache = out);
 }
+function standardFormatOn(){ try{ return localStorage.getItem(STANDARD_FORMAT_KEY)==='1'; }catch(e){ return false; } }
 function standardPoolIds(){
   const defs = buildStandardDefs();
   return Object.keys(defs).filter(id=>{ const d = defs[id]; return !d.token && !d.test && !d.hero && !d.hallOfFame && d.cardType!=='materia' && !(SPELLS_SHELVED && d.cardType==='spell') && !/^dev|^event/.test(d.rarity||''); });
@@ -448,6 +459,10 @@ function openStandardDeckBuilder(onDone){
     const se = ov.querySelector('#stdSearch'); se.oninput = ()=>{ q = se.value.trim().toLowerCase(); const pos = se.selectionStart; draw(); const s2 = ov.querySelector('#stdSearch'); s2.focus(); try{ s2.setSelectionRange(pos,pos); }catch(e){} };
   };
   draw();
+}
+function getDraftableIds(includeHidden){
+  const defs = getCardDefs();
+  return Object.keys(defs).filter(id=>!defs[id].token && !defs[id].test && !defs[id].hero && defs[id].cardType!=='materia' && !defs[id].derivedFrom && (includeHidden || !isCardHiddenForPlayer(defs[id])) && !hofBlocked(defs[id], defs));
 }
 function ui23CardTagsHTML(seenNew, got, cls){ return (seenNew ? `<span class="${cls}" aria-hidden="true">${escapeHtml(TX('results.new'))}</span>` : '') + (got ? `<span class="${cls} ui23-get${seenNew ? ' ui23-late' : ''}" aria-hidden="true">${escapeHtml(TX('ui.ui23-get'))}</span>` : ''); }
 function cardMapUsage(){
@@ -535,7 +550,12 @@ function antiqueCheck(d, defs){
   }
   return {ok:true};
 }
-function nowIso(){ return new Date().toISOString(); }
+function hofBlocked(d, defs){
+  if(!isHofVariant(d)) return false;
+  if(d.hallOfFame.draft) return true;
+  if(d.hallOfFame.variant==='antique') return !antiqueCheck(d, defs || getCardDefs()).ok;
+  return false;
+}
 function cloudCardData(r){ const d = cloudCardData0(r); if(d && d.source && d.source.kind === 'map' && typeof d.source.node === 'string'){ const k = migrateNodeKey(d.source.id, d.source.node); if(k !== d.source.node) return Object.assign({}, d, {source: Object.assign({}, d.source, {node: k})}); } return d; }
 function cloudCardData0(r){ return keepNewBaselineFields(r && r.id, dropCataphractOnReady(r && r.id, cloudCardData00(r))); }
 function keepNewBaselineFields(id, d){
@@ -1441,6 +1461,16 @@ function hallOfFameTabHTML(){
   const slot = `<div class="hof-slot" aria-hidden="true">?</div>`, waiting = Math.max(3, every.length - list.length);
   return `<div class="panel hof-panel"><div class="hof-first">${list[0] ? entry(list[0]) : `<div class="hof-slot is-big" role="img" aria-label="${escapeAttr(TX('ui.codex2-hof-soon'))}">🏺</div>`}<p class="hof-soon">${escapeHtml(TX('ui.codex2-hof-soon'))}</p></div>
     <div class="hof-grid">${list.slice(1).map(entry).join('') + slot.repeat(waiting)}</div></div>`;
+}
+function art19Cls(id, m){
+  try{ art19Css(); }catch(e){}
+  id = ART19_REUSE[id] || id;
+  const fr = ART19_FRAME[id] ? ' bff bff-' + ART19_FRAME[id] : '';
+  if(!ART19_BF.has(id)) return sceneCls(id) + fr;
+  const n = 1 + (ART19_BF_ALT[id] || 0);
+  if(n > 1 && m && !m.bf19v) m.bf19v = 1 + Math.floor(performance.now()) % n;
+  const v = n > 1 && m ? m.bf19v : 1;
+  return ' bf19 bf19-' + id + (v > 1 ? '-' + v : '') + (ART_V['grounds/' + id] || TENT_FLOOR.has(id) ? ' bfg bfg-' + id : '') + fr;
 }
 function shinyHue(id){ let h = 0; for(const ch of String(id||'')) h = (h*31 + ch.charCodeAt(0)) >>> 0; return 90 + (h % 181); }
 function shieldSVG(cls, magic){ const mark = (cls === 'amend-up' ? SHIELD_MARK.up : cls === 'amend-down' ? SHIELD_MARK.down : '') || (magic ? SHIELD_MARK.magic : '');
@@ -2680,6 +2710,20 @@ function canAffordPrestige(defId){
   return myCurrencies.dust>=tier.cost.dust && myCurrencies.gold>=tier.cost.gold;
 }
 function loadPitchHeld(){ try{ return JSON.parse(localStorage.getItem(PITCH_HELD_KEY) || '[]'); }catch(e){ return []; } }
+function lumberDrawNudges(m){
+  if(!m || m.over || m.adminTest || m.mode==='sandbox' || !pitchAllowedIn(m) || m.players[1] == null) return;
+  const me = m.players[viewerHandPid(m)] || m.players[1], defs = getCardDefs();
+  const costly = me.hand.filter(h=> ((defs[h.defId]||{}).cost||0) > (me.lumber||0));
+  if(!costly.length) return;
+  if(!loadDialogueFlags()[LUMBER_LESSON_FLAG] && !adminModeEnabled){ if(!PITCH_LESSON.every(t=> coachSeen.has(t.id))) return; setDialogueFlag(LUMBER_LESSON_FLAG, true); }
+  let n = 0; try{ n = +localStorage.getItem(LUMBER_NUDGE_KEY) || 0; }catch(e){}
+  if(n >= 8) return;
+  m._lumberNudged = m._lumberNudged || new Set();
+  costly.forEach(h=>{ if(m._lumberNudged.has(h.uid)) return; const el = document.querySelector(`#handStrip [data-handuid="${h.uid}"]`); if(!el) return;
+    m._lumberNudged.add(h.uid); n++; try{ localStorage.setItem(LUMBER_NUDGE_KEY, String(n)); }catch(e){}
+    const tag = document.createElement('span'); tag.className = 'lumber-nudge'; tag.setAttribute('aria-hidden', 'true'); tag.textContent = '🪵 Needs Lumber';
+    el.appendChild(tag); setTimeout(()=> tag.remove(), 3600); });
+}
 function maybeLeaderRuleLesson(haveAny){
   if(loadDialogueFlags()[LEADER_RULE_FLAG]) return; setDialogueFlag(LEADER_RULE_FLAG, true);
   DIALOGUES.lesson_leader_rule = leaderRuleScript(haveAny);
@@ -2713,24 +2757,7 @@ function receiveLockedCard(id, source){
   logTxn({action:'receivedLocked', cardId:id, cardName:d.name, icon:d.icon, source: source||'Trade', before:null, after:null});
   return true;
 }
-function lifetimeDuplicates(id){ return Math.max(myCardDupsLifetime[id]|0, Math.max(0, (myCardCopies[id]||[]).filter(c=> !(c && c.m)).length - 1)); }
-function grantCardCopy(id, opts){
-  if(!id) return;
-  if(!myCardCopies[id]) myCardCopies[id] = [];
-  if(myCardCopies[id].length || myUnlockedCardIds.has(id)) myCardDupsLifetime[id] = lifetimeDuplicates(id) + 1;
-  const forcedShiny = !!(opts && typeof opts.shiny === 'boolean');
-  const shiny = forcedShiny ? opts.shiny : Math.random() < SHINY_CHANCE;
-  lastGrantWasShiny = shiny;
-  const copy = {foil: !!(opts && opts.foil)};
-  if(copy.foil && opts.finish && opts.finish !== 'auto') copy.finish = opts.finish;
-  if(shiny) copy.shiny = true;
-  try{ ensureCopyModel(); }catch(e){}
-  if(copyModelReady){ copy.uid = newCopyUid(); copy.level = copyBaseLevelOf(id); }
-  myCardCopies[id].push(copy);
-  if(copyModelReady && copy.level > 0) try{ if(hatchlingIds().has(id)){ syncBestLevel(id); saveCardLevels(); } }catch(e){}
-  saveCardCopies();
-  if(shiny && !forcedShiny) setTimeout(()=>{ try{ const d = getCardDefs()[id]; showToast(TX('toast.shiny-your-new-came-out-shiny', {v1: d ? d.name : 'card'}), 'ok'); SoundKit.unlockChime && SoundKit.unlockChime(); }catch(e){} }, 900);
-}
+function isUnlimitedCard(id){ return false; }
 function copyIsPlain(c){ return !(c && (c.foil || c.shiny || c.skin)) && !(c && c.uid && typeof socketGemByUid === 'function' && socketGemByUid(c.uid)); }
 function syncBestLevel(id){ const top = topCopyLevel(id); if(top < 0) return; if(top > 0 || myCardLevels[id] != null) myCardLevels[id] = top; }
 function setCopyLevel(id, uid, L){
@@ -2742,6 +2769,14 @@ function setCopyLevel(id, uid, L){
   syncBestLevel(id); saveCardCopies(); saveCardLevels(); try{ invalidateCardDefs(); }catch(e){} return true;
 }
 function copyCreditOf(c){ const cr = (c && c.cr) || {}; return {dust: Math.max(0, cr.dust|0), gold: Math.max(0, cr.gold|0)}; }
+function deckCopyLevels(id, n){
+  copyModelOn(); copyModelSync(id); const a = myCardCopies[id] || [], o = copyOrder(id), out = [];
+  let picks = []; try{ picks = typeof deckCopyPicks === 'function' ? deckCopyPicks(id) : []; }catch(e){ picks = []; }
+  if(picks.length){ const uids = deckCopyUidsFor(id, n); uids.forEach(u=>{ const c = a.find(x=> x && x.uid === u); out.push(c ? copyLevel(id, c) : copyBaseLevelOf(id)); });
+    while(out.length < n) out.push(copyBaseLevelOf(id)); return out.sort((x, y)=> y - x); }
+  for(let k = 0; k < n; k++) out.push(k < o.length ? copyLevel(id, a[o[k]]) : copyBaseLevelOf(id));
+  return out;
+}
 function copyDefAt(id, L, gem){
   const full = getCardDefs()[id], b = copyBaseDef(id); if(!full || !b || (b.attack == null && b.health == null)) return null;
   const fullGem = full.socketGem || null, want = gem === undefined ? fullGem : (gem || null), gemDiff = want !== fullGem;
@@ -2892,6 +2927,7 @@ function canAffordLevelUp(currentLevel, defId, uid){
   const cost = levelUpCost(currentLevel, defId, uid);
   return myCurrencies.dust>=cost.dust && myCurrencies.gold>=cost.gold && Object.entries(cost.mats||{}).every(([id, n])=> ownedCount(id) >= n);
 }
+function matchLeaderId(){ const defs = getCardDefs(); return myLeaderId && canLeadDef(defs[myLeaderId]) ? myLeaderId : null; }
 function ownedDropCastles(){ try{ return new Set(JSON.parse(localStorage.getItem(CASTLES_OWNED_KEY)||'[]')); }catch(e){ return new Set(); } }
 function grantDropCastle(id){ const s = ownedDropCastles(); if(s.has(id)){ addCastleDuplicate(id, 1); return 'spare'; } s.add(id); try{ localStorage.setItem(CASTLES_OWNED_KEY, JSON.stringify([...s])); }catch(e){} return 'new'; }
 function mapEnderNodeOf(mapId){ const m = CONQUEST_MAPS.find(x=> x.id===mapId); return m ? (m.nodes.find(n=> n.ender) || m.nodes.find(n=> n.kind==='boss' || n.kind==='finalboss') || null) : null; }
@@ -3235,6 +3271,7 @@ function socketsNormalize(id){
   if(changed) saveCardSockets();
   return myCardSockets[id];
 }
+function copySocketGem(id, uid){ const m = myCardSockets[id]; const k = m && uid ? m[uid] : null; return k && gemValid(k) ? k : null; }
 function socketGemOfBest(id){ socketsNormalize(id); const a = myCardCopies[id] || [], i = bestCopyIdx(id); return i >= 0 ? socketGemOfCopy(id, a[i]) : null; }
 function socketGemByUid(uid){ if(!uid) return null; for(const id in myCardSockets){ const k = myCardSockets[id] && myCardSockets[id][uid]; if(k && gemValid(k)) return k; } return null; }
 function socketedCopies(id){ socketsNormalize(id); const a = myCardCopies[id] || []; return copyOrder(id).map(i=> a[i]).filter(c=> socketGemOfCopy(id, c)); }
@@ -3334,6 +3371,14 @@ function deckShowcaseHTML(d, opts){
     </div>
   </div>`;
 }
+function deckLevelFrom(counts, levelOf, leaders, cap){
+  const defs = getCardDefs();
+  const one = id=>{ const k = String(id).split('~')[0], d = defs[k]; if(!d) return 0; return ratingWeightOf(d) * ratingLevelFactor(levelOf(k), cap); };
+  let t = 0;
+  Object.keys(counts||{}).forEach(id=>{ t += (counts[id]||0) * one(id); });
+  (leaders||[]).filter(Boolean).forEach(id=>{ t += 2 * one(id); });
+  return Math.max(0, Math.round(t));
+}
 function enemyDeckLevel(node){
   if(!node || !node.deck) return 0;
   const defs = getCardDefs(); let road = 0;
@@ -3345,6 +3390,10 @@ function enemyDeckLevel(node){
   const body = deckLevelFrom(node.deck, lv, [], cap) * (DECK_SIZE / n), lead = deckLevelFrom({}, lv, leaders, cap);
   return Math.round(body + lead);
 }
+function ui23MyBR(){ const m = matchState;
+  if(m && m.refDeck && m.players && m.players[1]){ const p1 = m.players[1], counts = {}; (p1.deck || []).concat(p1.hand || []).forEach(c=>{ const id = typeof c === 'string' ? c : c && c.defId; if(id) counts[id] = (counts[id] || 0) + 1; });
+    return deckLevelFrom(counts, ()=> m.refDeck.level || 0, [m.leaderDefId]); }
+  return mainDeckLevel(myDeckCounts, myLeaderId); }
 function b64EncodeUnicode(str){ return btoa(unescape(encodeURIComponent(str))); }
 function b64DecodeUnicode(str){ return decodeURIComponent(escape(atob(str))); }
 function __tieredHoverRefreshIfActive(){ if(__tieredHoverActiveRefresh) __tieredHoverActiveRefresh(); }
@@ -3765,7 +3814,25 @@ function terrainSummary(t, rules){
   else if(er > 0) txt = scorchedGroundText();
   return txt;
 }
+function maybeTerrainIntro(m){
+  if(!m || m._terrainIntro) return; const tr = terrainOfMatch(m); if(!tr) return; m._terrainIntro = true;
+  if(!(tr.t ? terrainSummary(tr.t, tr.rules) : Number(tr.rules.eruption) > 0)) return;
+  setTimeout(()=>{ const bf = document.getElementById('battlefieldEl'); if(!bf || matchState !== m) return;
+    const t = tr.t, er = Number(tr.rules.eruption) || 0;
+    const b = document.createElement('div'); b.className = 'terrain-banner biome-' + (t ? t.biome : 'ash'); b.setAttribute('role', 'status');
+    b.innerHTML = `<b>${escapeHtml(t ? `${t.icon} ${t.name}` : '🔥 ' + SCORCHED_NAME)}</b><span>${keywordizeHTML(escapeHtml(t ? terrainSummary(t, tr.rules) : scorchedGroundText(er)))}</span>`;
+    bf.appendChild(b); try{ fxHook('terrainBanner', b); }catch(e){}
+    setTimeout(()=>{ const c = document.getElementById('fieldCondCard'); if(!c || reducedMotion()){ b.classList.add('is-out'); return; }
+      const cr = c.getBoundingClientRect(), br = b.getBoundingClientRect(); const dx = (cr.left + cr.width/2) - (br.left + br.width/2), dy = (cr.top + cr.height/2) - (br.top + br.height/2);
+      b.style.transition = 'transform .65s cubic-bezier(.5,0,.75,0), opacity .65s ease-in'; b.style.animation = 'none';
+      b.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.12)`; b.style.opacity = '0';
+      setTimeout(()=>{ const c2 = document.getElementById('fieldCondCard'); if(c2){ c2.classList.remove('is-landing'); void c2.offsetWidth; c2.classList.add('is-landing'); setTimeout(()=> c2.classList.remove('is-landing'), 700); } }, 600); }, 5200);
+    setTimeout(()=> b.remove(), 6000); }, 900);
+}
+function fieldRowGated(key){ try{ const f = FIELD2[key]; return !!(f && f.revealAfter && !revealAfterMet(f.revealAfter)); }catch(e){ return false; } }
+function fieldRowState(key){ if(key === 'boon' || /^fk-/.test(key)){ const v = fieldRowsSeen()[key]; return v === fightSerial() && matchState && !matchState.over ? 'new' : 'known'; }   if(fieldRowGated(key)) return 'unknown'; const v = fieldRowsSeen()[key]; return v == null ? 'unknown' : (v === fightSerial() && matchState && !matchState.over ? 'new' : 'known'); }
 function volcanoEruptionHit(r){ const n = Number(r && r.eruption); return n > 0 ? Math.min(3, n) : 2; }
+function scorchedGroundText(){ return TX('ui.fx-scorched'); }
 function fieldKindDefsOf(...counts){ const d = getCardDefs(); return [...new Set(counts.flatMap(c=> Object.keys(c || {})))].map(id=> d[id]).filter(Boolean); }
 function matchFieldKindDefs(m){ try{ return m && m.players ? fieldKindDefsOf(m.players[1] && m.players[1].deckCounts, m.players[2] && m.players[2].deckCounts) : null; }catch(e){ return null; } }
 function fkVfx(ev){
@@ -3897,6 +3964,8 @@ function adminArtRejectedGridHTML(){
   const defs = getCardDefs(), ids = artRejectedIds(); if(!ids.length) return `<p class="panel-sub">${escapeHtml(TX('ui.ed-art-filter-none'))}</p>`;
   return `<div class="grid-view admin-manage-grid">${ids.map(id=> `<div class="ed-art-wrap">${cardTileHTML(defs[id], {extraClass:'admin-manage-tile'})}<small class="ed-art-why">🚫 ${escapeHtml(artReviewOf(defs[id]).reason || '-')}</small></div>`).join('')}</div>`;
 }
+function resolvedMatchIds(){ try{ const a = JSON.parse(localStorage.getItem(RESOLVED_MATCH_KEY) || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+function matchAlreadyResolved(uid){ return !!uid && resolvedMatchIds().includes(uid); }
 function matchRewardSettled(m){ return !m || !m.resultDecided || !!m.rewardRecorded; }
 function lockResultButtonsUntilRecorded(m){
   if(matchRewardSettled(m)) return;
@@ -4498,6 +4567,19 @@ function conquestRankFor(m, node){
   if(base !== 'S' || !bossy || hq.hp < hq.maxHp) return base;
   let lost = 0; Object.values(m.stats||{}).forEach(st=>{ if(st && st.side==='A') lost += (st.deaths||0); });
   return lost === 0 ? 'SSS' : 'SS';
+}
+function deckLevelGapClass(enemy, mine){
+  enemy = Math.max(0, +enemy||0); mine = Math.max(0, +mine||0);
+  if(mine > 0 && enemy > 0){
+    if(mine >= enemy*3) return 'lv-ltpink';
+    if(mine >= enemy*2.5) return 'lv-pink';
+    if(mine >= enemy*2) return 'lv-ltgreen';
+  }
+  const base = Math.max(mine, 0.0001);
+  if(enemy > base*1.75) return 'lv-darkred';
+  if(enemy > base*1.25) return 'lv-red';
+  if(enemy > base*1.10) return 'lv-orange';
+  return 'lv-green';
 }
 function conquestDeckNeed(node){ const r = node && node.revealDeck; return (r && r !== 'win' && rankAtLeast(r, 'B')) ? r : 'B'; }
 function mfxPlay(cue, el, arg, key){
@@ -5143,8 +5225,6 @@ function weakestDeckCard(exceptId, opts){
   const one = d=> (d.attack||0) <= 1 || (d.health||0) <= 1 ? 0 : 1;
   return ids.sort((a, b)=> one(defs[a]) - one(defs[b]) || ((defs[a].attack||0) + (defs[a].health||0)) - ((defs[b].attack||0) + (defs[b].health||0)) || (defs[a].cost||0) - (defs[b].cost||0))[0] || null;
 }
-function swapOffersShown(){ try{ return +localStorage.getItem(SWAP_OFFERS_KEY) || 0; }catch(e){ return SWAP_OFFERS_MAX; } }
-function swapTutorialDone(){ try{ return !!loadDialogueFlags()[SWAP_TUTORIAL_FLAG] || (featureUnlocked('deck') && (loadConquestProgress().completed||[]).some(id=> !/^mtut:/.test(id))); }catch(e){ return false; } }
 function swapMuchBetterOn(){ try{ return furthestMapReached() >= SWAP_MUCH_BETTER_FROM_MAP; }catch(e){ return false; } }
 function swapClearlyBetter(d, o, opts){
   if(!d || !o || d.id === o.id || typeof d.attack !== 'number' || typeof o.attack !== 'number') return false;
@@ -6144,26 +6224,7 @@ function tutorialCopyLevel0(id){
 function isFactionPoolDef(d){ const s = d && cardSourceOf(d); return !!(s && s.kind === 'pack' && (parseInt(s.tier, 10) || 1) === 11); }
 function tutorialCopyKeepsLevel(id){ try{ const bd = copyBaseDef(id); if(isBabyLevelDef(bd)) return false;   return !FACTION_COPY_LEVEL0 && isFactionPoolDef(bd); }catch(e){ return false; } }
 function isFactionLevel0Def(d){ return !!(d && d.faction && d.id !== 'wandering-traveller' && !d.token && d.cardType !== 'materia' && d.cardType !== 'equipment'); }
-function factionCopyLevel0(id){
-  try{ if(!FACTION_COPY_LEVEL0 || !copyModelOn()) return; const d = copyBaseDef(id); if(!isFactionLevel0Def(d)) return;
-    const a = myCardCopies[id] || [], c = a[a.length - 1]; if(!c) return;
-    if(a.slice(0, -1).some(x=> x && copyLevel(id, x) > 0) || (myCardLevels[id] | 0) > cardBaseLevel(d)) return;
-    c.level = 0; c.lv0 = 1; if(cardBaseLevel(d) > 0) c.hatch = 1;
-    tutorialHatchlingIfAllZero(id); saveCardCopies(); }catch(e){}
-}
-function isBabyLevelDef(d){ return !!(d && d.kind === 'baby' && !d.token && !d.test); }
-function isEggChoiceDef(d){ return !!(isBabyLevelDef(d) && d.hatchInto); }
-function babyCopyLevel0(id){
-  try{ if(!copyModelOn()) return; const d = copyBaseDef(id); if(!isBabyLevelDef(d)) return;
-    const a = myCardCopies[id] || [], c = a[a.length - 1]; if(!c) return;
-    c.level = 0; c.lv0 = 1; if(cardBaseLevel(d) > 0) c.hatch = 1;
-    tutorialHatchlingIfAllZero(id); saveCardCopies(); }catch(e){}
-}
 function eggChoiceQueue(){ try{ const q = JSON.parse(localStorage.getItem(EGG_CHOICE_KEY) || '[]'); return Array.isArray(q) ? q : []; }catch(e){ return []; } }
-function queueEggChoice(id, uid){
-  if(!id || !uid || !isEggChoiceDef(copyBaseDef(id))) return false;
-  const q = eggChoiceQueue(); if(!q.some(x=> x && x.id === id && x.uid === uid)) q.push({id, uid}); saveEggChoiceQueue(q); scheduleEggChoice(); return true;
-}
 function eggHatchPool(d){
   if(!d || !d.hatchInto) return []; const defs = getCardDefs();
   if(d.hatchInto.defId) return defs[d.hatchInto.defId] ? [defs[d.hatchInto.defId]] : [];
@@ -6945,6 +7006,14 @@ function sandboxResolveRound(){
   const m = matchState; if(!m || m.mode!=='sandbox' || m.resolving || m.over) return;
   resolveRound();
 }
+function renderSandboxResults(){
+  const el = document.getElementById('sbxResults'); if(!el) return;
+  el.innerHTML = sandboxResultsHTML();
+  el.querySelectorAll('.sbx-pick').forEach(row=>{
+    row.addEventListener('click', ()=> sandboxSpawn(row.getAttribute('data-sbxdef')));
+    row.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); sandboxSpawn(row.getAttribute('data-sbxdef')); } });
+  });
+}
 function testKitSavePrefs(){
   if(!testKit) return;
   try{ localStorage.setItem(TESTKIT_PREFS_KEY, JSON.stringify({sel:testKit.sel, attack:testKit.attack, health:testKit.health, dmgType:testKit.dmgType, skills:testKit.skills, extraEffects:testKit.extraEffects, triggers:testKit.triggers, others:testKit.others, speed:testKit.speed})); }catch(e){}
@@ -7390,7 +7459,13 @@ function clampDeckToLimits(counts, leaderId){
     const lim = id === leaderId ? 0 : deckCopyLimit(id, defs); const k = Math.min(n, lim); if(k < n) cut.push({id, from: n, to: k}); if(k > 0) out[id] = k; });
   return {counts: out, cut};
 }
+function shinyCopiesOwned(id){ return (myCardCopies[id]||[]).filter(c=> c && c.shiny).length; }
 function lookLabel(id, key){ if(key === 'shiny') return '✦ Shiny'; const sk = key.slice(5), k = window.UnitFX && UnitFX.SKINS[sk]; return '🎨 ' + ((k && k.name) || 'Alt art'); }
+function lookStock(id){
+  const total = ownedCopiesOf(id), shiny = Math.min(shinyCopiesOwned(id), total === Infinity ? 99 : total), skins = {};
+  skinsOwnedFor(id).forEach(k=> skins[k.id] = 1);
+  return {total, shiny, skins, plain: total === Infinity ? Infinity : Math.max(0, total - shiny)};
+}
 function deckLookCount(l){ return Object.values(l || {}).reduce((a, b)=> a + (b|0), 0); }
 function lookTileClass(id, key){ if(key === 'shiny') return 'is-shiny'; if(key && key.startsWith('skin:')){ const k = window.UnitFX && UnitFX.SKINS[key.slice(5)]; return 'has-skin ' + ((k && k.tileClass) || ''); } return ''; }
 function stackHTML(tile, depth, badge, extra, limitChip){
@@ -7484,6 +7559,27 @@ function fieldEffectById(id){
   const m = /^ground-(\w+)-(\d)$/.exec(id || ''); if(m) return groundEffect(m[1], +m[2]);
   return FIELD_EFFECTS.find(f=> f.id === id) || null;
 }
+function dailyPortent(day){
+  const dt = new Date(day * 86400000), mmdd = String(dt.getUTCMonth() + 1).padStart(2, '0') + '-' + String(dt.getUTCDate()).padStart(2, '0');
+  const hol = PORTENT_HOLIDAYS[mmdd];
+  if(hol) return {day, holiday: hol.name, holidayIcon: hol.icon, strange: false, effects: hol.fx.map(fieldEffectById).filter(Boolean)};
+  const r = seededRng(hashStr('portent:' + day));
+  const strange = r() < 1/7, maxWeird = strange ? 4 : 3;
+  const x = r(); let slots = x < 0.2 ? 1 : x < 0.8 ? 2 : 3;
+  const pool = FIELD_EFFECTS.filter(f=> !f.editorOnly && f.weird <= maxWeird)
+    .concat(PORTENT_GROUNDS.map(b=> groundEffect(b, r() < 0.6 ? 1 : 2))).filter(Boolean);
+  const picks = [], groups = new Set();
+  const take = f=>{ picks.push(f); groups.add(f.group); slots -= f.cost; };
+  if(strange){ const w4 = pool.filter(f=> f.weird === 4); take(w4[Math.floor(r() * w4.length)]); slots = Math.max(slots, 1); }
+  for(let tries = 0; slots > 0 && tries < 40; tries++){
+    const f = pool[Math.floor(r() * pool.length)];
+    if(!f || groups.has(f.group) || f.cost > slots || (!strange && f.weird === 4)) continue;
+    take(f);
+  }
+  if(!picks.length) take(fieldEffectById('daynight'));
+  return {day, holiday: null, strange, effects: picks};
+}
+function arenaThemeFor(day){ return portentRuleset(dailyPortent(day)); }
 function pvpPortentHTML(){
   let today, next; try{ const day = arenaDayNumber(); today = todaysArenaRuleset(); next = dailyPortent(day + 1); }catch(e){ return ''; }
   const p = today.portent; if(!p) return '';
@@ -7494,6 +7590,11 @@ function pvpPortentHTML(){
     <span class="pvp-portent-icons">${p.effects.map(f=> `<i class="pp-fx pp-w${f.weird}">${f.icon}</i>`).join('')}</span>
     <span class="pvp-portent-next" title="${escapeAttr('Tomorrow: ' + next.effects.map(f=> f.name).join(', '))}">next in ${hrs}h ${next.effects.map(f=> f.icon).join('')}</span>
   </span>`;
+}
+function todaysArenaRuleset(d){
+  const day = arenaDayNumber(d);
+  try{ const forced = localStorage.getItem('bramblewood_arena_ruleset'); const f = ARENA_RULESETS.find(r=> r.id===forced); if(f) return Object.assign({battleMode:'open'}, f); }catch(e){}
+  return arenaThemeFor(day);
 }
 function arenaAllRows(rs){
   const r = (rs && rs.rules) || {}, rows = [];
@@ -7510,6 +7611,93 @@ function arenaRuleCardsHTML(rs){
 function arenaRulesetPillHTML(rs){
   if(!rs) return '';
   return `<div class="arena-rules-pill" title="${escapeAttr(rs.name + ': ' + rs.text)}"><span aria-hidden="true">${rs.icon}</span><b>${escapeHtml(rs.name)}</b><small>${escapeHtml(rs.text)}</small></div>`;
+}
+function startMatchInner(mode, opts, standardDeck){
+  const myDeckCounts = standardDeck || window.__bwMainDeck();
+  if(deckTotal(myDeckCounts)!==DECK_SIZE){
+    showToast(TX('toast.your-main-deck-has-cards-it-3', {v1: deckTotal(myDeckCounts), DECK_SIZE}), 'warn');
+    return;
+  }
+  if(!deckRankOkOrWarn(myDeckCounts, deckLeaderIds())) return;
+  const arenaRuleset = todaysArenaRuleset();
+  const arenaMode = opts.caged ? 'open' : (arenaRuleset.battleMode || 'open');
+  const myFightDeck = standardDeck ? myDeckCounts : ownedDeckForMatch(myDeckCounts);
+  let asyncGhost = null, asyncStage = null;
+  if(mode==='pvp'){
+    if(!Ghosts) return;
+    if(!usePvpTicket()){ if(standardDeck){ standardMatchActive = false; _stdDefsCache = null; } showToast(TX('toast.no-pvp-tickets-left-one-comes', {PVP_TICKETS_PER_DAY}), 'warn'); return; }
+    asyncStage = pvpStageForRating(rankPoolRating());
+    try{ fxHook('pvpTicketUsed'); }catch(e){}
+    try{ dialogueDock(); const dk = document.getElementById('dialogueDock'); if(dk && dk._setCollapsed) dk._setCollapsed(true); }catch(e){}
+    setDialogueFlag('rel2_pvp_seen', true);
+    asyncGhost = pickPvpStranger(currentMatchSeed, standardDeck || null).opponent;
+    if(asyncGhost && !standardDeck) asyncGhost = pvpLevelStranger(asyncGhost, mainDeckLevel(myDeckCounts, matchLeaderId()));
+    recordMyPvpDeck(standardDeck || null);
+  }
+  if(mode==='async' && Ghosts){
+    const run = loadAsyncRun() || Ghosts.newAsyncRun(Date.now());
+    asyncStage = run.wins;
+    asyncGhost = Ghosts.pickOpponent(asyncStagePool(asyncStage), currentMatchSeed, run.faced);
+    if(asyncGhost){ run.faced = (run.faced||[]).concat([asyncGhost.owner]); saveAsyncRun(run); }
+  }
+  const engine = makeSimEngine(getCardDefs(), nextMatchRng(), {recordEvents:true, rules: arenaRuleset.rules, battleMode: arenaMode});
+  const sideOf = id=> id===1?'A':'B';
+  const myCharacter = myCastleDef();
+  const DEFAULT_DECK = {'otter-centurion':3,'bee-knight':5,'bee-drone':3,'dolphin-knight':3,'caustic-scorpion':3,'ent':1,'yeti':1,'scraper-of-skies':1}  ;
+  const players = {
+    1: engine.newPlayer(1, myFightDeck, myCharacter),
+    2: null,
+  };
+  players[2] = engine.newPlayer(2, (mode==='ai'||mode==='gauntlet') ? randomAiDeck() : (asyncGhost ? asyncGhost.deck : DEFAULT_DECK), brambleChar(CHARACTER_DEFS['castle']));
+  if(asyncGhost && Array.isArray(asyncGhost.leaders) && asyncGhost.leaders.length && canLeadDef(getCardDefs()[asyncGhost.leaders[0]])) dealPlayerLeader(players[2], asyncGhost.leaders[0], getCardDefs());
+  const deckTotals = {1: players[1].deck.length, 2: players[2].deck.length};
+  const stats = {};
+  engine.draw(players[1], 3, 'A', stats, []);
+  engine.draw(players[2], 3, 'B', stats, []);
+  if(arenaRuleset.secondDraw || (arenaRuleset.rules && arenaRuleset.rules.actions > 1)){ const second = mode==='pvp' ? 1 : 2; engine.applySecondPlayerBonus(players[second], second===1 ? 'A' : 'B', stats, []); }
+  let caged = null;
+  if(opts.caged){
+    const myLeader = matchLeaderId() || 'wandering-traveller';
+    const enemyCounts = Object.fromEntries(players[2].deck.concat(players[2].hand.map(h=> h.defId)).reduce((mm, id)=> mm.set(id, (mm.get(id)||0)+1), new Map()));
+    const A = mainDeckLevel(myDeckCounts, myLeader), B = deckLevelFrom(enemyCounts, id=> cardBaseLevel(CARD_DEFS_BASELINE[id] || getCardDefs()[id]), []);
+    const level = Math.max(0, Math.min(10, Math.round((A + B) / 100))), hp = engine.cageHpForLevel(level);
+    engine.placeCage(players, id=> id===1?'A':'B', 2, 1, 4, myLeader, hp, []);
+    if(mode==='pc') engine.placeCage(players, id=> id===1?'A':'B', 1, 2, -4, 'wandering-traveller', hp, []);
+    caged = {level, hp, A, B};
+  }
+  storyBeforeFight();
+  matchState = {engine, players, sideOf, stats, over:false, winner:0, selectedUid:null, log:[], round:1, resolving:false, arenaRuleset, caged, battleMode: arenaMode,
+    mode: mode==='pc' ? 'pc' : (mode==='async' ? 'async' : (mode==='pvp' ? 'pvp' : (mode==='gauntlet' ? 'gauntlet' : 'ai'))), active:1, turnDone:{1:false,2:false}, awaitingPass:false, deckTotals, speedMult:1,
+    standard: !!standardDeck, leaderDefId: standardDeck ? null : matchLeaderId(), leaderUid: null, asyncGhost, asyncStage, pvpGhost: mode==='pvp' ? asyncGhost : null, pvpStage: mode==='pvp' ? asyncStage : null};
+  if(mode==='pvp') rankOpen('collection', matchUidOf(matchState), asyncGhost && asyncGhost.source === 'player' ? asyncGhost.owner : null);
+  lastBoardSig = {1:null, 2:null};
+  knownBoardUids = new Set();
+  if(mode==='async' || mode==='pc' || mode==='ai' || mode==='gauntlet' || mode==='pvp'){
+    const r = seededRng(currentMatchSeed ^ 0x5eed);
+    const me = {name: (myProfile && myProfile.name) || 'You', deck: (getActiveDeck()||{}).name || 'My Deck', avatar: loadAvatar()};
+    if(standardDeck) try{ me.level = deckLevelFrom(standardDeck, id=> cardBaseLevel(CARD_DEFS_BASELINE[id] || getCardDefs()[id]), []); me.deck = 'Standard deck'; }catch(e){}
+    const oppDeckCounts = Object.fromEntries(matchState.players[2].deck.concat(matchState.players[2].hand).map(c=> typeof c==='string' ? c : c.defId).reduce((mm,id)=> mm.set(id,(mm.get(id)||0)+1), new Map()));
+    const opp = mode==='pc'
+      ? {name:'Player 2', deck: deckNameFromCounts(DEFAULT_DECK, r), avatar: randomOpponentAvatar(r)}
+      : asyncGhost ? {name: asyncGhost.name, deck: deckNameFromCounts(asyncGhost.deck, r) + (mode==='pvp' && asyncGhost.rating ? ` · ${rankPtsLabel(rankFromRating(asyncGhost.rating))} · Lv ${asyncGhost.deckLevel||'?'}` : ''), avatar: asyncGhost.avatar || randomOpponentAvatar(r)}
+      : {name: (mode==='ai'||mode==='gauntlet') ? 'Computer' : VS_OPPONENT_NAMES[Math.floor(r()*VS_OPPONENT_NAMES.length)], deck: deckNameFromCounts((mode==='ai'||mode==='gauntlet') ? oppDeckCounts : DEFAULT_DECK, r), avatar: randomOpponentAvatar(r)};
+    if(mode==='pc') me.name = (myProfile && myProfile.name) ? myProfile.name+' (P1)' : 'Player 1';
+    matchState.opponentName = opp.name;
+    showVsScreen(me, opp).then(()=>{ if(matchState && matchState.mode==='pvp') aiActNow(); renderPlay(); const mm = matchState; if(mm && mm.aiArrivalEvents) waitForBoardEntrances(1400).then(()=> replayAiArrivalEvents(mm)); });
+    return;
+  }
+  renderPlay();
+}
+function restoreMatchReturnSpot(){
+  const s = matchReturnSpot; if(!s) return;
+  const apply = ()=>{ if(matchState) return;
+    matchReturnSpot = null;
+    if(currentTab !== s.tab || playSubTab !== s.sub || (s.map && conquestSelectedMap !== s.map)) return;
+    const main = document.querySelector('#view-play .conquest-main'), sub = document.querySelector('#playSubBody');
+    if(main && s.mainTop != null){ main.scrollTop = s.mainTop; main.scrollLeft = s.mainLeft || 0; }
+    if(sub && s.subTop != null) sub.scrollTop = s.subTop;
+    window.scrollTo(0, s.y); };
+  setTimeout(()=> requestAnimationFrame(apply), 30);
 }
 function noteMatchFx(ms, m){
   m = m || (typeof matchState !== 'undefined' ? matchState : null); if(!m) return;
@@ -8060,6 +8248,7 @@ function unitLightKindOf(c, d){
   if(c && (c.isLeader || c.gladiatorLeader || (matchState && c.uid === matchState.leaderUid))) return 'leader';
   return null;
 }
+function myPidInMatch(m){ return m.mode==='pc' ? (m.active||1) : (m.mode==='liveRanked' ? (m.liveMySeat||1) : 1); }
 function isEvoluteCardApp(d){ const e = (d && d.effects) || {}; return !!(e.evolute || e.evoluteAlpha || e.evoluteOmega); }
 function evoLegalBaseUids(m, defId){ try{ const pl = m.players[viewerHandPid(m)]; return (m.engine.evoBasesFor ? m.engine.evoBasesFor(pl, defId) : []).map(c=> c.uid); }catch(e){ return []; } }
 function evolvePlayOnto(handUid, targetUid, dropPoint){
@@ -8116,6 +8305,25 @@ function trCrownVfx(ev){
     gsap.timeline({onComplete:()=>{ sp.remove(); land(); }}).to(sp, {y: -30, scale: 1.3, duration: .22, ease: 'power2.out'})
       .to(sp, {x: (b.left + b.width / 2) - (a.left + a.width / 2), y: b.top - a.top - 6, scale: 1, duration: .55, ease: 'power2.inOut'}); }
   else land();
+}
+function unplayableReason(pl, d){
+  if(d.cardType==='equipment') return pl.playedThisTurn ? 'Already played this turn' : ((d.cost||0) > (pl.lumber||0) ? `Need ${(d.cost||0) - (pl.lumber||0)} more 🪵 Lumber · drag onto a unit to equip` : '⚒️ Drag onto one of your units to equip it');
+  if(d.cardType==='materia') return 'Materia: for crafting only';
+  if((pl.skipTurns||0) > 0) return '🔔 Stunned: you skip this turn';
+  if(d.darkSummon) return (pl.darkUsed||0) >= 1 && (pl.devilry||0) >= (d.devilryCost||0) ? 'Dark Summon already used this turn' : `Need ${Math.max(0, (d.devilryCost||0) - (pl.devilry||0))} more ★ Darkness`;
+  if(pl.playedThisTurn) return pl.hugeLock ? TX('ui.bloom2-why-huge')   : 'Already played this turn';
+  const need = [], short = (want, have, glyph, word)=>{ if((want||0) > (have||0)) need.push(`${want - (have||0)} more ${word || glyph}`); };
+  { const pr = Math.max(0, pl.pearls||0), gl = Math.max(0, (d.cost||0) - (pl.lumber||0)), gs = Math.max(0, (d.stoneCost||0) - (pl.stone||0));
+    if(pr > 0 && gl + gs > 0){ if(gl + gs > pr) need.push(TX('ui.en8-need-pearls', {n: gl + gs - pr})); }
+    else { short(d.cost, pl.lumber, '🪵', 'Lumber'); short(d.stoneCost, pl.stone, '🪨', 'Stone'); } }
+  short(d.graceCost, pl.grace, '🕊️', 'Grace');
+  try{ const pr = matchState.engine.prayerOf(pl); if((d.prayerReq||0) > pr) need.push(`${d.prayerReq - pr} more 🙏 Prayer`); }catch(e){}
+  short(d.devilryCost, pl.devilry, '★', 'Darkness ★');
+  short(d.metalCost, pl.metal, '🔩', 'Metal');
+  short(d.uraniumCost, pl.uranium, '☢️', 'Uranium');
+  if(need.length) return `Need ${need.join(' + ')}`;
+  if(isEvoluteCardApp(d)) return '🧬 ' + TX('ui.evo-no-base');
+  return 'Can’t play this right now';
 }
 function eng19DrawShown(ev){ const m = matchState; if(!m || !m._eng19HandHold || ev.uid == null || !m._eng19HandHold.has(ev.uid)) return;
   m._eng19HandHold.delete(ev.uid); try{ renderHand(); }catch(e){} }
@@ -9287,6 +9495,13 @@ async function resolveRoundCore(opts){
 function roundEndPauseMs(m){ try{ if(!m || m.mode === 'sandbox' || m.testKit) return 0; if(navigator.webdriver && !window.__bwRoundPause) return 0; }catch(e){} return Math.round(ROUND_END_PAUSE_MS / Math.max(0.25, (m && m.speedMult) || 1)); }
 function irrSkillName(p){ if(!p) return 'a skill'; if(p.key === 'trigger') return 'a trigger'; const pd = PASSIVE_DEFS.find(x=> x.key === p.key); return pd ? pd.label : p.key; }
 function matchHasMoonCards(m){ return matchHasDefWhere(m, '_hasMoon', e=> e.moonborn || e.fullMoon || e.fullMoonGrant || (e.transform && transformCondsOf(e.transform).includes('fullmoon'))); }
+function skyShadeOf(m, ph, tone){
+  if(tone !== 'night') return '';
+  try{ const pm = m.engine.getPhaseMode ? m.engine.getPhaseMode() : 'cycle'; if(pm !== 'cycle' && pm !== 'nightFirst') return '';
+    const PL = m.engine.getPhaseLen ? m.engine.getPhaseLen() : 3; if(PL < 2) return '';
+    const zs = m.engine.getZeitStart ? m.engine.getZeitStart() : null, rr0 = zs != null ? Math.max(0, (m.round||1) - zs) : Math.max(1, m.round||1) - 1, rip = (rr0 % PL) + 1;
+    return rip === 1 ? '1' : rip === PL ? '3' : '2'; }catch(e){ return ''; }
+}
 function skyStepFamily(t){ return (t === 'dawn' || t === 'day' || t === 'dusk') ? 'day' : t === 'night' ? 'night' : null; }
 function skyStepApply(sky, cls, elapsed){
   const d = SKY_STEP_MS + 'ms steps(24)';
@@ -9294,6 +9509,7 @@ function skyStepApply(sky, cls, elapsed){
   sky.className = cls;
   setTimeout(()=>{ if(sky.className === cls){ sky.style.transition = ''; sky.style.transitionDelay = ''; } if(skyStepEase && skyStepEase.to === cls && performance.now() - skyStepEase.t0 >= SKY_STEP_MS) skyStepEase = null; }, Math.max(0, SKY_STEP_MS - (elapsed||0)) + 120);
 }
+function pillTipHTML(head, lines){ return `<b class="pt-h">${escapeHtml(head)}</b>${(lines||[]).filter(Boolean).map(t=> `<span class="pt-l">${keywordizeHTML(escapeHtml(t))}</span>`).join('')}`; }
 function phaseTipLines(phase, m){
   if(phase === 'night') return [skillHiddenNow('nocturnal') ? 'Night falls over the field.' : 'Nocturnal units get stronger at night.'];
   if(phase === 'twilight') return [skillHiddenNow('nocturnal') || skillHiddenNow('diurnal') ? 'Neither day nor night.' : 'Nocturnal and Diurnal units are both strong.'];
@@ -9347,6 +9563,22 @@ function liveTideState0(e){
 function tideEvadeLive(m){ try{ return !!(m && m.engine && m.engine.tideEvadeOn && m.engine.tideEvadeOn()); }catch(e){ return false; } }
 function mistHidesMoon(m){ try{ return !!(m && matchHasMoonCards(m)); }catch(e){ return false; } }
 function refreshBfPills(m){ const el = document.getElementById('bfPills'); if(!el || !m) return; const t = document.createElement('div'); t.innerHTML = bfPillsHTML(m); const n = t.firstElementChild; if(n) el.innerHTML = n.innerHTML; }
+function fieldEnvBiome(key){ if(FIELD2_BIOME[key]) return FIELD2_BIOME[key]; if(/^fk-/.test(key)) return (FIELD_KIND_LOOK[key.slice(3)] || [0, 'forest'])[1];   return key === 'dark' ? 'cave' : (key === 'gale' || key === 'wind') ? 'alpine' : /tide|Spout/i.test(key) ? 'water' : /frost/.test(key) ? 'tundra' : (key === 'night' || key === 'twilight' || key === 'misty') ? 'cave' : 'ash'; }
+function fieldArtKeyOfRow(row, fr){
+  fr = fr || {}; const k = row && row.key;
+  if(row && row.as) return (FIELD_AS[row.as] || {}).art || null;
+  if(k === 'dark') return fr.dark === 'absolute' ? 'absolute' : fr.dark === 'pitch' ? 'pitch' : 'darkness';
+  if(k === 'permaTide') return fr.rapids ? 'rapids' : 'permatide';
+  if(k === 'boon' && row.selfish) return String(row.selfish).toLowerCase();
+  if(k === 'lumberEvery' && /every 2 rounds/.test(row.text || '')) return 'lumberrush';
+  const map = {gale:'gale', wind:'wind', cloudy:'cloudy', misty:'misty', night:'night', twilight:'twilight', highTide:'hightide', tideSpout:'tidespout',
+    swampFever:'swampfever', freezing:'freezing', frost:'frost', frostbite:'frostbite', sandstorm:'sandstorm', heatwave:'scorching', scorching:'scorching',
+    eruption:'eruption', lavaTide:'lavatide', petrify:'petrify', bossSurge:'surge', enemyOre:'mines', ashyAfter:'ashy', volcanoGlow:'volcanoglow', awash:'awash',
+    lumberEvery:'timber', midsummer:'midsummer', dusk:'dusk', restless:'restless', firstBlood:'firstblood', actions:'doubletime', collapse:'collapse'};
+  if(FIELD2[k]) return FIELD2[k].editor;
+  if(k === 'eruption'){ let v = false; try{ v = volcanoRulesOn(fr); }catch(e){} if(!v) return 'scorched'; }
+  return map[k] || null;
+}
 function fieldCondHoverHTML(key){
   const m = matchState; if(!m) return '';
   const fr = matchFieldRules(m) || {}, rows = matchFieldCondRows(m, fr).filter(r=> !key || r.key === key);
@@ -9484,6 +9716,8 @@ function battleEditCardId(el){
   if(!defs[id]){ const ov = (typeof matchDefsOverlay !== 'undefined' && matchDefsOverlay && matchDefsOverlay[id]) || null; id = (ov && ov.derivedFrom) || String(id).split('~')[0]; }
   return defs[id] ? id : null;
 }
+function avatarTitleLabel(av){ return (AVATAR_TITLES.find(t=>t.id===av.title) || AVATAR_TITLES[0]).label; }
+function ui16LookOf(kind, id){ const L = UI16_LOOKS[kind] || []; return L.find(x=> x.id === id) || L[0]; }
 function ui16LookName(kind, id){ return TX('ui.ui16-' + kind + '-' + ui16LookOf(kind, id).id); }
 function ui16LookUnlocked(o){
   if(!o) return false;
@@ -9502,6 +9736,10 @@ function ui16LookHint(o){
   if(o.firstWin) return TX('ui.ui16-hint-first-win');
   if(o.cards) return TX('ui.ui16-hint-cards', {n: o.cards});
   return TX('ui.ui16-hint-free');
+}
+function ui16NameHTML(av, name){
+  av = av || {}; const p = ui16LookOf('prefix', av.prefix), s = ui16LookOf('suffix', av.suffix);
+  return `${p.id !== 'none' ? `<span class="ui16-pre">${escapeHtml(TX('ui.ui16-prefix-' + p.id))}</span> ` : ''}<span class="ui16-nm">${cos2NameFxHTML(av, name || '')  }</span>${s.id !== 'none' ? ` <span class="ui16-suf">${escapeHtml(TX('ui.ui16-suffix-' + s.id))}</span>` : ''}`;
 }
 function ui16PlayerCardHTML(av, name, opts){
   av = av || {}; opts = opts || {};
@@ -9546,6 +9784,15 @@ function wireAvatarCustomizer(){
 }
 function cos2HighestMap(){ let h = -1; try{ mainConquestMaps().forEach((m, i)=>{ if(conquestMapCleared(m.id)) h = i; }); }catch(e){} return h; }
 function cos2RarColor(r){ const d = RARITY_DEFS.find(x=> x.key === r); return d ? d.color : '#8a8f98'; }
+function cos2NameFxHTML(av, name){
+  const it = av && typeof av.nameFx === 'string' ? COS.item('name-effect:' + av.nameFx) : null, fx = it && it.fx;
+  if(!fx) return escapeHtml(name);
+  let c = fx.colors || [];
+  if(fx.kind === 'gradient' && Array.isArray(av.nameGrad)){ const g = av.nameGrad.filter(x=> typeof x === 'string' && /^#[0-9a-f]{6}$/i.test(x)).slice(0, 3); if(g.length > 1) c = g; }
+  const cc = c.length === 2 ? [c[0], c[1], c[0]] : c;
+  const vars = cc.length === 1 ? `color:${cc[0]}` : cc.map((x, i)=> `--tfx-g${i + 1}:${x}`).join(';');
+  return vars ? `<span class="cos2-nfx" style="${vars}">${textFxHTML(name, fx.kind)}</span>` : textFxHTML(name, fx.kind);
+}
 function cos2DecoHTML(av){
   av = av || {}; const out = [];
   (Array.isArray(av.decor) ? av.decor : []).slice(0, 3).forEach((slug, i)=>{ const it = typeof slug === 'string' ? COS.item('decor:' + slug) : null; if(it) out.push(`<span class="cos2-deco is-d${i + 1}" aria-hidden="true">${cos2GlyphHTML(it)}</span>`); });
@@ -9637,6 +9884,11 @@ function cos2WardrobeChange(e){
   else return;
   try{ livePushProgress(false); }catch(err){}
 }
+function p3TileCls(id, where, pid, m){
+  const mineL = COS.myLook(), L = where === 'board' ? p3LookOf(pid, m) : mineL, sk = L.skins[id], f = L === mineL && where !== 'detail' ? p3TileFinish(id) : '';
+  if(where === 'board') return (sk || f ? ' p3-rim' : '') + (sk ? ' p3-skin p3s-' + sk.fx : '') + (f ? ' p3f-' + f : '');
+  const move = !!sk && where === 'detail' && sk.tier !== 'S1' && fxAtLeast('med') && !reducedMotion();
+  return (sk ? ' p3s p3s-' + sk.fx + (move ? ' p3s-move' : '') : '') + (f ? ' p3-sheen holo-' + f : ''); }
 function p3SideLook(el){ const pid = el.closest('#rowMine') ? 1 : el.closest('#rowEnemy') ? 2 : 0; return pid && lookModeOk(matchState) ? p3LookOf(pid) : null; }
 function p3FxOpts(){ return {level: fxAtLeast('med') ? '' : 'low', speed: (matchState && matchState.speedMult) || 1}; }
 function p3Landed(el){
@@ -9654,6 +9906,10 @@ function p3RivalLookIn(p){
   try{ if(!m.resolving && !m.over) renderMatchUI(); }catch(e){} }
 function p3Preview(el, it){ if(!el || !it || !fxAtLeast('low') || reducedMotion() || !window.FX || !FX.V || !FX.V.cardArrival) return;
   if(it.category === 'arrival') FX.V.cardArrival(el, p3Slug(it)); else if(it.category === 'farewell') FX.V.cardFarewell(el, p3Slug(it)); }
+function randomOpponentAvatar(rnd){
+  const r = rnd || Math.random; const chars = AVATAR_CHARACTERS.slice(0,3);
+  return {character: chars[Math.floor(r()*chars.length)].id, color: AVATAR_COLORS[Math.floor(r()*AVATAR_COLORS.length)].id, title: AVATAR_TITLES[Math.floor(r()*3)].id};
+}
 function victoryParade(rowId, upOverride){
   if(!fxAtLeast('low') || reducedMotion()) return 0;
   const row = typeof rowId === 'string' ? document.getElementById(rowId) : rowId; if(!row) return 0;
@@ -10834,6 +11090,7 @@ function bnNext(){
   const k = Math.max(0.5, (typeof matchState !== 'undefined' && matchState && matchState.speedMult) || 1), ms = Math.max(800, Math.round((n.ms || 1400) / Math.sqrt(k)));
   BN.t = setTimeout(()=>{ el.classList.add('bn-out'); BN.t = setTimeout(()=>{ el.remove(); bnNext(); }, 200); }, ms);
 }
+function battleNoticeClear(){ clearTimeout(BN.t); BN.q = []; BN.cur = null; document.querySelectorAll('.bn-host').forEach(e=> e.remove()); }
 function updateEnemyHandCount(m){
   const el = document.getElementById('enemyHandCount'); if(!el || !m || !m.players || !m.players[2]) return;
   const n = (m.players[2].hand || []).length, txt = `${n} 🃏`; if(EmojiStyle.textOf(el) === txt) return;

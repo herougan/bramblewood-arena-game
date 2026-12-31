@@ -48,7 +48,7 @@ function __bwLate(urls, fns, objs){
     if(window.bwLateIn(fight) || performance.now() - typed > 8000) return fn.apply(this, arguments);
     if(waiting) return true; waiting = true;
     const self = this, args = arguments, go = ()=>{ waiting = false; if(fn.apply(self, args) === false && refused) refused(); };
-    try{ showToast('Waking the woods…'); }catch(e){}
+    try{ showToast(TX('ui.opt5-waking')); }catch(e){}
     window.bwLateAll('appl00').then(go, go); return true; }; };
   // the file's own declaration takes the stand-in's place; it is handed the same this and arguments, and its return is the stand-in's
   for(const [part, list] of Object.entries(fns)) for(const name of list.split(' ')){

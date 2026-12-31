@@ -88,7 +88,7 @@ const ids = l => l.map(p => p.id);
   ok(!car.includes('m2c') && !car.includes('h'), '3. side map: a Yes card Claude\'s old fit list names (m2c) and a later-map pick (h) are not shown');
   ok(sp.idx.get('pk') === 0 && sp.car.find(p => p.id === 'pk').why === 'from Map 0', '3. side map: the pick\'s pill and why');
 }
-ok(/s === 'earlier' && p\.why \? ` title=/.test(fn('ui37TileHTML')), '3. the "Yes earlier" pill shows the why on hover');
+ok(/s === 'earlier' \? p\.why : ''/.test(fn('ui37TileHTML')), '3. the "Yes earlier" pill shows the why on hover');
 
 console.log(fail ? `carry1: ${pass} passed, ${fail} failed` : `carry1: ${pass} passed, 0 failed`);
 process.exit(fail ? 1 : 0);
