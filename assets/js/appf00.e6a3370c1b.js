@@ -206,7 +206,8 @@ function nmRefit(){ document.querySelectorAll('.nm[data-est]').forEach(el=>{ con
   delete el.dataset.est; }); }
 function nmPartsEm(parts){ let em = 0; for(const p of (parts || [])){ const m = /data-n="(\d+)"/.exec(p); em += m ? (+m[1] > 4 ? 2.1 : .9 * (+m[1]) + .35) : 1.3 * [...String(p).replace(/<[^>]*>/g, '')].length; } return Math.round((em * 1.04 + .2 * Math.max(0, (parts || []).length - 1)) * 100) / 100; }
 function amendCls(now, own){ now = Number(now)||0; own = Number(own)||0; return now > own ? 'amend-up' : now < own ? 'amend-down' : ''; }
-function amendNum(now, own){ const c = amendCls(now, own); return c ? `<span class="${c}">${now}</span>` : String(now); }
+function cfNum(n, c){ c = [c, String(n).length > 2 ? 'd3' : ''].filter(Boolean).join(' '); return c ? `<span class="${c}">${n}</span>` : String(n); }
+function amendNum(now, own){ return cfNum(now, amendCls(now, own)); }
 function shieldRunHTML(now, own, magic){
   if(!(now > 0) && !(own > 0)) return '';
   const c = amendCls(now, own), num = now !== 1;

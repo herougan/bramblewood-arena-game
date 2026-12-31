@@ -2,6 +2,20 @@
 - **Players:** on a slow phone's first visit the game is usable about 3.6 s sooner (19.0 -> 15.4 s); elsewhere level or a little sooner. The functions no start screen runs (about 2.8 MB of script) arrive later; a tap outside the front screen made before they are in is shown pressed and happens when they are.
 - **Numbers** (medians against batch f19f3d787, paint / button works / usable, seconds): weak phone first 1.5/16.3/19.0 -> 1.6/12.3/15.4, again 0.6/1.7/3.8 -> 0.6/2.5/3.0; good phone first 0.5/4.0/5.7 -> 0.5/3.0/5.7, again 0.4/1.9/3.5 -> 0.4/1.5/2.4; laptop (9 runs) first 0.3/1.6/1.6 -> 0.4/1.2/1.2, again 0.2/0.9/1.0 -> 0.2/0.8/0.8.
 - **Code:** `tools/build/cold.json` (measured by `tools/perf/start_cover.js --merge`), `chunk_app.js` writes `appc*` files, `cold_boot.js` loads them one at a time after the loading screen (all at once on a held tap) and stands in for them; `bramblewood-sw.js` keeps them; test `tests/opt5-2026-12-31.js`.
+## 2026-12-31 BATTLE3-a: the poison goo behind the numbers (with CARDFACE1)
+- **Players:** the poison pool on a unit, and the bubbles of a lethal dose, now lie behind the Attack and Health; the numbers stay clear.
+- **Refers to:** (a) Slay the Spire, exact numbers always readable (from memory) · (b) Visibility of system status (Nielsen).
+
+## 2026-12-31 RESULTS2: the won cards on a phone (with CARDFACE1)
+- **Players:** after a win on a phone, the won cards stand two or three in a row, with "Unlocked" and the rewards under them, not one narrow column beside an empty half. On a win that opens a map, "Next" and "Play again" share one solid row and the end of the list scrolls clear of it. The PC layout is as before.
+- **Refers to:** (a) Clash Royale, rewards in one look (from memory) · (b) Gestalt proximity.
+
+## 2026-12-31 Package CARDFACE1: the card face, Sword and heart (CARDFACE1-1)
+- **Players:** Attack stands in a sword shape at the lower left (coral rim), Health in a heart at the lower right (green rim), on every card at every size. A number a fight changed keeps its colour; a small green up or red down arrow sits at the shape's shoulder (no more chip). Magic, frost, fire and the other damage types fill the blade in their colour and set their mark on its tip. A building with no Attack shows a grey 0. On a phone's board the digits are about 13 px (were about 9). On a small card the Armor shield moved up, between the two shapes. (CARDFACE1-2.)
+- **Review fixes:** the change arrow no longer jumps onto the number when it bounces; the drag preview shows the shapes (a building its grey 0); a hidden enemy's heart tells no Shield, low Health or lethal Poison; won cards are at least 66 px and keep their scrolling list; the band behind "Next" takes the win screen's colour; both replays show the new shapes (a hurt unit's heart turns amber in the fight replay).
+- **Refers to:** (a) Hearthstone, each number has its own shape and corner (from memory) · (b) Never colour alone (WCAG 1.4.1). Read first: `docs/knowledge/card-frame-design.md`.
+- **Code:** one CARDFACE1 block in `arena_template.html` (one SVG picture per shape and state, no filter, no blur); the old number plates and their size rules are gone. Three digits are set smaller (`cfNum`).
+- **Speed (390 px, 4x CPU, best of 4, shared machine):** style + layout of the Codex 198 → 173 ms, of a board of 14 units 168 → 164 ms a render.
 
 ## 2026-12-31 Package OPT6: the game starts from the device (owner 12-30 23:58)
 - **Players:** from the second visit on, the game opens from the device: about 1 second without any connection (with its fonts and pictures seen before), and on a line whose first answer takes 9 seconds it no longer waits for it. A new release still shows at the next visit on a normal line; its pieces come behind the player's back, and "Update" always waits for the new version.

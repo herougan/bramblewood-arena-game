@@ -433,7 +433,7 @@ function deletedTileHTML(t){
   return `<div class="card-tile" style="cursor:default;">
     <div class="ico">${d.icon||'❔'}</div>
     ${nmHTML(d.name||t.id)}
-    <div class="stats"><span class="atk${(Number(d.attack)||0) <= 0 ? ' is-atk-zero' : ''}">⚔${d.attack||0}</span><span class="hp">❤${d.health||1}</span></div>
+    <div class="stats"><span class="atk${(Number(d.attack)||0) <= 0 ? ' is-atk-zero' : ''}"><i class="sg">⚔</i>${d.attack||0}</span><span class="hp"><i class="sg">❤</i>${d.health||1}</span></div>
     <div style="font-size:10px; color:var(--ink-muted); text-align:center; margin-top:4px;">${when}</div>
     <button class="btn small primary" style="width:100%; margin-top:6px;" data-restore="${t.id}">♻ Restore</button>
   </div>`;
@@ -2608,10 +2608,10 @@ function showPlacementPreview(row, side){
   ghost.className = 'board-card ghost-preview';
   ghost.setAttribute('data-flip-id', '__placement_ghost__');
   const [rA, rB] = rarityStops(d.rarity||'common');
-  ghost.innerHTML = `<div class="card-tile ${rarityTierClass(d.rarity)} ${biomeClass(d)}" style="--rarity-a:${rA}; --rarity-b:${rB}">
+  ghost.innerHTML = `<div class="card-tile ${cardFrameClasses(d, {})} ${rarityTierClass(d.rarity)} ${biomeClass(d)}" style="--rarity-a:${rA}; --rarity-b:${rB}">
     ${d.wait>0?`<div class="waitbadge" title="Wait — turns before it can act after being played">${pipsHTML('⏳', d.wait, 'wait')}</div>`:''}
     <div class="ico">${cardIcoHTML(d)}</div><div class="rarity-band"></div>${nmHTML(d.name||'', null, d.wait)  }
-    <div class="stats"><span class="atk${atkPlateCls(d)}${(Number(d.attack)||0) <= 0 ? ' is-atk-zero' : ''}">${atkGlyphOf(d)}${d.attack}</span><span class="hp">❤${d.health}</span>${armorRowOf(d)}</div>
+    <div class="stats"><span class="atk${atkPlateCls(d)}${(Number(d.attack)||0) <= 0 ? ' is-atk-zero' : ''}"><i class="sg">${atkGlyphOf(d)}</i>${cfNum(d.attack)}</span><span class="hp"><i class="sg">❤</i>${cfNum(d.health)}</span>${armorRowOf(d)}</div>
   </div>`;
   if(actualSide==='center'){
     const centerSlot = row.querySelector('.center-slot-empty');

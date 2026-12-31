@@ -2048,7 +2048,7 @@ function fieldResSideHTML(m, mine){
   return mine ? `<div class="field-res mine" id="fieldResMine">${pills}</div>` : `<div class="field-res enemy" id="fieldResEnemy">${pills}</div>`;
 }
 function crackStage(hp, maxHp){ const f = maxHp>0 ? hp/maxHp : 1; return f<=0.15 ? 3 : f<=0.33 ? 2 : f<=0.66 ? 1 : 0; }
-function atkPlateCls(d){ const k = atkElementOf(d); return k ? ' atk-' + (k === 'heat' ? 'fire' : k) : ''; }
+function atkPlateCls(d){ const k = atkElementOf(d); return k ? ' atk-el atk-' + (k === 'heat' ? 'fire' : k) : ''; }
 function deckPileStyle(n){
   const k = Math.min(6, Math.ceil((n||0) / 4)); if(!k) return '';
   const edges = Array.from({length:k}, (_, i)=> `${i+1}px ${i+1}px 0 ${i % 2 ? 'rgba(60,40,20,.85)' : 'rgba(236,214,170,.95)'}`);

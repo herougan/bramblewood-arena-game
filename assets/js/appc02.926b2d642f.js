@@ -2767,7 +2767,7 @@ function fogVeilHTML(f){
   return `<span class="fog-veil${cls}"${t != null ? ` style="animation-delay:-${Math.round(t)}ms"` : ''} aria-hidden="true"></span>`;
 }
 function fogScrubCard(el){
-  [...el.classList].forEach(k=>{ if(/^(is-(poisoned|bled|stunned|chained|frozen|asleep|paralyzed|blind|tipsy|confused|shocked|corroded|staggered|bound|invisible|invincible|toxic|petrified|low-hp|desperado)|has-shield)$/.test(k)) el.classList.remove(k); });
+  [...el.classList].forEach(k=>{ if(/^(pl1-lethal|is-(poisoned|bled|stunned|chained|frozen|asleep|paralyzed|blind|tipsy|confused|shocked|corroded|staggered|bound|invisible|invincible|toxic|petrified|low-hp|desperado)|has-shield)$/.test(k)) el.classList.remove(k); });
 }
 function vis3ShieldHTML(c, amt){
   const n = amt != null ? amt : vis3ShieldAmount(c); if(!(n > 0)) return '';

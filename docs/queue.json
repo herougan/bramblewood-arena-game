@@ -3719,11 +3719,11 @@
    "agent": "",
    "brief": "",
    "log": "",
-   "status": "queued",
-   "started": "",
-   "updated": "2026-12-30T23:24:41",
+   "status": "running",
+   "started": "2026-12-31T08:19:11",
+   "updated": "2026-12-31T08:19:11",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "BALROAD17",

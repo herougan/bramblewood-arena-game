@@ -2535,7 +2535,8 @@ function currentCardByUid(uid){
 }
 function pl2StatNum(el){ const m = /(-?\d+)\s*$/.exec((el && el.textContent || '').trim()); return m ? Number(m[1]) : null; }
 function pl2WrapNum(el){
-  const sp = el.querySelector('.amend-up, .amend-down'); if(sp){ sp.classList.add('pl2-num'); return sp; }
+  const sp = el.querySelector('.amend-up, .amend-down, .d3'); if(sp){
+    let i = sp.querySelector('.pl2-num'); if(!i){ i = document.createElement('span'); i.className = 'pl2-num'; i.textContent = sp.textContent; sp.textContent = ''; sp.appendChild(i); } return i; }
   const tn = [...el.childNodes].reverse().find(n=> n.nodeType === 3 && /\d/.test(n.nodeValue)); if(!tn) return null;
   const s = document.createElement('span'); s.className = 'pl2-num'; s.textContent = tn.nodeValue; el.replaceChild(s, tn); return s;
 }

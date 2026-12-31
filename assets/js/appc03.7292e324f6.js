@@ -3010,7 +3010,8 @@ function updateHqHpDisplay(side, hpOverride){
   const fill = el.querySelector('.castle-hp-bar-oncard-fill');
   if(fill) fill.style.width = Math.max(0,(hp/hq.maxHp)*100)+'%';
   const hpText = el.querySelector('.hp');
-  if(hpText) hpText.innerHTML = `<i class="sg">❤</i>${Math.max(0,hp)}`;
+  const own = (castleCharOf(m, pid) || {}).health;
+  if(hpText) hpText.innerHTML = `<i class="sg">❤</i>${hpStatHTML(Math.max(0,hp), hp, hq.maxHp, own != null ? own : hq.maxHp)}`;
   updateCastleCracks(el, hp, hq.maxHp);
   updateHpRibbon(side, hp);
   castleShieldSync(side, hpOverride!==undefined && m.displayHqShield ? m.displayHqShield[side] : undefined);

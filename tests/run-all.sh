@@ -741,6 +741,7 @@ run node tests/chestlab-2026-12-24.js   # 2026-12-24 (package CHESTVID1): the ch
 run node tests/uiux1e-2026-12-19.js   # 2026-12-19 (package UIUX1-E): the fight's hand fan, rails, Pass clear of the last card, one-column speed button, big centred board (browser part)
 run node tests/battle1-2026-12-25.js   # 2026-12-25 (package BATTLE1): Finish with no card left (same result), the reward still shows after Finish, both sides named on the centre strip
 run node tests/battle3-2026-12-30.js   # 2026-12-30 (package BATTLE3): numbers on the deck piles, no 0 cost pip, one pip height, number colours, unpremiered enemy skills hidden
+run node tests/cardface1-2026-12-31.js   # 2026-12-31 (package CARDFACE1): the card face's arrows, three digits, grey 0, poison layer, fogged heart
 run node tests/card2-2026-12-23.js   # 2026-12-23 (package CARD2, owner 07:37): card detail: no Spin / Flip, a slow flip on tap, generic vs your-copy vs opponent card, Level toggle to the highest unlocked, no dated notes
 run node tests/pricestep1-2026-12-23.js   # 2026-12-23 (package PRICESTEP1, REPRICE1219): tools/pipeline/price.js prices only the entries a new reading names, from today's table: one reading changes one line, a reading inside its interval or no new reading changes nothing, typed arrows / Daunt (lasting) / parameters name their own entries
 run node tests/cardstat2-2026-12-23.js   # 2026-12-23 (package CARDSTAT2, owner 15:02): Armor as shields between Attack and Health; green higher / red lower on faces, fight units and the bramble
