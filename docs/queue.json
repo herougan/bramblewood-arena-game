@@ -3850,6 +3850,20 @@
    "updated": "2026-12-31T10:44:14",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "OPT9",
+   "kind": "package",
+   "branch": "opt9b",
+   "worktree": "/home/claude/wt-opt9b",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T10:47:42",
+   "updated": "2026-12-31T10:47:42",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

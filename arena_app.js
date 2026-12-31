@@ -24753,8 +24753,19 @@ function bwGate(names, fn, when){ return function(){
 // ensureGroup(name) and then calls the real one the group script declares (a later script's function declaration replaces the stub). A source / inline build has no URLs: nothing moves.
 const BW_GROUP_URLS = /*BW-GROUP-URLS*/{}/*BW-GROUP-URLS-END*/, BW_GROUP_PENDING = {};
 let bwAdminGroupP = null;
+// 2026-12-31 (package OPT9): the effect files (FX.A to FX.H, then FX.V and the attack cut: 380 KB sent) come one after another once the loading screen is gone, or with the first effect asked for. Until then
+// fxHook and the fight's events play without them, as at Effects "None". The game's own patches on them run again when they are in; an open map gets its effects then.
+let bwFxP = null;
+function bwFx(){
+  return bwFxP || (bwFxP = ['fx-a', 'fx-b', 'fx-c', 'fx-d', 'fx-e', 'fx-f', 'fx-g', 'fx-h', 'boardfx'].reduce((p, k)=> p.then(()=> ensureGroup(k)), Promise.resolve()).then(()=>{
+    if(!BW_GROUP_URLS['fx-a']) return; // a source / inline build has them from the start
+    [fx9PatchFx, en2PatchInFlight, vis4PatchShieldFx, ui23InstallSkyFx, ui4PatchCastleShieldFx, installFxStylePicks, en3PatchGuardPull, res3InstallRankFlight, fix3WrapSproutPop].forEach(f=>{ try{ f(); }catch(e){} });
+    try{ const cv = document.getElementById('conquestCanvas'), map = CONQUEST_MAPS.find(m=> m.id === conquestSelectedMap); if(currentTab === 'play' && playSubTab === 'conquest' && !matchState && cv && cv.offsetParent && map) fxHook('mapShown', conquestShaderHost(), map, cv, loadConquestProgress()); }catch(e){}
+  }).catch(()=>{ setTimeout(()=>{ bwFxP = null; }, 30000); })); // not there: the game goes on without them, the next effect after half a minute asks again
+}
 function ensureGroup(name, retry){
   if(!BW_GROUP_URLS[name]) return Promise.resolve();
+  if(name === 'vfxreel') return bwFx().then(()=> bwGroupScript(name, retry));
   // 2026-12-30 (OPT1): the admin screens come with their tables. A table that does not load stops the opener: a window on empty
   // tables would publish wrong picks (review: m10's Yes as 1 yes / 0 no instead of 24 / 3). The next call tries again.
   // One promise for every admin call: a chain per call let "open the editor" finish ahead of the "close" asked before it.
@@ -61291,6 +61302,7 @@ function rainSync(m){
   FX.V.rain(bf, !!m && !m.over && bf.classList.contains('is-raining') && fxAtLeast('low') && !reducedMotion() && !covered && !bf.classList.contains('has-shader') && !storm, m && m.resolving);
 }
 function fxHook(name, ...args){
+  try{ if(!bwFxP && !document.getElementById('bwLoader')) bwFx(); }catch(e){} // OPT9 (caught: a call while the script loads runs above "let bwFxP")
   const FX = window.FX; if(!FX || reducedMotion() || fxLevel() === 'none') return;
   let env = null;
   FX_BATCHES.forEach(k=>{ const h = FX[k] && FX[k].hooks && FX[k].hooks[name]; if(typeof h !== 'function') return;
@@ -72657,7 +72669,7 @@ setTimeout(function runLoader(){ // after this script finishes, so every module-
   const fill = document.getElementById('bwLoaderFill'), stepEl = document.getElementById('bwLoaderStep');
   let pct = 0, shadersDone = false, closed = false;
   const add = (n, label)=>{ pct = Math.min(100, pct + n); if(fill) fill.style.width = pct.toFixed(0) + '%'; el.setAttribute('aria-valuenow', String(Math.round(pct))); if(label && stepEl) stepEl.textContent = label; maybeClose(); };
-  const close = ()=>{ if(closed) return; closed = true; if(fill) fill.style.width = '100%'; el.classList.add('is-done'); setTimeout(()=> el.remove(), 500); try{ window.SplashStage && SplashStage.play(); }catch(e){} };
+  const close = ()=>{ if(closed) return; closed = true; if(fill) fill.style.width = '100%'; el.classList.add('is-done'); setTimeout(()=> el.remove(), 500); setTimeout(bwFx, 300); try{ window.SplashStage && SplashStage.play(); }catch(e){} };
   // 2026-12-31 (OPT3): the screen has been up since the first paint, so its shortest time counts from the page's start (it was 0.7 s more after the game was ready); a device
   // that has compiled the shaders once (its browser keeps them) does not wait for them again
   let warm = false; try{ warm = localStorage.getItem('bw_loader_warm_v1') === '1'; }catch(e){}

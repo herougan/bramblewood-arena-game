@@ -46,14 +46,11 @@ function layer(cls, html, host){
   if(!host) try{ Object.defineProperty(e, 'offsetParent', {value: document.body, configurable: true}); }catch(err){} // a fixed overlay is always shown (PERF2)
   return e;
 }
-const cssDone = new Set();
-function css(key, text){
-  if(cssDone.has(key)) return; cssDone.add(key);
-  let s = document.getElementById('fx-' + TAG + '-style');
-  if(!s){ s = document.createElement('style'); s.id = 'fx-' + TAG + '-style'; document.head.appendChild(s);
-    s.textContent = `.fx${TAG}{position:fixed; left:0; top:0; pointer-events:none; z-index:1200;}\n`; }
-  s.textContent += '\n/* ' + key + ' */\n' + text;
-}
+// 2026-12-31 (OPT9): the rules a file adds while it is read go in together, once (each css() parsed the whole growing sheet again: 151 times over the nine files); a later one gets a small sheet of its own behind it
+const cssDone = new Set(); let cssEl = null, cssQ = [`.fx${TAG}{position:fixed; left:0; top:0; pointer-events:none; z-index:1200;}\n`];
+function cssAdd(text){ const s = document.createElement('style'); s.textContent = text; if(cssEl) cssEl.after(s); else{ s.id = 'fx-' + TAG + '-style'; document.head.appendChild(s); } cssEl = s; }
+function css(key, text){ if(cssDone.has(key)) return; cssDone.add(key); text = '\n/* ' + key + ' */\n' + text; if(cssQ) cssQ.push(text); else cssAdd(text); }
+Promise.resolve().then(()=>{ const q = cssQ; cssQ = null; cssAdd(q.join('')); });
 Object.assign(M, {css, layer, later, wait, centre, tileOf, rnd});
 M.hooks = M.hooks || {};
 const RM = ()=>{ try{ return !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){ return false; } };

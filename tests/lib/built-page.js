@@ -33,13 +33,13 @@ function readBuilt(file){
   html = html.replace(/<script src="assets\/js\/(lib-[^"]+)" onerror="bwPartMissing\(this\)"><\/script>/g, (m, f)=> script(text(f)));
   // the engine block
   const E = /<script id="bwEngineBlock" src="assets\/js\/([^"]+)"[^>]*><\/script>((?:\n<script src="assets\/js\/[^"]+"[^>]*><\/script>)*)/;
-  html = html.replace(E, (m, first, rest)=> '<script id="bwEngineBlock">\n' + [first].concat([...rest.matchAll(/src="assets\/js\/([^"]+)"/g)].map(x=> x[1])).map(text).join('\n') + '\n</script>');
+  html = html.replace(E, (m, first, rest)=> '<script id="bwEngineBlock">\n' + [first].concat([...rest.matchAll(/src="assets\/js\/([^"]+)"/g)].map(x=> x[1])).flatMap(f=> /^fx\./.test(f) ? [f].concat(js(/^fx-[a-h]\./).sort()) : [f]) /* 2026-12-31 (OPT9): the late effect files, back in their place */.map(text).join('\n') + '\n</script>');
   // 2026-12-07 (package AUDIT2): the app loads its two big tables (skill costs, reference decks) from assets/js data files on first use; a test that evaluates the page text gets them inline ahead of the app, so they are there from the start
   const data = js(/^(skill-costs|ref-decks)\.[0-9a-f]+\.js$/).map(f=> script(text(f))).join('\n');
   // 2026-12-09 (package LOAD2): the deferred screen groups (assets/js/grp-<name>.<hash>.js) go behind the app text, in the same script: their function declarations replace the app's stubs, so a test that reads or evaluates the page sees the whole app
   const groups = js(/^grp-(?!vfxreel).*\.[0-9a-f]+\.js$/) /* 2026-12-25 (VFXREEL1): not the Admin effects reel, it is the Effects Lab's demos, no part of the app */ .map(f=> '\n' + text(f)).join('');
   const block = '<script id="bwAppBlock">\n' + appText() + groups + '\n</script>';
-  html = html.replace(/<script id="bwBuild">[\s\S]*?<\/script>[\s\S]*<script src="assets\/js\/boardfx\.[^>]*><\/script>/, ()=> data + '\n' + block);
+  html = html.replace(/<script id="bwBuild">[\s\S]*?<\/script>[\s\S]*<script id="bwAppBlock" src=[^>]*><\/script>/, ()=> data + '\n' + block);
   return html;
 }
 if(!fs.__bwBuiltPatched && !process.env.BW_RAW_PAGE){

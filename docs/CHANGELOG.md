@@ -3,6 +3,11 @@
 - **Changed to see:** new players see the front screen at once, without the loader and without the title dressing letter by letter; until the app arrives its words are English and emoji use the system font.
 - **Refers to:** (a) Poki's guide: play within seconds (from memory) · (b) Visibility of system status (Nielsen).
 - **Code:** `pieces.first_screen` (the first screen's rules copied to the head, the big sheet after the markup), a static form in `arena_template.html` that `renderEntranceAuth` keeps; tests `opt5a`, `opt5b`.
+## 2026-12-31 Package OPT9: the effects come after the first screen (owner 12-30 23:58)
+- **Players:** the first screen reads 0.4 MB less (3.12 to 2.73; code 10.2 to 8.6 MB). The nine effect files (FX.A to FX.H, then FX.V with the attack cut) come one after another once the loading screen is gone; a fight that starts sooner plays without them, as at Effects "None", and an open map gets its effects when they arrive.
+- **Also:** an effect file writes its styles once when it is read; it did so rule by rule, and each time the browser parsed the whole growing sheet again (151 times in nine files, 50-170 ms a file on a weak phone; now under 50). The 1,260 rules are the same, in the same order.
+- **How:** `bwFx()` in arena_app.js loads them as group files; the game's nine patches on them are put on again afterwards. `tests/opt9-2026-12-31.js` plays three rounds with the files blocked. The ceilings in `tools/audit/budget.json` came down with it (script 10.4 to 8.9 MB, first download 3.32 to 2.81 MB).
+- **Refers to:** (a) Hearthstone's client: the board first, its extras after · (b) load what the player will see next.
 
 ## 2026-12-31 Package OPT8: the first fight's pictures (owner 12-30 23:58)
 - **Players:** the first fight downloads 78 KB instead of 1,184 KB, and Map 1's page 197 instead of 315 (`tools/emoji/order.py` plays two rounds on Maps 0-3 and puts what it sees in one sheet; the fight asked for nine sheets for twenty symbols). On Map 20 a fight with new cards takes 586 KB.

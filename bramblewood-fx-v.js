@@ -93,14 +93,11 @@ const rnd = (a, b)=> a + Math.random()*(b - a);
 const call = fn=>{ try{ fn && fn(); }catch(e){} };
 const later = (fn, ms)=>{ const g = G(), run = ()=> call(fn); if(g) g.delayedCall(Math.max(0, ms|0)/1000, run); else setTimeout(run, Math.max(0, ms|0)); };
 const wait = ms=> new Promise(res=> later(res, ms));
-const cssDone = new Set();
-function css(key, text){
-  if(cssDone.has(key)) return; cssDone.add(key);
-  let s = document.getElementById('fx-' + TAG + '-style');
-  if(!s){ s = document.createElement('style'); s.id = 'fx-' + TAG + '-style'; document.head.appendChild(s);
-    s.textContent = `.fx${TAG}{position:fixed; left:0; top:0; pointer-events:none; z-index:1200;}\n`; }
-  s.textContent += '\n/* ' + key + ' */\n' + text;
-}
+// 2026-12-31 (OPT9): the rules a file adds while it is read go in together, once (each css() parsed the whole growing sheet again: 151 times over the nine files); a later one gets a small sheet of its own behind it
+const cssDone = new Set(); let cssEl = null, cssQ = [`.fx${TAG}{position:fixed; left:0; top:0; pointer-events:none; z-index:1200;}\n`];
+function cssAdd(text){ const s = document.createElement('style'); s.textContent = text; if(cssEl) cssEl.after(s); else{ s.id = 'fx-' + TAG + '-style'; document.head.appendChild(s); } cssEl = s; }
+function css(key, text){ if(cssDone.has(key)) return; cssDone.add(key); text = '\n/* ' + key + ' */\n' + text; if(cssQ) cssQ.push(text); else cssAdd(text); }
+Promise.resolve().then(()=>{ const q = cssQ; cssQ = null; cssAdd(q.join('')); });
 function layer(cls, html, host){
   const e = document.createElement('div'); e.className = 'fx' + TAG + ' ' + (cls || ''); e.setAttribute('aria-hidden', 'true');
   if(html) e.innerHTML = html; if(host) e.style.position = 'absolute'; (host || document.body).appendChild(e);
