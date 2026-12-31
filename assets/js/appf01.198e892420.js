@@ -892,7 +892,7 @@ function saveResumeSnapshot(){
   if(m.mode === 'coop') return gdSaveRun(m);
   if(m.over || m.resultDecided){ clearResumeSnapshot(); return; }
   matchUidOf(m);
-  try{ const snap = {savedAt: Date.now(), log: (m.log||[]).slice(-60), coin: m.engine && m.engine.coinHolder ? m.engine.coinHolder() : undefined  }; RESUME_FIELDS.forEach(k=>{ if(m[k]!==undefined) snap[k] = m[k]; });
+  try{ const snap = {savedAt: Date.now(), log: (m.log||[]).slice(-60), coin: m.engine && m.engine.coinHolder ? m.engine.coinHolder() : undefined  , tiles: m.engine && m.engine.getFloors ? m.engine.getFloors() : undefined  }; RESUME_FIELDS.forEach(k=>{ if(m[k]!==undefined) snap[k] = m[k]; });
     const ov = (typeof matchDefsOverlay !== 'undefined' && matchDefsOverlay) || {}, js = JSON.stringify(snap); snap.defsOverlay = {};
     Object.keys(ov).forEach(k=>{ if(js.includes('"' + k + '"')) snap.defsOverlay[k] = /^data:/.test(ov[k].art || '') ? Object.assign({}, ov[k], {art: null}) : ov[k]; });
     if(m.finishing) snap.speedMult = m._finishSpeed;
@@ -2597,8 +2597,9 @@ function w2SkillVfx(ev){
 }
 function devilPayVfx(ev){
   if(ev && matchState && ['amore', 'amoreBroken', 'lumberBurn', 'fireHit'].includes(ev.type)) return skills2Vfx(ev);
-  if(!ev || !matchState || (ev.type !== 'penance' && ev.type !== 'bloodTithe' && ev.type !== 'ambush')) return;
+  if(!ev || !matchState || (ev.type !== 'penance' && ev.type !== 'bloodTithe' && ev.type !== 'ambush' && ev.type !== 'injury')) return;
   const snd = k=>{ try{ SoundKit[k] && SoundKit[k](); }catch(e){} };
+  if(ev.type === 'injury'){ w2Later(520, ()=>{ const el = boardCardEl(ev.uid); if(!el) return; snd('thud'); try{ dnFloat(el, ev.dmg, {}); updateCardHpDisplay(ev.uid); }catch(e){} }); return; }
   if(ev.type === 'ambush') return;
   w2Later(ev.type === 'bloodTithe' && !ev.castle ? 520 : 480, ()=>{
     const el = (ev.type === 'bloodTithe' && !ev.castle) ? boardCardEl(ev.targetUid) : hqTileEl(ev.side);

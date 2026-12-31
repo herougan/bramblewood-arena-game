@@ -661,9 +661,6 @@ const FUTURE_MAPS = [
 const POSITION_BEAM_AIM_MS = {centre: 620, side: 520, edge: 760};;
 const STATUS_ORBIT = {stun:'★', stunOnHit:'★', stagger:'✦', tipsy:'🫧', bludgeon:'🔨'};;
 const VIS3_PIP_OFF = new Map();;
-const EQ_KIND_NAME = {ice:()=> TX('ui.eq-kind-ice'), lava:()=> TX('ui.eq-kind-lava'), poison:()=> TX('ui.eq-kind-poison'), gas:()=> TX('ui.eq-kind-gas'), rubble:()=> TX('ui.eq-kind-rubble'),
-  trap:()=> TX('ui.tiles1-kind-trap'), scorch:()=> TX('ui.eq-kind-lava'), deepWater:()=> TX('ui.tiles1-kind-deep-water'), mud:()=> TX('ui.tiles1-kind-mud'), highGround:()=> TX('ui.tiles1-kind-high-ground'),
-  spores:()=> TX('ui.tiles1-kind-spores'), camouflage:()=> TX('ui.tiles1-kind-camouflage'), stage:()=> TX('ui.tiles1-kind-stage')};;
 const VIS3_UNIT_HPBAR = false;;
 const ENG32_TILTS = [-5, -3, 3, 5];;
 const W2_BROKE_NAME = {armor:'Armor', flying:'Flying', swimmer:'Swimmer', burrow:'Burrow', trigger:'a trigger'};;
