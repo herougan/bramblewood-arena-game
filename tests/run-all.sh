@@ -789,5 +789,6 @@ run node tests/e2e/opt2_wallet_2026_12_31.js   # 2026-12-31 (package OPT2 part B
 run node tests/e2e/opt2_leave_2026_12_31.js   # 2026-12-31 (package OPT2 part B; playwright): a save under way when the tab closes still reaches the server
 run node tests/packhold1-2026-12-30.js   # 2026-12-30 (package PACKHOLD1; playwright): Done is held (its border fills) and skips to every card of every waiting pack, Next goes on; tap, keyboard, screen reader
 run node tests/lag4-2026-12-31.js   # 2026-12-31 (package LAG4): no rule on the style attribute, the hand's variables on its row, nothing asks for frames forever, emoji offsets from the table
+run node tests/lag6-2026-12-31.js   # 2026-12-31 (package LAG6): what a page change must not do; the packs' cards in one walk
 run node tests/editmap1-2026-12-31.js   # 2026-12-31 (package EDITMAP1; playwright): Swarm (skill), every Type in the editor's lists, the skill lists by map (tick box, New / Suggested carry / Carried / Not suggested), the map window's red border
 run node tests/opt6-2026-12-31.js   # 2026-12-31 (package OPT6; playwright, HTTPS): the service worker: second visit from the device, offline, a slow line, a new release, the Update button, an old tab's pieces, the off switch

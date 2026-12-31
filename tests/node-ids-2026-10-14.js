@@ -114,7 +114,7 @@ ok(cloudEd.patches['20-5'].requires[0] === '20-4' && cloudEd.patches['20-4'].req
 ok(M.migrateStoredNodeValue('bramblewood_conquest_progress_v1', JSON.stringify({completed:['mf:f-1']})) === JSON.stringify({completed:['mf:1-1']}), 'a pulled progress blob');
 ok(/function cloudCardData\(r\)\{ const d = cloudCardData0\(r\); if\(d && d\.source && d\.source\.kind === 'map'/.test(src), 'cloud card rows: source.node translated');
 ok(/mapLayoutOverrides\[m\[1\]\] = migrateLayoutPositions\(m\[1\], r\.data\.positions\)/.test(src) && /nodeEdits\[mapId\] = migrateNodeEditSet\(mapId, r\.data\.edits\)/.test(src), 'cloud layout / node-edit rows translated on load');
-ok(/const sf1Now = [^\n]*migrateStoredNodeValue\(n, v\)/.test(src) && (src.match(/progressUnionCloud\((cloud|there)\)/g) || []).length === 2 && /const cloud = sf1Now\(row\.data\)/.test(src) && /const there = sf1Now\(data\.data\)/.test(src), 'both cloud progress reads translate too'); // 2026-12-31: OPT2 moved it into sf1Now
+ok(/const sf1Now = [^\n]*migrateStoredNodeValue\(n, v\)/.test(src) && (src.match(/(?<!function )progressUnionCloud\((cloud|there)\)/g) || []).length === 2 && /const cloud = sf1Now\(row\.data\)/.test(src) && /const there = sf1Now\(data\.data\)/.test(src), 'both cloud progress reads translate too'); // 2026-12-31: OPT2 moved it into sf1Now
 ok(/hashStr\(`\$\{mapId\}:\$\{legacyNodeKey\(mapId, n\.key\)\}`\)/.test(src), 'map scatter still seeded from the old keys');
 
 // --- canonical card sources point at real fights

@@ -16,6 +16,12 @@
 - **Refers to:** (a) Hearthstone, each number has its own shape and corner (from memory) · (b) Never colour alone (WCAG 1.4.1). Read first: `docs/knowledge/card-frame-design.md`.
 - **Code:** one CARDFACE1 block in `arena_template.html` (one SVG picture per shape and state, no filter, no blur); the old number plates and their size rules are gone. Three digits are set smaller (`cfNum`).
 - **Speed (390 px, 4x CPU, best of 4, shared machine):** style + layout of the Codex 198 → 173 ms, of a board of 14 units 168 → 164 ms a render.
+## 2026-12-31 Package LAG6: opening a page (owner 12-30 23:58)
+- **Players:** pages open sooner. The first tap on the Shop answers after 42 ms instead of 173 (it worked out every pack's cards twenty times), on the Codex after 133 instead of 283 (one run each on the test machine; a weak phone takes about four times that).
+- **Page changes:** the page you leave is no longer laid out once more, the map's name bar is not measured while the map is away, the Energy count asks for a button without laying the page out, and the Codex remembers its sleeve's proportions on the device.
+- **Admin, card editor:** each change of the form redraws in less than half the time (another card 169 to 73 ms, the tick box 126 to 55, a new skill 213 to 79): the skill lists look the map up once a redraw (it was once a skill), and the preview no longer shows "This card has no species" at every keystroke.
+- **Tools:** `tools/perf/restyles.js` counts what a turn restyles (`--selectors`: what matching costs).
+- **Refers to:** (a) Hearthstone's collection: the page is there when the finger lifts · (b) read the layout once a frame, after writing.
 
 ## 2026-12-31 Package OPT6: the game starts from the device (owner 12-30 23:58)
 - **Players:** from the second visit on, the game opens from the device: about 1 second without any connection (with its fonts and pictures seen before), and on a line whose first answer takes 9 seconds it no longer waits for it. A new release still shows at the next visit on a normal line; its pieces come behind the player's back, and "Update" always waits for the new version.
