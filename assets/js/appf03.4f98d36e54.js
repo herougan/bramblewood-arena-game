@@ -209,6 +209,7 @@ function fxLevelSetting(){
 function bwDrawSoon(fn){ if(drawSoonQ){ drawSoonQ.add(fn); return; } drawSoonQ = new Set([fn]);
   setTimeout(()=> requestAnimationFrame(t=>{ const q = drawSoonQ; drawSoonQ = null; q.forEach(f=>{ try{ f(t); }catch(e){} }); }), mapCanvasGap() - 14); }
 function mapCanvasGap(){ const n = performance.now(); if(n - mapGapAt > 250){ mapGapAt = n; try{ mapGapW = innerWidth; }catch(e){} } try{ return (mapGapW < 768 || FX_ORDER.indexOf(fxLevelShown()) < 3) ? 48 : 32; }catch(e){ return 32; } }
+function vs1Unfiltered(){ const f = codexFilter; return !(f.q || f.archetype || f.mechLine || f.phylum || f.animal || f.rarity || f.sub || f.series || f.kind || f.showTest || codexSkillsChosen().length); }
 function nearMapIds(){ const main = mainConquestMaps(), last = loadLastMap(), i = main.findIndex(m=> last && m.id === last.map); return [...new Set([last && last.map, (main[Math.max(0, i)] || {}).id, (main[i + 1] || {}).id].filter(Boolean))]; }
 function warmCardArt(){
   const defs = getCardDefs(), mine = [], rest = [], add = (list, id)=>{ const d = defs[id]; if(d && d.art && !/^data:/.test(d.art) && !warmedArt.has(d.art) && !mine.includes(d.art) && !list.includes(d.art)) list.push(d.art); };

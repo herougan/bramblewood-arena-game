@@ -183,6 +183,7 @@ function applyFxStyle(){
   }catch(e){}
 }
 function cfDefaults(){ return {archetype:'', animal:'', phylum:'', rarity:'', mechLine:'', skills:[], sort:'cost', dir:'asc'}; }
+function vs1PocketHTML(where){ return `<div class="al-slot cx-pocket" role="img" aria-label="${escapeAttr(TX('ui.vs1-pocket', {where}))}"><b aria-hidden="true">?</b><small aria-hidden="true">${escapeHtml(where)}</small></div>`; }
 function bwArtRetryAll(){
   if(document.hidden || navigator.onLine === false) return;
   bwArtRetry.forEach(img=>{ bwArtRetry.delete(img); const u = img.getAttribute('src'); if(!img.isConnected || !u) return;
@@ -2146,8 +2147,9 @@ function villageState(){
   if(S.at.camp > 1 && expeditionOpen()) S.at.gate = 2;
   return S;
 }
+function lateReady(){ return !window.bwLateIn || bwLateIn(); }
 function villageLit(){
-  const lit = {}; if(!villageLate()) return lit; const put = (k, f, go)=>{ try{ if(!lit[k] && f()) lit[k] = go; }catch(e){} };
+  const lit = {}; if(!lateReady()) return lit; const put = (k, f, go)=>{ try{ if(!lit[k] && f()) lit[k] = go; }catch(e){} };
   put('camp', ()=> tabOpen('nest') && nestState().eggs.some(e=> e.hatchAt && e.hatchAt <= Date.now()), ()=> switchTab('nest'));
   put('notice', ()=> tabOpen('quests') && claimableQuestCount() > 0, ()=> openQuestsModal());
   put('notice', ()=> tabOpen('quests') && scaleTrailClaimable(), ()=> openQuestsModal('scales'));

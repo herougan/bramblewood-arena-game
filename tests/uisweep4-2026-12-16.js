@@ -17,8 +17,8 @@ const L = require('./../tools/modesweep/lib.js');
   ok(await pg.evaluate(()=> document.querySelectorAll('#toastHost .toast').length) === 1, 'a phone keeps one toast at a time');
   await pg.evaluate(()=>{ document.querySelectorAll('#toastHost .toast').forEach(t=> t.remove()); showToast('boom', 'error'); showToast('later', 'ok'); });
   ok(await pg.evaluate(()=> [...document.querySelectorAll('#toastHost .toast')].map(t=> t.textContent).join()) === 'boom', 'an ordinary toast never pushes an error out (it waits)');
-  // the scan finds what it should: two planted buttons that overlap (so a clean run means something); 2026-12-31 (VILLAGE2): over the village, which fills the window
-  await pg.evaluate(()=>{ switchTab('home'); const d = document.createElement('div'); d.innerHTML = '<button style="position:fixed;z-index:200;left:20px;top:300px;width:120px;height:40px">Planted A</button><button style="position:fixed;z-index:200;left:50px;top:310px;width:120px;height:40px">Planted B</button>'; document.body.appendChild(d); window.__plant = d; });
+  // the scan finds what it should: two planted buttons that overlap (so a clean run means something); 2026-12-31 (VILLAGE2): in one layer of their own, over the village
+  await pg.evaluate(()=>{ switchTab('home'); const d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;z-index:200;pointer-events:none'; d.innerHTML = '<button style="position:absolute;pointer-events:auto;left:20px;top:300px;width:120px;height:40px">Planted A</button><button style="position:absolute;pointer-events:auto;left:50px;top:310px;width:120px;height:40px">Planted B</button>'; document.body.appendChild(d); window.__plant = d; });
   const hit = await pg.evaluate(FIND); ok(hit.some(x=> x.kind === 'overlap' && /Planted/.test(x.msg)), 'the scan reports two planted overlapping buttons');
   await pg.evaluate(()=> window.__plant.remove());
   // Map 11 at 390 with a save that reached it: no two stops (icon + label) touch

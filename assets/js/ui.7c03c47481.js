@@ -367,18 +367,18 @@ function loadPack(code){
   });
 }
 const restIn = {};
-function loadRest(code, again){
-  if(!packUrl(code, 'rest') || restIn[code] || lang !== code) return; restIn[code] = 1;
-  (typeof window.bwLateAll === 'function' ? window.bwLateAll().catch(()=>{}) : Promise.resolve()).then(()=>{
-    const s = document.createElement('script'); s.src = packUrl(code, 'rest') + (again ? '&r=' + Date.now() : ''); s.async = true;
-    s.onload = ()=>{ if(lang !== code) return; trPack = null; applying = true; try{ walk(document.body); } finally { applying = false; } };
-    s.onerror = ()=>{ s.remove(); restIn[code] = 0; setTimeout(()=> loadRest(code, true), 15000); };
-    document.head.appendChild(s); });
+const getRest = (code, q)=> restIn[code] || (restIn[code] = new Promise((res, rej)=>{ const s = document.createElement('script'); s.src = packUrl(code, 'rest') + (q || ''); s.async = true;
+  s.onload = ()=>{ trPack = null; res(); }; s.onerror = ()=>{ s.remove(); restIn[code] = 0; rej(new Error('language: ' + code)); }; document.head.appendChild(s); }));
+function loadRest(code, q){
+  if(!packUrl(code, 'rest') || restIn[code] || lang !== code) return;
+  (typeof window.bwLateAll === 'function' ? window.bwLateAll().catch(()=>{}) : Promise.resolve()).then(()=> getRest(code, q)).then(()=>{ if(lang !== code) return; applying = true; try{ walk(document.body); } finally { applying = false; } },
+    ()=> setTimeout(()=> loadRest(code, '&r=' + Date.now()), 15000));
 }
 const listeners = [];
 async function set(code){
   if(!LANGS.some(l=> l.code === code)) code = 'en';
   const p = await loadPack(code);
+  if(p && packUrl(code, 'rest') && typeof window.bwLateIn === 'function' && window.bwLateIn()) await getRest(code).catch(()=>{});
   lang = (code === 'en' || p) ? code : 'en'; pack = lang === 'en' ? null : p;
   try{ localStorage.setItem(KEY, lang); }catch(e){}
   document.documentElement.lang = lang;

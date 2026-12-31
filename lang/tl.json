@@ -2706,8 +2706,6 @@
  "The water is still. Something down there remembers you.": "Tahimik ang tubig. May isang bagay sa ilalim na nakakaalala sa iyo.",
  "The wildfire front burns {name}: {n} 🔥 fire damage.": "Sinunog ng harap ng sunog si {name}: {n} 🔥 pinsalang apoy.",
  "The wind spins the sand into a pillar and walks it straight at you.": "Pinaiikot ng hangin ang buhangin hanggang maging haligi, saka ito pinalalakad nang diretso sa iyo.",
- "The world opens up: every map you can reach is along the top, and the 🧭 shows them all.": "Bumubukas ang mundo: nasa itaas ang bawat mapang maaabot mo, at ipinapakita ng 🧭 ang lahat.",
- "The world opens up: every map you can reach is on the left, and the 🧭 shows them all.": "Bumubukas ang mundo: nasa kaliwa ang bawat mapang maaabot mo, at ipinapakita ng 🧭 ang lahat.",
  "Their bramble has a passive of its own.": "May sariling passive ang dawag nila.",
  "Their Evasive units dodge 2 in 3, not 1 in 2.": "Umiiwas ang mga yunit nilang Mailap 2 sa 3, hindi 1 sa 2.",
  "Their Evasive units dodge 2 in 3, not 1 in 2. Theirs only: on while at least half their deck is Tundra, Taiga or Frost.": "Umiiwas ang mga yunit nilang Mailap 2 sa 3, hindi 1 sa 2. Para sa kanila lang: bukas habang kalahati man lang ng deck nila ay Tundra, Taiga o Hamog na Yelo.",
@@ -7559,5 +7557,14 @@
  "Map {n} · {i}/{m}": "Mapa {n} · {i}/{m}",
  "What can be inside": "Ano ang puwedeng laman",
  "Chance for each card": "Tsansa sa bawat baraha",
- "Turn it over": "Baligtarin"
+ "Turn it over": "Baligtarin",
+ "Sort the book by": "Ayusin ang aklat ayon sa",
+ "By map": "Ayon sa mapa",
+ "By pack": "Ayon sa pack",
+ "{n} met · {count} owned · {all} in all": "{n} nakita · {count} sa iyo · {all} lahat",
+ "Fight {n}": "Laban {n}",
+ "Map reward": "Gantimpala",
+ "Not met yet: {where}": "Hindi pa nakikita: {where}",
+ "You own every card here": "Nasa iyo na ang lahat ng card dito",
+ "The world opens up: tap the map's name to pick another map, or 🧭 to see them all.": "Bumubukas ang mundo: i-tap ang pangalan ng mapa para pumili ng iba, o ang 🧭 para makita lahat."
 }

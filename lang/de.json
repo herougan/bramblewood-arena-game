@@ -2704,8 +2704,6 @@
  "The water is still. Something down there remembers you.": "Das Wasser liegt still. Etwas dort unten erinnert sich an dich.",
  "The wildfire front burns {name}: {n} 🔥 fire damage.": "Die Feuerfront verbrennt {name}: {n} 🔥 Feuerschaden.",
  "The wind spins the sand into a pillar and walks it straight at you.": "Der Wind dreht den Sand zu einer Säule und schickt sie geradewegs auf dich zu.",
- "The world opens up: every map you can reach is along the top, and the 🧭 shows them all.": "Die Welt öffnet sich: Jede Karte, die du erreichen kannst, steht oben, und der 🧭 zeigt sie alle.",
- "The world opens up: every map you can reach is on the left, and the 🧭 shows them all.": "Die Welt öffnet sich: Jede erreichbare Karte steht links, und der 🧭 zeigt sie alle.",
  "Their bramble has a passive of its own.": "Ihre Dornenhecke hat eine eigene Passive.",
  "Their Evasive units dodge 2 in 3, not 1 in 2.": "Ihre ausweichenden Einheiten weichen 2 von 3 Mal aus statt 1 von 2.",
  "Their Evasive units dodge 2 in 3, not 1 in 2. Theirs only: on while at least half their deck is Tundra, Taiga or Frost.": "Ihre ausweichenden Einheiten weichen 2 von 3 Mal aus statt 1 von 2. Nur für sie: aktiv, solange mindestens die Hälfte ihres Decks Tundra, Taiga oder Frost ist.",
@@ -7559,5 +7557,14 @@
  "Map {n} · {i}/{m}": "Karte {n} · {i}/{m}",
  "What can be inside": "Was drin sein kann",
  "Chance for each card": "Chance je Karte",
- "Turn it over": "Umdrehen"
+ "Turn it over": "Umdrehen",
+ "Sort the book by": "Buch sortieren nach",
+ "By map": "Nach Karte",
+ "By pack": "Nach Pack",
+ "{n} met · {count} owned · {all} in all": "{n} gesehen · {count} im Besitz · {all} insgesamt",
+ "Fight {n}": "Kampf {n}",
+ "Map reward": "Kartenlohn",
+ "Not met yet: {where}": "Noch nicht gesehen: {where}",
+ "You own every card here": "Du besitzt hier jede Karte",
+ "The world opens up: tap the map's name to pick another map, or 🧭 to see them all.": "Die Welt öffnet sich: Tippe auf den Namen der Karte, um eine andere zu wählen, oder auf 🧭 für alle."
 }
