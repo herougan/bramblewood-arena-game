@@ -24781,7 +24781,9 @@ let bwAdminGroupP = null;
 // fxHook and the fight's events play without them, as at Effects "None". The game's own patches on them run again when they are in; an open map gets its effects then.
 let bwFxP = null;
 function bwFx(){
-  return bwFxP || (bwFxP = ['fx-a', 'fx-b', 'fx-c', 'fx-d', 'fx-e', 'fx-f', 'fx-g', 'fx-h', 'boardfx'].reduce((p, k)=> p.then(()=> ensureGroup(k)), Promise.resolve()).then(()=>{
+  // 2026-12-31 (OPT5 B2): the late parts of the engine block come first (bwLateAll, tools/build/late_boot.js), then the effects
+  const late = typeof bwLateAll === 'function' ? bwLateAll() : Promise.resolve();
+  return bwFxP || (bwFxP = ['fx-a', 'fx-b', 'fx-c', 'fx-d', 'fx-e', 'fx-f', 'fx-g', 'fx-h', 'boardfx'].reduce((p, k)=> p.then(()=> ensureGroup(k)), late).then(()=>{
     if(!BW_GROUP_URLS['fx-a']) return; // a source / inline build has them from the start
     [fx9PatchFx, en2PatchInFlight, vis4PatchShieldFx, ui23InstallSkyFx, ui4PatchCastleShieldFx, installFxStylePicks, en3PatchGuardPull, res3InstallRankFlight, fix3WrapSproutPop].forEach(f=>{ try{ f(); }catch(e){} });
     try{ const cv = document.getElementById('conquestCanvas'), map = CONQUEST_MAPS.find(m=> m.id === conquestSelectedMap); if(currentTab === 'play' && playSubTab === 'conquest' && !matchState && cv && cv.offsetParent && map) fxHook('mapShown', conquestShaderHost(), map, cv, loadConquestProgress()); }catch(e){}
@@ -24811,6 +24813,13 @@ resumeAbandonedMatchNow = function(){ const s = loadResumeSnapshot(), k = s && s
   if(bwDataReady('pro-fights') || !PRO_KEY_RE.test(k || '')) return resumeAbandonedMatchRaw();
   bwData('pro-fights').then(()=>{ if(!resumeAbandonedMatchRaw()) renderHome(); }).catch(()=>{ showToast('The fight did not load. Try again.', 'warn'); renderHome(); });
   return true; };
+// 2026-12-31 (OPT5 B2): a fight asked for in the first seconds waits for the late files with the page alive (a source / inline build has none)
+if(typeof bwLateGate === 'function'){
+  startConquestMatch = bwLateGate(startConquestMatch); startTutorialMatch = bwLateGate(startTutorialMatch); startMatch = bwLateGate(startMatch); resumeAsyncMatch = bwLateGate(resumeAsyncMatch);
+  resumeAbandonedMatchNow = bwLateGate(resumeAbandonedMatchNow); abFight = bwLateGate(abFight); startLiveRankedMatch = bwLateGate(startLiveRankedMatch); startDungeonFight = bwLateGate(startDungeonFight);
+  startOfflineRaidMatch = bwLateGate(startOfflineRaidMatch); startRaidPartMatch = bwLateGate(startRaidPartMatch); startRaidMatch = bwLateGate(startRaidMatch); startExpeditionFight = bwLateGate(startExpeditionFight);
+  expeditionStartV4 = bwLateGate(expeditionStartV4); startSandboxMatch = bwLateGate(startSandboxMatch);
+}
 checkSkirmishCurve = bwGate(['ref-decks'], checkSkirmishCurve); runSkirmishCurveCheck = bwGate(['ref-decks'], runSkirmishCurveCheck);
 renderConquestSubTab = bwGate(['ref-decks', 'pro-fights'], renderConquestSubTab, ()=> adminModeEnabled || PRO_KEY_RE.test(conquestSelectedNodeKey || ''));
 renderConquestSubTab = bwGate(['admin-data'], renderConquestSubTab, ()=> adminModeEnabled); // 2026-12-30 (OPT1): the map's admin labels

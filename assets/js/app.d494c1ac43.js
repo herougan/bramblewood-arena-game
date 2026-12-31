@@ -5690,6 +5690,12 @@ resumeAbandonedMatchNow = function(){ const s = loadResumeSnapshot(), k = s && s
   if(bwDataReady('pro-fights') || !PRO_KEY_RE.test(k || '')) return resumeAbandonedMatchRaw();
   bwData('pro-fights').then(()=>{ if(!resumeAbandonedMatchRaw()) renderHome(); }).catch(()=>{ showToast('The fight did not load. Try again.', 'warn'); renderHome(); });
   return true; };;
+if(typeof bwLateGate === 'function'){
+  startConquestMatch = bwLateGate(startConquestMatch); startTutorialMatch = bwLateGate(startTutorialMatch); startMatch = bwLateGate(startMatch); resumeAsyncMatch = bwLateGate(resumeAsyncMatch);
+  resumeAbandonedMatchNow = bwLateGate(resumeAbandonedMatchNow); abFight = bwLateGate(abFight); startLiveRankedMatch = bwLateGate(startLiveRankedMatch); startDungeonFight = bwLateGate(startDungeonFight);
+  startOfflineRaidMatch = bwLateGate(startOfflineRaidMatch); startRaidPartMatch = bwLateGate(startRaidPartMatch); startRaidMatch = bwLateGate(startRaidMatch); startExpeditionFight = bwLateGate(startExpeditionFight);
+  expeditionStartV4 = bwLateGate(expeditionStartV4); startSandboxMatch = bwLateGate(startSandboxMatch);
+};
 checkSkirmishCurve = bwGate(['ref-decks'], checkSkirmishCurve);; runSkirmishCurveCheck = bwGate(['ref-decks'], runSkirmishCurveCheck);;
 renderConquestSubTab = bwGate(['ref-decks', 'pro-fights'], renderConquestSubTab, ()=> adminModeEnabled || PRO_KEY_RE.test(conquestSelectedNodeKey || ''));;
 renderConquestSubTab = bwGate(['admin-data'], renderConquestSubTab, ()=> adminModeEnabled);;

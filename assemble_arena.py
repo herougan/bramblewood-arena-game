@@ -815,7 +815,11 @@ if not INLINE:
     # 2026-12-31 (OPT9): FX.A to FX.H are read after the first screen (bwFx in arena_app.js), as group files; every call to them asks first whether they are there
     _fx_urls = {_pn: _js_asset(_pn, _minify(_pt, "js")) for _pn, _pt in _parts if _re.fullmatch(r"fx-[a-h]", _pn)}
     if len(_fx_urls) != 8: raise SystemExit("OPT9: %d effect files, not 8" % len(_fx_urls))
-    _eng_tags = "\n".join([pieces.tag(_js_asset("engine", _eng), "bwEngineBlock")] + [pieces.tag(_js_asset(_pn, _minify(_pt, "js"))) for _pn, _pt in _parts if _pn not in _fx_urls])
+    # 2026-12-31 (OPT5 B2): what no start screen runs leaves the engine block for late-<part> files (tools/build/late.js, late_boot.js)
+    _min = {_pn: _minify(_pt, "js") for _pn, _pt in _parts if _pn not in _fx_urls}
+    _min["engine"] = _eng
+    _late_tag = pieces.late(_min, _js_asset, SCRATCH)
+    _eng_tags = "\n".join([pieces.tag(_js_asset("engine", _min["engine"]), "bwEngineBlock")] + [pieces.tag(_js_asset(_pn, _min[_pn])) for _pn, _pt in _parts if _pn not in _fx_urls] + [_late_tag])
     _txt_url = _js_asset("engine-text", "window.__BW_ENGINE_TEXT=" + json.dumps(_eng + "\n", ensure_ascii=False).replace("</", "<\\/") + ";\n")
     out = out[:_a - len(_EB)] + _eng_tags + out[_b + len(_EE):]
     out = out.replace("__ENGINE_TEXT_URL__", _txt_url, 1)
