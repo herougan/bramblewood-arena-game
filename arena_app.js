@@ -8840,7 +8840,7 @@ function codexShell(){
   // shortcut in the top bar), so it gets no Codex sub-tab row at all.
   if(codexSubTab==='forge') return `<div id="codexBody"></div>`;
   return `
-  <div class="codex-sub-tabs">
+  <div class="cx-top${adminModeEnabled ? ' is-admin' : ''}"><div class="codex-sub-tabs">
     ${cxTab('browse', '📇', 'Browse')}
     ${cxTab('brambles', '🌿', 'Brambles')}
     ${tabOpen('skillcodex') ? cxTab('skills', '📘', 'Skills') : ''}
@@ -8855,7 +8855,7 @@ function codexShell(){
          already uses for its Home/Settings pair (margin-left:auto pushes it right within this
          same flex row — see .codex-sub-tabs's plain display:flex, no restructuring needed). -->
     <button class="btn small ghost subnav-right-btn" id="codexToDeckBtn" title="${escapeAttr(TX('ui.uiux1b-go-deck'))}" aria-label="${escapeAttr(TX('ui.uiux1b-go-deck'))}">🃏</button>
-  </div>
+  </div><div class="cx-top-slot" id="cxTopSlot"></div></div>
   <div id="codexBody"></div>
   <div id="codexScore" class="cx-score-wrap"></div>`; /* 2026-10-18 (package C): the collection score, at the bottom of every Codex tab */
 }
@@ -9123,9 +9123,8 @@ function renderCodex(){
       </select>
       ${devModeEnabled ? `<label class="cx-test-toggle u4-switch ${codexFilter.showTest ? 'is-on' : ''}" title="Show only test cards. They are hidden from the Codex by default."><input type="checkbox" role="switch" id="cxShowTest" ${codexFilter.showTest?'checked':''}> 🧪 Test cards</label>` : ''}
     </div>
-    <div class="cx-holder" id="cxKindHolder" hidden>${codexKindRowHTML() /* 2026-10-19 (package UX): card types + the Base level / My best toggle; 2026-12-18: moved into the sheets */}</div></div>
+    <div class="cx-holder" id="cxKindHolder" hidden>${codexKindRowHTML() /* 2026-10-19 (package UX): card types + the Base level / My best toggle; 2026-12-18: moved into the sheets */}</div><span id="codexResultCount"></span></div>
     <div class="cx-skill-active" id="cxSkillActive" hidden></div>
-    <span id="codexResultCount"></span>
     <div class="${codexViewMode==='album' ? 'al-host' : 'grid-view'} ${codexViewMode==='full'?'full-art':''}" id="codexGrid"></div>
     ${(codexStatsDefs = defs, codexStatsHTML(defs))}`;
   { let t = null; document.getElementById('cxSearch').addEventListener('input', e=>{ codexFilter.q = e.target.value; clearTimeout(t); t = setTimeout(renderCodexGrid, 120); }); } // debounced (2026-10-12: "The codex is still a bit laggy"; 2026-10-18: 120 ms, a draw is cheaper now)
@@ -9417,7 +9416,7 @@ function wireCodexIconBar(body){
     filters: ()=> { try{ track('filter_used', {screen: 'codex'}); }catch(e){} filterSheet({title: TX('ui.uiux1b-filters'), n: n(), onClear: codexClearFilters, sections: [
       {nodes: [$('cxArch'), $('cxAnimal'), $('cxPhylum'), $('cxRarity'), $('cxSeries'), $('cxSub'), $('cxMechLine')]},
       {nodes: [document.querySelector('#cxKindRow .ux-kind-chips')], cls: 'fs-kinds'}, {nodes: [$('cxSkillBtn'), $('cxSkillPanel')]}]}); },
-    overflow: ()=> filterSheet({title: TX('ui.uiux1a-more'), n: n(), sections: [{nodes: [document.querySelector('#cxKindRow .ux-cx-level'), $('cxSeparate'), $('cxGroupBy'), lab('cxShowUnseen'), lab('cxFlatById'), $('cxViewMode'), lab('cxShowTest')]}]})
+    overflow: ()=> filterSheet({title: TX('ui.uiux1a-more'), n: n(), sections: [{nodes: window.matchMedia('(max-width:560px)').matches ? [$('cxSort'), $('cxSortDir')] : []}, {nodes: [document.querySelector('#cxKindRow .ux-cx-level'), $('cxSeparate'), $('cxGroupBy'), lab('cxShowUnseen'), lab('cxFlatById'), $('cxViewMode'), lab('cxShowTest')]}]})
   });
   body.querySelectorAll('[data-rung]').forEach(b=> b.addEventListener('click', ()=>{
     codexFilter.rarity = codexFilter.rarity === b.dataset.rung ? '' : b.dataset.rung; const sel = $('cxRarity'); if(sel){ sel.value = codexFilter.rarity; u4MarkSelect(sel); }
@@ -9518,6 +9517,7 @@ function renderCodexGrid(keepPage){
   // group: unlocked first, then locked, each sorted by the chosen sort.
   const view = !(codexGrouped() && codexSeparateAllowed()) ? 'all' : adminModeEnabled ? (codexFilter.groupBy || 'advance') : 'bands';
   const groups = new Map();
+  vs1PlaceSwitch();
   const shelf = vs1Shelf(), shelves = shelf ? vs1Shelves(defs, shelf, codexVisible) : null, progress = shelf ? loadConquestProgress() : null, reach = shelf ? playerMapReach() : 0; // VISUI1
   ids.forEach(id=>{
     const sec = shelf ? (isEasterEgg(defs[id]) ? codexViewSectionOf(defs[id], 'bands') : vs1Section(defs[id], shelf, progress, reach)) : codexViewSectionOf(defs[id], view);
@@ -10072,10 +10072,15 @@ function vs1Shelves(defs, shelf, visible){
   return {slots:[...slots.values()].sort((a, b)=> cmpOrder(a.order, b.order)), miss};
 }
 function vs1PocketHTML(where){ return `<div class="al-slot cx-pocket" role="img" aria-label="${escapeAttr(TX('ui.vs1-pocket', {where}))}"><b aria-hidden="true">?</b><small aria-hidden="true">${escapeHtml(where)}</small></div>`; }
-function vs1ShelfSwitchHTML(){
-  if(codexFlatById) return '';
+// The switch stands in the tabs' row; on a phone in the filter icons' row, with short words (the full name stays for screen readers).
+function vs1PlaceSwitch(){
+  document.querySelectorAll('#view-codex .cx-shelf').forEach(e=> e.remove());
+  const mq = window.matchMedia('(max-width:560px)'), phone = mq.matches, host = phone ? document.querySelector('#codexBody .ib-bar') : document.getElementById('cxTopSlot');
+  if(!mq._vs1 && mq.addEventListener){ mq._vs1 = window._vs1mq = mq; mq.addEventListener('change', ()=>{ if(currentTab === 'codex' && codexSubTab === 'browse') renderCodex(); }); }
+  if(!host || codexViewMode !== 'album' || codexFlatById) return;
   const on = vs1Shelf();
-  return `<div class="cx-shelf" role="group" aria-label="${escapeAttr(TX('ui.vs1-shelf'))}">${[['', 'ui.vs1-all'], ['map', 'ui.vs1-map'], ['pack', 'ui.vs1-pack']].map(([k, key])=> `<button type="button" class="btn small ${on === k ? 'primary' : 'ghost'}" data-shelf="${k}" aria-pressed="${on === k}">${escapeHtml(TX(key))}</button>`).join('')}</div>`;
+  host.insertAdjacentHTML('afterbegin', `<div class="cx-shelf" role="group" aria-label="${escapeAttr(TX('ui.vs1-shelf'))}">${[['', 'ui.vs1-all', 'ui.vs1-all'], ['map', 'ui.vs1-map', 'ui.vs1-s-map'], ['pack', 'ui.vs1-pack', 'ui.vs1-s-pack']].map(([k, full, short])=> `<button type="button" class="btn small ghost${on === k ? ' cx-seg-on' : ''}" data-shelf="${k}" aria-pressed="${on === k}" aria-label="${escapeAttr(TX(full))}">${escapeHtml(TX(phone ? short : full))}</button>`).join('')}</div>`);
+  host.querySelectorAll('[data-shelf]').forEach(b=> b.addEventListener('click', ()=>{ const k = b.dataset.shelf; codexFilter.shelf = k; renderCodexGrid(); const now = document.querySelector('#view-codex [data-shelf="' + k + '"]'); if(now) now.focus(); }));
 }
 // Ribbons on the book's edge (two pages only; a phone keeps the list): one with nothing under the filter goes, the others stay where they were.
 function vs1RibbonsHTML(slots, sections, shown){
@@ -10138,10 +10143,11 @@ function albumPageHTML(p, i, side){
     const rowEnd = Math.ceil(q.ids.length / cols) * cols - q.ids.length;
     const fill = !last ? rowEnd : parts.length === 1 ? per - q.ids.length : rowEnd + Math.max(0, Math.floor(S.L.rows - rowsUsed)) * cols; // the last part pads the page to full height; the others only finish their row
     const sleeves = q.ids.map(id=> id[0] === '?' ? S.tileFor(id) /* VISUI1: a pocket is its own slot */ : `<div class="al-sleeve">${S.tileFor(id)}</div>`).join('') + '<div class="al-slot" aria-hidden="true"></div>'.repeat(Math.max(0, fill));
-    return `<header class="al-head${k ? ' al-head-next' : ''}"><span class="al-sec"${sec.tip ? ' title="' + escapeAttr(sec.tip) + '"' : '' /* 2026-10-19 (package CX): the detail as a tooltip */}>${escapeHtml(title)}</span><span class="al-count">${escapeHtml(sec.total ? TX('ui.vs1-count', {n: q.all.length, count: owned, all: sec.total}) : TX('ui.codex-section-seen', {n: q.all.length, count: owned}))}</span>${sec.total && owned === sec.total && !q.cont ? `<span class="al-seal" data-seal="${escapeAttr(sec.key)}" role="img" title="${escapeAttr(TX('ui.vs1-seal'))}" aria-label="${escapeAttr(TX('ui.vs1-seal'))}">✓</span>` : ''}${editBtn}${getAll}</header>
+    const jump = S.jump && !k && i === codexPage; // VISUI1b: tap the page's title to go to a section
+    return `<header class="al-head${k ? ' al-head-next' : ''}"><span class="al-sec${jump ? ' al-jump' : ''}"${sec.tip ? ' title="' + escapeAttr(sec.tip) + '"' : '' /* 2026-10-19 (package CX): the detail as a tooltip */}>${escapeHtml(title)}${jump ? ` <span aria-hidden="true">▾</span><select class="pg-jump" data-pgjump aria-label="${escapeAttr(TX('ui.codex-go-to-section'))}"><option value="">${escapeHtml(TX('ui.codex-go-to-section'))}</option>${S.jump.map(s=> `<option value="${s.page}">${escapeHtml(s.label)}</option>`).join('')}</select>` : ''}</span><span class="al-count">${escapeHtml(sec.total ? TX('ui.vs1-count', {n: q.all.length, count: owned, all: sec.total}) : TX('ui.codex-section-seen', {n: q.all.length, count: owned}))}</span>${sec.total && owned === sec.total && !q.cont ? `<span class="al-seal" data-seal="${escapeAttr(sec.key)}" role="img" title="${escapeAttr(TX('ui.vs1-seal'))}" aria-label="${escapeAttr(TX('ui.vs1-seal'))}">✓</span>` : ''}${editBtn}${getAll}</header>
     <div class="al-grid" style="--al-cols:${cols}; --al-sar:${codexSleeveAR[S.L.key] || .66}">${sleeves}</div>`;
   }).join('');
-  return `<section class="al-page pg-${side}" aria-label="${escapeAttr(TX('ui.codex-page-of', {n: i + 1, total: S.pages.length}))}">${body}<footer class="al-foot">${i + 1}</footer></section>`;
+  return `<section class="al-page pg-${side}" aria-label="${escapeAttr(TX('ui.codex-page-of', {n: i + 1, total: S.pages.length}))}">${body}<footer class="al-foot" aria-live="polite">${escapeHtml(TX('ui.codex-page-of', {n: i + 1, total: S.pages.length}))}</footer></section>`;
 }
 function albumDraw(){
   const S = codexAlbumState; if(!S || !S.gridEl.isConnected) return;
@@ -10154,9 +10160,8 @@ function albumDraw(){
   // 2026-10-19 (package CX, owner 14:07: "The goto previous or next page buttons should be on the books themselves"): the page
   // count and "Go to section" sit above the album; ‹ « and › » are tabs on its outer edges (no bar below).
   const ribbons = L.pages === 2 && S.slots; // VISUI1: the ribbons take the list's place on a wide screen
-  gridEl.innerHTML = vs1ShelfSwitchHTML() + codexPagerNavHTML('album', codexPage, L.pages, pages.length, ribbons ? [] : sections)
-    + `<div class="al-album pg-book al-${sides.length === 2 ? 'two' : 'one'}">${sides.map((sd, k)=> albumPageHTML(pages[codexPage + k], codexPage + k, sd)).join(sides.length === 2 ? '<div class="al-spine" aria-hidden="true"></div>' : '')}${codexEdgeTabsHTML(codexPage, L.pages, pages.length)}${ribbons ? vs1RibbonsHTML(S.slots, sections, pages.slice(codexPage, codexPage + L.pages).flatMap(p=> (p.parts || [p]).map(q=> q.sec.key))) : ''}</div>`;
-  gridEl.querySelectorAll('[data-shelf]').forEach(b=> b.addEventListener('click', ()=>{ codexFilter.shelf = b.dataset.shelf; renderCodexGrid(); }));
+  S.jump = !ribbons && sections.length > 1 ? sections : null; // 2026-12-31 (VISUI1b): no row above the book: the foot says the page, the first title is the list
+  gridEl.innerHTML = `<div class="al-album pg-book al-${sides.length === 2 ? 'two' : 'one'}">${sides.map((sd, k)=> albumPageHTML(pages[codexPage + k], codexPage + k, sd)).join(sides.length === 2 ? '<div class="al-spine" aria-hidden="true"></div>' : '')}${codexEdgeTabsHTML(codexPage, L.pages, pages.length)}${ribbons ? vs1RibbonsHTML(S.slots, sections, pages.slice(codexPage, codexPage + L.pages).flatMap(p=> (p.parts || [p]).map(q=> q.sec.key))) : ''}</div>`;
   gridEl.querySelectorAll('[data-ribbon]').forEach(b=> b.addEventListener('click', ()=> albumGo(+b.dataset.ribbon)));
   vs1SealCue(gridEl);
   // 2026-12-09 (package PERFCODEX2): the sleeve's proportions are read after this frame's layout (a forced layout in the middle of the open cost about 200 ms on a slow phone) unless an empty slot is waiting for them

@@ -664,7 +664,7 @@ function advancementKey(d){
 function codexShell(){
   if(codexSubTab==='forge') return `<div id="codexBody"></div>`;
   return `
-  <div class="codex-sub-tabs">
+  <div class="cx-top${adminModeEnabled ? ' is-admin' : ''}"><div class="codex-sub-tabs">
     ${cxTab('browse', '📇', 'Browse')}
     ${cxTab('brambles', '🌿', 'Brambles')}
     ${tabOpen('skillcodex') ? cxTab('skills', '📘', 'Skills') : ''}
@@ -679,7 +679,7 @@ function codexShell(){
          already uses for its Home/Settings pair (margin-left:auto pushes it right within this
          same flex row — see .codex-sub-tabs's plain display:flex, no restructuring needed). -->
     <button class="btn small ghost subnav-right-btn" id="codexToDeckBtn" title="${escapeAttr(TX('ui.uiux1b-go-deck'))}" aria-label="${escapeAttr(TX('ui.uiux1b-go-deck'))}">🃏</button>
-  </div>
+  </div><div class="cx-top-slot" id="cxTopSlot"></div></div>
   <div id="codexBody"></div>
   <div id="codexScore" class="cx-score-wrap"></div>`;  
 }
@@ -840,6 +840,7 @@ function renderCodexGrid(keepPage){
   codexLadderUpdate(defs, Object.keys(defs), codexVisible); filterSheetSync(ids.length);
   const view = !(codexGrouped() && codexSeparateAllowed()) ? 'all' : adminModeEnabled ? (codexFilter.groupBy || 'advance') : 'bands';
   const groups = new Map();
+  vs1PlaceSwitch();
   const shelf = vs1Shelf(), shelves = shelf ? vs1Shelves(defs, shelf, codexVisible) : null, progress = shelf ? loadConquestProgress() : null, reach = shelf ? playerMapReach() : 0;
   ids.forEach(id=>{
     const sec = shelf ? (isEasterEgg(defs[id]) ? codexViewSectionOf(defs[id], 'bands') : vs1Section(defs[id], shelf, progress, reach)) : codexViewSectionOf(defs[id], view);
@@ -1108,10 +1109,11 @@ function albumPageHTML(p, i, side){
     const rowEnd = Math.ceil(q.ids.length / cols) * cols - q.ids.length;
     const fill = !last ? rowEnd : parts.length === 1 ? per - q.ids.length : rowEnd + Math.max(0, Math.floor(S.L.rows - rowsUsed)) * cols;
     const sleeves = q.ids.map(id=> id[0] === '?' ? S.tileFor(id)   : `<div class="al-sleeve">${S.tileFor(id)}</div>`).join('') + '<div class="al-slot" aria-hidden="true"></div>'.repeat(Math.max(0, fill));
-    return `<header class="al-head${k ? ' al-head-next' : ''}"><span class="al-sec"${sec.tip ? ' title="' + escapeAttr(sec.tip) + '"' : ''  }>${escapeHtml(title)}</span><span class="al-count">${escapeHtml(sec.total ? TX('ui.vs1-count', {n: q.all.length, count: owned, all: sec.total}) : TX('ui.codex-section-seen', {n: q.all.length, count: owned}))}</span>${sec.total && owned === sec.total && !q.cont ? `<span class="al-seal" data-seal="${escapeAttr(sec.key)}" role="img" title="${escapeAttr(TX('ui.vs1-seal'))}" aria-label="${escapeAttr(TX('ui.vs1-seal'))}">✓</span>` : ''}${editBtn}${getAll}</header>
+    const jump = S.jump && !k && i === codexPage;
+    return `<header class="al-head${k ? ' al-head-next' : ''}"><span class="al-sec${jump ? ' al-jump' : ''}"${sec.tip ? ' title="' + escapeAttr(sec.tip) + '"' : ''  }>${escapeHtml(title)}${jump ? ` <span aria-hidden="true">▾</span><select class="pg-jump" data-pgjump aria-label="${escapeAttr(TX('ui.codex-go-to-section'))}"><option value="">${escapeHtml(TX('ui.codex-go-to-section'))}</option>${S.jump.map(s=> `<option value="${s.page}">${escapeHtml(s.label)}</option>`).join('')}</select>` : ''}</span><span class="al-count">${escapeHtml(sec.total ? TX('ui.vs1-count', {n: q.all.length, count: owned, all: sec.total}) : TX('ui.codex-section-seen', {n: q.all.length, count: owned}))}</span>${sec.total && owned === sec.total && !q.cont ? `<span class="al-seal" data-seal="${escapeAttr(sec.key)}" role="img" title="${escapeAttr(TX('ui.vs1-seal'))}" aria-label="${escapeAttr(TX('ui.vs1-seal'))}">✓</span>` : ''}${editBtn}${getAll}</header>
     <div class="al-grid" style="--al-cols:${cols}; --al-sar:${codexSleeveAR[S.L.key] || .66}">${sleeves}</div>`;
   }).join('');
-  return `<section class="al-page pg-${side}" aria-label="${escapeAttr(TX('ui.codex-page-of', {n: i + 1, total: S.pages.length}))}">${body}<footer class="al-foot">${i + 1}</footer></section>`;
+  return `<section class="al-page pg-${side}" aria-label="${escapeAttr(TX('ui.codex-page-of', {n: i + 1, total: S.pages.length}))}">${body}<footer class="al-foot" aria-live="polite">${escapeHtml(TX('ui.codex-page-of', {n: i + 1, total: S.pages.length}))}</footer></section>`;
 }
 function albumDraw(){
   const S = codexAlbumState; if(!S || !S.gridEl.isConnected) return;
@@ -1121,9 +1123,8 @@ function albumDraw(){
   const sides = L.pages === 2 ? ['left', 'right'] : ['single'];
   const sections = []; pages.forEach((p, i)=> (p.parts || [p]).forEach(q=>{ if(!q.cont && !q.sec.bare && !sections.some(s=> s.key === q.sec.key)) sections.push({key:q.sec.key, label:q.sec.label, page:i}); }));
   const ribbons = L.pages === 2 && S.slots;
-  gridEl.innerHTML = vs1ShelfSwitchHTML() + codexPagerNavHTML('album', codexPage, L.pages, pages.length, ribbons ? [] : sections)
-    + `<div class="al-album pg-book al-${sides.length === 2 ? 'two' : 'one'}">${sides.map((sd, k)=> albumPageHTML(pages[codexPage + k], codexPage + k, sd)).join(sides.length === 2 ? '<div class="al-spine" aria-hidden="true"></div>' : '')}${codexEdgeTabsHTML(codexPage, L.pages, pages.length)}${ribbons ? vs1RibbonsHTML(S.slots, sections, pages.slice(codexPage, codexPage + L.pages).flatMap(p=> (p.parts || [p]).map(q=> q.sec.key))) : ''}</div>`;
-  gridEl.querySelectorAll('[data-shelf]').forEach(b=> b.addEventListener('click', ()=>{ codexFilter.shelf = b.dataset.shelf; renderCodexGrid(); }));
+  S.jump = !ribbons && sections.length > 1 ? sections : null;
+  gridEl.innerHTML = `<div class="al-album pg-book al-${sides.length === 2 ? 'two' : 'one'}">${sides.map((sd, k)=> albumPageHTML(pages[codexPage + k], codexPage + k, sd)).join(sides.length === 2 ? '<div class="al-spine" aria-hidden="true"></div>' : '')}${codexEdgeTabsHTML(codexPage, L.pages, pages.length)}${ribbons ? vs1RibbonsHTML(S.slots, sections, pages.slice(codexPage, codexPage + L.pages).flatMap(p=> (p.parts || [p]).map(q=> q.sec.key))) : ''}</div>`;
   gridEl.querySelectorAll('[data-ribbon]').forEach(b=> b.addEventListener('click', ()=> albumGo(+b.dataset.ribbon)));
   vs1SealCue(gridEl);
   const measureAR = ()=>{

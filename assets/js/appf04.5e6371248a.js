@@ -206,6 +206,15 @@ function pixelReveal(ms){
 }
 function codexReloadSticky(){ try{ const o = uiSticky('codex'); delete o.showTest; Object.assign(codexFilter, o); codexViewMode = codexViewModeStored(); codexSeparate = codexSeparateStored(); codexFlatById = localStorage.getItem('bramblewood_codex_flat_v1') === '1'; }catch(e){} }
 function skillDefOf(key){ return SKILL_DEFS.find(x=> x.key === key) || PASSIVE_DEFS.find(x=> x.key === key) || null; }
+function vs1PlaceSwitch(){
+  document.querySelectorAll('#view-codex .cx-shelf').forEach(e=> e.remove());
+  const mq = window.matchMedia('(max-width:560px)'), phone = mq.matches, host = phone ? document.querySelector('#codexBody .ib-bar') : document.getElementById('cxTopSlot');
+  if(!mq._vs1 && mq.addEventListener){ mq._vs1 = window._vs1mq = mq; mq.addEventListener('change', ()=>{ if(currentTab === 'codex' && codexSubTab === 'browse') renderCodex(); }); }
+  if(!host || codexViewMode !== 'album' || codexFlatById) return;
+  const on = vs1Shelf();
+  host.insertAdjacentHTML('afterbegin', `<div class="cx-shelf" role="group" aria-label="${escapeAttr(TX('ui.vs1-shelf'))}">${[['', 'ui.vs1-all', 'ui.vs1-all'], ['map', 'ui.vs1-map', 'ui.vs1-s-map'], ['pack', 'ui.vs1-pack', 'ui.vs1-s-pack']].map(([k, full, short])=> `<button type="button" class="btn small ghost${on === k ? ' cx-seg-on' : ''}" data-shelf="${k}" aria-pressed="${on === k}" aria-label="${escapeAttr(TX(full))}">${escapeHtml(TX(phone ? short : full))}</button>`).join('')}</div>`);
+  host.querySelectorAll('[data-shelf]').forEach(b=> b.addEventListener('click', ()=>{ const k = b.dataset.shelf; codexFilter.shelf = k; renderCodexGrid(); const now = document.querySelector('#view-codex [data-shelf="' + k + '"]'); if(now) now.focus(); }));
+}
 function cssLum(c){ const m = String(c || '').match(/rgba?\(([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)(?:[ ,/]+([\d.]+))?/); if(!m) return null;
   if(m[4] != null && +m[4] < .05) return null; const f = v=>{ v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); };
   return .2126 * f(+m[1]) + .7152 * f(+m[2]) + .0722 * f(+m[3]); }

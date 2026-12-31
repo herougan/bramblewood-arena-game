@@ -219,7 +219,7 @@ const esc = s=> String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, 
   const fac = R.codexViewSectionOf(cards[8], 'bands'), egg = R.codexViewSectionOf(cards[14], 'bands'), s1 = R.codexViewSectionOf(cards[1], 'bands');
   // 2026-10-21 (package TT): package RP's faction rewards are in no pack ("Faction rewards: earned through road progress and achievements, never from packs")
   ok(fac.label === 'Factions' && /road progress/.test(fac.tip) && /never from packs/.test(fac.tip) && egg.label === 'Easter eggs' && /Not obtainable/.test(egg.tip) && s1.tip === 'Map rewards from Maps 0–5', '10. the detail is in the tooltip (tip)');
-  ok(/<span class="al-sec"\$\{sec\.tip \? ' title="' \+ escapeAttr\(sec\.tip\)/.test(fnSrc('albumPageHTML')) && /cx-section-head[^\n]*sec\.tip \? ` title=/.test(src), '10. the album page and the grid views show it on hover');
+  ok(/<span class="al-sec\$\{jump \? ' al-jump' : ''\}"\$\{sec\.tip \? ' title="' \+ escapeAttr\(sec\.tip\)/.test(fnSrc('albumPageHTML')) && /cx-section-head[^\n]*sec\.tip \? ` title=/.test(src), '10. the album page and the grid views show it on hover');
   ok(!/PACK_POOL_LABEL|'⚒️ Blacksmith · |'🎉 Events'|'🐙 Raid cards'|label:'🌱 Base'|'🍂 First season'/.test(src) && !('ui.ee-section' in TEXT), '10. none of the long names is left');
   // the controls on the book
   const tabs = run(['codexEdgeTabsHTML'], {TX, escapeAttr: s=> String(s).replace(/"/g, '&quot;')}).codexEdgeTabsHTML;
@@ -229,7 +229,7 @@ const esc = s=> String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, 
   ok((end.match(/disabled/g) || []).length === 2 && /data-turn="1" disabled/.test(end) && /data-turn="last" disabled/.test(end), '10. on the last spread › » are off');
   ok(/aria-label="First page"/.test(mid) && /aria-label="Last page"/.test(mid) && /role="group"/.test(mid), '10. labelled for screen readers');
   const ad = fnSrc('albumDraw'), bd = fnSrc('bookDraw');
-  ok(/codexPagerNavHTML\('album'[^;]*\+ `<div class="al-album pg-book[^`]*\$\{codexEdgeTabsHTML\(codexPage, L\.pages, pages\.length\)\}\$\{ribbons \? vs1RibbonsHTML[^`]*\}<\/div>`/.test(ad) /* VISUI1 2026-12-31: the ribbons hang on the album too */, '10. the album: the page count above, the tabs on the album, no bar below');
+  ok(/gridEl\.innerHTML = `<div class="al-album pg-book[^`]*\$\{codexEdgeTabsHTML\(codexPage, L\.pages, pages\.length\)\}\$\{ribbons \? vs1RibbonsHTML[^`]*\}<\/div>`/.test(ad) && /class="al-foot"[^\n]*ui\.codex-page-of/.test(fnSrc('albumPageHTML')), '10. the album: the tabs on the album, the page in its foot, no bar above or below (VISUI1b 2026-12-31)');
   ok(/book\.innerHTML = bookSpreadHTML\(S\.pages, skillBookPage, per, per === 2\)/.test(bd) && /bar\.innerHTML = codexPagerNavHTML\('book'/.test(bd) && /codexEdgeTabsHTML\(first, per, S\.pages\.length\)/.test(fnSrc('bookSpreadHTML')), '10. the book: its tabs on the spread (two pages); UI52: the page count, and on a phone the tabs, in the filter row');
   ok(!/pg-btn|<nav/.test(fnSrc('codexPagerNavHTML')), '10. the old bar\'s buttons are gone');
   // first / last

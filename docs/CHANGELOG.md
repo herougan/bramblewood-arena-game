@@ -6,7 +6,7 @@
 - **By map / By pack:** a switch above the book (All is as before, and stays the default). A reached map or pack shows every one of its cards' places: an unmet card is a pocket with "?" and where to look (Fight 4, Pack 1), never a name or a picture; none under a search or a filter, none in Admin Mode. The header reads met / owned / all. From the lists the rewards come from (card sources, map lists, packs): no new table.
 - **Ribbons** on the book's right edge (two pages) take the place of "Go to section": map signs and numbers in road order; one with nothing under the filter goes, the rest keep their places. A phone keeps the list.
 - **Seal:** a map or pack whose every card you own gets a seal on its header, stamped once with a soft knock (a "nod", docs/knowledge/fanfare.md). No reward.
-- Also: on a phone the page title sits under the turn tabs, not between them.
+- **The book has its height back** (Hick's law, Fitts's law): no "Page 1 of 17" row (the book's foot says it); the page's first title is the section list ("Map 13 · Mangrove Shallows ▾"); the switch stands in the tabs' row, on a phone in the filter icons' row (All / Map / Packs) with Sort moved into "more"; on a phone « » sit at the book's foot and the title between ‹ and ›. First card row, before to after: 390 px 444-473 to 326-327, 360 px 444-507 to 326-327, 1366 px 378-394 to 200-217 (book 322 to 144).
 - Refers to: (a) Hollow Knight's journal, Hearthstone's collection · (b) Zeigarnik effect, visibility of system status (Nielsen).
 - Start: script read 4.406 to 4.411 MB, first download 1.382 to 1.384 MB (tools/perf/weight.js). Test: `tests/visui1-2026-12-31.js`. Pictures: `docs/design/visui1/`. Decisions VISUI1-1 to -3.
 

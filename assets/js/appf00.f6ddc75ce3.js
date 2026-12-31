@@ -311,9 +311,8 @@ function renderCodex(){
       </select>
       ${devModeEnabled ? `<label class="cx-test-toggle u4-switch ${codexFilter.showTest ? 'is-on' : ''}" title="Show only test cards. They are hidden from the Codex by default."><input type="checkbox" role="switch" id="cxShowTest" ${codexFilter.showTest?'checked':''}> 🧪 Test cards</label>` : ''}
     </div>
-    <div class="cx-holder" id="cxKindHolder" hidden>${codexKindRowHTML()  }</div></div>
+    <div class="cx-holder" id="cxKindHolder" hidden>${codexKindRowHTML()  }</div><span id="codexResultCount"></span></div>
     <div class="cx-skill-active" id="cxSkillActive" hidden></div>
-    <span id="codexResultCount"></span>
     <div class="${codexViewMode==='album' ? 'al-host' : 'grid-view'} ${codexViewMode==='full'?'full-art':''}" id="codexGrid"></div>
     ${(codexStatsDefs = defs, codexStatsHTML(defs))}`;
   { let t = null; document.getElementById('cxSearch').addEventListener('input', e=>{ codexFilter.q = e.target.value; clearTimeout(t); t = setTimeout(renderCodexGrid, 120); }); }
@@ -364,11 +363,6 @@ function vs1Section(d, shelf, progress, reach){
     return {key:'vs1-p-' + pack, order:[-2, pack, 0, ''], label: name ? TX('ui.rw5-cx-pack', {n: pack, name}) : TX('ui.vs1-pack-n', {n: pack}), sign:'📦', no:pack, place:true, where:TX('ui.vs1-pack-n', {n: pack}), rank:''};
   }
   return codexViewSectionOf(d, 'bands');
-}
-function vs1ShelfSwitchHTML(){
-  if(codexFlatById) return '';
-  const on = vs1Shelf();
-  return `<div class="cx-shelf" role="group" aria-label="${escapeAttr(TX('ui.vs1-shelf'))}">${[['', 'ui.vs1-all'], ['map', 'ui.vs1-map'], ['pack', 'ui.vs1-pack']].map(([k, key])=> `<button type="button" class="btn small ${on === k ? 'primary' : 'ghost'}" data-shelf="${k}" aria-pressed="${on === k}">${escapeHtml(TX(key))}</button>`).join('')}</div>`;
 }
 function ui3TintHTML(d){
   const t = ui3TintKeys(d); if(!t.length) return '';

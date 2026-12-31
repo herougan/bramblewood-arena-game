@@ -33,7 +33,7 @@ const srv = http.createServer((q, r)=>{ const f = path.join(ROOT, decodeURICompo
       const fresh = read(), names = fresh.pockets.map(i=> defs[i.slice(1)].name).filter(x=> fresh.html.includes(x));
       const head = document.querySelector('.al-count').textContent;
       const box = e=>{ const q = document.querySelector(e).getBoundingClientRect(); return q.left + q.width / 2; };
-      const centre = [box('.al-album'), box('#view-codex')], jump = !!document.querySelector('[data-pgjump]');
+      const centre = [box('.al-album'), box('#view-codex')], jump = !!document.querySelector('[data-pgjump]'), top = [Math.round(document.querySelector('.al-album').getBoundingClientRect().top), !!document.querySelector('#cxTopSlot .cx-shelf'), !!document.querySelector('.pg-info')];
       // more road: more shelves
       const pr = loadConquestProgress(); mainConquestMaps().slice(0, 6).forEach(m=> m.nodes.forEach(nd=>{ const k = conquestNodeId(m.id, nd.key); if(!pr.completed.includes(k)) pr.completed.push(k); })); saveConquestProgress(pr); renderCodexGrid();
       const far = read(), reached = new Set(mainConquestMaps().filter(m=> isMapUnlocked(m, loadConquestProgress())).map(m=> 'vs1-m-' + m.id));
@@ -44,13 +44,14 @@ const srv = http.createServer((q, r)=>{ const f = path.join(ROOT, decodeURICompo
       adminModeEnabled = true; renderCodexGrid(); const admin = S().pages.flatMap(p=> p.ids).filter(i=> i[0] === '?').length; adminModeEnabled = false;
       codexFilter.shelf = 'pack'; renderCodexGrid(); const packs = [...new Set(S().pages.flatMap(p=> p.parts.map(q=> q.sec.key)))].filter(k=> k.startsWith('vs1-p-')).map(k=> packMapRange(+k.slice(6))[0]), reach = playerMapReach();
       codexFilter.shelf = ''; renderCodexGrid(); const all = {pockets: document.querySelectorAll('.cx-pocket').length, ribbons: !!document.querySelector('.cx-ribbons'), buttons: document.querySelectorAll('[data-shelf]').length};
-      return {fresh, far, names, head, centre, jump, reached:[...reached], lastMap, filtered, byRarity, admin, packs, reach, all};
+      return {fresh, far, names, head, top, centre, jump, reached:[...reached], lastMap, filtered, byRarity, admin, packs, reach, all};
     });
     ok(r.fresh.pockets.length > 0 && r.fresh.secs.filter(k=> k.startsWith('vs1-m-')).join() === 'vs1-m-m1', `a new player: pockets, on Map 0 only (${r.fresh.secs})`);
     ok(!r.names.length && !/<img|card-tile|data-defid/.test(r.fresh.html), `a pocket has no name and no picture (${r.names})`);
     ok(/0 met · 0 owned · \d+ in all/.test(r.head), `the header reads met / owned / all (${r.head})`);
     ok(Math.abs(r.centre[0] - r.centre[1]) < 4, `the book stands in the middle (${r.centre})`);
     ok(!r.jump, 'wide: ribbons, no "Go to section" list');
+    ok(r.top[0] <= 170 && r.top[1] && !r.top[2], `wide: the book starts at 170 px or higher, the switch in the tabs' row, no page pill (${r.top})`);
     ok(r.far.secs.length > r.fresh.secs.length && r.far.secs.filter(k=> k.startsWith('vs1-m-')).every(k=> r.reached.includes(k)), `later: only reached maps (${r.far.secs})`);
     ok(!r.filtered.pockets.length && !r.byRarity, 'a search or a rarity: no pockets');
     ok(r.filtered.ribbons.length === r.far.ribbons.length && r.filtered.ribbons.every((x, i)=> x === '-' || x === r.far.ribbons[i]) && r.filtered.ribbons.includes('-'), `under a filter a ribbon goes, the rest keep their places (${r.filtered.ribbons.join('|')})`);
@@ -67,11 +68,24 @@ const srv = http.createServer((q, r)=>{ const f = path.join(ROOT, decodeURICompo
     ok(seal.join() === '1,1,1,1,0,1', `a full map gets its seal, stamped and knocked once (${seal})`);
     ok(!errs.length, 'no page errors: ' + errs.slice(0, 3).join(' | ')); await pg.close(); }
   { const {pg, errs} = await open(390, 844);
-    const r = await pg.evaluate(()=>({rib: !!document.querySelector('.cx-ribbons'), over: document.documentElement.scrollWidth - innerWidth,
-      head: document.querySelector('.al-head').getBoundingClientRect().top, tab: document.querySelector('.pg-prev').getBoundingClientRect().bottom,
-      low: [...document.querySelectorAll('[data-shelf], [data-pgjump]')].filter(e=> e.getBoundingClientRect().height < 44).length}));
+    // VISUI1b: the book has its height back: one row of switch and icons, the title is the jump list, the foot says the page
+    const r = await pg.evaluate(()=>{ const q = s=> document.querySelector(s).getBoundingClientRect(), sw = q('.cx-shelf'), ib = q('.ib-btn[data-ib="filters"]');
+      return {rib: !!document.querySelector('.cx-ribbons'), over: document.documentElement.scrollWidth - innerWidth, card: Math.round(q('.al-sleeve, .cx-pocket').top + scrollY),
+        oneRow: Math.abs(sw.top + sw.height / 2 - ib.top - ib.height / 2) < 12, names: [...document.querySelectorAll('[data-shelf]')].map(e=> e.textContent + '/' + e.getAttribute('aria-label')).join(' '),
+        sort: q('.ib-btn[data-ib="sort"]').width, pill: !!document.querySelector('.pg-info'), foot: document.querySelector('.al-foot').textContent,
+        title: q('.al-jump').left >= q('.pg-prev').right && q('.al-jump').right <= q('.pg-next').left, ends: q('.pg-first').top > q('.pg-prev').bottom,
+        list: document.querySelector('[data-pgjump]').getAttribute('aria-label'), low: [...document.querySelectorAll('[data-shelf], [data-pgjump], [data-turn]')].filter(e=> e.getBoundingClientRect().height < 44).length}; });
     ok(!r.rib && r.over <= 0 && !r.low, `a phone: no ribbons, no sideways scroll, 44 px targets (${JSON.stringify(r)})`);
-    ok(r.head >= r.tab, `a phone's page title is under the turn tabs (${r.head} / ${r.tab})`);
+    ok(r.card <= 340, `a phone's first card row starts at 340 px or higher (${r.card})`);
+    ok(r.oneRow && /Map\/By map Packs\/By pack/.test(r.names), `the switch shares the icons' row, short words, full names (${r.names})`);
+    ok(!r.sort && !r.pill && /^Page 1 of \d+$/.test(r.foot), `no sort icon, no page pill; the foot says the page (${r.foot})`);
+    ok(r.title && r.ends && r.list === 'Go to section…', `the title between ‹ and › is the section list; « » at the foot (${r.list})`);
+    await pg.click('.ib-btn[data-ib="overflow"], .ib-btn[data-ib="more"]');
+    ok(await pg.evaluate(()=> !!document.querySelector('.fs-body #cxSort') && !!document.querySelector('.fs-body #cxSortDir')), 'sort is in "more" on a phone');
+    await pg.evaluate(()=> bwSheetClose());
+    const to = await pg.evaluate(()=>{ const pr = loadConquestProgress(); mainConquestMaps().slice(0, 4).forEach(m=> m.nodes.forEach(n=> pr.completed.push(conquestNodeId(m.id, n.key)))); saveConquestProgress(pr); renderCodexGrid(); return document.querySelector('[data-pgjump] option:nth-child(3)').value; });
+    await pg.selectOption('[data-pgjump]', to); await pg.waitForTimeout(1200);
+    ok(await pg.evaluate(v=> codexPage === +v && codexPage > 0, to), 'picking a section in the title turns to it');
     ok(!errs.length, 'no page errors (phone): ' + errs.slice(0, 3).join(' | ')); await pg.close(); }
   await b.close(); srv.close();
   console.log(fail ? `FAIL ${fail} of ${n}` : `visui1: ${n} checks passed`); process.exit(fail ? 1 : 0);
