@@ -17,6 +17,11 @@
 - Refers to: (a) Deep Rock Galactic / Left 4 Dead style bot seats · (b) visibility of system status (Nielsen).
 - **Code:** arena_app.js, DUNGEONQ1 block. Test: `dungeonq1`. Pictures: `docs/design/materia2/dq-*`.
 
+## 2026-12-31 OPT20: less work inside a round, music laid out in small steps (owner 12-30 23:58)
+- The fight's old button row is parked off the screen in today's layout but was still measured after every round (three layouts, 120-170 ms on a weak phone). Not any more.
+- The music maker lays out a second of notes in 5 ms steps with the page's turn between them; it was one task of 30-110 ms. Same samples (`tests/opt20-2026-12-31.js`).
+- `tests/run.js`: December's opt tests check behaviour, so they take one browser lane, not both.
+
 ## 2026-12-31 Package TESTDEBT12 + FOGEDGE1: what the whole suite found
 - **Players:** the fog over what is ahead on a map ends in banks of cloud, no longer in a straight line across the painting. A language changed in the middle of the game arrives whole (half of a page stood in English for a moment). The sentence that greets a new player on the road says where the maps are today (behind the map's name).
 - **Tests and tools:** eleven checks follow today's code (sounds, poison plate, effects reel, Bloom pip, ribbon, numbers on one card, guards, the perf lab's taps); every size ceiling is down to today's build.
