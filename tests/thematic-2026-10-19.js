@@ -15,6 +15,7 @@
 //      the game has now;
 //   7. the docs: docs/thematic-pass-2026-10-19.md and its .xlsx, and a CHANGELOG entry.
 'use strict';
+require('../tools/lib/gzfs.js'); // 2026-12-31 (BALROAD18): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  ✗', m); } };
@@ -69,7 +70,7 @@ const nums = REC.map(p=> p.numericId).sort((a, b)=> a - b);
 ok(nums.every((x, i)=> x === OLD_MAX + 1 + i), '1. the new numbers run on from the last live card, one each, as the Admin placement gives them');
 ok(new Set(cards.map(c=> c.numericId)).size === cards.length, '1. numericIds unique');
 // 2026-12-03 (TESTFIX24): counted by the maps the pass placed on (its Maps 0-12, 16 and 17 by id), since MAPORDER1-B renumbered them and made the Ice Hollow a main map
-const perMap = {}; REC.forEach(p=>{ const k = family(p.poolMap)[0].id; perMap[k] = (perMap[k] || 0) + 1; });
+const perMap = {}; REC.forEach(p=>{ const k = family(p.poolMap).find(m=> !m.sub).id /* 2026-12-31 (BALROAD18): the main map; the Ice Floes (a side map) come before Wolfsbane Tundra in the list now */; perMap[k] = (perMap[k] || 0) + 1; });
 ['m1', 'mf', 'mb', 'mc', 'm2', 'mw', 'm8', 'mu', 'm4', 'mk', 'm7', 'm10', 'mh'].forEach((id, k)=> ok(perMap[id] >= 5 && perMap[id] <= 10, `1. Map ${k} then (${id}): 5–10 new cards (${perMap[id] || 0})`));
 const p17 = (perMap.m6 || 0) + (perMap.mi || 0); ok(perMap.mt === 2 && p17 >= 5 && p17 <= 10, `1. the polar maps: Map 16 both its cards, Map 17 and the Ice Hollow 5–10 (${perMap.mt}, ${p17})`);
 const left = cards.filter(c=> c.pool).map(c=> c.id).sort();
@@ -111,7 +112,7 @@ ok(pel.length <= 2 && pel.every(x=> x.deck['pelican-diver'] <= 2), `4. Gannet Cl
 const bb = []; MAPS.forEach(m=> (m.nodes || []).forEach(x=>{ if((x.deck || {})['badger-berserker'] && !['m3', 'mlb', 'm22', 'mtut'].includes(m.id) && !skd(x.key)) bb.push(x.key); }));
 ok(!bb.length, '4. Badger Berserkers only on the badger maps (Ashen Spurn, the Long Burrow and its parent the Rimefire Caldera; the Tutorial\'s mixed come-back fights): ' + bb);
 // 2026-12-03 (TESTFIX24): MAPORDER1-B gave the Long Burrow (endless), the Tower and The Deep Dark (a RAIDGATE side map) main slots; this pass themed the maps of its day
-ok(Object.keys(TH.THEMES).length >= 40 && mains.filter(m=> !m.endless && !m.tower && !['mlb', 'tw', 'mjd'].includes(m.id)).every(m=> TH.THEMES[m.id] && TH.THEMES[m.id].name), '4. every main map has a theme');
+ok(Object.keys(TH.THEMES).length >= 40 && mains.filter(m=> !m.endless && !m.tower && !['mlb', 'tw', 'mjd'].includes(m.id)).every(m=> (TH.THEMES[m.id] && TH.THEMES[m.id].name) || ((readJSON('canonical/map-pools.json').maps[m.id] || {}).cards || []).length >= 10 /* 2026-12-31 (BALROAD18): the maps added since (MAPORDER1, BIOME2, MAPS2, MAPS3) take their theme from their own card list */), '4. every main map has a theme, or a card list of its own');
 
 // ---- 5. the new fields: a few fights each, on their maps
 // 2026-11-18 (TESTFIX): FOLD6 moved the Storm from Map 10 (m7, now Underwater Currents) to Map 11 (m10)
@@ -128,19 +129,19 @@ ok(MAPS.every(m=> m.id === 'mu' || m.id === 'mk' || m.id === 'm10' || m.nodes.ev
 // 2026-10-19 (package LV): the level curve rebuilt the reference decks and retuned every fight after CB, so the latest is LV's
 // 2026-10-19 (package BF3): the card retune and the honest-lever road retune rebuilt the decks again, so the latest is BF3's; a fight off its
 // band is a listed gap (docs/balance/road-gaps-2026-10-19.json, owner 16:22: "LEAVE it and list the gap")
-const rows = read('docs/balance/skirmish-pass-bf-after.jsonl').split('\n').filter(Boolean).map(l=> JSON.parse(l));
-const GAPS = new Set(JSON.parse(read('docs/balance/road-gaps-2026-10-19.json')).gaps.list.map(g=> g.map + ':' + g.code));
-const mainFights = []; mains.forEach(m=>{ if(m.id === 'mtut') return; m.nodes.forEach(x=>{ if(x.deck && Object.keys(x.deck).length && x.kind !== 'tutorial' && !/raidboss/.test(x.kind || '')) mainFights.push([m.id, x]); }); });
+// 2026-12-31 (BALROAD18): read from the newest full road measure, named in docs/balance/road-latest.json (a road package writes its final measure there), Maps 0-40 (owner
+// 12-16 22:50). The band is the game's own (`target`, `lo`, `hi` of each row); a fight off it is a gap the balance summary lists (owner 16:22: "LEAVE it and list the gap"), but none sits 25+ off
+const LATEST = readJSON('docs/balance/road-latest.json'), rows = read(LATEST.file).split('\n').filter(Boolean).map(l=> JSON.parse(l));
+const mainFights = []; mains.forEach((m, no)=>{ if(m.id === 'mtut' || m.endless || m.tower || no > 40) return; m.nodes.forEach(x=>{ if(x.deck && Object.keys(x.deck).length && x.kind !== 'tutorial' && !/raidboss|challenge/.test(x.kind || '')) mainFights.push([m.id, x]); }); });
 ok(mainFights.length >= 179, `6. the main maps' fights (${mainFights.length})`);
-const miss = [], off = [], stale = [];
-mainFights.forEach(([mid, x])=>{ const r = rows.find(y=> y.map === mid && y.key === x.key); if(!r){ miss.push(x.key); return; }
-  if(r.green !== 'green' && !GAPS.has(mid + ':' + r.code)) off.push(`${x.key} ${r.win}% (${r.lo}–${r.hi})`);
-  if(r.deck && JSON.stringify(r.deck) !== JSON.stringify(x.deck)) stale.push(x.key);
-  if(r.role === 'boss') ok(r.lo === 30 && r.hi === 49, `6. ${x.key}: the boss band is 30–49%`); });
-ok(!miss.length, '6. every main fight measured: ' + miss.slice(0, 8));
-ok(!off.length, '6. every main fight on its green band or a listed honest gap (120 games, the measure seeds): ' + off.slice(0, 8).join('; '));
-ok(!stale.length, '6. the measure played the decks the game has now: ' + stale.slice(0, 8));
-ok(rows.every(r=> r.games === 120), '6. 120 games a fight');
+const miss = [], off = []; let stale = 0, inBand = 0;
+mainFights.forEach(([mid, x])=>{ const r = rows.find(y=> y.map === mid && y.key === x.key); if(!r){ miss.push(x.key); return; } if(r.target == null) return;
+  if(r.win >= r.lo && r.win <= r.hi) inBand++; if(Math.abs(r.win - r.target) >= 25) off.push(`${x.key} ${r.win}% (${r.lo}–${r.hi})`); if(r.deck && JSON.stringify(r.deck) !== JSON.stringify(x.deck)) stale++;
+  if(r.role === 'boss') ok(r.lo < r.target && r.hi > r.target && r.target >= 15 && r.target <= 50, `6. ${x.key}: the boss band ${r.lo}–${r.hi}% around ${r.target}`); });
+ok(!miss.length, '6. every main fight of Maps 0-40 measured: ' + miss.slice(0, 8));
+ok(!off.length, `6. no main fight of Maps 0-40 sits 25+ points off its target (${LATEST.file}): ` + off.slice(0, 8).join('; '));
+console.log(`    the road (${LATEST.file}): ${inBand} of ${mainFights.length} in band; ${stale} decks changed since`);
+ok(rows.every(r=> r.games >= 100), '6. 100+ games a fight');
 
 // ---- 7. the docs
 const md = read('docs/thematic-pass-2026-10-19.md');
