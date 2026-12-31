@@ -242,28 +242,6 @@ function installFxStylePicks(){
     Object.keys(M).forEach(k=>{ const t = M[k]; if(t && typeof t === 'object' && !Array.isArray(t)) Object.keys(t).forEach(j=>{ if(t[j] === base) t[j] = styled; }); });
   });
 }
-function vs1Shelf(){ return codexViewMode === 'album' && !codexFlatById && (codexFilter.shelf === 'map' || codexFilter.shelf === 'pack') ? codexFilter.shelf : ''; }
-function vs1Shelves(defs, shelf, visible){
-  const progress = loadConquestProgress(), reach = playerMapReach(), slots = new Map(), miss = new Map();
-  Object.keys(defs).forEach(id=>{
-    const d = defs[id];
-    if(d.test || d.token || d.cardType === 'materia' || (SPELLS_SHELVED && d.cardType === 'spell') || isEasterEgg(d) || isHofVariant(d)) return;
-    const seen = visible(id); if(!seen && [null, 'secret'].includes(cardObtainableFrom(d))) return;
-    const sec = vs1Section(d, shelf, progress, reach); if(!sec || (!seen && !sec.place)) return;
-    if(!slots.has(sec.key)) slots.set(sec.key, sec);
-    if(!seen && !adminModeEnabled){ if(!miss.has(sec.key)) miss.set(sec.key, []); miss.get(sec.key).push({id:'?' + id, where:sec.where, rank:sec.rank + '|' + String(d.numericId || 0).padStart(6, '0')}); }
-  });
-  miss.forEach(l=> l.sort((a, b)=> a.rank.localeCompare(b.rank, undefined, {numeric:true})));
-  return {slots:[...slots.values()].sort((a, b)=> cmpOrder(a.order, b.order)), miss};
-}
-function vs1SealCue(gridEl){
-  const seals = gridEl.querySelectorAll('[data-seal]'); if(!seals.length) return;
-  let had = []; try{ had = JSON.parse(localStorage.getItem('bramblewood_codex_sealed_v1')) || []; }catch(e){}
-  const fresh = [...seals].filter(el=> !had.includes(el.dataset.seal)); if(!fresh.length) return;
-  fresh.forEach(el=>{ el.classList.add('al-seal-new'); had.push(el.dataset.seal); });
-  try{ localStorage.setItem('bramblewood_codex_sealed_v1', JSON.stringify([...new Set(had)])); }catch(e){}
-  try{ SoundKit.woodKnock(); }catch(e){}
-}
 function artWarmAffordsAll(){
   try{ const c = navigator.connection; if(!c) return !(window.matchMedia && matchMedia('(pointer: coarse)').matches); return !(c.saveData || c.type === 'cellular' || /(^|-)(2g|3g)$/.test(c.effectiveType || '')); }catch(e){ return true; }
 }
@@ -1046,7 +1024,6 @@ function refreshTopbarDungeonKey(tab){
   const k = dungeonKeyBadge(dungeonTicketsLeft());
   b.title = k.tip; b.setAttribute('aria-label', k.tip); b.classList.toggle('is-empty', k.empty); const c = b.querySelector('.dk-n'); if(c) c.textContent = k.text;
 }
-function gdFindStart(){ const S = GD.s; if(!S || !S.canStart()) return; S.room.seats[0].deck = publicDeck(myDeckCounts); S.room.seats[0].leader = matchLeaderId(); S.start(); }
 function cqMapPillMount(mainEl, label, map){
   const lay = mainEl && mainEl.parentElement; if(!lay) return; lay.querySelectorAll(':scope > .cq-pill-row').forEach(r=> r.remove());
   if(map && cqNoteFolded !== map.id) cqNoteFolded = null;
@@ -2429,13 +2406,6 @@ function allyPlayFx(uid, opts){
   };
   requestAnimationFrame(go);
 }
-function denyShake(el){
-  if(!el) return;
-  el.classList.remove('deny-shake'); void el.offsetWidth;
-  el.classList.add('deny-shake');
-  setTimeout(()=> el.classList.remove('deny-shake'), 420);
-  SoundKit.deny();
-}
 function sporePuffVfx(el, o){
   o = o || {}; if(!el || !el.isConnected || !fxAtLeast('low') || !el.animate) return;
   const r = ui23Rect(el.getBoundingClientRect()); if(!r) return;
@@ -2729,18 +2699,10 @@ async function forgePrestige(btn){
     return forgeSmithAnimation(beforeHTML, afterHTML, true); }); }catch(e){}
   forgeBusy = false; renderForge();
 }
-function expMenuLine(){ if(typeof bwLateIn === 'function' && !bwLateIn(['mods'])){ bwWhenLate(()=>{ if(currentTab === 'home' && document.getElementById('homeAscendBtn')) renderHome(); }, ['mods']); return ''; }
-  try{ const R = BramblewoodRogue, run = expeditionLoad().run;
-  if(run && !run.over && expIsV4(run)) return TX('ui.ex4-note', {r: run.round, w: run.wins, max: R.EX.WIN});
-  const tw = expTwistInfo(R.dayOf(dungeonDayIndex()).twist); return tw.icon + ' ' + tw.name + ' · ' + expChangesIn(); }catch(e){ return ''; } }
 function villageNight(){ return currentTimeOfDay() === 'night' || loadAtmosphere() === 'moonlit'; }
 function whenLate(f){ if(lateReady()) f(); else setTimeout(()=> whenLate(f), 500); }
 function vlT(k, o){ const s = TX('ui.vl-' + k, o); try{ return BramblewoodI18n.translate(s) || s; }catch(e){ return s; } }
 function villageRoad(){ const nf = homeNextFight(); if(nf){ conquestSelectedMap = nf.map.id; conquestSelectedNodeKey = null; } homeGo('play'); }
-function villageYouRows(){ const r = homeReadyCount(), t = k=> COMMUNITY_TABS.find(x=> x[0] === k);
-  return [['🏅', _t('Achievements'), ()=> homeGo('achievements'), r.a], ...['friends', 'ranking', 'guild'].filter(k=> tabOpen(k)).map(k=> [t(k)[1], _t(t(k)[2]), ()=> switchTab(k)]),
-    ...(expeditionOpen() && !tabOpen('deck') ? [['🌲', TX('ui.ex-title'), VL.gate.go]] : []), ...(res4TrailOpen() && !tabOpen('quests') ? [['🚐', TX('ui.res4-trail-name'), ()=> switchTab('trail'), res4TrailClaimable()]] : []),
-    ...(adminModeEnabled ? [['🎬', 'Effects reel', adminReelOpen]] : [])]; }
 function homeSceneHTML(){
   return `<div class="home-scene" aria-hidden="true">
     <div class="hs-layer hs-back" data-depth="0.015"></div>

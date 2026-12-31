@@ -378,6 +378,26 @@ function cfWire(root, f, P, onChange, keep){
   if(sp) sp.addEventListener('click', onPick); { const act = $('SkillActive'); if(act) act.addEventListener('click', onPick); }
   ui();
 }
+function vs1Unfiltered(){ const f = codexFilter; return !(f.q || f.archetype || f.mechLine || f.phylum || f.animal || f.rarity || f.sub || f.series || f.kind || f.showTest || codexSkillsChosen().length); }
+function vs1Shelves(defs, shelf, visible){
+  const progress = loadConquestProgress(), reach = playerMapReach(), slots = new Map(), miss = new Map();
+  Object.keys(defs).forEach(id=>{
+    const d = defs[id];
+    if(d.test || d.token || d.cardType === 'materia' || (SPELLS_SHELVED && d.cardType === 'spell') || isEasterEgg(d) || isHofVariant(d)) return;
+    const seen = visible(id); if(!seen && [null, 'secret'].includes(cardObtainableFrom(d))) return;
+    const sec = vs1Section(d, shelf, progress, reach); if(!sec || (!seen && !sec.place)) return;
+    if(!slots.has(sec.key)) slots.set(sec.key, sec);
+    if(!seen && !adminModeEnabled){ if(!miss.has(sec.key)) miss.set(sec.key, []); miss.get(sec.key).push({id:'?' + id, where:sec.where, rank:sec.rank + '|' + String(d.numericId || 0).padStart(6, '0')}); }
+  });
+  miss.forEach(l=> l.sort((a, b)=> a.rank.localeCompare(b.rank, undefined, {numeric:true})));
+  return {slots:[...slots.values()].sort((a, b)=> cmpOrder(a.order, b.order)), miss};
+}
+function vs1RibbonsHTML(slots, sections, shown){
+  return `<nav class="cx-ribbons" aria-label="${escapeAttr(TX('ui.codex-go-to-section'))}"><div class="cx-ribbons-in">${slots.map(s=>{ const at = sections.find(x=> x.key === s.key);
+    if(!at) return '<span class="cx-rb-gap" aria-hidden="true"></span>';
+    const on = shown.includes(s.key);
+    return `<button type="button" class="cx-rb${on ? ' cx-rb-on' : ''}" data-ribbon="${at.page}" title="${escapeAttr(s.label)}" aria-label="${escapeAttr(s.label)}"${on ? ' aria-current="true"' : ''}><span aria-hidden="true">${escapeHtml(s.sign || '✦')}</span><b aria-hidden="true">${s.no == null ? '' : s.no}</b></button>`; }).join('')}</div></nav>`;
+}
 function albumTurn(dir){
   const S = codexAlbumState; if(!S || !S.gridEl.isConnected) return;
   if(dir === 'first' || dir === 'last'){ albumGo(dir === 'first' ? 0 : S.pages.length - 1); return; }
@@ -385,6 +405,13 @@ function albumTurn(dir){
   codexLeafTurn(S.gridEl, dir, ()=>{ codexPage = next; albumDraw(); codexKeepInView(S.gridEl); });
 }
 function codexKeepInView(el){ try{ const r = el.getBoundingClientRect(); if(r.top < 0) el.scrollIntoView({block:'start', behavior: reducedMotion() ? 'auto' : 'smooth'}); }catch(e){} }
+function codexPagerNavHTML(kind, first, per, total, sections){
+  const last = Math.min(total, first + per);
+  const label = last - first > 1 ? TX('ui.codex-pages-of', {n: first + 1, to: last, total}) : TX('ui.codex-page-of', {n: first + 1, total});
+  const jump = sections && sections.length > 1 ? `<select class="pg-jump" data-pgjump aria-label="${escapeAttr(TX('ui.codex-go-to-section'))}"><option value="">${escapeHtml(TX('ui.codex-go-to-section'))}</option>${sections.map(s=> `<option value="${s.page}">${escapeHtml(s.label)}</option>`).join('')}</select>` : '';
+  if(kind === 'album' && !jump && total <= per) return '';
+  return `<div class="pg-info pg-info-${kind}"><span class="pg-of" aria-live="polite">${escapeHtml(label)}</span>${jump}</div>`;
+}
 function codexLeafTurn(host, dir, draw){
   if(host && host._cxTurnEnd){ try{ host._cxTurnEnd(); }catch(e){} }
   const live = !!host && host.isConnected && !document.hidden && fxAtLeast('med');
@@ -2295,20 +2322,6 @@ function pl1NoteXpForMap(m){
 function pl2StackAttrs(label){ return ' tabindex=0 role=group aria-label="' + escapeAttr(label) + '"'; }
 function pl2SaveMoments(l){ try{ if(l.length) localStorage.setItem(PL2_MOMENTS_KEY, JSON.stringify(l.slice(-30))); else localStorage.removeItem(PL2_MOMENTS_KEY); }catch(e){} }
 function pl2TakeMapMoments(mapId){ const l = pl2LoadMoments(), mine = l.filter(x=> x.map === mapId); if(mine.length) pl2SaveMoments(l.filter(x=> x.map !== mapId)); return mine; }
-function dopaFree(kind, j){
-  if(document.hidden || (window.FX && FX.V && FX.V.dopaState && FX.V.dopaState().open) || rel3MomentOn()) return false;
-  if(kind === 'level' && j && document.querySelector('.fxf-lvlh')) j.star = 2;
-  const card = document.querySelector('.winloss-card'), up = !!(card && card.getClientRects().length), inMatch = document.body.classList.contains('bw-in-match');
-  dopaResultsAt = up ? (dopaResultsAt || performance.now()) : 0;
-  const ok = kind === 'rank' ? (up ? performance.now() - dopaResultsAt > 2200 : !inMatch) : (!up && !inMatch);
-  const sel = kind === 'claim' ? DOPA_BUSY : DOPA_BUSY + ', ' + DOPA_SOFT + (kind === 'level' ? ', ' + DOPA_AFTER_LEVEL : '');
-  const free = ok && ![...document.querySelectorAll(sel)].some(e=> !e.hidden && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
-  if(kind !== 'level' || !j) return free;
-  let packs = 1; try{ packs = packRevealQueue.length; }catch(e){}
-  if(!free || (pl1XpPending && Date.now() - pl1XpPending.at < 15000) || packs){ j.freeAt = 0; return false; }
-  const now = performance.now(); j.freeAt = j.freeAt || now;
-  return j.star !== 1 || now - j.freeAt > 1500;
-}
 function dopaRankNote(a, b, big){
   const level = dopaFxLevel(), labels = {title: TX('ui.dopa1-rank-up'), tierUp: TX('ui.dopa1-new-tier'), skip: TX('results.tap-to-skip')};
   if(level === 'none'){ showToast(labels.title + ' ' + b.label, 'ok'); return; }
@@ -3362,6 +3375,22 @@ function gdPrivateOpen(typeId, code, msg){
   w.addEventListener('click', e=>{ if(e.target.closest('[data-gd-priv-x]')){ GD.priv = null; gdPrivateClose(); } });
   setTimeout(()=>{ try{ inp.focus(); }catch(e){} }, 30);
 }
+function gdFindBeat(){ const F = GD.find; if(!F || !F.net || F.met) return; F.beat = Date.now(); F.net.send({t: 'look', from: F.me, since: F.t0, typeId: F.typeId, hash: GD.defsHash}); }
+function gdFindStop(){ const F = GD.find; if(!F) return; clearInterval(F.timer); if(F.net) try{ F.net.close(); }catch(e){} GD.find = null; }
+function gdFindStart(){ const S = GD.s; if(!S || !S.canStart()) return; S.room.seats[0].deck = publicDeck(myDeckCounts); S.room.seats[0].leader = matchLeaderId(); S.start(); }
+async function gdFindCpu(){
+  const F = GD.find; if(!F) return; const typeId = F.typeId; gdFindStop(); if(GD.s){ try{ GD.s.leave(); }catch(e){} GD.s = null; } GD.phase = 'closed';
+  await gdCreate(true, typeId); if(GD.s && GD.kind === 'solo') gdFindStart(); else if(!GD.s) gdHide();
+}
+function gdFindLost(){
+  const F = GD.find; if(!F) return; if(F.met) gdFindDrop(); if(F.net) try{ F.net.close(); }catch(e){} F.net = null; F.why = 'lost'; F.ask = true; gdRender();
+}
+function gdFindAct(a){
+  if(!GD.find) return;
+  if(a === 'leave') return gdClose(true);
+  if(a === 'cpu') return gdFindCpu();
+  if(a === 'keep'){ GD.find.ask = false; GD.find.kept = true; if(!GD.find.net) gdFindListen(); return gdRender(); }
+}
 function gdCpuDelay(T, seat){ const first = !T || (T.round | 0) <= 1, ms = Math.round(first ? 500 + Math.random() * 1000 : 500 + Math.random() * 2500); try{ (GD.cpuDrawn = GD.cpuDrawn || []).push({round: T ? T.round : 0, seat, ms}); if(GD.cpuDrawn.length > 60) GD.cpuDrawn.shift(); }catch(e){} return ms; }
 function gdBegin(kind, code, host, opts){
   opts = opts || {};
@@ -3869,23 +3898,6 @@ function raidLocale(){ try{ const c = (window.BramblewoodI18n && window.Bramblew
   return (typeof Intl !== 'undefined' && Intl.NumberFormat.supportedLocalesOf([c]).length) ? c : undefined; }catch(e){ return undefined; } }
 function raidNum(n){ return Math.round(Number(n) || 0).toLocaleString(raidLocale()); }
 function raidPhaseOf(ps){ const bars = Math.max(1, ps.def.bars|0); return ps.defeated ? bars : Math.max(1, Math.min(bars, bars - Math.ceil(ps.barsLeft - 1e-9) + 1)); }
-function raidClaimsFor(def){
-  const now = Date.now(), cyc = RaidM.cycleOf(now), me = myGhostOwnerId();
-  let claimed = {}; try{ claimed = JSON.parse(localStorage.getItem(RAID_CLAIMS_KEY)||'{}') || {}; }catch(e){}
-  const out = [];
-  [cyc, cyc-1].forEach(c=>{
-    const inst = myRaidInstance(def, c), cur = currentRaidAttempts(def, c, inst);
-    const read = raidRowsRead(def, c); if(c < cyc && read === 'wait') return;
-    const atts = read === 'yes' ? cur : cur.concat(raidOwnAttempts(def, c).filter(a=> a.pushed && (a.instance || 1) === inst));
-    RaidM.raidGenerations(def, atts, now, {cycle: c, restarts: raidRestartsFor(def, c, inst)}).forEach(g=>{
-      const key = raidClaimKey(def, c, g.gen, inst); if(claimed[key]) return;
-      const st = RaidM.generationState(def, atts, g, c, now);
-      const rw = RaidM.raidReward(def, st, me, {over: g.over || g.end <= now});
-      if(rw){ out.push({key, cycle:c, reward: rw, mine: st.contributors[me] || 0}); Object.assign(out[out.length - 1], {gen: g.gen, instance: inst, rank: raidBestRankOf(def, c, g)}); }
-    });
-  });
-  return out;
-}
 function raidClaimTierLabel(t){ return t === 'top1' ? TX('ui.i2-top-n', {n: 1}) : t === 'top10' ? TX('ui.i2-top-n', {n: 10}) : t === 'top50' ? TX('ui.i2-top-n', {n: 50})   : TX('results.raid-tier-participant'); }
 function raidRewardCardHTML(id, from){
   const c = raidRewardCardInfo(id, from); if(!c) return '';
@@ -7303,6 +7315,13 @@ function flashHqDamage(el){
   el.classList.add('hq-hit-flash');
   setTimeout(()=> el.classList.remove('hq-hit-flash'), 420);
 }
+function denyShake(el){
+  if(!el) return;
+  el.classList.remove('deny-shake'); void el.offsetWidth;
+  el.classList.add('deny-shake');
+  setTimeout(()=> el.classList.remove('deny-shake'), 420);
+  SoundKit.deny();
+}
 function bloomCopyVfx(srcUid, copyUid){
   if(!fxAtLeast('low') || ui27Away()) return;
   setTimeout(()=>{ const el = boardCardEl(copyUid), src = boardCardEl(srcUid); if(!el) return;
@@ -8012,6 +8031,13 @@ function vfxcPackmates(uid, side){
 }
 function vfxcRise(age){ const t = Math.min(1, Math.max(0, age/870)); for(let i = 1; i < VFXC_RISE.length; i++){ const [t0, y0] = VFXC_RISE[i - 1], [t1, y1] = VFXC_RISE[i]; if(t <= t1) return y0 + (y1 - y0)*(t - t0)/(t1 - t0); } return 54; }
 function vfxcMapNo(){ try{ const m = matchState, mid = m && m.conquestNode && m.conquestNode.mapId; return mid ? (mapNumberOf(mid) | 0) : 0; }catch(e){ return 0; } }
+function vfxdKind(defId){
+  if(vfxdKinds.has(defId)) return vfxdKinds.get(defId);
+  const d = vfxcDef(defId) || {}, s = d.species || [], a = d.archetypes || [], any = l=> l.some(x=> a.includes(x));
+  const k = !s.length ? null : s.includes('Reptile') && a.includes('Desert') && !any(['Snake', 'Turtle']) ? 'lizard' : s.includes('Reptile') && any(['Swamp', 'Mangrove']) ? 'swamp'
+    : s.includes('Bird') ? (any(['Mountain', 'Coastal', 'Ocean', 'Eagle', 'Vulture']) ? 'bird' : null) : any(['Ocean', 'Coral Reef']) ? 'sea' : null;
+  vfxdKinds.set(defId, k); return k;
+}
 function vfxdIdle(kind, el){
   const ico = el && el.querySelector && el.querySelector('.ico'); if(!ico || !VFXD_WAIT[kind] || ico.querySelector('.vfxd-host')) return 0;
   const h = document.createElement('i'); h.className = 'vfxd-host'; h.setAttribute('aria-hidden', 'true'); ico.appendChild(h);
@@ -8347,6 +8373,22 @@ function forgeFlareUp(){
   }
   try{ SoundKit.burnAway ? SoundKit.burnAway() : null; }catch(e){}
   setTimeout(()=> b.remove(), 1700);
+}
+function matLootMoment(from, key, count){
+  if(fxLevel() === 'none' || !from || !from.getBoundingClientRect) return;
+  const r = from.getBoundingClientRect(), field = document.getElementById('battlefieldInner'), f = field && field.getBoundingClientRect(); if(!r.width || !f) return;
+  const chip = document.createElement('div'); chip.className = 'mat-loot'; chip.setAttribute('aria-hidden', 'true'); chip.innerHTML = matIconHTML(key, {size: 'lg', tap: false, n: count});
+  chip.style.left = Math.min(innerWidth - 62, f.right - 62) + 'px'; chip.style.top = Math.max(8, f.top + 8) + 'px'; document.body.appendChild(chip);
+  let fly = null; const runs = [], done = ()=>{ removeEventListener('pointerdown', done, true); runs.forEach(a=> a.cancel()); if(fly) fly.remove(); chip.remove(); };
+  addEventListener('pointerdown', done, true);
+  try{ if(SoundKit.lootPop) SoundKit.lootPop(5); }catch(e){}
+  if(reducedMotion() || !chip.animate){ setTimeout(done, 1400); return; }
+  const c = chip.getBoundingClientRect(), x = r.left + r.width/2 - c.width/2, y = r.top + r.height/2 - c.height/2, at = (dx, dy, s)=> `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${s})`;
+  fly = document.createElement('div'); fly.className = 'mat-fly'; fly.setAttribute('aria-hidden', 'true'); fly.innerHTML = matIconHTML(key, {size: 'lg', tap: false}); document.body.appendChild(fly);
+  runs.push(fly.animate([{transform: at(x, y, .4), opacity: 0}, {transform: at(x, y - 54, 1.6), opacity: 1, offset: .3}, {transform: at(x, y - 60, 1.5), opacity: 1, offset: .62}, {transform: at(c.left, c.top, 1), opacity: 1}], {duration: 1050, easing: 'ease-in-out', fill: 'forwards'}));
+  runs.push(chip.animate([{opacity: 0}, {opacity: 0, offset: .5}, {opacity: 1, scale: '1', offset: .72}, {opacity: 1, scale: '1.25', offset: .8}, {opacity: 1, scale: '1', offset: .88}, {opacity: 1}], {duration: 1450, fill: 'both'}));
+  runs[0].onfinish = ()=>{ if(fly) fly.remove(); try{ if(SoundKit.coin) SoundKit.coin(); }catch(e){} };
+  runs[1].onfinish = done;
 }
 function fgTagHTML(icon, count, rarity, name, extra, show){ return `<span class="fg-tag${extra || ''}" style="--band:${rarityDef(rarity || 'common').color}" title="${escapeAttr(name)}" aria-label="${escapeAttr(name + ' ' + count)}"><i aria-hidden="true">${icon}</i>${show ? `<span>${escapeHtml(name)}</span>` : ''}<b>${count}</b></span>`; }
 function rollDragonScale(mapId, key, rank){
@@ -8845,6 +8887,15 @@ function homeV2HTML(o){
     : `<section class="hv2-sheet"><button type="button" class="btn primary hv2-fight home-play home-tile" data-hometab="play"><span>${escapeHtml(_t('Play'))} ⚔️</span></button></section>`;
   return `<div class="hv2">${nf ? homeRibbonHTML(nf) : ''}${play}${homeChipsHTML()}${homeTrayHTML(places)}</div>`;
 }
+function expMenuLine(){ if(typeof bwLateIn === 'function' && !bwLateIn(['mods'])){ bwWhenLate(()=>{ if(currentTab === 'home' && document.getElementById('homeAscendBtn')) renderHome(); }, ['mods']); return ''; }
+  try{ const R = BramblewoodRogue, run = expeditionLoad().run;
+  if(run && !run.over && expIsV4(run)) return TX('ui.ex4-note', {r: run.round, w: run.wins, max: R.EX.WIN});
+  const tw = expTwistInfo(R.dayOf(dungeonDayIndex()).twist); return tw.icon + ' ' + tw.name + ' · ' + expChangesIn(); }catch(e){ return ''; } }
+function villageDoor(spot){ const k = villageOn() && Object.keys(VL).find(x=> VL[x].spot === spot.key); if(!k || !villageState().won.includes(k)) return false; villageDoorK = k; exitConquestImmersive(); switchTab('home'); return true; }
+function villageYouRows(){ const r = homeReadyCount(), t = k=> COMMUNITY_TABS.find(x=> x[0] === k);
+  return [['🏅', _t('Achievements'), ()=> homeGo('achievements'), r.a], ...['friends', 'ranking', 'guild'].filter(k=> tabOpen(k)).map(k=> [t(k)[1], _t(t(k)[2]), ()=> switchTab(k)]),
+    ...(expeditionOpen() && !tabOpen('deck') ? [['🌲', TX('ui.ex-title'), VL.gate.go]] : []), ...(res4TrailOpen() && !tabOpen('quests') ? [['🚐', TX('ui.res4-trail-name'), ()=> switchTab('trail'), res4TrailClaimable()]] : []),
+    ...(adminModeEnabled ? [['🎬', 'Effects reel', adminReelOpen]] : [])]; }
 function itemCount(id){ return (loadItems().counts[id]||0); }
 function spendRenameTicket(){ if(renameTickets() < 1) return false; addRenameTickets(-1); return true; }
 function ownsGuild(){ try{ if(typeof myGuild !== 'undefined' && myGuild && Array.isArray(myGuildMembers)) return myGuildMembers.some(m=> m.profile_id === cloudUserId && m.role === 'owner'); return localStorage.getItem(GUILD_OWNER_KEY) === '1'; }catch(e){ return false; } }
@@ -9156,6 +9207,8 @@ function advancedPackOf(p){
     cost: {gold: cc.gold || 0, gems: cc.gems || 0}, newGuaranteed: p.newGuaranteed, comingSoon:false});
 }
 function adminCurrencyTapNext(n){ n = Math.max(0, Math.floor(Number(n) || 0)); return Math.min(ADMIN_RESOURCE_MAX, n < ADMIN_CUR_TAP_STEP ? n + ADMIN_CUR_TAP_STEP : n * 2); }
+function packPicId(p){ const id = String((p && (p.baseId || p.id)) || '').replace(/^fp-/, ''); return PACK_TINT[id] ? id : 'plain'; }
+function packTint(p){ return PACK_TINT[packPicId(p)]; }
 function shopKitSold(day){ try{ return localStorage.getItem(SHOP_KIT_KEY) === String(day); }catch(e){ return false; } }
 function nav4DeckGo(sub){ deckSubTab = sub; if(currentTab === 'deck'){ renderDeckSection(); refreshPageBar('deck'); } else switchTab('deck'); }
 function nav1InCamp(tab){ return PAGE_SHORTCUTS.some(x=> x.here(tab)); }
@@ -9320,6 +9373,7 @@ function packSetCost(pack, qty){
   return {gold: Math.round((c.gold||0)*qty*(1-d)), gems: Math.round((c.gems||0)*qty*(1-d)), discount:d};
 }
 function collectSubfaction(id){ const s = loadSubfactions(); if(s.has(id)) return false; s.add(id); try{ localStorage.setItem(SUBFACTIONS_KEY, JSON.stringify([...s])); }catch(e){} return true; }
+function packPreload(pack){ new Image().src = packPic(packPicId(pack)); }
 function factionPackForNode(node){
   if(node && node.packDrop && FACTION_PACKS[node.packDrop]) return node.packDrop;
   const kind = baseKind(node.kind||'skirmish');
@@ -9423,6 +9477,7 @@ function releaseHeldPacks(){
 }
 function isBaseCardDef(d){ return !!(d && !d.token && !d.hero && cardBaseLevel(d) === 0); }
 function deckBaseCardIds(){ const defs = getCardDefs(); return Object.keys(myDeckCounts||{}).filter(id=> (myDeckCounts[id]|0) > 0 && isBaseCardDef(forgeBaseDef(id) || defs[id])); }
+function packLabelHTML(pack, small){ return `<span class="po2-label">${packPicId(pack) === 'plain' ? `<span class="po2-ico">${pack.icon}</span>` : ''}<b>${escapeHtml(pack.name)}</b>${small ? `<small>${small}</small>` : ''}</span>`; }
 function packPressClose(){ const ov = document.getElementById('packOpenOverlay'); if(ov && !ov.querySelector('#poStrip')){ ov.hidden = true; ov.innerHTML = ''; document.documentElement.classList.remove('po2-open'); } }
 function guildRenameRpcMissing(err){
   const code = String((err && err.code) || ''), msg = String((err && (err.message || err.details || err.hint)) || '');
@@ -9834,6 +9889,13 @@ async function setGameLanguage(code){
   try{ if(!matchState) switchTab(currentTab); else I18nM.translateNow(); }catch(e){}
   if(got !== code) showToast(TX('toast.that-language-isn-t-available-yet'));
 }
+function placeSwap(kind, skin, swap, opts){
+  const P = window.BramblewoodPlaces;
+  if(placeCoverPending){ placeCoverPending.swap = swap; return; }
+  placeCoverPending = {swap};
+  const started = P && P.cover && P.cover(kind, skin, ()=>{ const sw = placeCoverPending.swap; placeCoverPending = null; sw(); try{ if(kind === 'shop') P.enter('shop', document.getElementById('view-shop'), {from: 'shop-switch', covered: true}); }catch(e){} }, opts);
+  if(!started){ const sw = placeCoverPending.swap; placeCoverPending = null; sw(); }
+}
 function ui14GoToMap(){
   if(typeof matchState !== 'undefined' && matchState && !matchState.over) return;
   try{ SoundKit.woodKnock && SoundKit.woodKnock(); }catch(e){}
@@ -10001,6 +10063,21 @@ function rankWaitOnce(kind){
   rankWaitT = setTimeout(()=>{ rankWaitT = null; rankWaited = true; if(!sbClient && isSignedIn()) rankHomeErr[kind] = true; if(currentTab === 'ranking') renderRanking(); }, 2500);
 }
 function expWhoText(f){ return TX('ui.ex-who-' + (/^skill:/.test(f) ? f.slice(6) : f)); }
+function expFxLines(fx){
+  const live = expeditionLoad().run; fx = BramblewoodRogue.fxOf(live && !live.over ? live : {loop: BramblewoodRogue.LOOP_V}, fx);
+  const out = [], n = k=> Number(fx[k]) || 0, say = (k, v)=> out.push(TX('ui.ex-fx-' + k, {n: v}));
+  ['hp', 'heal', 'shells'].forEach(k=>{ if(n(k)) say(k, n(k)); }); if(n('floor')) say('floor', -n('floor'));
+  if(n('off')) out.push(TX('ui.exs-off', {n: n('off')}));
+  ['lvRand', 'lvAll', 'twin', 'picks', 'price', 'winShells', 'winHeal', 'skip', 'rest', 'options', 'arm', 'sh', 'lumber', 'draw', 'foeHp', 'foeHand'].forEach(k=>{ if(n(k)) say(k, n(k)); });
+  if(n('addCard')) out.push(TX('ui.ex-fx-addCard')); if(n('scout')) out.push(TX(live && !live.over && !BramblewoodRogue.isLoop(live) ? 'ui.ex-r-oldmap-d' : 'ui.exs-scout'));
+  if(fx.phase) out.push(TX(fx.phase === 'night' ? 'ui.ex-fx-night' : 'ui.ex-fx-day')); ['clear', 'calm', 'tide'].forEach(k=>{ if(fx[k]) out.push(TX('ui.ex-fx-' + k)); });
+  [].concat(fx.fk || []).forEach(k=> out.push(TX('ui.fk-' + BramblewoodRogue.fkId(k))));
+  const m = fx.army; if(m){ const who = expWhoText(m.f);
+    if(m.atk && m.hp) out.push(TX('ui.ex-fx-army-ah', {who, n: m.atk, v: m.hp})); else if(m.atk) out.push(TX('ui.ex-fx-army-a', {who, n: m.atk})); else if(m.hp) out.push(TX('ui.ex-fx-army-h', {who, n: m.hp}));
+    Object.keys(m.add || {}).forEach(k=> out.push(TX('ui.ex-fx-army-k', {who, skill: expSkillText(k, m.add[k])}))); }
+  return out;
+}
+function expTwistInfo(id){ const fx = BramblewoodRogue.TWISTS[id] || {}; return {icon: EXP_TWIST_ICON[id] || '🧭', name: TX('ui.ex-op-' + id), lines: expFxLines(fx)}; }
 function expLegend(on){ const m = document.querySelector('.ex8-map, .ex-board'); if(m) m.classList.toggle('show', on == null ? !m.classList.contains('show') : on); }
 function expeditionBack(){ const body = document.getElementById('playSubBody'); if(!body) return false;
   if(expView === 'front'){ homeGo('home'); return true; }

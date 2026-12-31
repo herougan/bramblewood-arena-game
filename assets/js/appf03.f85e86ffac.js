@@ -209,7 +209,6 @@ function fxLevelSetting(){
 function bwDrawSoon(fn){ if(drawSoonQ){ drawSoonQ.add(fn); return; } drawSoonQ = new Set([fn]);
   setTimeout(()=> requestAnimationFrame(t=>{ const q = drawSoonQ; drawSoonQ = null; q.forEach(f=>{ try{ f(t); }catch(e){} }); }), mapCanvasGap() - 14); }
 function mapCanvasGap(){ const n = performance.now(); if(n - mapGapAt > 250){ mapGapAt = n; try{ mapGapW = innerWidth; }catch(e){} } try{ return (mapGapW < 768 || FX_ORDER.indexOf(fxLevelShown()) < 3) ? 48 : 32; }catch(e){ return 32; } }
-function vs1Unfiltered(){ const f = codexFilter; return !(f.q || f.archetype || f.mechLine || f.phylum || f.animal || f.rarity || f.sub || f.series || f.kind || f.showTest || codexSkillsChosen().length); }
 function nearMapIds(){ const main = mainConquestMaps(), last = loadLastMap(), i = main.findIndex(m=> last && m.id === last.map); return [...new Set([last && last.map, (main[Math.max(0, i)] || {}).id, (main[i + 1] || {}).id].filter(Boolean))]; }
 function warmCardArt(){
   const defs = getCardDefs(), mine = [], rest = [], add = (list, id)=>{ const d = defs[id]; if(d && d.art && !/^data:/.test(d.art) && !warmedArt.has(d.art) && !mine.includes(d.art) && !list.includes(d.art)) list.push(d.art); };
@@ -1015,13 +1014,6 @@ function dungeonGoldLeavesPreview(mapId, node){
 }
 function gdPlayerOpen(id){ try{ if(!CoopM) return false; if(!id) return gdOpenTypes().length > 0; const d = CoopM.DUNGEONS[id]; if(!d) return false;
   if(dungeonsAdminView()) return true; if(d.preview || !tutorialFullyDone()) return false; return mapsPassed() >= (id === 'hollow' ? GD_OPEN_AFTER_MAP : d.mapNumber == null ? Infinity : d.mapNumber); }catch(e){ return false; } }
-function gdFindStop(){ const F = GD.find; if(!F) return; clearInterval(F.timer); if(F.net) try{ F.net.close(); }catch(e){} GD.find = null; }
-function gdFindAct(a){
-  if(!GD.find) return;
-  if(a === 'leave') return gdClose(true);
-  if(a === 'cpu') return gdFindCpu();
-  if(a === 'keep'){ GD.find.ask = false; GD.find.kept = true; if(!GD.find.net) gdFindListen(); return gdRender(); }
-}
 function freeRetryLost(){ try{ return JSON.parse(localStorage.getItem(FREE_RETRY_KEY) || '[]'); }catch(e){ return []; } }
 function tierNum(n){ return n > 40 ? 3 : n >= 21 ? 2 : 1; }
 function cqBarPlace(mainEl, row){
@@ -1617,22 +1609,6 @@ function matchLogPanelHTML(){
     ${pane('pvp')}${pane('pve')}</div>`;
 }
 function forgeLevelled(id){ return getCardLevel(id) > cardBaseLevel(forgeBaseDef(id)); }
-function matLootMoment(from, key, count){
-  if(fxLevel() === 'none' || !from || !from.getBoundingClientRect) return;
-  const r = from.getBoundingClientRect(), field = document.getElementById('battlefieldInner'), f = field && field.getBoundingClientRect(); if(!r.width || !f) return;
-  const chip = document.createElement('div'); chip.className = 'mat-loot'; chip.setAttribute('aria-hidden', 'true'); chip.innerHTML = matIconHTML(key, {size: 'lg', tap: false, n: count});
-  chip.style.left = Math.min(innerWidth - 62, f.right - 62) + 'px'; chip.style.top = Math.max(8, f.top + 8) + 'px'; document.body.appendChild(chip);
-  let fly = null; const runs = [], done = ()=>{ removeEventListener('pointerdown', done, true); runs.forEach(a=> a.cancel()); if(fly) fly.remove(); chip.remove(); };
-  addEventListener('pointerdown', done, true);
-  try{ if(SoundKit.lootPop) SoundKit.lootPop(5); }catch(e){}
-  if(reducedMotion() || !chip.animate){ setTimeout(done, 1400); return; }
-  const c = chip.getBoundingClientRect(), x = r.left + r.width/2 - c.width/2, y = r.top + r.height/2 - c.height/2, at = (dx, dy, s)=> `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${s})`;
-  fly = document.createElement('div'); fly.className = 'mat-fly'; fly.setAttribute('aria-hidden', 'true'); fly.innerHTML = matIconHTML(key, {size: 'lg', tap: false}); document.body.appendChild(fly);
-  runs.push(fly.animate([{transform: at(x, y, .4), opacity: 0}, {transform: at(x, y - 54, 1.6), opacity: 1, offset: .3}, {transform: at(x, y - 60, 1.5), opacity: 1, offset: .62}, {transform: at(c.left, c.top, 1), opacity: 1}], {duration: 1050, easing: 'ease-in-out', fill: 'forwards'}));
-  runs.push(chip.animate([{opacity: 0}, {opacity: 0, offset: .5}, {opacity: 1, scale: '1', offset: .72}, {opacity: 1, scale: '1.25', offset: .8}, {opacity: 1, scale: '1', offset: .88}, {opacity: 1}], {duration: 1450, fill: 'both'}));
-  runs[0].onfinish = ()=>{ if(fly) fly.remove(); try{ if(SoundKit.coin) SoundKit.coin(); }catch(e){} };
-  runs[1].onfinish = done;
-}
 function scaleTrailClaimable(){ return scaleTrailComplete() && !scaleTrailRewarded(); }
 function res3ForgeTabShown(k){ return res3ForgeTabOpen(k) || RES3_FORGE_TAB_TEASED.has(k); }
 async function forgeRefine(btn){
@@ -1676,7 +1652,6 @@ function nav5MenuHTML(o){
   </div>`;
 }
 function villageMenuValue(){ try{ return nav3Layout() === 'A' && localStorage.getItem(VL_MENU_KEY) !== 'list' ? 'village' : 'list'; }catch(e){ return 'list'; } }
-function villageDoor(spot){ const k = villageOn() && Object.keys(VL).find(x=> VL[x].spot === spot.key); if(!k || !villageState().won.includes(k)) return false; villageDoorK = k; exitConquestImmersive(); switchTab('home'); return true; }
 function wireHomeScene(root){
   if(homeSceneBound) return; homeSceneBound = true;
   if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -2037,4 +2012,3 @@ async function rankFlush(kind){
   const s = rankLoad(); if(rankWaitDone(kind, s, w.ref)){ rankTake(kind, s, d); rankSave(s); }
 }
 function renderExpeditionSubTab(){ return ensureGroup("expedition").then(()=> renderExpeditionSubTab.apply(this, arguments)); }
-function expTwistInfo(id){ const fx = BramblewoodRogue.TWISTS[id] || {}; return {icon: EXP_TWIST_ICON[id] || '🧭', name: TX('ui.ex-op-' + id), lines: expFxLines(fx)}; }

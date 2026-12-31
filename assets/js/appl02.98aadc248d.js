@@ -1097,6 +1097,24 @@ function albumLayout(){
   const host = document.getElementById('codexBody'), w = (host && host.clientWidth) || window.innerWidth || 1200;
   return w >= 960 ? {pages:2, cols:4, rows:4, key:'2x16'} : {pages:1, cols:4, rows:4, key:'1x16'};
 }
+function vs1Section(d, shelf, progress, reach){
+  const s = cardSourceOf(d), pt = basicPackTierOf(d), pack = pt > 100 ? pt - 100 : pt;
+  if(shelf === 'map'){
+    const rw = rw3IsReward(d) ? rw3MapOf(d.derivedFrom || d.id).split(':')[0] : '', first = pt ? cardFirstMapList(d) : null, loc = s.kind === 'map' ? s.id : rw || (first && first.loc);
+    let m = loc && CONQUEST_MAPS.find(x=> x.id === loc); if(m && m.sub) m = CONQUEST_MAPS.find(x=> x.id === m.parent);
+    const n = m && !m.reserved && !m.endless && isMapUnlocked(m, progress) ? mapNumberOf(m.id) : null;
+    if(n != null){
+      const code = s.kind === 'map' && s.node ? skirmishCode(s.id, s.node) : '';
+      return {key:'vs1-m-' + m.id, order:[-2, n, 0, ''], label:TX('ui.vs1-map-head', {n, name: m.name}), sign:m.icon, no:n, place:true,
+        where: code ? TX('ui.vs1-fight', {n: code.replace(/^\d+-/, '')}) : pack ? TX('ui.vs1-pack-n', {n: pack}) : TX('ui.vs1-reward'), rank: code || '~' + pack};
+    }
+  } else if(pack && packMapRange(pack)[0] >= 0 && packMapRange(pack)[0] <= reach){
+    const name = packTierName(pack);
+    return {key:'vs1-p-' + pack, order:[-2, pack, 0, ''], label: name ? TX('ui.rw5-cx-pack', {n: pack, name}) : TX('ui.vs1-pack-n', {n: pack}), sign:'📦', no:pack, place:true, where:TX('ui.vs1-pack-n', {n: pack}), rank:''};
+  }
+  return codexViewSectionOf(d, 'bands');
+}
+function vs1PocketHTML(where){ return `<div class="al-slot cx-pocket" role="img" aria-label="${escapeAttr(TX('ui.vs1-pocket', {where}))}"><b aria-hidden="true">?</b><small aria-hidden="true">${escapeHtml(where)}</small></div>`; }
 function albumPageHTML(p, i, side){
   if(!p) return `<section class="al-page pg-${side} is-blank" aria-hidden="true"></section>`;
   const S = codexAlbumState, per = S.L.cols * S.L.rows, parts = p.parts || [p], cols = S.L.cols;
@@ -1184,6 +1202,9 @@ function ui3SightBlindNow(e, lv){
 }
 function eng27HelmetGone(bopts){ try{ const lv = bopts && bopts.live; if(!lv || lv.uid == null) return false; const lc = currentCardByUidSafe(lv.uid); return !!((lc && lc.helmetGone) || lv.helmetGone); }catch(e){ return false; } }
 function pips3Zeit(m){ try{ return !(m.engine && m.engine.zeitPhase) || !!m.engine.zeitPhase(); }catch(e){ return true; } }
+function pips3Hazard(m){ try{ const r = matchFieldRules(m) || {}, f = String(r.field || ''), eng = m.engine, hz = ['hail', 'freezing', 'wildfire', 'lavaSpout', 'eruption', 'volcano', 'landslide', 'icefall', 'ashRain', 'quicksand', 'terrain', 'frostbite', 'hotMap', 'coldMap'];
+  if(f === 'frozen' || f === 'heatwave' || hz.some(k=> r[k])) return true; if(eng && eng.getField){ const g = eng.getField(); if(g && (g.id === 'frozen' || g.id === 'heatwave')) return true; }
+  return matchHasDefWhere(m, '_hasHazard', e=> e.landslide || e.earthquake || e.avalanche || e.scorchedGround); }catch(e){ return true; } }
 function skillBookSig(){
   try{ return [adminModeEnabled ? 'A' : '-', seenCardIds().size, Object.keys(myCardCopies || {}).length, coachSeen.size, (loadConquestProgress().completed || []).length,
     localStorage.getItem(FIELD_ROWS_KEY) || '', [...hiddenSkillSet()].join(','), (window.BramblewoodI18n && window.BramblewoodI18n.current()) || 'en', Object.keys(liveCards || {}).length].join('|'); }catch(e){ return String(Math.random()); }
@@ -3048,7 +3069,23 @@ function terrainSummary(t, rules){
   else if(er > 0) txt = scorchedGroundText();
   return txt;
 }
+function maybeTerrainIntro(m){
+  if(!m || m._terrainIntro) return; const tr = terrainOfMatch(m); if(!tr) return; m._terrainIntro = true;
+  if(!(tr.t ? terrainSummary(tr.t, tr.rules) : Number(tr.rules.eruption) > 0)) return;
+  setTimeout(()=>{ const bf = document.getElementById('battlefieldEl'); if(!bf || matchState !== m) return;
+    const t = tr.t, er = Number(tr.rules.eruption) || 0;
+    const b = document.createElement('div'); b.className = 'terrain-banner biome-' + (t ? t.biome : 'ash'); b.setAttribute('role', 'status');
+    b.innerHTML = `<b>${escapeHtml(t ? `${t.icon} ${t.name}` : '🔥 ' + SCORCHED_NAME)}</b><span>${keywordizeHTML(escapeHtml(t ? terrainSummary(t, tr.rules) : scorchedGroundText(er)))}</span>`;
+    bf.appendChild(b); try{ fxHook('terrainBanner', b); }catch(e){}
+    setTimeout(()=>{ const c = document.getElementById('fieldCondCard'); if(!c || reducedMotion()){ b.classList.add('is-out'); return; }
+      const cr = c.getBoundingClientRect(), br = b.getBoundingClientRect(); const dx = (cr.left + cr.width/2) - (br.left + br.width/2), dy = (cr.top + cr.height/2) - (br.top + br.height/2);
+      b.style.transition = 'transform .65s cubic-bezier(.5,0,.75,0), opacity .65s ease-in'; b.style.animation = 'none';
+      b.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.12)`; b.style.opacity = '0';
+      setTimeout(()=>{ const c2 = document.getElementById('fieldCondCard'); if(c2){ c2.classList.remove('is-landing'); void c2.offsetWidth; c2.classList.add('is-landing'); setTimeout(()=> c2.classList.remove('is-landing'), 700); } }, 600); }, 5200);
+    setTimeout(()=> b.remove(), 6000); }, 900);
+}
 function volcanoEruptionHit(r){ const n = Number(r && r.eruption); return n > 0 ? Math.min(3, n) : 2; }
+function scorchedGroundText(){ return TX('ui.fx-scorched'); }
 function fieldKindDefsOf(...counts){ const d = getCardDefs(); return [...new Set(counts.flatMap(c=> Object.keys(c || {})))].map(id=> d[id]).filter(Boolean); }
 function matchFieldKindDefs(m){ try{ return m && m.players ? fieldKindDefsOf(m.players[1] && m.players[1].deckCounts, m.players[2] && m.players[2].deckCounts) : null; }catch(e){ return null; } }
 function boonCountLine(st){ return st ? TX(st.on ? 'ui.df3-on' : 'ui.df3-off', {have: st.have, total: st.total, need: st.need}) : ''; }
@@ -4038,6 +4075,66 @@ function gdRoomKey(code){ return String(code || '').padEnd(6, '0'); }
 function gdLocalTaken(key){ return !!gdLocalCodes()[key]; }
 function gdLocalTake(key){ try{ const o = gdLocalCodes(); o[key] = Date.now() + 30 * 60000; localStorage.setItem(GD_LOCAL_CODES_KEY, JSON.stringify(o)); }catch(e){} }
 function gdNote(msg){ const e = document.getElementById('gdPrivErr'); if(e){ e.textContent = msg; return; } if(GD.priv){ gdPrivateOpen(GD.priv.typeId, GD.priv.code, msg); return; } showToast(msg, 'warn'); }
+function gdFindTransport(typeId){ if(!sbClient || BW.packed || navigator.onLine === false || !isSignedIn()) return null; return CoopM.supabaseTransport(sbClient, 'find-' + typeId, {clean: netClean}); }
+function gdRoomTransport(code){ return CoopM.supabaseTransport(sbClient, 'auto-' + code, {clean: netClean}); }
+function gdFindPeerId(){ return (sbClient && isSignedIn() && cloudUserId) || gdLocalPeerId(); }
+function gdSearch(typeId){
+  if(!CoopM) return; if(GD.s || GD.find) return gdShow();
+  if(expeditionGuardStart(()=> gdSearch(typeId))) return;
+  GD.typeId = CoopM.DUNGEONS[typeId] ? typeId : 'hollow';
+  if(!gdDeckOk() || !gdEnergyOk()) return;
+  gdDefs();
+  GD.find = {typeId: GD.typeId, t0: Date.now(), me: gdFindPeerId(), net: null, met: null, ask: false, kept: false, why: '', beat: 0, askMs: GD_FIND_ASK_MS, timer: null};
+  if(!gdFindOffWired){ gdFindOffWired = true; window.addEventListener('offline', gdFindLost); }
+  GD.phase = 'search'; gdFindListen(); GD.find.timer = setInterval(gdFindTick, 1000); gdShow();
+}
+function gdFindListen(){
+  const F = GD.find; if(!F) return; if(F.net) try{ F.net.close(); }catch(e){}
+  F.net = gdFindTransport(F.typeId); F.why = '';
+  if(!F.net){ F.ask = true; F.why = navigator.onLine === false ? 'offline' : (!sbClient || BW.packed) ? 'noserver' : 'signedout'; return; }
+  F.net.onMessage(gdFindMsg); gdFindWatch(F.net); gdFindBeat();
+}
+function gdFindWatch(T){ const F = GD.find; if(T && T.onStatus) T.onStatus(()=>{ if(GD.find === F) gdFindLost(); }); return T; }
+function gdFindMsg(m){
+  const F = GD.find; if(!F || !F.net || F.met || !m || !m.from || m.from === F.me || m.typeId !== F.typeId || m.hash !== GD.defsHash) return;
+  if(m.t === 'look' && (F.t0 < m.since || (F.t0 === m.since && F.me < m.from))){ const code = CoopM.newRoomCode(); F.net.send({t: 'come', from: F.me, to: m.from, code, typeId: F.typeId, hash: GD.defsHash}); gdFindMeet(code, true); }
+  else if(m.t === 'come' && m.to === F.me && /^[A-Z0-9]{6}$/.test(m.code)) gdFindMeet(m.code, false);
+}
+function gdFindMeet(code, host){
+  const F = GD.find; F.met = {host, at: Date.now(), both: false, ready: false, goAt: 0};
+  gdBegin('live', code, host, {transport: gdFindWatch(gdRoomTransport(code)), peerId: F.me, maxHumans: gdPlayers(F.typeId), auto: true});
+  gdRender();
+}
+function gdFindDrop(){ const F = GD.find, S = GD.s; if(S){ try{ S.leave(); }catch(e){} GD.s = null; } if(!F) return; F.met = null; GD.phase = 'search'; }
+function gdFindTick(){
+  const F = GD.find; if(!F) return; const now = Date.now(), M = F.met, S = GD.s;
+  if(!M){
+    if(now - F.beat >= GD_FIND_BEAT_MS) gdFindBeat();
+    if(!F.ask && !F.kept && now - F.t0 >= F.askMs){ F.ask = true; return gdRender(); }
+  } else if(S){
+    const here = !!(S.room && S.room.seats.filter(x=> x && !x.cpu && x.connected !== false).length > 1);
+    if(here) M.both = true;
+    else if(M.both || now - M.at > GD_FIND_MEET_MS){ gdFindDrop(); return gdRender(); }
+    else if(!M.host) S.rejoinHello();
+    if(here && !M.host && !M.ready){ M.ready = true; S.setReady(true, publicDeck(myDeckCounts), matchLeaderId()); }
+    if(here && M.host && S.canStart()){ M.goAt = M.goAt || now + GD_FIND_GO_MS; if(now >= M.goAt) return gdFindStart(); }
+  }
+  const c = document.getElementById('gdFindClock'); if(c) c.textContent = gdFindClock();
+}
+function gdFindHTML(){
+  const F = GD.find, r = GD.s && GD.s.room, n = gdPlayers(F.typeId), why = F.why === 'offline' ? TX('ui.dq-offline') : F.why === 'lost' ? TX('ui.dq-lost') : F.why === 'signedout' ? TX('ui.dq-signedout') : F.why === 'noserver' ? TX('ui.dq-noserver') : '';
+  const can = !F.why || F.why === 'lost';
+  const seats = Array.from({length: n}, (_, i)=>{ const x = r && r.seats[i], mine = x ? x.peerId === F.me : !r && i === 0;
+    const name = mine ? gdMyName() : x ? (x.name || '?') : F.ask ? TX('ui.coop2-cpu-name') : TX('ui.ar3-seat-empty');
+    return `<div class="gd-seat seat-${i} ${mine ? 'is-me' : x ? 'is-ready' : 'is-empty'}"><span class="gd-seat-where">${escapeHtml(TX('ui.coop2-seat-' + i))}</span><span class="dg1-seat-plus" aria-hidden="true">${mine || x ? '👤' : F.ask ? '🤖' : '🔍'}</span><b>${escapeHtml(name)}</b></div>`; }).join('');
+  const head = F.met && r && r.seats.every(Boolean) ? TX('ui.dq-found') : TX('ui.dq-searching');
+  return `<header class="gd-head"><div class="gd-title"><b>👥 ${escapeHtml(gdThemedName(F.typeId))}</b></div><button type="button" class="btn small gd-leave" data-gd-find="leave">${escapeHtml(TX('ui.ar3-leave'))}</button></header>
+    <div class="gd-find"><p class="gd-find-state" role="status">${escapeHtml(why || head)}</p>${F.why ? '' : `<p class="gd-find-clock" id="gdFindClock" aria-hidden="true">${gdFindClock()}</p>`}
+      <div class="gd-seats-grid gd-find-seats" style="--dg1-seats:${n}">${seats}</div>
+      ${F.met ? '' : F.ask ? `<div class="gd-find-ask" role="alertdialog" aria-labelledby="gdFindQ"><p id="gdFindQ">${escapeHtml(TX(F.why ? 'ui.dq-ask-offline' : 'ui.dq-ask'))}</p><button type="button" class="btn primary" data-gd-find="cpu">🤖 ${escapeHtml(TX('ui.dq-yes'))}</button>${can ? `<button type="button" class="btn" data-gd-find="keep">${escapeHtml(TX('ui.dq-keep'))}</button>` : ''}</div>`
+        : F.kept ? `<button type="button" class="btn" data-gd-find="cpu">🤖 ${escapeHtml(TX('ui.dq-cpu'))}</button>` : ''}
+    </div>`;
+}
 async function gdCreate(solo, typeId, custom){
   if(!CoopM) return; if(GD.s) return gdShow();
   if(solo && expeditionGuardStart(()=> gdCreate(solo, typeId, custom))) return;
@@ -4528,7 +4625,16 @@ function payRaidAttempt(def, partId, st){
   try{ liveRaidInstance(def, st ? st.cycle : RaidM.cycleOf(Date.now()), true).catch(()=>{}); }catch(e){}
   return c;
 }
-function raidRowsRead(def, cycle){ const c = liveRaidParts[def.id + ':' + cycle]; if(c && c.full) return 'yes'; return typeof sbClient !== 'undefined' && sbClient && LiveData.available !== false && !(c && c.failed >= RAID_READ_TRIES) ? 'wait' : 'no'; }
+function currentRaidStateFor(def, now, opts){
+  now = now || Date.now(); opts = opts || {};
+  const cycle = opts.cycle != null ? opts.cycle : RaidM.cycleOf(now), inst = myRaidInstance(def, cycle);
+  const attempts = currentRaidAttempts(def, cycle, inst).concat(opts.extra || []), restarts = raidRestartsFor(def, cycle, inst);
+  const key = [cycle, inst, attempts.length, attempts.reduce((t, a)=> t + (a.contribution | 0), 0), restarts.join(','), Math.floor(now / 30000), JSON.stringify([def.parts, def.standIns, def.respawnHours, def.stages])].join('|');
+  const c = _raidNowCache[def.id]; if(c && c.key === key) return c.st;
+  const st = Object.assign(RaidM.raidNow(def, attempts, now, {cycle, restarts}), {instance: inst});
+  _raidNowCache[def.id] = {key, st};
+  return st;
+}
 function raidStageFieldRules(k){
   const f = fieldEffectById(k) || FIELD_EFFECTS.find(x=> x.rules && Object.keys(x.rules)[0] === k);
   return f && f.rules ? Object.assign({}, f.rules) : null;
@@ -4542,7 +4648,6 @@ function raidBarsHTML(ps, o){ o = o || {};
   return `<div class="rp-bars is-single" role="meter" aria-label="${escapeAttr(p.name)} health" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${left}"${tip ? ` title="${escapeAttr(tip)}"` : ''}><span class="rp-bar"><span style="width:${(frac*100).toFixed(2)}%"></span>${ticks}</span></div>
     <div class="rp-legend"><span class="rp-left">❤️ <b>${left.toLocaleString(raidLocale())}</b> / ${total.toLocaleString(raidLocale())} <small>HP left</small></span>${bars > 1 && !o.simple ? `<span class="rp-phase" title="${escapeAttr(tip)}">Phase ${phase} of ${bars}</span>` : ''}</div>`;
 }
-function raidClaimKey(def, c, gen, inst){ return def.id + ':' + c + (gen ? ':g' + gen : '') + (inst > 1 ? ':i' + inst : ''); }
 function raidShardName(def){ return (def && def.shardName) || TX('ui.rc-shard-name', {name: String((def && (def.name || def.id)) || '').replace(/^the\s+/i, '')}); }
 function raidShardIcon(def){ return (def && def.shardIcon) || '🏆'; }
 function raidFightCardDrop(def, o){
@@ -5284,6 +5389,7 @@ function fitEnemyDeckRankCaps(node, deck){
     return Ghosts.fitDeckToRankCaps(defs, deck, leaders).deck;
   }catch(e){ return deck; }
 }
+function expeditionLoad(){ let raw = null; try{ raw = localStorage.getItem(BramblewoodRogue.KEY); }catch(e){} return BramblewoodRogue.parseSave(raw); }
 function expeditionArmyDeck(run, base, overlay){
   const out = {};
   Object.keys(run.army).sort().forEach(id=>{ const n = run.army[id] | 0, b = base[id]; if(n <= 0 || !b) return;
@@ -7721,6 +7827,9 @@ function fx9CardHost(el, ms, cls){
   card.appendChild(h); setTimeout(()=> h.remove(), ms || 1200); return h;
 }
 function fx9Piece(host, cls, css){ const i = document.createElement('i'); i.className = 'fx9 fx9-' + cls; if(css) i.style.cssText = css; host.appendChild(i); return i; }
+function fx9GuardUp(c){ return !!c && !(c.wait > 0) && !c.stunned && !(c.frozen > 0) && !(c.asleep > 0) && !(c.playingDead != null && c.playingDead !== false) && !c.petrified && !(c.bound > 0) && !c.chained && !c.hibernating && c.diveAloft == null; }
+function fx9GuardMem(c, up){ const m = typeof matchState !== 'undefined' ? matchState : null; if(!m || !c || c.uid == null) return up;
+  const mem = m._fx9Guard || (m._fx9Guard = new Map()), k = String(c.uid), was = mem.has(k) ? mem.get(k) : up; mem.set(k, up); return was; }
 function afterSettle(uid, fn){ const el0 = boardCardEl(uid), r0 = el0 ? ui23Rect(el0.getBoundingClientRect()) : null, row0 = el0;
   setTimeout(()=>{ const el = boardCardEl(uid), r = el && ui23Rect(el.getBoundingClientRect()); if(r) fn(el, r); else if(r0) fn(null, r0, row0); }, 60); }
 function washPushVfx(ev){
@@ -7753,6 +7862,12 @@ function cometFall(ev, k, host, r){
 function fix3GsapBatch(el, start){
   fix3GsapQueue.push([el, start]); if(fix3GsapQueue.length > 1) return;
   const flush = ()=>{ const q = fix3GsapQueue.splice(0); fix3GsapPrime(q.map(x=> x[0])); q.forEach(([e, fn])=>{ try{ if(e.isConnected) fn(e); }catch(err){} }); };
+  if(typeof queueMicrotask === 'function') queueMicrotask(flush); else Promise.resolve().then(flush);
+}
+function dnFitBatch(el, f, place){
+  dnFitQueue.push([el, f, place]); if(dnFitQueue.length > 1) return;
+  const flush = ()=>{ const q = dnFitQueue.splice(0), m = q.map(([e, n])=>{ try{ return n.isConnected ? [e.offsetWidth || e.getBoundingClientRect().width, n.offsetWidth] : null; }catch(err){ return null; } });
+    q.forEach(([e, n, go], i)=>{ try{ if(m[i]) go(m[i][0], m[i][1]); }catch(err){} }); };
   if(typeof queueMicrotask === 'function') queueMicrotask(flush); else Promise.resolve().then(flush);
 }
 function deckCardClick(e, id, counts, poolSel, deckListSel, onChange, enforceRarityLimit){
@@ -7943,6 +8058,17 @@ function cleaveSlots(evL, evM, evR){
   return [side(evL, -1), mc, side(evR, 1)];
 }
 function raidTideEv(ev){ return !!ev && (ev.type === 'tide' || (ev.type === 'fieldTick' && (ev.field === 'crushingDepths' || ev.field === 'crushingHit'))); }
+function groundBoilVfx(ev){
+  const el0 = boardCardEl(ev.uid), r0 = el0 ? el0.getBoundingClientRect() : null; if(!r0) return;
+  const still = reducedMotion() || !fxAtLeast('low');
+  const host = fxHostAt(el0, GROUND_BOIL_MS + 900, r0);
+  if(!still){ const b = document.createElement('div'); b.className = 'ground-boil'; b.setAttribute('aria-hidden', 'true');
+    b.innerHTML = '<i class="gb-pool"></i>' + [0, 1, 2, 3, 4, 5].map(k=> '<i class="gb-bub" style="--k:' + k + '"></i>').join('') + '<i class="gb-haze"></i>';
+    host.appendChild(b); setTimeout(()=> b.remove(), GROUND_BOIL_MS + 200); }
+  try{ SoundKit.fireIgnite ? SoundKit.fireIgnite() : SoundKit.boom && SoundKit.boom(); }catch(e){}
+  setTimeout(()=>{ try{ dnFloat(host, ev.dmg, {type:'heat', mods: ev.mods, fit:true}); }catch(e){}
+    const el = boardCardEl(ev.uid); if(el){ el.classList.add('erupt-hit'); setTimeout(()=> el.classList.remove('erupt-hit'), 700); try{ updateCardHpDisplay(ev.uid); }catch(e){} } }, still ? 0 : 380);
+}
 function bossGimmickRowKey(id){ return 'boss-' + id; }
 function vfx5TideSame(m, ev){ const was = m._vfx5Tide; m._vfx5Tide = ev.tide; return was === ev.tide; }
 function quickStrikeCastle(attEl, targetSide){
@@ -7960,6 +8086,7 @@ function evadeImpactMs(ev){ const A = animMs(), pa = matchState && matchState.pe
 function fix3StandIn(t){ try{ const r = t.getBoundingClientRect(); if(!r.width) return null; const p = document.createElement('div'); p.className = 'fix3-portal-standin'; p.setAttribute('aria-hidden', 'true');
   p.style.cssText = `position:fixed; left:${r.left}px; top:${r.top}px; width:${r.width}px; height:${r.height}px; pointer-events:none; z-index:1;`; document.body.appendChild(p);
   setTimeout(()=> p.remove(), 1600); return p; }catch(e){ return null; } }
+function shakeStrengthForArrival(hp){ hp = Number(hp)||0; return hp > 20 ? Math.min(1, (hp - 20) / 180) : 0; }
 function shakeStrengthForHit(dmg){ dmg = Number(dmg)||0; return dmg > 15 ? Math.min(1, (dmg - 15) / 85) : 0; }
 function drawLightningBolt(ev){
   const b = ev && ev._bolt; if(!b) return;
@@ -8065,6 +8192,9 @@ function floatGlyphs(fromEl, toEl, glyphs, opts){
 }
 function w2LiveCreatures(pl){ return ['left','center','right'].some(s=> (pl.row[s]||[]).some(c=> c && !c.gap && c.hp > 0 && !c.cageOf && !((getCardDefs()[c.defId]||{}).archetypes||[]).includes('Structure'))); }
 function enemySurrendersNow(m){ const e = m.players[2], me = m.players[1]; return !e.deck.length && !e.hand.some(h=> m.engine.canPlay(e, h.defId, h.uid)) && !w2LiveCreatures(e) && w2LiveCreatures(me); }
+function en2Ring(x, y, size){ if(!hasGsap()) return; const r = en2Layer('', 'sfx-ring sfx-ring-dust'); gsap.set(r, {x, y, xPercent:-50, yPercent:-50, width:8, height:8, opacity:.95}); gsap.to(r, {width:size||60, height:size||60, opacity:0, duration:.42, ease:'power2.out', onComplete:()=> r.remove()}); }
+function en2Knock(el, ang, k){ if(!hasGsap() || !el) return; const t = el.querySelector('.card-tile') || el; k = k || 1; const dx = Math.cos(ang*Math.PI/180)*8*k, dy = Math.sin(ang*Math.PI/180)*8*k;
+  gsap.timeline().to(t, {x:dx, y:dy, duration:.06, ease:'power2.out'}).to(t, {x:0, y:0, duration:.4, ease:'elastic.out(1, 0.45)', clearProps:'transform'}); }
 function en2Snap(cl, at, tl){ tl.to(cl.top, {rotation:-26, svgOrigin:'12 26', duration:.08, ease:'power2.out'}, at).to(cl.bot, {rotation:22, svgOrigin:'12 26', duration:.08, ease:'power2.out'}, at)
   .to([cl.top, cl.bot], {rotation:0, svgOrigin:'12 26', duration:.07, ease:'power3.in'}, at + .1); }
 function en2CrabClack(el){
@@ -8214,6 +8344,7 @@ function vfxcN(cls, x, y, pts, ms, delay, o){
   const e = fx1206Node(cls, x, y, kf, ms, delay, o && o.text, 'ease-out'); if(o){ if(o.c) e.style.setProperty('--c', o.c); if(o.w) e.style.width = o.w + 'px'; if(o.h) e.style.height = o.h + 'px'; }
   vfxcLive.a.push(e); return e;
 }
+function vfxcWordColour(raw){ const t = String(raw || ''); if(t.length > 24 || !/[A-Za-z]{3}/.test(t)) return null; for(const [re, c] of VFXC_WORDS) if(re.test(t)) return c; return null; }
 function vfxcTag(el, text, c, ms){
   if(!el || !fxAtLeast('low') || document.hidden || !document.body.animate) return null; const t = (el.querySelector && el.querySelector('.card-tile')) || el, r = t.getBoundingClientRect(); if(!r.width) return null;
   vfxcLive.a = vfxcLive.a.filter(x=> x.isConnected); if(vfxcLive.a.length >= 28) return null;
@@ -8605,6 +8736,9 @@ function scheduleForgeFlareUp(){
   if(forgeFlareTimer) return;
   forgeFlareTimer = setTimeout(()=>{ forgeFlareTimer = null; if(forgeOnScreen()){ forgeFlareUp(); scheduleForgeFlareUp(); } }, 45000 + Math.random()*30000);
 }
+function matPopClose(){ const p = document.getElementById('matPop'); if(p) p.remove(); }
+function matTap(e){ const el = e.target && e.target.closest && e.target.closest('.mat-tap'); if(!el){ matPopClose(); return; } e.stopPropagation(); e.preventDefault(); matPop(el); }
+function matKey(e){ if(e.key === 'Escape'){ matPopClose(); return; } if((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('mat-tap')){ e.preventDefault(); e.stopPropagation(); matPop(e.target); } }
 function forgeMateriaBenchHTML(){
   const n = MATERIA_KINDS.map(k=> matIconHTML(k.id, {n: materiaStore()[k.id]||0})).join('');
   const heroLine = myHero ? ` and +${MATERIA_HERO_XP} XP for ${escapeHtml(myHero.name)}` : '';
@@ -9095,10 +9229,24 @@ function forgePromotionHTML(id, sel, L){
     <button type="button" class="btn primary forge-act" id="forgePromoteBtn" ${pick && afford ? '' : 'aria-disabled="true"'}>⬆ ${pick ? escapeHtml(_t('Promote to {name}', {name:pick.name})) : escapeHtml(_t('Pick a promotion'))}${btnCostHTML(PROMOTE_COST)}</button>
   </div>`;
 }
+function homePlaces(){
+  const r = homeReadyCount(), out = [], community = ['friends', 'ranking', 'guild'].filter(t=> tabOpen(t)), add = (k, ico, label, n, go, clear)=> out.push({k, ico, label, n, go, clear});
+  if(expeditionOpen()) add('exp', '📌', TX('ui.ex-title'), 0, ()=>{ expView = 'front'; homeGo('play', 'expedition'); });
+  if(tabOpen('quests')) add('quests', '📌', 'Notices', r.q, ()=> openQuestsModal(), r.q > 0);
+  if(tabOpen('deck')) add('achv', '🏆', 'Achievements', r.a, ()=> homeGo('achievements'));
+  if(featureUnlocked('tavern')) add('tavern', '🍺', 'The Tavern', 0, ()=> openTavern());
+  if(community.length) add('comm', '👥', 'Community', 0, ()=> switchTab(community[0]));
+  if(res4TrailOpen()) add('trek', '🚐', TX('ui.res4-trail-name'), 0, ()=> switchTab('trail'));
+  if(featureUnlocked('market')) add('market', '🧺', 'Flea Market', 0, ()=> homeGo('market'));
+  try{ if(tabOpen('raid') && featureUnlocked('raid') && loadDialogueFlags()['raidgate_note']) add('raidgate', '🐲', raidTabLabel(), 0, ()=> homeGo('play', 'raid')); }catch(e){}
+  try{ if(rel2MurgleOpen()) add('murgle', '🐸', 'Murgle Mayhem', 0, ()=>{ conquestSelectedMap = 'm8'; conquestSelectedNodeKey = null; playSubTab = 'conquest'; switchTab('play'); }); }catch(e){}
+  return out;
+}
 function adminReelOpen(){
   if(!adminModeEnabled) return Promise.resolve();
   return ensureGroup('vfxreel').then(()=>{ if(adminModeEnabled && window.BwVfxReel) BwVfxReel.open(); }).catch(()=> showToast('The effects reel did not load.', 'warn'));
 }
+function villageMenuSet(v){ try{ localStorage.setItem(VL_MENU_KEY, v); }catch(e){} if(v === 'village' && nav3Layout() !== 'A') nav3SetLayout('A'); else{ nav3Apply(); if(currentTab === 'home') renderHome(); } }
 function renameTickets(){ try{ return Math.max(0, Math.floor(Number(localStorage.getItem(RENAME_TICKET_KEY)) || 0)); }catch(e){ return 0; } }
 function shopTicketOnShelf(){ return adminModeEnabled || (tabOpen('guild') && ownsGuild()); }
 function shopTicketFull(){ return renameTickets() >= RENAME_TICKET_CAP; }
@@ -9503,8 +9651,6 @@ function refreshShopAfford(){
   const row = document.getElementById('shopCurrencyRow');
   if(row) row.innerHTML = shopCurrencyRowInnerHTML();
 }
-function packPicId(p){ const id = String((p && (p.baseId || p.id)) || '').replace(/^fp-/, ''); return PACK_TINT[id] ? id : 'plain'; }
-function packTint(p){ return PACK_TINT[packPicId(p)]; }
 function packPic(id, k){ return `assets/packs/${id}${k && !FACTION_PACKS[id] && !BW.packed   ? k : ''}.webp?v=${PACK_V}`; }
 function shopBundlesOpen(){ return adminModeEnabled || playerMapReach() >= PACK_QTY_TIERS[0][1]; }
 function shopKitToday(){
@@ -9746,7 +9892,6 @@ function packOddsSummary(pack){
   const foils = pack.foilGuaranteed ? n*fc + Math.pow(1-fc, n) : n*fc;
   return {pool, tot, by, foils};
 }
-function packPreload(pack){ new Image().src = packPic(packPicId(pack)); }
 function holdPacksForReplay(){ if(packRevealQueue.length) packHoldForReplay = Date.now(); }
 function openFactionPack(id){
   const fp = FACTION_PACKS[id]; if(!fp) return false;
@@ -9833,7 +9978,6 @@ function packPressFeedback(pack){
   ov.hidden = false;
 }
 function packFrontHTML(pack){ const id = packPicId(pack); return `<img class="pk-pic" src="${packPic(id)}" style="background:url(${packPic(id, '-s')}) 0 0/100% 100%" alt="" draggable="false">`; }
-function packLabelHTML(pack, small){ return `<span class="po2-label">${packPicId(pack) === 'plain' ? `<span class="po2-ico">${pack.icon}</span>` : ''}<b>${escapeHtml(pack.name)}</b>${small ? `<small>${small}</small>` : ''}</span>`; }
 function buyPack(packId, btnEl, qty, opts){
   qty = Math.max(1, qty|0 || 1);
   const busy = document.getElementById('packOpenOverlay'); if(busy && !busy.hidden) return;
@@ -9918,14 +10062,14 @@ function guildSkillText(s){
   return {name: s.id, desc: ''};
 }
 function savePersonal(p){ try{ localStorage.setItem(PERSONAL_KEY, JSON.stringify(p)); }catch(e){} try{ livePushProgress(true); }catch(e){} }
-function collectionStats(){
-  const defs = getCardDefs();
-  const ids = Object.keys(defs).filter(id=> { const d = defs[id]; return d && !d.token && !d.test && !d.hero && d.cardType !== 'materia' && !isHofVariant(d) && !d.derivedFrom && !(SPELLS_SHELVED && d.cardType === 'spell'); });
-  const owned = ids.filter(id=> (!defs[id].locked && !isCardHiddenForPlayer(defs[id])) || (myCardCopies[id]||[]).length);
-  const levelSum = owned.reduce((t, id)=> t + getCardLevel(id), 0);
-  const SKINS_PER_CARD = 2;
-  const skins = owned.length + owned.filter(id=> (myCardCopies[id]||[]).some(c=> c && c.foil)).length;
-  return {ids: owned, total: ids.length, owned: owned.length, levelSum, levelMax: ids.length*10, skins, skinTotal: ids.length*SKINS_PER_CARD};
+function chromaTap(id, btn){
+  const s = collLoad(), c = collectionStats(); if(!c.ids.includes(id)) return false;
+  if(s.on.includes(id)){ const i = s.off.indexOf(id); if(i < 0) s.off.push(id); else s.off.splice(i, 1); collSave(s); return true; }
+  const free = collPicks(s, collLevel(collScore(c.ids, s))) > 0, price = chromaPrice(getCardDefs()[id]);
+  if(!free && (myCurrencies.dust || 0) < price){ showToast(TX('ui.col-short')); return false; }
+  if(btn && !btn.dataset.armed){ btn.dataset.armed = '1'; btn.textContent = TX('ui.col-confirm'); return false; }
+  if(free) s.used++; else { myCurrencies.dust -= price; saveCurrencies(); }
+  s.on.push(id); collSave(s); return true;
 }
 function res4MonthName(key){ try{ const [y, m] = String(key).split('-').map(Number); return new Date(y, m - 1, 1).toLocaleString(undefined, {month:'long'}); }catch(e){ return key; } }
 function res4TrailOnNotice(rank, claimedToday){
@@ -10466,4 +10610,5 @@ function rankRunDone(run){
 }
 function expSkillText(k, v){ return EXP_KW_N.has(k) ? TX('ui.ex-kw-' + k, {n: v}) : TX('ui.ex-kw-' + k); }
 function expIsV4(run){ return !!run && run.v === BramblewoodRogue.ROUND_V; }
+function expChangesIn(){ const t = new Date(), ms = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1) - t; return TX('ui.ex4-changes', {h: Math.floor(ms / 36e5), m: Math.floor(ms % 36e5 / 6e4)}); }
 __bwLateIn.appl02=1;
