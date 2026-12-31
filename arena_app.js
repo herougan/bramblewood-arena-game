@@ -6106,14 +6106,11 @@ const SoundKit = (()=>{
     const grp = ()=>{ const g = c.createGain(); g.connect(master); return g; };
     const b = BUS = {c, master, comp, lim, fx: grp(), music: grp(), amb: grp(), verb: null};
     const mk = ()=>{ try{ if(BUS !== b) return;
-      const n = Math.floor(c.sampleRate * 1.2), buf = c.createBuffer(2, n, c.sampleRate);
-      for(let ch = 0; ch < 2; ch++){ const d = buf.getChannelData(ch); let lp = 0; for(let i = 0; i < n; i++){ lp = lp * 0.7 + (Math.random() * 2 - 1) * 0.3; const e = 1 - i / n; d[i] = lp * e * e * e * Math.min(1, i / 64); } }
-      const v = c.createConvolver(); v.buffer = buf; const wet = c.createGain(); wet.gain.value = 0.5; v.connect(wet); wet.connect(master); b.verb = v; }catch(e){}
-      warmNext(); };
+      bake.ask(c, verbBuf, [], d=>{ try{ const v = c.createConvolver(); v.buffer = bake.buffer(c, d); const wet = c.createGain(); wet.gain.value = 0.5; v.connect(wet); wet.connect(master); b.verb = v; }catch(e){} warmNext(); }); }catch(e){ warmNext(); } };
     // the long cues' buffers are baked ahead, one an idle moment, so the fight's end never waits on them
     const idle = f=> typeof requestIdleCallback === 'function' ? requestIdleCallback(f, {timeout: 4000}) : setTimeout(f, 800);
     const warmNext = ()=>{ if(BUS !== b || !bakeQ.length && !WARM.length) return; const go = ()=> idle(dl=>{ if(typeof StoryUI !== 'undefined' && StoryUI.staging && StoryUI.staging()) return void setTimeout(go, 1000); /* 2026-12-25 (STORY2): never inside a story scene: a bake of up to 25 ms fell in its opening frames */
-      do{ if(bakeQ.length){ const [k, make] = bakeQ.shift(); try{ bakedBuf(c, k, make); }catch(e){} } else { warming = true; try{ WARM.shift()(); }catch(e){} finally{ warming = false; } } }while((bakeQ.length || WARM.length) && dl && dl.timeRemaining && dl.timeRemaining() > 8);
+      do{ if(bakeQ.length){ let r = null; try{ r = bakedBuf(c, ...bakeQ.shift()); }catch(e){} if(r && r.wait) return void r.wait.push(warmNext); /* SOUNDW1: one at a time, so a cue that is played now is next in line */ } else { warming = true; try{ WARM.shift()(); }catch(e){} finally{ warming = false; } } }while((bakeQ.length || WARM.length) && dl && dl.timeRemaining && dl.timeRemaining() > 8);
       warmNext(); }); go(); };
     idle(mk);
     return b;
@@ -6186,17 +6183,36 @@ const SoundKit = (()=>{
   // (the last 200 kinds), so a hit, a mark or a death no longer computes its waveform sample by sample on the main thread (0.4-4 ms a cue on the
   // 2-core box) and allocates two fresh buffers every time. Same sound: tone and sweep are exact repeats; fnoise keeps two noise takes per kind.
   const BAKED = new Map(), BAKED_MAX = 200;
-  function bakedBuf(c, key, make){
+  // 2026-12-31 (package SOUNDW1, owner 12-30 "go through every single service, every single call"): the samples are worked out in a worker. The first time a sound was played its
+  // waveform was computed inside the tap or the hit it belongs to: 118 to 328 ms of a tap on a weak phone (tools/perf/taps.js --why), a stutter for each new cue of a fight. Now
+  // bakedBuf gives back {wait: [...]} until the worker answers and playBuf plays the cue then, at its place in time or a moment late (it was as late before, with the page standing
+  // still). Without workers (tests, an old browser, a refused one) everything is computed at once, as before. A baker is a pure function (c gives the sample rate only) named in FNS.
+  const bake = (()=>{
+    const FNS = {envAt, waveAt, osc2buf, fnoiseBuf, hornBuf, verbBuf}; let w = null, n = 0; const asked = new Map();
+    const here = q=> q.done(q.fn({sampleRate: q.sr}, ...q.args).d);
+    const off = ()=>{ w = false; const a = [...asked.values()]; asked.clear(); a.forEach(q=>{ try{ here(q); }catch(e){} }); };
+    function open(){ try{ if(typeof Worker !== 'function' || typeof Blob !== 'function') return false;
+      const src = 'const ENV_FLOOR = ' + ENV_FLOOR + ';\n' + Object.values(FNS).map(String).join('\n') + '\nconst F = {' + Object.keys(FNS) + '};\nonmessage = e=>{ const [id, sr, fn, args] = e.data, d = F[fn]({sampleRate: sr}, ...args).d; postMessage([id, d], [].concat(d).map(x=> x.buffer)); };';
+      const u = URL.createObjectURL(new Blob([src], {type: 'text/javascript'})), k = new Worker(u); k.onerror = off; k.onmessage = e=>{ const q = asked.get(e.data[0]); asked.delete(e.data[0]); if(q) q.done(e.data[1]); }; return k; }catch(e){ return false; } }
+    return {FNS, // Music2 adds its own before the first sound
+      ask(c, fn, args, done){ const q = {sr: c.sampleRate, fn, args, done}; if(w === null) w = open(); if(!w){ here(q); return; } asked.set(++n, q); try{ w.postMessage([n, q.sr, fn.name, args]); }catch(e){ off(); } }, // done(samples): one array, or one a channel
+      buffer(c, d){ const ch = Array.isArray(d) ? d : [d], b = c.createBuffer(ch.length, ch[0].length, c.sampleRate); ch.forEach((x, i)=> b.getChannelData(i).set(x)); return b; }};
+  })();
+  const BAKING = new Map(), stops = {n: 0, lim: 0}; // stopAll's count and the time up to which a sound may still end
+  function bakedBuf(c, key, fn, ...args){
     let b = BAKED.get(key);
     if(b && b.sampleRate === c.sampleRate){ BAKED.delete(key); BAKED.set(key, b); return b; }
-    if(warming){ bakeQ.push([key, make]); return null; } // 2026-12-31 (LAG5): a warmed cue is baked one buffer an idle moment (warmNext); a whole cue was up to 21 ms, a long task on a weak phone
-    const r = make(); b = c.createBuffer(1, r.len, c.sampleRate); b.getChannelData(0).set(r.d);
-    BAKED.set(key, b); if(BAKED.size > BAKED_MAX) BAKED.delete(BAKED.keys().next().value);
-    return b;
+    if(warming){ bakeQ.push([key, fn, ...args]); return null; } // 2026-12-31 (LAG5): a warmed cue is baked one buffer an idle moment (warmNext); a whole cue was up to 21 ms, a long task on a weak phone
+    let p = BAKING.get(key); if(p) return p;
+    BAKING.set(key, p = {wait: []}); b = null;
+    bake.ask(c, fn, args, d=>{ BAKING.delete(key); b = bake.buffer(c, d); BAKED.set(key, b); if(BAKED.size > BAKED_MAX) BAKED.delete(BAKED.keys().next().value); p.wait.forEach(f=>{ try{ f(b); }catch(e){} }); });
+    return b || p;
   }
   let warming = false, WARM = [], bakeQ = []; // 2026-12-07 (SFX1207): while warming a cue only bakes its buffers (busOf)
   function playBuf(c, buf, gain, delay){ // one cue's buffer, played through a static gain (fire and forget)
     if(warming) return;
+    if(buf.wait){ const k = cue, pan = curPan, t = c.currentTime, s0 = stops.n; if(k) k.late = true; // SOUNDW1: still in the worker; played as part of its cue when it comes, unless that was stopped meanwhile or it is half a second late
+      buf.wait.push(b=>{ const at = c.currentTime, d = at - t, k0 = cue, p0 = curPan; if(d > 0.5 || k && k.gone || stops.n !== s0 && !(stops.lim && at + b.duration <= stops.lim)) return; cue = k; curPan = pan; try{ playBuf(c, b, gain, Math.max(0, (delay || 0) - d)); }finally{ cue = k0; curPan = p0; } }); return; }
     const src = c.createBufferSource(); src.buffer = buf;
     const g = c.createGain(); g.gain.value = gain;
     src.connect(g); g.connect(outNode(c));
@@ -6218,13 +6234,13 @@ const SoundKit = (()=>{
     const vol = volOverride!=null ? volOverride : sfxVolume;
     if(vol<=0) return;
     const c = ac(); if(!c) return;
-    playBuf(c, bakedBuf(c, 't' + freq + '|' + dur + '|' + (type || 'sine'), ()=> osc2buf(c, freq, freq, dur, type || 'sine', 0.01)), (gainPeak||0.15)*vol, delay||0);
+    playBuf(c, bakedBuf(c, 't' + freq + '|' + dur + '|' + (type || 'sine'), osc2buf, freq, freq, dur, type || 'sine', 0.01), (gainPeak||0.15)*vol, delay||0);
   }
   // 2026-12-07 (package SFX1207): a tone with a slow attack (att s), for swells, strings and pads under the richer cues
   function swell(freq, dur, type, gainPeak, delay, att){
     if(sfxVolume<=0) return;
     const c = ac(); if(!c) return;
-    playBuf(c, bakedBuf(c, 'w' + freq + '|' + dur + '|' + (type || 'sine') + '|' + att, ()=> osc2buf(c, freq, freq, dur, type || 'sine', att || 0.08)), (gainPeak||0.1)*sfxVolume, delay||0);
+    playBuf(c, bakedBuf(c, 'w' + freq + '|' + dur + '|' + (type || 'sine') + '|' + att, osc2buf, freq, freq, dur, type || 'sine', att || 0.08), (gainPeak||0.1)*sfxVolume, delay||0);
   }
   function noise(dur, gainPeak){
     if(sfxVolume<=0) return;
@@ -6247,9 +6263,9 @@ const SoundKit = (()=>{
     if(sfxVolume<=0) return;
     const c = ac(); if(!c) return;
     const base = 'n' + dur + '|' + (o.type || 'bandpass') + '|' + (o.q || 1) + '|' + (o.freq || 1200) + '|' + (o.freqEnd || '') + '|' + o.attack + '|' + (o.crackle || 0) + '|';
-    if(warming){ [0, 1].forEach(t=> bakedBuf(c, base + t, ()=> fnoiseBuf(c, dur, o))); return; } // both takes
+    if(warming){ [0, 1].forEach(t=> bakedBuf(c, base + t, fnoiseBuf, dur, o)); return; } // both takes
     const key = base + (fnoiseTake = (fnoiseTake + 1) % 2);
-    playBuf(c, bakedBuf(c, key, ()=> fnoiseBuf(c, dur, o)), Math.max(0.0002, gainPeak*sfxVolume), o.delay || 0);
+    playBuf(c, bakedBuf(c, key, fnoiseBuf, dur, o), Math.max(0.0002, gainPeak*sfxVolume), o.delay || 0);
   }
   function fnoiseBuf(c, dur, o){
     const sr = c.sampleRate, len = Math.max(1, Math.floor(sr*(dur + 0.02))), d = new Float32Array(len);
@@ -6268,6 +6284,8 @@ const SoundKit = (()=>{
     }
     return {d, len};
   }
+  // the small reverb's impulse, left and right (busOf)
+  function verbBuf(c){ const n = Math.floor(c.sampleRate * 1.2), d = [0, 1].map(()=>{ const x = new Float32Array(n); let lp = 0; for(let i = 0; i < n; i++){ lp = lp * 0.7 + (Math.random() * 2 - 1) * 0.3; const e = 1 - i / n; x[i] = lp * e * e * e * Math.min(1, i / 64); } return x; }); return {d, len: n}; }
   // 2026-11-17 (package SFX2): the brass fanfare's waveform (see rallyHorn in the cue list). notes: [freq Hz, start s, length s]; deterministic.
   let lastHornAt = 0;
   function hornBuf(c){
@@ -6288,7 +6306,7 @@ const SoundKit = (()=>{
   function sweep(f0, f1, dur, type, gainPeak, delay){
     if(sfxVolume<=0) return;
     const c = ac(); if(!c) return;
-    playBuf(c, bakedBuf(c, 's' + f0 + '|' + f1 + '|' + dur + '|' + (type || 'sine'), ()=> osc2buf(c, f0, Math.max(20, f1), dur, type || 'sine', 0.008)), (gainPeak||0.12)*sfxVolume, delay||0);
+    playBuf(c, bakedBuf(c, 's' + f0 + '|' + f1 + '|' + dur + '|' + (type || 'sine'), osc2buf, f0, Math.max(20, f1), dur, type || 'sine', 0.008), (gainPeak||0.12)*sfxVolume, delay||0);
   }
   // Task list item 8's "voice from a set list" — a short, distinct blip standing in for a
   // character's spoken line (real voice recording is out of scope for a single-file artifact).
@@ -6371,6 +6389,7 @@ const SoundKit = (()=>{
     // persists the choice so a future music system has a real, already-user-set volume to start
     // from instead of silently defaulting to full blast the day it ships.
     getMusicVolume(){ return musicVolume; },
+    bake, // SOUNDW1: the worker that works out samples (the ambience's bed and the music's hall use it too)
     audioContext(){ return acRaw(); }, // UI27 #15: ungated (music, ambience); the cues above use ac()
     // 2026-12-07 (package SFX1207): the mixer. dest(group) is where the music ('music') and the ambience ('amb') connect, so they share the master bus.
     getMasterVolume(){ return masterVolume; },
@@ -6408,6 +6427,7 @@ const SoundKit = (()=>{
     // only the long tails are cut. Plain stopAll() still silences everything at once (leaving a fight, the volume at 0).
     stopAll(opts){
       const c = ctx, lim = opts && opts.graceMs && c ? c.currentTime + opts.graceMs / 1000 : null;
+      stops.n++; stops.lim = lim;
       activeNodes.forEach(node=>{ if(lim != null && node.__end && node.__end <= lim) return; try{ node.stop(); }catch(e){} activeNodes.delete(node); });
     },
     hit(){ tone(180,0.12,'square',0.1); },
@@ -6970,7 +6990,7 @@ const SoundKit = (()=>{
       const now = Date.now(); if(now - lastHornAt < 450) return false;
       const c = ac(); if(!c) return false;
       lastHornAt = now;
-      playBuf(c, bakedBuf(c, 'rallyHorn', ()=> hornBuf(c)), 0.06 * sfxVolume, 0); // 2026-11-18 (package FXAUD2): was 0.11 (RMS -27.5, 10 dB over the median cue)
+      playBuf(c, bakedBuf(c, 'rallyHorn', hornBuf), 0.06 * sfxVolume, 0); // 2026-11-18 (package FXAUD2): was 0.11 (RMS -27.5, 10 dB over the median cue)
       return true;
     },
     // 2026-12-07 (package SFX1207): the ground heaves: a lowpassed rumble over a sinking sine, five settling thumps and a grit of stones
@@ -7149,7 +7169,7 @@ const SoundKit = (()=>{
   // voices keep their own), its reverb send (VERB), and the big ones dip the ambience and music (DUCK). Cues added later (FX.H, FX.V) too.
   const CUE_CAP = 14, CUE_CAP_REDUCED = 7, REPEAT_MS = 45, REPEAT_WIN = 300, REPEAT_MAX = 4;
   const NOT_CUES = new Set(['isMuted', 'setMuted', 'getSfxVolume', 'setSfxVolume', 'getVoiceVolume', 'setVoiceVolume', 'getMusicVolume', 'setMusicVolume',
-    'getMasterVolume', 'setMasterVolume', 'getReducedSound', 'setReducedSound', 'audioContext', 'dest', 'duck', 'stats', 'stopAll', 'at', 'prim',
+    'getMasterVolume', 'setMasterVolume', 'getReducedSound', 'setReducedSound', 'audioContext', 'bake', 'dest', 'duck', 'stats', 'stopAll', 'at', 'prim',
     'voiceTone', 'barkBabble', 'babble', 'hookCue', 'hookFallback', 'skillCue']);
   const VERB = {healTone:0.35, heroLevel:0.3, materiaForm:0.3, unlockChime:0.25, prestigeTone:0.25, rareRise:0.3, trigger:0.2, readyChime:0.15, growthSwell:0.25,
     leaderFanfare:0.2, storyLetterbox:0.3, bossSting:0.3, castleCollapse:0.3, earthquakeTone:0.2, bossRumble:0.2, crystalTing:0.3, freezeChime:0.25, death:0.15,
@@ -7178,11 +7198,11 @@ const SoundKit = (()=>{
       h.push(now);
       const c = ctx;
       if(c){ const t = c.currentTime; for(let i = live.length - 1; i >= 0; i--) if(live[i].end <= t) live.splice(i, 1);
-        while(live.length >= (reducedSound ? CUE_CAP_REDUCED : CUE_CAP)){ const old = live.shift(); old.nodes.forEach(n=>{ try{ n.stop(); }catch(e){} activeNodes.delete(n); }); stats.stolen++; } }
+        while(live.length >= (reducedSound ? CUE_CAP_REDUCED : CUE_CAP)){ const old = live.shift(); old.gone = true; old.nodes.forEach(n=>{ try{ n.stop(); }catch(e){} activeNodes.delete(n); }); stats.stolen++; } }
       const k = cue = {name, j: 1 + (Math.random() * 2 - 1) * (CUE_JITTER[name] || JITTER), dt: Math.random() * 0.008, verb: VERB[name] || 0, amb: AMB.has(name), nodes: [], end: 0};
       try{ return fn.apply(this, a); }
       finally{ cue = null;
-        if(k.nodes.length){ if(!k.end && c) k.end = c.currentTime + 1; live.push(k); stats.cues++; stats.peakLive = Math.max(stats.peakLive, live.length); if(DUCK[name]) duckBus(DUCK[name][0], DUCK[name][1]); } }
+        if(k.nodes.length || k.late){ if(!k.end && c) k.end = c.currentTime + 1; live.push(k); stats.cues++; stats.peakLive = Math.max(stats.peakLive, live.length); if(DUCK[name]) duckBus(DUCK[name][0], DUCK[name][1]); } }
     };
   }
   WARM = [K.victory, K.defeat, K.castleCollapse, K.healTone, K.death];
@@ -7251,18 +7271,19 @@ const Ambience = (()=>{
     if(!master){ master = c.createGain(); master.gain.value = vol*LEVEL; master.connect((SoundKit.dest && SoundKit.dest('amb', c)) || c.destination); } // 2026-12-07 (SFX1207): the master bus
     return master;
   }
-  let noiseBuf = null;
-  function noiseBuffer(c){
-    if(noiseBuf) return noiseBuf;
-    // 2026-12-07 (package SFX1207): the loop is seamless: the 0.25 s past its end is faded (equal power) into its start, so the beds never click
-    const len = c.sampleRate*3, F = Math.floor(c.sampleRate*0.25), b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0), x = new Float32Array(len + F);
+  let noiseBuf = null; const waiting = [];
+  // 2026-12-07 (package SFX1207): the loop is seamless: the 0.25 s past its end is faded (equal power) into its start, so the beds never click
+  function bedNoise(c){ const len = c.sampleRate*3, F = Math.floor(c.sampleRate*0.25), d = new Float32Array(len), x = new Float32Array(len + F);
     let last = 0; for(let i=0;i<len+F;i++){ const w = Math.random()*2-1; last = (last + 0.04*w)/1.04; x[i] = w*0.55 + last*3.2; } // pinkish
     for(let i=0;i<len;i++) d[i] = i < F ? x[i]*Math.sqrt(i/F) + x[len+i]*Math.sqrt(1 - i/F) : x[i];
-    return (noiseBuf = b);
-  }
+    return {d, len}; }
+  const bedBaker = typeof SoundKit !== 'undefined' && SoundKit.bake; if(bedBaker) bedBaker.FNS.bedNoise = bedNoise;
+  // 2026-12-31 (SOUNDW1): the noise comes from SoundKit's worker; a source started without it plays from the moment its buffer is set
+  function noiseInto(c, src){ if(noiseBuf){ src.buffer = noiseBuf; return; } const put = b=>{ noiseBuf = b; waiting.splice(0).forEach(s=>{ try{ s.buffer = b; }catch(e){} }); };
+    if(waiting.push(src) > 1) return; if(bedBaker) bedBaker.ask(c, bedNoise, [], d=> put(bedBaker.buffer(c, d))); else { const r = bedNoise(c), b = c.createBuffer(1, r.len, c.sampleRate); b.getChannelData(0).set(r.d); put(b); } }
   // A continuous bed: looping noise -> filter -> gain, with optional slow movement on loudness and pitch.
   function bed(scene, o){
-    const c = C(); const src = c.createBufferSource(); src.buffer = noiseBuffer(c); src.loop = true;
+    const c = C(); const src = c.createBufferSource(); noiseInto(c, src); src.loop = true;
     src.playbackRate.value = 0.9 + Math.random()*0.2;
     const f = c.createBiquadFilter(); f.type = o.type || 'lowpass'; f.frequency.value = o.freq || 500; f.Q.value = o.q || 0.7;
     const g = c.createGain(); g.gain.value = o.gain || 0.04;
@@ -7284,7 +7305,7 @@ const Ambience = (()=>{
     o.connect(g); g.connect(scene.bus); o.start(t); o.stop(t + dur + 0.05);
   }
   function puff(scene, dur, gain, type, freq, q, delay, freqEnd){
-    const c = C(); const t = c.currentTime + (delay||0); const src = c.createBufferSource(); src.buffer = noiseBuffer(c);
+    const c = C(); const t = c.currentTime + (delay||0); const src = c.createBufferSource(); noiseInto(c, src);
     const f = c.createBiquadFilter(); f.type = type || 'bandpass'; f.frequency.setValueAtTime(freq || 1000, t); f.Q.value = q || 1;
     if(freqEnd) f.frequency.exponentialRampToValueAtTime(freqEnd, t + dur);
     const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + dur*0.3); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
@@ -7340,7 +7361,7 @@ const Ambience = (()=>{
   // of grains hissing on top, faded in over 40% of it and out over the last 45%, panned a little to one side.
   const sandGust = (sc, p)=>{ const c = C(); if(!c) return; const t = c.currentTime + 0.02, d = p.dur;
     let dest = sc.bus; try{ if(c.createStereoPanner){ const pn = c.createStereoPanner(); pn.pan.value = p.pan; pn.connect(sc.bus); dest = pn; } }catch(e){}
-    const layer = (type, f0, f1, q, peak)=>{ const src = c.createBufferSource(); src.buffer = noiseBuffer(c); src.loop = true; src.playbackRate.value = p.rate;
+    const layer = (type, f0, f1, q, peak)=>{ const src = c.createBufferSource(); noiseInto(c, src); src.loop = true; src.playbackRate.value = p.rate;
       const f = c.createBiquadFilter(); f.type = type; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.linearRampToValueAtTime(f1, t + d * 0.45); f.frequency.linearRampToValueAtTime(f0 * 0.9, t + d);
       const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + d * 0.4); g.gain.setValueAtTime(peak, t + d * 0.55); g.gain.linearRampToValueAtTime(0, t + d);
       src.connect(f); f.connect(g); g.connect(dest); src.start(t, Math.random() * 2); src.stop(t + d + 0.1); };
@@ -7703,8 +7724,12 @@ const Music2 = (()=>{
     tick(c, o, t, f, d, v){ const s = osc(c, 'sine', 1250, t, t + 0.1), g = decay(c, t, 0.06*v, 0.014); s.connect(g); g.connect(o); return t + 0.1; },
   };
   // a 2 s hall: decorrelated noise per side, darker as it fades, after an 18 ms pre-delay
-  function hall(c){ const sr = c.sampleRate, n = Math.floor(sr*2), pre = Math.floor(sr*0.018), b = c.createBuffer(2, n, sr);
-    for(let ch = 0; ch < 2; ch++){ const d = b.getChannelData(ch); let lp = 0; for(let i = pre; i < n; i++){ const x = (i - pre)/(n - pre), k = 0.35 + 0.55*x; lp += (1 - k)*((R()*2 - 1) - lp); d[i] = lp*Math.pow(1 - x, 2.2); } } return b; }
+  // 2026-12-31 (SOUNDW1): the hall's impulse and the second of noise as pure functions with their own seeds, worked out in SoundKit's worker (60-100 ms of a weak phone's page for every piece)
+  function hallBuf(c, seed){ const R = seeded(seed), sr = c.sampleRate, n = Math.floor(sr*2), pre = Math.floor(sr*0.018), one = ()=>{ const d = new Float32Array(n);
+    let lp = 0; for(let i = pre; i < n; i++){ const x = (i - pre)/(n - pre), k = 0.35 + 0.55*x; lp += (1 - k)*((R()*2 - 1) - lp); d[i] = lp*Math.pow(1 - x, 2.2); } return d; }; return {d: [one(), one()], len: n}; }
+  function whiteBuf(c, seed){ const R = seeded(seed), n = c.sampleRate, d = new Float32Array(n); for(let i = 0; i < n; i++) d[i] = R()*2 - 1; return {d, len: n}; }
+  const baker = typeof SoundKit !== 'undefined' && SoundKit.bake; if(baker) Object.assign(baker.FNS, {seeded, hallBuf, whiteBuf});
+  const bake = (oc, fn, seed)=> new Promise(ok=> baker ? baker.ask(oc, fn, [seed], ok) : ok(fn(oc, seed).d));
   const TAIL = 2.4, TARGET_RMS = 0.14, WIN = 1;
   const idle = f=> typeof requestIdleCallback === 'function' ? requestIdleCallback(f, {timeout: 1500}) : setTimeout(f, 30);
   // render a piece once: {buf, N (loop frames), loop, gain (to the common loudness), L}. A loop renders TAIL s past its end and folds that back
@@ -7714,10 +7739,9 @@ const Music2 = (()=>{
     if(!SONGBOOK[key] || !OC) return Promise.resolve(null);
     const plan = arrange(key, !!o.lite), sr = o.sr || 32000, solo = o.part ? new Set([].concat(o.part)) : null; // part: one part alone, dry (the test's stems)
     let oc; try{ oc = new OC(2, Math.ceil((plan.L + TAIL)*sr), sr); }catch(e){ oc = new OC(2, Math.ceil((plan.L + TAIL)*44100), 44100); }
-    const myR = R = seeded(hash(key) + 1);
-    const nz = oc.createBuffer(1, oc.sampleRate, oc.sampleRate), nd = nz.getChannelData(0); for(let i = 0; i < nd.length; i++) nd[i] = R()*2 - 1;
+    const h = hash(key), myR = seeded(h + 1), nz = oc.createBuffer(1, oc.sampleRate, oc.sampleRate), noises = [bake(oc, whiteBuf, h + 2).then(d=> nz.getChannelData(0).set(d))];
     const out = oc.createGain(); out.connect(oc.destination); // the offline render's own output, not the speakers
-    let verb = null; if(!o.lite && !solo){ verb = oc.createConvolver(); verb.buffer = hall(oc); const w = oc.createGain(); w.gain.value = 0.5; verb.connect(w); w.connect(out); }
+    let verb = null; if(!o.lite && !solo){ verb = oc.createConvolver(); noises.push(bake(oc, hallBuf, h + 3).then(d=>{ const b = oc.createBuffer(2, d[0].length, oc.sampleRate); d.forEach((x, i)=> b.getChannelData(i).set(x)); verb.buffer = b; })); const w = oc.createGain(); w.gain.value = 0.5; verb.connect(w); w.connect(out); }
     const buses = {}, bus = part=>{ if(buses[part]) return buses[part]; const [lv, pan, send] = MIX[part], g = oc.createGain(), p = oc.createStereoPanner(); g.gain.value = lv; p.pan.value = pan; g.connect(p); p.connect(out);
       if(verb){ const s = oc.createGain(); s.gain.value = send; p.connect(s); s.connect(verb); } return (buses[part] = g); };
     const ev = (solo ? plan.ev.filter(e=> solo.has(e.part.replace(/^pad[LR]$/, 'pad'))) : plan.ev).slice().sort((a, b)=> a.t - b.t), total = plan.L + TAIL, live = [], t0 = Date.now();
@@ -7725,7 +7749,7 @@ const Music2 = (()=>{
     // each note gets a voice gain on its part's bus (its instrument returns when it falls silent); the graph is built WIN s ahead at each
     // suspend and silent voices are unplugged, so the renderer only carries the notes that sound (one graph of every note cost 3-8x more)
     const sched = upTo=>{ const s0 = Date.now(); R = myR; while(i < ev.length && ev[i].t < upTo){ const e = ev[i++], vg = oc.createGain(); vg.connect(bus(e.part)); live.push([vg, INST[e.inst](oc, vg, e.t, e.f, e.d, e.v, nz)]); } built += Date.now() - s0; };
-    return new Promise((res, rej)=> idle(()=>{ try{ sched(WIN + 0.25);
+    return Promise.all(noises).then(()=> new Promise((res, rej)=> idle(()=>{ try{ sched(WIN + 0.25);
       for(let s = WIN; s < total - 0.1; s += WIN) oc.suspend(s).then(()=>{ try{ for(let k = live.length - 1; k >= 0; k--) if(live[k][1] < s){ live[k][0].disconnect(); live.splice(k, 1); } sched(s + WIN + 0.25); }catch(err){ rej(err); } oc.resume(); });
       oc.startRendering().then(buf=>{ const N = Math.round(plan.L*buf.sampleRate);
         for(let ch = 0; ch < buf.numberOfChannels; ch++){ const d = buf.getChannelData(ch); if(!plan.sting) for(let k = N; k < d.length; k++) d[k - N] += d[k]; }
@@ -7733,7 +7757,7 @@ const Music2 = (()=>{
         for(let k = 0; k < end; k += 7){ const x = Math.max(Math.abs(a[k]), Math.abs(b[k])); sum += a[k]*a[k] + b[k]*b[k]; cnt += 2; if(x > pk) pk = x; }
         const rms = Math.sqrt(sum/Math.max(1, cnt)) || 1e-9;
         res({buf, N, loop: !plan.sting, L: plan.L, gain: Math.min(TARGET_RMS/rms, 0.9/Math.max(pk, 1e-9)), rms, peak: pk, events: ev.length, buildMs: built, ms: Date.now() - t0}); }, rej);
-    }catch(err){ rej(err); } }));
+    }catch(err){ rej(err); } })));
   }
   return {render, arrange, chordsOf, tokens, midiOf, voices: INST}; // 2026-12-08 (MUSIC3): voices for tests/music3-2026-12-08.js
 })();

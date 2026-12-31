@@ -790,5 +790,6 @@ run node tests/packhold1-2026-12-30.js   # 2026-12-30 (package PACKHOLD1; playwr
 run node tests/lag4-2026-12-31.js   # 2026-12-31 (package LAG4): no rule on the style attribute, the hand's variables on its row, nothing asks for frames forever, emoji offsets from the table
 run node tests/lag6-2026-12-31.js   # 2026-12-31 (package LAG6): what a page change must not do; the packs' cards in one walk
 run node tests/opt9-2026-12-31.js   # 2026-12-31 (package OPT9): the effect files come after the first screen, with the game's patches; a fight without them
+run node tests/soundw1-2026-12-31.js   # 2026-12-31 (package SOUNDW1): sounds are worked out in a worker: same samples, quick first call, heard, stopped ones stay silent, no worker allowed
 run node tests/editmap1-2026-12-31.js   # 2026-12-31 (package EDITMAP1; playwright): Swarm (skill), every Type in the editor's lists, the skill lists by map (tick box, New / Suggested carry / Carried / Not suggested), the map window's red border
 run node tests/opt6-2026-12-31.js   # 2026-12-31 (package OPT6; playwright, HTTPS): the service worker: second visit from the device, offline, a slow line, a new release, the Update button, an old tab's pieces, the off switch
