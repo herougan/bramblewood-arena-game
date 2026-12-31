@@ -1,0 +1,140 @@
+{
+ "mdv:67-1": {
+  "code": "29-1",
+  "map": "mdv",
+  "key": "67-1",
+  "deck": {
+   "ember-jackal": 3,
+   "porcupine-roller": 3,
+   "ashwing-ptarmigan": 3,
+   "bramblewood-macaque": 3,
+   "pale-oryx": 1,
+   "dromedary": 1
+  },
+  "why": "caustic-scorpion -4, ashwing-ptarmigan +3, dromedary +1",
+  "a0": 80.8,
+  "a": 77.8,
+  "target": 78.3,
+  "lo": 70.3,
+  "hi": 86.3,
+  "deck0": {
+   "ember-jackal": 3,
+   "porcupine-roller": 3,
+   "bramblewood-macaque": 3,
+   "caustic-scorpion": 4,
+   "pale-oryx": 1
+  }
+ },
+ "mdv:67-2": {
+  "code": "29-2",
+  "map": "mdv",
+  "key": "67-2",
+  "deck": {
+   "thorny-devil": 4,
+   "moonlit-assassin-bug": 2,
+   "porcupine-roller": 4,
+   "ashwing-ptarmigan": 3,
+   "bramblewood-macaque": 3,
+   "fennec-fox": 4
+  },
+  "why": "porcupine-roller +2, moonlit-assassin-bug -1, dromedary -4, ashwing-ptarmigan +3",
+  "a0": 68,
+  "a": 69.8,
+  "target": 70.4,
+  "lo": 62.4,
+  "hi": 78.4,
+  "deck0": {
+   "thorny-devil": 4,
+   "porcupine-roller": 2,
+   "bramblewood-macaque": 3,
+   "moonlit-assassin-bug": 3,
+   "fennec-fox": 4,
+   "dromedary": 4
+  }
+ },
+ "mdv:67-4": {
+  "code": "29-4",
+  "map": "mdv",
+  "key": "67-4",
+  "deck": {
+   "ravenous-wolverine": 3,
+   "ember-jackal": 3,
+   "thorny-devil": 4,
+   "porcupine-roller": 4,
+   "moonlit-assassin-bug": 1,
+   "fennec-fox": 4,
+   "dromedary": 1
+  },
+  "why": "thorny-devil +1, dromedary -2, moonlit-assassin-bug +1",
+  "a0": 53.3,
+  "a": 51.3,
+  "target": 54.6,
+  "lo": 46.6,
+  "hi": 62.6,
+  "deck0": {
+   "ravenous-wolverine": 3,
+   "ember-jackal": 3,
+   "fennec-fox": 4,
+   "thorny-devil": 3,
+   "porcupine-roller": 4,
+   "dromedary": 3
+  }
+ },
+ "mdv:67-6": {
+  "code": "29-6",
+  "map": "mdv",
+  "key": "67-6",
+  "deck": {
+   "moonlit-assassin-bug": 3,
+   "ravenous-wolverine": 3,
+   "tarantula-hawk": 4,
+   "thorny-devil": 2,
+   "ashwing-ptarmigan": 3,
+   "fennec-fox": 4,
+   "caustic-scorpion": 1
+  },
+  "why": "caustic-scorpion -3, ashwing-ptarmigan +3",
+  "a0": 39.5,
+  "a": 41,
+  "target": 38.8,
+  "lo": 30.8,
+  "hi": 46.8,
+  "deck0": {
+   "moonlit-assassin-bug": 3,
+   "ravenous-wolverine": 3,
+   "tarantula-hawk": 4,
+   "caustic-scorpion": 4,
+   "fennec-fox": 4,
+   "thorny-devil": 2
+  }
+ },
+ "mdv:67-7": {
+  "code": "29-7",
+  "map": "mdv",
+  "key": "67-7",
+  "deck": {
+   "pale-oryx": 4,
+   "quill-volley": 3,
+   "bramblewood-macaque": 3,
+   "moonlit-assassin-bug": 3,
+   "tarantula-hawk": 4,
+   "thorny-devil": 2,
+   "dromedary": 1
+  },
+  "why": "bramblewood-macaque +1, dromedary -3, tarantula-hawk +1, thorny-devil +1",
+  "a0": 32.5,
+  "a": 31.8,
+  "target": 29.3,
+  "lo": 21.3,
+  "hi": 37.3,
+  "deck0": {
+   "pale-oryx": 4,
+   "quill-volley": 3,
+   "bramblewood-macaque": 2,
+   "dromedary": 4,
+   "moonlit-assassin-bug": 3,
+   "tarantula-hawk": 3,
+   "thorny-devil": 1
+  }
+ }
+}

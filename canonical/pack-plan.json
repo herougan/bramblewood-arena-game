@@ -963,7 +963,7 @@
    "todayRule": "PACKFAC1 (2026-12-16): pool 97 = every card of Packs 1-5 plus the 8 Hamper cards (pool 98); 5 cards, 135 Maple Leaves, Pack 6 odds; sold and shown first once Map 41 is cleared",
    "zone": null,
    "current": {
-    "count": 413,
+    "count": 411,
     "cards": [
      "acacia-giraffe",
      "acorn-pelter-squirrel",
@@ -1182,7 +1182,6 @@
      "lyrebird-mimic",
      "magma-titan",
      "magpie-collector",
-     "malachite-golem",
      "mallard-halberdier",
      "mallard-marauder",
      "mammoth-fossil",
@@ -1267,7 +1266,6 @@
      "raccoon-bandit",
      "raccoon-nightcrew",
      "raccoon-warlord",
-     "rafflesia",
      "raft-spider",
      "raptor-fossil",
      "razorbill",
@@ -1384,7 +1382,7 @@
     "add": [],
     "remove": []
    },
-   "proposedCount": 413
+   "proposedCount": 411
   },
   "pack4": {
    "kind": "unsold",
@@ -1492,7 +1490,7 @@
     ]
    },
    "inProposedZone": {
-    "count": 229,
+    "count": 228,
     "cards": [
      "acorn-pelter-squirrel",
      "alley-cat",
@@ -1606,7 +1604,6 @@
      "magma-titan",
      "magnate-duck",
      "magpie-collector",
-     "malachite-golem",
      "mallard-halberdier",
      "mammoth-fossil",
      "mantis-shrimp",
@@ -1730,7 +1727,7 @@
     "remove": [],
     "note": "Maps 21-27: not tuned now (owner 11-06, BAL17-2: Maps 0-20 only)."
    },
-   "proposedCount": 229
+   "proposedCount": 228
   },
   "otters": {
    "kind": "faction",
@@ -2263,21 +2260,21 @@
   "liveCards": 966,
   "sourcesToday": {
    "faction": 85,
-   "skirmish-unique": 152,
-   "pack": 394,
+   "skirmish-unique": 154,
+   "pack": 393,
    "base": 25,
    "none": 220,
    "reward": 16,
-   "pack-unique": 27,
+   "pack-unique": 26,
    "starter": 18,
    "special": 29
   },
   "sourcesProposed": {
    "faction": 86,
-   "skirmish-unique": 152,
-   "pack": 423,
+   "skirmish-unique": 154,
+   "pack": 422,
    "base": 25,
-   "none": 193,
+   "none": 192,
    "achievement": 17,
    "pack-unique": 20,
    "starter": 18,
@@ -2317,19 +2314,19 @@
     "proposed": 10
    },
    "world1": {
-    "now": 413,
+    "now": 411,
     "add": 0,
     "remove": 0,
     "movedIn": 0,
-    "proposed": 413
+    "proposed": 411
    },
    "pack4": {
     "now": 94,
-    "inProposedZone": 229,
+    "inProposedZone": 228,
     "add": 0,
     "remove": 0,
     "movedIn": 0,
-    "proposed": 229
+    "proposed": 228
    },
    "otters": {
     "now": 35,
@@ -2430,7 +2427,7 @@
     "giant-otter"
    ],
    "onNoList": "164 cards (ids under sources, flag \"unobtainable: on no map list\")",
-   "afterProposal": 193
+   "afterProposal": 192
   },
   "skirmishUniqueInPack": {
    "today": [],
@@ -2522,12 +2519,6 @@
     "id": "sea-hare",
     "fightZone": "D",
     "pack": "silver"
-   },
-   {
-    "fight": "mbs:65-1",
-    "id": "dhole-runner",
-    "fightZone": "D",
-    "pack": "gold"
    }
   ],
   "missingFight": [],
@@ -3319,6 +3310,7 @@
    "source": "pack",
    "where": [
     "pack:world1",
+    "first-clear:m11:20-4",
     "list:muc@46",
     "list:m11@40"
    ],
@@ -3326,6 +3318,7 @@
     "source": "pack",
     "where": [
      "pack:pack4",
+     "first-clear:m11:20-4",
      "list:muc@46",
      "list:m11@40"
     ]
@@ -4466,7 +4459,6 @@
    "where": [
     "pack:pack4",
     "pack:world1",
-    "first-clear:m11:20-4",
     "list:mtut@0",
     "list:m11@40",
     "list:mbs@27"
@@ -4475,7 +4467,6 @@
     "source": "pack",
     "where": [
      "pack:pack4",
-     "first-clear:m11:20-4",
      "list:mtut@0",
      "list:m11@40",
      "list:mbs@27"
@@ -6984,20 +6975,12 @@
    "flag": "unobtainable: on a map list (an enemy card only)"
   },
   "malachite-golem": {
-   "source": "pack",
+   "source": "skirmish-unique",
    "where": [
-    "pack:world1",
+    "skirmish:me 20-A-1",
     "list:m3@39",
     "list:me@55"
-   ],
-   "proposed": {
-    "source": "pack",
-    "where": [
-     "pack:pack4",
-     "list:m3@39",
-     "list:me@55"
-    ]
-   }
+   ]
   },
   "irradiated-axolotl": {
    "source": "pack-unique",
@@ -8019,14 +8002,11 @@
    ]
   },
   "rafflesia": {
-   "source": "pack-unique",
+   "source": "skirmish-unique",
    "where": [
-    "pack:world1"
-   ],
-   "proposed": {
-    "source": "none",
-    "where": []
-   }
+    "skirmish:msn 30-5",
+    "list:msn@53"
+   ]
   },
   "puffball-bombardier": {
    "source": "pack",
@@ -8251,7 +8231,6 @@
    "where": [
     "pack:gold",
     "pack:world1",
-    "first-clear:mbs:65-1",
     "list:my@18",
     "list:muc@46",
     "list:mbs@27"
@@ -8260,7 +8239,6 @@
     "source": "pack",
     "where": [
      "pack:gold",
-     "first-clear:mbs:65-1",
      "list:my@18",
      "list:muc@46",
      "list:mbs@27"
@@ -8703,6 +8681,7 @@
    "source": "pack",
    "where": [
     "pack:world1",
+    "first-clear:msf:29-5",
     "list:mbb@47",
     "list:msf@35"
    ],
@@ -8710,6 +8689,7 @@
     "source": "pack",
     "where": [
      "pack:pack4",
+     "first-clear:msf:29-5",
      "list:mbb@47",
      "list:msf@35"
     ]
@@ -8790,7 +8770,6 @@
    "where": [
     "pack:pack4",
     "pack:world1",
-    "first-clear:msf:29-5",
     "list:mjd@21",
     "list:msf@35"
    ],
@@ -8798,7 +8777,6 @@
     "source": "pack",
     "where": [
      "pack:pack4",
-     "first-clear:msf:29-5",
      "list:mjd@21",
      "list:msf@35"
     ]
@@ -9583,6 +9561,7 @@
    "where": [
     "pack:pack4",
     "pack:world1",
+    "first-clear:mbs:65-1",
     "list:m23@41",
     "list:mrf@32",
     "list:mbs@27"
@@ -9591,6 +9570,7 @@
     "source": "pack",
     "where": [
      "pack:pack4",
+     "first-clear:mbs:65-1",
      "list:m23@41",
      "list:mrf@32",
      "list:mbs@27"
@@ -9712,7 +9692,6 @@
    "where": [
     "pack:silver",
     "pack:world1",
-    "first-clear:mh:12-3",
     "list:mh@10",
     "list:md@19",
     "list:m4@9",
@@ -9722,7 +9701,6 @@
     "source": "pack",
     "where": [
      "pack:silver",
-     "first-clear:mh:12-3",
      "list:mh@10",
      "list:md@19",
      "list:m4@9",
@@ -10036,12 +10014,14 @@
    "where": [
     "pack:silver",
     "pack:world1",
+    "first-clear:mh:12-3",
     "list:mh@10"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:silver",
+     "first-clear:mh:12-3",
      "list:mh@10"
     ]
    }

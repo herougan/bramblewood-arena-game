@@ -1,0 +1,108 @@
+{
+ "mfs:61-3": {
+  "code": "22-3",
+  "map": "mfs",
+  "key": "61-3",
+  "deck": {
+   "cave-warlord": 3,
+   "polar-bear": 1,
+   "beluga": 3,
+   "lemming-swarm": 4,
+   "bearded-seal": 4
+  },
+  "why": "ringed-seal -1, lemming-swarm -1, ice-petrel -2, bearded-seal +4",
+  "a0": 75.8,
+  "a": 75.8,
+  "target": 75.6,
+  "lo": 67.6,
+  "hi": 83.6,
+  "deck0": {
+   "cave-warlord": 3,
+   "polar-bear": 1,
+   "ringed-seal": 1,
+   "lemming-swarm": 5,
+   "beluga": 3,
+   "ice-petrel": 2
+  }
+ },
+ "mfs:61-4": {
+  "code": "22-4",
+  "map": "mfs",
+  "key": "61-4",
+  "deck": {
+   "beluga": 3,
+   "bearded-seal": 3,
+   "arctic-tern": 3,
+   "harbor-seal": 2,
+   "ringed-seal": 4,
+   "owl-sentinel": 2
+  },
+  "why": "ice-petrel -4, bearded-seal +1, arctic-tern +1, owl-sentinel +2",
+  "a0": 70.8,
+  "a": 69.8,
+  "target": 69.5,
+  "lo": 61.5,
+  "hi": 77.5,
+  "deck0": {
+   "beluga": 3,
+   "ice-petrel": 4,
+   "ringed-seal": 4,
+   "bearded-seal": 2,
+   "harbor-seal": 2,
+   "arctic-tern": 2
+  }
+ },
+ "mfs:61-5": {
+  "code": "22-5",
+  "map": "mfs",
+  "key": "61-5",
+  "deck": {
+   "walrus-icebreaker": 2,
+   "arctic-tern": 1,
+   "owl-sentinel": 4,
+   "ringed-seal": 3,
+   "ice-petrel": 4,
+   "cave-warlord": 4
+  },
+  "why": "puffin-diver -4, ice-petrel +4",
+  "a0": 58.3,
+  "a": 58.8,
+  "target": 63.3,
+  "lo": 55.3,
+  "hi": 71.3,
+  "deck0": {
+   "walrus-icebreaker": 2,
+   "arctic-tern": 1,
+   "puffin-diver": 4,
+   "owl-sentinel": 4,
+   "ringed-seal": 3,
+   "cave-warlord": 4
+  }
+ },
+ "mfs:61-1": {
+  "code": "22-1",
+  "map": "mfs",
+  "key": "61-1",
+  "deck": {
+   "lemming-swarm": 2,
+   "beluga": 2,
+   "ringed-seal": 4,
+   "harbor-seal": 3,
+   "puffin-diver": 1,
+   "arctic-tern": 2
+  },
+  "why": "lemming-swarm -1, beluga +1, puffin-diver -3, harbor-seal +1, arctic-tern +2",
+  "a0": 90.8,
+  "a": 87.3,
+  "target": 88,
+  "lo": 80,
+  "hi": 96,
+  "deck0": {
+   "lemming-swarm": 3,
+   "beluga": 1,
+   "puffin-diver": 4,
+   "ringed-seal": 4,
+   "harbor-seal": 2
+  }
+ }
+}

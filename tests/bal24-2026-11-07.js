@@ -68,7 +68,7 @@ const MK = mm ? JSON.parse(mm[1]) : { marks: {} };
 { const dir = path.join(ROOT, 'docs', 'balance'); let best = null;
   fs.readdirSync(dir).filter(f => /^pro-ease-.*\.json(\.gz)?$/.test(f)).forEach(f => { let d; try { const b = fs.readFileSync(path.join(dir, f)); d = JSON.parse((f.endsWith('.gz') ? require('zlib').gunzipSync(b) : b).toString('utf8')); } /* 2026-12-18 (FIXB-TOOLS): reads .json.gz too, as assemble_arena.py */ catch (e) { return; } const r = (d.settings || {}).refs || [];
     if (r.includes('map') && r.some(x => /^ladder-/.test(x)) && (!best || (d.generated || '') > (best.d.generated || ''))) best = { f, d }; });
-  ok(!!best && MK.file === 'docs/balance/' + best.f, 'the marks come from the newest pro_ease file with the ladder (' + (best && best.f) + ')');
+  ok(!!best && String(MK.file).replace(/\.gz$/, '') === 'docs/balance/' + best.f.replace(/\.gz$/, '') /* 2026-12-31 (BALROAD18b): the test runner lists a .json.gz as .json */, 'the marks come from the newest pro_ease file with the ladder (' + (best && best.f) + ')');
   // 2026-12-14 (CONSIST1): rows join a deck by map id and deck id, and a re-keyed deck also reads its old id's rows (idWas), as assemble_arena.py does
   if (best) { const rows = {}; best.d.rows.forEach(r => { const k = r.mapId + '|' + r.id; (rows[k] = rows[k] || []).push(r); }); let n = 0, wpro = 0;
     const rowsOf = (mid, e) => (rows[mid + '|' + e.id] || []).concat(e.idWas ? rows[mid + '|' + e.idWas] || [] : []);

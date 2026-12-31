@@ -1,0 +1,142 @@
+{
+ "mtg:25-2": {
+  "code": "11-2",
+  "map": "mtg",
+  "key": "25-2",
+  "deck": {
+   "jackrabbit-sprinter": 4,
+   "swamp-rabbit": 3,
+   "fawn-scout": 3,
+   "dormouse": 4,
+   "nectar-vintner": 3,
+   "bee-forager": 1
+  },
+  "why": "cottontail -2, swamp-rabbit -1, hedgerow-shrew -1, bee-sentry -3, nectar-vintner -1, fawn-scout +3, dormouse +4, bee-forager +1",
+  "a0": 73.3,
+  "a": 84.3,
+  "target": 84,
+  "lo": 76,
+  "hi": 92,
+  "deck0": {
+   "cottontail": 2,
+   "jackrabbit-sprinter": 4,
+   "swamp-rabbit": 4,
+   "hedgerow-shrew": 1,
+   "bee-sentry": 3,
+   "nectar-vintner": 4
+  }
+ },
+ "mtg:25-5": {
+  "code": "11-5",
+  "map": "mtg",
+  "key": "25-5",
+  "deck": {
+   "talon-archer": 1,
+   "bee-forager": 4,
+   "dormouse": 4,
+   "swamp-rabbit": 4,
+   "nectar-vintner": 4,
+   "hedgerow-shrew": 1,
+   "buck-brawler": 1
+  },
+  "why": "buck-brawler -3, roe-deer -3, seed-cache-squirrel -4, hedgehog-scout -2, cottontail -1, dormouse +4, swamp-rabbit +4, nectar-vintner +4, hedgerow-shrew +1",
+  "a0": 56.5,
+  "a": 58.5,
+  "target": 66,
+  "lo": 58,
+  "hi": 74,
+  "deck0": {
+   "talon-archer": 1,
+   "buck-brawler": 4,
+   "roe-deer": 3,
+   "seed-cache-squirrel": 4,
+   "bee-forager": 4,
+   "hedgehog-scout": 2,
+   "cottontail": 1
+  }
+ },
+ "mtg:25-6": {
+  "code": "11-6",
+  "map": "mtg",
+  "key": "25-6",
+  "deck": {
+   "antler-skirmisher": 3,
+   "nectar-vintner": 4,
+   "roe-deer": 4,
+   "bee-forager": 4,
+   "fawn-scout": 3,
+   "seed-cache-squirrel": 1,
+   "swamp-rabbit": 1
+  },
+  "why": "seed-cache-squirrel -1, bee-forager +1",
+  "a0": 54,
+  "a": 60.3,
+  "target": 60,
+  "lo": 52,
+  "hi": 68,
+  "deck0": {
+   "antler-skirmisher": 3,
+   "roe-deer": 4,
+   "seed-cache-squirrel": 2,
+   "fawn-scout": 3,
+   "bee-forager": 3,
+   "swamp-rabbit": 1,
+   "nectar-vintner": 4
+  }
+ },
+ "mtg:25-7": {
+  "code": "11-7",
+  "map": "mtg",
+  "key": "25-7",
+  "deck": {
+   "roe-deer": 4,
+   "talon-archer": 1,
+   "dormouse": 2,
+   "nectar-vintner": 4,
+   "bee-sentry": 4,
+   "swamp-rabbit": 4,
+   "cottontail": 1
+  },
+  "why": "common-wasp -2, stag-knight -1, dormouse +2, cottontail +1",
+  "a0": 34.8,
+  "a": 40.3,
+  "target": 40,
+  "lo": 30,
+  "hi": 49,
+  "deck0": {
+   "roe-deer": 4,
+   "talon-archer": 1,
+   "swamp-rabbit": 4,
+   "bee-sentry": 4,
+   "nectar-vintner": 4,
+   "common-wasp": 2,
+   "stag-knight": 1
+  }
+ },
+ "mtg:25-1": {
+  "code": "11-1",
+  "map": "mtg",
+  "key": "25-1",
+  "deck": {
+   "lucky-hopper": 3,
+   "swamp-rabbit": 4,
+   "dormouse": 4,
+   "roe-deer": 4,
+   "hedgehog-scout": 1,
+   "hedgerow-shrew": 1
+  },
+  "why": "bee-sentry -4, cottontail -3, lucky-hopper -1, roe-deer +2, dormouse +4, hedgehog-scout +1, hedgerow-shrew +1",
+  "a0": 91.3,
+  "a": 91,
+  "target": 90,
+  "lo": 82,
+  "hi": 98,
+  "deck0": {
+   "bee-sentry": 4,
+   "cottontail": 3,
+   "lucky-hopper": 4,
+   "swamp-rabbit": 4,
+   "roe-deer": 2
+  }
+ }
+}

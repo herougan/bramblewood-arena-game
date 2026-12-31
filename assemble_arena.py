@@ -193,6 +193,11 @@ import glob
 app_src = app_src.replace("__ART_V__", json.dumps({f[len(SCRATCH + "art/"):-4]: hashlib.sha256(open(f, "rb").read()).hexdigest()[:10]
     for d in ("areas", "areas/tiles", "battlefields", "boardframes", "grounds", "tentative", "wayside") for f in sorted(glob.glob(SCRATCH + "art/%s/*.png" % d))}, separators=(",", ":")), 1)
 app_src = app_src.replace("__EMOJI_SET_URLS__", json.dumps(_emoji_urls), 1)
+# 2026-12-31 (PACKART1): the painted packs (tools/art/art33_packs.py) go to assets/packs/ under one address tag for the whole set, so the page names no list of files
+_pack_pics = [(os.path.basename(f), open(f, "rb").read()) for f in sorted(glob.glob(SCRATCH + "art/packs/web/*.webp"))]
+if len(_pack_pics) < 27 or app_src.count("__PACK_V__") != 1: raise SystemExit("PACKART1: pack pictures missing (python3 tools/art/art33_packs.py)")
+for _n, _d in _pack_pics: asset_url("packs/" + _n, _d, "image/webp")
+app_src = app_src.replace("__PACK_V__", hashlib.sha256(b"".join(_d for _n, _d in _pack_pics)).hexdigest()[:10], 1)
 
 def emoji_atlases():
     """2026-10-18 (Codex profiling: each emoji was its own SVG document to lay out and re-rasterise, about 8 per card): one

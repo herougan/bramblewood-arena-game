@@ -1,0 +1,188 @@
+{
+ "me:20-A-6": {
+  "code": "55-6",
+  "map": "me",
+  "key": "20-A-6",
+  "deck": {
+   "stalactite-golem": 4,
+   "geode-scorpion": 3,
+   "salamander-pyromancer": 1,
+   "berserker-boar": 4,
+   "deep-cave-troll": 3
+  },
+  "why": "stalactite-golem +2, nene-goose -4, deep-cave-troll +1, basalt-boar -1, berserker-boar +1, obsidian-scorpion -1, magma-titan -2, geode-scorpion +3, salamander-pyromancer +1",
+  "a0": 96,
+  "a": 66,
+  "target": 51.3,
+  "lo": 43.3,
+  "hi": 59.3,
+  "deck0": {
+   "stalactite-golem": 2,
+   "nene-goose": 4,
+   "deep-cave-troll": 2,
+   "basalt-boar": 1,
+   "berserker-boar": 3,
+   "obsidian-scorpion": 1,
+   "magma-titan": 2
+  }
+ },
+ "me:20-A-7": {
+  "code": "55-7",
+  "map": "me",
+  "key": "20-A-7",
+  "deck": {
+   "ash-cloud-condor": 3,
+   "salamander-pyromancer": 1,
+   "berserker-boar": 4,
+   "magma-titan": 4,
+   "obsidian-scorpion": 1,
+   "nene-goose": 2,
+   "gloomcanopy-harpy": 1
+  },
+  "why": "berserker-boar +1, stalactite-golem -1, nene-goose -2, salamander-pyromancer +1, gloomcanopy-harpy +1",
+  "a0": 72.2,
+  "a": 47,
+  "target": 31.3,
+  "lo": 23.3,
+  "hi": 39.3,
+  "deck0": {
+   "ash-cloud-condor": 3,
+   "berserker-boar": 3,
+   "magma-titan": 4,
+   "obsidian-scorpion": 1,
+   "stalactite-golem": 1,
+   "nene-goose": 4
+  }
+ },
+ "me:20-A-1": {
+  "code": "55-1",
+  "map": "me",
+  "key": "20-A-1",
+  "deck": {
+   "geode-scorpion": 3,
+   "malachite-golem": 3,
+   "berserker-boar": 4,
+   "magma-titan": 3,
+   "basalt-boar": 1
+  },
+  "why": "salamander-pyromancer -1, malachite-golem +2, honey-badger-fury -1",
+  "a0": 75.5,
+  "a": 80.3,
+  "target": 76.3,
+  "lo": 68.3,
+  "hi": 84.3,
+  "deck0": {
+   "salamander-pyromancer": 1,
+   "berserker-boar": 4,
+   "geode-scorpion": 3,
+   "malachite-golem": 1,
+   "honey-badger-fury": 1,
+   "magma-titan": 3,
+   "basalt-boar": 1
+  }
+ },
+ "me:20-A-2": {
+  "code": "55-2",
+  "map": "me",
+  "key": "20-A-2",
+  "deck": {
+   "carrion-beetle": 1,
+   "geode-scorpion": 3,
+   "salamander-pyromancer": 1,
+   "berserker-boar": 4,
+   "magma-titan": 2,
+   "basalt-boar": 1
+  },
+  "why": "carrion-beetle -3, deep-cave-troll -2, obsidian-scorpion -1, geode-scorpion +3, salamander-pyromancer +1, magma-titan +2",
+  "a0": 100,
+  "a": 71.5,
+  "target": 71.3,
+  "lo": 63.3,
+  "hi": 79.3,
+  "deck0": {
+   "carrion-beetle": 4,
+   "deep-cave-troll": 2,
+   "berserker-boar": 4,
+   "basalt-boar": 1,
+   "obsidian-scorpion": 1
+  }
+ },
+ "me:20-A-3": {
+  "code": "55-3",
+  "map": "me",
+  "key": "20-A-3",
+  "deck": {
+   "magma-titan": 3,
+   "geode-scorpion": 3,
+   "stalactite-golem": 2,
+   "deep-cave-troll": 3,
+   "honey-badger-fury": 1
+  },
+  "why": "berserker-boar -3, obsidian-scorpion -1, stalactite-golem +1, geode-scorpion +3",
+  "a0": 94,
+  "a": 59.8,
+  "target": 66.3,
+  "lo": 58.3,
+  "hi": 74.3,
+  "deck0": {
+   "magma-titan": 3,
+   "berserker-boar": 3,
+   "deep-cave-troll": 3,
+   "obsidian-scorpion": 1,
+   "honey-badger-fury": 1,
+   "stalactite-golem": 1
+  }
+ },
+ "me:20-A-4": {
+  "code": "55-4",
+  "map": "me",
+  "key": "20-A-4",
+  "deck": {
+   "giant-tube-worm": 3,
+   "geode-scorpion": 3,
+   "salamander-pyromancer": 1,
+   "magma-titan": 2,
+   "deep-cave-troll": 1
+  },
+  "why": "magma-titan -2, obsidian-scorpion -1, berserker-boar -1, basalt-boar -1, geode-scorpion +3, salamander-pyromancer +1, deep-cave-troll +1",
+  "a0": 95.7,
+  "a": 75.8,
+  "target": 61.3,
+  "lo": 53.3,
+  "hi": 69.3,
+  "deck0": {
+   "magma-titan": 4,
+   "giant-tube-worm": 3,
+   "obsidian-scorpion": 1,
+   "berserker-boar": 1,
+   "basalt-boar": 1
+  }
+ },
+ "me:20-A-5": {
+  "code": "55-5",
+  "map": "me",
+  "key": "20-A-5",
+  "deck": {
+   "berserker-boar": 4,
+   "nene-goose": 4,
+   "salamander-pyromancer": 1,
+   "deep-cave-troll": 4,
+   "magma-titan": 2,
+   "obsidian-scorpion": 1
+  },
+  "why": "stalactite-golem -1, fire-chaser-beetle -4, nene-goose +4, salamander-pyromancer +1",
+  "a0": 87.3,
+  "a": 54.8,
+  "target": 56.3,
+  "lo": 48.3,
+  "hi": 64.3,
+  "deck0": {
+   "berserker-boar": 4,
+   "deep-cave-troll": 4,
+   "magma-titan": 2,
+   "stalactite-golem": 1,
+   "obsidian-scorpion": 1,
+   "fire-chaser-beetle": 4
+  }
+ }
+}

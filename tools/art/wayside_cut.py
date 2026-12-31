@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); OUT = os.path.join(ROOT, 'art', 'wayside')
-SCENE, BLD = 'art/village/scene.webp', 'art/village/buildings.webp'
+SCENE, BLD = 'art_staging/village/scene.webp', 'art_staging/village/buildings.webp'
 # the lantern in the badger's paw, traced by hand on the 256 px picture (a mask cannot tell it from the lit fur beside it)
 LAMP = [(91, 142.5), (102, 142.5), (103, 147), (107.5, 150.5), (111, 152.5), (111, 154.5), (108, 155), (108.7, 184), (111, 186.5), (111, 189), (107.5, 191.5), (82.5, 191.5), (76.5, 187.5), (77, 184.5), (78.3, 183.5), (78.3, 156), (77, 153), (78.5, 151), (83, 147.3), (88.5, 146.5), (89, 144)]
 T = {

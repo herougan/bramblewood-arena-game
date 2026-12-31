@@ -92,8 +92,10 @@ ok(/'proFight', 'refDeck'/.test(app) && /if\(matchState\.proFight \|\| matchStat
   ok(fs.existsSync(f), '3. the saved measure docs/balance/pro-ease-2026-10-25.json');
   // 2026-10-29 RELFIX3: the PRO / BPRO decks were rebuilt from the new map pools, so the coverage check reads the newest measure
   // (docs/balance/pro-ease-2026-10-29-relfix3.json, pro_ease.js on the new decks); the 10-25 file stays as PREF's record
-  const newest = fs.readdirSync(path.join(ROOT, 'docs/balance')).filter(n=> /^pro-ease-.*\.json$/.test(n)).sort().pop();
-  if(fs.existsSync(f)){ const j = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/balance', newest), 'utf8')), data = JSON.parse(rd('canonical/pro-skirmishes.json'));
+  // 2026-12-31 (BALROAD18b): the newest by its `generated` date (it was by file name, so 'skwk4' stayed the newest for good), .json.gz too, of the measures against both sets
+  const files = fs.readdirSync(path.join(ROOT, 'docs/balance')).filter(n=> /^pro-ease-.*\.json(\.gz)?$/.test(n)).map(n=>{ try{ const b = fs.readFileSync(path.join(ROOT, 'docs/balance', n)); return JSON.parse((n.endsWith('.gz') ? require('zlib').gunzipSync(b) : b).toString('utf8')); }catch(e){ return null; } });
+  const newest = files.filter(d=> d && ['map', 'ref2'].every(r=> ((d.settings || {}).refs || []).includes(r))).sort((x, y)=> (x.generated || '') < (y.generated || '') ? -1 : 1).pop();
+  if(fs.existsSync(f)){ const j = newest, data = JSON.parse(rd('canonical/pro-skirmishes.json'));
     // 2026-12-14 (CONSIST1): decks re-keyed to the MAPS3 order find their rows by map id and deck id, or by their old id (idWas), as assemble_arena.py joins them
     const ids = [].concat(...Object.entries(data.maps).map(([mid, m])=> (m.pro || []).concat(m.bpro || []).map(e=> [mid, e])));
     const missing = []; ids.forEach(([mid, e])=> ['map', 'ref2'].forEach(r=>{ const row = j.rows.find(x=> x.ref === r && x.mapId === mid && (x.id === e.id || (!!e.idWas && x.id === e.idWas))); if(!row || row.games < 40) missing.push(e.id + '/' + r); }));

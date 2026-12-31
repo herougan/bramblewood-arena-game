@@ -1,0 +1,55 @@
+{
+ "m11:20-2": {
+  "code": "40-2",
+  "map": "m11",
+  "key": "20-2",
+  "deck": {
+   "deep-cave-troll": 2,
+   "ash-cloud-condor": 3,
+   "basalt-boar": 3,
+   "alpha-howler": 4,
+   "bogfire-newt": 4,
+   "obsidian-scorpion": 1
+  },
+  "why": "deep-cave-troll -2, alpha-howler +2",
+  "a0": 60,
+  "a": 49.5,
+  "target": 50.9,
+  "lo": 42.9,
+  "hi": 58.9,
+  "deck0": {
+   "deep-cave-troll": 4,
+   "basalt-boar": 3,
+   "bogfire-newt": 4,
+   "ash-cloud-condor": 3,
+   "obsidian-scorpion": 1,
+   "alpha-howler": 2
+  }
+ },
+ "m11:20-3": {
+  "code": "40-3",
+  "map": "m11",
+  "key": "20-3",
+  "deck": {
+   "fire-chaser-beetle": 1,
+   "ash-cloud-condor": 3,
+   "bogfire-newt": 4,
+   "mountain-hare": 3,
+   "ash-moth": 2,
+   "stalactite-golem": 1
+  },
+  "why": "fire-chaser-beetle -2, obsidian-scorpion -3, salamander-pyromancer -1, ash-cloud-condor +3, ash-moth +2, stalactite-golem +1",
+  "a0": 56.5,
+  "a": 50.7,
+  "target": 47.6,
+  "lo": 39.6,
+  "hi": 55.6,
+  "deck0": {
+   "fire-chaser-beetle": 3,
+   "obsidian-scorpion": 3,
+   "mountain-hare": 3,
+   "bogfire-newt": 4,
+   "salamander-pyromancer": 1
+  }
+ }
+}

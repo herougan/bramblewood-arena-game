@@ -83,7 +83,7 @@ ok(ar && SC.skillCost('anadromous', true) === 1.4, 'Anadromous costs 1.4 (the EN
   // 2026-12-16 (TESTDEBT3): since BIOME3 / FIELD3 each fight plays the fields canonical/map-fields.json lists, and BALROAD2 (d88010d9b, 12-14) gave 8-7
   // Stalactites + Echoes from the map's pool toward the road curve (was Darkness + Sulphur Fumes). The rule kept: every other Map 8 fight that lists Darkness is 1 in 4, none Pitch Black.
   { const MF = require(path.join(ROOT, 'canonical', 'map-fields.json')).maps.m4.fights, rest = m4.nodes.filter(x=> x.key !== '8-8'), darkOnes = rest.filter(x=> ((MF[x.key] || {}).fields || []).includes('dark'));
-    ok(darkOnes.length >= 3 && darkOnes.every(x=> G.fightRules('m4', x).dark === 'dark') && rest.every(x=> G.fightRules('m4', x).dark !== 'pitch'), `the rest of Map 8 keeps the map's Darkness (1 in 4) where its fields list it (${darkOnes.map(x=> x.key)})`); }
+    ok(darkOnes.length >= 2 /* 2026-12-25 (GUESTDECK3): 8-4 and 8-6 gave their Darkness up for the stuck fights; 8-3, 8-5 and the boss keep it */ && darkOnes.every(x=> G.fightRules('m4', x).dark === 'dark') && rest.every(x=> G.fightRules('m4', x).dark !== 'pitch'), `the rest of Map 8 keeps the map's Darkness (1 in 4) where its fields list it (${darkOnes.map(x=> x.key)})`); }
 
   // ---- X25: elite +1 card ----------------------------------------------------------------------------------------------------------------
   const elite = m4.nodes.find(x=> x.kind === 'elite'), skirm = m4.nodes.find(x=> x.kind === 'skirmish');

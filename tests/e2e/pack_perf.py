@@ -53,7 +53,7 @@ async def run(b, url, rate, show_anims):
         d = lambda k: round((z[k] - a[k]) * 1000)
         span = z['Timestamp'] - a['Timestamp']
         out[name] = {'med': round(statistics.median(fr)), 'max': round(max(fr)), 'over32': sum(1 for x in fr if x > 32), 'frames': len(fr),
-                     'long': len(r['lt']), 'longMs': round(sum(r['lt'])), 'main': d('TaskDuration'), 'style': d('RecalcStyleDuration'), 'layout': d('LayoutDuration'), 'script': d('ScriptDuration'), 'secs': round(span, 1)}
+                     'long': len(r['lt']), 'longMs': round(sum(r['lt'])), 'longMax': round(max(r['lt'] or [0])), 'main': d('TaskDuration'), 'style': d('RecalcStyleDuration'), 'layout': d('LayoutDuration'), 'script': d('ScriptDuration'), 'secs': round(span, 1)}
         if r['hv']:
             out[name]['hoverMed'] = round(statistics.median(r['hv'])); out[name]['hoverMax'] = round(max(r['hv']))
         print(f'  @{rate}x {name:8s} ' + json.dumps(out[name]), flush=True)

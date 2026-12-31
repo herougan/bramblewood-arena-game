@@ -78,12 +78,15 @@ let B = null; const lib = ()=> B || (B = require('./lib_bramble.js'));
 const familyOf = (MAPS, m)=>{ const main = m.sub ? MAPS.find(x=> x.id === m.parent) : m; return MAPS.filter(x=> x === main || (x.sub && x.parent === main.id)); };
 function rewardFamily(G, MAPS, m){ const ids = new Set(); familyOf(MAPS, m).forEach(mm=> (mm.nodes || []).forEach(n=> G.nodeRewardCardIds(mm.id, n.key).forEach(id=> ids.add(id)))); return ids; }
 function typesOf(d){ return [...(d.archetypes || []), ...(d.species || [])]; }
+let LISTS = null; const onList = (MAPS, m, id)=>{ LISTS = LISTS || JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'map-pools.json'), 'utf8')).maps;
+  const p = LISTS[m.sub ? m.parent : m.id] || {}; return (p.cards || []).includes(id) || (m.sub && ((p.submaps || {})[m.id] || []).includes(id)); };
 // Is card id on theme in fight node of map m? -> null (on theme) or the reason it is off theme
 function offTheme(defs, MAPS, G, m, node, id, rewards){
   const spec = THEMES[m.id]; if(!spec) return null;
   const d = defs[id]; if(!d) return 'unknown card';
   if((spec.ban || []).includes(id)) return 'off theme here (' + (typesOf(d).join('/') || 'no type') + ')';
   if(rewards.has(id) || (spec.allow || []).includes(id)) return null;
+  if(onList(MAPS, m, id)) return null; // 2026-12-31 (BALROAD18): the owner's lists (SKIR3 11-12, CARDMAP1 12-01 and the dated swaps after them) decide which cards belong to a map; the tags bind the rest
   const tags = new Set([...(spec.tags || []), ...(((spec.fight || {})[node.key]) || [])]);
   if(typesOf(d).some(t=> tags.has(t))) return null;
   if(!typesOf(d).length && (d.rarity === 'starter')) return null;

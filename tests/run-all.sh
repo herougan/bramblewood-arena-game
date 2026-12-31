@@ -767,7 +767,7 @@ run node tests/maps2238-2026-12-25.js   # 2026-12-25 (package MAPS2238; playwrig
 run node tests/exleak2-2026-12-25.js   # 2026-12-25 (package CRIT1-2 EXLEAK2; playwright): Card Collector counts owned cards (ownedCardIds): a fresh guest after Tutorial I, 40 expV4Id copies and one forced Expedition match leave the owned count, wallet, Profile collection, showcase and Codex unchanged; no collector claimable; switchTab('deck') does nothing over a live fight
 run node tests/story2-2026-12-25.js   # 2026-12-25 (package STORY2, owner 12-25 11:16): "Where did the river go?": the cadence (3 / 7), once each, Full / Short / Off, no flood for older saves, under 90 characters, portraits, no spoiler; one small and one big beat at 390 and 1366
 run node tests/extour1-2026-12-25.js   # 2026-12-25 (UISWARM1, CRIT1-1; playwright): the Expedition tour covers nothing, no reply bubble, a line leaves with its screen; the tutorial's training yard
-run node tests/uiswarm1-village-2026-12-25.js   # 2026-12-25 (package UISWARM1-VILLAGE): the Village page: stages at Maps 11 / 13 / 15 / 20, the Camp row entry after Map 11, its view, load group and art
+run node tests/village2-2026-12-31.js   # 2026-12-31 (package VILLAGE2): the village as the main menu: what stands on each map, the lantern, an old save in one write, names clear in de / ta, every page has a way in, the List setting
 run node tests/uiswarm1-shop-2026-12-25.js   # 2026-12-25 (UISWARM1-SHOP, CRIT2-4; playwright): pack summary at 390: tiles 100+ px, names 9+ px, no badge over a name, Done hit-tests itself
 run node tests/cleanup1p1-2026-12-25.js   # 2026-12-25 (package CLEANUP1-P1; playwright): dated notes are the lazy card-notes file; the Admin detail and editor show them; a failed load blanks nothing
 run node tests/uiswarm1-forge-2026-12-25.js   # 2026-12-25 (package UISWARM1-FORGE): "First Steps in the Forge" needs a card above its starting level (a stored Level 1 on a Level 1 card does not count)
@@ -788,6 +788,7 @@ run node tests/e2e/opt2_calls_2026_12_31.js   # 2026-12-31 (package OPT2, object
 run node tests/e2e/opt2_wallet_2026_12_31.js   # 2026-12-31 (package OPT2 part B; playwright): the wallet in a real browser against a local stand-in server: a closed tab, F5, two tabs, two devices, no connection, a full reset
 run node tests/e2e/opt2_leave_2026_12_31.js   # 2026-12-31 (package OPT2 part B; playwright): a save under way when the tab closes still reaches the server
 run node tests/packhold1-2026-12-30.js   # 2026-12-30 (package PACKHOLD1; playwright): Done is held (its border fills) and skips to every card of every waiting pack, Next goes on; tap, keyboard, screen reader
+run node tests/packart1-2026-12-31.js   # 2026-12-31 (package PACKART1; playwright): painted packs load with the Shop, stay apart in grey, turn over with true chances, tear from the hand; reduced motion fades
 run node tests/lag4-2026-12-31.js   # 2026-12-31 (package LAG4): no rule on the style attribute, the hand's variables on its row, nothing asks for frames forever, emoji offsets from the table
 run node tests/lag6-2026-12-31.js   # 2026-12-31 (package LAG6): what a page change must not do; the packs' cards in one walk
 run node tests/opt9-2026-12-31.js   # 2026-12-31 (package OPT9): the effect files come after the first screen, with the game's patches; a fight without them

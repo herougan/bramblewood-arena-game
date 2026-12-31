@@ -31,7 +31,8 @@ async function browser(){
   if(!fs.existsSync(EXE) || !fs.existsSync(path.join(ROOT, 'index.html'))){ console.log('  (browser part skipped: no Chromium or index.html)'); return; }
   ok(/viewport-fit=cover/.test(rd('index.html').slice(0, 4000)), 'the built page carries viewport-fit=cover');
   const URL = 'file://' + path.join(ROOT, 'index.html');
-  const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); localStorage.setItem('bramblewood_world_open_v1','1'); sessionStorage.setItem('bramblewood_seen_splash','1');";
+  // 2026-12-31 (VILLAGE2): the menu this test reads is Settings > Main menu > List now; the village has tests/village2-2026-12-31.js
+  const INIT = "localStorage.setItem('bramblewood_main_menu','list'); localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); localStorage.setItem('bramblewood_world_open_v1','1'); sessionStorage.setItem('bramblewood_seen_splash','1');";
   const b = await pw.chromium.launch({executablePath: EXE}), errs = [];
   const open = async (w, h, touch)=>{ const ctx = await b.newContext({viewport: {width: w, height: h}, hasTouch: !!touch, isMobile: !!touch && w < 700}), pg = await ctx.newPage();
     pg.on('pageerror', e=> errs.push(String(e))); await pg.addInitScript(INIT); await pg.goto(URL, {waitUntil: 'domcontentloaded', timeout: 120000}); await pg.waitForTimeout(2200);

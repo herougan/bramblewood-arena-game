@@ -1,6 +1,6 @@
-# Focused decks: Map 18 The Canopy (2026-12-13)
+# Focused decks: Map 18 The Canopy (2026-12-31)
 
-Package TOOLS1 (T3). `node tools/bench/bench.js deck --map my --pool amber-cicada,bolas-spider,camouflage-frog,dhole-matriarch,dhole-runner,fishing-cat,glasswing-butterfly,gloom-gibbon,howler-monkey,ironback-gorilla,jaguar-stalker,kinkajou-lurker,mosquito-cloud,proboscis-monkey,silverback-brawler,velvet-worm --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:cleave,open --level 1 --mode map-true` (tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)), 6736 games in 90 s.
+Package TOOLS1 (T3). `node tools/bench/bench.js deck --map my --pool amber-cicada,bolas-spider,camouflage-frog,dhole-matriarch,dhole-runner,fishing-cat,glasswing-butterfly,gloom-gibbon,howler-monkey,ironback-gorilla,jaguar-stalker,kinkajou-lurker,mosquito-cloud,proboscis-monkey,silverback-brawler,velvet-worm --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:cleave,open --level 1 --mode map-true` (tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)), 6752 games in 96 s.
 
 - The list (16): Cicada, Bolas Spider, Camouflage Frog, Dhole Matriarch, Dhole, Fishing Cat, Glasswing Butterfly, Gloom Gibbon, Howler Monkey, Ironback Gorilla, Jaguar, Kinkajou, Mosquito, Proboscis Monkey, Mountain Gorilla, Velvet Worm.
 - The rule: at most 6 different cards, at most 4 copies (never above a rarity's cap), 20 cards. Level 1.
@@ -9,14 +9,14 @@ Package TOOLS1 (T3). `node tools/bench/bench.js deck --map my --pool amber-cicad
 
 | Deck | Focus | Labels | Win rate (95%) | Avg Lumber | Curve (Lumber: copies) | Cards | Apart from open |
 |---|---|---|---|---|---|---|---|
-| 1 | open | big (12 copies at 1+ Lumber, average 0.6); night x7; evasion x6 | 87% (82%-91%) | 0.6 | 0: 8, 1: 12 | 4x Howler Monkey, 4x Mosquito, 3x Dhole, 3x Glasswing Butterfly, 3x Jaguar, 3x Kinkajou | 0 |
-| 2 | big | big (20 copies at 1+ Lumber, average 1.0); evasion x6; cleave x6 | 72% (67%-78%) | 1 | 1: 20 | 4x Camouflage Frog, 4x Kinkajou, 3x Bolas Spider, 3x Fishing Cat, 3x Glasswing Butterfly, 3x Jaguar | 11 |
-| 3 | family:cleave | big (16 copies at 1+ Lumber, average 1.0); cleave x9; night x8 | 58% (52%-65%) | 1 | 0: 4, 1: 12, 2: 4 | 4x Howler Monkey, 4x Kinkajou, 4x Mountain Gorilla, 3x Bolas Spider, 3x Jaguar, 2x Fishing Cat | 10 |
+| 1 | big | big (12 copies at 1+ Lumber, average 0.6); night x8 | 76% (70%-82%) | 0.6 | 0: 8, 1: 12 | 4x Howler Monkey, 4x Kinkajou, 4x Mosquito, 3x Glasswing Butterfly, 3x Velvet Worm, 2x Camouflage Frog | 10 |
+| 2 | open | big (12 copies at 1+ Lumber, average 0.6) | 66% (60%-72%) | 0.6 | 0: 8, 1: 12 | 4x Bolas Spider, 4x Camouflage Frog, 4x Howler Monkey, 4x Mosquito, 2x Dhole, 2x Gloom Gibbon | 0 |
+| 3 | family:cleave | big (16 copies at 1+ Lumber, average 0.9); cleave x8 | 60% (53%-66%) | 0.9 | 0: 4, 1: 14, 2: 2 | 4x Bolas Spider, 4x Kinkajou, 4x Mosquito, 3x Fishing Cat, 3x Jaguar, 2x Mountain Gorilla | 12 |
 
 ## Per opponent
 
 | Deck | fight:14-A-1 | fight:14-A-2 | fight:14-A-3 | fight:14-A-4 | fight:14-A-5 | ref:starter | ref:road18 | ref:expected |
 |---|---|---|---|---|---|---|---|---|
-| 1 open | 83% | 96% | 96% | 67% | 96% | 79% | 79% | 100% |
-| 2 big | 88% | 96% | 46% | 67% | 100% | 67% | 38% | 79% |
-| 3 family:cleave | 71% | 96% | 58% | 54% | 71% | 38% | 29% | 50% |
+| 1 big | 92% | 75% | 88% | 75% | 58% | 96% | 50% | 75% |
+| 2 open | 96% | 63% | 75% | 42% | 46% | 96% | 42% | 67% |
+| 3 family:cleave | 79% | 54% | 79% | 46% | 58% | 75% | 29% | 58% |

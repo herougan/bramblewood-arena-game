@@ -1078,8 +1078,8 @@ M.BACKS = BACKS;
 M.cardBack = function(el, key){
   if(!el || !BACKS[key]) return el; css('backs', BACKS_CSS); css('foil-base', FOIL_BASE);
   el.className = el.className.replace(/\bfxd-back(-[\w]+)?\b/g, '').trim() + ' fxd-back fxd-back-' + key;
-  const crest = el.querySelector('.po2-back-crest') || el.querySelector('.fxd-crest');
-  if(crest) crest.textContent = BACKS[key].crest; else { const c = document.createElement('span'); c.className = 'fxd-crest'; c.textContent = BACKS[key].crest; el.appendChild(c); }
+  const crest = el.querySelector('.po2-back-crest, .fxd-crest, .dc-crest'); // 2026-12-31 (PACKART1): the Detail card's own crest too (a big acorn stayed under the faction's)
+  if(crest){ crest.classList.add('fxd-crest'); crest.textContent = BACKS[key].crest; } else { const c = document.createElement('span'); c.className = 'fxd-crest'; c.textContent = BACKS[key].crest; el.appendChild(c); }
   return el;
 };
 // ---- future frames by people / theme (lab concepts, 2026-10-15) ----
@@ -1557,10 +1557,10 @@ M.packTear = function(packEl, pack){
   const g = G(); if(!packEl || !g) return Promise.resolve(); const strip = packEl.querySelector('.po2-strip') || packEl; const c = centre(strip), id = String(pack && pack.id || '').replace(/^fp-/, '');
   const look = {bronze:['#e0a05a', '#8a4f1e', '#ffd7a0'], silver:['#ffffff', '#c8d2e0', '#8a96a8'], gold:['#ffe08a', '#ffc83a', '#fff4c2'], mystery:['#b48ce8', '#ff7ad0', '#7ad0ff', '#fff6a0'],
     otter:['#7ac8ff', '#c8ecff', '#3a8ac8'], hummingbird:['#e3197a', '#14c4c4', '#8fd61c', '#ff8a1a'], hive:['#ffd45a', '#e8961a'], deep:['#7ac8ff', '#2a5a7a'], beast:['#8a6a4a', '#c8a070'], road:['#d8b070', '#6a4a2a'], folk:['#e8e0a0', '#8ab05a']}[id] || ['#fff3c0', '#ffd27a', '#ffffff'];
-  if(id === 'gold' || id === 'otter' || id === 'hummingbird'){ packCss(); const ico = id === 'gold' ? '🪙' : id === 'otter' ? '💧' : '🪶'; const es = [];
-    for(let k = 0; k < 9; k++){ const e = layer('fxd-ico'); e.textContent = ico; es.push(e); g.set(e, {x:c.x + rnd(-c.w*.4, c.w*.4), y:c.y}); }
-    g.to(es, {x:()=> '+=' + rnd(-90, 90), y:()=> '-=' + rnd(40, 110), rotation:()=> rnd(-180, 180), duration:.45, ease:'power2.out'});
-    g.to(es, {y:'+=' + 160, opacity:0, duration:.6, delay:.45, ease:'power2.in', onComplete:()=> es.forEach(e=> e.remove())}); }
+  if(id === 'gold' || id === 'otter' || id === 'hummingbird'){ packCss(); const ico = id === 'gold' ? '🪙' : id === 'otter' ? '💧' : '🪶';
+    // 2026-12-31 (PACKART1): each springs out of the gap on its own arc and falls, small and unseen until it leaves (they stood in one row at the tear)
+    for(let k = 0; k < 9; k++){ const e = layer('fxd-ico'), side = (k - 4) / 4, up = rnd(70, 190), t = rnd(.3, .44), at = rnd(0, .12), x = c.x + side*c.w*.3; e.textContent = ico; g.set(e, {x, y:c.y + rnd(0, 14), scale:.2, opacity:0});
+      g.timeline({delay:at, onComplete:()=> e.remove()}).to(e, {opacity:1, scale:rnd(.7, 1.25), duration:.1}, 0).to(e, {x:x + side*rnd(50, 150) + rnd(-26, 26), rotation:rnd(-160, 160), duration:t*2.1, ease:'none'}, 0).to(e, {y:'-=' + up, duration:t, ease:'power2.out'}, 0).to(e, {y:'+=' + (up + 140), opacity:0, duration:t*1.1, ease:'power2.in'}, t); } }
   return burstAt(c.x, c.y, 18, look, {r0:40, r1:130, fall:30, size:id === 'silver' ? 4 : 5, dur:.8});
 };
 // The old opener's shake (pack-legacy-shake): A the old CSS shake, B a building shake with light leaking from the seams.
@@ -1877,21 +1877,20 @@ M.hooks.boardRowsBuilt = function(bf, env){
 };
 // Packs.
 let curPack = null;
+// 2026-10-16 (user: "Card backings -> 4 types…"): a back that already carries its card type's pixel-art backing
+// (.bw-back.bk-*) keeps it; a faction pack's own back only re-dresses its unit cards.
+function dressBacks(els){ const id = String(curPack && curPack.id || '').replace(/^fp-/, ''), key = BACKS[id] ? id : 'acorn';
+  els.forEach(b=>{ if(b.classList.contains('bw-back')){ if(key === 'acorn' || !b.classList.contains('bk-unit')) return; b.classList.remove('bw-back', 'bk-unit'); } M.cardBack(b, key); }); }
 M.hooks.packShown = function(packEl, pack, o, env){
-  curPack = pack || null; if(!packEl || !env.fxAtLeast('low')) return;
-  M.packDress(packEl, pack);
+  curPack = pack || null; // 2026-12-31 (PACKART1): no seal, band or question marks over the painted wrapper (M.packDress stays in the Effects Lab)
+  if(packEl) dressBacks(packEl.querySelectorAll('.po2-rise i')); // the cards in the pack show the back they are dealt with
 };
 M.hooks.packTorn = function(packEl, pack, o, env){ if(packEl && env.fxAtLeast('med')) M.packTear(packEl, pack || curPack); };
 M.hooks.packCardUp = function(card, r, d, env){
   if(!card) return;
   clearReveal();
   const deck = card.parentNode;
-  if(deck && !deck.__fxdBacks){ deck.__fxdBacks = true; const id = String(curPack && curPack.id || '').replace(/^fp-/, ''); const key = BACKS[id] ? id : 'acorn';
-    // 2026-10-16 (user: "Card backings -> 4 types…"): a back that already carries its card type's pixel-art backing
-    // (.bw-back.bk-*) keeps it; a faction pack's own back only re-dresses its unit cards.
-    deck.querySelectorAll('.po2-back').forEach(b=>{
-      if(b.classList.contains('bw-back')){ if(key === 'acorn' || !b.classList.contains('bk-unit')) return; b.classList.remove('bw-back', 'bk-unit'); }
-      M.cardBack(b, key); }); }
+  if(deck && !deck.__fxdBacks){ deck.__fxdBacks = true; dressBacks(deck.querySelectorAll('.po2-back')); }
   const k = rarityKey(d); if(TOP.includes(k) && env.fxAtLeast('med') && !card.__fxdTease) M.packTease(card, k);
 };
 M.hooks.packCardRevealed = function(card, r, d, env){
