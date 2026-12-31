@@ -10116,7 +10116,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(!aiSimEng){ aiSimDefs = Object.assign({}, CARD_DEFS); aiSimR = mulberry32(1); aiSimEng = makeSimEngine(aiSimDefs, ()=> aiSimR(), Object.assign({}, opts, {recordEvents: false, aiAim: true, aiLevel: 2})); }
     Object.assign(aiSimDefs, derivedDefs); aiSimEng.aiSimLoad(st0 || aiSimState()); aiSimR = mulberry32((turnNo * 7919 + aiId * 104729 + 1) >>> 0); AI_SIM.playouts++;
     const P = JSON.parse(js || JSON.stringify(players)), sideOf = id=> id === 1 ? 'A' : 'B', st = {}, foeId = otherId(aiId);
-    try{ if(o && o.uid != null && !aiSimEng.placeCard(P, sideOf, aiId, o.uid, o.sl == null ? 'left' : o.sl, st, null)) return null;
+    try{ if(o && o.uid != null && !(/^leader:/.test(o.uid) ? aiSimEng.summonLeader(P, sideOf, aiId, o.uid.slice(7), o.sl == null ? 'left' : o.sl, st, null) /* LEADER2 */ : aiSimEng.placeCard(P, sideOf, aiId, o.uid, o.sl == null ? 'left' : o.sl, st, null))) return null;
       if(!P[foeId].playedThisTurn && (P[foeId].hand || []).length){ // the enemy moves second: a wall facing the hardest hitter in an open column
         if(!aiSimDefs['ai-sim-wall']) aiSimDefs['ai-sim-wall'] = {id: 'ai-sim-wall', name: 'Wall', attack: 0, health: 30, wait: 0, cost: 0, rarity: 'common', token: true, effects: {}};
         const f = P[foeId], held = new Set([...f.row.left, ...f.row.center, ...f.row.right].filter(x=> x && !x.gap && x.hp > 0).map(x=> x.slot)); let hit = null;
@@ -10391,12 +10391,12 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // (> 0.5), so a card that would barely help, or hurt it, waits in hand for its moment.
     if(fieldCard && (aiSmart() ? aiFieldWorth(players, aiId, fieldCard.defId) > (aiSmartest() ? 0.5 : 0) : rnd() < 0.5)) placeCard(players, sideOf, aiId, fieldCard.uid, 'left', stats, events);
     // FIX6 (2026-11-02, owner 21:37: "Drowned Matriarch ... is never played ... make sure we take leaders into account"): a seat that plays
-    // for a person (pl.leaderPlan: your side on Auto-play, and the reference player in the sims, dealPlayerLeader in arena_app.js) brings its
-    // leader out as soon as it can pay for it and pitches for it when that pitch pays for it (below; CPU-LUMBER1). The CPU's own
-    // leaders are unchanged (LEAD-4: no saving, the 35% roll); `ai.leaderPlan ||` comes first, so the CPU's dice sequence is untouched.
-    if(ai.reserveLeaders && ai.reserveLeaders.length && !ai.playedThisTurn){
+    // for a person (pl.leaderPlan: your side on Auto-play, and the reference player in the sims, dealPlayerLeader in arena_app.js) weighs its
+    // leader with its hand (LEADER2, at `playable` below) and pitches for it when that pitch pays for it (CPU-LUMBER1). The CPU's own
+    // leaders are unchanged (LEAD-4: no saving, the 35% roll).
+    if(!ai.leaderPlan && ai.reserveLeaders && ai.reserveLeaders.length && !ai.playedThisTurn){
       const ready = ai.reserveLeaders.filter(id=> CARD_DEFS[id] && canPlay(ai, id, null));
-      if(ready.length && (ai.leaderPlan || !affordable.length || rules.bossSurge || rnd() < 0.35)){ // a surging boss comes out the moment it can
+      if(ready.length && (!affordable.length || rules.bossSurge || rnd() < 0.35)){ // a surging boss comes out the moment it can
         const id = ready[Math.floor(rnd()*ready.length)];
         if(summonLeader(players, sideOf, aiId, id, rnd() < 0.5 ? 'left' : 'right', stats, events)){ ai.reserveLeaders = ai.reserveLeaders.filter(x=> x!==id); return; }
       }
@@ -10463,11 +10463,6 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(pool.length) aiPitch(players, sideOf, aiId, pitchPick(pool), stats, events);
       }
     }
-    // FIX6 (2026-11-02): the pitch above may have paid for a leaderPlan seat's leader: it comes out now (the turn's play).
-    if(ai.leaderPlan && ai.reserveLeaders && ai.reserveLeaders.length && !ai.playedThisTurn){
-      const id = ai.reserveLeaders.find(x=> CARD_DEFS[x] && canPlay(ai, x, null));
-      if(id && summonLeader(players, sideOf, aiId, id, rnd() < 0.5 ? 'left' : 'right', stats, events)){ ai.reserveLeaders = ai.reserveLeaders.filter(x=> x!==id); return; }
-    }
     // Devilry (2026-10-10): cast a Beware card from exile, or feed a Devourer, before the normal play.
     if(!ai.playedThisTurn){ const ix = ai.exile.findIndex(e=> canCastFromExile(ai, e.defId)); if(ix >= 0 && rnd() < 0.7) castFromExile(players, sideOf, aiId, ix, rnd() < .5 ? 'left' : 'right', stats, events); }
     // ENG20-6 (2026-11-02, owner: "Do AI know how to use 'devour'? They should."): was a 40% coin flip on the first Devourer, eating the
@@ -10481,6 +10476,10 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     }
     // (aiAim, 2026-10-18: a field card is decided above, by aiFieldWorth, so the main play can't spend it anyway.)
     let playable = ai.hand.filter(hc => canPlay(ai, hc.defId, hc.uid) && !(CARD_DEFS[hc.defId] && CARD_DEFS[hc.defId].darkSummon) && !(aiSmart() && CARD_DEFS[hc.defId] && CARD_DEFS[hc.defId].field)); // (the basic CPU may still spend one as its play, as before)
+    // LEADER2 (2026-12-31): a leaderPlan seat's leader is one more option of the turn's play, scored and aimed as a hand card. It used to come out the
+    // moment it was payable, on turn 1 for a free one, over any better card: one play a turn, so the Wandering Traveller cost its deck 7.7 points.
+    if(ai.leaderPlan && !ai.playedThisTurn) playable = playable.concat((ai.reserveLeaders || []).filter(id=> CARD_DEFS[id] && canPlay(ai, id, null)).map(id=> ({uid:'leader:' + id, defId:id, leader:true})));
+    const bringLeader = (id, side)=>{ if(summonLeader(players, sideOf, aiId, id, side, stats, events)) ai.reserveLeaders = ai.reserveLeaders.filter(x=> x !== id); };
     // ENG14 (2026-10-30, X24): the save plan (AI_PLAN_REACH above). The card it saves for: short only of resources, within this turn's
     // pitch (already made above) and the next AI_PLAN_REACH - 1, worth AI_PLAN_VALUE x the best paying card it could play now; not one it
     // already held back for AI_PLAN_TURNS turns. That turn only the free cards stay playable.
@@ -10503,7 +10502,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // EN8 (2026-10-24, P24-7: "From Map 1 on, the CPU must not ignore an incoming lethal attack on its bramble when it can summon a blocker
     // (unless it has something better to do)"): rules.aiGuardLethal (fightRules sets it on Conquest fights from Map 1). Every CPU level.
     if(!ai.playedThisTurn && aiAim && rules && rules.aiGuardLethal){ const g = aiLethalBlock(players, aiId, playable);
-      if(g) placeCard(players, sideOf, aiId, g.hc.uid, g.slot, stats, events); }
+      if(g){ if(g.hc.leader) bringLeader(g.hc.defId, g.slot); else placeCard(players, sideOf, aiId, g.hc.uid, g.slot, stats, events); } }
     if(ai.playedThisTurn) playable = playable.filter(hc=> noPlayDef(CARD_DEFS[hc.defId])); // BLOOM2 (2026-12-12): after the play only Tiny cards (no play needed); SKNEW1: and Gorge
     const hadPlay = playable.length > 0 && (!ai.playedThisTurn || playable.every(hc=> noPlayDef(CARD_DEFS[hc.defId])));
     if(hadPlay){
@@ -10566,11 +10565,11 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       else if(best[1] > -50 && isEvoluteDef(best[0].defId)){ const pick = aiEvoluteBase(ai, best[0].defId); // Package EV (2026-10-21): onto its best legal base
         if(pick) placeCard(players, sideOf, aiId, best[0].uid, Number.isInteger(pick.card.slot) ? pick.card.slot : 'left', stats, events, {onto: pick.card.uid}); }
       else if(best[1] > -50 && eq2AiParasite(players, sideOf, aiId, best[0], stats, events)){ /* EQ2 (2026-10-24): hooked onto an enemy */ }
-      else if(best[1] > -50 && planSlot != null) placeCard(players, sideOf, aiId, best[0].uid, planSlot, stats, events); // AI3: the planner's slot
+      else if(best[1] > -50 && planSlot != null){ if(best[0].leader) bringLeader(best[0].defId, planSlot); else placeCard(players, sideOf, aiId, best[0].uid, planSlot, stats, events); } // AI3: the planner's slot
       else if(best[1] > -50){ let side = rnd() < 0.5 ? 'left' : 'right';
         { const aim = aiChooseSlot(players, aiId, best[0].defId); if(aim != null) side = aim; } // its own slot choice (2026-10-16)
         { const pk = packPlacementFor(ai, best[0].defId); if(pk != null) side = pk; } // Packs try to be adjacent (2026-10-14)
-        placeCard(players, sideOf, aiId, best[0].uid, side, stats, events); }
+        if(best[0].leader) bringLeader(best[0].defId, side); else placeCard(players, sideOf, aiId, best[0].uid, side, stats, events); }
     }
     // Equipment (2026-10-11): with the turn's play still free, strap a carried item onto its strongest unit.
     if(!ai.playedThisTurn){ const eq = ai.hand.find(hc=> CARD_DEFS[hc.defId] && CARD_DEFS[hc.defId].cardType === 'equipment');
