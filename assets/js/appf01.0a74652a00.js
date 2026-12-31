@@ -533,6 +533,13 @@ function testRulesPanelHTML(){ return ensureGroup("admin").then(()=> testRulesPa
 function loadForgeTierEdits(){ try{ return JSON.parse(localStorage.getItem(FORGE_TIER_EDITS_KEY) || '{}') || {}; }catch(e){ return {}; } }
 function saveMyLeader(){ if(deckDraftActive()) return markDeckDirty(); try{ if(myLeaderId) localStorage.setItem('bramblewood_arena_leader', myLeaderId); else localStorage.removeItem('bramblewood_arena_leader'); }catch(e){} if(typeof syncActiveDeckFromGlobals==='function') syncActiveDeckFromGlobals(); }
 function addCastleDuplicate(id, n){ const d = loadJSONKey(CASTLE_DUPS_KEY); d[id] = ((d[id])|0) + (n||1); try{ localStorage.setItem(CASTLE_DUPS_KEY, JSON.stringify(d)); }catch(e){} }
+function ed2Watch(){
+  const head = document.getElementById('deckHeroBanner'), view = document.getElementById('view-deck');
+  ed2Mini();
+  if(ed2IO) ed2IO.disconnect();
+  if(head && window.IntersectionObserver){ ed2IO = new IntersectionObserver(([e])=>{ const s = document.querySelector('#view-deck .de-deck'); if(s) s.classList.toggle('is-stuck', !e.isIntersecting && e.boundingClientRect.top < 0); }); ed2IO.observe(head); }
+  if(view) u3WireChipPeek(view, '#deckSwapBtn, #deckAllBtn, #deckListBtn, #deckDeleteBtn, .ed2-lead, [data-deck-stats]');
+}
 function deckAttachDeviceLeaderOnce(){
   let done = false; try{ done = localStorage.getItem(DECK_LEADER_ATTACH_KEY) === '1'; }catch(e){}
   if(done) return false;

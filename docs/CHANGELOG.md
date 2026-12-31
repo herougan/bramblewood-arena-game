@@ -1,3 +1,8 @@
+## 2027-01-01 Package EDITOR3: the deck editor, second round
+- **Player:** the leader stands once; the small round one comes with the strip when you scroll. The wait curve is taller, with numbers that stay apart and a line for none. On a tablet the header is low and Suggest swap stays beside the count. On a wide screen the curve and elements fill the header's empty half. Hold an icon button to read its name.
+- **Refers to:** (a) Marvel Snap's deck editor · (b) Aesthetic and minimalist design, visibility of system status (Nielsen).
+- **Code:** `ed2Watch` (the header leaving the screen), `#ed2Head`; `u3WireChipPeek` takes a selector.
+
 ## 2027-01-01 Package OPT22: slow buttons show at once that they heard you
 - **Players (touch):** Fight, Edit Deck, Trail, the bottom bar, Main Menu, the Codex's tabs, cards and Reveal stats look pressed right after the tap, then do their work. The work itself takes as long as before.
 - **Measured** (`tools/perf/taps.js`, 4x, medians of 3, busy machine): ledger row C13. Most are still over 200 ms.
