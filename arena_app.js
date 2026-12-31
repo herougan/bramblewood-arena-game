@@ -26253,7 +26253,7 @@ var milestoneCheckTimer = null; // var, not let: saves during start-up run befor
 function soonCheckMilestones(){
   if(typeof window === 'undefined') return;
   clearTimeout(milestoneCheckTimer);
-  milestoneCheckTimer = setTimeout(()=>{ try{ checkXpMilestones(); }catch(e){} try{ dopaAchvCheck(); }catch(e){} /* 2026-12-23 (DOPA1) */ }, 700);
+  milestoneCheckTimer = setTimeout(()=>{ try{ checkXpMilestones(); }catch(e){} whenLate(()=>{ try{ dopaAchvCheck(); }catch(e){} }); /* 2026-12-23 (DOPA1) */ }, 700);
 }
 function checkXpMilestones(){
   const x = loadXp(); const have = new Set(x.milestones);
