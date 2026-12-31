@@ -588,6 +588,8 @@ function ed2Mini(){
   const max = Math.max(1, ...wait), lead = defs[myLeaderId], said = wait.map((n, i)=> (i === 4 ? '4+' : i) + ': ' + n).join(', ');
   box.innerHTML = `${lead ? `<button type="button" class="ed2-lead" aria-label="${escapeAttr(lead.name)}" title="${escapeAttr(lead.name)}">${cardIcoHTML(lead, true)}</button>` : ''}<span class="ed2-curve" role="img" aria-label="⏳ ${said}" title="⏳ ${said}">${wait.map((n, i)=> `<i><b style="height:${Math.round(n / max * 18)}px"></b><small>${i === 4 ? '4+' : i}</small></i>`).join('')}</span>${Object.entries(el).map(([k, n])=> `<span class="ed2-el">${ATK_ELEM_GLYPH[k]}${n}</span>`).join('')}`;
   const b = box.querySelector('.ed2-lead'); if(b) b.onclick = ()=> openLoadoutPicker('leader');
+  const strip = box.closest('.de-deck');
+  if(strip && !strip.dataset.ed2 && window.IntersectionObserver){ strip.dataset.ed2 = '1'; new IntersectionObserver(([e])=> strip.classList.toggle('is-stuck', e.boundingClientRect.top < 0), {threshold: [1]}).observe(strip); }
 }
 function genDeckId(){ return genUUID(); }
 function loadMyDecks(){
