@@ -69,7 +69,7 @@ function makeCtx(opts){
     URL: {createObjectURL: ()=> 'blob:svg-' + (++ctx.__n), revokeObjectURL(){}}, __n: 0,
     localStorage: {getItem: k=> (k in store ? store[k] : null), setItem: (k, v)=>{ store[k] = String(v); }},
     Image: class { set src(v){ this._s = v; setTimeout(()=> opts.sheetLoads && !(opts.fail && v.includes('-atlas-' + opts.fail + '-')) ? this.onload && this.onload() : this.onerror && this.onerror(), 0); } get src(){ return this._s; } decode(){ return Promise.resolve(); } },
-    document: {documentElement: {dataset: {}}, head, body: null, getElementById: id=> els[id] || null, createElement: mk, querySelectorAll: ()=> opts.shown || []},
+    document: {documentElement: {dataset: {}}, head, body: null, getElementById: id=> els[id] || null, createElement: mk, querySelectorAll: q=> (q === 'img.emo' && opts.shown) || []},
     MutationObserver: undefined, NodeFilter: {SHOW_TEXT: 4},
   };
   ctx.window.BW_EMOJI_SETS = undefined;
