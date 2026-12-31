@@ -44,8 +44,9 @@ function fight(m, n) {
   const cutOut = id => !!D[id] && LP.isOutOfPlay(G, D[id]);
   const keep = new Map(); // id -> at least these copies
   firstAll.filter(id => old[id]).forEach(id => keep.set(id, 1));
-  L0.filter(id => old[id]).forEach(id => keep.set(id, 1));
-  if (n.showcase && old[n.showcase]) keep.set(n.showcase, 1);
+  const leadOut = require('../lib/deck_rules.js').leaderRule(G, m.id, n); // 2026-12-31 (BALROAD18): SKLEAD1, a skirmish's named leader need not stay in its deck
+  if (!leadOut) L0.filter(id => old[id]).forEach(id => keep.set(id, 1));
+  if (n.showcase && old[n.showcase] && !(leadOut && L0.includes(n.showcase))) keep.set(n.showcase, 1);
   Object.entries(KEEP_MIN[n.key] || {}).forEach(([id, k]) => keep.set(id, k));
   [...keep.keys()].filter(id => stoneOut(id) || cutOut(id)).forEach(id => keep.delete(id));
   const stoneLeader = !explicit && L0.some(id => stoneOut(id) || cutOut(id)); // a Stone or out-of-play leader leaves: the Auto leader is free
@@ -80,7 +81,7 @@ function fight(m, n) {
     if (L0.length && !explicit && !pin && JSON.stringify(leadOf(d)) !== JSON.stringify(L0)) out.push(`the showcase leader ${L0} would become ${leadOf(d)}`);
     if (!boonOn(d)) out.push('the challenge boon ' + n.rules.boon + ' is off');
     return out; };
-  return { carriedMax: m && m.sub ? CARRIED_SIDE : 1, m, n, map: m.id, mapNo: no, unlock, side: !!m.sub, cutOut, stoneOut, code: n.key, kind, name: n.name, old, S, n0, L0, explicit, stoneLeader, pin, keep, pool, list, own, cap, dMin, dMax, U, k14, problems, legal: d => !problems(d).length, leadOf };
+  return { carriedMax: m && m.sub ? CARRIED_SIDE : 1, m, n, map: m.id, mapNo: no, unlock, side: !!m.sub, cutOut, stoneOut, code: n.key, kind, name: n.name, old, S, n0, L0, leadOut, explicit, stoneLeader, pin, keep, pool, list, own, cap, dMin, dMax, U, k14, problems, legal: d => !problems(d).length, leadOf };
 }
 // the map's usage line: a card in at most half its fights (2 at least); one fight more on a map docs/balance/skir1/slack-2026-11-11.json names
 // (a thin list, or a fight that could not reach its band inside the line: the reason is recorded there)
