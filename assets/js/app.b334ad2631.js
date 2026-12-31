@@ -1160,7 +1160,24 @@ Object.assign(SKILL_ICON, {consecration:'😇', desecration:'👿'});;
 sk1Patch(PASSIVE_DEFS, 'guardian', {desc:()=> TX('ui.e22-guardian')});;
 PASSIVE_DEFS.push({key:'skitter', category:'passive', label:TX('ui.eng23-skitter-name'), kind:'boolean', desc:()=> TX('ui.eng23-skitter'), codexNote:TX('ui.eng23-skitter-codex')});;
 Object.assign(SKILL_ICON, {skitter:'🐾'});;
-ACTION_DEFS.push({key:'layTile', get label(){ return TX('ui.tiles1-act-lay'); }, fields:['tileKind', 'amount', 'who'], whoOptions:['enemy', 'self'], get desc(){ return TX('ui.tiles1-act-lay-desc'); }});;
+ACTION_DEFS.push({key:'layTile', get label(){ return TX('ui.tiles1-act-lay'); }, fields:['tileKind', 'amount', 'tileLife', 'who'], whoOptions:['enemy', 'self'], get desc(){ return TX('ui.tiles1-act-lay-desc'); }});;
+const ZONE_LOOK = {healing:{icon:'⛲', c:'#2f9e62', good:1}, cleansing:{icon:'🛁', c:'#2b9fc4', good:1}, armoured:{icon:'🛖', c:'#8a6a3c', good:1}, sharpening:{icon:'🪒', c:'#c2410c', good:1}, power:{icon:'💡', c:'#caa000', good:1}, mist:{icon:'🌁', c:'#7f93a8', good:1},
+  fragile:{icon:'🫖', c:'#b08968'}, weak:{icon:'🥱', c:'#8d7aa8'}, spikes:{icon:'🧷', c:'#a31621'}, acidSlime:{icon:'🧴', c:'#7a9a01'}, web:{icon:'🕷️', c:'#6b6880'}, powder:{icon:'🧂', c:'#b59b00'}, putrid:{icon:'🪰', c:'#4d7c0f'}, bounty:{icon:'🪧', c:'#a16207'},
+  curse:{icon:'🎃', c:'#6d28d9'}, sun:{icon:'🌤️', c:'#e0a100', good:0}, shade:{icon:'🌒', c:'#37487a', good:0}, puddle:{icon:'☔', c:'#3b82c4', good:0}, teleport:{icon:'🚪', c:'#0f8a8a', good:0}};;
+const ZONE_SK = {zoneHealing:['healing', 'own'], zoneCleansing:['cleansing', 'own'], zoneArmoured:['armoured', 'own'], zoneSharpening:['sharpening', 'own'], zoneFragile:['fragile', 'foe'], zoneWeak:['weak', 'foe'],
+  zoneSpikes:['spikes', 'foe'], zoneSlime:['acidSlime', 'hit'], zoneWeb:['web', 'foe'], zonePowder:['powder', 'foe'], zonePutrid:['putrid', 'death'], zonePoison:['poison', 'foe'], zoneFire:['lava', 'hit'], zoneMud:['mud', 'foe'],
+  zoneSpores:['spores', 'death'], zoneWater:['deepWater', 'foe'], zoneBounty:['bounty', 'foe'], zoneMist:['mist', 'own'], zoneSun:['sun', 'own'], zoneShade:['shade', 'own'], zonePuddle:['puddle', 'own'], zoneTeleport:['teleport', 'own'],
+  zonePower:['power', 'own'], zoneCurse:['curse', 'foe']};;
+const ZONE_TX = k=> k === 'acidSlime' ? 'slime' : k === 'deepWater' ? 'water' : k;;
+const ZONE_NO_N = new Set(['web', 'spores', 'mist', 'sun', 'shade', 'puddle', 'teleport']);;
+const ZONE_LIVES = [3, 'once', 1, 2, 4, 5, 'fight'], zoneN0 = k=> k === 'healing' || k === 'lava' ? 2 : 1;;
+Object.keys(ZONE_SK).forEach(k=>{ const kind = ZONE_SK[k][0];
+  PASSIVE_DEFS.push({key:k, category:'passive', label:TX('ui.zones2-n-' + ZONE_TX(kind)), kind:'selectNumber', numberWhen: ZONE_NO_N.has(kind) ? [] : ZONE_LIVES.map(String), numberTitle:'N', selectOptions:()=> ZONE_LIVES.map(l=> ({value:String(l), label:zoneLifeText(l)})),
+    desc:(v, n, e)=> zoneLine(k, v, e), get:e=> e[k] ? [String(e[k + 'Life'] || 3), numOr(e[k], zoneN0(kind))] : undefined,
+    apply:(e, vals)=>{ const l = String(Array.isArray(vals) ? vals[0] : 3), n = Math.round(Number(Array.isArray(vals) ? vals[1] : vals)) || 0; if(!(n > 0)) return; e[k] = n; if(l !== '3') e[k + 'Life'] = Number(l) || l; }}); });;
+PASSIVE_DEFS.push({key:'defuse', category:'passive', label:TX('ui.zones1-disarm'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.zones2-disarm', {n: numOr(v, 1), s: numOr(v, 1) === 1 ? '' : 's'}), get:e=> e.defuse ? numOr(e.defuse, 1) : undefined});;
+Object.keys(ZONE_SK).forEach(k=>{ const z = ZONE_LOOK[ZONE_SK[k][0]]; SKILL_ICON[k] = z ? z.icon : ({zonePoison:'🛢️', zoneFire:'🪔', zoneMud:'🐖', zoneSpores:'🪷', zoneWater:'🚿'})[k]; });;
+SKILL_ICON.defuse = '✂️';;
 ACTION_DEFS.push({key:'defuse', get label(){ return TX('ui.zones1-disarm'); }, fields:['amount'], get desc(){ return TX('ui.zones1-disarm-desc'); }});;
 ACTION_DEFS.push({key:'grantFastForward', get label(){ return TX('ui.eng23-act-ff'); }, fields:['amount', 'who', 'sub'], subOptions:['adjacent', 'random', 'all'], get desc(){ return TX('ui.eng23-act-ff-desc'); }});;
 sk1Patch(PASSIVE_DEFS, 'pearlBed', {hidden:true, retired:true});;
@@ -1747,6 +1764,7 @@ STATUS_KEYWORDS.push(
   {k:'exhausted', re:/\b(exhaust(?:ed)?)\b/gi, cs:true, name:TX('ui.stn3-exhausted'), c:'#9a3412', text:TX('ui.st3-exhausted')},
   {k:'grounded', re:/\b(grounded)\b/gi, cs:true, name:TX('ui.stn3-grounded'), c:'#475569', text:TX('ui.st3-grounded')},
   {k:'stench', re:/\b(stench)\b/gi, cs:true, name:TX('ui.skn-stench'), c:'#4d7c0f', text:TX('ui.st3-stench')},
+  {k:'curse', re:/\b(curse)\b/gi, cs:true, name:TX('ui.zones2-curse'), c:'#6d28d9', text:TX('ui.zones2-curse-what')},
 );;
 PASSIVE_DEFS.push(
   {key:'weaponMaster', category:'passive', label:TX('ui.skn-weapon-master'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-weapon-master', {n: numOr(v, 1)}), codexNote:TX('ui.sk-weapon-master-codex', {n: 1}), get:e=> e.weaponMaster ? numOr(e.weaponMaster, 1) : undefined},
@@ -3392,7 +3410,7 @@ Object.assign(SKILL_TEXT, {
 });;
 LIVE_STATUS_ROWS.push(['silenced', 'silenced', TX('ui.stn3-silenced'), ()=> TX('ui.st3-silenced'), false], ['stymied', 'stymied', TX('ui.stn3-stymied'), ()=> TX('ui.st3-stymied'), false],
   ['exhaust', 'exhausted', TX('ui.stn3-exhausted'), ()=> TX('ui.st3-exhausted'), true], ['grounded', 'grounded', TX('ui.stn3-grounded'), ()=> TX('ui.st3-grounded'), false],
-  ['stench', 'stench', TX('ui.skn-stench'), ()=> TX('ui.st3-stench'), true]);;
+  ['stench', 'stench', TX('ui.skn-stench'), ()=> TX('ui.st3-stench'), true], ['curse', 'curse', TX('ui.zones2-curse'), n=> TX('ui.zones2-curse-tip', {n}), true]  );;
 ['silenced', 'stymied', 'grounded'].forEach(k=> LIVE_STATUS_ROUNDS.add(k));;
 (function initPopover(){
   const pop = document.getElementById('cardPop');
@@ -7590,11 +7608,20 @@ const EQ_KIND_NAME = {ice:()=> TX('ui.eq-kind-ice'), lava:()=> TX('ui.eq-kind-la
 const EQ_FLOOR_RULE = {ice:f=> TX('ui.eq-floor-ice'), lava:f=> TX('ui.eq-floor-lava', {n:f.n}), poison:f=> TX('ui.eq-floor-poison', {n:f.n}), gas:f=> TX('ui.eq-floor-gas', {n:f.n}), rubble:f=> TX('ui.eq-floor-rubble'),
   trap:f=> TX('ui.eq-floor-trap', {n:f.n}), scorch:f=> TX('ui.eq-floor-scorch', {n:f.n}), deepWater:f=> TX('ui.eq-floor-deep-water', {n:f.n}), mud:f=> TX('ui.eq-floor-mud', {n:f.n}), highGround:f=> TX('ui.eq-floor-high-ground', {n:f.n}),
   spores:f=> TX('ui.eq-floor-spores'), camouflage:f=> TX('ui.eq-floor-camouflage'), stage:f=> TX('ui.eq-floor-stage')};;
-const ZONE_LOOK = {healing:'💚', cleansing:'🧼', armoured:'🛡️', sharpening:'🗡️', fragile:'🪟', weak:'🪶', spikes:'🩸', acidSlime:'🧪', web:'🕸️', powder:'💫', putrid:'🦨', bounty:'🪙', mist:'🌁', sun:'☀️', shade:'🌙', puddle:'💧', teleport:'🌀', power:'⚡', curse:'🔮'};;
-Object.keys(ZONE_LOOK).forEach(k=>{ EQ_FLOOR_ICON[k] = ZONE_LOOK[k]; EQ_KIND_NAME[k] = ()=> TX('ui.zones1-kind-' + (k === 'acidSlime' ? 'slime' : k)); EQ_FLOOR_RULE[k] = f=> EQ_KIND_NAME[k]() + ' ' + f.n; });;
-const EQ_FLOOR_TIP = {};; Object.keys(EQ_FLOOR_RULE).forEach(k=>{ EQ_FLOOR_TIP[k] = f=> EQ_FLOOR_RULE[k](f) + (f.once ? '' : ' · ' + (f.rounds == null ? TX('ui.tiles1-all-fight') : TX('ui.tiles1-left', {r:f.rounds}))); });;
+Object.keys(ZONE_LOOK).forEach(k=>{ EQ_FLOOR_ICON[k] = ZONE_LOOK[k].icon; EQ_KIND_NAME[k] = ()=> TX('ui.zones1-kind-' + ZONE_TX(k)); EQ_FLOOR_RULE[k] = f=> EQ_KIND_NAME[k]() + ': ' + zoneRule(k, f.n); });;
+const EQ_FLOOR_TIP = {};; Object.keys(EQ_FLOOR_RULE).forEach(k=>{ EQ_FLOOR_TIP[k] = f=> EQ_FLOOR_RULE[k](f) + (f.once ? (ZONE_LOOK[k] ? ' · ' + TX('ui.zones2-once') : '') : ' · ' + (f.rounds == null ? TX('ui.tiles1-all-fight') : TX('ui.tiles1-left', {r:f.rounds}))); });;
 const EQ_HZ_TEXT = {ice:h=> TX('ui.eq-hz-ice', {r:h.rounds}), lava:h=> TX('ui.eq-hz-lava', {r:h.rounds, n:h.n}), poison:h=> TX('ui.eq-hz-poison', {r:h.rounds, n:h.n}),
   gas:h=> TX('ui.eq-hz-gas', {r:h.rounds, n:h.n}), rubble:h=> TX('ui.eq-hz-rubble', {r:h.rounds})};;
+let zonePeekEl = null;;
+if(typeof document !== 'undefined') document.addEventListener('click', e=>{ const t = e.target && e.target.closest && e.target.closest('.eq-floor'); if(!t){ zonePeekOff(); return; }
+  if(document.body.classList.contains('bw-holding') || document.body.classList.contains('eq-hz-holding')) return;
+  e.preventDefault(); e.stopImmediatePropagation(); zonePeek(t); }, true);;
+const ZONE_FX = {
+  act: (el, ev)=> floatText(el, `${EQ_FLOOR_ICON[ev.kind]}${ev.heal ? ' +' + ev.heal : ev.curse ? ' ' + ev.total : ''}`, ev.heal || ev.off ? 'heal' : 'debuff'),
+  end: (el, ev)=>{ if(ev.why === 'disarm') floatText(el, SKILL_ICON.defuse, 'buff'); },
+  swap: el=> floatText(el, ZONE_LOOK.teleport.icon, 'buff'),
+  burst: (el, ev)=> dnFloat(el, ev.dmg, {type:'curse', mods:ev.mods})};;
+const ZONE_ST_FIELD = {wet:'water', confused:'confused', webbed:'webbed', stun:'stunned', stench:'stench'};;
 let eqHoldQueued = false;;
 ['dragstart','dragend','drop','click','pointerdown','pointerup','pointercancel','touchend','keyup'].forEach(t=> document.addEventListener(t, eqSyncHolding, true));;
 document.addEventListener('dragover', e=>{ const t = e.target && e.target.closest && e.target.closest('[data-hzcell]'); if(t && document.body.classList.contains('eq-hz-holding')){ e.preventDefault(); e.stopPropagation();
@@ -7620,12 +7647,22 @@ document.addEventListener('click', e=>{ const t = e.target && e.target.closest &
   .board-card .eq-floor-spores{top:6%; height:auto; background:radial-gradient(ellipse at 50% 60%, rgba(200,150,230,.45), rgba(170,120,210,.12) 70%, transparent); align-items:flex-start; padding-top:3px;}
   .eq-floor-camouflage{background:linear-gradient(180deg, rgba(90,160,80,.12), rgba(55,120,50,.65));}
   .eq-floor-stage{background:linear-gradient(180deg, rgba(230,170,80,.12), rgba(170,60,50,.65));}
+  .board-card .eq-floor.zn{background:linear-gradient(180deg, transparent, var(--zn)); border:2px solid transparent;}
+  .board-card .eq-floor.zn-once{border:2px dashed #fff8e6;}
+  .board-card .eq-floor.zn-fight{border:2px solid #ffe9a8;}
+  .board-card .zn-sign{font-style:normal; font-weight:900; font-size:14px; line-height:1; color:#fff; text-shadow:0 0 2px #000, 0 1px 2px #000;}
+  .board-card .zn-ico{font-size:15px; line-height:1; padding:1px 3px; border-radius:6px; background:rgba(20,14,8,.82);} /* the sign reads on any colour */
+  .board-card .eq-floor::after{content:''; position:absolute; inset:-9px;} /* a finger's room */
   .board-card .eq-lone{position:absolute; left:50%; bottom:30%; transform:translateX(-50%); font-size:20px; visibility:visible; z-index:2; filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));}
   .board-card .eq-under{position:absolute; left:50%; bottom:-9px; transform:translateX(-50%); font-size:13px; line-height:16px; padding:0 4px; border-radius:8px; background:rgba(45,32,20,.88); border:1px solid rgba(255,214,140,.6); visibility:visible; z-index:4;}
   .board-card .eq-under.is-equipping{animation:eqEquip 0.9s ease-in-out infinite alternate;}
   @keyframes eqEquip{from{opacity:.45;} to{opacity:1;}}
   @media (prefers-reduced-motion: reduce){ .board-card .eq-under.is-equipping{animation:none;} }
   .board-card[data-uid] > .eq-floor{left:-5px; right:auto; top:auto; bottom:-9px; height:auto; padding:2px 5px; z-index:5; border:1px solid rgba(255,255,255,.35); align-items:center;}
+  .board-card[data-uid] > .eq-floor.zn{background:var(--zn); border-width:2px; bottom:-19px; padding:1px 3px;} /* under the frame: the Attack stays readable */
+  @media (max-width: 560px){ .board-card[data-uid] > .eq-floor.zn{bottom:-16px; gap:1px;} .board-card[data-uid] > .eq-floor.zn .zn-ico{font-size:12px; padding:0 2px;} .board-card[data-uid] > .eq-floor.zn .zn-sign{font-size:12px;} }
+  .board-card[data-uid] > .eq-floor.zn-once{border-color:#fff8e6;} .board-card[data-uid] > .eq-floor.zn-rounds{border-color:rgba(255,255,255,.35);} .board-card[data-uid] > .eq-floor.zn-fight{border-color:#ffe9a8;}
+  .zn-peek{white-space:normal; max-width:min(280px, calc(100vw - 16px)); text-align:center;}
   .board-card.slot-target:has(> .eq-floor, > .eq-lone){opacity:1;}
   body:not(.bw-holding) .board-card.slot-target:has(> .eq-floor, > .eq-lone){border-color:transparent; background:none;}
   body:not(.bw-holding) .board-card.slot-target:has(> .eq-floor, > .eq-lone) .slot-target-plus{opacity:0;}
