@@ -7398,7 +7398,6 @@
  "Shows as ? until Map {n}": "マップ{n}まで「?」表示",
  "Deck: {n} cards": "デッキ：{n}枚",
  "Costs nothing this fight": "この戦闘ではコストなし",
- "Fights cost Energy (1 back every 5 min). The 🚐 is a monthly rewards pass.": "戦うとエナジーを消費（5分ごとに1回復）。🚐は月間パスです。",
  "On Breakthrough": "突破時",
  "On Bramble Struck": "いばら被打撃時",
  "each time its attack or shot hurts the enemy bramble (or, if you pick yours, each time an enemy unit hurts yours)": "その攻撃か射撃が敵のいばらを傷つけるたび（自分側を選ぶと、敵ユニットが自分のいばらを傷つけるたび）",
@@ -7597,5 +7596,15 @@
  "Tap again to unlock": "もう一度タップで解放",
  "Not enough Magic Dust.": "マジックダストが足りません。",
  "The Wandering Traveller wears its chromatic look": "さすらいの旅人がクロマ外見になりました",
- "Free chromatic looks to choose: {n}": "選べる無料クロマ外見：{n}"
+ "Free chromatic looks to choose: {n}": "選べる無料クロマ外見：{n}",
+ "Let's see where this road goes.": "この道の先を見てみよう。",
+ "Pack's full. Boots on. Onward!": "荷物よし、靴よし。進め！",
+ "Sorry! You were in the way.": "失礼！道をふさいでいたので。",
+ "Road's clear again.": "道が開けた。",
+ "Guess the road ends here…": "道はここまでか…",
+ "Someone else… take the map…": "誰か…地図を頼む…",
+ "Old trick from the road.": "旅で覚えた古い手だ。",
+ "Learned that three maps back.": "三つ前の地図で覚えた。",
+ "Got a spare sandwich?": "サンドイッチ余ってない？",
+ "Every path's a good path.": "どの道もいい道さ。"
 }

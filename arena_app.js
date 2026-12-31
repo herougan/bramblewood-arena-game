@@ -9000,7 +9000,7 @@ var FxAutoLower = (function(){
     if(i <= 1){ done = true; stop(); return; }                 // already Low (or None): nothing left to lower
     setFxLevel(FX_ORDER[i - 1]);
     try{ document.querySelectorAll('select[id^="fxSelect"]').forEach(x=>{ x.value = fxLevelSetting(); }); }catch(e){}
-    try{ showToast(TX('toast.effectsLowered')); }catch(e){}
+    try{ if(!(matchState && matchState.mode === 'tutorial')) showToast(TX('toast.effectsLowered')); }catch(e){} // 2026-12-31 (FIRSTHOUR2): in a lesson only the lesson speaks
     try{ if(window.__fxDebug) console.info('FxAutoLower: ' + lv + ' -> ' + FX_ORDER[i - 1] + ', avg ' + avg.toFixed(1) + ' ms'); }catch(e){}
   };
   return {
@@ -15847,24 +15847,39 @@ function refreshAccountUI(){
 }
 // 2026-10-18 (WP4): Home's Profile tile (#homeProfileBtn) is no longer drawn, so refreshAccountUI's branch for it and
 // homeProfileBtnInner() went.
-function showToast(message, kind, held){
-  if(!/error|warn/.test(kind || '') && (held || 0) < 8 && document.querySelector('.coach-tip')){ setTimeout(()=> showToast(message, kind, (held || 0) + 1), 1200); return; } // 2026-12-25 (CRIT2-5): one at a time, a guide tip first
+// 2026-12-31 (package FIRSTHOUR2): one message at a time on every screen size, the next when the first is gone. (Before: four at once on a computer; on a phone a new one threw the old one out unread.)
+// While another waits, the one up stays its reading time and no longer; at most 3 wait (the oldest ordinary one is dropped). An error or a warning goes up at once in an ordinary one's place. An ordinary one
+// waits (30 s at most) while a guide tip, a map's name, a scene or the swap window speaks; one said on the road waits until a fight is over; one with a tab (o.tab: it points at something there) waits for that page.
+const toastQ = [], toastUrgent = k=> /error|warn/.test(k || ''); let toastTimer = 0;
+function toastTurn(){
+  clearTimeout(toastTimer); const host = document.getElementById('toastHost'), t = host && host.firstElementChild;
+  if(!t){ if(!toastQ.length) return; const quiet = document.querySelector('.coach-tip, .sty-stage, #deckSwapOverlay') || mapTitleHold(), scene = document.querySelector('.way-scene'), i = toastQ.findIndex(q=> toastUrgent(q.kind) || !((quiet || scene && !q.scene) && Date.now() - q.at < 30000 || q.road && matchState || q.tab && q.tab !== currentTab));
+    if(i < 0) toastTimer = setTimeout(toastTurn, 700); else toastShow(toastQ.splice(i, 1)[0]); return; } if(t._out) return;
+  const left = t._at + (toastQ.length ? Math.min(4500, 900 + t.textContent.length * 55) : 4500) - Date.now();
+  if(left > 0){ toastTimer = setTimeout(toastTurn, left); return; }
+  t._out = true; t.classList.remove('show'); setTimeout(()=>{ t.remove(); stackSync(); toastTurn(); }, 400);
+}
+function toastCut(t){ if(!t._out && Date.now() - t._at < 1500) toastQ.unshift(t._q); t.remove(); } // not read yet: once more afterwards
+function showToast(message, kind, o){
+  const host = document.getElementById('toastHost'), up = host && host.firstElementChild, q = {message, kind, at: Date.now(), road: !matchState, scene: !!document.querySelector('.way-scene') /* said in a map stop's own scene: about it */, tab: o && o.tab};
+  if(up && !up._out && up._q.message === message){ up._at = Date.now(); toastTurn(); return; } // the same words again: they stay, not twice
+  if(toastQ.some(x=> x.message === message)) return; if(up && toastUrgent(kind) && !toastUrgent(up._q.kind)) toastCut(up);
+  if(toastUrgent(kind)) toastQ.unshift(q); else toastQ.push(q); toastTurn();
+  while(toastQ.length > 3) toastQ.splice(Math.max(0, toastQ.findIndex(x=> !toastUrgent(x.kind))), 1);
+}
+function toastShow(q){
+  const message = q.message, kind = q.kind;
   let host = document.getElementById('toastHost');
   if(!host){ host = document.createElement('div'); host.id = 'toastHost'; host.className = 'toast-host'; document.body.appendChild(host); }
   // 2026-10-07 playtest: over the results screen, toasts sat on top of Next / Play again. They go to the top while it's up.
   host.classList.toggle('at-top', !!document.querySelector('.winloss-overlay'));
   const t = document.createElement('div');
-  t.className = 'toast' + (kind ? ' toast-'+kind : '');
+  t.className = 'toast' + (kind ? ' toast-'+kind : ''); t._q = q; t._at = Date.now(); // _q: the page translator changes the text on screen
   t.setAttribute('role', 'status');
   t.textContent = message;
-  // 2026-11-19 (package CONSOLE1): a burst (many levels at once) stacked 20+ toasts over the whole screen; the newest 4 stay. 2026-12-16 (package UISWEEP4): 1 on a phone (the first visit's three toasts covered the map's lower nodes); the oldest ordinary toast goes first, and an error or warning is never pushed out by an ordinary one
-  const cap = innerWidth <= 560 ? 1 : 4, urgent = el=> /toast-(error|warn)/.test(el.className), isUrgent = kind === 'error' || kind === 'warn';
-  if(!isUrgent && host.children.length >= cap && cap === 1 && urgent(host.firstElementChild)){ setTimeout(()=> showToast(message, kind), 1200); return; } // held until the error / warning has gone
-  while(host.children.length >= cap){ const v = [...host.children].find(c=> !urgent(c)) || host.firstElementChild; v.remove(); }
   host.appendChild(t);
   try{ fxHook('toast', t, message, kind); }catch(e){} // 2026-10-15 batch F: a glint, and the big moments that are still toasts get theirs
-  requestAnimationFrame(()=> t.classList.add('show')); stackSync();
-  setTimeout(()=>{ t.classList.remove('show'); setTimeout(()=>{ t.remove(); stackSync(); }, 400); }, 4500);
+  requestAnimationFrame(()=> t.classList.add('show')); stackSync(); toastTurn();
 }
 let cloudSessionUser = null;
 // 2026-10-31 (package UI12, GG2): one identity job per account at a time (Google's button and onAuthStateChange both reach here); the front
@@ -17046,6 +17061,7 @@ async function maybeRemindSignIn(){
   if(isSignedIn() || !sbClient || !BW.signIn || !(isHostedOnline() || BW.packed)) return;
   if(!tutorialFullyDone()) return; // re-check: the player may have moved on while cloud init finished
   if(typeof matchState!=='undefined' && matchState) return; // never interrupt a live fight
+  if(currentTab !== 'home') return; // 2026-12-31 (FIRSTHOUR2): the player was quicker than the answer and is on the road, where the map's name and its first hint are due
   const overlay = document.getElementById('authGateOverlay');
   if(!overlay || !overlay.hidden) return; // some other sign-in prompt is already up
   signInReminderShownThisLoad = true;
@@ -22175,12 +22191,13 @@ function rel3CloseOnTabChange(){
   try{ if(window.StoryUI && StoryUI.dismiss) StoryUI.dismiss('tab'); }catch(e){}
   storyClearDock();
   document.querySelectorAll('.speech-bubble').forEach(b=> b.remove()); try{ bubbleFollowers.clear(); }catch(e){}
+  document.querySelectorAll('.fxg-title-stage').forEach(e=> e.remove()); mapTitleHoldUntil = 0; mapTitleDue = false; // 2026-12-31 (FIRSTHOUR2): a map's name ribbon flew on over the village's bar
   const sw = document.getElementById('deckSwapOverlay'); if(sw && sw.querySelector('#dsKeep')) sw.remove();
 }
 // 2026-12-18 (STORYSAFE1): the dock's lines leave and a running conversation stops (shared by a tab change and a fight start); the tutorials' own conversations stay
 function storyClearDock(){ if(loadTutorialDone() && loadTutorial2Done()){ dialogueEpoch++; try{ if(dialogueAdvance) dialogueAdvance(false); }catch(e){} const dl = document.querySelector('#dialogueDock .dlg-lines'); if(dl) dl.replaceChildren(); } }
 // 2026-12-18 (STORYSAFE1): a fight starting by any route (every starter calls this before it sets matchState) closes the stage first and the dock's lines too; the stage never sits over a board
-function storyBeforeFight(){ try{ if(window.StoryUI && StoryUI.dismiss) StoryUI.dismiss('fight'); storyClearDock(); }catch(e){} }
+function storyBeforeFight(){ try{ document.querySelectorAll('#toastHost .toast').forEach(t=>{ if(t._q.road && !toastUrgent(t._q.kind)) toastCut(t); }); clearTimeout(toastTimer); toastTimer = setTimeout(toastTurn, 1500); /* 2026-12-31 (FIRSTHOUR2): the road's news lay over the first hand */ if(window.StoryUI && StoryUI.dismiss) StoryUI.dismiss('fight'); storyClearDock(); }catch(e){} }
 let dialogueAdvance = null; // ends the current wait early; resolves true when it was a tap
 function dialogueWait(ms){ return new Promise(res=>{ let t = 0, left = ms; const done = tapped=>{ clearTimeout(t); if(dialogueAdvance === done) dialogueAdvance = null; res(!!tapped); };
   const step = ()=>{ const d = Math.min(250, left); t = setTimeout(()=>{ if(!dlgHeld()) left -= d; if(left > 0) step(); else done(false); }, d); }; step(); dialogueAdvance = done; }); } // 2026-12-25: a hidden line's clock holds
@@ -22199,7 +22216,7 @@ function stackPlace(el, inner){ // moves el only when its own place crosses a co
   if(Math.abs(y - b.top) > 1){ el.style.setProperty('top', (y - off) + 'px', 'important'); el.style.setProperty('bottom', 'auto', 'important'); }
   return true;
 }
-function stackBusy(){ const h = document.getElementById('toastHost'); return !!(h && h.firstElementChild) || !!document.querySelector('.coach-tip') || [...document.querySelectorAll('.modal-overlay:not([hidden]):not(#dialogueEditorOverlay), .way-scene, .pz-screen' /* 2026-12-25 (STORY2 review): a map stop's scene, a puzzle */)].some(o=> o.getClientRects().length); }
+function stackBusy(){ const h = document.getElementById('toastHost'); return !!(h && h.firstElementChild) || !!document.querySelector('.coach-tip, #deckSwapOverlay' /* 2026-12-31 (FIRSTHOUR2): the Marshal spoke behind it, unread */) || [...document.querySelectorAll('.modal-overlay:not([hidden]):not(#dialogueEditorOverlay), .way-scene, .pz-screen' /* 2026-12-25 (STORY2 review): a map stop's scene, a puzzle */)].some(o=> o.getClientRects().length); }
 function stackSync(){ try{
   const $ = id=> document.getElementById(id), dock = $('dialogueDock'), host = $('toastHost'), ban = $('signInBanner'), busy = stackBusy();
   if(host && host.firstElementChild) stackPlace(host); // no free place: a toast or bubble keeps its default spot
@@ -22610,7 +22627,7 @@ function s1lEnderDone(map){ const e = mapEnderNodeOf(map.id); return !!(e && (lo
 // the busy check of pl1XpOnMapSoon's wait, plus a running fight, the stage and any other conversation
 // a window is up only when it is shown: the page keeps #splashScreen, #factionScreen and #tutorialDeckPickerScreen as hidden role=dialog (a [hidden] or display:none one is no window)
 function storyWindowUp(){ try{ return [...document.querySelectorAll('.map-veil, .fxg-title-stage, .winloss-overlay, #deckSwapOverlay, .modal-overlay, .ds2-overlay, #packOpenOverlay, .rr-stage, [role="dialog"]:not(.sty-stage)')].some(e=> !e.hidden && !e.closest('[hidden]') && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden'); }catch(e){ return false; } }
-function s1lBusy(){ try{ return !!(storyWindowUp() || mapTitleHold() || window.__pl2MapReturnBusy || (matchState && !matchState.over) || (window.StoryUI && StoryUI.staging && StoryUI.staging()) || dialoguesPending.size); }catch(e){ return false; } }
+function s1lBusy(){ try{ return !!(storyWindowUp() || document.querySelector('#toastHost .toast') /* 2027-01-01 (FIRSTHOUR2): a scene waits for a message as a message waits for a scene */ || mapTitleHold() || window.__pl2MapReturnBusy || (matchState && !matchState.over) || (window.StoryUI && StoryUI.staging && StoryUI.staging()) || dialoguesPending.size); }catch(e){ return false; } }
 async function s1lWhenFree(map, hold){ for(let i = 0; i < 75; i++){ if(currentTab !== 'play' || playSubTab !== 'conquest' || conquestSelectedMap !== map.id) return false; if(hold && hold()) i--; else if(!s1lBusy()) return true; await sleep(400); } return false; } // hold(): a wait outside the 30 s (STORY2: the map-clear packs)
 async function s1lPlay(map, rows, o){
   if(s1lRun) return; s1lRun = true;
@@ -22626,7 +22643,8 @@ async function s1lPlay(map, rows, o){
 // a map is shown: its unplayed arrival lines (Map 0's wait for the Outskirts reveal, which plays them first), and the far roads' tip once an ender there is beaten
 function storyGuideArrive(map, o){
   try{ if(!map || !loadTutorialDone() || s1lRun) return; const n = map.sub ? null : mapNumberOf(map.id);
-    { const f0 = loadDialogueFlags(); if(f0['tw:pending'] && !f0['seen:training_wheels_off'] && !dialoguesPending.has('training_wheels_off')){ // 2026-12-18 (STORYSAFE1): a refresh mid-beat leaves it unseen: it plays once from the next map visit
+    { const f0 = loadDialogueFlags(); if(f0['tw:pending'] && !f0['seen:training_wheels_off'] && (loadConquestProgress().completed || []).some(x=> x.startsWith('m1:'))) setDialogueFlag('seen:training_wheels_off', true); // 2026-12-31 (FIRSTHOUR2): "training is over" is no news after a fight won
+      else if(f0['tw:pending'] && !f0['seen:training_wheels_off'] && !dialoguesPending.has('training_wheels_off')){ // 2026-12-18 (STORYSAFE1): a refresh mid-beat leaves it unseen: it plays once from the next map visit
         s1lWhenFree(map).then(ok=>{ if(ok) playDialogue('training_wheels_off', {stage:true, once:true}); }); return; } }
     if(n === 0 && !(o && o.now) && !loadDialogueFlags()['seen:outskirts_reveal']) return;
     if(!(o && o.now) && storyTwoArrive(map)) return; // 2026-12-25 (STORY2): a story beat just reached goes first; the map's own lines come with the next visit
@@ -23098,7 +23116,7 @@ function rel2TellMurgle(){
 function rel2FirstMapHint(){
   try{ if(matchState || conquestSelectedMap !== 'm1' || !loadTutorial2Done() || loadDialogueFlags()['rel2_map0_hint']) return;
     if(loadConquestProgress().completed.includes(conquestNodeId('m1', '0-1'))) return;
-    setDialogueFlag('rel2_map0_hint', true); setTimeout(()=> showToast(TX('ui.rel2-map0-hint'), 'ok'), 900);
+    setDialogueFlag('rel2_map0_hint', true); setTimeout(()=> showToast(TX('ui.rel2-map0-hint'), 'ok', {tab: 'play'}), 900);
   }catch(e){}
 }
 function subMapEntrancesHTML(map, progress){
@@ -26360,7 +26378,7 @@ function checkXpMilestones(){
 // (FX.V.rankUp / achvPop / itemGet, docs/design/dopa1-audit-2026-12-23.md), one at a time, never over a chest, the pack opener, a reward reveal, a
 // story or the first-deck window. A fight's rank-up plays over its results once they have shown for a moment; achievements a fight completes stay
 // with its results chip (newAchievementsChipHTML), the ones completed elsewhere pop where you are. Effects None: the old toast.
-const DOPA_BUSY = '.fxv-chest, #packOpenOverlay, .rr-stage, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen, #bwLoader, .name-prompt-overlay'; // shown ones only (dopaFree). 2026-12-23 (DOPA1 review): the boot loader / name prompt count too
+const DOPA_BUSY = '.fxv-chest, #packOpenOverlay, #deckSwapOverlay, .rr-stage, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen, #bwLoader, .name-prompt-overlay'; // shown ones only (dopaFree). 2026-12-23 (DOPA1 review): the boot loader / name prompt count too
 const DOPA_SOFT = '.rr-ico, .qf-ribbon'; // a claim's reward rush and ribbon: the moments wait for them; a claim (DOPA2) does not
 const DOPA_AFTER_LEVEL = '.fxf-lvlh, .pl1-xp-float'; // 2026-12-24 (DOPA2): a level's gifts also wait for its "Level N!" star and the map's XP bar
 const DOPA_AGAIN = new Set(['rank', 'achv', 'level']); // 2026-12-24 (DOPA2): a moment a claim cut short plays again after it (the item moment's list is spent)
@@ -33206,6 +33224,7 @@ function queueMultiDeckSwap(ids, source){
   try{
     ids = (ids || []).filter(Boolean); if(ids.length < 2 || SWAP_SKIP_SOURCES.has(source) || adminModeEnabled) return;
     pendingDeckSwap = (pendingDeckSwap || []).filter(x=> typeof x === 'object' && (x.forced || x.multi) || !ids.includes(typeof x === 'string' ? x : x.id));
+    const had = pendingDeckSwap.find(x=> x.multi); if(had){ had.multi.push(...ids); return; } // 2026-12-31 (FIRSTHOUR2): packs opened in one sitting are one window, not one after another between the player and his next fight
     pendingDeckSwap.push({multi: ids.slice(), id: ids[0], source});
   }catch(e){}
 }
@@ -33368,7 +33387,7 @@ function maybeOfferDeckSwap(){
     return `<div class="ds2-col is-${side}" data-col="${side}"><div class="ds2-col-h">${side === 'out' ? 'Your deck' : 'Not in your deck'}</div>
       <div class="ds2-pick">${many ? `<button type="button" class="ds2-nav" data-nav="${side}" data-dir="-1" aria-label="${side === 'out' ? 'Previous deck card' : 'Previous card'}">‹</button>` : ''}<div class="ds2-${side === 'out' ? 'old' : 'new'}">${cardTileHTML(defs[sel], {inPlay:true})}</div>${many ? `<button type="button" class="ds2-nav" data-nav="${side}" data-dir="1" aria-label="${side === 'out' ? 'Next deck card' : 'Next card'}">›</button>` : ''}</div>
       ${many ? `<div class="ds2-thumbs">${list.map((k, i)=> `<button type="button" class="ds2-thumb ${k === sel ? 'is-on' : ''}" data-pick="${side}" data-id="${escapeAttr(k)}" aria-label="${escapeAttr(defs[k].name)}" aria-pressed="${k === sel}">${cardTileHTML(defs[k], {inPlay:true})}</button>`).join('')}</div>` : ''}</div>`; };
-  const sayHTML = ()=> `<b>${item.teach && inSel === id ? 'New card!' : inSel === id ? TX('ui.rw4-swap-good') : 'Your pick!'}</b> Swap <b>${escapeHtml(defs[outSel].name)}</b> for <b>${escapeHtml(defs[inSel].name)}</b>?${whyFor(defs[inSel], defs[outSel]) ? `<br><span>${escapeHtml(whyFor(defs[inSel], defs[outSel]))}</span>` : ''}`; // 2026-10-23 (package RW4): "Good Choice!" for "Better card!", no stat line
+  const sayHTML = ()=> `<b>${item.teach && inSel === id ? 'New card!' : inSel === id ? TX('ui.rw4-swap-good') : 'Your pick!'}</b> ${escapeHtml(TX('ui.fx4-swap-q', {out: defs[outSel].name, in: defs[inSel].name}))}${whyFor(defs[inSel], defs[outSel]) ? `<br><span>${escapeHtml(whyFor(defs[inSel], defs[outSel]))}</span>` : ''}`; // 2026-10-23 (package RW4): "Good Choice!" for "Better card!", no stat line
   const ov = document.createElement('div'); ov.id = 'deckSwapOverlay'; ov.className = 'ds2-overlay';
   ov.innerHTML = `<div class="ds2" role="dialog" aria-modal="true" aria-label="Swap a card">
     <div class="ds2-stage">${colHTML('out', outList, outSel)}<span class="ds2-arrows" aria-hidden="true">⇄</span>${colHTML('in', inList, inSel)}</div>
@@ -33517,7 +33536,6 @@ function openMapSheet(map, node, body){
 }
 function renderConquestSubTab(body){
   if(body && !body.isConnected) return; // 2026-12-08 (TESTFIX38): AUDIT2's bwGate can run this after the ref-decks file loads, when the view it was given has been replaced (the newer render draws it; this one threw on a null map list)
-  try{ uxgMapHint(); }catch(_){} // 2026-12-08 (UXG)
   // Until Tutorial II is won, the road starts in the Tutorial side map (2026-10-13).
   // 2026-10-22 (package TU, owner 11:58: "After completing T1, it doesn't progress. It's stuck there. (It might be because I reset my
   // account"): Admin Mode used to skip this, and Reset all keeps Admin Mode, so an admin's fresh account won T-0 and was sent to the
@@ -33562,7 +33580,7 @@ function renderConquestSubTab(body){
   // The world is hidden at first (2026-10-12, user: "When you defeat the 2nd map for the first time, you also see the world
   // expand, then you get to see the world map... (otherwise its hidden till then)"): no map list, no world map button.
   const worldOpen = worldRevealed();
-  if(worldOpen && !loadDialogueFlags()['world_revealed_toast'] && !adminModeEnabled){ setDialogueFlag('world_revealed_toast', true); setTimeout(()=>{ try{ showToast(TX('toast.the-world-opens-up-every-map'), 'ok'); /* 2026-10-19 (package U3): phones have the map strip again, along the top (desktop: the list on the left) */ SoundKit.mapOpen(); }catch(e){} }, 600); }
+  if(worldOpen && !loadDialogueFlags()['world_revealed_toast'] && !adminModeEnabled){ setDialogueFlag('world_revealed_toast', true); setTimeout(()=>{ try{ showToast(TX('toast.the-world-opens-up-every-map'), 'ok', {tab: 'play'}); /* 2026-12-31 (FIRSTHOUR2): it points at the map's name, not at the village */ /* 2026-10-19 (package U3): phones have the map strip again, along the top (desktop: the list on the left) */ SoundKit.mapOpen(); }catch(e){} }, 600); }
   document.body.classList.toggle('world-hidden', !worldOpen);
   // 2026-10-17 (user: "Tutorial only: You see the tutorials placed left and right (T1  T2), not anymore"): on the Tutorial map itself
   // T-0 and T-1 show as they always will (their own spots, the trail between them); only the Outskirts keep the opening look.
@@ -37262,7 +37280,7 @@ function openStarterDeckStep(pick, onDone){
   ov.innerHTML = `<div class="modal starter-modal" role="dialog" aria-modal="true" aria-label="Your starter deck">
     <div class="tr-rays" aria-hidden="true"></div>
     <p class="tr-kicker">Tutorial complete</p>
-    <h2>🃏 Your first deck</h2>
+    <h2>🃏 ${_t('Your first deck')}</h2>
     <p class="panel-sub">${escapeHtml(TX('ui.rel3-deck-line', {n: deckTotal(counts)}))}</p>
     <div class="ss-grid">${ids.map((id, i)=> `<div class="ss-card is-dealt${rewards.includes(id) ? ' is-reward' : ''}" style="--i:${i}"><span class="ss-face">${cardTileHTML(defs[id], {inPlay:true})}${counts[id]>1?`<b class="dm-x">×${counts[id]}</b>`:''}</span><span class="ss-name">${escapeHtml(defs[id].name)}</span>${rewards.includes(id) ? '<span class="ss-gift" title="Tutorial reward">🎁</span>' : ''}</div>`).join('')}</div>
     <div class="tr-moment" data-moment="tutorial-xp" aria-live="polite"></div>
@@ -37301,7 +37319,7 @@ function openDeckTopUpStep(ids, onDone){
   ov.innerHTML = `<div class="modal starter-modal" role="dialog" aria-modal="true" aria-label="Cards for your deck">
     <div class="tr-rays" aria-hidden="true"></div>
     <p class="tr-kicker">🎁 Tutorial reward</p>
-    <h2>${ids.length === 1 ? 'One more card!' : ids.length === 2 ? 'Two more cards!' : ids.length + ' more cards!'}</h2>
+    <h2>${ids.length === 1 ? 'One more card!' : ids.length === 2 ? 'Two more cards!' : ids.length + ' ' + _t('more cards!')}</h2>
     <p class="panel-sub">${ids.length === 1 ? 'It joins' : 'They join'} your deck and your collection.</p>
     <div class="ss-grid tr-grid">${ids.map((id, i)=> `<figure class="tr-item" style="--i:${i}" aria-label="${escapeAttr(defs[id].name)}">${tutRewardCardHTML(defs[id], i, 'is-reward')}</figure>` /* 2026-10-24 (package PL1, owner P24-2): no name under the card; the card shows it */).join('')}</div>
     <div class="ss-foot"><div class="ss-deckbox" aria-hidden="true">🌰<small>Deck</small><b class="ss-count">${before}/${Math.max(DECK_SIZE, after)}</b></div>
@@ -40634,7 +40652,7 @@ function showVersusOpener(map, node, myChar, enemyChar){
   const host = document.getElementById('view-play'); if(!host || !node) return;
   host.querySelectorAll('.vs-opener').forEach(e=> e.remove());
   const isBoss = /boss/.test(baseKind(node.kind||'')) || node.kind==='dungeon', isElite = baseKind(node.kind)==='elite';
-  const kindLabel = isBoss ? 'Boss' : isElite ? 'Elite' : 'Skirmish';
+  const kindLabel = _t(isBoss ? 'Boss' : isElite ? 'Elite' : 'Skirmish');
   const deck = myDecks.find(d=> d.id===activeDeckId);
   const tauntLine = rivalTauntFor(map, node);
   const rivalPeople = node.people || peopleOfDeck(node.deck) || 'folk';
@@ -40662,8 +40680,8 @@ function showVersusOpener(map, node, myChar, enemyChar){
       <div class="ui14-vs-kicker">${escapeHtml(TX('ui.ui14-vs-you-kicker'))}</div>
       <div class="vs-portrait ui14-vs-round">${avatarHTML(myAv, 84)}</div>
       <div class="vs-name ui16-name">${ui16NameHTML(myAv, myProfile ? myProfile.name : 'You')}</div>
-      <div class="ui14-vs-map">🏰 ${escapeHtml(myChar && myChar.name || 'Bramble')}${deck ? ' · ' + escapeHtml(deck.name) : ''}</div>
-      ${(()=>{ try{ return `<div class="vs-lvl is-mine" title="Your battle rating"><small>Your BR</small><b>⚔ ${ui23MyBR()}</b></div>`; }catch(e){ return ''; } })()}
+      <div class="ui14-vs-map">🏰 ${escapeHtml(_t(myChar && myChar.name || 'Bramble'))}${deck ? ' · ' + escapeHtml(_t(deck.name)) : ''}</div>
+      ${(()=>{ try{ return `<div class="vs-lvl is-mine" title="Your battle rating"><small>${escapeHtml(TX('ui.deck2-rating'))}</small><b>⚔ ${ui23MyBR()}</b></div>`; }catch(e){ return ''; } })()}
     </div>
     <div class="vs-mid"><span class="vs-mark">VS</span></div>
     <div class="vs-side vs-them ui14-vs-card ui16-vs-them${ui16Stage ? ' has-art' : ''}"${bgStyle}>
@@ -40671,9 +40689,9 @@ function showVersusOpener(map, node, myChar, enemyChar){
       <div class="ui14-vs-kicker vs-kind${isBoss ? ' vis3-kind-boss' : isElite ? ' vis3-kind-elite' : ''}">${map ? escapeHtml(skirmishCode(map.id, node.key)) + ' · ' : ''}${kindLabel}</div>
       ${ui16Stage || `<div class="vs-portrait vs-rival-ico ui14-vs-round" aria-hidden="true">${escapeHtml(node.icon || (enemyChar && enemyChar.icon) || '⚔️')}${isBoss && !/raid|final|world|mega/.test(node.kind || '') ? '<span class="vis3-skull-frame"></span>' : isElite ? '<span class="vis3-elite-frame"></span>' : ''}</div>`}
       <div class="vs-name">${escapeHtml(node.name)}</div>
-      ${(()=>{ try{ const ev = enemyDeckLevel(node), mine = ui23MyBR(); return `<div class="vs-lvl ${deckLevelGapClass(ev, mine)}" title="Enemy battle rating"><small>Their BR</small><b>⚔ ${ev}</b></div>`; }catch(e){ return ''; } })()}
+      ${(()=>{ try{ const ev = enemyDeckLevel(node), mine = ui23MyBR(); return `<div class="vs-lvl ${deckLevelGapClass(ev, mine)}" title="Enemy battle rating"><small>${escapeHtml(TX('ui.deck2-rating'))}</small><b>⚔ ${ev}</b></div>`; }catch(e){ return ''; } })()}
       ${'' /* UI16 (2026-11-02, note 9): no facts line any more (people, castle Health and Armour, leaders, CPU) */}
-      <div class="vs-taunt">“${escapeHtml(tauntLine)}”</div>
+      <div class="vs-taunt">“${escapeHtml(_t(tauntLine))}”</div>
       <i class="ui14-vs-timer" aria-hidden="true"><i style="animation-duration:${hold}ms"></i></i>
     </div>
     ${lair ? flairLairBannerHTML() : ''}<div class="vs-skip">Tap to skip</div>`;
@@ -45557,7 +45575,7 @@ function renderMatchUI(){
           if(first && pick === 'both'){ try{ const bonus = (tutorialCfg && tutorialCfg.bothBonus) || STARTER_CFG_DEFAULT.bothBonus, b = getCardDefs()[bonus];
             if(b){ unlockCardForPlayer(b.id, 'tutorialBonus'); setTimeout(()=> showToast(TX('toast.for-choosing-both-joins-your-collection', {name: b.name}), 'ok'), 2600); }
             setTimeout(()=>{ try{ playDialogue('both_peace'); }catch(e){} }, 4200); }catch(e){} }
-          if(first){ let tw = 0; const twGo = ()=>{ try{ if(++tw < 60 && (storyWindowUp() || mapTitleHold() || window.__pl2MapReturnBusy)) return setTimeout(twGo, 400); playDialogue('training_wheels_off', {stage:true, once:true}); }catch(e){} }; setDialogueFlag('tw:pending', true); setTimeout(twGo, 900); } // 2026-12-17 (STORY1-STAGE): the first meeting after the tutorial's fights, on the stage once the map title, the veil and any window are gone (pl1XpOnMapSoon's busy check)
+          if(first){ let tw = 0; const twGo = ()=>{ try{ if(matchState) return; if(++tw < 60 && (storyWindowUp() || document.querySelector('#toastHost .toast') || mapTitleHold() || window.__pl2MapReturnBusy)) return setTimeout(twGo, 400); playDialogue('training_wheels_off', {stage:true, once:true}); }catch(e){} }; setDialogueFlag('tw:pending', true); setTimeout(twGo, 900); } /* 2026-12-31 (FIRSTHOUR2): a player who taps Fight at once met it in the dock of his first fight, over its results and over the map; the next map visit has it (storyGuideArrive) */ // 2026-12-17 (STORY1-STAGE): the first meeting after the tutorial's fights, on the stage once the map title, the veil and any window are gone (pl1XpOnMapSoon's busy check)
         };
         // 2026-10-16: out of the fight first; the "two more cards" window pops in a moment later.
         // 2026-10-18 (package T, owner: "The bramblewood outskirts map title should wait till the player puts their new cards into the
@@ -53132,8 +53150,7 @@ async function resolveRoundCore(opts){
       // Errands (2026-10-12): sometimes someone on the road asks a favour once the result screen has settled.
       setTimeout(()=>{ try{ maybeOfferErrand(); }catch(e){} }, 2600);
       setTimeout(()=>{ try{ maybeOpenPitching(); }catch(e){} }, 3400); // held Lumber-cost cards arrive once pitching opens (2026-10-12)
-      // 2026-11-07 (package UI25, owner 07:55 #5): all the cards this win added are one message, N = their total (no per-card messages).
-      try{ const nWon = (m.conquestCardsEarned||[]).length + ((m.conquestBaseGrowth && m.conquestBaseGrowth.copies) || []).length; if(nWon > 0) setTimeout(()=>{ try{ showToast(TX('toast.card-added-to-your-collection', {n: nWon, s: nWon===1?'':'s'}), 'ok'); }catch(e){} }, 1200); }catch(e){}
+      // 2026-11-07 (package UI25, owner 07:55 #5): all the cards this win added are one message. 2026-12-31 (FIRSTHOUR2): that message is the results' own "Cards won"; the toast that said it again lay over their title and over the card's reveal
       { const d = diffUnlocks(unlockBefore, snapshotUnlocks(), m); m.unlockedFights = d.fights; m.unlockedActivities = d.acts; m.nextBattle = pickNextBattle(m, d.fights);
         m.openedMap = (d.acts.map(a=> CONQUEST_MAPS.find(x=> x.id === a.mapId)).find(x=> x && !x.sub) || {}).id || null; } // 2026-12-30 (NAVMAP2, A3)
       // Metal (item #6): "defeating the enemy leader" — every Boss/Raid Boss node is a named
@@ -54504,13 +54521,13 @@ const STATUS_TIPS = [
   {id:'st-daunted', test:c=> (c.daunts||[]).length > 0, text:TX('coach.daunted-this-card-has-less-attack')},
   // 2026-11-28 (package ONBOARD3, fix 3): the glossary's own words for the other board statuses (Weakened has no engine key: skipped)
   // 2026-11-29 (package TESTFIX16): name and text from the STATUS_KEYWORDS entry, so no English literal sits in a coach tip
-  {id:'st-wet', test:c=> c.water>0 && c.kind!=='hq', text:statusTipText('💧', 'wet')},
+  {id:'st-wet', test:c=> c.water>0 && c.kind!=='hq', text:()=> statusTipText('💧', 'wet')},
   {id:'st-burning', test:c=> c.burn>0, text:'🔥 '+TX('ui.eng20-burn-tip', {n:1})},
-  {id:'st-shocked', test:c=> c.shocked>0, text:statusTipText('⚡', 'shock')},
-  {id:'st-exposed', test:c=> c.exposed>0, text:statusTipText('👁️', 'exposed')},
-  {id:'st-fragile', test:c=> c.brittle>0, text:statusTipText('🪟', 'brittle')},
+  {id:'st-shocked', test:c=> c.shocked>0, text:()=> statusTipText('⚡', 'shock')},
+  {id:'st-exposed', test:c=> c.exposed>0, text:()=> statusTipText('👁️', 'exposed')},
+  {id:'st-fragile', test:c=> c.brittle>0, text:()=> statusTipText('🪟', 'brittle')},
 ];
-function statusTipText(emo, k){ const s = STATUS_KEYWORDS.find(x=> x.k === k); return emo + ' ' + s.name + ': ' + s.text; }
+function statusTipText(emo, k){ const s = STATUS_KEYWORDS.find(x=> x.k === k); return emo + ' ' + _t(s.name) + ': ' + _t(s.text); } // 2026-12-31 (FIRSTHOUR2): name and sentence are two rows of the language packs; glued together first, only single words were found ("Fliegend: Dodges half von all attacks")
 function passiveTipCandidates(){
   const m = matchState; if(!m) return [];
   const defs = getCardDefs(); const out = [];
@@ -54532,13 +54549,13 @@ function passiveTipCandidates(){
   // "Natural Leader does not need a tutorial. this just might confuse the player").
   // 2026-10-15: a skill still hidden as "?" (SKILL_REVEAL) gets no tip yet; it comes once the skill is revealed. Retired skills none.
   Registry.skills().filter(sd=> sd.key !== 'leader' && !sd.retired && !skillHiddenNow(sd.key)).forEach(sd=>{
-    const desc = (()=>{ const p = PASSIVE_DEFS.find(x=> x.key === sd.key), at = v=>{ try{ return p ? skillText(p, v, {}) : sd.desc(v); }catch(e){ try{ return sd.desc(v); }catch(_){ return ''; } } }; return ui23NoNumbers(at(1), at(2)); })(); // UI23 (#31)
+    const desc = ()=>{ const p = PASSIVE_DEFS.find(x=> x.key === sd.key), at = v=>{ try{ return p ? skillText(p, v, {}) : sd.desc(v); }catch(e){ try{ return sd.desc(v); }catch(_){ return ''; } } }; return ui23NoNumbers(_t(at(1)), _t(at(2))); }; // UI23 (#31); 2026-12-31 (FIRSTHOUR2): in the player's language, and only for the tip that shows (it was made for every skill at every look)
     // 2026-11-16 (package COACH2, owner 23:38): Diurnal / Nocturnal / Crepuscular are taught only while the phase pill shows (a day/night cycle runs); skipped, it stays unseen for a later fight
     const dayNightLesson = /^(diurnal|nocturnal|crepuscular)/.test(sd.key);
-    out.push({id:'skill-'+sd.key, text:`✨ ${sd.label}: ${desc}`, anchor:()=> (dayNightLesson && !phasePillShows(m)) ? null : coachBoardEl(d=> d.effects && sd.get(d.effects)!==undefined)});
+    out.push({id:'skill-'+sd.key, get text(){ return `✨ ${_t(sd.label)}: ${desc()}`; }, anchor:()=> (dayNightLesson && !phasePillShows(m)) ? null : coachBoardEl(d=> d.effects && sd.get(d.effects)!==undefined)});
   });
   // statuses, the first time one shows up on any card
-  STATUS_TIPS.forEach(t=> out.push({id:t.id, text:t.text, anchor:()=>{
+  STATUS_TIPS.forEach(t=> out.push({id:t.id, get text(){ return typeof t.text === 'function' ? t.text() : t.text; }, anchor:()=>{
     for(const p of [1,2]){ const r = m.players[p].row; const c = [...r.left,...r.center,...r.right].find(c=> c.hp>0 && t.test(c)); if(c) return boardCardEl(c.uid); }
     return null; }}));
   return out;
@@ -54734,7 +54751,7 @@ function showCoachTip(tip, anchorEl){
   const b = document.createElement('div');
   b.className = 'coach-tip'+(tip.block?' is-blocking':''); b.setAttribute('role', tip.block ? 'dialog' : 'status');
   const btnLabel = tip.action || tip.fadeMs ? '' : (tip.block || tip.next ? 'Next ▶' : 'Got it'); // 2026-10-24 (package TT): tip.next = a step that leads to another; UI12 (GG1): a timed tip has no button
-  b.innerHTML = `<div class="coach-text">${keywordizeHTML(tip.html && !(GUIDED_STEPS.includes(tip) && tutorialCfg.steps && tutorialCfg.steps[tip.id]) ? tip.html : escapeHtml(GUIDED_STEPS.includes(tip) ? guidedStepText(tip) : tip.text))}</div>${btnLabel?`<button type="button" class="btn small primary coach-ok">${btnLabel}</button>`:''}`;
+  b.innerHTML = `<div class="coach-text">${keywordizeHTML(tip.html && !(window.BramblewoodI18n && BramblewoodI18n.current() !== 'en') /* 2026-12-31 (FIRSTHOUR2): cut by its bold words no pack has it; the plain text says the same */ && !(GUIDED_STEPS.includes(tip) && tutorialCfg.steps && tutorialCfg.steps[tip.id]) ? tip.html : escapeHtml(GUIDED_STEPS.includes(tip) ? guidedStepText(tip) : tip.text))}</div>${btnLabel?`<button type="button" class="btn small primary coach-ok">${btnLabel}</button>`:''}`;
   if(tip.block){
     // see-through shield: blocks clicks/drags on the match, but not on the bubble itself
     // 2026-10-03 (explicit: "for the tutorial's first few tutorial guides - user cannot take any
@@ -56099,7 +56116,7 @@ function diffUnlocks(before, after, m){
   after.av.filter(id=> !before.av.includes(id)).forEach(id=>{
     const [kind, key] = id.split(':');
     if(kind==='char'){ const c = AVATAR_CHARACTERS.find(x=>x.id===key); if(c) acts.push({icon:c.emoji, label:`${c.name} character`, tip:TX('results.a-new-character-you-can-play')}); }
-    else { const t = AVATAR_TITLES.find(x=>x.id===key); if(t) acts.push({icon:'🏷️', label:`“${t.label}” title`, tip:TX('results.a-new-title-to-show-under')}); }
+    else { const t = AVATAR_TITLES.find(x=>x.id===key); if(t) acts.push({icon:'🏷️', label:`“${_t(t.label)}”` /* FIRSTHOUR2: the tag and the tip say it is a title */, tip:TX('results.a-new-title-to-show-under')}); }
   });
   return {fights, acts};
 }
@@ -56122,7 +56139,7 @@ function lossTipHTML(m){
   let tip; const canDeck = eng24DefeatAdviceOk();
   if(!canDeck) tip = TX((m.round||0) <= 6 ? 'results.fh1-early' : enemyLeft < 0.25 ? 'results.fh1-close' : 'results.fh1-far');
   else if(enemyLeft > 0.7) tip = TX('results.your-cards-barely-reached-their-castle');
-  else if((m.round||0) <= 6) tip = TX('results.you-were-overrun-early-cheaper-cards');
+  else if((m.round||0) <= 6) tip = TX('results.fh1-early'); // 2026-12-31 (FIRSTHOUR2): the other one asked for "a Guardian or two", a word nobody had explained, and had no translation
   else if(enemyLeft < 0.25) tip = TX('results.so-close-swap-your-two-or');
   else tip = TX('results.try-building-a-new-deck-around'); // 2026-11-04 (ENG24, FIX8-4, owner 11-04 22:34: "Hide it until Camp is open"): no "build a new deck" advice before the Camp (canDeck)
   return `<div class="loss-tip"><span class="loss-tip-ico" aria-hidden="true">💡</span><div class="loss-tip-body"><div>${tip}</div>${canDeck ? ('<button type="button" class="btn small" id="wlReworkDeckBtn">' + TX('results.rework-my-deck') + '</button>') : ''}</div></div>`;
@@ -56161,7 +56178,7 @@ const DEFEAT_QUOTES = [
 function defeatQuoteHTML(m){
   const i = Math.abs(((currentMatchSeed||0) ^ ((m && m.round)||0) * 2654435761) >>> 0) % DEFEAT_QUOTES.length;
   const [q, who] = DEFEAT_QUOTES[i];
-  return `<figure class="wl-quote"><blockquote>“${escapeHtml(q)}”</blockquote><figcaption>— ${escapeHtml(who)}</figcaption></figure>`;
+  return `<figure class="wl-quote"><blockquote>“${escapeHtml(_t(q))}”</blockquote><figcaption>— ${escapeHtml(who)}</figcaption></figure>`;
 }
 // Rank lessons (2026-10-12, user: "We dont need to tell them what Rank E causes. Just, the first time they get F, E, and A, S, SS,
 // and SSS we provide them a tutorial explanation. If you get S or SS or SSS, you don't have to have explanations for the ranks
@@ -56649,7 +56666,6 @@ document.addEventListener('keydown', e=>{
   const ok = document.querySelector('.coach-tip:not(.is-blocking) .coach-ok'); if(ok && !(window.BWA11y && BWA11y.stack().length)) ok.click();
 });
 function uxgLegendHTML(){ if(uxgSeen('legend', 3)) return ''; uxgBump('legend'); return `<p class="uxg-legend">${escapeHtml(TX('ui.uxg-stats-legend'))}</p>`; }
-function uxgMapHint(){ if(!loadTutorial2Done() || uxgSeen('map')) return; uxgBump('map'); setTimeout(()=> showToast(TX('ui.uxg-map-hint')), 1800); }
 document.addEventListener('click', e=>{ const t = e.target.closest && e.target.closest('.wls-compact > span'); if(t && t.title) showToast(t.title); });
 // 2026-09-26 ("is there any reward animation for finishing a skirmish, do it"): the win/loss
 // modal's own mount already pops in with a spring overshoot (see the hasGsap() block in
@@ -66545,7 +66561,7 @@ function renderHome(){
   if(!vl){ wireHomeMenuFlourish(root);
   wireHomeScene(root);
   try{ mountSceneShader(root.querySelector('.hs-back'), {scale: 0.5, intensity: 0.8}); }catch(e){}
-  startTipTicker(document.getElementById('homeTipTicker')); }
+  if(loadTutorialDone()) startTipTicker(document.getElementById('homeTipTicker')); } // 2026-12-31 (FIRSTHOUR2): "PvP tickets come back one an hour" was the first sentence a new player read
   setTimeout(()=>{ if((loadConquestProgress().completed || []).some(x=> !/^(m1|mtut):/.test(x))) whenLate(()=> pzCall('pzHome')); }, 1500); // 2026-12-25 (package PUZZLE2): a new player fetches nothing
 }
 // Home buttons go where they say (2026-10-15, user: "The home screen's buttons don't get you to where they point anymore. Instead,
@@ -69521,7 +69537,7 @@ function packRevealReady(){
   // never showed; it went straight to the swap window"): root cause, the packs opened the moment the results closed, while the new map's
   // veil and title banner were still due or playing (mapTitleHold), so the opener sat under / behind the banner, and a tap meant for the
   // banner landed on the opener. The order is now banner, then packs, then the swap window (which already waits for both).
-  try{ if(document.querySelector('.map-veil, .pl1-xp-float') || mapTitleHold() || (pl1XpPending && Date.now() - pl1XpPending.at < 15000 && !(typeof matchState !== 'undefined' && matchState))) return false; }catch(e){}
+  try{ if(document.querySelector('.map-veil, .pl1-xp-float') || mapTitleHold() || (pl1XpPending && currentTab === 'play' /* 2026-12-31 (FIRSTHOUR2): it fills on the map; on Home the pack came after 10 silent seconds */ && Date.now() - pl1XpPending.at < 15000 && !(typeof matchState !== 'undefined' && matchState))) return false; }catch(e){}
   return true;
 }
 // 2026-10-17 (user: "If you win a reward, and you press play again instead, you play again. At the end of playing, you open all the
@@ -71274,8 +71290,8 @@ function chromaTap(id, btn){
 // A new Collection level, once, after something the player did: never over a fight, a window or the tutorial (fanfare.md size 2: a tap skips).
 function collCheck(){
   if(typeof bwLateIn === 'function' && !bwLateIn()){ bwWhenLate(()=> setTimeout(collCheck, 900)); return; } // 2027-01-01 (OPT21): counting the collection waits for the late files, it stopped every start for four of them
-  if((matchState && !matchState.over) || document.querySelector('.coll-up,.pass-overlay,.rr-stage,#cardDetailOverlay:not([hidden]),#packOpenOverlay:not([hidden])')) return;
-  try{ if(!localStorage.getItem('bramblewood_arena_tutorial_done')) return; }catch(e){}
+  if((matchState && !matchState.over) || document.querySelector('.coll-up,.pass-overlay,.rr-stage,#cardDetailOverlay:not([hidden]),#packOpenOverlay:not([hidden]),.starter-modal,.coach-tip') || s1lBusy()) return;
+  if(!loadTutorialDone() || !loadTutorial2Done()) return; // 2027-01-01 (FIRSTHOUR2): both lessons, and nothing else speaking: it lay on "Take my deck" after the first one
   const s = collLoad(), c = collectionStats(), lv = collLevel(collScore(c.ids, s)); if(lv <= s.top) return;
   const first = !s.top; s.top = lv; if(!s.on.includes(COLL_GIFT) && c.ids.includes(COLL_GIFT)) s.on.push(COLL_GIFT); collSave(s);
   const picks = collPicks(s, lv), el = document.createElement('button'); el.type = 'button'; el.className = 'coll-up';
@@ -71364,7 +71380,7 @@ function res3GrantLevelReward(k, L, quiet){
 function ui23LevelCardShown(results, L){
   const defs = getCardDefs(), list = results.filter(r=> r && defs[r.id]); if(!list.length) return;
   const wl = document.querySelector('.winloss-overlay');
-  if(!wl){ list.forEach(r=>{ try{ showToast('⭐ ' + TX('ui.ui23-level-card', {n: L, name: defs[r.id].name}), 'ok'); }catch(e){} }); return; }
+  if(!wl){ if(matchState){ setTimeout(()=> ui23LevelCardShown(results, L), 1500); return; } /* 2026-12-31 (FIRSTHOUR2): it lay over the next fight's hand */ list.forEach(r=>{ try{ showToast('⭐ ' + TX('ui.ui23-level-card', {n: L, name: defs[r.id].name}), 'ok'); }catch(e){} }); return; }
   const tiles = list.map(r=> `<div class="rw-card is-unlock unlocked shown ui23-level-card" data-tip="${escapeAttr(TX('ui.ui23-level-card', {n: L, name: defs[r.id].name}))}">${cardTileHTML(defs[r.id], {inPlay:true, size:'full'})}${ui23CardTagsHTML(!!r.seenNew, !!r.isNew, 'rw-new')}</div>`).join('');
   const fan = wl.querySelector('.rw-unlocks .res3-fan');
   if(fan) fan.insertAdjacentHTML('beforeend', tiles);
@@ -74455,7 +74471,7 @@ function showSpeechBubble(el, text, extraClass, opts){
   if(el._bubble && el._bubble.isConnected) el._bubble.remove();
   const b = document.createElement('div'); el._bubble = b;
   b.className = 'speech-bubble' + (extraClass ? ' ' + extraClass : '');
-  b.textContent = text;
+  { const t = _t(text); b.textContent = t; if(t === text) b.translate = false; } // 2026-12-31 (FIRSTHOUR2): a line no pack has stays as it is written: single words of it were swapped ("Rudel 's full. Boots on.")
   // Appended to <body> (not `el`) and positioned with fixed left/top computed from the card's
   // own getBoundingClientRect() — see the CSS comment on .speech-bubble. This is what lets the
   // bubble render above the map/field instead of getting clipped by .board-row's overflow-y.

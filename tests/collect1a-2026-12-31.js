@@ -66,9 +66,9 @@ const SHOTS = process.env.COLL_SHOTS;
       // 5. the level, once
       const up = ()=> pg.evaluate(()=>{ collCheck(); return [...document.querySelectorAll('.coll-up')].map(x=> x.textContent); });
       ok((await up()).length === 0, 'nothing is told during the tutorial');
-      await pg.evaluate(()=>{ localStorage.setItem('bramblewood_arena_tutorial_done', '1'); matchState = {over: false}; });
+      await pg.evaluate(()=>{ localStorage.setItem('bramblewood_arena_tutorial_done', '1'); localStorage.setItem('bramblewood_tutorial2_done_v1', '1'); matchState = {over: false}; });
       ok((await up()).length === 0, 'never over a fight');
-      await pg.evaluate(()=>{ matchState = null; });
+      await pg.evaluate(()=>{ matchState = null; }); await pg.waitForFunction(()=> !s1lBusy(), null, {timeout: 12000}).catch(async()=> console.log('  busy:', await pg.evaluate(()=> JSON.stringify([storyWindowUp(), [...document.querySelectorAll('.toast, .modal-overlay, [role="dialog"]')].filter(e=> e.getClientRects().length).map(e=> (e.id || e.className) + ' ' + e.textContent.slice(0, 50)), mapTitleHold(), dialoguesPending.size])))); // 2027-01-01 (FIRSTHOUR2): told when nothing else speaks
       let m = await up(); ok(m.length === 1 && /Collection level/.test(m[0]), 'then told, one window: ' + m);
       ok((await up()).length === 1, 'not twice'); await shot(pg, 'level-up');
       await pg.evaluate(()=>{ const x = document.querySelector('.coll-up'); if(x) x.click(); }); ok((await up()).length === 0, 'a tap skips it and it stays gone');
@@ -94,7 +94,7 @@ const SHOTS = process.env.COLL_SHOTS;
     // 6. German and Tamil at 360, dark, reduced motion
     for(const lang of ['de', 'ta']){
       const {ctx, pg} = await open({lang, vp: {width: 360, height: 740}, scheme: 'dark', reduce: true}); await give(pg, {n: 14});
-      await pg.evaluate(()=>{ localStorage.setItem('bramblewood_arena_tutorial_done', '1'); collCheck(); }); await pg.waitForTimeout(300);
+      await pg.evaluate(()=>{ localStorage.setItem('bramblewood_arena_tutorial_done', '1'); localStorage.setItem('bramblewood_tutorial2_done_v1', '1'); collCheck(); }); await pg.waitForTimeout(300);
       const t = await pg.evaluate(()=> ({up: (document.querySelector('.coll-up') || {}).textContent || '', w: document.documentElement.scrollWidth, anim: getComputedStyle(document.querySelector('.coll-up') || document.body).animationName}));
       ok(t.up && !/Collection level/.test(t.up) && t.w <= 360 && t.anim === 'none', `${lang}: the level in its own words at 360, still: ` + JSON.stringify(t));
       if(SHOTS) await pg.screenshot({path: path.join(SHOTS, `level-up-${lang}-360-dark.png`)});

@@ -25,7 +25,7 @@ ok(/cnp-rw-card is-mystery[^`]*data-zoom-tip="\$\{escapeAttr\(mysteryTip\)\}"[^`
 // 2026-11-07 (package UI27 #12, owner 08:54: "Don't show notices like that until I see the card!"): the chip is gone; the cards show when claimed
 ok(!/ui\.ui25-achv-cards/.test(app) && /function ui27RevealAchvCards/.test(app), '2 (UI27): no "cards to claim" chip; the claim shows the cards');
 // 5: one message per win and per sitting of packs
-ok(/nWon = \(m\.conquestCardsEarned\|\|\[\]\)\.length \+/.test(app) && /toast\.card-added-to-your-collection', \{n: nWon/.test(app), '5: one message for a win, N = all its cards');
+ok(!/n: nWon/.test(app) && /results\.cards-won/.test(app), '5: one message for a win: the results\' own Cards won'); // 2026-12-31 (FIRSTHOUR2): the toast said it again over their title
 ok(/ui25PackCards \+= opened\.(reduce|concat)\(/ /* PACKHOLD1: the sets after it too */.test(app) && /if\(!opts\.moreAfter\)/.test(app), '5: packs add up and show one message when no set follows');
 // 6: the level badge fills (and respects Effects None)
 ok(/function ui25AnimateBadge/.test(app) && /fxLevel\(\) !== 'none' && !reducedMotion\(\)\) ui25AnimateBadge/.test(app), '6: the XP badge animates unless Effects is None / reduced motion');

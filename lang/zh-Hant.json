@@ -7398,7 +7398,6 @@
  "Shows as ? until Map {n}": "到地圖 {n} 前顯示為 ?",
  "Deck: {n} cards": "牌庫：{n} 張",
  "Costs nothing this fight": "本場戰鬥免費",
- "Fights cost Energy (1 back every 5 min). The 🚐 is a monthly rewards pass.": "戰鬥消耗能量（每 5 分鐘恢復 1）。🚐 是月度通行證。",
  "On Breakthrough": "突破時",
  "On Bramble Struck": "荊棘叢被打擊時",
  "each time its attack or shot hurts the enemy bramble (or, if you pick yours, each time an enemy unit hurts yours)": "每當它的攻擊或射擊傷到敵方荊棘叢（若選擇己方，則每當敵方單位傷到你的荊棘叢）",
@@ -7597,5 +7596,15 @@
  "Tap again to unlock": "再點一次解鎖",
  "Not enough Magic Dust.": "魔法粉塵不足。",
  "The Wandering Traveller wears its chromatic look": "流浪旅人換上了炫彩外觀",
- "Free chromatic looks to choose: {n}": "可自選的免費炫彩外觀：{n}"
+ "Free chromatic looks to choose: {n}": "可自選的免費炫彩外觀：{n}",
+ "Let's see where this road goes.": "看看這條路通向哪裡。",
+ "Pack's full. Boots on. Onward!": "背包滿了，靴子穿好，出發！",
+ "Sorry! You were in the way.": "抱歉！你擋路了。",
+ "Road's clear again.": "路又通了。",
+ "Guess the road ends here…": "看來路到頭了……",
+ "Someone else… take the map…": "誰來……拿著地圖……",
+ "Old trick from the road.": "路上學的老把戲。",
+ "Learned that three maps back.": "三張地圖前學會的。",
+ "Got a spare sandwich?": "有多的三明治嗎？",
+ "Every path's a good path.": "條條路都是好路。"
 }

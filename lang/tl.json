@@ -7397,7 +7397,6 @@
  "Shows as ? until Map {n}": "Lalabas na ? hanggang Mapa {n}",
  "Deck: {n} cards": "Deck: {n} baraha",
  "Costs nothing this fight": "Libre sa labang ito",
- "Fights cost Energy (1 back every 5 min). The 🚐 is a monthly rewards pass.": "Ang mga laban ay may Enerhiya (1 kada 5 min). Ang 🚐 ay buwanang pass.",
  "On Breakthrough": "Sa Paglusot",
  "On Bramble Struck": "Kapag hinampas ang dawag",
  "each time its attack or shot hurts the enemy bramble (or, if you pick yours, each time an enemy unit hurts yours)": "tuwing nasasaktan ng atake o tira nito ang dawag ng kalaban (o, kung ang sa iyo ang pinili, tuwing nasasaktan ito ng yunit ng kalaban)",
@@ -7596,5 +7595,15 @@
  "Tap again to unlock": "I-tap ulit para mabuksan",
  "Not enough Magic Dust.": "Kulang ang Magic Dust.",
  "The Wandering Traveller wears its chromatic look": "Suot na ng Wandering Traveller ang chromatic na anyo",
- "Free chromatic looks to choose: {n}": "Libreng chromatic na anyo na mapipili: {n}"
+ "Free chromatic looks to choose: {n}": "Libreng chromatic na anyo na mapipili: {n}",
+ "Let's see where this road goes.": "Tingnan natin kung saan patungo ang daang ito.",
+ "Pack's full. Boots on. Onward!": "Puno ang bag. Suot ang bota. Sulong!",
+ "Sorry! You were in the way.": "Pasensya na! Nakaharang ka.",
+ "Road's clear again.": "Malinis na ulit ang daan.",
+ "Guess the road ends here…": "Dito na yata nagtatapos ang daan…",
+ "Someone else… take the map…": "Iba na… ang kumuha ng mapa…",
+ "Old trick from the road.": "Lumang diskarte sa daan.",
+ "Learned that three maps back.": "Natutunan ko 'yan tatlong mapa na ang nakaraan.",
+ "Got a spare sandwich?": "May sobra ka bang sandwich?",
+ "Every path's a good path.": "Bawat landas ay mabuti."
 }

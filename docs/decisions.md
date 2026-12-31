@@ -11,6 +11,12 @@ _Generated from `decisions.json` (2026-12-31). The hub has a searchable, filtera
   - c) Decide when we know where players are
 - **Default:** a
 
+**OPT2-3. Leaves won on two devices: let the server count each gain once ("apply it")** · Approve · Supabase · asked 2026-12-31
+- Today a save sends the whole wallet. If you win on your phone and your laptop without either knowing of the other, the server's number stays and what the device out of step won since its last contact is lost (never paid twice). With this, each gain and each price carries its own number and the server adds it once, however often it is sent. Adds one small table and one column; no player's numbers change; today's limits against cheating stay. Tested on a local copy (20 of 20); undo is one file. The game works without it.
+  - a) Apply it
+  - b) Not yet: one device at a time is enough
+- **Default:** a
+
 **MUSTER-2. Three cards that could carry Muster** · Decide · Cards · asked 2026-12-30
 - On no card yet. Tested as they are now, with the line added. Marshal of Rivergate (Unleash, muster a unit with Wait 1 or less: he calls up the light troops): +1 point, ready to use. Lone Grey Wolf (On Kill, muster a Wolf unit: he finds his pack): no change, only 12 Wolf units exist, so it is flavour until there are more. King Maker (Unleash, the enemy musters a unit that costs 2 or more: he lures out a king for King Slayer): -9 points, so he needs a much bigger body.
   - a) All three; King Maker gets more Attack / Health
@@ -125,6 +131,228 @@ _Generated from `decisions.json` (2026-12-31). The hub has a searchable, filtera
 
 ## Decided
 
+**DUNGEONQ1-1. Dungeon search matches strangers** · Decide · UI · asked 2026-12-31 · decided a
+- Friend rooms refuse strangers on the server. The search meets on an open channel instead: name, picture and deck are seen by the partner. No table, no SQL.
+  - a) match anyone signed in
+  - b) friends only
+- **Default:** a) match anyone signed in
+- **Outcome:** Applied.
+
+**DUNGEONQ1-2. Ask about CPU companions after 17 s** · Decide · UI · asked 2026-12-31 · decided a
+- Your "15 to 20 s". Keep looking stops the question and leaves a Start with CPU button.
+  - a) 17 s
+  - b) another wait
+- **Default:** a) 17 s
+- **Outcome:** Applied.
+
+**FIRSTHOUR2-1. One message at a time, on every screen** · Decide · UI · asked 2026-12-31 · decided a
+- Toasts queue: one shows, at most three wait, an error comes at once. They wait for a guide tip, a map's name, a scene, and the road's news waits for the end of a fight. Before: four at once on a computer.
+  - a) as done
+  - b) two at once on a computer
+- **Default:** a) as done
+- **Outcome:** Applied.
+
+**FIRSTHOUR2-2. The results tell you which cards you won, no toast repeats it** · Decide · UI · asked 2026-12-31 · decided a
+- Your 11-07 rule was one message for a win. The results' "Cards won" is now that message; the toast lay over their title. Packs and achievements keep theirs.
+  - a) as done
+  - b) bring the toast back, on the map
+- **Default:** a) as done
+- **Outcome:** Applied.
+
+**FIRSTHOUR2-3. "Training is over" is skipped once a fight is won** · Decide · UI · asked 2026-12-31 · decided a
+- Traveller and Marshal say goodbye on the first visit to the road. A player who taps Fight at once met them inside his first fight, over its results and again after a defeat. Now they speak on the map only, and not after a fight won.
+  - a) as done
+  - b) always play it once on the map, even after wins
+- **Default:** a) as done
+- **Outcome:** Applied.
+
+**FIRSTHOUR2-4. The versus screen says Battle rating instead of BR** · Decide · UI · asked 2026-12-31 · decided a
+- Nobody had explained BR to a new player. The card it stands on says whose it is. Raids keep "Your BR" next to the side's total.
+  - a) as done
+  - b) back to Your BR / Their BR
+- **Default:** a) as done
+- **Outcome:** Applied.
+
+**MATERIA2-1. Five material families, by shape and colour** · Decide · UI · asked 2026-12-31 · decided a
+- Fire (Ember Core, Dragon Scale, Ember), water (River Pearl, Abyssal Ink, Tide), grove (Grove), earth (Iron Shard, Tempering Stone, Stone), arcane (Strange Materia).
+  - a) as done
+  - b) one family per material
+- **Default:** a) as done
+- **Outcome:** Applied.
+
+**MATERIA2-2. A material's picture is its painted art** · Decide · UI · asked 2026-12-31 · decided a
+- The plate crops the card art; crystals keep their symbol. Equipment stays a card: it goes in a deck.
+  - a) as done
+  - b) symbols everywhere
+- **Default:** a) as done
+- **Outcome:** Applied.
+
+**TRANSIT1-1. Five pages open like places; their old long entrances stop playing** · Decide · UI · asked 2026-12-31 · decided a
+- Codex, deck, Shop, Arena and Dungeons are drawn first, then uncovered in under 400 ms. Refers to: (a) Hearthstone, a physical interface · (b) Doherty threshold.
+  - a) as done
+  - b) bring back the old entrances on the first visit
+- **Default:** a) as done
+
+**TRANSIT1-2. An opening plays at most once a minute a page** · Decide · UI · asked 2026-12-31 · decided a
+- Going back and forth stays instant. Refers to: (a) Hearthstone · (b) Disney's timing.
+  - a) as done
+  - b) once a session
+  - c) every time
+- **Default:** a) as done
+
+**VISUI1-1. The Codex gets By map and By pack; All stays the default** · Decide · UI · asked 2026-12-31 · decided a
+- Both are open from the start, unlike the Separated toggle (Map 10): a new player's book then shows what Map 0 still holds. Refers to: (a) Hollow Knight's journal, Hearthstone's collection · (b) Zeigarnik effect, visibility of system status (Nielsen).
+  - a) as done
+  - b) By map as the default
+  - c) only from Map 10
+- **Default:** a) as done
+
+**VISUI1-2. A full map means every card owned, and pays nothing** · Decide · UI · asked 2026-12-31 · decided a
+- The header counts met / owned / all. The seal waits for owned = all, with one soft knock the first time. No reward.
+  - a) as done
+  - b) seal when every card is met
+  - c) add a small reward
+- **Default:** a) as done
+
+**VISUI1-3. Unmet cards show a pocket even while hidden** · Decide · UI · asked 2026-12-31 · decided a
+- Every unseen card is hidden by default. A pocket gives only where to look. Secret cards, Easter eggs and starter cards get none.
+  - a) as done
+  - b) no pockets
+- **Default:** a) as done
+
+**DECKFIT1-1. A deck over a copy limit fits itself** · Decide · Economy · asked 2026-12-31 · decided a
+- BALROAD18 made 19 cards Rare (3 copies at most, Common 5, Uncommon 4). A saved deck with 4 or 5 of one could not start a fight until the player found the card. Now the spare copies come out, his strongest cards for the same or less Lumber go in, and a line names both. The copies stay in his collection.
+  - a) Fit it and say so
+  - b) Only the warning, as before
+- **Default:** a
+
+**VILLAGE2-1. The village replaces the menu for layout A only** · Decide · UI · asked 2026-12-31 · decided a
+- The village has its own bar and signs. Players who picked "Top bar" or "Home tiles" keep that menu; choosing Main Menu > Village in Settings brings the bottom bar with it. Default: the village for everyone past the tutorial.
+  - a) as done
+  - b) the village on all three layouts
+- **Default:** a) as done
+
+**VILLAGE2-2. The bar shows only what is open** · Decide · UI · asked 2026-12-31 · decided a
+- In village mode the bar and the scene hide closed places; one plot, the next, stands staked out with its map. It says "Camp · 0/2 wins" instead of "win 2 fights": it counts as you play.
+  - a) as done
+  - b) closed places dimmed in the bar
+- **Default:** a) as done
+
+**VILLAGE2-3. Codex is called Library here** · Decide · UI · asked 2026-12-31 · decided a
+- The sign and the bar say Library and Market; the pages behind them keep their titles (Codex, Shop) for now. In Tamil both are the same word.
+  - a) as done
+  - b) rename the pages too
+  - c) signs say Codex and Shop
+- **Default:** a) as done
+
+**BALROAD18-1. 19 cards become Rare** · Decide · Balance · asked 2026-12-31 · decided a
+- Maps 21-40 were short of Rare cards since the 12-12 / 13 re-ranking: Map 26 had none, so 45 skirmishes missed your share (a quarter from Map 25). These 19 already play as strong as a Rare (card power 53-100; Rare is 52-75): Gravel Mole, Badger Stonemason, Marmot Stonecutter, Himalayan Jumping Spider, Apollo Butterfly, Golden Eagle, Carrion Crow, Wild Boar, Night Watchman, Tasmanian Devil, Kelpborn Otter, Hooded Pitohui, Slow Loris, Chilli Parrot, Mouse Sapper, Snow Ermine, Mountain Goat Climber, Bar-headed Goose, Mountain Hare. Stats and skills stay; a deck holds 3 of each at most.
+  - a) Raise these 19
+  - b) Only place unlisted Rares
+  - c) Lower the share
+- **Default:** a
+
+**BALROAD18-2. Three deck rules no tool may break** · Decide · Balance · asked 2026-12-31 · decided a
+- The Rare share (5% on Maps 21-24, a quarter on 25-40), a skirmish's named leader not also in its deck as one or two copies (SKLEAD1), and the copy limits. The solver, the trials and the apply step refuse a deck that breaks one (tools/lib/deck_rules.js). 25 skirmishes held one or two copies of their leader; all are fixed. The skir1 test follows SKLEAD1: a leader shown as the fight's card need not be in the deck.
+  - a) Hard rules
+  - b) Only 'no worse than before'
+- **Default:** a
+
+**BALROAD18-3. Three cards back in play, three carried on** · Decide · Balance · asked 2026-12-31 · decided a
+- War Panther and Stoneheart Tortoise join Map 17: its two openers were 18 points too hard with every legal deck, and only slow 2-Lumber bodies ease them (now 90 and 84, targets 90 and 85). Nautiloid, a Rare, joins Map 33. These three were on no list. Dune Packrat (Map 30), Fire Hawk (31) and Horned Lizard (26) are carried from Map 20: those maps' first fights may bring one new skill only. Adder Ambusher and Feral Tuskboar stay rewards of the puzzles that teach their maps.
+  - a) These six
+  - b) Cut the enemy bramble's Health
+- **Default:** a
+
+**BALROAD18-4. Maps 9, 14 and 19 get the deck a player carries in as reference** · Decide · Balance · asked 2026-12-31 · decided a
+- Their own reference decks lost to the carried-in deck by 12, 10 and 10 points, so those maps read harder than they are. Replaced, and 11 decks retuned: Map 9's fights read 13 points easier against it and are harder now. 9-7 went the other way (26%): its deck no longer holds the Vampire Bat, which left Map 9's list but still leads; it reads 60, its target.
+  - a) Replace and retune
+  - b) Keep them
+- **Default:** a
+
+**BALROAD18-5. The Volcano Lair plays at its targets; four field bonuses** · Decide · Balance · asked 2026-12-31 · decided a
+- Its fights held too few Rares and were a stroll: The Lair's third fight was won 100% (target 60) and the Caldera Komodo 77% (target 20). New decks from its own list: 83, 78, 59 and 17%. Four too-easy fights gain or swap a bonus: Fortified on 26-2 and 26-6, Mending Ground on 31-3 and 31-4.
+  - a) To the targets
+  - b) Leave the Lair easy
+- **Default:** a
+
+**BALROAD18-6. Three cards lose the Devil tag** · Decide · Balance · asked 2026-12-31 · decided a
+- Tithe Collector (Map 26), Flagellant Vulture (30) and Chained Binturong (35) carried the Devil tag, but the devils' side begins on Map 66 (your rule of 10-21). None of them makes Darkness, so the tag goes; skills, stats and names stay. The Fruit-bat Familiar keeps its tag: it carries Inherent Darkness on Map 35's row (SKPREM1).
+  - a) Take the tag off these three
+  - b) Move the cards past Map 66
+  - c) Let devils appear earlier
+- **Default:** a
+
+**BALROAD18-7. Maps 53 and 55 pay a card of their own** · Decide · Balance · asked 2026-12-31 · decided a
+- Two maps had no skirmish-only card. The Rafflesia is back in play as 30-5 Glow in the Dark's reward (Map 53), 2/11 instead of 2/6 for that map's budget: 68% card power, Rare 52-75. The Malachite Golem is 20-A-1's (Map 55); it left Pack 7. Four first-clear cards were first met on an earlier map; now new ones: Robin Redbreast (12-3), Trebuchet Crew (65-1), Slow Loris (29-5), Alpha Howler (20-4).
+  - a) As written
+  - b) Free packs there, as before
+- **Default:** a
+
+**BALROAD18-8. Carried cards: one copy each again** · Decide · Road · asked 2026-12-31 · decided a
+- Your rule: a card a map did not bring plays one copy, six in all. 49 fights broke it after the maps moved; 87 fights got new decks from their own lists, measured on two seeds. Six fights show another card, which so counts as the map's own: 68-2 and 69-3 the Skull Vulture, 69-6 the Sabretooth Fossil, 69-7 the Night Watchman, 30-1 the Spectral Tarsier, 30-4 the Night Monkey Lookout. The Stag-Lord's and Dart Frogs' Shields go from 41 and 40 to 24 and 18, twice their rule.
+  - a) New decks and showcases
+  - b) Drop the rule past Map 20
+  - c) Leave them
+- **Default:** a
+
+**BALROAD18-9. PRO, BPRO and weak decks rebuilt** · Decide · Balance · asked 2026-12-31 · decided a
+- All 41 maps with PRO fights: new PRO, BPRO and weak decks from today's lists, by the three tools that own them (the old ones held cards that had left the lists). 4,140 pairings measured for the marks: your reference deck beats a PRO deck 43% of the time, a BPRO 52%, a weak one 93%. Maps 0-4 are built once more on your new lists (FOLD11).
+  - a) Rebuild all
+  - b) Only swap the missing cards
+- **Default:** a
+
+**FOLD11-1. Your own card edits: what lost its place, and where it went** · Decide · Balance · asked 2026-12-31 · decided a
+- Your 14 redesigns and your lists for Maps 0, 1, 2 and 4 are in the game as you set them. Cards you took off moved on: Mole Cricket Megaphone to The Morel Hollow (7-1's reward), Hazel Coppice to Redwood Giants, Collector Urchin to Coral Current (1/10 for that map), Water Vole to Gatorback Swamp. The Millipede is 1-5's reward now. Field Vole left Map 16's list. Windfall Orchard gets the Hawthorn Shieldbug, since the Lucky Hopper no longer guards. Two puzzles give the Fulmar and the Hedge Weasel instead of your Pigeon Peon and Pill Bug.
+  - a) As written
+  - b) Another map for one of the four
+  - c) Leave the four out of play
+- **Default:** a
+
+**PLATFORM1-1. One build for every shop, told where it runs by one value** · Decide · Tech · asked 2026-12-31 · decided a
+- The same built game goes to the web portals, Android, iPhone, Huawei and PC / Mac. A packing tool copies only what ships, checks that no file is missing, stops over a shop's limit, and writes one value into the page. The game reads what is allowed there (sign-in, Google, server, full screen) in one place. A new shop is one row in the tool. Our own site has no value and stays as it is.
+  - a) One build, one value
+  - b) A build of its own for each shop
+- **Default:** a
+
+**PLATFORM1-2. A packed game is never a developer's copy** · Decide · Tech · asked 2026-12-31 · decided a
+- Our admin tools opened for anybody whose page runs on "localhost". The phone apps run there, so every phone player would have had them. Packed games now have no admin tools at all, not even for an admin account, and the admin files are not inside. Editing cards stays on our site.
+  - a) No admin tools in packed games
+  - b) Admin accounts keep them everywhere
+- **Default:** a
+
+**PLATFORM1-3. Poki and CrazyGames: guests only, and packs open without an account** · Decide · Tech · asked 2026-12-31 · decided a
+- Both refuse outside logins, and Poki blocks our server. There the sign-in is hidden, online pages say they are not part of this version, and packs open with what was won there. Otherwise the Shop would be a locked room. Our server never sees those saves, so nobody can carry anything into an account. itch.io keeps e-mail sign-in.
+  - a) Packs open for guests there
+  - b) Hide the Shop there
+- **Default:** a
+
+**PLATFORM1-4. Card pictures travel in packs on web portals** · Decide · Tech · asked 2026-12-31 · decided a
+- itch.io takes 1,000 files, CrazyGames 1,500; we have 1,800. The pictures of the first maps stay single files, the other 800 or so come forty to a pack in the order of the road, fetched when one is near the screen. Not used: pictures from our own site (Poki blocks them).
+  - a) Packs of forty
+  - b) Fetch late pictures from our site
+  - c) Fewer cards on portals
+- **Default:** a
+
+**PLATFORM1-5. Google sign-in only on our own site; e-mail everywhere else** · Decide · Tech · asked 2026-12-31 · decided a
+- Google refuses its sign-in inside an app, Huawei phones have none, and Poki blocks it. Without it Apple asks for no second login either. A player who signed up with Google adds a password on our site first (Profile), and the app says so. Later: Google through the phone's browser.
+  - a) E-mail and guest in every packed game
+  - b) Build the browser round trip now
+- **Default:** a
+
+**PLATFORM1-6. A phone keeps a second copy of the save** · Decide · Tech · asked 2026-12-31 · decided a
+- A phone may empty a web view's storage when space is short, and a guest's save lives nowhere else. It is copied into the app's own preferences at most every 4 seconds and comes back when the storage is empty. A count in both places tells the newer one, so an old copy never wins. Preferences, not a database: a save is 19 KB compressed on Map 56.
+  - a) Capacitor Preferences
+  - b) A file
+  - c) SQLite
+- **Default:** a
+
+**PLATFORM1-7. Portal scripts only on request** · Decide · Tech · asked 2026-12-31 · decided a
+- Poki's and CrazyGames' own scripts are not in the build by default; `--sdk` puts them in for the upload. The start and stop signals sit behind one adapter that does nothing without them. No advertising is built: whether the game shows ads is the owner's choice.
+  - a) Only with --sdk
+  - b) Always in portal builds
+- **Default:** a
+
 **BALROAD17-5. Map 21's reference deck replaced; Maps 9, 14 and 19 keep a stale one** · Decide · Balance · asked 2026-12-31 · decided a
 - Test: the deck a player carries in from the map before must not beat the map's own reference by 5+ points (400 games, fresh seed). Map 9 fails by 12.4, 14 by 10.0, 19 and 21 by 9.7. Map 21 is replaced: its fights then read 19 points easier and were made harder again. Maps 0-20 were tuned on theirs and stay: swapping Map 9's moves five fights out of band that its list cannot fix. So 9-1 and 19-3 read too hard partly because of the deck.
   - a) Replace Map 21's only, report the others
@@ -163,11 +391,41 @@ _Generated from `decisions.json` (2026-12-31). The hub has a searchable, filtera
   - 14 Fighter or wall
 - **Default:** 2
 
+**CARDFACE1-2. Where the Armor shield sits on a small card** · Choose · UI · asked 2026-12-31 · decided A
+- A: between the sword and the heart, raised to their shoulders. It covers no number and keeps Armor beside Health and Attack. Reversible: one style line.
+  - A Between the two shapes
+  - B The other place in the picture
+- **Default:** A
+
 **VILLAGE1-1. The menu bars in the village: cream or wood** · Choose · UI · asked 2026-12-30 · decided b
 - Wood, on this page only: it belongs to the scene, and the gold Fight button stands out by day. The other pages keep cream. Reversible: one class.
   - a) Cream
   - b) Wood
 - **Default:** b
+
+**OPT2-1. One answer at the start: withdrawn, no database change needed** · Approve · Supabase · asked 2026-12-30 · decided a
+- The proposed database function start_up_v1 is withdrawn. The server can already join its tables in one request: the "I am here" write answers with your profile, wallet, cards, decks, friends and invites. With the map save beside it, a signed-in start sends 3 requests instead of 19, and the save is in step after about one trip instead of six. Checked on this machine against the same server program the live project runs, and in the browser against a stand-in. Nothing to apply.
+  - a) Withdrawn
+  - b) Bring the function back
+- **Default:** a
+
+**OPT2-4. What the server keeps of a ranked, Arena or raid fight** · Decide · Tech · asked 2026-12-31 · decided a
+- The cards you played, not the fight's whole log (25 KB a fight on average). The log's only reader is the line "times played, win rate" on a card's page, and it needs just that; the Match log on your profile comes from your save and does not change. A later "watch your old fights on any device" would need the logs again.
+  - a) The cards you played
+  - b) The whole log again
+- **Default:** a
+
+**OPT2-5. "There when it fell": 16 minutes instead of 10** · Decide · Economy · asked 2026-12-31 · decided a
+- When the hardest raid falls, everybody online at that moment gets a small reward. The game has looked every 15 minutes since 11-18, but only a fall of the last 10 minutes counted, so about a third of the players online missed it. Now 16 minutes count. The amount and once per life of the raid stay.
+  - a) 16 minutes
+  - b) 10 minutes again
+- **Default:** a
+
+**OPT2-2. What the game asks the server only when it is needed** · Decide · Tech · asked 2026-12-30 · decided a
+- The raid list and strangers' decks load when their page opens. The live line opens once you have a friend or open Friends; a first friend request then shows within 5 minutes instead of at once. "Last seen" is sent every 4 minutes instead of 2. Players see a live card edit within 15 minutes (5 before), or at the next start. Your other admin devices see a card edit when you come back to the tab or within 2 minutes (30 seconds before); the device you edit on shows it at once.
+  - a) Ask only when needed
+  - b) Keep asking at every start
+- **Default:** a
 
 **SKILLS2-1. 31 triggers become 21; "your turn" is gone** · Decide · Skills · asked 2026-12-30 · decided a
 - On Attack was already On Strike. On Hit is On Strike now, which can aim at the unit it hit; On Round Start is Every Turn (the same moment); On Kill (Creature) is On Kill. Seven no card uses leave the editor: On Exile, On Ally / Enemy Ready, On Enemy / Column Spawn, On Ally Nursed, On Enter Slot. Every Turn picks every turn, every 2 or every 3. Old cards still play. Your Ant Hill: every 2 turns, always from its first Ready turn (one seat used to wait a turn), so a little stronger.
@@ -12485,6 +12743,27 @@ _Generated from `decisions.json` (2026-12-31). The hub has a searchable, filtera
   - b) Giant Otter to faction rewards
 - **Default:** a) as done
 - **Outcome:** Applied (canonical/pack-plan.json).
+
+**PACKART1-1. Painted wrappers replace the card faces on packs** · Decide · Packs · asked 2026-12-31 · decided a
+- Each pack shows its own painting instead of a random card of its pool (10-12: "different face cards per booster"). A pack is now the same object on the shelf, in a reward and in the opener. The wax seal, band and circling question marks are gone: they covered the painting. A pack made in the Admin editor wears plain paper with its icon.
+  - a) as done
+  - b) card faces back on Mystery Boosters only
+- **Default:** a) as done
+- **Outcome:** Applied (boosterHTML, openPackAnimation).
+
+**PACKART1-2. The back of a pack shows its chances** · Decide · Packs · asked 2026-12-31 · decided a
+- The Shop showed how many cards and foils, never the rarities. Tap the small pack on the counter: the pack comes up large and its back lists the chance per card of each rarity, from the numbers the roll uses (tested against 4,000 packs each). Rarities the player has not met are one ??? line. App stores ask for such odds before a purchase.
+  - a) as done
+  - b) rarities without numbers
+- **Default:** a) as done
+- **Outcome:** Applied (openPackView, packOddsRows).
+
+**PACKART1-3. The light in the tear tells the truth** · Decide · Packs · asked 2026-12-31 · decided a
+- The halo round a sealed pack may still lie by a step or two (10-08). Once the strip starts to tear, the light inside has the colour of the best card in the pack. So the guess comes first, the answer at the tear.
+  - a) as done
+  - b) the tear uses the halo's colour too
+- **Default:** a) as done
+- **Outcome:** Applied (--best).
 
 ## Stated rules · 2026-10-21
 

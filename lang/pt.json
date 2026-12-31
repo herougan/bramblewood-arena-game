@@ -7398,7 +7398,6 @@
  "Shows as ? until Map {n}": "Aparece como ? até o mapa {n}",
  "Deck: {n} cards": "Baralho: {n} cartas",
  "Costs nothing this fight": "Não custa nada nesta luta",
- "Fights cost Energy (1 back every 5 min). The 🚐 is a monthly rewards pass.": "Lutas custam Energia (1 a cada 5 min). A 🚐 é um passe mensal.",
  "On Breakthrough": "Ao romper",
  "On Bramble Struck": "Ao ser golpeado o silvado",
  "each time its attack or shot hurts the enemy bramble (or, if you pick yours, each time an enemy unit hurts yours)": "cada vez que o seu ataque ou tiro fere o silvado inimigo (ou, se escolheres o teu, cada vez que uma unidade inimiga o fere)",
@@ -7597,5 +7596,15 @@
  "Tap again to unlock": "Toque de novo para desbloquear",
  "Not enough Magic Dust.": "Pó mágico insuficiente.",
  "The Wandering Traveller wears its chromatic look": "O Viajante Errante veste o visual cromático",
- "Free chromatic looks to choose: {n}": "Visuais cromáticos grátis para escolher: {n}"
+ "Free chromatic looks to choose: {n}": "Visuais cromáticos grátis para escolher: {n}",
+ "Let's see where this road goes.": "Vamos ver aonde vai esta estrada.",
+ "Pack's full. Boots on. Onward!": "Mochila cheia. Botas calçadas. Em frente!",
+ "Sorry! You were in the way.": "Desculpa! Estavas no caminho.",
+ "Road's clear again.": "Caminho livre outra vez.",
+ "Guess the road ends here…": "Parece que a estrada acaba aqui…",
+ "Someone else… take the map…": "Que outro… fique com o mapa…",
+ "Old trick from the road.": "Um velho truque de estrada.",
+ "Learned that three maps back.": "Aprendi isso há três mapas.",
+ "Got a spare sandwich?": "Tens uma sandes a mais?",
+ "Every path's a good path.": "Todo o caminho é bom."
 }

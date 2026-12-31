@@ -7399,7 +7399,6 @@
  "Shows as ? until Map {n}": "지도 {n} 전까지 ?로 표시",
  "Deck: {n} cards": "덱: {n}장",
  "Costs nothing this fight": "이번 전투에서는 비용 없음",
- "Fights cost Energy (1 back every 5 min). The 🚐 is a monthly rewards pass.": "전투는 에너지를 소모해요(5분마다 1 회복). 🚐은 월간 패스예요.",
  "On Breakthrough": "돌파 시",
  "On Bramble Struck": "덤불 피격 시",
  "each time its attack or shot hurts the enemy bramble (or, if you pick yours, each time an enemy unit hurts yours)": "그 공격이나 사격이 적의 덤불에 피해를 줄 때마다 (내 것을 고르면 적 유닛이 내 덤불에 피해를 줄 때마다)",
@@ -7598,5 +7597,15 @@
  "Tap again to unlock": "한 번 더 눌러 해제",
  "Not enough Magic Dust.": "마법 가루가 부족합니다.",
  "The Wandering Traveller wears its chromatic look": "떠돌이 여행자가 크로마 외형을 입었어요",
- "Free chromatic looks to choose: {n}": "고를 수 있는 무료 크로마 외형: {n}"
+ "Free chromatic looks to choose: {n}": "고를 수 있는 무료 크로마 외형: {n}",
+ "Let's see where this road goes.": "이 길이 어디로 가는지 보자.",
+ "Pack's full. Boots on. Onward!": "배낭 꽉, 신발 끈 꽉. 출발!",
+ "Sorry! You were in the way.": "미안! 길을 막고 있었어.",
+ "Road's clear again.": "길이 다시 뚫렸다.",
+ "Guess the road ends here…": "길은 여기까지인가 봐…",
+ "Someone else… take the map…": "누가… 지도를 가져가…",
+ "Old trick from the road.": "길에서 배운 오래된 수법이지.",
+ "Learned that three maps back.": "지도 세 장 전에 배웠지.",
+ "Got a spare sandwich?": "샌드위치 남는 거 있어?",
+ "Every path's a good path.": "모든 길은 좋은 길이야."
 }

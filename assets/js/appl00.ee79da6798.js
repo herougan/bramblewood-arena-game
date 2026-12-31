@@ -1723,7 +1723,6 @@ async function resolveRoundCore(opts){
       try{ const bx = baseCardBossGrowth((findConquestNode(m.conquestNode.mapId, m.conquestNode.nodeId)||{}).node || m.conquestNode, isFirstClear); if(bx) m.conquestBaseGrowth = bx; }catch(e){}
       setTimeout(()=>{ try{ maybeOfferErrand(); }catch(e){} }, 2600);
       setTimeout(()=>{ try{ maybeOpenPitching(); }catch(e){} }, 3400);
-      try{ const nWon = (m.conquestCardsEarned||[]).length + ((m.conquestBaseGrowth && m.conquestBaseGrowth.copies) || []).length; if(nWon > 0) setTimeout(()=>{ try{ showToast(TX('toast.card-added-to-your-collection', {n: nWon, s: nWon===1?'':'s'}), 'ok'); }catch(e){} }, 1200); }catch(e){}
       { const d = diffUnlocks(unlockBefore, snapshotUnlocks(), m); m.unlockedFights = d.fights; m.unlockedActivities = d.acts; m.nextBattle = pickNextBattle(m, d.fights);
         m.openedMap = (d.acts.map(a=> CONQUEST_MAPS.find(x=> x.id === a.mapId)).find(x=> x && !x.sub) || {}).id || null; }
       if(['boss','raidboss','finalboss'].includes(baseKind(m.conquestNode.kind))){
@@ -2289,7 +2288,7 @@ function lossTipHTML(m){
   let tip; const canDeck = eng24DefeatAdviceOk();
   if(!canDeck) tip = TX((m.round||0) <= 6 ? 'results.fh1-early' : enemyLeft < 0.25 ? 'results.fh1-close' : 'results.fh1-far');
   else if(enemyLeft > 0.7) tip = TX('results.your-cards-barely-reached-their-castle');
-  else if((m.round||0) <= 6) tip = TX('results.you-were-overrun-early-cheaper-cards');
+  else if((m.round||0) <= 6) tip = TX('results.fh1-early');
   else if(enemyLeft < 0.25) tip = TX('results.so-close-swap-your-two-or');
   else tip = TX('results.try-building-a-new-deck-around');
   return `<div class="loss-tip"><span class="loss-tip-ico" aria-hidden="true">💡</span><div class="loss-tip-body"><div>${tip}</div>${canDeck ? ('<button type="button" class="btn small" id="wlReworkDeckBtn">' + TX('results.rework-my-deck') + '</button>') : ''}</div></div>`;
@@ -5426,7 +5425,7 @@ function showSpeechBubble(el, text, extraClass, opts){
   if(el._bubble && el._bubble.isConnected) el._bubble.remove();
   const b = document.createElement('div'); el._bubble = b;
   b.className = 'speech-bubble' + (extraClass ? ' ' + extraClass : '');
-  b.textContent = text;
+  { const t = _t(text); b.textContent = t; if(t === text) b.translate = false; }
   document.body.appendChild(b);
   const bubbleRect = {width: b.offsetWidth, height: b.offsetHeight};
   const uid = el.getAttribute && el.getAttribute('data-uid'), lkey = el.getAttribute && el.getAttribute('data-lkey');

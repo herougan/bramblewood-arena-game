@@ -230,7 +230,7 @@ const LEVEL_STAT_STEPS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];;
 const FORGE_MEAN_GAIN = [[0, 1], [0.025, 2], [0.026, 3], [0.184, 4], [0.184, 5], [0.192, 6], [0.391, 7], [0.392, 8], [0.402, 9], [0.607, 10], [0.71, 11]];;
 const LEGACY_LEVEL_GAIN = [[0, 1], [0.10, 3], [0.20, 6], [0.30, 9], [0.35, 10], [0.45, 11]];;
 const REF_PREPARED_SIGHT = {max: 2, cards: ['star-nosed-mole', 'cave-olm']};;
-const DOPA_BUSY = '.fxv-chest, #packOpenOverlay, .rr-stage, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen, #bwLoader, .name-prompt-overlay';;
+const DOPA_BUSY = '.fxv-chest, #packOpenOverlay, #deckSwapOverlay, .rr-stage, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen, #bwLoader, .name-prompt-overlay';;
 const DOPA_SOFT = '.rr-ico, .qf-ribbon';;
 const DOPA_AFTER_LEVEL = '.fxf-lvlh, .pl1-xp-float';;
 const MEDAL_ICONS = ['🥉','🥈','🥇','💠'];;
@@ -509,6 +509,25 @@ const FIELD_PIP = Object.fromEntries(['funkySpores', 'icefall'  , 'stalactites',
 const TIDE_FLOOD_LIFT = 12;;
 const ENEMY_BEHAVIOUR_MODES = new Set(['ai','gauntlet','conquest','dungeon','pvp','async']);;
 const LOOP_UNITS = ['frog-imp','fly-imp'];;
+const STATUS_TIPS = [
+  {id:'st-poison', test:c=> c.poison>0, text:TX('coach.poisoned-this-card-takes-damage-equal')},
+  {id:'st-bleed', test:c=> c.bleed>0, text:TX('coach.bleeding-this-card-takes-damage-every')},
+  {id:'st-frozen', test:c=> c.frozen>0, text:TX('coach.frozen-this-card-can-t-act')},
+  {id:'st-asleep', test:c=> c.asleep>0, text:TX('coach.asleep-can-t-act-until-it')},
+  {id:'st-paralyzed', test:c=> c.paralyzed>0, text:TX('coach.paralyzed-each-round-there-s-a')},
+  {id:'st-stunned', test:c=> c.stunned, text:TX('coach.stunned-skips-its-attack-this-round')},
+  {id:'st-tipsy', test:c=> c.tipsy>0, text:TX('coach.tipsy-this-card-swings-left-ahead')},
+  {id:'st-confused', test:c=> c.confused>0, text:TX('coach.confused-half-the-time-this-card')},
+  {id:'st-blind', test:c=> c.blind>0, text:TX('coach.blind-this-card-s-swings-miss')},
+  {id:'st-smoke', test:c=> c.smoke>0, text:TX('coach.smoke-attacks-at-this-card-miss')},
+  {id:'st-chained', test:c=> c.chained, text:TX('coach.chained-can-t-attack-until-its')},
+  {id:'st-daunted', test:c=> (c.daunts||[]).length > 0, text:TX('coach.daunted-this-card-has-less-attack')},
+  {id:'st-wet', test:c=> c.water>0 && c.kind!=='hq', text:()=> statusTipText('💧', 'wet')},
+  {id:'st-burning', test:c=> c.burn>0, text:'🔥 '+TX('ui.eng20-burn-tip', {n:1})},
+  {id:'st-shocked', test:c=> c.shocked>0, text:()=> statusTipText('⚡', 'shock')},
+  {id:'st-exposed', test:c=> c.exposed>0, text:()=> statusTipText('👁️', 'exposed')},
+  {id:'st-fragile', test:c=> c.brittle>0, text:()=> statusTipText('🪟', 'brittle')},
+];;
 const MATCH_NO_KEY = 'bramblewood_matches_seen_v1';;
 const PEEK_GATE = {id:'g-peek', action:true, gate:true, allow:['.coach-tip', '#rowEnemy', '#quitMatchBtn'],
   text:'🔎 That one looks tough. Rest your pointer on it (or press and hold) for a second to read what it does.',

@@ -7398,7 +7398,6 @@
  "Shows as ? until Map {n}": "Appare come ? fino alla mappa {n}",
  "Deck: {n} cards": "Mazzo: {n} carte",
  "Costs nothing this fight": "Gratis in questo scontro",
- "Fights cost Energy (1 back every 5 min). The 🚐 is a monthly rewards pass.": "Gli scontri costano Energia (1 ogni 5 min). Il 🚐 è un pass mensile.",
  "On Breakthrough": "Allo sfondamento",
  "On Bramble Struck": "Quando il rovo è colpito",
  "each time its attack or shot hurts the enemy bramble (or, if you pick yours, each time an enemy unit hurts yours)": "ogni volta che il suo attacco o tiro ferisce il rovo nemico (o, se scegli il tuo, ogni volta che un’unità nemica lo ferisce)",
@@ -7597,5 +7596,15 @@
  "Tap again to unlock": "Tocca ancora per sbloccare",
  "Not enough Magic Dust.": "Polvere magica insufficiente.",
  "The Wandering Traveller wears its chromatic look": "Il Viandante sfoggia la sua veste cromatica",
- "Free chromatic looks to choose: {n}": "Vesti cromatiche gratis da scegliere: {n}"
+ "Free chromatic looks to choose: {n}": "Vesti cromatiche gratis da scegliere: {n}",
+ "Let's see where this road goes.": "Vediamo dove porta questa strada.",
+ "Pack's full. Boots on. Onward!": "Zaino pieno. Stivali ai piedi. Avanti!",
+ "Sorry! You were in the way.": "Scusa! Eri in mezzo.",
+ "Road's clear again.": "Strada libera.",
+ "Guess the road ends here…": "La strada finisce qui, pare…",
+ "Someone else… take the map…": "Qualcun altro… prenda la mappa…",
+ "Old trick from the road.": "Un vecchio trucco di strada.",
+ "Learned that three maps back.": "Imparato tre mappe fa.",
+ "Got a spare sandwich?": "Hai un panino in più?",
+ "Every path's a good path.": "Ogni sentiero è buono."
 }

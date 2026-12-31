@@ -7399,7 +7399,6 @@
  "Shows as ? until Map {n}": "வரைபடம் {n} வரை ? எனத் தெரியும்",
  "Deck: {n} cards": "தளம்: {n} அட்டைகள்",
  "Costs nothing this fight": "இந்தச் சண்டையில் செலவு இல்லை",
- "Fights cost Energy (1 back every 5 min). The 🚐 is a monthly rewards pass.": "சண்டைக்கு ஆற்றல் செலவாகும் (5 நிமிடத்துக்கு 1). 🚐 மாதாந்திர பாஸ்.",
  "On Breakthrough": "ஊடுருவும்போது",
  "On Bramble Struck": "முட்புதர் அடிபடும்போது",
  "each time its attack or shot hurts the enemy bramble (or, if you pick yours, each time an enemy unit hurts yours)": "இதன் தாக்குதல் அல்லது எய்தல் எதிரியின் முட்புதரைக் காயப்படுத்தும் ஒவ்வொரு முறையும் (உன்னுடையதைத் தேர்ந்தால், எதிரி அலகு உன்னுடையதைக் காயப்படுத்தும் ஒவ்வொரு முறையும்)",
@@ -7598,5 +7597,15 @@
  "Tap again to unlock": "திறக்க மீண்டும் தட்டவும்",
  "Not enough Magic Dust.": "மாயத் தூள் போதவில்லை.",
  "The Wandering Traveller wears its chromatic look": "அலையும் பயணி தன் நிறத் தோற்றத்தை அணிந்துள்ளார்",
- "Free chromatic looks to choose: {n}": "தேர்ந்தெடுக்க இலவச நிறத் தோற்றங்கள்: {n}"
+ "Free chromatic looks to choose: {n}": "தேர்ந்தெடுக்க இலவச நிறத் தோற்றங்கள்: {n}",
+ "Let's see where this road goes.": "இந்தச் சாலை எங்கே போகிறது பார்ப்போம்.",
+ "Pack's full. Boots on. Onward!": "பை நிறைந்தது. காலணி தயார். முன்னே!",
+ "Sorry! You were in the way.": "மன்னி! நீ வழியில் நின்றாய்.",
+ "Road's clear again.": "சாலை மீண்டும் தெளிவு.",
+ "Guess the road ends here…": "சாலை இங்கே முடிகிறது போல…",
+ "Someone else… take the map…": "வேறு யாராவது… வரைபடத்தை எடுங்கள்…",
+ "Old trick from the road.": "பயணத்தில் கற்ற பழைய தந்திரம்.",
+ "Learned that three maps back.": "மூன்று வரைபடங்களுக்கு முன் கற்றது.",
+ "Got a spare sandwich?": "ஒரு சாண்ட்விச் மிச்சமா?",
+ "Every path's a good path.": "எல்லாப் பாதையும் நல்ல பாதையே."
 }

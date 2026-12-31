@@ -7398,7 +7398,6 @@
  "Shows as ? until Map {n}": "Tampil sebagai ? sampai Peta {n}",
  "Deck: {n} cards": "Deck: {n} kartu",
  "Costs nothing this fight": "Gratis dalam pertarungan ini",
- "Fights cost Energy (1 back every 5 min). The 🚐 is a monthly rewards pass.": "Pertarungan memakai Energi (1 kembali tiap 5 mnt). 🚐 adalah pass bulanan.",
  "On Breakthrough": "Saat Menerobos",
  "On Bramble Struck": "Saat Semak Terhantam",
  "each time its attack or shot hurts the enemy bramble (or, if you pick yours, each time an enemy unit hurts yours)": "tiap kali serangan atau tembakannya melukai semak musuh (atau, bila kamu pilih milikmu, tiap kali unit musuh melukainya)",
@@ -7597,5 +7596,15 @@
  "Tap again to unlock": "Ketuk lagi untuk membuka",
  "Not enough Magic Dust.": "Debu Ajaib tidak cukup.",
  "The Wandering Traveller wears its chromatic look": "Pengelana kini memakai tampilan kromanya",
- "Free chromatic looks to choose: {n}": "Tampilan kroma gratis untuk dipilih: {n}"
+ "Free chromatic looks to choose: {n}": "Tampilan kroma gratis untuk dipilih: {n}",
+ "Let's see where this road goes.": "Mari lihat ke mana jalan ini.",
+ "Pack's full. Boots on. Onward!": "Ransel penuh. Sepatu siap. Maju!",
+ "Sorry! You were in the way.": "Maaf! Kau menghalangi jalan.",
+ "Road's clear again.": "Jalan bersih lagi.",
+ "Guess the road ends here…": "Sepertinya jalan berakhir di sini…",
+ "Someone else… take the map…": "Orang lain… ambillah petanya…",
+ "Old trick from the road.": "Trik lama dari perjalanan.",
+ "Learned that three maps back.": "Kupelajari tiga peta yang lalu.",
+ "Got a spare sandwich?": "Punya roti lapis lebih?",
+ "Every path's a good path.": "Semua jalan itu baik."
 }
