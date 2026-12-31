@@ -269,10 +269,13 @@ function runOne(t) {
       timings[t.name] = secs;
       results.push({ t, code, secs, out });
       record(t.name, t.key, code === 0);
+      // 2026-12-31: a line per finished test (a failure with its last lines), so a run that a server restart cuts off still says what it found: <git dir>/bw-test-cache/progress-<worktree>.log
+      try { fs.appendFileSync(PROGRESS, `${code === 0 ? 'ok  ' : 'FAIL'} ${t.name} ${secs.toFixed(0)}s\n` + (code === 0 ? '' : out.trim().split('\n').slice(-12).map(l => '     ' + l.slice(0, 300) + '\n').join(''))); } catch (e) { }
       resolve();
     });
   });
 }
+const PROGRESS = path.join(CACHE_DIR, `progress-${path.basename(ROOT)}.log`); try { fs.writeFileSync(PROGRESS, `started ${new Date().toISOString()}\n`); } catch (e) { }
 async function worker() { while (queue.length) await runOne(queue.shift()); }
 Promise.all(Array.from({ length: Math.min(JOBS, queue.length || 1) }, worker)).then(async () => { for (const t of solo) await runOne(t); }).then(() => {
   fs.writeFileSync(TIMINGS_FILE, JSON.stringify(Object.fromEntries(Object.entries(timings).sort((a, b) => b[1] - a[1])), null, 1));
