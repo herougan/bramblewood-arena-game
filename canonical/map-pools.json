@@ -397,7 +397,8 @@
   "2026-12-31 BALROAD18 add adder-ambusher to mbc: a Rare whose skills the road has already introduced; the first fight may debut one skill only, and every other Rare of the list brings a second",
   "2026-12-31 BALROAD18 add feral-tuskboar to mtr: a Rare whose skills the road has already introduced; the first fight may debut one skill only, and every other Rare of the list brings a second",
   "2026-12-31 BALROAD18 add war-panther to m5: a slow body with no skill: 17-1 and 17-2 stayed 18 points too hard with every legal deck, and only slow 2-Lumber cards make them easier",
-  "2026-12-31 BALROAD18 add stoneheart-golem to m5: a slow body with no skill: 17-1 and 17-2 stayed 18 points too hard with every legal deck, and only slow 2-Lumber cards make them easier"
+  "2026-12-31 BALROAD18 add stoneheart-golem to m5: a slow body with no skill: 17-1 and 17-2 stayed 18 points too hard with every legal deck, and only slow 2-Lumber cards make them easier",
+  "2026-12-31 BALROAD18 add nautiloid to mkf: a third Rare for its four skirmishes (Armor and Pierce, both on the road by Map 13)"
  ],
  "maps": {
   "m1": {
@@ -1951,7 +1952,8 @@
     "megalodon-fossil",
     "harbor-seal",
     "purple-sea-urchin",
-    "moray-ambusher"
+    "moray-ambusher",
+    "nautiloid"
    ],
    "submaps": {},
    "special": []

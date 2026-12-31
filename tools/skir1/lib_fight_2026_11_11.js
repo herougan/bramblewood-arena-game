@@ -44,14 +44,15 @@ function fight(m, n) {
   const cutOut = id => !!D[id] && LP.isOutOfPlay(G, D[id]);
   const keep = new Map(); // id -> at least these copies
   firstAll.filter(id => old[id]).forEach(id => keep.set(id, 1));
-  const leadOut = require('../lib/deck_rules.js').leaderRule(G, m.id, n); // 2026-12-31 (BALROAD18): SKLEAD1, a skirmish's named leader need not stay in its deck
+  const list = LP.fightPool(poolsCache, m.id, m.sub ? m.parent : null) || new Set();
+  // 2026-12-31 (BALROAD18): SKLEAD1, a skirmish's named leader need not stay in its deck; nor a named leader whose card has left the map's list (9-7's Vampire Bat): it still leads
+  const leadOut = require('../lib/deck_rules.js').leaderRule(G, m.id, n) || (Array.isArray(n.leaders) && L0.length > 0 && L0.every(id => !list.has(id) && !own.includes(id)));
   if (!leadOut) L0.filter(id => old[id]).forEach(id => keep.set(id, 1));
   if (n.showcase && old[n.showcase] && !(leadOut && L0.includes(n.showcase))) keep.set(n.showcase, 1);
   Object.entries(KEEP_MIN[n.key] || {}).forEach(([id, k]) => keep.set(id, k));
   [...keep.keys()].filter(id => stoneOut(id) || cutOut(id)).forEach(id => keep.delete(id));
   const stoneLeader = !explicit && L0.some(id => stoneOut(id) || cutOut(id)); // a Stone or out-of-play leader leaves: the Auto leader is free
   if (stoneLeader) L0 = [];
-  const list = LP.fightPool(poolsCache, m.id, m.sub ? m.parent : null) || new Set();
   // another fight's reward stays out, unless this fight already fielded it before SKIR1 (Map 20's boss had 20-2's Condor and 20-10's Lammergeier)
   const otherReward = id => { const s = (D[id] || {}).source; return !!(s && s.kind === 'map' && s.node && !(s.id === m.id && s.node === n.key)) && !(planOld()[n.key] || {})[id]; };
   const deckable = id => { const d = D[id]; return d && !d.token && !d.test && !d.hero && !d.pool && !d.hallOfFame && !/^egg-/.test(id) && !(d.effects || {}).leader && d.cardType !== 'materia' && d.cardType !== 'equipment'; };
