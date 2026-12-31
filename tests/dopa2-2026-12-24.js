@@ -166,6 +166,7 @@ const RUN = `window.__m = {
     // f. the queue: a claim cuts a non-blocking moment short and it plays again after; soft busy holds the others, not a claim; a hard window holds a claim; never two at once
     { const q = await pg.evaluate(async()=>{ dopaQ.length = 0; FX.V.dopaStop(); window.__most = 0; const kinds = []; const wrap = k=>{ const o = FX.V[k]; FX.V[k] = (...a)=>{ kinds.push(k); return o(...a); }; return ()=> FX.V[k] = o; };
         const un = ['achvPop', 'sealCrack', 'itemGet', 'statCount'].map(wrap), sleep = ms=> new Promise(r=> setTimeout(r, ms));
+        for(let i = 0; i < 40 && !dopaFree('achv'); i++) await sleep(100); /* 2027-01-01 (TESTDEBT18): the page must be free first, or the moment waits its turn and there is nothing for the claim to cut */
         dopaQueue('achv', ()=> FX.V.achvPop([{icon: '🏆', title: 'Battle-Hardened', tier: 3}], {level: 'high'})); await sleep(300);
         dopaQueue('claim', ()=> __m.seal()); const now1 = FX.V.dopaState().kind; await sleep(1500); const again = kinds.slice();
         FX.V.dopaStop(); dopaQ.length = 0;

@@ -75,6 +75,7 @@ const INIT = "sessionStorage.setItem('bramblewood_seen_splash','1'); localStorag
       ok(s.shown.join() === 'bubble' && !s.over.length, `${w} ${where}: then the bubble alone, over no button (${JSON.stringify(s)} ${why})`);
       await pg.evaluate(()=> storyClearDock()); await pg.waitForTimeout(900); await pg.evaluate(()=> stackSync()); await pg.waitForTimeout(500);
     };
+    await pg.evaluate(()=> setDialogueFlag('rel2_map0_hint', true)); // 2027-01-01 (TESTDEBT18): this new player's "deck" leads to the road, whose one hint is a message of its own: messages take turns now (FIRSTHOUR2), the test's own one came after it
     for(const tab of ['achievements', 'deck']){
       await pg.evaluate(t=>{ storyClearDock(); switchTab(t); }, tab); await pg.waitForTimeout(900);
       await stack(tab, true);

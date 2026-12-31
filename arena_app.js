@@ -15852,10 +15852,12 @@ function refreshAccountUI(){
 // 2026-12-31 (package FIRSTHOUR2): one message at a time on every screen size, the next when the first is gone. (Before: four at once on a computer; on a phone a new one threw the old one out unread.)
 // While another waits, the one up stays its reading time and no longer; at most 3 wait (the oldest ordinary one is dropped). An error or a warning goes up at once in an ordinary one's place. An ordinary one
 // waits (30 s at most) while a guide tip, a map's name, a scene or the swap window speaks; one said on the road waits until a fight is over; one with a tab (o.tab: it points at something there) waits for that page.
+// 2027-01-01 (TESTDEBT18): the answer to the player's own tap or setting waits for no tip (q.reply: said inside that event); a map's name holds nothing back in a fight (a setting changed in the first seconds said nothing), and a hint
+// with a tab never comes over a fight (the Play page stays the current tab under it: "Win 0-1 and 0-2 ..." lay over the first one).
 const toastQ = [], toastUrgent = k=> /error|warn/.test(k || ''); let toastTimer = 0;
 function toastTurn(){
   clearTimeout(toastTimer); const host = document.getElementById('toastHost'), t = host && host.firstElementChild;
-  if(!t){ if(!toastQ.length) return; const quiet = document.querySelector('.coach-tip, .sty-stage, #deckSwapOverlay') || mapTitleHold(), scene = document.querySelector('.way-scene'), i = toastQ.findIndex(q=> toastUrgent(q.kind) || !((quiet || scene && !q.scene) && Date.now() - q.at < 30000 || q.road && matchState || q.tab && q.tab !== currentTab));
+  if(!t){ if(!toastQ.length) return; const quiet = document.querySelector('.coach-tip, .sty-stage, #deckSwapOverlay') || !matchState && mapTitleHold(), scene = document.querySelector('.way-scene'), i = toastQ.findIndex(q=> toastUrgent(q.kind) || !((quiet && !q.reply || scene && !q.scene) && Date.now() - q.at < 30000 || q.road && matchState || q.tab && (matchState || q.tab !== currentTab)));
     if(i < 0) toastTimer = setTimeout(toastTurn, 700); else toastShow(toastQ.splice(i, 1)[0]); return; } if(t._out) return;
   const left = t._at + (toastQ.length ? Math.min(4500, 900 + t.textContent.length * 55) : 4500) - Date.now();
   if(left > 0){ toastTimer = setTimeout(toastTurn, left); return; }
@@ -15863,7 +15865,7 @@ function toastTurn(){
 }
 function toastCut(t){ if(!t._out && Date.now() - t._at < 1500) toastQ.unshift(t._q); t.remove(); } // not read yet: once more afterwards
 function showToast(message, kind, o){
-  const host = document.getElementById('toastHost'), up = host && host.firstElementChild, q = {message, kind, at: Date.now(), road: !matchState, scene: !!document.querySelector('.way-scene') /* said in a map stop's own scene: about it */, tab: o && o.tab};
+  const host = document.getElementById('toastHost'), up = host && host.firstElementChild, q = {message, kind, at: Date.now(), road: !matchState, scene: !!document.querySelector('.way-scene') /* said in a map stop's own scene: about it */, reply: /^(click|change|input|keydown)$/.test((window.event || {}).type), tab: o && o.tab};
   if(up && !up._out && up._q.message === message){ up._at = Date.now(); toastTurn(); return; } // the same words again: they stay, not twice
   if(toastQ.some(x=> x.message === message)) return; if(up && toastUrgent(kind) && !toastUrgent(up._q.kind)) toastCut(up);
   if(toastUrgent(kind)) toastQ.unshift(q); else toastQ.push(q); toastTurn();
@@ -64931,7 +64933,7 @@ function matPop(el){
   p.innerHTML = `<b>${escapeHtml(m.name)}</b><span>${escapeHtml(m.use)}</span>`; document.body.appendChild(p);
   const r = el.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight;
   p.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width/2 - w/2)) + 'px'; p.style.top = (r.top - h - 8 > 8 ? r.top - h - 8 : r.bottom + 8) + 'px';
-  addEventListener('scroll', matPopClose, {capture: true, once: true});
+  const off = ()=>{ if(p.isConnected && el.isConnected && Math.abs(el.getBoundingClientRect().top - r.top) + Math.abs(el.getBoundingClientRect().left - r.left) < 6) return; removeEventListener('scroll', off, true); p.remove(); }; addEventListener('scroll', off, true); // 2027-01-01 (TESTDEBT18): the last scroll event of the swipe before the tap (or another list's) shut it as it opened; now it goes when its icon moves
 }
 function matTap(e){ const el = e.target && e.target.closest && e.target.closest('.mat-tap'); if(!el){ matPopClose(); return; } e.stopPropagation(); e.preventDefault(); matPop(el); }
 function matKey(e){ if(e.key === 'Escape'){ matPopClose(); return; } if((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('mat-tap')){ e.preventDefault(); e.stopPropagation(); matPop(e.target); } }
