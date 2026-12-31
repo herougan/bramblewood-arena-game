@@ -4,7 +4,7 @@
 - **First visits:** a new player's leaves part and the fire catches; an old save finds everything standing, and one light runs down the road from house to house.
 - **It never holds you up:** any tap ends a moment and still does what it hit; one big moment a visit, the rest wait; nothing plays by itself after a lost fight; each is noted as seen before its first frame. Reduced motion and Effects "None" show the end at once.
 - **Your level** is a ring round your picture with the number on a wooden tag; it grows once after a fight that gave XP.
-- **The energy cost** sits in a dark coin on every Fight button (village, road, results, fight sheet): the yellow sign was lost on the yellow. VILLAGE2-4.
+- **The energy cost** is plain text on every Fight button (owner 10-12: "don't wrap the lightning cost in a pill"), with a thin dark edge round the yellow sign so it reads on the yellow button. VILLAGE2-4.
 - **Refers to:** (a) Hearthstone Mercenaries' village, Darkest Dungeon's hamlet, Clash Royale's level badge · (b) Peak-end rule, goal gradient, visibility of system status (Nielsen). Read first: `docs/knowledge/fanfare.md`, `village-hub.md`.
 - **Code:** `vlPlay`, `vlOpening`, `vlGreet`, `vlComeOfAge`, `vlGrow`, `vlFirst`, `vlWelcome` in `bramblewood-village.js`; `villageDoor`, `villageLost`, `villageLevel` in `arena_app.js`. Test: `tests/village2-2026-12-31.js`. Pictures: `docs/design/village2/` (`strip.js` makes the strips).
 ## 2026-12-31 Package LEADER2: Auto-play no longer throws its first turn at your leader

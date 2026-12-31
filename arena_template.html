@@ -5498,8 +5498,8 @@
   /* Energy cost on every fight button (2026-10-11, user: "The energy cost is not clear in the Play button(s) across the
      post-mission windows or in conquest mode"): any button carrying data-energy-cost shows it as a small pill. */
   /* 2026-10-12 (user: "don't wrap the lightning cost in a pill. Just Fight <Attack symbol> <space> <space> N <lightning symbol>"): plain text
-     2026-12-31 (VILLAGE2-4): a dark coin again, as the plain yellow sign could not be read on the yellow button; to go back, take the background and padding out here */
-  button[data-energy-cost]::after{content:attr(data-energy-cost) "⚡"; display:inline-block; margin:0 0 0 .45em; padding:.12em .5em; background:#2f2013; color:#fff6e4; border:0; border-radius:999px; font-size:.85em; font-weight:800; line-height:1.35; white-space:nowrap;}
+     2027-01-01 (VILLAGE2-4): plain text as he asked; a thin dark edge round the yellow sign, so it reads on the yellow button too */
+  button[data-energy-cost]::after{content:attr(data-energy-cost) "⚡"; display:inline-block; margin:0 0 0 .6em; color:inherit; font-size:.95em; font-weight:800; line-height:1.35; white-space:nowrap; filter:drop-shadow(0 0 .7px rgba(47,32,19,.95)) drop-shadow(0 0 .7px rgba(47,32,19,.8));}
   button[data-energy-cost="0"]::after, button[data-energy-cost=""]::after{display:none;}
   button[data-energy-cost]:disabled::after{color:#ffb4a8;}
   .energy-pill:not(.raid-points-pill){cursor:pointer;}
