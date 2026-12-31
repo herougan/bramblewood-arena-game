@@ -3822,6 +3822,20 @@
    "updated": "2026-12-31T08:33:46",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "OPT8",
+   "kind": "package",
+   "branch": "opt8",
+   "worktree": "/home/claude/wt-opt8",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T08:41:55",
+   "updated": "2026-12-31T08:41:55",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
