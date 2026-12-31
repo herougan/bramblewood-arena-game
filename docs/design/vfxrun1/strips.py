@@ -12,10 +12,10 @@ F = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'; f = ImageFont.truety
 cols, w, blocks = int(opt['cols']), int(opt['w']), []; names = opt['names'].split(',') if opt['names'] else [os.path.basename(r) for r in pos[1:]]
 for run, name in zip(pos[1:], names):
     fr = [(int(os.path.basename(p)[:-4]), p) for p in sorted(glob.glob(run + '/*.jpg'))]; fr = [x for x in fr if int(opt['from']) <= x[0] <= int(opt['to'])][::int(opt['every'])]
-    ev = json.load(open(run + '/events.json'))['events'] if os.path.exists(run + '/events.json') else []; cells = []
+    E = json.load(open(run + '/events.json')); ev, W = E['events'], E['W']; cells = []
     for i, (t, p) in enumerate(fr):
         im = Image.open(p).convert('RGB')
-        if opt['crop']: x, y, cw, ch = map(int, opt['crop'].split(',')); im = im.crop((x, y, x + cw, y + ch))
+        if opt['crop']: k = im.width / W; x, y, cw, ch = [round(int(v) * k) for v in opt['crop'].split(',')]; im = im.crop((x, y, x + cw, y + ch)) # the crop is in page pixels, whatever the shot's own scale
         lo = fr[i - 1][0] if i else -1; tag = ' '.join(e['type'] + (str(e['dmg']) if e.get('dmg') else '') for e in ev if lo < e['t'] <= t and e['type'] not in ('roundStart',))[:34]
         cells.append((f'{t}', tag, im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)))
     if not cells: continue

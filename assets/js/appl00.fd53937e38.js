@@ -3255,7 +3255,7 @@ function animateAttacker(attUid, isMine, opts){
   if(attUid==null) return;
   const el = boardCardEl(attUid);
   if(!el) return;
-  const {windup, strike} = animMs();
+  const {windup, strike, impactPad} = animMs();
   const tile = el.querySelector('.card-tile') || el;
   if(hasGsap()){
     const dir = isMine ? 1 : -1;
@@ -3285,9 +3285,9 @@ function animateAttacker(attUid, isMine, opts){
         return;
       }
       tl
-        .to(tile, {y:dir*9, x:leanX*0.35, rotation:rot*0.4, scale:.95, duration:windup/1000, ease:'power2.in'})
-        .to(tile, {y:dir*-15, x:leanX, rotation:rot, scale:opts.toCastle?1.1:1.06, duration:(strike*0.55)/1000, ease:'back.out(3)'})
-        .to(tile, {y:0, x:0, rotation:0, scale:1, duration:(strike*0.45)/1000, ease:'power2.out', clearProps:'transform'});
+        .to(tile, {y:dir*11, x:leanX*-0.25, rotation:rot*-0.3, scale:.94, duration:windup/1000, ease:'power3.out'})
+        .to(tile, {y:dir*-(opts.reach || 20), x:leanX, rotation:rot, scale:opts.toCastle?1.1:1.06, duration:(impactPad*.92)/1000, ease:'power3.in'})
+        .to(tile, {y:0, x:0, rotation:0, scale:1, duration:Math.max(.08, (strike - impactPad*.92)/1000), ease:'power2.inOut', clearProps:'transform'});
     }
   } else {
     const windupCls = isMine ? 'windup-mine' : 'windup-enemy';
@@ -4710,7 +4710,7 @@ function renderVfxForEvent(ev){
   if(ev.type==='hit' || ev.type==='hitHQ' || ev.type==='evaded'){
     const attEl = boardCardEl(ev.attUid);
     const targetEl = ev.type==='hitHQ' ? hqTileEl(ev.targetSide) : boardCardEl(ev.targetUid);
-    let leanX = 0;
+    let leanX = 0, reach = 0;
     if(attEl && targetEl){
       if(ev.type==='hitHQ'){
         leanX = 0;
@@ -4718,6 +4718,7 @@ function renderVfxForEvent(ev){
         const attRect = attEl.getBoundingClientRect(), targetRect = targetEl.getBoundingClientRect();
         const dx = (targetRect.left+targetRect.width/2) - (attRect.left+attRect.width/2);
         leanX = Math.max(-16, Math.min(16, dx*0.12));
+        const vrK = attEl.offsetWidth ? attRect.width/attEl.offsetWidth : 1, gap = Math.abs((targetRect.top + targetRect.bottom - attRect.top - attRect.bottom)/2) - (attRect.height + targetRect.height)/2; reach = Math.max(16, Math.min(90, gap/(vrK || 1)));
       }
     }
     const scaredOf = (()=>{ try{ const td = ev.targetDefId && getCardDefs()[ev.targetDefId]; return !!(td && td.effects && (td.effects.scare || td.effects.intimidate  )) && ev.type!=='hitHQ'; }catch(e){ return false; } })();
@@ -4727,7 +4728,7 @@ function renderVfxForEvent(ev){
       SkillFX.pounceOnto(attEl, targetEl, {impact: am0.windup + am0.impactPad, scale: attEl.closest('#battlefieldInner') && battlefieldScale > 0 ? bfEffScale() : 1});
       setTimeout(()=>{ attackingUids.delete(String(ev.attUid)); attEl.classList.remove('is-attacking', 'is-pouncing'); }, am0.windup + am0.impactPad + 700);
     }
-    else if(!ev.ranged && !ev._cleave && quickImpactMs(ev) == null && !forkLaterLine(ev)) animateAttacker(ev.attUid, isMine, {leanX, sweep: !!ev.sweep, toCastle: ev.type==='hitHQ', scared: scaredOf, short: !!ev.ambush  });
+    else if(!ev.ranged && !ev._cleave && quickImpactMs(ev) == null && !forkLaterLine(ev)) animateAttacker(ev.attUid, isMine, {leanX, reach, sweep: !!ev.sweep, toCastle: ev.type==='hitHQ', scared: scaredOf, short: !!ev.ambush  });
     const {windup, projectile, impactPad} = animMs();
     const pa = matchState.pendingArrow;
     const arrowShot = !!(ev.ranged && pa && String(pa.uid)===String(ev.attUid));
@@ -4778,10 +4779,11 @@ function renderVfxForEvent(ev){
         try{ if(!reducedMotion() && fxAtLeast('low')) UnitFX.hitMark(ufx.hit, targetEl); if(SoundKit[ufx.hit]) SoundKit.at(targetEl, ()=> SoundKit[ufx.hit]()); }catch(e){}
       }
       const cd1K = cd1Kill(ev), cd1S = cd1IsSlam(ev, cd1K);
+      const vrC = ev.type==='hit' ? vrBlow(ev, targetEl, cd1K) : 0;
       { const heavy = ev.type==='hitHQ' || (ev.dmg||0) >= 8;
         if(ev.type==='hit') impactSquash(targetEl, ev.dmg||0);
         const cd1 = ev.type==='hit' ? cd1Slam(ev, targetEl, cd1K) : cd1Finale(ev);
-        if(heavy && !cd1) hitStop(70);
+        if(ev.type==='hitHQ' && !cd1) hitStop(70);
         if(heavy && cd1 !== 2) try{ Ambience.duck(0.45, 350); }catch(e){} }
       if(ev.type==='hit' || ev.type==='hitHQ') maybeEmote(ev.attUid, 'attack');
       if(ev.type==='hit' && ev.targetUid!=null) EMOTE_LAST_HIT.set(String(ev.targetUid), {by:ev.attUid, round:(matchState && matchState.round) || 0});
@@ -4803,9 +4805,8 @@ function renderVfxForEvent(ev){
         { const bon = ev.type === 'hit' ? fightSafe(()=> ui14HitBonus(ev), 'ui14HitBonus') : null;
           const vn = ev.type === 'hit' ? fightSafe(()=> ui32VenomOnly(ev), 'ui32VenomOnly') : 0;
           if(vn > 0){ const tel = boardCardEl(ev.targetUid); if(tel){ try{ recoilEl(tel, 0.6); floatText(tel, TX('ui.en7-float-poison', {n: vn}), 'poison'); SoundKit.poisonApply(); }catch(e){} } }
-          else flashDmg(ev.targetUid, bon ? ev.dmg - bon.n : ev.dmg, ev.armorBlocked, ev.dmgType, ev.crit && !ev.ambush, ev.mods, ev.attDefId, cd1S ? (cd1K ? 'kill' : 1) : 0);
+          else flashDmg(ev.targetUid, bon ? ev.dmg - bon.n : ev.dmg, ev.armorBlocked, ev.dmgType, ev.crit && !ev.ambush, ev.mods, ev.attDefId, cd1S ? (cd1K ? 'kill' : 1) : 0, vrC);
           if(vn <= 0 && ev.type === 'hit' && Array.isArray(ev.mods) && ev.mods.includes('feeble')) try{ vfx7Feeble(boardCardEl(ev.attUid)); }catch(e){}
-          if(vn <= 0) try{ vfx7Hit(boardCardEl(ev.targetUid), ev.dmg, {crit: ev.crit && !ev.ambush, blocked: ev.armorBlocked, type: ev.dmgType}); }catch(e){}
           if(vn <= 0) try{ vfxcImpact(ev); }catch(e){}
           if(vn <= 0 && ev.crit && !ev.ambush) try{ vfxcCaveEcho(boardCardEl(ev.targetUid), true); }catch(e){}
           if(bon) ui14BonusHitVfx(ev.targetUid, bon); }

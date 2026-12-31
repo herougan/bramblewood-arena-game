@@ -57760,11 +57760,12 @@ function playHandSummonGlow(uid){
 // apart at a glance during a fight.
 const ELEMENTAL_BURST_GLYPH = {cold:'❄', heat:'🔥', acid:'🧪', poison:'☠', decay:'🦠', shock:'⚡'}; // + shock (2026-10-16)
 // 2026-10-22 (package GD2, owner GD-4: "Fencer: 🤺"): a Fencing unit's plain hit bursts as 🤺 instead of 💥 (attDefId, from the hit event).
-function hitExplosionVfx(uid, dmgType, attDefId){
+function hitExplosionVfx(uid, dmgType, attDefId, drawn){
   const el = boardCardEl(uid); if(!el) return;
   const burst = document.createElement('div');
   const elemGlyph = ELEMENTAL_BURST_GLYPH[dmgType];
   let fencer = false; try{ const ad = attDefId && getCardDefs()[attDefId]; fencer = !!(ad && ad.effects && ad.effects.fencing); }catch(e){}
+  if(drawn && !fencer) return;
   burst.className = 'fx-burst hit-burst' + (elemGlyph ? ` fx-burst-elemental fx-burst-${dmgType}` : '');
   burst.textContent = elemGlyph || (fencer ? '🤺' : '💥');
   // Kept away from the very edges (25%-75%) so the burst always reads as landing ON the card.
@@ -58544,7 +58545,7 @@ function animateAttacker(attUid, isMine, opts){
   if(attUid==null) return;
   const el = boardCardEl(attUid);
   if(!el) return;
-  const {windup, strike} = animMs();
+  const {windup, strike, impactPad} = animMs();
   // Bugfix (2026-09-17, Cause G — the root cause of a residual teleport a live diagnostic still
   // caught even after Causes A-F above were all fixed, landing an ordinary EXISTING Flip target
   // hundreds of px away from its true position at the exact instant Flip.from()'s onComplete
@@ -58627,9 +58628,11 @@ function animateAttacker(attUid, isMine, opts){
         return;
       }
       tl
-        .to(tile, {y:dir*9, x:leanX*0.35, rotation:rot*0.4, scale:.95, duration:windup/1000, ease:'power2.in'})
-        .to(tile, {y:dir*-15, x:leanX, rotation:rot, scale:opts.toCastle?1.1:1.06, duration:(strike*0.55)/1000, ease:'back.out(3)'})
-        .to(tile, {y:0, x:0, rotation:0, scale:1, duration:(strike*0.45)/1000, ease:'power2.out', clearProps:'transform'});
+        // 2027-01-01 (VFXRUN1): coil and hold, then drive up to the target's edge (opts.reach, board px) and be there on the very frame the blow lands (windup + impactPad, the hit's own
+        // clock); the stop holds it there. Same total time. (It rose 15 px, never touched, and was on its way home when the number came.)
+        .to(tile, {y:dir*11, x:leanX*-0.25, rotation:rot*-0.3, scale:.94, duration:windup/1000, ease:'power3.out'})
+        .to(tile, {y:dir*-(opts.reach || 20), x:leanX, rotation:rot, scale:opts.toCastle?1.1:1.06, duration:(impactPad*.92)/1000, ease:'power3.in'})
+        .to(tile, {y:0, x:0, rotation:0, scale:1, duration:Math.max(.08, (strike - impactPad*.92)/1000), ease:'power2.inOut', clearProps:'transform'});
     }
   } else {
     // CSS-classlist fallback (no GSAP loaded) — same reasoning as above: drive the INNER
@@ -59036,9 +59039,9 @@ function impactSquash(el, dmg){
   const bf = document.getElementById('battlefieldEl'); const r = el.getBoundingClientRect(), b = bf ? bf.getBoundingClientRect() : null;
   const away = b ? ((r.top + r.height/2) < (b.top + b.height/2) ? -1 : 1) : 1;
   const k = Math.min(1, 0.45 + (dmg||1)/10);
-  gsap.timeline()
-    .to(tile, {scaleX:1 + 0.07*k, scaleY:1 - 0.09*k, y:away*6*k, duration:0.06, ease:'power2.out'})
-    .to(tile, {scaleX:1, scaleY:1, y:0, duration:0.38, ease:'elastic.out(1, 0.45)', clearProps:'transform'});
+  gsap.timeline() // 2027-01-01 (VFXRUN1): the hurt pose is there at once, stands through the hit-stop, then springs back (it was tweened in, so the stop froze it before it showed)
+    .set(tile, {scaleX:1 + 0.09*k, scaleY:1 - 0.11*k, y:away*7*k})
+    .to(tile, {scaleX:1, scaleY:1, y:0, duration:0.4, ease:'elastic.out(1, 0.45)', clearProps:'transform'});
 }
 function reducedMotion(){ return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
 // Hit-stop: every tween slows to a near-freeze for a few frames on the heaviest blows, so the hit
@@ -59227,13 +59230,14 @@ function dnMarkSound(el, key){
 // A damage number's text for a stamp or a log (no element): '💥🪄14🦴' (DN2; 💥 since GD)
 function dnText(dmg, type, mods, crit, blocked){ const p = dmgFloatParts(dmg, type, crit, mods, blocked); return p.text.replace(' ', '') + (p.post || ''); }
 try{ window.dnText = dnText; window.dnFloat = dnFloat; window.dnMarkOf = (mods, dmg)=> dnModKey(mods, false, dmg); }catch(e){} // for FX.F's raid stamps
-function flashDmg(uid, dmg, blocked, dmgType, crit, mods, attDefId, slam){ // + attDefId (GD2): a Fencer's 🤺 burst; + slam (CD1): 1 or 'kill', a bigger pop
+function flashDmg(uid, dmg, blocked, dmgType, crit, mods, attDefId, slam, drawn){ // drawn (VFXRUN1): the contact's star stands there: no emoji burst on top (a Fencer keeps his)
+  // + attDefId (GD2): a Fencer's 🤺 burst; + slam (CD1): 1 or 'kill', a bigger pop
   const el = boardCardEl(uid);
   if(!el) return;
   recoilEl(el, blocked ? 0.6 : crit ? 1.5 : 0.8 + Math.min(0.6, (dmg||1)/10));
   // 2026-10-22 (package DN): one format for every hit (was '🛡 0', '👊🔥 -12', '🔥 -5', '-5'); the colours stay with the same classes.
   dnFloat(el, dmg, {type: dmgType, crit, mods, blocked, fit: true, slam}); // DN2: through dnFloat (the elemental crit's look)
-  hitExplosionVfx(uid, dmgType, attDefId);
+  hitExplosionVfx(uid, dmgType, attDefId, drawn);
   try{ const c = currentCardByUid(uid), d = c && getCardDefs()[c.defId]; if(d && d.effects && d.effects.flying && !blocked){ featherBurst(el); SoundKit.featherFlutter(); } }catch(e){}
 }
 // 2026-11-02 (package UI14, owner JJ3: "Cull ('1 bonus water damage to Wet enemies') and similar bonus-damage skills show a second hit effect (a
@@ -62359,30 +62363,39 @@ function cd1Calm(){ return !hasGsap() || reducedMotion() || fxStyle() === 'minim
 // a kill: the replay's copy of the target before this blow (its hp is lowered later in the same impact)
 function cd1Kill(ev){ const rc = ev && ev.type === 'hit' && matchState && matchState.replayCards && matchState.replayCards[ev.targetUid]; return !!(rc && rc.hp > 0 && (ev.dmg || 0) > 0 && rc.hp - ev.dmg <= 0); }
 function cd1IsSlam(ev, kill){ const d = (ev && ev.dmg) || 0; return !!(ev && ev.type === 'hit' && !ev.armorBlocked && d > 0 && (d >= CD1_SLAM_DMG || kill)); }
-// 6 -> 60 ms, 10 -> 76, 13+ -> 88-90; a kill +15
-function cd1StopMs(dmg, kill){ return Math.min(90, 60 + Math.max(0, (dmg || 0) - CD1_SLAM_DMG)*4 + (kill ? 15 : 0)); }
-// 1 when the blow is a slam (the caller then skips the plain 8+ hit-stop)
+// 2027-01-01 (VFXRUN1, docs/knowledge/combat-juice.md): every blow stops, as long as it is strong: 1-3 -> 50 ms (3 frames), 4-7 -> 80, 8 -> 110, 9 -> 118 ... 13+ -> 150; a kill +15. (It was 60-90 from 6 damage on, nothing below.)
+function cd1StopMs(dmg, kill){ const d = dmg || 0; return (d >= 8 ? Math.min(150, 110 + (d - 8)*8) : d >= 4 ? 80 : 50) + (kill ? 15 : 0); }
+// VFXRUN1: one of FX.V's section 18 looks, or 0 (Effects None, reduced motion, a hidden tab, the late file not in yet): the caller then keeps the plain look
+function vrLook(k, el, o){ try{ const V = window.FX && FX.V; return el && V && V[k] && !document.hidden && fxAtLeast('low') && !reducedMotion() ? V[k](el, Object.assign({level: fxLevel(), speed: vfx7Speed()}, o)) : 0; }catch(e){ return 0; } }
+// 1 when the blow is a slam: a bigger number and the field's kick (the stop and the flash are every blow's: vrBlow)
 function cd1Slam(ev, el, kill){
   if(!el || !cd1IsSlam(ev, kill)) return 0;
-  if(!cd1Calm()) hitStop(cd1StopMs(ev.dmg, kill));
-  if(vfx7Draws()){ cd1Flash(el, kill); cd1Kick(el, ev.dmg, kill); }
+  if(vfx7Draws()) cd1Kick(el, ev.dmg, kill);
   return 1;
 }
-// the impact frame: the target's tile goes white for two frames, then fades (one WAAPI opacity, no filter)
-function cd1Flash(el, kill){
+// VFXRUN1: a blow meets a unit. In one call, so in one frame: the stop, the flash on the art, the contact's star (its own shape for each kind of damage) and, by the caller, sound and number. 1 when the star is drawn
+function vrBlow(ev, el, kill){
+  if(!el || ev.type !== 'hit') return 0; const blocked = !!ev.armorBlocked || !(ev.dmg > 0), stop = cd1StopMs(blocked ? 1 : ev.dmg, kill), calm = cd1Calm(), up = !!(el.closest && el.closest('#rowEnemy, [data-row="enemy"]'));
+  if(!calm) hitStop(stop); if(!blocked && vfx7Draws()) cd1Flash(el, kill, ev.dmgType);
+  if(!blocked && !calm && ev.dmg >= 8 && fxAtLeast('high')) try{ pushNeighborCards(el, {distance: 5, durationMs: 200}); }catch(e){} // the neighbours feel a heavy one
+  return vrLook('contact', el, {dmg: ev.dmg, type: ev.dmgType, crit: ev.crit && !ev.ambush, kill, blocked, up, stop: calm ? 0 : stop});
+}
+// the impact frame: the target's art (never its numbers) takes the blow's colour for two frames (one WAAPI opacity, no filter)
+const VR_FLASH = {heat:'#ffd98a', cold:'#dff4ff', water:'#d3ecff', shock:'#fff9b8', poison:'#dcffae', acid:'#f2ffb0', decay:'#e0c9a6', magic:'#efd6ff'};
+function cd1Flash(el, kill, type){
   const t = (el.querySelector && el.querySelector('.card-tile')) || el; if(!t || !t.animate) return 0;
-  const f = document.createElement('span'); f.className = 'cd1-flash'; f.setAttribute('aria-hidden', 'true'); t.appendChild(f);
-  const o = kill ? .95 : .85, a = f.animate([{opacity:o}, {opacity:o, offset:.3}, {opacity:0}], {duration: kill ? 150 : 110, easing:'ease-out'});
+  const f = document.createElement('span'); f.className = 'cd1-flash'; f.setAttribute('aria-hidden', 'true'); if(VR_FLASH[type]) f.style.backgroundColor = VR_FLASH[type]; t.appendChild(f);
+  const o = kill ? .95 : .8, a = f.animate([{opacity:o}, {opacity:o, offset:.55}, {opacity:0}], {duration: 60});
   a.onfinish = a.oncancel = ()=> f.remove(); setTimeout(()=> f.remove(), 1000);
   return 1;
 }
-// the field kicks toward the blow (a hit on the enemy row pushes it up, on yours down) and settles; a WAAPI `translate` (the compositor's), never twice within 150 ms.
+// the field kicks against the blow (VFXRUN1, Vlambeer: a hit on the enemy row pushes it down, on yours up; it was the other way round) and settles; a WAAPI `translate` (the compositor's), never twice within 150 ms.
 // 6 -> 2.4 px, 15 -> 3.8 px, then shakeStrengthForHit's 16-100 curve on top (owner 10-14: "gradual more and more, till 100"), 10 px at most; Medium 60%
 const cd1KickAt = {t:0};
 function cd1Kick(el, dmg, kill){
   const bf = document.querySelector('.battlefield'); if(!bf || !bf.animate) return 0;
   const now = performance.now(); if(now - cd1KickAt.t < 150) return 0; cd1KickAt.t = now;
-  const d = Math.max(0, dmg || 0), big = shakeStrengthForHit(d), k = fxAtLeast('high') ? 1 : .6, up = el.closest && el.closest('#rowEnemy, [data-row="enemy"]') ? -1 : 1;
+  const d = Math.max(0, dmg || 0), big = shakeStrengthForHit(d), k = fxAtLeast('high') ? 1 : .6, up = el.closest && el.closest('#rowEnemy, [data-row="enemy"]') ? 1 : -1;
   const a = Math.min(10, 1.5 + .15*Math.min(d, 15) + 7.5*big + (kill ? 1 : 0))*k, sx = (Math.random() < .5 ? -1 : 1)*a*.35, P = (x, y)=> `${x.toFixed(1)}px ${y.toFixed(1)}px`;
   bf.animate([{translate:'0px 0px'}, {translate:P(sx, up*a), offset:.18}, {translate:P(-sx*.6, -up*a*.55), offset:.42}, {translate:P(sx*.3, up*a*.25), offset:.68}, {translate:'0px 0px'}],
     {duration: 180 + 8*Math.min(d, 15) + 250*big, easing:'ease-out', composite:'add'});
@@ -62978,7 +62991,7 @@ function renderVfxForEvent(ev){
     // card-vs-castle hit gets a much wider ±64 so the swing genuinely reads as pivoting toward
     // wherever the castle really sits (left lane → barely turns, right lane → swings hard
     // toward it) instead of a uniform little shuffle.
-    let leanX = 0;
+    let leanX = 0, reach = 0;
     // 2026-09-30 reversal (explicit request: "When there's nothing in front of the unit, and
     // it's attacking the enemy's castle directly, the animation should show it attacking
     // straight ahead, instead of to the side"): this used to lean the lunge sideways toward
@@ -63004,6 +63017,7 @@ function renderVfxForEvent(ev){
         const attRect = attEl.getBoundingClientRect(), targetRect = targetEl.getBoundingClientRect();
         const dx = (targetRect.left+targetRect.width/2) - (attRect.left+attRect.width/2);
         leanX = Math.max(-16, Math.min(16, dx*0.12));
+        const vrK = attEl.offsetWidth ? attRect.width/attEl.offsetWidth : 1, gap = Math.abs((targetRect.top + targetRect.bottom - attRect.top - attRect.bottom)/2) - (attRect.height + targetRect.height)/2; reach = Math.max(16, Math.min(90, gap/(vrK || 1))); // VFXRUN1: up to its edge, in the board's own px
       }
     }
     // Item #18 (2026-09-18, "some units seem to be attacking on spawn"): ev.ranged marks a
@@ -63027,7 +63041,7 @@ function renderVfxForEvent(ev){
       SkillFX.pounceOnto(attEl, targetEl, {impact: am0.windup + am0.impactPad, scale: attEl.closest('#battlefieldInner') && battlefieldScale > 0 ? bfEffScale() : 1});
       setTimeout(()=>{ attackingUids.delete(String(ev.attUid)); attEl.classList.remove('is-attacking', 'is-pouncing'); }, am0.windup + am0.impactPad + 700);
     }
-    else if(!ev.ranged && !ev._cleave && quickImpactMs(ev) == null && !forkLaterLine(ev)) animateAttacker(ev.attUid, isMine, {leanX, sweep: !!ev.sweep, toCastle: ev.type==='hitHQ', scared: scaredOf, short: !!ev.ambush /* 2026-10-29 (UI2, R3): Ambush's strike is a short jab */}); // Quick dashes itself (2026-10-16); a Fork swing lunged once already (2026-10-17)
+    else if(!ev.ranged && !ev._cleave && quickImpactMs(ev) == null && !forkLaterLine(ev)) animateAttacker(ev.attUid, isMine, {leanX, reach, sweep: !!ev.sweep, toCastle: ev.type==='hitHQ', scared: scaredOf, short: !!ev.ambush /* 2026-10-29 (UI2, R3): Ambush's strike is a short jab */}); // Quick dashes itself (2026-10-16); a Fork swing lunged once already (2026-10-17)
     const {windup, projectile, impactPad} = animMs();
     // An 'arrow' event just before this hit (Arrow / Fire Arrow skills) turns its projectile into a real arrow.
     const pa = matchState.pendingArrow;
@@ -63104,10 +63118,11 @@ function renderVfxForEvent(ev){
         try{ if(!reducedMotion() && fxAtLeast('low')) UnitFX.hitMark(ufx.hit, targetEl); if(SoundKit[ufx.hit]) SoundKit.at(targetEl, ()=> SoundKit[ufx.hit]()); }catch(e){}
       }
       const cd1K = cd1Kill(ev), cd1S = cd1IsSlam(ev, cd1K); // 2026-12-14 (package CD1): a kill; a slam (6+ or a kill)
+      const vrC = ev.type==='hit' ? vrBlow(ev, targetEl, cd1K) : 0; // 2027-01-01 (VFXRUN1): contact, stop and flash
       { const heavy = ev.type==='hitHQ' || (ev.dmg||0) >= 8;
         if(ev.type==='hit') impactSquash(targetEl, ev.dmg||0);
         const cd1 = ev.type==='hit' ? cd1Slam(ev, targetEl, cd1K) : cd1Finale(ev); // CD1: a big blow's weight; the felling blow's slow motion
-        if(heavy && !cd1) hitStop(70);
+        if(ev.type==='hitHQ' && !cd1) hitStop(70);
         if(heavy && cd1 !== 2) try{ Ambience.duck(0.45, 350); }catch(e){} }
       if(ev.type==='hit' || ev.type==='hitHQ') maybeEmote(ev.attUid, 'attack'); // 2026-10-08 emotes
       if(ev.type==='hit' && ev.targetUid!=null) EMOTE_LAST_HIT.set(String(ev.targetUid), {by:ev.attUid, round:(matchState && matchState.round) || 0});
@@ -63143,9 +63158,8 @@ function renderVfxForEvent(ev){
         { const bon = ev.type === 'hit' ? fightSafe(()=> ui14HitBonus(ev), 'ui14HitBonus') : null; // UI14 (JJ3): Cull and the like show their bonus as a second hit
           const vn = ev.type === 'hit' ? fightSafe(()=> ui32VenomOnly(ev), 'ui32VenomOnly') : 0; // UI32 (2026-11-07, owner 18:53 #2): a Venomous hit that does no damage shows the Venom it added, not "0"
           if(vn > 0){ const tel = boardCardEl(ev.targetUid); if(tel){ try{ recoilEl(tel, 0.6); floatText(tel, TX('ui.en7-float-poison', {n: vn}), 'poison'); SoundKit.poisonApply(); }catch(e){} } }
-          else flashDmg(ev.targetUid, bon ? ev.dmg - bon.n : ev.dmg, ev.armorBlocked, ev.dmgType, ev.crit && !ev.ambush, ev.mods, ev.attDefId, cd1S ? (cd1K ? 'kill' : 1) : 0); // + the mark (DN, 2026-10-22); + the attacker, a Fencer's 🤺 (GD2); + CD1's slam
+          else flashDmg(ev.targetUid, bon ? ev.dmg - bon.n : ev.dmg, ev.armorBlocked, ev.dmgType, ev.crit && !ev.ambush, ev.mods, ev.attDefId, cd1S ? (cd1K ? 'kill' : 1) : 0, vrC); // + the mark (DN, 2026-10-22); + the attacker, a Fencer's 🤺 (GD2); + CD1's slam
           if(vn <= 0 && ev.type === 'hit' && Array.isArray(ev.mods) && ev.mods.includes('feeble')) try{ vfx7Feeble(boardCardEl(ev.attUid)); }catch(e){} // 2026-12-07 (package VFX1207): Feeble's sag
-          if(vn <= 0) try{ vfx7Hit(boardCardEl(ev.targetUid), ev.dmg, {crit: ev.crit && !ev.ambush, blocked: ev.armorBlocked, type: ev.dmgType}); }catch(e){} // 2026-12-07 (package VFX1207): the blow's size on the target
           if(vn <= 0) try{ vfxcImpact(ev); }catch(e){} // 2026-12-07 (package VFXC): Ambush's slashes, Fencing's cross
           if(vn <= 0 && ev.crit && !ev.ambush) try{ vfxcCaveEcho(boardCardEl(ev.targetUid), true); }catch(e){} // 2026-12-07 (package VFXC, prop-26): a crit's echo ring in a cave
           if(bon) ui14BonusHitVfx(ev.targetUid, bon); }

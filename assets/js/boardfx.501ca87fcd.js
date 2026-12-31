@@ -2643,4 +2643,49 @@ function vfxhEvent(ev, env, o, rm){
       if(rm) M.vfxgFlash([k ? stillH(k, 'broodkeeper') : tileOf(t)], '#f2f2ff'); else M.broodTend(k, t, o); }); return false; }
   return false;
 }
+css('vr1', `.fxv-film{position:absolute; display:block; overflow:hidden; pointer-events:none; contain:strict; z-index:25;} .fxv-film > canvas{display:block; image-rendering:pixelated;} .fxv-film ~ .dmg-float .df-burst{visibility:hidden;}`);
+const VR_C = {bleed: ['#ffe3dc', '#ff4638', '#96101e'], physical: ['#ffffff', '#ffe08a', '#f08a2c'], heat: ['#fff6c0', '#ffb02e', '#e23a16'], cold: ['#ffffff', '#bdeaff', '#3f9fe8'], shock: ['#ffffff', '#fff06a', '#f5a800'], poison: ['#f0ffb8', '#93e34c', '#35851f'],
+  acid: ['#fbffc0', '#d4ee3a', '#7d9a12'], decay: ['#e8d8c0', '#a08060', '#54402e'], water: ['#ffffff', '#9fdcff', '#2f86d6'], magic: ['#ffffff', '#e0b0ff', '#9546ff'], steel: ['#ffffff', '#d3dfec', '#7f90a8'], crit: ['#ffffff', '#ffe45c', '#ff5a1f'], bark: ['#f3e2bd', '#b98a54', '#6a4526'], dust: ['#fff6e2', '#e6d3ab', '#b39a70']};
+const VR_RIM = '#2a140c';
+function vrPaint(kind, k, up, n, s){
+  const C = VR_C[kind] || VR_C.physical, R = Math.ceil(13*k), N = 2*R + 1, out = []; let q = s*7919 + 17; const rn = ()=> (q = (q*1103515245 + 12345) & 0x7fffffff)/0x7fffffff;
+  const S = v=> v*k, bits = Array.from({length: n}, (_, i)=>{ const rise = kind === 'heat' ? -1 : kind === 'acid' || kind === 'decay' ? 1 : up, a = (i + .5)/n*Math.PI + (rn() - .5)*.5;
+    return {x: Math.cos(a)*S(3), y: 0, vx: Math.cos(a)*S(3.2 + rn()*2.4), vy: rise*Math.sin(a)*S(2.4 + rn()*2.6), c: C[1 + (i%2)], w: k > 1.2 && i%3 === 0 ? 2 : 1}; }), g = S(kind === 'poison' ? -.5 : kind === 'heat' ? -.35 : 1.05);
+  for(let f = 0; f < 6; f++){ const a = new Array(N*N).fill(0), p = (x, y, c)=>{ x = Math.round(x) + R; y = Math.round(y) + R; if(x >= 0 && y >= 0 && x < N && y < N) a[y*N + x] = c; };
+    const disc = (x0, y0, r, c)=>{ for(let y = -r; y <= r; y++) for(let x = -r; x <= r; x++) if(Math.abs(x) + Math.abs(y) <= r) p(x0 + x, y0 + y, c); };
+    const ring = (x0, y0, r)=>{ for(let y = -r; y <= r; y++) for(let x = -r; x <= r; x++){ const d = Math.hypot(x, y); if(d <= r + .3) p(x0 + x, y0 + y, d > r - .9 ? C[2] : C[1]); } p(x0 - r*.4, y0 - r*.4, C[0]); };
+    const ray = (t, r0, r1, w, o)=>{ const cx = Math.cos(t), cy = Math.sin(t); if(cy > .5) r1 *= k > 1.3 ? .5 : .62;   for(let r = r0; r <= r1; r += .4){ const u = (r - r0)/Math.max(1, r1 - r0), h = Math.max(.5, w*(1 - u)/2), z = o && o.zig ? (Math.floor(r/S(2.2))%2 ? 1 : -1)*S(.9) : 0, b = o && o.bend ? r*r/S(o.bend) : 0;
+      for(let j = -h; j <= h; j += .5) p(cx*r - cy*(j + z), cy*r + cx*(j + z) + b, C[u < .4 ? 0 : u < .75 ? 1 : 2]); } };
+    const gash = (o, x0, x1, w)=>{ for(let x = x0; x <= x1; x += .4){ const m = 1 - Math.abs((x - (x0 + x1)/2)/((x1 - x0)/2)); for(let j = 0; j <= w*m; j += .5) p(S(x), S(x*.62*-up + o) + j, C[m > .6 ? 0 : m > .3 ? 1 : 2]); } };
+    const grow = f === 1 ? 1 : 1.12, from = f === 1 ? 1.5 : 6;
+    if(f === 0) disc(0, 0, Math.round(S(3.4)), C[0]);
+    else if(f < 3){
+      if(kind === 'poison' || kind === 'acid' || kind === 'decay') [[-4, 1, 2.2], [3.5, -2, 3], [1.5, 4.5, 1.6], [-2, -5, 1.6], [6, 3, 1.2]].forEach(([x, y, r])=> ring(S(x*(f === 1 ? .85 : 1.35)), S(y*(f === 1 ? .85 : 1.35) + (kind === 'poison' ? -1 : 1)*(f - 1)*2), Math.max(1, Math.round(S(r*(f === 1 ? 1 : .8))))));
+      else if(kind === 'heat') for(let i = 0; i < 5; i++) ray(-Math.PI/2 + (i - 2)*.48, S(from), S([7, 9, 11, 9, 7][i]*grow), S(3.4));
+      else if(kind === 'water') for(let i = 0; i < 5; i++){ const t = -Math.PI/2 + (i - 2)*.55, r = S([8, 8, 9, 8, 8][i]*grow); ray(t, S(from), r, S(1.6), {bend: 34}); disc(Math.cos(t)*r, Math.sin(t)*r + r*r/S(34), Math.max(1, Math.round(S(.9))), C[1]); }
+      else if(kind === 'cold') for(let i = 0; i < 6; i++){ const t = Math.PI/6 + i*Math.PI/3; ray(t, S(from), S(9.5*grow), S(1.5)); [1, -1].forEach(d=>{ const r = S(5.6*grow); for(let j = 0; j <= S(2.8); j += .5) p(Math.cos(t)*r + Math.cos(t + d*1.05)*j, Math.sin(t)*r + Math.sin(t + d*1.05)*j, C[1]); }); }
+      else if(kind === 'shock') for(let i = 0; i < 4; i++) ray(-Math.PI/2 + .4 + i*Math.PI/2, S(from), S(11*grow), S(1.9), {zig: 1});
+      else if(kind === 'bleed'){ [-2.8, 2.8].forEach(o=> f === 1 ? gash(o, -9, 9, S(2.6)) : (gash(o, -10, -4, S(1.4)), gash(o, 4, 10, S(1.4)))); }
+      else for(let i = 0; i < 8; i++){ const long = i%2 === 0; ray(i*Math.PI/4 + (kind === 'magic' ? Math.PI/8 : 0), S(from), S((long ? 11.5 : kind === 'steel' ? 4 : 7)*grow), S(long ? 3 : 2.2)); }
+      if(f === 1 && kind !== 'poison' && kind !== 'acid' && kind !== 'decay' && kind !== 'bleed') disc(0, 0, Math.round(S(2.4)), C[0]); }
+    if(f > 1 && f < 6) bits.forEach(b=>{ const t = f - 1, x = b.x + b.vx*t*(1 - t*.07), y = b.y + b.vy*t + g*t*t*.5; if(f === 5 && b.w === 1 && b.c === C[2]) return; for(let i = 0; i < b.w; i++) for(let j = 0; j < b.w; j++) p(x + i, y + j, b.c); });
+    const o = a.slice(); for(let y = 0; y < N; y++) for(let x = 0; x < N; x++) if(!a[y*N + x] && ((x && a[y*N + x - 1]) || (x < N - 1 && a[y*N + x + 1]) || (y && a[(y - 1)*N + x]) || (y < N - 1 && a[(y + 1)*N + x]))) o[y*N + x] = VR_RIM;
+    out.push(o); }
+  return {N, f: out};
+}
+const VR_FILMS = new Map();
+function vrFilm(key, paint){ let f = VR_FILMS.get(key); if(f) return f; const d = paint(), c = document.createElement('canvas'), g = c.getContext('2d'); c.width = d.N*d.f.length; c.height = d.N;
+  d.f.forEach((a, i)=> a.forEach((col, j)=>{ if(col){ g.fillStyle = col; g.fillRect(i*d.N + j%d.N, (j/d.N) | 0, 1, 1); } })); f = {c, N: d.N, n: d.f.length}; VR_FILMS.set(key, f); return f; }
+function vrRun(host, f, px, x, y, ms){
+  const b = document.createElement('i'), c = document.createElement('canvas'), W = f.N*px, T = ms.reduce((a, v)=> a + v, 0); let at = 0; b.className = 'fxv-film'; b.setAttribute('aria-hidden', 'true');
+  c.width = f.c.width; c.height = f.N; c.getContext('2d').drawImage(f.c, 0, 0); c.style.cssText = `width:${W*f.n}px; height:${W}px;`;
+  b.style.cssText = `width:${W}px; height:${W}px; left:${x}; top:${y}; margin:${-W/2}px 0 0 ${-W/2}px;`; b.append(c); host.append(b);
+  const kf = ms.map((v, i)=>{ const k = {transform: `translateX(${-i*W}px)`, offset: at/T, easing: 'step-end'}; at += v; return k; }).concat({transform: `translateX(${-(ms.length - 1)*W}px)`, offset: 1});
+  const a = c.animate(kf, {duration: T}); a.onfinish = a.oncancel = ()=> b.remove(); setTimeout(()=> b.remove(), T + 600); return b; }
+const VR_SIZE = d=> d >= 13 ? 2 : d >= 8 ? 1.7 : d >= 4 ? 1.2 : .85, VR_BITS = d=> d >= 8 ? 13 : d >= 4 ? 8 : 5;
+let vrN = 0;
+M.contact = function(el, o){ o = o || {}; const d = o.dmg || 0, sp = speedOf(o), low = o.level === 'low';
+  const kind = o.blocked ? 'steel' : VR_C[o.type] && o.type !== 'physical' ? o.type : o.crit ? 'crit' : 'physical', k = o.blocked ? 1 : Math.min(2.2, VR_SIZE(d) + (o.kill ? .25 : 0) + (o.crit ? .3 : 0)), n = Math.round((VR_BITS(d) + (o.kill ? 7 : 0))*(o.level === 'high' ? 1 : .6));
+  const v = vrN++ % 3, up = o.up ? -1 : 1, f = vrFilm(['hit', kind, k.toFixed(2), up, n, v].join(), ()=> vrPaint(kind, k, up, n, v)), ms = [34, Math.max(34, o.stop || 50), 50, 55, 55, 60].map(t=> t/sp);
+  vrRun(el, f, 4, (50 + (d < 8 ? [-7, 6, 0][v] : 0)) + '%', d < 8 ? '33%' : '30%', low ? ms.slice(0, 3) : ms); return 1; };
 })(typeof window !== 'undefined' ? window : globalThis);

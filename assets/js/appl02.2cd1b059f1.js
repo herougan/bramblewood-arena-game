@@ -7852,8 +7852,8 @@ function impactSquash(el, dmg){
   const away = b ? ((r.top + r.height/2) < (b.top + b.height/2) ? -1 : 1) : 1;
   const k = Math.min(1, 0.45 + (dmg||1)/10);
   gsap.timeline()
-    .to(tile, {scaleX:1 + 0.07*k, scaleY:1 - 0.09*k, y:away*6*k, duration:0.06, ease:'power2.out'})
-    .to(tile, {scaleX:1, scaleY:1, y:0, duration:0.38, ease:'elastic.out(1, 0.45)', clearProps:'transform'});
+    .set(tile, {scaleX:1 + 0.09*k, scaleY:1 - 0.11*k, y:away*7*k})
+    .to(tile, {scaleX:1, scaleY:1, y:0, duration:0.4, ease:'elastic.out(1, 0.45)', clearProps:'transform'});
 }
 function recoilEl(el, power){
   if(!el) return;
@@ -8194,8 +8194,7 @@ function vfx7Death(el){
 }
 function cd1Slam(ev, el, kill){
   if(!el || !cd1IsSlam(ev, kill)) return 0;
-  if(!cd1Calm()) hitStop(cd1StopMs(ev.dmg, kill));
-  if(vfx7Draws()){ cd1Flash(el, kill); cd1Kick(el, ev.dmg, kill); }
+  if(vfx7Draws()) cd1Kick(el, ev.dmg, kill);
   return 1;
 }
 function cd1TileHTML(kind){ return CD1_TILE_LIVE[kind] ? `<span class="cd1-tile cd1-t-${kind}" aria-hidden="true"></span>` : ''; }

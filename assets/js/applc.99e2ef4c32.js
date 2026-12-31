@@ -674,6 +674,7 @@ const VFX7_MAPS = {mq:'map2', mc:'map5', mo:'map11', m5:'map17', mpd:'map20', mt
 const VFX7_HIT_C = {physical:'#ffe6b8', fire:'#ff9a4a', heat:'#ff9a4a', water:'#8fd0ff', ice:'#cfeeff', cold:'#cfeeff', poison:'#9be36d', lightning:'#fff08a', electric:'#fff08a', dark:'#b98cff', holy:'#fff2b0', earth:'#c8aa80'};;
 const vfx7HitAt = {a:[]};;
 const vfx7Q = {a:[]};;
+const VR_FLASH = {heat:'#ffd98a', cold:'#dff4ff', water:'#d3ecff', shock:'#fff9b8', poison:'#dcffae', acid:'#f2ffb0', decay:'#e0c9a6', magic:'#efd6ff'};;
 const cd1KickAt = {t:0};;
 const CD1_TILE_LIVE = {deepWater:1, lava:1, spores:1, highGround:1, camouflage:1, stage:1};;
 const vfxcLive = {a:[]};;

@@ -1274,7 +1274,6 @@ M.onEvent = function(ev, env){
       env.at(ev.quake ? 60 : hitMs, ()=> M.IMPACT[ev.dmgType](tgt));
     if(T === 'hit' && low){ const f = hitFactor(ev, defs);
       if(f !== 1) env.at((ev.quake ? 60 : hitMs) + 40, ()=>{ const t2 = el(ev.targetUid) || tgt; if(f === 0) M.immuneHit(t2); else if(f < 1) M.resistHit(t2); else M.weakHit(t2); }); }
-    if(T === 'hit' && (ev.dmg || 0) >= 8 && !ev.armorBlocked && high && env.once('heavyshock' + ev.targetUid)) env.at(hitMs + 80, ()=>{ const t2 = el(ev.targetUid); if(t2) M.heavyShock(t2, {cards:rowCards(t2).filter(x=> x !== t2)}); });
     if(ev.crit && !ev.ambush && med){ const fa = factionOf(defs[ev.attDefId]); if(fa) env.at(hitMs, ()=> M.critSparks(tgt, {colors:fa.sparks})); }
     if(T === 'hitHQ' && ev.fork && med) env.at(Math.max(0, hitMs - 140), ()=> M.prongCastle(att, castle, {kind:ev.prong, delay:140}));
     if(ev.ambush && att && med) M.ambushStrike(att, tgt);
