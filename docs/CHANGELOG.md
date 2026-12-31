@@ -1,3 +1,13 @@
+## 2026-12-31 Package VILLAGE2, step 1: the village is the main menu (owner 12-30 17:42)
+- **Players:** past the tutorial, Home is a painted village. It starts as a clearing with one fire and one staked plot ("Camp · 0/2 wins"); six places stand up as fights open them (Camp, Market, Notice Board, Library, Arena, Tavern), each grows once more later, and the whole place changes age four times: The Estate (Map 11), The Hamlet (15), The Village (20), The Town (30, with a lighthouse and a statue of the card you play most). A fight you won but have not opened yet says "Open the Market".
+- **The next fight is one tap** (was two): the bar at the foot has its card, its name and Fight. The Tavern, the Guild and the ranking are one tap closer, the dungeons one further (on the Notice Board); the bars are boards of the scene's own wood here, and a closed door is not shown.
+- **A gold lantern** hangs on a sign, in the bar and on your picture when something there is yours, free and ready: an egg, a finished notice, a Trek or raid reward, an achievement. Never for offers or stock. It leads to the page that lit it.
+- **Night** has its own pictures: lit doors, fireflies, the lighthouse's beam. An old save finds everything standing; one light runs down the road, once.
+- **The menu before it** is one setting away: Settings, Main Menu, List. Layouts "Top bar" and "Home tiles" keep theirs. Camp > Village is gone (it is this page now).
+- **Weight:** the whole scene is 43 KB of pictures (two files); the start downloads NN KB more.
+- **Refers to:** (a) Hearthstone Mercenaries' village, Darkest Dungeon's hamlet · (b) Peak-end rule, visibility of system status (Nielsen).
+- **Code:** `arena_app.js` block VILLAGE2 (what stands, what is lit, the shell), `bramblewood-village.js` (the scene, late group `village`), `tools/art/village_pack.py` (kit and layout to two sheets and the numbers; `--check`). Test: `tests/village2-2026-12-31.js`; states to look at: `docs/design/village2/shoot.js`.
+
 ## 2026-12-31 Package OPT14: the card table is built once
 - **Players:** a tap on a tab and the opening of a fight no longer build the whole card table again (5-10 ms here, 20-40 on a phone 4x slower; up to seven times in the session's first fight). The first download is 18 KB smaller: a depth picture nothing has read since 10-12 is out.
 - **Code:** `baseCardDefs` keeps the big layer (every card at the player's level) until the signature, a live edit or a save changes it; `invalidateCardDefs(true)` renews only a fight's own cards on top. `cheat2FightStart` asks for the table once. Test: `tests/opt14-2026-12-31.js`.
