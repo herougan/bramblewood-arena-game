@@ -3976,6 +3976,20 @@
    "updated": "2026-12-31T14:58:11",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "BALROAD18",
+   "kind": "package",
+   "branch": "balroad18",
+   "worktree": "/home/claude/wt-balroad18",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T15:23:18",
+   "updated": "2026-12-31T15:23:18",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

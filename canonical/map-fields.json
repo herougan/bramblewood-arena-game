@@ -3675,7 +3675,8 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "caveArmor"
+       "caveArmor",
+       "homeArmor"
       ]
      }
     },
@@ -3751,7 +3752,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeTithe"
+       "homeArmor"
       ]
      }
     },
@@ -4457,7 +4458,8 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "tunnelers"
+       "tunnelers",
+       "homeMend"
       ]
      }
     },
@@ -4476,7 +4478,8 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "tunnelers"
+       "tunnelers",
+       "homeMend"
       ]
      }
     },
