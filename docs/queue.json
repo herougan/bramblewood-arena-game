@@ -4368,6 +4368,20 @@
    "updated": "2027-01-01T06:01:41",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "FACTIONKIT2",
+   "kind": "package",
+   "branch": "FACTIONKIT2-m",
+   "worktree": "/home/claude/wt-FACTIONKIT2-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T06:06:01",
+   "updated": "2027-01-01T06:06:01",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

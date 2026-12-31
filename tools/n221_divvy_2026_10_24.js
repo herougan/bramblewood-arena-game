@@ -102,7 +102,7 @@ const PLAN = {
        ideas: ['Terror Bird (extinct phorusrhacid, Pounce + Speed)', 'Glyptodont (extinct cart-sized armadillo, Armor + Shield Call)', 'Megalania (extinct giant monitor, Poison + Rage)'],
        base: ['Terror Bird', 'Glyptodont'], features: []},
   39: {name: 'The Last Savanna', biome: 'savanna', idea: 'Savanna Reaches grown ancient: the giants the hyenas follow.',
-       held: [], carry: ['marula-elephant', 'savanna-cheetah', 'springbok-pronker', 'spitting-cobra', 'rabid-jackal'], unsorted: [],
+       held: ['springbok-pronker' /* 2027-01-01 (HPBACK1): in fights only, no pack gives it */], carry: ['marula-elephant', 'savanna-cheetah', 'spitting-cobra', 'rabid-jackal'], unsorted: [],
        ideas: ['Deinotherium (extinct tusked elephant, Siege + Armor)', 'Sivatherium (extinct giraffe kin, Sweep + Speed)', 'Chalicotherium (extinct clawed browser, Rage + Armor)'],
        base: ['Deinotherium', 'Sivatherium'], features: []},
   40: {name: 'The Grove of the Dragon-Turtle', biome: 'old grove (owner-led)', idea: 'The boundary: N22-1 builds Maps 40+ one at a time with the owner (idea, work it through, owner confirms, concrete, art). Seed only: the Grovebearer Dragon-Turtle held here (DV5), Legendary revealed, the first world boss of the every-10-maps run, the dinosaur era.',

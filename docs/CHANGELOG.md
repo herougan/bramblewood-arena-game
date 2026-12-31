@@ -36,6 +36,14 @@ A script played a new player's whole way on the built page (name, side, both les
 - **Other languages:** guide tips were half English ("Fliegend: Dodges half von all attacks from units without Fliegend"); skill and status tips, the reward window, a title won, the rival's line, defeat quotes and the swap question are whole sentences again. The Wandering Traveller speaks 12 languages.
 - **Refers to:** (a) Clash Royale's and Marvel Snap's first minutes · (b) Hick's law, one thing at a time; visibility of system status (Nielsen).
 - **Code:** `showToast` / `toastTurn` (one queue decides who speaks; a scene waits for a message, too: `s1lBusy`), `storyGuideArrive`, `passiveTipCandidates`, `queueMultiDeckSwap`. The walk: `docs/design/firsthour2/walk.js`; list, times and pictures: `docs/design/firsthour2-log-2026-12-31.md`. Test: `tests/firsthour2-2026-12-31.js`. Decisions FIRSTHOUR2-1 to -4.
+## 2027-01-01 Package FACTIONKIT2: the Hummingbirds start as strong as the Otters
+- **Players:** the Hummingbirds' two tutorial cards changed: Nectar Sipper 3/4 with Wait 1 (was 2/3), Sunthroat Courier 2/4 that acts at once (was 2/5 with Wait 1). A new Hummingbird player's untouched deck now wins 70% of Thicket Swarm and 71% of Farm Raid (was 44% and 36%; the Otters 67% and 60%). The Thistle Baron plays Meadow Rabbits for Honey Bees and is a little gentler (34% to 39%, target 40).
+- **Gap** Hummingbirds to Otters, both decks never edited, 400 games a fight on three seeds, Maps 0 to 4: -19 / -7 / -1 / -8 / -2 points before, -2 / -4 / +6 / -5 / +3 now. Not even fight by fight: 0-3 favours the Hummingbirds by about 12, Map 0's last fight the Otters by about 15. FACTIONKIT2-1.
+- **PT1-1:** an untouched deck wins 1-3 / 1-4 / 1-5 at 79 / 72 / 31% (Otters) and 74 / 68 / 28% (Hummingbirds), all above half the target.
+- **Measured on the way:** without Flying the Hummingbirds would win 25 points less on Maps 0-4, so Flying keeps its price. The starting decks and the live tutorial row are unchanged.
+- **Also:** Ashen X (39-7) has Shield 39 (was 20, BALROAD18-10). Tool: `tools/factionkit2/kit_2027_01_01.js`. The Hummingbird comparison decks of 12-25 (`gd4-hb`) are older than this week's cards: rebuild before use.
+- **Golden fights:** 171 of 39,920 changed, all with one of four cards whose numbers moved since the last golden (these two, the Springbok's list and the Rinkhals of the batch) or a random deck holding one.
+
 ## 2027-01-01 Package JOURNEY1: two stories told by three cards each (owner C-2)
 - **Player:** Otter Kit, Otter Ferryman, Rivergate Consul, and Greyplume Fledgling, Sunthroat Courier, Sunspire Choirmother show "Their story" on their card page: three portraits and a line each, unmet ones dark. With both stories on one board the Otter says one line, once a fight.
 - Also: the chromatic look button and the collection level line now read in all languages (COLLECT1A joined two texts in one line).

@@ -15318,7 +15318,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mf": 16
+     "mf": 12
     }
    },
    "source": "pack",
@@ -15900,7 +15900,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mf": 4,
+     "mf": 8,
      "mtut": 1
     }
    },
@@ -16348,9 +16348,9 @@
    "firstMap": 11,
    "body": {
     "cost": 0,
-    "wait": 1,
+    "wait": 0,
     "attack": 2,
-    "health": 5,
+    "health": 4,
     "dmg": "physical",
     "resist": []
    },
@@ -21393,14 +21393,14 @@
    "animalGroup": "hummingbird",
    "subtype": null,
    "faction": "hummingbirds",
-   "size": "tiny",
+   "size": "small",
    "stage": 2,
    "firstMap": 11,
    "body": {
     "cost": 0,
-    "wait": 0,
-    "attack": 2,
-    "health": 3,
+    "wait": 1,
+    "attack": 3,
+    "health": 4,
     "dmg": "physical",
     "resist": []
    },
