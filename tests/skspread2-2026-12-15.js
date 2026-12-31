@@ -7,11 +7,11 @@
 'use strict';
 const S = require('../tools/skspread1_2026_12_06.js');
 const FIRST = { // map: [new skills in its first fight, why]
-  4: [2, 'Lilypad Reach: its list is 9 cards and the 2-A-1 pool holds 3 cards without Wet; the first-clear Grass Snake (Thanatosis) stays, the other Wet cards fill the deck (SKPREM1-3: new pond cards wait for the owner)'],
+  4: [2, 'Lilypad Reach: its list is 8 cards (FOLD11: the owner took the Water Vole off); 2-A-1 gives the Lotus Frog (Wet) and fields the Beaver Builder (Water Bolt), and the cards with neither are too strong for a first fight'],
   5: [0, 'Gannet Cliffs: its one premiere, Dogfighter, rides only on cards above the first fight\'s road rarity cap'],
   22: [0, 'Map 22: its premiere, Hibernate, rides only on cards above the first fight\'s road rarity cap'],
   25: [0, 'Map 25: every premiere rides only on cards above the first fight\'s road rarity cap'],
-  27: [2, 'Map 27: every card of its list carries a premiere; the first fight cannot reach 5 different cards on one skill (Haste: 2 cards); On Hit Embolden left with the Meerkat Sentry (MAPRM2 2026-12-24)'],
+  // 27: back to 1 (2026-12-31, FOLD11): the Trebuchet Crew's fight 65-1 shows Puncture alone
   // 23, 33: back to 1 (2026-12-31, BALROAD18b): 62-1 fields the Sea Hare (Common, Daunt) and 70-1 the Glass Octopus (Rare since the Rare share, Mimic)
   // 40: back to 1 (2026-12-19, REPRICE1219): 20-1's Rimeheart Colossus (Huge) swapped for a Snow Owl Sentinel (no new skill), so Loyal (Pack Mule) is its one new skill
   // 37: back to 1 (2026-12-24, MAPRM2-ROAD): 72-1 Ice Floe fields two Glasswing Moths (Common, Brittle) for two Ice Crawlers, so Brittle is its one new skill
