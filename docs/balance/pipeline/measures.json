@@ -252825,6 +252825,93 @@
    "statBase": 17.4,
    "measuredAt": "2026-12-31T17:18:33.349Z",
    "seconds": 1116
+  },
+  "global@killers|momentum": {
+   "key": "momentum",
+   "ctx": "global@killers",
+   "bramble": 15,
+   "id": "momentum",
+   "class": "keyword",
+   "kind": "measure",
+   "n": true,
+   "nCards": 7,
+   "cards": [
+    "otter-scout",
+    "ice-crevasse-wolf",
+    "coral-reef-shark",
+    "great-barracuda",
+    "swordbill-challenger",
+    "fossa-ambusher",
+    "gloomcanopy-harpy"
+   ],
+   "fights": 1000,
+   "converged": true,
+   "stages": [
+    {
+     "fights": 1000,
+     "m": 0.6827,
+     "lo": 0.4633,
+     "hi": 0.8527
+    }
+   ],
+   "fingerprint": "91f5b13d3e73",
+   "canonRate": {
+    "m": 0.0214,
+    "lo": 0.0193,
+    "hi": 0.0234
+   },
+   "statRate": {
+    "m": 0.0221,
+    "lo": 0.019,
+    "hi": 0.025
+   },
+   "kappa": {
+    "m": 1.0333,
+    "lo": 0.8985,
+    "hi": 1.159
+   },
+   "placebo": {
+    "effects": {
+     "skill2Placebo": true
+    },
+    "gain": 0.0024,
+    "worthStat": {
+     "m": 0.1093,
+     "lo": -0.1326,
+     "hi": 0.3008
+    }
+   },
+   "test": {
+    "effects": {
+     "momentum": true
+    },
+    "gain": 0.0136,
+    "worth": {
+     "m": 0.635,
+     "lo": 0.4573,
+     "hi": 0.8294
+    },
+    "worthRuler": {
+     "m": 0.6827,
+     "lo": 0.4633,
+     "hi": 0.8527
+    },
+    "worthStat": {
+     "m": 0.6145,
+     "lo": 0.4259,
+     "hi": 0.8096
+    },
+    "price": 1.5,
+    "net": -0.8173,
+    "verdict": "over-priced",
+    "between": [
+     "shell 2 (0.57)",
+     "quick (2.23)"
+    ]
+   },
+   "statBase": 23.67,
+   "measuredAt": "2026-12-31T17:48:02.957Z",
+   "seconds": 1361
   }
  }
 }

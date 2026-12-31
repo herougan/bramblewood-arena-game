@@ -1,0 +1,64 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "price",
+ "status": "ok",
+ "started": "2026-12-31T18:02:03.125Z",
+ "finished": "2026-12-31T18:02:03.219Z",
+ "durationSec": 0.1,
+ "args": [
+  "--dry",
+  "--keys-file",
+  "/tmp/claude-br18b/f/keys2.json",
+  "--pkg",
+  "BALROAD18b"
+ ],
+ "head": "dabc1b6f8",
+ "inputs": {
+  "table": "canonical/skill-costs.json",
+  "since": null,
+  "keys": [
+   "global|global@killers|momentum"
+  ],
+  "newReadings": [],
+  "fittedWith": 0,
+  "bramble": 15,
+  "pkg": "BALROAD18b",
+  "constantsBefore": {
+   "cap2SScale": 0.5,
+   "flying": null,
+   "evasive": 1.18,
+   "shadow": 1.1
+  },
+  "setConst": {},
+  "dry": true,
+  "halfMiss": {}
+ },
+ "counts": {
+  "new readings": 0,
+  "held or skipped": 0,
+  "entries named": 0,
+  "set": 0,
+  "kept": 0,
+  "listed": 0,
+  "table entries changed": 0
+ },
+ "changed": [],
+ "flagged": [
+  {
+   "id": "global|global@killers|momentum",
+   "why": "no reading at bramble 15 in the store"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 0
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/state/price-plan.json",
+  "canonical/skill-costs.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/price-2027-01-01-0202.json"
+}

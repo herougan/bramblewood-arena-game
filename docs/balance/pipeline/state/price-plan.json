@@ -2,19 +2,7 @@
  "_about": "PRICESTEP1 price step: one row per table entry the new readings name (tools/pipeline/price.js)",
  "since": null,
  "keys": [
-  "global|momentum",
-  "global|momentum=1"
+  "global|global@killers|momentum"
  ],
- "rows": [
-  {
-   "id": "momentum",
-   "kind": "skill",
-   "k": 0.149,
-   "pts": [
-    "momentum 0.22 [0.13, 0.33] @1000 vs 1.5",
-    "momentum=1 0.22 [0.13, 0.33] @1000 vs 1.5"
-   ],
-   "verdict": "kept: reads nothing on the vanilla carriers (every reading <= 0.3)"
-  }
- ]
+ "rows": []
 }
