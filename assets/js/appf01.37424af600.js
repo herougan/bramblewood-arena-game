@@ -2231,7 +2231,6 @@ function tideSceneSet(m, k){
   m._tideScene = {k, from: cur ? cur.k : 'none', at: cur ? Date.now() : 0, tilt: tideRiseTilt()};
 }
 function guidedStepsFor(m){ const st = Math.min(2, (m && m.tutorialStage) || 1); return GUIDED_STEPS.filter(g=> (g.stage||1) === st); }
-function statusTipText(emo, k){ const s = STATUS_KEYWORDS.find(x=> x.k === k); return emo + ' ' + _t(s.name) + ': ' + _t(s.text); }
 function maybeShowCoachTip(){
   const m = matchState;
   if(m && m.fxLib) return;
@@ -2361,7 +2360,6 @@ function res3BabyCardDef(type){
   const bi = babyRewardInfo(type), egg = getCardDefs()[res3EggCardId(bi.type) || ''] || {};
   return Object.assign({}, egg, {id: 'res3-baby-' + bi.type, name: TX('results.res3-baby-name', {type: bi.name}), icon: bi.icon, art: (getCardDefs()[NEST_BABY_ART[bi.type]] || {}).art || null  , artUrl: null, image: null, effects: {}, rarity: 'rare'});
 }
-function uxgBump(k){ try{ const o = JSON.parse(localStorage.getItem(UXG_KEY) || '{}'); o[k] = (o[k] || 0) + 1; localStorage.setItem(UXG_KEY, JSON.stringify(o)); }catch(e){} }
 function loot1Roll(m, events, rnd){
   if(!loot1Eligible(m) || !Array.isArray(events)) return; rnd = rnd || Math.random; const L = m.loot1 || (m.loot1 = {drops: [], gold: 0, shards: 0, paid: false});
   events.forEach(ev=>{ if(L.paid || L.drops.length >= LOOT1.max || !ev || ev.type !== 'death' || ev.side !== 'B' || ev.revives || ev.uid == null || rnd() >= LOOT1.chance) return;
@@ -2826,7 +2824,6 @@ function collScore(ids, s){
   let gems = 0; try{ Object.values(myCardSockets || {}).forEach(o=> Object.values(o || {}).forEach(k=> String(k).split('+').forEach(g=>{ if(g) gems += /2$/.test(g) ? 7 : 5; }))); }catch(e){}
   return ids.reduce((t, id)=> t + cardPoints(id), 0) + gems + s.on.length * 2;
 }
-function collNextHTML(c){ return `<span>${escapeHtml(TX('ui.col-level', {n: c.level}))}</span> · <span>${escapeHtml(TX('ui.col-next', {n: c.next - c.score, m: c.level + 1}))}</span>`; }
 function res3GrantLevelReward(k, L, quiet){
   if(k === 'leaves'){ Object.entries(RES4_LEVEL_LEAVES).forEach(([c, v])=> grantCurrency(c, v)); if(!quiet) try{ showToast('⭐ ' + TX('ui.res4-lt-leaves-toast', {n: L, gold: RES4_LEVEL_LEAVES.gold, dust: RES4_LEVEL_LEAVES.dust}), 'ok'); }catch(e){} return; }
   if(!armouryOpen()){ holdPackForArmoury({kind:'res3level', id:k, level:L}); return; }

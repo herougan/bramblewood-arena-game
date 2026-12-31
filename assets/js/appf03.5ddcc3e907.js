@@ -859,9 +859,6 @@ function rollDailyQuest(day, slot, roll){
   const k = kinds[Math.floor(r()*kinds.length)], goal = k.goals[QUEST_RANKS.indexOf(rank)];
   return {id:`dq-${slot}-${roll}`, slot, roll, counter:k.counter, goal, rank, label:k.label(goal)};
 }
-function noticeDoorsHTML(){
-  const L = noticeDoors(); return L.length ? `<nav class="vl-doors${L.length > 2 ? ' is-many' : ''}" aria-label="${escapeAttr(TX('ui.uiux1c-places'))}">${L.map(x=> `<button type="button" class="vl-door" data-vl-door="${x.k}"${x.lit ? ` aria-label="${escapeAttr(vlT('lit', {place: _t(x.name)}))}"` : ''}><span class="vl-door-art" aria-hidden="true">${x.art}</span><span><b>${escapeHtml(_t(x.name))}</b>${x.lit ? '<small class="is-lit">Claim</small>' : x.sub ? `<small>${escapeHtml(x.sub)}</small>` : ''}</span>${x.lit ? VL_LAMP : ''}</button>`).join('')}</nav>` : '';
-}
 function mo1FillSlot(def){ const i = CONQUEST_MAPS.findIndex(m=> m.id === def.id); if(i < 0){ CONQUEST_MAPS.push(def); return; }
   delete def.sub; delete def.parent; delete def.entry; def.unlockAfter = CONQUEST_MAPS[i].unlockAfter; CONQUEST_MAPS[i] = def; }
 function towerTargetBR(f){ return TOWER_BR_START + TOWER_BR_STEP * (f - 1); }

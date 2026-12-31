@@ -504,6 +504,7 @@ function stackSync(){ try{
   if(dock){ dock.classList.toggle('is-under', busy); if(!busy && !dock.classList.contains('is-tip')) stackPlace(dock, dock.querySelector('.dlg-lines')); }
   if(ban) ban.classList.toggle('is-under', busy || !!(dock && dock.querySelector('.dlg-line')) || !stackPlace(ban));
 }catch(e){} }
+function s1lBusy(){ try{ return !!(storyWindowUp() || document.querySelector('#toastHost .toast')   || mapTitleHold() || window.__pl2MapReturnBusy || (matchState && !matchState.over) || (window.StoryUI && StoryUI.staging && StoryUI.staging()) || dialoguesPending.size); }catch(e){ return false; } }
 function storyBaronBark(m){
   if(!m || !m.conquestNode || m.conquestNode.mapId !== 'mf' || m.conquestNode.nodeId !== '1-5') return;
   const g = bossGimmickDefOf('thistlePrick'), r = matchFieldRules(m) || {}, E = m.engine, side = r.bossSide === 'A' ? 'A' : 'B';
@@ -707,14 +708,6 @@ function grantSkirmishKitItem(energy, rng){
 }
 function medalTier(counter, value){ const m = STAT_MEDALS.find(x=> x.counter===counter); let t = -1; if(m) m.steps.forEach((s,i)=>{ if(value>=s) t = i; }); return t; }
 function claimableErrandCount(){ try{ return loadErrands().active.filter(x=> errandProgress(x) >= x.goal).length; }catch(_){ return 0; } }
-function noticeDoors(){
-  const out = [], add = (k, art, name, sub, lit, go)=> out.push({k, art, name, sub, lit, go}), on = f=>{ try{ f(); }catch(e){} };
-  on(()=>{ if(res4TrailOpen()) add('trek', '🚐', TX('ui.res4-trail-name'), res4TrailTier(res4TrailState().pts) + '/' + TRAIL_TIERS, res4TrailClaimable() > 0, ()=> switchTab('trail')); });
-  on(()=>{ const keys = dailyDungeonsOpen(); if(keys || dungeonsTabOpen()) add('dungeons', areaSpriteHTML('dungeon', '🗝️'), 'Dungeons', keys ? '🗝️ ' + dungeonTicketsLeft() : '', false, ()=> keys || tabOpen('raid') ? openDungeonsFromKey() : homeGo('play', 'dungeons')); });
-  on(()=>{ const d = tabOpen('raid') && featureUnlocked('raid') && liveRaidDefs()[0]; if(!d) return; const st = currentRaidStateFor(d); add('raid', areaSpriteHTML('raid', '🐲'), raidTabLabel(), st.total ? '❤️ ' + Math.max(0, Math.min(100, Math.round(100 * st.remaining / st.total))) + '%' : '', liveRaidDefs().some(x=> raidClaimsFor(x).length), ()=> homeGo('play', 'raid')); });
-  on(()=>{ const p = homePlaces().find(x=> x.k === 'murgle'); if(p) add('murgle', p.ico, p.label, '', false, p.go); });
-  return out;
-}
 function loadPvpStdDecks(){ try{ return JSON.parse(localStorage.getItem(PVP_STD_DECKS_KEY)||'[]') || []; }catch(e){ return []; } }
 function loadResumeSnapshot(){
   try{ const snap = JSON.parse(localStorage.getItem(RESUME_KEY)||'null'); if(!snap || !snap.players || !RESUMABLE_MODES.has(snap.mode)) return null;
@@ -995,22 +988,6 @@ function gdRenderCoopBar(){
   const line = m.resolving ? '' : pend && !CoopM.seatDone(T, m.coop.seat) ? TX('ui.coop2-pending') : myDone ? (waitingFor.length ? TX('ui.coop2-waiting', {names: waitingFor.map(gdSeatName).join(', ')}) : '') : TX('ui.coop2-your-turn');
   const part = `<span class="coop-chip dg1-part-chip">${escapeHtml(TX('ui.ar3-floor', {n: T.floorIdx + 1, total: gdPartCount(T.typeId)}))} · ${escapeHtml(TX('ui.u3-turn', {n: Math.max(1, T.round - (T.partStart || 1) + 1) + '/' + CoopM.partTurns(T.typeId, T.floorIdx)}))  } · ${escapeHtml(gdFloorName(T.floorIdx, T.typeId))}</span>`;
   bar.innerHTML = `<span class="coop-chips">${part}${chips}</span>${line ? `<small class="coop-line">${escapeHtml(line)}</small>` : ''}`;
-}
-function startTipTicker(el, tips){
-  if(!el || el.dataset.ticking) return; el.dataset.ticking = '1';
-  const list = tips || GAME_TIPS;
-  const order = tips ? list.slice() : list.slice().sort(()=> Math.random() - .5);
-  let i = 0;
-  const show = ()=>{
-    if(!el.isConnected) return;
-    if(document.hidden || fxaud2InMatch()){ setTimeout(show, 2000); return; }
-    const next = order[i++ % order.length];
-    const out = el.querySelector('.tip-line:not(.tip-out)');
-    if(out){ try{ out.style.translate = getComputedStyle(out).translate; }catch(e){} out.classList.add('tip-out'); setTimeout(()=> out.remove(), 450); }
-    setTimeout(()=>{ if(!el.isConnected) return; const line = document.createElement('span'); line.className = 'tip-line'; line.textContent = next; el.appendChild(line); }, out ? 280 : 0);
-    setTimeout(show, 14000);
-  };
-  show();
 }
 function rarityAtLeastRare(r){
   const d = RARITY_DEFS.find(x=> x.key === r), key = d ? (d.as || d.key) : 'common';
@@ -2687,12 +2664,6 @@ function wireAboutYou(){
     savePersonal(p); checkBirthdayGift();
   };
   m.addEventListener('change', save); d.addEventListener('change', save);
-}
-function journeyStripHTML(id){
-  const side = [0, 1].find(i=> JOURNEY3.some(p=> p[i] === id)); if(side == null) return '';
-  const defs = getCardDefs(), met = seenCardIds();
-  return `<div class="j3" role="group" aria-label="${escapeAttr(TX('ui.j3-title'))}"><b>${escapeHtml(TX('ui.j3-title'))}</b><ol>${JOURNEY3.map(p=>{ const c = p[side], d = defs[c]; if(!d) return ''; const m = c === id || met.has(c);
-    return `<li class="${m ? '' : 'j3-unmet'}"><button type="button" data-j3="${c}"${c === id ? ' aria-current="true"' : ''}${m && c !== id ? '' : ' disabled'} aria-label="${escapeAttr(m ? d.name : TX('ui.j3-unmet'))}">${cardIcoHTML(m ? d : Object.assign({}, d, {name: ''}), true)}</button><span>${escapeHtml(m ? TX('ui.j3-' + c) : TX('ui.j3-unmet'))}</span></li>`; }).join('')}</ol></div>`;
 }
 function res3LevelRewardName(k){ if(k === 'card') return TX('ui.res3-lt-card'); if(k === 'faction') return (FACTION_PACKS[myFactionPackIdSafe()] || {}).name || TX('ui.res3-lt-faction');
   if(k === 'leaves') return TX('ui.res4-lt-leaves', {gold: RES4_LEVEL_LEAVES.gold, dust: RES4_LEVEL_LEAVES.dust});

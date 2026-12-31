@@ -608,6 +608,7 @@ const DECK_PROMPT_FLOORS = [
   {level:1600, floor:'heroic'},
   {level:2600, floor:null},
 ];;
+const UXG_KEY = 'bramblewood_uxg_seen_v1';;
 const CHEST1_CUR_RARITY = {gold: 'common', dust: 'uncommon', gems: 'rare', blossoms: 'uncommon', metal: 'uncommon', food: 'common'};;
 const SK3_STATUS_FIELD = {silence:'silenced', stymie:'stymied', exhaust:'exhaust', petrify:'petrifyLeft', magnet:'grounded', stench:'stench', smokeScreen:'smoke', vulnerable:'shocked'};;
 const UI32_LOG_FIELD = {tide: 'ui.ui32-log-tide-soak', drain: 'ui.ui32-log-drain'};;
