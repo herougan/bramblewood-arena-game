@@ -121,7 +121,7 @@ const OPEN = `(async()=>{ adminModeEnabled = true; liveCards['ore-smelter-mole']
       ok(r.out === '1,2,3,4,5,5' && r.low === 0 && r.before === 5, `page: each ore gain lights one more glint, five at most (${r.out}); none at Low (${r.low})`); }
     await level(pg, 'low'); ok(await pieces(`vfxdScree(${card('snow-leopard')}); vfxdStreak(${card('chamois-leaper')}, 300); vfxdGlints(${card('ore-smelter-mole')}, 3)`, '.fx1206', 500) === 0, 'page: at Low the skill looks draw nothing'); await level(pg, 'high');
     // the text pops (coordinator): a chain pill, a status word, two numbers and a miss word on one card, 60 ms apart; each seeked to its true age 250 ms after the last; no two overlap
-    { const r = await pg.evaluate(async()=>{ document.querySelectorAll('.dmg-float, .fx1206').forEach(e=> e.remove()); const el = document.querySelector('.board-card[data-defid="chamois-leaper"]'), uid = el.dataset.uid, born = [];
+    { const r = await pg.evaluate(async()=>{ if(typeof bwLateAll === 'function') await bwLateAll(); if(typeof bwFx === 'function') await bwFx(); document.querySelectorAll('.dmg-float, .fx1206').forEach(e=> e.remove()); const el = document.querySelector('.board-card[data-defid="chamois-leaper"]'), uid = el.dataset.uid, born = [];
         const add = fn=>{ const before = new Set(document.querySelectorAll('.dmg-float, .fx1206.vfxc-tag')); const t = performance.now(); fn(); document.querySelectorAll('.dmg-float, .fx1206.vfxc-tag').forEach(e=>{ if(!before.has(e)) born.push([e, t]); }); };
         const sleep = ms=> new Promise(r=> setTimeout(r, ms));
         add(()=> vfxcChain({type:'chainLightning', targetUid:uid, uids:[1, 2]})); await sleep(60); add(()=> floatText(el, '💫 Stunned!', 'debuff')); await sleep(60);

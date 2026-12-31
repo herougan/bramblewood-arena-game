@@ -3,6 +3,7 @@
 //   task file: {"variants": [{"id": "s0", "cmd": ["tools/card_balance.js", "400", ...], "files": ["docs/balance/bal25/"]}]}     files = path prefixes to bring back when the command wrote them
 //   take <rows.jsonl>                 writes every file at its own path        take <rows.jsonl> --into <dir>     as <dir>/<task>/<basename> (tasks that write the same path)
 'use strict';
+require('../lib/gzfs.js'); // 2026-12-25 (TESTDEBT7): docs/balance measures may be .gz
 const fs = require('fs'), path = require('path'), cp = require('child_process'), zlib = require('zlib'), ROOT = path.resolve(__dirname, '..', '..'), argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
 const walk = p => { const a = path.join(ROOT, p); if (/\/$/.test(p)) return fs.existsSync(a) ? [].concat(...fs.readdirSync(a, { withFileTypes: true }).map(e => walk(p + e.name + (e.isDirectory() ? '/' : '')))) : []; return fs.existsSync(a) ? [p] : []; };
 if (argv[0] === 'run') { const L = JSON.parse(fs.readFileSync(path.resolve(ROOT, arg('variants')), 'utf8')).variants.filter(v => !arg('only') || arg('only').split(',').includes(v.id)).filter((v, i) => i % +arg('of', 1) === +arg('shard', 0)), out = path.resolve(arg('out')); fs.appendFileSync(out, '');

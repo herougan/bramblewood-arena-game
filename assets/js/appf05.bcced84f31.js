@@ -967,7 +967,7 @@ function loadXp(){ try{ const x = JSON.parse(localStorage.getItem(XP_KEY)||'null
 function soonCheckMilestones(){
   if(typeof window === 'undefined') return;
   clearTimeout(milestoneCheckTimer);
-  milestoneCheckTimer = setTimeout(()=>{ try{ checkXpMilestones(); }catch(e){} try{ dopaAchvCheck(); }catch(e){}   }, 700);
+  milestoneCheckTimer = setTimeout(()=>{ try{ checkXpMilestones(); }catch(e){} whenLate(()=>{ try{ dopaAchvCheck(); }catch(e){} });   }, 700);
 }
 function dopaPump(){
   clearTimeout(dopaQT); if(!dopaQ.length) return;

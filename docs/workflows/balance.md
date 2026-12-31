@@ -2,6 +2,9 @@
 
 For the budget formula, card retunes, the road and difficulty curves, raid tuning and win-rate measurement. The owner wants the strongest model for balance work.
 
+
+**Who does what (owner 2026-12-31 20:04: "your pass is for general design. I will do fine tuning."):** our pass sets the general shape: fights within 10 points of their target, legal and varied decks, no wall. A card he edited keeps exactly his numbers and skills; the enemy decks move around it. No extra rounds for the last points.
+
 ## Balancing roadmap (owner, 2026-11-03 09:39)
 In this order; each step settles before the next leans on it, and a later step never re-opens an earlier one without the owner:
 1. **Skill balance** — the skill prices (budget formula, `canonical/skill-costs.json`). Budget changes can always come later without re-fitting (owner 09:39 on BAL14-3: "We can always change the budget (skill balance) but we don't need do anything").

@@ -12,13 +12,13 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x'
 const js = fs.readdirSync(path.join(ROOT, 'assets/js')), appF = js.find(f=> /^app\./.test(f)), grpF = js.find(f=> /^grp-vfxreel\./.test(f));
 ok(!!grpF, 'the reel is its own script'); const app = require('./lib/built-page.js').appText({raw: true}), grp = grpF ? rd('assets/js/' + grpF) : '';
 ok(rd('index.html').includes('assets/js/' + grpF) && !/FXLAB_INVENTORY|BwVfxReel = \{/.test(app), 'the app names the script and holds none of it');
-{ const src = rd('arena_app.js'), a = src.indexOf('function adminReelBtn('), b = src.indexOf('function renderHome()', a); ok(a > 0 && b - a < 3000, 'the app script grows by under 3,000 characters (' + (b - a) + ')'); }
+{ const src = rd('arena_app.js'), a = src.indexOf('function adminReelBtn('), b = src.indexOf('// VILLAGE2:BEGIN', a); ok(a > 0 && b - a < 3000, 'the app script grows by under 3,000 characters (' + (b - a) + ')'); }
 const inv = JSON.parse(rd('docs/effects-inventory-2026-10-15.json')).filter(e=> e.status === 'live').map(e=> e.id);
 
 (async()=>{
   const S = await L.serve(), b = await L.launch();
   async function session(o){ const ctx = await b.newContext({viewport: {width: 390, height: 844}, reducedMotion: o.reduce ? 'reduce' : 'no-preference'}), pg = await ctx.newPage(), s = {pg, ctx, errs: [], reqs: []};
-    await pg.addInitScript(L.INIT); pg.on('pageerror', e=> s.errs.push(String(e).slice(0, 200))); pg.on('request', r=> s.reqs.push(r.url()));
+    await pg.addInitScript(L.INIT + "localStorage.setItem('bramblewood_main_menu', 'list');" /* VILLAGE2: in the village the reel is a row of your own menu */); pg.on('pageerror', e=> s.errs.push(String(e).slice(0, 200))); pg.on('request', r=> s.reqs.push(r.url()));
     await pg.goto('http://127.0.0.1:' + S.port + '/index.html', {waitUntil: 'load'}); await pg.waitForFunction('typeof switchTab === "function"'); await pg.waitForTimeout(1500);
     await pg.evaluate(on=>{ setAdminMode(on); switchTab('home'); }, !!o.admin); await pg.waitForTimeout(300); return s; }
   const fetched = s=> s.reqs.filter(u=> /grp-vfxreel/.test(u)).length;

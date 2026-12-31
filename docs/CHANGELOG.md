@@ -23,7 +23,7 @@
 - **A gold lantern** hangs on a sign, in the bar and on your picture when something there is yours, free and ready: an egg, a finished notice, a Trek or raid reward, an achievement. Never for offers or stock. It leads to the page that lit it.
 - **Night** has its own pictures: lit doors, fireflies, the lighthouse's beam. An old save finds everything standing; one light runs down the road, once.
 - **The menu before it** is one setting away: Settings, Main Menu, List. Layouts "Top bar" and "Home tiles" keep theirs. Camp > Village is gone (it is this page now).
-- **Weight:** the whole scene is 43 KB of pictures (two files); the start downloads NN KB more.
+- **Weight:** the whole scene is 43 KB of pictures (two files); the first download grows by 6 KB (1.382 to 1.388 MB), the scene's own file is 10 KB after it. No start waits for a late file: the hidden dungeon key and a tile label had made every save with open dungeons read them all.
 - **Refers to:** (a) Hearthstone Mercenaries' village, Darkest Dungeon's hamlet · (b) Peak-end rule, visibility of system status (Nielsen).
 - **Code:** `arena_app.js` block VILLAGE2 (what stands, what is lit, the shell), `bramblewood-village.js` (the scene, late group `village`), `tools/art/village_pack.py` (kit and layout to two sheets and the numbers; `--check`). Test: `tests/village2-2026-12-31.js`; states to look at: `docs/design/village2/shoot.js`.
 
