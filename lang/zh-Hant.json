@@ -7559,5 +7559,13 @@
  "What can be inside": "裡面可能有什麼",
  "Chance for each card": "每張卡的機率",
  "Turn it over": "翻過來",
+ "Sort the book by": "圖鑑分類方式",
+ "By map": "按地圖",
+ "By pack": "按卡包",
+ "{n} met · {count} owned · {all} in all": "見過 {n} · 擁有 {count} · 共 {all}",
+ "Fight {n}": "戰鬥 {n}",
+ "Map reward": "地圖獎勵",
+ "Not met yet: {where}": "尚未見過：{where}",
+ "You own every card here": "這裡的卡牌已全部擁有",
  "The world opens up: tap the map's name to pick another map, or 🧭 to see them all.": "世界展開了：點地圖名稱可換一張地圖，點 🧭 可查看全部。"
 }

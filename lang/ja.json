@@ -7559,5 +7559,13 @@
  "What can be inside": "中に入っているかも",
  "Chance for each card": "カード1枚ごとの確率",
  "Turn it over": "裏返す",
+ "Sort the book by": "図鑑の並び方",
+ "By map": "マップ別",
+ "By pack": "パック別",
+ "{n} met · {count} owned · {all} in all": "遭遇 {n}・所持 {count}・全 {all}",
+ "Fight {n}": "戦闘 {n}",
+ "Map reward": "マップ報酬",
+ "Not met yet: {where}": "未遭遇：{where}",
+ "You own every card here": "ここのカードはすべて所持",
  "The world opens up: tap the map's name to pick another map, or 🧭 to see them all.": "世界が広がりました：マップ名をタップすると別のマップを選べます。🧭 で全体を見られます。"
 }

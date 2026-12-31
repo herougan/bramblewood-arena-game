@@ -7560,5 +7560,13 @@
  "What can be inside": "들어 있을 수 있는 것",
  "Chance for each card": "카드 한 장당 확률",
  "Turn it over": "뒤집기",
+ "Sort the book by": "도감 정렬 기준",
+ "By map": "지도별",
+ "By pack": "팩별",
+ "{n} met · {count} owned · {all} in all": "발견 {n} · 보유 {count} · 전체 {all}",
+ "Fight {n}": "전투 {n}",
+ "Map reward": "지도 보상",
+ "Not met yet: {where}": "아직 못 만남: {where}",
+ "You own every card here": "이곳의 카드를 모두 보유",
  "The world opens up: tap the map's name to pick another map, or 🧭 to see them all.": "세계가 열렸습니다: 지도 이름을 누르면 다른 지도를 고를 수 있고, 🧭를 누르면 모두 볼 수 있습니다."
 }

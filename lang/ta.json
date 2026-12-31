@@ -7560,5 +7560,13 @@
  "What can be inside": "உள்ளே என்ன இருக்கலாம்",
  "Chance for each card": "ஒவ்வொரு அட்டைக்கும் வாய்ப்பு",
  "Turn it over": "திருப்பு",
+ "Sort the book by": "புத்தகத்தை வரிசைப்படுத்து",
+ "By map": "வரைபடப்படி",
+ "By pack": "பொதிப்படி",
+ "{n} met · {count} owned · {all} in all": "{n} பார்த்தவை · {count} உங்களுடையவை · மொத்தம் {all}",
+ "Fight {n}": "போர் {n}",
+ "Map reward": "வரைபடப் பரிசு",
+ "Not met yet: {where}": "இன்னும் பார்க்கவில்லை: {where}",
+ "You own every card here": "இங்குள்ள எல்லா அட்டைகளும் உங்களிடம் உள்ளன",
  "The world opens up: tap the map's name to pick another map, or 🧭 to see them all.": "உலகம் திறக்கிறது: வேறு வரைபடத்தைத் தேர்வுசெய்ய வரைபடத்தின் பெயரைத் தட்டுங்கள், எல்லாவற்றையும் காண 🧭 தட்டுங்கள்."
 }

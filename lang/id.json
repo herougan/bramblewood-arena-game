@@ -7559,5 +7559,13 @@
  "What can be inside": "Isi yang mungkin",
  "Chance for each card": "Peluang tiap kartu",
  "Turn it over": "Balikkan",
+ "Sort the book by": "Urutkan buku menurut",
+ "By map": "Per peta",
+ "By pack": "Per paket",
+ "{n} met · {count} owned · {all} in all": "{n} dilihat · {count} dimiliki · {all} semuanya",
+ "Fight {n}": "Duel {n}",
+ "Map reward": "Hadiah peta",
+ "Not met yet: {where}": "Belum dilihat: {where}",
+ "You own every card here": "Semua kartu di sini milik Anda",
  "The world opens up: tap the map's name to pick another map, or 🧭 to see them all.": "Dunia terbuka: ketuk nama peta untuk memilih peta lain, atau 🧭 untuk melihat semuanya."
 }

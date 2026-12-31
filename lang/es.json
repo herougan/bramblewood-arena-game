@@ -7558,5 +7558,13 @@
  "What can be inside": "Qué puede haber dentro",
  "Chance for each card": "Probabilidad por carta",
  "Turn it over": "Dar la vuelta",
+ "Sort the book by": "Ordenar el libro por",
+ "By map": "Por mapa",
+ "By pack": "Por sobre",
+ "{n} met · {count} owned · {all} in all": "{n} vistas · {count} tuyas · {all} en total",
+ "Fight {n}": "Combate {n}",
+ "Map reward": "Premio del mapa",
+ "Not met yet: {where}": "Aún sin ver: {where}",
+ "You own every card here": "Tienes todas las cartas de aquí",
  "The world opens up: tap the map's name to pick another map, or 🧭 to see them all.": "El mundo se abre: toca el nombre del mapa para elegir otro, o 🧭 para verlos todos."
 }

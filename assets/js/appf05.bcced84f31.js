@@ -184,6 +184,12 @@ function ambienceKindForMatch(m){
 function codexViewModeStored(){ const m = uiSticky('codexView').mode; return m === 'full' ? 'full' : m === 'grid' ? 'compressed' : 'album'; }
 function applyFxLevel(){ try{ document.documentElement.dataset.fx = fxLevelShown();   }catch(e){} }
 function fxAutoEnabled(){ try{ return localStorage.getItem(FX_AUTO_KEY) !== 'off'; }catch(e){ return true; } }
+function vs1RibbonsHTML(slots, sections, shown){
+  return `<nav class="cx-ribbons" aria-label="${escapeAttr(TX('ui.codex-go-to-section'))}"><div class="cx-ribbons-in">${slots.map(s=>{ const at = sections.find(x=> x.key === s.key);
+    if(!at) return '<span class="cx-rb-gap" aria-hidden="true"></span>';
+    const on = shown.includes(s.key);
+    return `<button type="button" class="cx-rb${on ? ' cx-rb-on' : ''}" data-ribbon="${at.page}" title="${escapeAttr(s.label)}" aria-label="${escapeAttr(s.label)}"${on ? ' aria-current="true"' : ''}><span aria-hidden="true">${escapeHtml(s.sign || '✦')}</span><b aria-hidden="true">${s.no == null ? '' : s.no}</b></button>`; }).join('')}</div></nav>`;
+}
 function artPosStyle(d){ const n = artPosOf(d); return n === null ? '' : ` data-apy style="--apy:${n}; object-position:50% ${n}%"`; }
 function battlefieldMapClass(m){
   const override = loadBattlefieldBgOverride();

@@ -242,6 +242,28 @@ function installFxStylePicks(){
     Object.keys(M).forEach(k=>{ const t = M[k]; if(t && typeof t === 'object' && !Array.isArray(t)) Object.keys(t).forEach(j=>{ if(t[j] === base) t[j] = styled; }); });
   });
 }
+function vs1Shelf(){ return codexViewMode === 'album' && !codexFlatById && (codexFilter.shelf === 'map' || codexFilter.shelf === 'pack') ? codexFilter.shelf : ''; }
+function vs1Shelves(defs, shelf, visible){
+  const progress = loadConquestProgress(), reach = playerMapReach(), slots = new Map(), miss = new Map();
+  Object.keys(defs).forEach(id=>{
+    const d = defs[id];
+    if(d.test || d.token || d.cardType === 'materia' || (SPELLS_SHELVED && d.cardType === 'spell') || isEasterEgg(d) || isHofVariant(d)) return;
+    const seen = visible(id); if(!seen && [null, 'secret'].includes(cardObtainableFrom(d))) return;
+    const sec = vs1Section(d, shelf, progress, reach); if(!sec || (!seen && !sec.place)) return;
+    if(!slots.has(sec.key)) slots.set(sec.key, sec);
+    if(!seen && !adminModeEnabled){ if(!miss.has(sec.key)) miss.set(sec.key, []); miss.get(sec.key).push({id:'?' + id, where:sec.where, rank:sec.rank + '|' + String(d.numericId || 0).padStart(6, '0')}); }
+  });
+  miss.forEach(l=> l.sort((a, b)=> a.rank.localeCompare(b.rank, undefined, {numeric:true})));
+  return {slots:[...slots.values()].sort((a, b)=> cmpOrder(a.order, b.order)), miss};
+}
+function vs1SealCue(gridEl){
+  const seals = gridEl.querySelectorAll('[data-seal]'); if(!seals.length) return;
+  let had = []; try{ had = JSON.parse(localStorage.getItem('bramblewood_codex_sealed_v1')) || []; }catch(e){}
+  const fresh = [...seals].filter(el=> !had.includes(el.dataset.seal)); if(!fresh.length) return;
+  fresh.forEach(el=>{ el.classList.add('al-seal-new'); had.push(el.dataset.seal); });
+  try{ localStorage.setItem('bramblewood_codex_sealed_v1', JSON.stringify([...new Set(had)])); }catch(e){}
+  try{ SoundKit.woodKnock(); }catch(e){}
+}
 function artWarmAffordsAll(){
   try{ const c = navigator.connection; if(!c) return !(window.matchMedia && matchMedia('(pointer: coarse)').matches); return !(c.saveData || c.type === 'cellular' || /(^|-)(2g|3g)$/.test(c.effectiveType || '')); }catch(e){ return true; }
 }

@@ -18,7 +18,7 @@ process.on('exit', ()=>{ if(!ended){ console.log('  x the test stopped early (a 
 { const lines = app.split('\n').filter(l=> l.includes('BramblewoodPlaces'));
   ok(lines.length === 3, 'arena_app.js names BramblewoodPlaces on three lines: the switchTab hook and the two UISWEEP3 curtain lines (' + lines.length + ')'); // 2026-11-27 (UISWEEP3): was one; placeSwap / the latest-wins jump are the others
   const sw = app.slice(app.indexOf('\nfunction switchTab('), app.indexOf('\nfunction ui14SyncMapNav('));
-  ok(/BramblewoodPlaces\.enter\(tab, document\.getElementById\('view-' \+ tab\), \{from: currentTabBeforeSwitch, covered: covered === true\}\)/.test(sw), 'switchTab calls BramblewoodPlaces.enter(tab, #view-<tab>, {from}) after the screens draw');
+  ok(/BramblewoodPlaces\.enter\(tab, document\.getElementById\('view-' \+ tab\), \{from: currentTabBeforeSwitch, covered: covered === true, open: true\}\)/.test(sw), 'switchTab calls BramblewoodPlaces.enter(tab, #view-<tab>, {from}) after the screens draw');
   ok(sw.indexOf('BramblewoodPlaces.enter') > sw.indexOf("safeRender('Shop', renderShop)"), 'the hook runs after the renderers');
   ok(/open\(SCRATCH \+ "bramblewood-ui-places\.js"/.test(rd('assemble_arena.py')), 'assemble_arena.py bundles bramblewood-ui-places.js');
   ok(/bramblewood-ui-places\.js/.test(rd('tools/effects-lab/build.py')), 'the Effects Lab bundles it too');
@@ -63,11 +63,14 @@ function world(o){
   const doc = {documentElement: new El('html')};
   doc.head = doc.documentElement.appendChild(new El('head')); doc.body = doc.documentElement.appendChild(new El('body'));
   doc.createElement = t=> new El(t); doc.getElementById = id=> doc.documentElement.all().find(e=> e.id === id) || null;
+  doc.addEventListener = (t, f, c)=> listeners.push({on: 'document', t, f, cap: !!c}); // TRANSIT1: a tap anywhere ends an opening
+  doc.removeEventListener = (t, f)=>{ const i = listeners.findIndex(l=> l.on === 'document' && l.t === t && l.f === f); if(i >= 0) listeners.splice(i, 1); };
   const win = {document: doc, innerWidth: 1366, innerHeight: 860, Promise, Math, Object, Array, JSON, String, Number, Error,
     setTimeout: (f, ms)=>{ const id = ++tid; timers.set(id, {f, ms}); return id; }, clearTimeout: id=> timers.delete(id),
     addEventListener: (t, f, c)=> listeners.push({on: 'window', t, f, cap: !!(c && (c === true || c.capture))}),
     removeEventListener: (t, f, c)=>{ const cap = !!(c && (c === true || c.capture)); const i = listeners.findIndex(l=> l.on === 'window' && l.t === t && l.f === f && l.cap === cap); if(i >= 0) listeners.splice(i, 1); },
     MutationObserver: class { constructor(cb){ this.cb = cb; this.on = false; } observe(t, o){ this.target = t; this.opts = o; this.on = true; observers.push(this); } disconnect(){ this.on = false; } },
+    requestAnimationFrame: f=>{ const id = ++tid; timers.set(id, {f, ms: 16}); return id; },
     fxLevel: ()=> o.level || 'high', reducedMotion: ()=> !!o.reduced,
     SoundKit: new Proxy({}, {get: (t, k)=> (...a)=> sounds.push(k)})};
   win.window = win; vm.createContext(win); vm.runInContext(SRC, win);
@@ -154,7 +157,7 @@ const propsOf = list=>{ const s = new Set(); list.forEach(a=> a.frames.forEach(k
     ok(w.P.state().shopWatch && w.P.state().ambient === 'shop', 'the shop watches for the Premium switch');
     v.classList.add('is-premium-shop'); ok(w.layers().length === 1 && w.layers()[0].className.includes('bwp-premium') && w.P.state().ambient === 'premium', 'switching to Premium plays the pavilion and its ambience');
     w.P.skip(); v.classList.add('view-turn-fwd'); ok(w.layers().length === 0, 'other class changes play nothing');
-    v.classList.remove('is-premium-shop'); ok(w.layers().length === 1 && w.layers()[0].className.includes('bwp-shop'), 'back to the Shop plays the tent');
+    v.classList.remove('is-premium-shop'); ok(w.layers().length === 1 && /bwp-open bwp-shop/.test(w.layers()[0].className), 'back to the Shop opens the tent flaps (TRANSIT1)');
     w.P.enter('nest', w.view('nest'), {from: 'shop'}); ok(!w.P.state().shopWatch, 'leaving the shop stops watching'); }
   { const w = world(), v = w.view('stomp', 'stomp-scene'); w.P.enter('stomp', v, {from: 'home'}); const k = w.listeners.find(l=> l.t === 'keydown'); k.f({key: 'Tab'}); await w.settle();
     ok(w.layers().length === 0, 'a key press skips the gates'); }

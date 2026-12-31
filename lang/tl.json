@@ -7558,5 +7558,13 @@
  "What can be inside": "Ano ang puwedeng laman",
  "Chance for each card": "Tsansa sa bawat baraha",
  "Turn it over": "Baligtarin",
+ "Sort the book by": "Ayusin ang aklat ayon sa",
+ "By map": "Ayon sa mapa",
+ "By pack": "Ayon sa pack",
+ "{n} met · {count} owned · {all} in all": "{n} nakita · {count} sa iyo · {all} lahat",
+ "Fight {n}": "Laban {n}",
+ "Map reward": "Gantimpala",
+ "Not met yet: {where}": "Hindi pa nakikita: {where}",
+ "You own every card here": "Nasa iyo na ang lahat ng card dito",
  "The world opens up: tap the map's name to pick another map, or 🧭 to see them all.": "Bumubukas ang mundo: i-tap ang pangalan ng mapa para pumili ng iba, o ang 🧭 para makita lahat."
 }
