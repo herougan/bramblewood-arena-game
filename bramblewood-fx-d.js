@@ -1078,8 +1078,8 @@ M.BACKS = BACKS;
 M.cardBack = function(el, key){
   if(!el || !BACKS[key]) return el; css('backs', BACKS_CSS); css('foil-base', FOIL_BASE);
   el.className = el.className.replace(/\bfxd-back(-[\w]+)?\b/g, '').trim() + ' fxd-back fxd-back-' + key;
-  const crest = el.querySelector('.po2-back-crest') || el.querySelector('.fxd-crest');
-  if(crest) crest.textContent = BACKS[key].crest; else { const c = document.createElement('span'); c.className = 'fxd-crest'; c.textContent = BACKS[key].crest; el.appendChild(c); }
+  const crest = el.querySelector('.po2-back-crest, .fxd-crest, .dc-crest'); // 2026-12-31 (PACKART1): the Detail card's own crest too (a big acorn stayed under the faction's)
+  if(crest){ crest.classList.add('fxd-crest'); crest.textContent = BACKS[key].crest; } else { const c = document.createElement('span'); c.className = 'fxd-crest'; c.textContent = BACKS[key].crest; el.appendChild(c); }
   return el;
 };
 // ---- future frames by people / theme (lab concepts, 2026-10-15) ----

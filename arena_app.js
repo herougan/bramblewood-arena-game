@@ -70283,10 +70283,17 @@ function openPackAnimation(pack, opened, opts){
 function packOddsRows(pack){
   const defs = getCardDefs(), by = {}, add = (k, v)=>{ k = packRarityClass(k); by[k] = (by[k] || 0) + v; };
   const slots = pack.slots || [[0, 1]], total = slots.reduce((t, x)=> t + x[1], 0), top = packJackpotIds(pack, defs), j = top.length ? PACK_JACKPOT_CHANCE : 0;
-  slots.forEach(([pool, n])=>{ const o = packOddsSummary(pool ? packSlotPack(pack, pool, n) : pack); Object.keys(o.by).forEach(k=> add(k, (1 - j) * n / total * o.by[k] / (o.tot || 1))); });
+  slots.forEach(([pool, n])=>{ const q = pool ? packSlotPack(pack, pool, n) : pack, o = packOddsSummary(q), by = o.packNo ? o.by : packDrawOdds(o, defs, q.cards || PACK_DEFAULT_CARDS), tot = o.packNo ? o.tot || 1 : 1; Object.keys(by).forEach(k=> add(k, (1 - j) * n / total * by[k] / tot)); });
   top.forEach(id=> add(defs[id].rarity, j / top.length));
   const met = Object.keys(by).filter(k=> by[k] > 0 && rarityRevealedForPlayer(k)).sort((a, b)=> RARITY_TIER_BANDS.indexOf(a) - RARITY_TIER_BANDS.indexOf(b)), rest = 1 - met.reduce((t, k)=> t + by[k], 0);
   return met.map(k=> [k, by[k]]).concat(rest > 1e-6 ? [[null, rest]] : []);
+}
+// a pack without a number (the Mystery Booster) draws its n cards by weight, no card twice, so its common ones run out: the mean share over the n draws (75% on the first Uncommon draw is 72% over five)
+function packDrawOdds(o, defs, n){
+  const num = {}, out = {}; o.pool.forEach(id=>{ const k = defs[id].rarity || 'common'; num[k] = (num[k] || 0) + 1; });
+  const w = {}; Object.keys(num).forEach(k=> w[k] = (o.by[k] || 0) / num[k]);
+  const draw = (i, p, num)=>{ const tot = Object.keys(num).reduce((t, k)=> t + num[k] * w[k], 0); if(i < n && tot > 0) Object.keys(num).forEach(k=>{ const q = p * num[k] * w[k] / tot; if(q > 0){ out[k] = (out[k] || 0) + q / n; draw(i + 1, q, Object.assign({}, num, {[k]: num[k] - 1})); } }); };
+  draw(0, 1, num); return out;
 }
 function openPackView(pack){
   const rows = packOddsRows(pack), name = k=> k ? rarityLabelOf(k) : '???', inside = TX('ui.pk-inside'), id = packPicId(pack);
