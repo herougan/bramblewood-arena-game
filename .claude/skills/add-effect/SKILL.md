@@ -11,7 +11,7 @@ Every improvement names what it refers to: (a) a best-in-breed game and (b) a pr
 
 ## Design
 - Effects are bubbly, obvious and distinct per mechanic. They queue; they never play at the same time.
-- Every new mechanic gets its own `SoundKit` cue, built only from `tone()`, `noise()` and the sweep primitives.
+- Every new mechanic gets its own `SoundKit` cue, built only from `tone()`, `noise()` and the sweep primitives. If it is a thing you could hold (wood, stone, cloth, metal, water), give it recorded takes as well (`docs/style-guideline.md` section 5, SOUND3).
 - Think contextually: no labels or popups that repeat what the position already says (style guide section 6).
 
 ## Where code goes

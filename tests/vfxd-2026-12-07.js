@@ -25,7 +25,7 @@ ok(!/filter\s*:|mix-blend-mode|infinite|iterations|backdrop-filter|getComputedSt
 const css = T.slice(T.indexOf('/* VFXD:BEGIN */'), T.indexOf('/* VFXD:END */'));
 ok(css.length > 400 && /\.dmg-float\.df-word\{[^\n]*\}\n\/\* VFXD:BEGIN \*\//.test(T), 'CSS: one VFXD block, directly after the VFXC block');
 ok(/\.vfxd-host\{[^}]*container-type:size/.test(css) && /\.vfxd-bub\{/.test(css) && /\.vfxd-lid\{/.test(css) && /\.vfxd-streak\{/.test(css) && /\.vfxd-glint\{/.test(css) && !/filter\s*:|mix-blend-mode|animation\s*:|:has\(|will-change/.test(css), 'CSS: the pieces; no filter, blend mode, CSS loop, :has or will-change');
-ok(/try\{ vfxdVfx\(ev\); \}catch/.test(A) && /mountainClimber\) vfxdScree\(el\)/.test(A.slice(A.indexOf('function vfx7Land('), A.indexOf('function vfx7Death('))), 'app: the hooks (renderVfxForEvent, a climber\'s landing in vfx7Land)');
+ok(/try\{ vfxdVfx\(ev\); \}catch/.test(A) && /mountainClimber\) vfxdScree\(el\)/.test(A.slice(A.indexOf('function vfx7Land('), A.indexOf('function vfx7Feeble('))), 'app: the hooks (renderVfxForEvent, a climber\'s landing in vfx7Land)');
 ok(/const dy0 = vfxcLaneY\(el\);/.test(A) && /const travel = 1;/.test(A) && /const lane = vfxcLane\(el\)/.test(A) && /vfxcLane\(el, still\)/.test(A), 'app: floatText and the chain pill take their start from the shared lanes');
 { const props = JSON.parse(rd('docs/design/vfx-proposals-2026-12-06.json')).entries; for(const i of [16, 17, 18, 20, 21, 22, 23]){ const e = props.find(x=> x.id === 'prop-' + i); ok(e && e.status === 'existing' && e.date === '2026-12-07' && /VFXD/.test(e.built || ''), `proposal prop-${i}: existing, 2026-12-07`); }
   ok(props.find(x=> x.id === 'prop-28').status === 'proposed', 'prop-28 stays proposed (turned down for performance)'); }

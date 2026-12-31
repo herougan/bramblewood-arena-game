@@ -184,6 +184,12 @@ enough," and don't add a mechanic with no sound at all. `SoundKit.stopAll()` alr
 in-flight cue at round end — a new cue with a long tail doesn't need its own cleanup, it inherits
 this for free as long as it's scheduled through `tone()`/`noise()`.
 
+**Recorded takes (2027-01-01, SOUND3).** A thing you could hold sounds like itself: cards, wood, stone, cloth, metal, coins, water
+come from recordings (`tools/audio/takes.json`: two to four takes a cue, layered, matched to the made cue's level). The made cue
+stays: it plays until the files are in, on a data saver, and quietly under the blows. Magic may stay made, or sit on a real bell or
+harp. To give a cue takes: add it to `takes.json`, run `python3 tools/audio/build_bank.py` and `compare_takes.py` (it lists faults),
+then the build. CC0 sources only, the licence file in `licenses/`, both files together under 1.2 MB.
+
 ## 6. Copy & naming
 
 Skill/passive names are simple — one or two words ("Hide", "Lunge", "Chained", "Swift"), not a name

@@ -1,5 +1,5 @@
 // Package VFX1207 (2026-12-07; proposals docs/design/vfx-proposals-2026-12-06.json): the field and map accents (arena_app.js VFX1207 block: VFX7_LOOKS, vfx7Burst), the core loop's
-// juice (vfx7Hit, vfx7Land, vfx7Death, vfx7End). Ids fun-vfx1207-<look>; key V7 (High), V7M (Medium), V7L (Low: nothing drawn), V7R (reduced motion: nothing drawn).
+// juice (vfx7Land, vfx7End; the hit sizes and the death are vfxrun1.js since 2027-01-01). Ids fun-vfx1207-<look>; key V7 (High), V7M (Medium), V7L (Low: nothing drawn), V7R (reduced motion: nothing drawn).
 (function(){
 const R = FXLAB.register;
 const LOOKS = [
@@ -59,16 +59,11 @@ LOOKS.forEach(([id, name, what])=> R({id:'fun-vfx1207-' + id, name, area:'field'
   {key:'V7M', label:'VFX1207 · Medium: about 60% of the sprites', play:ctx=>{ if(!ready()) return; vfx7Burst(id, box(ctx), {level:'med', salt:3}); return ctx.wait(3600); }},
   {key:'V7L', label:'VFX1207 · Low / reduced motion: nothing is drawn (the field\'s rule is in its pill and the log)', play:ctx=> ctx.wait(600)}]}));
 const hit = (id, name, trig, fn, ms)=> R({id:'fun-vfx1207-' + id, name, area:'combat-attack', trigger:trig, stage:'board', inGameHook:'renderVfxForEvent: ' + trig, variants:[
-  {key:'V7', label:'VFX1207 · High', play:ctx=>{ if(typeof vfx7Hit !== 'function') return; return keep(fn, 'high', ms, ctx); }},
-  {key:'V7M', label:'VFX1207 · Medium: rings only', play:ctx=>{ if(typeof vfx7Hit !== 'function') return; return keep(fn, 'med', ms, ctx); }},
+  {key:'V7', label:'VFX1207 · High', play:ctx=>{ if(typeof vfx7Land !== 'function') return; return keep(fn, 'high', ms, ctx); }},
+  {key:'V7M', label:'VFX1207 · Medium: rings only', play:ctx=>{ if(typeof vfx7Land !== 'function') return; return keep(fn, 'med', ms, ctx); }},
   {key:'V7L', label:'VFX1207 · Low / reduced motion: nothing extra (the number, flash and sound stay)', play:ctx=> ctx.wait(500)}]});
 const lv = l=>{ try{ localStorage.setItem('bramblewood_fx_level', l); if(typeof applyFxLevel === 'function') applyFxLevel(); }catch(e){} };
 const keep = (fn, l, ms, ctx)=>{ let was = null; try{ was = localStorage.getItem('bramblewood_fx_level'); }catch(e){} fn(ctx, l); return ctx.wait(ms).then(()=>{ if(was != null) lv(was); }); }; // the lab's own Effects level comes back
-hit('hit-medium', 'Hit size: a 4-7 damage blow', 'a hit of 4-7 damage: one ring on the target', (ctx, l)=>{ lv(l); vfx7Hit(ctx.board.foe[1], 5, {type:'physical'}); }, 700);
-hit('hit-heavy', 'Hit size: a heavy blow (8+)', 'a hit of 8+ damage: a bigger ring and a ray burst (High)', (ctx, l)=>{ lv(l); vfx7Hit(ctx.board.foe[1], 10, {type:'fire'}); }, 700);
-hit('hit-crit', 'Hit size: a critical blow', 'a crit: gold double ring and two ray bursts (High)', (ctx, l)=>{ lv(l); vfx7Hit(ctx.board.foe[1], 12, {type:'physical', crit:true}); }, 800);
-hit('hit-castle', 'Hit size: a castle blow', 'a hit on a castle: ring and ray burst on its tile', (ctx, l)=>{ lv(l); vfx7Hit(ctx.board.castleFoe, 6, {type:'physical', hq:true}); }, 700);
 hit('land', 'Card landing: dust under the card', 'a card lands on the board (playLandingImpact)', (ctx, l)=>{ lv(l); vfx7Land(ctx.board.mine[1], 20); }, 800);
 hit('feeble', 'Feeble: the attacker\'s soft sag', 'a Feeble unit\'s blow lands at half (hit mods include feeble)', (ctx, l)=>{ lv(l); vfx7Feeble(ctx.board.mine[1]); }, 900);
-hit('death', 'Death: ground ring and rising motes', 'a unit dies (deathVfx)', (ctx, l)=>{ lv(l); vfx7Death(ctx.board.foe[1]); }, 1000);
 })();

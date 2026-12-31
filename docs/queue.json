@@ -4382,6 +4382,62 @@
    "updated": "2027-01-01T06:06:01",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "VFXRUN1",
+   "kind": "package",
+   "branch": "VFXRUN1-m",
+   "worktree": "/home/claude/wt-VFXRUN1-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T06:33:13",
+   "updated": "2027-01-01T06:33:13",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "SOUND3",
+   "kind": "package",
+   "branch": "SOUND3-m",
+   "worktree": "/home/claude/wt-SOUND3-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T06:44:28",
+   "updated": "2027-01-01T06:44:28",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "EDITOR3",
+   "kind": "package",
+   "branch": "EDITOR3-m",
+   "worktree": "/home/claude/wt-EDITOR3-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T07:07:31",
+   "updated": "2027-01-01T07:07:31",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "EXFX1",
+   "kind": "package",
+   "branch": "EXFX1-m",
+   "worktree": "/home/claude/wt-EXFX1-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T07:10:15",
+   "updated": "2027-01-01T07:10:15",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
