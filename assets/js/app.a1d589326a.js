@@ -7907,6 +7907,10 @@ let forgeMode = 'upgrade';;
 let forgeEnteredAt = 0;;
 let forgeFlareTimer = null;;
 let forgeBenchOpen = false;;
+const MAT_LOOK = {'iron-shard':['earth', ()=> TX('ui.mat-use-iron')], 'tempering-stone':['earth', ()=> TX('ui.mat-use-temper')], 'river-pearl':['water', ()=> TX('ui.mat-use-pearl')],
+  'abyssal-ink':['water', ()=> TX('ui.mat-use-ink')], 'ember-core':['fire', ()=> TX('ui.mat-use-ember')], 'dragon-scale':['fire', ()=> TX('ui.mat-use-scale')], 'strange-materia':['arcane', ()=> TX('ui.mat-use-strange')],
+  ember:['fire'], tide:['water'], grove:['grove'], stone:['earth']};;
+let matWired = false;;
 const DRAGON_SCALE_NODES = [
   {map:'mg', key:'2-B-4', line:'A scale, warm as a hearthstone, wedged in the grotto rock behind the Keeper. Something huge squeezed through here once.',
     hint:'Smugglers\' Grotto. Whoever keeps the deepest cave keeps something warm behind it.'},

@@ -361,6 +361,7 @@ function nmRefit(){ document.querySelectorAll('.nm[data-est]').forEach(el=>{ con
 function amendCls(now, own){ now = Number(now)||0; own = Number(own)||0; return now > own ? 'amend-up' : now < own ? 'amend-down' : ''; }
 function cardTileHTML(d, opts){
   opts = opts||{};
+  if(d.cardType === 'materia' && !(opts.asCard || opts.live || opts.hand)) return matTileHTML(d, opts);
   const isCustom = !!liveCards[d.id];
   const locked = !!d.locked && !opts.inPlay;
   const [rA, rB] = rarityStops(d.rarity||'common');
@@ -2048,6 +2049,7 @@ function av1CineOmenSync(m){
   const key = (m.round || 1) + ':' + name, fresh = m._av1Omen !== key; m._av1Omen = key;
   BramblewoodCinematic.omen(name, host, {held: !fresh, quiet: !fresh, reduced: reducedMotion()});
 }
+function matKey(e){ if(e.key === 'Escape'){ matPopClose(); return; } if((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('mat-tap')){ e.preventDefault(); e.stopPropagation(); matPop(e.target); } }
 function scaleFlagKey(n){ return 'scale:' + n.map + ':' + n.key; }
 function scaleTrailComplete(){ return scalesFound().length >= DRAGON_SCALE_NODES.length; }
 function res3ForgeTabOpen(k, mapOverride){

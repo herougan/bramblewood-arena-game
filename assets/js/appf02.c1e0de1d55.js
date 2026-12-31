@@ -2021,7 +2021,7 @@ function fx9GuardSync(el, c){
   if(fxLevel() === 'none') return; void el.offsetWidth; el.classList.add(up ? 'gp-rise' : 'gp-fall'); el._fx9GpT = setTimeout(()=> el.classList.remove('gp-rise', 'gp-fall'), 650);
 }
 function fx9DragonArrive(el, opts){
-  opts = opts || {}; const card = el && el.closest ? (el.closest('.board-card') || el) : null, t = card && (card.querySelector('.card-tile') || card);
+  opts = opts || {}; const card = el && el.closest ? (el.closest('.board-card') || el) : null, t = card && (card.querySelector('.card-tile, .mat-tile') || card);
   if(!t || !t.isConnected || !t.animate || !fxAtLeast('low')) return Promise.resolve();
   const bf = (opts.host && opts.host.nodeType ? opts.host : null) || card.closest('.battlefield') || document.getElementById('battlefieldEl');
   const n = fx9DragonArrive.n = (fx9DragonArrive.n == null ? Math.floor(Math.random()*4) : fx9DragonArrive.n + 1), dir = FX9_DRAGON_DIRS.includes(opts.dir) ? opts.dir : FX9_DRAGON_DIRS[n % 4];
@@ -2111,6 +2111,15 @@ function fxHook(name, ...args){
 }
 function av1CineFight(m){ return !!(m && m.players && !m.raidFull && !m.coop && !m.fxLib && !m.testKit && m.mode !== 'tutorial' && m.mode !== 'liveRanked' && typeof BramblewoodCinematic === 'object'); }
 function forgeBaseDef(id){ return (id in liveCards ? liveCards[id] : CARD_DEFS_BASELINE[id]) || getCardDefs()[id]; }
+function matPop(el){
+  const key = el.getAttribute('data-mat'), m = matInfo(key), was = document.getElementById('matPop'); matPopClose(); if(!m || (was && was._for === el)) return;
+  const p = document.createElement('div'); p.id = 'matPop'; p.className = 'mat-pop'; p.setAttribute('role', 'status'); p._for = el;
+  p.innerHTML = `<b>${escapeHtml(m.name)}</b><span>${escapeHtml(m.use)}</span>`; document.body.appendChild(p);
+  const r = el.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight;
+  p.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width/2 - w/2)) + 'px'; p.style.top = (r.top - h - 8 > 8 ? r.top - h - 8 : r.bottom + 8) + 'px';
+  addEventListener('scroll', matPopClose, {capture: true, once: true});
+}
+function matTap(e){ const el = e.target && e.target.closest && e.target.closest('.mat-tap'); if(!el){ matPopClose(); return; } e.stopPropagation(); e.preventDefault(); matPop(el); }
 function homeReadyCount(){
   let q = 0, a = 0; try{ q = tabOpen('quests') ? claimableQuestCount() : 0; }catch(e){}
   try{ if(tabOpen('deck')){ const ctx = achievementContext(); a = ACHIEVEMENT_DEFS.filter(d=>{ const st = achievementStatus(d, ctx); return st.claimable && !st.claimed; }).length; } }catch(e){}

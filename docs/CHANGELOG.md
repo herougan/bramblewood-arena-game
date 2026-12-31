@@ -1,3 +1,9 @@
+## 2026-12-31 Package MATERIA2: materials are glowing icons, not cards (owner 12-27 item 2)
+- **Players:** a material is its picture on a plate with a still glowing border, its count on it: five families, each its own shape and colour (fire pointed hexagon orange, water circle blue, grove leaf green, earth octagon sand, arcane star violet). The same in the Chest, the Blacksmith and its costs, the Materia bench and sockets, a card's gem, chest slots, results and the raid's ink. A tap says the name and the use.
+- **In a fight:** an Iron Shard drop (1 in 200, unchanged) rises from where the unit fell and flies to a count at the top of the field (about 1.4 s; a tap skips; reduced motion: the count alone; Effects None: nothing).
+- **Card form** is only for a caller that asks (`cardTileHTML(d, {asCard:true})`: a booster or arcade puzzle that hands one out; none does today). Equipment stays a card.
+- **Code:** one drawing, `matIconHTML` (arena_app.js, MATERIA2 block). Tests: `materia2`. Pictures: `docs/design/materia2/`.
+- **Refers to:** (a) Final Fantasy VII's materia · (b) recognition over recall (Nielsen).
 ## 2026-12-31 Package OPT19: the first visit reads two sheets of symbols, not seven
 - **Players:** a new player's first minute loads 171 KB of symbols instead of 587: the first sheet now holds every symbol of the way in (name, sides, first fights, the tips on Home), and later sheets come when one of their symbols shows, never in line with the start. A message no longer lies over the buttons of an open window (the pack opening over the village).
 - **Packed games:** a language is one file again (12 files fewer: itch.io takes 1,000).
