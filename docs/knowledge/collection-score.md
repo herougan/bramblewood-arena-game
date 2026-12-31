@@ -28,4 +28,4 @@
 - A measured pace for collection rewards.
 
 ## What we learned
-(after the build)
+- 2026-12-31, `tools/collect1a_curve.js`: first clears give a median 5 new cards (+50) a map on Maps 1-40; 231 cards (2310 from cards) by Map 40. A level every 60 is about one a map once card levels are counted (an estimate: levels were not measured).

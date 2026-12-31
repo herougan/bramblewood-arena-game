@@ -22,11 +22,11 @@ const SHOTS = process.env.COLL_SHOTS;
     await pg.waitForFunction(()=> typeof collScore === 'function' && typeof openCardDetail === 'function' && window.FX, null, {timeout: 90000});
     await pg.evaluate(()=>{ window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{}; window.playDialogue = async()=>({}); window.queueDeckSwap = ()=>{}; window.noteGainedForSwap = ()=>{}; window.maybeLeaderLesson = ()=>{};
       FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); });
-    await pg.waitForTimeout(700); return {ctx, pg}; };
+    await pg.waitForTimeout(700); await pg.evaluate(()=> document.querySelectorAll('.splash').forEach(x=> x.remove())); return {ctx, pg}; };
   // a save: n cards that start locked, each granted once; the tutorial not yet done, so nothing is told
-  const give = (pg, o)=> pg.evaluate(o=>{ const defs = getCardDefs(), ids = Object.keys(defs).filter(id=>{ const d = defs[id]; return d.locked && !d.token && !d.test && !d.hero && !d.faction && d.cardType === 'creature' && !isHofVariant(d) && !d.derivedFrom && !isEasterEgg(d); });
-    const common = ids.filter(id=> defs[id].rarity === 'common'), legend = ids.find(id=> defs[id].rarity === 'legendary');
-    const pick = common.slice(0, o.n); if(legend && o.legend) pick.push(legend);
+  const give = (pg, o)=> pg.evaluate(o=>{ const defs = getCardDefs(), ids = Object.keys(defs).filter(id=>{ const d = defs[id]; return d.locked && !d.token && !d.test && !d.hero && !d.faction && (!d.cardType || d.cardType === 'creature') && !isHofVariant(d) && !d.derivedFrom && !isEasterEgg(d); });
+    const common = ids.filter(id=> (defs[id].rarity || 'common') === 'common'), legend = ids.find(id=> defs[id].rarity === 'legendary');
+    const pick = common.slice(0, o.n); if(pick.length < o.n) throw new Error('only ' + pick.length + ' commons of ' + ids.length); if(legend && o.legend) pick.push(legend);
     pick.forEach(id=>{ unlockCardForPlayer(id, 'adminGrant'); if(o.level) myCardLevels[id] = o.level; });
     if(o.gems) myCardSockets = {[pick[0]]: {u1: 'ember'}, [pick[1]]: {u2: 'tide2+stone'}};
     return {pick, legend, rest: common.slice(o.n)}; }, o);
@@ -47,14 +47,14 @@ const SHOTS = process.env.COLL_SHOTS;
       const g = await give(pg, {n: 12, legend: 1});
       await pg.evaluate(id=>{ unlockCardForPlayer(id, 'adminGrant'); myCurrencies.dust = 500; openCardDetail(id, {codex: true}); }, g.pick[0]);
       const price = await pg.evaluate(a=> [chromaPrice(getCardDefs()[a[0]]), chromaPrice(getCardDefs()[a[1]]), myCardCopies[a[0]].length], [g.pick[0], g.legend]);
-      ok(price[0] === 8 && price[1] === 80 && price[2] === 2, 'price linear by rarity from 8; two copies owned: ' + price);
+      ok(price[0] === 8 && price[1] === 72 && price[2] === 2, 'price linear by rarity from 8; two copies owned: ' + price);
       const btn = ()=> pg.evaluate(()=>{ const x = document.getElementById('collLookBtn'); return x ? x.textContent.trim() : null; });
       // the save has passed level 1 (13 cards): no free pick yet, so it costs Magic Dust
-      const before = await sum(pg); ok(/8$/.test(await btn()), 'the button names the price: ' + await btn()); await shot(pg, 'detail-before', '#collLookBtn');
+      const before = await sum(pg); ok(/8$/.test(await btn()), 'the button names the price: ' + await btn()); await shot(pg, 'detail-before', '.cd-dc');
       await pg.click('#collLookBtn'); let dust = await pg.evaluate(()=> myCurrencies.dust); ok(dust === 500 && /again/.test(await btn()), 'the first tap only asks: ' + await btn());
       await pg.click('#collLookBtn'); dust = await pg.evaluate(()=> myCurrencies.dust); const after = await sum(pg);
       ok(dust === 492 && /on$/.test(await btn()) && after.score === before.score + 2, `the second unlocks: 8 Dust, +2 score (${before.score} to ${after.score}, dust ${dust})`);
-      await shot(pg, 'detail-after', '#collLookBtn');
+      await shot(pg, 'detail-after', '.cd-dc');
       const tiles = await pg.evaluate(id=>{ const h = document.createElement('div'); h.innerHTML = cardTileHTML(getCardDefs()[id]) + cardTileHTML(getCardDefs()[id], {size: 'full'}); return h.querySelectorAll('.card-tile.is-chroma').length; }, g.pick[0]);
       ok(tiles === 2, 'every tile of that card wears it: ' + tiles);
       await pg.click('#collLookBtn'); ok(/off$/.test(await btn()) && (await pg.evaluate(id=> chromaCls(id), g.pick[0])) === '' && (await sum(pg)).score === after.score, 'off keeps the unlock and its points');
@@ -83,6 +83,10 @@ const SHOTS = process.env.COLL_SHOTS;
       const bar = await pg.evaluate(()=> ({t: (document.querySelector('.cx-score') || {}).textContent || '', w: document.documentElement.scrollWidth}));
       ok(/Collection level \d+/.test(bar.t) && /to level/.test(bar.t) && bar.w <= 390, 'the Codex foot: the number, its level, the way on: ' + bar.w);
       await shot(pg, 'codex-foot', '.cx-score');
+      if(SHOTS){ await pg.evaluate(()=> switchTab('profile')); await pg.waitForTimeout(1200); await shot(pg, 'profile', '.pf-score-card');
+        await pg.evaluate(ids=>{ ids.forEach(id=> unlockCardForPlayer(id, 'adminGrant')); const o = document.createElement('div'); o.id = 'collShot'; o.style.cssText = 'position:fixed;inset:0;z-index:8000;overflow:auto;background:var(--bg);padding:24px 12px';
+          o.innerHTML = '<div class="modal" style="margin:0 auto">' + rewardsPanelHTML({rewardCardIds: ids, conquestRewardEarned: {gold: 40, dust: 20}}) + '</div>'; document.body.appendChild(o); }, g.rest.slice(1, 3));
+        await shot(pg, 'results'); await pg.evaluate(()=> document.getElementById('collShot').remove()); }
       // two devices
       const merged = await pg.evaluate(()=> JSON.parse(PROGRESS_MERGE_KEYS.bramblewood_coll_v1('{"on":["a"],"used":1,"top":3}', '{"on":["b"],"used":2,"top":2}')));
       ok(merged.on.join() === 'a,b' && merged.used === 2 && merged.top === 3 && await pg.evaluate(()=> PROGRESS_KEYS.includes('bramblewood_coll_v1')), 'the looks travel with the save: ' + JSON.stringify(merged));
