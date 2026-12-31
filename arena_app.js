@@ -13280,7 +13280,7 @@ const SKIRMISH_FIRST_PACK_CARDS = {
   'm24:24-3': 'caddisfly-casemaker', // 2026-11-18 (DATAFIX, BAL9 JJ12): was elderhorn-monarch (first listed on ml (Map 15))
   'm24:24-4': 'magnate-duck', // 2026-11-02 (BAL9, JJ12): was mallard-halberdier (first listed on mt (Map 21))
   'mq:1-A-3': 'red-backed-salamander', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
-  'mq:1-A-4': 'springtail-hopper', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
+  'mq:1-A-4': 'jay-pilferer', // 2026-12-31 (FOLD11): a pack card new on the map's list, in this fight's deck (was springtail-hopper, first met on Map 1 by the owner's picks)
   'mp:2-A-1': 'lotus-frog', // 2026-12-24 (MAPSK3): Map 4 Lilypad Reach 2-A-1 Lily Hop: the Grass Snake (its skirmish-exclusive card) went to Map 49 with Thanatosis; the Green Frog, a pack card new on the list and in the deck, in its place (GD-5)
   'mp:2-A-3': 'muskrat-reedgatherer', // 2026-12-13 (CONSIST1): Map 4 Lilypad Reach 2-A-3 Beaver Dam: a pack card new on the map's list (GD-5 house pattern of Maps 0-21) (was pond-algae, first obtainable on a later map)
   'mp:2-A-4': 'raft-spider', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list

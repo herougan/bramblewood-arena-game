@@ -399,7 +399,26 @@
   "2026-12-31 BALROAD18 add dune-packrat to mtr: a Rare carried from Map 20 whose skills the road has already introduced; the first fight may debut one skill only, and every other Rare of the list brings a second",
   "2026-12-31 BALROAD18 add horned-lizard to mcq: carried from Map 20, its skills already introduced; 64-1 may debut one skill only and its other cards fill 14 of 15 slots inside the copy limits",
   "2026-12-31 BALROAD18 add fire-hawk to mbc: a Rare carried from Map 20, its skill already introduced; 69-1 may debut one skill only, and the list's other Rares bring a second",
-  "2026-12-31 BALROAD18 add rafflesia to msn: 30-5's own reward (Map 53 had no skirmish-only card)"
+  "2026-12-31 BALROAD18 add rafflesia to msn: 30-5's own reward (Map 53 had no skirmish-only card)",
+  "2026-12-31 (FOLD11) add field-vole on m1: the owner's own pick",
+  "2026-12-31 (FOLD11) add pigeon-peon on m1: the owner's own pick",
+  "2026-12-31 (FOLD11) add forager-ant on mf: the owner's own pick",
+  "2026-12-31 (FOLD11) add bee-drone on mf: the owner's own pick",
+  "2026-12-31 (FOLD11) add springtail-hopper on mf: the owner's own pick",
+  "2026-12-31 (FOLD11) add millipede-hauler on mf: the owner's own pick",
+  "2026-12-31 (FOLD11) add pill-bug on mf: the owner's own pick",
+  "2026-12-31 (FOLD11) add chipmunk-forager on mf: the owner's own pick",
+  "2026-12-31 (FOLD11) add worker-ant on mf: the owner's own pick",
+  "2026-12-31 (FOLD11) add beachcomber-sanderling on mb: the owner's own pick",
+  "2026-12-31 (FOLD11) drop mole-cricket-megaphone off mf: the owner's own pick",
+  "2026-12-31 (FOLD11) drop hazel-coppice off mf: the owner's own pick",
+  "2026-12-31 (FOLD11) drop collector-urchin off mb: the owner's own pick",
+  "2026-12-31 (FOLD11) drop water-vole off mp: the owner's own pick",
+  "2026-12-31 (FOLD11) add water-vole on mw: off Lilypad Reach by the owner's picks; a vole of the swamp banks, its Wet and Foraging already met (Maps 4, 0)",
+  "2026-12-31 (FOLD11) add collector-urchin on m7: off Pebble Beach by the owner's picks; an urchin among the corals, its Tide, Armor and Thorns already met (Maps 2, 2, 1)",
+  "2026-12-31 (FOLD11) add hazel-coppice on mr: off Thistlewood by the owner's picks; a hazel under the redwoods, its Diurnal already met (Map 1)",
+  "2026-12-31 (FOLD11) add mole-cricket-megaphone on mu: off Thistlewood by the owner's picks; a burrowing insect of the Hollow, its Inspire already met (Map 1)",
+  "2026-12-31 (FOLD11) drop field-vole off ml: first met on Map 0 now"
  ],
  "maps": {
   "m1": {
@@ -519,7 +538,6 @@
     "grass-viper",
     "mallard-marauder",
     "feral-tomcat",
-    "field-vole",
     "grass-tick",
     "burrowing-owl",
     "tsetse-drainer"
@@ -604,7 +622,8 @@
     "muskrat-reedgatherer",
     "raft-spider",
     "anhinga-spearbird",
-    "constrictor-coil"
+    "constrictor-coil",
+    "water-vole"
    ],
    "submaps": {
     "ms": [
@@ -674,7 +693,8 @@
     "phoenix-mushrooms",
     "planarian-splitter",
     "fire-salamander",
-    "pond-algae"
+    "pond-algae",
+    "mole-cricket-megaphone"
    ],
    "submaps": {
     "mz": [
@@ -741,7 +761,8 @@
     "roosevelt-elk",
     "banana-slug",
     "green-shield-bug",
-    "water-shrew"
+    "water-shrew",
+    "hazel-coppice"
    ],
    "submaps": {},
    "special": [
@@ -851,7 +872,8 @@
     "leafy-sea-dragon",
     "clownfish-scout",
     "royal-flush-sea-slug",
-    "cone-snail"
+    "cone-snail",
+    "collector-urchin"
    ],
    "submaps": {},
    "special": [

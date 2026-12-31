@@ -4009,7 +4009,7 @@ const SKIRMISH_FIRST_PACK_CARDS = {
   'm24:24-3': 'caddisfly-casemaker',
   'm24:24-4': 'magnate-duck',
   'mq:1-A-3': 'red-backed-salamander',
-  'mq:1-A-4': 'springtail-hopper',
+  'mq:1-A-4': 'jay-pilferer',
   'mp:2-A-1': 'lotus-frog',
   'mp:2-A-3': 'muskrat-reedgatherer',
   'mp:2-A-4': 'raft-spider',

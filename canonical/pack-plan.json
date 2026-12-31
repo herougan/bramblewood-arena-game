@@ -91,7 +91,7 @@
    "todayRule": "Pack 1: basic-pack cards whose first map list opens on Maps 0-6 (PACK_MAPS_PER_TIER 7), plus canonical/pack-extras.json \"1\" (empty)",
    "zone": "A",
    "current": {
-    "count": 61,
+    "count": 64,
     "cards": [
      "anhinga-spearbird",
      "anvil-thrush",
@@ -100,7 +100,6 @@
      "bramble-sprout",
      "buck-brawler",
      "chipmunk-cavalry",
-     "collector-urchin",
      "compost-grub",
      "conch-crawler",
      "constrictor-coil",
@@ -113,6 +112,8 @@
      "echidna-quillshot",
      "farm-dog",
      "fiddler-crab-swarm",
+     "field-vole",
+     "forager-ant",
      "gannet-nestweaver",
      "glintsnatch-magpie",
      "great-crested-grebe",
@@ -128,11 +129,13 @@
      "lotus-frog",
      "man-o-war",
      "marsh-mallow-hare",
-     "mole-cricket-megaphone",
+     "millipede-hauler",
      "muskrat-reedgatherer",
      "nutria-reedcutter",
      "open-ocean-hermit-crab",
      "oystercatcher",
+     "pigeon-peon",
+     "pill-bug",
      "planarian-splitter",
      "pond-paddler",
      "puffin-diver",
@@ -157,7 +160,7 @@
     ]
    },
    "inProposedZone": {
-    "count": 60,
+    "count": 63,
     "cards": [
      "alligator-gar",
      "anhinga-spearbird",
@@ -168,7 +171,6 @@
      "bramble-sprout",
      "buck-brawler",
      "chipmunk-cavalry",
-     "collector-urchin",
      "compost-grub",
      "conch-crawler",
      "constrictor-coil",
@@ -179,6 +181,8 @@
      "cypress-root-lurker",
      "farm-dog",
      "fiddler-crab-swarm",
+     "field-vole",
+     "forager-ant",
      "gannet-nestweaver",
      "grey-seal-bull",
      "gull-thief",
@@ -192,7 +196,7 @@
      "lotus-frog",
      "marsh-mallow-hare",
      "matamata",
-     "mole-cricket-megaphone",
+     "millipede-hauler",
      "mosquito-cloud",
      "muskrat-reedgatherer",
      "myxozoan",
@@ -200,6 +204,8 @@
      "open-ocean-hermit-crab",
      "oystercatcher",
      "peat-cutter-vole",
+     "pigeon-peon",
+     "pill-bug",
      "planarian-splitter",
      "puffin-diver",
      "purple-sea-urchin",
@@ -357,7 +363,7 @@
      }
     ]
    },
-   "proposedCount": 70
+   "proposedCount": 73
   },
   "silver": {
    "kind": "shop",
@@ -368,7 +374,7 @@
    "todayRule": "Pack 2: first map list on Maps 7-13, plus pack-extras \"2\" (empty)",
    "zone": "B",
    "current": {
-    "count": 68,
+    "count": 69,
     "cards": [
      "alligator-gar",
      "baby-horned-capybara",
@@ -409,6 +415,7 @@
      "grizzly-vanguard",
      "guano-beetle",
      "hawthorn-shieldbug",
+     "hazel-coppice",
      "hedgehog-scout",
      "ladybird-guard",
      "lamprey",
@@ -441,7 +448,7 @@
     ]
    },
    "inProposedZone": {
-    "count": 64,
+    "count": 65,
     "cards": [
      "baby-horned-capybara",
      "badger-lumberjack",
@@ -480,6 +487,7 @@
      "grizzly-vanguard",
      "guano-beetle",
      "hawthorn-shieldbug",
+     "hazel-coppice",
      "hedgehog-scout",
      "horseshoe-crab",
      "ironclaw-fiddler",
@@ -618,7 +626,7 @@
      }
     ]
    },
-   "proposedCount": 70
+   "proposedCount": 71
   },
   "gold": {
    "kind": "shop",
@@ -642,6 +650,7 @@
      "chuckwalla-waterbearer",
      "clownfish-scout",
      "collared-lizard-firekeeper",
+     "collector-urchin",
      "cone-snail",
      "coral-current-eel",
      "crown-of-thorns-star",
@@ -658,7 +667,6 @@
      "electric-ray",
      "fennec-fox",
      "feral-tomcat",
-     "field-vole",
      "fire-hawk",
      "fishing-cat",
      "flashlight-fish",
@@ -734,6 +742,7 @@
      "chuckwalla-waterbearer",
      "clownfish-scout",
      "collared-lizard-firekeeper",
+     "collector-urchin",
      "cone-snail",
      "coral-current-eel",
      "crown-of-thorns-star",
@@ -748,7 +757,6 @@
      "elderhorn-monarch",
      "fennec-fox",
      "feral-tomcat",
-     "field-vole",
      "fire-hawk",
      "flashlight-fish",
      "fox-warchief",
@@ -963,7 +971,7 @@
    "todayRule": "PACKFAC1 (2026-12-16): pool 97 = every card of Packs 1-5 plus the 8 Hamper cards (pool 98); 5 cards, 135 Maple Leaves, Pack 6 odds; sold and shown first once Map 41 is cleared",
    "zone": null,
    "current": {
-    "count": 411,
+    "count": 415,
     "cards": [
      "acacia-giraffe",
      "acorn-pelter-squirrel",
@@ -1093,6 +1101,7 @@
      "firetail-trickster",
      "fishing-cat",
      "flashlight-fish",
+     "forager-ant",
      "fox-kit",
      "fox-warchief",
      "frost-thistle-lynx",
@@ -1139,6 +1148,7 @@
      "harbor-seal",
      "hawk-arrowkeeper",
      "hawthorn-shieldbug",
+     "hazel-coppice",
      "hedgehog-herbalist",
      "hedgehog-scout",
      "hedgerow-shrew",
@@ -1201,8 +1211,8 @@
      "matamata",
      "megalodon-fossil",
      "migration-leader",
+     "millipede-hauler",
      "moat-snapper",
-     "mole-cricket-megaphone",
      "moon-jelly",
      "moonlit-assassin-bug",
      "moonlit-hare",
@@ -1240,7 +1250,9 @@
      "peak-condor",
      "peat-cutter-vole",
      "permafrost-mammoth",
+     "pigeon-peon",
      "pika-hoarder",
+     "pill-bug",
      "pincushion-urchin",
      "pine-marten",
      "pinecone-crossbill",
@@ -1382,7 +1394,7 @@
     "add": [],
     "remove": []
    },
-   "proposedCount": 411
+   "proposedCount": 415
   },
   "pack4": {
    "kind": "unsold",
@@ -1978,12 +1990,11 @@
    "todayRule": "cardSourceOf kind \"base\" (no source, or unlocked); one copy of each (bar the tutorial base) is in the faction pool",
    "zone": null,
    "current": {
-    "count": 44,
+    "count": 42,
     "cards": [
      "acorn-chipmunk",
      "ant-scout",
      "beaver-lumberjack",
-     "bee-drone",
      "bee-forager",
      "bee-knight",
      "bee-sentry",
@@ -1999,7 +2010,6 @@
      "duckling",
      "earthworm",
      "fleetfootd",
-     "forager-ant",
      "garden-snail",
      "greyplume-fledgling",
      "guppy",
@@ -2030,7 +2040,7 @@
     "add": [],
     "remove": []
    },
-   "proposedCount": 44
+   "proposedCount": 42
   }
  },
  "achievements": {
@@ -2261,9 +2271,9 @@
   "sourcesToday": {
    "faction": 85,
    "skirmish-unique": 154,
-   "pack": 393,
-   "base": 25,
-   "none": 220,
+   "pack": 397,
+   "base": 23,
+   "none": 218,
    "reward": 16,
    "pack-unique": 26,
    "starter": 18,
@@ -2272,9 +2282,9 @@
   "sourcesProposed": {
    "faction": 86,
    "skirmish-unique": 154,
-   "pack": 422,
-   "base": 25,
-   "none": 192,
+   "pack": 426,
+   "base": 23,
+   "none": 190,
    "achievement": 17,
    "pack-unique": 20,
    "starter": 18,
@@ -2283,20 +2293,20 @@
   },
   "packCounts": {
    "bronze": {
-    "now": 61,
-    "inProposedZone": 60,
+    "now": 64,
+    "inProposedZone": 63,
     "add": 11,
     "remove": 0,
     "movedIn": 3,
-    "proposed": 70
+    "proposed": 73
    },
    "silver": {
-    "now": 68,
-    "inProposedZone": 64,
+    "now": 69,
+    "inProposedZone": 65,
     "add": 8,
     "remove": 4,
     "movedIn": 1,
-    "proposed": 70
+    "proposed": 71
    },
    "gold": {
     "now": 87,
@@ -2314,11 +2324,11 @@
     "proposed": 10
    },
    "world1": {
-    "now": 411,
+    "now": 415,
     "add": 0,
     "remove": 0,
     "movedIn": 0,
-    "proposed": 411
+    "proposed": 415
    },
    "pack4": {
     "now": 94,
@@ -2357,11 +2367,11 @@
     "proposed": 18
    },
    "base": {
-    "now": 44,
+    "now": 42,
     "add": 0,
     "remove": 0,
     "movedIn": 0,
-    "proposed": 44
+    "proposed": 42
    }
   }
  },
@@ -2426,8 +2436,8 @@
     "takin",
     "giant-otter"
    ],
-   "onNoList": "164 cards (ids under sources, flag \"unobtainable: on no map list\")",
-   "afterProposal": 192
+   "onNoList": "162 cards (ids under sources, flag \"unobtainable: on no map list\")",
+   "afterProposal": 190
   },
   "skirmishUniqueInPack": {
    "today": [],
@@ -2606,10 +2616,10 @@
    ]
   },
   "bee-drone": {
-   "source": "base",
+   "source": "skirmish-unique",
    "where": [
-    "base",
-    "faction-pool:base (1 copy)"
+    "skirmish:mf 1-5",
+    "list:mf@1"
    ]
   },
   "caustic-scorpion": {
@@ -2659,11 +2669,19 @@
    "flag": "unobtainable: on no map list"
   },
   "forager-ant": {
-   "source": "base",
+   "source": "pack",
    "where": [
-    "base",
-    "faction-pool:base (1 copy)"
-   ]
+    "pack:bronze",
+    "pack:world1",
+    "list:mf@1"
+   ],
+   "proposed": {
+    "source": "pack",
+    "where": [
+     "pack:bronze",
+     "list:mf@1"
+    ]
+   }
   },
   "soldier-ant": {
    "source": "pack",
@@ -5896,6 +5914,7 @@
     "base",
     "list:m1@0",
     "list:mtut@0",
+    "list:mf@1",
     "list:md@19"
    ]
   },
@@ -6012,6 +6031,7 @@
     "starter:both",
     "base",
     "list:m1@0",
+    "list:mf@1",
     "list:md@19"
    ]
   },
@@ -6193,9 +6213,19 @@
    ]
   },
   "pill-bug": {
-   "source": "none",
-   "where": [],
-   "flag": "unobtainable: on no map list"
+   "source": "pack",
+   "where": [
+    "pack:bronze",
+    "pack:world1",
+    "list:mf@1"
+   ],
+   "proposed": {
+    "source": "pack",
+    "where": [
+     "pack:bronze",
+     "list:mf@1"
+    ]
+   }
   },
   "sparrow-chick": {
    "source": "skirmish-unique",
@@ -7225,9 +7255,19 @@
    ]
   },
   "pigeon-peon": {
-   "source": "none",
-   "where": [],
-   "flag": "unobtainable: on no map list"
+   "source": "pack",
+   "where": [
+    "pack:bronze",
+    "pack:world1",
+    "list:m1@0"
+   ],
+   "proposed": {
+    "source": "pack",
+    "where": [
+     "pack:bronze",
+     "list:m1@0"
+    ]
+   }
   },
   "marching-elephant": {
    "source": "pack",
@@ -7464,12 +7504,23 @@
    }
   },
   "millipede-hauler": {
-   "source": "skirmish-unique",
+   "source": "pack",
    "where": [
-    "skirmish:mu 7-1",
+    "pack:bronze",
+    "pack:world1",
+    "list:mf@1",
     "list:mu@8",
     "list:mz@10"
-   ]
+   ],
+   "proposed": {
+    "source": "pack",
+    "where": [
+     "pack:bronze",
+     "list:mf@1",
+     "list:mu@8",
+     "list:mz@10"
+    ]
+   }
   },
   "thorny-devil": {
    "source": "pack",
@@ -8199,6 +8250,7 @@
    "where": [
     "pack:bronze",
     "pack:world1",
+    "first-clear:mq:1-A-4",
     "list:mq@3"
    ],
    "proposed": {
@@ -8206,6 +8258,7 @@
     "where": [
      "pack:bronze",
      "pack:silver",
+     "first-clear:mq:1-A-4",
      "list:mq@3"
     ]
    }
@@ -9855,13 +9908,13 @@
    "where": [
     "pack:bronze",
     "pack:world1",
-    "list:mp@4"
+    "list:mw@6"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:bronze",
-     "list:mp@4"
+     "list:mw@6"
     ]
    }
   },
@@ -10029,15 +10082,15 @@
   "field-vole": {
    "source": "pack",
    "where": [
-    "pack:gold",
+    "pack:bronze",
     "pack:world1",
-    "list:ml@16"
+    "list:m1@0"
    ],
    "proposed": {
     "source": "pack",
     "where": [
-     "pack:gold",
-     "list:ml@16"
+     "pack:bronze",
+     "list:m1@0"
     ]
    }
   },
@@ -10497,14 +10550,14 @@
    "where": [
     "pack:bronze",
     "pack:world1",
-    "first-clear:mq:1-A-4",
+    "list:mf@1",
     "list:mq@3"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:bronze",
-     "first-clear:mq:1-A-4",
+     "list:mf@1",
      "list:mq@3"
     ]
    }
@@ -11705,23 +11758,33 @@
    }
   },
   "hazel-coppice": {
-   "source": "skirmish-unique",
+   "source": "pack",
    "where": [
-    "skirmish:mf 1-5",
-    "list:mf@1"
-   ]
+    "pack:silver",
+    "pack:world1",
+    "list:mr@12"
+   ],
+   "proposed": {
+    "source": "pack",
+    "where": [
+     "pack:silver",
+     "list:mr@12"
+    ]
+   }
   },
   "beachcomber-sanderling": {
    "source": "pack",
    "where": [
     "pack:bronze",
     "pack:world1",
+    "list:mb@2",
     "list:mc@5"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:bronze",
+     "list:mb@2",
      "list:mc@5"
     ]
    }
@@ -12474,19 +12537,11 @@
    ]
   },
   "mole-cricket-megaphone": {
-   "source": "pack",
+   "source": "skirmish-unique",
    "where": [
-    "pack:bronze",
-    "pack:world1",
-    "list:mf@1"
-   ],
-   "proposed": {
-    "source": "pack",
-    "where": [
-     "pack:bronze",
-     "list:mf@1"
-    ]
-   }
+    "skirmish:mu 7-1",
+    "list:mu@8"
+   ]
   },
   "praying-mantis-striker": {
    "source": "none",
@@ -13141,15 +13196,15 @@
   "collector-urchin": {
    "source": "pack",
    "where": [
-    "pack:bronze",
+    "pack:gold",
     "pack:world1",
-    "list:mb@2"
+    "list:m7@15"
    ],
    "proposed": {
     "source": "pack",
     "where": [
-     "pack:bronze",
-     "list:mb@2"
+     "pack:gold",
+     "list:m7@15"
     ]
    }
   },

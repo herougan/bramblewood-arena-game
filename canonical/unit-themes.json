@@ -1326,9 +1326,9 @@
   "manual": 42,
   "existingVariants": 39,
   "biomeFrom": {
-   "type": 629,
+   "type": 630,
    "home map": 157,
-   "fights": 67,
+   "fights": 66,
    "name": 23,
    "manual": 22,
    "fallback": 65,
@@ -1338,7 +1338,7 @@
    "river": 104,
    "desert-glass": 51,
    "reef-ocean": 67,
-   "meadow-forest": 168,
+   "meadow-forest": 167,
    "mountain-sky": 56,
    "tundra-ice": 43,
    "village-keep": 47,
@@ -1351,7 +1351,7 @@
    "volcanic-ash": 69,
    "coast": 40,
    "swamp": 70,
-   "caves": 54,
+   "caves": 55,
    "long-grass": 14,
    "cliffs": 46,
    "mangrove": 14,
@@ -1818,8 +1818,8 @@
    "subtype": null,
    "faction": "hives",
    "size": "tiny",
-   "stage": null,
-   "firstMap": null,
+   "stage": 1,
+   "firstMap": 1,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -1843,13 +1843,14 @@
     "Insect"
    ],
    "maps": {
-    "home": [],
+    "home": [
+     "mf"
+    ],
     "fights": {}
    },
-   "source": null,
-   "enemyOnly": true,
+   "source": "map",
    "why": {
-    "biome": "type Bee",
+    "biome": "home map mf",
     "family": "species Insect",
     "faction": "Ants / Bee"
    }
@@ -2080,7 +2081,7 @@
    "faction": "hives",
    "size": "tiny",
    "stage": 1,
-   "firstMap": 0,
+   "firstMap": 1,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -2104,7 +2105,7 @@
     "home": [],
     "fights": {}
    },
-   "source": null,
+   "source": "pack",
    "why": {
     "biome": "type Ants",
     "family": "species Insect",
@@ -7155,8 +7156,8 @@
    "body": {
     "cost": 1,
     "wait": 0,
-    "attack": 2,
-    "health": 6,
+    "attack": 3,
+    "health": 4,
     "dmg": "physical",
     "resist": []
    },
@@ -7164,10 +7165,6 @@
     [
      "trigger",
      "onSpawn→drawCard"
-    ],
-    [
-     "guardian",
-     null
     ]
    ],
    "types": [
@@ -11387,10 +11384,6 @@
      null
     ],
     [
-     "crabClaws",
-     null
-    ],
-    [
      "swarm",
      null
     ]
@@ -15304,14 +15297,14 @@
     "cost": 0,
     "wait": 0,
     "attack": 1,
-    "health": 3,
+    "health": 4,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "swarm",
-     null
+     "diurnal",
+     1
     ]
    ],
    "types": [
@@ -15842,17 +15835,12 @@
    "body": {
     "cost": 0,
     "wait": 1,
-    "attack": 1,
-    "health": 6,
+    "attack": 2,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
-   "skills": [
-    [
-     "foraging",
-     1
-    ]
-   ],
+   "skills": [],
    "types": [
     "Duck",
     "Bird"
@@ -16036,7 +16024,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 4,
+    "health": 7,
     "dmg": "physical",
     "resist": []
    },
@@ -17546,7 +17534,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 1,
-   "firstMap": 2,
+   "firstMap": 1,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -17557,12 +17545,8 @@
    },
    "skills": [
     [
-     "armor",
-     1
-    ],
-    [
-     "taunt",
-     null
+     "trigger",
+     "onAttacked→grant"
     ]
    ],
    "types": [
@@ -17574,7 +17558,6 @@
     "fights": {}
    },
    "source": "pack",
-   "enemyOnly": true,
    "why": {
     "biome": "usual ground of Insect",
     "family": "species Insect",
@@ -23997,14 +23980,14 @@
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 5,
+    "health": 7,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "flying",
-     null
+     "foraging",
+     1
     ]
    ],
    "types": [
@@ -24017,7 +24000,6 @@
     "fights": {}
    },
    "source": "pack",
-   "enemyOnly": true,
    "why": {
     "biome": "type Village",
     "family": "species Bird",
@@ -24470,9 +24452,9 @@
    "firstMap": 0,
    "body": {
     "cost": 0,
-    "wait": 0,
-    "attack": 2,
-    "health": 7,
+    "wait": 1,
+    "attack": 3,
+    "health": 8,
     "dmg": "physical",
     "resist": []
    },
@@ -24516,9 +24498,9 @@
    "firstMap": 0,
    "body": {
     "cost": 0,
-    "wait": 0,
-    "attack": 2,
-    "health": 6,
+    "wait": 1,
+    "attack": 4,
+    "health": 5,
     "dmg": "physical",
     "resist": []
    },
@@ -25418,9 +25400,9 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "fungal",
     "caves",
-    "meadow-forest"
+    "meadow-forest",
+    "fungal"
    ],
    "family": "myriapod",
    "sub": "Myriapod",
@@ -25441,8 +25423,8 @@
    },
    "skills": [
     [
-     "armor",
-     1
+     "trigger",
+     "perTurn→drawCard"
     ]
    ],
    "types": [
@@ -25451,16 +25433,14 @@
     "Myriapod"
    ],
    "maps": {
-    "home": [
-     "mu"
-    ],
+    "home": [],
     "fights": {
      "mu": 4
     }
    },
-   "source": "map",
+   "source": "pack",
    "why": {
-    "biome": "home map mu; type Cave; type Forest",
+    "biome": "type Cave; type Forest; fights mostly on fungal",
     "family": "species Myriapod",
     "faction": "default"
    }
@@ -35938,14 +35918,14 @@
    "animalGroup": "vole",
    "subtype": null,
    "faction": "wild",
-   "size": "tiny",
+   "size": "small",
    "stage": 3,
    "firstMap": 16,
    "body": {
     "cost": 0,
     "wait": 0,
-    "attack": 1,
-    "health": 4,
+    "attack": 2,
+    "health": 5,
     "dmg": "physical",
     "resist": []
    },
@@ -37927,8 +37907,8 @@
    },
    "skills": [
     [
-     "swarm",
-     null
+     "trigger",
+     "onSpawn→heal 3"
     ]
    ],
    "types": [
@@ -39726,13 +39706,17 @@
     "cost": 0,
     "wait": 1,
     "attack": 1,
-    "health": 10,
+    "health": 8,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "foraging",
+     "nursing",
+     2
+    ],
+    [
+     "inspiring",
      1
     ]
    ],
@@ -43225,16 +43209,14 @@
     "Plant"
    ],
    "maps": {
-    "home": [
-     "mf"
-    ],
+    "home": [],
     "fights": {
      "mf": 4
     }
    },
-   "source": "map",
+   "source": "pack",
    "why": {
-    "biome": "home map mf",
+    "biome": "type Forest",
     "family": "species Plant",
     "faction": "default"
    }
@@ -47115,6 +47097,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
+    "fungal",
     "meadow-forest"
    ],
    "family": "insect",
@@ -47146,14 +47129,16 @@
     "Insect"
    ],
    "maps": {
-    "home": [],
+    "home": [
+     "mu"
+    ],
     "fights": {
      "mf": 4
     }
    },
-   "source": "pack",
+   "source": "map",
    "why": {
-    "biome": "fights mostly on meadow-forest",
+    "biome": "home map mu; fights mostly on meadow-forest",
     "family": "species Insect",
     "faction": "default"
    }
@@ -54358,6 +54343,95 @@
    }
   },
   {
+   "id": "dire-millipede-hauler",
+   "name": "Ironcoil Millipede",
+   "internalName": "Dire Millipede",
+   "nameProposal": true,
+   "icon": "🐛",
+   "status": "proposed",
+   "rarity": "rare",
+   "biomes": [
+    "caves",
+    "meadow-forest",
+    "fungal",
+    "volcanic-ash"
+   ],
+   "family": "myriapod",
+   "sub": "Myriapod",
+   "animal": "millipede",
+   "animalGroup": "millipede",
+   "subtype": null,
+   "faction": "wild",
+   "size": "large",
+   "stage": 4,
+   "firstMap": 40,
+   "body": {
+    "cost": 2,
+    "wait": 2,
+    "attack": 3,
+    "health": 16,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [],
+   "types": [
+    "Cave",
+    "Forest",
+    "Myriapod"
+   ],
+   "maps": {
+    "home": [
+     "m11"
+    ],
+    "fights": {}
+   },
+   "source": null,
+   "variant": {
+    "tier": "dire",
+    "of": "millipede-hauler",
+    "kind": "proposed",
+    "audience": "player",
+    "statsFrom": "N",
+    "lumber": 1,
+    "wait": 0,
+    "rarityStep": 1,
+    "eff": {
+     "attack": 1,
+     "health": 1.14
+    },
+    "N": 31.71,
+    "N2": 175.41,
+    "x1": 25,
+    "x2": 48,
+    "budgetOk": true,
+    "fit": 0.8,
+    "multDraft": {
+     "mult": {
+      "attack": 1.4,
+      "health": 1.5
+     },
+     "cost": 2,
+     "wait": 2,
+     "attack": 4,
+     "health": 17
+    },
+    "baseSkills": [
+     [
+      "trigger",
+      "perTurn→drawCard"
+     ]
+    ],
+    "map": "m11",
+    "mapName": "The Sundered Peak",
+    "mapNo": 40
+   },
+   "why": {
+    "biome": "Millipede's ground, later on The Sundered Peak (Map 40)",
+    "family": "from Millipede",
+    "faction": "from Millipede"
+   }
+  },
+  {
    "id": "dire-eagle-sharpshooter",
    "name": "Eyrie Quivered Eagle",
    "internalName": "Dire Quivered Eagle",
@@ -56176,94 +56250,6 @@
    }
   },
   {
-   "id": "dire-millipede-hauler",
-   "name": "Ironcoil Millipede",
-   "internalName": "Dire Millipede",
-   "nameProposal": true,
-   "icon": "🐛",
-   "status": "proposed",
-   "rarity": "uncommon",
-   "biomes": [
-    "fungal",
-    "caves",
-    "meadow-forest"
-   ],
-   "family": "myriapod",
-   "sub": "Myriapod",
-   "animal": "millipede",
-   "animalGroup": "millipede",
-   "subtype": null,
-   "faction": "wild",
-   "size": "large",
-   "stage": 2,
-   "firstMap": 9,
-   "body": {
-    "cost": 2,
-    "wait": 2,
-    "attack": 3,
-    "health": 15,
-    "dmg": "physical",
-    "resist": []
-   },
-   "skills": [],
-   "types": [
-    "Cave",
-    "Forest",
-    "Myriapod"
-   ],
-   "maps": {
-    "home": [
-     "m4"
-    ],
-    "fights": {}
-   },
-   "source": null,
-   "variant": {
-    "tier": "dire",
-    "of": "millipede-hauler",
-    "kind": "proposed",
-    "audience": "player",
-    "statsFrom": "N",
-    "lumber": 1,
-    "wait": 0,
-    "rarityStep": 1,
-    "eff": {
-     "attack": 1,
-     "health": 1.07
-    },
-    "N": 30.49,
-    "N2": 162.17,
-    "x1": 24,
-    "x2": 45,
-    "budgetOk": true,
-    "fit": 0.8,
-    "multDraft": {
-     "mult": {
-      "attack": 1.4,
-      "health": 1.5
-     },
-     "cost": 2,
-     "wait": 2,
-     "attack": 4,
-     "health": 16
-    },
-    "baseSkills": [
-     [
-      "armor",
-      1
-     ]
-    ],
-    "map": "m4",
-    "mapName": "Caves & Alcoves",
-    "mapNo": 9
-   },
-   "why": {
-    "biome": "Millipede's ground, later on Caves & Alcoves (Map 9)",
-    "family": "from Millipede",
-    "faction": "from Millipede"
-   }
-  },
-  {
    "id": "dire-toucan-courier",
    "name": "Cloudbeak Toucan",
    "internalName": "Dire Toco Toucan",
@@ -56697,10 +56683,6 @@
       null
      ],
      [
-      "crabClaws",
-      null
-     ],
-     [
       "swarm",
       null
      ]
@@ -57121,7 +57103,7 @@
     "rarityStep": 1,
     "eff": {
      "attack": 1,
-     "health": 1.4
+     "health": 1.75
     },
     "N": 22.09,
     "N2": 85.12,
@@ -57137,11 +57119,15 @@
      "cost": 1,
      "wait": 1,
      "attack": 1,
-     "health": 15
+     "health": 12
     },
     "baseSkills": [
      [
-      "foraging",
+      "nursing",
+      2
+     ],
+     [
+      "inspiring",
       1
      ]
     ],
