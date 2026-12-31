@@ -71271,6 +71271,7 @@ function chromaTap(id, btn){
 }
 // A new Collection level, once, after something the player did: never over a fight, a window or the tutorial (fanfare.md size 2: a tap skips).
 function collCheck(){
+  if(typeof bwLateIn === 'function' && !bwLateIn()){ bwLateAll().then(()=> setTimeout(collCheck, 900)); return; } // 2027-01-01 (OPT21): counting the collection waits for the late files, it stopped every start for four of them
   if((matchState && !matchState.over) || document.querySelector('.coll-up,.pass-overlay,.rr-stage,#cardDetailOverlay:not([hidden]),#packOpenOverlay:not([hidden])')) return;
   try{ if(!localStorage.getItem('bramblewood_arena_tutorial_done')) return; }catch(e){}
   const s = collLoad(), c = collectionStats(), lv = collLevel(collScore(c.ids, s)); if(lv <= s.top) return;

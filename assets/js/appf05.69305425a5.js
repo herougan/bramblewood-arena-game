@@ -2203,6 +2203,7 @@ function guildBrowseCreatePanelHTML(){
 function loadPersonal(){ try{ return JSON.parse(localStorage.getItem(PERSONAL_KEY) || '{}') || {}; }catch(e){ return {}; } }
 function collGainHTML(ids){ let n = 0; [...new Set(ids)].forEach(id=>{ n += cardPoints(id); }); return n ? `<p class="coll-gain">${escapeHtml(TX('ui.col-gain', {n}))}</p>` : ''; }
 function collCheck(){
+  if(typeof bwLateIn === 'function' && !bwLateIn()){ bwLateAll().then(()=> setTimeout(collCheck, 900)); return; }
   if((matchState && !matchState.over) || document.querySelector('.coll-up,.pass-overlay,.rr-stage,#cardDetailOverlay:not([hidden]),#packOpenOverlay:not([hidden])')) return;
   try{ if(!localStorage.getItem('bramblewood_arena_tutorial_done')) return; }catch(e){}
   const s = collLoad(), c = collectionStats(), lv = collLevel(collScore(c.ids, s)); if(lv <= s.top) return;
