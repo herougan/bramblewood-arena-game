@@ -701,6 +701,7 @@ function matchFieldRules(m){ const r = matchFieldRulesBase(m);
   let cast = false; try{ cast = !!(m && !m.over && m.engine && m.engine.darkCastNow && m.engine.darkCastNow(m.players)); }catch(e){}
   return cast && !(r && r.dark) ? Object.assign({}, r || {}, {dark:'dark', darkCast:true}) : r; }
 function simulateSkirmishVsDeck(){ return ensureGroup("admin").then(()=> simulateSkirmishVsDeck.apply(this, arguments)); }
+function bwWordsApply(){ const W = window.__BW_WORDS; Object.keys(W).forEach(k=> Object.keys(W[k]).forEach(id=>{ const d = CARD_DEFS_BASELINE[id]; if(d && d[k] == null) d[k] = W[k][id]; })); invalidateCardDefs(); }
 function bwGate(names, fn, when){ return function(){
   if(names.every(bwDataReady) || (when && !when.apply(this, arguments))) return fn.apply(this, arguments);
   const self = this, a = arguments; return Promise.all(names.map(bwData)).catch(()=>{}).then(()=> fn.apply(self, a)); }; }
@@ -2204,6 +2205,13 @@ function allyPlayFx(uid, opts){
       if(!handFlightProxy(c, uid, {x: from.x, y: from.y - 18, kind:'hand', w: w || null, rotate: -8, fadeIn: 0.45, ally: true, flip: true, trail: true, dust: true})) c.style.visibility = ''; }, ALLY_PLAY_RISE_MS);
   };
   requestAnimationFrame(go);
+}
+function denyShake(el){
+  if(!el) return;
+  el.classList.remove('deny-shake'); void el.offsetWidth;
+  el.classList.add('deny-shake');
+  setTimeout(()=> el.classList.remove('deny-shake'), 420);
+  SoundKit.deny();
 }
 function sporePuffVfx(el, o){
   o = o || {}; if(!el || !el.isConnected || !fxAtLeast('low') || !el.animate) return;

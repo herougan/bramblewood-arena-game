@@ -816,12 +816,16 @@ if not INLINE:
     _fx_urls = {_pn: _js_asset(_pn, _minify(_pt, "js")) for _pn, _pt in _parts if _re.fullmatch(r"fx-[a-h]", _pn)}
     if len(_fx_urls) != 8: raise SystemExit("OPT9: %d effect files, not 8" % len(_fx_urls))
     # 2026-12-31 (OPT5 B2): what no start screen runs leaves the engine block for late-<part> files (tools/build/late.js, late_boot.js)
+    # 2026-12-31 (package OPT15): the text table is split once it is known what the start names (pieces.words)
+    _tt = _re.compile(r"/\*TEXT-TABLE-START\*/(\{.*?\n\})/\*TEXT-TABLE-END\*/", _re.S)
+    _texts = json.loads(_re.sub(r",\s*\}$", "}", _tt.search(dict(_parts)["texts"]).group(1)))
+    _parts = [(_pn, _tt.sub("__BW_FIRST_TEXTS__", _pt) if _pn == "texts" else _pt) for _pn, _pt in _parts]
     _min = {_pn: _minify(_pt, "js") for _pn, _pt in _parts if _pn not in _fx_urls}
     _min["engine"] = _eng
     _lurls, _lfns, _lobjs = pieces.late(_min, _js_asset, SCRATCH)
     _others = list(_min.values()) + [_minify(_pt, "js") for _pn, _pt in _parts if _pn in _fx_urls]
     _late_tag = "__BW_LATE_BOOT__"  # filled once the app's late files are named
-    _eng_tags = "\n".join([pieces.tag(_js_asset("engine", _min["engine"]), "bwEngineBlock")] + [pieces.tag(_js_asset(_pn, _min[_pn])) for _pn, _pt in _parts if _pn not in _fx_urls] + [_late_tag])
+    _eng_tags = "\n".join([pieces.tag(_js_asset("engine", _min["engine"]), "bwEngineBlock")] + ["__BW_TEXTS_TAG__" if _pn == "texts" else pieces.tag(_js_asset(_pn, _min[_pn])) for _pn, _pt in _parts if _pn not in _fx_urls] + [_late_tag])
     _txt_url = _js_asset("engine-text", "window.__BW_ENGINE_TEXT=" + json.dumps(_eng + "\n", ensure_ascii=False).replace("</", "<\\/") + ";\n")
     out = out[:_a - len(_EB)] + _eng_tags + out[_b + len(_EE):]
     out = out.replace("__ENGINE_TEXT_URL__", _txt_url, 1)
@@ -862,10 +866,15 @@ if not INLINE:
     _ftags, _aurls, _afns = pieces.app_tags(_minify(_app_text, "js"), _js_asset, SCRATCH, _others)
     _lurls.update(_aurls); _lfns.update(_afns)
     if out.count("__BW_LATE_BOOT__") != 1: raise SystemExit("OPT5: no place for the late boot")
+    _start = out[:_a] + out[_b:] + "".join(open(SCRATCH + _f, encoding="utf-8").read() for _f in _re.findall(r'src="(assets/js/[^"]+)"', _eng_tags + _ftags))
+    _first, _late_words = pieces.words(_texts, _tables, _start)
+    _lurls["words"] = _js_asset("late-words", _late_words)
     _boot = pieces.boot_tag(SCRATCH, _lurls, _lfns, _lobjs)
     _app_tags = "\n".join([_build_tag, pieces.data_tags(_tables, _js_asset), _ftags])
     out = out[:_a] + _app_tags + out[_b + len("\n</script>"):]
     out = out.replace("__BW_LATE_BOOT__", _boot, 1)
+    if out.count("__BW_TEXTS_TAG__") != 1: raise SystemExit("OPT15: no place for the texts")
+    out = out.replace("__BW_TEXTS_TAG__", pieces.tag(_js_asset("texts", _min["texts"].replace("__BW_FIRST_TEXTS__", _first, 1))), 1)
     # the stylesheets (all ahead of the first script): same stripping
     _h = out.index('<script id="bwEngineBlock"')
     out = _re.sub(r"(<style[^>]*>)(.*?)(</style>)", lambda m: m.group(1) + _minify(m.group(2), "css").strip() + m.group(3), out[:_h], flags=_re.S) + out[_h:]

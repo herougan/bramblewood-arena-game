@@ -97,9 +97,28 @@ def late(parts, js_asset, root):
         fns.setdefault(part, []).append(fn)
     return urls, fns, d["objs"]
 
+WORDS_KEYS = ("flavor", "uuid", "barks")  # of a card: shown on its page, the editor's, a leader's line in a fight; none of them is in the card-data hash
+
+def words(texts, tables, start):
+    """2026-12-31 (package OPT15): splits the text table and the cards' words. start = the text of every file the start reads; a text it names, or
+    makes up from a piece it names ('ui.fk-' + key), stays. Returns (the start's table, the late file). Asked for a late one, TX reads the file itself."""
+    named = set(re.findall(r"""['"`]([a-z][A-Za-z0-9_]*\.[A-Za-z0-9_.\-]+)['"`]""", start))
+    made = tuple(p for p in set(re.findall(r"""['"`]([a-z][A-Za-z0-9_]*\.[A-Za-z0-9_.\-]*[.\-])(?:['"`]|\$\{)""", start)) if any(k.startswith(p) for k in texts) and not re.fullmatch(r"[a-z]+\.", p))  # a bare "ui." says nothing: TX reads the file if such a one is asked for early
+    first = {k: v for k, v in texts.items() if k in named or k.startswith(made)}
+    if not 300 < len(first) < len(texts) / 2:
+        raise SystemExit("words: %d of %d texts at the start" % (len(first), len(texts)))
+    cards = json.loads(tables["cards"]["CARD_DEFS_BASELINE"]); out = {k: {} for k in WORDS_KEYS}
+    for c in cards.values():
+        for k in WORDS_KEYS:
+            if k in c: out[k][c["id"]] = c.pop(k)
+    js = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
+    tables["cards"]["CARD_DEFS_BASELINE"] = js(cards)
+    rest = {k: v for k, v in texts.items() if k not in first}
+    return js(first), "Object.assign(BW_TEXT,JSON.parse(%s));\nwindow.__BW_WORDS=JSON.parse(%s);\nif(typeof bwWordsApply==='function')bwWordsApply();\n__bwLateIn.words=1;\n" % (_js_string(js(rest)), _js_string(js(out)))
+
 def boot_tag(root, urls, fns, objs):
     """The page's script that knows the late files, in the order they are read."""
-    order = [k for k in ("engine", "appl00", "core", "fx", "appl01", "appl02", "appl03") if k in urls]
+    order = [k for k in ("words", "engine", "appl00", "core", "fx", "appl01", "appl02", "appl03") if k in urls]
     assert len(order) == len(urls), urls
     boot = open(root + "tools/build/late_boot.js", encoding="utf-8").read()
     boot = "\n".join(x for x in boot.split("\n") if not x.lstrip().startswith("//"))

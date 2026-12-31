@@ -5681,6 +5681,7 @@ const LEVEL_STAT_STEPS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];;
 const FORGE_MEAN_GAIN = [[0, 1], [0.025, 2], [0.026, 3], [0.184, 4], [0.184, 5], [0.192, 6], [0.391, 7], [0.392, 8], [0.402, 9], [0.607, 10], [0.71, 11]];;
 const LEGACY_LEVEL_GAIN = [[0, 1], [0.10, 3], [0.20, 6], [0.30, 9], [0.35, 10], [0.45, 11]];;
 const REF_PREPARED_SIGHT = {max: 2, cards: ['star-nosed-mole', 'cave-olm']};;
+if(typeof window !== 'undefined' && window.__BW_WORDS) bwWordsApply();;
 const BW_GROUP_URLS = __BW_URLS.group, BW_GROUP_PENDING = {};;
 let bwAdminGroupP = null;;
 let bwFxP = null;;

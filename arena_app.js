@@ -3929,7 +3929,7 @@ const SKTEXT1_SHORT = { // key -> the vars its ui.skshort-<key> line takes
   invincible: v=> ({n: numOr(v, 1)}), invisible: v=> ({n: numOr(v, 2)}), rainmaker: v=> ({n: numOr(v, 3)}), molting: v=> ({n: numOr(v, 1)}),
 };
 Object.keys(SKTEXT1_SHORT).forEach(k=>{ const vars = SKTEXT1_SHORT[k]; SKILL_TEXT[k] = (v, n, e)=> TX('ui.skshort-' + k, vars(v, n, e)); });
-function skTextHas(k){ return typeof BW_TEXT !== 'undefined' && BW_TEXT[k] != null; }
+function skTextHas(k){ return typeof txHas === 'function' && txHas(k); } // OPT15: also a text that has not come in yet
 function skillTextVars(p, v, e){ // the {placeholders} the short line filled (every TX call it made), plus n
   const vars = {}, T0 = TX, root = typeof window !== 'undefined' ? window : globalThis;
   root.TX = (k, o)=>{ if(o) Object.keys(o).forEach(x=>{ if(!(x in vars)) vars[x] = o[x]; }); return T0(k, o); };
@@ -11858,7 +11858,7 @@ function skillDetailsHTML(S){
   const e = S.e, defs = getCardDefs(), kind = bookKindOf(e);
   const chips = list=> list.map(x=> `<button type="button" class="chip sd-chip" data-bkopen="${escapeAttr(x.key)}">${x.icon} ${skillNameHTML(x.key, x.name)}</button>`).join('');
   // 2026-12-24 (CODEX3, owner 12-24 11:51 #6): SKTEXT1's long text, weaknesses and combos where a key exists; else today's text
-  const skTx = pre=>{ const k = pre + e.key; if(typeof BW_TEXT === 'undefined' || !BW_TEXT[k]) return '';
+  const skTx = pre=>{ const k = pre + e.key; if(!skTextHas(k)) return '';
     const p = pre === 'ui.sklong-' && typeof skillLongText === 'function' && skillDefOf(e.key); // SKTEXT1 fills every placeholder of its long line
     return keywordizeHTML(escapeHtml(p ? skillLongText(p, S.values[0]) : TX(k, {n: S.values[0] || 'N'}))); };
   const long = skTx('ui.sklong-'), weak = skTx('ui.skweak-'), combo = skTx('ui.skcombo-'), line = h=> h ? `<p class="sd-line-tx">${h}</p>` : '';
@@ -24757,6 +24757,9 @@ function bwDataApply(name){
   if(name === 'admin-data'){ Object.assign(UI38_CONCEPTS, ui38BuildConcepts()); Object.keys(MAP_PICKS_BASE.maps || {}).forEach(top=>{ if(!ui37Picks[top]) ui37Picks[top] = ui37FileEntry(top); }); }
 }
 // 2026-12-25 (CLEANUP1-P1): the dated designer notes (Admin only) are the card-notes data file, not the app script; they join the built cards (buildCardDefs gives them to a live edit saved without one); creatorNote is outside the card-data hash
+// 2026-12-31 (package OPT15): a card's flavour line, its lines in a fight and its editor id are no start screen's: they come with the late "words" file (tools/build/pieces.py)
+function bwWordsApply(){ const W = window.__BW_WORDS; Object.keys(W).forEach(k=> Object.keys(W[k]).forEach(id=>{ const d = CARD_DEFS_BASELINE[id]; if(d && d[k] == null) d[k] = W[k][id]; })); invalidateCardDefs(); }
+if(typeof window !== 'undefined' && window.__BW_WORDS) bwWordsApply(); // over file:// it is there before this script
 function bwCardNotesApply(notes){ Object.keys(notes || {}).forEach(id=>{ const d = CARD_DEFS_BASELINE[id]; if(d && d.creatorNote == null) d.creatorNote = notes[id]; }); invalidateCardDefs(); }
 function bwData(name){
   if(bwDataReady(name)) return Promise.resolve();

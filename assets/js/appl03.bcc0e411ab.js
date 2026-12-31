@@ -732,7 +732,7 @@ function bookKindOf(e){
 function skillDetailsHTML(S){
   const e = S.e, defs = getCardDefs(), kind = bookKindOf(e);
   const chips = list=> list.map(x=> `<button type="button" class="chip sd-chip" data-bkopen="${escapeAttr(x.key)}">${x.icon} ${skillNameHTML(x.key, x.name)}</button>`).join('');
-  const skTx = pre=>{ const k = pre + e.key; if(typeof BW_TEXT === 'undefined' || !BW_TEXT[k]) return '';
+  const skTx = pre=>{ const k = pre + e.key; if(!skTextHas(k)) return '';
     const p = pre === 'ui.sklong-' && typeof skillLongText === 'function' && skillDefOf(e.key);
     return keywordizeHTML(escapeHtml(p ? skillLongText(p, S.values[0]) : TX(k, {n: S.values[0] || 'N'}))); };
   const long = skTx('ui.sklong-'), weak = skTx('ui.skweak-'), combo = skTx('ui.skcombo-'), line = h=> h ? `<p class="sd-line-tx">${h}</p>` : '';
@@ -8543,13 +8543,6 @@ function pl2BrambleHitFx(el, tier){
     if(a) a.onfinish = ()=> f.remove(); else setTimeout(()=> f.remove(), 300);
   }
   pl2BrambleChips(tile, {n: 2 + 2 * Math.min(4, tier || 1), dir: 'out'});
-}
-function denyShake(el){
-  if(!el) return;
-  el.classList.remove('deny-shake'); void el.offsetWidth;
-  el.classList.add('deny-shake');
-  setTimeout(()=> el.classList.remove('deny-shake'), 420);
-  SoundKit.deny();
 }
 function bloomCopyVfx(srcUid, copyUid){
   if(!fxAtLeast('low') || ui27Away()) return;
