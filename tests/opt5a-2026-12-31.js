@@ -7,7 +7,7 @@
 const fs = require('fs'), path = require('path'), L = require('../tools/audit/lib');
 const html = L.rawRead.call(fs, path.join(L.ROOT, 'index.html'), 'utf8');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x ' + m); } else if(process.env.FX_VERBOSE) console.log('  ok ' + m); };
-const first = html.indexOf('<style data-first>'), load = html.indexOf('<div id="bwLoader"'), art = html.indexOf('<style>:root{--splash-art'), front = html.indexOf('id="splashScreen"'), big = html.indexOf('<style>', front), end = html.indexOf('</head>');
+const first = html.indexOf('<style data-first>'), load = html.indexOf('<div id="bwLoader"'), art = html.indexOf('<style>:root{--splash-art'), front = html.indexOf('id="splashScreen"'), big = html.lastIndexOf('<style>', html.indexOf('<script>document.head.appendChild(document.currentScript.previousElementSibling)')), end = html.indexOf('</head>');
 ok(first > 0 && first < end && end < load && load < art && art < front && front < big, 'order ' + [first, end, load, art, front, big]);
 ok(big < 130000 && load < 45000, 'the loading screen starts after ' + load + ' characters, the big sheet after ' + big);
 ok((html.match(/--splash-art:url\(/g) || []).length === 1, 'the painting is in the page once');
@@ -16,14 +16,14 @@ ok((html.match(/--splash-art:url\(/g) || []).length === 1, 'the painting is in t
   const url = 'http://127.0.0.1:' + S.port + '/index.html', cut = html.slice(0, big) + '</body></html>';
   try{
     for(const width of [390, 1366]) for(const scheme of ['light', 'dark']){
-      const shot = async body=>{ const ctx = await b.newContext({viewport: {width, height: width < 700 ? 844 : 768}, colorScheme: scheme, serviceWorkers: 'block'}), pg = await ctx.newPage();
-        await pg.route(/\.js(\?|$)/, r=> r.abort()); if(body) await pg.route(/index\.html/, r=> r.fulfill({body, contentType: 'text/html; charset=utf-8'}));
+      // a returning player sees the loading screen, a new one the front screen (OPT5 b); the woodland name is drawn by chance, so chance is fixed
+      const shot = async (body, init)=>{ const ctx = await b.newContext({viewport: {width, height: width < 700 ? 844 : 768}, colorScheme: scheme, serviceWorkers: 'block'}), pg = await ctx.newPage();
+        await ctx.addInitScript(init); await pg.route(/\.js(\?|$)/, r=> r.abort()); if(body) await pg.route(/index\.html/, r=> r.fulfill({body, contentType: 'text/html; charset=utf-8'}));
         await pg.goto(url, {waitUntil: 'load'}); await pg.evaluate(()=>{ const d = document.getElementById('bwPartMissing'); if(d) d.remove(); }); await pg.addStyleTag({content: '*, *::before, *::after{animation:none !important;transition:none !important;caret-color:transparent !important}'}); await pg.evaluate(()=> document.fonts.ready); await pg.waitForTimeout(300); // the leaves and the acorn bob by the clock
-        const snap = async()=> pg.screenshot({animations: 'disabled'}); const a = await snap(); await pg.evaluate(()=> document.getElementById('bwLoader').remove()); await pg.waitForTimeout(300); const c = await snap(); await ctx.close(); return [a, c]; };
-      const [l1, f1] = await shot(cut), [l2, f2] = await shot(null);
-      ok(l1.equals(l2), width + ' ' + scheme + ': the loading screen is the same without the big sheet');
-      ok(f1.equals(f2), width + ' ' + scheme + ': the front screen is the same without the big sheet');
-      if(!f1.equals(f2) && process.env.FX_VERBOSE){ fs.writeFileSync('/tmp/opt5a-' + width + scheme + '-cut.png', f1); fs.writeFileSync('/tmp/opt5a-' + width + scheme + '-full.png', f2); }
+        const a = await pg.screenshot({animations: 'disabled'}); await ctx.close(); return a; };
+      for(const [what, init] of [['the loading screen', "localStorage.setItem('bramblewood_arena_profile','{\"name\":\"Test Otter\"}')"], ['a new player\'s front screen', 'Math.random = ()=> 0.5']]){
+        const a = await shot(cut, init), c = await shot(null, init); ok(a.equals(c), width + ' ' + scheme + ': ' + what + ' is the same without the big sheet');
+        if(!a.equals(c) && process.env.FX_VERBOSE){ fs.writeFileSync('/tmp/opt5a-' + width + scheme + '-cut.png', a); fs.writeFileSync('/tmp/opt5a-' + width + scheme + '-full.png', c); } }
     }
     const ctx = await b.newContext(), pg = await ctx.newPage(), errs = []; pg.on('pageerror', e=> errs.push(String(e).slice(0, 160))); await pg.goto(url, {waitUntil: 'load'}); await pg.waitForTimeout(2500);
     const o = await pg.evaluate(()=>{ const s = [...document.querySelectorAll('style')]; return {first: s[0].hasAttribute('data-first') && s[0].parentNode === document.head, big: s[1].textContent.length, inHead: s[1].parentNode === document.head}; });
