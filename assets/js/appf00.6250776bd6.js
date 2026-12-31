@@ -4,7 +4,7 @@ function meiosisWarning(e){
   const others = Object.keys(e).filter(k=> k !== 'meiosis' && k !== 'triggers' && !/Hp$|N$|Grant$/.test(k) && e[k] !== false && e[k] != null).length + (Array.isArray(e.triggers) ? e.triggers.length : 0);
   return others > 2 ? `Meiosis is for simple units only: this card has ${others} other skills (2 at most).` : '';
 }
-function icoParts(s){ s = String(s || ''); if(!ICO_SEG || s.length < 2) return [s]; const g = [...ICO_SEG.segment(s)].map(x=> x.segment);
+function icoParts(s){ s = String(s || ''); if(s.length < 2 || typeof Intl === 'undefined' || !Intl.Segmenter || /^\p{Extended_Pictographic}\uFE0F?$/u.test(s)) return [s]; const g = [...(icoSeg || (icoSeg = new Intl.Segmenter(undefined, {granularity:'grapheme'}))).segment(s)].map(x=> x.segment);
   return g.length > 1 && g.every(x=> /\p{Extended_Pictographic}/u.test(x)) ? g : [s]; }
 function iconBarHTML(o){
   const lab = {search: TX('ui.uiux1b-search'), sort: TX('ui.uiux1b-sort'), filters: TX('ui.uiux1b-filters'), more: TX('ui.uiux1a-more')};
@@ -858,6 +858,7 @@ function refPreparedSight(mapId, node, no, deck){
   add.forEach(id=>{ const low = Object.keys(out).filter(x=> !add.includes(x)).sort((a, b)=> score(a) - score(b) || (a < b ? -1 : 1))[0]; if(!low) return; if(!--out[low]) delete out[low]; out[id] = 1; });
   return {deck: out, add};
 }
+function bwSoundReady(){ const go = ()=>{ try{ if(SoundKit.getMasterVolume() > 0) SoundKit.dest('fx'); }catch(e){} }; if(typeof requestIdleCallback === 'function') requestIdleCallback(go, {timeout: 4000}); else setTimeout(go, 800); }
 function refSetIds(){ const sets = REF_DECK_SETS || {}, multi = Object.keys(sets).filter(id=> sets[id].perMap), one = Object.keys(sets).filter(id=> !sets[id].perMap);
   return [].concat(...multi.map(id=> [id].concat(Array.from({length: sets[id].n || 0}, (_, i)=> id + '-' + (i + 1))))).concat(['map'], one); }
 function refDeckName(name){ if(!name || !name.lead) return '';

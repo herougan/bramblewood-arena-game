@@ -366,8 +366,8 @@ function emojiNudgeStyle(fb){
   try{ const n = EMOJI_NUDGE[String(fb).replace(/️/g, '')]; if(!n || typeof EmojiStyle === 'undefined' || !EmojiStyle || EmojiStyle.active() !== 'fluent') return ''; return ` style="--enx:${n[0]}em;--eny:${n[1]}em"`; }catch(e){ return ''; }
 }
 // 2026-11-07 (owner 21:59): the emoji of a combined icon, one per picture (a variation selector or joiner stays with its emoji).
-const ICO_SEG = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter(undefined, {granularity:'grapheme'}) : null;
-function icoParts(s){ s = String(s || ''); if(!ICO_SEG || s.length < 2) return [s]; const g = [...ICO_SEG.segment(s)].map(x=> x.segment);
+let icoSeg = null; // 2026-12-31 (OPT11): made for the first icon of several signs (24 ms at 4x), not at the start
+function icoParts(s){ s = String(s || ''); if(s.length < 2 || typeof Intl === 'undefined' || !Intl.Segmenter || /^\p{Extended_Pictographic}\uFE0F?$/u.test(s)) return [s]; const g = [...(icoSeg || (icoSeg = new Intl.Segmenter(undefined, {granularity:'grapheme'}))).segment(s)].map(x=> x.segment);
   return g.length > 1 && g.every(x=> /\p{Extended_Pictographic}/u.test(x)) ? g : [s]; }
 function iconHTML(key, fallbackEmoji, opts){
   opts = opts || {};
@@ -3771,7 +3771,7 @@ Object.assign(SKILL_ICON, {mulligan:'🔀', offspring:'👶', devour:'🫦'});
 // ENG28 (2026-11-07, owner 22:16 #2, settled rule "frost: the damage plus 1 Freeze"): Ice Arrow and Ice always freeze now (was 1 in 2)
 [PASSIVE_DEFS, SKILL_DEFS].forEach(list=>{ sk1Patch(list, 'iceArrow', {desc:v=> TX('ui.sk-ice-arrow', {n: numOr(v, 2)})}); sk1Patch(list, 'iceBolt', {desc:v=> TX('ui.sk-ice-bolt', {n: numOr(v, 2)})}); });
 // 2026-11-05 (package EDIT1, owner: Hatchling and others missing from the card editor): every PASSIVE_DEFS skill pushed after SKILL_DEFS was built joins it.
-function syncLateSkillDefs(){ PASSIVE_DEFS.forEach(p=>{ if(p && p.key && !SKILL_DEFS.some(s=> s.key === p.key)) SKILL_DEFS.push(passiveToSkillDef(p)); }); }
+function syncLateSkillDefs(){ const have = new Set(SKILL_DEFS.map(s=> s.key)); /* 2026-12-31 (OPT11): was a walk of the list for every skill, 31 ms of a weak phone's start */ PASSIVE_DEFS.forEach(p=>{ if(p && p.key && !have.has(p.key)){ have.add(p.key); SKILL_DEFS.push(passiveToSkillDef(p)); } }); }
 syncLateSkillDefs();
 // SKAUD1 (2026-11-18, owner OWN-1117-3; docs/design/skaud1-2026-11-17.json): the merged and removed skills leave the card editor, the Codex and
 // the Test Kit (retired). A card that still holds one (a live cloud edit, a hero) reads as its survivor (BramblewoodSkillParams.retire in buildCardDefs).
@@ -6390,6 +6390,7 @@ const SoundKit = (()=>{
     // from instead of silently defaulting to full blast the day it ships.
     getMusicVolume(){ return musicVolume; },
     bake, // SOUNDW1: the worker that works out samples (the ambience's bed and the music's hall use it too)
+    audioNow(){ return ctx; }, // the context if there is one (OPT11)
     audioContext(){ return acRaw(); }, // UI27 #15: ungated (music, ambience); the cues above use ac()
     // 2026-12-07 (package SFX1207): the mixer. dest(group) is where the music ('music') and the ambience ('amb') connect, so they share the master bus.
     getMasterVolume(){ return masterVolume; },
@@ -7169,7 +7170,7 @@ const SoundKit = (()=>{
   // voices keep their own), its reverb send (VERB), and the big ones dip the ambience and music (DUCK). Cues added later (FX.H, FX.V) too.
   const CUE_CAP = 14, CUE_CAP_REDUCED = 7, REPEAT_MS = 45, REPEAT_WIN = 300, REPEAT_MAX = 4;
   const NOT_CUES = new Set(['isMuted', 'setMuted', 'getSfxVolume', 'setSfxVolume', 'getVoiceVolume', 'setVoiceVolume', 'getMusicVolume', 'setMusicVolume',
-    'getMasterVolume', 'setMasterVolume', 'getReducedSound', 'setReducedSound', 'audioContext', 'bake', 'dest', 'duck', 'stats', 'stopAll', 'at', 'prim',
+    'getMasterVolume', 'setMasterVolume', 'getReducedSound', 'setReducedSound', 'audioContext', 'audioNow', 'bake', 'dest', 'duck', 'stats', 'stopAll', 'at', 'prim',
     'voiceTone', 'barkBabble', 'babble', 'hookCue', 'hookFallback', 'skillCue']);
   const VERB = {healTone:0.35, heroLevel:0.3, materiaForm:0.3, unlockChime:0.25, prestigeTone:0.25, rareRise:0.3, trigger:0.2, readyChime:0.15, growthSwell:0.25,
     leaderFanfare:0.2, storyLetterbox:0.3, bossSting:0.3, castleCollapse:0.3, earthquakeTone:0.2, bossRumble:0.2, crystalTing:0.3, freezeChime:0.25, death:0.15,
@@ -7841,7 +7842,7 @@ const Songbook = (()=>{
       if(!busy && cur && cur.id === id) (NEXT[cur.key] || []).some(k=> fetch(idOf(k))); }
     pl2WasResults = res || (pl2WasResults && !!cur && !!cur.ducked);
   }
-  bwLoop(tick, 300, ()=>{ if(cur || busy) return true; const c = C(); return !!c && c.state === 'running' && !!wanted(); }); // 2026-11-18 (POLL1): asleep until the audio runs and music is wanted
+  bwLoop(tick, 300, ()=>{ if(cur || busy) return true; const c = SoundKit.audioNow && SoundKit.audioNow(); /* OPT11: asking must not make one: 33 ms of a weak phone's start */ return !!c && c.state === 'running' && !!wanted(); }); // 2026-11-18 (POLL1): asleep until the audio runs and music is wanted
   // FIELD3 (2026-12-01, Funky Spores): a fight's music bends for ms: a 3 Hz wobble on the short delay (about ±40 cents), a lowpass sweeping down to
   // 700 Hz and back, and the loop slowing to 88% and back. Nothing with the music off or at 0, or with reduced motion.
   function warp(ms){
@@ -24780,6 +24781,8 @@ let bwAdminGroupP = null;
 // 2026-12-31 (package OPT9): the effect files (FX.A to FX.H, then FX.V and the attack cut: 380 KB sent) come one after another once the loading screen is gone, or with the first effect asked for. Until then
 // fxHook and the fight's events play without them, as at Effects "None". The game's own patches on them run again when they are in; an open map gets its effects then.
 let bwFxP = null;
+// 2026-12-31 (OPT11): the sound's context, its small reverb and the common cues are made in a quiet moment after the effects (the context was made while the page was still starting, the rest at the first tap)
+function bwSoundReady(){ const go = ()=>{ try{ if(SoundKit.getMasterVolume() > 0) SoundKit.dest('fx'); }catch(e){} }; if(typeof requestIdleCallback === 'function') requestIdleCallback(go, {timeout: 4000}); else setTimeout(go, 800); }
 function bwFx(){
   // 2026-12-31 (OPT5 B2): the late parts of the engine block come first (bwLateAll, tools/build/late_boot.js), then the effects
   return bwFxP || (bwFxP = ['fx-a', 'fx-b', 'fx-c', 'fx-d', 'fx-e', 'fx-f', 'fx-g', 'fx-h', 'boardfx'].reduce((p, k)=> p.then(()=> ensureGroup(k)), typeof bwLateAll === 'function' ? bwLateAll() : Promise.resolve()).then(()=>{
@@ -24794,7 +24797,7 @@ function ensureGroup(name, retry){
   // 2026-12-30 (OPT1): the admin screens come with their tables. A table that does not load stops the opener: a window on empty
   // tables would publish wrong picks (review: m10's Yes as 1 yes / 0 no instead of 24 / 3). The next call tries again.
   // One promise for every admin call: a chain per call let "open the editor" finish ahead of the "close" asked before it.
-  if(name === 'admin') return bwAdminGroupP || (bwAdminGroupP = Promise.all(['admin-data', 'pro-fights'].map(bwData)).then(()=> bwGroupScript(name, retry)).catch(e=>{ bwAdminGroupP = null; try{ showToast('The admin tables did not load. Try again.', 'warn'); }catch(x){} throw e; }));
+  if(name === 'admin') return bwAdminGroupP || (bwAdminGroupP = Promise.all(['admin-data', 'pro-fights'].map(bwData)).then(()=> bwGroupScript(name, retry)).catch(e=>{ bwAdminGroupP = null; try{ showToast(TX('net.something-went-wrong'), 'warn'); }catch(x){} throw e; }));
   return bwGroupScript(name, retry);
 }
 function bwGroupScript(name, retry){
@@ -24810,7 +24813,7 @@ renderAdmin = bwGate(['ref-decks'], renderAdmin); startProFight = bwGate(['ref-d
 const resumeAbandonedMatchRaw = resumeAbandonedMatchNow;
 resumeAbandonedMatchNow = function(){ const s = loadResumeSnapshot(), k = s && s.conquestNode && s.conquestNode.nodeId;
   if(bwDataReady('pro-fights') || !PRO_KEY_RE.test(k || '')) return resumeAbandonedMatchRaw();
-  bwData('pro-fights').then(()=>{ if(!resumeAbandonedMatchRaw()) renderHome(); }).catch(()=>{ showToast('The fight did not load. Try again.', 'warn'); renderHome(); });
+  bwData('pro-fights').then(()=>{ if(!resumeAbandonedMatchRaw()) renderHome(); }).catch(()=>{ showToast(TX('net.something-went-wrong'), 'warn'); renderHome(); });
   return true; };
 // 2026-12-31 (OPT5 B2): a fight asked for in the first seconds waits for the late files with the page alive (a source / inline build has none)
 if(typeof bwLateGate === 'function'){
@@ -28899,7 +28902,7 @@ CONQUEST_MAPS.filter(mp=> !mp.sub).forEach((mp, i)=>{
   const n = mp.nodes.find(x=> x.ender) || mp.nodes.slice().reverse().find(x=> /^(boss|finalboss)$/.test(x.kind || ''));
   if(n && n.grantsItem == null) n.grantsItem = true;
 });
-const CONQUEST_MAPS_BASELINE = JSON.parse(JSON.stringify(CONQUEST_MAPS));
+const CONQUEST_MAPS_BASELINE = CONQUEST_MAPS.map(m=>{ const s = JSON.stringify(m.nodes); return {id: m.id, get nodes(){ return JSON.parse(s); }}; }); // 2026-12-31 (OPT11): the fights as text, a fresh copy at each read (was a copy of everything, copied again by applyNodeEdits)
 // C13_ADMIN_SUBMAPS:BEGIN
 // The Drill Grounds (2026-11-07, package CONTENT13, owner 11-06 23:35 #8: "Below the tutorial, add a sub-map (admin only). It has 2 SK
 // decks, one having a random assortment of optimised otter faction cards, the other hummingbird faction cards."): a side map of the
@@ -28951,7 +28954,7 @@ function applyNodeEdits(){
   try{ const p1 = nodeEdits.m1 && nodeEdits.m1.patches; if(p1 && (p1.tutorial || p1.tutorial2)){ const t = nodeEdits.mtut = nodeEdits.mtut || {}; t.patches = t.patches || {}; ['tutorial','tutorial2'].forEach(k=>{ if(p1[k] && !t.patches[k]) t.patches[k] = p1[k]; delete p1[k]; }); } }catch(e){}
   CONQUEST_MAPS.forEach((map, mi)=>{
     const bmap = c13IsAdminMap(map) ? C13_ADMIN_BASE.find(x=> x.id === map.id) : CONQUEST_MAPS_BASELINE[mi]; // 2026-11-07 (CONTENT13): the Drill Grounds sit past the baseline copy
-    const base = bmap ? JSON.parse(JSON.stringify(bmap.nodes)) : [];
+    const base = !bmap ? [] : bmap === CONQUEST_MAPS_BASELINE[mi] ? bmap.nodes : JSON.parse(JSON.stringify(bmap.nodes));
     const ed = nodeEdits[map.id] || {};
     // 2026-12-01 (MAPORDER1-A): an added fight the file now holds (folded from its live row) is laid over the file's copy, not added twice
     const nodes = base.slice(); JSON.parse(JSON.stringify(ed.added||[])).forEach(a=>{ const b = a && nodes.find(n=> n.key === a.key); if(b) Object.assign(b, a); else nodes.push(a); });
@@ -72701,7 +72704,7 @@ setTimeout(function runLoader(){ // after this script finishes, so every module-
   const fill = document.getElementById('bwLoaderFill'), stepEl = document.getElementById('bwLoaderStep');
   let pct = 0, shadersDone = false, closed = false;
   const add = (n, label)=>{ pct = Math.min(100, pct + n); if(fill) fill.style.width = pct.toFixed(0) + '%'; el.setAttribute('aria-valuenow', String(Math.round(pct))); if(label && stepEl) stepEl.textContent = label; maybeClose(); };
-  const close = ()=>{ if(closed) return; closed = true; if(fill) fill.style.width = '100%'; el.classList.add('is-done'); setTimeout(()=> el.remove(), 500); setTimeout(bwFx, 300); try{ window.SplashStage && SplashStage.play(); }catch(e){} };
+  const close = ()=>{ if(closed) return; closed = true; if(fill) fill.style.width = '100%'; el.classList.add('is-done'); setTimeout(()=> el.remove(), 500); setTimeout(()=> bwFx().then(bwSoundReady), 300); try{ window.SplashStage && SplashStage.play(); }catch(e){} };
   // 2026-12-31 (OPT3): the screen has been up since the first paint, so its shortest time counts from the page's start (it was 0.7 s more after the game was ready); a device
   // that has compiled the shaders once (its browser keeps them) does not wait for them again
   let warm = false; try{ warm = localStorage.getItem('bw_loader_warm_v1') === '1'; }catch(e){}
@@ -73459,9 +73462,10 @@ function wireSettingsButton(idSuffix){
   }
   const shSel = document.getElementById('shaderSelect'+idSuffix);
   if(shSel){
-    const can = !!(ShaderM && ShaderM.isSupported());
-    shSel.innerHTML = can ? `<option value="on">On</option><option value="off">Off</option>` : `<option value="off">Not supported on this device</option>`;
-    shSel.disabled = !can; shSel.value = shadersEnabled() ? 'on' : 'off';
+    const fill = ()=>{ const can = !!(ShaderM && ShaderM.isSupported()); // asks the graphics card: 26 ms at 4x, so in a quiet moment (2026-12-31, OPT11); the panel is closed at the start
+      shSel.innerHTML = can ? `<option value="on">On</option><option value="off">Off</option>` : `<option value="off">Not supported on this device</option>`;
+      shSel.disabled = !can; shSel.value = shadersEnabled() ? 'on' : 'off'; };
+    if(typeof requestIdleCallback === 'function') requestIdleCallback(fill, {timeout: 1500}); else fill();
     shSel.addEventListener('change', ()=> setShadersEnabled(shSel.value === 'on'));
   }
   // 🎼 / 🎹 music: sliders now (see `sliders` above).

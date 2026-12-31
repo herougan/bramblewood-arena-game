@@ -136,7 +136,7 @@ ok(/const HELD_STATUSES = \[[^\]]*'lassoed'/.test(app), "'lassoed' is a held sta
   ok(mid.hp === 4997 && side.hp === 5000, 'the one facing it comes first'); }
 
 // ---- BB4 Swarm type in the editor ---------------------------------------------------------------------------------------------------------
-ok(/\(sel\[0\] && !Object\.prototype\.hasOwnProperty\.call\(ARCHETYPE_ICON, sel\[0\]\) \? \[sel\[0\]\] : \[\]\)\.concat\(Object\.keys\(ARCHETYPE_ICON\)\.sort\(\)\)/.test(app), 'the Swarm type select offers a picked type missing from ARCHETYPE_ICON (so Save keeps it)');
+ok(app.includes('(sel[0] && !skSel && !cardTypeNames().includes(sel[0]) ? [sel[0]] : []).concat(cardTypeNames()).map(tyOpt)'), 'the Swarm type select offers a picked type that no card has (so Save keeps it)'); // 2026-12-31: EDITMAP1's list of every Type
 { const d = H.loadCardDefs(); const e = E.makeSimEngine(Object.assign({}, d, {'x-ant': U('x-ant', {swarm:['Ant']}, {archetypes:['Ant']}), 'x-ant2': U('x-ant2', {}, {archetypes:['Ant']}), 'x-bee': U('x-bee', {}, {archetypes:['Bee']})}), E.mulberry32(1), {battleMode:'open'});
   const P = {1: e.newPlayer(1, {}, {id:'st-hq', health:500, effects:{}}), 2: e.newPlayer(2, {}, {id:'st-hq', health:500, effects:{}})};
   e.debugSpawnCard(P, so, 1, 'x-ant', 0, {}, []); e.debugSpawnCard(P, so, 1, 'x-ant2', 1, {}, []); e.debugSpawnCard(P, so, 1, 'x-bee', -1, {}, []);

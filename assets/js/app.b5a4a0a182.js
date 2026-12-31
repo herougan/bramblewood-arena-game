@@ -156,7 +156,7 @@ const ICON_ART = {
   'smoke-bomb': {html: SKILL_ICON_HTML.smokeBomb},
 };;
 const EMOJI_NUDGE = {'🐢':[0, -0.15], '💠':[0, -0.05], '🌊':[0, -0.05]};;
-const ICO_SEG = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter(undefined, {granularity:'grapheme'}) : null;;
+let icoSeg = null;;
 const IB_SVG = {
   search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>',
   sort: '<path d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"/>',
@@ -2295,6 +2295,7 @@ const SoundKit = (()=>{
     },
     getMusicVolume(){ return musicVolume; },
     bake,
+    audioNow(){ return ctx; },
     audioContext(){ return acRaw(); },
     getMasterVolume(){ return masterVolume; },
     setMasterVolume(v){
@@ -2805,7 +2806,7 @@ const SoundKit = (()=>{
   };
   const CUE_CAP = 14, CUE_CAP_REDUCED = 7, REPEAT_MS = 45, REPEAT_WIN = 300, REPEAT_MAX = 4;
   const NOT_CUES = new Set(['isMuted', 'setMuted', 'getSfxVolume', 'setSfxVolume', 'getVoiceVolume', 'setVoiceVolume', 'getMusicVolume', 'setMusicVolume',
-    'getMasterVolume', 'setMasterVolume', 'getReducedSound', 'setReducedSound', 'audioContext', 'bake', 'dest', 'duck', 'stats', 'stopAll', 'at', 'prim',
+    'getMasterVolume', 'setMasterVolume', 'getReducedSound', 'setReducedSound', 'audioContext', 'audioNow', 'bake', 'dest', 'duck', 'stats', 'stopAll', 'at', 'prim',
     'voiceTone', 'barkBabble', 'babble', 'hookCue', 'hookFallback', 'skillCue']);
   const VERB = {healTone:0.35, heroLevel:0.3, materiaForm:0.3, unlockChime:0.25, prestigeTone:0.25, rareRise:0.3, trigger:0.2, readyChime:0.15, growthSwell:0.25,
     leaderFanfare:0.2, storyLetterbox:0.3, bossSting:0.3, castleCollapse:0.3, earthquakeTone:0.2, bossRumble:0.2, crystalTing:0.3, freezeChime:0.25, death:0.15,
@@ -3331,7 +3332,7 @@ const Songbook = (()=>{
       if(!busy && cur && cur.id === id) (NEXT[cur.key] || []).some(k=> fetch(idOf(k))); }
     pl2WasResults = res || (pl2WasResults && !!cur && !!cur.ducked);
   }
-  bwLoop(tick, 300, ()=>{ if(cur || busy) return true; const c = C(); return !!c && c.state === 'running' && !!wanted(); });
+  bwLoop(tick, 300, ()=>{ if(cur || busy) return true; const c = SoundKit.audioNow && SoundKit.audioNow();   return !!c && c.state === 'running' && !!wanted(); });
   function warp(ms){
     const c = C(); if(!c || !cur || !dl || (SONGBOOK[cur.key] || {}).slider !== 'battle' || level(cur.key) <= 0) return false; try{ if(reducedMotion()) return false; }catch(e){}
     const t = c.currentTime, d = Math.max(0.3, (ms || 900)/1000), lfo = c.createOscillator(), dep = c.createGain();
@@ -5688,7 +5689,7 @@ renderAdmin = bwGate(['ref-decks'], renderAdmin);; startProFight = bwGate(['ref-
 const resumeAbandonedMatchRaw = resumeAbandonedMatchNow;;
 resumeAbandonedMatchNow = function(){ const s = loadResumeSnapshot(), k = s && s.conquestNode && s.conquestNode.nodeId;
   if(bwDataReady('pro-fights') || !PRO_KEY_RE.test(k || '')) return resumeAbandonedMatchRaw();
-  bwData('pro-fights').then(()=>{ if(!resumeAbandonedMatchRaw()) renderHome(); }).catch(()=>{ showToast('The fight did not load. Try again.', 'warn'); renderHome(); });
+  bwData('pro-fights').then(()=>{ if(!resumeAbandonedMatchRaw()) renderHome(); }).catch(()=>{ showToast(TX('net.something-went-wrong'), 'warn'); renderHome(); });
   return true; };;
 if(typeof bwLateGate === 'function'){
   startConquestMatch = bwLateGate(startConquestMatch); startTutorialMatch = bwLateGate(startTutorialMatch); startMatch = bwLateGate(startMatch); resumeAsyncMatch = bwLateGate(resumeAsyncMatch);
@@ -6538,7 +6539,7 @@ CONQUEST_MAPS.filter(mp=> !mp.sub).forEach((mp, i)=>{
   const n = mp.nodes.find(x=> x.ender) || mp.nodes.slice().reverse().find(x=> /^(boss|finalboss)$/.test(x.kind || ''));
   if(n && n.grantsItem == null) n.grantsItem = true;
 });;
-const CONQUEST_MAPS_BASELINE = JSON.parse(JSON.stringify(CONQUEST_MAPS));;
+const CONQUEST_MAPS_BASELINE = CONQUEST_MAPS.map(m=>{ const s = JSON.stringify(m.nodes); return {id: m.id, get nodes(){ return JSON.parse(s); }}; });;
 const C13_ADMIN_SUBMAPS = [
   { id:"mdg", sub:true, parent:"m1", adminOnly:true, entry:{x:7, y:92, belowSub:"mtut", dy:12, label:"The Drill Grounds"}, name:"The Drill Grounds", icon:"🎌", blurb:"Where the Rivergate Legion and the Sunfeather Tribes drill for war. Test fights for admins: nothing won here counts.", sequential:false,
     nodes: [
@@ -9306,7 +9307,7 @@ setTimeout(function runLoader(){
   const fill = document.getElementById('bwLoaderFill'), stepEl = document.getElementById('bwLoaderStep');
   let pct = 0, shadersDone = false, closed = false;
   const add = (n, label)=>{ pct = Math.min(100, pct + n); if(fill) fill.style.width = pct.toFixed(0) + '%'; el.setAttribute('aria-valuenow', String(Math.round(pct))); if(label && stepEl) stepEl.textContent = label; maybeClose(); };
-  const close = ()=>{ if(closed) return; closed = true; if(fill) fill.style.width = '100%'; el.classList.add('is-done'); setTimeout(()=> el.remove(), 500); setTimeout(bwFx, 300); try{ window.SplashStage && SplashStage.play(); }catch(e){} };
+  const close = ()=>{ if(closed) return; closed = true; if(fill) fill.style.width = '100%'; el.classList.add('is-done'); setTimeout(()=> el.remove(), 500); setTimeout(()=> bwFx().then(bwSoundReady), 300); try{ window.SplashStage && SplashStage.play(); }catch(e){} };
   let warm = false; try{ warm = localStorage.getItem('bw_loader_warm_v1') === '1'; }catch(e){}
   function maybeClose(){ if(warm || (shadersDone && pct >= 50)) setTimeout(close, Math.max(0, 900 - performance.now())); }
   if(warm) maybeClose();

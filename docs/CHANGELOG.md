@@ -2,6 +2,14 @@
 - **Players:** the first download is 229 KB (compressed) smaller; numbers below. A fight asked for in the first seconds says "Waking the woods…" and starts when the parts are in.
 - **Code:** `tools/build/late.js` (what leaves: `makeSimEngine`, `SkillFX`, Trench, Autobattle) and `late_boot.js` (`bwLate` synchronous on first touch, `bwLateAll` after the loading screen, `bwLateGate` for fights; a file that cannot be had stops all saving); test `opt5c`.
 - **Refers to:** (a) Poki's guide: play within seconds (from memory) · (b) Error prevention (Nielsen).
+## 2026-12-31 Package OPT11: the start's own small things (owner 12-30 23:58)
+- **Players:** the game's code works shorter before the first screen: about 130 ms on a weak phone (4x slower) for five things nobody waits for: the skill list built with a walk per skill (31), a second copy of every map's fights (about 20), the splitter for double icons (24), the sound's context (33) and the question to the graphics card (26). The last three now happen in a quiet moment, with the common sounds made ready before the first tap.
+- **Same result:** maps, fights, skills and icons are byte for byte what they were (`/tmp/opt9/same.js` on both builds).
+- **Refers to:** (a) Balatro on phones: at the table at once · (b) do nothing before it is needed.
+
+## 2026-12-31 Package TESTDEBT10: what the whole suite found (owner 12-30 23:58)
+- **Players:** on a small bramble the blue Shield number no longer covers the Health heart (278 hid the 4 of 470 in a raid on a phone); two "try again" notices are translated.
+- **Tests:** unit themes and the fight matrix follow the two retuned cards; `mk` closes a tip that holds the round and waits for a slow versus screen; six stale checks point at today's code; `tests/run.js` writes a line per finished test (`tests/out/progress.log`), and computing tests and simulations stand still while something is timed.
 
 ## 2026-12-31 Package OPT5 A: the loading screen paints and answers sooner (owner 12-30 23:58)
 - **Players:** on a weak phone the first paint comes at 0.5 s (was 1.5) and a new player's button answers a tap at 0.8 s (was 16.7); the game behind that tap opens at 19.9 s (was 22.2). Good phone 7.6 to 6.1 s, sound off until the app is there. The wait for the app itself on the slow line is about the same.

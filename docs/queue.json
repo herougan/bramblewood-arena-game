@@ -3878,6 +3878,48 @@
    "updated": "2026-12-31T10:48:40",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "TESTDEBT10",
+   "kind": "package",
+   "branch": "small1",
+   "worktree": "/home/claude/wt-small1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T12:02:55",
+   "updated": "2026-12-31T12:02:55",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "PLATFORM1",
+   "kind": "package",
+   "branch": "platform1",
+   "worktree": "/home/claude/wt-opt6",
+   "agent": "platform1",
+   "brief": "",
+   "log": "docs/design/platform1-log-2026-12-31.md",
+   "status": "running",
+   "started": "2026-12-31T12:13:48",
+   "updated": "2026-12-31T12:13:48",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "OPT11",
+   "kind": "package",
+   "branch": "opt11",
+   "worktree": "/home/claude/wt-opt11",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T12:34:48",
+   "updated": "2026-12-31T12:34:48",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
