@@ -34,7 +34,9 @@ const fight = async pg=>{ await open(pg);
   await ev(pg, "switchTab('play')"); await wait(pg, 3000); await ev(pg, "startConquestMatch('m1','0-2')"); await wait(pg, 4000);
   for(const start of ["startMatch('ai')", "startTutorialMatch(1, null, {adminTest:true})", "startSandboxMatch()"]){
     await ev(pg, "try{ if(matchState) endMatch(); }catch(e){} " + start); await wait(pg, 5000);
-    for(let i = 0; i < 6; i++){ for(const sel of ['.hand .card-tile', '.lane-slot, .board-slot, [data-slot]', '#endTurnBtn']){ try{ await pg.click(sel, {timeout: 700}); }catch(e){} await wait(pg, 500); } await wait(pg, 2500); }
+    for(let i = 0; i < 9; i++){ for(const sel of ['.hand .card-tile', '.lane-slot, .board-slot, [data-slot]']){ try{ await pg.click(sel, {timeout: 600}); }catch(e){} await wait(pg, 300); }
+      await ev(pg, "matchState && !matchState.over && skipTurn()"); await wait(pg, 1500); }
+    await ev(pg, "window.confirm = ()=> true; matchState && !matchState.over && forfeitMatch()"); await wait(pg, 1000); try{ await pg.click('.btn:has-text("Forfeit"), .btn:has-text("Yes")', {timeout: 700}); }catch(e){} await wait(pg, 3000);
   } };
 const screens = async pg=>{ await open(pg);
   for(const code of ["switchTab('codex')", "codexSubTab='forge'; switchTab('codex')", "switchTab('deck')", "switchTab('shop')", "switchTab('codex')"]){ await ev(pg, code); await wait(pg, 4000);
