@@ -2497,10 +2497,13 @@ function homePlaces(){
   return out;
 }
 function villageMenuSet(v){ try{ localStorage.setItem(VL_MENU_KEY, v); }catch(e){} if(v === 'village' && nav3Layout() !== 'A') nav3SetLayout('A'); else{ nav3Apply(); if(currentTab === 'home') renderHome(); } }
-function villageLamps(lit){
-  lit = villageOn() ? lit || villageLit() : {}; const put = (b, k, name)=>{ const has = b.querySelector('.vl-lan'); if(!!lit[k] === !!has) return; if(has){ has.remove(); b.removeAttribute('aria-label'); if(name) b.setAttribute('aria-label', name); }
-    else{ b.insertAdjacentHTML('beforeend', VL_LAMP); b.setAttribute('aria-label', vlT('ui.vl-lit', {place: _t(name || VL[k].name())})); } };
+function villageAge(){ const m = mainConquestMaps(), i = VL_AGES.slice(1).reverse().findIndex(n=> m[n] && conquestMapCleared(m[n].id)); return i < 0 ? 0 : 4 - i; }
+function villageLamps(){
+  clearTimeout(villageLamps.t); if(villageOn() && !villageLate()){ villageLamps.t = setTimeout(villageLamps, 800); return; }
+  const lit = villageOn() ? villageLit() : {}, put = (b, k, name)=>{ const has = b.querySelector('.vl-lan'); if(!!lit[k] === !!has) return; if(has){ has.remove(); b.removeAttribute('aria-label'); if(name) b.setAttribute('aria-label', name); }
+    else{ b.insertAdjacentHTML('beforeend', VL_LAMP); b.setAttribute('aria-label', vlT('lit', {place: _t(name || VL[k].name())})); } };
   document.querySelectorAll('#nav3Tabs [data-n3]').forEach(b=>{ const k = VL_BAR[b.dataset.n3]; if(k) put(b, k); }); const av = document.getElementById('nav3Avatar'); if(av) put(av, 'you', TX('ui.home-profile'));
+  const el = document.querySelector('#view-home .vl'), of = o=> Object.keys(o).sort().join(); if(el && el.vl && currentTab === 'home' && !matchState && of(el.vl.S.lit) !== of(lit)) villageSheet(el);
 }
 function renderHome(){
   const root = document.getElementById('view-home'), vl = villageOn(); document.body.classList.toggle('vl-on', vl);
@@ -2519,7 +2522,7 @@ function renderHome(){
         : loadTutorialDone() || adminModeEnabled || devModeEnabled ? homeV2HTML({rejoin, arenaHome, raidHome, dgHome, drLabel})   : homeLockHTML()}
       <p class="home-discover-hint tip-ticker" id="homeTipTicker" aria-live="polite"></p>
     </div>`;
-  if(vl){ document.body.classList.toggle('vl-night', currentTimeOfDay() === 'night' || loadAtmosphere() === 'moonlit'); root.querySelector('#vlAge').onclick = ()=>{ try{ SoundKit.woodKnock(); }catch(e){} villageSheet('ages'); }; villageLamps(); villageSheet(root.querySelector('.vl')); }
+  if(vl){ document.body.classList.toggle('vl-night', villageNight()); root.querySelector('#vlAge').onclick = ()=>{ try{ SoundKit.woodKnock(); }catch(e){} villageSheet('ages'); }; villageLamps(); villageSheet(root.querySelector('.vl')); }
   else{ nav5Wire(root); adminReelBtn(root); }
   root.querySelectorAll('[data-hometab]').forEach(b=> b.addEventListener('click', ()=>{ const t = b.getAttribute('data-hometab');
     if(t === 'tavern') openTavern(); else homeGo(t); }));

@@ -16691,7 +16691,7 @@ html[data-layout="A"] #nav3Tabs .n3l{max-width:100%; overflow:hidden; text-overf
 .vl-view{position:absolute; inset:0; overflow:hidden; isolation:isolate;}
 .vl-world{position:absolute; isolation:isolate;} .vl-world > *, .vl-gull > *{position:absolute;} .vl-world i, .vl-world canvas, .vl-gull, .vl-dim{pointer-events:none;}
 .vl-ground, .vl-under{inset:0; width:100%; height:100%; image-rendering:pixelated;} .vl-ground{background-size:100% 100%;}
-.vl-p{background-image:var(--sheet); background-size:calc(340 * var(--k)) auto; background-repeat:no-repeat; image-rendering:pixelated; opacity:0; transition:opacity .25s;} .is-in .vl-p{opacity:1;}
+.vl-p{background-image:var(--sheet); background-size:calc(340 * var(--k)) auto; background-repeat:no-repeat; image-rendering:pixelated; opacity:0; transition:opacity .25s;} .is-in .vl-p{opacity:1;} .is-seen .vl-p{transition:none;}
 .vl-face{image-rendering:pixelated;}
 .vl-dim{inset:0; z-index:690; background:#1a1420; opacity:0; transition:opacity .5s;} .vl-dim.is-on{opacity:.38;}
 /* a place: its button lies over its picture, its name hangs below on a board */
@@ -16726,8 +16726,8 @@ html[data-layout="A"] body.vl-night[data-tab="home"] #nav3Tabs{background-color:
 html[data-layout="A"] body.vl-on[data-tab="home"] #brandHomeBtn{color:#fff6e4;}
 html[data-layout="A"] body.vl-on[data-tab="home"] #n5Ctrls > :is(#energyPill, #nav3Coins, #nav3Avatar){background:#4a3520; color:#fff6e4; border:2px solid #2f2013; border-radius:8px; box-shadow:inset 0 2px 0 #7d5a35; background-clip:border-box; margin:0;} html[data-layout="A"] body.vl-on[data-tab="home"] #n5Ctrls > :is(#nav3Avatar, #energyPill){height:44px !important;} html[data-layout="A"] body.vl-on[data-tab="home"] #n5Ctrls > #nav3Avatar{width:44px;}
 /* the hour: on this page the tint lies on the scene only, never on the bars or the Fight button; the night has its own pictures */
-body.vl-on[data-tab="home"] #atmoTint{display:none;} body[data-atmo="live"]:is([data-tod="dawn"], [data-tod="dusk"]) .vl-view::after{content:''; position:absolute; inset:0; z-index:3; pointer-events:none; mix-blend-mode:multiply;}
-body[data-atmo="live"][data-tod="dawn"] .vl-view::after{opacity:.42; background:radial-gradient(ellipse at 15% 0%, rgb(255,236,228), rgb(246,196,200) 55%, rgb(214,180,210) 100%);} body[data-atmo="live"][data-tod="dusk"] .vl-view::after{opacity:.5; background:radial-gradient(ellipse at 85% 5%, rgb(255,226,170), rgb(240,170,110) 50%, rgb(170,110,110) 100%);}
+body.vl-on[data-tab="home"] #atmoTint{display:none;} :is(.vl-dawn, .vl-dusk) .vl-view::after{content:''; position:absolute; inset:0; z-index:3; pointer-events:none; mix-blend-mode:multiply;}
+.vl-dawn .vl-view::after{opacity:.42; background:radial-gradient(ellipse at 15% 0%, rgb(255,236,228), rgb(246,196,200) 55%, rgb(214,180,210) 100%);} .vl-dusk .vl-view::after{opacity:.5; background:radial-gradient(ellipse at 85% 5%, rgb(255,226,170), rgb(240,170,110) 50%, rgb(170,110,110) 100%);}
 @media (min-width:768px){
   html[data-layout="A"] body.vl-on[data-tab="home"] #nav3Tabs{border-right:4px solid #2f2013; box-shadow:none; background-size:144px 58px; background-position:0 6px;} /* one board a row */
   html[data-layout="A"] body.vl-on[data-tab="home"] #nav3Tabs button.is-here{background:rgba(0,0,0,.35);}

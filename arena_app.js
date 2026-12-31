@@ -66179,7 +66179,7 @@ const VL_MENU_KEY = 'bramblewood_main_menu', VL_AGES = [0, 11, 15, 20, 30]; // e
 function villageOn(){ try{ return nav3Layout() === 'A' && localStorage.getItem(VL_MENU_KEY) !== 'list' && loadTutorialDone(); }catch(e){ return false; } } // layouts B and C are menus of their own
 function villageMenuSet(v){ try{ localStorage.setItem(VL_MENU_KEY, v); }catch(e){} if(v === 'village' && nav3Layout() !== 'A') nav3SetLayout('A'); else{ nav3Apply(); if(currentTab === 'home') renderHome(); } }
 function villageMenuValue(){ try{ return nav3Layout() === 'A' && localStorage.getItem(VL_MENU_KEY) !== 'list' ? 'village' : 'list'; }catch(e){ return 'list'; } }
-function villageStage(){ const m = mainConquestMaps(), i = VL_AGES.slice(1).reverse().findIndex(n=> m[n] && conquestMapCleared(m[n].id)); return i < 0 ? 0 : 4 - i; } // 0 The Clearing ... 4 The Town
+function villageAge(){ const m = mainConquestMaps(), i = VL_AGES.slice(1).reverse().findIndex(n=> m[n] && conquestMapCleared(m[n].id)); return i < 0 ? 0 : 4 - i; } // 0 The Clearing ... 4 The Town
 // spot: the FEATURE_SPOTS row that opens it; grown: the page that opens later and makes it bigger; go: its first page
 const VL = {
   road: {name: ()=> 'Road', go: ()=> villageRoad()},
@@ -66189,19 +66189,21 @@ const VL = {
   notice: {name: ()=> TX('ui.vl-notice'), spot: 'quests', grown: ()=> featureUnlocked('questboard'), go: ()=> villageSheet('notice')},
   library: {name: ()=> TX('ui.vl-library'), spot: 'codex', grown: ()=> featureUnlocked('mapcodex'), go: ()=> homeGo('codex')},
   arena: {name: ()=> TX('ui.u4-arena'), spot: 'arena', grown: ()=> featureUnlocked('gauntlet'), go: ()=>{ exitConquestImmersive(); homeGo('play', 'arena'); if(currentTab === 'play') renderPlay(); }},
-  tavern: {name: ()=> 'Tavern', spot: 'tavern', grown: ()=> !!loadDialogueFlags()['vl:recruit'] || villageStage() > 1 /* a save from before the flag */, go: ()=> openTavern()}};
+  tavern: {name: ()=> 'Tavern', spot: 'tavern', grown: ()=> !!loadDialogueFlags()['vl:recruit'] || villageAge() > 1 /* a save from before the flag */, go: ()=> openTavern()}};
+function villageNight(){ return currentTimeOfDay() === 'night' || loadAtmosphere() === 'moonlit'; }
 // what stands: 0 nothing, 1 a plot (the next one, or a fight won and not yet opened), 2 simple, 3 grown
 function villageState(){
-  const u = loadUnlocks().unlocked, p = loadConquestProgress(), S = {stage: villageStage(), at: {road: 2}, won: [], map: {}, forge: featureUnlocked('forge'), lit: villageLit(), night: currentTimeOfDay() === 'night' || loadAtmosphere() === 'moonlit'}; let next = false;
+  const u = loadUnlocks().unlocked, p = loadConquestProgress(), S = {stage: villageAge(), at: {road: 2}, won: [], map: {}, forge: featureUnlocked('forge'), lit: villageLit(), night: villageNight()}; let next = false;
   for(const k of ['camp', 'market', 'notice', 'library', 'arena', 'tavern']){ const sp = FEATURE_SPOTS.find(x=> x.key === VL[k].spot), open = !!u[sp.key], won = !open && spotAvailable(sp, p); S.map[k] = sp.mapNumber;
     S.at[k] = open ? (VL[k].grown() ? 3 : 2) : won || !next ? 1 : 0; if(won) S.won.push(k); else if(!open) next = true;
     if(k === 'camp'){ const f = spotAfterKeys(sp); S.camp = {n: f.filter(x=> p.completed.includes(conquestNodeId(sp.map, x))).length, m: f.length}; } }
   if(S.at.camp > 1 && expeditionOpen()) S.at.gate = 2;
   return S;
 }
-// the lantern: only what is yours, free and can be taken this second, and the page that has it
+// the lantern: only what is yours, free and can be taken this second, and the page that has it. What it asks lies partly in the late files, so in the first second of a start nothing is lit
+function villageLate(){ return !window.bwLateIn || bwLateIn(); }
 function villageLit(){
-  const lit = {}, put = (k, f, go)=>{ try{ if(!lit[k] && f()) lit[k] = go; }catch(e){} };
+  const lit = {}; if(!villageLate()) return lit; const put = (k, f, go)=>{ try{ if(!lit[k] && f()) lit[k] = go; }catch(e){} };
   put('camp', ()=> tabOpen('nest') && nestState().eggs.some(e=> e.hatchAt && e.hatchAt <= Date.now()), ()=> switchTab('nest'));
   put('notice', ()=> tabOpen('quests') && claimableQuestCount() > 0, ()=> openQuestsModal());
   put('notice', ()=> tabOpen('quests') && scaleTrailClaimable(), ()=> openQuestsModal('scales'));
@@ -66211,7 +66213,7 @@ function villageLit(){
   return lit;
 }
 // a text with a name in it, in the player's language now: the signs are measured before the page translator sees them
-function vlT(k, o){ const s = TX(k, o); try{ return BramblewoodI18n.translate(s) || s; }catch(e){ return s; } }
+function vlT(k, o){ const s = TX('ui.vl-' + k, o); try{ return BramblewoodI18n.translate(s) || s; }catch(e){ return s; } }
 // one tap on a place, in the scene or in the bar
 function villageGo(k, el){
   if(matchState && !matchState.over) return; const S = villageState(); try{ SoundKit.woodKnock(); }catch(e){}
@@ -66221,21 +66223,24 @@ function villageGo(k, el){
 function villageSheet(k){ return Promise.resolve(renderVillage(k)).catch(()=>{}); } // without the scene's file (offline) the bar and Fight still work; the table above runs at load: a name used there would keep the scene out of its group
 function villageRoad(){ const nf = homeNextFight(); if(nf){ conquestSelectedMap = nf.map.id; conquestSelectedNodeKey = null; } homeGo('play'); }
 const VL_LAMP = '<svg class="vl-lan" viewBox="0 0 11 13" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h3v1h1v1h1v1h1v8H9v1H2v-1H1V3h1V2h1V1h1z"/><path fill="#f2c94c" d="M3 4h5v6H3z"/><path fill="#fff6e4" d="M4 5h2v3H4z"/><path fill="#e8a04a" d="M3 9h5v1H3z"/></svg>';
-// the lantern in the bar and on your picture (the scene draws its own); asked when a page opens and when the Notices close
-function villageLamps(lit){
-  lit = villageOn() ? lit || villageLit() : {}; const put = (b, k, name)=>{ const has = b.querySelector('.vl-lan'); if(!!lit[k] === !!has) return; if(has){ has.remove(); b.removeAttribute('aria-label'); if(name) b.setAttribute('aria-label', name); }
-    else{ b.insertAdjacentHTML('beforeend', VL_LAMP); b.setAttribute('aria-label', vlT('ui.vl-lit', {place: _t(name || VL[k].name())})); } };
+// the lanterns in the bar, on your picture and in the scene; asked when a page opens, when the Notices close, once the late files are in, and every 20 s on Home (an egg hatches while you look)
+function villageLamps(){
+  clearTimeout(villageLamps.t); if(villageOn() && !villageLate()){ villageLamps.t = setTimeout(villageLamps, 800); return; }
+  const lit = villageOn() ? villageLit() : {}, put = (b, k, name)=>{ const has = b.querySelector('.vl-lan'); if(!!lit[k] === !!has) return; if(has){ has.remove(); b.removeAttribute('aria-label'); if(name) b.setAttribute('aria-label', name); }
+    else{ b.insertAdjacentHTML('beforeend', VL_LAMP); b.setAttribute('aria-label', vlT('lit', {place: _t(name || VL[k].name())})); } };
   document.querySelectorAll('#nav3Tabs [data-n3]').forEach(b=>{ const k = VL_BAR[b.dataset.n3]; if(k) put(b, k); }); const av = document.getElementById('nav3Avatar'); if(av) put(av, 'you', TX('ui.home-profile'));
+  const el = document.querySelector('#view-home .vl'), of = o=> Object.keys(o).sort().join(); if(el && el.vl && currentTab === 'home' && !matchState && of(el.vl.S.lit) !== of(lit)) villageSheet(el);
 }
+bwLoop(()=> villageLamps(), 20000, ()=> currentTab === 'home' && !matchState && villageOn());
 function homeVillageHTML(rejoin){
-  const nf = homeNextFight(), n = nf && nf.node, p = loadConquestProgress(); let face = '⚔️', cost = 0, can = true, act;
+  const nf = homeNextFight(), n = nf && nf.node, hour = villageNight() ? 'night' : currentTimeOfDay(); let face = '⚔️', cost = 0, can = true, act;
   if(nf){ cost = n.virtual || n.pro ? 0 : fightEnergyCost(nf.map, n); can = currentEnergy() >= cost; face = n.icon || face;
-    try{ const id = conquestDeckRevealed(nf.map, n, p) || leadersShownFor(n, nf.map.id).length ? skirmishLeadersOf(n, nf.map.id)[0] || nodeShowcaseId(n) : null, d = id && getCardDefs()[id]; if(d && d.art) face = cardIcoHTML(d); }catch(e){} }
+    try{ const id = conquestDeckFree(nf.map, n) || n.pro || n.leaders || n.leaderId || LEADER_KINDS.includes(baseKind(n.kind || 'skirmish')) ? skirmishLeadersOf(n, nf.map.id)[0] || nodeShowcaseId(n) : null, d = id && getCardDefs()[id]; if(d && d.art) face = cardIcoHTML(d); }catch(e){} }
   if(rejoin) act = `<button type="button" class="vl-go" id="homeRejoinBtn">${escapeHtml(_t('Continue'))} ▶️</button>`;
   else if(nf) act = `<button type="button" class="vl-go" id="homeFightBtn" data-energy-cost="${cost}"${can ? '' : ' aria-disabled="true"'} aria-label="${escapeAttr(_t('Fight') + ' · ' + cost + '⚡')}">${escapeHtml(_t('Fight'))} ⚔️</button>`; // the cost is put on it from data-energy-cost, as on every Fight
   else act = `<button type="button" class="vl-go" data-hometab="play">${escapeHtml(_t('Play'))} ⚔️</button>`;
   const small = rejoin ? '' : nf ? TX('ui.vl-at', {n: mapNumberOf(nf.map.id), i: nf.done + 1, m: nf.map.nodes.filter(x=> x.kind !== 'tutorial').length}) : '', name = rejoin || (nf ? n.name : 'Road');
-  return `<div class="vl"><div class="vl-view"><div class="vl-world"></div></div><button type="button" class="vl-plate" id="vlAge" aria-haspopup="dialog">${escapeHtml(TX('ui.vl-age-' + villageStage()))}</button>
+  return `<div class="vl vl-${hour}"><div class="vl-view"><div class="vl-world"></div></div><button type="button" class="vl-plate" id="vlAge" aria-haspopup="dialog">${escapeHtml(TX('ui.vl-age-' + villageAge()))}</button>
     <section class="vl-dock" aria-label="${escapeAttr(TX('ui.uiux1c-next'))}"><span class="vl-foe" aria-hidden="true">${face}</span><p>${small ? `<small>${escapeHtml(small)}</small>` : ''}<b>${escapeHtml(name || '')}</b></p>${act}</section></div>`;
 }
 // the avatar's rows in village mode: you, and the people; the Expedition and the Trek until their place stands
@@ -66261,7 +66266,7 @@ function renderHome(){
         : loadTutorialDone() || adminModeEnabled || devModeEnabled ? homeV2HTML({rejoin, arenaHome, raidHome, dgHome, drLabel}) /* 2026-12-18 (UIUX1-C): ribbon, sheet, chips, tray; the list of 7 is in More */ : homeLockHTML()}
       <p class="home-discover-hint tip-ticker" id="homeTipTicker" aria-live="polite"></p>
     </div>`;
-  if(vl){ document.body.classList.toggle('vl-night', currentTimeOfDay() === 'night' || loadAtmosphere() === 'moonlit'); root.querySelector('#vlAge').onclick = ()=>{ try{ SoundKit.woodKnock(); }catch(e){} villageSheet('ages'); }; villageLamps(); villageSheet(root.querySelector('.vl')); }
+  if(vl){ document.body.classList.toggle('vl-night', villageNight()); root.querySelector('#vlAge').onclick = ()=>{ try{ SoundKit.woodKnock(); }catch(e){} villageSheet('ages'); }; villageLamps(); villageSheet(root.querySelector('.vl')); }
   else{ nav5Wire(root); adminReelBtn(root); }
   root.querySelectorAll('[data-hometab]').forEach(b=> b.addEventListener('click', ()=>{ const t = b.getAttribute('data-hometab');
     if(t === 'tavern') openTavern(); else homeGo(t); }));

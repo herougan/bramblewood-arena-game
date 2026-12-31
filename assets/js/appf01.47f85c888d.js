@@ -2694,7 +2694,9 @@ async function forgePrestige(btn){
 function expMenuLine(){ try{ const R = BramblewoodRogue, run = expeditionLoad().run;
   if(run && !run.over && expIsV4(run)) return TX('ui.ex4-note', {r: run.round, w: run.wins, max: R.EX.WIN});
   const tw = expTwistInfo(R.dayOf(dungeonDayIndex()).twist); return tw.icon + ' ' + tw.name + ' · ' + expChangesIn(); }catch(e){ return ''; } }
-function vlT(k, o){ const s = TX(k, o); try{ return BramblewoodI18n.translate(s) || s; }catch(e){ return s; } }
+function villageNight(){ return currentTimeOfDay() === 'night' || loadAtmosphere() === 'moonlit'; }
+function villageLate(){ return !window.bwLateIn || bwLateIn(); }
+function vlT(k, o){ const s = TX('ui.vl-' + k, o); try{ return BramblewoodI18n.translate(s) || s; }catch(e){ return s; } }
 function villageRoad(){ const nf = homeNextFight(); if(nf){ conquestSelectedMap = nf.map.id; conquestSelectedNodeKey = null; } homeGo('play'); }
 function villageYouRows(){ const r = homeReadyCount(), t = k=> COMMUNITY_TABS.find(x=> x[0] === k);
   return [['🏅', _t('Achievements'), ()=> homeGo('achievements'), r.a], ...['friends', 'ranking', 'guild'].filter(k=> tabOpen(k)).map(k=> [t(k)[1], _t(t(k)[2]), ()=> switchTab(k)]),

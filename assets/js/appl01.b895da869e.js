@@ -611,7 +611,6 @@ function wireForgeRaid(root){
     showToast(TX('toast.rc-crafted', {name: d.name, level: v.level}), 'ok');
   }));
 }
-function villageStage(){ const m = mainConquestMaps(), i = VL_AGES.slice(1).reverse().findIndex(n=> m[n] && conquestMapCleared(m[n].id)); return i < 0 ? 0 : 4 - i; }
 function wildpathsOpen(){
   try{ const m20 = mainConquestMaps()[WILDPATH_FROM_MAP - 1]; if(!m20) return false; const key = mapRewardNodeKey(m20);
     return !!key && (loadConquestProgress().completed || []).includes(conquestNodeId(m20.id, key)); }catch(e){ return false; }

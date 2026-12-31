@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path'), {spawnSync} = require('child_process'), ROOT = path.join(__dirname, '..'), V = require('../docs/design/village2/shoot.js');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } }, eq = (a, b, m)=> ok(JSON.stringify(a) === JSON.stringify(b), m + ' ' + JSON.stringify(a));
 const app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');
-{ const src = app.match(/const VL_MENU_KEY[^\n]*/)[0] + '\n' + app.match(/^function villageStage\(\).*$/m)[0], stage = upto=> new Function('mainConquestMaps', 'conquestMapCleared', src + '\nreturn villageStage();')(()=> [...Array(41).keys()].map(id=> ({id})), id=> id <= upto);
+{ const src = app.match(/const VL_MENU_KEY[^\n]*/)[0] + '\n' + app.match(/^function villageAge\(\).*$/m)[0], stage = upto=> new Function('mainConquestMaps', 'conquestMapCleared', src + '\nreturn villageAge();')(()=> [...Array(41).keys()].map(id=> ({id})), id=> id <= upto);
   eq([10, 11, 14, 15, 19, 20, 29, 30, 40].map(stage), [0, 1, 1, 2, 2, 3, 3, 4, 4], 'the ages start when Maps 11, 15, 20 and 30 are won'); }
 { const r = spawnSync('python3', [path.join(ROOT, 'tools/art/village_pack.py'), '--check'], {encoding: 'utf8'}); ok(r.status === 0, 'the packed art and layout are what the kit gives: ' + (r.stdout || r.stderr).trim().slice(-200)); }
 for(const s of ['wide', 'tall']) for(const t of ['', '-night']) ok(['ground-' + s + t, t ? 'night' : 'day'].reduce((a, f)=> a + fs.statSync(path.join(ROOT, 'art/village', f + '.webp')).size, 0) < 120e3, `pictures of the ${s}${t} village stay under 120 KB`);

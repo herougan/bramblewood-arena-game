@@ -19,7 +19,7 @@ function vlFlags(S){
   return old && add.length > 1;
 }
 // a sign's words, translated here because they are measured before they are drawn
-function vlSignText(k, S){ const place = _t(VL[k].name()); return S.at[k] !== 1 ? place : S.won.includes(k) ? vlT('ui.vl-open', {place}) : k === 'camp' ? vlT('ui.vl-camp-wait', {place, n: S.camp.n, m: S.camp.m}) : vlT('ui.vl-plot', {place, n: S.map[k]}); }
+function vlSignText(k, S){ const place = _t(VL[k].name()); return S.at[k] !== 1 ? place : S.won.includes(k) ? vlT('open', {place}) : k === 'camp' ? vlT('camp-wait', {place, n: S.camp.n, m: S.camp.m}) : vlT('plot', {place, n: S.map[k]}); }
 function vlPic(k, S){ return k === 'gate' ? 'gate' : k === 'road' ? 'signpost' : S.at[k] === 1 ? (S.won.includes(k) ? 'plot-b' : 'plot') : k + '-' + (S.at[k] - 1); }
 // the landmarks that stand now: [piece, x, y]; a list joins with its age (Maps 12, 16, 21, 31) or with the Nest (5) and the Forge (11)
 function vlProps(L, S){ const on = n=> n < 5 || (n === 5 ? S.at.camp > 2 : n === 11 ? S.forge : S.stage >= {12: 1, 16: 2, 21: 3, 31: 4}[n]); return Object.keys(L).filter(k=> k.startsWith('map ') && on(+k.slice(4))).flatMap(k=> L[k]).filter(e=> !e[3] || !on(e[3])); }
@@ -28,7 +28,7 @@ function vlDraw(el, S){
   const dpr = devicePixelRatio || 1, cover = Math.max(W / w, H / h), dockTop = dr.top - vr.top, clamp = (v, lo, hi)=> Math.max(lo, Math.min(hi, v));
   let K = Math.ceil(cover * dpr - 1e-6) / dpr; if(W / K < L.need[0] || dockTop / K < L.need[1]) K = cover; // whole screen pixels for an art pixel, unless that crops a place; the window is always covered
   const left = Math.round(clamp(W / 2 - L.focus * K, W - w * K, 0)), top = Math.round(clamp(dockTop - L.fight * K, H - h * K, 0)), props = vlProps(L, S), places = L.places.filter(p=> S.at[p[0]]);
-  world.style.cssText = `--k:${K}px;width:${w * K}px;height:${h * K}px;left:${left}px;top:${top}px`;
+  world.className = 'vl-world'; world.style.cssText = `--k:${K}px;width:${w * K}px;height:${h * K}px;left:${left}px;top:${top}px`;
   const box = (x, y, bw, bh, z, more)=> `left:${x * K}px;top:${y * K}px;width:${bw * K}px;height:${bh * K}px;z-index:${Math.round(z)};${more || ''}`;
   const pic = (n, x, y, z = y, cls = '')=>{ const p = kit.pieces[n]; return `<i class="vl-p ${cls}" style="${box(x - p[2], y - p[3], p[0], p[1], z, `background-position:${-p[4] * K}px ${-p[5] * K}px`)}"></i>`; };
   const glow = (x, y, r, cls = '')=> `<i class="vl-glow ${cls}" style="${box(x - r, y - r * .7, r * 2, r * 1.4, 699)}"></i>`, smoke = {'library-1': [-14, -54], forge: [13, -52]};
@@ -43,7 +43,7 @@ function vlDraw(el, S){
   places.forEach(([k, x, y])=>{ const n = vlPic(k, S), p = kit.pieces[n], plot = S.at[k] === 1, won = S.won.includes(k), lit = !!S.lit[k], [b, words] = tags[k], name = _t(VL[k].name()), hw = Math.max(p[0], 44 / K) /* a finger's width */; items.push([n, x, y]);
     t += pic(n, x, y, plot ? 1 : y) + puffs(n, x, y); if(S.night && !plot && k !== 'road') t += glow(x, y - 14, k === 'gate' ? 30 : 42);
     const kind = (plot ? ' is-plot' : '') + (won ? ' is-won' : ''), x0 = Math.max(x - hw / 2, win[0]), x1 = Math.min(x + hw / 2, win[2]); // the button is the picture, as far as the window shows it; the sign beside it carries the same key for a finger
-    t += `<button type="button" class="vl-hit${kind}" data-vl="${k}" aria-label="${escapeAttr(lit ? vlT('ui.vl-lit', {place: name}) : words.replace('\n', ' '))}"${plot && !won ? ' aria-disabled="true"' : ''} style="${box(x0, y - p[3], x1 - x0, p[3], 800 + y)}"></button><span class="vl-sg no-i18n${kind}" data-vl="${k}" aria-hidden="true" style="${box(b[0], b[1], b[2] - b[0], b[3] - b[1], 800 + y)}"><span>${escapeHtml(words)}${lit ? VL_LAMP : ''}</span></span>`; });
+    t += `<button type="button" class="vl-hit${kind}" data-vl="${k}" aria-label="${escapeAttr(lit ? vlT('lit', {place: name}) : words.replace('\n', ' '))}"${plot && !won ? ' aria-disabled="true"' : ''} style="${box(x0, y - p[3], x1 - x0, p[3], 800 + y)}"></button><span class="vl-sg no-i18n${kind}" data-vl="${k}" aria-hidden="true" style="${box(b[0], b[1], b[2] - b[0], b[3] - b[1], 800 + y)}"><span>${escapeHtml(words)}${lit ? VL_LAMP : ''}</span></span>`; });
   if(S.night) vlLife(shape).fly.forEach(([x, y], i)=>{ t += `<i class="vl-fly" style="${box(x, y, 1, 1, 701, `animation-delay:${-i * .8}s`)}"></i>`; });
   else{ const [x, y] = vlLife(shape).gull; t += `<span class="vl-gull" style="${box(x, y, 28, 22, 680)}">${pic('bird-1', kit.pieces['bird-1'][2], kit.pieces['bird-1'][3], 1, 'vl-blink')}${pic('bird-2', kit.pieces['bird-2'][2], kit.pieces['bird-2'][3], 1, 'vl-blink is-b')}</span>`; }
   world.innerHTML = t + '<div class="vl-dim"></div>'; el.vl = {S, L, K, places}; vlUnder(world.querySelector('.vl-under'), kit, L, S, items);
@@ -52,11 +52,12 @@ function vlDraw(el, S){
 // the ground comes first, then the sheet with every piece (about 90 KB for both); until then the page has the grass's own colour
 function vlPictures(el, S){
   const kit = vlKit(), url = n=> new URL(kit.files[n], document.baseURI).href, night = S.night ? '-night' : '', world = el.querySelector('.vl-world');
-  const load = (src, then)=>{ const im = new Image(); im.onload = im.onerror = ()=> then(im); im.src = src; };
+  const have = vlPictures.have || (vlPictures.have = new Set()), load = (src, then)=>{ if(have.has(src)){ then(); return; } const im = new Image(); im.onload = ()=>{ have.add(src); then(im); }; im.onerror = ()=> then(im); im.src = src; };
   const g = url('ground-' + (el.vl.L === kit.lay.wide ? 'wide' : 'tall') + night), s = url(S.night ? 'night' : 'day');
+  if(have.has(g) && have.has(s)) world.classList.add('is-seen');
   load(g, ()=>{ world.querySelector('.vl-ground').style.backgroundImage = `url("${g}")`; load(s, ()=>{ world.style.setProperty('--sheet', `url("${s}")`); world.classList.add('is-in'); }); });
   const face = world.querySelector('.vl-face'), d = face && getCardDefs()[COS.topOf(COS.stats().cardUse) || 'bear-cub']; if(!d || !d.art) return; // the Town's statue: the card you play most
-  load(d.art, im=>{ const c = face.getContext('2d'); c.fillStyle = '#2f2013'; c.fillRect(0, 0, 16, 20); try{ c.drawImage(im, 1, 1, 14, 18); if(S.night){ c.fillStyle = 'rgba(16,24,56,.55)'; c.fillRect(0, 0, 16, 20); } }catch(e){} });
+  { const im = new Image(); im.onload = ()=>{ const c = face.getContext('2d'); c.fillStyle = '#2f2013'; c.fillRect(0, 0, 16, 20); try{ c.drawImage(im, 1, 1, 14, 18); if(S.night){ c.fillStyle = 'rgba(16,24,56,.55)'; c.fillRect(0, 0, 16, 20); } }catch(e){} }; im.src = d.art; }
 }
 // only for the page: glints on the water, fireflies, where the gull sets out
 function vlLife(shape){ return shape === 'wide' ? {glint: [[96, 60], [108, 84], [126, 62], [98, 230], [120, 214], [96, 248]], fly: [[176, 150], [236, 206], [332, 140], [424, 160], [284, 104], [352, 216]], gull: [70, 90]} : {glint: [[104, 134], [112, 232], [98, 300], [104, 356], [94, 420]], fly: [[180, 220], [230, 290], [150, 360], [276, 330], [220, 430]], gull: [80, 150]}; }
@@ -97,7 +98,7 @@ function vlWelcome(el, S){
     ()=>{ dim.classList.remove('is-on'); world.querySelectorAll('.vl-glow.is-now').forEach(x=> x.classList.add('is-gone')); doors.forEach(([k])=> tag(k).classList.remove('is-off')); });
 }
 // ---- the sheets
-function villageAges(){ const now = villageStage(); // won ones, the one you are in, and only the next
+function villageAges(){ const now = villageAge(); // won ones, the one you are in, and only the next
   bwSheet({title: TX('ui.vl-grows'), body: `<p class="panel-sub">${escapeHtml(TX('ui.vl-grows-sub'))}</p><ol class="vl-ages">${VL_AGES.map((n, i)=>{ if(i > now + 1) return ''; return `<li class="${i === now ? 'is-now' : i > now ? 'is-next' : ''}"${i === now ? ' aria-current="step"' : ''}><span aria-hidden="true">${i > now ? '🔒' : '🏘️'}</span><span><b>${escapeHtml(TX('ui.vl-age-' + i))}</b><small>${escapeHtml(TX('ui.vl-age-line-' + i))}</small></span>${i > now ? `<em>${escapeHtml(TX('ui.vl-after', {n}))}</em>` : ''}</li>`; }).join('')}</ol>`}); }
 // the Notice Board: work with a reward, one row each
 function villageNotice(){
