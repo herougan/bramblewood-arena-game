@@ -7982,10 +7982,10 @@ function cd1Kick(el, dmg, kill){
   return 1;
 }
 function cd1Vignette(ms, side){
-  const v = document.createElement('div'); v.className = 'cd1-vignette'; v.setAttribute('aria-hidden', 'true'); v.innerHTML = '<i class="cd1-bar"></i><i class="cd1-bar is-low"></i>'; document.body.appendChild(v);
+  const v = document.createElement('div'); v.className = 'cd1-vignette'; v.setAttribute('aria-hidden', 'true'); v.innerHTML = side === 'A' ? '<i class="cd1-bar"></i>' : '<i class="cd1-bar is-low"></i>'; document.body.appendChild(v);
   const T = ms + 250, hold = (a, b)=> [a, Object.assign({}, b, {offset:.2}), Object.assign({}, b, {offset:.72}), a];
   const out = [v.animate([{opacity:0}, {opacity:1, offset:.15}, {opacity:1, offset:.7}, {opacity:0}], {duration:T, easing:'ease-out'})];
-  v.querySelectorAll('.cd1-bar').forEach((b, i)=> out.push(b.animate(hold({translate:`0 ${i ? 100 : -100}%`}, {translate:'0 0'}), {duration:T, easing:'ease-in-out'})));
+  v.querySelectorAll('.cd1-bar').forEach((b, i)=> out.push(b.animate(hold({translate:`0 ${b.classList.contains('is-low') ? 100 : -100}%`}, {translate:'0 0'}), {duration:T, easing:'ease-in-out'})));
   out[0].onfinish = out[0].oncancel = ()=> v.remove(); setTimeout(()=> v.remove(), ms + 2000);
   const inner = document.getElementById('battlefieldInner'); if(!inner || !inner.animate) return out;
   const s = CD1_SLOW.push, dy = side === 'A' ? -(s - 1)*inner.getBoundingClientRect().height : 0;

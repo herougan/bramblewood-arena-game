@@ -758,7 +758,7 @@ blood. Overlays are fixed nodes on `<body>` with the class `fxw-*`, removed when
 | Ballista bolt | the `castleBolt` skill: `FX.A` | yes |
 | Rocket launch | the Rocket skill: `FX.A` | yes |
 | Rally | the Rally skill: `FX.A` `rally`, `SkillFX.rally` | yes |
-| Shockwave ring | hits of 8+ at Effects High, and Charge firing: `FX.A` `heavyShock` | yes |
+| Shockwave ring | Charge firing (`FX.A` `chargeRelease`); hits of 8+ until 2027-01-01 (VFXRUN1), the Lab still shows `heavyShock` | yes |
 | Scorch (heat burn) | Heat, Immolation and Lava Tide ticks: `SkillFX.scorch` | yes |
 | Crater burn | a Meteor crater, once a round: `FX.A` `meteorBurn` | yes |
 | Burning ground set / sprung | `hazardSet` and `hazardSprung`: `SkillFX.trapSet` / `trapSnap {scorch}` | yes |
@@ -2650,3 +2650,12 @@ Owner 2026-12-24 15:49 ("my favourite type of box opening is gilded chest. Excep
 - ✅ **A new age** (`vlComeOfAge`, 5.6 s, four in the game): `storyLetterbox`, `pawnStep`, `leaderFanfare`, `featherFlutter`; banner and leaves.
 - ✅ **A place grows** (`vlGrow`, 1.2 s) · **first look** (`vlFirst`, 1.2 s, the leaves part) · **an old save's first visit** (`vlWelcome`, 2.6 s, one light down the road).
 - Not in the Effects Lab: they need the scene; `docs/design/village2/strip.js` shows them frame by frame.
+
+## 2027-01-01 (package VFXRUN1): the moments of a fight a player sees most [one small canvas each, stepped by transform]
+`bramblewood-fx-v.js` section 18 (`FX.V`), called through `vrLook` in `arena_app.js`. Timing and strength: `docs/knowledge/combat-juice.md`. Lab: `manifest/vfxrun1.js`.
+- ✅ **Contact** (`contact`, six frames, 0.3-0.4 s): flash, star, broken star, bits that fly on with the blow. One shape a kind: star, flames that rise, snow star, zigzag bolts, gashes, bubbles that rise, drips that fall, blots, a splash, a turned star, a steel star for a blocked blow. Size by damage (1-3, 4-7, 8-12, 13+), a crit and a kill bigger. Under the number, over the art.
+- ✅ **Stop** (`cd1StopMs`): 50 ms (1-3), 80 (4-7), 110-150 (8+), a kill +15; only the drawing stops. **Flash** (`cd1Flash`): two frames on the art, in the kind's colour. **Kick** (`cd1Kick`): against the blow. **One shake at a time** (`vrShakeFree`).
+- ✅ **Landing** (`land`): dust, squash, shove, cracks, stop and shake by the unit's Health (`vrWeight`: to 5, 14, 20, more); the ground by the map (dust, snow, water).
+- ✅ **Death** (`fell`): the topple as before, then its own dust and seven leaves, gone in 0.55 s.
+- ✅ **The last blow** (`shatter`): a 240 ms stop, 450 ms at half speed (690 in all, as before), a star on the bramble and on its ribbon, cracks that stay until it sinks, a letterbox bar on the far side only.
+- Low: flash and star, no bits. Reduced motion and None: none of it; number and sound stay.

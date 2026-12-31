@@ -51702,7 +51702,7 @@ function fallDeathVfx(el, ms){
         {rotationX:86, y:10, filter:'grayscale(.8) brightness(.75)', transformPerspective:560, transformOrigin:hinge, duration:fall, ease:'power2.in'})
       // the fade runs on the same clock, start to landing, but stays mostly solid until the last third so the topple reads
       .fromTo([t, oe].filter(Boolean), {opacity:1}, {opacity:0, duration:fall, ease:'power4.in'}, 0)
-      .add(()=>{ biomePuff(el); impactDust(el); try{ SoundKit.knockOut(); }catch(e){} }, fall*.94);
+      .add(()=>{ biomePuff(el); if(!vrLook('fell', el, {ground: vrGround()})) impactDust(el); try{ SoundKit.knockOut(); }catch(e){} }, fall*.94);
   }
   return true;
 }
@@ -51755,14 +51755,14 @@ function leafPuff(el, glyphsIn){
   const glyphs = glyphsIn || ['🍂','🍃','🍂','·','·','🍁'];
   // 2026-10-25 (package FIX3, F3): the twelve leaves go in first and are read once together (fix3GsapPrime), then moved; each used to
   // force its own style pass between the last one's write and its own read
-  const ps = []; for(let i = 0; i < 12; i++){ const p = document.createElement('span'); p.className = 'leaf-puff'; p.textContent = glyphs[i % glyphs.length]; p.setAttribute('aria-hidden','true'); p.style.opacity = '1'; document.body.appendChild(p); ps.push(fxShown(p)); } // PERF5: opacity inline, so GSAP's set reads it there
+  const ps = []; for(let i = 0; i < 7; i++){ const p = document.createElement('span'); p.className = 'leaf-puff'; p.textContent = glyphs[i % glyphs.length]; p.setAttribute('aria-hidden','true'); p.style.opacity = '1'; document.body.appendChild(p); ps.push(fxShown(p)); } // PERF5: opacity inline, so GSAP's set reads it there
   fix3GsapPrime(ps);
-  for(let i = 0; i < 12; i++){
+  for(let i = 0; i < 7; i++){ // 2027-01-01 (VFXRUN1): seven, down and gone in 0.55 s (twelve hung over the row for 1.3 s, through the next blow)
     const p = ps[i];
     const x = r.left + r.width*(0.2 + Math.random()*0.6), y = r.top + r.height*(0.55 + Math.random()*0.35);
     gsap.set(p, {x, y, opacity:1, scale:.6 + Math.random()*.5, rotation:Math.random()*360});
-    gsap.to(p, {x:`+=${(Math.random()*2 - 1)*60}`, y:`-=${20 + Math.random()*40}`, rotation:`+=${Math.random()*240 - 120}`, duration:.5 + Math.random()*.3, ease:'power2.out'});
-    gsap.to(p, {y:`+=${30 + Math.random()*30}`, opacity:0, duration:.6, delay:.45 + Math.random()*.2, ease:'power1.in', onComplete:()=> p.remove()});
+    gsap.to(p, {x:`+=${(Math.random()*2 - 1)*60}`, y:`-=${20 + Math.random()*40}`, rotation:`+=${Math.random()*240 - 120}`, duration:.24 + Math.random()*.06, ease:'power2.out'});
+    gsap.to(p, {y:`+=${26 + Math.random()*20}`, opacity:0, duration:.25, delay:.24 + Math.random()*.06, ease:'power1.in', onComplete:()=> p.remove()});
   }
 }
 function bleedOutVfx(el, ms, tone){
@@ -52055,7 +52055,6 @@ function deathVfx(uid){
   // redirecting to a Guardian at 0 Health (redirectToGuardian checks hp > 0), so only the look outlived it.
   try{ if(el.querySelector('.guard-plates')){ if(window.UnitFX && UnitFX.guardBreak && fxAtLeast('low') && !el.classList.contains('guard-down') /* FX9 #5: no plates shown, none to break */){ UnitFX.guardBreak(el, {speed:(matchState && matchState.speedMult) || 1}); SoundKit.clang(); } else el.querySelector('.guard-plates').classList.add('is-broken'); } }catch(e){}
   try{ p3Farewell(el); }catch(e){} // 2026-12-02 (package PERSONAL3): the side's farewell look, beside whatever death plays
-  try{ vfx7Death(el); }catch(e){} // 2026-12-07 (package VFX1207): a ground ring and rising motes
   { const fxd = {uid, style:deathStyleFor(uid), handled:false}; fxHook('deathLook', el, fxd); if(fxd.handled) return; } // 2026-10-15: a death per cause (FX.C.hooks.deathLook)
   const skull = document.createElement('div');
   skull.className = 'death-skull';
@@ -57526,6 +57525,9 @@ function pushNeighborCards(el, opts){
 function playLandingImpact(uid){
   try{ window.snapGuardWake && window.snapGuardWake(); }catch(e){}
   const el = boardCardEl(uid); if(!el) return;
+  // 2027-01-01 (VFXRUN1): a landing weighs what the unit weighs (vrWeight): the squash, the neighbours' shove, the dust, a cracked ground and a short stop from 15 Health on. The same time for all.
+  const rcL = matchState && matchState.replayCards && matchState.replayCards[uid] || currentCardByUid(uid), hpL = (rcL && rcL.maxHp) || 0, w = vrWeight(hpL);
+  el.style.setProperty('--lx', [1.06, 1.12, 1.18, 1.25][w]); el.style.setProperty('--ly', [.93, .84, .76, .68][w]);
   el.classList.add('landing-impact');
   // 2026-09-17, per explicit request ("remove the fight explosion effect on SUMMON, it's out
   // of place — that kind of effect should trigger when a card GETS HIT instead"): the 💥 burst
@@ -57533,9 +57535,11 @@ function playLandingImpact(uid){
   // home) is gone; the squash-thud + neighbor shove — the actual "landed with impact" feel —
   // stay exactly as they were.
   setTimeout(()=>{ el.classList.remove('landing-impact'); settleRestPose(el); /* ANIM1 (note 13) */ }, 300);
-  pushNeighborCards(el, {distance:8, durationMs:220});
+  pushNeighborCards(el, {distance: [4, 7, 12, 18][w], durationMs:220});
   waterRippleAt(el);
-  try{ const rc = matchState && matchState.replayCards && matchState.replayCards[uid]; vfx7Land(el, (rc && rc.maxHp) || 0); }catch(e){} // 2026-12-07 (package VFX1207): dust under the landing
+  if(w > 1 && !cd1Calm()) hitStop(w > 2 ? 90 : 45);
+  if(hpL > 20) battlefieldShake(shakeStrengthForArrival(hpL)); // as it lands (bigBlowShake shook as the card was let go)
+  try{ vfx7Land(el, hpL, vrLook('land', el, {w, ground: vrGround()})); }catch(e){} // 2026-12-07 (package VFX1207): dust under the landing
   try{ p3Landed(el); }catch(e){} // 2026-12-02 (package PERSONAL3): a skin's rim pulse, the side's arrival look
 }
 // 2026-09-21 ("The spawning of a card should look sexier"): a quick golden ring pulse + a couple
@@ -57712,8 +57716,10 @@ function matchPlayRows(m){ if(!m) return 'any'; if(m.raidFull) return 'own'; ret
 function playRowsNoteText(v){ return v === 'any' ? TX('ui.play-rows-any-note') : TX('ui.play-rows-own-note'); }
 function playRowsSelectHTML(id, v){ v = PLAY_ROWS.includes(v) ? v : PLAY_ROWS_DEFAULT;
   return `<select id="${escapeAttr(id)}"><option value="own"${v === 'own' ? ' selected' : ''}>${escapeHtml(TX('ui.play-rows-own'))}</option><option value="any"${v === 'any' ? ' selected' : ''}>${escapeHtml(TX('ui.play-rows-any'))}</option></select>`; }
+function vrWeight(hp){ return hp > 20 ? 3 : hp > 14 ? 2 : hp > 5 ? 1 : 0; } // VFXRUN1: 0 a gnat, 3 a golem
+function vrGround(){ try{ const k = ShaderM.MAP_KIND[matchState.conquestNode.mapId]; return k === 5 ? 'snow' : k === 1 || k === 6 ? 'water' : 'dust'; }catch(e){ return 'dust'; } }
 function playHandSummonGlow(uid){
-  const el = boardCardEl(uid); if(!el) return;
+  const el = boardCardEl(uid); if(!el || el.querySelector(':scope > .fxv-film')) return; // VFXRUN1: the landing's own sparks stand for this soft gold glow (every card wore the same, over its art); it stays where they are not drawn
   const ring = document.createElement('div');
   ring.className = 'fx-burst summon-glow-ring';
   el.appendChild(ring);
@@ -57782,7 +57788,7 @@ function hitExplosionVfx(uid, dmgType, attDefId, drawn){
 // it's a "the ground just shook" event, not a per-card one.
 function playEarthquake(tier){
   const el = document.querySelector('.battlefield');
-  if(!el) return;
+  if(!el || !vrShakeFree(tier >= 4 ? .8 : .5, 480)) return;
   el.classList.remove('earthquake', 'earthquake-big'); void el.offsetWidth; // restart if one is already mid-shake
   el.classList.add('earthquake'); if(tier >= 4) el.classList.add('earthquake-big');
   setTimeout(()=> el.classList.remove('earthquake', 'earthquake-big'), 500);
@@ -57844,8 +57850,10 @@ function flashHqDamage(el){
 // Castle hit size by damage (2026-10-10, user: "<5 uses the small effect, <10 medium, <20 large, 20+ very large"):
 // shake, flash, burst and the battlefield rumble all scale with the tier.
 function hqHitTier(dmg){ const d = Number(dmg)||0; return d < 5 ? 1 : d < 10 ? 2 : d < 20 ? 3 : 4; }
-function hqHitBigVfx(el, dmg){
+function hqHitBigVfx(el, dmg, ev, fells){
   if(!el) return;
+  // 2027-01-01 (VFXRUN1): the contact's star on the bramble's own tile (its emoji burst only where that is not drawn); the blow that fells it cracks its picture, and it stays cracked until it sinks
+  const hk = pl2BrambleTile(el).offsetWidth/24 || 3, drawn = vrLook('contact', el, {dmg: Math.max(4, dmg || 0), type: ev && ev.dmgType, crit: ev && ev.crit, kill: !!fells, stop: 80, up: true, px: Math.max(1.5, hk), y: '40%'}); if(fells) vrLook('shatter', el);
   const tier = hqHitTier(dmg), amp = [0, 5, 9, 14, 20][tier], sc = [1, 1.02, 1.035, 1.05, 1.07][tier];
   if(hasGsap()){
     gsap.killTweensOf(el, 'x,scale');
@@ -57863,11 +57871,11 @@ function hqHitBigVfx(el, dmg){
   el.classList.remove('hq-hit-flash-big', 'hq-hit-flash-small'); void el.offsetWidth;
   el.classList.add(flash);
   setTimeout(()=> el.classList.remove(flash), 560);
-  const burst = document.createElement('div');
-  burst.className = 'fx-burst hit-burst hq-hit-burst hq-burst-t' + tier;
-  burst.textContent = '💥';
-  el.appendChild(burst);
-  setTimeout(()=> burst.remove(), 560);
+  if(!drawn){ const burst = document.createElement('div');
+    burst.className = 'fx-burst hit-burst hq-hit-burst hq-burst-t' + tier;
+    burst.textContent = '💥';
+    el.appendChild(burst);
+    setTimeout(()=> burst.remove(), 560); }
   pl2BrambleHitFx(el, tier); // PL2 (2026-10-25, 21:54): an impact flash and chips off the bramble
   if(tier >= 3) playEarthquake(tier);
 }
@@ -59886,7 +59894,7 @@ function battlefieldShake(t){
   const lv = fxLevel(); if(lv === 'low' || lv === 'none') return false;
   const now = performance.now(); if(now - lastBigShakeAt < 150) return false;
   const bf = document.querySelector('.battlefield') || document.getElementById('battlefieldEl'); if(!bf) return false;
-  lastBigShakeAt = now;
+  if(!vrShakeFree(Math.min(1, t), 250 + 350*Math.min(1, t))) return false; lastBigShakeAt = now;
   const k = lv === 'med' ? 0.6 : 1; // 2026-11-06 (package UI23 #17): Medium shakes softer, Low not at all, High in full
   const amp = (1 + 9*Math.min(1, t))*k, rot = (0.15 + 0.85*Math.min(1, t))*k, dur = 0.25 + 0.35*Math.min(1, t);
   const n = Math.max(5, Math.round(dur / 0.045)), kf = [];
@@ -59900,8 +59908,8 @@ function bigBlowShake(ev){
   if(ev.type==='hit' || ev.type==='hitHQ') return; // 2026-12-14 (package CD1): a blow shakes the field as it lands (cd1Kick, hqHitBigVfx's earthquake), not as its wind-up starts
   let hp = 0;
   const defs = getCardDefs();
-  if(ev.type==='play' && !ev.reserve){ const rc = matchState && matchState.replayCards && matchState.replayCards[ev.uid]; hp = (rc && rc.maxHp) || ((defs[ev.defId]||{}).health) || 0; }
-  else if(ev.type==='spawn'){ hp = (defs[ev.defId]||{}).health || 0; }
+  if(ev.type==='spawn'){ // 2027-01-01 (VFXRUN1): a played card shakes the field as it lands (playLandingImpact)
+ hp = (defs[ev.defId]||{}).health || 0; }
   else if(ev.type==='hatch'){ hp = ev.hp || ((defs[ev.defId]||{}).health) || 0; }
   if(hp > 20) battlefieldShake(shakeStrengthForArrival(hp));
 }
@@ -62297,45 +62305,21 @@ function vfx1207Round(ev){
   run.forEach((id, i)=> fx1206Later(()=>{ if(matchState !== m || !vfx7Draws()) return; const bf = document.getElementById('battlefieldEl'), r = bf && bf.getBoundingClientRect(); if(r && r.width) vfx7Burst(id, r, {level:fxLevel(), speed:sp, salt:ev.round | 0}); }, 250 + i*350/sp));
 }
 // ---- the core loop's juice (2026-12-07): a hit's size, a card landing, a death, the castle and the end sign. Decorative, so Medium and High only; the numbers, flashes and sounds stay as they were.
-const VFX7_HIT_C = {physical:'#ffe6b8', fire:'#ff9a4a', heat:'#ff9a4a', water:'#8fd0ff', ice:'#cfeeff', cold:'#cfeeff', poison:'#9be36d', lightning:'#fff08a', electric:'#fff08a', dark:'#b98cff', holy:'#fff2b0', earth:'#c8aa80'};
-const vfx7HitAt = {a:[]};
 function vfx7Speed(){ return Math.max(1, (matchState && matchState.speedMult) || 1); }
-// a blow's size shows on the target: 4+ a ring, 8+ (or any castle blow) a bigger ring and sparks (High), a crit a gold double ring and more sparks. Light hits stay as they were.
 // reads batched: every look of one tick measures its target first, then draws (a read after a write is a forced layout, and a volley is six hits at once)
 const vfx7Q = {a:[]};
 function vfx7Later(el, draw){ vfx7Q.a.push([el, draw]); if(vfx7Q.a.length > 1) return;
   Promise.resolve().then(()=>{ const q = vfx7Q.a.splice(0), rs = q.map(([e])=>{ const t = (e.querySelector && e.querySelector('.card-tile')) || e; return t.getBoundingClientRect(); });
     q.forEach(([e, d], k)=>{ if(rs[k].width) try{ d(rs[k]); }catch(err){} }); }); }
-function vfx7Hit(el, dmg, o){
-  o = o || {}; if(!el || o.blocked || !(dmg > 0) || !vfx7Draws()) return 0;
-  const tier = o.crit ? 3 : (o.hq || dmg >= 8) ? 2 : dmg >= 4 ? 1 : 0; if(!tier) return 0;
-  const now = performance.now(); const hq = vfx7HitAt.a; while(hq.length && now - hq[0] > 400) hq.shift(); if(hq.length >= 6) return 0; hq.push(now); // a splash that hits six units draws six at most
-  const rays = tier >= 2 && fxAtLeast('high');
-  vfx7Later(el, r=>{ const c = VFX7_HIT_C[o.type] || VFX7_HIT_C.physical, x = r.left + r.width/2, y = r.top + r.height/2, sp = vfx7Speed(), S = v=> `scale(${v})`, big = [0, 2.1, 3, 3.8][tier];
-    fx1206Node('fx1206-ring', x, y, [{transform:S(.4), opacity:0}, {transform:S(.9), opacity:1, offset:.2}, {transform:S(big), opacity:0}], 340/sp, 0).style.setProperty('--c', c);
-    if(o.crit) fx1206Node('fx1206-ring', x, y, [{transform:S(.3), opacity:0}, {transform:S(.8), opacity:1, offset:.2}, {transform:S(big*1.3), opacity:0}], 420/sp, 70/sp).style.setProperty('--c', '#ffd36a');
-    if(rays){ const R = v=> `scale(${v}) rotate(`; // one ray burst, two for a crit: a single node each (no spark per piece)
-      for(let i = 0; i < (tier === 3 ? 2 : 1); i++) fx1206Node('vfx7-rays', x, y, [{transform:R(.4) + (i*15) + 'deg)', opacity:0}, {transform:R(1) + (i*15 + 10) + 'deg)', opacity:1, offset:.3}, {transform:R(Math.max(1.6, r.width/34)) + (i*15 + 25) + 'deg)', opacity:0}], 320/sp, i*40/sp, '', 'ease-out').style.setProperty('--c', o.crit ? '#ffe28a' : c); } });
-  return tier;
-}
 // a card landing: a flat dust ring under it (bigger for a big card) and, at High, two chips of dust thrown out
-function vfx7Land(el, hp){
+function vfx7Land(el, hp, drawn){ // drawn (VFXRUN1): FX.V.land's dust lies there already
   if(!el || !vfx7Draws()) return 0;
-  vfx7Later(el, r=>{ const x = r.left + r.width/2, y = r.bottom - r.height*.06, sp = vfx7Speed(), big = hp > 15 ? 3.4 : 2.4, S = v=> `scale(${v}, ${(v*.32).toFixed(2)})`;
+  if(!drawn) vfx7Later(el, r=>{ const x = r.left + r.width/2, y = r.bottom - r.height*.06, sp = vfx7Speed(), big = hp > 15 ? 3.4 : 2.4, S = v=> `scale(${v}, ${(v*.32).toFixed(2)})`;
     fx1206Node('fx1206-ring', x, y, [{transform:S(.4), opacity:0}, {transform:S(.9), opacity:.9, offset:.2}, {transform:S(big), opacity:0}], 380/sp, 60/sp).style.setProperty('--c', '#e6d6b4');
     if(fxAtLeast('high')) for(let i = 0; i < 2; i++){ const dx = (i ? 1 : -1)*r.width*.45;
       fx1206Node('vfx7-dust', x, y, [{transform:'translate(0,0) scale(.5)', opacity:0}, {transform:`translate(${(dx*.5).toFixed(1)}px, -6px) scale(1)`, opacity:.9, offset:.3}, {transform:`translate(${dx.toFixed(1)}px, -2px) scale(1.3)`, opacity:0}], 420/sp, 60/sp, '', 'ease-out'); } });
   try{ if(((vfxcDef(el.getAttribute('data-defid')) || {}).effects || {}).mountainClimber) vfxdScree(el); }catch(e){} // 2026-12-07 (package VFXD, prop-16): a Mountain Climber's landing kicks up scree
   return 1;
-}
-// a death: a pale dust ring on the ground and motes of light rising off the spot (three at High, one at Medium), beside whatever death look plays
-function vfx7Death(el){
-  if(!el || !vfx7Draws()) return 0; const n = fxAtLeast('high') ? 3 : 1;
-  vfx7Later(el, r=>{ const x = r.left + r.width/2, y = r.top + r.height/2, sp = vfx7Speed(), S = v=> `scale(${v}, ${(v*.32).toFixed(2)})`;
-    fx1206Node('fx1206-ring', x, r.bottom - r.height*.06, [{transform:S(.4), opacity:0}, {transform:S(.9), opacity:.8, offset:.2}, {transform:S(2.6), opacity:0}], 420/sp, 0).style.setProperty('--c', '#cbb89a');
-    for(let i = 0; i < n; i++){ const dx = (i - (n - 1)/2)*r.width*.22, up = r.height*(.5 + (i%3)*.15);
-      fx1206Node('vfx7-mote', x + dx, y + r.height*.2, [{transform:'translateY(0) scale(.5)', opacity:0}, {transform:`translateY(${(-up*.4).toFixed(0)}px) scale(1)`, opacity:.9, offset:.3}, {transform:`translateY(${(-up).toFixed(0)}px) scale(.4)`, opacity:0}], (700 + i*80)/sp, i*40/sp, '', 'ease-out'); } });
-  return n;
 }
 // Feeble (prop-19): the attacker whose blow lands at half sags a little (its tile dips and flattens on its own `translate` / `scale`, GSAP keeps `transform`) and a pale feather drifts down;
 // a reduction the player must see, so the sag shows at Low too (not in reduced motion; the number's 🪶 mark and the sound stay)
@@ -62356,9 +62340,9 @@ function vfx7End(kind, battlefield, tiles){
 // CD1_HIT:BEGIN
 // 2026-12-14 (package CD1, owner 12-13 23:36 "fun and HUGE to players"): a big blow lands with weight. Looks only: the engine, the CPU and the replay's order never read any of it.
 // A unit hit of 6+ (or a kill): a 60-90 ms hit-stop, a white impact frame on the target, the field kicks toward the blow (scaled to the damage), the number slams in bigger (floatText o.slam).
-// The castle blow that fells a bramble: a 90 ms freeze, then 600 ms at half speed (GSAP and the running Web Animations) under a vignette, letterbox bars and a slight push-in; the end sign waits (cd1FinaleHold).
+// The castle blow that fells a bramble: a 240 ms freeze, then 450 ms at half speed (GSAP and the running Web Animations) under a vignette, letterbox bars and a slight push-in; the end sign waits (cd1FinaleHold).
 // No hit-stop or slow motion in reduced motion, Effects style Minimal or above 1x; the flash, the kick and the vignette at Effects Medium+ (vfx7Draws).
-const CD1_SLAM_DMG = 6, CD1_SLOW = {rate:0.5, ms:600, stop:90, push:1.035};
+const CD1_SLAM_DMG = 6, CD1_SLOW = {rate:0.5, ms:450, stop:240, push:1.035}; // 2027-01-01 (VFXRUN1): a longer stop (90 -> 240), the same 690 ms in all
 function cd1Calm(){ return !hasGsap() || reducedMotion() || fxStyle() === 'minimal' || ((matchState && matchState.speedMult) || 1) > 1; }
 // a kill: the replay's copy of the target before this blow (its hp is lowered later in the same impact)
 function cd1Kill(ev){ const rc = ev && ev.type === 'hit' && matchState && matchState.replayCards && matchState.replayCards[ev.targetUid]; return !!(rc && rc.hp > 0 && (ev.dmg || 0) > 0 && rc.hp - ev.dmg <= 0); }
@@ -62391,12 +62375,13 @@ function cd1Flash(el, kill, type){
 }
 // the field kicks against the blow (VFXRUN1, Vlambeer: a hit on the enemy row pushes it down, on yours up; it was the other way round) and settles; a WAAPI `translate` (the compositor's), never twice within 150 ms.
 // 6 -> 2.4 px, 15 -> 3.8 px, then shakeStrengthForHit's 16-100 curve on top (owner 10-14: "gradual more and more, till 100"), 10 px at most; Medium 60%
-const cd1KickAt = {t:0};
+const cd1KickAt = {t:0, s:0};
+// 2027-01-01 (VFXRUN1): one shake at a time. s: its strength 0-1, ms: how long; false while an equal or stronger one still runs (the kick, the arrival's shake and the bramble's earthquake ask here)
+function vrShakeFree(s, ms){ const now = performance.now(); if(now < cd1KickAt.t && s <= cd1KickAt.s) return false; cd1KickAt.t = now + ms; cd1KickAt.s = s; return true; }
 function cd1Kick(el, dmg, kill){
   const bf = document.querySelector('.battlefield'); if(!bf || !bf.animate) return 0;
-  const now = performance.now(); if(now - cd1KickAt.t < 150) return 0; cd1KickAt.t = now;
   const d = Math.max(0, dmg || 0), big = shakeStrengthForHit(d), k = fxAtLeast('high') ? 1 : .6, up = el.closest && el.closest('#rowEnemy, [data-row="enemy"]') ? 1 : -1;
-  const a = Math.min(10, 1.5 + .15*Math.min(d, 15) + 7.5*big + (kill ? 1 : 0))*k, sx = (Math.random() < .5 ? -1 : 1)*a*.35, P = (x, y)=> `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+  const a = Math.min(10, 1.5 + .15*Math.min(d, 15) + 7.5*big + (kill ? 1 : 0))*k, sx = (Math.random() < .5 ? -1 : 1)*a*.35, P = (x, y)=> `${x.toFixed(1)}px ${y.toFixed(1)}px`; if(!vrShakeFree(a/10, 180 + 8*Math.min(d, 15) + 250*big)) return 0;
   bf.animate([{translate:'0px 0px'}, {translate:P(sx, up*a), offset:.18}, {translate:P(-sx*.6, -up*a*.55), offset:.42}, {translate:P(sx*.3, up*a*.25), offset:.68}, {translate:'0px 0px'}],
     {duration: 180 + 8*Math.min(d, 15) + 250*big, easing:'ease-out', composite:'add'});
   return 1;
@@ -62425,10 +62410,10 @@ function cd1Finale(ev){
 // the slow motion's frame: the screen's edge darkens, two letterbox bars slide in, and the board pushes in a little inside its frame (#battlefieldInner, about its own top-centre origin;
 // held to the bottom when your own castle falls), then all of it eases back. Returns its own animations (never slowed)
 function cd1Vignette(ms, side){
-  const v = document.createElement('div'); v.className = 'cd1-vignette'; v.setAttribute('aria-hidden', 'true'); v.innerHTML = '<i class="cd1-bar"></i><i class="cd1-bar is-low"></i>'; document.body.appendChild(v);
+  const v = document.createElement('div'); v.className = 'cd1-vignette'; v.setAttribute('aria-hidden', 'true'); v.innerHTML = side === 'A' ? '<i class="cd1-bar"></i>' : '<i class="cd1-bar is-low"></i>'; document.body.appendChild(v); // 2027-01-01 (VFXRUN1): one bar, on the far side: the other lay over the very bramble that falls
   const T = ms + 250, hold = (a, b)=> [a, Object.assign({}, b, {offset:.2}), Object.assign({}, b, {offset:.72}), a];
   const out = [v.animate([{opacity:0}, {opacity:1, offset:.15}, {opacity:1, offset:.7}, {opacity:0}], {duration:T, easing:'ease-out'})];
-  v.querySelectorAll('.cd1-bar').forEach((b, i)=> out.push(b.animate(hold({translate:`0 ${i ? 100 : -100}%`}, {translate:'0 0'}), {duration:T, easing:'ease-in-out'})));
+  v.querySelectorAll('.cd1-bar').forEach((b, i)=> out.push(b.animate(hold({translate:`0 ${b.classList.contains('is-low') ? 100 : -100}%`}, {translate:'0 0'}), {duration:T, easing:'ease-in-out'})));
   out[0].onfinish = out[0].oncancel = ()=> v.remove(); setTimeout(()=> v.remove(), ms + 2000);
   const inner = document.getElementById('battlefieldInner'); if(!inner || !inner.animate) return out;
   const s = CD1_SLOW.push, dy = side === 'A' ? -(s - 1)*inner.getBoundingClientRect().height : 0;
@@ -63118,11 +63103,11 @@ function renderVfxForEvent(ev){
         try{ if(!reducedMotion() && fxAtLeast('low')) UnitFX.hitMark(ufx.hit, targetEl); if(SoundKit[ufx.hit]) SoundKit.at(targetEl, ()=> SoundKit[ufx.hit]()); }catch(e){}
       }
       const cd1K = cd1Kill(ev), cd1S = cd1IsSlam(ev, cd1K); // 2026-12-14 (package CD1): a kill; a slam (6+ or a kill)
-      const vrC = ev.type==='hit' ? vrBlow(ev, targetEl, cd1K) : 0; // 2027-01-01 (VFXRUN1): contact, stop and flash
+      const vrC = ev.type==='hit' ? vrBlow(ev, targetEl, cd1K) : 0, cd1K2 = cd1Fells(ev); // 2027-01-01 (VFXRUN1): contact, stop and flash; cd1K2: the blow that fells the bramble
       { const heavy = ev.type==='hitHQ' || (ev.dmg||0) >= 8;
         if(ev.type==='hit') impactSquash(targetEl, ev.dmg||0);
         const cd1 = ev.type==='hit' ? cd1Slam(ev, targetEl, cd1K) : cd1Finale(ev); // CD1: a big blow's weight; the felling blow's slow motion
-        if(ev.type==='hitHQ' && !cd1) hitStop(70);
+        if(ev.type==='hitHQ' && !cd1) hitStop(cd1StopMs(Math.max(4, ev.dmg || 0)));
         if(heavy && cd1 !== 2) try{ Ambience.duck(0.45, 350); }catch(e){} }
       if(ev.type==='hit' || ev.type==='hitHQ') maybeEmote(ev.attUid, 'attack'); // 2026-10-08 emotes
       if(ev.type==='hit' && ev.targetUid!=null) EMOTE_LAST_HIT.set(String(ev.targetUid), {by:ev.attUid, round:(matchState && matchState.round) || 0});
@@ -63142,11 +63127,11 @@ function renderVfxForEvent(ev){
         // is the biggest moment combat has. hqHitBigVfx below layers on a bigger shake
         // amplitude, an explosion burst, and a whole-battlefield rumble so it reads as a
         // heavier, more consequential impact.
-        hqHitBigVfx(targetEl, ev.dmg);
+        hqHitBigVfx(targetEl, ev.dmg, ev, cd1K2);
         // 2026-10-15 (user: "The damage numbers to your castle should come from the battlefield respective HP bar instead. Since the
         // player's focus is in the centre."): the number rises from the middle of that side's HP ribbon on the field.
-        dnFloat(hqRibbonFloatAnchor(ev.targetSide) || targetEl, ev.dmg, {type: ev.dmgType, crit: ev.crit, mods: ev.bulwark > 0 ? ['armor'] : null, blocked: ev.bulwark > 0, addCls:'hq-big', fit:false}); // 2026-10-17: + the element's emoji; DN2 (2026-10-22): <type><number><mark>, Bulwark is the ⛨
-        try{ vfx7Hit(targetEl, ev.dmg, {crit: ev.crit, blocked: ev.bulwark > 0 && !(ev.dmg > 0), type: ev.dmgType, hq: true}); }catch(e){} // 2026-12-07 (package VFX1207): a castle blow's ring and sparks
+        const rib = hqRibbonFloatAnchor(ev.targetSide); if(rib) vrLook('contact', rib, {dmg: Math.max(8, ev.dmg || 0), type: ev.dmgType, crit: ev.crit, kill: !!cd1K2, stop: 90, up: ev.targetSide !== 'A', px: innerWidth < 700 ? 2 : 3, y: '0px'}); // VFXRUN1: and where the player looks, under the number
+        dnFloat(rib || targetEl, ev.dmg, {type: ev.dmgType, crit: ev.crit, mods: ev.bulwark > 0 ? ['armor'] : null, blocked: ev.bulwark > 0, addCls:'hq-big', fit:false}); // 2026-10-17: + the element's emoji; DN2 (2026-10-22): <type><number><mark>, Bulwark is the ⛨
         try{ vfxcImpact(ev); }catch(e){} // 2026-12-07 (package VFXC): Siege's crack, Bulwark's wall
         const mm = matchState;
         displayHqDamage(mm, ev.targetSide, ev.dmg);

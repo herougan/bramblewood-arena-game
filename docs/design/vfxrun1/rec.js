@@ -38,8 +38,8 @@ const sleep = ms=> new Promise(r=> setTimeout(r, ms));
   if(SCENE === 'boss'){ await pg.evaluate(()=> __vr.watch()); await slow(true); t0 = await now(); await start('boss', {noOpener: false}); await film('false', +arg('max', 7000)); }
   else {
     await start('skirmish'); await sleep(3200); await pg.evaluate(m=>{ matchState.speedMult = m; __vr.watch(); try{ skipTriggerLesson(); }catch(e){} document.querySelectorAll('.toast-host, .vs-opener').forEach(e=> e.remove()); }, MULT);
-    if(SCENE === 'land'){ // one unit played from the hand beside one that stands there already; --hp 3 (small) or 26 (big)
-      const id = await pg.evaluate(hp=>{ __vr.clear(); __vr.put(1, __vr.unit(2, 8), 0); const b = hp > 12 ? __vr.unit(4, 14) : __vr.unit(1, 3); matchState.players[1].hand = [{uid: 91001, defId: b}]; matchState.players[1].playedThisTurn = false; renderMatchUI(); return b; }, +arg('hp', 3)); console.log('unit', id); await sleep(900);
+    if(SCENE === 'land'){ // one unit played from the hand beside one that stands there already; --unit <card id>: trilobite-fossil (Health 3), otter-shieldback (14), granite-ox-golem (27)
+      const id = await pg.evaluate(id=>{ __vr.clear(); __vr.put(1, __vr.unit(2, 8), 0); const b = id; matchState.players[1].hand = [{uid: 91001, defId: b}]; matchState.players[1].playedThisTurn = false; renderMatchUI(); return b; }, arg('unit', 'trilobite-fossil')); console.log('unit', id); await sleep(900);
       await slow(true); t0 = await now(); await pg.evaluate(()=>{ __vr.ev.push({t: Math.round(performance.now()), type: 'tap'}); playCardByUid(91001, 'right'); }); await film('false', 1300); }
     else if(SCENE === 'round' || SCENE === 'kill'){ // round: a light blow, a heavy one, the blow that fells the bramble; kill: a light blow that kills, a heavy one that kills
       const who = await pg.evaluate(kill=>{ __vr.clear(); const m = matchState, U = __vr.unit, a = U(2, 6), b = U(4, 14), c = U(3, 7), small = U(2, 5), wall = U(2, 24), prey = U(1, 2);

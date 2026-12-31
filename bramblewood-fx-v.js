@@ -2782,20 +2782,46 @@ function vrPaint(kind, k, up, n, s){
   return {N, f: out};
 }
 const VR_FILMS = new Map();
-function vrFilm(key, paint){ let f = VR_FILMS.get(key); if(f) return f; const d = paint(), c = document.createElement('canvas'), g = c.getContext('2d'); c.width = d.N*d.f.length; c.height = d.N;
-  d.f.forEach((a, i)=> a.forEach((col, j)=>{ if(col){ g.fillStyle = col; g.fillRect(i*d.N + j%d.N, (j/d.N) | 0, 1, 1); } })); f = {c, N: d.N, n: d.f.length}; VR_FILMS.set(key, f); return f; }
-// ms: how long each frame stands; a shorter list shows only the first frames. px: page pixels a grid cell
-function vrRun(host, f, px, x, y, ms){
-  const b = document.createElement('i'), c = document.createElement('canvas'), W = f.N*px, T = ms.reduce((a, v)=> a + v, 0); let at = 0; b.className = 'fxv-film'; b.setAttribute('aria-hidden', 'true');
-  c.width = f.c.width; c.height = f.N; c.getContext('2d').drawImage(f.c, 0, 0); c.style.cssText = `width:${W*f.n}px; height:${W}px;`;
-  b.style.cssText = `width:${W}px; height:${W}px; left:${x}; top:${y}; margin:${-W/2}px 0 0 ${-W/2}px;`; b.append(c); host.append(b);
+function vrFilm(key, paint){ let f = VR_FILMS.get(key); if(f) return f; const d = paint(), c = document.createElement('canvas'), g = c.getContext('2d'), W = d.W || d.N, H = d.H || d.N; c.width = W*d.f.length; c.height = H;
+  d.f.forEach((a, i)=> a.forEach((col, j)=>{ if(col){ g.fillStyle = col; g.fillRect(i*W + j%W, (j/W) | 0, 1, 1); } })); f = {c, W, H, ax: d.ax == null ? W/2 : d.ax, ay: d.ay == null ? H/2 : d.ay, n: d.f.length}; VR_FILMS.set(key, f); return f; } // ax, ay: the cell that lies on (x, y)
+// ms: how long each frame stands; a shorter list shows only the first frames. px: page pixels a grid cell. On the page itself (host: body) it is fixed; hold: the last frame stays that long
+function vrRun(host, f, px, x, y, ms, hold){
+  const b = document.createElement('i'), c = document.createElement('canvas'), W = f.W*px, H = f.H*px, T = ms.reduce((a, v)=> a + v, 0); let at = 0; b.className = 'fxv-film'; b.setAttribute('aria-hidden', 'true');
+  c.width = f.c.width; c.height = f.H; c.getContext('2d').drawImage(f.c, 0, 0); c.style.cssText = `width:${W*f.n}px; height:${H}px;`;
+  b.style.cssText = `width:${W}px; height:${H}px; left:${x}; top:${y}; margin:${-f.ay*px}px 0 0 ${-f.ax*px}px;${host === document.body ? ' position:fixed; z-index:1190;' : ''}`; b.append(c); host.append(b);
   const kf = ms.map((v, i)=>{ const k = {transform: `translateX(${-i*W}px)`, offset: at/T, easing: 'step-end'}; at += v; return k; }).concat({transform: `translateX(${-(ms.length - 1)*W}px)`, offset: 1});
-  const a = c.animate(kf, {duration: T}); a.onfinish = a.oncancel = ()=> b.remove(); setTimeout(()=> b.remove(), T + 600); return b; }
+  const a = c.animate(kf, {duration: T, fill: 'forwards'}), end = ()=> b.remove(); a.oncancel = end; a.onfinish = ()=> hold ? setTimeout(end, hold) : end(); setTimeout(end, T + (hold || 0) + 600); return b; }
 // a blow meets a unit. dmg, type; up: it travels up the screen; crit, kill, blocked; stop: how long the star stands (the hit-stop's own length). Returns 1 when drawn.
 const VR_SIZE = d=> d >= 13 ? 2 : d >= 8 ? 1.7 : d >= 4 ? 1.2 : .85, VR_BITS = d=> d >= 8 ? 13 : d >= 4 ? 8 : 5;
 let vrN = 0;
 M.contact = function(el, o){ o = o || {}; const d = o.dmg || 0, sp = speedOf(o), low = o.level === 'low';
   const kind = o.blocked ? 'steel' : VR_C[o.type] && o.type !== 'physical' ? o.type : o.crit ? 'crit' : 'physical', k = o.blocked ? 1 : Math.min(2.2, VR_SIZE(d) + (o.kill ? .25 : 0) + (o.crit ? .3 : 0)), n = Math.round((VR_BITS(d) + (o.kill ? 7 : 0))*(o.level === 'high' ? 1 : .6));
   const v = vrN++ % 3, up = o.up ? -1 : 1, f = vrFilm(['hit', kind, k.toFixed(2), up, n, v].join(), ()=> vrPaint(kind, k, up, n, v)), ms = [34, Math.max(34, o.stop || 50), 50, 55, 55, 60].map(t=> t/sp);
-  vrRun(el, f, 4, (50 + (d < 8 ? [-7, 6, 0][v] : 0)) + '%', d < 8 ? '33%' : '30%', low ? ms.slice(0, 3) : ms); return 1; };
+  vrRun(el, f, o.px || 4, (50 + (d < 8 ? [-7, 6, 0][v] : 0)) + '%', o.y || (d < 8 ? '33%' : '30%'), low ? ms.slice(0, 3) : ms); return 1; };
+// what the ground gives when something heavy comes down: clouds roll out to both sides of a foot 2*half cells wide, k strong; crack: the ground splits under it; glint: gold sparks leap off the upper corners (h cells up)
+const VR_GROUND = {dust: ['#fff6e2', '#e6d3ab', '#b0946a', '#6f5636'], snow: ['#ffffff', '#e6f2fb', '#b4cfe4', '#6d8fae'], water: ['#ffffff', '#b8e4ff', '#5fb0e8', '#23618f']};
+function vrDust(ground, half, k, o, s){
+  const C = VR_GROUND[ground] || VR_GROUND.dust, reach = Math.ceil(half + 12*k), up = o.glint ? o.h + 8 : Math.ceil(8*k) + 2, W = 2*reach + 1, H = up + Math.ceil(6*k) + 3, f = []; let q = s*7919 + 5; const rn = ()=> (q = (q*1103515245 + 12345) & 0x7fffffff)/0x7fffffff;
+  const cl = [-1, 1].flatMap(d=> [0, 1, 2].map(i=> ({d, x: half - 2 - i*2.5*k, v: (2.6 - i*.6)*k*(.85 + rn()*.3), y: i*1.1*k, r: (1 - i*.2)*(.85 + rn()*.3)}))), cr = o.crack ? [.18, .55, 2.55, 2.95, 1.3].map(t=> ({t: t + (rn() - .5)*.2, L: (7 + rn()*4)*k})) : [];
+  for(let i = 0; i < 6; i++){ const a = new Array(W*H).fill(0), p = (x, y, c)=>{ x = Math.round(x) + reach; y = Math.round(y) + up; if(x >= 0 && y >= 0 && x < W && y < H) a[y*W + x] = c; }, t = i + 1;
+    if(i < 5) cr.forEach(({t: g, L}, n)=>{ for(let r = 0; r < Math.min(L, L*(i + 1)/2); r += .5){ if(i === 4 && Math.round(r) % 3) continue; const j = (Math.floor(r/2.2) + n) % 2 ? .8 : -.8, x = Math.cos(g)*r*1.5 + j, y = Math.sin(g)*r*.45 + 1; p(x, y, '#2a180c'); p(x, y + 1, C[2]); } });
+    cl.forEach(b=>{ const r = [2.2, 3.1, 3, 2.3, 1.5, .7][i]*k*b.r, X = b.d*(b.x + b.v*t*(1 - t*.06)), Y = -b.y - t*.45*k; for(let y = -r - 1; y <= r + 1; y++) for(let x = -r - 1; x <= r + 1; x++){ const d = Math.hypot(x, y*1.15); if(d <= r + .9 && Y + y < 2.5*k) p(X + x, Y + y, d > r ? C[3] : y < -r*.25 ? C[0] : y < r*.45 ? C[1] : C[2]); } });
+    if(o.glint && i < 4) [-1, 1].forEach(d=> [[1, .55], [.45, 1]].forEach(([vx, vy])=>{ const a0 = [0, 1.5, 4, 6.5][i], a1 = [2.5, 5.5, 7.5, 8][i]; for(let r = a0; r <= a1; r += .5) p(d*(half + vx*r), -o.h - vy*r*.8, r > a1 - 1.6 ? '#ffb52e' : '#fff0a8'); })); // two short strokes off each upper corner (never a plus: that is a heal)
+    f.push(a); }
+  return {W, H, ax: reach + .5, ay: up + .5, f}; }
+const VR_LAND = [.55, .85, 1.25, 1.8], VR_FALL_MS = [40, 50, 55, 60, 60, 70];
+// a unit lands. w: its weight 0-3 (vrWeight in arena_app.js): a gnat puffs, a golem splits the ground
+M.land = function(el, o){ o = o || {}; const w = Math.max(0, Math.min(3, o.w | 0)), low = o.level === 'low', glint = !low, f = vrFilm(['land', o.ground, w, glint, vrN % 2].join(), ()=> vrDust(o.ground, 12, VR_LAND[w], {crack: w > 1, glint, h: 29}, vrN % 2)), sp = speedOf(o); vrN++;
+  vrRun(el, f, 4, '50%', '97%', (low ? VR_FALL_MS.slice(0, 3) : VR_FALL_MS).map(t=> t/sp)); return 1; };
+// a dead unit lies down where it stood: the same clouds, on the page itself (its card is gone before they are)
+M.fell = function(el, o){ o = o || {}; const r = tileOf(el).getBoundingClientRect(), low = o.level === 'low', px = Math.max(.75, r.width/24), sp = speedOf(o); if(!r.width) return 0;
+  vrRun(document.body, vrFilm(['fell', o.ground].join(), ()=> vrDust(o.ground, 7, .9, {}, 1)), px, (r.left + r.width/2).toFixed(1) + 'px', (r.bottom - 3).toFixed(1) + 'px', (low ? VR_FALL_MS.slice(0, 3) : VR_FALL_MS).map(t=> t/sp)); return 1; };
+// the blow that fells a bramble: cracks run over its picture from where it was struck and stay until it sinks
+function vrCracks(W, H, s){ const f = []; let q = s*7919 + 11; const rn = ()=> (q = (q*1103515245 + 12345) & 0x7fffffff)/0x7fffffff, x0 = W*.52, y0 = H*.36, pts = [];
+  const run = (x, y, t, L, g)=>{ for(let r = 0; r < L; r++){ if(rn() < .3) t += (rn() - .5)*1.5; x += Math.cos(t); y += Math.sin(t); pts.push([Math.round(x), Math.round(y), g + r]); if(L > 9 && rn() < .13) run(x, y, t + (rn() < .5 ? -.9 : .9), L*.45, g + r); } };
+  for(let i = 0; i < 6; i++) run(x0, y0, i*Math.PI/3 + rn()*.7, W*(.5 + rn()*.35), 0);
+  [4, 10, 99].forEach(n=>{ const a = new Array(W*H).fill(0), p = (x, y, c)=>{ if(x >= 0 && y >= 0 && x < W && y < H) a[y*W + x] = c; }; pts.forEach(([x, y, g])=>{ if(g < n) p(x + 1, y + 1, '#f6dfae'); }); pts.forEach(([x, y, g])=>{ if(g < n){ p(x, y, '#1c0f0a'); if(g < 5) p(x + 1, y, '#1c0f0a'); } }); f.push(a); });
+  return {W, H, ax: 0, ay: 0, f}; }
+M.shatter = function(el, o){ o = o || {}; const t = tileOf(el), w = t.offsetWidth, h = t.offsetHeight; if(!w || !h) return 0; const px = Math.max(1.5, w/30), W = Math.round(w/px), H = Math.round(h/px);
+  vrRun(t, vrFilm(['shatter', W, H].join(), ()=> vrCracks(W, H, 3)), px, '0px', '0px', [50, 60, 60], 2600); return 1; };
 })(typeof window !== 'undefined' ? window : globalThis);

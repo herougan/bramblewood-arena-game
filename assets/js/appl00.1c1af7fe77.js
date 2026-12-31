@@ -3091,16 +3091,20 @@ function pushNeighborCards(el, opts){
 function playLandingImpact(uid){
   try{ window.snapGuardWake && window.snapGuardWake(); }catch(e){}
   const el = boardCardEl(uid); if(!el) return;
+  const rcL = matchState && matchState.replayCards && matchState.replayCards[uid] || currentCardByUid(uid), hpL = (rcL && rcL.maxHp) || 0, w = vrWeight(hpL);
+  el.style.setProperty('--lx', [1.06, 1.12, 1.18, 1.25][w]); el.style.setProperty('--ly', [.93, .84, .76, .68][w]);
   el.classList.add('landing-impact');
   setTimeout(()=>{ el.classList.remove('landing-impact'); settleRestPose(el);   }, 300);
-  pushNeighborCards(el, {distance:8, durationMs:220});
+  pushNeighborCards(el, {distance: [4, 7, 12, 18][w], durationMs:220});
   waterRippleAt(el);
-  try{ const rc = matchState && matchState.replayCards && matchState.replayCards[uid]; vfx7Land(el, (rc && rc.maxHp) || 0); }catch(e){}
+  if(w > 1 && !cd1Calm()) hitStop(w > 2 ? 90 : 45);
+  if(hpL > 20) battlefieldShake(shakeStrengthForArrival(hpL));
+  try{ vfx7Land(el, hpL, vrLook('land', el, {w, ground: vrGround()})); }catch(e){}
   try{ p3Landed(el); }catch(e){}
 }
 function armOnFrames(fn){ try{ requestAnimationFrame(()=> requestAnimationFrame(()=>{ try{ fn(); }catch(e){} })); }catch(e){ try{ fn(); }catch(_){} } }
 function playHandSummonGlow(uid){
-  const el = boardCardEl(uid); if(!el) return;
+  const el = boardCardEl(uid); if(!el || el.querySelector(':scope > .fxv-film')) return;
   const ring = document.createElement('div');
   ring.className = 'fx-burst summon-glow-ring';
   el.appendChild(ring);
@@ -3563,8 +3567,8 @@ function bigBlowShake(ev){
   if(ev.type==='hit' || ev.type==='hitHQ') return;
   let hp = 0;
   const defs = getCardDefs();
-  if(ev.type==='play' && !ev.reserve){ const rc = matchState && matchState.replayCards && matchState.replayCards[ev.uid]; hp = (rc && rc.maxHp) || ((defs[ev.defId]||{}).health) || 0; }
-  else if(ev.type==='spawn'){ hp = (defs[ev.defId]||{}).health || 0; }
+  if(ev.type==='spawn'){
+ hp = (defs[ev.defId]||{}).health || 0; }
   else if(ev.type==='hatch'){ hp = ev.hp || ((defs[ev.defId]||{}).health) || 0; }
   if(hp > 20) battlefieldShake(shakeStrengthForArrival(hp));
 }
@@ -4513,9 +4517,9 @@ function vfx7Hit(el, dmg, o){
       for(let i = 0; i < (tier === 3 ? 2 : 1); i++) fx1206Node('vfx7-rays', x, y, [{transform:R(.4) + (i*15) + 'deg)', opacity:0}, {transform:R(1) + (i*15 + 10) + 'deg)', opacity:1, offset:.3}, {transform:R(Math.max(1.6, r.width/34)) + (i*15 + 25) + 'deg)', opacity:0}], 320/sp, i*40/sp, '', 'ease-out').style.setProperty('--c', o.crit ? '#ffe28a' : c); } });
   return tier;
 }
-function vfx7Land(el, hp){
+function vfx7Land(el, hp, drawn){
   if(!el || !vfx7Draws()) return 0;
-  vfx7Later(el, r=>{ const x = r.left + r.width/2, y = r.bottom - r.height*.06, sp = vfx7Speed(), big = hp > 15 ? 3.4 : 2.4, S = v=> `scale(${v}, ${(v*.32).toFixed(2)})`;
+  if(!drawn) vfx7Later(el, r=>{ const x = r.left + r.width/2, y = r.bottom - r.height*.06, sp = vfx7Speed(), big = hp > 15 ? 3.4 : 2.4, S = v=> `scale(${v}, ${(v*.32).toFixed(2)})`;
     fx1206Node('fx1206-ring', x, y, [{transform:S(.4), opacity:0}, {transform:S(.9), opacity:.9, offset:.2}, {transform:S(big), opacity:0}], 380/sp, 60/sp).style.setProperty('--c', '#e6d6b4');
     if(fxAtLeast('high')) for(let i = 0; i < 2; i++){ const dx = (i ? 1 : -1)*r.width*.45;
       fx1206Node('vfx7-dust', x, y, [{transform:'translate(0,0) scale(.5)', opacity:0}, {transform:`translate(${(dx*.5).toFixed(1)}px, -6px) scale(1)`, opacity:.9, offset:.3}, {transform:`translate(${dx.toFixed(1)}px, -2px) scale(1.3)`, opacity:0}], 420/sp, 60/sp, '', 'ease-out'); } });
@@ -4779,11 +4783,11 @@ function renderVfxForEvent(ev){
         try{ if(!reducedMotion() && fxAtLeast('low')) UnitFX.hitMark(ufx.hit, targetEl); if(SoundKit[ufx.hit]) SoundKit.at(targetEl, ()=> SoundKit[ufx.hit]()); }catch(e){}
       }
       const cd1K = cd1Kill(ev), cd1S = cd1IsSlam(ev, cd1K);
-      const vrC = ev.type==='hit' ? vrBlow(ev, targetEl, cd1K) : 0;
+      const vrC = ev.type==='hit' ? vrBlow(ev, targetEl, cd1K) : 0, cd1K2 = cd1Fells(ev);
       { const heavy = ev.type==='hitHQ' || (ev.dmg||0) >= 8;
         if(ev.type==='hit') impactSquash(targetEl, ev.dmg||0);
         const cd1 = ev.type==='hit' ? cd1Slam(ev, targetEl, cd1K) : cd1Finale(ev);
-        if(ev.type==='hitHQ' && !cd1) hitStop(70);
+        if(ev.type==='hitHQ' && !cd1) hitStop(cd1StopMs(Math.max(4, ev.dmg || 0)));
         if(heavy && cd1 !== 2) try{ Ambience.duck(0.45, 350); }catch(e){} }
       if(ev.type==='hit' || ev.type==='hitHQ') maybeEmote(ev.attUid, 'attack');
       if(ev.type==='hit' && ev.targetUid!=null) EMOTE_LAST_HIT.set(String(ev.targetUid), {by:ev.attUid, round:(matchState && matchState.round) || 0});
@@ -4793,9 +4797,9 @@ function renderVfxForEvent(ev){
         if(tc && tc.hp > 0) maybeEmote(ev.targetUid, ev.armorBlocked && !(ev.dmg>0) ? 'blocked' : (ev.dmgType==='heat' && Math.random()<0.5) ? 'burning' : (tc && mx && tc.hp > 0 && tc.hp <= mx*0.25) ? 'lowHp' : (ev.crit || (ev.dmg||0) >= 8) ? 'hurtBig' : 'hurt'); }catch(e){} }
       if(ev.armorBlocked) SoundKit.clang();
       if(ev.type==='hitHQ'){
-        hqHitBigVfx(targetEl, ev.dmg);
-        dnFloat(hqRibbonFloatAnchor(ev.targetSide) || targetEl, ev.dmg, {type: ev.dmgType, crit: ev.crit, mods: ev.bulwark > 0 ? ['armor'] : null, blocked: ev.bulwark > 0, addCls:'hq-big', fit:false});
-        try{ vfx7Hit(targetEl, ev.dmg, {crit: ev.crit, blocked: ev.bulwark > 0 && !(ev.dmg > 0), type: ev.dmgType, hq: true}); }catch(e){}
+        hqHitBigVfx(targetEl, ev.dmg, ev, cd1K2);
+        const rib = hqRibbonFloatAnchor(ev.targetSide); if(rib) vrLook('contact', rib, {dmg: Math.max(8, ev.dmg || 0), type: ev.dmgType, crit: ev.crit, kill: !!cd1K2, stop: 90, up: ev.targetSide !== 'A', px: innerWidth < 700 ? 2 : 3, y: '0px'});
+        dnFloat(rib || targetEl, ev.dmg, {type: ev.dmgType, crit: ev.crit, mods: ev.bulwark > 0 ? ['armor'] : null, blocked: ev.bulwark > 0, addCls:'hq-big', fit:false});
         try{ vfxcImpact(ev); }catch(e){}
         const mm = matchState;
         displayHqDamage(mm, ev.targetSide, ev.dmg);

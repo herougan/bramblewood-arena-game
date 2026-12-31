@@ -7780,7 +7780,7 @@ const VFX7_LOOKS = {
   lose:       [{s:'dot', c:'#8d8a96', n:8, z:[3, 6], y:[0, .1], dx:[-.05, .05], dy:[.5, .8], w:10, ms:[2400, 3200], o:.7, st:140}, {s:'wisp', c:'#6e6a78', n:2, z:[50, 80], y:[.85, .95], dx:[.05, .1], ms:[2400, 2800], o:.3, st:400}],
   castleDust: [{s:'wisp', c:'#cdbb9a', n:5, z:[24, 40], x:[.1, .9], y:[.7, .92], dy:[-.5, -.3], g:1.8, ms:[1000, 1500], o:.6, st:120}, {s:'dot', c:'#a8957a', n:6, z:[3, 6], x:[.1, .9], y:[.6, .9], hop:30, dx:[-.2, .2], ms:[600, 900], o:.9, st:60}],
 };;
-const CD1_SLAM_DMG = 6, CD1_SLOW = {rate:0.5, ms:600, stop:90, push:1.035};;
+const CD1_SLAM_DMG = 6, CD1_SLOW = {rate:0.5, ms:450, stop:240, push:1.035};;
 const vfxcMid = r=> [r.left + r.width/2, r.top + r.height/2];;
 const vfxcRing = (x, y, c, big, ms, delay, flat)=>{ const e = vfxcN('fx1206-ring', x, y, [[0, 0, .4, 0], [0, 0, 1, 1], [0, 0, big, 0]], ms, delay, {c}); if(e && flat) e.style.scale = '1 .32'; return e; };;
 const VFXC_LOOKS = {
