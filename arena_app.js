@@ -59724,7 +59724,7 @@ function fieldTickRowKey(ev, r){
 // shows the boon's icon and name for a moment.
 function boonFireVfx(ev){
   const m = matchState; if(!m || !ev) return;
-  envCardsFire([ev], m);
+  envCardsFire([ev], m); fxBatchVfx(ev); // 2027-01-01 (FXGAPS1): its sound (FX.V section 16)
   const el = boardCardEl(ev.uid), b = boonDefOf(ev.boon); if(el && b){ try{ floatText(el, b.icon + ' ' + boonName(ev.boon), 'debuff'); }catch(e){} el.classList.add('boon-touched'); setTimeout(()=> el.classList.remove('boon-touched'), 900); }
 }
 // Boss gimmicks (2026-11-05, package CONTENT11, IDEA-EARLY-2; owner 11-04 22:34: "no need small intent icons. just unique design."): the

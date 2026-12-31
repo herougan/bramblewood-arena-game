@@ -7629,7 +7629,7 @@ function scorchSweepVfx(ev){
 }
 function boonFireVfx(ev){
   const m = matchState; if(!m || !ev) return;
-  envCardsFire([ev], m);
+  envCardsFire([ev], m); fxBatchVfx(ev);
   const el = boardCardEl(ev.uid), b = boonDefOf(ev.boon); if(el && b){ try{ floatText(el, b.icon + ' ' + boonName(ev.boon), 'debuff'); }catch(e){} el.classList.add('boon-touched'); setTimeout(()=> el.classList.remove('boon-touched'), 900); }
 }
 function bossGimmickDefOf(id){ try{ return (typeof BOSS_GIMMICKS !== 'undefined' && BOSS_GIMMICKS[id]) || null; }catch(e){ return null; } }
