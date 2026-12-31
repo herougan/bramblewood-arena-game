@@ -56,6 +56,11 @@ const PATHS = {
   tiles: {w: 390, init: DONE, go: async pg=>{ await wait(pg, 7000); await ev(pg, "Object.values(getCardDefs()).forEach(d=>{ if(!d) return; for(const o of [{}, {inPlay: true}]) cardTileHTML(d, o); try{ detailCardHTML(d, {}); }catch(e){} holoClass(d); })"); }},
   veteran: {w: 390, init: DONE, go: async pg=>{ await wait(pg, 6000); await ev(pg, "FEATURE_SPOTS.forEach(s=>{ try{ unlockFeature(s.key); }catch(e){} })"); await pg.reload(); await returning(pg); }},
   signed: {w: 390, signed: true, go: returning}, signedDesk: {w: 1366, signed: true, go: returning},
+  // a save somebody has lived in (a hero, a fight left behind, screens visited, things owned): only what the start after it runs counts
+  lived: {w: 390, init: DONE, go: async pg=>{ await open(pg);
+    await ev(pg, "localStorage.setItem('bramblewood_hero_v1', JSON.stringify({people: 'legion', xp: 5000, alloc: {atk: 0, hp: 0, speed: 0}, picks: {}}))"); await pg.reload(); await wait(pg, 8000);
+    for(const c of ["switchTab('codex')", "switchTab('deck')", "switchTab('shop')", "switchTab('play')", "startMatch('ai')", "matchState && skipTurn()"]){ await ev(pg, c); await wait(pg, 2500); }
+    await pg.reload(); pg.fresh(); await returning(pg); }},
   'part-fight390': {w: 390, init: DONE, go: fight}, 'part-fight1366': {w: 1366, init: DONE, go: fight},
   'part-screens390': {w: 390, init: DONE, go: screens}, 'part-screens1366': {w: 1366, init: DONE, go: screens},
 };
@@ -78,6 +83,7 @@ const PATHS = {
     if(held){ await pg.route(/assets\/js\/(late-|appl)/, r=>{ if(r.request().resourceType() !== 'script') r.continue(); });
       pg.on('console', m=>{ if(m.text().startsWith('LATE ')) reads.push(m.text().slice(5).replace(/https?:\/\/[^/]+\/(assets\/js\/)?/g, '')); });
       await cx.addInitScript("let n = 0; setInterval(()=>{ const l = window.__bwLateSync || []; while(n < l.length) console.log('LATE ' + l[n++]); }, 100)"); }
+    pg.fresh = ()=>{ ran.clear(); reads.length = 0; };
     await pg.goto(st.url, how); await P.go(pg);
     if(!/^part-/.test(name)){ await wait(pg, Math.max(0, 90000 - (Date.now() - t0)));
       // the tab goes to the back, returns, and closes: what those handlers call is start code too
