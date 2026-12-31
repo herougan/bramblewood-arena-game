@@ -5904,7 +5904,8 @@ const TEXT =  {
   "ui.plat-nosave": "This page cannot keep your progress: it ends when you close the game.",
   "ui.plat-guest": "You play as a guest. Your progress stays on this device.",
   "ui.plat-no-online": "Online play is not part of this version.",
-  "ui.plat-login-help": "That email and password do not match. Signed up with Google? Add a password on our website first (Profile)."
+  "ui.plat-login-help": "That email and password do not match. Signed up with Google? Add a password on our website first (Profile).",
+  "ui.opt5-waking": "Waking the woods…"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){

@@ -73,3 +73,7 @@ Owner 12-30 19:06. Read 2026-12-30 (search extracts).
 - Searched: a stylesheet in the body holds back only what comes after it, and first-screen rules can be inline in the head. Titles and links only, pages not read: https://jakearchibald.com/2016/link-in-body/ · https://web.dev/defer-non-critical-css/
 - Measured here (weak phone, 3 rounds): first paint 1.5 to 0.5 s; first tap taken 16.7 to 0.8 s. Copying a rule earlier never changes the cascade; the big sheet is moved back to the end of the head so styles added by scripts still win.
 - A button shown before its code must hold the tap and click again after `DOMContentLoaded`, never pretend progress.
+
+## Code read on first touch (2026-12-31, OPT5 B2)
+- A synchronous request with its text put into an inline script keeps a late function's behaviour exactly (order, value, `this`) under a CSP without `unsafe-eval`; it freezes the page while it reads, so it is only the net, and the normal way is to load ahead. Refused by browsers while a page is closing, so nothing may need it there.
+- Measured here: no start path (guest, named, signed in, other language, resume, veteran) reads one (`__bwLateSync`, test `opt5c`).

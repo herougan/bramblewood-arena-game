@@ -13857,12 +13857,61 @@ body:not(.bw-in-match) :is(.btn.small, .ib-btn, .dlg-hide, .modal-close-btn, .pg
 <div id="cardDetailOverlay" class="modal-overlay" hidden></div>
 <div id="authGateOverlay" class="modal-overlay" hidden></div>
 
-<script id="bwEngineBlock" src="assets/js/engine.42d2e0c996.js" onerror="bwPartMissing(this)"></script>
-<script src="assets/js/core.46a284f8d7.js" onerror="bwPartMissing(this)"></script>
-<script src="assets/js/fx.f5ea6438ad.js" onerror="bwPartMissing(this)"></script>
-<script src="assets/js/ui.f5f30c3c10.js" onerror="bwPartMissing(this)"></script>
-<script src="assets/js/texts.3b593e6de1.js" onerror="bwPartMissing(this)"></script>
+<script id="bwEngineBlock" src="assets/js/engine.f630d332cb.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/core.8d32509ea2.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/fx.67b79358eb.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/ui.d0b872a6c0.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/texts.9649b33164.js" onerror="bwPartMissing(this)"></script>
 <script src="assets/js/screens.63ceda776c.js" onerror="bwPartMissing(this)"></script>
+<script id="bwLateBoot">var __bwLateIn = {};
+function __bwLate(urls, fns, objs){
+  const parts = Object.keys(urls), pending = {}; let leaving = false, typed = -1e9, all = null;
+  window.__bwLateSync = [];
+  addEventListener('pagehide', ()=>{ leaving = true; }, true); addEventListener('pageshow', ()=>{ leaving = false; }, true); // no synchronous request while the page goes
+  ['pointerdown', 'keydown'].forEach(t=> addEventListener(t, e=>{ if(e.isTrusted) typed = performance.now(); }, true));
+  function lost(){
+    if(window.__bwMissing) return; window.__bwMissing = 1;
+    const P = Storage.prototype; for(const k of ['setItem', 'removeItem', 'clear']){ const f = P[k]; P[k] = function(){ if(this !== window.localStorage) return f.apply(this, arguments); }; }
+    const get = window.fetch; window.fetch = function(u, o){ const m = String((o && o.method) || (u && u.method) || 'GET').toUpperCase(); return m === 'GET' || m === 'HEAD' ? get.apply(this, arguments) : Promise.reject(new Error('saving is off: a piece of the game did not load')); };
+    if(navigator.sendBeacon) navigator.sendBeacon = ()=> false;
+    try{ sessionStorage.setItem('bw_piece_retry', '1'); }catch(e){} // the note with its button, never a reload by itself (the page's load event cleared the once-only mark)
+    bwPartMissing();
+  }
+  function read(part){
+    if(__bwLateIn[part]) return;
+    if(leaving) throw new Error('not read while the page is closing: ' + part);
+    window.__bwLateSync.push(part + ' ' + String(new Error().stack || '').split('\n').slice(3, 6).map(l=> l.trim()).join(' < '));
+    let text = null;
+    for(let i = 0; i < 2 && text === null; i++){ try{ const x = new XMLHttpRequest(); x.open('GET', urls[part] + (i ? '?r=' + Date.now() : ''), false); x.send(); if(x.status === 200) text = x.responseText; }catch(e){} }
+    if(text !== null){ const s = document.createElement('script'); s.textContent = text; document.head.appendChild(s); }
+    if(!__bwLateIn[part]){ lost(); throw new Error('a piece of the game did not load: ' + part); }
+  }
+  function ahead(part){
+    if(__bwLateIn[part]) return Promise.resolve();
+    return pending[part] || (pending[part] = new Promise((res, rej)=>{
+      const get = q=>{ const s = document.createElement('script'); s.src = urls[part] + q; const bad = ()=>{ s.remove(); if(!q) setTimeout(()=> get('?r=' + Date.now()), 1000); else { delete pending[part]; rej(new Error('late part: ' + part)); } };
+        s.onload = ()=> __bwLateIn[part] ? res() : bad(); s.onerror = bad; document.head.appendChild(s); };
+      get(''); }));
+  }
+  window.bwLate = read;
+  window.bwLateIn = ()=> parts.every(p=> __bwLateIn[p]);
+  window.bwLateAll = ()=> all || (all = parts.reduce((q, p)=> q.then(()=> ahead(p)), Promise.resolve()).catch(e=>{ all = null; throw e; }));
+  window.bwLateGate = (fn, refused)=>{ let waiting = false; return function(){
+    if(window.bwLateIn() || performance.now() - typed > 8000) return fn.apply(this, arguments);
+    if(waiting) return true; waiting = true;
+    const self = this, args = arguments, go = ()=>{ waiting = false; if(fn.apply(self, args) === false && refused) refused(); };
+    try{ showToast(TX('ui.opt5-waking')); }catch(e){}
+    window.bwLateAll().then(go, go); return true; }; };
+  for(const [name, part] of Object.entries(fns)) window[name] = function(){ read(part); return window[name].apply(this, arguments); }; // the file's own declaration takes this place
+  for(const [name, part] of Object.entries(objs)){
+    let proxy = null; const real = ()=>{ read(part); const o = window[name]; if(o === proxy) throw new Error('late object missing: ' + name); return o; };
+    proxy = new Proxy({}, {get: (t, k)=> real()[k], set: (t, k, v)=>{ real()[k] = v; return true; }, has: (t, k)=> k in real(), deleteProperty: (t, k)=> delete real()[k],
+      ownKeys: ()=> Reflect.ownKeys(real()), getOwnPropertyDescriptor: (t, k)=>{ const d = Object.getOwnPropertyDescriptor(real(), k); if(d) d.configurable = true; return d; }});
+    window[name] = proxy;
+  }
+  if(location.protocol === 'file:') for(const p of parts) document.write('<script src="' + urls[p] + '" onerror="bwPartMissing(this)"><\/script>'); // no synchronous read over file://: with the page
+}
+__bwLate({"engine": "assets/js/late-engine.52c0520c41.js", "core": "assets/js/late-core.a371e22aeb.js", "fx": "assets/js/late-fx.e2a1381bee.js"},{"makeSimEngine": "engine"},{"BramblewoodAutobattle": "core", "BramblewoodTrench": "core", "SkillFX": "fx"});</script>
 <script>
 // 2026-11-19 (package PERF6): the simulator worker's engine text used to be a second, 1.5 MB JSON-escaped copy of the engine in the page.
 // It is now cut from the engine block above when first asked for (the assembler puts a marker line after the engine's own part).
@@ -13885,7 +13934,7 @@ window.__bwEngineText = function(){ return new Promise(function(res, rej){
 <script src="assets/js/lib-flip.d2d2f30a87.js" onerror="bwPartMissing(this)"></script>
 <script>if(typeof gsap!=='undefined' && typeof Flip!=='undefined'){ gsap.registerPlugin(Flip); }</script>
 <script src="assets/js/lib-cloud.84ee9bf456.js" onerror="bwPartMissing(this)"></script>
-<script id="bwBuild">const BUILD_ID="256c663b3466",BUILD_CARD_HASH="c5c15f42fd1a56a530aa11a1b23c42b9339913176b8913b7c8b130dc1b9beafa",__BW_URLS={"data":{"ref-decks": "assets/js/ref-decks.2fadad16b5.js", "skill-costs": "assets/js/skill-costs.3778933621.js", "card-notes": "assets/js/card-notes.9f049629f4.js", "admin-data": "assets/js/admin-data.6de110841e.js", "pro-fights": "assets/js/pro-fights.78fc453cce.js"},"group":{"admin": "assets/js/grp-admin.7fea96c300.js", "expedition": "assets/js/grp-expedition.52fea465d1.js", "village": "assets/js/grp-village.f2c9db87b4.js", "pack": "assets/js/grp-pack.3e5e344815.js", "fx-a": "assets/js/fx-a.15fe837909.js", "fx-b": "assets/js/fx-b.fc46f34d44.js", "fx-c": "assets/js/fx-c.facfba5b0e.js", "fx-d": "assets/js/fx-d.f11955696a.js", "fx-e": "assets/js/fx-e.6bbe89c571.js", "fx-f": "assets/js/fx-f.8b0b967af2.js", "fx-g": "assets/js/fx-g.1ff084c082.js", "fx-h": "assets/js/fx-h.57b16fa7cc.js", "boardfx": "assets/js/boardfx.a1eb23d406.js", "story2": "assets/js/grp-story2.e18f69eb64.js", "puzzle": "assets/js/grp-puzzle.d814264fd1.js", "vfxreel": "assets/js/grp-vfxreel.3eeab88aa4.js"}};</script>
+<script id="bwBuild">const BUILD_ID="9ded9f7a5121",BUILD_CARD_HASH="c5c15f42fd1a56a530aa11a1b23c42b9339913176b8913b7c8b130dc1b9beafa",__BW_URLS={"data":{"ref-decks": "assets/js/ref-decks.2fadad16b5.js", "skill-costs": "assets/js/skill-costs.3778933621.js", "card-notes": "assets/js/card-notes.9f049629f4.js", "admin-data": "assets/js/admin-data.6de110841e.js", "pro-fights": "assets/js/pro-fights.78fc453cce.js"},"group":{"admin": "assets/js/grp-admin.7fea96c300.js", "expedition": "assets/js/grp-expedition.52fea465d1.js", "village": "assets/js/grp-village.f2c9db87b4.js", "pack": "assets/js/grp-pack.3e5e344815.js", "fx-a": "assets/js/fx-a.15fe837909.js", "fx-b": "assets/js/fx-b.fc46f34d44.js", "fx-c": "assets/js/fx-c.facfba5b0e.js", "fx-d": "assets/js/fx-d.f11955696a.js", "fx-e": "assets/js/fx-e.6bbe89c571.js", "fx-f": "assets/js/fx-f.8b0b967af2.js", "fx-g": "assets/js/fx-g.1ff084c082.js", "fx-h": "assets/js/fx-h.57b16fa7cc.js", "boardfx": "assets/js/boardfx.a1eb23d406.js", "story2": "assets/js/grp-story2.e18f69eb64.js", "puzzle": "assets/js/grp-puzzle.d814264fd1.js", "vfxreel": "assets/js/grp-vfxreel.3eeab88aa4.js"}};</script>
 <script src="assets/js/cards.0e332f0df1.js" onerror="bwPartMissing(this)"></script>
 <script src="assets/js/tables.db5fcc05c8.js" onerror="bwPartMissing(this)"></script>
 <script src="assets/js/appf00.53965385f2.js" onerror="bwPartMissing(this)"></script>
@@ -13896,10 +13945,10 @@ window.__bwEngineText = function(){ return new Promise(function(res, rej){
 <script src="assets/js/appf05.1b4c60fe07.js" onerror="bwPartMissing(this)"></script>
 <script src="assets/js/appf06.b98d761fd7.js" onerror="bwPartMissing(this)"></script>
 <script src="assets/js/appf07.e8256a7658.js" onerror="bwPartMissing(this)"></script>
-<script src="assets/js/appf08.7d8627b6e4.js" onerror="bwPartMissing(this)"></script>
+<script src="assets/js/appf08.b4647dbd53.js" onerror="bwPartMissing(this)"></script>
 <script src="assets/js/appf09.ca351c8173.js" onerror="bwPartMissing(this)"></script>
 <script src="assets/js/appf10.140bf5e914.js" onerror="bwPartMissing(this)"></script>
 <script src="assets/js/appf11.93f655208f.js" onerror="bwPartMissing(this)"></script>
-<script id="bwAppBlock" src="assets/js/app.5735e3df5d.js" onerror="bwPartMissing(this)"></script>
+<script id="bwAppBlock" src="assets/js/app.d6bcea34be.js" onerror="bwPartMissing(this)"></script>
 </body>
 </html>
