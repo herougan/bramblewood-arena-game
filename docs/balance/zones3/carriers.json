@@ -1,0 +1,190 @@
+{
+ "baby-horned-capybara": {
+  "effects": {
+   "zoneHealing": {
+    "v": 2,
+    "life": 3
+   }
+  },
+  "levelBonus": {
+   "4": {
+    "health": 1
+   },
+   "7": {
+    "health": 1,
+    "skills": {
+     "inspiring": 2
+    }
+   },
+   "10": {
+    "attack": 1
+   }
+  },
+  "say": "Wellspring 2, 3 rounds; Thorns at Levels 3 and 7 off (two skills), Inspiring 2 at Level 7",
+  "why": "Capybaras gather at hot springs.",
+  "levelSkills": null
+ },
+ "guano-beetle": {
+  "attack": 0,
+  "health": 1,
+  "effects": {
+   "defuse": 1
+  },
+  "say": "Disarm 1",
+  "why": "A dung beetle clears the floor of the cave."
+ },
+ "bison-bulldozer": {
+  "health": 2,
+  "effects": {
+   "injured": 2
+  },
+  "say": "Injury 2",
+  "why": "It shoves through the briar and pays for it; the Song Thrush of the same map heals it."
+ },
+ "stag-knight": {
+  "health": 2,
+  "effects": {
+   "injured": 2
+  },
+  "say": "Injury 2",
+  "why": "It comes from the last duel of the rut; the Nectar Vintner and the Bee Forager of the same map heal it."
+ },
+ "hazel-coppice": {
+  "effects": {
+   "zoneArmoured": {
+    "v": 1,
+    "life": 3
+   }
+  },
+  "say": "Palisade 1, 3 rounds",
+  "why": "Hazel rods are woven into hurdles.",
+  "levelBonus": {
+   "4": {
+    "health": 1
+   },
+   "7": {
+    "skills": {
+     "diurnal": 2
+    }
+   },
+   "10": {
+    "health": 2
+   }
+  }
+ },
+ "gloom-gibbon": {
+  "health": -2,
+  "effects": {
+   "zoneMist": {
+    "v": 1,
+    "life": 3
+   }
+  },
+  "say": "Haze 1, 3 rounds",
+  "why": "It sings from the cloud forest's mist."
+ },
+ "antlion-pit": {
+  "health": -2,
+  "effects": {
+   "zoneFragile": {
+    "v": 1,
+    "life": 3
+   }
+  },
+  "say": "Undermine 1, 3 rounds",
+  "why": "Its pit gives way under the prey; Exploit likes a Fragile target."
+ },
+ "dam-keeper-beaver": {
+  "effects": {
+   "zoneHealing": {
+    "v": 2,
+    "life": 3
+   }
+  },
+  "say": "Wellspring 2, 3 rounds",
+  "why": "The dam keeps a pond where the family heals."
+ },
+ "badger-sapper": {
+  "health": -3,
+  "effects": {
+   "zoneFragile": {
+    "v": 1,
+    "life": 3
+   }
+  },
+  "say": "Undermine 1, 3 rounds",
+  "why": "A sapper digs under the wall."
+ },
+ "pangolin-roller": {
+  "effects": {
+   "zoneTeleport": {
+    "v": true,
+    "life": 3
+   }
+  },
+  "say": "Burrow, 3 rounds",
+  "why": "Pangolins live in deep burrows with two mouths."
+ },
+ "alpine-marmot": {
+  "health": -2,
+  "effects": {
+   "zoneTeleport": {
+    "v": true,
+    "life": 3
+   }
+  },
+  "say": "Burrow, 3 rounds",
+  "why": "Marmots dive into one hole and come out of another."
+ },
+ "berserker-boar": {
+  "health": 3,
+  "effects": {
+   "injured": 3
+  },
+  "say": "Injury 3",
+  "why": "A berserker does not feel the first wound; the Carrion Beetle of the same map heals it."
+ },
+ "flagellant-vulture": {
+  "effects": {
+   "zoneBounty": {
+    "v": 2,
+    "life": 3
+   }
+  },
+  "say": "Wanted 2, 3 rounds",
+  "why": "It circles over the one that will fall next."
+ },
+ "porcupine-roller": {
+  "effects": {
+   "zoneSpikes": {
+    "v": 1,
+    "life": 3
+   }
+  },
+  "say": "Caltrops 1, 3 rounds",
+  "why": "It leaves its quills on the ground.",
+  "health": -1,
+  "levelBonus": {
+   "4": {
+    "health": 1
+   },
+   "7": {
+    "attack": 1
+   },
+   "10": {
+    "health": 2
+   }
+  }
+ },
+ "badger-stonemason": {
+  "effects": {
+   "zoneArmoured": {
+    "v": 1,
+    "life": 3
+   }
+  },
+  "say": "Palisade 1, 3 rounds",
+  "why": "It builds a wall before the fight.",
+  "health": -2
+ }
+}

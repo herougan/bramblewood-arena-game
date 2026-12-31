@@ -196,5 +196,77 @@
   "converged": true,
   "fingerprint": "be92b3eb85fc",
   "measuredAt": "2026-12-31T23:17:02.011Z"
+ },
+ "zonePowder=1/3": {
+  "m": 0.5514,
+  "lo": 0.1948,
+  "hi": 2.5121,
+  "fights": 400,
+  "converged": false,
+  "fingerprint": "be92b3eb85fc",
+  "measuredAt": "2026-12-31T23:19:29.399Z"
+ },
+ "zoneMud=1/3": {
+  "m": 0.5402,
+  "lo": 0.2036,
+  "hi": 2.4595,
+  "fights": 400,
+  "converged": false,
+  "fingerprint": "be92b3eb85fc",
+  "measuredAt": "2026-12-31T23:22:07.406Z"
+ },
+ "zoneSpores=1/3": {
+  "m": 2.3408,
+  "lo": 0.4971,
+  "hi": 2.7509,
+  "fights": 400,
+  "converged": false,
+  "fingerprint": "be92b3eb85fc",
+  "measuredAt": "2026-12-31T23:24:08.471Z"
+ },
+ "zoneWater=1/3": {
+  "m": 2.6045,
+  "lo": 1.4,
+  "hi": 2.9578,
+  "fights": 400,
+  "converged": false,
+  "fingerprint": "be92b3eb85fc",
+  "measuredAt": "2026-12-31T23:25:18.696Z"
+ },
+ "zoneCleansing=1/3": {
+  "m": 0.2608,
+  "lo": -0.0814,
+  "hi": 1.176,
+  "fights": 400,
+  "converged": false,
+  "fingerprint": "be92b3eb85fc",
+  "measuredAt": "2026-12-31T23:26:39.341Z"
+ },
+ "zoneSun=True/3": {
+  "m": 0.1639,
+  "lo": -0.1749,
+  "hi": 0.7755,
+  "fights": 400,
+  "converged": true,
+  "fingerprint": "be92b3eb85fc",
+  "measuredAt": "2026-12-31T23:28:58.684Z"
+ },
+ "zoneShade=True/3": {
+  "m": 0.1714,
+  "lo": -0.1684,
+  "hi": 0.7959,
+  "fights": 400,
+  "converged": true,
+  "fingerprint": "be92b3eb85fc",
+  "measuredAt": "2026-12-31T23:30:57.110Z"
+ },
+ "zonePuddle=True/3": {
+  "m": 0.0969,
+  "lo": -0.3264,
+  "hi": 0.5269,
+  "fights": 400,
+  "converged": true,
+  "fingerprint": "be92b3eb85fc",
+  "measuredAt": "2026-12-31T23:32:39.024Z"
  }
 }

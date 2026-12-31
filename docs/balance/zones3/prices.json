@@ -75,6 +75,41 @@
    "key": "zoneMist=1/3",
    "why": "x the zoneLife factor for once or the whole fight"
   },
+  "zoneCleansing": {
+   "scale": "n",
+   "value": 0.26,
+   "pow": 0.65,
+   "key": "zoneCleansing=1/3",
+   "why": "x the zoneLife factor for once or the whole fight"
+  },
+  "zonePowder": {
+   "scale": "n",
+   "value": 0.55,
+   "pow": 0.65,
+   "key": "zonePowder=1/3",
+   "why": "x the zoneLife factor for once or the whole fight"
+  },
+  "zoneMud": {
+   "scale": "n",
+   "value": 0.54,
+   "pow": 0.65,
+   "key": "zoneMud=1/3",
+   "why": "x the zoneLife factor for once or the whole fight"
+  },
+  "zoneSpores": {
+   "scale": "n",
+   "value": 2.34,
+   "pow": 0.65,
+   "key": "zoneSpores=1/3",
+   "why": "x the zoneLife factor for once or the whole fight"
+  },
+  "zoneWater": {
+   "scale": "n",
+   "value": 2.6,
+   "pow": 0.65,
+   "key": "zoneWater=1/3",
+   "why": "x the zoneLife factor for once or the whole fight"
+  },
   "zoneWeb": {
    "scale": "n",
    "value": 0.12,
@@ -100,6 +135,24 @@
    "scale": "fixed",
    "value": 2.36,
    "key": "zoneTeleport=True/3",
+   "why": "its N does nothing; x the zoneLife factor"
+  },
+  "zoneSun": {
+   "scale": "fixed",
+   "value": 0.16,
+   "key": "zoneSun=True/3",
+   "why": "its N does nothing; x the zoneLife factor"
+  },
+  "zoneShade": {
+   "scale": "fixed",
+   "value": 0.17,
+   "key": "zoneShade=True/3",
+   "why": "its N does nothing; x the zoneLife factor"
+  },
+  "zonePuddle": {
+   "scale": "fixed",
+   "value": 0.1,
+   "key": "zonePuddle=True/3",
    "why": "its N does nothing; x the zoneLife factor"
   },
   "zoneBounty": {
