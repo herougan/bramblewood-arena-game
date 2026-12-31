@@ -224,7 +224,7 @@ async function waySpot(sp, gifts){
   if(gifts) S.gift(gifts);
   const r = DIALOGUES[sp.dialogue] ? await wayTalk(S, sp.dialogue, TX('ui.way-in')) : {left:(await S.ask(null, [TX('ui.way-in')])) < 0};
   S.close(); if(sp.dialogue) setDialogueFlag('seen:' + sp.dialogue, true);
-  if(!r.left && !r.declined) sp.go(); // "Later." stays on the road
+  if(!r.left && !r.declined && !villageDoor(sp)) sp.go(); // "Later." stays on the road; 2026-12-31 (VILLAGE2): a place of the village goes up there first
 }
 // somebody with a favour to ask stands by your pawn until you answer (the offer itself is on the Quest Board either way)
 function wayGiver(map, canvas){

@@ -445,7 +445,7 @@ async function waySpot(sp, gifts){
   if(gifts) S.gift(gifts);
   const r = DIALOGUES[sp.dialogue] ? await wayTalk(S, sp.dialogue, TX('ui.way-in')) : {left:(await S.ask(null, [TX('ui.way-in')])) < 0};
   S.close(); if(sp.dialogue) setDialogueFlag('seen:' + sp.dialogue, true);
-  if(!r.left && !r.declined) sp.go();
+  if(!r.left && !r.declined && !villageDoor(sp)) sp.go();
 }
 function wayGiver(map, canvas){
   if(!errandsOpen()) return; const e = loadErrands(), o = e.active.length < ERRANDS_MAX && e.offers.find(x=> !x.met)  , t = o && ERRAND_TEMPLATES.find(x=> x.id === o.tid); if(!t) return;
