@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path'), {spawnSync} = require('child_process'), ROOT = path.join(__dirname, '..'), V = require('../docs/design/village2/shoot.js');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } }, eq = (a, b, m)=> ok(JSON.stringify(a) === JSON.stringify(b), m + ' ' + JSON.stringify(a));
 const app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');
-{ const src = app.match(/const VL_MENU_KEY[^\n]*/)[0] + app.match(/^function villageStage\(\).*$/m)[0], stage = upto=> new Function('mainConquestMaps', 'conquestMapCleared', src + '; return villageStage();')(()=> [...Array(41).keys()].map(id=> ({id})), id=> id <= upto);
+{ const src = app.match(/const VL_MENU_KEY[^\n]*/)[0] + '\n' + app.match(/^function villageStage\(\).*$/m)[0], stage = upto=> new Function('mainConquestMaps', 'conquestMapCleared', src + '\nreturn villageStage();')(()=> [...Array(41).keys()].map(id=> ({id})), id=> id <= upto);
   eq([10, 11, 14, 15, 19, 20, 29, 30, 40].map(stage), [0, 1, 1, 2, 2, 3, 3, 4, 4], 'the ages start when Maps 11, 15, 20 and 30 are won'); }
 { const r = spawnSync('python3', [path.join(ROOT, 'tools/art/village_pack.py'), '--check'], {encoding: 'utf8'}); ok(r.status === 0, 'the packed art and layout are what the kit gives: ' + (r.stdout || r.stderr).trim().slice(-200)); }
 for(const s of ['wide', 'tall']) for(const t of ['', '-night']) ok(['ground-' + s + t, t ? 'night' : 'day'].reduce((a, f)=> a + fs.statSync(path.join(ROOT, 'art/village', f + '.webp')).size, 0) < 120e3, `pictures of the ${s}${t} village stay under 120 KB`);
@@ -25,7 +25,7 @@ const clash = pg=> pg.evaluate(()=>{ const R = e=> e.getBoundingClientRect(), ou
     { const {pg, end} = await page({map: 0, wins: 1}, PH), s = await state(pg); eq(s.at, {road: 2, camp: 1, market: 0, notice: 0, library: 0, arena: 0, tavern: 0}, 'new: one plot is staked'); eq(s.signs, {road: 'The road', camp: 'Camp · 1/2 wins'}, 'new: signs'); eq(s.bar, ['home', 'road'], 'new: the bar has no closed door');
       eq(await pg.evaluate(()=> villageYouRows().map(r=> r[0])), ['🏅', '🌲', '🚐'], 'new: the Expedition and the Trek are under your picture');
       await pg.evaluate(()=>{ window.startConquestMatch = (m, k)=>{ window._fight = [m, k]; }; }); await pg.click('#homeFightBtn'); eq(await pg.evaluate(()=> [_fight[0] === mapIdAt(0), _fight[1] === nthFightKey(mapIdAt(0), 2)]), [true, true], 'new: one tap starts the next fight');
-      await pg.click('[data-vl="camp"]'); ok(await pg.evaluate(()=> currentTab === 'home'), 'new: a closed plot leads nowhere'); await end(); }
+      await pg.click('[data-vl="camp"]', {force: true}); ok(await pg.evaluate(()=> currentTab === 'home'), 'new: a closed plot leads nowhere'); await end(); }
     // ---- won and not opened: the plot says so, a tap is the first meeting, the page behind it is open after
     { const {pg, end} = await page({map: 4, shut: ['shop', 'quests']}, PH), s = await state(pg); eq(s.won, ['market', 'notice'], 'won: both wait side by side'); eq([s.signs.market, s.signs.notice, s.signs.library], ['Open the Market', 'Open the Notice Board', 'Library · Map 7'], 'won: signs, and the next plot');
       await pg.click('[data-vl="market"]'); await pg.waitForTimeout(600); ok(await pg.evaluate(()=> featureUnlocked('shop')), 'won: the tap opens the Market'); await end(); }

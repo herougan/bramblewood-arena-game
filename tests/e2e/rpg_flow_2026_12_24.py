@@ -327,7 +327,7 @@ async def to_map(f):
         await f.clear()
         st = await f.ev("({tab: currentTab, sub: playSubTab, match: !!matchState})")
         if st['tab'] == 'play' and st['sub'] == 'conquest' and not st['match']: return True
-        if st['tab'] == 'home': await f.tap('#homeExploreBtn', 'the main menu\'s Exploration box', secs=8, must=False)
+        if st['tab'] == 'home': await f.tap('[data-vl="road"]', 'the village\'s signpost', secs=8, must=False)  # 2026-12-31 (VILLAGE2): the village is the main menu
         else: await f.tap('#nav3Tabs [data-n3="road"]', 'Map in the nav', secs=8, must=False)
         await f.pg.wait_for_timeout(1200)
     return False
@@ -365,19 +365,16 @@ async def road_intro(f):
     await f.begin('main menu')
     await f.clear()
     if await f.ev("currentTab") != 'home': await f.tap('#brandHomeBtn', 'the title logo')
-    if not await f.wait("currentTab === 'home' && !!document.getElementById('homeExploreBtn')", 15): f.fail('the main menu did not open')
+    if not await f.wait("currentTab === 'home' && !!document.querySelector('.vl-hit')", 15): f.fail('the main menu did not open')
     await pg.wait_for_timeout(1200); await f.clear(); await f.overflow('main menu'); await f.shot('main menu')
-    if await f.ev("!!document.querySelector('#homeExploreBtn .home-tutorial-lock')"): f.fail('the Exploration box still says "Finish the tutorial"')
-    # each place on the main menu is either open or shown locked (a tap on a locked one says so and stays here)
-    for k in await f.ev("[...document.querySelectorAll('.n5-go')].map(b=> b.dataset.n5)"):
-        st = await f.ev(f"(()=>{{ const t = NAV3_TABS.find(x=> x.k === '{k}'), b = document.querySelector('.n5-go[data-n5=\"{k}\"]'); const opens = {{camp: 'deck', codex: 'codex', shop: 'shop', arena: 'arena', profile: 'profile'}}['{k}']; return {{shown: b.classList.contains('is-locked') ? 'locked' : 'open', real: opens ? (tabOpen(opens) ? 'open' : 'locked') : (t.ok ? (t.ok() ? 'open' : 'locked') : 'open')}}; }})()")
-        if st['shown'] != st['real']: f.fail(f'the main menu shows {k} as {st["shown"]} but it is {st["real"]}')
-    f.ok('main menu places: ' + json.dumps(await f.ev("Object.fromEntries([...document.querySelectorAll('.n5-go')].map(b=> [b.dataset.n5, b.classList.contains('is-locked') ? 'locked' : 'open']))")))
-    f.ok('Exploration box: ' + repr(' '.join((await f.ev("(document.querySelector('#homeExploreBtn') || {}).textContent || ''")).split())[:80]))
-    await f.tap('#homeExploreBtn', 'the Exploration box')
+    # what stands is what is open, on the ground and in the bar; the one closed door is the next plot
+    bad = await f.ev("(()=>{ const S = villageState(), out = []; for(const [k, n] of Object.entries({camp: 'camp', market: 'shop', notice: 'notice', library: 'codex', arena: 'arena', tavern: 'tavern'})){ const open = featureUnlocked(VL[k].spot), b = document.querySelector('#nav3Tabs [data-n3="' + n + '"]'); if(open !== S.at[k] > 1) out.push(k + ' stands wrong'); if(b.hidden === open) out.push(k + ' in the bar'); } if(document.querySelectorAll('.vl-hit.is-plot:not(.is-won)').length > 1) out.push('more than one plot'); return out; })()")
+    if bad: f.fail('the village: ' + ', '.join(bad))
+    f.ok('the village: ' + json.dumps(await f.ev("[...document.querySelectorAll('.vl-hit')].map(b=> b.getAttribute('aria-label'))")) + ', ' + repr(' '.join((await f.ev("(document.querySelector('.vl-dock') || {}).textContent || ''")).split())[:80]))
+    await f.tap('[data-vl="road"]', 'the signpost')
     # ---- 6. the conquest map at the next stop
     await f.begin('conquest map')
-    if not await f.wait("currentTab === 'play' && playSubTab === 'conquest' && !!document.getElementById('mapDockFight')", 20): f.fail(f'the Exploration box did not open the map at a fight: {await f.ev(ROAD)}')
+    if not await f.wait("currentTab === 'play' && playSubTab === 'conquest' && !!document.getElementById('mapDockFight')", 20): f.fail(f'the signpost did not open the map at a fight: {await f.ev(ROAD)}')
     await pg.wait_for_timeout(1500); await f.clear(); await f.overflow('conquest map'); await f.shot('conquest map')
 async def road_loop(f, budget):
     """The road from where the save stands: Map 0's first fight by hand, the rest sped up, until Map TARGET_MAP is open (True) or the
@@ -457,9 +454,9 @@ async def shop(f):
     if not await f.ev("tabOpen('shop')"):
         await to_map(f)
         if not await f.wait("!!document.querySelector('.map-spot[data-spot=\"shop\"]')", 6):
-            log(f.w, f'the Cart is not on this map ({await f.ev("conquestSelectedMap")}): the main menu\'s Exploration box, to the next stop\'s map')
+            log(f.w, f'the Cart is not on this map ({await f.ev("conquestSelectedMap")}): the village\'s signpost, to the next stop\'s map')
             await f.tap('#brandHomeBtn', 'the title logo', secs=8)
-            await f.tap('#homeExploreBtn', 'the Exploration box'); await pg.wait_for_timeout(1800); await f.clear()
+            await f.tap('[data-vl="road"]', 'the signpost'); await pg.wait_for_timeout(1800); await f.clear()
         await f.shot('cart spot')
         await f.tap('.map-spot[data-spot="shop"]', 'the Traveller\'s Cart')
         await pg.wait_for_timeout(1500); await f.clear()
@@ -502,17 +499,17 @@ async def menu_place(f, key, label, expect_js, locked_ok=True):
     """A main-menu place: open (the screen expect_js says) or locked (a toast, nothing else moves)."""
     pg = f.pg
     if await f.ev("currentTab") != 'home': await f.tap('#brandHomeBtn', 'the title logo', secs=8)
-    if not await f.wait("currentTab === 'home' && !!document.querySelector('.n5-go')", 10): f.fail('the main menu did not open'); return None
+    if not await f.wait("currentTab === 'home' && !!document.querySelector('.vl-hit')", 10): f.fail('the main menu did not open'); return None
     await f.clear()
-    locked = await f.ev(f"!!document.querySelector('.n5-go[data-n5=\"{key}\"].is-locked')")
-    await f.tap(f'.n5-go[data-n5="{key}"]', f'the main menu\'s {label}')
+    if key == 'dungeons':  # 2026-12-31 (VILLAGE2): on the Notice Board
+        if not await f.ev("tabOpen('quests') && (dungeonsTabOpen() || dailyDungeonsOpen())"): f.ok(f'{label}: not open yet, not shown'); return 'locked'
+        await f.tap('#nav3Tabs [data-n3="notice"]', 'the Notice Board'); await pg.wait_for_timeout(600); await f.tap('.bw-sheet .n3-more-it:has-text("Dungeons")', label)
+    elif key == 'profile': await f.tap('#nav3Avatar', 'your picture'); await f.tap('#nav3Menu button:has-text("Profile")', label)
+    else:
+        place = {'codex': 'library', 'shop': 'market'}.get(key, key)
+        if await f.ev(f"villageState().at['{place}'] < 2"): f.ok(f'{label}: not open yet, not shown as open'); return 'locked'
+        await f.tap(f'[data-vl="{place}"]', f'the village\'s {label}')
     await pg.wait_for_timeout(1300)
-    if locked:
-        toast = await f.ev("[...document.querySelectorAll('.toast, #toast, .bw-toast')].map(t=> t.textContent.trim()).filter(Boolean).slice(-1)[0] || ''")
-        tab = await f.ev("currentTab")
-        if tab != 'home': f.fail(f'{label} is locked but the tap left the menu for {tab}')
-        if not toast: f.fail(f'{label} is locked and the tap said nothing')
-        f.ok(f'{label}: locked ({toast[:60]!r})'); return 'locked'
     if not await f.wait(expect_js, 10): f.fail(f'{label} did not open ({expect_js}): {await f.ev("({tab: currentTab})")}'); await f.shot(label + ' not open'); return None
     await pg.wait_for_timeout(1000); await f.clear(); await f.overflow(label); await f.shot(label)
     f.ok(f'{label}: open'); return 'open'
