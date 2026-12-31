@@ -54,7 +54,9 @@ J('canonical/map-pools.json')._changes.forEach(x => {
   if (x.slice(0, 10) < '2026-12-02') return; // after CARDMAP1 (the base), as SWAPS: MAPEXEC1's 11-25 add / drop notes are in it already
   const p = x.match(/^\d{4}-\d\d-\d\d \([A-Z][A-Z0-9-]*\): .*?\.json: (.+)$/);
   if (p) return p[1].split('; ').forEach(s => { const m = s.match(/^([a-z0-9-]+) \+(\S*) -(\S*)$/); if (m) { m[3].split(',').filter(Boolean).forEach(id => MOVES.push(['drop', id, m[1]])); m[2].split(',').filter(Boolean).forEach(id => MOVES.push(['add', id, m[1]])); } });
-  const a = x.match(/^\d{4}-\d\d-\d\d \(?[A-Z][A-Z0-9-]*\)? (add|drop) (\S+) (?:on|off) (?:\S+\/)?([a-z0-9-]+):/); if (a) MOVES.push([a[1], a[2], a[3]]); });
+  const a = x.match(/^\d{4}-\d\d-\d\d \(?[A-Z][A-Z0-9-]*\)? (add|drop) (\S+) (?:on|off) (?:\S+\/)?([a-z0-9-]+):/); if (a) MOVES.push([a[1], a[2], a[3]]);
+  // 2026-12-31 (BALROAD18): + MAPRM2's swaps ("<date> MAPRM2 <map>: a -> b") and BALROAD18's adds ("<date> BALROAD18 add <id> to <map>:")
+  const w = x.match(/^\d{4}-\d\d-\d\d [A-Z][A-Z0-9-]* (\S+): ([a-z0-9-]+) -> ([a-z0-9-]+)$/), t = x.match(/^\d{4}-\d\d-\d\d [A-Z][A-Z0-9-]* add (\S+) to (\S+):/); if (w) MOVES.push(['drop', w[2], w[1]], ['add', w[3], w[1]]); if (t) MOVES.push(['add', t[1], t[2]]); });
 // the two SKMAP1-CARDS moves (12-12) its notes don't spell out: Anvil Thrush back on mb (a free-text note: the owner's MAPEXEC1 pick); the Man o' War left m7 unplaced
 // (docs/design/skmap1/plan-11-20c.json: a CONTENT7 proposal awaiting the owner's placement; its note reads "m7 + -")
 MOVES.push(['add', 'anvil-thrush', 'mb'], ['drop', 'man-o-war', 'm7']);
