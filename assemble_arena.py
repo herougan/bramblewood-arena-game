@@ -818,7 +818,9 @@ if not INLINE:
     # 2026-12-31 (OPT5 B2): what no start screen runs leaves the engine block for late-<part> files (tools/build/late.js, late_boot.js)
     _min = {_pn: _minify(_pt, "js") for _pn, _pt in _parts if _pn not in _fx_urls}
     _min["engine"] = _eng
-    _late_tag = pieces.late(_min, _js_asset, SCRATCH)
+    _lurls, _lfns, _lobjs = pieces.late(_min, _js_asset, SCRATCH)
+    _others = list(_min.values()) + [_minify(_pt, "js") for _pn, _pt in _parts if _pn in _fx_urls]
+    _late_tag = "__BW_LATE_BOOT__"  # filled once the app's late files are named
     _eng_tags = "\n".join([pieces.tag(_js_asset("engine", _min["engine"]), "bwEngineBlock")] + [pieces.tag(_js_asset(_pn, _min[_pn])) for _pn, _pt in _parts if _pn not in _fx_urls] + [_late_tag])
     _txt_url = _js_asset("engine-text", "window.__BW_ENGINE_TEXT=" + json.dumps(_eng + "\n", ensure_ascii=False).replace("</", "<\\/") + ";\n")
     out = out[:_a - len(_EB)] + _eng_tags + out[_b + len(_EE):]
@@ -856,8 +858,14 @@ if not INLINE:
     _app_text = _app_text[:_ga] + json.dumps(_group_urls) + _app_text[_gb:]
     _app_text, _build_tag = pieces.lift(_app_text)
     _app_text, _tables = pieces.data_out(_app_text)
-    _app_tags = "\n".join([_build_tag, pieces.data_tags(_tables, _js_asset), pieces.app_tags(_minify(_app_text, "js"), _js_asset, SCRATCH)])
+    _others += list(_sp["groups"].values()) + [_tail, _story2_src, _pz_text, _vr.bundle()]
+    _ftags, _aurls, _afns = pieces.app_tags(_minify(_app_text, "js"), _js_asset, SCRATCH, _others)
+    _lurls.update(_aurls); _lfns.update(_afns)
+    if out.count("__BW_LATE_BOOT__") != 1: raise SystemExit("OPT5: no place for the late boot")
+    _boot = pieces.boot_tag(SCRATCH, _lurls, _lfns, _lobjs)
+    _app_tags = "\n".join([_build_tag, pieces.data_tags(_tables, _js_asset), _ftags])
     out = out[:_a] + _app_tags + out[_b + len("\n</script>"):]
+    out = out.replace("__BW_LATE_BOOT__", _boot, 1)
     # the stylesheets (all ahead of the first script): same stripping
     _h = out.index('<script id="bwEngineBlock"')
     out = _re.sub(r"(<style[^>]*>)(.*?)(</style>)", lambda m: m.group(1) + _minify(m.group(2), "css").strip() + m.group(3), out[:_h], flags=_re.S) + out[_h:]

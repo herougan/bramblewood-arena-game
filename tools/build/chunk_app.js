@@ -2,19 +2,47 @@
 // 2026-12-30 (package OPT1): the built app script as several files (tools/build/pieces.py). Every top-level function declaration goes to the file
 // its NAME hashes to, so an edit to one function changes one file and nothing else moves; every other statement stays, in order, in "app",
 // which loads last. A function declaration is hoisted anyway, so having them all read first changes nothing.
-// stdin: the script. stdout: {files: [[name, text], ...] (load order), order: [[file, characters], ...] (puts the script back together)}.
+// 2026-12-31 (package OPT5 B2): the functions no start runs (tools/build/app_late.json, measured by tools/perf/app_cover.js) go to "appl" files read
+// after the loading screen; a synchronous stand-in takes each one's place (late_boot.js). A function added since the measuring stays.
+// usage: chunk_app.js <app_late.json> <other scripts.json>. stdin: the script. stdout: {files: [[name, text], ...] (load order),
+// order: [[file, characters], ...] (puts the script back together), late: {file: [names]}}.
 'use strict';
 function load(){ for(const p of ['acorn', __dirname + '/../node_modules/acorn', '/opt/npm-tools/node_modules/acorn']){ try{ return require(p); }catch(e){} } throw new Error('acorn not found'); }
-const N = 12; // 2026-12-30: about 400 kB of functions a file (under 130 kB compressed); 16 files cost 30 kB more on a first visit, 8 put a one-line fix near 0.2 MB
-const src = require('fs').readFileSync(0, 'utf8');
-const ast = load().parse(src, {ecmaVersion: 'latest', sourceType: 'script', allowReturnOutsideFunction: true, allowHashBang: true});
+const fs = require('fs'), acorn = load(), parse = s=> acorn.parse(s, {ecmaVersion: 'latest', sourceType: 'script', allowReturnOutsideFunction: true, allowHashBang: true});
+const N = 6, L = 4; // 2026-12-31: about 300 kB of start functions a file, 500 kB of late ones
+const src = fs.readFileSync(0, 'utf8'), ast = parse(src);
 if(ast.body.some(n=> n.directive)) throw new Error('the app script starts with a directive: each file would need it');
+const [listFile, otherFile] = process.argv.slice(2);
+const want = listFile && fs.existsSync(listFile) ? JSON.parse(fs.readFileSync(listFile, 'utf8')) : {};
+
+// A function stays in the start, whatever the list says, when a stand-in could behave differently from it.
+const declared = new Map(); for(const n of ast.body) if(n.type === 'FunctionDeclaration') declared.set(n.id.name, (declared.get(n.id.name) || 0) + 1);
+const keep = new Set();
+for(const [n, k] of declared) if(k > 1) keep.add(n);
+for(const n of ast.body) if(n.type === 'FunctionDeclaration' && n.generator) keep.add(n.id.name);
+const id = x=> x && x.type === 'Identifier' ? x.name : x && x.type === 'MemberExpression' && !x.computed && x.object.name === 'window' ? x.property.name : null;
+const hold = x=>{ const n = id(x); if(n) keep.add(n); };
+function walk(n){
+  if(!n || typeof n.type !== 'string') return;
+  if(n.type === 'AssignmentExpression' || n.type === 'UpdateExpression') hold(n.left || n.argument);              // x = gate(x): the late file's declaration would undo it
+  else if(n.type === 'BinaryExpression' && /^[!=]==?$|^instanceof$/.test(n.operator)){ hold(n.left); hold(n.right); } // compared: the stand-in is not the function
+  else if(n.type === 'NewExpression') hold(n.callee);
+  else if(n.type === 'CallExpression' && n.callee.property && n.callee.property.name === 'removeEventListener') n.arguments.forEach(hold);
+  else if(n.type === 'MemberExpression' && declared.has(id(n.object)) && !(!n.computed && /^(call|apply|bind)$/.test(n.property.name))) hold(n.object); // used as an object
+  else if(n.type === 'VariableDeclarator') hold(n.id);
+  else if(n.type === 'Literal' && typeof n.value === 'string' && declared.has(n.value)) keep.add(n.value);           // looked up by name
+  for(const k in n){ const v = n[k]; if(Array.isArray(v)) v.forEach(walk); else if(v && typeof v.type === 'string') walk(v); }
+}
+walk(ast);
+// the page's other scripts: a name they declare (a screen group's real function behind the app's stub) or change must not be declared again late
+for(const t of (otherFile ? JSON.parse(fs.readFileSync(otherFile, 'utf8')) : [])){ const a = parse(t); for(const n of a.body){ if(n.type === 'FunctionDeclaration') keep.add(n.id.name); if(n.type === 'VariableDeclaration') n.declarations.forEach(d=> hold(d.id)); } walk(a); }
+
 const fnv = s=>{ let h = 2166136261; for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
-const files = Array.from({length: N + 1}, ()=> ''), order = [];
+const APP = N + L, files = Array.from({length: APP + 1}, ()=> ''), order = [], moved = Array.from({length: L}, ()=> []);
+const name = i=> i === APP ? 'app' : i < N ? 'appf' + String(i).padStart(2, '0') : 'appl' + String(i - N).padStart(2, '0');
 let at = 0;
 // in "app" a ";" follows each statement (two that had a function between them must not run together); order's length leaves it out
-const put = (i, end)=>{ const t = src.slice(at, end); files[i] += i === N ? t + ';' : t; order.push([i, t.length]); at = end; };
-for(const n of ast.body) put(n.type === 'FunctionDeclaration' ? fnv(n.id.name) % N : N, n.end);
-if(at < src.length) put(N, src.length);
-const name = i=> i === N ? 'app' : 'appf' + String(i).padStart(2, '0');
-process.stdout.write(JSON.stringify({files: files.map((t, i)=> [name(i), t]), order}));
+const put = (i, end)=>{ const t = src.slice(at, end); files[i] += i === APP ? t + ';' : t; order.push([i, t.length]); at = end; };
+for(const n of ast.body){ let i = APP; if(n.type === 'FunctionDeclaration'){ const f = n.id.name, p = Object.prototype.hasOwnProperty.call(want, f) && !keep.has(f) ? want[f] : null; if(p !== null){ moved[p].push(f); i = N + p; } else i = fnv(f) % N; } put(i, n.end); }
+if(at < src.length) put(APP, src.length);
+process.stdout.write(JSON.stringify({files: files.map((t, i)=> [name(i), t]), order, late: Object.fromEntries(moved.map((l, i)=> [name(N + i), l]))}));

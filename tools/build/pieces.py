@@ -10,7 +10,7 @@ named by their content:
   assets/js/appf<nn>.<hash>.js    the app's top-level functions, a file per hash of the name (tools/build/chunk_app.js): one changed function, one file
   assets/js/app.<hash>.js         every other top-level statement of the app, in order
 The page's test text (what it was as two inline blocks) is put back by tests/lib/built-page.js from these plus tests/lib/built-order.json."""
-import json, os, re, subprocess
+import json, os, re, subprocess, tempfile
 
 # the engine block's parts, in order: assemble_arena.py marks where each begins with /*BW-PART:<name>*/
 MARK = "/*BW-PART:%s*/"
@@ -83,36 +83,51 @@ def lift(app):
     return app, page
 
 def late(parts, js_asset, root):
-    """2026-12-31 (OPT5 B2): takes the late units out of the engine block's parts (in place) and returns the page's script that knows their files."""
+    """2026-12-31 (OPT5 B2): takes the late units out of the engine block's parts (in place). Returns ({part: url}, {part: [function names]}, {object: part})."""
     env = dict(os.environ); env.setdefault("NODE_PATH", "/opt/npm-tools/node_modules")
     r = subprocess.run(["node", root + "tools/build/late.js"], input=json.dumps(parts).encode("utf-8"), capture_output=True, env=env)
     if r.returncode != 0:
         raise SystemExit("late failed:\n" + r.stderr.decode("utf-8", "replace")[:2000])
     d = json.loads(r.stdout.decode("utf-8"))
-    urls = {}
+    urls, fns = {}, {}
     for name, p in d["parts"].items():
         parts[name] = p["base"]
         urls[name] = js_asset("late-" + name, p["late"])
+    for fn, part in d["fns"].items():
+        fns.setdefault(part, []).append(fn)
+    return urls, fns, d["objs"]
+
+def boot_tag(root, urls, fns, objs):
+    """The page's script that knows the late files, in the order they are read."""
+    order = [k for k in ("engine", "appl00", "core", "fx", "appl01", "appl02", "appl03") if k in urls]
+    assert len(order) == len(urls), urls
     boot = open(root + "tools/build/late_boot.js", encoding="utf-8").read()
     boot = "\n".join(x for x in boot.split("\n") if not x.lstrip().startswith("//"))
-    return "<script id=\"bwLateBoot\">%s__bwLate(%s,%s,%s);</script>" % (boot, json.dumps(urls), json.dumps(d["fns"]), json.dumps(d["objs"]))
+    return "<script id=\"bwLateBoot\">%s__bwLate(%s,%s,%s);</script>" % (boot, json.dumps({k: urls[k] for k in order}), json.dumps({k: " ".join(v) for k, v in fns.items()}, separators=(",", ":")), json.dumps(objs))
 
-def app_tags(app_min, js_asset, root):
-    """The minified app script cut into function files and the rest; the order goes to tests/lib/built-order.json."""
+def app_tags(app_min, js_asset, root, others):
+    """The minified app script cut into function files and the rest; the order goes to tests/lib/built-order.json.
+    Returns (tags, {late part: url}, {late part: [names]})."""
     env = dict(os.environ); env.setdefault("NODE_PATH", "/opt/npm-tools/node_modules")
-    r = subprocess.run(["node", root + "tools/build/chunk_app.js"], input=app_min.encode("utf-8"), capture_output=True, env=env)
+    with tempfile.TemporaryDirectory() as td:
+        with open(td + "/others.json", "w", encoding="utf-8") as f:
+            json.dump(others, f)
+        r = subprocess.run(["node", root + "tools/build/chunk_app.js", root + "tools/build/app_late.json", td + "/others.json"], input=app_min.encode("utf-8"), capture_output=True, env=env)
     if r.returncode != 0:
         raise SystemExit("chunk_app failed:\n" + r.stderr.decode("utf-8", "replace")[:2000])
     d = json.loads(r.stdout.decode("utf-8"))
-    tags, names = [], []
+    tags, names, urls = [], [], {}
     for name, text in d["files"]:
         url = js_asset(name, GUARD + text if name == "app" else text)
         names.append(name)
-        tags.append(tag(url, "bwAppBlock" if name == "app" else ""))
+        if name in d["late"]:
+            urls[name] = url
+        else:
+            tags.append(tag(url, "bwAppBlock" if name == "app" else ""))
     with open(root + "tests/lib/built-order.json", "w", encoding="utf-8") as f:
         f.write('{"files":%s,"order":[\n' % json.dumps(names))
         f.write(",\n".join(json.dumps(x) for x in d["order"]) + "\n]}\n")
-    return "\n".join(tags)
+    return "\n".join(tags), urls, d["late"]
 
 def _rules(css):
     """Top-level rules of a comment-free stylesheet (braces and strings respected)."""

@@ -24785,10 +24785,11 @@ let bwFxP = null;
 function bwSoundReady(){ const go = ()=>{ try{ if(SoundKit.getMasterVolume() > 0) SoundKit.dest('fx'); }catch(e){} }; if(typeof requestIdleCallback === 'function') requestIdleCallback(go, {timeout: 4000}); else setTimeout(go, 800); }
 function bwFx(){
   // 2026-12-31 (OPT5 B2): the late parts of the engine block come first (bwLateAll, tools/build/late_boot.js), then the effects
-  return bwFxP || (bwFxP = ['fx-a', 'fx-b', 'fx-c', 'fx-d', 'fx-e', 'fx-f', 'fx-g', 'fx-h', 'boardfx'].reduce((p, k)=> p.then(()=> ensureGroup(k)), typeof bwLateAll === 'function' ? bwLateAll() : Promise.resolve()).then(()=>{
+  return bwFxP || (bwFxP = ['fx-a', 'fx-b', 'fx-c', 'fx-d', 'fx-e', 'fx-f', 'fx-g', 'fx-h', 'boardfx'].reduce((p, k)=> p.then(()=> ensureGroup(k)), typeof bwLateAll === 'function' ? bwLateAll('appl01') : Promise.resolve()).then(()=>{
     if(!BW_GROUP_URLS['fx-a']) return; // a source / inline build has them from the start
     [fx9PatchFx, en2PatchInFlight, vis4PatchShieldFx, ui23InstallSkyFx, ui4PatchCastleShieldFx, installFxStylePicks, en3PatchGuardPull, res3InstallRankFlight, fix3WrapSproutPop].forEach(f=>{ try{ f(); }catch(e){} });
     try{ const cv = document.getElementById('conquestCanvas'), map = CONQUEST_MAPS.find(m=> m.id === conquestSelectedMap); if(currentTab === 'play' && playSubTab === 'conquest' && !matchState && cv && cv.offsetParent && map) fxHook('mapShown', conquestShaderHost(), map, cv, loadConquestProgress()); }catch(e){}
+    if(typeof bwLateAll === 'function') bwLateAll().catch(()=>{}); // the app's last parts, after the effects
   }).catch(()=>{ setTimeout(()=>{ bwFxP = null; }, 30000); })); // not there: the game goes on without them, the next effect after half a minute asks again
 }
 function ensureGroup(name, retry){
