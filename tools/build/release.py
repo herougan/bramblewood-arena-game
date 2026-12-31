@@ -90,6 +90,9 @@ def build(target, out, sdk=False):
     texts = {p: rd(p) for p in sorted(pieces) if p.startswith("assets/js/")}
     texts["fonts/fonts.css"] = rd("fonts/fonts.css")
     name = lambda n: one("\n".join(texts), r"(assets/js/%s\.[0-9a-f]+\.js)" % n, n).group(1)
+    # 2026-12-31 (OPT19): a packed game reads from its own folder, so a language is one file again (12 files fewer; itch.io takes 1,000)
+    m = one(page, r"window\.__BW_LANG=(\{.*?\});</script>", "the language files"); lang = json.loads(m.group(1)); page = page.replace(m.group(1), json.dumps(dict(lang, rest={})), 1)
+    texts.update({lang["first"][c].split("?")[0]: "\n".join(rd(lang[k][c].split("?")[0]) for k in ("first", "rest")) for c in lang["first"]})
     if portal:  # one emoji set (the game offers the sets it finds)
         a = name("app"); m = one(texts[a], r"(var EMOJI_SET_URLS = )(\{[^}]*\})", "the emoji sets"); keep = {k: v for k, v in json.loads(m.group(2)).items() if k == "fluent"}
         texts[a] = texts[a].replace(m.group(0), m.group(1) + json.dumps(keep))

@@ -1,3 +1,7 @@
+## 2026-12-31 Package OPT19: the first visit reads two sheets of symbols, not seven
+- **Players:** a new player's first minute loads 171 KB of symbols instead of 587: the first sheet now holds every symbol of the way in (name, sides, first fights, the tips on Home), and later sheets come when one of their symbols shows, never in line with the start. A message no longer lies over the buttons of an open window (the pack opening over the village).
+- **Packed games:** a language is one file again (12 files fewer: itch.io takes 1,000).
+- **Code:** `tools/emoji/order.py` (run again after big screen changes), `need` / `later` in the symbol sheets, `stackFree` (arena_app.js), `tools/build/release.py`. Tests: `opt18`, `packhold1`, `platform1`.
 ## 2026-12-31 Package PACKART1: painted packs you can pick up, turn over and tear (owner 12-27 item 25)
 - **Players:** every pack wears its own painting, 15 in all: raspberries for the Hedgerow Pouch, a glowing mushroom for the Gloomroot Trunk, a whale for the Deep Bundle. The same pack hangs in the Shop, lies on the trader's barrow, in the map's rewards, on the results and the level track, and is the one you open.
 - **Pick it up:** the small pack on the Shop's counter opens it large. It leans to the pointer with a glint, and a tap or a sideways drag turns it over: its back lists the chance per card of each rarity (never shown before; ??? for one not met yet).

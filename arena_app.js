@@ -474,8 +474,10 @@ var EmojiStyle = (function(){
   const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
   let sheet = null, sheetLoading = {}, sheetImgs = {}, asked = null;
   // OPT3 (2026-12-31): the first emoji of a later part asks for its picture; if it cannot be had, that part's emoji are drawn from the SVG file, as without a sheet
-  const need = k=>{ const n = sheet.part[k]; if(!n || asked.has(n)) return; asked.add(n); const a = EMOJI_ATLAS[active], i = new Image();
-    i.onerror = ()=>{ const p = a.parts[n]; if(!p || !p.keys.length) return; a.miss = (a.miss || []).concat(p.keys); unwatch(); restore(); active = false; drop(); setSheet(null); apply(); }; i.src = a.parts[n].url; };
+  // 2026-12-31 (OPT19): a later sheet is asked for ahead of need only once the late files are in; a symbol on screen brings its own by its style (three sheets, 220 KB, stood in line with the start)
+  const later = f=> setTimeout(()=> typeof bwLateIn !== 'function' || bwLateIn() ? f() : later(f), 1500);
+  const need = k=>{ const n = sheet.part[k]; if(!n || asked.has(n)) return; asked.add(n); const a = EMOJI_ATLAS[active]; later(()=>{ if(!sheet || ![...document.querySelectorAll('img.emo')].some(e=> sheet.part[(/ e-(\S+)/.exec(e.className) || [])[1]] === n && e.offsetWidth)) return; /* hidden: the style asks when it shows */ const i = new Image(); i.fetchPriority = 'low';
+    i.onerror = ()=>{ if(EMOJI_ATLAS[active] !== a) return; const p = a.parts[n]; if(!p || !p.keys.length) return; a.miss = (a.miss || []).concat(p.keys); unwatch(); restore(); active = false; drop(); setSheet(null); apply(); }; i.src = a.parts[n].url; }); };
   const loadSheet = set=>{
     const a = EMOJI_ATLAS && EMOJI_ATLAS[set];
     if(!a || !a.parts || !a.parts.length) return Promise.reject(new Error('no sheet'));
@@ -485,7 +487,7 @@ var EmojiStyle = (function(){
       img.onload = ()=>{ clearTimeout(t); (img.decode ? img.decode().catch(()=>{}) : Promise.resolve()).then(()=>{ sheetImgs[set] = img; res(a); }); }; // decoded before the first swap: no blank frame
       img.onerror = ()=>{ clearTimeout(t); rej(new Error('load failed')); };
       img.src = a.parts[0].url; // OPT3 (2026-12-31): the first screens' part; the browser fetches the others when an emoji of theirs shows, the fights' part a little ahead
-      if(a.parts[1]) setTimeout(()=>{ const i = new Image(); i.fetchPriority = 'low'; i.src = a.parts[1].url; }, 6000);
+      if(a.parts[1]) setTimeout(()=> later(()=>{ const i = new Image(); i.fetchPriority = 'low'; i.src = a.parts[1].url; }), 6000);
     }).catch(e=>{ sheetLoading[set] = null; throw e; }));
   };
   // The sheet's stylesheet: the picture and its size once, then one background-position per emoji (percentages, so the
@@ -22100,7 +22102,8 @@ function dialogueWait(ms){ return new Promise(res=>{ let t = 0, left = ms; const
   const step = ()=>{ const d = Math.min(250, left); t = setTimeout(()=>{ if(!dlgHeld()) left -= d; if(left > 0) step(); else done(false); }, d); }; step(); dialogueAdvance = done; }); } // 2026-12-25: a hidden line's clock holds
 // 2026-12-25 (UISWARM1, CRIT2-5): toasts, guide bubbles and the sign-in banner are one stack: one at a time (toast, then bubble, then banner), none over a button
 function stackFree(el, b, free){ // the top at which box b crosses no control (free: these do not count), or null
-  const ctl = [...document.querySelectorAll('button, a[href], input, select, [role="button"], .card-tile')].filter(c=> !c.closest('.dialogue-dock, .toast-host, .signin-banner' + (free || ''))).map(c=> c.getBoundingClientRect()).filter(r=> r.width && r.height && r.right > b.left && r.left < b.right && r.bottom > 0 && r.top < innerHeight);
+  const ctl = [...document.querySelectorAll('button, a[href], input, select, [role="button"], .card-tile')].filter(c=> !c.closest('.dialogue-dock, .toast-host, .signin-banner' + (free || ''))).map(c=> [c, c.getBoundingClientRect()]).filter(([c, r])=>{ if(!(r.width && r.height && r.right > b.left && r.left < b.right && r.bottom > 0 && r.top < innerHeight)) return false;
+    const h = document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2); return !h || c.contains(h) || h.contains(c) || !!h.closest('.dialogue-dock, .toast-host, .signin-banner'); }).map(x=> x[1]); // 2026-12-31: what an open window hides is no control (the village's places under the pack opener left a message no room but over its closing buttons)
   for(let y = b.top, i = 0; y >= 0; i++){ const hit = ctl.filter(r=> r.top < y + b.height && r.bottom > y); if(!hit.length) return y; y = i ? Math.min(...hit.map(r=> r.top)) - b.height - 4 : innerHeight - b.height - 4; }
   return null;
 }
