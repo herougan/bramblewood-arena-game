@@ -2696,6 +2696,7 @@ function expMenuLine(){ try{ const R = BramblewoodRogue, run = expeditionLoad().
   if(run && !run.over && expIsV4(run)) return TX('ui.ex4-note', {r: run.round, w: run.wins, max: R.EX.WIN});
   const tw = expTwistInfo(R.dayOf(dungeonDayIndex()).twist); return tw.icon + ' ' + tw.name + ' · ' + expChangesIn(); }catch(e){ return ''; } }
 function villageNight(){ return currentTimeOfDay() === 'night' || loadAtmosphere() === 'moonlit'; }
+function whenLate(f){ if(lateReady()) f(); else setTimeout(()=> whenLate(f), 500); }
 function vlT(k, o){ const s = TX('ui.vl-' + k, o); try{ return BramblewoodI18n.translate(s) || s; }catch(e){ return s; } }
 function villageRoad(){ const nf = homeNextFight(); if(nf){ conquestSelectedMap = nf.map.id; conquestSelectedNodeKey = null; } homeGo('play'); }
 function villageYouRows(){ const r = homeReadyCount(), t = k=> COMMUNITY_TABS.find(x=> x[0] === k);
