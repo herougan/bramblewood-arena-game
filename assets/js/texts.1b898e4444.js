@@ -5900,7 +5900,8 @@ const TEXT =  {
   "ui.em-rest": "Not unlocked here yet",
   "ui.em-only": "Only skills unlocked on",
   "ui.em-only-tip": "The skill lists show this map's new skills and the ones carried from earlier maps. Off: every skill.",
-  "ui.em-not-tip": "A card here carries this skill, but it does not belong on this map."
+  "ui.em-not-tip": "A card here carries this skill, but it does not belong on this map.",
+  "ui.opt5-waking": "Waking the woods…"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; }
 function TX(key, vars){

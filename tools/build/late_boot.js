@@ -41,7 +41,7 @@ function __bwLate(urls, fns, objs){
     if(window.bwLateIn() || performance.now() - typed > 8000) return fn.apply(this, arguments);
     if(waiting) return true; waiting = true;
     const self = this, args = arguments, go = ()=>{ waiting = false; if(fn.apply(self, args) === false && refused) refused(); };
-    try{ showToast('Waking the woods…'); }catch(e){}
+    try{ showToast(TX('ui.opt5-waking')); }catch(e){}
     window.bwLateAll().then(go, go); return true; }; };
   for(const [name, part] of Object.entries(fns)) window[name] = function(){ read(part); return window[name].apply(this, arguments); }; // the file's own declaration takes this place
   for(const [name, part] of Object.entries(objs)){
