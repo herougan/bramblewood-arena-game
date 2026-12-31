@@ -7537,6 +7537,7 @@
  "You play as a guest. Your progress stays on this device.": "Kamu bermain sebagai tamu. Kemajuanmu tetap di perangkat ini.",
  "Online play is not part of this version.": "Main online tidak ada di versi ini.",
  "That email and password do not match. Signed up with Google? Add a password on our website first (Profile).": "Email dan kata sandi tidak cocok. Daftar dengan Google? Tambahkan kata sandi dulu di situs kami (Profil).",
+ "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}.": "Dek-mu punya terlalu banyak salinan satu kartu dan sekarang pas lagi. Keluar: {out}. Masuk: {in}.",
  "What can be inside": "Isi yang mungkin",
  "Chance for each card": "Peluang tiap kartu",
  "Turn it over": "Balikkan"

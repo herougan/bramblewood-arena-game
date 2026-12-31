@@ -82,7 +82,10 @@ def build(target, out, sdk=False):
     late = re.search(r'<script id="bwLateBoot">.*?</script>', page, re.S)
     if late:
         files = json.JSONDecoder().raw_decode(page, page.rindex("__bwLate(", 0, late.end()) + len("__bwLate("))[0]
-        page = page[:late.end()] + "".join('\n<script src="%s" onerror="bwPartMissing(this)"></script>' % u for u in files.values()) + page[late.end():]
+        page = page[:late.end()] + "".join('\n<script src="%s" onerror="bwPartMissing(this)"></script>' % u for k, u in files.items() if k != "applc") + page[late.end():]
+        after = "<script>window.__bwLateAfter&&__bwLateAfter()</script>"
+        if page.count(after) != 1: die("the page has no place for the late constants")
+        page = page.replace(after, '<script src="%s" onerror="bwPartMissing(this)"></script>' % files["applc"])
     page = re.sub(r"assets/js/engine-text\.[0-9a-f]+\.js", "", page)  # the Admin simulator's
     texts = {p: rd(p) for p in sorted(pieces) if p.startswith("assets/js/")}
     texts["fonts/fonts.css"] = rd("fonts/fonts.css")

@@ -25,7 +25,7 @@ ok(/matchState && !matchState\.over\)\{ setTimeout\(\(\)=> step\(null\), 3000\);
 ok(/PERF1205/.test(V) && /PERF1205/.test(E) && /PERF1205/.test(D) && /PERF1205/.test(A), 'each guardrail carries its dated comment');
 // 2026-12-05 (TESTFIX30): Map 0 is misty, and its .sky-fx tint loop (mistyTint, 90 s of background-color) repainted the board every frame where the browser does not composite it
 // (CI's Chromium 141: 37 paints on DIV.sky-fx in the 2 s trace); stepped, it repaints twice a second
-ok(/#battlefieldEl > \.sky-fx\.tone-misty\{[^}]*animation:mistyTint 90s steps\(\d+\) infinite;/.test(T), 'the mist\'s tint loop is stepped, not a smooth background-color slide');
+ok(/\.sky-fx\.tone-misty::after\{[^}]*opacity:0;[^}]*animation:mistyTint 90s/.test(T) && /@keyframes mistyTint\{(?:[\d%, ]+\{opacity:[\d.]+;?\}\s*)+\}/.test(T), 'the mist\'s tint loop fades two still sheets (opacity only), no sliding background-color'); // 2026-12-31 (LAG4)
 ok(/Package PERF1205/.test(rd('docs/CHANGELOG.md')) && /tests\/perf1205-2026-12-05\.js/.test(rd('tests/run-all.sh')) && fs.existsSync(path.join(ROOT, 'docs/perf-2026-12-05.md')), 'CHANGELOG, run-all.sh, the record');
 
 // ---- 2 + 3. the built page

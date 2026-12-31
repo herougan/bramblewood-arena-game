@@ -84,7 +84,7 @@ for(const code of CODES){
   const built = path.join(ROOT, 'assets', 'lang', code + '.js');
   if(fs.existsSync(built)){
     const w = {BW_LANG_PACKS: {}};
-    new Function('window', fs.readFileSync(built, 'utf8'))(w);
+    new Function('window', fs.readFileSync(built, 'utf8') + fs.readFileSync(built.replace(/\.js$/, '.rest.js'), 'utf8'))(w); // 2026-12-31 (OPT15): the pack comes in two parts
     const b = w.BW_LANG_PACKS[code] || {};
     const notBuilt = Object.keys(ui).filter(k=> !(k in b));
     ok(!notBuilt.length, `${code}: built pack has every lang/ui key (${notBuilt.length} missing: ${notBuilt.slice(0, 3).join(' | ')}) - rebuild?`);

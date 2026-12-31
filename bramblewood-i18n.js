@@ -196,6 +196,8 @@ if(window.BW_TARGET || location.protocol === 'app:' || /\bElectron\//.test(navig
 }
 const KEY = 'bramblewood_lang_v1';
 const PACK_URLS = (()=>{ try{ return JSON.parse('__LANG_PACK_URLS__'); }catch(e){ return {}; } })();
+// 2026-12-31 (package OPT15): a built page names its packs in window.__BW_LANG, each in two parts: the rows whose English a start file holds (half of it), then, after the late files, the others.
+const packUrl = (code, part)=> ((window.__BW_LANG || {})[part] || (part === 'first' ? PACK_URLS : {}))[code];
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 
 let lang = 'en', pack = null;
@@ -290,11 +292,20 @@ function setFont(code){
 function loadPack(code){
   return new Promise(res=>{
     if(code === 'en' || window.BW_LANG_PACKS[code]) return res(window.BW_LANG_PACKS[code] || null);
-    const url = PACK_URLS[code]; if(!url) return res(null);
+    const url = packUrl(code, 'first'); if(!url) return res(null);
     const s = document.createElement('script'); s.src = url; s.async = true;
     s.onload = ()=> res(window.BW_LANG_PACKS[code] || null); s.onerror = ()=> res(null);
     document.head.appendChild(s);
   });
+}
+const restIn = {};
+function loadRest(code, again){
+  if(!packUrl(code, 'rest') || restIn[code] || lang !== code) return; restIn[code] = 1;
+  (typeof window.bwLateAll === 'function' ? window.bwLateAll().catch(()=>{}) : Promise.resolve()).then(()=>{
+    const s = document.createElement('script'); s.src = packUrl(code, 'rest') + (again ? '&r=' + Date.now() : ''); s.async = true;
+    s.onload = ()=>{ if(lang !== code) return; trPack = null; applying = true; try{ walk(document.body); } finally { applying = false; } }; // what stood in English until now
+    s.onerror = ()=>{ s.remove(); restIn[code] = 0; setTimeout(()=> loadRest(code, true), 15000); };
+    document.head.appendChild(s); });
 }
 const listeners = [];
 async function set(code){
@@ -307,6 +318,7 @@ async function set(code){
   applying = true; try{ walk(document.body); } finally { applying = false; }
   if(lang !== 'en') observe();
   listeners.forEach(fn=>{ try{ fn(lang); }catch(e){} });
+  loadRest(lang);
   return lang;
 }
 const api = {

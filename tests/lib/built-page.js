@@ -12,9 +12,9 @@ function dataFile(re){ const w = {}; for(const f of js(re)) new Function('window
 // 2026-12-30 (package OPT1): the app script is cut into files (tools/build/pieces.py); this puts it back as one text, with its tables and build id in place
 function appText(opt){
   const O = JSON.parse(real.call(fs, path.join(ROOT, 'tests/lib/built-order.json'), 'utf8')), idx = real.call(fs, path.join(ROOT, 'index.html'), 'utf8');
-  const files = O.files.map(n=>{ const m = idx.match(new RegExp('src="assets/js/(' + n + '\\.[0-9a-f]+\\.js)"')); if(!m) throw new Error('built-page: index.html names no ' + n + ' file (rebuild)'); return text(m[1]).replace(/^if\(window\.__bwMissing\)throw[^\n]*\n/, ''); }); // 2026-12-31 (OPT1): without the app file's guard line
+  const files = O.files.map(n=>{ const m = idx.match(new RegExp('"assets/js/(' + n + '\\.[0-9a-f]+\\.js)"')); if(!m) throw new Error('built-page: index.html names no ' + n + ' file (rebuild)'); return text(m[1]).replace(/^if\(window\.__bwMissing\)throw[^\n]*\n/, ''); }); // 2026-12-31 (OPT1): without the app file's guard line
   const at = files.map(()=> 0); let out = '';
-  for(const [i, len] of O.order){ out += files[i].slice(at[i], at[i] + len); at[i] += len + (O.files[i] === 'app' ? 1 : 0); }
+  for(const [i, len] of O.order){ out += files[i].slice(at[i], at[i] + len); at[i] += len + (/^app(lc)?$/.test(O.files[i]) ? 1 : 0); }
   if(opt && opt.raw) return out;
   const J = dataFile(/^(cards|tables)\.[0-9a-f]+\.js$/).__BW_J, T = dataFile(/^(admin-data|pro-fights)\.[0-9a-f]+\.js$/).__BW_DATA;
   const B = idx.match(/<script id="bwBuild">const BUILD_ID="(\w+)",BUILD_CARD_HASH="(\w*)",__BW_URLS=(\{.*\});<\/script>/), urls = JSON.parse(B[3]);
@@ -31,9 +31,12 @@ function readBuilt(file){
   html = html.replace(/<link rel="stylesheet"([^>]*?) href="(page\d+\.[0-9a-f]+\.css)" onerror="bwPartMissing\(this\)">(<style data-vars>([\s\S]*?)<\/style>)?/g,
     (m, attrs, href, v, vars)=> '<style' + attrs + '>' + real.call(fs, path.join(ROOT, href), 'utf8') + (vars || '') + '</style>');
   html = html.replace(/<script src="assets\/js\/(lib-[^"]+)" onerror="bwPartMissing\(this\)"><\/script>/g, (m, f)=> script(text(f)));
+  // 2026-12-31 (OPT15): the late screens' rules, back where they stood (the late "style" file does it in the browser)
+  for(const part of ['style', 'style2']){ const f = js(new RegExp('^late-' + part + '\\.'))[0], RE = new RegExp('<style([^>]*) data-late="' + part + '">([\\s\\S]*?)</style>', 'g'), els = [...html.matchAll(RE)].map(m=> ({textContent: m[2], removeAttribute(){}})); let i = 0; if(f && els.length){
+    new Function('document', '__bwLateIn', text(f))({querySelectorAll: ()=> els}, {}); html = html.replace(RE, (m, attrs)=> '<style' + attrs + '>' + els[i++].textContent + '</style>'); } }
   // the engine block
   const E = /<script id="bwEngineBlock" src="assets\/js\/([^"]+)"[^>]*><\/script>((?:\n<script src="assets\/js\/[^"]+"[^>]*><\/script>)*)/;
-  html = html.replace(E, (m, first, rest)=> '<script id="bwEngineBlock">\n' + [first].concat([...rest.matchAll(/src="assets\/js\/([^"]+)"/g)].map(x=> x[1])).flatMap(f=> /^fx\./.test(f) ? [f].concat(js(/^fx-[a-h]\./).sort()) : [f]) /* 2026-12-31 (OPT9): the late effect files, back in their place */.map(text).concat(['var __bwLateIn = {};'], ['engine', 'core', 'fx'].flatMap(p=> js(new RegExp('^late-' + p + '\\.')).map(text))) /* 2026-12-31 (OPT5 B2): what is read after the loading screen, back in the block */.join('\n') + '\n</script>').replace(/<script id="bwLateBoot">[\s\S]*?<\/script>/, '');
+  html = html.replace(E, (m, first, rest)=> '<script id="bwEngineBlock">\n' + [first].concat([...rest.matchAll(/src="assets\/js\/([^"]+)"/g)].map(x=> x[1])).flatMap(f=> /^fx\./.test(f) ? [f].concat(js(/^fx-[a-h]\./).sort()) : [f]) /* 2026-12-31 (OPT9): the late effect files, back in their place */.map(text).concat(['var __bwLateIn = {};'], ['words', 'engine', 'core', 'fx', 'screens', 'flip'].flatMap(p=> js(new RegExp('^late-' + p + '\\.')).map(text))) /* 2026-12-31 (OPT5 B2): what is read after the loading screen, back in the block */.join('\n') + '\n</script>').replace(/<script id="bwLateBoot">[\s\S]*?<\/script>/, '');
   // 2026-12-07 (package AUDIT2): the app loads its two big tables (skill costs, reference decks) from assets/js data files on first use; a test that evaluates the page text gets them inline ahead of the app, so they are there from the start
   const data = js(/^(skill-costs|ref-decks)\.[0-9a-f]+\.js$/).map(f=> script(text(f))).join('\n');
   // 2026-12-09 (package LOAD2): the deferred screen groups (assets/js/grp-<name>.<hash>.js) go behind the app text, in the same script: their function declarations replace the app's stubs, so a test that reads or evaluates the page sees the whole app

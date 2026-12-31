@@ -7537,6 +7537,7 @@
  "You play as a guest. Your progress stays on this device.": "你正以访客身份游玩。进度保存在此设备上。",
  "Online play is not part of this version.": "此版本不含在线游玩。",
  "That email and password do not match. Signed up with Google? Add a password on our website first (Profile).": "邮箱与密码不匹配。用 Google 注册的？请先在我们的网站上添加密码（个人资料）。",
+ "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}.": "你的牌组里有一张卡超出了张数上限，现已调整好。移出：{out}。加入：{in}。",
  "What can be inside": "里面可能有什么",
  "Chance for each card": "每张卡的概率",
  "Turn it over": "翻过来"

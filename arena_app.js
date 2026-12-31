@@ -3929,7 +3929,7 @@ const SKTEXT1_SHORT = { // key -> the vars its ui.skshort-<key> line takes
   invincible: v=> ({n: numOr(v, 1)}), invisible: v=> ({n: numOr(v, 2)}), rainmaker: v=> ({n: numOr(v, 3)}), molting: v=> ({n: numOr(v, 1)}),
 };
 Object.keys(SKTEXT1_SHORT).forEach(k=>{ const vars = SKTEXT1_SHORT[k]; SKILL_TEXT[k] = (v, n, e)=> TX('ui.skshort-' + k, vars(v, n, e)); });
-function skTextHas(k){ return typeof BW_TEXT !== 'undefined' && BW_TEXT[k] != null; }
+function skTextHas(k){ return typeof txHas === 'function' && txHas(k); } // OPT15: also a text that has not come in yet
 function skillTextVars(p, v, e){ // the {placeholders} the short line filled (every TX call it made), plus n
   const vars = {}, T0 = TX, root = typeof window !== 'undefined' ? window : globalThis;
   root.TX = (k, o)=>{ if(o) Object.keys(o).forEach(x=>{ if(!(x in vars)) vars[x] = o[x]; }); return T0(k, o); };
@@ -11872,7 +11872,7 @@ function skillDetailsHTML(S){
   const e = S.e, defs = getCardDefs(), kind = bookKindOf(e);
   const chips = list=> list.map(x=> `<button type="button" class="chip sd-chip" data-bkopen="${escapeAttr(x.key)}">${x.icon} ${skillNameHTML(x.key, x.name)}</button>`).join('');
   // 2026-12-24 (CODEX3, owner 12-24 11:51 #6): SKTEXT1's long text, weaknesses and combos where a key exists; else today's text
-  const skTx = pre=>{ const k = pre + e.key; if(typeof BW_TEXT === 'undefined' || !BW_TEXT[k]) return '';
+  const skTx = pre=>{ const k = pre + e.key; if(!skTextHas(k)) return '';
     const p = pre === 'ui.sklong-' && typeof skillLongText === 'function' && skillDefOf(e.key); // SKTEXT1 fills every placeholder of its long line
     return keywordizeHTML(escapeHtml(p ? skillLongText(p, S.values[0]) : TX(k, {n: S.values[0] || 'N'}))); };
   const long = skTx('ui.sklong-'), weak = skTx('ui.skweak-'), combo = skTx('ui.skcombo-'), line = h=> h ? `<p class="sd-line-tx">${h}</p>` : '';
@@ -15980,6 +15980,8 @@ const CLOUD_ANON_REFUSED_KEY = 'bw_anon_refused_at';
 // 2026-12-16 (TESTNET1, SECREV2: 5,216 of 7,965 refused anonymous sign-ins a day came from test runs): automated browsers (navigator.webdriver) never call the live project; window.__bwAllowCloud opts in.
 function cloudTestOffline(){ try{ return !!navigator.webdriver && !window.__bwAllowCloud; }catch(e){ return false; } }
 function cloudAnonRefusedRecently(){ try{ const t = +localStorage.getItem(CLOUD_ANON_REFUSED_KEY); return t > 0 && Date.now() - t < 864e5 && Date.now() >= t; }catch(e){ return false; } }
+// 2026-12-31 (package OPT18): the database library (52 KB sent) comes with the page only when this device holds a sign-in; everyone else gets it after the first screen
+const cloudLib = ()=> BW.server && typeof supabase === 'undefined' ? ensureGroup('lib-cloud').catch(()=>{}) : null;
 async function initCloudSync(){
   // Coming back from Google (2026-10-02): Supabase hands the result back in the URL — tokens on
   // success, error/error_description on failure (e.g. the player cancelled on Google's screen).
@@ -15991,6 +15993,7 @@ async function initCloudSync(){
     const m = both.match(/(?:^|&)error_description=([^&]*)/) || both.match(/(?:^|&)error=([^&]*)/);
     if(m) oauthError = decodeURIComponent(m[1].replace(/\+/g,' '));
   }catch(e){}
+  const lib = cloudLib(); if(lib) await lib;
   try{
     if(!BW.server || typeof supabase === 'undefined' || !supabase.createClient){ setCloudPill(false, 'cloud SDK failed to load'); return; }
     sbClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {global: {fetch: (...a)=> ui17CountingFetch(...a)}}); // 2026-11-03 (package UI17): counts request errors for Admin -> Players
@@ -16706,6 +16709,7 @@ async function cloudSignIn(email, password){
 // tokens in the URL fragment. Gated at the call site on isHostedOnline() (see that function's own
 // comment) since this can never complete against a local file:// copy of the build.
 async function cloudSignInWithGoogle(){
+  if(!sbClient) await cloudLib();
   if(!sbClient) throw new Error('Cloud sync is not available right now.');
   fix3RememberAuthReturn(); // 2026-10-25 (package FIX3, G7): back to this screen after Google
   const { error } = await sbClient.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.href.split('#')[0] } });
@@ -16755,6 +16759,7 @@ async function gsiHandleCredential(response, rawNonce){
 }
 // mounts Google's button in `host`; resolves true when drawn, false when the script is unavailable (the caller then shows the redirect button)
 async function gsiMountButton(host, onDone, onError, onStart){
+  if(host && !sbClient) await cloudLib();
   if(!host || !sbClient) return false;
   let g; try{ g = await gsiLoad(); }catch(e){ return false; }
   try{
@@ -24775,6 +24780,9 @@ function bwDataApply(name){
   if(name === 'admin-data'){ Object.assign(UI38_CONCEPTS, ui38BuildConcepts()); Object.keys(MAP_PICKS_BASE.maps || {}).forEach(top=>{ if(!ui37Picks[top]) ui37Picks[top] = ui37FileEntry(top); }); }
 }
 // 2026-12-25 (CLEANUP1-P1): the dated designer notes (Admin only) are the card-notes data file, not the app script; they join the built cards (buildCardDefs gives them to a live edit saved without one); creatorNote is outside the card-data hash
+// 2026-12-31 (package OPT15): a card's flavour line, its lines in a fight and its editor id are no start screen's: they come with the late "words" file (tools/build/pieces.py)
+function bwWordsApply(){ const W = window.__BW_WORDS; Object.keys(W).forEach(k=> Object.keys(W[k]).forEach(id=>{ const d = CARD_DEFS_BASELINE[id]; if(d && d[k] == null) d[k] = W[k][id]; })); invalidateCardDefs(); }
+if(typeof window !== 'undefined' && window.__BW_WORDS) bwWordsApply(); // over file:// it is there before this script
 function bwCardNotesApply(notes){ Object.keys(notes || {}).forEach(id=>{ const d = CARD_DEFS_BASELINE[id]; if(d && d.creatorNote == null) d.creatorNote = notes[id]; }); invalidateCardDefs(); }
 function bwData(name){
   if(bwDataReady(name)) return Promise.resolve();
@@ -24803,10 +24811,11 @@ let bwFxP = null;
 function bwSoundReady(){ const go = ()=>{ try{ if(SoundKit.getMasterVolume() > 0) SoundKit.dest('fx'); }catch(e){} }; if(typeof requestIdleCallback === 'function') requestIdleCallback(go, {timeout: 4000}); else setTimeout(go, 800); }
 function bwFx(){
   // 2026-12-31 (OPT5 B2): the late parts of the engine block come first (bwLateAll, tools/build/late_boot.js), then the effects
-  return bwFxP || (bwFxP = ['fx-a', 'fx-b', 'fx-c', 'fx-d', 'fx-e', 'fx-f', 'fx-g', 'fx-h', 'boardfx'].reduce((p, k)=> p.then(()=> ensureGroup(k)), typeof bwLateAll === 'function' ? bwLateAll() : Promise.resolve()).then(()=>{
+  return bwFxP || (bwFxP = ['fx-a', 'fx-b', 'fx-c', 'fx-d', 'fx-e', 'fx-f', 'fx-g', 'fx-h', 'boardfx'].reduce((p, k)=> p.then(()=> ensureGroup(k)), typeof bwLateAll === 'function' ? bwLateAll('appl01') : Promise.resolve()).then(()=>{
     if(!BW_GROUP_URLS['fx-a']) return; // a source / inline build has them from the start
     [fx9PatchFx, en2PatchInFlight, vis4PatchShieldFx, ui23InstallSkyFx, ui4PatchCastleShieldFx, installFxStylePicks, en3PatchGuardPull, res3InstallRankFlight, fix3WrapSproutPop].forEach(f=>{ try{ f(); }catch(e){} });
     try{ const cv = document.getElementById('conquestCanvas'), map = CONQUEST_MAPS.find(m=> m.id === conquestSelectedMap); if(currentTab === 'play' && playSubTab === 'conquest' && !matchState && cv && cv.offsetParent && map) fxHook('mapShown', conquestShaderHost(), map, cv, loadConquestProgress()); }catch(e){}
+    if(typeof bwLateAll === 'function') bwLateAll().catch(()=>{}); // the app's last parts, after the effects
   }).catch(()=>{ setTimeout(()=>{ bwFxP = null; }, 30000); })); // not there: the game goes on without them, the next effect after half a minute asks again
 }
 function ensureGroup(name, retry){
@@ -24823,7 +24832,7 @@ function bwGroupScript(name, retry){
     const s = document.createElement('script'); s.src = BW_GROUP_URLS[name] + (retry === 0 ? '?r=' + Date.now() : ''); // 2026-12-31 (OPT1): a cached 404 is immutable on the live host, the retry takes another address
     s.onload = ()=> res();
     s.onerror = ()=>{ delete BW_GROUP_PENDING[name]; s.remove(); if(retry === 0) rej(new Error('script group did not load: ' + name)); else setTimeout(()=> bwGroupScript(name, 0).then(res, rej), 700); }; // one retry: a pack opening waits on this
-    document.head.appendChild(s); }));
+    if(/^(fx-|boardfx)/.test(name) || typeof bwLateAll !== 'function') document.head.appendChild(s); else bwLateAll('applc').then(()=> document.head.appendChild(s), s.onerror); })); // OPT15: a screen's texts and styles before its code (the effects come after them anyway)
 }
 openCardEditor = bwGate(['skill-costs', 'card-notes'], openCardEditor); renderEditor = bwGate(['skill-costs'], renderEditor); renderStatBudget = bwGate(['skill-costs'], renderStatBudget);
 renderAdmin = bwGate(['ref-decks'], renderAdmin); startProFight = bwGate(['ref-decks', 'pro-fights'], startProFight); pl2ProPreview = bwGate(['ref-decks', 'pro-fights'], pl2ProPreview);
@@ -33731,7 +33740,7 @@ ${fogHTML}
   // slime-and-stone 'dungeon' variant), and a daily dungeon's subtitle says so.
   try{ const ak = BramblewoodShaders.MAP_KIND[map.id]; Ambience.play(ak == null ? 0 : ak, map.id, ambienceFx(map.id, {rain: worldRaining() && mapIsOutdoors(map.id)})); }catch(e){} // 2026-12-03 (AMB2): rain is a layer on the map's own scene
   fxHook('mapShown', conquestShaderHost(), map, document.getElementById('conquestCanvas'), progress); // map ambience, day/night, node states, coming-back moments (FX.E, 2026-10-15)
-  try{ if(window.BramblewoodWorld) BramblewoodWorld.arrive(map, conquestShaderHost(), document.getElementById('conquestCanvas')); }catch(e){} // 2026-11-13 (package UIFX2): the place's season, the travel beat from the last map, its ambient (bramblewood-ui-world.js)
+  { const arrive = ()=>{ try{ if(window.BramblewoodWorld && conquestSelectedMap === map.id) BramblewoodWorld.arrive(map, conquestShaderHost(), document.getElementById('conquestCanvas')); }catch(e){} }; if(typeof bwLateIn === 'function' && !bwLateIn(['screens'])) bwLateAll('screens').then(arrive, ()=>{}); else arrive(); } // OPT17: the map waits for no late file; 2026-11-13 (package UIFX2): the place's season, the travel beat from the last map, its ambient (bramblewood-ui-world.js)
   pl2MapViewed(); // PL2 (2026-10-25): XP won elsewhere fills here
   try{ jumperArrivals(map, document.getElementById('conquestCanvas')); }catch(e){} // a jumper landing on the trail (2026-10-16)
   if(adminModeEnabled) wireMapLayoutEditor(map, body);
@@ -43716,10 +43725,20 @@ function wireCardTileFlourish(root){
 // a "pass the device" beat between them; see activePlayerId/afterPlayerAction).
 // One deck-size gate shared by every mode that fights with your own deck (Conquest and Raid used
 // to skip it, so a 21-card deck could start a Conquest fight — found in the 2026-10-03 story pass).
+// 2026-12-31 (package DECKFIT1): a card that became rarer (19 did today, BALROAD18) or a copy given away leaves a saved deck over a copy limit, and the player could not start a fight until
+// he found the card himself. The spare copies come out, the strongest cards he owns for the same or less Lumber go in, and a toast names both. Nothing fits: today's warning, the deck as it was.
+function deckRefit(){
+  const defs = getCardDefs(), was = Object.assign({}, myDeckCounts), r = clampDeckToLimits(was, null), counts = r.counts, inn = {}; if(!r.cut.length || deckDraftActive()) return null;
+  const pool = getDraftableIds().filter(id=> defs[id] && !defs[id].locked && id !== myLeaderId && swapEligibleDef(defs[id]) && (!(defs[id].cost > 0) || pitchingUnlocked()) && !pl1SwapNeverOffer(id, defs)).sort((a, b)=> swapStrength(defs[b]) - swapStrength(defs[a]) || a.localeCompare(b));
+  for(const c of r.cut) for(let k = c.from - c.to; k > 0; k--){ const fits = id=> (counts[id] | 0) < deckCopyLimit(id, defs) && !deckRankBlockFor(counts, id, defs, deckLeaderIds()), room = swapCostBracket(defs[c.id]);
+    const id = pool.find(x=> swapCostBracket(defs[x]) <= room && fits(x)) || pool.find(fits); if(!id) return null; counts[id] = (counts[id] | 0) + 1; inn[id] = (inn[id] | 0) + 1; }
+  r.cut.forEach(c=> setDeckCopyPicks(c.id, deckCopyPicks(c.id).slice(0, c.to))); Object.keys(myDeckCounts).forEach(id=> delete myDeckCounts[id]); Object.assign(myDeckCounts, counts); saveMyDeck();
+  const say = l=> l.map(([id, n])=> n + ' ' + _t((defs[id] || {}).name || id)).join(', '); showToast(TX('toast.df1-refit', {out: say(r.cut.map(c=> [c.id, c.from - c.to])), in: say(Object.entries(inn))}), 'info'); return {cut: r.cut, in: inn};
+}
 function deckSizeOkOrWarn(){
   if(typeof restoreMainDeck==='function' && currentTab!=='deck') restoreMainDeck();
   // 2026-10-23 (package PG): + the copy limits (rarity: Common 5 … Very Rare 2, higher 1; and the copies you own), named card by card
-  if(deckTotal(myDeckCounts)===DECK_SIZE){ const cp = deckCopyProblem(myDeckCounts); if(cp){ showToast(deckCopyProblemText(cp), 'warn'); try{ SoundKit.deny && SoundKit.deny(); }catch(e){} return false; }
+  if(deckTotal(myDeckCounts)===DECK_SIZE){ const cp = deckCopyProblem(myDeckCounts); if(cp && !deckRefit() /* DECKFIT1 */){ showToast(deckCopyProblemText(cp), 'warn'); try{ SoundKit.deny && SoundKit.deny(); }catch(e){} return false; }
     return deckRankOkOrWarn(myDeckCounts, deckLeaderIds()); } // + the Legendary / Mythic / higher deck caps (2026-10-22, package DR)
   showToast(TX('toast.your-main-deck-has-cards-it-3', {v1: deckTotal(myDeckCounts), DECK_SIZE}), 'warn');
   return false;
@@ -67656,6 +67675,7 @@ const PACK_TINT = {bronze:'#5f8f3e', silver:'#2f6f73', mystery:'#6b3fa0', gold:'
   road:'#b4602a', beast:'#4a3a2a', hive:'#c08a1e', deep:'#1f5f86', folk:'#76863a', plain:'#8d744f'};
 const PACK_V = '__PACK_V__';
 function packPicId(p){ const id = String((p && (p.baseId || p.id)) || '').replace(/^fp-/, ''); return PACK_TINT[id] ? id : 'plain'; }
+function packTint(p){ return PACK_TINT[packPicId(p)]; }
 function packPic(id, k){ return `assets/packs/${id}${k && !FACTION_PACKS[id] ? k : ''}.webp?v=${PACK_V}`; }
 const SHELF_PROPS = ['🫙','🍯','🕯️','🥐','🧴','🍞','🧪','🪴','🥖','🫖','🧺','🍪'];
 let shopSelected = null; // 'packId:qty'
@@ -69145,7 +69165,7 @@ const packRevealQueue = []; let packRevealTimer = null; let pl1PackSession = nul
 let packRevealInFlight = false;
 function packRevealBusy(){ const ov = document.getElementById('packOpenOverlay'); return packRevealInFlight || !!(ov && !ov.hidden) || packRevealQueue.length > 0; }
 function packPreload(pack){ new Image().src = packPic(packPicId(pack)); }
-function queuePackReveal(pack, o){ packPreload(pack); packRevealQueue.push({pack, o}); schedulePackReveals(); }
+function queuePackReveal(pack, o){ packRevealQueue.push({pack, o}); schedulePackReveals(); }
 function packRevealReady(){
   const ov = document.getElementById('packOpenOverlay'); if(ov && !ov.hidden) return false;
   { const ag = document.getElementById('authGateOverlay'); if((ag && !ag.hidden) || document.querySelector('.bw-sheet-ov')) return false; } // 2026-12-24 (E2E-RPG-4): a won pack waits while a window is open (the sign-in window, a sheet); it opened over the guest's "Sign in to buy" window and covered its close
@@ -69212,7 +69232,7 @@ function schedulePackReveals(){
         takeRest: ()=>{ const g = []; packRevealQueue.splice(0).forEach(b=>{ const x = g.find(y=> y.pack.id === b.pack.id); if(x) x.opened.push(b.o); else g.push({pack: b.pack, opened: [b.o]}); }); return g; }, // 2026-12-30 (PACKHOLD1)
         onClose: ()=>{ packRevealInFlight = false; if(!packRevealQueue.length) pl1PackSession = null; schedulePackReveals(); if(!packRevealQueue.length) setTimeout(()=>{ try{ maybeOfferDeckSwap(); }catch(e){} }, 400); }}); }
       catch(e){ packRevealInFlight = false; console.error('[Bramblewood] pack reveal', e); schedulePackReveals(); } };
-    floatRewardPackUp(open); };
+    packPreload(first.pack); floatRewardPackUp(open); };
   packRevealTimer = setTimeout(tick, 80);
 }
 // Older saves: packs that were waiting unopened are opened silently on load and credited (2026-10-14).
@@ -69731,7 +69751,7 @@ function packPressFeedback(pack){
   let ov = document.getElementById('packOpenOverlay'); if(!ov){ ov = document.createElement('div'); ov.id = 'packOpenOverlay'; document.body.appendChild(ov); }
   document.documentElement.classList.add('po2-open');
   ov.className = 'pack-open-overlay po2'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Opening ' + pack.name);
-  ov.innerHTML = `<div class="po2-top"><span class="po2-count">${escapeHtml(pack.name)}</span></div><div class="po2-stage"><div class="po2-pile-wrap"><div class="po2-pack is-pending" id="poPack" style="--tint:${PACK_TINT[packPicId(pack)]}"><span class="po2-shadow" aria-hidden="true"></span>${packFrontHTML(pack)}${packLabelHTML(pack)}</div></div></div>`;
+  ov.innerHTML = `<div class="po2-top"><span class="po2-count">${escapeHtml(pack.name)}</span></div><div class="po2-stage"><div class="po2-pile-wrap"><div class="po2-pack is-pending" id="poPack" style="--tint:${packTint(pack)}"><span class="po2-shadow" aria-hidden="true"></span>${packFrontHTML(pack)}${packLabelHTML(pack)}</div></div></div>`;
   ov.hidden = false;
 }
 // the opener's front picture (the shelf's small one, already there, shows until it has loaded) and the name on it
@@ -69889,9 +69909,9 @@ function openPackAnimation(pack, opened, opts){
     const backs = o.results.slice(0, 3).map((r, i)=> `<i class="${cardBackClass(defOf(r.id))}" style="--i:${[0, -1, 1][i]}"></i>`).reverse().join('');
     overlay.innerHTML = topBar() + `<div class="po2-stage">
       <div class="po2-pile-wrap${poPopped ? "" : (poPopped = true, " ui2-popin") /* 2026-10-29 (UI2, R2): the first pack pops in */}">${pile}
-      <div class="po2-pack ${glow ? 'has-glow' : ''} ${o.jackpot ? 'is-jackpot' : ''}" id="poPack" style="--tint:${PACK_TINT[packPicId(pack)]}; --best:${best}; ${glow ? `--leak:${glowCol};` : ''}">
+      <div class="po2-pack ${glow ? 'has-glow' : ''} ${o.jackpot ? 'is-jackpot' : ''}" id="poPack" style="--tint:${packTint(pack)}; --best:${best}; ${glow ? `--leak:${glowCol};` : ''}">
         <span class="po2-shadow" aria-hidden="true"></span><span class="po2-leak" aria-hidden="true"></span>
-        ${detailCardHTML(null, {cls:'pk', focus:false, backHTML:'', tile: `<div class="po2-body">
+        ${detailCardHTML(null, {cls:'pk-obj', focus:false, backHTML:'', tile: `<div class="po2-body">
           <img class="po2-liner" src="${packPic('foil')}" alt=""><span class="po2-burst" aria-hidden="true"></span><span class="po2-rise" aria-hidden="true">${backs}</span>
           <span class="po2-wrap"><i class="po2-lip"></i>${front}<span class="po2-sheen" aria-hidden="true"><i class="po2-foil"></i></span>${packLabelHTML(pack, o.results.length === 1 ? '1 card' : o.results.length + ' cards') /* 2026-11-03 (FIX8, QA2 minor 1): "1 cards" fixed */}</span>
         </div>
@@ -70297,8 +70317,8 @@ function packDrawOdds(o, defs, n){
 }
 function openPackView(pack){
   const rows = packOddsRows(pack), name = k=> k ? rarityLabelOf(k) : '???', inside = TX('ui.pk-inside'), id = packPicId(pack);
-  const s = bwSheet({title: pack.name, body: `<div class="pk-hold" style="--tint:${PACK_TINT[id]}">${detailCardHTML(null, {cls:'pk', shadow:true, label: TX('ui.pk-turn'), tile: packFrontHTML(pack) + packLabelHTML(pack),
-      backHTML: `<span class="pk-pic" style="background:linear-gradient(105deg, transparent 16%, rgba(255,255,255,.2) 26%, transparent 38%), url(${packPic('back')}) 0 0/100% 100% ${PACK_TINT[id]}; background-blend-mode:normal, multiply; -webkit-mask:url(${packPic('back')}) 0 0/100% 100%; mask:url(${packPic('back')}) 0 0/100% 100%"></span><span class="pk-odds"><b>${escapeHtml(inside)}</b><small>${escapeHtml(TX('ui.pk-each'))}</small>${rows.map(([k, v])=> `<span><i style="background:${k ? rarityStops(k)[0] : '#8a7a66'}"></i>${escapeHtml(name(k))}<em>${fmtDropPct(v)}</em></span>`).join('')}</span>`})}
+  const s = bwSheet({title: pack.name, body: `<div class="pk-hold" style="--tint:${packTint(pack)}">${detailCardHTML(null, {cls:'pk-obj', shadow:true, label: TX('ui.pk-turn'), tile: packFrontHTML(pack) + packLabelHTML(pack),
+      backHTML: `<span class="pk-pic" style="background:linear-gradient(105deg, transparent 16%, rgba(255,255,255,.2) 26%, transparent 38%), url(${packPic('back')}) 0 0/100% 100% ${packTint(pack)}; background-blend-mode:normal, multiply; -webkit-mask:url(${packPic('back')}) 0 0/100% 100%; mask:url(${packPic('back')}) 0 0/100% 100%"></span><span class="pk-odds"><b>${escapeHtml(inside)}</b><small>${escapeHtml(TX('ui.pk-each'))}</small>${rows.map(([k, v])=> `<span><i style="background:${k ? rarityStops(k)[0] : '#8a7a66'}"></i>${escapeHtml(name(k))}<em>${fmtDropPct(v)}</em></span>`).join('')}</span>`})}
     <button type="button" class="btn ghost">↻ ${escapeHtml(TX('ui.pk-turn'))}</button><p class="sr-only" aria-live="polite"></p></div>`});
   const say = s.el.querySelector('.sr-only'), ctl = mountDetailCard(s.el, {onFace: f=>{ say.textContent = f === 'back' ? inside + ' ' + rows.map(([k, v])=> name(k) + ' ' + fmtDropPct(v)).join(', ') : pack.name; }});
   s.el.querySelector('.pk-hold > .btn').onclick = ()=> ctl.flip(1);
@@ -70972,12 +70992,12 @@ function res3CheckLevelTrack(){
 setTimeout(res3CheckLevelTrack, 1200);
 // R9 (owner #19: "in the profile, shows your level in the 25% part of the bar, and the upcoming levels and their rewards on the right"): one bar
 // across the Profile: the left quarter is your level and its XP, the rest the next levels, each with what it gives.
-function res3LevelTrackHTML(){
+function res3LevelTrackHTML(pack){ // pack: rewardPackBoosterHTML, handed in by the page that draws it (PACKART1): named here, the painted packs would come with the start (tools/build/chunk_app.js keeps what res3* names)
   const L = playerLevelInfo(), pct = L.need ? Math.round(L.into / L.need * 100) : 0, steps = [];
   for(let n = L.level + 1; steps.length < 6 && n <= L.level + 12; n++){ const g = res3LevelRewardsAt(n); if(g.length || steps.length < 3) steps.push({n, g}); }
   return `<section class="res3-lt" aria-label="${escapeAttr(TX('ui.res3-lt-aria', {n: L.level, into: L.into, need: L.need}))}">
     <div class="res3-lt-now"><b class="res3-lt-lv">⭐ ${escapeHtml(TX('ui.res3-lt-level', {n: L.level}))}</b><span class="res3-lt-bar"><span style="width:${pct}%"></span></span><small>${escapeHtml(TX('ui.res3-lt-xp', {into: L.into, need: L.need}))}</small></div>
-    <ol class="res3-lt-next">${steps.map((s, i)=> `<li class="res3-lt-step${i === 0 ? ' is-next' : ''}" tabindex="0" data-tip="${escapeAttr(s.g.length ? s.g.map(res3LevelRewardName).join(' + ') : TX('ui.res3-lt-none'))}"><span class="res3-lt-n">${escapeHtml(TX('ui.res3-lt-level', {n: s.n}))}</span><span class="res3-lt-gift" aria-hidden="true">${s.g.length ? s.g.map(k=> k === 'card' || k === 'leaves' ? res3LevelRewardIcon(k) : boosterHTML({id: k === 'faction' ? myFactionPackIdSafe() : res4LevelPackId(k), icon: res3LevelRewardIcon(k)}, 'is-mini')).join('') : '·'}</span><span class="sr-only">${escapeHtml(s.g.map(res3LevelRewardName).join(', '))}</span></li>`).join('')}</ol>
+    <ol class="res3-lt-next">${steps.map((s, i)=> `<li class="res3-lt-step${i === 0 ? ' is-next' : ''}" tabindex="0" data-tip="${escapeAttr(s.g.length ? s.g.map(res3LevelRewardName).join(' + ') : TX('ui.res3-lt-none'))}"><span class="res3-lt-n">${escapeHtml(TX('ui.res3-lt-level', {n: s.n}))}</span><span class="res3-lt-gift" aria-hidden="true">${s.g.length ? s.g.map(k=> !pack || k === 'card' || k === 'leaves' ? res3LevelRewardIcon(k) : pack({id: k === 'faction' ? myFactionPackIdSafe() : res4LevelPackId(k), icon: res3LevelRewardIcon(k)}, 'is-mini')).join('') : '·'}</span><span class="sr-only">${escapeHtml(s.g.map(res3LevelRewardName).join(', '))}</span></li>`).join('')}</ol>
   </section>`;
 }
 // ==== Package RES4 (2026-10-26), PROP1-2 approved: the Trail Mix Trek, a monthly pass (docs/proposals-2026-10-26.md section 2, built as proposed).
@@ -71449,7 +71469,7 @@ function renderProfile(){
   root.innerHTML = `<div class="pf">
     <div class="pf-scene" aria-hidden="true" style="background-image:url('${artUrl('tentative/bg-' + bg)}')"></div>
     ${profileHeroHTML()}
-    ${res3LevelTrackHTML() /* RES3 (2026-10-26, R9, B1) */}
+    ${res3LevelTrackHTML(rewardPackBoosterHTML) /* RES3 (2026-10-26, R9, B1) */}
     <div class="pf-sheet">
       <div class="pf-wallet"><div class="pf-wallet-row">${['gold','gems','dust','metal'].concat(featureUnlockedSafe('tavern') || (myCurrencies.beer||0) > 0 ? ['beer'] : []).concat(blossomsShown() ? ['blossoms'] : [] /* 2026-10-30 (ECON1) */).map(k=> currencyPillHTML(k)).join('')}</div></div>
       ${profileCollectionCardHTML() /* 2026-10-18 (package C): the collection score, beside the achievements */}

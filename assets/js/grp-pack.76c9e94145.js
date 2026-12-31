@@ -81,9 +81,9 @@ function openPackAnimation(pack, opened, opts){
     const backs = o.results.slice(0, 3).map((r, i)=> `<i class="${cardBackClass(defOf(r.id))}" style="--i:${[0, -1, 1][i]}"></i>`).reverse().join('');
     overlay.innerHTML = topBar() + `<div class="po2-stage">
       <div class="po2-pile-wrap${poPopped ? "" : (poPopped = true, " ui2-popin")  }">${pile}
-      <div class="po2-pack ${glow ? 'has-glow' : ''} ${o.jackpot ? 'is-jackpot' : ''}" id="poPack" style="--tint:${PACK_TINT[packPicId(pack)]}; --best:${best}; ${glow ? `--leak:${glowCol};` : ''}">
+      <div class="po2-pack ${glow ? 'has-glow' : ''} ${o.jackpot ? 'is-jackpot' : ''}" id="poPack" style="--tint:${packTint(pack)}; --best:${best}; ${glow ? `--leak:${glowCol};` : ''}">
         <span class="po2-shadow" aria-hidden="true"></span><span class="po2-leak" aria-hidden="true"></span>
-        ${detailCardHTML(null, {cls:'pk', focus:false, backHTML:'', tile: `<div class="po2-body">
+        ${detailCardHTML(null, {cls:'pk-obj', focus:false, backHTML:'', tile: `<div class="po2-body">
           <img class="po2-liner" src="${packPic('foil')}" alt=""><span class="po2-burst" aria-hidden="true"></span><span class="po2-rise" aria-hidden="true">${backs}</span>
           <span class="po2-wrap"><i class="po2-lip"></i>${front}<span class="po2-sheen" aria-hidden="true"><i class="po2-foil"></i></span>${packLabelHTML(pack, o.results.length === 1 ? '1 card' : o.results.length + ' cards')  }</span>
         </div>
@@ -430,8 +430,8 @@ function packDrawOdds(o, defs, n){
 }
 function openPackView(pack){
   const rows = packOddsRows(pack), name = k=> k ? rarityLabelOf(k) : '???', inside = TX('ui.pk-inside'), id = packPicId(pack);
-  const s = bwSheet({title: pack.name, body: `<div class="pk-hold" style="--tint:${PACK_TINT[id]}">${detailCardHTML(null, {cls:'pk', shadow:true, label: TX('ui.pk-turn'), tile: packFrontHTML(pack) + packLabelHTML(pack),
-      backHTML: `<span class="pk-pic" style="background:linear-gradient(105deg, transparent 16%, rgba(255,255,255,.2) 26%, transparent 38%), url(${packPic('back')}) 0 0/100% 100% ${PACK_TINT[id]}; background-blend-mode:normal, multiply; -webkit-mask:url(${packPic('back')}) 0 0/100% 100%; mask:url(${packPic('back')}) 0 0/100% 100%"></span><span class="pk-odds"><b>${escapeHtml(inside)}</b><small>${escapeHtml(TX('ui.pk-each'))}</small>${rows.map(([k, v])=> `<span><i style="background:${k ? rarityStops(k)[0] : '#8a7a66'}"></i>${escapeHtml(name(k))}<em>${fmtDropPct(v)}</em></span>`).join('')}</span>`})}
+  const s = bwSheet({title: pack.name, body: `<div class="pk-hold" style="--tint:${packTint(pack)}">${detailCardHTML(null, {cls:'pk-obj', shadow:true, label: TX('ui.pk-turn'), tile: packFrontHTML(pack) + packLabelHTML(pack),
+      backHTML: `<span class="pk-pic" style="background:linear-gradient(105deg, transparent 16%, rgba(255,255,255,.2) 26%, transparent 38%), url(${packPic('back')}) 0 0/100% 100% ${packTint(pack)}; background-blend-mode:normal, multiply; -webkit-mask:url(${packPic('back')}) 0 0/100% 100%; mask:url(${packPic('back')}) 0 0/100% 100%"></span><span class="pk-odds"><b>${escapeHtml(inside)}</b><small>${escapeHtml(TX('ui.pk-each'))}</small>${rows.map(([k, v])=> `<span><i style="background:${k ? rarityStops(k)[0] : '#8a7a66'}"></i>${escapeHtml(name(k))}<em>${fmtDropPct(v)}</em></span>`).join('')}</span>`})}
     <button type="button" class="btn ghost">↻ ${escapeHtml(TX('ui.pk-turn'))}</button><p class="sr-only" aria-live="polite"></p></div>`});
   const say = s.el.querySelector('.sr-only'), ctl = mountDetailCard(s.el, {onFace: f=>{ say.textContent = f === 'back' ? inside + ' ' + rows.map(([k, v])=> name(k) + ' ' + fmtDropPct(v)).join(', ') : pack.name; }});
   s.el.querySelector('.pk-hold > .btn').onclick = ()=> ctl.flip(1);

@@ -161,7 +161,7 @@ def data_uri_to_asset(rel_base, uri):
 # Language packs (2026-10-05): lang/<code>.json -> assets/lang/<code>.js, loaded on demand by
 # bramblewood-i18n.js (or all inlined with BW_INLINE=1).
 import glob as _glob
-_pack_urls, _inline_packs = {}, []
+_inline_packs, _packs = [], {}
 # 2026-10-18 (audit I2: about 360 card names were in no pack): card names live in their own files, lang/cards/<code>.json (same
 # {"English": "translation"} shape), merged into each built pack here; the main pack wins on a clash so a hand edit there sticks.
 # Both the assets/lang/<code>.js file and the BW_INLINE=1 copy are made from the merged pack. tools/i18n_cards.py reports coverage.
@@ -175,8 +175,8 @@ for _code in _pack_codes:
         if os.path.exists(_fp): _pack.update(json.load(open(_fp, encoding="utf-8")))
     _js = "(window.BW_LANG_PACKS=window.BW_LANG_PACKS||{})[%s]=%s;\n" % (json.dumps(_code), json.dumps(_pack, ensure_ascii=False, separators=(",", ":")))
     if INLINE: _inline_packs.append(_js)
-    else: _pack_urls[_code] = asset_url("lang/%s.js" % _code, _js.encode("utf-8"), "text/javascript")
-ghosts_src = ("".join(_inline_packs) if INLINE else "") + ghosts_src.replace("__LANG_PACK_URLS__", json.dumps(_pack_urls).replace("\\", "\\\\").replace("'", "\\'"), 1)
+    else: _packs[_code] = _pack  # written at the end, in two parts, once it is known what the start holds in English (pieces.packs)
+ghosts_src = ("".join(_inline_packs) if INLINE else "") + ghosts_src.replace("__LANG_PACK_URLS__", "{}", 1)
 # Emoji sets (2026-10-17, user: "For Emoji - use the best and free one ... fluent flat"): tools/emoji/sets/<set>.json (made by
 # tools/emoji/build_sets.py: only the ~540 emoji the game uses, svgo'd) -> assets/emoji/<set>.js, one file per set, which
 # EmojiStyle in arena_app.js loads only when that set is in use (Fluent Flat is the default). No CDN. Under BW_INLINE=1 they
@@ -194,10 +194,10 @@ app_src = app_src.replace("__ART_V__", json.dumps({f[len(SCRATCH + "art/"):-4]: 
     for d in ("areas", "areas/tiles", "battlefields", "boardframes", "grounds", "tentative", "wayside") for f in sorted(glob.glob(SCRATCH + "art/%s/*.png" % d))}, separators=(",", ":")), 1)
 app_src = app_src.replace("__EMOJI_SET_URLS__", json.dumps(_emoji_urls), 1)
 # 2026-12-31 (PACKART1): the painted packs (tools/art/art33_packs.py) go to assets/packs/ under one address tag for the whole set, so the page names no list of files
-_packs = [(os.path.basename(f), open(f, "rb").read()) for f in sorted(glob.glob(SCRATCH + "art/packs/web/*.webp"))]
-if len(_packs) < 27 or app_src.count("__PACK_V__") != 1: raise SystemExit("PACKART1: pack pictures missing (python3 tools/art/art33_packs.py)")
-for _n, _d in _packs: asset_url("packs/" + _n, _d, "image/webp")
-app_src = app_src.replace("__PACK_V__", hashlib.sha256(b"".join(_d for _n, _d in _packs)).hexdigest()[:10], 1)
+_pack_pics = [(os.path.basename(f), open(f, "rb").read()) for f in sorted(glob.glob(SCRATCH + "art/packs/web/*.webp"))]
+if len(_pack_pics) < 27 or app_src.count("__PACK_V__") != 1: raise SystemExit("PACKART1: pack pictures missing (python3 tools/art/art33_packs.py)")
+for _n, _d in _pack_pics: asset_url("packs/" + _n, _d, "image/webp")
+app_src = app_src.replace("__PACK_V__", hashlib.sha256(b"".join(_d for _n, _d in _pack_pics)).hexdigest()[:10], 1)
 
 def emoji_atlases():
     """2026-10-18 (Codex profiling: each emoji was its own SVG document to lay out and re-rasterise, about 8 per card): one
@@ -819,10 +819,16 @@ if not INLINE:
     _fx_urls = {_pn: _js_asset(_pn, _minify(_pt, "js")) for _pn, _pt in _parts if _re.fullmatch(r"fx-[a-h]", _pn)}
     if len(_fx_urls) != 8: raise SystemExit("OPT9: %d effect files, not 8" % len(_fx_urls))
     # 2026-12-31 (OPT5 B2): what no start screen runs leaves the engine block for late-<part> files (tools/build/late.js, late_boot.js)
+    # 2026-12-31 (package OPT15): the text table is split once it is known what the start names (pieces.words)
+    _tt = _re.compile(r"/\*TEXT-TABLE-START\*/(\{.*?\n\})/\*TEXT-TABLE-END\*/", _re.S)
+    _texts = json.loads(_re.sub(r",\s*\}$", "}", _tt.search(dict(_parts)["texts"]).group(1)))
+    _parts = [(_pn, _tt.sub("__BW_FIRST_TEXTS__", _pt) if _pn == "texts" else _pt) for _pn, _pt in _parts]
     _min = {_pn: _minify(_pt, "js") for _pn, _pt in _parts if _pn not in _fx_urls}
     _min["engine"] = _eng
-    _late_tag = pieces.late(_min, _js_asset, SCRATCH)
-    _eng_tags = "\n".join([pieces.tag(_js_asset("engine", _min["engine"]), "bwEngineBlock")] + [pieces.tag(_js_asset(_pn, _min[_pn])) for _pn, _pt in _parts if _pn not in _fx_urls] + [_late_tag])
+    _lurls, _lfns, _lobjs = pieces.late(_min, _js_asset, SCRATCH)
+    _others = list(_min.values()) + [_minify(_pt, "js") for _pn, _pt in _parts if _pn in _fx_urls]
+    _late_tag = "__BW_LATE_BOOT__"  # filled once the app's late files are named
+    _eng_tags = "\n".join([pieces.tag(_js_asset("engine", _min["engine"]), "bwEngineBlock")] + ["__BW_TEXTS_TAG__" if _pn == "texts" else pieces.tag(_js_asset(_pn, _min[_pn])) for _pn, _pt in _parts if _pn not in _fx_urls] + [_late_tag])
     _txt_url = _js_asset("engine-text", "window.__BW_ENGINE_TEXT=" + json.dumps(_eng + "\n", ensure_ascii=False).replace("</", "<\\/") + ";\n")
     out = out[:_a - len(_EB)] + _eng_tags + out[_b + len(_EE):]
     out = out.replace("__ENGINE_TEXT_URL__", _txt_url, 1)
@@ -854,13 +860,27 @@ if not INLINE:
     import vfxreel as _vr
     _group_urls["vfxreel"] = _js_asset("grp-vfxreel", _minify(_vr.bundle(), "js"))
     for _g, _rep in _sp["report"].items(): print("group %s: %d functions, %d KB moved, entries %s, kept back %s" % (_g, _rep["functions"], _rep["bytes"] // 1024, _rep["entries"], _rep["droppedFromGroup"]))
+    _group_urls["lib-cloud"] = _js_asset("lib-cloud", supabase_src)  # 2026-12-31 (OPT18): "cloud", not the vendor's name: a filter or a test that blocks that word must not lose the library
     _G0, _G1 = "/*BW-GROUP-URLS*/", "/*BW-GROUP-URLS-END*/"
     _app_text = _sp["app"]; _ga = _app_text.index(_G0) + len(_G0); _gb = _app_text.index(_G1, _ga)
     _app_text = _app_text[:_ga] + json.dumps(_group_urls) + _app_text[_gb:]
     _app_text, _build_tag = pieces.lift(_app_text)
     _app_text, _tables = pieces.data_out(_app_text)
-    _app_tags = "\n".join([_build_tag, pieces.data_tags(_tables, _js_asset), pieces.app_tags(_minify(_app_text, "js"), _js_asset, SCRATCH)])
+    _others += list(_sp["groups"].values()) + [_tail, _story2_src, _pz_text, _vr.bundle()]
+    _ftags, _aurls, _afns = pieces.app_tags(_minify(_app_text, "js"), _js_asset, SCRATCH, _others, out[:_a] + out[_b:])
+    _lurls.update(_aurls); _lfns.update(_afns)
+    if out.count("__BW_LATE_BOOT__") != 1: raise SystemExit("OPT5: no place for the late boot")
+    _start = out[:_a] + out[_b:] + open(SCRATCH + "tools/build/late_boot.js", encoding="utf-8").read() + "".join(open(SCRATCH + _f, encoding="utf-8").read() for _f in _re.findall(r'src="(assets/js/[^"]+)"', _eng_tags + _ftags))
+    _first, _late_words = pieces.words(_texts, _tables, _start)
+    _lurls["words"] = _js_asset("late-words", _late_words); _lurls["style"] = "__BW_STYLE_URL__"; _lurls["style2"] = "__BW_STYLE2_URL__"
+    _lang = pieces.packs(_packs, _start + _first, lambda rel, js: asset_url(rel, js.encode("utf-8"), "text/javascript"))
+    _lurls["flip"] = _js_asset("late-flip", gsap_flip_src + "\n;try{gsap.registerPlugin(Flip);}catch(e){}\n__bwLateIn.flip=1;\n")  # OPT17: GSAP's Flip moves cards on a board of rows: no start screen has one
+    _boot = "<script>window.__BW_LANG=%s;</script>\n" % json.dumps(_lang) + pieces.boot_tag(SCRATCH, _lurls, _lfns, _lobjs)
+    _app_tags = "\n".join([_build_tag, pieces.data_tags(_tables, _js_asset), _ftags])
     out = out[:_a] + _app_tags + out[_b + len("\n</script>"):]
+    out = out.replace("__BW_LATE_BOOT__", _boot, 1)
+    if out.count("__BW_TEXTS_TAG__") != 1: raise SystemExit("OPT15: no place for the texts")
+    out = out.replace("__BW_TEXTS_TAG__", pieces.tag(_js_asset("texts", _min["texts"].replace("__BW_FIRST_TEXTS__", _first, 1))), 1)
     # the stylesheets (all ahead of the first script): same stripping
     _h = out.index('<script id="bwEngineBlock"')
     out = _re.sub(r"(<style[^>]*>)(.*?)(</style>)", lambda m: m.group(1) + _minify(m.group(2), "css").strip() + m.group(3), out[:_h], flags=_re.S) + out[_h:]
@@ -873,13 +893,17 @@ if not INLINE:
     _h = out.index('<script id="bwEngineBlock"')
     # 2026-12-31 (OPT1): the styles stay inline. As linked sheets (pieces.styles_out, kept for OPT5's critical sheet) they blocked the first
     # paint while sharing the line with every script: 16.5 s against 2.1 s on the slow phone (tools/perf/start_wait.js).
-    for _ln, _lt in (("lib-gsap", gsap_src), ("lib-flip", gsap_flip_src), ("lib-cloud", supabase_src)):  # 2026-12-31 (OPT1): not "supabase" in the file name: a filter or a test that blocks that word must not lose the library
+    for _ln, _lt in (("lib-gsap", gsap_src), ("", gsap_flip_src), ("lib-cloud", supabase_src)):
         _whole = "<script>\n%s\n</script>" % _lt
         if out.count(_whole) != 1: raise SystemExit("OPT1: the %s script block is not where it was" % _ln)
-        out = out.replace(_whole, pieces.tag(_js_asset(_ln, _lt)))
+        if _ln == "lib-cloud":  # OPT18: with the page only for a device that holds a sign-in (cloudLib, arena_app.js, brings it for the others)
+            out = out.replace(_whole, "<script>try{ if(Object.keys(localStorage).some(k=> /^sb-.*-auth-token/.test(k))) document.write('%s'); }catch(e){}</script>" % pieces.tag(_group_urls[_ln]).replace("</", "<\\/"))
+            continue
+        out = out.replace(_whole, pieces.tag(_js_asset(_ln, _lt)) if _ln else "")
     if out.count("<head>") != 1: raise SystemExit("OPT1: no <head>")
     out = out.replace("<head>", "<head>\n" + pieces.NOTE, 1)
-    out = pieces.first_screen(out)
+    out, _late_css = pieces.late_styles(pieces.first_screen(out), "".join(open(SCRATCH + _f, encoding="utf-8").read() for _f in _re.findall(r'src="(assets/js/[^"]+)"', out) if os.path.exists(SCRATCH + _f)))
+    out = out.replace("__BW_STYLE_URL__", _js_asset("late-style", _late_css["style"]), 1).replace("__BW_STYLE2_URL__", _js_asset("late-style2", _late_css["style2"]), 1)
 else:
     out = out.replace("__ENGINE_TEXT_URL__", "", 1)
 with open(SCRATCH + "bramblewood-arena.html", "w", encoding="utf-8") as f:

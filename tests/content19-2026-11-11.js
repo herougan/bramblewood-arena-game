@@ -98,7 +98,7 @@ ok(!Object.values(extras).some(v=> Array.isArray(v) && v.includes('sea-bass')), 
 
 // ---- 5. texts, art prompt, docs ---------------------------------------------------------------------------------------------------------
 const CODES = ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'];
-CODES.forEach(code=>{ const cn = J(`lang/cards/${code}.json`), fl = J(`lang/ui/${code}.json`), asset = rd(`assets/lang/${code}.js`); // the built pack: window.BW_LANG_PACKS[code] = {...}
+CODES.forEach(code=>{ const cn = J(`lang/cards/${code}.json`), fl = J(`lang/ui/${code}.json`), asset = rd(`assets/lang/${code}.js`) + rd(`assets/lang/${code}.rest.js`) /* 2026-12-31 (OPT15): two parts */; // the built pack: window.BW_LANG_PACKS[code] = {...}
   ok(typeof cn['Sea Bass'] === 'string' && cn['Sea Bass'].trim() && cn['Sea Bass'] !== 'Sea Bass', `5 ${code}: the name is translated (${cn['Sea Bass']})`);
   ok(typeof fl[c.flavor] === 'string' && fl[c.flavor].trim() && fl[c.flavor] !== c.flavor, `5 ${code}: the flavour is translated`);
   const w = {}; new Function('window', asset)(w); const built = w.BW_LANG_PACKS[code] || {};

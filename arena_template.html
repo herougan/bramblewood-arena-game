@@ -8339,15 +8339,15 @@
   .po2-hint{min-height:1.4em; font:700 14px 'Nunito',system-ui,sans-serif; opacity:.8; text-align:center;}
   /* the pack */
   /* 2026-12-31 (package PACKART1): the painted pack as an object. Its front picture is cut along --cut: over the line the strip (two pieces, still on and torn off), under it
-     the front; between them foil, light and cards. It turns by the Detail card's engine (.dc), .pk gives it a pack's size, edges and glint. Nothing loops: float, halo and
+     the front; between them foil, light and cards. It turns by the Detail card's engine (.dc), .pk-obj gives it a pack's size, edges and glint. Nothing loops: float, halo and
      scissors stop after a few beats. */
   .po2-pack{--pw:min(56vh * .64, 70vw, 300px); --tear:0; --cut:0 11.2%, 5% 12.4%, 9% 11%, 16% 12%, 22% 10.9%, 27% 12.3%, 35% 11.3%, 41% 12.5%, 48% 11%, 55% 11.9%, 61% 11.1%, 68% 12.4%, 75% 11.2%, 81% 12.2%, 88% 10.9%, 94% 12%, 100% 11.1%; position:relative; width:var(--pw); aspect-ratio:.64; transition:transform .3s ease;}
-  .pk{--dc-w:100%;} .pk .dc-spin{aspect-ratio:.64;} .pk-pic{position:absolute; left:0; top:0; width:100%; height:100%; max-width:none;}
-  .pk .dc-face{border-radius:0; overflow:visible; filter:none !important; transform:translateZ(5px);} .pk .dc-back{transform:rotateY(180deg) translateZ(5px);}
-  .pk .dc-spin::before, .pk .dc-spin::after{content:''; position:absolute; top:9%; bottom:9%; left:calc(var(--dc-w) * -.02); width:calc(var(--dc-w) * .04); background:linear-gradient(90deg, rgba(0,0,0,.5), rgba(255,255,255,.3) 50%, rgba(0,0,0,.5)), var(--tint); transform:rotateY(-90deg);}
-  .pk .dc-spin::after{left:auto; right:calc(var(--dc-w) * -.02); transform:rotateY(90deg);} .pk.is-still .dc-spin::before, .pk.is-still .dc-spin::after, .pk:has(.is-tearing) .dc-spin::before, .pk:has(.is-tearing) .dc-spin::after{display:none;} /* off once it tears: the 3D sorter cuts the strip and the cards at an edge's plane */
-  .pk .dc-glare{display:block; inset:2% 0; overflow:hidden; mix-blend-mode:normal; background:none;}
-  .pk .dc-glare::before, .po2-foil{content:''; position:absolute; inset:0; background:linear-gradient(105deg, transparent 36%, rgba(255,255,255,.5) 50%, transparent 64%); transform:translateX(calc(var(--dc-px, 0) * 62%));}
+  .pk-obj{--dc-w:100%;} .pk-obj .dc-spin{aspect-ratio:.64;} .pk-pic{position:absolute; left:0; top:0; width:100%; height:100%; max-width:none;}
+  .pk-obj .dc-face{border-radius:0; overflow:visible; filter:none !important; transform:translateZ(5px);} .pk-obj .dc-back{transform:rotateY(180deg) translateZ(5px);}
+  .pk-obj .dc-spin::before, .pk-obj .dc-spin::after{content:''; position:absolute; top:9%; bottom:9%; left:calc(var(--dc-w) * -.02); width:calc(var(--dc-w) * .04); background:linear-gradient(90deg, rgba(0,0,0,.5), rgba(255,255,255,.3) 50%, rgba(0,0,0,.5)), var(--tint); transform:rotateY(-90deg);}
+  .pk-obj .dc-spin::after{left:auto; right:calc(var(--dc-w) * -.02); transform:rotateY(90deg);} .pk-obj.is-still .dc-spin::before, .pk-obj.is-still .dc-spin::after, .pk-obj:has(.is-tearing) .dc-spin::before, .pk-obj:has(.is-tearing) .dc-spin::after{display:none;} /* off once it tears: the 3D sorter cuts the strip and the cards at an edge's plane */
+  .pk-obj .dc-glare{display:block; inset:2% 0; overflow:hidden; mix-blend-mode:normal; background:none;}
+  .pk-obj .dc-glare::before, .po2-foil{content:''; position:absolute; inset:0; background:linear-gradient(105deg, transparent 36%, rgba(255,255,255,.5) 50%, transparent 64%); transform:translateX(calc(var(--dc-px, 0) * 62%));}
   /* perf (2026-10-08): a filter:drop-shadow on the floating pack re-rasterised every frame (~30 fps on a throttled phone); these are static, composited layers instead */
   .po2-shadow{position:absolute; left:6%; right:6%; bottom:-6%; height:10%; border-radius:50%; background:radial-gradient(closest-side, rgba(0,0,0,.6), transparent); z-index:-2; pointer-events:none;}
   .po2-leak{position:absolute; left:-20%; right:-20%; top:-28%; height:60%; border-radius:50%; background:radial-gradient(closest-side, var(--leak, transparent), transparent); opacity:0; transition:opacity .4s; z-index:-1; pointer-events:none;}
@@ -11718,7 +11718,7 @@ body.cq-opening .map-trail-svg{display:none !important;}
 .booster.is-mini{--bw:24px; display:inline-block; vertical-align:middle; box-shadow:none;}
 /* the pack in your hand (openPackView) and the small one on the counter that opens it */
 .pk-hold{display:flex; flex-direction:column; align-items:center; gap:22px; padding:14px 0 6px; overflow:hidden;}
-.pk-hold .pk{--dc-w:min(250px, 62vw, calc((85vh - 210px) * .64)); animation:pkIn .6s cubic-bezier(.2,.9,.3,1.1);} @keyframes pkIn{from{transform:perspective(900px) translateY(30px) rotateY(-42deg) scale(.86); opacity:0} 60%{transform:perspective(900px) rotateY(12deg)}}
+.pk-hold .pk-obj{--dc-w:min(250px, 62vw, calc((85vh - 210px) * .64)); animation:pkIn .6s cubic-bezier(.2,.9,.3,1.1);} @keyframes pkIn{from{transform:perspective(900px) translateY(30px) rotateY(-42deg) scale(.86); opacity:0} 60%{transform:perspective(900px) rotateY(12deg)}}
 .pk-odds{position:relative; width:80%; padding:10px 12px; border-radius:6px; background:#fbf3df; color:#3a2410; box-shadow:0 0 0 2px #ffd98a, 0 3px 8px rgba(0,0,0,.4); font:700 14px/1.55 'Nunito',system-ui,sans-serif;}
 .pk-odds > *{display:flex; align-items:center;} .pk-odds > b{font:800 16px/1.2 'Baloo 2',system-ui,sans-serif;} .pk-odds small{margin-bottom:4px; font-size:12px;} .pk-odds span i{width:11px; height:11px; margin-right:7px; border-radius:3px; box-shadow:0 0 0 1px rgba(58,36,16,.5);} .pk-odds em{margin-left:auto; font-style:normal; font-weight:800;}
 /* sets: three pouches fanned and tied */
@@ -11758,7 +11758,7 @@ body.cq-opening .map-trail-svg{display:none !important;}
 .shop-counter.is-new .counter-goods{animation:counterSlide .35s cubic-bezier(.2,.8,.3,1);}
 @keyframes counterSlide{from{translate:0 -24px; opacity:0} to{translate:0 0; opacity:1}}
 @media (max-width:560px){ .shop-counter{grid-template-columns:auto 1fr;} .shop-counter .counter-act{grid-column:1 / -1;} .shop-counter .counter-act .btn{width:100%;} .shelf-row.is-stepped{grid-template-columns:1fr;} .shelf-step.is-high{transform:none;} }
-@media (prefers-reduced-motion: reduce){ .pk-hold .pk{animation:none;} .shelf-item, .booster::after{transition:none !important;} .shop-counter.is-new .counter-goods{animation:none;} }
+@media (prefers-reduced-motion: reduce){ .pk-hold .pk-obj{animation:none;} .shelf-item, .booster::after{transition:none !important;} .shop-counter.is-new .counter-goods{animation:none;} }
 #conquestCanvas .map-spot{transition:left .3s ease;} #conquestCanvas.spots-still .map-spot{transition:none !important;} /* 2026-12-16 (package UISWEEP4): a stop that steps aside slides */
 #conquestCanvas .map-node, #conquestCanvas .map-spot{scale:var(--icon-scale, 1);}
 /* 2026-10-15 (user: "The lines linking items on the conquest map are offset."): the `scale` property is applied around the box's centre
