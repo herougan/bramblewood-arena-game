@@ -2809,10 +2809,10 @@ function vrDust(ground, half, k, o, s){
     if(o.glint && i < 4) [-1, 1].forEach(d=> [[1, .55], [.45, 1]].forEach(([vx, vy])=>{ const a0 = [0, 1.5, 4, 6.5][i], a1 = [2.5, 5.5, 7.5, 8][i]; for(let r = a0; r <= a1; r += .5) p(d*(half + vx*r), -o.h - vy*r*.8, r > a1 - 1.6 ? '#ffb52e' : '#fff0a8'); })); // two short strokes off each upper corner (never a plus: that is a heal)
     f.push(a); }
   return {W, H, ax: reach + .5, ay: up + .5, f}; }
-const VR_LAND = [.55, .85, 1.25, 1.8], VR_FALL_MS = [40, 50, 55, 60, 60, 70];
+const VR_LAND = [.55, .85, 1.1, 1.4], VR_FALL_MS = [40, 50, 55, 60, 60, 70];
 // a unit lands. w: its weight 0-3 (vrWeight in arena_app.js): a gnat puffs, a golem splits the ground
 M.land = function(el, o){ o = o || {}; const w = Math.max(0, Math.min(3, o.w | 0)), low = o.level === 'low', glint = !low, f = vrFilm(['land', o.ground, w, glint, vrN % 2].join(), ()=> vrDust(o.ground, 12, VR_LAND[w], {crack: w > 1, glint, h: 29}, vrN % 2)), sp = speedOf(o); vrN++;
-  vrRun(el, f, 4, '50%', '97%', (low ? VR_FALL_MS.slice(0, 3) : VR_FALL_MS).map(t=> t/sp)); return 1; };
+  vrRun(el, f, 4, '50%', w > 1 ? '110%' : '97%' /* a big cloud rolls under the card, never over Attack and Health */, (low ? VR_FALL_MS.slice(0, 3) : VR_FALL_MS).map(t=> t/sp)); return 1; };
 // a dead unit lies down where it stood: the same clouds, on the page itself (its card is gone before they are)
 M.fell = function(el, o){ o = o || {}; const r = tileOf(el).getBoundingClientRect(), low = o.level === 'low', px = Math.max(.75, r.width/24), sp = speedOf(o); if(!r.width) return 0;
   vrRun(document.body, vrFilm(['fell', o.ground].join(), ()=> vrDust(o.ground, 7, .9, {}, 1)), px, (r.left + r.width/2).toFixed(1) + 'px', (r.bottom - 3).toFixed(1) + 'px', (low ? VR_FALL_MS.slice(0, 3) : VR_FALL_MS).map(t=> t/sp)); return 1; };
