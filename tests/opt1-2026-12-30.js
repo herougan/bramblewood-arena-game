@@ -22,7 +22,7 @@ ok(!/const FXL_(FIELDS|SKILL_SETUPS)\b/.test(app) && /const FXL_FIELDS\b/.test(g
 for(const f of ['pk1OpenMapCards', 'ui29OpenPackEditor']) ok(new RegExp('function ' + f + '\\(\\)\\{ return ensureGroup\\("admin"\\)').test(app), f + ' is a stub in the app script');
 // 2. the big constants left, and who reads each as a player
 const PLAYER = {CARD_DEFS_BASELINE: 'the cards', CONQUEST_MAPS: 'the road', MAP_POOLS_BASE: 'packs', MAP_FIELDS_BASE: 'fights', SoundKit: 'sound', PASSIVE_DEFS: 'skill texts', SKILL_COUNTER_TABLE: 'skill details',
-  DIALOGUES: 'story', EMOJI_ATLAS: 'emoji', SPLASH_DEPTH_ART: 'splash', Ambience: 'sound', __EXPROGRESS__: 'Expedition', CHARACTER_DEFS: 'castles', Music2: 'music', MAP_LAYOUTS_BASE: 'map screen'};
+  DIALOGUES: 'story', EMOJI_ATLAS: 'emoji', Ambience: 'sound', __EXPROGRESS__: 'Expedition', CHARACTER_DEFS: 'castles', Music2: 'music', MAP_LAYOUTS_BASE: 'map screen'};
 const big = [];
 for(const s of acorn.parse(app, {ecmaVersion: 'latest', sourceType: 'script', allowReturnOutsideFunction: true}).body) if(s.type === 'VariableDeclaration' && s.end - s.start > 15 * 1024) big.push(s.declarations[0].id.name);
 ok(big.every(k=> PLAYER[k]), 'a constant over 15 kB with no player reader listed: ' + big.filter(k=> !PLAYER[k]).join(' '));

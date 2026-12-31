@@ -1,0 +1,9 @@
+#!/usr/bin/env node
+// 2026-12-31 (package BALROAD18): the road's fights in band / within 10 / beyond 20 for one or more measures (several files = their mean), main fights as tools/balroad17/split.js counts them.
+//   node tools/balroad18/bands.js <rows.jsonl[,more]> [--maps 0-40] [--list 10]      --list n: every fight n+ off its target
+'use strict';
+require('../lib/gzfs.js'); const fs = require('fs'), argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; }, [lo, hi] = arg('maps', '0-40').split('-').map(Number), o = {};
+argv[0].split(',').forEach(f => fs.readFileSync(f, 'utf8').split('\n').filter(l => l[0] === '{').map(l => JSON.parse(l)).forEach(r => { if (r.target == null || r.curve === false || r.endless || r.side || ['mtut', 'mm', 'muc'].includes(r.map)) return; const n = Math.max(r.mapNo, r.unlock || 0); if (n < lo || n > hi) return; const k = r.map + ':' + r.key; (o[k] = o[k] || Object.assign({ no: n, w: [] }, r)).w.push(r.win); }));
+const R = Object.values(o).map(r => Object.assign(r, { win: r.w.reduce((a, b) => a + b, 0) / r.w.length })), say = (n, x) => { const g = r => Math.abs(r.win - r.target); console.log(`${n}: ${x.filter(r => r.win >= r.lo && r.win <= r.hi).length} in band / ${x.filter(r => g(r) <= 10).length} within 10 / ${x.filter(r => g(r) > 20).length} beyond 20 of ${x.length}`); };
+say('Maps ' + lo + '-' + hi, R); if (lo < 21 && hi > 20) { say('  Maps ' + lo + '-20', R.filter(r => r.no < 21)); say('  Maps 21-' + hi, R.filter(r => r.no > 20)); }
+const L = +arg('list', 0); if (L) R.filter(r => Math.abs(r.win - r.target) >= L).sort((a, b) => a.no - b.no || a.key.localeCompare(b.key)).forEach(r => console.log(`  ${r.code.padEnd(7)} ${r.key.padEnd(7)} ${r.name.slice(0, 24).padEnd(24)} ${r.win.toFixed(1)} target ${r.target} (${(r.win - r.target > 0 ? '+' : '') + (r.win - r.target).toFixed(0)})`));

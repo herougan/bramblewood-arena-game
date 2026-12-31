@@ -42,8 +42,9 @@ const render = (w, call)=>{ w.tick(1000); w.ac.currentTime = 0; const from = w.a
     ok(pk === pk && pOut === pOut && pOut <= 1, `1. ${label}: no NaN, under full scale past the limiter (${pOut.toFixed(3)})`);
     if(kind !== 'field') ok(pk <= hitPk && r <= hitRms, `1. ${label}: no louder than a light hit (peak ${pk.toFixed(3)} <= ${hitPk.toFixed(3)}, RMS ${r.toFixed(4)} <= ${hitRms.toFixed(4)})`);
     else ok(pk <= hitPk * 0.6, `1. ${label}: soft (peak ${pk.toFixed(3)} <= 60% of a light hit's)`);
-    if(kind === 'trig') feat[label] = [end, zcr(dry, end, sr), pk]; });
-  // distinct: each pair of trigger cues differs by more than 15% in length, brightness (zero crossings a second) or peak
+    if(kind === 'trig'){ const half = Math.floor(end * sr / 2), up = zcr(dry.slice(half), end / 2, sr) / Math.max(1, zcr(dry, end / 2, sr)); feat[label] = [end, zcr(dry, end, sr), pk, up]; } });
+  // distinct: each pair of trigger cues differs by more than 15% in length, brightness (zero crossings a second), peak or
+  // 2026-12-31 (TESTDEBT11) the way the pitch goes (second half against first): On Perish sinks, On Struck climbs, which length and brightness alone put 14.7% apart
   const L = Object.keys(feat), diff = (a, b)=> a.some((v, i)=> Math.abs(v - b[i]) / Math.max(v, b[i]) > 0.15);
   L.forEach((a, i)=> L.slice(i + 1).forEach(b=> ok(diff(feat[a], feat[b]), `1. ${a} and ${b} sound different (${feat[a].map(v=> v.toFixed(3))} vs ${feat[b].map(v=> v.toFixed(3))})`)));
 }

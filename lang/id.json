@@ -7532,5 +7532,10 @@
  "A card here carries this skill, but it does not belong on this map.": "Ada kartu di sini dengan keahlian ini, tetapi tidak cocok untuk peta ini.",
  "Parts: +N Health, Thorns N, Regen N, Bolt N, +N Shield, Armor N. Several add up (Armor: 2 at most).": "Bagian: +N Nyawa, Duri N, Regen N, Baut N, +N Perisai, Zirah N. Bisa dijumlahkan (Zirah maksimal 2).",
  "Your bramble gets the parts named on it for the rest of the fight, even after this unit dies: +Health, Thorns, Regen, Bolt, Shield or Armor. Several add up (Armor: 2 at most).": "Semakmu mendapat bagian yang tertulis di kartu sampai pertarungan usai, meski unit ini mati: +Nyawa, Duri, Regen, Bolt, Perisai, atau Zirah. Beberapa bertambah (Zirah maksimal 2).",
- "Waking the woods…": "Membangunkan hutan…"
+ "Waking the woods…": "Membangunkan hutan…",
+ "This page cannot keep your progress: it ends when you close the game.": "Halaman ini tidak bisa menyimpan kemajuanmu: hilang saat game ditutup.",
+ "You play as a guest. Your progress stays on this device.": "Kamu bermain sebagai tamu. Kemajuanmu tetap di perangkat ini.",
+ "Online play is not part of this version.": "Main online tidak ada di versi ini.",
+ "That email and password do not match. Signed up with Google? Add a password on our website first (Profile).": "Email dan kata sandi tidak cocok. Daftar dengan Google? Tambahkan kata sandi dulu di situs kami (Profil).",
+ "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}.": "Dek-mu punya terlalu banyak salinan satu kartu dan sekarang pas lagi. Keluar: {out}. Masuk: {in}."
 }

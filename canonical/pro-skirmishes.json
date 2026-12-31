@@ -56284,9 +56284,9 @@
      ],
      "deck": {
       "alpine-marmot": 4,
-      "cone-cutter-squirrel": 3,
+      "cone-cutter-squirrel": 4,
       "ibex-rockcaller": 2,
-      "mountain-hare": 4,
+      "mountain-hare": 3,
       "owl-sentinel": 3,
       "snowshoe-hare": 4
      },
@@ -56311,7 +56311,8 @@
       "ibex-rockcaller",
       "mountain-hare"
      ],
-     "idWas": "16-PRO-1"
+     "idWas": "16-PRO-1",
+     "balroad18": "2026-12-31 (BALROAD18): mountain-hare -1 / cone-cutter-squirrel +1 (copy limit)"
     },
     {
      "id": "21-PRO-2",
@@ -56500,8 +56501,8 @@
      ],
      "deck": {
       "farm-dog": 4,
-      "mountain-hare": 4,
-      "owl-sentinel": 2,
+      "mountain-hare": 3,
+      "owl-sentinel": 3,
       "raft-spider": 2,
       "grizzly-vanguard": 4,
       "upside-down-bat": 4
@@ -56526,7 +56527,8 @@
       "mountain-hare"
      ],
      "skwk2": "2026-11-19 (SKWK3): N-SK deck tuned for its win rate vs the reference ladder (15-30%): vs ladder 47.5% -> 30%, Map reference 65% -> 70% (validation seeds); owl-sentinel -2 -> raft-spider; upside-down-bat x4 -> grizzly-vanguard (docs/balance/skwk3/skwk3_2026_11_19.js; not re-searched, its source run is the deck it started from) || 2026-11-19 (SKWK4): N-SK deck tuned for its win rate vs the reference ladder (15-30%): vs ladder 36.5% -> 31.5%, Map reference 77.5% -> 77.5% (validation seeds); cone-cutter-squirrel x4 -> upside-down-bat (docs/balance/skwk4/skwk4_2026_11_19.js; not re-searched, its source run is the deck it started from)",
-     "idWas": "16-BPRO-2"
+     "idWas": "16-BPRO-2",
+     "balroad18": "2026-12-31 (BALROAD18): mountain-hare -1 / owl-sentinel +1 (copy limit)"
     },
     {
      "id": "21-BPRO-3",
@@ -56542,10 +56544,11 @@
      ],
      "deck": {
       "cone-cutter-squirrel": 4,
-      "golden-eagle-diver": 4,
+      "golden-eagle-diver": 3,
       "quarry-troll": 4,
       "woodland-caribou": 4,
-      "grizzly-vanguard": 4
+      "grizzly-vanguard": 4,
+      "puffin-diver": 1
      },
      "source": {
       "file": "docs/balance/skir3/refdecks/bpro/bench-deck-map16-mt-2026-11-11.json",
@@ -56567,7 +56570,8 @@
       "sworn-shieldbearer"
      ],
      "skwk2": "2026-11-19 (SKWK3): N-SK deck tuned for its win rate vs the reference ladder (15-30%): vs ladder 59.5% -> 35.5%, Map reference 37.5% -> 77.5% (validation seeds); farm-dog x4 -> grizzly-vanguard; mountain-hare -2 -> sworn-shieldbearer (docs/balance/skwk3/skwk3_2026_11_19.js; not re-searched, its source run is the deck it started from)",
-     "idWas": "16-BPRO-3"
+     "idWas": "16-BPRO-3",
+     "balroad18": "2026-12-31 (BALROAD18): golden-eagle-diver -1 / puffin-diver +1 (copy limit)"
     }
    ],
    "replaced": [
@@ -58025,8 +58029,8 @@
       "peak-condor": 4,
       "peregrine-stooper": 4,
       "stoat-cutthroat": 3,
-      "scree-goat": 3,
-      "apollo-butterfly": 4
+      "scree-goat": 4,
+      "apollo-butterfly": 3
      },
      "source": {
       "file": "docs/balance/side2/refdecks-r1/pro/bench-deck-map11-mv-2026-11-11.json",
@@ -58047,7 +58051,8 @@
      "later": [],
      "kept1": "SKIR3 (PRO-1 replacement rule): the new best did not beat it at 55%+ over 400 games (35.5%)",
      "bal9": "2026-11-02 (BAL9, JJ24): cut cards swapped for cards of the map's list (grave-grin-hyena x4); not re-searched",
-     "idWas": "11-A-PRO-1"
+     "idWas": "11-A-PRO-1",
+     "balroad18": "2026-12-31 (BALROAD18): apollo-butterfly -1 / scree-goat +1 (copy limit)"
     },
     {
      "id": "24-PRO-2",
@@ -58231,10 +58236,11 @@
      ],
      "deck": {
       "chamois-leaper": 4,
-      "golden-eagle-diver": 4,
+      "golden-eagle-diver": 3,
       "peak-condor": 4,
       "eyrie-warden": 4,
-      "the-gannet-queen": 4
+      "the-gannet-queen": 4,
+      "frostbitten-wolverine": 1
      },
      "source": {
       "file": "docs/balance/side2/refdecks/bpro/bench-deck-map11-mv-2026-11-11.json",
@@ -58257,7 +58263,8 @@
       "the-gannet-queen"
      ],
      "skwk2": "2026-11-18 (SKWK2): N-SK deck tuned for its win rate vs the reference ladder (15-30%): vs ladder 84.5% -> 21.5%, Map reference 15% -> 67.5% (validation seeds); gale-swift x4 -> eyrie-warden; peregrine-stooper x4 -> the-gannet-queen (docs/balance/skwk2/skwk2_2026_11_18.js; not re-searched, its source run is the deck it started from)",
-     "idWas": "11-A-BPRO-1"
+     "idWas": "11-A-BPRO-1",
+     "balroad18": "2026-12-31 (BALROAD18): golden-eagle-diver -1 / frostbitten-wolverine +1 (copy limit)"
     },
     {
      "id": "24-BPRO-2",
@@ -60595,8 +60602,8 @@
       "firetail-trickster": 3,
       "eyrie-warden": 4,
       "the-gannet-queen": 4,
-      "anvil-thrush": 3,
-      "apollo-butterfly": 4
+      "anvil-thrush": 4,
+      "apollo-butterfly": 3
      },
      "source": {
       "file": "docs/balance/side2/refdecks/wpro/wpro-map11-mv-2026-11-11.json",
@@ -60619,7 +60626,8 @@
       "the-gannet-queen"
      ],
      "prolist": "2026-11-22 (PROLIST): gangrenous-leech, swamp-alligator off (not on the map's list), gangrenous-leech x3 -> anvil-thrush; swamp-alligator -> apollo-butterfly; tuned for the Map reference at 50%+ (now 71.3%) on validation seeds; not re-searched",
-     "idWas": "11-A-WPRO-1"
+     "idWas": "11-A-WPRO-1",
+     "balroad18": "2026-12-31 (BALROAD18): apollo-butterfly -1 / anvil-thrush +1 (copy limit)"
     }
    ]
   },
@@ -60664,11 +60672,11 @@
      ],
      "deck": {
       "eagle-owl-quartermaster": 3,
-      "golden-eagle-diver": 4,
-      "mountain-hare": 4,
+      "golden-eagle-diver": 3,
+      "mountain-hare": 3,
       "obsidian-scorpion": 3,
       "arctic-tern": 4,
-      "smoke-raccoon": 2
+      "smoke-raccoon": 4
      },
      "source": {
       "file": "docs/balance/bal16/pro/bench-deck-map21-m21-2026-11-05.json",
@@ -60687,7 +60695,8 @@
      "h2h": null,
      "later": [],
      "skir3": "2026-11-12 (SKIR3): pumice-beetle x2 not allowed here on the owner's 11-12 lists, swapped for the map list's nearest (Lumber, Wait, 2A+H); not re-searched",
-     "idWas": "21-PRO-1"
+     "idWas": "21-PRO-1",
+     "balroad18": "2026-12-31 (BALROAD18): golden-eagle-diver -1 / smoke-raccoon +1, mountain-hare -1 / smoke-raccoon +1 (copy limit)"
     },
     {
      "id": "38-PRO-2",
@@ -60701,10 +60710,10 @@
       "wolf-spider-mother"
      ],
      "deck": {
-      "alpine-marmot": 3,
-      "apollo-butterfly": 4,
-      "mountain-goat-climber": 4,
-      "arctic-tern": 2,
+      "alpine-marmot": 4,
+      "apollo-butterfly": 3,
+      "mountain-goat-climber": 3,
+      "arctic-tern": 3,
       "peak-condor": 4,
       "wolf-spider-mother": 3
      },
@@ -60724,7 +60733,8 @@
      },
      "h2h": null,
      "later": [],
-     "idWas": "21-PRO-2"
+     "idWas": "21-PRO-2",
+     "balroad18": "2026-12-31 (BALROAD18): apollo-butterfly -1 / arctic-tern +1, mountain-goat-climber -1 / alpine-marmot +1 (copy limit)"
     },
     {
      "id": "38-PRO-3",
@@ -60739,12 +60749,12 @@
       "smoke-raccoon"
      ],
      "deck": {
-      "alpine-swift": 3,
-      "golden-eagle-diver": 4,
-      "mountain-goat-climber": 4,
+      "alpine-swift": 4,
+      "golden-eagle-diver": 3,
+      "mountain-goat-climber": 3,
       "arctic-tern": 4,
       "pika-hoarder": 2,
-      "smoke-raccoon": 3
+      "smoke-raccoon": 4
      },
      "source": {
       "file": "docs/balance/bal16/pro/bench-deck-map21-m21-2026-11-05.json",
@@ -60764,7 +60774,8 @@
      "later": [],
      "skir2": "2026-11-11 (SKIR2): stoat-cutthroat x3 not held by this map since SKIR1's lists (the map-true rule), swapped for the map list's nearest (Lumber, Wait, 2A+H); not re-searched",
      "skir3": "2026-11-12 (SKIR3): ember-centipede x3, pumice-beetle x3 not allowed here on the owner's 11-12 lists, swapped for the map list's nearest (Lumber, Wait, 2A+H); not re-searched",
-     "idWas": "21-PRO-3"
+     "idWas": "21-PRO-3",
+     "balroad18": "2026-12-31 (BALROAD18): golden-eagle-diver -1 / smoke-raccoon +1, mountain-goat-climber -1 / alpine-swift +1 (copy limit)"
     },
     {
      "id": "38-PRO-4",
@@ -60860,9 +60871,9 @@
       "smoke-raccoon"
      ],
      "deck": {
-      "alpine-marmot": 3,
+      "alpine-marmot": 4,
       "alpine-salamander": 1,
-      "mountain-goat-climber": 4,
+      "mountain-goat-climber": 3,
       "arctic-tern": 4,
       "pika-hoarder": 4,
       "smoke-raccoon": 4
@@ -60884,7 +60895,8 @@
      "h2h": null,
      "later": [],
      "skir3": "2026-11-12 (SKIR3): pumice-beetle x4 not allowed here on the owner's 11-12 lists, swapped for the map list's nearest (Lumber, Wait, 2A+H); not re-searched",
-     "idWas": "21-BPRO-2"
+     "idWas": "21-BPRO-2",
+     "balroad18": "2026-12-31 (BALROAD18): mountain-goat-climber -1 / alpine-marmot +1 (copy limit)"
     },
     {
      "id": "38-BPRO-3",
@@ -60938,9 +60950,9 @@
       "smoke-raccoon"
      ],
      "deck": {
-      "alpine-marmot": 1,
+      "alpine-marmot": 2,
       "alpine-swift": 4,
-      "apollo-butterfly": 4,
+      "apollo-butterfly": 3,
       "peak-condor": 3,
       "cave-swiftlet": 4,
       "smoke-raccoon": 4
@@ -60962,7 +60974,8 @@
      "h2h": null,
      "later": [],
      "skir3": "2026-11-12 (SKIR3): golden-eagle-diver x4, pumice-beetle x3, talus-pika x4 not allowed here on the owner's 11-12 lists, swapped for the map list's nearest (Lumber, Wait, 2A+H); not re-searched",
-     "idWas": "21-BPRO-4"
+     "idWas": "21-BPRO-4",
+     "balroad18": "2026-12-31 (BALROAD18): apollo-butterfly -1 / alpine-marmot +1 (copy limit)"
     }
    ],
    "replaced": [],
@@ -61170,8 +61183,8 @@
       "horned-lizard": 4,
       "mountain-hare": 3,
       "polar-bear": 2,
-      "snow-ermine": 4,
-      "smoke-raccoon": 3
+      "snow-ermine": 3,
+      "smoke-raccoon": 4
      },
      "source": {
       "file": "docs/balance/skir3/refdecks/pro/bench-deck-map19-m3-2026-11-11.json",
@@ -61191,7 +61204,8 @@
      "h2h": null,
      "later": [],
      "bal9": "2026-11-02 (BAL9, JJ24): cut cards swapped for cards of the map's list (thorny-devil x3); not re-searched",
-     "idWas": "19-PRO-2"
+     "idWas": "19-PRO-2",
+     "balroad18": "2026-12-31 (BALROAD18): snow-ermine -1 / smoke-raccoon +1 (copy limit)"
     },
     {
      "id": "39-PRO-3",
@@ -63270,10 +63284,10 @@
       "magma-salamander"
      ],
      "deck": {
-      "basalt-boar": 4,
+      "basalt-boar": 3,
       "eagle-sharpshooter": 4,
       "honey-badger-fury": 4,
-      "magma-salamander": 1,
+      "magma-salamander": 2,
       "obsidian-scorpion": 3,
       "upside-down-bat": 4
      },
@@ -63297,7 +63311,8 @@
       "magma-salamander"
      ],
      "side2": "2026-11-13 (SIDE2): ash-moth x4 not allowed here once SIDE1's side lists or LIST1's fold of the owner's 11-13 picks took them off (late, out of play, or held on SPECIAL only for the old fights), swapped for the map list's nearest (Lumber, Wait, 2A+H; LISTFIX3's swap); not re-searched",
-     "idWas": "20-PRO-1"
+     "idWas": "20-PRO-1",
+     "balroad18": "2026-12-31 (BALROAD18): basalt-boar -1 / magma-salamander +1 (copy limit)"
     },
     {
      "id": "40-PRO-2",
@@ -63438,11 +63453,11 @@
       "obsidian-scorpion"
      ],
      "deck": {
-      "basalt-boar": 4,
+      "basalt-boar": 3,
       "obsidian-scorpion": 3,
       "quillback-elder": 4,
       "stalactite-golem": 4,
-      "barrow-leech-bat": 3,
+      "barrow-leech-bat": 4,
       "berserker-boar": 2
      },
      "source": {
@@ -63463,7 +63478,8 @@
      "h2h": null,
      "later": [],
      "skwk2": "2026-11-18 (SKWK2): N-SK deck tuned for its win rate vs the reference ladder (15-30%): vs ladder 50.5% -> 24%, Map reference 92.5% -> 97.5% (validation seeds); pack-mule x4 -> barrow-leech-bat; magma-salamander -2 -> berserker-boar (docs/balance/skwk2/skwk2_2026_11_18.js; not re-searched, its source run is the deck it started from)",
-     "idWas": "20-BPRO-1"
+     "idWas": "20-BPRO-1",
+     "balroad18": "2026-12-31 (BALROAD18): basalt-boar -1 / barrow-leech-bat +1 (copy limit)"
     },
     {
      "id": "40-BPRO-2",
@@ -65112,12 +65128,12 @@
       "magma-salamander"
      ],
      "deck": {
-      "basalt-boar": 4,
+      "basalt-boar": 3,
       "cataphract-destrier": 4,
       "deep-cave-troll": 4,
       "magma-salamander": 2,
       "fire-salamander": 4,
-      "leafy-sea-dragon": 2
+      "leafy-sea-dragon": 3
      },
      "source": {
       "file": "docs/balance/side2/refdecks/pro/bench-deck-map20-mx-2026-11-11.json",
@@ -65139,7 +65155,8 @@
       "magma-salamander"
      ],
      "bal9": "2026-11-02 (BAL9, JJ24): cut cards swapped for cards of the map's list (grave-grin-hyena x4); not re-searched",
-     "maporder1d": "2026-12-01 (MAPORDER1-D): tide-spirit -> leafy-sea-dragon (SKILLVAR1-3 a), copy for copy; not re-searched"
+     "maporder1d": "2026-12-01 (MAPORDER1-D): tide-spirit -> leafy-sea-dragon (SKILLVAR1-3 a), copy for copy; not re-searched",
+     "balroad18": "2026-12-31 (BALROAD18): basalt-boar -1 / leafy-sea-dragon +1 (copy limit)"
     },
     {
      "id": "20-B-PRO-3",
@@ -65196,11 +65213,11 @@
       "magma-salamander"
      ],
      "deck": {
-      "barrow-leech-bat": 3,
+      "barrow-leech-bat": 4,
       "cinder-hornet": 4,
       "eagle-sharpshooter": 4,
       "magma-salamander": 2,
-      "basalt-boar": 4,
+      "basalt-boar": 3,
       "quarry-mole": 3
      },
      "source": {
@@ -65223,7 +65240,8 @@
       "magma-salamander"
      ],
      "skwk2": "2026-11-19 (SKWK3): N-SK deck tuned for its win rate vs the reference ladder (15-30%): vs ladder 41.5% -> 30.5%, Map reference 80% -> 70% (validation seeds); obsidian-scorpion x3 -> basalt-boar; cataphract-destrier x4 -> ancient-sloth-titan (docs/balance/skwk3/skwk3_2026_11_19.js; not re-searched, its source run is the deck it started from)",
-     "prolist": "2026-11-22 (PROLIST): ancient-sloth-titan off (not on the map's list), ancient-sloth-titan -> granite-ox-golem; tuned for vs ladder 15-30% (now 30%), Map reference 82.5% on validation seeds; not re-searched"
+     "prolist": "2026-11-22 (PROLIST): ancient-sloth-titan off (not on the map's list), ancient-sloth-titan -> granite-ox-golem; tuned for vs ladder 15-30% (now 30%), Map reference 82.5% on validation seeds; not re-searched",
+     "balroad18": "2026-12-31 (BALROAD18): basalt-boar -1 / barrow-leech-bat +1 (copy limit)"
     },
     {
      "id": "20-B-BPRO-2",
@@ -65238,12 +65256,12 @@
       "magma-salamander"
      ],
      "deck": {
-      "basalt-boar": 4,
+      "basalt-boar": 3,
       "fire-salamander": 4,
       "magma-salamander": 2,
       "obsidian-scorpion": 3,
       "magma-titan": 4,
-      "granite-ox-golem": 3
+      "granite-ox-golem": 4
      },
      "source": {
       "file": "docs/balance/side2/refdecks/bpro/bench-deck-map20-mx-2026-11-11.json",
@@ -65264,7 +65282,8 @@
      "later": [
       "magma-salamander"
      ],
-     "prolist": "2026-11-22 (PROLIST): deep-cave-troll off (not on the map's list), deep-cave-troll -> magma-titan; tuned for vs ladder 15-30% (now 21%), Map reference 87.5% on validation seeds; not re-searched"
+     "prolist": "2026-11-22 (PROLIST): deep-cave-troll off (not on the map's list), deep-cave-troll -> magma-titan; tuned for vs ladder 15-30% (now 21%), Map reference 87.5% on validation seeds; not re-searched",
+     "balroad18": "2026-12-31 (BALROAD18): basalt-boar -1 / granite-ox-golem +1 (copy limit)"
     },
     {
      "id": "20-B-BPRO-3",
@@ -67442,10 +67461,10 @@
      "leaders": [],
      "deck": {
       "eagle-sharpshooter": 3,
-      "granite-ox-golem": 3,
+      "granite-ox-golem": 4,
       "magma-titan": 3,
       "barrow-leech-bat": 3,
-      "basalt-boar": 4,
+      "basalt-boar": 3,
       "cataphract-destrier": 4
      },
      "source": {
@@ -67465,7 +67484,8 @@
      },
      "h2h": null,
      "later": [],
-     "prolist": "2026-11-22 (PROLIST): ancient-sloth-titan, deep-cave-troll, stalactite-golem off (not on the map's list), ancient-sloth-titan x4 -> barrow-leech-bat; deep-cave-troll x4 -> basalt-boar; stalactite-golem -> cataphract-destrier; tuned for the Map reference at 50%+ (now 100%) on validation seeds; not re-searched"
+     "prolist": "2026-11-22 (PROLIST): ancient-sloth-titan, deep-cave-troll, stalactite-golem off (not on the map's list), ancient-sloth-titan x4 -> barrow-leech-bat; deep-cave-troll x4 -> basalt-boar; stalactite-golem -> cataphract-destrier; tuned for the Map reference at 50%+ (now 100%) on validation seeds; not re-searched",
+     "balroad18": "2026-12-31 (BALROAD18): basalt-boar -1 / granite-ox-golem +1 (copy limit)"
     },
     {
      "id": "20-B-WPRO-2",
@@ -67708,10 +67728,10 @@
      "deck": {
       "beetle-battering-ram": 2,
       "meerkat-burrower": 4,
-      "mouse-sapper": 4,
+      "mouse-sapper": 3,
       "badger-trench-digger": 4,
       "secretary-bird-stomper": 3,
-      "acacia-giraffe": 3
+      "acacia-giraffe": 4
      },
      "source": {
       "file": "docs/balance/bal16/bpro/bench-deck-map23-m23-2026-11-05.json",
@@ -67730,7 +67750,8 @@
      "h2h": null,
      "later": [],
      "prolist": "2026-11-22 (PROLIST): pack-mule off (not on the map's list), pack-mule -> badger-trench-digger; tuned for vs ladder 15-30% (now 36%), Map reference 67.5% on validation seeds; not re-searched",
-     "idWas": "23-BPRO-2"
+     "idWas": "23-BPRO-2",
+     "balroad18": "2026-12-31 (BALROAD18): mouse-sapper -1 / acacia-giraffe +1 (copy limit)"
     },
     {
      "id": "41-BPRO-3",
@@ -68343,9 +68364,10 @@
      "deck": {
       "alley-cat": 4,
       "briarback-hedgehog": 4,
-      "mountain-hare": 4,
-      "snow-ermine": 4,
-      "snowshoe-hare": 4
+      "mountain-hare": 3,
+      "snow-ermine": 3,
+      "snowshoe-hare": 4,
+      "common-eider": 2
      },
      "source": {
       "file": "docs/balance/skir3/refdecks/pro/bench-deck-map17-m6-2026-11-11.json",
@@ -68364,7 +68386,8 @@
      },
      "h2h": null,
      "later": [],
-     "idWas": "17-PRO-1"
+     "idWas": "17-PRO-1",
+     "balroad18": "2026-12-31 (BALROAD18): mountain-hare -1 / common-eider +1, snow-ermine -1 / common-eider +1 (copy limit)"
     },
     {
      "id": "43-PRO-2",
@@ -68384,8 +68407,8 @@
       "arctic-tern": 4,
       "border-collie": 2,
       "eagle-owl-quartermaster": 3,
-      "snow-ermine": 4,
-      "upside-down-bat": 3
+      "snow-ermine": 3,
+      "upside-down-bat": 4
      },
      "source": {
       "file": "docs/balance/skir3/refdecks/pro/bench-deck-map17-m6-2026-11-11.json",
@@ -68404,7 +68427,8 @@
      },
      "h2h": null,
      "later": [],
-     "idWas": "17-PRO-2"
+     "idWas": "17-PRO-2",
+     "balroad18": "2026-12-31 (BALROAD18): snow-ermine -1 / upside-down-bat +1 (copy limit)"
     },
     {
      "id": "43-PRO-3",
@@ -68420,9 +68444,9 @@
      ],
      "deck": {
       "alley-cat": 4,
-      "cone-cutter-squirrel": 3,
+      "cone-cutter-squirrel": 4,
       "ice-crevasse-wolf": 3,
-      "mountain-hare": 4,
+      "mountain-hare": 3,
       "woodland-caribou": 4,
       "cataphract-destrier": 2
      },
@@ -68444,7 +68468,8 @@
      "h2h": null,
      "later": [],
      "bal9": "2026-11-02 (BAL9, JJ24): cut cards swapped for cards of the map's list (colossal-squid x2); not re-searched",
-     "idWas": "17-PRO-3"
+     "idWas": "17-PRO-3",
+     "balroad18": "2026-12-31 (BALROAD18): mountain-hare -1 / cone-cutter-squirrel +1 (copy limit)"
     }
    ],
    "bpro": [
@@ -70908,10 +70933,10 @@
      "deck": {
       "beluga": 3,
       "krill-swarm": 4,
-      "limpet-clinger": 2,
+      "limpet-clinger": 4,
       "moon-jelly": 3,
-      "mountain-hare": 4,
-      "snow-ermine": 4
+      "mountain-hare": 3,
+      "snow-ermine": 3
      },
      "source": {
       "file": "docs/balance/side2/refdecks/pro/bench-deck-map17-mi-2026-11-11.json",
@@ -70930,7 +70955,8 @@
      },
      "h2h": null,
      "later": [],
-     "idWas": "17-A-PRO-1"
+     "idWas": "17-A-PRO-1",
+     "balroad18": "2026-12-31 (BALROAD18): mountain-hare -1 / limpet-clinger +1, snow-ermine -1 / limpet-clinger +1 (copy limit)"
     },
     {
      "id": "44-PRO-2",
@@ -70949,8 +70975,8 @@
       "greenland-shark": 3,
       "lemming-swarm": 4,
       "moon-jelly": 4,
-      "snow-ermine": 4,
-      "riptide-eel": 1
+      "snow-ermine": 3,
+      "riptide-eel": 2
      },
      "source": {
       "file": "docs/balance/side2/refdecks/pro/bench-deck-map17-mi-2026-11-11.json",
@@ -70970,7 +70996,8 @@
      "h2h": null,
      "later": [],
      "bal9": "2026-11-02 (BAL9, JJ24): cut cards swapped for cards of the map's list (grave-grin-hyena x1); not re-searched",
-     "idWas": "17-A-PRO-2"
+     "idWas": "17-A-PRO-2",
+     "balroad18": "2026-12-31 (BALROAD18): snow-ermine -1 / riptide-eel +1 (copy limit)"
     },
     {
      "id": "44-PRO-3",
@@ -70989,9 +71016,9 @@
       "dormouse": 4,
       "ibex-rockcaller": 2,
       "lemming-swarm": 4,
-      "mountain-hare": 4,
+      "mountain-hare": 3,
       "ringed-seal": 4,
-      "leafy-sea-dragon": 2
+      "leafy-sea-dragon": 3
      },
      "source": {
       "file": "docs/balance/side2/refdecks/pro/bench-deck-map17-mi-2026-11-11.json",
@@ -71013,7 +71040,8 @@
       "ibex-rockcaller"
      ],
      "maporder1d": "2026-12-01 (MAPORDER1-D): tide-spirit -> leafy-sea-dragon (SKILLVAR1-3 a), copy for copy; not re-searched",
-     "idWas": "17-A-PRO-3"
+     "idWas": "17-A-PRO-3",
+     "balroad18": "2026-12-31 (BALROAD18): mountain-hare -1 / leafy-sea-dragon +1 (copy limit)"
     },
     {
      "id": "44-PRO-4",
@@ -71028,10 +71056,10 @@
       "wolf-spider-mother"
      ],
      "deck": {
-      "cormorant": 3,
+      "cormorant": 4,
       "giant-clam": 4,
       "limpet-clinger": 4,
-      "snow-ermine": 4,
+      "snow-ermine": 3,
       "wolf-spider-mother": 3,
       "leafy-sea-dragon": 2
      },
@@ -71053,7 +71081,8 @@
      "h2h": null,
      "later": [],
      "maporder1d": "2026-12-01 (MAPORDER1-D): tide-spirit -> leafy-sea-dragon (SKILLVAR1-3 a), copy for copy; not re-searched",
-     "idWas": "17-A-PRO-4"
+     "idWas": "17-A-PRO-4",
+     "balroad18": "2026-12-31 (BALROAD18): snow-ermine -1 / cormorant +1 (copy limit)"
     }
    ],
    "bpro": [
@@ -71070,9 +71099,9 @@
      ],
      "deck": {
       "pincushion-urchin": 2,
-      "riptide-eel": 3,
+      "riptide-eel": 4,
       "shoal-shark": 4,
-      "snow-ermine": 4,
+      "snow-ermine": 3,
       "glacier-yak": 4,
       "greenland-shark": 3
      },
@@ -71094,7 +71123,8 @@
      "h2h": null,
      "later": [],
      "skwk2": "2026-11-19 (SKWK4): N-SK deck tuned for its win rate vs the reference ladder (15-30%): vs ladder 93.5% -> 32%, Map reference 15% -> 70% (validation seeds); cormorant x4 -> glacier-yak; lemming-swarm x4 -> greenland-shark (docs/balance/skwk4/skwk4_2026_11_19.js; not re-searched, its source run is the deck it started from)",
-     "idWas": "17-A-BPRO-1"
+     "idWas": "17-A-BPRO-1",
+     "balroad18": "2026-12-31 (BALROAD18): snow-ermine -1 / riptide-eel +1 (copy limit)"
     },
     {
      "id": "44-BPRO-2",
@@ -74259,9 +74289,9 @@
      ],
      "deck": {
       "eagle-sharpshooter": 2,
-      "golden-eagle-diver": 2,
+      "golden-eagle-diver": 3,
       "kittiwake-flock": 4,
-      "mountain-hare": 4,
+      "mountain-hare": 3,
       "robin-redbreast": 4,
       "scree-goat": 4
      },
@@ -74282,7 +74312,8 @@
      },
      "h2h": null,
      "later": [],
-     "idWas": "11-PRO-1"
+     "idWas": "11-PRO-1",
+     "balroad18": "2026-12-31 (BALROAD18): mountain-hare -1 / golden-eagle-diver +1 (copy limit)"
     },
     {
      "id": "46-PRO-2",
@@ -74299,8 +74330,8 @@
      "deck": {
       "burrow-rabbit": 4,
       "eagle-owl-quartermaster": 3,
-      "giant-cave-huntsman": 1,
-      "golden-eagle-diver": 4,
+      "giant-cave-huntsman": 2,
+      "golden-eagle-diver": 3,
       "peregrine-stooper": 4,
       "scree-goat": 4
      },
@@ -74321,7 +74352,8 @@
      },
      "h2h": null,
      "later": [],
-     "idWas": "11-PRO-2"
+     "idWas": "11-PRO-2",
+     "balroad18": "2026-12-31 (BALROAD18): golden-eagle-diver -1 / giant-cave-huntsman +1 (copy limit)"
     },
     {
      "id": "46-PRO-3",
@@ -74542,9 +74574,10 @@
      "deck": {
       "pika-hoarder": 4,
       "the-gannet-queen": 4,
-      "golden-eagle-diver": 4,
+      "golden-eagle-diver": 3,
       "eyrie-warden": 4,
-      "gannet-nestweaver": 4
+      "gannet-nestweaver": 4,
+      "yeti": 1
      },
      "source": {
       "file": "docs/balance/skir3/refdecks/bpro/bench-deck-map11-m10-2026-11-11.json",
@@ -74566,7 +74599,8 @@
      "side2": "2026-11-13 (SIDE2): wound-reaver x3 not allowed here once SIDE1's side lists or LIST1's fold of the owner's 11-13 picks took them off (late, out of play, or held on SPECIAL only for the old fights), swapped for the map list's nearest (Lumber, Wait, 2A+H; LISTFIX3's swap); not re-searched",
      "skwk2": "2026-11-18 (SKWK2): N-SK deck tuned for its win rate vs the reference ladder (15-30%): vs ladder 69% -> 32.5%, Map reference 65% -> 85% (validation seeds); stonedrop-vulture x4 -> eagle-owl-quartermaster; gangrenous-leech x4 -> the-gannet-queen (docs/balance/skwk2/skwk2_2026_11_18.js; not re-searched, its source run is the deck it started from) || 2026-11-19 (SKWK3): N-SK deck tuned for its win rate vs the reference ladder (15-30%): vs ladder 52% -> 46.5%, Map reference 55% -> 82.5% (validation seeds); eagle-owl-quartermaster x3 -> golden-eagle-diver (docs/balance/skwk3/skwk3_2026_11_19.js; not re-searched, its source run is the deck it started from) || 2026-11-19 (SKWK4): N-SK deck tuned for its win rate vs the reference ladder (15-30%): vs ladder 47.5% -> 36.5%, Map reference 67.5% -> 65% (validation seeds); mountain-hare x3 -> eyrie-warden (docs/balance/skwk4/skwk4_2026_11_19.js; not re-searched, its source run is the deck it started from)",
      "prolist": "2026-11-22 (PROLIST): swamp-alligator off (not on the map's list), swamp-alligator -> eyrie-warden; tuned for vs ladder 15-30% (now 26%), Map reference 77.5% on validation seeds; not re-searched",
-     "idWas": "11-BPRO-4"
+     "idWas": "11-BPRO-4",
+     "balroad18": "2026-12-31 (BALROAD18): golden-eagle-diver -1 / yeti +1 (copy limit)"
     }
    ],
    "replaced": [
@@ -78727,12 +78761,12 @@
       "obsidian-scorpion"
      ],
      "deck": {
-      "golden-eagle-diver": 4,
+      "golden-eagle-diver": 3,
       "obsidian-scorpion": 1,
       "star-nosed-mole": 4,
       "grindstone-boar": 4,
       "lava-lizard": 4,
-      "land-iguana": 3
+      "land-iguana": 4
      },
      "source": {
       "file": "docs/balance/side2/refdecks/bpro/bench-deck-map19-m9-2026-11-11.json",
@@ -78753,7 +78787,8 @@
      "later": [],
      "skwk2": "2026-11-18 (SKWK2): N-SK deck tuned for its win rate vs the reference ladder (15-30%): vs ladder 92.5% -> 27.5%, Map reference 7.5% -> 75% (validation seeds); cinder-gecko x4 -> granite-ox-golem; pumice-beetle -2 -> grindstone-boar; obsidian-scorpion -2 -> grindstone-boar (docs/balance/skwk2/skwk2_2026_11_18.js; not re-searched, its source run is the deck it started from)",
      "bioaudit1": "2026-12-02 (NEWCARDS4): malachite-golem -> land-iguana (biome swap), copy for copy; not re-searched",
-     "idWas": "19-A-BPRO-1"
+     "idWas": "19-A-BPRO-1",
+     "balroad18": "2026-12-31 (BALROAD18): golden-eagle-diver -1 / land-iguana +1 (copy limit)"
     },
     {
      "id": "54-BPRO-2",
@@ -81096,12 +81131,12 @@
      "level": 1,
      "leaders": [],
      "deck": {
-      "golden-eagle-diver": 4,
+      "golden-eagle-diver": 3,
       "cinder-hornet": 4,
       "magma-titan": 4,
       "peak-condor": 1,
       "lava-lizard": 4,
-      "land-iguana": 3
+      "land-iguana": 4
      },
      "source": {
       "file": "docs/balance/side2/refdecks/wpro/wpro-map19-m9-2026-11-11.json",
@@ -81121,7 +81156,8 @@
      "h2h": null,
      "later": [],
      "bioaudit1": "2026-12-02 (NEWCARDS4): malachite-golem -> land-iguana (biome swap), copy for copy; not re-searched",
-     "idWas": "19-A-WPRO-1"
+     "idWas": "19-A-WPRO-1",
+     "balroad18": "2026-12-31 (BALROAD18): golden-eagle-diver -1 / land-iguana +1 (copy limit)"
     },
     {
      "id": "54-WPRO-2",
@@ -81255,12 +81291,13 @@
       "ibex-rockcaller"
      ],
      "deck": {
-      "basalt-boar": 4,
+      "basalt-boar": 3,
       "berserker-boar": 4,
       "cave-olm": 4,
       "fire-salamander": 4,
       "ibex-rockcaller": 2,
-      "magma-salamander": 2
+      "magma-salamander": 2,
+      "nene-goose": 1
      },
      "source": {
       "file": "docs/balance/side2/refdecks/pro/bench-deck-map20-me-2026-11-11.json",
@@ -81279,7 +81316,8 @@
      },
      "h2h": null,
      "later": [],
-     "idWas": "20-A-PRO-2"
+     "idWas": "20-A-PRO-2",
+     "balroad18": "2026-12-31 (BALROAD18): basalt-boar -1 / nene-goose +1 (copy limit)"
     }
    ],
    "bpro": [
@@ -83460,8 +83498,9 @@
       "berserker-boar": 4,
       "brimstone-hound": 4,
       "honey-badger-fury": 4,
-      "basalt-boar": 4,
-      "carrion-beetle": 4
+      "basalt-boar": 3,
+      "carrion-beetle": 4,
+      "nene-goose": 1
      },
      "source": {
       "file": "docs/balance/side2/refdecks/wpro/wpro-map20-me-2026-11-11.json",
@@ -83481,7 +83520,8 @@
      "h2h": null,
      "later": [],
      "prolist": "2026-11-22 (PROLIST): ancient-sloth-titan, vampire-roost off (not on the map's list), ancient-sloth-titan x4 -> basalt-boar; vampire-roost -> carrion-beetle; tuned for the Map reference at 50%+ (now 98.8%) on validation seeds; not re-searched",
-     "idWas": "20-A-WPRO-1"
+     "idWas": "20-A-WPRO-1",
+     "balroad18": "2026-12-31 (BALROAD18): basalt-boar -1 / nene-goose +1 (copy limit)"
     }
    ],
    "beyond40": true

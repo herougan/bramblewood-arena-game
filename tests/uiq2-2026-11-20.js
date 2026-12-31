@@ -36,14 +36,14 @@ async function browser(){
         newNoRed: tiles.filter(t=> pills(t).includes('NEW!') && !has(t, 'is-new')).length,
         blueCarried: tiles.filter(t=> (has(t, 'is-rec') || has(t, 'is-sugg') || has(t, 'ui30-sugg-tile') || has(t, 'is-counter')) && (has(t, 'is-new') || has(t, 'is-have') || has(t, 'is-grey'))).length,
         greenNoPill: tiles.filter(t=> has(t, 'is-have') && !pills(t).some(x=> /Suggested|Counter|Sugg|Intro/.test(x))).length,
-        intro: tiles.filter(t=> pills(t).includes('Suggested')).length}; })()`);
+        intro: tiles.filter(t=> pills(t).some(x=> /^Suggest/.test(x))).length}; })()`);
     if(process.env.UIQ2_DEBUG) console.log(r.dump.join('\n'));
     ok(r.n > 0 && r.legend === 4 /* 2026-12-16 (SKALIGN1): New!, To add, To remove, Carried */, 'the panel has tiles and a four-part legend: New!, To add, To remove, Carried (' + r.n + ')'); // 2026-11-26 (FIXPACK1): + Suggest New!
     ok(r.gold === 0, 'no tile is gold (is-intro)');
     ok(r.newTiles.length > 0 && r.newTiles.every(Boolean) && r.newNoRed === 0, 'every NEW! tile is red and every red tile says NEW! (' + r.newTiles.length + ')');
     ok(r.blueCarried === 0, 'a blue tile is never also red, green or grey');
     ok(r.greenNoPill === 0, 'a green tile shows why it is recommended');
-    ok(r.intro >= 1, 'a Suggested pill shows on a tile no card carries (2026-11-24, MAPUI2: the keyword intro is a Suggested pill)');
+    ok(r.intro >= 1, 'a Suggested or Suggest New pill shows on a tile no card carries (2026-11-24, MAPUI2: the keyword intro is a pill; 2026-12-31, EDITMAP1: a skill new to the map says Suggest New)');
     await ctx.close();
   } finally { await b.close(); }
   ok(errs.length === 0, 'no page errors ' + errs.slice(0, 2).join(' | '));

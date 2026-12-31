@@ -591,22 +591,10 @@
    "why": "a village keep creature, the owl family of the map's lists · rare"
   },
   {
-   "id": "stoneheart-golem",
-   "map": "mrf",
-   "mapNo": 32,
-   "why": "a village keep creature, the turtle family of the map's lists · common"
-  },
-  {
    "id": "coelacanth",
    "map": "mkf",
    "mapNo": 33,
    "why": "the fish family of the map's lists · epic"
-  },
-  {
-   "id": "nautiloid",
-   "map": "mkf",
-   "mapNo": 33,
-   "why": "near mangrove, the octopus family of the map's lists · rare"
   },
   {
    "id": "piranha-shoal",
