@@ -69,13 +69,13 @@ const INIT = "sessionStorage.setItem('bramblewood_seen_splash','1'); localStorag
       const over = []; stackSync(); for(const [k, e] of vis){ const a = e.getBoundingClientRect(); const host = e.closest('.toast-host, .signin-banner') || e.closest('.dialogue-dock'); if(stackFree(host, {left: a.left, right: a.right, top: a.top, height: a.height}) === null) continue; for(const [c, r] of ctl) if(r.left < a.right && r.right > a.left && r.top < a.bottom - 1 && r.bottom > a.top + 1) over.push(k + ':' + (c.id || c.className || c.tagName)); }
       return {shown: vis.map(v=> v[0]), over: over.slice(0, 4)}; });
     const stack = async (where, banner)=>{
+      await pg.waitForFunction(()=> !mapTitleHold(), null, {timeout: 15000}).catch(()=>{}); await pg.evaluate(()=>{ toastQ.length = 0; document.querySelectorAll('.toast').forEach(t=> t.remove()); }); // 2027-01-01 (TESTDEBT18): this new player's "deck" is still shut: the road opens with its name and "That opens up later", and messages take turns now (FIRSTHOUR2)
       await pg.evaluate(b=>{ if(b) showSignInBanner(); showToast('One toast'); playDialogue('xtAsk', {force: true}); }, banner); await pg.waitForTimeout(900);
       let s = await look(); ok(s.shown.join() === 'toast' && !s.over.length, `${w} ${where}: the toast alone, over no button (${JSON.stringify(s)})`);
       await pg.waitForTimeout(5500); s = await look(); const why = await pg.evaluate(()=> JSON.stringify({busy: stackBusy(), tip: !!document.querySelector('.coach-tip'), pending: [...dialoguesPending], lines: document.querySelectorAll('#dialogueDock .dlg-line').length, cls: (document.getElementById('dialogueDock') || {}).className}));
       ok(s.shown.join() === 'bubble' && !s.over.length, `${w} ${where}: then the bubble alone, over no button (${JSON.stringify(s)} ${why})`);
       await pg.evaluate(()=> storyClearDock()); await pg.waitForTimeout(900); await pg.evaluate(()=> stackSync()); await pg.waitForTimeout(500);
     };
-    await pg.evaluate(()=> setDialogueFlag('rel2_map0_hint', true)); // 2027-01-01 (TESTDEBT18): this new player's "deck" leads to the road, whose one hint is a message of its own: messages take turns now (FIRSTHOUR2), the test's own one came after it
     for(const tab of ['achievements', 'deck']){
       await pg.evaluate(t=>{ storyClearDock(); switchTab(t); }, tab); await pg.waitForTimeout(900);
       await stack(tab, true);
