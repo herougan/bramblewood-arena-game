@@ -6,6 +6,7 @@
 // Static: the tool's code, the committed report (docs/balance/bal25/card-power.json) checked against its own rules and against
 // canonical/card-obtain-maps.json and cards.json, the build's table, the bookkeeping. No simulations here.
 'use strict';
+require('../tools/lib/gzfs.js'); // 2026-12-31 (BALROAD18): docs/balance records may be .gz (TESTDEBT7)
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const read = f=> fs.readFileSync(path.join(ROOT, f), 'utf8');

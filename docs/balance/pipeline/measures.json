@@ -252174,6 +252174,169 @@
    "statBase": 16.8,
    "measuredAt": "2026-12-30T11:53:08.332Z",
    "seconds": 113
+  },
+  "global|frostbite": {
+   "key": "frostbite",
+   "ctx": "global",
+   "bramble": 15,
+   "id": "frostbite",
+   "class": "keyword",
+   "kind": "measure",
+   "n": true,
+   "nCards": 2,
+   "cards": [
+    "frostbitten-wolverine",
+    "ice-petrel"
+   ],
+   "fights": 200,
+   "converged": true,
+   "stages": [
+    {
+     "fights": 200,
+     "m": 0.1495,
+     "lo": 0.0326,
+     "hi": 0.4985
+    }
+   ],
+   "fingerprint": "43c900e02586",
+   "canonRate": {
+    "m": 0.0265,
+    "lo": 0.0215,
+    "hi": 0.031
+   },
+   "statRate": {
+    "m": 0.0206,
+    "lo": 0.0129,
+    "hi": 0.0282
+   },
+   "kappa": {
+    "m": 0.7775,
+    "lo": 0.512,
+    "hi": 1.0786
+   },
+   "placebo": {
+    "effects": {
+     "skill2Placebo": true
+    },
+    "gain": -0.007,
+    "worthStat": {
+     "m": -0.3394,
+     "lo": -1.6812,
+     "hi": 0.5746
+    }
+   },
+   "test": {
+    "effects": {
+     "frostbite": true
+    },
+    "gain": 0.008,
+    "worth": {
+     "m": 0.3016,
+     "lo": 0.0448,
+     "hi": 0.6493
+    },
+    "worthRuler": {
+     "m": 0.1495,
+     "lo": 0.0326,
+     "hi": 0.4985
+    },
+    "worthStat": {
+     "m": 0.3879,
+     "lo": 0.0513,
+     "hi": 0.9412
+    },
+    "price": 1.2,
+    "net": -1.0505,
+    "verdict": "over-priced",
+    "between": [
+     "-",
+     "shell 2 (0.57)"
+    ]
+   },
+   "statBase": 18.4,
+   "measuredAt": "2026-12-31T07:53:13.451Z",
+   "seconds": 587
+  },
+  "global|momentum=1": {
+   "key": "momentum=1",
+   "ctx": "global",
+   "bramble": 15,
+   "id": "momentum",
+   "class": "keyword",
+   "kind": "measure",
+   "n": 1,
+   "nCards": 1,
+   "cards": [
+    "okapi"
+   ],
+   "fights": 200,
+   "converged": true,
+   "stages": [
+    {
+     "fights": 200,
+     "m": 0.1682,
+     "lo": 0.0407,
+     "hi": 0.4772
+    }
+   ],
+   "fingerprint": "43c900e02586",
+   "canonRate": {
+    "m": 0.0265,
+    "lo": 0.0215,
+    "hi": 0.031
+   },
+   "statRate": {
+    "m": 0.0206,
+    "lo": 0.0129,
+    "hi": 0.0282
+   },
+   "kappa": {
+    "m": 0.7775,
+    "lo": 0.512,
+    "hi": 1.0786
+   },
+   "placebo": {
+    "effects": {
+     "skill2Placebo": true
+    },
+    "gain": -0.007,
+    "worthStat": {
+     "m": -0.3394,
+     "lo": -1.6812,
+     "hi": 0.5746
+    }
+   },
+   "test": {
+    "effects": {
+     "momentum": 1
+    },
+    "gain": 0.009,
+    "worth": {
+     "m": 0.3393,
+     "lo": 0.0406,
+     "hi": 0.6381
+    },
+    "worthRuler": {
+     "m": 0.1682,
+     "lo": 0.0407,
+     "hi": 0.4772
+    },
+    "worthStat": {
+     "m": 0.4364,
+     "lo": 0.0615,
+     "hi": 0.9444
+    },
+    "price": 1.5,
+    "net": -1.3318,
+    "verdict": "over-priced",
+    "between": [
+     "-",
+     "shell 2 (0.57)"
+    ]
+   },
+   "statBase": 18.4,
+   "measuredAt": "2026-12-31T07:53:45.985Z",
+   "seconds": 33
   }
  }
 }

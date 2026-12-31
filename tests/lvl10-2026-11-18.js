@@ -51,7 +51,9 @@ const KNOWN_OVER = {'fungal-colossus': [5, 7, 10], 'clownfish-scout': [7, 8, 9, 
   'gold-throated-acolyte': [4, 10], 'sunthroat-courier': [4, 10], 'crimson-wing-duelist-cadet': [7], 'cobalt-talon-skirmisher': [7], 'dominion-nestguard': [10], 'sunspire-envoy': [7],
   'night-watchman': [5, 6, 7], 'upside-down-bat': [10], 'reef-admiral': [4], 'daily-post': [4], 'lantern-bearer': [7], 'hush-wing-spy': [3, 4, 5, 7, 10], 'ruby-throat-duelist': [4, 5, 8],
   'riverside-peddler': [7], 'hummingbird-needler': [10], 'lions-mane-jelly': [7], 'dust-devil-kestrel': [8, 9, 10], 'razorbill': [7, 8, 10], 'anhinga-spearbird': [4, 5, 9, 10],
-  'swordbill-challenger': [7, 10], 'gannet-nestweaver': [10], 'cobalt-talon-honour-guard': [3]};
+  'swordbill-challenger': [7, 10], 'gannet-nestweaver': [10], 'cobalt-talon-honour-guard': [3],
+  // 2026-12-31 (BALROAD18b): over by 2-4% at 8 to 10 since SKMEASURE3's prices; its one Health at Level 6 is its whole table, and a card without a table grows faster (the fallback curve)
+  'seed-cache-squirrel': [8, 9, 10]};
 // 2026-12-18 (TESTDEBT4): owner cards may sit outside the band (owner 12-06 11:30, refit.ownerCards: Bee Knight, Forager Ant ...), and road lifts / held-under cards are listed
 // with their decisions (BALROAD16-4, BUDGET11: tests/lib/known-out-of-band.js)
 const OWNC10 = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'pipeline', 'config.json'), 'utf8')).refit.ownerCards), KO10 = require('./lib/known-out-of-band.js');

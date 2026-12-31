@@ -19,7 +19,7 @@ const maps = D1.mapsUpTo20(gm, null), band20 = Object.keys(JSON.parse(fs.readFil
 ok(maps.length >= 20 && maps.every(m => band20.includes(m.id)) && band20.filter(id => !maps.some(m => m.id === id)).every(id => gm.G.mapUnlockNumberOf(id) > 20), `the maps 0-20 with their own list (${maps.length}; every Maps 0-20 PRO map that opens by Map 20)`);
 maps.forEach(m => { const e = file.maps[m.id]; if (!e) { ok(false, m.id + ': no PRO entry'); return; }
   const pro = e.pro || [], pre = P.proPrefix(gm, m);
-  ok(pro.length >= 2 && pro.length <= 4, `${m.id}: ${pro.length} PRO decks (2-4)`);
+  ok(pro.length >= (m.id === 'm1' ? 1 : 2) /* 2026-12-31 (BALROAD18b): Map 0's list is all 0-Lumber starters, so its search has one focus (`open`) and makes one deck */ && pro.length <= 4, `${m.id}: ${pro.length} PRO decks (2-4)`);
   ok(pro.every(x => x.source && x.source.mode === 'deck1'), m.id + ': the PRO decks are DECK1\'s');
   ok(new Set(pro.map(x => x.focus)).size === pro.length, m.id + ': one focus a deck');
   ok(pro.every((x, i) => x.id === `${pre}-PRO-${i + 1}`), m.id + ': ids ' + pro.map(x => x.id).join(', '));

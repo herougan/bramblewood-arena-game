@@ -116,7 +116,8 @@ ok(!defs['meadow-frog'].source && defs['meadow-frog'].basic, '4. the Meadow Frog
 // ---- 5. the archetype gates
 // 2026-11-16 (TESTFIX5): SKIR3 / LIST1 mark the cards on no list unattainable (out of play) and clear awaitingSource; such a card waits too
 // 2026-12-31 (TESTDEBT9): the owner's Glowworm Cluster stays on the Morel Hollow (NOC7, 11-22; TESTDEBT5-5)
-const gateBad = live.filter(c=> c.id !== 'glowworm-cluster').filter(c=>{ const L = R.lineOf(c); if(!L || !R.obtainable(c) || c.unattainable) return false; return G.cardObtainMap(c) < R.LINE_GATE[L]; }).map(c=> `${c.id} (${R.lineOf(c)}, Map ${G.cardObtainMap(c)})`);
+// 2026-12-31 (BALROAD18): the Fruit-bat Familiar keeps Inherent Darkness on Map 35's row (SKPREM1-1, 12-14, decided under the owner's delegation of 22:14 that day)
+const gateBad = live.filter(c=> !['glowworm-cluster', 'fruit-bat-familiar'].includes(c.id)).filter(c=>{ const L = R.lineOf(c); if(!L || !R.obtainable(c) || c.unattainable) return false; return G.cardObtainMap(c) < R.LINE_GATE[L]; }).map(c=> `${c.id} (${R.lineOf(c)}, Map ${G.cardObtainMap(c)})`);
 ok(R.LINE_GATE.devilry === 66 && R.LINE_GATE.ecclesia === 77 && R.LINE_GATE.evomax === 30 && !gateBad.length, '5. no Devilry card before Map 66, no Ecclesia before 77, no Evomax before 30: ' + gateBad.slice(0, 6).join(', '));
 const held = live.filter(c=> R.lineOf(c) && (c.awaitingSource || c.unattainable));
 ok(held.length >= 29 && held.every(c=> !c.source || c.unattainable), `5. the ${held.length} Devilry / Ecclesia cards wait (awaitingSource or unattainable), listed in the record`);

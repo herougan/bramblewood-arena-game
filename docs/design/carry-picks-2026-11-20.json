@@ -1,5 +1,5 @@
 {
- "_about": "CARRY1 (2026-11-20, owner 00:26: 'Make sure the recommendations were explicit by you - not just accumulation of all previous map lists'): Claude's explicit carry picks per main map 1-20 and per side map of Maps 0-20, {mapId: [{id, why}]}. A pick is an earlier card: on an earlier main map's list or flagged Yes on one (ui37CarriedIndex at that map; a main map also takes side maps opened before it). The admin Map cards window shows Carried = the map's own list cards that came from earlier maps + the owner's flags + these picks (arena_app.js carry1Carried). Baked in by assemble_arena.py as CARRY1_PICKS; keys starting with _ are not baked. 2026-12-11 (RD11, CARRY1b): re-picked for the 12-01 map order and today's lists (MAPORDER1-B, CARDMAP1): one entry per main map 1-20 and per side map of Maps 0-20 as numbered today, two picks each; a pick's card is on an earlier map's list today (or a starter card), not only a Yes flag of the 11-20 snapshot; still-fitting CARRY1 picks kept, the rest replaced (13 entries for maps now past Map 20 dropped).",
+ "_about": "CARRY1 (2026-11-20, owner 00:26: 'Make sure the recommendations were explicit by you - not just accumulation of all previous map lists'): Claude's explicit carry picks per main map 1-20 and per side map of Maps 0-20, {mapId: [{id, why}]}. A pick is an earlier card: on an earlier main map's list or flagged Yes on one (ui37CarriedIndex at that map; a main map also takes side maps opened before it). The admin Map cards window shows Carried = the map's own list cards that came from earlier maps + the owner's flags + these picks (arena_app.js carry1Carried). Baked in by assemble_arena.py as CARRY1_PICKS; keys starting with _ are not baked. 2026-12-11 (RD11, CARRY1b): re-picked for the 12-01 map order and today's lists (MAPORDER1-B, CARDMAP1): one entry per main map 1-20 and per side map of Maps 0-20 as numbered today, two picks each; a pick's card is on an earlier map's list today (or a starter card), not only a Yes flag of the 11-20 snapshot; still-fitting CARRY1 picks kept, the rest replaced (13 entries for maps now past Map 20 dropped). 2026-12-31 (BALROAD18): Maps 0-20 as numbered today (MAPSK3, MAPRM2): the Caves, Windfall Orchard, the Glimmer Depths and the Deep Dark in, the two maps past Map 20 out; six picks of cards now first met later replaced.",
  "_yes": {
   "m1": [
    "ant-scout",
@@ -560,8 +560,8 @@
    "why": "Duckling follows the Duck Paddler ashore"
   },
   {
-   "id": "field-crow",
-   "why": "Hooded crow scavenges the tideline"
+   "id": "silver-minnow",
+   "why": "Minnows shoal in the tide pools"
   }
  ],
  "mp": [
@@ -586,12 +586,12 @@
  ],
  "mw": [
   {
-   "id": "pond-algae",
-   "why": "Algae blooms on the swamp water"
+   "id": "lotus-frog",
+   "why": "Lotus frog sits on still swamp water"
   },
   {
-   "id": "grass-snake",
-   "why": "Water snake suits the gator swamp"
+   "id": "water-vole",
+   "why": "Water vole burrows in the swamp bank"
   }
  ],
  "m8": [
@@ -620,8 +620,8 @@
    "why": "Thorny sprout of the briars"
   },
   {
-   "id": "hedgehog-scout",
-   "why": "Hedgehog scout joins the Briarback"
+   "id": "chipmunk-forager",
+   "why": "Chipmunk forages under the briars"
   }
  ],
  "mr": [
@@ -632,16 +632,6 @@
   {
    "id": "barkplate-beetle",
    "why": "Bark beetle bores the redwood trunks"
-  }
- ],
- "mo": [
-  {
-   "id": "quillguard",
-   "why": "Porcupine guards the ancient thorns"
-  },
-  {
-   "id": "pine-marten",
-   "why": "Marten hunts the old woods"
   }
  ],
  "mk": [
@@ -674,16 +664,6 @@
    "why": "Ray shocks beside the current eels"
   }
  ],
- "mj": [
-  {
-   "id": "electric-ray",
-   "why": "Ray glides over the deep floor"
-  },
-  {
-   "id": "dolphin-knight",
-   "why": "Dolphins ride the open swell"
-  }
- ],
  "ml": [
   {
    "id": "farm-dog",
@@ -706,8 +686,8 @@
  ],
  "my": [
   {
-   "id": "strangler-vine",
-   "why": "Strangler fig climbs the canopy trees"
+   "id": "redwood-woodpecker",
+   "why": "Woodpecker drums on the canopy trunks"
   },
   {
    "id": "monarch-wingblade",
@@ -716,8 +696,8 @@
  ],
  "md": [
   {
-   "id": "spitting-cobra",
-   "why": "Cobra snipes across open sand"
+   "id": "dust-hyena",
+   "why": "Hyena trails the dune jackals"
   },
   {
    "id": "burrowing-owl",
@@ -762,6 +742,46 @@
   {
    "id": "booming-bittern",
    "why": "Bittern booms in the drowned grove"
+  }
+ ],
+ "m4": [
+  {
+   "id": "slow-worm",
+   "why": "Slow worm hides under cave stones"
+  },
+  {
+   "id": "fungus-gnat-cloud",
+   "why": "Gnats swarm where cave fungus grows"
+  }
+ ],
+ "mtg": [
+  {
+   "id": "honey-bee",
+   "why": "Honey bees work the orchard rows"
+  },
+  {
+   "id": "robin-redbreast",
+   "why": "Robin picks at the windfall fruit"
+  }
+ ],
+ "mn": [
+  {
+   "id": "cave-flitter",
+   "why": "Cave flitter roosts by the glowing walls"
+  },
+  {
+   "id": "ghost-crayfish",
+   "why": "Pale crayfish lives in the glowing pools"
+  }
+ ],
+ "mjd": [
+  {
+   "id": "cave-bat-swarm",
+   "why": "Bats roost over the black water"
+  },
+  {
+   "id": "alligator-gar",
+   "why": "Old gar waits in dark water"
   }
  ]
 }

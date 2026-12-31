@@ -3262,6 +3262,351 @@
    "level": 9.12,
    "generated": "2026-12-24",
    "from": "docs/balance/guestdeck4/ref-decks-2549.json"
+  },
+  "51": {
+   "cards": [
+    {
+     "id": "cricket-drummer",
+     "name": "Field Cricket",
+     "n": 1
+    },
+    {
+     "id": "carrion-fly-swarm",
+     "name": "Carrion Fly",
+     "n": 1
+    },
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 1
+    },
+    {
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 2
+    },
+    {
+     "id": "ember-jackal",
+     "name": "Ember Jackal",
+     "n": 1
+    },
+    {
+     "id": "stoat-cutthroat",
+     "name": "Stoat",
+     "n": 1
+    },
+    {
+     "id": "bramblewood-macaque",
+     "name": "Bramblewood Macaque",
+     "n": 1
+    },
+    {
+     "id": "honeyjoe-brewer",
+     "name": "Honeyjoe Brewer",
+     "n": 1
+    },
+    {
+     "id": "siege-rhino",
+     "name": "Armoured Rhino",
+     "n": 2
+    },
+    {
+     "id": "arctic-tern",
+     "name": "Arctic Tern",
+     "n": 1
+    },
+    {
+     "id": "ossuary-lammergeier",
+     "name": "Lammergeier",
+     "n": 1
+    },
+    {
+     "id": "talon-archer",
+     "name": "Red-tailed Hawk",
+     "n": 2
+    },
+    {
+     "id": "kraken-spawnling",
+     "name": "Giant Pacific Octopus",
+     "n": 1
+    },
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 2
+    },
+    {
+     "id": "clap-net-trapper",
+     "name": "Clap-net Trapper",
+     "n": 1
+    }
+   ],
+   "level": 9.48,
+   "from": "docs/balance/balroad18/ref-decks-51-56-2026-12-31.json"
+  },
+  "52": {
+   "cards": [
+    {
+     "id": "cricket-drummer",
+     "name": "Field Cricket",
+     "n": 1
+    },
+    {
+     "id": "carrion-fly-swarm",
+     "name": "Carrion Fly",
+     "n": 1
+    },
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 1
+    },
+    {
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 2
+    },
+    {
+     "id": "ember-jackal",
+     "name": "Ember Jackal",
+     "n": 1
+    },
+    {
+     "id": "bramblewood-macaque",
+     "name": "Bramblewood Macaque",
+     "n": 1
+    },
+    {
+     "id": "honeyjoe-brewer",
+     "name": "Honeyjoe Brewer",
+     "n": 1
+    },
+    {
+     "id": "siege-rhino",
+     "name": "Armoured Rhino",
+     "n": 2
+    },
+    {
+     "id": "ossuary-lammergeier",
+     "name": "Lammergeier",
+     "n": 1
+    },
+    {
+     "id": "talon-archer",
+     "name": "Red-tailed Hawk",
+     "n": 2
+    },
+    {
+     "id": "kraken-spawnling",
+     "name": "Giant Pacific Octopus",
+     "n": 1
+    },
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 2
+    },
+    {
+     "id": "clap-net-trapper",
+     "name": "Clap-net Trapper",
+     "n": 1
+    },
+    {
+     "id": "swordfish-spearman",
+     "name": "Swordfish",
+     "n": 1
+    },
+    {
+     "id": "kittiwake-flock",
+     "name": "Kittiwake",
+     "n": 1
+    }
+   ],
+   "level": 9.66,
+   "from": "docs/balance/balroad18/ref-decks-51-56-2026-12-31.json"
+  },
+  "54": {
+   "cards": [
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 2
+    },
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 1
+    },
+    {
+     "id": "bramblewood-macaque",
+     "name": "Bramblewood Macaque",
+     "n": 3
+    },
+    {
+     "id": "clap-net-trapper",
+     "name": "Clap-net Trapper",
+     "n": 4
+    },
+    {
+     "id": "bee-sentry",
+     "name": "Bee Sentry",
+     "n": 1
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 2
+    },
+    {
+     "id": "ibex-rockcaller",
+     "name": "Alpine Ibex",
+     "n": 1
+    },
+    {
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    },
+    {
+     "id": "kittiwake-flock",
+     "name": "Kittiwake",
+     "n": 1
+    },
+    {
+     "id": "scree-goat",
+     "name": "Mountain Goat",
+     "n": 1
+    },
+    {
+     "id": "nautiloid",
+     "name": "Nautiloid",
+     "n": 3
+    }
+   ],
+   "level": 10,
+   "from": "docs/balance/balroad18/ref-decks-51-56-2026-12-31.json"
+  },
+  "55": {
+   "cards": [
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 2
+    },
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 1
+    },
+    {
+     "id": "bramblewood-macaque",
+     "name": "Bramblewood Macaque",
+     "n": 3
+    },
+    {
+     "id": "clap-net-trapper",
+     "name": "Clap-net Trapper",
+     "n": 4
+    },
+    {
+     "id": "bee-sentry",
+     "name": "Bee Sentry",
+     "n": 1
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 2
+    },
+    {
+     "id": "ibex-rockcaller",
+     "name": "Alpine Ibex",
+     "n": 1
+    },
+    {
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    },
+    {
+     "id": "kittiwake-flock",
+     "name": "Kittiwake",
+     "n": 1
+    },
+    {
+     "id": "scree-goat",
+     "name": "Mountain Goat",
+     "n": 1
+    },
+    {
+     "id": "nautiloid",
+     "name": "Nautiloid",
+     "n": 3
+    }
+   ],
+   "level": 10,
+   "from": "docs/balance/balroad18/ref-decks-51-56-2026-12-31.json"
+  },
+  "56": {
+   "cards": [
+    {
+     "id": "bee-drone",
+     "name": "Bee Drone",
+     "n": 4
+    },
+    {
+     "id": "river-carp",
+     "name": "Common Carp",
+     "n": 3
+    },
+    {
+     "id": "bear-cub",
+     "name": "Bear Cub",
+     "n": 1
+    },
+    {
+     "id": "millipede-hauler",
+     "name": "Millipede",
+     "n": 1
+    },
+    {
+     "id": "ent",
+     "name": "Barn Owl",
+     "n": 3
+    },
+    {
+     "id": "amber-cicada",
+     "name": "Cicada",
+     "n": 1
+    },
+    {
+     "id": "riverwing-envoy",
+     "name": "Riverwing Envoy",
+     "n": 3
+    },
+    {
+     "id": "worker-ant",
+     "name": "Wood Ant",
+     "n": 1
+    },
+    {
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "n": 3
+    }
+   ],
+   "level": 10,
+   "from": "docs/balance/balroad18/ref-decks-51-56-2026-12-31.json"
   }
  }
 }

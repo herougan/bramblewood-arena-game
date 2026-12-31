@@ -1,0 +1,166 @@
+{
+ "mkf:70-4": {
+  "code": "33-4",
+  "map": "mkf",
+  "key": "70-4",
+  "deck": {
+   "kelpborn-otter": 3,
+   "sea-bass": 4,
+   "leopard-seal": 3,
+   "purple-sea-urchin": 1,
+   "nautiloid": 3,
+   "moray-ambusher": 1
+  },
+  "why": "river-mink -4, moray-ambusher -3, harbor-seal -1, sea-bass +4, leopard-seal +3, purple-sea-urchin +1",
+  "a0": 54.3,
+  "a": 55.8,
+  "target": 52.7,
+  "lo": 44.7,
+  "hi": 60.7,
+  "deck0": {
+   "kelpborn-otter": 3,
+   "nautiloid": 3,
+   "river-mink": 4,
+   "moray-ambusher": 4,
+   "harbor-seal": 1
+  }
+ },
+ "mkf:70-5": {
+  "code": "33-5",
+  "map": "mkf",
+  "key": "70-5",
+  "deck": {
+   "selkie-wavebinder": 3,
+   "kelpborn-otter": 3,
+   "nautiloid": 3,
+   "purple-sea-urchin": 1,
+   "moray-ambusher": 1,
+   "glass-octopus": 3,
+   "river-mink": 4
+  },
+  "why": "leopard-seal -3, megalodon-fossil -1, purple-sea-urchin -3, glass-octopus +3, river-mink +4",
+  "a0": 46,
+  "a": 52.8,
+  "target": 46.8,
+  "lo": 38.8,
+  "hi": 54.8,
+  "deck0": {
+   "selkie-wavebinder": 3,
+   "kelpborn-otter": 3,
+   "leopard-seal": 3,
+   "nautiloid": 3,
+   "megalodon-fossil": 1,
+   "purple-sea-urchin": 4,
+   "moray-ambusher": 1
+  }
+ },
+ "mkf:70-6": {
+  "code": "33-6",
+  "map": "mkf",
+  "key": "70-6",
+  "deck": {
+   "leopard-seal": 3,
+   "river-mink": 4,
+   "kelpborn-otter": 2,
+   "megalodon-fossil": 4,
+   "sea-bass": 3,
+   "nautiloid": 3,
+   "moray-ambusher": 1
+  },
+  "why": "kelpborn-otter -1, glass-octopus -3, nautiloid +3, moray-ambusher +1",
+  "a0": 42.5,
+  "a": 42.5,
+  "target": 40.8,
+  "lo": 32.8,
+  "hi": 48.8,
+  "deck0": {
+   "leopard-seal": 3,
+   "kelpborn-otter": 3,
+   "megalodon-fossil": 4,
+   "glass-octopus": 3,
+   "river-mink": 4,
+   "sea-bass": 3
+  }
+ },
+ "mkf:70-7": {
+  "code": "33-7",
+  "map": "mkf",
+  "key": "70-7",
+  "deck": {
+   "octopus-tactician": 4,
+   "selkie-wavebinder": 3,
+   "moray-ambusher": 1,
+   "sea-bass": 4,
+   "purple-sea-urchin": 1,
+   "megalodon-fossil": 4,
+   "nautiloid": 3
+  },
+  "why": "megalodon-fossil +1, moray-ambusher -2, nautiloid +1",
+  "a0": 25.8,
+  "a": 29.8,
+  "target": 25.1,
+  "lo": 17.1,
+  "hi": 33.1,
+  "deck0": {
+   "octopus-tactician": 4,
+   "selkie-wavebinder": 3,
+   "megalodon-fossil": 3,
+   "moray-ambusher": 3,
+   "sea-bass": 4,
+   "nautiloid": 2,
+   "purple-sea-urchin": 1
+  }
+ },
+ "mkf:70-1": {
+  "code": "33-1",
+  "map": "mkf",
+  "key": "70-1",
+  "deck": {
+   "sea-bass": 4,
+   "moray-ambusher": 4,
+   "leopard-seal": 2,
+   "purple-sea-urchin": 1,
+   "glass-octopus": 3
+  },
+  "why": "moray-ambusher +1, leopard-seal +1, purple-sea-urchin -2, nautiloid -3, glass-octopus +3",
+  "a0": 76.5,
+  "a": 73.2,
+  "target": 70.6,
+  "lo": 62.6,
+  "hi": 78.6,
+  "deck0": {
+   "sea-bass": 4,
+   "moray-ambusher": 3,
+   "leopard-seal": 1,
+   "purple-sea-urchin": 3,
+   "nautiloid": 3
+  }
+ },
+ "mkf:70-2": {
+  "code": "33-2",
+  "map": "mkf",
+  "key": "70-2",
+  "deck": {
+   "cuttlefish-illusionist": 3,
+   "leopard-seal": 3,
+   "glass-octopus": 3,
+   "kelpborn-otter": 3,
+   "megalodon-fossil": 4,
+   "river-mink": 4
+  },
+  "why": "cuttlefish-illusionist -1, purple-sea-urchin -2, sea-bass -4, kelpborn-otter +3, megalodon-fossil +4",
+  "a0": 69,
+  "a": 62.3,
+  "target": 64.6,
+  "lo": 56.6,
+  "hi": 72.6,
+  "deck0": {
+   "cuttlefish-illusionist": 4,
+   "glass-octopus": 3,
+   "leopard-seal": 3,
+   "purple-sea-urchin": 2,
+   "sea-bass": 4,
+   "river-mink": 4
+  }
+ }
+}

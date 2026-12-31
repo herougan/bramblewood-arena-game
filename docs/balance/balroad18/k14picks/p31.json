@@ -1,0 +1,142 @@
+{
+ "mbc:69-5": {
+  "code": "31-5",
+  "map": "mbc",
+  "key": "69-5",
+  "deck": {
+   "ossuary-lammergeier": 1,
+   "tasmanian-devil": 3,
+   "night-watchman": 3,
+   "badger-trench-digger": 4,
+   "ammonite-fossil": 4,
+   "raptor-fossil": 2,
+   "dire-wolf-fossil": 1
+  },
+  "why": "hand start inside K14; badger-trench-digger +1, sabretooth-fossil -4, raptor-fossil +2, dire-wolf-fossil +1",
+  "a0": 43,
+  "a": 51.5,
+  "target": 49.9,
+  "lo": 41.9,
+  "hi": 57.9,
+  "deck0": {
+   "ossuary-lammergeier": 1,
+   "ravenous-wolverine": 3,
+   "tasmanian-devil": 3,
+   "badger-trench-digger": 4,
+   "ammonite-fossil": 4,
+   "raptor-fossil": 2,
+   "sabretooth-fossil": 1
+  }
+ },
+ "mbc:69-6": {
+  "code": "31-6",
+  "map": "mbc",
+  "key": "69-6",
+  "deck": {
+   "ember-jackal": 3,
+   "sabretooth-fossil": 4,
+   "badger-trench-digger": 4,
+   "night-watchman": 3,
+   "trilobite-fossil": 3,
+   "skull-vulture": 2
+  },
+  "why": "hand start inside K14; tasmanian-devil -2, skull-vulture +2",
+  "a0": 45,
+  "a": 46.8,
+  "target": 43.7,
+  "lo": 35.7,
+  "hi": 51.7,
+  "deck0": {
+   "pangolin-roller": 1,
+   "ember-jackal": 3,
+   "sabretooth-fossil": 4,
+   "badger-trench-digger": 5,
+   "night-watchman": 3,
+   "trilobite-fossil": 1,
+   "raptor-fossil": 2
+  }
+ },
+ "mbc:69-7": {
+  "code": "31-7",
+  "map": "mbc",
+  "key": "69-7",
+  "deck": {
+   "ossuary-lammergeier": 1,
+   "badger-trench-digger": 4,
+   "ent": 3,
+   "night-watchman": 3,
+   "tasmanian-devil": 3,
+   "raptor-fossil": 4,
+   "ammonite-fossil": 2
+  },
+  "why": "hand start inside K14; trilobite-fossil -2, ammonite-fossil +2",
+  "a0": 38.5,
+  "a": 34.3,
+  "target": 27.1,
+  "lo": 19.1,
+  "hi": 35.1,
+  "deck0": {
+   "ossuary-lammergeier": 1,
+   "badger-trench-digger": 4,
+   "ent": 2,
+   "flagellant-vulture": 3,
+   "night-watchman": 3,
+   "tasmanian-devil": 3,
+   "raptor-fossil": 4
+  }
+ },
+ "mbc:69-2": {
+  "code": "31-2",
+  "map": "mbc",
+  "key": "69-2",
+  "deck": {
+   "pangolin-roller": 3,
+   "badger-trench-digger": 4,
+   "tasmanian-devil": 3,
+   "trilobite-fossil": 3,
+   "dire-wolf-fossil": 1,
+   "fire-hawk": 1
+  },
+  "why": "skull-vulture -1, ammonite-fossil -3, trilobite-fossil +3, fire-hawk +1",
+  "a0": 74.8,
+  "a": 72,
+  "target": 68.5,
+  "lo": 60.5,
+  "hi": 76.5,
+  "deck0": {
+   "pangolin-roller": 3,
+   "badger-trench-digger": 4,
+   "tasmanian-devil": 3,
+   "skull-vulture": 1,
+   "ammonite-fossil": 3,
+   "dire-wolf-fossil": 1
+  }
+ },
+ "mbc:69-3": {
+  "code": "31-3",
+  "map": "mbc",
+  "key": "69-3",
+  "deck": {
+   "ember-jackal": 3,
+   "pangolin-roller": 2,
+   "night-watchman": 3,
+   "skull-vulture": 4,
+   "ammonite-fossil": 4,
+   "raptor-fossil": 4
+  },
+  "why": "pangolin-roller -1, raptor-fossil +1",
+  "a0": 54.3,
+  "a": 62.3,
+  "target": 62.3,
+  "lo": 54.3,
+  "hi": 70.3,
+  "deck0": {
+   "ember-jackal": 3,
+   "pangolin-roller": 3,
+   "night-watchman": 3,
+   "skull-vulture": 4,
+   "ammonite-fossil": 4,
+   "raptor-fossil": 3
+  }
+ }
+}

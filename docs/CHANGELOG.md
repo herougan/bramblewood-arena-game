@@ -13,6 +13,15 @@
 - **Players:** a tap on a tab and the opening of a fight no longer build the whole card table again (5-10 ms here, 20-40 on a phone 4x slower; up to seven times in the session's first fight). The first download is 18 KB smaller: a depth picture nothing has read since 10-12 is out.
 - **Code:** `baseCardDefs` keeps the big layer (every card at the player's level) until the signature, a live edit or a save changes it; `invalidateCardDefs(true)` renews only a fight's own cards on top. `cheat2FightStart` asks for the table once. Test: `tests/opt14-2026-12-31.js`.
 - **Refers to:** (a) web.dev "Optimize long tasks" (from memory) · (b) Doherty threshold.
+## 2026-12-31 Package BALROAD18b (item 5): the PRO decks and the lists' own rules, Maps 5-40
+- **Players:** the PRO, Basic PRO and weak decks of all 41 maps with PRO fights are searched again on today's lists. On 87 fights a card the map did not bring plays one copy again, so a map's fights are its own cards' again. Map 53 pays the Rafflesia (back in play, 2/11), Map 55 the Malachite Golem; the first clears of 12-3, 65-1, 29-5 and 20-4 pay a card new on their map.
+- **Cards:** Tithe Collector, Flagellant Vulture and Chained Binturong lose the Devil tag (BALROAD18-6). A level bonus of Ur-Elk, Glass Octopus and Border Collie comes later (their levels were over the budget); Thunder Lizard sits in Pack 5.
+- **Fights** (BALROAD18-8): 13-8 The Stag-Lord and 14-A-3 Dart Frogs back to twice their Shield rule (41 -> 24, 40 -> 18) with new decks; Sunbittern Strider and Banded Sea Krait play in the fights that give them (18-6, 9-3); six showcases.
+- **Numbers**, main fights in band / within 10 / beyond 20 of 281, Maps 0-40: 255 / 272 / 0 -> 260 / 273 / 0 (400 games, seed 730041 both; picked on 7300, read on 9100). Maps 51-56, never tuned: 12 / 13 / 24 -> 18 / 19 / 14 of 47. PRO marks, 4,140 pairings of 40 games: the map's reference deck beats a PRO 43%, a Basic PRO 52%, a weak deck 93%.
+- **Rule** (`tools/lib/deck_rules.js`): the carried copies join the Rare share, the leader and the copy limits; `skirmish_pass.js apply` and the solver refuse a deck that breaks one.
+- **Tools:** `tools/balroad18/probake.js` (the three PRO searches), `easeshard.js` (the marks), `cmdshard.js` (any command) on GitHub's runners.
+- **Not in it:** Maps 0-4 (FOLD11 changes their cards and lists), the balance summary (bal13) and the full card power report (bal25), both after FOLD11.
+
 ## 2026-12-31 Package PLATFORM1: the game packed for other places (owner 12-30 19:06)
 - **Players of the site:** nothing changes.
 - **Elsewhere:** one tool (`python3 tools/build/release.py --target poki|crazygames|itch|android|ios|huawei|desktop`) packs the built game for a web portal, a phone or the desktop: only what ships, every file the game can ask for checked, each place's limits checked. A new player's first fight stands after 3.8 MB on a portal (Poki asks for under 8). The game's folder for PC / Mac went from 123 to 60 MB (staging art and admin files were in it).

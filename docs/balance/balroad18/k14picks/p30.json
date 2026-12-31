@@ -1,0 +1,82 @@
+{
+ "mtr:68-5": {
+  "code": "30-5",
+  "map": "mtr",
+  "key": "68-5",
+  "deck": {
+   "grindstone-boar": 3,
+   "bison-bulldozer": 4,
+   "barrow-leech-bat": 4,
+   "dire-wolf-fossil": 4,
+   "skull-vulture": 2,
+   "corpse-flower-beetle": 1
+  },
+  "why": "grindstone-boar -1, corpse-flower-beetle -2, dire-wolf-fossil +1, skull-vulture +2",
+  "a0": 43.3,
+  "a": 55.3,
+  "target": 51.5,
+  "lo": 43.5,
+  "hi": 59.5,
+  "deck0": {
+   "grindstone-boar": 4,
+   "bison-bulldozer": 4,
+   "corpse-flower-beetle": 3,
+   "barrow-leech-bat": 4,
+   "dire-wolf-fossil": 3
+  }
+ },
+ "mtr:68-7": {
+  "code": "30-7",
+  "map": "mtr",
+  "key": "68-7",
+  "deck": {
+   "sandstorm-roc": 4,
+   "grindstone-boar": 4,
+   "flagellant-vulture": 4,
+   "carrion-crow": 3,
+   "skull-vulture": 4,
+   "dune-packrat": 1
+  },
+  "why": "basalt-boar -3, skull-vulture +3, corpse-flower-beetle -1, dune-packrat +1",
+  "a0": 33.5,
+  "a": 28.8,
+  "target": 28.2,
+  "lo": 20.2,
+  "hi": 36.2,
+  "deck0": {
+   "sandstorm-roc": 4,
+   "basalt-boar": 3,
+   "grindstone-boar": 4,
+   "flagellant-vulture": 4,
+   "carrion-crow": 3,
+   "skull-vulture": 1,
+   "corpse-flower-beetle": 1
+  }
+ },
+ "mtr:68-1": {
+  "code": "30-1",
+  "map": "mtr",
+  "key": "68-1",
+  "deck": {
+   "bison-bulldozer": 4,
+   "carrion-crow": 3,
+   "dune-packrat": 1,
+   "sabretooth-fossil": 3,
+   "dire-wolf-fossil": 3
+  },
+  "why": "bison-bulldozer +1, corpse-flower-beetle -1",
+  "a0": 83.3,
+  "a": 78.8,
+  "target": 76.5,
+  "lo": 68.5,
+  "hi": 84.5,
+  "deck0": {
+   "bison-bulldozer": 3,
+   "carrion-crow": 3,
+   "dire-wolf-fossil": 3,
+   "sabretooth-fossil": 3,
+   "corpse-flower-beetle": 1,
+   "dune-packrat": 1
+  }
+ }
+}

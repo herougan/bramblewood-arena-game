@@ -1,0 +1,112 @@
+{
+ "mj:10-A-1": {
+  "code": "56-1",
+  "map": "mj",
+  "key": "10-A-1",
+  "deck": {
+   "hammerhead-shark": 2,
+   "mantis-shrimp": 1,
+   "coral-current-eel": 1,
+   "cleaner-wrasse": 4,
+   "moon-jelly": 1,
+   "giant-clam": 1
+  },
+  "why": "great-barracuda -2, cuttlefish-illusionist -2, reef-manta-glider -2, sea-turtle-elder -1, mantis-shrimp +1, coral-current-eel +1, cleaner-wrasse +4, giant-clam +1",
+  "a0": 96.7,
+  "a": 78.5,
+  "target": 76.1,
+  "lo": 68.1,
+  "hi": 84.1,
+  "deck0": {
+   "great-barracuda": 2,
+   "hammerhead-shark": 2,
+   "cuttlefish-illusionist": 2,
+   "reef-manta-glider": 2,
+   "moon-jelly": 1,
+   "sea-turtle-elder": 1
+  }
+ },
+ "mj:10-A-3": {
+  "code": "56-3",
+  "map": "mj",
+  "key": "10-A-3",
+  "deck": {
+   "cleaner-wrasse": 3,
+   "blue-ringed-octopus": 3,
+   "moon-jelly": 1,
+   "coral-current-eel": 1,
+   "hammerhead-shark": 2,
+   "reef-manta-glider": 1
+  },
+  "why": "coral-reef-shark -3, cuttlefish-illusionist -2, kraken-spawnling -1, humpback-elder -2, blue-ringed-octopus +3, moon-jelly +1, coral-current-eel +1, hammerhead-shark +2, reef-manta-glider +1",
+  "a0": 93,
+  "a": 61.5,
+  "target": 59.4,
+  "lo": 51.4,
+  "hi": 67.4,
+  "deck0": {
+   "cleaner-wrasse": 3,
+   "coral-reef-shark": 3,
+   "cuttlefish-illusionist": 2,
+   "kraken-spawnling": 1,
+   "humpback-elder": 2
+  }
+ },
+ "mj:10-A-4": {
+  "code": "56-4",
+  "map": "mj",
+  "key": "10-A-4",
+  "deck": {
+   "humpback-elder": 2,
+   "cuttlefish-illusionist": 2,
+   "hammerhead-shark": 4,
+   "moon-jelly": 1,
+   "giant-clam": 1,
+   "mantis-shrimp": 1,
+   "riptide-eel": 1
+  },
+  "why": "cleaner-wrasse -3, cuttlefish-illusionist -1, sea-turtle-elder -1, reef-shark -1, hammerhead-shark +4, moon-jelly +1, mantis-shrimp +1",
+  "a0": 80,
+  "a": 56,
+  "target": 51.1,
+  "lo": 43.1,
+  "hi": 59.1,
+  "deck0": {
+   "humpback-elder": 2,
+   "cleaner-wrasse": 3,
+   "cuttlefish-illusionist": 3,
+   "riptide-eel": 1,
+   "sea-turtle-elder": 1,
+   "reef-shark": 1,
+   "giant-clam": 1
+  }
+ },
+ "mj:10-A-5": {
+  "code": "56-5",
+  "map": "mj",
+  "key": "10-A-5",
+  "deck": {
+   "blue-ringed-octopus": 3,
+   "moon-jelly": 1,
+   "cleaner-wrasse": 2,
+   "reef-manta-glider": 4,
+   "shoal-shark": 4,
+   "giant-clam": 1,
+   "coral-current-eel": 1
+  },
+  "why": "mantis-shrimp -3, cleaner-wrasse +1, coral-reef-shark -4, humpback-elder -4, moon-jelly +1, reef-manta-glider +4, shoal-shark +4, giant-clam +1",
+  "a0": 97.2,
+  "a": 37.3,
+  "target": 31.1,
+  "lo": 23.1,
+  "hi": 39.1,
+  "deck0": {
+   "blue-ringed-octopus": 3,
+   "mantis-shrimp": 3,
+   "cleaner-wrasse": 1,
+   "coral-current-eel": 1,
+   "coral-reef-shark": 4,
+   "humpback-elder": 4
+  }
+ }
+}

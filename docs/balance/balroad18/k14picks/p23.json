@@ -1,0 +1,81 @@
+{
+ "mtp:62-5": {
+  "code": "23-5",
+  "map": "mtp",
+  "key": "62-5",
+  "deck": {
+   "shingle-urchin": 4,
+   "sea-hare": 4,
+   "rock-pool-starfish": 4,
+   "giant-clam": 1,
+   "tidepool-trapper-crab": 4,
+   "pincushion-urchin": 1
+  },
+  "why": "pincushion-urchin -3, limpet-clinger -3, sea-hare +1, giant-clam +1, tidepool-trapper-crab +4",
+  "a0": 66.8,
+  "a": 69.3,
+  "target": 61.9,
+  "lo": 53.9,
+  "hi": 69.9,
+  "deck0": {
+   "shingle-urchin": 4,
+   "pincushion-urchin": 4,
+   "rock-pool-starfish": 4,
+   "limpet-clinger": 3,
+   "sea-hare": 3
+  }
+ },
+ "mtp:62-1": {
+  "code": "23-1",
+  "map": "mtp",
+  "key": "62-1",
+  "deck": {
+   "rock-pool-starfish": 1,
+   "beluga": 1,
+   "tidepool-trapper-crab": 4,
+   "sea-hare": 4,
+   "cleaner-wrasse": 4,
+   "limpet-clinger": 1
+  },
+  "why": "rock-pool-starfish -3, limpet-clinger -2, pincushion-urchin -3, sea-hare +4, cleaner-wrasse +4",
+  "a0": 85,
+  "a": 85,
+  "target": 86.9,
+  "lo": 78.9,
+  "hi": 94.9,
+  "deck0": {
+   "rock-pool-starfish": 4,
+   "beluga": 1,
+   "limpet-clinger": 3,
+   "pincushion-urchin": 3,
+   "tidepool-trapper-crab": 4
+  }
+ },
+ "mtp:62-2": {
+  "code": "23-2",
+  "map": "mtp",
+  "key": "62-2",
+  "deck": {
+   "beluga": 2,
+   "sea-hare": 4,
+   "giant-clam": 4,
+   "shingle-urchin": 4,
+   "tide-pool-crab": 1,
+   "limpet-clinger": 1
+  },
+  "why": "beluga +1, tide-pool-crab -1",
+  "a0": 87.3,
+  "a": 79.3,
+  "target": 80.6,
+  "lo": 72.6,
+  "hi": 88.6,
+  "deck0": {
+   "beluga": 1,
+   "tide-pool-crab": 2,
+   "sea-hare": 4,
+   "limpet-clinger": 1,
+   "shingle-urchin": 4,
+   "giant-clam": 4
+  }
+ }
+}
