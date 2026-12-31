@@ -91,7 +91,7 @@ ok(moved.every(c=> Object.keys(c.levelSkills || {}).every(L=> +L >= 2 && +L <= 1
 const late3 = moved.filter(c=> Object.keys(c.levelSkills || {}).length >= 2 && Math.max(...Object.keys(c.levelSkills || {}).map(Number)) < 7).length, third = moved.filter(c=> Object.keys(c.levelSkills || {}).length >= 2).length;
 ok(third <= late3 + 3, `5. a third skill at Level 7+ is rare (${third - late3} of ${third})`);
 ok(moved.every(c=> !GEN.isOwner(Object.assign({}, c, {creatorNote: c.creatorNote.replace(/ 2026-11-18 LVL10.*$/, '')}))), '5. no owner-edited card had a skill moved');
-ok(moved.every(c=> T.budgetAt(c, 1, 1).ok || T.budgetAt(c, 1, 1).x1 / T.budgetAt(c, 1, 1).N <= 1.3), '5. the Level 1 re-fits stay in reach of N(1): ' + moved.filter(c=> !(T.budgetAt(c, 1, 1).ok || T.budgetAt(c, 1, 1).x1 / T.budgetAt(c, 1, 1).N <= 1.3)).map(c=> c.id + ' ' + (T.budgetAt(c, 1, 1).x1 / T.budgetAt(c, 1, 1).N).toFixed(2)).join(', '));
+{ const mv = moved.filter(c=> !KO10.FOLD11.includes(c.id)); /* 2026-12-31 (FOLD11): the owner's Millipede draws a card each turn at 3/14, 138% of N on purpose */ ok(mv.every(c=> T.budgetAt(c, 1, 1).ok || T.budgetAt(c, 1, 1).x1 / T.budgetAt(c, 1, 1).N <= 1.3), '5. the Level 1 re-fits stay in reach of N(1): ' + mv.filter(c=> !(T.budgetAt(c, 1, 1).ok || T.budgetAt(c, 1, 1).x1 / T.budgetAt(c, 1, 1).N <= 1.3)).map(c=> c.id + ' ' + (T.budgetAt(c, 1, 1).x1 / T.budgetAt(c, 1, 1).N).toFixed(2)).join(', ')); }
 
 // ---- 6. idempotent
 { const out = cp.execFileSync('node', [path.join(ROOT, 'tools', 'lvl10', 'gen_2026_11_18.js'), '--dry'], {encoding: 'utf8'}); // 2026-11-22 (TESTFIX4): FOLD8 (11-19) folded the owner's live Pika Hoarder row without a levelBonus; the generator would fill one, which is the

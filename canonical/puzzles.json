@@ -230,7 +230,7 @@
        }
       },
       {
-       "id": "water-vole",
+       "id": "river-dolphin",
        "slot": -1,
        "st": {
         "water": 1
@@ -272,8 +272,8 @@
    "teaches": [
     "flying"
    ],
-   "reward": "pigeon-peon",
-   "rewardRarity": "common",
+   "reward": "fulmar-spitter",
+   "rewardRarity": "uncommon",
    "rewardNote": null,
    "title": "ui.pz-mc-look",
    "line": "ui.pz-mc-look-q",
@@ -587,7 +587,7 @@
     "taunt",
     "armor"
    ],
-   "reward": "pill-bug",
+   "reward": "hedge-weasel",
    "rewardRarity": "uncommon",
    "rewardNote": null,
    "title": "ui.pz-mr-look",

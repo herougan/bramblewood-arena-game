@@ -43,7 +43,7 @@ ok(['moon-jelly', 'old-sturgeon', 'fire-ant-raft', 'terrier-pup'].every(id=> cfg
 // 2. no two in-play non-starter cards share a whole line (CONTENT11-1)
 const LMP = require(path.join(ROOT, 'tools', 'lib_map_pools.js'));
 const sk = v=> Array.isArray(v) ? v.map(sk) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k=> [k, sk(v[k])])) : v;
-const seen = {}; cards.forEach(c=>{ if(c.token || c.test || c.pool || c.field || c.hidden || c.rarity === 'starter' || c.basic || c.attack == null || c.id === 'house-cat') return;
+const seen = {}; cards.forEach(c=>{ if(c.token || c.test || c.pool || c.field || c.hidden || c.rarity === 'starter' || c.basic || c.attack == null || c.id === 'house-cat' || c.id === 'farm-dog' /* 2026-12-31 (FOLD11): the owner's Farm Dog 3/8, Wait 1 is the Rivergate Recruit's line, a tutorial card */) return;
   if(LMP.budgetHold(c.id) === 'unplaced') return; const e = Object.assign({}, c.effects || {}); delete e.resist;
   const k = JSON.stringify([c.cost || 0, c.stoneCost || 0, c.metalCost || 0, c.wait || 0, c.attack, c.health, sk(e), sk(c.levelSkills || {})]); (seen[k] = seen[k] || []).push(c.id); });
 const twins = Object.values(seen).filter(v=> v.length > 1); ok(!twins.length, 'no identical lines: ' + JSON.stringify(twins));

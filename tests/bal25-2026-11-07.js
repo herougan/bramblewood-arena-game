@@ -67,7 +67,7 @@ ok(rows.every(r=> r.byPhase && ['cycle', 'day', 'night'].reduce((s, k)=> s + r.b
 ok(rows.every(r=> RAW[r.id].rarity === r.rarity || r.rarity === null), 'card data untouched: the report\'s rarity is the card\'s');
 // advanced
 // 2026-12-04 (CARDPOW3): the advanced pass plays the Maps 0-20 rows; extra rows fold in against that pool (CARDPOW1), so they are not counted
-{ const A = rep.advanced; ok(A && A.topShare === 0.4 && A.complete === true && A.measured === rows.length, 'advanced pass complete, top 40% (' + (A && A.measured) + ' of ' + rows.length + ')');
+{ const A = rep.advanced; ok(A && A.topShare === 0.4 && A.complete === true && (A.measured === rows.length || A.measured === allRows.length) /* 2026-12-31 (FOLD11): one sharded --scope=all run plays the advanced pass for every card, the Maps 0-20 rows among them */ && rows.every(r=> r.lowSample || r.advRate != null), 'advanced pass complete, top 40% (' + (A && A.measured) + ' of ' + rows.length + ')');
   ok(A.poolCards === 20 && !A.restFrom, 'advanced opponent recorded: 20 top-pool cards (2026-11-10 BAL34, BAL25-1 b; was 5 + the field)');
   ok(JSON.parse(read('docs/balance/bal25/adv-calibration-2026-11-07.json')).rows.some(r=> /picked/.test(r.opponent)), 'the calibration of the mix is committed');
   const elig = rows.filter(r=> r.winRate != null && r.played >= 20);

@@ -7,7 +7,20 @@
 - **Faster:** Codex, Camp and Shop no longer wait behind the old curtain. One run on a phone at 4x CPU, page shown: Codex 781 -> 360 ms, Camp 627 -> 318, Shop 662 -> 271; overlay gone: 1951 -> 965, 1213 -> 831, 1284 -> 942 (most of what is left is the page's own drawing). The Arena had no opening (231 ms) and now takes 383 ms to show, gone at 999. The Premium shop, Nest, Stomping Grounds and Inventory keep their own curtains. Nothing plays at first start.
 - **Refers to:** (a) Hearthstone, the interface is a physical object · (b) Disney's 12 principles (anticipation, staging, timing); Doherty threshold.
 - **Code:** `PAGE_OPEN` in `bramblewood-ui-places.js` (one table: motion and cue per page), read in `P.enter` from switchTab's hook. Test: `tests/visui1-2026-12-31.js`; uifx1, ui52 and uisweep3 adapted. Not added to the Effects Lab.
+## 2026-12-31 Package FOLD11: your own card edits are in the game (saved in the live editor 12-27 to 12-31)
+- **Your cards, as you set them:** House Cat 4/5 and Farm Dog 3/8, both Wait 1; Duck Paddler 2/9, Wait 1; Chipmunk 2/7; Honey Bee 1/4, Diurnal, flies from Level 1; Wood Ant draws from Level 0; Field Vole 2/5; Pigeon Peon 2/7 Foraging; Fiddler Crab Swarm without Crab Claws; Song Thrush 1/8 Nursing 2, Inspiring 1; Lucky Hopper 3/4 without Guardian; Springtail heals 3 when it arrives; Millipede draws a card each turn; Pill Bug hardens when hit.
+- **Your lists:** Field Vole and Pigeon Peon on Map 0; Forager Ant, Bee Drone, Springtail, Millipede, Pill Bug, Chipmunk and Wood Ant on Map 1; Sanderling on Map 2.
+- **Moved on** (FOLD11-1): Mole Cricket Megaphone to The Morel Hollow (7-1's reward), Hazel Coppice to Redwood Giants, Collector Urchin (1/10) to Coral Current, Water Vole to Gatorback Swamp. The Millipede is 1-5's reward. Windfall Orchard gets the Hawthorn Shieldbug as its defender. Two puzzles give the Fulmar and the Hedge Weasel.
+- **Fights:** 37 decks of Maps 0-6, 8, 11, 12 and 16 are legal on the new lists; every PRO and BPRO deck of Maps 0-40 is rebuilt; Map 0 shows one new skill a fight (Regeneration, Swarm, Foraging, Cure). 2-1 plays 13 cards (was 20), 3-2 15 (was 11).
+- **Numbers:** road measured on his cards, 400 games a fight: Maps 0-40 266 of 281 in band, 278 within 10, none beyond 20; Maps 0-6 all within 10 of the target but The Grotto Keeper (54.5, target 67.5, so before this package too). By the standing card power measure (400 games) Song Thrush 93, Bee Drone 89 and Pigeon Peon 75 stand far above their bands, Honey Bee 12 and Wood Ant 17 below; his fine tuning, nothing changed.
+- **Checks:** his cards sit on one owner list (`tests/lib/known-out-of-band.js` FOLD11) that the budget, premiere and level checks read; the re-fit never touches them.
 
+## 2026-12-31 Package MATERIA2: materials are glowing icons, not cards (owner 12-27 item 2)
+- **Players:** a material is its picture on a plate with a still glowing border, its count on it: five families, each its own shape and colour (fire pointed hexagon orange, water circle blue, grove leaf green, earth octagon sand, arcane star violet). The same in the Chest, the Blacksmith and its costs, the Materia bench and sockets, a card's gem, chest slots, results and the raid's ink. A tap says the name and the use.
+- **In a fight:** an Iron Shard drop (1 in 200, unchanged) rises from where the unit fell and flies to a count at the top of the field (about 1.4 s; a tap skips; reduced motion: the count alone; Effects None: nothing).
+- **Card form** is only for a caller that asks (`cardTileHTML(d, {asCard:true})`: a booster or arcade puzzle that hands one out; none does today). Equipment stays a card.
+- **Code:** one drawing, `matIconHTML` (arena_app.js, MATERIA2 block). Tests: `materia2`. Pictures: `docs/design/materia2/`.
+- **Refers to:** (a) Final Fantasy VII's materia · (b) recognition over recall (Nielsen).
 ## 2026-12-31 Package OPT19: the first visit reads two sheets of symbols, not seven
 - **Players:** a new player's first minute loads 171 KB of symbols instead of 587: the first sheet now holds every symbol of the way in (name, sides, first fights, the tips on Home), and later sheets come when one of their symbols shows, never in line with the start. A message no longer lies over the buttons of an open window (the pack opening over the village).
 - **Packed games:** a language is one file again (12 files fewer: itch.io takes 1,000).
@@ -64,6 +77,14 @@
 - **Tools:** `tools/balroad18/probake.js` (the three PRO searches), `easeshard.js` (the marks), `cmdshard.js` (any command) on GitHub's runners.
 - **Not in it:** Maps 0-4 (FOLD11 changes their cards and lists), the balance summary (bal13) and the full card power report (bal25), both after FOLD11.
 
+## 2026-12-31 Package DECKFIT1: a deck over a copy limit fits itself
+- **Players:** when a card in your saved deck became rarer (19 cards did today) or a copy is gone, you no longer have to hunt for it before the next fight: the spare copies come out, your strongest cards for the same or less Lumber go in, and one line names both. If you own nothing that fits, you get the warning as before.
+- **Code:** `deckRefit` in `deckSizeOkOrWarn` (clampDeckToLimits, swapStrength). Test: `tests/deckfit1-2026-12-31.js`.
+- **Refers to:** (a) Hearthstone, a deck with a rotated card offers its replacement (from memory) · (b) Error recovery (Nielsen 9).
+## 2026-12-31 Package OPT14: the card table is built once
+- **Players:** a tap on a tab and the opening of a fight no longer build the whole card table again (5-10 ms here, 20-40 on a phone 4x slower; up to seven times in the session's first fight). The first download is 18 KB smaller: a depth picture nothing has read since 10-12 is out.
+- **Code:** `baseCardDefs` keeps the big layer (every card at the player's level) until the signature, a live edit or a save changes it; `invalidateCardDefs(true)` renews only a fight's own cards on top. `cheat2FightStart` asks for the table once. Test: `tests/opt14-2026-12-31.js`.
+- **Refers to:** (a) web.dev "Optimize long tasks" (from memory) · (b) Doherty threshold.
 ## 2026-12-31 Package PLATFORM1: the game packed for other places (owner 12-30 19:06)
 - **Players of the site:** nothing changes.
 - **Elsewhere:** one tool (`python3 tools/build/release.py --target poki|crazygames|itch|android|ios|huawei|desktop`) packs the built game for a web portal, a phone or the desktop: only what ships, every file the game can ask for checked, each place's limits checked. A new player's first fight stands after 3.8 MB on a portal (Poki asks for under 8). The game's folder for PC / Mac went from 123 to 60 MB (staging art and admin files were in it).

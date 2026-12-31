@@ -87,7 +87,7 @@ pool.forEach(c=>{
   // 2026-11-18 (TESTFIX): a card the redesign (OWN-1117-3) or a later dated edit re-set has left its pool-era slot, rarity and note numbers behind
   const RD = redesigned(c.id, '2026-11-07');
   const b = T.budget(c), hold = b.ok || QUEUE.has(c.id) ? '' : LMP.budgetHold(c.id); if(hold) HELD[hold].push(c.id);
-  ok(b.ok || QUEUE.has(c.id) || !!hold || C12FOLD.has(c.id) /* CONTENT12: the owner's live cards as he set them, his call CONTENT12-1 */, `2. ${c.id}: inside budget v3 (2A+H+S ${b.x1} < N ${b.N}, A·H+S ${b.x2} < ${b.N2}) or on the post-balance queue`);
+  ok(b.ok || QUEUE.has(c.id) || !!hold || require('./lib/known-out-of-band.js').FOLD11.includes(c.id) /* 2026-12-31 (FOLD11): the owner's own redesigns */ || C12FOLD.has(c.id) /* CONTENT12: the owner's live cards as he set them, his call CONTENT12-1 */, `2. ${c.id}: inside budget v3 (2A+H+S ${b.x1} < N ${b.N}, A·H+S ${b.x2} < ${b.N2}) or on the post-balance queue`);
   if(QUEUE.has(c.id) && !C12FOLD.has(c.id) && !RD) ok(!b.ok, `2. ${c.id}: queued for the post-balance step and still over (the queue is current)`);
   ok(!b.missing.length, `2. ${c.id}: every skill has a cost entry (${b.missing})`);
   ok(RD || RR.roadRarityOk(c.rarity, numOf(c.poolMap), 'skirmish'), `2. ${c.id}: ${c.rarity} within the Map ${numOf(c.poolMap)} skirmish cap (${RR.roadRarityCap(numOf(c.poolMap), 'skirmish')})`);
