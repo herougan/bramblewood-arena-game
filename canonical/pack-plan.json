@@ -521,15 +521,6 @@
       }
      },
      {
-      "id": "gravel-mole",
-      "why": "The Hollow Kin's gravel digger (Delivery of Stone): the lore's Stone maker for the caves",
-      "budget": {
-       "map": 8,
-       "use": 98,
-       "verdict": "ok"
-      }
-     },
-     {
       "id": "ghost-crayfish",
       "why": "Blind cave crayfish (Armor, Regen): a deep-cave wall",
       "budget": {
@@ -627,7 +618,7 @@
      }
     ]
    },
-   "proposedCount": 71
+   "proposedCount": 70
   },
   "gold": {
    "kind": "shop",
@@ -638,7 +629,7 @@
    "todayRule": "Pack 3: first map list on Maps 14-20, plus pack-extras \"3\" (empty)",
    "zone": "C",
    "current": {
-    "count": 86,
+    "count": 87,
     "cards": [
      "acacia-giraffe",
      "antlion-pit",
@@ -698,7 +689,6 @@
      "marula-elephant",
      "marula-monkey",
      "moray-ambusher",
-     "nautiloid",
      "newt-doctor",
      "nurse-shark",
      "pale-oryx",
@@ -720,16 +710,18 @@
      "skull-vulture",
      "snapgun-shrimp",
      "stoat-cutthroat",
+     "stoneheart-golem",
      "swordfish-spearman",
      "tidefolk-harpooner",
      "tsetse-drainer",
      "velvet-worm",
+     "war-panther",
      "warhorse-charger",
      "yellow-bellied-sea-snake"
     ]
    },
    "inProposedZone": {
-    "count": 69,
+    "count": 71,
     "cards": [
      "acacia-giraffe",
      "antlion-pit",
@@ -796,9 +788,11 @@
      "skull-vulture",
      "snapgun-shrimp",
      "stoat-cutthroat",
+     "stoneheart-golem",
      "tidefolk-harpooner",
      "tsetse-drainer",
      "velvet-worm",
+     "war-panther",
      "warhorse-charger"
     ]
    },
@@ -930,7 +924,7 @@
      }
     ]
    },
-   "proposedCount": 79
+   "proposedCount": 81
   },
   "mystery": {
    "kind": "shop",
@@ -969,10 +963,11 @@
    "todayRule": "PACKFAC1 (2026-12-16): pool 97 = every card of Packs 1-5 plus the 8 Hamper cards (pool 98); 5 cards, 135 Maple Leaves, Pack 6 odds; sold and shown first once Map 41 is cleared",
    "zone": null,
    "current": {
-    "count": 411,
+    "count": 415,
     "cards": [
      "acacia-giraffe",
      "acorn-pelter-squirrel",
+     "adder-ambusher",
      "alligator-gar",
      "alpha-howler",
      "alpine-avalanche",
@@ -1090,6 +1085,7 @@
      "fen-mink",
      "fennec-fox",
      "feral-tomcat",
+     "feral-tuskboar",
      "fiddler-crab-swarm",
      "field-crow",
      "field-mouse",
@@ -1336,6 +1332,7 @@
      "star-nosed-mole",
      "static-bat",
      "stoat-cutthroat",
+     "stoneheart-golem",
      "subterraneaner",
      "sulfur-cinder-moth",
      "swamp-alligator",
@@ -1369,6 +1366,7 @@
      "turtle-bastion",
      "vampire-bat",
      "velvet-worm",
+     "war-panther",
      "warhorse-charger",
      "warren-scout",
      "water-shrew",
@@ -1388,7 +1386,7 @@
     "add": [],
     "remove": []
    },
-   "proposedCount": 411
+   "proposedCount": 415
   },
   "pack4": {
    "kind": "unsold",
@@ -1397,9 +1395,10 @@
    "todayRule": "first map list on Maps 21-27; no shop pack sells pool 4, its cards come only from the card drop, the base reward track and raid claims (pool \"basic\"), from Map 21",
    "zone": "D",
    "current": {
-    "count": 94,
+    "count": 96,
     "cards": [
      "acorn-pelter-squirrel",
+     "adder-ambusher",
      "ammonite-fossil",
      "apollo-butterfly",
      "arctic-tern",
@@ -1425,6 +1424,7 @@
      "coral-reef-shark",
      "dam-keeper-beaver",
      "dire-wolf-fossil",
+     "feral-tuskboar",
      "field-mouse",
      "firetail-trickster",
      "fruit-bat-familiar",
@@ -1496,9 +1496,10 @@
     ]
    },
    "inProposedZone": {
-    "count": 228,
+    "count": 231,
     "cards": [
      "acorn-pelter-squirrel",
+     "adder-ambusher",
      "alley-cat",
      "alpha-howler",
      "alpine-avalanche",
@@ -1561,6 +1562,7 @@
      "ember-revenant",
      "ember-wisp",
      "eyrie-warden",
+     "feral-tuskboar",
      "field-mouse",
      "firefly-swarm",
      "firetail-trickster",
@@ -1630,6 +1632,7 @@
      "musk-ox-calf",
      "musk-ox-matriarch",
      "narwhal-lancer",
+     "nautiloid",
      "nene-goose",
      "night-monkey-lookout",
      "night-watchman",
@@ -1733,7 +1736,7 @@
     "remove": [],
     "note": "Maps 21-27: not tuned now (owner 11-06, BAL17-2: Maps 0-20 only)."
    },
-   "proposedCount": 228
+   "proposedCount": 231
   },
   "otters": {
    "kind": "faction",
@@ -2148,12 +2151,12 @@
    "title": "Bramble Archivist",
    "tier": "Silver",
    "factionCardsToday": 1,
-   "card": "adder-ambusher",
+   "card": "shoebill",
    "budgetMap": 8,
-   "why": "Adder Ambusher: a card nothing else gives out, in budget at Map 8 (was Owl Fletcher, now found elsewhere or over budget)",
+   "why": "Shoebill: a card nothing else gives out, in budget at Map 8 (was Adder Ambusher, on the lists of Maps 26 and 31 since 2026-12-31, BALROAD18)",
    "budget": {
     "map": 8,
-    "use": 95,
+    "use": 97,
     "verdict": "ok"
    }
   },
@@ -2267,9 +2270,9 @@
   "sourcesToday": {
    "faction": 85,
    "skirmish-unique": 152,
-   "pack": 392,
+   "pack": 396,
    "base": 25,
-   "none": 222,
+   "none": 218,
    "reward": 16,
    "pack-unique": 27,
    "starter": 18,
@@ -2278,9 +2281,9 @@
   "sourcesProposed": {
    "faction": 86,
    "skirmish-unique": 152,
-   "pack": 420,
+   "pack": 425,
    "base": 25,
-   "none": 196,
+   "none": 191,
    "achievement": 17,
    "pack-unique": 20,
    "starter": 18,
@@ -2299,18 +2302,18 @@
    "silver": {
     "now": 68,
     "inProposedZone": 64,
-    "add": 9,
+    "add": 8,
     "remove": 4,
     "movedIn": 1,
-    "proposed": 71
+    "proposed": 70
    },
    "gold": {
-    "now": 86,
-    "inProposedZone": 69,
+    "now": 87,
+    "inProposedZone": 71,
     "add": 13,
     "remove": 1,
     "movedIn": 0,
-    "proposed": 79
+    "proposed": 81
    },
    "mystery": {
     "now": 10,
@@ -2320,19 +2323,19 @@
     "proposed": 10
    },
    "world1": {
-    "now": 411,
+    "now": 415,
     "add": 0,
     "remove": 0,
     "movedIn": 0,
-    "proposed": 411
+    "proposed": 415
    },
    "pack4": {
-    "now": 94,
-    "inProposedZone": 228,
+    "now": 96,
+    "inProposedZone": 231,
     "add": 0,
     "remove": 0,
     "movedIn": 0,
-    "proposed": 228
+    "proposed": 231
    },
    "otters": {
     "now": 35,
@@ -2432,8 +2435,8 @@
     "takin",
     "giant-otter"
    ],
-   "onNoList": "166 cards (ids under sources, flag \"unobtainable: on no map list\")",
-   "afterProposal": 196
+   "onNoList": "162 cards (ids under sources, flag \"unobtainable: on no map list\")",
+   "afterProposal": 191
   },
   "skirmishUniqueInPack": {
    "today": [],
@@ -2527,12 +2530,6 @@
     "pack": "silver"
    },
    {
-    "fight": "mcq:64-1",
-    "id": "gravel-mole",
-    "fightZone": "D",
-    "pack": "silver"
-   },
-   {
     "fight": "mbs:65-1",
     "id": "dhole-runner",
     "fightZone": "D",
@@ -2544,7 +2541,7 @@
    "note": "starting-deck cards with no other source: the one starting copy is all a player can ever hold",
    "ids": []
   },
-  "unsoldPack4": 94,
+  "unsoldPack4": 96,
   "awaitingSourceInProposal": [],
   "budgetOverInProposal": [
    "gangrenous-leech (bronze, Map 1, 118%)",
@@ -2562,7 +2559,6 @@
    "marsh-mallow-hare (bronze: today pack)",
    "fungus-gnat-cloud (bronze: today pack)",
    "guano-beetle (silver: today pack)",
-   "gravel-mole (silver: today pack)",
    "ghost-crayfish (silver: today pack)",
    "baby-bat (silver: today pack)",
    "sea-hare (silver: today pack)",
@@ -2578,7 +2574,8 @@
    "scree-goat (gold: today pack)",
    "crimson-wing-drumcaller (hummingbirds: today faction)",
    "warren-scout (achievement: today pack)",
-   "eagle-diver (achievement: today pack)"
+   "eagle-diver (achievement: today pack)",
+   "shoebill (achievement: today pack)"
   ]
  },
  "sources": {
@@ -2834,9 +2831,19 @@
    "flag": "unobtainable: on a map list (an enemy card only)"
   },
   "war-panther": {
-   "source": "none",
-   "where": [],
-   "flag": "unobtainable: on no map list"
+   "source": "pack",
+   "where": [
+    "pack:gold",
+    "pack:world1",
+    "list:m5@17"
+   ],
+   "proposed": {
+    "source": "pack",
+    "where": [
+     "pack:gold",
+     "list:m5@17"
+    ]
+   }
   },
   "bramblewood-macaque": {
    "source": "pack",
@@ -3045,9 +3052,19 @@
    "flag": "unobtainable: on no map list"
   },
   "stoneheart-golem": {
-   "source": "none",
-   "where": [],
-   "flag": "unobtainable: on no map list"
+   "source": "pack",
+   "where": [
+    "pack:gold",
+    "pack:world1",
+    "list:m5@17"
+   ],
+   "proposed": {
+    "source": "pack",
+    "where": [
+     "pack:gold",
+     "list:m5@17"
+    ]
+   }
   },
   "gale-sprite": {
    "source": "none",
@@ -3641,15 +3658,21 @@
    }
   },
   "adder-ambusher": {
-   "source": "none",
-   "where": [],
+   "source": "pack",
+   "where": [
+    "pack:pack4",
+    "pack:world1",
+    "list:mcq@26",
+    "list:mbc@31"
+   ],
    "proposed": {
-    "source": "achievement",
+    "source": "pack",
     "where": [
-     "achievement:collector_100"
+     "pack:pack4",
+     "list:mcq@26",
+     "list:mbc@31"
     ]
-   },
-   "flag": "unobtainable: on no map list"
+   }
   },
   "constrictor-coil": {
    "source": "pack",
@@ -4953,9 +4976,19 @@
    }
   },
   "feral-tuskboar": {
-   "source": "none",
-   "where": [],
-   "flag": "unobtainable: on no map list"
+   "source": "pack",
+   "where": [
+    "pack:pack4",
+    "pack:world1",
+    "list:mtr@30"
+   ],
+   "proposed": {
+    "source": "pack",
+    "where": [
+     "pack:pack4",
+     "list:mtr@30"
+    ]
+   }
   },
   "ravenous-wolverine": {
    "source": "skirmish-unique",
@@ -11529,7 +11562,6 @@
    "proposed": {
     "source": "pack",
     "where": [
-     "pack:silver",
      "pack:pack4",
      "first-clear:mcq:64-1",
      "list:mcm@48",
@@ -11940,12 +11972,15 @@
   "nautiloid": {
    "source": "pack",
    "where": [
-    "pack:gold",
-    "pack:world1"
+    "pack:world1",
+    "list:mkf@33"
    ],
    "proposed": {
-    "source": "none",
-    "where": []
+    "source": "pack",
+    "where": [
+     "pack:pack4",
+     "list:mkf@33"
+    ]
    }
   },
   "pistol-shrimp": {
@@ -12084,8 +12119,10 @@
     "pack:world1"
    ],
    "proposed": {
-    "source": "none",
-    "where": []
+    "source": "achievement",
+    "where": [
+     "achievement:collector_100"
+    ]
    }
   },
   "hoatzin": {

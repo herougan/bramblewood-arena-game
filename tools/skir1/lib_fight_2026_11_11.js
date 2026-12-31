@@ -45,10 +45,9 @@ function fight(m, n) {
   const keep = new Map(); // id -> at least these copies
   firstAll.filter(id => old[id]).forEach(id => keep.set(id, 1));
   const list = LP.fightPool(poolsCache, m.id, m.sub ? m.parent : null) || new Set();
-  // 2026-12-31 (BALROAD18): SKLEAD1, a skirmish's named leader need not stay in its deck; nor a named leader whose card has left the map's list (9-7's Vampire Bat): it still leads
-  const leadOut = require('../lib/deck_rules.js').leaderRule(G, m.id, n) || (Array.isArray(n.leaders) && L0.length > 0 && L0.every(id => !list.has(id) && !own.includes(id)));
-  if (!leadOut) L0.filter(id => old[id]).forEach(id => keep.set(id, 1));
-  if (n.showcase && old[n.showcase] && !(leadOut && L0.includes(n.showcase))) keep.set(n.showcase, 1);
+  const leadOut = require('../lib/deck_rules.js').leaderRule(G, m.id, n); // 2026-12-31 (BALROAD18): SKLEAD1, a skirmish's named leader stays in its deck only as 3 or more copies
+  L0.filter(id => old[id] && (!leadOut || old[id] >= 3)).forEach(id => keep.set(id, leadOut ? 3 : 1));
+  if (n.showcase && old[n.showcase] && !(leadOut && L0.includes(n.showcase) && old[n.showcase] < 3)) keep.set(n.showcase, Math.max(1, keep.get(n.showcase) || 0));
   Object.entries(KEEP_MIN[n.key] || {}).forEach(([id, k]) => keep.set(id, k));
   [...keep.keys()].filter(id => stoneOut(id) || cutOut(id)).forEach(id => keep.delete(id));
   const stoneLeader = !explicit && L0.some(id => stoneOut(id) || cutOut(id)); // a Stone or out-of-play leader leaves: the Auto leader is free
