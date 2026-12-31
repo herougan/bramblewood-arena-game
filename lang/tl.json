@@ -7535,5 +7535,6 @@
  "This page cannot keep your progress: it ends when you close the game.": "Hindi maitatabi ng pahinang ito ang progreso mo: mawawala ito pagsara mo ng laro.",
  "You play as a guest. Your progress stays on this device.": "Naglalaro ka bilang bisita. Nasa device na ito ang progreso mo.",
  "Online play is not part of this version.": "Wala sa bersyong ito ang online na laro.",
- "That email and password do not match. Signed up with Google? Add a password on our website first (Profile).": "Hindi tugma ang email at password. Nag-sign up gamit ang Google? Magdagdag muna ng password sa website namin (Profile)."
+ "That email and password do not match. Signed up with Google? Add a password on our website first (Profile).": "Hindi tugma ang email at password. Nag-sign up gamit ang Google? Magdagdag muna ng password sa website namin (Profile).",
+ "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}.": "Sobra ang kopya ng isang card sa deck mo at tama na ulit ito. Inalis: {out}. Idinagdag: {in}."
 }

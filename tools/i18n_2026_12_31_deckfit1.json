@@ -1,0 +1,15 @@
+{"tx": {
+ "toast.df1-refit": {"en": "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}.",
+  "fr": "Ton deck avait trop d’exemplaires d’une carte et respecte à nouveau les limites. Retiré : {out}. Ajouté : {in}.",
+  "de": "Dein Deck hatte zu viele Exemplare einer Karte und passt jetzt wieder. Raus: {out}. Rein: {in}.",
+  "es": "Tu mazo tenía demasiadas copias de una carta y vuelve a cumplir el límite. Fuera: {out}. Dentro: {in}.",
+  "it": "Il tuo mazzo aveva troppe copie di una carta e ora rientra nei limiti. Fuori: {out}. Dentro: {in}.",
+  "pt": "O teu baralho tinha cópias a mais de uma carta e já respeita o limite. Saiu: {out}. Entrou: {in}.",
+  "tl": "Sobra ang kopya ng isang card sa deck mo at tama na ulit ito. Inalis: {out}. Idinagdag: {in}.",
+  "ta": "உங்கள் டெக்கில் ஒரு அட்டையின் நகல்கள் அதிகமாக இருந்தன; இப்போது சரியாகிவிட்டது. வெளியே: {out}. உள்ளே: {in}.",
+  "id": "Dek-mu punya terlalu banyak salinan satu kartu dan sekarang pas lagi. Keluar: {out}. Masuk: {in}.",
+  "zh-Hans": "你的牌组里有一张卡超出了张数上限，现已调整好。移出：{out}。加入：{in}。",
+  "zh-Hant": "你的牌組裡有一張卡超出了張數上限，現已調整好。移出：{out}。加入：{in}。",
+  "ja": "デッキに枚数の上限を超えたカードがあったので、直しました。外したカード：{out}。入れたカード：{in}。",
+  "ko": "덱에 매수 제한을 넘은 카드가 있어 다시 맞췄어요. 뺀 카드: {out}. 넣은 카드: {in}."}
+}}

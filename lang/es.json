@@ -7535,5 +7535,6 @@
  "This page cannot keep your progress: it ends when you close the game.": "Esta página no puede guardar tu progreso: termina al cerrar el juego.",
  "You play as a guest. Your progress stays on this device.": "Juegas como invitado. Tu progreso se queda en este dispositivo.",
  "Online play is not part of this version.": "El juego en línea no está en esta versión.",
- "That email and password do not match. Signed up with Google? Add a password on our website first (Profile).": "Ese correo y esa contraseña no coinciden. ¿Te registraste con Google? Añade antes una contraseña en nuestra web (Perfil)."
+ "That email and password do not match. Signed up with Google? Add a password on our website first (Profile).": "Ese correo y esa contraseña no coinciden. ¿Te registraste con Google? Añade antes una contraseña en nuestra web (Perfil).",
+ "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}.": "Tu mazo tenía demasiadas copias de una carta y vuelve a cumplir el límite. Fuera: {out}. Dentro: {in}."
 }
