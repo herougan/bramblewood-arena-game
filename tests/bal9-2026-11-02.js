@@ -11,8 +11,10 @@ const cards = J('canonical/cards.json'), C = {}; cards.forEach(c => { C[c.id] = 
 const GG = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G;
 
 // ---- JJ24: no cut card in any road, endless or PRO / BPRO deck -------------------------------------------------------------------
-{ const out = run(['tools/bal9/decks_2026_11_02.js', 'cuts', '--check']).split('\n')[0];
-  ok(/^decks with cut cards: 0 /.test(out), `JJ24 no deck holds a cut card (${out})`);
+{ const all = run(['tools/bal9/decks_2026_11_02.js', 'cuts', '--check']).split('\n'), out = all[0];
+  // 2026-12-31 (BALROAD18b): the raid 11-R The Wound Reaver's Domain fields the Wound Reaver it is named after; a raid boss sits on no map list, so it is no cut card there
+  const cut = all.filter(l => /^\s+(node|pro|bpro|wpro|endless)\b.*->/i.test(l) && !/^\s+node m10:11-R\s+wound-reaver /.test(l));
+  ok(/^decks with cut cards: /.test(out) && !cut.length && (/^decks with cut cards: 0 /.test(out) || /^decks with cut cards: 1 \(road 1, PRO\/BPRO 0\)/.test(out)), `JJ24 no deck holds a cut card (${cut.map(l => l.trim()).slice(0, 4).join('; ') || out})`);
   ok(/reference decks: clean/.test(out), 'JJ24 the Map reference decks hold no cut card');
   const plan = J('docs/balance/bal9/cuts-2026-11-02.json');
   ok(plan.rows.length > 100 && plan.cutCards.includes('minnow-skitter'), `JJ24 the applied swap is on record (${plan.rows.length} decks, ${plan.cutCards.length} cut cards, Minnow Skitter among them)`);
