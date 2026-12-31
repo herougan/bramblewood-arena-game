@@ -1,3 +1,12 @@
+## 2026-12-31 Package VILLAGE2, step 2: the village answers (owner 12-30 17:42)
+- **Players:** a place you won is yours to open. Tap "Open the Market": the ropes fall, the stall goes up in three knocks, its sign swings, the path reaches the door, and its keeper says a first line where the Fight bar was, with one answer that goes in. A keeper you just met on the road does not say hello twice: the house goes up at home, then you go in.
+- **A new age** plays when you come home, once each, four in the whole game: dusk falls, the paths are laid anew, lamps and flowers rise from the far end of the road, every house hops, and a banner names it ("The Estate. The land is yours."), with falling leaves. A place that grew springs up in its new shape.
+- **First visits:** a new player's leaves part and the fire catches; an old save finds everything standing, and one light runs down the road from house to house.
+- **It never holds you up:** any tap ends a moment and still does what it hit; one big moment a visit, the rest wait; nothing plays by itself after a lost fight; each is noted as seen before its first frame. Reduced motion and Effects "None" show the end at once.
+- **Your level** is a ring round your picture with the number on a wooden tag; it grows once after a fight that gave XP.
+- **The energy cost** sits in a dark coin on every Fight button (village, road, results, fight sheet): the yellow sign was lost on the yellow. VILLAGE2-4.
+- **Refers to:** (a) Hearthstone Mercenaries' village, Darkest Dungeon's hamlet, Clash Royale's level badge · (b) Peak-end rule, goal gradient, visibility of system status (Nielsen). Read first: `docs/knowledge/fanfare.md`, `village-hub.md`.
+- **Code:** `vlPlay`, `vlOpening`, `vlGreet`, `vlComeOfAge`, `vlGrow`, `vlFirst`, `vlWelcome` in `bramblewood-village.js`; `villageDoor`, `villageLost`, `villageLevel` in `arena_app.js`. Test: `tests/village2-2026-12-31.js`. Pictures: `docs/design/village2/` (`strip.js` makes the strips).
 ## 2026-12-31 Package OPT19: the first visit reads two sheets of symbols, not seven
 - **Players:** a new player's first minute loads 171 KB of symbols instead of 587: the first sheet now holds every symbol of the way in (name, sides, first fights, the tips on Home), and later sheets come when one of their symbols shows, never in line with the start. A message no longer lies over the buttons of an open window (the pack opening over the village).
 - **Packed games:** a language is one file again (12 files fewer: itch.io takes 1,000).
