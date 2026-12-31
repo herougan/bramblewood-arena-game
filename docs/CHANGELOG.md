@@ -1,3 +1,10 @@
+## 2026-12-31 Package LAG6: opening a page (owner 12-30 23:58)
+- **Players:** pages open sooner. The first tap on the Shop answers after 42 ms instead of 173 (it worked out every pack's cards twenty times), on the Codex after 133 instead of 283 (one run each on the test machine; a weak phone takes about four times that).
+- **Page changes:** the page you leave is no longer laid out once more, the map's name bar is not measured while the map is away, the Energy count asks for a button without laying the page out, and the Codex remembers its sleeve's proportions on the device.
+- **Admin, card editor:** each change of the form redraws in less than half the time (another card 169 to 73 ms, the tick box 126 to 55, a new skill 213 to 79): the skill lists look the map up once a redraw (it was once a skill), and the preview no longer shows "This card has no species" at every keystroke.
+- **Tools:** `tools/perf/restyles.js` counts what a turn restyles (`--selectors`: what matching costs).
+- **Refers to:** (a) Hearthstone's collection: the page is there when the finger lifts · (b) read the layout once a frame, after writing.
+
 ## 2026-12-31 Package OPT6: the game starts from the device (owner 12-30 23:58)
 - **Players:** from the second visit on, the game opens from the device: about 1 second without any connection (with its fonts and pictures seen before), and on a line whose first answer takes 9 seconds it no longer waits for it. A new release still shows at the next visit on a normal line; its pieces come behind the player's back, and "Update" always waits for the new version.
 - **How:** `bramblewood-sw.js` (built to `sw.js` with this release's pieces). The page asks the network first, for at most 0.7 s; files whose name changes with their content come from the device. It registers 8 s after the start. The pieces of the release before stay, so a tab left open keeps working after a deploy.

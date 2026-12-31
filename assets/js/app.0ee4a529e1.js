@@ -4171,6 +4171,7 @@ let cardEditorHooks = null;;
 let editorMoreOpen = false;;
 const editorCtl = el=> el.getAttribute('data-t') || el.getAttribute('data-sk') || el.type;;
 let emOnly = true, emPick = '', emMemo = null;; try{ emOnly = localStorage.getItem('bw_em_only_v1') !== '0'; }catch(e){};
+let emNow = null;;
 const EM_ORDER = ['new', 'sug', 'car', 'not', 'rest'];;
 const EDIT1_FROM_LV1 = new Set(['hatchling', 'regen']);;
 const EDIT1_OPTION_ICON = {archerStyle:'🎨'};;

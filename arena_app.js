@@ -13678,7 +13678,7 @@ function renderEditor(){
 // image, or remove); and, for a built-in card you've changed, "Revert to original".
 function editorDraftFromForm(){
   const saved = editingCard;
-  try{ editingCard = JSON.parse(JSON.stringify(saved)); const id = saved.id; const d = readEditorFormIntoCard(); if(!id) d.id = 'preview'; return d; }
+  try{ editingCard = JSON.parse(JSON.stringify(saved)); const id = saved.id; const d = readEditorFormIntoCard(true); if(!id) d.id = 'preview'; return d; }
   catch(e){ return saved; } finally { editingCard = saved; }
 }
 function mountEditorSide(modal){
@@ -14385,7 +14385,10 @@ function emMaps(){ return mainConquestMaps().filter(m=> !m.reserved).map(m=> ({i
 // the map picked here, else the card's own map (a new card: the map whose cards window is open)
 function emMapId(){ if(emPick) return emPick; const c = editingCard, ms = emMaps(), at = c && c.id ? ms.find(m=> m.n === cardObtainMap(c)) : null, ov = document.getElementById('pk1MapCardsOverlay');
   return at ? at.id : ov && !ov.hidden && typeof rvFlipTop === 'string' && ms.some(m=> m.id === rvFlipTop) ? rvFlipTop : (ms[0] || {}).id; }
-function emStates(){ const id = emMapId(), defs = getCardDefs(); if(!id) return null; if(emMemo && emMemo.id === id && emMemo.defs === defs) return emMemo;
+// 2026-12-31 (LAG6): asked once for every skill of every list; the map is found once a task (the pick, the card and the open window do not change inside one, but for the pick itself)
+let emNow = null;
+function emStates(){ if(emNow && emNow.pick === emPick && emNow.card === editingCard) return emNow.m; emNow = {pick: emPick, card: editingCard, m: emStates1()}; setTimeout(()=>{ emNow = null; }, 0); return emNow.m; }
+function emStates1(){ const id = emMapId(), defs = getCardDefs(); if(!id) return null; if(emMemo && emMemo.id === id && emMemo.defs === defs) return emMemo;
   const ok = k=>{ const d = defs[k]; return d && !d.token && !d.test; }, out = new Map(), fit = mapskAff(id), bad = mapskClash(id); let early = new Set(), recs = [];
   try{ early = ui19McEarlierSkillKeys(id, defs, ok); }catch(e){} try{ recs = ui24McRecs(id, defs).map(r=> r.key); }catch(e){}
   early.forEach(k=> out.set(k, bad.has(k) ? 'not' : fit.has(k) || recs.includes(k) ? 'sug' : 'car')); mapTableSet(id).forEach(k=> out.set(k, 'new'));
@@ -14874,7 +14877,7 @@ function actionFieldsHTML(t,i){
   if(EN7_TIP_ACTS.includes(t.do) && (t.do !== 'damage' || ((t.who || 'enemy') === 'enemy' && t.sub !== 'all'))) ['withPoison', 'withBleed'].forEach(f=>{ const st = f === 'withPoison' ? 'poison' : 'bleed'; html += `<label class="en6-bramble-tg en7-tip-tg" title="${escapeAttr(TX('ui.en7-ed-' + st + '-tip'))}"><input type="checkbox" data-t="${f}" data-i="${i}"${t[f] ? ' checked' : ''}> ${escapeHtml(TX('ui.en7-' + st + '-dash'))}</label>`; });
   return html;
 }
-function readEditorFormIntoCard(){
+function readEditorFormIntoCard(draft){ // draft: only the preview beside the form asks (2026-12-31, LAG6: a card without a Type said so in a toast at every keystroke)
   const c = editingCard;
   c.icon = document.getElementById('fIcon').value.trim() || '🌰';
   c.name = document.getElementById('fName').value.trim();
@@ -14908,7 +14911,7 @@ function readEditorFormIntoCard(){
   { const fa = document.getElementById('fArtStyle'); if(fa){ if(fa.value === 'extended') c.artExtended = true; else delete c.artExtended; } } // 2026-10-10: normal vs extended art
   { const fy = document.getElementById('fArtPosY'); if(fy){ const n = fy.value === '' ? NaN : Math.round(Number(fy.value)); if(Number.isFinite(n) && n !== 50) c.artPosY = Math.max(0, Math.min(100, n)); else delete c.artPosY; } } // 2026-11-04 (UI19): art focus
   { const fs = document.getElementById('fSpecies'); if(fs){ const sp = [...new Set([fs.value, (document.getElementById('fSpecies2') || {}).value].filter(Boolean).map(x=> x.trim()).filter(Boolean).map(x=> Object.keys(SPECIES_PHYLUM).find(k=> k.toLowerCase()===x.toLowerCase()) || x))].slice(0, 2); // EDIT1 (2026-11-05): two dropdowns, no typed list
-    if(sp.length) c.species = sp; else { delete c.species; if(!c.test && !c.field && !c.cardType) showToast('This card has no species. Every unit needs an animal type or Elemental.', 'warn'); } } }
+    if(sp.length) c.species = sp; else { delete c.species; if(!draft && !c.test && !c.field && !c.cardType) showToast('This card has no species. Every unit needs an animal type or Elemental.', 'warn'); } } }
   // 2026-09-27, item 9: no editor field for this any more (see the removed markup's own
   // comment above) — keep whatever value the card already carries instead of reading a
   // now-nonexistent #fSplashEffect input.

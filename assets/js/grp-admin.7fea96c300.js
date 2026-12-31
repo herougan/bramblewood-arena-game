@@ -204,7 +204,7 @@ function renderEditor(){
 }
 function editorDraftFromForm(){
   const saved = editingCard;
-  try{ editingCard = JSON.parse(JSON.stringify(saved)); const id = saved.id; const d = readEditorFormIntoCard(); if(!id) d.id = 'preview'; return d; }
+  try{ editingCard = JSON.parse(JSON.stringify(saved)); const id = saved.id; const d = readEditorFormIntoCard(true); if(!id) d.id = 'preview'; return d; }
   catch(e){ return saved; } finally { editingCard = saved; }
 }
 function mountEditorSide(modal){
@@ -798,7 +798,8 @@ function deriveSkillRows(c){
 function emMaps(){ return mainConquestMaps().filter(m=> !m.reserved).map(m=> ({id: m.id, n: mapNumberOf(m.id), name: m.name})).filter(m=> m.n != null).sort((a, b)=> a.n - b.n); }
 function emMapId(){ if(emPick) return emPick; const c = editingCard, ms = emMaps(), at = c && c.id ? ms.find(m=> m.n === cardObtainMap(c)) : null, ov = document.getElementById('pk1MapCardsOverlay');
   return at ? at.id : ov && !ov.hidden && typeof rvFlipTop === 'string' && ms.some(m=> m.id === rvFlipTop) ? rvFlipTop : (ms[0] || {}).id; }
-function emStates(){ const id = emMapId(), defs = getCardDefs(); if(!id) return null; if(emMemo && emMemo.id === id && emMemo.defs === defs) return emMemo;
+function emStates(){ if(emNow && emNow.pick === emPick && emNow.card === editingCard) return emNow.m; emNow = {pick: emPick, card: editingCard, m: emStates1()}; setTimeout(()=>{ emNow = null; }, 0); return emNow.m; }
+function emStates1(){ const id = emMapId(), defs = getCardDefs(); if(!id) return null; if(emMemo && emMemo.id === id && emMemo.defs === defs) return emMemo;
   const ok = k=>{ const d = defs[k]; return d && !d.token && !d.test; }, out = new Map(), fit = mapskAff(id), bad = mapskClash(id); let early = new Set(), recs = [];
   try{ early = ui19McEarlierSkillKeys(id, defs, ok); }catch(e){} try{ recs = ui24McRecs(id, defs).map(r=> r.key); }catch(e){}
   early.forEach(k=> out.set(k, bad.has(k) ? 'not' : fit.has(k) || recs.includes(k) ? 'sug' : 'car')); mapTableSet(id).forEach(k=> out.set(k, 'new'));
@@ -924,7 +925,7 @@ function skillRowHTML(row,i,categoryFilter,mechLine){
     <button class="btn small danger rm" data-rmskill="${i}" aria-label="Remove this skill" title="Remove this skill">✕</button>
   </div>`;
 }
-function readEditorFormIntoCard(){
+function readEditorFormIntoCard(draft){
   const c = editingCard;
   c.icon = document.getElementById('fIcon').value.trim() || '🌰';
   c.name = document.getElementById('fName').value.trim();
@@ -950,7 +951,7 @@ function readEditorFormIntoCard(){
   { const fa = document.getElementById('fArtStyle'); if(fa){ if(fa.value === 'extended') c.artExtended = true; else delete c.artExtended; } }
   { const fy = document.getElementById('fArtPosY'); if(fy){ const n = fy.value === '' ? NaN : Math.round(Number(fy.value)); if(Number.isFinite(n) && n !== 50) c.artPosY = Math.max(0, Math.min(100, n)); else delete c.artPosY; } }
   { const fs = document.getElementById('fSpecies'); if(fs){ const sp = [...new Set([fs.value, (document.getElementById('fSpecies2') || {}).value].filter(Boolean).map(x=> x.trim()).filter(Boolean).map(x=> Object.keys(SPECIES_PHYLUM).find(k=> k.toLowerCase()===x.toLowerCase()) || x))].slice(0, 2);
-    if(sp.length) c.species = sp; else { delete c.species; if(!c.test && !c.field && !c.cardType) showToast('This card has no species. Every unit needs an animal type or Elemental.', 'warn'); } } }
+    if(sp.length) c.species = sp; else { delete c.species; if(!draft && !c.test && !c.field && !c.cardType) showToast('This card has no species. Every unit needs an animal type or Elemental.', 'warn'); } } }
   c.splashEffect = c.splashEffect || 'none';
   c.cost = Number(document.getElementById('fCost').value)||0;
   c.stoneCost = Number(document.getElementById('fCostStone').value)||0;

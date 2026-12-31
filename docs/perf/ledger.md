@@ -47,6 +47,8 @@ Last 24 h, edge log, one account in Admin Mode. Per-call table: `docs/perf/serve
 | C5 | Fight and map redraw everything | a played card redraws the match (685 elements, 740 ms at 4x) | only what changed (O14) | open | |
 | C6 | Endless animations on the main thread | 63 | opacity / transform, or three times and rest | LAG4 | 6, all of them moments |
 | C8 | Restyling one element | 23-30 us on this machine, 3,100 elements in a turn | no single cause: matching 15,300 rules is 5% of it, the rest is spread over 38 declarations an element; every property tried alone, none stands out | LAG5 | closed: fewer passes, not cheaper ones |
+| C9 | Opening a page | Codex 3.35 s of work at 4x, Shop 2.25, Forge 1.59, map 2.48 (`scan-2026-12-31.md`) | nothing measured twice | LAG4, LAG6 | Codex 1.14, Shop 2.61 (of which 0.13 over 50 ms a task, was 0.12), Forge 1.62, map 2.59; the first tap on Shop 173 to 42 ms, Codex 283 to 133 (1x) |
+| C10 | The owner's card editor | a change of the form 126-213 ms (1x here) | under 80 | LAG6 | 55-79 ms |
 | C7 | AVIF for the paintings | 24 paintings, equal likeness (SSIM .991): 18% smaller, 20x slower to encode, heavier to decode | not worth it | | |
 
 ## D. Database (advisors 2026-12-30)

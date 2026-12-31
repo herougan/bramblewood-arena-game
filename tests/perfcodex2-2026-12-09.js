@@ -7,7 +7,7 @@ const ROOT = path.join(__dirname, '..'); let fail = 0, n = 0; const ok = (c, m)=
 const app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8'), log = fs.readFileSync(path.join(ROOT, 'docs/CHANGELOG.md'), 'utf8');
 ok(/function skillDefaultGet\(k\)/.test(app) && /get: p\.get \|\| skillDefaultGet\(p\.key\)/.test(app), 'the default skill getter is one shared function per key');
 ok(/sp\.getters\.forEach\(p=>\{ if\(met\.has\(p\.key\)\) return;/.test(app), 'skillBookSeen calls only the real getters, and only for skills not yet met');
-ok(/const measureAR = \(\)=>/.test(app) && /if\(gridEl\.querySelector\('\.al-slot'\)\) measureAR\(\); else/.test(app), 'the album reads the sleeve proportions after the frame unless a slot waits');
+ok(/const measureAR = \(\)=>/.test(app) && /if\(!codexSleeveAR\[L\.key\] && gridEl\.querySelector\('\.al-slot'\)\) measureAR\(\); else/.test(app), 'the album reads the sleeve proportions after the frame unless a slot waits');
 ok(/on !== chips\.firstElementChild/.test(app), 'the kind row reads no layout when the first chip is chosen');
 ok(/PERFCODEX2/.test(log) && /PERFCODEX2/.test(fs.readFileSync(path.join(ROOT, 'docs/perf-codex-2026-12-08.md'), 'utf8')), 'changelog and doc have the PERFCODEX2 entry');
 function pw(){ try{ return require('playwright'); }catch(e){ return require('/opt/npm-tools/node_modules/playwright'); } }
