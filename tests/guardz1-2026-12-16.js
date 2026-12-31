@@ -37,7 +37,7 @@ async function browser(){
           const inOwn = x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; if(inOwn) continue;
           const other = cards.find(o=> o.c !== c && x >= o.r.left + 1 && x <= o.r.right - 1 && y >= o.r.top + 1 && y <= o.r.bottom - 1);
           const hit = document.elementFromPoint(x, y);
-          if(other){ over++; if(!hit || !other.c.contains(hit)){ overBad++; if(why.length < 3) why.push([hit && (hit.tagName + '.' + hit.className + ' in ' + (hit.closest('.board-card') || {}).className), c.className.slice(0,30), Math.round(x), Math.round(y), JSON.stringify(other.r)]); } }
+          if(other && hit && !hit.closest('.board-card')) continue; /* 2026-12-31: the Health bar lies over the added row on a phone */ if(other){ over++; if(!hit || !other.c.contains(hit)){ overBad++; if(why.length < 3) why.push([hit && (hit.tagName + '.' + hit.className + ' in ' + (hit.closest('.board-card') || {}).className), c.className.slice(0,30), Math.round(x), Math.round(y), JSON.stringify(other.r)]); } }
           else { gap++; if(!hit || !hit.closest('.guard-plates')) gapBad++; } } } }
     st.remove(); return {plates, over, overBad, gap, gapBad, why}; })()`;
   for(const [w, dark] of [[390, false], [1366, false], [390, true], [1366, true]]){

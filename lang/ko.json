@@ -2707,8 +2707,6 @@
  "The water is still. Something down there remembers you.": "물이 고요해요. 저 아래 무언가가 당신을 기억해요.",
  "The wildfire front burns {name}: {n} 🔥 fire damage.": "들불 전선이 {name}을(를) 태워요: {n} 🔥 화염 피해.",
  "The wind spins the sand into a pillar and walks it straight at you.": "바람이 모래를 기둥처럼 말아 올려 곧장 당신에게 걸어오게 합니다.",
- "The world opens up: every map you can reach is along the top, and the 🧭 shows them all.": "세상이 열렸다: 갈 수 있는 지도는 모두 위쪽에 있고, 🧭 로 한눈에 볼 수 있다.",
- "The world opens up: every map you can reach is on the left, and the 🧭 shows them all.": "세상이 열려요. 갈 수 있는 지도는 모두 왼쪽에 있고, 🧭 에서 전부 볼 수 있어요.",
  "Their bramble has a passive of its own.": "상대의 덤불에도 자기만의 패시브가 있어요.",
  "Their Evasive units dodge 2 in 3, not 1 in 2.": "적의 회피 유닛은 2번에 1번이 아니라 3번에 2번 피해요.",
  "Their Evasive units dodge 2 in 3, not 1 in 2. Theirs only: on while at least half their deck is Tundra, Taiga or Frost.": "적의 회피 유닛은 2번에 1번이 아니라 3번에 2번 피해요. 상대 전용: 덱의 절반 이상이 툰드라, 타이가, 서리인 동안 켜져요.",
@@ -7561,5 +7559,6 @@
  "Map {n} · {i}/{m}": "맵 {n} · {i}/{m}",
  "What can be inside": "들어 있을 수 있는 것",
  "Chance for each card": "카드 한 장당 확률",
- "Turn it over": "뒤집기"
+ "Turn it over": "뒤집기",
+ "The world opens up: tap the map's name to pick another map, or 🧭 to see them all.": "세계가 열렸습니다: 지도 이름을 누르면 다른 지도를 고를 수 있고, 🧭를 누르면 모두 볼 수 있습니다."
 }

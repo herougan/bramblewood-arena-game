@@ -2707,8 +2707,6 @@
  "The water is still. Something down there remembers you.": "நீர் அசைவற்றிருக்கிறது. கீழே ஏதோ ஒன்று உங்களை நினைவில் வைத்திருக்கிறது.",
  "The wildfire front burns {name}: {n} 🔥 fire damage.": "காட்டுத்தீ முனை {name}-ஐ எரிக்கிறது: {n} 🔥 நெருப்புச் சேதம்.",
  "The wind spins the sand into a pillar and walks it straight at you.": "காற்று மணலைச் சுழற்றித் தூணாக்கி, நேராக உன்னை நோக்கி நடத்துகிறது.",
- "The world opens up: every map you can reach is along the top, and the 🧭 shows them all.": "உலகம் திறக்கிறது: நீ அடையக்கூடிய ஒவ்வொரு வரைபடமும் மேலே உள்ளது, 🧭 அவை அனைத்தையும் காட்டும்.",
- "The world opens up: every map you can reach is on the left, and the 🧭 shows them all.": "உலகம் திறக்கிறது: நீங்கள் அடையக்கூடிய ஒவ்வொரு வரைபடமும் இடப்பக்கம் உள்ளது, 🧭 அனைத்தையும் காட்டும்.",
  "Their bramble has a passive of its own.": "அவர்களின் முட்புதருக்கும் தனி செயலற்றத் திறன் உண்டு.",
  "Their Evasive units dodge 2 in 3, not 1 in 2.": "அவர்களின் நழுவும் அலகுகள் 2-இல் 1 அல்ல, 3-இல் 2 முறை தப்பும்.",
  "Their Evasive units dodge 2 in 3, not 1 in 2. Theirs only: on while at least half their deck is Tundra, Taiga or Frost.": "அவர்களின் நழுவும் அலகுகள் 2-இல் 1 அல்ல, 3-இல் 2 முறை தப்பும். அவர்களுக்கு மட்டும்: அவர்கள் அடுக்கில் குறைந்தது பாதி தூந்திரம், டைகா அல்லது பனிப்படலம் என்றால் இயங்கும்.",
@@ -7561,5 +7559,6 @@
  "Map {n} · {i}/{m}": "வரைபடம் {n} · {i}/{m}",
  "What can be inside": "உள்ளே என்ன இருக்கலாம்",
  "Chance for each card": "ஒவ்வொரு அட்டைக்கும் வாய்ப்பு",
- "Turn it over": "திருப்பு"
+ "Turn it over": "திருப்பு",
+ "The world opens up: tap the map's name to pick another map, or 🧭 to see them all.": "உலகம் திறக்கிறது: வேறு வரைபடத்தைத் தேர்வுசெய்ய வரைபடத்தின் பெயரைத் தட்டுங்கள், எல்லாவற்றையும் காண 🧭 தட்டுங்கள்."
 }

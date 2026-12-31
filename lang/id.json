@@ -2707,8 +2707,6 @@
  "The water is still. Something down there remembers you.": "Airnya tenang. Sesuatu di bawah sana mengingatmu.",
  "The wildfire front burns {name}: {n} 🔥 fire damage.": "Garis depan api membakar {name}: {n} 🔥 kerusakan api.",
  "The wind spins the sand into a pillar and walks it straight at you.": "Angin memutar pasir menjadi tiang dan menggiringnya lurus ke arahmu.",
- "The world opens up: every map you can reach is along the top, and the 🧭 shows them all.": "Dunia terbuka: setiap peta yang bisa kamu capai ada di atas, dan 🧭 menampilkan semuanya.",
- "The world opens up: every map you can reach is on the left, and the 🧭 shows them all.": "Dunia terbuka: setiap peta yang bisa kamu capai ada di kiri, dan 🧭 menampilkan semuanya.",
  "Their bramble has a passive of its own.": "Semak mereka punya pasifnya sendiri.",
  "Their Evasive units dodge 2 in 3, not 1 in 2.": "Unit Mengelak mereka menghindar 2 dari 3, bukan 1 dari 2.",
  "Their Evasive units dodge 2 in 3, not 1 in 2. Theirs only: on while at least half their deck is Tundra, Taiga or Frost.": "Unit Mengelak mereka menghindar 2 dari 3, bukan 1 dari 2. Hanya untuk mereka: aktif selama setidaknya setengah dek mereka adalah Tundra, Taiga, atau Embun Beku.",
@@ -7560,5 +7558,6 @@
  "Map {n} · {i}/{m}": "Peta {n} · {i}/{m}",
  "What can be inside": "Isi yang mungkin",
  "Chance for each card": "Peluang tiap kartu",
- "Turn it over": "Balikkan"
+ "Turn it over": "Balikkan",
+ "The world opens up: tap the map's name to pick another map, or 🧭 to see them all.": "Dunia terbuka: ketuk nama peta untuk memilih peta lain, atau 🧭 untuk melihat semuanya."
 }

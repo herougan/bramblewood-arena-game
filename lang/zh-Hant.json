@@ -2704,8 +2704,6 @@
  "The water is still. Something down there remembers you.": "水面平靜。下面有什麼東西還記得你。",
  "The wildfire front burns {name}: {n} 🔥 fire damage.": "野火前線燒到{name}：{n} 🔥 火焰傷害。",
  "The wind spins the sand into a pillar and walks it straight at you.": "風把沙子捲成一根柱子，徑直朝你走來。",
- "The world opens up: every map you can reach is along the top, and the 🧭 shows them all.": "世界展開了：你能去的每張地圖都在頂部，🧭 能一次顯示全部。",
- "The world opens up: every map you can reach is on the left, and the 🧭 shows them all.": "世界展開了：能去的每張地圖都在左邊，🧭 會顯示全部。",
  "Their bramble has a passive of its own.": "他們的荊棘叢有自己的被動。",
  "Their Evasive units dodge 2 in 3, not 1 in 2.": "他們的閃避單位三次閃開兩次，而不是兩次閃開一次。",
  "Their Evasive units dodge 2 in 3, not 1 in 2. Theirs only: on while at least half their deck is Tundra, Taiga or Frost.": "他們的閃避單位三次閃開兩次，而不是兩次閃開一次。僅限對方：只要他們的牌組至少一半是苔原、針葉林或霜就生效。",
@@ -7560,5 +7558,6 @@
  "Map {n} · {i}/{m}": "地圖 {n} · {i}/{m}",
  "What can be inside": "裡面可能有什麼",
  "Chance for each card": "每張卡的機率",
- "Turn it over": "翻過來"
+ "Turn it over": "翻過來",
+ "The world opens up: tap the map's name to pick another map, or 🧭 to see them all.": "世界展開了：點地圖名稱可換一張地圖，點 🧭 可查看全部。"
 }

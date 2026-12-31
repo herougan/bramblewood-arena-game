@@ -1,3 +1,7 @@
+## 2026-12-31 Package TESTDEBT12 + FOGEDGE1: what the whole suite found
+- **Players:** the fog over what is ahead on a map ends in banks of cloud, no longer in a straight line across the painting. A language changed in the middle of the game arrives whole (half of a page stood in English for a moment). The sentence that greets a new player on the road says where the maps are today (behind the map's name).
+- **Tests and tools:** eleven checks follow today's code (sounds, poison plate, effects reel, Bloom pip, ribbon, numbers on one card, guards, the perf lab's taps); every size ceiling is down to today's build.
+- **Refers to:** (a) Age of Empires' fog of war, soft at the edge · (b) Aesthetic-usability, error prevention (Nielsen).
 ## 2026-12-31 Package OPT19: the first visit reads two sheets of symbols, not seven
 - **Players:** a new player's first minute loads 171 KB of symbols instead of 587: the first sheet now holds every symbol of the way in (name, sides, first fights, the tips on Home), and later sheets come when one of their symbols shows, never in line with the start. A message no longer lies over the buttons of an open window (the pack opening over the village).
 - **Packed games:** a language is one file again (12 files fewer: itch.io takes 1,000).
