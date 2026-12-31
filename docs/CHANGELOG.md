@@ -1,6 +1,7 @@
 ## 2026-12-31 Package LEADER2: Auto-play no longer throws its first turn at your leader
 - **Players:** on Auto-play your leader comes out when it is the best play of the turn, not always first. With the Wandering Traveller a deck wins about 9 points more often than before; a strong leader still opens the fight.
 - **Cause:** a turn has one play, and a seat the engine plays for you (Auto-play, the sims' reference player, a PvP ghost) spent it on a payable leader over any better card. Now the leader is one more option of the CPU's planner, with its slot (`bramblewood-engine.js`, LEADER2-1). The enemy's leaders keep their rule, so the road plays as before. The Wandering Traveller keeps its numbers (LEADER2-2).
+- **Numbers:** over 195 fights a held leader goes from 9.0 points lost to 1.6 won; the road read with a leader has 237 of 304 fights in band and 2 beyond 20 (was 181 and 38). The road measure itself is the same game for game (315 fights). PRO marks taken again: the reference ladder wins 27% of PRO fights (was 22%, target 15-30).
 - **Checks:** test `leader2` (fails on the old engine); `fix6` reads the new rule; `ai2` samples all five of its decks. Tool: `tools/cpu/leader1_2026_12_31.js`.
 
 ## 2026-12-31 Package FOLD11: your own card edits are in the game (saved in the live editor 12-27 to 12-31)
