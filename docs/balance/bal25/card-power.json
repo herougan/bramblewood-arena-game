@@ -78897,16 +78897,6 @@
   },
   "fields": "tools/skill_test_robust.js FIELDS / FIELD_CONFIG (Day/Night replaced by the phase roll)"
  },
- "merged": [
-  {
-   "date": "2026-12-31",
-   "games": 400,
-   "cards": [
-    "nectar-sipper",
-    "sunthroat-courier"
-   ]
-  }
- ],
  "fit": {
   "formula": "expected = a + b × N",
   "a": 23.361,

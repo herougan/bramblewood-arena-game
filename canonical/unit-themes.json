@@ -15318,7 +15318,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mf": 16
+     "mf": 12
     }
    },
    "source": "pack",
@@ -15900,7 +15900,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mf": 4,
+     "mf": 8,
      "mtut": 1
     }
    },
