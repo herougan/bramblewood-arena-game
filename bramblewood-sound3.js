@@ -29,9 +29,9 @@ const Sound3 = (()=>{
   // ---- the instruments: [level, attack (loud, soft), release, brightness, breath]. Level: matched to the made voice it stands in for (tools/audio/voice_levels.js)
   const VOICE = {flute: [.53, .03, .09, .22, 1, .5], oboe: [.36, .03, .08, .18, .9, .5], clarinet: [.46, .03, .09, .2, .9, .4], horn: [.21, .05, .13, .28, .8, .45], strings: [.85, .06, .2, .35, .35, .5], pad: [.2, .5, .8, 1, .55, .3],
     harp: [.34, 0, 0, .5, 1, 0], lute: [.15, 0, 0, .35, .9, 0], pizz: [.115, 0, 0, .2, .8, 0], celesta: [.42, 0, 0, .8, .7, 0], bass: [.62, 0, 0, .25, .7, 0], timp: [.8, 0, 0, .5, .8, 0], drum: [.62, 0, 0, .4, .8, 0], shaker: [.3, 0, 0, .1, 18, 0], tick: [.09, 0, 0, .1, 1, 0]};
-  function voice(inst, zones){ const [level, aL, aS, rel, bright, breath] = VOICE[inst], pitched = zones[0][2] > 0; let rr = 0;
+  function voice(inst, zones){ const [level, aL, aS, rel, bright, breath] = VOICE[inst], pitched = zones[0][2] > 0, near = {}; let rr = 0; // near: the zones for a key, found once
     return (c, o, t, f, d, v, dice)=>{ const m = 69 + 12*Math.log2(f/440); let z;
-      if(pitched){ const near = Math.min(...zones.map(q=> Math.abs(q[2] - m))), of = zones.filter(q=> Math.abs(q[2] - m) < near + 0.6); z = of[rr++ % of.length]; } else z = zones[v < 0.3 && inst === 'drum' ? 0 : rr++ % zones.length];
+      if(pitched){ const key = Math.round(m); let of = near[key]; if(!of){ const d = Math.min(...zones.map(q=> Math.abs(q[2] - m))); of = near[key] = zones.filter(q=> Math.abs(q[2] - m) < d + 0.6); } z = of[rr++ % of.length]; } else z = zones[v < 0.3 && inst === 'drum' ? 0 : rr++ % zones.length];
       const s = c.createBufferSource(), g = c.createGain(), lp = c.createBiquadFilter(), rate = pitched ? Math.pow(2, (m - z[2])/12 + (dice() - 0.5)*0.07/12) : 0.97 + dice()*0.06; s.buffer = z.buf; s.playbackRate.value = rate;
       lp.type = 'lowpass'; lp.Q.value = 0.5; lp.frequency.value = Math.min(c.sampleRate*0.45, Math.max(700, f*1.9) + bright*(500 + 4200*v*v)); // a soft note is a darker one
       const p = g.gain, pk = level*Math.pow(v, 1.15); s.connect(lp); lp.connect(g); g.connect(o);

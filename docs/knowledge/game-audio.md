@@ -41,4 +41,4 @@ Do name the licence file of every take. Do measure (onset, brightness, crest, le
 Any source we could open on how Hearthstone, Slay the Spire or Balatro made their cues. Any measured study on how much variation is enough.
 
 ## What we learned
-See `docs/design/sound3-2027-01-01.md` (counts per fight, the before / after numbers).
+Our made tunes moved 2.5 dB between soft and loud; played by recordings with phrasing they move 5 to 7. A recorded take costs the page less than a made cue, and a small hit's body lies under 300 Hz: without a bright contact a phone does not play it (`docs/design/sound3-2027-01-01.md`).
