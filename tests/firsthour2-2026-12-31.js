@@ -25,6 +25,7 @@ ok(/\.vl-night \.vl-sg\.is-won > span\{background:#e8c15c; color:#2a1c08;/.test(
       // the road's news waits for the end of a fight, a hint for the page it points at
       await gone(); await pg.evaluate(()=>{ switchTab('home'); showToast('on the road', 'ok', {tab: 'play'}); }); await pg.waitForTimeout(900); eq(await up(), [], w + ': a hint about the road waits on Home');
       await pg.evaluate(()=>{ matchState = {over: false}; toastQ[0].tab = undefined; }); await pg.waitForTimeout(900); eq(await up(), [], w + ': the road\'s news waits for the end of a fight'); await pg.evaluate(()=>{ matchState = null; }); ok(await next('on the road'), w + ': and comes then');
+      await gone(); eq(await pg.evaluate(()=>{ const free = s1lBusy(); showToast('up', 'ok'); const held = s1lBusy(); document.querySelector('.toast').remove(); return [held, free || s1lBusy() === free]; }), [true, true], w + ': a scene waits for the message on the screen');
       // the sign-in strip: on Home only
       await gone(); eq(await pg.evaluate(async ()=>{ hideSignInBanner(); const at = async tab=>{ switchTab(tab); signInReminderShownThisLoad = false; sessionStorage.removeItem('bw_signin_later'); await maybeRemindSignIn(); return !!document.getElementById('signInBanner'); }; const road = await at('play'); hideSignInBanner(); return road; }), false, w + ': no sign-in strip on the road');
       // the farewell of the lessons: not in a fight, and no news after a fight won
