@@ -7574,5 +7574,17 @@
  "Map reward": "マップ報酬",
  "Not met yet: {where}": "未遭遇：{where}",
  "You own every card here": "ここのカードはすべて所持",
- "The world opens up: tap the map's name to pick another map, or 🧭 to see them all.": "世界が広がりました：マップ名をタップすると別のマップを選べます。🧭 で全体を見られます。"
+ "The world opens up: tap the map's name to pick another map, or 🧭 to see them all.": "世界が広がりました：マップ名をタップすると別のマップを選べます。🧭 で全体を見られます。",
+ "Looking for a partner": "相棒を探しています",
+ "Partner found. Starting…": "相棒が見つかりました。開始します…",
+ "Nobody yet. Go with companions from the CPU?": "まだ誰もいません。CPUの仲間と出発しますか？",
+ "Go with companions from the CPU?": "CPUの仲間と出発しますか？",
+ "Yes, start": "はい、開始",
+ "Keep looking": "もっと探す",
+ "Start with CPU": "CPUと開始",
+ "You are offline.": "オフラインです。",
+ "The connection was lost.": "接続が切れました。",
+ "Sign in to find players.": "プレイヤーを探すにはサインインしてください。",
+ "No online play here.": "ここではオンラインで遊べません。",
+ "Party: {names}": "パーティー: {names}"
 }

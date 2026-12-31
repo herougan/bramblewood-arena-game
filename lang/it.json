@@ -7574,5 +7574,17 @@
  "Map reward": "Premio mappa",
  "Not met yet: {where}": "Non ancora vista: {where}",
  "You own every card here": "Hai tutte le carte di qui",
- "The world opens up: tap the map's name to pick another map, or 🧭 to see them all.": "Il mondo si apre: tocca il nome della mappa per sceglierne un’altra, o 🧭 per vederle tutte."
+ "The world opens up: tap the map's name to pick another map, or 🧭 to see them all.": "Il mondo si apre: tocca il nome della mappa per sceglierne un’altra, o 🧭 per vederle tutte.",
+ "Looking for a partner": "Cerco un compagno",
+ "Partner found. Starting…": "Compagno trovato. Si parte…",
+ "Nobody yet. Go with companions from the CPU?": "Ancora nessuno. Parti con compagni controllati dal computer?",
+ "Go with companions from the CPU?": "Parti con compagni controllati dal computer?",
+ "Yes, start": "Sì, parti",
+ "Keep looking": "Continua a cercare",
+ "Start with CPU": "Parti con il computer",
+ "You are offline.": "Sei offline.",
+ "The connection was lost.": "Connessione persa.",
+ "Sign in to find players.": "Accedi per trovare giocatori.",
+ "No online play here.": "Qui non c’è gioco online.",
+ "Party: {names}": "Gruppo: {names}"
 }

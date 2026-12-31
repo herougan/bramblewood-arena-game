@@ -5953,14 +5953,25 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.vl-grows-sub": "Each step comes from a fight you win.",
   "ui.vl-after": "After Map {n}",
   "ui.vl-menu-list": "List",
-  "toast.df1-refit": "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}.",
   "ui.mat-use-iron": "Forges gear and raises your Energy.",
   "ui.mat-use-temper": "Takes a top card to Lv 7 and beyond.",
   "ui.mat-use-pearl": "Smelts Tempering Stone and finer gear.",
   "ui.mat-use-ink": "Brought home from raids.",
   "ui.mat-use-ember": "Breaks a castle past its limit; hot gear.",
   "ui.mat-use-scale": "The last level of a Mythic card.",
-  "ui.mat-use-strange": "Raises the Forge and its key ring."
+  "ui.mat-use-strange": "Raises the Forge and its key ring.",
+  "ui.dq-searching": "Looking for a partner",
+  "ui.dq-found": "Partner found. Starting…",
+  "ui.dq-ask": "Nobody yet. Go with companions from the CPU?",
+  "ui.dq-ask-offline": "Go with companions from the CPU?",
+  "ui.dq-yes": "Yes, start",
+  "ui.dq-keep": "Keep looking",
+  "ui.dq-cpu": "Start with CPU",
+  "ui.dq-offline": "You are offline.",
+  "ui.dq-lost": "The connection was lost.",
+  "ui.dq-signedout": "Sign in to find players.",
+  "ui.dq-noserver": "No online play here.",
+  "ui.dq-party": "Party: {names}"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 // 2026-12-31 (package OPT15): the built page starts with the texts a start names; the others come with the late files ("words", tools/build/pieces.py words). Asked for one before that, it is read there and then.

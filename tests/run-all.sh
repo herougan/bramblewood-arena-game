@@ -804,3 +804,4 @@ run node tests/platform1-2026-12-31.js  # 2026-12-31 (package PLATFORM1; playwri
 run node tests/opt5c-2026-12-31.js  # 2026-12-31 (package OPT5; playwright, the live CSP): what is read late is read right when something touches it first
 run node tests/opt18-2026-12-31.js  # 2026-12-31 (package OPT18; playwright): the database library comes after a guest's start, with the page for a signed-in device
 run node tests/materia2-2026-12-31.js  # 2026-12-31 (package MATERIA2; playwright): one drawing of a material (icon on its family's plate, count on it, name and use on a tap) in Inventory, Forge, socket, results, chest; the fight drop's moment
+run node tests/dungeonq1-2026-12-31.js  # 2026-12-31 (package DUNGEONQ1; playwright): Play on a shared dungeon searches, asks about CPU companions after the wait, two searchers meet, offline and lost connections say so

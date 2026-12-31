@@ -7574,5 +7574,17 @@
  "Map reward": "地图奖励",
  "Not met yet: {where}": "尚未见过：{where}",
  "You own every card here": "这里的卡牌已全部拥有",
- "The world opens up: tap the map's name to pick another map, or 🧭 to see them all.": "世界展开了：点地图名称可换一张地图，点 🧭 可查看全部。"
+ "The world opens up: tap the map's name to pick another map, or 🧭 to see them all.": "世界展开了：点地图名称可换一张地图，点 🧭 可查看全部。",
+ "Looking for a partner": "正在寻找搭档",
+ "Partner found. Starting…": "找到搭档，即将开始……",
+ "Nobody yet. Go with companions from the CPU?": "还没有人。要和电脑同伴一起出发吗？",
+ "Go with companions from the CPU?": "要和电脑同伴一起出发吗？",
+ "Yes, start": "好，出发",
+ "Keep looking": "继续寻找",
+ "Start with CPU": "和电脑一起开始",
+ "You are offline.": "你当前处于离线状态。",
+ "The connection was lost.": "连接已断开。",
+ "Sign in to find players.": "登录后即可寻找玩家。",
+ "No online play here.": "此处无法在线游玩。",
+ "Party: {names}": "队伍：{names}"
 }

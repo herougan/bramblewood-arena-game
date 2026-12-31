@@ -31914,7 +31914,8 @@ document.addEventListener('click', e=>{
   if(k === 'show') return gdShow();
   if(k === 'private') return gdPrivateOpen(b.dataset.gdType); // 2026-11-28 (UIPOLISH1 #10)
   if(k === 'join'){ const card = b.closest('.dg-card'), inp = (card && card.querySelector('.gd-code-in')) || document.getElementById('gdJoinCode'); return gdJoin(String(b.dataset.code || (inp && inp.value) || '').trim().toUpperCase()); } // + DUNGEON1: that card's box
-  gdCreate(k === 'solo', b.dataset.gdType); // + DUNGEON1: that card's dungeon
+  if(k === 'solo') return gdSearch(b.dataset.gdType); // 2026-12-31 (DUNGEONQ1): Play looks for a partner
+  gdCreate(false, b.dataset.gdType); // + DUNGEON1: that card's dungeon
 });
 function gdWantLocal(){ const c = document.getElementById('gdLocalOpt'); return !(sbClient && isSignedIn()) || !!(c && c.checked); }
 function gdDeckOk(){ try{ return deckSizeOkOrWarn(); }catch(e){ return true; } } // PG's copy limits and DR's rank caps, as every fight with your deck
@@ -31958,6 +31959,94 @@ function gdPrivateOpen(typeId, code, msg){
   w.addEventListener('click', e=>{ if(e.target.closest('[data-gd-priv-x]')){ GD.priv = null; gdPrivateClose(); } });
   setTimeout(()=>{ try{ inp.focus(); }catch(e){} }, 30);
 }
+// DUNGEONQ1:BEGIN
+// 2026-12-31 (package DUNGEONQ1, owner C-7: "Clicking on a multiplayer dungeon - play: auto search, if cant find ask if CPU ok"): Play looks for a partner at once.
+// Two searchers meet on an open Realtime broadcast channel per dungeon (no table, no SQL): the one who has waited longer opens an ordinary room (CoopM session,
+// its usual messages) on a second channel and names its code to the other. No coop_rooms row: join_coop_room lets only friends in, and a row is not needed to
+// play. After GD_FIND_ASK_MS with nobody, one question: companions from the CPU, or keep looking (a partner who arrives before the start takes the seat).
+const GD_FIND_ASK_MS = 17000, GD_FIND_BEAT_MS = 2000, GD_FIND_MEET_MS = 9000, GD_FIND_GO_MS = 2500;
+let gdFindOffWired = false;
+function gdFindTransport(typeId){ if(!sbClient || BW.packed || navigator.onLine === false || !isSignedIn()) return null; return CoopM.supabaseTransport(sbClient, 'find-' + typeId, {clean: netClean}); }
+function gdRoomTransport(code){ return CoopM.supabaseTransport(sbClient, 'auto-' + code, {clean: netClean}); }
+function gdFindPeerId(){ return (sbClient && isSignedIn() && cloudUserId) || gdLocalPeerId(); }
+function gdSearch(typeId){
+  if(!CoopM) return; if(GD.s || GD.find) return gdShow();
+  if(expeditionGuardStart(()=> gdSearch(typeId))) return;
+  GD.typeId = CoopM.DUNGEONS[typeId] ? typeId : 'hollow';
+  if(!gdDeckOk() || !gdEnergyOk()) return;
+  gdDefs();
+  GD.find = {typeId: GD.typeId, t0: Date.now(), me: gdFindPeerId(), net: null, met: null, ask: false, kept: false, why: '', beat: 0, askMs: GD_FIND_ASK_MS, timer: null};
+  if(!gdFindOffWired){ gdFindOffWired = true; window.addEventListener('offline', gdFindLost); }
+  GD.phase = 'search'; gdFindListen(); GD.find.timer = setInterval(gdFindTick, 1000); gdShow();
+}
+// (re)joins the meeting channel; with none to join (offline, signed out, a packed game) the question comes at once
+function gdFindListen(){
+  const F = GD.find; if(!F) return; if(F.net) try{ F.net.close(); }catch(e){}
+  F.net = gdFindTransport(F.typeId); F.why = '';
+  if(!F.net){ F.ask = true; F.why = navigator.onLine === false ? 'offline' : (!sbClient || BW.packed) ? 'noserver' : 'signedout'; return; }
+  F.net.onMessage(gdFindMsg); gdFindBeat();
+}
+function gdFindBeat(){ const F = GD.find; if(!F || !F.net || F.met) return; F.beat = Date.now(); F.net.send({t: 'look', from: F.me, since: F.t0, typeId: F.typeId, hash: GD.defsHash}); }
+function gdFindMsg(m){
+  const F = GD.find; if(!F || !F.net || F.met || !m || !m.from || m.from === F.me || m.typeId !== F.typeId || m.hash !== GD.defsHash) return;
+  // both sides read the same two numbers, so exactly one of them hosts
+  if(m.t === 'look' && (F.t0 < m.since || (F.t0 === m.since && F.me < m.from))){ const code = CoopM.newRoomCode(); F.net.send({t: 'come', from: F.me, to: m.from, code, typeId: F.typeId, hash: GD.defsHash}); gdFindMeet(code, true); }
+  else if(m.t === 'come' && m.to === F.me && /^[A-Z0-9]{6}$/.test(m.code)) gdFindMeet(m.code, false);
+}
+function gdFindMeet(code, host){
+  const F = GD.find; F.met = {host, at: Date.now(), both: false, ready: false, goAt: 0};
+  gdBegin('live', code, host, {transport: gdRoomTransport(code), peerId: F.me, maxHumans: gdPlayers(F.typeId), auto: true});
+  gdRender();
+}
+// the partner left, or never arrived: back to looking
+function gdFindDrop(){ const F = GD.find, S = GD.s; if(S){ try{ S.leave(); }catch(e){} GD.s = null; } if(!F) return; F.met = null; GD.phase = 'search'; }
+function gdFindTick(){
+  const F = GD.find; if(!F) return; const now = Date.now(), M = F.met, S = GD.s;
+  if(!M){
+    if(now - F.beat >= GD_FIND_BEAT_MS) gdFindBeat();
+    if(!F.ask && !F.kept && now - F.t0 >= F.askMs){ F.ask = true; return gdRender(); }
+  } else if(S){
+    const here = !!(S.room && S.room.seats.filter(x=> x && !x.cpu && x.connected !== false).length > 1);
+    if(here) M.both = true;
+    else if(M.both || now - M.at > GD_FIND_MEET_MS){ gdFindDrop(); return gdRender(); }
+    else if(!M.host) S.rejoinHello(); // the first hello can leave before the channel is open
+    if(here && !M.host && !M.ready){ M.ready = true; S.setReady(true, publicDeck(myDeckCounts), matchLeaderId()); }
+    if(here && M.host && S.canStart()){ M.goAt = M.goAt || now + GD_FIND_GO_MS; if(now >= M.goAt) return gdFindStart(); }
+  }
+  const c = document.getElementById('gdFindClock'); if(c) c.textContent = gdFindClock();
+}
+function gdFindClock(){ const n = Math.max(0, Math.floor((Date.now() - (GD.find ? GD.find.t0 : Date.now())) / 1000)); return Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0'); }
+function gdFindStop(){ const F = GD.find; if(!F) return; clearInterval(F.timer); if(F.net) try{ F.net.close(); }catch(e){} GD.find = null; }
+function gdFindStart(){ const S = GD.s; if(!S || !S.canStart()) return; S.room.seats[0].deck = publicDeck(myDeckCounts); S.room.seats[0].leader = matchLeaderId(); S.start(); }
+// Yes: today's solo room, started at once
+async function gdFindCpu(){
+  const F = GD.find; if(!F) return; const typeId = F.typeId; gdFindStop(); if(GD.s){ try{ GD.s.leave(); }catch(e){} GD.s = null; } GD.phase = 'closed';
+  await gdCreate(true, typeId); if(GD.s && GD.kind === 'solo') gdFindStart(); else if(!GD.s) gdHide();
+}
+function gdFindLost(){
+  const F = GD.find; if(!F) return; if(F.met) gdFindDrop(); if(F.net) try{ F.net.close(); }catch(e){} F.net = null; F.why = 'lost'; F.ask = true; gdRender();
+}
+function gdFindAct(a){
+  if(!GD.find) return;
+  if(a === 'leave') return gdClose(true);
+  if(a === 'cpu') return gdFindCpu();
+  if(a === 'keep'){ GD.find.ask = false; GD.find.kept = true; if(!GD.find.net) gdFindListen(); return gdRender(); }
+}
+function gdFindHTML(){
+  const F = GD.find, r = GD.s && GD.s.room, n = gdPlayers(F.typeId), why = F.why === 'offline' ? TX('ui.dq-offline') : F.why === 'lost' ? TX('ui.dq-lost') : F.why === 'signedout' ? TX('ui.dq-signedout') : F.why === 'noserver' ? TX('ui.dq-noserver') : '';
+  const can = !F.why || F.why === 'lost';
+  const seats = Array.from({length: n}, (_, i)=>{ const x = r && r.seats[i], mine = x ? x.peerId === F.me : !r && i === 0;
+    const name = mine ? gdMyName() : x ? (x.name || '?') : F.ask ? TX('ui.coop2-cpu-name') : TX('ui.ar3-seat-empty');
+    return `<div class="gd-seat seat-${i} ${mine ? 'is-me' : x ? 'is-ready' : 'is-empty'}"><span class="gd-seat-where">${escapeHtml(TX('ui.coop2-seat-' + i))}</span><span class="dg1-seat-plus" aria-hidden="true">${mine || x ? '🧑' : F.ask ? '🤖' : '🔍'}</span><b>${escapeHtml(name)}</b></div>`; }).join('');
+  const head = F.met && r && r.seats.every(Boolean) ? TX('ui.dq-found') : TX('ui.dq-searching');
+  return `<header class="gd-head"><div class="gd-title"><b>👥 ${escapeHtml(gdThemedName(F.typeId))}</b></div><button type="button" class="btn small gd-leave" data-gd-find="leave">${escapeHtml(TX('ui.ar3-leave'))}</button></header>
+    <div class="gd-find"><p class="gd-find-state" role="status">${escapeHtml(why || head)}</p>${F.why ? '' : `<p class="gd-find-clock" id="gdFindClock" aria-hidden="true">${gdFindClock()}</p>`}
+      <div class="gd-seats-grid gd-find-seats" style="--dg1-seats:${n}">${seats}</div>
+      ${F.met ? '' : F.ask ? `<div class="gd-find-ask" role="alertdialog" aria-labelledby="gdFindQ"><p id="gdFindQ">${escapeHtml(TX(F.why ? 'ui.dq-ask-offline' : 'ui.dq-ask'))}</p><button type="button" class="btn primary" data-gd-find="cpu">🤖 ${escapeHtml(TX('ui.dq-yes'))}</button>${can ? `<button type="button" class="btn" data-gd-find="keep">${escapeHtml(TX('ui.dq-keep'))}</button>` : ''}</div>`
+        : F.kept ? `<button type="button" class="btn" data-gd-find="cpu">🤖 ${escapeHtml(TX('ui.dq-cpu'))}</button>` : ''}
+    </div>`;
+}
+// DUNGEONQ1:END
 async function gdCreate(solo, typeId, custom){
   if(!CoopM) return; if(GD.s) return gdShow();
   if(solo && expeditionGuardStart(()=> gdCreate(solo, typeId, custom))) return; // RAIDPOLISH1 (2026-12-25)
@@ -32009,12 +32098,12 @@ function gdBegin(kind, code, host, opts){
   const peerId = opts.peerId || (kind === 'live' ? cloudUserId : gdLocalPeerId());
   if(!transport) transport = GD.hub.connect(peerId);
   Object.assign(GD, {kind, code, paid: [], energyPaid: 0, floorEnd: null, endInfo: null, leaveArm: 0, note: ''});
-  const maxHumans = kind === 'live' ? (GD.server4p ? 4 : GD_LIVE_MAX_BEFORE_SQL) : kind === 'solo' ? 1 : 4;
+  const maxHumans = opts.maxHumans /* DUNGEONQ1 */ || (kind === 'live' ? (GD.server4p ? 4 : GD_LIVE_MAX_BEFORE_SQL) : kind === 'solo' ? 1 : 4);
   gdDefs();
   GD.s = CoopM.createSession({transport, me: {peerId, name: gdMyName(), deck: publicDeck(myDeckCounts), leader: matchLeaderId(), castle: myCharacterId, castleHp: gdCastleHp(), avatar: (()=>{ try{ return loadAvatar(); }catch(e){ return null; } })() /* ENG18 (UI16-4): my profile look for the others' lobby */}, host, code,
     typeId: GD.typeId || 'hollow' /* DUNGEON1 */, deps: gdDeps(), maxHumans, onEvent: gdOnEvent, apply: gdApply, batchMs: opts.batchMs, cpuDelay: opts.cpuDelay || gdCpuDelay}); // + COOP3: the CPU allies take their time
   GD.phase = host ? 'lobby' : 'connecting'; gdPrivateClose(); if(host) GD.priv = null; // 2026-11-28 (UIPOLISH1 #10): the Private window waits while a join connects (it comes back with the answer)
-  if(!host){ clearTimeout(GD.joinTimer); GD.joinTimer = setTimeout(()=>{ if(GD.phase === 'connecting'){ gdClose(true); gdNote(TX('ui.ar3-not-found')); } }, 6000); }
+  if(!host && !opts.auto /* DUNGEONQ1: the search waits for its partner itself */){ clearTimeout(GD.joinTimer); GD.joinTimer = setTimeout(()=>{ if(GD.phase === 'connecting'){ gdClose(true); gdNote(TX('ui.ar3-not-found')); } }, 6000); }
   if(!opts.restore) gdShow();
 }
 function gdOnEvent(kind, d){
@@ -32022,7 +32111,7 @@ function gdOnEvent(kind, d){
   if(kind === 'roster'){ if(d && d.typeId && CoopM.DUNGEONS[d.typeId]) GD.typeId = d.typeId; /* DUNGEON1: the host's dungeon */ if(GD.phase === 'connecting'){ GD.phase = 'lobby'; clearTimeout(GD.joinTimer); GD.priv = null; gdPrivateClose(); } if(GD.phase === 'lobby') gdRender(); else gdRenderCoopBar(); return; }
   if(kind === 'full'){ showToast(TX('ui.ar3-full'), 'warn'); gdClose(true); return; } // the vault seats its 2 (the live room takes 2 with no new SQL)
   if((kind === 'floor' && !d.T) || (kind === 'caughtUp' && d.refused)) return gdDefsDiffer();
-  if(kind === 'start'){ if(S.defsOk === false) return; GD.startSeed = d.seed >>> 0; gdFillCpuSeats(d); // 2026-10-29 (UI3, S9): the CPU allies' random decks, before the first floor's table is built
+  if(kind === 'start'){ gdFindStop(); /* DUNGEONQ1 */ if(S.defsOk === false) return; GD.startSeed = d.seed >>> 0; gdFillCpuSeats(d); // 2026-10-29 (UI3, S9): the CPU allies' random decks, before the first floor's table is built
     gdPayEnergy(GD.startSeed);
     if(GD.kind === 'live' && S.isHost && GD.roomId) try{ sbClient.from('coop_rooms').update({status: 'playing', updated_at: new Date().toISOString()}).eq('id', GD.roomId).then(()=>{}, ()=>{}); }catch(e){}
     return; }
@@ -32301,6 +32390,7 @@ function gdRunEnded(how){
 /* 2026-11-28 (UIPOLISH1 #15, owner: "when a multiplayer dungeon is completed, the players come out onto the Conquest map that holds that dungeon"): its map (the vault: Map 16) */
 function gdMapId(id){ try{ const d = CoopM && CoopM.DUNGEONS[id || 'hollow']; return mapIdAt(id === 'hollow' || !id ? GD_OPEN_AFTER_MAP : d && d.mapNumber); }catch(e){ return null; } }
 function gdClose(silent, keepRun){
+  gdFindStop(); // DUNGEONQ1
   const S = GD.s;
   if(S && S.T && GD.phase === 'fight' && !keepRun && !S.T.over){ try{ S.leave(); }catch(e){} gdRunEnded('left'); } // RAIDPOLISH1 (2026-12-25): any other way out settles the run too
   if(S && S.isHost && GD.kind === 'local' && GD.code) gdLocalFree(gdRoomKey(GD.code)); // 2026-11-28 (UIPOLISH1 #10): the private code is free again
@@ -32325,7 +32415,7 @@ function gdShow(){
 function gdRender(){
   const ov = document.getElementById('gdOverlay'); if(!ov || ov.hidden) return;
   const S = GD.s;
-  const html = !S ? '' : GD.phase === 'connecting' ? gdConnectingHTML() : GD.phase === 'lobby' ? gdLobbyHTML() : GD.phase === 'floorEnd' ? gdFloorEndHTML() : GD.phase === 'end' ? gdEndHTML() : '';
+  const html = GD.find ? gdFindHTML() /* DUNGEONQ1 */ : !S ? '' : GD.phase === 'connecting' ? gdConnectingHTML() : GD.phase === 'lobby' ? gdLobbyHTML() : GD.phase === 'floorEnd' ? gdFloorEndHTML() : GD.phase === 'end' ? gdEndHTML() : '';
   ov.innerHTML = `<div class="gd-shell gd-phase-${GD.phase}">${html}</div>`;
 }
 function gdKindLine(){ const k = GD.kind; return `<span class="gd-kind gd-kind-${k}">${escapeHtml(TX(k === 'live' ? 'ui.ar3-live-tag' : k === 'solo' ? 'ui.ar3-solo-tag' : 'ui.ar3-local-tag'))}</span>`; }
@@ -32489,12 +32579,13 @@ function gdEndHTML(){
   const ranks = GD.paid.filter(p=> p.rank).map(p=> `<span class="rank-hex rw-mini rw-inline rank-${escapeAttr(p.rank)}" aria-label="${escapeAttr(TX('ui.coop2-rank-aria', {rank: p.rank}))}"><i></i><b>${escapeHtml(p.rank)}</b></span>`).join('');
   const cards = GD.paid.filter(p=> p.card).map(p=> `<p class="gd-note">🃏 ${escapeHtml(TX('ui.coop2-card-drop', {name: gdNameOf(gdDefOf(p.card))}))}</p>`).join('');
   return gdHeadHTML(`👥 ${escapeHtml(gdThemedName(GD.typeId))}`, gdKindLine()) + `<div class="gd-panel ${all ? 'is-won' : 'is-lost'}" role="status"><h3>${all ? '👑' : '🌊'} ${escapeHtml(all ? TX('ui.dungeon1-run-cleared', {name: gdThemedName(GD.typeId)}) : TX('ui.ar3-run-over'))}</h3>
-    <p class="gd-panel-sub">${escapeHtml(TX('ui.ar3-floors-cleared', {n: cleared, total}))} ${ranks}</p>${dungeon1PayLineHTML(GD.paid[GD.paid.length - 1] || {})}
+    <p class="gd-panel-sub">${escapeHtml(TX('ui.ar3-floors-cleared', {n: cleared, total}))} ${ranks}</p>${GD.s && GD.s.room ? `<p class="gd-note gd-party">${escapeHtml(TX('ui.dq-party', {names: GD.s.room.seats.map((x, i)=> gdSeatName(i)).join(', ')}))}</p>` : '' /* DUNGEONQ1: CPU companions are named as such */}${dungeon1PayLineHTML(GD.paid[GD.paid.length - 1] || {})}
     ${sum.gold || sum.dust ? `<div class="gd-chest"><span>${escapeHtml(TX('ui.ar3-chests-total'))}</span><b>${CURRENCY_META.gold.glyph} ${sum.gold}</b><b>${CURRENCY_META.dust.glyph} ${sum.dust}</b></div>` : ''}${cards}
     <button type="button" class="btn primary" data-gd-act="close">${escapeHtml(TX('ui.ui3-back-arena'))}</button></div>`; // 2026-10-29 (UI3, S9): it leads to the Arena's Co-op pane now
 }
 function gdWireOverlay(ov){
   ov.addEventListener('click', e=>{
+    const f = e.target.closest('[data-gd-find]'); if(f) return gdFindAct(f.dataset.gdFind); // DUNGEONQ1
     const S = GD.s; if(!S) return;
     const t = e.target, act = t.closest('[data-gd-act]');
     if(!act) return;

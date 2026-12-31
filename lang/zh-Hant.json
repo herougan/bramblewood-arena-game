@@ -7574,5 +7574,17 @@
  "Map reward": "地圖獎勵",
  "Not met yet: {where}": "尚未見過：{where}",
  "You own every card here": "這裡的卡牌已全部擁有",
- "The world opens up: tap the map's name to pick another map, or 🧭 to see them all.": "世界展開了：點地圖名稱可換一張地圖，點 🧭 可查看全部。"
+ "The world opens up: tap the map's name to pick another map, or 🧭 to see them all.": "世界展開了：點地圖名稱可換一張地圖，點 🧭 可查看全部。",
+ "Looking for a partner": "正在尋找隊友",
+ "Partner found. Starting…": "找到隊友，即將開始……",
+ "Nobody yet. Go with companions from the CPU?": "還沒有人。要和電腦同伴一起出發嗎？",
+ "Go with companions from the CPU?": "要和電腦同伴一起出發嗎？",
+ "Yes, start": "好，出發",
+ "Keep looking": "繼續尋找",
+ "Start with CPU": "和電腦一起開始",
+ "You are offline.": "你目前離線。",
+ "The connection was lost.": "連線已中斷。",
+ "Sign in to find players.": "登入後即可尋找玩家。",
+ "No online play here.": "此處無法線上遊玩。",
+ "Party: {names}": "隊伍：{names}"
 }

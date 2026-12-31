@@ -7573,5 +7573,17 @@
  "Map reward": "Gantimpala",
  "Not met yet: {where}": "Hindi pa nakikita: {where}",
  "You own every card here": "Nasa iyo na ang lahat ng card dito",
- "The world opens up: tap the map's name to pick another map, or 🧭 to see them all.": "Bumubukas ang mundo: i-tap ang pangalan ng mapa para pumili ng iba, o ang 🧭 para makita lahat."
+ "The world opens up: tap the map's name to pick another map, or 🧭 to see them all.": "Bumubukas ang mundo: i-tap ang pangalan ng mapa para pumili ng iba, o ang 🧭 para makita lahat.",
+ "Looking for a partner": "Naghahanap ng kasama",
+ "Partner found. Starting…": "May kasama na. Magsisimula…",
+ "Nobody yet. Go with companions from the CPU?": "Wala pa. Sasama ba ang mga kakampi ng CPU?",
+ "Go with companions from the CPU?": "Sasama ba ang mga kakampi ng CPU?",
+ "Yes, start": "Oo, simulan",
+ "Keep looking": "Maghanap pa",
+ "Start with CPU": "Magsimula kasama ang CPU",
+ "You are offline.": "Offline ka.",
+ "The connection was lost.": "Nawala ang koneksyon.",
+ "Sign in to find players.": "Mag-sign in para makahanap ng manlalaro.",
+ "No online play here.": "Walang online na laro rito.",
+ "Party: {names}": "Grupo: {names}"
 }

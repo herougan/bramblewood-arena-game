@@ -7574,5 +7574,17 @@
  "Map reward": "Hadiah peta",
  "Not met yet: {where}": "Belum dilihat: {where}",
  "You own every card here": "Semua kartu di sini milik Anda",
- "The world opens up: tap the map's name to pick another map, or 🧭 to see them all.": "Dunia terbuka: ketuk nama peta untuk memilih peta lain, atau 🧭 untuk melihat semuanya."
+ "The world opens up: tap the map's name to pick another map, or 🧭 to see them all.": "Dunia terbuka: ketuk nama peta untuk memilih peta lain, atau 🧭 untuk melihat semuanya.",
+ "Looking for a partner": "Mencari rekan",
+ "Partner found. Starting…": "Rekan ditemukan. Memulai…",
+ "Nobody yet. Go with companions from the CPU?": "Belum ada orang. Berangkat bersama rekan CPU?",
+ "Go with companions from the CPU?": "Berangkat bersama rekan CPU?",
+ "Yes, start": "Ya, mulai",
+ "Keep looking": "Terus cari",
+ "Start with CPU": "Mulai dengan CPU",
+ "You are offline.": "Kamu sedang offline.",
+ "The connection was lost.": "Koneksi terputus.",
+ "Sign in to find players.": "Masuk untuk mencari pemain.",
+ "No online play here.": "Tidak ada permainan daring di sini.",
+ "Party: {names}": "Tim: {names}"
 }
