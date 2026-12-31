@@ -1326,8 +1326,8 @@
   "manual": 42,
   "existingVariants": 39,
   "biomeFrom": {
-   "type": 631,
-   "home map": 155,
+   "type": 629,
+   "home map": 157,
    "fights": 67,
    "name": 23,
    "manual": 22,
@@ -1338,20 +1338,20 @@
    "river": 104,
    "desert-glass": 51,
    "reef-ocean": 67,
-   "meadow-forest": 168,
+   "meadow-forest": 167,
    "mountain-sky": 56,
    "tundra-ice": 43,
    "village-keep": 47,
    "taiga": 18,
    "savanna": 29,
-   "jungle": 42,
+   "jungle": 43,
    "redwood": 13,
    "maze-briar": 15,
    "fungal": 9,
-   "volcanic-ash": 68,
+   "volcanic-ash": 69,
    "coast": 40,
    "swamp": 70,
-   "caves": 55,
+   "caves": 54,
    "long-grass": 14,
    "cliffs": 46,
    "mangrove": 14,
@@ -22501,8 +22501,8 @@
    "status": "live",
    "rarity": "rare",
    "biomes": [
-    "caves",
-    "volcanic-ash"
+    "volcanic-ash",
+    "caves"
    ],
    "family": "mammal",
    "sub": "Xenarthran",
@@ -22536,14 +22536,16 @@
     "Xenarthran"
    ],
    "maps": {
-    "home": [],
+    "home": [
+     "me"
+    ],
     "fights": {
      "me": 1
     }
    },
-   "source": "pack",
+   "source": "map",
    "why": {
-    "biome": "type Cave; fights mostly on volcanic-ash",
+    "biome": "home map me; type Cave",
     "family": "species Xenarthran",
     "faction": "default"
    }
@@ -31592,8 +31594,8 @@
    "subtype": null,
    "faction": "beasts",
    "size": "large",
-   "stage": 2,
-   "firstMap": 6,
+   "stage": 1,
+   "firstMap": 5,
    "body": {
     "cost": 3,
     "wait": 3,
@@ -47619,8 +47621,8 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "meadow-forest",
-    "jungle"
+    "jungle",
+    "meadow-forest"
    ],
    "family": "mammal",
    "sub": "Mammal",
@@ -47655,14 +47657,16 @@
     "Mammal"
    ],
    "maps": {
-    "home": [],
+    "home": [
+     "msn"
+    ],
     "fights": {
      "msn": 18
     }
    },
-   "source": "pack",
+   "source": "map",
    "why": {
-    "biome": "type Forest; fights mostly on jungle",
+    "biome": "home map msn; type Forest",
     "family": "species Mammal",
     "faction": "default"
    }

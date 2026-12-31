@@ -4100,13 +4100,11 @@ const SKIRMISH_FIRST_PACK_CARDS = {
   'mcm:26-2': 'elephant',
   'mcm:26-3': 'alley-cat',
   'msn:30-1': 'night-monkey-lookout',
-  'msn:30-2': 'okapi',
   'msn:30-3': 'voltwing-bat',
   'mi:17-A-1': 'arctic-cod',
 };;
 const SKIRMISH_FIRST_PACKS = {
   'msn:30-5': {kind:'free', id:'gloomroot'},
-  'me:20-A-1': {kind:'free', id:'gloomroot'},
   'mi:17-A-5': {kind:'free', id:'gold'},
   'mi:17-A-6': {kind:'free', id:'gold'},
   'mwg:34-2': {kind:'free', id:'gold'},

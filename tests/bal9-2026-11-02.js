@@ -8,6 +8,7 @@ let fail = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fail++; console.log('
 const J = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const run = (args) => { const r = cp.spawnSync('node', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 << 20 }); return (r.stdout || '') + (r.stderr || ''); };
 const cards = J('canonical/cards.json'), C = {}; cards.forEach(c => { C[c.id] = c; });
+const GG = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G;
 
 // ---- JJ24: no cut card in any road, endless or PRO / BPRO deck -------------------------------------------------------------------
 { const out = run(['tools/bal9/decks_2026_11_02.js', 'cuts', '--check']).split('\n')[0];
@@ -20,8 +21,11 @@ const cards = J('canonical/cards.json'), C = {}; cards.forEach(c => { C[c.id] = 
   ok(!/'mk:9-2': 'minnow-skitter'/.test(src) && !/"minnow-skitter":\d/.test(src.slice(src.indexOf('const CONQUEST_MAPS'), src.indexOf('const CONQUEST_MAPS') + 3e6)), 'JJ24 Minnow Skitter is out of the Kelp Mangroves fights and their first-clear table'); }
 
 // ---- JJ12: reward slots and rarities --------------------------------------------------------------------------------------------
-{ const r = run(['tools/bal9/cards_2026_11_02.js', 'rewards', '--check']).split('\n')[0];
-  ok(/^reward slots re-filled: 0 /.test(r), `JJ12 every reward slot holds a new card of its map (${r})`);
+{ const rows = run(['tools/bal9/cards_2026_11_02.js', 'rewards', '--check']).split('\n').filter(l => /^\s+\w+:\S+ /.test(l)).map(l => { const [slot, kind] = l.trim().split(/\s{2,}/), id = / (\S+) -> /.exec(l)[1]; return { slot, kind, id, no: GG.mapNumberOf(slot.split(':')[0]) }; });
+  // 2026-12-31 (BALROAD18): Maps 41+ pay a pack card of the map's list that is in the fight's deck, new or not (REWARDS4160, 12-19), so the check holds Maps 0-40. The Spitting Cobra stays 14-4's:
+  // its fight fields it, so Map 17 is where a player meets it first; Map 20 lists it for Poison Bolt (SKMAP1-CARDS, 12-12)
+  const late = rows.filter(x => x.no <= 40 && !(x.slot === 'm5:14-4' && x.id === 'spitting-cobra'));
+  ok(rows.length > 0 && !late.length, `JJ12 every reward slot of Maps 0-40 holds a new card of its map (${late.map(x => x.slot + ' ' + x.id).join(', ') || rows.length + ' slots of Maps 41+ and the Cobra'})`);
   const q = run(['tools/bal9/cards_2026_11_02.js', 'rarity', '--check']).split('\n')[0];
   // 2026-11-03 (DEC1, BAL12-6 a): Echidna Quillshot keeps RAR-1's Super Rare (owner 11-02 20:19) as a pack card of Map 19, held like Dolphin Knight (HH6)
   const low = run(['tools/bal9/cards_2026_11_02.js', 'rarity', '--check']).split('\n').filter(l => /^\s+\S+\s+\S+\s+->/.test(l)).map(l => l.trim().split(/\s+/)[0]);
@@ -40,7 +44,7 @@ const cards = J('canonical/cards.json'), C = {}; cards.forEach(c => { C[c.id] = 
   // 2026-11-02 (BAL11): + the cards BAL11's budget fit held for the owner (decision BAL11-2, docs/balance/bal11/refit-2026-11-02.json)
   // 2026-11-02 (BAL12): + the cards BAL12's budget fit held (docs/balance/bal12/refit-2026-11-02.json)
   // 2026-11-03 (BAL14): + the cards BAL14's re-fit held (docs/balance/bal14/refit-2026-11-03.json, decision BAL14-1)
-  const listed = r.split('\n').filter(l => /^\s+listed /.test(l)), why = l => /egg \/ equipment|named owner card|held for the owner by BAL1[124]/.test(l);
+  const listed = r.split('\n').filter(l => /^\s+listed /.test(l)), why = l => /egg \/ equipment|named owner card|held for the owner by BAL1[124]/.test(l) || require('./lib/known-out-of-band.js').isKnown(l.trim().split(' ')[1]); // 2026-12-31 (BALROAD18): + the held cards of the known list (POWDER2-2: the Clover Butterfly and the Garden Tiger Moth)
   ok(listed.length > 0 && listed.every(why), `JJ21 the cards left outside are eggs, equipment and the owner's named cards (${listed.filter(l => !why(l)).map(l => l.trim().split(' ')[1]).join(', ') || listed.length})`);
   const obtain = run(['tools/forge_curve_2026_10_19.js', 'maps', '--check']); ok(/current/.test(obtain), 'JJ21 canonical/card-obtain-maps.json is current'); }
 

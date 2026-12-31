@@ -1182,7 +1182,6 @@
      "lyrebird-mimic",
      "magma-titan",
      "magpie-collector",
-     "malachite-golem",
      "mallard-halberdier",
      "mallard-marauder",
      "mammoth-fossil",
@@ -1227,6 +1226,7 @@
      "nutria-reedcutter",
      "oarfish",
      "obsidian-scorpion",
+     "okapi",
      "old-growth-tortoise",
      "old-sturgeon",
      "opah",
@@ -1492,7 +1492,7 @@
     ]
    },
    "inProposedZone": {
-    "count": 229,
+    "count": 228,
     "cards": [
      "acorn-pelter-squirrel",
      "alley-cat",
@@ -1606,7 +1606,6 @@
      "magma-titan",
      "magnate-duck",
      "magpie-collector",
-     "malachite-golem",
      "mallard-halberdier",
      "mammoth-fossil",
      "mantis-shrimp",
@@ -1730,7 +1729,7 @@
     "remove": [],
     "note": "Maps 21-27: not tuned now (owner 11-06, BAL17-2: Maps 0-20 only)."
    },
-   "proposedCount": 229
+   "proposedCount": 228
   },
   "otters": {
    "kind": "faction",
@@ -2263,19 +2262,19 @@
   "liveCards": 966,
   "sourcesToday": {
    "faction": 85,
-   "skirmish-unique": 152,
-   "pack": 394,
+   "skirmish-unique": 154,
+   "pack": 393,
    "base": 25,
    "none": 220,
-   "reward": 16,
+   "reward": 15,
    "pack-unique": 27,
    "starter": 18,
    "special": 29
   },
   "sourcesProposed": {
    "faction": 86,
-   "skirmish-unique": 152,
-   "pack": 423,
+   "skirmish-unique": 154,
+   "pack": 421,
    "base": 25,
    "none": 193,
    "achievement": 17,
@@ -2325,11 +2324,11 @@
    },
    "pack4": {
     "now": 94,
-    "inProposedZone": 229,
+    "inProposedZone": 228,
     "add": 0,
     "remove": 0,
     "movedIn": 0,
-    "proposed": 229
+    "proposed": 228
    },
    "otters": {
     "now": 35,
@@ -2433,8 +2432,12 @@
    "afterProposal": 193
   },
   "skirmishUniqueInPack": {
-   "today": [],
-   "proposed": []
+   "today": [
+    "okapi"
+   ],
+   "proposed": [
+    "okapi"
+   ]
   },
   "offTheme": [
    {
@@ -2522,12 +2525,6 @@
     "id": "sea-hare",
     "fightZone": "D",
     "pack": "silver"
-   },
-   {
-    "fight": "mbs:65-1",
-    "id": "dhole-runner",
-    "fightZone": "D",
-    "pack": "gold"
    }
   ],
   "missingFight": [],
@@ -3319,6 +3316,7 @@
    "source": "pack",
    "where": [
     "pack:world1",
+    "first-clear:m11:20-4",
     "list:muc@46",
     "list:m11@40"
    ],
@@ -3326,6 +3324,7 @@
     "source": "pack",
     "where": [
      "pack:pack4",
+     "first-clear:m11:20-4",
      "list:muc@46",
      "list:m11@40"
     ]
@@ -4466,7 +4465,6 @@
    "where": [
     "pack:pack4",
     "pack:world1",
-    "first-clear:m11:20-4",
     "list:mtut@0",
     "list:m11@40",
     "list:mbs@27"
@@ -4475,7 +4473,6 @@
     "source": "pack",
     "where": [
      "pack:pack4",
-     "first-clear:m11:20-4",
      "list:mtut@0",
      "list:m11@40",
      "list:mbs@27"
@@ -6984,20 +6981,12 @@
    "flag": "unobtainable: on a map list (an enemy card only)"
   },
   "malachite-golem": {
-   "source": "pack",
+   "source": "skirmish-unique",
    "where": [
-    "pack:world1",
+    "skirmish:me 20-A-1",
     "list:m3@39",
     "list:me@55"
-   ],
-   "proposed": {
-    "source": "pack",
-    "where": [
-     "pack:pack4",
-     "list:m3@39",
-     "list:me@55"
-    ]
-   }
+   ]
   },
   "irradiated-axolotl": {
    "source": "pack-unique",
@@ -8251,7 +8240,6 @@
    "where": [
     "pack:gold",
     "pack:world1",
-    "first-clear:mbs:65-1",
     "list:my@18",
     "list:muc@46",
     "list:mbs@27"
@@ -8260,7 +8248,6 @@
     "source": "pack",
     "where": [
      "pack:gold",
-     "first-clear:mbs:65-1",
      "list:my@18",
      "list:muc@46",
      "list:mbs@27"
@@ -8703,6 +8690,7 @@
    "source": "pack",
    "where": [
     "pack:world1",
+    "first-clear:msf:29-5",
     "list:mbb@47",
     "list:msf@35"
    ],
@@ -8710,6 +8698,7 @@
     "source": "pack",
     "where": [
      "pack:pack4",
+     "first-clear:msf:29-5",
      "list:mbb@47",
      "list:msf@35"
     ]
@@ -8790,7 +8779,6 @@
    "where": [
     "pack:pack4",
     "pack:world1",
-    "first-clear:msf:29-5",
     "list:mjd@21",
     "list:msf@35"
    ],
@@ -8798,7 +8786,6 @@
     "source": "pack",
     "where": [
      "pack:pack4",
-     "first-clear:msf:29-5",
      "list:mjd@21",
      "list:msf@35"
     ]
@@ -9583,6 +9570,7 @@
    "where": [
     "pack:pack4",
     "pack:world1",
+    "first-clear:mbs:65-1",
     "list:m23@41",
     "list:mrf@32",
     "list:mbs@27"
@@ -9591,6 +9579,7 @@
     "source": "pack",
     "where": [
      "pack:pack4",
+     "first-clear:mbs:65-1",
      "list:m23@41",
      "list:mrf@32",
      "list:mbs@27"
@@ -9712,7 +9701,6 @@
    "where": [
     "pack:silver",
     "pack:world1",
-    "first-clear:mh:12-3",
     "list:mh@10",
     "list:md@19",
     "list:m4@9",
@@ -9722,7 +9710,6 @@
     "source": "pack",
     "where": [
      "pack:silver",
-     "first-clear:mh:12-3",
      "list:mh@10",
      "list:md@19",
      "list:m4@9",
@@ -10036,12 +10023,14 @@
    "where": [
     "pack:silver",
     "pack:world1",
+    "first-clear:mh:12-3",
     "list:mh@10"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:silver",
+     "first-clear:mh:12-3",
      "list:mh@10"
     ]
    }
@@ -12614,16 +12603,17 @@
    }
   },
   "okapi": {
-   "source": "reward",
+   "source": "skirmish-unique",
    "where": [
-    "first-clear:msn:30-2",
+    "skirmish:msn 30-2",
+    "pack:world1",
     "list:msn@53"
    ],
    "proposed": {
-    "source": "pack",
+    "source": "skirmish-unique",
     "where": [
+     "skirmish:msn 30-2",
      "pack:pack4",
-     "first-clear:msn:30-2",
      "list:msn@53"
     ]
    }
