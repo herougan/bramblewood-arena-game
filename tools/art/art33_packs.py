@@ -4,7 +4,8 @@ shared pack shape, so every pack has the same silhouette, crimps and light and d
     python3 tools/art/art33_packs.py [--src /home/claude/art33/raw] [--sheet docs/design/packart1/packs.webp]
 With --src: art/packs/<id>.png from the raw faces (256x400, transparent outside the pack). Always (PACKART1, 2026-12-31): what the
 game loads, from those pictures, into art/packs/web/: <id>.webp (the opener), <id>-s.webp (a shelf; all of them together under
-150 KB), <id>-b.webp (the back) and foil.webp (the inside). The torn strip and the open front are the front picture cut along one
+150 KB; not for the faction packs, never on a shelf: their reward shows the picture the opener needs next), back.webp (grey, the
+page tints it) and foil.webp (the inside). Few files on purpose: itch.io takes 1000. The torn strip and the open front are the front picture cut along one
 shared line in the page (.po2-front in arena_template.html), so no file is needed for them; --sheet draws every part to look at.
 """
 import argparse, os
@@ -15,6 +16,7 @@ TINT = {'bronze': '#5f8f3e', 'silver': '#2f6f73', 'mystery': '#6b3fa0', 'gold': 
         'gloomroot': '#2f5a48', 'world1': '#2f6fa0', 'hamper': '#9a6a2e', 'otter': '#8a2f2f', 'hummingbird': '#1f7a55',
         'road': '#b4602a', 'beast': '#4a3a2a', 'hive': '#c08a1e', 'deep': '#1f5f86', 'folk': '#76863a',  # 2026-12-31: road and folk off the browns of beast and hamper
         'plain': '#8d744f'}  # a pack with no picture of its own (an admin's): kraft paper, the page puts its icon on it
+REWARD = ('otter', 'hummingbird', 'road', 'beast', 'hive', 'deep', 'folk')
 SHELF, TEAR = 144, 46  # the shelf picture's width; where the top tears (px of 400)
 
 
@@ -115,7 +117,7 @@ def plain(tint):
 
 
 def back(tint, mask):
-    im = pattern(tint, .82, .72); d = ImageDraw.Draw(im); c = W // 2
+    im = pattern(tint, .82, .71); d = ImageDraw.Draw(im); c = W // 2
     d.rectangle([c - 15, CRIMP, c + 15, H - CRIMP], fill=shade(tint, .95))  # the folded seam, its free edge in shadow
     d.line([(c - 15, CRIMP), (c - 15, H - CRIMP)], fill=shade(tint, 1.3), width=2); d.line([(c + 16, CRIMP), (c + 16, H - CRIMP)], fill=shade(tint, .5), width=4)
     return finish(ends(im, tint), mask)
@@ -174,9 +176,9 @@ def main():
                 face = lift(face, .5, .74, .42, .2, 1.55)
             save(finish(body(face, t), mask), 'art/packs/%s.png' % ident)
         front, bk = Image.open(os.path.join(ROOT, 'art/packs/%s.png' % ident)).convert('RGBA'), back(t, mask)
-        shown.append((front, bk)); full, small, rear = webp(front, ident), webp(front, ident + '-s', 70, SHELF), webp(bk, ident + '-b', 60)
-        shelf += small; print('%-12s %5.1f KB  shelf %4.1f KB  back %4.1f KB' % (ident, full / 1024, small / 1024, rear / 1024))
-    inside = foil(mask); print('foil %.1f KB; every shelf picture together %.0f KB' % (webp(inside, 'foil', 60) / 1024, shelf / 1024))
+        shown.append((front, bk)); full, small = webp(front, ident), 0 if ident in REWARD else webp(front, ident + '-s', 70, SHELF)
+        shelf += small; print('%-12s %5.1f KB  shelf %4.1f KB' % (ident, full / 1024, small / 1024))
+    inside = foil(mask); print('foil %.1f KB, back %.1f KB; every shelf picture together %.0f KB' % (webp(inside, 'foil', 60) / 1024, webp(back((255, 255, 255), mask), 'back', 70) / 1024, shelf / 1024))
     if a.sheet: sheet(a.sheet, shown, inside, mask)
 
 

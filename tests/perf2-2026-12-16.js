@@ -31,9 +31,9 @@ ok(/Promise\.resolve\(openPackAnimation\([\s\S]*?\)\)\.catch\(e=>\{[^}]*packPres
 ok(/function packPressClose\(\)\{[^\n]*hidden = true[^\n]*remove\('po2-open'\)/.test(app), '7. packPressClose hides the overlay and clears po2-open');
 const runAt = bp.indexOf('const run = ()=>{');
 const guard = bp.slice(runAt, bp.indexOf('purchasePackOnce(', runAt));
-ok(/packOnSale\(pack\) \|\| !isSignedIn\(\) \|\| !canAffordPacks\(pack, qty\)/.test(guard) && /wandererState\(\)\.bought/.test(guard) && guard.indexOf('canAffordPacks') < guard.indexOf('myCurrencies'), '8. run() re-checks sale, sign-in, funds and the merchant deal before any money moves');
+ok(/packOnSale\(pack\) \|\| !packsOpen\(\) \|\| !canAffordPacks\(pack, qty\)/.test(guard) && /wandererState\(\)\.bought/.test(guard) && guard.indexOf('canAffordPacks') < guard.indexOf('myCurrencies'), '8. run() re-checks sale, sign-in, funds and the merchant deal before any money moves');
 const pf = fn('packPressFeedback');
-ok(pf.indexOf("add('po2-open')") > 0 && pf.indexOf("add('po2-open')") < pf.indexOf('packCoverArt('), '9. po2-open is set before packCoverArt (defs kept for the opener)');
+ok(pf.indexOf("add('po2-open')") > 0 && !/getCardDefs|packCardPool|packCoverArt/.test(pf), '9. the press sets po2-open and reads no card at all (2026-12-31, PACKART1: painted packs)');
 // a run of the stub: behaviour, with the opener rejecting
 { const vm = require('vm'); const src = bp + '\n' + fn('packPressClose');
   let closed = 0, bought = 0; const base = {document: {hidden: true, getElementById: ()=> ({hidden: true, querySelector: ()=> null, innerHTML: 'x'}), documentElement: {classList: {remove(){ closed++; }}}}, console: {error(){}}, Promise, setTimeout, requestAnimationFrame: f=> f(),

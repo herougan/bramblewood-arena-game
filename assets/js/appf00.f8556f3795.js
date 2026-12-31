@@ -3128,7 +3128,7 @@ function dlFourCards(d, defs){
   return (lead ? [lead] : []).concat(rest).slice(0, 3);
 }
 function packNumberOf(p){ if(!p) return null; const n = p.packNo != null ? +p.packNo : PACK_NUMBER_OF[p.baseId || p.id]; return n > 0 ? n : null; }
-function packPic(id, k){ return `assets/packs/${id}${k || ''}.webp?v=${PACK_V}`; }
+function packPic(id, k){ return `assets/packs/${id}${k && !FACTION_PACKS[id] ? k : ''}.webp?v=${PACK_V}`; }
 function shopKitToday(){
   if(!featureUnlockedSafe('fieldkit') && !adminModeEnabled) return null;
   const day = itemDay(), on = seededUnit('shopkit:' + day) < SHOP_KIT_CHANCE; if(!on && !adminModeEnabled) return null;

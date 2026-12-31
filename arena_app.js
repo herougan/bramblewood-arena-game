@@ -67651,12 +67651,12 @@ function refreshShopAfford(){
 // of 50/100 (a stepped shelf). Jars and loaves fill the gaps. Hovering an item shows its details; clicking puts it on the
 // counter below, where the buy button is.
 // 2026-12-31 (package PACKART1, owner 12-27 item 25: "Card pack art, better card pack 2D models"): every pack wears its painted wrapper. The colours are the wrappers' own
-// (TINT in tools/art/art33_packs.py). Pictures: '' the opener's, '-s' a shelf's, '-b' the back; a pack with none (an admin's) is plain paper with its icon on it.
+// (TINT in tools/art/art33_packs.py). Pictures: '' the opener's, '-s' a shelf's (a faction's pack never hangs on one: its reward loads the picture the opener needs next); a pack with none (an admin's) is plain paper with its icon on it.
 const PACK_TINT = {bronze:'#5f8f3e', silver:'#2f6f73', mystery:'#6b3fa0', gold:'#b8862b', rimefire:'#4a6f9c', gloomroot:'#2f5a48', world1:'#2f6fa0', hamper:'#9a6a2e', otter:'#8a2f2f', hummingbird:'#1f7a55',
   road:'#b4602a', beast:'#4a3a2a', hive:'#c08a1e', deep:'#1f5f86', folk:'#76863a', plain:'#8d744f'};
 const PACK_V = '__PACK_V__';
 function packPicId(p){ const id = String((p && (p.baseId || p.id)) || '').replace(/^fp-/, ''); return PACK_TINT[id] ? id : 'plain'; }
-function packPic(id, k){ return `assets/packs/${id}${k || ''}.webp?v=${PACK_V}`; }
+function packPic(id, k){ return `assets/packs/${id}${k && !FACTION_PACKS[id] ? k : ''}.webp?v=${PACK_V}`; }
 const SHELF_PROPS = ['🫙','🍯','🕯️','🥐','🧴','🍞','🧪','🪴','🥖','🫖','🧺','🍪'];
 let shopSelected = null; // 'packId:qty'
 let shopMode = 'normal'; // 2026-11-12 (package SHOP1, owner note 4): 'normal' | 'premium'; the tickets (Gold Leaf goods) sit in the Premium shop
@@ -69893,7 +69893,7 @@ function openPackAnimation(pack, opened, opts){
         <span class="po2-shadow" aria-hidden="true"></span><span class="po2-leak" aria-hidden="true"></span>
         ${detailCardHTML(null, {cls:'pk', focus:false, backHTML:'', tile: `<div class="po2-body">
           <img class="po2-liner" src="${packPic('foil')}" alt=""><span class="po2-burst" aria-hidden="true"></span><span class="po2-rise" aria-hidden="true">${backs}</span>
-          <span class="po2-wrap"><i class="po2-lip"></i>${front}<span class="po2-sheen" aria-hidden="true"><i class="po2-foil"></i></span>${packLabelHTML(pack, o.results.length === 1 ? '1 card' : o.results.length + ' cards')}</span>
+          <span class="po2-wrap"><i class="po2-lip"></i>${front}<span class="po2-sheen" aria-hidden="true"><i class="po2-foil"></i></span>${packLabelHTML(pack, o.results.length === 1 ? '1 card' : o.results.length + ' cards') /* 2026-11-03 (FIX8, QA2 minor 1): "1 cards" fixed */}</span>
         </div>
         <button type="button" class="po2-strip" id="poStrip" aria-label="Tear open the pack"><span class="po2-strip-face">${front}</span><span class="po2-strip-face is-torn">${front}</span></button>`})}
       </div></div>
@@ -70298,7 +70298,7 @@ function packDrawOdds(o, defs, n){
 function openPackView(pack){
   const rows = packOddsRows(pack), name = k=> k ? rarityLabelOf(k) : '???', inside = TX('ui.pk-inside'), id = packPicId(pack);
   const s = bwSheet({title: pack.name, body: `<div class="pk-hold" style="--tint:${PACK_TINT[id]}">${detailCardHTML(null, {cls:'pk', shadow:true, label: TX('ui.pk-turn'), tile: packFrontHTML(pack) + packLabelHTML(pack),
-      backHTML: `<img class="pk-pic" src="${packPic(id, '-b')}" alt="" draggable="false"><span class="pk-odds"><b>${escapeHtml(inside)}</b><small>${escapeHtml(TX('ui.pk-each'))}</small>${rows.map(([k, v])=> `<span><i style="background:${k ? rarityStops(k)[0] : '#8a7a66'}"></i>${escapeHtml(name(k))}<em>${fmtDropPct(v)}</em></span>`).join('')}</span>`})}
+      backHTML: `<span class="pk-pic" style="background:linear-gradient(105deg, transparent 16%, rgba(255,255,255,.2) 26%, transparent 38%), url(${packPic('back')}) 0 0/100% 100% ${PACK_TINT[id]}; background-blend-mode:normal, multiply; -webkit-mask:url(${packPic('back')}) 0 0/100% 100%; mask:url(${packPic('back')}) 0 0/100% 100%"></span><span class="pk-odds"><b>${escapeHtml(inside)}</b><small>${escapeHtml(TX('ui.pk-each'))}</small>${rows.map(([k, v])=> `<span><i style="background:${k ? rarityStops(k)[0] : '#8a7a66'}"></i>${escapeHtml(name(k))}<em>${fmtDropPct(v)}</em></span>`).join('')}</span>`})}
     <button type="button" class="btn ghost">↻ ${escapeHtml(TX('ui.pk-turn'))}</button><p class="sr-only" aria-live="polite"></p></div>`});
   const say = s.el.querySelector('.sr-only'), ctl = mountDetailCard(s.el, {onFace: f=>{ say.textContent = f === 'back' ? inside + ' ' + rows.map(([k, v])=> name(k) + ' ' + fmtDropPct(v)).join(', ') : pack.name; }});
   s.el.querySelector('.pk-hold > .btn').onclick = ()=> ctl.flip(1);

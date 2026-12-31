@@ -17,4 +17,6 @@ An agent's search shows titles and links only, so these are [title] unless marke
 What it means for us: the pack turns over and its back says what can be inside, with the chance per card (our own roll's shares, checked by a test); the tear follows the hand; nothing moves while the player reads.
 **Not found:** no page text on timings (how long a tear or a rise lasts) in either game; ours stays at the 650 ms we had.
 
+**What we learned (built, 12-31):** a pack drawn as one front picture cut twice by the same line needs no extra files for strip and opening; 3D edge planes and things that fly out of the pack do not mix in one 3D scene; odds of "no card twice" packs must be worked out over the whole pack, not the first draw.
+
 For us: skipping loses nothing (the cards are already yours), so the hold is short: 0.65 s. Every place that skips several rewards at once can use the same button (`holdToDo`).

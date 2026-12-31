@@ -8815,7 +8815,7 @@ if(typeof document !== 'undefined') document.addEventListener('click', e=>{
 });;
 const PACK_TINT = {bronze:'#5f8f3e', silver:'#2f6f73', mystery:'#6b3fa0', gold:'#b8862b', rimefire:'#4a6f9c', gloomroot:'#2f5a48', world1:'#2f6fa0', hamper:'#9a6a2e', otter:'#8a2f2f', hummingbird:'#1f7a55',
   road:'#b4602a', beast:'#4a3a2a', hive:'#c08a1e', deep:'#1f5f86', folk:'#76863a', plain:'#8d744f'};;
-const PACK_V = '2bd4acde65';;
+const PACK_V = '32179e0a8b';;
 const SHELF_PROPS = ['🫙','🍯','🕯️','🥐','🧴','🍞','🧪','🪴','🥖','🫖','🧺','🍪'];;
 let shopSelected = null;;
 let shopMode = 'normal';;

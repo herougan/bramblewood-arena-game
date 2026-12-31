@@ -7,8 +7,9 @@ const rd = f=> fs.readFileSync(path.join(ROOT, f), 'utf8'), app = rd('arena_app.
 { const tint = eval('({' + /const PACK_TINT = \{([\s\S]*?)\};/.exec(app)[1] + '})'), py = /TINT = \{([\s\S]*?)\}/.exec(rd('tools/art/art33_packs.py'))[1].replace(/#(?![0-9a-f]{6}').*/g, '');
   const wrap = Object.fromEntries([...py.matchAll(/'(\w+)': '(#[0-9a-f]{6})'/g)].map(m=> [m[1], m[2]])), ids = Object.keys(tint), web = path.join(ROOT, 'art/packs/web'), size = f=> fs.statSync(path.join(web, f)).size;
   ok(ids.length === 16 && JSON.stringify(Object.entries(tint).sort()) === JSON.stringify(Object.entries(wrap).sort()), 'the page and the art script name the same 15 packs, the plain one and their colours');
-  ok(ids.every(id=> ['', '-s', '-b'].every(k=> fs.existsSync(path.join(web, id + k + '.webp')) && fs.existsSync(path.join(ROOT, 'assets/packs', id + k + '.webp')))) && fs.existsSync(path.join(ROOT, 'assets/packs/foil.webp')), 'each has its front, its shelf size and its back, built too');
-  const kb = ids.reduce((t, id)=> t + size(id + '-s.webp'), 0) / 1024; ok(kb < 150, 'every shelf picture together under 150 KB (' + kb.toFixed(0) + ')'); }
+  const fac = Object.keys(eval('({' + /const FACTION_PACKS = \{([\s\S]*?)\n\};/.exec(app)[1] + '})')), shop = ids.filter(id=> !fac.includes(id)), need = ids.concat(shop.map(id=> id + '-s'), 'back', 'foil').map(n=> n + '.webp').sort();
+  ok(fac.length === 7 && JSON.stringify(fs.readdirSync(web).sort()) === JSON.stringify(need) && JSON.stringify(fs.readdirSync(path.join(ROOT, 'assets/packs')).sort()) === JSON.stringify(need), 'each has its front, each Shop pack its shelf size, one back, one inside; built, and no file more (' + need.length + ')');
+  const kb = shop.reduce((t, id)=> t + size(id + '-s.webp'), 0) / 1024; ok(kb < 150, 'every shelf picture together under 150 KB (' + kb.toFixed(0) + ')'); }
 (async()=>{
   const {chromium} = L.pwLib(), b = await chromium.launch({args: ['--no-sandbox']}), s = await L.serve(), url = `http://127.0.0.1:${s.address().port}/index.html`;
   const tornBy = async (pg, from, to)=>{ const r = await pg.evaluate(()=>{ const r = document.getElementById('poStrip').getBoundingClientRect(); return {x: r.x, y: r.y + r.height / 2, w: r.width}; });

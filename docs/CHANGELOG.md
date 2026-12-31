@@ -3,8 +3,8 @@
 - **Pick it up:** the small pack on the Shop's counter opens it large. It leans to the pointer with a glint, and a tap or a sideways drag turns it over: its back lists the chance per card of each rarity (never shown before; ??? for one not met yet).
 - **The opening:** the strip tears from the end your finger starts at, light in the best card's colour grows out of the gap, the foil flashes, three cards rise out and the wrapper drops away under them. Tear to first card 0.65 s, as before; Skip, Escape, Enter as before. With reduced motion the pack fades to its cards.
 - **Behind it** wait the next packs in their own wrappers. Once the pack has settled nothing on it moves (it floated and shimmered without end).
-- **Fixed:** the white frame round the strip while you tear it.
-- **Numbers:** NUMBERS
+- **Fixed:** the white frame round the strip while you tear it; faction packs' card backs wear their own crest, not a big acorn.
+- **Numbers:** the start downloads no more than before (2.495 MB) and no pack picture; the Shop's nine shelf pictures are 76 KB together, a pack to open 25-37 KB more. On a processor 4x slower, 12 packs each, median: longest wait while the pack arrives 160 -> 143 ms, in the tear 338 -> 288; tear to first card 1156 -> 1019 ms.
 - **Refers to:** (a) Hearthstone and Pokemon TCG Pocket, the pack as a real object · (b) Disney's anticipation and follow-through; Peak-end rule. Read first: `docs/knowledge/pack-opening.md`.
 - **Code:** `boosterHTML`, `openPackView`, `packOddsRows`, `.pk` over the Detail card's engine; pictures from `tools/art/art33_packs.py`, copied to `assets/packs/`. Decisions PACKART1-1..3. Test: `tests/packart1-2026-12-31.js`. Pictures: `docs/design/packart1/`.
 ## 2026-12-31 Package OPT14: the card table is built once
