@@ -69,6 +69,7 @@ const srv = http.createServer((q, r)=>{ const f = path.join(ROOT, decodeURICompo
     ok(seal.join() === '1,1,1,1,0,1', `a full map gets its seal, stamped and knocked once (${seal})`);
     ok(!errs.length, 'no page errors: ' + errs.slice(0, 3).join(' | ')); await pg.close(); }
   { const {pg, errs} = await open(390, 844);
+    await pg.evaluate(()=> Promise.race([Promise.all(document.getAnimations().filter(a=> a.effect && a.effect.getTiming().iterations !== Infinity).map(a=> a.finished.catch(()=>{}))), new Promise(r=> setTimeout(r, 3000))])); // measured once the page has settled (a rising page reads a few px short)
     // VISUI1b: the book has its height back: one row of switch and icons, the title is the jump list, the foot says the page
     const r = await pg.evaluate(()=>{ const q = s=> document.querySelector(s).getBoundingClientRect(), sw = q('.cx-shelf'), ib = q('.ib-btn[data-ib="filters"]');
       return {rib: !!document.querySelector('.cx-ribbons'), over: document.documentElement.scrollWidth - innerWidth, card: Math.round(q('.al-sleeve, .cx-pocket').top + scrollY),
