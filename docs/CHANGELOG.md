@@ -1,3 +1,8 @@
+## 2026-12-31 Package OPT5 B2: the engine's and the effects' big parts after the loading screen
+- **Players:** the first download is 229 KB (compressed) smaller; numbers below. A fight asked for in the first seconds says "Waking the woods…" and starts when the parts are in.
+- **Code:** `tools/build/late.js` (what leaves: `makeSimEngine`, `SkillFX`, Trench, Autobattle) and `late_boot.js` (`bwLate` synchronous on first touch, `bwLateAll` after the loading screen, `bwLateGate` for fights; a file that cannot be had stops all saving); test `opt5c`.
+- **Refers to:** (a) Poki's guide: play within seconds (from memory) · (b) Error prevention (Nielsen).
+
 ## 2026-12-31 Package OPT5 A: the loading screen paints and answers sooner (owner 12-30 23:58)
 - **Players:** on a weak phone the first paint comes at 0.5 s (was 1.5) and a new player's button answers a tap at 0.8 s (was 16.7); the game behind that tap opens at 19.9 s (was 22.2). Good phone 7.6 to 6.1 s, sound off until the app is there. The wait for the app itself on the slow line is about the same.
 - **Changed to see:** new players see the front screen at once, without the loader and without the title dressing letter by letter; until the app arrives its words are English and emoji use the system font.
