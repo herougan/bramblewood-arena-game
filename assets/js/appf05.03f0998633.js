@@ -518,7 +518,7 @@ function isHostedOnline(){ try{ return /^https?:$/.test(location.protocol); }cat
 function setCloudPill(ok, label){ refreshAccountUI(); }
 function toastTurn(){
   clearTimeout(toastTimer); const host = document.getElementById('toastHost'), t = host && host.firstElementChild;
-  if(!t){ if(!toastQ.length) return; const quiet = document.querySelector('.coach-tip, .sty-stage, .way-scene, .pz-screen, #deckSwapOverlay') || mapTitleHold(), i = toastQ.findIndex(q=> toastUrgent(q.kind) || !(quiet && Date.now() - q.at < 30000 || q.road && matchState || q.tab && q.tab !== currentTab));
+  if(!t){ if(!toastQ.length) return; const quiet = document.querySelector('.coach-tip, .sty-stage, #deckSwapOverlay') || mapTitleHold(), scene = document.querySelector('.way-scene'), i = toastQ.findIndex(q=> toastUrgent(q.kind) || !((quiet || scene && !q.scene) && Date.now() - q.at < 30000 || q.road && matchState || q.tab && q.tab !== currentTab));
     if(i < 0) toastTimer = setTimeout(toastTurn, 700); else toastShow(toastQ.splice(i, 1)[0]); return; } if(t._out) return;
   const left = t._at + (toastQ.length ? Math.min(4500, 900 + t.textContent.length * 55) : 4500) - Date.now();
   if(left > 0){ toastTimer = setTimeout(toastTurn, left); return; }
