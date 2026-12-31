@@ -2,7 +2,7 @@
 // 2026-12-17 (package CSPENF1, owner 12-17 12:47 "3,4 ok": enforce the Content Security Policy; SECREV2 M1). Checks:
 //   1. static: vercel.json sends an ENFORCING Content-Security-Policy on every route (no Report-Only left), keeps 'unsafe-inline' (one
 //      assembled page), no 'unsafe-eval', no '*' or bare https: where code runs or data goes (script / connect / frame), object-src 'none';
-//      no service worker in the source; the CHANGELOG, action-items follow-up and SECREV2 M1 say so.
+ok(/(^|;)\s*worker-src [^;]*'self'/.test(POLICY) && /serviceWorker\.register\('(\.?\/)?sw\.js'/.test(fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8')), "1. the service worker (OPT6, 2026-12-31: sw.js, same origin) is covered by worker-src 'self'");
 //   2. browser: the built page served like Vercel serves it (vercel.json's headers, the CSP sent as enforcing even before the switch, so
 //      this file is also the measurement) across the real flows, with 0 `securitypolicyviolation` events and 0 CSP console errors:
 //      first load and the tutorial start (a fresh player), then a seeded save: Effects High (shaders), a conquest fight, a shop pack,
