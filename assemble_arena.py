@@ -869,6 +869,7 @@ if not INLINE:
         out = out.replace(_whole, pieces.tag(_js_asset(_ln, _lt)))
     if out.count("<head>") != 1: raise SystemExit("OPT1: no <head>")
     out = out.replace("<head>", "<head>\n" + pieces.NOTE, 1)
+    out = pieces.first_screen(out)
 else:
     out = out.replace("__ENGINE_TEXT_URL__", "", 1)
 with open(SCRATCH + "bramblewood-arena.html", "w", encoding="utf-8") as f:

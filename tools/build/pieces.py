@@ -137,6 +137,76 @@ def _rules(css):
         out.append(css[start:])
     return out
 
+def _block_end(html, i):
+    """Where the <div> that opens at i closes."""
+    depth = 0
+    for m in re.compile(r"<!--.*?-->|<div\b|</div>", re.S).finditer(html, i):
+        t = m.group(0)
+        if t == "</div>":
+            depth -= 1
+            if not depth:
+                return m.end()
+        elif t == "<div":
+            depth += 1
+    raise SystemExit("first_screen: a <div> does not close")
+
+def _split_top(sel):
+    out, depth, start = [], 0, 0
+    for i, c in enumerate(sel):
+        depth += c in "([" ; depth -= c in ")]"
+        if c == "," and not depth:
+            out.append(sel[start:i]); start = i + 1
+    return out + [sel[start:]]
+
+def _on_screen(sel, names):
+    """Could the selector match the first screen's markup: it names no class or id the markup does not have."""
+    bare = re.sub(r"\[[^\]]*\]|::?[\w-]+(\((?:[^()]|\([^()]*\))*\))?", "", sel)
+    return all(x in names for x in re.findall(r"[.#](-?[A-Za-z_][\w-]*)", bare))
+
+def _pick(css, names, frames):
+    """The rules of a comment-free sheet the first screen can need, copied. @keyframes are set aside by name; long data: values are left to the full sheet."""
+    out = []
+    for r in _rules(css):
+        head, brace, body = r.strip().partition("{")
+        head = head.strip()
+        if not brace:
+            continue
+        if head.startswith(("@media", "@supports")):
+            inner = _pick(body.rstrip()[:-1], names, frames)
+            if inner:
+                out.append(head + "{" + "".join(inner) + "}")
+        elif head.startswith("@keyframes"):
+            frames[head.split()[1]] = r.strip()
+        elif not head.startswith("@") and any(_on_screen(x, names) for x in _split_top(head)):
+            body = re.sub(r"[\w-]+\s*:[^;{}]*url\(\s*[\"']?data:(?:[^\"')]|\"[^\"]*\"|'[^']*'){1500,}?[\"']?\)[^;{}]*;?", "", body)
+            out.append(head + "{" + body)
+    return out
+
+def first_screen(out):
+    """2026-12-31 (package OPT5): the page paints before its styles are all there. The head holds copies of the rules the loading screen and the front
+    screen can need; the body opens with their markup (the painting in a sheet of its own between them); the head's big sheet follows, and a line
+    of script puts it back in the head, so the cascade ends as it did (a copy ahead of its own rule never wins over anything)."""
+    big = re.search(r"<style>(.*?)</style>\n?", out[:out.index("</head>")], re.S)
+    loader = out.index('<div id="bwLoader"'); loader_end = _block_end(out, loader)
+    front = out.index('<div class="splash entrance" id="splashScreen"'); front_end = _block_end(out, front)
+    markup = out[loader:loader_end] + out[front:front_end]
+    names = set(x for m in re.finditer(r'\b(?:class|id)="([^"]*)"', markup) for x in m.group(1).split())
+    frames, crit = {}, []
+    for m in re.finditer(r"<style[^>]*>(.*?)</style>", out[:out.index('<script id="bwEngineBlock"')], re.S):
+        crit += _pick(m.group(1), names, frames)
+    crit = "".join(crit)
+    crit += "".join(v for k, v in frames.items() if re.search(r"animation[^;{}]*\b%s\b" % re.escape(k), crit))
+    art = re.search(r":root\{--splash-art:url\([^)]*\);?\}", big.group(1))
+    if not art:
+        raise SystemExit("first_screen: no --splash-art rule")
+    big_css = big.group(1).replace(art.group(0), "")
+    front_html = out[front:front_end]
+    rest = out[loader_end:front] + out[front_end:]
+    page = out[:big.start()] + "<style data-first>" + crit + "</style>\n" + out[big.end():loader_end]
+    return (page + "\n<style>" + art.group(0) + "</style>\n" + front_html
+            + "\n<style>" + big_css + "</style><script>document.head.appendChild(document.currentScript.previousElementSibling)</script>" + rest)
+
+
 _VAR_URL = re.compile(r"--[\w-]+\s*:[^;{}]*url\(\s*[\"']?(?!data:)")
 
 def styles_out(head, asset):
