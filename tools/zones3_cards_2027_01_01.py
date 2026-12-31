@@ -13,7 +13,7 @@ for cid, r in CH.items():
     for k in r.get('drop', []): e.pop(k, None)
     e.update(r['effects']); c['effects'] = e
     if 'levelBonus' in r: c['levelBonus'] = r['levelBonus']
-    if 'levelSkills' in r: c['levelSkills'] = r['levelSkills']
+    if 'levelSkills' in r: c.pop('levelSkills', None) if r['levelSkills'] is None else c.update(levelSkills=r['levelSkills'])
     c['creatorNote'] = ((c.get('creatorNote') or '') + ' ' + f"2027-01-01 (ZONES3): {old} -> {c['attack']}/{c['health']}, + {r['say']}. {r['why']}").strip()
 if '--dry' in sys.argv: json.dump(d, open('/tmp/z3/cards.json', 'w'))
 else: open(P, 'w', encoding='utf-8').write(json.dumps(d, indent=2, ensure_ascii=True) + '\n')
