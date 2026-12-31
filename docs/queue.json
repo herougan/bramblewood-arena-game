@@ -3878,6 +3878,20 @@
    "updated": "2026-12-31T10:48:40",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "TESTDEBT10",
+   "kind": "package",
+   "branch": "small1",
+   "worktree": "/home/claude/wt-small1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T12:02:55",
+   "updated": "2026-12-31T12:02:55",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
