@@ -1,0 +1,211 @@
+{
+ "_about": "SOUND3 (2027-01-01): which recordings make each cue's takes (tools/audio/build_bank.py). A layer is [file, dB, {at: s, rate: >1 higher, dur: s, fade: s, hp / lp: Hz, in: fade-in s, from: s}]. for: the SoundKit cues that play the set; was: the made cue whose level it takes (docs/design/sound3-2027-01-01.md); gain: dB on top; syn: how much of the made sound stays under it (0 none); room: send to the shared room; spread: random pitch. hitS / hitM / hitL / hitHQ are hitAt by damage.",
+ "alias": {
+  "cas": "K:Casino Audio/Audio",
+  "imp": "K:Impact Sounds/Audio",
+  "rpg": "K:RPG Audio/Audio",
+  "rock": "K:Foley Sounds/Audio/Rocks",
+  "sword": "K:Foley Sounds/Audio/Swords",
+  "plate": "K:Foley Sounds/Audio/Plating",
+  "helm": "K:Foley Sounds/Audio/Helmet",
+  "water": "K:Foley Sounds/Audio/Water",
+  "woosh": "K:Foley Sounds/Audio/Woosh",
+  "chime": "V:Idiophones/Struck Idiophones/Hand Chimes",
+  "tri": "V:Idiophones/Struck Idiophones/Triangles",
+  "wood": "V:Idiophones/Struck Idiophones/Woodblock",
+  "log": "V:Idiophones/Struck Idiophones/Slit Drum",
+  "anvil": "V:Idiophones/Struck Idiophones/Anvil",
+  "bells": "V:Idiophones/Struck Idiophones/Hand Bells, Nepalese",
+  "frame": "V:Membranophones/Struck Membranophones/Frame Drum",
+  "bass": "V:Membranophones/Struck Membranophones/Bass Drum 1",
+  "shake": "V:Idiophones/Struck Idiophones/Shaker, Small",
+  "sleigh": "V:Idiophones/Struck Idiophones/Sleigh Bells",
+  "harp": "O:Strings/Harp",
+  "glock": "O:Percussion/Glock",
+  "clave": "V:Idiophones/Struck Idiophones/Claves",
+  "tpt": "O:Brass/Trumpet",
+  "timp": "O:Percussion/Timpani",
+  "viola": "O:Strings/Viola Section/pizz"
+ },
+ "cues": {
+  "hitS": {"was": "hitS", "syn": 0.25, "room": 0.1, "spread": 0.06, "gain": 3, "takes": [
+   [["imp/impactPunch_medium_000.ogg", -4, {"dur": 0.2, "hp": 90}], ["rpg/chop.ogg", -3, {"dur": 0.1, "rate": 1.1}], ["cas/cardPlace4.ogg", -2, {"hp": 700, "dur": 0.1}], ["imp/footstep_grass_000.ogg", -8, {"at": 0.012}]],
+   [["imp/impactPunch_medium_001.ogg", -4, {"dur": 0.2, "hp": 90}], ["rpg/chop.ogg", -3, {"dur": 0.1, "rate": 0.98}], ["cas/cardPlace2.ogg", -2, {"hp": 700, "dur": 0.12}], ["imp/footstep_grass_001.ogg", -8, {"at": 0.01}]],
+   [["imp/impactPunch_medium_003.ogg", -4, {"dur": 0.2, "hp": 90}], ["rpg/chop.ogg", -3, {"dur": 0.1, "rate": 1.04}], ["rock/rockHit1.ogg", -11], ["imp/footstep_grass_002.ogg", -7, {"at": 0.014}]],
+   [["imp/impactPunch_medium_004.ogg", -4, {"dur": 0.2, "hp": 90}], ["rpg/chop.ogg", -3, {"dur": 0.1, "rate": 0.92}], ["cas/cardSlide8.ogg", -4, {"hp": 700, "dur": 0.09}], ["imp/footstep_grass_003.ogg", -8, {"at": 0.012}]]]},
+  "hitM": {"was": "hitM", "syn": 0.3, "room": 0.14, "spread": 0.06, "gain": 2, "takes": [
+   [["imp/impactPunch_heavy_000.ogg", 0, {"dur": 0.3}], ["imp/impactPlank_medium_000.ogg", -5], ["rpg/chop.ogg", 0, {"dur": 0.14}], ["imp/footstep_snow_001.ogg", -9, {"at": 0.03}]],
+   [["imp/impactPunch_heavy_001.ogg", 0, {"dur": 0.3}], ["imp/impactPlank_medium_002.ogg", -5], ["rpg/chop.ogg", 0, {"dur": 0.14, "rate": 0.94}], ["cas/cardPlace2.ogg", -4, {"hp": 600, "dur": 0.12}], ["imp/footstep_snow_000.ogg", -9, {"at": 0.03}]],
+   [["imp/impactPunch_heavy_002.ogg", 0, {"dur": 0.27}], ["imp/impactPlank_medium_003.ogg", -5], ["rpg/chop.ogg", 0, {"dur": 0.14, "rate": 0.88}], ["imp/footstep_grass_002.ogg", -6, {"at": 0.025}]],
+   [["imp/impactPunch_heavy_003.ogg", 0, {"dur": 0.3}], ["imp/impactPlank_medium_004.ogg", -5], ["rpg/chop.ogg", 0, {"dur": 0.14, "rate": 1.06}], ["rock/rockHit1.ogg", -5, {"lp": 5000}], ["imp/footstep_snow_002.ogg", -9, {"at": 0.03}]]]},
+  "hitL": {"was": "hitL", "syn": 0.35, "room": 0.2, "spread": 0.05, "gain": 4, "takes": [
+   [["imp/impactPunch_heavy_004.ogg", 0], ["imp/impactWood_heavy_000.ogg", -3], ["bass/BDrumNew_hit_v5_rr1_Sum.wav", -5, {"dur": 0.6, "fade": 0.35}], ["rpg/chop.ogg", 1, {"rate": 0.9}], ["rock/stonesHit1.ogg", -8, {"at": 0.07}], ["rock/stonesHit2.ogg", -15, {"at": 0.19}]],
+   [["imp/impactPunch_heavy_001.ogg", 0, {"rate": 0.92}], ["imp/impactWood_heavy_001.ogg", -3], ["bass/BDrumNew_hit_v5_rr2_Sum.wav", -5, {"dur": 0.6, "fade": 0.35}], ["rpg/chop.ogg", 1, {"rate": 0.82}], ["rock/rockHit2.ogg", -4, {"lp": 6000}], ["rock/stonesHit2.ogg", -10, {"at": 0.08}], ["rock/stonesHit1.ogg", -16, {"at": 0.21}]],
+   [["imp/impactPunch_heavy_002.ogg", 0, {"rate": 0.95}], ["imp/impactWood_heavy_003.ogg", -3], ["bass/BDrumNew_hit_v5_rr1_Sum.wav", -5, {"dur": 0.6, "fade": 0.35, "rate": 0.94}], ["rpg/chop.ogg", 1, {"rate": 0.86}], ["rock/rockHit1.ogg", -12, {"at": 0.09}], ["rock/stonesHit1.ogg", -14, {"at": 0.16}]]]},
+  "hitHQ": {"was": "hitHQ", "syn": 0.3, "room": 0.24, "spread": 0.05, "gain": 4, "takes": [
+   [["rock/stoneHit2.ogg", 0], ["imp/impactMining_000.ogg", -3], ["bass/BDrumNew_hit_v3_rr1_Sum.wav", -6, {"dur": 0.6, "fade": 0.35}], ["rock/stoneDragHit1.ogg", -11, {"from": 0.75, "at": 0.06, "dur": 0.3, "in": 0.02}], ["rock/stonesHit1.ogg", -10, {"at": 0.14}], ["rock/stonesHit2.ogg", -14, {"at": 0.3}]],
+   [["rock/stoneHit5.ogg", 0], ["imp/impactMining_001.ogg", -3], ["bass/BDrumNew_hit_v3_rr2_Sum.wav", -6, {"dur": 0.6, "fade": 0.35}], ["rock/stonesHit2.ogg", -9, {"at": 0.11}], ["rock/rockHit1.ogg", -13, {"at": 0.24}], ["rock/stonesHit1.ogg", -16, {"at": 0.36}]],
+   [["rock/stoneHit1.ogg", 0, {"rate": 0.9}], ["imp/impactMining_002.ogg", -3], ["bass/BDrumNew_hit_v3_rr1_Sum.wav", -6, {"dur": 0.6, "fade": 0.35, "rate": 0.93}], ["rock/stoneDragHit3.ogg", -12, {"from": 0.55, "at": 0.05, "dur": 0.3, "in": 0.02}], ["rock/rockHit2.ogg", -12, {"at": 0.17}], ["rock/stonesHit2.ogg", -15, {"at": 0.33}]]]},
+  "play": {"was": "play", "syn": 0, "room": 0.12, "spread": 0.04, "gain": 3, "takes": [
+   [["cas/cardPlace2.ogg", 0], ["imp/impactWood_medium_000.ogg", -4], ["rpg/bookPlace1.ogg", -12, {"at": 0.008}]],
+   [["cas/cardPlace3.ogg", 0, {"from": 0.42, "in": 0.004}], ["imp/impactWood_medium_001.ogg", -4], ["rpg/bookPlace2.ogg", -12, {"at": 0.01}]],
+   [["cas/cardPlace4.ogg", 0, {"dur": 0.25}], ["imp/impactWood_medium_003.ogg", -4]],
+   [["cas/cardPlace1.ogg", 0], ["cas/cardSlide8.ogg", -6, {"hp": 900}], ["imp/impactWood_medium_004.ogg", -5]]]},
+  "draw": {"was": "draw", "syn": 0, "room": 0.08, "spread": 0.05, "gain": 3, "takes": [
+   [["cas/cardSlide4.ogg", 0, {"from": 0.075, "in": 0.012, "dur": 0.2, "fade": 0.08}]],
+   [["cas/cardSlide6.ogg", 0, {"dur": 0.2, "fade": 0.08}]],
+   [["cas/cardSlide5.ogg", 0, {"dur": 0.2, "fade": 0.08}], ["rpg/cloth4.ogg", -14, {"dur": 0.15}]],
+   [["cas/cardSlide8.ogg", 0, {"dur": 0.22, "fade": 0.08}]]]},
+  "cardFlip": {"was": "cardFlip", "syn": 0, "room": 0.08, "spread": 0.05, "gain": 2, "takes": [
+   [["rpg/bookFlip3.ogg", 0]],
+   [["rpg/bookFlip2.ogg", 0, {"dur": 0.2}]],
+   [["cas/cardSlide7.ogg", 0, {"from": 0.3, "dur": 0.22, "in": 0.01}]]]},
+  "pickup": {"was": "pickup", "syn": 0, "room": 0.05, "spread": 0.05, "for": ["pickup", "shelfPick"], "gain": 2, "takes": [
+   [["cas/cardSlide1.ogg", 0], ["cas/cardSlide5.ogg", -6]],
+   [["cas/cardSlide5.ogg", 0, {"rate": 1.1, "dur": 0.12}]],
+   [["cas/cardPlace1.ogg", 0, {"rate": 1.15}]]]},
+  "riffle": {"was": "riffle", "syn": 0, "room": 0.08, "spread": 0.03, "gain": 2, "takes": [
+   [["cas/cardFan1.ogg", 0, {"from": 0.14, "in": 0.02}]],
+   [["cas/cardShuffle.ogg", 0, {"from": 0.62, "dur": 0.7, "fade": 0.15, "in": 0.02}]]]},
+  "pageTurn": {"was": "pageTurn", "syn": 0, "room": 0.08, "spread": 0.03, "gain": 2, "for": ["pageTurn"], "takes": [
+   [["rpg/bookFlip1.ogg", 0, {"from": 0.54, "dur": 0.25, "in": 0.02}]],
+   [["rpg/bookFlip2.ogg", 0]]]},
+  "mapOpen": {"was": "mapOpen", "syn": 0, "room": 0.08, "spread": 0.03, "for": ["mapOpen", "mapUnroll"], "takes": [
+   [["cas/cardShove1.ogg", 0, {"dur": 0.6}], ["rpg/bookFlip1.ogg", -6, {"at": 0.1}], ["rpg/bookPlace3.ogg", -9, {"at": 0.52}]]]},
+  "tapeRip": {"was": "tapeRip", "syn": 0, "room": 0.08, "spread": 0.03, "gain": 2, "takes": [
+   [["cas/cardOpenPackage1.ogg", 0, {"dur": 0.5, "fade": 0.15}]],
+   [["cas/cardOpenPackage2.ogg", 0, {"dur": 0.5, "fade": 0.15}]]]},
+  "uiClick": {"was": "uiClick", "syn": 0, "room": 0.03, "spread": 0.04, "takes": [
+   [["wood/wood_click_pp_rr1.wav", 0, {"dur": 0.05, "fade": 0.035}], ["imp/impactWood_light_000.ogg", -7, {"dur": 0.04}]],
+   [["wood/wood_click_pp_rr2.wav", 0, {"dur": 0.05, "fade": 0.035}], ["imp/impactWood_light_001.ogg", -7, {"dur": 0.04}]],
+   [["wood/wood_click_pp_rr3.wav", 0, {"dur": 0.05, "fade": 0.035}], ["imp/impactWood_light_002.ogg", -7, {"dur": 0.04}]],
+   [["wood/wood_click_mp.wav", 0, {"dur": 0.05, "fade": 0.035, "rate": 0.95}], ["imp/impactWood_light_003.ogg", -7, {"dur": 0.04}]]]},
+  "uiBack": {"was": "uiBack", "syn": 0, "room": 0.03, "spread": 0.03, "takes": [
+   [["cas/cardSlide8.ogg", 0, {"rate": 0.92, "dur": 0.12}], ["imp/impactWood_light_004.ogg", -8, {"at": 0.05, "dur": 0.05}]],
+   [["cas/cardSlide4.ogg", 0, {"from": 0.08, "in": 0.01, "rate": 0.9, "dur": 0.13}], ["imp/impactWood_light_001.ogg", -8, {"at": 0.06, "dur": 0.05}]]]},
+  "uiHover": {"was": "uiHover", "syn": 0, "room": 0, "spread": 0.06, "takes": [
+   [["rpg/cloth4.ogg", 0, {"dur": 0.07, "fade": 0.05, "hp": 900}]],
+   [["rpg/handleSmallLeather2.ogg", 0, {"dur": 0.07, "fade": 0.05, "hp": 900}]]]},
+  "deny": {"was": "deny", "syn": 0, "room": 0.08, "spread": 0.03, "gain": 1, "takes": [
+   [["imp/impactPlank_medium_002.ogg", 0, {"rate": 1.1, "dur": 0.12}], ["imp/impactPlank_medium_002.ogg", -1, {"at": 0.1, "rate": 0.93, "dur": 0.16}], ["wood/wood_click_mp.wav", -14]],
+   [["imp/impactPlank_medium_003.ogg", 0, {"rate": 1.1, "dur": 0.12}], ["imp/impactPlank_medium_003.ogg", -1, {"at": 0.1, "rate": 0.93, "dur": 0.16}], ["wood/wood_click_pp_rr1.wav", -14]]]},
+  "woodKnock": {"was": "woodKnock", "syn": 0, "room": 0.1, "spread": 0.05, "gain": 1, "takes": [
+   [["imp/impactWood_medium_000.ogg", 0], ["wood/wood_click_f_rr1.wav", -10, {"dur": 0.12}]],
+   [["imp/impactWood_medium_002.ogg", 0], ["wood/wood_click_f_rr2.wav", -10, {"dur": 0.12}]],
+   [["imp/impactWood_light_002.ogg", 0], ["imp/impactPlank_medium_000.ogg", -4]],
+   [["imp/impactWood_medium_004.ogg", 0], ["wood/wood_click3_vl2.wav", -11, {"dur": 0.12}]]]},
+  "readyChime": {"was": "readyChime", "syn": 0, "room": 0.2, "spread": 0.004, "takes": [
+   [["chime/sus_C4_r01_main.wav", -2, {"rate": 1.0, "at": 0, "dur": 0.34, "fade": 0.255}], ["chime/sus_F#4_r01_main.wav", 0, {"rate": 1.0595, "at": 0.07, "dur": 0.38, "fade": 0.28500000000000003}], ["wood/wood_click_pp_rr1.wav", -16, {"dur": 0.05}]],
+   [["chime/sus_D4_r01_main.wav", -2, {"rate": 1.0, "at": 0, "dur": 0.34, "fade": 0.255}], ["chime/sus_A4_r01_main.wav", -1, {"rate": 1.0, "at": 0.07, "dur": 0.36, "fade": 0.27}], ["wood/wood_click_pp_rr2.wav", -16, {"dur": 0.05}]],
+   [["chime/sus_E4_r01_main.wav", -2, {"rate": 1.0, "at": 0, "dur": 0.34, "fade": 0.255}], ["chime/sus_C5_r01_main.wav", -1, {"rate": 1.0, "at": 0.07, "dur": 0.36, "fade": 0.27}], ["wood/wood_click_pp_rr3.wav", -16, {"dur": 0.05}]]]},
+  "trigger": {"was": "trigger", "syn": 0, "room": 0.22, "spread": 0.004, "for": ["trigger", "trigRise"], "takes": [
+   [["chime/sus_A4_r01_main.wav", 0, {"rate": 1.0, "at": 0, "dur": 0.4, "fade": 0.30000000000000004}], ["chime/sus_E5_r01_main.wav", -5, {"rate": 1.0, "at": 0.06, "dur": 0.34, "fade": 0.255}]],
+   [["chime/sus_F#4_r01_main.wav", 0, {"rate": 1.0595, "at": 0, "dur": 0.4, "fade": 0.30000000000000004}], ["chime/sus_D5_r01_main.wav", -5, {"rate": 1.0, "at": 0.06, "dur": 0.34, "fade": 0.255}]]]},
+  "gold": {"was": "gold", "syn": 0, "room": 0.15, "spread": 0.04, "takes": [
+   [["rpg/handleCoins2.ogg", 0], ["bells/HB_2.wav", -14, {"dur": 0.3, "fade": 0.2}]],
+   [["rpg/handleCoins.ogg", 0, {"from": 0.13, "dur": 0.3, "fade": 0.12}], ["bells/HB_1.wav", -15, {"dur": 0.3, "fade": 0.2, "at": 0.03}]],
+   [["rpg/handleCoins.ogg", 0, {"from": 0.38, "dur": 0.3, "fade": 0.12, "in": 0.01}], ["cas/chipsStack1.ogg", -8]]]},
+  "coinRegister": {"was": "coinRegister", "syn": 0, "room": 0.18, "spread": 0.03, "for": ["coinRegister", "rewardClaim", "merchantBell"], "takes": [
+   [["rpg/handleCoins.ogg", 0], ["bells/HB_1.wav", -9, {"at": 0.16, "dur": 0.6, "fade": 0.4}], ["glock/glock_medium_C6.wav", -14, {"rate": 1.0, "at": 0.2, "dur": 0.5, "fade": 0.4}]]]},
+  "pitchChime": {"was": "pitchChime", "syn": 0, "room": 0.18, "spread": 0.004, "takes": [
+   [["cas/cardSlide8.ogg", -3], ["chime/sus_A4_r01_main.wav", 0, {"rate": 1.0, "at": 0.04, "dur": 0.3, "fade": 0.22499999999999998}], ["chime/sus_E5_r01_main.wav", -3, {"rate": 1.0, "at": 0.11, "dur": 0.3, "fade": 0.22499999999999998}]],
+   [["cas/cardSlide4.ogg", -3], ["chime/sus_F#4_r01_main.wav", 0, {"rate": 1.0595, "at": 0.04, "dur": 0.3, "fade": 0.22499999999999998}], ["chime/sus_D5_r01_main.wav", -3, {"rate": 1.0, "at": 0.11, "dur": 0.3, "fade": 0.22499999999999998}]]]},
+  "growthSwell": {"was": "growthSwell", "syn": 0, "room": 0.3, "spread": 0.004, "takes": [
+   [["harp/KSHarp_C3_mf.wav", -1, {"rate": 1.0, "at": 0, "dur": 0.8, "fade": 0.48}], ["harp/KSHarp_E3_mf.wav", -2, {"rate": 1.0, "at": 0.07, "dur": 0.8, "fade": 0.48}], ["harp/KSHarp_G3_mf.wav", -2, {"rate": 1.0, "at": 0.14, "dur": 0.8, "fade": 0.48}], ["harp/KSHarp_C5_mf.wav", -4, {"rate": 1.0, "at": 0.22, "dur": 0.8, "fade": 0.48}], ["chime/sus_C4_r01_main.wav", -10, {"rate": 1.0, "at": 0.22, "dur": 0.6, "fade": 0.44999999999999996}]],
+   [["harp/KSHarp_D2_mf.wav", -1, {"rate": 1.0, "at": 0, "dur": 0.8, "fade": 0.48}], ["harp/KSHarp_A2_mf.wav", -2, {"rate": 1.0, "at": 0.07, "dur": 0.8, "fade": 0.48}], ["harp/KSHarp_D4_mf.wav", -3, {"rate": 1.0, "at": 0.14, "dur": 0.8, "fade": 0.48}], ["harp/KSHarp_F4_mf.wav", -4, {"rate": 1.0595, "at": 0.22, "dur": 0.8, "fade": 0.48}], ["chime/sus_D4_r01_main.wav", -10, {"rate": 1.0, "at": 0.22, "dur": 0.6, "fade": 0.44999999999999996}]]]},
+  "healTone": {"was": "healTone", "syn": 0, "room": 0.35, "spread": 0.004, "takes": [
+   [["harp/KSHarp_G3_mf.wav", -2, {"rate": 1.0, "at": 0, "dur": 0.8, "fade": 0.48}], ["harp/KSHarp_B3_mf.wav", -2, {"rate": 1.0595, "at": 0.07, "dur": 0.8, "fade": 0.48}], ["harp/KSHarp_D4_mf.wav", -2, {"rate": 1.1225, "at": 0.14, "dur": 0.8, "fade": 0.48}], ["harp/KSHarp_G5_mf.wav", -7, {"rate": 1.0, "at": 0.22, "dur": 0.7, "fade": 0.42}], ["chime/sus_C5_r01_main.wav", -9, {"rate": 1.0, "at": 0.24, "dur": 0.6, "fade": 0.44999999999999996}]],
+   [["harp/KSHarp_F4_mf.wav", -2, {"rate": 1.0, "at": 0, "dur": 0.8, "fade": 0.48}], ["harp/KSHarp_A4_mf.wav", -2, {"rate": 1.0, "at": 0.07, "dur": 0.8, "fade": 0.48}], ["harp/KSHarp_C5_mf.wav", -3, {"rate": 1.0, "at": 0.14, "dur": 0.8, "fade": 0.48}], ["harp/KSHarp_F6_mf.wav", -9, {"rate": 1.0, "at": 0.24, "dur": 0.6, "fade": 0.36}], ["chime/sus_A4_r01_main.wav", -9, {"rate": 1.0, "at": 0.22, "dur": 0.6, "fade": 0.44999999999999996}]]]},
+  "rallyHorn": {"was": "rallyHorn", "syn": 0, "room": 0.25, "spread": 0.006, "takes": [
+   [["tpt/stac/Sum_SHTrumpet_stac_G3_v2_rr1.wav", -2, {"dur": 0.15, "fade": 0.04}], ["tpt/stac/Sum_SHTrumpet_stac_D4_v2_rr1.wav", -1, {"at": 0.14, "rate": 0.8909, "dur": 0.15, "fade": 0.04}], ["tpt/sus/Sum_SHTrumpet_sus_F4_v3_rr1.wav", 0, {"at": 0.28, "rate": 0.9439, "dur": 0.55, "fade": 0.3}]]]},
+  "peck": {"was": "peck", "syn": 0, "room": 0.08, "spread": 0.05, "gain": 1, "takes": [
+   [["clave/Claves1_Hit_v3_rr1_Mid.wav", 0, {"dur": 0.05, "fade": 0.03}], ["clave/Claves1_Hit_v2_rr1_Mid.wav", -2, {"at": 0.06, "dur": 0.05, "fade": 0.03, "rate": 1.05}], ["clave/Claves1_Hit_v3_rr1_Mid.wav", -1, {"at": 0.118, "dur": 0.08, "fade": 0.06, "rate": 0.97}]],
+   [["wood/wood_click_ff.wav", 0, {"dur": 0.05, "fade": 0.03, "rate": 1.3}], ["wood/wood_click_f_rr1.wav", -2, {"at": 0.055, "dur": 0.05, "fade": 0.03, "rate": 1.36}], ["wood/wood_click_f_rr2.wav", -1, {"at": 0.12, "dur": 0.08, "fade": 0.06, "rate": 1.26}]],
+   [["clave/Claves2_Hit_v2_rr1_Mid.wav", -1, {"dur": 0.05, "fade": 0.03, "rate": 0.9}], ["clave/Claves2_Hit_v3_rr1_Mid.wav", 0, {"at": 0.065, "dur": 0.05, "fade": 0.03, "rate": 0.88}], ["clave/Claves1_Hit_v3_rr1_Mid.wav", -3, {"at": 0.12, "dur": 0.08, "fade": 0.06}]]]},
+  "swiftZip": {"was": "swiftZip", "syn": 0, "room": 0.08, "spread": 0.06, "takes": [
+   [["woosh/woosh4.ogg", -3, {"rate": 1.5}], ["rpg/drawKnife1.ogg", 0, {"dur": 0.16, "rate": 1.1}]],
+   [["woosh/woosh8.ogg", -3, {"rate": 1.45}], ["rpg/clothBelt2.ogg", -1, {"dur": 0.14}]],
+   [["woosh/woosh5.ogg", -3, {"rate": 1.6}], ["cas/cardSlide7.ogg", 0, {"from": 0.1, "dur": 0.16, "hp": 1500, "in": 0.02}]]]},
+  "flySwoop": {"was": "flySwoop", "syn": 0, "room": 0.12, "spread": 0.06, "takes": [
+   [["woosh/woosh3.ogg", 0], ["rpg/cloth2.ogg", -3, {"at": 0.02}], ["rpg/cloth4.ogg", -5, {"at": 0.13, "dur": 0.14}]],
+   [["woosh/woosh6.ogg", 0], ["rpg/cloth1.ogg", -3, {"dur": 0.25}], ["rpg/cloth4.ogg", -6, {"at": 0.15, "dur": 0.12, "rate": 1.1}]],
+   [["woosh/woosh3.ogg", 0, {"rate": 0.88}], ["rpg/cloth2.ogg", -4, {"rate": 1.12}], ["rpg/cloth3.ogg", -5, {"at": 0.12, "dur": 0.16}]]]},
+  "dodge": {"was": "dodge", "syn": 0, "room": 0.08, "spread": 0.06, "takes": [
+   [["woosh/woosh1.ogg", -1, {"rate": 1.2}], ["rpg/cloth4.ogg", 0, {"dur": 0.2, "hp": 400}]],
+   [["woosh/woosh7.ogg", -1, {"rate": 1.15}], ["rpg/cloth2.ogg", 0, {"hp": 300, "dur": 0.2}]],
+   [["woosh/woosh2.ogg", -1, {"rate": 1.25}], ["rpg/handleSmallLeather2.ogg", 0]]]},
+  "featherFlutter": {"was": "featherFlutter", "syn": 0, "room": 0.08, "spread": 0.06, "takes": [
+   [["rpg/cloth4.ogg", 0, {"rate": 1.3, "hp": 500, "dur": 0.2}]],
+   [["rpg/cloth2.ogg", 0, {"rate": 1.4, "hp": 500}], ["rpg/cloth4.ogg", -3, {"at": 0.07, "rate": 1.4, "hp": 800, "dur": 0.12}]],
+   [["shake/Mid_ShakerDouble_Down_rr1.wav", -6, {"dur": 0.12}], ["rpg/cloth3.ogg", 0, {"rate": 1.4, "hp": 400, "dur": 0.18}]]]},
+  "swipeTone": {"was": "swipeTone", "syn": 0, "room": 0.08, "spread": 0.05, "for": ["swipeTone", "sweepTone"], "takes": [
+   [["rpg/knifeSlice.ogg", 0, {"from": 0.16, "dur": 0.17, "in": 0.01, "fade": 0.1}], ["woosh/woosh4.ogg", -4]],
+   [["rpg/knifeSlice2.ogg", 0, {"dur": 0.2, "fade": 0.14}], ["woosh/woosh7.ogg", -4]],
+   [["sword/swordSlide1.ogg", -4, {"from": 0.24, "dur": 0.14, "in": 0.01, "fade": 0.1, "lp": 7000}], ["woosh/woosh8.ogg", -1]]]},
+  "claw": {"was": "claw", "syn": 0, "room": 0.08, "spread": 0.05, "for": ["claw", "rendTone"], "takes": [
+   [["rpg/knifeSlice2.ogg", 0, {"dur": 0.12, "fade": 0.09, "rate": 1.1}], ["rpg/knifeSlice2.ogg", -2, {"at": 0.045, "dur": 0.12, "fade": 0.09, "rate": 1.02}], ["rpg/knifeSlice2.ogg", -1, {"at": 0.095, "dur": 0.16, "fade": 0.12, "rate": 0.94}], ["rpg/chop.ogg", -8, {"at": 0.09}]],
+   [["rpg/knifeSlice.ogg", 0, {"from": 0.2, "dur": 0.1, "fade": 0.07}], ["rpg/clothBelt2.ogg", -3, {"at": 0.05, "dur": 0.12}], ["rpg/knifeSlice.ogg", -1, {"from": 0.2, "at": 0.1, "dur": 0.14, "fade": 0.1, "rate": 0.9}], ["rpg/chop.ogg", -8, {"at": 0.095}]]]},
+  "bite": {"was": "bite", "syn": 0, "room": 0.08, "spread": 0.06, "gain": 1, "takes": [
+   [["rpg/chop.ogg", 0, {"rate": 0.85}], ["imp/footstep_snow_001.ogg", -3, {"at": 0.02}], ["imp/impactSoft_medium_000.ogg", -3]],
+   [["rpg/chop.ogg", 0, {"rate": 0.72}], ["imp/footstep_snow_003.ogg", -3, {"at": 0.015}], ["imp/impactSoft_medium_002.ogg", -3]]]},
+  "death": {"was": "death", "syn": 0.25, "room": 0.18, "spread": 0.05, "gain": 2, "takes": [
+   [["imp/impactSoft_medium_001.ogg", 0, {"rate": 1.5}], ["rpg/dropLeather.ogg", -2, {"at": 0.03}], ["imp/footstep_grass_001.ogg", -6, {"at": 0.13}], ["rpg/cloth4.ogg", -10, {"at": 0.16, "dur": 0.2}]],
+   [["imp/impactSoft_medium_003.ogg", 0, {"rate": 1.5}], ["rpg/cloth1.ogg", -2, {"at": 0.02, "dur": 0.3}], ["imp/footstep_grass_002.ogg", -6, {"at": 0.15}], ["imp/footstep_grass_003.ogg", -12, {"at": 0.26}]],
+   [["imp/impactSoft_medium_004.ogg", 0, {"rate": 1.6}], ["rpg/dropLeather.ogg", -3, {"at": 0.05, "rate": 1.12}], ["cas/cardSlide3.ogg", -9, {"at": 0.14, "hp": 800, "dur": 0.22}]],
+   [["imp/impactSoft_medium_000.ogg", 0, {"rate": 1.45}], ["rpg/cloth3.ogg", -1, {"at": 0.02}], ["imp/footstep_grass_004.ogg", -7, {"at": 0.12}], ["rpg/cloth4.ogg", -12, {"at": 0.2, "dur": 0.18}]]]},
+  "knockOut": {"was": "knockOut", "syn": 0.25, "room": 0.18, "spread": 0.05, "gain": 1, "takes": [
+   [["imp/impactSoft_heavy_000.ogg", 0, {"rate": 1.4, "dur": 0.25}], ["imp/footstep_carpet_000.ogg", -4], ["rpg/cloth1.ogg", -5, {"at": 0.08, "hp": 300}], ["shake/Mid_ShakerDouble_Down_rr2.wav", -14, {"at": 0.2}]],
+   [["imp/impactSoft_heavy_001.ogg", 0, {"rate": 1.45, "dur": 0.25}], ["imp/footstep_carpet_001.ogg", -4], ["rpg/cloth4.ogg", -5, {"at": 0.1}], ["imp/footstep_grass_000.ogg", -13, {"at": 0.27}]],
+   [["imp/impactSoft_heavy_003.ogg", 0, {"rate": 1.35, "dur": 0.25}], ["imp/footstep_carpet_002.ogg", -4], ["rpg/cloth2.ogg", -5, {"at": 0.09, "hp": 300}], ["rpg/cloth4.ogg", -11, {"at": 0.24, "dur": 0.2}]]]},
+  "markArmor": {"was": "markArmor", "syn": 0, "room": 0.16, "spread": 0.04, "delay": 0.075, "takes": [
+   [["sword/hitHelmet2.ogg", 0], ["anvil/Anvil_Hit1_v2_rr1_Mid.wav", -9, {"dur": 0.3, "fade": 0.2}]],
+   [["sword/hitHelmet4.ogg", 0], ["anvil/Anvil_Hit2_v2_rr1_Mid.wav", -9, {"dur": 0.3, "fade": 0.2}]],
+   [["sword/hitHelmet5.ogg", 0], ["anvil/Anvil_Hit3_v2_rr1_Mid.wav", -9, {"dur": 0.3, "fade": 0.2}]]]},
+  "clang": {"was": "clang", "syn": 0, "room": 0.16, "spread": 0.04, "takes": [
+   [["plate/platesHit8.ogg", 0], ["anvil/Anvil_Hit2_v2_rr1_Mid.wav", -7, {"dur": 0.35, "fade": 0.25}], ["imp/impactPlate_medium_000.ogg", -4]],
+   [["plate/platesHit6.ogg", 0], ["anvil/Anvil_Hit3_v2_rr1_Mid.wav", -7, {"dur": 0.35, "fade": 0.25}], ["imp/impactPlate_medium_001.ogg", -4, {"dur": 0.3}]],
+   [["plate/platesHit10.ogg", 0], ["anvil/Anvil_Hit1_v2_rr1_Mid.wav", -9, {"dur": 0.35, "fade": 0.25}], ["imp/impactPlate_medium_002.ogg", -4, {"dur": 0.3}]]]},
+  "markBlocked": {"was": "markBlocked", "syn": 0, "room": 0.2, "spread": 0.02, "delay": 0.075, "takes": [
+   [["imp/impactPlate_heavy_000.ogg", 0], ["bells/HB_1.wav", -6, {"dur": 0.45, "fade": 0.3}], ["plate/platesHit3.ogg", -7]],
+   [["imp/impactPlate_heavy_002.ogg", 0], ["bells/HB_2.wav", -6, {"dur": 0.45, "fade": 0.3}], ["plate/platesHit7.ogg", -7]]]},
+  "shield": {"was": "shield", "syn": 0, "room": 0.2, "spread": 0.01, "for": ["shield", "shieldTone"], "takes": [
+   [["frame/HDrumS_HitMuted_v3_rr1_Sum.wav", 0, {"dur": 0.25}], ["rpg/cloth2.ogg", -6], ["chime/sus_A4_r01_main.wav", -8, {"rate": 1.0, "at": 0.03, "dur": 0.35, "fade": 0.26249999999999996}]],
+   [["frame/HDrumS_HitMuted_v3_rr2_Sum.wav", 0, {"dur": 0.25}], ["rpg/handleSmallLeather.ogg", -6], ["chime/sus_F#4_r01_main.wav", -8, {"rate": 1.0595, "at": 0.03, "dur": 0.35, "fade": 0.26249999999999996}]],
+   [["frame/HDrumL_HitMuted_v2_rr2_Sum.wav", 0, {"dur": 0.25, "rate": 1.2}], ["rpg/cloth4.ogg", -8, {"dur": 0.2}], ["chime/sus_E4_r01_main.wav", -8, {"rate": 1.0, "at": 0.03, "dur": 0.35, "fade": 0.26249999999999996}]]]},
+  "guardianBlock": {"was": "guardianBlock", "gain": 2, "syn": 0, "room": 0.16, "spread": 0.03, "takes": [
+   [["log/LogDrumLo_MedM_v2_rr1_Sum.wav", 0, {"dur": 0.3, "fade": 0.2}], ["imp/impactPlank_medium_001.ogg", -3, {"dur": 0.2}], ["sword/hitHelmet3.ogg", -14]],
+   [["log/LogDrumHi_MedM_v2_rr1_Sum.wav", 0, {"dur": 0.3, "fade": 0.2}], ["imp/impactPlank_medium_004.ogg", -3, {"dur": 0.2}], ["plate/platesHit8.ogg", -15]]]},
+  "castleCollapse": {"was": "castleCollapse", "syn": 0.3, "room": 0.3, "spread": 0.03, "gain": 1, "takes": [
+   [["bass/BDrumNew_hit_v7_rr1_Sum.wav", 0, {"dur": 1.1, "fade": 0.7}], ["rock/stoneDrag1.ogg", -7, {"dur": 1.2, "fade": 0.6, "in": 0.08}], ["rock/stoneHit2.ogg", -2], ["imp/impactMining_003.ogg", -3, {"at": 0.14}], ["rock/stoneHit5.ogg", -4, {"at": 0.33}], ["rpg/doorClose_3.ogg", -12, {"at": 0.2, "rate": 0.7}], ["imp/impactMining_004.ogg", -6, {"at": 0.56}], ["rock/stonesHit1.ogg", -9, {"at": 0.72}], ["rock/stonesHit2.ogg", -11, {"at": 0.9}], ["rock/rockHit1.ogg", -15, {"at": 1.08}]]]},
+  "boom": {"was": "boom", "syn": 0.3, "room": 0.22, "spread": 0.04, "for": ["boom", "siegeTone"], "takes": [
+   [["imp/impactMining_001.ogg", 0], ["bass/BDrumNew_hit_v5_rr1_Sum.wav", -2, {"dur": 0.6, "fade": 0.4}], ["rock/stonesHit2.ogg", -14, {"at": 0.12}]],
+   [["imp/impactMining_004.ogg", 0], ["bass/BDrumNew_hit_v5_rr2_Sum.wav", -2, {"dur": 0.6, "fade": 0.4}], ["rock/stonesHit1.ogg", -14, {"at": 0.1}]]]},
+  "heartbeat": {"was": "heartbeat", "syn": 0.35, "room": 0.05, "spread": 0.01, "gain": 1, "takes": [
+   [["bass/BDrumNew_hit_v2_rr1_Sum.wav", 0, {"dur": 0.22, "fade": 0.15}], ["bass/BDrumNew_hit_v2_rr2_Sum.wav", -3, {"at": 0.24, "dur": 0.28, "fade": 0.2, "rate": 0.94}]]]},
+  "dangerSting": {"was": "dangerSting", "syn": 0.75, "room": 0.22, "spread": 0.01, "takes": [
+   [["timp/Timpani1_Hit_v3_rr1_Sum.wav", 0, {"dur": 0.4, "fade": 0.25}], ["timp/Timpani1_Hit_v3_rr2_Sum.wav", -1, {"at": 0.33, "dur": 0.7, "fade": 0.5}]]]},
+  "waitTickTone": {"was": "waitTickTone", "syn": 0, "room": 0.08, "spread": 0.03, "takes": [
+   [["wood/wood_click_mp.wav", 0, {"dur": 0.06, "fade": 0.045, "rate": 0.8}]],
+   [["wood/wood_click_pp_rr3.wav", 0, {"dur": 0.06, "fade": 0.045, "rate": 0.76}]]]},
+  "bowDraw": {"was": "bowDraw", "syn": 0, "room": 0.05, "spread": 0.03, "takes": [
+   [["rpg/creak3.ogg", 0, {"dur": 0.3}]],
+   [["rpg/creak2.ogg", 0, {"from": 0.5, "dur": 0.28, "in": 0.03}]]]},
+  "arrowLoose": {"was": "arrowLoose", "syn": 0, "room": 0.08, "spread": 0.04, "takes": [
+   [["viola/ViolaEns_pizz_B2_v1_rr1.wav", 0, {"dur": 0.14, "fade": 0.1, "rate": 1.2}], ["woosh/woosh4.ogg", -3, {"at": 0.015, "rate": 1.6}], ["rpg/clothBelt2.ogg", -7, {"dur": 0.1}]],
+   [["viola/ViolaEns_pizz_D3_v1_rr2.wav", 0, {"dur": 0.14, "fade": 0.1}], ["woosh/woosh5.ogg", -3, {"at": 0.015, "rate": 1.6}], ["cas/cardSlide7.ogg", -6, {"from": 0.1, "dur": 0.1, "hp": 2000}]]]},
+  "arrowThunk": {"was": "arrowThunk", "syn": 0, "room": 0.08, "spread": 0.05, "gain": 1, "takes": [
+   [["rpg/chop.ogg", 0, {"dur": 0.12}], ["imp/impactWood_light_000.ogg", -2], ["rpg/creak3.ogg", -16, {"at": 0.04, "dur": 0.12, "rate": 1.4}]],
+   [["rpg/chop.ogg", 0, {"dur": 0.12, "rate": 1.12}], ["imp/impactWood_light_003.ogg", -2], ["imp/impactPlank_medium_000.ogg", -6]]]},
+  "berryPlip": {"was": "berryPlip", "syn": 0, "room": 0.14, "spread": 0.08, "takes": [
+   [["water/drip1.ogg", 0]],
+   [["water/drip3.ogg", 0]],
+   [["water/drip2.ogg", 0, {"dur": 0.12}]]]},
+  "splash": {"was": "splash", "syn": 0, "room": 0.15, "spread": 0.05, "for": ["splash", "waveSurge"], "takes": [
+   [["water/sinkWater1.ogg", 0, {"dur": 0.45, "fade": 0.3}], ["water/drip3.ogg", -10, {"at": 0.25}]],
+   [["water/sinkWater2.ogg", 0, {"from": 0.1, "dur": 0.45, "fade": 0.3, "in": 0.01}], ["water/drip1.ogg", -11, {"at": 0.3}]],
+   [["water/sinkWater4.ogg", 0, {"from": 0.2, "dur": 0.42, "fade": 0.3, "in": 0.02}], ["water/drip2.ogg", -13, {"at": 0.22}]]]},
+  "tideLap": {"was": "splash", "syn": 0, "room": 0.12, "spread": 0.06, "takes": [
+   [["water/sinkWater3.ogg", 0, {"from": 0.15, "dur": 0.5, "fade": 0.35, "in": 0.1, "lp": 2600, "hp": 180}]],
+   [["water/sinkWater2.ogg", 0, {"from": 0.5, "dur": 0.5, "fade": 0.35, "in": 0.1, "lp": 2600, "hp": 180}]]]}
+ }
+}

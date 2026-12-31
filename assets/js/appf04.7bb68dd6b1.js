@@ -179,6 +179,8 @@ function songbookPlace(){
   if(tab === 'play'){ const sub = typeof playSubTab !== 'undefined' ? playSubTab : null; return sub === 'conquest' || sub === 'raid' ? 'road' : 'menu'; }
   return ['deck', 'nest', 'codex', 'shop', 'market', 'stomp', 'trail', 'chest'].includes(tab) ? 'camp' : 'menu';
 }
+function bwTakes(){ if(bwTakesP || !BW_GROUP_URLS.sound3) return bwTakesP; const quiet = ()=> new Promise(ok=> typeof requestIdleCallback === 'function' ? requestIdleCallback(ok, {timeout: 6000}) : setTimeout(ok, 1500));
+  return bwTakesP = bwFx().then(quiet).then(()=> ensureGroup('sound3')).then(()=> Sound3.start()).catch(()=>{ setTimeout(()=>{ bwTakesP = null; }, 60000); }); }
 function resetTextFilters(root, opts){
   resetTextFilterState();
   const cleared = [];
