@@ -3920,6 +3920,20 @@
    "updated": "2026-12-31T12:34:48",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "OPT5B2",
+   "kind": "package",
+   "branch": "opt5c",
+   "worktree": "/home/claude/wt-opt5c",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T13:32:26",
+   "updated": "2026-12-31T13:32:26",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

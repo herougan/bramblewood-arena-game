@@ -1,3 +1,7 @@
+## 2026-12-31 Package OPT5 B2: the engine's and the effects' big parts after the loading screen
+- **Players:** the start downloads 229 KB (compressed) less; a weak phone on its first visit is usable at 12.5 s (was 18.3), a good phone at 2.8 (was 3.4). A fight asked for in the first seconds says "Waking the woods…" and starts when the parts are in.
+- **Code:** `tools/build/late.js` (what leaves: `makeSimEngine`, `SkillFX`, Trench, Autobattle) and `late_boot.js` (`bwLate` synchronous on first touch, `bwLateAll` after the loading screen, `bwLateGate` for fights; a file that cannot be had stops all saving); test `opt5c`.
+- **Refers to:** (a) Poki's guide: play within seconds (from memory) · (b) Error prevention (Nielsen).
 ## 2026-12-31 Package OPT11: the start's own small things (owner 12-30 23:58)
 - **Players:** the game's code works shorter before the first screen: about 130 ms on a weak phone (4x slower) for five things nobody waits for: the skill list built with a walk per skill (31), a second copy of every map's fights (about 20), the splitter for double icons (24), the sound's context (33) and the question to the graphics card (26). The last three now happen in a quiet moment, with the common sounds made ready before the first tap.
 - **Same result:** maps, fights, skills and icons are byte for byte what they were (`/tmp/opt9/same.js` on both builds).

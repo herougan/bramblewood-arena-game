@@ -82,6 +82,21 @@ def lift(app):
     page = '<script id="bwBuild">const BUILD_ID="%s",BUILD_CARD_HASH="%s",__BW_URLS={"data":%s,"group":%s};</script>' % (build, card, urls["data"], urls["group"])
     return app, page
 
+def late(parts, js_asset, root):
+    """2026-12-31 (OPT5 B2): takes the late units out of the engine block's parts (in place) and returns the page's script that knows their files."""
+    env = dict(os.environ); env.setdefault("NODE_PATH", "/opt/npm-tools/node_modules")
+    r = subprocess.run(["node", root + "tools/build/late.js"], input=json.dumps(parts).encode("utf-8"), capture_output=True, env=env)
+    if r.returncode != 0:
+        raise SystemExit("late failed:\n" + r.stderr.decode("utf-8", "replace")[:2000])
+    d = json.loads(r.stdout.decode("utf-8"))
+    urls = {}
+    for name, p in d["parts"].items():
+        parts[name] = p["base"]
+        urls[name] = js_asset("late-" + name, p["late"])
+    boot = open(root + "tools/build/late_boot.js", encoding="utf-8").read()
+    boot = "\n".join(x for x in boot.split("\n") if not x.lstrip().startswith("//"))
+    return "<script id=\"bwLateBoot\">%s__bwLate(%s,%s,%s);</script>" % (boot, json.dumps(urls), json.dumps(d["fns"]), json.dumps(d["objs"]))
+
 def app_tags(app_min, js_asset, root):
     """The minified app script cut into function files and the rest; the order goes to tests/lib/built-order.json."""
     env = dict(os.environ); env.setdefault("NODE_PATH", "/opt/npm-tools/node_modules")

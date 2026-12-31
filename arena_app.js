@@ -24784,7 +24784,8 @@ let bwFxP = null;
 // 2026-12-31 (OPT11): the sound's context, its small reverb and the common cues are made in a quiet moment after the effects (the context was made while the page was still starting, the rest at the first tap)
 function bwSoundReady(){ const go = ()=>{ try{ if(SoundKit.getMasterVolume() > 0) SoundKit.dest('fx'); }catch(e){} }; if(typeof requestIdleCallback === 'function') requestIdleCallback(go, {timeout: 4000}); else setTimeout(go, 800); }
 function bwFx(){
-  return bwFxP || (bwFxP = ['fx-a', 'fx-b', 'fx-c', 'fx-d', 'fx-e', 'fx-f', 'fx-g', 'fx-h', 'boardfx'].reduce((p, k)=> p.then(()=> ensureGroup(k)), Promise.resolve()).then(()=>{
+  // 2026-12-31 (OPT5 B2): the late parts of the engine block come first (bwLateAll, tools/build/late_boot.js), then the effects
+  return bwFxP || (bwFxP = ['fx-a', 'fx-b', 'fx-c', 'fx-d', 'fx-e', 'fx-f', 'fx-g', 'fx-h', 'boardfx'].reduce((p, k)=> p.then(()=> ensureGroup(k)), typeof bwLateAll === 'function' ? bwLateAll() : Promise.resolve()).then(()=>{
     if(!BW_GROUP_URLS['fx-a']) return; // a source / inline build has them from the start
     [fx9PatchFx, en2PatchInFlight, vis4PatchShieldFx, ui23InstallSkyFx, ui4PatchCastleShieldFx, installFxStylePicks, en3PatchGuardPull, res3InstallRankFlight, fix3WrapSproutPop].forEach(f=>{ try{ f(); }catch(e){} });
     try{ const cv = document.getElementById('conquestCanvas'), map = CONQUEST_MAPS.find(m=> m.id === conquestSelectedMap); if(currentTab === 'play' && playSubTab === 'conquest' && !matchState && cv && cv.offsetParent && map) fxHook('mapShown', conquestShaderHost(), map, cv, loadConquestProgress()); }catch(e){}
@@ -24814,6 +24815,13 @@ resumeAbandonedMatchNow = function(){ const s = loadResumeSnapshot(), k = s && s
   if(bwDataReady('pro-fights') || !PRO_KEY_RE.test(k || '')) return resumeAbandonedMatchRaw();
   bwData('pro-fights').then(()=>{ if(!resumeAbandonedMatchRaw()) renderHome(); }).catch(()=>{ showToast(TX('net.something-went-wrong'), 'warn'); renderHome(); });
   return true; };
+// 2026-12-31 (OPT5 B2): a fight asked for in the first seconds waits for the late files with the page alive (a source / inline build has none)
+if(typeof bwLateGate === 'function'){
+  startConquestMatch = bwLateGate(startConquestMatch); startTutorialMatch = bwLateGate(startTutorialMatch); startMatch = bwLateGate(startMatch); resumeAsyncMatch = bwLateGate(resumeAsyncMatch);
+  resumeAbandonedMatchNow = bwLateGate(resumeAbandonedMatchNow, ()=> renderHome()); abFight = bwLateGate(abFight); startLiveRankedMatch = bwLateGate(startLiveRankedMatch); startDungeonFight = bwLateGate(startDungeonFight);
+  startOfflineRaidMatch = bwLateGate(startOfflineRaidMatch); startRaidPartMatch = bwLateGate(startRaidPartMatch); startRaidMatch = bwLateGate(startRaidMatch); startExpeditionFight = bwLateGate(startExpeditionFight);
+  expeditionStartV4 = bwLateGate(expeditionStartV4); startSandboxMatch = bwLateGate(startSandboxMatch);
+}
 checkSkirmishCurve = bwGate(['ref-decks'], checkSkirmishCurve); runSkirmishCurveCheck = bwGate(['ref-decks'], runSkirmishCurveCheck);
 renderConquestSubTab = bwGate(['ref-decks', 'pro-fights'], renderConquestSubTab, ()=> adminModeEnabled || PRO_KEY_RE.test(conquestSelectedNodeKey || ''));
 renderConquestSubTab = bwGate(['admin-data'], renderConquestSubTab, ()=> adminModeEnabled); // 2026-12-30 (OPT1): the map's admin labels
