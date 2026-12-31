@@ -2,16 +2,31 @@
 
 **Question:** what makes a hit, a landing, a death and a last blow feel good in card battlers and pixel games, how long may each take, and what do players switch off?
 
-> **Not read yet.** Six searches on 2027-01-01 gave an agent titles and links only, no text. Nothing below "To read" is a finding. Until the extracts are in, VFXRUN1 builds on (1) recordings of our own fights and (2) the principles already in `.claude/skills/ui-craft/references.md`, and every number is ours, measured.
+Read 2027-01-01 by the coordinator (search gave the building agent titles only); these are his extracts, in our own words. The timing figures come from one guide, not from a measured study.
 
-## To read, and what to look for (for the coordinator)
-1. **How long is a hit stop, and does it grow with the hit?** https://wikidocs.net/461505 (title: hit stop is a mix of stop, tremble and ratio) · https://gamejuice.pages.dev/articles/hit-stop-frame-trick · https://threadreaderapp.com/thread/1385104062157254660 (Jason de Heras) · https://pcgamer.com/games/rpg/if-youve-been-worried-about-avowed-not-looking-punchy-enough-obsidians-combat-designer-has-a-hitstop-animation-superpower-that-might-reassure-you · https://gamedeveloper.com/programming/the-role-of-animations-in-hit-effects
-2. **Vlambeer's list, and what it warns of.** https://gamedeveloper.com/design/vlambeer-co-founder-shares-advice-on-building-better-action-games · https://dkliao.itch.io/the-art-of-screenshake-recreation/devlog/451576/quick-breakdown-of-all-the-effects · https://infovore.org/?p=5275
-3. **How does Hearthstone give a big minion weight?** https://gamedeveloper.com/design/video-designing-an-immersive-user-interface-for-i-hearthstone-i- · https://gamedeveloper.com/design/-iterate-fast-and-other-design-lessons-learned-from-i-hearthstone-i- · https://hearthstone.wiki.gg/wiki/Design_and_development_of_Hearthstone
-4. **What do players ask to be faster?** (many threads by title alone) https://eu.forums.blizzard.com/en/hearthstone/t/animations-are-so-slow-its-painful/5411 · https://us.forums.blizzard.com/en/hearthstone/t/please-speed-up-animations-in-battlegrounds-for-the-love-of/147690 · https://us.forums.blizzard.com/en/hearthstone/t/card-draw-animation-should-be-faster-among-others/153878 · https://steamcommunity.com/app/646570/discussions/0/2549465882935485677 (Slay the Spire) · https://steamcommunity.com/app/2379780/discussions/0/4346606879508270539 (Balatro)
-5. **What do players switch off, and what must a setting cover?** https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/117 (visual distractions and motion settings) · https://us.forums.blizzard.com/en/overwatch/t/overwatch-2-accessibility-and-screen-shake/671231 · https://web.dev/learn/accessibility/motion
-6. **Pixel art at the moment of contact.** https://80.lv/articles/case-study-dead-cells-character-art-pipeline · https://www.jikguard.com/news/art-design-deep-dive-using-a-3d-pipeline-for-2d-animation-in-dead-cells · https://gamineai.com/blog/pixel-art-combat-fx-hitstop-smear-frames-impact-timing-2026
-- A paper on game feel, to be read for terms and evidence: https://arxiv.org/pdf/2011.09201
+## What we found
+- **Stop by strength:** light 2-4 frames (33-67 ms), heavy 6-10 (100-167 ms), a finisher 12-18 in total (200-300 ms). One stop for every hit flattens what matters. Contact, the start of the stop, the flash's peak and the sound fall within one frame of each other; check it at a higher speed too. https://gamineai.com/blog/pixel-art-combat-fx-hitstop-smear-frames-impact-timing-2026
+- **Flash:** 1-2 frames, then normal; another tint for a shield than for flesh; full screen only for the finisher; a white flash fails on snow. (same guide)
+- **Debris:** 3-8 pixels for a light hit, a big burst only for a kill; one smear on the moving limb, two colours. (same guide)
+- **Shake:** a hit about 4-8 frames, short and quick; a big one 10-16 with one slow wave; size in steps of damage; the sideways part goes first when people get dizzy; blows do not add up. (same guide)
+- **Readable:** within a second the player knows who was hit, how hard and what comes next. Test with twice the units; take effects away before adding any. (same guide)
+- **The hurt pose** starts at once, with no blend in, and ends slowly; a heavy blow gets more size and a faster shake, a beast's footstep a slow and wide one. https://gamedeveloper.com/programming/the-role-of-animations-in-hit-effects
+- **Vlambeer (Nijman):** about thirty small tweaks, none of them big alone; the kick goes against the blow's direction. https://gamedeveloper.com/design/vlambeer-co-founder-shares-advice-on-building-better-action-games
+- **What a setting must cover** (Xbox guideline 117): shake, blur and full-screen effects are left out or can be turned down by the player. https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/117
+
+## What failed for others
+- Players of Hearthstone Battlegrounds and Slay the Spire complain of waiting for one attack after another, of text that comes letter by letter, and of merges and rewards that block input for seconds. They ask for a speed setting, a skip, and to act or think while it plays; Slay the Spire's Fast mode was cheered. https://us.forums.blizzard.com/en/hearthstone/t/147690 · https://steamcommunity.com/app/646570/discussions/0/2549465882935485677
+
+## What it means for us
+1. No moment makes a round longer and none blocks input: looks overlap the event clock, they never extend it.
+2. Strength in steps: light (1-3 damage) 50 ms, middle (4-7) 80, heavy (8+) 110-165, the blow that fells a bramble 240. Above 1x no stop at all (our rule since CD1).
+3. Contact, stop, flash and sound start in the same call.
+4. The flash is tinted by the kind of damage and lies on the art, never on the numbers.
+5. One shake at a time: a weaker one is dropped while a stronger one runs. The field kicks against the blow.
+6. Every moment has a Low form, and none moves under reduced motion or Effects None.
+
+## Not found
+- No measured study of stop lengths, and nothing about the exact stops of the big card battlers. gamejuice.pages.dev is an empty page. Still unread: the Dead Cells articles (80.lv), arxiv.org/pdf/2011.09201.
 
 ## What we already know from other files here
 - fanfare.md: match the size to the feat; one volume for everything dulls all; the second time is shorter.
