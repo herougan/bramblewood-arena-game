@@ -1,0 +1,174 @@
+{
+ "note": "BALROAD18: the decks carried into Maps 9, 14 and 19 beat those maps' own reference by 12.4 / 10.0 / 9.7 points (docs/balance/balroad17/p2-walkin.jsonl, 400 games a fight, seed 700000)",
+ "road": {
+  "9": {
+   "score": 76,
+   "level": 0,
+   "generated": "2026-12-31",
+   "from": "the Map 8 deck, cut to what the player holds at Map 9 (the walk-in test, BALROAD18)",
+   "cards": [
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "n": 1
+    },
+    {
+     "id": "pond-paddler",
+     "name": "Pond Paddler",
+     "n": 3
+    },
+    {
+     "id": "kittiwake-flock",
+     "name": "Kittiwake",
+     "n": 4
+    },
+    {
+     "id": "glintsnatch-magpie",
+     "name": "Glintsnatch Magpie",
+     "n": 4
+    },
+    {
+     "id": "gull-thief",
+     "name": "Herring Gull",
+     "n": 1
+    },
+    {
+     "id": "river-dolphin",
+     "name": "River Dolphin",
+     "n": 1
+    },
+    {
+     "id": "anvil-thrush",
+     "name": "Song Thrush",
+     "n": 1
+    },
+    {
+     "id": "fen-mink",
+     "name": "Fen Mink",
+     "n": 1
+    },
+    {
+     "id": "red-backed-salamander",
+     "name": "Red-backed Salamander",
+     "n": 3
+    },
+    {
+     "id": "cormorant",
+     "name": "Cormorant",
+     "n": 1
+    }
+   ]
+  },
+  "14": {
+   "score": 74.1,
+   "level": 3,
+   "generated": "2026-12-31",
+   "from": "the Map 13 deck, cut to what the player holds at Map 14 (the walk-in test, BALROAD18)",
+   "cards": [
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "n": 2
+    },
+    {
+     "id": "cave-olm",
+     "name": "Cave Olm",
+     "n": 3
+    },
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 1
+    },
+    {
+     "id": "star-nosed-mole",
+     "name": "Star-nosed Mole",
+     "n": 2
+    },
+    {
+     "id": "bee-drone",
+     "name": "Bee Drone",
+     "n": 1
+    },
+    {
+     "id": "ghost-crayfish",
+     "name": "Cave Crayfish",
+     "n": 3
+    },
+    {
+     "id": "pond-paddler",
+     "name": "Pond Paddler",
+     "n": 3
+    },
+    {
+     "id": "echo-screecher",
+     "name": "Echo Screecher",
+     "n": 1
+    },
+    {
+     "id": "nectar-sipper",
+     "name": "Nectar Sipper",
+     "n": 1
+    }
+   ]
+  },
+  "19": {
+   "score": 68.7,
+   "level": 3.72,
+   "generated": "2026-12-31",
+   "from": "the Map 18 deck, cut to what the player holds at Map 19 (the walk-in test, BALROAD18)",
+   "cards": [
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "n": 2
+    },
+    {
+     "id": "cave-flitter",
+     "name": "Cave Flitter",
+     "n": 3
+    },
+    {
+     "id": "cave-olm",
+     "name": "Cave Olm",
+     "n": 3
+    },
+    {
+     "id": "ghost-crayfish",
+     "name": "Cave Crayfish",
+     "n": 3
+    },
+    {
+     "id": "river-dolphin",
+     "name": "River Dolphin",
+     "n": 1
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 1
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 1
+    }
+   ]
+  }
+ }
+}

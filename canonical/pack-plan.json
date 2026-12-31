@@ -521,15 +521,6 @@
       }
      },
      {
-      "id": "gravel-mole",
-      "why": "The Hollow Kin's gravel digger (Delivery of Stone): the lore's Stone maker for the caves",
-      "budget": {
-       "map": 8,
-       "use": 98,
-       "verdict": "ok"
-      }
-     },
-     {
       "id": "ghost-crayfish",
       "why": "Blind cave crayfish (Armor, Regen): a deep-cave wall",
       "budget": {
@@ -627,7 +618,7 @@
      }
     ]
    },
-   "proposedCount": 71
+   "proposedCount": 70
   },
   "gold": {
    "kind": "shop",
@@ -638,7 +629,7 @@
    "todayRule": "Pack 3: first map list on Maps 14-20, plus pack-extras \"3\" (empty)",
    "zone": "C",
    "current": {
-    "count": 86,
+    "count": 87,
     "cards": [
      "acacia-giraffe",
      "antlion-pit",
@@ -698,7 +689,6 @@
      "marula-elephant",
      "marula-monkey",
      "moray-ambusher",
-     "nautiloid",
      "newt-doctor",
      "nurse-shark",
      "pale-oryx",
@@ -720,16 +710,18 @@
      "skull-vulture",
      "snapgun-shrimp",
      "stoat-cutthroat",
+     "stoneheart-golem",
      "swordfish-spearman",
      "tidefolk-harpooner",
      "tsetse-drainer",
      "velvet-worm",
+     "war-panther",
      "warhorse-charger",
      "yellow-bellied-sea-snake"
     ]
    },
    "inProposedZone": {
-    "count": 69,
+    "count": 71,
     "cards": [
      "acacia-giraffe",
      "antlion-pit",
@@ -796,9 +788,11 @@
      "skull-vulture",
      "snapgun-shrimp",
      "stoat-cutthroat",
+     "stoneheart-golem",
      "tidefolk-harpooner",
      "tsetse-drainer",
      "velvet-worm",
+     "war-panther",
      "warhorse-charger"
     ]
    },
@@ -930,7 +924,7 @@
      }
     ]
    },
-   "proposedCount": 79
+   "proposedCount": 81
   },
   "mystery": {
    "kind": "shop",
@@ -969,7 +963,7 @@
    "todayRule": "PACKFAC1 (2026-12-16): pool 97 = every card of Packs 1-5 plus the 8 Hamper cards (pool 98); 5 cards, 135 Maple Leaves, Pack 6 odds; sold and shown first once Map 41 is cleared",
    "zone": null,
    "current": {
-    "count": 411,
+    "count": 413,
     "cards": [
      "acacia-giraffe",
      "acorn-pelter-squirrel",
@@ -1336,6 +1330,7 @@
      "star-nosed-mole",
      "static-bat",
      "stoat-cutthroat",
+     "stoneheart-golem",
      "subterraneaner",
      "sulfur-cinder-moth",
      "swamp-alligator",
@@ -1369,6 +1364,7 @@
      "turtle-bastion",
      "vampire-bat",
      "velvet-worm",
+     "war-panther",
      "warhorse-charger",
      "warren-scout",
      "water-shrew",
@@ -1388,7 +1384,7 @@
     "add": [],
     "remove": []
    },
-   "proposedCount": 411
+   "proposedCount": 413
   },
   "pack4": {
    "kind": "unsold",
@@ -1496,7 +1492,7 @@
     ]
    },
    "inProposedZone": {
-    "count": 228,
+    "count": 229,
     "cards": [
      "acorn-pelter-squirrel",
      "alley-cat",
@@ -1630,6 +1626,7 @@
      "musk-ox-calf",
      "musk-ox-matriarch",
      "narwhal-lancer",
+     "nautiloid",
      "nene-goose",
      "night-monkey-lookout",
      "night-watchman",
@@ -1733,7 +1730,7 @@
     "remove": [],
     "note": "Maps 21-27: not tuned now (owner 11-06, BAL17-2: Maps 0-20 only)."
    },
-   "proposedCount": 228
+   "proposedCount": 229
   },
   "otters": {
    "kind": "faction",
@@ -2267,9 +2264,9 @@
   "sourcesToday": {
    "faction": 85,
    "skirmish-unique": 152,
-   "pack": 392,
+   "pack": 394,
    "base": 25,
-   "none": 222,
+   "none": 220,
    "reward": 16,
    "pack-unique": 27,
    "starter": 18,
@@ -2278,9 +2275,9 @@
   "sourcesProposed": {
    "faction": 86,
    "skirmish-unique": 152,
-   "pack": 420,
+   "pack": 423,
    "base": 25,
-   "none": 196,
+   "none": 193,
    "achievement": 17,
    "pack-unique": 20,
    "starter": 18,
@@ -2299,18 +2296,18 @@
    "silver": {
     "now": 68,
     "inProposedZone": 64,
-    "add": 9,
+    "add": 8,
     "remove": 4,
     "movedIn": 1,
-    "proposed": 71
+    "proposed": 70
    },
    "gold": {
-    "now": 86,
-    "inProposedZone": 69,
+    "now": 87,
+    "inProposedZone": 71,
     "add": 13,
     "remove": 1,
     "movedIn": 0,
-    "proposed": 79
+    "proposed": 81
    },
    "mystery": {
     "now": 10,
@@ -2320,19 +2317,19 @@
     "proposed": 10
    },
    "world1": {
-    "now": 411,
+    "now": 413,
     "add": 0,
     "remove": 0,
     "movedIn": 0,
-    "proposed": 411
+    "proposed": 413
    },
    "pack4": {
     "now": 94,
-    "inProposedZone": 228,
+    "inProposedZone": 229,
     "add": 0,
     "remove": 0,
     "movedIn": 0,
-    "proposed": 228
+    "proposed": 229
    },
    "otters": {
     "now": 35,
@@ -2432,8 +2429,8 @@
     "takin",
     "giant-otter"
    ],
-   "onNoList": "166 cards (ids under sources, flag \"unobtainable: on no map list\")",
-   "afterProposal": 196
+   "onNoList": "164 cards (ids under sources, flag \"unobtainable: on no map list\")",
+   "afterProposal": 193
   },
   "skirmishUniqueInPack": {
    "today": [],
@@ -2527,12 +2524,6 @@
     "pack": "silver"
    },
    {
-    "fight": "mcq:64-1",
-    "id": "gravel-mole",
-    "fightZone": "D",
-    "pack": "silver"
-   },
-   {
     "fight": "mbs:65-1",
     "id": "dhole-runner",
     "fightZone": "D",
@@ -2562,7 +2553,6 @@
    "marsh-mallow-hare (bronze: today pack)",
    "fungus-gnat-cloud (bronze: today pack)",
    "guano-beetle (silver: today pack)",
-   "gravel-mole (silver: today pack)",
    "ghost-crayfish (silver: today pack)",
    "baby-bat (silver: today pack)",
    "sea-hare (silver: today pack)",
@@ -2834,9 +2824,19 @@
    "flag": "unobtainable: on a map list (an enemy card only)"
   },
   "war-panther": {
-   "source": "none",
-   "where": [],
-   "flag": "unobtainable: on no map list"
+   "source": "pack",
+   "where": [
+    "pack:gold",
+    "pack:world1",
+    "list:m5@17"
+   ],
+   "proposed": {
+    "source": "pack",
+    "where": [
+     "pack:gold",
+     "list:m5@17"
+    ]
+   }
   },
   "bramblewood-macaque": {
    "source": "pack",
@@ -3045,9 +3045,19 @@
    "flag": "unobtainable: on no map list"
   },
   "stoneheart-golem": {
-   "source": "none",
-   "where": [],
-   "flag": "unobtainable: on no map list"
+   "source": "pack",
+   "where": [
+    "pack:gold",
+    "pack:world1",
+    "list:m5@17"
+   ],
+   "proposed": {
+    "source": "pack",
+    "where": [
+     "pack:gold",
+     "list:m5@17"
+    ]
+   }
   },
   "gale-sprite": {
    "source": "none",
@@ -9269,13 +9279,15 @@
    "where": [
     "pack:gold",
     "pack:world1",
-    "list:mpd@20"
+    "list:mpd@20",
+    "list:mbc@31"
    ],
    "proposed": {
     "source": "pack",
     "where": [
      "pack:gold",
-     "list:mpd@20"
+     "list:mpd@20",
+     "list:mbc@31"
     ]
    }
   },
@@ -9401,6 +9413,7 @@
     "pack:world1",
     "first-clear:mpd:18-A-5",
     "list:mpd@20",
+    "list:mcq@26",
     "list:mpc@28"
    ],
    "proposed": {
@@ -9409,6 +9422,7 @@
      "pack:gold",
      "first-clear:mpd:18-A-5",
      "list:mpd@20",
+     "list:mcq@26",
      "list:mpc@28"
     ]
    }
@@ -11505,7 +11519,8 @@
     "pack:world1",
     "first-clear:mpd:18-A-4",
     "list:mpd@20",
-    "list:mcm@48"
+    "list:mcm@48",
+    "list:mtr@30"
    ],
    "proposed": {
     "source": "pack",
@@ -11513,7 +11528,8 @@
      "pack:gold",
      "first-clear:mpd:18-A-4",
      "list:mpd@20",
-     "list:mcm@48"
+     "list:mcm@48",
+     "list:mtr@30"
     ]
    }
   },
@@ -11529,7 +11545,6 @@
    "proposed": {
     "source": "pack",
     "where": [
-     "pack:silver",
      "pack:pack4",
      "first-clear:mcq:64-1",
      "list:mcm@48",
@@ -11940,12 +11955,15 @@
   "nautiloid": {
    "source": "pack",
    "where": [
-    "pack:gold",
-    "pack:world1"
+    "pack:world1",
+    "list:mkf@33"
    ],
    "proposed": {
-    "source": "none",
-    "where": []
+    "source": "pack",
+    "where": [
+     "pack:pack4",
+     "list:mkf@33"
+    ]
    }
   },
   "pistol-shrimp": {

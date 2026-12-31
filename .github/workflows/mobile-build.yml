@@ -1,0 +1,50 @@
+# 2026-12-31 (package PLATFORM1): a debug APK of the committed build (mobile/README.md), by hand only: Actions tab -> "Mobile build" -> Run workflow. Nothing is signed for a shop,
+# released or deployed; no secret is read. The iPhone app needs Xcode and the owner's team, so it is built on a Mac.
+name: Mobile build
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Which package
+        type: choice
+        options: [android, huawei]
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            assets
+            art
+            fonts
+            licenses
+            electron/fonts
+            mobile
+            tools/build
+            tools/merge
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Check the committed build (index.html and version.json are one pair)
+        run: bash tools/merge/check_build_pair.sh
+      - name: Pack the game and copy it into the project
+        working-directory: mobile
+        env:
+          TARGET: ${{ inputs.target }}
+        run: npm ci --no-audit --no-fund && npm run "$TARGET"
+      - name: Debug APK
+        working-directory: mobile/android
+        run: ./gradlew assembleDebug --no-daemon && ls -l app/build/outputs/apk/debug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bramblewood-arena-${{ inputs.target }}-debug
+          path: mobile/android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error

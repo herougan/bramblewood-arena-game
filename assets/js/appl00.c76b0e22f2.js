@@ -50,10 +50,6 @@ function getDraftableIds(includeHidden){
   const defs = getCardDefs();
   return Object.keys(defs).filter(id=>!defs[id].token && !defs[id].test && !defs[id].hero && defs[id].cardType!=='materia' && !defs[id].derivedFrom && (includeHidden || !isCardHiddenForPlayer(defs[id])) && !hofBlocked(defs[id], defs));
 }
-<<<<<<<< HEAD:assets/js/appl00.853ff21805.js
-function nowIso(){ return new Date().toISOString(); }
-========
->>>>>>>> opt5c:assets/js/appl00.c76b0e22f2.js
 async function logTxn(entry){
   entry.at = nowIso();
   entry.source = entry.source || 'Codex';
@@ -251,29 +247,6 @@ function settleBlossoms(m){
   if(n > 0){ grantCurrency('blossoms', n); m.conquestBlossomsEarned = (m.conquestBlossomsEarned || 0) + n; }
   return n;
 }
-<<<<<<<< HEAD:assets/js/appl00.853ff21805.js
-function unlockCardForPlayer(id, source, copyOpts){
-  if(!id || !CARD_DEFS_BASELINE[id] && !liveCards[id]) return false;
-  if(isEasterEgg(liveCards[id] || CARD_DEFS_BASELINE[id]) && !EASTER_EGG_GRANT_SOURCES.has(source)) return false;
-  { const pd = liveCards[id] || CARD_DEFS_BASELINE[id]; if(pd && (pd.cost||0) > 0 && !UNATTAINABLE_ADMIN_SOURCES.has(source) && !isTutorialCopySource(source) && !pitchingUnlocked()){
-      const held = loadPitchHeld(); held.push({id, source}); try{ localStorage.setItem(PITCH_HELD_KEY, JSON.stringify(held)); }catch(e){} return false; } }
-  { const ud = liveCards[id] || CARD_DEFS_BASELINE[id]; if(isUnattainable(ud) && !UNATTAINABLE_ADMIN_SOURCES.has(source) && !(source === 'mysteryEgg' && isEasterEgg(ud))) return false; }
-  grantCardCopy(id, copyOpts);
-  if(isTutorialCopySource(source)) tutorialCopyLevel0(id);
-  else factionCopyLevel0(id);
-  if(!isTutorialCopySource(source)){ babyCopyLevel0(id); eggChoiceForNewCopy(id); }
-  noteSighted([id]);
-  noteGainedForSwap(id, source);
-  if(myUnlockedCardIds.has(id)) return false;
-  myUnlockedCardIds.add(id);
-  saveUnlockedCardIds();
-  const d = getCardDefs()[id] || {};
-  logTxn({action:'unlocked', cardId:id, cardName:d.name, icon:d.icon, source: CARD_UNLOCK_SOURCES[source]||source||'Unknown', before:null, after:null});
-  try{ if(canLeadDef(d) && source !== 'admin' && !loadDialogueFlags()['lesson:leaders']){ setDialogueFlag('lesson:leaders', true); pendingLeaderLesson = id; setTimeout(maybeLeaderLesson, 1500); } }catch(e){}
-  return true;
-}
-========
->>>>>>>> opt5c:assets/js/appl00.c76b0e22f2.js
 function lumberDrawNudges(m){
   if(!m || m.over || m.adminTest || m.mode==='sandbox' || !pitchAllowedIn(m) || m.players[1] == null) return;
   const me = m.players[viewerHandPid(m)] || m.players[1], defs = getCardDefs();

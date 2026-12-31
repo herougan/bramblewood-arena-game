@@ -52,8 +52,8 @@ function rules() {
   const spread = (mapId, decks) => { const o = A.maps.find(x => x.id === mapId); if (!o) return null; const ds = o.fights.map(f => decks[f[0]] || {});
     const c = o.fights.map(() => 0); o.premieres.forEach(p => { const i = ds.findIndex(d => Object.keys(d).some(id => (A.kit[id] || []).includes(p))); if (i >= 0) c[i]++; }); return c; };
   const spreadOk = (mapId, before, after) => { const w = spread(mapId, before), n = spread(mapId, after); if (!w) return true; return n.every((c, i) => i === 0 ? (c === w[0] || c === 1) : c <= Math.max(w[i], 1)); };
-  const fightOf = (m, n) => L.fight(m, n);
-  return (R = { S, L, G, D, share, repeats, spreadOk, fightOf, rare });
+  const fightOf = (m, n) => L.fight(m, n), DR = require('../lib/deck_rules.js'), hard = (mapId, key, d) => DR.hard(G, D, mapId, nodeOf(G, mapId, key).n, d); // 2026-12-31 (BALROAD18): the Rare share, SKLEAD1 and the copy limits, whatever the deck held before
+  return (R = { S, L, G, D, share, repeats, spreadOk, fightOf, rare, hard });
 }
 // a trial deck d for fight key on map m, the map's decks `decks` (key -> deck) as they would stand with it, against `from` (the map's decks before).
 // With SLACK (--slack), a card one fight over the map's reuse line is allowed and reported (the skir1 / SKIR3 slack: docs/balance/skir3/slack-2026-11-12.json
@@ -70,6 +70,7 @@ function legal(mapId, key, d, decks, from, kind) {
   const m = r.G.CONQUEST_MAPS.find(x => x.id === mapId);
   for (const n of r.L.fightsOf(m)) { if (n.key === key) continue; for (const b of fresh(n.key, decks, from)) { const id = overLine(b); if (!id) return { bad: n.key + ': ' + b }; slack.add(id); } }
   if (!r.spreadOk(mapId, from, decks)) return { bad: 'SKSPREAD2' };
+  const hd = r.hard(mapId, key, d)[0]; if (hd) return { bad: hd };
   if (kind === 'skirmish' && r.share(d) < 0.25 && r.share(d) < r.share(from[key]) - 1e-9) return { bad: 'Rare share' };
   if (r.repeats(d) > r.repeats(from[key])) return { bad: 'repeated animal' };
   return { bad: null, slack: [...slack] };
@@ -256,7 +257,7 @@ function legalSet(mapId, decks, orig) {
   const r = rules(), m = r.G.CONQUEST_MAPS.find(x => x.id === mapId), slack = new Set();
   for (const n of r.L.fightsOf(m)) { const was = new Set(r.S.breaks(mapId, n.key, orig[n.key], orig));
     for (const b of r.S.breaks(mapId, n.key, decks[n.key], decks).filter(x => !was.has(x) && !grownOk(x))) { const id = overLine(b); if (!id) return { bad: n.key + ': ' + b }; slack.add(id); }
-    if (keyOf(decks[n.key]) !== keyOf(orig[n.key])) { if ((n.kind || 'skirmish') === 'skirmish' && r.share(decks[n.key]) < 0.25 && r.share(decks[n.key]) < r.share(orig[n.key]) - 1e-9) return { bad: n.key + ': Rare share' }; if (r.repeats(decks[n.key]) > r.repeats(orig[n.key])) return { bad: n.key + ': repeated animal' }; } }
+    if (keyOf(decks[n.key]) !== keyOf(orig[n.key])) { const hd = r.hard(mapId, n.key, decks[n.key])[0]; if (hd) return { bad: n.key + ': ' + hd }; if ((n.kind || 'skirmish') === 'skirmish' && r.share(decks[n.key]) < 0.25 && r.share(decks[n.key]) < r.share(orig[n.key]) - 1e-9) return { bad: n.key + ': Rare share' }; if (r.repeats(decks[n.key]) > r.repeats(orig[n.key])) return { bad: n.key + ': repeated animal' }; } }
   if (!r.spreadOk(mapId, orig, decks)) return { bad: 'SKSPREAD2' };
   return { bad: null, slack: [...slack] };
 }

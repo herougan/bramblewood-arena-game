@@ -33,3 +33,5 @@
 ## What we learned (12-31)
 - Solving a map's fights together took Maps 21-40 from 61 to 137 of 139 in band on the tuning seed and 128 / 129 on two fresh ones: expect to lose about 8 fights of 139 to seed noise.
 - A road tuned to one optimised deck gets harder for decks built for fun: 19 -> 13% on Maps 21-30, 11 -> 7% on Maps 31-40. Read both.
+- A stale reference deck misreads a whole map: Map 9 read 13 points too hard, and one fight 18 points too easy, until the carried-in deck replaced it (BALROAD18).
+- The strongest lever on an early fight was tempo, not card power: slow 2-Lumber bodies moved 17-1 from 72 to 90 where 130 other decks could not pass 80.

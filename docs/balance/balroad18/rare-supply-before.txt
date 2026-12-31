@@ -1,0 +1,164 @@
+== mt no 21 idx 21  fights 7 reuse cap 5 | rares: mallard-halberdier:3, mallard-marauder:3c, taiga-lynx:3, taiga-lynx:3k
+  16-1    skirmish  3/16 need 1  pool rare 2/10
+  16-2    skirmish  3/18 need 1  pool rare 3/11
+  16-3    skirmish  3/20 need 1  pool rare 2/11
+  16-4    skirmish  3/16 need 1  pool rare 3/11
+  16-5    elite     1/19 need 0  pool rare 3/14
+  16-6    elite     3/18 need 0  pool rare 2/10
+  16-7    miniboss  3/20 need 0  pool rare 3/13
+== mfs no 22 idx 22  fights 7 reuse cap 4 | rares: beluga:3, polar-bear:2k, beluga:3k, walrus-icebreaker:2k, greenland-shark:3k
+  61-1    skirmish  0/14 need 1 FAIL pool rare 1/11
+  61-2    skirmish  0/16 need 1 FAIL pool rare 1/11
+  61-3    skirmish  4/15 need 1  pool rare 2/12
+  61-4    skirmish  3/17 need 1  pool rare 1/11
+  61-5    elite     4/18 need 0  pool rare 2/12
+  61-6    elite     5/18 need 0  pool rare 2/12
+  61-7    miniboss  10/20 need 0  pool rare 3/13
+== mtp no 23 idx 23  fights 7 reuse cap 4 | rares: beluga:3, beluga:3k
+  62-1    skirmish  0/15 need 1 FAIL pool rare 1/11
+  62-2    skirmish  0/16 need 1 FAIL pool rare 1/11
+  62-3    skirmish  0/16 need 1 FAIL pool rare 1/12
+  62-4    skirmish  1/16 need 1  pool rare 1/11
+  62-5    elite     1/18 need 0  pool rare 1/11
+  62-6    elite     3/18 need 0  pool rare 1/11
+  62-7    miniboss  3/20 need 0  pool rare 1/11
+== mv no 24 idx 24  fights 4 reuse cap 2 | rares: firetail-trickster:3, raccoon-bandit:3, snow-leopard:2k, firetail-trickster:3k, owl-fletcher:3k, raccoon-bandit:3k
+  11-A-1  skirmish  2/15 need 1  pool rare 3/15
+  11-A-2  skirmish  5/14 need 1  pool rare 3/15
+  11-A-3  skirmish  1/14 need 1  pool rare 3/14
+  11-A-4  miniboss  2/16 need 0  pool rare 2/14
+== msr no 25 idx 25  fights 7 reuse cap 4 | rares: coral-current-eel:3, goblin-shark:3, leopard-seal:3, whale-shark:3, voltaic-eel:3k, great-barracuda:3k, goblin-shark:3k
+  63-1    skirmish  4/15 need 4  pool rare 4/13
+  63-2    skirmish  9/20 need 5  pool rare 4/13
+  63-3    skirmish  8/20 need 5  pool rare 5/14
+  63-4    skirmish  6/20 need 5  pool rare 5/14
+  63-5    elite     9/18 need 0  pool rare 4/13
+  63-6    elite     12/20 need 0  pool rare 4/13
+  63-7    boss      12/20 need 0  pool rare 5/14
+== mcq no 26 idx 26  fights 7 reuse cap 4 | rares: 
+  64-1    skirmish  0/15 need 4 FAIL pool rare 0/9
+  64-2    skirmish  0/15 need 4 FAIL pool rare 0/10
+  64-3    skirmish  0/16 need 4 FAIL pool rare 0/9
+  64-4    elite     0/18 need 0  pool rare 0/10
+  64-5    skirmish  0/16 need 4 FAIL pool rare 0/9
+  64-6    elite     0/18 need 0  pool rare 0/11
+  64-7    miniboss  0/20 need 0  pool rare 0/10
+== mbs no 27 idx 27  fights 7 reuse cap 4 | rares: beetle-battering-ram:2, cape-buffalo-bulwark:3, squires-mount:3, cape-buffalo-bulwark:3k, golden-pheasant:3k, war-hound:3k, squires-mount:3k, beetle-battering-ram:2k, ur-elk:2k
+  65-1    skirmish  3/15 need 4 FAIL pool rare 3/9
+  65-2    skirmish  8/20 need 5  pool rare 4/10
+  65-3    skirmish  8/20 need 5  pool rare 4/10
+  65-4    elite     7/18 need 0  pool rare 4/10
+  65-5    skirmish  8/20 need 5  pool rare 3/9
+  65-6    elite     8/20 need 0  pool rare 4/10
+  65-7    miniboss  14/20 need 0  pool rare 4/10
+== mpc no 28 idx 28  fights 7 reuse cap 4 | rares: fumarole-ibex:3k
+  66-1    skirmish  0/14 need 4 FAIL pool rare 0/10
+  66-2    skirmish  0/20 need 5 FAIL pool rare 0/9
+  66-3    skirmish  0/20 need 5 FAIL pool rare 0/9
+  66-4    skirmish  0/16 need 4 FAIL pool rare 0/9
+  66-5    elite     3/20 need 0  pool rare 1/10
+  66-6    elite     0/18 need 0  pool rare 0/9
+  66-7    miniboss  3/20 need 0  pool rare 1/10
+== mdv no 29 idx 29  fights 7 reuse cap 4 | rares: ashwing-ptarmigan:3, bramblewood-macaque:3, ember-jackal:3k, moonlit-assassin-bug:3, moonlit-assassin-bug:3k, ravenous-wolverine:3k, ashwing-ptarmigan:3k, bramblewood-macaque:3k, quill-volley:3k
+  67-1    skirmish  6/14 need 4  pool rare 4/11
+  67-2    skirmish  4/20 need 5 FAIL pool rare 3/10
+  67-3    elite     6/17 need 0  pool rare 3/10
+  67-4    elite     6/20 need 0  pool rare 5/12
+  67-5    elite     8/18 need 0  pool rare 3/10
+  67-6    miniboss  6/20 need 0  pool rare 4/11
+  67-7    miniboss  8/20 need 0  pool rare 4/11
+== mtr no 30 idx 30  fights 7 reuse cap 4 | rares: raven-scout:3k
+  68-1    skirmish  0/14 need 4 FAIL pool rare 0/8
+  68-2    skirmish  3/16 need 4 FAIL pool rare 0/9
+  68-3    skirmish  0/16 need 4 FAIL pool rare 0/9
+  68-4    skirmish  3/17 need 5 FAIL pool rare 1/9
+  68-5    elite     0/18 need 0  pool rare 0/9
+  68-6    elite     0/18 need 0  pool rare 0/9
+  68-7    boss      0/20 need 0  pool rare 0/10
+== mbc no 31 idx 31  fights 7 reuse cap 4 | rares: pangolin-roller:3k, ember-jackal:3k, ent:3k, ossuary-lammergeier:1k
+  69-1    skirmish  3/14 need 4 FAIL pool rare 0/9
+  69-2    skirmish  3/15 need 4 FAIL pool rare 1/10
+  69-3    skirmish  6/20 need 5  pool rare 2/11
+  69-4    skirmish  3/15 need 4 FAIL pool rare 1/10
+  69-5    elite     4/18 need 0  pool rare 1/10
+  69-6    elite     4/19 need 0  pool rare 2/11
+  69-7    miniboss  4/20 need 0  pool rare 1/10
+== mrf no 32 idx 32  fights 7 reuse cap 4 | rares: marching-elephant:3, shieldbearer-hound:3k, snow-owl-sentinel:1, squires-mount:3, shieldbearer-hound:3, marching-elephant:3k, kamchatka-bear:2
+  27-1    skirmish  5/20 need 5  pool rare 4/15
+  27-2    skirmish  6/20 need 5  pool rare 4/14
+  27-3    skirmish  6/20 need 5  pool rare 4/14
+  27-4    elite     3/20 need 0  pool rare 4/14
+  27-5    skirmish  4/15 need 4  pool rare 4/14
+  27-6    elite     6/20 need 0  pool rare 4/14
+  27-7    miniboss  7/20 need 0  pool rare 5/15
+== mkf no 33 idx 33  fights 7 reuse cap 4 | rares: glass-octopus:3, leopard-seal:3, glass-octopus:3k, selkie-wavebinder:3k, leopard-seal:3k
+  70-1    skirmish  0/14 need 4 FAIL pool rare 2/9
+  70-2    skirmish  6/20 need 5  pool rare 2/10
+  70-3    skirmish  3/20 need 5 FAIL pool rare 2/9
+  70-4    skirmish  3/15 need 4 FAIL pool rare 2/9
+  70-5    elite     8/18 need 0  pool rare 3/10
+  70-6    elite     6/20 need 0  pool rare 2/9
+  70-7    miniboss  6/20 need 0  pool rare 3/11
+== mdd no 34 idx 34  fights 7 reuse cap 4 | rares: goliath-birdeater:3, kakapo:3, trapdoor-spider:2, trapdoor-spider:2k, mirrorhide-mutant:3k, goliath-birdeater:3k, boar-rampager:3k, kakapo:3k, inkcoat-jaguar:2k
+  28-1    skirmish  5/16 need 4  pool rare 3/9
+  28-2    skirmish  5/20 need 5  pool rare 3/9
+  28-3    skirmish  6/18 need 5  pool rare 4/10
+  28-4    elite     4/17 need 0  pool rare 3/9
+  28-5    skirmish  8/16 need 4  pool rare 3/9
+  28-6    elite     8/17 need 0  pool rare 4/10
+  28-7    miniboss  7/20 need 0  pool rare 4/10
+== msf no 35 idx 35  fights 7 reuse cap 4 | rares: gloom-gibbon:3, margay:3, gloom-gibbon:3k, margay:3k
+  29-1    skirmish  0/16 need 4 FAIL pool rare 2/10
+  29-2    skirmish  0/16 need 4 FAIL pool rare 2/10
+  29-3    skirmish  0/18 need 5 FAIL pool rare 2/12
+  29-4    elite     3/17 need 0  pool rare 2/10
+  29-5    skirmish  0/16 need 4 FAIL pool rare 2/10
+  29-6    elite     6/18 need 0  pool rare 2/11
+  29-7    boss      6/17 need 0  pool rare 2/11
+== mbk no 36 idx 36  fights 7 reuse cap 4 | rares: beetle-battering-ram:2, stag-beetle:3, stag-beetle:3k, beetle-battering-ram:2k
+  71-1    skirmish  0/15 need 4 FAIL pool rare 2/11
+  71-2    skirmish  3/15 need 4 FAIL pool rare 2/10
+  71-3    skirmish  3/15 need 4 FAIL pool rare 2/11
+  71-4    elite     0/18 need 0  pool rare 2/11
+  71-5    skirmish  0/16 need 4 FAIL pool rare 2/10
+  71-6    elite     2/18 need 0  pool rare 2/10
+  71-7    miniboss  5/20 need 0  pool rare 2/11
+== mfj no 37 idx 37  fights 7 reuse cap 4 | rares: beluga:3, arctic-fox-raider:3k, beluga:3k, greenland-shark:3ck, bowhead-whale:2k
+  72-1    skirmish  3/14 need 4 FAIL pool rare 1/12
+  72-2    skirmish  6/20 need 5  pool rare 2/13
+  72-3    skirmish  5/16 need 4  pool rare 2/13
+  72-4    skirmish  4/20 need 5 FAIL pool rare 2/13
+  72-5    skirmish  5/20 need 5  pool rare 2/13
+  72-6    elite     0/18 need 0  pool rare 1/13
+  72-7    miniboss  2/20 need 0  pool rare 2/13
+== m21 no 38 idx 38  fights 6 reuse cap 3 | rares: snow-owl-sentinel:1c
+  21-1    skirmish  0/16 need 4 FAIL pool rare 1/18
+  21-2    skirmish  0/20 need 5 FAIL pool rare 1/18
+  21-3    skirmish  0/17 need 5 FAIL pool rare 1/19
+  21-4    elite     0/20 need 0  pool rare 1/18
+  21-5    elite     1/15 need 0  pool rare 1/19
+  21-6    miniboss  1/20 need 0  pool rare 1/19
+== m3 no 39 idx 39  fights 7 reuse cap 5 | rares: ember-revenant:2, ember-wisp:3, geode-scorpion:3, malachite-golem:3, obsidian-scorpion:3, quillguard:3ck, caldera-snow-leopard:2k
+  19-1    skirmish  2/13 need 4 FAIL pool rare 5/20
+  19-2    skirmish  7/16 need 4  pool rare 6/21
+  19-3    elite     5/14 need 0  pool rare 5/20
+  19-4    elite     4/15 need 0  pool rare 5/20
+  19-5    elite     4/20 need 0  pool rare 5/20
+  19-6    miniboss  6/18 need 0  pool rare 5/21
+  m3-c1   skirmish  7/14 need 4  pool rare 6/22
+== m11 no 40 idx 40  fights 10 reuse cap 6 | rares: ash-cloud-condor:3, dhole-matriarch:2c, ember-revenant:2c, obsidian-scorpion:3c, rimeheart-colossus:1, salamander-pyromancer:1, snow-owl-sentinel:1c, obsidian-scorpion:3ck, fumarole-ibex:3c
+  20-1    skirmish  2/18 need 5 FAIL pool rare 7/28
+  20-2    skirmish  2/17 need 5 FAIL pool rare 7/27
+  20-3    skirmish  4/14 need 4  pool rare 7/30
+  20-4    skirmish  1/20 need 5 FAIL pool rare 7/27
+  20-5    elite     2/16 need 0  pool rare 7/27
+  20-6    elite     2/19 need 0  pool rare 7/28
+  20-7    elite     5/13 need 0  pool rare 8/30
+  20-8    elite     3/16 need 0  pool rare 7/28
+  20-9    boss      1/20 need 0  pool rare 7/28
+  20-10   worldboss 1/14 need 0  pool rare 8/30
+== mx no 40 idx 40 side of m11 fights 4 reuse cap 2 | rares: ember-revenant:2c, obsidian-scorpion:3, thunder-lizard:1, vampire-bat:3, obsidian-scorpion:3k, caldera-wyrm:1k, fire-drake-hatchling:1k
+  20-B-1  skirmish  0/17 need 5 FAIL pool rare 4/14
+  20-B-2  skirmish  2/16 need 4 FAIL pool rare 4/13
+  20-B-3  skirmish  3/14 need 4 FAIL pool rare 4/13
+  20-B-4  worldboss 7/14 need 0  pool rare 6/14

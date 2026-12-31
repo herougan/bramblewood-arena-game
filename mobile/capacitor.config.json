@@ -1,0 +1,9 @@
+{
+  "appId": "app.bramblewood.arena",
+  "appName": "Bramblewood Arena",
+  "webDir": "www",
+  "backgroundColor": "#2f4a2c",
+  "zoomEnabled": false,
+  "android": { "allowMixedContent": false, "webContentsDebuggingEnabled": false },
+  "ios": { "contentInset": "never" }
+}

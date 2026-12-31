@@ -2,7 +2,7 @@
 // OPT6 (2026-12-31): the service worker, in a real browser against a copy of the live hosting (HTTPS, its cache rules): the second visit from the device, offline, a slow line,
 // a new release, the Update button on a slow line, an old tab's pieces, the off switch.
 'use strict';
-const fs = require('fs'), os = require('os'), path = require('path'), W = require('../tools/perf/start_wait.js'), ROOT = path.join(__dirname, '..');
+const fs = require('fs'), os = require('os'), path = require('path'), W = require('../tools/perf/start_wait.js'), L = require('../tools/audit/lib.js'), ROOT = path.join(__dirname, '..');
 let bad = 0; const ok = (c, m)=>{ console.log((c ? '  ok ' : '  FAIL ') + m); if(!c) bad++; };
 const sleep = ms=> new Promise(r=> setTimeout(r, ms));
 (async()=>{
@@ -16,7 +16,7 @@ const sleep = ms=> new Promise(r=> setTimeout(r, ms));
   const calm = pg=> pg.waitForFunction(()=> navigator.serviceWorker.getRegistration().then(r=> !!r && !r.installing && !r.waiting && !!r.active && r.active.state === 'activated'), null, {timeout: 60000}).then(()=> sleep(300));
   const build = pg=> pg.evaluate(()=> BUILD_ID), mark = pg=> pg.evaluate(()=> document.documentElement.dataset.rel || '');
   try{
-    const src = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'), pieces = JSON.parse(/PIECES = (\[[^\]]*\])/.exec(src)[1]), html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+    const src = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'), pieces = JSON.parse(/PIECES = (\[[^\]]*\])/.exec(src)[1]), html = L.rawRead.call(fs, path.join(ROOT, 'index.html'), 'utf8'); // raw: the runner's own read hands tests the page with its files put back in
     ok(pieces.length > 5 && pieces.every(p=> fs.existsSync(path.join(ROOT, p))) && !pieces.some(p=> /admin|card-notes|pro-fights|vfxreel|engine-text|skill-costs/.test(p)), `sw.js lists ${pieces.length} pieces, all there, none Admin-only`);
     const named = new Function('html', 'return ' + /const named = html=> (.*?);?(?: \/\/.*)?\n/.exec(src)[1])(html); ok(named.length === pieces.length && named.every(p=> pieces.includes(p)), `the worker finds the same ${named.length} pieces in the page itself, the late ones too (a kept page newer than its worker)`);
     let pg = await go(); ok(!(await pg.evaluate(()=> !!navigator.serviceWorker.controller)), 'the first visit starts without a worker'); const early = log.filter(u=> u.startsWith('/sw.js')).length; ok(early === 0, 'the worker is not asked for while the game starts');

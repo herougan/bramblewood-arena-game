@@ -722,7 +722,8 @@
      "homeArmor"
     ],
     "64-2": [
-     "caveArmor"
+     "caveArmor",
+     "homeArmor"
     ],
     "64-4": [
      "homeTithe"
@@ -731,7 +732,7 @@
      "homeTithe"
     ],
     "64-6": [
-     "homeTithe"
+     "homeArmor"
     ],
     "64-3": [
      "tunnelers"
@@ -746,13 +747,13 @@
    "from": {
     "64-7": "v1",
     "64-1": "balroad17",
-    "64-2": "fk2m-t-r5",
+    "64-2": "balroad18",
     "64-3": "balroad17",
     "64-4": "fk2m-t-r2",
     "64-5": "balroad17",
-    "64-6": "fk2m-t-r2"
+    "64-6": "balroad18"
    },
-   "reason": "Too easy (+18.2): the proposal pair crushed 26-1 / 26-5 (to 38 / 3), so none there; the pair on 26-3 / 26-7, caveArmor on 26-2, homeTithe on 26-4 / 26-6. Gap -> +6.0; 26-6 stays above band (78 vs 51). 2026-12-31 (BALROAD17): re-placed against the rebuilt reference decks (docs/balance/balroad17/p2-picks.json)."
+   "reason": "Too easy (+18.2): the proposal pair crushed 26-1 / 26-5 (to 38 / 3), so none there; the pair on 26-3 / 26-7, caveArmor on 26-2, homeTithe on 26-4 / 26-6. Gap -> +6.0; 26-6 stays above band (78 vs 51). 2026-12-31 (BALROAD17): re-placed against the rebuilt reference decks (docs/balance/balroad17/p2-picks.json). 2026-12-31 (BALROAD18): 64-2 Fortified added (its gravel moles are Rare now, 3 copies; 91 -> 76, target 77); 64-6 Fortified for War Chest (60 -> 48, target 51)"
   },
   {
    "map": 27,
@@ -946,6 +947,14 @@
     "69-1": [
      "homeTithe",
      "homeArmor"
+    ],
+    "69-3": [
+     "tunnelers",
+     "homeMend"
+    ],
+    "69-4": [
+     "tunnelers",
+     "homeMend"
     ]
    },
    "palette": [
@@ -955,14 +964,14 @@
    ],
    "from": {
     "69-2": "fk2m-t-r5",
-    "69-3": "v1",
-    "69-4": "v1",
+    "69-3": "balroad18",
+    "69-4": "balroad18",
     "69-5": "none",
     "69-6": "balroad17",
     "69-7": "v1",
     "69-1": "balroad17"
    },
-   "reason": "Near its line (+5) with two trivial fights: homeTithe on 31-1 (90 -> 75), homeArmor + homeTithe on 31-2 (99 -> 80); tunnelers kept on 31-3 / 31-4 / 31-7; none on 31-5 / 31-6. Gap -> -0.5. 2026-12-31 (BALROAD17): re-placed against the rebuilt reference decks (docs/balance/balroad17/p2-picks.json)."
+   "reason": "Near its line (+5) with two trivial fights: homeTithe on 31-1 (90 -> 75), homeArmor + homeTithe on 31-2 (99 -> 80); tunnelers kept on 31-3 / 31-4 / 31-7; none on 31-5 / 31-6. Gap -> -0.5. 2026-12-31 (BALROAD17): re-placed against the rebuilt reference decks (docs/balance/balroad17/p2-picks.json). 2026-12-31 (BALROAD18): 69-3 Mending Ground added (73 -> 55, target 62); 69-4 Mending Ground added (68 -> 50, target 56)"
   },
   {
    "map": 32,

@@ -106,7 +106,7 @@ const SEED = {
     silver: {add: [
       ['cave-pseudoscorpion', 'Cave arachnid (Poison): a small Caves & Alcoves hunter'],
       ['guano-beetle', 'Cave beetle (Carrion): lives off the bat roosts'],
-      ['gravel-mole', 'The Hollow Kin\'s gravel digger (Delivery of Stone): the lore\'s Stone maker for the caves'],
+      // 2026-12-31 (BALROAD18): gravel-mole out, it is Rare now (a basic pack adds Commons and Uncommons)
       ['ghost-crayfish', 'Blind cave crayfish (Armor, Regen): a deep-cave wall'],
       ['baby-bat', 'Cave bat (Flying, Nocturnal): a plain cave flyer'],
       ['cave-centipede', 'Cave centipede (Poison): a cave-floor attacker'],
