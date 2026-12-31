@@ -17412,14 +17412,43 @@ body:not(.bw-in-match) :is(.btn.small, .ib-btn, .dlg-hide, .modal-close-btn, .pg
   </div>
   <div class="splash-inner">
     <div class="splash-mark" id="entranceLogoMark">🌰</div>
-    <h1 class="splash-title" id="entranceLogoTitle">Bramblewood Arena</h1>
+    <h1 class="splash-title is-wordmark" data-dressed="1" id="entranceLogoTitle">Bramblewood Arena</h1>
     <div class="entrance-ribbon" aria-label="Otters versus Hummingbirds"><span>🦦 Otters</span><b>⚔</b><span><span>Hummingbirds</span> 🐦</span></div>
     <p class="splash-tagline">Draft a woodland warband. Outwit your foe, lane by lane. Burn their bramble to the ground.</p>
-    <div id="entranceAuthArea"></div>
+    <!-- 2026-12-31 (package OPT5): a new player's form is in the page, so it answers before the game is there; renderEntranceAuth takes it over -->
+    <div id="entranceAuthArea"><form id="loginForm" class="entrance-login-form" data-early autocomplete="off" novalidate onsubmit="return false">
+        <label class="entrance-name-label" for="loginNameInput">What should we call you?</label>
+        <input id="loginNameInput" type="text" maxlength="24" minlength="3" placeholder="Your warband name" autocomplete="off" aria-describedby="loginNameMsg">
+        <p class="name-len-msg" id="loginNameMsg" role="alert" aria-live="polite" hidden></p>
+        <button type="submit" class="btn primary big splash-enter" id="loginSubmitBtn">🌿 Enter the Grove</button>
+      </form>
+      <p class="ui12-auth-wait" id="ui12AuthWait" role="status" aria-live="polite" hidden></p>
+      <button type="button" class="btn ghost small entrance-signin-btn" id="entranceSignInBtn">🔑 Sign in</button>
+      <p class="entrance-account-line" id="entranceAccountLine" hidden></p>
+      <p class="entrance-login-note">No account needed to play. Enter the Grove to jump straight in as a guest. Already have an account? Sign in above to sync your progress and Shop packs across devices.</p></div>
     <p class="splash-sub">Free to play · No install · Runs right in your browser</p>
   </div>
   <div class="entrance-fan" id="entranceFan" aria-hidden="true"></div>
   <div class="entrance-tip" id="entranceTip" aria-live="off"></div>
+  <style>html.bw-first #bwLoader{display:none;} .splash .btn.splash-enter.bw-pressed, .splash .entrance-signin-btn.bw-pressed{animation:none !important; filter:brightness(.78); transform:translateY(2px); cursor:progress;}</style>
+  <script>
+  // Who sees the front screen (as initEntrance decides): no name yet, no sign-in kept here, not a reload in this tab, not back from Google. For
+  // them the loading screen stays off the form, and a press made before the game is there is shown pressed and made again when it is.
+  (function(){ var area = document.getElementById('entranceAuthArea'), first = false;
+    try{ first = sessionStorage.getItem('bramblewood_seen_splash') !== '1' && !/[#&?](access_token|code)=/.test(location.hash + location.search) && !(JSON.parse(localStorage.getItem('bramblewood_arena_profile') || 'null') || {}).name
+      && !Object.keys(localStorage).some(function(k){ var v = localStorage.getItem(k) || ''; return /^sb-.*-auth-token$/.test(k) && v.indexOf('"access_token"') >= 0 && v.indexOf('"is_anonymous":true') < 0; }); }catch(e){}
+    if(!first){ area.innerHTML = ''; return; }
+    document.documentElement.classList.add('bw-first');
+    var name = document.getElementById('loginNameInput'), names = ['Fernwick', 'Mossy Pip', 'Acorn Ranger', 'Thistle', 'Wren Hollow', 'Burrow Pip', 'Clover Scout', 'Bramble Wren'], ready = false, pressed = null;
+    name.value = names[Math.floor(Math.random() * names.length)]; name.addEventListener('focus', function(){ name.select(); });
+    function hold(e){ if(ready) return; e.preventDefault(); e.stopImmediatePropagation(); if(pressed) pressed.classList.remove('bw-pressed');
+      pressed = e.currentTarget; pressed.classList.add('bw-pressed'); pressed.setAttribute('aria-busy', 'true');
+      var w = document.getElementById('ui12AuthWait'); w.textContent = 'Waking the woods…'; w.hidden = false; }
+    ['loginSubmitBtn', 'entranceSignInBtn'].forEach(function(id){ document.getElementById(id).addEventListener('click', hold); });
+    document.addEventListener('DOMContentLoaded', function(){ setTimeout(function(){ ready = true; if(!pressed || window.__bwMissing) return;
+      pressed.classList.remove('bw-pressed'); pressed.removeAttribute('aria-busy'); document.getElementById('ui12AuthWait').hidden = true; pressed.click(); }, 0); });
+  })();
+  </script>
 </div>
 <!-- Mandatory Faction Choice screen (2026-09-23, batch #28, per explicit request: "there is a
      mandatory tutorial, before you even begin the game... maybe you just see the words, do you

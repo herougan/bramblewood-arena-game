@@ -72464,6 +72464,8 @@ function renderEntranceAuth(){
     const btn = document.getElementById('startBtn');
     if(btn) btn.addEventListener('click', ()=>{ if(ui12CloudLoading()) return; triggerEntranceAnimation(); }); // UI12 (GG4): not while a sign-in loads
   } else {
+    // 2026-12-31 (package OPT5): the page's own copy of this form is kept once (a player may be typing in it); any later call draws it anew
+    const early = el.querySelector('#loginForm[data-early]'); if(early) early.removeAttribute('data-early'); else
     el.innerHTML = `<form id="loginForm" class="entrance-login-form" autocomplete="off" novalidate>
         <label class="entrance-name-label" for="loginNameInput">What should we call you?</label>
         <input id="loginNameInput" type="text" maxlength="24" minlength="${NAME_MIN_LEN}" placeholder="Your warband name" autocomplete="off" aria-describedby="loginNameMsg" autofocus>

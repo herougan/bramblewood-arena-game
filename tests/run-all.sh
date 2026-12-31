@@ -792,3 +792,4 @@ run node tests/lag6-2026-12-31.js   # 2026-12-31 (package LAG6): what a page cha
 run node tests/editmap1-2026-12-31.js   # 2026-12-31 (package EDITMAP1; playwright): Swarm (skill), every Type in the editor's lists, the skill lists by map (tick box, New / Suggested carry / Carried / Not suggested), the map window's red border
 run node tests/opt6-2026-12-31.js   # 2026-12-31 (package OPT6; playwright, HTTPS): the service worker: second visit from the device, offline, a slow line, a new release, the Update button, an old tab's pieces, the off switch
 run node tests/opt5a-2026-12-31.js  # 2026-12-31 (package OPT5; playwright): the loading and front screens draw before the big style sheet
+run node tests/opt5b-2026-12-31.js  # 2026-12-31 (package OPT5; playwright, the live CSP): the front screen buttons answer before the game is there

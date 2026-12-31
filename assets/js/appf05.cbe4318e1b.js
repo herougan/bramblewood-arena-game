@@ -3392,6 +3392,7 @@ function renderEntranceAuth(){
     const btn = document.getElementById('startBtn');
     if(btn) btn.addEventListener('click', ()=>{ if(ui12CloudLoading()) return; triggerEntranceAnimation(); });
   } else {
+    const early = el.querySelector('#loginForm[data-early]'); if(early) early.removeAttribute('data-early'); else
     el.innerHTML = `<form id="loginForm" class="entrance-login-form" autocomplete="off" novalidate>
         <label class="entrance-name-label" for="loginNameInput">What should we call you?</label>
         <input id="loginNameInput" type="text" maxlength="24" minlength="${NAME_MIN_LEN}" placeholder="Your warband name" autocomplete="off" aria-describedby="loginNameMsg" autofocus>
