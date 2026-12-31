@@ -9052,7 +9052,7 @@ function fieldTickRowKey(ev, r){
 }
 function boonFireVfx(ev){
   const m = matchState; if(!m || !ev) return;
-  envCardsFire([ev], m);
+  envCardsFire([ev], m); fxBatchVfx(ev);
   const el = boardCardEl(ev.uid), b = boonDefOf(ev.boon); if(el && b){ try{ floatText(el, b.icon + ' ' + boonName(ev.boon), 'debuff'); }catch(e){} el.classList.add('boon-touched'); setTimeout(()=> el.classList.remove('boon-touched'), 900); }
 }
 function bossGimmickDefOf(id){ try{ return (typeof BOSS_GIMMICKS !== 'undefined' && BOSS_GIMMICKS[id]) || null; }catch(e){ return null; } }
@@ -12433,7 +12433,7 @@ function expFxLines(fx){
 }
 function expTwistInfo(id){ const fx = BramblewoodRogue.TWISTS[id] || {}; return {icon: EXP_TWIST_ICON[id] || '🧭', name: TX('ui.ex-op-' + id), lines: expFxLines(fx)}; }
 function expLegend(on){ const m = document.querySelector('.ex8-map, .ex-board'); if(m) m.classList.toggle('show', on == null ? !m.classList.contains('show') : on); }
-function expeditionBack(){ const body = document.getElementById('playSubBody'); if(!body) return false;
+function expeditionBack(){ const body = document.getElementById('playSubBody'); if(!body) return false; if(expSceneEnd) return expSceneEnd(), true;
   if(expView === 'front'){ homeGo('home'); return true; }
   if(expView === 'play' && expMapOpen && (((expeditionLoad().run || {}).pending) || {}).k === 'shop') expMapOpen = false; else { expView = expView === 'card' ? 'profile' : 'front'; expSelect = null; expArmyOpen = false; }
   renderExpeditionSubTab(body); return true; }

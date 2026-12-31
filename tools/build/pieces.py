@@ -279,10 +279,16 @@ def late_styles(out, start):
         if head.startswith(("@media", "@supports", "@container")):
             inner = [r for r in _rules(body.rstrip()[:-1]) if r.strip()]
             return bool(inner) and all(gone(r) for r in inner)
+        if head.startswith("@keyframes"):  # 2027-01-01 (EXFX1): moves that only late rules play leave with them
+            return head.split()[1] not in played
         if head.startswith("@"):
             return False
         return all(any(not there(n) for n in re.findall(r"[.#](-?[A-Za-z_][\w-]*)", re.sub(r"\[[^\]]*\]|:(?:not|is|where|has)\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)", "", s))) for s in _split_top(head))
-    sheets, n = {"style": [], "style2": []}, 0
+    sheets, n, played = {"style": [], "style2": []}, 0, names.copy()
+    for m in re.finditer(r"<style[^>]*>(.*?)</style>", out, re.S):
+        for r in _rules(m.group(1)):
+            if not r.lstrip().startswith("@keyframes") and not gone(r):
+                played.update(re.findall(r"[A-Za-z_][\w-]*", r))
     def one(m):
         nonlocal n
         if "data-first" in m.group(1) or len(m.group(2)) < 4000 or "--splash-art" in m.group(2)[:40]:

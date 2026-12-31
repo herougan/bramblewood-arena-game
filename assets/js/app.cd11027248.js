@@ -9376,12 +9376,13 @@ const expMissionN = M=> M.n != null ? M.n : M.fight ? (M.fight.max != null ? M.f
 const expBossNode = p=>{ const m = p.foe && CONQUEST_MAPS.find(x=> x.id === p.foe.id); return (m && (m.nodes || []).find(x=> x.key === p.foe.node)) || null; };;
 const expBarHTML = (have, need)=> `<span class="ex4-bar" role="img" aria-label="${have}/${need}"><i style="width:${Math.min(100, Math.round(100 * have / Math.max(1, need)))}%"></i></span>`;;
 let expMapOpen = false, expTouch = false, expLastScr = '', expTell = null, expLegendT = 0;;
-const expCue = n=>{ try{ if(SoundKit[n]) SoundKit[n](); }catch(e){} };;
+const expCue = (n, ...a)=>{ try{ if(SoundKit[n]) SoundKit[n](...a); }catch(e){} };;
 const EXP_CUES = {way: 'mapOpen', shop: 'merchantBell', act: 'nodeUnlock', camp: 'fireIgnite', boss: 'bossSting', won: 'achievement', end: 'nightSwell'};;
 const expPortrait = k=>{ const d = referenceBaseDefs()[k]; return d && d.art ? `url('${d.art}')` : 'none'; };;
 const expStopPic = k=> ({lab: expSceneUrl('lab'), altar: expSceneUrl('altar'), temple: expSceneUrl('temple')})[k] || expPortrait(EXP_HOST[k]);;
 try{ addEventListener('keydown', e=>{ if(e.key !== 'Shift' || e.repeat || !document.querySelector('.ex8-legend')) return; clearTimeout(expLegendT); expLegendT = setTimeout(()=> expLegend(true), 180); });
   addEventListener('keyup', e=>{ if(e.key === 'Shift'){ clearTimeout(expLegendT); expLegend(false); } }); }catch(e){};
+let expSceneEnd = null, expMet = '';; const expPlayed = {};;
 ;;
 ;;
 ;
