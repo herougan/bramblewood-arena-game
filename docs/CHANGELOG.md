@@ -1,3 +1,9 @@
+## 2026-12-31 Package OPT5 A: the loading screen paints and answers sooner (owner 12-30 23:58)
+- **Players:** on a weak phone the first paint comes at 0.5 s (was 1.5) and a new player's button answers a tap at 0.8 s (was 16.7); the game behind that tap opens at 19.9 s (was 22.2). Good phone 7.6 to 6.1 s, sound off until the app is there. The wait for the app itself on the slow line is about the same.
+- **Changed to see:** new players see the front screen at once, without the loader and without the title dressing letter by letter; until the app arrives its words are English and emoji use the system font.
+- **Refers to:** (a) Poki's guide: play within seconds (from memory) · (b) Visibility of system status (Nielsen).
+- **Code:** `pieces.first_screen` (the first screen's rules copied to the head, the big sheet after the markup), a static form in `arena_template.html` that `renderEntranceAuth` keeps; tests `opt5a`, `opt5b`.
+
 ## 2026-12-31 Package OPT8: the first fight's pictures (owner 12-30 23:58)
 - **Players:** the first fight downloads 78 KB instead of 1,184 KB, and Map 1's page 197 instead of 315 (`tools/emoji/order.py` plays two rounds on Maps 0-3 and puts what it sees in one sheet; the fight asked for nine sheets for twenty symbols). On Map 20 a fight with new cards takes 586 KB.
 - **Weather cards:** a fight loads the pictures of its own field and of the cards in it, not all five (347 KB); another one loads when it is drawn.

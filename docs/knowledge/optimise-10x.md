@@ -68,3 +68,8 @@ Owner 12-30 19:06. Read 2026-12-30 (search extracts).
 - **Chrome DevTools, Selector stats and the invalidation count** (https://developer.chrome.com/docs/devtools/performance/selector-stats): which rule restyled how many nodes. `SCAN_DEEP=2 node tools/perf/scan.js --shard fights-390-high` prints the same from the command line.
 - **What failed for others:** an endless animation on an invisible loader (`opacity:0`) kept Firefox restyling every frame (https://dev.to/mortoray/highly-inefficient-invisible-animations-css-firefox-chrome-react-1g86, search extract). An element that rests must lose its animation, not only its opacity.
 - **Traps met here:** `[style*=...]` in any rule makes every inline style write search the element's inside; a variable on the root restyles the page; `filter: drop-shadow()` cannot run on the graphics side though `filter: brightness()` can; a button that changes size for ever cannot be clicked by a browser test; markup compared with `innerHTML` never matches once emoji or quotes are rewritten.
+
+## Painting and answering before the app (2026-12-31, OPT5 A)
+- Searched: a stylesheet in the body holds back only what comes after it, and first-screen rules can be inline in the head. Titles and links only, pages not read: https://jakearchibald.com/2016/link-in-body/ · https://web.dev/defer-non-critical-css/
+- Measured here (weak phone, 3 rounds): first paint 1.5 to 0.5 s; first tap taken 16.7 to 0.8 s. Copying a rule earlier never changes the cascade; the big sheet is moved back to the end of the head so styles added by scripts still win.
+- A button shown before its code must hold the tap and click again after `DOMContentLoaded`, never pretend progress.
