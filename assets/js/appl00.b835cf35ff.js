@@ -6,9 +6,6 @@ function parseBloomCopyText(v){ if(v && typeof v === 'object' && !Array.isArray(
   const when = Object.keys(BLOOM_COPY_COND_NAMES).filter(k=> new RegExp('\\b' + k + '\\b').test(t)); if(!when.length) return null;
   const out = {when, mode: /\bor\b/.test(t) ? 'or' : 'and'}; if(lm && Number(lm[1]) > 0) out.lumber = Number(lm[1]); return out; }
 function currentCardByUidSafe(u){ try{ return typeof currentCardByUid === 'function' ? currentCardByUid(u) : null; }catch(e){ return null; } }
-function deckRankBlockFor(counts, id, defs, leaders){ try{ return BramblewoodBudget.deckRankBlock(counts, id, defs, leaders); }catch(e){ return null; } }
-function deckRankProblemText(counts, leaders){ let over = []; try{ over = BramblewoodBudget.deckRankOver(counts, getCardDefs(), leaders); }catch(e){}
-  if(!over.length) return ''; const o = over[0]; return TX('toast.dr-deck-over-cap', {rank: _t(deckRankLabel(o.rank)), n: o.n, cap: o.cap, out: o.n - o.cap}); }
 function kwGlossOf(key){
   if(_kwG.has(key)) return _kwG.get(key);
   const kw = keywordRegistry().list.find(x=> x.key === key); let g = null;
@@ -337,7 +334,6 @@ function deckCopyLevels(id, n){
   for(let k = 0; k < n; k++) out.push(k < o.length ? copyLevel(id, a[o[k]]) : copyBaseLevelOf(id));
   return out;
 }
-function matchLeaderId(){ const defs = getCardDefs(); return myLeaderId && canLeadDef(defs[myLeaderId]) ? myLeaderId : null; }
 function heroAwardBattle(m){
   if(!myHero || !m || !(myDeckCounts && myDeckCounts[HERO_ID] > 0)) return;
   let inFight = !!(m.stats && m.stats[statKeyFor('A', HERO_ID)]);

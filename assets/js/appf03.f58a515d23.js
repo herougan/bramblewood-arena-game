@@ -1039,6 +1039,11 @@ function placeConquestHud(){
   syncSubtabsFade(tabs);
   requestAnimationFrame(()=>{ const pane = document.getElementById('conquestMain') || layout; const t = pane.getBoundingClientRect().top - view.getBoundingClientRect().top; view.style.setProperty('--cq-top', Math.max(0, Math.round(t)) + 'px'); });
 }
+function starterDeckCardIds(){
+  const cfg = (typeof tutorialCfg !== 'undefined' && tutorialCfg) || STARTER_CFG_DEFAULT, out = new Set();
+  ['starterShared', 'starterOtters', 'starterHummingbirds', 'starterBoth', 'starterFiller'].forEach(k=> Object.keys(cfg[k] || STARTER_CFG_DEFAULT[k] || {}).forEach(id=> out.add(id)));
+  return out;
+}
 function noteGainedForSwap(id, source){
   try{
     if(SWAP_SKIP_SOURCES.has(source) || adminModeEnabled) return;
