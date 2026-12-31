@@ -118,7 +118,7 @@ def words(texts, tables, start):
 
 def boot_tag(root, urls, fns, objs):
     """The page's script that knows the late files, in the order they are read."""
-    order = [k for k in ("words", "style", "engine", "appl00", "core", "fx", "appl01", "appl02", "appl03") if k in urls]
+    order = [k for k in ("words", "style", "style2", "engine", "appl00", "core", "fx", "appl01", "appl02", "appl03") if k in urls]
     assert len(order) == len(urls), urls
     boot = open(root + "tools/build/late_boot.js", encoding="utf-8").read()
     boot = "\n".join(x for x in boot.split("\n") if not x.lstrip().startswith("//"))
@@ -243,7 +243,8 @@ def first_screen(out):
 
 def late_styles(out, start):
     """2026-12-31 (package OPT15): a rule whose selector needs a class or an id that no start file writes styles nothing before the late files run.
-    It leaves the page for the late "style" file, which puts every rule back where it stood (same order, same cascade). start = the start files' text.
+    It leaves the page for a late file, which puts every rule back where it stood (same order, same cascade): the big sheet's is "style", the others' "style2"
+    (two short stops, not one of 230 ms on a slow phone). start = the start files' text. Returns (page, {part: file}).
     A name counts as written when a start file holds it whole, or a piece it is built from ('rarity-' + x, `${x}-row`)."""
     page = re.sub(r"<style[^>]*>.*?</style>", "", out, flags=re.S) + start
     names = set(re.findall(r"[A-Za-z_][\w-]*", page)) | set(re.findall(r"-[A-Za-z_][\w-]*", page))
@@ -261,7 +262,7 @@ def late_styles(out, start):
         if head.startswith("@"):
             return False
         return all(any(not there(n) for n in re.findall(r"[.#](-?[A-Za-z_][\w-]*)", re.sub(r"\[[^\]]*\]|:(?:not|is|where|has)\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)", "", s))) for s in _split_top(head))
-    sheets, n = [], 0
+    sheets, n = {"style": [], "style2": []}, 0
     def one(m):
         nonlocal n
         if "data-first" in m.group(1) or len(m.group(2)) < 4000 or "--splash-art" in m.group(2)[:40]:
@@ -273,15 +274,15 @@ def late_styles(out, start):
                 else: moved.append([at, r])
             else:
                 keep.append(r); at += len(r.encode("utf-16-le")) // 2  # offsets as the page counts them
-        n += sum(len(x[1]) for x in moved); sheets.append(moved)
-        return "<style%s data-late>%s</style>" % (m.group(1), "".join(keep))
+        part = "style2" if sheets["style"] or len(m.group(2)) < 600000 else "style"
+        n += sum(len(x[1]) for x in moved); sheets[part].append(moved)
+        return "<style%s data-late=\"%s\">%s</style>" % (m.group(1), part, "".join(keep))
     out = re.sub(r"<style([^>]*)>(.*?)</style>", one, out, flags=re.S)
     if not 400000 < n < 1400000:
         raise SystemExit("late_styles: %d characters left the page" % n)
-    js = json.dumps(sheets, ensure_ascii=False, separators=(",", ":"))
-    return out, """(function(S){document.querySelectorAll('style[data-late]').forEach(function(el,i){var t=el.textContent,o='',a=0;S[i].forEach(function(p){o+=t.slice(a,p[0])+p[1];a=p[0];});el.textContent=o+t.slice(a);el.removeAttribute('data-late');});})(JSON.parse(%s));
-__bwLateIn.style=1;
-""" % _js_string(js)
+    return out, {part: """(function(S){document.querySelectorAll('style[data-late=%s]').forEach(function(el,i){var t=el.textContent,o='',a=0;S[i].forEach(function(p){o+=t.slice(a,p[0])+p[1];a=p[0];});el.textContent=o+t.slice(a);el.removeAttribute('data-late');});})(JSON.parse(%s));
+__bwLateIn.%s=1;
+""" % (part, _js_string(json.dumps(v, ensure_ascii=False, separators=(",", ":"))), part) for part, v in sheets.items()}
 
 
 _VAR_URL = re.compile(r"--[\w-]+\s*:[^;{}]*url\(\s*[\"']?(?!data:)")

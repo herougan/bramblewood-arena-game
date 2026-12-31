@@ -31,6 +31,9 @@ function readBuilt(file){
   html = html.replace(/<link rel="stylesheet"([^>]*?) href="(page\d+\.[0-9a-f]+\.css)" onerror="bwPartMissing\(this\)">(<style data-vars>([\s\S]*?)<\/style>)?/g,
     (m, attrs, href, v, vars)=> '<style' + attrs + '>' + real.call(fs, path.join(ROOT, href), 'utf8') + (vars || '') + '</style>');
   html = html.replace(/<script src="assets\/js\/(lib-[^"]+)" onerror="bwPartMissing\(this\)"><\/script>/g, (m, f)=> script(text(f)));
+  // 2026-12-31 (OPT15): the late screens' rules, back where they stood (the late "style" file does it in the browser)
+  for(const part of ['style', 'style2']){ const f = js(new RegExp('^late-' + part + '\\.'))[0], RE = new RegExp('<style([^>]*) data-late="' + part + '">([\\s\\S]*?)</style>', 'g'), els = [...html.matchAll(RE)].map(m=> ({textContent: m[2], removeAttribute(){}})); let i = 0; if(f && els.length){
+    new Function('document', '__bwLateIn', text(f))({querySelectorAll: ()=> els}, {}); html = html.replace(RE, (m, attrs)=> '<style' + attrs + '>' + els[i++].textContent + '</style>'); } }
   // the engine block
   const E = /<script id="bwEngineBlock" src="assets\/js\/([^"]+)"[^>]*><\/script>((?:\n<script src="assets\/js\/[^"]+"[^>]*><\/script>)*)/;
   html = html.replace(E, (m, first, rest)=> '<script id="bwEngineBlock">\n' + [first].concat([...rest.matchAll(/src="assets\/js\/([^"]+)"/g)].map(x=> x[1])).flatMap(f=> /^fx\./.test(f) ? [f].concat(js(/^fx-[a-h]\./).sort()) : [f]) /* 2026-12-31 (OPT9): the late effect files, back in their place */.map(text).concat(['var __bwLateIn = {};'], ['words', 'engine', 'core', 'fx'].flatMap(p=> js(new RegExp('^late-' + p + '\\.')).map(text))) /* 2026-12-31 (OPT5 B2): what is read after the loading screen, back in the block */.join('\n') + '\n</script>').replace(/<script id="bwLateBoot">[\s\S]*?<\/script>/, '');

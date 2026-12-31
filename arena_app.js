@@ -24809,7 +24809,7 @@ function bwGroupScript(name, retry){
     const s = document.createElement('script'); s.src = BW_GROUP_URLS[name] + (retry === 0 ? '?r=' + Date.now() : ''); // 2026-12-31 (OPT1): a cached 404 is immutable on the live host, the retry takes another address
     s.onload = ()=> res();
     s.onerror = ()=>{ delete BW_GROUP_PENDING[name]; s.remove(); if(retry === 0) rej(new Error('script group did not load: ' + name)); else setTimeout(()=> bwGroupScript(name, 0).then(res, rej), 700); }; // one retry: a pack opening waits on this
-    if(/^(fx-|boardfx)/.test(name) || typeof bwLateAll !== 'function') document.head.appendChild(s); else bwLateAll('style').then(()=> document.head.appendChild(s), s.onerror); })); // OPT15: a screen's texts and styles before its code (the effects come after them anyway)
+    if(/^(fx-|boardfx)/.test(name) || typeof bwLateAll !== 'function') document.head.appendChild(s); else bwLateAll('style2').then(()=> document.head.appendChild(s), s.onerror); })); // OPT15: a screen's texts and styles before its code (the effects come after them anyway)
 }
 openCardEditor = bwGate(['skill-costs', 'card-notes'], openCardEditor); renderEditor = bwGate(['skill-costs'], renderEditor); renderStatBudget = bwGate(['skill-costs'], renderStatBudget);
 renderAdmin = bwGate(['ref-decks'], renderAdmin); startProFight = bwGate(['ref-decks', 'pro-fights'], startProFight); pl2ProPreview = bwGate(['ref-decks', 'pro-fights'], pl2ProPreview);
