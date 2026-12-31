@@ -5953,7 +5953,14 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.vl-grows-sub": "Each step comes from a fight you win.",
   "ui.vl-after": "After Map {n}",
   "ui.vl-menu-list": "List",
-  "toast.df1-refit": "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}."
+  "toast.df1-refit": "Your deck had too many copies of a card and fits again. Out: {out}. In: {in}.",
+  "ui.mat-use-iron": "Forges gear and raises your Energy.",
+  "ui.mat-use-temper": "Takes a top card to Lv 7 and beyond.",
+  "ui.mat-use-pearl": "Smelts Tempering Stone and finer gear.",
+  "ui.mat-use-ink": "Brought home from raids.",
+  "ui.mat-use-ember": "Breaks a castle past its limit; hot gear.",
+  "ui.mat-use-scale": "The last level of a Mythic card.",
+  "ui.mat-use-strange": "Raises the Forge and its key ring."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 // 2026-12-31 (package OPT15): the built page starts with the texts a start names; the others come with the late files ("words", tools/build/pieces.py words). Asked for one before that, it is read there and then.

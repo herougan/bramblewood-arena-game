@@ -4088,6 +4088,20 @@
    "updated": "2026-12-31T21:49:23",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "MATERIA2",
+   "kind": "package",
+   "branch": "materia2-m",
+   "worktree": "/home/claude/wt-materia2-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-31T21:53:12",
+   "updated": "2026-12-31T21:53:13",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
