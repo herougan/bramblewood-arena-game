@@ -33120,6 +33120,7 @@ function queueMultiDeckSwap(ids, source){
   try{
     ids = (ids || []).filter(Boolean); if(ids.length < 2 || SWAP_SKIP_SOURCES.has(source) || adminModeEnabled) return;
     pendingDeckSwap = (pendingDeckSwap || []).filter(x=> typeof x === 'object' && (x.forced || x.multi) || !ids.includes(typeof x === 'string' ? x : x.id));
+    const had = pendingDeckSwap.find(x=> x.multi); if(had){ had.multi.push(...ids); return; } // 2026-12-31 (FIRSTHOUR2): packs opened in one sitting are one window, not one after another between the player and his next fight
     pendingDeckSwap.push({multi: ids.slice(), id: ids[0], source});
   }catch(e){}
 }
@@ -33282,7 +33283,7 @@ function maybeOfferDeckSwap(){
     return `<div class="ds2-col is-${side}" data-col="${side}"><div class="ds2-col-h">${side === 'out' ? 'Your deck' : 'Not in your deck'}</div>
       <div class="ds2-pick">${many ? `<button type="button" class="ds2-nav" data-nav="${side}" data-dir="-1" aria-label="${side === 'out' ? 'Previous deck card' : 'Previous card'}">‹</button>` : ''}<div class="ds2-${side === 'out' ? 'old' : 'new'}">${cardTileHTML(defs[sel], {inPlay:true})}</div>${many ? `<button type="button" class="ds2-nav" data-nav="${side}" data-dir="1" aria-label="${side === 'out' ? 'Next deck card' : 'Next card'}">›</button>` : ''}</div>
       ${many ? `<div class="ds2-thumbs">${list.map((k, i)=> `<button type="button" class="ds2-thumb ${k === sel ? 'is-on' : ''}" data-pick="${side}" data-id="${escapeAttr(k)}" aria-label="${escapeAttr(defs[k].name)}" aria-pressed="${k === sel}">${cardTileHTML(defs[k], {inPlay:true})}</button>`).join('')}</div>` : ''}</div>`; };
-  const sayHTML = ()=> `<b>${item.teach && inSel === id ? 'New card!' : inSel === id ? TX('ui.rw4-swap-good') : 'Your pick!'}</b> Swap <b>${escapeHtml(defs[outSel].name)}</b> for <b>${escapeHtml(defs[inSel].name)}</b>?${whyFor(defs[inSel], defs[outSel]) ? `<br><span>${escapeHtml(whyFor(defs[inSel], defs[outSel]))}</span>` : ''}`; // 2026-10-23 (package RW4): "Good Choice!" for "Better card!", no stat line
+  const sayHTML = ()=> `<b>${item.teach && inSel === id ? 'New card!' : inSel === id ? TX('ui.rw4-swap-good') : 'Your pick!'}</b> ${escapeHtml(TX('ui.fx4-swap-q', {out: defs[outSel].name, in: defs[inSel].name}))}${whyFor(defs[inSel], defs[outSel]) ? `<br><span>${escapeHtml(whyFor(defs[inSel], defs[outSel]))}</span>` : ''}`; // 2026-10-23 (package RW4): "Good Choice!" for "Better card!", no stat line
   const ov = document.createElement('div'); ov.id = 'deckSwapOverlay'; ov.className = 'ds2-overlay';
   ov.innerHTML = `<div class="ds2" role="dialog" aria-modal="true" aria-label="Swap a card">
     <div class="ds2-stage">${colHTML('out', outList, outSel)}<span class="ds2-arrows" aria-hidden="true">⇄</span>${colHTML('in', inList, inSel)}</div>
@@ -37175,7 +37176,7 @@ function openStarterDeckStep(pick, onDone){
   ov.innerHTML = `<div class="modal starter-modal" role="dialog" aria-modal="true" aria-label="Your starter deck">
     <div class="tr-rays" aria-hidden="true"></div>
     <p class="tr-kicker">Tutorial complete</p>
-    <h2>🃏 Your first deck</h2>
+    <h2>🃏 ${_t('Your first deck')}</h2>
     <p class="panel-sub">${escapeHtml(TX('ui.rel3-deck-line', {n: deckTotal(counts)}))}</p>
     <div class="ss-grid">${ids.map((id, i)=> `<div class="ss-card is-dealt${rewards.includes(id) ? ' is-reward' : ''}" style="--i:${i}"><span class="ss-face">${cardTileHTML(defs[id], {inPlay:true})}${counts[id]>1?`<b class="dm-x">×${counts[id]}</b>`:''}</span><span class="ss-name">${escapeHtml(defs[id].name)}</span>${rewards.includes(id) ? '<span class="ss-gift" title="Tutorial reward">🎁</span>' : ''}</div>`).join('')}</div>
     <div class="tr-moment" data-moment="tutorial-xp" aria-live="polite"></div>
@@ -37214,7 +37215,7 @@ function openDeckTopUpStep(ids, onDone){
   ov.innerHTML = `<div class="modal starter-modal" role="dialog" aria-modal="true" aria-label="Cards for your deck">
     <div class="tr-rays" aria-hidden="true"></div>
     <p class="tr-kicker">🎁 Tutorial reward</p>
-    <h2>${ids.length === 1 ? 'One more card!' : ids.length === 2 ? 'Two more cards!' : ids.length + ' more cards!'}</h2>
+    <h2>${ids.length === 1 ? 'One more card!' : ids.length === 2 ? 'Two more cards!' : ids.length + ' ' + _t('more cards!')}</h2>
     <p class="panel-sub">${ids.length === 1 ? 'It joins' : 'They join'} your deck and your collection.</p>
     <div class="ss-grid tr-grid">${ids.map((id, i)=> `<figure class="tr-item" style="--i:${i}" aria-label="${escapeAttr(defs[id].name)}">${tutRewardCardHTML(defs[id], i, 'is-reward')}</figure>` /* 2026-10-24 (package PL1, owner P24-2): no name under the card; the card shows it */).join('')}</div>
     <div class="ss-foot"><div class="ss-deckbox" aria-hidden="true">🌰<small>Deck</small><b class="ss-count">${before}/${Math.max(DECK_SIZE, after)}</b></div>
@@ -40547,7 +40548,7 @@ function showVersusOpener(map, node, myChar, enemyChar){
   const host = document.getElementById('view-play'); if(!host || !node) return;
   host.querySelectorAll('.vs-opener').forEach(e=> e.remove());
   const isBoss = /boss/.test(baseKind(node.kind||'')) || node.kind==='dungeon', isElite = baseKind(node.kind)==='elite';
-  const kindLabel = isBoss ? 'Boss' : isElite ? 'Elite' : 'Skirmish';
+  const kindLabel = _t(isBoss ? 'Boss' : isElite ? 'Elite' : 'Skirmish');
   const deck = myDecks.find(d=> d.id===activeDeckId);
   const tauntLine = rivalTauntFor(map, node);
   const rivalPeople = node.people || peopleOfDeck(node.deck) || 'folk';
@@ -40575,7 +40576,7 @@ function showVersusOpener(map, node, myChar, enemyChar){
       <div class="ui14-vs-kicker">${escapeHtml(TX('ui.ui14-vs-you-kicker'))}</div>
       <div class="vs-portrait ui14-vs-round">${avatarHTML(myAv, 84)}</div>
       <div class="vs-name ui16-name">${ui16NameHTML(myAv, myProfile ? myProfile.name : 'You')}</div>
-      <div class="ui14-vs-map">🏰 ${escapeHtml(myChar && myChar.name || 'Bramble')}${deck ? ' · ' + escapeHtml(deck.name) : ''}</div>
+      <div class="ui14-vs-map">🏰 ${escapeHtml(_t(myChar && myChar.name || 'Bramble'))}${deck ? ' · ' + escapeHtml(_t(deck.name)) : ''}</div>
       ${(()=>{ try{ return `<div class="vs-lvl is-mine" title="Your battle rating"><small>${escapeHtml(TX('ui.deck2-rating'))}</small><b>⚔ ${ui23MyBR()}</b></div>`; }catch(e){ return ''; } })()}
     </div>
     <div class="vs-mid"><span class="vs-mark">VS</span></div>
@@ -40586,7 +40587,7 @@ function showVersusOpener(map, node, myChar, enemyChar){
       <div class="vs-name">${escapeHtml(node.name)}</div>
       ${(()=>{ try{ const ev = enemyDeckLevel(node), mine = ui23MyBR(); return `<div class="vs-lvl ${deckLevelGapClass(ev, mine)}" title="Enemy battle rating"><small>${escapeHtml(TX('ui.deck2-rating'))}</small><b>⚔ ${ev}</b></div>`; }catch(e){ return ''; } })()}
       ${'' /* UI16 (2026-11-02, note 9): no facts line any more (people, castle Health and Armour, leaders, CPU) */}
-      <div class="vs-taunt">“${escapeHtml(tauntLine)}”</div>
+      <div class="vs-taunt">“${escapeHtml(_t(tauntLine))}”</div>
       <i class="ui14-vs-timer" aria-hidden="true"><i style="animation-duration:${hold}ms"></i></i>
     </div>
     ${lair ? flairLairBannerHTML() : ''}<div class="vs-skip">Tap to skip</div>`;
@@ -54414,13 +54415,13 @@ const STATUS_TIPS = [
   {id:'st-daunted', test:c=> (c.daunts||[]).length > 0, text:TX('coach.daunted-this-card-has-less-attack')},
   // 2026-11-28 (package ONBOARD3, fix 3): the glossary's own words for the other board statuses (Weakened has no engine key: skipped)
   // 2026-11-29 (package TESTFIX16): name and text from the STATUS_KEYWORDS entry, so no English literal sits in a coach tip
-  {id:'st-wet', test:c=> c.water>0 && c.kind!=='hq', text:statusTipText('💧', 'wet')},
+  {id:'st-wet', test:c=> c.water>0 && c.kind!=='hq', text:()=> statusTipText('💧', 'wet')},
   {id:'st-burning', test:c=> c.burn>0, text:'🔥 '+TX('ui.eng20-burn-tip', {n:1})},
-  {id:'st-shocked', test:c=> c.shocked>0, text:statusTipText('⚡', 'shock')},
-  {id:'st-exposed', test:c=> c.exposed>0, text:statusTipText('👁️', 'exposed')},
-  {id:'st-fragile', test:c=> c.brittle>0, text:statusTipText('🪟', 'brittle')},
+  {id:'st-shocked', test:c=> c.shocked>0, text:()=> statusTipText('⚡', 'shock')},
+  {id:'st-exposed', test:c=> c.exposed>0, text:()=> statusTipText('👁️', 'exposed')},
+  {id:'st-fragile', test:c=> c.brittle>0, text:()=> statusTipText('🪟', 'brittle')},
 ];
-function statusTipText(emo, k){ const s = STATUS_KEYWORDS.find(x=> x.k === k); return emo + ' ' + s.name + ': ' + s.text; }
+function statusTipText(emo, k){ const s = STATUS_KEYWORDS.find(x=> x.k === k); return emo + ' ' + _t(s.name) + ': ' + _t(s.text); } // 2026-12-31 (FIRSTHOUR2): name and sentence are two rows of the language packs; glued together first, only single words were found ("Fliegend: Dodges half von all attacks")
 function passiveTipCandidates(){
   const m = matchState; if(!m) return [];
   const defs = getCardDefs(); const out = [];
@@ -54442,13 +54443,13 @@ function passiveTipCandidates(){
   // "Natural Leader does not need a tutorial. this just might confuse the player").
   // 2026-10-15: a skill still hidden as "?" (SKILL_REVEAL) gets no tip yet; it comes once the skill is revealed. Retired skills none.
   Registry.skills().filter(sd=> sd.key !== 'leader' && !sd.retired && !skillHiddenNow(sd.key)).forEach(sd=>{
-    const desc = (()=>{ const p = PASSIVE_DEFS.find(x=> x.key === sd.key), at = v=>{ try{ return p ? skillText(p, v, {}) : sd.desc(v); }catch(e){ try{ return sd.desc(v); }catch(_){ return ''; } } }; return ui23NoNumbers(at(1), at(2)); })(); // UI23 (#31)
+    const desc = ()=>{ const p = PASSIVE_DEFS.find(x=> x.key === sd.key), at = v=>{ try{ return p ? skillText(p, v, {}) : sd.desc(v); }catch(e){ try{ return sd.desc(v); }catch(_){ return ''; } } }; return ui23NoNumbers(_t(at(1)), _t(at(2))); }; // UI23 (#31); 2026-12-31 (FIRSTHOUR2): in the player's language, and only for the tip that shows (it was made for every skill at every look)
     // 2026-11-16 (package COACH2, owner 23:38): Diurnal / Nocturnal / Crepuscular are taught only while the phase pill shows (a day/night cycle runs); skipped, it stays unseen for a later fight
     const dayNightLesson = /^(diurnal|nocturnal|crepuscular)/.test(sd.key);
-    out.push({id:'skill-'+sd.key, text:`✨ ${sd.label}: ${desc}`, anchor:()=> (dayNightLesson && !phasePillShows(m)) ? null : coachBoardEl(d=> d.effects && sd.get(d.effects)!==undefined)});
+    out.push({id:'skill-'+sd.key, get text(){ return `✨ ${_t(sd.label)}: ${desc()}`; }, anchor:()=> (dayNightLesson && !phasePillShows(m)) ? null : coachBoardEl(d=> d.effects && sd.get(d.effects)!==undefined)});
   });
   // statuses, the first time one shows up on any card
-  STATUS_TIPS.forEach(t=> out.push({id:t.id, text:t.text, anchor:()=>{
+  STATUS_TIPS.forEach(t=> out.push({id:t.id, get text(){ return typeof t.text === 'function' ? t.text() : t.text; }, anchor:()=>{
     for(const p of [1,2]){ const r = m.players[p].row; const c = [...r.left,...r.center,...r.right].find(c=> c.hp>0 && t.test(c)); if(c) return boardCardEl(c.uid); }
     return null; }}));
   return out;
@@ -54644,7 +54645,7 @@ function showCoachTip(tip, anchorEl){
   const b = document.createElement('div');
   b.className = 'coach-tip'+(tip.block?' is-blocking':''); b.setAttribute('role', tip.block ? 'dialog' : 'status');
   const btnLabel = tip.action || tip.fadeMs ? '' : (tip.block || tip.next ? 'Next ▶' : 'Got it'); // 2026-10-24 (package TT): tip.next = a step that leads to another; UI12 (GG1): a timed tip has no button
-  b.innerHTML = `<div class="coach-text">${keywordizeHTML(tip.html && !(GUIDED_STEPS.includes(tip) && tutorialCfg.steps && tutorialCfg.steps[tip.id]) ? tip.html : escapeHtml(GUIDED_STEPS.includes(tip) ? guidedStepText(tip) : tip.text))}</div>${btnLabel?`<button type="button" class="btn small primary coach-ok">${btnLabel}</button>`:''}`;
+  b.innerHTML = `<div class="coach-text">${keywordizeHTML(tip.html && !(window.BramblewoodI18n && BramblewoodI18n.current() !== 'en') /* 2026-12-31 (FIRSTHOUR2): cut by its bold words no pack has it; the plain text says the same */ && !(GUIDED_STEPS.includes(tip) && tutorialCfg.steps && tutorialCfg.steps[tip.id]) ? tip.html : escapeHtml(GUIDED_STEPS.includes(tip) ? guidedStepText(tip) : tip.text))}</div>${btnLabel?`<button type="button" class="btn small primary coach-ok">${btnLabel}</button>`:''}`;
   if(tip.block){
     // see-through shield: blocks clicks/drags on the match, but not on the bubble itself
     // 2026-10-03 (explicit: "for the tutorial's first few tutorial guides - user cannot take any
@@ -56009,7 +56010,7 @@ function diffUnlocks(before, after, m){
   after.av.filter(id=> !before.av.includes(id)).forEach(id=>{
     const [kind, key] = id.split(':');
     if(kind==='char'){ const c = AVATAR_CHARACTERS.find(x=>x.id===key); if(c) acts.push({icon:c.emoji, label:`${c.name} character`, tip:TX('results.a-new-character-you-can-play')}); }
-    else { const t = AVATAR_TITLES.find(x=>x.id===key); if(t) acts.push({icon:'🏷️', label:`“${t.label}” title`, tip:TX('results.a-new-title-to-show-under')}); }
+    else { const t = AVATAR_TITLES.find(x=>x.id===key); if(t) acts.push({icon:'🏷️', label:`“${_t(t.label)}”` /* FIRSTHOUR2: the tag and the tip say it is a title */, tip:TX('results.a-new-title-to-show-under')}); }
   });
   return {fights, acts};
 }
@@ -56032,7 +56033,7 @@ function lossTipHTML(m){
   let tip; const canDeck = eng24DefeatAdviceOk();
   if(!canDeck) tip = TX((m.round||0) <= 6 ? 'results.fh1-early' : enemyLeft < 0.25 ? 'results.fh1-close' : 'results.fh1-far');
   else if(enemyLeft > 0.7) tip = TX('results.your-cards-barely-reached-their-castle');
-  else if((m.round||0) <= 6) tip = TX('results.you-were-overrun-early-cheaper-cards');
+  else if((m.round||0) <= 6) tip = TX('results.fh1-early'); // 2026-12-31 (FIRSTHOUR2): the other one asked for "a Guardian or two", a word nobody had explained, and had no translation
   else if(enemyLeft < 0.25) tip = TX('results.so-close-swap-your-two-or');
   else tip = TX('results.try-building-a-new-deck-around'); // 2026-11-04 (ENG24, FIX8-4, owner 11-04 22:34: "Hide it until Camp is open"): no "build a new deck" advice before the Camp (canDeck)
   return `<div class="loss-tip"><span class="loss-tip-ico" aria-hidden="true">💡</span><div class="loss-tip-body"><div>${tip}</div>${canDeck ? ('<button type="button" class="btn small" id="wlReworkDeckBtn">' + TX('results.rework-my-deck') + '</button>') : ''}</div></div>`;
@@ -56071,7 +56072,7 @@ const DEFEAT_QUOTES = [
 function defeatQuoteHTML(m){
   const i = Math.abs(((currentMatchSeed||0) ^ ((m && m.round)||0) * 2654435761) >>> 0) % DEFEAT_QUOTES.length;
   const [q, who] = DEFEAT_QUOTES[i];
-  return `<figure class="wl-quote"><blockquote>“${escapeHtml(q)}”</blockquote><figcaption>— ${escapeHtml(who)}</figcaption></figure>`;
+  return `<figure class="wl-quote"><blockquote>“${escapeHtml(_t(q))}”</blockquote><figcaption>— ${escapeHtml(who)}</figcaption></figure>`;
 }
 // Rank lessons (2026-10-12, user: "We dont need to tell them what Rank E causes. Just, the first time they get F, E, and A, S, SS,
 // and SSS we provide them a tutorial explanation. If you get S or SS or SSS, you don't have to have explanations for the ranks
@@ -74293,7 +74294,7 @@ function showSpeechBubble(el, text, extraClass, opts){
   if(el._bubble && el._bubble.isConnected) el._bubble.remove();
   const b = document.createElement('div'); el._bubble = b;
   b.className = 'speech-bubble' + (extraClass ? ' ' + extraClass : '');
-  b.textContent = text;
+  { const t = _t(text); b.textContent = t; if(t === text) b.translate = false; } // 2026-12-31 (FIRSTHOUR2): a line no pack has stays as it is written: single words of it were swapped ("Rudel 's full. Boots on.")
   // Appended to <body> (not `el`) and positioned with fixed left/top computed from the card's
   // own getBoundingClientRect() — see the CSS comment on .speech-bubble. This is what lets the
   // bubble render above the map/field instead of getting clipped by .board-row's overflow-y.

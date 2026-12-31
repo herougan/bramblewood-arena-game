@@ -1160,6 +1160,7 @@ function queueMultiDeckSwap(ids, source){
   try{
     ids = (ids || []).filter(Boolean); if(ids.length < 2 || SWAP_SKIP_SOURCES.has(source) || adminModeEnabled) return;
     pendingDeckSwap = (pendingDeckSwap || []).filter(x=> typeof x === 'object' && (x.forced || x.multi) || !ids.includes(typeof x === 'string' ? x : x.id));
+    const had = pendingDeckSwap.find(x=> x.multi); if(had){ had.multi.push(...ids); return; }
     pendingDeckSwap.push({multi: ids.slice(), id: ids[0], source});
   }catch(e){}
 }

@@ -7360,25 +7360,6 @@ const GUIDED_STEPS = [
     text:TX('coach.watch-it-go-down-by-1'), anchor:()=>{ const m = matchState, c = m && tutLeaderCard(m); if(c && !m._tickShown){ m._tickShown = true; m._leaderWait0 = c.wait||0; } return tutLeaderWaitEl(); }  },
   {id:'g-initiative', stage:2, block:true, when:m=> m.round>=2 && m.round > (m._lastGuidedRound||0), text:TX('coach.initiative-whoever-holds-the-coin-hits'), anchor:()=> document.querySelector('#battlefieldEl .init-coin') || document.getElementById('battlefieldEl')},
 ];;
-const STATUS_TIPS = [
-  {id:'st-poison', test:c=> c.poison>0, text:TX('coach.poisoned-this-card-takes-damage-equal')},
-  {id:'st-bleed', test:c=> c.bleed>0, text:TX('coach.bleeding-this-card-takes-damage-every')},
-  {id:'st-frozen', test:c=> c.frozen>0, text:TX('coach.frozen-this-card-can-t-act')},
-  {id:'st-asleep', test:c=> c.asleep>0, text:TX('coach.asleep-can-t-act-until-it')},
-  {id:'st-paralyzed', test:c=> c.paralyzed>0, text:TX('coach.paralyzed-each-round-there-s-a')},
-  {id:'st-stunned', test:c=> c.stunned, text:TX('coach.stunned-skips-its-attack-this-round')},
-  {id:'st-tipsy', test:c=> c.tipsy>0, text:TX('coach.tipsy-this-card-swings-left-ahead')},
-  {id:'st-confused', test:c=> c.confused>0, text:TX('coach.confused-half-the-time-this-card')},
-  {id:'st-blind', test:c=> c.blind>0, text:TX('coach.blind-this-card-s-swings-miss')},
-  {id:'st-smoke', test:c=> c.smoke>0, text:TX('coach.smoke-attacks-at-this-card-miss')},
-  {id:'st-chained', test:c=> c.chained, text:TX('coach.chained-can-t-attack-until-its')},
-  {id:'st-daunted', test:c=> (c.daunts||[]).length > 0, text:TX('coach.daunted-this-card-has-less-attack')},
-  {id:'st-wet', test:c=> c.water>0 && c.kind!=='hq', text:statusTipText('💧', 'wet')},
-  {id:'st-burning', test:c=> c.burn>0, text:'🔥 '+TX('ui.eng20-burn-tip', {n:1})},
-  {id:'st-shocked', test:c=> c.shocked>0, text:statusTipText('⚡', 'shock')},
-  {id:'st-exposed', test:c=> c.exposed>0, text:statusTipText('👁️', 'exposed')},
-  {id:'st-fragile', test:c=> c.brittle>0, text:statusTipText('🪟', 'brittle')},
-];;
 let lastPeekUid = null;;
 const COACH_MODES = new Set(['tutorial','conquest','ai','gauntlet','async','pvp','dungeon','raidOnline','raidOffline','liveRanked']);;
 let coachOpen = null, coachShield = null;;

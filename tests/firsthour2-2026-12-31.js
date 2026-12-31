@@ -7,6 +7,8 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x'
 const app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8'), tpl = fs.readFileSync(path.join(ROOT, 'arena_template.html'), 'utf8');
 ok(/if\(loadTutorialDone\(\)\) startTipTicker\(document\.getElementById\('homeTipTicker'\)\)/.test(app), 'no tips about closed places before the lessons');
 ok(/\.vl-night \.vl-sg\.is-won > span\{background:#e8c15c; color:#2a1c08;/.test(tpl), 'a won plot\'s sign can be read at night');
+{ const i = app.indexOf('function queueMultiDeckSwap('), q = new Function("let pendingDeckSwap = null; const adminModeEnabled = false, SWAP_SKIP_SOURCES = new Set();" + app.slice(i, app.indexOf('\nfunction multiSwapCandidates', i)) + ';return {q: queueMultiDeckSwap, get: ()=> pendingDeckSwap};')();
+  q.q(['a', 'b'], 'pack'); q.q(['c', 'd', 'e'], 'pack'); eq(q.get().map(x=> x.multi), [['a', 'b', 'c', 'd', 'e']], 'packs of one sitting make one swap window'); }
 (async()=>{
   let b; try{ b = await V.pw().chromium.launch({executablePath: V.EXE}); }catch(e){ console.log('  (browser part skipped: ' + String(e).slice(0, 80) + ')'); console.log(fail ? `FAIL ${fail}/${n}` : `ok ${n} checks`); process.exit(fail ? 1 : 0); }
   const errs = [];

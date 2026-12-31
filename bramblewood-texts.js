@@ -848,7 +848,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "results.a-new-character-you-can-play": "A new character you can play as — pick it in Profile → Your character.",
   "results.a-new-title-to-show-under": "A new title to show under your name — pick it in Profile → Your character.",
   "results.your-cards-barely-reached-their-castle": "Your cards barely reached their bramble. Try a deck with more attack, or <b>Speed 2</b> and <b>Flying</b> cards that hit sooner.",
-  "results.you-were-overrun-early-cheaper-cards": "You were overrun early. Cheaper cards and a <b>Guardian</b> or two will hold the line while your big hitters wind up.",
   "results.so-close-swap-your-two-or": "So close! Swap your two or three weakest cards for something new from a pack or a fight reward, and go again.",
   "results.try-building-a-new-deck-around": "Try building a new deck around one plan: a strong archetype, a fitting leader, and fewer one-off cards.",
   "results.rework-my-deck": "🃏 Rework my deck",

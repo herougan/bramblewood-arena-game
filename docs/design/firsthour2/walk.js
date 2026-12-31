@@ -34,7 +34,7 @@ async function drag(a, target){ taps++; let [x, y] = [a.x, a.y]; const touch = (
   if(TOUCH) await touch('touchStart', [x, y]); else { await pg.mouse.move(x, y); await pg.mouse.down(); }
   for(let k = 0; k < 3; k++){ const t = await target(), X = t.x, Y = t.y; for(let i = 1; i <= 4; i++) await move([x + (X - x) * i / 4, y + (Y - y) * i / 4]); x = X; y = Y; await real(90); }
   if(TOUCH) await touch('touchEnd'); else { await pg.mouse.up(); await pg.mouse.move(W - 6, 120); } }
-const words = {};
+const WINS = +arg('wins', 4), words = {};
 async function reading(s){ let w = 0; for(const d of s.dlg){ const k = d.text.slice(0, 90); if(words[k] || d.timed) continue; words[k] = 1; w += d.text.split(' ').length; } await wait(Math.min(12, w / 4) + .5); }
 const find = sel=> ev(sel=>{ const e = [...document.querySelectorAll(sel)].find(e=> __pt.shown(e)); if(!e) return null; const c = __pt.read().cs.find(c=> c.i === +e.dataset.pti); return c || null; }, sel);
 const GO = [[/^(fight|fight!|to battle|play)\b/, 12], [/claim|collect/, 11], [/^(add to deck|add|swap|use it|take)\b/, 10], [/enter the grove/, 10], [/^continue/, 9], [/^(next|ok|okay|got it|done|start|begin|let's|show me|thanks)\b/, 9], [/back to the map|to the map/, 9], [/^(open|visit)/, 7], [/^road|^map\b/, 6]];
@@ -56,7 +56,7 @@ const cardOf = uid=> ev(uid=>{ const e = uid === 'leader' ? document.querySelect
 async function fight(s){ const f = s.f; if(!cur || cur.over){ cur = {node: f.node || 'lesson ' + f.stage, over: false, try: {}}; fightN++; await mark(f.mode === 'tutorial' ? 'lesson ' + f.stage : 'fight ' + f.node.split(':')[2]); if(f.mode !== 'tutorial') await mark('first own fight'); }
   const ok = s.cs.find(c=> /coach-ok/.test(c.cls)); if(ok){ await setSpeed(1); await reading(s); await doTap(ok); return; }
   if(f.busy){ await setSpeed(FAST); await wait(1); return; } await setSpeed(f.mode === 'tutorial' ? 2 : FAST);
-  if(f.mode !== 'tutorial' && f.round >= 3 && !cur.set){ cur.set = 1; await ev(lose=>{ const m = matchState; if(lose){ m.players[1].hq.hp = 1; m.players[1].hq.shield = 0; } else { m.players[2].hq.hp = 1; m.players[2].hq.shield = 0; } }, losing); }
+  if(f.mode !== 'tutorial' && f.round >= 3 && cur.set !== f.round){ cur.set = f.round; await ev(lose=>{ const m = matchState; if(lose){ m.players[1].hq.hp = 1; m.players[1].hq.shield = 0; } else { m.players[2].hq.hp = 1; m.players[2].hq.shield = 0; } }, losing); }
   await wait(1.5); const k = 'r' + f.round, foe = sl=> f.foes.find(x=> x.slot === sl); let best = null; const seen = await ev(()=> [...document.querySelectorAll('#rowMine .slot-target[data-slot]')].filter(e=>{ const r = e.getBoundingClientRect(); return r.left + r.width * .75 > 4 && r.left + r.width * .25 < innerWidth - 4; }).map(e=> +e.dataset.slot));
   const units = f.hand.filter(h=> h.can && h.type === 'unit').map(h=> ({...h})); if(f.leader) units.push({...f.leader, uid: 'leader'}); if(s.tip && s.tip.id === 'g-leader-summon' && f.leader) units.splice(0, units.length - 1);
   if(s.tip && s.tip.id === 'pl-do' && !f.me.pitched && f.hand.length && (cur.try.p || 0) < 3){ cur.try.p = (cur.try.p || 0) + 1; const a = await cardOf(f.hand[f.hand.length - 1].uid); if(a) return drag(a, ()=> ev(()=>{ const r = document.getElementById('dropDiscard').getBoundingClientRect(); return {x: r.left + r.width / 2, y: r.top + r.height / 2}; })); }
@@ -74,6 +74,7 @@ async function step(){ const s = await ev(()=> __pt.read()); if(!s.s){ await wai
   if(s.screen === 'title'){ await mark('title'); const inp = s.cs.find(c=> c.key === '#loginNameInput'); await wait(1); if(inp && !tried.name){ tried.name = 1; await press(inp); await pg.keyboard.type('Juniper', {delay: 60}); return; } const go = s.cs.find(c=> c.key === '#loginSubmitBtn') || s.cs.find(c=> c.key === '#startBtn'); if(go) await doTap(go); await wait(1); return; }
   if(s.screen === 'faction'){ await mark('side'); await reading(s); const b = await find(`.faction-btn[data-faction="${SIDE}"]`); if(b && !tried.side){ tried.side = 1; await wait(2); await doTap(b); } else { await wait(1); if(b && !b.dis) tried.side = 0; } return; }
   if(s.screen === 'pack'){ await mark('first pack'); return pack(s); }
+  if(s.screen === 'results' && (await st()).won >= WINS && fightN < WINS + 4 && !losing){ const back = await find('#uxgMapBtn'); if(back && !back.off){ await wait(2); await doTap(back); return; } } // enough won: off the results by the button that says so, not on to the next fight
   if(s.s.tut >= 2 && s.screen === 'home') await mark('village');
   
   await reading(s); return choose(s); }
@@ -88,12 +89,12 @@ async function visit(name, sel){ const c = await find(sel); if(!c){ log.walls.pu
   ctx = await b.newContext({viewport: {width: W, height: H}, isMobile: TOUCH, hasTouch: TOUCH, deviceScaleFactor: 1, locale: LANG === 'de' ? 'de-DE' : 'en-US', reducedMotion: has('calm') ? 'reduce' : 'no-preference', colorScheme: has('dark') ? 'dark' : 'light'});
   await ctx.route(u=> u.hostname !== 'firsthour.invalid' && !/^(data|blob):/.test(u.protocol), r=> r.abort()); // no live database, no sign-in
   await ctx.addInitScript(CLOCK); await ctx.addInitScript(`(${look})(1, ${V0}, ${V0});`); await openPage();
-  const UNTIL = arg('until', ''), left = ()=> MAX - (Date.now() - T0), okRun = await run(async()=>{ const s = await st(); if(s.tut >= 2 && s.screen === 'play:conquest') await mark('road'); return UNTIL === 'road' ? !!log.marks.road : s.tut >= 2 && s.won >= +arg('wins', 4) && s.screen === 'play:conquest'; }, left());
+  const UNTIL = arg('until', ''), left = ()=> MAX - (Date.now() - T0), okRun = await run(async()=>{ const s = await st(); if(s.tut >= 2 && s.screen === 'play:conquest') await mark('road'); return UNTIL === 'road' ? !!log.marks.road : s.tut >= 2 && s.won >= WINS && s.screen === 'play:conquest' && !s.f; }, left());
   if(UNTIL === 'road'){ await wait(12); await shot('road-12s'); }
   if(UNTIL !== 'road' && okRun){ await wait(3); await shot('map-0-won'); await mark('Map 0 won');
     // the village and its places
     for(let i = 0; i < 12; i++){ const s = await st(); if(s.screen === 'home') break; const h = await find('#nav3Tabs [data-n3="home"]') || await find('#conquestHomeBtn') || await find('#nav3Tabs [data-n3="village"]'); if(h) await doTap(h); else await step(); await wait(1.5); }
-    await shot('village'); await run(async()=>{ await wait(2.5); const s = await ev(()=> __pt.read()); return s.screen === 'home' && !s.dlg.some(d=> !d.timed); }, 60000); await mark('village free'); if(UNTIL !== 'village'){ await wait(4); await shot('village-4s'); await wait(6); await shot('village-10s'); const places = await ev(()=> [...document.querySelectorAll('.vl-hit')].map(b=> [b.dataset.vl, (b.getAttribute('aria-label') || b.innerText || '').trim()])); log.places = places; console.log('places', JSON.stringify(places));
+    await shot('village'); for(let i = 0; i < 12 && !log.marks['first pack'] && (await st()).screen !== 'pack'; i++) await wait(1.2); /* the won pack follows him here */ await run(async()=>{ await wait(2.5); const s = await ev(()=> __pt.read()); return s.screen === 'home' && !s.dlg.some(d=> !d.timed); }, 60000) && await mark('village free'); if(UNTIL !== 'village'){ await wait(4); await shot('village-4s'); await wait(6); await shot('village-10s'); const places = await ev(()=> [...document.querySelectorAll('.vl-hit')].map(b=> [b.dataset.vl, (b.getAttribute('aria-label') || b.innerText || '').trim()])); log.places = places; console.log('places', JSON.stringify(places));
     for(const [k] of places) if(k !== 'road') await visit(k, `.vl-hit[data-vl="${k}"]`);
     // a lost fight, the next one of the road
     losing = true; const n0 = fightN, fb = await find('#homeFightBtn'); if(fb) await doTap(fb); await run(async()=>{ const s = await st(); return fightN > n0 && s.over; }, Math.max(60000, left())); await mark('lost'); await wait(3); await shot('defeat'); await wait(3); await shot('defeat-later');
