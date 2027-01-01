@@ -25,6 +25,7 @@ const FX = {
   evostack: "el.classList.add('has-evo-stack'); el.insertAdjacentHTML('afterbegin', '<span class=\"evo-stack\"><i></i><i></i><i></i></span><span class=\"evo-stack-badge\">x4</span>');",
   'cd1-deepWater': "el.classList.add('has-cd1'); el.insertAdjacentHTML('afterbegin', '<span class=\"cd1-tile cd1-t-deepWater\"></span>');", 'cd1-lava': "el.classList.add('has-cd1'); el.insertAdjacentHTML('afterbegin', '<span class=\"cd1-tile cd1-t-lava\"></span>');",
   'cd1-camouflage': "el.classList.add('has-cd1'); el.insertAdjacentHTML('afterbegin', '<span class=\"cd1-tile cd1-t-camouflage\"></span>');", 'cd1-stage': "el.classList.add('has-cd1'); el.insertAdjacentHTML('afterbegin', '<span class=\"cd1-tile cd1-t-stage\"></span>');",
+  'zone-healing': "el.classList.add('has-cd1'); FX.V.zoneGround('healing', '#3fa535', 1); el.insertAdjacentHTML('afterbegin', '<span class=\"zn-ground zn-g-healing\"></span>');", 'zone-spikes': "el.classList.add('has-cd1'); FX.V.zoneGround('spikes', '#a33a2c', 0); el.insertAdjacentHTML('afterbegin', '<span class=\"zn-ground zn-g-spikes\"></span>');", // ZONEFX's grounds (2027-01-01)
   'phase-aura': "el.classList.add('phase-aura'); el.insertAdjacentHTML('beforeend', '<span class=\"phase-spores\"><i></i><i></i><i></i></span>');", crowned: "el.classList.add('is-crowned');", gilded: "el.classList.add('tf-on', 'tf-gilded');",
   revive: "el.classList.add('has-revive'); el.insertAdjacentHTML('beforeend', '<span class=\"revive-mark\"><i class=\"rm-ring\"></i><i class=\"rm-feather\"></i></span>');",
   floatup: "el.classList.add('eng36-floatup');", desperado: "el.classList.add('is-desperado');", raging: "el.classList.add('raging');", token: "el.classList.add('is-token');"
@@ -52,7 +53,8 @@ async function browser(){
     [1, 2].forEach(pid=>{ const pl = m.players[pid]; pl.row.left = []; pl.row.center = []; pl.row.right = []; [-1, 0, 1].forEach(slot=>{ const c = e.makeBoardCard('dolphin-knight'); c.wait = 0; c.slot = slot; (slot === 0 ? pl.row.center : slot < 0 ? pl.row.left : pl.row.right).push(c); }); });
     m.replayCards = null; renderMatchUI(); await new Promise(r=> setTimeout(r, 1200)); for(let i = 0; i < 40 && document.querySelector('.board-card.is-entering, .board-card.is-attacking'); i++) await new Promise(r=> setTimeout(r, 250));
     document.querySelectorAll('.guard-plates, .leader-mark, .unit-light').forEach(x=> x.remove()); document.querySelectorAll('.board-card').forEach(c=> c.classList.remove('has-guard', 'is-leader', 'is-token', 'is-flying'));
-    const st = document.createElement('style'); st.id = 'fxClick'; st.textContent = '.board-card.fx-carrier *, .board-card.fx-carrier::before, .board-card.fx-carrier::after, .board-card.fx-carrier *::before, .board-card.fx-carrier *::after{pointer-events:auto !important;}'; document.head.appendChild(st); })()`;
+    const st = document.createElement('style'); st.id = 'fxClick'; st.textContent = '.weather-leaf{display:none !important;} .board-card.fx-carrier *, .board-card.fx-carrier::before, .board-card.fx-carrier::after, .board-card.fx-carrier *::before, .board-card.fx-carrier *::after{pointer-events:auto !important;}'; document.head.appendChild(st); })()`;
+  // 2027-01-01 (RELFIX3): .weather-leaf: an autumn leaf falls by chance; APPLY stops every animation half way, so one that had just set off stood over a neighbour in one picture and not in the other (74 and 134 px "deep" at 1366)
   // the carrier is the middle card of a row; sample points over each neighbour's tile: the hit must be in that neighbour
   const CHECK = `(sel, code)=>{ const row = document.querySelector(sel); const cards = [...row.querySelectorAll(':scope > .board-card')].filter(c=> c.querySelector('.card-tile')); if(cards.length < 3) return {err: 'row has ' + cards.length};
     const el = cards[1], keep = el.cloneNode(true); el.classList.add('fx-carrier'); new Function('el', code)(el);
@@ -72,7 +74,7 @@ async function browser(){
   for(const [w, dark] of [[390, false], [1366, false], [390, true], [1366, true]].filter(([w, d])=> !process.env.FX_W || process.env.FX_W === w + (d ? 'd' : ''))){
     const pg = await b.newPage({viewport: {width: w, height: w < 700 ? 844 : 860}, colorScheme: dark ? 'dark' : 'light'}); const errs = []; pg.on('pageerror', e=> errs.push(String(e)));
     await pg.addInitScript(INIT); await pg.goto(url); await pg.waitForFunction("typeof startConquestMatch === 'function'", null, {timeout: 180000}); await pg.waitForTimeout(1300);
-    await pg.evaluate(OWN); await pg.evaluate(BOARD);
+    await pg.evaluate(OWN); await pg.evaluate(BOARD); await pg.evaluate("bwFx()");
     const SUM = "[...document.querySelectorAll('.board-card')].map(c=> Math.round(c.getBoundingClientRect().left * 10)).join()";
     for(let i = 0, prev = ''; i < 20; i++){ const cur = await pg.evaluate(SUM); if(cur === prev) break; prev = cur; await pg.waitForTimeout(400); }
     await pg.waitForFunction("![...document.querySelectorAll('.board-card')].some(c=> /translate3d|matrix/.test(c.style.transform || ''))", null, {timeout: 15000}).catch(()=>{});
