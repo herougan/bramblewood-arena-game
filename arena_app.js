@@ -32456,7 +32456,7 @@ function gdPayFloor(d){
   if(m && m.adminWin){ pay.gold = pay.dust = 0; pay.admin = true; }
   else { if(pay.gold > 0) grantCurrency('gold', pay.gold); if(pay.dust > 0) grantCurrency('dust', pay.dust);
     const band = run.won ? (run.cleared ? 1 : run.factor / (run.won / run.total)) : 0;
-    try{ const pool = CoopM.cardPool(T.typeId, getCardDefs());
+    try{ const pool = CoopM.cardPool(T.typeId, getCardDefs()).filter(id=> !isClanOwn(getCardDefs()[id]) /* SUBDROP1 */);
       (T.partLog || []).filter(r=> r.won).forEach(r=>{ if(pay.card || !pool.length) return; const chance = (RaidM && RaidM.raidFightDropChance ? RaidM.raidFightDropChance({killed: true, survived: true, rank: r.rank}) : 0) * band;
         if(Math.random() < chance){ const id = pool[Math.floor(Math.random() * pool.length)]; unlockCardForPlayer(id, 'groupDungeon'); pay.card = id; } }); }catch(e){}
     if(run.cleared) try{ const egg = rollEggDrop({kind: 'raidWin', deck: CoopM.floorDef(T.typeId, T.floorIdx).deck}, null, true); if(egg) pay.egg = egg; }catch(e){} }
