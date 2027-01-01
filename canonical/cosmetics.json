@@ -34,7 +34,8 @@
   "pack": "Cosmetic pack / skirmish drop",
   "laurels": "Laurel shelf (earned in the Arena)",
   "expedition": "earned in the Expedition: its Level, achievements and monthly Trail Tree (EXPASYNC5L-2)",
-  "raid": "A raid that falls"
+  "raid": "A raid that falls",
+  "bossNode": "One big boss, beaten (BIGBOSS1)"
  },
  "slots": [
   {
@@ -561,6 +562,66 @@
      "card": "the-bushmaster",
      "fx": "leaves",
      "artTodo": "PERSONAL6"
+    },
+    {
+     "id": "card-skin:quicksand-queen-splash",
+     "name": "Quicksand Queen: The Pit Wakes",
+     "rarity": "superrare",
+     "source": {
+      "kind": "bossNode",
+      "detail": "its big boss, beaten once",
+      "node": "mpd:18-A-9"
+     },
+     "map": 20,
+     "mapName": "The Pale Desert",
+     "era": "0-20",
+     "look": "the splash painting, sand pours at its sides",
+     "exists": "",
+     "tier": "S2",
+     "glyph": "🖼️",
+     "card": "quicksand-queen",
+     "fx": "sand",
+     "art": "art/alt/quicksand-queen-splash.webp"
+    },
+    {
+     "id": "card-skin:cave-warlord-splash",
+     "name": "Cave Warlord: Gold Underfoot",
+     "rarity": "superrare",
+     "source": {
+      "kind": "bossNode",
+      "detail": "its big boss, beaten once",
+      "node": "m11:20-10"
+     },
+     "map": 40,
+     "mapName": "The Sundered Peak",
+     "era": "21-40",
+     "look": "the splash painting, snow falls",
+     "exists": "",
+     "tier": "S2",
+     "glyph": "🖼️",
+     "card": "cave-warlord",
+     "fx": "snow",
+     "art": "art/alt/cave-warlord-splash.webp"
+    },
+    {
+     "id": "card-skin:caldera-wyrm-splash",
+     "name": "The Caldera Komodo: Red Moon",
+     "rarity": "superrare",
+     "source": {
+      "kind": "bossNode",
+      "detail": "its big boss, beaten once",
+      "node": "mx:20-B-4"
+     },
+     "map": 40,
+     "mapName": "Volcano Lair",
+     "era": "21-40",
+     "look": "the splash painting, a warm rim",
+     "exists": "",
+     "tier": "S1",
+     "glyph": "🖼️",
+     "card": "caldera-wyrm",
+     "fx": "glow",
+     "art": "art/alt/caldera-wyrm-splash.webp"
     }
    ]
   },

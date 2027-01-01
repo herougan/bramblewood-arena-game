@@ -10520,6 +10520,8 @@ function bwArtRetryAll(){
     img.style.display = ''; img.style.visibility = 'hidden'; img.src = u; }); // hidden, not display:none, so a lazy picture still counts as near the screen
 }
 try{ addEventListener('visibilitychange', ()=>{ if(!document.hidden) bwArtRetryAll(); }); addEventListener('online', bwArtRetryAll); addEventListener('pageshow', bwArtRetryAll); }catch(e){}
+// 2027-01-02 (BIGBOSS1): a tile that wears a skin with its own picture (p3TileCls: p3a-<item>) shows that picture, yours and a rival's alike
+function p3ArtOf(d, cls){ const a = /\bp3a-([\w-]+)/.exec(cls || ''), it = a && COS.item('card-skin:' + a[1]); return it && it.art ? Object.assign({}, d, {art: it.art, artPosY: null}) : d; }
 function cardIcoHTML(d, lazy){
   if(d && d.art){
     // 2026-10-17 (Codex / Nest lag): a long grid (the Codex, the Nest) asks for lazy, async art, so a page of cards doesn't fetch and
@@ -11041,7 +11043,7 @@ function cardTileHTML(d, opts){
       ${d.level > (d.baseLevel||0) && !opts.fog ?`<div class="levelbadge" title="Forged to Level ${d.level}">Lv${d.level}</div>`:''}
       ${d.prestigeTier?`<div class="prestigebadge" title="Prestige: ${d.prestigeLabel}">${d.prestigeIcon}</div>`:''}
       ${live.overlaysHTML||''}
-      <div class="ico">${cardIcoHTML(d, !!opts.lazyArt)}</div>
+      <div class="ico">${cardIcoHTML(/p3a-/.test(opts.extraClass || '') ? p3ArtOf(d, opts.extraClass) : d, !!opts.lazyArt)}</div>
       ${ui3TintHTML(d)}<div class="rarity-band"></div>${CARD_FRAME_HTML}
       ${nmHTML(d.name||live.fallbackName||'', costParts, live.waitHTML ? 0 : d.wait) /* UI20: the scroll leaves room for the badges; a live wait ring is sized in the CSS */}
       <div class="stats"><span class="atk${live.atkZero && !opts.fog ? ' is-atk-zero' : ''}${opts.fog && !opts.fog.atk ? '' : atkPlateCls(d)}">${atkElementOf(d) && !(opts.fog && !opts.fog.atk) ? String(live.atkLabel).replace('<i class="sg">⚔</i>', `<i class="sg">${atkGlyphOf(d)}</i>`) : live.atkLabel}</span><span class="hp${ui23Unhealth(d)}"><i class="sg">❤</i>${live.hp}</span>${opts.fog ? '' : armorRowOf(d, live.armor)}</div>
@@ -11063,7 +11065,7 @@ function cardTileHTML(d, opts){
       : `${costParts.length?`<div class="costbadge" title="Cost to play">${costParts.join('') /* ENG9 (2026-10-26, owner G9: "do the 2stone/1lumber otherwise lay them side by side"): a joint cost sits side by side with no gap; "/" is kept for an alternative cost (none yet) */}</div>`:''}
     ${d.wait>0?`<div class="waitbadge" title="Wait — turns before it can act after being played">${pipsHTML('⏳', d.wait, 'wait')}</div>`:''}${archMarkHTML(d, d.wait>0, false)}
     ${d.darkSummon && !cardFrameArch(d, cardBackingKind(d)) /* 2026-10-16 (user: "...remove the top right hand corner context symbol for those. like the 5 point star for devilry..."): the Devilry frame says it; the card text still says Dark Summon */?`<div class="darkbadge" title="Dark Summon — uses your Dark Summon for the turn (1 a turn), not your normal play">⛧</div>`:''}`}
-    <div class="ico">${cardIcoHTML(d, !!opts.lazyArt) /* 2026-12-08 (package PERFCODEX): the Codex / Nest asked for lazy async art but this face dropped it: every sleeve decoded its painting inline */}</div>
+    <div class="ico">${cardIcoHTML(/p3a-/.test(opts.extraClass || '') ? p3ArtOf(d, opts.extraClass) : d, !!opts.lazyArt) /* 2026-12-08 (package PERFCODEX): the Codex / Nest asked for lazy async art but this face dropped it: every sleeve decoded its painting inline */}</div>
     ${ui3TintHTML(d)}<div class="rarity-band"></div>${CARD_FRAME_HTML}
     ${nmHTML(d.name||'', costParts, d.wait) /* UI20 */}
     ${hasLiveHp?'<div class="castle-cracks" aria-hidden="true"></div>':''}${hpBarHTML}
@@ -12271,6 +12273,8 @@ function mcxMapBody(m, S){
   if(vis.length) out.push(`<h4 class="mx-h">${escapeHtml(TX('ui.ui54-cards'))}</h4><div class="mx-cards">${fresh.map(id=> `<span class="mx-nc" data-mxcard="${escapeAttr(id)}">${cardChipHTML(defs[id], {noDefid: true})}<b class="mx-new">${escapeHtml(TX('ui.ui54-new'))}</b></span>`).join('')}${old ? `<small class="mx-more">${escapeHtml(TX('ui.ui54-earlier', {n: old}))}</small>` : ''}</div>`);
   // the boss (? until beaten) and what opens the map
   const bn = m.nodes.slice().reverse().find(n=> /boss/.test(n.kind || '')), beaten = bn && pr.completed.includes(conquestNodeId(m.id, bn.key));
+  const bb = bn && (beaten || adminModeEnabled) && bossSplashOf(bn, m.id); // BIGBOSS1: his painting on the map's page once he is beaten; a tap plays his arrival again
+  if(bb) out.push(`<button type="button" class="mx-bb" data-mxbb="${escapeAttr(bb.id)}" style="--bb:url('${bb.art}')" aria-label="${escapeAttr(TX('ui.bb1-watch') + ': ' + (bn.name || ''))}"><b>${escapeHtml(bn.name || '')}</b><span>▶ ${escapeHtml(TX('ui.bb1-watch'))}</span></button>`);
   const un = m.sub ? (mpMapById(m.parent) || {}).name : (m.unlockAfter ? (mpMapById(m.unlockAfter) || {}).name : (num ? (mainConquestMaps()[num - 1] || {}).name : ''));
   const facts = (bn ? `<li><span>${escapeHtml(_t(bossWordOf(bn, m.id) || 'Boss'))}</span><b>${beaten || adminModeEnabled ? `${bn.icon || '👑'} ${escapeHtml(bn.name || '')}` : '?'}</b></li>` : '') + (un ? `<li><span>${escapeHtml(TX('ui.ui54-opens', {name: un}))}</span></li>` : '');
   if(facts) out.push(`<ul class="mx-facts">${facts}</ul>`);
@@ -12317,6 +12321,7 @@ function wireMapCodex(root){
   codexTurnFn = d=>{ if(d === 'first' || d === 'last'){ const S = mcxMaps(), m = S.mains[d === 'first' ? 0 : S.mains.length - 1]; if(m) mcxShow(panel, m.id, d === 'first' ? -1 : 1); } else mcxStep(panel, d); };
   panel.addEventListener('click', ev=>{
     const chip = ev.target.closest('[data-mxcard]'); if(chip){ try{ openCardDetail(chip.getAttribute('data-mxcard'), {generic:true}); }catch(e){} return; }
+    const bb = ev.target.closest('[data-mxbb]'); if(bb){ const [mid, key] = bb.dataset.mxbb.split(':'), f = findConquestNode(mid, key), sp = f && bossSplashOf(f.node, mid); if(sp) bossSplashLoad(sp).then(()=> bossSplashPlay(f.node, sp, {long: true, kicker: _t(bossWordOf(f.node, mid) || 'Boss')})); return; } // BIGBOSS1
     const step = ev.target.closest('[data-mxstep]'); if(step){ mcxStep(panel, +step.dataset.mxstep); return; }
     const go = ev.target.closest('[data-mxgo]'); if(go){ mcxShow(panel, go.dataset.mxgo, 1); return; }
     const btn = ev.target.closest('.mx-roll'); if(!btn) return; // a side map's scroll
@@ -24958,7 +24963,8 @@ function bwAdminTables(){ return {CARD_POWER, MAP_REVIEW, UI38_PROS, CLAUDE_NEW,
 function bwDataApply(name){
   if(BW_DATA_LOADED[name]) return;
   const d = __BW_DATA[name];
-  if(name === 'card-notes') bwCardNotesApply(d);
+  if(name === 'boss-splash'){} // BIGBOSS1: the file is the module itself
+  else if(name === 'card-notes') bwCardNotesApply(d);
   else if(name === 'admin-data' || name === 'pro-fights'){ const t = name === 'pro-fights' ? {PRO_SKIRMISHES} : bwAdminTables(); Object.keys(d).forEach(k=> Object.assign(t[k], d[k])); }
   else Object.assign(name === 'ref-decks' ? REF_DECK_SETS : SKILL_COSTS_TABLE, d);
   BW_DATA_LOADED[name] = true;
@@ -33714,6 +33720,7 @@ function renderConquestSubTab(body){
   if(!loadTutorial2Done() && !(typeof conquestLayoutEdit !== 'undefined' && conquestLayoutEdit) && conquestSelectedMap !== 'mtut') conquestSelectedMap = 'mtut';
   { const hid = CONQUEST_MAPS.find(m=> m.id === conquestSelectedMap); if(hid && dungeonHiddenFromPlayer(hid)) conquestSelectedMap = hid.parent || 'm1';
     if(!hid && c13IsAdminMap(conquestSelectedMap)) conquestSelectedMap = 'm1'; } // 2026-11-07 (CONTENT13): the Drill Grounds left open after Admin Mode went off // 2026-10-23 (TU2): a hidden daily dungeon left open in a save
+  { const id = conquestSelectedMap; setTimeout(()=>{ if(id === conquestSelectedMap) bossSplashFetch(id); }, 1500); } // 2027-01-02 (BIGBOSS1): a big boss's painting comes when his map opens, never at the start
   if(loadTutorial2Done() && !matchState) healMapProgress(); // 2026-10-23 (package MK): a save's old fight names; 2026-12-30 (NAVMAP2): nothing moves the view on by itself any more, the next map is a stop
   setTimeout(maybeOfferDeckSwap, 600);
   setTimeout(fix8AutoCamp, 900); // 2026-11-03 (FIX8, QA2 M1)
@@ -38740,10 +38747,31 @@ function bossArtNow(node){ const p = BOSS_ART.get(bossFace(node)); return p && p
 const BOSS_GROUND = {water:'water', reef:'water', swamp:'swamp', beach:'sand', desert:'sand', savanna:'sand', tundra:'snow', alpine:'snow', frostfire:'snow', ash:'lava', volcano:'lava', forge:'lava', forest:'leaves', meadow:'leaves', mist:'leaves', fungal:'leaves', night:'leaves', cave:'rock', crystal:'rock', castle:'rock', warfield:'rock', dungeon:'rock'};
 function bossGroundOf(node){ try{ if(window.FX && FX.V && FX.V.bossFamily && FX.V.bossFamily(node) === 'sea') return 'water'; const map = cd1BossMap(node), B = typeof MAP_BIOME_OF !== 'undefined' ? MAP_BIOME_OF : {}; return BOSS_GROUND[B[map.id] || (map.parent && B[map.parent])] || BOSS_GROUND[FX.G.themeOf({id: map.id})] || 'dust'; }catch(e){ return 'dust'; } }
 const bossDropOpts = (node, form)=> ({ground: bossGroundOf(node), level: fxLevel(), speed: 1, size: form === 'mini' ? .8 : 1, ms: form === 'mini' ? 600 : 760});
-function bossPrep(node){ bossArt(node); setTimeout(()=>{ try{ if(fxAtLeast('low') && !reducedMotion()) FX.V.bossPrep(bossDropOpts(node, node.kind === 'miniboss' ? 'mini' : '')); }catch(e){} }, 400); }
+function bossPrep(node){ const sp = bossSplashOf(node); if(sp) bossSplashLoad(sp); bossArt(node); setTimeout(()=>{ try{ if(fxAtLeast('low') && !reducedMotion()) FX.V.bossPrep(bossDropOpts(node, node.kind === 'miniboss' ? 'mini' : '')); }catch(e){} }, 400); }
+// BIGBOSS1:BEGIN
+// 2027-01-02 (package BIGBOSS1, owner 02:42: "splash art for our world bosses. (every 20)"): a big boss with a painting arrives in it, full screen (bramblewood-bosssplash.js, the data file
+// boss-splash), in place of the band. 3.5 s the first time on this device, 1.5 s after; a tap tears it open at once. A painting that is not in yet: the band, as before. One row a boss: the fight, its look, the files.
+const BOSS_SPLASH = {
+  'mpd:18-A-9': {look: 'sand', art: 'art/bossart/quicksand-queen.webp', map: 'art/bossart/quicksand-queen-map.webp'},
+  'm11:20-10': {look: 'snow', art: 'art/bossart/cave-warlord.webp', map: 'art/bossart/cave-warlord-map.webp'},
+  'mx:20-B-4': {look: 'ember', art: 'art/bossart/caldera-wyrm.webp', map: 'art/bossart/caldera-wyrm-map.webp'}};
+const BOSS_SPLASH_KEY = 'bramblewood_boss_splash_v1';
+function bossSplashOf(node, mapId){ const m = node && node.key && (mapId ? {id: mapId} : CONQUEST_MAPS.find(x=> (x.nodes || []).includes(node))), id = m ? conquestNodeId(m.id, node.key) : ''; return BOSS_SPLASH[id] ? Object.assign(BOSS_SPLASH[id], {id}) : null; }
+// the module, the painting and its map, asked for when the boss's map opens (bossSplashFetch) and again as his versus screen stands; resolves true when all is decoded
+function bossSplashLoad(sp){ if(sp.ready || sp.p) return sp.p || Promise.resolve(true); const im = u=>{ const x = new Image(); x.src = u; return (x.decode ? x.decode() : new Promise((a, b)=>{ x.onload = a; x.onerror = b; })).then(()=> x); };
+  return sp.p = Promise.all([bwData('boss-splash'), im(sp.art), im(sp.map).catch(()=> null)]).then(r=>{ sp.im = r[1]; sp.mapIm = r[2]; return sp.ready = !!window.BossSplash; }).catch(()=> false).then(ok=>{ if(!ok) sp.p = null; return ok; }); }
+function bossSplashFetch(mapId){ const m = CONQUEST_MAPS.find(x=> x.id === mapId), n = m && m.nodes.find(x=> BOSS_SPLASH[conquestNodeId(m.id, x.key)]); if(n && fxLevelSetting() !== 'none') bossSplashLoad(bossSplashOf(n, m.id)); }
+function bossWinArtHTML(m){ const cn = m.mode === 'conquest' && m.conquestNode, sp = cn && BOSS_SPLASH[conquestNodeId(cn.mapId, cn.nodeId)]; return sp ? `<div class="bb-win" style="--bb:url('${sp.art}')" aria-hidden="true"></div>` : ''; }
+function bossSplashPlay(node, sp, o){ o = o || {}; if(!sp || !sp.ready || !fxAtLeast('low')) return null; let met = {}; try{ met = JSON.parse(localStorage.getItem(BOSS_SPLASH_KEY)) || {}; }catch(e){} const long = o.long || !met[sp.id]; if(!o.long){ met[sp.id] = 1; try{ localStorage.setItem(BOSS_SPLASH_KEY, JSON.stringify(met)); }catch(e){} }
+  const cue = {come: 'bossRumble', name: 'bb1Name', crack: 'earthquakeTone', fire: 'earthquakeTone', sand: 'bb1Sand', tear: 'tapeRip'};
+  return BossSplash.play(Object.assign({art: sp.im, map: sp.mapIm, look: sp.look, name: node.name, kicker: o.kicker || bossKicker(node), long, still: reducedMotion(), plain: !fxAtLeast('med'), rate: fxAtLeast('high') ? Math.min(1.5, devicePixelRatio || 1) : .75, sound: c=>{ const k = SoundKit[cue[c]]; if(k) k.call(SoundKit); }}, o)); }
+// BIGBOSS1:END
 // it waits behind a versus screen or a story scene (6 s at most, then the fight has begun without it)
 function bossWhenFree(node, lair, m, n, art){ if(!m || matchState !== m || m.over) return; if(storyWindowUp() || document.querySelector('.vs-opener, .vs-screen')){ if((n || 0) < 20) setTimeout(()=> bossWhenFree(node, lair, m, (n || 0) + 1, art), 300); return; }
-  if(!art && !bossArtNow(node) && bossFace(node)){ Promise.race([bossArt(node), new Promise(r=> setTimeout(r, 900))]).then(()=> bossWhenFree(node, lair, m, n, 1)); return; } bossEntrance(node, lair); }
+  const sp = bossSplashOf(node);
+  if(!art && (sp ? !sp.ready : !bossArtNow(node) && bossFace(node))){ Promise.race([sp ? bossSplashLoad(sp) : bossArt(node), new Promise(r=> setTimeout(r, 900))]).then(()=> bossWhenFree(node, lair, m, n, 1)); return; }
+  if(sp && bossSplashPlay(node, sp, {alive: ()=> matchState === m && !m.over, done: ()=>{ if(matchState === m && !m.over) try{ fxHook('bossArrive', node, lair); }catch(e){} }})) return; // BIGBOSS1: the painting, then his crown on the board
+  bossEntrance(node, lair); }
 function bossEntrance(node, lair){
   if(!node || !fxAtLeast('low')) return;
   const form = bossForm(node), short = form === 'short'; if(!short) try{ SoundKit.bossRumble && SoundKit.bossRumble(); }catch(e){}
@@ -45549,7 +45577,7 @@ function renderMatchUI(){
           <button class="wl-corner-btn" id="wlBackBtn" title="Close this and look at the final board" aria-label="See the board">👀</button>
           <button class="wl-corner-btn" id="wlQuitBtn" title="${m.mode==='conquest' ? 'Back to the map' : (m.mode==='raidOnline'||m.mode==='raidOffline') ? 'Back to the raid' : 'Leave'}" aria-label="${m.mode==='conquest' ? 'Back to the map' : (m.mode==='raidOnline'||m.mode==='raidOffline') ? 'Back to the raid' : 'Leave'}">✕</button>
         </div>`}
-        ${!isPc && isBossResults(m) ? bossEmbersHTML() : ''}${(!isPc && (m.winner===1 || m.raidFull)) ? '<div class="wl-rays-clip" aria-hidden="true"><div class="wl-rays"></div></div>' : (!isPc && !isTutorial && m.winner===2) ? `<div class="wl-dusk" aria-hidden="true">${Array.from({length:10}, (_, k)=> `<i style="left:${(k*29+7)%100}%; animation-delay:-${(k*0.9).toFixed(1)}s; animation-duration:${(7 + (k*1.7)%5).toFixed(1)}s"></i>`).join('')}</div>` : ''}
+        ${!isPc && m.winner === 1 ? bossWinArtHTML(m) : ''}${!isPc && isBossResults(m) ? bossEmbersHTML() : ''}${(!isPc && (m.winner===1 || m.raidFull)) ? '<div class="wl-rays-clip" aria-hidden="true"><div class="wl-rays"></div></div>' : (!isPc && !isTutorial && m.winner===2) ? `<div class="wl-dusk" aria-hidden="true">${Array.from({length:10}, (_, k)=> `<i style="left:${(k*29+7)%100}%; animation-delay:-${(k*0.9).toFixed(1)}s; animation-duration:${(7 + (k*1.7)%5).toFixed(1)}s"></i>`).join('')}</div>` : ''}
         ${!isPc && !isTutorial ? rewardXpBarHTML(m) : '' /* 2026-10-18 (RW follow-up): the XP bar, filling */}<div class="pass-ico">${m.raidFull ? (m.winner===1 ? '👑' : '⚔️') : m.winner===0?'🤝':(isPc?'🏆':(m.winner===1?'🎉':'💀'))}</div>
         <h2 class="wl-title">${m.raidFull ? (m.winner===1 ? 'Absolute Victory!' : 'Raid complete!') /* 2026-10-12 (user: "Even failure and draw is success. It's about how much you deal. However, if you win the match somehow, the colour is yellow and it says Absolute Victory") */ : m.winner===0?'Draw!':isPc?`Player ${m.winner} Wins!`:isTutorial?tutorialWinLossTitle(m):(m.winner===1?winTitle(m):lossTitle(m))}</h2>
         ${gloryBadgesHTML(m)}${!isPc && isTowerResults(m) ? towerAscentHTML(m) : ''}${lossRankHeadlineHTML(m)}${rankLessonHTML(m)}
@@ -55174,6 +55202,7 @@ function cos2Ctx(){
   const cleared = {}, mc = n=> n < 0 ? false : (n in cleared ? cleared[n] : (cleared[n] = conquestMapCleared(mapIdAt(n))));
   return {mapCleared: mc, achievement: id=> myClaimedAchievements.has(id), achievementClaimed: id=> myClaimedAchievements.has(id),
     rankAtLeast: rankAtLeastName, // 2026-12-25 (RANK2): a new player's old 1500 read as Heartwood
+    nodeBeaten: id=> loadConquestProgress().completed.includes(id), // BIGBOSS1
     bossBeaten: n=> cos2MapFights(n, ['boss', 'finalboss']) > 0, skirmishWins: n=> cos2MapFights(n, ['skirmish']), level: (()=>{ try{ return playerLevelInfo().level; }catch(e){ return 0; } })()};
 }
 // the worn ids write the avatar record (it travels with ghosts, raids and the versus screen)
@@ -55208,6 +55237,7 @@ function cos2AfterClear(node, was){
     got = got.concat(COS.grantEvent({kind: 'mapClear', map: n}));
     const pk = COS.openPack(n); if(pk && pk.fresh){ cos2Pending.push({id: pk.id, kind: 'pack'}); cos2ShowSoon(); }
   }
+  if(was.first) COS.grantEvent({kind: 'bossNode', node: conquestNodeId(node.mapId, node.nodeId)}).forEach(id=>{ cos2Pending.push({id, kind: 'art'}); cos2ShowSoon(); }); // 2027-01-02 (BIGBOSS1): the boss's card gets its splash as a second picture, shown with its Wear button
   cos2Granted(got);
 }
 // a finished fight: the profile stats (road, skirmish, PvP, Arena, Async; not Practice, Sandbox or tests) and one drop roll on a won skirmish
@@ -55255,15 +55285,16 @@ function cos2GlyphHTML(it){
   if(it.category === 'border') return `<i class="ui16-sw is-border cos2-sw" data-ui16-border="${escapeAttr(it.legacy)}"></i>`;
   if(it.category === 'name-effect') return cos2NameFxHTML({nameFx: it.legacy}, 'Aa');
   if(it.category === 'card-back') return `<i class="cos2-sw cos2-back bw-back bk-unit${it.source.kind === 'default' ? '' : p3BackCls({back: it})}"></i>`; // 2026-12-02 (package PERSONAL3): the back itself
+  if(it.art) return `<img class="cos2-pic" src="${it.art}" alt="" loading="lazy" draggable="false">`; // BIGBOSS1: a card's other picture, itself
   return escapeHtml(it.glyph);
 }
 function cos2Reveal(p){
   const it = p && COS.item(p.id); if(!it){ cos2ShowSoon(); return; }
   if(p.kind === 'pack' && !p.chest1){ p.chest1 = true; chest1Play([chest1Item(cos2GlyphHTML(it), it.rarity, 0, _t(it.name))]).then(()=> cos2Reveal(p)); return; } // 2026-12-02 (package CHEST1): the cosmetic pack opens from a chest, then the item's card
   const ov = document.createElement('div'); ov.className = 'modal-overlay cos2-reveal' + (fxAtLeast('low') && !reducedMotion() ? '' : ' is-still');
-  ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', TX(p.kind === 'drop' ? 'ui.cos2-drop' : 'ui.cos2-pack'));
+  ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', TX(p.kind === 'art' ? 'ui.bb1-won' : p.kind === 'drop' ? 'ui.cos2-drop' : 'ui.cos2-pack'));
   ov.innerHTML = `<div class="modal cos2-reveal-card" style="--cos-r:${cos2RarColor(it.rarity)}">
-    <div class="cos2-reveal-kick">${p.kind === 'drop' ? '✨' : '🎁'} ${escapeHtml(TX(p.kind === 'drop' ? 'ui.cos2-drop' : 'ui.cos2-pack'))}</div>
+    <div class="cos2-reveal-kick">${p.kind === 'art' ? '🖼️' : p.kind === 'drop' ? '✨' : '🎁'} ${escapeHtml(TX(p.kind === 'art' ? 'ui.bb1-won' : p.kind === 'drop' ? 'ui.cos2-drop' : 'ui.cos2-pack'))}</div>
     <div class="cos2-reveal-item"><span class="cos2-reveal-glyph" aria-hidden="true">${cos2GlyphHTML(it)}</span><b>${escapeHtml(_t(it.name))}</b><small>${escapeHtml(rarityLabelOf(it.rarity))} · ${escapeHtml(TX(COS2_CAT_TX[it.category]))}</small></div>
     <div class="cos2-reveal-btns"><button type="button" class="btn primary" data-act="wear">${escapeHtml(TX('ui.cos2-wear-it'))}</button><button type="button" class="btn" data-act="ok">${escapeHtml(_t('Continue'))}</button></div></div>`;
   document.body.appendChild(ov);
@@ -55310,6 +55341,7 @@ function cos2HintText(s, it){
   switch(s.kind){
     case 'mapClear': return TX('ui.cos2-hint-map', {n});
     case 'bossFirst': return TX('ui.cos2-hint-boss', {n});
+    case 'bossNode': { const f = findConquestNode(...s.node.split(':')); return TX('ui.bb1-hint', {name: (f && f.node.name) || ''}); } // BIGBOSS1
     case 'skirmish': return TX('ui.cos2-hint-skirmish', {n});
     case 'pack': return TX('ui.cos2-hint-pack', {n});
     case 'level': return TX('ui.cos2-hint-level', {n: s.level});
@@ -55507,9 +55539,9 @@ function p3TileFinish(id){ const d = getCardDefs()[id], own = myCardCopies[id] |
 // a tile's classes. where: 'detail' (the skin moves), 'tile' (hand, deck, Codex: still), 'board' (a rim only); pid / m: whose unit in a fight
 function p3TileCls(id, where, pid, m){
   const mineL = COS.myLook(), L = where === 'board' ? p3LookOf(pid, m) : mineL, sk = L.skins[id], f = L === mineL && where !== 'detail' ? p3TileFinish(id) : '';
-  if(where === 'board') return (sk || f ? ' p3-rim' : '') + (sk ? ' p3-skin p3s-' + sk.fx : '') + (f ? ' p3f-' + f : '');
+  if(where === 'board') return (sk || f ? ' p3-rim' : '') + (sk ? ' p3-skin p3s-' + sk.fx + (sk.art ? ' p3a-' + p3Slug(sk) : '') : '') + (f ? ' p3f-' + f : '');
   const move = !!sk && where === 'detail' && sk.tier !== 'S1' && fxAtLeast('med') && !reducedMotion();
-  return (sk ? ' p3s p3s-' + sk.fx + (move ? ' p3s-move' : '') : '') + (f ? ' p3-sheen holo-' + f : ''); }
+  return (sk ? ' p3s p3s-' + sk.fx + (sk.art ? ' p3a-' + p3Slug(sk) : '') + (move ? ' p3s-move' : '') : '') + (f ? ' p3-sheen holo-' + f : ''); }
 function p3BackCls(L){ return L && L.back ? ' p3b p3b-' + p3Slug(L.back) : ''; }
 function p3SideLook(el){ const pid = el.closest('#rowMine') ? 1 : el.closest('#rowEnemy') ? 2 : 0; return pid && lookModeOk(matchState) ? p3LookOf(pid) : null; } // rowMine is player 1 (seat 2 in live PvP plays rowEnemy); none in a tutorial, sandbox or replay
 function p3FxOpts(){ return {level: fxAtLeast('med') ? '' : 'low', speed: (matchState && matchState.speedMult) || 1}; }
@@ -66485,7 +66517,8 @@ function fightSheetHTML(map, node, opts){
   const lead1 = opts.one ? (()=>{ const L = skirmishLeadersOf(node, map.id)[0]; return (L && sum.deck && sum.deck[L] && defs[L]) ? L : ids[0]; })() : null; // 2026-12-19 (UIUX1-D2): the docked sheet shows the one enemy card
   const cards = shown ? (opts.one ? [lead1].filter(Boolean) : ids).map(id=> `<span class="hv2-card" data-defid="${escapeAttr(id)}" data-shown-level="${edShownLevel(sum, id)}" aria-label="${escapeAttr(defs[id].name)}">${cardTileHTML(edEnemyShownDef(sum, id), {inPlay: true, size: 'compact'})}</span>`).join('') : '<span class="hv2-card hv2-back" aria-hidden="true">?</span>'.repeat(3) /* 2026-12-18 (UIUX1-C fix): hidden enemies are three face-down cards, not a padlock (Fight is open) */;
   const cost = (node.virtual || node.pro) ? 0 : fightEnergyCost(map, node), can = currentEnergy() >= cost;
-  return `<section class="hv2-sheet" aria-label="${escapeAttr(node.name || '')}"><p class="hv2-kicker">${escapeHtml(opts.kicker || TX(done ? 'ui.uiux1d-replay' : 'ui.uiux1c-next'))}${bossWordOf(node, map.id) ? ' · ' + escapeHtml(kindLabelOf(node, map.id)) : ''} · <b>${escapeHtml(node.icon || '')} ${escapeHtml(node.name || '')}</b></p>
+  const bb = shown && bossSplashOf(node, map.id); // BIGBOSS1: his painting behind the sheet
+  return `<section class="hv2-sheet${bb ? ' has-bb' : ''}"${bb ? ` style="--bb:url('${bb.art}')"` : ''} aria-label="${escapeAttr(node.name || '')}"><p class="hv2-kicker">${escapeHtml(opts.kicker || TX(done ? 'ui.uiux1d-replay' : 'ui.uiux1c-next'))}${bossWordOf(node, map.id) ? ' · ' + escapeHtml(kindLabelOf(node, map.id)) : ''} · <b>${escapeHtml(node.icon || '')} ${escapeHtml(node.name || '')}</b></p>
     <div class="hv2-cards">${cards}</div>${node.flavor ? `<p class="hv2-flavor">${escapeHtml(node.flavor)}</p>` : ''}
     <div class="hv2-reward">${cnpRewardStripHTML(map.id, node, done, null)}</div>
     <button type="button" class="btn primary hv2-fight home-play home-tile" id="${escapeAttr(opts.id || 'homeFightBtn')}" data-energy-cost="${cost}"${can || opts.label ? '' : ' aria-disabled="true"'} aria-label="${escapeAttr((opts.label || _t(done ? 'Fight again' : 'Fight')) + ' · ' + (opts.sub || cost + '⚡'))}"><span>${escapeHtml(opts.label || _t(done ? 'Fight again' : 'Fight'))} ${opts.label ? '▶️' : '⚔️'}</span>${opts.sub ? `<small>${escapeHtml(opts.sub)}</small>` : ''}</button></section>`;

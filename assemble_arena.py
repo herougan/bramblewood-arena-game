@@ -456,6 +456,7 @@ def _home_sprite(name):
     return asset_url("home/" + name + ".png", open(path, "rb").read()) if os.path.exists(path) else ""
 app_src = app_src.replace("__HOME_OTTER__", _home_sprite("otter"), 1).replace("__HOME_BIRD__", _home_sprite("hummingbird"), 1)
 # 2026-11-19 (package PERF6): the marker line ends the engine's own part; the page cuts the simulator worker's engine text from the block (window.__BRAMBLEWOOD_ENGINE_SRC__)
+ghosts_src = __import__("re").sub(r'"(art/alt/[a-z0-9_-]+\.webp)"', lambda m: '"%s"' % asset_url(m.group(1)[len("art/"):], open(SCRATCH + m.group(1), "rb").read(), "image/webp"), ghosts_src)  # 2027-01-02 (BIGBOSS1): a card skin's own picture
 out = sub_once(out, "__ENGINE_SRC__", engine_src + "\n/*BW_ENGINE_END*/\n" + ghosts_src)
 # app_src references __CARD_DEFS__ / __ARCHETYPE_ICON__ / __CHARACTER_DEFS__ inside itself
 app_src = sub_once(app_src, "__CARD_DEFS__", card_defs_literal)
@@ -495,6 +496,8 @@ def _path_art_any(rel):
     if not os.path.exists(fp): return rel
     return asset_url(rel[len("art/"):], open(fp, "rb").read(), "image/svg+xml" if rel.endswith(".svg") else "image/png")
 app_src = _re.sub(r"art:'(art/raids/[a-z0-9_-]+\.(?:svg|png))'", lambda m: "art:'%s'" % _path_art_any(m.group(1)), app_src)
+# 2027-01-02 (package BIGBOSS1): the big bosses' paintings and their maps (BOSS_SPLASH in arena_app.js)
+app_src = _re.sub(r"'(art/bossart/[a-z0-9_-]+\.webp)'", lambda m: "'%s'" % asset_url(m.group(1)[len("art/"):], open(SCRATCH + m.group(1), "rb").read(), "image/webp"), app_src)
 app_src = sub_once(app_src, "__RAID_BOSSES__", raid_bosses_literal)
 app_src = sub_once(app_src, "__STORY2_SIZES__", json.dumps({n: z for n, z in _re.findall(r"(?m)^  (\d+): \{size:'(small|big)'", _story2_src)}))  # 2026-12-25 (STORY2): which maps have a beat
 # 2026-10-21 (package CX5): the canonical skill-cost table the hub folds into (tools/hub/apply_skill_costs.js), read by SkillCosts.make
@@ -793,6 +796,7 @@ if not INLINE:
     # 2026-12-07 (package AUDIT2): the two big tables as hashed data files fetched on first use (bwData in arena_app.js)
     _data_urls = {"ref-decks": _js_asset("ref-decks", '(window.__BW_DATA=window.__BW_DATA||{})["ref-decks"]=' + _ref_sets_json + ";\n"),
                   "skill-costs": _js_asset("skill-costs", '(window.__BW_DATA=window.__BW_DATA||{})["skill-costs"]=' + _skill_costs_json + ";\n"),
+                  "boss-splash": _js_asset("boss-splash", _minify(open(SCRATCH + "bramblewood-bosssplash.js", encoding="utf-8").read(), "js") + '\n(window.__BW_DATA=window.__BW_DATA||{})["boss-splash"]=1;\n'),  # 2027-01-02 (BIGBOSS1)
                   "card-notes": _js_asset("card-notes", '(window.__BW_DATA=window.__BW_DATA||{})["card-notes"]=' + json.dumps(card_notes_obj, ensure_ascii=False, separators=(",", ":")) + ";\n")}  # 2026-12-25 (CLEANUP1-P1)
     # 2026-12-30 (package OPT1): what only an admin (or a PRO fight link) reads leaves the players' script: each table's baked JSON goes to a data file
     # and `const NAME = bwDataInit(file, NAME)` stands in for it (arena_app.js bwDataApply fills it). tests/opt1-2026-12-30.js keeps the list honest.
