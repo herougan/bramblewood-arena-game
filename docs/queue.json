@@ -4797,9 +4797,9 @@
    "agent": "ae651ee0bce8d21a1",
    "brief": "/tmp/briefs/common-0101b.md",
    "log": "docs/design/art34-log-2027-01-01.md",
-   "status": "running",
+   "status": "done",
    "started": "2027-01-01T13:31:20",
-   "updated": "2027-01-01T13:31:20",
+   "updated": "2027-01-01T13:33:12",
    "last_log_line": "",
    "review": "SHIP"
   },
