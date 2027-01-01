@@ -1,3 +1,11 @@
+## 2027-01-01 Package VILLAGE2D: the village and the road say one thing at a time
+- **Players, village:** only the next place to open speaks ("Open the Market"). Every other place has a small, quiet name. A locked plot shows its name when touched (it was a toast). Nothing moved or went away.
+- **Players, road:** the gold ring and gold name are on the next fight only (or on the next map's stop when no fight is left). A stop you choose has a cream outline; secrets glow lilac. On crowded maps the smallest fight marker is 40 px on a phone (was 37) and 47 px on a computer (was 43).
+- **Players, computer menu:** on the village page the left menu has one divider above Profile, not a board seam under every row.
+- **Measured:** on the current build the road's markers were already 43 to 64 px on a computer, not the 22 of the outside critique. Maps 0-40 at 390 and 1366: no two markers overlap, before or after.
+- **Refers to:** (a) Clash Royale (one loud thing on the home screen) · (b) Von Restorff effect (the one that differs is the one to do) and Gestalt common region (the divider now marks a group).
+- **Pictures:** `docs/screens/village2d/`.
+
 ## 2027-01-01 RELEASE0101C: the evening release (owner 14:09: "release asap, once the changes are in")
 - **In it:** FUN2, ROAD2, DATAFIX1 (cards, road, puzzles), ART34, ART35, ART36 (map art, symbols, PixelLab animations), SUBDROP1 (clan tokens and boosters), COLLECT1B (ten puzzle fights), VFXRUN2, BOSSIN2 (boss splash), CARDFACE2 (crossed swords and heart, number on top), SOUND5 (recorded voices, elements and places), PLATFILES1, OPT24, OPT25, TESTDEBT21 (start with an old save).
 - **Fixed:** an empty green village on an old account when Home was redrawn during a village moment; an old account's start read 6-7 late files in line (now 0); the results page at 6% speed after a falling bramble.
