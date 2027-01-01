@@ -4620,6 +4620,48 @@
    "updated": "2027-01-01T10:14:21",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "ZONEROAD",
+   "kind": "package",
+   "branch": "ZONEROAD-m",
+   "worktree": "/home/claude/wt-ZONEROAD-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T10:32:08",
+   "updated": "2027-01-01T10:32:08",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "RELFIX3",
+   "kind": "package",
+   "branch": "RELFIX3-m",
+   "worktree": "/home/claude/wt-RELFIX3-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T10:33:50",
+   "updated": "2027-01-01T10:33:50",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "RELFIX2",
+   "kind": "package",
+   "branch": "RELFIX2-m",
+   "worktree": "/home/claude/wt-RELFIX2-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T10:35:28",
+   "updated": "2027-01-01T10:35:28",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

@@ -1,3 +1,16 @@
+## 2027-01-01 Package ZONEROAD: the road after the first zone cards
+- **Players:** 14 enemy decks follow the cards ZONES3 changed. Map 21 (Dam-Keeper Beaver's Wellspring) had grown too hard: 21-5 43% back to 62% (target 65), 21-4 57 to 68, 21-1 79 to 88. Map 29: 29-2 58 to 72, 29-7 21 to 26. Map 26 was too easy: three fights 5 to 10 points harder. Same leaders and sizes, no card number touched.
+- **Two first fights ZONES3 had swapped** broke the limit of one copy of a carried card: 8-1 (two Root Lurkers) and 31-1 (three Fire Hawks, 87%). 8-1 takes cards of its own map; 31-1 has its Pangolins back (72%, target 75) and shows two new skills, a noted exception (ZONEROAD-1).
+- **Road, Maps 0-40** (400 fights, two seeds): 256 / 267 in band, 272 / 277 within 10, 0 beyond 20 of 281. Before the repair 248 / 260, 266 / 272, 1 beyond 20.
+- **Card matrix golden rebuilt:** 253 of 39,920 fights changed. Checked: today's engine with the old card values gives the old golden exactly, so every change comes from the 14 cards.
+## 2027-01-01 Package RELFIX2: a new player who goes home between the two lessons
+- **Players:** after the first lesson the village's gold Fight offered Map 0's Pond Patrol, a fight on a road still shut. It is Tutorial II now, free, by its name. Back on the road the guide points at T-2 every time until you have played it (it spoke once, and not at all if you left before it opened).
+- **How it was found:** GitHub's slow runner walked a new player home before the guide opened; after that he wandered between the Trek, the village and the achievements.
+- **Tests:** `firsthour2b` (new) stands at that spot at 390 and 1366; the Sunfeather side's walk moved there from `firsthour2`, and each walk has up to 6.5 minutes (`tests/lib/firsthour-walk.js`). `console1` answers the deck swap window before its ten toasts: messages wait behind it (FIRSTHOUR2).
+- **Budget:** the Expedition's file 92.5 -> 101.8 kB (EXMODES), read when the Expedition opens. Lag scan: one more read of the lesson flag, when the village or the next fight is drawn, never per frame.
+- **Size:** `arena_app.js` passed 10 MB again; three long comments from September say the same in a few lines (-9 kB, the build is unchanged).
+- **Code:** `homeNextFight`, `homeVillageHTML`, `guideToTutorial2` in `arena_app.js`.
+
 ## 2027-01-01 Package ZONES3: the first cards that lay zones, and Injury from Map 10
 - **New skills on the road,** one a map: Wellspring (Map 8, Capybara), Disarm (9, Guano Beetle), Injury (10, Bison), Palisade (12, Hazel Coppice), Haze (18, Gloom Gibbon), Undermine (20, Antlion), Caltrops (29, Porcupine Roller), Burrow (31, Pangolin Roller). Again on the Dam-Keeper Beaver (21), Badger Stonemason and Badger Sapper (26), Alpine Marmot (38). Every zone lies 3 rounds.
 - **Injury** also on the Stag Champion (11) and Berserker Boar (40): each beside a healer of its map, with the Health it loses added.

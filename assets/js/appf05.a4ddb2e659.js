@@ -1951,6 +1951,7 @@ function syncCommunityTabs(tab){
 function homeNextFight(){
   try{
     const p = loadConquestProgress();
+    if(loadTutorialDone() && !loadTutorial2Done() && !p.completed.some(id=> !/^mtut:/.test(id))){ const t = findConquestNode('mtut', 'tutorial2'); if(t) return {map: CONQUEST_MAPS.find(m=> m.id === 'mtut'), node: t.node, stops: [t.node], done: 0}; }
     for(const map of mainConquestMaps()){ if(!isMapUnlocked(map, p)) continue;
       const vis = map.nodes.map((n, k)=> ({n, k})).filter(x=> x.n.kind !== 'tutorial' && isNodeVisible(map, x.n, x.k, p));
       const at = vis.findIndex(x=> !p.completed.includes(conquestNodeId(map.id, x.n.key)));
@@ -1976,12 +1977,12 @@ function villageLevel(){
 }
 function homeVillageHTML(rejoin){
   const nf = homeNextFight(), n = nf && nf.node, hour = villageNight() ? 'night' : currentTimeOfDay(); let face = '⚔️', cost = 0, can = true, act;
-  if(nf){ cost = n.virtual || n.pro ? 0 : fightEnergyCost(nf.map, n); can = currentEnergy() >= cost; face = n.icon || face;
+  if(nf){ cost = n.virtual || n.pro || n.kind === 'tutorial' ? 0 : fightEnergyCost(nf.map, n); can = currentEnergy() >= cost; face = n.icon || face;
     try{ const id = conquestDeckFree(nf.map, n) || n.pro || n.leaders || n.leaderId || LEADER_KINDS.includes(baseKind(n.kind || 'skirmish')) ? skirmishLeadersOf(n, nf.map.id)[0] || nodeShowcaseId(n) : null, d = id && getCardDefs()[id]; if(d && d.art) face = cardIcoHTML(d); }catch(e){} }
   if(rejoin) act = `<button type="button" class="vl-go" id="homeRejoinBtn">${escapeHtml(_t('Continue'))} ▶️</button>`;
   else if(nf) act = `<button type="button" class="vl-go" id="homeFightBtn" data-energy-cost="${cost}"${can ? '' : ' aria-disabled="true"'} aria-label="${escapeAttr(_t('Fight') + ' · ' + cost + '⚡')}">${escapeHtml(_t('Fight'))} ⚔️</button>`;
   else act = `<button type="button" class="vl-go" data-hometab="play">${escapeHtml(_t('Play'))} ⚔️</button>`;
-  const small = rejoin ? '' : nf ? TX('ui.vl-at', {n: mapNumberOf(nf.map.id), i: nf.done + 1, m: nf.map.nodes.filter(x=> x.kind !== 'tutorial').length}) : '', name = rejoin || (nf ? n.name : 'Road');
+  const small = rejoin ? '' : nf && n.kind === 'tutorial' ? _t(nf.map.name) : nf ? TX('ui.vl-at', {n: mapNumberOf(nf.map.id), i: nf.done + 1, m: nf.map.nodes.filter(x=> x.kind !== 'tutorial').length}) : '', name = rejoin || (nf ? n.name : 'Road');
   return `<div class="vl vl-${hour}"><div class="vl-view"><div class="vl-world"></div></div><button type="button" class="vl-plate" id="vlAge" aria-haspopup="dialog">${escapeHtml(TX('ui.vl-age-' + villageState().stage))}</button>
     <section class="vl-dock" aria-label="${escapeAttr(TX('ui.uiux1c-next'))}"><span class="vl-foe" aria-hidden="true">${face}</span><p>${small ? `<small>${escapeHtml(small)}</small>` : ''}<b>${escapeHtml(name || '')}</b></p>${act}</section></div>`;
 }
