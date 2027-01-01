@@ -70,5 +70,5 @@ function __bwLate(urls, fns, objs){
       ownKeys: ()=> Reflect.ownKeys(real()), getOwnPropertyDescriptor: (t, k)=>{ const d = Object.getOwnPropertyDescriptor(real(), k); if(d) d.configurable = true; return d; }});
     window[name] = proxy;
   }
-  if(whole){ const w = p=> document.write('<script src="' + urls[p] + '" onerror="bwPartMissing(this)"><\/script>'); parts.forEach(p=> p !== 'applc' && w(p)); window.__bwLateAfter = ()=> w('applc'); } // no synchronous read over file://: with the page
+  if(whole){ const w = p=> document.write('<scr' + 'ipt src="' + urls[p] + '" onerror="bwPartMissing(this)"><\/script>'); parts.forEach(p=> p !== 'applc' && w(p)); window.__bwLateAfter = ()=> w('applc'); } // no synchronous read over file://: with the page
 }
