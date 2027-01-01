@@ -2700,4 +2700,4 @@ Owner 2026-12-24 15:49 ("my favourite type of box opening is gilded chest. Excep
 - ✅ **Healing** (`healWell`, 0.41 s, same box; three sizes): `SkillFX.healPlus` calls it; `SkillFX.heal` stands aside (`{plain:true}` plays the old ones).
 - ✅ **A field** (`fieldFront`, 0.56 s, behind the rows; `fieldGround`, a still picture while the field lasts): replaces `FX.B.fieldSet`'s washes; cues freezeChime, fireIgnite, rainPatter, puff.
 - ✅ **A leader** (`leaderRing`, 0.35 s; `crownHTML`; `leaderBow` on his row): replaces the soft rings, the flash and the ring in the middle of the field.
-- ✅ **Next turn** (`.vr2-sign`; `handWake`, 38 ms a card): the sign's 0.9 s are as before; a tap ends them.
+- ✅ **Next turn** (`.vr2-sign`; `handWake`, 45 ms a card): the sign's 0.9 s are as before; a tap ends them.
