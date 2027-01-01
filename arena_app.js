@@ -20927,10 +20927,7 @@ function startDungeonFight(){
 //      real needs a server-side authoritative engine (an Edge Function) that only ever sends
 //      each viewer their OWN redacted state — a real follow-up project, not a quick fix.
 //   2. (gone 2027-01-02, MULTI1: the peer's page turns every snapshot round, liveFlipSnapshot, so both players sit at the bottom)
-//   3. The peer never sees combat ANIMATED — applyLiveStateSnapshot() is an instant cut to
-//      whatever the host just broadcast, not a replayed, paced event log the way the host's own
-//      local resolveRound() plays out. The peer's screen effectively jumps straight to each
-//      round's result.
+//   3. (gone 2027-01-02, MULTI2: the host sends the round's events and the peer's page plays them, liveRoundIn)
 //   4. No leader-summon support (m.leaderDefId is left null for both seats) and no reconnect-
 //      after-disconnect handling — a dropped peer connection currently just stalls; either side
 //      leaving cleanly (the Quit button) is the only handled exit path.
@@ -21096,6 +21093,7 @@ function liveMatchChannel(matchId){
   const ch = sbClient.channel('live-match-'+matchId, {config:{broadcast:{self:false}}});
   ch.on('broadcast', {event:'intent'}, ({payload})=>{ replayLiveIntent(netClean(payload)); }); // SECREV2 (2026-12-16): cleaned, see netClean
   ch.on('broadcast', {event:'state'}, ({payload})=>{ applyLiveStateSnapshot(netClean(payload)); });
+  ch.on('broadcast', {event:'round'}, ({payload})=>{ liveRoundIn(netClean(payload)); }); // MULTI2 (2027-01-02)
   ch.on('broadcast', {event:'abandon'}, ()=>{ handlePeerAbandoned(); });
   ch.on('broadcast', {event:'beat'}, ()=>{ duelSeen = Date.now(); }); // MULTI1 (2027-01-02)
   ch.on('broadcast', {event:'emote'}, ({payload})=>{ const m = matchState; if(m && m.mode === 'liveRanked') castleEmoteIn(m.liveMySeat === 1 ? 'B' : 'A', netClean(payload)); }); // MULTI1 (2027-01-02)
@@ -21105,7 +21103,7 @@ function liveMatchChannel(matchId){
 }
 
 function sendLiveIntent(intent){
-  if(!liveMatchSub) return;
+  if(!liveMatchSub || (matchState && matchState._peerRound)) return; // MULTI2: nothing is played while the blows are
   if(matchState && matchState.liveNetSeat === 2) intent = Object.assign({}, intent, {fromSeat: 2}); // MULTI1: the host's count
   liveMatchSub.send({type:'broadcast', event:'intent', payload: intent});
 }
@@ -21133,17 +21131,17 @@ async function replayLiveIntent(intent){
 
 // Host-only: broadcasts the full, authoritative match state to the peer. See module header
 // limitation #1 for why this is NOT redacted (the peer's own hand data rides along even though
-// the UI never shows it) and limitation #3 for why the peer receives this as an instant cut,
-// not a paced replay.
+// the UI never shows it). The round's blows come before it, in their own message (liveRoundSend).
 function broadcastLiveState(){
   const m = matchState;
   if(!m || m.mode!=='liveRanked' || m.liveRole!=='host' || !liveMatchSub) return;
-  liveMatchSub.send({type:'broadcast', event:'state', payload: {
-    players: m.players, stats: m.stats, log: m.log, round: m.round,
+  liveMatchSub.send({type:'broadcast', event:'state', payload: liveStateOf(m)});
+}
+function liveStateOf(m, noLog){ return {
+    players: m.players, stats: m.stats, log: noLog ? [] : m.log, round: m.round,
     active: m.active, turnDone: m.turnDone, over: m.over, winner: m.winner, deckTotals: m.deckTotals,
     coinPid: m.engine.coinHolder ? (m.resolving && m._coinRound) || m.engine.coinHolder() : null, // MULTI1 (2027-01-02): the second player's own engine never plays, so its coin never moved
-  }});
-}
+  }; }
 
 // Peer-only: applies a host-broadcast snapshot wholesale. Not a diff/merge — the peer has no
 // local engine state of its own to reconcile against (it never mutates locally at all), so
@@ -21158,13 +21156,20 @@ function applyLiveStateSnapshot(snapshot){
   const m = matchState;
   if(!m || m.mode!=='liveRanked' || m.liveRole!=='peer' || !snapshot) return;
   if(m.liveNetSeat === 2) snapshot = liveFlipSnapshot(snapshot);
-  // MULTI1 (2027-01-02): a board that is not one is dropped, and each castle stays the one this page built from the match
+  if(!liveBoardTake(m, snapshot)) return;
+  if(m._peerRound){ m._peerRound.state = snapshot; if(m._peerRound.held) livePeerDone(m); return; } // MULTI2: the blows play out first
+  liveTakeState(m, snapshot);
+}
+// MULTI1 (2027-01-02): a board that is not one is dropped, and each castle stays the one this page built from the match; MULTI2: its lists and numbers have a ceiling
+function liveBoardTake(m, snapshot){
   const whole = p=> !!(p && p.hq && typeof p.hq.hp === 'number' && p.row && ['left', 'center', 'right'].every(s=> Array.isArray(p.row[s])) && ['hand', 'deck', 'graveyard', 'exile'].every(k=> Array.isArray(p[k])));
-  if(!snapshot.players || !whole(snapshot.players[1]) || !whole(snapshot.players[2])) return;
-  [1, 2].forEach(i=>{ snapshot.players[i].character = m.players[i].character; }); m.liveCoinPid = snapshot.coinPid === 1 || snapshot.coinPid === 2 ? snapshot.coinPid : null;
+  if(!snapshot || !snapshot.players || !whole(snapshot.players[1]) || !whole(snapshot.players[2])) return false;
+  [1, 2].forEach(i=>{ snapshot.players[i] = liveBound(snapshot.players[i], '', 0, 400, 999); snapshot.players[i].character = m.players[i].character; }); return true; }
+function liveTakeState(m, snapshot){
+  m.liveCoinPid = snapshot.coinPid === 1 || snapshot.coinPid === 2 ? snapshot.coinPid : null;
   const wasOver = m.over;
-  m.players = snapshot.players; m.stats = snapshot.stats || {}; m.log = Array.isArray(snapshot.log) ? snapshot.log : [];
-  m.round = snapshot.round || m.round; m.active = snapshot.active || m.active;
+  m.players = snapshot.players; m.stats = liveBound(snapshot.stats, '', 0, 400, 1e7) || {}; m.log = Array.isArray(snapshot.log) ? snapshot.log.slice(-200) : [];
+  m.round = Number.isInteger(snapshot.round) && snapshot.round > 0 && snapshot.round < 1000 ? snapshot.round : m.round; m.active = snapshot.active === 1 || snapshot.active === 2 ? snapshot.active : m.active;
   m.turnDone = snapshot.turnDone || m.turnDone; m.over = !!snapshot.over; m.winner = snapshot.winner || 0;
   m.deckTotals = snapshot.deckTotals || m.deckTotals;
   if(m.over && !wasOver && !m.liveFriendly) liveReportResult(m); // 2026-12-09 (package SECDB1-CLIENT): the peer reports the ranked result too
@@ -21172,11 +21177,51 @@ function applyLiveStateSnapshot(snapshot){
   renderPlay();
 }
 
+// MULTI2_ROUND:BEGIN (tests/multi2-2027-01-02.js)
+// 2027-01-02 (package MULTI2, owner 02:53 "how to make multiplayer more engaging"): the second player saw each round's result at once. The host sends the round as it is
+// fought: the board before it, the engine's events, the board after it. Their page plays it with the same replay, turned round (resolveRound's run / settle), and pays,
+// counts and writes nothing. The host's next board waits for the replay; no message, a late one or a broken one: that board alone, as before. Knowledge: docs/knowledge/multiplayer.md.
+const LIVE_ROUND_MAX = 180000, LIVE_ROUND_EVENTS = 300; // characters of a message (a round is about 70 000 at most), events of a round (50 at most in 400 fights)
+function liveRoundHost(m){ return m.mode === 'liveRanked' && m.liveRole === 'host' && !!liveMatchSub && m.forcedWinner == null; }
+function liveRoundSend(m, before, events, over){
+  let s = ''; try{ s = JSON.stringify({n: m.round, events, over: !!over, after: {players: m.players, coinPid: null}}); }catch(e){ return; } if(s.length + before.length > LIVE_ROUND_MAX) return;
+  const p = JSON.parse(s); p.before = JSON.parse(before); try{ liveMatchSub.send({type:'broadcast', event:'round', payload: p}); }catch(e){} }
+// Somebody else's value, kept small: lists of at most `list`, numbers of at most `num` (a unit's id, Health, damage and totals may be larger), texts of 120 letters, 8 deep
+function liveBound(v, k, d, list, num){
+  if(typeof v === 'number'){ const M = /uid|^(hp|maxHp|dmg|amount|total|atk|attack|health|round|left|until|shellUntil)$/i.test(k) ? 1e7 : num; return Number.isFinite(v) ? Math.max(-M, Math.min(M, v)) : 0; }
+  if(typeof v === 'string') return v.slice(0, 120); if(!v || typeof v !== 'object') return v; if(d > 8) return null;
+  if(Array.isArray(v)) return v.slice(0, list).map(x=> liveBound(x, k, d + 1, list, num));
+  const o = {}; Object.keys(v).slice(0, 400).forEach(q=>{ o[q] = liveBound(v[q], q, d + 1, list, num); }); return o; }
+// The round's events: known cards only, a real kind, no marks of our own replay (names that begin with _)
+function liveRoundEvents(list){
+  const defs = getCardDefs(); if(!Array.isArray(list)) return [];
+  return list.slice(0, LIVE_ROUND_EVENTS).map(ev=>{ if(!ev || typeof ev !== 'object' || Array.isArray(ev) || !/^[a-zA-Z0-9]{2,32}$/.test(ev.type) || ev.type === 'matchResult') return null;
+    const e = liveBound(ev, '', 0, 24, 99); Object.keys(e).forEach(k=>{ if(k[0] === '_') delete e[k]; });
+    return Object.keys(e).some(k=> /defId$/i.test(k) && e[k] != null && !Object.prototype.hasOwnProperty.call(defs, e[k])) ? null : e; }).filter(Boolean); }
+async function liveRoundIn(p){
+  const m = matchState; if(!m || m.mode !== 'liveRanked' || m.liveRole !== 'peer' || m.over || m.resolving || m._peerRound || document.hidden || !p || !p.before || !p.after || !Number.isInteger(p.n) || p.n < (m.round || 1) || p.n > 999 || p.n <= (m._peerRoundN || 0)) return;
+  let before = p.before, after = p.after, events = liveRoundEvents(p.events); if(m.liveNetSeat === 2){ before = liveFlipSnapshot(before); after = liveFlipSnapshot(after); events = liveFlipSeats(events, ''); }
+  if(!liveBoardTake(m, before) || !liveBoardTake(m, after)) return;
+  m._peerRoundN = p.n; const r = m._peerRound = {state: null, held: false, t: setTimeout(()=> livePeerDone(m), Math.min(240000, 25000 + events.length * 3500))}, log = m.log; // the longest a round may hold the page
+  before.log = log; before.over = false; before.round = p.n; liveTakeState(m, before); await waitForBoardEntrances(1400); await sleep(180); if(matchState !== m || m._peerRound !== r) return;
+  const gone = ()=> matchState !== m || m._peerRound !== r; // a tip held it longer than the round may take: the board has moved on
+  await resolveRound({run: evs=>{ if(gone()) return false; m.players = after.players; events.forEach(e=> evs.push(e)); return !!p.over; }, settle: async over=>{
+    if(gone()){ if(matchState === m && !m._peerRound){ m.resolving = false; document.documentElement.classList.remove('bw-resolving'); syncFightTimeScale(m); renderPlay(); } return; }
+    const d = [1, 2].map(i=> m.players[i].hq.hp <= 0); if(over && (d[0] || d[1])){ m.winner = d[0] && d[1] ? 0 : d[0] ? 2 : 1; await fightFallAndSign(m, d[0], d[1]); }
+    if(!gone()) livePeerDone(m); }});
+  if(!gone() && !r.held) livePeerDone(m); }
+// The replay is over (or was cut short): the host's board if it is here, else the page waits for it and asks again (the host answers a look with its board)
+function livePeerDone(m){
+  const r = m && m._peerRound; if(!r || matchState !== m) return; clearTimeout(r.t);
+  if(!r.state && (r.asked | 0) < 6){ r.held = true; if(r.asked) p3SendLook(liveMatchSub, false); r.asked = (r.asked | 0) + 1; r.t = setTimeout(()=> livePeerDone(m), 3000); return; }
+  m._peerRound = null; m._rrGen = (m._rrGen || 0) + 1; m.replayRows = null; m._replayEvents = null; m.ending = false; m._cl = null; m.resolving = false; document.documentElement.classList.remove('bw-resolving'); syncFightTimeScale(m);
+  if(r.state) liveTakeState(m, r.state); else renderPlay(); }
+// MULTI2_ROUND:END
 function handlePeerAbandoned(){
   const m = matchState;
   if(!m || m.mode!=='liveRanked' || m.over) return;
   showToast(TX('dialog.your-opponent-left-the-match'), 'warn'); // 2026-12-16 (MODESWEEP1): a toast; the browser's own dialog froze the page
-  cleanupLiveMatch(); castleEmoteClear();
+  cleanupLiveMatch(); castleEmoteClear(); document.documentElement.classList.remove('bw-resolving'); syncFightTimeScale(null); // MULTI2: it may come in the middle of the blows
   matchState = null; standardMatchActive = false; _stdDefsCache = null; // MULTI1 (2027-01-02): the next road fight was played with Level 1 cards
   renderPlay(); duelAfter(); // MULTI1
 }
@@ -50067,8 +50112,7 @@ async function playCardByUid(uid, side, dropPoint, popts){
       if(activePlayerId(m)!==m.liveMySeat) return; // not your turn — no-op
       // dropPoint is deliberately NOT sent — it's a raw client-viewport coordinate from the
       // peer's own screen, meaningless on the host's (the host never re-plays the peer's local
-      // entrance animation anyway — the peer's play only ever reaches the host as a state cut,
-      // per the module header's limitation #3). The host's own playCardByUid falls back to its
+      // entrance animation anyway). The host's own playCardByUid falls back to its
       // normal no-drop-point origin handling when this is absent.
       sendLiveIntent(Object.assign({type:'playCard', fromSeat:m.liveMySeat, uid, side}, popts && popts.onto != null ? {onto: popts.onto} : {}, popts && popts.parasiteOn != null ? {parasiteOn: popts.parasiteOn} : {})); // + an evolute's base (EV, 2026-10-21); a Parasite's host (EQ2)
       return;
@@ -52544,6 +52588,7 @@ async function resolveRound(opts){
 // 2026-12-15 (package MOBFIX1): resolveRound's recovery, also the safety net's (fightLockNet); a replay still waiting stops at its next check (m._rrGen)
 function fightRecoverRound(m, r0){
     if(!m || matchState !== m) return;
+    if(m._peerRound) return livePeerDone(m); // MULTI2: the host's board settles it, nothing is drawn here
     m._rrGen = (m._rrGen || 0) + 1;
     m.resolving = false; m._upkeep = false; m._coachWait = false; m.replayRows = null; m.ending = false; try{ raidReplayReserveEnd(m); }catch(e){}
     try{ document.documentElement.classList.remove('bw-resolving', 'bw-upkeep', 'bw-coach-wait'); hideUpkeepChip(); syncFightTimeScale(m); }catch(_){}
@@ -52564,6 +52609,16 @@ function fightRecoverRound(m, r0){
     if(m._rogueRng) m._rogueRng.round(m.round); // ROGUE4 (2026-12-16): the run's rng per round (expeditionRng)
     ev.forEach(x=> fightSafe(()=> pushLog(x)));
     fightSafe(renderMatchUI, 'renderMatchUI');
+}
+async function fightFallAndSign(m, p1dead, p2dead){
+  // 2026-10-15 (user: "As I described previously, don't wait for the crumble animation to finish before playing the Victory/Defeat
+  // screen."): the castle starts to fall, and a beat later the sign comes up over it while it keeps crumbling underneath; the
+  // results wait for whichever ends last.
+  let castleFall = null;
+  if(m.winner===1 && p2dead && m.forcedWinner==null && m.mode!=='sandbox'){ try{ castleFall = castleCrumble(hqTileEl('B')).catch(()=>{}); m._crumbling = 'B'; await sleep(380); }catch(e){} }
+  else if(m.winner===2 && p1dead && m.forcedWinner==null && m.mode!=='sandbox'){ const h = {wait:0}; fxHook('castleFallMine', hqTileEl('A'), h); if(h.wait){ castleFall = sleep(h.wait); m._crumbling = 'A'; await sleep(Math.min(h.wait, 380)); } } // 2026-10-15: your own castle sinks (FX.C)
+  if(m.mode!=='sandbox') await showEndSign(m);
+  if(castleFall){ await castleFall; if(m._crumbling) noteCastleGone(m._crumbling); m._crumbling = null; } // 2026-10-24 (BV): it stays down
 }
 async function resolveRoundCore(opts){
   const m = matchState; if(!m||m.over||m.resolving||m._coachWait) return;
@@ -52634,7 +52689,9 @@ async function resolveRoundCore(opts){
   // so it lands in your hand as it is drawn; before, the hand only redrew after the round, beside the next turn's draw.
   const eng19HandPid = viewerHandPid(m), eng19Before = new Set(((m.players[eng19HandPid] || {}).hand || []).map(h=> h.uid));
   m._coinRound = m.engine.coinHolder ? m.engine.coinHolder() : null; // COIN1: the coin shown while this round replays
+  const peer = !!(opts && opts.settle), before = liveRoundHost(m) ? JSON.stringify(liveStateOf(m, true)) : ''; // MULTI2 (2027-01-02): the second player's page plays this round too; it counts nothing
   let over = (m.forcedWinner!=null) ? true : (opts && opts.run) ? !!opts.run(events) : m.engine.resolveCombat(m.players, m.sideOf, m.stats, events, firstPidOf(m)); // 2026-11-23 (package MP1, decision MP1-3 a): PvP vs a stranger alternates too (was: the stranger, side 2, every round; you scored 36% in mirrors, now 50%)
+  if(before) liveRoundSend(m, before, events, over);
   if(m.puzzle){ m.puzzleEnd = BramblewoodPuzzle.fight.state(m.puzzle, m.players, m.round); over = !!m.puzzleEnd; } // 2027-01-01 (COLLECT1B): won, lost by the round limit, or play on
   if(over && m.mode === 'rogue') expeditionDecideNow(m); // ROGUE4 review (2026-12-16): the run's result before the replay
   m._eng19HandHold = new Set(((m.players[eng19HandPid] || {}).hand || []).map(h=> h.uid).filter(u=> !eng19Before.has(u))); // ENG19 (#12)
@@ -52646,10 +52703,10 @@ async function resolveRoundCore(opts){
   // mutation timing is staying put), but they're pulled out of the interleaved combat log here so
   // they can be replayed as their own distinct "next turn starting" beat afterward, instead of
   // wherever they happened to land in the middle of this round's attack sequence.
-  if(QUEST_COUNTING_MODES.has(m.mode) && !m.duel) bumpQuestCounter('unitsDefeated', events.filter(ev=> ev.type==='death' && ev.side==='B').length);
-  fightSafe(()=> loot1Roll(m, events), 'loot1Roll'); // 2026-12-24 (package LOOT1): the enemy units that fell roll their drops
-  if(QUEST_COUNTING_MODES.has(m.mode) && events.some(ev=> ev.type==='hatch' && ev.side==='A' && ev.fromDefId==='egg-red-dragon')) steamUnlock('RED_DRAGON_HATCHED'); // 2026-10-18 (package C)
-  if(m.mode !== 'sandbox') (m._csEv || (m._csEv = [])).push(events); // 2026-10-17 (card stats): kept for the tally at match end (recordCardStatsForMatch), nothing read now
+  if(QUEST_COUNTING_MODES.has(m.mode) && !m.duel && !peer) bumpQuestCounter('unitsDefeated', events.filter(ev=> ev.type==='death' && ev.side==='B').length);
+  if(!peer) fightSafe(()=> loot1Roll(m, events), 'loot1Roll'); // 2026-12-24 (package LOOT1): the enemy units that fell roll their drops
+  if(QUEST_COUNTING_MODES.has(m.mode) && !peer && events.some(ev=> ev.type==='hatch' && ev.side==='A' && ev.fromDefId==='egg-red-dragon')) steamUnlock('RED_DRAGON_HATCHED'); // 2026-10-18 (package C)
+  if(m.mode !== 'sandbox' && !peer) (m._csEv || (m._csEv = [])).push(events); // 2026-10-17 (card stats): kept for the tally at match end (recordCardStatsForMatch), nothing read now
   const mainEvents = settleDeathsEarly(groupForkLines(events.filter(ev=> ev.type!=='waitTick' && ev.type!=='ready' && ev.type!=='hatch' && !emptyHealEvent(ev)))); // 2026-10-19 (package HN): 0 heals out // + one Fork swing's lines together (2026-10-17) // 2026-10-17: each death right after its killing blow
   anim2MarkMultiStrike(mainEvents); // 2026-12-01 (package ANIM2): a Twin / Triple Strike's extra swings play quicker
   clearArrivalHold(m); // 2026-10-17: anything held for an arrival replay is settled by now
@@ -53020,6 +53077,7 @@ async function resolveRoundCore(opts){
   if(dungeonAdvanced){ try{ dungeonWaveVfx(m); }catch(e){} await sleep(900); if(m.coop) await dungeon2Recycle(m); } // + DUNGEON2: then the Graveyard -> deck flight
   requestAnimationFrame(()=> settleStrayBoardCards()); setTimeout(settleStrayBoardCards, 900); // a frame later, once the final render's Flip has started (2026-10-15)
   if(m._rrGen !== gen) return; m._rrBeat = performance.now(); // MOBFIX1: the safety net already set up the next turn
+  if(peer) return opts.settle(over); // MULTI2: draws, rewards and the next turn are the host's; its next board brings them
   // Auto-draw (2026-10-03): nobody has anything left to play and the board hasn't changed for
   // STALL_ROUNDS_FOR_DRAW rounds, or the match reached DRAW_ROUND_CAP. Skipped in the tutorial.
   // Spent enemy: surrender / offer a draw (see setupEnemyBehaviour).
@@ -53048,14 +53106,7 @@ async function resolveRoundCore(opts){
     if(m.xpBefore == null) m.xpBefore = loadXp().xp; // 2026-10-18 (package RW follow-up): the results' XP bar fills from here
     // 2026-10-15 (user: "Earthquake and Player victory should be logs in the log."): the result is the log's last line.
     try{ if(!m.resultLogged){ m.resultLogged = true; pushLog({type:'matchResult', winner:m.winner, reason:m.endReason || null, castle: m.forcedWinner==null && (p1dead || p2dead)}); } }catch(e){}
-    // 2026-10-15 (user: "As I described previously, don't wait for the crumble animation to finish before playing the Victory/Defeat
-    // screen."): the castle starts to fall, and a beat later the sign comes up over it while it keeps crumbling underneath; the
-    // results wait for whichever ends last.
-    let castleFall = null;
-    if(m.winner===1 && p2dead && m.forcedWinner==null && m.mode!=='sandbox'){ try{ castleFall = castleCrumble(hqTileEl('B')).catch(()=>{}); m._crumbling = 'B'; await sleep(380); }catch(e){} }
-    else if(m.winner===2 && p1dead && m.forcedWinner==null && m.mode!=='sandbox'){ const h = {wait:0}; fxHook('castleFallMine', hqTileEl('A'), h); if(h.wait){ castleFall = sleep(h.wait); m._crumbling = 'A'; await sleep(Math.min(h.wait, 380)); } } // 2026-10-15: your own castle sinks (FX.C)
-    if(m.mode!=='sandbox') await showEndSign(m);
-    if(castleFall){ await castleFall; if(m._crumbling) noteCastleGone(m._crumbling); m._crumbling = null; } // 2026-10-24 (BV): it stays down
+    await fightFallAndSign(m, p1dead, p2dead);
     m.over = true; expQuestSay();
     if(!m.duel) try{ cos2FightEnd(m); }catch(e){} // 2026-12-02 (package PERSONAL2): profile stats (damage done / taken ...) and the skirmish drop, before the card tally takes m._csEv
     if(!m.duel) try{ recordCardStatsForMatch(m); }catch(e){} // 2026-10-17 (card stats): this match's numbers per card, tallied when the browser is idle
@@ -75184,7 +75235,7 @@ document.addEventListener('click', e=>{ const b = e.target && e.target.closest &
   if(k === 'open') return duelOpen(); if(!DUEL) return; if(k === 'x') return duelStop(); if(k === 'send') return duelShare(); if(k === 'reload') return bwCleanReload();
   if(k === 'fight' || k === 'retry'){ duelListen(); duelRender(); } });
 window.addEventListener('pagehide', ()=>{ const m = matchState; if(m && m.duel && !m.over) try{ liveMatchSub.send({type:'broadcast', event:'abandon', payload:{}}); }catch(e){} }); // a closed page tells the friend
-document.addEventListener('visibilitychange', ()=>{ const m = matchState; if(document.hidden || !m || m.mode !== 'liveRanked' || m.over) return; duelSeen = Date.now(); if(m.liveRole === 'peer') p3SendLook(liveMatchSub, false); }); // back from another app: the host sends the board again
+document.addEventListener('visibilitychange', ()=>{ const m = matchState; if(document.hidden && m && m._peerRound) m._peerRound.asked = 9, livePeerDone(m); /* MULTI2: nobody is looking: the board alone */ if(document.hidden || !m || m.mode !== 'liveRanked' || m.over) return; duelSeen = Date.now(); if(m.liveRole === 'peer') p3SendLook(liveMatchSub, false); }); // back from another app: the host sends the board again
 if(duelAsked) setTimeout(()=>{ if(duelAsked.bad) showToast(TX('ui.multi1-badlink'), 'warn'); else duelOpen(duelAsked); }, 0);
 // MULTI1:END
 
