@@ -1,3 +1,8 @@
+## 2027-01-01 Package FUN2: one theme card each for Rabbits, Pounce, Swarm and Whales (proposal, nothing in the game changes)
+- **Found:** a good plain card does nothing for an old theme; one that rewards staying on theme does. One Warren Scout with Kin Rally 2 takes a Rabbit deck from 4% to 11%.
+- **Proposed** (FUN2-1): Sperm Whale Elder on Map 25, Warren Scout 27, Lynx 28, Swarm Matriarch 29, all inside the budget. In a trial with the cards players really collect, decks built for fun win 9.8% on Maps 31-40 (now 7.7) and the Map reference's road stays the same on all 315 fights.
+- **Tools:** `tools/fun2/theme_card_2027_01_01.js` (one card in a theme's deck, on GitHub), `tools/fun2/apply_2027_01_01.py` (the proposal; `--apply` writes it). Read first: `docs/knowledge/theme-support.md`.
+
 ## 2027-01-01 Package RELFIX5: a guide you can leave
 - **Players:** Escape closes the road's "Tap T-2" guide at once (it had no button for 12 s and Escape did nothing). It comes back with the next visit to the road, not with the next tap, and no longer stays on the screen over the village or another fight.
 - **Tests:** `firsthour2b` checks all three. `a11y1208` had met that guide in its fight. `dungeonq1` waits for the second half of the German words before it goes offline (OPT19, OPT21).
