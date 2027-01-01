@@ -48951,8 +48951,8 @@ function vis4ShieldBreak(el){
 }
 function vis4PatchShieldFx(){ try{ if(!(window.FX && FX.A) || FX.A.__vis4) return; FX.A.__vis4 = true;
   const at = ()=> matchState && matchState.resolving ? (()=>{ const am = animMs(); return am.windup + am.impactPad; })() : 0;
-  FX.A.shieldFlare = function(el){ const ms = at(); setTimeout(()=> vis4ShieldHit(el), ms); return new Promise(r=> setTimeout(r, ms + 700)); };
-  FX.A.shieldShatter = function(el){ const ms = at(); setTimeout(()=> vis4ShieldBreak(el), ms); return new Promise(r=> setTimeout(r, ms + 800)); }; }catch(e){} }
+  FX.A.shieldFlare = function(el){ const ms = at(); setTimeout(()=> v3Has() || vis4ShieldHit(el), ms); return new Promise(r=> setTimeout(r, ms + 700)); };
+  FX.A.shieldShatter = function(el){ const ms = at(); setTimeout(()=> v3Has() || vis4ShieldBreak(el), ms); return new Promise(r=> setTimeout(r, ms + 800)); }; }catch(e){} }
 setTimeout(vis4PatchShieldFx, 0);
 // 2026-10-30 (package UI4, V2; owner 10:34: "Remove the lightning effect when hitting the shielded bramble."): FX.C.castleShield drew a glowing
 // hex dome over the bramble that flickered (opacity yoyo over a conic "spoke" gradient), which read as electricity. Replaced here (bound once, as
@@ -59412,14 +59412,14 @@ function statPillPulse(uid, dir, which){
   pill.classList.remove('stat-pump', 'stat-drain'); void pill.offsetWidth; pill.classList.add(cls);
   setTimeout(()=> pill.classList.remove(cls), 900);
 }
-function statChangeVfx(uid, dAtk, dHp){
+function statChangeVfx(uid, dAtk, dHp, quiet){
   const rc = matchState && matchState.replayCards && matchState.replayCards[uid];
   if(rc){ if(dAtk) rc.atk = Math.max(0, (rc.atk||0) + dAtk); if(dHp > 0){ rc.hp += dHp; rc.maxHp += dHp; } else if(dHp < 0){ rc.maxHp = Math.max(1, rc.maxHp + dHp); rc.hp = Math.max(1, Math.min(rc.hp, rc.maxHp)); } }
   try{ updateCardAtkDisplay(uid); }catch(e){} try{ updateCardHpDisplay(uid); }catch(e){}
   const el = boardCardEl(uid); if(!el) return;
-  const up = (dAtk||0) + (dHp||0) >= 0, fmt = n=> (n > 0 ? '+' : '−') + Math.abs(n);
-  const txt = [dAtk ? fmt(dAtk) + '⚔' : '', dHp ? fmt(dHp) + '❤' : ''].filter(Boolean).join(' ');
-  if(txt) floatText(el, txt, up ? 'gold stat-up' : 'debuff stat-down');
+  const v3 = quiet ? 0 : vrLook('statUp', el, {atk: dAtk, hp: dHp}), one = !dAtk || !dHp || dAtk === dHp; // 2027-01-02 (VFXRUN3): gold and red chevrons climb the picture; quiet: another look has the card
+  const say = (n, ic)=>{ if(n && el.isConnected) floatText(el, (n > 0 ? '+' : '−') + Math.abs(n) + (v3 && one && n > 0 ? '' : ic), n > 0 ? 'gold stat-up' + (v3 ? ' v3up' : '') : 'debuff stat-down', {noIcon: true}); }; // one number at a time ("⚔❤ +1 +1" ran under the next card)
+  if(one) say(dAtk || dHp, dAtk === dHp ? '⚔❤' : dAtk ? '⚔' : '❤'); else { say(dAtk, '⚔'); setTimeout(()=> say(dHp, '❤'), 260); }
   if(dAtk) statPillPulse(uid, dAtk > 0 ? 'up' : 'down', 'atk');
   if(dHp) statPillPulse(uid, dHp > 0 ? 'up' : 'down', 'hp');
 }
@@ -60094,14 +60094,14 @@ function sixthPassVfx(ev){
   }
   if(ev.type==='statusFx' && ev.kind==='unitShield'){
     const rc = rcs[ev.targetUid]; if(rc) rc.shield = ev.total; try{ updateCardStatusDisplay(ev.targetUid); }catch(e){} try{ SoundKit.shieldTone(); }catch(e){} // 2026-11-18 (FXAUD2): was silent
-    const el = boardCardEl(ev.targetUid); if(el){ try{ floatText(el, '💠 +' + ev.amount, 'buff'); }catch(e){} if(F && F.shieldUp) try{ F.shieldUp(el, {}); }catch(e){} }
+    const el = boardCardEl(ev.targetUid); if(el){ const v3 = vrLook('shieldPix', el, {n: ev.amount}); /* 2027-01-02 (VFXRUN3): a crest and plates inside the picture, the number on the crest */ try{ v3 ? floatText(el, '+' + ev.amount, 'v3sh', {noIcon: true}) : floatText(el, '💠 +' + ev.amount, 'buff'); }catch(e){} if(!v3 && F && F.shieldUp) try{ F.shieldUp(el, {}); }catch(e){} }
   }
   if(ev.type==='shieldSoak'){
     // 2026-10-27 (package VIS4, K7): the number and the float wait for the blow (vis4PatchShieldFx above has the look wait too)
     vis4PatchShieldFx(); const am = animMs(), at = matchState.resolving ? am.windup + am.impactPad : 0;
     const rc = rcs[ev.uid]; if(rc) rc.shield = ev.left;
     setTimeout(()=>{ try{ updateCardStatusDisplay(ev.uid); }catch(e){}
-      const el = boardCardEl(ev.uid); if(el) try{ floatText(el, ev.left ? '💠 -' + ev.soaked : '💠 Shield breaks', 'debuff'); }catch(e){}
+      const el = boardCardEl(ev.uid), v3 = vrLook('shieldPix', el, {how: ev.left ? 'hit' : 'break', n: ev.soaked}); if(el) try{ if(v3) floatText(el, '-' + ev.soaked, 'v3sh', {noIcon: true}); else floatText(el, ev.left ? '💠 -' + ev.soaked : '💠 Shield breaks', 'debuff'); }catch(e){} // VFXRUN3: a break that is seen needs no words (they lay on the next card)
       try{ ev.left ? SoundKit.shield() : SoundKit.iceShatter(); }catch(e){} }, at); // 2026-11-19 (package VFX2): a unit's soak and break were silent (the castle's had these two)
   }
   // 2026-10-16 (user: "The chain lightning & electricity arced damage should come from that itself! And the damage should be lightning damage, not physical damage."): the 'electricity' event only notes the chain (attacker, the struck unit); the bolt is drawn by the arc's own hit (and the
@@ -60257,12 +60257,12 @@ function eighthPassVfx(ev){
   if(ev.type === 'reflect'){ const d = el(ev.fromUid), a = el(ev.targetUid); if(d) F.mirrorFlash(d, a); }
   if(ev.type === 'sap' && skillFxOnce('sap' + ev.attUid)){ const to = el(ev.attUid), from = el(matchState._lastHitOf && matchState._lastHitOf[ev.attUid]); if(to && from) F.lifeDrain(from, to); }
   if(ev.type === 'heal' && ev.attUid != null && ev.attUid !== ev.targetUid && fxOf(ev.attDefId).bloom && skillFxOnce('bloom' + ev.attUid)){ const t = el(ev.targetUid); if(t) F.bloomPollen(el(ev.attUid), t); }
-  if(ev.type === 'revive'){ const t = el(ev.uid); if(t) F.reviveRise(t); }
+  if(ev.type === 'revive' && !v3Has()){ const t = el(ev.uid); if(t) F.reviveRise(t); }
   if(ev.type === 'render'){ const t = el(ev.targetUid); if(t) at(animMs().windup, ()=> F.curseDrain(t)); }
   if(ev.type === 'curseTick' && skillFxOnce('curse' + ev.uid)){ const t = el(ev.uid); if(t) F.curseDrain(t); }
   if(ev.type === 'frenzy' && !(ev.desperado && window.FX && FX.V && FX.V.lastStand) /* 2026-12-09 (package VFXG): Desperado's last stand replaces Frenzy's 💢 (and its tile filter) */ && !(ev.coffee && window.FX && FX.V && FX.V.coffeeJolt) /* VFXH: Coffee's cup */ && skillFxOnce('frenzy' + ev.attUid)){ const t = el(ev.attUid); if(t) F.rageFlare(t); }
   if(ev.type === 'gash' && F.bleedDrip && !(window.FX && FX.V && FX.V.owns && FX.V.owns(ev))){ const t = el(ev.targetUid); if(t) F.bleedDrip(t); }           // reused: Gash's opening cut; 2026-11-27 (VFX2): FX.V.gashBleed instead
-  if(ev.type === 'spawn' && ev.kind !== 'lupus' /* EXLUPUS1: a moon, not a portal (SkillFX.lupusTurn) */ && ev.cause !== 'shieldCall' && ev.kind !== 'bloom' /* BL: its own bloom */ && ev.kind !== 'bulwark' /* FX6: it rises, no portal */ && ev.kind !== 'brood' /* FX10: silk (SkillFX.broodDrop) */ && ev.kind !== 'muster' /* SKILLS3: it comes from the hand */ && !(ev.fossil && fx1206Draws()) /* FX1206: a Fossil is dug up, no portal */ && !(window.FX && FX.C && FX.C.ownsSpawn && FX.C.ownsSpawn(ev)) && !(window.FX && FX.V && FX.V.owns && FX.V.owns(ev)) /* 2026-11-27 (VFX2): Progeny / Offspring burst from a brood pod (FX.V.broodBurst) */){ const uids = (ev.uids || (ev.placements||[]).map(p=> p.uid) || []).slice(0, 4);
+  if(ev.type === 'spawn' && ev.kind !== 'lupus' /* EXLUPUS1: a moon, not a portal (SkillFX.lupusTurn) */ && !(ev.kind === 'revive' && v3Has()) /* VFXRUN3: v3Arise */ && ev.cause !== 'shieldCall' && ev.kind !== 'bloom' /* BL: its own bloom */ && ev.kind !== 'bulwark' /* FX6: it rises, no portal */ && ev.kind !== 'brood' /* FX10: silk (SkillFX.broodDrop) */ && ev.kind !== 'muster' /* SKILLS3: it comes from the hand */ && !(ev.fossil && fx1206Draws()) /* FX1206: a Fossil is dug up, no portal */ && !(window.FX && FX.C && FX.C.ownsSpawn && FX.C.ownsSpawn(ev)) && !(window.FX && FX.V && FX.V.owns && FX.V.owns(ev)) /* 2026-11-27 (VFX2): Progeny / Offspring burst from a brood pod (FX.V.broodBurst) */){ const uids = (ev.uids || (ev.placements||[]).map(p=> p.uid) || []).slice(0, 4);
     // 2026-10-25 (package FIX3, F5, owner #17: "cards played disappear then appear again at the end of the round - no it's just tokens"): the
     // portal pops the new token's tile from 30% opacity, 140 ms (+60 per token) after the spawn, when the token has already landed at full
     // opacity: it showed, dropped to 30% and faded back in (seen headless: a 145-170 ms dip on a Brood token). The portal now plays over the
@@ -60278,11 +60278,11 @@ function eighthPassVfx(ev){
     const sw = Object.keys(matchState.replayCards || {}).filter(u=>{ const rc = matchState.replayCards[u]; return rc && rc.hp > 0 && fxOf(rc.defId).swimmer; }).slice(0, 6);
     sw.forEach((u, i)=> at(350 + i*70, ()=>{ const x = el(u); if(x) F.splash(x); })); }
   if(ev.type === 'grace' && ev.uid != null && skillFxOnce('grace' + ev.uid)){ const t = el(ev.uid); if(t) F.prayerLight(t); }
-  if(ev.type === 'namedBuff' && !(ev.broodkeeper && window.FX && FX.V && FX.V.broodTend) /* 2026-12-09 (package VFXH): Broodmother's web replaces the shared aura */ && (ev.amount||0) + (ev.amount2||0) > 0 && (ev.amount > 0 || fxAtLeast('med'))){ const t = el(ev.targetUid); if(t) F.espritAura(t); } // 2026-11-18 (package FXAUD2): an HP-only buff (Armourer) skips the 29 ms aura at Effects Low
+  if(ev.type === 'namedBuff' && !v3Has() /* VFXRUN3: statChangeVfx */ && !(ev.broodkeeper && window.FX && FX.V && FX.V.broodTend) /* 2026-12-09 (package VFXH): Broodmother's web replaces the shared aura */ && (ev.amount||0) + (ev.amount2||0) > 0 && (ev.amount > 0 || fxAtLeast('med'))){ const t = el(ev.targetUid); if(t) F.espritAura(t); } // 2026-11-18 (package FXAUD2): an HP-only buff (Armourer) skips the 29 ms aura at Effects Low
   if(ev.type === 'statusFx'){
     const t = el(ev.targetUid), self = el(ev.attUid), k = ev.kind;
     if(STATUS_ORBIT[k] && t) F.stunStars(t, {glyph: STATUS_ORBIT[k]});
-    else if(k === 'freeze' && t){ if(!ui31WasFrozen(ev, matchState && matchState.replayCards && matchState.replayCards[ev.targetUid], t)) F.freezeEncase(t); } // UI31 (2026-11-07): a unit frozen again gets only the blue fade (the status handler)
+    else if(k === 'freeze' && t){ if(!v3Has() && !ui31WasFrozen(ev, matchState && matchState.replayCards && matchState.replayCards[ev.targetUid], t)) F.freezeEncase(t); } // UI31 (2026-11-07): a unit frozen again gets only the blue fade (the status handler)
     else if((k === 'sleep' || k === 'coffeeCrash') && t) F.sleepZzz(t);
     else if(k === 'paralyze' && t) F.paralyzeSpark(t);
     else if((k === 'corrode' || k === 'ichor') && t) F.acidCorrode(t);
@@ -60297,7 +60297,7 @@ function eighthPassVfx(ev){
     else if(k === 'counter' && self && t) F.parry(self, t);
     else if(k === 'tailwind' && t) F.gust(t, {dir: ev.side === 'A' ? 1 : -1});
     else if(k === 'swimmer' && t) F.splash(t);
-    else if((k === 'esprit' || k === 'grit') && self && skillFxOnce(k + ev.attUid)) F.espritAura(self);
+    else if((k === 'esprit' || k === 'grit') && self && skillFxOnce(k + ev.attUid)){ if(!vrLook('statUp', self, {atk: ev.amount, hp: ev.hp})) F.espritAura(self); }
     // (inspired: PL2's own burst over the inspirer, pl2InspireFx; the aura on each ally is gone, 2026-10-25)
     else if(k === 'berserk' && self) F.rageFlare(self);
   }
@@ -62468,6 +62468,8 @@ function cd1IsSlam(ev, kill){ const d = (ev && ev.dmg) || 0; return !!(ev && ev.
 function cd1StopMs(dmg, kill){ const d = dmg || 0; return (d >= 8 ? Math.min(150, 110 + (d - 8)*8) : d >= 4 ? 80 : 50) + (kill ? 15 : 0); }
 // VFXRUN1: one of FX.V's section 18 looks, or 0 (Effects None, reduced motion, a hidden tab, the late file not in yet): the caller then keeps the plain look
 function vrLook(k, el, o){ try{ const V = window.FX && FX.V; return el && V && V[k] && !document.hidden && fxAtLeast('low') && !reducedMotion() ? V[k](el, Object.assign({level: fxLevel(), speed: vfx7Speed()}, o)) : 0; }catch(e){ return 0; } }
+const v3Has = ()=> !!(window.FX && FX.V && FX.V.shieldPix); // VFXRUN3: its looks are in, the older soft ones step aside (they stay for the moment before the effect files have loaded)
+function v3Arise(el, c, lands){ return vrLook('arise', el, {lands, w: vrWeight(c && (c.maxHp || c.hp) || 0), ground: vrGround()}); }
 // 1 when the blow is a slam: a bigger number and the field's kick (the stop and the flash are every blow's: vrBlow)
 function cd1Slam(ev, el, kill){
   if(!el || !cd1IsSlam(ev, kill)) return 0;
@@ -63192,7 +63194,7 @@ function renderVfxForEvent(ev){
         // 2026-11-17 (package FX14, owner: "The arrows — blood etc — do they look nice?"): a drawn, fletched arrow on an arc, the variant in its
         // fletching, trail and impact (FX.H.arrowShot: plain, flaming, ice, bleed, venom; Twin Shot arcs each way, Volley plunges, a dodge sails past)
         else if(!pa.odd && window.FX && FX.H && FX.H.arrowShot && fxLevel() !== 'none' && FX.H.arrowShot(shooter || hqTileEl(ev.side), targetEl, {variant: FX.H.arrowVariant(pa, (getCardDefs()[ev.attDefId] || {}).effects), draw: arrowWind, flight: arrowFlightMs(),
-          miss: ev.type === 'evaded', twin: pa.twin, plunge: pa.volley, archer: pa.archer, castle: ev.type === 'hitHQ'})){}
+          miss: ev.type === 'evaded', twin: pa.twin, plunge: pa.volley, archer: pa.archer, dmg: ev.dmg, castle: ev.type === 'hitHQ'})){}
         else if(window.SkillFX){ SkillFX.setImages(ARROW_PNG, FIRE_ARROW_PNG); SkillFX.bowShot(shooter || hqTileEl(ev.side), targetEl, {fire: pa.fire, draw: arrowWind, flight: arrowFlightMs(),
           light: (x, y, rgb, big)=>{ try{ const bfEl = document.getElementById('battlefieldEl'); if(battleWeather && battleWeather.flash && bfEl){ const b = bfEl.getBoundingClientRect(); battleWeather.flash((x - b.left)/b.width, (y - b.top)/b.height, rgb, big ? 0.9 : 0.55, big ? 0.5 : 0.3, big ? 800 : 500); } }catch(e){} }}); }
         else setTimeout(()=> spawnArrowProjectile(shooter || hqTileEl(ev.side), targetEl, pa.fire), arrowWind);
@@ -63460,7 +63462,7 @@ function renderVfxForEvent(ev){
     if(ev.kind==='hugeLock') bloom2HugeLockFx(ev, el); // BLOOM2 (2026-12-12): a Huge unit took this turn's play
     if(ev.kind==='poison'){ if(ev.via === 'barbs' && SoundKit.barbsSting) SoundKit.barbsSting(); else SoundKit.poisonApply(); /* 2026-12-09 (package VFXH): Poison Barbs' sting (SFX4's cue, which waited on a Thorns event barbs never send); its look is FX.V.barbsPrick */ if(el) floatText(el, TX('ui.en7-float-poison', {n: ev.amount}), 'poison') /* EN7 (2026-10-24, owner 13:12 #7): "🤢N", was "+N☠"; PL2 (2026-10-25, owner 00:02 #4): "☠N" */; if(rc) rc.poison = (rc.poison||0) + ev.amount; }
     // 2026-10-14 (fourth pass): a freeze counter melts (the snowflakes fade with the last one), Nullify, Sacrifice.
-    if(ev.kind==='thaw'){ try{ SoundKit.thawTone(); }catch(e){} if(rc){ rc.frozen = Math.max(0, ev.left|0); if(!ev.left) rc.permafrost = 0; } if(el && !ev.left) floatText(el, '❄ Thawed', 'heal'); updateCardStatusDisplay(ev.targetUid); }
+    if(ev.kind==='thaw'){ try{ SoundKit.thawTone(); }catch(e){} if(rc){ rc.frozen = Math.max(0, ev.left|0); if(!ev.left) rc.permafrost = 0; } if(!ev.left) try{ SoundKit.iceFall(); }catch(e){} if(!vrLook('iceOut', el, {left: ev.left|0}) && el && !ev.left) floatText(el, '❄ Thawed', 'heal'); updateCardStatusDisplay(ev.targetUid); }
     if(ev.kind==='permafrost'){ if(rc) rc.permafrost = Math.max(0, ev.left|0); if(el) floatText(el, TX('ui.fb2-permafrost-float'), 'debuff'); try{ SoundKit.freezeChime(); }catch(e){} updateCardStatusDisplay(ev.targetUid); } // FROSTBITE2 (2026-12-24): laid by Ice Blast, and again as the round ends and the ice stays (held)
     if(ev.kind==='nullify'){ try{ SoundKit.stunTone(); }catch(e){} if(el){ floatText(el, '🚫 Nullified', 'debuff'); el.classList.remove('nullify-flash'); void el.offsetWidth; el.classList.add('nullify-flash'); setTimeout(()=> el.classList.remove('nullify-flash'), 700); } }
     if(ev.kind==='sacrificed'){ const se = boardCardEl(ev.attUid); if(se){ floatText(se, '🦷 Sacrifice', 'debuff'); se.classList.add('sac-chomp'); setTimeout(()=> se.classList.remove('sac-chomp'), 700); } }
@@ -63515,7 +63517,7 @@ function renderVfxForEvent(ev){
     // Elemental status effects (2026-09-16): Frozen (cold), Asleep (poison), Paralyzed (acid),
     // Stun-on-hit (heat, reuses the existing stunOnHit->'stun' visual below).
     else if(ev.kind==='freeze'){ // UI31 (2026-11-07, owner 10:25 #4): the full effect only when the unit was not frozen; frozen again: a short blue fade
-      if(ui31WasFrozen(ev, rc, el)) ui31FrostRefresh(el); else { SoundKit.freezeChime(); if(el){ shakeEl(el); floatText(el, '❄ Frozen', 'debuff'); } }
+      if(ui31WasFrozen(ev, rc, el)) ui31FrostRefresh(el); else { SoundKit.freezeChime(); if(el){ shakeEl(el); if(!vrLook('iceIn', el)) floatText(el, '❄ Frozen', 'debuff'); } } // VFXRUN3: the ice and the card's own chip say it; the word lay on the next card
       if(rc) rc.frozen = (rc.frozen||0) + 1; }
     else if(ev.kind==='sleep'){ SoundKit.sleepTone(); if(el) floatText(el, '💤 Asleep', 'debuff'); if(rc) rc.asleep = ev.left != null ? ev.left : (rc.asleep||0) + 1; } // ev.left: the capped Sleep stack (2026-10-18)
     else if(ev.kind==='paralyze'){ SoundKit.paralyzeBuzz(); if(el){ shakeEl(el); floatText(el, '⚡ Paralyzed', 'debuff'); } if(rc) rc.paralyzed = (rc.paralyzed||0) + 1; }
@@ -63610,8 +63612,8 @@ function renderVfxForEvent(ev){
     if(el){ shakeEl(el); floatText(el, '💣 Boom!', 'debuff'); } // 💣 Explode's icon (2026-10-22, GD: 💥 is the crit mark now)
   }
   if(ev.type==='namedBuff'){
-    if(ev.broodkeeper && SoundKit.broodTend) SoundKit.broodTend(); else SoundKit.buffUp(); // 2026-12-09 (package VFXH): Broodmother's own cue; its look is FX.V.broodTend
-    statChangeVfx(ev.targetUid, ev.amount||0, ev.amount2||0);
+    if(ev.broodkeeper && SoundKit.broodTend) SoundKit.broodTend(); else if(ev.amount + (ev.amount2 || 0) >= 6) SoundKit.growthSwell(); else SoundKit.buffUp(); // 2026-12-09 (package VFXH): Broodmother's own cue; its look is FX.V.broodTend
+    statChangeVfx(ev.targetUid, ev.amount||0, ev.amount2||0, !!ev.broodkeeper);
   }
   if(ev.type==='thorns'){
     SoundKit.thornsTone(); flashDmg(ev.targetUid, ev.dmg, false); // 2026-12-07 (SFX1207): its own cue (was the armour clang)
@@ -63851,10 +63853,10 @@ function renderVfxForEvent(ev){
     updateCardHpDisplay(ev.uid); try{ updateCardAtkDisplay(ev.uid); }catch(e){} // ENG9 (2026-10-26, owner G4: "Decay didn't [lower] its Attack"): the Attack badge shows Decay's loss at once (it waited for the next full render)
   }
   if(ev.type==='revive'){
-    SoundKit.buffUp(); const el = boardCardEl(ev.uid);
-    const rc = matchState && matchState.replayCards && matchState.replayCards[ev.uid];
+    const el = boardCardEl(ev.uid);
+    const rc = matchState && matchState.replayCards && matchState.replayCards[ev.uid], v3 = v3Arise(el, rc); v3 ? SoundKit.growthSwell() : SoundKit.buffUp(); // VFXRUN3: eyes in the dark, light from its foot, a jump
     if(rc){ rc.hp = 1; rc.poison = 0; rc.stunned = false; rc.revivedOnce = true; } // 2026-10-17: its Revive is spent (the mark goes, the line reads used)
-    if(el){ floatText(el, '✨ Revived!', 'gold'); el.classList.remove('has-wings', 'has-revive'); el.querySelectorAll('.angel-wings, .revive-mark').forEach(x=> x.classList.add('is-spending')); el.querySelectorAll('.ab-revive').forEach(x=> x.classList.add('is-used')); }
+    if(el){ if(!v3) floatText(el, '✨ Revived!', 'gold'); el.classList.remove('has-wings', 'has-revive'); el.querySelectorAll('.angel-wings, .revive-mark').forEach(x=> x.classList.add('is-spending')); el.querySelectorAll('.ab-revive').forEach(x=> x.classList.add('is-used')); }
     updateCardHpDisplay(ev.uid); updateCardStatusDisplay(ev.uid);
   }
   if(ev.type==='death'){ SoundKit.at(boardCardEl(ev.uid), ()=>{ SoundKit.death(); if(!ev.revives) deathVfx(ev.uid); }); /* 2026-10-19 (package RV): no topple for a unit about to revive */ try{ maybeBark(ev.uid, 'death'); }catch(e){} maybeSpeak(ev.uid, 'onDeath'); maybeEmote(ev.uid, 'death');
@@ -63867,6 +63869,7 @@ function renderVfxForEvent(ev){
   // that changed slot, including this one — so this just needs its own light cue.
   if(ev.type==='collapseIn'){ SoundKit.shift(); }
   if(ev.type==='spawn' && ev.kind==='bloom'){ try{ bloomCopyVfx(ev.nearUid, ev.uids && ev.uids[0]); }catch(e){} } // BL (2026-10-23): the copy blooms in (no summon portal)
+  if(ev.type==='spawn' && ev.kind==='revive' && !(ev.fossil && fx1206Draws())) (ev.uids || []).forEach((u, i)=> setTimeout(()=>{ if(v3Arise(boardCardEl(u), currentCardByUid(u), true)) try{ SoundKit.growthSwell(); }catch(e){} }, 140 + i*60)); // VFXRUN3: out of the graveyard
   if(ev.type==='spawn'){ if(ev.cause==='shieldCall'){ try{ SoundKit.shieldDrop(); }catch(e){} setTimeout(()=>{ const el = boardCardEl(ev.uids && ev.uids[0]); if(el){ try{ if(window.SkillFX && SkillFX.shieldDrop) SkillFX.shieldDrop(el); }catch(e){} try{ floatText(el, '🛡️ Shield Call', 'buff'); }catch(e){} } }, 60); } else if(ev.kind === 'lupus'){} /* EXLUPUS1: its howl comes with its look */ else if(ev.kind === 'bulwark') SoundKit.constructTone(); /* 2026-11-12 (FX6) */ else if(ev.kind === 'brood') SoundKit.silkDrop(); /* 2026-11-13 (FX10) */ else if(ev.kind === 'muster'){ SoundKit.play(); const el = ev.byUid != null && boardCardEl(ev.byUid); if(el) try{ floatText(el, '🎺 ' + TX('ui.act-muster'), 'buff'); }catch(e){} } /* SKILLS3 */ else SoundKit.buzz();
     if(ev.cause === 'onDeathSpawn' && ev.kind !== 'crystal' && ev.kind !== 'relic' && ev.kind !== 'lupus'){ const u0 = (ev.placements && ev.placements[0] && ev.placements[0].uid) != null ? ev.placements[0].uid : (ev.uids || [])[0]; /* FX6: Spawn on death: bugs crawl out of the first token */ if(u0 != null) setTimeout(()=>{ try{ bugCrawlVfx(boardCardEl(u0)); }catch(e){} }, 200); } }
   // Floating-number coverage audit (2026-09-18, "every action that changes a number... should
@@ -63981,7 +63984,7 @@ function renderVfxForEvent(ev){
   // with drifting spores clings to it while the bonus lasts (the .phase-aura class from boardCardHTML keeps it on).
   if(ev.type==='statusFx' && (ev.kind==='phaseGrow' || ev.kind==='phaseFade')){
     const grow = ev.kind==='phaseGrow';
-    statChangeVfx(ev.attUid, ev.amount||0, ev.hp||0);
+    statChangeVfx(ev.attUid, ev.amount||0, ev.hp||0, true);
     try{ if(grow) SoundKit.growthSwell(); }catch(e){}
     const el = boardCardEl(ev.attUid);
     if(el){ el.classList.toggle('phase-aura', grow); el.classList.toggle('phase-night', ev.phase==='night'); if(grow){ el.classList.remove('phase-burst'); void el.offsetWidth; el.classList.add('phase-burst'); setTimeout(()=> el.classList.remove('phase-burst'), 1400); } }

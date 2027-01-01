@@ -3014,4 +3014,45 @@ function idlTick(){ IDL.t = 0; const m = typeof matchState !== 'undefined' ? mat
   const L = busy ? [] : [...rowCards(true), ...rowCards(false)].filter(c=> c !== IDL.last && idlKind(c.getAttribute('data-defid')) && !c.matches('.is-frozen, .is-stunned, .is-asleep, .is-paralyzed, .is-fogged, .is-caged, .ghost-preview')); if(L.length) M.idleBeat(IDL.last = L[Math.floor(Math.random()*L.length)]);
   IDL.t = setTimeout(idlTick, 8000 + Math.random()*7000); }
 { const was = M.hooks.boardRendered; M.hooks.boardRendered = (m, env)=>{ was(m, env); M.idleSync(env); }; }
+css('vr3', `.dmg-float.v3sh{--g1:#ffffff; --g2:#a9dcff; --edge:#0b2444;} .dmg-float:is(.v3sh, .v3up) .df-burst{display:none;}`);
+const v3K = n=> n >= 6 ? 3 : n >= 3 ? 2 : 1;
+const v3Film = (W, H, n, paint)=> ({W, H, ax: 0, ay: 0, f: Array.from({length: n}, (_, t)=>{ const a = new Array(W*H).fill(0); paint(t, (x, y, c)=>{ x = Math.round(x); y = Math.round(y); if(x >= 0 && y >= 0 && x < W && y < H) a[y*W + x] = c; }); return a; })});
+const v3Crest = k=>{ const o = [], h = k + 2; for(let y = -k; y <= h; y++){ const u = (y + k)/(h + k), w = u < .45 ? k : k*(1 - Math.pow((u - .45)/.55, 1.7)); for(let x = -k; x <= k; x++){ if(Math.abs(x) > w + .3) continue; const edge = Math.abs(x) > w - .7 || y === -k || y === h;
+  o.push([x, y, edge ? '#173a63' : Math.abs(x) < .6 || y === -Math.round(k*.3) ? '#f4fbff' : x < 0 ? '#8fd0ff' : '#4b94dc']); } } return o; };
+function v3Shield(W, H, s, k, how){
+  const C = v3Crest(6 + k), cx = W >> 1, cy = Math.round(H*.38), T = k + 1, rn = vrRnd(s), P = W + H - 2, off = Array.from({length: 2*P}, ()=> [rn(), rn()]);
+  const plate = (p, part, pal, fall)=>{ for(let d = 0; d < T; d++) for(let i = 0; i < 2*P; i++){ const top = i < W, bot = i >= P && i < P + W, j = top ? i : bot ? i - P : i < P ? i - W : i - P - W, L = top || bot ? W : H - 2; if(j >= L || Math.min(j, L - 1 - j) > part*L/2 || (j + 3) % 7 === 0) continue;
+      const q = Math.floor(j/7), r = off[(q*5 + (top ? 0 : bot ? 9 : i < P ? 17 : 29)) % off.length], dy = fall ? fall*fall*(.5 + r[0]*.5) : 0, dx = fall ? (r[1] - .5)*fall*2.2 : 0; if(fall > 3 && (i + d) % 2) continue;
+      p((top || bot ? j : i < P ? W - 1 - d : d) + dx, (top ? d : bot ? H - 1 - d : j + 1) + dy, pal[d === 0 ? 0 : d === T - 1 ? 2 : 1]); } };
+  const B = ['#dff3ff', '#6db4ee', '#2c62a2'], L = ['#ffffff', '#ffffff', '#bfe6ff'], D = ['#9fc4e0', '#4b7fae', '#204a78'], crest = (p, f, dy, z)=> C.forEach(([x, y, c], i)=>{ if(z && (x + y + i) % 2) return; p(cx + x, cy + y + (dy || 0), f || c); });
+  if(how === 'up') return v3Film(W, H, 7, (t, p)=>{ if(t < 6) plate(p, [.15, .4, .8, 1, 1, 1][t], t === 2 ? L : B); else plate(p, .45, D); if(t < 5) crest(p, t === 1 ? '#ffffff' : 0, [-4, 0, 1, 0, 0][t]); else if(t === 5) crest(p, 0, 0, 1);
+    if(t === 3 || t === 4) for(let y = 0; y < H; y++) for(let d = 0; d < 2; d++) if((y + d) % 3) p(W*(t === 3 ? .28 : .72) + (H/2 - y)*.35 + d, y, '#ffffff'); });
+  if(how === 'hit') return v3Film(W, H, 4, (t, p)=>{ plate(p, [1, 1, .8, .4][t], t ? t < 3 ? B : D : L); if(t < 3) crest(p, t ? 0 : '#ffffff', t === 1 ? 1 : 0, t === 2); });
+  const g = (x, y)=> (x < (y % 4 < 2 ? 0 : 1) ? 0 : 1) + (y < (x % 3 ? 0 : 1) ? 0 : 2);
+  return v3Film(W, H, 7, (t, p)=>{ if(t < 2){ plate(p, 1, t ? B : L); crest(p, t ? 0 : '#ffffff'); if(t) C.forEach(([x, y])=>{ if(g(x + 1, y) !== g(x, y) || g(x, y + 1) !== g(x, y)) p(cx + x, cy + y, '#0d2440'); }); return; }
+    const u = t - 1; plate(p, 1, u < 3 ? B : D, u); C.forEach(([x, y, c], i)=>{ const q = g(x, y); if(u > 3 && (i + u) % 2) return; p(cx + x + (q % 2 ? 1 : -1)*u*1.7, cy + y + (q > 1 ? 1 : -.6)*u + u*u*.45, c); }); });
+}
+const V3_SH = {up: [40, 50, 60, 80, 80, 70, 60], hit: [60, 70, 70, 60], break: [50, 70, 60, 60, 60, 60, 60]};
+M.shieldPix = (el, o)=>{ o = o || {}; const how = V3_SH[o.how] ? o.how : 'up', k = v3K(o.n || 1); return artFilm(el, o, 'sh' + how + k, (W, H, s)=> v3Shield(W, H, s, k, how), V3_SH[how]); };
+function v3Ice(W, H, s, how){ const rn = vrRnd(s), I = []; for(let x = -1, i = 0; x < W; i++){ const w = 6 + Math.round(rn()*2); I.push({x, w, L: H*(i % 2 ? .28 : .52)*(.85 + rn()*.35), up: 0, d: rn()}); x += w - 1; } for(let x = -2, i = 0; x < W; i++){ const w = 7 + Math.round(rn()*2); I.push({x, w, L: H*(i % 2 ? .3 : .42)*(.85 + rn()*.3), up: 1, d: rn()}); x += w - 1; }
+  const cicle = (p, z, L, a, b, dy, thin)=>{ for(let r = Math.floor(a*L); r < b*L; r++){ const h = z.w*(1 - r/Math.max(1, L)), x0 = Math.round(z.x + (z.w - h)/2), x1 = Math.round(z.x + (z.w + h)/2), y = (z.up ? H - 1 - r : r) + dy; if(thin && (r + dy) % 2) continue; for(let x = x0; x <= x1; x++) p(x, y, x === x1 && x1 > x0 ? '#3c86c6' : x === x0 ? '#ffffff' : '#c3e8fb'); } };
+  const tint = (p, a)=>{ for(let y = 0; y < H; y++) for(let x = 0; x < W; x++) p(x, y, `rgba(150,212,255,${a})`); };
+  if(how === 'in') return v3Film(W, H, 7, (t, p)=>{ tint(p, [.3, .55, .5, .42, .36, .28, .15][t]); I.forEach(z=> cicle(p, z, z.L*[.25, .6, 1.12, 1, 1, 1, 1][t], 0, 1, 0, t === 6)); if(t === 3 || t === 4) for(let y = 0; y < H; y++) for(let d = 0; d < 2; d++) p(W*(t === 3 ? .25 : .78) + (H/2 - y)*.4 + d, y, '#ffffff'); });
+  const few = how === 'drip'; return v3Film(W, H, few ? 4 : 6, (t, p)=>{ if(t < 4) tint(p, few ? .2 : [.3, .24, .16, .08][t]); I.forEach((z, i)=>{ if(few && i % 3 || t > 4 && z.up) return; const cut = .35 + z.d*.25, u = Math.max(0, t - 1 - z.d), v = Math.max(0, t - 2.4 - z.d); cicle(p, z, z.L, 0, cut, z.up ? v*1.5 : v*v*1.6, t > 4); cicle(p, z, z.L, cut + (t ? 1.2/z.L : 0), 1, z.up ? u*1.6 : u*u*1.9, t > 3); });
+    if(t > 0) for(let i = 0; i < 6; i++){ const y = H*(.3 + (i*37 % 5)*.07) + t*t*1.1; p(W*(.1 + i*.16), y, '#ffffff'); p(W*(.1 + i*.16), y + 1, '#7cc4ee'); } }); }
+M.iceIn = (el, o)=> artFilm(el, o || {}, 'icein', (W, H, s)=> v3Ice(W, H, s, 'in'), [40, 50, 60, 80, 80, 80, 70]);
+M.iceOut = (el, o)=>{ o = o || {}; const few = o.left > 0; return artFilm(el, o, few ? 'icedrip' : 'iceout', (W, H, s)=> v3Ice(W, H, s, few ? 'drip' : 'out'), few ? [60, 70, 70, 60] : [50, 70, 60, 60, 60, 60]); };
+function v3Buff(W, H, s, a, h){ const L = [a && [a, h ? .27 : .5, ['#fffbe0', '#ffc02e', '#b8600c']], h && [h, a ? .73 : .5, ['#ffe9e4', '#ff5f5f', '#a3162a']]].filter(Boolean), two = L.length > 1; void s;
+  return v3Film(W, H, 7, (t, p)=> L.forEach(([n, x, col])=>{ const A = two ? 4 : 5 + n, th = two ? 3 : 2 + n, gap = th + 4, cx = W*x - .5;
+    if(t < 3) for(let i = 0; i < W*(two ? .5 : 1); i++) for(let j = 0; j < 4 - t; j++) p((x > .6 ? W/2 : 0) + i, H - 1 - j, `rgba(${col === L[0][2] && a ? '255,192,46' : '255,95,95'},${.9 - j*.22})`);
+    for(let c = 0; c < n; c++){ const y = H*[.86, .66, .46, .3, .18, .08, 0][t] + c*gap; for(let i = -A - 1; i <= A + 1; i++){ const d = Math.abs(i), rim = d > A, y0 = Math.round(y + d*.8); for(let q = -1; q <= th; q++){ if(t > 4 && (i + q + t) % (t > 5 ? 3 : 2)) continue; p(cx + i, y0 + q, rim || q < 0 || q === th ? VR_RIM : col[q === 0 ? 0 : q === th - 1 ? 2 : 1]); } } } })); }
+M.statUp = (el, o)=>{ o = o || {}; const a = o.atk > 0 ? v3K(o.atk) : 0, h = o.hp > 0 ? v3K(o.hp) : 0; return a || h ? artFilm(el, o, 'up' + a + h, (W, H, s)=> v3Buff(W, H, s, a, h), [40, 50, 60, 80, 90, 70, 60]) : 0; };
+function v3Arise(W, H, s){ const rn = vrRnd(s), E = ['#1a100c', '#2c1c12', '#3a2617'], M0 = Array.from({length: 9}, ()=> ({x: rn()*W, d: rn()*2, v: 2 + rn()*2})), ey = Math.round(H*.34), ex = Math.round(W*.14);
+  return v3Film(W, H, 8, (t, p)=>{ const top = [H + 2, H + 2, H + 2, H*.72, H*.4, H*.08, -3, -3][t];
+    for(let y = 0; y < H; y++) for(let x = 0; x < W; x++){ const z = vrNoise(x, y), e = top + Math.round(Math.sin(x*.9 + t*2)*1.2); if(y < e - 3) p(x, y, E[z < .5 ? 0 : z < .85 ? 1 : 2]); else if(y < e) p(x, y, '#ffb52e'); else if(y < e + 2) p(x, y, '#fffbe0'); else if(t > 2 && t < 6 && (x + y) % 2 && y < e + 7) p(x, y, '#ffe38a'); }
+    if(t < 5) [-1, 1].forEach(d=>{ const X = (W >> 1) + d*ex; for(let i = -1; i <= 1; i++) for(let j = 0; j < (t === 1 || t > 2 ? 2 : t === 2 ? 1 : 1); j++) if(t) p(X + i, ey + j, i ? '#ffd24a' : '#ffffff'); });
+    if(t > 2) M0.forEach((m, i)=>{ const y = H - (t - 2 - m.d*.4)*m.v*H/12; if(t === 7 && i % 2) return; p(m.x, y, '#fffbe0'); p(m.x, y + 1, '#ffc93c'); }); }); }
+M.arise = (el, o)=>{ o = o || {}; const sp = speedOf(o), ms = [50, 90, 50, 60, 60, 60, 70, 60]; if(!artFilm(el, o, 'arise', v3Arise, ms)) return 0; const t = tileOf(el), lift = 5 + 3*(o.w || 0);
+  if(t.animate) t.animate([{translate: '0 0', scale: '1 1'}, {translate: '0 2px', scale: '1.05 .93', offset: .38, easing: 'cubic-bezier(.2,.8,.4,1)'}, {translate: `0 ${-lift}px`, scale: '.97 1.05', offset: .68, easing: 'cubic-bezier(.6,0,.9,.5)'}, {translate: '0 0', scale: '1.05 .95', offset: .88}, {translate: '0 0', scale: '1 1'}], {duration: 560/sp});
+  if(!o.lands) later(()=>{ if(el.isConnected) M.land(el, {w: o.w, ground: o.ground, level: 'low', speed: o.speed}); }, 490/sp); return 1; };
 })(typeof window !== 'undefined' ? window : globalThis);

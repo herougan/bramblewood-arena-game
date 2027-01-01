@@ -2729,3 +2729,12 @@ Reduced motion and Effects None: the numbers, the battle log and the sounds stay
 - **In a match** (`SkillFX.lupusTurn`, event `spawn {kind:'lupus'}`): a full moon climbs out of the slot where the creature fell, three claws tear it from inside, fur flies, the wolf lands with its weight; 0.9 s, 12 elements, all gone after. Sound: the recorded wolf (`creatureCall('wolf')`), else `moonHowl`.
 - **On the power's page** (`expFxOf('moon')`, `.ex9-moon`): the moon climbs behind your card, the card shakes, the wolf it hides looks out. 1.2 s, then 0.95, then 0.75; a tap ends it.
 - **The sky's wheel** (`.ex-wheel`, 0.9 s, once a match) and **the road's card** (`.exr-card`, 0.5 s). Reduced motion and Effects None: still.
+
+## 2027-01-02 (package VFXRUN3): five more moments [small canvases stepped by transform]
+`bramblewood-fx-v.js` section 23 (`FX.V`), all in the card's `.ico` box but the arrow. Lab: `manifest/vfxrun3.js`.
+- ✅ **Shield** (`shieldPix`, `how: up | hit | break`, 0.44 / 0.26 / 0.42 s, three sizes): replaces FX's `shieldUp`, `vis4ShieldHit` / `vis4ShieldBreak` and `shieldBurst` in a fight; the number stands on the crest (`.v3sh`).
+- ✅ **Ice** (`iceIn` 0.46 s, `iceOut` 0.36 s, a drip for one counter less): replaces `SkillFX.freezeEncase` and `FX.B.thawDrip`; the standing frost on the card is as before.
+- ✅ **Buff** (`statUp`, 0.45 s, by amount): replaces `SkillFX.espritAura` for a named buff, Esprit and Grit.
+- ✅ **Back from the dead** (`arise`, 0.5 s, its landing by Health): replaces `SkillFX.reviveRise`, and the portal for `spawn {kind:'revive'}`.
+- ✅ **Arrow** (`FX.H.arrowShot`): pixel arrow and bow, size by damage, the flight as one animation on the compositor.
+- Low: every other frame. Reduced motion and None: the numbers, the words and the sounds.

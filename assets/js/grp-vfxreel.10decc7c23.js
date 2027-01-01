@@ -3773,6 +3773,16 @@ R({id:'fun-vfxrun2-leader', name:'A leader lands: the ring opens round him', are
 })(); }catch(e){ (window.BWREEL_BAD=window.BWREEL_BAD||[]).push("vfxrun2.js"+": "+e.message); }
 try{ (function(){
 (function(){
+const R = FXLAB.register, V = ()=> window.FX.V, mine = (ctx, i)=> ctx.board.mine[i == null ? 1 : i], foe = (ctx, i)=> ctx.board.foe[i == null ? 1 : i], on = (ctx, f, ms)=>{ f(); return ctx.wait(ms || 800); };
+R({id:'fun-vfxrun3-shield', name:'A Shield taken, hit, broken', area:'status', trigger:'unitShield, shieldSoak', stage:'board', inGameHook:'statusFx unitShield, shieldSoak: vrLook(shieldPix)', variants:[['up', 2, 'V3U2'], ['up', 8, 'V3U8'], ['hit', 3, 'V3SH'], ['break', 4, 'V3SB']].map(([how, n, key])=> ({key, label:how + ' ' + n, play:ctx=> on(ctx, ()=> V().shieldPix(mine(ctx), {how, n, level:'high'}))}))});
+R({id:'fun-vfxrun3-ice', name:'Frozen and thawed', area:'status', trigger:'statusFx freeze, thaw', stage:'board', inGameHook:'statusFx freeze: vrLook(iceIn), thaw: vrLook(iceOut)', variants:[{key:'V3IN', label:'frozen', play:ctx=> on(ctx, ()=> V().iceIn(foe(ctx), {level:'high'}))}, {key:'V3IO', label:'thawed', play:ctx=> on(ctx, ()=> V().iceOut(foe(ctx), {left:0, level:'high'}))}, {key:'V3ID', label:'one counter less', play:ctx=> on(ctx, ()=> V().iceOut(foe(ctx), {left:1, level:'high'}))}]});
+R({id:'fun-vfxrun3-buff', name:'A buff climbs', area:'status', trigger:'namedBuff', stage:'board', inGameHook:'statChangeVfx: vrLook(statUp)', variants:[[1, 1, 'V3B1'], [6, 0, 'V3BA'], [0, 4, 'V3BH']].map(([atk, hp, key])=> ({key, label:'+' + atk + '/+' + hp, play:ctx=> on(ctx, ()=> V().statUp(mine(ctx), {atk, hp, level:'high'}))}))});
+R({id:'fun-vfxrun3-arise', name:'Back from the dead', area:'board', trigger:'revive, spawn kind revive', stage:'board', inGameHook:'v3Arise: vrLook(arise)', variants:[{key:'V3R', label:'eyes, light, a jump', play:ctx=> on(ctx, ()=> V().arise(mine(ctx), {w:1, level:'high'}), 1100)}]});
+R({id:'fun-vfxrun3-arrow', name:'The pixel arrow', area:'board', trigger:'arrow, hit', stage:'board', inGameHook:'renderVfxForEvent: FX.H.arrowShot', variants:[[2, 'plain', 'V3A2'], [9, 'plain', 'V3A9'], [5, 'fire', 'V3AF'], [5, 'ice', 'V3AI'], [5, 'bleed', 'V3AB']].map(([dmg, variant, key])=> ({key, label:variant + ' ' + dmg, play:ctx=> on(ctx, ()=> window.FX.H.arrowShot(mine(ctx), foe(ctx), {dmg, variant}), 1300)})).concat([{key:'V3AM', label:'a miss', play:ctx=> on(ctx, ()=> window.FX.H.arrowShot(mine(ctx), foe(ctx), {dmg:2, miss:true}), 1300)}])});
+})();
+})(); }catch(e){ (window.BWREEL_BAD=window.BWREEL_BAD||[]).push("vfxrun3.js"+": "+e.message); }
+try{ (function(){
+(function(){
 const R = FXLAB.register, has = n=> typeof window[n] === 'function';
 const mine = ctx=> ctx.board.mine, foe = ctx=> ctx.board.foe;
 const bc = el=> (el && el.closest && el.closest('.board-card')) || el;

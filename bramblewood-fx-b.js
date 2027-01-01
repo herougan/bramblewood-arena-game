@@ -1607,7 +1607,7 @@ M.onEvent = function(ev, env){
     if(ev.kind === 'poison' && t) M.poisonApply(t);
     else if(ev.kind === 'headwind'){ if(t && med) M.headwindEcho(t); } // FIX4 (2026-11-02, WIND-2 a): the Headwind's −1 Attack
     else if(ev.kind === 'bleed' && t) M.bleedApply(t);
-    else if(ev.kind === 'thaw' && t) M.thawDrip(t, {left:ev.left|0});
+    else if(ev.kind === 'thaw' && t && !(FX.V && FX.V.iceOut) /* VFXRUN3 */) M.thawDrip(t, {left:ev.left|0});
     // 2026-10-15 (Exposed rework: +1 from each of its next N hits): the engine says when a hit uses one up ('exposedHit', sent just
     // before that hit), so the crosshair snaps shut on every Exposed hit, not only the first.
     else if(ev.kind === 'exposedHit') mo.exposed.add(ev.targetUid);

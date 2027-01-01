@@ -20,6 +20,15 @@
 - **Fixed:** a save from before the raids showed an empty Profile page.
 - **Refers to:** (a) Clash Royale (one Battle button, its reward in view) · (b) Fitts's law, Hick's law, visibility of system status (Nielsen).
 - **Tests:** `tests/pages4-2027-01-02.js`; `tools/ui/fight_ends.js` forces 19 kinds of fight end and measures their controls.
+## 2027-01-02 Package VFXRUN3: five more moments of a fight
+- **A Shield is a thing now.** A blue crest drops into the card's picture with the number on it, plates close round the edge; more Shield, a bigger crest. A hit it holds lights it up; the last one splits it in four. The soft lens that lay over both neighbours is gone.
+- **Ice grows.** Icicles shoot down from the top of the picture and up from its foot; when the unit thaws they crack, the points drop first, and it drips. The white pane hid Attack and Health for half a second.
+- **Back from the dead:** the picture goes dark, two eyes open, light climbs from the foot and the unit jumps up and lands with its weight. The same when a card comes back from the graveyard.
+- **An arrow you can see.** A pixel arrow and bow, bigger for a stronger shot; it sticks in its target for a moment, and a miss sticks in the ground behind.
+- **A buff climbs:** gold chevrons for Attack, red for Health, one to three by the amount, and one clear number ("+1", not "sword heart +1 +1" cut off by the next card).
+- No word plates over the next card for Frozen, Thawed, Shield breaks and Revived while the looks play; with Effects None and reduced motion the words are there as before. No round is longer.
+- **Refers to:** (a) Hearthstone (a shield is a thing on the card), Slay the Spire (a status stays on its owner) · (b) nothing over a number while it is read; the response matches the feat. Read first: `docs/knowledge/combat-juice.md`.
+- **Code:** `bramblewood-fx-v.js` section 23; `arrowShot` in `bramblewood-fx-h.js`; `v3Arise`, `statChangeVfx` in `arena_app.js`. Engine untouched. Test: `tests/vfxrun3-2027-01-02.js`. Scores, log, pictures: `docs/design/vfxrun3-log-2027-01-02.md`, `docs/design/vfxrun3/`. Decision VFXRUN3-1.
 
 ## 2027-01-02 Package TESTDEBT22: after a lost fight the way on is always in sight
 - **Players, a lost fight:** Try again and Back to the map stay at the foot of the Defeat screen, and the screen scrolls. On a 360 x 740 phone both buttons lay below the edge and could not be reached; at 390 x 844 Back to the map did, on a longer screen. In the live build since the Defeat screen of 10-10.

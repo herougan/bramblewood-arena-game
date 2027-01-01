@@ -1354,7 +1354,7 @@ M.onEvent = function(ev, env){
     if(ev.kind === 'poison' && t) M.poisonApply(t);
     else if(ev.kind === 'headwind'){ if(t && med) M.headwindEcho(t); }
     else if(ev.kind === 'bleed' && t) M.bleedApply(t);
-    else if(ev.kind === 'thaw' && t) M.thawDrip(t, {left:ev.left|0});
+    else if(ev.kind === 'thaw' && t && !(FX.V && FX.V.iceOut)  ) M.thawDrip(t, {left:ev.left|0});
     else if(ev.kind === 'exposedHit') mo.exposed.add(ev.targetUid);
     else if(ev.kind === 'inspired') mo.inspired.add(ev.targetUid);
     else if(ev.kind === 'firstBlood'){ const a = el(ev.attUid); if(a) M.firstBlood(a); }
