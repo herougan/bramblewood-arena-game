@@ -4550,6 +4550,20 @@
    "updated": "2027-01-01T09:22:55",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "ZONES3",
+   "kind": "package",
+   "branch": "ZONES3-m",
+   "worktree": "/home/claude/wt-ZONES3-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T09:23:56",
+   "updated": "2027-01-01T09:23:57",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

@@ -28,3 +28,5 @@
 **Not found:** numbers on how players read tiles; why Faeria lost its players; Slay the Spire's stances (not searched, the five searches were spent).
 
 **Questions for the coordinator to read:** the Into the Breach UI page (how a tile says what will happen), both others are read (above).
+
+**What we measured (ZONES3, 2027-01-01, `docs/balance/zones3/measures.json`):** in stat points on six plain cards, 3 rounds, N 1 unless said. About 3: Wellspring 2, Taint, Firebrand. 2.3 to 2.8: Palisade, Whetstone, Putrid, Drench, Caltrops, Undermine, Burrow, Spores, Weary, Haze. About 0.5: Dusting, Mudsling. Nothing sure: Webbing, Slime, Bathe, Clearing, Gloom, Splash, Dynamo, Wanted 2, Disarm (the opponents laid no tiles). Below 0: Jinx. Lasting the whole fight is worth about 1.5 times 3 rounds; once is worth about the same as 3 rounds.

@@ -161,15 +161,18 @@
     "Sleep Powder",
     "Bloom"
    ],
-   "added": [],
+   "added": [
+    "Wellspring"
+   ],
    "featured": [
     "Poison Powder",
     "Sleep Powder",
-    "Bloom"
+    "Bloom",
+    "Wellspring"
    ],
    "ridesAlong": "",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2027-01-01 (ZONES3): + Wellspring (Capybara)",
    "thematicAdditions": []
   },
   "m4": {
@@ -180,15 +183,18 @@
     "Echolocation",
     "Keen Sense"
    ],
-   "added": [],
+   "added": [
+    "Disarm"
+   ],
    "featured": [
     "Illuminate",
     "Echolocation",
-    "Keen Sense"
+    "Keen Sense",
+    "Disarm"
    ],
    "ridesAlong": "Amplifier",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2026-12-24 (MAPSK3): + Keen Sense (owner 12-24 11:51: caves and alcoves; Cave Olm, Quarry Mole); 2026-12-24 (MAPSK3): - Leech (owner 12-24 11:51: \"leech from there back to 7\"; Map 7)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2026-12-24 (MAPSK3): + Keen Sense (owner 12-24 11:51: caves and alcoves; Cave Olm, Quarry Mole); 2026-12-24 (MAPSK3): - Leech (owner 12-24 11:51: \"leech from there back to 7\"; Map 7); 2027-01-01 (ZONES3): + Disarm (Guano Beetle; before the first bad zone, Map 20)",
    "thematicAdditions": []
   },
   "mh": {
@@ -199,15 +205,18 @@
     "Paralysis Powder",
     "Stealth"
    ],
-   "added": [],
+   "added": [
+    "Injury"
+   ],
    "featured": [
     "Plunder",
     "Paralysis Powder",
-    "Stealth"
+    "Stealth",
+    "Injury"
    ],
    "ridesAlong": "",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2027-01-01 (ZONES3): + Injury (Bison; owner 01-01 03:41 \"Add injury back to 0-40\": it premieres here, his Map 29 row keeps it)",
    "thematicAdditions": []
   },
   "mtg": {
@@ -236,14 +245,17 @@
     "Taunt",
     "Shield"
    ],
-   "added": [],
+   "added": [
+    "Palisade"
+   ],
    "featured": [
     "Taunt",
-    "Shield"
+    "Shield",
+    "Palisade"
    ],
    "ridesAlong": "Shield Call",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2026-12-24 (MAPSK3): - Keen Sense (owner 12-24 11:51: \"Move Keen Sense into caves and alcoves\"; Map 9)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2026-12-24 (MAPSK3): - Keen Sense (owner 12-24 11:51: \"Move Keen Sense into caves and alcoves\"; Map 9); 2027-01-01 (ZONES3): + Palisade (Hazel Coppice)",
    "thematicAdditions": []
   },
   "mk": {
@@ -355,14 +367,17 @@
     "Intimidate",
     "Pickpocket"
    ],
-   "added": [],
+   "added": [
+    "Haze"
+   ],
    "featured": [
     "Intimidate",
-    "Pickpocket"
+    "Pickpocket",
+    "Haze"
    ],
    "ridesAlong": "Bola, Coffee",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2026-12-24 (MAPSK3): - Tangle (owner 12-24 11:51: \"Move Tangle to the Kelp forest(s)\"; Map 33)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2026-12-24 (MAPSK3): - Tangle (owner 12-24 11:51: \"Move Tangle to the Kelp forest(s)\"; Map 33); 2027-01-01 (ZONES3): + Haze (Gloom Gibbon)",
    "thematicAdditions": []
   },
   "md": {
@@ -394,15 +409,18 @@
     "Fire Arrow",
     "Poison Bolt"
    ],
-   "added": [],
+   "added": [
+    "Undermine"
+   ],
    "featured": [
     "Rage",
     "Fire Arrow",
-    "Poison Bolt"
+    "Poison Bolt",
+    "Undermine"
    ],
    "ridesAlong": "",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2027-01-01 (ZONES3): + Undermine (Antlion; one light carrier on Map 19)",
    "thematicAdditions": []
   },
   "mt": {
@@ -614,16 +632,19 @@
     "Injured",
     "Wither"
    ],
-   "added": [],
+   "added": [
+    "Caltrops"
+   ],
    "featured": [
     "Fire Dart",
     "Serrated Dart",
-    "Injured",
-    "Wither"
+    "Injury",
+    "Wither",
+    "Caltrops"
    ],
    "ridesAlong": "Deadly Poison",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2027-01-01 (ZONES3): + Caltrops (Porcupine Roller)",
    "thematicAdditions": []
   },
   "mtr": {
@@ -657,16 +678,19 @@
     "Harbinger",
     "Carrion"
    ],
-   "added": [],
+   "added": [
+    "Burrow"
+   ],
    "featured": [
     "Fossil",
     "Excavate",
     "Harbinger",
-    "Carrion"
+    "Carrion",
+    "Burrow"
    ],
    "ridesAlong": "",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2027-01-01 (ZONES3): + Burrow (Pangolin Roller)",
    "thematicAdditions": []
   },
   "mrf": {

@@ -49,6 +49,7 @@
     const by = kind=>{ const m = {}; (table[kind] || []).forEach(x=> m[x.id] = x); return m; };
     const SK = by('skills'), TR = by('triggers'), AC = by('actions'), MO = by('modifiers');
     const ALIAS = table.aliases || {}, SH = table.shorthands || {}, B = table.budget || {}, HALF = table.halfMiss || [];
+    const ZL = table.zoneLife || null; // ZONES3 (2027-01-01)
     const ZH = table.zeitHome || {}; // BAL11 (2026-11-02): per card {night, day} shares on its home maps
     const LH = table.lumberHome || {}; // BAL12 (2026-11-02): per Lumber maker the mean Lumber cost of its home lists' pools (bramblewood-budget.js lumberHomeMult)
     // 2026-11-06 (package CONTENT12, decision DELIV-1 a: "give Delivery the home price again"): the skill keys priced x lumberHomeMult besides
@@ -193,6 +194,10 @@
         // ENG37 (2026-11-08, owner 11:03): Shell (after attacking) (shell.when 'afterAttack', effects.shellWhen): afterAttackMult x Shell N's own price on
         // top (measured, skill-costs.json shellWhen); any other value costs nothing (the default rule); nothing without a Shell.
         if(k === 'shellWhen'){ const m = SK.shellWhen && +SK.shellWhen.afterAttackMult || 0, c = v === 'afterAttack' && effects.shell ? r2(m * (skillCost('shell', effects.shell) || 0)) : 0; S += c; parts.push(['skill', k, c, v === 'afterAttack' ? 'x' + m + ' of shell (after attacking)' : 'default']); return; }
+        // ZONES3 (2027-01-01): how long a zone lies (zone<Kind>Life): x the zone's own price, which is for 3 rounds (the table's zoneLife {once, fight}, measured;
+        // N rounds: N / 3, at most fight); nothing without the zone
+        if(ZL && /^zone[A-Z]\w*Life$/.test(k)){ const z = k.slice(0, -4), m = v === 'once' ? ZL.once : v === 'fight' ? ZL.fight : Math.min(ZL.fight, (numOf(v) || 3) / 3), c = effects[z] ? r2((m - 1) * (skillCost(z, effects[z]) || 0)) : 0;
+          S += c; parts.push(['skill', k, c, 'x' + r2(m) + ' of ' + z]); return; }
         if(k === 'diveUses'){ const c = effects.dive ? r2(Math.max(0, numOf(v) - 1) * (skillCost('dive', effects.dive) || 0)) : 0; S += c; parts.push(['skill', k, c, 'extra dives']); return; }
         // ENG40 (2026-11-09): Esprit {v: 0, hp: N} costs only its Health part (bramblewood-budget.js zeroFree); Hoard N by its resource
         // (every 3 Lumber / 2 Stone / 1 Metal: the table's hoard price x bramblewood-budget.js HOARD_RES_MULT)

@@ -169,6 +169,7 @@ const g0 = {TX, console, Math, JSON, Object, Array, String, Number, Set, Map, Re
 // 2026-10-21 (package TX merge): the real type hierarchy, not the catch-all stub (the stub made TAXO.ancestors() return '' and every description throw)
 g0.BramblewoodTaxonomy = require(path.join(ROOT, 'bramblewood-taxonomy.js'));
 const constLine = nm=> (L.find(l=> l.startsWith('const ' + nm + ' = ')) || '');
+g0.EQ_KIND_NAME = new Proxy({}, {get: (t, k)=> ()=> String(k)}); // 2027-01-01 (ZONES3): cards carry zone skills now; the tile names (one or two words) are filled outside this slice
 const ctx = vm.createContext(new Proxy(g0, {has: ()=> true, get: (t, k)=> k in t ? t[k] : (typeof k === 'string' && /^[A-Z_]+$/.test(k) ? {} : stub), set: (t, k, v)=>{ t[k] = v; return true; }}));
 const fnSrc = nm=>{ const a = src.indexOf('\nfunction ' + nm + '('); if(a < 0) return ''; let i = src.indexOf('{', a), d = 0; for(; i < src.length; i++){ const ch = src[i]; if(ch === '{') d++; else if(ch === '}'){ d--; if(!d) break; } } return src.slice(a + 1, i + 1); };
 const a1 = lineOf(/^const SKILL_ICON = /), b1 = lineOf(/^function cardName\(/, a1);

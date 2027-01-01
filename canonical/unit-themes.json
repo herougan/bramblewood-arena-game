@@ -5233,7 +5233,7 @@
     "cost": 2,
     "wait": 2,
     "attack": 5,
-    "health": 16,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
@@ -5241,6 +5241,10 @@
     [
      "siege",
      2
+    ],
+    [
+     "zoneFragile",
+     "v 1, life 3"
     ]
    ],
    "types": [
@@ -5572,7 +5576,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mh": 7,
+     "mh": 6,
      "mtg": 12
     }
    },
@@ -5660,7 +5664,7 @@
     "cost": 2,
     "wait": 2,
     "attack": 3,
-    "health": 12,
+    "health": 14,
     "dmg": "physical",
     "resist": []
    },
@@ -5668,6 +5672,10 @@
     [
      "twinStrike",
      null
+    ],
+    [
+     "injured",
+     2
     ]
    ],
    "types": [
@@ -7818,7 +7826,7 @@
     "cost": 2,
     "wait": 1,
     "attack": 4,
-    "health": 10,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
@@ -7826,6 +7834,10 @@
     [
      "twinStrike",
      null
+    ],
+    [
+     "injured",
+     2
     ]
    ],
    "types": [
@@ -10120,7 +10132,7 @@
     "fights": {
      "mw": 13,
      "m8": 7,
-     "mu": 3,
+     "mu": 4,
      "ms": 4
     }
    },
@@ -12443,7 +12455,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 6,
+    "health": 5,
     "dmg": "physical",
     "resist": []
    },
@@ -12451,6 +12463,10 @@
     [
      "dart",
      "v 3, type serrated"
+    ],
+    [
+     "zoneSpikes",
+     "v 1, life 3"
     ]
    ],
    "types": [
@@ -13673,7 +13689,7 @@
     ],
     "fights": {
      "mdv": 6,
-     "mbc": 6,
+     "mbc": 7,
      "m22": 3
     }
    },
@@ -26549,7 +26565,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 16,
+    "health": 14,
     "dmg": "physical",
     "resist": []
    },
@@ -26557,6 +26573,10 @@
     [
      "hibernate",
      null
+    ],
+    [
+     "zoneTeleport",
+     "life 3"
     ]
    ],
    "types": [
@@ -28418,6 +28438,10 @@
     [
      "inspiring",
      1
+    ],
+    [
+     "zoneHealing",
+     "v 2, life 3"
     ]
    ],
    "types": [
@@ -28427,7 +28451,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mu": 5
+     "mu": 4
     }
    },
    "source": "pack",
@@ -29892,7 +29916,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 15,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
@@ -29900,6 +29924,10 @@
     [
      "pickpocket",
      null
+    ],
+    [
+     "zoneMist",
+     "v 1, life 3"
     ]
    ],
    "types": [
@@ -30639,6 +30667,10 @@
     [
      "excavate",
      1
+    ],
+    [
+     "zoneTeleport",
+     "life 3"
     ]
    ],
    "types": [
@@ -30651,7 +30683,7 @@
      "mbc"
     ],
     "fights": {
-     "mbc": 8,
+     "mbc": 5,
      "m23": 1
     }
    },
@@ -32222,7 +32254,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 10,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
@@ -32230,6 +32262,10 @@
     [
      "guardian",
      null
+    ],
+    [
+     "injured",
+     2
     ]
    ],
    "types": [
@@ -32719,7 +32755,7 @@
     "home": [],
     "fights": {
      "mpd": 9,
-     "mbc": 2
+     "mbc": 4
     }
    },
    "source": "pack",
@@ -32851,7 +32887,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 12,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -32859,6 +32895,10 @@
     [
      "exploit",
      2
+    ],
+    [
+     "zoneFragile",
+     "v 1, life 3"
     ]
    ],
    "types": [
@@ -35695,7 +35735,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mh": 17,
+     "mh": 18,
      "muc": 6
     }
    },
@@ -38365,13 +38405,17 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 5,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
      "delivery",
+     1
+    ],
+    [
+     "defuse",
      1
     ]
    ],
@@ -41282,6 +41326,10 @@
     [
      "forestry",
      1
+    ],
+    [
+     "zoneHealing",
+     "v 2, life 3"
     ]
    ],
    "types": [
@@ -42450,7 +42498,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 13,
+    "health": 11,
     "dmg": "physical",
     "resist": []
    },
@@ -42458,6 +42506,10 @@
     [
      "quarrying",
      1
+    ],
+    [
+     "zoneArmoured",
+     "v 1, life 3"
     ]
    ],
    "types": [
@@ -43216,6 +43268,10 @@
     [
      "diurnal",
      1
+    ],
+    [
+     "zoneArmoured",
+     "v 1, life 3"
     ]
    ],
    "types": [
@@ -57352,10 +57408,10 @@
    "stage": 4,
    "firstMap": 49,
    "body": {
-    "cost": 2,
+    "cost": 3,
     "wait": 1,
     "attack": 3,
-    "health": 11,
+    "health": 15,
     "dmg": "physical",
     "resist": []
    },
@@ -57378,17 +57434,17 @@
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
-    "lumber": 1,
+    "lumber": 2,
     "wait": 0,
     "rarityStep": 1,
     "eff": {
      "attack": 1,
-     "health": 1.1
+     "health": 1.25
     },
-    "N": 25.89,
-    "N2": 116.93,
-    "x1": 20,
-    "x2": 33,
+    "N": 30.18,
+    "N2": 158.89,
+    "x1": 24,
+    "x2": 45,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -57398,13 +57454,17 @@
      },
      "cost": 2,
      "wait": 1,
-     "attack": 4,
-     "health": 12
+     "attack": 3,
+     "health": 14
     },
     "baseSkills": [
      [
       "guardian",
       null
+     ],
+     [
+      "injured",
+      2
      ]
     ],
     "map": "mo",

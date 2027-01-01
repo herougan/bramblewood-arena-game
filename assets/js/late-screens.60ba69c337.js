@@ -383,6 +383,7 @@ if(typeof module !== 'undefined' && module.exports) module.exports = root.Brambl
     const by = kind=>{ const m = {}; (table[kind] || []).forEach(x=> m[x.id] = x); return m; };
     const SK = by('skills'), TR = by('triggers'), AC = by('actions'), MO = by('modifiers');
     const ALIAS = table.aliases || {}, SH = table.shorthands || {}, B = table.budget || {}, HALF = table.halfMiss || [];
+    const ZL = table.zoneLife || null;
     const ZH = table.zeitHome || {};
     const LH = table.lumberHome || {};
     const LHK = new Set([...(BB.LUMBER_MAKER_KEYS || []), ...((table.lumberHomeKeys && table.lumberHomeKeys.keys) || [])]);
@@ -479,6 +480,8 @@ if(typeof module !== 'undefined' && module.exports) module.exports = root.Brambl
         if(k === 'shieldArmor'){ const M = Math.max(0, numOf(v)), N = effects.shield ? (effects.shield === true ? 1 : Math.max(0, numOf(effects.shield))) : 0;
           const share = N > 0 && M > 0 ? Math.min(1, N / Math.max(1, 3 - M) / 4) : 0, c = r2(share * (skillCost('armor', M) || 0)); S += c; parts.push(['skill', k, c, 'Armor ' + M + ' x ' + r2(share) + ' (while its Shield lasts)']); return; }
         if(k === 'shellWhen'){ const m = SK.shellWhen && +SK.shellWhen.afterAttackMult || 0, c = v === 'afterAttack' && effects.shell ? r2(m * (skillCost('shell', effects.shell) || 0)) : 0; S += c; parts.push(['skill', k, c, v === 'afterAttack' ? 'x' + m + ' of shell (after attacking)' : 'default']); return; }
+        if(ZL && /^zone[A-Z]\w*Life$/.test(k)){ const z = k.slice(0, -4), m = v === 'once' ? ZL.once : v === 'fight' ? ZL.fight : Math.min(ZL.fight, (numOf(v) || 3) / 3), c = effects[z] ? r2((m - 1) * (skillCost(z, effects[z]) || 0)) : 0;
+          S += c; parts.push(['skill', k, c, 'x' + r2(m) + ' of ' + z]); return; }
         if(k === 'diveUses'){ const c = effects.dive ? r2(Math.max(0, numOf(v) - 1) * (skillCost('dive', effects.dive) || 0)) : 0; S += c; parts.push(['skill', k, c, 'extra dives']); return; }
         if(BB.zeroFree && BB.zeroFree(k, v)){ parts.push(['skill', k, 0, 'v 0: its parameters carry it (ENG40)']); return; }
         { const hs = BB.hoardS && SK.hoard ? BB.hoardS(k, v, effects, skillCost('hoard', 1)) : null; if(hs){ S += hs.S; parts.push(['skill', k, hs.S, 'x' + hs.mult + ' (' + hs.res + ', ENG40)']); return; } }
