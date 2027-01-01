@@ -42,6 +42,122 @@ The desktop app icon (`electron/build/`) is drawn in code by `electron/build/mak
 | **Versilian Community Sample Library** (Versilian Studios), [github.com/sgossner/VCSL](https://github.com/sgossner/VCSL), commit `7f9e4b50cf` | hand chimes, bells, wood blocks, claves, drums, anvil, strumstick | CC0 1.0, [`licenses/vcsl-CC0-1.0.txt`](licenses/vcsl-CC0-1.0.txt) |
 | **VS Chamber Orchestra: Community Edition** (Versilian Studios; recorded by Sam Gossner and Simon Dalzell), [github.com/sgossner/VSCO-2-CE](https://github.com/sgossner/VSCO-2-CE) | the music's flute, oboe, clarinet, horn, violins, violas, harp, glockenspiel, bass, timpani, drum, shaker; the rally's trumpet; the heal's harp | CC0 1.0, [`licenses/vsco-2-ce-CC0-1.0.txt`](licenses/vsco-2-ce-CC0-1.0.txt) |
 
+### Single recordings (since 2027-01-01, SOUND5)
+
+Creature voices, water, fire, ice, wind, thunder, chains, the crowd, zone and boss arrivals (`assets/snd/takes.*.mp3`) and the places' loops (`assets/snd/beds.*.mp3`, built by `tools/audio/build_beds.py`). Every file, with the address it was fetched from, is in `tools/audio/sources.json`. Cut, layered, filtered and encoded anew; all CC0 1.0 as the page or the list it came by states, no credit required, given gladly. How the licence was read for each of the three ways they came: [`licenses/opengameart-freesound-CC0-1.0.txt`](licenses/opengameart-freesound-CC0-1.0.txt).
+
+<!-- SOUND5:BEGIN (tools/audio/credits_sounds.py) -->
+| Recording or pack | By | Page | Files used | Licence |
+|---|---|---|---|---|
+| 100 CC0 SFX | rubberduck | [OpenGameArt](https://opengameart.org/content/100-cc0-sfx) | 5 | CC0 1.0 |
+| 100 CC0 SFX #2 | rubberduck | [OpenGameArt](https://opengameart.org/content/100-cc0-sfx-2) | 2 | CC0 1.0 |
+| 20 Rustles of dry leaves | qubodup | [OpenGameArt](https://opengameart.org/content/20-rustles-dry-leaves) | 6 | CC0 1.0 |
+| 25 CC0 mud sfx | rubberduck | [OpenGameArt](https://opengameart.org/content/25-cc0-mud-sfx) | 5 | CC0 1.0 |
+| 40 CC0 water / splash / slime SFX | rubberduck | [OpenGameArt](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) | 3 | CC0 1.0 |
+| 5 break, crunch impacts | qubodup | [OpenGameArt](https://opengameart.org/content/5-break-crunch-impacts) | 3 | CC0 1.0 |
+| 7 Eating Crunches | StarNinjas | [OpenGameArt](https://opengameart.org/content/7-eating-crunches) | 2 | CC0 1.0 |
+| 75 CC0 breaking / falling / hit sfx | rubberduck | [OpenGameArt](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) | 6 | CC0 1.0 |
+| 80 CC0 creature SFX | rubberduck | [OpenGameArt](https://opengameart.org/content/80-cc0-creature-sfx) | 1 | CC0 1.0 |
+| 80 CC0 RPG SFX | rubberduck | [OpenGameArt](https://opengameart.org/content/80-cc0-rpg-sfx) | 3 | CC0 1.0 |
+| Ambient Bird Sounds | isaiah658 | [OpenGameArt](https://opengameart.org/content/ambient-bird-sounds) | 1 | CC0 1.0 |
+| Applause in a large hall or church | eXpl0it3r | [OpenGameArt](https://opengameart.org/content/applause-in-a-large-hall-or-church) | 1 | CC0 1.0 |
+| Baby Animals - Sounds Pack | Technopeasant | [OpenGameArt](https://opengameart.org/content/baby-animals-sounds-pack) | 2 | CC0 1.0 |
+| Bat Screeches | AntumDeluge | [OpenGameArt](https://opengameart.org/content/bat-screeches) | 2 | CC0 1.0 |
+| Beach Ocean Waves | qubodup | [OpenGameArt](https://opengameart.org/content/beach-ocean-waves) | 2 | CC0 1.0 |
+| Bear Growls | AntumDeluge | [OpenGameArt](https://opengameart.org/content/bear-growls) | 2 | CC0 1.0 |
+| Bird chirping sounds | syncopika | [OpenGameArt](https://opengameart.org/content/bird-chirping-sounds) | 1 | CC0 1.0 |
+| Bird,cricket,frog and mosquito sounds | Aj\_ | [OpenGameArt](https://opengameart.org/content/birdcricketfrog-and-mosquito-sounds) | 1 | CC0 1.0 |
+| Bones rattle | congusbongus | [OpenGameArt](https://opengameart.org/content/bones-rattle) | 6 | CC0 1.0 |
+| Bubble Sound Effects | BMacZero | [OpenGameArt](https://opengameart.org/content/bubble-sound-effects) | 3 | CC0 1.0 |
+| Catching fire | themightyglider | [OpenGameArt](https://opengameart.org/content/catching-fire) | 1 | CC0 1.0 |
+| Cave In | StarNinjas | [OpenGameArt](https://opengameart.org/content/cave-in) | 1 | CC0 1.0 |
+| Chain winch sounds | bart | [OpenGameArt](https://opengameart.org/content/chain-winch-sounds) | 1 | CC0 1.0 |
+| Cheers | Nocturnal\_Vanguard | [OpenGameArt](https://opengameart.org/content/cheers-0) | 1 | CC0 1.0 |
+| cicada sounds | syncopika | [OpenGameArt](https://opengameart.org/content/cicada-sounds) | 1 | CC0 1.0 |
+| cricket sounds | syncopika | [OpenGameArt](https://opengameart.org/content/cricket-sounds) | 1 | CC0 1.0 |
+| Crow caw | zeroisnotnull | [OpenGameArt](https://opengameart.org/content/crow-caw) | 1 | CC0 1.0 |
+| Crunch sounds (cucumber) | cogitollc | [OpenGameArt](https://opengameart.org/content/crunch-sounds-cucumber) | 1 | CC0 1.0 |
+| Dog barking mono | HaelDB | [OpenGameArt](https://opengameart.org/content/dog-barking-mono) | 1 | CC0 1.0 |
+| Dog sounds | pauliuw | [OpenGameArt](https://opengameart.org/content/dog-sounds) | 2 | CC0 1.0 |
+| Door Lock Sounds | Cough-E | [OpenGameArt](https://opengameart.org/content/door-lock-sounds) | 1 | CC0 1.0 |
+| Dripping water loop | qubodup | [OpenGameArt](https://opengameart.org/content/dripping-water-loop) | 1 | CC0 1.0 |
+| Earthquake and Open sesame | mieki256 | [OpenGameArt](https://opengameart.org/content/earthquake-and-open-sesame) | 1 | CC0 1.0 |
+| Fire Crackling | AntumDeluge | [OpenGameArt](https://opengameart.org/content/fire-crackling) | 1 | CC0 1.0 |
+| Fireball | diligentcircle | [OpenGameArt](https://opengameart.org/content/fireball-1) | 1 | CC0 1.0 |
+| Fireplace Sound loop | PagDev | [OpenGameArt](https://opengameart.org/content/fireplace-sound-loop) | 1 | CC0 1.0 |
+| Frog Croaks | EZduzziteh | [OpenGameArt](https://opengameart.org/content/frog-croaks) | 2 | CC0 1.0 |
+| Grasshopper | AntumDeluge | [OpenGameArt](https://opengameart.org/content/grasshopper) | 1 | CC0 1.0 |
+| growl | OpenGameArt | [OpenGameArt](https://opengameart.org/content/growl) | 1 | CC0 1.0 |
+| Ice breaking/shattering | IgnasD | [OpenGameArt](https://opengameart.org/content/ice-breakingshattering) | 3 | CC0 1.0 |
+| Ice spells | bart | [OpenGameArt](https://opengameart.org/content/ice-spells) | 2 | CC0 1.0 |
+| Iron Door | themightyglider | [OpenGameArt](https://opengameart.org/content/iron-door) | 1 | CC0 1.0 |
+| Monster or beast sounds | pauliuw | [OpenGameArt](https://opengameart.org/content/monster-or-beast-sounds) | 1 | CC0 1.0 |
+| Object Dropping into Water | angeloyazar | [OpenGameArt](https://opengameart.org/content/object-dropping-into-water-0) | 1 | CC0 1.0 |
+| Park ambiences | Thimras | [OpenGameArt](https://opengameart.org/content/park-ambiences) | 2 | CC0 1.0 |
+| Rain (loopable) | Ylmir | [OpenGameArt](https://opengameart.org/content/rain-loopable) | 1 | CC0 1.0 |
+| Rain + Long Thunder | WuxiaScrub | [OpenGameArt](https://opengameart.org/content/rain-long-thunder) | 1 | CC0 1.0 |
+| Ribbit Frog Sounds | EZduzziteh | [OpenGameArt](https://opengameart.org/content/ribbit-frog-sounds) | 1 | CC0 1.0 |
+| Sea and river wave sounds | RandomMind | [OpenGameArt](https://opengameart.org/content/sea-and-river-wave-sounds) | 1 | CC0 1.0 |
+| Sheep Baa | AntumDeluge | [OpenGameArt](https://opengameart.org/content/sheep-baa) | 1 | CC0 1.0 |
+| Short wind sound | remaxim | [OpenGameArt](https://opengameart.org/content/short-wind-sound) | 1 | CC0 1.0 |
+| Solo Seagull Sound Effects | Rango Mango | [OpenGameArt](https://opengameart.org/content/solo-seagull-sound-effects) | 2 | CC0 1.0 |
+| Storm Arwen 2022 | Tsorthan Grove | [OpenGameArt](https://opengameart.org/content/storm-arwen-2022) | 1 | CC0 1.0 |
+| Swamp Environment Audio | LokiF | [OpenGameArt](https://opengameart.org/content/swamp-environment-audio) | 2 | CC0 1.0 |
+| Wind | IgnasD | [OpenGameArt](https://opengameart.org/content/wind) | 1 | CC0 1.0 |
+| wind1 | Luke.RUSTLTD | [OpenGameArt](https://opengameart.org/content/wind1) | 1 | CC0 1.0 |
+| matchstick | scalywhale | [Freesound](https://freesound.org/s/423810/) | 1 | CC0 1.0 |
+| matchstick | miekyj | [Freesound](https://freesound.org/s/326463/) | 1 | CC0 1.0 |
+| wolf\_howl | Kingcornz | [Freesound](https://freesound.org/s/378334/) | 1 | CC0 1.0 |
+| 120827 Raccoon, bark, screech, yelp, squeal, backyard, Toronto.wav | TRP | [Freesound](https://freesound.org/s/616622/) | 1 | CC0 1.0 |
+| 230127 Raccoon calls, noisy world, EMT272s, roof, Toronto 10pm | TRP | [Freesound](https://freesound.org/s/717839/) | 1 | CC0 1.0 |
+| Angry Elephant.aiff | Danjocross | [Freesound](https://freesound.org/s/507467/) | 1 | CC0 1.0 |
+| Bee Buzz | AKkingStudio | [Freesound](https://freesound.org/s/582683/) | 1 | CC0 1.0 |
+| Bee Buzzing | JonCon\_Library | [Freesound](https://freesound.org/s/481647/) | 1 | CC0 1.0 |
+| Big Lion Roar | \_justMonke\_ | [Freesound](https://freesound.org/s/611721/) | 1 | CC0 1.0 |
+| Bird 02.wav | LilMati | [Freesound](https://freesound.org/s/519105/) | 1 | CC0 1.0 |
+| CanaryArtie-2.wav | ReadeOnly | [Freesound](https://freesound.org/s/85402/) | 1 | CC0 1.0 |
+| cat meow | tuberatanka | [Freesound](https://freesound.org/s/110011/) | 1 | CC0 1.0 |
+| Cat Yowl 5.wav | HenKonen | [Freesound](https://freesound.org/s/682082/) | 1 | CC0 1.0 |
+| catHisses1.wav | Zabuhailo | [Freesound](https://freesound.org/s/146963/) | 1 | CC0 1.0 |
+| Caw.ogg | egomassive | [Freesound](https://freesound.org/s/536732/) | 1 | CC0 1.0 |
+| Cow Moo 2 | invertedturtle | [Freesound](https://freesound.org/s/546479/) | 1 | CC0 1.0 |
+| cows\_mooing\_mono\_4824.wav | Mystikuum | [Freesound](https://freesound.org/s/401636/) | 1 | CC0 1.0 |
+| crdn\_cinematic\_heavy\_drums - 14.wav | choomaque-crispydinner | [Freesound](https://freesound.org/s/577408/) | 1 | CC0 1.0 |
+| crow.wav | nigelcoop | [Freesound](https://freesound.org/s/75162/) | 1 | CC0 1.0 |
+| Dolphin screaming underwater in Caribbean Sea (Mexico) | felix.blume | [Freesound](https://freesound.org/s/161691/) | 1 | CC0 1.0 |
+| elephant\_sad.wav | Brazilio123 | [Freesound](https://freesound.org/s/663855/) | 1 | CC0 1.0 |
+| goat2.mp3 | saha213131 | [Freesound](https://freesound.org/s/691476/) | 1 | CC0 1.0 |
+| gorilla.wav | stamperadam | [Freesound](https://freesound.org/s/59834/) | 1 | CC0 1.0 |
+| Gorillaschrei.wav | J0ck0 | [Freesound](https://freesound.org/s/397054/) | 1 | CC0 1.0 |
+| hawk.wav | denalwa | [Freesound](https://freesound.org/s/582183/) | 1 | CC0 1.0 |
+| hiss2.wav | Reitanna | [Freesound](https://freesound.org/s/343927/) | 1 | CC0 1.0 |
+| Horse | poodaddy69 | [Freesound](https://freesound.org/s/521246/) | 1 | CC0 1.0 |
+| Horse(snort)\_3.wav | o\_ciz | [Freesound](https://freesound.org/s/475483/) | 1 | CC0 1.0 |
+| howl.wav | taure | [Freesound](https://freesound.org/s/369589/) | 1 | CC0 1.0 |
+| MACHADO\_JOANNA\_2018\_2019\_GONG.wav.wav | iut\_Paris8 | [Freesound](https://freesound.org/s/466768/) | 1 | CC0 1.0 |
+| Mallard Duck Quack Flying Away.wav | WavJunction.com | [Freesound](https://freesound.org/s/456770/) | 1 | CC0 1.0 |
+| Mouse squeak.m4a | KingdomEclectic | [Freesound](https://freesound.org/s/435708/) | 1 | CC0 1.0 |
+| Mouse Squeaks.wav | shyguy014 | [Freesound](https://freesound.org/s/463789/) | 1 | CC0 1.0 |
+| Mystic Power Taiko Tiko Bass Kick Drum - Nova Sound | NovaSoundTechnology | [Freesound](https://freesound.org/s/347126/) | 1 | CC0 1.0 |
+| Owl Hoot | Breviceps | [Freesound](https://freesound.org/s/465697/) | 1 | CC0 1.0 |
+| Owl.wav | Rehanjo | [Freesound](https://freesound.org/s/593603/) | 1 | CC0 1.0 |
+| owl\_hooting\_000102\_0145S3 002-070 000-002 037-044.wav | Gerent | [Freesound](https://freesound.org/s/558397/) | 1 | CC0 1.0 |
+| Pig - Multiple Breaths 1 - 96kHz.wav | JarredGibb | [Freesound](https://freesound.org/s/233186/) | 1 | CC0 1.0 |
+| Pig Oink | qubodup | [Freesound](https://freesound.org/s/442906/) | 1 | CC0 1.0 |
+| Pig Sound | qubodup | [Freesound](https://freesound.org/s/442905/) | 1 | CC0 1.0 |
+| poujade\_eva\_2020\_2021\_RoarOfLion(son2).wav | iut\_Paris8 | [Freesound](https://freesound.org/s/567803/) | 1 | CC0 1.0 |
+| quack quack.SRBD.wav | martian | [Freesound](https://freesound.org/s/547601/) | 1 | CC0 1.0 |
+| Rat.ogg | egomassive | [Freesound](https://freesound.org/s/536753/) | 1 | CC0 1.0 |
+| Red Shouldered Hawk cry D100 APRIL 10 2023.WAV | kvgarlic | [Freesound](https://freesound.org/s/683743/) | 1 | CC0 1.0 |
+| ROBIN SONG.mp3 | tubbers | [Freesound](https://freesound.org/s/276560/) | 1 | CC0 1.0 |
+| Sea Lion screaming in Caleta Portales (Chile) | felix.blume | [Freesound](https://freesound.org/s/499564/) | 1 | CC0 1.0 |
+| Snake Hiss | xoiziox | [Freesound](https://freesound.org/s/553374/) | 1 | CC0 1.0 |
+| Tiger Growl | peenois | [Freesound](https://freesound.org/s/496131/) | 1 | CC0 1.0 |
+| Two Ground Squirrels Interacting | burgersmoke | [Freesound](https://freesound.org/s/640994/) | 1 | CC0 1.0 |
+| whale song | muri\_kuri | [Freesound](https://freesound.org/s/684188/) | 1 | CC0 1.0 |
+| wolf 2.wav | genel | [Freesound](https://freesound.org/s/399186/) | 1 | CC0 1.0 |
+<!-- SOUND5:END -->
+
 ## Music samples (tools only; not in the game)
 
 The MUSIC4 listening sampler (`tools/music/`, 2026-12-09) plays notes from **VS Chamber Orchestra: Community Edition** (Versilian Studios;

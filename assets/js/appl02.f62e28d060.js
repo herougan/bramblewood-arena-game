@@ -11100,7 +11100,7 @@ function barkShow(item){
   if(!chatterAllow(chatterSideOf(el), item.forced, item.forced)) return false;
   showSpeechBubble(el, item.text, 'is-bark' + (/^\s*\*/.test(item.text) ? ' is-sound' : ''), {hold:BARK_HOLD_S});
   item.bubble = el._bubble; barkCurrent = item; barkBusyUntil = now + BARK_SHOW_MS; lastSpokeAt.set(item.uid, now);
-  try{ SoundKit.at(el, ()=> SoundKit.barkBabble(item.text, item.voice)); }catch(e){}
+  try{ SoundKit.at(el, ()=> barkSay(item.text, item.voice, item.def)); }catch(e){}
   return true;
 }
 function removeDragGhost(g){ if(!g) return; const h = g.__host; if(g.isConnected) g.remove(); if(h && h.isConnected) h.remove(); }

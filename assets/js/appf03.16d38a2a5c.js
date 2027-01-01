@@ -2047,6 +2047,7 @@ function wireSettingsButton(idSuffix){
   panel.addEventListener('click', e=>{ if(e.target && e.target.closest && e.target.closest('.settings-close')) closeAnyOpenSettingsPanel(); e.stopPropagation(); });
   if(SETTINGS_OPEN.has(idSuffix)) open();
 }
+function barkCall(d){ const f = typeof Sound3 !== 'undefined' && Sound3.callOf(d); if(!f || !Sound3.takes['call_' + f] || SoundKit.getVoiceVolume() <= 0) return false; SoundKit.creatureCall(f); return true; }
 async function rankFlush(kind){
   if(!rankOnline()) return; const s0 = rankLoad(), o = s0.open[kind];
   if(!s0.wait[kind] && o && o.out != null && !rankStarts[o.ref]){ s0.wait[kind] = {ref: o.ref, outcome: o.out}; delete s0.open[kind]; rankSave(s0); }
