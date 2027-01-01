@@ -8758,7 +8758,7 @@ const SPEECH_BANKS = {
 const bubbleFollowers = new Set();; let bubbleFollowOn = false;;
 const EMOTE_RARITY = 0.45, EMOTE_GAP_MS = 1400;; let lastEmoteAt = 0;;
 const CHATTER_GAP_MS = 7000, CHATTER_EMOTES = {kill:1, death:1, hurtBig:1, win:1, loss:1}, chatterLast = {A:0, B:0};;
-const CASTLE_EMOTES = [['hello', '👋', 'ui.multi1-hello'], ['gg', '👏', 'ui.multi1-gg'], ['wow', '🤩', 'ui.multi1-wow'], ['laugh', '😄', 'ui.multi1-laugh'], ['think', '🤔', 'ui.multi1-think'], ['oops', '😅', 'ui.multi1-oops']];;
+const CASTLE_EMOTES = [['hello', '👋', 'ui.multi1-hello'], ['gg', '👏', 'ui.multi1-gg'], ['wow', '🤩', 'ui.multi1-wow'], ['laugh', '😄', 'ui.multi1-laugh'], ['think', '🤔', 'ui.multi1-think'], ['oops', '🙈', 'ui.multi1-oops']];;
 const castleEmoteOf = id=> CASTLE_EMOTES.find(e=> e[0] === id) || null;;
 const CASTLE_EMOTE_SKIN = {wave:'hello', 'tip-of-the-hat':'hello', ribbit:'hello', nice:'gg', 'good-game':'gg', 'hat-toss':'gg', wow:'wow', cheer:'wow', zoom:'wow', 'seal-laugh':'laugh', howl:'laugh', 'tiny-roar':'laugh', 'campfire-song':'laugh', thinking:'think', 'upside-down-map':'think', sleepy:'think', oops:'oops', phew:'oops'};;
 const CASTLE_CAST = {traveller:1, 'thistle-baron':1, frog:1, beetle:1, hedgehog:1, otternarian:1, shieldback:1, vesper:1, 'raider-otter':0, 'smoke-raccoon':0, 'harp-seal-pup':0, 'snow-ermine':0, 'prospector-mole':0, 'salvager-hermit-crab':0, 'courier-pigeon':0, courier:0};;
@@ -8777,14 +8777,17 @@ document.addEventListener('click', e=>{
 document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && document.querySelector('.m1-wheel')){ e.stopPropagation(); castleWheelClose(true); } }, true);;
 window.addEventListener('resize', ()=> castleWheelClose());;
 const DUEL_KEY = 'bw_duel_code_v1', DUEL_HI_MS = 1500, DUEL_SLOW_MS = 12000, DUEL_LIVE_URL = 'https://bramblewood-arena.vercel.app/';;
-const duelAsked = (()=>{ try{ const q = new URLSearchParams(location.search), code = gdCodeClean(q.get('duel')), from = String(q.get('from') || '').replace(/[<>"`&]/g, '').slice(0, 24); if(!q.has('duel')) return null;
-  const u = new URL(location.href); u.searchParams.delete('duel'); u.searchParams.delete('from'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); return gdCodeValid(code) ? {code, from} : {bad: true}; }catch(e){ return null; } })();;
+const duelAsked = (()=>{ try{ const q = new URLSearchParams(location.search); if(!q.has('duel')) return null;
+  const code = String(q.get('duel')).toUpperCase(), from = String(q.get('from') || '').replace(/[<>"`&]/g, '').slice(0, 24);
+  const u = new URL(location.href); u.searchParams.delete('duel'); u.searchParams.delete('from'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); return /^[A-Z0-9]{4,6}$/.test(code) ? {code, from} : {bad: true}; }catch(e){ return null; } })();;
+let duelOld = null;;
 let DUEL = null;;
+const DUEL_QUIET_MS = 30000;; let duelSeen = 0, duelQuietTimer = null;;
 document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('[data-duel]'); if(!b) return; const k = b.dataset.duel;
-  if(k === 'open') return duelOpen(); if(!DUEL) return; if(k === 'x') return duelStop(); if(k === 'send') return duelShare(); if(k === 'reload') return location.reload();
+  if(k === 'open') return duelOpen(); if(!DUEL) return; if(k === 'x') return duelStop(); if(k === 'send') return duelShare(); if(k === 'reload') return bwCleanReload();
   if(k === 'fight' || k === 'retry'){ duelListen(); duelRender(); } });;
 window.addEventListener('pagehide', ()=>{ const m = matchState; if(m && m.duel && !m.over) try{ liveMatchSub.send({type:'broadcast', event:'abandon', payload:{}}); }catch(e){} });;
-document.addEventListener('visibilitychange', ()=>{ const m = matchState; if(!document.hidden && m && m.mode === 'liveRanked' && m.liveRole === 'peer' && !m.over) p3SendLook(liveMatchSub, false); });;
+document.addEventListener('visibilitychange', ()=>{ const m = matchState; if(document.hidden || !m || m.mode !== 'liveRanked' || m.over) return; duelSeen = Date.now(); if(m.liveRole === 'peer') p3SendLook(liveMatchSub, false); });;
 if(duelAsked) setTimeout(()=>{ if(duelAsked.bad) showToast(TX('ui.multi1-badlink'), 'warn'); else duelOpen(duelAsked); }, 0);;
 var VOICE_LINES_KEY = 'bramblewood_voice_lines', barkBusyUntil = 0;;
 const BARK_KINDS = [

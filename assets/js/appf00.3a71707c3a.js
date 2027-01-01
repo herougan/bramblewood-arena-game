@@ -2688,7 +2688,7 @@ function castleEmoteBtnHTML(side){
   const m = matchState; if(!castleEmoteMode(m)) return '';
   if(side === castleEmoteSide(m)) return `<button type="button" class="m1-btn${Date.now() - (castleEmoteBtnHTML.at || 0) < CASTLE_EMOTE_GAP_MS ? ' is-cool' : ''}" data-m1="open" aria-haspopup="menu" aria-label="${escapeAttr(TX('ui.multi1-open'))}" title="${escapeAttr(TX('ui.multi1-open'))}">💬</button>`;
   const mu = castleEmoteMuted(), t = TX(mu ? 'ui.multi1-unmute' : 'ui.multi1-mute'); if(!mu && !m._m1Heard) return '';
-  return `<button type="button" class="m1-btn is-mute" data-m1="mute" aria-pressed="${mu}" aria-label="${escapeAttr(t)}" title="${escapeAttr(t)}">${mu ? '🔕' : '🔔'}</button>`;
+  return `<button type="button" class="m1-btn is-mute" data-m1="mute" aria-pressed="${mu}" aria-label="${escapeAttr(t)}" title="${escapeAttr(t)}">${mu ? '🔇' : '🔔'}</button>`;
 }
 function castleWheelClose(focus){ const w = document.querySelector('.m1-wheel'); if(!w) return; w.remove(); if(focus){ const b = document.querySelector('[data-m1="open"]'); if(b) b.focus(); } }
 function castleWheelOpen(){

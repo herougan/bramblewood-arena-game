@@ -2251,6 +2251,7 @@ function liveMatchChannel(matchId){
   ch.on('broadcast', {event:'intent'}, ({payload})=>{ replayLiveIntent(netClean(payload)); });
   ch.on('broadcast', {event:'state'}, ({payload})=>{ applyLiveStateSnapshot(netClean(payload)); });
   ch.on('broadcast', {event:'abandon'}, ()=>{ handlePeerAbandoned(); });
+  ch.on('broadcast', {event:'beat'}, ()=>{ duelSeen = Date.now(); });
   ch.on('broadcast', {event:'emote'}, ({payload})=>{ const m = matchState; if(m && m.mode === 'liveRanked') castleEmoteIn(m.liveMySeat === 1 ? 'B' : 'A', netClean(payload)); });
   ch.on('broadcast', {event:'look'}, ({payload})=>{ p3RivalLookIn(payload); });
   ch.subscribe(st=>{ if(st === 'SUBSCRIBED') p3SendLook(ch, false); });
@@ -2267,14 +2268,15 @@ function broadcastLiveState(){
   liveMatchSub.send({type:'broadcast', event:'state', payload: {
     players: m.players, stats: m.stats, log: m.log, round: m.round,
     active: m.active, turnDone: m.turnDone, over: m.over, winner: m.winner, deckTotals: m.deckTotals,
+    coinPid: m.engine.coinHolder ? (m.resolving && m._coinRound) || m.engine.coinHolder() : null,
   }});
 }
 function handlePeerAbandoned(){
   const m = matchState;
   if(!m || m.mode!=='liveRanked' || m.over) return;
   showToast(TX('dialog.your-opponent-left-the-match'), 'warn');
-  cleanupLiveMatch();
-  matchState = null;
+  cleanupLiveMatch(); castleEmoteClear();
+  matchState = null; standardMatchActive = false; _stdDefsCache = null;
   renderPlay(); duelAfter();
 }
 function leaveLiveMatch(){
@@ -6325,7 +6327,7 @@ function endMatch(opts){
   document.documentElement.classList.remove('bw-resolving'); document.body.classList.remove('match-ended'); syncFightTimeScale(null);
   if(coachOpen && coachOpen.tip && !coachSeen.has(coachOpen.tip.id)) coachPendingId = coachOpen.tip.id;
   hideCoachTip(); { const np = document.getElementById('npcPromptOverlay'); if(np && !np.hidden && np.querySelector('#npcPromptOk')){ np.hidden = true; np.innerHTML = ''; } }
-  if(!(opts && opts.keepResume)){ const sn = loadResumeSnapshot(); if(!(sn && ['rogue', 'raidOffline', 'coop'  ].includes(sn.mode) && matchState && sn.matchUid !== matchState.matchUid)) clearResumeSnapshot(); }
+  if(!(opts && opts.keepResume) && !(matchState && matchState.duel)  ){ const sn = loadResumeSnapshot(); if(!(sn && ['rogue', 'raidOffline', 'coop'  ].includes(sn.mode) && matchState && sn.matchUid !== matchState.matchUid)) clearResumeSnapshot(); }
   try{ pl1NoteXpForMap(matchState); }catch(e){}
   if(matchState && matchState.testKit) stopTestKit();
   if(matchState && matchState.mode==='async') clearAsyncMatchState();

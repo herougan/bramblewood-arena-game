@@ -7969,5 +7969,8 @@
  "The Caldera Komodo: Red Moon": "カルデラのコモドオオトカゲ：赤い月",
  "Tap the chest!": "宝箱をタップ！",
  "Hold to skip": "長押しでスキップ",
- "Hold to see all {n}": "長押しで{n}個すべて見る"
+ "Hold to see all {n}": "長押しで{n}個すべて見る",
+ "{name} has gone quiet": "{name}の応答がありません",
+ "Their phone may be asleep. The fight goes on when they are back.": "スマホが眠っているのかも。戻れば続きから。",
+ "Keep waiting": "待ち続ける"
 }

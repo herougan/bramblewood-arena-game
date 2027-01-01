@@ -2923,8 +2923,11 @@ function applyLiveStateSnapshot(snapshot){
   const m = matchState;
   if(!m || m.mode!=='liveRanked' || m.liveRole!=='peer' || !snapshot) return;
   if(m.liveNetSeat === 2) snapshot = liveFlipSnapshot(snapshot);
+  const whole = p=> !!(p && p.hq && typeof p.hq.hp === 'number' && p.row && ['left', 'center', 'right'].every(s=> Array.isArray(p.row[s])) && ['hand', 'deck', 'graveyard', 'exile'].every(k=> Array.isArray(p[k])));
+  if(!snapshot.players || !whole(snapshot.players[1]) || !whole(snapshot.players[2])) return;
+  [1, 2].forEach(i=>{ snapshot.players[i].character = m.players[i].character; }); m.liveCoinPid = snapshot.coinPid === 1 || snapshot.coinPid === 2 ? snapshot.coinPid : null;
   const wasOver = m.over;
-  m.players = snapshot.players; m.stats = snapshot.stats || {}; m.log = snapshot.log || [];
+  m.players = snapshot.players; m.stats = snapshot.stats || {}; m.log = Array.isArray(snapshot.log) ? snapshot.log : [];
   m.round = snapshot.round || m.round; m.active = snapshot.active || m.active;
   m.turnDone = snapshot.turnDone || m.turnDone; m.over = !!snapshot.over; m.winner = snapshot.winner || 0;
   m.deckTotals = snapshot.deckTotals || m.deckTotals;

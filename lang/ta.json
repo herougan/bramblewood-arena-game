@@ -7970,5 +7970,8 @@
  "The Caldera Komodo: Red Moon": "கால்டெரா கொமோடோ: சிவப்பு நிலா",
  "Tap the chest!": "பெட்டியைத் தட்டு!",
  "Hold to skip": "தவிர்க்க அழுத்திப் பிடி",
- "Hold to see all {n}": "{n} அனைத்தையும் காண அழுத்திப் பிடி"
+ "Hold to see all {n}": "{n} அனைத்தையும் காண அழுத்திப் பிடி",
+ "{name} has gone quiet": "{name} பதிலளிக்கவில்லை",
+ "Their phone may be asleep. The fight goes on when they are back.": "அவரது ஃபோன் உறக்கத்தில் இருக்கலாம். திரும்பியதும் சண்டை தொடரும்.",
+ "Keep waiting": "தொடர்ந்து காத்திரு"
 }

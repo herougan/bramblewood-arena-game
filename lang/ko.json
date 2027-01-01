@@ -7970,5 +7970,8 @@
  "The Caldera Komodo: Red Moon": "칼데라의 코모도왕도마뱀: 붉은 달",
  "Tap the chest!": "상자를 탭하세요!",
  "Hold to skip": "길게 눌러 건너뛰기",
- "Hold to see all {n}": "길게 눌러 {n}개 모두 보기"
+ "Hold to see all {n}": "길게 눌러 {n}개 모두 보기",
+ "{name} has gone quiet": "{name}님이 응답이 없어요",
+ "Their phone may be asleep. The fight goes on when they are back.": "휴대폰이 잠들었을 수 있어요. 돌아오면 이어져요.",
+ "Keep waiting": "계속 기다리기"
 }
