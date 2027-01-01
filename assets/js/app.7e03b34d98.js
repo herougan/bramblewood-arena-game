@@ -6650,9 +6650,9 @@ const BOSS_ART = new Map();;
 const BOSS_GROUND = {water:'water', reef:'water', swamp:'swamp', beach:'sand', desert:'sand', savanna:'sand', tundra:'snow', alpine:'snow', frostfire:'snow', ash:'lava', volcano:'lava', forge:'lava', forest:'leaves', meadow:'leaves', mist:'leaves', fungal:'leaves', night:'leaves', cave:'rock', crystal:'rock', castle:'rock', warfield:'rock', dungeon:'rock'};;
 const bossDropOpts = (node, form)=> ({ground: bossGroundOf(node), level: fxLevel(), speed: 1, size: form === 'mini' ? .8 : 1, ms: form === 'mini' ? 600 : 760});;
 const BOSS_SPLASH = {
-  'mpd:18-A-9': {look: 'sand', art: 'assets/bossart/quicksand-queen.webp?v=0066b27de2', map: 'assets/bossart/quicksand-queen-map.webp?v=4a37505ea1'},
-  'm11:20-10': {look: 'snow', art: 'assets/bossart/cave-warlord.webp?v=436039d245', map: 'assets/bossart/cave-warlord-map.webp?v=386955e33b'},
-  'mx:20-B-4': {look: 'ember', art: 'assets/bossart/caldera-wyrm.webp?v=3a3229b702', map: 'assets/bossart/caldera-wyrm-map.webp?v=1b5a24ca07'}};;
+  'mpd:18-A-9': {look: 'sand', at: '40% 16%', art: 'assets/bossart/quicksand-queen.webp?v=0066b27de2', map: 'assets/bossart/quicksand-queen-map.webp?v=4a37505ea1'},
+  'm11:20-10': {look: 'snow', at: '40% 40%', art: 'assets/bossart/cave-warlord.webp?v=436039d245', map: 'assets/bossart/cave-warlord-map.webp?v=386955e33b'},
+  'mx:20-B-4': {look: 'ember', at: '25% 30%', art: 'assets/bossart/caldera-wyrm.webp?v=3a3229b702', map: 'assets/bossart/caldera-wyrm-map.webp?v=1b5a24ca07'}};;
 const BOSS_SPLASH_KEY = 'bramblewood_boss_splash_v1';;
 const RV2_SIDE_CLASS = {mp:'delve', mg:'delve', mz:'challenge', mj:'delve', mq:'challenge', ms:'challenge', mv:'challenge', mn:'delve', my:'delve', mpd:'delve', me:'challenge', mx:'boss', mo:'challenge', mi:'challenge', m9:'delve'};;
 const RV2_SIDE_UNIQUE = {delve: 3, challenge: 1, ask: 2, boss: 5};;

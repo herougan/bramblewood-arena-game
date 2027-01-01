@@ -46,7 +46,7 @@ vec3 scene(vec2 fc){
     c += vec3(1., .55, .12) * exp(-dot(q - vec2(518., 354.), q - vec2(518., 354.)) / 340.) * O * (.3 + .12 * sin(T * 7.));
   }
   float y = fc.y / R.y, x = fc.x / R.x, wide = step(R.y, R.x), low = smoothstep(.56, .97, y) * mix(1., smoothstep(.1, .62, x), wide);
-  c = mix(c, BOT * .55, low * .82 * N); float v = length((vec2(x, y) - .5) * vec2(1.1, 1.)); return c * (1. - .5 * smoothstep(.42, .85, v)) + (K > .5 && K < 1.5 ? e * vec3(1., .66, .24) * smoothstep(0., 26., O - distance(q * vec2(1., 1.5), vec2(705., 1050.))) * .75 * N : vec3(0.)) + E * E * .9;
+  c = mix(c, BOT * .55, low * .82 * N); float v = length((vec2(x, y) - .5) * vec2(1.1, 1.)); return c * (1. - .5 * smoothstep(.42, .85, v)) + (K > .5 && K < 1.5 ? e * vec3(1., .66, .24) * smoothstep(0., 26., O - distance(q * vec2(1., 1.5), vec2(705., 1050.))) * .75 * N : vec3(0.)) + E * E * .4;
 }
 void main(){
   vec2 fc = vec2(gl_FragCoord.x, R.y - gl_FragCoord.y);
