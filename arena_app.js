@@ -7797,13 +7797,13 @@ const Music2 = (()=>{
   // 2027-01-01 (SOUND3): time breathes with the bars: everyone runs a few hundredths of a second ahead in the middle of each section and eases into its end (under 3% of the tempo; the loop's length stays)
   function breathe(plan, P){ const at = [0]; P.form.forEach(S=>{ const c = chordsOf(P.ph[S.ph].ch, P.beats), l = c[c.length - 1]; at.push(at[at.length - 1] + (l.b + l.d)*60/P.bpm); });
     return t=>{ let i = 0; while(i < at.length - 2 && t >= at[i + 1]) i++; const D = at[i + 1] - at[i], x = Math.min(1, Math.max(0, (t - at[i])/D)); return t - Math.min(0.07, D*0.008)*Math.pow(Math.sin(Math.PI*x), 2); }; }
-  let bank = null; // the recorded instruments: {name: (c, out, t, f, d, v, dice) -> when it is silent}, from bramblewood-sound3.js; a name it lacks keeps its made voice
+  let bank = null; // the recorded instruments, a function that gives {name: (c, out, t, f, d, v, dice) -> when it is silent}, from bramblewood-sound3.js; a name it lacks keeps its made voice
   // render a piece once: {buf, N (loop frames), loop, gain (to the common loudness), L}. A loop renders TAIL s past its end and folds that back
   // onto its start, so the notes and the hall ringing over the loop point join without a seam.
   function render(key, o){ o = o || {};
     const OC = typeof OfflineAudioContext !== 'undefined' ? OfflineAudioContext : (typeof webkitOfflineAudioContext !== 'undefined' ? webkitOfflineAudioContext : null);
     if(!SONGBOOK[key] || !OC) return Promise.resolve(null);
-    const plan = arrange(key, !!o.lite), air = breathe(plan, SONGBOOK[key]), real = o.made ? null : bank, sr = o.sr || 32000, solo = o.part ? new Set([].concat(o.part)) : null; // part: one part alone, dry (the test's stems)
+    const plan = arrange(key, !!o.lite), air = breathe(plan, SONGBOOK[key]), real = o.made || !bank ? null : bank() /* players of its own, so a piece comes out the same every time */, sr = o.sr || 32000, solo = o.part ? new Set([].concat(o.part)) : null; // part: one part alone, dry (the test's stems)
     let oc; try{ oc = new OC(2, Math.ceil((plan.L + TAIL)*sr), sr); }catch(e){ oc = new OC(2, Math.ceil((plan.L + TAIL)*44100), 44100); }
     const h = hash(key), myR = seeded(h + 1), nz = oc.createBuffer(1, oc.sampleRate, oc.sampleRate), noises = [bake(oc, whiteBuf, h + 2).then(d=> nz.getChannelData(0).set(d))];
     const out = oc.createGain(); out.connect(oc.destination); // the offline render's own output, not the speakers
@@ -7827,7 +7827,7 @@ const Music2 = (()=>{
         res({buf, N, loop: !plan.sting, L: plan.L, gain: Math.min(TARGET_RMS/rms, 0.85/Math.max(pk, 1e-9))*(SONGBOOK[key].slider === 'battle' && !plan.sting ? 0.7 : 1), /* SOUND3: a fight's music lies 3 dB under the menus', the blows are the show */ real: !!real, rms, peak: pk, events: ev.length, buildMs: built, ms: Date.now() - t0}); }, rej);
     }catch(err){ rej(err); } })));
   }
-  return {render, arrange, chordsOf, tokens, midiOf, voices: INST, setBank(b){ bank = b; }, wait: null}; // SOUND3: setBank, wait (a promise while the instruments are on their way). 2026-12-08 (MUSIC3): voices for tests/music3-2026-12-08.js
+  return {render, arrange, chordsOf, tokens, midiOf, voices: INST, setBank(b){ bank = b; }}; // SOUND3: setBank. 2026-12-08 (MUSIC3): voices for tests/music3-2026-12-08.js
 })();
 // MUSIC2:END
 // 2026-12-07 (package MUSIC2): each place's piece (songbookPlace); a fight turns to the intense piece once a castle is under 30% or sudden death comes,
@@ -7883,8 +7883,8 @@ const Songbook = (()=>{
     lp.connect(dl); dl.connect(master); master.connect((SoundKit.dest && SoundKit.dest('music', c)) || c.destination); return master; } // FIELD3: warp()'s filter and wobble
   const bytes = ()=>{ let n = 0; cache.forEach(r=> n += r.buf.length*r.buf.numberOfChannels*4); return n; };
   function keep(id, r){ cache.delete(id); cache.set(id, r); for(const k of Array.from(cache.keys())){ if(bytes() <= CACHE_MAX) break; if(k !== id && !(cur && cur.id === k)) cache.delete(k); } }
-  function fetch(id){ if(cache.has(id) || busy || failed[id]) return false; const [key, lite] = id.split('|'); busy = id;
-    const go = ()=> Music2.render(key, {lite: !!lite}), ready = typeof Music2 !== 'undefined' && !Music2.wait ? go() : ensureGroup('sound3').then(()=> Music2.wait).then(go); // wait: the recorded instruments, at most a few seconds
+  function fetch(id){ const late = typeof Music2 === 'undefined' || typeof Sound3 !== 'undefined'; /* the shipped page; a page with the pieces in it and no recordings renders at once */ if(cache.has(id) || busy || failed[id] || late && !bwTouched) return false; const [key, lite] = id.split('|'); busy = id;
+    const go = ()=> Music2.render(key, {lite: !!lite}), ready = late ? bwBand().then(go) : go();
     ready.then(r=>{ busy = null; if(r) keep(id, r); else failed[id] = true; tick(); }, ()=>{ busy = null; failed[id] = true; }); return true; }
   // 2026-12-08 (package MUSIC3, owner 23:32 "The songs should slowly transition into each other, lowering in volume and the incoming starting and
   // increasing in volume"): a song's own gain glides on an equal-power curve (its power on sin^2: the incoming on a sine, the outgoing on a cosine,
@@ -7945,12 +7945,15 @@ const Songbook = (()=>{
 })();
 // 2026-12-15 (package MOBFIX1, owner "Music cut offs when i go out of the safari page"): iOS resumes sound only in an activation, so every tap / key / return resumes it (not at Master 0)
 // 2027-01-01 (SOUND3): the recorded takes and instruments (bramblewood-sound3.js, assets/snd) are asked for after the first real touch, once the effects are in and the page is quiet
-let bwTakesP = null;
+let bwTakesP = null, bwTouched = false; // TESTDEBT19: a browser may let the sound run before any touch (an installed game, a site played often); the files wait for the touch all the same
+const bwSoundFile = ()=> typeof Sound3 === 'undefined' ? ensureGroup('sound3') : Promise.resolve(); // asked for once: its constants cannot be declared twice
+function bwBand(){ return bwSoundFile().then(()=> Sound3.hold()); } // the music's recorded instruments, waited for a few seconds at most
 function bwTakes(){ if(bwTakesP || !BW_GROUP_URLS.sound3) return bwTakesP; const quiet = ()=> new Promise(ok=> typeof requestIdleCallback === 'function' ? requestIdleCallback(ok, {timeout: 6000}) : setTimeout(ok, 1500));
-  return bwTakesP = bwFx().then(quiet).then(()=> ensureGroup('sound3')).then(()=> Sound3.start()).catch(()=>{ setTimeout(()=>{ bwTakesP = null; }, 60000); }); } // not there: the made sounds go on, a touch a minute later asks again
-function bwAudioWake(e){ try{ if(document.hidden || SoundKit.getMasterVolume() <= 0) return; const c = SoundKit.audioContext();
+  return bwTakesP = bwFx().then(quiet).then(bwSoundFile).then(()=> Sound3.start()).catch(()=>{ setTimeout(()=>{ bwTakesP = null; }, 60000); }); } // not there: the made sounds go on, a touch a minute later asks again
+function bwAudioWake(e){ if(e && e.isTrusted && /^(pointerup|touchend|click|keydown)$/.test(e.type)) bwTouched = true;
+  try{ if(document.hidden || SoundKit.getMasterVolume() <= 0) return; const c = SoundKit.audioContext();
   if(c && c.state !== 'running' && c.state !== 'closed') c.resume().then(()=> bwLoopWake(false), ()=>{}); }catch(e){}
-  try{ if(e && /^(pointerup|touchend|click|keydown)$/.test(e.type) && SoundKit.getMasterVolume() > 0) bwTakes(); }catch(x){} }
+  try{ if(bwTouched && e && SoundKit.getMasterVolume() > 0) bwTakes(); }catch(x){} }
 if(typeof window !== 'undefined'){ ['pointerup', 'touchend', 'click', 'keydown'].forEach(t=> window.addEventListener(t, bwAudioWake, {capture: true, passive: true}));
   ['pageshow', 'focus'].forEach(t=> window.addEventListener(t, bwAudioWake)); document.addEventListener('visibilitychange', bwAudioWake); }
 // 2026-10-19 (package CX): a fight on a map whose sound is part of what it is keeps that map's flavour: only the Pale Desert so far.
