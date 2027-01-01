@@ -980,6 +980,17 @@ fut('fld-future-hurricane', 'A spiral wind tears across', 'hurricane', 'A one-of
 })(); }catch(e){ (window.BWREEL_BAD=window.BWREEL_BAD||[]).push("b.js"+": "+e.message); }
 try{ (function(){
 (function(){
+const R = FXLAB.register, V = ()=> window.FX.V;
+const svg = (c, e)=> 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${c}"/><text x="50" y="72" font-size="62" text-anchor="middle">${e}</text></svg>`);
+const show = async (ctx, name, icon, theme, o)=>{ const host = document.getElementById('battlefieldEl') || ctx.board.mine[1].closest('.battlefield') || document.body, defs = typeof getCardDefs === 'function' ? getCardDefs() : {}, d = defs[o.card], T = (FX.G && FX.G.THEMES && FX.G.THEMES[theme]) || {}, c = document.createElement('div');
+  document.querySelectorAll('.boss-title').forEach(x=> x.remove()); c.className = 'boss-title cd1-bt has-pic'; c.style.cssText = `--bt-a:${T.a}; --bt-b:${T.b}; --bt-trim:${T.trim}; --bt-glow:${T.glow}; --bt-ink:${T.ink};`; c.innerHTML = `<span class="bt-pic" aria-hidden="true"><i class="bt-o"></i><i class="bt-t"></i></span><span class="bt-kicker">Boss</span><span class="bt-name">${icon} ${name}</span>`;
+  const im = new Image(); im.className = 'bt-a'; im.alt = ''; im.src = (d && d.art) || svg(T.a || '#345', icon); try{ await im.decode(); }catch(e){ im.src = svg(T.a || '#345', icon); } c.firstChild.append(im); V().bossPrep(Object.assign({level:'high'}, o)); host.append(c); V().bossDrop(c, Object.assign({level:'high'}, o)); await ctx.wait(1400); c.remove(); };
+R({id:'fun-bossin2-splash', name:'Boss arrival: three water splashes to choose from', area:'board', trigger:'bossEntrance on water', stage:'board', inGameHook:'bossEntrance -> FX.V.bossDrop -> bossGround; the style: FX.V.splashStyle', variants:[['smooth', 'B2S', 'A, in the game: smooth shapes, tweened'], ['pixel', 'B2P', 'B: pixel art, 12 drawn frames'], ['mix', 'B2M', 'C: pixel sprites, tweened']].map(([style, key, label])=> ({key, label, play:ctx=> show(ctx, 'The Giant Octopus', '🐙', 'reef', {ground:'water', style, card:'kraken-spawnling'})}))});
+R({id:'fun-bossin2-ground', name:'Boss arrival: the ground answers', area:'board', trigger:'bossEntrance', stage:'board', inGameHook:'bossGroundOf(node): the map\'s biome', variants:[['swamp', 'B2W', 'The Alligator King', '🐊', 'swamp'], ['sand', 'B2D', 'The Savanna Warlord', '🦁', 'savanna'], ['snow', 'B2N', 'The Howling Alpha', '🐺', 'tundra'], ['lava', 'B2L', 'The Ancient Sloth Titan', '🦥', 'volcano'], ['leaves', 'B2F', 'The Briar Queen', '👑', 'meadow'], ['rock', 'B2R', 'The Stalactite Warden', '🪨', 'cave']].map(([ground, key, n, ic, th])=> ({key, label:ground, play:ctx=> show(ctx, n, ic, th, {ground})}))});
+})();
+})(); }catch(e){ (window.BWREEL_BAD=window.BWREEL_BAD||[]).push("bossin2.js"+": "+e.message); }
+try{ (function(){
+(function(){
 const R = FXLAB.register, B = ()=> window.FX && window.FX.B, C = ()=> window.FX && window.FX.C, S = ()=> window.SkillFX || {}, P = ()=> window.ProcFX;
 const until = (ctx, ms, start)=> new Promise(res=>{ let done = false; const fin = ()=>{ if(!done){ done = true; res(); } }; start(fin); ctx.wait(ms).then(fin); });
 const tileOf = el=> (el && el.querySelector && el.querySelector('.card-tile')) || el;

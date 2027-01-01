@@ -1630,6 +1630,7 @@ function startExpeditionFight(){
   return 'started';
 }
 function expeditionOpen(){ return typeof BramblewoodRogue !== 'undefined' && (loadTutorialDone() || adminModeEnabled || devModeEnabled); }
+function bossGroundOf(node){ try{ if(window.FX && FX.V && FX.V.bossFamily && FX.V.bossFamily(node) === 'sea') return 'water'; const map = cd1BossMap(node), B = typeof MAP_BIOME_OF !== 'undefined' ? MAP_BIOME_OF : {}; return BOSS_GROUND[B[map.id] || (map.parent && B[map.parent])] || BOSS_GROUND[FX.G.themeOf({id: map.id})] || 'dust'; }catch(e){ return 'dust'; } }
 function eng35ExpandDef(d){ const L = eng35Lib(); return L && d ? L.expandDef(d) : d; }
 function pk1OpenMapCards(){ return ensureGroup("admin").then(()=> pk1OpenMapCards.apply(this, arguments)); }
 function ui37Arr(a){ return [...new Set((Array.isArray(a) ? a : []).filter(x=> typeof x === 'string' && x))]; }

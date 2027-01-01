@@ -1336,6 +1336,8 @@ function roadFightHardness(node){
   const pos = p < 0 ? 0 : line.length > 1 ? 0.85 * p / (line.length - 1) : 0.85;
   return ROAD_HARD_KINDS.includes(baseKind(kind)) ? Math.max(0.9, pos) : pos;
 }
+function bossArt(node){ const u = bossFace(node); if(!u) return Promise.resolve(null); let p = BOSS_ART.get(u); if(!p){ const im = new Image(); im.src = u; im.alt = ''; p = (im.decode ? im.decode() : new Promise((a, b)=>{ im.onload = a; im.onerror = b; })).then(()=>{ im._ready = true; return im; }, ()=>{ BOSS_ART.delete(u); return null; }); p.im = im; BOSS_ART.set(u, p); } return p; }
+function bossArtNow(node){ const p = BOSS_ART.get(bossFace(node)); return p && p.im._ready ? p.im : null; }
 function ui47Css(){
   if(document.getElementById('ui47Css')) return;
   const st = document.createElement('style'); st.id = 'ui47Css';
