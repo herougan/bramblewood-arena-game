@@ -1491,6 +1491,7 @@ async function resolveRoundCore(opts){
   renderMatchUI();
   if(m._raidAlliesDue){ m._raidAlliesDue = false; if(m.raidFull && !m.over && matchState === m) try{ raidAlliesTurn(m, null); }catch(e){} }
   if(m._fieldChilled){ const ids = m._fieldChilled; m._fieldChilled = null; const wait = coldWaveVfx(m); setTimeout(()=> ids.forEach(icePulseVfx), 120 + wait); }
+  if(!m.over && vfx7Draws() && !reducedMotion()) try{ const L = document.querySelectorAll('#handStrip [data-handuid]:not(.is-new)'); if(L.length && window.FX && FX.V && FX.V.handWake) FX.V.handWake([...L].filter(c=> !c.querySelector('.draw-back')), {speed:vfx7Speed()}); }catch(e){}
   if(!m.over) fightSafe(()=> ui14TurnGlow(), 'ui14TurnGlow');
   if(!m.over) [1, 2].forEach(p=>{ if((m.players[p].skipTurns||0) > 0) fxHook('turnSkipped', p===1 ? 'A' : 'B'); });
   if(!m.over && m.raidRoundCap) try{ u3TurnFlash(m); }catch(e){}
@@ -2981,7 +2982,7 @@ function labSkillFx(ev){
   const bf = document.getElementById('battlefieldEl');
   switch(ev.type){
     case 'heal': break;
-    case 'poisonTick': if(F.poisonCloud && skillFxOnce('poison' + ev.uid)){ const t = el(ev.uid); if(t) F.poisonCloud(t); } break;
+    case 'poisonTick': if(window.FX && FX.V && FX.V.poisonBite) break;   if(F.poisonCloud && skillFxOnce('poison' + ev.uid)){ const t = el(ev.uid); if(t) F.poisonCloud(t); } break;
     case 'bleedTick': if(F.bleedDrip && skillFxOnce('bleed' + ev.uid)){ const t = el(ev.uid); if(t) F.bleedDrip(t); } break;
     case 'thorns': if(F.thorns){ const d = el(ev.fromUid), a = el(ev.targetUid); if(d && a) F.thorns(d, a); } break;
     case 'deflect': { const t = el(ev.uid); if(t && F.helmetDeflect) F.helmetDeflect(t); if(ev.helmetGone){ const rc = matchState && matchState.replayCards && matchState.replayCards[ev.uid]; if(rc) rc.helmetGone = true; if(t){ try{ floatText(t, TX('ui.eng27-float-helmet'), 'buff'); }catch(e){} try{ updateCardStatusDisplay(ev.uid); }catch(e){} } } } break;
@@ -4487,7 +4488,7 @@ function renderVfxForEvent(ev){
     const regenSelf = !!(el && ev.attUid != null && String(ev.attUid) === String(ev.targetUid) && ((getCardDefs()[ev.attDefId]||{}).effects||{}).regen
       && window.SkillFX && SkillFX.regen && fxAtLeast('med') && !reducedMotion() && skillFxOnce('regen' + ev.targetUid));
     if(regenSelf){ const amt = ev.amount, uid = ev.targetUid; try{ SkillFX.regen(el, {onDone:()=>{ const e2 = boardCardEl(uid) || el; if(e2 && e2.isConnected) floatText(e2, '➕'+amt, 'heal'); }}); }catch(e){ floatText(el, '➕'+ev.amount, 'heal'); } }
-    else if(el){ floatText(el, '➕'+ev.amount, 'heal'); try{ if(window.SkillFX && SkillFX.healPlus && fxAtLeast('low') && !reducedMotion()) SkillFX.healPlus(el); }catch(e){} }
+    else if(el){ floatText(el, '➕'+ev.amount, 'heal'); try{ if(window.SkillFX && SkillFX.healPlus && fxAtLeast('low') && !reducedMotion()) SkillFX.healPlus(el, {n:ev.amount}); }catch(e){} }
     const rc = matchState && matchState.replayCards && matchState.replayCards[ev.targetUid];
     if(rc){ rc.hp = Math.min(rc.maxHp||(rc.hp+ev.amount), rc.hp + ev.amount); }
     updateCardHpDisplay(ev.targetUid);
@@ -4612,7 +4613,7 @@ function renderVfxForEvent(ev){
   }
   if(ev.type==='poisonTick'){
     SoundKit.bubble(); const el = boardCardEl(ev.uid); shakeEl(el); tintPulse(el, 'poison-tint-pulse');
-    poisonBubbleBurstVfx(ev.uid);
+    if(!vrLook('poisonBite', el, {n:ev.dmg})) poisonBubbleBurstVfx(ev.uid);
     dnFloat(el, ev.dmg, {type:'poison', mods: ev.mods, cls:'poison-tick'});
     const rc = matchState && matchState.replayCards && matchState.replayCards[ev.uid];
     if(rc) rc.hp = Math.max(0, rc.hp - ev.dmg);

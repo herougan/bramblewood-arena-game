@@ -215,6 +215,7 @@ function lightning(shooter, targets, o){
 // Green rings and rising ➕ (2026-10-16, user: "The heal animation should include the + emoji."); the card brightens for a beat.
 function heal(target, o){
   o = o || {}; const g = G(); const c = centre(target);
+  if(!o.plain && root.FX && root.FX.V && root.FX.V.healWell){ later(o.onDone, 420); return; } // 2027-01-01 (VFXRUN2): the heal's own look (healPlus -> FX.V.healWell) says it once, inside the picture
   ring(c.x, c.y, 'sfx-heal', 110, 700); later(()=> ring(c.x, c.y, 'sfx-heal', 80, 600), 150);
   if(!g){ later(o.onDone, 600); return; }
   const pBatch3 = layers(8, 'sfx-plus', GREEN_PLUS); for(let i = 0; i < 8; i++){ const p = pBatch3[i] /* the heal's plus, green (2026-10-16) */; g.set(p, {x:c.r.left + c.w*(0.15 + Math.random()*0.7), y:c.r.top + c.h*(0.5 + Math.random()*0.4), opacity:0, scale:.6});
@@ -1993,6 +1994,7 @@ function cloudShadows(host, on){ cloudShadowLayer(host, on, 'w2-clouds is-under'
 // Heal: a few ➕ rise from the card (the heal's own plus, 2026-10-16: "The heal animation should include the + emoji.").
 function healPlus(target, o){
   o = o || {}; if(!target || !w2ready()){ call(o.onDone); return; } const g = G(), c = centre(target);
+  { const V = root.FX && root.FX.V; if(V && V.healWell && !o.plain && V.healWell(target, {n:o.n, speed:o.speed || 1})){ later(o.onDone, 420); return; } } // 2027-01-01 (VFXRUN2): one big plus inside the picture, under the numbers
   const k = o.speed > 0 ? 1/o.speed : 1; // o.speed (2026-10-17): Regeneration plays its pluses faster
   for(let i = 0; i < 4; i++){ const p = layer('sfx-w2-plus', GREEN_PLUS) /* green, not the grey ➕ glyph (2026-10-16) */; g.set(p, {x:c.r.left + c.w*rnd(.2, .8), y:c.r.top + c.h*rnd(.45, .8), xPercent:-50, yPercent:-50, opacity:0, scale:.5});
     g.timeline({delay:i*.09*k, onComplete:()=> p.remove()}).to(p, {opacity:1, scale:1, duration:.14*k, ease:'back.out(3)'}).to(p, {y:`-=${rnd(30, 50)}`, opacity:0, duration:.55*k, ease:'power1.in'}); }

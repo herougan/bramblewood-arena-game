@@ -51820,7 +51820,7 @@ function enemyLeaderLandMs(){ try{ const mult = (matchState && matchState.speedM
 // leader's portrait SLAMS down (from 2.8x, a ring rolls out, the field shakes), and the name banner snaps in from its side; 1.4 s
 // (LEADER_CALLOUT_MS), under the stab (SoundKit.leaderSlam). FX Low and reduced motion: the same card, fading in and out, nothing moves;
 // FX None: the name banner alone. The banner keeps its one sentence text node so the page translator still finds "{v1} joins the fight!".
-function vis5LeaderSlam(def, enemy, host){ // host: the field's element (the Effects Lab passes its own)
+function vis5LeaderSlam(def, enemy, host, at){ // at: the leader's card (VFXRUN2). host: the field's element (the Effects Lab passes its own)
   try{
     const bf = host || document.querySelector('.battlefield'); if(!bf) return;
     document.querySelectorAll('.leader-callout, .vis5-lead').forEach(x=> x.remove());
@@ -51832,11 +51832,14 @@ function vis5LeaderSlam(def, enemy, host){ // host: the field's element (the Eff
     // 2026-11-06 (package UI23 #7, owner: drop the title text, the last vertical pillar instead of the horizontal beam): no gold band across the
     // field and no visible name banner (it stays for screen readers); the leader's own throne-beam pillar (leaderThroneVfx) carries the moment.
     w.innerHTML = `<i class="vis5-lead-shock"></i>`;
+    if(at && window.FX && FX.V && FX.V.leaderRing) w.firstChild.style.display = 'none'; // VFXRUN2: the ring opened round the middle of the field, often another unit; FX.V.leaderRing opens round him
     const b = document.createElement('div'); b.className = 'enemy-leader-banner leader-callout sr-only' + (enemy ? '' : ' is-mine'); b.setAttribute('role', 'status'); b.setAttribute('aria-hidden', 'false');
     b.textContent = `👑 ${def.name || (enemy ? 'Their leader' : 'Your leader')} joins the fight!`; b.style.animationDuration = LEADER_CALLOUT_MS + 'ms'; w.appendChild(b); document.body.appendChild(w); setTimeout(()=> w.remove(), LEADER_CALLOUT_MS);
     if(full) setTimeout(()=>{ try{ battlefieldShake(enemy ? 0.4 : 0.32); }catch(e){} }, Math.round(LEADER_CALLOUT_MS * 0.17)); // the slam lands at 17%
   }catch(e){}
 }
+// VFXRUN2: his side bows as he lands: the units of his row lean towards him and come back (WAAPI on the inner tile, added on top)
+function leaderBow(el){ try{ const row = el.closest('.board-row'), x0 = el.getBoundingClientRect().left; [...row.querySelectorAll('.board-card[data-uid]')].filter(c=> c !== el).slice(0, 10).forEach(c=>{ const t = c.querySelector('.card-tile'), s = c.getBoundingClientRect().left < x0 ? 1 : -1; if(t && t.animate) t.animate([{translate: '0 0', rotate: '0deg'}, {translate: `${s*3}px 3px`, rotate: `${s*4}deg`, offset: .3, easing: 'ease-out'}, {translate: `${s*3}px 3px`, rotate: `${s*4}deg`, offset: .6}, {translate: '0 0', rotate: '0deg'}], {duration: 420/vfx7Speed(), delay: 60, composite: 'add'}); }); }catch(e){} }
 function leaderThroneVfx(uid, opts){
   opts = opts || {};
   const landed = !!(opts.fromHand || opts.landed); // 2026-10-24 (BV): it has already arrived (a hand flight, or the enemy's fall in): no second drop
@@ -51855,7 +51858,7 @@ function leaderThroneVfx(uid, opts){
   // 2026-10-28 (package VIS5, L3; owner 10-28 09:48: "The '... joins the fight' and 'Danger' are not... iconic enough."): the stab first (a thud and a
   // chord, a growl for theirs), then the fanfare / war drum under it
   try{ SoundKit.leaderSlam && SoundKit.leaderSlam(enemy); if(enemy){ SoundKit.castleCollapse && SoundKit.castleCollapse(); } else setTimeout(()=>{ try{ SoundKit.leaderFanfare(); }catch(e){} }, 160); }catch(e){}
-  vis5LeaderSlam(def, enemy);
+  vis5LeaderSlam(def, enemy, null, el);
   try{ if(window.FX && FX.V && FX.V.leaderArrive) FX.V.leaderArrive(uidKey0, {defId, at: landed ? 60 : 480}); }catch(e){} // 2026-12-05 (FX1205, F1): a Natural Leader's rings on its slot, inside UIFIX3's one arrival (Low and reduced motion too)
   if(!fxAtLeast('med') || !hasGsap() || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   const r = el.getBoundingClientRect();
@@ -51881,6 +51884,7 @@ function leaderThroneVfx(uid, opts){
     const ring2 = ring.cloneNode(); ring2.classList.add('is-late');
     const flash = document.createElement('div'); flash.className = 'leader-flash' + (enemy ? ' is-enemy' : ''); flash.setAttribute('aria-hidden', 'true');
     flash.style.cssText = `left:${q.left + q.width/2}px; top:${q.top + q.height/2}px; width:${q.width*1.8}px; height:${q.height*1.5}px;`;
+    if(vrLook('leaderRing', cur, {enemy})){ ring.style.display = ring2.style.display = flash.style.display = 'none'; leaderBow(cur); } // 2027-01-01 (VFXRUN2)
     document.body.append(flash, ring, ring2); setTimeout(()=>{ ring.remove(); ring2.remove(); flash.remove(); }, 1300);
     try{ SoundKit.pitchChime && SoundKit.pitchChime(); }catch(e){}
     if(big || opts.fromHand) battlefieldShake(Math.max(big ? 0.35 : 0.22, shakeStrengthForArrival(hp))); // 2026-10-17: a stomp from the hand always jolts the field a little
@@ -51892,7 +51896,7 @@ function leaderThroneVfx(uid, opts){
   const reach = enemy ? Math.max(r.height*0.6, midY - Math.max(bfr.top, r.top - r.height*0.6)) : Math.max(r.height*0.6, (r.top + r.height) - midY);
   beam.style.cssText = enemy ? `left:${r.left + r.width/2}px; top:${Math.max(bfr.top, r.top - r.height*0.6)}px; width:${r.width*1.3}px;`
                              : `left:${r.left + r.width/2}px; top:${r.top + r.height}px; width:${r.width*1.3}px;`;
-  const crown = document.createElement('div'); crown.className = 'throne-crown' + (enemy ? ' is-enemy' : ''); crown.textContent = '👑'; crown.setAttribute('aria-hidden','true');
+  const crown = document.createElement('div'); crown.className = 'throne-crown' + (enemy ? ' is-enemy' : ''); crown.textContent = '👑'; crown.setAttribute('aria-hidden','true'); try{ if(window.FX && FX.V && FX.V.crownHTML) crown.innerHTML = FX.V.crownHTML(enemy); }catch(e){}
   crown.style.cssText = `left:${r.left + r.width/2}px; top:${r.top}px;`;
   document.body.append(beam, crown); leaderThroneVfx.live[String(uidKey0)] = crown; // 2026-12-18 (TESTFIX1218): the guard above holds while it is on screen
   // 2026-10-12 (user: "the leader VFX stray from the card; the VFX must follow the card"): the beam and the crown re-read
@@ -53362,6 +53366,7 @@ async function resolveRoundCore(opts){
   if(m._raidAlliesDue){ m._raidAlliesDue = false; if(m.raidFull && !m.over && matchState === m) try{ raidAlliesTurn(m, null); }catch(e){} } // 2026-10-19 (RV2)
   if(m._fieldChilled){ const ids = m._fieldChilled; m._fieldChilled = null; const wait = coldWaveVfx(m); setTimeout(()=> ids.forEach(icePulseVfx), 120 + wait); }
   // Your-turn lane glow (2026-10-03, effects experiment #5): a soft pulse along your row.
+  if(!m.over && vfx7Draws() && !reducedMotion()) try{ const L = document.querySelectorAll('#handStrip [data-handuid]:not(.is-new)'); if(L.length && window.FX && FX.V && FX.V.handWake) FX.V.handWake([...L].filter(c=> !c.querySelector('.draw-back')), {speed:vfx7Speed()}); }catch(e){} // VFXRUN2: your turn: the hand wakes
   if(!m.over) fightSafe(()=> ui14TurnGlow(), 'ui14TurnGlow'); // 2026-11-02 (package UI14, JJ14): was the #rowMine.turn-glow inset shadow
   if(!m.over) [1, 2].forEach(p=>{ if((m.players[p].skipTurns||0) > 0) fxHook('turnSkipped', p===1 ? 'A' : 'B'); }); // 2026-11-19 (package VFX2): a Player Stun's skipped turn opens
   if(!m.over && m.raidRoundCap) try{ u3TurnFlash(m); }catch(e){} // 2026-10-19 (package U3): the turn meter ticks as your turn starts
@@ -55875,8 +55880,8 @@ async function showNextTurnBanner(){
   const battlefield = document.querySelector('.battlefield');
   if(!battlefield) return;
   const el = document.createElement('div');
-  el.className = 'next-turn-sign';
-  el.textContent = 'NEXT TURN';
+  el.className = 'next-turn-sign vr2-sign'; // 2027-01-01 (VFXRUN2): a cream sign drops into the lane between the rows and goes down to your hand
+  { const b = document.createElement('b'); b.textContent = 'NEXT TURN'; el.appendChild(b); }
   battlefield.appendChild(el);
   const mult = (matchState && matchState.speedMult) || 1;
   // Bugfix (2026-09-22, explicit report: "The 'Next Turn' text flashes past too fast."): the
@@ -59839,7 +59844,7 @@ function labSkillFx(ev){
   const bf = document.getElementById('battlefieldEl');
   switch(ev.type){
     case 'heal': break; // Regeneration's motes play from the heal handler (renderVfxForEvent), so its number and pluses follow them (2026-10-16)
-    case 'poisonTick': if(F.poisonCloud && skillFxOnce('poison' + ev.uid)){ const t = el(ev.uid); if(t) F.poisonCloud(t); } break;
+    case 'poisonTick': if(window.FX && FX.V && FX.V.poisonBite) break; /* VFXRUN2: no fog over the neighbours any more */ if(F.poisonCloud && skillFxOnce('poison' + ev.uid)){ const t = el(ev.uid); if(t) F.poisonCloud(t); } break;
     case 'bleedTick': if(F.bleedDrip && skillFxOnce('bleed' + ev.uid)){ const t = el(ev.uid); if(t) F.bleedDrip(t); } break;
     case 'thorns': if(F.thorns){ const d = el(ev.fromUid), a = el(ev.targetUid); if(d && a) F.thorns(d, a); } break;
     case 'deflect': { const t = el(ev.uid); if(t && F.helmetDeflect) F.helmetDeflect(t); if(ev.helmetGone){ const rc = matchState && matchState.replayCards && matchState.replayCards[ev.uid]; if(rc) rc.helmetGone = true; if(t){ try{ floatText(t, TX('ui.eng27-float-helmet'), 'buff'); }catch(e){} try{ updateCardStatusDisplay(ev.uid); }catch(e){} } } } break; // ENG27 (item 32): the helmet falls off
@@ -63550,7 +63555,7 @@ function renderVfxForEvent(ev){
     const regenSelf = !!(el && ev.attUid != null && String(ev.attUid) === String(ev.targetUid) && ((getCardDefs()[ev.attDefId]||{}).effects||{}).regen
       && window.SkillFX && SkillFX.regen && fxAtLeast('med') && !reducedMotion() && skillFxOnce('regen' + ev.targetUid));
     if(regenSelf){ const amt = ev.amount, uid = ev.targetUid; try{ SkillFX.regen(el, {onDone:()=>{ const e2 = boardCardEl(uid) || el; if(e2 && e2.isConnected) floatText(e2, '➕'+amt, 'heal'); }}); }catch(e){ floatText(el, '➕'+ev.amount, 'heal'); } }
-    else if(el){ floatText(el, '➕'+ev.amount, 'heal'); try{ if(window.SkillFX && SkillFX.healPlus && fxAtLeast('low') && !reducedMotion()) SkillFX.healPlus(el); }catch(e){} } // the heal's ➕ (2026-10-16)
+    else if(el){ floatText(el, '➕'+ev.amount, 'heal'); try{ if(window.SkillFX && SkillFX.healPlus && fxAtLeast('low') && !reducedMotion()) SkillFX.healPlus(el, {n:ev.amount}); }catch(e){} } // the heal's ➕ (2026-10-16)
     const rc = matchState && matchState.replayCards && matchState.replayCards[ev.targetUid];
     if(rc){ rc.hp = Math.min(rc.maxHp||(rc.hp+ev.amount), rc.hp + ev.amount); }
     updateCardHpDisplay(ev.targetUid);
@@ -63726,7 +63731,7 @@ function renderVfxForEvent(ev){
     // top, and poisonBubbleBurstVfx adds the actual particle flourish — all three plus the
     // existing bubble chime + emoji-led float number together read as one distinct beat.
     SoundKit.bubble(); const el = boardCardEl(ev.uid); shakeEl(el); tintPulse(el, 'poison-tint-pulse');
-    poisonBubbleBurstVfx(ev.uid);
+    if(!vrLook('poisonBite', el, {n:ev.dmg})) poisonBubbleBurstVfx(ev.uid); // 2027-01-01 (VFXRUN2): the bubbles climb inside the picture, under the numbers
     dnFloat(el, ev.dmg, {type:'poison', mods: ev.mods, cls:'poison-tick'}); /* DN2 */
     // 2026-10-18 (package P, owner: "When you naturally lose poison counters ... it doesn't say 'Cured!' It just drops a greyed out toxin
     // counter from your toxin context label"): the 1-a-round wear-down drops a grey "☠−1" off the Poison badge (FX.D.poisonDrop, measured

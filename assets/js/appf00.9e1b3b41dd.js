@@ -1895,7 +1895,7 @@ function flyerFallVfx(el, t, ms){
   if(shadow) gsap.to(shadow, {scaleX:1.25, opacity:1, duration:fall, ease:'power2.in', onComplete:()=> gsap.to(shadow, {opacity:0, duration:.2})});
   return true;
 }
-function vis5LeaderSlam(def, enemy, host){
+function vis5LeaderSlam(def, enemy, host, at){
   try{
     const bf = host || document.querySelector('.battlefield'); if(!bf) return;
     document.querySelectorAll('.leader-callout, .vis5-lead').forEach(x=> x.remove());
@@ -1903,11 +1903,13 @@ function vis5LeaderSlam(def, enemy, host){
     const w = document.createElement('div'); w.className = 'vis5-lead' + (enemy ? ' is-enemy' : ' is-mine') + (full ? '' : ' is-calm') + (none ? ' is-bare' : ''); w.setAttribute('aria-hidden', 'true');
     w.style.left = q.left + 'px'; w.style.width = q.width + 'px'; w.style.top = (enemy ? q.top + q.height * 0.27 : q.bottom - q.height * 0.27) + 'px'; w.style.setProperty('--lead-ms', LEADER_CALLOUT_MS + 'ms');
     w.innerHTML = `<i class="vis5-lead-shock"></i>`;
+    if(at && window.FX && FX.V && FX.V.leaderRing) w.firstChild.style.display = 'none';
     const b = document.createElement('div'); b.className = 'enemy-leader-banner leader-callout sr-only' + (enemy ? '' : ' is-mine'); b.setAttribute('role', 'status'); b.setAttribute('aria-hidden', 'false');
     b.textContent = `👑 ${def.name || (enemy ? 'Their leader' : 'Your leader')} joins the fight!`; b.style.animationDuration = LEADER_CALLOUT_MS + 'ms'; w.appendChild(b); document.body.appendChild(w); setTimeout(()=> w.remove(), LEADER_CALLOUT_MS);
     if(full) setTimeout(()=>{ try{ battlefieldShake(enemy ? 0.4 : 0.32); }catch(e){} }, Math.round(LEADER_CALLOUT_MS * 0.17));
   }catch(e){}
 }
+function leaderBow(el){ try{ const row = el.closest('.board-row'), x0 = el.getBoundingClientRect().left; [...row.querySelectorAll('.board-card[data-uid]')].filter(c=> c !== el).slice(0, 10).forEach(c=>{ const t = c.querySelector('.card-tile'), s = c.getBoundingClientRect().left < x0 ? 1 : -1; if(t && t.animate) t.animate([{translate: '0 0', rotate: '0deg'}, {translate: `${s*3}px 3px`, rotate: `${s*4}deg`, offset: .3, easing: 'ease-out'}, {translate: `${s*3}px 3px`, rotate: `${s*4}deg`, offset: .6}, {translate: '0 0', rotate: '0deg'}], {duration: 420/vfx7Speed(), delay: 60, composite: 'add'}); }); }catch(e){} }
 function captureBoardCardRects(){
   const out = new Map();
   document.querySelectorAll('#rowMine .board-card[data-uid], #rowEnemy .board-card[data-uid]').forEach(el=>{

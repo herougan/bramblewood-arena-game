@@ -2257,6 +2257,14 @@
     color:var(--wait); text-shadow:0 0 4px #fffaf0, 0 0 10px rgba(255,248,228,.95), 0 0 24px rgba(255,244,214,.75), 0 2px 0 rgba(0,0,0,.25); /* 2026-12-14 (package NEXTTURN1, owner 15:11: "a lighter glow underneath, to highlight its dark blue text"): a light warm halo in every theme (the dark boards are where the blue got lost) */
     animation:nextTurnSignIn 280ms cubic-bezier(.2,.9,.25,1.4) forwards, nextTurnPulse 620ms ease-in-out 280ms infinite;}
   .next-turn-sign.next-turn-sign-out{animation:nextTurnSignOut 220ms ease-in forwards;}
+  /* 2027-01-01 (VFXRUN2): a cream sign with a pixel edge, his dark blue letters on it (NEXTTURN1); it drops in, sits still, and goes down to your hand: the turn is yours */
+  .next-turn-sign.vr2-sign{animation:none; text-shadow:none; transform:none;}
+  .vr2-sign > b{display:block; font-size:30px; line-height:1; letter-spacing:.04em; padding:7px 20px 6px; color:#1d4f86; background:linear-gradient(#fff6dc 0 62%, #ecd9ae 62%); box-shadow:0 -4px 0 #6b4522, 0 4px 0 #6b4522, 4px 0 0 #6b4522, -4px 0 0 #6b4522, 0 8px 0 rgba(0,0,0,.28); animation:vr2SignIn .3s both;}
+  .vr2-sign.next-turn-sign-out > b{animation:vr2SignOut .22s cubic-bezier(.6,0,.9,.5) forwards;}
+  @keyframes vr2SignIn{0%{opacity:0; transform:translateY(-64px) scaleY(1.15); animation-timing-function:cubic-bezier(.5,0,.9,.6);} 20%{opacity:1;} 58%{transform:translateY(0) scale(1.08,.78); animation-timing-function:ease-out;} 80%{transform:translateY(-4px) scale(.98,1.05);} 100%{opacity:1; transform:none;}}
+  @keyframes vr2SignOut{0%{opacity:1; transform:none;} 100%{opacity:0; transform:translateY(120px) scale(.8);}}
+  @media (max-width:560px){ .vr2-sign > b{font-size:21px; padding:5px 14px 4px;} }
+  @media (prefers-reduced-motion: reduce){ .vr2-sign > b, .vr2-sign.next-turn-sign-out > b{animation:none;} }
   @keyframes nextTurnSignIn{0%{opacity:0; transform:scale(2.6);} 60%{opacity:1; transform:scale(.92);} 100%{opacity:1; transform:scale(1);}}
   @keyframes nextTurnPulse{0%,100%{transform:scale(1);} 50%{transform:scale(1.07);}}
   @keyframes nextTurnSignOut{0%{opacity:1; transform:scale(1);} 100%{opacity:0; transform:scale(1.35);}}

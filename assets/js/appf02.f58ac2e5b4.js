@@ -1785,7 +1785,7 @@ function leaderThroneVfx(uid, opts){
   const uidKey0 = (uid && uid.nodeType) ? uid.getAttribute('data-uid') : uid, rc = matchState && matchState.replayCards && matchState.replayCards[uidKey0];
   const hp = (rc && rc.maxHp) || def.health || 0, big = hp >= 20 || RARITY_TIER_BANDS.indexOf(def.rarity || 'common') >= RARITY_TIER_BANDS.indexOf('legendary');
   try{ SoundKit.leaderSlam && SoundKit.leaderSlam(enemy); if(enemy){ SoundKit.castleCollapse && SoundKit.castleCollapse(); } else setTimeout(()=>{ try{ SoundKit.leaderFanfare(); }catch(e){} }, 160); }catch(e){}
-  vis5LeaderSlam(def, enemy);
+  vis5LeaderSlam(def, enemy, null, el);
   try{ if(window.FX && FX.V && FX.V.leaderArrive) FX.V.leaderArrive(uidKey0, {defId, at: landed ? 60 : 480}); }catch(e){}
   if(!fxAtLeast('med') || !hasGsap() || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   const r = el.getBoundingClientRect();
@@ -1805,6 +1805,7 @@ function leaderThroneVfx(uid, opts){
     const ring2 = ring.cloneNode(); ring2.classList.add('is-late');
     const flash = document.createElement('div'); flash.className = 'leader-flash' + (enemy ? ' is-enemy' : ''); flash.setAttribute('aria-hidden', 'true');
     flash.style.cssText = `left:${q.left + q.width/2}px; top:${q.top + q.height/2}px; width:${q.width*1.8}px; height:${q.height*1.5}px;`;
+    if(vrLook('leaderRing', cur, {enemy})){ ring.style.display = ring2.style.display = flash.style.display = 'none'; leaderBow(cur); }
     document.body.append(flash, ring, ring2); setTimeout(()=>{ ring.remove(); ring2.remove(); flash.remove(); }, 1300);
     try{ SoundKit.pitchChime && SoundKit.pitchChime(); }catch(e){}
     if(big || opts.fromHand) battlefieldShake(Math.max(big ? 0.35 : 0.22, shakeStrengthForArrival(hp)));
@@ -1815,7 +1816,7 @@ function leaderThroneVfx(uid, opts){
   const reach = enemy ? Math.max(r.height*0.6, midY - Math.max(bfr.top, r.top - r.height*0.6)) : Math.max(r.height*0.6, (r.top + r.height) - midY);
   beam.style.cssText = enemy ? `left:${r.left + r.width/2}px; top:${Math.max(bfr.top, r.top - r.height*0.6)}px; width:${r.width*1.3}px;`
                              : `left:${r.left + r.width/2}px; top:${r.top + r.height}px; width:${r.width*1.3}px;`;
-  const crown = document.createElement('div'); crown.className = 'throne-crown' + (enemy ? ' is-enemy' : ''); crown.textContent = '👑'; crown.setAttribute('aria-hidden','true');
+  const crown = document.createElement('div'); crown.className = 'throne-crown' + (enemy ? ' is-enemy' : ''); crown.textContent = '👑'; crown.setAttribute('aria-hidden','true'); try{ if(window.FX && FX.V && FX.V.crownHTML) crown.innerHTML = FX.V.crownHTML(enemy); }catch(e){}
   crown.style.cssText = `left:${r.left + r.width/2}px; top:${r.top}px;`;
   document.body.append(beam, crown); leaderThroneVfx.live[String(uidKey0)] = crown;
   const uidKey = (uid && uid.nodeType) ? uid.getAttribute('data-uid') : uid;

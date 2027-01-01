@@ -2404,10 +2404,11 @@ M.onEvent = function(ev, env){
     else if(ev.kind === 'sk2BerryEat'){ const t = el(ev.attUid), to = el(ev.targetUid); if(t){ snd('berryMunch'); tick(()=> M.berryEat(t, to, o)); } }
   }
 };
-M.hooks.matchUI = (m, env)=> fieldSync(m, env);
+const vr2Ground = m=>{ const h = document.getElementById('battlefieldEl'); if(h && M.fieldGround && (h.querySelector(':scope > .vr2-ground') || (m && m._vr2Field))) M.fieldGround(h, m && m._vr2Field && fieldOf(m) === m._vr2Field ? m._vr2Field : null); };
+M.hooks.matchUI = (m, env)=>{ vr2Ground(m); return fieldSync(m, env); };
 const CAGED = new WeakSet();
 M.hooks.boardRendered = (m, env)=>{
-  fieldSync(m, env); tokenSync(document.getElementById('battlefieldEl'), env); loneSync(document.getElementById('battlefieldEl'), env); swarmSync(document.getElementById('battlefieldEl'), env);
+  vr2Ground(m); fieldSync(m, env); tokenSync(document.getElementById('battlefieldEl'), env); loneSync(document.getElementById('battlefieldEl'), env); swarmSync(document.getElementById('battlefieldEl'), env);
   if(m && m.caged && !CAGED.has(m) && !document.querySelector('.vs-screen')){
     const cages = [...document.querySelectorAll('#battlefieldEl .board-card .cage-bars')].map(b=> b.closest('.board-card')).filter(Boolean);
     if(cages.length){ CAGED.add(m); later(()=> cages.forEach((c, i)=> later(()=>{ if(c.isConnected) M.cageClose(c, {level:env.level}); }, i*180)), 350); }
@@ -2853,4 +2854,52 @@ Object.assign(CUES, {
   zoneBounty(P){ [0, 0.07, 0.14].forEach((d, i)=>{ P.tone(1568 + i*220, 0.07, 'square', 0.014, d); P.tone(2093 + i*220, 0.12, 'sine', 0.025, d + 0.02); }); },
 });
 M.CUES = Object.keys(CUES);
+css('vr2', `.ico > .fxv-film{z-index:2;} .vr2-front{position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; contain:strict;} .vr2-ground{position:absolute; inset:0; z-index:0; pointer-events:none; background-size:100% 100%; image-rendering:pixelated !important; transition:opacity .45s;}`);
+const vrRnd = s=>{ let q = s*7919 + 23; return ()=> (q = (q*1103515245 + 12345) & 0x7fffffff)/0x7fffffff; };
+function vrPoison(W, H, s){ const f = [], rn = vrRnd(s), B = Array.from({length: 7}, (_, i)=> ({x: 2 + (i + .2 + rn()*.6)*(W - 4)/7, d: rn()*1.6, r: 1 + (i*5 % 3)*.55, v: 2.6 + rn()*1.6})), L = [.16, .34, .46, .48, .36, .2, .07];
+  for(let t = 0; t < 7; t++){ const a = new Array(W*H).fill(0), p = (x, y, c)=>{ x = Math.round(x); y = Math.round(y); if(x >= 0 && y >= 0 && x < W && y < H) a[y*W + x] = c; }, top = x=> H - L[t]*H + Math.round(Math.sin(x*.7 + t*1.9)*.9);
+    for(let x = 0; x < W; x++){ const y0 = Math.round(top(x)); for(let y = y0; y < H; y++) if(y === y0) p(x, y, '#e6ff9a'); else if(y === y0 + 1) p(x, y, '#8fd63c'); else if((x + y) % 2 || t > 1 && t < 4 && (x*3 + y) % 4) p(x, y, '#4a8f22'); }
+    B.forEach(b=>{ const k = t - b.d; if(k < 0) return; const y = H - L[t]*H*.5 - k*b.v*H/22, R = b.r; if(y < H*.08 + b.d*3){ [[-2, 0], [2, 0], [0, -2], [0, 2]].forEach(([dx, dy])=>{ if(t < 6) p(b.x + dx, y + dy, '#c8f56a'); }); return; }
+      for(let dy = -R - 1; dy <= R + 1; dy++) for(let dx = -R - 1; dx <= R + 1; dx++){ const d = Math.hypot(dx, dy); if(d <= R + .4) p(b.x + dx, y + dy, d > R - .5 ? '#2c5c12' : '#b6f25a'); } p(b.x - R*.35, y - R*.35, '#ffffff'); });
+    f.push(a); }
+  return {W, H, ax: 0, ay: 0, f}; }
+function vrHeal(W, H, s, n){ const f = [], rn = vrRnd(s), cx = Math.round(W/2), Y = [.92, .62, .5, .46, .44, .42], k = n >= 6 ? 3 : n >= 3 ? 2 : 1, S = Array.from({length: 4 + k*2}, (_, i)=> ({x: (i % 2 ? W*.72 : W*.06) + rn()*W*.2, y: H*(.75 + rn()*.3), v: 1.8 + rn()*1.6, d: (i >> 1)*.5, b: i % 3 === 0}));
+  for(let t = 0; t < 6; t++){ const a = new Array(W*H).fill(0), p = (x, y, c)=>{ x = Math.round(x); y = Math.round(y); if(x >= 0 && y >= 0 && x < W && y < H) a[y*W + x] = c; };
+    if(t < 3) for(let x = 0; x < W; x++) for(let y = H - 1 - (t + 1)*2; y < H; y++) if((x + y + t) % 2) p(x, y, '#4fe07a');
+    S.forEach(q=>{ const u = t - q.d; if(u < 0) return; const y = q.y - u*q.v*H/22; if(t === 5 && !q.b) return; p(q.x, y, '#eaffe0'); [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy])=> p(q.x + dx, y + dy, '#57d66f')); });
+    const y0 = Math.round(Y[t]*H), A = 3 + k, w = 1 + (k > 1 ? 1 : 0), thin = t === 5;
+    for(let y = -A - 1; y <= A + 1; y++) for(let x = -A - 1; x <= A + 1; x++){ const inn = Math.abs(x) <= w && Math.abs(y) <= A || Math.abs(y) <= w && Math.abs(x) <= A, rim = !inn && (Math.abs(x) <= w + 1 && Math.abs(y) <= A + 1 || Math.abs(y) <= w + 1 && Math.abs(x) <= A + 1); if(thin && (x + y) % 2) continue;
+      if(inn) p(cx + x, y0 + y, t < 2 || Math.abs(x) + Math.abs(y) < 2 ? '#ffffff' : x + y < 0 ? '#b9ffb0' : '#3fce5c'); else if(rim) p(cx + x, y0 + y, '#0f5a26'); }
+    f.push(a); }
+  return {W, H, ax: 0, ay: 0, f}; }
+const artFilm = (el, o, key, paint, ms)=>{ const b = el && el.querySelector && el.querySelector('.card-tile > .ico'), w = b && b.offsetWidth, h = b && b.offsetHeight; if(!w || !h) return 0; b.querySelectorAll(':scope > .fxv-film').forEach(x=> x.remove()); const px = Math.max(2, Math.round(w/22)), W = Math.ceil(w/px), H = Math.ceil(h/px), v = vrN++ % 3, sp = speedOf(o);
+  vrRun(b, vrFilm([key, W, H, v].join(), ()=> paint(W, H, v + 1)), px, '0px', '0px', (o.level === 'low' ? ms.filter((_, i)=> i % 2 === 0) : ms).map(t=> t/sp)); return 1; };
+M.poisonBite = (el, o)=> artFilm(el, o || {}, 'poi', vrPoison, [40, 60, 80, 80, 70, 60, 50]);
+M.healWell = (el, o)=>{ o = o || {}; const n = o.n || 3, k = n >= 6 ? 3 : n >= 3 ? 2 : 1; return artFilm(el, o, 'heal' + k, (W, H, s)=> vrHeal(W, H, s, n), [40, 60, 80, 90, 80, 60]); };
+function vrLead(enemy){ const C = enemy ? ['#ffe0c8', '#ff6a5a', '#8c1224'] : ['#fffbe0', '#ffd24a', '#b0741a'], R = 27, N = 2*R + 1, f = []; for(let t = 0; t < 6; t++){ const a = new Array(N*N).fill(0), p = (x, y, c)=>{ x = Math.round(x) + R; y = Math.round(y) + R; if(x >= 0 && y >= 0 && x < N && y < N) a[y*N + x] = c; };
+    const r = [12, 17, 21, 24, 26, 27][t], n = 28; for(let i = 0; i < n; i++){ const g = i/n*Math.PI*2; if(t > 2 && i % 2) continue; const q = t < 2 ? 2 : 1, x = Math.cos(g)*r, y = Math.sin(g)*r*.92; for(let dx = 0; dx <= q; dx++) for(let dy = 0; dy <= q; dy++) p(x + dx, y + dy, dx + dy === 0 ? C[0] : t < 3 ? C[1] : C[2]); }
+    if(t < 3) for(let i = 0; i < 8; i++){ const g = i*Math.PI/4 + Math.PI/8; for(let d = r - 5 + t*2; d < r - 1; d++) p(Math.cos(g)*d, Math.sin(g)*d*.92, C[1]); } f.push(a); }
+  return {W: N, H: N, ax: R + .5, ay: R + .5, f}; }
+M.leaderRing = function(el, o){ o = o || {}; const r = tileOf(el).getBoundingClientRect(), sp = speedOf(o), ms = [40, 60, 70, 70, 60, 50]; if(!r.width) return 0;
+  vrRun(document.body, vrFilm('lead' + !!o.enemy, ()=> vrLead(o.enemy)), Math.max(2, Math.round(r.width/24)), (r.left + r.width/2).toFixed(1) + 'px', (r.top + r.height/2).toFixed(1) + 'px', (o.level === 'low' ? ms.slice(0, 3) : ms).map(t=> t/sp)); return 1; };
+M.crownHTML = enemy=>{ const s = sprite('crown', 3); return `<i style="position:absolute; left:${-s.w/2 - 3}px; top:${-s.h/2 - 3}px; width:3px; height:3px; box-shadow:${s.sh};${enemy ? ' filter:hue-rotate(-32deg) saturate(1.5);' : ''}"></i>`; };
+const VR_FIELD = {frozen: ['#ffffff', '#d6f0ff', '#8cc6ea', '#5b93bd'], heatwave: ['#fff6c8', '#ffb43a', '#e0601c', '#7a2c10'], rain: ['#e8f7ff', '#86c4ee', '#3f7fc0', '#1f4f86'], fog: ['#ffffff', '#e2e9ee', '#b4c0ca', '#8794a0'], moon: ['#ffffff', '#cdd6ff', '#6f7ad0', '#353c86'], leaf: ['#fff8d0', '#ffd75a', '#86b03c', '#4d7224']};
+const vrRGB = c=> [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)], vrField = k=> VR_FIELD[k] || VR_FIELD.leaf;
+function vrSheet(W, H, n, at){ const c = document.createElement('canvas'); c.width = W*n; c.height = H; const g = c.getContext('2d'), im = g.createImageData(W*n, H), d = im.data; for(let f = 0; f < n; f++) for(let y = 0; y < H; y++) for(let x = 0; x < W; x++){ const v = at(f, x, y); if(!v) continue; const i = (y*W*n + f*W + x)*4; d[i] = v[0]; d[i + 1] = v[1]; d[i + 2] = v[2]; d[i + 3] = v[3] == null ? 255 : v[3]; } g.putImageData(im, 0, 0); return c; }
+const vrNoise = (x, y)=> { let h = (x*374761393 + y*668265263) | 0; h = (h ^ (h >>> 13))*1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0)/4294967296; };
+M.fieldFront = function(host, o){ o = o || {}; if(!host) return 0; const r = host.getBoundingClientRect(), sc = host.offsetWidth ? r.width/host.offsetWidth : 1, w = host.offsetWidth, h = host.offsetHeight; if(!w || !h) return 0; const px = w < 600 ? 11 : 16, W = Math.ceil(w/px), H = Math.ceil(h/px), n = 9, C = vrField(o.field).map(vrRGB), low = o.level === 'low', sp = speedOf(o); void sc;
+  host.querySelectorAll(':scope > .vr2-front').forEach(x=> x.remove());
+  const c = vrSheet(W, H, n, (f, x, y)=>{ const u = (o.up ? H - 1 - y : y)/H, z = vrNoise(x, y), a = f - u*5.2 - vrNoise(x >> 1, 7)*1.5; if(a < 0) return 0; if(a < .8) return C[0]; if(a < 1.5) return C[1]; if(a < 2.2) return z < .7 ? C[2] : 0; return z < .2 - (a - 2.2)*.05 ? C[1 + (x + y) % 2] : 0; });
+  const b = document.createElement('i'); b.className = 'vr2-front'; b.setAttribute('aria-hidden', 'true'); c.style.cssText = `display:block; width:${W*px*n}px; height:${H*px}px; image-rendering:pixelated;`; b.append(c); host.insertBefore(b, host.firstChild);
+  const a = c.animate(Array.from({length: n}, (_, i)=> ({transform: `translateX(${-i*W*px}px)`, offset: i/n, easing: 'step-end'})).concat({transform: `translateX(${-(n - 1)*W*px}px)`, offset: 1}), {duration: (low ? 360 : 560)/sp, fill: 'forwards'}), end = ()=> b.remove(); a.onfinish = a.oncancel = end; setTimeout(end, 1400); M.fieldGround(host, o.field, 1); return 1; };
+const vrPatch = (W, H, k)=>{ const C = vrField(k).map(vrRGB), rn = vrRnd(k.length*7 + 3), m = new Map(), put = (x, y, c, al)=>{ x = Math.round(x); y = Math.round(y); if(x >= 0 && y >= 0 && x < W && y < H) m.set(y*W + x, c.concat(al)); }, n = Math.round((W + H)/3.2);
+  for(let i = 0; i < n; i++){ const e = i % 4, t = rn(), d = rn()*rn(), x = e === 0 ? d*W*.16 : e === 1 ? W - d*W*.16 : t*W, y = e === 2 ? d*H*.12 : e === 3 ? H - 1 - d*H*.12 : t*H;
+    if(k === 'heatwave'){ let cx = x, cy = y, g = Math.atan2(H/2 - y, W/2 - x); for(let s = 0; s < 4 + rn()*5; s++){ put(cx, cy, C[3], 235); put(cx, cy + 1, C[s < 2 ? 1 : 2], 200); cx += Math.cos(g); cy += Math.sin(g); g += (rn() - .5)*1.6; } continue; }
+    if(k === 'moon'){ put(x, y, C[0], 230); if(i % 3 === 0) [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([a, b])=> put(x + a, y + b, C[1], 130)); continue; }
+    const R = 1.4 + rn()*(k === 'fog' ? 4.2 : 2.8), q = k === 'rain' ? .38 : k === 'fog' ? .3 : .5, al = k === 'fog' ? 120 : k === 'rain' ? 190 : 225; for(let b = -Math.ceil(R*q); b <= Math.ceil(R*q); b++) for(let a = -Math.ceil(R); a <= R; a++){ const dd = Math.hypot(a, b/q)/R; if(dd <= 1) put(x + a, y + b, b < 0 && dd > .35 ? C[0] : dd > .8 ? C[3] : k === 'rain' ? C[2] : C[1], al); } }
+  return m; };
+M.fieldGround = function(host, k, fade){ if(!host) return 0; const old = host.querySelector(':scope > .vr2-ground'); if(old && old.dataset.k === k) return 1; if(old){ old.style.opacity = '0'; old.dataset.k = ''; old.classList.add('is-gone'); setTimeout(()=> old.remove(), 500); } if(!k) return 0; const w = host.offsetWidth, h = host.offsetHeight; if(!w || !h) return 0;
+  const px = w < 600 ? 5 : 7, W = Math.ceil(w/px), H = Math.ceil(h/px), m = vrPatch(W, H, VR_FIELD[k] ? k : 'leaf'), c = vrSheet(W, H, 1, (f, x, y)=> m.get(y*W + x)), i = document.createElement('i'); i.className = 'vr2-ground'; i.dataset.k = k; i.setAttribute('aria-hidden', 'true'); try{ i.style.backgroundImage = `url(${c.toDataURL('image/png')})`; }catch(e){ return 0; }
+  if(fade){ i.style.opacity = '0'; setTimeout(()=>{ i.style.opacity = '1'; }, 300); } host.insertBefore(i, host.firstChild); return 1; };
+M.handWake = function(cards, o){ const sp = speedOf(o || {}), L = [...cards].slice(0, 10); L.forEach((c, i)=> c.animate([{translate: '0 0', easing: 'cubic-bezier(.2,.8,.4,1)'}, {translate: '0 -9px', offset: .42, easing: 'cubic-bezier(.6,0,.8,.4)'}, {translate: '0 2px', offset: .78}, {translate: '0 0'}], {duration: 230/sp, delay: i*38/sp})); return L.length; };
 })(typeof window !== 'undefined' ? window : globalThis);

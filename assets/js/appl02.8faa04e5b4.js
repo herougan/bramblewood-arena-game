@@ -8143,8 +8143,8 @@ async function showNextTurnBanner(){
   const battlefield = document.querySelector('.battlefield');
   if(!battlefield) return;
   const el = document.createElement('div');
-  el.className = 'next-turn-sign';
-  el.textContent = 'NEXT TURN';
+  el.className = 'next-turn-sign vr2-sign';
+  { const b = document.createElement('b'); b.textContent = 'NEXT TURN'; el.appendChild(b); }
   battlefield.appendChild(el);
   const mult = (matchState && matchState.speedMult) || 1;
   const ms = Math.max(500, Math.round(900/mult));
