@@ -57,9 +57,10 @@ const NODES = `(()=>{ const r = document.querySelector('.fxv-chest'); return {op
     const a = await pg.evaluate(async()=>{ window.__done = null; chest1Play(__loot('epic')).then(v=> window.__done = v); await new Promise(r=> setTimeout(r, 60));
       const st = FX.V.chestState(), r = document.querySelector('.fxv-chest'); window.__anims = st.anims;
       return {plan: st.plan, toks: r.querySelectorAll('.fxv-chest-tok').length, inert: [...document.body.children].filter(e=> e.inert && e !== r).length, c: r.style.getPropertyValue('--c'), want: rarityStops('epic')[0], top: !!r.querySelector('.fxv-chest-tok.is-top:last-child'), role: r.getAttribute('role') + '|' + r.getAttribute('aria-label')}; });
-    ok(a.plan && a.plan.level === 'high' && a.toks === 3 && a.plan.wobbles === 3 && a.plan.sparks <= 40 && a.plan.sparks >= 22, `High, an Epic card: 3 tokens, 3 wobbles, ${a.plan && a.plan.sparks} sparks (22-40) ${JSON.stringify(a.plan)}`);
+    ok(a.plan && a.plan.level === 'high' && a.toks === 3 && a.plan.wobbles === 2 /* 2027-01-02 (OPEN1): three taps are the beats, a strain and a crack before the burst, for every tier */ && a.plan.gates.length === 3 && a.plan.sparks <= 40 && a.plan.sparks >= 22, `High, an Epic card: 3 tokens, a strain and a crack, ${a.plan && a.plan.sparks} sparks (22-40) ${JSON.stringify(a.plan)}`);
     ok(a.c === a.want && a.top, `the leak / rays / sparks take the top rarity's colour (${a.c}, Epic ${a.want}); the Epic card rises last and glows`);
     ok(a.inert > 0 && /^dialog\|/.test(a.role) && a.role.length > 7, `a modal dialog: the page under it is inert, it has a label (${a.role})`);
+    await pg.evaluate(async()=>{ for(let k = 0; k < 3; k++){ const r = document.querySelector('.fxv-chest'); r.dispatchEvent(new PointerEvent('pointerdown', {bubbles:true})); window.dispatchEvent(new PointerEvent('pointerup')); await new Promise(r=> setTimeout(r, 40)); } for(let k = 0; k < 200; k++){ const s = FX.V.chestState(); if(!s || s.anims[0].currentTime > s.plan.burst + 80) break; await new Promise(r=> setTimeout(r, 40)); } }); // 2027-01-02 (OPEN1): the chest waits for three taps
     await pg.waitForTimeout(a.plan.settle + 450); // Collect fades in over 220 ms after the settle; timers run late on a loaded box
     const s = await pg.evaluate(()=>{ const r = document.querySelector('.fxv-chest'), go = r && r.querySelector('.fxv-chest-go'), toks = r ? [...r.querySelectorAll('.fxv-chest-tok')] : [];
       return {settled: !!(r && r.classList.contains('is-settled')), go: go ? +getComputedStyle(go).opacity : -1, focus: document.activeElement === go, toks: toks.map(t=> +getComputedStyle(t).opacity).join(','),
@@ -112,7 +113,7 @@ const NODES = `(()=>{ const r = document.querySelector('.fxv-chest'); return {op
       if(!matchState) return {err:'no match'}; adminAutoWin(); let chest = null;
       for(let i = 0; i < 100 && !chest; i++){ await new Promise(r=> setTimeout(r, 100)); const r = document.querySelector('.fxv-chest'); if(r) chest = {toks: r.querySelectorAll('.fxv-chest-tok').length, results: !!document.querySelector('.winloss-overlay')}; }
       if(!chest) return {err:'no chest', over: matchState && matchState.over, dout: matchState && matchState.dungeonOutcome};
-      document.querySelector('.fxv-chest').dispatchEvent(new PointerEvent('pointerdown', {bubbles:true})); await new Promise(r=> setTimeout(r, 400));
+      for(let k = 0; k < 3; k++){ const r = document.querySelector('.fxv-chest'); r.dispatchEvent(new PointerEvent('pointerdown', {bubbles:true})); window.dispatchEvent(new PointerEvent('pointerup')); await new Promise(r=> setTimeout(r, 40)); } for(let k = 0; k < 200; k++){ const s = FX.V.chestState(); if(!s || s.anims[0].currentTime > s.plan.burst + 80) break; await new Promise(r=> setTimeout(r, 40)); } /* 2027-01-02 (OPEN1): three taps open it, the next skips, the next closes */ document.querySelector('.fxv-chest').dispatchEvent(new PointerEvent('pointerdown', {bubbles:true})); await new Promise(r=> setTimeout(r, 400));
       document.querySelector('.fxv-chest').dispatchEvent(new PointerEvent('pointerdown', {bubbles:true}));
       let wl = false; for(let i = 0; i < 40 && !wl; i++){ await new Promise(r=> setTimeout(r, 100)); wl = !!document.querySelector('.winloss-overlay'); }
       return {chest, wl, gone: !document.querySelector('.fxv-chest'), dout: matchState && matchState.dungeonOutcome}; });
@@ -132,7 +133,7 @@ const NODES = `(()=>{ const r = document.querySelector('.fxv-chest'); return {op
     const cos = await pg.evaluate(async()=>{ const it = BramblewoodCosmetics.items().find(x=> x.category === 'avatar' && x.rarity === 'rare') || BramblewoodCosmetics.items()[0];
       cos2Reveal({id: it.id, kind:'pack'}); await new Promise(r=> setTimeout(r, 100)); const r = document.querySelector('.fxv-chest');
       const first = {chest: !!r, card: !!document.querySelector('.cos2-reveal'), c: r && r.style.getPropertyValue('--c'), want: rarityStops(it.rarity)[0]};
-      r.dispatchEvent(new PointerEvent('pointerdown', {bubbles:true})); await new Promise(r=> setTimeout(r, 350)); r.dispatchEvent(new PointerEvent('pointerdown', {bubbles:true}));
+      for(let k = 0; k < 3; k++){ r.dispatchEvent(new PointerEvent('pointerdown', {bubbles:true})); window.dispatchEvent(new PointerEvent('pointerup')); await new Promise(r=> setTimeout(r, 60)); } // 2027-01-02 (OPEN1): three taps
       let card = false; for(let i = 0; i < 20 && !card; i++){ await new Promise(r=> setTimeout(r, 100)); card = !!document.querySelector('.cos2-reveal'); }
       const name = card && document.querySelector('.cos2-reveal').textContent.includes(it.name); const ok2 = document.querySelector('.cos2-reveal [data-act="ok"]'); if(ok2) ok2.click();
       return {first, card, name, closed: !document.querySelector('.cos2-reveal')}; });

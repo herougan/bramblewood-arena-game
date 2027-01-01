@@ -475,7 +475,7 @@ S.bubble = function(b, holdS){
 
 // ---- the stage (2026-12-17, package STORY1-STAGE): a scene's lines with big portraits over the live screen, one line at a time ----
 //   StoryUI.stage(lines, opts) → Promise<{shown, skipped, refused?}>   lines [{who, name, text, mood?, people?, card?, src?, art?}], src: the speaker's own art (the framed window)
-//     opts {kind:'story'|'boss', bg (a picture behind the speakers, 2026-12-25 STORY2), mul, readMs(text), label, skipLabel, host (Lab: inside this element), scale 1|2|3}
+//     opts {kind:'story'|'boss', bg (a picture behind the speakers, 2026-12-25 STORY2), fx (a living picture, 2027-01-02 STORYFX1: its scene's name; fxLabel: what its toy does), mul, readMs(text), label, skipLabel, host (Lab: inside this element), scale 1|2|3}
 //   StoryUI.staging() → true while a stage is up;   StoryUI.prefetch(lines) → decodes the portraits;   StoryUI.portrait(who, src) → {cut, src, dim, drop}
 // A tap completes a typing line, the next tap goes on; Skip or Esc ends it; a line also goes on after its reading time (the clock stops while the tab is hidden).
 // Never in a live fight. Transform and opacity only, nothing loops; Effects None or reduced motion: no movement, each line whole at once.
@@ -504,7 +504,7 @@ S.stage = function(lines, opts){
   const el = document.createElement('div');
   el.className = 'sty-stage' + (host ? ' is-hosted' : '') + (anim ? '' : ' is-still') + (opts.scale ? ' is-x' + opts.scale : '');
   el.tabIndex = -1; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', opts.label || 'Story');
-  el.innerHTML = `<div class="sty-scene sty-k-${kind}${host ? ' is-hosted' : ''}" aria-hidden="true">${opts.bg ? `<div class="sty-stg-bg" style="background-image:url('${esc(opts.bg)}')"></div>` : ''}<div class="sty-vig"></div><div class="sty-bar t"><i></i></div><div class="sty-bar b"><i></i></div></div>`
+  el.innerHTML = `<div class="sty-scene sty-k-${kind}${host ? ' is-hosted' : ''}" aria-hidden="true">${opts.bg ? `<div class="sty-stg-bg" style="background-image:url('${esc(opts.bg)}')"></div>` : opts.fx ? '<div class="sty-stg-bg"></div>' : ''}<div class="sty-vig"></div><div class="sty-bar t"><i></i></div><div class="sty-bar b"><i></i></div></div>`
     + `<div class="sty-stg-foot"><div class="sty-stg-figs" aria-hidden="true"></div><div class="sty-stg-box"><div class="sty-stg-line"><b class="sty-stg-name"></b><div class="sty-stg-text" aria-live="polite"></div></div>`
     + `<button type="button" class="sty-stg-skip" aria-label="${esc(opts.skipLabel || 'Skip')}">${esc(opts.skipLabel || 'Skip')}${SKIP_SVG}</button><i class="sty-stg-next" aria-hidden="true" hidden></i></div></div>`;
   const q = s=> el.querySelector(s), scene = q('.sty-scene'), figs = q('.sty-stg-figs'), box = q('.sty-stg-box'), lineEl = q('.sty-stg-line'), nameEl = q('.sty-stg-name'), tEl = q('.sty-stg-text'), nextEl = q('.sty-stg-next');
@@ -516,8 +516,8 @@ S.stage = function(lines, opts){
     const tap = ()=>{ if(st.done) return; if(st.typing && !st.typing.done){ finish(); return; } if(st.advance) st.advance(); };
     const onKey = e=>{ if(st.done) return;
       if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); end(true); }
-      else if((e.key === 'Enter' || e.key === ' ') && !(e.target && e.target.closest && e.target.closest('.sty-stg-skip'))){ e.preventDefault(); e.stopPropagation(); tap(); }
-      else if(e.key === 'Tab'){ e.preventDefault(); const sk = q('.sty-stg-skip'); (document.activeElement === sk ? el : sk).focus({preventScroll:true}); } }; // focus stays on the stage
+      else if((e.key === 'Enter' || e.key === ' ') && !(e.target && e.target.closest && e.target.closest('.sty-stg-skip, .sfx-toy'))){ e.preventDefault(); e.stopPropagation(); tap(); }
+      else if(e.key === 'Tab'){ e.preventDefault(); const ring = [el, q('.sty-stg-skip'), q('.sfx-toy:not(.is-off)')].filter(Boolean); ring[(ring.indexOf(document.activeElement) + 1) % ring.length].focus({preventScroll:true}); } }; // focus stays on the stage
     const onVis = ()=>{ if(st.onVis) st.onVis(); };
     function end(skipped, reason){ // 2026-12-18 (STORYSAFE1): reason = the game closed it (a fight, another tab, a failed script): it leaves at once and resolves {dismissed:reason}
       if(st.done) return; st.done = true; stg = null;
@@ -526,7 +526,7 @@ S.stage = function(lines, opts){
       if(!host) document.body.classList.remove('sty-staging');
       if(g) g.killTweensOf(el.querySelectorAll('.sty-stg-fig, .sty-stg-line'));
       el.classList.add('is-leaving'); el.style.pointerEvents = anim ? '' : 'none'; // the leave (220 ms) still takes stray taps, so none reaches the screen below
-      if(reason) el.remove(); else setTimeout(()=> el.remove(), anim ? 240 : 0);
+      const gone = ()=>{ if(st.fx) st.fx.stop(); el.remove(); }; if(reason) gone(); else setTimeout(gone, anim ? 240 : 0);
       try{ const f = st.prevFocus; if(f && f.isConnected && f.focus) f.focus({preventScroll:true}); }catch(e){}
       if(st.advance) st.advance();
       resolve(reason ? {shown:st.shown, skipped:false, dismissed:reason} : {shown:st.shown, skipped:!!skipped});
@@ -539,6 +539,7 @@ S.stage = function(lines, opts){
       st.onVis = ()=>{ if(document.hidden){ clearTimeout(t); left -= Date.now() - t0; } else go(); };
       st.advance = ()=> fin(true); if(!document.hidden) go(); });
     const show = (l, i)=>{
+      if(fx) fx.cue(l.n == null ? i : l.n, opts.fxLines || lines.length); // 2027-01-02 (STORYFX1): the picture turns on its line
       const who = String(l.who || ''), people = peopleOf(who, {people:l.people, card:l.card}), a = l.art || S.portrait(who, l.src);
       let side = st.sides[who]; if(!side){ side = st.lastSide === 'L' ? 'R' : 'L'; st.sides[who] = side; }
       const changed = st.lastWho !== who; st.lastWho = who; st.lastSide = side;
@@ -575,6 +576,7 @@ S.stage = function(lines, opts){
     };
     (host || document.body).appendChild(el);
     if(!host) document.body.classList.add('sty-staging');
+    const fx = opts.fx && root.StoryFx ? root.StoryFx.mount(scene, opts.fx, {bg: q('.sty-stg-bg'), before: q('.sty-vig'), under: el, v: opts.fxV, pic: opts.fxPic, label: opts.fxLabel, onToy: opts.onToy, lines: opts.fxLines || lines.length}) : null; st.fx = fx; // 2027-01-02 (STORYFX1): the living picture behind the speakers and its one toy (bramblewood-storyfx.js)
     el.addEventListener('click', e=>{ if(!(e.target && e.target.closest && e.target.closest('.sty-stg-skip'))) tap(); });
     q('.sty-stg-skip').addEventListener('click', e=>{ e.stopPropagation(); end(true); });
     document.addEventListener('keydown', onKey, true); document.addEventListener('visibilitychange', onVis);

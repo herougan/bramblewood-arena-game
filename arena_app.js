@@ -7050,6 +7050,9 @@ const SoundKit = (()=>{
       playBuf(c, bakedBuf(c, 'rallyHorn', hornBuf), 0.06 * sfxVolume, 0); // 2026-11-18 (package FXAUD2): was 0.11 (RMS -27.5, 10 dB over the median cue)
       return true;
     },
+    // 2027-01-02 (BIGBOSS1): sand pouring off something huge (a long soft hiss that swells and falls, grains in it); a big boss's name coming down (a stone stamp, its grit)
+    bb1Sand(){ fnoise(1.9, 0.055, {type:'bandpass', freq:2600, freqEnd:900, q:0.5, attack:0.35, crackle:0.12}); fnoise(1.4, 0.06, {type:'lowpass', freq:260, freqEnd:110, attack:0.3}); },
+    bb1Name(){ sweep(120, 42, 0.34, 'sine', 0.2); fnoise(0.16, 0.14, {type:'lowpass', freq:900, freqEnd:160, attack:0.002}); fnoise(0.3, 0.035, {type:'bandpass', freq:1500, freqEnd:600, q:0.7, crackle:0.1, attack:0.01, delay:0.05}); },
     // 2026-12-07 (package SFX1207): the ground heaves: a lowpassed rumble over a sinking sine, five settling thumps and a grit of stones
     earthquakeTone(){ fnoise(0.9, 0.14, {type:'lowpass', freq:220, freqEnd:60, attack:0.08}); sweep(58, 40, 0.7, 'sine', 0.14);
       [0, 0.14, 0.26, 0.36, 0.45].forEach((d, i)=> fnoise(0.07, 0.07 - i*0.008, {type:'lowpass', freq:300, attack:0.003, delay:d}));
@@ -10525,6 +10528,8 @@ function bwArtRetryAll(){
     img.style.display = ''; img.style.visibility = 'hidden'; img.src = u; }); // hidden, not display:none, so a lazy picture still counts as near the screen
 }
 try{ addEventListener('visibilitychange', ()=>{ if(!document.hidden) bwArtRetryAll(); }); addEventListener('online', bwArtRetryAll); addEventListener('pageshow', bwArtRetryAll); }catch(e){}
+// 2027-01-02 (BIGBOSS1): a tile that wears a skin with its own picture (p3TileCls: p3a-<item>) shows that picture, yours and a rival's alike
+function p3ArtOf(d, cls){ const a = /\bp3a-([\w-]+)/.exec(cls || ''), it = a && COS.item('card-skin:' + a[1]); return it && it.art ? Object.assign({}, d, {art: it.art, artPosY: null}) : d; }
 function cardIcoHTML(d, lazy){
   if(d && d.art){
     // 2026-10-17 (Codex / Nest lag): a long grid (the Codex, the Nest) asks for lazy, async art, so a page of cards doesn't fetch and
@@ -11046,7 +11051,7 @@ function cardTileHTML(d, opts){
       ${d.level > (d.baseLevel||0) && !opts.fog ?`<div class="levelbadge" title="Forged to Level ${d.level}">Lv${d.level}</div>`:''}
       ${d.prestigeTier?`<div class="prestigebadge" title="Prestige: ${d.prestigeLabel}">${d.prestigeIcon}</div>`:''}
       ${live.overlaysHTML||''}
-      <div class="ico">${cardIcoHTML(d, !!opts.lazyArt)}</div>
+      <div class="ico">${cardIcoHTML(/p3a-/.test(opts.extraClass || '') ? p3ArtOf(d, opts.extraClass) : d, !!opts.lazyArt)}</div>
       ${ui3TintHTML(d)}<div class="rarity-band"></div>${CARD_FRAME_HTML}
       ${nmHTML(d.name||live.fallbackName||'', costParts, live.waitHTML ? 0 : d.wait) /* UI20: the scroll leaves room for the badges; a live wait ring is sized in the CSS */}
       <div class="stats"><span class="atk${live.atkZero && !opts.fog ? ' is-atk-zero' : ''}${opts.fog && !opts.fog.atk ? '' : atkPlateCls(d)}">${atkElementOf(d) && !(opts.fog && !opts.fog.atk) ? String(live.atkLabel).replace('<i class="sg">⚔</i>', `<i class="sg">${atkGlyphOf(d)}</i>`) : live.atkLabel}</span><span class="hp${ui23Unhealth(d)}"><i class="sg">❤</i>${live.hp}</span>${opts.fog ? '' : armorRowOf(d, live.armor)}</div>
@@ -11068,7 +11073,7 @@ function cardTileHTML(d, opts){
       : `${costParts.length?`<div class="costbadge" title="Cost to play">${costParts.join('') /* ENG9 (2026-10-26, owner G9: "do the 2stone/1lumber otherwise lay them side by side"): a joint cost sits side by side with no gap; "/" is kept for an alternative cost (none yet) */}</div>`:''}
     ${d.wait>0?`<div class="waitbadge" title="Wait — turns before it can act after being played">${pipsHTML('⏳', d.wait, 'wait')}</div>`:''}${archMarkHTML(d, d.wait>0, false)}
     ${d.darkSummon && !cardFrameArch(d, cardBackingKind(d)) /* 2026-10-16 (user: "...remove the top right hand corner context symbol for those. like the 5 point star for devilry..."): the Devilry frame says it; the card text still says Dark Summon */?`<div class="darkbadge" title="Dark Summon — uses your Dark Summon for the turn (1 a turn), not your normal play">⛧</div>`:''}`}
-    <div class="ico">${cardIcoHTML(d, !!opts.lazyArt) /* 2026-12-08 (package PERFCODEX): the Codex / Nest asked for lazy async art but this face dropped it: every sleeve decoded its painting inline */}</div>
+    <div class="ico">${cardIcoHTML(/p3a-/.test(opts.extraClass || '') ? p3ArtOf(d, opts.extraClass) : d, !!opts.lazyArt) /* 2026-12-08 (package PERFCODEX): the Codex / Nest asked for lazy async art but this face dropped it: every sleeve decoded its painting inline */}</div>
     ${ui3TintHTML(d)}<div class="rarity-band"></div>${CARD_FRAME_HTML}
     ${nmHTML(d.name||'', costParts, d.wait) /* UI20 */}
     ${hasLiveHp?'<div class="castle-cracks" aria-hidden="true"></div>':''}${hpBarHTML}
@@ -12276,8 +12281,10 @@ function mcxMapBody(m, S){
   if(vis.length) out.push(`<h4 class="mx-h">${escapeHtml(TX('ui.ui54-cards'))}</h4><div class="mx-cards">${fresh.map(id=> `<span class="mx-nc" data-mxcard="${escapeAttr(id)}">${cardChipHTML(defs[id], {noDefid: true})}<b class="mx-new">${escapeHtml(TX('ui.ui54-new'))}</b></span>`).join('')}${old ? `<small class="mx-more">${escapeHtml(TX('ui.ui54-earlier', {n: old}))}</small>` : ''}</div>`);
   // the boss (? until beaten) and what opens the map
   const bn = m.nodes.slice().reverse().find(n=> /boss/.test(n.kind || '')), beaten = bn && pr.completed.includes(conquestNodeId(m.id, bn.key));
+  const bb = bn && (beaten || adminModeEnabled) && bossSplashOf(bn, m.id); // BIGBOSS1: his painting on the map's page once he is beaten; a tap plays his arrival again
+  if(bb) out.push(`<button type="button" class="mx-bb" data-mxbb="${escapeAttr(bb.id)}" style="--bb:url('${bb.art}'); --bp:${bb.at}" aria-label="${escapeAttr(TX('ui.bb1-watch') + ': ' + (bn.name || ''))}"><b>${escapeHtml(bn.name || '')}</b><span>▶ ${escapeHtml(TX('ui.bb1-watch'))}</span></button>`);
   const un = m.sub ? (mpMapById(m.parent) || {}).name : (m.unlockAfter ? (mpMapById(m.unlockAfter) || {}).name : (num ? (mainConquestMaps()[num - 1] || {}).name : ''));
-  const facts = (bn ? `<li><span>${escapeHtml(_t(bossWordOf(bn, m.id) || 'Boss'))}</span><b>${beaten || adminModeEnabled ? `${bn.icon || '👑'} ${escapeHtml(bn.name || '')}` : '?'}</b></li>` : '') + (un ? `<li><span>${escapeHtml(TX('ui.ui54-opens', {name: un}))}</span></li>` : '');
+  const facts = (bn ? `<li><span>${escapeHtml(bossWordOf(bn, m.id) ? _t(bossWordOf(bn, m.id)) : TX('ui.ui54-boss'))}</span><b>${beaten || adminModeEnabled ? `${bn.icon || '👑'} ${escapeHtml(bn.name || '')}` : '?'}</b></li>` : '') + (un ? `<li><span>${escapeHtml(TX('ui.ui54-opens', {name: un}))}</span></li>` : '');
   if(facts) out.push(`<ul class="mx-facts">${facts}</ul>`);
   const subs = S.subs[m.id] || [];
   if(subs.length) out.push(`<h4 class="mx-h">${escapeHtml(TX('ui.ui54-sides'))}</h4><div class="mx-subs">${subs.map(s=> mcxScrollHTML(s, S, mcxOpen.has('m:' + s.id))).join('')}</div>`);
@@ -12322,6 +12329,7 @@ function wireMapCodex(root){
   codexTurnFn = d=>{ if(d === 'first' || d === 'last'){ const S = mcxMaps(), m = S.mains[d === 'first' ? 0 : S.mains.length - 1]; if(m) mcxShow(panel, m.id, d === 'first' ? -1 : 1); } else mcxStep(panel, d); };
   panel.addEventListener('click', ev=>{
     const chip = ev.target.closest('[data-mxcard]'); if(chip){ try{ openCardDetail(chip.getAttribute('data-mxcard'), {generic:true}); }catch(e){} return; }
+    const bb = ev.target.closest('[data-mxbb]'); if(bb){ const [mid, key] = bb.dataset.mxbb.split(':'), f = findConquestNode(mid, key), sp = f && bossSplashOf(f.node, mid); if(sp) bossSplashLoad(sp).then(()=> bossSplashPlay(f.node, sp, {long: true, kicker: _t(bossWordOf(f.node, mid) || 'Boss')})); return; } // BIGBOSS1
     const step = ev.target.closest('[data-mxstep]'); if(step){ mcxStep(panel, +step.dataset.mxstep); return; }
     const go = ev.target.closest('[data-mxgo]'); if(go){ mcxShow(panel, go.dataset.mxgo, 1); return; }
     const btn = ev.target.closest('.mx-roll'); if(!btn) return; // a side map's scroll
@@ -15701,7 +15709,7 @@ function claimAchievement(id){
   try{ const fn = achievementFactionCards(id); if(fn){ const got = grantFactionRewardCards(fn); if(got.length){ ui27AchvCardsPending.push(...got); ui36SaveAchvCards(id, got); /* 2026-11-08 (UI36): remembered, so the row shows the card it gave */ } } }catch(e){}
   myClaimedAchievements.add(id);
   saveClaimedAchievements();
-  try{ cos2Granted(BramblewoodCosmetics.grantEvent({kind: 'achievement', id})); }catch(e){} // 2026-12-02 (package PERSONAL2): an achievement's named cosmetics
+  try{ cos2Granted(BramblewoodCosmetics.grantEvent({kind: 'achievement', id}), 'ach'); }catch(e){} // 2026-12-02 (package PERSONAL2): an achievement's named cosmetics
   return true;
 }
 // 2026-11-07 (package UI27 #12): the cards claimed achievements gave, waiting to be shown; ui27RevealAchvCards shows them (the results' card reveal,
@@ -21035,7 +21043,7 @@ function liveQueueDeckOk(){
 // RANKDECK1:END
 function startLiveRankedMatch(cfg){
   { const bad = liveDeckErrors(cfg.oppDeck, cfg.oppLeader); if(bad.length) return liveRefuse(cfg, bad); } // RANKDECK1 (2026-12-16)
-  cfg = Object.assign({}, cfg, {myDeck: publicDeck(cfg.myDeck), oppDeck: liveKnownDeck(publicDeck(cfg.oppDeck)), netSeat: cfg.mySeat, mySeat: cfg.role === 'peer' ? 1 : cfg.mySeat}); // mySeat: on this page (MULTI1, liveFlipSnapshot)
+  cfg = Object.assign({}, cfg, {myDeck: liveKnownDeck(publicDeck(cfg.myDeck)) /* a link's host sends this one too */, oppDeck: liveKnownDeck(publicDeck(cfg.oppDeck)), netSeat: cfg.mySeat, mySeat: cfg.role === 'peer' ? 1 : cfg.mySeat}); // mySeat: on this page (MULTI1, liveFlipSnapshot)
   const engine = makeSimEngine(getCardDefs(), nextMatchRng(), {recordEvents:true, battleMode: cfg.battleMode || Registry.defaultBattleMode()});
   const sideOf = id=> id===1?'A':'B';
   const p1Deck = cfg.mySeat===1 ? cfg.myDeck : cfg.oppDeck;
@@ -21089,6 +21097,7 @@ function liveMatchChannel(matchId){
   ch.on('broadcast', {event:'intent'}, ({payload})=>{ replayLiveIntent(netClean(payload)); }); // SECREV2 (2026-12-16): cleaned, see netClean
   ch.on('broadcast', {event:'state'}, ({payload})=>{ applyLiveStateSnapshot(netClean(payload)); });
   ch.on('broadcast', {event:'abandon'}, ()=>{ handlePeerAbandoned(); });
+  ch.on('broadcast', {event:'beat'}, ()=>{ duelSeen = Date.now(); }); // MULTI1 (2027-01-02)
   ch.on('broadcast', {event:'emote'}, ({payload})=>{ const m = matchState; if(m && m.mode === 'liveRanked') castleEmoteIn(m.liveMySeat === 1 ? 'B' : 'A', netClean(payload)); }); // MULTI1 (2027-01-02)
   ch.on('broadcast', {event:'look'}, ({payload})=>{ p3RivalLookIn(payload); }); // 2026-12-02 (package PERSONAL3): the rival's card back, skins, arrival, farewell
   ch.subscribe(st=>{ if(st === 'SUBSCRIBED') p3SendLook(ch, false); });
@@ -21132,6 +21141,7 @@ function broadcastLiveState(){
   liveMatchSub.send({type:'broadcast', event:'state', payload: {
     players: m.players, stats: m.stats, log: m.log, round: m.round,
     active: m.active, turnDone: m.turnDone, over: m.over, winner: m.winner, deckTotals: m.deckTotals,
+    coinPid: m.engine.coinHolder ? (m.resolving && m._coinRound) || m.engine.coinHolder() : null, // MULTI1 (2027-01-02): the second player's own engine never plays, so its coin never moved
   }});
 }
 
@@ -21148,8 +21158,12 @@ function applyLiveStateSnapshot(snapshot){
   const m = matchState;
   if(!m || m.mode!=='liveRanked' || m.liveRole!=='peer' || !snapshot) return;
   if(m.liveNetSeat === 2) snapshot = liveFlipSnapshot(snapshot);
+  // MULTI1 (2027-01-02): a board that is not one is dropped, and each castle stays the one this page built from the match
+  const whole = p=> !!(p && p.hq && typeof p.hq.hp === 'number' && p.row && ['left', 'center', 'right'].every(s=> Array.isArray(p.row[s])) && ['hand', 'deck', 'graveyard', 'exile'].every(k=> Array.isArray(p[k])));
+  if(!snapshot.players || !whole(snapshot.players[1]) || !whole(snapshot.players[2])) return;
+  [1, 2].forEach(i=>{ snapshot.players[i].character = m.players[i].character; }); m.liveCoinPid = snapshot.coinPid === 1 || snapshot.coinPid === 2 ? snapshot.coinPid : null;
   const wasOver = m.over;
-  m.players = snapshot.players; m.stats = snapshot.stats || {}; m.log = snapshot.log || [];
+  m.players = snapshot.players; m.stats = snapshot.stats || {}; m.log = Array.isArray(snapshot.log) ? snapshot.log : [];
   m.round = snapshot.round || m.round; m.active = snapshot.active || m.active;
   m.turnDone = snapshot.turnDone || m.turnDone; m.over = !!snapshot.over; m.winner = snapshot.winner || 0;
   m.deckTotals = snapshot.deckTotals || m.deckTotals;
@@ -21162,8 +21176,8 @@ function handlePeerAbandoned(){
   const m = matchState;
   if(!m || m.mode!=='liveRanked' || m.over) return;
   showToast(TX('dialog.your-opponent-left-the-match'), 'warn'); // 2026-12-16 (MODESWEEP1): a toast; the browser's own dialog froze the page
-  cleanupLiveMatch();
-  matchState = null;
+  cleanupLiveMatch(); castleEmoteClear();
+  matchState = null; standardMatchActive = false; _stdDefsCache = null; // MULTI1 (2027-01-02): the next road fight was played with Level 1 cards
   renderPlay(); duelAfter(); // MULTI1
 }
 function leaveLiveMatch(){
@@ -22574,6 +22588,7 @@ function playDialogue(id, opts){
       // 2026-11-13 (package UIFX3): the story staging (bramblewood-ui-story.js) owns the entrance, the typing, the mood and the scene
       const st = window.StoryUI ? StoryUI.line(b, line, {id, sp, script}) : null;
       if(!st && hasGsap()) gsap.from(b, {x: -40, opacity: 0, duration: .35, ease: 'power3.out'});
+      if(opts.onLine) try{ opts.onLine(i, document.getElementById('dialogueDock')); }catch(e){} // 2027-01-02 (STORYFX1): a small story beat's picture over its line
       if(!st) try{ fxHook('dialogueLine', b, line, id); }catch(e){} // 2026-10-15 batch F: portrait mood, speaker change, faction warning
       let next = i+1;
       if(line.options){
@@ -22653,7 +22668,7 @@ function setStoryScenesMode(v){ try{ localStorage.setItem(STORY_SCENES_KEY, STOR
 // the lines a stage can take: the opening run before any question, act or jump (a question keeps the dock and its 30 s rule)
 function storyStageRun(script){ const out = []; for(const l of (script && script.lines) || []){ if(l.options || l.act || l.goto || l.label) break; out.push(l); } return out; }
 function storyStageLines(lines){ const defs = getCardDefs(); return lines.map(l=>{ const sp = speakerFor(l.who), d = sp.card && defs[sp.card];
-  return {who: DIALOGUE_SPEAKERS[l.who] ? l.who : (sp.card || String(l.who || '')), card: sp.card, name: sp.name, text: l.text, mood: l.mood, src: sp.art || (d && d.art) || ''}; }); }
+  return {who: DIALOGUE_SPEAKERS[l.who] ? l.who : (sp.card || String(l.who || '')), card: sp.card, name: sp.name, text: l.text, mood: l.mood, n: l.n /* STORYFX1: its place in the whole talk */, src: sp.art || (d && d.art) || ''}; }); }
 // resolves to how many of the script's lines the stage took (0: no stage, the dock plays them all)
 async function storyStagePlay(script, id){
   const mode = storyScenesMode(), run = storyStageRun(script);
@@ -23098,7 +23113,9 @@ function spreadMapSpots(canvas){
 function mapLandmarksOffStops(cv){
   if(!cv.classList.contains('trail-b1')) return; const C = cv.getBoundingClientRect(), k = e=> [e].concat([...e.querySelectorAll('.map-node-tag, .msc-name, .map-spot-name')]).map(x=> x.getBoundingClientRect()), one = e=>{ const r = k(e), m = (f, p)=> f(...r.map(x=> x[p])); return [{left: m(Math.min, 'left') - 2, right: m(Math.max, 'right') + 2, top: m(Math.min, 'top') - 2, bottom: m(Math.max, 'bottom') + 2}]; }; // a landmark is one box, icon and name
   const taken = [...cv.querySelectorAll('.map-node, .map-fog-tag')].filter(e=> e.offsetParent).flatMap(k);
-  [...cv.querySelectorAll('.map-subcave, .map-spot:not(.ui6-map-hidden):not(.pz-stop)'), ...cv.querySelectorAll('.map-curio, .map-well, #mapCave, .map-courier, .map-wanderer')] /* 2026-12-25 (MAPACT1): the places keep their spot, the small stops step aside */.forEach(e=>{
+  const road = []; cv.querySelectorAll('.map-trail-svg path[data-a]').forEach(p=>{ if(!p.getTotalLength) return; const L = p.getTotalLength(); for(let t = 0; t <= 1; t += .06){ const q = p.getPointAtLength(L * t), x = C.left + q.x * C.width / 100, y = C.top + q.y * C.height / 100; road.push({left: x - 6, right: x + 6, top: y - 6, bottom: y + 6}); } });
+  [...cv.querySelectorAll('.map-subcave, .map-spot:not(.ui6-map-hidden):not(.pz-stop)'), ...cv.querySelectorAll('.map-curio, .map-well, #mapCave, .map-courier, .map-wanderer, .map-pro')] /* 2026-12-25 (MAPACT1): the places keep their spot, the small stops step aside */.forEach(e=>{
+    if(e.matches('.map-pro') && road.length) taken.push(...road.splice(0)); // 2027-01-02 (MAPLOOK1): the admin's trophies come last and stand beside the road, not on it or on a stop
     const mine = one(e), hit = (dx, dy)=> mine.some(a=> a.left + dx < C.left || a.right + dx > C.right || a.bottom + dy > C.bottom || taken.some(b=> a.left + dx < b.right && a.right + dx > b.left && a.top + dy < b.bottom && a.bottom + dy > b.top));
     if(!hit(0, 0)){ taken.push(...mine); return; } const x0 = parseFloat(e.style.left) || 0, y0 = parseFloat(e.style.top) || 0, at = [];
     for(let y = 8; y <= 92; y += 7) for(let x = 8; x <= 92; x += 7) at.push({x, y, dx: (x - x0) * C.width / 100, dy: (y - y0) * C.height / 100});
@@ -24971,7 +24988,8 @@ function bwAdminTables(){ return {CARD_POWER, MAP_REVIEW, UI38_PROS, CLAUDE_NEW,
 function bwDataApply(name){
   if(BW_DATA_LOADED[name]) return;
   const d = __BW_DATA[name];
-  if(name === 'card-notes') bwCardNotesApply(d);
+  if(name === 'boss-splash'){} // BIGBOSS1: the file is the module itself
+  else if(name === 'card-notes') bwCardNotesApply(d);
   else if(name === 'admin-data' || name === 'pro-fights'){ const t = name === 'pro-fights' ? {PRO_SKIRMISHES} : bwAdminTables(); Object.keys(d).forEach(k=> Object.assign(t[k], d[k])); }
   else Object.assign(name === 'ref-decks' ? REF_DECK_SETS : SKILL_COSTS_TABLE, d);
   BW_DATA_LOADED[name] = true;
@@ -26319,7 +26337,7 @@ function xpBarSpec(from, to){
 function xpBarReady(){ return !!(window.FX && window.FX.F && typeof window.FX.F.xpBarHTML === 'function' && typeof window.FX.F.xpBarFill === 'function'); }
 function resultsShowXpBar(m){ return !!(m && m.over && m.winner === 1 && m.xpBefore != null && m.mode !== 'pc' && m.mode !== 'tutorial' && m.mode !== 'sandbox' && !m.fxLib && xpBarReady()); }
 function rewardXpBarUp(){
-  if(document.querySelector('.fxf-rcs')) return true; // the raid claim screen
+  if(document.querySelector('.fxf-rcs, .pz-rw')) return true; // the raid claim screen; 2027-01-02 (PUZZLE3): a puzzle's own results
   const m = typeof matchState !== 'undefined' ? matchState : null;
   return !!(m && m.winner === 1 && m.xpBefore != null && !m.winModalDismissed && resultsShowXpBar(Object.assign({}, m, {over:true}))); // the results are up, or about to be
 }
@@ -26445,7 +26463,7 @@ function xpMilestones(){
   STAT_MEDALS.forEach(m=>{ const t = medalTier(m.counter, st[m.counter]||0); for(let i=0;i<=t;i++) out.push({id:`medal:${m.counter}:${i}`, xp:[100,300,800,2000][i], label:`${MEDAL_NAMES[i]} medal`}); });
   if((st.abBestWins||0) >= 10) out.push({id:'ab:10', xp:500, label:'10 Autobattler wins in a run'});
   // 2027-01-01 (COLLECT1B, design section 3): a puzzle fight solved 50, perfect 25 more; once each by its id
-  try{ const z = BramblewoodPuzzle.parse(localStorage.getItem(BramblewoodPuzzle.KEY)); BramblewoodPuzzle.fights().forEach(p=>{ const e = z.s[p.id]; if(!e) return; out.push({id:'c1:'+p.id, xp:50, label:'Puzzle solved'}); if(e.stars >= 3) out.push({id:'c1:'+p.id+':perfect', xp:25, label:'Perfect puzzle'}); }); }catch(e){}
+  try{ const z = BramblewoodPuzzle.parse(localStorage.getItem(BramblewoodPuzzle.KEY)); BramblewoodPuzzle.fights().concat(BramblewoodPuzzle.rocks() /* PUZZLE3 */).forEach(p=>{ const e = z.s[p.id]; if(!e) return; out.push({id:'c1:'+p.id, xp:50, label:'Puzzle solved'}); if(e.stars >= 3) out.push({id:'c1:'+p.id+':perfect', xp:25, label:'Perfect puzzle'}); }); }catch(e){}
   [15,20,30].forEach(n=>{ if((st.abBestWins||0) >= n) out.push({id:'ab:'+n, xp:250, label:`${n} Autobattler wins in a run`}); });
   return out;
 }
@@ -26476,7 +26494,7 @@ function checkXpMilestones(){
 // (FX.V.rankUp / achvPop / itemGet, docs/design/dopa1-audit-2026-12-23.md), one at a time, never over a chest, the pack opener, a reward reveal, a
 // story or the first-deck window. A fight's rank-up plays over its results once they have shown for a moment; achievements a fight completes stay
 // with its results chip (newAchievementsChipHTML), the ones completed elsewhere pop where you are. Effects None: the old toast.
-const DOPA_BUSY = '.fxv-chest, #packOpenOverlay, #deckSwapOverlay, .rr-stage, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen, #bwLoader, .name-prompt-overlay'; // shown ones only (dopaFree). 2026-12-23 (DOPA1 review): the boot loader / name prompt count too
+const DOPA_BUSY = '.fxv-chest, .cos2-reveal, #packOpenOverlay, #deckSwapOverlay, .rr-stage, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen, #bwLoader, .name-prompt-overlay'; // shown ones only (dopaFree). 2026-12-23 (DOPA1 review): the boot loader / name prompt count too
 const DOPA_SOFT = '.rr-ico, .qf-ribbon'; // a claim's reward rush and ribbon: the moments wait for them; a claim (DOPA2) does not
 const DOPA_AFTER_LEVEL = '.fxf-lvlh, .pl1-xp-float'; // 2026-12-24 (DOPA2): a level's gifts also wait for its "Level N!" star and the map's XP bar
 const DOPA_AGAIN = new Set(['rank', 'achv', 'level']); // 2026-12-24 (DOPA2): a moment a claim cut short plays again after it (the item moment's list is spent)
@@ -31301,42 +31319,53 @@ function mapTrailDepths(map){
 let trailBox = [354, 520];
 const TRAIL_CACHE = new Map();
 function mapTrailBox(boss){ const narrow = innerWidth < 768, k = n=> Math.round(n / 20) * 20;
-  return [k(narrow ? innerWidth - 36 : Math.max(420, Math.min(920, innerWidth - 750))), k(Math.max(320, innerHeight - (narrow ? 300 : 100) - (boss ? (narrow ? 140 : 236) : 0)))]; }
+  const vw = innerWidth, main = document.getElementById('conquestMain'), mw = main && main.clientWidth, col = 300; // 2027-01-02: PC, the canvas as the CSS gives it (.cq-trail, .trail-b1)
+  const pc = vw >= 900 && mw ? Math.min(Math.max(920, vw * .64), mw - col - 24 - Math.max(12, Math.min(col + 24, mw - col - 24 - Math.max(584, vw * .64)))) : Math.max(420, Math.min(920, vw - 750));
+  return [k(narrow ? vw - 36 : pc), k(Math.max(320, innerHeight - (narrow ? 300 : 100) - (boss ? (narrow ? 140 : 236) : 0)))]; }
 function trailPath(ids, links, depth, box, seed){
   const [W, H] = box, narrow = W < 500, bw = narrow ? 84 : 112, bh = narrow ? 82 : 100, rnd = seededRng(seed), n = ids.length;
   const x0 = narrow ? 44 : 60, x1 = W - x0, y0 = 36, y1 = H - 50, D = Math.max(1, ...ids.map(i=> depth[i]));
-  const L0 = Math.max(bw, Math.min(190, Math.sqrt((x1 - x0) * (y1 - y0) / Math.max(1, n)) * 1.05));
+  const wide = W >= 700, L0 = Math.max(bw, Math.min(wide ? W / 4 : 190, Math.sqrt((x1 - x0) * (y1 - y0) / Math.max(1, n)) * 1.05));
+  // a wide canvas: the road swings right across it, by depth, and comes back under the boss (phones keep to the scores above)
+  const swing = (rnd() < .5 ? -1 : 1) * (x1 - x0) * .5, sweep = d=> W / 2 + Math.sin((D - d) / (D + .5) * Math.PI * 1.5) * swing;
   const clamp = (v, a, b)=> v < a ? a : v > b ? b : v, boss = [W / 2, -30], at = (P, j)=> j < 0 ? boss : P[j];
-  const segD = (p, a, b)=>{ const dx = b[0] - a[0], dy = b[1] - a[1], t = clamp(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); };
+  const segD = (p, a, b)=>{ const dx = b[0] - a[0], dy = b[1] - a[1], t = clamp(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1), 0, 1), x = p[0] - a[0] - t * dx, y = p[1] - a[1] - t * dy; return x * x + y * y; };
+  const near = (bw * .55) ** 2;
   const side = (a, b, c)=> Math.sign((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]));
-  const cost = P=>{ let c = 0;
+  const cost = (P, lim)=>{ let c = 0; // every term adds, so a worse try stops as soon as it passes lim (this runs while the map opens)
     for(let i = 0; i < n; i++){
       for(let j = i + 1; j < n; j++){ const ox = 1 - Math.abs(P[i][0] - P[j][0]) / bw, oy = 1 - Math.abs(P[i][1] - P[j][1]) / bh; if(ox > 0 && oy > 0) c += 12 + 150 * ox * oy; }
       const ty = y1 - depth[ids[i]] / D * (y1 - y0); c += 7 * Math.pow((P[i][1] - ty) / (y1 - y0), 2);
+      if(wide) c += 30 * Math.pow((P[i][0] - sweep(depth[ids[i]])) / (x1 - x0), 2);
     }
-    links.forEach(([a, b], k)=>{ const A = at(P, a), B = at(P, b), dx = B[0] - A[0], dy = B[1] - A[1];
-      if(b >= 0){ const L = Math.hypot(dx, dy), m = Math.abs(Math.atan2(dy, dx) * 180 / Math.PI) % 90, dev = Math.min(m, 90 - m);
+    if(c > lim) return c;
+    for(let k = 0; k < links.length; k++){ const [a, b] = links[k], A = at(P, a), B = at(P, b), dx = B[0] - A[0], dy = B[1] - A[1];
+      if(b >= 0){ const L = Math.sqrt(dx * dx + dy * dy), m = Math.abs(Math.atan2(dy, dx) * 180 / Math.PI) % 90, dev = Math.min(m, 90 - m);
         c += Math.pow((L - L0) / L0, 2) * 2 + (dev < 14 ? 1 + (14 - dev) / 5 : 0) + Math.max(0, dy) / H * 5; }
-      for(let i = 0; i < n; i++) if(i !== a && i !== b && segD(P[i], A, B) < bw * .55) c += 8;
+      for(let i = 0; i < n; i++) if(i !== a && i !== b && segD(P[i], A, B) < near) c += 8;
+      if(c > lim) return c;
       for(let q = k + 1; q < links.length; q++){ const [d, e] = links[q], C = at(P, d), E = at(P, e), hub = a === d || a === e ? a : b === d || b === e ? b : null;
         if(hub === null){ if(side(A, B, C) !== side(A, B, E) && side(C, E, A) !== side(C, E, B)) c += 10; continue; }
         const o = at(P, hub), u = at(P, a === hub ? b : a), v = at(P, d === hub ? e : d);
-        let f = Math.abs(Math.atan2(u[1] - o[1], u[0] - o[0]) - Math.atan2(v[1] - o[1], v[0] - o[0])) * 180 / Math.PI; if(f > 180) f = 360 - f;
+        const ux = u[0] - o[0], uy = u[1] - o[1], vx = v[0] - o[0], vy = v[1] - o[1], cs = (ux * vx + uy * vy) / (Math.sqrt((ux * ux + uy * uy) * (vx * vx + vy * vy)) || 1);
+        if(cs > -.94 && cs < .788 && Math.abs(cs) > .174) continue; // between 38 and 160 degrees and not near 90: nothing to add
+        const f = Math.acos(clamp(cs, -1, 1)) * 180 / Math.PI;
         if(f > 160) c += 2 + (f - 160) / 5; else if(f < 38) c += 2 + (38 - f) / 8; else if(Math.abs(f - 90) < 10) c += 1.5; }
-    });
+      if(c > lim) return c;
+    }
     return c; };
   const parent = i=>{ const l = links.find(x=> x[1] === i && x[0] >= 0); return l ? l[0] : -1; };
   let best = null, bestC = Infinity;
-  for(let run = 0; run < 5; run++){
+  for(let run = 0; run < 4; run++){
     const ph = rnd() * 6.283, w = 1.1 + rnd() * 1.1, seen = {};
-    let P = ids.map(i=>{ const d = depth[i], k = seen[d] = (seen[d] || 0) + 1; return [clamp(W / 2 + Math.sin(ph + d * w) * (x1 - x0) * .38 + (k - 1) * bw * (rnd() < .5 ? -1 : 1), x0, x1), clamp(y1 - d / D * (y1 - y0) + (rnd() - .5) * 30, y0, y1)]; });
-    let c = cost(P);
+    let P = ids.map(i=>{ const d = depth[i], k = seen[d] = (seen[d] || 0) + 1; return [clamp((wide ? sweep(d) : W / 2 + Math.sin(ph + d * w) * (x1 - x0) * .38) + (k - 1) * bw * (rnd() < .5 ? -1 : 1), x0, x1), clamp(y1 - d / D * (y1 - y0) + (rnd() - .5) * 30, y0, y1)]; });
+    let c = cost(P, Infinity);
     for(let it = 0; it < 1400 && n; it++){
       const i = rnd() * n | 0, old = P[i], kind = rnd(), p = parent(i);
       if(kind < .35 && p >= 0){ const a = -rnd() * Math.PI * 1.3 + Math.PI * .15, r = L0 * (.7 + rnd() * .8); P[i] = [clamp(P[p][0] + Math.cos(a) * r, x0, x1), clamp(P[p][1] + Math.sin(a) * r, y0, y1)]; } // an angle and a distance from the stop before
       else if(kind < .45) P[i] = [x0 + rnd() * (x1 - x0), y0 + rnd() * (y1 - y0)];
       else { const r = 4 + 40 * (1 - it / 1400); P[i] = [clamp(old[0] + (rnd() - .5) * 2 * r, x0, x1), clamp(old[1] + (rnd() - .5) * 2 * r, y0, y1)]; }
-      const nc = cost(P); if(nc <= c) c = nc; else P[i] = old;
+      const nc = cost(P, c); if(nc <= c) c = nc; else P[i] = old;
     }
     if(c < bestC){ bestC = c; best = P; }
   }
@@ -33536,7 +33565,7 @@ function pl1NoteSwappedOut(id){ try{ const s0 = pl1SwappedOut(); s0.add(id); loc
 function pl1SwapNeverOffer(k, defs){ const d = (defs || getCardDefs())[k]; if(!d) return true;
   return pl1SwappedOut().has(k) || starterDeckCardIds().has(k) || d.rarity === 'starter' || d.rarity === 'basic' || !!d.basic || !!d.tutorial || (d.attack||0) + (d.health||0) <= 3; }
 function maybeOfferDeckSwap(){
-  if(pendingDeckSwap && pendingDeckSwap.length && !(typeof matchState !== 'undefined' && matchState) && (mapTitleHold() || document.querySelector('.way-scene, .pz-screen') /* 2026-12-25 (MAPACT1): never over a stop's scene */)){ setTimeout(maybeOfferDeckSwap, 400); return; }
+  if(pendingDeckSwap && pendingDeckSwap.length && !(typeof matchState !== 'undefined' && matchState) && (mapTitleHold() || document.querySelector('.way-scene, .pz-screen, .cos2-reveal, .fxv-chest' /* OPEN1 (2027-01-02) */) /* 2026-12-25 (MAPACT1): never over a stop's scene */)){ setTimeout(maybeOfferDeckSwap, 400); return; }
   if(!pendingDeckSwap || !pendingDeckSwap.length || (typeof matchState !== 'undefined' && matchState) || document.getElementById('deckSwapOverlay') || document.querySelector('.starter-step') || tutorialRewardPopPending) return;
   // not over a pack being opened, nor with one still waiting to be shown (2026-10-15); the opener calls back when it closes
   // 2026-10-18: ...nor while a won pack is floating up into the opener (packRevealBusy covers the queue, the flight and the opener)
@@ -33738,6 +33767,7 @@ function renderConquestSubTab(body){
   if(!loadTutorial2Done() && !(typeof conquestLayoutEdit !== 'undefined' && conquestLayoutEdit) && conquestSelectedMap !== 'mtut') conquestSelectedMap = 'mtut';
   { const hid = CONQUEST_MAPS.find(m=> m.id === conquestSelectedMap); if(hid && dungeonHiddenFromPlayer(hid)) conquestSelectedMap = hid.parent || 'm1';
     if(!hid && c13IsAdminMap(conquestSelectedMap)) conquestSelectedMap = 'm1'; } // 2026-11-07 (CONTENT13): the Drill Grounds left open after Admin Mode went off // 2026-10-23 (TU2): a hidden daily dungeon left open in a save
+  { const id = conquestSelectedMap; setTimeout(()=>{ if(id === conquestSelectedMap) bossSplashFetch(id); }, 1500); } // 2027-01-02 (BIGBOSS1): a big boss's painting comes when his map opens, never at the start
   if(loadTutorial2Done() && !matchState) healMapProgress(); // 2026-10-23 (package MK): a save's old fight names; 2026-12-30 (NAVMAP2): nothing moves the view on by itself any more, the next map is a stop
   setTimeout(maybeOfferDeckSwap, 600);
   setTimeout(fix8AutoCamp, 900); // 2026-11-03 (FIX8, QA2 M1)
@@ -34820,7 +34850,7 @@ function claimRaidReward(def, claim){
   // 2026-10-19 (package RC): those are pack / faction cards now (grantRaidRewardCards), plus the raid's trophy shards.
   const rwc = rw.cards != null ? rw : Object.assign({}, rw, {cards: kill ? 1 + (/top1$|top10$/.test(rw.tier || '') ? 1 : 0) : 0});
   const cardsGot = grantRaidRewardCards(def, rwc);
-  { const t = rw.extra && rw.extra.title, it = t && COS.items().find(x=> x.category === 'title' && x.name === t); if(it) COS.grant(it.id, 'raid', def.id); } // RAIDPOLISH1 (2026-12-25): the claim showed the title but nothing gave it (the Wardrobe has it now)
+  { const t = rw.extra && rw.extra.title, it = t && COS.items().find(x=> x.category === 'title' && x.name === t); if(it && COS.grant(it.id, 'raid', def.id)) cos2Granted([it.id], 'raid'); } // RAIDPOLISH1 (2026-12-25): the claim showed the title but nothing gave it (the Wardrobe has it now)
   const shardsGot = grantRaidShards(def.id, rw.shards || 0);
   if(!screen && cardsGot.length){ const defs = getCardDefs(); setTimeout(()=>{ try{ showToast(TX('toast.rc-reward-cards', {v1: cardsGot.map(c=> (defs[c.id] || {}).name || c.id).join(', ')}), 'ok'); }catch(e){} }, 1200); }
   let claimed = {}; try{ claimed = JSON.parse(localStorage.getItem(RAID_CLAIMS_KEY)||'{}') || {}; }catch(e){}
@@ -38346,7 +38376,7 @@ function expQuestSay(){ if(!(matchState && !matchState.over)) expQuestMet.splice
 function expQuestAdd(add){ const P = typeof BramblewoodExProgress !== 'undefined' ? BramblewoodExProgress : null; if(!P) return; let raw = null; try{ raw = localStorage.getItem(P.KEY); }catch(e){}
   const p = P.parse(raw), met = P.questAdd(p, dungeonDayIndex(), add); if(raw == null) P.catchUp(p, expeditionLoad().meta); try{ localStorage.setItem(P.KEY, JSON.stringify(p)); }catch(e){} expQuestMet.push(...met); expQuestSay(); }
 function expQuestClaim(key){ const P = BramblewoodExProgress, p = P.parse((()=>{ try{ return localStorage.getItem(P.KEY); }catch(e){ return null; } })()), got = P.questClaim(p, dungeonDayIndex(), key); if(!got) return null;
-  try{ localStorage.setItem(P.KEY, JSON.stringify(p)); }catch(e){} expCosSync(p); try{ SoundKit.rewardClaim(); }catch(e){} showToast('+' + got.xp + (' ' + TX('results.raid-claim-xp')) + (got.levelTo > got.levelFrom ? ' · ' + TX('ui.ex5-lv', {n: got.levelTo}) : ''), 'good'); return got; }
+  try{ localStorage.setItem(P.KEY, JSON.stringify(p)); }catch(e){} cos2Granted(expCosSync(p), 'exp'); try{ SoundKit.rewardClaim(); }catch(e){} showToast('+' + got.xp + (' ' + TX('results.raid-claim-xp')) + (got.levelTo > got.levelFrom ? ' · ' + TX('ui.ex5-lv', {n: got.levelTo}) : ''), 'good'); return got; }
 // 2026-12-24 (EXPASYNC5L): a finished run counted once: the model's meta (finishRun), then a v 4 run's Expedition XP, Level, unlocks and history
 // (BramblewoodExProgress, its own save), kept on the run (run.prog) for its end screen. Nothing leaves the mode (ECON2B-1).
 function expeditionCount(s){
@@ -38356,7 +38386,7 @@ function expeditionCount(s){
   if(!R.isWilds(s.run)) rankRunDone(s.run); // 2026-12-25 (RANK2): its wins move the Expedition rank
   const lead = s.run.leader, out = P.apply(p, P.recordOf(s.run, referenceBaseDefs()), {day, mastery: lead ? {[lead]: R.mastery(s.meta, lead).rarity} : {}, ledger: {relics: s.meta.ledger.relics.length, boons: s.meta.ledger.boons.length}});
   if(!out) return; try{ localStorage.setItem(P.KEY, JSON.stringify(p)); }catch(e){}
-  expCosSync(p); // 2026-12-25 (EXPASYNC5L-2): the Level's, the badges' and the tree's items are yours to wear
+  cos2Granted(expCosSync(p), 'exp'); // 2026-12-25 (EXPASYNC5L-2): the Level's, the badges' and the tree's items are yours to wear
   s.run.prog = {xp: out.xp, fresh: out.fresh, from: out.levelFrom, to: out.levelTo, leaders: out.leaders, bundles: out.bundles, ach: out.ach, items: out.items.length};
 }
 // ROGUE4 (2026-12-16): the army's '<id>~rg<L>' copies from the base cards at the run's levels, boons on top, never the collection.
@@ -38764,10 +38794,31 @@ function bossArtNow(node){ const p = BOSS_ART.get(bossFace(node)); return p && p
 const BOSS_GROUND = {water:'water', reef:'water', swamp:'swamp', beach:'sand', desert:'sand', savanna:'sand', tundra:'snow', alpine:'snow', frostfire:'snow', ash:'lava', volcano:'lava', forge:'lava', forest:'leaves', meadow:'leaves', mist:'leaves', fungal:'leaves', night:'leaves', cave:'rock', crystal:'rock', castle:'rock', warfield:'rock', dungeon:'rock'};
 function bossGroundOf(node){ try{ if(window.FX && FX.V && FX.V.bossFamily && FX.V.bossFamily(node) === 'sea') return 'water'; const map = cd1BossMap(node), B = typeof MAP_BIOME_OF !== 'undefined' ? MAP_BIOME_OF : {}; return BOSS_GROUND[B[map.id] || (map.parent && B[map.parent])] || BOSS_GROUND[FX.G.themeOf({id: map.id})] || 'dust'; }catch(e){ return 'dust'; } }
 const bossDropOpts = (node, form)=> ({ground: bossGroundOf(node), level: fxLevel(), speed: 1, size: form === 'mini' ? .8 : 1, ms: form === 'mini' ? 600 : 760});
-function bossPrep(node){ bossArt(node); setTimeout(()=>{ try{ if(fxAtLeast('low') && !reducedMotion()) FX.V.bossPrep(bossDropOpts(node, node.kind === 'miniboss' ? 'mini' : '')); }catch(e){} }, 400); }
+function bossPrep(node){ const sp = bossSplashOf(node); if(sp) bossSplashLoad(sp); bossArt(node); setTimeout(()=>{ try{ if(fxAtLeast('low') && !reducedMotion()) FX.V.bossPrep(bossDropOpts(node, node.kind === 'miniboss' ? 'mini' : '')); }catch(e){} }, 400); }
+// BIGBOSS1:BEGIN
+// 2027-01-02 (package BIGBOSS1, owner 02:42: "splash art for our world bosses. (every 20)"): a big boss with a painting arrives in it, full screen (bramblewood-bosssplash.js, the data file
+// boss-splash), in place of the band. 3.5 s the first time on this device, 1.5 s after; a tap tears it open at once. A painting that is not in yet: the band, as before. One row a boss: the fight, its look, the files.
+const BOSS_SPLASH = {
+  'mpd:18-A-9': {look: 'sand', at: '40% 16%', art: 'art/bossart/quicksand-queen.webp', map: 'art/bossart/quicksand-queen-map.webp'},
+  'm11:20-10': {look: 'snow', at: '40% 40%', art: 'art/bossart/cave-warlord.webp', map: 'art/bossart/cave-warlord-map.webp'},
+  'mx:20-B-4': {look: 'ember', at: '25% 30%', art: 'art/bossart/caldera-wyrm.webp', map: 'art/bossart/caldera-wyrm-map.webp'}};
+const BOSS_SPLASH_KEY = 'bramblewood_boss_splash_v1';
+function bossSplashOf(node, mapId){ const m = node && node.key && (mapId ? {id: mapId} : CONQUEST_MAPS.find(x=> (x.nodes || []).includes(node))), id = m ? conquestNodeId(m.id, node.key) : ''; return BOSS_SPLASH[id] ? Object.assign(BOSS_SPLASH[id], {id}) : null; }
+// the module, the painting and its map, asked for when the boss's map opens (bossSplashFetch) and again as his versus screen stands; resolves true when all is decoded
+function bossSplashLoad(sp){ if(sp.ready || sp.p) return sp.p || Promise.resolve(true); const im = u=>{ const x = new Image(); x.src = u; return (x.decode ? x.decode() : new Promise((a, b)=>{ x.onload = a; x.onerror = b; })).then(()=> x); };
+  return sp.p = Promise.all([bwData('boss-splash'), im(sp.art), im(sp.map).catch(()=> null)]).then(r=>{ sp.im = r[1]; sp.mapIm = r[2]; return sp.ready = !!window.BossSplash; }).catch(()=> false).then(ok=>{ if(!ok) sp.p = null; return ok; }); }
+function bossSplashFetch(mapId){ const m = CONQUEST_MAPS.find(x=> x.id === mapId), n = m && m.nodes.find(x=> BOSS_SPLASH[conquestNodeId(m.id, x.key)]); if(n && fxLevelSetting() !== 'none') bossSplashLoad(bossSplashOf(n, m.id)); }
+function bossWinArtHTML(m){ const cn = m.mode === 'conquest' && m.conquestNode, sp = cn && BOSS_SPLASH[conquestNodeId(cn.mapId, cn.nodeId)]; return sp ? `<div class="bb-win" style="--bb:url('${sp.art}'); --bp:${sp.at}" aria-hidden="true"></div>` : ''; }
+function bossSplashPlay(node, sp, o){ o = o || {}; if(!sp || !sp.ready || !fxAtLeast('low')) return null; let met = {}; try{ met = JSON.parse(localStorage.getItem(BOSS_SPLASH_KEY)) || {}; }catch(e){} const long = o.long || !met[sp.id]; if(!o.long){ met[sp.id] = 1; try{ localStorage.setItem(BOSS_SPLASH_KEY, JSON.stringify(met)); }catch(e){} }
+  const cue = {come: 'bossRumble', name: 'bb1Name', crack: 'earthquakeTone', fire: 'earthquakeTone', sand: 'bb1Sand', tear: 'tapeRip'};
+  return BossSplash.play(Object.assign({art: sp.im, map: sp.mapIm, look: sp.look, name: node.name, kicker: o.kicker || bossKicker(node), long, still: reducedMotion(), plain: !fxAtLeast('med'), rate: fxAtLeast('high') ? Math.min(1.5, devicePixelRatio || 1) : .75, sound: c=>{ const k = SoundKit[cue[c]]; if(k) k.call(SoundKit); }}, o)); }
+// BIGBOSS1:END
 // it waits behind a versus screen or a story scene (6 s at most, then the fight has begun without it)
 function bossWhenFree(node, lair, m, n, art){ if(!m || matchState !== m || m.over) return; if(storyWindowUp() || document.querySelector('.vs-opener, .vs-screen')){ if((n || 0) < 20) setTimeout(()=> bossWhenFree(node, lair, m, (n || 0) + 1, art), 300); return; }
-  if(!art && !bossArtNow(node) && bossFace(node)){ Promise.race([bossArt(node), new Promise(r=> setTimeout(r, 900))]).then(()=> bossWhenFree(node, lair, m, n, 1)); return; } bossEntrance(node, lair); }
+  const sp = bossSplashOf(node);
+  if(!art && (sp ? !sp.ready : !bossArtNow(node) && bossFace(node))){ Promise.race([sp ? bossSplashLoad(sp) : bossArt(node), new Promise(r=> setTimeout(r, 900))]).then(()=> bossWhenFree(node, lair, m, n, 1)); return; }
+  if(sp && bossSplashPlay(node, sp, {alive: ()=> matchState === m && !m.over, done: ()=>{ if(matchState === m && !m.over) try{ fxHook('bossArrive', node, lair); }catch(e){} }})) return; // BIGBOSS1: the painting, then his crown on the board
+  bossEntrance(node, lair); }
 function bossEntrance(node, lair){
   if(!node || !fxAtLeast('low')) return;
   const form = bossForm(node), short = form === 'short'; if(!short) try{ SoundKit.bossRumble && SoundKit.bossRumble(); }catch(e){}
@@ -44487,7 +44538,7 @@ function endMatch(opts){
   // never acknowledged comes back first thing next match, instead of skipping a match.
   if(coachOpen && coachOpen.tip && !coachSeen.has(coachOpen.tip.id)) coachPendingId = coachOpen.tip.id;
   hideCoachTip(); { const np = document.getElementById('npcPromptOverlay'); if(np && !np.hidden && np.querySelector('#npcPromptOk')){ np.hidden = true; np.innerHTML = ''; } } // 2027-01-01 (TESTDEBT21): the joining leader's words end with the lesson, not over the village
-  if(!(opts && opts.keepResume)){ const sn = loadResumeSnapshot(); if(!(sn && ['rogue', 'raidOffline', 'coop' /* RAIDPOLISH1 */].includes(sn.mode) && matchState && sn.matchUid !== matchState.matchUid)) clearResumeSnapshot(); } // ROGUE5 review (2026-12-16): another fight ending leaves a paused Expedition fight's save alone
+  if(!(opts && opts.keepResume) && !(matchState && matchState.duel) /* MULTI1: a friend's link leaves the saved fight behind Continue */){ const sn = loadResumeSnapshot(); if(!(sn && ['rogue', 'raidOffline', 'coop' /* RAIDPOLISH1 */].includes(sn.mode) && matchState && sn.matchUid !== matchState.matchUid)) clearResumeSnapshot(); } // ROGUE5 review (2026-12-16): another fight ending leaves a paused Expedition fight's save alone
   try{ pl1NoteXpForMap(matchState); }catch(e){} // 2026-10-24 (package PL1, P24-3): the fight's XP fills on the map
   if(matchState && matchState.testKit) stopTestKit();
   if(matchState && matchState.mode==='async') clearAsyncMatchState();
@@ -45241,7 +45292,7 @@ function matchCastleTileHTML(charDef, hp, maxHp, hqSide, sideLabel){
   }).replace(/<\/div>\s*$/, `${eng27FortPipsHTML(hqSide)}${coin1TokenHTML(hqSide)}${castleEmoteBtnHTML(hqSide)}</div>`); // ENG27 (2026-11-06, item 10): the Fortify pips; + the coin (COIN1); + the emote button (MULTI1)
 }
 // COIN1 (2026-12-02): the engine's coin on its holder's bramble; while a round replays, the coin that round started with (m._coinRound)
-function coin1TokenHTML(side){ const m = matchState; if(!m || m.over || !m.engine || !m.engine.coinHolder) return ''; const pid = (m.resolving && m._coinRound) || m.engine.coinHolder();
+function coin1TokenHTML(side){ const m = matchState; if(!m || m.over || !m.engine || !m.engine.coinHolder) return ''; const pid = m.liveRole === 'peer' ? m.liveCoinPid : (m.resolving && m._coinRound) || m.engine.coinHolder(); if(!pid) return '';
   if(side !== (pid === 1 ? 'A' : 'B')) return '';
   const t = escapeAttr(TX('ui.coin1-coin')); return `<span class="coin-token" title="${t}" aria-label="${t}">🪙</span>`; }
 // TOP_ROW_FIT (2026-10-23, package UI4, owner 01:57 #7: "The buttons are all screwed up. If there's no space - they collapse to icons."):
@@ -45480,7 +45531,7 @@ function renderMatchUI(){
         <button class="btn small" id="battleLogHudBtn" title="Battle log" aria-label="Battle log">📜</button>
         <button class="btn small" id="fsBtn" title="${document.fullscreenElement?'Exit full screen':'Play full screen'}" aria-label="${document.fullscreenElement?'Exit full screen':'Play full screen'}">${document.fullscreenElement?'⤡':'⤢'}</button>
         ${hudSettingsWidgetHTML()}
-        ${m.puzzle ? `<button class="btn small" id="pzRetryBtn" onclick="pzFightStart(matchState.puzzle)">↻<span class="trc-lbl"> ${escapeHtml(TX('ui.pz-f-retry'))}</span></button>` : '' /* COLLECT1B */}${FORFEIT_MODES.has(m.mode) && !m.over ? `<button class="btn small" id="forfeitMatchBtn" title="Give up this match — it counts as a loss" aria-label="Forfeit">🏳️<span class="trc-lbl"> Forfeit</span></button>` : ''}${adminModeEnabled && !m.over && m.mode!=='sandbox' ? `<button class="btn small admin-win-btn" id="adminWinBtn" title="Admin: win this battle now" aria-label="Auto-win">👑<span class="trc-lbl"> Auto-win</span></button>` : ''}${adminModeEnabled && !m.fxLib && m.mode!=='sandbox' ? `<button type="button" class="btn small admin-edit-btn${m._editMode ? ' is-on' : ''}" id="adminEditModeBtn" role="switch" aria-checked="${!!m._editMode}" title="${escapeAttr(TX('ui.ui3-edit-mode-tip'))}">✏️<span class="trc-lbl"> ${escapeHtml(TX('ui.ui3-edit-mode'))}</span></button>` : ''}${autoplayAllowed(m) && !m.over ? `<button class="btn small autoplay-btn${m.autoplay ? ' is-on' : ''}" id="autoplayBtn" aria-pressed="${!!m.autoplay}" title="${m.autoplay ? 'Stop auto-play and take over' : TX('ui.rw-autoplay-tip') /* 2026-10-22 (RW): no rank letter in words */}" aria-label="${m.autoplay ? 'Auto-play on' : 'Auto-play'}">${autoplayBtnInner(m.autoplay)}</button>` : ''}
+        ${m.puzzle ? `<button class="btn small" id="pzRetryBtn" aria-label="${escapeAttr(TX('ui.pz-f-retry'))}" onclick="pzFightStart(matchState.puzzle)">↻<span class="trc-lbl"> ${escapeHtml(TX('ui.pz-f-retry'))}</span></button>` : '' /* COLLECT1B */}${FORFEIT_MODES.has(m.mode) && !m.over ? `<button class="btn small" id="forfeitMatchBtn" title="Give up this match — it counts as a loss" aria-label="Forfeit">🏳️<span class="trc-lbl"> Forfeit</span></button>` : ''}${adminModeEnabled && !m.over && m.mode!=='sandbox' ? `<button class="btn small admin-win-btn" id="adminWinBtn" title="Admin: win this battle now" aria-label="Auto-win">👑<span class="trc-lbl"> Auto-win</span></button>` : ''}${adminModeEnabled && !m.fxLib && m.mode!=='sandbox' ? `<button type="button" class="btn small admin-edit-btn${m._editMode ? ' is-on' : ''}" id="adminEditModeBtn" role="switch" aria-checked="${!!m._editMode}" title="${escapeAttr(TX('ui.ui3-edit-mode-tip'))}">✏️<span class="trc-lbl"> ${escapeHtml(TX('ui.ui3-edit-mode'))}</span></button>` : ''}${autoplayAllowed(m) && !m.over ? `<button class="btn small autoplay-btn${m.autoplay ? ' is-on' : ''}" id="autoplayBtn" aria-pressed="${!!m.autoplay}" title="${m.autoplay ? 'Stop auto-play and take over' : TX('ui.rw-autoplay-tip') /* 2026-10-22 (RW): no rank letter in words */}" aria-label="${m.autoplay ? 'Auto-play on' : 'Auto-play'}">${autoplayBtnInner(m.autoplay)}</button>` : ''}
         <button class="btn small" id="quitMatchBtn" aria-label="${isAsync?'Save & Exit':'Quit'}" ${isTutorial?'title="Leave the tutorial for now — continue it any time from Home"':`title="${isAsync?'Save & Exit':'Quit'}"`}><span class="trc-ico" aria-hidden="true">${isAsync?'💾':'🚪'}</span><span class="trc-lbl">${isAsync?'Save & Exit':'Quit'}</span></button>
       </div>
       ${'' /* 2026-10-15 (user: "On the opposite side of the field in the same position, I should see the enemy's currencies."): the
@@ -45574,7 +45625,7 @@ function renderMatchUI(){
           <button class="wl-corner-btn" id="wlBackBtn" title="Close this and look at the final board" aria-label="See the board">👀</button>
           <button class="wl-corner-btn" id="wlQuitBtn" title="${m.mode==='conquest' ? 'Back to the map' : (m.mode==='raidOnline'||m.mode==='raidOffline') ? 'Back to the raid' : 'Leave'}" aria-label="${m.mode==='conquest' ? 'Back to the map' : (m.mode==='raidOnline'||m.mode==='raidOffline') ? 'Back to the raid' : 'Leave'}">✕</button>
         </div>`}
-        ${!isPc && isBossResults(m) ? bossEmbersHTML() : ''}${(!isPc && (m.winner===1 || m.raidFull)) ? '<div class="wl-rays-clip" aria-hidden="true"><div class="wl-rays"></div></div>' : (!isPc && !isTutorial && m.winner===2) ? `<div class="wl-dusk" aria-hidden="true">${Array.from({length:10}, (_, k)=> `<i style="left:${(k*29+7)%100}%; animation-delay:-${(k*0.9).toFixed(1)}s; animation-duration:${(7 + (k*1.7)%5).toFixed(1)}s"></i>`).join('')}</div>` : ''}
+        ${!isPc && m.winner === 1 ? bossWinArtHTML(m) : ''}${!isPc && isBossResults(m) ? bossEmbersHTML() : ''}${(!isPc && (m.winner===1 || m.raidFull)) ? '<div class="wl-rays-clip" aria-hidden="true"><div class="wl-rays"></div></div>' : (!isPc && !isTutorial && m.winner===2) ? `<div class="wl-dusk" aria-hidden="true">${Array.from({length:10}, (_, k)=> `<i style="left:${(k*29+7)%100}%; animation-delay:-${(k*0.9).toFixed(1)}s; animation-duration:${(7 + (k*1.7)%5).toFixed(1)}s"></i>`).join('')}</div>` : ''}
         ${!isPc && !isTutorial ? rewardXpBarHTML(m) : '' /* 2026-10-18 (RW follow-up): the XP bar, filling */}<div class="pass-ico">${m.raidFull ? (m.winner===1 ? '👑' : '⚔️') : m.winner===0?'🤝':(isPc?'🏆':(m.winner===1?'🎉':'💀'))}</div>
         <h2 class="wl-title">${m.raidFull ? (m.winner===1 ? 'Absolute Victory!' : 'Raid complete!') /* 2026-10-12 (user: "Even failure and draw is success. It's about how much you deal. However, if you win the match somehow, the colour is yellow and it says Absolute Victory") */ : m.winner===0?'Draw!':isPc?`Player ${m.winner} Wins!`:isTutorial?tutorialWinLossTitle(m):(m.winner===1?winTitle(m):lossTitle(m))}</h2>
         ${gloryBadgesHTML(m)}${!isPc && isTowerResults(m) ? towerAscentHTML(m) : ''}${lossRankHeadlineHTML(m)}${rankLessonHTML(m)}
@@ -45608,6 +45659,7 @@ function renderMatchUI(){
       eb.classList.toggle('is-on', m2._editMode); eb.setAttribute('aria-checked', String(m2._editMode)); document.body.classList.toggle('bw-battle-edit', m2._editMode);
       showToast(m2._editMode ? TX('ui.ui3-edit-mode-on') : TX('ui.ui3-edit-mode-off'), 'ok'); }); }
   document.body.classList.toggle('bw-battle-edit', !!(m._editMode && adminModeEnabled));
+  if(showWinModal){ const h = document.getElementById('toastHost'); if(h) h.classList.add('at-top'); } // 2027-01-02 (EXANIM1): a note said just before the result opened goes up with it, off Continue
   if(showWinModal) lockResultButtonsUntilRecorded(m); // 2026-10-21 (package ED, owner #9): the results' buttons wait for the rewards
   { const ap = document.getElementById('autoplayBtn'); if(ap) ap.addEventListener('click', ()=>{ const m2 = matchState; if(!m2) return; m2.autoplay = !m2.autoplay;
       ap.classList.toggle('is-on', m2.autoplay); ap.setAttribute('aria-pressed', String(m2.autoplay)); ap.innerHTML = autoplayBtnInner(m2.autoplay); ap.setAttribute('aria-label', m2.autoplay ? 'Auto-play on' : 'Auto-play'); fitTopRowControls(); if(m2.autoplay) autoplayStep(); }); }
@@ -52594,7 +52646,7 @@ async function resolveRoundCore(opts){
   // mutation timing is staying put), but they're pulled out of the interleaved combat log here so
   // they can be replayed as their own distinct "next turn starting" beat afterward, instead of
   // wherever they happened to land in the middle of this round's attack sequence.
-  if(QUEST_COUNTING_MODES.has(m.mode)) bumpQuestCounter('unitsDefeated', events.filter(ev=> ev.type==='death' && ev.side==='B').length);
+  if(QUEST_COUNTING_MODES.has(m.mode) && !m.duel) bumpQuestCounter('unitsDefeated', events.filter(ev=> ev.type==='death' && ev.side==='B').length);
   fightSafe(()=> loot1Roll(m, events), 'loot1Roll'); // 2026-12-24 (package LOOT1): the enemy units that fell roll their drops
   if(QUEST_COUNTING_MODES.has(m.mode) && events.some(ev=> ev.type==='hatch' && ev.side==='A' && ev.fromDefId==='egg-red-dragon')) steamUnlock('RED_DRAGON_HATCHED'); // 2026-10-18 (package C)
   if(m.mode !== 'sandbox') (m._csEv || (m._csEv = [])).push(events); // 2026-10-17 (card stats): kept for the tally at match end (recordCardStatsForMatch), nothing read now
@@ -53005,8 +53057,8 @@ async function resolveRoundCore(opts){
     if(m.mode!=='sandbox') await showEndSign(m);
     if(castleFall){ await castleFall; if(m._crumbling) noteCastleGone(m._crumbling); m._crumbling = null; } // 2026-10-24 (BV): it stays down
     m.over = true; expQuestSay();
-    try{ cos2FightEnd(m); }catch(e){} // 2026-12-02 (package PERSONAL2): profile stats (damage done / taken ...) and the skirmish drop, before the card tally takes m._csEv
-    try{ recordCardStatsForMatch(m); }catch(e){} // 2026-10-17 (card stats): this match's numbers per card, tallied when the browser is idle
+    if(!m.duel) try{ cos2FightEnd(m); }catch(e){} // 2026-12-02 (package PERSONAL2): profile stats (damage done / taken ...) and the skirmish drop, before the card tally takes m._csEv
+    if(!m.duel) try{ recordCardStatsForMatch(m); }catch(e){} // 2026-10-17 (card stats): this match's numbers per card, tallied when the browser is idle
     setTimeout(revealBoardCardsAtEnd, 60); setTimeout(revealBoardCardsAtEnd, 700);
     if(m.reopenSkirmishEditor) pendingSkirmishReopen = m.reopenSkirmishEditor;
     // Personal win/loss stats only mean something vs an AI opponent — a vs-PC pass-and-play
@@ -53017,12 +53069,13 @@ async function resolveRoundCore(opts){
     // Tutorial (2026-09-23, batch #28) excluded for the same reason Sandbox is: a scripted
     // onboarding fight against a fixed Basics-tier opponent isn't a real result and shouldn't
     // pollute the player's actual win/loss ledger.
-    if(m.mode!=='pc' && m.mode!=='sandbox' && m.mode!=='tutorial' && m.mode!=='coop' && m.mode!=='rogue' /* ROGUE4: ECON2B-1 */ && !(m.mode==='conquest' && (m.adminTest || m.proFight))) recordMatchResult(m.winner, m.mode); /* 2026-11-03 (FIX8, QA2 M4): road (conquest) fights count on the ledger too, so First Victory and the Battles medals move; recordMatchResult pays nothing for them (gold/dust only for quick battles) */ // + COOP2: a vault floor pays as a raid fight, not on the win/loss ledger
+    // 2027-01-02 (MULTI1): a fight by link pays and counts nothing (!m.duel): no stats, ledger, XP, quests or history
+    if(!m.duel && m.mode!=='pc' && m.mode!=='sandbox' && m.mode!=='tutorial' && m.mode!=='coop' && m.mode!=='rogue' /* ROGUE4: ECON2B-1 */ && !(m.mode==='conquest' && (m.adminTest || m.proFight))) recordMatchResult(m.winner, m.mode); /* 2026-11-03 (FIX8, QA2 M4): road (conquest) fights count on the ledger too, so First Victory and the Battles medals move; recordMatchResult pays nothing for them (gold/dust only for quick battles) */ // + COOP2: a vault floor pays as a raid fight, not on the win/loss ledger
     try{ if(!['pc','sandbox','tutorial','liveRanked','rogue'].includes(m.mode) && !m.adminTest && !m.towerReplay && !m.rewardDuplicate && !(m.freeRetry && m.winner !== 1)) heroAwardBattle(m); }catch(e){} // 2026-10-18 (package Z): a free Spire replay gives nothing
     if(QUEST_COUNTING_MODES.has(m.mode) && m.mode!=='liveRanked'){
       try{ recordRecentOpponent({name: m.opponentName || (m.conquestNode && m.conquestNode.name) || (m.raidBoss && m.raidBoss.name) || 'Computer', mode: m.mode, deck: opponentDeckFromMatch(m), result: m.winner===1 ? 'win' : (m.winner===2 ? 'loss' : 'draw'), standard: !!m.standard || undefined, myDeck: m.standard ? 'Standard deck' : ((getActiveDeck() || {}).name || undefined)}); }catch(e){} // 2026-10-21 (package AR): + your deck's name and the format, for the Profile's match log
     }
-    if(m.winner===1 && QUEST_COUNTING_MODES.has(m.mode) && !m.towerReplay && !m.rewardDuplicate && !m.proFight){ // 2026-10-18 (package Z): not on a free Spire replay; 2026-10-21 (ED): nor twice; 2026-10-24 (PRO): nor a PRO fight
+    if(!m.duel && m.winner===1 && QUEST_COUNTING_MODES.has(m.mode) && !m.towerReplay && !m.rewardDuplicate && !m.proFight){ // 2026-10-18 (package Z): not on a free Spire replay; 2026-10-21 (ED): nor twice; 2026-10-24 (PRO): nor a PRO fight
       awardXp(3);
       bumpQuestCounter('wins', 1);
       if(m.mode==='conquest') bumpQuestCounter('conquestWins', 1);
@@ -53036,12 +53089,12 @@ async function resolveRoundCore(opts){
     }
     // 2026-10-25 (package FIX3, F4, owner #1: "you still get an xp under a loss. (+1 at least)"): a lost or drawn fight gives 1 XP, on the same
     // terms as a win's 3 (not a free Spire replay, a fight already paid out, a PRO fight or an admin test)
-    if(m.winner!==1 && QUEST_COUNTING_MODES.has(m.mode) && !m.towerReplay && !m.rewardDuplicate && !m.proFight && !m.adminTest && !m.freeRetry /* FIRSTHOUR1: a free try lost pays nothing */) awardXp(1);
+    if(!m.duel && m.winner!==1 && QUEST_COUNTING_MODES.has(m.mode) && !m.towerReplay && !m.rewardDuplicate && !m.proFight && !m.adminTest && !m.freeRetry /* FIRSTHOUR1: a free try lost pays nothing */) awardXp(1);
     // Match History / Replay (#254) — same eligibility as recordMatchResult just above (a real
     // personal result, not hot-seat/Conquest/Sandbox/tutorial), but ALSO gated on being signed
     // in (see logMatchHistory's own comment) — unlike the local win/loss ledger, this persists
     // the full event log server-side, so it only makes sense for a durable account.
-    if(m.mode!=='pc' && m.mode!=='conquest' && m.mode!=='sandbox' && m.mode!=='tutorial' && m.mode!=='coop' && m.mode!=='rogue' /* ROGUE4: no server calls */) logMatchHistory(m); // + COOP2 (no history label for it yet)
+    if(!m.duel && m.mode!=='pc' && m.mode!=='conquest' && m.mode!=='sandbox' && m.mode!=='tutorial' && m.mode!=='coop' && m.mode!=='rogue' /* ROGUE4: no server calls */) logMatchHistory(m); // + COOP2 (no history label for it yet)
     if(m.mode==='tutorial' && m.winner!==1 && !m.adminTest) noteTutorialProgress({level:3, lostAt:Date.now()});
     if(m.mode==='tutorial' && m.winner===1){
       const firstTime = !loadTutorialDone();
@@ -55201,6 +55254,7 @@ function cos2Ctx(){
   const cleared = {}, mc = n=> n < 0 ? false : (n in cleared ? cleared[n] : (cleared[n] = conquestMapCleared(mapIdAt(n))));
   return {mapCleared: mc, achievement: id=> myClaimedAchievements.has(id), achievementClaimed: id=> myClaimedAchievements.has(id),
     rankAtLeast: rankAtLeastName, // 2026-12-25 (RANK2): a new player's old 1500 read as Heartwood
+    nodeBeaten: id=> loadConquestProgress().completed.includes(id), // BIGBOSS1
     bossBeaten: n=> cos2MapFights(n, ['boss', 'finalboss']) > 0, skirmishWins: n=> cos2MapFights(n, ['skirmish']), level: (()=>{ try{ return playerLevelInfo().level; }catch(e){ return 0; } })()};
 }
 // the worn ids write the avatar record (it travels with ghosts, raids and the versus screen)
@@ -55219,10 +55273,10 @@ function cos2Boot(){
   if(n && !cos2Toasted){ cos2Toasted = true; showToast(TX('ui.cos2-toast-catchup', {n}), 'ok'); }
 }
 if(typeof document !== 'undefined') setTimeout(()=>{ try{ cos2Boot(); }catch(e){} }, 3500);
-function cos2Granted(ids){
-  ids = (ids || []).filter(Boolean); if(!ids.length) return;
-  showToast(ids.length === 1 ? TX('ui.cos2-toast-new', {name: _t(COS.item(ids[0]).name)}) : TX('ui.cos2-toast-new-n', {n: ids.length}), 'ok');
-}
+// 2027-01-02 (package OPEN1): a new item arrives (BWArrive) once the page is quiet; it was a line of text
+function cos2Granted(ids, kind){ ids = (ids || []).filter(Boolean); if(!ids.length) return; ids.forEach(id=> cos2Pending.push({id, kind: kind || 'clear'})); cos2ShowSoon(); }
+// puts an item on, the one way every button does
+function cos2WearNow(it){ if(!it || !COS.wear(cos2SlotFor(it, cos2Ctx()), it.id)) return; COS.markSeen([it.id]); cos2SyncAvatar(); try{ livePushProgress(false); }catch(e){} }
 // a fight's first clear: its map's skirmish / boss items, the map's own items and (Maps 3, 6 ... 39) the cosmetic pack
 function cos2AfterClear(node, was){
   if(!node || node.adminTest || !was) return;
@@ -55235,6 +55289,7 @@ function cos2AfterClear(node, was){
     got = got.concat(COS.grantEvent({kind: 'mapClear', map: n}));
     const pk = COS.openPack(n); if(pk && pk.fresh){ cos2Pending.push({id: pk.id, kind: 'pack'}); cos2ShowSoon(); }
   }
+  if(was.first) COS.grantEvent({kind: 'bossNode', node: conquestNodeId(node.mapId, node.nodeId)}).forEach(id=>{ cos2Pending.push({id, kind: 'art'}); cos2ShowSoon(); }); // 2027-01-02 (BIGBOSS1): the boss's card gets its splash as a second picture, shown with its Wear button
   cos2Granted(got);
 }
 // a finished fight: the profile stats (road, skirmish, PvP, Arena, Async; not Practice, Sandbox or tests) and one drop roll on a won skirmish
@@ -55260,9 +55315,9 @@ const cos2Pending = [];
 function cos2ShowSoon(tries){
   tries = tries || 0; if(!cos2Pending.length || tries > 300) return; clearTimeout(cos2ShowSoon._t);
   cos2ShowSoon._t = setTimeout(()=>{ let ready = false;
-    try{ const po = document.getElementById('packOpenOverlay');
-      ready = res3XpScreenReady() && !pl1XpPending && !(po && !po.hidden) && !document.querySelector('.map-veil, .fxg-title-stage, .winloss-overlay, #deckSwapOverlay, .modal-overlay:not([hidden]) .modal, .cos2-reveal, .fxv-chest' /* + CHEST1 (2026-12-02) */); }catch(e){}
-    if(ready) cos2Reveal(cos2Pending.shift()); else cos2ShowSoon(tries + 1); }, tries ? 400 : 900);
+    // after the won packs, the deck swaps and any window or scene that is up (it waits for the swaps 24 s at most: one may itself wait on a lesson)
+    try{ ready = res3XpScreenReady() && !pl1XpPending && !packRevealBusy() && !storyWindowUp() && (tries > 60 || !(pendingDeckSwap && pendingDeckSwap.length)) && !document.querySelector('.fxf-rcs, .starter-step, .way-scene, .pz-screen, .rr-stage, .pass-overlay:not([hidden]), .cos2-reveal, .fxv-chest' /* + CHEST1 (2026-12-02) */); }catch(e){}
+    if(ready){ const b = cos2Pending.splice(0), k = Math.max(0, b.findIndex(x=> x.kind === 'pack')); cos2Reveal(b.splice(k, 1)[0], b); } else cos2ShowSoon(tries + 1); }, tries ? 400 : 900);
 }
 function cos2SlotFor(it, ctx){
   if(it.category === 'card-skin') return COS.skinSlot(it.card); // 2026-12-02 (package PERSONAL3): one skin slot a card
@@ -55282,25 +55337,14 @@ function cos2GlyphHTML(it){
   if(it.category === 'border') return `<i class="ui16-sw is-border cos2-sw" data-ui16-border="${escapeAttr(it.legacy)}"></i>`;
   if(it.category === 'name-effect') return cos2NameFxHTML({nameFx: it.legacy}, 'Aa');
   if(it.category === 'card-back') return `<i class="cos2-sw cos2-back bw-back bk-unit${it.source.kind === 'default' ? '' : p3BackCls({back: it})}"></i>`; // 2026-12-02 (package PERSONAL3): the back itself
+  if(it.art) return `<img class="cos2-pic" src="${it.art}" alt="" loading="lazy" draggable="false">`; // BIGBOSS1: a card's other picture, itself
   return escapeHtml(it.glyph);
 }
-function cos2Reveal(p){
-  const it = p && COS.item(p.id); if(!it){ cos2ShowSoon(); return; }
-  if(p.kind === 'pack' && !p.chest1){ p.chest1 = true; chest1Play([chest1Item(cos2GlyphHTML(it), it.rarity, 0, _t(it.name))]).then(()=> cos2Reveal(p)); return; } // 2026-12-02 (package CHEST1): the cosmetic pack opens from a chest, then the item's card
-  const ov = document.createElement('div'); ov.className = 'modal-overlay cos2-reveal' + (fxAtLeast('low') && !reducedMotion() ? '' : ' is-still');
-  ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', TX(p.kind === 'drop' ? 'ui.cos2-drop' : 'ui.cos2-pack'));
-  ov.innerHTML = `<div class="modal cos2-reveal-card" style="--cos-r:${cos2RarColor(it.rarity)}">
-    <div class="cos2-reveal-kick">${p.kind === 'drop' ? '✨' : '🎁'} ${escapeHtml(TX(p.kind === 'drop' ? 'ui.cos2-drop' : 'ui.cos2-pack'))}</div>
-    <div class="cos2-reveal-item"><span class="cos2-reveal-glyph" aria-hidden="true">${cos2GlyphHTML(it)}</span><b>${escapeHtml(_t(it.name))}</b><small>${escapeHtml(rarityLabelOf(it.rarity))} · ${escapeHtml(TX(COS2_CAT_TX[it.category]))}</small></div>
-    <div class="cos2-reveal-btns"><button type="button" class="btn primary" data-act="wear">${escapeHtml(TX('ui.cos2-wear-it'))}</button><button type="button" class="btn" data-act="ok">${escapeHtml(_t('Continue'))}</button></div></div>`;
-  document.body.appendChild(ov);
-  try{ SoundKit.reward && SoundKit.reward(); }catch(e){}
-  const close = ()=>{ ov.remove(); if(cos2Pending.length) cos2ShowSoon(); };
-  ov.onclick = e=>{ const b = e.target.closest('button'); if(!b) return;
-    if(b.dataset.act === 'wear'){ COS.wear(cos2SlotFor(it, cos2Ctx()), it.id); COS.markSeen([it.id]); cos2SyncAvatar(); try{ livePushProgress(false); }catch(e){} }
-    close(); };
-  ov.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ e.stopPropagation(); close(); } });
-  setTimeout(()=>{ const b = ov.querySelector('[data-act="wear"]'); if(b) b.focus(); }, 30);
+// 2027-01-02 (package OPEN1): everything won in one go is shown in one go (p and the rest); a cosmetic pack's chest hands over to its item as it bursts
+function cos2Reveal(p, rest){
+  const list = [p].concat(rest || []).map(x=> x && {it: COS.item(x.id), kind: x.kind}).filter(x=> x && x.it); if(!list.length){ cos2ShowSoon(); return; }
+  if(p.kind === 'pack' && !p.chest1){ p.chest1 = true; const it = COS.item(p.id), loot = [chest1Item(cos2GlyphHTML(it), it.rarity, 0, _t(it.name))]; loot.handoff = true; chest1Play(loot).then(()=> cos2Reveal(p, rest)); return; } // 2026-12-02 (package CHEST1): the cosmetic pack opens from a chest
+  const go = ()=> window.BWArrive ? BWArrive.show(list).then(()=> cos2ShowSoon()) : 0; if(window.BWArrive) go(); else bwFx().then(go);
 }
 // the worn name effect (TEXTFX1's four effects; the colours are the item's)
 function cos2NameFxHTML(av, name){
@@ -55337,6 +55381,7 @@ function cos2HintText(s, it){
   switch(s.kind){
     case 'mapClear': return TX('ui.cos2-hint-map', {n});
     case 'bossFirst': return TX('ui.cos2-hint-boss', {n});
+    case 'bossNode': { const f = findConquestNode(...s.node.split(':')); return TX('ui.bb1-hint', {name: (f && f.node.name) || ''}); } // BIGBOSS1
     case 'skirmish': return TX('ui.cos2-hint-skirmish', {n});
     case 'pack': return TX('ui.cos2-hint-pack', {n});
     case 'level': return TX('ui.cos2-hint-level', {n: s.level});
@@ -55354,7 +55399,6 @@ let econ4Pend = null;
 const econ4Laurels = ()=> Math.max(0, Math.floor(Number(myCurrencies && myCurrencies.laurels) || 0));
 function econ4Buy(id){
   const r = COS.buy(id, {have: econ4Laurels, spend: n=>{ if(econ4Laurels() < n) return false; myCurrencies.laurels = econ4Laurels() - n; saveCurrencies(); return true; }});
-  if(r.ok){ const it = COS.item(id); try{ showToast(TX('ui.econ4-bought', {name: it.name}), 'good'); }catch(e){} try{ SoundKit.reward && SoundKit.reward(); }catch(e){} }
   return r;
 }
 function econ4ShelfHTML(){
@@ -55369,10 +55413,10 @@ function econ4ShelfHTML(){
 function econ4WireShelf(body, redraw){
   body.querySelectorAll('[data-econ4-id]').forEach(b=> b.addEventListener('click', ()=>{
     const id = b.dataset.econ4Id, it = COS.item(id); if(!it) return;
-    if(COS.isOwned(id)){ COS.wear(cos2SlotFor(it, cos2Ctx()), id); COS.markSeen([id]); cos2SyncAvatar(); try{ livePushProgress(false); }catch(e){} econ4Pend = null; redraw(); const w = body.querySelector(`[data-econ4-id="${CSS.escape(id)}"]`); if(w) w.focus({preventScroll: true}); return; }
+    if(COS.isOwned(id)){ cos2WearNow(it); econ4Pend = null; redraw(); const w = body.querySelector(`[data-econ4-id="${CSS.escape(id)}"]`); if(w) w.focus({preventScroll: true}); return; }
     if(b.getAttribute('aria-disabled') === 'true'){ try{ showToast(TX('ui.econ4-need', {n: it.source.price - econ4Laurels()}), 'warn'); }catch(e){} return; }
     if(econ4Pend !== id){ econ4Pend = id; redraw(); const t = body.querySelector(`[data-econ4-id="${CSS.escape(id)}"]`); if(t) t.focus({preventScroll: true}); return; } // the redraw keeps the focus, so Enter twice buys
-    econ4Pend = null; requireSignIn('to buy from the Laurel shelf', ()=>{ econ4Buy(id); redraw(); }); })); } // guests sign in first (econ2 spec)
+    econ4Pend = null; requireSignIn('to buy from the Laurel shelf', ()=>{ const ok = econ4Buy(id).ok; redraw(); if(ok && window.BWArrive) BWArrive.show([{it, kind: 'laurels'}]).then(redraw); else if(ok) showToast(TX('ui.econ4-bought', {name: it.name}), 'good'); /* OPEN1 */ }); })); } // guests sign in first (econ2 spec)
 // the profile card's strip: badges, collection level, stat lines, the showcase card and the Wardrobe button
 function cos2StripHTML(){
   const ctx = cos2Ctx(), prof = COS.profile(), c = COS.load(), defs = getCardDefs(), nB = COS.badgeSlots(ctx), nL = COS.statLineSlots(ctx), open = new Set(COS.statsOpen(ctx).map(s=> s.id));
@@ -55393,7 +55437,7 @@ function cos2AchvChipsHTML(achvId){
 // 2026-12-25 (EXPASYNC5L-2): the shared profile card's Expedition half. Items earned in the Expedition are granted into the cosmetics save (idempotent; COS.grant
 // ignores what is owned), pinned badges come from both games (Expedition ids carry 'ex:'), and the Level chip wears the picked frame.
 function expProgPeek(){ if(typeof BramblewoodExProgress === 'undefined') return null; let raw = null; try{ raw = localStorage.getItem(BramblewoodExProgress.KEY); }catch(e){} return BramblewoodExProgress.parse(raw); }
-function expCosSync(p){ p = p || expProgPeek(); if(!p) return; const owned = COS.load().owned; BramblewoodExProgress.itemsEarned(p).forEach(id=>{ if(!owned[id]) COS.grant(id, 'expedition'); }); } // one read a render, grant only what is missing
+function expCosSync(p){ p = p || expProgPeek(); if(!p) return []; const owned = COS.load().owned; return BramblewoodExProgress.itemsEarned(p).filter(id=> !owned[id] && COS.grant(id, 'expedition')); } // one read a render, grant only what is missing
 function expLook(cat){ const it = COS.item(COS.worn(cat)); return it ? it.glyph : ''; }
 function expLvChipHTML(p){ const n = BramblewoodExProgress.levelOf(p.xp).level, label = TX('ui.ex5-lv', {n});
   return `<span class="cos2-chip ex5-lvchip" role="img" title="${escapeAttr(label)}" aria-label="${escapeAttr(label)}"><span class="ex5-frame" aria-hidden="true">${escapeHtml(expLook('ex-badge-frame'))}</span> <b>${n}</b></span>`; }
@@ -55534,9 +55578,9 @@ function p3TileFinish(id){ const d = getCardDefs()[id], own = myCardCopies[id] |
 // a tile's classes. where: 'detail' (the skin moves), 'tile' (hand, deck, Codex: still), 'board' (a rim only); pid / m: whose unit in a fight
 function p3TileCls(id, where, pid, m){
   const mineL = COS.myLook(), L = where === 'board' ? p3LookOf(pid, m) : mineL, sk = L.skins[id], f = L === mineL && where !== 'detail' ? p3TileFinish(id) : '';
-  if(where === 'board') return (sk || f ? ' p3-rim' : '') + (sk ? ' p3-skin p3s-' + sk.fx : '') + (f ? ' p3f-' + f : '');
+  if(where === 'board') return (sk || f ? ' p3-rim' : '') + (sk ? ' p3-skin p3s-' + sk.fx + (sk.art ? ' p3a-' + p3Slug(sk) : '') : '') + (f ? ' p3f-' + f : '');
   const move = !!sk && where === 'detail' && sk.tier !== 'S1' && fxAtLeast('med') && !reducedMotion();
-  return (sk ? ' p3s p3s-' + sk.fx + (move ? ' p3s-move' : '') : '') + (f ? ' p3-sheen holo-' + f : ''); }
+  return (sk ? ' p3s p3s-' + sk.fx + (sk.art ? ' p3a-' + p3Slug(sk) : '') + (move ? ' p3s-move' : '') : '') + (f ? ' p3-sheen holo-' + f : ''); }
 function p3BackCls(L){ return L && L.back ? ' p3b p3b-' + p3Slug(L.back) : ''; }
 function p3SideLook(el){ const pid = el.closest('#rowMine') ? 1 : el.closest('#rowEnemy') ? 2 : 0; return pid && lookModeOk(matchState) ? p3LookOf(pid) : null; } // rowMine is player 1 (seat 2 in live PvP plays rowEnemy); none in a tutorial, sandbox or replay
 function p3FxOpts(){ return {level: fxAtLeast('med') ? '' : 'low', speed: (matchState && matchState.speedMult) || 1}; }
@@ -56889,14 +56933,14 @@ function chest1Items(r){
   return out;
 }
 function chest1Play(items){
-  const slots = !!(items && items.slots), moment = !!(items && items.moment); items = (items || []).filter(Boolean); const V = window.FX && window.FX.V;
+  const slots = !!(items && items.slots), moment = !!(items && items.moment), handoff = !!(items && items.handoff); items = (items || []).filter(Boolean); const V = window.FX && window.FX.V;
   if(!items.length || !V || typeof V.chestOpen !== 'function' || fxLevel() === 'none') return Promise.resolve(false);
   const level = reducedMotion() ? 'reduced' : fxAtLeast('high') ? 'high' : fxAtLeast('med') ? 'med' : 'low';
   let unInert = null;
   const play = slots && typeof V.chestSlots === 'function' ? V.chestSlots : V.chestOpen; // 2026-12-19 (package CHEST3): dungeon loot opens a chest of its kind, then its grid of slots that roll and flip by rarity (CHEST2)
   const kinds = {wood: TX('ui.chest3-wood'), iron: TX('ui.chest3-iron'), gilded: TX('ui.chest3-gilded'), bramble: TX('ui.chest3-bramble')};
   const ladder = ROAD_RARITY_STEPS.map(k=>{ const d = rarityDef(k); return {name: _t(d.label), color: d.color}; }); // 2026-12-24 (package CHEST4): the rarity names the slots climb through
-  return play(items, {level, moment, labels: {aria: TX('ui.ar3-chest'), skip: TX('results.tap-to-skip'), collect: TX('results.raid-claim-collect'), kinds, ladder}, onMount: root=>{ unInert = bwInertOthers(root); }})
+  return play(items, {level, moment, handoff, taps: true /* OPEN1 (2027-01-02): three taps open it */, labels: {aria: TX('ui.ar3-chest'), tap: TX('ui.open1-tap'), hold: TX('ui.open1-skip'), skip: TX('results.tap-to-skip'), collect: TX('results.raid-claim-collect'), kinds, ladder}, onMount: root=>{ unInert = bwInertOthers(root); }})
     .then(r=> !!(r && r.shown), ()=> false).finally(()=>{ if(unInert) unInert(); });
 }
 function chest1Stop(){ try{ if(window.FX && FX.V && FX.V.chestStop) FX.V.chestStop(); }catch(e){} }
@@ -60301,11 +60345,11 @@ function eighthPassVfx(ev){
     const sw = Object.keys(matchState.replayCards || {}).filter(u=>{ const rc = matchState.replayCards[u]; return rc && rc.hp > 0 && fxOf(rc.defId).swimmer; }).slice(0, 6);
     sw.forEach((u, i)=> at(350 + i*70, ()=>{ const x = el(u); if(x) F.splash(x); })); }
   if(ev.type === 'grace' && ev.uid != null && skillFxOnce('grace' + ev.uid)){ const t = el(ev.uid); if(t) F.prayerLight(t); }
-  if(ev.type === 'namedBuff' && !v3Has() /* VFXRUN3: statChangeVfx */ && !(ev.broodkeeper && window.FX && FX.V && FX.V.broodTend) /* 2026-12-09 (package VFXH): Broodmother's web replaces the shared aura */ && (ev.amount||0) + (ev.amount2||0) > 0 && (ev.amount > 0 || fxAtLeast('med'))){ const t = el(ev.targetUid); if(t) F.espritAura(t); } // 2026-11-18 (package FXAUD2): an HP-only buff (Armourer) skips the 29 ms aura at Effects Low
+  if(ev.type === 'namedBuff' && !(ev.broodkeeper && window.FX && FX.V && FX.V.broodTend) && !v3Has() /* VFXRUN3: statChangeVfx */ /* 2026-12-09 (package VFXH): Broodmother's web replaces the shared aura */ && (ev.amount||0) + (ev.amount2||0) > 0 && (ev.amount > 0 || fxAtLeast('med'))){ const t = el(ev.targetUid); if(t) F.espritAura(t); } // 2026-11-18 (package FXAUD2): an HP-only buff (Armourer) skips the 29 ms aura at Effects Low
   if(ev.type === 'statusFx'){
     const t = el(ev.targetUid), self = el(ev.attUid), k = ev.kind;
     if(STATUS_ORBIT[k] && t) F.stunStars(t, {glyph: STATUS_ORBIT[k]});
-    else if(k === 'freeze' && t){ if(!v3Has() && !ui31WasFrozen(ev, matchState && matchState.replayCards && matchState.replayCards[ev.targetUid], t)) F.freezeEncase(t); } // UI31 (2026-11-07): a unit frozen again gets only the blue fade (the status handler)
+    else if(k === 'freeze' && t){ if(!ui31WasFrozen(ev, matchState && matchState.replayCards && matchState.replayCards[ev.targetUid], t) && !v3Has()) F.freezeEncase(t); } // UI31 (2026-11-07): a unit frozen again gets only the blue fade (the status handler)
     else if((k === 'sleep' || k === 'coffeeCrash') && t) F.sleepZzz(t);
     else if(k === 'paralyze' && t) F.paralyzeSpark(t);
     else if((k === 'corrode' || k === 'ichor') && t) F.acidCorrode(t);
@@ -63635,7 +63679,7 @@ function renderVfxForEvent(ev){
     if(el){ shakeEl(el); floatText(el, '💣 Boom!', 'debuff'); } // 💣 Explode's icon (2026-10-22, GD: 💥 is the crit mark now)
   }
   if(ev.type==='namedBuff'){
-    if(ev.broodkeeper && SoundKit.broodTend) SoundKit.broodTend(); else if(ev.amount + (ev.amount2 || 0) >= 6) SoundKit.growthSwell(); else SoundKit.buffUp(); // 2026-12-09 (package VFXH): Broodmother's own cue; its look is FX.V.broodTend
+    if(ev.broodkeeper && SoundKit.broodTend) SoundKit.broodTend(); else SoundKit.buffUp(); if(!ev.broodkeeper && (ev.amount||0) + (ev.amount2||0) >= 6) SoundKit.growthSwell(); /* VFXRUN3: a big one swells */ // 2026-12-09 (package VFXH): Broodmother's own cue; its look is FX.V.broodTend
     statChangeVfx(ev.targetUid, ev.amount||0, ev.amount2||0, !!ev.broodkeeper);
   }
   if(ev.type==='thorns'){
@@ -63878,7 +63922,7 @@ function renderVfxForEvent(ev){
   if(ev.type==='revive'){
     const el = boardCardEl(ev.uid);
     const rc = matchState && matchState.replayCards && matchState.replayCards[ev.uid], v3 = v3Arise(el, rc); v3 ? SoundKit.growthSwell() : SoundKit.buffUp(); // VFXRUN3: eyes in the dark, light from its foot, a jump
-    if(rc){ rc.hp = 1; rc.poison = 0; rc.stunned = false; rc.revivedOnce = true; } // 2026-10-17: its Revive is spent (the mark goes, the line reads used)
+    if(rc){ rc.hp = ev.hp || 1; rc.poison = 0; rc.stunned = false; rc.revivedOnce = true; } // 2026-10-17: its Revive is spent (the mark goes, the line reads used)
     if(el){ if(!v3) floatText(el, '✨ Revived!', 'gold'); el.classList.remove('has-wings', 'has-revive'); el.querySelectorAll('.angel-wings, .revive-mark').forEach(x=> x.classList.add('is-spending')); el.querySelectorAll('.ab-revive').forEach(x=> x.classList.add('is-used')); }
     updateCardHpDisplay(ev.uid); updateCardStatusDisplay(ev.uid);
   }
@@ -66515,7 +66559,8 @@ function fightSheetHTML(map, node, opts){
   const lead1 = opts.one ? (()=>{ const L = skirmishLeadersOf(node, map.id)[0]; return (L && sum.deck && sum.deck[L] && defs[L]) ? L : ids[0]; })() : null; // 2026-12-19 (UIUX1-D2): the docked sheet shows the one enemy card
   const cards = shown ? (opts.one ? [lead1].filter(Boolean) : ids).map(id=> `<span class="hv2-card" data-defid="${escapeAttr(id)}" data-shown-level="${edShownLevel(sum, id)}" aria-label="${escapeAttr(defs[id].name)}">${cardTileHTML(edEnemyShownDef(sum, id), {inPlay: true, size: 'compact'})}</span>`).join('') : '<span class="hv2-card hv2-back" aria-hidden="true">?</span>'.repeat(3) /* 2026-12-18 (UIUX1-C fix): hidden enemies are three face-down cards, not a padlock (Fight is open) */;
   const cost = (node.virtual || node.pro) ? 0 : fightEnergyCost(map, node), can = currentEnergy() >= cost;
-  return `<section class="hv2-sheet" aria-label="${escapeAttr(node.name || '')}"><p class="hv2-kicker">${escapeHtml(opts.kicker || TX(done ? 'ui.uiux1d-replay' : 'ui.uiux1c-next'))}${bossWordOf(node, map.id) ? ' · ' + escapeHtml(kindLabelOf(node, map.id)) : ''} · <b>${escapeHtml(node.icon || '')} ${escapeHtml(node.name || '')}</b></p>
+  const bb = opts.id && bossSplashOf(node, map.id); // BIGBOSS1: his painting behind the sheet, on his map only (Home's sheet has no id: it would fetch the painting at the start)
+  return `<section class="hv2-sheet${bb ? ' has-bb' : ''}"${bb ? ` style="--bb:url('${bb.art}'); --bp:${bb.at}"` : ''} aria-label="${escapeAttr(node.name || '')}"><p class="hv2-kicker">${escapeHtml(opts.kicker || TX(done ? 'ui.uiux1d-replay' : 'ui.uiux1c-next'))}${bossWordOf(node, map.id) ? ' · ' + escapeHtml(kindLabelOf(node, map.id)) : ''} · <b>${escapeHtml(node.icon || '')} ${escapeHtml(node.name || '')}</b></p>
     <div class="hv2-cards">${cards}</div>${node.flavor ? `<p class="hv2-flavor">${escapeHtml(node.flavor)}</p>` : ''}
     <div class="hv2-reward">${cnpRewardStripHTML(map.id, node, done, null)}</div>
     <button type="button" class="btn primary hv2-fight home-play home-tile" id="${escapeAttr(opts.id || 'homeFightBtn')}" data-energy-cost="${cost}"${can || opts.label ? '' : ' aria-disabled="true"'} aria-label="${escapeAttr((opts.label || _t(done ? 'Fight again' : 'Fight')) + ' · ' + (opts.sub || cost + '⚡'))}"><span>${escapeHtml(opts.label || _t(done ? 'Fight again' : 'Fight'))} ${opts.label ? '▶️' : '⚔️'}</span>${opts.sub ? `<small>${escapeHtml(opts.sub)}</small>` : ''}</button></section>`;
@@ -68550,7 +68595,7 @@ function nav3Mount(){
   document.addEventListener('click', e=>{ if(!menu.hidden && !menu.contains(e.target)) menu.hidden = true; });
   // the fight's action bar (A and C): buttons that click the real ones in the HUD, so their wiring and state stay where they are
   const fb = mk('div', 'nav3FightBar'); fb.setAttribute('role', 'toolbar');
-  fb.innerHTML = `<button type="button" data-real="ffBtn" id="n3fSpeed"></button><button type="button" data-real="battleLogHudBtn" id="n3fLog">📜</button><button type="button" data-real="fsBtn" class="n3-c">⤢</button><button type="button" data-real="settingsBtnHud">⚙️</button><button type="button" data-real="quitMatchBtn" id="n3fQuit">🚪</button><button type="button" id="n3fMore" aria-label="${TX('ui.uiux1a-more')}" aria-haspopup="true">⋯</button><button type="button" data-real="skipZone" id="n3fPass" class="n3-pass"></button>`;
+  fb.innerHTML = `<button type="button" data-real="ffBtn" id="n3fSpeed"></button><button type="button" data-real="battleLogHudBtn" id="n3fLog">📜</button><button type="button" data-real="fsBtn" class="n3-c">⤢</button><button type="button" data-real="settingsBtnHud">⚙️</button><button type="button" data-real="pzRetryBtn" id="n3fAgain">↻</button><button type="button" data-real="quitMatchBtn" id="n3fQuit">🚪</button><button type="button" id="n3fMore" aria-label="${TX('ui.uiux1a-more')}" aria-haspopup="true">⋯</button><button type="button" data-real="skipZone" id="n3fPass" class="n3-pass"></button>`;
   document.body.appendChild(fb);
   const sheet = mk('div', 'nav3Sheet'); sheet.hidden = true; document.body.appendChild(sheet);
   const closeSheet = ()=>{ sheet.hidden = true; };
@@ -69781,7 +69826,7 @@ function packPreload(pack){ new Image().src = packPic(packPicId(pack)); }
 function queuePackReveal(pack, o){ packRevealQueue.push({pack, o}); schedulePackReveals(); }
 function packRevealReady(){
   const ov = document.getElementById('packOpenOverlay'); if(ov && !ov.hidden) return false;
-  { const ag = document.getElementById('authGateOverlay'); if((ag && !ag.hidden) || document.querySelector('.bw-sheet-ov')) return false; } // 2026-12-24 (E2E-RPG-4): a won pack waits while a window is open (the sign-in window, a sheet); it opened over the guest's "Sign in to buy" window and covered its close
+  { const ag = document.getElementById('authGateOverlay'); if((ag && !ag.hidden) || document.querySelector('.bw-sheet-ov, .cos2-reveal' /* OPEN1 */)) return false; } // 2026-12-24 (E2E-RPG-4): a won pack waits while a window is open (the sign-in window, a sheet); it opened over the guest's "Sign in to buy" window and covered its close
   // 2026-10-15: a won pack waits until you LEAVE the results (the match is closed), so it can rise out of them into the opener;
   // before, it could open during the castle-crumble pause before the results appeared, on top of them.
   if(typeof matchState !== 'undefined' && matchState) return false;
@@ -71539,7 +71584,8 @@ function collSave(s){ collRaw = undefined; try{ localStorage.setItem(COLL_KEY, J
 const cardPoints = id=> 10 + Math.max(0, getCardLevel(id) - 1);
 function collScore(ids, s){
   let gems = 0; try{ Object.values(myCardSockets || {}).forEach(o=> Object.values(o || {}).forEach(k=> String(k).split('+').forEach(g=>{ if(g) gems += /2$/.test(g) ? 7 : 5; }))); }catch(e){}
-  return ids.reduce((t, id)=> t + cardPoints(id), 0) + gems + s.on.length * 2;
+  let keeps = 0; try{ keeps = BramblewoodPuzzle.parse(localStorage.getItem(BramblewoodPuzzle.KEY)).kept.length; }catch(e){} // 2027-01-02 (PUZZLE3): 5 a keepsake, a map whose puzzles were all found
+  return ids.reduce((t, id)=> t + cardPoints(id), 0) + gems + s.on.length * 2 + keeps * 5;
 }
 const collLevel = n=> n < COLL_FIRST ? 0 : 1 + Math.floor((n - COLL_FIRST) / COLL_STEP);
 const collAt = lv=> COLL_FIRST + (lv - 1) * COLL_STEP;
@@ -75041,6 +75087,8 @@ window.addEventListener('resize', ()=> castleWheelClose());
 const DUEL_KEY = 'bw_duel_code_v1', DUEL_HI_MS = 1500, DUEL_SLOW_MS = 12000, DUEL_LIVE_URL = 'https://bramblewood-arena.vercel.app/';
 const duelAsked = (()=>{ try{ const q = new URLSearchParams(location.search), code = gdCodeClean(q.get('duel')), from = String(q.get('from') || '').replace(/[<>"`&]/g, '').slice(0, 24); if(!q.has('duel')) return null;
   const u = new URL(location.href); u.searchParams.delete('duel'); u.searchParams.delete('from'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); return gdCodeValid(code) ? {code, from} : {bad: true}; }catch(e){ return null; } })();
+let duelOld = null; // {net, timer}: the last fight's link channel, open 20 s more for a friend who missed the answer
+function duelDropOld(){ if(!duelOld) return; clearTimeout(duelOld.timer); try{ duelOld.net.close(); }catch(e){} duelOld = null; }
 let DUEL = null; // {host, code, from, net, state, t0, timer, me, peer}
 function duelTransport(code){ return CoopM && sbClient && navigator.onLine !== false ? CoopM.supabaseTransport(sbClient, 'duel-' + code, {clean: netClean}) : null; }
 // your code, the same one for a day: a link sent this morning still finds you
@@ -75056,11 +75104,14 @@ function duelOpen(o){ // {code, from} joins; nothing: asks
   DUEL = {host: !o.code, code: o.code || duelMyCode(), from: o.from || '', net: null, state: o.code && !o.go ? 'ask' : 'wait', t0: Date.now(), me: 'd' + Math.random().toString(36).slice(2, 12) /* new each time: the last fight's channel still answers its own friend for 20 s, and a quick Play again got the old fight back */, peer: null, timer: null};
   if(DUEL.state === 'wait') duelListen(); duelRender(); }
 async function duelListen(){
-  const D = DUEL; if(!D) return; D.state = 'wait'; D.t0 = Date.now(); gdDefs();
-  for(let i = 0; i < 75 && !sbClient && !BW.packed && BW.server; i++){ await new Promise(r=> setTimeout(r, 200)); if(DUEL !== D) return; } // a guest's database library comes after the first screen (OPT18)
+  const D = DUEL; if(!D) return; D.state = 'wait'; D.t0 = Date.now(); gdDefs(); duelDropOld(); clearInterval(D.timer); if(D.net){ try{ D.net.close(); }catch(e){} D.net = null; }
+  const turn = D.turn = (D.turn | 0) + 1, mine = ()=> DUEL === D && D.turn === turn;
+  for(let i = 0; i < 75 && !sbClient && !BW.packed && BW.server; i++){ await new Promise(r=> setTimeout(r, 200)); if(!mine()) return; } // a guest's database library comes after the first screen (OPT18)
+  // one channel object a name: a channel that is still saying goodbye would be handed back to us and never open, so wait until it is gone
+  for(let i = 0; i < 100 && sbClient && sbClient.getChannels && sbClient.getChannels().some(c=> c.topic === 'realtime:coop-room-duel-' + D.code); i++){ await new Promise(r=> setTimeout(r, 100)); if(!mine()) return; }
   D.net = duelTransport(D.code); if(!D.net){ D.state = navigator.onLine === false ? 'offline' : 'noserver'; return duelRender(); }
-  D.net.onMessage(msg=>{ if(DUEL === D) duelMsg(msg); }); if(D.net.onStatus) D.net.onStatus(()=>{ if(DUEL === D && D.state !== 'go'){ D.state = 'offline'; duelRender(); } });
-  const beat = ()=>{ if(DUEL !== D) return; if(D.state === 'wait' || D.state === 'slow'){ if(!D.host) D.net.send({t:'hi', from: D.me, peer: duelMe(), hash: GD.defsHash}); if(!D.host && D.state === 'wait' && Date.now() - D.t0 > DUEL_SLOW_MS){ D.state = 'slow'; duelRender(); } } };
+  D.net.onMessage(msg=>{ if(mine()) duelMsg(msg); }); if(D.net.onStatus) D.net.onStatus(()=>{ if(mine() && D.state !== 'go'){ D.state = 'offline'; duelRender(); } });
+  const beat = ()=>{ if(!mine()) return; if(D.state === 'wait' || D.state === 'slow'){ if(!D.host) D.net.send({t:'hi', from: D.me, peer: duelMe(), hash: GD.defsHash}); if(!D.host && D.state === 'wait' && Date.now() - D.t0 > DUEL_SLOW_MS){ D.state = 'slow'; duelRender(); } } };
   beat(); clearInterval(D.timer); D.timer = setInterval(beat, DUEL_HI_MS); duelRender();
 }
 function duelMsg(msg){
@@ -75081,17 +75132,27 @@ function duelMsg(msg){
 // both are here: a beat to see it, then the live match. The host's channel stays open a little longer and repeats its answer if the friend missed it.
 function duelStart(D, id, me, foe, lent){
   D.state = 'go'; D.foe = String(foe.name || '').slice(0, 24) || TX('ui.multi1-guest'); D.lent = lent; D.who = Object.prototype.hasOwnProperty.call(CASTLE_CAST, foe.who) ? foe.who : 'courier'; duelRender(); try{ SoundKit.unlockChime ? SoundKit.unlockChime() : SoundKit.buffUp(); }catch(e){}
-  setTimeout(()=>{ if(DUEL !== D) return; clearInterval(D.timer); const net = D.net; if(D.host) setTimeout(()=>{ try{ net.close(); }catch(e){} }, 20000); else try{ net.close(); }catch(e){}
+  setTimeout(()=>{ if(DUEL !== D) return; clearInterval(D.timer); const net = D.net; if(D.host) duelOld = {net, timer: setTimeout(duelDropOld, 20000)}; else try{ net.close(); }catch(e){}
     if(D.host) net.onMessage(msg=>{ if(DUEL !== D && msg && msg.t === 'hi' && msg.from === D.peer) net.send(D.answer); });
     DUEL = null; document.querySelectorAll('.m1-duel').forEach(x=> x.remove());
     if(matchState) endMatch({keepResume: true}); const sp = document.getElementById('splashScreen'); if(sp && !sp.hidden){ sp.hidden = true; duelStart.splash = true; }
     try{ document.querySelectorAll('#factionScreen, .faction-screen').forEach(x=>{ x.hidden = true; }); }catch(e){}
     standardMatchActive = true; _stdDefsCache = null; duelStart.on = true;
     startLiveRankedMatch({standard: true, friendly: true, battleMode: Registry.defaultBattleMode(), matchId: id, role: D.host ? 'host' : 'peer', mySeat: D.host ? 1 : 2, oppId: null, oppRating: 1500, oppName: D.foe,
-      myDeck: me.deck, myCharacter: me.character, oppDeck: foe.deck || {}, oppCharacter: foe.character, oppLeader: foe.leader || null, duel: {code: D.code, host: D.host, from: D.foe}}); if(!matchState) return; switchTab('play'); // after the fight is there: the tutorial's gate lets a fight by link through
+      myDeck: me.deck, myCharacter: me.character, oppDeck: foe.deck || {}, oppCharacter: foe.character, oppLeader: foe.leader || null, duel: {code: D.code, host: D.host, from: D.foe}}); if(!matchState) return; duelWatch(matchState); switchTab('play'); // after the fight is there: the tutorial's gate lets a fight by link through
     if(lent) showToast(TX('ui.multi1-lent'), 'ok');
   }, 1100);
 }
+// a phone that dies, sleeps or loses its line sends no goodbye: both pages send a beat every 5 s, and after 30 s of silence the other says so and offers the way out
+const DUEL_QUIET_MS = 30000; let duelSeen = 0, duelQuietTimer = null;
+function duelWatch(m){
+  duelSeen = Date.now(); clearInterval(duelQuietTimer); let box = null;
+  duelQuietTimer = setInterval(()=>{ if(matchState !== m || m.over){ clearInterval(duelQuietTimer); if(box) box.remove(); return; }
+    try{ liveMatchSub.send({type:'broadcast', event:'beat', payload:{}}); }catch(e){}
+    const quiet = Date.now() - duelSeen > DUEL_QUIET_MS; if(!quiet){ if(box){ box.remove(); box = null; } return; } if(box || document.hidden) return;
+    bwChoice({title: TX('ui.multi1-quiet', {name: m.liveOpponentName}), body: TX('ui.multi1-quiet-2'), choices: [{key:'leave', label: TX('ui.ar3-leave'), primary: true}, {key:'stay', label: TX('ui.multi1-wait'), ghost: true}]}).then(k=>{ box = null; if(matchState !== m || m.over) return; if(k === 'leave') endMatch(); else duelSeen = Date.now(); });
+    box = [...document.querySelectorAll('.bw-text-dialog')].pop();
+  }, 5000); }
 function duelAgain(d){ duelOpen(d.host ? {} : {code: d.code, from: d.from, go: true}); }
 function duelAfter(){ if(!duelStart.on) return; duelStart.on = false; if(!loadTutorialDone()) switchTab('home'); if(duelStart.splash && !DUEL){ duelStart.splash = false; if(!(myProfile && myProfile.name)) showLoginScreen(); } } // a newcomer's front screen waits behind the fight
 function duelRender(){
@@ -75118,7 +75179,7 @@ document.addEventListener('click', e=>{ const b = e.target && e.target.closest &
   if(k === 'open') return duelOpen(); if(!DUEL) return; if(k === 'x') return duelStop(); if(k === 'send') return duelShare(); if(k === 'reload') return location.reload();
   if(k === 'fight' || k === 'retry'){ duelListen(); duelRender(); } });
 window.addEventListener('pagehide', ()=>{ const m = matchState; if(m && m.duel && !m.over) try{ liveMatchSub.send({type:'broadcast', event:'abandon', payload:{}}); }catch(e){} }); // a closed page tells the friend
-document.addEventListener('visibilitychange', ()=>{ const m = matchState; if(!document.hidden && m && m.mode === 'liveRanked' && m.liveRole === 'peer' && !m.over) p3SendLook(liveMatchSub, false); }); // back from another app: the host sends the board again
+document.addEventListener('visibilitychange', ()=>{ const m = matchState; if(document.hidden || !m || m.mode !== 'liveRanked' || m.over) return; duelSeen = Date.now(); if(m.liveRole === 'peer') p3SendLook(liveMatchSub, false); }); // back from another app: the host sends the board again
 if(duelAsked) setTimeout(()=>{ if(duelAsked.bad) showToast(TX('ui.multi1-badlink'), 'warn'); else duelOpen(duelAsked); }, 0);
 // MULTI1:END
 

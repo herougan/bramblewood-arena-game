@@ -260,13 +260,3 @@ function wayAmbush(el, hb, mapId){
   el.innerHTML = `${wayBackHTML(mapId)}${wayStageHTML(hb ? 'raider-bird' : 'raider-otter', hb ? '🐦' : '🦦')}<div class="way-foot">${card ? [...card.children].filter(x=> !x.classList.contains('ambush-pop-ico')).map(x=> x.outerHTML.replace(/^<h3>(.*)<\/h3>$/, '<h2>$1</h2>')).join('') : ''}</div>`;
   wayMove(el, 'leap');
 }
-// Look closer, solved: what you found, together on the map's ground, then the reward card
-async function wayFinds(p, stars){
-  const glints = p.content.glints.filter(g=> !g.decoy), S = wayScene({map:p.mapId, art:'', word:'', name:TX(p.title), move:'hop'}), stage = S.scr.querySelector('.way-stage');
-  stage.querySelector('.way-hero').remove(); S.scr.classList.add('is-lit');
-  stage.insertAdjacentHTML('beforeend', `<div class="way-finds">${glints.map(pzGlintArt).join('')}</div>`);
-  if(!pzCalm()) stage.querySelectorAll('.way-finds > *').forEach((x, i)=> x.animate([{transform:`translate(${(i - 1) * 150}px,-220px) scale(.4)`, opacity:0}, {transform:'translateY(6px) scale(1.12)', opacity:1, offset:.7}, {transform:'none'}], {duration:420, delay:i * 90, fill:'backwards', easing:'cubic-bezier(.3,.7,.3,1)'}));
-  try{ SoundKit.crystalTing(); }catch(e){}
-  S.gift([pzStars(stars)]);
-  await S.ask({text:TX('ui.pz-solved')}, [p.reward ? TX('ui.way-take') : TX('ui.way-back')]); S.close();
-}

@@ -8,7 +8,7 @@ let D = typeof __PUZZLES__ !== 'undefined' ? __PUZZLES__ // eslint-disable-line 
   : (()=>{ try{ return typeof require === 'function' ? require(require('path').join(__dirname, 'canonical', 'puzzles.json')) : null; }catch(e){ return null; } })(); // no file yet: an empty registry (its first writer, tools/puzzle/build_2026_12_25.js, loads this for the Paths flow)
 
 const KEY = 'bramblewood_puzzles_v1', KINDS = ['look', 'who', 'paths', 'next', 'drill'];
-const ID = /^w1-[a-z0-9]{1,8}-(look|who|paths|next|drill|fight)$/; // a puzzle id: never a prototype name, so a save's keys are safe to index
+const ID = /^w1-[a-z0-9]{1,8}-(look|who|paths|next|drill|fight|rocks)$/; // a puzzle id: never a prototype name, so a save's keys are safe to index
 const isObj = o=> !!o && typeof o === 'object' && !Array.isArray(o);
 const own = (o, k)=> isObj(o) && Object.prototype.hasOwnProperty.call(o, k);
 const num = x=> Math.max(0, Math.floor(Number(x) || 0));
@@ -16,15 +16,17 @@ const uniqSorted = a=> [...new Set(a)].sort((x, y)=> x < y ? -1 : x > y ? 1 : 0)
 
 // ---- the registry: the road's order (map number, then the side map), then the kind's order. setData(d) takes the data later (a page that loads
 // canonical/puzzles.json on first use instead of inline __PUZZLES__)
-let LIST = [], BY = new Map(), FIGHTS = []; // FIGHTS (2027-01-01, COLLECT1B): the puzzle fights (d.fights), a list of their own: the 43 keep their counts and places
+let LIST = [], BY = new Map(), ROCKS = [] /* 2027-01-02, PUZZLE3: move the rocks (d.rocks) */, FIGHTS = []; // FIGHTS (2027-01-01, COLLECT1B): the puzzle fights (d.fights), a list of their own: the 43 keep their counts and places
 function setData(d){ D = d; LIST = (d && Array.isArray(d.puzzles) ? d.puzzles : []).slice().sort((a, b)=> a.map - b.map || (a.side ? 1 : 0) - (b.side ? 1 : 0) || KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind));
   FIGHTS = (d && Array.isArray(d.fights) ? d.fights : []).slice().sort((a, b)=> a.map - b.map);
-  BY = new Map(LIST.concat(FIGHTS).map(p=> [p.id, p])); return LIST.length; }
+  ROCKS = (d && Array.isArray(d.rocks) ? d.rocks : []).slice().sort((a, b)=> a.map - b.map);
+  BY = new Map(LIST.concat(FIGHTS, ROCKS).map(p=> [p.id, p])); return LIST.length; }
 setData(D);
 const byId = id=> BY.get(id) || null;
 const list = ()=> LIST.slice();
 const fights = ()=> FIGHTS.slice();
-const forMap = mapId=> LIST.concat(FIGHTS).filter(p=> p.mapId === mapId);
+const rocks = ()=> ROCKS.slice();
+const forMap = mapId=> LIST.concat(FIGHTS, ROCKS).filter(p=> p.mapId === mapId);
 const pz = x=> typeof x === 'string' ? byId(x) : x;
 
 // ---- open: a puzzle opens on its after-fight's first clear (`after`, a fight key of its map; null: with the map's first visit).
@@ -164,12 +166,38 @@ function fightSearch(p, makeEngine, o){ const wins = []; let lines = 0, par = In
     r.options.forEach(m=> go(moves.concat([m]))); };
   go([]); return {lines, wins, par: wins.length ? par : 0, full: lines < max}; }
 
+// ---- Move the rocks (2027-01-02, package PUZZLE3, owner 02:48: "moving rocks around so that ... something more interesting than a ball, can find the exit ... go to
+// point A to take something, then go to a different point B to 'exit'"). content.rows: one string a row: # cliff, . ground, o a stone (pushed one place, never two, never
+// pulled), ~ a ditch (only a stone goes in; then it is ground), @ the creature, A a thing to take, B the way out (shut until the thing is taken; a stone never lies on A or B).
+// A state is {at, st: stones, dry: ditches filled, got, n: pushes}; all places are row * width + column. Directions 0 up, 1 right, 2 down, 3 left.
+const DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+function rkBoard(p){ const rows = (pz(p) || p).content.rows, w = rows[0].length, h = rows.length, t = rows.join(''), all = k=> [...t].map((c, i)=> c === k ? i : -1).filter(i=> i >= 0);
+  return {w, h, t, wall: new Set(all('#')), ditch: new Set(all('~')), a: t.indexOf('A'), b: t.indexOf('B'), start: {at: t.indexOf('@'), st: all('o'), dry: [], got: !t.includes('A'), n: 0}}; }
+function rkNext(L, i, d){ if(!DIRS[d]) return -1; const x = i % L.w + DIRS[d][0], y = Math.floor(i / L.w) + DIRS[d][1]; return x < 0 || y < 0 || x >= L.w || y >= L.h ? -1 : y * L.w + x; }
+function rkMove(L, s, d){ // the state after one step, or null when it cannot be taken
+  const to = rkNext(L, s.at, d), open = i=> i >= 0 && !L.wall.has(i), wet = i=> L.ditch.has(i) && !s.dry.includes(i); if(!open(to) || wet(to)) return null;
+  if(!s.st.includes(to)) return {at: to, st: s.st, dry: s.dry, got: s.got || to === L.a, n: s.n};
+  const on = rkNext(L, to, d); if(!open(on) || s.st.includes(on) || on === L.a || on === L.b) return null;
+  const st = s.st.filter(i=> i !== to), sink = wet(on); if(!sink) st.push(on);
+  return {at: to, st: st.sort((a, b)=> a - b), dry: sink ? s.dry.concat([on]).sort((a, b)=> a - b) : s.dry, got: s.got || to === L.a, n: s.n + 1}; }
+const rkDone = (L, s)=> s.at === L.b && s.got;
+const rkKey = s=> s.at + '|' + s.st + '|' + s.dry + '|' + (s.got ? 1 : 0);
+// the best way out from a state: the fewest pushes, then the fewest steps: {path: [direction], pushes, seen} or null when there is none (a dead end)
+function rkSolve(L, s, max){ let now = [[Object.assign({}, s, {n: 0}), null]], seen = new Map(), next = [];
+  while(now.length){ for(let i = 0; i < now.length; i++){ const e = now[i], k = rkKey(e[0]); if(seen.has(k)) continue; seen.set(k, e); if(seen.size > (max || 400000)) return null;
+      if(rkDone(L, e[0])){ const path = []; for(let x = e; x[1]; x = x[1]) path.unshift(x[2]); return {path, pushes: e[0].n, seen: seen.size}; }
+      for(let d = 0; d < 4; d++){ const t = rkMove(L, e[0], d); if(t && !seen.has(rkKey(t))) (t.n > e[0].n ? next : now).push([t, e, d]); } }
+    now = next; next = []; }
+  return null; }
+function rkPlay(L, moves){ return moves.reduce((s, d)=> s && rkMove(L, s, d), L.start); } // null: a move that cannot be taken (an odd save)
+
 // ---- the solve and the stars of each kind (1-3 when solved, 0 when not). Stars are pride only: the card pays on the first solve.
 //   look  {found: [glint index], decoys: taps on a decoy}: every find; 3 stars, one less a decoy tapped (1 at least)
 //   who   {answer: card id, clues: clues shown 1-3, wrong: wrong names}: the right name; 4 - clues - wrong (1 at least)
 //   paths {rots: rotations, taps}: the flow reaches every goal; 3 at par or under, 2 within twice par, else 1
 //   next  {picks: [ref], answer: [ref] (the engine's, PUZZLE4 re-derives it), tries}: the same set; 3 on the first try, 2 on the second, else 1
 //   fight {won, plays: cards played, whole: your bramble not hurt}: the goal met; one star, one at par plays, one with a whole bramble (3 = perfect)
+//   rocks {won, pushes}: out; 3 stars at the fewest pushes, 2 within two more, else 1
 //   drill {won, round, alive: [card id]}: a win; one star, one for a win by `content.byRound`, one with `content.keep` alive
 function score(p, res){
   p = pz(p); res = isObj(res) ? res : {}; if(!p) return {solved: false, stars: 0};
@@ -181,13 +209,15 @@ function score(p, res){
   if(p.kind === 'next'){ const a = new Set((res.answer || []).map(String)), b = new Set((res.picks || []).map(String));
     return out(a.size > 0 && a.size === b.size && [...a].every(x=> b.has(x)), 4 - Math.max(1, num(res.tries))); }
   if(p.kind === 'fight') return out(!!res.won, 1 + (num(res.plays) > 0 && num(res.plays) <= num(c.par) ? 1 : 0) + (res.whole ? 1 : 0)); // COLLECT1B: won; with the fewest plays; with your bramble whole
+  if(p.kind === 'rocks'){ const n = num(res.pushes), par = num(c.par); return out(!!res.won, n <= par ? 3 : n <= par + 2 ? 2 : 1); } // PUZZLE3: the fewest pushes, two more, or any way out
   if(p.kind === 'drill'){ const alive = Array.isArray(res.alive) ? res.alive : [];
     return out(!!res.won, 1 + (num(res.round) > 0 && num(res.round) <= num(c.byRound) ? 1 : 0) + (c.keep && alive.includes(c.keep) ? 1 : 0)); }
   return {solved: false, stars: 0};
 }
 
-// ---- the save (KEY): {v, s: {id: {stars 1-3, at: first solve ms}}, found: {id: [glint index]} (Look closer finds so far), paid: [ids]}
-function newSave(){ return {v: 1, s: {}, found: {}, paid: []}; }
+// ---- the save (KEY): {v, s: {id: {stars 1-3, at: first solve ms}}, found: {id: [glint index]} (Look closer finds so far), paid: [ids],
+// kept: [map id] (2027-01-02, PUZZLE3: a map whose puzzles were all found; it stays when a later package adds a puzzle there)}
+function newSave(){ return {v: 1, s: {}, found: {}, paid: [], kept: []}; }
 function norm(o){
   const z = newSave(); if(!isObj(o)) return z;
   if(isObj(o.s)) Object.keys(o.s).sort().forEach(id=>{ const e = o.s[id]; if(!ID.test(id) || !own(o.s, id) || !isObj(e)) return; const st = Math.min(3, num(e.stars)); if(st > 0) z.s[id] = {stars: st, at: num(e.at)}; });
@@ -195,6 +225,7 @@ function norm(o){
     const p = byId(id), n = p && p.content && Array.isArray(p.content.glints) ? p.content.glints.length : 12;
     const f = uniqSorted(o.found[id].filter(i=> Number.isInteger(i) && i >= 0 && i < n)).sort((a, b)=> a - b); if(f.length) z.found[id] = f; });
   z.paid = uniqSorted((Array.isArray(o.paid) ? o.paid : []).filter(id=> typeof id === 'string' && ID.test(id)));
+  z.kept = uniqSorted((Array.isArray(o.kept) ? o.kept : []).filter(id=> typeof id === 'string' && /^m[a-z0-9]{1,6}$/.test(id)));
   return z;
 }
 function parse(x){ let o = null; try{ o = typeof x === 'string' ? JSON.parse(x) : x; }catch(e){ o = null; } return norm(o); }
@@ -205,7 +236,7 @@ function mergeObj(A, B){ const z = newSave();
   uniqSorted(Object.keys(A.s).concat(Object.keys(B.s))).forEach(id=>{ const a = A.s[id], b = B.s[id];
     z.s[id] = !a ? b : !b ? a : {stars: Math.max(a.stars, b.stars), at: a.at && b.at ? Math.min(a.at, b.at) : a.at || b.at}; });
   uniqSorted(Object.keys(A.found).concat(Object.keys(B.found))).forEach(id=>{ z.found[id] = uniqSorted((A.found[id] || []).concat(B.found[id] || [])).sort((x, y)=> x - y); });
-  z.paid = uniqSorted(A.paid.concat(B.paid)); return z; }
+  z.paid = uniqSorted(A.paid.concat(B.paid)); z.kept = uniqSorted(A.kept.concat(B.kept)); return z; }
 function merge(a, b){
   if(!readable(b)) return a != null ? a : b;
   if(!readable(a)) return b;
@@ -225,6 +256,11 @@ function record(save, id, res, at){
   return Object.assign({first, better: !first && sc.stars > was.stars, reward}, sc);
 }
 
+// ---- 2027-01-02 (PUZZLE3): the collection. A map's puzzles of the built kinds: found and how many; keep() marks the maps now full and returns the new ones.
+function ofMap(save, mapId, kinds){ const all = forMap(mapId).filter(p=> kinds.includes(p.kind)); return {found: all.filter(p=> save.s[p.id]).length, of: all.length}; }
+function keep(save, kinds){ const fresh = uniqSorted([...BY.values()].map(p=> p.mapId)).filter(id=>{ const c = ofMap(save, id, kinds); return c.of && c.found === c.of && !save.kept.includes(id); });
+  if(fresh.length) save.kept = uniqSorted(save.kept.concat(fresh)); return fresh; }
+
 // ---- counts for the junior achievements (JUNIOR1): solved and three-star by kind, finds, the World 1 total
 function counts(save){ const out = {solved: 0, total: LIST.length, finds: 0, kinds: {}};
   KINDS.forEach(k=> out.kinds[k] = {solved: 0, three: 0, total: LIST.filter(p=> p.kind === k).length});
@@ -235,6 +271,7 @@ function counts(save){ const out = {solved: 0, total: LIST.length, finds: 0, kin
 // ---- the Codex "Puzzles" page: by map, what state each is in and what is left. No spoilers: never the answer, the content, the place
 // of a glint, or the reward card before it is paid (only its rarity rim).
 const codexFights = (save, completed, visited)=> codex(save, completed, visited, FIGHTS);
+const codexRocks = (save, completed, visited)=> codex(save, completed, visited, ROCKS);
 function codex(save, completed, visited, of){
   return (of || LIST).map(p=>{ const e = save.s[p.id], open = isOpen(p, completed, visited), state = e ? 'solved' : open ? 'open' : 'locked';
     const row = {id: p.id, map: p.map, mapId: p.mapId, side: !!p.side, kind: p.kind, state, stars: e ? e.stars : 0, title: state === 'locked' ? null : p.title, reward: null, rarity: p.rewardRarity || null};
@@ -243,7 +280,7 @@ function codex(save, completed, visited, of){
     return row; });
 }
 
-const api = {KEY, KINDS, fights, fight: {PZ, defs: fightDefs, start: fightNew, state: fightState, whole: fightWhole, play: fightPlay, search: fightSearch}, get DATA(){ return D; }, setData, list, byId, forMap, isOpen, openIds, lookFit, nextAnswer, score, newSave, parse, norm, merge, find, record, counts, codex, codexFights,
+const api = {KEY, KINDS, rocks, rock: {board: rkBoard, move: rkMove, next: rkNext, done: rkDone, solve: rkSolve, play: rkPlay, key: rkKey}, fights, fight: {PZ, defs: fightDefs, start: fightNew, state: fightState, whole: fightWhole, play: fightPlay, search: fightSearch}, get DATA(){ return D; }, setData, list, byId, forMap, isOpen, openIds, lookFit, nextAnswer, score, newSave, parse, norm, merge, find, record, ofMap, keep, counts, codex, codexFights, codexRocks,
   paths: {grid, startRots, channels, flow, solved: pathsSolved, tap, tapsTo, applyTurns, turnable, PERIOD}, mergeKeys: {[KEY]: merge}};
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodPuzzle = api;

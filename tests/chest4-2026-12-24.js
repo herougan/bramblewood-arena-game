@@ -158,7 +158,7 @@ const deaths = (k, o)=> Array.from({length: k}, (_, i)=> Object.assign({type: 'd
     // c. Esc / tap: skip to all shown and sorted, then close; Collect closes; nothing left
     for(const how of ['Escape', 'tap', 'collect']){
       await pg.evaluate(()=>{ window.__res = null; chest1Play(__loot(true)).then(v=> window.__res = v); }); await pg.waitForTimeout(2600);
-      if(how === 'Escape') await pg.keyboard.press('Escape'); else await pg.evaluate(()=> document.querySelector('.fxv-chest').dispatchEvent(new PointerEvent('pointerdown', {bubbles: true})));
+      if(how === 'Escape') await pg.keyboard.press('Escape'); else for(let k = 0; k < 4; k++){ await pg.evaluate(()=>{ const r = document.querySelector('.fxv-chest'); r.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true})); window.dispatchEvent(new PointerEvent('pointerup')); }); if(k === 2) await pg.waitForFunction(()=>{ const s = FX.V.chestState(); return s.anims[0].currentTime > s.plan.burst + 80; }); } // 2027-01-02 (OPEN1): three taps open it, the next one skips
       await pg.waitForTimeout(350);
       const s = await pg.evaluate(()=>{ const r = document.querySelector('.fxv-chest'), toks = [...r.querySelectorAll('.c4-slot')], p = FX.V.chestState().plan;
         return {settled: r.classList.contains('is-settled'), up: toks.every(t=> +getComputedStyle(t.querySelector('.c2-front')).opacity === 1), home: toks.every(t=>{ const v = getComputedStyle(t).translate; return v === 'none' || /^0px( 0px)?$/.test(v); }),

@@ -49,6 +49,7 @@ Creature voices, water, fire, ice, wind, thunder, chains, the crowd, zone and bo
 <!-- SOUND5:BEGIN (tools/audio/credits_sounds.py) -->
 | Recording or pack | By | Page | Files used | Licence |
 |---|---|---|---|---|
+| 100 CC0 metal and wood SFX | rubberduck | [OpenGameArt](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) | 4 | CC0 1.0 |
 | 100 CC0 SFX | rubberduck | [OpenGameArt](https://opengameart.org/content/100-cc0-sfx) | 5 | CC0 1.0 |
 | 100 CC0 SFX #2 | rubberduck | [OpenGameArt](https://opengameart.org/content/100-cc0-sfx-2) | 2 | CC0 1.0 |
 | 20 Rustles of dry leaves | qubodup | [OpenGameArt](https://opengameart.org/content/20-rustles-dry-leaves) | 6 | CC0 1.0 |
@@ -82,6 +83,7 @@ Creature voices, water, fire, ice, wind, thunder, chains, the crowd, zone and bo
 | Door Lock Sounds | Cough-E | [OpenGameArt](https://opengameart.org/content/door-lock-sounds) | 1 | CC0 1.0 |
 | Dripping water loop | qubodup | [OpenGameArt](https://opengameart.org/content/dripping-water-loop) | 1 | CC0 1.0 |
 | Earthquake and Open sesame | mieki256 | [OpenGameArt](https://opengameart.org/content/earthquake-and-open-sesame) | 1 | CC0 1.0 |
+| Fantasy Sound Effects (Tinysized SFX) | Vehicle | [OpenGameArt](https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx) | 1 | CC0 1.0 |
 | Fire Crackling | AntumDeluge | [OpenGameArt](https://opengameart.org/content/fire-crackling) | 1 | CC0 1.0 |
 | Fireball | diligentcircle | [OpenGameArt](https://opengameart.org/content/fireball-1) | 1 | CC0 1.0 |
 | Fireplace Sound loop | PagDev | [OpenGameArt](https://opengameart.org/content/fireplace-sound-loop) | 1 | CC0 1.0 |
@@ -120,10 +122,13 @@ Creature voices, water, fire, ice, wind, thunder, chains, the crowd, zone and bo
 | Cat Yowl 5.wav | HenKonen | [Freesound](https://freesound.org/s/682082/) | 1 | CC0 1.0 |
 | catHisses1.wav | Zabuhailo | [Freesound](https://freesound.org/s/146963/) | 1 | CC0 1.0 |
 | Caw.ogg | egomassive | [Freesound](https://freesound.org/s/536732/) | 1 | CC0 1.0 |
+| Chain Rattling - 1 | Roxis\_Boy | [Freesound](https://freesound.org/s/401622/) | 1 | CC0 1.0 |
 | Cow Moo 2 | invertedturtle | [Freesound](https://freesound.org/s/546479/) | 1 | CC0 1.0 |
 | cows\_mooing\_mono\_4824.wav | Mystikuum | [Freesound](https://freesound.org/s/401636/) | 1 | CC0 1.0 |
 | crdn\_cinematic\_heavy\_drums - 14.wav | choomaque-crispydinner | [Freesound](https://freesound.org/s/577408/) | 1 | CC0 1.0 |
+| Creaking Wood | Breviceps | [Freesound](https://freesound.org/s/456814/) | 1 | CC0 1.0 |
 | crow.wav | nigelcoop | [Freesound](https://freesound.org/s/75162/) | 1 | CC0 1.0 |
+| Crumpling Paper | OwlStorm | [Freesound](https://freesound.org/s/151231/) | 1 | CC0 1.0 |
 | Dolphin screaming underwater in Caribbean Sea (Mexico) | felix.blume | [Freesound](https://freesound.org/s/161691/) | 1 | CC0 1.0 |
 | elephant\_sad.wav | Brazilio123 | [Freesound](https://freesound.org/s/663855/) | 1 | CC0 1.0 |
 | goat2.mp3 | saha213131 | [Freesound](https://freesound.org/s/691476/) | 1 | CC0 1.0 |
@@ -136,6 +141,7 @@ Creature voices, water, fire, ice, wind, thunder, chains, the crowd, zone and bo
 | howl.wav | taure | [Freesound](https://freesound.org/s/369589/) | 1 | CC0 1.0 |
 | MACHADO\_JOANNA\_2018\_2019\_GONG.wav.wav | iut\_Paris8 | [Freesound](https://freesound.org/s/466768/) | 1 | CC0 1.0 |
 | Mallard Duck Quack Flying Away.wav | WavJunction.com | [Freesound](https://freesound.org/s/456770/) | 1 | CC0 1.0 |
+| Mooring Rope.wav | Rmutt | [Freesound](https://freesound.org/s/145721/) | 1 | CC0 1.0 |
 | Mouse squeak.m4a | KingdomEclectic | [Freesound](https://freesound.org/s/435708/) | 1 | CC0 1.0 |
 | Mouse Squeaks.wav | shyguy014 | [Freesound](https://freesound.org/s/463789/) | 1 | CC0 1.0 |
 | Mystic Power Taiko Tiko Bass Kick Drum - Nova Sound | NovaSoundTechnology | [Freesound](https://freesound.org/s/347126/) | 1 | CC0 1.0 |
@@ -146,12 +152,16 @@ Creature voices, water, fire, ice, wind, thunder, chains, the crowd, zone and bo
 | Pig Oink | qubodup | [Freesound](https://freesound.org/s/442906/) | 1 | CC0 1.0 |
 | Pig Sound | qubodup | [Freesound](https://freesound.org/s/442905/) | 1 | CC0 1.0 |
 | poujade\_eva\_2020\_2021\_RoarOfLion(son2).wav | iut\_Paris8 | [Freesound](https://freesound.org/s/567803/) | 1 | CC0 1.0 |
+| Pouring Earl Grey Tea.mp3 | Honokuropanda | [Freesound](https://freesound.org/s/685933/) | 1 | CC0 1.0 |
 | quack quack.SRBD.wav | martian | [Freesound](https://freesound.org/s/547601/) | 1 | CC0 1.0 |
 | Rat.ogg | egomassive | [Freesound](https://freesound.org/s/536753/) | 1 | CC0 1.0 |
 | Red Shouldered Hawk cry D100 APRIL 10 2023.WAV | kvgarlic | [Freesound](https://freesound.org/s/683743/) | 1 | CC0 1.0 |
 | ROBIN SONG.mp3 | tubbers | [Freesound](https://freesound.org/s/276560/) | 1 | CC0 1.0 |
 | Sea Lion screaming in Caleta Portales (Chile) | felix.blume | [Freesound](https://freesound.org/s/499564/) | 1 | CC0 1.0 |
+| SHIP SOUND REQUEST!.wav | hello\_flowers | [Freesound](https://freesound.org/s/31006/) | 1 | CC0 1.0 |
 | Snake Hiss | xoiziox | [Freesound](https://freesound.org/s/553374/) | 1 | CC0 1.0 |
+| sweeping\_tile\_floor\_with\_broom.wav | daboy291 | [Freesound](https://freesound.org/s/138067/) | 1 | CC0 1.0 |
+| Three dull thumps with hammer | Mafon2 | [Freesound](https://freesound.org/s/264879/) | 1 | CC0 1.0 |
 | Tiger Growl | peenois | [Freesound](https://freesound.org/s/496131/) | 1 | CC0 1.0 |
 | Two Ground Squirrels Interacting | burgersmoke | [Freesound](https://freesound.org/s/640994/) | 1 | CC0 1.0 |
 | whale song | muri\_kuri | [Freesound](https://freesound.org/s/684188/) | 1 | CC0 1.0 |

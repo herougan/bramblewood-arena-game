@@ -36,3 +36,10 @@ Page text for any row, so no quoted run length, win rate or complaint. **To read
 
 ## What we learned (after the build)
 In our fights the army decides and carried Health matters little: a won fight costs 3-7 of about 50, a lost one ends the run. So healing is a weak pick, and the Peddler and the elites you pass by are where a strong player gains. Numbers: `docs/design/exmodes-2027-01-01.md`, section 5.
+
+## Added 2027-01-02 (EXANIM1): what the end of a run says, and how long a fight takes (titles only)
+- Hades rewards a fall with story (title): [Game Developer](https://gamedeveloper.com/design/how-supergiant-weaves-narrative-rewards-into-i-hades-i-cycle-of-perpetual-death); its director: an unfinished run is no failure (title): [GamesRadar](https://gamesradar.com/games/hades/hades-2-director-challenges-roguelike-convention-if-you-dont-finish-the-run-it-doesnt-mean-that-you-failed)
+- Super Auto Pets, the rules in one page: [The Basics](https://superautopets.wiki.gg/wiki/The_Basics). Backpack Battles, what its reviews praise and blame: [summary](https://vaporlens.app/app/2427700/backpack_battles)
+- **For us:** the end page shows the army that got there and the nearest thing not yet won. Fights that play themselves take seconds elsewhere, minutes here: the largest gap we can close without other players. The table: `docs/design/exanim1-2027-01-02.md`, section 2.
+- **Learned:** bots and model tests never touch the page. Tapping one whole run found the Wilds' boss could not be entered. `tools/rogue/exfilm.js` after every change to the map.
+- **To read (coordinator):** how long a Backpack Battles and a Bazaar run take; what Balatro's end screen lists.

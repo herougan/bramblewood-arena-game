@@ -85,7 +85,7 @@ const RUNS = [ // [name, js, selector that must appear, selector that must not]
   ['Refining', `(()=>{ getCardDefs()['fire-salamander'].effects.refining = 1; ${ev(`{type:'metal', side:'A', uid:${U('1:1')}, defId:'fire-salamander', amount:1}`)}; delete getCardDefs()['fire-salamander'].effects.refining; })()`, '.fxh-nug'],
   ['Pearls', ev(`{type:'pearl', side:'A', uid:${U('1:0')}, defId:'spitting-cobra', amount:1}`), '.fxh-pearl'],
   ['Quarrying', ev(`{type:'stone', side:'A', uid:${U('1:0')}, defId:'spitting-cobra', amount:1, cause:'quarrying'}`), '.fxh-nug'],
-  ['Barter paying', `(async()=>{ getCardDefs()['spitting-cobra'].effects.barter = true; renderMatchUI(); await new Promise(r=> setTimeout(r, 200)); matchState.players[1].gold -= 2; renderMatchUI(); setTimeout(()=>{ delete getCardDefs()['spitting-cobra'].effects.barter; }, 400); })()`, '.fxh-coin'],
+  ['Barter paying', `(async()=>{ getCardDefs()['spitting-cobra'].effects.barter = true; renderMatchUI(); await new Promise(r=> setTimeout(r, 200)); matchState.players[1].gold -= 2; renderMatchUI(); setTimeout(()=>{ delete getCardDefs()['spitting-cobra'].effects.barter; }, 2000); })()`, '.fxh-coin'], // 2027-01-02 (VFXRUN3): 2 s, was 0.4: the coin reads the skill a frame and 30 ms later, and on a busy machine that frame came after the skill was gone
   ['Pearls paying', `(async()=>{ await new Promise(r=> setTimeout(r, 1700)); matchState.players[1].pearls = 1; renderMatchUI(); })()`, '.fxh-pearl'],
 ];
 (async()=>{
@@ -99,7 +99,7 @@ const RUNS = [ // [name, js, selector that must appear, selector that must not]
   await pg.route(/^https?:\/\/(?!127\.0\.0\.1)/, r=> r.abort()); // offline: no Supabase or font calls
   await pg.addInitScript(SKIP);
   await pg.goto('http://127.0.0.1:' + srv.address().port + '/index.html', {waitUntil: 'domcontentloaded', timeout: 180000});
-  await pg.waitForFunction("typeof startConquestMatch === 'function'", null, {timeout: 180000}); await pg.waitForTimeout(1300);
+  await pg.waitForFunction("typeof startConquestMatch === 'function' && window.FX && FX.H && FX.H.arrowShot" /* 2027-01-02: the effect files load after the page; on a busy machine 1.3 s was not enough */, null, {timeout: 180000}); await pg.waitForTimeout(1300);
   await pg.evaluate('(()=>{ ' + OWN + ' })()'); await pg.evaluate(BOARD);
   await pg.evaluate(()=>{ window.__fxDebug = true; const w = console.warn; console.warn = (...a)=>{ if(/^FX\.H/.test(String(a[0]))) console.error(...a); else w(...a); }; }); // an FX.H handler that throws fails the run
   ok(await pg.evaluate(fns=> !!(window.FX && FX.H) && fns.every(f=> typeof FX.H[f] === 'function'), FNS), 'the built page has the FX14 looks');

@@ -19,7 +19,7 @@ const seeded = s=> ()=>{ s = (s * 1103515245 + 12345) % 2147483648; return s / 2
 
 // ---- catalogue
 ok(Object.keys(CAT.categories).length === 27, '27 categories (' + Object.keys(CAT.categories).length + ')');
-ok(items.length === 425, '425 items (259 + the 6 Laurel shelf items, ECON4, + the 159 Expedition ones, EXPASYNC5L-2, + the raid title, RAIDPOLISH1) (' + items.length + ')');
+ok(items.length === 428, '428 items (259 + the 6 Laurel shelf items, ECON4, + the 159 Expedition ones, EXPASYNC5L-2, + the raid title, RAIDPOLISH1, + the three big bosses\' card pictures, BIGBOSS1) (' + items.length + ')');
 ok(new Set(items.map(i=> i.id)).size === items.length, 'item ids are unique');
 const KINDS = Object.keys(CAT.sourceKinds);
 ok(items.every(i=> i.source && typeof i.source.kind === 'string' && KINDS.includes(i.source.kind)), 'every item has exactly one source of a known kind');
@@ -131,7 +131,7 @@ async function browser(){
     const c = await b.newContext({viewport: {width: 390, height: 844}}), pg = await c.newPage();
     pg.on('pageerror', e=> errs.push(String(e)));
     await pg.addInitScript(INIT); await pg.goto(URL, {waitUntil: 'domcontentloaded', timeout: 120000}); await pg.waitForTimeout(2500);
-    ok(await pg.evaluate("typeof BramblewoodCosmetics === 'object' && BramblewoodCosmetics.items().length === 425"), 'the page loads the catalogue');
+    ok(await pg.evaluate("typeof BramblewoodCosmetics === 'object' && BramblewoodCosmetics.items().length === 428"), 'the page loads the catalogue');
     // a first clear of Map 3 (its last fight) opens the pack and queues the reveal
     const pack = await pg.evaluate(`(()=>{ const map = CONQUEST_MAPS.find(m=> m.id === mapIdAt(3)); const fights = map.nodes.filter(n=> n.kind !== 'tutorial' && baseKind(n.kind||'') !== 'raidboss' && !(n.chance > 0) && !n.secret && !n.ambush);
       fights.slice(0, -1).forEach(n=> completeConquestNode({mapId: map.id, nodeId: n.key, kind: n.kind}, 'B'));
@@ -152,7 +152,7 @@ async function browser(){
     const packName = await pg.evaluate("BramblewoodCosmetics.item(BramblewoodCosmetics.load().packsOpened['3']).name");
     const why = rv ? '' : await pg.evaluate("JSON.stringify({pending: cos2Pending.length, ready: res3XpScreenReady(), xp: !!pl1XpPending, busy: [...document.querySelectorAll('.map-veil, .fxg-title-stage, .winloss-overlay, #deckSwapOverlay, .modal-overlay:not([hidden]) .modal')].map(e=> e.className || e.id)})");
     ok(!!rv && rv.includes(packName), 'the Map 3 pack is revealed on a quiet screen (' + packName + ') ' + why);
-    if(rv){ await pg.click('.cos2-reveal [data-act="ok"]'); await pg.waitForTimeout(300); }
+    for(let i = 0; i < 6 && await pg.$('.cos2-reveal [data-act="ok"]'); i++){ await pg.click('.cos2-reveal [data-act="ok"]'); await pg.waitForTimeout(300); } // 2027-01-02 (OPEN1): the map's other items follow the pack's in the same window
     ok(await pg.evaluate("!document.querySelector('.cos2-reveal')"), 'Continue closes the reveal');
     // the Wardrobe: wear a pack item, reload, still worn
     await pg.evaluate("switchTab('profile')"); await pg.waitForTimeout(600);

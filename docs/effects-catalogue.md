@@ -2254,6 +2254,9 @@ Owner 2026-12-02 21:41 ("do a good chest opening animation. maybe for dungeons r
 | Dungeon reward chest (`chestOpen`) | ✅ | a daily dungeon floor won (in place of the card reveal, before the results); the group dungeon's run (before its rewards window); the cosmetic pack (before the item's card) | the chest drops with a thud, a shake (High) and dust; wobbles 1 + the top item's tier (Common 1 ... Legendary+ 4), the seam glowing brighter in that rarity's colour each time, three leak beams (High); a crouch, then the lid bursts: a flash, turning conic rays, up to 40 pixel sparks; the loot rises out of the mouth one by one (rarest last, bigger pop), a glint, Collect. One keyframe track per element and property over one timeline (translate / rotate / scale / opacity); a tap or Enter skips (finish), a second tap, Esc, Collect or a 2.6 s dwell closes; the page under it is inert. chestThud, chestRattle, chestBurst, lootPop; rareRise (Epic+), unlockChime (Rare+ items) | 1-2 wobbles, still rays, 6 sparks; reduced motion: opened from the start, the loot fades in (opacity only); Effects None: no chest |
 | Chest card names (CHESTNAME1, 2026-12-25) | ✅ | every chest that gives a card (`chestOpen` and `chestSlots`) | under each card: its name on the rarity colour (10 px, 2 lines, black or white ink), a NEW! chip on a first copy; a tap or Tab + Enter opens the card detail over the chest, which then waits for Collect; in slot mode the caption shows with the item's reveal and the grid's columns widen to fit it | captions stay at Low and reduced motion; None: no chest |
 
+| Three taps (OPEN1, 2027-01-02) | ✅ | every chest the game opens (`chest1Play`; `chestOpen({taps: true})`) | the landed chest waits and breathes; tap 1 strains (the lid lifts a notch), tap 2 cracks (light in the wood), tap 3 bursts; wood chips, shake and glow by its tier; left alone it goes on by itself (1.7 s, then 0.5 s a beat); held 0.65 s it opens at once (`holdAnywhere`) | no chips or shake; reduced motion: no taps, opened as before |
+| Cosmetic arrivals (OPEN1, 2027-01-02) | ✅ | every cosmetic won, claimed or bought (`bramblewood-arrive.js`, `BWArrive.show`) | 27 scenes of 1.2 to 2.3 s, one a kind: a decoration drops on your portrait's head, a frame is nailed round a small board, a foil sweeps your favourite card, an emote plays, a title is written on its ribbon; rays and sparks by rarity; transform, opacity, clip-path only, once, no loop | a third of the sparks; None and reduced motion: the finished picture |
+
 ## 2026-12-02 additions (package PERSONAL3): worn card looks (skins, finishes, arrival, farewell, card backs)
 Design: `docs/design/personal1-2026-12-02.md` (PERSONAL3), SKINS1 sections 1-5 (SKINS1-2 a: board tiles flat, a rim pulse on play). Code: `arena_app.js` PERSONAL3 block (`p3TileCls`, `p3WornFinish`, `p3Landed`, `p3Farewell`, `p3Rival`, the live match's `look` message), `bramblewood-fx-v.js` section 11 (`FX.V.cardArrival`, `cardFarewell`), CSS `.p3s-*` / `.p3-rim` / `.p3-sheen` / `.p3b-*` in `arena_template.html`. Lab: `tools/effects-lab/manifest/personal3.js` (key P3); GIF `docs/screens/personal3/`; test `tests/personal3-2026-12-02.js`.
 
@@ -2663,6 +2666,12 @@ Owner 2026-12-24 15:49 ("my favourite type of box opening is gilded chest. Excep
 - ✅ **Signs of life** (`expIdle`, `.ex9life`): bubbles, sparks, a candle, the fire, a ripple, a swinging lantern by the host; about 20 s after each draw, then still.
 - Not in the Effects Lab: they need a run; `tools/fx/exfx_strip.js` shows them frame by frame.
 
+## 2027-01-02 additions (package EXANIM1): the Expedition between its activities [CSS]
+`expWas` (what the page looked like at the tap), `expAfter`, `expWalk`, `expArrive2`, `expHudFx` in `bramblewood-expedition-ui.js`; styles in the EXANIM1 block. Transform, opacity, clip-path; no loop. Strips: `tools/fx/exfx_strip.js --only '^x-'`.
+- ✅ **Merge** (`exTwinL`, `exTwinR`, `exOne`; `exMerge`) · **a card joins, one leaves** (`exJoin`, `exLeave`) · **a heart breaks** (`exHalfL`, `exHalfR`; `exCrack`) · **a win is hung up** (`exHung`; `exTally`, a note higher each).
+- ✅ **The walk** (`exWalk`; `pawnStep`), the only one that holds the next page: 0.52 / 0.43 / 0.34 s · **an act unrolls** (`exUnroll`, `exDot`, `exLoom`) · **a rival comes in** (`exCome`, `exMarch`) · **a mode opens** (`exDoor`) · **a leader leads** (`exLed`) · **ten wins** (`ex9Tally`, `ex9Seal`).
+- ✅ Small: `exHop`, `exPin`, `exUnfold`, and a number that changed floats off its pill (`data-plus`, `exPlus`).
+
 ## 2027-01-01 additions (package FXGAPS1): fights, the moments with nothing to see or hear [px sprites, FX.V section 16]
 `exfxEvent` in `bramblewood-fx-v.js` (tables `EXFX_STATUS`, `EXFX_HIT`, `EXFX_AIR`, `EXFX_DRIFT`, `EXFX_TRIG`). Each under 460 ms (a field's drift 760), once a round a unit; reduced motion: the sound. A new kind gets a row here, then `tools/fx/gaps.js`.
 - ✅ Leech drinks / lets go (`leechSip`, `leechDrop`) · Wet drips, dries (`wetDrip`, `dryPuff`) · Tide washes over the middle (`tideWash`) · Haunted's ghosts (`hauntDrift`) · Magnet (`magnetTug`) · Crosswind, Haste (`crossGust`) · Enfeeble's drooping blade (`droop`) · slipping (`slipSkid`) · can't pay (`noPay`) · ink (`inkCloud`).
@@ -2701,6 +2710,13 @@ Owner 2026-12-24 15:49 ("my favourite type of box opening is gilded chest. Excep
 - ✅ **A field** (`fieldFront`, 0.56 s, behind the rows; `fieldGround`, a still picture while the field lasts): replaces `FX.B.fieldSet`'s washes; cues freezeChime, fireIgnite, rainPatter, puff.
 - ✅ **A leader** (`leaderRing`, 0.35 s; `crownHTML`; `leaderBow` on his row): replaces the soft rings, the flash and the ring in the middle of the field.
 - ✅ **Next turn** (`.vr2-sign`; `handWake`, 45 ms a card): the sign's 0.9 s are as before; a tap ends them.
+
+## 2027-01-02 (package BIGBOSS1): a big boss's painting [one WebGL canvas, one pass, 1.5 or 3.5 s, once a fight]
+`bramblewood-bosssplash.js` (data file `boss-splash`, fetched when his map opens); rows in `BOSS_SPLASH` (`arena_app.js`). Not in the lab (the paintings are too big for it): `docs/design/bigboss1/look.js` draws any moment.
+- ✅ **Depth:** painting + a 6 KB map (`tools/art/boss_splash.py`): near spots move and grow more than far ones. No cut-out layers.
+- ✅ **His own thing** (`look`): `sand`, `snow` (cracks in four steps, then the eyes), `ember` (the lid, lava, embers). Cues bb1Sand, earthquakeTone, bb1Name, tapeRip.
+- ✅ **The tear:** two stiff halves open from the left, then part; the name leaves with the lower one.
+- Low, reduced motion, no WebGL: the painting as a picture. None, or not loaded: BOSSIN2's band, or nothing.
 
 ## 2027-01-01 (package BOSSIN2): the boss's picture drops in, the ground answers [WAAPI transform / opacity; the frame's bend: clip-path on three layers for 0.72 s]
 `bramblewood-fx-v.js` section 21 (`FX.V`). Lab: `manifest/bossin2.js`. Replaces BOSSIN's dark start and its dust film.
@@ -2741,3 +2757,5 @@ Reduced motion and Effects None: the numbers, the battle log and the sounds stay
 
 ## Castle emotes (MULTI1, 2027-01-02)
 - ✅ **A castle talks** (`castleEmoteShow`, 2.1 s, CSS transform and opacity only, one element a side): the castle nods, a cut-out creature hops out of the gate, acts the emote (wave, bow, jump, shake, tilt, droop) beside a speech bubble, and hops back. Sound `SoundKit.castleEmote` (latch, then the emote's phrase; the rival's a fourth lower). Runs on a tap, never on a hit. Reduced motion and Effects None: it stands there, still.
+## 2027-01-02 (package STORYFX1): twelve living pictures for the story [one canvas a scene]
+`bramblewood-storyfx.js` (`StoryFx.mount`, `StoryFx.card`): comet, algae, flies, sand, echo, fire, lantern (behind the speakers of a big talk), quake, build, bridge, dry, rain (a strip over a small one), six variants. One toy, one turn on a line, one sound each; canvas at twice the picture's pixels, 30 fps (20 on Low), still at None and reduced motion. Lab: `manifest/storyfx1.js`. Who plays where: `docs/design/storyfx1/plan.md`.

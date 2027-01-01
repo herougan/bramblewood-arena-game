@@ -1,0 +1,93 @@
+{
+ "tx": {
+  "ui.bb1-hint": [
+   "Beat {name}",
+   "Battez {name}",
+   "Besiege {name}",
+   "Vence a {name}",
+   "Sconfiggi {name}",
+   "Vença {name}",
+   "Talunin si {name}",
+   "{name}-ஐ வெல்",
+   "Kalahkan {name}",
+   "击败{name}",
+   "擊敗{name}",
+   "{name}を倒す",
+   "{name} 처치"
+  ],
+  "ui.bb1-won": [
+   "A new picture for your card",
+   "Une nouvelle image pour votre carte",
+   "Ein neues Bild für deine Karte",
+   "Una nueva imagen para tu carta",
+   "Una nuova immagine per la tua carta",
+   "Uma nova imagem para sua carta",
+   "Bagong larawan para sa card mo",
+   "உங்கள் அட்டைக்குப் புதிய படம்",
+   "Gambar baru untuk kartumu",
+   "你的卡牌有了新画面",
+   "你的卡牌有了新畫面",
+   "カードに新しい絵",
+   "카드의 새 그림"
+  ],
+  "ui.bb1-watch": [
+   "Watch the arrival",
+   "Revoir l'arrivée",
+   "Ankunft ansehen",
+   "Ver la llegada",
+   "Guarda l'arrivo",
+   "Ver a chegada",
+   "Panoorin ang pagdating",
+   "வருகையைப் பார்",
+   "Lihat kedatangannya",
+   "观看登场",
+   "觀看登場",
+   "登場シーンを見る",
+   "등장 장면 보기"
+  ]
+ },
+ "pack": {
+  "Quicksand Queen: The Pit Wakes": {
+   "fr": "Reine des sables mouvants : Le gouffre s'éveille",
+   "de": "Treibsandkönigin: Die Grube erwacht",
+   "es": "Reina de las arenas movedizas: El foso despierta",
+   "it": "Regina delle sabbie mobili: La fossa si desta",
+   "pt": "Rainha das Areias Movediças: O poço desperta",
+   "tl": "Reyna ng Kumunoy: Nagising ang hukay",
+   "ta": "புதைமணல் அரசி: குழி விழிக்கிறது",
+   "id": "Ratu Pasir Isap: Lubang pun terjaga",
+   "zh-Hans": "流沙女王：流沙苏醒",
+   "zh-Hant": "流沙女王：流沙甦醒",
+   "ja": "流砂の女王：目覚める砂穴",
+   "ko": "모래늪 여왕: 깨어나는 모래 구덩이"
+  },
+  "Cave Warlord: Gold Underfoot": {
+   "fr": "Seigneur des cavernes : L'or sous ses pas",
+   "de": "Höhlenkriegsherr: Gold unter den Tatzen",
+   "es": "Señor de la cueva: Oro bajo las garras",
+   "it": "Condottiero delle Grotte: Oro sotto le zampe",
+   "pt": "Caudilho da Caverna: Ouro sob as patas",
+   "tl": "Panginoon ng Kuweba: Ginto sa ilalim ng paa",
+   "ta": "குகைப் போர்த்தலைவன்: காலடியில் தங்கம்",
+   "id": "Panglima Gua: Emas di bawah kaki",
+   "zh-Hans": "洞穴军阀：足下生金",
+   "zh-Hant": "洞穴軍閥：足下生金",
+   "ja": "洞窟の覇王：足もとの黄金",
+   "ko": "동굴 군주: 발아래의 황금"
+  },
+  "The Caldera Komodo: Red Moon": {
+   "fr": "Le Komodo de la caldeira : Lune rouge",
+   "de": "Der Kaldera-Komodo: Roter Mond",
+   "es": "El Komodo de la caldera: Luna roja",
+   "it": "Il Komodo della caldera: Luna rossa",
+   "pt": "O Komodo da caldeira: Lua vermelha",
+   "tl": "Ang Komodo ng Caldera: Pulang buwan",
+   "ta": "கால்டெரா கொமோடோ: சிவப்பு நிலா",
+   "id": "Komodo Kaldera: Bulan merah",
+   "zh-Hans": "火山口科莫多巨蜥：红月",
+   "zh-Hant": "火山口科莫多巨蜥：紅月",
+   "ja": "カルデラのコモドオオトカゲ：赤い月",
+   "ko": "칼데라의 코모도왕도마뱀: 붉은 달"
+  }
+ }
+}
