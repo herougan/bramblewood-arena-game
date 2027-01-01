@@ -14,7 +14,7 @@
 
 ## What it means for us
 1. The size of the arrival tells the size of the fight (`fanfare.md`): boss, mini-boss, second time.
-2. Anticipation in a second: dark first, then the light comes on (Disney: anticipation, staging).
+2. Not dark first: a picture that starts black reads as a picture that did not load (owner, 01-01 14:11, BOSSIN2). Anticipation is the fall itself: stretch, squash, settle.
 3. It never blocks: a tap clears it, the tap still does its job, and the second time in a visit it is the name alone.
 
 ## Not found

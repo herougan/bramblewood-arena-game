@@ -1,3 +1,11 @@
+## 2027-01-01 Package BOSSIN2: a boss lands with a splash (owner 14:11)
+- **The black square is gone.** A boss's picture is fetched while the versus screen stands and shows only once it is there, in full light. If it is late, the name band comes alone.
+- **It drops like a cartoon.** The picture stretches as it falls, lands flat, its frame bends and bounces back into shape, and the name band jolts with it. Every boss and mini-boss.
+- **The ground answers.** Water and swamp: fingers of water curl up and fall back, drops fly in arcs, a ripple runs out, a few drops run down the frame. Lava splashes, sand and snow puff, leaves whirl, rocks jump. Round shapes with the game's dark outline, no loose squares.
+- **Three splashes to choose from** in the Effects Lab ("Boss arrival: three water splashes"): A smooth (in the game), B pixel art, C pixel sprites that move smoothly.
+- As long as before (1.4 s, mini 1.1 s, second time 0.6 s); a tap clears it. A sea boss no longer also raises a line of water over the board after his band has gone.
+- **Refers to:** (a) Cuphead (a picture that bends), Super Mario (a splash with curling drops) · (b) Disney's squash and stretch, follow-through. Read first: `docs/knowledge/boss-arrival.md`, `combat-juice.md`.
+- **Code:** `bramblewood-fx-v.js` section 21 (`bossDrop`, `bossGround`); `bossArt`, `bossGroundOf`, `bossWhenFree` in `arena_app.js`. Test: `tests/bossin2-2027-01-01.js`. Pictures: `docs/design/bossin2/`. Decision BOSSIN2-1.
 ## 2027-01-01 Package ROAD2: four theme cards, zones spread out, 13 fights nearer their target
 - **Players, four cards that reward a theme** (FUN2-1): Sperm Whale Elder 5/15 (Map 25, Tsunami, no longer Huge), Warren Scout 2/10 (27, Kin Rally 2), Lynx 3/10 (28, Pounce 3, +3 Attack for every ally with Pounce), Swarm Matriarch 2/11 (29, Flying, +3 Attack for every ally with Swarm). Decks built for fun win 10.0% on Maps 31-40 (was 7.7).
 - **Players, zones** (ZONES3-3): Wellspring is met on Map 15 (Clownfish) instead of 8, Disarm on Map 12 (Redwood Woodpecker) instead of 9, Undermine on Map 20 (Dune Jackal Scout) and no longer on 19. The Capybara, the Guano Beetle and the Antlion are as before the zones.
