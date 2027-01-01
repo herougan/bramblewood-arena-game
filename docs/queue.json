@@ -4979,9 +4979,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/village2d.md",
    "log": "docs/design/village2d-log-2027-01-01.md",
-   "status": "running",
+   "status": "done",
    "started": "2027-01-01T18:21:45",
-   "updated": "2027-01-01T18:21:45",
+   "updated": "2027-01-01T20:39:18",
    "last_log_line": "",
    "review": ""
   },
