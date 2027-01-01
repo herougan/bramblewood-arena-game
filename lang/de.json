@@ -7660,7 +7660,7 @@
  "Stench {n} on entering and each round.": "Gestank {n} beim Betreten und pro Runde.",
  "Poison {n} on entering and each round.": "Gift {n} beim Betreten und pro Runde.",
  "{n} fire damage each round.": "{n} Feuerschaden pro Runde.",
- "Wait +{n} on entering; no Quick, Swift or Pounce.": "Warten +{n} beim Betreten; kein Schnell, Flink oder Sprung.",
+ "Wait +{n} on entering; no Swift or Pounce.": "Warten +{n} beim Betreten; kein Flinke oder None.",
  "Confused on entering and each round.": "Verwirrt beim Betreten und pro Runde.",
  "Wet; {n} damage each round, not to Tide units.": "Nass; {n} Schaden pro Runde, nicht für Gezeiten-Einheiten.",
  "Kills on it pay {n} Lumber (Gold with Barter).": "Tötungen darauf bringen {n} Holz (Gold mit Tauschhandel).",

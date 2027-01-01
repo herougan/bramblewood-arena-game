@@ -7660,7 +7660,7 @@
  "Stench {n} on entering and each round.": "Baho {n} pagpasok at bawat round.",
  "Poison {n} on entering and each round.": "Lason {n} pagpasok at bawat round.",
  "{n} fire damage each round.": "{n} pinsalang apoy bawat round.",
- "Wait +{n} on entering; no Quick, Swift or Pounce.": "Hintay +{n} pagpasok; walang Quick, Swift o Pounce.",
+ "Wait +{n} on entering; no Swift or Pounce.": "Hintay +{n} pagpasok; walang Mabilis na o None.",
  "Confused on entering and each round.": "Nalilito pagpasok at bawat round.",
  "Wet; {n} damage each round, not to Tide units.": "Basa; {n} pinsala bawat round, hindi sa mga unit ng Tide.",
  "Kills on it pay {n} Lumber (Gold with Barter).": "Ang pagpatay dito ay may bayad na {n} Kahoy (Ginto kung may Barter).",

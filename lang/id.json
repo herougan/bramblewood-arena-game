@@ -7661,7 +7661,7 @@
  "Stench {n} on entering and each round.": "Bau Busuk {n} saat masuk dan tiap ronde.",
  "Poison {n} on entering and each round.": "Racun {n} saat masuk dan tiap ronde.",
  "{n} fire damage each round.": "{n} kerusakan api tiap ronde.",
- "Wait +{n} on entering; no Quick, Swift or Pounce.": "Tunggu +{n} saat masuk; tanpa Cepat, Gesit, atau Terkam.",
+ "Wait +{n} on entering; no Swift or Pounce.": "Tunggu +{n} saat masuk; tanpa Gesit atau None.",
  "Confused on entering and each round.": "Bingung saat masuk dan tiap ronde.",
  "Wet; {n} damage each round, not to Tide units.": "Basah; {n} kerusakan tiap ronde, kecuali unit Pasang.",
  "Kills on it pay {n} Lumber (Gold with Barter).": "Membunuh di atasnya memberi {n} Kayu (Emas dengan Barter).",

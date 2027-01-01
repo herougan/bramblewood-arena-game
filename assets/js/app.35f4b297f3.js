@@ -5791,7 +5791,7 @@ const CONQUEST_MAPS = [
     ]},
   { id:"mbc", unlockAfter:"mtr", mapField:{misty:true, mistyAs:'burrowDust'}, name:"Bone Canyon", icon:"🦴", blurb:"A dry canyon whose walls are made of fossils — someone has been digging, and something has been waiting.", sequential:true,
     nodes: [
-      { key:"69-1", kind:"skirmish", name:"Fossil Wall", icon:"🦴", leaders:["badger-trench-digger"], showcase:"badger-trench-digger", deck:{"badger-trench-digger":4,"trilobite-fossil":4,"skull-vulture":2,"dire-wolf-fossil":1,"fire-hawk":3}          , requires:[]   },
+      { key:"69-1", kind:"skirmish", name:"Fossil Wall", icon:"🦴", leaders:["badger-trench-digger"], showcase:"badger-trench-digger", deck:{"badger-trench-digger":4,"trilobite-fossil":4,"skull-vulture":1,"ember-jackal":1,"dire-wolf-fossil":1,"fire-hawk":3}          , requires:[]   },
       { key:"69-2", kind:"skirmish", name:"Dig Site", icon:"⛏️", leaders:["pangolin-roller"], showcase:"pangolin-roller", deck:{"pangolin-roller":3,"badger-trench-digger":4,"tasmanian-devil":3,"trilobite-fossil":3,"dire-wolf-fossil":1,"fire-hawk":1}          , requires:["69-1"]   },
       { key:"69-3", kind:"skirmish", name:"Ribcage Arch", icon:"🏛️", leaders:["ember-jackal"], showcase:"skull-vulture"  , deck:{"ember-jackal":3,"pangolin-roller":2,"night-watchman":3,"skull-vulture":4,"ammonite-fossil":4,"raptor-fossil":4}        , requires:["69-2"]   },
       { key:"69-4", kind:"skirmish", name:"Harbinger Ridge", icon:"🦅", leaders:["ent"], showcase:"ent", deck:{"ent":3,"night-watchman":3,"tasmanian-devil":3,"ammonite-fossil":4,"skull-vulture":1,"sabretooth-fossil":1}          , requires:["69-3"]   },

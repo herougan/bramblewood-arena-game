@@ -7662,7 +7662,7 @@
  "Stench {n} on entering and each round.": "들어올 때와 라운드마다 악취 {n}.",
  "Poison {n} on entering and each round.": "들어올 때와 라운드마다 독 {n}.",
  "{n} fire damage each round.": "라운드마다 화염 피해 {n}.",
- "Wait +{n} on entering; no Quick, Swift or Pounce.": "들어올 때 대기 +{n}. 신속, 재빠름, 덮치기 없음.",
+ "Wait +{n} on entering; no Swift or Pounce.": "들어올 때 대기 +{n}. 날쌘, None 없음.",
  "Confused on entering and each round.": "들어올 때와 라운드마다 혼란.",
  "Wet; {n} damage each round, not to Tide units.": "젖음. 라운드마다 피해 {n}, 조수 유닛은 제외.",
  "Kills on it pay {n} Lumber (Gold with Barter).": "위에서 처치하면 목재 {n} (물물교환이 있으면 골드).",
