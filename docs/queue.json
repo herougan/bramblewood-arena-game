@@ -4867,9 +4867,9 @@
    "agent": "ae12f111945a6e86b",
    "brief": "/home/claude/briefs/common-0101b.md",
    "log": "docs/design/bossin2-log-2027-01-01.md",
-   "status": "running",
+   "status": "done",
    "started": "2027-01-01T15:56:40",
-   "updated": "2027-01-01T15:56:40",
+   "updated": "2027-01-01T16:57:29",
    "last_log_line": "",
    "review": ""
   },
