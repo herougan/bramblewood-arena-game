@@ -366,7 +366,7 @@
    [["G:100-cc0-sfx/100-CC0-SFX_0/slam_03.ogg", 0], ["bass/BDrumNew_hit_v5_rr2_Sum.wav", -3, {"dur": 0.6, "fade": 0.35}]],
    [["G:5-break-crunch-impacts/independent_nu_ljudbank-break_crunch_impact/impcrunch/impactcrunch04.mp3.flac", 0, {"from": 0.1, "dur": 0.45}], ["bass/BDrumNew_hit_v5_rr1_Sum.wav", -3, {"dur": 0.6, "fade": 0.35, "rate": 0.93}]]]},
   "mud": {"was": "mudSplat", "syn": 0, "room": 0.12, "spread": 0.04, "win": 1, "gain": 4, "for": ["mudSplat"], "takes": [
-   [["G:25-cc0-mud-sfx/25-CC0-mud-sfx/mud_01.ogg", 0, {"from": 0.1}]],
+   [["G:25-cc0-mud-sfx/25-CC0-mud-sfx/mud_02.ogg", 0, {"dur": 0.35}]],
    [["G:25-cc0-mud-sfx/25-CC0-mud-sfx/mud_04.ogg", 0, {"dur": 0.5}]],
    [["G:25-cc0-mud-sfx/25-CC0-mud-sfx/mud_08.ogg", 0]]]},
   "thunder": {"was": "thunder", "syn": 0.25, "room": 0.2, "spread": 0.04, "win": 1, "gain": 3, "takes": [
