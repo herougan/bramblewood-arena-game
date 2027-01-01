@@ -1,3 +1,11 @@
+## 2027-01-01 Package SUBDROP1: clan tokens and clan boosters
+- **Players:** fights on three clans' home maps can drop a token: a **Tainted Shard** of the Gnawed (Maps 7, 11, 36), a **Barnacle Charm** of the Tidefolk (13, 15, 33), a **Song Scale** of the Dune Chorus (19, 20, 29). The first win over an elite or a boss there always does. The fight's drop line shows the chance, the results show the token and the count.
+- **Five tokens open a booster** in the Shop, under the packs: 3 cards of that clan, found nowhere else. Turn the wrapper over for the odds. No sign-in, no Leaves. A card you hold the deck's limit of is skipped; a full set closes the exchange.
+- **16 cards nobody could get** now have a home (Mire Rat, Bog Shrew, Colossal Squid, Sandfish, Gila Monster ...). Their numbers are unchanged and no enemy deck plays them because of this.
+- **Against farming:** replays give at most 3 tokens a day, a fight without Energy none.
+- **Numbers** (1,000 simulated players, Maps 0-20): a normal player finds 30 tokens, opens 4.8 boosters and gains 14.5 cards, 1.7% on top of today's 838 pack cards; no currency changes.
+- **Code:** `CLAN_TOKENS`, the SUBDROP1 block in `arena_app.js`; tokens live in the wallet's shard map (no SQL), the day's count in the map save. Knowledge `docs/knowledge/clan-tokens.md`, design `docs/design/subdrop1-2027-01-01.md`, simulation `tools/econ/clan_tokens_2027_01_01.js`, test `tests/subdrop1-2027-01-01.js`.
+- Refers to: (a) Hearthstone · (b) a pack skips a card you already hold the limit of, and prints its odds.
 ## 2027-01-01 RELEASE0101 (owner 03:43: "release at 12pm", "12+pm, finish your tasks first")
 - Live with this push: OPT1 to OPT22, VILLAGE2, FIRSTHOUR2, EDITOR2 / 3, VFXRUN1, ZONES1-3 with INJURY1 and ZONEFX, BOSSIN, EXFX1 + FXGAPS1, EXMODES / EXMODES2, SOUND3 / 4, MATERIA2, DUNGEONQ1, COLLECT1A, JOURNEY1, NAMES2, LEADER2, FOLD11, BALROAD18b, HPBACK1, FACTIONKIT2, FUN1, ZONEROAD, PLATFORM1, PACKART1, VISUI1, TRANSIT1, EDITMAP1, TESTDEBT12 to 19.
 - Whole suite on GitHub on the same build (run 53081294051): smoke and six of eight parts green; the two failing checks (vfx6, expasync5) were the tests' own, fixed since in the tests and passing. Road Maps 0-40, two seeds: 256 / 267 of 281 in band, 272 / 277 within 10, none beyond 20.
