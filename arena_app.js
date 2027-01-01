@@ -26432,7 +26432,7 @@ function xpMilestones(){
   STAT_MEDALS.forEach(m=>{ const t = medalTier(m.counter, st[m.counter]||0); for(let i=0;i<=t;i++) out.push({id:`medal:${m.counter}:${i}`, xp:[100,300,800,2000][i], label:`${MEDAL_NAMES[i]} medal`}); });
   if((st.abBestWins||0) >= 10) out.push({id:'ab:10', xp:500, label:'10 Autobattler wins in a run'});
   // 2027-01-01 (COLLECT1B, design section 3): a puzzle fight solved 50, perfect 25 more; once each by its id
-  try{ const z = BramblewoodPuzzle.parse(localStorage.getItem(BramblewoodPuzzle.KEY)); BramblewoodPuzzle.fights().forEach(p=>{ const e = z.s[p.id]; if(!e) return; out.push({id:'c1:'+p.id, xp:50, label:'Puzzle solved'}); if(e.stars >= 3) out.push({id:'c1:'+p.id+':perfect', xp:25, label:'Perfect puzzle'}); }); }catch(e){}
+  try{ const z = BramblewoodPuzzle.parse(localStorage.getItem(BramblewoodPuzzle.KEY)); BramblewoodPuzzle.fights().concat(BramblewoodPuzzle.rocks() /* PUZZLE3 */).forEach(p=>{ const e = z.s[p.id]; if(!e) return; out.push({id:'c1:'+p.id, xp:50, label:'Puzzle solved'}); if(e.stars >= 3) out.push({id:'c1:'+p.id+':perfect', xp:25, label:'Perfect puzzle'}); }); }catch(e){}
   [15,20,30].forEach(n=>{ if((st.abBestWins||0) >= n) out.push({id:'ab:'+n, xp:250, label:`${n} Autobattler wins in a run`}); });
   return out;
 }

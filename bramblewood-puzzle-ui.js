@@ -2,17 +2,17 @@
 // NOT part of the app script: assemble_arena.py ships this file with canonical/puzzles.json as the lazy group `puzzle`
 // (assets/js/grp-puzzle.<hash>.js), loaded by ensureGroup on the first map, Home or Codex visit. Entry points: pzMapMount, pzHome, pzCodex.
 // The rules, scores, save and reward-once are bramblewood-puzzle.js (BramblewoodPuzzle); this file only draws.
-var PZ_BUILT = ['look', 'who', 'fight' /* 2027-01-01 (COLLECT1B) */]; // Paths, Next round and Drill stay hidden until PUZZLE3 / PUZZLE4 build their screens
-var PZ_ICON = {look: '🔍', who: '🦉', paths: '🧩', next: '🔮', drill: '🎖️', fight: '⚔️'};
+var PZ_BUILT = ['look', 'who', 'fight' /* 2027-01-01 (COLLECT1B) */, 'rocks' /* 2027-01-02 (PUZZLE3) */]; // Paths, Next round and Drill stay hidden until PUZZLE3 / PUZZLE4 build their screens
+var PZ_ICON = {look: '🔍', who: '🦉', paths: '🧩', next: '🔮', drill: '🎖️', fight: '⚔️', rocks: '🪨'};
 var PZ_TRY = {}; // Who goes there?: clues shown and wrong names this visit, so closing and reopening does not give the stars back
 
 // 2027-01-02 (package PUZZLE3, owner 02:48: "they are unnamed ... shiny objects on the map, like a cave with some light in it"): a puzzle on the map is a thing with a
 // light where none should be (art/wayside/pz-things.png, tools/art/pz_things_2027_01_02.py): the riddles are eyes in a hollow tree, the fights go by their ground.
-var PZ_THINGS = ['glint', 'hollow', 'stone', 'lantern', 'pool', 'cave'];
+var PZ_THINGS = ['glint', 'hollow', 'stone', 'lantern', 'pool', 'cave', 'rocks'];
 var PZ_GROUND = {mf: 'stone', mb: 'pool', mq: 'glint', mp: 'pool', mc: 'cave', mw: 'lantern', m8: 'stone', mu: 'glint', m4: 'cave', mh: 'lantern'};
 // what a full map leaves on the Codex shelf: one 48 px picture a map in art/wayside/pz-keep.png, in this order
-var PZ_KEEP = ['mf', 'mb', 'mq', 'mp', 'mc', 'mw', 'm8', 'mu', 'm4', 'mh', 'mr', 'mk', 'm5', 'my', 'mpd', 'mn', 'mfs', 'mv', 'mpc', 'mtr', 'mbc', 'mkf', 'mbk', 'm3', 'm11'];
-function pzThing(p){ return p.kind === 'who' ? 'hollow' : p.content.thing || PZ_GROUND[p.mapId] || 'glint'; }
+var PZ_KEEP = ['mf', 'mb', 'mq', 'mp', 'mc', 'mw', 'm8', 'mu', 'm4', 'mh', 'mr', 'mk', 'm5', 'my', 'mpd', 'mn', 'mfs', 'mv', 'mpc', 'mtr', 'mbc', 'mkf', 'mbk', 'm3', 'm11', 'ml'];
+function pzThing(p){ return p.kind === 'who' ? 'hollow' : p.kind === 'rocks' ? 'rocks' : p.content.thing || PZ_GROUND[p.mapId] || 'glint'; }
 function pzThingHTML(kind, cls){ return `<span class="pz-th is-${kind} ${cls || ''}" style="--k:${PZ_THINGS.indexOf(kind)}; --art:url('${escapeAttr(wayArtUrl('pz-things'))}')" aria-hidden="true"><i></i><i></i></span>`; }
 function pzKeepHTML(mapId, have){ const i = PZ_KEEP.indexOf(mapId); return i < 0 ? '' : `<i class="pz-keep${have ? ' on' : ''}" role="img" aria-label="${escapeAttr(have ? TX('ui.pz-keep', {map: pzMapName(mapId)}) : TX('ui.pz-locked'))}" style="background-image:url('${escapeAttr(wayArtUrl('pz-keep'))}'); background-position:${-i * 48}px 0"></i>`; }
 
@@ -35,11 +35,11 @@ function pzStyle(){
 .pz-glint.is-found img{box-shadow:0 0 0 2px rgba(255,236,180,.85);}
 /* PUZZLE3: a thing on the map. Two layers of one sheet (30 x 34 a cell, --s times as large): the thing, and its light, which alone moves (opacity: no repaint) */
 .pz-th{--s:1.5; position:relative; display:block; flex:none; width:calc(30px * var(--s)); height:calc(34px * var(--s));}
-.pz-th i{position:absolute; inset:0; image-rendering:pixelated; background:var(--art) calc(-30px * var(--s) * var(--k)) 0 / calc(180px * var(--s)) calc(68px * var(--s)) no-repeat;}
+.pz-th i{position:absolute; inset:0; image-rendering:pixelated; background:var(--art) calc(-30px * var(--s) * var(--k)) 0 / calc(210px * var(--s)) calc(68px * var(--s)) no-repeat;}
 .pz-th i + i{background-position-y:calc(-34px * var(--s)); animation:pzLight 3.6s ease-in-out infinite;}
 .pz-th::before{content:""; position:absolute; inset:-14%; border-radius:50%; background:radial-gradient(closest-side, rgba(255,226,140,.75), rgba(255,214,110,0)); animation:pzLight 3.6s ease-in-out infinite;}
 .pz-th.is-stone::before, .pz-th.is-pool::before{background:radial-gradient(closest-side, rgba(140,214,240,.7), rgba(120,200,230,0));}
-.pz-th.is-hollow i + i{animation:pzBlink 4.8s linear infinite;} .pz-th.is-cave i + i, .pz-th.is-lantern i + i{animation:pzFlame 2.9s linear infinite;}
+.pz-th:is(.is-hollow, .is-rocks) i + i{animation:pzBlink 4.8s linear infinite;} .pz-th.is-cave i + i, .pz-th.is-lantern i + i{animation:pzFlame 2.9s linear infinite;}
 .pz-thing{position:absolute; transform:translate(-50%,-50%); z-index:6; padding:0; border:0; background:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; min-width:45px;}
 .pz-thing .pz-th{filter:drop-shadow(0 3px 3px rgba(0,0,0,.45));}
 .pz-thing:hover .pz-th, .pz-thing:focus-visible .pz-th{translate:0 -3px;} .pz-thing:focus-visible{outline:3px solid #fff4dc; outline-offset:3px; border-radius:12px;}
@@ -57,7 +57,7 @@ function pzStyle(){
 .pz-rw .pz-goals{text-align:left; width:max-content; max-width:100%; margin:0 auto 10px; text-shadow:none;} .pz-rw .way-finds{padding:0 0 6px; gap:10px; flex-wrap:wrap;} .pz-rw .way-finds img{width:58px; height:58px; box-shadow:0 0 0 3px #f0b93f;} .pz-rw .way-finds span{width:auto; font-size:40px; line-height:1.2;}
 .pz-rw .winloss-card .winloss-reason{color:#f3e6ff; opacity:.9;} .pz-rw .winloss-card .pz-line{color:#fff4dc; margin:0 auto 10px; max-width:34ch; font-size:15px; line-height:1.4;}
 .pz-got-keep{display:flex; align-items:center; justify-content:center; gap:12px; margin:0 auto 12px; text-align:left; font-weight:800;} .pz-got-keep small{display:block; font-weight:600; opacity:.85;}
-.pz-keep{display:inline-block; flex:none; width:48px; height:48px; background-size:1200px 48px; image-rendering:pixelated; filter:brightness(0); opacity:.22;} .pz-keep.on{filter:none; opacity:1;}
+.pz-keep{display:inline-block; flex:none; width:48px; height:48px; background-size:1248px 48px; image-rendering:pixelated; filter:brightness(0); opacity:.22;} .pz-keep.on{filter:none; opacity:1;}
 #nav3FightBar:has(#n3fAgain:not([hidden])) #n3fLog{display:none;} /* seven buttons do not fit a phone: a puzzle needs Try again more than the log */
 .pz-shelf{display:flex; flex-wrap:wrap; justify-content:center; gap:6px 10px; margin:2px 0 6px; padding:8px; border-radius:14px; background:var(--surface); border:1px solid var(--surface-border);}
 .pz-shelf .pz-keep{zoom:.75;}
@@ -181,8 +181,8 @@ function pzStop(p, canvas, save, body){
   b.style.left = Math.max(8, Math.min(92, x0 + f * (x0 > 50 ? -14 : 14))) + '%'; b.style.top = Math.max(10, Math.min(90, y0 - f * 12)) + '%';
   b.dataset.pz = p.id; b.setAttribute('aria-label', TX('ui.pz-th-' + kind) + (solved ? ' · ' + TX(p.title) + ' · ' + TX('ui.pz-solved') : ''));
   b.innerHTML = pzThingHTML(kind) + (solved ? `<span class="map-spot-name" aria-hidden="true">${escapeHtml(TX(p.title))}</span>` : '');
-  b.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(b)) return; (p.kind === 'fight' ? pzFightBrief : pzRiddle)(p, ()=> pzMapMount(CONQUEST_MAPS.find(m=> m.id === p.mapId), canvas, body)); });
-  canvas.appendChild(b);
+  b.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(b)) return; ({fight: pzFightBrief, rocks: pzRocks}[p.kind] || pzRiddle)(p, ()=> pzMapMount(CONQUEST_MAPS.find(m=> m.id === p.mapId), canvas, body)); });
+  canvas.appendChild(b); if(p.kind === 'rocks' && !solved) pkCall(p, canvas);
 }
 // a glint or stop never lies under a fight, another stop, the map pill or the fight sheet: it moves to the nearest free place
 function pzClear(canvas){
@@ -360,7 +360,7 @@ function pzHome(){
   if(!loadTutorialDone() || currentTab !== 'home') return;
   const done = pzDone(), save = pzLoad();
   const seen = loadDialogueFlags(); // the synced dialogue flags: once on any device
-  const fresh = BramblewoodPuzzle.list().concat(BramblewoodPuzzle.fights()).filter(p=> PZ_BUILT.includes(p.kind) && !save.s[p.id] && !seen['pz:' + p.id] && BramblewoodPuzzle.isOpen(p, done));
+  const fresh = BramblewoodPuzzle.list().concat(BramblewoodPuzzle.fights(), BramblewoodPuzzle.rocks()).filter(p=> PZ_BUILT.includes(p.kind) && !save.s[p.id] && !seen['pz:' + p.id] && BramblewoodPuzzle.isOpen(p, done));
   if(!fresh.length) return;
   fresh.forEach(p=> setDialogueFlag('pz:' + p.id, true));
   showToast(TX('ui.pz-home', {map: pzMapName(fresh[fresh.length - 1].mapId)}), 'info');

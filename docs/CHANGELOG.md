@@ -1,3 +1,11 @@
+## 2027-01-02 Package PUZZLE3, step B: move the stones (owner 02:48)
+- **Three small boards in the story,** each a beat of "Where did the river go?". Map 4: an otter kit behind the stones, and its mother just over there. Map 9: Pip wants his lantern before he leaves the cave. Map 16: Croaker fetches his mat and takes it to a dry spring, and the spring wakes for a moment.
+- **How it plays:** swipe, tap or arrow keys; walk into a stone to push it. First the thing, then the way out. On Map 16 a stone fills a ditch. 2, 4 and 7 pushes at best; stars for few pushes; 50 XP, 25 more for three stars, once.
+- **You can't get stuck without knowing:** the moment a push shuts the way, the board says so and Undo lights up; one tap takes it back. Pointers the first time, a hint after two minutes.
+- **The story never stops:** Skip goes on with the next line, and the stones wait on the map. Close it, reload or lose the connection: you go on where you were.
+- **Refers to:** (a) Sokoban, with Zelda's errands (fetch it, then leave) · (b) error recovery (Nielsen: undo); one new idea a board; story and puzzle as one thing.
+- **Code:** `bramblewood-puzzle-rocks.js` (lazy group `puzzle`), rules and solver `BramblewoodPuzzle.rock`, boards `canonical/puzzles.json` `rocks`, search and proof `tools/puzzle/rocks_2027_01_02.js`, art `tools/art/pz_rocks_2027_01_02.py`. Test: `tests/puzzle3-rocks-2027-01-02.js`.
+
 ## 2027-01-02 Package PUZZLE3, step A: puzzles worth finding (owner 02:48)
 - **On the map, a puzzle is a thing, not an icon.** A cave with a light in it, a stone that hums, a lantern nobody lit, a pool that glows, a glint in the leaves, eyes in a hollow tree (every "Who goes there?"). No word on them; the light comes and goes. Solved, it stays lit and shows its name. The hidden critters are only lights until you touch them, and the count comes with the first find.
 - **Every puzzle ends like a won fight:** Victory!, three stars that land one by one, the First Clear ribbon, what you won, one Next. A lost try: Defeat!, Try again first. The board stays behind the card.

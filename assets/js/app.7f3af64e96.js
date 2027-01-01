@@ -9028,20 +9028,22 @@ const ENG35_RIDER_KEYS = new Set(Object.keys(EN6_BRAMBLE_APP).concat(Object.keys
 let D = typeof __PUZZLES__ !== 'undefined' ? __PUZZLES__
   : (()=>{ try{ return typeof require === 'function' ? require(require('path').join(__dirname, 'canonical', 'puzzles.json')) : null; }catch(e){ return null; } })();
 const KEY = 'bramblewood_puzzles_v1', KINDS = ['look', 'who', 'paths', 'next', 'drill'];
-const ID = /^w1-[a-z0-9]{1,8}-(look|who|paths|next|drill|fight)$/;
+const ID = /^w1-[a-z0-9]{1,8}-(look|who|paths|next|drill|fight|rocks)$/;
 const isObj = o=> !!o && typeof o === 'object' && !Array.isArray(o);
 const own = (o, k)=> isObj(o) && Object.prototype.hasOwnProperty.call(o, k);
 const num = x=> Math.max(0, Math.floor(Number(x) || 0));
 const uniqSorted = a=> [...new Set(a)].sort((x, y)=> x < y ? -1 : x > y ? 1 : 0);
-let LIST = [], BY = new Map(), FIGHTS = [];
+let LIST = [], BY = new Map(), ROCKS = []  , FIGHTS = [];
 function setData(d){ D = d; LIST = (d && Array.isArray(d.puzzles) ? d.puzzles : []).slice().sort((a, b)=> a.map - b.map || (a.side ? 1 : 0) - (b.side ? 1 : 0) || KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind));
   FIGHTS = (d && Array.isArray(d.fights) ? d.fights : []).slice().sort((a, b)=> a.map - b.map);
-  BY = new Map(LIST.concat(FIGHTS).map(p=> [p.id, p])); return LIST.length; }
+  ROCKS = (d && Array.isArray(d.rocks) ? d.rocks : []).slice().sort((a, b)=> a.map - b.map);
+  BY = new Map(LIST.concat(FIGHTS, ROCKS).map(p=> [p.id, p])); return LIST.length; }
 setData(D);
 const byId = id=> BY.get(id) || null;
 const list = ()=> LIST.slice();
 const fights = ()=> FIGHTS.slice();
-const forMap = mapId=> LIST.concat(FIGHTS).filter(p=> p.mapId === mapId);
+const rocks = ()=> ROCKS.slice();
+const forMap = mapId=> LIST.concat(FIGHTS, ROCKS).filter(p=> p.mapId === mapId);
 const pz = x=> typeof x === 'string' ? byId(x) : x;
 function clearedFn(completed){
   if(typeof completed === 'function') return completed;
@@ -9150,6 +9152,25 @@ function fightSearch(p, makeEngine, o){ const wins = []; let lines = 0, par = In
   const go = moves=>{ if(lines >= max) return; const r = fightPlay(p, makeEngine, moves, o); if(r.state !== 'open'){ lines++; if(r.state === 'won'){ wins.push({moves, plays: r.plays, whole: r.whole, round: r.round}); par = Math.min(par, r.plays); } return; }
     r.options.forEach(m=> go(moves.concat([m]))); };
   go([]); return {lines, wins, par: wins.length ? par : 0, full: lines < max}; }
+const DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+function rkBoard(p){ const rows = (pz(p) || p).content.rows, w = rows[0].length, h = rows.length, t = rows.join(''), all = k=> [...t].map((c, i)=> c === k ? i : -1).filter(i=> i >= 0);
+  return {w, h, t, wall: new Set(all('#')), ditch: new Set(all('~')), a: t.indexOf('A'), b: t.indexOf('B'), start: {at: t.indexOf('@'), st: all('o'), dry: [], got: !t.includes('A'), n: 0}}; }
+function rkNext(L, i, d){ if(!DIRS[d]) return -1; const x = i % L.w + DIRS[d][0], y = Math.floor(i / L.w) + DIRS[d][1]; return x < 0 || y < 0 || x >= L.w || y >= L.h ? -1 : y * L.w + x; }
+function rkMove(L, s, d){
+  const to = rkNext(L, s.at, d), open = i=> i >= 0 && !L.wall.has(i), wet = i=> L.ditch.has(i) && !s.dry.includes(i); if(!open(to) || wet(to)) return null;
+  if(!s.st.includes(to)) return {at: to, st: s.st, dry: s.dry, got: s.got || to === L.a, n: s.n};
+  const on = rkNext(L, to, d); if(!open(on) || s.st.includes(on) || on === L.a || on === L.b) return null;
+  const st = s.st.filter(i=> i !== to), sink = wet(on); if(!sink) st.push(on);
+  return {at: to, st: st.sort((a, b)=> a - b), dry: sink ? s.dry.concat([on]).sort((a, b)=> a - b) : s.dry, got: s.got || to === L.a, n: s.n + 1}; }
+const rkDone = (L, s)=> s.at === L.b && s.got;
+const rkKey = s=> s.at + '|' + s.st + '|' + s.dry + '|' + (s.got ? 1 : 0);
+function rkSolve(L, s, max){ let now = [[Object.assign({}, s, {n: 0}), null]], seen = new Map(), next = [];
+  while(now.length){ for(let i = 0; i < now.length; i++){ const e = now[i], k = rkKey(e[0]); if(seen.has(k)) continue; seen.set(k, e); if(seen.size > (max || 400000)) return null;
+      if(rkDone(L, e[0])){ const path = []; for(let x = e; x[1]; x = x[1]) path.unshift(x[2]); return {path, pushes: e[0].n, seen: seen.size}; }
+      for(let d = 0; d < 4; d++){ const t = rkMove(L, e[0], d); if(t && !seen.has(rkKey(t))) (t.n > e[0].n ? next : now).push([t, e, d]); } }
+    now = next; next = []; }
+  return null; }
+function rkPlay(L, moves){ return moves.reduce((s, d)=> s && rkMove(L, s, d), L.start); }
 function score(p, res){
   p = pz(p); res = isObj(res) ? res : {}; if(!p) return {solved: false, stars: 0};
   const c = p.content || {}, out = (solved, stars)=> ({solved: !!solved, stars: solved ? Math.max(1, Math.min(3, stars)) : 0});
@@ -9160,6 +9181,7 @@ function score(p, res){
   if(p.kind === 'next'){ const a = new Set((res.answer || []).map(String)), b = new Set((res.picks || []).map(String));
     return out(a.size > 0 && a.size === b.size && [...a].every(x=> b.has(x)), 4 - Math.max(1, num(res.tries))); }
   if(p.kind === 'fight') return out(!!res.won, 1 + (num(res.plays) > 0 && num(res.plays) <= num(c.par) ? 1 : 0) + (res.whole ? 1 : 0));
+  if(p.kind === 'rocks'){ const n = num(res.pushes), par = num(c.par); return out(!!res.won, n <= par ? 3 : n <= par + 2 ? 2 : 1); }
   if(p.kind === 'drill'){ const alive = Array.isArray(res.alive) ? res.alive : [];
     return out(!!res.won, 1 + (num(res.round) > 0 && num(res.round) <= num(c.byRound) ? 1 : 0) + (c.keep && alive.includes(c.keep) ? 1 : 0)); }
   return {solved: false, stars: 0};
@@ -9198,14 +9220,14 @@ function record(save, id, res, at){
   return Object.assign({first, better: !first && sc.stars > was.stars, reward}, sc);
 }
 function ofMap(save, mapId, kinds){ const all = forMap(mapId).filter(p=> kinds.includes(p.kind)); return {found: all.filter(p=> save.s[p.id]).length, of: all.length}; }
-function keep(save, kinds){ const fresh = uniqSorted(LIST.concat(FIGHTS).map(p=> p.mapId)).filter(id=>{ const c = ofMap(save, id, kinds); return c.of && c.found === c.of && !save.kept.includes(id); });
+function keep(save, kinds){ const fresh = uniqSorted([...BY.values()].map(p=> p.mapId)).filter(id=>{ const c = ofMap(save, id, kinds); return c.of && c.found === c.of && !save.kept.includes(id); });
   if(fresh.length) save.kept = uniqSorted(save.kept.concat(fresh)); return fresh; }
 function counts(save){ const out = {solved: 0, total: LIST.length, finds: 0, kinds: {}};
   KINDS.forEach(k=> out.kinds[k] = {solved: 0, three: 0, total: LIST.filter(p=> p.kind === k).length});
   LIST.forEach(p=>{ const e = save.s[p.id]; if(e){ out.solved++; out.kinds[p.kind].solved++; if(e.stars >= 3) out.kinds[p.kind].three++; } });
   Object.keys(save.found).forEach(id=>{ const p = byId(id); if(p) out.finds += save.found[id].filter(i=> !(p.content.glints[i] || {}).decoy).length; });
   return out; }
-const codexFights = (save, completed, visited)=> codex(save, completed, visited, FIGHTS);
+const codexFights = (save, completed, visited)=> codex(save, completed, visited, FIGHTS.concat(ROCKS));
 function codex(save, completed, visited, of){
   return (of || LIST).map(p=>{ const e = save.s[p.id], open = isOpen(p, completed, visited), state = e ? 'solved' : open ? 'open' : 'locked';
     const row = {id: p.id, map: p.map, mapId: p.mapId, side: !!p.side, kind: p.kind, state, stars: e ? e.stars : 0, title: state === 'locked' ? null : p.title, reward: null, rarity: p.rewardRarity || null};
@@ -9213,7 +9235,7 @@ function codex(save, completed, visited, of){
     if(p.reward && save.paid.includes(p.id)) row.reward = p.reward;
     return row; });
 }
-const api = {KEY, KINDS, fights, fight: {PZ, defs: fightDefs, start: fightNew, state: fightState, whole: fightWhole, play: fightPlay, search: fightSearch}, get DATA(){ return D; }, setData, list, byId, forMap, isOpen, openIds, lookFit, nextAnswer, score, newSave, parse, norm, merge, find, record, ofMap, keep, counts, codex, codexFights,
+const api = {KEY, KINDS, rocks, rock: {board: rkBoard, move: rkMove, next: rkNext, done: rkDone, solve: rkSolve, play: rkPlay, key: rkKey}, fights, fight: {PZ, defs: fightDefs, start: fightNew, state: fightState, whole: fightWhole, play: fightPlay, search: fightSearch}, get DATA(){ return D; }, setData, list, byId, forMap, isOpen, openIds, lookFit, nextAnswer, score, newSave, parse, norm, merge, find, record, ofMap, keep, counts, codex, codexFights,
   paths: {grid, startRots, channels, flow, solved: pathsSolved, tap, tapsTo, applyTurns, turnable, PERIOD}, mergeKeys: {[KEY]: merge}};
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodPuzzle = api;
