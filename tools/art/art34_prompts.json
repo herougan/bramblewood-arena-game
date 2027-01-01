@@ -129,5 +129,19 @@
   "prompt": "Pixel art isometric map illustration of a deep sea trench floor far below the sunlight, black rock ridges, pale tube worms, a few small blue glowing shells and drifting marine snow, all under dark water, seen from high above at a three-quarter angle like a small hand-made diorama, natural winding shapes and varied height, open calm ground across the middle, midnight navy and indigo with glowing cyan, one bright accent, soft light from the upper left, clean dark outlines, no creatures, no people, a full scenic background filling the whole frame reaching all four edges, no text, the land continues past every edge of the picture, no floating block, no border",
   "pick": true,
   "note": "map-mabyss_b with its warm flame pixels turned cyan (a fire under water)"
+ },
+ "icons-camp2": {
+  "size": "64x64",
+  "prompt": "Pixel art game icon on a plain flat white background, one single object, a very simple camping tent seen from the front, bright orange canvas, a large dark open doorway in the middle, very thick black outline, very simple flat shapes readable at tiny size, large and centred, no creatures, no text",
+  "pick": true,
+  "cell": 0,
+  "note": "remove background ticked; redraw to read at 20-24 px"
+ },
+ "icons-map2": {
+  "size": "64x64",
+  "prompt": "Pixel art game icon on a plain flat white background, one single object, a very simple folded paper map, three vertical folds, pale cream white paper, one thick bright red path ending in a big red cross, no other drawings on it, very thick black outline, very simple flat shapes readable at tiny size, large and centred, no creatures, no text",
+  "pick": true,
+  "cell": 3,
+  "note": "remove background ticked; redraw to read at 20-24 px"
  }
 }
