@@ -520,7 +520,7 @@
       "why": "Cave beetle (Carrion): lives off the bat roosts",
       "budget": {
        "map": 8,
-       "use": 73,
+       "use": 81,
        "verdict": "ok"
       }
      },
@@ -2278,23 +2278,35 @@
    "skirmish-unique": 154,
    "pack": 398,
    "base": 24,
+<<<<<<< HEAD
    "none": 217,
    "reward": 16,
    "pack-unique": 25,
    "starter": 18,
    "special": 29
+=======
+   "none": 202,
+   "reward": 16,
+   "pack-unique": 26,
+   "special": 45,
+   "starter": 18
+>>>>>>> origin/batch-1023e
   },
   "sourcesProposed": {
    "faction": 86,
    "skirmish-unique": 154,
    "pack": 429,
    "base": 24,
+<<<<<<< HEAD
    "none": 186,
+=======
+   "none": 177,
+>>>>>>> origin/batch-1023e
    "achievement": 17,
    "pack-unique": 20,
+   "special": 42,
    "starter": 18,
-   "reward": 3,
-   "special": 29
+   "reward": 3
   },
   "packCounts": {
    "bronze": {
@@ -2407,7 +2419,6 @@
     "dung-beetle",
     "balloon-archer",
     "arc-bat",
-    "colossal-squid",
     "vampire-bat-nurse",
     "swift-fox",
     "platypus-spur",
@@ -2420,7 +2431,6 @@
     "peregrine-stooper",
     "fulmar-spitter",
     "red-billed-chough",
-    "pyrenean-desman",
     "alpine-salamander",
     "hedge-weasel",
     "harp-seal-pup",
@@ -2441,8 +2451,13 @@
     "takin",
     "giant-otter"
    ],
+<<<<<<< HEAD
    "onNoList": "161 cards (ids under sources, flag \"unobtainable: on no map list\")",
    "afterProposal": 186
+=======
+   "onNoList": "147 cards (ids under sources, flag \"unobtainable: on no map list\")",
+   "afterProposal": 177
+>>>>>>> origin/batch-1023e
   },
   "skirmishUniqueInPack": {
    "today": [],
@@ -2566,6 +2581,7 @@
    "smoke-raccoon (silver: today pack)",
    "beaver-feller (silver: today pack)",
    "plains-zebra (gold: today pack)",
+   "monitor-rambler (gold: today special)",
    "marula-monkey (gold: today pack)",
    "pinecone-sapper (gold: today pack)",
    "tundra-musk-ox (gold: today pack)",
@@ -2573,7 +2589,13 @@
    "pale-oryx (gold: today pack)",
    "scree-goat (gold: today pack)",
    "crimson-wing-drumcaller (hummingbirds: today faction)",
+<<<<<<< HEAD
    "eagle-diver (achievement: today pack)"
+=======
+   "warren-scout (achievement: today pack)",
+   "eagle-diver (achievement: today pack)",
+   "naked-mole-rat-digger (achievement: today special)"
+>>>>>>> origin/batch-1023e
   ]
  },
  "sources": {
@@ -3058,15 +3080,17 @@
    }
   },
   "tide-spirit": {
-   "source": "none",
-   "where": [],
+   "source": "special",
+   "where": [
+    "clan:tidefolk"
+   ],
    "proposed": {
     "source": "pack-unique",
     "where": [
-     "pack:silver"
+     "pack:silver",
+     "clan:tidefolk"
     ]
-   },
-   "flag": "unobtainable: on no map list"
+   }
   },
   "stoneheart-golem": {
    "source": "pack",
@@ -4871,9 +4895,10 @@
    }
   },
   "barnacle-fortress": {
-   "source": "none",
-   "where": [],
-   "flag": "unobtainable: on no map list"
+   "source": "special",
+   "where": [
+    "clan:tidefolk"
+   ]
   },
   "pelican-diver": {
    "source": "none",
@@ -4967,9 +4992,10 @@
    }
   },
   "wound-reaver": {
-   "source": "none",
-   "where": [],
-   "flag": "unobtainable: on no map list"
+   "source": "special",
+   "where": [
+    "clan:dune-chorus"
+   ]
   },
   "war-drum-mandrill": {
    "source": "none",
@@ -7692,15 +7718,17 @@
    ]
   },
   "monitor-rambler": {
-   "source": "none",
-   "where": [],
+   "source": "special",
+   "where": [
+    "clan:dune-chorus"
+   ],
    "proposed": {
     "source": "pack-unique",
     "where": [
-     "pack:gold"
+     "pack:gold",
+     "clan:dune-chorus"
     ]
-   },
-   "flag": "unobtainable: on no map list"
+   }
   },
   "dynamite-packrat": {
    "source": "pack",
@@ -7978,9 +8006,10 @@
    }
   },
   "rabid-jackal": {
-   "source": "none",
-   "where": [],
-   "flag": "unobtainable: on no map list"
+   "source": "special",
+   "where": [
+    "clan:gnawed"
+   ]
   },
   "mirrorhide-mutant": {
    "source": "skirmish-unique",
@@ -8201,11 +8230,11 @@
    "flag": "unobtainable: on no map list"
   },
   "colossal-squid": {
-   "source": "none",
+   "source": "special",
    "where": [
+    "clan:tidefolk",
     "list:muc@46"
-   ],
-   "flag": "unobtainable: on a map list (an enemy card only)"
+   ]
   },
   "lantern-spark-fly": {
    "source": "none",
@@ -9890,9 +9919,10 @@
    ]
   },
   "sandfish": {
-   "source": "none",
-   "where": [],
-   "flag": "unobtainable: on no map list"
+   "source": "special",
+   "where": [
+    "clan:dune-chorus"
+   ]
   },
   "pale-oryx": {
    "source": "pack",
@@ -10320,11 +10350,11 @@
    }
   },
   "pyrenean-desman": {
-   "source": "none",
+   "source": "special",
    "where": [
+    "clan:tidefolk",
     "list:muc@46"
-   ],
-   "flag": "unobtainable: on a map list (an enemy card only)"
+   ]
   },
   "great-crested-grebe": {
    "source": "pack",
@@ -10837,9 +10867,10 @@
    }
   },
   "parrotfish": {
-   "source": "none",
-   "where": [],
-   "flag": "unobtainable: on no map list"
+   "source": "special",
+   "where": [
+    "clan:tidefolk"
+   ]
   },
   "lionfish": {
    "source": "skirmish-unique",
@@ -11642,16 +11673,16 @@
    }
   },
   "bog-shrew": {
-   "source": "none",
-   "where": [],
-   "flag": "unobtainable: on no map list",
-   "awaitingSource": true
+   "source": "special",
+   "where": [
+    "clan:gnawed"
+   ]
   },
   "mire-rat": {
-   "source": "none",
-   "where": [],
-   "flag": "unobtainable: on no map list",
-   "awaitingSource": true
+   "source": "special",
+   "where": [
+    "clan:gnawed"
+   ]
   },
   "hollow-belly-rat": {
    "source": "skirmish-unique",
@@ -12199,10 +12230,10 @@
    }
   },
   "smuggler-slingrat": {
-   "source": "none",
-   "where": [],
-   "flag": "unobtainable: on no map list",
-   "awaitingSource": true
+   "source": "special",
+   "where": [
+    "clan:gnawed"
+   ]
   },
   "tidefolk-harpooner": {
    "source": "pack",
@@ -12328,16 +12359,16 @@
    }
   },
   "sand-flinger-antlion": {
-   "source": "none",
-   "where": [],
-   "flag": "unobtainable: on no map list",
-   "awaitingSource": true
+   "source": "special",
+   "where": [
+    "clan:dune-chorus"
+   ]
   },
   "stonecracker-vulture": {
-   "source": "none",
-   "where": [],
-   "flag": "unobtainable: on no map list",
-   "awaitingSource": true
+   "source": "special",
+   "where": [
+    "clan:dune-chorus"
+   ]
   },
   "cormorant": {
    "source": "pack",
@@ -12653,10 +12684,10 @@
    }
   },
   "sunfish": {
-   "source": "none",
-   "where": [],
-   "flag": "unobtainable: on no map list",
-   "awaitingSource": true
+   "source": "special",
+   "where": [
+    "clan:tidefolk"
+   ]
   },
   "leafy-sea-dragon": {
    "source": "pack",
@@ -12956,15 +12987,17 @@
    ]
   },
   "naked-mole-rat-digger": {
-   "source": "none",
-   "where": [],
+   "source": "special",
+   "where": [
+    "clan:gnawed"
+   ],
    "proposed": {
     "source": "achievement",
     "where": [
-     "achievement:leveler_10"
+     "achievement:leveler_10",
+     "clan:gnawed"
     ]
-   },
-   "flag": "unobtainable: on no map list"
+   }
   },
   "rivergate-bulwark": {
    "source": "faction",

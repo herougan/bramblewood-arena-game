@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 2026-12-13 (package SUBFAC1): the subfaction skeleton. Checks: 1. the SUBFACTIONS registry (5 ids, icon, name and blurb texts in 12 packs);
+// 2026-12-13 (package SUBFAC1): the subfaction skeleton. Checks: 1. the SUBFACTIONS registry (7 ids since SUBDROP1, icon, name and blurb texts in 12 packs);
 // 2. the field: one registered id per card, the 8 named existing cards joined, 5 new cards, one per clan; 3. the new cards are not obtainable
 // (no list, pack extra, reward or skirmish deck holds them; unattainable + awaitingSource) and fit the budget at their map; 4. the Codex group
 // and filter exist and the faction code never reads `subfaction`.
@@ -9,11 +9,11 @@ const ROOT = path.join(__dirname, '..');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  ✗', m); } };
 const read = rel=> fs.readFileSync(path.join(ROOT, rel), 'utf8'), cards = JSON.parse(read('canonical/cards.json')), by = Object.fromEntries(cards.map(c=> [c.id, c]));
 const app = read('arena_app.js'), {TX} = require(path.join(ROOT, 'bramblewood-texts.js'));
-const IDS = ['thieves-guild', 'kindlers', 'lantern-athenaeum', 'hollow-tithe', 'dune-chorus'];
+const IDS = ['gnawed', 'tidefolk' /* 2027-01-01 (SUBDROP1) */, 'thieves-guild', 'kindlers', 'lantern-athenaeum', 'hollow-tithe', 'dune-chorus'];
 // 1. registry
 const m = app.match(/const SUBFACTIONS = \{[\s\S]*?\n\};/); ok(!!m, '1. SUBFACTIONS registry found');
 const ctx = {TX}; vm.createContext(ctx); vm.runInContext(m[0] + '\nout = SUBFACTIONS;', ctx); const R = ctx.out || {};
-ok(JSON.stringify(Object.keys(R)) === JSON.stringify(IDS), '1. the five ids: ' + Object.keys(R));
+ok(JSON.stringify(Object.keys(R)) === JSON.stringify(IDS), '1. the seven ids: ' + Object.keys(R));
 IDS.forEach(id=>{ const r = R[id] || {}; ok(r.icon && r.name() && !/^ui\./.test(r.name()) && r.blurb() && !/^ui\./.test(r.blurb()), '1. ' + id + ' has icon, name, blurb');
 });
 ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'].forEach(c=>{ const p = JSON.parse(read('lang/' + c + '.json'));

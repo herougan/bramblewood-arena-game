@@ -6,6 +6,17 @@
 - **Price:** Swarm costs its number (Swarm 3 1.9 times Swarm 1; ROAD2-1). Kin Rally measured, unchanged. The achievement "Into the Wilds" has the Sphagnum Vole in the pack plan (the Warren Scout moved to Map 27).
 - **Code:** `MAP_FOCUS_SKILLS` (data), `tools/skill_costs.js` (swarmN), `tools/road2/zones_2027_01_01.py`; card matrix golden rebuilt.
 
+## 2027-01-01 FUSEFIX1: a fuse always gives its card
+- **Players:** the Blacksmith's Fuse could draw a card nobody can get yet. It said "Fused into ...", took the copies and gave nothing. Such cards are out of its pool now, and so are the clans' own cards.
+- **Code:** `fusePool` in `arena_app.js`; check in `tests/subdrop1-2027-01-01.js`.
+## 2027-01-01 Package SUBDROP1: clan tokens and clan boosters
+- **Players:** fights on three clans' home maps can drop a token: a **Tainted Shard** of the Gnawed (Maps 7, 11, 36), a **Barnacle Charm** of the Tidefolk (13, 15, 33), a **Song Scale** of the Dune Chorus (19, 20, 29). The first win over an elite or a boss there always does. The fight's drop line shows the chance, the results show the token and the count.
+- **Five tokens open a booster** in the Shop, under the packs: 3 cards of that clan, found nowhere else. Turn the wrapper over for the odds. No sign-in, no Leaves. A card you hold the deck's limit of is skipped; a full set closes the exchange.
+- **16 cards nobody could get** now have a home (Mire Rat, Bog Shrew, Colossal Squid, Sandfish, Gila Monster ...). Their numbers are unchanged and no enemy deck plays them because of this.
+- **Against farming:** replays give at most 3 tokens a day, a fight without Energy none.
+- **Numbers** (1,000 simulated players, Maps 0-20): a normal player finds 30 tokens, opens 4.8 boosters and gains 14.5 cards, 1.7% on top of today's 838 pack cards; no currency changes.
+- **Code:** `CLAN_TOKENS`, the SUBDROP1 block in `arena_app.js`; tokens live in the wallet's shard map (no SQL), the day's count in the map save. Knowledge `docs/knowledge/clan-tokens.md`, design `docs/design/subdrop1-2027-01-01.md`, simulation `tools/econ/clan_tokens_2027_01_01.js`, test `tests/subdrop1-2027-01-01.js`.
+- Refers to: (a) Hearthstone · (b) a pack skips a card you already hold the limit of, and prints its odds.
 ## 2027-01-01 Package FUN2: one theme card each for Rabbits, Pounce, Swarm and Whales (proposal, nothing in the game changes)
 - **Found:** a good plain card does nothing for an old theme; one that rewards staying on theme does. One Warren Scout with Kin Rally 2 takes a Rabbit deck from 4% to 11%.
 - **Proposed** (FUN2-1): Sperm Whale Elder on Map 25, Warren Scout 27, Lynx 28, Swarm Matriarch 29, all inside the budget. In a trial with the cards players really collect, decks built for fun win 9.8% on Maps 31-40 (now 7.7) and the Map reference's road stays the same on all 315 fights.
@@ -15,6 +26,11 @@
 - **Players:** no change. No broad restyle was found that would save a third, so nothing was changed.
 - **Code:** `tools/perf/restyles.js` also gives the time by pass size and the longest passes; `tools/perf/redraw.js --css` tries a turn with extra rules.
 
+## 2027-01-01 Package ART34: 13 new map pictures and 12 painted symbols
+- **Players:** new map art for the Goldfeather Siege and Keep, Wolfsbane Tundra, Rimefire Springs, Eyrie Heights, the Caravan Market, Storm Night, the Basalt Steps, Eye of the Volcano, the Open Blue, the raids' deep sea, Waterfall Gorge and Jungle River. Energy, coins, acorns, crown, gift, star, lock, Camp, Forge, Nest, Chest and map are painted in the Fluent style setting. Those maps lose their tap sounds and swaying trees.
+- **Not in the game:** six story card redraws, for the owner to choose (`docs/art/art34/journey-redraws.webp`).
+- **Code:** `assemble_arena.py` pastes `art/icons/painted.png` into the emoji sheet. Details: `docs/art/art34-2027-01-01.md`.
+- Refers to: (a) Hearthstone's painted resource symbols (from memory, not looked up) · (b) one visual family for the things a player reads most.
 ## 2027-01-01 RELEASE0101 (owner 03:43: "release at 12pm", "12+pm, finish your tasks first")
 - Live with this push: OPT1 to OPT22, VILLAGE2, FIRSTHOUR2, EDITOR2 / 3, VFXRUN1, ZONES1-3 with INJURY1 and ZONEFX, BOSSIN, EXFX1 + FXGAPS1, EXMODES / EXMODES2, SOUND3 / 4, MATERIA2, DUNGEONQ1, COLLECT1A, JOURNEY1, NAMES2, LEADER2, FOLD11, BALROAD18b, HPBACK1, FACTIONKIT2, FUN1, ZONEROAD, PLATFORM1, PACKART1, VISUI1, TRANSIT1, EDITMAP1, TESTDEBT12 to 19.
 - Whole suite on GitHub on the same build (run 53081294051): smoke and six of eight parts green; the two failing checks (vfx6, expasync5) were the tests' own, fixed since in the tests and passing. Road Maps 0-40, two seeds: 256 / 267 of 281 in band, 272 / 277 within 10, none beyond 20.
