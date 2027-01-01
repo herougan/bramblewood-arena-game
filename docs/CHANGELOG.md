@@ -1,3 +1,7 @@
+## 2027-01-01 Package DESIGNS6: review pages for everything since 30 December (design only, nothing in the game)
+- **Owner:** one numbered board per change (before and after, frames or versions), on pages Start here, Screens, Battle effects, Activities, Art, Card faces, Ideas not built. Answer by number. Built by `tools/ui/designs6.py` into `/home/claude/r6canvas/project` for the coordinator to publish.
+- **Refers to:** (a) the review boards of DESIGNS5 · (b) Recognition rather than recall (Nielsen 6).
+
 ## 2027-01-01 Package ROAD2: four theme cards, zones spread out, 13 fights nearer their target
 - **Players, four cards that reward a theme** (FUN2-1): Sperm Whale Elder 5/15 (Map 25, Tsunami, no longer Huge), Warren Scout 2/10 (27, Kin Rally 2), Lynx 3/10 (28, Pounce 3, +3 Attack for every ally with Pounce), Swarm Matriarch 2/11 (29, Flying, +3 Attack for every ally with Swarm). Decks built for fun win 10.0% on Maps 31-40 (was 7.7).
 - **Players, zones** (ZONES3-3): Wellspring is met on Map 15 (Clownfish) instead of 8, Disarm on Map 12 (Redwood Woodpecker) instead of 9, Undermine on Map 20 (Dune Jackal Scout) and no longer on 19. The Capybara, the Guano Beetle and the Antlion are as before the zones.
