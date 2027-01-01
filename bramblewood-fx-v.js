@@ -3135,4 +3135,56 @@ M.bossDrop = function(card, o){ o = bgOpts(o); const pic = card.querySelector('.
   if(/water|swamp/.test(o.ground) && !o.low) [[.2, .6, .8], [.72, .42, .62], [.86, .74, .9]].forEach(([x, y, k], i)=>{ const s = bgSprite('drip', o.ground, o.size, o.style !== 'smooth'), [c, g] = bgCanvas(s.c.width, s.c.height); g.drawImage(s.c, 0, 0); c.className = 'bt-drip'; c.style.cssText = `position:absolute; left:${(x*S - s.ox).toFixed(1)}px; top:${(y*S - s.oy).toFixed(1)}px; width:${s.w}px; height:${s.h}px; transform-origin:${s.ox}px ${s.oy}px;${o.style === 'smooth' ? '' : ' image-rendering:pixelated !important;'}`; pic.append(c);
     c.animate([{transform: 'scale(0)', opacity: 1, easing: 'cubic-bezier(.2,1.6,.5,1)'}, {transform: `scale(${k})`, opacity: 1, offset: .25, easing: 'ease-in'}, {transform: `translateY(${(13 + i*5)*q}px) scale(${k*.94}, ${k*1.1})`, opacity: 1, offset: .75}, {transform: `translateY(${(22 + i*7)*q}px) scale(${k*.8})`, opacity: 0}], {duration: 620/sp, delay: at + (90 + i*55)/sp, fill: 'both'}).onfinish = ()=> c.remove(); });
   return 1; };
+// ===== 22. IDLE1 (2027-01-01, owner 01-01 14:14 "i like some of your battle effects! ... Continue working on them!"): the creatures on the board breathe. Only the PICTURE moves (the card's .ico, its soft
+//     mask baked in), never its frame, name or numbers; CSS animations of scale / rotate / transform alone, nothing per frame in script. It takes the place of the whole-card bob (idleBreathe) and of IdleGlance.
+//       breath   three paces (3.0, 4.2, 5.4 s), the bigger its Health the slower; its own phase, kept when the board is drawn again; drawn in steps (idlAlign; the cost: tools/perf/idle1_ab.js); plants sway from the foot; the Undead, buildings and things do not breathe; a flyer's and a
+//                swimmer's card already soars or floats (.fly-body), so their picture rests. At most IDL_CAP pictures
+//       beat     every 8 to 15 s ONE unit does a small thing by its animal family (idleBeat); none while a round plays out, a card is held, another creature idle (vfxd) plays or the page is hidden
+//     Medium and High only; off with reduced motion, Low, None and on a data saver. Round playing out or a card in the hand: the breath holds.
+const IDL_CAP = 11 /* and one beat: 12 moving pictures */, IDL_PACE = [30, 42, 54], IDL_KIND = new Map(), IDL = {t: 0, last: null, al: 0};
+// family -> beat; a species not named here looks aside
+const IDL_BEAT = {}; Object.entries({flick: 'Canid Felid Cervid Equid Bovine Mammal Elephant Megafauna Hyaenid', hop: 'Bird Amphibian Lagomorph Marsupial', sniff: 'Rodent Mustelid Ursid Suid Erinaceid Procyonid Bear Herpestid Xenarthran',
+  scuttle: 'Insect Arachnid Crustacean Myriapod', slither: 'Reptile Annelid Mollusc Fish Cephalopod Cetacean Pinniped Cnidaria Echinoderm Dragon Tunicate', rustle: 'Plant Fungi', swell: 'Elemental', creak: 'Undead'}).forEach(([b, l])=> l.split(' ').forEach(k=>{ IDL_BEAT[k] = b; }));
+const IDL_MS = {flick: 900, hop: 760, sniff: 1000, scuttle: 700, slither: 1500, rustle: 1100, swell: 1400, creak: 1300, flap: 800, look: 1800};
+css('idle1', `.ico.idl{transform-origin:50% 100%; animation:var(--idl, none) var(--idl-t, 4.2s) ease-in-out var(--idl-d, 0s) infinite;}
+.ico.idl > :is(.card-art-img, .ico-emoji-fallback){transform-origin:50% 100%; animation:var(--idl-b, none) var(--idl-ms, 1s) ease-in-out;} /* the beat moves the painting inside its box: a hop on the box itself stood 5 px over the frame */
+html[data-fx-style="pixel"] .ico.idl > *{animation-timing-function:steps(4);}
+@keyframes idlBreath{0%,100%{scale:1 1;} 40%,52%{scale:1.01 1.022;}}
+@keyframes idlSway{0%,100%{rotate:-.6deg;} 50%{rotate:.6deg;}}
+@keyframes idlFlick{0%,30%,56%,100%{transform:none;} 9%,64%{transform:scale(1.04) skewX(calc(var(--idl-s, 1)*-2.4deg));} 18%,74%{transform:scale(1.03) skewX(calc(var(--idl-s, 1)*1.4deg));}}
+@keyframes idlHop{0%,100%{transform:none;} 20%{transform:scale(1.04, .95);} 46%{transform:translateY(-5px) scale(1.01, 1.05);} 70%{transform:scale(1.035, .96);}}
+@keyframes idlSniff{0%,46%,100%{transform:none;} 12%,32%,62%{transform:translateY(-1.5px) rotate(calc(var(--idl-s, 1)*1.4deg));} 22%{transform:translateY(0) rotate(calc(var(--idl-s, 1)*.5deg));}}
+@keyframes idlScuttle{0%,100%{transform:none;} 16%,56%{transform:translate(-2px, -1px);} 36%,76%{transform:translate(2px, -1px);}}
+@keyframes idlSlither{0%,100%{transform:none;} 25%{transform:scale(1.04) skewX(-2.2deg);} 55%{transform:scale(1.04) skewX(2.2deg);} 80%{transform:scale(1.02) skewX(-1deg);}}
+@keyframes idlRustle{0%,100%{transform:none;} 15%,55%{transform:scale(1.03) rotate(-1.4deg);} 35%,75%{transform:scale(1.03) rotate(1.2deg);}}
+@keyframes idlSwell{0%,100%{transform:none;} 45%{transform:scale(1.05);}}
+@keyframes idlCreak{0%,100%{transform:none; animation-timing-function:steps(2);} 18%,58%{transform:scale(1.04) rotate(calc(var(--idl-s, 1)*2deg)); animation-timing-function:steps(2);} 72%{transform:rotate(calc(var(--idl-s, 1)*-.8deg)); animation-timing-function:steps(1);}}
+@keyframes idlFlap{0%,100%{transform:none;} 14%,46%,78%{transform:scale(1.04, .97);} 30%,62%{transform:scale(1, 1.05);}}
+@keyframes idlLook{0%,100%{transform:none;} 33%,62%{transform:scale(1.03) translateX(calc(var(--idl-s, 1)*1.6px)) rotate(calc(var(--idl-s, 1)*1.5deg));}}
+.board-card:is(.is-frozen, .is-stunned, .is-paralyzed, .is-fogged, .ghost-preview) .ico.idl{--idl:none !important; --idl-b:none !important;}
+:is(html.bw-resolving, body.bw-holding) .ico.idl{animation-play-state:paused; --idl-b:none !important;}
+:is(html[data-fx="low"], html[data-fx="none"]) :is(.ico.idl, .ico.idl > *){animation:none;} @media (prefers-reduced-motion: reduce){ .ico.idl, .ico.idl > *{animation:none;} }`);
+// how a card's creature lives: [breath, tenths of a second a breath, beat]; a building, a thing, an egg (no species): null
+function idlKind(id, d){ if(IDL_KIND.has(id)) return IDL_KIND.get(id); const s = (d && d.species) || [], dead = s.includes('Undead') || (d && d.subtype === 'undead'), plant = s.includes('Plant') || s.includes('Fungi');
+  const k = !s.length || (d.archetypes || []).includes('Structure') ? null : [dead ? 'none' : plant ? 'idlSway' : 'idlBreath', IDL_PACE[(d.health || 1) <= 5 ? 0 : d.health <= 11 ? 1 : 2], dead ? 'creak' : IDL_BEAT[s[0]] || 'look']; IDL_KIND.set(id, k); return k; }
+const thrifty = ()=>{ try{ return !!(navigator.connection && navigator.connection.saveData); }catch(e){ return false; } };
+// M.idleSync(env): every living unit on the board gets its breath (units that have it keep it); starts the beat's timer. Returns the number that breathe
+M.idleSync = function(env){ if(!document.timeline) return 0; /* an old browser: the board rests */ if(!IDL.al) IDL.al = setTimeout(idlAlign, 400); if(!env.fxAtLeast('med') || RM() || thrifty()) return 0; const now = Math.round(document.timeline.currentTime/100); let n = document.querySelectorAll('.board-row .ico.idl.is-on').length;
+  [...rowCards(true), ...rowCards(false)].forEach(c=>{ const ico = c.querySelector('.card-tile > .ico'); if(!ico || ico.classList.contains('idl')) return; const id = c.getAttribute('data-defid'), k = idlKind(id, env.defs[id]); if(!k) return;
+    const on = k[0] !== 'none' && n < IDL_CAP && !c.matches('.is-flying, .is-floating'), T = k[1]; if(on) n++; ico.classList.add('idl'); ico.classList.toggle('is-on', on);
+    // the clock sets the phase: a card drawn again goes on where it was
+    if(on){ const z = ico.style; z.setProperty('--idl', k[0]); z.setProperty('--idl-t', T/10 + 's'); z.setProperty('--idl-d', -((now + Math.round(T*((Number(c.getAttribute('data-uid')) || 0)*.618 % 1))) % T)/10 + 's'); } });
+  if(!IDL.t) IDL.t = setTimeout(idlTick, 4000 + Math.random()*4000); return n; };
+// the idle loops are drawn in steps on one shared clock: a breath ten times a second (under .3 px a step), a flyer's or a swimmer's own flight thirty (it ran at sixty; the curve stays), so a resting
+// board is drawn 10 or 30 times a second. The effect's own easing holds the steps, the keyframes keep theirs.
+function idlAlign(){ IDL.al = 0; document.querySelectorAll('#rowMine :is(.ico.idl.is-on, .fly-body, .fly-shadow), #rowEnemy :is(.ico.idl.is-on, .fly-body, .fly-shadow)').forEach(e=>{ const hz = e.matches('.ico') ? 10 : 30; e.getAnimations().forEach(a=>{ const t = a.effect && a.effect.getTiming(); if(!t || t.iterations !== Infinity || a.playState !== 'running' || a.startTime == null) return;
+  const w = `steps(${Math.round(t.duration*hz/1000)})`, g = Math.round(a.startTime/100)*100; if(t.easing !== w) a.effect.updateTiming({easing: w}); if(Math.abs(g - a.startTime) > .5) a.startTime = g; }); }); }
+// M.idleBeat(card, name): one small thing (the name: the card's family's own). Returns its length in ms, 0 when it cannot
+M.idleBeat = function(c, name){ const ico = c && c.querySelector('.card-tile > .ico'); if(!ico) return 0; const k = IDL_KIND.get(c.getAttribute('data-defid')); name = name || (c.matches('.is-flying') ? 'flap' : (k && k[2]) || 'look'); const ms = IDL_MS[name], z = ico.style; if(!ms) return 0;
+  ico.classList.add('idl'); z.setProperty('--idl-s', Math.random() < .5 ? -1 : 1); z.setProperty('--idl-ms', ms + 'ms'); z.setProperty('--idl-b', 'idl' + name[0].toUpperCase() + name.slice(1)); setTimeout(()=> z.removeProperty('--idl-b'), ms + 60); return ms; };
+function idlTick(){ IDL.t = 0; const m = typeof matchState !== 'undefined' ? matchState : null; if(!m || m.over) return; idlAlign(); // the next fight's first drawing starts it again
+  const busy = m.resolving || document.hidden || RM() || !fxAtLeast('med') || document.body.classList.contains('bw-holding') || document.querySelector('.vfxd-host, #handStrip .dragging, #leaderWidget.dragging');
+  const L = busy ? [] : [...rowCards(true), ...rowCards(false)].filter(c=> c !== IDL.last && idlKind(c.getAttribute('data-defid')) && !c.matches('.is-frozen, .is-stunned, .is-asleep, .is-paralyzed, .is-fogged, .is-caged, .ghost-preview')); if(L.length) M.idleBeat(IDL.last = L[Math.floor(Math.random()*L.length)]);
+  IDL.t = setTimeout(idlTick, 8000 + Math.random()*7000); }
+{ const was = M.hooks.boardRendered; M.hooks.boardRendered = (m, env)=>{ was(m, env); M.idleSync(env); }; }
 })(typeof window !== 'undefined' ? window : globalThis);

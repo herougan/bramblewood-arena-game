@@ -54180,30 +54180,7 @@ const SwimSplash = (function(){
   return {start(){ if(!timer){ timer = setTimeout(tick, 3000); if(timer && timer.unref) timer.unref(); } }, stop(){ clearTimeout(timer); timer = null; }};
 })();
 try{ if(typeof document !== 'undefined') SwimSplash.start(); }catch(e){}
-// Idle glance (2026-10-18, owner: "Idle land units on the board (rarely) but sometimes look left/right very slightly"): one shared timer,
-// every 3-7 s, may pick one land unit on the board (not a flyer or a Swimmer / Tide unit, not frozen, stunned, asleep, paralyzed or
-// caged) and its art glances a little left or right (.glance-l / .glance-r: ~0.6 s each way, a short hold, then back; CSS in
-// arena_template.html). One card at a time, never the same one twice running, so the board never moves in unison. Only while the player
-// plans (no round resolving), at Medium effects or above, without reduced motion, and while the page is visible.
-const IdleGlance = (function(){
-  let timer = null, last = null;
-  const BUSY = '.is-flying, .is-floating, .is-frozen, .is-stunned, .is-asleep, .is-paralyzed, .is-caged, .glance-l, .glance-r, .ghost-preview, .tide-lift, .tide-lift-ebb';
-  function tick(){
-    timer = setTimeout(tick, 3000 + Math.random()*4000); if(timer && timer.unref) timer.unref(); // never holds a Node test run open
-    try{
-      const m = (typeof matchState !== 'undefined') ? matchState : null;
-      if(!m || m.over || m.resolving || document.hidden || reducedMotion() || !fxAtLeast('med') || Math.random() < .25) return;
-      if(document.documentElement.classList.contains('bw-resolving') || document.body.classList.contains('bw-holding')) return;
-      const all = [...document.querySelectorAll('#appWrap.in-match #rowMine .board-card[data-uid], #appWrap.in-match #rowEnemy .board-card[data-uid]')];
-      const ok = all.filter(c=> c !== last && !c.matches(BUSY) && c.querySelector('.card-tile > .ico'));
-      if(!ok.length) return;
-      const c = ok[Math.floor(Math.random()*ok.length)], cls = Math.random() < .5 ? 'glance-l' : 'glance-r'; last = c;
-      c.classList.add(cls); setTimeout(()=> c.classList.remove(cls), 1900);
-    }catch(e){}
-  }
-  return {start(){ if(!timer){ timer = setTimeout(tick, 4000); if(timer && timer.unref) timer.unref(); } }, stop(){ clearTimeout(timer); timer = null; }};
-})();
-try{ if(typeof document !== 'undefined') IdleGlance.start(); }catch(e){}
+// 2027-01-01 (IDLE1): the idle glance became the board's idle beats (FX.V.idleBeat, bramblewood-fx-v.js section 22)
 function icePulseVfx(uid){
   const el = boardCardEl(uid); if(!el) return;
   const tile = el.querySelector('.card-tile') || el;

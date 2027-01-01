@@ -40,12 +40,12 @@ ok(/@property --fly-amp\{syntax:'<number>'; inherits:false; initial-value:1;\}/.
 ok(/@keyframes flySoar\{0%,100%\{translate:calc\(5px\*var\(--fly-amp\)\)/.test(tpl) && /@keyframes tideFloat\{0%,100%\{translate:0 calc\(-5\.2px\*var\(--fly-amp\)\)/.test(tpl), 'flySoar and tideFloat scale with --fly-amp');
 ok(/\.board-card\.is-frozen:is\(\.is-flying, \.is-floating\)::after\{content:none;\}/.test(tpl) && /\.board-card\.is-frozen::after, \.board-card\.is-frozen > \.fly-body::after\{content:''/.test(tpl), 'the ice frame rides on the .fly-body');
 ok((tpl.match(/\.board-card\.is-frozen > \.fly-body::after/g) || []).length >= 5, 'the frame keeps its mask, Low-effects and reduced-motion rules on the .fly-body too');
-// ---- 3: idle glance
-ok(/const IdleGlance = \(function\(\)\{/.test(src) && /IdleGlance\.start\(\)/.test(src), 'IdleGlance runs one shared timer');
-ok(/m\.resolving \|\| document\.hidden \|\| reducedMotion\(\) \|\| !fxAtLeast\('med'\)/.test(src), 'no glance while a round resolves, at Low effects or with reduced motion');
-ok(/const BUSY = '\.is-flying, \.is-floating, \.is-frozen, \.is-stunned/.test(src), 'only land units that are free to look about');
-ok(/timer\.unref/.test(src), 'the timer never holds a Node run open');
-ok(/\.board-card\.glance-l \.card-tile > \.ico\{--gl:-1; animation:idleGlance/.test(tpl) && /@keyframes idleGlance\{/.test(tpl), 'the glance turns the art only');
+// ---- 3: idle glance (2027-01-01, IDLE1: it is one of the idle beats now, FX.V.idleBeat; the page side: tests/idle1-2027-01-01.js)
+const fxv = R('bramblewood-fx-v.js'), idl = fxv.slice(fxv.indexOf('// ===== 22. IDLE1'));
+ok(idl.length > 4000 && !/IdleGlance\b(?! became)/.test(src.replace(/\/\/[^\n]*/g, '')) && (idl.match(/setTimeout\(idlTick,/g) || []).length === 2, 'the idle beat runs one shared timer, started by the board\'s drawing (never in a Node run)');
+ok(/m\.resolving \|\| document\.hidden \|\| RM\(\) \|\| !fxAtLeast\('med'\)/.test(idl), 'no beat while a round resolves, at Low effects or with reduced motion');
+ok(/!c\.matches\('\.is-frozen, \.is-stunned, \.is-asleep, \.is-paralyzed, \.is-fogged, \.is-caged/.test(idl), 'only units that are free to look about');
+ok(/\.ico\.idl > :is\(\.card-art-img, \.ico-emoji-fallback\)\{[^}]*animation:var\(--idl-b, none\)/.test(idl) && /@keyframes idlLook\{/.test(idl) && !/glance-l/.test(tpl), 'the glance turns the art only');
 // ---- 9: gulls
 ok(/cliffs: \{[^\n]*\n\s*parts:\[\{kind:'gull', n:4, c:\[250,250,250\], s:\[\.0175,\.0275\]\}/.test(fxe), 'Gannet Cliffs gulls: half size');
 ok(/cliffsB: \{[^\n]*\n[^\n]*\n\s*parts:\[\{kind:'gull', n:2, c:\[250,250,250\], s:\[\.015,\.0225\]\}/.test(fxe), 'the squall look\'s gulls: half size');

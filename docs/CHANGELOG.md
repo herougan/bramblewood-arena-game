@@ -1,3 +1,12 @@
+## 2027-01-01 Package IDLE1: the creatures on the board are alive (owner 14:14: "i like some of your battle effects! ... Continue working on them!")
+- **They breathe.** While you think, every creature's picture rises and falls a little, each at its own moment: a mouse every 3 seconds, a yak every 5.4. Plants sway. The numbers, the name and the frame stand still (the old bob moved the whole card, numbers too).
+- **The dead don't.** The Undead stand without a breath, and so do walls and buildings.
+- **Now and then one of them does something.** Every 8 to 15 seconds one creature on the board: a dog flicks its ears, a frog hops, a mouse sniffs, a beetle scuttles, a lizard weaves, an owl beats its wings, a skeleton jerks to one side.
+- **Quiet when it matters:** the breath holds while a round plays out and while you hold a card. Off at Effects Low and None, with reduced motion and on a data saver. Frozen and stunned units stand still.
+- **Lighter than before** (12 units, phone width, 2 to 4 runs each): at a quarter of the speed 59 pictures a second, was 23 to 34; no long task, was 4 to 30 in ten seconds. At rest the browser uses 13.1% of a core with flyers (was 15.5%), 6.9% without (was 16.7%). Flyers and swimmers keep their flight, drawn 30 times a second instead of 60.
+- **Refers to:** (a) Hearthstone (the board is a physical, living thing while you think) · (b) Disney's 12 principles: secondary action, timing by weight; WCAG 2.2.2 (motion you can switch off).
+- **Code:** `bramblewood-fx-v.js` section 22; `IdleGlance` and `idleBreathe` are gone (`arena_app.js` 2 kB smaller). `tools/perf/idle1_ab.js` measures a resting board. Test: `tests/idle1-2027-01-01.js`; `visuals` reads the glance in its new place, `bossin2` its own section only. Film (its beats follow each other faster than in the game): `docs/design/idle1/`.
+
 ## 2027-01-01 RELEASE0101C: the evening release (owner 14:09: "release asap, once the changes are in")
 - **In it:** FUN2, ROAD2, DATAFIX1 (cards, road, puzzles), ART34, ART35, ART36 (map art, symbols, PixelLab animations), SUBDROP1 (clan tokens and boosters), COLLECT1B (ten puzzle fights), VFXRUN2, BOSSIN2 (boss splash), CARDFACE2 (crossed swords and heart, number on top), SOUND5 (recorded voices, elements and places), PLATFILES1, OPT24, OPT25, TESTDEBT21 (start with an old save).
 - **Fixed:** an empty green village on an old account when Home was redrawn during a village moment; an old account's start read 6-7 late files in line (now 0); the results page at 6% speed after a falling bramble.

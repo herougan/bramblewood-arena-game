@@ -828,3 +828,4 @@ run node tests/collect1a-2026-12-31.js  # 2026-12-31 (package COLLECT1A; playwri
 run node tests/journey1-2027-01-01.js  # 2027-01-01 (package JOURNEY1; playwright): the two three-card stories: the strip on the card page, the line on the board
 run node tests/exfx1-2027-01-01.js  # 2027-01-01 (package EXFX1 + FXGAPS1; playwright): the Expedition activities' own scenes, the Shop, the boss and the run's end; no moment of Maps 0-40 without a look and a sound, the list does not grow
 run node tests/opt22-2027-01-01.js  # 2027-01-01 (package OPT22; playwright): a tap on a heavy button shows it pressed before the work
+run node tests/idle1-2027-01-01.js  # 2027-01-01 (package IDLE1; playwright): the creatures breathe, one idle beat at a time; numbers still; a round, Low, None, reduced motion, data saver

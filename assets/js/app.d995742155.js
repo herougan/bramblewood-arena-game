@@ -7214,25 +7214,6 @@ const SwimSplash = (function(){
   return {start(){ if(!timer){ timer = setTimeout(tick, 3000); if(timer && timer.unref) timer.unref(); } }, stop(){ clearTimeout(timer); timer = null; }};
 })();;
 try{ if(typeof document !== 'undefined') SwimSplash.start(); }catch(e){};
-const IdleGlance = (function(){
-  let timer = null, last = null;
-  const BUSY = '.is-flying, .is-floating, .is-frozen, .is-stunned, .is-asleep, .is-paralyzed, .is-caged, .glance-l, .glance-r, .ghost-preview, .tide-lift, .tide-lift-ebb';
-  function tick(){
-    timer = setTimeout(tick, 3000 + Math.random()*4000); if(timer && timer.unref) timer.unref();
-    try{
-      const m = (typeof matchState !== 'undefined') ? matchState : null;
-      if(!m || m.over || m.resolving || document.hidden || reducedMotion() || !fxAtLeast('med') || Math.random() < .25) return;
-      if(document.documentElement.classList.contains('bw-resolving') || document.body.classList.contains('bw-holding')) return;
-      const all = [...document.querySelectorAll('#appWrap.in-match #rowMine .board-card[data-uid], #appWrap.in-match #rowEnemy .board-card[data-uid]')];
-      const ok = all.filter(c=> c !== last && !c.matches(BUSY) && c.querySelector('.card-tile > .ico'));
-      if(!ok.length) return;
-      const c = ok[Math.floor(Math.random()*ok.length)], cls = Math.random() < .5 ? 'glance-l' : 'glance-r'; last = c;
-      c.classList.add(cls); setTimeout(()=> c.classList.remove(cls), 1900);
-    }catch(e){}
-  }
-  return {start(){ if(!timer){ timer = setTimeout(tick, 4000); if(timer && timer.unref) timer.unref(); } }, stop(){ clearTimeout(timer); timer = null; }};
-})();;
-try{ if(typeof document !== 'undefined') IdleGlance.start(); }catch(e){};
 const LOOP_PRESETS = {'-':{label:'— Nothing', ids:[]}, imps:{label:'🐸 Frog & Fly Imps', ids:['frog-imp','fly-imp']}, bees:{label:'🐝 Bee Drones', ids:['bee-drone']},
   ants:{label:'🐜 Worker Ants', ids:['worker-ant']}, wolves:{label:'🐺 Wolf packs', ids:['wolf-pack-runner']}, bats:{label:'🦇 Cave Flitters', ids:['cave-flitter']},
   sprouts:{label:'🌱 Bramble Sprouts', ids:['bramble-sprout']}, hatchlings:{label:'🐣 Nest Hatchlings', ids:['nest-hatchling']}, squid:{label:'🦑 Inkcloud Squid', ids:['inkcloud-squid']}};;
