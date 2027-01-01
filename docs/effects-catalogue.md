@@ -2715,3 +2715,8 @@ Owner 2026-12-24 15:49 ("my favourite type of box opening is gilded chest. Excep
 - ✅ **Beat** (`idleBeat`, on the art inside `.ico`, 0.7 to 1.8 s): flick, hop, sniff, scuttle, slither, rustle, swell, creak, flap, look. One unit every 8 to 15 s.
 - ✅ **Clock** (`idlAlign`): breath in 10 steps a second, `.fly-body` and `.fly-shadow` in 30, all on the same tenths.
 - Held while a round plays out or a card is held. Low, None, reduced motion, data saver: nothing.
+
+## 2027-01-01 EXLUPUS1: the Curse of Lupus ✅
+- **In a match** (`SkillFX.lupusTurn`, event `spawn {kind:'lupus'}`): a full moon climbs out of the slot where the creature fell, three claws tear it from inside, fur flies, the wolf lands with its weight; 0.9 s, 12 elements, all gone after. Sound: the recorded wolf (`creatureCall('wolf')`), else `moonHowl`.
+- **On the power's page** (`expFxOf('moon')`, `.ex9-moon`): the moon climbs behind your card, the card shakes, the wolf it hides looks out. 1.2 s, then 0.95, then 0.75; a tap ends it.
+- **The sky's wheel** (`.ex-wheel`, 0.9 s, once a match) and **the road's card** (`.exr-card`, 0.5 s). Reduced motion and Effects None: still.
