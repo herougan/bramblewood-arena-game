@@ -144,7 +144,7 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
         if(sc === 'end' || (until && until(run))) return;
         if(run.twin){ await look('twin'); await click('#playSubBody [data-ex="twin"]'); ok(((await save()).run.twin | 0) < run.twin, w + ' px: an artefact\'s copy chosen'); continue; } // 2027-01-01 (TESTDEBT18): the Twin Figurine and the Mirror Shard owe copies (EXLOOK2), chosen before the waiting offer; a run that drew one stuck here
         if(sc === 'start'){ for(let i = 0; i < 3; i++) await pg.locator('[data-ex="spick"]').nth(i).click(); await click('[data-ex="setout"]'); continue; }
-        if(sc === 'way'){ const sys = await pg.evaluate(()=> expeditionLoad().run.pending.path[0]); await click('#playSubBody .ex8-n.go'); ok((await save()).run.sys === sys && await scr() === 'fight', w + ' px: the stop chosen, its fight waits'); continue; }
+        if(sc === 'way'){ const sys = await pg.evaluate(()=> expeditionLoad().run.pending.path[0]); await click('#playSubBody .ex8-n.go'); ok((await save()).run.sys === sys && ['fight', 'event'].includes(await scr()) /* EXLUPUS1: a meeting may come first */, w + ' px: the stop chosen, the road leads on'); continue; }
         if(sc === 'fight'){ const boss = run.pending.kind === 'boss'; if(boss){ seen.add('boss'); await look('boss'); } const res = plan(run); const r = await play(res, first || boss); first = false;
           const a = r.after.run, b4 = r.before.run;
           if(res === 'd') ok(a.wins === b4.wins && a.hearts === b4.hearts && a.draws === b4.draws + 1, w + ' px: a draw costs no heart and is no win');
