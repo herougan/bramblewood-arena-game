@@ -1895,7 +1895,7 @@
     "fights": {
      "md": 11,
      "mpd": 4,
-     "mdv": 3,
+     "mdv": 2,
      "mcm": 1,
      "mtut": 2,
      "muc": 3
@@ -2881,7 +2881,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mdv": 11,
+     "mdv": 14,
      "m22": 2
     }
    },
@@ -3716,7 +3716,7 @@
     "cost": 2,
     "wait": 3,
     "attack": 5,
-    "health": 17,
+    "health": 15,
     "dmg": "stone",
     "resist": [
      "acid",
@@ -5583,7 +5583,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mh": 6,
+     "mh": 5,
      "mtg": 12
     }
    },
@@ -8048,8 +8048,8 @@
    "subtype": null,
    "faction": "beasts",
    "size": "small",
-   "stage": 1,
-   "firstMap": 5,
+   "stage": 4,
+   "firstMap": 38,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -8082,7 +8082,9 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "m21": 4
+    }
    },
    "source": "pack",
    "why": {
@@ -9073,7 +9075,7 @@
     "fights": {
      "mif": 3,
      "mrf": 3,
-     "m21": 2,
+     "m21": 1,
      "m11": 3,
      "m6": 3
     }
@@ -9702,7 +9704,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpc": 15,
+     "mpc": 14,
      "m10": 12,
      "m9": 1,
      "mtut": 2,
@@ -9828,7 +9830,8 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "mountain-sky"
+    "mountain-sky",
+    "volcanic-ash"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -9868,13 +9871,13 @@
    "maps": {
     "home": [],
     "fights": {
-     "m21": 3,
+     "m21": 2,
      "m9": 3
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Mountain",
+    "biome": "type Mountain; fights mostly on volcanic-ash",
     "family": "species Bird",
     "faction": "default"
    }
@@ -12482,7 +12485,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mdv": 15,
+     "mdv": 16,
      "mbb": 19
     }
    },
@@ -14092,7 +14095,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m21": 5
+     "m21": 6
     }
    },
    "source": "pack",
@@ -14255,7 +14258,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m21": 11,
+     "m21": 10,
      "m3": 4,
      "m6": 4,
      "mi": 9,
@@ -25576,7 +25579,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpd": 20,
+     "mpd": 18,
      "mdv": 16
     }
    },
@@ -29474,7 +29477,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mdv": 19
+     "mdv": 17
     }
    },
    "source": "pack",
@@ -33376,8 +33379,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpd": 17,
-     "mdv": 1,
+     "mpd": 19,
+     "mdv": 2,
      "mcm": 13
     }
    },
@@ -34526,7 +34529,7 @@
     "home": [],
     "fights": {
      "m4": 20,
-     "mh": 11,
+     "mh": 13,
      "md": 4,
      "mn": 8,
      "mz": 2
@@ -35287,7 +35290,7 @@
     "home": [],
     "fights": {
      "mpd": 13,
-     "mdv": 6,
+     "mdv": 4,
      "msn": 6
     }
    },
@@ -36143,7 +36146,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 11,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -37231,7 +37234,7 @@
      "mw"
     ],
     "fights": {
-     "mw": 3
+     "mw": 5
     }
    },
    "source": "map",
@@ -37697,7 +37700,7 @@
     "home": [],
     "fights": {
      "mp": 21,
-     "mw": 7,
+     "mw": 3,
      "mt": 1
     }
    },
@@ -39779,7 +39782,7 @@
     "home": [],
     "fights": {
      "mb": 1,
-     "mh": 2,
+     "mh": 1,
      "mv": 2,
      "m10": 1,
      "muc": 3
@@ -41548,7 +41551,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m21": 7
+     "m21": 5
     }
    },
    "source": "pack",
@@ -41808,7 +41811,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m21": 3,
+     "m21": 2,
      "m6": 8
     }
    },
@@ -42131,7 +42134,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 18,
+     "mw": 20,
      "mk": 2,
      "mwg": 4,
      "ms": 9
@@ -46935,7 +46938,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m21": 9
+     "m21": 10
     }
    },
    "source": "pack",
@@ -47936,7 +47939,7 @@
      "m21"
     ],
     "fights": {
-     "m21": 2
+     "m21": 3
     }
    },
    "source": "map",
@@ -52256,7 +52259,8 @@
    "status": "live",
    "rarity": "rare",
    "biomes": [
-    "mountain-sky"
+    "mountain-sky",
+    "desert-glass"
    ],
    "family": "arachnid",
    "sub": "Arachnid",
@@ -52293,14 +52297,14 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpc": 11,
-     "m21": 9,
+     "mpc": 12,
+     "m21": 8,
      "m10": 3
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Mountain",
+    "biome": "type Mountain; fights mostly on desert-glass",
     "family": "species Arachnid",
     "faction": "hunter type / name"
    }
