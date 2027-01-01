@@ -4965,9 +4965,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/appsize1.md",
    "log": "docs/design/appsize1-log-2027-01-01.md",
-   "status": "running",
+   "status": "done",
    "started": "2027-01-01T18:21:45",
-   "updated": "2027-01-01T18:21:45",
+   "updated": "2027-01-01T19:33:30",
    "last_log_line": "",
    "review": ""
   },
