@@ -4830,34 +4830,6 @@
    "updated": "2027-01-01T13:21:22",
    "last_log_line": "",
    "review": ""
-  },
-  {
-   "id": "ART35",
-   "kind": "package",
-   "branch": "art35",
-   "worktree": "/home/claude/wt-art33",
-   "agent": "ae651ee0bce8d21a1",
-   "brief": "/tmp/briefs/common-0101b.md",
-   "log": "docs/art/art35-2027-01-01.md",
-   "status": "running",
-   "started": "2027-01-01T13:33:35",
-   "updated": "2027-01-01T13:33:35",
-   "last_log_line": "",
-   "review": ""
-  },
-  {
-   "id": "PLATFILES1",
-   "kind": "package",
-   "branch": "platfiles1",
-   "worktree": "/home/claude/wt-testdebt7",
-   "agent": "a8b9988398bdfd374",
-   "brief": "/tmp/briefs/common-0101b.md",
-   "log": "docs/design/platfiles1-log-2027-01-01.md",
-   "status": "running",
-   "started": "2027-01-01T13:33:35",
-   "updated": "2027-01-01T13:33:35",
-   "last_log_line": "",
-   "review": ""
   }
  ]
 }
