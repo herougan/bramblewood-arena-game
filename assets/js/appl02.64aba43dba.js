@@ -8388,7 +8388,7 @@ async function resolveRoundCore(opts){
       const dyingEl = boardCardEl(ev.uid);
       if(dyingEl){
         const r = dyingEl.getBoundingClientRect();
-        lastDeathOrigin = {x:r.left+r.width/2, y:r.top+r.height/2};
+        lastDeathOrigin = {x:r.left+r.width/2, y:r.top+r.height/2}; (m._fellAt || (m._fellAt = {}))[ev.uid] = r;
         fightSafe(()=> loot1Spawn(m, ev.uid, dyingEl), 'loot1Spawn');
       }
       removeUidFromReplayRow(ev.side, ev.uid);
@@ -9786,7 +9786,7 @@ function prayerTokenTip(n){ return TX('ui.prayer-token-tip', {n}); }
 function exposedTip(n){ return TX('ui.exposed-tip', {n, s: n === 1 ? '' : 's'}); }
 function sk3Snap(c){ const o = {}; if(c) ['silenced', 'stymied', 'exhaust', 'petrifyLeft', 'grounded', 'stench', 'curse'  ].forEach(k=>{ if(c[k] > 0) o[k] = c[k]; }); return o; }
 function sk3StatusBadges(c, badges){
-  if(c.curse > 0) badges.push(`<span class="abadge zn-curse" style="color:#6d28d9" title="${escapeAttr(TX('ui.zones2-curse') + ' ' + c.curse + ': ' + TX('ui.zones2-curse-tip', {n: c.curse}))}">${ZONE_LOOK.curse.icon}${c.curse}</span>`);
+  if(c.curse > 0) badges.push(`<span class="abadge zn-curse" style="color:#6d28d9" title="${escapeAttr(TX('ui.zones2-curse') + ' ' + c.curse + ': ' + TX('ui.zones2-curse-tip', {n: c.curse}))}">${zoneSignHTML('curse')}${c.curse}</span>`);
   if(c.silenced > 0) badges.push(`<span class="abadge sk3-silenced" title="${escapeAttr(TX('ui.sk3-tip-silenced', {n: c.silenced}))}">🚫${c.silenced}</span>`);
   if(c.stymied > 0) badges.push(`<span class="abadge sk3-stymied" title="${escapeAttr(TX('ui.sk3-tip-stymied', {n: c.stymied}))}">⏸️${c.stymied}</span>`);
   if(c.exhaust > 0) badges.push(`<span class="abadge sk3-exhaust" title="${escapeAttr(TX('ui.sk3-tip-exhaust', {n: c.exhaust}))}">😫${c.exhaust}</span>`);
@@ -12214,7 +12214,8 @@ function renderVfxForEvent(ev){
   }
   if(ev.type==='fieldSet'){ try{ const F = matchState && matchState.engine && matchState.engine.FIELDS && matchState.engine.FIELDS[ev.field]; if(F) battleToast(`${F.icon} ${F.name}: ${F.text}`, 'ok', 'field'); }catch(e){} }
   if(ev.type==='elementalEnergy') floatResourceGain(ev, '✨', 'hudElementalEnergyPill', SoundKit.grace);
-  if(ev.type==='bounty'){ const src = ev.uid ? boardCardEl(ev.uid) : null; if(ev.uid) itemDropVfx(ev.uid, '🪵'); else SoundKit.gold();
+  const znPaid = ((ev.type==='bounty' && ev.zone) || (ev.type==='gold' && ev.why==='bounty')) && zoneFxPay(ev);
+  if(ev.type==='bounty'){ const src = ev.uid ? boardCardEl(ev.uid) : null; if(znPaid){} else if(ev.uid) itemDropVfx(ev.uid, '🪵'); else SoundKit.gold();
     if(ev.amount > 0){ const pillId = 'hudLumberPill' + (matchState && ev.side === matchState.sideOf(viewerHandPid(matchState)) ? '' : 'Enemy');
       const from = src ? src.getBoundingClientRect() : null;
       setTimeout(()=>{ if(document.getElementById(pillId)) resourceGainVfx(from || document.getElementById(pillId).getBoundingClientRect(), [{amount:ev.amount, glyph:'🪵', pillId}]);
