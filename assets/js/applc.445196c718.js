@@ -532,9 +532,7 @@ const TRIGGER_LESSON = [
 ];;
 const COS2_STAT_TX = {wins: 'ui.cos2-stat-wins', highestMap: 'ui.cos2-stat-highestMap', favouriteCard: 'ui.cos2-stat-favouriteCard', damageDone: 'ui.cos2-stat-damageDone', damageTaken: 'ui.cos2-stat-damageTaken',
   arenaRating: 'ui.cos2-stat-arenaRating', bestStreak: 'ui.cos2-stat-bestStreak', favouriteTribe: 'ui.cos2-stat-favouriteTribe', biggestHit: 'ui.cos2-stat-biggestHit', flawlessWins: 'ui.cos2-stat-flawlessWins'};;
-const COS2_DRAWN = new Set(['avatar', 'title', 'name-effect', 'banner', 'border', 'decor', 'pet', 'card-skin', 'foil', 'arrival', 'farewell', 'card-back', 'ex-heart', 'ex-tally', 'ex-stamp', 'ex-badge-frame']);;
 const COS2_SLOT_OF = {avatar: 'avatar', title: 'title', 'name-effect': 'nameEffect', banner: 'banner', border: 'border', pet: 'pet1'};;
-const COS2_DECOR = ['decor1', 'decor2', 'decor3'];;
 const COS2_UNCOUNTED = new Set(['pc', 'sandbox', 'tutorial', 'practice', 'rogue'  ]);;
 const COS2_ART = {'board-frame': ['frame', 'curio-cabinet'], emote: ['emote', 'tip-of-the-hat', 'upside-down-map', 'campfire-song', 'hat-toss', 'ribbit', 'phew'],
   decor: ['decor', 'brass-compass', 'knapsack', 'kettle-on-the-boil', 'signpost', 'brass-spyglass', 'travel-trunk', 'map-table', 'caravan-in-miniature', 'rubber-boots', 'jar-of-fireflies', 'mug-of-cocoa'],

@@ -83,6 +83,7 @@ app_src += "\n" + open(SCRATCH + "bramblewood-ui-story.js", encoding="utf-8").re
 app_src += "\n" + open(SCRATCH + "bramblewood-village.js", encoding="utf-8").read()  # 2026-12-25 (UISWARM1-VILLAGE): leaves the app script again as group "village" (tools/build/load_groups.json)
 app_src += "\n/*BW-TAIL*/\n" + open(SCRATCH + "bramblewood-cinematic.js", encoding="utf-8").read()  # 2026-12-24 (FXMOVE1): only fights call it (AV1CINE block, typeof guard), at run time
 app_src += "\n" + open(SCRATCH + "bramblewood-fx-v.js", encoding="utf-8").read()  # 2026-12-24 (TESTDEBT5): FX.V (VFX1 looks, the DOPA moments) is called at run time only (fights, rewards; fx-a / b / d / f guard FX.V), so it rides here: the engine script was 3.47 MB, over perf1205d's 3.4 MB
+app_src += "\n" + open(SCRATCH + "bramblewood-arrive.js", encoding="utf-8").read()  # 2027-01-02 (package OPEN1): how a won cosmetic arrives; FX.V's file, read after the first screen
 if os.environ.get("BW_INLINE") == "1": app_src += "\n" + _story2_src
 # GSAP (2026-09-16, "GSAP-quality" animation pass): a page published via the Artifact tool is
 # self-contained -- external CDN scripts (cdnjs, etc.) are blocked at publish time -- so GSAP

@@ -4942,7 +4942,7 @@ function expeditionCount(s){
   if(!R.isWilds(s.run)) rankRunDone(s.run);
   const lead = s.run.leader, out = P.apply(p, P.recordOf(s.run, referenceBaseDefs()), {day, mastery: lead ? {[lead]: R.mastery(s.meta, lead).rarity} : {}, ledger: {relics: s.meta.ledger.relics.length, boons: s.meta.ledger.boons.length}});
   if(!out) return; try{ localStorage.setItem(P.KEY, JSON.stringify(p)); }catch(e){}
-  expCosSync(p);
+  cos2Granted(expCosSync(p), 'exp');
   s.run.prog = {xp: out.xp, fresh: out.fresh, from: out.levelFrom, to: out.levelTo, leaders: out.leaders, bundles: out.bundles, ach: out.ach, items: out.items.length};
 }
 function expeditionFightSetup(run){
@@ -7142,10 +7142,7 @@ function ui16LookAttrs(av, kinds){
   av = av || {}; const want = kinds || ['bg', 'border', 'font'];
   return want.map(k=> `data-ui16-${k}="${escapeAttr(ui16LookOf(k, av[k]).id)}"`).join(' ');
 }
-function cos2Granted(ids){
-  ids = (ids || []).filter(Boolean); if(!ids.length) return;
-  showToast(ids.length === 1 ? TX('ui.cos2-toast-new', {name: _t(COS.item(ids[0]).name)}) : TX('ui.cos2-toast-new-n', {n: ids.length}), 'ok');
-}
+function cos2Granted(ids, kind){ ids = (ids || []).filter(Boolean); if(!ids.length) return; ids.forEach(id=> cos2Pending.push({id, kind: kind || 'clear'})); cos2ShowSoon(); }
 function cos2AfterClear(node, was){
   if(!node || node.adminTest || !was) return;
   const map = CONQUEST_MAPS.find(m=> m.id === node.mapId), n = mapNumberOf(node.mapId); if(!map || n == null) return;
@@ -7174,23 +7171,10 @@ function cos2GlyphHTML(it){
   if(it.category === 'card-back') return `<i class="cos2-sw cos2-back bw-back bk-unit${it.source.kind === 'default' ? '' : p3BackCls({back: it})}"></i>`;
   return escapeHtml(it.glyph);
 }
-function cos2Reveal(p){
-  const it = p && COS.item(p.id); if(!it){ cos2ShowSoon(); return; }
-  if(p.kind === 'pack' && !p.chest1){ p.chest1 = true; chest1Play([chest1Item(cos2GlyphHTML(it), it.rarity, 0, _t(it.name))]).then(()=> cos2Reveal(p)); return; }
-  const ov = document.createElement('div'); ov.className = 'modal-overlay cos2-reveal' + (fxAtLeast('low') && !reducedMotion() ? '' : ' is-still');
-  ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', TX(p.kind === 'drop' ? 'ui.cos2-drop' : 'ui.cos2-pack'));
-  ov.innerHTML = `<div class="modal cos2-reveal-card" style="--cos-r:${cos2RarColor(it.rarity)}">
-    <div class="cos2-reveal-kick">${p.kind === 'drop' ? '✨' : '🎁'} ${escapeHtml(TX(p.kind === 'drop' ? 'ui.cos2-drop' : 'ui.cos2-pack'))}</div>
-    <div class="cos2-reveal-item"><span class="cos2-reveal-glyph" aria-hidden="true">${cos2GlyphHTML(it)}</span><b>${escapeHtml(_t(it.name))}</b><small>${escapeHtml(rarityLabelOf(it.rarity))} · ${escapeHtml(TX(COS2_CAT_TX[it.category]))}</small></div>
-    <div class="cos2-reveal-btns"><button type="button" class="btn primary" data-act="wear">${escapeHtml(TX('ui.cos2-wear-it'))}</button><button type="button" class="btn" data-act="ok">${escapeHtml(_t('Continue'))}</button></div></div>`;
-  document.body.appendChild(ov);
-  try{ SoundKit.reward && SoundKit.reward(); }catch(e){}
-  const close = ()=>{ ov.remove(); if(cos2Pending.length) cos2ShowSoon(); };
-  ov.onclick = e=>{ const b = e.target.closest('button'); if(!b) return;
-    if(b.dataset.act === 'wear'){ COS.wear(cos2SlotFor(it, cos2Ctx()), it.id); COS.markSeen([it.id]); cos2SyncAvatar(); try{ livePushProgress(false); }catch(e){} }
-    close(); };
-  ov.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ e.stopPropagation(); close(); } });
-  setTimeout(()=>{ const b = ov.querySelector('[data-act="wear"]'); if(b) b.focus(); }, 30);
+function cos2Reveal(p, rest){
+  const list = [p].concat(rest || []).map(x=> x && {it: COS.item(x.id), kind: x.kind}).filter(x=> x && x.it); if(!list.length){ cos2ShowSoon(); return; }
+  if(p.kind === 'pack' && !p.chest1){ p.chest1 = true; const it = list.reduce((a, b)=> COS.rank(b.it.rarity) > COS.rank(a.it.rarity) ? b : a).it, loot = [chest1Item(cos2GlyphHTML(it), it.rarity, 0, _t(it.name))]; loot.handoff = true; chest1Play(loot).then(()=> cos2Reveal(p, rest)); return; }
+  const go = ()=> window.BWArrive ? BWArrive.show(list).then(()=> cos2ShowSoon()) : 0; if(window.BWArrive) go(); else bwFx().then(go);
 }
 function cos2StatValue(id){
   const st = COS.stats(), ms = loadMatchStats(), defs = getCardDefs(), num = x=> Math.round(Number(x) || 0).toLocaleString();
@@ -7216,10 +7200,10 @@ function econ4ShelfHTML(){
 function econ4WireShelf(body, redraw){
   body.querySelectorAll('[data-econ4-id]').forEach(b=> b.addEventListener('click', ()=>{
     const id = b.dataset.econ4Id, it = COS.item(id); if(!it) return;
-    if(COS.isOwned(id)){ COS.wear(cos2SlotFor(it, cos2Ctx()), id); COS.markSeen([id]); cos2SyncAvatar(); try{ livePushProgress(false); }catch(e){} econ4Pend = null; redraw(); const w = body.querySelector(`[data-econ4-id="${CSS.escape(id)}"]`); if(w) w.focus({preventScroll: true}); return; }
+    if(COS.isOwned(id)){ cos2WearNow(it); econ4Pend = null; redraw(); const w = body.querySelector(`[data-econ4-id="${CSS.escape(id)}"]`); if(w) w.focus({preventScroll: true}); return; }
     if(b.getAttribute('aria-disabled') === 'true'){ try{ showToast(TX('ui.econ4-need', {n: it.source.price - econ4Laurels()}), 'warn'); }catch(e){} return; }
     if(econ4Pend !== id){ econ4Pend = id; redraw(); const t = body.querySelector(`[data-econ4-id="${CSS.escape(id)}"]`); if(t) t.focus({preventScroll: true}); return; }
-    econ4Pend = null; requireSignIn('to buy from the Laurel shelf', ()=>{ econ4Buy(id); redraw(); }); })); }
+    econ4Pend = null; requireSignIn('to buy from the Laurel shelf', ()=>{ const ok = econ4Buy(id).ok; redraw(); if(ok && window.BWArrive) BWArrive.show([{it, kind: 'laurels'}]).then(redraw); else if(ok) showToast(TX('ui.econ4-bought', {name: it.name}), 'good');   }); })); }
 function cos2StripHTML(){
   const ctx = cos2Ctx(), prof = COS.profile(), c = COS.load(), defs = getCardDefs(), nB = COS.badgeSlots(ctx), nL = COS.statLineSlots(ctx), open = new Set(COS.statsOpen(ctx).map(s=> s.id));
   const ep = expProgPeek(), badges = cos2PinnedBadgesHTML(ctx, ep), lvChip = ep && ep.xp ? expLvChipHTML(ep) : '';
@@ -7548,14 +7532,14 @@ function chest1Items(r){
   return out;
 }
 function chest1Play(items){
-  const slots = !!(items && items.slots), moment = !!(items && items.moment); items = (items || []).filter(Boolean); const V = window.FX && window.FX.V;
+  const slots = !!(items && items.slots), moment = !!(items && items.moment), handoff = !!(items && items.handoff); items = (items || []).filter(Boolean); const V = window.FX && window.FX.V;
   if(!items.length || !V || typeof V.chestOpen !== 'function' || fxLevel() === 'none') return Promise.resolve(false);
   const level = reducedMotion() ? 'reduced' : fxAtLeast('high') ? 'high' : fxAtLeast('med') ? 'med' : 'low';
   let unInert = null;
   const play = slots && typeof V.chestSlots === 'function' ? V.chestSlots : V.chestOpen;
   const kinds = {wood: TX('ui.chest3-wood'), iron: TX('ui.chest3-iron'), gilded: TX('ui.chest3-gilded'), bramble: TX('ui.chest3-bramble')};
   const ladder = ROAD_RARITY_STEPS.map(k=>{ const d = rarityDef(k); return {name: _t(d.label), color: d.color}; });
-  return play(items, {level, moment, labels: {aria: TX('ui.ar3-chest'), skip: TX('results.tap-to-skip'), collect: TX('results.raid-claim-collect'), kinds, ladder}, onMount: root=>{ unInert = bwInertOthers(root); }})
+  return play(items, {level, moment, handoff, taps: true  , labels: {aria: TX('ui.ar3-chest'), tap: TX('ui.open1-tap'), hold: TX('ui.open1-skip'), skip: TX('results.tap-to-skip'), collect: TX('results.raid-claim-collect'), kinds, ladder}, onMount: root=>{ unInert = bwInertOthers(root); }})
     .then(r=> !!(r && r.shown), ()=> false).finally(()=>{ if(unInert) unInert(); });
 }
 function chest1Stop(){ try{ if(window.FX && FX.V && FX.V.chestStop) FX.V.chestStop(); }catch(e){} }

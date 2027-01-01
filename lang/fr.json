@@ -7876,5 +7876,8 @@
  "{word} unlocked": "{word} débloqué",
  "Big boss ahead. From round 2, Mirage hands each side a fresh 1/1 Illusion every round.": "Un grand boss approche. Dès le tour 2, Mirage donne à chaque camp une nouvelle Illusion 1/1 à chaque tour.",
  "A big boss under Ash Rain! From round 2 both brambles take 1 a round; day bonuses halve.": "Un grand boss sous la Pluie de cendres ! Dès le tour 2, les deux ronces subissent 1 par tour ; les bonus de jour sont divisés par deux.",
- "Big boss": "Grand boss"
+ "Big boss": "Grand boss",
+ "Tap the chest!": "Touche le coffre !",
+ "Hold to skip": "Maintiens pour passer",
+ "Hold to see all {n}": "Maintiens pour voir les {n}"
 }

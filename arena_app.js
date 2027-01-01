@@ -15696,7 +15696,7 @@ function claimAchievement(id){
   try{ const fn = achievementFactionCards(id); if(fn){ const got = grantFactionRewardCards(fn); if(got.length){ ui27AchvCardsPending.push(...got); ui36SaveAchvCards(id, got); /* 2026-11-08 (UI36): remembered, so the row shows the card it gave */ } } }catch(e){}
   myClaimedAchievements.add(id);
   saveClaimedAchievements();
-  try{ cos2Granted(BramblewoodCosmetics.grantEvent({kind: 'achievement', id})); }catch(e){} // 2026-12-02 (package PERSONAL2): an achievement's named cosmetics
+  try{ cos2Granted(BramblewoodCosmetics.grantEvent({kind: 'achievement', id}), 'ach'); }catch(e){} // 2026-12-02 (package PERSONAL2): an achievement's named cosmetics
   return true;
 }
 // 2026-11-07 (package UI27 #12): the cards claimed achievements gave, waiting to be shown; ui27RevealAchvCards shows them (the results' card reveal,
@@ -34800,7 +34800,7 @@ function claimRaidReward(def, claim){
   // 2026-10-19 (package RC): those are pack / faction cards now (grantRaidRewardCards), plus the raid's trophy shards.
   const rwc = rw.cards != null ? rw : Object.assign({}, rw, {cards: kill ? 1 + (/top1$|top10$/.test(rw.tier || '') ? 1 : 0) : 0});
   const cardsGot = grantRaidRewardCards(def, rwc);
-  { const t = rw.extra && rw.extra.title, it = t && COS.items().find(x=> x.category === 'title' && x.name === t); if(it) COS.grant(it.id, 'raid', def.id); } // RAIDPOLISH1 (2026-12-25): the claim showed the title but nothing gave it (the Wardrobe has it now)
+  { const t = rw.extra && rw.extra.title, it = t && COS.items().find(x=> x.category === 'title' && x.name === t); if(it && COS.grant(it.id, 'raid', def.id)) cos2Granted([it.id], 'raid'); } // RAIDPOLISH1 (2026-12-25): the claim showed the title but nothing gave it (the Wardrobe has it now)
   const shardsGot = grantRaidShards(def.id, rw.shards || 0);
   if(!screen && cardsGot.length){ const defs = getCardDefs(); setTimeout(()=>{ try{ showToast(TX('toast.rc-reward-cards', {v1: cardsGot.map(c=> (defs[c.id] || {}).name || c.id).join(', ')}), 'ok'); }catch(e){} }, 1200); }
   let claimed = {}; try{ claimed = JSON.parse(localStorage.getItem(RAID_CLAIMS_KEY)||'{}') || {}; }catch(e){}
@@ -38326,7 +38326,7 @@ function expQuestSay(){ if(!(matchState && !matchState.over)) expQuestMet.splice
 function expQuestAdd(add){ const P = typeof BramblewoodExProgress !== 'undefined' ? BramblewoodExProgress : null; if(!P) return; let raw = null; try{ raw = localStorage.getItem(P.KEY); }catch(e){}
   const p = P.parse(raw), met = P.questAdd(p, dungeonDayIndex(), add); if(raw == null) P.catchUp(p, expeditionLoad().meta); try{ localStorage.setItem(P.KEY, JSON.stringify(p)); }catch(e){} expQuestMet.push(...met); expQuestSay(); }
 function expQuestClaim(key){ const P = BramblewoodExProgress, p = P.parse((()=>{ try{ return localStorage.getItem(P.KEY); }catch(e){ return null; } })()), got = P.questClaim(p, dungeonDayIndex(), key); if(!got) return null;
-  try{ localStorage.setItem(P.KEY, JSON.stringify(p)); }catch(e){} expCosSync(p); try{ SoundKit.rewardClaim(); }catch(e){} showToast('+' + got.xp + (' ' + TX('results.raid-claim-xp')) + (got.levelTo > got.levelFrom ? ' · ' + TX('ui.ex5-lv', {n: got.levelTo}) : ''), 'good'); return got; }
+  try{ localStorage.setItem(P.KEY, JSON.stringify(p)); }catch(e){} cos2Granted(expCosSync(p), 'exp'); try{ SoundKit.rewardClaim(); }catch(e){} showToast('+' + got.xp + (' ' + TX('results.raid-claim-xp')) + (got.levelTo > got.levelFrom ? ' · ' + TX('ui.ex5-lv', {n: got.levelTo}) : ''), 'good'); return got; }
 // 2026-12-24 (EXPASYNC5L): a finished run counted once: the model's meta (finishRun), then a v 4 run's Expedition XP, Level, unlocks and history
 // (BramblewoodExProgress, its own save), kept on the run (run.prog) for its end screen. Nothing leaves the mode (ECON2B-1).
 function expeditionCount(s){
@@ -38336,7 +38336,7 @@ function expeditionCount(s){
   if(!R.isWilds(s.run)) rankRunDone(s.run); // 2026-12-25 (RANK2): its wins move the Expedition rank
   const lead = s.run.leader, out = P.apply(p, P.recordOf(s.run, referenceBaseDefs()), {day, mastery: lead ? {[lead]: R.mastery(s.meta, lead).rarity} : {}, ledger: {relics: s.meta.ledger.relics.length, boons: s.meta.ledger.boons.length}});
   if(!out) return; try{ localStorage.setItem(P.KEY, JSON.stringify(p)); }catch(e){}
-  expCosSync(p); // 2026-12-25 (EXPASYNC5L-2): the Level's, the badges' and the tree's items are yours to wear
+  cos2Granted(expCosSync(p), 'exp'); // 2026-12-25 (EXPASYNC5L-2): the Level's, the badges' and the tree's items are yours to wear
   s.run.prog = {xp: out.xp, fresh: out.fresh, from: out.levelFrom, to: out.levelTo, leaders: out.leaders, bundles: out.bundles, ach: out.ach, items: out.items.length};
 }
 // ROGUE4 (2026-12-16): the army's '<id>~rg<L>' copies from the base cards at the run's levels, boons on top, never the collection.
@@ -55196,10 +55196,10 @@ function cos2Boot(){
   if(n && !cos2Toasted){ cos2Toasted = true; showToast(TX('ui.cos2-toast-catchup', {n}), 'ok'); }
 }
 if(typeof document !== 'undefined') setTimeout(()=>{ try{ cos2Boot(); }catch(e){} }, 3500);
-function cos2Granted(ids){
-  ids = (ids || []).filter(Boolean); if(!ids.length) return;
-  showToast(ids.length === 1 ? TX('ui.cos2-toast-new', {name: _t(COS.item(ids[0]).name)}) : TX('ui.cos2-toast-new-n', {n: ids.length}), 'ok');
-}
+// 2027-01-02 (package OPEN1): a new item arrives (BWArrive) once the page is quiet; it was a line of text
+function cos2Granted(ids, kind){ ids = (ids || []).filter(Boolean); if(!ids.length) return; ids.forEach(id=> cos2Pending.push({id, kind: kind || 'clear'})); cos2ShowSoon(); }
+// puts an item on, the one way every button does
+function cos2WearNow(it){ if(!it || !COS.wear(cos2SlotFor(it, cos2Ctx()), it.id)) return; COS.markSeen([it.id]); cos2SyncAvatar(); try{ livePushProgress(false); }catch(e){} }
 // a fight's first clear: its map's skirmish / boss items, the map's own items and (Maps 3, 6 ... 39) the cosmetic pack
 function cos2AfterClear(node, was){
   if(!node || node.adminTest || !was) return;
@@ -55238,8 +55238,8 @@ function cos2ShowSoon(tries){
   tries = tries || 0; if(!cos2Pending.length || tries > 300) return; clearTimeout(cos2ShowSoon._t);
   cos2ShowSoon._t = setTimeout(()=>{ let ready = false;
     try{ const po = document.getElementById('packOpenOverlay');
-      ready = res3XpScreenReady() && !pl1XpPending && !(po && !po.hidden) && !document.querySelector('.map-veil, .fxg-title-stage, .winloss-overlay, #deckSwapOverlay, .modal-overlay:not([hidden]) .modal, .cos2-reveal, .fxv-chest' /* + CHEST1 (2026-12-02) */); }catch(e){}
-    if(ready) cos2Reveal(cos2Pending.shift()); else cos2ShowSoon(tries + 1); }, tries ? 400 : 900);
+      ready = res3XpScreenReady() && !pl1XpPending && !(po && !po.hidden) && !document.querySelector('.map-veil, .fxg-title-stage, .winloss-overlay, #deckSwapOverlay, .modal-overlay:not([hidden]) .modal, .rr-stage, .pass-overlay:not([hidden]), .cos2-reveal, .fxv-chest' /* + CHEST1 (2026-12-02) */); }catch(e){}
+    if(ready){ const b = cos2Pending.splice(0), k = Math.max(0, b.findIndex(x=> x.kind === 'pack')); cos2Reveal(b.splice(k, 1)[0], b); } else cos2ShowSoon(tries + 1); }, tries ? 400 : 900);
 }
 function cos2SlotFor(it, ctx){
   if(it.category === 'card-skin') return COS.skinSlot(it.card); // 2026-12-02 (package PERSONAL3): one skin slot a card
@@ -55261,23 +55261,11 @@ function cos2GlyphHTML(it){
   if(it.category === 'card-back') return `<i class="cos2-sw cos2-back bw-back bk-unit${it.source.kind === 'default' ? '' : p3BackCls({back: it})}"></i>`; // 2026-12-02 (package PERSONAL3): the back itself
   return escapeHtml(it.glyph);
 }
-function cos2Reveal(p){
-  const it = p && COS.item(p.id); if(!it){ cos2ShowSoon(); return; }
-  if(p.kind === 'pack' && !p.chest1){ p.chest1 = true; chest1Play([chest1Item(cos2GlyphHTML(it), it.rarity, 0, _t(it.name))]).then(()=> cos2Reveal(p)); return; } // 2026-12-02 (package CHEST1): the cosmetic pack opens from a chest, then the item's card
-  const ov = document.createElement('div'); ov.className = 'modal-overlay cos2-reveal' + (fxAtLeast('low') && !reducedMotion() ? '' : ' is-still');
-  ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', TX(p.kind === 'drop' ? 'ui.cos2-drop' : 'ui.cos2-pack'));
-  ov.innerHTML = `<div class="modal cos2-reveal-card" style="--cos-r:${cos2RarColor(it.rarity)}">
-    <div class="cos2-reveal-kick">${p.kind === 'drop' ? '✨' : '🎁'} ${escapeHtml(TX(p.kind === 'drop' ? 'ui.cos2-drop' : 'ui.cos2-pack'))}</div>
-    <div class="cos2-reveal-item"><span class="cos2-reveal-glyph" aria-hidden="true">${cos2GlyphHTML(it)}</span><b>${escapeHtml(_t(it.name))}</b><small>${escapeHtml(rarityLabelOf(it.rarity))} · ${escapeHtml(TX(COS2_CAT_TX[it.category]))}</small></div>
-    <div class="cos2-reveal-btns"><button type="button" class="btn primary" data-act="wear">${escapeHtml(TX('ui.cos2-wear-it'))}</button><button type="button" class="btn" data-act="ok">${escapeHtml(_t('Continue'))}</button></div></div>`;
-  document.body.appendChild(ov);
-  try{ SoundKit.reward && SoundKit.reward(); }catch(e){}
-  const close = ()=>{ ov.remove(); if(cos2Pending.length) cos2ShowSoon(); };
-  ov.onclick = e=>{ const b = e.target.closest('button'); if(!b) return;
-    if(b.dataset.act === 'wear'){ COS.wear(cos2SlotFor(it, cos2Ctx()), it.id); COS.markSeen([it.id]); cos2SyncAvatar(); try{ livePushProgress(false); }catch(e){} }
-    close(); };
-  ov.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ e.stopPropagation(); close(); } });
-  setTimeout(()=>{ const b = ov.querySelector('[data-act="wear"]'); if(b) b.focus(); }, 30);
+// 2027-01-02 (package OPEN1): everything won in one go is shown in one go (p and the rest); a cosmetic pack's chest holds it all and hands over as it bursts
+function cos2Reveal(p, rest){
+  const list = [p].concat(rest || []).map(x=> x && {it: COS.item(x.id), kind: x.kind}).filter(x=> x && x.it); if(!list.length){ cos2ShowSoon(); return; }
+  if(p.kind === 'pack' && !p.chest1){ p.chest1 = true; const it = list.reduce((a, b)=> COS.rank(b.it.rarity) > COS.rank(a.it.rarity) ? b : a).it, loot = [chest1Item(cos2GlyphHTML(it), it.rarity, 0, _t(it.name))]; loot.handoff = true; chest1Play(loot).then(()=> cos2Reveal(p, rest)); return; } // 2026-12-02 (package CHEST1): the cosmetic pack opens from a chest
+  const go = ()=> window.BWArrive ? BWArrive.show(list).then(()=> cos2ShowSoon()) : 0; if(window.BWArrive) go(); else bwFx().then(go);
 }
 // the worn name effect (TEXTFX1's four effects; the colours are the item's)
 function cos2NameFxHTML(av, name){
@@ -55331,7 +55319,6 @@ let econ4Pend = null;
 const econ4Laurels = ()=> Math.max(0, Math.floor(Number(myCurrencies && myCurrencies.laurels) || 0));
 function econ4Buy(id){
   const r = COS.buy(id, {have: econ4Laurels, spend: n=>{ if(econ4Laurels() < n) return false; myCurrencies.laurels = econ4Laurels() - n; saveCurrencies(); return true; }});
-  if(r.ok){ const it = COS.item(id); try{ showToast(TX('ui.econ4-bought', {name: it.name}), 'good'); }catch(e){} try{ SoundKit.reward && SoundKit.reward(); }catch(e){} }
   return r;
 }
 function econ4ShelfHTML(){
@@ -55346,10 +55333,10 @@ function econ4ShelfHTML(){
 function econ4WireShelf(body, redraw){
   body.querySelectorAll('[data-econ4-id]').forEach(b=> b.addEventListener('click', ()=>{
     const id = b.dataset.econ4Id, it = COS.item(id); if(!it) return;
-    if(COS.isOwned(id)){ COS.wear(cos2SlotFor(it, cos2Ctx()), id); COS.markSeen([id]); cos2SyncAvatar(); try{ livePushProgress(false); }catch(e){} econ4Pend = null; redraw(); const w = body.querySelector(`[data-econ4-id="${CSS.escape(id)}"]`); if(w) w.focus({preventScroll: true}); return; }
+    if(COS.isOwned(id)){ cos2WearNow(it); econ4Pend = null; redraw(); const w = body.querySelector(`[data-econ4-id="${CSS.escape(id)}"]`); if(w) w.focus({preventScroll: true}); return; }
     if(b.getAttribute('aria-disabled') === 'true'){ try{ showToast(TX('ui.econ4-need', {n: it.source.price - econ4Laurels()}), 'warn'); }catch(e){} return; }
     if(econ4Pend !== id){ econ4Pend = id; redraw(); const t = body.querySelector(`[data-econ4-id="${CSS.escape(id)}"]`); if(t) t.focus({preventScroll: true}); return; } // the redraw keeps the focus, so Enter twice buys
-    econ4Pend = null; requireSignIn('to buy from the Laurel shelf', ()=>{ econ4Buy(id); redraw(); }); })); } // guests sign in first (econ2 spec)
+    econ4Pend = null; requireSignIn('to buy from the Laurel shelf', ()=>{ const ok = econ4Buy(id).ok; redraw(); if(ok && window.BWArrive) BWArrive.show([{it, kind: 'laurels'}]).then(redraw); else if(ok) showToast(TX('ui.econ4-bought', {name: it.name}), 'good'); /* OPEN1 */ }); })); } // guests sign in first (econ2 spec)
 // the profile card's strip: badges, collection level, stat lines, the showcase card and the Wardrobe button
 function cos2StripHTML(){
   const ctx = cos2Ctx(), prof = COS.profile(), c = COS.load(), defs = getCardDefs(), nB = COS.badgeSlots(ctx), nL = COS.statLineSlots(ctx), open = new Set(COS.statsOpen(ctx).map(s=> s.id));
@@ -55370,7 +55357,7 @@ function cos2AchvChipsHTML(achvId){
 // 2026-12-25 (EXPASYNC5L-2): the shared profile card's Expedition half. Items earned in the Expedition are granted into the cosmetics save (idempotent; COS.grant
 // ignores what is owned), pinned badges come from both games (Expedition ids carry 'ex:'), and the Level chip wears the picked frame.
 function expProgPeek(){ if(typeof BramblewoodExProgress === 'undefined') return null; let raw = null; try{ raw = localStorage.getItem(BramblewoodExProgress.KEY); }catch(e){} return BramblewoodExProgress.parse(raw); }
-function expCosSync(p){ p = p || expProgPeek(); if(!p) return; const owned = COS.load().owned; BramblewoodExProgress.itemsEarned(p).forEach(id=>{ if(!owned[id]) COS.grant(id, 'expedition'); }); } // one read a render, grant only what is missing
+function expCosSync(p){ p = p || expProgPeek(); if(!p) return []; const owned = COS.load().owned; return BramblewoodExProgress.itemsEarned(p).filter(id=> !owned[id] && COS.grant(id, 'expedition')); } // one read a render, grant only what is missing
 function expLook(cat){ const it = COS.item(COS.worn(cat)); return it ? it.glyph : ''; }
 function expLvChipHTML(p){ const n = BramblewoodExProgress.levelOf(p.xp).level, label = TX('ui.ex5-lv', {n});
   return `<span class="cos2-chip ex5-lvchip" role="img" title="${escapeAttr(label)}" aria-label="${escapeAttr(label)}"><span class="ex5-frame" aria-hidden="true">${escapeHtml(expLook('ex-badge-frame'))}</span> <b>${n}</b></span>`; }
@@ -56866,14 +56853,14 @@ function chest1Items(r){
   return out;
 }
 function chest1Play(items){
-  const slots = !!(items && items.slots), moment = !!(items && items.moment); items = (items || []).filter(Boolean); const V = window.FX && window.FX.V;
+  const slots = !!(items && items.slots), moment = !!(items && items.moment), handoff = !!(items && items.handoff); items = (items || []).filter(Boolean); const V = window.FX && window.FX.V;
   if(!items.length || !V || typeof V.chestOpen !== 'function' || fxLevel() === 'none') return Promise.resolve(false);
   const level = reducedMotion() ? 'reduced' : fxAtLeast('high') ? 'high' : fxAtLeast('med') ? 'med' : 'low';
   let unInert = null;
   const play = slots && typeof V.chestSlots === 'function' ? V.chestSlots : V.chestOpen; // 2026-12-19 (package CHEST3): dungeon loot opens a chest of its kind, then its grid of slots that roll and flip by rarity (CHEST2)
   const kinds = {wood: TX('ui.chest3-wood'), iron: TX('ui.chest3-iron'), gilded: TX('ui.chest3-gilded'), bramble: TX('ui.chest3-bramble')};
   const ladder = ROAD_RARITY_STEPS.map(k=>{ const d = rarityDef(k); return {name: _t(d.label), color: d.color}; }); // 2026-12-24 (package CHEST4): the rarity names the slots climb through
-  return play(items, {level, moment, labels: {aria: TX('ui.ar3-chest'), skip: TX('results.tap-to-skip'), collect: TX('results.raid-claim-collect'), kinds, ladder}, onMount: root=>{ unInert = bwInertOthers(root); }})
+  return play(items, {level, moment, handoff, taps: true /* OPEN1 (2027-01-02): three taps open it */, labels: {aria: TX('ui.ar3-chest'), tap: TX('ui.open1-tap'), hold: TX('ui.open1-skip'), skip: TX('results.tap-to-skip'), collect: TX('results.raid-claim-collect'), kinds, ladder}, onMount: root=>{ unInert = bwInertOthers(root); }})
     .then(r=> !!(r && r.shown), ()=> false).finally(()=>{ if(unInert) unInert(); });
 }
 function chest1Stop(){ try{ if(window.FX && FX.V && FX.V.chestStop) FX.V.chestStop(); }catch(e){} }
