@@ -171,7 +171,7 @@ Owner 01-01 21:25: "Bramblewood (BW) Deities, Spirits, and Gods: Always related 
 **The one rule: a holy one is an animal, and keeps to that animal's height.** A frog's holy things are down among the reeds, a monkey's up in the leaves, a mole's under the road. Nobody finds one by looking somewhere their own animal would not.
 
 - **Spirits** belong to one place: a fox spirit to its mossy stone, a snail spirit to its spring. They are the closest and the smallest.
-- **Angels** carry word and help between places. An angel is its animal's whole body plus one pair of pale wings (the one exception to the true body plan).
+- **Angels** carry word and help between places. An angel is its animal's whole body plus one pair of wings, feather or leaf (the one exception to the true body plan).
 - **Gods** belong to a whole kind. They are old, slow and rarely seen whole.
 - **The mark:** every holy one has one thin ring of pale gold light, lying where its kind would see it (a ripple under a frog, a hoop in the leaves, a halo in the grass).
 - **The Ecclesia** is the creatures who organise the asking: shrines, bells, collection bowls. It does not rule the holy ones, and it builds upward, so it misses most of them. Shrines that stand at the right height get answers.

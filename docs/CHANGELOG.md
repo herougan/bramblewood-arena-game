@@ -1,3 +1,10 @@
+## 2027-01-01 Package DEITY1: Bramblewood's gods, spirits and angels are animals (owner 21:25)
+- **Players:** nothing changes in the game yet. Lore and art for the owner to design cards from.
+- **Lore:** one rule, "a holy one is an animal, and keeps to that animal's height" (`docs/lore-bible.md`, DEITY1-1).
+- **Ideas:** eight cards, the Frog Angel first with his line as flavour (`docs/design/deity1/cards.md`).
+- **Art:** six portraits, plus a feathered Monkey Angel (DEITY1-2): `docs/design/deity1/art/`, sheet `contact-sheet.webp`. Nothing in `canonical/cards.json`.
+- **Refers to:** (a) Hollow Knight (small, quiet holy things found at a creature's scale; from memory) · (b) a pantheon with one shared rule reads as one family; invented holy ones only (`docs/knowledge/animal-gods.md`).
+
 ## 2027-01-01 Package ROAD3: The Grotto Keeper and The Savanna Warlord can be beaten as planned
 - **Players, The Grotto Keeper (2-A-4):** won 62 to 68% by the Map reference deck on three fresh seeds (was 53 to 58, target 67.5). Two Common Vampire Bats and a third Pincushion Urchin stand where three hermit crabs did. Same Octopus, same reward, same number of cards. (ROAD3-1.)
 - **Players, The Savanna Warlord (17-8):** won 36 to 42% on three fresh seeds (was 26 to 33, target 40). One Pride Queen of two is a second Howdah Langurs. (ROAD3-2.)
