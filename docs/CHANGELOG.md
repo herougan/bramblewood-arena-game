@@ -11,6 +11,13 @@
 - **Refers to:** (a) Super Auto Pets (two of a kind become one), Slay the Spire (the walk on the map), Balatro (a number that lands) · (b) anticipation and follow-through (Disney), visibility of system status (Nielsen), goal gradient, peak-end rule.
 - **Code:** the EXANIM1 block in `bramblewood-expedition-ui.js` / `.css`; `tools/rogue/exfilm.js` plays both modes by taps and lists every cut. Test: `tests/exanim1-2027-01-02.js`. Design and the table against six games: `docs/design/exanim1-2027-01-02.md`. Decisions EXANIM1-1, -2.
 
+## 2027-01-02 Package OPEN1: you open the chest, and the prize shows what it is (owner 02:53 "Hows pack opening animations for cosmetics? Chest openings?")
+- **Players, chests:** a chest lands and waits for you. Tap once and it strains, twice and it cracks with light in the wood, a third time and it bursts; a better chest shakes harder. Left alone it opens by itself. Hold anywhere to open it at once. All chests: dungeons, map chests, cosmetic packs.
+- **Players, cosmetics:** each of the 27 kinds arrives its own way: a decoration drops on your portrait's head and he looks up, a board frame is nailed round a small board, a foil sweeps over your favourite card, an emote plays itself, a title is written on a ribbon. **Wear it** puts it on at once.
+- **Everywhere:** first clears, achievements, lucky finds, packs, the Laurel shelf, raid titles and Expedition looks. Most were a line of text, two were nothing at all. More than three at once: one arrives, then a shelf of all (OPEN1-2).
+- Odds, prices and loot are unchanged. Reduced motion and Effects None show the finished picture; a tap ends a scene, a hold shows everything.
+- **Code:** `bramblewood-arrive.js` (read after the first screen, no picture files), `FX.V.chestOpen({taps, handoff})`, `FX.V.holdAnywhere`, `cos2WearNow`. Test `tests/open1-2027-01-02.js`; films and sheets `docs/screens/open1/`.
+- **Refers to:** (a) Clash Royale (the chest you tap) and Pokemon TCG Pocket (the pack in the hand) · (b) the hand does the opening; a reward is shown in use, not as an icon.
 ## 2027-01-02 Package ROAD4: Hyena Chorus is a pack of hyenas again
 - **Players, Hyena Chorus (17-2):** four Spotted Hyenas come at you behind a War Panther. The hyena led before and no other stood in the deck. Won 85 to 87% by the Map reference deck on three seeds (was 72 to 78, target 85). Same reward. (ROAD4-1.)
 - **Players, Zebra Stampede (17-1):** two Springboks run with the zebra that leads, in place of two more zebras, so the fight shows one new skill, Revenge. Won 91 to 93% (target 90).
