@@ -3162,6 +3162,18 @@ R({id:'story-stage', stage:'screen', inGameHook:'playDialogue(id, {stage:true}) 
 })(); }catch(e){ (window.BWREEL_BAD=window.BWREEL_BAD||[]).push("story.js"+": "+e.message); }
 try{ (function(){
 (function(){
+const R = FXLAB.register, BG = window.STORYFX_BG || {};
+const play = (ctx, kind, v, bg, small)=> new Promise(done=>{ const S = window.StoryFx; if(!S) return done(); const h = document.createElement('div'); h.style.cssText = small ? 'position:absolute; z-index:9; left:50%; top:50%; width:min(360px, 92%); transform:translate(-50%, -50%);' : 'position:absolute; z-index:9; inset:0; overflow:hidden; background:#14100c;'; ctx.root.appendChild(h);
+  let m, c; if(small){ c = S.card(h, kind, {bg: BG[bg], v}); m = c; } else { const b = document.createElement('div'); b.className = 'sty-stg-bg'; b.style.cssText = 'position:absolute; background-repeat:no-repeat; image-rendering:pixelated;' + (bg ? `background-image:url(${BG[bg]})` : ''); h.appendChild(b); m = S.mount(h, kind, {bg: b, v}); }
+  const N = small ? 2 : 6; for(let i = 0; i < N; i++) setTimeout(()=> m.cue(i, N), i*1700); setTimeout(()=>{ if(c) c.m.stop(); else m.stop(); h.remove(); done(); }, 14000); });
+[['comet', 'Night sky: wish on the comet', '', ''], ['algae', 'Shining algae: draw in the waves', '', ''], ['flies', 'Fireflies: they come, then show the way', '', 'm8'], ['sand', 'Sandstorm: wipe it off the painting', '', ''], ['echo', 'Echo: call, and old bones answer', '', 'msf'], ['fire', 'Fire: feed it the letters', '', 'm24'], ['lantern', 'Snow and lantern: the dry bed', '', 'mt'],
+ ['quake', 'Earthquake: stamp', '', 'm3', 1], ['build', 'Building site: let the beam go', '', 'mbk', 1], ['bridge', 'A bridge goes up: lay a plank', '', 'mbs', 1], ['dry', 'The dry river: squeeze the cloud', '', '', 1], ['rain', 'Rain that stops: tip the leaf', '', 'my', 1],
+ ['dry', 'Dry river with lily pads', 'pad', '', 1], ['fire', 'Soup over the fire', 'soup', 'mb', 1], ['echo', 'Echo in a plain cave', 'plain', 'm4', 1], ['algae', 'Light under the kelp', 'deep', 'mkf', 1], ['sand', 'Storm over the dunes', 'plain', 'md', 1], ['lantern', 'Quiet snow', 'plain', 'mt', 1]].forEach(([k, name, v, bg, small])=>
+  R({id: 'fun-storyfx1-' + k + (v ? '-' + v : ''), name, area: 'story', trigger: 'a story talk (Codex, Maps, Story so far)', stage: 'screen', inGameHook: small ? 'BramblewoodStory2.play: StoryFx.card' : 'StoryUI.stage opts.fx: StoryFx.mount', variants: [{key: 'SF' + (small ? 'S' : 'B') + k[0].toUpperCase() + k[1] + (v ? v[0] : ''), label: small ? 'strip' : 'behind the speakers', play: ctx=> play(ctx, k, v, bg, small)}].concat(small && !v ? [{key: 'SFF' + k[0].toUpperCase() + k[1], label: 'whole screen', play: ctx=> play(ctx, k, v, bg)}] : [])}));
+})();
+})(); }catch(e){ (window.BWREEL_BAD=window.BWREEL_BAD||[]).push("storyfx1.js"+": "+e.message); }
+try{ (function(){
+(function(){
 const R = FXLAB.register, A = ()=> window.FX && window.FX.A, foe = (ctx, i)=> ctx.board.foe[i == null ? 1 : i], mine = (ctx, i)=> ctx.board.mine[i == null ? 1 : i];
 const cue = k=>{ try{ SoundKit[k] && SoundKit[k](); }catch(e){} };
 const rings = (ctx, color)=>{ if(typeof tf20Ring !== 'function') return; [mine(ctx, 0), foe(ctx, 0), mine(ctx, 2), foe(ctx, 2)].forEach((el, i)=> tf20Ring(el, color, 90*(i >> 1) + 40*(i & 1))); };
