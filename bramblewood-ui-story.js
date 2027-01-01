@@ -576,7 +576,7 @@ S.stage = function(lines, opts){
     };
     (host || document.body).appendChild(el);
     if(!host) document.body.classList.add('sty-staging');
-    const fx = opts.fx && root.StoryFx ? root.StoryFx.mount(scene, opts.fx, {bg: q('.sty-stg-bg'), before: q('.sty-vig'), under: el, label: opts.fxLabel, onToy: opts.onToy, lines: opts.fxLines || lines.length}) : null; st.fx = fx; // 2027-01-02 (STORYFX1): the living picture behind the speakers and its one toy (bramblewood-storyfx.js)
+    const fx = opts.fx && root.StoryFx ? root.StoryFx.mount(scene, opts.fx, {bg: q('.sty-stg-bg'), before: q('.sty-vig'), under: el, v: opts.fxV, pic: opts.fxPic, label: opts.fxLabel, onToy: opts.onToy, lines: opts.fxLines || lines.length}) : null; st.fx = fx; // 2027-01-02 (STORYFX1): the living picture behind the speakers and its one toy (bramblewood-storyfx.js)
     el.addEventListener('click', e=>{ if(!(e.target && e.target.closest && e.target.closest('.sty-stg-skip'))) tap(); });
     q('.sty-stg-skip').addEventListener('click', e=>{ e.stopPropagation(); end(true); });
     document.addEventListener('keydown', onKey, true); document.addEventListener('visibilitychange', onVis);
