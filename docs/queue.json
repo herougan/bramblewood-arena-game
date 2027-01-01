@@ -4648,6 +4648,20 @@
    "updated": "2027-01-01T10:33:50",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "RELFIX2",
+   "kind": "package",
+   "branch": "RELFIX2-m",
+   "worktree": "/home/claude/wt-RELFIX2-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T10:35:28",
+   "updated": "2027-01-01T10:35:28",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

@@ -2688,43 +2688,10 @@ const SKILL_DEFS = [
     },
     apply:(e,v)=>{ Object.assign(e, p.build(v)); },
   })),
-  // On Death: Spawn (2026-09-21 bug-report pass, "The on triggers of Bee Drone and Scraper of
-  // Skies are not visible in the edit card option"): effects.onDeathSpawn is a real, working,
-  // already-shipped mechanic — Scraper of Skies carries it, complete with its own dedicated
-  // "refill the exact slot the dying card vacated, then let the flanks fall toward center"
-  // placement (see bramblewood-engine.js's deferred `spawns` batch, resolved AFTER the round's
-  // whole death-filter pass) — but the field never got a "+ Add Skill" row of its own. It predates
-  // the generic Custom Triggers system (On Death + a "Spawn card(s)" action cover the same
-  // trigger timing) but is kept as its OWN dedicated skill row here rather than migrated onto the
-  // generic trigger builder: the generic spawnCard action always appends to a flank's END the
-  // instant its trigger fires, with no awareness of "wait for the death-filter pass, then refill
-  // the vacated slot" — routing On Death: Spawn through it would trade that careful placement for
-  // a plain append, a real (if subtle) behavior change nobody asked for. A 'cardCount' row kind (a
-  // card-name dropdown + a count, the same shape actionFieldsHTML's own Spawn card(s) field
-  // already uses) is enough to make it editable without touching the engine.
-  //
-  // On Attacked: Spawn — REMOVED as its own skill row (2026-09-21, "Make consistent the
-  // abilities... remove On Attacked: Spawn to the trigger system"). Unlike On Death: Spawn above,
-  // effects.onAttackedSpawn had no special placement timing of its own beyond what the generic
-  // spawnCard action already does when paired with the On Attacked trigger (insert into
-  // flankOrShorter of the triggering card's own row — the exact-adjacent-index placement it used
-  // to do was itself the one inconsistency, since no other spawn-on-trigger card got that
-  // treatment) — and the front end's spawn-landing VFX (the bee-themed touch-down, the
-  // jump-from-the-spawner entrance) already keys off `cause:'triggerSpawn'` exactly the same way
-  // it keys off `cause:'onAttackedSpawn'` (see arena_app.js's resolveRound live-reflow and
-  // pendingEntranceOrigins), so nothing was actually gained by keeping it special-cased. Bee
-  // Drone/Scraper of Skies/Colony (the only 3 cards using it) are migrated to a plain
-  // `effects.triggers` entry — {on:'onAttacked', do:'spawnCard', defId, count} — same as any other
-  // "On X, spawn a card" ability now authors. The engine keeps honoring a legacy
-  // effects.onAttackedSpawn field if one is ever present (backward-compat, same convention as
-  // effects.missile after the Arrow N migration), but the editor can no longer produce it.
-  // Renamed 2026-09-30 (per explicit request: "In Evergreen section - no trigger should be
-  // mentioned... why is 'On Death' there. remove it. The explanation should just be Bundled
-  // trigger + action shorthand"): this was the one evergreen whose LABEL itself named a trigger
-  // ("On Death: Spawn") — every other entry in this list (Gash, Earthquake, Skyfall, Rally's old
-  // slot, Esprit...) keeps its trigger out of the visible name and only explains the timing in
-  // its description, same convention "Progeny" now follows. Data field (effects.onDeathSpawn) and
-  // all engine behavior are unchanged — display-only rename.
+  // On Death: Spawn (2026-09-21): effects.onDeathSpawn keeps a skill row of its own ('cardCount': a card and a count) and is not moved to Custom Triggers: the engine
+  // refills the slot the dying card left, after the round's whole death pass, while the generic spawnCard action appends at the flank's end the moment it fires.
+  // On Attacked: Spawn has no row any more (2026-09-21, "Make consistent the abilities"): its cards carry {on:'onAttacked', do:'spawnCard', defId, count}; the engine
+  // still honours an old effects.onAttackedSpawn. 2026-09-30 (explicit request): the label names no trigger, like every evergreen; field and engine unchanged.
   {
     key:'onDeathSpawn', category:'evergreen', label:'Progeny', kind:'cardCount',
     desc:v=> `When it dies, ${(v&&v[1])||1}× ${(v&&v[0])?cardName(v[0]):'(pick a card)'} take its place.`, // 2026-10-16 skill audit: plain words
@@ -17782,66 +17749,11 @@ function spendRaidPoint(cost){
   storeRaidTicketBox(s);
   return true;
 }
-// Card leveling (0→10) (2026-09-18, Epic B). Stat curve: ACCELERATING, per the roadmap's own
-// framing ("mobile card games usually accelerate...to make level 10 feel like a real
-// milestone") — +6% per level plus a small quadratic kicker, landing at exactly +100% (double
-// stats) at level 10: multiplier(L) = 1 + 0.06*L + 0.004*L². Applies to attack/health only,
-// never cost/wait — baked into getCardDefs() below (which also floors each boosted stat at
-// base+level so a low-stat card's early levels are never rounded away to nothing), the one
-// existing choke point already used by the Codex/deck-editor/engine, rather than a separate
-// lookup every call site would need to remember. Known limitation (documented, not silently
-// papered over): stats are still looked up
-// per-defId in one shared table, so a leveled card's boost isn't scoped away from an AI
-// opponent who happens to field the exact same card (DEFAULT_DECK's fixed 8-card roster) — a
-// real design question for the next pass, not something this session's engine architecture
-// supports cleanly without deeper per-owner stat plumbing.
-// Rebalanced 2026-09-23 (batch #27) — the original curve below is kept ONLY as a documented
-// historical record of a real, data-confirmed balance bug, not as dead code to resurrect:
-//   OLD: return 1 + 0.06*L + 0.004*L*L;  (2.0x stats at level 10)
-//   OLD floor in getCardDefs(): Math.max(1, base+lvl, Math.round(base*mult))  (+1 flat per level)
-// A engine-level simulation (bramblewood-engine.js's own simulateOneMatch, 300-400 games per
-// matchup, mirror decks differing only by level) found the OLD curve was catastrophically broken:
-// a level 0 vs level 1 mirror match — a SINGLE level-up, nominally a 6.4% stat multiplier — won
-// ~98% of games for the leveled side, because the flat "+1 per level" floor (added to guarantee a
-// 1-attack card's level-up is visible) actually dominated the percentage curve for the median card
-// on the real 244-card roster (median attack is 4, health 12 — a flat +1/level floor overtakes a
-// 6.4%-a-level percentage curve immediately, not just for the low-stat edge case the comment
-// assumed it was scoped to). The code's own prior comment claimed the percentage curve "dominates
-// once base stats are big enough" — empirically false for the actual roster.
-// The deeper finding, unaffected by the floor bug: this combat engine's attrition dynamics
-// compound a uniform deck-wide stat boost hard — even a conservative, floor-free 30%-at-max-level
-// curve alone still won ~100% of mirror games by level 5+ in the same simulation. That's a
-// structural property of a system where more health survives more exchanges and more attack ends
-// them faster, both compounding per unit across a whole deck, not something a gentler percentage
-// alone fixes. Since there is currently no live player-vs-player deck matchmaking (Online Raid is
-// solo-vs-fixed-boss; the "Async Arena" PvP concept is still unbuilt per the roadmap), a real power
-// swing across levels is presently a PvE progression-power-fantasy question, not a competitive-
-// fairness one — but flagging clearly for Jay: if real deck-vs-deck PvP ever ships, a fully-leveled
-// deck will still be a heavy, near-deterministic favorite over an unleveled one under ANY curve
-// this shape, and that would need either level-aware matchmaking, a ranked-mode level cap, or an
-// intentionally much flatter curve at that point — not something this fix alone resolves.
-// A second sim pass tried keeping a SMALL additive floor (capped +2, phased in from level 5) on
-// top of a gentler 30%-at-max curve — it still won 99-100% of mirror games by level 8, barely
-// better than the original bug. A third pass, an even smaller +1-at-level-8+ floor on top of a
-// 15%-at-max curve, STILL jumped straight to 98-99% at level 8-10 (vs. 87.7% for the same curve
-// with no floor at all). That's the real, load-bearing finding: this engine's per-unit attrition
-// compounding is sensitive enough that ANY uniform additive bonus across a whole deck — even +1,
-// even only in the last 2-3 levels — reliably tips a mirror match to near-deterministic, no matter
-// how gentle the percentage curve underneath it is. So this fix drops the additive floor entirely
-// rather than trying to shrink it further; a percentage-only curve is the only shape that stayed
-// in a sane range (a real edge, not a coin-flip-breaker) all the way up to full investment.
-// Final curve, chosen from the sim sweep: 15% total stat increase at level 10 produced 87.7% win
-// rate for a fully-maxed mirror deck (a strong, worthwhile-feeling investment, not a guaranteed
-// win) and 62.7% at level 5 (a real but modest edge partway through) — the best balance found
-// between "leveling matters" and "leveling doesn't break the game," given how hard this specific
-// combat system amplifies any deck-wide edge.
-// Trade-off accepted, and flagged rather than silently absorbed: because there's no additive
-// floor anymore, a very low base stat (attack 1-2) may show literally no numeric change on some
-// individual levels (15% of 2, rounded, doesn't move until several levels in) — the level BADGE
-// still updates on every level-up regardless, so the investment is never invisible, just not
-// always reflected in the printed number that specific level. Re-verified via the same simulation
-// harness (bramblewood-engine.js's simulateOneMatch, 300 games/matchup, mirror decks differing
-// only by level) after landing on this final curve.
+// Card leveling (0→10) (2026-09-18, Epic B; rebalanced 2026-09-23, batch #27). Attack and Health only, never cost or Wait, put on in getCardDefs() below, the one
+// place the Codex, the deck editor and the engine all read. Why a percentage and no flat "+1 a level": in mirror decks over 300-400 games one level of the old curve
+// (1 + .06L + .004L², at least +1 a level) won about 98%, and even +1 at levels 8-10 only won 98-99%; any flat bonus across a whole deck decides the match. 15% at
+// level 10 won 87.7%, at level 5 62.7%. Accepted: a stat of 1-2 shows no change on some levels (the level badge does). In real deck-vs-deck PvP a full deck stays
+// the heavy favourite under any such curve (matchmaking or a level cap's work). The long version: git show 8b7d8c9bd:arena_app.js.
 function levelStatMultiplier(level){
   const L = Math.max(0, Math.min(10, level||0));
   return 1 + 0.01*L + 0.0005*L*L; // legacy curve, kept for callers outside getCardDefs (autobattler power)
@@ -34062,6 +33974,7 @@ ${fogHTML}
   fxHook('mapShown', conquestShaderHost(), map, document.getElementById('conquestCanvas'), progress); // map ambience, day/night, node states, coming-back moments (FX.E, 2026-10-15)
   { const arrive = ()=>{ try{ if(window.BramblewoodWorld && conquestSelectedMap === map.id) BramblewoodWorld.arrive(map, conquestShaderHost(), document.getElementById('conquestCanvas')); }catch(e){} }; if(typeof bwLateIn === 'function' && !bwLateIn(['screens'])) bwLateAll('screens').then(arrive, ()=>{}); else arrive(); } // OPT17: the map waits for no late file; 2026-11-13 (package UIFX2): the place's season, the travel beat from the last map, its ambient (bramblewood-ui-world.js)
   pl2MapViewed(); // PL2 (2026-10-25): XP won elsewhere fills here
+  if(map.id === 'mtut' && loadTutorialDone() && !loadTutorial2Done() && !adminModeEnabled && !conquestLayoutEdit) guideToTutorial2(); // 2027-01-01 (RELFIX2): a player who left before the guide spoke came back to two badges and no word
   try{ jumperArrivals(map, document.getElementById('conquestCanvas')); }catch(e){} // a jumper landing on the trail (2026-10-16)
   if(adminModeEnabled) wireMapLayoutEditor(map, body);
   if(!tutPhase && !conquestLayoutEdit && map.id !== 'm1') pzCall('pzMapMount', map, mainEl.querySelector('#conquestCanvas'), body); // 2026-12-25 (package PUZZLE2): glints and riddle stops (Map 0 has none)
@@ -37229,10 +37142,11 @@ function startTutorialMatch(stage, arrangedIds, opts){
   if(matchState.pendingLeaderId){ const m = matchState; setTimeout(()=> tutorialLeaderJoin(m), 1100); }
 }
 function guideToTutorial2(){
-  let tries = 0;
+  if(guideToTutorial2.on) return; guideToTutorial2.on = true; let tries = 0; // 2027-01-01 (RELFIX2): asked at every look at the tutorial map (renderConquest), once at a time; it waits for a window
   const go = ()=>{
-    const el = document.querySelector('.map-node[data-nodekey="tutorial2"]');
-    if(!el){ if(++tries < 12) setTimeout(go, 300); return; }
+    const el = document.querySelector('.map-node[data-nodekey="tutorial2"]'), off = matchState || currentTab !== 'play' || loadTutorial2Done() || conquestSelectedNodeKey === 'tutorial2' || (coachOpen && coachOpen.tip.id === 'go-tutorial2');
+    if(!off && (!el || storyWindowUp()) && ++tries < 60){ setTimeout(go, 300); return; }
+    guideToTutorial2.on = false; if(off || !el || storyWindowUp()) return;
     try{ showCoachTip({id:'go-tutorial2', action:true, gate:true, ring:true, text:TX('coach.tap-t-2-then-press-fight') /* 2026-10-23 (TU2): Tutorial II reads T-2 */, anchor:()=> document.querySelector('.map-node[data-nodekey="tutorial2"]')}, el); }catch(e){}
     // 2026-10-12 (10:57, user: "it should ask you to click twice. The play button should also be highlighted, out of the
     // darkness"): once Part 2 is selected, the second tap is the Fight button, lit in the spotlight.
@@ -47667,41 +47581,11 @@ function renderBoard(opts){
   try{ fogSyncLayer(m); }catch(e){} // 2026-10-21 (package FOG): the drifting mist over the out-of-reach enemy columns
   return { hadNewEntrants };
 }
-// Battlefield "zoom out to fit" (2026-09-17, per explicit request: "When the field is full,
-// help me 'zoom out' to see the entire battlefield" + "there is this 'reset of perspective'
-// every turn"). Previously a full row just scrolled horizontally once it had more cards than
-// fit (see .board-row's overflow-x:auto) — which meant re-centering/scrolling back to whatever
-// you'd scrolled to, and every renderBoard() call rebuilds both rows' innerHTML from scratch,
-// which resets scrollLeft back to 0 every single time (that's the "reset of perspective": any
-// manual scroll a player did was silently thrown away by the very next event's re-render).
-// Scaling the battlefield down to fit removes the need to scroll at ALL in the common case, so
-// there's no scroll position left to lose — both rows always show their full width, just
-// visually smaller when the field is crowded, same scale on both sides so columns still line
-// up. Called at the end of every renderBoard() — the same single reconciliation function every
-// field disturbance already goes through — so this never needs a separate call site of its own.
-//
-// Bugfix (2026-09-17 follow-up, "cards still teleport all over the place quite regularly"): the
-// scale transform is applied to .battlefield (the shared ancestor of both rows), NOT to
-// #rowEnemy/#rowMine directly. Those two elements are GSAP Flip's `position:relative`
-// containing block for every card it temporarily switches to `position:absolute` during a
-// reflow — a transform mutated by plain JS on that SAME element, independent of Flip's own
-// tracking, is exactly the situation Flip's absolute-positioning math can't reliably follow: a
-// live diagnostic (sampling a card's on-screen rect every animation frame through a busy round)
-// showed cards snapping ~40px the moment a Flip tween "finished" and Flip restored the card to
-// normal flow, and multiple renderBoard() calls landing within milliseconds of each other (a
-// multi-kill round) could compound that into a large, visible jump. .battlefield sits one level
-// above both rows and is never itself a Flip containing block (#rowEnemy/#rowMine intercept
-// that role for their own card children first), so scaling it is completely invisible to Flip's
-// math — the zoom can change at any point, including mid-tween, without perturbing a single
-// card's own animation.
-// Battlefield camera state (2026-09-22, feedback batch items 3/4/5/8 — see fitBattlefieldZoom's
-// own long comment for the full picture). battlefieldPanX is the CURRENT horizontal camera
-// offset in real screen px, layered on top of the zoom-to-fit scale; it's driven by two
-// different sources sharing this one value and one clamp — a direct user drag
-// (wireBattlefieldPan below) and the round-replay auto-follow helper (panCameraToShowUid,
-// called from resolveRound()) — so item 3's "recenter once the action's done" and item 4's
-// "recenter after you let go" both end up being the exact same recenterBattlefieldPan() call,
-// not two parallel mechanisms that could drift out of sync with each other.
+// Battlefield "zoom out to fit" (2026-09-17, explicit request): a full row used to scroll, and every renderBoard() rebuild threw the scroll away. Both rows are
+// scaled to fit instead, by one scale, so columns line up. Called at the end of every renderBoard(). The scale sits on the shared ancestor, never on #rowEnemy /
+// #rowMine: those are GSAP Flip's containing blocks for its absolute cards, and a transform Flip does not track made cards jump about 40 px as a tween ended.
+// Camera (2026-09-22): battlefieldPanX is the sideways offset in screen px on top of the scale, shared by the player's drag (wireBattlefieldPan) and the
+// replay's follow (panCameraToShowUid), with one clamp and one way back (recenterBattlefieldPan).
 let battlefieldPanX = 0;
 let battlefieldPanMaxX = 0;
 let battlefieldScale = 1;
@@ -66541,6 +66425,8 @@ function syncCommunityTabs(tab){
 function homeNextFight(){
   try{
     const p = loadConquestProgress();
+    // 2027-01-01 (RELFIX2): between the two lessons the next fight is Tutorial II. The village offered Map 0's first fight, whose road is still shut (a new player who went home after the first lesson stood before it)
+    if(loadTutorialDone() && !loadTutorial2Done() && !p.completed.some(id=> !/^mtut:/.test(id))){ const t = findConquestNode('mtut', 'tutorial2'); if(t) return {map: CONQUEST_MAPS.find(m=> m.id === 'mtut'), node: t.node, stops: [t.node], done: 0}; }
     for(const map of mainConquestMaps()){ if(!isMapUnlocked(map, p)) continue; // the road's own maps, in road order (never a side map or a daily dungeon)
       const vis = map.nodes.map((n, k)=> ({n, k})).filter(x=> x.n.kind !== 'tutorial' && isNodeVisible(map, x.n, x.k, p));
       const at = vis.findIndex(x=> !p.completed.includes(conquestNodeId(map.id, x.n.key)));
@@ -66727,12 +66613,12 @@ function villageLevel(){
 }
 function homeVillageHTML(rejoin){
   const nf = homeNextFight(), n = nf && nf.node, hour = villageNight() ? 'night' : currentTimeOfDay(); let face = '⚔️', cost = 0, can = true, act;
-  if(nf){ cost = n.virtual || n.pro ? 0 : fightEnergyCost(nf.map, n); can = currentEnergy() >= cost; face = n.icon || face;
+  if(nf){ cost = n.virtual || n.pro || n.kind === 'tutorial' ? 0 : fightEnergyCost(nf.map, n); can = currentEnergy() >= cost; face = n.icon || face;
     try{ const id = conquestDeckFree(nf.map, n) || n.pro || n.leaders || n.leaderId || LEADER_KINDS.includes(baseKind(n.kind || 'skirmish')) ? skirmishLeadersOf(n, nf.map.id)[0] || nodeShowcaseId(n) : null, d = id && getCardDefs()[id]; if(d && d.art) face = cardIcoHTML(d); }catch(e){} }
   if(rejoin) act = `<button type="button" class="vl-go" id="homeRejoinBtn">${escapeHtml(_t('Continue'))} ▶️</button>`;
   else if(nf) act = `<button type="button" class="vl-go" id="homeFightBtn" data-energy-cost="${cost}"${can ? '' : ' aria-disabled="true"'} aria-label="${escapeAttr(_t('Fight') + ' · ' + cost + '⚡')}">${escapeHtml(_t('Fight'))} ⚔️</button>`; // the cost is put on it from data-energy-cost, as on every Fight
   else act = `<button type="button" class="vl-go" data-hometab="play">${escapeHtml(_t('Play'))} ⚔️</button>`;
-  const small = rejoin ? '' : nf ? TX('ui.vl-at', {n: mapNumberOf(nf.map.id), i: nf.done + 1, m: nf.map.nodes.filter(x=> x.kind !== 'tutorial').length}) : '', name = rejoin || (nf ? n.name : 'Road');
+  const small = rejoin ? '' : nf && n.kind === 'tutorial' ? _t(nf.map.name) : nf ? TX('ui.vl-at', {n: mapNumberOf(nf.map.id), i: nf.done + 1, m: nf.map.nodes.filter(x=> x.kind !== 'tutorial').length}) : '', name = rejoin || (nf ? n.name : 'Road');
   return `<div class="vl vl-${hour}"><div class="vl-view"><div class="vl-world"></div></div><button type="button" class="vl-plate" id="vlAge" aria-haspopup="dialog">${escapeHtml(TX('ui.vl-age-' + villageState().stage))}</button>
     <section class="vl-dock" aria-label="${escapeAttr(TX('ui.uiux1c-next'))}"><span class="vl-foe" aria-hidden="true">${face}</span><p>${small ? `<small>${escapeHtml(small)}</small>` : ''}<b>${escapeHtml(name || '')}</b></p>${act}</section></div>`;
 }

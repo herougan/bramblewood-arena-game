@@ -1282,6 +1282,7 @@ ${fogHTML}
   fxHook('mapShown', conquestShaderHost(), map, document.getElementById('conquestCanvas'), progress);
   { const arrive = ()=>{ try{ if(window.BramblewoodWorld && conquestSelectedMap === map.id) BramblewoodWorld.arrive(map, conquestShaderHost(), document.getElementById('conquestCanvas')); }catch(e){} }; if(typeof bwLateIn === 'function' && !bwLateIn(['screens'])) bwLateAll('screens').then(arrive, ()=>{}); else arrive(); }
   pl2MapViewed();
+  if(map.id === 'mtut' && loadTutorialDone() && !loadTutorial2Done() && !adminModeEnabled && !conquestLayoutEdit) guideToTutorial2();
   try{ jumperArrivals(map, document.getElementById('conquestCanvas')); }catch(e){}
   if(adminModeEnabled) wireMapLayoutEditor(map, body);
   if(!tutPhase && !conquestLayoutEdit && map.id !== 'm1') pzCall('pzMapMount', map, mainEl.querySelector('#conquestCanvas'), body);
@@ -1560,6 +1561,22 @@ function tutorialPlainDeck(deck, st){ const out = {};
   Object.entries(deck || {}).forEach(([id, n])=>{ let o = null; try{ o = tutorialLevel0Def(id); }catch(e){ o = null; }
     if(o){ matchDefsOverlay[o.id] = o; out[o.id] = (out[o.id] || 0) + n; } else out[id] = (out[id] || 0) + n; });
   return out; }
+function guideToTutorial2(){
+  if(guideToTutorial2.on) return; guideToTutorial2.on = true; let tries = 0;
+  const go = ()=>{
+    const el = document.querySelector('.map-node[data-nodekey="tutorial2"]'), off = matchState || currentTab !== 'play' || loadTutorial2Done() || conquestSelectedNodeKey === 'tutorial2' || (coachOpen && coachOpen.tip.id === 'go-tutorial2');
+    if(!off && (!el || storyWindowUp()) && ++tries < 60){ setTimeout(go, 300); return; }
+    guideToTutorial2.on = false; if(off || !el || storyWindowUp()) return;
+    try{ showCoachTip({id:'go-tutorial2', action:true, gate:true, ring:true, text:TX('coach.tap-t-2-then-press-fight')  , anchor:()=> document.querySelector('.map-node[data-nodekey="tutorial2"]')}, el); }catch(e){}
+    let n = 0; const watch = setInterval(()=>{ n++;
+      if(matchState || currentTab !== 'play' || n > 300){ clearInterval(watch); return; }
+      const fb = document.getElementById('cnpFightBtn'), panel = document.getElementById('conquestNodePanel');
+      if(fb && panel && !panel.hidden && conquestSelectedNodeKey === 'tutorial2' && !fb.classList.contains('coach-anchor')){
+        clearInterval(watch); try{ hideCoachTip(); showCoachTip({id:'go-tutorial2b', action:true, gate:true, text:TX('coach.press-fight'), anchor:()=> document.getElementById('cnpFightBtn')}, fb); }catch(e){} }
+    }, 200);
+  };
+  setTimeout(go, 900);
+}
 function rel3MomentOn(){ return tutorialRewardPopPending || !!document.querySelector('.is-first-deck .tr-moment'); }
 function tutorialCopyLevel0(id){
   try{ if(!copyModelOn()) return; const a = myCardCopies[id] || [], c = a[a.length - 1]; if(!c) return;
