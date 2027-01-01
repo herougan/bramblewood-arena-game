@@ -4998,6 +4998,20 @@
    "updated": "2027-01-01T20:02:38",
    "last_log_line": "A software-drawn browser on a shared two-core machine: compare the columns, not the numbers with a phone.",
    "review": ""
+  },
+  {
+   "id": "ROAD3",
+   "kind": "package",
+   "branch": "road3",
+   "worktree": "/home/claude/wt-balroad17",
+   "agent": "",
+   "brief": "/home/claude/briefs/road3.md",
+   "log": "docs/balance/road3-log-2027-01-01.md",
+   "status": "running",
+   "started": "2027-01-01T20:14:40",
+   "updated": "2027-01-01T20:14:40",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
