@@ -37,7 +37,7 @@ const noteOn = (id, m)=> new RegExp(`2026-12-\\d\\d \\((SKMAP1-CARDS, owner 12-1
 const famOf = m=> { const top = parent[m] || m; return [m, top].concat(Object.keys((POOLS[top] || {}).submaps || {})); };
 const listedLater = (m, id)=> famOf(m).some(x=> ADDS.some(([am, aid])=> am === x && aid === id) || noteOn(id, x));
 const placedNote = id=> /2026-12-\d\d \((SKMAP1-CARDS, owner 12-12 01:56|SKMAP2-CARDS, owner table 12-13|BIOAUDIT1)\)[^.]*(placed on the \w+ list|placed from no list|takes [^.]*place on)/.test((by[id] || {}).creatorNote || '');
-const liveNow = id=> !!(by[id] && by[id].source && !by[id].awaitingSource && !by[id].unattainable && (placedNote(id) || ADDS.some(([, aid])=> aid === id)));
+const liveNow = id=> !!(by[id] && by[id].source && !by[id].awaitingSource && !by[id].unattainable && (by[id].source.kind === 'clan' /* 2027-01-01 (DATAFIX1): a clan booster's own card (SUBDROP1-2) */ || placedNote(id) || ADDS.some(([, aid])=> aid === id)));
 const POOLS = J('canonical/map-pools.json').maps, DELIV = J('canonical/skill-delivery.json'), CN = J('canonical/claude-new-cards.json');
 const LMP = require(path.join(ROOT, 'tools', 'lib_map_pools.js'));
 const isRanged = c=> Object.keys(c.effects || {}).some(k=> DELIV.delivery[k] === 'ranged' || (DELIV.swing || []).includes(k));

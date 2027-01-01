@@ -7800,5 +7800,7 @@
  "Set complete": "Set lengkap",
  "{n} of them open a {pack} in the Shop.": "{n} buah membuka {pack} di Toko.",
  "Enough for a {pack}: open it in the Shop.": "Cukup untuk {pack}: buka di Toko.",
- "{pack}: trade {token} for it in the Shop": "{pack}: tukar dengan {token} di Toko"
+ "{pack}: trade {token} for it in the Shop": "{pack}: tukar dengan {token} di Toko",
+ "{n} tokens of a clan open its booster: {cards} cards found in no other pack.": "{n} token satu klan membuka boosternya: {cards} kartu yang tak ada di paket lain.",
+ "The Burrowing Owl waits in Ambush. Which wolves still stand after the round?": "Burung Hantu Liang menunggu menyergap. Serigala mana yang masih berdiri setelah ronde?"
 }

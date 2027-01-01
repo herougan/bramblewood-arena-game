@@ -7800,5 +7800,7 @@
  "Set complete": "Set completo",
  "{n} of them open a {pack} in the Shop.": "Con {n} apri al negozio: {pack}.",
  "Enough for a {pack}: open it in the Shop.": "Abbastanza per: {pack}. Aprila al negozio.",
- "{pack}: trade {token} for it in the Shop": "{pack}: scambiala con {token} al negozio"
+ "{pack}: trade {token} for it in the Shop": "{pack}: scambiala con {token} al negozio",
+ "{n} tokens of a clan open its booster: {cards} cards found in no other pack.": "{n} gettoni di un clan aprono la sua busta: {cards} carte assenti dalle altre bustine.",
+ "The Burrowing Owl waits in Ambush. Which wolves still stand after the round?": "La Civetta delle tane attende in agguato. Quali lupi restano in piedi dopo il turno?"
 }

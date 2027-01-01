@@ -116,7 +116,7 @@ function put(e, P, pid, id, slot, ev){ const pl = P[pid]; e.debugSpawnCard(P, so
   put(e, P, 1, 'ke-twinw'); ok(Q.atk === 5, 'a Wolf and its twin token: nothing'); }
 { const {e, P} = mk(); const Q = put(e, P, 1, 'ke-esp', 0); const egg = put(e, P, 1, 'egg-bug', 1); egg.wait = 1; const a0 = Q.atk; const ev = []; e.resolveCombat(P, so, {}, ev, 1);
   const into = defs[egg.defId]; const kin = (into.archetypes||[]).includes('Insect'); ok(Q.atk === a0 + (kin ? 1 : 0), `a hatched egg counts for Esprit when it shares the type (${into.id}, ${kin})`); }
-{ const swarm = base['swarm-matriarch']; ok(swarm && swarm.effects.esprit && (swarm.archetypes||[]).includes('Insect'), 'Swarm Matriarch still has Esprit (Insect)'); }
+{ const swarm = base['swarm-matriarch']; ok(swarm && !swarm.effects.esprit && swarm.effects.swarm && (swarm.archetypes||[]).includes('Insect'), 'Swarm Matriarch (Insect): Swarm instead of Esprit'); } // 2027-01-01 (DATAFIX1): FUN2-1 took Esprit and Offspring off it
 
 // ---- 8. App: skills, icons, short text, chips, log lines, VFX, FUTURE_MAPS, screen shake
 { const src = fs.readFileSync(path.join(__dirname, '..', 'arena_app.js'), 'utf8');

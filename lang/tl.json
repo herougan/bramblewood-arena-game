@@ -7799,5 +7799,7 @@
  "Set complete": "Kumpleto ang set",
  "{n} of them open a {pack} in the Shop.": "{n} nito ang magbubukas ng {pack} sa Tindahan.",
  "Enough for a {pack}: open it in the Shop.": "Sapat na para sa {pack}: buksan ito sa Tindahan.",
- "{pack}: trade {token} for it in the Shop": "{pack}: ipagpalit ang {token} sa Tindahan"
+ "{pack}: trade {token} for it in the Shop": "{pack}: ipagpalit ang {token} sa Tindahan",
+ "{n} tokens of a clan open its booster: {cards} cards found in no other pack.": "{n} token ng isang angkan ang magbubukas ng booster nito: {cards} baraha na wala sa ibang pack.",
+ "The Burrowing Owl waits in Ambush. Which wolves still stand after the round?": "Nag-aabang ang Kuwagong Lungga. Aling mga lobo ang nakatayo pa pagkatapos ng round?"
 }

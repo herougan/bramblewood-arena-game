@@ -92,7 +92,8 @@ async function browser(){
       // 2026-11-25 (TESTFIX11): MAPEXEC1's list moves and CARDVET1's redesigns put Frostbite and Molting on cards owned before their maps, and took Taunt's early carriers away
       // 2026-12-10 (RDTEST): the redesign (RD34) took Molting off the Harp Seal, its only carrier (Regenerate now); Keen Eye and Nocturnal sit on cards owned before their maps again
       // 2026-12-16 (TESTDEBT2): SKPREM1 (12-14) regenerated the obtain maps: Dormouse and Water Shrew, the last ownable Nocturnal cards before Map 1, are Map 7 cards now, so Nocturnal keeps its gate
-      ok(['tide', 'evasive', 'delivery', 'diurnal', 'inspiring', 'reach', 'chrysalis', 'keenEye'].every(k=> g.s.includes(k)), `@${w} #11 the skills on cards owned before their map are un-gated (${g.s.join(', ')})`);
+      // 2027-01-01 (DATAFIX1): FUN2-1 took Keen Eye off the Warren Scout (had on Map 5, before Keen Eye's Map 6), its last early carrier: it keeps its gate again
+      ok(['tide', 'evasive', 'delivery', 'diurnal', 'inspiring', 'reach', 'chrysalis'].every(k=> g.s.includes(k)), `@${w} #11 the skills on cards owned before their map are un-gated (${g.s.join(', ')})`);
       // 2026-12-24 (MAPRM2): no card that can be had carries Frostbite now (MAPRM2-HOME), so it keeps its gate again
       ok(['frostbite', 'fireArrow', 'stem', 'taunt', 'nocturnal'].every(k=> !g.s.includes(k)), `@${w} #11 skills whose early cards can't be owned keep their gate`);
       ok(!g.s.includes('sonar') && !g.s.includes('keenSense'), `@${w} #11 Sonar / Keen Sense keep ENG28's gate`);

@@ -46,7 +46,9 @@ const OBT_NOW = JSON.parse(read('canonical/card-obtain-maps.json')).maps, GB = r
 const inScopeNow = c=> OBT_NOW[c.id] != null ? OBT_NOW[c.id] <= 20 : !!(c.faction || c.rarity === 'starter' || (c.source && c.source.kind === 'base')) || (!c.token && !c.field && !c.pool && !GB.isUnattainable(c));
 const want = cards.filter(c=> fieldable(c) && inScope(c)).map(c=> c.id);
 ok(want.every(id=> byId[id]), 'every Maps 0-20 card measured (' + want.filter(id=> !byId[id]).slice(0, 5).join(', ') + ')');
-ok(rows.every(r=> RAW[r.id] && inScopeNow(RAW[r.id])) && allRows.filter(r=> r.scope === 'extra').every(r=> RAW[r.id] && !inScopeNow(RAW[r.id])), 'Maps 0-20 rows are the tool\'s scope, extra rows outside it (' + rows.filter(r=> !(RAW[r.id] && inScopeNow(RAW[r.id]))).map(r=> r.id).slice(0, 5).join(', ') + ')');
+// 2027-01-01 (DATAFIX1): FUN2-1 moved the Warren Scout (Map 5 to 27) and the Swarm Matriarch (to 29); their Maps 0-20 rows are BAL25's own measures and stay until the next card power run
+const FUN2_MOVED = new Set(['swarm-matriarch', 'warren-scout']);
+ok(rows.every(r=> RAW[r.id] && (inScopeNow(RAW[r.id]) || FUN2_MOVED.has(r.id))) && allRows.filter(r=> r.scope === 'extra').every(r=> RAW[r.id] && (!inScopeNow(RAW[r.id]) || (RAW[r.id].source || {}).kind === 'clan' /* SUBDROP1-2: a clan booster's card, rated as an extra while out of play */)), 'Maps 0-20 rows are the tool\'s scope, extra rows outside it (' + rows.filter(r=> !(RAW[r.id] && inScopeNow(RAW[r.id]))).map(r=> r.id).slice(0, 5).join(', ') + ')');
 ok(rep.scope && rep.scope.maxMap === 20 && rep.scope.cards === allRows.length && rep.scope.maps0to20 === rows.length, 'scope recorded');
 ok(rep.filler.includes('termite-forager') && rep.filler.includes('land-tiller'), 'the report names the Lumber filler');
 ok(rep.env && rep.env.phases && rep.env.phases.cycle === 0.5 && /skill_test_robust/.test(rep.env.fields), 'the report names the phase roll and the fields');
