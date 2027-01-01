@@ -7660,7 +7660,7 @@
  "Stench {n} on entering and each round.": "Hedor {n} al entrar y cada ronda.",
  "Poison {n} on entering and each round.": "Veneno {n} al entrar y cada ronda.",
  "{n} fire damage each round.": "{n} de daño de fuego cada ronda.",
- "Wait +{n} on entering; no Swift or Pounce.": "Espera +{n} al entrar; sin Veloz ni None.",
+ "Wait +{n} on entering; no Swift or Pounce.": "Espera +{n} al entrar; sin Veloz ni Salto.",
  "Confused on entering and each round.": "Confusa al entrar y cada ronda.",
  "Wet; {n} damage each round, not to Tide units.": "Mojada; {n} de daño cada ronda, salvo a las unidades de Marea.",
  "Kills on it pay {n} Lumber (Gold with Barter).": "Matar ahí da {n} de Madera (Oro con Trueque).",
