@@ -22074,8 +22074,8 @@ const DIALOGUES = {
     {text:'A ray lies half buried in the sand, on top of somebody\'s purse. It crackles, goes dark, and crackles again.'},
     {label:'reach', text:'It crackles.', dark:'It lies dark.', blink:1400, options:[{label:'Reach in', goto:'zap', dark:'got'}]},
     {label:'zap', text:'It stings right up to the elbow. The ray did warn you.', goto:'reach'},
-    {label:'got', text:'You have the purse before the ray wakes. Twenty Leaves, and only a little wet.', gift:{gold:20}},
-    {label:'@done', text:'The ray lights up once as you pass. You take it as a greeting.'},
+    {label:'got', text:'You have the purse before the ray wakes. Twenty Leaves, and only a little wet.', look:'clip-path:inset(0 0 58% 0); transform:translateY(42%)', gift:{gold:20}},
+    {label:'@done', text:'The ray lights up once as you pass. You take it as a greeting.', look:'clip-path:inset(0 0 58% 0); transform:translateY(42%)'},
   ]},
   cur_mcq_seam: {lines:[
     {who:'prospector-mole', text:'There is copper behind this stone. Tap it out, and listen to the roof.', options:[{label:'Tap the wall', goto:'t1'}]},
@@ -23374,8 +23374,8 @@ const MAP_CURIOSITIES = [
   {key:'octopus-tactician', map:'mkf', icon:'🐙', name:'An octopus who copies', x:74, y:52, dialogue:'cur_mkf_octopus'},
   {key:'garden-tiger-moth', map:'mdd', icon:'🕸️', name:'A moth in a web', x:50, y:52, dialogue:'cur_mdd_moth', then:'glimmer-spider'},
   {key:'slow-loris', map:'msf', icon:'🤫', name:'A loris with a secret', x:12, y:32, dialogue:'cur_msf_loris'},
-  {key:'trebuchet-crew', map:'mbk', icon:'🪨', name:'A loaded trebuchet', x:52, y:50, dialogue:'cur_mbk_trebuchet', prop:{art:'boulder', css:'left:calc(50% - 27px); height:20%; bottom:30%', gone:'cur:trebuchet-crew'}},
-  {key:'snow-ermine', map:'mfj', icon:'🥌', name:'An ermine and a flat stone', x:62, y:50, dialogue:'cur_mfj_ermine', prop:{art:'boulder', css:'left:calc(50% - min(47vw, 300px)); width:130px; height:40px; bottom:-10px; object-fit:fill'}},
+  {key:'trebuchet-crew', map:'mbk', icon:'🪨', name:'A loaded trebuchet', x:52, y:50, dialogue:'cur_mbk_trebuchet', prop:{art:'boulder', css:'left:50%; height:14%; bottom:87%; transform:translateX(-344%)' /* 2027-01-01 (ART35): in the empty cup of the new picture; %s of its own width, so any stage height */, gone:'cur:trebuchet-crew'}},
+  {key:'snow-ermine', map:'mfj', icon:'🥌', name:'An ermine and a flat stone', x:62, y:50, dialogue:'cur_mfj_ermine', prop:{art:'tar', css:'left:calc(50% + min(16vw, 110px)); width:96px; height:28px; bottom:-2%; border:5px solid #a9d8ee; border-radius:50%; background:#0d2436; object-fit:cover', gone:'!cur:trebuchet-crew=fly'}}, // 2027-01-01 (ART35): the stone is in the ermine's picture; the hole in the ice once the beavers' stone has landed
   {key:'snow-leopard', map:'m21', icon:'🏔️', name:'A seat at the edge', x:26, y:86, dialogue:'cur_m21_seat'},
 ];
 const CURIO_AFTER = ['It\'s just as you left it.', 'Nothing new here. Yet.', 'You give it another look. Still curious.'];

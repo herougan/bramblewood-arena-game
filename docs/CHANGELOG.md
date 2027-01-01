@@ -25,6 +25,11 @@
 - **Numbers** (1,000 simulated players, Maps 0-20): a normal player finds 30 tokens, opens 4.8 boosters and gains 14.5 cards, 1.7% on top of today's 838 pack cards; no currency changes.
 - **Code:** `CLAN_TOKENS`, the SUBDROP1 block in `arena_app.js`; tokens live in the wallet's shard map (no SQL), the day's count in the map save. Knowledge `docs/knowledge/clan-tokens.md`, design `docs/design/subdrop1-2027-01-01.md`, simulation `tools/econ/clan_tokens_2027_01_01.js`, test `tests/subdrop1-2027-01-01.js`.
 - Refers to: (a) Hearthstone · (b) a pack skips a card you already hold the limit of, and prints its odds.
+## 2027-01-01 Package ART35: 17 more painted symbols, discovery pictures, three slot grounds
+- **Players:** the bottom bar and side rail are painted throughout (Fluent style setting). Maps 25-37 discoveries show what their words say: a moth in a web, a ray on a purse, clay pots, a beetle in the tar, a loaded trebuchet, a flat stone and a hole in the ice. Wellspring, Palisade and Undermine slots have a painted ground.
+- **Code:** `art/icons/painted.*` (29 symbols), six `art/wayside` sprites, `ZN_TEX` in `bramblewood-fx-v.js`. No file added.
+- Refers to: (a) Stardew Valley, Into the Breach · (b) one art style across the menu bar; a scene shows the thing its text names; ground stays calm under the numbers.
+
 ## 2027-01-01 Package FUN2: one theme card each for Rabbits, Pounce, Swarm and Whales (proposal, nothing in the game changes)
 - **Found:** a good plain card does nothing for an old theme; one that rewards staying on theme does. One Warren Scout with Kin Rally 2 takes a Rabbit deck from 4% to 11%.
 - **Proposed** (FUN2-1): Sperm Whale Elder on Map 25, Warren Scout 27, Lynx 28, Swarm Matriarch 29, all inside the budget. In a trial with the cards players really collect, decks built for fun win 9.8% on Maps 31-40 (now 7.7) and the Map reference's road stays the same on all 315 fights.

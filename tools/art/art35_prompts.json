@@ -1,0 +1,62 @@
+{
+ "icons-nav": {
+  "size": "64x64",
+  "rb": true,
+  "prompt": "Pixel art game icon on a plain flat white background, one single object per picture, all in one matching style with a thick dark outline, glossy painted shading and soft light from the upper left, bold simple shape readable at tiny size, large and centred, the objects are a red push pin, two small cosy cottages side by side, a market stall with a red and white striped awning, an open book, a round stone arena with flags, a wooden mug with foam, a pine tree, a steel gear wheel, no creatures, no text",
+  "pick": false
+ },
+ "icons-more": {
+  "size": "64x64",
+  "rb": true,
+  "prompt": "Pixel art game icon on a plain flat white background, one single object per picture, all in one matching style with a thick dark outline, glossy painted shading and soft light from the upper left, bold simple shape readable at tiny size, large and centred, the objects are a playing card with a golden paw print, a sealed foil pack of cards with a gold star, a small stone castle with two towers, a cut blue gemstone, a single white and brown feather, a red push pin, two small cosy cottages, a market stall with a striped awning, no creatures, no text",
+  "pick": false
+ },
+ "zones": {
+  "size": "64x64",
+  "rb": false,
+  "prompt": "Pixel art top-down ground texture a full ground background filling the whole square edge to edge, one different ground per picture, flat, calm, soft low contrast, no outline border, no objects standing up, the grounds are a shallow clear spring pool with pale pebbles, a packed earth yard with low wooden fence posts laid flat, drifting pale grey haze over dry grass, cracked hollow earth with loose soil, scattered small dark iron thorns on sandy earth, a brown dirt mound with a round tunnel hole, cleared swept earth with broom marks, no creatures, no text",
+  "pick": false
+ },
+ "curio-moth": {
+  "size": "128x128",
+  "rb": true,
+  "prompt": "Pixel art game sprite on a plain flat white background, one small scene, a tiger moth with orange and black wings caught in a round silver spider web, thick dark warm outline, soft painted shading, soft light from the upper left, bold simple shapes readable at small size, large and centred, no people, no text",
+  "pick": false
+ },
+ "curio-purse": {
+  "size": "128x128",
+  "rb": true,
+  "prompt": "Pixel art game sprite on a plain flat white background, one small scene, a flat grey stingray resting on top of a fat brown leather coin purse on pale sand, thick dark warm outline, soft painted shading, soft light from the upper left, bold simple shapes readable at small size, large and centred, no people, no text",
+  "pick": false
+ },
+ "curio-pots": {
+  "size": "128x128",
+  "rb": true,
+  "prompt": "Pixel art game sprite on a plain flat white background, one small scene, a pale horned lizard holding out one foot beside three small clay pots filled with red, yellow and blue clay, thick dark warm outline, soft painted shading, soft light from the upper left, bold simple shapes readable at small size, large and centred, no people, no text",
+  "pick": false
+ },
+ "curio-stone": {
+  "size": "128x128",
+  "rb": true,
+  "prompt": "Pixel art game sprite on a plain flat white background, one small scene, a white ermine sitting beside a wide flat grey stone, with a round dark hole in blue ice next to them, thick dark warm outline, soft painted shading, soft light from the upper left, bold simple shapes readable at small size, large and centred, no people, no text",
+  "pick": false
+ },
+ "curio-tar": {
+  "size": "128x128",
+  "rb": true,
+  "prompt": "Pixel art game sprite on a plain flat white background, one small scene, a black shiny beetle sunk to its middle in a pool of sticky black tar, thick dark warm outline, soft painted shading, soft light from the upper left, bold simple shapes readable at small size, large and centred, no people, no text",
+  "pick": false
+ },
+ "curio-trebuchet": {
+  "size": "128x128",
+  "rb": true,
+  "prompt": "Pixel art game sprite on a plain flat white background, one small scene, a tall wooden throwing machine on small wheels with its long arm pulled down and a round grey stone resting in the rope sling, thick dark warm outline, soft painted shading, soft light from the upper left, bold simple shapes readable at small size, large and centred, no people, no text",
+  "pick": false
+ },
+ "curio-beavers": {
+  "size": "128x128",
+  "rb": true,
+  "prompt": "Pixel art game sprite on a plain flat white background, one small scene, a tall wooden throwing machine on small wheels with its long arm pulled down and a round grey stone resting in the rope sling, two small brown beavers on four legs standing beside it, thick dark warm outline, soft painted shading, soft light from the upper left, bold simple shapes readable at small size, large and centred, no people, no text",
+  "pick": false
+ }
+}
