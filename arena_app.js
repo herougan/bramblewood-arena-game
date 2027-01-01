@@ -38365,7 +38365,7 @@ function expeditionUpdate(fn){
 // or lost with its save) is no match played: only settleExpeditionFight's own results come here.
 const expQuestName = x=> TX('ui.exl-q-' + x.id.replace(/\d+$/, ''), {n: x.n});
 let expQuestMet = []; // said when the match is over on screen: its result is counted before its replay (EXLOOK2 review)
-function expQuestSay(){ if(!matchState /* EXANIM1 (2027-01-02): on the result it lay over Continue; the run's next page says it */) expQuestMet.splice(0).forEach(x=> showToast(TX('ui.exl-q-met', {name: expQuestName(x)}), 'good')); }
+function expQuestSay(){ if(!(matchState && !matchState.over)) expQuestMet.splice(0).forEach(x=> showToast(TX('ui.exl-q-met', {name: expQuestName(x)}), 'good')); }
 function expQuestAdd(add){ const P = typeof BramblewoodExProgress !== 'undefined' ? BramblewoodExProgress : null; if(!P) return; let raw = null; try{ raw = localStorage.getItem(P.KEY); }catch(e){}
   const p = P.parse(raw), met = P.questAdd(p, dungeonDayIndex(), add); if(raw == null) P.catchUp(p, expeditionLoad().meta); try{ localStorage.setItem(P.KEY, JSON.stringify(p)); }catch(e){} expQuestMet.push(...met); expQuestSay(); }
 function expQuestClaim(key){ const P = BramblewoodExProgress, p = P.parse((()=>{ try{ return localStorage.getItem(P.KEY); }catch(e){ return null; } })()), got = P.questClaim(p, dungeonDayIndex(), key); if(!got) return null;
@@ -53048,7 +53048,7 @@ async function resolveRoundCore(opts){
     else if(m.winner===2 && p1dead && m.forcedWinner==null && m.mode!=='sandbox'){ const h = {wait:0}; fxHook('castleFallMine', hqTileEl('A'), h); if(h.wait){ castleFall = sleep(h.wait); m._crumbling = 'A'; await sleep(Math.min(h.wait, 380)); } } // 2026-10-15: your own castle sinks (FX.C)
     if(m.mode!=='sandbox') await showEndSign(m);
     if(castleFall){ await castleFall; if(m._crumbling) noteCastleGone(m._crumbling); m._crumbling = null; } // 2026-10-24 (BV): it stays down
-    m.over = true;
+    m.over = true; expQuestSay();
     try{ cos2FightEnd(m); }catch(e){} // 2026-12-02 (package PERSONAL2): profile stats (damage done / taken ...) and the skirmish drop, before the card tally takes m._csEv
     try{ recordCardStatsForMatch(m); }catch(e){} // 2026-10-17 (card stats): this match's numbers per card, tallied when the browser is idle
     setTimeout(revealBoardCardsAtEnd, 60); setTimeout(revealBoardCardsAtEnd, 700);

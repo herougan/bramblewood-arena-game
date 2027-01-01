@@ -6,7 +6,6 @@
 - **A rival stomps in** from the side with the army behind it. A card you take flies to your army; the one it replaces drops away.
 - **A run begins** with the mode's painting opening over the screen; leaders and starting cards answer your tap; ten wins are counted one by one and stamped.
 - **The run's end** shows the army and artefacts that got you there, and the leader you are nearest to unlocking, with how far.
-- **A quest done in a match** is said on the run's next page; its note lay over Continue.
 - 0.2 to 0.9 s each, a tap goes on at once, off with reduced motion or Effects None. No rule, number or reward changed.
 - **Refers to:** (a) Super Auto Pets (two of a kind become one), Slay the Spire (the walk on the map), Balatro (a number that lands) · (b) anticipation and follow-through (Disney), visibility of system status (Nielsen), goal gradient, peak-end rule.
 - **Code:** the EXANIM1 block in `bramblewood-expedition-ui.js` / `.css`; `tools/rogue/exfilm.js` plays both modes by taps and lists every cut. Test: `tests/exanim1-2027-01-02.js`. Design and the table against six games: `docs/design/exanim1-2027-01-02.md`. Decisions EXANIM1-1, -2.
