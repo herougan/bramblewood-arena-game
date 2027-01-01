@@ -5068,6 +5068,20 @@
    "updated": "2027-01-01T23:05:12",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "TESTDEBT22",
+   "kind": "package",
+   "branch": "testdebt22",
+   "worktree": "/home/claude/wt-testdebt7",
+   "agent": "",
+   "brief": "/home/claude/briefs/testdebt22.md",
+   "log": "docs/design/testdebt22-log-2027-01-02.md",
+   "status": "running",
+   "started": "2027-01-02T01:41:33",
+   "updated": "2027-01-02T01:41:33",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
