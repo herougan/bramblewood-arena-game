@@ -5012,6 +5012,48 @@
    "updated": "2027-01-01T21:26:11",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "NOTES1",
+   "kind": "package",
+   "branch": "notes1",
+   "worktree": "/home/claude/wt-opt2",
+   "agent": "",
+   "brief": "/home/claude/briefs/notes1.md",
+   "log": "docs/design/notes1-log-2027-01-01.md",
+   "status": "running",
+   "started": "2027-01-01T21:28:20",
+   "updated": "2027-01-01T21:28:20",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "EXLUPUS1",
+   "kind": "package",
+   "branch": "exlupus1",
+   "worktree": "/home/claude/wt-perfpack1",
+   "agent": "",
+   "brief": "/home/claude/briefs/exlupus1.md",
+   "log": "docs/design/exlupus1-log-2027-01-01.md",
+   "status": "running",
+   "started": "2027-01-01T21:28:20",
+   "updated": "2027-01-01T21:28:20",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "DEITY1",
+   "kind": "package",
+   "branch": "deity1",
+   "worktree": "/home/claude/wt-art33",
+   "agent": "",
+   "brief": "/home/claude/briefs/deity1.md",
+   "log": "docs/design/deity1-log-2027-01-01.md",
+   "status": "running",
+   "started": "2027-01-01T21:28:21",
+   "updated": "2027-01-01T21:28:21",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
