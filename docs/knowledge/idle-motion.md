@@ -25,6 +25,6 @@ Searched 2027-01-01. **Titles only**: the search gives an agent titles and links
 - How large and how slow is a golden card's loop on Hearthstone's board? What does Runeterra's page say about frame rate and battery? Which of the two threads name the cause?
 
 ## What we learned (our own measure, `tools/perf/idle1_ab.js`)
-- The old whole-card bob was the most expensive thing on a resting board: 24 to 34 frames a second at 4x slow-down, 59 without it.
+- The old whole-card bob was the most expensive thing on a resting board: 23 to 34 frames a second at 4x slow-down, 59 without it.
 - Moving a box with a mask costs nothing extra if the box itself moves. The number of moving layers costs, and so does drawing 60 times a second for a 2 px move.
 - `effect.updateTiming({easing: 'steps(n)'})` draws an endless CSS animation n times a loop and keeps its curve. All loops must start on the same tenth: three offsets drew 30 pictures a second, one draws 10.
