@@ -1,3 +1,12 @@
+## 2027-01-02 Package ROAD4: Hyena Chorus is a pack of hyenas again
+- **Players, Hyena Chorus (17-2):** four Spotted Hyenas come at you behind a War Panther. The hyena led before and no other stood in the deck. Won 85 to 87% by the Map reference deck on three seeds (was 72 to 78, target 85). Same reward. (ROAD4-1.)
+- **Players, Zebra Stampede (17-1):** two Springboks run with the zebra that leads, in place of two more zebras, so the fight shows one new skill, Revenge. Won 91 to 93% (target 90).
+- **Players, Salt Flat (29-1) and The Signal Fire (32-4):** a little harder, 85 to 80% (target 78) and 61 to 55% (target 54.5). (ROAD4-2.)
+- **Looked easy, is not:** the "Maps 21-40 lean easy" list came from one seed; on three others they read about 1 point easy. Two more swaps (35-3, 39-1) passed on that seed, failed on a fresh one and were taken back. Real and left: 31-7, 39-7, 30-3. (ROAD4-3.)
+- **Decks built for fun, Maps 31-40:** Bee Drone and Eastern Newt, three copies each, take them from 6 to 36%. A finding, nothing built. (ROAD4-4.)
+- **Tools:** `tools/road4/funlift.js` (what a card adds to the fun decks), `tools/road4/hand.js` (trials written by hand, leader and Shield too). Measures in `docs/balance/road4/`. No card or engine number changed.
+- **Refers to:** (a) Slay the Spire (one knob at a time, then measure again) · (b) a fight is moved only when a fresh seed agrees.
+
 ## 2027-01-02 Package TESTDEBT22: after a lost fight the way on is always in sight
 - **Players, a lost fight:** Try again and Back to the map stay at the foot of the Defeat screen, and the screen scrolls. On a 360 x 740 phone both buttons lay below the edge and could not be reached; at 390 x 844 Back to the map did, on a longer screen. In the live build since the Defeat screen of 10-10.
 - **Players, the swap offer:** a tap on the small card already chosen makes the big card nod; it did nothing before. Keep my deck, the arrows and the other small cards already answered the first tap.

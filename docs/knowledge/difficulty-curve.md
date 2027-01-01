@@ -39,3 +39,9 @@
 ## What we learned (01-01, ROAD3)
 - Picking the worst fights of one run finds noise: of eleven picked from three runs, six were in band at 800 games on a fresh seed.
 - Ask first what a fight's strength is made of. The Grotto Keeper without its leader is won 99%, and 14 Bramble Sprouts under that leader are won 38%: its cards hardly matter one by one. What eased it was mostly cards that cost Lumber in place of free ones (probably because they compete with the leader for it), the same lever as on Map 17.
+
+## What we learned (01-02, ROAD4)
+- Accept on a seed that did not pick the fights. Seed 9100 named ten fights as too easy; swaps for two of them passed on 9100 and failed on 770041.
+- Before changing a deck, take the leader away and measure. 17-2 went from 76 to 94% without its Spotted Hyena (100 games); 48 card swaps had not passed 80.
+- Decks built for fun are too expensive more than too weak: 0.8 Lumber a card against the reference's 0.3. By cost, three copies of a card change their win rate by +2.4 (free), +1.2 (1 Lumber), -1.6 (2) and -3.9 (3 or more) points on average.
+- Two good free cards add up to more than their sum there: +16 and +16 alone, +38 together (1,152 games, seed 9100).
