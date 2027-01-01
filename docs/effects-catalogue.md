@@ -2701,3 +2701,10 @@ Owner 2026-12-24 15:49 ("my favourite type of box opening is gilded chest. Excep
 - ✅ **A field** (`fieldFront`, 0.56 s, behind the rows; `fieldGround`, a still picture while the field lasts): replaces `FX.B.fieldSet`'s washes; cues freezeChime, fireIgnite, rainPatter, puff.
 - ✅ **A leader** (`leaderRing`, 0.35 s; `crownHTML`; `leaderBow` on his row): replaces the soft rings, the flash and the ring in the middle of the field.
 - ✅ **Next turn** (`.vr2-sign`; `handWake`, 45 ms a card): the sign's 0.9 s are as before; a tap ends them.
+
+## 2027-01-01 (package BOSSIN2): the boss's picture drops in, the ground answers [WAAPI transform / opacity; the frame's bend: clip-path on three layers for 0.72 s]
+`bramblewood-fx-v.js` section 21 (`FX.V`). Lab: `manifest/bossin2.js`. Replaces BOSSIN's dark start and its dust film.
+- ✅ **Drop** (`bossDrop`): stretched from 90 ms, lands at 300 ms (`bossLands`), flat, up, down, still at 810 ms; outline, trim and art are cut by one bent path. The band (`translate`) and the name (`scale`) jolt for 0.42 s.
+- ✅ **Ground** (`bossGround`, 0.76 s, mini 0.6): water, swamp, lava (fingers, foam, arcs, ripple), sand, snow (puffs, balls), leaves, rock. Chosen by `bossGroundOf`: a sea boss water, else the map's biome.
+- ✅ **Styles** (`splashStyle`): `smooth` (default), `pixel` (12 painted frames), `mix`. One choreography (`bgScene`) for all three.
+- Low: half the pieces. Reduced motion: band and picture stand still, no splash. None: nothing.

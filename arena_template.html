@@ -3024,17 +3024,14 @@
   @keyframes cd1BtShine{to{translate:720% 0;}}
   @media (prefers-reduced-motion: reduce){ .boss-title.cd1-bt::after{display:none;} }
   /* 2027-01-01 (BOSSIN): the boss's picture falls dark onto the band (0.14 s in), the light comes on in two hard steps; .is-mini: a mini-boss, smaller, 1.1 s; .is-short: met before in this visit, the name alone, 0.6 s. Transform and opacity only */
-  .boss-title .bt-pic{position:absolute; left:50%; bottom:calc(100% - 12px); width:var(--bp, 148px); height:var(--bp, 148px); margin-left:calc(var(--bp, 148px)/-2); box-sizing:border-box; padding:4px; background:var(--bt-trim, #ff9a6a);
-    clip-path:polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px)); animation:bossinDrop .26s .14s cubic-bezier(.5,0,.9,.6) both;}
-  .boss-title .bt-pic > i{display:block; width:100%; height:100%; background-size:cover; background-position:50% 30%; box-shadow:inset 0 0 0 3px #120806;}
-  .boss-title .bt-pic::after{content:''; position:absolute; inset:4px; background:#0b0506; opacity:0; animation:bossinLight .3s .34s both;}
-  @keyframes bossinDrop{0%{opacity:0; transform:translateY(-70px) scale(1.5);} 20%{opacity:1;} 62%{transform:translateY(0) scale(1.1,.88); animation-timing-function:ease-out;} 100%{opacity:1; transform:none;}}
-  @keyframes bossinLight{0%, 30%{opacity:1; animation-timing-function:step-end;} 31%{opacity:.25; animation-timing-function:step-end;} 55%{opacity:.8; animation-timing-function:step-end;} 78%, 100%{opacity:0;}}
-  .boss-title.has-pic{clip-path:inset(-200px 0 -40px);}
+  /* 2027-01-01 (BOSSIN2): three layers cut by one bent frame (FX.V.bossPic / bossDrop): the outline, the map's trim, the art; the box is 14 px wider all round, room for the bend. Nothing dark ever lies on it */
+  .boss-title .bt-pic{position:absolute; left:50%; bottom:calc(100% - 24px); width:calc(var(--bp, 148px) + 28px); height:calc(var(--bp, 148px) + 28px); margin-left:calc((var(--bp, 148px) + 28px)/-2); transform-origin:50% calc(100% - 14px);}
+  .boss-title .bt-pic > i, .boss-title .bt-pic > img{position:absolute; inset:0; width:100%; height:100%; border-radius:0;} .boss-title .bt-pic > .bt-o{background:#2a140c;} .boss-title .bt-pic > .bt-t{background:var(--bt-trim, #ff9a6a);}
+  .boss-title .bt-pic > .bt-a{object-fit:cover; object-position:50% 30%; background:var(--bt-a, #6b4a2a);}
+  .boss-title.has-pic{clip-path:inset(-300px 0 -150px);}
   .boss-title.is-mini{--bp:112px; padding:9px 0; animation-duration:1.1s;} .boss-title.is-mini .bt-name{font-size:clamp(21px, 3.2vw, 32px);}
   .boss-title.is-short{padding:6px 0; animation-duration:.6s;} .boss-title.is-short .bt-name{font-size:clamp(18px, 2.6vw, 26px);} .boss-title.is-short::after, .boss-title.is-short .bt-sub{display:none;}
   @media (max-width:560px){ .boss-title .bt-pic{--bp:136px;} .boss-title.is-mini .bt-pic{--bp:104px;} }
-  @media (prefers-reduced-motion: reduce){ .boss-title .bt-pic, .boss-title .bt-pic::after{animation:none;} }
   @media (prefers-reduced-motion: reduce){ .boss-title{animation:none; opacity:1;} }
   /* 2026-12-01 (package TEXTFX1): text effects (arena_app.js textFxHTML): translate / rotate / scale / opacity and a sliding background only (no filter, no transform for GSAP to fight); still under reduced motion and Effects Off */
   .tfx{display:inline-block;}
@@ -7128,6 +7125,14 @@
   .winloss-card:has(.rw-panel) .winloss-stats{display:block !important;}
   .winloss-card .winloss-stats{background:transparent !important; border:0 !important; padding:0 !important; text-align:center !important;}
   .winloss-card .winloss-stats > .rw-panel{margin:0 auto !important;}
+  /* 2027-01-01 (ART36, owner 14:14: PixelLab's animations): strips from one sheet (10 cells a row; hammer, star, splash), one background step a frame. Not at Effects None or with reduced motion. */
+  .an36{display:block; width:var(--an); height:var(--an); background:url(__ANIM36__) 0 0 / calc(var(--an)*10) calc(var(--an)*3) no-repeat; image-rendering:pixelated; pointer-events:none;}
+  .an36-hammer{--an:192px; position:fixed; left:calc(50% - 96px); top:calc(45% - 96px); z-index:9000; background-color:rgba(14,9,5,.66); box-shadow:0 0 0 100vmax rgba(14,9,5,.66); animation:an36h .64s steps(8) 2;}
+  .an36-perch{position:relative; display:inline-block;}
+  .an36-star{--an:56px; position:absolute; left:calc(50% - 28px); bottom:calc(100% - 6px); z-index:2; animation:an36s .8s steps(10, jump-none) .6s both;}
+  @keyframes an36h{from{background-position:0 0;} to{background-position:calc(var(--an)*-8) 0;}}
+  @keyframes an36s{from{background-position:0 calc(var(--an)*-1);} to{background-position:calc(var(--an)*-9) calc(var(--an)*-1);}}
+  html[data-fx="none"] .an36{display:none;} @media (prefers-reduced-motion: reduce){ .an36{display:none;} }
   .wl-glory{display:flex; align-items:center; justify-content:center; gap:22px; margin:6px 0 16px; flex-wrap:wrap;}
   .rank-hex.wl-rank{position:relative !important; top:auto !important; right:auto !important; transform:scale(1.35); margin:0 8px;}
   .winloss-card.is-glory .rw-cur{background:rgba(255,255,255,.14) !important; color:#fff !important; border-color:rgba(255,220,150,.35) !important; font-size:18px;}
