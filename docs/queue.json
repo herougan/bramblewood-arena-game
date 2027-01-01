@@ -5180,6 +5180,48 @@
    "updated": "2027-01-02T02:51:04",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "EXANIM1",
+   "kind": "package",
+   "branch": "exanim1",
+   "worktree": "/home/claude/wt-skills3",
+   "agent": "",
+   "brief": "/home/claude/briefs/exanim1.md",
+   "log": "docs/design/exanim1-log-2027-01-02.md",
+   "status": "queued",
+   "started": "",
+   "updated": "2027-01-02T02:58:40",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "MULTI1",
+   "kind": "package",
+   "branch": "multi1",
+   "worktree": "/home/claude/wt-opt6",
+   "agent": "",
+   "brief": "/home/claude/briefs/multi1.md",
+   "log": "docs/design/multi1-log-2027-01-02.md",
+   "status": "queued",
+   "started": "",
+   "updated": "2027-01-02T02:58:41",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "OPEN1",
+   "kind": "package",
+   "branch": "open1",
+   "worktree": "/home/claude/wt-testdebt7",
+   "agent": "",
+   "brief": "/home/claude/briefs/open1.md",
+   "log": "docs/design/open1-log-2027-01-02.md",
+   "status": "queued",
+   "started": "",
+   "updated": "2027-01-02T02:58:41",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
