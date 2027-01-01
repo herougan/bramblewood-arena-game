@@ -367,3 +367,8 @@ BOSS_MET
 BOSS_FORM_MS
 bossKicker
 leaderBow
+bossArtNow
+BOSS_ART
+BOSS_GROUND
+bossGroundOf
+bossDropOpts

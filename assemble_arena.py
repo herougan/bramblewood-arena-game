@@ -447,6 +447,8 @@ out = sub_once(out, "/*__EXPEDITION_CSS__*/", open(SCRATCH + "bramblewood-expedi
 for _ph, _fn in (("__ARROW_PNG__", "art/fx/arrow.png"), ("__FIRE_ARROW_PNG__", "art/fx/fire_arrow.png")):
     _fp = SCRATCH + _fn
     app_src = app_src.replace(_ph, ("data:image/png;base64," + base64.b64encode(open(_fp, "rb").read()).decode("ascii")) if os.path.exists(_fp) else "", 1)
+# 2027-01-01 (ART36): the animation strips (hammer, star, splash) are one sheet; the page's CSS names it
+out = sub_once(out, "__ANIM36__", asset_url("fx/anim36.png", open(SCRATCH + "art/fx/anim36.png", "rb").read()))
 # Home 2.5D layers (2026-10-03): foreground otter/hummingbird sprites (transparent PNGs) if present.
 import os
 def _home_sprite(name):

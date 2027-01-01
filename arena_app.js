@@ -17447,6 +17447,8 @@ function energyForgeCelebrate(from, to){
   if(calm || typeof forgeCentreStage !== 'function') return play();
   return forgeCentreStage(play, {el: panel, hold: 450});
 }
+// 2027-01-01 (ART36): hammer on anvil, two blows, where something is made with no card on the anvil to hammer (a gem fused, the Forge upgraded)
+function an36Hammer(){ if(reducedMotion() || fxLevel() === 'none') return; const e = document.createElement('i'); e.className = 'an36 an36-hammer'; e.setAttribute('aria-hidden', 'true'); document.body.appendChild(e); setTimeout(()=> e.remove(), 1320); }
 // D40 (2026-10-12, my default, yours to change): max Energy grows +1 for every 20 different skirmishes cleared, up to +10.
 function energyClears(){ try{ return (loadConquestProgress().completed||[]).filter(id=> !/:tutorial2?$/.test(id)).length; }catch(e){ return 0; } }
 // 2026-10-12 (22:04, user: "Improving your energy limits is not automatic. Its done in Wildpaths - not part of the tree, but
@@ -38629,8 +38631,18 @@ function bossForm(node){ const m = typeof matchState !== 'undefined' && matchSta
 // the face of the fight: its leader's picture, else its showcase card's; '' when there is none
 function bossFace(node){ try{ const defs = getCardDefs(), m = matchState, id = leadersShownFor(node, m && m.conquestNode && m.conquestNode.mapId)[0] || node.showcase; return (defs[id] && defs[id].art) || ''; }catch(e){ return ''; } }
 function bossKicker(node){ const s = (KIND_LABEL[node.kind] || 'Boss').replace(/^\S+\s/, ''); return typeof _t === 'function' ? _t(s) : s; }
+// 2027-01-01 (BOSSIN2, owner 01-01 14:11): the art is fetched and decoded while the versus screen stands, and the picture is made only from a decoded one: never an empty black frame. Not in after 0.9 s more: the band comes without a picture
+const BOSS_ART = new Map();
+function bossArt(node){ const u = bossFace(node); if(!u) return Promise.resolve(null); let p = BOSS_ART.get(u); if(!p){ const im = new Image(); im.src = u; im.alt = ''; p = (im.decode ? im.decode() : new Promise((a, b)=>{ im.onload = a; im.onerror = b; })).then(()=>{ im._ready = true; return im; }, ()=>{ BOSS_ART.delete(u); return null; }); p.im = im; BOSS_ART.set(u, p); } return p; }
+function bossArtNow(node){ const p = BOSS_ART.get(bossFace(node)); return p && p.im._ready ? p.im : null; }
+// what the ground is made of where he lands: the map's biome, else its banner's theme; a boss of the sea brings his water along
+const BOSS_GROUND = {water:'water', reef:'water', swamp:'swamp', beach:'sand', desert:'sand', savanna:'sand', tundra:'snow', alpine:'snow', frostfire:'snow', ash:'lava', volcano:'lava', forge:'lava', forest:'leaves', meadow:'leaves', mist:'leaves', fungal:'leaves', night:'leaves', cave:'rock', crystal:'rock', castle:'rock', warfield:'rock', dungeon:'rock'};
+function bossGroundOf(node){ try{ if(window.FX && FX.V && FX.V.bossFamily && FX.V.bossFamily(node) === 'sea') return 'water'; const map = cd1BossMap(node), B = typeof MAP_BIOME_OF !== 'undefined' ? MAP_BIOME_OF : {}; return BOSS_GROUND[B[map.id] || (map.parent && B[map.parent])] || BOSS_GROUND[FX.G.themeOf({id: map.id})] || 'dust'; }catch(e){ return 'dust'; } }
+const bossDropOpts = (node, form)=> ({ground: bossGroundOf(node), level: fxLevel(), speed: 1, size: form === 'mini' ? .8 : 1, ms: form === 'mini' ? 600 : 760});
+function bossPrep(node){ bossArt(node); setTimeout(()=>{ try{ if(fxAtLeast('low') && !reducedMotion()) FX.V.bossPrep(bossDropOpts(node, node.kind === 'miniboss' ? 'mini' : '')); }catch(e){} }, 400); }
 // it waits behind a versus screen or a story scene (6 s at most, then the fight has begun without it)
-function bossWhenFree(node, lair, m, n){ if(!m || matchState !== m || m.over) return; if(storyWindowUp() || document.querySelector('.vs-opener, .vs-screen')){ if((n || 0) < 20) setTimeout(()=> bossWhenFree(node, lair, m, (n || 0) + 1), 300); return; } bossEntrance(node, lair); }
+function bossWhenFree(node, lair, m, n, art){ if(!m || matchState !== m || m.over) return; if(storyWindowUp() || document.querySelector('.vs-opener, .vs-screen')){ if((n || 0) < 20) setTimeout(()=> bossWhenFree(node, lair, m, (n || 0) + 1, art), 300); return; }
+  if(!art && !bossArtNow(node) && bossFace(node)){ Promise.race([bossArt(node), new Promise(r=> setTimeout(r, 900))]).then(()=> bossWhenFree(node, lair, m, n, 1)); return; } bossEntrance(node, lair); }
 function bossEntrance(node, lair){
   if(!node || !fxAtLeast('low')) return;
   const form = bossForm(node), short = form === 'short'; if(!short) try{ SoundKit.bossRumble && SoundKit.bossRumble(); }catch(e){}
@@ -38642,10 +38654,10 @@ function bossEntrance(node, lair){
   card.innerHTML = lair ? `<span class="bt-kicker">${escapeHtml(TX('ui.fl1-title'))}</span><span class="bt-name">${escapeHtml(node.icon||'')} ${fxName('flicker')}</span><span class="bt-sub">${escapeHtml(TX('ui.fl1-sub'))}</span>`
     : `<span class="bt-kicker">${escapeHtml(bossKicker(node))}</span><span class="bt-name">${escapeHtml(node.icon||'')} ${fxName('jiggle')}</span>`;
   if(form){ card.classList.add('is-' + form); if(lair) card.classList.replace('is-lair', 'cd1-bt'); }
-  const face = lair || short ? '' : bossFace(node); if(face){ card.insertAdjacentHTML('afterbegin', `<span class="bt-pic" aria-hidden="true"><i style="background-image:url('${escapeAttr(face)}')"></i></span>`); card.classList.add('has-pic'); } // BOSSIN: it falls dark onto the band, then the light is on it
+  const face = lair || short ? null : bossArtNow(node); if(face){ card.insertAdjacentHTML('afterbegin', '<span class="bt-pic" aria-hidden="true"><i class="bt-o"></i><i class="bt-t"></i></span>'); const im = face.cloneNode(); im.className = 'bt-a'; im.decoding = 'sync'; im.draggable = false; card.firstChild.append(im); card.classList.add('has-pic'); } // BOSSIN2: from a decoded picture only, in full light
   (bf || document.body).appendChild(card); if(form) cd1BossLife(card, BOSS_FORM_MS[form]); else cd1BossLife(card, lair ? 3500 : CD1_BOSS_MS); // FLAIR1 (2026-10-28): the lair's card stays up longer; CD1: 1.4 s, a tap clears it
   if(short) return;
-  if(face && !reduce && fxAtLeast('med')) setTimeout(()=>{ const p = card.querySelector('.bt-pic'); if(p && card.isConnected) try{ vrLook('fell', p, {ground:vrGround()}); }catch(e){} }, 300); // it lands in dust
+  if(face) try{ const o = bossDropOpts(node, form); if(reduce) FX.V.bossPic(card.querySelector('.bt-pic')); else FX.V.bossDrop(card, o); if(!reduce && /water|swamp/.test(o.ground)) setTimeout(()=>{ if(card.isConnected) try{ SoundKit.splash(); }catch(e){} }, FX.V.bossLands); }catch(e){} // BOSSIN2: it drops, its frame bends, the ground answers
   try{ fxHook('bossEntrance', node, lair); }catch(e){} /* 2026-11-27 (VFX1): a sea, mage or skeleton boss's own look (FX.V.hooks.bossEntrance) */
   try{ fxHook('bossArrive', node, lair); }catch(e){} // 2026-11-29 (VFX4): every boss's crown (FX.V.hooks.bossArrive)
   if(form || reduce || !hasGsap() || !fxAtLeast('med')) return;
@@ -40770,6 +40782,7 @@ function showVersusOpener(map, node, myChar, enemyChar){
   const repeat = ui14OpenerHold.repeat; // UI14: ui14OpenerHold (above) keeps the quick-retry memory and the hold
   let gone = false;
   const close = ()=>{ if(gone) return; gone = true; el.classList.add('is-leaving'); setTimeout(()=> el.remove(), 380); if(isBoss || node.kind === 'miniboss') setTimeout(()=> bossWhenFree(node, lair, matchState), 390) /* BOSSIN (2027-01-01): + the mini-boss at the end of a map, who came without a word */; else if(isElite) setTimeout(()=>{ try{ fxHook('eliteEntrance', node); }catch(e){} }, 360); }; // 2026-11-29 (VFX4): an elite's family look
+  if(isBoss || node.kind === 'miniboss') bossPrep(node); // BOSSIN2
   el.addEventListener('click', close);
   setTimeout(close, hold);
   try{ if(isBoss){ if(SoundKit.bossSting) SoundKit.bossSting(); else if(SoundKit.castleCollapse) SoundKit.castleCollapse(); } else if(SoundKit.pitchChime) SoundKit.pitchChime(); }catch(e){} // VIS3 (2026-10-26, V5): a boss opens on its sting
@@ -56184,7 +56197,7 @@ function gloryBadgesHTML(m){
   if(!m.conquestRankEarned || m.winner!==1) return '';
   const reward = m.conquestRewardEarned;
   return `<div class="wl-glory">
-    <span class="rank-hex wl-rank rank-${m.conquestRankEarned}" title="${escapeAttr(rankExplain(m.conquestRankEarned, m))}" aria-label="${escapeAttr(TX('results.rank', {conquestRankEarned: m.conquestRankEarned}))}"><i aria-hidden="true"></i><b>${m.conquestRankEarned}</b></span>
+    <span class="an36-perch"><span class="rank-hex wl-rank rank-${m.conquestRankEarned}" title="${escapeAttr(rankExplain(m.conquestRankEarned, m))}" aria-label="${escapeAttr(TX('results.rank', {conquestRankEarned: m.conquestRankEarned}))}"><i aria-hidden="true"></i><b>${m.conquestRankEarned}</b></span><i class="an36 an36-star" aria-hidden="true"></i></span>
     ${reward && reward.isFirstClear ? `<span class="wl-firstclear" title="${escapeAttr(TX('results.first-time-clearing-this-fight-a'))}"><span>${TX('results.first-clear')}</span></span>` : ''}
   </div>`;
 }
@@ -65085,7 +65098,7 @@ function renderForge(){
   root.querySelectorAll('[data-fuse-castle]').forEach(b=> b.addEventListener('click', ()=>{ const id = b.dataset.fuseCastle, v = fuseCastleDuplicates(id); if(!v){ denyShake(b); return; } renderForge(); showToast(TX('toast.fused-spare-castle-of-credit', {n: v.n, s: v.n===1?'':'s', dust: v.dust}), 'ok'); }));
   { const fe = document.getElementById('forgeTierEditBtn'); if(fe) fe.addEventListener('click', openForgeTierEditor); }
   const fuBtn = document.getElementById('forgeUpgradeBtn');
-  if(fuBtn) fuBtn.addEventListener('click', ()=>{ const t = upgradeForge(); if(!t){ denyShake(fuBtn); return; } try{ SoundKit.forgeUpgrade(); }catch(e){} renderForge(); showToast(TX('toast.the-forge-is-now-the-lv', {name: t.name, cap: t.cap}), 'ok'); });
+  if(fuBtn) fuBtn.addEventListener('click', ()=>{ const t = upgradeForge(); if(!t){ denyShake(fuBtn); return; } try{ SoundKit.forgeUpgrade(); }catch(e){} an36Hammer(); renderForge(); showToast(TX('toast.the-forge-is-now-the-lv', {name: t.name, cap: t.cap}), 'ok'); });
   const lbBtn = document.getElementById('forgeLimitBreakBtn');
   if(lbBtn) lbBtn.addEventListener('click', ()=> forgeLimitBreak(lbBtn));
   const meltBtn = document.getElementById('forgeMeltBtn');
@@ -65711,7 +65724,7 @@ function forgeGemFuse(btn){
   if(forgeBusy) return; const kind = btn.dataset.gemFuse, r = btn.getAttribute('aria-disabled')==='true' ? null : gemFuse(kind);
   if(!r){ denyShake(btn); return; }
   try{ SoundKit.materiaForm(); materiaBurstVfx(socketKind(kind)); }catch(e){}
-  renderForge();
+  an36Hammer(); renderForge();
   showToast(TX('toast.c3-fused', {gem: socketGemName(r.into)}), 'ok');
 }
 async function forgeRefine(btn){

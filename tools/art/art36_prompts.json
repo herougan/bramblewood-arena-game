@@ -1,0 +1,85 @@
+{
+ "splash": {
+  "tool": "create_animated_pro",
+  "size": "64x64 (16 frames)",
+  "prompt": "Pixel art game effect on a plain flat white background, a round cartoon water splash, a ring of blue water like a crown with rounded drops, bright white highlights, thick dark blue outline, bold simple shapes, no creatures, no text - a small bump of water rises into a tall round crown of drops, the drops fly up and outward, then everything falls back down into a flat ripple",
+  "frames": [
+   0,
+   1,
+   2,
+   4,
+   6,
+   7,
+   8,
+   9,
+   11,
+   13
+  ]
+ },
+ "star": {
+  "tool": "create_animated_pro",
+  "size": "64x64 (16 frames)",
+  "prompt": "Pixel art game icon on a plain flat white background, one golden five pointed star, glossy painted shading, thick dark warm outline, bright highlight on the upper left, bold simple shape readable at tiny size, no creatures, no text - the star falls from the top, lands with a small squash and bounce, then a white glint flashes across it",
+  "frames": [
+   0,
+   2,
+   3,
+   5,
+   6,
+   7,
+   9,
+   12,
+   13,
+   15
+  ]
+ },
+ "hammer": {
+  "tool": "create_animated_pro",
+  "size": "64x64 (16 frames)",
+  "prompt": "Pixel art game icon on a plain flat white background, a blacksmith hammer raised above a dark grey iron anvil, a small glowing orange bar of metal on the anvil, glossy painted shading, thick dark outline, bold simple shapes, soft light from the upper left, no creatures, no hands, no text - the hammer swings down and strikes the glowing metal, a burst of bright yellow sparks flies out, then the hammer lifts back up",
+  "frames": [
+   0,
+   2,
+   5,
+   6,
+   7,
+   8,
+   9,
+   12
+  ]
+ },
+ "pack": {
+  "tool": "create_animated_pro",
+  "size": "64x64 (16 frames)",
+  "prompt": "Pixel art game icon on a plain flat white background, one sealed foil pack of cards, deep green foil with a gold paw print seal, glossy painted shading, thick dark warm outline, bold simple shapes, no creatures, no letters, no text - the pack stays still while a bright band of light sweeps diagonally across the foil and small sparkles twinkle around it",
+  "frames": [
+   0,
+   3,
+   4,
+   6,
+   7,
+   8,
+   9,
+   11,
+   13,
+   15
+  ]
+ },
+ "chest": {
+  "tool": "create_animated_pro",
+  "size": "64x64 (16 frames)",
+  "prompt": "Pixel art game icon on a plain flat white background, a small closed wooden treasure chest with gold bands and a round gold lock, glossy painted shading, thick dark warm outline, bold simple shapes, soft light from the upper left, no creatures, no text - the chest shakes once, the lid swings open, warm golden light and a few gold coins pop out",
+  "frames": [
+   0,
+   1,
+   2,
+   4,
+   5,
+   6,
+   7,
+   9,
+   11,
+   13
+  ]
+ }
+}
