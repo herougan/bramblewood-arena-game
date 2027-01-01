@@ -63963,6 +63963,7 @@ function renderVfxForEvent(ev){
     (ev.targets||[]).forEach((t, i)=> setTimeout(()=>{ const el = boardCardEl(t.uid); if(el){ floatText(el, lbl(t.amount), ev.action==='sap' ? 'debuff' : 'heal'); } }, i*90));
     setTimeout(()=>{ try{ renderBoard(); }catch(e){} }, 300);
   }
+  if(ev.type==='fieldSet' && matchState){ matchState._vr2Field = ev.field; if(reducedMotion() || !fxAtLeast('low')) setTimeout(()=>{ try{ FX.V.fieldGround(document.getElementById('battlefieldEl'), ev.field); }catch(e){} }, 80); } // VFXRUN2: the patches say a field lies here, so they come at every Effects level (the front runs from FX.B)
   if(ev.type==='fieldSet'){ try{ const F = matchState && matchState.engine && matchState.engine.FIELDS && matchState.engine.FIELDS[ev.field]; if(F) battleToast(`${F.icon} ${F.name}: ${F.text}`, 'ok', 'field'); }catch(e){} }
   if(ev.type==='elementalEnergy') floatResourceGain(ev, '✨', 'hudElementalEnergyPill', SoundKit.grace);
   // Item drop (item #3, 2026-09-16): a bounty payout now visibly drops a coin out of the
