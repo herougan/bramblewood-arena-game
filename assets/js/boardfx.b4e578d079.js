@@ -2970,4 +2970,40 @@ M.bossDrop = function(card, o){ o = bgOpts(o); const pic = card.querySelector('.
   if(/water|swamp/.test(o.ground) && !o.low) [[.2, .6, .8], [.72, .42, .62], [.86, .74, .9]].forEach(([x, y, k], i)=>{ const s = bgSprite('drip', o.ground, o.size, o.style !== 'smooth'), [c, g] = bgCanvas(s.c.width, s.c.height); g.drawImage(s.c, 0, 0); c.className = 'bt-drip'; c.style.cssText = `position:absolute; left:${(x*S - s.ox).toFixed(1)}px; top:${(y*S - s.oy).toFixed(1)}px; width:${s.w}px; height:${s.h}px; transform-origin:${s.ox}px ${s.oy}px;${o.style === 'smooth' ? '' : ' image-rendering:pixelated !important;'}`; pic.append(c);
     c.animate([{transform: 'scale(0)', opacity: 1, easing: 'cubic-bezier(.2,1.6,.5,1)'}, {transform: `scale(${k})`, opacity: 1, offset: .25, easing: 'ease-in'}, {transform: `translateY(${(13 + i*5)*q}px) scale(${k*.94}, ${k*1.1})`, opacity: 1, offset: .75}, {transform: `translateY(${(22 + i*7)*q}px) scale(${k*.8})`, opacity: 0}], {duration: 620/sp, delay: at + (90 + i*55)/sp, fill: 'both'}).onfinish = ()=> c.remove(); });
   return 1; };
+const IDL_CAP = 11  , IDL_KIND = new Map(), IDL = {t: 0, last: null};
+const IDL_BEAT = {}; Object.entries({flick: 'Canid Felid Cervid Equid Bovine Mammal Elephant Megafauna Hyaenid', hop: 'Bird Amphibian Lagomorph Marsupial', sniff: 'Rodent Mustelid Ursid Suid Erinaceid Procyonid Bear Herpestid Xenarthran',
+  scuttle: 'Insect Arachnid Crustacean Myriapod', slither: 'Reptile Annelid Mollusc Fish Cephalopod Cetacean Pinniped Cnidaria Echinoderm Dragon Tunicate', rustle: 'Plant Fungi', swell: 'Elemental', creak: 'Undead'}).forEach(([b, l])=> l.split(' ').forEach(k=>{ IDL_BEAT[k] = b; }));
+const IDL_MS = {flick: 900, hop: 760, sniff: 1000, scuttle: 700, slither: 1500, rustle: 1100, swell: 1400, creak: 1300, flap: 800, look: 1800};
+css('idle1', `.ico.idl{transform-origin:50% 100%; animation:var(--idl, none) var(--idl-t, 3.6s) ease-in-out var(--idl-d, 0s) infinite, var(--idl-b, none) var(--idl-ms, 1s) ease-in-out;}
+html[data-fx-style="pixel"] .ico.idl{animation-timing-function:ease-in-out, steps(4);}
+@keyframes idlBreath{0%,100%{scale:1 1;} 40%,52%{scale:1.01 1.022;}}
+@keyframes idlSway{0%,100%{rotate:-.6deg;} 50%{rotate:.6deg;}}
+@keyframes idlFlick{0%,30%,56%,100%{transform:none;} 9%,64%{transform:skewX(calc(var(--idl-s, 1)*-2.6deg));} 18%,74%{transform:skewX(calc(var(--idl-s, 1)*1.4deg));}}
+@keyframes idlHop{0%,100%{transform:none;} 20%{transform:scale(1.04, .95);} 46%{transform:translateY(-5px) scale(.98, 1.04);} 70%{transform:scale(1.035, .96);}}
+@keyframes idlSniff{0%,46%,100%{transform:none;} 12%,32%,62%{transform:translateY(-1.5px) rotate(calc(var(--idl-s, 1)*1.4deg));} 22%{transform:translateY(0) rotate(calc(var(--idl-s, 1)*.5deg));}}
+@keyframes idlScuttle{0%,100%{transform:none;} 16%,56%{transform:translate(-2px, -1px);} 36%,76%{transform:translate(2px, -1px);}}
+@keyframes idlSlither{0%,100%{transform:none;} 25%{transform:skewX(-2.4deg);} 55%{transform:skewX(2.4deg);} 80%{transform:skewX(-1deg);}}
+@keyframes idlRustle{0%,100%{transform:none;} 15%,55%{transform:rotate(-1.4deg);} 35%,75%{transform:rotate(1.2deg);}}
+@keyframes idlSwell{0%,100%{transform:none;} 45%{transform:scale(1.05);}}
+@keyframes idlCreak{0%,100%{transform:none; animation-timing-function:steps(2);} 18%,58%{transform:rotate(calc(var(--idl-s, 1)*2deg)); animation-timing-function:steps(2);} 72%{transform:rotate(calc(var(--idl-s, 1)*-.8deg)); animation-timing-function:steps(1);}}
+@keyframes idlFlap{0%,100%{transform:none;} 14%,46%,78%{transform:scale(1.04, .96);} 30%,62%{transform:scale(.98, 1.04);}}
+@keyframes idlLook{0%,100%{transform:none;} 33%,62%{transform:translateX(calc(var(--idl-s, 1)*1.6px)) rotate(calc(var(--idl-s, 1)*1.5deg));}}
+.board-card:is(.is-frozen, .is-stunned, .is-paralyzed, .is-fogged, .ghost-preview) .ico.idl{--idl:none !important; --idl-b:none !important;}
+:is(html.bw-resolving, body.bw-holding) .ico.idl{animation-play-state:paused; --idl-b:none !important;}
+:is(html[data-fx="low"], html[data-fx="none"]) .ico.idl{animation:none;} @media (prefers-reduced-motion: reduce){ .ico.idl{animation:none;} }`);
+function idlKind(id, d){ if(IDL_KIND.has(id)) return IDL_KIND.get(id); const s = (d && d.species) || [], dead = s.includes('Undead') || (d && d.subtype === 'undead'), plant = s.includes('Plant') || s.includes('Fungi');
+  const k = !s.length || (d.archetypes || []).includes('Structure') ? null : [dead ? 'none' : plant ? 'idlSway' : 'idlBreath', Math.max(2.6, Math.min(5.6, 2.4 + .16*(d.health || 1))), dead ? 'creak' : IDL_BEAT[s[0]] || 'look']; IDL_KIND.set(id, k); return k; }
+const thrifty = ()=>{ try{ return !!(navigator.connection && navigator.connection.saveData); }catch(e){ return false; } };
+M.idleSync = function(env){ if(!env.fxAtLeast('med') || RM() || thrifty()) return 0; const now = performance.now()/1000; let n = document.querySelectorAll('.board-row .ico.idl.is-on').length;
+  [...rowCards(true), ...rowCards(false)].forEach(c=>{ const ico = c.querySelector('.card-tile > .ico'); if(!ico || ico.classList.contains('idl')) return; const id = c.getAttribute('data-defid'), k = idlKind(id, env.defs[id]); if(!k) return;
+    const on = k[0] !== 'none' && n < IDL_CAP && !c.matches('.is-flying, .is-floating'), T = k[1]; if(on) n++; ico.classList.add('idl'); ico.classList.toggle('is-on', on);
+    if(on){ const z = ico.style; z.setProperty('--idl', k[0]); z.setProperty('--idl-t', T.toFixed(2) + 's'); z.setProperty('--idl-d', (-((now + T*((Number(c.getAttribute('data-uid')) || 0)*.618 % 1)) % T)).toFixed(2) + 's'); } });
+  if(!IDL.t) IDL.t = setTimeout(idlTick, 4000 + Math.random()*4000); return n; };
+M.idleBeat = function(c, name){ const ico = c && c.querySelector('.card-tile > .ico'); if(!ico) return 0; const k = IDL_KIND.get(c.getAttribute('data-defid')); name = name || (c.matches('.is-flying') ? 'flap' : (k && k[2]) || 'look'); const ms = IDL_MS[name], z = ico.style; if(!ms) return 0;
+  ico.classList.add('idl'); z.setProperty('--idl-s', Math.random() < .5 ? -1 : 1); z.setProperty('--idl-ms', ms + 'ms'); z.setProperty('--idl-b', 'idl' + name[0].toUpperCase() + name.slice(1)); setTimeout(()=> z.removeProperty('--idl-b'), ms + 60); return ms; };
+function idlTick(){ IDL.t = 0; const m = typeof matchState !== 'undefined' ? matchState : null; if(!m || m.over) return;
+  const busy = m.resolving || document.hidden || RM() || !fxAtLeast('med') || document.body.classList.contains('bw-holding') || document.querySelector('.vfxd-host, #handStrip .dragging, #leaderWidget.dragging');
+  const L = busy ? [] : [...rowCards(true), ...rowCards(false)].filter(c=> c !== IDL.last && idlKind(c.getAttribute('data-defid')) && !c.matches('.is-frozen, .is-stunned, .is-asleep, .is-paralyzed, .is-fogged, .is-caged, .ghost-preview')); if(L.length) M.idleBeat(IDL.last = L[Math.floor(Math.random()*L.length)]);
+  IDL.t = setTimeout(idlTick, 8000 + Math.random()*7000); }
+{ const was = M.hooks.boardRendered; M.hooks.boardRendered = (m, env)=>{ was(m, env); M.idleSync(env); }; }
 })(typeof window !== 'undefined' ? window : globalThis);

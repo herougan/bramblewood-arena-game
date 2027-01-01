@@ -2699,7 +2699,7 @@
      `translate` property, so they never fight GSAP, which tweens `transform`. */
   /* Specificity is kept at a single class via :where(), so every other card-tile animation
      (strike, dance, prestige shimmer…) still wins over these ambient ones. */
-  :where(#appWrap.in-match .board-card) .card-tile{animation:idleBreathe 3.6s ease-in-out infinite;}
+  /* 2027-01-01 (IDLE1): the bob moved the numbers too; the picture alone breathes now (bramblewood-fx-v.js section 22). The delays below are the tremble's. */
   :where(#appWrap.in-match .board-card:nth-child(2n)) .card-tile{animation-delay:-1.2s;}
   :where(#appWrap.in-match .board-card:nth-child(3n)) .card-tile{animation-delay:-2.4s;}
   /* Flyers (2026-10-08, user: "lifted off the ground a little, with shadows, then they shake a bit
@@ -2767,16 +2767,6 @@
   .pl2-insp.is-still .pl2-insp-horn{opacity:1; animation:pl2InspStill .6s ease-out forwards;}
   @keyframes pl2InspStill{0%{opacity:0;} 25%{opacity:1;} 100%{opacity:0;}}
   @keyframes lowHpTremble{0%,78%,100%{translate:0 0;} 81%{translate:-1.5px 0;} 84%{translate:1.5px .5px;} 87%{translate:-1px 0;} 90%{translate:1px 0;} 93%{translate:0 0;}}
-  @keyframes idleBreathe{0%,100%{translate:0 0;} 50%{translate:0 -1.5px;}}
-  /* Idle glance (2026-10-18, owner: "Idle land units on the board (rarely) but sometimes look left/right very slightly"): IdleGlance in
-     arena_app.js now and then gives one land unit .glance-l / .glance-r; only its art turns a touch (a nudge, a slight squash and a
-     tilt: ~0.6 s each way with a short hold), on the individual translate / rotate / scale properties so GSAP's transforms still add up. */
-  #appWrap.in-match .board-card.glance-l .card-tile > .ico{--gl:-1; animation:idleGlance 1.8s ease-in-out both;}
-  #appWrap.in-match .board-card.glance-r .card-tile > .ico{--gl:1; animation:idleGlance 1.8s ease-in-out both;}
-  @keyframes idleGlance{0%,100%{translate:0 0; rotate:0deg; scale:1 1;} 33%,62%{translate:calc(var(--gl)*1.6px) 0; rotate:calc(var(--gl)*1.5deg); scale:.97 1;}}
-  html[data-fx-style="pixel"] #appWrap.in-match .board-card:is(.glance-l, .glance-r) .card-tile > .ico{animation-timing-function:steps(3);}
-  :where(html[data-fx="low"], html[data-fx="none"], html.bw-resolving) #appWrap.in-match .board-card:is(.glance-l, .glance-r) .card-tile > .ico{animation:none;}
-  @media (prefers-reduced-motion: reduce){ #appWrap.in-match .board-card:is(.glance-l, .glance-r) .card-tile > .ico{animation:none;} }
   /* 2026-10-08 (user: "during the attacking phase, don't let them do that"): every ambient idle
      motion pauses while a round resolves; flyers stay up but stop swaying. Same :where()
      specificity, so strike/death animations still win. */
