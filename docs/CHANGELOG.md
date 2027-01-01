@@ -1,3 +1,5 @@
+## 2027-01-01 RELFIX8: a test that forgot the Deep Moat
+- Nothing changes for players. `expasync5` failed once on GitHub (53 Health where it expected 75): that rival held a Deep Moat ("enemy brambles start 30% weaker"), which the match and the HUD counted and the test did not. It counts it now, and a fixed case checks the match and the HUD with a Deep Moat on either side.
 ## 2027-01-01 Package RELFIX5: a guide you can leave
 - **Players:** Escape closes the road's "Tap T-2" guide at once (it had no button for 12 s and Escape did nothing). It comes back with the next visit to the road, not with the next tap, and no longer stays on the screen over the village or another fight.
 - **Tests:** `firsthour2b` checks all three. `a11y1208` had met that guide in its fight. `dungeonq1` waits for the second half of the German words before it goes offline (OPT19, OPT21).
