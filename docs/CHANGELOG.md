@@ -1,3 +1,11 @@
+## 2027-01-01 Package ROAD2: four theme cards, zones spread out, 13 fights nearer their target
+- **Players, four cards that reward a theme** (FUN2-1): Sperm Whale Elder 5/15 (Map 25, Tsunami, no longer Huge), Warren Scout 2/10 (27, Kin Rally 2), Lynx 3/10 (28, Pounce 3, +3 Attack for every ally with Pounce), Swarm Matriarch 2/11 (29, Flying, +3 Attack for every ally with Swarm). Decks built for fun win 10.0% on Maps 31-40 (was 7.7).
+- **Players, zones** (ZONES3-3): Wellspring is met on Map 15 (Clownfish) instead of 8, Disarm on Map 12 (Redwood Woodpecker) instead of 9, Undermine on Map 20 (Dune Jackal Scout) and no longer on 19. The Capybara, the Guano Beetle and the Antlion are as before the zones.
+- **Players, road:** 13 enemy decks changed, same leaders and sizes. 10-7 30 to 40% (target 40), 6-3 79 to 73 (68), 28-1 90 to 85 (80); Maps 29 and 38 follow the Guano Beetle, which the strongest player's late decks hold. 17-2 and the side fight 2-A-4 stay too hard (ROAD2-2).
+- **Road, Maps 0-40** (400 fights, seeds 730041 / 9100): 264 / 265 in band, 279 / 279 within 10, 0 beyond 20 of 281 (was 256 / 267, 272 / 277).
+- **Price:** Swarm costs its number (Swarm 3 1.9 times Swarm 1; ROAD2-1). Kin Rally measured, unchanged. The achievement "Into the Wilds" has the Sphagnum Vole in the pack plan (the Warren Scout moved to Map 27).
+- **Code:** `MAP_FOCUS_SKILLS` (data), `tools/skill_costs.js` (swarmN), `tools/road2/zones_2027_01_01.py`; card matrix golden rebuilt.
+
 ## 2027-01-01 Package FUN2: one theme card each for Rabbits, Pounce, Swarm and Whales (proposal, nothing in the game changes)
 - **Found:** a good plain card does nothing for an old theme; one that rewards staying on theme does. One Warren Scout with Kin Rally 2 takes a Rabbit deck from 4% to 11%.
 - **Proposed** (FUN2-1): Sperm Whale Elder on Map 25, Warren Scout 27, Lynx 28, Swarm Matriarch 29, all inside the budget. In a trial with the cards players really collect, decks built for fun win 9.8% on Maps 31-40 (now 7.7) and the Map reference's road stays the same on all 315 fights.
