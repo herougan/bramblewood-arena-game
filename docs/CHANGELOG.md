@@ -1,3 +1,8 @@
+## 2027-01-01 RELEASE0101C: the evening release (owner 14:09: "release asap, once the changes are in")
+- **In it:** FUN2, ROAD2, DATAFIX1 (cards, road, puzzles), ART34, ART35, ART36 (map art, symbols, PixelLab animations), SUBDROP1 (clan tokens and boosters), COLLECT1B (ten puzzle fights), VFXRUN2, BOSSIN2 (boss splash), CARDFACE2 (crossed swords and heart, number on top), SOUND5 (recorded voices, elements and places), PLATFILES1, OPT24, OPT25, TESTDEBT21 (start with an old save).
+- **Fixed:** an empty green village on an old account when Home was redrawn during a village moment; an old account's start read 6-7 late files in line (now 0); the results page at 6% speed after a falling bramble.
+- Live data: no change.
+
 ## 2027-01-01 Package CARDFACE2: the crossed swords and the heart are back, with the number on top
 - **Players:** every card shows big crossed swords for Attack and a big red heart for Health, drawn in the game's pixel style, and the number lies over them: white with a dark edge. On a phone's board the digits are about 14 px high, one to three of them (were 9 before CARDFACE1); with six or more cards in a row they are 12. (CARDFACE2-1.)
 - **Damage types** show their own symbol in place of the swords: flame, snowflake, wand, green skull and six more. (CARDFACE2-2.) A Shield turns the heart blue, lethal Poison green, low Health dark red, the Undead grey.
