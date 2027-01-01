@@ -835,3 +835,4 @@ run node tests/exfx1-2027-01-01.js  # 2027-01-01 (package EXFX1 + FXGAPS1; playw
 run node tests/exlupus1-2027-01-01.js  # 2027-01-01 (package EXLUPUS1; playwright): the Curse of Lupus (a 5/10 wolf once, three prices, both modes) and Rivals' chance before the choice (skies, road, wild good); old runs keep their rules
 run node tests/opt22-2027-01-01.js  # 2027-01-01 (package OPT22; playwright): a tap on a heavy button shows it pressed before the work
 run node tests/idle1-2027-01-01.js  # 2027-01-01 (package IDLE1; playwright): the creatures breathe, one idle beat at a time; numbers still; a round, Low, None, reduced motion, data saver
+run node tests/open1-2027-01-02.js  # 2027-01-02 (package OPEN1; playwright): the chest opens on three taps; every kind of cosmetic arrives its own way, one button, a shelf, all the ways in

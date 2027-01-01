@@ -152,7 +152,7 @@ async function browser(){
     const packName = await pg.evaluate("BramblewoodCosmetics.item(BramblewoodCosmetics.load().packsOpened['3']).name");
     const why = rv ? '' : await pg.evaluate("JSON.stringify({pending: cos2Pending.length, ready: res3XpScreenReady(), xp: !!pl1XpPending, busy: [...document.querySelectorAll('.map-veil, .fxg-title-stage, .winloss-overlay, #deckSwapOverlay, .modal-overlay:not([hidden]) .modal')].map(e=> e.className || e.id)})");
     ok(!!rv && rv.includes(packName), 'the Map 3 pack is revealed on a quiet screen (' + packName + ') ' + why);
-    if(rv){ await pg.click('.cos2-reveal [data-act="ok"]'); await pg.waitForTimeout(300); }
+    for(let i = 0; i < 6 && await pg.$('.cos2-reveal [data-act="ok"]'); i++){ await pg.click('.cos2-reveal [data-act="ok"]'); await pg.waitForTimeout(300); } // 2027-01-02 (OPEN1): the map's other items follow the pack's in the same window
     ok(await pg.evaluate("!document.querySelector('.cos2-reveal')"), 'Continue closes the reveal');
     // the Wardrobe: wear a pack item, reload, still worn
     await pg.evaluate("switchTab('profile')"); await pg.waitForTimeout(600);

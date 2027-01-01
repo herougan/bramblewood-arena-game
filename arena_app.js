@@ -55261,10 +55261,10 @@ function cos2GlyphHTML(it){
   if(it.category === 'card-back') return `<i class="cos2-sw cos2-back bw-back bk-unit${it.source.kind === 'default' ? '' : p3BackCls({back: it})}"></i>`; // 2026-12-02 (package PERSONAL3): the back itself
   return escapeHtml(it.glyph);
 }
-// 2027-01-02 (package OPEN1): everything won in one go is shown in one go (p and the rest); a cosmetic pack's chest holds it all and hands over as it bursts
+// 2027-01-02 (package OPEN1): everything won in one go is shown in one go (p and the rest); a cosmetic pack's chest hands over to its item as it bursts
 function cos2Reveal(p, rest){
   const list = [p].concat(rest || []).map(x=> x && {it: COS.item(x.id), kind: x.kind}).filter(x=> x && x.it); if(!list.length){ cos2ShowSoon(); return; }
-  if(p.kind === 'pack' && !p.chest1){ p.chest1 = true; const it = list.reduce((a, b)=> COS.rank(b.it.rarity) > COS.rank(a.it.rarity) ? b : a).it, loot = [chest1Item(cos2GlyphHTML(it), it.rarity, 0, _t(it.name))]; loot.handoff = true; chest1Play(loot).then(()=> cos2Reveal(p, rest)); return; } // 2026-12-02 (package CHEST1): the cosmetic pack opens from a chest
+  if(p.kind === 'pack' && !p.chest1){ p.chest1 = true; const it = COS.item(p.id), loot = [chest1Item(cos2GlyphHTML(it), it.rarity, 0, _t(it.name))]; loot.handoff = true; chest1Play(loot).then(()=> cos2Reveal(p, rest)); return; } // 2026-12-02 (package CHEST1): the cosmetic pack opens from a chest
   const go = ()=> window.BWArrive ? BWArrive.show(list).then(()=> cos2ShowSoon()) : 0; if(window.BWArrive) go(); else bwFx().then(go);
 }
 // the worn name effect (TEXTFX1's four effects; the colours are the item's)

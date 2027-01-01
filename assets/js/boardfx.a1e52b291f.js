@@ -3211,7 +3211,7 @@ function show(list){
   if(cur) cur.close();
   const rank = it=> (COS2_DRAWN.has(it.category) ? 100 : 0) + COS.rank(it.rarity);
   const all = list.filter(x=> x && x.it).sort((a, b)=> rank(a.it) - rank(b.it)); if(!all.length) return Promise.resolve();
-  const many = all.length > MANY, turn = many ? all.slice(-1) : all, still = !fxAtLeast('low') || reducedMotion() || !V() || !V().track, back = document.activeElement;
+  const packs = all.filter(x=> x.kind === 'pack'), rest = all.filter(x=> x.kind !== 'pack'), many = all.length > MANY, turn = many ? (packs.length ? packs : rest.slice(-1)) : packs.concat(rest), still = !fxAtLeast('low') || reducedMotion() || !V() || !V().track, back = document.activeElement;
   const ov = document.createElement('div'); ov.className = 'modal-overlay cos2-reveal arv' + (still ? ' is-still' : ''); ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); document.body.appendChild(ov);
   const unInert = bwInertOthers(ov); let i = -1, scene = null, unHold = null, gone = false, tm = 0, resolve; const done = new Promise(r=> resolve = r);
   const close = ()=>{ if(gone) return; gone = true; clearTimeout(tm); if(scene) scene.stop(); if(unHold) unHold(); document.removeEventListener('keydown', onKey, true); unInert(); ov.remove(); if(cur === api) cur = null; try{ if(back && back.isConnected && back !== document.body) back.focus({preventScroll: true}); }catch(e){} resolve(); };
