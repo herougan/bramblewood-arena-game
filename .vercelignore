@@ -15,3 +15,7 @@
 !/licenses
 # 2026-10-18: the desktop app's source (fonts, icons, Electron code) is never loaded by the website
 electron/
+# 2027-01-01 (owner: "deployment in vercel reached max"): pictures no player's page asks for: the originals of the card art (the page loads assets/cards) and the art still in work. 54 of 126 MB.
+/art/staging
+/art/candidates
+/art/cards

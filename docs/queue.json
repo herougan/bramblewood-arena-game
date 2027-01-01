@@ -4895,9 +4895,9 @@
    "agent": "a93e8c96cc1acfb36",
    "brief": "/home/claude/briefs/common-0101b.md",
    "log": "docs/design/designs6-log-2027-01-01.md",
-   "status": "running",
+   "status": "done",
    "started": "2027-01-01T15:56:41",
-   "updated": "2027-01-01T15:56:41",
+   "updated": "2027-01-01T16:28:30",
    "last_log_line": "",
    "review": ""
   },
@@ -4926,6 +4926,20 @@
    "status": "running",
    "started": "2027-01-01T16:01:02",
    "updated": "2027-01-01T16:01:02",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "DATAFIX1",
+   "kind": "package",
+   "branch": "datafix1",
+   "worktree": "/home/claude/wt-balroad17",
+   "agent": "",
+   "brief": "/home/claude/briefs/common-0101b.md",
+   "log": "docs/design/datafix1-log-2027-01-01.md",
+   "status": "running",
+   "started": "2027-01-01T16:28:30",
+   "updated": "2027-01-01T16:28:30",
    "last_log_line": "",
    "review": ""
   }
