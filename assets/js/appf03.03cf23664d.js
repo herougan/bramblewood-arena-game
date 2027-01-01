@@ -1318,7 +1318,7 @@ function playAnimWatchdog(){
     w.fixed++; w.last = {kind:'face', uid: card.dataset.uid};
   });
 }
-function battle1CanFinish(m){ return !!(m && !m.over && !m.coop && !m.testKit && !m.fxLib && !['liveRanked', 'pc', 'sandbox', 'tutorial'].includes(m.mode) && !(m.leaderDefId && m.leaderUid == null && !m.caged)
+function battle1CanFinish(m){ return !!(m && !m.over && !m.coop && !m.testKit && !m.fxLib && !['liveRanked', 'pc', 'sandbox', 'tutorial', 'puzzle'].includes(m.mode) && !(m.leaderDefId && m.leaderUid == null && !m.caged)
   && [1, 2].every(p=> m.players[p] && !m.players[p].hand.length && !m.players[p].deck.length)); }
 function updateHqHpDisplay(side, hpOverride){
   const m = matchState; if(!m) return;

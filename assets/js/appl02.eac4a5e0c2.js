@@ -5539,7 +5539,7 @@ function advanceDungeonWave(m, carry){
   d.justSpawned = fresh.map(c=> c.uid);
   d.lastCarry = carry || 0;
 }
-function dungeonChipHTML(m){ const d = m && m.dungeon; if(!d) return ''; return `🗝️ ${_t('Bramble')} ${d.wave + 1}/${d.waves.length}${d.wave < d.waves.length - 1 ? ` · ${Math.max(0, d.cfg.roundLimit - (m.round - d.startRound))} ${_t('rounds left')}` : ''}`; }
+function dungeonChipHTML(m){ if(m && m.puzzle) return window.pzFightChip ? pzFightChip(m) : '';   const d = m && m.dungeon; if(!d) return ''; return `🗝️ ${_t('Bramble')} ${d.wave + 1}/${d.waves.length}${d.wave < d.waves.length - 1 ? ` · ${Math.max(0, d.cfg.roundLimit - (m.round - d.startRound))} ${_t('rounds left')}` : ''}`; }
 function dungeonWaveVfx(m){
   const d = m.dungeon; if(!d) return;
   try{ battleToast(`🗝️ ${_t('A new bramble rises')}: ${d.wave + 1}/${d.waves.length}${d.lastCarry ? ` (+${d.lastCarry} ${_t('Health carried over')})` : ''}`, 'ok', 'wave'); }catch(e){}

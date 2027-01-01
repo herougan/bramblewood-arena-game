@@ -1360,7 +1360,7 @@ async function fightPayResume(){
 }
 function syncDungeonChip(){
   const m = typeof matchState !== 'undefined' ? matchState : null; let chip = document.getElementById('dungeonChip');
-  if(!m || m.over || !m.dungeon){ if(chip) chip.remove(); return; }
+  if(!m || m.over || !(m.dungeon || m.puzzle)){ if(chip) chip.remove(); return; }
   if(!chip){ chip = document.createElement('div'); chip.id = 'dungeonChip'; chip.className = 'dungeon-chip'; chip.setAttribute('role', 'status'); document.body.appendChild(chip); }
   chip.textContent = dungeonChipHTML(m);
 }
