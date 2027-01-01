@@ -5035,10 +5035,10 @@
    "agent": "",
    "brief": "/home/claude/briefs/exlupus1.md",
    "log": "docs/design/exlupus1-log-2027-01-01.md",
-   "status": "running",
+   "status": "done",
    "started": "2027-01-01T21:28:20",
-   "updated": "2027-01-01T21:28:20",
-   "last_log_line": "",
+   "updated": "2027-01-02T00:16:26",
+   "last_log_line": "- Fed to the Pack was not probed alone. A shop that leans one way, a peek at the next foe's faction, a three-species bounty: not built.",
    "review": ""
   },
   {
