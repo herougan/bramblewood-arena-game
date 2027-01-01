@@ -1302,11 +1302,11 @@ const HOLD = 650;
 M.holdAnywhere = function(root, held){
   let t = 0, bar = null; const off = ()=>{ clearTimeout(t); t = 0; if(bar){ bar.remove(); bar = null; } };
   const on = ()=>{ off(); bar = document.createElement('i'); bar.className = 'fxv-hold'; bar.setAttribute('aria-hidden', 'true'); root.appendChild(bar); t = setTimeout(()=>{ off(); held(); }, HOLD); };
-  const dn = e=>{ if(!e.button) on(); }, key = e=>{ if((e.key === 'Enter' || e.key === ' ') && !e.repeat) on(); }, menu = e=> e.preventDefault();
+  const dn = e=>{ if(!e.button) on(); }, lost = e=>{ if(e.target === window) off(); } /* not a button that loses the focus to this very press */, key = e=>{ if((e.key === 'Enter' || e.key === ' ') && !e.repeat) on(); }, menu = e=> e.preventDefault();
   root.addEventListener('pointerdown', dn); document.addEventListener('keydown', key, true); root.addEventListener('contextmenu', menu);
-  ['pointerup', 'pointercancel', 'keyup', 'blur'].forEach(k=> window.addEventListener(k, off, true));
+  ['pointerup', 'pointercancel', 'keyup'].forEach(k=> window.addEventListener(k, off, true)); window.addEventListener('blur', lost);
   return ()=>{ off(); root.removeEventListener('pointerdown', dn); document.removeEventListener('keydown', key, true); root.removeEventListener('contextmenu', menu);
-    ['pointerup', 'pointercancel', 'keyup', 'blur'].forEach(k=> window.removeEventListener(k, off, true)); };
+    ['pointerup', 'pointercancel', 'keyup'].forEach(k=> window.removeEventListener(k, off, true)); window.removeEventListener('blur', lost); };
 };
 M.track = (el, prop, pts, total)=> chestTrack(el, prop, pts, total); // one property through its points, over the whole show (the cosmetics' arrivals use it too)
 const TAP_WAIT = [1700, 500, 500], TAP_WAIT_HAND = 2600; // ms a closed chest waits: untouched, and once the player has tapped
