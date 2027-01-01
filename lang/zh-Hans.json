@@ -7727,11 +7727,9 @@
  "The Wilds as they are. Win to open Step 1.": "荒野原貌。获胜后开启难度 1。",
  "Foes' brambles have {n}% more Health": "敌方荆棘丛生命 +{n}%",
  "A camp's rest heals less": "营地休息恢复更少",
- "Elites' units have +1/+1": "精英单位 +1/+1",
  "The Peddler asks {n} Shell more": "小贩每件多收 {n} 贝壳",
  "All foes' units have +1 Health": "所有敌方单位生命 +1",
  "Your bramble starts with {n} Health less": "你的荆棘丛起始生命 -{n}",
- "Bosses' units have +1/+1": "首领单位 +1/+1",
  "Bosses carry an artefact": "首领携带一件神器",
  "Seed: {seed}": "种子：{seed}",
  "The same seed deals the same road. Leave it empty for a new one.": "相同种子，相同道路。留空则换新路。",
@@ -7741,5 +7739,7 @@
  "Again within a day": "一天内再玩",
  "Where runs end": "结束于",
  "The whole act is in sight. Choose where your path leads.": "整幕尽在眼前。选择你的路通向何方。",
- "Health lost here stays lost until you rest. One defeat ends the run.": "失去的生命要休息才能恢复。输一场，本局结束。"
+ "Health lost here stays lost until you rest. One defeat ends the run.": "失去的生命要休息才能恢复。输一场，本局结束。",
+ "Elites' units have +{n} Health": "精英单位生命 +{n}",
+ "Bosses' units have +{n} Health": "首领单位生命 +{n}"
 }

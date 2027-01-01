@@ -7727,11 +7727,9 @@
  "The Wilds as they are. Win to open Step 1.": "As Terras Selvagens como são. Vença para abrir o nível 1.",
  "Foes' brambles have {n}% more Health": "Silvados inimigos têm {n}% mais Vida",
  "A camp's rest heals less": "Descansar no acampamento cura menos",
- "Elites' units have +1/+1": "Unidades de elite têm +1/+1",
  "The Peddler asks {n} Shell more": "O Mascate pede {n} concha a mais",
  "All foes' units have +1 Health": "Todas as unidades inimigas têm +1 de Vida",
  "Your bramble starts with {n} Health less": "Seu silvado começa com {n} de Vida a menos",
- "Bosses' units have +1/+1": "Unidades dos chefes têm +1/+1",
  "Bosses carry an artefact": "Chefes levam um artefato",
  "Seed: {seed}": "Semente: {seed}",
  "The same seed deals the same road. Leave it empty for a new one.": "A mesma semente dá o mesmo caminho. Deixe vazio para um novo.",
@@ -7741,5 +7739,7 @@
  "Again within a day": "De novo em um dia",
  "Where runs end": "Onde terminam",
  "The whole act is in sight. Choose where your path leads.": "O ato inteiro está à vista. Escolha aonde seu caminho leva.",
- "Health lost here stays lost until you rest. One defeat ends the run.": "A Vida perdida só volta com descanso. Uma derrota encerra a partida."
+ "Health lost here stays lost until you rest. One defeat ends the run.": "A Vida perdida só volta com descanso. Uma derrota encerra a partida.",
+ "Elites' units have +{n} Health": "Unidades de elite têm +{n} de Vida",
+ "Bosses' units have +{n} Health": "Unidades dos chefes têm +{n} de Vida"
 }

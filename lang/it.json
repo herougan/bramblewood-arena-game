@@ -7727,11 +7727,9 @@
  "The Wilds as they are. Win to open Step 1.": "Le Terre selvagge così come sono. Vinci per aprire il livello 1.",
  "Foes' brambles have {n}% more Health": "I rovi nemici hanno {n}% di Salute in più",
  "A camp's rest heals less": "Riposare al campo cura meno",
- "Elites' units have +1/+1": "Le unità d'élite hanno +1/+1",
  "The Peddler asks {n} Shell more": "Il Venditore chiede {n} conchiglia in più",
  "All foes' units have +1 Health": "Tutte le unità nemiche hanno +1 Salute",
  "Your bramble starts with {n} Health less": "Il tuo rovo inizia con {n} Salute in meno",
- "Bosses' units have +1/+1": "Le unità dei boss hanno +1/+1",
  "Bosses carry an artefact": "I boss portano un artefatto",
  "Seed: {seed}": "Seme: {seed}",
  "The same seed deals the same road. Leave it empty for a new one.": "Lo stesso seme dà la stessa strada. Lascia vuoto per una nuova.",
@@ -7741,5 +7739,7 @@
  "Again within a day": "Di nuovo entro un giorno",
  "Where runs end": "Dove finiscono",
  "The whole act is in sight. Choose where your path leads.": "Tutto l'atto è in vista. Scegli dove porta il tuo cammino.",
- "Health lost here stays lost until you rest. One defeat ends the run.": "La Salute persa torna solo riposando. Una sconfitta chiude la corsa."
+ "Health lost here stays lost until you rest. One defeat ends the run.": "La Salute persa torna solo riposando. Una sconfitta chiude la corsa.",
+ "Elites' units have +{n} Health": "Le unità d'élite hanno +{n} Salute",
+ "Bosses' units have +{n} Health": "Le unità dei boss hanno +{n} Salute"
 }

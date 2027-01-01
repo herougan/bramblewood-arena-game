@@ -1,3 +1,7 @@
+## 2027-01-01 Package EXMODES2: the Wilds tuned (simulations only)
+- **Players:** the first act of the Wilds is a little harder, its later steps much less steep, and the Legate sets out with the War Banner (was the Purse). Steps come in a new order and make elites and bosses hardier, no longer stronger.
+- **Numbers** (bots, two seed sets): a beginner reaches act 2 in 49% of runs (was 63), a good player wins 24%, a strong one 41%; at steps 2 / 4 / 6 / 8 a strong one wins 30 / 25 / 19 / 15% (was 12% at step 4, 2% at step 8). The Legate wins 40% (was 23). Rivals are untouched.
+- **Code:** `WILDS.UP`, `WILDS.GIFT`, `STEPS` in `bramblewood-rogue.js`; `tools/rogue/wilds.js` takes `--steps` and `--lead`. Results: `docs/balance/rogue/exmodes2-results-2027-01-01.txt`.
 ## 2027-01-01 Package ZONEROAD: the road after the first zone cards
 - **Players:** 14 enemy decks follow the cards ZONES3 changed. Map 21 (Dam-Keeper Beaver's Wellspring) had grown too hard: 21-5 43% back to 62% (target 65), 21-4 57 to 68, 21-1 79 to 88. Map 29: 29-2 58 to 72, 29-7 21 to 26. Map 26 was too easy: three fights 5 to 10 points harder. Same leaders and sizes, no card number touched.
 - **Two first fights ZONES3 had swapped** broke the limit of one copy of a carried card: 8-1 (two Root Lurkers) and 31-1 (three Fire Hawks, 87%). 8-1 takes cards of its own map; 31-1 has its Pangolins back (72%, target 75) and shows two new skills, a noted exception (ZONEROAD-1).

@@ -596,7 +596,7 @@ function expWildFightHTML(run, btn){ const p = run.pending, f = p.foe, defs = re
     ${a ? `<div class="ex8-prize">${expSeal(a)}<span>${escapeHtml(a.name)}${expArtLines(a.lines)}<small>${escapeHtml(TX('ui.exm-carries'))}</small></span></div>` : ''}
     <div class="ex-thumbs ex4-foe">${(boss ? [f.wild] : []).concat(Object.keys(f.army).sort()).map(id=> expThumb(id, defs, {n: f.army[id] || 1, pop: expV4Id(id, side, '~exf')})).join('')}</div>${btn}</div>`; }
 // The start: the difficulty step (each adds its rule to the ones before) and the seed
-const expStepText = n=>{ const s = BramblewoodRogue.STEPS[n - 1] || {}, k = Object.keys(s)[0], v = Array.isArray(s[k]) ? 0 : Math.abs(s[k]); return TX('ui.exm-s' + n, {n: v}); };
+const expStepText = n=>{ const s = BramblewoodRogue.STEPS[n - 1] || {}, k = Object.keys(s)[0], v = Array.isArray(s[k]) ? s[k][1] : Math.abs(s[k]); return TX('ui.exm-s' + n, {n: v}); };
 function expWildStartHTML(run, st){ const R = BramblewoodRogue, max = st.meta.n.step, n = run.step, say = n ? Array.from({length: n}, (_, i)=> expStepText(i + 1)) : [TX('ui.exm-s0')], b = (to, sign, off)=> `<button type="button" class="ex-x" data-ex="step" data-v="${to}" aria-label="${escapeAttr(TX('ui.exm-step', {n: to}))}" ${off ? 'disabled' : ''}>${sign}</button>`;
   return `<div class="exm-top"><div class="exm-start">${max ? b(n - 1, '−', n < 1) : ''}<span><b>${escapeHtml(TX('ui.exm-step', {n}))}</b><small>${expSpans(say)}</small></span>${max ? b(n + 1, '+', n >= Math.min(max, R.STEPS.length)) : ''}</div>
     <button type="button" class="btn exm-seed" data-ex="seed">🌱 ${escapeHtml(TX('ui.exm-seed', {seed: run.seed}))}</button></div>`; }
