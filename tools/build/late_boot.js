@@ -5,7 +5,7 @@
 var __bwLateIn = {};
 function __bwLate(urls, fns, objs){
   const parts = Object.keys(urls), pending = {}; let leaving = false, typed = -1e9;
-  // 2027-01-01 (LOADFIX1): a late file that could not run: the page starts over once with every file as a plain tag, as it does from disk, before it gives up
+  // 2027-01-01 (LOADFIX1): a late file that came and could not run: the page starts over once with every file as a plain tag, as it does from disk, before it gives up
   let whole = location.protocol === 'file:'; try{ whole = whole || !!sessionStorage.getItem('bw_whole'); }catch(e){}
   window.__bwLateSync = [];
   addEventListener('pagehide', ()=>{ leaving = true; }, true); addEventListener('pageshow', ()=>{ leaving = false; if(frozen && !window.__bwMissing) location.reload(); }, true); // back from the cache with writing off: start over // no synchronous request while the page goes
@@ -18,10 +18,10 @@ function __bwLate(urls, fns, objs){
     const get = window.fetch; window.fetch = function(u, o){ const m = String((o && o.method) || (u && u.method) || 'GET').toUpperCase(); return m === 'GET' || m === 'HEAD' ? get.apply(this, arguments) : Promise.reject(new Error('saving is off: a piece of the game did not load')); };
     if(navigator.sendBeacon) navigator.sendBeacon = ()=> false;
   }
-  function lost(){
+  function lost(came){
     if(window.__bwMissing) return; window.__bwMissing = 1; freeze();
     try{ sessionStorage.setItem('bw_piece_retry', '1'); }catch(e){} // the note with its button, never a reload by itself (the page's load event cleared the once-only mark)
-    try{ if(!whole){ sessionStorage.setItem('bw_whole', '1'); if(sessionStorage.getItem('bw_whole')) return bwReload(); } }catch(e){}
+    try{ if(came && !whole){ sessionStorage.setItem('bw_whole', '1'); if(sessionStorage.getItem('bw_whole')) return bwReload(); } }catch(e){}
     bwPartMissing();
   }
   const put = text=>{ const s = document.createElement('script'); s.textContent = text; document.head.appendChild(s); };
@@ -33,7 +33,7 @@ function __bwLate(urls, fns, objs){
     let text = null;
     for(let i = 0; i < 2 && text === null; i++){ try{ const x = new XMLHttpRequest(); x.open('GET', urls[part] + (i ? '?r=' + Date.now() : ''), false); x.send(); if(x.status === 200) text = x.responseText; }catch(e){} }
     if(text !== null) put(text);
-    if(!__bwLateIn[part]){ lost(); throw new Error('a piece of the game did not load: ' + part); }
+    if(!__bwLateIn[part]){ lost(text !== null); throw new Error('a piece of the game did not load: ' + part); }
   }
   // ahead of need, one after another, after the loading screen; a lost one is asked once more, then left for whoever needs it
   function ahead(part){

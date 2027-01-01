@@ -29,6 +29,7 @@ function bwPartMissing(el){ var u = el && (el.getAttribute('src') || el.getAttri
       if(x.status === 200){ var s = document.createElement('script'); if(el.id){ s.id = el.id; el.removeAttribute('id'); } s.text = x.responseText; el.parentNode.insertBefore(s, el.nextSibling); return; } }catch(e){} }
   window.__bwMissing = 1; if(document.getElementById('bwPartMissing')) return;
   try{ if(!sessionStorage.getItem('bw_piece_retry')){ sessionStorage.setItem('bw_piece_retry', '1'); if(sessionStorage.getItem('bw_piece_retry')){ bwReload(); return; } } }catch(e){}
+  try{ if(window.caches) caches.delete('bw-page-v1'); }catch(e){} // 2027-01-01 (LOADFIX1): the worker must not hand out this page again
   var d = document.createElement('div'); d.id = 'bwPartMissing'; d.setAttribute('role', 'alert'); d.style.cssText = 'position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:#1d2618;color:#f2e9cf;font:16px sans-serif;text-align:center;padding:24px';
   d.innerHTML = '<p>Part of the game did not load.</p><button type="button" style="font:inherit;padding:10px 22px" onclick="bwReload()">Try again</button>';
   (document.body || document.documentElement).appendChild(d); }</script>
@@ -114,7 +115,7 @@ def words(texts, tables, start):
     js = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
     tables["cards"]["CARD_DEFS_BASELINE"] = js(cards)
     rest = {k: v for k, v in texts.items() if k not in first}
-    return js(first), "Object.assign(BW_TEXT,JSON.parse(%s));\nwindow.__BW_WORDS=JSON.parse(%s);\nif(typeof bwWordsApply==='function')bwWordsApply();\n__bwLateIn.words=1;\n" % (_js_string(js(rest)), _js_string(js(out)))
+    return js(first), "Object.assign(BW_TEXT,JSON.parse(%s));\nwindow.__BW_WORDS=JSON.parse(%s);\nif(typeof bwWordsApply==='function')try{bwWordsApply()}catch(e){}\n__bwLateIn.words=1;\n" % (_js_string(js(rest)), _js_string(js(out)))
 
 def packs(packs, start, asset):
     """2026-12-31 (package OPT15): each language pack in two files. First: the rows whose English stands in the start's files or texts (every three words
