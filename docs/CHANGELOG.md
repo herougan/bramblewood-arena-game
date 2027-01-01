@@ -3,10 +3,10 @@
 - **On Ally Struck.** A new trigger: when another of your creatures is hit, it answers, 2 times a round. The Ringed Seal heals the one that was hit (Map 22).
 - **Berries for nurses and couriers.** Nursing with Berries uses one each time to heal 2 more (Nectar Vintner, Map 11). A Delivery of Berries feeds your most hurt ally (Bear Cub, Map 12).
 - **Nursing 1 - all:** heals every hurt ally (Chuckwalla Waterbearer, Map 19). **The tanky nurse:** the Woodland Caribou has Guardian and Nursing (Map 21).
-- **Injury - deadly.** A card that dies as you play it, for what it does when it dies. It says "deadly", wears a skull and shows 0 Health in your hand. Supernova Jelly, a booster card of Pack 3: 4 magic damage to every enemy.
+- **Injury - deadly.** A card that dies as you play it, for what it does when it dies. It says "deadly", wears a skull and shows 0 Health in your hand. Supernova Jelly, a booster card of Pack 3: 5 magic damage to every enemy.
 - **Fixed:** a card could misstate a skill you already knew. A Delivery of Pearls read "Lumber" until the Pearl was met too. A skill's details now show with the skill.
 - **The CPU** keeps a deadly card until its death is worth something, never blocks with it, and values the new nurses.
-- **Numbers:** War Panther 5/18 to 5/17, Bear Cub 2/8 to 2/7, Nectar Vintner 1/4 to 1/3, Ringed Seal 4/11 to 3/11, Woodland Caribou 3/15 to 3/12, Supernova Jelly 2/8 to 1/4; Chuckwalla stays 2/6. Prices of the new skills are estimates; they wait for the measure (`docs/balance/notes1/items.json`).
+- **Numbers:** War Panther 5/18 to 5/17, Bear Cub 2/8 to 2/5, Nectar Vintner 1/4 to 1/2, Ringed Seal 4/11 to 3/9, Woodland Caribou 3/15 to 3/12, Supernova Jelly 2/8 to 1/4; Chuckwalla stays 2/6. Prices measured (200 fights each): Revenge 2.9, On Ally Struck with Nurse 2 5.5, Nursing for all +3.2, a nurse's Berry 1.3, Delivery {Berries x4} 4.0. The deadly Injury's price (8) is an estimate.
 - **Card matrix:** 0 failures. The changed duels are those of the seven cards.
 - **Refers to:** (a) Hearthstone (a last word goes off from the place of the dead) · (b) Anticipation (Disney's twelve principles); error prevention (Nielsen): the card says it will die before you play it.
 - **Code:** the NOTES1 block in `bramblewood-engine.js`; `FX.V.lastBlow`; `tools/notes1_cards_2027_01_01.py`. Test: `tests/notes1-2027-01-01.js`. Design: `docs/design/notes1-2027-01-01.md`. Pictures: `docs/screens/notes1/`.

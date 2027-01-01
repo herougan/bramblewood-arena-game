@@ -3785,7 +3785,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 7,
+    "health": 5,
     "flavor": "All paws and no plan. The plan arrives in a year or two.",
     "locked": true,
     "archetypes": [
@@ -20641,7 +20641,7 @@
     "name": "Nectar Vintner",
     "icon": "\ud83d\udc26",
     "attack": 1,
-    "health": 3,
+    "health": 2,
     "rarity": "common",
     "species": [
       "Bird"
@@ -35990,7 +35990,7 @@
         "v": 4,
         "deadly": true
       },
-      "nova": 4
+      "nova": 5
     },
     "species": [
       "Cnidaria"
@@ -36022,12 +36022,12 @@
       },
       "7": {
         "skills": {
-          "nova": 5
+          "nova": 6
         }
       },
       "10": {
         "skills": {
-          "nova": 6
+          "nova": 7
         }
       }
     }
@@ -43341,7 +43341,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 11,
+    "health": 9,
     "rarity": "common",
     "species": [
       "Pinniped"

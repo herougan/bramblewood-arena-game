@@ -5351,7 +5351,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 7,
+    "health": 5,
     "dmg": "physical",
     "resist": []
    },
@@ -19795,7 +19795,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 1,
-    "health": 3,
+    "health": 2,
     "dmg": "physical",
     "resist": []
    },
@@ -33049,7 +33049,7 @@
     ],
     [
      "nova",
-     4
+     5
     ]
    ],
    "types": [
@@ -40262,14 +40262,14 @@
    "animalGroup": "seal",
    "subtype": null,
    "faction": "wild",
-   "size": "medium",
+   "size": "small",
    "stage": 4,
    "firstMap": 22,
    "body": {
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 11,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
@@ -59572,7 +59572,7 @@
      ],
      [
       "nova",
-      4
+      5
      ]
     ],
     "map": "mj",

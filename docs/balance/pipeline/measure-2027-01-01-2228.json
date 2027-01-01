@@ -1,0 +1,129 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2027-01-01T14:28:18.283Z",
+ "finished": "2027-01-01T14:55:32.516Z",
+ "durationSec": 1634.2,
+ "args": [
+  "--only-file",
+  "docs/balance/notes1/items.json",
+  "--fights",
+  "200,400",
+  "--tag",
+  "notes1"
+ ],
+ "head": "bf4819b3e",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "026f557a7b9e",
+  "stages": [
+   200,
+   400
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 400,
+  "items": [
+   "n1:revenge",
+   "n1:nursing=1/all",
+   "n1:nursing=2/all",
+   "n1:nursing=1",
+   "n1:nursing=1/berries3",
+   "n1:delivery=4/berry",
+   "n1:struck=2",
+   "n1:struck=3"
+  ]
+ },
+ "counts": {
+  "items": 8,
+  "measured": 8,
+  "reused": 0,
+  "stopped early": 8,
+  "fights saved": 1600,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "n1:revenge",
+   "field": "worth",
+   "old": "2.9113",
+   "new": "2.9298 [2.305, 3.2529] at 200 fights, price on carriers 3"
+  },
+  {
+   "id": "n1:nursing=1/all",
+   "field": "worth",
+   "old": "6.1776",
+   "new": "6.0239 [4.8358, 8.1367] at 200 fights, price on carriers 4.91"
+  },
+  {
+   "id": "n1:nursing=2/all",
+   "field": "worth",
+   "old": "8.0915",
+   "new": "7.7975 [6.7857, 10.0594] at 200 fights, price on carriers 6.57"
+  },
+  {
+   "id": "n1:nursing=1",
+   "field": "worth",
+   "old": "3.1558",
+   "new": "3.5493 [2.8992, 4.8747] at 200 fights, price on carriers 2.91"
+  },
+  {
+   "id": "n1:nursing=1/berries3",
+   "field": "worth",
+   "old": "7.0823",
+   "new": "6.7542 [5.76, 8.7615] at 200 fights, price on carriers 5.31"
+  },
+  {
+   "id": "n1:delivery=4/berry",
+   "field": "worth",
+   "old": "3.086",
+   "new": "3.9978 [2.9121, 5.005] at 200 fights, price on carriers 2.02"
+  },
+  {
+   "id": "n1:struck=2",
+   "field": "worth",
+   "old": "-",
+   "new": "5.5022 [4.7338, 7.2781] at 200 fights, price on carriers 0.8"
+  },
+  {
+   "id": "n1:struck=3",
+   "field": "worth",
+   "old": "-",
+   "new": "6.3716 [5.2619, 8.1503] at 200 fights, price on carriers 1.2"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "n1:nursing=2/all",
+   "why": "under-priced: worth 7.7975 against 6.57 on the carriers"
+  },
+  {
+   "id": "n1:nursing=1/berries3",
+   "why": "under-priced: worth 6.7542 against 5.31 on the carriers"
+  },
+  {
+   "id": "n1:delivery=4/berry",
+   "why": "under-priced: worth 3.9978 against 2.02 on the carriers"
+  },
+  {
+   "id": "n1:struck=2",
+   "why": "under-priced: worth 5.5022 against 0.8 on the carriers"
+  },
+  {
+   "id": "n1:struck=3",
+   "why": "under-priced: worth 6.3716 against 1.2 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 8
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2027-01-01-2228.json"
+}

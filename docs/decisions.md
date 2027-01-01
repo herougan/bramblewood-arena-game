@@ -150,6 +150,81 @@ _Generated from `decisions.json` (2027-01-01). The hub has a searchable, filtera
 
 ## Decided
 
+**NOTES1-1. Revenge** · Decide · Rules · asked 2027-01-01 · decided a
+- When it dies, it strikes its killer once with its own Attack. No killer (Poison, the weather): the enemy facing it. Its own Poison or Pierce counts, nothing strikes back, and it never hits the bramble. On the War Panther, a plain card until now (Map 17).
+  - a) as done
+  - b) it also hits the bramble when nobody faces it
+- **Default:** a
+
+**NOTES1-2. On Ally Struck: nurse the one that was hit** · Decide · Rules · asked 2027-01-01 · decided a
+- A new trigger: another of your creatures is hit and lives. With Nurse it heals that creature, not a random one. At most 2 times a round, so a row of nurses cannot make a wall. On the Ringed Seal (Map 22).
+  - a) 2 times a round
+  - b) once a round
+  - c) no limit
+- **Default:** a
+
+**NOTES1-3. Nursing with Berries** · Decide · Rules · asked 2027-01-01 · decided a
+- The nurse brings Berries. Each heal uses one and heals 2 more; then it nurses as usual. Spending is easier to see than 'heals more while it holds some'. Foraging refills it. On the Nectar Vintner (Map 11).
+  - a) spends one a heal
+  - b) heals more while it holds any
+- **Default:** a
+
+**NOTES1-4. Delivery of Berries** · Decide · Rules · asked 2027-01-01 · decided a
+- When it is Ready, your most hurt creature eats the Berries: 1 Health each, so 3 Berries heal 3 as everywhere. Nobody hurt: it holds them until somebody is. On the Bear Cub (Map 12), which had no skill.
+  - a) as done
+  - b) the Berries go to a creature that gathers them
+- **Default:** a
+
+**NOTES1-5. Group nurse: 'Nursing 1 - all'** · Decide · Rules · asked 2027-01-01 · decided a
+- Not a new skill: Nursing with 'all' heals every hurt ally, with a small number. On the Chuckwalla Waterbearer (Map 19), whose gourd goes round the tribe. The tanky nurse is a card too: the Woodland Caribou has Guardian and Nursing (Map 21).
+  - a) as done
+  - b) a name of its own
+- **Default:** a
+
+**NOTES1-6. An Injury that may kill its own card** · Decide · Rules · asked 2027-01-01 · decided a
+- 'Injury 4 - deadly': it takes the damage even if it dies of it. Its skills on arrival are lost, its skills on death go off. The card says deadly, shows a skull, and 0 Health in the hand. On the Supernova Jelly, a booster card: you play it for its Nova.
+  - a) as done
+  - b) a name of its own, such as Sacrifice
+- **Default:** a
+
+**VILLAGE2D-1. Which village sign speaks** · Decide · UI · asked 2027-01-01 · decided a
+- Only the first place waiting to open says 'Open the ...' (or, if none waits, the next plot says what it needs). A second waiting place shows just its name and opens on a tap.
+  - a) as done
+  - b) every waiting place speaks
+- **Default:** a) as done
+- **Outcome:** Applied (--best).
+
+**VILLAGE2D-2. Gold means next** · Decide · UI · asked 2027-01-01 · decided a
+- On the road only the next fight wears gold. Other open fights keep their own ring, the chosen one gets a cream outline, and secrets glow lilac instead of gold.
+  - a) as done
+  - b) gold on every open fight
+- **Default:** a) as done
+- **Outcome:** Applied (--best).
+
+**IDLE1-1. The picture breathes, not the card** · Decide · UI · asked 2027-01-01 · decided a
+- The old idle bob moved the whole card, numbers too. Now only the picture rises and falls; big creatures breathe slower. Walls and the Undead do not breathe, so a skeleton looks dead at a glance. Off at Low, None and with reduced motion.
+  - a) The picture only (built)
+  - b) The whole card bobs, as before
+- **Default:** a
+
+**IDLE1-2. Your flyers keep their flight, drawn 30 times a second** · Decide · UI · asked 2027-01-01 · decided a
+- Flyers and swimmers already soar and float with the whole card, as you asked on 10-08. That stays. It is drawn 30 times a second instead of 60: the curve is the same, a resting board costs less battery.
+  - a) Same flight, 30 a second (built)
+  - b) 60 a second again
+- **Default:** a
+
+**IDLE1-3. One small thing at a time** · Decide · UI · asked 2027-01-01 · decided a
+- Every 8 to 15 seconds one creature on the board does something by its animal family (ear flick, hop, sniff). It replaces the glance left or right every 3 to 7 seconds. The bubbles, feathers and blinks of sea, cliff, desert and swamp animals stay as they were.
+  - a) As built
+  - b) The bubbles and feathers join the same slow clock
+- **Default:** a
+
+**APPSIZE1-1. Room in the main game file** · Choose · Code · asked 2027-01-01 · decided a
+- The main game file was 4 KB under our 10 MB limit per file. The reference decks (reviewer data) got their own file, and notes recording older fight decks were removed; the saved history still has them. Now 9.32 MB. Players see no change.
+  - a) Move the decks and drop the old-deck notes (built)
+  - b) Raise the limit
+- **Default:** a
+
 **CARDFACE2-1. The original symbols, with the number on top** · Choose · UI · asked 2027-01-01 · decided a
 - The crossed swords and the red heart are back, twice as big, and the number lies over them. The digits are white with a dark edge: the symbol says what the number is, white reads best on any symbol. A Shield, lethal Poison, low Health and the Undead change the heart's own colour. Reversible: one block of styles.
   - a) Pixel symbols, white digits (built)
@@ -167,6 +242,31 @@ _Generated from `decisions.json` (2027-01-01). The hub has a searchable, filtera
   - a) Keep the rewards, correct the Shop's line
   - b) New rewards for eight puzzles
 - **Default:** a) Keep the rewards, correct the Shop's line
+
+**ROAD3-1. The Common Vampire Bat joins the Smugglers' Grotto** · Decide · Balance · asked 2027-01-01 · decided a
+- The Grotto Keeper (2-A-4) was won 53-58% on four seeds (target 67.5), and no deck of its list did better. Almost all its strength is the Octopus that leads it: without a leader the fight is won 99%. Two Common Vampire Bats and a third Pincushion Urchin for its three Hermit Crabs bring it to 62-68% on three fresh seeds. The bat is met on Map 7, before this side map opens. Two Giant Octopuses did as well, but their Ink belongs to Map 14. This replaces ROAD2-2 for 2-A-4.
+  - a) Bats on the list
+  - b) Giant Octopuses, Ink eight maps early
+  - c) Leave it too hard
+- **Default:** a
+
+**ROAD3-2. The Savanna Warlord holds one Pride Queen, not two** · Decide · Balance · asked 2027-01-01 · decided a
+- 17-8 was won 26-33% on four seeds (target 40). One Pride Queen of two became a second Howdah Langurs: 41% and 42.5% on two fresh seeds, 36.5% on a third. Same leader, same size, same reward.
+  - a) Swap one card
+  - b) Leave it
+- **Default:** a
+
+**ROAD3-3. Three real misses stay: 17-1, 17-2 and 31-7** · Decide · Balance · asked 2027-01-01 · decided a
+- 17-1 is won 82% (target 90) and 17-2 76% (target 85). For 17-1 nothing new was tried: 96 decks measured on 01-01 reach 84% at most. In 17-2, 48 cards that fit Map 17 were tried; only the Old-Growth Tortoise, on no map's list today, comes near (80%, 200 games, one seed); it would need fitting. 31-7 is won 37% (target 27): every legal swap makes it easier, and twice the Shield changes nothing. What would help are other fights' rewards or a booster card. All three are within about 10 points.
+  - a) Leave them
+  - b) The Old-Growth Tortoise on Map 17, a stronger plain card on Map 31
+- **Default:** a
+
+**ROAD3-4. Trap 1 keeps its price** · Decide · Balance · asked 2027-01-01 · decided a
+- Trap 1 had no measure of its own. It is worth 0.23 (0.02 to 0.69) against a price of 0.4, so the price is inside the reading and stays. Trap is worth little until about 5.
+  - a) Keep 0.4
+  - b) Lower it
+- **Default:** a
 
 **ROAD2-1. Swarm costs more with a bigger number** · Decide · Balance · asked 2027-01-01 · decided a
 - Swarm 1 and Swarm 3 cost the same in the budget. Measured in a Swarm deck, Swarm 1, 2 and 3 are worth about 3, 5 and 6 points of Attack. So Swarm 2 now costs 1.5 times and Swarm 3 1.9 times the price of Swarm 1. Kin Rally stays: it already costs its number. Your Tunnel Ant (Swarm 2) now reads 1% over at Level 1; its numbers do not change.
