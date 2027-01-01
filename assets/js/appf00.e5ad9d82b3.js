@@ -185,6 +185,7 @@ function cardObtainableFrom(d){
   if(src.kind==='smith') return 'smith';
   if(src.kind==='secret') return 'secret';
   if(src.kind==='quest') return 'quest';
+  if(src.kind==='clan') return 'clan';
   if(src.kind==='starpath') return 'starpath';
   if(basicPackTierOf(d)) return 'pack';
   return null;
@@ -2246,6 +2247,12 @@ function purchasePackOnce(pack, prepaid, opts){
   return {results, leveledId, glow, jackpot};
 }
 function saveFactionPacks(o){ try{ localStorage.setItem(FACTION_PACKS_KEY, JSON.stringify(o)); }catch(e){} }
+function clanPack(id){ const c = CLAN_TOKENS[id]; return {id: 'clan-' + id, clan: id, name: c.pack(), icon: c.icon, pic: c.pic, cards: CLAN_CARDS, foilChance: FACTION_PACK_FOIL, foilFinishes: PACK_FOIL_FINISHES_DEFAULT}; }
+function clansMet(){ return Object.keys(CLAN_TOKENS).filter(id=> adminModeEnabled || clanTokensOf(id) > 0 || clanCardIds(id).some(copiesOwned)); }
+function wireClanShop(root){
+  root.querySelectorAll('[data-sd1look]').forEach(b=> b.onclick = ()=> openPackView(clanPack(b.dataset.sd1look)));
+  root.querySelectorAll('[data-sd1open]').forEach(b=> b.onclick = ()=>{ if(packRevealBusy()) return; packPreload(clanPack(b.dataset.sd1open)); if(!clanOpen(b.dataset.sd1open)){ denyShake(b); return; } try{ SoundKit.shelfPick && SoundKit.shelfPick(); }catch(e){} renderShop(); });
+}
 function queuePackReveal(pack, o){ packRevealQueue.push({pack, o}); schedulePackReveals(); }
 function factionCardsOfMine(){
   const defs = getCardDefs(), fp = FACTION_PACKS[myFactionPackId()]; if(!fp) return [];

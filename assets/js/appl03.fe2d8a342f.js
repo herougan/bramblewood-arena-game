@@ -3504,8 +3504,10 @@ function newSkillRibbonHTML(node){
 function cnpDropsLineHTML(mapId, node, done){
   if(!node || node.kind === 'tutorial' || node.virtual || c13NodeIsAdminTest(mapId)  ) return '';
   let egg = 0, card = 0; try{ egg = eggChanceFor(node, mapId, !done) || 0; }catch(e){} try{ card = nodeCardDropChance(mapId, node, {repeat: !!done}) || 0; }catch(e){}
-  if(!(egg > 0) && !(card > 0)) return '';
+  const clan = clanOfMap(mapId), clanP = clan ? clanTokenChance(mapId, node, !done) : 0;
+  if(!(egg > 0) && !(card > 0) && !(clanP > 0)) return '';
   const parts = [];
+  if(clanP > 0) parts.push(`<span class="cnp-drop" role="img" title="${escapeAttr(CLAN_TOKENS[clan].token())}" aria-label="${escapeAttr(CLAN_TOKENS[clan].token() + ' ' + fmtDropPct(clanP))}"><span aria-hidden="true">${CLAN_TOKENS[clan].icon} ${fmtDropPct(clanP)}</span></span>`);
   if(egg > 0) parts.push(`<span class="cnp-drop" role="img" aria-label="${escapeAttr(TX('ui.rw-drop-egg', {p: fmtDropPct(egg)}))}"><span aria-hidden="true">🥚 ${fmtDropPct(egg)}</span></span>`);
   let odds = null; try{ odds = done && card > 0 ? skirmishOwnDropOdds(mapId, node) : null; }catch(e){}
   if(odds){ const defs = getCardDefs();
@@ -9850,7 +9852,7 @@ function adminCurrencyTapNext(n){ n = Math.max(0, Math.floor(Number(n) || 0)); r
 function shopCurrencyRowInnerHTML(){
   return ['gold','gems'].map(k=> currencyPillHTML(k, 'forge-cur-'+k)).join('');
 }
-function packPicId(p){ const id = String((p && (p.baseId || p.id)) || '').replace(/^fp-/, ''); return PACK_TINT[id] ? id : 'plain'; }
+function packPicId(p){ const id = String((p && (p.pic   || p.baseId || p.id)) || '').replace(/^fp-/, ''); return PACK_TINT[id] ? id : 'plain'; }
 function packTint(p){ return PACK_TINT[packPicId(p)]; }
 function shopBreadSold(){ try{ return localStorage.getItem(SHOP_BREAD_KEY) === '1'; }catch(e){ return false; } }
 function shopKitSold(day){ try{ return localStorage.getItem(SHOP_KIT_KEY) === String(day); }catch(e){ return false; } }

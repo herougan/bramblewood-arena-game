@@ -1995,6 +1995,11 @@ const FACTION2_TRACK = {
 };;
 const FACTION2_GENERIC = [[0, 'ferry-toll-frog'], [2, 'riverside-peddler'], [3, 'ford-dragonfly'], [6, 'ford-crayfish'], [14, 'truce-heron'], [21, 'ford-kingfisher'], [23, 'ford-polecat'], [26, 'ford-pond-turtle'], [29, 'ford-black-stork'], [33, 'ford-wels-catfish'], [41, 'truce-swan'], [44, 'ford-capybara'], [47, 'ford-crane'], [50, 'ford-giant-salamander'], [53, 'old-willow-of-the-ford']];;
 const FACTION2_MAP = Object.fromEntries([].concat(FACTION2_TRACK.otters, FACTION2_TRACK.hummingbirds, FACTION2_GENERIC).map(([at, id])=> [id, typeof at === 'number' ? at : 0]));;
+const CLAN_TOKENS = {
+  'gnawed': {icon: '🦷', maps: ['m8', 'mtg', 'mbk'], token: ()=> TX('ui.sd1-token-gnawed'), pack: ()=> TX('ui.sd1-pack-gnawed')},
+  'tidefolk': {icon: '🐚', maps: ['mk', 'm7', 'mkf'], token: ()=> TX('ui.sd1-token-tidefolk'), pack: ()=> TX('ui.sd1-pack-tidefolk'), pic: 'deep'},
+  'dune-chorus': {icon: '🎶', maps: ['md', 'mpd', 'mdv'], token: ()=> TX('ui.sd1-token-dune-chorus'), pack: ()=> TX('ui.sd1-pack-dune-chorus')},
+};;
 const PACK_EXTRAS_BASE = __BW_J.PACK_EXTRAS_BASE;;
 const MAP_REVIEW = bwDataInit('admin-data', 'MAP_REVIEW');;
 var packIdxCache = null;;
@@ -3416,6 +3421,8 @@ let neKeepFiltersOnce = false;;
 if(typeof window !== 'undefined') window.addEventListener('pageshow', ()=>{ try{ resetTextFilters(document); }catch(e){} });;
 let codexFilter = Object.assign({q:'', archetype:'', mechLine:'', sort:'advance', dir:'desc', showTest:false}, (()=>{ const o = uiSticky('codex'); delete o.showTest; return o; })());;
 const SUBFACTIONS = {
+  'gnawed': {icon: '🐀', name: ()=> TX('ui.subfac-gnawed'), blurb: ()=> TX('ui.subfac-gnawed-blurb')},
+  'tidefolk': {icon: '🌊', name: ()=> TX('ui.subfac-tidefolk'), blurb: ()=> TX('ui.subfac-tidefolk-blurb')},
   'thieves-guild': {icon: '🦝', name: ()=> TX('ui.subfac-thieves-guild'), blurb: ()=> TX('ui.subfac-thieves-guild-blurb')},
   'kindlers': {icon: '🔥', name: ()=> TX('ui.subfac-kindlers'), blurb: ()=> TX('ui.subfac-kindlers-blurb')},
   'lantern-athenaeum': {icon: '🏮', name: ()=> TX('ui.subfac-lantern-athenaeum'), blurb: ()=> TX('ui.subfac-lantern-athenaeum-blurb')},
@@ -4130,6 +4137,7 @@ const PRESTIGE_TIERS = [
 let myCardPrestige = loadCardPrestige();;
 let myUnlockedCardIds = loadUnlockedCardIds();;
 const CARD_UNLOCK_SOURCES = {
+  clanBooster: 'Clan booster',
   puzzle: 'Puzzle reward',
   shopPack: 'Shop pack',
   mysteryEgg: 'Mystery Booster',
@@ -8167,6 +8175,9 @@ const FACTION_PACKS = {
 const FACTION_PACK_OWN = 2, FACTION_PACK_GENERAL = 1;;
 const FACTION_PACK_FOIL = 0.01;;
 const FACTION_PACKS_KEY = 'bramblewood_faction_packs_v1', SUBFACTIONS_KEY = 'bramblewood_subfactions_v1';;
+const CLAN_COST = 5, CLAN_CARDS = 3, CLAN_REPEATS_A_DAY = 3;;
+const CLAN_SHARE = {common: 52, uncommon: 30, rare: 13, veryrare: 5};;
+const CLAN_DROP = [[20, [.15, .30, .50]], [40, [.20, .35, .60]], [Infinity, [.20, .40, .75]]];;
 const packRevealQueue = [];; let packRevealTimer = null;; let pl1PackSession = null;;
 let packRevealInFlight = false;;
 let packHoldForReplay = 0;;

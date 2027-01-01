@@ -116,6 +116,7 @@ function cardObtainMap(d){
   if(!d || isEasterEgg(d)) return 0;
   const s = cardSourceOf(d);
   if(s.kind === 'map' || s.kind === 'secret'){ const n = s.id ? mapUnlockNumberOf(s.id) : null; return n == null ? 0 : n; }
+  if(s.kind === 'clan') return typeof clanFromMap === 'function' ? clanFromMap(s.id) : 0;
   if(s.kind === 'pack' && Number(s.tier) === 99) return OBTAIN_MAP_OF.mystery; if(s.kind === 'pack' && Number(s.tier) === 98) return OBTAIN_MAP_OF.hamper; if(s.kind === 'pack' && Number(s.tier) === 11) return faction2MapOf(d.id); if(s.kind === 'pack' && Number(s.tier) > 11 && Number(s.tier) < 100) return OBTAIN_MAP_OF.pack;
   const pt = basicPackTierOf(d);
   if(pt){ const f = cardFirstMapList(d), at = f ? f.n : null, tierAt = PACK_TIER_FROM_MAP[pt] != null ? PACK_TIER_FROM_MAP[pt] : (at == null ? packMapRange(pt)[0] : null);
@@ -2629,6 +2630,19 @@ function legendaryHeldBack(d){ try{ return !!d && roadRarityStep(d.rarity) >= ro
 function grantFactionPack(id, n, opts){ if(!FACTION_PACKS[id]) return []; const out = [];
   for(let i = 0; i < (n||1); i++){ const c = creditFactionPack(id); if(!c){ const o = loadFactionPacks(); o[id] = (o[id]||0) + 1; saveFactionPacks(o); continue; } out.push(c); if(!(opts && opts.silent)) queuePackReveal(c.pack, c.o); }
   return out; }
+function clanOfMap(mapId){ return Object.keys(CLAN_TOKENS).find(k=> CLAN_TOKENS[k].maps.includes(mapId)) || ''; }
+function clanTokenChance(mapId, node, first){
+  const id = clanOfMap(mapId); if(!id || !node || node.kind === 'tutorial' || !clanPool(id).length) return 0;
+  const bk = baseKind(node.kind || 'skirmish'), k = /boss/.test(node.kind + bk)   ? 2 : bk === 'skirmish' ? 0 : 1; if(first && k) return 1;
+  return CLAN_DROP.find(x=> (mapNumberOf(mapId) || 0) <= x[0])[1][k];
+}
+function clanRoll(id, rng){
+  rng = rng || Math.random; const out = [], room = {}; clanPool(id).forEach(k=> room[k] = clanRoomOf(k));
+  for(let i = 0; i < CLAN_CARDS; i++){ let left = Object.keys(room).filter(k=> room[k] > 0); if(!left.length) break; const fresh = left.filter(k=> !out.includes(k)); if(fresh.length) left = fresh;
+    const sh = clanShares(left); let x = rng(), s = sh[sh.length - 1]; for(const q of sh){ x -= q.p; if(x < 0){ s = q; break; } }
+    const k = s.ids[Math.min(s.ids.length - 1, Math.floor(rng() * s.ids.length))]; out.push(k); room[k]--; }
+  return out;
+}
 function factionPackPool(fp, which){
   const defs = getCardDefs();
   if(which === 'general') return packCardPool(defs, 'basic', false, true  ).filter(id=> !(fp.own && packPoolOf(defs[id]) === fp.own));

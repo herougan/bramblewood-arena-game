@@ -121,6 +121,7 @@ function cardSourceOf(d){
   if(d.rarity==='starter' || d.basic || d.id==='wandering-traveller' || !rawLocked) return {kind:'base', auto:true};
   return {kind:'unsorted', auto:true};
 }
+function clanFromMap(id){ const c = CLAN_TOKENS[id], n = c ? mapUnlockNumberOf(c.maps[0]) : null; return n == null ? 0 : n; }
 function packsetTierOf(d){ const st = packsetState; return packsetOff || !st || !st.tiers ? 0 : st.tiers[d.derivedFrom || d.id] || 0; }
 function rw3IsBaby(d){ if(!d || d.kind !== 'baby' || d.token || isEasterEgg(d) || rw3IsReward(d)) return false; const k = cardSourceOf(d).kind; return k === 'pack' || k === 'base' || k === 'unsorted'; }
 function u3WireChipPeek(listEl, sel){ sel = sel || '.conquest-map-item';
@@ -2132,6 +2133,7 @@ function renderShop(){
     </div>
     <div class="shop-pack-grid" id="shopPackGrid"></div>
     ${prem ? '' : wanderingMerchantShopHTML()  }
+    ${prem ? '' : clanShopHTML()  }
     <div class="panel shop-reveal-panel" id="shopRevealPanel" hidden>
       <div class="forge-preview-wrap" id="shopRevealMount"></div>
       <p id="shopRevealText"></p>
@@ -2143,7 +2145,7 @@ function renderShop(){
          rather than shown as a greyed-out promise. See receiveLockedCard()'s own comment for the
          "arrives locked" data model this would eventually feed into. -->
     `;
-  root.classList.toggle('is-premium-shop', prem);
+  root.classList.toggle('is-premium-shop', prem); wireClanShop(root);
   root.querySelectorAll('[data-nav1shop]').forEach(b=> b.onclick = ()=>{ if(shopMode === b.dataset.nav1shop) return; try{ SoundKit.woodKnock && SoundKit.woodKnock(); }catch(e){} placeSwap('shop', shopMode === 'premium' ? 'premium' : 'shop', ()=>{ shopMode = b.dataset.nav1shop; shopSelected = null; renderShop(); }, {repeat: true}); });
   if(prem){
     const g = document.getElementById('shopPackGrid'), has = shelfRows().length > 0;

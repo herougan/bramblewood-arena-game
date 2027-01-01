@@ -412,6 +412,7 @@ function cardWhereToGetText(d){
   if(src.kind==='event') return `Event: ${(src.name||src.theme||'coming soon')}`;
   if(src.kind==='smith') return 'The Blacksmith: craft it at the Forge';
   if(src.kind==='secret') return 'A secret somewhere on the road';
+  if(src.kind==='clan' && CLAN_TOKENS[src.id]) return TX('ui.sd1-where', {pack: CLAN_TOKENS[src.id].pack(), token: CLAN_TOKENS[src.id].token()});
   if(src.kind==='starpath') return TX('ui.c18-where-starpath', {path: c18StarPathName(src.path)});
   if(src.kind==='quest') return src.id === 'scale-trail' ? 'A hidden trail: follow the Dragon Scales' : 'A hidden quest on the road';
   if(src.kind==='raid'){ const r = (typeof allRaidDefs === 'function' ? allRaidDefs() : []).find(x=> x.id === src.id); return TX('ui.rc-source-raid', {name: r ? r.name : TX('ui.rc-a-raid'), shards: r ? raidShardName(r) : TX('ui.rc-trophy-shards')}); }
@@ -1787,6 +1788,7 @@ function codexPlacementHTML(d){
         <option value="map" ${src.kind==='map'?'selected':''}>Skirmish reward</option>
         <option value="pack" ${src.kind==='pack'?'selected':''}>Pack (Shop)</option>
         <option value="event" ${src.kind==='event'?'selected':''}>Event</option>
+        ${src.kind==='clan' ? `<option value="clan" selected>Clan booster (${escapeHtml(src.id || '?')})</option>` : ''  }
         ${src.kind==='starpath' ? `<option value="starpath" selected>Star path (${escapeHtml(c18StarPathName(src.path))}, mark ${escapeHtml(src.node || '?')})</option>` : ''  }
       </select>
       <select id="cdpMap" aria-label="Map" ${src.kind==='map'?'':'hidden'}>${maps}</select>
@@ -1826,6 +1828,7 @@ function wireCodexPlacement(defId){
       const was = raw.source || {}; raw.source = {kind:'map', id: document.getElementById('cdpMap').value, node};
       if(was.challenge === true && was.kind === 'map' && was.id === raw.source.id && was.node === node) raw.source.challenge = true;
     }
+    else if(k==='clan'){ if(!(raw.source && raw.source.kind === 'clan')) return; }
     else if(k==='starpath'){ if(!(raw.source && raw.source.kind === 'starpath')) return; }
     else if(k==='pack') raw.source = {kind:'pack', tier: Math.max(1, parseInt(document.getElementById('cdpPackTier').value,10)||1)};
     else if(k==='event'){
@@ -2315,7 +2318,7 @@ function bestCopyClass(id, d){
   const foil = copies.find(c=> c && c.foil && c.finish) || copies.find(c=> c && c.foil);
   return [ownsShiny(id) ? 'is-shiny' : '', copyFinishClass(d, foil)].filter(Boolean).join(' ');
 }
-function canDisenchantCard(d){ if(!d || d.token || d.hero || d.cardType === 'materia') return false; const r = d.rarity || 'common'; return !(cardSourceOf(d).kind === 'base' || isFactionPoolDef(d)   || r === 'starter' || r === 'quest' || r === 'questunique' || isEventCard(d) || (d.source && d.source.kind === 'quest')); }
+function canDisenchantCard(d){ if(!d || d.token || d.hero || d.cardType === 'materia') return false; const r = d.rarity || 'common'; return !(['base', 'clan'  ].includes(cardSourceOf(d).kind) || isFactionPoolDef(d)   || r === 'starter' || r === 'quest' || r === 'questunique' || isEventCard(d) || (d.source && d.source.kind === 'quest')); }
 function disenchantSummary(){
   const defs = getCardDefs(); let copies = 0, dust = 0; const per = [];
   Object.keys(myCardCopies).forEach(id=>{ const idx = disenchantableCopies(id); if(!idx.length) return; const d = defs[id]; const each = idx.reduce((t, i)=> t + disenchantValue(d, myCardCopies[id][i]), 0); copies += idx.length; dust += each; per.push({id, n:idx.length, dust:each}); });

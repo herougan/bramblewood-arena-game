@@ -10,6 +10,12 @@ function packLevelUpsHTML(levels, defs){
   const plain = [...by.keys()].map(id=> `${defs[id].name} → ${TX('ui.rw5-lv', {n: getCardLevel(id)})}`).join(', ');
   return `<span class="rw5-pack-levels" title="${escapeAttr(TX('ui.rw5-pack-levels-tip') + (more > 0 ? '\n' + plain : ''))}">⭐ ${escapeHtml(TX(levels.length === 1 ? 'ui.rw5-pack-level-1' : 'ui.rw5-pack-levels', {n: levels.length}))}: ${names.slice(0, SHOW).join(', ')}${more > 0 ? ` +${more}` : ''}</span>`;
 }
+function clanOddsRows(id){
+  const ids = clanPool(id), all = clanShares(ids.length ? ids : clanCardIds(id)), n = Math.min(CLAN_CARDS, ids.length || CLAN_CARDS), by = {};
+  const draw = (i, p, st)=>{ const on = st.filter(x=> x.n > 0), tot = on.reduce((t, x)=> t + x.p, 0); if(i >= n || !on.length) return; on.forEach(x=>{ const q = p * x.p / tot; by[x.r] = (by[x.r] || 0) + q / n; draw(i + 1, q, st.map(y=> y === x ? {r: y.r, p: y.p, n: y.n - 1} : y)); }); };
+  draw(0, 1, all.map(x=> ({r: x.r, p: x.p, n: x.ids.length})));
+  return Object.keys(by).sort((a, b)=> RARITY_TIER_BANDS.indexOf(a) - RARITY_TIER_BANDS.indexOf(b)).map(r=> [r, by[r]]);
+}
 function ui17BuyAgainState(ba){
   if(!ba) return null;
   const pack = shopPacksAll().find(p=> p.id === ba.packId); if(!pack) return null;
@@ -416,6 +422,7 @@ function openPackAnimation(pack, opened, opts){
   if(bundle && opened.length >= 10 && !opts.oneByOne) showTable(); else showPack();
 }
 function packOddsRows(pack){
+  if(pack.clan) return clanOddsRows(pack.clan);
   const defs = getCardDefs(), by = {}, add = (k, v)=>{ k = packRarityClass(k); by[k] = (by[k] || 0) + v; };
   const slots = pack.slots || [[0, 1]], total = slots.reduce((t, x)=> t + x[1], 0), top = packJackpotIds(pack, defs), j = top.length ? PACK_JACKPOT_CHANCE : 0;
   slots.forEach(([pool, n])=>{ const q = pool ? packSlotPack(pack, pool, n) : pack, o = packOddsSummary(q), by = o.packNo ? o.by : packDrawOdds(o, defs, q.cards || PACK_DEFAULT_CARDS), tot = o.packNo ? o.tot || 1 : 1; Object.keys(by).forEach(k=> add(k, (1 - j) * n / total * by[k] / tot)); });

@@ -2187,11 +2187,11 @@
     "animal": "seahorse",
     "subtype": "elemental",
     "source": {
-      "kind": "pack",
-      "tier": 1
+      "kind": "clan",
+      "id": "tidefolk"
     },
     "art": "art/cards/tide-spirit.png",
-    "creatorNote": "2026-10-17 (balance pass): 2/5 -> 3/5 (win-rate: below its band (52-75%)). 2026-10-18 (balance pass 2): 3/5 -> 4/5 (below its band (52-75%); 32.5% -> 75% at 40 games). 2026-10-19 retune (v5 L/10): was 4/5 (well under: 2A+H+S 48.7% -> 67.1% of N 32.45). 2026-10-19 halve (BF5): was 6/7. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 3/3. 2026-10-21 (package EL, owner: Elementals use elemental damage): dmgType cold -> water. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 5/5 -> 6/6. 2026-10-28 BAL7 M1 re-balance (contribution 13.3, +11.9 vs its band): 6/6 -> 5/5. 2026-11-02 BAL12 rar1: RAR-1 (owner 20:19): Rare -> Very Rare (Tide Seahorse) 2026-11-02 BAL9 rewards: the skirmish-exclusive reward of mk:9-7 (was mangrove-manatee: on no list (cut by THEME4)); a new card of that map, picked at random (seeded) inside the fight's rare cap 2026-11-02 BAL9 rarity: rarity veryrare -> rare: at most the rarest fight of mk (Map 9), first listed on mk (owner JJ12) 2026-11-18 (DATAFIX): source pack mx tier 3 -> map mk 9-7; rarity veryrare -> rare (reward slots moved to cards new on their map, rarities at the list's cap; rewards-pass, bal9 JJ12). 2026-11-24 (CARDS1, owner 2026-11-23 23:39 #11): resist [\"heat\"] removed (default none; not super relevant to the animal). 2026-11-25 (CARDVET1b, owner 00:22 vet pass): was 0/1 5/5 {\"tide\":true}; now 0/1 4/5 {\"tide\":true,\"evasive\":true}. 2026-12-01 (MAPORDER1-D): a magical creature, replaced by Kelpmask Sea Dragon on Maps 0-40 (SKILLVAR1-3 a, owner 12-01 00:18 / 07:48); on no list, unattainable like the Puddle Changeling; stats unchanged. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 4/5 -> 3/8 (Level 10 4/10 -> 3/12); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 108%! L3 100%! L10 102%!.",
+    "creatorNote": "2026-10-17 (balance pass): 2/5 -> 3/5 (win-rate: below its band (52-75%)). 2026-10-18 (balance pass 2): 3/5 -> 4/5 (below its band (52-75%); 32.5% -> 75% at 40 games). 2026-10-19 retune (v5 L/10): was 4/5 (well under: 2A+H+S 48.7% -> 67.1% of N 32.45). 2026-10-19 halve (BF5): was 6/7. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 3/3. 2026-10-21 (package EL, owner: Elementals use elemental damage): dmgType cold -> water. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 5/5 -> 6/6. 2026-10-28 BAL7 M1 re-balance (contribution 13.3, +11.9 vs its band): 6/6 -> 5/5. 2026-11-02 BAL12 rar1: RAR-1 (owner 20:19): Rare -> Very Rare (Tide Seahorse) 2026-11-02 BAL9 rewards: the skirmish-exclusive reward of mk:9-7 (was mangrove-manatee: on no list (cut by THEME4)); a new card of that map, picked at random (seeded) inside the fight's rare cap 2026-11-02 BAL9 rarity: rarity veryrare -> rare: at most the rarest fight of mk (Map 9), first listed on mk (owner JJ12) 2026-11-18 (DATAFIX): source pack mx tier 3 -> map mk 9-7; rarity veryrare -> rare (reward slots moved to cards new on their map, rarities at the list's cap; rewards-pass, bal9 JJ12). 2026-11-24 (CARDS1, owner 2026-11-23 23:39 #11): resist [\"heat\"] removed (default none; not super relevant to the animal). 2026-11-25 (CARDVET1b, owner 00:22 vet pass): was 0/1 5/5 {\"tide\":true}; now 0/1 4/5 {\"tide\":true,\"evasive\":true}. 2026-12-01 (MAPORDER1-D): a magical creature, replaced by Kelpmask Sea Dragon on Maps 0-40 (SKILLVAR1-3 a, owner 12-01 00:18 / 07:48); on no list, unattainable like the Puddle Changeling; stats unchanged. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 4/5 -> 3/8 (Level 10 4/10 -> 3/12); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 108%! L3 100%! L10 102%!. 2027-01-01 (SUBDROP1): a tidefolk booster's own card (5 clan tokens); source was {\"kind\": \"pack\", \"tier\": 1}.",
     "levelBonus": {
       "4": {
         "health": 1,
@@ -2209,7 +2209,7 @@
         }
       }
     },
-    "unattainable": true
+    "subfaction": "tidefolk"
   },
   {
     "id": "stoneheart-golem",
@@ -9116,13 +9116,11 @@
     "animal": "barnacle",
     "subtype": "structure",
     "source": {
-      "kind": "pack",
-      "tier": 3,
-      "map": "mk"
+      "kind": "clan",
+      "id": "tidefolk"
     },
     "art": "art/cards/barnacle-fortress.png",
-    "creatorNote": "2026-10-19 halve (BF5): was 0/20. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 0/3 (flag: its skills leave no room; at the floor of its shape, skills kept). 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 0/1 -> 0/6. 2026-10-26 (package ENG10): Armor 5 -> 3 (ENG9-9: Armor 5 alone is over its budget under the new, slightly exponential Armor price; call ENG10-2). 2026-10-26 (package ENG10): re-fit 0/6 -> 0/10 (S 7.8 -> 8.08). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Armor 1, Thorns 1 (was {\"armor\":3}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 0/10 -> 0/10 (Level 10 0/13 -> 0/12); armor 1 -> 1, L7 2; use L1 78% L3 73% L10 89%.",
-    "unattainable": true,
+    "creatorNote": "2026-10-19 halve (BF5): was 0/20. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 0/3 (flag: its skills leave no room; at the floor of its shape, skills kept). 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 0/1 -> 0/6. 2026-10-26 (package ENG10): Armor 5 -> 3 (ENG9-9: Armor 5 alone is over its budget under the new, slightly exponential Armor price; call ENG10-2). 2026-10-26 (package ENG10): re-fit 0/6 -> 0/10 (S 7.8 -> 8.08). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Armor 1, Thorns 1 (was {\"armor\":3}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 0/10 -> 0/10 (Level 10 0/13 -> 0/12); armor 1 -> 1, L7 2; use L1 78% L3 73% L10 89%. 2027-01-01 (SUBDROP1): a tidefolk booster's own card (5 clan tokens); source was {\"kind\": \"pack\", \"tier\": 3, \"map\": \"mk\"}.",
     "levelBonus": {
       "4": {
         "health": 1,
@@ -9142,7 +9140,8 @@
           "thorns": 4
         }
       }
-    }
+    },
+    "subfaction": "tidefolk"
   },
   {
     "id": "pelican-diver",
@@ -9467,10 +9466,10 @@
     ],
     "animal": "gila monster",
     "source": {
-      "kind": "pack",
-      "tier": 1
+      "kind": "clan",
+      "id": "dune-chorus"
     },
-    "creatorNote": "2026-10-19 (card pass, package CB): source: 11-A-4 The Roost Mother (boss, The Aerie Vault) (it fights there; 2 fight(s) field it). 2026-10-19 halve (BF5): was 3/13. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/5. 2026-10-21 human pass I (owner's hub skill costs): 1/12 -> 1/13. 2026-10-24 EN5 re-fit (Bleed / Poison by the measured curve, Bloom's chain, new skills): 1/13 -> 1/12. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 1/12 -> 1/14. 2026-11-18 LVL10 (owner 21:22): rupture from Level 2; Level 1 re-fit 1/14 -> 1/14. 2026-11-25 (CARDVET1b, owner 00:22 vet pass): was Wound Reaver; was 1/1 1/14 {\"bleed\":2}; now 1/1 1/15 {\"bleed\":2,\"poison\":1}. 2026-11-18 LVL10 (owner 21:22): poison from Level 6; Level 1 re-fit 1/15 -> 1/17. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Bleed 2, Wound 1; by L5 Venomous 1 (was {\"bleed\":2} + {\"6\":{\"poison\":1}}); levelBonus re-fit (LVL10 generator). 2026-12-02 (BIOAUDIT1): leaves mv (Map 26) special for Frostbitten Wolverine (BIOAUDIT1 biome fit: Gila monsters are desert lizards). 2026-12-02 (BIOAUDIT1): its reward mv 11-A-4 went to the card that took its place (BIOAUDIT1); on no built list: out of play, waits for a later run (source was {\"kind\":\"map\",\"id\":\"mv\",\"node\":\"11-A-4\"}). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/17 -> 3/11 (Level 10 1/21 -> 4/12); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 114%! L3 107%! L10 122%!.",
+    "creatorNote": "2026-10-19 (card pass, package CB): source: 11-A-4 The Roost Mother (boss, The Aerie Vault) (it fights there; 2 fight(s) field it). 2026-10-19 halve (BF5): was 3/13. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/5. 2026-10-21 human pass I (owner's hub skill costs): 1/12 -> 1/13. 2026-10-24 EN5 re-fit (Bleed / Poison by the measured curve, Bloom's chain, new skills): 1/13 -> 1/12. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 1/12 -> 1/14. 2026-11-18 LVL10 (owner 21:22): rupture from Level 2; Level 1 re-fit 1/14 -> 1/14. 2026-11-25 (CARDVET1b, owner 00:22 vet pass): was Wound Reaver; was 1/1 1/14 {\"bleed\":2}; now 1/1 1/15 {\"bleed\":2,\"poison\":1}. 2026-11-18 LVL10 (owner 21:22): poison from Level 6; Level 1 re-fit 1/15 -> 1/17. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Bleed 2, Wound 1; by L5 Venomous 1 (was {\"bleed\":2} + {\"6\":{\"poison\":1}}); levelBonus re-fit (LVL10 generator). 2026-12-02 (BIOAUDIT1): leaves mv (Map 26) special for Frostbitten Wolverine (BIOAUDIT1 biome fit: Gila monsters are desert lizards). 2026-12-02 (BIOAUDIT1): its reward mv 11-A-4 went to the card that took its place (BIOAUDIT1); on no built list: out of play, waits for a later run (source was {\"kind\":\"map\",\"id\":\"mv\",\"node\":\"11-A-4\"}). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/17 -> 3/11 (Level 10 1/21 -> 4/12); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 114%! L3 107%! L10 122%!. 2027-01-01 (SUBDROP1): a dune-chorus booster's own card (5 clan tokens); source was {\"kind\": \"pack\", \"tier\": 1}.",
     "levelSkills": {
       "5": {
         "poison": 1
@@ -9495,7 +9494,7 @@
         }
       }
     },
-    "unattainable": true
+    "subfaction": "dune-chorus"
   },
   {
     "id": "war-drum-mandrill",
@@ -28092,13 +28091,12 @@
     },
     "rarity": "uncommon",
     "source": {
-      "kind": "pack",
-      "tier": 7,
-      "map": "me"
+      "kind": "clan",
+      "id": "dune-chorus"
     },
     "flavor": "Low, slow and plated. Kicking it is a lesson.",
     "art": "art/cards/monitor-rambler.png",
-    "creatorNote": "2026-10-18 (balance pass 2): 4/16 -> 2/16, Lumber 2 -> 1 (below its band (45-68%) at 2 Lumber whatever its stats; owner 2026-10-18: high Lumber shouldn't be normal; then 2/16 to land in its band; 25% -> 67.5% at 40 games). 2026-10-19 halve (BF5): was 2/16. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/3; took thorns: a monitor lizard's scales are its Armor. 2026-10-21 human pass I (owner's hub skill costs): 2/13 -> 2/16. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/16 -> 2/17. 2026-10-26 (package ENG10): re-fit 2/17 -> 2/16 (S 3.12 -> 4.53). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Armor 1, \ud83d\udc80 poison 1 its killer (was {\"armor\":2}); levelBonus re-fit (LVL10 generator). 2026-12-02 (BIOAUDIT1): takes Secretary Bird Stomper's place on me (Map 31) (biome fit, BIOAUDIT1, owner 12-02 00:27 standing order); source record {\"kind\":\"pack\",\"tier\":3,\"map\":\"m5\"} -> {\"kind\":\"pack\",\"tier\":4,\"map\":\"me\"}. 2026-12-02 (NEWCARDS4): leaves me (Map 31) cards for Nene Goose (BIOAUDIT1 biome fit: a monitor lizard (BIOAUDIT1 S18 called its fit weak: islands, not lava slopes)). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/16 -> 4/10 (Level 10 2/22 -> 4/16); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 100%! L3 97% L10 101%!.",
+    "creatorNote": "2026-10-18 (balance pass 2): 4/16 -> 2/16, Lumber 2 -> 1 (below its band (45-68%) at 2 Lumber whatever its stats; owner 2026-10-18: high Lumber shouldn't be normal; then 2/16 to land in its band; 25% -> 67.5% at 40 games). 2026-10-19 halve (BF5): was 2/16. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/3; took thorns: a monitor lizard's scales are its Armor. 2026-10-21 human pass I (owner's hub skill costs): 2/13 -> 2/16. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/16 -> 2/17. 2026-10-26 (package ENG10): re-fit 2/17 -> 2/16 (S 3.12 -> 4.53). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Armor 1, \ud83d\udc80 poison 1 its killer (was {\"armor\":2}); levelBonus re-fit (LVL10 generator). 2026-12-02 (BIOAUDIT1): takes Secretary Bird Stomper's place on me (Map 31) (biome fit, BIOAUDIT1, owner 12-02 00:27 standing order); source record {\"kind\":\"pack\",\"tier\":3,\"map\":\"m5\"} -> {\"kind\":\"pack\",\"tier\":4,\"map\":\"me\"}. 2026-12-02 (NEWCARDS4): leaves me (Map 31) cards for Nene Goose (BIOAUDIT1 biome fit: a monitor lizard (BIOAUDIT1 S18 called its fit weak: islands, not lava slopes)). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/16 -> 4/10 (Level 10 2/22 -> 4/16); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 100%! L3 97% L10 101%!. 2027-01-01 (SUBDROP1): a dune-chorus booster's own card (5 clan tokens); source was {\"kind\": \"pack\", \"tier\": 7, \"map\": \"me\"}.",
     "levelBonus": {
       "2": {
         "health": 1
@@ -28119,7 +28117,7 @@
         }
       }
     },
-    "unattainable": true
+    "subfaction": "dune-chorus"
   },
   {
     "id": "dynamite-packrat",
@@ -29196,7 +29194,6 @@
   },
   {
     "id": "rabid-jackal",
-    "unattainable": true,
     "cost": 0,
     "icon": "\ud83d\udc15",
     "name": "Rabid Jackal",
@@ -29262,15 +29259,14 @@
       "Savanna",
       "Dog"
     ],
-    "creatorNote": "2026-10-18 (package PD): placed on the Pale Desert (side map 18-A): the card reward of 18-A-2 Mirage Jackals (it had no source, so nothing gave it out). 2026-10-19 retune (server override folded): was 2/3 uncommon (live server version of 2026-10-14; well under: 2A+H+S 54% -> 69% of N 26.56). 2026-10-19 halve (BF5): was 3/5. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 1/1 -> 2/2. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/2 -> 3/3. 2026-10-28 BAL7 M1 re-balance (contribution 7.8, +8.8 vs its band): 3/3 -> 2/2. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/2 -> 1/4 (Level 10 2/5 -> 2/5); use L1 91% L3 84% L10 97%.",
+    "creatorNote": "2026-10-18 (package PD): placed on the Pale Desert (side map 18-A): the card reward of 18-A-2 Mirage Jackals (it had no source, so nothing gave it out). 2026-10-19 retune (server override folded): was 2/3 uncommon (live server version of 2026-10-14; well under: 2A+H+S 54% -> 69% of N 26.56). 2026-10-19 halve (BF5): was 3/5. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 1/1 -> 2/2. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/2 -> 3/3. 2026-10-28 BAL7 M1 re-balance (contribution 7.8, +8.8 vs its band): 3/3 -> 2/2. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/2 -> 1/4 (Level 10 2/5 -> 2/5); use L1 91% L3 84% L10 97%. 2027-01-01 (SUBDROP1): a gnawed booster's own card (5 clan tokens); source was {\"kind\": \"pack\", \"tier\": 3, \"map\": \"m5\"}.",
     "devilryCost": 0,
     "mechanicLine": "none",
     "splashEffect": "none",
     "art": "art/cards/rabid-jackal.png",
     "source": {
-      "kind": "pack",
-      "tier": 3,
-      "map": "m5"
+      "kind": "clan",
+      "id": "gnawed"
     },
     "levelBonus": {
       "8": {
@@ -29282,7 +29278,8 @@
         "attack": 1,
         "health": 1
       }
-    }
+    },
+    "subfaction": "gnawed"
   },
   {
     "id": "mirrorhide-mutant",
@@ -30465,10 +30462,10 @@
     "tags": [],
     "art": "art/cards/colossal-squid.png",
     "source": {
-      "kind": "pack",
-      "tier": 1
+      "kind": "clan",
+      "id": "tidefolk"
     },
-    "creatorNote": "2026-10-19 (card pass, package CB): source: 10-A-1 Bubble Trail (skirmish, The Sunken Depths) (a reward on a The Sunken Depths fight: its theme has the card's type (Cephalopod), near its home map (The Sunken Depths)). 2026-10-19 retune (v5 L/10): was 4/10 (well under: 2A+H+S 38.6% -> 67.6% of N 72.33). 2026-10-21 (BF5, two skills at most): cut tide; keeps fork + gash. 2026-10-19 halve (BF5): was 9/21. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 4/9. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 5/20. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): tide back (BF5 cut it only because one of these counted). 2026-10-21 TR (re-fit by formula): was 7/17. 2026-10-21 human pass I (owner's hub skill costs): 4/20 -> 4/21. 2026-10-22 package DV re-fit (rarity rare -> veryrare; tools/refit_pass_2026_10_21.js): 4/21 -> 4/22. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 4/22 -> 4/23. 2026-11-02 BAL9 rewards: reward slot m7:10-9 released (on no list (cut by THEME4)); now a basic-pack card on no list (out of play) 2026-11-18 (DATAFIX): source map m7 10-9 -> pack tier 1 (reward slots moved to cards new on their map, rarities at the list's cap; rewards-pass, bal9 JJ12). 2026-11-18 LVL10 (owner 21:22): gash from Level 3; Level 1 re-fit 4/23 -> 4/25. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 4/25 -> 6/19 (Level 10 5/33 -> 7/27); use L1 94% L3 96% L10 97%. 2026-12-10 (RD34, owner 12-10 00:23: \"can you redesign, rebalance, reassign ALL the cards\"; Maps 21-40, SKDIST3 premieres): Fork is for octopi only (owner 11-23) and Gash premieres on 32: the colossal squid sweeps with its arms (plain Cleave, Map 16) and its swivelling hooks tear (Bleed, Map 6); 6/19 fork, tide, gash 3 (L3) -> 6/22 sweep 1, tide, bleed 1 (L2).",
+    "creatorNote": "2026-10-19 (card pass, package CB): source: 10-A-1 Bubble Trail (skirmish, The Sunken Depths) (a reward on a The Sunken Depths fight: its theme has the card's type (Cephalopod), near its home map (The Sunken Depths)). 2026-10-19 retune (v5 L/10): was 4/10 (well under: 2A+H+S 38.6% -> 67.6% of N 72.33). 2026-10-21 (BF5, two skills at most): cut tide; keeps fork + gash. 2026-10-19 halve (BF5): was 9/21. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 4/9. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 5/20. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): tide back (BF5 cut it only because one of these counted). 2026-10-21 TR (re-fit by formula): was 7/17. 2026-10-21 human pass I (owner's hub skill costs): 4/20 -> 4/21. 2026-10-22 package DV re-fit (rarity rare -> veryrare; tools/refit_pass_2026_10_21.js): 4/21 -> 4/22. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 4/22 -> 4/23. 2026-11-02 BAL9 rewards: reward slot m7:10-9 released (on no list (cut by THEME4)); now a basic-pack card on no list (out of play) 2026-11-18 (DATAFIX): source map m7 10-9 -> pack tier 1 (reward slots moved to cards new on their map, rarities at the list's cap; rewards-pass, bal9 JJ12). 2026-11-18 LVL10 (owner 21:22): gash from Level 3; Level 1 re-fit 4/23 -> 4/25. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 4/25 -> 6/19 (Level 10 5/33 -> 7/27); use L1 94% L3 96% L10 97%. 2026-12-10 (RD34, owner 12-10 00:23: \"can you redesign, rebalance, reassign ALL the cards\"; Maps 21-40, SKDIST3 premieres): Fork is for octopi only (owner 11-23) and Gash premieres on 32: the colossal squid sweeps with its arms (plain Cleave, Map 16) and its swivelling hooks tear (Bleed, Map 6); 6/19 fork, tide, gash 3 (L3) -> 6/22 sweep 1, tide, bleed 1 (L2). 2027-01-01 (SUBDROP1): a tidefolk booster's own card (5 clan tokens); source was {\"kind\": \"pack\", \"tier\": 1}.",
     "levelBonus": {
       "2": {
         "health": 1
@@ -30502,12 +30499,12 @@
         }
       }
     },
-    "unattainable": true,
     "levelSkills": {
       "2": {
         "bleed": 1
       }
-    }
+    },
+    "subfaction": "tidefolk"
   },
   {
     "id": "lantern-spark-fly",
@@ -38600,7 +38597,7 @@
       "Reptile",
       "Desert"
     ],
-    "creatorNote": "2026-10-18 (package PD, owner 20:55: \"Add the submap that we and codex suggested, the pale desert\"): a skink that swims under the sand, native to the Pale Desert (side map 18-A). Dry, Invisible 2 (under the sand until it strikes). Budget v3 at Level 1, Common, Wait 1, Lumber 1: N = 20 + 2 + 1 + 6 + 0.5 + 4 + 0.4 = 33.9; S = 3 (Dry 1, Invisible 2 = 2); 2A+H+S = 20 < 33.9 and A*H+S = 36 < (N/3)^2 = 127.7. tools/card_balance.js (40 games): 57.5%, band 35-60 (at 0 Lumber it won 100% as 3/11 and 87.5% as 2/9; 2/11 at 1 Lumber 15%). Card reward of 18-A-1 Bleached Flats. Skills stay \"?\" until Map 18 is cleared (revealAfter). No art yet (NightCafe: a pale sand skink diving into a white dune). 2026-10-19 halve (BF5): was 3/11. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/2; took dry: a sandfish hides in the sand (Invisible). 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 3/10 -> 3/11. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 3/11 (cap-1 use 0.99 of N under 2A + H, 1.01 under 3A + H, now 0.96). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/10 -> 3/10 (Level 10 3/15 -> 4/12); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 104%! L3 97% L10 99%.",
+    "creatorNote": "2026-10-18 (package PD, owner 20:55: \"Add the submap that we and codex suggested, the pale desert\"): a skink that swims under the sand, native to the Pale Desert (side map 18-A). Dry, Invisible 2 (under the sand until it strikes). Budget v3 at Level 1, Common, Wait 1, Lumber 1: N = 20 + 2 + 1 + 6 + 0.5 + 4 + 0.4 = 33.9; S = 3 (Dry 1, Invisible 2 = 2); 2A+H+S = 20 < 33.9 and A*H+S = 36 < (N/3)^2 = 127.7. tools/card_balance.js (40 games): 57.5%, band 35-60 (at 0 Lumber it won 100% as 3/11 and 87.5% as 2/9; 2/11 at 1 Lumber 15%). Card reward of 18-A-1 Bleached Flats. Skills stay \"?\" until Map 18 is cleared (revealAfter). No art yet (NightCafe: a pale sand skink diving into a white dune). 2026-10-19 halve (BF5): was 3/11. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/2; took dry: a sandfish hides in the sand (Invisible). 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 3/10 -> 3/11. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 3/11 (cap-1 use 0.99 of N under 2A + H, 1.01 under 3A + H, now 0.96). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/10 -> 3/10 (Level 10 3/15 -> 4/12); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 104%! L3 97% L10 99%. 2027-01-01 (SUBDROP1): a dune-chorus booster's own card (5 clan tokens); source was {\"kind\": \"pack\", \"tier\": 3, \"map\": \"md\"}.",
     "devilryCost": 0,
     "mechanicLine": "none",
     "splashEffect": "none",
@@ -38609,11 +38606,9 @@
     },
     "art": "art/cards/sandfish.png",
     "source": {
-      "kind": "pack",
-      "tier": 3,
-      "map": "md"
+      "kind": "clan",
+      "id": "dune-chorus"
     },
-    "unattainable": true,
     "levelBonus": {
       "4": {
         "health": 2
@@ -38626,7 +38621,8 @@
       "10": {
         "attack": 1
       }
-    }
+    },
+    "subfaction": "dune-chorus"
   },
   {
     "id": "pale-oryx",
@@ -40134,11 +40130,11 @@
     "test": false,
     "numericId": 1260,
     "uuid": "aa470224-1f16-5dc9-a4ff-bd7fc45214b4",
-    "creatorNote": "2026-10-19 (package AN, owner 23:04: \"More thematic animals ... I'll pick and choose when balancing for a map\"): POOL candidate for m2 (a skirmish-only reward), not live until placed from Admin's Pool cards filter. Temperate water mammal: the near-blind trunked swimmer that hunts by touch: Tide, Keen Sense. Budget v3 at Level 1, Uncommon, Wait 1, Lumber 0: N = 20 + 2 + 2 + 6 + 0.5 + 0 + 0 = 30.5; S = 2 (tide 1, keenSense 1); 2A+H+S = 4 + 8 + 2 = 14 < 30.5 and A*H+S = 16 + 2 = 18 < (N/3)^2 = 103.36. Measured 45.8% over 120 games (tools/card_balance.js yardstick; Uncommon band 45-68%). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9027) as the 4-1 reward: the trunked swimmer. 2026-10-19 halve (BF5): was 2/8. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/1; took keenSense: an aquatic desman keeps its Tide. 2026-10-21 human pass I (owner's hub skill costs): 2/9 -> 2/11. 2026-10-22 BF8 (Bounty off, Tide light bonus off, Blinding priced, Purblind x0.7): 2/11 -> 2/10. 2026-11-16 (FOLD5, CONTENT11-2 a): the owner's live edit of 2026-11-07 folded in (health 7, effects {\"tide\":true,\"nocturnal\":1}). 2026-11-02 BAL9 rewards: reward slot m2:4-5 released (on no list (cut by THEME4)); now a basic-pack card on no list (out of play) 2026-11-18 (DATAFIX): source map m2 4-5 -> pack tier 1 (reward slots moved to cards new on their map, rarities at the list's cap; rewards-pass, bal9 JJ12). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/7 -> 2/7 (Level 10 2/11 -> 3/8); use L1 85% L3 79% L10 86%. 2026-12-31 (NAMES2): plain name; was Pyrenean Desman.",
+    "creatorNote": "2026-10-19 (package AN, owner 23:04: \"More thematic animals ... I'll pick and choose when balancing for a map\"): POOL candidate for m2 (a skirmish-only reward), not live until placed from Admin's Pool cards filter. Temperate water mammal: the near-blind trunked swimmer that hunts by touch: Tide, Keen Sense. Budget v3 at Level 1, Uncommon, Wait 1, Lumber 0: N = 20 + 2 + 2 + 6 + 0.5 + 0 + 0 = 30.5; S = 2 (tide 1, keenSense 1); 2A+H+S = 4 + 8 + 2 = 14 < 30.5 and A*H+S = 16 + 2 = 18 < (N/3)^2 = 103.36. Measured 45.8% over 120 games (tools/card_balance.js yardstick; Uncommon band 45-68%). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9027) as the 4-1 reward: the trunked swimmer. 2026-10-19 halve (BF5): was 2/8. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/1; took keenSense: an aquatic desman keeps its Tide. 2026-10-21 human pass I (owner's hub skill costs): 2/9 -> 2/11. 2026-10-22 BF8 (Bounty off, Tide light bonus off, Blinding priced, Purblind x0.7): 2/11 -> 2/10. 2026-11-16 (FOLD5, CONTENT11-2 a): the owner's live edit of 2026-11-07 folded in (health 7, effects {\"tide\":true,\"nocturnal\":1}). 2026-11-02 BAL9 rewards: reward slot m2:4-5 released (on no list (cut by THEME4)); now a basic-pack card on no list (out of play) 2026-11-18 (DATAFIX): source map m2 4-5 -> pack tier 1 (reward slots moved to cards new on their map, rarities at the list's cap; rewards-pass, bal9 JJ12). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/7 -> 2/7 (Level 10 2/11 -> 3/8); use L1 85% L3 79% L10 86%. 2026-12-31 (NAMES2): plain name; was Pyrenean Desman. 2027-01-01 (SUBDROP1): a tidefolk booster's own card (5 clan tokens); source was {\"kind\": \"pack\", \"tier\": 1}.",
     "art": "art/cards/pyrenean-desman.png",
     "source": {
-      "kind": "pack",
-      "tier": 1
+      "kind": "clan",
+      "id": "tidefolk"
     },
     "levelBonus": {
       "4": {
@@ -40151,7 +40147,7 @@
         }
       }
     },
-    "unattainable": true
+    "subfaction": "tidefolk"
   },
   {
     "id": "great-crested-grebe",
@@ -42084,14 +42080,12 @@
     "test": false,
     "numericId": 1302,
     "uuid": "394de29c-e1d8-5afc-a497-35d503d32da4",
-    "creatorNote": "2026-10-19 (package AN, owner 23:04: \"More thematic animals ... I'll pick and choose when balancing for a map\"): POOL candidate for m7 (a pack card), not live until placed from Admin's Pool cards filter. Bites coral to sand: Tide, Pierce 1. Budget v3 at Level 1, Common, Wait 1, Lumber 0: N = 20 + 2 + 1 + 6 + 0.5 + 0 + 0 = 29.5; S = 2 (tide 1, pierce 1); 2A+H+S = 4 + 7 + 2 = 13 < 29.5 and A*H+S = 14 + 2 = 16 < (N/3)^2 = 96.69. Measured 41.7% over 120 games (tools/card_balance.js yardstick; Common band 35-60%). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9064) as the basic packs (pack pool 1: Hedgerow Pouch, Tidemire Chest, Highcrest Case). 2026-10-19 retune (v5 L/10): was 2/7 (well under: 2A+H+S 46.7% -> 67% of N 29.55). 2026-10-19 halve (BF5): was 3/11. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/5. 2026-10-22 package DV re-fit (obtain map moved; tools/refit_pass_2026_10_21.js): 2/8 -> 2/9. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/9 -> 2/8 (Level 10 2/14 -> 3/11); pierce 1 -> 1, L7 2; use L1 88% L3 82% L10 95%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/8 -> 2/8 (Level 10 3/11 -> 3/11); pierce 1, L7 2 -> 3, L7 4 (range 3-6); use L1 88% L3 82% L10 95% -> L1 89% L3 83% L10 95%.",
+    "creatorNote": "2026-10-19 (package AN, owner 23:04: \"More thematic animals ... I'll pick and choose when balancing for a map\"): POOL candidate for m7 (a pack card), not live until placed from Admin's Pool cards filter. Bites coral to sand: Tide, Pierce 1. Budget v3 at Level 1, Common, Wait 1, Lumber 0: N = 20 + 2 + 1 + 6 + 0.5 + 0 + 0 = 29.5; S = 2 (tide 1, pierce 1); 2A+H+S = 4 + 7 + 2 = 13 < 29.5 and A*H+S = 14 + 2 = 16 < (N/3)^2 = 96.69. Measured 41.7% over 120 games (tools/card_balance.js yardstick; Common band 35-60%). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9064) as the basic packs (pack pool 1: Hedgerow Pouch, Tidemire Chest, Highcrest Case). 2026-10-19 retune (v5 L/10): was 2/7 (well under: 2A+H+S 46.7% -> 67% of N 29.55). 2026-10-19 halve (BF5): was 3/11. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/5. 2026-10-22 package DV re-fit (obtain map moved; tools/refit_pass_2026_10_21.js): 2/8 -> 2/9. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/9 -> 2/8 (Level 10 2/14 -> 3/11); pierce 1 -> 1, L7 2; use L1 88% L3 82% L10 95%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/8 -> 2/8 (Level 10 3/11 -> 3/11); pierce 1, L7 2 -> 3, L7 4 (range 3-6); use L1 88% L3 82% L10 95% -> L1 89% L3 83% L10 95%. 2027-01-01 (SUBDROP1): a tidefolk booster's own card (5 clan tokens); source was {\"kind\": \"pack\", \"tier\": 3, \"map\": \"m7\"}.",
     "art": "art/cards/parrotfish.png",
     "source": {
-      "kind": "pack",
-      "tier": 3,
-      "map": "m7"
+      "kind": "clan",
+      "id": "tidefolk"
     },
-    "unattainable": true,
     "levelBonus": {
       "4": {
         "attack": 1
@@ -42106,7 +42100,8 @@
       "10": {
         "health": 2
       }
-    }
+    },
+    "subfaction": "tidefolk"
   },
   {
     "id": "lionfish",
@@ -46103,7 +46098,6 @@
     "resist": [],
     "tags": [],
     "id": "bog-shrew",
-    "unattainable": true,
     "name": "Bog Shrew",
     "icon": "\ud83d\udc01",
     "cost": 0,
@@ -46125,8 +46119,7 @@
     "flavor": "A shrew must eat every hour or starve. The Gnawed stopped asking what the meal was a long time ago.",
     "numericId": 9151,
     "uuid": "8c21f56e-48a3-5970-a513-61bf19e8e9d5",
-    "awaitingSource": true,
-    "creatorNote": "2026-10-24 (package CONTENT2) the lore bible's thin sub-faction; awaiting a source, proposed: Sable Swampmire (Map 6) Pack 1 pool (owner call CONTENT2-3). Fit: the formula line on its 2:3 shape, 3/4 (96% of N 11.44, S 1). 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 3/4 (cap-1 use 0.96 of N under 2A + H, 1.08 under 3A + H, now 0.93). 2026-11-06 (CONTENT12, CONTENT11-2 a): the owner's live edit of 2026-11-05 folded in (health 4). 2026-11-16 (FOLD5, CONTENT11-2 a): the owner's live edit of 2026-11-07 folded in (health 5). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/5 -> 2/5 (Level 10 2/9 -> 2/8); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 103%! L3 96% L10 93%.",
+    "creatorNote": "2026-10-24 (package CONTENT2) the lore bible's thin sub-faction; awaiting a source, proposed: Sable Swampmire (Map 6) Pack 1 pool (owner call CONTENT2-3). Fit: the formula line on its 2:3 shape, 3/4 (96% of N 11.44, S 1). 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 3/4 (cap-1 use 0.96 of N under 2A + H, 1.08 under 3A + H, now 0.93). 2026-11-06 (CONTENT12, CONTENT11-2 a): the owner's live edit of 2026-11-05 folded in (health 4). 2026-11-16 (FOLD5, CONTENT11-2 a): the owner's live edit of 2026-11-07 folded in (health 5). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/5 -> 2/5 (Level 10 2/9 -> 2/8); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 103%! L3 96% L10 93%. 2027-01-01 (SUBDROP1): a gnawed booster's own card (5 clan tokens); source was none.",
     "art": "art/cards/bog-shrew.png",
     "levelBonus": {
       "4": {
@@ -46135,7 +46128,12 @@
       "7": {
         "health": 2
       }
-    }
+    },
+    "source": {
+      "kind": "clan",
+      "id": "gnawed"
+    },
+    "subfaction": "gnawed"
   },
   {
     "locked": true,
@@ -46144,7 +46142,6 @@
     "resist": [],
     "tags": [],
     "id": "mire-rat",
-    "unattainable": true,
     "name": "Mire Rat",
     "icon": "\ud83d\udc00",
     "cost": 0,
@@ -46166,8 +46163,7 @@
     "flavor": "One Mire Rat is a nuisance. Five is the Gnawed, and the Gnawed are always hungry.",
     "numericId": 9152,
     "uuid": "2271d083-374a-543d-a47c-c22025047306",
-    "awaitingSource": true,
-    "creatorNote": "2026-10-24 (package CONTENT2) the lore bible's thin sub-faction; awaiting a source, proposed: Sable Swampmire (Map 6) Pack 1 pool (owner call CONTENT2-3). Fit: the formula line on its 2:6 shape, 3/8 (95% of N 14.79, S 0). 2026-10-28 BAL7 M1 re-balance (contribution 11.2, +13.1 vs its band): 3/8 -> 2/6, pack 2 -> 1.",
+    "creatorNote": "2026-10-24 (package CONTENT2) the lore bible's thin sub-faction; awaiting a source, proposed: Sable Swampmire (Map 6) Pack 1 pool (owner call CONTENT2-3). Fit: the formula line on its 2:6 shape, 3/8 (95% of N 14.79, S 0). 2026-10-28 BAL7 M1 re-balance (contribution 11.2, +13.1 vs its band): 3/8 -> 2/6, pack 2 -> 1. 2027-01-01 (SUBDROP1): a gnawed booster's own card (5 clan tokens); source was none.",
     "art": "art/cards/mire-rat.png",
     "levelBonus": {
       "7": {
@@ -46179,7 +46175,12 @@
       "10": {
         "health": 1
       }
-    }
+    },
+    "source": {
+      "kind": "clan",
+      "id": "gnawed"
+    },
+    "subfaction": "gnawed"
   },
   {
     "locked": true,
@@ -49283,9 +49284,7 @@
     "flavor": "Sells you the lantern, then shoots it out. Everything has a price, friend, even the dark.",
     "numericId": 9209,
     "uuid": "98dec780-8e6a-5404-8fac-33aec85bd382",
-    "awaitingSource": true,
-    "unattainable": true,
-    "creatorNote": "2026-11-07 (package CONTENT17, owner 23:55: \"More Claude recommendations per map ... I can't fit arrow-ers in Maps 0-20 much ... where are the yeti hunters?\"): unlisted Claude pick; proposed home Smugglers' Grotto (Map 2 term), shown in that map's Map cards window under Claude New (canonical/claude-new-cards.json content17). Priced with the budget (tools/skill_costs.js budget, Level 1, rarity uncommon, map term Map 2): S 11.14, N 21.50, 2A + H + S 19.14: 1/5. Ranged (canonical/skill-delivery.json). Skills from existing keywords only. Art: the emoji until drawn; prompt in docs/art-style-prompts.md (CONTENT17). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/5 -> 1/4 (Level 10 1/9 -> 2/6); use L1 86% L3 80% L10 90%.",
+    "creatorNote": "2026-11-07 (package CONTENT17, owner 23:55: \"More Claude recommendations per map ... I can't fit arrow-ers in Maps 0-20 much ... where are the yeti hunters?\"): unlisted Claude pick; proposed home Smugglers' Grotto (Map 2 term), shown in that map's Map cards window under Claude New (canonical/claude-new-cards.json content17). Priced with the budget (tools/skill_costs.js budget, Level 1, rarity uncommon, map term Map 2): S 11.14, N 21.50, 2A + H + S 19.14: 1/5. Ranged (canonical/skill-delivery.json). Skills from existing keywords only. Art: the emoji until drawn; prompt in docs/art-style-prompts.md (CONTENT17). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/5 -> 1/4 (Level 10 1/9 -> 2/6); use L1 86% L3 80% L10 90%. 2027-01-01 (SUBDROP1): a gnawed booster's own card (5 clan tokens); source was none.",
     "art": "art/cards/smuggler-slingrat.png",
     "levelBonus": {
       "7": {
@@ -49298,7 +49297,12 @@
       "10": {
         "health": 1
       }
-    }
+    },
+    "source": {
+      "kind": "clan",
+      "id": "gnawed"
+    },
+    "subfaction": "gnawed"
   },
   {
     "id": "tidefolk-harpooner",
@@ -49766,9 +49770,7 @@
     "flavor": "It flicks sand at anything on the slope until the slope gives way.",
     "numericId": 9218,
     "uuid": "caa64a82-2fdd-5877-af22-a324db6689f8",
-    "awaitingSource": true,
-    "unattainable": true,
-    "creatorNote": "2026-11-07 (package CONTENT17, owner 23:55: \"More Claude recommendations per map ... I can't fit arrow-ers in Maps 0-20 much ... where are the yeti hunters?\"): unlisted Claude pick; proposed home The Glass Dunes (Map 18 term), shown in that map's Map cards window under Claude New (canonical/claude-new-cards.json content17). Priced with the budget (tools/skill_costs.js budget, Level 1, rarity common, map term Map 18): S 4.26, N 20.92, 2A + H + S 17.26: 2/7. Ranged (canonical/skill-delivery.json). Skills from existing keywords only. Art: the emoji until drawn; prompt in docs/art-style-prompts.md (CONTENT17). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Arrow 1, Trap 1 (was {\"arrow\":1}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/7 -> 2/7 (Level 10 2/10 -> 2/8); trap 1 -> 1, L7 2; over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 106%! L3 98% L10 101%!.",
+    "creatorNote": "2026-11-07 (package CONTENT17, owner 23:55: \"More Claude recommendations per map ... I can't fit arrow-ers in Maps 0-20 much ... where are the yeti hunters?\"): unlisted Claude pick; proposed home The Glass Dunes (Map 18 term), shown in that map's Map cards window under Claude New (canonical/claude-new-cards.json content17). Priced with the budget (tools/skill_costs.js budget, Level 1, rarity common, map term Map 18): S 4.26, N 20.92, 2A + H + S 17.26: 2/7. Ranged (canonical/skill-delivery.json). Skills from existing keywords only. Art: the emoji until drawn; prompt in docs/art-style-prompts.md (CONTENT17). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Arrow 1, Trap 1 (was {\"arrow\":1}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/7 -> 2/7 (Level 10 2/10 -> 2/8); trap 1 -> 1, L7 2; over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 106%! L3 98% L10 101%!. 2027-01-01 (SUBDROP1): a dune-chorus booster's own card (5 clan tokens); source was none.",
     "art": "art/cards/sand-flinger-antlion.png",
     "levelBonus": {
       "4": {
@@ -49787,7 +49789,12 @@
           "arrow": 3
         }
       }
-    }
+    },
+    "source": {
+      "kind": "clan",
+      "id": "dune-chorus"
+    },
+    "subfaction": "dune-chorus"
   },
   {
     "id": "stonecracker-vulture",
@@ -49819,9 +49826,7 @@
     "flavor": "Too small to crack an egg by force, so it carries a stone. Then it found other things to crack.",
     "numericId": 9219,
     "uuid": "e9a21c6c-8904-5e68-ae11-8d305112dfcc",
-    "awaitingSource": true,
-    "unattainable": true,
-    "creatorNote": "2026-11-07 (package CONTENT17, owner 23:55: \"More Claude recommendations per map ... I can't fit arrow-ers in Maps 0-20 much ... where are the yeti hunters?\"): unlisted Claude pick; proposed home The Pale Desert (Map 18 term), shown in that map's Map cards window under Claude New (canonical/claude-new-cards.json content17). Priced with the budget (tools/skill_costs.js budget, Level 1, rarity uncommon, map term Map 18): S 7.01, N 25.24, 2A + H + S 24.86: 2/9. Ranged (canonical/skill-delivery.json). Skills from existing keywords only. Art: the emoji until drawn; prompt in docs/art-style-prompts.md (CONTENT17). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Flying, Arrow 2, Pierce 1 (was {\"flying\":true,\"arrow\":2}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/9 -> 2/8 (Level 10 2/12 -> 3/8); pierce 1 -> 1, L7 2; over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 110%! L3 103%! L10 110%!. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/8 -> 2/8 (Level 10 3/8 -> 3/8); pierce 1, L7 2 -> 3, L7 4 (range 3-6); use L1 110%! L3 103%! L10 110%! -> L1 111%! L3 103%! L10 111%!.",
+    "creatorNote": "2026-11-07 (package CONTENT17, owner 23:55: \"More Claude recommendations per map ... I can't fit arrow-ers in Maps 0-20 much ... where are the yeti hunters?\"): unlisted Claude pick; proposed home The Pale Desert (Map 18 term), shown in that map's Map cards window under Claude New (canonical/claude-new-cards.json content17). Priced with the budget (tools/skill_costs.js budget, Level 1, rarity uncommon, map term Map 18): S 7.01, N 25.24, 2A + H + S 24.86: 2/9. Ranged (canonical/skill-delivery.json). Skills from existing keywords only. Art: the emoji until drawn; prompt in docs/art-style-prompts.md (CONTENT17). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Flying, Arrow 2, Pierce 1 (was {\"flying\":true,\"arrow\":2}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/9 -> 2/8 (Level 10 2/12 -> 3/8); pierce 1 -> 1, L7 2; over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 110%! L3 103%! L10 110%!. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/8 -> 2/8 (Level 10 3/8 -> 3/8); pierce 1, L7 2 -> 3, L7 4 (range 3-6); use L1 110%! L3 103%! L10 110%! -> L1 111%! L3 103%! L10 111%!. 2027-01-01 (SUBDROP1): a dune-chorus booster's own card (5 clan tokens); source was none.",
     "art": "art/cards/stonecracker-vulture.png",
     "levelBonus": {
       "4": {
@@ -49841,7 +49846,12 @@
           "arrow": 5
         }
       }
-    }
+    },
+    "source": {
+      "kind": "clan",
+      "id": "dune-chorus"
+    },
+    "subfaction": "dune-chorus"
   },
   {
     "id": "cormorant",
@@ -51319,7 +51329,7 @@
     "flavor": "It basks on its side in the sun and lays three hundred million eggs.",
     "numericId": 9246,
     "uuid": "5cfc5a0b-4358-5fba-8c28-d6da16dd9463",
-    "creatorNote": "2026-11-26 (package NEWCARDS1, docs/design/newcards1-2026-11-26.md): new ART16 species. Sturdy: the heaviest bony fish with thick, leathery skin; Plenty: up to 300 million eggs; Diurnal: it basks by day. Level 1 fit by the budget at Map 0 (rarity uncommon); proposed home Map 2. 2026-11-18 LVL10 (owner 21:22): plenty from Level 2; Level 1 re-fit 2/19 -> 2/19. 2026-11-28 (CARDFIX1, owner 11-27 09:47 settled decisions): NEWCARDS1-2 a: rated strong at 400 games (winRate over its band); trimmed toward fair, Level 1 fill 87-97% -> about 77%, shape and skills unchanged; was 2/19 {\"sturdy\":true,\"diurnal\":true}. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/13 -> 3/10 (Level 10 3/21 -> 5/15); use L1 77% L3 77% L10 87%.",
+    "creatorNote": "2026-11-26 (package NEWCARDS1, docs/design/newcards1-2026-11-26.md): new ART16 species. Sturdy: the heaviest bony fish with thick, leathery skin; Plenty: up to 300 million eggs; Diurnal: it basks by day. Level 1 fit by the budget at Map 0 (rarity uncommon); proposed home Map 2. 2026-11-18 LVL10 (owner 21:22): plenty from Level 2; Level 1 re-fit 2/19 -> 2/19. 2026-11-28 (CARDFIX1, owner 11-27 09:47 settled decisions): NEWCARDS1-2 a: rated strong at 400 games (winRate over its band); trimmed toward fair, Level 1 fill 87-97% -> about 77%, shape and skills unchanged; was 2/19 {\"sturdy\":true,\"diurnal\":true}. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/13 -> 3/10 (Level 10 3/21 -> 5/15); use L1 77% L3 77% L10 87%. 2027-01-01 (SUBDROP1): a tidefolk booster's own card (5 clan tokens); source was none.",
     "art": "art/cards/sunfish.png",
     "levelSkills": {
       "2": {
@@ -51341,8 +51351,11 @@
         "health": 1
       }
     },
-    "awaitingSource": true,
-    "unattainable": true
+    "source": {
+      "kind": "clan",
+      "id": "tidefolk"
+    },
+    "subfaction": "tidefolk"
   },
   {
     "id": "leafy-sea-dragon",
@@ -52668,14 +52681,14 @@
     "locked": true,
     "test": false,
     "numericId": 9312,
-    "creatorNote": "2026-11-30 (package NEWCARDS3, owner CARDMAP1-5 a: \"Design them next (proposal first)\"): Map 35 (mlb), Map 35 Special. Budget at Level 1 with obtainMap 35: cap 1 97.1% of N 30.38 (S 2.5), Level 10 92.7% of N(10) 40.1. 2026-12-01 (MAPORDER1-E): added (NEWCARDS3-1 a, owner 12-01 07:48) once excavate was built; map-only, won from mlb 22-LB-50 (PACKS2); no art yet: the card shows its icon. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/21 -> 4/13 (Level 10 2/26 -> 4/15); excavate 1, L7 2 -> 2, L4 3, L10 4; use L1 99% L3 93% L10 93%. 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 100%! L3 94% L10 94% -> L1 97% L3 91% L10 92%; 4/13 -> 4/12 (skills and their levels kept). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 84% L3 79% L10 107%! -> L1 70% L3 66% L10 96%; 4/12 -> 3/10 (skills and their levels kept). 2026-12-13 (CONSIST1): the first-clear card of Map 31 Bone Canyon 69-3 Ribcage Arch (was the reward of Map 9 The Long Burrow 22-LB-50 The Sett Lord, floor 50), so it is obtainable on the first Maps 0-40 map that lists it. 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 82% L3 77% L10 112%! -> L1 65% L3 61% L10 99%; 3/10 -> 2/8 (skills and their levels kept). 2026-12-14 (SKPREM1, owner 12-14 15:32: premier skills): Darksight (Level 2) is on no row of the owner's table; Unearth / Excavate kept (Map 31) (effects {\"excavate\": {\"kind\": \"raise\", \"v\": 2}} -> {\"excavate\": {\"kind\": \"raise\", \"v\": 2}}). 2026-12-24 (MAPRM2): source {\"kind\":\"map\",\"id\":\"mbc\",\"node\":\"69-3\"} -> {\"kind\":\"pack\",\"tier\":5}. 2026-12-24 (MAPRM2): off the map lists (a skill no map row takes there); unplaced until a map takes it (decision MAPRM2-HOME).",
+    "creatorNote": "2026-11-30 (package NEWCARDS3, owner CARDMAP1-5 a: \"Design them next (proposal first)\"): Map 35 (mlb), Map 35 Special. Budget at Level 1 with obtainMap 35: cap 1 97.1% of N 30.38 (S 2.5), Level 10 92.7% of N(10) 40.1. 2026-12-01 (MAPORDER1-E): added (NEWCARDS3-1 a, owner 12-01 07:48) once excavate was built; map-only, won from mlb 22-LB-50 (PACKS2); no art yet: the card shows its icon. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/21 -> 4/13 (Level 10 2/26 -> 4/15); excavate 1, L7 2 -> 2, L4 3, L10 4; use L1 99% L3 93% L10 93%. 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 100%! L3 94% L10 94% -> L1 97% L3 91% L10 92%; 4/13 -> 4/12 (skills and their levels kept). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 84% L3 79% L10 107%! -> L1 70% L3 66% L10 96%; 4/12 -> 3/10 (skills and their levels kept). 2026-12-13 (CONSIST1): the first-clear card of Map 31 Bone Canyon 69-3 Ribcage Arch (was the reward of Map 9 The Long Burrow 22-LB-50 The Sett Lord, floor 50), so it is obtainable on the first Maps 0-40 map that lists it. 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 82% L3 77% L10 112%! -> L1 65% L3 61% L10 99%; 3/10 -> 2/8 (skills and their levels kept). 2026-12-14 (SKPREM1, owner 12-14 15:32: premier skills): Darksight (Level 2) is on no row of the owner's table; Unearth / Excavate kept (Map 31) (effects {\"excavate\": {\"kind\": \"raise\", \"v\": 2}} -> {\"excavate\": {\"kind\": \"raise\", \"v\": 2}}). 2026-12-24 (MAPRM2): source {\"kind\":\"map\",\"id\":\"mbc\",\"node\":\"69-3\"} -> {\"kind\":\"pack\",\"tier\":5}. 2026-12-24 (MAPRM2): off the map lists (a skill no map row takes there); unplaced until a map takes it (decision MAPRM2-HOME). 2027-01-01 (SUBDROP1): a gnawed booster's own card (5 clan tokens); source was {\"kind\": \"pack\", \"tier\": 5}.",
     "uuid": "183c1165-c875-492f-8caf-c1dc9178a092",
     "art": "art/cards/naked-mole-rat-digger.png",
     "source": {
-      "kind": "pack",
-      "tier": 5
+      "kind": "clan",
+      "id": "gnawed"
     },
-    "unattainable": true
+    "subfaction": "gnawed"
   },
   {
     "tags": [],
