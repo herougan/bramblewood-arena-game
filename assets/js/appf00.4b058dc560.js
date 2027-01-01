@@ -1137,11 +1137,14 @@ function proMapNodesHTML(map, positions, gate){
 }
 function nodeNeedsAllLinks(node){ return !!(node && node.requiresAll && !node.requiresAny); }
 function mapTrailBox(boss){ const narrow = innerWidth < 768, k = n=> Math.round(n / 20) * 20;
-  return [k(narrow ? innerWidth - 36 : Math.max(420, Math.min(920, innerWidth - 750))), k(Math.max(320, innerHeight - (narrow ? 300 : 100) - (boss ? (narrow ? 140 : 236) : 0)))]; }
+  const vw = innerWidth, main = document.getElementById('conquestMain'), mw = main && main.clientWidth, col = 300;
+  const pc = vw >= 900 && mw ? Math.min(Math.max(920, vw * .64), mw - col - 24 - Math.max(12, Math.min(col + 24, mw - col - 24 - Math.max(584, vw * .64)))) : Math.max(420, Math.min(920, vw - 750));
+  return [k(narrow ? vw - 36 : pc), k(Math.max(320, innerHeight - (narrow ? 300 : 100) - (boss ? (narrow ? 140 : 236) : 0)))]; }
 function trailPath(ids, links, depth, box, seed){
   const [W, H] = box, narrow = W < 500, bw = narrow ? 84 : 112, bh = narrow ? 82 : 100, rnd = seededRng(seed), n = ids.length;
   const x0 = narrow ? 44 : 60, x1 = W - x0, y0 = 36, y1 = H - 50, D = Math.max(1, ...ids.map(i=> depth[i]));
-  const L0 = Math.max(bw, Math.min(190, Math.sqrt((x1 - x0) * (y1 - y0) / Math.max(1, n)) * 1.05));
+  const wide = W >= 700, L0 = Math.max(bw, Math.min(wide ? W / 4 : 190, Math.sqrt((x1 - x0) * (y1 - y0) / Math.max(1, n)) * 1.05));
+  const swing = (rnd() < .5 ? -1 : 1) * (x1 - x0) * .5, sweep = d=> W / 2 + Math.sin((D - d) / (D + .5) * Math.PI * 1.5) * swing;
   const clamp = (v, a, b)=> v < a ? a : v > b ? b : v, boss = [W / 2, -30], at = (P, j)=> j < 0 ? boss : P[j];
   const segD = (p, a, b)=>{ const dx = b[0] - a[0], dy = b[1] - a[1], t = clamp(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); };
   const side = (a, b, c)=> Math.sign((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]));
@@ -1149,6 +1152,7 @@ function trailPath(ids, links, depth, box, seed){
     for(let i = 0; i < n; i++){
       for(let j = i + 1; j < n; j++){ const ox = 1 - Math.abs(P[i][0] - P[j][0]) / bw, oy = 1 - Math.abs(P[i][1] - P[j][1]) / bh; if(ox > 0 && oy > 0) c += 12 + 150 * ox * oy; }
       const ty = y1 - depth[ids[i]] / D * (y1 - y0); c += 7 * Math.pow((P[i][1] - ty) / (y1 - y0), 2);
+      if(wide) c += 30 * Math.pow((P[i][0] - sweep(depth[ids[i]])) / (x1 - x0), 2);
     }
     links.forEach(([a, b], k)=>{ const A = at(P, a), B = at(P, b), dx = B[0] - A[0], dy = B[1] - A[1];
       if(b >= 0){ const L = Math.hypot(dx, dy), m = Math.abs(Math.atan2(dy, dx) * 180 / Math.PI) % 90, dev = Math.min(m, 90 - m);
@@ -1165,7 +1169,7 @@ function trailPath(ids, links, depth, box, seed){
   let best = null, bestC = Infinity;
   for(let run = 0; run < 5; run++){
     const ph = rnd() * 6.283, w = 1.1 + rnd() * 1.1, seen = {};
-    let P = ids.map(i=>{ const d = depth[i], k = seen[d] = (seen[d] || 0) + 1; return [clamp(W / 2 + Math.sin(ph + d * w) * (x1 - x0) * .38 + (k - 1) * bw * (rnd() < .5 ? -1 : 1), x0, x1), clamp(y1 - d / D * (y1 - y0) + (rnd() - .5) * 30, y0, y1)]; });
+    let P = ids.map(i=>{ const d = depth[i], k = seen[d] = (seen[d] || 0) + 1; return [clamp((wide ? sweep(d) : W / 2 + Math.sin(ph + d * w) * (x1 - x0) * .38) + (k - 1) * bw * (rnd() < .5 ? -1 : 1), x0, x1), clamp(y1 - d / D * (y1 - y0) + (rnd() - .5) * 30, y0, y1)]; });
     let c = cost(P);
     for(let it = 0; it < 1400 && n; it++){
       const i = rnd() * n | 0, old = P[i], kind = rnd(), p = parent(i);

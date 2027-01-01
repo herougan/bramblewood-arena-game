@@ -17058,7 +17058,7 @@ html body.conquest-full .conquest-layout .conquest-main.has-bar{padding-top:var(
 @media (prefers-reduced-motion:reduce){ .map-fog.is-lifting{animation-name:fogNew;} }
 /* 2026-12-19 (UIUX1-D2): board 1, the winding trail: one dotted cream curve, 64 px portraits, a name tag under each; the stops to fight are lantern-gold, later ones dim */
 /* 2026-12-24 (package NAV6): no scrolling: the trail takes what the boss and the sheet leave */
-.conquest-map-canvas.trail-b1{flex:1 1 0; max-width:920px; align-self:center;}
+.conquest-map-canvas.trail-b1{flex:1 1 0; max-width:max(920px, 64vw); align-self:center;} /* 2027-01-02 (MAPLOOK1): a wide screen, a wide road */
 body.conquest-full .conquest-layout .conquest-main > .conquest-map-canvas.trail-b1{min-height:180px !important;}
 .conquest-layout .conquest-map-canvas.trail-b1 .map-trail-svg path{fill:none; stroke:rgba(255,248,225,.85); stroke-width:5px !important; stroke-dasharray:2 12 !important; stroke-linecap:round; vector-effect:non-scaling-stroke; filter:none;}
 .trail-b1 .map-trail-svg .trl-on{stop-color:rgba(255,248,225,.85);} .trail-b1 .map-trail-svg .trl-off{stop-color:rgba(255,248,225,.3);}
@@ -17086,7 +17086,7 @@ body.conquest-full .conquest-layout .conquest-main > .conquest-map-canvas.trail-
 @media (max-width:899px){ body.cq-trail-on .world-edge{display:none !important;} } @media (min-width:900px){ body.cq-trail-on .world-edge{bottom:-38px !important;} } /* the dock sits there on a phone (NAV6: the list has the maps, a swipe turns the page); 2026-12-30 (NAVMAP2): on a computer they are back, under the road, once Map 21 is open */
 html body.conquest-full .conquest-layout .conquest-main.cq-trail{padding-top:var(--cq-head, 60px) !important;}
 @media (min-width:900px){
-  html body.conquest-full .conquest-layout .conquest-main.cq-trail{padding-bottom:40px !important; padding-right:calc(var(--cq-col) + 24px) !important; padding-left:clamp(12px, calc(100% - var(--cq-col) - 584px), calc(var(--cq-col) + 24px)) !important;}
+  html body.conquest-full .conquest-layout .conquest-main.cq-trail{padding-bottom:40px !important; padding-right:calc(var(--cq-col) + 24px) !important; padding-left:clamp(12px, calc(100% - var(--cq-col) - 24px - max(584px, 64vw)), calc(var(--cq-col) + 24px)) !important;}
   .map-dock.map-dock{left:auto; right:max(10px, env(safe-area-inset-right, 0px)); transform:none; width:var(--cq-col); bottom:14px; max-height:calc(100% - 200px); border-bottom:1px solid var(--surface-border); border-radius:18px; padding:8px 10px 10px;}
 }
 @media (max-width:767px){ .map-dock{bottom:calc(64px + env(safe-area-inset-bottom, 0px)); max-height:40%; padding:8px 8px 10px; display:flex; gap:6px; align-items:flex-end;}
