@@ -41,7 +41,7 @@ const to = (seed, stop, o, skill)=>{ for(let i = 0; i < 60; i++){ const r = walk
 { const sum = p=> (p.foe.fx[0] || {army: {atk: 0, hp: 0}}).army;
   const l0 = wild('s'), l6 = wild('s', {step: 7}); [l0, l6].forEach(r=> R.choose(ctx, r, {pick: 0}, 1)); eq(l0.maxHp - l6.maxHp, 8, 'step 7: 8 Health less'); eq([R.restHeal(Object.assign({}, l0, {maxHp: 100})), R.restHeal(Object.assign({}, l6, {maxHp: 100}))], [30, 20], 'step 5: Rest heals less');
   const e2 = R.wildFight(Object.assign(wild('x', {step: 1}), {row: 2, lane: 0}), 'elite'), e5 = R.wildFight(Object.assign(wild('x', {step: 6}), {row: 2, lane: 0}), 'elite'), e0 = R.wildFight(Object.assign(wild('x'), {row: 2, lane: 0}), 'elite'); ok(e2.hp > e0.hp, 'step 1: more Health'); eq([sum(e5).atk - sum(e2).atk, sum(e5).hp - sum(e2).hp], [0, 3], 'steps 2 and 6: an elite +2 and +1 Health, never Attack');
-  const boss = s=> R.wildFight(Object.assign(wild('x', {step: s}), {row: 6, lane: 1}), 'boss'); eq([boss(7).foe.relics, boss(8).foe.relics.length, sum(boss(4)).hp - sum(boss(3)).hp], [[], 1, 2], 'steps 4 and 8: the boss'); eq(wild('x', {step: 99}).step, R.STEPS.length, 'no step past the last');
+  const boss = s=> R.wildFight(Object.assign(wild('x', {step: s}), {row: 6, lane: 1}), 'boss'); eq([boss(7).foe.relics, boss(8).foe.relics.length, sum(boss(4)).hp - sum(boss(3)).hp], [[], 1, 1], 'steps 4 and 8: the boss'); eq(wild('x', {step: 99}).step, R.STEPS.length, 'no step past the last');
   const p = R.askPrice(ctx, wild('x', {step: 3}), {t: 'relic', id: 'purse'}), q = R.askPrice(ctx, wild('x'), {t: 'relic', id: 'purse'}); eq(p - q, 1, 'step 3: a Shell dearer'); }
 
 // ---- seeds, replay, saves, two devices

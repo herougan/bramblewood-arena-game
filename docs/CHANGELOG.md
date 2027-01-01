@@ -1,3 +1,7 @@
+## 2027-01-01 Package EXMODES2: the Wilds tuned (simulations only)
+- **Players:** the first act of the Wilds is a little harder, its later steps much less steep, and the Legate sets out with the War Banner (was the Purse). Steps come in a new order and make elites and bosses hardier, no longer stronger.
+- **Numbers** (bots, two seed sets): a beginner reaches act 2 in 49% of runs (was 63), a good player wins 24%, a strong one 41%; at steps 2 / 4 / 6 / 8 a strong one wins 30 / 25 / 19 / 15% (was 12% at step 4, 2% at step 8). The Legate wins 40% (was 23). Rivals are untouched.
+- **Code:** `WILDS.UP`, `WILDS.GIFT`, `STEPS` in `bramblewood-rogue.js`; `tools/rogue/wilds.js` takes `--steps` and `--lead`. Results: `docs/balance/rogue/exmodes2-results-2027-01-01.txt`.
 ## 2027-01-01 Package ZONES3: the first cards that lay zones, and Injury from Map 10
 - **New skills on the road,** one a map: Wellspring (Map 8, Capybara), Disarm (9, Guano Beetle), Injury (10, Bison), Palisade (12, Hazel Coppice), Haze (18, Gloom Gibbon), Undermine (20, Antlion), Caltrops (29, Porcupine Roller), Burrow (31, Pangolin Roller). Again on the Dam-Keeper Beaver (21), Badger Stonemason and Badger Sapper (26), Alpine Marmot (38). Every zone lies 3 rounds.
 - **Injury** also on the Stag Champion (11) and Berserker Boar (40): each beside a healer of its map, with the Health it loses added.
