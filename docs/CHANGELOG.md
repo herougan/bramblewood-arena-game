@@ -1,3 +1,39 @@
+## 2027-01-02 Package EXANIM1: both Expedition modes move, and the Wilds can be finished (owner 02:53: "We need anims for those modes as well!")
+- **Fixed, the Wilds:** the boss at the end of an act could not be entered from the map, so no run could pass Act 1. Live since 01-01 (EXMODES). It opens now, by mouse and by touch, in all three acts.
+- **Two cards merge:** they run into each other and one comes out, with its new numbers.
+- **A lost heart breaks** in the middle of the screen; a won match hangs a cup on the count, one note higher each time.
+- **Your token walks** the map to the stop you choose. A new act unrolls from your feet to the boss, who comes out of the dark last.
+- **A rival stomps in** from the side with the army behind it. A card you take flies to your army; the one it replaces drops away.
+- **A run begins** with the mode's painting opening over the screen; leaders and starting cards answer your tap; ten wins are counted one by one and stamped.
+- **The run's end** shows the army and artefacts that got you there, and the leader you are nearest to unlocking, with how far.
+- **A quest done in a match** is said on the run's next page; its note lay over Continue.
+- 0.2 to 0.9 s each, a tap goes on at once, off with reduced motion or Effects None. No rule, number or reward changed.
+- **Refers to:** (a) Super Auto Pets (two of a kind become one), Slay the Spire (the walk on the map), Balatro (a number that lands) · (b) anticipation and follow-through (Disney), visibility of system status (Nielsen), goal gradient, peak-end rule.
+- **Code:** the EXANIM1 block in `bramblewood-expedition-ui.js` / `.css`; `tools/rogue/exfilm.js` plays both modes by taps and lists every cut. Test: `tests/exanim1-2027-01-02.js`. Design and the table against six games: `docs/design/exanim1-2027-01-02.md`. Decisions EXANIM1-1, -2.
+
+## 2027-01-02 Package ROAD4: Hyena Chorus is a pack of hyenas again
+- **Players, Hyena Chorus (17-2):** four Spotted Hyenas come at you behind a War Panther. The hyena led before and no other stood in the deck. Won 85 to 87% by the Map reference deck on three seeds (was 72 to 78, target 85). Same reward. (ROAD4-1.)
+- **Players, Zebra Stampede (17-1):** two Springboks run with the zebra that leads, in place of two more zebras, so the fight shows one new skill, Revenge. Won 91 to 93% (target 90).
+- **Players, Salt Flat (29-1) and The Signal Fire (32-4):** a little harder, 85 to 80% (target 78) and 61 to 55% (target 54.5). (ROAD4-2.)
+- **Looked easy, is not:** the "Maps 21-40 lean easy" list came from one seed; on three others they read about 1 point easy. Two more swaps (35-3, 39-1) passed on that seed, failed on a fresh one and were taken back. Real and left: 31-7, 39-7, 30-3. (ROAD4-3.)
+- **Decks built for fun, Maps 31-40:** Bee Drone and Eastern Newt, three copies each, take them from 6 to 36%. A finding, nothing built. (ROAD4-4.)
+- **Tools:** `tools/road4/funlift.js` (what a card adds to the fun decks), `tools/road4/hand.js` (trials written by hand, leader and Shield too). Measures in `docs/balance/road4/`. No card or engine number changed.
+- **Refers to:** (a) Slay the Spire (one knob at a time, then measure again) · (b) a fight is moved only when a fresh seed agrees.
+## 2027-01-02 Package MAPLOOK1: the road map, four points (owner 02:48)
+- **Names by the map's number:** a map's last fight reads Mini-boss, Boss (every 5th map), Big boss (every 20th) or World boss (every 100th): top of the map, versus screen, arrival band, fight sheet, tooltip, results, Codex. Maps 1-4 say Mini-boss; Map 0 stays a skirmish. Pay, Energy and rules are unchanged. Maps 20 and 40 show their Big boss at the top.
+- **The boss's word and name** stand in front of the dark fade at the top; the fade stays.
+- **A winding road:** each stop sits an angle and a distance from the one before (seeded by the map, the same every visit), the links bend, no rows. Admin Mode shows the players' road, with fight codes under the stops; the layout and link editors keep the authored layout.
+- **Wide screens:** from about 1200 px the road swings across some 55-65% of the window (a short road of six stops less); phones are unchanged. Admin Mode's two trophies stand beside the road, off every stop. Before / after: `docs/screens/maplook1/`.
+- **Labels:** the next map's name was dark ink on a dark chip wherever the road is not drawn (Admin Mode): cream now. Places on the map got the same dark chip (cream on sand read 1.1:1, now 8:1), and a locked stop's name no longer fades (3.7:1, now 8:1).
+- **Refers to:** (a) Slay the Spire, a run map whose paths read at a glance and do not cross · (b) WCAG contrast 4.5:1; Gestalt proximity (a name sits with its stop).
+- **Tests:** `tests/maplook1-2027-01-02.js`. Knowledge: `docs/knowledge/road-map.md` (titles only).
+## 2027-01-02 Package PAGES4: the Arena, the Profile and every end of a fight on a small phone
+- **Every end of a fight (360 x 740, 390 x 664):** a lost raid keeps Try again on screen (it lay below it); the raid's title no longer sits under the corner buttons; the tutorial's loss and the dungeon's stage line can be read; every control is 44 px and text 12 px or more.
+- **Arena:** one gold button (Collection PvP), Standard PvP quiet beside it; what a win pays stands under them (3 Laurels, 2 Maple Leaves); the shelf and chips are 12 px and 44 px.
+- **Profile:** your collection score is beside your face; on a phone face and name share a row, so Level is on the first screen; the wallet moved below the collection score and Achievements.
+- **Fixed:** a save from before the raids showed an empty Profile page.
+- **Refers to:** (a) Clash Royale (one Battle button, its reward in view) · (b) Fitts's law, Hick's law, visibility of system status (Nielsen).
+- **Tests:** `tests/pages4-2027-01-02.js`; `tools/ui/fight_ends.js` forces 19 kinds of fight end and measures their controls.
 ## 2027-01-02 Package VFXRUN3: five more moments of a fight
 - **A Shield is a thing now.** A blue crest drops into the card's picture with the number on it, plates close round the edge; more Shield, a bigger crest. A hit it holds lights it up; the last one splits it in four. The soft lens that lay over both neighbours is gone.
 - **Ice grows.** Icicles shoot down from the top of the picture and up from its foot; when the unit thaws they crack, the points drop first, and it drips. The white pane hid Attack and Health for half a second.

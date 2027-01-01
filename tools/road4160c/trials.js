@@ -33,7 +33,7 @@ let _L = null; const lib = () => _L || (_L = require('../lib_bramble.js'));
 // ---------------------------------------------------------------- one trial node
 function nodeOf(G, mapId, key) { const m = G.CONQUEST_MAPS.find(x => x.id === mapId); return { m, n: m && (m.nodes || []).find(x => x.key === key) }; }
 function trialNode(n, v) {
-  const nn = Object.assign({}, n); if (v.deck) nn.deck = Object.assign({}, v.deck);
+  const nn = Object.assign({}, n); if (v.deck) nn.deck = Object.assign({}, v.deck); if (v.leaders) nn.leaders = v.leaders.slice(); // leaders: 2027-01-02 (ROAD4, 17-2)
   ['shieldOverride', 'hqHp'].forEach(k => { if (v[k] === undefined) return; if (v[k] === null) delete nn[k]; else nn[k] = v[k]; });
   return nn;
 }
@@ -217,7 +217,7 @@ function cmdRun() {
     const S = G.roadCurveSeries && G.roadCurveSeries(G.referenceDeckFor(m.id, nn).mapNo);
     const r = S && S.ref ? SR.measureFight(G, { map: m.id }, nn, games, seed, SET) : (q => ({ win: Math.round(q.wins / games * 1000) / 10, loss: Math.round(q.losses / games * 1000) / 10,
       rounds: q.avgRounds == null ? null : Math.round(q.avgRounds * 10) / 10, hp: q.hp, shield: q.shield, overridden: q.overridden, series: null }))(G.simulateReferenceFight(m.id, nn, games, { seed0: seed, deck: null, refSet: null }));
-    fs.appendFileSync(out, JSON.stringify({ id: v.id, map: v.map, key: v.key, code: v.code, why: v.why, target: v.target, lo: v.lo, hi: v.hi, start: v.start, games, seed, win: r.win, loss: r.loss, rounds: r.rounds, hp: r.hp, shield: r.shield, overridden: r.overridden, series: r.series, deck: v.deck, shieldOverride: v.shieldOverride, hqHp: v.hqHp, ms: Date.now() - t }) + '\n');
+    fs.appendFileSync(out, JSON.stringify({ leaders: v.leaders, id: v.id, map: v.map, key: v.key, code: v.code, why: v.why, target: v.target, lo: v.lo, hi: v.hi, start: v.start, games, seed, win: r.win, loss: r.loss, rounds: r.rounds, hp: r.hp, shield: r.shield, overridden: r.overridden, series: r.series, deck: v.deck, shieldOverride: v.shieldOverride, hqHp: v.hqHp, ms: Date.now() - t }) + '\n');
     console.log(v.id, r.win, Date.now() - t + 'ms'); }
 }
 

@@ -1,0 +1,65 @@
+{
+ "tx": {
+  "ui.ml1-unlocked": {
+   "en": "{word} unlocked",
+   "fr": "{word} débloqué",
+   "de": "{word} freigeschaltet",
+   "es": "{word} desbloqueado",
+   "it": "{word} sbloccato",
+   "pt": "{word} desbloqueado",
+   "tl": "Bukas na ang {word}",
+   "ta": "{word} திறக்கப்பட்டது",
+   "id": "{word} terbuka",
+   "zh-Hans": "{word}已解锁",
+   "zh-Hant": "{word}已解鎖",
+   "ja": "{word}解放",
+   "ko": "{word} 해금"
+  },
+  "ui.s1l-m20e": {
+   "en": "Big boss ahead. From round 2, Mirage hands each side a fresh 1/1 Illusion every round.",
+   "fr": "Un grand boss approche. Dès le tour 2, Mirage donne à chaque camp une nouvelle Illusion 1/1 à chaque tour.",
+   "de": "Ein großer Boss voraus. Ab Runde 2 gibt das Trugbild jeder Seite jede Runde eine frische 1/1-Illusion.",
+   "es": "Se acerca un gran jefe. Desde la ronda 2, Espejismo da a cada bando una Ilusión 1/1 nueva cada ronda.",
+   "it": "Un grande boss più avanti. Dal round 2, Miraggio dà a ogni lato una nuova Illusione 1/1 a ogni round.",
+   "pt": "Um grande chefe adiante. A partir da ronda 2, Miragem dá a cada lado uma nova Ilusão 1/1 em cada ronda.",
+   "tl": "May malaking boss sa unahan. Mula round 2, bibigyan ng Mirahe ang bawat panig ng bagong 1/1 na Ilusyon kada round.",
+   "ta": "முன்னே பெரிய தலைவன். சுற்று 2 முதல் கானல்நீர் ஒவ்வொரு சுற்றிலும் இரு பக்கத்துக்கும் புதிய 1/1 மாயையைத் தரும்.",
+   "id": "Bos besar di depan. Mulai ronde 2, Fatamorgana memberi tiap sisi Ilusi 1/1 baru setiap ronde.",
+   "zh-Hans": "前方是大首领。从第 2 回合起，海市蜃楼每回合给双方各一个全新的 1/1 幻影。",
+   "zh-Hant": "前方是大首領。從第 2 回合起，海市蜃樓每回合給雙方各一個全新的 1/1 幻影。",
+   "ja": "この先は大ボス。ラウンド2から、蜃気楼が毎ラウンド両陣営に新しい1/1の幻影を与える。",
+   "ko": "이 앞엔 대형 보스가 있어요. 2라운드부터 신기루가 매 라운드 양쪽에 새 1/1 환영을 줍니다."
+  },
+  "ui.s1l-m40e": {
+   "en": "A big boss under Ash Rain! From round 2 both brambles take 1 a round; day bonuses halve.",
+   "fr": "Un grand boss sous la Pluie de cendres ! Dès le tour 2, les deux ronces subissent 1 par tour ; les bonus de jour sont divisés par deux.",
+   "de": "Ein großer Boss unter Ascheregen! Ab Runde 2 nehmen beide Dornbüsche pro Runde 1; Tagesboni halbieren sich.",
+   "es": "¡Un gran jefe bajo Lluvia de ceniza! Desde la ronda 2 ambas zarzas reciben 1 por ronda; los bonos de día se reducen a la mitad.",
+   "it": "Un grande boss sotto Pioggia di cenere! Dal round 2 entrambi i rovi subiscono 1 a round; i bonus diurni si dimezzano.",
+   "pt": "Um grande chefe sob Chuva de cinza! A partir da ronda 2 ambos os silvados levam 1 por ronda; bônus de dia caem pela metade.",
+   "tl": "Malaking boss sa ilalim ng Ulan ng Abo! Mula round 2, 1 ang tinatanggap ng parehong bramble kada round; nahahati ang bonus sa araw.",
+   "ta": "சாம்பல் மழையின் கீழ் ஒரு பெரிய தலைவன்! சுற்று 2 முதல் இரு முட்புதர்களும் சுற்றுக்கு 1 பெறும்; பகல் போனஸ் பாதியாகும்.",
+   "id": "Bos besar di bawah Hujan Abu! Mulai ronde 2, kedua semak menerima 1 per ronde; bonus siang dipotong setengah.",
+   "zh-Hans": "灰雨下的大首领！从第 2 回合起，双方荆棘每回合各受 1 点伤害；白天加成减半。",
+   "zh-Hant": "灰雨下的大首領！從第 2 回合起，雙方荊棘每回合各受 1 點傷害；白天加成減半。",
+   "ja": "灰の雨の下の大ボス！ラウンド2から両方のイバラが毎ラウンド1を受け、昼のボーナスは半減する。",
+   "ko": "재의 비 아래의 대형 보스! 2라운드부터 양쪽 가시덤불이 매 라운드 1씩 피해를 입고, 낮 보너스는 절반이 됩니다."
+  }
+ },
+ "pack": {
+  "Big boss": {
+   "fr": "Grand boss",
+   "de": "Großer Boss",
+   "es": "Gran jefe",
+   "it": "Grande boss",
+   "pt": "Grande chefe",
+   "tl": "Malaking boss",
+   "ta": "பெரிய தலைவன்",
+   "id": "Bos besar",
+   "zh-Hans": "大首领",
+   "zh-Hant": "大首領",
+   "ja": "大ボス",
+   "ko": "대형 보스"
+  }
+ }
+}

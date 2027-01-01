@@ -11828,7 +11828,7 @@ body.cq-opening .map-trail-svg{display:none !important;}
 #conquestCanvas .map-node, #conquestCanvas .map-spot{translate:calc((var(--icon-scale, 1) - 1) * 50%) calc((var(--icon-scale, 1) - 1) * 50%);}
 /* ... and a feature spot's name hangs below its icon instead of sharing its box, so the spot's point (where its dotted line ends) is
    the icon's centre, not a point between the icon and its name (2026-10-15). */
-#conquestCanvas .map-spot .map-spot-name{position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:2px; pointer-events:none;}
+#conquestCanvas .map-spot .map-spot-name{position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:2px; pointer-events:none; padding:1px 6px; border-radius:8px; background:rgba(47,32,19,.82);} /* 2027-01-02 (MAPLOOK1, owner 02:48 #4): the stops' dark chip; cream text alone was lost on sand and snow */
 #conquestCanvas .map-spot .map-spot-name.map-spot-name-wrap, #conquestCanvas .map-subcave .msc-name.map-spot-name-wrap{white-space:normal; width:max-content; max-width:96px; text-align:center; line-height:1.1;} /* 2026-12-09 (POLISH1); 96 px: "The traveller's kit" in two lines (MAPUI1, 2026-12-25) */
 /* Skirmish panel v3 (2026-10-12, user: "The Skirmish detail UI is skuffed. Make the left and right elements on the same row ... The
    Cleared can be reduced to a tick on the top right corner ... Put the Battle Rating UI under the [name] UI cell"): one row,
@@ -16493,6 +16493,26 @@ html .fxb.fxb-dk > .fxb-spill{background:radial-gradient(ellipse at 50% 30%, var
 @media (max-width:560px){ .winloss-card.is-fallen .winloss-actions{display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:8px; align-items:stretch;} .winloss-card.is-fallen .winloss-actions > .btn{margin:0 !important; width:100%;} }
 /* 2026-12-31 (RESULTS2): the two buttons share one row on a phone and nothing shows through them */
 @media (max-width:560px){ .winloss-card:has(#wlNextMapBtn) .winloss-actions{display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:8px; align-items:stretch; padding-top:8px; background:var(--wl-band, #181034); box-shadow:-30px 0 0 var(--wl-band, #181034), 30px 0 0 var(--wl-band, #181034);} .winloss-card:has(#wlNextMapBtn) .winloss-actions > .btn{margin:0 !important; width:100%;} }
+/* 2027-01-02 (PAGES4): every fight's results on a 360 x 740 phone: a lost raid's Try again lay below the screen, the corner buttons sat on the raid's title, the tutorial's loss and a dungeon stage's pill were unreadable, controls under 44 px and text under 12 px */
+.winloss-card.is-raid{padding-top:58px !important;}
+.winloss-card.is-glory.is-raid .winloss-actions{position:sticky; bottom:0; z-index:5; padding:8px 0 10px; box-shadow:0 28px 0 var(--wl-band, #181034); background:linear-gradient(to top, var(--wl-band, #181034) 80%, transparent);}
+.winloss-card.is-tutorial h2, .winloss-card.is-tutorial .rw-head, .winloss-card.is-tutorial .wls-compact, .winloss-card.is-tutorial .wls-compact b{color:#fff !important;}
+.winloss-card.is-tutorial #wlSkipTutBtn{color:#fff; border-color:rgba(255,255,255,.45); opacity:1;}
+.winloss-card.is-glory .winloss-conquest-rewards > .hud-pill:not(.rw-cur){color:var(--ink) !important; background:var(--surface) !important; border-color:var(--surface-border) !important;}
+.winloss-card .wl-corner-btn{width:44px; height:44px;}
+.winloss-card .btn, .winloss-card #uxgMapBtn{min-height:44px !important;}
+.winloss-card .wls-compact > span{display:inline-flex; align-items:center; gap:3px; min-height:44px; margin:-12px 0;}
+.winloss-card .rw-head, .winloss-card .cur-label, .winloss-card .res3-mb-kicker, .winloss-card .hud-pill:not(.rw-cur){font-size:12px !important;}
+/* 2027-01-02 (PAGES4), the Arena: one gold button (Collection PvP), the other quiet; what a win pays under them; 44 px and 12 px floors */
+.ar3-pvp-btn.is-collection{background:var(--gold) !important; color:var(--gold-ink) !important;}
+.ar3-pvp-btn.is-standard{background:var(--surface) !important; color:var(--ink) !important; border:2px solid var(--surface-border) !important; box-shadow:0 4px 10px rgba(0,0,0,.3) !important;}
+.ar3-pay{display:flex; justify-content:center; align-items:center; gap:12px; margin:0; font-size:15px; color:#fbecd6; text-shadow:0 1px 3px #000;}
+.ar3-chips > .ar3-chip-btn, .ar3-chips > .ar3-std-deck, #arenaAchvBtn{min-width:44px !important; min-height:44px; justify-content:center; flex-shrink:0;}
+.ar3-pvp-sub, .ar3-shelf .cos2-tile small{font-size:12px !important;}
+/* the Profile: who you are beside your face on a phone, so level and collection score start on the first screen; no text under 12 px */
+.pf-who .pf-score{display:block; font-size:13px; color:#fbecd6;} .pf-who .pf-score b{font-size:15px;}
+.pf .cos2-chip small, .pf-medals small, .pf .cur-label{font-size:12px !important;}
+@media (max-width:560px){ .pf-hero{grid-template-columns:auto minmax(0,1fr) !important; gap:8px 14px; padding:14px; text-align:left;} .pf-avatar-btn{grid-row:span 2;} .pf-who{align-self:end;} .pf-rank{grid-column:2 !important; align-self:start; justify-content:flex-start !important;} }
 /* the guest sign-in strip never covers a fight */
 body.bw-in-match .signin-banner{display:none;}
 /* NPC bubbles sit under the page header and the sub-tabs, not over them */
@@ -17038,16 +17058,16 @@ html body.conquest-full .conquest-layout .conquest-main.has-bar{padding-top:var(
 @media (prefers-reduced-motion:reduce){ .map-fog.is-lifting{animation-name:fogNew;} }
 /* 2026-12-19 (UIUX1-D2): board 1, the winding trail: one dotted cream curve, 64 px portraits, a name tag under each; the stops to fight are lantern-gold, later ones dim */
 /* 2026-12-24 (package NAV6): no scrolling: the trail takes what the boss and the sheet leave */
-.conquest-map-canvas.trail-b1{flex:1 1 0; max-width:920px; align-self:center;}
+.conquest-map-canvas.trail-b1{flex:1 1 0; max-width:max(920px, 64vw); align-self:center;} /* 2027-01-02 (MAPLOOK1): a wide screen, a wide road */
 body.conquest-full .conquest-layout .conquest-main > .conquest-map-canvas.trail-b1{min-height:180px !important;}
 .conquest-layout .conquest-map-canvas.trail-b1 .map-trail-svg path{fill:none; stroke:rgba(255,248,225,.85); stroke-width:5px !important; stroke-dasharray:2 12 !important; stroke-linecap:round; vector-effect:non-scaling-stroke; filter:none;}
 .trail-b1 .map-trail-svg .trl-on{stop-color:rgba(255,248,225,.85);} .trail-b1 .map-trail-svg .trl-off{stop-color:rgba(255,248,225,.3);}
 .trail-b1 .map-trail-svg path.is-dark{stroke:rgba(255,248,225,.3) !important;}
 .trail-b1 .map-node, .trail-b1 .map-node-hidden{width:64px; height:64px; font-size:28px; overflow:visible;}
 .trail-b1 .map-node.is-next:not(.done){border:4px solid var(--wm-gold); box-shadow:0 0 0 5px color-mix(in srgb, var(--wm-gold) 25%, transparent), 0 0 22px color-mix(in srgb, var(--wm-gold) 55%, transparent);}
-.trail-b1 .map-node-hidden{border:2px solid rgba(255,248,225,.3); opacity:.7;} .trail-b1 .map-node-hidden .map-node-ico{filter:grayscale(1) brightness(.6);}
+.trail-b1 .map-node-hidden{border:2px solid rgba(255,248,225,.3);} .trail-b1 .map-node-hidden .map-node-ico{filter:grayscale(1) brightness(.6); opacity:.7;} /* 2027-01-02 (MAPLOOK1): the picture dims, not the name under it */
 .trail-b1 .map-node-code{display:none;}
-.map-node-tag{position:absolute; left:50%; top:calc(100% + 6px); transform:translateX(-50%); max-width:130px; padding:2px 10px; border-radius:999px; background:rgba(47,32,19,.82); color:var(--wm-cream); font:700 12px/1.3 'Baloo 2', system-ui, sans-serif; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; pointer-events:none;}
+.map-node-tag{position:absolute; left:50%; top:calc(100% + 6px); transform:translateX(-50%); max-width:130px; padding:2px 10px; border-radius:999px; background:rgba(47,32,19,.82); color:var(--wm-cream, #fff3d6); font:700 12px/1.3 'Baloo 2', system-ui, sans-serif; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; pointer-events:none;}
 .trail-b1 .map-node.is-next:not(.done) .map-node-tag{background:var(--wm-gold); color:var(--wm-ink);}
 .trail-b1 .map-node.selected:not(.is-next){outline:3px solid var(--wm-cream, #fff3d6); outline-offset:2px;} /* 2027-01-01 (VILLAGE2D): the chosen stop, without the next one's gold */
 .trail-b1 .map-node.is-secret:not(.is-next){box-shadow:0 0 0 3px #d6c4ff, 0 0 18px 5px rgba(170,140,255,.55) !important;} /* a secret keeps its star, in lilac */
@@ -17066,7 +17086,7 @@ body.conquest-full .conquest-layout .conquest-main > .conquest-map-canvas.trail-
 @media (max-width:899px){ body.cq-trail-on .world-edge{display:none !important;} } @media (min-width:900px){ body.cq-trail-on .world-edge{bottom:-38px !important;} } /* the dock sits there on a phone (NAV6: the list has the maps, a swipe turns the page); 2026-12-30 (NAVMAP2): on a computer they are back, under the road, once Map 21 is open */
 html body.conquest-full .conquest-layout .conquest-main.cq-trail{padding-top:var(--cq-head, 60px) !important;}
 @media (min-width:900px){
-  html body.conquest-full .conquest-layout .conquest-main.cq-trail{padding-bottom:40px !important; padding-right:calc(var(--cq-col) + 24px) !important; padding-left:clamp(12px, calc(100% - var(--cq-col) - 584px), calc(var(--cq-col) + 24px)) !important;}
+  html body.conquest-full .conquest-layout .conquest-main.cq-trail{padding-bottom:40px !important; padding-right:calc(var(--cq-col) + 24px) !important; padding-left:clamp(12px, calc(100% - var(--cq-col) - 24px - max(584px, 64vw)), calc(var(--cq-col) + 24px)) !important;}
   .map-dock.map-dock{left:auto; right:max(10px, env(safe-area-inset-right, 0px)); transform:none; width:var(--cq-col); bottom:14px; max-height:calc(100% - 200px); border-bottom:1px solid var(--surface-border); border-radius:18px; padding:8px 10px 10px;}
 }
 @media (max-width:767px){ .map-dock{bottom:calc(64px + env(safe-area-inset-bottom, 0px)); max-height:40%; padding:8px 8px 10px; display:flex; gap:6px; align-items:flex-end;}
@@ -17399,6 +17419,8 @@ body.conquest-full .conquest-main:has(> .conquest-node-panel){padding-bottom:var
 body.conquest-full .conquest-main > .conquest-map-canvas:not(.endless-map){flex:1 1 0; height:auto; min-height:min(300px, 50dvh) !important;}
 body.conquest-full .conquest-main > .conquest-headline, body.conquest-full #appWrap.cq-hud:not(.in-match) .conquest-main > .conquest-headline{position:relative; top:auto; left:auto; margin:0 0 8px; flex:0 0 auto; align-self:flex-start; max-width:min(400px, calc(100% - 112px));}
 body.conquest-full .conquest-layout::after{content:''; position:absolute; left:0; right:0; top:0; height:var(--map-top); z-index:6; pointer-events:none; background:linear-gradient(180deg, var(--page-wood) 0%, color-mix(in srgb, var(--page-wood) 90%, transparent) 30%, color-mix(in srgb, var(--page-wood) 45%, transparent) 65%, transparent 100%);}
+/* 2027-01-02 (MAPLOOK1, owner 02:48 #2): the road's pane paints over the top fade, so the boss's word and name stand in front of it; the fade stays on the painting */
+body.conquest-full .conquest-layout > .conquest-main.cq-trail{z-index:7;}
 /* the admin tools (Layout / Links / Skirmishes / Map cards ...): one scrolling row of their own, in flow above the map (never over a node), never ghosted, only when the admin opens them; the .conquest-scrim look stays */
 body.conquest-full .conquest-main > .map-layout-bar{position:relative; top:auto; left:auto; right:auto; max-width:none; flex:0 0 auto; margin:0 0 8px; flex-wrap:wrap; opacity:1 !important; pointer-events:auto;}
 /* 2026-12-17 (package MAPUI1): a notice that can be cleared (finished, waiting to be claimed) sorts first, is greener than the rest, and shakes a little on arrival and about every 8 s (noticesClearableFirst) */

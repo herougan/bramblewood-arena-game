@@ -6236,7 +6236,6 @@
  "Poison Gland": "Glândula de veneno",
  "Exploration": "Exploração",
  "New look: {name}": "Novo visual: {name}",
- "Boss unlocked": "Chefe desbloqueado",
  "Delivery units drop off Lumber the round they come Ready, once. Spend it before the beavers do.": "As unidades com Entrega deixam Madeira na ronda em que ficam Prontas, uma vez. Gasta-a antes dos castores.",
  "Wings everywhere, and plenty of them shoot. Arrows fly at Speed 0, after the swings.": "Asas por todo o lado, e muitas disparam. As flechas saem à Velocidade 0, depois dos ataques.",
  "Weaknesses": "Fraquezas",
@@ -7873,5 +7872,9 @@
  "As it dies, {name} strikes {target} for {n}.": "Ao morrer, {name} golpeia {target}: {n}.",
  "{unit} dies of its Injury ({n}).": "{unit} morre do seu Ferimento ({n}).",
  "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "Um golpe com o seu próprio Ataque; contam os seus efeitos ao acertar, como Veneno. Nada revida. Nunca atinge o silvado.",
- "Its Injury may kill it as you play it.": "O seu Ferimento pode matá-la ao jogá-la."
+ "Its Injury may kill it as you play it.": "O seu Ferimento pode matá-la ao jogá-la.",
+ "{word} unlocked": "{word} desbloqueado",
+ "Big boss ahead. From round 2, Mirage hands each side a fresh 1/1 Illusion every round.": "Um grande chefe adiante. A partir da ronda 2, Miragem dá a cada lado uma nova Ilusão 1/1 em cada ronda.",
+ "A big boss under Ash Rain! From round 2 both brambles take 1 a round; day bonuses halve.": "Um grande chefe sob Chuva de cinza! A partir da ronda 2 ambos os silvados levam 1 por ronda; bônus de dia caem pela metade.",
+ "Big boss": "Grande chefe"
 }

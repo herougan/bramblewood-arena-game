@@ -6236,7 +6236,6 @@
  "Poison Gland": "毒腺",
  "Exploration": "探索",
  "New look: {name}": "新外观：{name}",
- "Boss unlocked": "首领已解锁",
  "Delivery units drop off Lumber the round they come Ready, once. Spend it before the beavers do.": "有补给的单位在进入可行动的那一回合送来木材，仅一次。赶在海狸之前用掉它。",
  "Wings everywhere, and plenty of them shoot. Arrows fly at Speed 0, after the swings.": "到处都是翅膀，很多还会射箭。箭以速度 0 发射，在其他攻击之后。",
  "Weaknesses": "弱点",
@@ -7873,5 +7872,9 @@
  "As it dies, {name} strikes {target} for {n}.": "{name}临死攻击{target}，造成 {n} 点伤害。",
  "{unit} dies of its Injury ({n}).": "{unit}死于自身的负伤（{n}）。",
  "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "用自身攻击力打一下，中毒等自身的命中技能照常生效。不会被反击，也不会攻击荆棘。",
- "Its Injury may kill it as you play it.": "打出时可能死于自身的负伤。"
+ "Its Injury may kill it as you play it.": "打出时可能死于自身的负伤。",
+ "{word} unlocked": "{word}已解锁",
+ "Big boss ahead. From round 2, Mirage hands each side a fresh 1/1 Illusion every round.": "前方是大首领。从第 2 回合起，海市蜃楼每回合给双方各一个全新的 1/1 幻影。",
+ "A big boss under Ash Rain! From round 2 both brambles take 1 a round; day bonuses halve.": "灰雨下的大首领！从第 2 回合起，双方荆棘每回合各受 1 点伤害；白天加成减半。",
+ "Big boss": "大首领"
 }
