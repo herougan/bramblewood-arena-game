@@ -30,6 +30,14 @@ function sk1MigrateSiege(c){
   return Object.assign({}, c, {effects: ne});
 }
 function rarityIntroMap(r){ const k = ROAD_RARITY_STEPS[roadRarityStep(r)]; return ROAD_MAIN_FROM[k] != null ? ROAD_MAIN_FROM[k] : RARITY_INTRO[k] != null ? RARITY_INTRO[k] : 0; }
+function rarityRevealedForPlayer(r, reach){
+  const k = ROAD_RARITY_STEPS[roadRarityStep(r)], at = RARITY_INTRO[k] || 0;
+  if(reach == null){ try{ reach = trackMapReached(); }catch(e){ reach = 0; } }
+  const side = Object.keys(SIDE_RARITY_INTRO).find(id=> SIDE_RARITY_INTRO[id] === k);
+  if(roadNever(r)) return false;
+  if(side){ if(reach >= (ROAD_MAIN_FROM[k] || ROAD_EPIC_HEROIC_FROM)) return true; try{ return typeof conquestMapCleared === 'function' && conquestMapCleared(side); }catch(e){ return false; } }
+  return reach >= at;
+}
 function isStructure(d){ return archetypesOf(d).includes('Structure') || d.type==='Structure'; }
 function cardBackingKind(d){
   if(typeof d === 'string'){ try{ d = getCardDefs()[d] || null; }catch(e){ d = null; } }
@@ -2082,9 +2090,6 @@ function vis5HazardMap(m){
   return out;
 }
 function eqHazardText(d){ const h = d.hazard || {}, k = EQ_HZ_TEXT[h.kind] ? h.kind : 'rubble'; return EQ_HZ_TEXT[k]({rounds: h.rounds || 3, n: h.n || 1}); }
-function zoneReplay(ev){ const c = currentCardByUid(ev.uid); if(!c) return;
-  if(ev.off) ev.off.forEach(k=>{ c[k] = 0; }); if(ev.curse) c.curse = ev.total; if(ev.bleed) c.bleed = Math.max(c.bleed || 0, ev.bleed);
-  const f = ZONE_ST_FIELD[ev.status]; if(f) c[f] = Math.max(Number(c[f]) || 0, ev.n || 1); try{ updateCardStatusDisplay(ev.uid); updateCardHpDisplay(ev.uid); }catch(e){} }
 function sk2TriggerText(t, doText){
   let s = doText; if(t && t.do === 'forgeWeapon') s = TX('ui.sk2-act-forge-text', {n: t.amount != null ? t.amount : 1});
   if(t && t.pay && typeof t.pay === 'object'){ const list = sk2ResList(['lumber', 'stone', 'metal', 'uranium'].map(r=> ({res:r, n: Math.max(0, Math.floor(Number(t.pay[r])||0))})).filter(x=> x.n > 0)); if(list) s = TX('ui.sk2-act-pay-then', {list, what: s}); }
@@ -2121,6 +2126,7 @@ function matPop(el){
   p.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width/2 - w/2)) + 'px'; p.style.top = (r.top - h - 8 > 8 ? r.top - h - 8 : r.bottom + 8) + 'px';
   const off = ()=>{ if(p.isConnected && el.isConnected && Math.abs(el.getBoundingClientRect().top - r.top) + Math.abs(el.getBoundingClientRect().left - r.left) < 6) return; removeEventListener('scroll', off, true); p.remove(); }; addEventListener('scroll', off, true);
 }
+function matTap(e){ const el = e.target && e.target.closest && e.target.closest('.mat-tap'); if(!el){ matPopClose(); return; } e.stopPropagation(); e.preventDefault(); matPop(el); }
 function homeReadyCount(){
   let q = 0, a = 0; try{ q = tabOpen('quests') ? claimableQuestCount() : 0; }catch(e){}
   try{ if(tabOpen('deck')){ const ctx = achievementContext(); a = ACHIEVEMENT_DEFS.filter(d=>{ const st = achievementStatus(d, ctx); return st.claimable && !st.claimed; }).length; } }catch(e){}

@@ -534,13 +534,6 @@ function testRulesPanelHTML(){ return ensureGroup("admin").then(()=> testRulesPa
 function loadForgeTierEdits(){ try{ return JSON.parse(localStorage.getItem(FORGE_TIER_EDITS_KEY) || '{}') || {}; }catch(e){ return {}; } }
 function saveMyLeader(){ if(deckDraftActive()) return markDeckDirty(); try{ if(myLeaderId) localStorage.setItem('bramblewood_arena_leader', myLeaderId); else localStorage.removeItem('bramblewood_arena_leader'); }catch(e){} if(typeof syncActiveDeckFromGlobals==='function') syncActiveDeckFromGlobals(); }
 function addCastleDuplicate(id, n){ const d = loadJSONKey(CASTLE_DUPS_KEY); d[id] = ((d[id])|0) + (n||1); try{ localStorage.setItem(CASTLE_DUPS_KEY, JSON.stringify(d)); }catch(e){} }
-function ed2Watch(){
-  const head = document.getElementById('deckHeroBanner'), view = document.getElementById('view-deck');
-  ed2Mini();
-  if(ed2IO) ed2IO.disconnect();
-  if(head && window.IntersectionObserver){ ed2IO = new IntersectionObserver(([e])=>{ const s = document.querySelector('#view-deck .de-deck'); if(s) s.classList.toggle('is-stuck', !e.isIntersecting && e.boundingClientRect.top < 0); }); ed2IO.observe((n=> n && n.getClientRects().length ? n : head)(document.getElementById('ed2Head'))); }
-  if(view) u3WireChipPeek(view, '#deckSwapBtn, #deckAllBtn, #deckListBtn, #deckDeleteBtn, .ed2-lead, [data-deck-stats]');
-}
 function deckAttachDeviceLeaderOnce(){
   let done = false; try{ done = localStorage.getItem(DECK_LEADER_ATTACH_KEY) === '1'; }catch(e){}
   if(done) return false;
@@ -1993,6 +1986,23 @@ function wireBattlefieldPan(){
   document.addEventListener('touchend', ()=> finish());
   document.addEventListener('touchcancel', ()=> finish());
 }
+function setBoardLean(lean, scale, panMax){
+  if(!lean){ battlefieldLeanX = 0; battlefieldTilt = 0; battlefieldPanLo = -panMax; battlefieldPanHi = panMax; return; }
+  const margin = 24, half = lean.W/2;
+  let lo = -half + margin - lean.minX*scale, hi = half - margin - lean.maxX*scale;
+  if(panMax > 0.5){ lo = -panMax; hi = panMax; }
+  lo = Math.min(lo, 0); hi = Math.max(hi, 0);
+  battlefieldPanLo = lo; battlefieldPanHi = hi;
+  const L = -half + margin, Rr = half - margin, a = lean.minX*scale, b = lean.maxX*scale;
+  const kLo = Math.min(L - a, Rr - b), kHi = Math.max(L - a, Rr - b);
+  const inFrame = x=> Math.max(kLo, Math.min(kHi, x));
+  let need = inFrame(-lean.c*scale);
+  const prev = battlefieldLeanX, dead = 0.34 * Math.max(8, lean.colW || 0) * scale;
+  if(Math.abs(need - prev) < dead) need = inFrame(prev);
+  need = Math.max(lo, Math.min(hi, need));
+  battlefieldLeanX = Math.abs(need) < 0.5 ? 0 : need;
+  battlefieldTilt = 0;
+}
 function mb2OccupiedSlots(m){
   let lo = Infinity, hi = -Infinity;
   const see = s=>{ s = +s; if(Number.isFinite(s)){ if(s < lo) lo = s; if(s > hi) hi = s; } };
@@ -2502,9 +2512,7 @@ function w2HazardMark(h){
   if(h.scorch > 0) out.push(`<span class="w2-hazard-mark scorch" title="${escapeAttr(EQ_FLOOR_TIP.scorch({n: h.scorch, once: true}))}">🔥 ${h.scorch}</span>`);
   return out.join('');
 }
-function zoneGroundHTML(k){ const z = ZONE_LOOK[k]; try{ return z && window.FX && FX.V && FX.V.zoneGround && FX.V.zoneGround(k, z.c, z.good) ? `<span class="zn-ground zn-g-${k}" aria-hidden="true"></span>` : ''; }catch(e){ return ''; } }
 function zoneFilm(el, kind, m, at){ const z = ZONE_LOOK[kind]; return z ? vrLook('zoneFilm', el || (at && document.body), {kind, m, c:z.c, good:z.good, at}) : 0; }
-function zoneFellAt(uid){ const el = boardCardEl(uid), r = el && el.getBoundingClientRect(); return r && r.width ? r : ((matchState && matchState._fellAt) || {})[uid] || null; }
 function field2Vfx(ev){
   if(!ev || !matchState) return; const m = matchState, F = window.SkillFX, bf = document.getElementById('battlefieldEl');
   const fx = lvl=> !reducedMotion() && fxAtLeast(lvl || 'low');
@@ -2625,12 +2633,6 @@ function en3PatchGuardPull(){ try{ if(!(window.FX && FX.A && FX.A.guardPull) || 
     gsap.set(sh, {x:b.x - b.w*.9, y:fy, xPercent:-50, yPercent:-50, opacity:0, rotation:-30});
     gsap.timeline({onComplete:()=> sh.remove()}).to(sh, {x:b.x, opacity:1, rotation:0, duration:.22, ease:'back.out(1.8)'}).add(()=> en2Ring(b.x, fy, 64)).to(sh, {opacity:0, y:'+=6', duration:.3, delay:.35});
     return new Promise(r=> setTimeout(r, 900)); }; }catch(e){} }
-function vrBlow(ev, el, kill){
-  if(!el || ev.type !== 'hit') return 0; const blocked = !!ev.armorBlocked || !(ev.dmg > 0), stop = cd1StopMs(blocked ? 1 : ev.dmg, kill), calm = cd1Calm(), up = !!(el.closest && el.closest('#rowEnemy, [data-row="enemy"]'));
-  if(!calm) hitStop(stop); if(!blocked && vfx7Draws()) cd1Flash(el, kill, ev.dmgType, ev.dmg);
-  if(!blocked && !calm && ev.dmg >= 8 && fxAtLeast('high')) try{ pushNeighborCards(el, {distance: 5, durationMs: 200}); }catch(e){}
-  return vrLook('contact', el, {dmg: ev.dmg, type: ev.dmgType, crit: ev.crit && !ev.ambush, kill, blocked, up, stop: calm ? 0 : stop});
-}
 function av1CineOmenDue(m){
   if(!av1CineFight(m) || m.over || fxLevel() === 'none' || (m.speedMult || 1) > 2) return null;
   const played = m._av1Played || new Set(), r = matchFieldRules(m) || {}, round = m.round || 1, E = m.engine;
