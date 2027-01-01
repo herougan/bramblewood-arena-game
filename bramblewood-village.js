@@ -94,7 +94,7 @@ function vlCurve(p){ const q = [p[0], ...p, p.at(-1)], out = []; for(let i = 1; 
 function vlRun(){ return vlRun.s || (vlRun.s = {}); } // what runs now: end, first, seq and big (the visit something played), the particles. In one place: two functions that name each other cannot leave for the late file
 function vlSkip(){ if(vlRun().end) vlRun().end(); }
 function vlOnce(e, c){ if(!e) return; e.classList.remove(c); void e.offsetWidth; e.classList.add(c); }
-function vlPlay(steps, end){ vlSkip(); const timers = [], fin = ()=>{ timers.forEach(clearTimeout); vlRun().end = null; end(false); }, cue = n=>{ try{ if(n && SoundKit[n] && !document.hidden) SoundKit[n](); }catch(e){} };
+function vlPlay(steps, end){ vlSkip(); const timers = [], fin = ()=>{ timers.forEach(clearTimeout); vlRun().end = null; end(false); const v = document.querySelector('#view-home .vl'); if(v && !v.vl) vlAgain(); /* 2027-01-01 (TESTDEBT21): Home was drawn anew meanwhile (an admin's rows, a late file): the end drew the page that had gone, and the village stayed an empty field */ }, cue = n=>{ try{ if(n && SoundKit[n] && !document.hidden) SoundKit[n](); }catch(e){} };
   if(reducedMotion() || !fxAtLeast('low') || document.hidden){ steps.forEach(([ms, , c])=>{ if(c) setTimeout(()=> cue(c), ms); }); end(true); return; }
   vlRun().end = fin; steps.forEach(([ms, f, c])=> timers.push(setTimeout(()=>{ cue(c); if(f) f(); }, ms))); timers.push(setTimeout(fin, steps.at(-1)[0])); }
 // coming home: at most one of these a visit (tabSwitchSeq), the biggest first; what waits keeps its old look until it may play. Openings are not here: they wait for a tap (rules 1, 2, 6)

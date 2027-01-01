@@ -19,7 +19,7 @@ const LOOKS = ['barbsPrick', 'pocketSnatch', 'coffeeJolt', 'fieldSnap', 'broodTe
 ok(LOOKS.every(k=> new RegExp('\\nM\\.' + k + ' = ').test(V)), 'FX.V has every VFXH look: ' + LOOKS.filter(k=> !new RegExp('\\nM\\.' + k + ' = ').test(V)).join(', '));
 ok(/if\(vfxgEvent\(ev, env, o, false\)\) return;[^\n]*\n\s*if\(vfxhEvent\(ev, env, o, false\)\) return;/.test(V), 'vfxhEvent is wired in onEvent after vfxgEvent (a Coffee frenzy returns before Twin Strike\'s blades)');
 ok(/M\.rmEvent = [^\n]*vfxhEvent\(ev, env, \{level:'low'\}, true\)/.test(V), 'the reduced-motion pass runs vfxhEvent (the flash)');
-const sec = V.slice(V.indexOf('// 17. VFXH'), V.lastIndexOf('})(typeof window'));
+const sec = V.slice(V.indexOf('// 17. VFXH'), V.indexOf('// 16. EXFX1')) /* 2027-01-01 (TESTDEBT21): its own section */;
 ok(V.indexOf('// 17. VFXH') > V.indexOf('// 16. VFXG') && sec.length > 4000 && !/filter\s*:|mix-blend-mode|infinite|iterations/.test(sec), 'section 17 (after 16): no filter, no blend mode, no loop');
 ok(!/\[\{[^\]]*\b(width|height|left|top|margin)\s*:/.test(sec), 'section 17: keyframes move transform / opacity only');
 ok(['pocketSnatch', 'fieldSnap', 'broodTend'].every(k=> new RegExp('\\n  ' + k + '\\(P\\)\\{').test(sec)), 'section 17: the three new cues, built from SoundKit.prim');
