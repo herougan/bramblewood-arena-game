@@ -68,7 +68,7 @@ ok(/function boonShortText\(/.test(app) && /boonShortText\(r\.boon\)/.test(app),
 // 21:20 #2
 { const f = new Function(fnSrc('pl1PoisonLethal') + '; return pl1PoisonLethal;')();
   ok(f({hp:4, poison:4}) && f({hp:3, poison:7}) && !f({hp:5, poison:4}) && !f({hp:0, poison:3}) && !f({hp:3, poison:0}), '#2 lethal when Poison >= Health (alive, poisoned)'); }
-ok(/\.board-card\.pl1-lethal:not\(\.has-shield\) \.stats \.hp\{color:#8cff52/.test(tpl) && /\.board-card\.pl1-lethal \.fxd-psn-svg\{height:18%/.test(tpl), '#2 green bubbling Health, a higher pool');
+ok(/* 2027-01-01 (CARDFACE2): the heart turns green, its digits stay white */ /\.board-card\.pl1-lethal:not\(\.has-shield\):not\(\.is-fogged\) \.card-tile \.stats \.hp\{--cf-bg:\/\*sym:lethal\*\//.test(tpl) && /\.board-card\.pl1-lethal \.fxd-psn-svg\{height:18%/.test(tpl), '#2 green bubbling Health, a higher pool');
 // 21:20 #4
 ok(/m\.fightFirstClear && m\.conquestNode/.test(app) && /conquestSelectedNodeKey = null; try\{ if\(currentTab === 'play'/.test(app), '#4 X after a first clear lets go of the fight so the pawn walks on');
 // texts
