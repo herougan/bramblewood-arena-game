@@ -27,4 +27,6 @@ KNOWN.push(...SKMEASURE2.filter(id=> !KNOWN.includes(id)));
 // premiere (owner 12-06 11:30: "Skill budget is only a guide, not a real gate"); tools/pipeline/config.json refit.ownerCards holds them too, so no re-fit touches them.
 const FOLD11 = ['house-cat', 'farm-dog', 'duck-paddler', 'chipmunk-forager', 'honey-bee', 'worker-ant', 'field-vole', 'pigeon-peon', 'fiddler-crab-swarm', 'anvil-thrush', 'lucky-hopper', 'springtail-hopper', 'millipede-hauler', 'pill-bug'];
 KNOWN.push(...FOLD11.filter(id=> !KNOWN.includes(id)));
+// 2027-01-01 (ROAD2): the owner's own Tunnel Ant (3/8, Swarm 2): 101% of N at Level 1 since Swarm costs its number; his numbers stay
+if(!KNOWN.includes('tunnel-ant')) KNOWN.push('tunnel-ant');
 module.exports = { KNOWN, FOLD11, SKMEASURE2, isKnown: id => KNOWN.includes(id) };
