@@ -24,12 +24,12 @@ ok(a > 0 && b > a, 'the MAP_FX_SPOTS block is delimited');
 const block = src.slice(a + '// MAP_FX_SPOTS_BEGIN'.length, b).trim();
 const SPOTS = new Function(block.split('\n').filter(l=> !l.startsWith('//')).join('\n') + '\nreturn MAP_FX_SPOTS;')();
 const ids = Object.keys(SPOTS);
-ok(ids.length >= 5, `spots for ${ids.length} maps`);
+ok(ids.length >= 1, `spots for ${ids.length} maps`); // 2027-01-01 ART34: every road map wears new art now; the painter's spots are left on the tutorial meadow
 let bad = 0, total = {t: 0, b: 0, c: 0, w: 0};
 ids.forEach(id=>{ Object.entries(SPOTS[id]).forEach(([k, list])=>{ total[k] += list.length; list.forEach(p=>{ if(!(p[0] >= 0 && p[0] <= 100 && p[1] >= 0 && p[1] <= 100) || (k === 'w' && !(p[2] > 0 && p[3] > 0))) bad++; }); }); });
 ok(bad === 0, 'every spot is inside the art (0-100%), every pond has a size');
 const TENT = fs.readdirSync(path.join(ROOT, 'art', 'tentative')).map(f=> (/^map-(\w+)\.png$/.exec(f) || [])[1]).filter(Boolean); // 2026-12-15 (TESTFIX1215B) BGROLL1, 2026-12-30 ART33: maps whose art is not the painter's
-ok(total.t + total.b + total.c + total.w > 100, `kinds present: ${JSON.stringify(total)}`); // 2026-12-30 ART33: only the maps still in the painter's art carry spots
+ok(total.t + total.b + total.c + total.w > 40, `kinds present: ${JSON.stringify(total)}`); // 2026-12-30 ART33: only the maps still in the painter's art carry spots
 // 2026-12-15 (TESTFIX1215B): BGROLL1's tentative map art (art/tentative/map-<id>.png) is not the painter's, so those maps carry no spots while they wear it
 ok(TENT.length >= 3 && TENT.every(id=> !SPOTS[id]), `maps in new art carry no spots (${TENT.length})`);
 const painted = id=> !TENT.includes(id); // the checks below hold for a map only while it wears the painter's art

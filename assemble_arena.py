@@ -233,11 +233,16 @@ def emoji_atlases():
         sheet, ord_, ks = Image.open(img_fp).convert("RGBA"), json.load(open(SCRATCH + "tools/emoji/order.json", encoding="utf-8")), meta["keys"]
         groups = [[k for k in ord_.get(g, []) if k in ks] for g in ("start", "fight", "play")]; rest = [k for k in ks if not any(k in g for g in groups)]
         meta["parts"] = []
+        # 2027-01-01 (ART34): the resource and bottom-bar symbols are painted (art/icons/painted.png, one 64 px cell a key in painted.json); they take
+        # the Fluent picture's cell here, so every place that draws the symbol gets them with no new file and no page code. Other styles keep their own.
+        painted = json.load(open(SCRATCH + "art/icons/painted.json")) if name == "fluent" else []
+        strip = Image.open(SCRATCH + "art/icons/painted.png").convert("RGBA") if painted else None
         for n, keys in enumerate(groups + [rest[i:i + 60] for i in range(0, len(rest), 60)]):
             if not keys: continue
             cols, pt = min(16, len(keys)), meta["pitch"]; im = Image.new("RGBA", (cols * pt, -(-len(keys) // cols) * pt))
             for i, k in enumerate(keys):
                 j = ks.index(k); x, y = j % meta["cols"] * pt, j // meta["cols"] * pt; im.paste(sheet.crop((x, y, x + pt, y + pt)), (i % cols * pt, i // cols * pt))
+                if k in painted: p = painted.index(k) * 64; im.paste(strip.crop((p, 0, p + 64, 64)), (i % cols * pt + meta["pad"], i // cols * pt + meta["pad"]))
             buf = io.BytesIO(); im.save(buf, "WEBP", lossless=True, quality=90, method=4)
             meta["parts"].append({"url": asset_url("emoji/%s-atlas-%d-%s.webp" % (name, n, hashlib.sha256(buf.getvalue()).hexdigest()[:8]), buf.getvalue(), "image/webp"), "w": im.width, "h": im.height, "cols": cols, "keys": keys})
         for k in ("hash", "set", "w", "h", "cols", "rows", "keys"): meta.pop(k, None)
@@ -245,7 +250,7 @@ def emoji_atlases():
             _of = SCRATCH + "tools/emoji/offsets.json"
             if not os.path.exists(_of) or os.path.getmtime(_of) < os.path.getmtime(img_fp) or name not in json.load(open(_of, encoding="utf-8")):
                 subprocess.run([_sys.executable, SCRATCH + "tools/emoji/offsets.py"], check=True, timeout=300)
-            meta["off"] = json.load(open(_of, encoding="utf-8")).get(name, {})
+            meta["off"] = {k: v for k, v in json.load(open(_of, encoding="utf-8")).get(name, {}).items() if k not in painted}  # ART34: the painted ones are centred
         except Exception as e: print("emoji offsets: skipped (%s)" % e)
         out[name] = meta
     return out
@@ -404,7 +409,7 @@ def _derived_map_png(src, dh, ds, dv):
     buf = _io.BytesIO(); out.save(buf, format="PNG", optimize=True); return buf.getvalue()
 _art_ids = []
 # 2026-10-18: loops over whole map ids, so the Babel Spire ("tw", no "m" prefix) and the Long Burrow ("mlb") fit in.
-for _id in ["m" + _m for _m in [str(i) for i in range(1, 30)] + ["tg", "cm", "rf", "dd", "sf", "sn", "fs", "tp", "sr", "cq", "bs", "pc", "dv", "tr", "bc", "kf", "bk", "fj", "f", "b", "g", "u", "p", "c", "w", "k", "h", "r", "l", "t", "d", "y", "q", "z", "e", "x", "s", "n", "v", "i", "o", "j", "m", "dg", "lb", "uc", "tut", "arena", "abyss", "pd"]] + ["tw"]:   # + "pd", the Pale Desert (2026-10-18, package PD); + "dg", the Drill Grounds (2026-11-07, CONTENT13)   # + the Arena's tourney ground and the raids' deep sea (2026-10-17)   # m1..m29 plus the 2026-10-09 field/beach maps
+for _id in ["m" + _m for _m in [str(i) for i in range(1, 30)] + ["tg", "cm", "rf", "dd", "sf", "sn", "fs", "tp", "sr", "cq", "bs", "pc", "dv", "tr", "bc", "kf", "bk", "fj", "f", "b", "g", "u", "p", "c", "w", "k", "h", "r", "l", "t", "d", "y", "q", "z", "e", "x", "s", "n", "v", "i", "o", "j", "m", "dg", "lb", "uc", "tut", "arena", "abyss", "pd", "wg", "jr"]] + ["tw"]:   # + "pd", the Pale Desert (2026-10-18, package PD); + "dg", the Drill Grounds (2026-11-07, CONTENT13)   # + the Arena's tourney ground and the raids' deep sea (2026-10-17)   # m1..m29 plus the 2026-10-09 field/beach maps
     _fp = SCRATCH + "art/maps/%s.png" % _id
     if _id in MAP_ART_DERIVED:
         _data = _derived_map_png(*MAP_ART_DERIVED[_id])

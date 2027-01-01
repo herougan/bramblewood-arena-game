@@ -5037,8 +5037,8 @@ const FEATURE_SPOTS = [
 ];;
 (typeof BramblewoodCoop !== 'undefined' ? Object.values(BramblewoodCoop.DUNGEONS) : []).forEach(d=>{ if(d.id === 'hollow' || d.preview || d.mapNumber == null) return;
   FEATURE_SPOTS.push({key:'coop-' + d.id, icon:d.icon, get name(){ return gdThemedName(d.id); }, mapNumber:d.mapNumber, get map(){ return mapIdAt(d.mapNumber); }, get after(){ const m = CONQUEST_MAPS.find(x=> x.id === mapIdAt(d.mapNumber)); return m ? mapRewardNodeKey(m) : null; }, tabs:['coop'], go:()=> pl2OpenCoopPop(d.id)}); });;
-const MAP_ART_IDS = new Set(["marena","mfs","mtp","msr","mcq","mbs","mpc","mdv","mtr","mbc","mkf","mbk","mfj","mtg","mcm","mrf","mdd","msf","msn","mabyss","mf","mb","mg","mu","mp","mc","mw","mk","mh","mr","ml","mt","md","my","mq","mz","me","m1","m2","m3","m4","m5","m6","m7","m8","m9","m10","m11","m21","m22","m23","m24","mtut","mj","mo","mi","mn","ms","mv","mx","mm","mlb","tw","mpd","muc","mdg"]);;
-const MAP_ART_ALIAS = {mjd: 'mabyss', mwg: 'mp', mbb: 'my', mjr: 'mk', mif: 'm6'  };;
+const MAP_ART_IDS = new Set(["marena","mfs","mtp","msr","mcq","mbs","mpc","mdv","mtr","mbc","mkf","mbk","mfj","mtg","mcm","mrf","mdd","msf","msn","mabyss","mf","mb","mg","mu","mp","mc","mw","mk","mh","mr","ml","mt","md","my","mq","mz","me","m1","m2","m3","m4","m5","m6","m7","m8","m9","m10","m11","m21","m22","m23","m24","mtut","mj","mo","mi","mn","ms","mv","mx","mm","mlb","tw","mpd","muc","mdg","mwg","mjr"]);;
+const MAP_ART_ALIAS = {mjd: 'mabyss', mbb: 'my', mif: 'm6'  };;
 const WAY_ART = {eyrie:'areas/nest', banner:'areas/raid', arena:'areas/arena', nest:'areas/nest', market:'areas/market', raid:'areas/raid', quests:'areas/daily', questboard:'areas/daily',
   shop2:'wayside/peddler', shop4:'wayside/cartwheel', cave:'wayside/echo', pip:'portraits/hedgehog', hedgehog:'portraits/hedgehog', frog:'portraits/frog', beetle:'portraits/beetle', mouse:'wayside/courier'};;
 const CAVE_M2_LINES = [
@@ -6271,7 +6271,7 @@ const MAP_BIOMES = {
 const MAP_BIOME_OF = {mfs:'tundra', mtp:'beach', msr:'reef', mcq:'cave', mbs:'warfield', mpc:'desert', mdv:'desert', mtr:'swamp', mbc:'desert', mkf:'reef', mbk:'castle', mfj:'tundra'  , mtg:'meadow', mcm:'savanna', mrf:'warfield', mdd:'forest', msf:'forest', msn:'forest'  , mwg:'water', mbb:'forest', mjr:'swamp', mif:'tundra'  , mm:'swamp', mj:'reef', mjd:'reef'  , mx:'ash', me:'ash', ms:'swamp', mn:'cave', mv:'alpine', mi:'tundra', mo:'forest', mq:'meadow', mf:'forest', mb:'beach', mg:'cave', mu:'forest', mp:'water', mc:'alpine', mw:'swamp', mk:'reef', mh:'meadow', mr:'forest', ml:'meadow', mt:'tundra', md:'desert'  , my:'forest', m1:'meadow', m2:'water', m3:'ash', m4:'cave', m5:'savanna', m6:'tundra', m7:'reef', m8:'swamp', m9:'forge', m10:'alpine', m11:'ash', m21:'alpine', m22:'frostfire', m23:'warfield', m24:'castle', mpd:'paledesert'  , mtut:'meadow', m12:'forest', m13:'savanna', m14:'ash'};;
 let mapMoverToken = 0;;
 const mapMoverPos = {};;
-const MAP_FX_SPOTS = __BW_J.MAP_FX_SPOTS;;
+const MAP_FX_SPOTS = {"marena":{},"mtut":{"w":[[3.1,78.5,8.6,5.6],[16.4,76.7,8.6,5.6],[29.7,76.0,8.6,5.6],[43.0,76.4,8.6,5.6],[56.2,78.1,8.6,5.6],[69.5,81.2,8.6,5.6],[82.8,83.3,8.6,5.6],[96.1,86.1,8.6,5.6]],"b":[[73.4,32.3],[32.0,30.2],[47.3,9.4],[81.6,21.2],[39.8,30.2],[10.2,91.3],[10.9,94.8],[91.0,30.9],[27.0,21.9],[43.0,69.1],[46.1,64.2],[89.8,92.7],[80.1,35.1],[81.2,67.0],[24.6,69.1],[43.0,88.5],[72.7,9.4],[38.7,23.3],[74.2,86.5],[64.1,65.6],[15.2,80.9],[31.2,78.8],[93.0,8.7],[43.0,19.8],[80.9,8.0],[16.4,78.1],[90.2,28.8],[7.8,78.1],[65.6,31.6],[23.8,33.0],[37.1,90.6],[46.1,63.5],[43.8,75.3],[72.3,19.8],[44.9,29.5],[46.5,17.0],[6.6,92.7],[10.9,72.6]],"t":[[23.6,71.2],[95.5,85.1],[17.0,35.1],[38.9,15.6],[12.7,74.0],[39.6,11.5],[42.0,17.0],[9.6,22.6],[67.8,19.8],[33.8,84.4]]}};;
 const snailPos = {};;
 const CONQUEST_NODE_REWARDS = {
   skirmish:  {first:{gold:40, dust:20},  repeat:{gold:8,  dust:0}},
