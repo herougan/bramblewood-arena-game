@@ -34062,6 +34062,7 @@ ${fogHTML}
   fxHook('mapShown', conquestShaderHost(), map, document.getElementById('conquestCanvas'), progress); // map ambience, day/night, node states, coming-back moments (FX.E, 2026-10-15)
   { const arrive = ()=>{ try{ if(window.BramblewoodWorld && conquestSelectedMap === map.id) BramblewoodWorld.arrive(map, conquestShaderHost(), document.getElementById('conquestCanvas')); }catch(e){} }; if(typeof bwLateIn === 'function' && !bwLateIn(['screens'])) bwLateAll('screens').then(arrive, ()=>{}); else arrive(); } // OPT17: the map waits for no late file; 2026-11-13 (package UIFX2): the place's season, the travel beat from the last map, its ambient (bramblewood-ui-world.js)
   pl2MapViewed(); // PL2 (2026-10-25): XP won elsewhere fills here
+  if(map.id === 'mtut' && loadTutorialDone() && !loadTutorial2Done() && !adminModeEnabled && !conquestLayoutEdit) guideToTutorial2(); // 2027-01-01 (RELFIX2): a player who left before the guide spoke came back to two badges and no word
   try{ jumperArrivals(map, document.getElementById('conquestCanvas')); }catch(e){} // a jumper landing on the trail (2026-10-16)
   if(adminModeEnabled) wireMapLayoutEditor(map, body);
   if(!tutPhase && !conquestLayoutEdit && map.id !== 'm1') pzCall('pzMapMount', map, mainEl.querySelector('#conquestCanvas'), body); // 2026-12-25 (package PUZZLE2): glints and riddle stops (Map 0 has none)
@@ -37229,10 +37230,11 @@ function startTutorialMatch(stage, arrangedIds, opts){
   if(matchState.pendingLeaderId){ const m = matchState; setTimeout(()=> tutorialLeaderJoin(m), 1100); }
 }
 function guideToTutorial2(){
-  let tries = 0;
+  if(guideToTutorial2.on) return; guideToTutorial2.on = true; let tries = 0; // 2027-01-01 (RELFIX2): asked at every look at the tutorial map (renderConquest), once at a time; it waits for a window
   const go = ()=>{
-    const el = document.querySelector('.map-node[data-nodekey="tutorial2"]');
-    if(!el){ if(++tries < 12) setTimeout(go, 300); return; }
+    const el = document.querySelector('.map-node[data-nodekey="tutorial2"]'), off = matchState || currentTab !== 'play' || loadTutorial2Done() || conquestSelectedNodeKey === 'tutorial2' || (coachOpen && coachOpen.tip.id === 'go-tutorial2');
+    if(!off && (!el || storyWindowUp()) && ++tries < 60){ setTimeout(go, 300); return; }
+    guideToTutorial2.on = false; if(off || !el || storyWindowUp()) return;
     try{ showCoachTip({id:'go-tutorial2', action:true, gate:true, ring:true, text:TX('coach.tap-t-2-then-press-fight') /* 2026-10-23 (TU2): Tutorial II reads T-2 */, anchor:()=> document.querySelector('.map-node[data-nodekey="tutorial2"]')}, el); }catch(e){}
     // 2026-10-12 (10:57, user: "it should ask you to click twice. The play button should also be highlighted, out of the
     // darkness"): once Part 2 is selected, the second tap is the Fight button, lit in the spotlight.
@@ -66541,6 +66543,8 @@ function syncCommunityTabs(tab){
 function homeNextFight(){
   try{
     const p = loadConquestProgress();
+    // 2027-01-01 (RELFIX2): between the two lessons the next fight is Tutorial II. The village offered Map 0's first fight, whose road is still shut (a new player who went home after the first lesson stood before it)
+    if(loadTutorialDone() && !loadTutorial2Done() && !p.completed.some(id=> !/^mtut:/.test(id))){ const t = findConquestNode('mtut', 'tutorial2'); if(t) return {map: CONQUEST_MAPS.find(m=> m.id === 'mtut'), node: t.node, stops: [t.node], done: 0}; }
     for(const map of mainConquestMaps()){ if(!isMapUnlocked(map, p)) continue; // the road's own maps, in road order (never a side map or a daily dungeon)
       const vis = map.nodes.map((n, k)=> ({n, k})).filter(x=> x.n.kind !== 'tutorial' && isNodeVisible(map, x.n, x.k, p));
       const at = vis.findIndex(x=> !p.completed.includes(conquestNodeId(map.id, x.n.key)));
@@ -66727,12 +66731,12 @@ function villageLevel(){
 }
 function homeVillageHTML(rejoin){
   const nf = homeNextFight(), n = nf && nf.node, hour = villageNight() ? 'night' : currentTimeOfDay(); let face = '⚔️', cost = 0, can = true, act;
-  if(nf){ cost = n.virtual || n.pro ? 0 : fightEnergyCost(nf.map, n); can = currentEnergy() >= cost; face = n.icon || face;
+  if(nf){ cost = n.virtual || n.pro || n.kind === 'tutorial' ? 0 : fightEnergyCost(nf.map, n); can = currentEnergy() >= cost; face = n.icon || face;
     try{ const id = conquestDeckFree(nf.map, n) || n.pro || n.leaders || n.leaderId || LEADER_KINDS.includes(baseKind(n.kind || 'skirmish')) ? skirmishLeadersOf(n, nf.map.id)[0] || nodeShowcaseId(n) : null, d = id && getCardDefs()[id]; if(d && d.art) face = cardIcoHTML(d); }catch(e){} }
   if(rejoin) act = `<button type="button" class="vl-go" id="homeRejoinBtn">${escapeHtml(_t('Continue'))} ▶️</button>`;
   else if(nf) act = `<button type="button" class="vl-go" id="homeFightBtn" data-energy-cost="${cost}"${can ? '' : ' aria-disabled="true"'} aria-label="${escapeAttr(_t('Fight') + ' · ' + cost + '⚡')}">${escapeHtml(_t('Fight'))} ⚔️</button>`; // the cost is put on it from data-energy-cost, as on every Fight
   else act = `<button type="button" class="vl-go" data-hometab="play">${escapeHtml(_t('Play'))} ⚔️</button>`;
-  const small = rejoin ? '' : nf ? TX('ui.vl-at', {n: mapNumberOf(nf.map.id), i: nf.done + 1, m: nf.map.nodes.filter(x=> x.kind !== 'tutorial').length}) : '', name = rejoin || (nf ? n.name : 'Road');
+  const small = rejoin ? '' : nf && n.kind === 'tutorial' ? _t(nf.map.name) : nf ? TX('ui.vl-at', {n: mapNumberOf(nf.map.id), i: nf.done + 1, m: nf.map.nodes.filter(x=> x.kind !== 'tutorial').length}) : '', name = rejoin || (nf ? n.name : 'Road');
   return `<div class="vl vl-${hour}"><div class="vl-view"><div class="vl-world"></div></div><button type="button" class="vl-plate" id="vlAge" aria-haspopup="dialog">${escapeHtml(TX('ui.vl-age-' + villageState().stage))}</button>
     <section class="vl-dock" aria-label="${escapeAttr(TX('ui.uiux1c-next'))}"><span class="vl-foe" aria-hidden="true">${face}</span><p>${small ? `<small>${escapeHtml(small)}</small>` : ''}<b>${escapeHtml(name || '')}</b></p>${act}</section></div>`;
 }

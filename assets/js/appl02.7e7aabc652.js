@@ -5552,21 +5552,6 @@ function tutorialKeepSkills(st){
   const cfg = tutorialCfg || {}, k = st >= 2 ? cfg.keepSkills2 : cfg.keepSkills1;
   return Array.isArray(k) ? k : (st >= 2 ? ['swarm', 'hiveMind'] : []);
 }
-function guideToTutorial2(){
-  let tries = 0;
-  const go = ()=>{
-    const el = document.querySelector('.map-node[data-nodekey="tutorial2"]');
-    if(!el){ if(++tries < 12) setTimeout(go, 300); return; }
-    try{ showCoachTip({id:'go-tutorial2', action:true, gate:true, ring:true, text:TX('coach.tap-t-2-then-press-fight')  , anchor:()=> document.querySelector('.map-node[data-nodekey="tutorial2"]')}, el); }catch(e){}
-    let n = 0; const watch = setInterval(()=>{ n++;
-      if(matchState || currentTab !== 'play' || n > 300){ clearInterval(watch); return; }
-      const fb = document.getElementById('cnpFightBtn'), panel = document.getElementById('conquestNodePanel');
-      if(fb && panel && !panel.hidden && conquestSelectedNodeKey === 'tutorial2' && !fb.classList.contains('coach-anchor')){
-        clearInterval(watch); try{ hideCoachTip(); showCoachTip({id:'go-tutorial2b', action:true, gate:true, text:TX('coach.press-fight'), anchor:()=> document.getElementById('cnpFightBtn')}, fb); }catch(e){} }
-    }, 200);
-  };
-  setTimeout(go, 900);
-}
 function tutorialLeaderJoin(m){
   if(!m || matchState !== m || m.over || !m.pendingLeaderId) return;
   const id = m.pendingLeaderId, d = getCardDefs()[id] || {name:TX('tutorial.your-leader'), icon:'👑'};
