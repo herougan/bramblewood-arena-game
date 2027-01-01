@@ -146,7 +146,7 @@ const KICK = {art: ['🖼️', 'ui.bb1-won'], drop: ['✨', 'ui.cos2-drop'], pac
 let cur = null;
 function show(list){
   if(cur) cur.close();
-  const rank = it=> (COS2_DRAWN.has(it.category) ? 100 : 0) + COS.rank(it.rarity); // what you can see in play beats what comes later
+  const rank = it=> (cos2Shows(it) ? 100 : 0) + COS.rank(it.rarity); // what you can see in play beats what comes later
   const all = list.filter(x=> x && x.it).sort((a, b)=> rank(a.it) - rank(b.it)); if(!all.length) return Promise.resolve();
   const packs = all.filter(x=> x.kind === 'pack'), rest = all.filter(x=> x.kind !== 'pack'), many = all.length > MANY, turn = many ? (packs.length ? packs : rest.slice(-1)) : packs.concat(rest), still = !fxAtLeast('low') || reducedMotion() || !V() || !V().track, back = document.activeElement;
   const ov = document.createElement('div'); ov.className = 'modal-overlay cos2-reveal arv' + (still ? ' is-still' : ''); ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); document.body.appendChild(ov);
@@ -155,7 +155,7 @@ function show(list){
   const onKey = e=>{ if(e.key !== 'Escape') return; e.preventDefault(); e.stopPropagation(); close(); };
   const focus = s=> setTimeout(()=>{ const b = !gone && ov.querySelector(s); if(b) b.focus({preventScroll: true}); }, 30);
   const next = ()=>{ clearTimeout(tm); if(shelved) close(); else if(i + 1 < turn.length) step(); else if(many) shelf(); else close(); };
-  function step(){ if(scene) scene.stop(); const x = turn[++i], it = x.it, k = KICK[x.kind] || ['🎨', COS2_CAT_TX[it.category]], more = i + 1 < turn.length || many, tier = chest1Tier(it.rarity), later = !COS2_DRAWN.has(it.category);
+  function step(){ if(scene) scene.stop(); const x = turn[++i], it = x.it, k = KICK[x.kind] || ['🎨', COS2_CAT_TX[it.category]], more = i + 1 < turn.length || many, tier = chest1Tier(it.rarity), later = !cos2Shows(it);
     ov.style.setProperty('--cos-r', cos2RarColor(it.rarity)); ov.dataset.tier = tier; ov.setAttribute('aria-label', TX(k[1]) + ': ' + _t(it.name));
     ov.innerHTML = `<i class="arv-rays" aria-hidden="true"></i><div class="modal arv-col"><div class="cos2-reveal-kick">${k[0]} ${escapeHtml(TX(k[1]))}${turn.length > 1 ? ` <span class="arv-of">${i + 1}/${turn.length}</span>` : ''}</div>
       <div class="arv-view"><div class="arv-stage" aria-hidden="true"></div></div>
