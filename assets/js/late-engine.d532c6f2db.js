@@ -4967,6 +4967,13 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(!CARD_DEFS[id]) CARD_DEFS[id] = derivedDefs[id] = Object.assign({}, base, {id, name: (CARD_DEFS[root] || base).name + ' Crystal', attack:0, health:n, wait:0, cost:0,
       derivedFrom: root, crystalOf: root, token:true, archetypes:['Structure'], species:[], effects:{}});
     return id; }
+  const LUPUS = {atk:5, hp:10, look:'lone-grey-wolf'};
+  function lupusDefOf(v){ const debt = v === true ? 0 : Math.max(0, Number(v) || 0), id = 'lupus-wolf' + (debt ? '~' + debt : '');
+    if(!CARD_DEFS[id]) CARD_DEFS[id] = Object.assign({}, CARD_DEFS[LUPUS.look] || {}, {id, name:'Lupus', attack:LUPUS.atk, health:LUPUS.hp, wait:0, cost:0, stoneCost:0, metalCost:0, uraniumCost:0, graceCost:0, devilryCost:0, rarity:'rare',
+      levelStats:undefined, levelBonus:undefined, levelSkills:undefined, derivedFrom:undefined, token:true, lupusOf:true, lupusDebt:debt, effects:{}});
+    derivedDefs[id] = CARD_DEFS[id]; return id; }
+  function lupusDebtPaid(pl, side, card, cdef, stats, events){ const n = cdef.lupusDebt, paid = n > 0 ? payFromCastle(pl, n) : 0;
+    if(n > 0 && recordEvents && events) events.push({type:'penance', lupus:true, side, uid:card.uid, defId:card.defId, amount:n, dmg:paid}); }
   function novaBurst(players, sideOf, pid, card, n, stats, events){
     const foes = liveFoesOf(players[otherId(pid)]).filter(c=> !relictOf(c));
     if(recordEvents && events) events.push({type:'nova', side:sideOf(pid), uid:card.uid, defId:card.defId, n, hits:foes.map(c=> c.uid)});
@@ -7453,6 +7460,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         });
       }
       const nulled = !!card.nullified;
+      const turned = !!(cdef.effects && cdef.effects.lupus && !nulled && !rv && !card.cageOf);
+      if(turned){ spawns.push({pl, side, res, slot:card.slot, near:card.slot, fromUid:card.uid, defId:lupusDefOf(cdef.effects.lupus), count:1, kind:'lupus'}); ensureStat(stats, mySide, card.defId).spawnedTokens += 1; }
+      if(cdef.lupusDebt && !nulled) lupusDebtPaid(pl, mySide, card, cdef, stats, events);
       { const f = res ? null : floorAt(pl.id, card.slot), fs = sideOf(otherId(pl.id)); if(f && f.kind === 'bounty' && credit && !cdef.relicOf && [...credit].some(k=> k.split('|')[0] === fs)){
           const kp = players[otherId(pl.id)], gold = resourceInFight(players, kp.id, 'gold').use, n = gold ? addGold(kp, f.n) : addLumber(kp, f.n);
           if(recordEvents && events) events.push(gold ? {type:'gold', side:fs, amount:n, why:'bounty', fromUid:card.uid, fromDefId:card.defId, pid:pl.id, slot:card.slot} : {type:'bounty', side:fs, amount:n, fromDefId:card.defId, uid:card.uid, zone:true}); } }
@@ -7471,7 +7481,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       }
       const hasExileOnDeath = cdef.effects && Array.isArray(cdef.effects.triggers) && cdef.effects.triggers.some(t=>t.on==='onDeath' && t.do==='exile' && (!t.who || t.who==='self'));
       const zoneEntry = {defId: card.evoStack ? evoStackId(card.defId) : card.defId}; if(card.rememberSpent) zoneEntry.rememberSpent = true;   if(rv) rv.entry = zoneEntry;
-      if(card.undeadToken && !rv){ deathEv.token = true; }
+      if(turned || (card.undeadToken && !rv)){ deathEv.token = true; if(turned) deathEv.turned = true; }
       else if(hasExileOnDeath || card.hasRemovalCounter || card.forceExileZone){
         pl.exile.push(zoneEntry); pl.echoes = (pl.echoes||0) + 1;
         if(!rv) deathEv.exiled = true;
@@ -7483,18 +7493,18 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           const zi = pl.graveyard.lastIndexOf(zoneEntry); if(zi >= 0) pl.graveyard.splice(zi, 1);
           pl.hand.push({uid:uidCounter++, defId: (CARD_DEFS[zoneEntry.defId] && CARD_DEFS[zoneEntry.defId].derivedFrom) || zoneEntry.defId, boonBack:true}); deathEv.burrowed = true; boonFire(card, 'burrow', events); }
       }
-      if(card.evoStack && !rv && !card.undeadToken) evoStackToZone(pl, card, (hasExileOnDeath || card.hasRemovalCounter || card.forceExileZone) ? pl.exile : pl.graveyard);
+      if(card.evoStack && !rv && !card.undeadToken && !turned) evoStackToZone(pl, card, (hasExileOnDeath || card.hasRemovalCounter || card.forceExileZone) ? pl.exile : pl.graveyard);
       if(card.parasite && !rv){ eq2DropQ.push({nc: card.parasite, slot: card.slot, hostUid: card.uid}); card.parasite = null; }
       if(card.equipment && !rv) eqDrop(pl, card, sideOf, events);
       if(cdef.effects && cdef.effects.landslide && !nulled) fireLandslide(players, sideOf, pl.id, card, Number(cdef.effects.landslide === true ? 1 : cdef.effects.landslide)||1, stats, events);
       if(cdef.effects && cdef.effects.nova && !nulled) novaBurst(players, sideOf, pl.id, card, w2N(cdef, 'nova'), stats, events);
-      if(cdef.effects && cdef.effects.crystallise && !nulled && !card.cageOf && !rv){ const cn = w2N(cdef, 'crystallise'); if(cn > 0) spawns.push({pl, side, res, src:card, slot:card.slot, near:card.slot, fromUid:card.uid, defId:crystalDefOf(card.defId, cn), count:1, kind:'crystal'}); }
+      if(cdef.effects && cdef.effects.crystallise && !nulled && !card.cageOf && !rv && !turned){ const cn = w2N(cdef, 'crystallise'); if(cn > 0) spawns.push({pl, side, res, src:card, slot:card.slot, near:card.slot, fromUid:card.uid, defId:crystalDefOf(card.defId, cn), count:1, kind:'crystal'}); }
       if(card.curse > 0 && !nulled) curseBurst(players, sideOf, pl.id, card, stats, events);
-      if(cdef.effects && cdef.effects.relic && !nulled && !card.cageOf && !card.sacrificed && !rv) relics.push({pl, side, res, src:card, slot:card.slot, fromUid:card.uid, defId:relicDefOf(card.defId)});
+      if(cdef.effects && cdef.effects.relic && !nulled && !card.cageOf && !card.sacrificed && !rv && !turned) relics.push({pl, side, res, src:card, slot:card.slot, fromUid:card.uid, defId:relicDefOf(card.defId)});
       const killerCard = card.killedBy != null ? [p1, p2].map(p=> rowsUnitsOf(p).find(x=> x.uid === card.killedBy && x.hp > 0)).find(Boolean) || null : null;
       if(!nulled) runCustomTriggers(players, sideOf, pl.id, card, cdef, 'onDeath', stats, events, {killerCard});
-      if(!nulled && meiosisOf(cdef) > 0 && !card.cageOf && !rv) splits.push({pl, side, slot:card.slot, card, res});
-      if(!nulled && !card.cageOf && !rv && !card.sacrificed && cdef.effects){ const bid = card._condBase || card.defId;
+      if(!nulled && meiosisOf(cdef) > 0 && !card.cageOf && !rv && !turned) splits.push({pl, side, slot:card.slot, card, res});
+      if(!nulled && !card.cageOf && !rv && !turned && !card.sacrificed && cdef.effects){ const bid = card._condBase || card.defId;
         if(cdef.effects.immortal && card.immortalRound !== turnNo) eng25Deaths.push({kind:'immortal', pl, side, slot:card.slot, card, res, defId: bid});
         if(cdef.effects.hydra && (Number((CARD_DEFS[bid] || cdef).health) || 0) > 1) eng25Deaths.push({kind:'hydra', pl, side, slot:card.slot, card, res, defId: bid}); }
       const survivors = (RESERVE_ACTS ? rowsUnitsOf(pl) : [...pl.row.left, ...pl.row.center, ...pl.row.right]).filter(sc=>sc.hp>0 && sc.uid!==card.uid);

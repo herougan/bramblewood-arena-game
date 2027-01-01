@@ -1808,6 +1808,9 @@ function w2Css(){
 .sfx-w2-ember{width:7px; height:7px; border-radius:50%; background:radial-gradient(circle,#fff6c0,#ff9a2a 55%,#d8380e);}
 .sfx-w2-shout{border-radius:50%; border:3px solid rgba(255,214,90,.95); box-shadow:0 0 12px rgba(255,190,60,.6);}
 .sfx-w2-plus{font-size:20px; filter:drop-shadow(0 0 6px rgba(90,220,120,.85));}
+.sfx-w2-moon{border-radius:50%; background:radial-gradient(circle at 34% 36%,#d9d2b4 0 9%,transparent 10%),radial-gradient(circle at 66% 60%,#d9d2b4 0 13%,transparent 14%),#f6ecc8; box-shadow:0 0 0 7px rgba(246,236,200,.28),0 0 0 16px rgba(246,236,200,.12);}
+.sfx-w2-claw{width:9px; border-radius:60% 40%; background:linear-gradient(180deg,rgba(255,255,255,0),#fff 22%,#c9d4f0 70%,rgba(201,212,240,0));}
+.sfx-w2-fur{width:9px; height:5px; background:#5b6480;}
 /* the lasting looks */
 .board-card.is-bound .card-tile::after{content:''; position:absolute; inset:-4px; pointer-events:none; z-index:30; mix-blend-mode:normal; opacity:1; animation:none; transform:none; border-radius:inherit; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120' preserveAspectRatio='none'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M-4 70 C 20 56, 34 80, 56 64 S 90 50, 104 60' stroke='%23173a0c' stroke-width='9'/%3E%3Cpath d='M-4 70 C 20 56, 34 80, 56 64 S 90 50, 104 60' stroke='%234e9a2a' stroke-width='5'/%3E%3Cpath d='M-4 30 C 18 46, 40 20, 60 36 S 92 48, 104 28' stroke='%23173a0c' stroke-width='8'/%3E%3Cpath d='M-4 30 C 18 46, 40 20, 60 36 S 92 48, 104 28' stroke='%235aa832' stroke-width='4.5'/%3E%3Cpath d='M50 92 C 40 74, 72 70, 74 50 S 66 14, 84 -4' stroke='%23173a0c' stroke-width='7'/%3E%3Cpath d='M50 92 C 40 74, 72 70, 74 50 S 66 14, 84 -4' stroke='%2367b83a' stroke-width='3.8'/%3E%3C/g%3E%3Cg fill='%237cc94a' stroke='%23173a0c' stroke-width='1.2'%3E%3Cellipse cx='30' cy='66' rx='6' ry='3' transform='rotate(-30 30 66)'/%3E%3Cellipse cx='70' cy='58' rx='6' ry='3' transform='rotate(25 70 58)'/%3E%3Cellipse cx='44' cy='30' rx='5.5' ry='2.8' transform='rotate(35 44 30)'/%3E%3Cellipse cx='72' cy='22' rx='5' ry='2.6' transform='rotate(-40 72 22)'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat; filter:drop-shadow(0 2px 2px rgba(0,0,0,.55));}
 .board-card.is-bound .card-tile{filter:saturate(.8);}
@@ -1965,6 +1968,17 @@ function crystalForm(target, o){
   later(()=> ring(c.x, c.y, 'sfx-heal', c.w*1.3, 420), 380);
   g.fromTo(tileOf(target), {scale:.8, opacity:.4}, {scale:1, opacity:1, duration:.35, delay:.35, ease:'back.out(2)', clearProps:'transform,opacity', onComplete:o.onDone});
 }
+// Curse of Lupus (EXLUPUS1, 2027-01-01, owner 01-01 21:25): where the cursed creature fell, a full moon climbs out of the slot, three claws tear the dark from inside, fur flies, and the wolf
+// lands with its weight. Refers to: (a) Inscryption's cards that turn into something else before you · (b) anticipation, then follow-through (Disney's 12 principles).
+function lupusTurn(target, o){
+  o = o || {}; if(!target || !w2ready()){ call(o.onDone); return; } const g = G(), c = centre(target), d = Math.max(c.w, c.h)*1.02, m = layers(1, 'sfx-w2-moon')[0], claws = layers(3, 'sfx-w2-claw'), fur = layers(8, 'sfx-w2-fur'), tile = tileOf(target);
+  g.set(tile, {opacity:0});
+  g.set(m, {x:c.x - d/2, y:c.y - d/2 + c.h*.7, width:d, height:d, opacity:0, scale:.7});
+  g.timeline({onComplete:()=> m.remove()}).to(m, {opacity:1, scale:1, y:c.y - d/2, duration:.34, ease:'power2.out'}).to(m, {opacity:0, scale:1.35, duration:.3, ease:'power1.in'}, .62);
+  claws.forEach((k, i)=>{ g.set(k, {x:c.x + (i - 1)*c.w*.25 - 4, y:c.y - c.h*.5, height:c.h, rotation:18, scaleY:0, transformOrigin:'50% 0', opacity:1}); g.timeline({delay:.34 + i*.055, onComplete:()=> k.remove()}).to(k, {scaleY:1, duration:.09, ease:'power3.in'}).to(k, {opacity:0, duration:.2}, .14); });
+  fur.forEach((f, i)=>{ const s = i % 2 ? 1 : -1; g.set(f, {x:c.x, y:c.y, rotation:rnd(0, 180), opacity:0}); g.timeline({delay:.48 + i*.012, onComplete:()=> f.remove()}).to(f, {opacity:1, duration:.03}).to(f, {x:c.x + s*rnd(.35, .95)*c.w, y:c.y + rnd(-.5, .5)*c.h, rotation:`+=${s*200}`, duration:.42, ease:'power2.out'}, 0).to(f, {opacity:0, duration:.14}, .34); });
+  g.timeline({delay:.46, onComplete:()=>{ g.set(tile, {clearProps:'transform,opacity'}); call(o.onDone); }}).set(tile, {opacity:1, scaleX:1.3, scaleY:1.16, y:-10}).to(tile, {scaleX:1.12, scaleY:.86, y:0, duration:.1, ease:'power2.in'}).to(tile, {scaleX:1, scaleY:1, duration:.3, ease:'back.out(3)'});
+}
 // Cure: a 💊 pops over the card, and green-white sparkles lift the sickness off.
 function cure(target, o){
   o = o || {}; if(!target || !w2ready()){ call(o.onDone); return; } const g = G(), c = centre(target);
@@ -2028,7 +2042,7 @@ function poisonPop(target, n, o){
   }, i*110);
 }
 root.SkillFX.poisonPop = poisonPop;
-Object.assign(root.SkillFX, {w2Css, venomBite, toxinMark, weakenDrain, wilt, bulldozeShove, vineBind, squeeze, invincibleBlock, unveil, gasCloud, absoluteZero, trapSet, trapSnap, nova, crystalForm, cure, tauntCall, cloudShadows, healPlus});
+Object.assign(root.SkillFX, {w2Css, venomBite, toxinMark, weakenDrain, wilt, bulldozeShove, vineBind, squeeze, invincibleBlock, unveil, gasCloud, absoluteZero, trapSet, trapSnap, lupusTurn, nova, crystalForm, cure, tauntCall, cloudShadows, healPlus});
 // ---- 2026-10-17 (wave, tide, boomerang): the Wave / Awash push and the tide's sway --------------------------------------------
 //   SkillFX.waveRide(card, opts{from, dir, scale, speed, touch})   the pushed card rides a crest from its old slot (from: its old rect)
 //   SkillFX.waveBob(card, opts{dir, scale, speed, touch})          blocked both ways: it bobs as the crest rolls past and nudges `touch`

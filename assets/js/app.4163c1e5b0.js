@@ -138,7 +138,7 @@ Object.assign(SKILL_ICON, {venomous:'🦂', toxin:'☣️', weaken:'🪓', wilti
   absoluteZero:'🧊', spitfire:'🔥👄', slashBurn:'🔪🔥', trap:'🪤', predator:'🐆', prey:'🦌', nova:'🔮', crystallise:'💎', cure:'💊', mountainClimber:'🧗', taunt:'📢', atheist:'🚫✨'});;
 Object.assign(SKILL_ICON, {diurnalGrant:'☀️', nocturnalGrant:'🌙', tideGrant:'🌊', fullMoon:'🌕', fullMoonGrant:'🌕'});;
 Object.assign(SKILL_ICON, {crepuscularGrant:'🌆', rainrunnerGrant:'🌦️', loyalGrant:'🎖️', usurperGrant:'🗡️👑', transform:'🐺', ritual:'⛧'});;
-Object.assign(SKILL_ICON, {penance:'⛧🏰', bloodTithe:'⛧🩸'});;
+Object.assign(SKILL_ICON, {lupus:'🐺'  , penance:'⛧🏰', bloodTithe:'⛧🩸'});;
 SKILL_ICON.amore = '💕';;
 Object.assign(SKILL_ICON, {iceArrow:'🧊🏹', twinShot:'🏹🏹', volley:'🎯🏹', fireBolt:'🔥', acidBolt:'🧪', poisonBolt:'🐍', iceBolt:'❄️', shockBolt:'⚡', chilli:'🌶️'});;
 Object.assign(SKILL_ICON, {fencing:'🤺', fireball:'🟠', meteor:'☄️', banana:'🍌', bananarang:'🍌🪃', durian:'🌰', shield:'💠', electricity:'🔌', keenSense:'👃'});;
@@ -640,6 +640,7 @@ const PASSIVE_DEFS = [
   {key:'prey', category:'passive', label:'Prey', kind:'boolean', desc:()=>`Skittish: while an enemy Predator is on the field, it dodges half of all single-target attacks and skills, like Evasive.`},
   {key:'nova', category:'evergreen', label:'Nova', kind:'number', min:1, defaultValue:3, desc:v=>`When it dies, it bursts: every enemy unit takes ${numOr(v, 3)} magic damage.`},
   {key:'crystallise', category:'evergreen', label:'Crystallise', kind:'number', min:1, defaultValue:5, desc:v=>`When it dies, it turns into a 0/${numOr(v, 5)} crystal that holds its slot.`},
+  {key:'lupus', category:'evergreen', hidden:true, label:TX('ui.ex-k-moon'), kind:'number', min:0, desc:v=> lupusSay(v), get:e=> e.lupus},
   {key:'cure', category:'evergreen', label:'Cure', kind:'number', min:1, defaultValue:2, desc:v=>`Every upkeep, cures your most envenomed unit (itself too) of up to ${numOr(v, 2)} Poison. Toxin can't be cured.`},
   {key:'mountainClimber', category:'passive', label:'Mountain Climber', kind:'boolean', desc:()=>`Sure-footed: Frigid, Scorching, Scorched Ground, the volcano, Avalanche, Landslide and Earthquake pass it by.`},
   {key:'atheist', category:'passive', label:'Atheist', kind:'boolean', desc:()=>`Takes half damage from magic and from Devilry and Ecclesia attackers. The Leylines' burn doesn't touch it, and it is never Frightened.`},
@@ -1672,6 +1673,7 @@ Object.assign(SKILL_TEXT, {
   prey: ()=> `Evasive while an enemy Predator is on the field.`,
   nova: v=> `When it dies, every enemy unit takes ${numOr(v, 3)} magic damage.`,
   crystallise: v=> `When it dies, it becomes a 0/${numOr(v, 5)} crystal in its slot.`,
+  lupus: v=> lupusSay(v),
   cure: v=> `Every upkeep, cure ${numOr(v, 2)} Poison from your most envenomed unit.`,
   mountainClimber: ()=> `Field and terrain hazards pass it by.`,
   atheist: ()=> `Half damage from magic, Devilry and Ecclesia. Immune to the Leylines.`,
@@ -9413,12 +9415,12 @@ const rankSg = v=> (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v), rankNoteTex
 const rankPips = (n, max)=> `<span class="rank2-pips" aria-hidden="true">${Array.from({length: max || 3}, (_, i)=> `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;;
 let rankTab = 'group';;
 if(typeof window !== 'undefined') setTimeout(()=> RANK_KINDS.forEach(k=> rankFlush(k)), 20000);;
-const EXP_ICON = {fight:'⚔️', elite:'💀', event:'❓', peddler:'🛒', camp:'🔥', boss:'👑', rival:'⚔️', lab:'🧪', forge:'⚒️', altar:'🕯️', temple:'🏛️'};;
+const EXP_ICON = {fight:'⚔️', elite:'💀', event:'❓', peddler:'🛒', camp:'🔥', boss:'👑', rival:'⚔️', lab:'🧪', forge:'⚒️', altar:'🕯️', temple:'🏛️', moon:'🐺'};;
 const expSeal = (a, cls)=> `<i class="ex-seal t${a.t}${cls ? ' ' + cls : ''}" aria-hidden="true"><b>${a.icon}</b><s>${'●'.repeat(a.t)}</s></i>`;;
 try{ Object.assign(FIELD_KIND_LOOK, {exMend:['💚', 'forest'], exHardy:['🌱', 'meadow'], exArmour:['🛡️', 'alpine'], exTithe:['💰', 'forest'], exGuards:['🛡️', 'alpine'], exRaptors:['🦅', 'alpine'],
   exChill:['🥶', 'tundra'], exSting:['🌿', 'swamp'], exWetFoe:['💧', 'water']}); }catch(e){};
-const EXP_SCENE = {front: 'marena', leader: 'mdg', start: 'mtg', fight: 'marena', boss: 'm11', steps: 'm1', camp: 'cards/fire-salamander', shop: 'cards/riverside-peddler', way: 'mh', lab: 'mz', altar: 'fields/leylines', temple: 'm2-2'  , event: 'm1', map: 'mh', ten: 'm21', won: 'm21', end: 'mbs', history: 'mc', tree: 'mu', unlocks: 'mv', profile: 'my-2', card: 'my-2'};;
-const EXP_HOST = {lab: 'newt-doctor', forge: 'ore-smelter-mole', altar: 'mire-witch-heron', camp: 'fire-salamander', shop: 'riverside-peddler', temple: 'ford-giant-salamander'};;
+const EXP_SCENE = {front: 'marena', leader: 'mdg', start: 'mtg', fight: 'marena', boss: 'm11', steps: 'm1', camp: 'cards/fire-salamander', shop: 'cards/riverside-peddler', way: 'mh', lab: 'mz', altar: 'fields/leylines', moon: 'cards/full-moon', temple: 'm2-2'  , event: 'm1', map: 'mh', ten: 'm21', won: 'm21', end: 'mbs', history: 'mc', tree: 'mu', unlocks: 'mv', profile: 'my-2', card: 'my-2'};;
+const EXP_HOST = {lab: 'newt-doctor', forge: 'ore-smelter-mole', altar: 'mire-witch-heron', camp: 'fire-salamander', shop: 'riverside-peddler', temple: 'ford-giant-salamander', moon: 'alpha-howler'};;
 const expSceneUrl = k=>{ const f = EXP_SCENE[k] || 'marena'; return k === 'forge' ? 'var(--forge-art)' : `url(${artUrl(f.includes('/') ? f : 'battlefields/' + f)})`; };;
 const expIconBtn = (a, icon, label)=> `<button type="button" class="ex-x" data-ex="${a}" aria-label="${escapeAttr(label)}" title="${escapeAttr(label)}">${icon}</button>`;;
 const expSetBtn = ()=> expIconBtn('settings', '⚙️', TX('ui.exl-set'));;
@@ -9429,7 +9431,7 @@ const expHostIcon = k=>{ const d = referenceBaseDefs()[EXP_HOST[k]]; return d &&
 const expC = o=> `data-c="${escapeAttr(JSON.stringify(o))}"`;;
 const EXP_OPT_ICON = {mutate:'🧬', transmute:'🔄', clone:'👯', splice:'🧷', distil:'⚗️', catalyst:'✨', stimulant:'💉', compress:'🗜️', culture:'🧫', reagent:'🧪', stabilise:'⚓',
   temper:'🔥', hone:'🪨', reinforce:'🧱', sharpen:'📐', tech:'⚙️', refit:'🔧', strip:'🪛', enhance:'💎', anneal:'⭐', plating:'🛡️', fletch:'🏹', whet:'🔷',
-  blessing:'🌟', anoint:'💠', vigil:'🕯️', grace:'💚', bloodPrice:'🩸', offering:'🎁', tithe:'🐚', vow:'📜', devour:'🍖', drain:'🥀', essence:'🌫️', meltdown:'🫕', cook:'🍲', kindle:'🪵', drill:'🎖️', tales:'📖'};;
+  blessing:'🌟', anoint:'💠', vigil:'🕯️', grace:'💚', bloodPrice:'🩸', offering:'🎁', tithe:'🐚', vow:'📜', devour:'🍖', drain:'🥀', essence:'🌫️', meltdown:'🫕', cook:'🍲', kindle:'🪵', drill:'🎖️', tales:'📖', lupusDebt:'🩸', lupusGaunt:'🦴', lupusPrey:'🍖'};;
 let expPick = {at: '', key: null, ids: []};;
 const expNeed = (run, o)=> o.id === 'train' ? Math.min(BramblewoodRogue.EX.TRAIN, Object.keys(run.army).length) : BramblewoodRogue.OPT[o.id] ? BramblewoodRogue.OPT[o.id].need : 0;;
 const expAnswer = (run, x, ids)=>{ const n = expNeed(run, x.o); return Object.assign({pick: run.pending.k === 'camp' ? x.key : Number(x.key)}, x.o.id === 'train' || n > 1 ? {cards: ids.slice()} : n ? {card: ids[0]} : {}); };;
@@ -9440,6 +9442,9 @@ const expS = n=> n === 1 ? '' : 's';;
 const expMissionN = M=> M.n != null ? M.n : M.fight ? (M.fight.max != null ? M.fight.max : M.fight.min) : 0;;
 const expBossNode = p=>{ const m = p.foe && CONQUEST_MAPS.find(x=> x.id === p.foe.id); return (m && (m.nodes || []).find(x=> x.key === p.foe.node)) || null; };;
 const expBarHTML = (have, need)=> `<span class="ex4-bar" role="img" aria-label="${have}/${need}"><i style="width:${Math.min(100, Math.round(100 * have / Math.max(1, need)))}%"></i></span>`;;
+const EXP_SKY = {clear: '☁️', rain: '🌧️', hail: '🌨️', sun: '☀️', moon: '🌕', tide: '🌊', spring: '🌱', frost: '❄️'};;
+const expSkyHTML = (k, head)=> !EXP_SKY[k] ? '' : `<p class="ex-sky"><i aria-hidden="true">${EXP_SKY[k]}</i><span>${head ? `<small>${escapeHtml(TX('ui.sky-next'))}</small> ` : ''}<b>${escapeHtml(TX('ui.sky-' + k))}</b> <span>${escapeHtml(TX('ui.sky-' + k + '-d'))}</span></span></p>`;;
+let expWheelSeen = '';;
 let expMapOpen = false, expTouch = false, expLastScr = '', expTell = null, expLegendT = 0;;
 const expCue = (n, ...a)=>{ try{ if(SoundKit[n]) SoundKit[n](...a); }catch(e){} };;
 const EXP_CUES = {way: 'mapOpen', shop: 'merchantBell', act: 'nodeUnlock', camp: 'fireIgnite', boss: 'bossSting', won: 'achievement', end: 'nightSwell'};;
@@ -9450,6 +9455,7 @@ const expStopSay = k=> TX((['fight', 'elite', 'event', 'peddler'].includes(k) ? 
 const expStepText = n=>{ const s = BramblewoodRogue.STEPS[n - 1] || {}, k = Object.keys(s)[0], v = Array.isArray(s[k]) ? s[k][1] : Math.abs(s[k]); return TX('ui.exm-s' + n, {n: v}); };;
 try{ addEventListener('keydown', e=>{ if(e.key !== 'Shift' || e.repeat || !document.querySelector('.ex8-legend')) return; clearTimeout(expLegendT); expLegendT = setTimeout(()=> expLegend(true), 180); });
   addEventListener('keyup', e=>{ if(e.key === 'Shift'){ clearTimeout(expLegendT); expLegend(false); } }); }catch(e){};
+const expWolfDef = ()=>{ const b = referenceBaseDefs()['lone-grey-wolf'] || {}; return Object.assign({}, b, {id: 'lupus-wolf', name: 'Lupus', attack: 5, health: 10, wait: 0, cost: 0, effects: {}, levelSkills: undefined, levelStats: undefined, token: true}); };;
 let expSceneEnd = null, expMet = '';; const expPlayed = {};;
 ;;
 ;;
