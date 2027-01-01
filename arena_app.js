@@ -33574,14 +33574,18 @@ function mapBossWire(map, body, fresh){
 function mapDockNode(map, visibleFlags, fogShown){
   const sel = map.nodes.find(n=> n.key === conquestSelectedNodeKey), ok = n=> n && mapUsesSheet(map, n);
   const idx = n=> map.nodes.indexOf(n);
-  if(ok(sel) && visibleFlags[idx(sel)]) return sel;
-  const cur = fogShown.map(o=> o.n).find(n=> visibleFlags[idx(n)] && ok(n)), boss = mapBossNode(map);
-  return cur || (ok(boss) && visibleFlags[idx(boss)] ? boss : null); // 2026-12-24 (NAV6): only the boss left: his sheet (board b)
+  return ok(sel) && visibleFlags[idx(sel)] ? sel : mapNextNode(map, visibleFlags, fogShown);
+}
+function mapNextNode(map, visibleFlags, fogShown){
+  const ok = n=> n && mapUsesSheet(map, n) && visibleFlags[map.nodes.indexOf(n)], boss = mapBossNode(map);
+  return fogShown.map(o=> o.n).find(ok) || (ok(boss) ? boss : null); // 2026-12-24 (NAV6): only the boss left: his sheet (board b)
 }
 function dockKicker(map, node){ const stops = map.nodes.filter(n=> n.kind !== 'tutorial' && !(n.chance > 0) && !n.secret && !n.ambush), i = stops.indexOf(node); return i < 0 ? '' : TX('ui.uiux1d2-fightn', {n: i + 1, m: stops.length}); }
 function mapDockMount(map, body, mainEl, trailOn, fogShown, visibleFlags){
   const lay = mainEl.parentElement; if(!lay) return; lay.querySelectorAll(':scope > .map-dock').forEach(d=> d.remove());
-  if(!trailOn || matchState) return; const node = mapDockNode(map, visibleFlags, fogShown); if(!node) return;
+  if(!trailOn || matchState) return;
+  const cv = document.getElementById('conquestCanvas'), nx = mapNextNode(map, visibleFlags, fogShown), stop = cv && cv.querySelector(nx ? `.map-node[data-lkey="${CSS.escape(nx.key)}"]` : '.map-gate:not(.is-shut, .is-opening)'); if(stop) stop.classList.add('is-next'); // 2027-01-01 (VILLAGE2D): the gold ring is the next fight's only
+  const node = mapDockNode(map, visibleFlags, fogShown); if(!node) return;
   const key = node.key; lay.insertAdjacentHTML('beforeend', `<div class="map-dock" id="mapDock">${fightSheetHTML(map, node, {id: 'mapDockFight', one: true, kicker: dockKicker(map, node)})}<button type="button" class="btn ghost map-dock-details" id="mapDockDetails">${escapeHtml(_t('Details'))}</button></div>`);
   const fb = lay.querySelector('#mapDockFight'); if(fb) fb.addEventListener('click', ()=> startConquestMatch(map.id, key, {stage: true}));
   const db = lay.querySelector('#mapDockDetails'); if(db) db.addEventListener('click', ()=>{ conquestDetailsKey = key; conquestSelectedNodeKey = key; renderConquestSubTab(body); });
@@ -33835,17 +33839,6 @@ function renderConquestSubTab(body){
           return `<button type="button" data-lkey="${node.key}" aria-label="${escapeAttr(node.name + (tDone ? ', cleared' : ''))}" class="map-node kind-skirmish kind-base-skirmish kind-tutorial ${tDone?'done':'is-next'} ${node.key===conquestSelectedNodeKey?'selected':''}" style="${style}" data-nodekey="${node.key}" title="${escapeAttr(node.name)}">
             <span class="map-node-ico">${node.icon}</span><span class="map-node-code" aria-hidden="true">${skirmishCode(map.id, node.key)}</span></button>`;
         }
-        if(false){
-          // Bugfix 2026-09-30 (repeat report: "the first two skirmishes are still blank" — these
-          // tutorial marker nodes used to show ONLY a bare ✓, discarding node.icon entirely, so
-          // they read as empty circles rather than an actual place on the map). Now shows the
-          // real icon (🐦/🎓) with a small ✓ badge layered on top, same "done" badge treatment
-          // .map-node-lock already uses for the locked state right below — reads as "a specific,
-          // already-cleared place" instead of a blank dot.
-          return `<div class="map-node kind-tutorial done" style="${style}" title="${node.icon} ${node.name} — ${node.flavor||''}">
-            <span class="map-node-ico">${node.icon}</span>
-          </div>`;
-        }
         // Item #2 (2026-09-19, "missions should be locked and have a locked emoji over a
         // darkened icon unless the prerequisite is complete"): a not-yet-visible node (only
         // possible on a `sequential:true` map — see isNodeVisible) used to hide its whole
@@ -33949,7 +33942,7 @@ ${fogHTML}
   }
   // Crowded maps (2026-10-12, user: "The more skirmishes and interactibles and 'destinations' there are, the smaller all
   // these icons are. It's default from 0-6. Then it gets 5% smaller for every next thing"): 0.95^(count - 6).
-  { const cv = document.getElementById('conquestCanvas'); if(cv){ const n = cv.querySelectorAll('.map-node, .map-spot').length; cv.style.setProperty('--icon-scale', map.endless ? '1' : Math.pow(0.95, Math.max(0, n - 6)).toFixed(3)); } } // endless maps keep full-size floors
+  { const cv = document.getElementById('conquestCanvas'); if(cv){ const n = cv.querySelectorAll('.map-node, .map-spot').length; cv.style.setProperty('--icon-scale', map.endless ? '1' : Math.max(.84, Math.pow(0.95, Math.max(0, n - 6))).toFixed(3)); } } // endless maps keep full-size floors; 2027-01-01 (VILLAGE2D): never under 40 px on a phone
   startMapMovers(document.getElementById('conquestCanvas'), map, genDecor);
   try{ const cv = document.getElementById('conquestCanvas'); [1000, 2000].forEach(t=> setTimeout(()=>{ if(cv.isConnected){ cv.classList.add('spots-still'); spreadMapSpots(cv); mapLandmarksOffStops(cv); void cv.offsetWidth; cv.classList.remove('spots-still'); } }, t)); }catch(e){} // 2026-12-25 (BATCHFIX2): no slide while placing, or the second pass measures a stop where it no longer is // 2026-12-24 (NAV6): after the label fit, stops that share a corner stand apart and landmarks keep off fights and the fog note; twice, both settle late
   try{ startMapAdornments(document.getElementById('conquestCanvas'), map); }catch(e){}
@@ -66532,7 +66525,8 @@ function villageGo(k, el){
   if(matchState && !matchState.over) return; const S = villageState(); try{ SoundKit.woodKnock(); }catch(e){}
   if(S.at[k] !== 1){ (S.lit[k] || VL[k].go)(); return; }
   if(S.won.includes(k)){ if(!el && featureUnlocked(VL[k].spot)) VL[k].go(); else villageSheet('open:' + k); } // the bar goes in; the plot goes up first
-  else{ if(el) denyShake(el); showToast(TX('toast.that-opens-up-later-keep-pushing')); }
+  else if(el){ el.classList.add('is-shown'); setTimeout(()=> el.classList.remove('is-shown'), 2500); denyShake(el); } // 2027-01-01 (VILLAGE2D): a locked plot says its name when touched
+  else showToast(TX('toast.that-opens-up-later-keep-pushing'));
 }
 // the other door: a place met on the road (waySpot's last button) goes up in the village, then you go in. False: not a place of the village, or it stands
 let villageDoorK = '', villageLost = 0; // villageLost: -1 a fight was just lost or left; then the visit (tabSwitchSeq) on which nothing plays (rule 6)

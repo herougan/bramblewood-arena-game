@@ -1051,9 +1051,7 @@ function swapEligibleDef(d){ return !!(d && !d.token && !d.test && !d.hero && !d
 function mapDockNode(map, visibleFlags, fogShown){
   const sel = map.nodes.find(n=> n.key === conquestSelectedNodeKey), ok = n=> n && mapUsesSheet(map, n);
   const idx = n=> map.nodes.indexOf(n);
-  if(ok(sel) && visibleFlags[idx(sel)]) return sel;
-  const cur = fogShown.map(o=> o.n).find(n=> visibleFlags[idx(n)] && ok(n)), boss = mapBossNode(map);
-  return cur || (ok(boss) && visibleFlags[idx(boss)] ? boss : null);
+  return ok(sel) && visibleFlags[idx(sel)] ? sel : mapNextNode(map, visibleFlags, fogShown);
 }
 function renderConquestSubTab(body){
   if(body && !body.isConnected) return;
@@ -1215,11 +1213,6 @@ function renderConquestSubTab(body){
           return `<button type="button" data-lkey="${node.key}" aria-label="${escapeAttr(node.name + (tDone ? ', cleared' : ''))}" class="map-node kind-skirmish kind-base-skirmish kind-tutorial ${tDone?'done':'is-next'} ${node.key===conquestSelectedNodeKey?'selected':''}" style="${style}" data-nodekey="${node.key}" title="${escapeAttr(node.name)}">
             <span class="map-node-ico">${node.icon}</span><span class="map-node-code" aria-hidden="true">${skirmishCode(map.id, node.key)}</span></button>`;
         }
-        if(false){
-          return `<div class="map-node kind-tutorial done" style="${style}" title="${node.icon} ${node.name} — ${node.flavor||''}">
-            <span class="map-node-ico">${node.icon}</span>
-          </div>`;
-        }
         if(!visible){
           const ambLock = ambushLocksNode(map, node);
           const gate = ambLock ? AMBUSH_AT : tutSideNodeGated(map, node) ? tutSideGateFightCode(node) : '', gateTxt = ambLock ? TX('ui.map-ambush-blocks') : gate ? `Defeat ${gate} to unlock this` : '';
@@ -1293,7 +1286,7 @@ ${fogHTML}
     const selChip = listEl.querySelector('.conquest-map-item.selected');
     if(selChip && listEl.scrollWidth > listEl.clientWidth) listEl.scrollTo({left: selChip.offsetLeft - (listEl.clientWidth - selChip.offsetWidth)/2, behavior:'smooth'});
   }
-  { const cv = document.getElementById('conquestCanvas'); if(cv){ const n = cv.querySelectorAll('.map-node, .map-spot').length; cv.style.setProperty('--icon-scale', map.endless ? '1' : Math.pow(0.95, Math.max(0, n - 6)).toFixed(3)); } }
+  { const cv = document.getElementById('conquestCanvas'); if(cv){ const n = cv.querySelectorAll('.map-node, .map-spot').length; cv.style.setProperty('--icon-scale', map.endless ? '1' : Math.max(.84, Math.pow(0.95, Math.max(0, n - 6))).toFixed(3)); } }
   startMapMovers(document.getElementById('conquestCanvas'), map, genDecor);
   try{ const cv = document.getElementById('conquestCanvas'); [1000, 2000].forEach(t=> setTimeout(()=>{ if(cv.isConnected){ cv.classList.add('spots-still'); spreadMapSpots(cv); mapLandmarksOffStops(cv); void cv.offsetWidth; cv.classList.remove('spots-still'); } }, t)); }catch(e){}
   try{ startMapAdornments(document.getElementById('conquestCanvas'), map); }catch(e){}
