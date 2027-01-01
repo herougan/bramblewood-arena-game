@@ -4704,6 +4704,20 @@
    "updated": "2027-01-01T11:18:01",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "OPT24",
+   "kind": "package",
+   "branch": "opt24-m",
+   "worktree": "/home/claude/wt-opt24-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T12:18:29",
+   "updated": "2027-01-01T12:18:29",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

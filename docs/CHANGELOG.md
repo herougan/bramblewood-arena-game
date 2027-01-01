@@ -8,6 +8,13 @@
 - **Players:** Escape closes the road's "Tap T-2" guide at once (it had no button for 12 s and Escape did nothing). It comes back with the next visit to the road, not with the next tap, and no longer stays on the screen over the village or another fight.
 - **Tests:** `firsthour2b` checks all three. `a11y1208` had met that guide in its fight. `dungeonq1` waits for the second half of the German words before it goes offline (OPT19, OPT21).
 - **Code:** `guideToTutorial2` and the A11Y1208 Escape handler in `arena_app.js`.
+## 2027-01-01 Package OPT24: the forced reads of a fight's redraw are not the cost (ledger C5)
+- **Players:** no change. Nothing built: taking the reading features out altogether saved under 6% of the redraws.
+- **Code:** `tools/perf/redraw.js --stub`, and the turn's whole main thread, layout and style time.
+
+## 2027-01-01 Package OPT23: keeping fight tiles over a redraw does not pay (ledger C5)
+- **Players:** no change. Keeping the tiles that did not change was built and measured; a turn's redraw was no faster, so it was left out.
+- **Code:** `tools/perf/redraw.js` (what a fight's redraws cost, tiles kept). Numbers: `docs/perf/ledger.md` row C5.
 
 ## 2027-01-01 Package EXMODES2: the Wilds tuned (simulations only)
 - **Players:** the first act of the Wilds is a little harder, its later steps much less steep, and the Legate sets out with the War Banner (was the Purse). Steps come in a new order and make elites and bosses hardier, no longer stronger.
