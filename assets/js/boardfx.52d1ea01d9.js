@@ -2404,7 +2404,7 @@ M.onEvent = function(ev, env){
     else if(ev.kind === 'sk2BerryEat'){ const t = el(ev.attUid), to = el(ev.targetUid); if(t){ snd('berryMunch'); tick(()=> M.berryEat(t, to, o)); } }
   }
 };
-const vr2Ground = m=>{ const h = document.getElementById('battlefieldEl'); if(h && M.fieldGround && (h.querySelector(':scope > .vr2-ground') || (m && m._vr2Field))) M.fieldGround(h, m && m._vr2Field && fieldOf(m) === m._vr2Field ? m._vr2Field : null); };
+const vr2Ground = m=>{ if(m && m._vr2Wait > performance.now()) return; const h = document.getElementById('battlefieldEl'); if(h && M.fieldGround && (h.querySelector(':scope > .vr2-ground') || (m && m._vr2Field))) M.fieldGround(h, m && m._vr2Field && fieldOf(m) === m._vr2Field ? m._vr2Field : null); };
 M.hooks.matchUI = (m, env)=>{ vr2Ground(m); return fieldSync(m, env); };
 const CAGED = new WeakSet();
 M.hooks.boardRendered = (m, env)=>{

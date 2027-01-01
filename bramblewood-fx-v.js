@@ -2438,7 +2438,7 @@ M.onEvent = function(ev, env){
   }
 };
 // The weather layer follows every fight render (FX.B's darkness and field layers ride the same hooks); gone on the results.
-const vr2Ground = m=>{ const h = document.getElementById('battlefieldEl'); if(h && M.fieldGround && (h.querySelector(':scope > .vr2-ground') || (m && m._vr2Field))) M.fieldGround(h, m && m._vr2Field && fieldOf(m) === m._vr2Field ? m._vr2Field : null); }; // VFXRUN2: the played field's patches stay while it lasts
+const vr2Ground = m=>{ if(m && m._vr2Wait > performance.now()) return; const h = document.getElementById('battlefieldEl'); if(h && M.fieldGround && (h.querySelector(':scope > .vr2-ground') || (m && m._vr2Field))) M.fieldGround(h, m && m._vr2Field && fieldOf(m) === m._vr2Field ? m._vr2Field : null); }; // VFXRUN2: the played field's patches stay while it lasts
 M.hooks.matchUI = (m, env)=>{ vr2Ground(m); return fieldSync(m, env); };
 const CAGED = new WeakSet();
 M.hooks.boardRendered = (m, env)=>{
