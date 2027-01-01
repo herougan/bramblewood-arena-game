@@ -9429,7 +9429,7 @@
   #view-forge .forge-chip{min-height:44px;} #view-forge .forge-toolbar .forge-chips{gap:3px;} #view-forge .forge-toolbar .ib-icons{gap:0;}
   #view-forge .forge-chip.on{color:var(--accent-ink);}
   #view-forge .forge-toolbar .ib-btn{width:40px; height:40px;} /* 2026-12-25 (BATCHFIX2): one height with the All / Ready chips */
-  #view-forge .stamina-panel{background:none; border:0; box-shadow:none; color:var(--ink);}
+  #view-forge .stamina-panel{border:0; box-shadow:none;}
   .fg-tags{display:flex; flex-wrap:wrap; gap:6px 8px; justify-content:center; align-items:center;}
   .fg-tag{display:inline-flex; align-items:center; gap:4px; padding:3px 9px 3px 16px; min-height:26px; background:#efe2bd; color:#2a1c08; border-right:6px solid var(--band); border-radius:2px 5px 5px 2px; clip-path:polygon(9px 0, 100% 0, 100% 100%, 9px 100%, 0 50%); font:800 14px 'Baloo 2',system-ui,sans-serif; position:relative;}
   .fg-tag i{font-style:normal;} .fg-tag::before{content:''; position:absolute; left:7px; top:50%; width:4px; height:4px; margin-top:-2px; border-radius:50%; background:#2b2320;}
@@ -9457,6 +9457,27 @@
   .forge-glow{position:absolute; left:50%; bottom:18px; width:220px; height:120px; transform:translateX(-50%); background:radial-gradient(ellipse at 50% 80%, rgba(255,140,50,.35), transparent 70%); pointer-events:none; transition:opacity .3s; opacity:.6;}
   .anvil-art{position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; margin:0 auto; width:180px;}
   .forge-anvil-empty{padding:12px 4px 4px;} .forge-anvil-empty p{color:var(--ink-muted); margin:12px 0 10px;}
+  /* 2027-01-01 (package FORGE3): the anvil is dark until a card lies on it, then it glows; one gold button; the night tint stays outside */
+  body.in-forge #atmoTint{display:none;}
+  .forge-anvil{scroll-margin-top:90px;}
+  .forge-anvil-empty .anvil-art{filter:brightness(.5) saturate(.4);}
+  #view-forge .forge-anvil-empty .fg3-ask{color:#fbecd6; font:800 22px 'Baloo 2',system-ui,sans-serif; margin:8px 0;}
+  #view-forge .forge-anvil-empty .btn{min-height:44px;}
+  @media (max-width:560px){ .forge-anvil-empty{display:grid; grid-template-columns:104px minmax(0,1fr); align-items:center; justify-items:center; column-gap:10px; padding:0;} .forge-anvil-empty .anvil-art{grid-row:1 / 3; width:104px; height:84px;} #view-forge .forge-anvil-empty .fg3-ask{margin:0 0 4px;} }
+  .anvil-stage .anvil-art{filter:drop-shadow(0 0 10px rgba(255,150,40,.95)) drop-shadow(0 0 26px rgba(255,100,20,.7));}
+  .anvil-stage .forge-preview-wrap{margin-bottom:-22px;}
+  .anvil-stage .forge-glow{opacity:1; width:300px; height:200px; bottom:-10px; background:radial-gradient(ellipse at 50% 55%, rgba(255,190,80,.75), rgba(255,110,30,.35) 45%, transparent 70%); animation:fg3Heat .6s ease-out;}
+  @keyframes fg3Heat{from{opacity:0;}}
+  @media (prefers-reduced-motion: reduce){ .anvil-stage .forge-glow{animation:none;} }
+  .fg3-step{font-size:.8em; color:#ffd58a; white-space:nowrap;}
+  #view-forge .forge-anvil .forge-stats{font-size:24px;}
+  #view-forge .forge-anvil .forge-act{min-height:48px; background:linear-gradient(180deg,#f8d374,#dc9c3c); color:#2a1c08; border-color:#ffe3a0;}
+  #view-forge .forge-anvil .forge-act[aria-disabled="true"]{background:#5a4a33; color:#f4e6c8; border-color:#8a7552; opacity:1;}
+  #view-forge .forge-mode.res3-forge-locked{opacity:1; flex-flow:row wrap; justify-content:center; align-content:center; column-gap:3px; color:#f0dfbd !important; border:1px dashed rgba(240,223,189,.5);}
+  #view-forge .res3-forge-locked > img:first-child{flex:0 0 100%; height:19px; object-fit:contain;}
+  #view-forge .forge-upgrade{background:#f1e2bc !important; border:0; color:#2a1c08; text-shadow:none;}
+  #view-forge .forge-upgrade :is(b, small, .fu-gate){color:#2a1c08 !important;}
+  #view-forge .stamina-panel{background:rgba(22,12,5,.9); border-radius:12px; padding:10px 14px; color:#fbecd6;}
   .forge-hammer{position:absolute; top:6px; left:50%; font-size:46px; z-index:4; opacity:0; transform-origin:85% 85%; pointer-events:none; filter:drop-shadow(0 4px 4px rgba(0,0,0,.4));}
   .anvil-stage.is-hot .card-tile{filter:sepia(.6) saturate(2.2) hue-rotate(-18deg) brightness(1.15); box-shadow:0 0 0 3px rgba(255,140,40,.9), 0 0 28px 6px rgba(255,110,30,.7); transition:filter .35s, box-shadow .35s;}
   .anvil-stage.is-hot .forge-glow{opacity:1; animation:forgeFlicker .18s steps(2) infinite;}
@@ -9575,7 +9596,6 @@
     #view-deck .char-card{flex:0 0 138px; min-width:138px; scroll-snap-align:start;}
     #view-deck .char-card .castle-picker-tile{width:96px;}
     /* Forge: the card list comes first until a card is picked */
-    .forge-anvil:not(:has(.anvil-stage)){order:2;}
   }
   /* Home: Quests and Community read as real buttons, not disabled ghosts over the painting */
   .home-extras .btn.ghost.home-menu-btn-small{background:rgba(250,240,220,.92); color:#3a2a18; border:1px solid rgba(120,80,30,.45); box-shadow:0 4px 12px rgba(0,0,0,.25);}
@@ -13336,7 +13356,7 @@ body.pg-has-ds2 #cardPop{z-index:9100 !important;} /* 2026-11-12 (package PERF3)
   .hatch-nests{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:30px 4px; padding:0 0 30px;}
   .hay-nest{position:relative; width:64px; height:62px; border:0; padding:0; background:none; font:inherit; color:inherit; cursor:default; display:flex; align-items:center; justify-content:center;}
   .hay-nest .hay{position:absolute; inset:0; background:url(art/areas/nest.png) center/contain no-repeat; image-rendering:pixelated; filter:drop-shadow(0 8px 8px rgba(0,0,0,.55));}
-  .hay-nest.is-hero{order:-1; flex:0 0 100%; height:clamp(190px, 30vh, 300px); margin-bottom:20px;}
+  .hay-nest.is-hero{order:-1; flex:0 0 100%; height:clamp(170px, 24vh, 300px); margin-bottom:20px;}
   .hay-nest .nest-thing{position:relative; font-size:22px; animation:eggWobble 3.2s ease-in-out infinite;}
   .hay-nest.is-hero .nest-thing{font-size:clamp(56px, 10vh, 80px);}
   .nest-pic{width:1.7em; height:1.7em; object-fit:cover; image-rendering:pixelated; border-radius:50%; vertical-align:middle; box-shadow:0 0 0 2px rgba(255,248,225,.9); background:#fff7de;} /* BGROLL1: tentative art 2026-12-15 */
@@ -13352,6 +13372,12 @@ body.pg-has-ds2 #cardPop{z-index:9100 !important;} /* 2026-11-12 (package PERF3)
   .hay-nest.is-empty .hay{filter:brightness(.6) saturate(.5);}
   .hay-nest .nest-plus{position:absolute; display:grid; place-items:center; width:46%; aspect-ratio:1; max-width:110px; border-radius:50%; background:rgba(30,20,10,.92); font-size:22px;}
   .hay-nest.is-hero .nest-plus{font-size:52px;}
+  /* 2027-01-01 (package FORGE3): what is growing and what can go in; a ready one is the loudest thing on the page */
+  .nest-say{order:-1; flex:0 0 100%; display:flex; flex-direction:column; align-items:center; gap:2px; margin:-14px 0 0; padding:6px 12px; border-radius:12px; background:rgba(40,28,14,.92); color:#fff3d6; text-align:center; font-size:13px;}
+  .nest-say b{font:800 16px 'Baloo 2',system-ui,sans-serif;}
+  .hay-nest.is-hero.is-ready .nest-thing{border-radius:50%; box-shadow:0 0 0 5px #ffd76a, 0 0 44px 20px rgba(255,205,80,.9);}
+  .hay-nest.is-hero.is-ready .nest-time{font-size:24px; box-shadow:0 0 22px 6px rgba(255,205,80,.8);}
+  .ne-wallet .cur-label{font-size:12px;}
   .hay-nest.is-hero.is-empty .nest-time, .hay-nest.is-ready .nest-time{background:#e9b44c; color:#3a2a14;}
   /* 2026-10-16: nests not built yet (NEST_UNLOCKS); 2026-11-05 (package UI21, FIX8-3): a locked nest is a shadow */
   .hay-nest.is-locked{width:44px; height:44px; cursor:pointer;}

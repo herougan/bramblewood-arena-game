@@ -7805,5 +7805,13 @@
  "The Burrowing Owl waits in Ambush. Which wolves still stand after the round?": "穴小鴞在伏擊。回合結束後哪些狼還站著？",
  "A Water Bolt flies before the swing: two hits a turn. The middle can be clear before they are ready.": "水彈在揮擊之前飛出：一回合打中兩次。在它們準備好之前，中間就能清空。",
  "Bleed adds up with every bite and hurts the enemy on its own turn. Start in the first round.": "流血隨每次叮咬疊加，並在敵人自己的回合傷到它。第一回合就開始。",
- "Sleep Powder falls on those it reaches. Asleep, the archer misses its turn: that is the round you need.": "催眠粉會落在夠得著的敵人身上。射手睡著就錯過它的回合，這正是你需要的一回合。"
+ "Sleep Powder falls on those it reaches. Asleep, the archer misses its turn: that is the round you need.": "催眠粉會落在夠得著的敵人身上。射手睡著就錯過它的回合，這正是你需要的一回合。",
+ "Same numbers at this level.": "本級數值不變。",
+ "Same numbers for now. They rise at Lv {n}.": "數值暫時不變，{n}級時提升。",
+ "A rescued baby": "獲救的幼崽",
+ "{name} is ready": "{name}好了",
+ "{name} is growing": "{name}正在成長",
+ "An empty nest": "空巢",
+ "You can put in: 🥚 {e} · 🌱 {y}": "可放入：🥚 {e} · 🌱 {y}",
+ "Eggs come from the road, babies from fights.": "蛋在路上找，幼崽在戰鬥後救。"
 }
