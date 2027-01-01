@@ -7972,5 +7972,19 @@
  "Hold to see all {n}": "Tieni premuto: vedi tutti e {n}",
  "{name} has gone quiet": "{name} non risponde",
  "Their phone may be asleep. The fight goes on when they are back.": "Forse il telefono è in pausa. Si riprende quando torna.",
- "Keep waiting": "Continua ad aspettare"
+ "Keep waiting": "Continua ad aspettare",
+ "Next fight, with a twist?": "Prossima sfida, con una sorpresa?",
+ "Swap decks": "Scambio di mazzi",
+ "You play theirs, they play yours.": "Tu usi il suo, lui il tuo.",
+ "Tiny brambles": "Mini rovi",
+ "Both start at half Health.": "Entrambi a metà Salute.",
+ "Bees!": "Api!",
+ "Each side starts with a {card}.": "Ogni lato inizia con: {card}.",
+ "{name} has picked. And you?": "{name} ha scelto. E tu?",
+ "Picked! Waiting for {name}…": "Scelto! In attesa di {name}…",
+ "{name} wants to play again!": "{name} vuole giocare ancora!",
+ "{name} has left.": "{name} è andato via.",
+ "You both picked it!": "L'avete scelto entrambi!",
+ "The coin has spoken.": "La moneta ha deciso.",
+ "High five!": "Batti cinque!"
 }

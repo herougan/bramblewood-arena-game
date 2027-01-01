@@ -7086,6 +7086,9 @@ const SoundKit = (()=>{
       if(id === 'hello'){ n(523, 0.09, 0.2); n(784, 0.14, 0.31); } else if(id === 'gg'){ n(523, 0.08, 0.2); n(659, 0.08, 0.3); n(784, 0.18, 0.4); }
       else if(id === 'wow') sweep(420 * k, 1050 * k, 0.26, 'triangle', v, 0.2); else if(id === 'laugh') [0, 1, 2, 3].forEach(i=> n(i % 2 ? 620 : 740, 0.05, 0.2 + i * 0.09));
       else if(id === 'think'){ n(392, 0.14, 0.2); n(440, 0.22, 0.42, v * 0.8); } else sweep(520 * k, 250 * k, 0.28, 'triangle', v, 0.2); },
+    // 2027-01-02 (MULTI2): a paw goes up; two paws meet (the slap, then a small chord that climbs with each clap in a row)
+    pawUp(rival){ sweep(rival ? 300 : 380, rival ? 560 : 720, 0.12, 'triangle', 0.05); },
+    highFive(n){ const k = Math.pow(1.122, Math.min(4, n || 0)); noise(0.018, 0.16); fnoise(0.09, 0.14, {type:'bandpass', freq:1700, freqEnd:700, q:0.9, attack:0.001}); tone(150, 0.08, 'sine', 0.12); [659, 831, 988, 1319].forEach((f, i)=> tone(f * k, 0.24, 'triangle', 0.045, 0.05 + i * 0.05)); },
     woodKnock(){ noise(0.03,0.09); tone(260,0.05,'sine',0.09); tone(180,0.08,'sine',0.06,0.035); },
     // ---- 2026-10-10 SFX batch (user: "Continue building our sfx ... library") ----
     // Shield Call: a heavy shield thuds into the mud, then rings.
@@ -21056,6 +21059,7 @@ function startLiveRankedMatch(cfg){
   if(cfg.role==='host'){
     engine.draw(players[1], 3, 'A', stats, []);
     engine.draw(players[2], 3, 'B', stats, []);
+    duelTwistBoard(cfg.twist, engine, players, sideOf, stats); // MULTI2
   }
   storyBeforeFight(); // 2026-12-18 (STORYSAFE1): every way into a fight closes the stage (and the dock's lines) first
   matchState = {
@@ -21064,7 +21068,7 @@ function startLiveRankedMatch(cfg){
     leaderDefId:null, leaderUid:null, // leader-summon isn't wired up for a real 2-player match yet — see module header, limitation #4
     liveMatchId: cfg.matchId, liveRole: cfg.role, liveMySeat: cfg.mySeat, liveNetSeat: cfg.netSeat, liveOpponentId: cfg.oppId,
     liveOpponentRating: cfg.oppRating, liveOpponentName: cfg.oppName, liveReplaying: false,
-    liveFriendly: !!cfg.friendly, duel: cfg.duel || null /* MULTI1: a fight by link, no row on the server */, battleMode: cfg.battleMode || Registry.defaultBattleMode(), standard: !!cfg.standard,
+    liveFriendly: !!cfg.friendly, duel: cfg.duel || null /* MULTI1: a fight by link, no row on the server */, twist: cfg.twist || '', battleMode: cfg.battleMode || Registry.defaultBattleMode(), standard: !!cfg.standard,
   };
   liveReportCancel(); // 2026-12-09 (package SECDB1-CLIENT): a new match drops the last one's pending result retry
   lastBoardSig = {1:null, 2:null};
@@ -21094,6 +21098,8 @@ function liveMatchChannel(matchId){
   ch.on('broadcast', {event:'intent'}, ({payload})=>{ replayLiveIntent(netClean(payload)); }); // SECREV2 (2026-12-16): cleaned, see netClean
   ch.on('broadcast', {event:'state'}, ({payload})=>{ applyLiveStateSnapshot(netClean(payload)); });
   ch.on('broadcast', {event:'round'}, ({payload})=>{ liveRoundIn(netClean(payload)); }); // MULTI2 (2027-01-02)
+  ch.on('broadcast', {event:'next'}, ({payload})=>{ duelNextIn(netClean(payload)); }); // MULTI2: what a friend wants after the fight
+  ch.on('broadcast', {event:'five'}, ({payload})=>{ fiveIn(netClean(payload), 'foe'); }); // MULTI2
   ch.on('broadcast', {event:'abandon'}, ()=>{ handlePeerAbandoned(); });
   ch.on('broadcast', {event:'beat'}, ()=>{ duelSeen = Date.now(); }); // MULTI1 (2027-01-02)
   ch.on('broadcast', {event:'emote'}, ({payload})=>{ const m = matchState; if(m && m.mode === 'liveRanked') castleEmoteIn(m.liveMySeat === 1 ? 'B' : 'A', netClean(payload)); }); // MULTI1 (2027-01-02)
@@ -21226,7 +21232,7 @@ function handlePeerAbandoned(){
   renderPlay(); duelAfter(); // MULTI1
 }
 function leaveLiveMatch(){
-  const m = matchState;
+  const m = matchState; duelNextBye(m); // MULTI2
   if(m && m.mode==='liveRanked' && !m.over){
     if(liveMatchSub) liveMatchSub.send({type:'broadcast', event:'abandon', payload:{}});
     // SECREV3 (2026-12-16): leaving after the other side reported a result this board never reached disputes it (abandoning gave them the win)
@@ -32856,7 +32862,7 @@ function gdRewardsShow(){
     <h2 class="wl-title">${escapeHtml(title)} ${rank}</h2>
     <p class="winloss-reason">${escapeHtml(TX('ui.ar3-floor', {n: (fe.idx | 0) + 1, total}))} · ${escapeHtml(gdFloorName(fe.idx | 0))} · ${escapeHtml(TX('ui.coop2-dealt', {n: p.dealt || 0}))}</p>${dungeon1PayLineHTML(p)}
     ${rewards}
-    ${more && !S.isHost ? `<p class="gd-note">${escapeHtml(TX('ui.ar3-wait-host-next'))}</p>` : ''}
+    ${more && !S.isHost ? `<p class="gd-note">${escapeHtml(TX('ui.ar3-wait-host-next'))}</p>` : ''}${more ? '' : fiveHTML(fiveCoop()) /* MULTI2 */}
     <div class="winloss-actions">${next}<button type="button" class="btn ${next ? '' : 'primary'} big" data-gd-rw="collect">${escapeHtml(TX('results.raid-claim-collect'))}</button></div></div>`;
   document.body.appendChild(ov);
   ov.addEventListener('click', e=>{ const b = e.target.closest('[data-gd-rw]'); if(!b) return; const a = b.dataset.gdRw; gdRewardsClose(); if(a === 'next' && GD.s) GD.s.nextFloor(); });
@@ -32870,7 +32876,7 @@ function gdEndHTML(){
   const cards = GD.paid.filter(p=> p.card).map(p=> `<p class="gd-note">🃏 ${escapeHtml(TX('ui.coop2-card-drop', {name: gdNameOf(gdDefOf(p.card))}))}</p>`).join('');
   return gdHeadHTML(`👥 ${escapeHtml(gdThemedName(GD.typeId))}`, gdKindLine()) + `<div class="gd-panel ${all ? 'is-won' : 'is-lost'}" role="status"><h3>${all ? '👑' : '🌊'} ${escapeHtml(all ? TX('ui.dungeon1-run-cleared', {name: gdThemedName(GD.typeId)}) : TX('ui.ar3-run-over'))}</h3>
     <p class="gd-panel-sub">${escapeHtml(TX('ui.ar3-floors-cleared', {n: cleared, total}))} ${ranks}</p>${GD.s && GD.s.room ? `<p class="gd-note gd-party">${escapeHtml(TX('ui.dq-party', {names: GD.s.room.seats.map((x, i)=> gdSeatName(i)).join(', ')}))}</p>` : '' /* DUNGEONQ1: CPU companions are named as such */}${dungeon1PayLineHTML(GD.paid[GD.paid.length - 1] || {})}
-    ${sum.gold || sum.dust ? `<div class="gd-chest"><span>${escapeHtml(TX('ui.ar3-chests-total'))}</span><b>${CURRENCY_META.gold.glyph} ${sum.gold}</b><b>${CURRENCY_META.dust.glyph} ${sum.dust}</b></div>` : ''}${cards}
+    ${sum.gold || sum.dust ? `<div class="gd-chest"><span>${escapeHtml(TX('ui.ar3-chests-total'))}</span><b>${CURRENCY_META.gold.glyph} ${sum.gold}</b><b>${CURRENCY_META.dust.glyph} ${sum.dust}</b></div>` : ''}${cards}${fiveHTML(fiveCoop()) /* MULTI2 */}
     <button type="button" class="btn primary" data-gd-act="close">${escapeHtml(TX('ui.ui3-back-arena'))}</button></div>`; // 2026-10-29 (UI3, S9): it leads to the Arena's Co-op pane now
 }
 function gdWireOverlay(ov){
@@ -45326,7 +45332,7 @@ function matchCastleTileHTML(charDef, hp, maxHp, hqSide, sideLabel){
     liveHp: hp,
     ownHealth: def.health != null ? def.health : maxHp, armorRow: armorRowHTML(castleArmorNow(hqSide), 0, 0, 0), // CARDSTAT2
     sideLabel: sideLabel,
-    extraClass: 'match-castle-tile' + (def.id === 'raid-castles' || def.raidMerged ? ' raid-castles' : '') // raidMerged: "<your castle> & Co." (2026-10-18)
+    extraClass: 'match-castle-tile' + (matchState && matchState.twist === 'tiny' ? ' m2-tiny' : '') /* MULTI2 */ + (def.id === 'raid-castles' || def.raidMerged ? ' raid-castles' : '') // raidMerged: "<your castle> & Co." (2026-10-18)
       // 2026-10-24 (package BV, owner 19:30: "post-battle analysis must not show the castle back at 0 HP, it stays gone"): once the match
       // is over, a bramble at 0 Health is drawn fallen (gone into the ground, its spot left empty) on every redraw of the board.
       + (castleFallenNow(hqSide, hp) ? ' castle-fallen' : ''),
@@ -45682,7 +45688,7 @@ function renderMatchUI(){
         ${m.proFight ? `<p class="wl-pro-note">🏆 ${escapeHtml(TX('ui.pro-result', {key: m.proFight}))}</p>` : m.refDeck ? `<p class="wl-pro-note">🎯 ${escapeHtml(TX('ui.pref-result', {name: m.refDeck.label || ''}))}</p>` : '' /* 2026-10-24 (package PRO); 2026-10-25 (PREF): a reference-set fight */}${m.towerRefunded ? `<p class="wl-raiders wl-tower-refund">${escapeHtml(TX('results.tower-refunded', {n: m.towerRefunded}))}</p>` : ''}${m.towerReplay && m.winner===1 ? `<p class="wl-tower-replay">${escapeHtml(TX('results.tower-replay'))}</p>` : '' /* 2026-10-18 (package Z) */}
         ${m.dungeonOutcome && m.dungeonOutcome.lost ? `<p class="wl-raiders wl-dkey-lost">${TX('results.dungeon-climb-resets', {floor: m.dungeonOutcome.floor, best: m.dungeonOutcome.best}) /* 2026-10-18 (package DK): the key was used at the start either way */}</p>` : '' /* 2026-10-16: the key is gone, back to floor 1 */}
         ${m.mode==='rogue' ? expResultRunHTML(m) /* 2026-12-25 (EXSHELL1, CRIT1-5): a run's match says what it did to the run */ : (!isPc && !isTutorial && m.winner===2) ? lossTipHTML(m) + defeatQuoteHTML(m) : ''}
-        <div class="winloss-actions">
+        ${m.duel ? duelNextHTML(m) : '' /* MULTI2 */}<div class="winloss-actions">
           ${nextBattleButtonHTML(m)}
           <button class="btn ${(m.nextBattle || m.openedMap) && m.winner===1 && !isTutorial ? '' : 'primary'} big" id="wlPrimaryBtn" ${playAgainEnergyAttrs(m)}>${isTutorial?(m.winner===1?((m.tutorialStage||1)>=2 ? 'Claim Rewards' : (m.tutorialReplay || m.adminTest) ? 'Part 2 ▶' : loadTutorialDone() ? 'Back to the map' : 'Claim Rewards'):'Try Again'):m.mode==='rogue'?escapeHtml(TX('ui.ui27-continue')) /* ROGUE4: back to the run, never the same fight again */:isDungeon?(m.dungeonRunComplete?'Claim Rewards':(m.dungeonRunFailed?'Return to Arena':'Next Fight')):((!isPc && m.winner===2)?'↻ Try again':'↻ Play again') + (m.mode==='pvp' ? ' <small class="wl-cost wl-ticket" title="Costs one PvP ticket">−1 🎟️</small>' : m.mode==='conquest' && m.winner!==1 && m.conquestNode && freeRetry(m.conquestNode.mapId, {key: m.conquestNode.nodeId}) ? ' <small class="wl-cost">Free</small>' /* FIRSTHOUR1 */ : '')}</button>
           ${m.mode==='conquest' && !isTutorial && !(m.openedMap && m.winner===1) /* 2026-12-30 (NAVMAP2): Next is that button then */ ? `<button class="btn ghost" id="uxgMapBtn">${escapeHtml(_t('Back to the map'))}</button>` /* 2026-12-08 (UXG): the only way back was the corner ✕ */ : ''}
@@ -45917,7 +45923,7 @@ function renderMatchUI(){
       // plain Quick Battle against the default deck. It now builds a fresh fight on the same raid part (raidReplayPart: the raid's current
       // def and state, new allies, its tickets / Energy paid as the part's own button pays them); an Online Raid boss goes back to its tab.
       if(mode==='raidOffline'){ const again = raidReplayPart(m); playSubTab = 'raid'; endMatch(); if(again){ holdPacksForReplay(); again(); } return; }
-      if(mode==='liveRanked'){ const d = m.duel, fr = m.liveFriendly; endMatch(); if(d) duelAgain(d); else if(fr) switchTab('friends'); else findLiveRankedMatch(); return; } // MULTI1 (2027-01-02): it began a fight against the computer under the live mode's name
+      if(mode==='liveRanked'){ const d = m.duel, fr = m.liveFriendly; if(d) return duelNextPlain(m); endMatch(); if(fr) switchTab('friends'); else findLiveRankedMatch(); return; } // MULTI1 (2027-01-02): it began a fight against the computer under the live mode's name
       endMatch(); holdPacksForReplay(); if(mode==='sandbox') startSandboxMatch(); else startMatch(mode);
     });
     const wlBackBtn = document.getElementById('wlBackBtn'); if(wlBackBtn) wlBackBtn.addEventListener('click', ()=>{ m.winModalDismissed = true; renderMatchUI(); });
@@ -56703,7 +56709,7 @@ function raidersTookHTML(m){
 // Ranked 1v1 Live (#277): the results' rating line. 2026-12-09 (package SECDB1-CLIENT): from the server's answer to either player's report
 // (liveReportAnswer sets the fields and redraws .live-result when the answer comes); while it waits, or when disputed, a short line says so.
 function liveResultHTML(m){
-  if(m.mode!=='liveRanked') return '';
+  if(m.mode!=='liveRanked' || m.duel) return '';
   const note = m.liveResultNote === 'waiting' ? 'results.secdb1-waiting' : m.liveResultNote === 'disputed' ? 'results.secdb1-disputed' : null;
   return `<div class="winloss-conquest-rewards live-result">${m.liveRankAfter ? `
       <span class="hud-pill" role="status">${escapeHtml(TX('ui.rank2-live'))}</span>
@@ -75098,7 +75104,7 @@ function castleEmoteIn(side, p, name){
   return castleEmoteShow(side, {e: p.e, who: Object.prototype.hasOwnProperty.call(CASTLE_CAST, p.who) ? p.who : 'courier', skin: CASTLE_EMOTE_SKIN[p.skin] === p.e ? p.skin : '', name});
 }
 function castleEmoteNet(msg){ // a shared dungeon's room channel: an ally's, out of the castle you hold together
-  const m = matchState; if(!msg || msg.t !== 'emote' || !m || !m.coop) return; castleEmoteIn('A', msg, String(gdNameOfPeer(msg.from)).slice(0, 24)); }
+  const m = matchState; if(msg && msg.t === 'five') return fiveIn(msg, msg.from); /* MULTI2 */ if(!msg || msg.t !== 'emote' || !m || !m.coop) return; castleEmoteIn('A', msg, String(gdNameOfPeer(msg.from)).slice(0, 24)); }
 function castleEmoteShow(side, o){
   const tile = hqTileEl(side), e = castleEmoteOf(o.e); if(!tile || !e || document.hidden) return false;
   const r = tile.getBoundingClientRect(); if(!r.width || r.bottom < 0 || r.top > innerHeight) return false;
@@ -75157,7 +75163,7 @@ function duelLentDeck(seed){ const defs = gdDefs(); for(let i = 0; i < 40; i++){
 function duelStop(){ const D = DUEL; if(!D) return; clearInterval(D.timer); if(D.net){ if(D.host && D.state === 'wait') try{ D.net.send({t:'gone', from: D.me}); }catch(e){} try{ D.net.close(); }catch(e){} } DUEL = null; document.querySelectorAll('.m1-duel').forEach(x=> x.remove()); }
 function duelOpen(o){ // {code, from} joins; nothing: asks
   o = o || {}; if(!CoopM) return; if(matchState && !matchState.over){ showToast(TX('ui.multi1-in-fight'), 'warn'); return; } duelStop();
-  DUEL = {host: !o.code, code: o.code || duelMyCode(), from: o.from || '', net: null, state: o.code && !o.go ? 'ask' : 'wait', t0: Date.now(), me: 'd' + Math.random().toString(36).slice(2, 12) /* new each time: the last fight's channel still answers its own friend for 20 s, and a quick Play again got the old fight back */, peer: null, timer: null};
+  DUEL = {host: !o.code, code: o.code || duelMyCode(), from: o.from || '', twist: duelTwistOf(o.twist), last: o.last || null, net: null, state: o.code && !o.go ? 'ask' : 'wait', t0: Date.now(), me: 'd' + Math.random().toString(36).slice(2, 12) /* new each time: the last fight's channel still answers its own friend for 20 s, and a quick Play again got the old fight back */, peer: null, timer: null};
   if(DUEL.state === 'wait') duelListen(); duelRender(); }
 async function duelListen(){
   const D = DUEL; if(!D) return; D.state = 'wait'; D.t0 = Date.now(); gdDefs(); duelDropOld(); clearInterval(D.timer); if(D.net){ try{ D.net.close(); }catch(e){} D.net = null; }
@@ -75178,11 +75184,12 @@ function duelMsg(msg){
     const p = msg.peer && typeof msg.peer === 'object' ? msg.peer : {}, me = duelMe(), lent = !!(p.lent || me.lent || !duelDeckOk(p.deck || {}, p.leader || null)), seed = (Math.random() * 1e9) >>> 0;
     const you = {who: p.who, name: String(p.name || TX('ui.multi1-guest')).slice(0, 24), deck: lent ? duelLentDeck(seed) : p.deck, leader: lent ? null : p.leader || null, character: Object.prototype.hasOwnProperty.call(CHARACTER_DEFS, p.character) ? p.character : 'castle'};
     const mine = {who: me.who, name: me.name, deck: lent ? duelLentDeck(seed + 1e6) : me.deck, leader: lent ? null : me.leader, character: me.character};
-    D.peer = msg.from; D.answer = {t:'go', from: D.me, to: msg.from, id: 'link-' + D.code + '-' + seed.toString(36), hash: GD.defsHash, lent, host: mine, you};
-    D.net.send(D.answer); return duelStart(D, D.answer.id, mine, you, lent); }
+    const L = D.last, swap = D.twist === 'swap' && L && L.name === you.name; if(swap){ Object.assign(mine, L.foe); Object.assign(you, L.me); } else if(D.twist === 'swap') D.twist = ''; // MULTI2: the decks of the fight before, the other way round
+    D.peer = msg.from; D.answer = {t:'go', from: D.me, to: msg.from, id: 'link-' + D.code + '-' + seed.toString(36), hash: GD.defsHash, lent: lent && !swap, twist: D.twist, host: mine, you};
+    D.net.send(D.answer); return duelStart(D, D.answer.id, mine, you, D.answer.lent); }
   if(!D.host && msg.to === D.me){
     if(msg.t === 'no'){ D.state = msg.why === 'version' ? 'version' : 'taken'; return duelRender(); }
-    if(msg.t === 'go' && msg.host && msg.you && /^link-[A-Z0-9]{4,6}-[a-z0-9]{1,9}$/.test(msg.id) && D.state !== 'go') return duelStart(D, msg.id, msg.you, msg.host, !!msg.lent); }
+    if(msg.t === 'go' && msg.host && msg.you && /^link-[A-Z0-9]{4,6}-[a-z0-9]{1,9}$/.test(msg.id) && D.state !== 'go'){ D.twist = duelTwistOf(msg.twist); return duelStart(D, msg.id, msg.you, msg.host, !!msg.lent); } }
   if(!D.host && msg.t === 'gone' && D.state !== 'go'){ D.state = 'slow'; duelRender(); }
 }
 // both are here: a beat to see it, then the live match. The host's channel stays open a little longer and repeats its answer if the friend missed it.
@@ -75195,7 +75202,7 @@ function duelStart(D, id, me, foe, lent){
     try{ document.querySelectorAll('#factionScreen, .faction-screen').forEach(x=>{ x.hidden = true; }); }catch(e){}
     standardMatchActive = true; _stdDefsCache = null; duelStart.on = true;
     startLiveRankedMatch({standard: true, friendly: true, battleMode: Registry.defaultBattleMode(), matchId: id, role: D.host ? 'host' : 'peer', mySeat: D.host ? 1 : 2, oppId: null, oppRating: 1500, oppName: D.foe,
-      myDeck: me.deck, myCharacter: me.character, oppDeck: foe.deck || {}, oppCharacter: foe.character, oppLeader: foe.leader || null, duel: {code: D.code, host: D.host, from: D.foe}}); if(!matchState) return; duelWatch(matchState); switchTab('play'); // after the fight is there: the tutorial's gate lets a fight by link through
+      myDeck: me.deck, myCharacter: me.character, oppDeck: foe.deck || {}, oppCharacter: foe.character, oppLeader: foe.leader || null, twist: D.twist, duel: {code: D.code, host: D.host, from: D.foe, who: D.who, last: D.host ? {name: D.foe, me: {deck: me.deck, leader: me.leader || null}, foe: {deck: foe.deck, leader: foe.leader || null}} : null}}); if(!matchState) return; duelWatch(matchState); switchTab('play'); // after the fight is there: the tutorial's gate lets a fight by link through
     if(lent) showToast(TX('ui.multi1-lent'), 'ok');
   }, 1100);
 }
@@ -75209,16 +75216,16 @@ function duelWatch(m){
     bwChoice({title: TX('ui.multi1-quiet', {name: m.liveOpponentName}), body: TX('ui.multi1-quiet-2'), choices: [{key:'leave', label: TX('ui.ar3-leave'), primary: true}, {key:'stay', label: TX('ui.multi1-wait'), ghost: true}]}).then(k=>{ box = null; if(matchState !== m || m.over) return; if(k === 'leave') endMatch(); else duelSeen = Date.now(); });
     box = [...document.querySelectorAll('.bw-text-dialog')].pop();
   }, 5000); }
-function duelAgain(d){ duelOpen(d.host ? {} : {code: d.code, from: d.from, go: true}); }
+function duelAgain(d, twist){ duelOpen(d.host ? {twist, last: d.last} : {code: d.code, from: d.from, go: true}); }
 function duelAfter(){ if(!duelStart.on) return; duelStart.on = false; if(!loadTutorialDone()) switchTab('home'); if(duelStart.splash && !DUEL){ duelStart.splash = false; if(!(myProfile && myProfile.name)) showLoginScreen(); } } // a newcomer's front screen waits behind the fight
 function duelRender(){
   const D = DUEL; if(!D) return; let w = document.querySelector('.m1-duel'); if(!w){ w = document.createElement('div'); w.className = 'm1-duel'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); document.body.appendChild(w); }
   const castle = (who, name, cls)=> `<div class="m1-duel-side ${cls}"><span class="m1-duel-castle"><img src="${(CHARACTER_DEFS[cls === 'is-me' ? myCharacterId : 'castle'] || CHARACTER_DEFS.castle).art}" alt=""></span>${who ? `<img class="m1-duel-who" src="${castleCastSrc(who)}" alt="">` : ''}<b translate="no">${escapeHtml(name)}</b></div>`;
-  const says = {ask: '', wait: TX(D.host ? 'ui.multi1-waiting' : 'ui.multi1-joining'), slow: TX('ui.multi1-slow'), go: TX('ui.multi1-found'), taken: TX('ui.multi1-taken'), version: TX('ui.multi1-version'), offline: TX('ui.dq-offline'), noserver: TX('ui.dq-noserver')}[D.state];
+  const says = {ask: '', wait: TX(D.host ? 'ui.multi1-waiting' : 'ui.multi1-joining'), slow: TX('ui.multi1-slow'), go: D.twist ? TX('ui.multi2-' + D.twist) : TX('ui.multi1-found'), taken: TX('ui.multi1-taken'), version: TX('ui.multi1-version'), offline: TX('ui.dq-offline'), noserver: TX('ui.dq-noserver')}[D.state];
   const title = D.host ? TX('ui.multi1-friend') : D.from ? TX('ui.multi1-asks', {name: D.from}) : TX('ui.multi1-asks-anon'), bad = ['taken', 'version', 'offline', 'noserver'].includes(D.state), foe = D.state === 'go' ? D.foe : D.from || '?';
   w.setAttribute('aria-label', title); w.dataset.state = D.state;
   w.innerHTML = `<div class="m1-duel-back" data-duel="x"></div><div class="panel m1-duel-box"><button type="button" class="pl2-coop-x" data-duel="x" aria-label="${escapeAttr(_t('Close'))}">✕</button><h3>${escapeHtml(title)}</h3>
-    <div class="m1-duel-field">${castle(castleMyCast(), duelName(), 'is-me')}<span class="m1-duel-mid" aria-hidden="true">${D.state === 'go' ? '⚔️' : '<i></i><i></i><i></i>'}</span>${castle(D.state === 'go' ? D.who : '', foe, D.state === 'go' ? 'is-here' : 'is-away')}</div>
+    <div class="m1-duel-field">${castle(castleMyCast(), duelName(), 'is-me')}<span class="m1-duel-mid" aria-hidden="true">${D.state === 'go' ? (D.twist ? DUEL_TWISTS[D.twist] : '⚔️') : '<i></i><i></i><i></i>'}</span>${castle(D.state === 'go' ? D.who : '', foe, D.state === 'go' ? 'is-here' : 'is-away')}</div>
     ${says ? `<p class="m1-duel-say${bad ? ' is-bad' : ''}" role="status">${escapeHtml(says)}</p>` : ''}
     ${D.state === 'ask' ? `<button type="button" class="btn primary big" data-duel="fight">⚔️ ${escapeHtml(_t('Fight'))}</button>${hasPlayedBefore() ? '' : `<ol class="m1-duel-how"><li>${escapeHtml(TX('ui.multi1-how-1'))}</li><li>${escapeHtml(TX('ui.multi1-how-2'))}</li><li>${escapeHtml(TX('ui.multi1-how-3'))}</li></ol>`}`
       : D.host && !bad && D.state !== 'go' ? `<button type="button" class="btn primary big" data-duel="send">🔗 ${escapeHtml(TX('ui.multi1-send'))}</button><div class="m1-duel-code" aria-label="${escapeAttr(TX('ui.multi1-code', {code: D.code}))}" translate="no">${[...D.code].map(c=> `<span>${c}</span>`).join('')}</div>
@@ -75234,10 +75241,80 @@ async function duelShare(){ const D = DUEL; if(!D) return; const url = duelUrl(D
 document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('[data-duel]'); if(!b) return; const k = b.dataset.duel;
   if(k === 'open') return duelOpen(); if(!DUEL) return; if(k === 'x') return duelStop(); if(k === 'send') return duelShare(); if(k === 'reload') return bwCleanReload();
   if(k === 'fight' || k === 'retry'){ duelListen(); duelRender(); } });
-window.addEventListener('pagehide', ()=>{ const m = matchState; if(m && m.duel && !m.over) try{ liveMatchSub.send({type:'broadcast', event:'abandon', payload:{}}); }catch(e){} }); // a closed page tells the friend
+window.addEventListener('pagehide', ()=>{ const m = matchState; if(m && m.duel && !m.over) try{ liveMatchSub.send({type:'broadcast', event:'abandon', payload:{}}); }catch(e){} duelNextBye(m); }); // a closed page tells the friend
 document.addEventListener('visibilitychange', ()=>{ const m = matchState; if(document.hidden && m && m._peerRound) m._peerRound.asked = 9, livePeerDone(m); /* MULTI2: nobody is looking: the board alone */ if(document.hidden || !m || m.mode !== 'liveRanked' || m.over) return; duelSeen = Date.now(); if(m.liveRole === 'peer') p3SendLook(liveMatchSub, false); }); // back from another app: the host sends the board again
 if(duelAsked) setTimeout(()=>{ if(duelAsked.bad) showToast(TX('ui.multi1-badlink'), 'warn'); else duelOpen(duelAsked); }, 0);
 // MULTI1:END
+// MULTI2:BEGIN (tests/multi2-2027-01-02.js)
+// 2027-01-02 (package MULTI2, owner 02:53: "how to make multiplayer more engaging"). Nothing here is stored, paid or counted. Knowledge: docs/knowledge/multiplayer.md, part 2.
+// Part 1, the next fight: after a fight by link each picks one of three twists (unseen until both have); the same one is the next fight, two different ones are settled
+// by a coin both see fall: each page adds the two numbers the players drew, so neither decides it. Play again stays one tap and beats a pick. The host's page deals the twist.
+const DUEL_TWISTS = {swap: '🔄', tiny: '🏰', bee: '🐝'}, DUEL_BEE = 'bee-drone';
+function duelTwistOf(k){ return Object.prototype.hasOwnProperty.call(DUEL_TWISTS, k) ? k : ''; }
+function duelTwistBoard(k, engine, players, sideOf, stats){
+  if(k === 'tiny') [1, 2].forEach(i=>{ const h = players[i].hq; h.hp = h.maxHp = Math.max(1, Math.ceil(h.maxHp / 2)); });
+  if(k === 'bee') [1, 2].forEach(i=> engine.debugSpawnCard(players, sideOf, i, DUEL_BEE, 'center', stats, [])); }
+function duelNextOf(m){ return m._next || (m._next = {mine: null, foe: null, gone: false, done: false, at: 0}); }
+function duelNextSend(m, k){ const N = duelNextOf(m); N.at = Date.now(); try{ liveMatchSub.send({type:'broadcast', event:'next', payload: k ? {k} : {k: N.mine.k, n: N.mine.n, seen: !!N.foe}}); }catch(e){} }
+function duelNextPick(k){
+  const m = matchState, N = m && m.duel && m.over && duelNextOf(m); if(!N || N.mine || N.done || N.gone || !duelTwistOf(k)) return;
+  N.mine = {k, n: Math.floor(Math.random() * 1e6)}; duelNextSend(m); try{ SoundKit.cardFlip ? SoundKit.cardFlip() : SoundKit.woodKnock(); }catch(e){} duelNextPaint(m);
+  const t = setInterval(()=>{ if(matchState !== m || N.done || N.gone) return clearInterval(t); duelNextSend(m); }, 2500); duelNextTry(m); }
+function duelNextIn(p){
+  const m = matchState, N = m && m.duel && p && duelNextOf(m); if(!N || N.done) { if(N && N.mine && p && !p.seen && Date.now() - N.at > 900) duelNextSend(m); return; }
+  if(p.k === 'bye'){ if(!N.gone){ N.gone = true; duelNextPaint(m); } return; } if(p.k !== 'again' && !duelTwistOf(p.k)) return;
+  if(!N.foe || (p.k === 'again' && N.foe.k !== 'again')){ N.gone = false; N.foe = {k: p.k, n: Number.isInteger(p.n) ? Math.abs(p.n) % 1e6 : 0}; duelNextPaint(m); }
+  if(N.mine && !p.seen && Date.now() - N.at > 900) duelNextSend(m); duelNextTry(m); }
+// both have said what they want: the same, the coin, or a plain fight when one of them tapped Play again
+function duelNextTry(m){
+  const N = duelNextOf(m); if(N.done || !N.mine || !N.foe || !m.over) return; N.done = true; duelNextSend(m);
+  const a = m.duel.host ? N.mine : N.foe, b = m.duel.host ? N.foe : N.mine, plain = N.foe.k === 'again', same = a.k === b.k, k = plain ? '' : same ? a.k : ((a.n + b.n) % 2 ? b : a).k, go = ()=>{ if(matchState !== m) return; const d = m.duel; m._nextGo = true; endMatch(); duelAgain(d, k); };
+  if(plain) return go(); duelCoin(N.mine.k, N.foe.k, k, same, go); }
+function duelCoin(mine, foe, k, same, go){ // the Expedition's coin (.ex8-coin), a twist on each face
+  const still = reducedMotion() || !fxAtLeast('low'), ov = document.createElement('div'); ov.className = 'ex8-coin m2-coin' + (still ? ' still' : ''); ov.setAttribute('role', 'status');
+  ov.innerHTML = `<div class="ex8-disc ${k === mine ? 'me' : 'foe'}"><i>${DUEL_TWISTS[mine]}</i><i>${DUEL_TWISTS[foe]}</i></div><p>${escapeHtml(TX('ui.multi2-' + k))}<small>${escapeHtml(TX(same ? 'ui.multi2-same' : 'ui.multi2-coin'))}</small></p>`;
+  document.body.appendChild(ov); try{ SoundKit.coinRegister && SoundKit.coinRegister(); }catch(e){} setTimeout(()=>{ try{ SoundKit.shieldDrop(); }catch(e){} }, still ? 0 : 1050); setTimeout(()=>{ ov.remove(); go(); }, still ? 1400 : 2300); }
+function duelNextPlain(m){ const d = m.duel; if(duelNextOf(m).done) return; duelNextSend(m, 'again'); m._nextGo = true; endMatch(); duelAgain(d); }
+function duelNextBye(m){ if(m && m.duel && m.over && !m._nextGo && liveMatchSub) duelNextSend(m, 'bye'); }
+function duelNextHTML(m){
+  const N = duelNextOf(m), name = m.liveOpponentName, again = !!N.foe && N.foe.k === 'again', say = N.gone ? 'gone' : again ? 'ready' : N.mine ? 'wait' : N.foe ? 'picked' : '', bee = gdNameOf(getCardDefs()[DUEL_BEE]);
+  return `<div class="m2-next${again ? ' is-ready' : ''}">${N.gone ? '' : fiveHTML({key: m, who: m.duel.who, name, send: o=> liveMatchSub && liveMatchSub.send({type:'broadcast', event:'five', payload: o})})}
+    ${N.gone || again ? '' : `<p class="m2-next-h">${escapeHtml(TX('ui.multi2-next'))}</p><div class="m2-twists">${Object.keys(DUEL_TWISTS).map(k=> `<button type="button" class="m2-twist${N.mine ? N.mine.k === k ? ' is-mine' : ' is-off' : ''}" data-m2="${k}" aria-pressed="${!!N.mine && N.mine.k === k}"${N.mine ? ' disabled' : ''}><i aria-hidden="true">${DUEL_TWISTS[k]}</i><b>${escapeHtml(TX('ui.multi2-' + k))}</b><small>${escapeHtml(TX('ui.multi2-' + k + '-d', {card: bee}))}</small></button>`).join('')}</div>`}
+    <p class="m2-next-say" role="status">${say ? escapeHtml(TX('ui.multi2-' + say, {name})) : ''}</p></div>`; }
+function duelNextPaint(m){ const el = matchState === m && document.querySelector('.m2-next'); if(!el) return; const f = el.contains(document.activeElement); el.outerHTML = duelNextHTML(m); if(f){ const b = document.querySelector('.m2-twist:not([disabled])') || document.getElementById('wlPrimaryBtn'); if(b) b.focus({preventScroll: true}); } }
+
+// Part 2, the high five: a fight by link or a shared dungeon is over, both creatures stand there; a tap lifts your paw for two seconds, and if the other's goes up in
+// that time they clap. Left hanging, it sinks; try again. A CPU companion always answers. With Castle emotes off or the rival muted there is none.
+const FIVE_MS = 2000, FIVE_FUR = {frog:['#79b341','#dfeaa6'], beetle:['#46557a','#a9bbe0'], hedgehog:['#b98a5a','#f3d5b5'], traveller:['#8d6c4a','#e6c39c'], 'thistle-baron':['#6a6674','#d9c3c8'], otternarian:['#8b5e3c','#e8c19a'], shieldback:['#7f8f4c','#dbe0a4'], vesper:['#7c5cae','#dcc6f2'], 'raider-otter':['#8b5e3c','#e8c19a'], 'smoke-raccoon':['#71757f','#d3c6c4'],
+  'harp-seal-pup':['#e9e7e1','#a79a92'], 'snow-ermine':['#f4f1e8','#e0aba4'], 'prospector-mole':['#55495a','#e6aaa6'], 'salvager-hermit-crab':['#cf5632','#f5bb95'], 'courier-pigeon':['#8f9aac','#e19a84'], courier:['#b88d60','#f2d3ae']};
+const FIVE_PAW = ['....##.##....', '....##.##....', '##..##.##..##', '##..##.##..##', '##.#######.##', '.###########.', '.###ooooo###.', '.##ooooooo##.', '.###ooooo###.', '..#########..', '...#######...', '...#######...', '...#######...'];
+let FIVE = null; // {key, up, foeUp, clap, n, who, name, send, cpu}
+function fivePaw(who){ const at = (x, y)=> (FIVE_PAW[y] || '')[x] || '.', px = (x, y)=> `M${x + 1} ${y + 1}h1v1h-1z`, d = {'#': '', o: '', k: ''};
+  for(let y = -1; y <= FIVE_PAW.length - 1; y++) for(let x = -1; x <= 13; x++){ const c = at(x, y); if(c !== '.') d[c] += px(x, y); else if([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b])=> at(x + a, y + b) !== '.')) d.k += px(x, y); }
+  const f = FIVE_FUR[who] || FIVE_FUR.courier; return `<svg viewBox="0 0 15 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#2a1a10" d="${d.k}"/><path fill="${f[0]}" d="${d['#']}"/><path fill="${f[1]}" d="${d.o}"/></svg>`; }
+function fiveHTML(o){
+  if(!o || !castleEmotesOn()) return ''; if(!FIVE || FIVE.key !== o.key) FIVE = {key: o.key, up: 0, foeUp: 0, clap: 0, n: 0}; if(!FIVE.met) Object.assign(FIVE, {who: o.who, name: o.name}); Object.assign(FIVE, {send: o.send, cpu: !!o.cpu});
+  const now = Date.now(), up = at=> at > FIVE.clap && now - at < FIVE_MS ? ' is-up' : '', fig = who=> `<span class="m2-paw">${fivePaw(who)}</span><img src="${castleCastSrc(Object.prototype.hasOwnProperty.call(CASTLE_CAST, who) ? who : 'courier')}" alt="">`, t = TX('ui.multi2-five');
+  return `<div class="m2-five"><button type="button" class="m2-f is-me${up(FIVE.up)}" data-m2="five" aria-label="${escapeAttr(t)}">${fig(castleMyCast())}</button><button type="button" class="m2-five-say" data-m2="five" tabindex="-1" aria-hidden="true">✋ ${escapeHtml(t)}</button><span class="m2-f is-foe${up(FIVE.foeUp)}">${fig(FIVE.who)}<b translate="no">${escapeHtml(FIVE.name || '')}</b></span></div>`; }
+// a shared dungeon's partner: the first person of the party, else its first CPU companion; whoever lifts a paw takes the place
+function fiveCoop(){ const S = GD.s, r = S && S.room; if(!r || !S.me) return null; const all = r.seats.map((x, i)=> ({x, i})).filter(q=> q.x && q.x.peerId !== S.me.peerId && (q.x.cpu || q.x.connected !== false)), q = all.find(a=> !a.x.cpu) || all[0];
+  return q && {key: S, who: castleCastOfCard(q.x.leader) || (q.x.cpu ? 'smoke-raccoon' : 'courier'), name: String(gdSeatName(q.i)).slice(0, 24), cpu: !!q.x.cpu, send: o=> GD.net && GD.net.send(Object.assign({t:'five', from: S.me.peerId}, o))}; }
+const fiveEls = ()=> [...document.querySelectorAll('.m2-five')], fiveSet = (side, c)=> fiveEls().forEach(e=>{ const f = e.querySelector('.m2-f.' + side); if(f){ f.classList.remove('is-up', 'is-hang'); if(c){ void f.offsetWidth; f.classList.add(c); } } e.classList.toggle('is-busy', !!e.querySelector('.is-up')); });
+function fiveUp(side){ const F = FIVE, k = side === 'is-me' ? 'up' : 'foeUp', at = F[k] = Date.now(); fiveSet(side, 'is-up'); try{ SoundKit.pawUp(side === 'is-foe'); }catch(e){} setTimeout(()=>{ if(FIVE !== F || F[k] !== at || F.clap >= at) return; fiveSet(side, 'is-hang'); if(k === 'up') try{ SoundKit.castleEmote('oops'); }catch(e){} }, FIVE_MS); }
+function fiveTap(){ const F = FIVE, now = Date.now(); if(!F || now - F.up < 350 || now - F.clap < 700) return; const met = now - F.foeUp <= FIVE_MS && F.foeUp > F.clap; fiveUp('is-me'); try{ F.send(Object.assign({who: castleMyCast()}, met ? {clap: true} : {})); }catch(e){} if(met) return fiveClap();
+  if(F.cpu) setTimeout(()=>{ if(FIVE === F && F.up === now){ fiveUp('is-foe'); setTimeout(()=>{ if(FIVE === F) fiveClap(); }, 220); } }, 350 + Math.random() * 500); }
+function fiveIn(p, from){
+  const F = FIVE, now = Date.now(); if(!F || !p || !fiveEls().length || castleEmoteMuted() || !castleEmotesOn() || now - (F.inAt || 0) < 300 || (p.clap && now - F.clap < 1500)) return; F.inAt = now;
+  if(from !== 'foe'){ const r = GD.s && GD.s.room, i = r ? r.seats.findIndex(x=> x && x.peerId === from) : -1; if(i < 0 || F.key !== GD.s) return; F.name = String(gdSeatName(i)).slice(0, 24); F.cpu = false; F.met = true; }
+  if(Object.prototype.hasOwnProperty.call(CASTLE_CAST, p.who) && (p.who !== F.who || from !== 'foe')){ F.who = p.who; fiveEls().forEach(e=>{ const f = e.querySelector('.is-foe'); f.querySelector('.m2-paw').innerHTML = fivePaw(F.who); f.querySelector('img').src = castleCastSrc(F.who); f.querySelector('b').textContent = F.name || ''; }); }
+  const mine = F.up > F.clap && now - F.up <= (p.clap ? 6000 : FIVE_MS); fiveUp('is-foe'); if(mine){ if(!p.clap) try{ F.send({who: castleMyCast(), clap: true}); }catch(e){} fiveClap(); } } // a clap they saw is a clap here too, however slow the line
+function fiveClap(){
+  const F = FIVE, now = Date.now(); if(now - F.clap < 400) return; F.clap = now; F.n = now - (F.last || 0) < 6000 ? F.n + 1 : 1; F.last = now; const big = Math.min(3, F.n), still = reducedMotion() || !fxAtLeast('low');
+  fiveEls().forEach(e=>{ e.querySelectorAll('.m2-f').forEach(f=> f.classList.remove('is-up', 'is-hang')); e.classList.remove('is-clap'); void e.offsetWidth; e.classList.add('is-clap'); e.classList.toggle('is-still', still); e.style.setProperty('--big', (1 + big * .12).toFixed(2));
+    const b = document.createElement('span'); b.className = 'm2-burst'; b.setAttribute('aria-hidden', 'true'); b.innerHTML = Array.from({length: 8 + big * 2}, (_, i, n = 8 + big * 2)=> `<i style="--a:${Math.round(i * 360 / n)}deg;--d:${(i % 2 ? 46 : 66) + big * 8}px">${['⭐', '✨', '🍂'][i % 3]}</i>`).join(''); e.appendChild(b); setTimeout(()=>{ b.remove(); if(FIVE === F && F.clap === now) e.classList.remove('is-clap'); }, 950); });
+  try{ SoundKit.highFive(F.n - 1); }catch(e){} try{ navigator.vibrate && navigator.vibrate(22); }catch(e){} }
+document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('[data-m2]'); if(!b) return; e.preventDefault(); e.stopPropagation(); b.dataset.m2 === 'five' ? fiveTap() : duelNextPick(b.dataset.m2); }, true);
+// MULTI2:END
 
 /* ---- Voice barks (2026-10-16, user: "Okay to samples. Add more samples to our heroic and above cards." and "I like the animal
    crossing style babble."; the proposal in docs/field-effects-and-map-gaps-2026-10-15.md §5) ----

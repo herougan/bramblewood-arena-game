@@ -7972,5 +7972,19 @@
  "Hold to see all {n}": "長押しで{n}個すべて見る",
  "{name} has gone quiet": "{name}の応答がありません",
  "Their phone may be asleep. The fight goes on when they are back.": "スマホが眠っているのかも。戻れば続きから。",
- "Keep waiting": "待ち続ける"
+ "Keep waiting": "待ち続ける",
+ "Next fight, with a twist?": "次はひとひねり、どう？",
+ "Swap decks": "デッキ交換",
+ "You play theirs, they play yours.": "相手のデッキで戦う。",
+ "Tiny brambles": "ミニいばら",
+ "Both start at half Health.": "どちらも体力半分。",
+ "Bees!": "ハチだ！",
+ "Each side starts with a {card}.": "両者とも{card}付きで開始。",
+ "{name} has picked. And you?": "{name}は決めたよ。きみは？",
+ "Picked! Waiting for {name}…": "決定！{name}を待っています…",
+ "{name} wants to play again!": "{name}がもう一戦したがってる！",
+ "{name} has left.": "{name}は帰りました。",
+ "You both picked it!": "ふたりとも同じ！",
+ "The coin has spoken.": "コインが決めた！",
+ "High five!": "ハイタッチ！"
 }
