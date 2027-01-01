@@ -57812,7 +57812,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 6,
+    "health": 5,
     "rarity": "common",
     "species": [
       "Reptile"

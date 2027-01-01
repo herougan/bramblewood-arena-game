@@ -5346,7 +5346,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function n1Worth(players, aiId, id, body){ const d = CARD_DEFS[id] || {}, e = d.effects || {}, ai = players[aiId]; let v = 0;
     if(n1DiesOnPlay(d)){ const w = n1DeathWorth(players, aiId, d); return w < 1.5 ? -99 : w - body; }
     const others = allLive(ai).length, hurt = n1Hurt(ai, null).length;
-    if(e.revenge) v += Math.min(3, (Number(d.attack) || 0) * 0.4);
+    if(e.revenge) v -= 1.5;
     if(e.nursingWho === 'all') v += Math.min(4, Math.max(hurt, others * 0.5)) * numN(e.nursing, 2) * 0.5;
     if(e.nursingBerries) v += others ? 1 : 0;
     if(e.deliveryRes === 'berry') v += hurt ? numN(e.delivery, 1) * 0.4 : -0.5;
