@@ -2979,11 +2979,11 @@ const IDL_CAP = 11  , IDL_PACE = [30, 42, 54], IDL_KIND = new Map(), IDL = {t: 0
 const IDL_BEAT = {}; Object.entries({flick: 'Canid Felid Cervid Equid Bovine Mammal Elephant Megafauna Hyaenid', hop: 'Bird Amphibian Lagomorph Marsupial', sniff: 'Rodent Mustelid Ursid Suid Erinaceid Procyonid Bear Herpestid Xenarthran',
   scuttle: 'Insect Arachnid Crustacean Myriapod', slither: 'Reptile Annelid Mollusc Fish Cephalopod Cetacean Pinniped Cnidaria Echinoderm Dragon Tunicate', rustle: 'Plant Fungi', swell: 'Elemental', creak: 'Undead'}).forEach(([b, l])=> l.split(' ').forEach(k=>{ IDL_BEAT[k] = b; }));
 const IDL_MS = {flick: 900, hop: 760, sniff: 1000, scuttle: 700, slither: 1500, rustle: 1100, swell: 1400, creak: 1300, flap: 800, look: 1800};
-css('idle1', `.ico.idl{transform-origin:50% 100%; animation:var(--idl, none) var(--idl-t, 4.2s) ease-in-out var(--idl-d, 0s) infinite;}
+css('idle1', `.ico.idl{transform-origin:50% 100%; animation:var(--idl, none) var(--idl-t, 4.2s) step-end var(--idl-d, 0s) infinite;}
 .ico.idl > :is(.card-art-img, .ico-emoji-fallback){transform-origin:50% 100%; animation:var(--idl-b, none) var(--idl-ms, 1s) ease-in-out;} /* the beat moves the painting inside its box: a hop on the box itself stood 5 px over the frame */
 html[data-fx-style="pixel"] .ico.idl > *{animation-timing-function:steps(4);}
-@keyframes idlBreath{0%,100%{scale:1 1;} 40%,52%{scale:1.01 1.022;}}
-@keyframes idlSway{0%,100%{rotate:-.6deg;} 50%{rotate:.6deg;}}
+${IDL_PACE.map(n=>{ const at = f=> Array.from({length: n}, (_, i)=> `${(i/n*100).toFixed(3)}%{${f(i/n)}}`).join(' '), half = u=> .5 - .5*Math.cos(Math.PI*u), air = u=> u < .4 ? half(u/.4) : u < .52 ? 1 : half((1 - u)/.48);
+  return `@keyframes idlBreath${n}{${at(u=> `scale:${(1 + .01*air(u)).toFixed(4)} ${(1 + .022*air(u)).toFixed(4)};`)}} @keyframes idlSway${n}{${at(u=> `rotate:${(-.6*Math.cos(2*Math.PI*u)).toFixed(3)}deg;`)}}`; }).join('\n')}
 @keyframes idlFlick{0%,30%,56%,100%{transform:none;} 9%,64%{transform:scale(1.04) skewX(calc(var(--idl-s, 1)*-2.4deg));} 18%,74%{transform:scale(1.03) skewX(calc(var(--idl-s, 1)*1.4deg));}}
 @keyframes idlHop{0%,100%{transform:none;} 20%{transform:scale(1.04, .95);} 46%{transform:translateY(-5px) scale(1.01, 1.05);} 70%{transform:scale(1.035, .96);}}
 @keyframes idlSniff{0%,46%,100%{transform:none;} 12%,32%,62%{transform:translateY(-1.5px) rotate(calc(var(--idl-s, 1)*1.4deg));} 22%{transform:translateY(0) rotate(calc(var(--idl-s, 1)*.5deg));}}
@@ -3003,10 +3003,10 @@ const thrifty = ()=>{ try{ return !!(navigator.connection && navigator.connectio
 M.idleSync = function(env){ if(!document.timeline) return 0;   if(!IDL.al) IDL.al = setTimeout(idlAlign, 400); if(!env.fxAtLeast('med') || RM() || thrifty()) return 0; const now = Math.round(document.timeline.currentTime/100); let n = document.querySelectorAll('.board-row .ico.idl.is-on').length;
   [...rowCards(true), ...rowCards(false)].forEach(c=>{ const ico = c.querySelector('.card-tile > .ico'); if(!ico || ico.classList.contains('idl')) return; const id = c.getAttribute('data-defid'), k = idlKind(id, env.defs[id]); if(!k) return;
     const on = k[0] !== 'none' && n < IDL_CAP && !c.matches('.is-flying, .is-floating'), T = k[1]; if(on) n++; ico.classList.add('idl'); ico.classList.toggle('is-on', on);
-    if(on){ const z = ico.style; z.setProperty('--idl', k[0]); z.setProperty('--idl-t', T/10 + 's'); z.setProperty('--idl-d', -((now + Math.round(T*((Number(c.getAttribute('data-uid')) || 0)*.618 % 1))) % T)/10 + 's'); } });
+    if(on){ const z = ico.style; z.setProperty('--idl', k[0] + T); z.setProperty('--idl-t', T/10 + 's'); z.setProperty('--idl-d', -((now + Math.round(T*((Number(c.getAttribute('data-uid')) || 0)*.618 % 1))) % T)/10 + 's'); } });
   if(!IDL.t) IDL.t = setTimeout(idlTick, 4000 + Math.random()*4000); return n; };
-function idlAlign(){ IDL.al = 0; document.querySelectorAll('#rowMine :is(.ico.idl.is-on, .fly-body, .fly-shadow), #rowEnemy :is(.ico.idl.is-on, .fly-body, .fly-shadow)').forEach(e=>{ const hz = e.matches('.ico') ? 10 : 30; e.getAnimations().forEach(a=>{ const t = a.effect && a.effect.getTiming(); if(!t || t.iterations !== Infinity || a.playState !== 'running' || a.startTime == null) return;
-  const w = `steps(${Math.round(t.duration*hz/1000)})`, g = Math.round(a.startTime/100)*100; if(t.easing !== w) a.effect.updateTiming({easing: w}); if(Math.abs(g - a.startTime) > .5) a.startTime = g; }); }); }
+function idlAlign(){ IDL.al = 0; document.querySelectorAll('#rowMine :is(.ico.idl.is-on, .fly-body, .fly-shadow), #rowEnemy :is(.ico.idl.is-on, .fly-body, .fly-shadow)').forEach(e=>{ const fly = !e.matches('.ico'); e.getAnimations().forEach(a=>{ const t = a.effect && a.effect.getTiming(); if(!t || t.iterations !== Infinity || a.playState !== 'running' || a.startTime == null) return;
+  const w = `steps(${Math.round(t.duration*.03)})`, g = Math.round(a.startTime/100)*100; if(fly && t.easing !== w) a.effect.updateTiming({easing: w}); if(Math.abs(g - a.startTime) > .5) a.startTime = g; }); }); }
 M.idleBeat = function(c, name){ const ico = c && c.querySelector('.card-tile > .ico'); if(!ico) return 0; const k = IDL_KIND.get(c.getAttribute('data-defid')); name = name || (c.matches('.is-flying') ? 'flap' : (k && k[2]) || 'look'); const ms = IDL_MS[name], z = ico.style; if(!ms) return 0;
   ico.classList.add('idl'); z.setProperty('--idl-s', Math.random() < .5 ? -1 : 1); z.setProperty('--idl-ms', ms + 'ms'); z.setProperty('--idl-b', 'idl' + name[0].toUpperCase() + name.slice(1)); setTimeout(()=> z.removeProperty('--idl-b'), ms + 60); return ms; };
 function idlTick(){ IDL.t = 0; const m = typeof matchState !== 'undefined' ? matchState : null; if(!m || m.over) return; idlAlign();

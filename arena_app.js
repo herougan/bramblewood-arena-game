@@ -18996,7 +18996,7 @@ function forgeUpgradeHTML(){
     ${/* 2026-10-15 (user: "Village Forge should just say its tier. No need for the extra text. e.g. <Forge> <Tier 1> is sufficient.
        The Tier 1 can keep its current font."): what it tempers moved into the tooltip. */''}
     <div class="fu-now" title="${escapeAttr(cur.name + ': tempers to Lv ' + cur.cap + ', cards up to ' + rarName(cur.upTo))}"><b>🏭 Forge</b> <small>Tier ${cur.tier}</small></div>
-    ${next ? `<div class="fu-next"><span>Next: <b>${escapeHtml(next.name)}</b>, Lv ${next.cap} and up to ${escapeHtml(rarName(next.upTo))}</span>
+    ${next ? `<div class="fu-next"><span>Next: <b>${escapeHtml(next.name)}</b>, <span>${escapeHtml(TX('ui.fg3-tier-gain', {n: next.cap, rarity: rarName(next.upTo)}))}</span></span>
       ${c.why === 'map' ? `<span class="fu-gate">🗺️ ${mapLockText(next.map, `Opens at Map ${next.map}`) /* 2026-10-18: Maps 26 and 31 aren't charted yet */}</span>` : ''}
       <button type="button" class="btn small primary" id="forgeUpgradeBtn" ${c.ok ? '' : 'aria-disabled="true"'}>⬆️ Upgrade the Forge${btnCostHTML(Object.assign({}, next.cost, next.metal ? {metal: next.metal} : {}) /* 2026-11-03 (ECON3, ECON2-8): its Metal */, next.strange ? [{icon: matIconHTML('strange-materia', {size: 'sm', tap: false}), need:next.strange, have:ownedCount('strange-materia'), label:strangeMateriaSourceText()}] : [])}</button></div>` : `<div class="fu-next"><span>Fully upgraded. 🔥</span></div>`}
     ${adminModeEnabled ? `<button type="button" class="btn small ghost" id="forgeTierEditBtn">✏️ Edit tier prices</button>` : ''}
@@ -38679,7 +38679,7 @@ function bossEntrance(node, lair){
   card.innerHTML = lair ? `<span class="bt-kicker">${escapeHtml(TX('ui.fl1-title'))}</span><span class="bt-name">${escapeHtml(node.icon||'')} ${fxName('flicker')}</span><span class="bt-sub">${escapeHtml(TX('ui.fl1-sub'))}</span>`
     : `<span class="bt-kicker">${escapeHtml(bossKicker(node))}</span><span class="bt-name">${escapeHtml(node.icon||'')} ${fxName('jiggle')}</span>`;
   if(form){ card.classList.add('is-' + form); if(lair) card.classList.replace('is-lair', 'cd1-bt'); }
-  const face = lair || short ? null : bossArtNow(node); if(face){ card.insertAdjacentHTML('afterbegin', '<span class="bt-pic" aria-hidden="true"><i class="bt-o"></i><i class="bt-t"></i></span>'); const im = face.cloneNode(); im.className = 'bt-a'; im.decoding = 'sync'; im.draggable = false; card.firstChild.append(im); card.classList.add('has-pic'); } // BOSSIN2: from a decoded picture only, in full light
+  const face = lair || short ? null : bossArtNow(node); if(face){ card.insertAdjacentHTML('afterbegin', '<span class="bt-pic" aria-hidden="true"><i class="bt-o"></i><i class="bt-t"></i></span>'); const im = face; /* the decoded picture itself: a copy would ask for the file again, and stand empty on a slow line */ im.className = 'bt-a'; im.decoding = 'sync'; im.draggable = false; card.firstChild.append(im); card.classList.add('has-pic'); } // BOSSIN2: from a decoded picture only, in full light
   (bf || document.body).appendChild(card); if(form) cd1BossLife(card, BOSS_FORM_MS[form]); else cd1BossLife(card, lair ? 3500 : CD1_BOSS_MS); // FLAIR1 (2026-10-28): the lair's card stays up longer; CD1: 1.4 s, a tap clears it
   if(short) return;
   if(face) try{ const o = bossDropOpts(node, form); if(reduce) FX.V.bossPic(card.querySelector('.bt-pic')); else FX.V.bossDrop(card, o); if(!reduce && /water|swamp/.test(o.ground)) setTimeout(()=>{ if(card.isConnected) try{ SoundKit.splash(); }catch(e){} }, FX.V.bossLands); }catch(e){} // BOSSIN2: it drops, its frame bends, the ground answers
@@ -65069,8 +65069,8 @@ function renderForge(){
       <div class="forge-anvil" id="forgeDetail">${sel ? (forgeMode==='refine' ? refineAnvilHTML(forgeSelectedId, sel) : forgeMode==='fuse' ? fuseAnvilHTML(forgeSelectedId, sel) : forgeMode==='enchant' ? enchantAnvilHTML(forgeSelectedId, sel) : forgeAnvilHTML(forgeSelectedId, sel, L, maxed)) : `
         <div class="forge-anvil-empty">
           <div class="anvil-art" aria-hidden="true"></div>
-          <p>${forgeMode==='fuse' ? escapeHtml(TX('ui.fg-fuse-pick')) : 'Pick a card to bring it to the anvil.'}</p>
-          ${readyCount && !forgeReadyUsed ? `<button type="button" class="btn small primary" id="forgePickReady">🔨 Show the ${readyCount} I can temper</button>` : ''}
+          <p class="fg3-ask">${escapeHtml(TX(forgeMode==='fuse' ? 'ui.fg-fuse-pick' : 'ui.fg3-pick'))}</p>
+          ${readyCount && !forgeReadyUsed ? `<button type="button" class="btn small ghost" id="forgePickReady">🔨 Show the ${readyCount} I can temper</button>` : ''}
         </div>`}
       </div>
     </div>`;
@@ -65079,6 +65079,7 @@ function renderForge(){
   if(shown.length) poolEl.innerHTML = pageIds.map(id=> `<div class="forge-tile ${forgeReady(id)?'is-ready':''}">${cardTileHTML(defs[id], {extraClass: tileCls(id), size:'full' /* 2026-10-30 (CS-A) */})}${forgeReady(id)?`<span class="forge-ready-badge" title="You can do this now">${FORGE_MODES[forgeMode].icon}</span>`:''}${forgeCountBadgeHTML(id) /* 2026-10-19 (package UX): ×N copies */}</div>`).join('');
   // 2026-10-19 (package UX): picking a card whose copies differ (levels or finishes) opens the copies sheet over the Forge
   poolEl.querySelectorAll('.card-tile').forEach(el=> el.addEventListener('click', ()=>{ if(forgeBusy) return; const was = forgeSelectedId; forgeSelectedId = el.getAttribute('data-defid'); renderForge();
+    const an = document.getElementById('forgeDetail'); if(an && an.getBoundingClientRect().top < 0) an.scrollIntoView({block:'start', behavior: reducedMotion() ? 'auto' : 'smooth'}); // 2027-01-01 (package FORGE3)
     if(forgeSelectedId !== was && forgeCopiesWorthASheet(forgeSelectedId)) openForgeCopySheet(forgeSelectedId); }));
   wireForgeCountBadges(poolEl);
   root.querySelectorAll('[data-forge-copy-sheet]').forEach(b=> b.addEventListener('click', ()=>{ if(!forgeBusy) openForgeCopySheet(b.dataset.forgeCopySheet); }));
@@ -65790,6 +65791,8 @@ function forgeAnvilHTML(id, sel, L, maxed){
   const cost = !maxed ? levelUpCost(L, id, uid) : (tier ? tier.cost : null);
   const afford = !maxed ? canAffordLevelUp(L, id, uid) : (tier ? canAffordPrestige(id) : false);
   const noGain = !maxed && next.attack===now.attack && next.health===now.health;
+  // 2027-01-01 (package FORGE3): the first level after this one whose numbers differ, so a level that shows none says when they come
+  let gainAt = 0; if(noGain) for(let l = L + 2; l <= 10; l++){ const s = forgeStatsAt(id, l); if(s.attack !== now.attack || s.health !== now.health){ gainAt = l; break; } }
   return `
     <div class="anvil-stage" id="anvilStage">
       <div class="forge-glow" aria-hidden="true"></div>
@@ -65797,12 +65800,9 @@ function forgeAnvilHTML(id, sel, L, maxed){
       <div class="anvil-art" aria-hidden="true"></div>
       <span class="forge-hammer" aria-hidden="true">🔨</span>
     </div>
-    <h3 class="forge-name">${escapeHtml(sel.name)}${sel.prestigeLabel?` <span class="forge-prestige-tag">${sel.prestigeIcon} ${escapeHtml(sel.prestigeLabel)}</span>`:''}</h3>
-    ${forgeCopyPickerHTML(id)}
-    <div class="forge-level-row"><span class="forge-level-label">Lv ${L}${L>=LIMIT_BREAK_LEVEL?' · Limit broken':maxed?' · Max':''}</span><span class="forge-pips" role="img" aria-label="Level ${L} of 10">${pips}</span></div>
+    <h3 class="forge-name">${escapeHtml(sel.name)}${sel.prestigeLabel?` <span class="forge-prestige-tag">${sel.prestigeIcon} ${escapeHtml(sel.prestigeLabel)}</span>`:''}${!maxed && L > 0 ? ` <small class="fg3-step">Lv ${L} → ${L+1}</small>` : ''}</h3>
     <div class="forge-stats">${delta(now.attack, next.attack, 'atk', '⚔')}${delta(now.health, next.health, 'hp', '❤')}</div>
-    ${noGain ? `<p class="forge-note">Small stats round to the same number this level; the gain shows up at a later level.</p>` : ''}
-    ${forgeCurveStripHTML(id, L)}
+    ${noGain ? `<p class="forge-note fg3-same">${escapeHtml(gainAt ? TX('ui.fg3-next-gain', {n: gainAt}) : TX('ui.fg3-same'))}</p>` : ''}
     ${!maxed ? `
       ${levelGateNeed(L+1) ? `<p class="forge-note forge-gate">🗺️ ${mapIsCharted(levelGateNeed(L+1)) ? `Level ${L+1} opens once you reach Map ${levelGateNeed(L+1)}.` : `Level ${L+1} ${UNCHARTED_LOCK.toLowerCase()}.` /* 2026-10-18: Lv 9 and 10 wait for Maps 26 and 31, not charted yet */}</p>` : forgeTierFor(id, L+1) ? `<p class="forge-note forge-gate">🏭 ${!forgeRarityOK(id) ? `Your ${escapeHtml(forgeTierInfo().name)} can't work ${escapeHtml(((RARITY_DEFS.find(r=> r.key===(sel.rarity||'common'))||{}).label) || sel.rarity)} cards yet` : `Your ${escapeHtml(forgeTierInfo().name)} tempers up to Lv ${forgeTierInfo().cap}`}: upgrade the Forge (${escapeHtml(forgeTierInfo(forgeTierFor(id, L+1)).name)}) to go on.</p>` : ''}
       ${L === 0 ? `<p class="forge-note forge-gate">🪺 The Forge tempers from Level 1. A Level-0 card is trained to Level 1 in the Nest, with Kibble.</p><button type="button" class="btn primary forge-act" id="forgeToNestBtn">🪺 Nurture it in the Nest</button>` : `<button type="button" class="btn primary forge-act" id="forgeLevelUpBtn" ${afford?'':'aria-disabled="true"'}>🔨 ${escapeHtml(_t('Temper to Lv {n}', {n:L+1}))}${btnCostHTML(cost)}</button>`}
@@ -65813,7 +65813,11 @@ function forgeAnvilHTML(id, sel, L, maxed){
         <p class="forge-note">${escapeHtml(tier.desc)} Stats stay the same.</p>
         <button type="button" class="btn primary prestige-btn forge-act" id="forgePrestigeBtn" ${afford?'':'aria-disabled="true"'}>${tier.icon} Prestige: ${escapeHtml(tier.label)}${btnCostHTML(tier.cost)}</button>
       ` : `<p class="forge-note forge-done">Fully Prestiged: every finish owned. 🏆</p>`}
-    `}${forgeDupMeltHTML(id, L)}${forgePromotionHTML(id, sel, L)}`;
+    `}
+    ${forgeCopyPickerHTML(id)}
+    <div class="forge-level-row"><span class="forge-level-label">Lv ${L}${L>=LIMIT_BREAK_LEVEL?' · Limit broken':maxed?' · Max':''}</span><span class="forge-pips" role="img" aria-label="Level ${L} of 10">${pips}</span></div>
+    ${forgeCurveStripHTML(id, L)}
+    ${forgeDupMeltHTML(id, L)}${forgePromotionHTML(id, sel, L)}`;
 }
 // The level curve on the anvil (2026-10-19, package BF; owner 09:52: "majors to 4, 7, 10, minor to 2. Then divvy out strength updates
 // at all levels"): what each level adds to this card (statsAtLevel, so a level the designer set by hand shows as set), the big steps
@@ -68410,7 +68414,8 @@ function nav3MoreSheet(){
 // 2026-12-30 (package NAVMAP2, owner A5): layout A's bar shows a resource only where it is needed: Leaves where they are spent, Energy where a fight on the page costs some, or when it is low.
 // The avatar's menu always has the Energy count and its panel.
 function nav3Coins(){ const c = document.getElementById('nav3Coins'); if(!c) return;
-  if(!(matchState && !matchState.over)){ document.body.classList.toggle('res-leaves', nav4Of(currentTab) === 'shops' || currentTab === 'nest' || currentTab === 'guild' /* the Rename Ticket */ || (currentTab === 'codex' && codexSubTab === 'forge'));
+  if(!(matchState && !matchState.over)){ document.body.classList.toggle('in-forge', currentTab === 'codex' && codexSubTab === 'forge'); // 2027-01-01 (package FORGE3): the Forge is indoors, no time-of-day tint
+    document.body.classList.toggle('res-leaves', nav4Of(currentTab) === 'shops' || currentTab === 'nest' || currentTab === 'guild' /* the Rename Ticket */ || (currentTab === 'codex' && codexSubTab === 'forge'));
     document.body.classList.toggle('res-energy', currentEnergy() < mapEnergyBase(mainConquestMaps().findIndex(x=> x.id === conquestSelectedMap))[1] /* less than a fight costs on the map you are on */ || (currentTab === 'play' && ['raid', 'dungeons'].includes(playSubTab)) || !!document.querySelector('.vl-greet') /* 2026-12-31 (VILLAGE2): the Fight bar is only away while a keeper talks */ || [...document.querySelectorAll('button[data-energy-cost]')].some(b=> +b.dataset.energyCost > 0 && !b.closest('[hidden]') && (b.checkVisibility ? b.checkVisibility() : b.getClientRects().length)) /* 2026-12-31 (LAG6): asked without laying the page out */); }
   const h = `${mapleLeafIconHTML()} ${(myCurrencies && myCurrencies.gold) || 0}`; htmlOnce(c, h); }
 function nav3Mount(){
@@ -69076,8 +69081,13 @@ function nestKeeperHTML(){
     return `<button type="button" class="hay-nest ${left<=0 ? 'is-ready' : ''} ${baby ? 'is-baby' : 'is-egg'}${H(i)}" style="--p:${pct}" data-egg="${escapeAttr(e.id)}" ${left>0 ? 'aria-disabled="true"' : ''} aria-label="${escapeAttr((baby ? 'A rescued ' + t.name.toLowerCase() + ' baby' : (k ? k.name : 'An egg')) + ' — ' + t.name + ' type, ' + (left>0 ? 'ready in ' + fmt(left) : 'ready now'))}">
       <span class="hay"></span><span class="nest-thing">${nestPicHTML(nestPicDef(e), baby ? '🐣' : (k ? k.icon : '🥚'))}</span><span class="nest-type" title="${escapeAttr(t.name)} type">${t.icon}</span>
       <small class="nest-time">${left>0 ? escapeHtml(fmt(left)) : (baby ? 'Grown!' : 'Hatch!')}</small><span class="nest-ring" aria-hidden="true"></span></button>`; }).join('');
+  // 2027-01-01 (package FORGE3): under the big nest, what is in it; while a nest stands empty, what could go in now
+  const he = items[top], heName = !he ? '' : he.kind === 'nurture' ? (defs[he.cardId]||{}).name : he.kind === 'baby' ? TX('ui.fg3-baby') : (EGG_KINDS[he.kind]||EGG_KINDS.woodland).name;
+  const free = items.slice(0, open).filter(e=> !e).length, kids = free ? nurtureCandidates().length : 0;
+  const say = (he ? `<b>${escapeHtml(TX(he.hatchAt <= Date.now() ? 'ui.fg3-ready' : 'ui.fg3-growing', {name: _t(heName||'')}))}</b>` : `<b>${escapeHtml(TX('ui.fg3-empty'))}</b>`)
+    + (free ? `<span>${escapeHtml(packed.length || kids ? TX('ui.fg3-can', {e: packed.length, y: kids}) : TX('ui.fg3-none'))}</span>` : '');
   return `<section class="hatchery" aria-label="Hatchery">
-      <div class="hatch-nests">${nests}</div>
+      <div class="hatch-nests">${nests}<p class="nest-say">${say}</p></div>
       <div class="hatch-side">
         <button type="button" class="nest-chip" id="nestNurseBtn" title="${nurse ? 'Swap' : 'Choose'}">🧑‍🍼 ${nurse ? `<span class="nk-card">${escapeHtml(nurse.name)}</span> ${nurseChipHTML(n.nurse)}` : '<span>Nurse master</span> ＋'}</button>
         ${packed.length ? `<span class="nest-chip">🎒 ${packed.length}</span>` : ''}${waiting.length ? `<span class="nest-chip">🧺 ${waiting.length}</span>` : ''}

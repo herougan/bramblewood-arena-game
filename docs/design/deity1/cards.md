@@ -1,0 +1,35 @@
+# DEITY1: eight holy animals (ideas only, 2027-01-01)
+
+Lore: `docs/lore-bible.md`, "The holy ones". No numbers, nothing in `canonical/cards.json`. All names are suggestions; the owner designs cards. "NOTES1" = skills still being built from his 01-01 notes; "Bathe" and "Palisade" are zones that exist.
+
+| # | Name | Animal | Role | Skills | Flavour |
+|---|---|---|---|---|---|
+| 1 | Frog Angel | tree frog | healer | Nursing; Nurse for every hurt ally (NOTES1) | "Doesn't find God. Doesn't look low enough." (his) |
+| 2 | Monkey Angel | golden monkey | flying helper | Flying; Delivery of Berries (NOTES1) | "Carries every message. Reads most of them." |
+| 3 | Fox Shrine Spirit | fox | zone keeper | Healing zone | "Leave one acorn. It counts them." |
+| 4 | Crow Angel of Last Words | crow | avenger | Flying; Revenge (NOTES1) | "Arrives at the end. Still has something to add." |
+| 5 | The Patient Shell | tortoise (a god) | tanky nurse | Armor; Nursing | "Answers every prayer, in the order received." |
+| 6 | Lantern Moth Spirit | moth | gives itself | Injury that may kill on play (NOTES1); On Death: heal allies | "It knew about the flame. It went for the light." |
+| 7 | Snail of the Still Spring | snail (spirit) | cleanser | Bathe zone | "Slow to arrive. Never once left." |
+| 8 | The Mole Under the Road | mole (a god) | protector | Palisade zone | "You've been walking on your answer for years." |
+
+Art was made for 1 to 6.
+
+## Prompts and picks
+PixelLab Pro, 128x128, four per press, background removal off; 7 presses (70 generations), 2027-01-01. Cells A to D: top left, top right, bottom left, bottom right. Finished 256 px pictures: `art/`.
+
+**frog-angel** (pick C): Pokemon-style pixel art card illustration, clean dark outlines, rich readable palette, one bright accent, soft light from the upper left, Cute: big sparkling eyes, round chubby shapes, full-body character in a small scene, centred, slight low angle, natural animal anatomy, not anthropomorphic, no hands, never standing upright like a human, anatomically correct tree frog: four legs, two long folded hind legs and two short front legs, no tail, plus one pair of small pale feathered wings on its back, a green tree frog angel sitting low on a lily pad, head tilted down looking at the water, a thin ring of pale gold light lying on the water under it like a ripple, reeds and dewdrops, quiet marsh at dawn seen from close to the ground, a full scenic background filling the whole frame, no text
+
+**monkey-angel** (pick B): Pokemon-style pixel art card illustration, clean dark outlines, rich readable palette, one bright accent, soft light from the upper left, Brave: confident eyes, sturdy shapes, full-body character in a small scene, centred, slight low angle, natural animal anatomy, not anthropomorphic, no hands, never standing upright like a human, anatomically correct golden monkey: four limbs and one long tail, plus one pair of large pale feathered wings on its back, a golden monkey angel leaping between branches on all fours, a strapped pouch of berries on its back, a thin hoop of pale gold light floating among the leaves around it, high misty jungle canopy at sunrise, a full scenic background filling the whole frame, no text
+
+**fox-shrine-spirit** (pick C): Pokemon-style pixel art card illustration, clean dark outlines, rich readable palette, one bright accent, soft light from the upper left, Brave: confident eyes, sturdy shapes, full-body character in a small scene, centred, slight low angle, natural animal anatomy, not anthropomorphic, no hands, never standing upright like a human, anatomically correct fox: four legs and one bushy tail, a pale cream fox spirit sitting calmly on all fours beside a small mossy stone niche holding three acorns, soft translucent tail tip, a thin ring of pale gold light lying flat in the grass around its paws, old autumn forest path at dusk with fireflies, a full scenic background filling the whole frame, no text
+
+**crow-angel** (pick B): Pokemon-style pixel art card illustration, clean dark outlines, rich readable palette, one bright accent, soft light from the upper left, Brave: confident eyes, sturdy shapes, full-body character in a small scene, centred, slight low angle, natural animal anatomy, not anthropomorphic, no hands, never standing upright like a human, anatomically correct crow: two legs, one beak and one pair of black wings with pale silver tips and no extra limbs, a crow angel with wings half spread perched on a fallen log, head cocked as if about to speak, a thin ring of pale gold light behind its head, misty field at evening with one red leaf, a full scenic background filling the whole frame, no text
+
+**patient-shell** (pick D): Pokemon-style pixel art card illustration, clean dark outlines, rich readable palette, one bright accent, soft light from the upper left, Brave: confident eyes, sturdy shapes, full-body character in a small scene, centred, slight low angle, natural animal anatomy, not anthropomorphic, no hands, never standing upright like a human, anatomically correct tortoise: one domed shell, four short thick legs and a small tail, a very old huge tortoise god resting on all fours, moss and tiny flowers growing on its shell, a small mouse sleeping safely against its leg, a thin ring of pale gold light lying in the grass around it, calm valley meadow at golden hour, a full scenic background filling the whole frame, no text
+
+**lantern-moth** (pick B): Pokemon-style pixel art card illustration, clean dark outlines, rich readable palette, one bright accent, soft light from the upper left, Cute: big sparkling eyes, round chubby shapes, full-body character in a small scene, centred, slight low angle, natural animal anatomy, not anthropomorphic, no hands, never standing upright like a human, anatomically correct moth: three body segments, head thorax and abdomen, six thin legs all from the thorax, two feathery antennae and two pairs of soft wings, a fluffy cream moth spirit flying beside a glowing amber hanging lantern, a thin ring of pale gold light around the lantern flame, dark blue night garden with leaves, a full scenic background filling the whole frame, no text
+
+**monkey-angel-leaf** (pick C): Pokemon-style pixel art card illustration, clean dark outlines, rich readable palette, one bright accent, soft light from the upper left, Brave: confident eyes, sturdy shapes, full-body character in a small scene, centred, slight low angle, natural animal anatomy, not anthropomorphic, no hands, never standing upright like a human, anatomically correct golden monkey: four limbs and one long tail, plus one pair of wings made of broad green leaves on its back, a golden monkey angel sitting on all fours on a mossy treetop stump with its leaf wings spread, a ripe peach resting by its feet, a thin hoop of pale gold light above its head, warm dawn sky over misty mountain forest, a full scenic background filling the whole frame, no text
+
+Monkey: the sheet shows the leaf-winged one (the Gemini mood picture's wings); `monkey-angel.png` is the feathered, leaping other choice.

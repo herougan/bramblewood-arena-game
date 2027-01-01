@@ -9204,8 +9204,8 @@ function renderForge(){
       <div class="forge-anvil" id="forgeDetail">${sel ? (forgeMode==='refine' ? refineAnvilHTML(forgeSelectedId, sel) : forgeMode==='fuse' ? fuseAnvilHTML(forgeSelectedId, sel) : forgeMode==='enchant' ? enchantAnvilHTML(forgeSelectedId, sel) : forgeAnvilHTML(forgeSelectedId, sel, L, maxed)) : `
         <div class="forge-anvil-empty">
           <div class="anvil-art" aria-hidden="true"></div>
-          <p>${forgeMode==='fuse' ? escapeHtml(TX('ui.fg-fuse-pick')) : 'Pick a card to bring it to the anvil.'}</p>
-          ${readyCount && !forgeReadyUsed ? `<button type="button" class="btn small primary" id="forgePickReady">🔨 Show the ${readyCount} I can temper</button>` : ''}
+          <p class="fg3-ask">${escapeHtml(TX(forgeMode==='fuse' ? 'ui.fg-fuse-pick' : 'ui.fg3-pick'))}</p>
+          ${readyCount && !forgeReadyUsed ? `<button type="button" class="btn small ghost" id="forgePickReady">🔨 Show the ${readyCount} I can temper</button>` : ''}
         </div>`}
       </div>
     </div>`;
@@ -9213,6 +9213,7 @@ function renderForge(){
   const tileCls = id=> (id===forgeSelectedId?'selected ':'') + (forgeMode==='refine' ? bestCopyClass(id, defs[id]) : '');
   if(shown.length) poolEl.innerHTML = pageIds.map(id=> `<div class="forge-tile ${forgeReady(id)?'is-ready':''}">${cardTileHTML(defs[id], {extraClass: tileCls(id), size:'full'  })}${forgeReady(id)?`<span class="forge-ready-badge" title="You can do this now">${FORGE_MODES[forgeMode].icon}</span>`:''}${forgeCountBadgeHTML(id)  }</div>`).join('');
   poolEl.querySelectorAll('.card-tile').forEach(el=> el.addEventListener('click', ()=>{ if(forgeBusy) return; const was = forgeSelectedId; forgeSelectedId = el.getAttribute('data-defid'); renderForge();
+    const an = document.getElementById('forgeDetail'); if(an && an.getBoundingClientRect().top < 0) an.scrollIntoView({block:'start', behavior: reducedMotion() ? 'auto' : 'smooth'});
     if(forgeSelectedId !== was && forgeCopiesWorthASheet(forgeSelectedId)) openForgeCopySheet(forgeSelectedId); }));
   wireForgeCountBadges(poolEl);
   root.querySelectorAll('[data-forge-copy-sheet]').forEach(b=> b.addEventListener('click', ()=>{ if(!forgeBusy) openForgeCopySheet(b.dataset.forgeCopySheet); }));
@@ -10229,8 +10230,12 @@ function nestKeeperHTML(){
     return `<button type="button" class="hay-nest ${left<=0 ? 'is-ready' : ''} ${baby ? 'is-baby' : 'is-egg'}${H(i)}" style="--p:${pct}" data-egg="${escapeAttr(e.id)}" ${left>0 ? 'aria-disabled="true"' : ''} aria-label="${escapeAttr((baby ? 'A rescued ' + t.name.toLowerCase() + ' baby' : (k ? k.name : 'An egg')) + ' — ' + t.name + ' type, ' + (left>0 ? 'ready in ' + fmt(left) : 'ready now'))}">
       <span class="hay"></span><span class="nest-thing">${nestPicHTML(nestPicDef(e), baby ? '🐣' : (k ? k.icon : '🥚'))}</span><span class="nest-type" title="${escapeAttr(t.name)} type">${t.icon}</span>
       <small class="nest-time">${left>0 ? escapeHtml(fmt(left)) : (baby ? 'Grown!' : 'Hatch!')}</small><span class="nest-ring" aria-hidden="true"></span></button>`; }).join('');
+  const he = items[top], heName = !he ? '' : he.kind === 'nurture' ? (defs[he.cardId]||{}).name : he.kind === 'baby' ? TX('ui.fg3-baby') : (EGG_KINDS[he.kind]||EGG_KINDS.woodland).name;
+  const free = items.slice(0, open).filter(e=> !e).length, kids = free ? nurtureCandidates().length : 0;
+  const say = (he ? `<b>${escapeHtml(TX(he.hatchAt <= Date.now() ? 'ui.fg3-ready' : 'ui.fg3-growing', {name: _t(heName||'')}))}</b>` : `<b>${escapeHtml(TX('ui.fg3-empty'))}</b>`)
+    + (free ? `<span>${escapeHtml(packed.length || kids ? TX('ui.fg3-can', {e: packed.length, y: kids}) : TX('ui.fg3-none'))}</span>` : '');
   return `<section class="hatchery" aria-label="Hatchery">
-      <div class="hatch-nests">${nests}</div>
+      <div class="hatch-nests">${nests}<p class="nest-say">${say}</p></div>
       <div class="hatch-side">
         <button type="button" class="nest-chip" id="nestNurseBtn" title="${nurse ? 'Swap' : 'Choose'}">🧑‍🍼 ${nurse ? `<span class="nk-card">${escapeHtml(nurse.name)}</span> ${nurseChipHTML(n.nurse)}` : '<span>Nurse master</span> ＋'}</button>
         ${packed.length ? `<span class="nest-chip">🎒 ${packed.length}</span>` : ''}${waiting.length ? `<span class="nest-chip">🧺 ${waiting.length}</span>` : ''}

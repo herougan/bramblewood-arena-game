@@ -2713,7 +2713,7 @@ Owner 2026-12-24 15:49 ("my favourite type of box opening is gilded chest. Excep
 `bramblewood-fx-v.js` section 22 (`FX.V`). Lab: `manifest/idle1.js`. Replaces `idleBreathe` (the card's bob) and `IdleGlance`. VFXD's bubbles, feathers, sand and blink stay.
 - ✅ **Breath** (`idleSync`, on `.ico`): 1 to 1.022 from the foot, 3.0 / 4.2 / 5.4 s by Health (up to 5, up to 11, more); plants sway 0.6°. None: the Undead, Structures, cards with no species; a flyer's or swimmer's picture (its card moves already). At most 11.
 - ✅ **Beat** (`idleBeat`, on the art inside `.ico`, 0.7 to 1.8 s): flick, hop, sniff, scuttle, slither, rustle, swell, creak, flap, look. One unit every 8 to 15 s.
-- ✅ **Clock** (`idlAlign`): breath in 10 steps a second, `.fly-body` and `.fly-shadow` in 30, all on the same tenths.
+- ✅ **Clock** (`idlAlign`): breath in 10 steps a second (its keyframes), `.fly-body` and `.fly-shadow` in 30 (the effect's easing; Chromium 141 drops it and flies smoothly at 60), all on the same tenths.
 - Held while a round plays out or a card is held. Low, None, reduced motion, data saver: nothing.
 
 ## 2027-01-01 (package NOTES1): last words and Berries [pixel sprites, stepped by transform]

@@ -150,6 +150,34 @@ _Generated from `decisions.json` (2027-01-01). The hub has a searchable, filtera
 
 ## Decided
 
+**FORGE3-1. The Forge is not tinted by time of day** · Decide · UI · asked 2027-01-01 · decided a
+- The evening and night tint lay over the Forge and muddied the anvil's glow and the buttons. The Forge is indoors, so it keeps its own light. Other pages, the Nest too, are tinted as before.
+  - a) no tint in the Forge
+  - b) tint it like the others
+- **Default:** a) no tint in the Forge
+- **Outcome:** Applied.
+
+**FORGE3-2. One gold button, before the extras** · Decide · UI · asked 2027-01-01 · decided a
+- Card chosen: the card, the numbers before and after, the gold button. Copies, level pips and the level table moved under it. 'Show the cards I can temper' stays, no longer gold.
+  - a) as built
+  - b) copies above the button, as before
+- **Default:** a) as built
+- **Outcome:** Applied.
+
+**DEITY1-1. One rule for the holy ones** · Decide · Lore · asked 2027-01-01 · decided a
+- A holy one is an animal and keeps to that animal's height. Spirits keep a place, angels carry word (wings), gods keep a kind. Each has one thin gold ring. No real deity's name or emblem. The Ecclesia builds upward and mostly misses them.
+  - a) as written
+  - b) another rule
+- **Default:** a) as written
+- **Outcome:** Applied (--best).
+
+**DEITY1-2. The Monkey Angel has leaf wings** · Decide · Lore · asked 2027-01-01 · decided a
+- Leaf wings, as in the Gemini mood picture, sit apart from the other angels. A feathered, leaping picture is kept as the other choice.
+  - a) leaf wings
+  - b) feathered
+- **Default:** a) leaf wings
+- **Outcome:** Applied (--best).
+
 **NOTES1-1. Revenge** · Decide · Rules · asked 2027-01-01 · decided a
 - When it dies, it strikes its killer once with its own Attack. No killer (Poison, the weather): the enemy facing it. Its own Poison or Pierce counts, nothing strikes back, and it never hits the bramble. On the War Panther, a plain card until now (Map 17).
   - a) as done

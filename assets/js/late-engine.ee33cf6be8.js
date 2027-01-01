@@ -2963,6 +2963,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const h = applyHeal(t, n, side, events); if(h > 0) fireHealTriggers(players, sideOf, pl.id, c, t, h, stats, events, 'forage');
   }
   const n1DiesOnPlay = d=> !!(d && d.effects && d.effects.injuredDeadly && injuryOf(d, Number(d.health) || 0, true) >= (Number(d.health) || 0) && !d.effects.endurance && !d.effects.thanatosis);
+  function n1SkillCount(d){ const e = d.effects || {}; return Object.keys(e).length - (e.revenge ? 1 : 0); }
   function n1HitWorth(c, n){ return !c ? 0 : Math.min(n, c.hp) * 0.45 + (n >= c.hp ? (c.atk || 0) + 1 : 0); }
   function n1DeathWorth(players, aiId, d){ const e = d.effects || {}, ai = players[aiId], foes = aiFoes(allLive(players[otherId(aiId)])), sum = n=> foes.reduce((t, c)=> t + n1HitWorth(c, n), 0), top = n=> Math.max(0, ...foes.map(c=> n1HitWorth(c, n)));
     let v = (e.nova ? sum(w2N(d, 'nova')) : 0) + (e.revenge ? top(Number(d.attack) || 0) : 0);
@@ -2973,7 +2974,6 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function n1Worth(players, aiId, id, body){ const d = CARD_DEFS[id] || {}, e = d.effects || {}, ai = players[aiId]; let v = 0;
     if(n1DiesOnPlay(d)){ const w = n1DeathWorth(players, aiId, d); return w < 1.5 ? -99 : w - body; }
     const others = allLive(ai).length, hurt = n1Hurt(ai, null).length;
-    if(e.revenge) v += Math.min(3, (Number(d.attack) || 0) * 0.4);
     if(e.nursingWho === 'all') v += Math.min(4, Math.max(hurt, others * 0.5)) * numN(e.nursing, 2) * 0.5;
     if(e.nursingBerries) v += others ? 1 : 0;
     if(e.deliveryRes === 'berry') v += hurt ? numN(e.delivery, 1) * 0.4 : -0.5;
@@ -6622,7 +6622,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(summonLeader(players, sideOf, aiId, id, rnd() < 0.5 ? 'left' : 'right', stats, events)){ ai.reserveLeaders = ai.reserveLeaders.filter(x=> x!==id); return; }
       }
     }
-    const cardValue = id=>{ const d = CARD_DEFS[id] || {}; return (d.attack||0) + (d.health||0)*0.45 + Object.keys(d.effects||{}).length*1.5 + costOfCard(id)*2; };
+    const cardValue = id=>{ const d = CARD_DEFS[id] || {}; return (d.attack||0) + (d.health||0)*0.45 + n1SkillCount(d)*1.5 + costOfCard(id)*2; };
     const useOf = hc=>{ const d = CARD_DEFS[hc.defId] || {}, e = d.effects || {}; let u = cardValue(hc.defId);
       if(d.field) u += aiFieldWorth(players, aiId, hc.defId) > 0 ? 6 : 3;
       else if(!d.cardType){ u -= aiSightMissAt(hc.defId, aiId, null) * 3; if(getTide() !== null && isTideDef(d)) u += 1.5; if(e.flying && (windMode() || rules.landslide)) u += 1; }
@@ -7695,7 +7695,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   }
   function eng23AiBramble(players, sideOf, aiId, stats, events){
     const ai = players[aiId], foe = players[otherId(aiId)]; if(!ai || !foe) return;
-    const value = id=>{ const d = CARD_DEFS[id] || {}; return (d.attack||0) + (d.health||0)*0.45 + Object.keys(d.effects||{}).length*1.5 + costOfCard(id)*2; };
+    const value = id=>{ const d = CARD_DEFS[id] || {}; return (d.attack||0) + (d.health||0)*0.45 + n1SkillCount(d)*1.5 + costOfCard(id)*2; };
     if(eng23CanAim(ai)){ const n = ai.aimedBolt, foes = aiFoes(allLive(foe)), byAtk = (a, b)=> (b.atk||0) - (a.atk||0) || (a.uid - b.uid);
       const kill = foes.filter(c=> c.hp <= n).sort(byAtk)[0];
       if(kill) aimedBolt(players, sideOf, aiId, kill.slot, stats, events);

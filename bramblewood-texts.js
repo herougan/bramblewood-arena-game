@@ -6199,7 +6199,17 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.n1-dies": "Dies when you play it",
   "ui.n1-log-revenge": "⚰️ As it dies, {name} strikes {target} for {n}.",
   "ui.n1-log-deadly": "💀 {unit} dies of its Injury ({n}).",
-  "ui.n1-deadly-short": "Its Injury may kill it as you play it."
+  "ui.n1-deadly-short": "Its Injury may kill it as you play it.",
+  "ui.fg3-pick": "Pick a card",
+  "ui.fg3-same": "Same numbers at this level.",
+  "ui.fg3-next-gain": "Same numbers for now. They rise at Lv {n}.",
+  "ui.fg3-baby": "A rescued baby",
+  "ui.fg3-ready": "{name} is ready",
+  "ui.fg3-growing": "{name} is growing",
+  "ui.fg3-empty": "An empty nest",
+  "ui.fg3-can": "You can put in: 🥚 {e} · 🌱 {y}",
+  "ui.fg3-none": "Eggs come from the road, babies from fights.",
+  "ui.fg3-tier-gain": "Lv {n} and up to {rarity}"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 // 2026-12-31 (package OPT15): the built page starts with the texts a start names; the others come with the late files ("words", tools/build/pieces.py words). Asked for one before that, it is read there and then.
