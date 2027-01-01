@@ -116,7 +116,7 @@ async function runOnce(b, url, prof){
   const out = {cold: null, steps: {}, errors: errs};
   // ---- cold load ----
   await pg.goto(url, {waitUntil: 'commit'});
-  await pg.waitForFunction("!!document.querySelector('.home-menu-btn')", null, {timeout: 180000, polling: 'raf'}).catch(()=>{});
+  await pg.waitForFunction("!!document.querySelector('.home-menu-btn, .vl-hit')", null, {timeout: 180000, polling: 'raf'}).catch(()=>{}); // 2027-01-02 (TESTDEBT22): the village has no tiles: every run waited 180 s here and wrote that as Home interactive
   const home = await pg.evaluate("(()=>{ const t = performance.now(), lt = window.__lab.lt.slice(); return {tile: t, lt}; })()");
   await pg.waitForFunction("document.readyState === 'complete'", null, {timeout: 180000}); await pg.waitForTimeout(prof.cpu > 1 ? 6000 : 3500);
   const cold = await pg.evaluate(`(()=>{ const L = window.__lab, nav = performance.getEntriesByType('navigation')[0], paint = {}; performance.getEntriesByType('paint').forEach(p=> paint[p.name] = p.startTime);
