@@ -308,11 +308,11 @@
    [["G:ice-spells/icespells/coldsnap.wav", 0, {"from": 0, "dur": 0.44, "fade": 0.08, "in": 0.006}]],
    [["G:ice-spells/icespells/ice.wav", 0, {"from": 0.05, "dur": 0.48, "fade": 0.08, "in": 0.006}]],
    [["G:75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_glass_falling_03.ogg", 0, {"from": 0.01, "dur": 0.47, "fade": 0.08, "in": 0.006, "rate": 1.1}]]]},
-  "wolfHowl": {"was": "play", "syn": 0, "room": 0.4, "spread": 0.03, "win": 1, "gain": 2, "for": ["wolfHowl", "moonHowl", "howlRing", "call_wolf"], "takes": [
+  "wolfHowl": {"was": "play", "syn": 0, "room": 0.4, "spread": 0.03, "win": 1, "gain": 6, "for": ["wolfHowl", "moonHowl", "howlRing", "call_wolf"], "takes": [
    [["S:399186.mp3", 0, {"from": 0.41, "dur": 1.92, "fade": 0.5, "in": 0.006}]],
    [["S:369589.mp3", 0, {"from": 0.39, "dur": 2.02, "fade": 0.6, "in": 0.006}]],
    [["N:freesound/wolf_howl-1.mp3", 0, {"from": 0.95, "dur": 1.82, "fade": 0.5, "in": 0.006}]]]},
-  "nightSwell": {"was": "nightSwell", "syn": 0.4, "room": 0.3, "spread": 0.04, "win": 1, "takes": [
+  "nightSwell": {"was": "nightSwell", "syn": 0.4, "room": 0.3, "spread": 0.04, "win": 1, "gain": 3, "takes": [
    [["G:cricket-sounds/cricketsounds090613.wav", -9, {"from": 2.0, "dur": 1.9, "in": 0.3, "fade": 0.6}], ["S:558397.mp3", -2, {"from": 2.1, "dur": 1.0, "at": 0.45, "fade": 0.1, "lp": 2500}]],
    [["G:cricket-sounds/cricketsounds090613.wav", -9, {"from": 8.0, "dur": 1.9, "in": 0.3, "fade": 0.6}], ["S:593603.mp3", -2, {"from": 1.64, "dur": 1.0, "at": 0.5, "fade": 0.1, "lp": 2500}]]]},
   "rainPatter": {"was": "rainPatter", "syn": 0, "room": 0.12, "spread": 0.04, "win": 1, "gain": 2, "takes": [
@@ -346,10 +346,10 @@
   "cold": {"was": "fieldCold", "syn": 0, "room": 0.12, "spread": 0.04, "win": 1, "gain": -1, "for": ["fieldCold"], "takes": [
    [["G:storm-arwen-2022/storm_arwen_2022.flac", 0, {"from": 9.2, "dur": 1.2, "fade": 0.6, "in": 0.2, "hp": 150}], ["G:75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_glass_falling_02.ogg", -14, {"at": 0.3, "dur": 0.5, "rate": 1.2}]],
    [["G:storm-arwen-2022/storm_arwen_2022.flac", 0, {"from": 20.4, "dur": 1.2, "fade": 0.6, "in": 0.2, "hp": 150}], ["G:75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_glass_falling_04.ogg", -15, {"at": 0.45, "dur": 0.5, "rate": 1.2}]]]},
-  "quake": {"was": "earthquakeTone", "syn": 0.3, "room": 0.2, "spread": 0.04, "win": 1, "gain": -3, "for": ["earthquakeTone", "fieldStone", "bulldozeRumble", "landslideRumble"], "takes": [
+  "quake": {"was": "earthquakeTone", "syn": 0.3, "room": 0.2, "spread": 0.04, "win": 1, "gain": 1, "for": ["earthquakeTone", "fieldStone", "bulldozeRumble", "landslideRumble"], "takes": [
    [["G:cave-in/cave_in_-_starninjas_0.ogg", 0, {"from": 1.0, "dur": 1.2, "fade": 0.5}], ["G:earthquake-and-open-sesame/shake.flac", -3, {"from": 0.2, "dur": 1.2, "fade": 0.6, "lp": 400}]],
    [["G:80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/stones_03.ogg", 0, {"dur": 0.8}], ["G:earthquake-and-open-sesame/shake.flac", -1, {"from": 2.0, "dur": 1.2, "fade": 0.6, "lp": 400}], ["G:75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_rock_falling_03.ogg", -4, {"at": 0.3}]]]},
-  "chain": {"was": "cageSlam", "syn": 0, "room": 0.2, "spread": 0.04, "win": 1, "for": ["cageSlam", "chainBreak"], "takes": [
+  "chain": {"was": "cageSlam", "syn": 0, "room": 0.2, "spread": 0.04, "win": 1, "gain": 3, "for": ["cageSlam", "chainBreak"], "takes": [
    [["G:iron-door/iron_door_0.ogg", 0, {"dur": 0.55}], ["G:80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/chain_03.ogg", -5, {"at": 0.1, "lp": 9000}]],
    [["G:100-cc0-sfx/100-CC0-SFX_0/metal_03.ogg", -2, {"dur": 0.5}], ["G:80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/chain_01.ogg", -4, {"at": 0.06, "lp": 9000}]],
    [["G:chain-winch-sounds/winch/winch - Marker #7.wav", 0, {"from": 0.12, "dur": 0.6, "fade": 0.2}]]]},
@@ -365,14 +365,14 @@
    [["G:100-cc0-sfx/100-CC0-SFX_0/slam_02.ogg", 0], ["bass/BDrumNew_hit_v5_rr1_Sum.wav", -3, {"dur": 0.6, "fade": 0.35}]],
    [["G:100-cc0-sfx/100-CC0-SFX_0/slam_03.ogg", 0], ["bass/BDrumNew_hit_v5_rr2_Sum.wav", -3, {"dur": 0.6, "fade": 0.35}]],
    [["G:5-break-crunch-impacts/independent_nu_ljudbank-break_crunch_impact/impcrunch/impactcrunch04.mp3.flac", 0, {"from": 0.1, "dur": 0.45}], ["bass/BDrumNew_hit_v5_rr1_Sum.wav", -3, {"dur": 0.6, "fade": 0.35, "rate": 0.93}]]]},
-  "mud": {"was": "mudSplat", "syn": 0, "room": 0.12, "spread": 0.04, "win": 1, "for": ["mudSplat"], "takes": [
+  "mud": {"was": "mudSplat", "syn": 0, "room": 0.12, "spread": 0.04, "win": 1, "gain": 4, "for": ["mudSplat"], "takes": [
    [["G:25-cc0-mud-sfx/25-CC0-mud-sfx/mud_01.ogg", 0, {"from": 0.1}]],
    [["G:25-cc0-mud-sfx/25-CC0-mud-sfx/mud_04.ogg", 0, {"dur": 0.5}]],
    [["G:25-cc0-mud-sfx/25-CC0-mud-sfx/mud_08.ogg", 0]]]},
   "thunder": {"was": "thunder", "syn": 0.25, "room": 0.2, "spread": 0.04, "win": 1, "gain": 3, "takes": [
    [["G:100-cc0-sfx-2/sfx_100_v2/sfx100v2_thunder_01.ogg", 0, {"from": 0.72, "dur": 2.0, "fade": 1.0}]],
    [["G:rain-long-thunder/rain-thunder.ogg", 0, {"from": 21.6, "dur": 2.2, "fade": 1.0, "in": 0.05, "lp": 3000}]]]},
-  "boss": {"was": "bossRumble", "syn": 0.35, "room": 0.3, "spread": 0.04, "win": 1, "gain": -1, "for": ["bossRumble", "bossSting", "suddenDeathSting"], "takes": [
+  "boss": {"was": "bossRumble", "syn": 0.35, "room": 0.3, "spread": 0.04, "win": 1, "gain": 3, "for": ["bossRumble", "bossSting", "suddenDeathSting"], "takes": [
    [["S:347126.mp3", 0, {"dur": 0.5}], ["S:347126.mp3", -1, {"dur": 0.5, "at": 0.34, "rate": 0.94}], ["S:466768.mp3", -5, {"at": 0.34, "dur": 1.4, "fade": 0.9}], ["G:earthquake-and-open-sesame/shake.flac", -6, {"dur": 1.5, "fade": 0.8, "lp": 300}]],
    [["S:577408.mp3", 0, {"dur": 0.5}], ["S:577408.mp3", 0, {"dur": 0.6, "at": 0.4, "rate": 0.9}], ["S:466768.mp3", -5, {"at": 0.4, "dur": 1.4, "fade": 0.9, "rate": 0.9}], ["G:cave-in/cave_in_-_starninjas_0.ogg", -10, {"from": 1.0, "dur": 1.3, "at": 0.3, "fade": 0.7}]]]},
   "zoneGood": {"was": "zoneGood", "syn": 0, "room": 0.2, "spread": 0.02, "win": 1, "gain": 2, "takes": [

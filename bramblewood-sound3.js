@@ -28,10 +28,11 @@ const Sound3 = (()=>{
   const SWARM_OF = {birds: 'call_hummer', fish: 'call_fish', rodents: 'call_rodent', canines: 'call_dog', reptiles: 'call_frog'};
   const setOf = (name, a, castle)=> TAKES[name === 'hitAt' ? sizeOf(+a[0] || 0, a[1], castle) : name === 'creatureCall' ? 'call_' + a[0] : name === 'swarmBuzz' ? SWARM_OF[a[0]] || name : name];
   const draw = set=>{ const n = set.t.length; let i = Math.floor(Math.random()*n); if(i === set.last) i = (i + 1) % n; set.last = i; return set.t[i].buf; }; // never the same take twice running
+  // 1.77 below: a voice lies 3 dB over a card's landing where the Voice slider starts (0.8)
   function recorded(name, a, castle){ const set = setOf(name, a, castle); if(!set) return null;
     return {syn: set.syn, play(k){ const c = SoundKit.audioNow(), buf = draw(set), big = name === 'hitAt' ? Math.min(1, (+a[0] || 0)/14) : 0; k.j *= (1 + (Math.random() + Math.random() - 1)*set.spread)*(1 - big*0.12); // a bigger blow is a lower one
       if(!k.verb) k.verb = set.room; const lvl = Math.pow(10, (Math.random()*3 - 1.5 + big*3)/20); stat.played++;
-      SoundKit.prim.buf(c, buf, set.gain*lvl*(name === 'creatureCall' ? SoundKit.getVoiceVolume()*1.25 : 1)*SoundKit.getSfxVolume(), set.delay || 0); }}; }
+      SoundKit.prim.buf(c, buf, set.gain*lvl*(name === 'creatureCall' ? SoundKit.getVoiceVolume()*1.77 : 1)*SoundKit.getSfxVolume(), set.delay || 0); }}; }
 
   // ---- the creatures' voices: animal first, then family (SOUND5). Who has no voice of its own (elementals, jellyfish, worms) stays silent
   const CALL_OF = {otter: 'chitter', hummingbird: 'hummer', owl: 'owl', 'great horned owl': 'owl', 'snowy owl': 'owl', eagle: 'raptor', hawk: 'raptor', condor: 'raptor', vulture: 'raptor', crow: 'crow', raven: 'crow', magpie: 'crow', duck: 'duck', mallard: 'duck', goose: 'duck', swan: 'duck',

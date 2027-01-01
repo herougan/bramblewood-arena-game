@@ -74888,10 +74888,10 @@ function maybeBark(uid, kind, opts){
 // 2027-01-01 (SOUND5): a line opens with the animal's own call, then the babble he likes reads it out; a sound-text line ("*hiss*") is the call alone. Without a recording, the babble as before
 function barkCall(d){ const f = typeof Sound3 !== 'undefined' && Sound3.callOf(d); if(!f || !Sound3.takes['call_' + f] || SoundKit.getVoiceVolume() <= 0) return false; SoundKit.creatureCall(f); return true; }
 function barkSay(text, voice, d){ const c = barkCall(d); if(!c) SoundKit.barkBabble(text, voice); else if(!/^\s*\*/.test(text)) SoundKit.barkBabble(text, Object.assign({}, voice, {delay: 0.35})); }
-// a kind of creature calls the first time it enters a fight, one voice at a time, quietly under its landing; "Voice lines: Off" stops it
+// each animal family calls the first time one of it enters a fight, one voice at a time, quietly under its landing; "Voice lines: Off" stops it
 const arriveCalls = {match: null, seen: new Set(), at: 0};
 function arriveCall(uid, d){ const m = matchState, now = Date.now(); if(!m || !d || voiceLinesMode() === 'off') return false; if(arriveCalls.match !== m){ arriveCalls.match = m; arriveCalls.seen = new Set(); }
-  if(arriveCalls.seen.has(d.id) || now - arriveCalls.at < 900 || now < barkBusyUntil) return false; const el = boardCardEl(uid); let ok = false; SoundKit.at(el, ()=>{ ok = barkCall(d); }); if(ok){ arriveCalls.seen.add(d.id); arriveCalls.at = now; } return ok; }
+  const f = typeof Sound3 !== 'undefined' && Sound3.callOf(d); if(!f || arriveCalls.seen.has(f) || now - arriveCalls.at < 900 || now < barkBusyUntil) return false; const el = boardCardEl(uid); let ok = false; SoundKit.at(el, ()=>{ ok = barkCall(d); }); if(ok){ arriveCalls.seen.add(f); arriveCalls.at = now; } return ok; }
 function barkShow(item){
   const now = Date.now();
   if(now < barkBusyUntil && !(item.forced && !(barkCurrent && barkCurrent.forced))){
