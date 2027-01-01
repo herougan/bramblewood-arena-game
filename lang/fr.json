@@ -7827,5 +7827,6 @@
  "Dies when you play it": "Meurt quand vous la jouez",
  "As it dies, {name} strikes {target} for {n}.": "En mourant, {name} frappe {target} de {n}.",
  "{unit} dies of its Injury ({n}).": "{unit} meurt de sa Blessure ({n}).",
- "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "Un seul coup avec sa propre Attaque ; ses effets de frappe, comme Poison, comptent. Rien ne riposte. Elle ne touche jamais la ronce."
+ "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "Un seul coup avec sa propre Attaque ; ses effets de frappe, comme Poison, comptent. Rien ne riposte. Elle ne touche jamais la ronce.",
+ "Its Injury may kill it as you play it.": "Sa Blessure peut la tuer quand vous la jouez."
 }

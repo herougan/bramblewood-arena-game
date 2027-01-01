@@ -7827,5 +7827,6 @@
  "Dies when you play it": "Muore quando la giochi",
  "As it dies, {name} strikes {target} for {n}.": "Morendo, {name} colpisce {target}: {n}.",
  "{unit} dies of its Injury ({n}).": "{unit} muore per la sua Ferita ({n}).",
- "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "Un colpo con il proprio Attacco; contano i suoi effetti quando colpisce, come Veleno. Nulla risponde. Non colpisce mai il rovo."
+ "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "Un colpo con il proprio Attacco; contano i suoi effetti quando colpisce, come Veleno. Nulla risponde. Non colpisce mai il rovo.",
+ "Its Injury may kill it as you play it.": "La sua Ferita può ucciderla quando la giochi."
 }

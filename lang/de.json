@@ -7826,5 +7826,6 @@
  "Dies when you play it": "Stirbt beim Ausspielen",
  "As it dies, {name} strikes {target} for {n}.": "Sterbend schlägt {name} {target} für {n}.",
  "{unit} dies of its Injury ({n}).": "{unit} stirbt an ihrer Verletzung ({n}).",
- "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "Ein Schlag mit dem eigenen Angriff; eigene Treffer-Fähigkeiten wie Gift zählen. Nichts schlägt zurück. Den Dornbusch trifft sie nie."
+ "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "Ein Schlag mit dem eigenen Angriff; eigene Treffer-Fähigkeiten wie Gift zählen. Nichts schlägt zurück. Den Dornbusch trifft sie nie.",
+ "Its Injury may kill it as you play it.": "Ihre Verletzung kann sie beim Ausspielen töten."
 }

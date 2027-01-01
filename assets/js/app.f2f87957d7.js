@@ -970,7 +970,7 @@ PASSIVE_DEFS.push(
   {key:'revenge', category:'passive', label:TX('ui.skn-revenge'), kind:'boolean', desc:()=> TX('ui.sk-revenge'), codexNote:TX('ui.sk-revenge-codex')},
   {key:'nursingWho', category:'passive', label:TX('ui.n1-nursing-all-name'), kind:'select', selectOptions:()=> [{value:'all', label:TX('ui.n1-nursing-all-name')}], desc:()=> TX('ui.n1-nursing-all-tip')},
   {key:'nursingBerries', category:'passive', label:TX('ui.n1-nursing-berries-name'), kind:'number', min:1, defaultValue:3, desc:v=> TX('ui.sk-nursing-berries', {b: numOr(v, 3), m: N1_UI.boost})},
-  {key:'injuredDeadly', category:'passive', label:TX('ui.n1-deadly-name'), kind:'boolean', desc:()=> TX('ui.n1-deadly-tip')});;
+  {key:'injuredDeadly', category:'passive', label:TX('ui.n1-deadly-name'), kind:'boolean', desc:()=> TX('ui.n1-deadly-short'), codexNote:TX('ui.n1-deadly-tip')});;
 Object.assign(SKILL_ICON, {revenge:'⚰️', nursingWho:'🍼', nursingBerries:'🫐', injuredDeadly:'🩹'});;
 sk1Patch(PASSIVE_DEFS, 'mimic', {category:'passive', label:TX('ui.skn-mimic'), kind:'boolean', desc:()=> TX('ui.sk-mimic')});;
 Object.assign(SKILL_ICON, {mimic:'🪞'});;

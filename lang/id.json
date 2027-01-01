@@ -7827,5 +7827,6 @@
  "Dies when you play it": "Mati saat dimainkan",
  "As it dies, {name} strikes {target} for {n}.": "Saat mati, {name} memukul {target}: {n}.",
  "{unit} dies of its Injury ({n}).": "{unit} mati karena Cederanya ({n}).",
- "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "Satu pukulan dengan Serangannya sendiri; efek pukulannya seperti Racun tetap berlaku. Tak ada yang membalas. Tak pernah mengenai semak."
+ "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "Satu pukulan dengan Serangannya sendiri; efek pukulannya seperti Racun tetap berlaku. Tak ada yang membalas. Tak pernah mengenai semak.",
+ "Its Injury may kill it as you play it.": "Cederanya bisa membunuhnya saat dimainkan."
 }

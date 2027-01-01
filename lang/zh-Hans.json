@@ -7827,5 +7827,6 @@
  "Dies when you play it": "打出即死亡",
  "As it dies, {name} strikes {target} for {n}.": "{name}临死攻击{target}，造成 {n} 点伤害。",
  "{unit} dies of its Injury ({n}).": "{unit}死于自身的负伤（{n}）。",
- "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "用自身攻击力打一下，中毒等自身的命中技能照常生效。不会被反击，也不会攻击荆棘。"
+ "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "用自身攻击力打一下，中毒等自身的命中技能照常生效。不会被反击，也不会攻击荆棘。",
+ "Its Injury may kill it as you play it.": "打出时可能死于自身的负伤。"
 }

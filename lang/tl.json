@@ -7826,5 +7826,6 @@
  "Dies when you play it": "Mamamatay pag nilaro mo",
  "As it dies, {name} strikes {target} for {n}.": "Habang namamatay, hinampas ni {name} si {target}: {n}.",
  "{unit} dies of its Injury ({n}).": "Namatay si {unit} sa Sugat nito ({n}).",
- "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "Isang hampas gamit ang sariling Atake; bilang ang mga epekto nito sa tama, tulad ng Lason. Walang gaganti. Hindi nito tinatamaan ang bramble."
+ "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "Isang hampas gamit ang sariling Atake; bilang ang mga epekto nito sa tama, tulad ng Lason. Walang gaganti. Hindi nito tinatamaan ang bramble.",
+ "Its Injury may kill it as you play it.": "Maaari itong mamatay sa sarili nitong Sugat kapag nilaro mo."
 }

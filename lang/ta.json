@@ -7828,5 +7828,6 @@
  "Dies when you play it": "ஆடினால் இறந்துவிடும்",
  "As it dies, {name} strikes {target} for {n}.": "இறக்கும்போது {name}, {target} ஐ {n} தாக்கியது.",
  "{unit} dies of its Injury ({n}).": "{unit} தன் காயத்தால் இறந்தது ({n}).",
- "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "தன் சொந்தத் தாக்குதலுடன் ஒரு அடி; நஞ்சு போன்ற அதன் திறன்களும் செயல்படும். எதுவும் திருப்பித் தாக்காது. முட்புதரை ஒருபோதும் தாக்காது."
+ "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "தன் சொந்தத் தாக்குதலுடன் ஒரு அடி; நஞ்சு போன்ற அதன் திறன்களும் செயல்படும். எதுவும் திருப்பித் தாக்காது. முட்புதரை ஒருபோதும் தாக்காது.",
+ "Its Injury may kill it as you play it.": "நீங்கள் ஆடும்போது அதன் காயம் அதைக் கொல்லலாம்."
 }

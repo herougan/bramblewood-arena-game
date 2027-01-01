@@ -7826,5 +7826,6 @@
  "Dies when you play it": "Muere al jugarla",
  "As it dies, {name} strikes {target} for {n}.": "Al morir, {name} golpea a {target}: {n}.",
  "{unit} dies of its Injury ({n}).": "{unit} muere de su Herida ({n}).",
- "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "Un golpe con su propio Ataque; cuentan sus efectos al golpear, como Veneno. Nada devuelve el golpe. Nunca da a la zarza."
+ "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "Un golpe con su propio Ataque; cuentan sus efectos al golpear, como Veneno. Nada devuelve el golpe. Nunca da a la zarza.",
+ "Its Injury may kill it as you play it.": "Su Herida puede matarla al jugarla."
 }

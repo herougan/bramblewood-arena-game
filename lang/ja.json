@@ -7827,5 +7827,6 @@
  "Dies when you play it": "プレイすると倒れる",
  "As it dies, {name} strikes {target} for {n}.": "{name}が倒れ際に{target}へ{n}ダメージ。",
  "{unit} dies of its Injury ({n}).": "{unit}は手負いで倒れた（{n}）。",
- "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "自分の攻撃力で1回。毒など自分の命中時スキルも効く。反撃は受けない。イバラには当たらない。"
+ "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "自分の攻撃力で1回。毒など自分の命中時スキルも効く。反撃は受けない。イバラには当たらない。",
+ "Its Injury may kill it as you play it.": "プレイした時、自分の手負いで倒れることがある。"
 }

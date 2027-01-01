@@ -7828,5 +7828,6 @@
  "Dies when you play it": "내면 죽어요",
  "As it dies, {name} strikes {target} for {n}.": "{name} 죽으면서 {target}에게 {n} 피해.",
  "{unit} dies of its Injury ({n}).": "{unit} 상처로 죽음 ({n}).",
- "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "자신의 공격력으로 한 번 때리며 독 같은 자신의 적중 효과도 적용돼요. 반격받지 않고, 가시덤불은 공격하지 않아요."
+ "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "자신의 공격력으로 한 번 때리며 독 같은 자신의 적중 효과도 적용돼요. 반격받지 않고, 가시덤불은 공격하지 않아요.",
+ "Its Injury may kill it as you play it.": "낼 때 자기 상처로 죽을 수 있어요."
 }
