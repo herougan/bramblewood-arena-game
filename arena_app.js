@@ -7050,6 +7050,9 @@ const SoundKit = (()=>{
       playBuf(c, bakedBuf(c, 'rallyHorn', hornBuf), 0.06 * sfxVolume, 0); // 2026-11-18 (package FXAUD2): was 0.11 (RMS -27.5, 10 dB over the median cue)
       return true;
     },
+    // 2027-01-02 (BIGBOSS1): sand pouring off something huge (a long soft hiss that swells and falls, grains in it); a big boss's name coming down (a stone stamp, its grit)
+    bb1Sand(){ fnoise(1.9, 0.055, {type:'bandpass', freq:2600, freqEnd:900, q:0.5, attack:0.35, crackle:0.12}); fnoise(1.4, 0.06, {type:'lowpass', freq:260, freqEnd:110, attack:0.3}); },
+    bb1Name(){ sweep(120, 42, 0.34, 'sine', 0.2); fnoise(0.16, 0.14, {type:'lowpass', freq:900, freqEnd:160, attack:0.002}); fnoise(0.3, 0.035, {type:'bandpass', freq:1500, freqEnd:600, q:0.7, crackle:0.1, attack:0.01, delay:0.05}); },
     // 2026-12-07 (package SFX1207): the ground heaves: a lowpassed rumble over a sinking sine, five settling thumps and a grit of stones
     earthquakeTone(){ fnoise(0.9, 0.14, {type:'lowpass', freq:220, freqEnd:60, attack:0.08}); sweep(58, 40, 0.7, 'sine', 0.14);
       [0, 0.14, 0.26, 0.36, 0.45].forEach((d, i)=> fnoise(0.07, 0.07 - i*0.008, {type:'lowpass', freq:300, attack:0.003, delay:d}));

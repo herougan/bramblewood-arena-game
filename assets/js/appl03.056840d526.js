@@ -1003,6 +1003,8 @@ function mcxMapBody(m, S){
   const first = mcxFirstMaps(), fresh = vis.filter(id=> !m.sub && first.get(id) === num), old = vis.length - fresh.length;
   if(vis.length) out.push(`<h4 class="mx-h">${escapeHtml(TX('ui.ui54-cards'))}</h4><div class="mx-cards">${fresh.map(id=> `<span class="mx-nc" data-mxcard="${escapeAttr(id)}">${cardChipHTML(defs[id], {noDefid: true})}<b class="mx-new">${escapeHtml(TX('ui.ui54-new'))}</b></span>`).join('')}${old ? `<small class="mx-more">${escapeHtml(TX('ui.ui54-earlier', {n: old}))}</small>` : ''}</div>`);
   const bn = m.nodes.slice().reverse().find(n=> /boss/.test(n.kind || '')), beaten = bn && pr.completed.includes(conquestNodeId(m.id, bn.key));
+  const bb = bn && (beaten || adminModeEnabled) && bossSplashOf(bn, m.id);
+  if(bb) out.push(`<button type="button" class="mx-bb" data-mxbb="${escapeAttr(bb.id)}" style="--bb:url('${bb.art}')" aria-label="${escapeAttr(TX('ui.bb1-watch') + ': ' + (bn.name || ''))}"><b>${escapeHtml(bn.name || '')}</b><span>▶ ${escapeHtml(TX('ui.bb1-watch'))}</span></button>`);
   const un = m.sub ? (mpMapById(m.parent) || {}).name : (m.unlockAfter ? (mpMapById(m.unlockAfter) || {}).name : (num ? (mainConquestMaps()[num - 1] || {}).name : ''));
   const facts = (bn ? `<li><span>${escapeHtml(_t(bossWordOf(bn, m.id) || 'Boss'))}</span><b>${beaten || adminModeEnabled ? `${bn.icon || '👑'} ${escapeHtml(bn.name || '')}` : '?'}</b></li>` : '') + (un ? `<li><span>${escapeHtml(TX('ui.ui54-opens', {name: un}))}</span></li>` : '');
   if(facts) out.push(`<ul class="mx-facts">${facts}</ul>`);
@@ -1022,6 +1024,7 @@ function wireMapCodex(root){
   codexTurnFn = d=>{ if(d === 'first' || d === 'last'){ const S = mcxMaps(), m = S.mains[d === 'first' ? 0 : S.mains.length - 1]; if(m) mcxShow(panel, m.id, d === 'first' ? -1 : 1); } else mcxStep(panel, d); };
   panel.addEventListener('click', ev=>{
     const chip = ev.target.closest('[data-mxcard]'); if(chip){ try{ openCardDetail(chip.getAttribute('data-mxcard'), {generic:true}); }catch(e){} return; }
+    const bb = ev.target.closest('[data-mxbb]'); if(bb){ const [mid, key] = bb.dataset.mxbb.split(':'), f = findConquestNode(mid, key), sp = f && bossSplashOf(f.node, mid); if(sp) bossSplashLoad(sp).then(()=> bossSplashPlay(f.node, sp, {long: true, kicker: _t(bossWordOf(f.node, mid) || 'Boss')})); return; }
     const step = ev.target.closest('[data-mxstep]'); if(step){ mcxStep(panel, +step.dataset.mxstep); return; }
     const go = ev.target.closest('[data-mxgo]'); if(go){ mcxShow(panel, go.dataset.mxgo, 1); return; }
     const btn = ev.target.closest('.mx-roll'); if(!btn) return;
@@ -7154,6 +7157,7 @@ function cos2AfterClear(node, was){
     got = got.concat(COS.grantEvent({kind: 'mapClear', map: n}));
     const pk = COS.openPack(n); if(pk && pk.fresh){ cos2Pending.push({id: pk.id, kind: 'pack'}); cos2ShowSoon(); }
   }
+  if(was.first) COS.grantEvent({kind: 'bossNode', node: conquestNodeId(node.mapId, node.nodeId)}).forEach(id=>{ cos2Pending.push({id, kind: 'art'}); cos2ShowSoon(); });
   cos2Granted(got);
 }
 function cos2SlotFor(it, ctx){
@@ -7169,15 +7173,16 @@ function cos2GlyphHTML(it){
   if(it.category === 'border') return `<i class="ui16-sw is-border cos2-sw" data-ui16-border="${escapeAttr(it.legacy)}"></i>`;
   if(it.category === 'name-effect') return cos2NameFxHTML({nameFx: it.legacy}, 'Aa');
   if(it.category === 'card-back') return `<i class="cos2-sw cos2-back bw-back bk-unit${it.source.kind === 'default' ? '' : p3BackCls({back: it})}"></i>`;
+  if(it.art) return `<img class="cos2-pic" src="${it.art}" alt="" loading="lazy" draggable="false">`;
   return escapeHtml(it.glyph);
 }
 function cos2Reveal(p){
   const it = p && COS.item(p.id); if(!it){ cos2ShowSoon(); return; }
   if(p.kind === 'pack' && !p.chest1){ p.chest1 = true; chest1Play([chest1Item(cos2GlyphHTML(it), it.rarity, 0, _t(it.name))]).then(()=> cos2Reveal(p)); return; }
   const ov = document.createElement('div'); ov.className = 'modal-overlay cos2-reveal' + (fxAtLeast('low') && !reducedMotion() ? '' : ' is-still');
-  ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', TX(p.kind === 'drop' ? 'ui.cos2-drop' : 'ui.cos2-pack'));
+  ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', TX(p.kind === 'art' ? 'ui.bb1-won' : p.kind === 'drop' ? 'ui.cos2-drop' : 'ui.cos2-pack'));
   ov.innerHTML = `<div class="modal cos2-reveal-card" style="--cos-r:${cos2RarColor(it.rarity)}">
-    <div class="cos2-reveal-kick">${p.kind === 'drop' ? '✨' : '🎁'} ${escapeHtml(TX(p.kind === 'drop' ? 'ui.cos2-drop' : 'ui.cos2-pack'))}</div>
+    <div class="cos2-reveal-kick">${p.kind === 'art' ? '🖼️' : p.kind === 'drop' ? '✨' : '🎁'} ${escapeHtml(TX(p.kind === 'art' ? 'ui.bb1-won' : p.kind === 'drop' ? 'ui.cos2-drop' : 'ui.cos2-pack'))}</div>
     <div class="cos2-reveal-item"><span class="cos2-reveal-glyph" aria-hidden="true">${cos2GlyphHTML(it)}</span><b>${escapeHtml(_t(it.name))}</b><small>${escapeHtml(rarityLabelOf(it.rarity))} · ${escapeHtml(TX(COS2_CAT_TX[it.category]))}</small></div>
     <div class="cos2-reveal-btns"><button type="button" class="btn primary" data-act="wear">${escapeHtml(TX('ui.cos2-wear-it'))}</button><button type="button" class="btn" data-act="ok">${escapeHtml(_t('Continue'))}</button></div></div>`;
   document.body.appendChild(ov);

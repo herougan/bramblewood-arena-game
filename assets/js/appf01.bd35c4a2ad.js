@@ -1327,7 +1327,11 @@ function tutorialHatchlingIfAllZero(id){
 }
 function eggChoiceForNewCopy(id){ try{ const a = myCardCopies[id] || [], c = a[a.length - 1]; if(c && c.uid) queueEggChoice(id, c.uid); }catch(e){} }
 function fightPayRead(){ try{ const v = JSON.parse(localStorage.getItem(FIGHT_PAY_KEY) || 'null'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }catch(e){ return {}; } }
-function bossPrep(node){ bossArt(node); setTimeout(()=>{ try{ if(fxAtLeast('low') && !reducedMotion()) FX.V.bossPrep(bossDropOpts(node, node.kind === 'miniboss' ? 'mini' : '')); }catch(e){} }, 400); }
+function bossPrep(node){ const sp = bossSplashOf(node); if(sp) bossSplashLoad(sp); bossArt(node); setTimeout(()=>{ try{ if(fxAtLeast('low') && !reducedMotion()) FX.V.bossPrep(bossDropOpts(node, node.kind === 'miniboss' ? 'mini' : '')); }catch(e){} }, 400); }
+function bossSplashFetch(mapId){ const m = CONQUEST_MAPS.find(x=> x.id === mapId), n = m && m.nodes.find(x=> BOSS_SPLASH[conquestNodeId(m.id, x.key)]); if(n && fxLevelSetting() !== 'none') bossSplashLoad(bossSplashOf(n, m.id)); }
+function bossSplashPlay(node, sp, o){ o = o || {}; if(!sp || !sp.ready || !fxAtLeast('low')) return null; let met = {}; try{ met = JSON.parse(localStorage.getItem(BOSS_SPLASH_KEY)) || {}; }catch(e){} const long = o.long || !met[sp.id]; if(!o.long){ met[sp.id] = 1; try{ localStorage.setItem(BOSS_SPLASH_KEY, JSON.stringify(met)); }catch(e){} }
+  const cue = {come: 'bossRumble', name: 'bb1Name', crack: 'earthquakeTone', fire: 'earthquakeTone', sand: 'bb1Sand', tear: 'tapeRip'};
+  return BossSplash.play(Object.assign({art: sp.im, map: sp.mapIm, look: sp.look, name: node.name, kicker: o.kicker || bossKicker(node), long, still: reducedMotion(), plain: !fxAtLeast('med'), rate: fxAtLeast('high') ? Math.min(1.5, devicePixelRatio || 1) : .75, sound: c=>{ const k = SoundKit[cue[c]]; if(k) k.call(SoundKit); }}, o)); }
 function flairLairMap(map){ return !!(map && map.finalBoss === true); }
 function flairLairNode(map, node){ return flairLairMap(map) && !!(node && node.finalBoss === true); }
 function showVersusOpener(map, node, myChar, enemyChar){
