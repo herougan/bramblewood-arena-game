@@ -7807,15 +7807,11 @@
  "Bleed adds up with every bite and hurts the enemy on its own turn. Start in the first round.": "O Sangramento se acumula a cada mordida e fere o inimigo no turno dele. Comece na primeira rodada.",
  "Sleep Powder falls on those it reaches. Asleep, the archer misses its turn: that is the round you need.": "O Pó do sono cai sobre quem alcança. Dormindo, a arqueira perde o turno: é a rodada de que você precisa.",
  "Curse of Lupus": "Maldição de Lupus",
- "Your creature falls, a wolf stands up. Pick the price.": "Sua criatura cai, um lobo se levanta. Escolha o preço.",
  "Hide a wolf in one of your creatures.": "Esconda um lobo em uma de suas criaturas.",
  "A cursed one that falls gets up once, as a wolf. Lupus never bites for free.": "O amaldiçoado que cai levanta uma vez, como lobo. Lupus nunca morde de graça.",
  "Blood Debt": "Dívida de sangue",
- "It dies, a 5/10 wolf takes its place, once a match. When that wolf dies, your bramble loses {n} Health.": "Ao morrer, um lobo 5/10 toma seu lugar, uma vez por partida. Quando o lobo morre, seu silvado perde {n} de Vida.",
  "Gaunt": "Esquálida",
- "It dies, a 5/10 wolf takes its place, once a match. It loses {n} Attack and {n} Health.": "Ao morrer, um lobo 5/10 toma seu lugar, uma vez por partida. Ela perde {n} de Ataque e {n} de Vida.",
  "Fed to the Pack": "Alimento da alcateia",
- "Another card leaves your army. The cursed one dies, a 5/10 wolf takes its place, once a match.": "Outra carta deixa seu exército. Ao morrer a amaldiçoada, um lobo 5/10 toma seu lugar, uma vez por partida.",
  "First the card for the pack, then the card to curse.": "Primeiro a carta para a alcateia, depois a amaldiçoada.",
  "When it dies, a 5/10 wolf takes its place, once.": "Ao morrer, um lobo 5/10 toma seu lugar, uma vez.",
  "When that wolf dies, your bramble loses {n} Health.": "Quando esse lobo morre, seu silvado perde {n} de Vida.",
@@ -7842,5 +7838,8 @@
  "Something trots after you, sits when you turn, and looks elsewhere.": "Algo trota atrás de você, senta quando você vira e olha para o lado.",
  "{name} joins you": "{name} se junta a você",
  "−{n} Health for your bramble next match": "−{n} de Vida para seu silvado na próxima partida",
- "Bramble −{n} max Health": "Silvado −{n} Vida máx."
+ "Bramble −{n} max Health": "Silvado −{n} Vida máx.",
+ "A cursed creature dies, a 5/10 wolf takes its place, once a match. Pick the price.": "Uma criatura amaldiçoada morre, um lobo 5/10 toma seu lugar, uma vez por partida. Escolha o preço.",
+ "It loses {n} Attack and {n} Health.": "Ela perde {n} de Ataque e {n} de Vida.",
+ "Another card leaves your army.": "Outra carta deixa seu exército."
 }

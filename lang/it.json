@@ -7807,15 +7807,11 @@
  "Bleed adds up with every bite and hurts the enemy on its own turn. Start in the first round.": "Il Sanguinamento si accumula a ogni morso e ferisce il nemico nel suo turno. Comincia dal primo round.",
  "Sleep Powder falls on those it reaches. Asleep, the archer misses its turn: that is the round you need.": "La Polvere del sonno cade su chi raggiunge. Addormentata, l’arciera perde il turno: è il round che ti serve.",
  "Curse of Lupus": "Maledizione di Lupus",
- "Your creature falls, a wolf stands up. Pick the price.": "La tua creatura cade, un lupo si rialza. Scegli il prezzo.",
  "Hide a wolf in one of your creatures.": "Nascondi un lupo in una tua creatura.",
  "A cursed one that falls gets up once, as a wolf. Lupus never bites for free.": "Il maledetto che cade si rialza una volta, da lupo. Lupus non morde mai gratis.",
  "Blood Debt": "Debito di sangue",
- "It dies, a 5/10 wolf takes its place, once a match. When that wolf dies, your bramble loses {n} Health.": "Quando muore, un lupo 5/10 prende il suo posto, una volta a partita. Se il lupo muore, il tuo rovo perde {n} Salute.",
  "Gaunt": "Scarna",
- "It dies, a 5/10 wolf takes its place, once a match. It loses {n} Attack and {n} Health.": "Quando muore, un lupo 5/10 prende il suo posto, una volta a partita. Perde {n} Attacco e {n} Salute.",
  "Fed to the Pack": "In pasto al branco",
- "Another card leaves your army. The cursed one dies, a 5/10 wolf takes its place, once a match.": "Un'altra carta lascia il tuo esercito. Quando la maledetta muore, un lupo 5/10 prende il suo posto, una volta a partita.",
  "First the card for the pack, then the card to curse.": "Prima la carta per il branco, poi quella da maledire.",
  "When it dies, a 5/10 wolf takes its place, once.": "Quando muore, un lupo 5/10 prende il suo posto, una volta.",
  "When that wolf dies, your bramble loses {n} Health.": "Quando quel lupo muore, il tuo rovo perde {n} Salute.",
@@ -7842,5 +7838,8 @@
  "Something trots after you, sits when you turn, and looks elsewhere.": "Qualcosa ti trotterella dietro, si siede quando ti volti e guarda altrove.",
  "{name} joins you": "{name} si unisce a te",
  "−{n} Health for your bramble next match": "−{n} Salute per il tuo rovo nella prossima partita",
- "Bramble −{n} max Health": "Rovo −{n} Salute max"
+ "Bramble −{n} max Health": "Rovo −{n} Salute max",
+ "A cursed creature dies, a 5/10 wolf takes its place, once a match. Pick the price.": "Una creatura maledetta muore, un lupo 5/10 prende il suo posto, una volta a partita. Scegli il prezzo.",
+ "It loses {n} Attack and {n} Health.": "Perde {n} Attacco e {n} Salute.",
+ "Another card leaves your army.": "Un'altra carta lascia il tuo esercito."
 }

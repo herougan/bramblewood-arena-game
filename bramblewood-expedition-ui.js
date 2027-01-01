@@ -196,12 +196,12 @@ function expOptText(run, o){
   const gains = {mutate: [o.k, o.v], enhance: [o.k, o.v], stabilise: ['endurance', true], fletch: ['reach', true], anoint: ['shield', X('anoint')]}[id];
   const techSkill = t=> { const m = R.TECH[t] || {}, k = Object.keys(m)[0]; return k ? expSkillText(k, m[k]) : ''; };
   const line = gains ? TX('ui.ex-op-gains-d', {skill: expSkillText(gains[0], gains[1])})
-    : id === 'compress' ? TX('ui.ex-s-lean-d') : id === 'catalyst' ? TX('ui.ex-fx-lvRand', {n: X('catalyst')}) : id === 'plating' ? TX('ui.ex-fx-hp', {n: X('plating')}) : id === 'cook' ? TX('ui.ex-fx-hp', {n: X('cook')})
+    : id === 'lupusDebt' ? TX('ui.sk-lupus-debt', {n: X(id)}) : id === 'compress' ? TX('ui.ex-s-lean-d') : id === 'catalyst' ? TX('ui.ex-fx-lvRand', {n: X('catalyst')}) : id === 'plating' ? TX('ui.ex-fx-hp', {n: X('plating')}) : id === 'cook' ? TX('ui.ex-fx-hp', {n: X('cook')})
     : id === 'grace' ? TX('ui.ex-fx-heal', {n: Math.min(run.maxHp - run.hp, Math.round(run.maxHp * X('grace')))}) : id === 'whet' ? TX('ui.ex-fx-army-a', {who: expWhoText('cheap'), n: 1})
     : id === 'tech' || id === 'refit' ? TX('ui.ex-op-' + id + '-d', {tech: TX('ui.ex-tech-' + o.t), skill: techSkill(o.t)})
     : id === 'culture' ? TX('ui.ex-op-culture-d', {name: (defs[o.card] || {}).name || o.card || ''}) : id === 'meltdown' ? TX('ui.ex-op-meltdown-d', {old: art(o.lose), name: art(o.art)})
     : ['reagent', 'blessing', 'bloodPrice', 'offering'].includes(id) ? TX('ui.ex-op-' + id + '-d', {name: art(o.art), n: X(id) || 0})
-    : ['distil', 'strip', 'tithe', 'drain', 'essence', 'drill', 'reinforce', 'lupusDebt', 'lupusGaunt'].includes(id) ? TX('ui.ex-op-' + id + '-d', {n: X(id)}) : TX('ui.ex-op-' + id + '-d'); // EXRULES1: + Drill's +n/+n
+    : ['distil', 'strip', 'tithe', 'drain', 'essence', 'drill', 'reinforce', 'lupusGaunt'].includes(id) ? TX('ui.ex-op-' + id + '-d', {n: X(id)}) : TX('ui.ex-op-' + id + '-d'); // EXRULES1: + Drill's +n/+n
   const lines = [line]; if(id === 'tales' && X('tales')) lines.push(TX('ui.ex-fx-shells', {n: X('tales')})); if(o.art) lines.push(...expRelicInfo(o.art).lines); // the artefact it gives, what that does
   return {name, lines, tag: R.OPT[id] && R.OPT[id].c ? TX('ui.ex-c-' + R.OPT[id].c) : ''};
 }
@@ -566,7 +566,7 @@ const EXP_SKY = {clear: '☁️', rain: '🌧️', hail: '🌨️', sun: '☀️
 const expSkyHTML = (k, head)=> !EXP_SKY[k] ? '' : `<p class="ex-sky"><i aria-hidden="true">${EXP_SKY[k]}</i><span>${head ? `<small>${escapeHtml(TX('ui.sky-next'))}</small> ` : ''}<b>${escapeHtml(TX('ui.sky-' + k))}</b> <span>${escapeHtml(TX('ui.sky-' + k + '-d'))}</span></span></p>`;
 let expWheelSeen = '';
 function expWheelHTML(run, k){ if(!EXP_SKY[k]) return ''; const ks = Object.keys(EXP_SKY), at = [run.id, BramblewoodRogue.fightRound(run)].join(':'), turn = at !== expWheelSeen && expMoves(); expWheelSeen = at; if(turn) [0, 90, 180, 280, 400, 560, 760].forEach((ms, i)=> setTimeout(()=> expCue('exTally', i), ms));
-  return `<div class="ex-wheel${turn ? ' turn' : ''}" style="--to:${-45 * ks.indexOf(k)}deg" aria-hidden="true">${ks.map((x, i)=> `<i style="--a:${45 * i}deg">${EXP_SKY[x]}</i>`).join('')}</div>`; }
+  return `<span class="ex-wheelbox"><div class="ex-wheel${turn ? ' turn' : ''}" style="--to:${-45 * ks.indexOf(k)}deg" aria-hidden="true">${ks.map((x, i)=> `<i style="--a:${45 * i}deg">${EXP_SKY[x]}</i>`).join('')}</div></span>`; }
 // EXLOOK2:BEGIN (2026-12-30, owner 12-27 21:45 A7, A10, A11, A12; docs/design/exlook2-2026-12-30.md): the path map, the coin flip, the fanfare, the fades, the settings, the day's quests.
 let expMapOpen = false, expTouch = false, expLastScr = '', expTell = null, expLegendT = 0;
 const expCue = (n, ...a)=>{ try{ if(SoundKit[n]) SoundKit[n](...a); }catch(e){} };

@@ -7808,15 +7808,11 @@
  "Bleed adds up with every bite and hurts the enemy on its own turn. Start in the first round.": "ஒவ்வொரு கடியிலும் இரத்தப்போக்கு கூடும்; எதிரியின் முறையிலேயே அதைக் காயப்படுத்தும். முதல் சுற்றில் தொடங்கு.",
  "Sleep Powder falls on those it reaches. Asleep, the archer misses its turn: that is the round you need.": "தூக்கப் பொடி எட்டுபவர்கள் மீது விழும். தூங்கும் வில்லாளி தன் முறையை இழக்கும்; அதுவே உனக்குத் தேவையான சுற்று.",
  "Curse of Lupus": "லூபஸின் சாபம்",
- "Your creature falls, a wolf stands up. Pick the price.": "உன் உயிரினம் விழும், ஓநாய் எழும். விலையைத் தேர்ந்தெடு.",
  "Hide a wolf in one of your creatures.": "உன் உயிரினம் ஒன்றில் ஓநாயை மறை.",
  "A cursed one that falls gets up once, as a wolf. Lupus never bites for free.": "சபிக்கப்பட்டது விழுந்தால் ஒருமுறை ஓநாயாக எழும். லூபஸ் சும்மா கடிப்பதில்லை.",
  "Blood Debt": "இரத்தக் கடன்",
- "It dies, a 5/10 wolf takes its place, once a match. When that wolf dies, your bramble loses {n} Health.": "இறந்தால் 5/10 ஓநாய் அதன் இடம் பிடிக்கும், போட்டிக்கு ஒருமுறை. அந்த ஓநாய் இறந்தால் உன் முட்புதர் {n} உயிர் இழக்கும்.",
  "Gaunt": "மெலிந்தது",
- "It dies, a 5/10 wolf takes its place, once a match. It loses {n} Attack and {n} Health.": "இறந்தால் 5/10 ஓநாய் அதன் இடம் பிடிக்கும், போட்டிக்கு ஒருமுறை. அது {n} தாக்குதல், {n} உயிர் இழக்கும்.",
  "Fed to the Pack": "கூட்டத்திற்கு இரை",
- "Another card leaves your army. The cursed one dies, a 5/10 wolf takes its place, once a match.": "வேறொரு அட்டை உன் படையை விட்டுப் போகும். சபிக்கப்பட்டது இறந்தால் 5/10 ஓநாய் அதன் இடம் பிடிக்கும், போட்டிக்கு ஒருமுறை.",
  "First the card for the pack, then the card to curse.": "முதலில் கூட்டத்திற்கான அட்டை, பிறகு சபிக்கும் அட்டை.",
  "When it dies, a 5/10 wolf takes its place, once.": "இறந்தால் 5/10 ஓநாய் ஒருமுறை அதன் இடம் பிடிக்கும்.",
  "When that wolf dies, your bramble loses {n} Health.": "அந்த ஓநாய் இறந்தால் உன் முட்புதர் {n} உயிர் இழக்கும்.",
@@ -7843,5 +7839,8 @@
  "Something trots after you, sits when you turn, and looks elsewhere.": "ஏதோ உன் பின்னால் ஓடிவந்து, நீ திரும்பினால் உட்கார்ந்து வேறெங்கோ பார்க்கிறது.",
  "{name} joins you": "{name} உன்னுடன் சேரும்",
  "−{n} Health for your bramble next match": "அடுத்த போட்டியில் உன் முட்புதருக்கு −{n} உயிர்",
- "Bramble −{n} max Health": "முட்புதர் −{n} அதிகபட்ச உயிர்"
+ "Bramble −{n} max Health": "முட்புதர் −{n} அதிகபட்ச உயிர்",
+ "A cursed creature dies, a 5/10 wolf takes its place, once a match. Pick the price.": "சபிக்கப்பட்ட உயிரினம் இறந்தால் 5/10 ஓநாய் அதன் இடம் பிடிக்கும், போட்டிக்கு ஒருமுறை. விலையைத் தேர்ந்தெடு.",
+ "It loses {n} Attack and {n} Health.": "அது {n} தாக்குதல், {n} உயிர் இழக்கும்.",
+ "Another card leaves your army.": "வேறொரு அட்டை உன் படையை விட்டுப் போகும்."
 }

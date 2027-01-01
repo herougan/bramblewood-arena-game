@@ -7808,15 +7808,11 @@
  "Bleed adds up with every bite and hurts the enemy on its own turn. Start in the first round.": "출혈은 물 때마다 쌓이고, 적의 차례에 적을 다치게 한다. 첫 라운드부터 시작하자.",
  "Sleep Powder falls on those it reaches. Asleep, the archer misses its turn: that is the round you need.": "수면 가루는 닿는 적에게 내린다. 잠든 궁수는 차례를 놓친다. 바로 그 한 라운드가 필요하다.",
  "Curse of Lupus": "루푸스의 저주",
- "Your creature falls, a wolf stands up. Pick the price.": "내 생물이 쓰러지면 늑대가 일어나요. 대가를 고르세요.",
  "Hide a wolf in one of your creatures.": "내 생물 하나에 늑대를 숨겨요.",
  "A cursed one that falls gets up once, as a wolf. Lupus never bites for free.": "저주받은 자는 쓰러지면 한 번 늑대로 일어나요. 루푸스는 공짜로 물지 않아요.",
  "Blood Debt": "피의 빚",
- "It dies, a 5/10 wolf takes its place, once a match. When that wolf dies, your bramble loses {n} Health.": "죽으면 경기당 한 번 5/10 늑대가 그 자리에 서요. 그 늑대가 죽으면 내 덤불이 체력 {n}을 잃어요.",
  "Gaunt": "수척함",
- "It dies, a 5/10 wolf takes its place, once a match. It loses {n} Attack and {n} Health.": "죽으면 경기당 한 번 5/10 늑대가 그 자리에 서요. 공격 {n}, 체력 {n}을 잃어요.",
  "Fed to the Pack": "무리의 먹이",
- "Another card leaves your army. The cursed one dies, a 5/10 wolf takes its place, once a match.": "다른 카드 한 장이 군대를 떠나요. 저주받은 카드가 죽으면 경기당 한 번 5/10 늑대가 그 자리에 서요.",
  "First the card for the pack, then the card to curse.": "먼저 무리에 줄 카드, 다음에 저주할 카드.",
  "When it dies, a 5/10 wolf takes its place, once.": "죽으면 한 번 5/10 늑대가 그 자리에 서요.",
  "When that wolf dies, your bramble loses {n} Health.": "그 늑대가 죽으면 내 덤불이 체력 {n}을 잃어요.",
@@ -7843,5 +7839,8 @@
  "Something trots after you, sits when you turn, and looks elsewhere.": "뭔가가 졸졸 따라오다가, 돌아보면 앉아서 딴청을 부려요.",
  "{name} joins you": "{name} 합류",
  "−{n} Health for your bramble next match": "다음 대전에서 덤불 체력 −{n}",
- "Bramble −{n} max Health": "덤불 최대 체력 −{n}"
+ "Bramble −{n} max Health": "덤불 최대 체력 −{n}",
+ "A cursed creature dies, a 5/10 wolf takes its place, once a match. Pick the price.": "저주받은 생물이 죽으면 경기당 한 번 5/10 늑대가 그 자리에 서요. 대가를 고르세요.",
+ "It loses {n} Attack and {n} Health.": "공격 {n}, 체력 {n}을 잃어요.",
+ "Another card leaves your army.": "다른 카드 한 장이 군대를 떠나요."
 }

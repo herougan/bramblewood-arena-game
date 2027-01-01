@@ -677,7 +677,8 @@ function bossDone(ctx, run, won, F, facts, steps){
 const ROAD = {packman: n=> ({a:{shells:-n(4, 7), art:1}, b:{shells:2}}), bees: n=> ({a:{maxHp:-n(3, 5), art:1}, b:{}}), oak: n=> ({a:{maxHp:n(3, 5)}, b:{rest:n(10, 16)}}), toll: n=> ({a:{shells:-n(2, 4)}, b:{rest:-n(5, 9)}}),
   spring: n=> ({a:{rest:n(8, 14)}, b:{shells:n(2, 4)}}), stray: n=> ({a:{card:1}, b:{shells:n(1, 3)}})};
 function roadStop(ctx, run){ const N = EX.L5.CH.road, i = run.round - 2, b = Math.floor(i / N), ks = Object.keys(ROAD); if(!ctx || !run.ch || !N || !isLoop(run) || isWilds(run) || i < 0 || Math.floor(rngFor(run.seed, 'road', b)() * N) !== i % N) return null;
-  const id = shuffle(ks, rngFor(run.seed, 'road-deal', Math.floor(b / ks.length)))[b % ks.length], r = rngFor(run.seed, 'road-roll', b), x = ROAD[id]((lo, hi)=> lo + Math.floor(r() * (hi - lo + 1)));
+  const deal = shuffle(ks, rngFor(run.seed, 'road-deal', Math.floor(b / ks.length))), r = rngFor(run.seed, 'road-roll', b); let id, x;
+  for(let j = 0; j < ks.length && !(x && eventOk(run, x.a)); j++) x = ROAD[id = deal[(b + j) % ks.length]]((lo, hi)=> lo + Math.floor(r() * (hi - lo + 1)));
   if(x.a.card){ const c = cardOffers(ctx, run, 'road', 1, [[2, 4]]); if(!c.length) return null; x.a.card = c[0]; }
   return Object.assign({k:'event', id, next: roundFight(run)}, x); }
 function nextRound(run, ctx){

@@ -83,6 +83,16 @@ const PAGES = [
   ['67 wilds, end won', `exPut(exSeek((r)=> r.over === 'cleared', {wilds: 1}))`],
   ['68 wilds, end fell', `(()=>{ const r = exSeek((r, p)=> p && p.k === 'fight' && p.kind === 'elite' && r.act === 2, {wilds: 1}); R5.fightDone(expeditionCtx(), r, false, 0, Date.now(), null); return exPut(r); })()`],
   ['69 profile, both modes', `(()=>{ expeditionUpdate(s=>{ s.meta.modes = {rivals: {begun: 9, ended: 7, won: 1, again: 5, last: 1, at: {r5: 3, r8: 2, r3: 1}}, wilds: {begun: 6, ended: 5, won: 1, again: 3, last: 1, at: {'a1-boss': 2, 'a2-elite': 1, 'a2-boss': 1}}}; return true; }); return exOpen('profile'); })()`, 900],
+  // EXLUPUS1 (2027-01-01): the Curse of Lupus, the sky, the road, the wild good
+  ['70 curse', `exPut(exSeek((r, p)=> p && p.k === 'act' && p.a === 'moon'))`],
+  ['71 curse, a card marked', `(()=>{ exPut(exSeek((r, p)=> p && p.k === 'act' && p.a === 'moon' && p.o.some(o=> o.id === 'lupusDebt'))); document.querySelector('[data-ex="mark"][data-v="' + expPowerOpts(expeditionLoad().run).find(x=> x.o.id === 'lupusDebt').key + '"]').click(); document.querySelector('[data-ex="markcard"]').click(); return true; })()`],
+  ['72 road, a meeting', `exPut(exSeek((r, p)=> p && p.k === 'event' && p.id === 'packman'))`],
+  ['73 road, a stray', `exPut(exSeek((r, p)=> p && p.k === 'event' && p.id === 'stray'))`],
+  ['74 army with a curse', `(()=>{ exPut(exSeek((r, p)=> p && p.k === 'shop' && Object.values(r.patches).some(x=> x.enh && x.enh.lupus))); document.querySelector('[data-ex="army"]').click(); return true; })()`],
+  ['75 a match under a sky', `exPut(exSeek((r, p)=> p && p.k === 'fight' && p.kind === 'fight' && p.sky === 'rain'))`],
+  ['76 wilds, curse', `exPut(exSeek((r, p)=> p && p.k === 'act' && p.a === 'moon', {wilds: 1}))`],
+  ['77 curse, the scene', `(()=>{ exPut(exSeek((r, p)=> p && p.k === 'act' && p.a === 'moon' && p.o.some(o=> o.id === 'lupusDebt'))); document.querySelector('[data-ex="mark"][data-v="' + expPowerOpts(expeditionLoad().run).find(x=> x.o.id === 'lupusDebt').key + '"]').click(); document.querySelector('[data-ex="markcard"]').click(); document.querySelector('[data-ex="takeopt"]').click(); return true; })()`, 420, 2],
+  ['78 curse, the wolf', `(()=>{ document.querySelectorAll('.ex9').forEach(x=> x.click()); exPut(exSeek((r, p)=> p && p.k === 'act' && p.a === 'moon' && p.o.some(o=> o.id === 'lupusDebt'), {seed: 'b'})); document.querySelector('[data-ex="mark"][data-v="' + expPowerOpts(expeditionLoad().run).find(x=> x.o.id === 'lupusDebt').key + '"]').click(); document.querySelector('[data-ex="markcard"]').click(); document.querySelector('[data-ex="takeopt"]').click(); return true; })()`, 860, 2],
   // with motion: the coin, the fanfare, the way into a power
   ['38 coin flip', `(()=>{ const r = exSeek((r, p)=> p && p.k === 'fight' && p.kind === 'fight' && r.round === 3); if(typeof expCoinFlip === 'undefined') return false; exPut(r); expCoinFlip(expeditionLoad().run, ()=>{}); return true; })()`, 1400, 2],
   ['39 fanfare', `(()=>{ if(typeof expFanfare === 'undefined') return false; exPut(exSeek((r, p)=> p && p.k === 'steps' && p.steps[0].t === 'relic')); document.querySelector('.ex-line[data-ex="choose"]').click(); return true; })()`, 700, 2],

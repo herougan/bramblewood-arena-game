@@ -7806,15 +7806,11 @@
  "Bleed adds up with every bite and hurts the enemy on its own turn. Start in the first round.": "Blutung sammelt sich mit jedem Biss und schmerzt den Gegner in seinem Zug. Beginne in der ersten Runde.",
  "Sleep Powder falls on those it reaches. Asleep, the archer misses its turn: that is the round you need.": "Schlafpulver rieselt auf alle in Reichweite. Im Schlaf verliert die Schützin ihren Zug: genau die Runde, die du brauchst.",
  "Curse of Lupus": "Fluch des Lupus",
- "Your creature falls, a wolf stands up. Pick the price.": "Deine Kreatur fällt, ein Wolf steht auf. Wähle den Preis.",
  "Hide a wolf in one of your creatures.": "Verstecke einen Wolf in einer deiner Kreaturen.",
  "A cursed one that falls gets up once, as a wolf. Lupus never bites for free.": "Wer verflucht fällt, steht einmal als Wolf auf. Lupus beißt nie umsonst.",
  "Blood Debt": "Blutschuld",
- "It dies, a 5/10 wolf takes its place, once a match. When that wolf dies, your bramble loses {n} Health.": "Stirbt sie, kommt ein 5/10-Wolf an ihre Stelle, einmal pro Match. Stirbt der Wolf, verliert deine Dornenhecke {n} Leben.",
  "Gaunt": "Ausgezehrt",
- "It dies, a 5/10 wolf takes its place, once a match. It loses {n} Attack and {n} Health.": "Stirbt sie, kommt ein 5/10-Wolf an ihre Stelle, einmal pro Match. Sie verliert {n} Angriff und {n} Leben.",
  "Fed to the Pack": "Der Meute verfüttert",
- "Another card leaves your army. The cursed one dies, a 5/10 wolf takes its place, once a match.": "Eine andere Karte verlässt deine Armee. Stirbt die verfluchte, kommt ein 5/10-Wolf an ihre Stelle, einmal pro Match.",
  "First the card for the pack, then the card to curse.": "Erst die Karte für die Meute, dann die zu verfluchende.",
  "When it dies, a 5/10 wolf takes its place, once.": "Stirbt es, nimmt ein 5/10-Wolf einmal seinen Platz ein.",
  "When that wolf dies, your bramble loses {n} Health.": "Stirbt dieser Wolf, verliert deine Dornenhecke {n} Leben.",
@@ -7841,5 +7837,8 @@
  "Something trots after you, sits when you turn, and looks elsewhere.": "Etwas trabt hinter dir her, setzt sich, wenn du dich umdrehst, und schaut weg.",
  "{name} joins you": "{name} schließt sich dir an",
  "−{n} Health for your bramble next match": "−{n} Leben für deine Dornenhecke im nächsten Match",
- "Bramble −{n} max Health": "Dornenhecke −{n} max. Leben"
+ "Bramble −{n} max Health": "Dornenhecke −{n} max. Leben",
+ "A cursed creature dies, a 5/10 wolf takes its place, once a match. Pick the price.": "Stirbt eine verfluchte Kreatur, kommt ein 5/10-Wolf an ihre Stelle, einmal pro Match. Wähle den Preis.",
+ "It loses {n} Attack and {n} Health.": "Sie verliert {n} Angriff und {n} Leben.",
+ "Another card leaves your army.": "Eine andere Karte verlässt deine Armee."
 }
