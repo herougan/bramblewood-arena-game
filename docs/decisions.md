@@ -151,7 +151,7 @@ _Generated from `decisions.json` (2027-01-01). The hub has a searchable, filtera
 ## Decided
 
 **NOTES1-7. Zebra Stampede (17-1) gets a softer list** · Decide · Balance · asked 2027-01-02 · decided a
-- Revenge on its four War Panthers made the first fight of Map 17 harder: won 74% where 90 is planned (82 before). Two Skull Vultures and both Howdah Archers leave; two Acacia Giraffes, a Crocodile and a Cunning Vixen come in, all from Map 17's list. The Panthers stay, so the fight still shows Revenge. Same reward.
+- Revenge on its four War Panthers made the first fight of Map 17 harder: won 74% where 90 is planned (82 before). The four Skull Vultures and one Howdah Archers leave; two Acacia Giraffes, a Crocodile, a Cunning Vixen and a Grizzly come in, all from Map 17's list. So it shows one new skill, Revenge, not two. Same reward.
   - a) as done
   - b) fewer War Panthers (tested: it gets harder, not easier)
 - **Default:** a
