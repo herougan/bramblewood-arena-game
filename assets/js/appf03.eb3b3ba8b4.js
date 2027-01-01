@@ -1277,7 +1277,7 @@ function ui2SetRowSpan(m, rowsList, rowEls){
 }
 function ui23Unhealth(d){ return d && (d.subtype === 'undead' || (d.species || []).includes('Undead') || (d.effects || {}).undead  ) ? ' is-unhealth' : ''; }
 function vis4ShieldHit(el){
-  if(!el || v3Has() || !hasGsap() || reducedMotion() || !fxAtLeast('low')) return;
+  if(!el || !hasGsap() || reducedMotion() || !fxAtLeast('low')) return;
   const {r} = vis4ShieldRect(el), rip = vis4ShieldRect(el, 'is-ripple').r;
   gsap.timeline({onComplete:()=> r.remove()}).to(r, {opacity:1, duration:.06}).to(r, {opacity:0, duration:.42, delay:.16, ease:'power1.in'});
   gsap.timeline({onComplete:()=> rip.remove()}).to(rip, {opacity:.9, duration:.05}).to(rip, {scale:1.12, opacity:0, duration:.5, ease:'power2.out'});

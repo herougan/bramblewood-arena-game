@@ -48870,14 +48870,14 @@ function vis4ShieldCount(el, from, to, gone){
 function vis4ShieldRect(el, cls){ const t = el.querySelector('.card-tile') || el, c = en2Ctr(t), r = en2Layer('', 'vis4-shield-rect ' + (cls || ''));
   gsap.set(r, {x:c.x, y:c.y, xPercent:-50, yPercent:-50, width:c.w, height:c.h, opacity:0, scale:1}); return {r, c}; }
 function vis4ShieldHit(el){
-  if(!el || v3Has() || !hasGsap() || reducedMotion() || !fxAtLeast('low')) return;
+  if(!el || !hasGsap() || reducedMotion() || !fxAtLeast('low')) return;
   const {r} = vis4ShieldRect(el), rip = vis4ShieldRect(el, 'is-ripple').r;
   gsap.timeline({onComplete:()=> r.remove()}).to(r, {opacity:1, duration:.06}).to(r, {opacity:0, duration:.42, delay:.16, ease:'power1.in'});
   gsap.timeline({onComplete:()=> rip.remove()}).to(rip, {opacity:.9, duration:.05}).to(rip, {scale:1.12, opacity:0, duration:.5, ease:'power2.out'});
   try{ const t = el.querySelector('.card-tile') || el; t.animate([{filter:'brightness(1)'}, {filter:'brightness(1.25)'}, {filter:'brightness(1)'}], {duration:260}); }catch(e){}
 }
 function vis4ShieldBreak(el){
-  if(!el || v3Has() || !hasGsap() || reducedMotion() || !fxAtLeast('low')) return;
+  if(!el || !hasGsap() || reducedMotion() || !fxAtLeast('low')) return;
   const {r, c} = vis4ShieldRect(el, 'is-break');
   const tl = gsap.timeline({onComplete:()=> r.remove()}); tl.to(r, {opacity:1, scale:1.03, duration:.07}).to(r, {opacity:0, duration:.1, delay:.12});
   tl.add(()=>{ const N = 6; for(let i = 0; i < N; i++){ const col = i % 3, row = Math.floor(i / 3), pw = c.w / 3, ph = c.h / 2, px = c.x - c.w/2 + pw * (col + .5), py = c.y - c.h/2 + ph * (row + .5);
@@ -48888,8 +48888,8 @@ function vis4ShieldBreak(el){
 }
 function vis4PatchShieldFx(){ try{ if(!(window.FX && FX.A) || FX.A.__vis4) return; FX.A.__vis4 = true;
   const at = ()=> matchState && matchState.resolving ? (()=>{ const am = animMs(); return am.windup + am.impactPad; })() : 0;
-  FX.A.shieldFlare = function(el){ const ms = at(); setTimeout(()=> vis4ShieldHit(el), ms); return new Promise(r=> setTimeout(r, ms + 700)); };
-  FX.A.shieldShatter = function(el){ const ms = at(); setTimeout(()=> vis4ShieldBreak(el), ms); return new Promise(r=> setTimeout(r, ms + 800)); }; }catch(e){} }
+  FX.A.shieldFlare = function(el){ const ms = at(); setTimeout(()=> v3Has() || vis4ShieldHit(el), ms); return new Promise(r=> setTimeout(r, ms + 700)); };
+  FX.A.shieldShatter = function(el){ const ms = at(); setTimeout(()=> v3Has() || vis4ShieldBreak(el), ms); return new Promise(r=> setTimeout(r, ms + 800)); }; }catch(e){} }
 setTimeout(vis4PatchShieldFx, 0);
 // 2026-10-30 (package UI4, V2; owner 10:34: "Remove the lightning effect when hitting the shielded bramble."): FX.C.castleShield drew a glowing
 // hex dome over the bramble that flickered (opacity yoyo over a conic "spoke" gradient), which read as electricity. Replaced here (bound once, as
@@ -59355,7 +59355,7 @@ function statChangeVfx(uid, dAtk, dHp, quiet){
   try{ updateCardAtkDisplay(uid); }catch(e){} try{ updateCardHpDisplay(uid); }catch(e){}
   const el = boardCardEl(uid); if(!el) return;
   const v3 = quiet ? 0 : vrLook('statUp', el, {atk: dAtk, hp: dHp}), one = !dAtk || !dHp || dAtk === dHp; // 2027-01-02 (VFXRUN3): gold and red chevrons climb the picture; quiet: another look has the card
-  const say = (n, ic)=>{ if(n && el.isConnected) floatText(el, (n > 0 ? '+' : '−') + Math.abs(n) + (v3 && one && n > 0 ? '' : ic), n > 0 ? 'gold stat-up' + (v3 ? ' v3up' : '') : 'debuff stat-down'); }; // one number at a time ("⚔❤ +1 +1" ran under the next card)
+  const say = (n, ic)=>{ if(n && el.isConnected) floatText(el, (n > 0 ? '+' : '−') + Math.abs(n) + (v3 && one && n > 0 ? '' : ic), n > 0 ? 'gold stat-up' + (v3 ? ' v3up' : '') : 'debuff stat-down', {noIcon: true}); }; // one number at a time ("⚔❤ +1 +1" ran under the next card)
   if(one) say(dAtk || dHp, dAtk === dHp ? '⚔❤' : dAtk ? '⚔' : '❤'); else { say(dAtk, '⚔'); setTimeout(()=> say(dHp, '❤'), 260); }
   if(dAtk) statPillPulse(uid, dAtk > 0 ? 'up' : 'down', 'atk');
   if(dHp) statPillPulse(uid, dHp > 0 ? 'up' : 'down', 'hp');

@@ -2095,7 +2095,7 @@ function deckHasDevilry(m, pl){
 }
 function isDevilryDef(d){ return !!(d && (d.darkSummon || (Array.isArray(d.archetypes) && (d.archetypes.includes('Imp') || d.archetypes.includes('Devil'))))); }
 function vis4ShieldBreak(el){
-  if(!el || v3Has() || !hasGsap() || reducedMotion() || !fxAtLeast('low')) return;
+  if(!el || !hasGsap() || reducedMotion() || !fxAtLeast('low')) return;
   const {r, c} = vis4ShieldRect(el, 'is-break');
   const tl = gsap.timeline({onComplete:()=> r.remove()}); tl.to(r, {opacity:1, scale:1.03, duration:.07}).to(r, {opacity:0, duration:.1, delay:.12});
   tl.add(()=>{ const N = 6; for(let i = 0; i < N; i++){ const col = i % 3, row = Math.floor(i / 3), pw = c.w / 3, ph = c.h / 2, px = c.x - c.w/2 + pw * (col + .5), py = c.y - c.h/2 + ph * (row + .5);
