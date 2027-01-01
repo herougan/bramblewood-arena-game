@@ -5561,7 +5561,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.pz-mpd-look-q": "Five bones lie in the white sand. Two glints are mirages.",
   "ui.pz-mpd-look-tip": "Old bones lie near the dark swirls.",
   "ui.pz-mt-next": "The wolves come in",
-  "ui.pz-mt-next-q": "The Lynx waits in Ambush. Which wolves still stand after the round?",
+  "ui.pz-mt-next-q": "The Crocodile waits in Ambush. Which wolves still stand after the round?",
   "ui.pz-mt-next-tip": "Wolves side by side grow stronger.",
   "ui.pz-mn-look": "The glimmer hoard",
   "ui.pz-mn-look-q": "Four shiny things lie in the dark. A magpie wants them too.",

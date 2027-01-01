@@ -87,8 +87,8 @@ const RUN = `window.__m = {
       ok(ms.sort((a, c)=> a - c)[1] < 50, `${k}: starting it is not a long task (median ${ms[1].toFixed(1)} ms)`);
       await pg.evaluate(()=> FX.V.dopaStop()); ok(!(await gone(pg)).dom, `${k}: dopaStop leaves nothing`); }
     // b. skip: a tap jumps every track to the settle (the counts at their end values), the rest plays out and it closes by itself; the tap goes through
-    { const c = await pg.evaluate(async()=>{ window.__hit = 0; document.body.addEventListener('pointerdown', ()=> window.__hit++, true); __go('count'); return 1; });
-      await pg.mouse.click(30, 780); const s = await pg.evaluate(()=>{ const st = FX.V.dopaState(); return {open: st.open, at: st.anims.every(a=> Math.abs(a.currentTime - st.plan.settle) < 30), nums: [...document.querySelectorAll('.fxv-dp-num')].map(e=> getComputedStyle(e).getPropertyValue('--fxv-n').trim()).join(), hit: window.__hit}; });
+    { const c = await pg.evaluate(async()=>{ window.__hit = 0; /* 2027-01-01 (TESTDEBT21): read in the tap itself: on a slow runner the next look came after it had closed */ window.__look = ()=>{ const st = FX.V.dopaState(); return {open: st.open, at: !!st.plan && st.anims.every(a=> Math.abs(a.currentTime - st.plan.settle) < 30), nums: [...document.querySelectorAll('.fxv-dp-num')].map(e=> getComputedStyle(e).getPropertyValue('--fxv-n').trim()).join(), imp: window.__imp}; }; document.body.addEventListener('pointerdown', ()=>{ window.__hit++; window.__tap = window.__look(); }, true); __go('count'); return 1; });
+      await pg.mouse.click(30, 780); const s = await pg.evaluate(()=> ({...window.__tap, hit: window.__hit}));
       ok(c && s.open && s.at && s.nums === '6,13' && s.hit === 1, 'Forge count: a tap jumps to the end values and goes through ' + JSON.stringify(s));
       await pg.waitForTimeout(700); ok(!(await gone(pg)).dom, 'Forge count: after a skip it still closes by itself'); }
     // c. the reward lands once: at the impact, on a tap before it, or as it is cut short; onDone at the end
@@ -100,7 +100,7 @@ const RUN = `window.__m = {
       { const bl = r.log.filter(x=> /^b:/.test(x)); ok(bl.length === 2 && /^b:hit@/.test(bl[0]) && bl[1] === 'b:done', 'a seal cut short still lands its reward once, then done ' + JSON.stringify(bl)); }
       ok(r.log.filter(x=> /^c:hit/.test(x)).length === 1 && r.log.includes('c:done'), 'Claim all (3 rows): one rush, then done ' + JSON.stringify(r.log)); }
     { await pg.evaluate(()=>{ window.__hit = 0; window.__imp = 0; __go('seal', {onImpact: ()=> window.__imp++}); }); await pg.waitForTimeout(80);
-      await pg.mouse.click(30, 780); const s = await pg.evaluate(()=> ({imp: window.__imp, hit: window.__hit, open: FX.V.dopaState().open}));
+      await pg.mouse.click(30, 780); const s = await pg.evaluate(()=> ({imp: window.__tap.imp, hit: window.__hit, open: window.__tap.open}));
       ok(s.imp === 1 && s.hit === 1 && s.open, 'seal: a tap before the crack lands the ribbon at once, the tap goes through, the crack plays out ' + JSON.stringify(s));
       await pg.waitForTimeout(600); ok(!(await gone(pg)).dom, 'seal: closes by itself after the skip'); }
     // d. the level card: a look it opens taps through to it; with no place, a tap anywhere closes it and goes through
