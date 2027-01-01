@@ -142,16 +142,6 @@
   "say": "Injury 2",
   "why": "A berserker does not feel the first wound; the Carrion Beetle of the same map heals it."
  },
- "flagellant-vulture": {
-  "effects": {
-   "zoneBounty": {
-    "v": 2,
-    "life": 3
-   }
-  },
-  "say": "Wanted 2, 3 rounds",
-  "why": "It circles over the one that will fall next."
- },
  "porcupine-roller": {
   "effects": {
    "zoneSpikes": {

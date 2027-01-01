@@ -277,5 +277,50 @@
   "converged": true,
   "fingerprint": "be92b3eb85fc",
   "measuredAt": "2026-12-31T23:35:01.469Z"
+ },
+ "zoneHealing=3/3": {
+  "m": 3.6298,
+  "lo": 2.9761,
+  "hi": 4.9374,
+  "fights": 400,
+  "converged": true,
+  "fingerprint": "be92b3eb85fc",
+  "measuredAt": "2027-01-01T00:37:40.268Z"
+ },
+ "zoneArmoured=2/3": {
+  "m": 3.1972,
+  "lo": 2.864,
+  "hi": 4.8134,
+  "fights": 400,
+  "converged": false,
+  "fingerprint": "be92b3eb85fc",
+  "measuredAt": "2027-01-01T00:41:29.976Z"
+ },
+ "zoneFragile=2/3": {
+  "m": 3.128,
+  "lo": 2.8111,
+  "hi": 4.3088,
+  "fights": 400,
+  "converged": true,
+  "fingerprint": "be92b3eb85fc",
+  "measuredAt": "2027-01-01T00:44:59.281Z"
+ },
+ "zoneSpikes=2/3": {
+  "m": 6.6265,
+  "lo": 4.87,
+  "hi": 8.0422,
+  "fights": 200,
+  "converged": true,
+  "fingerprint": "be92b3eb85fc",
+  "measuredAt": "2027-01-01T00:46:33.429Z"
+ },
+ "zoneCurse=2/3": {
+  "m": -0.7935,
+  "lo": -2.3932,
+  "hi": -0.2434,
+  "fights": 400,
+  "converged": false,
+  "fingerprint": "be92b3eb85fc",
+  "measuredAt": "2027-01-01T00:49:52.581Z"
  }
 }

@@ -654,13 +654,10 @@
     "Scavenger",
     "Corrode"
    ],
-   "added": [
-    "Wanted"
-   ],
+   "added": [],
    "featured": [
     "Scavenger",
-    "Corrode",
-    "Wanted"
+    "Corrode"
    ],
    "ridesAlong": "Lingering",
    "placeholders": [
@@ -669,7 +666,7 @@
      "note": "starts"
     }
    ],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2027-01-01 (ZONES3): + Wanted (Flagellant Vulture)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
    "thematicAdditions": []
   },
   "mbc": {

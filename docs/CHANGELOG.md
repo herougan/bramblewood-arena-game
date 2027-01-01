@@ -1,9 +1,9 @@
 ## 2027-01-01 Package ZONES3: the first cards that lay zones, and Injury from Map 10
-- **New skills on the road,** one a map: Wellspring (Map 8, Capybara), Disarm (9, Guano Beetle), Injury (10, Bison), Palisade (12, Hazel Coppice), Haze (18, Gloom Gibbon), Undermine (20, Antlion), Caltrops (29, Porcupine Roller), Wanted (30, Flagellant Vulture), Burrow (31, Pangolin Roller). Again on the Dam-Keeper Beaver (21), Badger Stonemason and Badger Sapper (26), Alpine Marmot (38). Every zone lies 3 rounds.
+- **New skills on the road,** one a map: Wellspring (Map 8, Capybara), Disarm (9, Guano Beetle), Injury (10, Bison), Palisade (12, Hazel Coppice), Haze (18, Gloom Gibbon), Undermine (20, Antlion), Caltrops (29, Porcupine Roller), Burrow (31, Pangolin Roller). Again on the Dam-Keeper Beaver (21), Badger Stonemason and Badger Sapper (26), Alpine Marmot (38). Every zone lies 3 rounds.
 - **Injury** also on the Stag Champion (11) and Berserker Boar (40): each beside a healer of its map, with the Health it loses added.
-- **15 cards changed,** none the owner's own; old and new in each card's note. The Capybara's Thorns made room for Wellspring.
+- **14 cards changed,** none the owner's own; old and new in each card's note. The Capybara's Thorns made room for Wellspring.
 - **Three first fights** (7-1, 12-1, 69-1) swap a few cards so each shows one new skill. The road is not measured yet.
-- **Prices** measured for all 24 zone skills and Disarm (`docs/balance/zones3`): x0.9 when a zone is spent once, x1.5 for the whole fight. Webbing, Slime, Bathe, Clearing, Gloom, Splash, Dynamo and Jinx measured as nothing or less and are on no card.
+- **Prices** measured for all 24 zone skills and Disarm (`docs/balance/zones3`): x0.9 when a zone is spent once, x1.5 for the whole fight. Webbing, Slime, Bathe, Clearing, Gloom, Splash, Dynamo, Wanted and Jinx measured as nothing sure or less and are on no card.
 - **Code:** `zoneLife` in `canonical/skill-costs.json` and `tools/skill_costs.js`; `tools/zones3_cards_2027_01_01.py`, `tools/zones3_prices_2027_01_01.py`. Test: `zones1` part 11. Decisions ZONES3-1, ZONES3-2.
 ## 2027-01-01 Package TESTDEBT18: what the release candidate's failing tests found
 - **Players, messages:** a setting you change answers at once, also while a guide tip is up and in a fight's first seconds (a map's name held it back for up to 5 s). The road's hint ("Win 0-1 and 0-2 to open your Camp") no longer lies over your first fight; it waits for the road.

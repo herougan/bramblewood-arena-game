@@ -35707,11 +35707,7 @@
     "resist": [],
     "dmgType": "physical",
     "effects": {
-      "scavenge": 1,
-      "zoneBounty": {
-        "v": 2,
-        "life": 3
-      }
+      "scavenge": 1
     },
     "species": [
       "Bird"
@@ -35725,7 +35721,7 @@
     "archetypes": [
       "Vulture"
     ],
-    "creatorNote": "2026-10-16: one card for Penance, a skill that was on no card (\"Add 1 card for all our no-card skills\"). Art to come; placed 2026-10-16 on 19-A-5 Ashfall Line (Basalt Foundry), its card reward (suggested: Map 18). 2026-10-19 retune (v5 L/10): was 4/7 (well under: 2A+H+S 37.8% -> 66.7% of N 38.03). 2026-10-19 halve (BF5): was 7/12. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 4/6. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/12 -> 3/12 (Level 10 4/16 -> 4/16); use L1 96% L3 90% L10 97%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Carrion carrier of Eyrie Heights (vultures), placed from no list (effects {\"penance\": 3} -> {\"carrion\": 2}). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the m10 list (a pack card of that map). 2026-12-12 (SKMAP1-CARDS, card power): 3/12 -> 3/10 (into its rarity band (card power) inside the budget band). 2026-12-13 (CONSIST1): the first-clear card of Map 30 The Tar Pits 68-7 The Tar Monarch (was a pack card (tier 4)), so it is obtainable on the first Maps 0-40 map that lists it. 2026-12-14 (SKPREM1, owner 12-14 15:32: premier skills): Carrion premieres on Map 31 (it is the Tar Pits' 68-7 reward): Scavenger 1, Map 30's premiere (a vulture picks the field clean) (effects {\"carrion\": 2} -> {\"scavenge\": 1}). 2026-12-14 (SKPREM1, card power): 3/10 -> 3/8 (into its rarity band (card power) inside the budget band). 2026-12-31 (BALROAD18, BALROAD18-6): no Devil tag: it makes no Darkness, and the devils' side begins on Map 66 (owner 10-21). 2027-01-01 (ZONES3): 3/8 -> 3/8, + Wanted 2, 3 rounds. It circles over the one that will fall next.",
+    "creatorNote": "2026-10-16: one card for Penance, a skill that was on no card (\"Add 1 card for all our no-card skills\"). Art to come; placed 2026-10-16 on 19-A-5 Ashfall Line (Basalt Foundry), its card reward (suggested: Map 18). 2026-10-19 retune (v5 L/10): was 4/7 (well under: 2A+H+S 37.8% -> 66.7% of N 38.03). 2026-10-19 halve (BF5): was 7/12. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 4/6. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/12 -> 3/12 (Level 10 4/16 -> 4/16); use L1 96% L3 90% L10 97%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Carrion carrier of Eyrie Heights (vultures), placed from no list (effects {\"penance\": 3} -> {\"carrion\": 2}). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the m10 list (a pack card of that map). 2026-12-12 (SKMAP1-CARDS, card power): 3/12 -> 3/10 (into its rarity band (card power) inside the budget band). 2026-12-13 (CONSIST1): the first-clear card of Map 30 The Tar Pits 68-7 The Tar Monarch (was a pack card (tier 4)), so it is obtainable on the first Maps 0-40 map that lists it. 2026-12-14 (SKPREM1, owner 12-14 15:32: premier skills): Carrion premieres on Map 31 (it is the Tar Pits' 68-7 reward): Scavenger 1, Map 30's premiere (a vulture picks the field clean) (effects {\"carrion\": 2} -> {\"scavenge\": 1}). 2026-12-14 (SKPREM1, card power): 3/10 -> 3/8 (into its rarity band (card power) inside the budget band). 2026-12-31 (BALROAD18, BALROAD18-6): no Devil tag: it makes no Darkness, and the devils' side begins on Map 66 (owner 10-21).",
     "devilryCost": 0,
     "mechanicLine": "none",
     "splashEffect": "none",

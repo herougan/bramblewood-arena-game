@@ -7,15 +7,15 @@
  "skills": {
   "zoneHealing": {
    "scale": "n",
-   "value": 1.91,
-   "pow": 0.65,
+   "value": 2.16,
+   "pow": 0.47,
    "key": "zoneHealing=2/3",
    "why": "x the zoneLife factor for once or the whole fight"
   },
   "zoneArmoured": {
    "scale": "n",
    "value": 2.64,
-   "pow": 0.65,
+   "pow": 0.28,
    "key": "zoneArmoured=1/3",
    "why": "x the zoneLife factor for once or the whole fight"
   },
@@ -29,7 +29,7 @@
   "zoneFragile": {
    "scale": "n",
    "value": 2.42,
-   "pow": 0.65,
+   "pow": 0.37,
    "key": "zoneFragile=1/3",
    "why": "x the zoneLife factor for once or the whole fight"
   },
@@ -43,7 +43,7 @@
   "zoneSpikes": {
    "scale": "n",
    "value": 2.56,
-   "pow": 0.65,
+   "pow": 1.37,
    "key": "zoneSpikes=1/3",
    "why": "x the zoneLife factor for once or the whole fight"
   },
