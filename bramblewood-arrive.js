@@ -11,6 +11,7 @@
    ============================================================ */
 window.BWArrive = (function(){
 'use strict';
+const ART = /*ARV-ART*/{}/*ARV-ART-END*/; // the frames' and battlefields' own pictures, by id (assemble_arena.py, from cosmetics.json)
 const W = 320, H = 236, MANY = 3;
 const V = ()=> window.FX && window.FX.V, slug = it=> it.id.split(':')[1];
 const kit = (name, ...a)=>{ try{ if(typeof SoundKit[name] === 'function') SoundKit[name](...a); }catch(e){} }; // FX.V's cues are on it
@@ -22,7 +23,7 @@ const myName = ()=> (typeof myProfile !== 'undefined' && myProfile && myProfile.
 const pcard = (av, cls, o)=> `<div class="arv-pc ${cls || ''}">${ui16PlayerCardHTML(av, myName(), Object.assign({size: 64}, o))}</div>`;
 // the card you play most, else the one you show, your leader, or the first you own
 function favourite(){ const D = getCardDefs(), own = ownedCardIds(D); return [COS.topOf(COS.stats().cardUse), COS.profile().showcaseCard, myLeaderId, ...Object.keys(myDeckCounts || {}), ...own].find(id=> id && D[id] && D[id].name) || Object.keys(D)[0]; }
-const tile = (id, cls)=> `<div class="arv-cd ${cls || ''}">${cardTileHTML(getCardDefs()[id], {size: 'full'})}</div>`;
+const tile = (id, cls)=> `<div class="arv-cd ${cls || ''}">${cardTileHTML(getCardDefs()[id], {size: 'full', inPlay: true})}</div>`; // inPlay: never the grey of a card you do not own
 // three cards a side on a small board
 function board(img, inner){ const D = getCardDefs(), ids = [...new Set([favourite(), ...Object.keys(myDeckCounts || {}), ...ownedCardIds(D), ...Object.keys(D)])].filter(id=> D[id] && D[id].art).slice(0, 6);
   const row = a=> `<div class="arv-row">${a.map(id=> `<i style="background-image:url(${escapeAttr(D[id].art)})"></i>`).join('')}</div>`;
@@ -64,7 +65,7 @@ const SCENES = {
   'name-effect'(it){ const av = avWith(it), nm = myName(); return {html: `<div class="arv-nm is-old">${[...nm].map(c=> `<b>${escapeHtml(c === ' ' ? '\u00a0' : c)}</b>`).join('')}</div><div class="arv-nm is-new">${cos2NameFxHTML(av, nm)}</div><i class="arv-glint"></i>`, ms: 1400, play(a){
       const L = a.$$('.is-old b'), st = Math.min(70, 600/Math.max(1, L.length)); L.forEach((b, k)=> a.T(b, 'translate', [[200 + k*st, '0px 0px', OUT], [290 + k*st, '0px -16px', IN], [400 + k*st, '0px 0px']]));
       const end = 300 + L.length*st; a.T(a.$('.is-new'), 'clipPath', [[260, 'inset(-20% 100% -20% 0)'], [end, 'inset(-20% 0% -20% 0)']]); a.T(a.$('.is-old'), 'clipPath', [[260, 'inset(-30% 0 -20% 0%)'], [end, 'inset(-30% 0 -20% 100%)']]);
-      a.T(a.$('.arv-glint'), 'translate', [[200, '-60px 0px'], [end, W + 'px 0px']]); L.forEach((b, k)=>{ if(k < 9) a.S(260 + k*st, 'chestPing', k); }); a.bits(W/2, H/2, 14, end); }}; },
+      a.T(a.$('.arv-glint'), 'translate', [[200, '0px 0px'], [end, W - 26 + 'px 0px']]); a.T(a.$('.arv-glint'), 'opacity', [[200, 0], [300, 1], [end - 80, 1], [end, 0]]); L.forEach((b, k)=>{ if(k < 9) a.S(260 + k*st, 'chestPing', k); }); a.bits(W/2, H/2, 14, end); }}; },
   // a band of light crosses your favourite card and leaves it foil
   foil(it){ const id = favourite(); return {html: tile(id, 'is-old') + tile(id, 'is-new') + '<i class="arv-sweep"></i>', ms: 1500, mount(st){ const t = st.querySelector('.is-new .card-tile'); [...t.classList].filter(c=> /^(is-holo|holo-|p3-sheen)/.test(c)).forEach(c=> t.classList.remove(c)); t.querySelectorAll('.p3-sheen-layer').forEach(e=> e.remove()); t.classList.add('is-holo', 'holo-tilt', 'holo-' + it.finish); try{ decorateHolo(st); }catch(e){} },
       play(a){ const p = a.box(a.$('.is-new .card-tile')), x = d=> ((p.x - p.w/2 + d*p.w)/W*100).toFixed(1); a.T(a.$('.is-new'), 'clipPath', [[250, `polygon(0 0, ${x(-.1)}% 0, ${x(-.45)}% 100%, 0 100%)`, 'ease-in-out'], [1050, `polygon(0 0, ${x(1.45)}% 0, ${x(1.1)}% 100%, 0 100%)`]]);
@@ -85,12 +86,12 @@ const SCENES = {
       [['.is-l', -1], ['.is-r', 1]].forEach(([s, d])=>{ a.T(a.$(s), 'opacity', [[780, 0, 'step-end'], [781, 1]]); a.T(a.$(s), 'rotate', [[800, '0deg', POP], [1150, 14*d + 'deg']]); a.T(a.$(s), 'translate', [[800, '0px 0px', POP], [1150, 44*d + 'px 10px']]); });
       a.S(220, 'swiftZip'); a.S(800, 'lootPop', 3); a.S(900, 'lootPop', 5); a.bits(W/2, H/2, 12, 800); }}; },
   // four planks fly in and are nailed on, one a side
-  'board-frame'(it){ const img = it.exists && /^art\/.*\.png$/.test(it.exists) ? artUrl(it.exists.replace(/^art\/|\.png$/g, '')) : ''; return {html: board(MEADOW(), ['t', 'r', 'b', 'l'].map(s=> `<i class="arv-fr is-${s}${img ? '' : ' is-plain'}" style="${img ? `background-image:url(${img})` : ''}"></i>`).join('')) + (img ? '' : big(it, 'is-crest')), ms: 1600, play(a){ const bd = a.$('.arv-bd'), sh = [];
+  'board-frame'(it){ const img = ART[it.id] ? artUrl(ART[it.id]) : ''; return {html: board(MEADOW(), ['t', 'r', 'b', 'l'].map(s=> `<i class="arv-fr is-${s}${img ? '' : ' is-plain'}" style="${img ? `background-image:url(${img})` : ''}"></i>`).join('')) + (img ? '' : big(it, 'is-crest')), ms: 1600, play(a){ const bd = a.$('.arv-bd'), sh = [];
       [['.is-t', 0, -150, 50, 6], ['.is-r', 190, 0, 94, 50], ['.is-b', 0, 150, 50, 94], ['.is-l', -190, 0, 6, 50]].forEach(([s, x, y, bx, by], k)=>{ const t = 120 + k*290, e = a.$('.arv-fr' + s); a.T(e, 'translate', [[t, `${x}px ${y}px`, IN], [t + 230, '0px 0px']]); a.T(e, 'opacity', [[t, 0], [t + 60, 1]]); sh.push([t + 230, '0px 0px'], [t + 262, `${-Math.sign(x)*4}px ${-Math.sign(y)*4}px`], [t + 300, '0px 0px']);
         const p = a.box(bd); a.bits(p.x - p.w/2 + bx/100*p.w, p.y - p.h/2 + by/100*p.h, 6, t + 230, '#e8dcc0'); a.S(t + 230, 'chestThud'); });
       a.T(bd, 'translate', sh); a.T(bd, 'scale', [[1290, '1', OUT], [1370, '1.05'], [1540, '1']]); a.S(1300, 'lootPop', 6); const c = a.$('.is-crest'); if(c) a.T(c, 'scale', [[1200, '0', POP], [1450, '1']]); }}; },
   // the ground changes under the cards
-  battlefield(it){ const ok = it.exists && /\.png$/.test(it.exists); return {html: board(MEADOW(), ok ? `<div class="arv-bg is-new" style="background-image:url(${artUrl(it.exists.replace(/^art\/|\.png$/g, ''))})"></div>` : `<div class="arv-bg is-new is-plain">${glyph(it)}</div>`), ms: 1350, play(a){ a.T(a.$('.arv-bg.is-new'), 'clipPath', [[250, 'circle(0% at 50% 50%)', 'ease-in-out'], [1000, 'circle(75% at 50% 50%)']]);
+  battlefield(it){ return {html: board(MEADOW(), ART[it.id] ? `<div class="arv-bg is-new" style="background-image:url(${artUrl(ART[it.id])})"></div>` : `<div class="arv-bg is-new is-plain">${glyph(it)}</div>`), ms: 1350, play(a){ a.T(a.$('.arv-bg.is-new'), 'clipPath', [[250, 'circle(0% at 50% 50%)', 'ease-in-out'], [1000, 'circle(75% at 50% 50%)']]);
       a.$$('.arv-row i').forEach((e, k)=>{ const t = 400 + (k % 3)*70 + (k > 2 ? 40 : 0); a.T(e, 'translate', [[t, '0px 0px', OUT], [t + 120, '0px -9px', IN], [t + 250, '0px 0px']]); }); a.S(250, 'swiftZip'); a.S(1000, 'lootPop', 4); }}; },
   // what lies on the board: lane marks drop between the rows, bramble climbs the edges, a plate lands on a card, a flourish goes round a side
   'lane-pip'(it){ return {html: board(MEADOW(), [22, 50, 78].map(x=> big(it, 'is-pip', `left:${x}%;top:50%`)).join('')), ms: 1250, play(a){ a.$$('.is-pip').forEach((e, k)=>{ const t = 150 + k*240; a.T(e, 'translate', [[t, '0px -170px', IN], [t + 260, '0px 0px', OUT], [t + 340, '0px -12px', IN], [t + 430, '0px 0px']]); a.S(t + 260, 'lootPop', 2 + k*2); }); }}; },
@@ -158,7 +159,7 @@ function show(list){
     ov.style.setProperty('--cos-r', cos2RarColor(it.rarity)); ov.dataset.tier = tier; ov.setAttribute('aria-label', TX(k[1]) + ': ' + _t(it.name));
     ov.innerHTML = `<i class="arv-rays" aria-hidden="true"></i><div class="modal arv-col"><div class="cos2-reveal-kick">${k[0]} ${escapeHtml(TX(k[1]))}${turn.length > 1 ? ` <span class="arv-of">${i + 1}/${turn.length}</span>` : ''}</div>
       <div class="arv-view"><div class="arv-stage" aria-hidden="true"></div></div>
-      <div class="arv-txt"><div class="arv-name"><b>${escapeHtml(_t(it.name))}</b><i class="arv-pen" aria-hidden="true">🪶</i></div><small>${escapeHtml(rarityLabelOf(it.rarity))} · ${escapeHtml(TX(COS2_CAT_TX[it.category]))}</small>${later ? `<small class="arv-later">${escapeHtml(TX('ui.cos2-later'))}</small>` : ''}
+      <div class="arv-txt"><div class="arv-name${_t(it.name).length > 20 ? ' is-long' : ''}"><b>${escapeHtml(_t(it.name))}</b><i class="arv-pen" aria-hidden="true">🪶</i></div><small>${escapeHtml(rarityLabelOf(it.rarity))} · ${escapeHtml(TX(COS2_CAT_TX[it.category]))}</small>${later ? `<small class="arv-later">${escapeHtml(TX('ui.cos2-later'))}</small>` : ''}
       <div class="cos2-reveal-btns"><button type="button" class="btn primary" data-act="wear">${escapeHtml(TX('ui.cos2-wear-it'))}</button><button type="button" class="btn" data-act="ok">${escapeHtml(more ? TX('ui.deck2-next') : _t('Continue'))}</button></div>${all.length > 1 ? `<small class="arv-hint">${escapeHtml(TX('ui.open1-hold', {n: all.length}))}</small>` : ''}</div></div>`;
     scene = run(ov.querySelector('.arv-stage'), sceneOf(it), it, still, ov.querySelector('.arv-name')); if(still) kit('lootPop', 4); focus('[data-act="wear"]'); }
   // everything at once: a tile a thing, a tap puts it on
