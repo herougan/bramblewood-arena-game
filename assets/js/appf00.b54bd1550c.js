@@ -2671,7 +2671,7 @@ function mountBattleWeather(m){
   go(false);
 }
 function castleEmoteSide(m){ return localPid(m) === 2 ? 'B' : 'A'; }
-function castleMyCast(){ let L = null; try{ L = matchLeaderId(); }catch(e){} return castleCastOfCard(L) || 'courier'; }
+function castleMyCast(){ let L = null; try{ L = matchLeaderId(); }catch(e){} return !loadTutorialDone() ? 'frog' : castleCastOfCard(L) || 'courier'; }
 function castleEmoteSkin(){ try{ const id = COS.worn('emote'), slug = id && id.split(':')[1]; return slug && COS.isOwned(id) && CASTLE_EMOTE_SKIN[slug] ? slug : ''; }catch(e){ return ''; } }
 function castleEmoteBtnHTML(side){
   const m = matchState; if(!castleEmoteMode(m)) return '';
@@ -2700,8 +2700,8 @@ function duelMsg(msg){
     if(D.peer){ D.net.send(msg.from === D.peer ? D.answer : {t:'no', from: D.me, to: msg.from, why:'taken'}); return; }
     if(msg.hash !== GD.defsHash){ D.net.send({t:'no', from: D.me, to: msg.from, why:'version'}); D.state = 'version'; return duelRender(); }
     const p = msg.peer && typeof msg.peer === 'object' ? msg.peer : {}, me = duelMe(), lent = !!(p.lent || me.lent || !duelDeckOk(p.deck || {}, p.leader || null)), seed = (Math.random() * 1e9) >>> 0;
-    const you = {name: String(p.name || TX('ui.multi1-guest')).slice(0, 24), deck: lent ? duelLentDeck(seed) : p.deck, leader: lent ? null : p.leader || null, character: Object.prototype.hasOwnProperty.call(CHARACTER_DEFS, p.character) ? p.character : 'castle'};
-    const mine = {name: me.name, deck: lent ? duelLentDeck(seed + 1e6) : me.deck, leader: lent ? null : me.leader, character: me.character};
+    const you = {who: p.who, name: String(p.name || TX('ui.multi1-guest')).slice(0, 24), deck: lent ? duelLentDeck(seed) : p.deck, leader: lent ? null : p.leader || null, character: Object.prototype.hasOwnProperty.call(CHARACTER_DEFS, p.character) ? p.character : 'castle'};
+    const mine = {who: me.who, name: me.name, deck: lent ? duelLentDeck(seed + 1e6) : me.deck, leader: lent ? null : me.leader, character: me.character};
     D.peer = msg.from; D.answer = {t:'go', from: D.me, to: msg.from, id: 'link-' + D.code + '-' + seed.toString(36), hash: GD.defsHash, lent, host: mine, you};
     D.net.send(D.answer); return duelStart(D, D.answer.id, mine, you, lent); }
   if(!D.host && msg.to === D.me){

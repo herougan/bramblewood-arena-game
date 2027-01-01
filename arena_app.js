@@ -20948,7 +20948,7 @@ async function findLiveRankedMatch(){
     return;
   }
   if(!liveQueueDeckOk()) return; // RANKDECK1 (2026-12-16): size, rank caps (DR) and copy limits
-  liveQueueing = true; pollLiveQueue.fails = 0; pollLiveQueue.startedAt = Date.now(); clearTimeout(findLiveRankedMatch.ask); findLiveRankedMatch.ask = setTimeout(()=>{ if(liveQueueing) renderArenaSubTabIfOpen(); }, LIVE_QUEUE_ASK_MS + 50); // MULTI1
+  liveQueueing = true; pollLiveQueue.fails = 0; pollLiveQueue.startedAt = Date.now();
   renderArenaSubTabIfOpen();
   pollLiveQueue();
 }
@@ -28010,6 +28010,7 @@ function renderArenaSubTabInner(body, title){
   const pane = sw2ArenaPane(), coop = pane === 'coop';
   // 2027-01-02 (MULTI1): a search that finds nobody says so after LIVE_QUEUE_ASK_MS and offers a fight now (it went on without a word); it keeps looking until you choose
   const asking = liveQueueing && Date.now() - (pollLiveQueue.startedAt || 0) >= LIVE_QUEUE_ASK_MS;
+  clearTimeout(renderArenaSubTabInner.ask); if(liveQueueing && !asking) renderArenaSubTabInner.ask = setTimeout(()=>{ if(liveQueueing) renderArenaSubTabIfOpen(); }, Math.max(50, LIVE_QUEUE_ASK_MS - (Date.now() - (pollLiveQueue.startedAt || 0)) + 50));
   const friendTile = sbClient || (BW.server && !BW.packed) ? arenaModeTile('duelOpenBtn', '🤝', escapeHtml(TX('ui.multi1-friend')), TX('ui.multi1-fine')) : '';
   const live = liveQueueing ? `<div class="ar3-modes m1-queue"><div class="ar3-mode live-queue-status" id="liveQueueStatus"><span class="ar3-mode-ico" aria-hidden="true">🔎</span><span class="ar3-mode-lbl">${asking ? escapeHtml(TX('ui.multi1-nobody')) : 'Searching…'}</span><span class="ar3-mode-line">${asking ? escapeHtml(TX('ui.multi1-still')) : 'Matching by rating'}</span>${asking ? `<span class="m1-queue-acts"><button type="button" class="btn primary" id="liveQueueNowBtn">⚔️ ${escapeHtml(TX(pvpTicketsLeft() ? 'ui.multi1-team' : 'ui.multi1-cpu'))}</button><button type="button" class="btn" id="duelOpenBtn">🤝 ${escapeHtml(TX('ui.multi1-friend'))}</button></span>` : ''}<button type="button" class="btn small ghost" id="cancelLiveQueueBtn">Cancel</button></div></div>`
     : `<div class="ar3-modes">${arenaModeTile('startLiveRankedBtn', '⚡', 'Ranked Live', 'Real players, real time · classic rules')}${friendTile}</div>`;
@@ -74950,7 +74951,7 @@ function castleEmoteMuted(){ try{ return localStorage.getItem(CASTLE_MUTE_KEY) =
 function castleEmoteMode(m){ return !!m && !m.over && !m.testKit && !m.fxLib && !m.puzzle && !m.replay && !['tutorial', 'sandbox', 'pc'].includes(m.mode) && castleEmotesOn(); }
 function castleEmoteSide(m){ return localPid(m) === 2 ? 'B' : 'A'; }
 function castleCastOfCard(id){ const d = id && getCardDefs()[id], g = d && d.animal ? animalGroupOf(d.animal) : ''; return CASTLE_CAST_OF[id] || (id in CASTLE_CAST ? id : '') || CASTLE_CAST_OF[d && d.animal] || CASTLE_CAST_OF[g] || ''; }
-function castleMyCast(){ let L = null; try{ L = matchLeaderId(); }catch(e){} return castleCastOfCard(L) || 'courier'; }
+function castleMyCast(){ let L = null; try{ L = matchLeaderId(); }catch(e){} return !loadTutorialDone() ? 'frog' : castleCastOfCard(L) || 'courier'; } // the Traveller is everyone's first leader: a newcomer invited by link is the frog, so two friends are two creatures
 // the computer's creature: its leader's or the fight's own animal, else one of the small folk, the same one each time you meet that rival
 function castleFoeCast(m){ if(m._m1Cast) return m._m1Cast; const nd = m.conquestNode || {}, full = (()=>{ try{ const f = nd.mapId && findConquestNode(nd.mapId, nd.nodeId); return (f && f.node) || nd; }catch(e){ return nd; } })();
   const any = ['frog', 'beetle', 'hedgehog', 'smoke-raccoon', 'prospector-mole', 'snow-ermine', 'salvager-hermit-crab', 'courier-pigeon'];
@@ -75047,7 +75048,7 @@ function duelMyCode(){ let o = null; try{ o = JSON.parse(localStorage.getItem(DU
 function duelName(){ return String((myProfile && myProfile.name) || TX('ui.multi1-guest')).slice(0, 24); }
 function duelUrl(code){ const u = new URL(/^https?:/.test(location.protocol) && !BW.packed ? location.origin + location.pathname : DUEL_LIVE_URL); u.searchParams.set('duel', code); if(myProfile && myProfile.name) u.searchParams.set('from', duelName()); return u.href; }
 function duelDeckOk(deck, leader){ return deckTotal(publicDeck(deck)) === DECK_SIZE && !liveDeckErrors(deck, leader).length; }
-function duelMe(){ const leader = matchLeaderId() || null, deck = publicDeck(myDeckCounts), own = loadTutorialDone() && duelDeckOk(deck, leader); return {name: duelName(), deck: own ? deck : {}, leader: own ? leader : null, character: myCharacterId, lent: !own}; }
+function duelMe(){ const leader = matchLeaderId() || null, deck = publicDeck(myDeckCounts), own = loadTutorialDone() && duelDeckOk(deck, leader); return {name: duelName(), deck: own ? deck : {}, leader: own ? leader : null, character: myCharacterId, lent: !own, who: castleMyCast()}; }
 function duelLentDeck(seed){ const defs = gdDefs(); for(let i = 0; i < 40; i++){ let d = null; try{ d = Ghosts.generateGhostDeck(defs, 1, (seed + i * 7919) >>> 0); }catch(e){} if(d && duelDeckOk(d, null)) return d; } return publicDeck(myDeckCounts); }
 function duelStop(){ const D = DUEL; if(!D) return; clearInterval(D.timer); if(D.net){ if(D.host && D.state === 'wait') try{ D.net.send({t:'gone', from: D.me}); }catch(e){} try{ D.net.close(); }catch(e){} } DUEL = null; document.querySelectorAll('.m1-duel').forEach(x=> x.remove()); }
 function duelOpen(o){ // {code, from} joins; nothing: asks
@@ -75068,8 +75069,8 @@ function duelMsg(msg){
     if(D.peer){ D.net.send(msg.from === D.peer ? D.answer : {t:'no', from: D.me, to: msg.from, why:'taken'}); return; }
     if(msg.hash !== GD.defsHash){ D.net.send({t:'no', from: D.me, to: msg.from, why:'version'}); D.state = 'version'; return duelRender(); }
     const p = msg.peer && typeof msg.peer === 'object' ? msg.peer : {}, me = duelMe(), lent = !!(p.lent || me.lent || !duelDeckOk(p.deck || {}, p.leader || null)), seed = (Math.random() * 1e9) >>> 0;
-    const you = {name: String(p.name || TX('ui.multi1-guest')).slice(0, 24), deck: lent ? duelLentDeck(seed) : p.deck, leader: lent ? null : p.leader || null, character: Object.prototype.hasOwnProperty.call(CHARACTER_DEFS, p.character) ? p.character : 'castle'};
-    const mine = {name: me.name, deck: lent ? duelLentDeck(seed + 1e6) : me.deck, leader: lent ? null : me.leader, character: me.character};
+    const you = {who: p.who, name: String(p.name || TX('ui.multi1-guest')).slice(0, 24), deck: lent ? duelLentDeck(seed) : p.deck, leader: lent ? null : p.leader || null, character: Object.prototype.hasOwnProperty.call(CHARACTER_DEFS, p.character) ? p.character : 'castle'};
+    const mine = {who: me.who, name: me.name, deck: lent ? duelLentDeck(seed + 1e6) : me.deck, leader: lent ? null : me.leader, character: me.character};
     D.peer = msg.from; D.answer = {t:'go', from: D.me, to: msg.from, id: 'link-' + D.code + '-' + seed.toString(36), hash: GD.defsHash, lent, host: mine, you};
     D.net.send(D.answer); return duelStart(D, D.answer.id, mine, you, lent); }
   if(!D.host && msg.to === D.me){
@@ -75079,7 +75080,7 @@ function duelMsg(msg){
 }
 // both are here: a beat to see it, then the live match. The host's channel stays open a little longer and repeats its answer if the friend missed it.
 function duelStart(D, id, me, foe, lent){
-  D.state = 'go'; D.foe = String(foe.name || '').slice(0, 24) || TX('ui.multi1-guest'); D.lent = lent; duelRender(); try{ SoundKit.unlockChime ? SoundKit.unlockChime() : SoundKit.buffUp(); }catch(e){}
+  D.state = 'go'; D.foe = String(foe.name || '').slice(0, 24) || TX('ui.multi1-guest'); D.lent = lent; D.who = Object.prototype.hasOwnProperty.call(CASTLE_CAST, foe.who) ? foe.who : 'courier'; duelRender(); try{ SoundKit.unlockChime ? SoundKit.unlockChime() : SoundKit.buffUp(); }catch(e){}
   setTimeout(()=>{ if(DUEL !== D) return; clearInterval(D.timer); const net = D.net; if(D.host) setTimeout(()=>{ try{ net.close(); }catch(e){} }, 20000); else try{ net.close(); }catch(e){}
     if(D.host) net.onMessage(msg=>{ if(DUEL !== D && msg && msg.t === 'hi' && msg.from === D.peer) net.send(D.answer); });
     DUEL = null; document.querySelectorAll('.m1-duel').forEach(x=> x.remove());
@@ -75100,7 +75101,7 @@ function duelRender(){
   const title = D.host ? TX('ui.multi1-friend') : D.from ? TX('ui.multi1-asks', {name: D.from}) : TX('ui.multi1-asks-anon'), bad = ['taken', 'version', 'offline', 'noserver'].includes(D.state), foe = D.state === 'go' ? D.foe : D.from || '?';
   w.setAttribute('aria-label', title); w.dataset.state = D.state;
   w.innerHTML = `<div class="m1-duel-back" data-duel="x"></div><div class="panel m1-duel-box"><button type="button" class="pl2-coop-x" data-duel="x" aria-label="${escapeAttr(_t('Close'))}">✕</button><h3>${escapeHtml(title)}</h3>
-    <div class="m1-duel-field">${castle(castleMyCast(), duelName(), 'is-me')}<span class="m1-duel-mid" aria-hidden="true">${D.state === 'go' ? '⚔️' : '<i></i><i></i><i></i>'}</span>${castle(D.state === 'go' ? 'frog' : '', foe, D.state === 'go' ? 'is-here' : 'is-away')}</div>
+    <div class="m1-duel-field">${castle(castleMyCast(), duelName(), 'is-me')}<span class="m1-duel-mid" aria-hidden="true">${D.state === 'go' ? '⚔️' : '<i></i><i></i><i></i>'}</span>${castle(D.state === 'go' ? D.who : '', foe, D.state === 'go' ? 'is-here' : 'is-away')}</div>
     ${says ? `<p class="m1-duel-say${bad ? ' is-bad' : ''}" role="status">${escapeHtml(says)}</p>` : ''}
     ${D.state === 'ask' ? `<button type="button" class="btn primary big" data-duel="fight">⚔️ ${escapeHtml(_t('Fight'))}</button>${hasPlayedBefore() ? '' : `<ol class="m1-duel-how"><li>${escapeHtml(TX('ui.multi1-how-1'))}</li><li>${escapeHtml(TX('ui.multi1-how-2'))}</li><li>${escapeHtml(TX('ui.multi1-how-3'))}</li></ol>`}`
       : D.host && !bad && D.state !== 'go' ? `<button type="button" class="btn primary big" data-duel="send">🔗 ${escapeHtml(TX('ui.multi1-send'))}</button><div class="m1-duel-code" aria-label="${escapeAttr(TX('ui.multi1-code', {code: D.code}))}" translate="no">${[...D.code].map(c=> `<span>${c}</span>`).join('')}</div>

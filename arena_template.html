@@ -16727,7 +16727,7 @@ body.play-full #appWrap.tab-play:not(.in-match) #playSubBody{padding-top:calc(va
 /* MULTI1:BEGIN 2027-01-02 (package MULTI1): castle emotes and the fight by link */
 .m1-btn{position:absolute; left:2px; bottom:2px; z-index:8; width:30px; height:30px; padding:0; border:2px solid #5b3a1c; border-radius:50%; background:#fff6df; color:#3a2413; font-size:15px; line-height:1; display:grid; place-items:center; cursor:pointer; box-shadow:0 2px 0 rgba(0,0,0,.4);}
 .m1-btn::before{content:""; position:absolute; inset:-9px;} .m1-btn:focus-visible, .m1-slot:focus-visible, .m1-hub:focus-visible{outline:3px solid var(--focus); outline-offset:2px;}
-.m1-btn.is-cool{opacity:.5; cursor:default;} .m1-btn.is-mute[aria-pressed="true"]{background:#d8cfc0;}
+.m1-btn[data-m1="open"]{background:#3f6b48; border-color:#f2dfae;} .m1-btn.is-cool{opacity:.5; cursor:default;} .m1-btn.is-mute[aria-pressed="true"]{background:#d8cfc0;}
 @media (min-width:900px){ .m1-btn{width:38px; height:38px; font-size:19px; left:4px; bottom:4px;} .m1-btn::before{inset:-5px;} }
 .m1-wheel{position:fixed; z-index:560; width:0; height:0;}
 .m1-wheel::before{content:""; position:absolute; left:-118px; top:-118px; width:236px; height:236px; border-radius:50%; background:radial-gradient(circle, rgba(24,16,10,.9) 0 62%, rgba(24,16,10,.72) 74%, rgba(24,16,10,0) 100%); animation:m1Hub .16s ease-out;}

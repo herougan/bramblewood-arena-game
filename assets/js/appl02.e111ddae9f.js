@@ -2869,6 +2869,16 @@ function saveGauntletBest(n){ try{ localStorage.setItem(GAUNTLET_BEST_KEY, Strin
 function renderArenaSubTabIfOpen(){
   if(document.getElementById('playSubBody') && playSubTab==='arena' && !matchState) renderArenaSubTab(document.getElementById('playSubBody'));
 }
+async function findLiveRankedMatch(){
+  if(!sbClient || !isSignedIn()){
+    requireSignIn('to queue for Ranked 1v1 Live', ()=> findLiveRankedMatch());
+    return;
+  }
+  if(!liveQueueDeckOk()) return;
+  liveQueueing = true; pollLiveQueue.fails = 0; pollLiveQueue.startedAt = Date.now();
+  renderArenaSubTabIfOpen();
+  pollLiveQueue();
+}
 async function enterLiveMatch(row){
   liveQueueing = false;
   if(liveQueuePollTimer){ clearTimeout(liveQueuePollTimer); liveQueuePollTimer = null; }

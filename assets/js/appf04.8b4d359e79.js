@@ -500,16 +500,6 @@ function attachTieredHoverReveal(el, tier1Fn, tier2Fn){
   el.addEventListener('mouseleave', hide);
 }
 function nav1PlayPage(){ return ['raid','dungeons'].includes(playSubTab) ? 'dr' : playSubTab === 'arena' ? 'arena' : 'conquest'; }
-async function findLiveRankedMatch(){
-  if(!sbClient || !isSignedIn()){
-    requireSignIn('to queue for Ranked 1v1 Live', ()=> findLiveRankedMatch());
-    return;
-  }
-  if(!liveQueueDeckOk()) return;
-  liveQueueing = true; pollLiveQueue.fails = 0; pollLiveQueue.startedAt = Date.now(); clearTimeout(findLiveRankedMatch.ask); findLiveRankedMatch.ask = setTimeout(()=>{ if(liveQueueing) renderArenaSubTabIfOpen(); }, LIVE_QUEUE_ASK_MS + 50);
-  renderArenaSubTabIfOpen();
-  pollLiveQueue();
-}
 function liveFlipSeats(v, k){
   if(Array.isArray(v)) return v.map(x=> liveFlipSeats(x, k)); if(v && typeof v === 'object'){ const o = {}; Object.keys(v).forEach(q=>{ o[q] = liveFlipSeats(v[q], q); }); return o; }
   if(/side$/i.test(k)) return v === 'A' ? 'B' : v === 'B' ? 'A' : v; return /(pid|owner|winner|active)$/i.test(k) && (v === 1 || v === 2) ? 3 - v : v; }

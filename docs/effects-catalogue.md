@@ -2738,3 +2738,6 @@ Reduced motion and Effects None: the numbers, the battle log and the sounds stay
 - ✅ **Back from the dead** (`arise`, 0.5 s, its landing by Health): replaces `SkillFX.reviveRise`, and the portal for `spawn {kind:'revive'}`.
 - ✅ **Arrow** (`FX.H.arrowShot`): pixel arrow and bow, size by damage, the flight as one animation on the compositor.
 - Low: every other frame. Reduced motion and None: the numbers, the words and the sounds.
+
+## Castle emotes (MULTI1, 2027-01-02)
+- ✅ **A castle talks** (`castleEmoteShow`, 2.1 s, CSS transform and opacity only, one element a side): the castle nods, a cut-out creature hops out of the gate, acts the emote (wave, bow, jump, shake, tilt, droop) beside a speech bubble, and hops back. Sound `SoundKit.castleEmote` (latch, then the emote's phrase; the rival's a fourth lower). Runs on a tap, never on a hit. Reduced motion and Effects None: it stands there, still.
