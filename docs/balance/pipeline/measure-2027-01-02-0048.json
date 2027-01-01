@@ -1,0 +1,114 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2027-01-01T16:48:51.067Z",
+ "finished": "2027-01-01T17:03:19.765Z",
+ "durationSec": 868.7,
+ "args": [
+  "--only-file",
+  "docs/balance/notes1/items-plan.json",
+  "--fights",
+  "200,400",
+  "--tag",
+  "notes1b"
+ ],
+ "head": "b0ab53030",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "e3d0e5adc92e",
+  "stages": [
+   200,
+   400
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 400,
+  "items": [
+   "T:onAllyStruck>heal {\"on\":\"onAllyStruck\",\"do\":\"heal\",\"amount\":2}",
+   "delivery={\"v\":3,\"res\":\"berry\"}",
+   "injured={\"v\":4,\"deadly\":true}",
+   "nova=5",
+   "nursing={\"v\":1,\"berries\":2}",
+   "nursing={\"v\":1,\"who\":\"all\"}",
+   "revenge"
+  ]
+ },
+ "counts": {
+  "items": 7,
+  "measured": 7,
+  "reused": 0,
+  "stopped early": 5,
+  "fights saved": 1000,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "T:onAllyStruck>heal {\"on\":\"onAllyStruck\",\"do\":\"heal\",\"amount\":2}",
+   "field": "worth",
+   "old": "-",
+   "new": "5.9966 [4.6833, 7.0414] at 200 fights, price on carriers 5.5"
+  },
+  {
+   "id": "delivery={\"v\":3,\"res\":\"berry\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "3.2038 [2.8667, 4.7347] at 200 fights, price on carriers 3.74"
+  },
+  {
+   "id": "injured={\"v\":4,\"deadly\":true}",
+   "field": "worth",
+   "old": "-",
+   "new": "-2.501 [-5.8427, -1.804] at 400 fights, price on carriers 4"
+  },
+  {
+   "id": "nova=5",
+   "field": "worth",
+   "old": "-",
+   "new": "10.2016 [8.5693, 11.4419] at 200 fights, price on carriers 6.42"
+  },
+  {
+   "id": "nursing={\"v\":1,\"berries\":2}",
+   "field": "worth",
+   "old": "-",
+   "new": "6.6155 [4.9772, 7.9362] at 200 fights, price on carriers 5.47"
+  },
+  {
+   "id": "nursing={\"v\":1,\"who\":\"all\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "6.5063 [4.8475, 7.6895] at 200 fights, price on carriers 6.06"
+  },
+  {
+   "id": "revenge",
+   "field": "worth",
+   "old": "-",
+   "new": "1.0529 [0.4122, 2.3597] at 400 fights, price on carriers 2.93"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "injured={\"v\":4,\"deadly\":true}",
+   "why": "interval still wide at 400 fights (se 1.03); measure again with --fights 400,800"
+  },
+  {
+   "id": "nova=5",
+   "why": "under-priced: worth 10.2016 against 6.42 on the carriers"
+  },
+  {
+   "id": "revenge",
+   "why": "interval still wide at 400 fights (se 0.5); measure again with --fights 400,800"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 7
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2027-01-02-0048.json"
+}
