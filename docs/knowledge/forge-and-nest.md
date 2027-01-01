@@ -25,4 +25,4 @@ Slay the Spire's smith shows the upgraded card, changed numbers in green, before
 No page text, so no measured sizes or timings.
 
 ## What we learned
-(filled after the build)
+At 390 x 844 the gold button now ends near 707 px (above the bottom bar); before, it was cut by it. On an account with 1,015 copies the Forge redraws in about 180 ms and the Nest in 4 ms. The night tint over an indoor page muddied the lit anvil more than any CSS of ours.
