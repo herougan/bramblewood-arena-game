@@ -4956,6 +4956,48 @@
    "updated": "2027-01-01T17:00:21",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "APPSIZE1",
+   "kind": "package",
+   "branch": "appsize1",
+   "worktree": "/home/claude/wt-opt2",
+   "agent": "",
+   "brief": "/home/claude/briefs/appsize1.md",
+   "log": "docs/design/appsize1-log-2027-01-01.md",
+   "status": "running",
+   "started": "2027-01-01T18:21:45",
+   "updated": "2027-01-01T18:21:45",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "VILLAGE2D",
+   "kind": "package",
+   "branch": "village2d",
+   "worktree": "/home/claude/wt-opt1",
+   "agent": "",
+   "brief": "/home/claude/briefs/village2d.md",
+   "log": "docs/design/village2d-log-2027-01-01.md",
+   "status": "running",
+   "started": "2027-01-01T18:21:45",
+   "updated": "2027-01-01T18:21:45",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "IDLE1",
+   "kind": "package",
+   "branch": "idle1",
+   "worktree": "/home/claude/wt-opt5",
+   "agent": "",
+   "brief": "/home/claude/briefs/idle1.md",
+   "log": "docs/design/idle1-log-2027-01-01.md",
+   "status": "running",
+   "started": "2027-01-01T18:21:45",
+   "updated": "2027-01-01T18:21:45",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
