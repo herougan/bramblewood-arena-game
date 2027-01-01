@@ -60215,11 +60215,11 @@ function eighthPassVfx(ev){
     const sw = Object.keys(matchState.replayCards || {}).filter(u=>{ const rc = matchState.replayCards[u]; return rc && rc.hp > 0 && fxOf(rc.defId).swimmer; }).slice(0, 6);
     sw.forEach((u, i)=> at(350 + i*70, ()=>{ const x = el(u); if(x) F.splash(x); })); }
   if(ev.type === 'grace' && ev.uid != null && skillFxOnce('grace' + ev.uid)){ const t = el(ev.uid); if(t) F.prayerLight(t); }
-  if(ev.type === 'namedBuff' && !v3Has() /* VFXRUN3: statChangeVfx */ && !(ev.broodkeeper && window.FX && FX.V && FX.V.broodTend) /* 2026-12-09 (package VFXH): Broodmother's web replaces the shared aura */ && (ev.amount||0) + (ev.amount2||0) > 0 && (ev.amount > 0 || fxAtLeast('med'))){ const t = el(ev.targetUid); if(t) F.espritAura(t); } // 2026-11-18 (package FXAUD2): an HP-only buff (Armourer) skips the 29 ms aura at Effects Low
+  if(ev.type === 'namedBuff' && !(ev.broodkeeper && window.FX && FX.V && FX.V.broodTend) && !v3Has() /* VFXRUN3: statChangeVfx */ /* 2026-12-09 (package VFXH): Broodmother's web replaces the shared aura */ && (ev.amount||0) + (ev.amount2||0) > 0 && (ev.amount > 0 || fxAtLeast('med'))){ const t = el(ev.targetUid); if(t) F.espritAura(t); } // 2026-11-18 (package FXAUD2): an HP-only buff (Armourer) skips the 29 ms aura at Effects Low
   if(ev.type === 'statusFx'){
     const t = el(ev.targetUid), self = el(ev.attUid), k = ev.kind;
     if(STATUS_ORBIT[k] && t) F.stunStars(t, {glyph: STATUS_ORBIT[k]});
-    else if(k === 'freeze' && t){ if(!v3Has() && !ui31WasFrozen(ev, matchState && matchState.replayCards && matchState.replayCards[ev.targetUid], t)) F.freezeEncase(t); } // UI31 (2026-11-07): a unit frozen again gets only the blue fade (the status handler)
+    else if(k === 'freeze' && t){ if(!ui31WasFrozen(ev, matchState && matchState.replayCards && matchState.replayCards[ev.targetUid], t) && !v3Has()) F.freezeEncase(t); } // UI31 (2026-11-07): a unit frozen again gets only the blue fade (the status handler)
     else if((k === 'sleep' || k === 'coffeeCrash') && t) F.sleepZzz(t);
     else if(k === 'paralyze' && t) F.paralyzeSpark(t);
     else if((k === 'corrode' || k === 'ichor') && t) F.acidCorrode(t);
@@ -63549,7 +63549,7 @@ function renderVfxForEvent(ev){
     if(el){ shakeEl(el); floatText(el, '💣 Boom!', 'debuff'); } // 💣 Explode's icon (2026-10-22, GD: 💥 is the crit mark now)
   }
   if(ev.type==='namedBuff'){
-    if(ev.broodkeeper && SoundKit.broodTend) SoundKit.broodTend(); else if(ev.amount + (ev.amount2 || 0) >= 6) SoundKit.growthSwell(); else SoundKit.buffUp(); // 2026-12-09 (package VFXH): Broodmother's own cue; its look is FX.V.broodTend
+    if(ev.broodkeeper && SoundKit.broodTend) SoundKit.broodTend(); else SoundKit.buffUp(); if(!ev.broodkeeper && (ev.amount||0) + (ev.amount2||0) >= 6) SoundKit.growthSwell(); /* VFXRUN3: a big one swells */ // 2026-12-09 (package VFXH): Broodmother's own cue; its look is FX.V.broodTend
     statChangeVfx(ev.targetUid, ev.amount||0, ev.amount2||0, !!ev.broodkeeper);
   }
   if(ev.type==='thorns'){
