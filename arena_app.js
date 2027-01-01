@@ -55305,12 +55305,13 @@ function cos2FightEnd(m){
 }
 // the reveal waits for the results and the map's own moments, then shows each new item once
 const cos2Pending = [];
+let cos2SwapWait = 0;
 function cos2ShowSoon(tries){
-  tries = tries || 0; if(!cos2Pending.length || tries > 300) return; clearTimeout(cos2ShowSoon._t);
+  tries = tries || 0; if(!cos2Pending.length) return; clearTimeout(cos2ShowSoon._t);
   cos2ShowSoon._t = setTimeout(()=>{ let ready = false;
-    // after the won packs, the deck swaps and any window or scene that is up (it waits for the swaps 24 s at most: one may itself wait on a lesson)
-    try{ ready = res3XpScreenReady() && !pl1XpPending && !packRevealBusy() && !storyWindowUp() && (tries > 60 || !(pendingDeckSwap && pendingDeckSwap.length)) && !document.querySelector('.fxf-rcs, .starter-step, .way-scene, .pz-screen, .rr-stage, .pass-overlay:not([hidden]), .cos2-reveal, .fxv-chest' /* + CHEST1 (2026-12-02) */); }catch(e){}
-    if(ready){ const b = cos2Pending.splice(0), k = Math.max(0, b.findIndex(x=> x.kind === 'pack')); cos2Reveal(b.splice(k, 1)[0], b); } else cos2ShowSoon(tries + 1); }, tries ? 400 : 900);
+    // after the won packs, a claim's stamp, the deck swaps and any window or scene that is up (on a quiet page it waits for the swaps 24 s at most: one may itself wait on a lesson)
+    try{ ready = res3XpScreenReady() && !pl1XpPending && !packRevealBusy() && !storyWindowUp() && dopaFree('item') && !document.querySelector('.starter-step, .way-scene, .pz-screen, .pass-overlay:not([hidden]), .cos2-reveal, .fxv-chest' /* + CHEST1 (2026-12-02) */) && !(pendingDeckSwap && pendingDeckSwap.length && ++cos2SwapWait < 60); }catch(e){}
+    if(ready){ cos2SwapWait = 0; const b = cos2Pending.splice(0), k = Math.max(0, b.findIndex(x=> x.kind === 'pack')); cos2Reveal(b.splice(k, 1)[0], b); } else cos2ShowSoon(tries + 1); }, tries > 300 ? 3000 : tries ? 400 : 900); // a long fight: it asks less often, and does not give up
 }
 function cos2SlotFor(it, ctx){
   if(it.category === 'card-skin') return COS.skinSlot(it.card); // 2026-12-02 (package PERSONAL3): one skin slot a card
@@ -55336,7 +55337,7 @@ function cos2GlyphHTML(it){
 // 2027-01-02 (package OPEN1): everything won in one go is shown in one go (p and the rest); a cosmetic pack's chest hands over to its item as it bursts
 function cos2Reveal(p, rest){
   const list = [p].concat(rest || []).map(x=> x && {it: COS.item(x.id), kind: x.kind}).filter(x=> x && x.it); if(!list.length){ cos2ShowSoon(); return; }
-  if(p.kind === 'pack' && !p.chest1){ p.chest1 = true; const it = COS.item(p.id), loot = [chest1Item(cos2GlyphHTML(it), it.rarity, 0, _t(it.name))]; loot.handoff = true; chest1Play(loot).then(()=> cos2Reveal(p, rest)); return; } // 2026-12-02 (package CHEST1): the cosmetic pack opens from a chest
+  if(p.kind === 'pack' && !p.chest1){ p.chest1 = true; chest1Play(Object.assign([list[0].it].map(it=> chest1Item(cos2GlyphHTML(it), it.rarity, 0, _t(it.name))), {handoff: true})).then(()=> cos2Reveal(p, rest)); return; } // 2026-12-02 (package CHEST1): the cosmetic pack opens from a chest
   const go = ()=> window.BWArrive ? BWArrive.show(list).then(()=> cos2ShowSoon()) : 0; if(window.BWArrive) go(); else bwFx().then(go);
 }
 // the worn name effect (TEXTFX1's four effects; the colours are the item's)

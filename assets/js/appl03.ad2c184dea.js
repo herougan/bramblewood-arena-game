@@ -7143,7 +7143,7 @@ function cos2GlyphHTML(it){
 }
 function cos2Reveal(p, rest){
   const list = [p].concat(rest || []).map(x=> x && {it: COS.item(x.id), kind: x.kind}).filter(x=> x && x.it); if(!list.length){ cos2ShowSoon(); return; }
-  if(p.kind === 'pack' && !p.chest1){ p.chest1 = true; const it = COS.item(p.id), loot = [chest1Item(cos2GlyphHTML(it), it.rarity, 0, _t(it.name))]; loot.handoff = true; chest1Play(loot).then(()=> cos2Reveal(p, rest)); return; }
+  if(p.kind === 'pack' && !p.chest1){ p.chest1 = true; chest1Play(Object.assign([list[0].it].map(it=> chest1Item(cos2GlyphHTML(it), it.rarity, 0, _t(it.name))), {handoff: true})).then(()=> cos2Reveal(p, rest)); return; }
   const go = ()=> window.BWArrive ? BWArrive.show(list).then(()=> cos2ShowSoon()) : 0; if(window.BWArrive) go(); else bwFx().then(go);
 }
 function cos2StatValue(id){

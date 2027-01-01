@@ -7351,6 +7351,7 @@ COS.items().forEach(it=>{ if(it.legacy == null) return;
 let cos2Toasted = false;;
 if(typeof document !== 'undefined') setTimeout(()=>{ try{ cos2Boot(); }catch(e){} }, 3500);;
 const cos2Pending = [];;
+let cos2SwapWait = 0;;
 let econ4Pend = null;;
 { let pebble = 'Pebble Beach'; try{ const pm = CONQUEST_MAPS.find(m=> m.id === 'mb'  ); if(pm) pebble = pm.name; }catch(e){}
   ACHIEVEMENT_DEFS.push(
