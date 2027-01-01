@@ -9388,6 +9388,9 @@ const expCue = (n, ...a)=>{ try{ if(SoundKit[n]) SoundKit[n](...a); }catch(e){} 
 const EXP_CUES = {way: 'mapOpen', shop: 'merchantBell', act: 'nodeUnlock', camp: 'fireIgnite', boss: 'bossSting', won: 'achievement', end: 'nightSwell'};;
 const expPortrait = k=>{ const d = referenceBaseDefs()[k]; return d && d.art ? `url('${d.art}')` : 'none'; };;
 const expStopPic = k=> ({lab: expSceneUrl('lab'), altar: expSceneUrl('altar'), temple: expSceneUrl('temple')})[k] || expPortrait(EXP_HOST[k]);;
+const expSpans = l=> l.map(t=> `<span>${escapeHtml(t)}</span>`).join(' · ');;
+const expStopSay = k=> TX((['fight', 'elite', 'event', 'peddler'].includes(k) ? 'ui.exm-d-' : 'ui.exl-d-') + k);;
+const expStepText = n=>{ const s = BramblewoodRogue.STEPS[n - 1] || {}, k = Object.keys(s)[0], v = Array.isArray(s[k]) ? 0 : Math.abs(s[k]); return TX('ui.exm-s' + n, {n: v}); };;
 try{ addEventListener('keydown', e=>{ if(e.key !== 'Shift' || e.repeat || !document.querySelector('.ex8-legend')) return; clearTimeout(expLegendT); expLegendT = setTimeout(()=> expLegend(true), 180); });
   addEventListener('keyup', e=>{ if(e.key === 'Shift'){ clearTimeout(expLegendT); expLegend(false); } }); }catch(e){};
 let expSceneEnd = null, expMet = '';; const expPlayed = {};;

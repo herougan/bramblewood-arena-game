@@ -24289,7 +24289,7 @@ function fieldRowHidden(key){ return fieldRowState(key) === 'unknown' && !(typeo
 // 2026-10-18 (package U, user: "Psychic Dampener is ? until you win Map 41+."): a FIELD2 row with revealAfter stays "?" (unknown)
 // until its gate is met (revealAfterMet, in the SKILL_REVEAL block), even once it has happened; admins still read it (fieldRowHidden).
 function fieldRowGated(key){ try{ const f = FIELD2[key]; return !!(f && f.revealAfter && !revealAfterMet(f.revealAfter)); }catch(e){ return false; } }
-function fieldRowState(key){ if(key === 'boon' || /^fk-/.test(key)){ const v = fieldRowsSeen()[key]; return v === fightSerial() && matchState && !matchState.over ? 'new' : 'known'; } /* a selfish boon always says what it does (DF3, 2026-10-24); a field kind too (FIELDKINDS2, 2026-12-18) */ if(fieldRowGated(key)) return 'unknown'; const v = fieldRowsSeen()[key]; return v == null ? 'unknown' : (v === fightSerial() && matchState && !matchState.over ? 'new' : 'known'); }
+function fieldRowState(key){ if(key === 'boon' || /^fk-/.test(key)){ const v = fieldRowsSeen()[key]; return v === fightSerial() && matchState && !matchState.over ? 'new' : 'known'; } /* a selfish boon always says what it does (DF3, 2026-10-24); a field kind too (FIELDKINDS2, 2026-12-18) */ if(matchState && matchState.mode === 'rogue') return 'known'; /* EXMODES (2027-01-01): an Expedition fight marks nothing seen (markFieldRow), so its rows stayed "?" for good; it hides no skill either */ if(fieldRowGated(key)) return 'unknown'; const v = fieldRowsSeen()[key]; return v == null ? 'unknown' : (v === fightSerial() && matchState && !matchState.over ? 'new' : 'known'); }
 // Rows that are in force from the first round (no event to wait for) count as happening when the fight starts.
 const FIELD_ROWS_AT_START = new Set(['boon' /* 2026-10-24 (package DF3): a selfish boon */, 'quietContemplation' /* 2026-10-19 (package RV): in force all fight */, 'lumberEvery', 'midsummer', 'dusk', 'restless', 'firstBlood', 'actions', 'collapse', 'terrain', 'night', 'bossSurge', 'enemyOre', 'secondWind', 'permaTide', 'misty', 'rookRow', 'bishopPath', 'canopy', 'undergrowth', 'tallGrass', 'leylines1', 'ashy', 'volcanoGlow', 'fogOfWar' /* 2026-10-21 (package FOG): in force all fight */, 'tunnelWind' /* BIOME3 (2026-12-06) */, 'gatorChannels', 'highBranches' /* TILES1-FIELDS20 (2026-12-14): their tiles lie there from the start */]); // + field effects 2 that have no event of their own (2026-10-16); Ashy all fight and the Volcano Glow (2026-10-17)
 // Volcano hazards with odds (2026-10-14, user: "Volcano: Lava Tide, Petrification, Eruption - 1%, 2%, 3% (Hovering says 'Very Low'),
@@ -38290,7 +38290,7 @@ function expeditionCount(s){
   const R = BramblewoodRogue, day = dungeonDayIndex(), P = typeof BramblewoodExProgress !== 'undefined' ? BramblewoodExProgress : null;
   let raw = null; try{ raw = P && localStorage.getItem(P.KEY); }catch(e){} const p = P ? P.parse(raw) : null; if(p && raw == null) P.catchUp(p, s.meta); // the runs before this one (finishRun counts it next)
   const rec = R.finishRun(s.meta, s.run, day); if(!P || !rec || typeof rec !== 'object') return;
-  rankRunDone(s.run); // 2026-12-25 (RANK2): its wins move the Expedition rank
+  if(!R.isWilds(s.run)) rankRunDone(s.run); // 2026-12-25 (RANK2): its wins move the Expedition rank
   const lead = s.run.leader, out = P.apply(p, P.recordOf(s.run, referenceBaseDefs()), {day, mastery: lead ? {[lead]: R.mastery(s.meta, lead).rarity} : {}, ledger: {relics: s.meta.ledger.relics.length, boons: s.meta.ledger.boons.length}});
   if(!out) return; try{ localStorage.setItem(P.KEY, JSON.stringify(p)); }catch(e){}
   expCosSync(p); // 2026-12-25 (EXPASYNC5L-2): the Level's, the badges' and the tree's items are yours to wear
@@ -38406,7 +38406,8 @@ function settleExpeditionFight(m){
 }
 // ROGUE4 review (2026-12-16): decided the moment the round is fought, before its replay, so a refresh while the bramble falls cannot fight it again.
 // 2026-12-25 (package EXSHELL1, CRIT1-5): the hearts left and the wins of 10, and after a loss one tip that belongs to a run (no deck to rework)
-function expResultRunHTML(m){ const run = m.rogue && m.rogue.v4 && m.rogue.kind !== 'boss' ? expeditionLoad().run : null; if(!run) return ''; const k = m.winner === 1 ? 'w' : m.winner === 2 ? 'l' : 'd', max = BramblewoodRogue.EX.HEARTS;
+function expResultRunHTML(m){ const run = m.rogue && m.rogue.v4 && (m.rogue.kind !== 'boss' || BramblewoodRogue.isWilds(expeditionLoad().run)) ? expeditionLoad().run : null; if(!run) return '';
+  if(BramblewoodRogue.isWilds(run)) return `<p class="ex4-res" role="status">${escapeHtml(run.over ? TX(run.over === 'cleared' ? 'ui.ex-end-cleared' : 'ui.exm-fell') : expRunNote(run))}</p>`; /* EXMODES (2027-01-01): what the Wilds carry on: Health */ const k = m.winner === 1 ? 'w' : m.winner === 2 ? 'l' : 'd', max = BramblewoodRogue.EX.HEARTS;
   return `<p class="ex4-res" role="status"><span aria-hidden="true">${'❤️'.repeat(run.hearts)}${'🤍'.repeat(Math.max(0, max - run.hearts))}</span> ${escapeHtml(TX('ui.exs-res-' + k, {n: run.wins, max: BramblewoodRogue.EX.WIN}))}</p>${k === 'l' && !run.over ? `<p class="ex4-restip"><span aria-hidden="true">💡</span> ${escapeHtml(TX('ui.exs-tip'))}</p>` : ''}${run.healed ? `<p class="ex4-restip">❤️ ${escapeHtml(TX('ui.exs-heart-back'))}</p>` : ''}`; } // 2026-12-25 (EXLOOP1 review): a heart that came back is said here
 function expeditionDecideNow(m){
   if(!m || m.mode !== 'rogue' || m.resultDecided) return false;
@@ -38447,7 +38448,7 @@ function expeditionV4Foe(runId){
 }
 function expeditionV4Setup(run){
   const R = BramblewoodRogue, p = run.pending; if(!p || p.k !== 'fight' || !p.foe) return null;
-  matchDefsOverlay = {}; matchLeaderGrantMap = null; const ov = matchDefsOverlay, me = expV4Side(run, run.round), fmA = R.fightMods(me), A = expV4Deck(me, '', ov), boss = p.kind === 'boss';
+  matchDefsOverlay = {}; matchLeaderGrantMap = null; const ov = matchDefsOverlay, me = expV4Side(run, run.round), fmA = R.fightMods(me), A = expV4Deck(me, '', ov), boss = p.kind === 'boss' && !p.foe.army, wild = R.isWilds(run); // EXMODES (2027-01-01): a Wilds foe, its bosses too, is a side like a rival's
   let B, foe = null, fmB = {arm: 0, sh: 0, lumber: 0, draw: 0, foeHp: 0, foeHand: 0, hp: 0}, rules, mode = CONQUEST_DEFAULT_MODE, hqB = {}, node = null, mapId = null, cpu = EXP_CPU;
   if(boss){ const m = CONQUEST_MAPS.find(x=> x.id === p.foe.id); node = m && (m.nodes || []).find(n=> n.key === p.foe.node); if(!node) return null;
     mapId = m.id; NODE_MAP_HINT.set(node, m.id); matchLeaderGrantMap = prepareLeaderGrants(node); const s = {2: {hq: {}}}; applySkirmishSetup(s, node); hqB = s[2].hq;
@@ -38456,16 +38457,17 @@ function expeditionV4Setup(run){
     rules = expV4Rules(fightRules(m.id, node), me, null); if(node.battleMode && node.battleMode !== 'gladiator') mode = node.battleMode; }
   else { foe = expV4Side(p.foe, run.round); fmB = R.fightMods(foe); const d = expV4Deck(foe, '~fo', ov); B = {deck: d.deck, leader: d.leader, reserve: d.leader ? [d.leader] : null};
     const m = mainConquestMaps()[p.map]; mapId = m ? m.id : null; node = m && (m.nodes || []).find(n=> n.kind === 'skirmish') || null; // the act's road map: its field, ground and music
-    rules = expV4Rules(m ? fightRules(m.id, {key: 'expedition', kind: 'skirmish'}) : {}, me, foe); }
+    rules = expV4Rules(m ? fightRules(m.id, {key: 'expedition', kind: 'skirmish'}) : {}, me, foe); if(p.foe.rule) rules.bossGimmick = p.foe.rule; }
   invalidateCardDefs(true);
   const hpOf = (fm, other)=> Math.max(1, Math.round((p.hp + (fm.hp || 0)) * (1 - Math.min(R.EX.FOE_HP_CAP, other.foeHp || 0) / 100)));
   const castle = hp=> Object.assign({}, CHARACTER_DEFS.castle || {id: 'castle', name: 'Bramble'}, {health: hp, effects: {}});
-  return {A, B, fmA, fmB, me, foe, rules, mode, hqB, node, mapId, boss, cpu, hpA: hpOf(fmA, fmB), hpB: boss ? hpOf(fmB, fmA) : R.aidIn(p.foe, false, hpOf(fmB, fmA), ov[B.leader]), castle, kind: p.kind, first: R.coinOf(p),
+  return {A, B, fmA, fmB, me, foe, rules, mode, hqB, node, mapId, boss, cpu, hpA: wild ? run.maxHp : hpOf(fmA, fmB), hpNow: wild ? run.hp : null, hpB: wild ? hpOf({}, fmA) : boss ? hpOf(fmB, fmA) : R.aidIn(p.foe, false, hpOf(fmB, fmA), ov[B.leader]), castle, kind: p.kind, first: R.coinOf(p),
     name: boss ? node.name : expFoeName(p.foe), seed: ((p.seed >>> 0) ^ hashStr(String(boss ? 'boss' : p.foe.owner || 'foe'))) >>> 0};
 }
 // Both sides dealt as fight.js deals them: Armour, Shield, Lumber, opening hands (less the other side's smaller hand), perk artefacts; the boss's own bramble.
 function expeditionV4Deal(engine, f, stats, events){
   const P = {1: engine.newPlayer(1, f.A.deck, f.castle(f.hpA)), 2: engine.newPlayer(2, f.B.deck, f.castle(f.hpB))}, side = id=> id === 1 ? 'A' : 'B';
+  if(f.hpNow != null) P[1].hq.hp = Math.min(P[1].hq.maxHp, f.hpNow); // EXMODES: the bramble as the last fight left it
   if(f.boss){ Object.assign(P[2].hq, f.hqB); if(f.hqB.shieldLayers) P[2].hq.shieldLayers = f.hqB.shieldLayers.slice(); if(f.B.openingExtra) P[2].openingExtra = f.B.openingExtra; P[2].loopCards = []; }
   if(f.B.leader){ P[2].reserveLeaders = [f.B.leader]; P[2].leaderPlan = true; } else if(f.B.reserve && f.B.reserve.length) P[2].reserveLeaders = f.B.reserve.slice();
   [[1, f.fmA, f.fmB, f.me], [2, f.fmB, f.fmA, f.foe]].forEach(([id, fm, other, s])=>{ const pl = P[id];
@@ -38480,7 +38482,7 @@ function expeditionStartV4(runId){
   let run = expeditionLoad().run; if(!run || run.id !== runId) return false;
   if(run.pending.kind === 'fight' && !run.pending.foe){ if(!expeditionV4Foe(runId)) return false; run = expeditionLoad().run; }
   const f = expeditionV4Setup(run); if(!f) return false;
-  rankOpen('expedition', run.id, null, run.wins); // 2026-12-25 (RANK2)
+  if(!BramblewoodRogue.isWilds(run)) rankOpen('expedition', run.id, null, run.wins); // 2026-12-25 (RANK2); EXMODES: the Wilds move no rank
   const rogue = {run: run.id, kind: f.kind, seed: f.seed, rules: f.rules, v4: true, dl: [], first: f.first}, rng = expeditionRng(rogue);
   const engine = makeSimEngine(getCardDefs(), rng, {recordEvents: true, battleMode: f.mode, rules: f.rules, aiLevel: f.cpu}), stats = {};
   const players = expeditionV4Deal(engine, f, stats, []); engine.setCoin(f.first); const count = d=> Object.values(d).reduce((a, b)=> a + b, 0);
@@ -38517,7 +38519,10 @@ function expeditionFacts(m){
   return BramblewoodRogue.fightFacts(ev, 'A', {alive, hqLost: Math.max(0, P.hq.maxHp - Math.max(0, P.hq.hp))});
 }
 // A saved run's name: a bot is "a Wanderer" (EXA-6), a player's run shows as its leader's.
-function expFoeName(f){ const d = f && f.leader && referenceBaseDefs()[f.leader]; return f && f.bot ? TX('ui.ex4-wanderer') : d ? d.name : TX('ui.ex-rival'); }
+function expFoeName(f){ const d = f && (f.wild || f.leader) && referenceBaseDefs()[f.wild || f.leader]; /* EXMODES: a Wilds foe is named by its lead card */ return f && f.bot ? TX('ui.ex4-wanderer') : d ? d.name : TX('ui.ex-rival'); }
+// EXMODES (2027-01-01): a run in progress in one line: a Rivals run's round and wins; on the Wilds (and the old act map) the act, the stop and the bramble's Health
+function expRunNote(run){ const R = BramblewoodRogue; return expIsV4(run) && !R.isWilds(run) ? TX('ui.ex4-note', {r: run.round, w: run.wins, max: R.EX.WIN})
+  : TX('ui.ex-note-run', {act: run.act, stop: Math.min(R.rowsOf(run), run.row + (!run.pending || run.pending.k === 'map' || !run.row ? 1 : 0)), hp: run.hp, max: run.maxHp}); }
 // EXPASYNC4:END
 // ECON2B-1 (2026-12-16): the week's pick grants only a live card a run could offer (BramblewoodRogue.offerable); a bad id is refused and the pick waits.
 function expeditionPickOk(id){ const base = referenceBaseDefs(); return typeof id === 'string' && id !== HERO_ID && Object.prototype.hasOwnProperty.call(base, id) && BramblewoodRogue.offerable(base[id]); }
@@ -66610,7 +66615,7 @@ function nav5MenuHTML(o){
 // 2026-12-24 (EXPASYNC5L, EXA-Q3): the box is the Expedition (was "Ascend"); its line: the run you left, else the day's twist and when it changes
 function expMenuLine(){ if(typeof bwLateIn === 'function' && !bwLateIn(['mods'])){ bwWhenLate(()=>{ if(currentTab === 'home' && document.getElementById('homeAscendBtn')) renderHome(); }, ['mods']); return ''; } /* OPT21: the model comes after the first screen, the line with it */
   try{ const R = BramblewoodRogue, run = expeditionLoad().run;
-  if(run && !run.over && expIsV4(run)) return TX('ui.ex4-note', {r: run.round, w: run.wins, max: R.EX.WIN});
+  if(run && !run.over && expIsV4(run)) return expRunNote(run);
   const tw = expTwistInfo(R.dayOf(dungeonDayIndex()).twist); return tw.icon + ' ' + tw.name + ' · ' + expChangesIn(); }catch(e){ return ''; } }
 function nav5Wire(root){
   root.querySelectorAll('[data-n5]').forEach(b=> b.addEventListener('click', ()=>{ const t = NAV3_TABS.find(x=> x.k === b.dataset.n5); if(nav3Locked(t)){ showToast(TX('toast.that-opens-up-later-keep-pushing')); return; } t.go(); }));

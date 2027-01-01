@@ -43,7 +43,7 @@ const roadMap = n=> B.MAPS.filter(x=> !x.sub)[n]; // ctx.road's numbering (tools
 function setup(ctx, run, opts){
   opts = opts || {}; const p = run.pending; if(!p || p.k !== 'fight' || !p.foe) throw new Error('no foe waits');
   G.resetOverlay(); const ov = G.overlay(), me = sideOf(run, run.round), fmA = R.fightMods(me);
-  const A = deckOf(me, '', ov), boss = p.kind === 'boss';
+  const A = deckOf(me, '', ov), boss = p.kind === 'boss' && !p.foe.army, wild = R.isWilds(run); // EXMODES (2027-01-01): a Wilds foe, its bosses too, is a side like a rival's
   let foe = null, Bd, fmB = {arm: 0, sh: 0, lumber: 0, draw: 0, foeHp: 0, foeHand: 0, hp: 0}, rules, mode = MODE, hqB = {}, node = null, cpuB = opts.aiB == null ? 2 : opts.aiB;
   if(boss){ const m = G.CONQUEST_MAPS.find(x=> x.id === p.foe.id); node = m && m.nodes.find(n=> n.key === p.foe.node); if(!node) throw new Error('no boss node ' + JSON.stringify(p.foe));
     G.NODE_MAP_HINT.set(node, m.id); G.setGrantMap(G.prepareLeaderGrants(node)); const s = {2: {hq: {}}}; G.applySkirmishSetup(s, node); hqB = s[2].hq;
@@ -53,10 +53,10 @@ function setup(ctx, run, opts){
       Bd = {deck: deckOf(sideOf({army: node.deck || {}}), '~boss', ov).deck, leader: null, reserve: (s[2].reserveLeaders || []).map(lead), openingExtra: s[2].openingExtra}; }
     rules = rulesOf(G.fightRules(m.id, node), me, null); if(node.battleMode && node.battleMode !== 'gladiator') mode = node.battleMode; }
   else { foe = sideOf(p.foe, run.round); fmB = R.fightMods(foe); const d = deckOf(foe, '~fo', ov); Bd = {deck: d.deck, leader: d.leader, reserve: d.leader ? [d.leader] : null};
-    const m = roadMap(p.map); rules = rulesOf(m ? G.fightRules(m.id, {key: 'expedition', kind: 'skirmish'}) : {}, me, foe); }
+    const m = roadMap(p.map); rules = rulesOf(m ? G.fightRules(m.id, {key: 'expedition', kind: 'skirmish'}) : {}, me, foe); if(p.foe.rule) rules.bossGimmick = p.foe.rule; }
   const hpOf = (fm, other)=> Math.max(1, Math.round((p.hp + (fm.hp || 0)) * (1 - Math.min(R.EX.FOE_HP_CAP, other.foeHp || 0) / 100)));
   const castle = hp=> Object.assign({}, B.CHARACTER_DEFS.castle || {id: 'castle', name: 'Bramble'}, {health: hp, effects: {}});
-  return {A, B: Bd, fmA, fmB, me, foe, rules, mode, hqB, node, boss, cpuA: opts.aiA == null ? 2 : opts.aiA, cpuB, hpA: hpOf(fmA, fmB), hpB: boss ? hpOf(fmB, fmA) : R.aidIn(p.foe, opts.aid, hpOf(fmB, fmA), ov[Bd.leader]), castle,
+  return {A, B: Bd, fmA, fmB, me, foe, rules, mode, hqB, node, boss, cpuA: opts.aiA == null ? 2 : opts.aiA, cpuB, hpA: wild ? run.maxHp : hpOf(fmA, fmB), hpNow: wild ? run.hp : null, hpB: wild ? hpOf({}, fmA) : boss ? hpOf(fmB, fmA) : R.aidIn(p.foe, opts.aid, hpOf(fmB, fmA), ov[Bd.leader]), castle,
     first: R.coinOf(p), // EXLOOK2 (2026-12-30): who strikes first in round 1; opts.aid: a league's bots stand in for players' decks (EX.L5.AID)
     seed: ((p.seed >>> 0) ^ Gh.hashStr(String(boss ? 'boss' : p.foe.owner || 'foe') + '|' + (opts.seed || 0))) >>> 0};
 }
@@ -64,6 +64,7 @@ function fight(ctx, run, opts){
   const f = setup(ctx, run, opts), defs = G.getCardDefs(), events = [], stats = {};
   const engine = E.makeSimEngine(defs, Gh.mulberry32(f.seed), {recordEvents: true, battleMode: f.mode, rules: f.rules, aiAim: true, aiLevel: f.cpuB});
   const P = {1: engine.newPlayer(1, f.A.deck, f.castle(f.hpA)), 2: engine.newPlayer(2, f.B.deck, f.castle(f.hpB))}, side = id=> id === 1 ? 'A' : 'B';
+  if(f.hpNow != null) P[1].hq.hp = Math.min(P[1].hq.maxHp, f.hpNow); // the bramble as the last fight left it
   if(f.boss){ Object.assign(P[2].hq, f.hqB); if(f.hqB.shieldLayers) P[2].hq.shieldLayers = f.hqB.shieldLayers.slice(); if(f.B.openingExtra) P[2].openingExtra = f.B.openingExtra; P[2].loopCards = []; }
   [[1, f.A, f.fmA, f.fmB, f.me], [2, f.B, f.fmB, f.fmA, f.foe]].forEach(([id, d, fm, other, s])=>{ const pl = P[id];
     if(d.leader){ pl.reserveLeaders = [d.leader]; pl.leaderPlan = true; } else if(d.reserve && d.reserve.length) pl.reserveLeaders = d.reserve.slice();
@@ -87,6 +88,6 @@ function fight(ctx, run, opts){
   const a = P[1].hq.hp <= 0, b = P[2].hq.hp <= 0, res = over && b && !a ? true : over && a && !b ? false : 'draw';
   const alive = [...P[1].row.left, ...P[1].row.center, ...P[1].row.right].filter(c=> c && !c.gap && c.kind !== 'hq' && (c.hp == null || c.hp > 0)).length;
   const led = id=> !!(id === 1 ? f.A.leader : f.B.leader) && !(P[id].reserveLeaders || []).length; // the leader came out
-  return {res, facts: R.fightFacts(events, 'A', {alive, hqLost: Math.max(0, hp0 - Math.max(0, P[1].hq.hp))}), rounds: Math.min(r, E.DRAW_ROUND_CAP), hpA: f.hpA, hpB: f.hpB, cpuA: f.cpuA, cpuB: f.cpuB, led: [led(1), led(2)]};
+  return {res, hp: Math.max(0, P[1].hq.hp), facts: R.fightFacts(events, 'A', {alive, hqLost: Math.max(0, hp0 - Math.max(0, P[1].hq.hp))}), rounds: Math.min(r, E.DRAW_ROUND_CAP), hpA: f.hpA, hpB: f.hpB, cpuA: f.cpuA, cpuB: f.cpuB, led: [led(1), led(2)]};
 }
 module.exports = {fight, setup, rulesOf, deckOf, sideOf, LEVEL};

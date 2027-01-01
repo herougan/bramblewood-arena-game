@@ -1223,7 +1223,7 @@ function expeditionStartV4(runId){
   let run = expeditionLoad().run; if(!run || run.id !== runId) return false;
   if(run.pending.kind === 'fight' && !run.pending.foe){ if(!expeditionV4Foe(runId)) return false; run = expeditionLoad().run; }
   const f = expeditionV4Setup(run); if(!f) return false;
-  rankOpen('expedition', run.id, null, run.wins);
+  if(!BramblewoodRogue.isWilds(run)) rankOpen('expedition', run.id, null, run.wins);
   const rogue = {run: run.id, kind: f.kind, seed: f.seed, rules: f.rules, v4: true, dl: [], first: f.first}, rng = expeditionRng(rogue);
   const engine = makeSimEngine(getCardDefs(), rng, {recordEvents: true, battleMode: f.mode, rules: f.rules, aiLevel: f.cpu}), stats = {};
   const players = expeditionV4Deal(engine, f, stats, []); engine.setCoin(f.first); const count = d=> Object.values(d).reduce((a, b)=> a + b, 0);

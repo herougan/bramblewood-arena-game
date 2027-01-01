@@ -4536,6 +4536,20 @@
    "updated": "2027-01-01T08:59:34",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "EXMODES",
+   "kind": "package",
+   "branch": "EXMODES-m",
+   "worktree": "/home/claude/wt-EXMODES-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T09:22:55",
+   "updated": "2027-01-01T09:22:55",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

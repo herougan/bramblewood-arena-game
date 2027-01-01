@@ -43,13 +43,14 @@ function recordOf(run, defs, opts){
   let streak = 0, best = 0, opening = 0, lost = false;
   fights.forEach((r, i)=>{ if(i === after && run.boss && !counts) return; // a draw neither adds nor breaks a streak
     if(r === 'w'){ best = Math.max(best, ++streak); if(!lost) opening++; } else if(r === 'l'){ streak = 0; lost = true; } });
+  const wild = run.mode === 'wilds'; // EXMODES (2027-01-01): a Wilds run has no hearts and no losses to count, so no hearts, first-loss or best-wins goal is met by one; its bosses are bosses
   const merged = ids.map(id=> num((patches[id] || {}).merged)), over = str(run.over, 12), done = over === 'fell' || over === 'cleared';
-  return {id: String(run.id), day: num(run.day), at: num(run.updatedAt), leader: str(run.leader), twist: str(run.twist), over,
-    finished: done ? 1 : 0, cleared: over === 'cleared' ? 1 : 0, wins: num(run.wins), losses: num(run.losses), draws: num(run.draws), hearts: num(run.hearts),
-    bossWon: isObj(run.boss) && run.boss.won ? 1 : 0, goals: isObj(run.boss) && Array.isArray(run.boss.met) ? run.boss.met.length : 0, missions: num(run.mdone),
+  return {id: String(run.id), mode: wild ? 'wilds' : null, day: num(run.day), at: num(run.updatedAt), leader: str(run.leader), twist: str(run.twist), over,
+    finished: done ? 1 : 0, cleared: over === 'cleared' ? 1 : 0, wins: num(run.wins), losses: num(run.losses), draws: num(run.draws), hearts: wild ? 0 : num(run.hearts),
+    bossWon: (isObj(run.boss) && run.boss.won) || (wild && num(run.bosses)) ? 1 : 0, goals: isObj(run.boss) && Array.isArray(run.boss.met) ? run.boss.met.length : 0, missions: num(run.mdone),
     artefacts: Array.isArray(run.relics) ? run.relics.length : 0, merges: merged.reduce((a, b)=> a + b, 0), mergeMax: Math.max(0, ...merged),
     army: ids.reduce((a, id)=> a + num(army[id]), 0), commons: defs && ids.length && ids.every(id=> defs[id] && Bud().rankOf(defs[id].rarity) <= 1) ? 1 : 0, // Commons (and Starters) only
-    streak: best, opening};
+    streak: best, opening: wild ? 0 : opening};
 }
 // A run's XP: finishing, each match win, each boss goal, each mission, the clear; Fresh Tracks (the day's first finished run) multiplies it.
 function runXp(rec){ const X = D.xp, parts = {finish: rec.finished ? X.finish : 0, wins: num(rec.wins) * X.win, goals: num(rec.goals) * X.goal, missions: num(rec.missions) * X.mission, clear: rec.cleared ? X.clear : 0};
@@ -139,7 +140,7 @@ function mergeQuests(a, b){ if(!a || !b) return a || b; const [x, y] = a.day >= 
 // ---- the save (KEY): counters, XP, the day Fresh Tracks was last used, per-leader record, twists finished, achievements, history, the month
 function newProgress(){ const n = {}; N_KEYS.forEach(k=> n[k] = 0); return {v: 1, xp: 0, n, freshDay: -1, leaders: {}, twists: [], ach: {}, hist: [], done: [], month: null, treeItems: [], q: null}; }
 const ID = /^[a-z0-9-]{1,60}$/; // a leader id: the key of p.leaders, so never a prototype name with underscores
-function cleanRec(r){ if(!isObj(r) || !str(r.id, 120)) return null; const o = {id: r.id, leader: ID.test(r.leader) ? r.leader : null, twist: str(r.twist), over: str(r.over, 12)}; REC_NUM.forEach(k=> o[k] = num(r[k])); return o; }
+function cleanRec(r){ if(!isObj(r) || !str(r.id, 120)) return null; const o = {id: r.id, mode: r.mode === 'wilds' ? 'wilds' : null, leader: ID.test(r.leader) ? r.leader : null, twist: str(r.twist), over: str(r.over, 12)}; REC_NUM.forEach(k=> o[k] = num(r[k])); return o; }
 function normProgress(o){
   const z = newProgress(); if(!isObj(o)) return z;
   z.xp = num(o.xp); N_KEYS.forEach(k=> z.n[k] = num(o.n && o.n[k])); z.freshDay = Number.isFinite(o.freshDay) ? Math.max(-1, Math.floor(o.freshDay)) : -1;
@@ -165,8 +166,8 @@ function apply(p, rec, ctx){
   rec.fresh = rec.finished && day > p.freshDay ? 1 : 0; if(rec.fresh) p.freshDay = day;
   const n = p.n, run = runXp(rec), out = {xp: run.total, run, fresh: !!rec.fresh, levelFrom: L0, items: [], ach: [], leaders: [], bundles: [], nodes: []};
   n.runs++; n.finished += rec.finished; n.left += rec.finished ? 0 : 1; n.wins += rec.wins; n.clears += rec.cleared; n.goals += rec.goals; n.missions += rec.missions; n.fresh += rec.fresh;
-  n.bestWins = Math.max(n.bestWins, rec.wins);
-  if(rec.leader){ const L = own(p.leaders, rec.leader) ? p.leaders[rec.leader] : (p.leaders[rec.leader] = {runs: 0, clears: 0, best: 0}); L.runs += rec.finished; L.clears += rec.cleared; L.best = Math.max(L.best, rec.wins); }
+  if(!rec.mode) n.bestWins = Math.max(n.bestWins, rec.wins); // EXMODES: wins of ten, a Rivals run's
+  if(rec.leader){ const L = own(p.leaders, rec.leader) ? p.leaders[rec.leader] : (p.leaders[rec.leader] = {runs: 0, clears: 0, best: 0}); L.runs += rec.finished; L.clears += rec.cleared; if(!rec.mode) L.best = Math.max(L.best, rec.wins); }
   if(rec.finished && rec.twist && !p.twists.includes(rec.twist)) p.twists.push(rec.twist);
   const t = treeAfter(p, rec, day); out.xp += t.xp; out.nodes = t.nodes; out.items.push(...t.items);
   D.achievements.forEach(a=>{ if(own(p.ach, a.id) || !meets(a.rule, p, rec, ctx)) return; p.ach[a.id] = rec.at || 1; out.ach.push(a.id); out.xp += D.xp.medal[a.tier]; if(a.item) out.items.push(a.item); });
