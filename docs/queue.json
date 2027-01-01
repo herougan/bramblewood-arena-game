@@ -5124,6 +5124,34 @@
    "updated": "2027-01-02T02:42:05",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "MAPLOOK1",
+   "kind": "package",
+   "branch": "maplook1",
+   "worktree": "/home/claude/wt-opt2",
+   "agent": "",
+   "brief": "/home/claude/briefs/maplook1.md",
+   "log": "docs/design/maplook1-log-2027-01-02.md",
+   "status": "running",
+   "started": "2027-01-02T02:50:40",
+   "updated": "2027-01-02T02:50:40",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "PUZZLE3",
+   "kind": "package",
+   "branch": "puzzle3",
+   "worktree": "/home/claude/wt-perfpack1",
+   "agent": "",
+   "brief": "/home/claude/briefs/puzzle3.md",
+   "log": "docs/design/puzzle3-log-2027-01-02.md",
+   "status": "running",
+   "started": "2027-01-02T02:50:41",
+   "updated": "2027-01-02T02:50:41",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
