@@ -1244,7 +1244,7 @@ function wireLeaderWidget(){
 function ribLayersOf(hq){ const mx = Math.max(0, Math.round((hq && hq.maxShield) || 0)); if(!(mx > 0)) return [];
   const L = ((hq.shieldLayers || []).map(n=> Math.max(0, Math.round(Number(n) || 0))).filter(n=> n > 0));
   return L.length && L.reduce((a, b)=> a + b, 0) === mx ? L : [mx]; }
-function coin1TokenHTML(side){ const m = matchState; if(!m || m.over || !m.engine || !m.engine.coinHolder) return ''; const pid = (m.resolving && m._coinRound) || m.engine.coinHolder();
+function coin1TokenHTML(side){ const m = matchState; if(!m || m.over || !m.engine || !m.engine.coinHolder) return ''; const pid = m.liveRole === 'peer' ? m.liveCoinPid : (m.resolving && m._coinRound) || m.engine.coinHolder(); if(!pid) return '';
   if(side !== (pid === 1 ? 'A' : 'B')) return '';
   const t = escapeAttr(TX('ui.coin1-coin')); return `<span class="coin-token" title="${t}" aria-label="${t}">🪙</span>`; }
 function trcMenuClose(){ try{ document.querySelectorAll('.trc-pop').forEach(x=> x.remove()); const b = document.getElementById('trcMoreBtn'); if(b) b.setAttribute('aria-expanded', 'false'); }catch(e){} }

@@ -7969,5 +7969,8 @@
  "The Caldera Komodo: Red Moon": "Le Komodo de la caldeira : Lune rouge",
  "Tap the chest!": "Touche le coffre !",
  "Hold to skip": "Maintiens pour passer",
- "Hold to see all {n}": "Maintiens pour voir les {n}"
+ "Hold to see all {n}": "Maintiens pour voir les {n}",
+ "{name} has gone quiet": "{name} ne répond plus",
+ "Their phone may be asleep. The fight goes on when they are back.": "Son téléphone est peut-être en veille. Le combat reprend à son retour.",
+ "Keep waiting": "Continuer d'attendre"
 }
