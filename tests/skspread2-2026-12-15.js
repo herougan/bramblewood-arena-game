@@ -11,6 +11,7 @@ const FIRST = { // map: [new skills in its first fight, why]
   5: [0, 'Gannet Cliffs: its one premiere, Dogfighter, rides only on cards above the first fight\'s road rarity cap'],
   22: [0, 'Map 22: its premiere, Hibernate, rides only on cards above the first fight\'s road rarity cap'],
   25: [0, 'Map 25: every premiere rides only on cards above the first fight\'s road rarity cap'],
+  31: [2, 'Fossil Wall (2027-01-01, decision ZONEROAD-1): the Pangolin Roller brings Excavate and Burrow on one card (ZONES3); without it 31-1 breaks an owner rule, one copy of a carried card or a quarter Rare'],
   // 27: back to 1 (2026-12-31, FOLD11): the Trebuchet Crew's fight 65-1 shows Puncture alone
   // 23, 33: back to 1 (2026-12-31, BALROAD18b): 62-1 fields the Sea Hare (Common, Daunt) and 70-1 the Glass Octopus (Rare since the Rare share, Mimic)
   // 40: back to 1 (2026-12-19, REPRICE1219): 20-1's Rimeheart Colossus (Huge) swapped for a Snow Owl Sentinel (no new skill), so Loyal (Pack Mule) is its one new skill

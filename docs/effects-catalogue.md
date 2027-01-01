@@ -2664,7 +2664,7 @@ Owner 2026-12-24 15:49 ("my favourite type of box opening is gilded chest. Excep
 - Not in the Effects Lab: they need a run; `tools/fx/exfx_strip.js` shows them frame by frame.
 
 ## 2027-01-01 additions (package FXGAPS1): fights, the moments with nothing to see or hear [px sprites, FX.V section 16]
-`exfxEvent` in `bramblewood-fx-v.js` (tables `EXFX_STATUS`, `EXFX_HIT`, `EXFX_FIELD`, `EXFX_DRIFT`, `EXFX_TRIG`). Each under 460 ms (a field's drift 760), once a round a unit; reduced motion: the sound. A new kind gets a row here, then `tools/fx/gaps.js`.
+`exfxEvent` in `bramblewood-fx-v.js` (tables `EXFX_STATUS`, `EXFX_HIT`, `EXFX_AIR`, `EXFX_DRIFT`, `EXFX_TRIG`). Each under 460 ms (a field's drift 760), once a round a unit; reduced motion: the sound. A new kind gets a row here, then `tools/fx/gaps.js`.
 - ✅ Leech drinks / lets go (`leechSip`, `leechDrop`) · Wet drips, dries (`wetDrip`, `dryPuff`) · Tide washes over the middle (`tideWash`) · Haunted's ghosts (`hauntDrift`) · Magnet (`magnetTug`) · Crosswind, Haste (`crossGust`) · Enfeeble's drooping blade (`droop`) · slipping (`slipSkid`) · can't pay (`noPay`) · ink (`inkCloud`).
 - ✅ Tiles: laid stone by stone in their own stuff, crumble at the end (`tileLay`, `tileCrumble`). Field hits fall on the unit (`fallOn`). A field's grains drift (`fieldDrift`: sand, spores, water, vines, stone, flame, leaves). Small states: a sign pops (`stamp`).
 - ✅ Sounds only: crab claws, Fortify, dusk (`phaseSigh`), a fuse, a fizzle, a scab closing, rain, boss gimmicks, boons; triggers: per turn `turnTick`, On Hit `hitAnswer`, On Healed `healAnswer`, an ally arriving `allyCall`.

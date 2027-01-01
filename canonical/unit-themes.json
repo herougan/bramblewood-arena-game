@@ -1895,7 +1895,7 @@
     "fights": {
      "md": 11,
      "mpd": 4,
-     "mdv": 2,
+     "mdv": 3,
      "mcm": 1,
      "mtut": 2,
      "muc": 3
@@ -2874,7 +2874,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mdv": 15,
+     "mdv": 11,
      "m22": 2
     }
    },
@@ -5254,7 +5254,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mcq": 13,
+     "mcq": 12,
      "mbk": 1,
      "mbb": 20
     }
@@ -5470,8 +5470,8 @@
     "fights": {
      "mr": 21,
      "m5": 1,
-     "mt": 11,
-     "muc": 15
+     "mt": 15,
+     "muc": 21
     }
    },
    "source": "pack",
@@ -7088,7 +7088,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mu": 4
+     "mu": 5
     }
    },
    "source": "pack",
@@ -10132,7 +10132,7 @@
     "fights": {
      "mw": 13,
      "m8": 7,
-     "mu": 4,
+     "mu": 2,
      "ms": 4
     }
    },
@@ -10912,8 +10912,7 @@
     "home": [],
     "fights": {
      "mt": 13,
-     "m6": 4,
-     "muc": 6
+     "m6": 4
     }
    },
    "source": "pack",
@@ -12689,7 +12688,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mcq": 10,
+     "mcq": 9,
      "m9": 23,
      "me": 1
     }
@@ -12744,7 +12743,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mbc": 20,
+     "mbc": 19,
      "m23": 15,
      "m24": 1
     }
@@ -13689,7 +13688,7 @@
     ],
     "fights": {
      "mdv": 6,
-     "mbc": 7,
+     "mbc": 6,
      "m22": 3
     }
    },
@@ -18570,7 +18569,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mcq": 7
+     "mcq": 8
     }
    },
    "source": "pack",
@@ -22963,7 +22962,7 @@
      "mcq"
     ],
     "fights": {
-     "mcq": 5,
+     "mcq": 6,
      "mlb": 200
     }
    },
@@ -23437,7 +23436,7 @@
      "m5": 8,
      "mpc": 3,
      "mtr": 15,
-     "mbc": 8
+     "mbc": 7
     }
    },
    "source": "pack",
@@ -25515,7 +25514,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mdv": 14
+     "mdv": 13
     }
    },
    "source": "pack",
@@ -27261,7 +27260,7 @@
      "mn"
     ],
     "fights": {
-     "mn": 4
+     "mn": 5
     }
    },
    "source": "map",
@@ -29420,7 +29419,7 @@
     "home": [],
     "fights": {
      "m2": 1,
-     "mcq": 15,
+     "mcq": 17,
      "m10": 3
     }
    },
@@ -29472,7 +29471,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mdv": 17
+     "mdv": 19
     }
    },
    "source": "pack",
@@ -30683,7 +30682,7 @@
      "mbc"
     ],
     "fights": {
-     "mbc": 5,
+     "mbc": 8,
      "m23": 1
     }
    },
@@ -32701,7 +32700,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mu": 1,
+     "mu": 3,
      "mz": 12,
      "mx": 4
     }
@@ -32755,7 +32754,7 @@
     "home": [],
     "fights": {
      "mpd": 9,
-     "mbc": 4
+     "mbc": 2
     }
    },
    "source": "pack",
@@ -33324,7 +33323,7 @@
     "home": [],
     "fights": {
      "mpd": 24,
-     "mcq": 3,
+     "mcq": 2,
      "mpc": 5
     }
    },
@@ -33383,7 +33382,7 @@
     "home": [],
     "fights": {
      "mpd": 17,
-     "mdv": 3,
+     "mdv": 1,
      "mcm": 13
     }
    },
@@ -33722,7 +33721,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mdv": 12,
+     "mdv": 15,
      "m6": 2,
      "m22": 3
     }
@@ -34270,7 +34269,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mt": 12,
+     "mt": 9,
      "m24": 16
     }
    },
@@ -36359,8 +36358,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "coast",
-    "cliffs"
+    "coast"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -36394,13 +36392,14 @@
     "home": [],
     "fights": {
      "mc": 22,
+     "mt": 1,
      "mfs": 1,
-     "muc": 20
+     "muc": 23
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Coastal; fights mostly on cliffs",
+    "biome": "type Coastal",
     "family": "species Bird",
     "faction": "default"
    }
@@ -37703,7 +37702,8 @@
     "home": [],
     "fights": {
      "mp": 21,
-     "mw": 7
+     "mw": 7,
+     "mt": 1
     }
    },
    "source": "pack",
@@ -39673,7 +39673,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mu": 12,
+     "mu": 11,
      "m4": 1,
      "mz": 5,
      "muc": 11
@@ -41339,7 +41339,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mt": 11,
+     "mt": 10,
      "muc": 12
     }
    },
@@ -42297,7 +42297,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mt": 18,
+     "mt": 17,
      "mbb": 2
     }
    },
@@ -43011,7 +43011,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mcq": 9
+     "mcq": 10
     }
    },
    "source": "pack",
@@ -43061,7 +43061,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mcq": 18,
+     "mcq": 20,
      "mcm": 7
     }
    },
@@ -44028,7 +44028,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mcq": 8,
+     "mcq": 4,
      "mcm": 4
     }
    },
@@ -46450,7 +46450,7 @@
     "home": [],
     "fights": {
      "m4": 2,
-     "mn": 2,
+     "mn": 1,
      "mo": 6,
      "muc": 3
     }
@@ -48810,7 +48810,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mdv": 14,
+     "mdv": 15,
      "mo": 3
     }
    },
@@ -48865,8 +48865,8 @@
      "mt"
     ],
     "fights": {
-     "mt": 2,
-     "muc": 6
+     "mt": 1,
+     "muc": 3
     }
    },
    "source": "map",
@@ -53012,7 +53012,7 @@
     "home": [],
     "fights": {
      "mtr": 12,
-     "mbc": 3
+     "mbc": 2
     }
    },
    "source": "pack",
@@ -53147,7 +53147,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mbc": 10
+     "mbc": 13
     }
    },
    "source": "pack",
@@ -54600,7 +54600,6 @@
    "rarity": "uncommon",
    "biomes": [
     "coast",
-    "cliffs",
     "mangrove"
    ],
    "family": "bird",

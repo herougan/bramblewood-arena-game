@@ -1444,7 +1444,6 @@ function wireBattleLogScroll(){
   const log = document.getElementById('battleLog'); if(!log || log.dataset.pinWired) return; log.dataset.pinWired = '1';
   log.addEventListener('scroll', ()=>{ if(!log.clientHeight || !log.isConnected) return; battleLogPinned = battleLogAtBottom(log); battleLogScrollTop = log.scrollTop; if(battleLogPinned) log._setTop = log.scrollTop; }, {passive:true});
 }
-function vrWeight(hp){ return hp > 20 ? 3 : hp > 14 ? 2 : hp > 5 ? 1 : 0; }
 function hqTileEl(side){ return document.querySelector(`[data-hq="${side}"]`); }
 function hqHitBigVfx(el, dmg, ev, fells){
   if(!el) return;
@@ -1545,9 +1544,6 @@ function raidTideCrests(events, m){
     setTimeout(()=> el.remove(), Math.round(RAID_TIDE_WAVE_MS * 1.5 / mult) + 120); }, Math.round(w * RAID_TIDE_WAVE_MS / mult)));
 }
 function zonePeekOff(){ if(zonePeekEl){ zonePeekEl.remove(); zonePeekEl = null; } }
-function zoneHp(uid, d){ const m = matchState, c = m && m.replayRows && m.replayCards && m.replayCards[uid]; if(c) c.hp = Math.max(0, d > 0 ? Math.min(Math.max(c.maxHp || 0, c.hp), c.hp + d) : c.hp + d); try{ updateCardHpDisplay(uid); }catch(e){} }
-function zoneFxPay(ev){ const u = ev.uid != null ? ev.uid : ev.fromUid; try{ return ZONE_FX.pay(zoneFellAt(u), ev); }catch(e){ return false; } }
-function zoneFx(moment, kind, el, ev){ const fn = ZONE_FX[kind + '.' + moment] || ZONE_FX[moment]; if(fn && el) try{ fn(el, ev); }catch(e){} }
 function eq2HeldParasiteUid(){
   const m = matchState; if(!m || m.over || m.resolving || !m.engine || !m.engine.isParasiteDef) return null; const pl = m.players && m.players[viewerHandPid(m)]; if(!pl) return null; const defs = getCardDefs();
   const pick = uid=>{ const hc = uid != null && pl.hand.find(h=> h.uid === uid); return hc && m.engine.isParasiteDef(defs[hc.defId]) ? hc.uid : null; };
@@ -1605,7 +1601,6 @@ function skills2Vfx(ev){
       if(el) floatGlyphs(el, el, ['🔥', '🔥'], {size:20, rise:26, rise2:44, ms:700}); }, at); return; }
 }
 function en2PatchInFlight(){ try{ if(window.SkillFX && SkillFX.boomerangInFlight && !SkillFX.__en2){ const inF = SkillFX.boomerangInFlight; SkillFX.boomerangInFlight = key=> (key != null && (EN2_BOOM_FLIGHTS[String(key)] || 0) > Date.now()) || inF(key); SkillFX.__en2 = true; } }catch(e){} }
-function vrShakeFree(s, ms){ const now = performance.now(); if(now < cd1KickAt.t && s <= cd1KickAt.s) return false; cd1KickAt.t = now + ms; cd1KickAt.s = s; return true; }
 function matchLogPanelHTML(){
   const list = loadRecentOpponents(), defs = getCardDefs();
   const tab = matchLogTab || (list.length ? matchLogKind(list[0]) : 'pvp');

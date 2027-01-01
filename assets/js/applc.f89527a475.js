@@ -13,9 +13,6 @@ const TAG_SUGGESTIONS = [
   'Insect','Mammal','Bird','Reptile','Amphibian','Fish','Arachnid','Crustacean','Mollusk','Mythical','Undead',
   'Deep Sea','Forest','Mountain','Desert','Arctic','Plains','Swamp','Cave','Sky','Ruins','River',
 ];;
-const ROAD_NEVER = ['ancient', 'divine', 'void', 'daemonic'];;
-const SIDE_RARITY_INTRO = {me:'epic', mx:'heroic'};;
-const ROAD_EPIC_HEROIC_FROM = ROAD_MAIN_FROM.epic;;
 const BAL2_FIRST_RARE_MAP = 5;;
 const SKILL_COUNTERS = {
   changeling: ['keenEye'],
@@ -661,6 +658,8 @@ const FUTURE_MAPS = [
 const POSITION_BEAM_AIM_MS = {centre: 620, side: 520, edge: 760};;
 const STATUS_ORBIT = {stun:'★', stunOnHit:'★', stagger:'✦', tipsy:'🫧', bludgeon:'🔨'};;
 const VIS3_PIP_OFF = new Map();;
+const zoneSndAt = {};;
+const ZONE_ST_FIELD = {wet:'water', confused:'confused', webbed:'webbed', stun:'stunned', stench:'stench'};;
 const VIS3_UNIT_HPBAR = false;;
 const ENG32_TILTS = [-5, -3, 3, 5];;
 const W2_BROKE_NAME = {armor:'Armor', flying:'Flying', swimmer:'Swimmer', burrow:'Burrow', trigger:'a trigger'};;
@@ -670,6 +669,7 @@ const FX1206_SEEN = new WeakSet();;
 const VFX7_MAPS = {mq:'map2', mc:'map5', mo:'map11', m5:'map17', mpd:'map20', mt:'map21', mi:'map23', r18:'map24', mv:'map26', m22:'map28', m9:'map30', mwg:'map34', mbb:'map35', mjr:'map36'};;
 const vfx7Q = {a:[]};;
 const VR_FLASH = {heat:'#ffd98a', cold:'#dff4ff', water:'#d3ecff', shock:'#fff9b8', poison:'#dcffae', acid:'#f2ffb0', decay:'#e0c9a6', magic:'#efd6ff'};;
+const cd1KickAt = {t:0, s:0};;
 const CD1_TILE_LIVE = {deepWater:1, lava:1, spores:1, highGround:1, camouflage:1, stage:1};;
 const vfxcLive = {a:[]};;
 const vfxcAt = {a:[]};;

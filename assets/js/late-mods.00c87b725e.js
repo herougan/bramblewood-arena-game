@@ -32,12 +32,12 @@ const isLoop = run=> !!run && run.loop === LOOP_V;
 const MODES = {rivals: {track: 'rounds', hearts: EX.HEARTS, win: EX.WIN, hp: 'fresh', ranked: true, day: true}, wilds: {track: 'map', hearts: 1, win: 0, hp: 'carried', ranked: false, day: false}};
 const modeOf = run=> run && run.mode === 'wilds' ? 'wilds' : 'rivals', isWilds = run=> isLoop(run) && run.mode === 'wilds';
 const W = {ROWS: [['fight', 'fight', 'event'], ['elite', 'event', 'fight'], ['fight', 'fight', 'event'], ['elite', 'peddler', 'event'], ['camp', 'peddler', 'event']],
-  HP: {fight: [20, 31, 41], elite: [26, 38, 50], boss: [39, 50, 62]}, ROW: 1, UP: {fight: [[0, 0], [1, 1], [2, 3]], elite: [[0, 1], [1, 3], [2, 5]], boss: [[0, 1], [1, 3], [2, 7]]},
+  HP: {fight: [20, 31, 41], elite: [26, 38, 50], boss: [39, 50, 62]}, ROW: 1, UP: {fight: [[0, 1], [1, 1], [2, 3]], elite: [[0, 2], [1, 3], [2, 5]], boss: [[0, 4], [1, 3], [2, 7]]},
   START: -14, SHELLS: {fight: 6, elite: 9, boss: 12}, REST: 0.3, BOSS_HEAL: 0.4, MORE: 1, MERGE: 5,
   LEAD: {'gold-throat-elder': 6, 'legate-of-rivergate': 7, 'wolfsbane-alpha': 8, 'wandering-traveller': -7, 'wandering-mage': -4},
-  GIFT: {'gold-throat-elder': 'whetstone', 'legate-of-rivergate': 'purse', 'wolfsbane-alpha': 'vineWhip', 'yeti-chieftain': 'oakHeart', 'wandering-mage': 'shellNecklace', 'wandering-traveller': 'pebble'},
+  GIFT: {'gold-throat-elder': 'whetstone', 'legate-of-rivergate': 'warBanner', 'wolfsbane-alpha': 'vineWhip', 'yeti-chieftain': 'oakHeart', 'wandering-mage': 'shellNecklace', 'wandering-traveller': 'pebble'},
   FX: {twinFigurine: {hp: 0}, worldSeed: {hp: 12, winHeal: 3}}, ART_OUT: ['frostCharm', 'eclipseStone']};
-const STEPS = [{foeHp: 10}, {rest: -0.1}, {elite: [1, 1]}, {price: 1}, {foe: [0, 1]}, {hp: -8}, {boss: [1, 1]}, {bossArt: 1}];
+const STEPS = [{foeHp: 10}, {elite: [0, 2]}, {price: 1}, {boss: [0, 1]}, {rest: -0.1}, {foe: [0, 1]}, {hp: -8}, {bossArt: 1}];
 const stepSum = (run, k)=> STEPS.slice(0, run.step | 0).reduce((t, s)=> t + (Number(s[k]) || 0), 0), stepUp = (run, k)=> STEPS.slice(0, run.step | 0).reduce((t, s)=> s[k] ? [t[0] + s[k][0], t[1] + s[k][1]] : t, [0, 0]);
 const ROW_STOPS = [['fight','fight','event'], ['elite','event','fight'], ['camp','peddler','event']];
 const SLOTS = ['event', 'lab', 'forge', 'altar', 'temple'];
