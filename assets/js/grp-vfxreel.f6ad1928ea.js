@@ -3742,6 +3742,15 @@ R({id:'fun-vfxrun1-shatter', name:'The blow that fells a bramble: it cracks', ar
 })(); }catch(e){ (window.BWREEL_BAD=window.BWREEL_BAD||[]).push("vfxrun1.js"+": "+e.message); }
 try{ (function(){
 (function(){
+const R = FXLAB.register, V = ()=> window.FX.V, mine = (ctx, i)=> ctx.board.mine[i == null ? 1 : i], foe = (ctx, i)=> ctx.board.foe[i == null ? 1 : i];
+R({id:'fun-vfxrun2-poison', name:'Poison bites: the picture fills and drains', area:'status', trigger:'poisonTick', stage:'board', inGameHook:'renderVfxForEvent poisonTick: vrLook(poisonBite)', variants:[{key:'V2P', label:'bubbles inside the picture', play:ctx=>{ V().poisonBite(foe(ctx), {level:'high'}); return ctx.wait(700); }}]});
+R({id:'fun-vfxrun2-heal', name:'Healing wells up', area:'status', trigger:'heal', stage:'board', inGameHook:'SkillFX.healPlus -> FX.V.healWell', variants:[[1, 'V2H1'], [4, 'V2H4'], [8, 'V2H8']].map(([n, key])=> ({key, label:'+' + n, play:ctx=>{ V().healWell(mine(ctx), {n, level:'high'}); return ctx.wait(700); }}))});
+R({id:'fun-vfxrun2-field', name:'A field takes the board', area:'board', trigger:'fieldSet', stage:'board', inGameHook:'FX.B fieldSet: FX.V.fieldFront, then fieldGround while it lasts', variants:[['frozen', 'V2FF'], ['heatwave', 'V2FH'], ['rain', 'V2FR'], ['fog', 'V2FG'], ['moon', 'V2FM']].map(([k, key])=> ({key, label:k, play:async ctx=>{ const h = mine(ctx).closest('.battlefield, .lab-stage') || mine(ctx).parentElement.parentElement; V().fieldFront(h, {field:k, up:true, level:'high'}); await ctx.wait(1500); V().fieldGround(h, null); }}))});
+R({id:'fun-vfxrun2-leader', name:'A leader lands: the ring opens round him', area:'board', trigger:'leaderThroneVfx', stage:'board', inGameHook:'leaderThroneVfx: vrLook(leaderRing), leaderBow, FX.V.crownHTML', variants:[['yours', 'V2LY', false], ['theirs', 'V2LT', true]].map(([label, key, enemy])=> ({key, label, play:ctx=>{ V().leaderRing(mine(ctx), {enemy, level:'high'}); return ctx.wait(600); }}))});
+})();
+})(); }catch(e){ (window.BWREEL_BAD=window.BWREEL_BAD||[]).push("vfxrun2.js"+": "+e.message); }
+try{ (function(){
+(function(){
 const R = FXLAB.register, has = n=> typeof window[n] === 'function';
 const mine = ctx=> ctx.board.mine, foe = ctx=> ctx.board.foe;
 const bc = el=> (el && el.closest && el.closest('.board-card')) || el;

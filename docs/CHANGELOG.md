@@ -1,3 +1,12 @@
+## 2027-01-01 Package VFXRUN2: five more moments of a fight
+- **Poison bites inside the card.** The picture fills with green, bubbles climb and pop, it drains. The green fog that lay over the neighbours and their numbers for over a second is gone.
+- **Healing is one big plus** that wells up in the picture, bigger for a bigger heal, under the numbers. It was drawn twice before.
+- **A field takes the board.** Snow, heat, rain, fog or moonlight runs across the ground as a front of blocks from the side that played it, under the cards, and leaves patches along the edges for as long as it lasts. It has a sound now.
+- **Your leader lands as a leader:** the gold ring opens round him (it opened in the middle of the field, often round another unit), a pixel crown drops on his head, and his row bows.
+- **The next turn** is a cream sign that drops between the rows and goes down to your hand, whose cards hop awake one by one. A tap sends the sign off.
+- No round is longer. Effects Low shows fewer frames; None and reduced motion keep the numbers, the sounds and the field's patches.
+- **Refers to:** (a) Slay the Spire (a status stays on its owner), Hearthstone (a hero's entrance, the board changes with the card) · (b) nothing over a number while it is read; staging and follow-through (Disney). Read first: `docs/knowledge/combat-juice.md`, `fanfare.md`.
+- **Code:** `bramblewood-fx-v.js` section 20; `leaderThroneVfx`, `leaderBow`, `showNextTurnBanner` in `arena_app.js`; `fieldSet` in `bramblewood-fx-b.js`. Engine untouched. Test: `tests/vfxrun2-2027-01-01.js`. Scores, log, pictures: `docs/design/vfxrun2-log-2027-01-01.md`, `docs/design/vfxrun2/`. Decision VFXRUN2-1.
 ## 2027-01-01 RELEASE0101 (owner 03:43: "release at 12pm", "12+pm, finish your tasks first")
 - Live with this push: OPT1 to OPT22, VILLAGE2, FIRSTHOUR2, EDITOR2 / 3, VFXRUN1, ZONES1-3 with INJURY1 and ZONEFX, BOSSIN, EXFX1 + FXGAPS1, EXMODES / EXMODES2, SOUND3 / 4, MATERIA2, DUNGEONQ1, COLLECT1A, JOURNEY1, NAMES2, LEADER2, FOLD11, BALROAD18b, HPBACK1, FACTIONKIT2, FUN1, ZONEROAD, PLATFORM1, PACKART1, VISUI1, TRANSIT1, EDITMAP1, TESTDEBT12 to 19.
 - Whole suite on GitHub on the same build (run 53081294051): smoke and six of eight parts green; the two failing checks (vfx6, expasync5) were the tests' own, fixed since in the tests and passing. Road Maps 0-40, two seeds: 256 / 267 of 281 in band, 272 / 277 within 10, none beyond 20.

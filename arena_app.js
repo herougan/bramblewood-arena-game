@@ -55896,7 +55896,7 @@ async function showNextTurnBanner(){
   // the fastest 3x playback speed (500-280=220ms hold + 220ms fade = never less than ~440ms on
   // screen), and comfortably longer (900-280=620ms hold) at normal speed.
   const ms = Math.max(500, Math.round(900/mult));
-  await sleep(ms);
+  await Promise.race([sleep(ms), new Promise(res=>{ document.addEventListener('pointerdown', res, {capture:true, once:true}); setTimeout(()=> document.removeEventListener('pointerdown', res, true), ms + 50); })]); // VFXRUN2: a tap sends the sign off at once (the tap still does its job)
   el.classList.add('next-turn-sign-out');
   setTimeout(()=> el.remove(), 220);
 }

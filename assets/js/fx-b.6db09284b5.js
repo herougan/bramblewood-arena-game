@@ -1414,6 +1414,7 @@ M.onEvent = function(ev, env){
     if(mo.windFrom && mo.windFrom !== from && med){   } else if(med) M.windGust(bf, {from});
     mo.windFrom = from; break; }
   case 'fieldSet': { const V = root.FX && root.FX.V, calm = typeof reducedMotion === 'function' && reducedMotion();
+    { const S = root.SoundKit || (typeof SoundKit !== 'undefined' ? SoundKit : null), q = {frozen:'freezeChime', heatwave:'fireIgnite', rain:'rainPatter', fog:'gasHiss'}[ev.field]; if(S && typeof S[q] === 'function') env.at(90, ()=> S[q]()); }
     if(bf && V && V.fieldFront) env.at(70, ()=>{ if(m){ m._vr2Field = ev.field; } const h = document.getElementById('battlefieldEl');   if(h && env.fxAtLeast('low') && !calm) V.fieldFront(h, {field:ev.field, up: !ev.side || isMineSide(m, ev.side), level: med ? 'high' : 'low'}); else if(h) V.fieldGround(h, ev.field); });
     else if(med) M.fieldSet(bf, {field:ev.field}); }
     env.at(700, ()=> M.fieldLayer(document.getElementById('battlefieldEl'), ev.field)); break;

@@ -1679,6 +1679,7 @@ M.onEvent = function(ev, env){
   // 2026-11-02 (FIX4, WIND-2 a): a Headwind Flyer's trigger no longer plays the ×2 echo (nothing doubles); the −1 cue plays on the engine's
   // statusFx 'headwind' event (see case 'statusFx' above), beside the app's "Headwind: −1⚔" float.
   case 'fieldSet': { const V = root.FX && root.FX.V, calm = typeof reducedMotion === 'function' && reducedMotion(); // 2027-01-01 (VFXRUN2): a front of blocks runs across the ground, under the cards; the old washes only when the late file is not in
+    { const S = root.SoundKit || (typeof SoundKit !== 'undefined' ? SoundKit : null), q = {frozen:'freezeChime', heatwave:'fireIgnite', rain:'rainPatter', fog:'gasHiss'}[ev.field]; if(S && typeof S[q] === 'function') env.at(90, ()=> S[q]()); } // a field came without a sound (gap list); the Full Moon has its howl
     if(bf && V && V.fieldFront) env.at(70, ()=>{ if(m){ m._vr2Field = ev.field; } const h = document.getElementById('battlefieldEl'); /* the play draws the board anew in this very tick: on the new one */ if(h && env.fxAtLeast('low') && !calm) V.fieldFront(h, {field:ev.field, up: !ev.side || isMineSide(m, ev.side), level: med ? 'high' : 'low'}); else if(h) V.fieldGround(h, ev.field); });
     else if(med) M.fieldSet(bf, {field:ev.field}); }
     env.at(700, ()=> M.fieldLayer(document.getElementById('battlefieldEl'), ev.field)); break;

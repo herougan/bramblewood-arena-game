@@ -8148,7 +8148,7 @@ async function showNextTurnBanner(){
   battlefield.appendChild(el);
   const mult = (matchState && matchState.speedMult) || 1;
   const ms = Math.max(500, Math.round(900/mult));
-  await sleep(ms);
+  await Promise.race([sleep(ms), new Promise(res=>{ document.addEventListener('pointerdown', res, {capture:true, once:true}); setTimeout(()=> document.removeEventListener('pointerdown', res, true), ms + 50); })]);
   el.classList.add('next-turn-sign-out');
   setTimeout(()=> el.remove(), 220);
 }
