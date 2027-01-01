@@ -4858,6 +4858,62 @@
    "updated": "2027-01-01T14:59:49",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "BOSSIN2",
+   "kind": "package",
+   "branch": "bossin2",
+   "worktree": "/home/claude/wt-opt5",
+   "agent": "ae12f111945a6e86b",
+   "brief": "/home/claude/briefs/common-0101b.md",
+   "log": "docs/design/bossin2-log-2027-01-01.md",
+   "status": "running",
+   "started": "2027-01-01T15:56:40",
+   "updated": "2027-01-01T15:56:40",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "CARDFACE2",
+   "kind": "package",
+   "branch": "cardface2",
+   "worktree": "/home/claude/wt-cardface1",
+   "agent": "a6936172382b44067",
+   "brief": "/home/claude/briefs/common-0101b.md",
+   "log": "docs/design/cardface2-log-2027-01-01.md",
+   "status": "running",
+   "started": "2027-01-01T15:56:40",
+   "updated": "2027-01-01T15:56:40",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "DESIGNS6",
+   "kind": "package",
+   "branch": "designs6",
+   "worktree": "/home/claude/wt-opt1",
+   "agent": "a93e8c96cc1acfb36",
+   "brief": "/home/claude/briefs/common-0101b.md",
+   "log": "docs/design/designs6-log-2027-01-01.md",
+   "status": "running",
+   "started": "2027-01-01T15:56:41",
+   "updated": "2027-01-01T15:56:41",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "SOUND5",
+   "kind": "package",
+   "branch": "sound5",
+   "worktree": "/home/claude/wt-opt6",
+   "agent": "a22cd30d14d1f99a0",
+   "brief": "/home/claude/briefs/common-0101b.md",
+   "log": "docs/design/sound5-log-2027-01-01.md",
+   "status": "running",
+   "started": "2027-01-01T15:56:41",
+   "updated": "2027-01-01T15:56:41",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
