@@ -4036,7 +4036,10 @@ function ui27OwnedWithSkill(k){ if(!UI27_KEEP_GATE.has(k)) return false;
 try{ window.addEventListener('load', ()=> setTimeout(()=> (window.requestIdleCallback || setTimeout)(()=>{ try{ ui27UngatedSkills(); }catch(e){} }), 1500)); }catch(e){}
 function ui27Ungated(k){ return ui27UngatedSkills().has(k) || ui27OwnedWithSkill(k); }
 // The other effect keys that belong to a hidden skill (its second number, its Flow grant): hidden with it.
-const SKILL_REVEAL_PARTS = Object.assign({swimmer:['swimmerGrant']}, Object.fromEntries(Object.entries(SKILL_REVEAL_MAP).map(([k, r])=> [k, (r.parts || []).slice()]))); // + the advanced forms' braces (2026-10-15)
+// NOTES1 (2027-01-01): what only says how a skill works (its resource, "every ally", "deadly") is hidden and shown with that skill, never alone: a Pearl delivery read "Lumber"
+// and a Deadly Injury "keeps 1 Health" to a player who knew the skill and not the parameter
+const SKILL_PART_ONLY = {delivery:['deliveryRes'], tribeDelivery:['tribeDeliveryRes'], nursing:['nursingWho', 'nursingBerries'], injured:['injuredDeadly']}, SKILL_PART_KEYS = new Set(Object.values(SKILL_PART_ONLY).flat());
+const SKILL_REVEAL_PARTS = Object.assign({swimmer:['swimmerGrant']}, SKILL_PART_ONLY, Object.fromEntries(Object.entries(SKILL_REVEAL_MAP).map(([k, r])=> [k, (r.parts || []).slice()]))); // + the advanced forms' braces (2026-10-15)
 // In a tutorial fight now? (a skill with tutorials:true reads as itself there)
 function revealInTutorial(){ try{ return typeof matchState !== 'undefined' && !!matchState && matchState.mode === 'tutorial' && !matchState.over; }catch(e){ return false; } }
 // T-1 / T-2: every skill "?" (2026-10-29, package SKL0, owner 13:07: "Regarding T1-T2, all skills to be "?" until Map 0", and 10-28 23:35: "all
@@ -4120,7 +4123,7 @@ function bt3Unpremiered(d){ const m = typeof matchState !== 'undefined' ? matchS
   const n = mapNumberOf(m.conquestNode.mapId); return n == null ? [] : Object.keys(d.effects).filter(k=> skillValOn(d.effects[k]) && premiereMapOf(k) > n); }
 function hiddenSkillsOf(d){ const e = d && d.effects; if(!e) return []; const h = hiddenSkillSet();
   const out = h.size ? [...h].filter(k=> skillValOn(e[k]) || (SKILL_REVEAL_PARTS[k]||[]).some(x=> skillValOn(e[x]))) : [];
-  undiscoveredSkillsOf(d).concat(bt3Unpremiered(d)).forEach(k=>{ if(!out.includes(k)) out.push(k); }); return out; }
+  undiscoveredSkillsOf(d).concat(bt3Unpremiered(d)).forEach(k=>{ if(!out.includes(k)) out.push(k); }); return out.filter(k=> !SKILL_PART_KEYS.has(k)); }
 // Per-card / per-field reveal (2026-10-18, package U, user: "I think Quarry mole's effects are '?' until Map 0 is complete." and
 // "Psychic Dampener is ? until you win Map 41+."): a card (canonical/cards.json) or a field effect (FIELD2) can carry
 //   revealAfter: {map:'m1'}   -> until that map is cleared (m1 = Map 0, the Outskirts), or

@@ -1908,7 +1908,8 @@ const SKILL_REVEAL = Object.fromEntries(Object.entries(SKILL_REVEAL_MAP).map(([k
 const UI27_KEEP_GATE = new Set(['sonar', 'keenSense']);;
 let ui27UngateMemo = null;;
 try{ window.addEventListener('load', ()=> setTimeout(()=> (window.requestIdleCallback || setTimeout)(()=>{ try{ ui27UngatedSkills(); }catch(e){} }), 1500)); }catch(e){};
-const SKILL_REVEAL_PARTS = Object.assign({swimmer:['swimmerGrant']}, Object.fromEntries(Object.entries(SKILL_REVEAL_MAP).map(([k, r])=> [k, (r.parts || []).slice()])));;
+const SKILL_PART_ONLY = {delivery:['deliveryRes'], tribeDelivery:['tribeDeliveryRes'], nursing:['nursingWho', 'nursingBerries'], injured:['injuredDeadly']}, SKILL_PART_KEYS = new Set(Object.values(SKILL_PART_ONLY).flat());;
+const SKILL_REVEAL_PARTS = Object.assign({swimmer:['swimmerGrant']}, SKILL_PART_ONLY, Object.fromEntries(Object.entries(SKILL_REVEAL_MAP).map(([k, r])=> [k, (r.parts || []).slice()])));;
 const TUT12_SHOWN = new Set([]);;
 const SKILL_REVEAL_KEY = 'bramblewood_skill_revealed_v1';;
 let skillRevealMemo = null;;
