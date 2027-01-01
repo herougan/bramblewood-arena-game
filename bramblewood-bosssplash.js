@@ -78,12 +78,12 @@ function start(cv, art, map, look){
 function play(o){
   const look = LOOK[o.look], X = o.long ? Object.assign({}, look, LONG) : SHORT, el = document.createElement('div'); el.className = 'bspl' + (o.still ? ' is-still' : ''); el.setAttribute('role', 'status'); el.style.setProperty('--tint', look.tint);
   el.innerHTML = '<div class="bspl-half"><div class="bspl-name"><span class="bspl-k"></span><b></b></div></div>'; const half = el.firstChild, nm = half.firstChild; nm.firstChild.textContent = o.kicker; nm.lastChild.textContent = o.name; const wide = x=> [...x].reduce((n, c)=> n + (c > '⺀' ? 1.9 : 1), 0); nm.style.setProperty('--fit', Math.min(1, 17 / wide(o.name)).toFixed(3)); nm.style.setProperty('--fit1', Math.min(1, 9 / Math.max(...o.name.split(/\s+/).map(wide))).toFixed(3));
-  let gl = null, cv = null, im = null, w = 0, h = 0, t0 = 0, at = 0, tap = 0, over = false, cue = 0;
+  let gl = null, cv = null, im = null, w = 0, h = 0, t0 = 0, at = 0, tap = 0, over = false, cue = 0, seen = 0, ease = 1;
   if(!o.still && !o.plain && o.map) try{ cv = document.createElement('canvas'); gl = start(cv, o.art, o.map, look); if(gl) el.prepend(cv); }catch(e){ gl = null; }
   const pic = ()=>{ if(cv) cv.remove(); im = o.art.cloneNode(); im.alt = ''; im.className = 'bspl-pic'; im.decoding = 'sync'; el.prepend(im); el.style.background = `linear-gradient(rgb(${look.top.map(x=> x * 255 | 0)}), rgb(${look.bot.map(x=> x * 255 | 0)}))`; w = 0; };
   if(!gl) pic();
   (o.host || document.body).appendChild(el);
-  const size = ()=>{ w = el.clientWidth || innerWidth; h = el.clientHeight || innerHeight; if(gl){ const r = Math.min(o.rate || 1, 1600 / Math.max(w, h)); cv.width = Math.round(w * r); cv.height = Math.round(h * r); } else { const f = frame(w, h); im.style.cssText = `width:${SW * f.s}px; height:${SH * f.s}px; left:${-f.x * f.s}px; top:${-f.y * f.s}px;`; im.classList.toggle('is-tall', SH * f.s < h - 1); } };
+  const size = ()=>{ w = el.clientWidth || innerWidth; h = el.clientHeight || innerHeight; if(gl){ const r = Math.min(o.rate || 1, 1600 / Math.max(w, h)) * ease; cv.width = Math.round(w * r); cv.height = Math.round(h * r); } else { const f = frame(w, h); im.style.cssText = `width:${SW * f.s}px; height:${SH * f.s}px; left:${-f.x * f.s}px; top:${-f.y * f.s}px;`; im.classList.toggle('is-tall', SH * f.s < h - 1); } };
   const draw = t=>{ if(over) return; at = t; if(!w) size();
     const end = tap ? tap + TEAR_TAP : X.ms, tear = tap || X.tear, q = clamp((t - tear) / (end - tear)), turn = .5 * Math.pow(q, 1.7), part = Math.pow(band(q, .3, 1), 2) * (.8 * h + .15 * w), own = band(t, X.own[0], X.own[1]), ni = band(t, X.name, X.name + 260);
     if(gl){ const f = frame(w, h), z = w / cv.width / f.s, k = o.long ? 1 : .43; let sx = 0; look.rumble.forEach(([a, n])=>{ const u = (t - a * k) / 380; if(u > 0 && u < 1) sx += n * (1 - u) * (1 - u); }); if(t > X.name + 120 && t < X.name + 420) sx += 5 * (1 - (t - X.name - 120) / 300);
@@ -98,7 +98,7 @@ function play(o){
   const finish = ()=>{ if(over) return; over = true; removeEventListener('resize', size); removeEventListener('keydown', key, true); try{ gl && gl.free(); }catch(e){} el.remove(); try{ o.done && o.done(); }catch(e){} };
   const skip = ()=>{ if(!tap && at < X.tear){ if(at < 90) return finish(); tap = at; } }, key = e=>{ if(/^(Escape|Enter| )$/.test(e.key)){ e.preventDefault(); e.stopPropagation(); skip(); } };
   el.addEventListener('pointerdown', e=>{ e.preventDefault(); skip(); }); addEventListener('resize', size); addEventListener('keydown', key, true);
-  const loop = now=>{ if(over) return; if(document.hidden || (o.alive && !o.alive())) return finish(); t0 = t0 || now; draw(now - t0); requestAnimationFrame(loop); };
+  const loop = now=>{ if(over) return; if(document.hidden || (o.alive && !o.alive())) return finish(); t0 = t0 || now; if(++seen === 9 && now - t0 > 320){ ease = .6; w = 0; } /* under 28 frames a second: fewer pixels for the rest */ draw(now - t0); requestAnimationFrame(loop); };
   draw(0); if(!o.hold) requestAnimationFrame(loop);
   return {el, draw, skip, finish, get shader(){ return !!gl; }, get over(){ return over; }, ms: X.ms, tear: X.tear};
 }
