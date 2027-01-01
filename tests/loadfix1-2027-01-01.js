@@ -1,0 +1,25 @@
+#!/usr/bin/env node
+// 2027-01-01 (package LOADFIX1, owner 14:09: "Part of the game did not load." on every visit, his account only): a start that reads a late file before the app's own script has run.
+// 1. it works: no late constant needs one of the app's; 2. a late file that fails once: the page starts over with every file as a plain tag and plays; 3. one that always fails: the note, no reload without end.
+'use strict';
+const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..'), L = require('../tools/modesweep/lib');
+let n = 0, bad = 0; const ok = (c, m)=>{ n++; if(!c){ bad++; console.log('  FAIL ' + m); } };
+(async()=>{
+  const {chromium} = L.pwLib(), br = await chromium.launch({args: ['--no-sandbox']}), s = await L.serve(), url = `http://127.0.0.1:${s.address().port}/index.html`;
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), at = html.search(/<script[^>]*src="assets\/js\/app\.[0-9a-f]+\.js"/); ok(at > 0, 'the app\'s tag is found');
+  const urls = JSON.parse(/__bwLate\((\{"[^}]*\}),/.exec(html)[1]);
+  const early = Object.keys(urls).map(p=> `try{bwLate('${p}')}catch(e){window.__early=(window.__early||'')+' ${p}: '+e.message}`).join(';');
+  async function visit({inject, broken, times = 1e9}){ const cx = await br.newContext({viewport: {width: 390, height: 844}}), pg = await cx.newPage(); let gone = 0, loads = 0;
+    await pg.route(u=> /\/(index\.html)?(\?.*)?$/.test(u.href.replace(url.replace('index.html', ''), '/')), r=>{ loads++; return r.fulfill({status: 200, contentType: 'text/html', body: inject ? html.slice(0, at) + '<script>' + inject + '</script>' + html.slice(at) : html}); });
+    if(broken) await pg.route('**/' + urls[broken] + '*', r=> gone++ < times ? r.fulfill({status: 200, contentType: 'text/javascript', body: 'null.broken;'}) : r.continue());
+    await cx.route(/supabase\.co|google/, r=> r.abort()); await pg.goto(url, {waitUntil: 'commit', timeout: 120000}); await pg.waitForFunction(()=> !!document.getElementById('bwPartMissing') || (typeof bwLateIn === 'function' && bwLateIn()), null, {timeout: 150000}).catch(()=>{}); await pg.waitForTimeout(1500);
+    const o = await pg.evaluate(()=>({note: !!document.getElementById('bwPartMissing'), all: bwLateIn(), early: window.__early || '', missing: !!window.__bwMissing, app: typeof getCardDefs === 'function' && Object.keys(getCardDefs()).length, whole: sessionStorage.getItem('bw_whole'), reset: typeof legacyNodeKey}));
+    await cx.close(); return Object.assign(o, {loads, gone}); }
+  try{
+    let r = await visit({}); ok(!r.note && r.all && r.app > 500 && r.loads === 1, 'an ordinary start ' + JSON.stringify(r));
+    r = await visit({inject: early}); ok(!r.note && r.all && !r.early && r.app > 500 && r.loads === 1, '1. every late file read before the app: nothing is missing ' + JSON.stringify(r));
+    r = await visit({inject: "try{bwLate('appl03')}catch(e){}", broken: 'applc', times: 1}); ok(!r.note && r.all && r.app > 500 && r.loads === 2 && r.whole === '1', '2. one bad read: one new start with plain tags, and it plays ' + JSON.stringify(r));
+    r = await visit({inject: "try{bwLate('appl03')}catch(e){}", broken: 'applc'}); ok(r.note && r.loads <= 3, '3. always bad: the note, at most three loads ' + JSON.stringify(r));
+  }finally{ await br.close(); s.close(); }
+  console.log(bad ? `loadfix1: ${bad} of ${n} FAILED` : `loadfix1: ${n} checks passed`); process.exit(bad ? 1 : 0);
+})().catch(e=>{ console.error(e); process.exit(1); });

@@ -10,7 +10,7 @@ const fs = require('fs'), path = require('path'), http = require('http'), cp = r
 const ROOT = path.join(__dirname, '../..'), args = process.argv.slice(2), opt = (k, d)=>{ const i = args.indexOf(k); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
 const acornDir = ()=>{ try{ return require('acorn'); }catch(e){ return require('/opt/npm-tools/node_modules/acorn'); } };
 const LIST = path.join(ROOT, 'tools/build/app_late.json');
-const START = ['homePlaces', 'denyShake', 'packCardReached', 'mapTitleHold', 'parseBloomCopyText', 'rarityRevealedForPlayer', 'roadNever', 'packCommonShare']; // 2027-01-01: a start runs these now and then, so one round of measuring can miss them (--held found each)
+const START = ['homePlaces', 'denyShake', 'packCardReached', 'mapTitleHold', 'parseBloomCopyText', 'rarityRevealedForPlayer', 'roadNever', 'packCommonShare', 'legacyNodeKey', 'applyCloudRaidDef', 'dbgJ', 'applyCloudNodeEdits', 'applyCloudMapPicks', 'persistMapLayouts', 'applyCloudMapPools', 'applyCloudTutorialCfg', 'res4TrailPayLeftovers']; // 2027-01-01: a start runs these now and then, so one round of measuring can miss them (--held found each)
 function merge(files){
   const ran = {start: new Set(), fight: new Set(), screens: new Set()}, all = new Set();
   for(const f of files){ for(const [name, r] of Object.entries(JSON.parse(fs.readFileSync(f, 'utf8')))){ const k = /^part-fight/.test(name) ? 'fight' : /^part-/.test(name) ? 'screens' : 'start'; r.ran.forEach(n=> ran[k].add(n)); r.all.forEach(n=> all.add(n)); } }

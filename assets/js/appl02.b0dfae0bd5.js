@@ -471,7 +471,6 @@ function antiqueCheck(d, defs){
   }
   return {ok:true};
 }
-function persistMapLayouts(){ try{ localStorage.setItem(MAP_LAYOUT_KEY, JSON.stringify(mapLayoutOverrides)); }catch(e){} }
 async function publishMapLayout(mapId){
   const positions = mapLayoutOverrides[mapId] || null;
   persistMapLayouts();
@@ -5343,11 +5342,6 @@ function quitTutorialToHome(){
   showToast(TX('toast.tutorial-paused-tap-start-the-tutorial'));
 }
 function saveTutorialCfg(){ try{ localStorage.setItem(TUTORIAL_CFG_KEY, JSON.stringify(tutorialCfg)); }catch(e){} }
-function applyCloudTutorialCfg(r){
-  if(r.deleted || !r.data || !r.data.cfg) tutorialCfg = Object.assign({}, TUTORIAL_CFG_DEFAULT);
-  else tutorialCfg = Object.assign({}, TUTORIAL_CFG_DEFAULT, r.data.cfg);
-  saveTutorialCfg();
-}
 async function publishTutorialCfg(){
   saveTutorialCfg();
   if(!cloudCardAdmin) return false;
@@ -6008,12 +6002,6 @@ function ui37Publish(top){
     let ok = false; try{ ok = (typeof cloudCardAdmin !== 'undefined' && cloudCardAdmin) ? await cloudWriteCardOverride('__cfg:map-picks:' + top, row) : false; }catch(x){ ok = false; }
     ui37Status = {ok, at: Date.now()}; const s = document.getElementById('ui37Status'); if(s) s.textContent = ui37StatusText();
   }, 700);
-}
-function applyCloudMapPicks(top, r){
-  const localAt = (ui37Picks[top] && ui37Picks[top].localAt) || 0, cloudAt = Date.parse(r.updated_at || '') || 0;
-  if(localAt && localAt > cloudAt){ setTimeout(()=>{ if(cloudCardAdmin) ui37Publish(top); }, 4000); return; }
-  if(r.deleted || !r.data){ const f = ui37FileEntry(top); if(f) ui37Picks[top] = f; else delete ui37Picks[top]; }   else ui37Picks[top] = {yes: ui37Arr(r.data.yes), no: ui37Arr(r.data.no), t: (r.data.targets && typeof r.data.targets === 'object') ? r.data.targets : {}, after: typeof r.data.after === 'string' ? r.data.after : '', localAt: 0};
-  ui37Save(); ui37Notify(); ceRefreshMapChips();
 }
 function ui39PlainTileHTML(id, defs, why, x){
   const dd = defs[id], pt = dd ? basicPackTierOf(dd) : 0; x = x || {};

@@ -5,6 +5,8 @@
 var __bwLateIn = {};
 function __bwLate(urls, fns, objs){
   const parts = Object.keys(urls), pending = {}; let leaving = false, typed = -1e9;
+  // 2027-01-01 (LOADFIX1): a late file that could not run: the page starts over once with every file as a plain tag, as it does from disk, before it gives up
+  let whole = location.protocol === 'file:'; try{ whole = whole || !!sessionStorage.getItem('bw_whole'); }catch(e){}
   window.__bwLateSync = [];
   addEventListener('pagehide', ()=>{ leaving = true; }, true); addEventListener('pageshow', ()=>{ leaving = false; if(frozen && !window.__bwMissing) location.reload(); }, true); // back from the cache with writing off: start over // no synchronous request while the page goes
   ['pointerdown', 'keydown'].forEach(t=> addEventListener(t, e=>{ if(e.isTrusted) typed = performance.now(); }, true));
@@ -19,6 +21,7 @@ function __bwLate(urls, fns, objs){
   function lost(){
     if(window.__bwMissing) return; window.__bwMissing = 1; freeze();
     try{ sessionStorage.setItem('bw_piece_retry', '1'); }catch(e){} // the note with its button, never a reload by itself (the page's load event cleared the once-only mark)
+    try{ if(!whole){ sessionStorage.setItem('bw_whole', '1'); if(sessionStorage.getItem('bw_whole')) return bwReload(); } }catch(e){}
     bwPartMissing();
   }
   const put = text=>{ const s = document.createElement('script'); s.textContent = text; document.head.appendChild(s); };
@@ -36,7 +39,7 @@ function __bwLate(urls, fns, objs){
   function ahead(part){
     if(__bwLateIn[part]) return Promise.resolve();
     // OPT17: the constants cannot be declared twice (a synchronous read may come first), so their text is fetched and put in only if they are still missing
-    if(part === 'applc' && (location.protocol === 'file:' || (window.BW_TARGET || {}).packed /* 2027-01-01: a packed page has its tag too: read twice, its constants clashed */)) return new Promise(r=>{ const t = setInterval(()=>{ if(__bwLateIn.applc){ clearInterval(t); r(); } }, 50); }); // 2026-12-31 (TESTDEBT13): from disk it comes with the page (__bwLateAfter); no fetch there
+    if(part === 'applc' && (whole || (window.BW_TARGET || {}).packed /* 2027-01-01: a packed page has its tag too: read twice, its constants clashed */)) return new Promise(r=>{ const t = setInterval(()=>{ if(__bwLateIn.applc){ clearInterval(t); r(); } }, 50); }); // 2026-12-31 (TESTDEBT13): from disk it comes with the page (__bwLateAfter); no fetch there
     if(part === 'applc'){ const get = q=> fetch(urls[part] + q).then(r=> r.ok ? r.text() : Promise.reject(new Error('late part: ' + part)));
       return pending[part] || (pending[part] = get('').catch(()=> new Promise(r=> setTimeout(r, 1000)).then(()=> get('?r=' + Date.now()))).then(t=>{ if(!__bwLateIn[part]) put(t); }).catch(e=>{ delete pending[part]; throw e; })); }
     return pending[part] || (pending[part] = new Promise((res, rej)=>{
@@ -67,5 +70,5 @@ function __bwLate(urls, fns, objs){
       ownKeys: ()=> Reflect.ownKeys(real()), getOwnPropertyDescriptor: (t, k)=>{ const d = Object.getOwnPropertyDescriptor(real(), k); if(d) d.configurable = true; return d; }});
     window[name] = proxy;
   }
-  if(location.protocol === 'file:'){ const w = p=> document.write('<script src="' + urls[p] + '" onerror="bwPartMissing(this)"><\/script>'); parts.forEach(p=> p !== 'applc' && w(p)); window.__bwLateAfter = ()=> w('applc'); } // no synchronous read over file://: with the page
+  if(whole){ const w = p=> document.write('<script src="' + urls[p] + '" onerror="bwPartMissing(this)"><\/script>'); parts.forEach(p=> p !== 'applc' && w(p)); window.__bwLateAfter = ()=> w('applc'); } // no synchronous read over file://: with the page
 }

@@ -696,13 +696,6 @@ function discardZoneTitle(defId){
   const generic = pitchYieldOf(null);
   return `Drag a card here to discard it for +${generic.amount} ${RESOURCE_LABEL[generic.resource]||generic.resource}. Discarded cards pile up here as your Graveyard.` + (pitchAllowedIn(matchState) ? ' ' + TX('ui.ui2-pitch-shift') : '');
 }
-function dbgJ(kind, data){ try{
-  if(!dbgOn()) return; const m = typeof matchState !== 'undefined' ? matchState : null;
-  if(m && m.players && !m.fxLib && !m.testKit) dbgStart(m); if(!dbgCur) return;
-  const e = [Date.now() - dbgCur.t0, kind, m ? m.round || 0 : 0, dbgPhase(m)]; if(data !== undefined) e.push(data);
-  dbgCur.log.push(e); if(dbgCur.log.length > 4000) dbgCur.log.splice(100, 1000);
-  if(!dbgSaveT) dbgSaveT = setTimeout(dbgSave, 1500);
-}catch(e){} }
 async function dbgUpload(why, jj){
   const j = jj || dbgCur; if(!dbgOn() || !j || typeof sbClient === 'undefined' || !sbClient || !isSignedIn() || !cloudUserId) return false;
   if(dbgUpBusy){ if(why !== 'hidden') dbgUpNext = {why, j}; return false; }
