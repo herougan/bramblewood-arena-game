@@ -5107,7 +5107,7 @@
    "log": "docs/design/vfxrun3-log-2027-01-02.md",
    "status": "done",
    "started": "2027-01-02T02:42:05",
-   "updated": "2027-01-02T04:11:40",
+   "updated": "2027-01-02T07:31:54",
    "last_log_line": "- Restless Dead gives a unit its full Health back, but `revive` sets the shown Health to 1 until the next redraw (older; seen in the code, not filmed).",
    "review": ""
   },
@@ -5135,7 +5135,7 @@
    "log": "docs/design/maplook1-log-2027-01-02.md",
    "status": "done",
    "started": "2027-01-02T02:50:40",
-   "updated": "2027-01-02T04:48:03",
+   "updated": "2027-01-02T07:31:54",
    "last_log_line": "",
    "review": ""
   },
@@ -5147,10 +5147,10 @@
    "agent": "",
    "brief": "/home/claude/briefs/puzzle3.md",
    "log": "docs/design/puzzle3-log-2027-01-02.md",
-   "status": "running",
+   "status": "done",
    "started": "2027-01-02T02:50:41",
-   "updated": "2027-01-02T02:50:41",
-   "last_log_line": "",
+   "updated": "2027-01-02T07:31:54",
+   "last_log_line": "- Ice floors (hard to read for a first puzzle). More boards after Map 17. A mother otter of her own (she is the raiders' otter from the map art).",
    "review": ""
   },
   {
@@ -5161,9 +5161,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/bigboss1.md",
    "log": "docs/design/bigboss1-log-2027-01-02.md",
-   "status": "running",
+   "status": "done",
    "started": "2027-01-02T03:40:46",
-   "updated": "2027-01-02T03:40:46",
+   "updated": "2027-01-02T07:31:54",
    "last_log_line": "",
    "review": ""
   },
@@ -5175,9 +5175,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/storyfx1.md",
    "log": "docs/design/storyfx1-log-2027-01-02.md",
-   "status": "running",
+   "status": "done",
    "started": "2027-01-02T04:55:46",
-   "updated": "2027-01-02T04:55:46",
+   "updated": "2027-01-02T07:31:54",
    "last_log_line": "",
    "review": ""
   },
@@ -5191,7 +5191,7 @@
    "log": "docs/design/exanim1-log-2027-01-02.md",
    "status": "done",
    "started": "2027-01-02T03:40:46",
-   "updated": "2027-01-02T04:51:32",
+   "updated": "2027-01-02T07:31:54",
    "last_log_line": "",
    "review": ""
   },
