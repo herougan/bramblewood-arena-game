@@ -137,11 +137,11 @@
   "why": "Marmots dive into one hole and come out of another."
  },
  "berserker-boar": {
-  "health": 3,
+  "health": 2,
   "effects": {
-   "injured": 3
+   "injured": 2
   },
-  "say": "Injury 3",
+  "say": "Injury 2",
   "why": "A berserker does not feel the first wound; the Carrion Beetle of the same map heals it."
  },
  "flagellant-vulture": {

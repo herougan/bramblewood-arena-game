@@ -14,8 +14,9 @@ const mk = () => { const e = E.makeSimEngine(defs, E.mulberry32(5), { recordEven
 { const T = require('../bramblewood-texts.js'), X = T.TEXT || T, codes = ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'];
   ['ui.e22-fortify-codex', 'ui.sklong-fortify'].forEach(k => { ok(/Armor: 2 at most/.test(X[k]), k + ' states the limit'); codes.forEach(c => { const v = JSON.parse(rd('lang/' + c + '.json'))[X[k]]; ok(v && /2[^0-9]*$/.test(v), k + ' ' + c + ' states the limit'); }); }); }
 // 2. no free bees for your seat
-{ let bees = 0, long = 0; setup({ map: 'mtr', key: '68-7' }, 7300, ctx => { for (let g = 0; g < 4; g++) { const x = watch(ctx, g, 0); bees += (x.cards.A['bee-tank'] || { plays: 0 }).plays; long = Math.max(long, x.r.rounds); } });
-  ok(long > 18 && bees === 0, `The Tar Monarch, 4 games of up to ${long} rounds: the reference player summons no Big Bee (${bees})`); }
+{ let bees = 0, long = 0, games = 0; // 2027-01-01 (ZONES3): plays on until one game outlasts the deck (the Flagellant Vulture there lays Wanted now)
+  setup({ map: 'mtr', key: '68-7' }, 7300, ctx => { for (let g = 0; g < 12 && (g < 4 || long <= 18); g++) { const x = watch(ctx, g, 0); games = g + 1; bees += (x.cards.A['bee-tank'] || { plays: 0 }).plays; long = Math.max(long, x.r.rounds); } });
+  ok(long > 18 && bees === 0, `The Tar Monarch, ${games} games of up to ${long} rounds: the reference player summons no Big Bee (${bees})`); }
 { const { e, P } = mk(), turn = lc => { P[1].loopCards = lc; const ev = []; e.aiTakeTurn(P, so, 1, {}, ev); return ev.filter(x => x.type === 'play').length + [].concat(P[1].row.left, P[1].row.center, P[1].row.right).length; };
   ok(turn([]) === 0, 'a seat with loopCards [] and no cards plays nothing');
   ok(/async function autoplayStep\(\)[\s\S]{0,1400}?const me = m\.players\[1\]; me\.loopCards = \[\];[\s\S]{0,400}?aiTakeTurn\(m\.players, m\.sideOf, 1,/.test(rd('arena_app.js')), 'Auto-play sets it before it plays your turn'); }
