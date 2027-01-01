@@ -3586,6 +3586,7 @@ const TENT_FLOOR = new Set(['m1', 'm4', 'm7']);;
 const TENT_BG = new Set(["mg","ms","mm","mz","mn","mjd","mlb","mx","mtut"  ,"m1","m11","m2","m21","m3","m4","m5","m7","m8","mb","mbc","mbk","mbs","mc","mcq","md","mdd","mdv","mf","mfj","mfs","mh","mk","mkf","ml","mp","mpc","mpd","mq","mr","mrf","msf","msr","mt","mtg","mtp","mtr","mu","mv","mw","my"]);;
 const ART19_FRAME = {mu:'mushroom'};;
 const CARD_ARCHETYPE_MARK = {grace:['Ecclesia','🙏'], devilry:['Devilry','⛧'], exile:['Scrappers','🌫️'], evolution:[TX('ui.arch-evomax'),'🧬']  , exiled:['Exiled Ones','🥀'], forgotten:['Forgotten Ones','🕯️'], ancient:['Ancient Ones','🗿'], outer:['Outer Ones','🌌'], void:['Void','🕳️']};;
+const ARCHETYPE_NAMES = Object.values(CARD_ARCHETYPE_MARK).map(x=> x[0]);;
 if(typeof document !== 'undefined' && !document.getElementById('c3EqSpinCss')){ try{ const st = document.createElement('style'); st.id = 'c3EqSpinCss'; st.textContent = '@keyframes c3EqSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}'; (document.head || document.documentElement).appendChild(st); }catch(e){} };
 const SOCKET_REVEAL_MAP = 45;;
 const UI3_TINTS = [['poison', '70,185,80'], ['heat', '238,98,40'], ['cold', '118,196,246'], ['dark', '22,30,78'], ['diurnal', '255,206,72'], ['nocturnal', '40,56,160']];;
@@ -3646,6 +3647,7 @@ if(typeof document !== 'undefined'){
   document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && cxSide && !e.defaultPrevented && !bwSheetCur && ![...document.querySelectorAll('.modal-overlay')].some(o=> o.getClientRects().length)) cxSideClose(); });
   window.addEventListener('resize', ()=>{ if(cxSide && !cxSideWide()) cxSideClose(true); });
 };
+const BOOK_CHAPTERS = [{ch:'sk', icon:'📘', title:()=> TX('ui.book-skills')}, {ch:'st', icon:'🌀', title:()=> TX('ui.codex-statuses')}, {ch:'zn', icon:ZONE_LOOK.teleport.icon, title:()=> TX('ui.zones2-page')}  , {ch:'fx', icon:'🗺️', title:()=> TX('ui.book-field-effects')}, {ch:'pl', icon:'🧭', planned:true, title:()=> TX('ui.codexsk1-title'), sub:()=> TX('ui.codexsk1-sub')}];;
 const SKILL_CODEX_NOTE = {smokeBomb: ()=> TX('ui.skx-smoke-bomb'), rocket: ()=> TX('ui.skx-rocket'), packLeader: ()=> TX('ui.skx-pack-leader'),
   shockBolt: ()=> TX('ui.skx-shock-bolt'), fork: ()=> TX('ui.skx-fork'), pack: ()=> TX('ui.skx-pack'), wave: ()=> TX('ui.skx-wave'), amore: ()=> TX('ui.skx-amore'),
   sleep: ()=> TX('ui.skx-sleep'), ritual: ()=> TX('ui.skx-ritual')};;
@@ -4177,6 +4179,8 @@ const TEST_RULE_DEFS = [
 ];;
 syncTestRules();;
 const LEVEL_COST_MULT = Object.assign({}, UPGRADE_COSTS.levelCostMult);;
+const FORGE_STEP_DUST = UPGRADE_COSTS.forgeStepDust.slice();;
+const LIMIT_BREAK_COST_MULT = UPGRADE_COSTS.limitBreakCostMult;;
 const DUPLICATE_DIVISOR = Object.assign({}, UPGRADE_COSTS.duplicateDivisor);;
 const FORGE_CREDIT_KEY = 'bramblewood_forge_credit_v1';;
 let myForgeCredit = (()=>{ try{ return JSON.parse(localStorage.getItem(FORGE_CREDIT_KEY)||'{}') || {}; }catch(e){ return {}; } })();;
@@ -5132,6 +5136,7 @@ const SKIRMISH_KINDS = ['skirmish','elite','champion','miniboss','subboss','boss
 const CPU_AI_KEYS = ['basic', 'smart', 'smartest'];;
 const CPU_AI_LABEL = {basic:'Basic', smart:'Smart', smartest:'Smartest'};;
 const CPU_SMART_FROM_MAP = 5, CPU_SMARTEST_FROM_MAP = 21;;
+const CPU_AI_MAX = typeof AI_LEVEL_MAX === 'number' ? AI_LEVEL_MAX : CPU_AI_KEYS.length - 1;;
 const cpuAiKeyOf = lv=> CPU_AI_KEYS[Math.max(0, Math.min(CPU_AI_KEYS.length - 1, lv | 0))];;
 const KIND_CASTLE_LEVEL = {skirmish:0, elite:3, boss:8, raidboss:12, finalboss:15};;
 const NODE_MAP_HINT = new WeakMap();;
@@ -6715,6 +6720,12 @@ const FXL_PHASE_UNITS = {mine:[{role:'subject', slot:0, def:{name:'Night Owl', i
 const FXL_FLYER_UNITS = {mine:[{role:'subject', slot:0, def:{name:'Hawk', icon:'🦅', effects:{flying:true}}}, {role:'ally', slot:-1}], foes:[{role:'foe', slot:0, def:{name:'Crow', icon:'🐦‍⬛', effects:{flying:true}}}, {role:'foe2', slot:1}]};;
 const FXL_DARK_UNITS = {mine:[{role:'subject', slot:0, def:{name:'Mole', icon:'🐀', effects:{darksight:true}}}, {role:'ally', slot:-1, def:{name:'Lantern Bearer', icon:'🏮', effects:{illuminate:true}}}], foes:[{role:'foe', slot:0}, {role:'foe2', slot:1}]};;
 const FXL_CHANCE_TWO = new Set(['freeze', 'sleep', 'paralyze', 'blind', 'tipsy', 'confuse', 'shock', 'stagger']);;
+const ADMIN_RESET_LOCAL_KEYS = [
+  'bramblewood_arena_stats', 'bramblewood_arena_rating', 'bramblewood_arena_currencies',
+  'bramblewood_arena_levels', 'bramblewood_arena_unlocked', 'bramblewood_arena_character',
+  'bramblewood_arena_leader', 'bramblewood_arena_deck', 'bramblewood_arena_decks',
+  'bramblewood_arena_active_deck', 'bramblewood_arena_profile', ASYNC_MATCH_KEY, CONQUEST_PROGRESS_KEY, ENERGY_KEY,
+];;
 let adminCardSearch = '';;
 let adminPoolOnly = false;;
 let packEditorDraft = null;;
@@ -7706,6 +7717,7 @@ const VFXC_LOOKS = {
   packLeader(r, r2, sp, K){ const [x, y] = vfxcMid(r); vfxcRing(x, y, '#ffd24a', 3, 460/sp, 0); vfxcRing(x, y, '#ffe9a0', 2, 360/sp, 90/sp);
     VFXC_LOOKS.pack(r, r2, sp, K); }
 };;
+const VFXC_IDS = Object.keys(VFXC_LOOKS);;
 const vfxcSmall = typeof matchMedia === 'function' ? matchMedia('(max-width:560px)') : null;;
 const VFXF_FAMILIES = [['bees', ['bee', 'wasp', 'hornet', 'fly', 'gnat']], ['ants', ['ant', 'insect', 'arachnid', 'myriapod']], ['birds', ['bird']], ['reptiles', ['reptile', 'amphibian']],
   ['canines', ['canid', 'hyaenid']], ['rodents', ['rodent', 'lagomorph']], ['fish', ['fish', 'ocean', 'crustacean', 'cephalopod', 'cnidaria']]];;
@@ -7754,6 +7766,7 @@ const VFXF_LOOKS = {
     vfxcRing(bx, by + gy, '#9fdcff', 3.2*z, 360/sp, T, true);
     for(let i = 0; i < nd; i++){ const s = i - (nd - 1)/2; vfxfP('vfxf-drop', bx + s*10*z, by + gy, [[0, 0, 0, z*.6, 0, s*20], [.4, s*14*z, -22*z, z, 1, s*30], [1, s*24*z, 4, z*.8, 0, s*50]], 340/sp, T + 20/sp); } }
 };;
+const VFXF_IDS = Object.keys(VFXF_LOOKS);;
 const AV1_CINE_GIMMICK = {coldSnap:'blizzard', hareNap:'aurora', lodgeMend:'aurora', gannetDive:'swarm', inkCloud:'eclipse', undertow:'tidalWave'};;
 const AV1_CINE_ROUND1 = [['thunderstorm', 'lightning'], ['wildfire', 'wildfire'], ['ashRain', 'eruption'], ['hail', 'blizzard']];;
 overlayDelegateChanges();;

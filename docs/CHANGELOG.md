@@ -1,3 +1,8 @@
+## 2027-01-01 RELEASE0101B: LOADFIX1 and FUSEFIX1 (owner 14:09: "Fix this.")
+- **Players:** "Part of the game did not load" on every visit, for an account with an older save. Its start asked for a late file before the game's main script had run; a constant in that file needed one of the main script's, failed, and the page stopped for good. Trying again did the same.
+- **Now:** such constants stay in the main script, the late card texts wait for the cards, and the nine functions an old account's start calls are in the start. If a late file still can't run, the page starts over once with every file loaded the plain way before it gives up.
+- **The Blacksmith's Fuse** could draw a card nobody can get yet: it took the copies and gave nothing (33 of 236 Uncommons). Those cards are out of its pool.
+- **Code:** `eager` in `tools/build/chunk_app.js`, `whole` in `tools/build/late_boot.js`, `late_words` in `tools/build/pieces.py`, `START` in `tools/perf/app_cover.js`. Test: `tests/loadfix1-2027-01-01.js`.
 ## 2027-01-01 RELEASE0101 (owner 03:43: "release at 12pm", "12+pm, finish your tasks first")
 - Live with this push: OPT1 to OPT22, VILLAGE2, FIRSTHOUR2, EDITOR2 / 3, VFXRUN1, ZONES1-3 with INJURY1 and ZONEFX, BOSSIN, EXFX1 + FXGAPS1, EXMODES / EXMODES2, SOUND3 / 4, MATERIA2, DUNGEONQ1, COLLECT1A, JOURNEY1, NAMES2, LEADER2, FOLD11, BALROAD18b, HPBACK1, FACTIONKIT2, FUN1, ZONEROAD, PLATFORM1, PACKART1, VISUI1, TRANSIT1, EDITMAP1, TESTDEBT12 to 19.
 - Whole suite on GitHub on the same build (run 53081294051): smoke and six of eight parts green; the two failing checks (vfx6, expasync5) were the tests' own, fixed since in the tests and passing. Road Maps 0-40, two seeds: 256 / 267 of 281 in band, 272 / 277 within 10, none beyond 20.

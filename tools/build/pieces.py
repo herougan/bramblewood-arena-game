@@ -114,7 +114,7 @@ def words(texts, tables, start):
     js = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
     tables["cards"]["CARD_DEFS_BASELINE"] = js(cards)
     rest = {k: v for k, v in texts.items() if k not in first}
-    return js(first), "Object.assign(BW_TEXT,JSON.parse(%s));\nwindow.__BW_WORDS=JSON.parse(%s);\nif(typeof bwWordsApply==='function')bwWordsApply();\n__bwLateIn.words=1;\n" % (_js_string(js(rest)), _js_string(js(out)))
+    return js(first), "Object.assign(BW_TEXT,JSON.parse(%s));\nwindow.__BW_WORDS=JSON.parse(%s);\nif(typeof bwWordsApply==='function')try{bwWordsApply()}catch(e){}\n__bwLateIn.words=1;\n" % (_js_string(js(rest)), _js_string(js(out)))
 
 def packs(packs, start, asset):
     """2026-12-31 (package OPT15): each language pack in two files. First: the rows whose English stands in the start's files or texts (every three words
