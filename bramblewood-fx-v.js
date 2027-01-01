@@ -3236,7 +3236,7 @@ function v3Buff(W, H, s, a, h){ const L = [a && [a, h ? .27 : .5, ['#fffbe0', '#
     if(t < 3) for(let i = 0; i < W*(two ? .5 : 1); i++) for(let j = 0; j < 4 - t; j++) p((x > .6 ? W/2 : 0) + i, H - 1 - j, `rgba(${col === L[0][2] && a ? '255,192,46' : '255,95,95'},${.9 - j*.22})`);
     for(let c = 0; c < n; c++){ const y = H*[.86, .66, .46, .3, .18, .08, 0][t] + c*gap; for(let i = -A - 1; i <= A + 1; i++){ const d = Math.abs(i), rim = d > A, y0 = Math.round(y + d*.8); for(let q = -1; q <= th; q++){ if(t > 4 && (i + q + t) % (t > 5 ? 3 : 2)) continue; p(cx + i, y0 + q, rim || q < 0 || q === th ? VR_RIM : col[q === 0 ? 0 : q === th - 1 ? 2 : 1]); } } } })); }
 M.statUp = (el, o)=>{ o = o || {}; const a = o.atk > 0 ? v3K(o.atk) : 0, h = o.hp > 0 ? v3K(o.hp) : 0; return a || h ? artFilm(el, o, 'up' + a + h, (W, H, s)=> v3Buff(W, H, s, a, h), [40, 50, 60, 80, 90, 70, 60]) : 0; };
-// back from the dead: dark earth, two eyes open in it, light climbs from the foot and the unit jumps up; it comes down with its weight (w 0-3, as a landing)
+// back from the dead: dark earth, two eyes open in it, light climbs from the foot and the unit jumps up; it comes down with its weight (w 0-3, as a landing; lands: it is arriving and lands by itself)
 function v3Arise(W, H, s){ const rn = vrRnd(s), E = ['#1a100c', '#2c1c12', '#3a2617'], M0 = Array.from({length: 9}, ()=> ({x: rn()*W, d: rn()*2, v: 2 + rn()*2})), ey = Math.round(H*.34), ex = Math.round(W*.14);
   return v3Film(W, H, 8, (t, p)=>{ const top = [H + 2, H + 2, H + 2, H*.72, H*.4, H*.08, -3, -3][t];
     for(let y = 0; y < H; y++) for(let x = 0; x < W; x++){ const z = vrNoise(x, y), e = top + Math.round(Math.sin(x*.9 + t*2)*1.2); if(y < e - 3) p(x, y, E[z < .5 ? 0 : z < .85 ? 1 : 2]); else if(y < e) p(x, y, '#ffb52e'); else if(y < e + 2) p(x, y, '#fffbe0'); else if(t > 2 && t < 6 && (x + y) % 2 && y < e + 7) p(x, y, '#ffe38a'); }
@@ -3244,5 +3244,5 @@ function v3Arise(W, H, s){ const rn = vrRnd(s), E = ['#1a100c', '#2c1c12', '#3a2
     if(t > 2) M0.forEach((m, i)=>{ const y = H - (t - 2 - m.d*.4)*m.v*H/12; if(t === 7 && i % 2) return; p(m.x, y, '#fffbe0'); p(m.x, y + 1, '#ffc93c'); }); }); }
 M.arise = (el, o)=>{ o = o || {}; const sp = speedOf(o), ms = [50, 90, 50, 60, 60, 60, 70, 60]; if(!artFilm(el, o, 'arise', v3Arise, ms)) return 0; const t = tileOf(el), lift = 5 + 3*(o.w || 0);
   if(t.animate) t.animate([{translate: '0 0', scale: '1 1'}, {translate: '0 2px', scale: '1.05 .93', offset: .38, easing: 'cubic-bezier(.2,.8,.4,1)'}, {translate: `0 ${-lift}px`, scale: '.97 1.05', offset: .68, easing: 'cubic-bezier(.6,0,.9,.5)'}, {translate: '0 0', scale: '1.05 .95', offset: .88}, {translate: '0 0', scale: '1 1'}], {duration: 560/sp});
-  later(()=>{ if(el.isConnected) M.land(el, {w: o.w, ground: o.ground, level: 'low', speed: o.speed}); }, 490/sp); return 1; };
+  if(!o.lands) later(()=>{ if(el.isConnected) M.land(el, {w: o.w, ground: o.ground, level: 'low', speed: o.speed}); }, 490/sp); return 1; };
 })(typeof window !== 'undefined' ? window : globalThis);

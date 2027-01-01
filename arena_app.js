@@ -62406,7 +62406,7 @@ function cd1StopMs(dmg, kill){ const d = dmg || 0; return (d >= 8 ? Math.min(150
 // VFXRUN1: one of FX.V's section 18 looks, or 0 (Effects None, reduced motion, a hidden tab, the late file not in yet): the caller then keeps the plain look
 function vrLook(k, el, o){ try{ const V = window.FX && FX.V; return el && V && V[k] && !document.hidden && fxAtLeast('low') && !reducedMotion() ? V[k](el, Object.assign({level: fxLevel(), speed: vfx7Speed()}, o)) : 0; }catch(e){ return 0; } }
 const v3Has = ()=> !!(window.FX && FX.V && FX.V.shieldPix); // VFXRUN3: its looks are in, the older soft ones step aside (they stay for the moment before the effect files have loaded)
-function v3Arise(el, c){ return vrLook('arise', el, {w: vrWeight(c && (c.maxHp || c.hp) || 0), ground: vrGround()}); }
+function v3Arise(el, c, lands){ return vrLook('arise', el, {lands, w: vrWeight(c && (c.maxHp || c.hp) || 0), ground: vrGround()}); }
 // 1 when the blow is a slam: a bigger number and the field's kick (the stop and the flash are every blow's: vrBlow)
 function cd1Slam(ev, el, kill){
   if(!el || !cd1IsSlam(ev, kill)) return 0;
@@ -63806,7 +63806,7 @@ function renderVfxForEvent(ev){
   // that changed slot, including this one — so this just needs its own light cue.
   if(ev.type==='collapseIn'){ SoundKit.shift(); }
   if(ev.type==='spawn' && ev.kind==='bloom'){ try{ bloomCopyVfx(ev.nearUid, ev.uids && ev.uids[0]); }catch(e){} } // BL (2026-10-23): the copy blooms in (no summon portal)
-  if(ev.type==='spawn' && ev.kind==='revive' && !(ev.fossil && fx1206Draws())) (ev.uids || []).forEach((u, i)=> setTimeout(()=>{ if(v3Arise(boardCardEl(u), currentCardByUid(u))) try{ SoundKit.growthSwell(); }catch(e){} }, 140 + i*60)); // VFXRUN3: out of the graveyard
+  if(ev.type==='spawn' && ev.kind==='revive' && !(ev.fossil && fx1206Draws())) (ev.uids || []).forEach((u, i)=> setTimeout(()=>{ if(v3Arise(boardCardEl(u), currentCardByUid(u), true)) try{ SoundKit.growthSwell(); }catch(e){} }, 140 + i*60)); // VFXRUN3: out of the graveyard
   if(ev.type==='spawn'){ if(ev.cause==='shieldCall'){ try{ SoundKit.shieldDrop(); }catch(e){} setTimeout(()=>{ const el = boardCardEl(ev.uids && ev.uids[0]); if(el){ try{ if(window.SkillFX && SkillFX.shieldDrop) SkillFX.shieldDrop(el); }catch(e){} try{ floatText(el, '🛡️ Shield Call', 'buff'); }catch(e){} } }, 60); } else if(ev.kind === 'lupus'){} /* EXLUPUS1: its howl comes with its look */ else if(ev.kind === 'bulwark') SoundKit.constructTone(); /* 2026-11-12 (FX6) */ else if(ev.kind === 'brood') SoundKit.silkDrop(); /* 2026-11-13 (FX10) */ else if(ev.kind === 'muster'){ SoundKit.play(); const el = ev.byUid != null && boardCardEl(ev.byUid); if(el) try{ floatText(el, '🎺 ' + TX('ui.act-muster'), 'buff'); }catch(e){} } /* SKILLS3 */ else SoundKit.buzz();
     if(ev.cause === 'onDeathSpawn' && ev.kind !== 'crystal' && ev.kind !== 'relic' && ev.kind !== 'lupus'){ const u0 = (ev.placements && ev.placements[0] && ev.placements[0].uid) != null ? ev.placements[0].uid : (ev.uids || [])[0]; /* FX6: Spawn on death: bugs crawl out of the first token */ if(u0 != null) setTimeout(()=>{ try{ bugCrawlVfx(boardCardEl(u0)); }catch(e){} }, 200); } }
   // Floating-number coverage audit (2026-09-18, "every action that changes a number... should

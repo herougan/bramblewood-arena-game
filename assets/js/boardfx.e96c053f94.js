@@ -3054,5 +3054,5 @@ function v3Arise(W, H, s){ const rn = vrRnd(s), E = ['#1a100c', '#2c1c12', '#3a2
     if(t > 2) M0.forEach((m, i)=>{ const y = H - (t - 2 - m.d*.4)*m.v*H/12; if(t === 7 && i % 2) return; p(m.x, y, '#fffbe0'); p(m.x, y + 1, '#ffc93c'); }); }); }
 M.arise = (el, o)=>{ o = o || {}; const sp = speedOf(o), ms = [50, 90, 50, 60, 60, 60, 70, 60]; if(!artFilm(el, o, 'arise', v3Arise, ms)) return 0; const t = tileOf(el), lift = 5 + 3*(o.w || 0);
   if(t.animate) t.animate([{translate: '0 0', scale: '1 1'}, {translate: '0 2px', scale: '1.05 .93', offset: .38, easing: 'cubic-bezier(.2,.8,.4,1)'}, {translate: `0 ${-lift}px`, scale: '.97 1.05', offset: .68, easing: 'cubic-bezier(.6,0,.9,.5)'}, {translate: '0 0', scale: '1.05 .95', offset: .88}, {translate: '0 0', scale: '1 1'}], {duration: 560/sp});
-  later(()=>{ if(el.isConnected) M.land(el, {w: o.w, ground: o.ground, level: 'low', speed: o.speed}); }, 490/sp); return 1; };
+  if(!o.lands) later(()=>{ if(el.isConnected) M.land(el, {w: o.w, ground: o.ground, level: 'low', speed: o.speed}); }, 490/sp); return 1; };
 })(typeof window !== 'undefined' ? window : globalThis);
