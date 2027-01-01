@@ -7866,7 +7866,7 @@
  "When it becomes Ready: your most hurt ally eats {n} Berries and heals {n}.": "Cuando queda Listo: tu aliado más herido come {n} Bayas y se cura {n}.",
  "Injury: deadly": "Herida: mortal",
  "deadly": "mortal",
- "Its Injury may kill it as you play it. Then its skills on arrival are lost; what it does when it dies still happens.": "Su Herida puede matarla al jugarla. Entonces pierde sus efectos de llegada; lo que hace al morir sí ocurre.",
+ "Deadly Injury may kill it as you play it: no arrival skills, but its death skills still work.": "Su Herida puede matarla al jugarla. Entonces pierde sus efectos de llegada; lo que hace al morir sí ocurre.",
  "When you play it, it takes {n} damage, even if that kills it.": "Al jugarla, recibe {n} de daño, aunque eso la mate.",
  "Dies when you play it": "Muere al jugarla",
  "As it dies, {name} strikes {target} for {n}.": "Al morir, {name} golpea a {target}: {n}.",

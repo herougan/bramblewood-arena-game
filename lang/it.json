@@ -7867,7 +7867,7 @@
  "When it becomes Ready: your most hurt ally eats {n} Berries and heals {n}.": "Quando diventa Pronto: il tuo alleato più ferito mangia {n} Bacche e si cura di {n}.",
  "Injury: deadly": "Ferita: mortale",
  "deadly": "mortale",
- "Its Injury may kill it as you play it. Then its skills on arrival are lost; what it does when it dies still happens.": "La sua Ferita può ucciderla quando la giochi. Allora perde gli effetti d’arrivo; ciò che fa morendo avviene.",
+ "Deadly Injury may kill it as you play it: no arrival skills, but its death skills still work.": "La sua Ferita può ucciderla quando la giochi. Allora perde gli effetti d’arrivo; ciò che fa morendo avviene.",
  "When you play it, it takes {n} damage, even if that kills it.": "Quando la giochi, subisce {n} danni, anche se ne muore.",
  "Dies when you play it": "Muore quando la giochi",
  "As it dies, {name} strikes {target} for {n}.": "Morendo, {name} colpisce {target}: {n}.",

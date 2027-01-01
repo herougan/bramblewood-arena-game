@@ -365,6 +365,24 @@
    ],
    "source": "Keen Eye text (True Sight)"
   },
+  "revenge": {
+   "counters": [
+    {
+     "skill": "nullify",
+     "why": "Nullify: a unit it kills strikes no last blow."
+    }
+   ],
+   "source": "bramblewood-engine.js removeDeadCardsPass (nulled)"
+  },
+  "lupus": {
+   "counters": [
+    {
+     "skill": "nullify",
+     "why": "Nullify: a unit it kills does not turn into the wolf."
+    }
+   ],
+   "source": "bramblewood-engine.js removeDeadCardsPass (nulled)"
+  },
   "counterattack": {
    "counters": [
     {

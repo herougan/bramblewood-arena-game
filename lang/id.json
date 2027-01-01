@@ -7867,7 +7867,7 @@
  "When it becomes Ready: your most hurt ally eats {n} Berries and heals {n}.": "Saat menjadi Siap: sekutumu yang paling terluka memakan {n} Beri dan pulih {n}.",
  "Injury: deadly": "Cedera: mematikan",
  "deadly": "mematikan",
- "Its Injury may kill it as you play it. Then its skills on arrival are lost; what it does when it dies still happens.": "Cederanya bisa membunuhnya saat dimainkan. Efek kedatangannya hilang; yang ia lakukan saat mati tetap terjadi.",
+ "Deadly Injury may kill it as you play it: no arrival skills, but its death skills still work.": "Cederanya bisa membunuhnya saat dimainkan. Efek kedatangannya hilang; yang ia lakukan saat mati tetap terjadi.",
  "When you play it, it takes {n} damage, even if that kills it.": "Saat dimainkan, ia menerima {n} kerusakan, meski itu membunuhnya.",
  "Dies when you play it": "Mati saat dimainkan",
  "As it dies, {name} strikes {target} for {n}.": "Saat mati, {name} memukul {target}: {n}.",

@@ -86,7 +86,7 @@ ok(/sk1Patch\(PASSIVE_DEFS, 'healing', \{hidden:true, retired:true,/.test(app) &
 ok(/sk1Patch\(ACTION_DEFS, 'heal', \{label:TX\('ui\.eng52-act-nurse'\), fields:\['amount'\]/.test(app) && /case 'heal': doText = TX\('ui\.eng52-act-nurse-text'/.test(app), '2. the action reads Nurse N (no target fields)');
 ok(/ev\.cause === 'nurse' \|\| ev\.cause === 'nursing'\) return \{cls:'heal', text:TX\('ui\.eng52-log-nurse'/.test(app), '2. the log says nursed');
 ok(/grant:\{nursing:1\}, +sig:'Nursing 1'/.test(app), '2. Open Meadow grants Nursing 1 (was Heal 1)');
-const texts = R('bramblewood-texts.js'), KEYS = ['ui.skn-nursing', 'ui.sk-nursing', 'ui.sk-nursing-codex', 'ui.eng52-act-nurse', 'ui.eng52-act-nurse-desc', 'ui.eng52-act-nurse-text', 'ui.eng52-log-nurse', 'ui.eng52-chip-nursing'];
+const texts = R('bramblewood-texts.js'), KEYS = ['ui.skn-nursing', 'ui.sk-nursing', 'ui.sk-nursing-codex', 'ui.eng52-act-nurse', 'ui.eng52-act-nurse-desc', 'ui.eng52-act-nurse-text', 'ui.eng52-log-nurse'] /* NOTES1 (2027-01-01): the chip reads the skill's own line (n1Line) */;
 const en = {}; KEYS.forEach(k=>{ const m = texts.match(new RegExp('"' + k.replace(/[.-]/g, '\\$&') + '": "([^"]*)"')); en[k] = m && m[1]; });
 ok(KEYS.every(k=> en[k]), '2. the TX keys: ' + KEYS.filter(k=> !en[k]).join(', '));
 ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'].forEach(c=>{ const pk = JSON.parse(R('lang/' + c + '.json')); const miss = KEYS.filter(k=> en[k] && !pk[en[k].replace(/^[^\w{]+/u, '')] && !pk[en[k]]); ok(!miss.length, `2. ${c}: every ENG52 text translated (${miss.join(', ')})`); });

@@ -7868,7 +7868,7 @@
  "When it becomes Ready: your most hurt ally eats {n} Berries and heals {n}.": "தயாரானதும்: உங்கள் மிகவும் காயமடைந்த கூட்டாளி {n} பெர்ரிகளை உண்டு {n} குணமடையும்.",
  "Injury: deadly": "காயம்: உயிர்க்கொல்லி",
  "deadly": "உயிர்க்கொல்லி",
- "Its Injury may kill it as you play it. Then its skills on arrival are lost; what it does when it dies still happens.": "நீங்கள் ஆடும்போது அதன் காயம் அதைக் கொல்லலாம். அப்போது வருகைத் திறன்கள் இழக்கப்படும்; இறக்கும்போது செய்வது நடக்கும்.",
+ "Deadly Injury may kill it as you play it: no arrival skills, but its death skills still work.": "நீங்கள் ஆடும்போது அதன் காயம் அதைக் கொல்லலாம். அப்போது வருகைத் திறன்கள் இழக்கப்படும்; இறக்கும்போது செய்வது நடக்கும்.",
  "When you play it, it takes {n} damage, even if that kills it.": "நீங்கள் ஆடும்போது {n} சேதம் பெறும், அதனால் இறந்தாலும் சரி.",
  "Dies when you play it": "ஆடினால் இறந்துவிடும்",
  "As it dies, {name} strikes {target} for {n}.": "இறக்கும்போது {name}, {target} ஐ {n} தாக்கியது.",

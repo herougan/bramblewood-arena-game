@@ -633,7 +633,7 @@
    "todayRule": "Pack 3: first map list on Maps 14-20, plus pack-extras \"3\" (empty)",
    "zone": "C",
    "current": {
-    "count": 87,
+    "count": 88,
     "cards": [
      "acacia-giraffe",
      "antlion-pit",
@@ -715,6 +715,7 @@
      "snapgun-shrimp",
      "stoat-cutthroat",
      "stoneheart-golem",
+     "supernova-jelly",
      "swordfish-spearman",
      "tidefolk-harpooner",
      "tsetse-drainer",
@@ -967,7 +968,7 @@
    "todayRule": "PACKFAC1 (2026-12-16): pool 97 = every card of Packs 1-5 plus the 8 Hamper cards (pool 98); 5 cards, 135 Maple Leaves, Pack 6 odds; sold and shown first once Map 41 is cleared",
    "zone": null,
    "current": {
-    "count": 415,
+    "count": 416,
     "cards": [
      "acacia-giraffe",
      "acorn-pelter-squirrel",
@@ -1339,6 +1340,7 @@
      "stoneheart-golem",
      "subterraneaner",
      "sulfur-cinder-moth",
+     "supernova-jelly",
      "swamp-alligator",
      "swamp-rabbit",
      "swarm-matriarch",
@@ -1390,7 +1392,7 @@
     "add": [],
     "remove": []
    },
-   "proposedCount": 415
+   "proposedCount": 416
   },
   "pack4": {
    "kind": "unsold",
@@ -2276,9 +2278,9 @@
   "sourcesToday": {
    "faction": 85,
    "skirmish-unique": 154,
-   "pack": 398,
+   "pack": 399,
    "base": 24,
-   "none": 201,
+   "none": 200,
    "reward": 16,
    "pack-unique": 25,
    "special": 45,
@@ -2314,7 +2316,7 @@
     "proposed": 71
    },
    "gold": {
-    "now": 87,
+    "now": 88,
     "inProposedZone": 71,
     "add": 13,
     "remove": 1,
@@ -2329,11 +2331,11 @@
     "proposed": 10
    },
    "world1": {
-    "now": 415,
+    "now": 416,
     "add": 0,
     "remove": 0,
     "movedIn": 0,
-    "proposed": 415
+    "proposed": 416
    },
    "pack4": {
     "now": 98,
@@ -2439,7 +2441,7 @@
     "takin",
     "giant-otter"
    ],
-   "onNoList": "147 cards (ids under sources, flag \"unobtainable: on no map list\")",
+   "onNoList": "146 cards (ids under sources, flag \"unobtainable: on no map list\")",
    "afterProposal": 173
   },
   "skirmishUniqueInPack": {
@@ -5555,6 +5557,7 @@
    "where": [
     "pack:silver",
     "pack:world1",
+    "list:mg@8",
     "list:m8@7",
     "list:mh@10",
     "list:m11@40",
@@ -5566,6 +5569,7 @@
     "source": "pack",
     "where": [
      "pack:bronze",
+     "list:mg@8",
      "list:m8@7",
      "list:mh@10",
      "list:m11@40",
@@ -9405,9 +9409,15 @@
    "awaitingSource": true
   },
   "supernova-jelly": {
-   "source": "none",
-   "where": [],
-   "flag": "unobtainable: on no map list"
+   "source": "pack",
+   "where": [
+    "pack:gold",
+    "pack:world1"
+   ],
+   "proposed": {
+    "source": "none",
+    "where": []
+   }
   },
   "geode-scorpion": {
    "source": "pack",

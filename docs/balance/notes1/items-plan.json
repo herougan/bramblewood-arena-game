@@ -1,0 +1,9 @@
+[
+ "T:onAllyStruck>heal {\"on\":\"onAllyStruck\",\"do\":\"heal\",\"amount\":2}",
+ "delivery={\"v\":3,\"res\":\"berry\"}",
+ "injured={\"v\":4,\"deadly\":true}",
+ "nova=5",
+ "nursing={\"v\":1,\"berries\":2}",
+ "nursing={\"v\":1,\"who\":\"all\"}",
+ "revenge"
+]

@@ -971,8 +971,9 @@ PASSIVE_DEFS.push(
   {key:'revenge', category:'passive', label:TX('ui.skn-revenge'), kind:'boolean', desc:()=> TX('ui.sk-revenge'), codexNote:TX('ui.sk-revenge-codex')},
   {key:'nursingWho', category:'passive', label:TX('ui.n1-nursing-all-name'), kind:'select', selectOptions:()=> [{value:'all', label:TX('ui.n1-nursing-all-name')}], desc:()=> TX('ui.n1-nursing-all-tip')},
   {key:'nursingBerries', category:'passive', label:TX('ui.n1-nursing-berries-name'), kind:'number', min:1, defaultValue:3, desc:v=> TX('ui.sk-nursing-berries', {b: numOr(v, 3), m: N1_UI.boost})},
-  {key:'injuredDeadly', category:'passive', label:TX('ui.n1-deadly-name'), kind:'boolean', desc:()=> TX('ui.n1-deadly-short'), codexNote:TX('ui.n1-deadly-tip')});;
-Object.assign(SKILL_ICON, {revenge:'⚰️', nursingWho:'🍼', nursingBerries:'🫐', injuredDeadly:'🩹'});;
+  {key:'injuredDeadly', category:'passive', label:TX('ui.n1-deadly-name'), kind:'boolean', desc:()=> TX('ui.n1-deadly-short')});;
+sk1Patch(PASSIVE_DEFS, 'injured', {codexNote:TX('ui.n1-deadly-tip')});;
+Object.assign(SKILL_ICON, {revenge:'⚰️', nursingWho:'🍼', nursingBerries:'🍼', injuredDeadly:'🩹'});;
 sk1Patch(PASSIVE_DEFS, 'mimic', {category:'passive', label:TX('ui.skn-mimic'), kind:'boolean', desc:()=> TX('ui.sk-mimic')});;
 Object.assign(SKILL_ICON, {mimic:'🪞'});;
 sk1Patch(PASSIVE_DEFS, 'evolute', {category:'passive', label:TX('ui.skn-evolute'), kind:'boolean', mechLineGate:'evolution', desc:()=> TX('ui.sk-evolute')});;
@@ -3945,6 +3946,7 @@ const EDIT1_OPTION_ICON = {archerStyle:'🎨'};;
 const ZEIT_TWIN = {diurnal:'diurnalGrant', nocturnal:'nocturnalGrant', tide:'tideGrant', crepuscular:'crepuscularGrant', rainrunner:'rainrunnerGrant', loyal:'loyalGrant', usurper:'usurperGrant', stem:'stemGrant'  , king:'kinglyGrant'  , liege:'liegeGrant'  , timbered:'timberedGrant', bedrock:'bedrockGrant', forged:'forgedGrant', lastStand:'lastStandGrant'  };;
 const ZEIT_TWIN_BACK = {diurnalGrant:'diurnal', nocturnalGrant:'nocturnal', tideGrant:'tide', crepuscularGrant:'crepuscular', rainrunnerGrant:'rainrunner', loyalGrant:'loyal', usurperGrant:'usurper', stemGrant:'stem', kinglyGrant:'king', liegeGrant:'liege', timberedGrant:'timbered', bedrockGrant:'bedrock', forgedGrant:'forged', lastStandGrant:'lastStand'  };;
 const CONTEXT_ROW_KINDS = new Set(['grant', 'grant2', 'transform', 'ritual']);;
+const N1_BOXES = {nursing: [['nursingWho', ()=> TX('ui.n1-all'), 'all'], ['nursingBerries', ()=> TX('ui.e22-res-berry'), null]], injured: [['injuredDeadly', ()=> TX('ui.n1-deadly'), true]]};;
 const FILTERABLE_TRIGGERS = ['onAllySpawn','onEnemySpawn','onColumnSpawn','onAllyDie','onAllyHealed','onHealed','onAllyPlayed','onEnemyPlayed','onAllyReady','onEnemyReady','onMove'];;
 let matchState = null;;
 let matchHistoryList = null;;
@@ -9010,7 +9012,7 @@ const ENG25_EVERGREEN = new Set(['converge', 'moonpull', 'earthquake', 'tornado'
 [PASSIVE_DEFS, SKILL_DEFS].forEach(list=> list.forEach(d=>{ if(d && d.category === 'evergreen' && !ENG25_EVERGREEN.has(d.key)) d.category = 'passive'; }));;
 SKILL_DEFS.forEach(d=>{ if(!d || !/Grant$/.test(d.key)) return; const plain = d.key.replace(/Grant$/, '');
   if(ZEIT_TWIN[plain] || ZEIT_TWIN_BACK[d.key] || !SKILL_DEFS.some(x=> x.key === plain)) return; ZEIT_TWIN[plain] = d.key; ZEIT_TWIN_BACK[d.key] = plain; });;
-const ENG35_RIDER_KEYS = new Set(Object.keys(EN6_BRAMBLE_APP).concat(Object.keys(EN7_TIP_APP)));;
+const ENG35_RIDER_KEYS = new Set(Object.keys(EN6_BRAMBLE_APP).concat(Object.keys(EN7_TIP_APP), ['deliveryRes'], ...Object.values(N1_BOXES).map(l=> l.map(x=> x[0]))));;
 [PASSIVE_DEFS, SKILL_DEFS].forEach(list=> list.forEach(d=>{ if(d && ENG35_RIDER_KEYS.has(d.key)){ d.hidden = true; d.eng35Rider = true; d.get = ()=> undefined; } }));; skillBookSeen._sp = null;;
 { const sapText0 = SKILL_TEXT.sap, sapNum = v=> typeof v === 'number' && v > 0;
   SKILL_TEXT.sap = (v, n, e)=> sapNum(v) ? TX('ui.eng35-leech-n-short', {n: v}) : sapText0(v, n, e);

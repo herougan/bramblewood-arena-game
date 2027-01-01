@@ -2042,7 +2042,7 @@ PASSIVE_DEFS.push(
   {key:'revenge', category:'passive', label:TX('ui.skn-revenge'), kind:'boolean', desc:()=> TX('ui.sk-revenge'), codexNote:TX('ui.sk-revenge-codex')},
   {key:'nursingWho', category:'passive', label:TX('ui.n1-nursing-all-name'), kind:'select', selectOptions:()=> [{value:'all', label:TX('ui.n1-nursing-all-name')}], desc:()=> TX('ui.n1-nursing-all-tip')},
   {key:'nursingBerries', category:'passive', label:TX('ui.n1-nursing-berries-name'), kind:'number', min:1, defaultValue:3, desc:v=> TX('ui.sk-nursing-berries', {b: numOr(v, 3), m: N1_UI.boost})},
-  {key:'injuredDeadly', category:'passive', label:TX('ui.n1-deadly-name'), kind:'boolean', desc:()=> TX('ui.n1-deadly-short'), codexNote:TX('ui.n1-deadly-tip')});
+  {key:'injuredDeadly', category:'passive', label:TX('ui.n1-deadly-name'), kind:'boolean', desc:()=> TX('ui.n1-deadly-short')});
 const N1_PARAM_KEYS = new Set(['nursingWho', 'nursingBerries', 'injuredDeadly']);
 function n1Head(k, v, e){ const n = k === 'nursing' ? numOr(v, 2) : numOr(v, 1);
   if(k === 'nursing' && e && (e.nursingWho === 'all' || e.nursingBerries)) return [`${TX('ui.skn-nursing')} ${n}`, e.nursingWho === 'all' ? TX('ui.n1-all') : '', e.nursingBerries ? TX('ui.n1-berries', {n: numOr(e.nursingBerries, 3)}) : ''].filter(Boolean).join(' – ');
@@ -2051,7 +2051,8 @@ function n1Line(k, v, e){ const n = k === 'nursing' ? numOr(v, 2) : numOr(v, 1);
   return k === 'injured' ? TX(e && e.injuredDeadly ? 'ui.sk-injured-deadly' : 'ui.sk-injured', {n})
     : TX(e && e.nursingWho === 'all' ? 'ui.sk-nursing-all' : 'ui.sk-nursing', {n}) + (e && e.nursingBerries ? ' ' + TX('ui.sk-nursing-berries', {b: numOr(e.nursingBerries, 3), m: N1_UI.boost}) : ''); }
 function n1Dies(def){ const e = (def && def.effects) || {}; return !!(e.injuredDeadly && numOr(e.injured, 1) >= (Number(def.health) || 0)); } // it dies as it is played
-Object.assign(SKILL_ICON, {revenge:'⚰️', nursingWho:'🍼', nursingBerries:'🫐', injuredDeadly:'🩹'});
+sk1Patch(PASSIVE_DEFS, 'injured', {codexNote:TX('ui.n1-deadly-tip')}); // the Codex says what "deadly" means under Injury
+Object.assign(SKILL_ICON, {revenge:'⚰️', nursingWho:'🍼', nursingBerries:'🍼', injuredDeadly:'🩹'});
 // Package MT (2026-10-21, owner 16:33, B15): Mimic (Mirrorhide Mutant's, in place of Twin): when it enters play it becomes a copy of a
 // random ally (its skills, the higher of each stat). The rule is in bramblewood-engine.js (mimicOnArrive); its S is 5 (owner-set).
 sk1Patch(PASSIVE_DEFS, 'mimic', {category:'passive', label:TX('ui.skn-mimic'), kind:'boolean', desc:()=> TX('ui.sk-mimic')});
@@ -14452,6 +14453,7 @@ function renderEditorInner(){
     overlay.querySelectorAll('#skillRows [data-bl2add]').forEach(b=> b.addEventListener('click', ()=>{ const {r, rowEl} = bl2Row(b); if(!r) return; r.value = bloom2AddCond(bloom2ReadRow(rowEl)); renderEditor(); }));
     overlay.querySelectorAll('#skillRows [data-bl2rm]').forEach(b=> b.addEventListener('click', ()=>{ const {r, rowEl} = bl2Row(b); if(!r) return; r.value = bloom2RemoveCond(bloom2ReadRow(rowEl), Number(b.getAttribute('data-j'))); renderEditor(); })); }
   overlay.querySelectorAll('#skillRows [data-sk="eng39bramble"], #evergreenRows [data-sk="eng39bramble"]').forEach(b=> b.addEventListener('change', ()=>{ const r = c._skillRows[Number(b.getAttribute('data-i'))]; if(r) r.bramble = b.checked; })); // ENG39 (ENG35-4): the Bramble box survives a redraw
+  overlay.querySelectorAll('#skillRows [data-n1p]').forEach(b=> b.addEventListener('change', ()=>{ const r = (c._skillRows || [])[Number(b.getAttribute('data-i'))]; if(r) (r.n1 = r.n1 || {})[b.getAttribute('data-n1p')] = n1BoxValue(b); })); // NOTES1: so do Nursing's and Injury's
   // Live "Resist Cold" readout (2026-09-16): updates in place on every change of a select-kind
   // row's value, no full re-render needed — cheap DOM text swap.
   overlay.querySelectorAll('#skillRows select[data-sk="val"], #evergreenRows select[data-sk="val"]').forEach(sel=> sel.addEventListener('change', ()=>{
@@ -14680,6 +14682,12 @@ function eng39KindSelectHTML(row, i){
   if(opts.length < 2) return '';
   return `<label class="sk-twin">${escapeHtml(TX('ui.eng39-version'))} <select data-sk="twin" class="em-sel" data-i="${i}" aria-label="${escapeAttr(TX('ui.eng39-version'))}">${opts.map(o=> `<option class="em-${emStateOf(o.key, true)}" value="${escapeAttr(o.key)}" ${row.key === o.key ? 'selected' : ''}>${escapeHtml(o.text)}</option>`).join('')}</select></label>`;
 }
+// NOTES1 (2027-01-02): Nursing's and Injury's parameters sit on their skill's own row (one skill, one row): every ally, Berries; deadly. [effects key, label, the value a tick gives; null: a number]
+const N1_BOXES = {nursing: [['nursingWho', ()=> TX('ui.n1-all'), 'all'], ['nursingBerries', ()=> TX('ui.e22-res-berry'), null]], injured: [['injuredDeadly', ()=> TX('ui.n1-deadly'), true]]};
+function n1BoxesHTML(row, i){ const c = (typeof editingCard !== 'undefined' && editingCard) || {}, src = (row.lv != null ? (c.levelSkills || {})[row.lv] : c.effects) || {};
+  return (N1_BOXES[row.key] || []).map(([k, label, on])=>{ const v = row.n1 && k in row.n1 ? row.n1[k] : src[k], l = escapeHtml(label());
+    return `<label class="sk-twin">${on === null ? `${l} <input type="number" min="0" class="w-52" data-n1p="${k}" data-i="${i}" value="${v ? numOr(v, 3) : 0}" aria-label="${l}">` : `<input type="checkbox" data-n1p="${k}" data-i="${i}" ${v ? 'checked' : ''} aria-label="${l}"> ${l}`}</label>`; }).join(''); }
+function n1BoxValue(el){ const k = el.getAttribute('data-n1p'), b = Object.values(N1_BOXES).flat().find(x=> x[0] === k); return !b ? undefined : b[2] === null ? Math.max(0, Math.round(Number(el.value)) || 0) || undefined : el.checked ? b[2] : undefined; }
 // ENG39 (owner 2026-11-09 23:05 on ENG35-4: "Bramble can be a parameter (same 'level' as fire/poison etc)"): a shot row (Arrow, Fire Arrow, Fire Bolt:
 // the shots with a – bramble rider, EN6_BRAMBLE_APP) shows a Bramble box; ticked, the shot aims at the enemy bramble ("arrow": {"v": 2, "bramble": true},
 // beside its type). Saved as the shot's bramble part (arrowBramble ...), as before; unticked removes it. Balloon Archer keeps it.
@@ -14798,7 +14806,7 @@ function skillRowHTML(row,i,categoryFilter,mechLine){
   return `<div class="skill-row" title="${escapeAttr(s.desc(descArg, row.n))}">
     <select data-sk="key" class="em-sel is-${emStateOf(row.key)}" data-i="${i}">${emOptions(keyPickerPool, row.key, x=> x.key, x=> (SKILL_ICON[x.key] || EDIT1_OPTION_ICON[x.key] || '•') + ' ' + x.label)}</select>
     ${twinOf ? (()=>{ const plain = ZEIT_TWIN[row.key] ? row.key : twinOf, adv = ZEIT_TWIN[plain];
-      return `<label class="sk-twin">Gives <select data-sk="twin" data-i="${i}" aria-label="What it gives"><option value="${plain}" ${row.key===plain?'selected':''}>${plain === 'tide' ? 'Tide bonus' : plain === 'king' ? escapeHtml(TX('ui.kingly-default-opt')) /* TR */ : 'Stat bonus'}</option><option value="${adv}" ${row.key===adv?'selected':''}>Skills</option></select></label>`; })() : ''}${eng39KindSelectHTML(row, i)}${eng39BrambleBoxHTML(row, i)}
+      return `<label class="sk-twin">Gives <select data-sk="twin" data-i="${i}" aria-label="What it gives"><option value="${plain}" ${row.key===plain?'selected':''}>${plain === 'tide' ? 'Tide bonus' : plain === 'king' ? escapeHtml(TX('ui.kingly-default-opt')) /* TR */ : 'Stat bonus'}</option><option value="${adv}" ${row.key===adv?'selected':''}>Skills</option></select></label>`; })() : ''}${eng39KindSelectHTML(row, i)}${eng39BrambleBoxHTML(row, i)}${n1BoxesHTML(row, i)}
     ${oneOffTagHTML(s)}${valueHtml}
     ${liveReadout}
     ${'' /* 2026-10-13 (user: "In the future, i want to be able to add skills at different levels. To not clump up the UI, just have a + button per row"): a row can arrive at a level; ＋ adds a row for the same skill one level up */}
@@ -14989,7 +14997,7 @@ function triggerPreviewText(t){
     case 'positionBeam': doText = TX('ui.act-position-beam-desc', {n: amt}); break; // 2026-10-19 (package EE)
     case 'exile': doText = who==='self' ? `exile itself instead of going to the graveyard` : `instantly exile ${whoTarget} to the Removal Zone`; break;
     case 'swapPositions': doText = `swap two random enemy units' positions`; break;
-    case 'heal': doText = t.on === 'onAllyStruck' ? TX('ui.n1-nurse-struck', {n: amt, k: t.capPerRound || 2}) : TX('ui.eng52-act-nurse-text', {n: amt}); break; // ENG52 (2026-11-18, owner 21:06): Nurse N, a random hurt ally (was: heal a chosen target, itself by default)
+    case 'heal': doText = TX('ui.eng52-act-nurse-text', {n: amt}); if(t.on === 'onAllyStruck') doText = TX('ui.n1-nurse-struck', {n: amt, k: t.capPerRound || 2}); /* NOTES1 */ break; // ENG52 (2026-11-18, owner 21:06): Nurse N, a random hurt ally (was: heal a chosen target, itself by default)
     case 'shield': doText = giveOf(TX('ui.act-what-shield-n', {n: amt})); break; // 2026-10-14; ENG19's groups: beside, around, all
     case 'mindControl': doText = `take control of a ${t.sub||'random'} enemy unit`; break;
     case 'stunPlayer': doText = `make the enemy player skip ${t.count>1 ? t.count + ' turns' : 'their turn'}`; break;
@@ -15213,6 +15221,8 @@ function readEditorFormIntoCard(draft){ // draft: only the preview beside the fo
       sdef.apply(fx, true);
     }
     { const bb = row.querySelector('[data-sk="eng39bramble"]'), bk = bb && eng39BrambleKeyOf(key); if(bk){ eng39BrambleSet.add(bk); if(bb.checked) fx[bk] = true; else delete fx[bk]; } } // ENG39 (ENG35-4): the Bramble box
+    row.querySelectorAll('[data-n1p]').forEach(b=>{ const k = b.getAttribute('data-n1p'), v = n1BoxValue(b); eng39BrambleSet.add(k); if(v === undefined) delete fx[k]; else fx[k] = v; }); // NOTES1
+    if(key === 'delivery') eng39BrambleSet.add('deliveryRes'); // NOTES1: the row's own resource picker decides it; the old resource must not come back when it says Lumber
   });
   const triggers = [], tlv = [];
   // FIN2-b (2026-10-26, owner: "The card edit - doesn't work anymore"): a trigger keeps the fields the row has no control for
@@ -64005,7 +64015,7 @@ function overlayDelegateChanges(){
     if(i===null) return;
     // live-sync the in-memory model as fields change so add/remove trigger rows keep state
     const idx = Number(i);
-    if(!editingCard.effects.triggers[idx]) return;
+    if(!editingCard || !((editingCard.effects || {}).triggers || [])[idx]) return; // 2027-01-02 (NOTES1): closing the editor while a number field has the focus fires its change with no card open
     const key = e.target.getAttribute('data-t');
     const t = editingCard.effects.triggers[idx];
     if(key==='on') t.on = e.target.value;
@@ -75323,7 +75333,8 @@ SKILL_DEFS.forEach(d=>{ if(!d || !/Grant$/.test(d.key)) return; const plain = d.
 // – bleed: EN6_BRAMBLE_APP, EN7_TIP_APP) are parameters of their shot (canonical/skill-params.json: arrow.bramble / .poison / .bleed), not skills: no
 // "+ Add Skill" entry, no editor row, no Codex entry. A card that has one keeps it (the editor's Save keeps a parameter beside its shot; the card text still
 // reads "Arrow 2 – bramble"). Which cards should drop theirs: decision ENG35-4.
-const ENG35_RIDER_KEYS = new Set(Object.keys(EN6_BRAMBLE_APP).concat(Object.keys(EN7_TIP_APP)));
+// NOTES1 (2027-01-02): + Delivery's resource (picked on the Delivery row; its second row put the old resource back at Save), Nursing's and Injury's parameters (N1_BOXES)
+const ENG35_RIDER_KEYS = new Set(Object.keys(EN6_BRAMBLE_APP).concat(Object.keys(EN7_TIP_APP), ['deliveryRes'], ...Object.values(N1_BOXES).map(l=> l.map(x=> x[0]))));
 [PASSIVE_DEFS, SKILL_DEFS].forEach(list=> list.forEach(d=>{ if(d && ENG35_RIDER_KEYS.has(d.key)){ d.hidden = true; d.eng35Rider = true; d.get = ()=> undefined; } })); skillBookSeen._sp = null; // 2026-12-18 (TESTFIX1218D): the seen-skill split (PERFCODEX2) may have been built before these getters changed; drop it so a rider key is not met by a card that carries it
 // ENG39 (2026-11-09, decision DES2-3 a; docs/design/skill-plan-maps-0-20-2026-11-08.md section 3: "Retire Swift (on no card)"): Swift is Speed {kind: swift};
 // on no card, so it leaves "+ Add Skill" and the Version field (a card or saved deck that has it still reads it). Fights and prices unchanged.

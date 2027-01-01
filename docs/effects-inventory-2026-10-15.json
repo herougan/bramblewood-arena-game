@@ -22787,5 +22787,19 @@
   "trigger": "the first time a map is opened with its boss unlocked (after the travel, title card and story beat)",
   "current": "CSS (.map-boss): a locked boss sits in drifting fog with two red eyes at the top of the trail; on the first open with him unlocked the fog slides off both sides, the eyes light, the name lands. Reduced motion: a fade",
   "inGameHook": "renderConquestSubTab → mapBossWire"
+ },
+ {
+  "id": "sk-lupus",
+  "status": "live",
+  "added": "2027-01-02",
+  "updated": "2027-01-02",
+  "area": "combat-skill",
+  "priority": 3,
+  "themeNotes": "EXLUPUS1. 2027-01-02: the row the Lab entry needed (lab-errors: not an inventory id).",
+  "name": "Curse of Lupus",
+  "trigger": "a unit with the Curse of Lupus dies: a 5/10 wolf takes its place",
+  "current": "SkillFX.lupusTurn; the recorded wolf howls",
+  "inGameHook": "spawn {kind lupus} → SkillFX.lupusTurn",
+  "lab": "w2.js"
  }
 ]

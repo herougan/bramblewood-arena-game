@@ -7867,7 +7867,7 @@
  "When it becomes Ready: your most hurt ally eats {n} Berries and heals {n}.": "進入可行動時：你受傷最重的友軍吃下 {n} 顆漿果，恢復 {n} 點生命。",
  "Injury: deadly": "負傷：致命",
  "deadly": "致命",
- "Its Injury may kill it as you play it. Then its skills on arrival are lost; what it does when it dies still happens.": "打出時可能死於自身的負傷。這時入場技能失效，死亡時的效果照常發生。",
+ "Deadly Injury may kill it as you play it: no arrival skills, but its death skills still work.": "打出時可能死於自身的負傷。這時入場技能失效，死亡時的效果照常發生。",
  "When you play it, it takes {n} damage, even if that kills it.": "從手牌打出時，自身受到 {n} 點傷害，即使因此死亡。",
  "Dies when you play it": "打出即死亡",
  "As it dies, {name} strikes {target} for {n}.": "{name}臨死攻擊{target}，造成 {n} 點傷害。",

@@ -2711,7 +2711,7 @@ function overlayDelegateChanges(){
     const i = e.target.getAttribute('data-i');
     if(i===null) return;
     const idx = Number(i);
-    if(!editingCard.effects.triggers[idx]) return;
+    if(!editingCard || !((editingCard.effects || {}).triggers || [])[idx]) return;
     const key = e.target.getAttribute('data-t');
     const t = editingCard.effects.triggers[idx];
     if(key==='on') t.on = e.target.value;

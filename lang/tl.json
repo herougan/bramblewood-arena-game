@@ -7866,7 +7866,7 @@
  "When it becomes Ready: your most hurt ally eats {n} Berries and heals {n}.": "Pag naging Handa: kakain ng {n} Berry ang pinakasugatan mong kakampi at gagaling ng {n}.",
  "Injury: deadly": "Sugat: nakamamatay",
  "deadly": "nakamamatay",
- "Its Injury may kill it as you play it. Then its skills on arrival are lost; what it does when it dies still happens.": "Maaari itong mamatay sa sarili nitong Sugat kapag nilaro mo. Mawawala ang mga epekto nito sa pagdating; mangyayari pa rin ang ginagawa nito pag namatay.",
+ "Deadly Injury may kill it as you play it: no arrival skills, but its death skills still work.": "Maaari itong mamatay sa sarili nitong Sugat kapag nilaro mo. Mawawala ang mga epekto nito sa pagdating; mangyayari pa rin ang ginagawa nito pag namatay.",
  "When you play it, it takes {n} damage, even if that kills it.": "Kapag nilaro mo, tatanggap ito ng {n} pinsala, kahit ikamatay nito.",
  "Dies when you play it": "Mamamatay pag nilaro mo",
  "As it dies, {name} strikes {target} for {n}.": "Habang namamatay, hinampas ni {name} si {target}: {n}.",

@@ -6194,7 +6194,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.n1-delivery-berry": "When it becomes Ready: your most hurt ally eats {n} Berries and heals {n}.",
   "ui.n1-deadly-name": "Injury: deadly",
   "ui.n1-deadly": "deadly",
-  "ui.n1-deadly-tip": "Its Injury may kill it as you play it. Then its skills on arrival are lost; what it does when it dies still happens.",
+  "ui.n1-deadly-tip": "Deadly Injury may kill it as you play it: no arrival skills, but its death skills still work.",
   "ui.sk-injured-deadly": "When you play it, it takes {n} damage, even if that kills it.",
   "ui.n1-dies": "Dies when you play it",
   "ui.n1-log-revenge": "⚰️ As it dies, {name} strikes {target} for {n}.",

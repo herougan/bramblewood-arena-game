@@ -7867,7 +7867,7 @@
  "When it becomes Ready: your most hurt ally eats {n} Berries and heals {n}.": "準備OKになった時：最も傷ついた味方がベリー{n}個を食べて{n}回復する。",
  "Injury: deadly": "手負い：致命",
  "deadly": "致命",
- "Its Injury may kill it as you play it. Then its skills on arrival are lost; what it does when it dies still happens.": "プレイした時、自分の手負いで倒れることがある。その時は登場時の効果を失うが、倒れた時の効果は起こる。",
+ "Deadly Injury may kill it as you play it: no arrival skills, but its death skills still work.": "プレイした時、自分の手負いで倒れることがある。その時は登場時の効果を失うが、倒れた時の効果は起こる。",
  "When you play it, it takes {n} damage, even if that kills it.": "プレイすると {n} ダメージを受ける。それで倒れることもある。",
  "Dies when you play it": "プレイすると倒れる",
  "As it dies, {name} strikes {target} for {n}.": "{name}が倒れ際に{target}へ{n}ダメージ。",

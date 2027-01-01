@@ -695,6 +695,7 @@ function renderEditorInner(){
     overlay.querySelectorAll('#skillRows [data-bl2add]').forEach(b=> b.addEventListener('click', ()=>{ const {r, rowEl} = bl2Row(b); if(!r) return; r.value = bloom2AddCond(bloom2ReadRow(rowEl)); renderEditor(); }));
     overlay.querySelectorAll('#skillRows [data-bl2rm]').forEach(b=> b.addEventListener('click', ()=>{ const {r, rowEl} = bl2Row(b); if(!r) return; r.value = bloom2RemoveCond(bloom2ReadRow(rowEl), Number(b.getAttribute('data-j'))); renderEditor(); })); }
   overlay.querySelectorAll('#skillRows [data-sk="eng39bramble"], #evergreenRows [data-sk="eng39bramble"]').forEach(b=> b.addEventListener('change', ()=>{ const r = c._skillRows[Number(b.getAttribute('data-i'))]; if(r) r.bramble = b.checked; }));
+  overlay.querySelectorAll('#skillRows [data-n1p]').forEach(b=> b.addEventListener('change', ()=>{ const r = (c._skillRows || [])[Number(b.getAttribute('data-i'))]; if(r) (r.n1 = r.n1 || {})[b.getAttribute('data-n1p')] = n1BoxValue(b); }));
   overlay.querySelectorAll('#skillRows select[data-sk="val"], #evergreenRows select[data-sk="val"]').forEach(sel=> sel.addEventListener('change', ()=>{
     const rowEl = sel.closest('.skill-row');
     const readout = rowEl && rowEl.querySelector('.skill-live-readout');
@@ -848,6 +849,10 @@ function eng39KindSelectHTML(row, i){
   if(opts.length < 2) return '';
   return `<label class="sk-twin">${escapeHtml(TX('ui.eng39-version'))} <select data-sk="twin" class="em-sel" data-i="${i}" aria-label="${escapeAttr(TX('ui.eng39-version'))}">${opts.map(o=> `<option class="em-${emStateOf(o.key, true)}" value="${escapeAttr(o.key)}" ${row.key === o.key ? 'selected' : ''}>${escapeHtml(o.text)}</option>`).join('')}</select></label>`;
 }
+function n1BoxesHTML(row, i){ const c = (typeof editingCard !== 'undefined' && editingCard) || {}, src = (row.lv != null ? (c.levelSkills || {})[row.lv] : c.effects) || {};
+  return (N1_BOXES[row.key] || []).map(([k, label, on])=>{ const v = row.n1 && k in row.n1 ? row.n1[k] : src[k], l = escapeHtml(label());
+    return `<label class="sk-twin">${on === null ? `${l} <input type="number" min="0" class="w-52" data-n1p="${k}" data-i="${i}" value="${v ? numOr(v, 3) : 0}" aria-label="${l}">` : `<input type="checkbox" data-n1p="${k}" data-i="${i}" ${v ? 'checked' : ''} aria-label="${l}"> ${l}`}</label>`; }).join(''); }
+function n1BoxValue(el){ const k = el.getAttribute('data-n1p'), b = Object.values(N1_BOXES).flat().find(x=> x[0] === k); return !b ? undefined : b[2] === null ? Math.max(0, Math.round(Number(el.value)) || 0) || undefined : el.checked ? b[2] : undefined; }
 function eng39BrambleKeyOf(key){ return Object.keys(EN6_BRAMBLE_APP).find(k=> EN6_BRAMBLE_APP[k].base === key) || null; }
 function eng39BrambleBoxHTML(row, i){
   const bk = eng39BrambleKeyOf(row.key); if(!bk) return '';
@@ -915,7 +920,7 @@ function skillRowHTML(row,i,categoryFilter,mechLine){
   return `<div class="skill-row" title="${escapeAttr(s.desc(descArg, row.n))}">
     <select data-sk="key" class="em-sel is-${emStateOf(row.key)}" data-i="${i}">${emOptions(keyPickerPool, row.key, x=> x.key, x=> (SKILL_ICON[x.key] || EDIT1_OPTION_ICON[x.key] || '•') + ' ' + x.label)}</select>
     ${twinOf ? (()=>{ const plain = ZEIT_TWIN[row.key] ? row.key : twinOf, adv = ZEIT_TWIN[plain];
-      return `<label class="sk-twin">Gives <select data-sk="twin" data-i="${i}" aria-label="What it gives"><option value="${plain}" ${row.key===plain?'selected':''}>${plain === 'tide' ? 'Tide bonus' : plain === 'king' ? escapeHtml(TX('ui.kingly-default-opt'))   : 'Stat bonus'}</option><option value="${adv}" ${row.key===adv?'selected':''}>Skills</option></select></label>`; })() : ''}${eng39KindSelectHTML(row, i)}${eng39BrambleBoxHTML(row, i)}
+      return `<label class="sk-twin">Gives <select data-sk="twin" data-i="${i}" aria-label="What it gives"><option value="${plain}" ${row.key===plain?'selected':''}>${plain === 'tide' ? 'Tide bonus' : plain === 'king' ? escapeHtml(TX('ui.kingly-default-opt'))   : 'Stat bonus'}</option><option value="${adv}" ${row.key===adv?'selected':''}>Skills</option></select></label>`; })() : ''}${eng39KindSelectHTML(row, i)}${eng39BrambleBoxHTML(row, i)}${n1BoxesHTML(row, i)}
     ${oneOffTagHTML(s)}${valueHtml}
     ${liveReadout}
     ${''  }
@@ -1002,6 +1007,8 @@ function readEditorFormIntoCard(draft){
       sdef.apply(fx, true);
     }
     { const bb = row.querySelector('[data-sk="eng39bramble"]'), bk = bb && eng39BrambleKeyOf(key); if(bk){ eng39BrambleSet.add(bk); if(bb.checked) fx[bk] = true; else delete fx[bk]; } }
+    row.querySelectorAll('[data-n1p]').forEach(b=>{ const k = b.getAttribute('data-n1p'), v = n1BoxValue(b); eng39BrambleSet.add(k); if(v === undefined) delete fx[k]; else fx[k] = v; });
+    if(key === 'delivery') eng39BrambleSet.add('deliveryRes');
   });
   const triggers = [], tlv = [];
   const oldTrigs = Array.isArray(c.effects && c.effects.triggers) ? c.effects.triggers : [];

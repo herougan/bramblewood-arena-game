@@ -7868,7 +7868,7 @@
  "When it becomes Ready: your most hurt ally eats {n} Berries and heals {n}.": "준비되면: 가장 다친 아군이 베리 {n}개를 먹고 {n} 회복해요.",
  "Injury: deadly": "상처: 치명",
  "deadly": "치명",
- "Its Injury may kill it as you play it. Then its skills on arrival are lost; what it does when it dies still happens.": "낼 때 자기 상처로 죽을 수 있어요. 그러면 등장 효과는 사라지고, 죽을 때 효과는 일어나요.",
+ "Deadly Injury may kill it as you play it: no arrival skills, but its death skills still work.": "낼 때 자기 상처로 죽을 수 있어요. 그러면 등장 효과는 사라지고, 죽을 때 효과는 일어나요.",
  "When you play it, it takes {n} damage, even if that kills it.": "내면 {n} 피해를 받아요. 그 피해로 죽어도요.",
  "Dies when you play it": "내면 죽어요",
  "As it dies, {name} strikes {target} for {n}.": "{name} 죽으면서 {target}에게 {n} 피해.",

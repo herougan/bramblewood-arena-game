@@ -38,7 +38,7 @@ async function browser(){
     for(const w of [1366, 390]){
       const ctx = await b.newContext({viewport:{width:w, height: w < 500 ? 844 : 900}, hasTouch: w < 500});
       await ctx.route('**/*', r=> r.request().url().startsWith('file:') ? r.continue() : r.abort());
-      const pg = await ctx.newPage(); pg.on('pageerror', e=> errs.push(`@${w}: ` + String(e)));
+      const pg = await ctx.newPage(); pg.on('pageerror', e=> errs.push(`@${w}: ` + String(e) + (process.env.BW_STACK ? e.stack : '')));
       await pg.addInitScript(INIT); await pg.goto(URL, {waitUntil:'domcontentloaded', timeout:90000}); await pg.waitForTimeout(2500);
       await pg.addStyleTag({content: '.toast, .toast-host, #toastHost, .xp-float, #signInBanner{display:none !important;}'});
       await pg.evaluate("adminModeEnabled = true; document.body.classList.toggle('is-admin', true); 1");
@@ -70,9 +70,16 @@ async function browser(){
       await open('bear-cub');
       const hg = await pg.evaluate("[...document.querySelectorAll('#skillRows .skill-row')].map(r=> ({k: r.querySelector('[data-sk=key]').value, lv: r.querySelector('.sk-lv').hidden ? null : r.querySelector('[data-sk=lv]').value, opts: [...r.querySelectorAll('[data-sk=lv] option')].map(o=> o.value).join(',')}))");
       // 2026-11-06 ENG25 moved every Baby's Hatchling to levelSkills 1, so the row shows Lv 1
-      ok(hg.length === 1 && hg[0].k === 'hatchling' && hg[0].lv === '1', `@${w} a Baby's Hatchling has a row, at Lv 1 ${JSON.stringify(hg)}`);
+      ok(hg.length === 2 && hg[0].k === 'delivery' && hg[1].k === 'hatchling' && hg[1].lv === '1' /* NOTES1 (2027-01-01): the Cub brings Berries; its Delivery is one row, the resource on it */, `@${w} a Baby's Hatchling has a row, at Lv 1 ${JSON.stringify(hg)}`);
       sv = await pg.evaluate("(()=>{ const d = readEditorFormIntoCard(); return {fx: d.effects.hatchling, ls: d.levelSkills}; })()");
       ok(sv.fx === undefined && sv.ls && sv.ls['1'] && sv.ls['1'].hatchling === true && !(sv.ls['0'] && sv.ls['0'].hatchling), `@${w} Save keeps it at Level 1, unchanged ${JSON.stringify(sv)}`);
+      // ---- NOTES1 (2027-01-02): one skill, one row: its parameters are boxes on the row, and Save keeps, changes and drops them
+      const fxOf = ()=> pg.evaluate("readEditorFormIntoCard().effects"), rowKeys = ()=> pg.evaluate("[...document.querySelectorAll('#skillRows .skill-row [data-sk=key]')].map(x=> x.value).join()");
+      for(const [id, keys, want] of [['bear-cub', 'delivery,hatchling', {delivery: 3, deliveryRes: 'berry'}], ['giant-clam', null, {deliveryRes: 'pearl'}], ['nectar-vintner', null, {nursing: 1, nursingBerries: 2}], ['chuckwalla-waterbearer', null, {nursing: 1, nursingWho: 'all'}], ['supernova-jelly', null, {injured: 4, injuredDeadly: true}]]){
+        await open(id); const ks = await rowKeys(), fx = await fxOf(); ok((!keys || ks === keys) && !/deliveryRes|nursingWho|nursingBerries|injuredDeadly/.test(ks) && Object.keys(want).every(k=> fx[k] === want[k]), `@${w} ${id}: no row for a parameter (${ks}); a plain Save keeps it ${JSON.stringify(fx)}`); }
+      await open('bear-cub'); await pg.selectOption('#skillRows .skill-row [data-sk=val0]', 'lumber'); let f2 = await fxOf(); ok(f2.delivery === 3 && !f2.deliveryRes, `@${w} Delivery changed to Lumber stays Lumber ${JSON.stringify(f2)}`);
+      await open('chuckwalla-waterbearer'); await pg.uncheck('[data-n1p=nursingWho]'); await pg.fill('[data-n1p=nursingBerries]', '4'); f2 = await fxOf(); ok(f2.nursing === 1 && !f2.nursingWho && f2.nursingBerries === 4, `@${w} Nursing's boxes write what they say ${JSON.stringify(f2)}`);
+      await open('supernova-jelly'); await pg.uncheck('[data-n1p=injuredDeadly]'); f2 = await fxOf(); ok(f2.injured === 4 && !f2.injuredDeadly, `@${w} deadly can be taken off ${JSON.stringify(f2)}`); await shot('notes1-rows', '#skillRows');
       await open('fox-kit');
       await pg.click('#addSkill'); await pg.waitForTimeout(250);
       for(const key of ['regen']){ // 2026-11-06 ENG25: the Baby already has Hatchling; Regeneration is a passive now

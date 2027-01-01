@@ -7866,7 +7866,7 @@
  "When it becomes Ready: your most hurt ally eats {n} Berries and heals {n}.": "Wenn es bereit wird: Dein am schwersten verletzter Verbündeter isst {n} Beeren und heilt {n}.",
  "Injury: deadly": "Verletzung: tödlich",
  "deadly": "tödlich",
- "Its Injury may kill it as you play it. Then its skills on arrival are lost; what it does when it dies still happens.": "Ihre Verletzung kann sie beim Ausspielen töten. Ihre Ankunftsfähigkeiten entfallen dann; was sie beim Sterben tut, geschieht.",
+ "Deadly Injury may kill it as you play it: no arrival skills, but its death skills still work.": "Ihre Verletzung kann sie beim Ausspielen töten. Ihre Ankunftsfähigkeiten entfallen dann; was sie beim Sterben tut, geschieht.",
  "When you play it, it takes {n} damage, even if that kills it.": "Beim Ausspielen nimmt sie {n} Schaden, auch wenn sie daran stirbt.",
  "Dies when you play it": "Stirbt beim Ausspielen",
  "As it dies, {name} strikes {target} for {n}.": "Sterbend schlägt {name} {target} für {n}.",

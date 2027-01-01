@@ -40,7 +40,7 @@ const DEV = {'shell-cracker': [2, 6]}; // the design's 2/7 is the Farm Dog's twi
 // a card's stats may be the ones its last dated line names, cost / Wait / rarity stay the design's
 const { shapedTo } = require('./lib/redesign.js');
 // 2027-01-01 (FACTIONKIT2-1): the Hummingbirds' two tutorial cards mirror the Otters' (3 Attack and Wait 1; quick), not the design's numbers
-const LATER = {'nectar-sipper': {attack: 3, health: 4, wait: 1}, 'sunthroat-courier': {attack: 2, health: 4, wait: 0}};
+const LATER = {'nectar-sipper': {attack: 3, health: 4, wait: 1}, 'sunthroat-courier': {attack: 2, health: 4, wait: 0}, 'nectar-vintner': {attack: 1, health: 2} /* NOTES1 (2027-01-01): its nurse brings Berries */};
 const statBad = all.map(r=> Object.assign({}, r, LATER[r.id])).filter(r=> byId[r.id] && (((byId[r.id].attack !== (DEV[r.id] || [r.attack])[0] || byId[r.id].health !== (DEV[r.id] || [0, r.health])[1]) && !shapedTo(byId[r.id])) || byId[r.id].cost !== r.cost || byId[r.id].wait !== r.wait || byId[r.id].rarity !== r.rarity));
 ok(!statBad.length, '1. Level 1 stats, cost, Wait and rarity as the design (the refits; one twin-line fix): ' + statBad.map(r=> r.id).join(', '));
 const NEW = all.filter(r=> r.new).map(r=> r.id);
