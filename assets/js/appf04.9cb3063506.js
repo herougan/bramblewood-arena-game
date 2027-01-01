@@ -2540,6 +2540,7 @@ function renderHome(){
   const drLabel = nav3Layout() === 'A' ? ''   : raidHome && dgHome ? TX('ui.nav1-dungeons-raids') : raidHome ? (()=>{ try{ return liveRaidDefs().length >= 2 ? 'Raids' : 'Raid'; }catch(e){ return 'Raid'; } })() : dungeonTabLabel();
   const rsnap = (!matchState && loadTutorialDone()) ? loadResumeSnapshot() : null;
   const rejoin = rsnap ? `${(rsnap.conquestNode && rsnap.conquestNode.name) || RESUME_MODE_LABEL[rsnap.mode] || 'Your fight'} · round ${rsnap.round||1}` : '';
+  const at = root.contains(document.activeElement) && document.activeElement, held = at && (at.id ? '#' + CSS.escape(at.id) : ['data-hometab', 'data-n5'].filter(k=> at.hasAttribute(k)).map(k=> `[${k}="${CSS.escape(at.getAttribute(k))}"]`)[0]);
   root.innerHTML = vl ? homeVillageHTML(rejoin) : `${homeSceneHTML()}
     <div class="home-menu is-hv2${nav3Layout() === 'A' ? ' is-n5' : ''}">
       <div class="home-menu-mark">🌰</div>
@@ -2570,6 +2571,7 @@ function renderHome(){
   try{ mountSceneShader(root.querySelector('.hs-back'), {scale: 0.5, intensity: 0.8}); }catch(e){}
   if(loadTutorialDone()) startTipTicker(document.getElementById('homeTipTicker')); }
   setTimeout(()=>{ if((loadConquestProgress().completed || []).some(x=> !/^(m1|mtut):/.test(x))) whenLate(()=> pzCall('pzHome')); }, 1500);
+  if(held){ const b = root.querySelector(held); if(b) b.focus({preventScroll: true}); }
 }
 function homeGo(tab, sub){
   if(tab === 'play') playSubTab = sub || 'conquest';

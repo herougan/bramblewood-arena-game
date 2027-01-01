@@ -35,7 +35,8 @@ const SKIP = "localStorage.setItem('bramblewood_main_menu','list'); localStorage
       const box = await pg.evaluate(()=> ['#homeExploreBtn', '#homeAscendBtn'].map(q=>{ const e = document.querySelector(q), r = e && e.getBoundingClientRect(); return e && {tag: e.tagName, h: r.height, w: r.width, inner: e.querySelectorAll('button, a, [role=button]').length}; }));
       ok(box.every(x=> x && x.tag === 'BUTTON' && x.h >= 44 && x.w >= 44 && !x.inner), tag + 'Exploration and Ascend are each one button ' + JSON.stringify(box));
       ok(!(await pg.$('#view-home .n5-menu .hv2-fight')), tag + 'no Fight / Play button inside the menu boxes');
-      await pg.focus('#homeExploreBtn'); await pg.keyboard.press('Enter'); await pg.waitForTimeout(1200);
+      await pg.focus('#homeExploreBtn'); await pg.evaluate(()=> renderHome()); ok(await pg.evaluate(()=> document.activeElement.id) === 'homeExploreBtn', tag + 'a redraw of Home keeps the button you stand on'); // 2027-01-01 (PLATFILES1): on a slow runner the redraw fell between the two, and the key was lost
+      await pg.keyboard.press('Enter'); await pg.waitForTimeout(1200);
       ok(await pg.evaluate(()=> currentTab === 'play' && playSubTab === 'conquest' && !matchState), tag + 'Enter on Exploration opens the road');
       await go("switchTab('home')"); await pg.focus('#homeAscendBtn'); await pg.keyboard.press('Space'); await pg.waitForTimeout(1200);
       ok(await pg.evaluate(()=> currentTab === 'play' && playSubTab === 'expedition'), tag + 'Space on Ascend opens the Expedition');
