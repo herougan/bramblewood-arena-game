@@ -5156,7 +5156,7 @@ function faction2MapOf(id){ return FACTION2_MAP[id] != null ? FACTION2_MAP[id] :
 const CLAN_TOKENS = {
   'gnawed': {icon: '🦷', maps: ['m8', 'mtg', 'mbk'], token: ()=> TX('ui.sd1-token-gnawed'), pack: ()=> TX('ui.sd1-pack-gnawed')},
   'tidefolk': {icon: '🐚', maps: ['mk', 'm7', 'mkf'], token: ()=> TX('ui.sd1-token-tidefolk'), pack: ()=> TX('ui.sd1-pack-tidefolk'), pic: 'deep'},
-  'dune-chorus': {icon: '🎶', maps: ['md', 'mpd', 'mdv'], token: ()=> TX('ui.sd1-token-dune-chorus'), pack: ()=> TX('ui.sd1-pack-dune-chorus')},
+  'dune-chorus': {icon: '🦎', maps: ['md', 'mpd', 'mdv'], token: ()=> TX('ui.sd1-token-dune-chorus'), pack: ()=> TX('ui.sd1-pack-dune-chorus')},
 };
 function clanFromMap(id){ const c = CLAN_TOKENS[id], n = c ? mapUnlockNumberOf(c.maps[0]) : null; return n == null ? 0 : n; }
 function cardObtainMap(d){

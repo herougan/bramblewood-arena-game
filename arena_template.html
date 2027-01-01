@@ -10755,12 +10755,12 @@
   .wander-card .wc-body > b{color:#ffd56e; font-family:'Baloo 2',system-ui,sans-serif; font-size:16px;}
   .wander-card .wc-deal{margin-top:2px;} .wander-card .wc-deal s{opacity:.6;} .wander-card .wc-deal > b{color:#ffd56e;} .wander-card .wc-deal em{font-style:normal; opacity:.75; font-size:12px; margin-left:4px;}
   /* Clan boosters (2027-01-01, package SUBDROP1): a card per clan met under the packs: its wrapper, the tokens, the set, Open. */
-  .sd1-shelf h3{margin:0;} .sd1-rows{display:grid; gap:12px; margin-top:10px;}
+  .sd1-shelf h3{margin:0;} #view-shop .sd1-shelf .panel-sub{color:#fbf0d5;} .sd1-card{display:flex; max-width:100%; min-width:0;} .sd1-card .card-chip{max-width:100%; box-sizing:border-box;} .sd1-rows{display:grid; gap:12px; margin-top:10px;}
   .sd1-row{display:grid; grid-template-columns:72px minmax(0,1fr) auto; gap:6px 14px; align-items:center; padding:12px; border-radius:12px; background:#2e1f14; color:#fbf0d5; border:2px solid #6a4122;}
   .sd1-row.is-ready{border-color:#ffd56e;}
   .sd1-pack{padding:0; border:0; background:none; cursor:pointer; width:72px; min-height:96px; display:grid; place-items:center;} .sd1-pack .booster{width:64px; max-width:100%;}
   .sd1-info{display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; min-width:0;} .sd1-info > b{flex:1 0 100%; font-family:'Baloo 2',system-ui,sans-serif; font-size:17px; line-height:1.2; color:#ffd56e;}
-  .sd1-tok{font-size:14px;} .sd1-where{font-size:14px; opacity:.85;} .sd1-set{flex:1 0 100%; display:flex; flex-wrap:wrap; gap:6px; margin-top:2px;} .sd1-card:not(.is-own){opacity:.55;} .sd1-card[data-zoom]{cursor:pointer;}
+  .sd1-tok{font-size:14px;} .sd1-where{font-size:14px; opacity:.85;} .sd1-tok b{white-space:nowrap;} .sd1-set{flex:0 0 100%; max-width:100%; min-width:0; display:flex; flex-wrap:wrap; gap:6px; margin-top:2px;} .sd1-card:not(.is-own){opacity:.55;} .sd1-card[data-zoom]{cursor:pointer;}
   .sd1-row > .btn{min-height:44px;} .sd1-done{font-weight:700; color:#ffd56e;}
   @media (max-width:560px){ .sd1-row{grid-template-columns:64px minmax(0,1fr);} .sd1-row > .btn, .sd1-done{grid-column:1 / -1; text-align:center;} }
   .wander-card.is-fresh{animation:wanderFresh 1.2s ease 2;}

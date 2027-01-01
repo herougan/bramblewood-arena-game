@@ -1998,7 +1998,7 @@ const FACTION2_MAP = Object.fromEntries([].concat(FACTION2_TRACK.otters, FACTION
 const CLAN_TOKENS = {
   'gnawed': {icon: '🦷', maps: ['m8', 'mtg', 'mbk'], token: ()=> TX('ui.sd1-token-gnawed'), pack: ()=> TX('ui.sd1-pack-gnawed')},
   'tidefolk': {icon: '🐚', maps: ['mk', 'm7', 'mkf'], token: ()=> TX('ui.sd1-token-tidefolk'), pack: ()=> TX('ui.sd1-pack-tidefolk'), pic: 'deep'},
-  'dune-chorus': {icon: '🎶', maps: ['md', 'mpd', 'mdv'], token: ()=> TX('ui.sd1-token-dune-chorus'), pack: ()=> TX('ui.sd1-pack-dune-chorus')},
+  'dune-chorus': {icon: '🦎', maps: ['md', 'mpd', 'mdv'], token: ()=> TX('ui.sd1-token-dune-chorus'), pack: ()=> TX('ui.sd1-pack-dune-chorus')},
 };;
 const PACK_EXTRAS_BASE = __BW_J.PACK_EXTRAS_BASE;;
 const MAP_REVIEW = bwDataInit('admin-data', 'MAP_REVIEW');;
