@@ -1609,7 +1609,6 @@ function startExpeditionFight(){
   return 'started';
 }
 function expeditionOpen(){ return typeof BramblewoodRogue !== 'undefined' && (loadTutorialDone() || adminModeEnabled || devModeEnabled); }
-function bossForm(node){ const m = typeof matchState !== 'undefined' && matchState, k = ((m && m.conquestNode && m.conquestNode.mapId) || '') + ':' + (node.key || node.name); if(BOSS_MET.has(k)) return 'short'; BOSS_MET.add(k); return node.kind === 'miniboss' ? 'mini' : ''; }
 function eng35ExpandDef(d){ const L = eng35Lib(); return L && d ? L.expandDef(d) : d; }
 function pk1OpenMapCards(){ return ensureGroup("admin").then(()=> pk1OpenMapCards.apply(this, arguments)); }
 function ui37Arr(a){ return [...new Set((Array.isArray(a) ? a : []).filter(x=> typeof x === 'string' && x))]; }
@@ -2415,12 +2414,6 @@ function raidSmackStage(events, m){
     end: ()=>{ smacks.forEach(ev=>{ if(ev._smack) ev._smack.done(); }); Object.keys(deaths).forEach(k=>{ const d = deaths[k]; delete deaths[k]; try{ renderVfxForEvent(d); }catch(e){} }); m._smackHeld = null; },
   };
 }
-function zoneTileHTML(f){
-  const z = ZONE_LOOK[f.kind], tip = (EQ_FLOOR_TIP[f.kind] || EQ_FLOOR_TIP.rubble)(f), sg = z ? (z.good === 1 ? '+' : z.good === 0 ? '' : '−') : '';
-  return `<span class="eq-floor eq-floor-${f.kind}${z ? ' zn' : ''} zn-${f.once ? 'once' : f.rounds == null ? 'fight' : 'rounds'}"${z ? ` style="--zn:${z.c}"` : ''} role="img" aria-label="${escapeAttr(tip)}" title="${escapeAttr(tip)}">${sg ? `<i class="zn-sign" aria-hidden="true">${sg}</i>` : ''}${z ? `<span class="zn-ico">${zoneSignHTML(f.kind)}</span>` : EQ_FLOOR_ICON[f.kind] || '⚠️'}${f.rounds != null ? `<small>${f.rounds}</small>` : ''}</span>`; }
-function zonePeek(tile){ zonePeekOff(); const r = tile.getBoundingClientRect(), p = zonePeekEl = document.createElement('div'); p.className = 'u3-chip-peek zn-peek'; p.setAttribute('role', 'tooltip'); p.textContent = tile.getAttribute('aria-label') || ''; { const k = (/eq-floor-(\w+)/.exec(tile.className) || [])[1], s = zoneSignHTML(k); if(s) p.insertAdjacentHTML('afterbegin', s); } document.body.appendChild(p);
-  const w = p.offsetWidth, h = p.offsetHeight; p.style.left = Math.max(w / 2 + 8, Math.min(innerWidth - w / 2 - 8, r.left + r.width / 2)) + 'px'; p.style.top = (r.top - h - 8 > 8 ? r.top - h - 8 : r.bottom + 8) + 'px'; setTimeout(()=>{ if(zonePeekEl === p) zonePeekOff(); }, 4000); }
-function zoneCue(k){ const now = performance.now(); if(now - (zoneSndAt[k] || -1e9) < 140) return; zoneSndAt[k] = now; try{ FX.V.zoneCue(k); }catch(e){} }
 function zoneTeleport(ev){
   const m = matchState, rr = m && m.replayRows && m.replayRows[ev.pid], els = (ev.moves || []).map(x=> boardCardEl(x.uid)), move = vfx7Draws() && hasGsap() && !reducedMotion(), sp = vfx7Speed(); zoneCue('zoneMove');
   const swap = ()=>{ if(matchState !== m) return; const to = u=> (ev.moves.find(x=> String(x.uid) === String(u)) || {}).to, slotOf = u=>{ const t = to(u); if(t != null) return t; const c = m.replayCards && m.replayCards[u]; return c && c.slot != null ? c.slot : 0; };
@@ -2483,6 +2476,7 @@ function vrLook(k, el, o){ try{ const V = window.FX && FX.V; return el && V && V
 function loadRecentOpponents(){ try{ return JSON.parse(localStorage.getItem(RECENT_OPP_KEY)||'[]') || []; }catch(e){ return []; } }
 function matTileHTML(d, o){ const admin = typeof adminModeEnabled !== 'undefined' && adminModeEnabled;
   return `<div class="mat-tile" data-defid="${escapeAttr(d.id)}">${matIconHTML(d.id, {size: 'xl', n: o && o.n, tap: !admin})}</div>`; }
+function matPopClose(){ const p = document.getElementById('matPop'); if(p) p.remove(); }
 function scalesFound(){ const f = loadDialogueFlags(); return DRAGON_SCALE_NODES.filter(n=> f[scaleFlagKey(n)]); }
 function scaleNodeAt(mapId, key){ return DRAGON_SCALE_NODES.find(n=> n.map===mapId && n.key===key) || null; }
 function homePlaces(){
