@@ -3,7 +3,7 @@
 import sys, os, glob
 from PIL import Image, ImageDraw, ImageFont
 HERE, IN = os.path.dirname(os.path.abspath(__file__)), sys.argv[1]
-N = {3: 'Clovermead · the dry river', 6: 'Gatorback Swamp · lily pads', 7: 'Sable Swampmire · fireflies', 9: 'Caves & Alcoves · echo', 14: 'The Sea Grotto · shining algae', 15: 'Coral Current · soup', 18: 'The Canopy · the rain stops', 21: 'Pinewood Taiga · snow, lantern', 24: 'The Scout Camp · a bridge', 28: 'Painted Canyon · sandstorm', 33: 'Kelp Forest · light in the water', 35: 'The Cenote · echo', 36: 'The Broken Siege · building', 39: 'Ashen Slopes · earthquake', 42: 'Goldfeather Keep · fire', 45: 'Rimefire Springs · quiet snow', 48: 'The Caravan Market · dunes', 49: 'The Old Bramble · the comet'}
+N = {3: 'Clovermead · the dry river', 6: 'Gatorback Swamp · lily pads', 7: 'Sable Swampmire · fireflies', 9: 'Caves & Alcoves · echo', 14: 'Sea Grotto · shining algae', 15: 'Coral Current · soup', 18: 'The Canopy · the rain stops', 21: 'Pinewood Taiga · lantern', 24: 'The Scout Camp · a bridge', 28: 'Painted Canyon · sandstorm', 33: 'Kelp Forest · algae', 35: 'The Cenote · echo', 36: 'The Broken Siege · building', 39: 'Ashen Slopes · earthquake', 42: 'Goldfeather Keep · fire', 45: 'Rimefire Springs · quiet snow', 48: 'The Caravan Market · dunes', 49: 'The Old Bramble · the comet'}
 font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 15)
 def sheet(w, cols, cw, out):
     L = sorted(glob.glob(IN + '/%d-*.png' % w)); ims = [(int(os.path.basename(f)[len(str(w)) + 1:-4]), Image.open(f).convert('RGB')) for f in L]; h = round(cw * ims[0][1].height / ims[0][1].width); rows = -(-len(ims) // cols)
