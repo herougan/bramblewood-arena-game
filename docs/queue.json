@@ -5105,10 +5105,10 @@
    "agent": "",
    "brief": "/home/claude/briefs/vfxrun3.md",
    "log": "docs/design/vfxrun3-log-2027-01-02.md",
-   "status": "running",
+   "status": "done",
    "started": "2027-01-02T02:42:05",
-   "updated": "2027-01-02T02:42:05",
-   "last_log_line": "",
+   "updated": "2027-01-02T04:11:40",
+   "last_log_line": "- Restless Dead gives a unit its full Health back, but `revive` sets the shown Health to 1 until the next redraw (older; seen in the code, not filmed).",
    "review": ""
   },
   {
