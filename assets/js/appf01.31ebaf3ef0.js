@@ -208,6 +208,7 @@ async function cloudWriteCardOverride(id, row){
     return false;
   }
 }
+function bwBand(){ return bwSoundFile().then(()=> Sound3.hold()); }
 function ambienceFlavorForMatch(m){ const id = m && m.conquestNode && m.conquestNode.mapId; return id && MATCH_AMBIENCE_FLAVOR.has(id) ? id : null; }
 function ambienceFx(mapId, o){
   o = o || {}; const k = (typeof BramblewoodShaders!=='undefined' && BramblewoodShaders.MAP_KIND) ? BramblewoodShaders.MAP_KIND[mapId] : null;

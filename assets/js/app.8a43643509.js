@@ -1161,7 +1161,7 @@ sk1Patch(PASSIVE_DEFS, 'guardian', {desc:()=> TX('ui.e22-guardian')});;
 PASSIVE_DEFS.push({key:'skitter', category:'passive', label:TX('ui.eng23-skitter-name'), kind:'boolean', desc:()=> TX('ui.eng23-skitter'), codexNote:TX('ui.eng23-skitter-codex')});;
 Object.assign(SKILL_ICON, {skitter:'🐾'});;
 ACTION_DEFS.push({key:'layTile', get label(){ return TX('ui.tiles1-act-lay'); }, fields:['tileKind', 'amount', 'tileLife', 'who'], whoOptions:['enemy', 'self'], get desc(){ return TX('ui.tiles1-act-lay-desc'); }});;
-const ZONE_LOOK = {healing:{icon:'⛲', c:'#2f9e62', good:1}, cleansing:{icon:'🛁', c:'#2b9fc4', good:1}, armoured:{icon:'🛖', c:'#8a6a3c', good:1}, sharpening:{icon:'🪒', c:'#c2410c', good:1}, power:{icon:'💡', c:'#caa000', good:1}, mist:{icon:'🌁', c:'#7f93a8', good:1},
+const ZONE_LOOK = {healing:{icon:'⛲', c:'#2f9e62', good:1}, cleansing:{icon:'🧼', c:'#2b9fc4', good:1}, armoured:{icon:'🛖', c:'#8a6a3c', good:1}, sharpening:{icon:'🔺', c:'#c2410c', good:1}, power:{icon:'💡', c:'#caa000', good:1}, mist:{icon:'🌁', c:'#7f93a8', good:1},
   fragile:{icon:'🫖', c:'#b08968'}, weak:{icon:'🥱', c:'#8d7aa8'}, spikes:{icon:'🧷', c:'#a31621'}, acidSlime:{icon:'🧴', c:'#7a9a01'}, web:{icon:'🕷️', c:'#6b6880'}, powder:{icon:'🧂', c:'#b59b00'}, putrid:{icon:'🪰', c:'#4d7c0f'}, bounty:{icon:'🪧', c:'#a16207'},
   curse:{icon:'🎃', c:'#6d28d9'}, sun:{icon:'🌤️', c:'#e0a100', good:0}, shade:{icon:'🌒', c:'#37487a', good:0}, puddle:{icon:'☔', c:'#3b82c4', good:0}, teleport:{icon:'🚪', c:'#0f8a8a', good:0}};;
 const ZONE_SK = {zoneHealing:['healing', 'own'], zoneCleansing:['cleansing', 'own'], zoneArmoured:['armoured', 'own'], zoneSharpening:['sharpening', 'own'], zoneFragile:['fragile', 'foe'], zoneWeak:['weak', 'foe'],
@@ -1176,7 +1176,7 @@ Object.keys(ZONE_SK).forEach(k=>{ const kind = ZONE_SK[k][0];
     desc:(v, n, e)=> zoneLine(k, v, e), get:e=> e[k] ? [String(e[k + 'Life'] || 3), numOr(e[k], zoneN0(kind))] : undefined,
     apply:(e, vals)=>{ const l = String(Array.isArray(vals) ? vals[0] : 3), n = Math.round(Number(Array.isArray(vals) ? vals[1] : vals)) || 0; if(!(n > 0)) return; e[k] = n; if(l !== '3') e[k + 'Life'] = Number(l) || l; }}); });;
 PASSIVE_DEFS.push({key:'defuse', category:'passive', label:TX('ui.zones1-disarm'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.zones2-disarm', {n: numOr(v, 1), s: numOr(v, 1) === 1 ? '' : 's'}), get:e=> e.defuse ? numOr(e.defuse, 1) : undefined});;
-Object.keys(ZONE_SK).forEach(k=>{ const z = ZONE_LOOK[ZONE_SK[k][0]]; SKILL_ICON[k] = z ? z.icon : ({zonePoison:'🛢️', zoneFire:'🪔', zoneMud:'🐖', zoneSpores:'🪷', zoneWater:'🚿'})[k]; });;
+Object.keys(ZONE_SK).forEach(k=>{ const z = ZONE_LOOK[ZONE_SK[k][0]]; SKILL_ICON[k] = z ? z.icon : ({zonePoison:'🛢️', zoneFire:'🪔', zoneMud:'🟫', zoneSpores:'🪷', zoneWater:'🛶'})[k]; });;
 SKILL_ICON.defuse = '✂️';;
 Object.keys(ZONE_SK).forEach(k=>{ const z = ZONE_SK[k][0]; if(ZONE_LOOK[z]) ICON_ART[k.toLowerCase()] = {get html(){ return zoneSignHTML(z); }}; });;
 ACTION_DEFS.push({key:'defuse', get label(){ return TX('ui.zones1-disarm'); }, fields:['amount'], get desc(){ return TX('ui.zones1-disarm-desc'); }});;
@@ -3120,8 +3120,8 @@ const Songbook = (()=>{
     lp.connect(dl); dl.connect(master); master.connect((SoundKit.dest && SoundKit.dest('music', c)) || c.destination); return master; }
   const bytes = ()=>{ let n = 0; cache.forEach(r=> n += r.buf.length*r.buf.numberOfChannels*4); return n; };
   function keep(id, r){ cache.delete(id); cache.set(id, r); for(const k of Array.from(cache.keys())){ if(bytes() <= CACHE_MAX) break; if(k !== id && !(cur && cur.id === k)) cache.delete(k); } }
-  function fetch(id){ if(cache.has(id) || busy || failed[id]) return false; const [key, lite] = id.split('|'); busy = id;
-    const go = ()=> Music2.render(key, {lite: !!lite}), ready = typeof Music2 !== 'undefined' && !Music2.wait ? go() : ensureGroup('sound3').then(()=> Music2.wait).then(go);
+  function fetch(id){ const late = typeof Music2 === 'undefined' || typeof Sound3 !== 'undefined';   if(cache.has(id) || busy || failed[id] || late && !bwTouched) return false; const [key, lite] = id.split('|'); busy = id;
+    const go = ()=> Music2.render(key, {lite: !!lite}), ready = late ? bwBand().then(go) : go();
     ready.then(r=>{ busy = null; if(r) keep(id, r); else failed[id] = true; tick(); }, ()=>{ busy = null; failed[id] = true; }); return true; }
   function glide(p, to, secs, t){ const g = p.g.gain, a = Math.max(0, g.value || 0); g.cancelScheduledValues(t); g.setValueAtTime(a, t);
     for(let k = 1; k <= STEPS; k++){ const s = Math.sin(k/STEPS*Math.PI/2); g.linearRampToValueAtTime(k === STEPS ? to : Math.sqrt(a*a + (to*to - a*a)*s*s), t + secs*k/STEPS); } }
@@ -3169,7 +3169,8 @@ const Songbook = (()=>{
     info(){ return {playing: cur ? cur.id : null, busy, cached: Array.from(cache.keys()), bytes: bytes(), voices: live.size}; },
   };
 })();;
-let bwTakesP = null;;
+let bwTakesP = null, bwTouched = false;;
+const bwSoundFile = ()=> typeof Sound3 === 'undefined' ? ensureGroup('sound3') : Promise.resolve();;
 if(typeof window !== 'undefined'){ ['pointerup', 'touchend', 'click', 'keydown'].forEach(t=> window.addEventListener(t, bwAudioWake, {capture: true, passive: true}));
   ['pageshow', 'focus'].forEach(t=> window.addEventListener(t, bwAudioWake)); document.addEventListener('visibilitychange', bwAudioWake); };
 const MATCH_AMBIENCE_FLAVOR = new Set(['mpd']);;

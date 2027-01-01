@@ -7,7 +7,7 @@ const SOUND_BANK = /*SOUND-BANK*/{}/*SOUND-BANK-END*/;
 const Sound3 = (()=>{
   const TAKES = {}, stat = {asked: 0, takes: null, notes: null, played: 0}, SR = 44100;
   const conn = ()=> (typeof navigator !== 'undefined' && navigator.connection) || {};
-  const thrifty = ()=> !!conn().saveData || /(^|-)2g$/.test(conn().effectiveType || '');
+  const thrifty = ()=> location.protocol === 'file:' /* a page opened from the disk cannot fetch */ || !!conn().saveData || /(^|-)2g$/.test(conn().effectiveType || '');
   const small = ()=> navigator.deviceMemory && navigator.deviceMemory <= 2 || navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2;
   // one file, decoded off the page's thread and cut into its pieces a few at a time. An MP3's lead-in differs by browser: the file's click (its top at 50 ms) says where it really starts.
   async function open(m, row){ const t0 = performance.now(), res = await fetch('assets/snd/' + m.file, {priority: 'low'}); if(!res.ok) throw new Error('sound file ' + res.status);
@@ -45,13 +45,12 @@ const Sound3 = (()=>{
     for(const [set, q] of Object.entries(T.cues)) (q.for || [set]).forEach(n=>{ TAKES[n] = Object.assign({last: -1}, q); }); SoundKit.recorded = recorded; }
   let bandP = null; const band = ()=> bandP || (bandP = notes()); // the music and the first touch both ask
   async function notes(){ const N = SOUND_BANK.notes; if(!N) return; stat.notes = await open(N, Object.values(N.zones).flat());
-    Music2.setBank(Object.fromEntries(Object.entries(N.zones).map(([k, z])=> [k, voice(k, z)]))); try{ Songbook.renew(); }catch(e){} }
+    Music2.setBank(()=> Object.fromEntries(Object.entries(N.zones).map(([k, z])=> [k, voice(k, z)]))); try{ Songbook.renew(); }catch(e){} }
   const wantsMusic = ()=>{ try{ return menuMusicVolume() > 0 || battleMusicVolume() > 0; }catch(e){ return false; } };
   function music(){ return thrifty() || small() ? Promise.resolve() : band(); }
   return {stat, sizeOf, cues, band, voice, VOICE, takes: TAKES,
     async start(){ if(stat.asked++) return; if(thrifty()) return; await cues().catch(e=>{ stat.takesErr = String(e); }); if(wantsMusic()) await music().catch(e=>{ stat.notesErr = String(e); }); },
-    // the first piece waits for its instruments, at most WAIT_MS (then it is played with the made voices)
-    hold(){ const WAIT_MS = 7000; if(typeof Music2 === 'undefined' || !wantsMusic() || thrifty() || small() || !SOUND_BANK.notes) return; const p = band().catch(e=>{ stat.notesErr = String(e); });
-      Music2.wait = Promise.race([p, new Promise(ok=> setTimeout(ok, WAIT_MS))]).then(()=>{ Music2.wait = null; }); }};
+    // a piece waits for its instruments, at most WAIT_MS for the first (then it is played with the made voices)
+    hold(){ const WAIT_MS = 7000; if(stat.notes || stat.held || !wantsMusic() || thrifty() || small() || !SOUND_BANK.notes) return Promise.resolve(); stat.held = true;
+      return Promise.race([band().catch(e=>{ stat.notesErr = String(e); }), new Promise(ok=> setTimeout(ok, WAIT_MS))]); }};
 })();
-Sound3.hold();

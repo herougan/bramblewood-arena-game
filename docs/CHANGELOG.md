@@ -8,6 +8,13 @@
 - **Road** (400 fights, seed 730041): Maps 0-40 260 in band, 277 within 10, 0 beyond 20 of 281 (was 264 / 277 / 0).
 - **Tools:** `tools/balroad17/mapsolve.js --fun <weight> --funbase <rows>` solves a map for the reference and the themed decks together; the Fave comparison decks are rebuilt from today's cards.
 
+## 2027-01-01 Package SOUND4: SOUND3 after the whole run (TESTDEBT19)
+- **Players:** the packed apps (phones, desktop, portals) carry the recorded sounds; they would have shipped without them. No sound file loads before the first touch, also where the browser lets sound run by itself.
+- Opened from the disk the page asks for no sound file. A piece of music comes out the same each time it is made.
+- **Code:** `bwTouched`, `bwSoundFile`, `bwBand` in `arena_app.js`; `Sound3.hold`; `RUNTIME` in `tools/build/release.py`. Re-pointed to SOUND3: `ui27`, `fx11`, `codeai1`. itch.io: 998 of 1000 files.
+## 2027-01-01 Package TESTDEBT19, part C
+- Four zone icons the emoji sets lacked are swapped (cleansing, sharpening, mud, deep water); the mud line says Speed 2, not the benched Quick (12 languages); the 24 zone skills and Disarm are in the counter table; pips4 / pips5 wait for the late files (the board symbols are read on demand in play: no loss).
+
 ## 2027-01-01 Package TESTDEBT18: what the release candidate's failing tests found
 - **Players, messages:** a setting you change answers at once, also while a guide tip is up and in a fight's first seconds (a map's name held it back for up to 5 s). The road's hint ("Win 0-1 and 0-2 to open your Camp") no longer lies over your first fight; it waits for the road.
 - **Players, chests:** on a 360 px phone six long names were cut off under their card ("Rivergate Quartermaster"): whole now.

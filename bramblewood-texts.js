@@ -6037,7 +6037,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.zones2-r-putrid": "Stench {n} on entering and each round.",
   "ui.zones2-r-poison": "Poison {n} on entering and each round.",
   "ui.zones2-r-lava": "{n} fire damage each round.",
-  "ui.zones2-r-mud": "Wait +{n} on entering; no Quick, Swift or Pounce.",
+  "ui.zones2-r-mud": "Wait +{n} on entering; no Speed 2, Swift or Pounce.",
   "ui.zones2-r-spores": "Confused on entering and each round.",
   "ui.zones2-r-water": "Wet; {n} damage each round, not to Tide units.",
   "ui.zones2-r-bounty": "Kills on it pay {n} Lumber (Gold with Barter).",
