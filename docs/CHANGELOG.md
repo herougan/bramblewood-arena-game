@@ -3,10 +3,27 @@
 - **Proposed** (FUN2-1): Sperm Whale Elder on Map 25, Warren Scout 27, Lynx 28, Swarm Matriarch 29, all inside the budget. In a trial with the cards players really collect, decks built for fun win 9.8% on Maps 31-40 (now 7.7) and the Map reference's road stays the same on all 315 fights.
 - **Tools:** `tools/fun2/theme_card_2027_01_01.js` (one card in a theme's deck, on GitHub), `tools/fun2/apply_2027_01_01.py` (the proposal; `--apply` writes it). Read first: `docs/knowledge/theme-support.md`.
 
+## 2027-01-01 Package OPT25: where a fight's style time goes (ledger C20)
+- **Players:** no change. No broad restyle was found that would save a third, so nothing was changed.
+- **Code:** `tools/perf/restyles.js` also gives the time by pass size and the longest passes; `tools/perf/redraw.js --css` tries a turn with extra rules.
+
+## 2027-01-01 RELEASE0101 (owner 03:43: "release at 12pm", "12+pm, finish your tasks first")
+- Live with this push: OPT1 to OPT22, VILLAGE2, FIRSTHOUR2, EDITOR2 / 3, VFXRUN1, ZONES1-3 with INJURY1 and ZONEFX, BOSSIN, EXFX1 + FXGAPS1, EXMODES / EXMODES2, SOUND3 / 4, MATERIA2, DUNGEONQ1, COLLECT1A, JOURNEY1, NAMES2, LEADER2, FOLD11, BALROAD18b, HPBACK1, FACTIONKIT2, FUN1, ZONEROAD, PLATFORM1, PACKART1, VISUI1, TRANSIT1, EDITMAP1, TESTDEBT12 to 19.
+- Whole suite on GitHub on the same build (run 53081294051): smoke and six of eight parts green; the two failing checks (vfx6, expasync5) were the tests' own, fixed since in the tests and passing. Road Maps 0-40, two seeds: 256 / 267 of 281 in band, 272 / 277 within 10, none beyond 20.
+
+## 2027-01-01 RELFIX8: a test that forgot the Deep Moat
+- Nothing changes for players. `expasync5` failed once on GitHub (53 Health where it expected 75): that rival held a Deep Moat ("enemy brambles start 30% weaker"), which the match and the HUD counted and the test did not. It counts it now, and a fixed case checks the match and the HUD with a Deep Moat on either side.
 ## 2027-01-01 Package RELFIX5: a guide you can leave
 - **Players:** Escape closes the road's "Tap T-2" guide at once (it had no button for 12 s and Escape did nothing). It comes back with the next visit to the road, not with the next tap, and no longer stays on the screen over the village or another fight.
 - **Tests:** `firsthour2b` checks all three. `a11y1208` had met that guide in its fight. `dungeonq1` waits for the second half of the German words before it goes offline (OPT19, OPT21).
 - **Code:** `guideToTutorial2` and the A11Y1208 Escape handler in `arena_app.js`.
+## 2027-01-01 Package OPT24: the forced reads of a fight's redraw are not the cost (ledger C5)
+- **Players:** no change. Nothing built: taking the reading features out altogether saved under 6% of the redraws.
+- **Code:** `tools/perf/redraw.js --stub`, and the turn's whole main thread, layout and style time.
+
+## 2027-01-01 Package OPT23: keeping fight tiles over a redraw does not pay (ledger C5)
+- **Players:** no change. Keeping the tiles that did not change was built and measured; a turn's redraw was no faster, so it was left out.
+- **Code:** `tools/perf/redraw.js` (what a fight's redraws cost, tiles kept). Numbers: `docs/perf/ledger.md` row C5.
 
 ## 2027-01-01 Package EXMODES2: the Wilds tuned (simulations only)
 - **Players:** the first act of the Wilds is a little harder, its later steps much less steep, and the Legate sets out with the War Banner (was the Purse). Steps come in a new order and make elites and bosses hardier, no longer stronger.
