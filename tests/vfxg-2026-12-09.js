@@ -22,7 +22,7 @@ ok(/fx1205Event\(ev, env, o, false\);\s*\n\s*if\(vfxgEvent\(ev, env, o, false\)\
 ok(/if\(T === 'frenzy' && ev\.twin\)/.test(V), 'Twin Strike\'s blades branch is still there for a plain Twin Strike');
 ok(/ev\.type === 'frenzy' && !\(ev\.desperado && window\.FX && FX\.V && FX\.V\.lastStand\)/.test(A), 'Frenzy\'s rage flare steps aside for Desperado');
 ok(/M\.rmEvent = [^\n]*vfxgEvent\(ev, env, \{level:'low'\}, true\)/.test(V), 'the reduced-motion pass runs vfxgEvent (the flash and the cue)');
-const sec = V.slice(V.indexOf('// 16. VFXG'), V.lastIndexOf('})(typeof window')); // section 16 closes the module (SFX2 / SFX4 read up to the reduced-motion pass)
+const sec = V.slice(V.indexOf('// 16. VFXG'), V.indexOf('// 16. EXFX1')); // 2027-01-01 (TESTDEBT21): its own section, later ones follow it; // section 16 closes the module (SFX2 / SFX4 read up to the reduced-motion pass)
 ok(V.indexOf('// 16. VFXG') > V.indexOf('// fxBatchVfx\'s reduced-motion pass') && sec.length > 3000 && !/filter\s*:|mix-blend-mode|infinite|iterations/.test(sec), 'section 16: no filter, no blend mode, no loop');
 ok(!/\[\{[^\]]*\b(width|height|left|top|margin)\s*:/.test(sec.replace(/style\.cssText[^;]*;/g, '')), 'section 16: keyframes move transform / opacity only');
 ok(['lastStand', 'hasteGust', 'miasmaWaft'].every(k=> new RegExp('\\n  ' + k + '\\(P\\)\\{').test(sec)), 'section 16: the three cues, built from SoundKit.prim');

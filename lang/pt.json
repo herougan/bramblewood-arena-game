@@ -7800,5 +7800,8 @@
  "Set complete": "Coleção completa",
  "{n} of them open a {pack} in the Shop.": "Com {n} abres na loja: {pack}.",
  "Enough for a {pack}: open it in the Shop.": "Chega para: {pack}. Abre-o na loja.",
- "{pack}: trade {token} for it in the Shop": "{pack}: troca por {token} na loja"
+ "{pack}: trade {token} for it in the Shop": "{pack}: troca por {token} na loja",
+ "A Water Bolt flies before the swing: two hits a turn. The middle can be clear before they are ready.": "O Virote de água sai antes do golpe: dois acertos num turno. O meio pode ficar livre antes de eles estarem prontos.",
+ "Bleed adds up with every bite and hurts the enemy on its own turn. Start in the first round.": "O Sangramento se acumula a cada mordida e fere o inimigo no turno dele. Comece na primeira rodada.",
+ "Sleep Powder falls on those it reaches. Asleep, the archer misses its turn: that is the round you need.": "O Pó do sono cai sobre quem alcança. Dormindo, a arqueira perde o turno: é a rodada de que você precisa."
 }

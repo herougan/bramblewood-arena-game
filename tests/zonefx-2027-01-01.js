@@ -4,7 +4,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..'), rd = f=> fs.readFileSync(path.join(ROOT, f), 'utf8'), L = require('../tools/audit/lib.js');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } else if(process.env.FX_VERBOSE) console.log('  ok', m); };
-const A = rd('arena_app.js'), F = rd('bramblewood-fx-v.js'), S = F.slice(F.indexOf('// ===== 19. ZONEFX')), i0 = S.indexOf('const ZN_ART = ') + 15, ART = (0, eval)('(' + S.slice(i0, S.indexOf('};', i0) + 1) + ')'), look = (0, eval)('(' + /const ZONE_LOOK = (\{[\s\S]*?\}\});/.exec(A)[1] + ')');
+const A = rd('arena_app.js'), F = rd('bramblewood-fx-v.js'), S = F.slice(F.indexOf('// ===== 19. ZONEFX'), F.indexOf('// ===== 20.')) /* 2027-01-01 (TESTDEBT21): its own section */, i0 = S.indexOf('const ZN_ART = ') + 15, ART = (0, eval)('(' + S.slice(i0, S.indexOf('};', i0) + 1) + ')'), look = (0, eval)('(' + /const ZONE_LOOK = (\{[\s\S]*?\}\});/.exec(A)[1] + ')');
 ok(S.length > 4000 && !/filter\s*:|mix-blend-mode|infinite|iterations|setInterval|requestAnimationFrame/.test(S.replace(/\/\/[^\n]*/g, '')), 'the section has no filter, blend mode, loop or frame callback');
 const ks = Object.keys(look); ok(ks.length === 19 && ks.every(k=> ART[k]) && Object.keys(ART).every(k=> look[k]), 'every zone has its picture: ' + ks.filter(k=> !ART[k]));
 ok(ks.every(k=>{ const [a, b] = ART[k].map(x=> x.split('|')); return a.length === 11 && a.every(r=> r.length === 11) && b.length === 5 && b.every(r=> r.length === 5); }), 'the pictures are whole');

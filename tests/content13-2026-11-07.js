@@ -97,7 +97,7 @@ ok(KEYS.every(k=> typeof T[k] === 'string' && T[k].length), '5. its TX keys: ' +
 const CODES = ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'];
 for(const c of CODES){ const pack = JSON.parse(rd('lang/' + c + '.json')), miss = KEYS.map(k=> T[k]).filter(en=> !pack[en]);
   ok(!miss.length, `5. lang/${c}.json has every Drill Grounds text: ${miss.join(' | ')}`); }
-ok(/"mdg": \("mtut",/.test(asm) && /"dg", "lb", "uc"/.test(asm) && /"muc","mdg"\]\)/.test(app), '5. its map art is derived in the build (MAP_ART_DERIVED) and listed in MAP_ART_IDS');
+ok(/"mdg": \("mtut",/.test(asm) && /"dg", "lb", "uc"/.test(asm) && /"muc","mdg"[,\]]/.test(app), '5. its map art is derived in the build (MAP_ART_DERIVED) and listed in MAP_ART_IDS');
 
 console.log(fail ? `content13: ${fail} of ${n} checks FAILED` : `content13: all ${n} checks passed`);
 process.exit(fail ? 1 : 0);

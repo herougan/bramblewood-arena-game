@@ -7800,5 +7800,8 @@
  "Set complete": "已集齊",
  "{n} of them open a {pack} in the Shop.": "集齊{n}枚可在商店開啟{pack}。",
  "Enough for a {pack}: open it in the Shop.": "已夠開啟{pack}：去商店打開吧。",
- "{pack}: trade {token} for it in the Shop": "{pack}：在商店用{token}兌換"
+ "{pack}: trade {token} for it in the Shop": "{pack}：在商店用{token}兌換",
+ "A Water Bolt flies before the swing: two hits a turn. The middle can be clear before they are ready.": "水彈在揮擊之前飛出：一回合打中兩次。在它們準備好之前，中間就能清空。",
+ "Bleed adds up with every bite and hurts the enemy on its own turn. Start in the first round.": "流血隨每次叮咬疊加，並在敵人自己的回合傷到它。第一回合就開始。",
+ "Sleep Powder falls on those it reaches. Asleep, the archer misses its turn: that is the round you need.": "催眠粉會落在夠得著的敵人身上。射手睡著就錯過它的回合，這正是你需要的一回合。"
 }

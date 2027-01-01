@@ -4,7 +4,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..'), rd = f=> fs.readFileSync(path.join(ROOT, f), 'utf8'), L = require('../tools/audit/lib.js');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } else if(process.env.FX_VERBOSE) console.log('  ok', m); };
-const A = rd('arena_app.js'), F = rd('bramblewood-fx-v.js'), S = F.slice(F.indexOf('// ===== 18. VFXRUN1')), T = rd('arena_template.html');
+const A = rd('arena_app.js'), F = rd('bramblewood-fx-v.js'), S = F.slice(F.indexOf('// ===== 18. VFXRUN1'), F.indexOf('// ===== 19.')) /* 2027-01-01 (TESTDEBT21): its own section */, T = rd('arena_template.html');
 ok(S.length > 4000 && !/filter\s*:|mix-blend-mode|infinite|iterations|getComputedStyle|setInterval|requestAnimationFrame/.test(S.replace(/\/\/[^\n]*/g, '')), 'the section has no filter, blend mode, loop or frame callback');
 ok(/windup: sd\(390\*/.test(A) && /strike: sd\(570\*/.test(A) && /impactPad: sd\(180,30\)/.test(A) && /ev\.type==='death'\) base = 900;/.test(A) && /CD1_SLOW = \{rate:0\.5, ms:450, stop:240/.test(A), 'the fight\'s own clock is what it was: a swing, a death\'s beat, 690 ms for the last blow');
 ok(!/vfx7Hit|vfx7Death/.test(A) && !/M\.heavyShock\(t2/.test(rd('bramblewood-fx-a.js')), 'the looks these replace are gone');

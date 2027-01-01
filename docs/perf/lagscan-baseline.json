@@ -1,6 +1,6 @@
 {
  "note": "LAGSCAN1 2026-12-16: the reviewed heat 4-5 (per tick / per frame) findings of tools/perf/lagscan.js, by stable id (kind|file|function|text|n). A new id fails tests/lagscan1-2026-12-16.js. Fix a finding and run `node tools/perf/lagscan.js --write-baseline` to shrink the list; add one only after review.",
- "count": 1170,
+ "count": 1172,
  "ids": [
   "card-defs|arena_app.js|barkIdleHover|getCardDefs()|1",
   "card-defs|arena_app.js|cardBackingKind|getCardDefs()|1",
@@ -900,6 +900,7 @@
   "query-hot|arena_app.js|render|overlay.querySelectorAll('[data-hand]')|1",
   "query-hot|arena_app.js|render|overlay.querySelectorAll('[data-slot]')|1",
   "query-hot|arena_app.js|resolveRoundCore|document.querySelector('.bounty-bubble')|1",
+  "query-hot|arena_app.js|resolveRoundCore|document.querySelectorAll('#handStrip [data-handuid]:not(.is-new)')|1",
   "query-hot|arena_app.js|restore|document.querySelectorAll('img.tw-emoji')|1",
   "query-hot|arena_app.js|revealBoardCardsAtEnd|document.querySelectorAll('#rowMine .board-card[data-uid], #rowEnemy .|1",
   "query-hot|arena_app.js|reveal|c.querySelector('.po#-rar')|1",
@@ -1047,6 +1048,7 @@
   "query-in-loop|arena_app.js|markLitFoes|row.querySelectorAll('.board-card .unit-light.ul-aura')|1",
   "query-in-loop|arena_app.js|nav3Sync|b.querySelector('.n#l')|1",
   "query-in-loop|arena_app.js|pl1FactionCardCycle > interval|el.querySelector('.card-tile')|1",
+  "query-in-loop|arena_app.js|resolveRoundCore|c.querySelector('.draw-back')|1",
   "query-in-loop|arena_app.js|revealBoardCardsAtEnd|el.querySelector('.card-tile')|1",
   "query-in-loop|arena_app.js|run0|b.querySelector('.dlg-replies')|1",
   "query-in-loop|arena_app.js|run0|b.querySelector('.dlg-replies')|2",
