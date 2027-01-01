@@ -1,3 +1,8 @@
+## 2027-01-01 Package FUN2: one theme card each for Rabbits, Pounce, Swarm and Whales (proposal, nothing in the game changes)
+- **Found:** a good plain card does nothing for an old theme; one that rewards staying on theme does. One Warren Scout with Kin Rally 2 takes a Rabbit deck from 4% to 11%.
+- **Proposed** (FUN2-1): Sperm Whale Elder on Map 25, Warren Scout 27, Lynx 28, Swarm Matriarch 29, all inside the budget. In a trial with the cards players really collect, decks built for fun win 9.8% on Maps 31-40 (now 7.7) and the Map reference's road stays the same on all 315 fights.
+- **Tools:** `tools/fun2/theme_card_2027_01_01.js` (one card in a theme's deck, on GitHub), `tools/fun2/apply_2027_01_01.py` (the proposal; `--apply` writes it). Read first: `docs/knowledge/theme-support.md`.
+
 ## 2027-01-01 Package OPT25: where a fight's style time goes (ledger C20)
 - **Players:** no change. No broad restyle was found that would save a third, so nothing was changed.
 - **Code:** `tools/perf/restyles.js` also gives the time by pass size and the longest passes; `tools/perf/redraw.js --css` tries a turn with extra rules.
