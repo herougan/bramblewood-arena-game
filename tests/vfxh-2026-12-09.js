@@ -68,7 +68,7 @@ const OPEN = `(async()=>{ adminModeEnabled = true; switchTab('play'); startConqu
     .observe(document.body, {childList: true, subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true});
   ['barbsSting', 'poisonApply', 'pocketSnatch', 'swipeTone', 'coffeeTone', 'twinShing', 'frenzyTone', 'fieldSnap', 'broodTend', 'buffUp'].forEach(k=>{ const f = SoundKit[k]; if(typeof f === 'function') SoundKit[k] = (...a)=>{ window.__snd.push(k); return f(...a); }; });
   const spy = (o, k, tag)=>{ const f = o && o[k]; if(typeof f === 'function') o[k] = (...a)=>{ window.__calls[tag] = (window.__calls[tag] || 0) + 1; return f(...a); }; };
-  spy(FX.V, 'twinSlash', 'twin'); spy(SkillFX, 'rageFlare', 'rage'); spy(SkillFX, 'espritAura', 'aura');
+  spy(FX.V, 'twinSlash', 'twin'); spy(SkillFX, 'rageFlare', 'rage'); spy(SkillFX, 'espritAura', 'aura'); spy(FX.V, 'statUp', 'up');
   const ft = window.floatText; window.floatText = (el, txt, ...r)=>{ window.__float.push(String(txt)); return ft(el, txt, ...r); };
   return true; })()`;
 const EVJ = {
@@ -111,7 +111,7 @@ const CUE = {barbs:['barbsSting', 'poisonApply'], pick:['pocketSnatch', 'swipeTo
       ok(['high', 'none'].every(l=> r[l].snd.filter(s=> s === c[0]).length === 1 && !r[l].snd.includes(c[1])), `${k}: its own cue ${c[0]} plays once, not ${c[1]}, at High and at None (${r.high.snd.join(',')} | ${r.none.snd.join(',')})`); }
     ok(R.coffee.high.calls.twin === undefined && R.coffee.high.calls.rage === undefined, `coffee: Twin Strike's blades and Frenzy's 💢 step aside (${JSON.stringify(R.coffee.high.calls)})`);
     ok(R.coffee.high.float.some(t=> /☕/.test(t)) && !R.coffee.high.float.some(t=> /Twin Strike|Frenzy/.test(t)), `coffee: the ☕ float stays, no Twin Strike float (${R.coffee.high.float.join(' | ')})`);
-    ok(R.brood.high.calls.aura === undefined, `broodmother: the shared buff aura steps aside (${JSON.stringify(R.brood.high.calls)})`);
+    ok(R.brood.high.calls.aura === undefined && R.brood.high.calls.up === undefined, `broodmother: the shared buff aura steps aside (${JSON.stringify(R.brood.high.calls)})`);
     // Coffee: once a round a unit (its statusFx and frenzy draw one look), again the next round
     await level(pg, 'high'); await count(pg, EVJ.coffee);
     const same = await count(pg, EVJ.coffee, true, false), next = await count(pg, EVJ.coffee, false, false);
@@ -123,7 +123,7 @@ const CUE = {barbs:['barbsSting', 'poisonApply'], pick:['pocketSnatch', 'swipeTo
     const pp = await count(pg, PLAIN.poison), tw = await count(pg, PLAIN.twin), bf = await count(pg, PLAIN.buff);
     ok(pp.n === 0 && pp.snd.includes('poisonApply') && !pp.snd.includes('barbsSting'), `a plain Poison: no barbs, poisonApply (${pp.n}, ${pp.snd.join(',')})`);
     ok(tw.n === 0 && tw.calls.twin === 1 && tw.calls.rage === 1 && tw.snd.includes('twinShing') && tw.float.some(t=> /Twin Strike/.test(t)), `a plain Twin Strike keeps its blades, 💢, cue and float (${JSON.stringify(tw.calls)}, ${tw.snd.join(',')})`);
-    ok(bf.n === 0 && bf.calls.aura === 1 && bf.snd.includes('buffUp'), `a plain named buff keeps the aura and buffUp (${JSON.stringify(bf.calls)}, ${bf.snd.join(',')})`);
+    ok(bf.n === 0 && bf.calls.up === 1 && bf.calls.aura === undefined && bf.snd.includes('buffUp'), `a plain named buff keeps its shared look (VFXRUN3's chevrons, the aura's place) and buffUp (${JSON.stringify(bf.calls)}, ${bf.snd.join(',')})`);
     await pg.close();
     // ---- 3. reduced motion: no node, a flash, the cue
     const rm = await open(true);

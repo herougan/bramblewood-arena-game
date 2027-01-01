@@ -99,7 +99,7 @@ const RUNS = [ // [name, js, selector that must appear, selector that must not]
   await pg.route(/^https?:\/\/(?!127\.0\.0\.1)/, r=> r.abort()); // offline: no Supabase or font calls
   await pg.addInitScript(SKIP);
   await pg.goto('http://127.0.0.1:' + srv.address().port + '/index.html', {waitUntil: 'domcontentloaded', timeout: 180000});
-  await pg.waitForFunction("typeof startConquestMatch === 'function'", null, {timeout: 180000}); await pg.waitForTimeout(1300);
+  await pg.waitForFunction("typeof startConquestMatch === 'function' && window.FX && FX.H && FX.H.arrowShot" /* 2027-01-02: the effect files load after the page; on a busy machine 1.3 s was not enough */, null, {timeout: 180000}); await pg.waitForTimeout(1300);
   await pg.evaluate('(()=>{ ' + OWN + ' })()'); await pg.evaluate(BOARD);
   await pg.evaluate(()=>{ window.__fxDebug = true; const w = console.warn; console.warn = (...a)=>{ if(/^FX\.H/.test(String(a[0]))) console.error(...a); else w(...a); }; }); // an FX.H handler that throws fails the run
   ok(await pg.evaluate(fns=> !!(window.FX && FX.H) && fns.every(f=> typeof FX.H[f] === 'function'), FNS), 'the built page has the FX14 looks');

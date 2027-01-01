@@ -2666,6 +2666,12 @@ Owner 2026-12-24 15:49 ("my favourite type of box opening is gilded chest. Excep
 - ✅ **Signs of life** (`expIdle`, `.ex9life`): bubbles, sparks, a candle, the fire, a ripple, a swinging lantern by the host; about 20 s after each draw, then still.
 - Not in the Effects Lab: they need a run; `tools/fx/exfx_strip.js` shows them frame by frame.
 
+## 2027-01-02 additions (package EXANIM1): the Expedition between its activities [CSS]
+`expWas` (what the page looked like at the tap), `expAfter`, `expWalk`, `expArrive2`, `expHudFx` in `bramblewood-expedition-ui.js`; styles in the EXANIM1 block. Transform, opacity, clip-path; no loop. Strips: `tools/fx/exfx_strip.js --only '^x-'`.
+- ✅ **Merge** (`exTwinL`, `exTwinR`, `exOne`; `exMerge`) · **a card joins, one leaves** (`exJoin`, `exLeave`) · **a heart breaks** (`exHalfL`, `exHalfR`; `exCrack`) · **a win is hung up** (`exHung`; `exTally`, a note higher each).
+- ✅ **The walk** (`exWalk`; `pawnStep`), the only one that holds the next page: 0.52 / 0.43 / 0.34 s · **an act unrolls** (`exUnroll`, `exDot`, `exLoom`) · **a rival comes in** (`exCome`, `exMarch`) · **a mode opens** (`exDoor`) · **a leader leads** (`exLed`) · **ten wins** (`ex9Tally`, `ex9Seal`).
+- ✅ Small: `exHop`, `exPin`, `exUnfold`, and a number that changed floats off its pill (`data-plus`, `exPlus`).
+
 ## 2027-01-01 additions (package FXGAPS1): fights, the moments with nothing to see or hear [px sprites, FX.V section 16]
 `exfxEvent` in `bramblewood-fx-v.js` (tables `EXFX_STATUS`, `EXFX_HIT`, `EXFX_AIR`, `EXFX_DRIFT`, `EXFX_TRIG`). Each under 460 ms (a field's drift 760), once a round a unit; reduced motion: the sound. A new kind gets a row here, then `tools/fx/gaps.js`.
 - ✅ Leech drinks / lets go (`leechSip`, `leechDrop`) · Wet drips, dries (`wetDrip`, `dryPuff`) · Tide washes over the middle (`tideWash`) · Haunted's ghosts (`hauntDrift`) · Magnet (`magnetTug`) · Crosswind, Haste (`crossGust`) · Enfeeble's drooping blade (`droop`) · slipping (`slipSkid`) · can't pay (`noPay`) · ink (`inkCloud`).
@@ -2705,6 +2711,13 @@ Owner 2026-12-24 15:49 ("my favourite type of box opening is gilded chest. Excep
 - ✅ **A leader** (`leaderRing`, 0.35 s; `crownHTML`; `leaderBow` on his row): replaces the soft rings, the flash and the ring in the middle of the field.
 - ✅ **Next turn** (`.vr2-sign`; `handWake`, 45 ms a card): the sign's 0.9 s are as before; a tap ends them.
 
+## 2027-01-02 (package BIGBOSS1): a big boss's painting [one WebGL canvas, one pass, 1.5 or 3.5 s, once a fight]
+`bramblewood-bosssplash.js` (data file `boss-splash`, fetched when his map opens); rows in `BOSS_SPLASH` (`arena_app.js`). Not in the lab (the paintings are too big for it): `docs/design/bigboss1/look.js` draws any moment.
+- ✅ **Depth:** painting + a 6 KB map (`tools/art/boss_splash.py`): near spots move and grow more than far ones. No cut-out layers.
+- ✅ **His own thing** (`look`): `sand`, `snow` (cracks in four steps, then the eyes), `ember` (the lid, lava, embers). Cues bb1Sand, earthquakeTone, bb1Name, tapeRip.
+- ✅ **The tear:** two stiff halves open from the left, then part; the name leaves with the lower one.
+- Low, reduced motion, no WebGL: the painting as a picture. None, or not loaded: BOSSIN2's band, or nothing.
+
 ## 2027-01-01 (package BOSSIN2): the boss's picture drops in, the ground answers [WAAPI transform / opacity; the frame's bend: clip-path on three layers for 0.72 s]
 `bramblewood-fx-v.js` section 21 (`FX.V`). Lab: `manifest/bossin2.js`. Replaces BOSSIN's dark start and its dust film.
 - ✅ **Drop** (`bossDrop`): stretched from 90 ms, lands at 300 ms (`bossLands`), flat, up, down, still at 810 ms; outline, trim and art are cut by one bent path. The band (`translate`) and the name (`scale`) jolt for 0.42 s.
@@ -2741,3 +2754,6 @@ Reduced motion and Effects None: the numbers, the battle log and the sounds stay
 - ✅ **Back from the dead** (`arise`, 0.5 s, its landing by Health): replaces `SkillFX.reviveRise`, and the portal for `spawn {kind:'revive'}`.
 - ✅ **Arrow** (`FX.H.arrowShot`): pixel arrow and bow, size by damage, the flight as one animation on the compositor.
 - Low: every other frame. Reduced motion and None: the numbers, the words and the sounds.
+
+## Castle emotes (MULTI1, 2027-01-02)
+- ✅ **A castle talks** (`castleEmoteShow`, 2.1 s, CSS transform and opacity only, one element a side): the castle nods, a cut-out creature hops out of the gate, acts the emote (wave, bow, jump, shake, tilt, droop) beside a speech bubble, and hops back. Sound `SoundKit.castleEmote` (latch, then the emote's phrase; the rival's a fourth lower). Runs on a tap, never on a hit. Reduced motion and Effects None: it stands there, still.
