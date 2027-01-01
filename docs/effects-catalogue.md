@@ -2744,3 +2744,6 @@ Reduced motion and Effects None: the numbers, the battle log and the sounds stay
 - ✅ **Back from the dead** (`arise`, 0.5 s, its landing by Health): replaces `SkillFX.reviveRise`, and the portal for `spawn {kind:'revive'}`.
 - ✅ **Arrow** (`FX.H.arrowShot`): pixel arrow and bow, size by damage, the flight as one animation on the compositor.
 - Low: every other frame. Reduced motion and None: the numbers, the words and the sounds.
+
+## 2027-01-02 (package STORYFX1): twelve living pictures for the story [one canvas a scene]
+`bramblewood-storyfx.js` (`StoryFx.mount`, `StoryFx.card`): comet, algae, flies, sand, echo, fire, lantern (behind the speakers of a big talk), quake, build, bridge, dry, rain (a strip over a small one), six variants. One toy, one turn on a line, one sound each; canvas at twice the picture's pixels, 30 fps (20 on Low), still at None and reduced motion. Lab: `manifest/storyfx1.js`. Who plays where: `docs/design/storyfx1/plan.md`.
