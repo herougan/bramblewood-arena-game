@@ -161,18 +161,15 @@
     "Sleep Powder",
     "Bloom"
    ],
-   "added": [
-    "Wellspring"
-   ],
+   "added": [],
    "featured": [
     "Poison Powder",
     "Sleep Powder",
-    "Bloom",
-    "Wellspring"
+    "Bloom"
    ],
    "ridesAlong": "",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2027-01-01 (ZONES3): + Wellspring (Capybara)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2027-01-01 (ZONES3): + Wellspring (Capybara); 2027-01-01 (ROAD2, ZONES3-3): - Wellspring (to Map 15)",
    "thematicAdditions": []
   },
   "m4": {
@@ -183,18 +180,15 @@
     "Echolocation",
     "Keen Sense"
    ],
-   "added": [
-    "Disarm"
-   ],
+   "added": [],
    "featured": [
     "Illuminate",
     "Echolocation",
-    "Keen Sense",
-    "Disarm"
+    "Keen Sense"
    ],
    "ridesAlong": "Amplifier",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2026-12-24 (MAPSK3): + Keen Sense (owner 12-24 11:51: caves and alcoves; Cave Olm, Quarry Mole); 2026-12-24 (MAPSK3): - Leech (owner 12-24 11:51: \"leech from there back to 7\"; Map 7); 2027-01-01 (ZONES3): + Disarm (Guano Beetle; before the first bad zone, Map 20)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2026-12-24 (MAPSK3): + Keen Sense (owner 12-24 11:51: caves and alcoves; Cave Olm, Quarry Mole); 2026-12-24 (MAPSK3): - Leech (owner 12-24 11:51: \"leech from there back to 7\"; Map 7); 2027-01-01 (ZONES3): + Disarm (Guano Beetle; before the first bad zone, Map 20); 2027-01-01 (ROAD2, ZONES3-3): - Disarm (to Map 12)",
    "thematicAdditions": []
   },
   "mh": {
@@ -246,16 +240,18 @@
     "Shield"
    ],
    "added": [
-    "Palisade"
+    "Palisade",
+    "Disarm"
    ],
    "featured": [
     "Taunt",
     "Shield",
-    "Palisade"
+    "Palisade",
+    "Disarm"
    ],
    "ridesAlong": "Shield Call",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2026-12-24 (MAPSK3): - Keen Sense (owner 12-24 11:51: \"Move Keen Sense into caves and alcoves\"; Map 9); 2027-01-01 (ZONES3): + Palisade (Hazel Coppice)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2026-12-24 (MAPSK3): - Keen Sense (owner 12-24 11:51: \"Move Keen Sense into caves and alcoves\"; Map 9); 2027-01-01 (ZONES3): + Palisade (Hazel Coppice); 2027-01-01 (ROAD2, ZONES3-3): + Disarm (Redwood Woodpecker; before the first bad zone, Map 20)",
    "thematicAdditions": []
   },
   "mk": {
@@ -309,15 +305,18 @@
     "Poison Arrow",
     "Spawn"
    ],
-   "added": [],
+   "added": [
+    "Wellspring"
+   ],
    "featured": [
     "Evasive",
     "Poison Arrow",
-    "Spawn"
+    "Spawn",
+    "Wellspring"
    ],
    "ridesAlong": "Broodmother",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2027-01-01 (ROAD2, ZONES3-3): + Wellspring (Clownfish)",
    "thematicAdditions": []
   },
   "ml": {
@@ -420,7 +419,7 @@
    ],
    "ridesAlong": "",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2027-01-01 (ZONES3): + Undermine (Antlion; one light carrier on Map 19)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); 2027-01-01 (ZONES3): + Undermine (Antlion; one light carrier on Map 19); 2027-01-01 (ROAD2, ZONES3-3): Undermine is on the Dune Jackal Scout, no longer on the Antlion of Map 19",
    "thematicAdditions": []
   },
   "mt": {

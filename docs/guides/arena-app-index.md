@@ -24,7 +24,7 @@
 
 ## Most-called helpers in arena_app.js (reuse before writing a new one)
 
-`escapeHtml` 2033, `escapeAttr` 1484, `getCardDefs` 682, `numOr` 438, `boardCardEl` 396, `showToast` 340, `reducedMotion` 300, `floatText` 222, `fxAtLeast` 204, `fnoise` 199, `hasGsap` 163, `iconHTML` 153, `cardTileHTML` 140, `switchTab` 135, `mapNumberOf` 129, `fightSafe` 105, `sk1Patch` 95, `loadConquestProgress` 93, `denyShake` 91, `conquestNodeId` 90, `sleep` 80, `isSignedIn` 77, `hqTileEl` 76, `cardBaseLevel` 76, `renderBoard` 73, `fxHook` 73, `viewerHandPid` 71, `mainConquestMaps` 67, `tabOpen` 66, `baseKind` 65, `findConquestNode` 63, `grantText` 61, `fxLevel` 61, `grantCurrency` 58, `loadTutorialDone` 57, `loadDialogueFlags` 57, `renderPlay` 56, `updateCardStatusDisplay` 52, `updateCardHpDisplay` 51, `parseGrantText` 50, `mapIdAt` 49, `unlockCardForPlayer` 48, `saveCurrencies` 48, `skillDefOf` 46, `setDialogueFlag` 45, `deckTotal` 45, `isMapUnlocked` 44, `featureUnlocked` 44, `dnFloat` 44, `renderForge` 43, `animMs` 41, `maxCopiesForRarity` 40, `loadTutorial2Done` 40, `invalidateCardDefs` 38, `dnLogNum` 36, `cardSourceOf` 36, `blip` 36, `loadFactionChoice` 35, `copyLevel` 35, `copyModelOn` 34
+`escapeHtml` 2081, `escapeAttr` 1523, `getCardDefs` 695, `numOr` 444, `boardCardEl` 403, `showToast` 338, `reducedMotion` 305, `floatText` 226, `fxAtLeast` 208, `fnoise` 199, `hasGsap` 164, `iconHTML` 153, `cardTileHTML` 139, `switchTab` 137, `mapNumberOf` 131, `fightSafe` 105, `loadConquestProgress` 96, `sk1Patch` 95, `denyShake` 92, `conquestNodeId` 90, `sleep` 80, `isSignedIn` 79, `hqTileEl` 77, `cardBaseLevel` 76, `renderBoard` 73, `fxHook` 73, `viewerHandPid` 72, `tabOpen` 69, `mainConquestMaps` 67, `baseKind` 67, `findConquestNode` 65, `fxLevel` 64, `loadTutorialDone` 61, `grantText` 61, `loadDialogueFlags` 58, `grantCurrency` 58, `renderPlay` 56, `updateCardHpDisplay` 54, `updateCardStatusDisplay` 53, `saveCurrencies` 50, `parseGrantText` 50, `unlockCardForPlayer` 49, `mapIdAt` 49, `skillDefOf` 46, `setDialogueFlag` 46, `dnFloat` 46, `isMapUnlocked` 45, `featureUnlocked` 45, `deckTotal` 45, `renderForge` 43, `loadTutorial2Done` 43, `maxCopiesForRarity` 41, `animMs` 41, `invalidateCardDefs` 39, `cardSourceOf` 39, `dnLogNum` 37, `blip` 36, `loadFactionChoice` 35, `copyLevel` 35, `isEasterEgg` 34
 
 ## Blocks that tests cut out and evaluate (keep the `NAME:BEGIN` / `NAME:END` lines; edit inside them with care)
 
@@ -63,6 +63,7 @@
 - `DOPA2`: dopa2-2026-12-24.js
 - `PALE_DESERT`: no test names it
 - `C13_ADMIN_SUBMAPS`: content13-2026-11-07.js
+- `DUNGEONQ1`: no test names it
 - `NET1_RAID`: net1-2026-11-12.js
 - `TUTORIAL_LEVEL0_UT`: animal-tags-2026-10-19.js
 - `ROGUE2_FIGHT`: no test names it
@@ -84,23 +85,27 @@
 - `VFXF`: vfxf-2026-12-08.js
 - `AV1CINE`: av1cine-2026-12-17.js, fx8-2026-11-12.js
 - `FORGE_UX`: ux-2026-10-19.js
+- `MATERIA2`: materia2-2026-12-31.js
 - `SCALE_TRAIL`: scale-trail-2026-10-18.js
 - `FORGE_FG`: fg-2026-10-19.js
 - `NAV5`: no test names it
-- `VILLAGE2`: no test names it
+- `VILLAGE2`: vfxreel1-2026-12-25.js
 - `NAV4`: nav4-2026-12-06.js
 - `UX1207`: poll1-2026-11-17.js, ux1207-2026-12-07.js, uxd-2026-12-07.js
 - `UXB`: uxb-2026-12-07.js
 - `NAV3`: nav3-2026-12-04.js
 - `HANDPOSE`: no test names it
 - `NEST_SLOTS_NF`: ne-2026-10-24.js, nf-2026-10-19.js
+- `SUBDROP1`: no test names it
 - `FACTION_REWARD_TRACK`: faction2-2026-12-01.js, rewards-pass-2026-10-21.js
+- `JOURNEY1`: no test names it
+- `COLLECT1A`: no test names it
 - `UI17_FULL_RESET`: ui17-2026-11-03.js
 - `SECREV3_MARKET`: secrev3-2026-12-16.js
 
 ## Engine: AI (CPU) functions
 
-`aiDevourPlan`, `aiEvoluteBase`, `aiEquipWorth`, `aiEquipPlay`, `aiHazardPick`, `aiHazardWorth`, `aiChooseSlot`, `aiLaneWeight`, `aiLanePick`, `aiLaneBonus`, `aiLaneTie`, `aiPowderVs`, `aiBonusVs`, `aiGiWorth`, `aiCanSwing`, `aiSwingOdds`, `aiChooseSlotSmartest`, `aiSlotScorerSmartest`, `aiBloomOdds`, `aiBloomSlotTerm`, `aiWinEnds`, `aiDeckAvgCost`, `aiReserveOf`, `aiPlanPlay`, `aiSimSwing`, `aiSimProject`, `aiSimState`, `aiSimLoad`, `aiSimPos`, `aiSimPlayOut`, `aiSimLook`, `aiLosingBadly`, `aiSavePlan`, `aiLeaderToGather`, `aiFreeCard`, `aiBestKillNow`, `aiDoomed`, `aiSacrificePick`, `aiFieldWorth`, `aiDarkCastWorth`, `aiSightMissAt`, `aiPitch`, `aiSpellGainNow`, `aiUsefulNow`, `aiResourceGap`, `aiIncomingOnBramble`, `aiLethalBlock`, `aiShortOfResources`, `aiFogFor`, `aiSees`, `aiFront`, `aiFoes`, `aiHugeLoss`, `aiTakeTurn`, `aiTakeTurnInner`, `aiTakeTurnOnce`
+`aiDevourPlan`, `aiEvoluteBase`, `aiEquipWorth`, `aiEquipPlay`, `aiTileWorth`, `aiStandWorth`, `aiLayWorth`, `aiHazardPick`, `aiHazardWorth`, `aiChooseSlot`, `aiLaneWeight`, `aiLanePick`, `aiLaneBonus`, `aiLaneTie`, `aiPowderVs`, `aiBonusVs`, `aiGiWorth`, `aiCanSwing`, `aiSwingOdds`, `aiChooseSlotSmartest`, `aiSlotScorerSmartest`, `aiBloomOdds`, `aiBloomSlotTerm`, `aiWinEnds`, `aiDeckAvgCost`, `aiReserveOf`, `aiPlanPlay`, `aiSimSwing`, `aiSimProject`, `aiSimState`, `aiSimLoad`, `aiSimPos`, `aiSimPlayOut`, `aiSimLook`, `aiLosingBadly`, `aiSavePlan`, `aiLeaderToGather`, `aiFreeCard`, `aiBestKillNow`, `aiDoomed`, `aiSacrificePick`, `aiFieldWorth`, `aiDarkCastWorth`, `aiSightMissAt`, `aiPitch`, `aiSpellGainNow`, `aiUsefulNow`, `aiResourceGap`, `aiIncomingOnBramble`, `aiLethalBlock`, `aiShortOfResources`, `aiFogFor`, `aiSees`, `aiFront`, `aiFoes`, `aiHugeLoss`, `aiTakeTurn`, `aiTakeTurnInner`, `aiTakeTurnOnce`
 
 ## Engine: Trigger and effect firing
 
@@ -108,5 +113,5 @@
 
 ## Saved state
 
-191 localStorage key constants: `grep -n "_KEY = '" arena_app.js`. The cloud save is the `PROGRESS_KEYS` blob
+193 localStorage key constants: `grep -n "_KEY = '" arena_app.js`. The cloud save is the `PROGRESS_KEYS` blob
 (docs/guides/networking-api.md).

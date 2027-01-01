@@ -194,6 +194,8 @@
         // ENG37 (2026-11-08, owner 11:03): Shell (after attacking) (shell.when 'afterAttack', effects.shellWhen): afterAttackMult x Shell N's own price on
         // top (measured, skill-costs.json shellWhen); any other value costs nothing (the default rule); nothing without a Shell.
         if(k === 'shellWhen'){ const m = SK.shellWhen && +SK.shellWhen.afterAttackMult || 0, c = v === 'afterAttack' && effects.shell ? r2(m * (skillCost('shell', effects.shell) || 0)) : 0; S += c; parts.push(['skill', k, c, v === 'afterAttack' ? 'x' + m + ' of shell (after attacking)' : 'default']); return; }
+        // ROAD2 (2027-01-01): Swarm with a number (swarmN, or n in the skill itself) costs N^nPow x Swarm's price (it cost the same at 1 and 3); nPow measured, skill-costs.json swarm.nPow
+        if((k === 'swarmN' && effects.swarm) || (k === 'swarm' && v && v.n > 1)){ const N = Math.max(1, k === 'swarmN' ? numOf(v) : +v.n), one = skillCost('swarm', true) || 0, c = r2(one * (Math.pow(N, (SK.swarm && +SK.swarm.nPow) || 1) - (k === 'swarmN' ? 1 : 0))); S += c; parts.push(['skill', k, c, 'Swarm x ' + N]); return; }
         // ZONES3 (2027-01-01): how long a zone lies (zone<Kind>Life): x the zone's own price, which is for 3 rounds (the table's zoneLife {once, fight}, measured;
         // N rounds: N / 3, at most fight); nothing without the zone
         if(ZL && /^zone[A-Z]\w*Life$/.test(k)){ const z = k.slice(0, -4), m = v === 'once' ? ZL.once : v === 'fight' ? ZL.fight : Math.min(ZL.fight, (numOf(v) || 3) / 3), c = effects[z] ? r2((m - 1) * (skillCost(z, effects[z]) || 0)) : 0;

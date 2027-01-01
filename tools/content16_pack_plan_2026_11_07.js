@@ -165,7 +165,7 @@ const SEED = {
   // one card per achievement; budgetMap = the map a player usually reaches it on (for the budget's Map term; no source kind 'achievement' exists yet)
   achievements: {
     first_win:       ['courier-pigeon', 0, 'A pigeon that carries the news of your first win (Flying)'],
-    conquest_5:      ['warren-scout', 1, 'A rabbit scout (Keen Eye) for your first steps into the wilds'],
+    conquest_5:      ['sphagnum-vole', 5, 'Sphagnum Vole (Cure): a card nothing else gives out; the Warren Scout moved to Map 27 (2027-01-01, FUN2-1)'],
     wins_10:         ['sworn-shieldbearer', 3, 'A village shieldbearer (Loyal) who joins a seasoned warrior'],
     streak_5:        ['ember-wisp', 4, 'A hot streak: the Ember Firefly (Immolation)'],
     collector_50:    ['magpie-collector', 3, 'The Magpie Collector, for the Card Collector'],
