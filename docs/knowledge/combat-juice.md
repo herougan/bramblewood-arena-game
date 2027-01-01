@@ -25,6 +25,16 @@ Read 2027-01-01 by the coordinator (search gave the building agent titles only);
 5. One shake at a time: a weaker one is dropped while a stronger one runs. The field kicks against the blow.
 6. Every moment has a Low form, and none moves under reduced motion or Effects None.
 
+## Shots, shields, ice, rises (VFXRUN3, 2027-01-02)
+Search gave titles only again; nothing below the links was read by us, so they are places to look, not findings.
+- Clarity in League: https://www.leagueoflegends.com/en-gb/news/dev/clarity-in-league/ · its VFX style guide: https://nexus.leagueoflegends.com/en-us/2017/10/dev-leagues-vfx-style-guide/ (title only)
+- How UX design can help with VFX: https://medium.com/mighty-bear-games/how-ux-design-can-help-with-vfx-a0925f80e0f0 (title only)
+- Combat VFX readability on busy screens: https://gamineai.com/blog/top-down-combat-vfx-readability-2026-color-timing-system-busy-screens (title only; same house as the guide above)
+- Moonrise dev blog, dodging: https://gamedev.net/blogs/entry/2267312-moonrise-dev-blog-7-dodging (title only)
+- The soul of effects, timing: https://www.vfxapprentice.com/blog/the-soul-of-effects-what-is-timing-in-vfx (title only)
+
+**Our own films** (docs/design/vfxrun3-log-2027-01-02.md) say: a look drawn on the page spills over the next card on a full phone board (a card is 70 px wide, its gap 8); a word plate is wider than the card it names, so it lies on the neighbour; two symbols in front of two numbers ("sword heart +1 +1") cannot be told apart.
+
 ## Not found
 - No measured study of stop lengths, and nothing about the exact stops of the big card battlers. gamejuice.pages.dev is an empty page. Still unread: the Dead Cells articles (80.lv), arxiv.org/pdf/2011.09201.
 
