@@ -2580,7 +2580,7 @@ function socialTeardown(){
 function renderFriends(){
   const root = document.getElementById('view-friends'); if(!root) return;
   if(!isSignedIn()){
-    root.innerHTML = `<div class="panel fr-panel"><h2>👥 Friends</h2><p class="panel-sub">Add friends, see who’s online, and invite them to private matches.</p><button type="button" class="btn primary" id="frSignInBtn">Sign in to use Friends</button>
+    root.innerHTML = `<div class="panel fr-panel"><h2>👥 Friends</h2><p class="panel-sub">Add friends, see who’s online, and invite them to private matches.</p><button type="button" class="btn primary" data-duel="open">🤝 ${escapeHtml(TX('ui.multi1-friend'))}</button> <button type="button" class="btn" id="frSignInBtn">Sign in to use Friends</button>
       <div id="frExtras">${friendsExtrasHTML(0)}</div></div>`;
     document.getElementById('frSignInBtn').onclick = ()=> requireSignIn('to use Friends', ()=>{ switchTab('friends'); });
     wireFriendsExtras(root);
@@ -2600,6 +2600,7 @@ function renderFriends(){
   root.innerHTML = `<div class="panel fr-panel">
       <div class="fr-head"><h2>👥 Friends</h2>
         <div class="fr-code" title="Share this so friends can add you">Your code <b id="frMyCode">${escapeHtml(Social.myCode||'——')}</b> <button type="button" class="btn small ghost" id="frCopyCode">Copy</button></div></div>
+      <p class="m1-fr-duel"><button type="button" class="btn primary" data-duel="open">🤝 ${escapeHtml(TX('ui.multi1-friend'))}</button> <small>${escapeHtml(TX('ui.multi1-fine'))}</small></p>
       <form class="fr-search" id="frSearchForm" role="search">
         <input data-text-filter autocomplete="off" type="search" id="frSearchInput" placeholder="Friend code or player name" value="${escapeAttr(Social.searchTerm)}" aria-label="Friend code or player name">
         <button type="submit" class="btn primary">Search</button>
@@ -2669,6 +2670,48 @@ function mountBattleWeather(m){
   if(mountBattleWeather._wait) return;
   go(false);
 }
+function castleEmoteSide(m){ return localPid(m) === 2 ? 'B' : 'A'; }
+function castleMyCast(){ let L = null; try{ L = matchLeaderId(); }catch(e){} return castleCastOfCard(L) || 'courier'; }
+function castleEmoteSkin(){ try{ const id = COS.worn('emote'), slug = id && id.split(':')[1]; return slug && COS.isOwned(id) && CASTLE_EMOTE_SKIN[slug] ? slug : ''; }catch(e){ return ''; } }
+function castleEmoteBtnHTML(side){
+  const m = matchState; if(!castleEmoteMode(m)) return '';
+  if(side === castleEmoteSide(m)) return `<button type="button" class="m1-btn${Date.now() - (castleEmoteBtnHTML.at || 0) < CASTLE_EMOTE_GAP_MS ? ' is-cool' : ''}" data-m1="open" aria-haspopup="menu" aria-label="${escapeAttr(TX('ui.multi1-open'))}" title="${escapeAttr(TX('ui.multi1-open'))}">💬</button>`;
+  const mu = castleEmoteMuted(), t = TX(mu ? 'ui.multi1-unmute' : 'ui.multi1-mute'); if(!mu && !m._m1Heard) return '';
+  return `<button type="button" class="m1-btn is-mute" data-m1="mute" aria-pressed="${mu}" aria-label="${escapeAttr(t)}" title="${escapeAttr(t)}">${mu ? '🔕' : '🔔'}</button>`;
+}
+function castleWheelClose(focus){ const w = document.querySelector('.m1-wheel'); if(!w) return; w.remove(); if(focus){ const b = document.querySelector('[data-m1="open"]'); if(b) b.focus(); } }
+function castleWheelOpen(){
+  const m = matchState, side = m && castleEmoteSide(m), tile = m && hqTileEl(side); if(document.querySelector('.m1-wheel')) return castleWheelClose(true); if(!tile || !castleEmoteMode(m)) return;
+  const r = tile.getBoundingClientRect(), R = 84, pad = R + 34, cx = Math.max(pad, Math.min(innerWidth - pad, r.left + r.width / 2)), cy = Math.max(pad, Math.min(innerHeight - pad, r.top + r.height / 2)), skin = castleEmoteSkin();
+  const w = document.createElement('div'); w.className = 'm1-wheel'; w.setAttribute('role', 'menu'); w.setAttribute('aria-label', TX('ui.multi1-open')); w.style.cssText = `left:${Math.round(cx)}px;top:${Math.round(cy)}px`;
+  w.innerHTML = CASTLE_EMOTES.map((e, i)=>{ const a = (i * 60 - 90) * Math.PI / 180, t = TX(e[2]);
+    return `<button type="button" role="menuitem" class="m1-slot" data-m1-say="${e[0]}" style="--x:${Math.round(Math.cos(a) * R)}px;--y:${Math.round(Math.sin(a) * R)}px;--i:${i}"><span class="m1-slot-ico" aria-hidden="true">${castleEmotePic(e, skin)}</span><span class="m1-slot-t">${escapeHtml(t)}</span></button>`; }).join('')
+    + `<button type="button" class="m1-hub" data-m1="close" aria-label="${escapeAttr(_t('Close'))}"><img src="${castleCastSrc(castleMyCast())}" alt=""></button>`;
+  document.body.appendChild(w); try{ SoundKit.pageTurn && SoundKit.pageTurn(); }catch(e){}
+  const f = w.querySelector('.m1-slot'); if(f) f.focus({preventScroll:true});
+}
+function castleEmoteNet(msg){
+  const m = matchState; if(!msg || msg.t !== 'emote' || !m || !m.coop) return; castleEmoteIn('A', msg, String(gdNameOfPeer(msg.from)).slice(0, 24)); }
+function castleTemper(m){ const k = String((m.conquestNode && m.conquestNode.kind) || ''); return m.raidBoss || /boss/.test(k) ? 'proud' : ['warm', 'sly', 'shy', 'warm'][hashStr('temper:' + castleFoeName(m)) % 4]; }
+function duelDeckOk(deck, leader){ return deckTotal(publicDeck(deck)) === DECK_SIZE && !liveDeckErrors(deck, leader).length; }
+function duelMsg(msg){
+  const D = DUEL; if(!D || !msg || !msg.from || msg.from === D.me) return;
+  if(D.host && msg.t === 'hi'){
+    if(D.peer){ D.net.send(msg.from === D.peer ? D.answer : {t:'no', from: D.me, to: msg.from, why:'taken'}); return; }
+    if(msg.hash !== GD.defsHash){ D.net.send({t:'no', from: D.me, to: msg.from, why:'version'}); D.state = 'version'; return duelRender(); }
+    const p = msg.peer && typeof msg.peer === 'object' ? msg.peer : {}, me = duelMe(), lent = !!(p.lent || me.lent || !duelDeckOk(p.deck || {}, p.leader || null)), seed = (Math.random() * 1e9) >>> 0;
+    const you = {name: String(p.name || TX('ui.multi1-guest')).slice(0, 24), deck: lent ? duelLentDeck(seed) : p.deck, leader: lent ? null : p.leader || null, character: Object.prototype.hasOwnProperty.call(CHARACTER_DEFS, p.character) ? p.character : 'castle'};
+    const mine = {name: me.name, deck: lent ? duelLentDeck(seed + 1e6) : me.deck, leader: lent ? null : me.leader, character: me.character};
+    D.peer = msg.from; D.answer = {t:'go', from: D.me, to: msg.from, id: 'link-' + D.code + '-' + seed.toString(36), hash: GD.defsHash, lent, host: mine, you};
+    D.net.send(D.answer); return duelStart(D, D.answer.id, mine, you, lent); }
+  if(!D.host && msg.to === D.me){
+    if(msg.t === 'no'){ D.state = msg.why === 'version' ? 'version' : 'taken'; return duelRender(); }
+    if(msg.t === 'go' && msg.host && msg.you && /^link-[A-Z0-9]{4,6}-[a-z0-9]{1,9}$/.test(msg.id) && D.state !== 'go') return duelStart(D, msg.id, msg.you, msg.host, !!msg.lent); }
+  if(!D.host && msg.t === 'gone' && D.state !== 'go'){ D.state = 'slow'; duelRender(); }
+}
+async function duelShare(){ const D = DUEL; if(!D) return; const url = duelUrl(D.code), text = TX('ui.multi1-share');
+  if(navigator.share && matchMedia('(pointer: coarse)').matches){ try{ await navigator.share({title: 'Bramblewood Arena', text, url}); return; }catch(e){ if(e && e.name === 'AbortError') return; } }
+  bwCopy(url, TX('ui.multi1-copied')); }
 function rankParse(raw){
   let o = null; try{ o = JSON.parse(raw || 'null'); }catch(e){} const isO = x=> !!x && typeof x === 'object' && !Array.isArray(x), out = {last: {}, open: {}, wait: {}, srv: isO(o) && o.srv ? 1 : 0};
   if(!isO(o)) return out;

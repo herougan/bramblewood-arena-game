@@ -2026,6 +2026,9 @@ function wireSettingsButton(idSuffix){
     vlSel.value = voiceLinesMode();
     vlSel.addEventListener('change', ()=>{ setVoiceLinesMode(vlSel.value); document.querySelectorAll('select[id^="voiceLinesSelect"]').forEach(x=>{ x.value = voiceLinesMode(); }); showToast((TX('toast.voice-lines') + ' ') + vlSel.options[vlSel.selectedIndex].text); });
   }
+  const ceSel = document.getElementById('castleEmoteSelect'+idSuffix);
+  if(ceSel){ ceSel.innerHTML = `<option value="on">On</option><option value="off">Off</option>`; ceSel.value = castleEmotesOn() ? 'on' : 'off';
+    ceSel.addEventListener('change', ()=>{ try{ localStorage.setItem(CASTLE_EMOTE_KEY, ceSel.value); }catch(e){} document.querySelectorAll('select[id^="castleEmoteSelect"]').forEach(x=>{ x.value = ceSel.value; }); castleEmoteClear(); if(matchState) ['A', 'B'].forEach(castleEmotePaint); }); }
   const dsSel = document.getElementById('dialogueSpeedSelect'+idSuffix);
   if(dsSel){
     dsSel.innerHTML = [['slow','Slow'],['medium','Medium'],['fast','Fast']].map(([v, l])=> `<option value="${v}">${l}</option>`).join('');
@@ -2074,6 +2077,10 @@ function wireSettingsButton(idSuffix){
   panel.addEventListener('click', e=>{ if(e.target && e.target.closest && e.target.closest('.settings-close')) closeAnyOpenSettingsPanel(); e.stopPropagation(); });
   if(SETTINGS_OPEN.has(idSuffix)) open();
 }
+function castleCastOfCard(id){ const d = id && getCardDefs()[id], g = d && d.animal ? animalGroupOf(d.animal) : ''; return CASTLE_CAST_OF[id] || (id in CASTLE_CAST ? id : '') || CASTLE_CAST_OF[d && d.animal] || CASTLE_CAST_OF[g] || ''; }
+function castleEmotePaint(side){ const t = hqTileEl(side); if(!t) return; const b = t.querySelector('.m1-btn'); if(b) b.remove(); t.insertAdjacentHTML('beforeend', castleEmoteBtnHTML(side)); }
+function duelLentDeck(seed){ const defs = gdDefs(); for(let i = 0; i < 40; i++){ let d = null; try{ d = Ghosts.generateGhostDeck(defs, 1, (seed + i * 7919) >>> 0); }catch(e){} if(d && duelDeckOk(d, null)) return d; } return publicDeck(myDeckCounts); }
+function duelAfter(){ if(!duelStart.on) return; duelStart.on = false; if(!loadTutorialDone()) switchTab('home'); if(duelStart.splash && !DUEL){ duelStart.splash = false; if(!(myProfile && myProfile.name)) showLoginScreen(); } }
 function barkCall(d){ const f = typeof Sound3 !== 'undefined' && Sound3.callOf(d); if(!f || !Sound3.takes['call_' + f] || SoundKit.getVoiceVolume() <= 0) return false; SoundKit.creatureCall(f); return true; }
 async function rankFlush(kind){
   if(!rankOnline()) return; const s0 = rankLoad(), o = s0.open[kind];

@@ -1432,7 +1432,7 @@ async function resolveRoundCore(opts){
         }
       }
     } else if(m.mode==='liveRanked' && m.liveRole==='host' && m.liveFriendly){
-      if(sbClient && m.liveMatchId) sbClient.rpc('report_live_match_result', {p_match_id: m.liveMatchId, p_winner_id: m.winner===0 ? null : (m.winner===m.liveMySeat ? cloudUserId : m.liveOpponentId), p_player1_new_rating: null, p_player2_new_rating: null}).then(()=>{}, ()=>{});
+      if(sbClient && m.liveMatchId && !m.duel) sbClient.rpc('report_live_match_result', {p_match_id: m.liveMatchId, p_winner_id: m.winner===0 ? null : (m.winner===m.liveMySeat ? cloudUserId : m.liveOpponentId), p_player1_new_rating: null, p_player2_new_rating: null}).then(()=>{}, ()=>{});
     } else if(m.mode==='liveRanked' && m.liveRole==='host'){
       liveReportResult(m);
     }
@@ -4267,7 +4267,7 @@ function renderVfxForEvent(ev){
         try{ vfxcImpact(ev); }catch(e){}
         const mm = matchState;
         displayHqDamage(mm, ev.targetSide, ev.dmg);
-        if(typeof maybeSpeakHQ==='function' && (ev.dmg||0) >= 8) maybeSpeakHQ(ev.targetSide, 'castleOnHit');
+        if((ev.dmg||0) >= 6) castleFoeMoment(ev.targetSide === 'B' ? 'theirs' : 'yours');   if(typeof maybeSpeakHQ==='function' && (ev.dmg||0) >= 8) maybeSpeakHQ(ev.targetSide, 'castleOnHit');
       }
       else {
         { const bon = ev.type === 'hit' ? fightSafe(()=> ui14HitBonus(ev), 'ui14HitBonus') : null;
