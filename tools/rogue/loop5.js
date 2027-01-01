@@ -72,11 +72,12 @@ function sumBoss(rows){ const L = [], sets = [...new Set(rows.map(r=> r.set))], 
   const by = {}; rows.filter(r=> r.set === sets[0]).forEach(r=> (by[r.foe] = by[r.foe] || []).push(r.y)); L.push('by boss (' + sets[0] + ', all skills): ' + Object.keys(by).sort((a, b)=> mean(by[b]) - mean(by[a])).map(k=> k + ' ' + pct(mean(by[k]) * by[k].length, by[k].length) + '/' + by[k].length).join(', ')); return L.join('\n'); }
 
 // ---- probe (EXBAL2): what an option is truly worth: the same two armies fought without it and with it (on the card the bot would choose), beside what the bot thinks
-const PROBE = () => [['none', null]].concat(['stabilise', 'sharpen', 'stimulant', 'hone', 'reinforce', 'anoint', 'vigil', 'drain', 'clone', 'plating', 'cook'].map(id=> [id, {id}]), Object.keys(R.ENHANCE).map(k=> ['enhance-' + k, {id: 'enhance', k, v: R.ENHANCE[k]}]), Object.keys(R.TECH).map(t=> ['tech-' + t, {id: 'tech', t}]),
+const PROBE = () => [['none', null]].concat(['stabilise', 'sharpen', 'stimulant', 'hone', 'reinforce', 'anoint', 'vigil', 'drain', 'clone', 'plating', 'cook', 'lupusDebt', 'lupusGaunt' /* EXLUPUS1 */].map(id=> [id, {id}]), Object.keys(R.ENHANCE).map(k=> ['enhance-' + k, {id: 'enhance', k, v: R.ENHANCE[k]}]), Object.keys(R.TECH).map(t=> ['tech-' + t, {id: 'tech', t}]),
   Object.keys(R.TEMPLE).filter(id=> !R.LOOP_OUT.includes(id) && !R.V4_OUT.includes(id)).map(id=> [id, {id}]));
-function probeJob(seed){ const rnd = Gh.mulberry32(Gh.hashStr('probe|' + seed)), day = 900 + Math.floor(rnd() * 400), cx = fresh(), sk = ()=> 2 + Math.floor(rnd() * 2), r = 3 + Math.floor(rnd() * 8), A = walker(cx, 'pa|' + seed, day, sk(), rnd)(r), B = walker(cx, 'pb|' + seed, day, sk(), rnd)(r), out = []; if(!A || !B) return out;
+function probeJob(seed, only){ // only (EXLUPUS1): these options alone
+  const rnd = Gh.mulberry32(Gh.hashStr('probe|' + seed)), day = 900 + Math.floor(rnd() * 400), cx = fresh(), sk = ()=> 2 + Math.floor(rnd() * 2), r = 3 + Math.floor(rnd() * 8), A = walker(cx, 'pa|' + seed, day, sk(), rnd)(r), B = walker(cx, 'pb|' + seed, day, sk(), rnd)(r), out = []; if(!A || !B) return out;
   A.relics = A.relics.slice(); A.field = []; if(!R.setFoe(A, {owner: 'b', bot: true, snap: R.snapshotOf(B)})) return out;
-  PROBE().forEach(([n, o])=>{ let X = clone(A), g = 0; if(o){ const v0 = R.worth(cx, A), need = R.OPT[o.id] ? R.OPT[o.id].need : 0, at = card=>{ const x = clone(A); x.pending = {k: 'act', a: 'forge', o: [o], next: clone(A.pending)}; return R.choose(cx, x, need ? {pick: 0, card} : {pick: 0}, 0) ? [x, R.worth(cx, x) - v0] : null; };
+  PROBE().filter(x=> !only || !x[1] || only.includes(x[0])).forEach(([n, o])=>{ let X = clone(A), g = 0; if(o){ const v0 = R.worth(cx, A), need = R.OPT[o.id] ? R.OPT[o.id].need : 0, at = card=>{ const x = clone(A); x.pending = {k: 'act', a: 'forge', o: [o], next: clone(A.pending)}; return R.choose(cx, x, need ? {pick: 0, card} : {pick: 0}, 0) ? [x, R.worth(cx, x) - v0] : null; };
       const b = (need ? R.optTargets(cx, A, o, 0).map(at) : [at()]).filter(Boolean).sort((x, y)=> y[1] - x[1])[0]; if(!b) return; X = b[0]; g = b[1]; }
     const f = F.fight(cx, X); out.push({m: 'probe', seed, n, g: r3(g), y: f.res === true ? 1 : f.res === false ? 0 : 0.5}); }); return out; }
 function sumProbe(rows){ const base = {}, by = {}; rows.forEach(r=>{ if(r.n === 'none') base[r.seed] = r.y; }); rows.forEach(r=>{ if(r.n !== 'none' && base[r.seed] != null) (by[r.n] = by[r.n] || []).push([r.y - base[r.seed], r.g]); });
@@ -126,7 +127,7 @@ function summary(rows, out){ const L = []; const fitRows = rows.filter(r=> r.m =
   [...new Set(rows.filter(r=> r.m === 'boss').map(r=> r.v))].forEach(v=> L.push('=== ' + v, sumBoss(rows.filter(r=> r.m === 'boss' && r.v === v))));
   [...new Set(rows.filter(r=> r.m === 'league').map(r=> r.v))].forEach(v=>{ L.push('=== ' + v); L.push(sumLeague(rows.filter(r=> r.m === 'league' && r.v === v), true)); }); return L.join('\n'); }
 
-function playJob(j){ const v = j.v; deep(R.EX, v.ex); try{ return (v.mode === 'fit' ? fitJob(j.seed, v.skills) : v.mode === 'boss' ? bossJob(v, j.day) : v.mode === 'probe' ? probeJob(j.seed) : leagueJob(v, j.day)).map(r=> Object.assign({v: v.id}, r)); } finally { reset(R.EX, EX0); } }
+function playJob(j){ const v = j.v; deep(R.EX, v.ex); try{ return (v.mode === 'fit' ? fitJob(j.seed, v.skills) : v.mode === 'boss' ? bossJob(v, j.day) : v.mode === 'probe' ? probeJob(j.seed, v.only) : leagueJob(v, j.day)).map(r=> Object.assign({v: v.id}, r)); } finally { reset(R.EX, EX0); } }
 const arg = (a, k, d)=>{ const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
 async function cmdRun(a){
   const only = arg(a, '--only', ''), vs = JSON.parse(fs.readFileSync(path.resolve(ROOT, arg(a, '--variants', 'tools/rogue/variants-loop5-2026-12-25.json')), 'utf8')).filter(v=> only ? only.split(',').includes(v.id) : !v.off);

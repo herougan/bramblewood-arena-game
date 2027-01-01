@@ -1,0 +1,10 @@
+[
+  {"id": "probe", "mode": "probe", "only": ["lupusDebt", "lupusGaunt", "clone", "hone"]},
+  {"id": "probe-free", "mode": "probe", "only": ["lupusGaunt"], "ex": {"ACT": {"lupusGaunt": 0}}},
+  {"id": "off", "mode": "league", "solo": true, "runs": 6, "ex": {"L5": {"CH": {"sky": 0, "road": 0, "wild": null, "moon": 0}}}, "who": [{"n": "strong", "skill": 3}, {"n": "good", "skill": 2}, {"n": "plain", "skill": 1}]},
+  {"id": "on", "mode": "league", "solo": true, "runs": 6, "who": [{"n": "strong", "skill": 3}, {"n": "good", "skill": 2}, {"n": "plain", "skill": 1}]},
+  {"id": "sky", "mode": "league", "solo": true, "runs": 6, "ex": {"L5": {"CH": {"road": 0, "wild": null, "moon": 0}}}, "who": [{"n": "strong", "skill": 3}, {"n": "good", "skill": 2}, {"n": "plain", "skill": 1}]},
+  {"id": "road", "mode": "league", "solo": true, "runs": 6, "ex": {"L5": {"CH": {"sky": 0, "wild": null, "moon": 0}}}, "who": [{"n": "strong", "skill": 3}, {"n": "good", "skill": 2}, {"n": "plain", "skill": 1}]},
+  {"id": "wild", "mode": "league", "solo": true, "runs": 6, "ex": {"L5": {"CH": {"sky": 0, "road": 0, "moon": 0}}}, "who": [{"n": "strong", "skill": 3}, {"n": "good", "skill": 2}, {"n": "plain", "skill": 1}]},
+  {"id": "moon", "mode": "league", "solo": true, "runs": 6, "ex": {"L5": {"CH": {"sky": 0, "road": 0, "wild": null}}}, "who": [{"n": "strong", "skill": 3}, {"n": "good", "skill": 2}, {"n": "plain", "skill": 1}]}
+]
