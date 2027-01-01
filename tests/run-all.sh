@@ -834,6 +834,7 @@ run node tests/loadfix1-2027-01-01.js  # 2027-01-01 (package LOADFIX1; playwrigh
 run node tests/materia2-2026-12-31.js  # 2026-12-31 (package MATERIA2; playwright): one drawing of a material (icon on its family's plate, count on it, name and use on a tap) in Inventory, Forge, socket, results, chest; the fight drop's moment
 run node tests/dungeonq1-2026-12-31.js  # 2026-12-31 (package DUNGEONQ1; playwright): Play on a shared dungeon searches, asks about CPU companions after the wait, two searchers meet, offline and lost connections say so
 run node tests/multi1-2027-01-02.js  # 2027-01-02 (package MULTI1; playwright): a fight by link from a fresh page, both boards the same, castle emotes across, mute / off / flood, the second player's own side, dead ends, a ranked search that speaks
+run node tests/multi2-2027-01-02.js  # 2027-01-02 (package MULTI2; playwright): the second player plays the host's blows, twists and the coin, the high five, watching by link
 run node tests/collect1a-2026-12-31.js  # 2026-12-31 (package COLLECT1A; playwright): the collection score's sum, its levels, chromatic looks, the won-card line, the level told once
 run node tests/journey1-2027-01-01.js  # 2027-01-01 (package JOURNEY1; playwright): the two three-card stories: the strip on the card page, the line on the board
 run node tests/exfx1-2027-01-01.js  # 2027-01-01 (package EXFX1 + FXGAPS1; playwright): the Expedition activities' own scenes, the Shop, the boss and the run's end; no moment of Maps 0-40 without a look and a sound, the list does not grow
