@@ -1,3 +1,7 @@
+## 2027-01-01 Package OPT25: where a fight's style time goes (ledger C20)
+- **Players:** no change. No broad restyle was found that would save a third, so nothing was changed.
+- **Code:** `tools/perf/restyles.js` also gives the time by pass size and the longest passes; `tools/perf/redraw.js --css` tries a turn with extra rules.
+
 ## 2027-01-01 RELEASE0101 (owner 03:43: "release at 12pm", "12+pm, finish your tasks first")
 - Live with this push: OPT1 to OPT22, VILLAGE2, FIRSTHOUR2, EDITOR2 / 3, VFXRUN1, ZONES1-3 with INJURY1 and ZONEFX, BOSSIN, EXFX1 + FXGAPS1, EXMODES / EXMODES2, SOUND3 / 4, MATERIA2, DUNGEONQ1, COLLECT1A, JOURNEY1, NAMES2, LEADER2, FOLD11, BALROAD18b, HPBACK1, FACTIONKIT2, FUN1, ZONEROAD, PLATFORM1, PACKART1, VISUI1, TRANSIT1, EDITMAP1, TESTDEBT12 to 19.
 - Whole suite on GitHub on the same build (run 53081294051): smoke and six of eight parts green; the two failing checks (vfx6, expasync5) were the tests' own, fixed since in the tests and passing. Road Maps 0-40, two seeds: 256 / 267 of 281 in band, 272 / 277 within 10, none beyond 20.
