@@ -7,7 +7,7 @@
 - **Fixed:** a card could misstate a skill you already knew. A Delivery of Pearls read "Lumber" until the Pearl was met too. A skill's details now show with the skill.
 - **The CPU** keeps a deadly card until its death is worth something, never blocks with it, and values the new nurses.
 - **Numbers:** War Panther 5/18 to 5/17, Bear Cub 2/8 to 2/5, Nectar Vintner 1/4 to 1/2, Ringed Seal 4/11 to 3/9, Woodland Caribou 3/15 to 3/12, Supernova Jelly 2/8 to 1/4; Chuckwalla stays 2/6. Prices measured (200 fights each): Revenge 2.9, On Ally Struck with Nurse 2 5.5, Nursing for all +3.2, a nurse's Berry 1.3, Delivery {Berries x4} 4.0. The deadly Injury's price (8) is an estimate.
-- **Card matrix:** 0 failures. The changed duels are those of the seven cards.
+- **Card matrix:** 0 failures. With the old cards on the new rules nothing changes at all; with the new cards 369 results move, all through these seven (golden file updated).
 - **Refers to:** (a) Hearthstone (a last word goes off from the place of the dead) · (b) Anticipation (Disney's twelve principles); error prevention (Nielsen): the card says it will die before you play it.
 - **Code:** the NOTES1 block in `bramblewood-engine.js`; `FX.V.lastBlow`; `tools/notes1_cards_2027_01_01.py`. Test: `tests/notes1-2027-01-01.js`. Design: `docs/design/notes1-2027-01-01.md`. Pictures: `docs/screens/notes1/`.
 
