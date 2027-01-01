@@ -1,3 +1,7 @@
+## 2027-01-01 Package OPT23: keeping fight tiles over a redraw does not pay (ledger C5)
+- **Players:** no change. Keeping the tiles that did not change was built and measured; a turn's redraw was no faster, so it was left out.
+- **Code:** `tools/perf/redraw.js` (what a fight's redraws cost, tiles kept). Numbers: `docs/perf/ledger.md` row C5.
+
 ## 2027-01-01 Package EXMODES2: the Wilds tuned (simulations only)
 - **Players:** the first act of the Wilds is a little harder, its later steps much less steep, and the Legate sets out with the War Banner (was the Purse). Steps come in a new order and make elites and bosses hardier, no longer stronger.
 - **Numbers** (bots, two seed sets): a beginner reaches act 2 in 49% of runs (was 63), a good player wins 24%, a strong one 41%; at steps 2 / 4 / 6 / 8 a strong one wins 30 / 25 / 19 / 15% (was 12% at step 4, 2% at step 8). The Legate wins 40% (was 23). Rivals are untouched.
