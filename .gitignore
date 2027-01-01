@@ -32,3 +32,6 @@ tools/agent/tmp-manifest.json.lock
 # 2026-12-31 (OPT1 review): a worktree's node_modules is a symlink; a pattern with a slash misses it, and merge_pkg.sh's add -A took it
 .cache/
 /node_modules
+
+# the listening pages (2027-01-01, TESTDEBT21): megabytes of sound in one file, in history
+docs/design/sound*/listen.html
