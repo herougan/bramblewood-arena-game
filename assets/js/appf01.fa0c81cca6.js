@@ -1316,7 +1316,7 @@ function showVersusOpener(map, node, myChar, enemyChar){
   host.appendChild(el);
   const repeat = ui14OpenerHold.repeat;
   let gone = false;
-  const close = ()=>{ if(gone) return; gone = true; el.classList.add('is-leaving'); setTimeout(()=> el.remove(), 380); if(isBoss) setTimeout(()=> bossEntrance(node, lair), 360); else if(isElite) setTimeout(()=>{ try{ fxHook('eliteEntrance', node); }catch(e){} }, 360); };
+  const close = ()=>{ if(gone) return; gone = true; el.classList.add('is-leaving'); setTimeout(()=> el.remove(), 380); if(isBoss || node.kind === 'miniboss') setTimeout(()=> bossWhenFree(node, lair, matchState), 390)  ; else if(isElite) setTimeout(()=>{ try{ fxHook('eliteEntrance', node); }catch(e){} }, 360); };
   el.addEventListener('click', close);
   setTimeout(close, hold);
   try{ if(isBoss){ if(SoundKit.bossSting) SoundKit.bossSting(); else if(SoundKit.castleCollapse) SoundKit.castleCollapse(); } else if(SoundKit.pitchChime) SoundKit.pitchChime(); }catch(e){}

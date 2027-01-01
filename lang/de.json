@@ -7701,5 +7701,9 @@
  "Jinx": "Verhexen",
  "for {n} round{s}": "für {n} Runden",
  "When played, clears {n} zone{s}: under it first, then the nearest enemy ones.": "Beim Ausspielen entfernt sie {n} Zonen: zuerst unter sich, dann die nächsten des Gegners.",
- "each hit deals and takes that much more; at its death, every other unit takes that much.": "teilt pro Treffer so viel mehr aus und nimmt so viel mehr; stirbt die Einheit, nimmt jede andere ebenso viel."
+ "each hit deals and takes that much more; at its death, every other unit takes that much.": "teilt pro Treffer so viel mehr aus und nimmt so viel mehr; stirbt die Einheit, nimmt jede andere ebenso viel.",
+ "Mini-boss": "Mini-Boss",
+ "Sub-boss": "Unterboss",
+ "World Boss": "Weltboss",
+ "Campaign Boss": "Kampagnenboss"
 }

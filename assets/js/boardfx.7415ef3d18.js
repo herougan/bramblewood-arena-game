@@ -2421,8 +2421,8 @@ function tokenSync(root, env){ const m = env.match; if(!m || !root || !root.quer
       const v = parseInt(String(b.textContent).replace(/\D+/g, ''), 10) || 0, was = seen.get(key); seen.set(key, v); if(was > v) ticks.push(b); }); });
   if(ticks.length) later(()=>{ snd('tokenTock'); ticks.slice(0, 6).forEach(b=>{ if(b.isConnected) M.tokenTick(b, {level:env.level}); }); }, 0); }
 M.hooks.cardStatusShown = (el, c, env)=>{ tokenSync(el, env); loneSync(el, env); swarmSync(el, env); };
-M.hooks.bossEntrance = (node, lair, env)=>{ const k = M.bossFamily(node); if(k) later(()=> M.bossLook(k, {level:env.level}), 750); };
-M.hooks.bossArrive = (node, lair, env)=>{ M.bossCrown(hq('B'), {level:env.level, big: !!lair || /world|final|raid|mega/.test((node && node.kind) || '')}); };
+M.hooks.bossEntrance = (node, lair, env)=>{ const k = M.bossFamily(node); if(k) later(()=> M.bossLook(k, {level: node.kind === 'miniboss' ? 'low'   : env.level}), 750); };
+M.hooks.bossArrive = (node, lair, env)=>{ M.bossCrown(hq('B'), {level: node && node.kind === 'miniboss' ? 'low'   : env.level, big: !!lair || /world|final|raid|mega/.test((node && node.kind) || '')}); };
 M.hooks.eliteEntrance = (node, env)=>{ const k = node && FAM_OF.get(node.key); if(k) M.bossLook(k, {level:'low'}); };
 M.hooks.raidEntrance = (def, env)=>{ let k = M.bossKind(def);
   if(!k) try{ if(typeof raidGroundOf === 'function' && typeof matchState !== 'undefined' && raidGroundOf(matchState) === 'mabyss') k = 'sea'; }catch(e){}

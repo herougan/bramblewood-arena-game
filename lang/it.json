@@ -7702,5 +7702,9 @@
  "Jinx": "Malocchio",
  "for {n} round{s}": "per {n} round",
  "When played, clears {n} zone{s}: under it first, then the nearest enemy ones.": "Quando giocata, toglie {n} zone: prima sotto di sé, poi le nemiche più vicine.",
- "each hit deals and takes that much more; at its death, every other unit takes that much.": "infligge e subisce altrettanto in più a ogni colpo; quando l'unità muore, ogni altra subisce altrettanto."
+ "each hit deals and takes that much more; at its death, every other unit takes that much.": "infligge e subisce altrettanto in più a ogni colpo; quando l'unità muore, ogni altra subisce altrettanto.",
+ "Mini-boss": "Mini-boss",
+ "Sub-boss": "Vice boss",
+ "World Boss": "Boss mondiale",
+ "Campaign Boss": "Boss della campagna"
 }

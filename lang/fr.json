@@ -7702,5 +7702,9 @@
  "Jinx": "Sortilège",
  "for {n} round{s}": "pendant {n} manches",
  "When played, clears {n} zone{s}: under it first, then the nearest enemy ones.": "Une fois jouée, retire {n} zones : d'abord sous elle, puis les plus proches de l'ennemi.",
- "each hit deals and takes that much more; at its death, every other unit takes that much.": "inflige et subit d'autant plus à chaque coup ; quand l'unité meurt, toutes les autres subissent autant."
+ "each hit deals and takes that much more; at its death, every other unit takes that much.": "inflige et subit d'autant plus à chaque coup ; quand l'unité meurt, toutes les autres subissent autant.",
+ "Mini-boss": "Mini-boss",
+ "Sub-boss": "Sous-boss",
+ "World Boss": "Boss mondial",
+ "Campaign Boss": "Boss de campagne"
 }

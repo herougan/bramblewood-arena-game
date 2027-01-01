@@ -1372,20 +1372,25 @@ function roadMapOfFight(node){
   if(map.endless && !map.tower && node.floor > 1) no += (node.floor - 1) * ENDLESS_FLOOR_CURVE.floorMaps;
   return no;
 }
+function bossWhenFree(node, lair, m, n){ if(!m || matchState !== m || m.over) return; if(storyWindowUp() || document.querySelector('.vs-opener, .vs-screen')){ if((n || 0) < 20) setTimeout(()=> bossWhenFree(node, lair, m, (n || 0) + 1), 300); return; } bossEntrance(node, lair); }
 function bossEntrance(node, lair){
   if(!node || !fxAtLeast('low')) return;
-  try{ SoundKit.bossRumble && SoundKit.bossRumble(); }catch(e){}
+  const form = bossForm(node), short = form === 'short'; if(!short) try{ SoundKit.bossRumble && SoundKit.bossRumble(); }catch(e){}
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const bf = document.getElementById('battlefieldEl');
   const card = document.createElement('div'); card.className = 'boss-title' + (lair ? ' is-lair' : ' cd1-bt'); card.setAttribute('role', 'status');
   if(!lair) card.style.cssText = cd1BossTheme(node);
   const fxName = k=> typeof textFxHTML === 'function' ? textFxHTML(node.name, k) : escapeHtml(node.name);
   card.innerHTML = lair ? `<span class="bt-kicker">${escapeHtml(TX('ui.fl1-title'))}</span><span class="bt-name">${escapeHtml(node.icon||'')} ${fxName('flicker')}</span><span class="bt-sub">${escapeHtml(TX('ui.fl1-sub'))}</span>`
-    : `<span class="bt-kicker">${escapeHtml((KIND_LABEL[node.kind]||'Boss').replace(/^\S+\s/, ''))}</span><span class="bt-name">${escapeHtml(node.icon||'')} ${fxName('jiggle')}</span>`;
-  (bf || document.body).appendChild(card); cd1BossLife(card, lair ? 3500 : CD1_BOSS_MS);
+    : `<span class="bt-kicker">${escapeHtml(bossKicker(node))}</span><span class="bt-name">${escapeHtml(node.icon||'')} ${fxName('jiggle')}</span>`;
+  if(form){ card.classList.add('is-' + form); if(lair) card.classList.replace('is-lair', 'cd1-bt'); }
+  const face = lair || short ? '' : bossFace(node); if(face){ card.insertAdjacentHTML('afterbegin', `<span class="bt-pic" aria-hidden="true"><i style="background-image:url('${escapeAttr(face)}')"></i></span>`); card.classList.add('has-pic'); }
+  (bf || document.body).appendChild(card); if(form) cd1BossLife(card, BOSS_FORM_MS[form]); else cd1BossLife(card, lair ? 3500 : CD1_BOSS_MS);
+  if(short) return;
+  if(face && !reduce && fxAtLeast('med')) setTimeout(()=>{ const p = card.querySelector('.bt-pic'); if(p && card.isConnected) try{ vrLook('fell', p, {ground:vrGround()}); }catch(e){} }, 300);
   try{ fxHook('bossEntrance', node, lair); }catch(e){}
   try{ fxHook('bossArrive', node, lair); }catch(e){}
-  if(reduce || !hasGsap() || !fxAtLeast('med')) return;
+  if(form || reduce || !hasGsap() || !fxAtLeast('med')) return;
   if(bf){ gsap.fromTo(bf, {x:0, y:0}, {keyframes:[{x:-9, y:4}, {x:8, y:-3}, {x:-5, y:2}, {x:3, y:-1}, {x:0, y:0}], duration:.6, delay:.16, ease:'none', clearProps:'x,y'}); }
   const castle = hqTileEl('B'); if(castle){
     const r = castle.getBoundingClientRect();

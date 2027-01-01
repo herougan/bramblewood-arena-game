@@ -7701,5 +7701,9 @@
  "Jinx": "Balis",
  "for {n} round{s}": "nang {n} round",
  "When played, clears {n} zone{s}: under it first, then the nearest enemy ones.": "Kapag nilaro, nag-aalis ng {n} sona: una ang nasa ilalim, saka ang pinakamalapit na sa kalaban.",
- "each hit deals and takes that much more; at its death, every other unit takes that much.": "ganoon karaming dagdag ang ibinibigay at tinatanggap sa bawat tama; kapag namatay ang unit, ganoon din ang tatanggapin ng lahat ng iba."
+ "each hit deals and takes that much more; at its death, every other unit takes that much.": "ganoon karaming dagdag ang ibinibigay at tinatanggap sa bawat tama; kapag namatay ang unit, ganoon din ang tatanggapin ng lahat ng iba.",
+ "Mini-boss": "Mini-boss",
+ "Sub-boss": "Sub-boss",
+ "World Boss": "World Boss",
+ "Campaign Boss": "Campaign Boss"
 }

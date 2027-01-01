@@ -2687,3 +2687,9 @@ Owner 2026-12-24 15:49 ("my favourite type of box opening is gilded chest. Excep
 - ✅ **Curse** (`zoneFilm` burst, `contact` type curse): rings where it fell, inside its slot; a purple star on every unit it strikes.
 - ✅ **Bounty** (`zoneCoins`): 3 to 6 coins in 0.42 to 0.54 s to the killer's bramble (Low: one).
 - Low: four frames instead of six. Reduced motion and None: ground, number and sound.
+
+## 2027-01-01 (package BOSSIN): a boss's arrival in three sizes [the band of CD1 + one picture, transform / opacity]
+- ✅ **Boss** (`bossEntrance`, 1.4 s): the band in its map's colours, its leader's picture (`bossFace`) falls dark onto it at 0.14 s, lands in dust, the light comes on in two hard steps at 0.34 s; then as before the tremor, the crown, a family's look 0.75 s on.
+- ✅ **Mini-boss** (`.is-mini`, 1.1 s): a smaller band and picture, the crown alone, its family's look at Low; no tremor.
+- ✅ **Met before in this visit** (`.is-short`, 0.6 s): the name, no sound. The Dragon Lair keeps its own card (3.5 s) the first time.
+- Low: no dust, no tremor. Reduced motion: the band and the lit picture stand still. None: nothing.

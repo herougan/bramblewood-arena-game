@@ -7702,5 +7702,9 @@
  "Jinx": "ジンクス",
  "for {n} round{s}": "{n}ラウンド",
  "When played, clears {n} zone{s}: under it first, then the nearest enemy ones.": "プレイ時、ゾーンを {n} つ取り除く。まず足元、次に近い敵のもの。",
- "each hit deals and takes that much more; at its death, every other unit takes that much.": "当てるたび、受けるたびにその分だけ増える。死亡時、他の全ユニットに同じダメージ。"
+ "each hit deals and takes that much more; at its death, every other unit takes that much.": "当てるたび、受けるたびにその分だけ増える。死亡時、他の全ユニットに同じダメージ。",
+ "Mini-boss": "中ボス",
+ "Sub-boss": "副ボス",
+ "World Boss": "ワールドボス",
+ "Campaign Boss": "キャンペーンボス"
 }

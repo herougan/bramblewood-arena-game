@@ -1,3 +1,10 @@
+## 2027-01-01 Package BOSSIN: every boss arrives
+- **Mini-bosses arrive too.** Most maps end on one (the Alligator King, Old Snapjaw, the Stalactite Warden ...), and after the versus screen they came without a word. Now their picture drops dark onto a band with their name, and the light comes on. 1.1 s.
+- **Bosses show their face.** The same picture, bigger, lands in dust on the band they already had. 1.4 s, as before.
+- **The second time in a visit it is the name alone,** 0.6 s. A tap clears it at any time, and the tap still does its job.
+- It waits behind the versus screen and story scenes. Reduced motion: it stands still; Effects None: nothing. "Mini-boss", "World Boss" and the like are now translated.
+- **Refers to:** (a) Hearthstone (a big minion's landing), the boss banners of action games · (b) Disney's anticipation and staging; the signal matches the size of the fight. Read first: `docs/knowledge/boss-arrival.md`, `fanfare.md`.
+- **Code:** `bossEntrance`, `bossForm`, `bossFace`, `bossWhenFree` in `arena_app.js`, `.bt-pic` in the template. No fight's kind, rule or reward changed. Test: `tests/bossin-2027-01-01.js`. Pictures: `docs/design/bossin/`. Decision BOSSIN-1.
 ## 2027-01-01 Package TESTDEBT18: what the release candidate's failing tests found
 - **Players, messages:** a setting you change answers at once, also while a guide tip is up and in a fight's first seconds (a map's name held it back for up to 5 s). The road's hint ("Win 0-1 and 0-2 to open your Camp") no longer lies over your first fight; it waits for the road.
 - **Players, chests:** on a 360 px phone six long names were cut off under their card ("Rivergate Quartermaster"): whole now.

@@ -7702,5 +7702,9 @@
  "Jinx": "厄運",
  "for {n} round{s}": "{n}回合",
  "When played, clears {n} zone{s}: under it first, then the nearest enemy ones.": "打出時清除 {n} 個區域：先清除腳下的，再清除最近的敵方區域。",
- "each hit deals and takes that much more; at its death, every other unit takes that much.": "每次命中多造成並多承受相應傷害；該單位死亡時，所有其他單位受到同樣的傷害。"
+ "each hit deals and takes that much more; at its death, every other unit takes that much.": "每次命中多造成並多承受相應傷害；該單位死亡時，所有其他單位受到同樣的傷害。",
+ "Mini-boss": "小頭目",
+ "Sub-boss": "副頭目",
+ "World Boss": "世界頭目",
+ "Campaign Boss": "戰役頭目"
 }

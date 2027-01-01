@@ -2460,9 +2460,9 @@ function tokenSync(root, env){ const m = env.match; if(!m || !root || !root.quer
 M.hooks.cardStatusShown = (el, c, env)=>{ tokenSync(el, env); loneSync(el, env); swarmSync(el, env); };
 // bossEntrance (arena_app.js) as a boss's versus opener closes; the raid's opener (startRaidFullBattle) for a raid part
 // 2026-11-29 (VFX4): the family by fight key (bossFamily), after the crown has landed (bossArrive below)
-M.hooks.bossEntrance = (node, lair, env)=>{ const k = M.bossFamily(node); if(k) later(()=> M.bossLook(k, {level:env.level}), 750); };
+M.hooks.bossEntrance = (node, lair, env)=>{ const k = M.bossFamily(node); if(k) later(()=> M.bossLook(k, {level: node.kind === 'miniboss' ? 'low' /* BOSSIN (2027-01-01) */ : env.level}), 750); };
 // 2026-11-29 (VFX4): every boss's arrival (bossEntrance in arena_app.js); an elite of a family gets the family's look at Effects Low
-M.hooks.bossArrive = (node, lair, env)=>{ M.bossCrown(hq('B'), {level:env.level, big: !!lair || /world|final|raid|mega/.test((node && node.kind) || '')}); };
+M.hooks.bossArrive = (node, lair, env)=>{ M.bossCrown(hq('B'), {level: node && node.kind === 'miniboss' ? 'low' /* BOSSIN: the crown alone */ : env.level, big: !!lair || /world|final|raid|mega/.test((node && node.kind) || '')}); };
 M.hooks.eliteEntrance = (node, env)=>{ const k = node && FAM_OF.get(node.key); if(k) M.bossLook(k, {level:'low'}); };
 M.hooks.raidEntrance = (def, env)=>{ let k = M.bossKind(def);
   if(!k) try{ if(typeof raidGroundOf === 'function' && typeof matchState !== 'undefined' && raidGroundOf(matchState) === 'mabyss') k = 'sea'; }catch(e){}
