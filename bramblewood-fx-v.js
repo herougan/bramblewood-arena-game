@@ -412,7 +412,7 @@ M.berryPop = function(el, o){
 };
 M.berryEat = function(el, to, o){
   o = o || {}; if(!el || RM()) return Promise.resolve(); const a = centre(tileOf(el)); if(!a.w) return Promise.resolve();
-  const b = to ? centre(tileOf(to)) : a, px = pxFor(a.w), sp = speedOf(o), ps = [], k = lowOf(o) ? 1 : 3;
+  const b = to ? centre(tileOf(to)) : a, px = pxFor(a.w), sp = speedOf(o), ps = [], k = lowOf(o) ? 1 : Math.max(1, Math.min(5, o.n || 3));
   for(let i = 0; i < k; i++){ const e = pix('berry', a.x + (i - 1)*a.w*.16, a.y - a.h*.3, px), dx = b.x - a.x - (i - 1)*a.w*.16, dy = (b.y - b.h*.1) - (a.y - a.h*.3);
     ps.push(play(e, [{transform:'translate(0,0)', opacity:1}, {transform:`translate(${dx*.5}px, ${dy*.5 - 30}px)`, opacity:1, offset:.5}, {transform:`translate(${dx}px, ${dy}px) scale(.6)`, opacity:0}], 320/sp, {ease:steps(6), delay:(i*50)/sp})); }
   const h = pix('heart', b.x, b.y - b.h*.1, px);
@@ -2434,6 +2434,7 @@ M.onEvent = function(ev, env){
   if(T === 'statusFx'){
     if(ev.kind === 'reachAim'){ const t = el(ev.targetUid), a = el(ev.attUid); if(t){ snd('reachCreak'); tick(()=> M.reachArc(a, t, o)); } }
     else if(ev.kind === 'sk2Berry'){ const t = el(ev.attUid); if(t){ snd('berryPlip'); tick(()=> M.berryPop(t, Object.assign({total:ev.total}, o))); } }
+    else if(ev.kind === 'n1Berry' || ev.kind === 'n1Parcel'){ const t = el(ev.attUid), to = el(ev.targetUid); if(t){ snd('berryMunch'); tick(()=> M.berryEat(t, to, Object.assign({n: ev.amount}, o))); } } // NOTES1 (2027-01-01)
     else if(ev.kind === 'sk2BerryEat'){ const t = el(ev.attUid), to = el(ev.targetUid); if(t){ snd('berryMunch'); tick(()=> M.berryEat(t, to, o)); } }
   }
 };
@@ -2828,6 +2829,12 @@ function exfxEvent(ev, env, o, rm){ const T = ev.type, K = ev.kind, el = env.el,
   if((T === 'floorSet' || T === 'floorEnd') && !(ev.hidden && typeof tiles1Hidden === 'function' && tiles1Hidden(ev.side === 'B' ? 2 : 1))){ if(T === 'floorEnd' && ev.why === 'wind') return; const t = typeof w2CellEl === 'function' && (w2CellEl(ev.pid, ev.slot) || el((tiles1UnitAt(ev.pid, ev.slot) || {}).uid)) || el(ev.uid), set = T === 'floorSet'; if(env.once('exfx-' + T + K)) sndAt(t, set ? TILE_CUE[K] || 'tileSet' : 'tileCrumble'); if(t && env.once('exfx-' + T + ev.pid + ':' + ev.slot)) look(0, ()=> M[set ? 'tileLay' : 'tileCrumble'](t, K, o)); }
 }
 M.exfxEvent = exfxEvent;
+// NOTES1 (2027-01-01): Revenge. The fallen unit's blade gets up where it stood (o.from: its place), hangs for a breath, then comes down on the target in one stroke. Returns the ms until it lands.
+// Refers to: (a) Hearthstone (a last word goes off from the place of the dead) · (b) Anticipation (Disney's twelve principles)
+CUES.lastBlow = P=>{ P.sweep(190, 120, .2, 'triangle', .05); P.fnoise(.14, .06, band(500, 2600)); P.tone(196, .1, 'triangle', .05, .3); P.fnoise(.05, .12, Object.assign(hiss(2600), {delay:.3})); P.sweep(260, 70, .14, 'sine', .11, .31); };
+M.lastBlow = function(t, o){ const b = begin(t), r = o && o.from; if(!b || !r || !r.width) return 0; const sp = speedOf(o), px = pxFor(b.w) + 2, x = r.left + r.width / 2, y = r.top + r.height / 2, dx = b.x - x, dy = b.y - y, tilt = (dy > 0 ? 135 : -45) + Math.max(-40, Math.min(40, dx / 8));
+  const stroke = (k, op)=> flyG('sword', x, y, px, [{transform:`translateY(${r.height * .2}px) rotate(-45deg) scale(.3)`, opacity:0}, {transform:`translateY(${-r.height * .16}px) rotate(${tilt - 30}deg) scale(1.3)`, opacity:op, offset:.4}, {transform:`translateY(${-r.height * .18}px) rotate(${tilt - 38}deg) scale(1.3)`, opacity:op, offset:.62}, {transform:`translate(${dx}px, ${dy}px) rotate(${tilt + 20}deg) scale(1.1)`, opacity:op, offset:.9}, {transform:`translate(${dx}px, ${dy}px) rotate(${tilt + 20}deg) scale(1.1)`, opacity:0}], 420/sp, {delay:k * 26/sp});
+  stroke(0, 1); if(!lowOf(o)){ stroke(1, .45); stroke(2, .2); } return Math.round(375/sp); };
 
 // ===== 18. VFXRUN1 (2027-01-01, owner 01-01 02:34): the moments of a fight a player sees most. docs/knowledge/combat-juice.md, docs/design/vfxrun1-log-2027-01-01.md.
 // Each look is one FILM: its frames painted side by side on a small canvas (once per kind and size, then copied), shown through a box inside the unit's own card and stepped by transform. Two nodes a blow, no

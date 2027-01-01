@@ -1,0 +1,82 @@
+[
+ {
+  "key": "n1:revenge",
+  "id": "revenge",
+  "n": 1,
+  "test": {
+   "revenge": true
+  }
+ },
+ {
+  "key": "n1:nursing=1/all",
+  "id": "nursing",
+  "n": 1,
+  "test": {
+   "nursing": 1,
+   "nursingWho": "all"
+  }
+ },
+ {
+  "key": "n1:nursing=2/all",
+  "id": "nursing",
+  "n": 2,
+  "test": {
+   "nursing": 2,
+   "nursingWho": "all"
+  }
+ },
+ {
+  "key": "n1:nursing=1",
+  "id": "nursing",
+  "n": 1,
+  "test": {
+   "nursing": 1
+  }
+ },
+ {
+  "key": "n1:nursing=1/berries3",
+  "id": "nursing",
+  "n": 1,
+  "test": {
+   "nursing": 1,
+   "nursingBerries": 3
+  }
+ },
+ {
+  "key": "n1:delivery=4/berry",
+  "id": "delivery",
+  "n": 4,
+  "test": {
+   "delivery": 4,
+   "deliveryRes": "berry"
+  }
+ },
+ {
+  "key": "n1:struck=2",
+  "id": "onAllyStruck",
+  "n": 2,
+  "test": {
+   "triggers": [
+    {
+     "on": "onAllyStruck",
+     "do": "heal",
+     "amount": 2
+    }
+   ]
+  }
+ },
+ {
+  "key": "n1:struck=3",
+  "id": "onAllyStruck",
+  "n": 3,
+  "test": {
+   "triggers": [
+    {
+     "on": "onAllyStruck",
+     "do": "heal",
+     "amount": 3
+    }
+   ]
+  }
+ }
+]

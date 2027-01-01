@@ -1857,12 +1857,14 @@ PASSIVE_DEFS.push(
   // Punish N: behind a flag (engine opts.flags.punish / rules.punishSkill), on no card; hidden from the editor until the owner picks a design.
   {key:'punish', category:'passive', hidden:true, reserved:true, label:TX('ui.skn-punish'), kind:'number', min:1, defaultValue:2, desc:v=> TX('ui.sk-punish', {n: numOr(v, 2)}), codexNote:TX('ui.sk-punish-codex'), get:e=> e.punish ? numOr(e.punish, 2) : undefined},
 );
+const N1_UI_STRUCK = 2; // NOTES1: the engine's N1.struckCap
 TRIGGER_DEFS.push(
   {key:'onEnemyEnter', label:TX('ui.trg-on-enemy-enter'), desc:TX('ui.trg-on-enemy-enter-desc')},
   // SKILLS2 (2026-12-30, owner item 24: "help me think of 1-3 more useful triggers"; rules in bramblewood-engine.js, the SKILLS2 block; names are proposals)
   {key:'onBramble', label:TX('ui.trg-bramble'), desc:TX('ui.trg-bramble-desc')},
   {key:'onAfflict', label:TX('ui.trg-afflict'), desc:TX('ui.trg-afflict-desc')},
   {key:'onLow', label:TX('ui.trg-low'), desc:TX('ui.trg-low-desc')},
+  {key:'onAllyStruck', label:TX('ui.trg-ally-struck'), desc:TX('ui.trg-ally-struck-desc', {n: N1_UI_STRUCK})}, // NOTES1 (2027-01-01)
 );
 ACTION_DEFS.push(
   {key:'exploit', label:TX('ui.act-exploit'), fields:['amount','who','sub','targets'], subOptions:['adjacent','random','furthest','all'], desc:TX('ui.act-exploit-desc')},
@@ -2033,6 +2035,23 @@ Object.assign(SKILL_ICON, {archer:'🏹'});
 // Here before SKILL_DEFS is built, so the card editor's "+ Add Skill" lists it; its card line is set beside the EQ block's.
 sk1Patch(PASSIVE_DEFS, 'injured', {category:'passive', label:TX('ui.skn-injured'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-injured', {n: numOr(v, 1)}), get:e=> e.injured ? numOr(e.injured, 1) : undefined});
 Object.assign(SKILL_ICON, {injured:'🩹'});
+// ==== Package NOTES1 (2027-01-01, the owner's skill notes of 21:25; rules: the NOTES1 block in bramblewood-engine.js; names are suggestions) ====
+// Revenge; Nursing's and Injury's parameters, each a row of its own in the card editor and read on its skill's line on a card (n1Head, n1Line).
+const N1_UI = {boost: 2}; // the engine's N1.berryBoost
+PASSIVE_DEFS.push(
+  {key:'revenge', category:'passive', label:TX('ui.skn-revenge'), kind:'boolean', desc:()=> TX('ui.sk-revenge'), codexNote:TX('ui.sk-revenge-codex')},
+  {key:'nursingWho', category:'passive', label:TX('ui.n1-nursing-all-name'), kind:'select', selectOptions:()=> [{value:'all', label:TX('ui.n1-nursing-all-name')}], desc:()=> TX('ui.n1-nursing-all-tip')},
+  {key:'nursingBerries', category:'passive', label:TX('ui.n1-nursing-berries-name'), kind:'number', min:1, defaultValue:3, desc:v=> TX('ui.sk-nursing-berries', {b: numOr(v, 3), m: N1_UI.boost})},
+  {key:'injuredDeadly', category:'passive', label:TX('ui.n1-deadly-name'), kind:'boolean', desc:()=> TX('ui.n1-deadly-tip')});
+const N1_PARAM_KEYS = new Set(['nursingWho', 'nursingBerries', 'injuredDeadly']);
+function n1Head(k, v, e){ const n = k === 'nursing' ? numOr(v, 2) : numOr(v, 1);
+  if(k === 'nursing' && e && (e.nursingWho === 'all' || e.nursingBerries)) return [`${TX('ui.skn-nursing')} ${n}`, e.nursingWho === 'all' ? TX('ui.n1-all') : '', e.nursingBerries ? TX('ui.n1-berries', {n: numOr(e.nursingBerries, 3)}) : ''].filter(Boolean).join(' – ');
+  return k === 'injured' && e && e.injuredDeadly ? `${TX('ui.skn-injured')} ${n} – ${TX('ui.n1-deadly')}` : null; }
+function n1Line(k, v, e){ const n = k === 'nursing' ? numOr(v, 2) : numOr(v, 1);
+  return k === 'injured' ? TX(e && e.injuredDeadly ? 'ui.sk-injured-deadly' : 'ui.sk-injured', {n})
+    : TX(e && e.nursingWho === 'all' ? 'ui.sk-nursing-all' : 'ui.sk-nursing', {n}) + (e && e.nursingBerries ? ' ' + TX('ui.sk-nursing-berries', {b: numOr(e.nursingBerries, 3), m: N1_UI.boost}) : ''); }
+function n1Dies(def){ const e = (def && def.effects) || {}; return !!(e.injuredDeadly && numOr(e.injured, 1) >= (Number(def.health) || 0)); } // it dies as it is played
+Object.assign(SKILL_ICON, {revenge:'⚰️', nursingWho:'🍼', nursingBerries:'🫐', injuredDeadly:'🩹'});
 // Package MT (2026-10-21, owner 16:33, B15): Mimic (Mirrorhide Mutant's, in place of Twin): when it enters play it becomes a copy of a
 // random ally (its skills, the higher of each stat). The rule is in bramblewood-engine.js (mimicOnArrive); its S is 5 (owner-set).
 sk1Patch(PASSIVE_DEFS, 'mimic', {category:'passive', label:TX('ui.skn-mimic'), kind:'boolean', desc:()=> TX('ui.sk-mimic')});
@@ -2212,9 +2231,9 @@ function eng27UnfortifyParts(v){ const out = {}; if(v === true) return {vulnerab
   String(v).split(/[,;&]/).forEach(x=>{ const t = x.trim().toLowerCase(); if(!t) return; const m = /([+-]?\d+)/.exec(t), n = m ? Math.abs(Number(m[1])) : 1;
     const k = /health|hp/.test(t) ? 'health' : /vulnerab/.test(t) ? 'vulnerable' : null; if(k && n > 0) out[k] = (out[k]||0) + n; }); return out; }
 function eng27UnfortifyText(v){ const p = eng27UnfortifyParts(v); return [p.vulnerable ? TX('ui.eng27-fp-vulnerable', {n: p.vulnerable}) : '', p.health ? TX('ui.eng27-fp-minus-health', {n: p.health}) : ''].filter(Boolean).join(', '); }
-const E22_RES = ['lumber', 'stone', 'metal', 'gold', 'pearl', 'uranium', 'grace']; // + Gold (ECONSK1, 2026-11-16)
+const E22_RES = ['lumber', 'stone', 'metal', 'gold', 'pearl', 'uranium', 'grace', 'berry' /* NOTES1 (2027-01-01) */]; // + Gold (ECONSK1, 2026-11-16)
 function e22ResOf(e){ const r = e && typeof e.deliveryRes === 'string' ? e.deliveryRes.toLowerCase().replace(/s$/, '') : 'lumber'; return E22_RES.includes(r) ? r : 'lumber'; }
-function e22ResName(r){ return ({lumber:()=> TX('ui.e22-res-lumber'), stone:()=> TX('ui.e22-res-stone'), metal:()=> TX('ui.e22-res-metal'), uranium:()=> TX('ui.e22-res-uranium'), pearl:()=> TX('ui.e22-res-pearl'), gold:()=> TX('ui.e22-res-gold'), grace:()=> TX('ui.e22-res-grace')}[r] || (()=> TX('ui.e22-res-lumber')))(); }
+function e22ResName(r){ return ({lumber:()=> TX('ui.e22-res-lumber'), stone:()=> TX('ui.e22-res-stone'), metal:()=> TX('ui.e22-res-metal'), uranium:()=> TX('ui.e22-res-uranium'), pearl:()=> TX('ui.e22-res-pearl'), gold:()=> TX('ui.e22-res-gold'), grace:()=> TX('ui.e22-res-grace'), berry:()=> TX('ui.e22-res-berry')}[r] || (()=> TX('ui.e22-res-lumber')))(); }
 // The card line's head (cardSkillLines): Build { 0/6 Palisade }, Fortify { Thorns 1, +1 Health }, Delivery { Lumber x1 }(, every turn)
 function e22Head(k, v, e){
   if(k === 'fortification'){ const z = e22BuildSize(v); return TX('ui.e22-build-head', {a: z.atk, h: z.hp}); }
@@ -2246,7 +2265,7 @@ PASSIVE_DEFS.push(
   // SKFIN (2026-11-19, owner 11-18 23:55: "What is the difference between Delivery and Delivery Resource -> Fuse them. Delivery is sufficient. The
   // {Resource} is a parameter."): one Delivery row, its resource picked beside its number (saved as before: delivery N + deliveryRes unless Lumber)
   {key:'delivery', category:'passive', label:TX('ui.e22-delivery-name'), kind:'selectNumber', numberWhen:E22_RES, numberTitle:'Delivery N: how many', selectOptions:()=> E22_RES.map(r=> ({value:r, label:e22ResName(r)})),
-    desc:(v, n, e)=> TX('ui.e22-delivery', {n: numOr(Array.isArray(v) ? v[1] : v, 1), res: e22ResName(e22ResOf(Array.isArray(v) ? {deliveryRes: v[0]} : e))}), codexNote:TX('ui.e22-delivery-codex'),
+    desc:(v, n, e)=>{ const r = e22ResOf(Array.isArray(v) ? {deliveryRes: v[0]} : e); return TX(r === 'berry' ? 'ui.n1-delivery-berry' : 'ui.e22-delivery', {n: numOr(Array.isArray(v) ? v[1] : v, 1), res: e22ResName(r)}); }, codexNote:TX('ui.e22-delivery-codex'),
     get:e=> e.delivery ? [e22ResOf(e), numOr(e.delivery, 1)] : undefined, apply:(e, vals)=>{ const r = e22ResOf({deliveryRes: Array.isArray(vals) ? vals[0] : 'lumber'}), n = Math.round(Number(Array.isArray(vals) ? vals[1] : vals)) || 0; if(n > 0){ e.delivery = n; if(r !== 'lumber') e.deliveryRes = r; } }},
   {key:'deliveryEvery', category:'passive', label:TX('ui.e22-delivery-every-name'), kind:'number', min:1, defaultValue:1, desc:(v, n, e)=> TX('ui.e22-delivery-every', {n: numOr(v, 1), res: e22ResName(e22ResOf(e))}), codexNote:TX('ui.e22-delivery-codex')},
   {key:'deliveryRes', category:'passive', hidden:true /* SKFIN: on the Delivery row */, label:TX('ui.e22-delivery-res-name'), kind:'select', selectOptions:()=> E22_RES.map(r=> ({value:r, label:e22ResName(r)})), desc:v=> e22ResName(e22ResOf({deliveryRes:v}))});
@@ -3897,7 +3916,7 @@ Object.assign(SKILL_TEXT, {evolute: ()=> TX('ui.sk-evolute'), evoluteAlpha: ()=>
   stemGrant: v=> TX('ui.sk-stem-grant', {skills: grantText(typeof v === 'string' ? parseGrantText(v) : (v || {})) || TX('ui.cx-nothing')}),
   chrysalis: (v, n, e)=> e && e.stemGrant && typeof e.stemGrant === 'object' ? TX('ui.sk-chrysalis-grant', {skills: grantText(e.stemGrant) || TX('ui.cx-nothing')}) : TX('ui.sk-chrysalis')});
 Object.assign(SKILL_TEXT, {hatchling: ()=> TX('ui.sk-hatchling')}); // Package ENG17 (2026-11-02, BABY-2): Hatchling's card line
-Object.assign(SKILL_TEXT, {injured: v=> TX('ui.sk-injured', {n: numOr(v, 1)}), rally: v=> TX('ui.sk-rally', {n: numOr(v, 1)})}); // Package BF6 (2026-10-21): Injured N's and Rally N's card lines
+Object.assign(SKILL_TEXT, {injured: (v, _n, e)=> n1Line('injured', v, e) /* NOTES1 */, rally: v=> TX('ui.sk-rally', {n: numOr(v, 1)})}); // Package BF6 (2026-10-21): Injured N's and Rally N's card lines
 // Package TR (2026-10-21): King, Kingly – {…}, Tribute N; King Slayer reaches Royalty and the crowned unit; Usurper steals the Crown
 Object.assign(SKILL_TEXT, {king: (v, n, e)=> TX('ui.sk-king', {skills: grantText(kinglyOfApp(e))}), kinglyGrant: v=> TX('ui.sk-king', {skills: grantText(typeof v === 'string' ? parseGrantText(v) : (v || {})) || TX('ui.cx-nothing')}),
   tribute: v=> TX('ui.sk-tribute', {n: numOr(v, 1)}), kingSlayer: v=> TX('ui.sk-king-slayer', {n: numOr(v, 1)})});
@@ -4253,6 +4272,8 @@ function describeEffects(def, liveCard, opt){
     if(p.key==='bloomWhen'){ const on = !!(liveCard && (currentCardByUidSafe(liveCard.uid) || liveCard).inBloom); lines.push(`${ic('bloomWhen')}${bloomLabel(e.bloomWhen)} — ${skillText(p, v, e)}${on ? ' <span class="atk-bonus">🌸 In bloom now.</span>' : ''}`); return; }
     if(p.key==='pack' || p.key==='packLeader'){ const lc = liveCard ? (currentCardByUidSafe(liveCard.uid) || liveCard) : null; const pk = lc && lc.packChainBonus;
       const head0 = p.key==='pack' ? `${p.label}${skillValSuffix(p, v === true ? 2 : v)}` : p.label; /* BL (2026-10-23): "Pack", not "Pack 2", at its default */ lines.push(`${ic(p.key)}${head0} — ${skillText(p, v, e)}${pk && (p.key==='pack' || !e.pack) ? ` <span class="atk-bonus" title="Live pack bonus">🐺×${lc.packChain}: +${pk}/+${pk} now</span>` : ''}`); return; }
+    if(N1_PARAM_KEYS.has(p.key)) return; // NOTES1: read on Nursing's / Injury's line
+    { const h = n1Head(p.key, v, e); if(h){ lines.push(`${ic(p.key)}${escapeHtml(h)} — ${skillText(p, v, e)}`); return; } }
     if(p.key==='deliveryRes' || p.key==='tribeDeliveryRes') return; // ENG22: read on the Delivery line (ENG25: and the Tribe Delivery's)
     { const h22 = e22Head(p.key, v, e); if(h22){ lines.push(`${ic(p.key)}${escapeHtml(h22)} — ${skillText(p, v, e)}`); return; } } // ENG22 (2026-11-03): Build / Fortify / Delivery {…}
     const head = p.key==='hunter' ? giHunterHead(p, e) /* Hunter N (Poisoned) (2026-10-19, GI) */ : ZONE_SK[p.key] ? p.label + (ZONE_NO_N.has(ZONE_SK[p.key][0]) ? '' : ' ' + zoneParts(p.key, v, e).n) /* ZONES2: Wellspring 2 */ : p.key==='attunement' ? s3bAttuneHead(p, e) /* Fire Attunement 1 (SKILLS3-B) */ : p.key==='wave' ? `Wave${valSuffix(waveParts(v, e).n)}` /* Wave N (2026-10-18) */ : p.kind==='number' && typeof v === 'number' ? `${p.label}${skillValSuffix(p, v)}` /* BL: bare at its default */ : (p.key==='dynamite' && Array.isArray(v)) ? `${p.label} ${v[0]}` /* Fuse / Damage (2026-10-16 skill audit) */ : (p.key==='crepuscular' && Array.isArray(v)) ? eng23CrepHead(v) /* ENG23 (2026-11-04): its two parts */ : (p.kind==='twoNumber' && Array.isArray(v)) ? (atSkillDefault(p, v) ? p.label : `${p.label} +${v[0]}/+${v[1]}`) /* BL (2026-10-23): "Diurnal", not "Diurnal +1/+0" */ : (p.key==='kinship' && v && v.type) ? `${p.label} ${v.type} +${v.atk||0}/+${v.hp||0}` : p.label;
@@ -8056,7 +8077,7 @@ Object.assign(SKILL_TEXT, {
   venomPulse: v=> numOr(v, 1) === 1 ? TX('ui.sk-venom-pulse') : TX('ui.sk-venom-pulse-n', {n: numOr(v, 1)}),
   punish: v=> TX('ui.sk-punish', {n: numOr(v, SK1_DEFAULTS.punish)}),
   cure: ()=> TX('ui.sk-cure', {n: 1}), // SKN1 (2026-11-16): Cure 1 only
-  nursing: v=> TX('ui.sk-nursing', {n: numOr(v, 2)}), // ENG52 (2026-11-18): Nursing, a random hurt ally
+  nursing: (v, _n, e)=> n1Line('nursing', v, e), // ENG52 (2026-11-18): Nursing, a random hurt ally; NOTES1: every ally, Berries
   healing: v=> TX('ui.sk-nursing', {n: numOr(v, 1)}), // ENG52: an old Heal reads as Nursing
 });
 // ENG27 (2026-11-06): the match log lines for the package's rules
@@ -8209,7 +8230,7 @@ function ui32CounterRows(c){
   add('🪟', N('brittle'), TX('ui.brittle-tip', {n: N('brittle')})); // DEC20-SKILLS (2026-11-19): Embrittle's Fragile
   add('🗻', N('hardened'), TX('ui.focus2-hardened-tip', {n: N('hardened')})); add('💪', N('emboldened'), TX('ui.focus2-emboldened-tip', {n: N('emboldened')})); // FOCUS2 (2026-11-20)
   { const e = ((getCardDefs()[c.defId] || {}).effects) || {};
-    add('🫐', sk2Val(c, 'sk2Berries'), TX('ui.sk2-berries-tip', {n: sk2Val(c, 'sk2Berries'), b: SK2_UI.foragingBerries}));
+    add('🫐', sk2Val(c, 'sk2Berries'), n1BerryTip(c, sk2Val(c, 'sk2Berries')));
     add('🦝', sk2Val(c, 'sk2Scavenge'), TX('ui.sk2-scavenge-tip', {n: sk2Val(c, 'sk2Scavenge'), m: sk2ScavengeEvery(e)}));
     add('🏚️', sk2Val(c, 'sk2Salvage'), TX('ui.sk2-salvage-tip', {n: sk2Val(c, 'sk2Salvage'), m: sk2SalvageEvery(e)})); }
   { const a = N('sk1Atk'); if(a > 0) add('🔗', a, TX('ui.aura-formation-tip', {n: a})); else if(a < 0) add('🏝️', -a, TX('ui.aura-isolation-tip', {n: -a})); }
@@ -11446,7 +11467,8 @@ function abilityBadges(d, bopts){
   if(e.darksight) put('darksight', `<span title="Darksight: it can see in darkness">${iconHTML('darksight', '👁️')}</span>`);
   if(e.castDarkness) put('castDarkness', `<span title="${escapeAttr(TX('ui.sk-cast-darkness'))}">${iconHTML('cast-darkness', '🌘')}</span>`); if(e.trueStrike) put('trueStrike', `<span title="${escapeAttr(TX('ui.sk-true-strike'))}">${iconHTML('true-strike', '💯')}</span>`); // 2026-10-18 (package D)
   if(e.illuminate || e.lantern) put('illuminate', `<span title="Illuminate: lights up the dark">${iconHTML('illuminate', '🏮')}</span>`); // 2026-10-15
-  if(e.nursing) put('nursing', `<span title="${escapeAttr(TX('ui.eng52-chip-nursing'))}">${iconHTML('nursing', '🍼')}${n1(e.nursing === true ? 2 : e.nursing)}</span>`); // 2026-10-15; ENG52 (2026-11-18): a random hurt ally
+  if(e.nursing) put('nursing', `<span title="${escapeAttr(n1Line('nursing', e.nursing, e))}">${iconHTML('nursing', '🍼')}${n1(e.nursing === true ? 2 : e.nursing)}${e.nursingWho === 'all' ? '<small>×</small>' : ''}</span>`); // 2026-10-15; ENG52 (2026-11-18): a random hurt ally
+  if(e.injured){ const dies = n1Dies(d); put('injured', `<span class="ab-sk${dies ? ' n1-dies' : ''}" data-sk="injured" title="${escapeAttr(dies ? TX('ui.n1-dies') : n1Line('injured', e.injured, e))}">${iconHTML('injured', '🩹')}${n1(e.injured)}${dies ? '💀' : ''}</span>`); } // NOTES1 (2027-01-01): a card its own Injury kills says so before it is played
   if(e.landslide) put('landslide', `<span title="Landslide">${iconHTML('landslide', '🪨')}${n1(e.landslide)}</span>`);
   if(e.inspiring) put('inspiring', `${iconHTML('inspiring', '📯')}${n1(e.inspiring)}`);
   if(e.friction) put('friction', `<span class="ab-friction" title="Friction: hurts its adjacent allies when it attacks">${iconHTML('friction', '⚙️')}${n1(e.friction)}</span>`);
@@ -14960,7 +14982,7 @@ function triggerPreviewText(t){
     case 'positionBeam': doText = TX('ui.act-position-beam-desc', {n: amt}); break; // 2026-10-19 (package EE)
     case 'exile': doText = who==='self' ? `exile itself instead of going to the graveyard` : `instantly exile ${whoTarget} to the Removal Zone`; break;
     case 'swapPositions': doText = `swap two random enemy units' positions`; break;
-    case 'heal': doText = TX('ui.eng52-act-nurse-text', {n: amt}); break; // ENG52 (2026-11-18, owner 21:06): Nurse N, a random hurt ally (was: heal a chosen target, itself by default)
+    case 'heal': doText = t.on === 'onAllyStruck' ? TX('ui.n1-nurse-struck', {n: amt, k: t.capPerRound || N1_UI_STRUCK}) : TX('ui.eng52-act-nurse-text', {n: amt}); break; // ENG52 (2026-11-18, owner 21:06): Nurse N, a random hurt ally (was: heal a chosen target, itself by default)
     case 'shield': doText = giveOf(TX('ui.act-what-shield-n', {n: amt})); break; // 2026-10-14; ENG19's groups: beside, around, all
     case 'mindControl': doText = `take control of a ${t.sub||'random'} enemy unit`; break;
     case 'stunPlayer': doText = `make the enemy player skip ${t.count>1 ? t.count + ' turns' : 'their turn'}`; break;
@@ -42065,6 +42087,7 @@ const FXL_SKILL_SETUPS = {
   predator: {foeDef:{attack:1}, note:'The dummy in front has less Attack: the Predator hits it harder.'},
   prey: {foeFx:{predator:1}, steps:['round', 'round', 'round'], note:'The dummies are Predators: it dodges half of their attacks.'},
   nova: {status:{subject:{hp:1}}, steps:['round'], note:'It falls to the first hit and bursts.'},
+  revenge: {status:{subject:{hp:1}}, steps:['round'], note:'It falls to the first hit and strikes back once.'}, // NOTES1
   crystallise: {status:{subject:{hp:1}}, steps:['round', 'round'], note:'It falls to the first hit and leaves a crystal in its slot.'},
   cure: {status:{ally:{poison:4}}, steps:['round'], note:'The ally beside it is Envenomed.'},
   mountainClimber: {rules:{field:'heatwave', heatLevel:3}, steps:['round', 'round'], note:'Scorching: the heat burns every unit but the climber.'},
@@ -42163,6 +42186,7 @@ const FXL_TRIGGER_SETUPS = {
   onKill: {steps:[{attack:'subject'}], foeDef:{health:3, name:'Frail Dummy'}, note:'The dummy in front has 3 Health.'},
   perTurn: {},
   onBramble: {foes:[], steps:[{attack:'subject'}], note:'Nothing stands in front, so the swing reaches the bramble.'},
+  onAllyStruck: {steps:[{dmg:'ally', n:6}], note:'The ally beside it is hit; it answers at once.'}, // NOTES1
   onLow: {status:{subject:{hp:12}}, steps:[{dmg:'subject', n:8}], note:'The Specimen falls below half its Health.'},
   onAfflict: {fire:true, why:'It needs a status source beside it.'},
   onAllySpawn: {fire:true, why:'It needs another ability to spawn an ally.'},
@@ -55836,7 +55860,7 @@ function vfxKindOf(ev){
 // last event that still involves that unit, so it topples as soon as the action's last blow lands. It never moves past another blow
 // (so a Sweep, Cleave or Volley still plays as one quick run) nor past anything that names the unit, so a dead unit never shows
 // acting or being hit.
-const SETTLE_BLOW_TYPES = new Set(['curseBurst' /* ZONEFX (2027-01-01): who dies of it dies after it */, 'hit', 'hitHQ', 'evaded', 'arrow', 'bolt', 'sweepWhiff', 'blindMiss', 'tipsySwing', 'pounce', 'ambush', 'boomerangReturn']);
+const SETTLE_BLOW_TYPES = new Set(['curseBurst' /* ZONEFX (2027-01-01): who dies of it dies after it */, 'revenge' /* NOTES1 */, 'injury' /* NOTES1: a Deadly one is seen before the fall */, 'hit', 'hitHQ', 'evaded', 'arrow', 'bolt', 'sweepWhiff', 'blindMiss', 'tipsySwing', 'pounce', 'ambush', 'boomerangReturn']);
 function evNamesUid(e, u){
   if(!e) return false;
   if(String(e.uid) === u || String(e.targetUid) === u || String(e.attUid) === u || String(e.nearUid) === u || String(e.fromUid) === u || String(e.thrownBy) === u) return true;
@@ -55951,6 +55975,7 @@ function delayForEvent(ev, prevKind){
   else if(ev.type==='death') base = 900; // was 550; 2026-10-12: the slower topple needs its time on screen
   else if(ev.type==='render') base = 780;
   else if(ev.type==='pounce') base = 340;
+  else if(ev.type==='revenge') base = 620; else if(ev.type==='injury' && ev.deadly) base = 700; // NOTES1: the last blow lands; the Injury is read before the fall
   else if(ev.type==='positionBeam' && ev._pbMs) base = ev._pbMs; // 2026-10-22 (package CB): the Condor turns to aim first; the first bolt is drawn as it reaches its pose
   else if(ev.type==='triggerFired') base = 300; // a beat to see the rune before the effect lands
   else if(ev.type==='wave') base = ev.blocked ? 640 : 820; // 2026-10-17 (user: "Make it ride the wave and move to its new location"): the ride (or the bob) plays out before the next re-render
@@ -59280,7 +59305,7 @@ function keywordCuesForHit(ev, attEl, targetEl){
 // triggered ability triggers, like On Death or On Enemy Play"): a gold rune ring opens on the card
 // with the trigger's symbol above it, and a soft two-note chime.
 const TRIGGER_GLYPH = {onDeath:'💀', onSpawn:'⬆️' /* SKILLS3-1 (2026-11-27) */, onAttack:'⚔️', onAttacked:'🛡️', onKill:'🗡️', perTurn:'🕐', /* 2026-10-12: turn-based triggers wear a clock */ onReady:'⚡', onExile:'🌀',
-  onEnemyPlayed:'👁️', onEnemySpawn:'👁️', onEnemyReady:'👁️', onAllyPlayed:'🤝', onAllySpawn:'🤝', onAllyReady:'🤝', onAllyDie:'🕯️', onColumnSpawn:'👁️', onHeal:'💚', onHealed:'💚', onAllyHealed:'💚', onDiscard:'🍂', onMove:'↔️', onSacrifice:'🦷', onCharge:'⏲️', onPitch:'🃏' /* SKILLS3-1 (2026-11-27) */, onBramble:'💢', onAfflict:'🧪', onLow:'💔' /* SKILLS2 (2026-12-30) */, onPlay:'🐾' /* SKILLS3 */}; // 2026-10-14: Sacrifice's teeth, Charge's clock
+  onEnemyPlayed:'👁️', onEnemySpawn:'👁️', onEnemyReady:'👁️', onAllyPlayed:'🤝', onAllySpawn:'🤝', onAllyReady:'🤝', onAllyDie:'🕯️', onColumnSpawn:'👁️', onHeal:'💚', onHealed:'💚', onAllyHealed:'💚', onDiscard:'🍂', onMove:'↔️', onSacrifice:'🦷', onCharge:'⏲️', onPitch:'🃏' /* SKILLS3-1 (2026-11-27) */, onBramble:'💢', onAfflict:'🧪', onLow:'💔' /* SKILLS2 (2026-12-30) */, onAllyStruck:'🤕' /* NOTES1 */, onPlay:'🐾' /* SKILLS3 */}; // 2026-10-14: Sacrifice's teeth, Charge's clock
 // Stat changes (2026-10-10, user: "The improvement of stats should be clear! like esprit. The deprovement of skills
 // also."): a big gold "+N⚔ +N❤" (or a cold violet "−N⚔") over the card, and the stat pill itself swells green or
 // shrinks red. The replay snapshot is kept in step so the number on the card doesn't jump back.
@@ -61179,7 +61204,7 @@ function sk2Val(c, k){ if(!c) return 0; if(k in c) return Number(c[k]) || 0; con
 function sk2StatusBadges(c, badges){
   const e = ((getCardDefs()[c.defId] || {}).effects) || {};
   const b = sk2Val(c, 'sk2Berries'), sc = sk2Val(c, 'sk2Scavenge'), sv = sk2Val(c, 'sk2Salvage');
-  if(b > 0) badges.push(`<span class="abadge sk2-berries" title="${escapeAttr(TX('ui.sk2-berries-tip', {n: b, b: SK2_UI.foragingBerries}))}">🫐${b}</span>`);
+  if(b > 0) badges.push(`<span class="abadge sk2-berries" title="${escapeAttr(n1BerryTip(c, b))}">🫐${b}</span>`);
   if(sc > 0) badges.push(`<span class="abadge sk2-scavenge" title="${escapeAttr(TX('ui.sk2-scavenge-tip', {n: sc, m: sk2ScavengeEvery(e)}))}">🦝${sc}</span>`);
   if(sv > 0) badges.push(`<span class="abadge sk2-salvage" title="${escapeAttr(TX('ui.sk2-salvage-tip', {n: sv, m: sk2SalvageEvery(e)}))}">🏚️${sv}</span>`);
 }
@@ -61223,14 +61248,24 @@ function sk2LogText(ev, nm){
   if(ev.type === 'gold' && ev.why === 'bounty') return {cls:'gold', text:`🪙 ${EQ_KIND_NAME.bounty()}: ${nm(ev.fromDefId)} → ${sideLabel(ev.side)} +${ev.amount} 🪙`}; // ZONES1 (2027-01-01)
   if(ev.type === 'gold') return ev.why === 'tribute' ? {cls:'gold', text:TX('ui.log-tribute', {name: nm(ev.defId), n: ev.amount})} : ev.defId ? {cls:'gold', text:TX('ui.log-econ-gold', {name: nm(ev.defId), n: ev.amount})} : null; // + Prospecting, Delivery {Gold} (ECONSK1)
   if(ev.type === 'statusFx' && ev.kind === 'sk2Berry') return {cls:'', text:TX('ui.sk2-log-berry', {name: nm(ev.attDefId), total: ev.total})};
-  if(ev.type === 'statusFx' && ev.kind === 'sk2BerryEat') return {cls:'', text:''};
+  if(ev.type === 'statusFx' && (ev.kind === 'sk2BerryEat' || ev.kind === 'n1Berry' || ev.kind === 'n1Parcel')) return {cls:'', text:''};
+  if(ev.type === 'revenge') return {cls:'', text:TX('ui.n1-log-revenge', {name: nm(ev.attDefId), target: nm(ev.targetDefId), n: ev.dmg})}; // NOTES1
   if(ev.type === 'heal' && ev.cause === 'repair') return {cls:'heal', text:TX('ui.sk2-log-repair', {name: nm(ev.attDefId), target: nm(ev.targetDefId), n: ev.amount})};
   if(ev.type === 'heal' && ev.cause === 'forage') return {cls:'heal', text:TX('ui.sk2-log-forage', {name: nm(ev.attDefId), target: nm(ev.targetDefId), n: ev.amount})};
   if(ev.type === 'rebuild' && ev.repair) return {cls:'heal', text:TX('ui.sk2-log-repair-bramble', {name: nm(ev.defId), n: ev.amount})};
   if(ev.type === 'skipTurn' && ev.reason === 'milling') return {cls:'', text:TX('ui.sk2-log-mill-holds', {name: nm(ev.defId)})};
   return null;
 }
+// NOTES1 (2027-01-01): a nurse's Berries and a parcel's are not a basket to fill
+function n1BerryTip(c, n){ const e = ((getCardDefs()[c && c.defId] || {}).effects) || {}; return e.nursingBerries || e.deliveryRes === 'berry' ? TX('ui.n1-berries-tip', {n}) : TX('ui.sk2-berries-tip', {n, b: SK2_UI.foragingBerries}); }
+// Revenge: the fallen unit's own blow comes out of the place where it stood (FX.V.lastBlow), and lands as any blow does: the stop, the flash, the number. Effects None / reduced motion: the number and the sound.
+function n1RevengeVfx(ev){ const to = boardCardEl(ev.targetUid), r = zoneFellAt(ev.attUid); try{ SoundKit.lastBlow && SoundKit.lastBlow(); }catch(e){} if(!to) return;
+  const ms = r ? vrLook('lastBlow', to, {from: r}) || 0 : 0, m = matchState, c = currentCardByUid(ev.targetUid);
+  const land = ()=>{ if(matchState !== m) return; const el = boardCardEl(ev.targetUid); if(el){ const kill = !!(c && !(c.hp - ev.dmg > 0)); if(vrLook('contact', el, {dmg:ev.dmg, type:ev.dmgType, stop:60, kill}) && vfx7Draws()) cd1Flash(el, kill, ev.dmgType, ev.dmg); dnFloat(el, ev.dmg, {type:ev.dmgType, mods:ev.mods}); } zoneHp(ev.targetUid, -(ev.dmg || 0)); };
+  if(ms > 0) setTimeout(land, ms); else land(); }
 function sk2Vfx(ev){
+  if(ev && ev.type === 'revenge' && matchState) return n1RevengeVfx(ev); // NOTES1
+  if(ev && ev.type === 'statusFx' && (ev.kind === 'n1Berry' || ev.kind === 'n1Parcel') && matchState){ const rc = matchState.replayCards && matchState.replayCards[ev.attUid]; if(rc) rc.sk2Berries = ev.total || 0; try{ updateCardStatusDisplay(ev.attUid); }catch(e){} return; } // NOTES1: the Berries fly over (FX.V)
   if(!ev || !matchState) return; const m = matchState;
   const fl = (el, txt, cls)=>{ if(el) try{ floatText(el, txt, cls); }catch(e){} };
   const snd = k=>{ try{ SoundKit[k] && SoundKit[k](); }catch(e){} };
@@ -61448,7 +61483,7 @@ function devilPayLogText(ev, nm){
   const who = mode ? (ev.side === 'A' ? "Player 1's" : "Player 2's") : yours;
   if(ev.type === 'penance') return {cls:'', text:`⛧ Penance: ${nm(ev.defId)} is paid for with ${who} bramble (−${ev.dmg}${ev.dmg < ev.amount ? ` of ${ev.amount}: a bramble never pays below 1` : ''}).`};
   if(ev.type === 'bloodTithe') return {cls:'', text: ev.castle ? `⛧ Blood Tithe: no ally to pay for ${nm(ev.defId)}, so ${who} bramble pays (−${ev.dmg}).` : `⛧ Blood Tithe: ${nm(ev.targetDefId)} pays for ${nm(ev.defId)} in blood (−${ev.dmg}).`};
-  if(ev.type === 'injury') return {cls:'', text: TX('ui.injury1-log', {unit: nm(ev.defId), n: ev.dmg})}; // INJURY1 (2027-01-01)
+  if(ev.type === 'injury') return {cls:'', text: TX(ev.deadly ? 'ui.n1-log-deadly' : 'ui.injury1-log', {unit: nm(ev.defId), n: ev.dmg})}; // INJURY1 (2027-01-01)
   if(ev.type === 'ambush') return {cls:'', text:`👀 ${nm(ev.defId)} ambushes ${nm(ev.targetDefId)} as it ${ev.moved ? 'moves in' : 'arrives'} (${ev.amount}).`}; // + moved in (2026-10-17)
   // 2026-10-16 (skills 2): Amore, Fire on hit and its Burn 1 Lumber, On Pitch.
   if(ev.type === 'amore') return {cls:'heal', text:`💕 ${nm(ev.defId)} and ${nm(ev.mateDefId)} fall in love: +0/+${ev.hp} and Regenerate ${ev.regen} each.`};

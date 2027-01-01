@@ -6176,7 +6176,30 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.pz-m4-fight-tip": "In this dark every swing misses, except with Echolocation. Give those the open columns.",
   "ui.pz-mh-fight": "Through the hedge",
   "ui.pz-mh-fight-q": "Two stand guard, and there is no time to fight them.",
-  "ui.pz-mh-fight-tip": "Stealth goes past whoever stands in front. Send those at the guards, and the strong one where nobody stands."
+  "ui.pz-mh-fight-tip": "Stealth goes past whoever stands in front. Send those at the guards, and the strong one where nobody stands.",
+  "ui.skn-revenge": "Revenge",
+  "ui.sk-revenge": "When it dies, it strikes its killer one last time. No killer: the enemy facing it.",
+  "ui.sk-revenge-codex": "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.",
+  "ui.trg-ally-struck": "On Ally Struck",
+  "ui.trg-ally-struck-desc": "each time another ally is hit and lives, up to {n} times a round",
+  "ui.n1-nurse-struck": "heal that ally {n} (up to {k} times a round)",
+  "ui.sk-nursing-all": "Every upkeep, heal every hurt ally for {n}.",
+  "ui.sk-nursing-berries": "It brings {b} Berries: each time it uses one, it heals {m} more.",
+  "ui.n1-nursing-all-name": "Nursing: every ally",
+  "ui.n1-nursing-all-tip": "Nursing heals every hurt ally, not one.",
+  "ui.n1-nursing-berries-name": "Nursing: Berries",
+  "ui.n1-all": "all",
+  "ui.n1-berries": "{n} Berries",
+  "ui.n1-berries-tip": "{n} Berries, kept for a hurt ally.",
+  "ui.e22-res-berry": "Berries",
+  "ui.n1-delivery-berry": "When it becomes Ready: your most hurt ally eats {n} Berries and heals {n}.",
+  "ui.n1-deadly-name": "Injury: deadly",
+  "ui.n1-deadly": "deadly",
+  "ui.n1-deadly-tip": "Its Injury may kill it as you play it. Then its skills on arrival are lost; what it does when it dies still happens.",
+  "ui.sk-injured-deadly": "When you play it, it takes {n} damage, even if that kills it.",
+  "ui.n1-dies": "Dies when you play it",
+  "ui.n1-log-revenge": "⚰️ As it dies, {name} strikes {target} for {n}.",
+  "ui.n1-log-deadly": "💀 {unit} dies of its Injury ({n})."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 // 2026-12-31 (package OPT15): the built page starts with the texts a start names; the others come with the late files ("words", tools/build/pieces.py words). Asked for one before that, it is read there and then.
