@@ -14,7 +14,7 @@ Open items only: one short line each, with its package id, under the roadmap mil
 - PLATFORM1 (12-31, branch platform1): the game packed for portals, phones and the desktop. Left open, each needed before a shop listing:
   - [ ] PLAT-1: delete my account, inside the game (Apple 5.1.1(v); Google Play too, from memory, not read): a server function and a button in Profile. Needs the owner's "apply it" for the function.
   - [ ] PLAT-2: a privacy page at a public address, linked in Settings (Huawei refuses without it; Poki wants it before it lets our server through).
-  - [ ] PLAT-3: the chance of each rarity on every pack, before buying (Apple 3.1.1); today only the foil chance is shown.
+  - [x] PLAT-3 (done with PACKART1: every pack turns over in the shop and its back lists each rarity's chance, `packOddsRows`): the chance of each rarity on every pack, before buying (Apple 3.1.1); today only the foil chance is shown.
   - [ ] PLAT-4: the first APK: run "Mobile build" on GitHub once the workflow is on main, then the list "To look at on a real phone" in `mobile/README.md`.
   - [ ] PLAT-5: Google sign-in in the apps through the phone's own browser (a link back into the app), so a Google player needs no password.
   - [ ] PLAT-6: Poki allows no splash screen; ours asks for a name before the first fight. Look at it when the owner wants to apply there.
