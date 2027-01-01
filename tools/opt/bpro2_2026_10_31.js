@@ -110,7 +110,7 @@ function apply(gm, opt) {
     const f = outFileOf(gm, m), entry = JSON.parse(JSON.stringify(old));
     let bpro = [];
     if (!x.none) { if (!fs.existsSync(f)) { console.log(m.id + ': no run yet'); continue; }
-      const res = JSON.parse(fs.readFileSync(f, 'utf8')), best = res.decks[0].score, floor = Math.max(0.5, best - HARD_GAP);
+      const res = JSON.parse(fs.readFileSync(f, 'utf8')), best = res.decks[0].score, floor = res.fightStage ? best - HARD_GAP : Math.max(0.5, best - HARD_GAP); // 2027-01-01 (BPRO2): a run scored in the PRO fight (bpro_fight_2027_01_01.js) has no 50% line: that was the even mirror's
       const decks = res.decks.filter((d, i) => i < 2 || d.score >= floor).slice(0, 4), prefix = P.proPrefix(gm, m);
       x.leftOut = res.decks.filter(d => !decks.includes(d)).map(d => ({ focus: d.focus, score: d.score, why: `under ${Math.round(floor * 1000) / 10}%` }));
       bpro = decks.map((d, i) => { const id = `${prefix}-BPRO-${i + 1}`, deck = Object.fromEntries(Object.keys(d.deck).sort().map(k => [k, d.deck[k]]));
