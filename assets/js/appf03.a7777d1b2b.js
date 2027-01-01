@@ -492,6 +492,7 @@ function saveCurrencies(skipCloudPush){ let t = null; try{ const s = JSON.string
   walletSaved(t);
   if(!skipCloudPush) cloudPushCurrencies(); }
 function staminaSteps(key, max){ try{ return Math.max(0, Math.min(max, parseInt(localStorage.getItem(key)||'0', 10) || 0)); }catch(e){ return 0; } }
+function an36Hammer(){ if(reducedMotion() || fxLevel() === 'none') return; const e = document.createElement('i'); e.className = 'an36 an36-hammer'; e.setAttribute('aria-hidden', 'true'); document.body.appendChild(e); setTimeout(()=> e.remove(), 1320); }
 function saveEnergyState(s){ if(s && s.ui17Inf) return;   try{ localStorage.setItem(ENERGY_KEY, JSON.stringify(s)); }catch(e){} }
 function ui17InfiniteEnergy(){ try{ return ui17InfEnergyStored() && adminModeEnabled === true && adminAllowed(); }catch(e){ return false; } }
 function htmlOnce(el, html){ if(el && el._html !== html){ el._html = html; el.innerHTML = html; } }

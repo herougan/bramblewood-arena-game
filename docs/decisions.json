@@ -4,6 +4,24 @@
   "items": [
     {"id": "ROAD2-1", "status": "DONE", "kind": "Decide", "area": "Balance", "group": "game", "asked": "2027-01-01", "decided": "a", "answer": "2027-01-01, Claude (balance is Claude's, owner 12-14 22:14; he can reverse it).", "source": "ROAD2 (docs/balance/road2/price2.jsonl)", "title": "Swarm costs more with a bigger number", "body": "Swarm 1 and Swarm 3 cost the same in the budget. Measured in a Swarm deck, Swarm 1, 2 and 3 are worth about 3, 5 and 6 points of Attack. So Swarm 2 now costs 1.5 times and Swarm 3 1.9 times the price of Swarm 1. Kin Rally stays: it already costs its number. Your Tunnel Ant (Swarm 2) now reads 1% over at Level 1; its numbers do not change.", "options": ["a) Price by the number", "b) One price for all"], "default": "a"},
     {"id": "ROAD2-2", "status": "DONE", "kind": "Decide", "area": "Balance", "group": "game", "asked": "2027-01-01", "decided": "a", "answer": "2027-01-01, Claude (balance is Claude's, owner 12-14 22:14; he can reverse it).", "source": "ROAD2 (docs/balance/road2/levers.jsonl)", "title": "Two fights stay too hard: 17-2 and 2-A-4", "body": "17-2 is won 76% (target 85) and the side fight 2-A-4 55% (target 67). Hundreds of decks were measured for 17-2 and 80 for 2-A-4. Smaller cards were tried too: on Map 17 they move 17-2 by 4 points at most and make 17-1 harder; on 2-A they turn the fights beside it far too easy. What is left is the map's card list or the bramble's own numbers, so both stay.", "options": ["a) Leave both", "b) New cards on the two lists"], "default": "a"},
+    {
+     "id": "ART36-1",
+     "status": "DONE",
+     "kind": "Decide",
+     "area": "Art",
+     "group": "game",
+     "asked": "2027-01-01",
+     "source": "ART36 (docs/art/art36-2027-01-01.md)",
+     "title": "Where your PixelLab animations play",
+     "body": "Hammer on anvil plays when the Forge is upgraded or a gem fused; temper keeps its own, which hammers the card. A star drops onto the rank emblem. Chest and pack shimmer are drawn but not used yet.",
+     "options": [
+      "a) as done",
+      "b) the anvil on every temper too"
+     ],
+     "default": "a) as done",
+     "decided": "a",
+     "answer": "2027-01-01: decided by Claude; can be reversed."
+    },
     {"id": "ART35-1", "status": "DONE", "kind": "Decide", "area": "Art", "group": "game", "asked": "2027-01-01", "source": "ART35 (docs/art/art35-2027-01-01.md)", "title": "Painted menu symbols, discovery pictures, three slot grounds", "body": "Every bottom-bar symbol is painted. Seven discovery scenes now show what their words say. Wellspring, Palisade and Undermine slots got painted ground; Haze, Caltrops and Burrow keep theirs, which read better.", "options": ["a) as done", "b) revert any part"], "default": "a) as done", "decided": "a", "answer": "2027-01-01: decided by Claude; any picture can be reverted."},
     {"id": "COLLECT1B-1", "status": "DONE", "kind": "Decide", "area": "Content", "group": "game", "asked": "2027-01-01", "decided": "a", "answer": "2027-01-01, Claude decided (owner 12-16 08:20: modes are Claude's); he can reverse it.", "source": "COLLECT1B (docs/design/collect1b-2027-01-01.md)", "title": "Puzzle fights: ten, on Maps 1 to 10", "body": "Each is a set board and three cards, about the skill its map has just taught. Map 0 has none: it is the tutorial. The enemy holds no cards, so everything is in sight, and nothing depends on luck. A lost try costs nothing and starts again at once. Names, one line and one hint each are suggestions.", "options": ["a) As built", "b) Fewer, or harder"], "default": "a"},
     {"id": "COLLECT1B-2", "status": "DONE", "kind": "Decide", "area": "Content", "group": "game", "asked": "2027-01-01", "decided": "a", "answer": "2027-01-01, Claude decided (owner 12-16 08:20: modes are Claude's); he can reverse it.", "source": "COLLECT1B (docs/design/collect1b-2027-01-01.md)", "title": "Where a puzzle fight sits, and what it pays", "body": "A stop on its map after the fight that shows the skill, and a row on the Codex's Puzzles page. The Field Journal of the collectathon design does not exist yet, so nothing waits for it. It pays 50 XP, and 25 more for a perfect solve, once. No card and no Leaves.", "options": ["a) As built", "b) Also a card for all ten perfect (package E of the design)"], "default": "a"},
