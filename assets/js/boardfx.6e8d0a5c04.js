@@ -3111,7 +3111,7 @@ function avWith(it){ const c = JSON.parse(JSON.stringify(COS.load())); c.owned[i
 const myName = ()=> (typeof myProfile !== 'undefined' && myProfile && myProfile.name) || 'Guest';
 const pcard = (av, cls, o)=> `<div class="arv-pc ${cls || ''}">${ui16PlayerCardHTML(av, myName(), Object.assign({size: 64}, o))}</div>`;
 function favourite(){ const D = getCardDefs(), own = ownedCardIds(D); return [COS.topOf(COS.stats().cardUse), COS.profile().showcaseCard, myLeaderId, ...Object.keys(myDeckCounts || {}), ...own].find(id=> id && D[id] && D[id].name) || Object.keys(D)[0]; }
-const tile = (id, cls)=> `<div class="arv-cd ${cls || ''}">${cardTileHTML(getCardDefs()[id], {size: 'full', inPlay: true})}</div>`;
+const tile = (id, cls, extraClass = '')=> `<div class="arv-cd ${cls || ''}">${cardTileHTML(getCardDefs()[id], {size: 'full', inPlay: true, extraClass})}</div>`;
 function board(img, inner){ const D = getCardDefs(), ids = [...new Set([favourite(), ...Object.keys(myDeckCounts || {}), ...ownedCardIds(D), ...Object.keys(D)])].filter(id=> D[id] && D[id].art).slice(0, 6);
   const row = a=> `<div class="arv-row">${a.map(id=> `<i style="background-image:url(${escapeAttr(D[id].art)})"></i>`).join('')}</div>`;
   return `<div class="arv-bd"><div class="arv-bg" style="background-image:url(${img})"></div>${inner || ''}${row(ids.slice(0, 3))}<div class="arv-mid"></div>${row(ids.slice(3, 6))}</div>`; }
@@ -3149,7 +3149,7 @@ const SCENES = {
       play(a){ const p = a.box(a.$('.is-new .card-tile')), x = d=> ((p.x - p.w/2 + d*p.w)/W*100).toFixed(1); a.T(a.$('.is-new'), 'clipPath', [[250, `polygon(0 0, ${x(-.1)}% 0, ${x(-.45)}% 100%, 0 100%)`, 'ease-in-out'], [1050, `polygon(0 0, ${x(1.45)}% 0, ${x(1.1)}% 100%, 0 100%)`]]);
       const w = a.$('.arv-sweep'); w.style.height = (p.h + 30) + 'px'; a.T(w, 'translate', [[250, `${p.x - p.w*.78}px 0px`, 'ease-in-out'], [1050, `${p.x + p.w*.78}px 0px`]]); a.T(w, 'opacity', [[200, 0], [330, 1], [950, 1], [1080, 0]]); [0, .35, .7].forEach((f, k)=> a.bits(p.x - p.w*.3 + f*p.w, p.y - p.h*.3 + k*p.h*.25, 5, 420 + k*230));
       a.T(a.$('.is-new .card-tile'), 'scale', [[1050, '1', OUT], [1150, '1.06'], [1400, '1']]); a.S(250, 'rareRise'); a.S(1050, 'chestReveal', 5, 1.1); }}; },
-  'card-skin'(it){ const id = getCardDefs()[it.card] ? it.card : favourite(); return {html: tile(id, 'is-old') + tile(id, 'is-new'), ms: 1350, mount(st){ const t = st.querySelector('.is-new .card-tile'); if(!t.querySelector('.p3s-fx')) t.insertAdjacentHTML('beforeend', P3_FX_HTML); t.classList.add('p3s', 'p3s-' + it.fx); if(it.tier !== 'S1' && fxAtLeast('med')) t.classList.add('p3s-move'); },
+  'card-skin'(it){ const id = getCardDefs()[it.card] ? it.card : favourite(); return {html: tile(id, 'is-old') + tile(id, 'is-new', it.art ? ' p3a-' + p3Slug(it) : '')  , ms: 1350, mount(st){ const t = st.querySelector('.is-new .card-tile'); if(!t.querySelector('.p3s-fx')) t.insertAdjacentHTML('beforeend', P3_FX_HTML); t.classList.add('p3s', 'p3s-' + it.fx); if(it.tier !== 'S1' && fxAtLeast('med')) t.classList.add('p3s-move'); },
       play(a){ a.T(a.$('.is-new'), 'clipPath', [[300, 'circle(0% at 50% 50%)', OUT], [950, 'circle(75% at 50% 50%)']]); a.$$('.card-tile').forEach(t=> a.T(t, 'scale', [[120, '1'], [300, '.92', POP], [560, '1.06'], [900, '1']])); a.bits(W/2, H/2, 16, 320); a.S(300, 'chestReveal', 4, 1); }}; },
   arrival(it){ return {html: tile(favourite(), 'is-new'), ms: 2300, play(a){ const c = a.$('.card-tile'), t = [60, 1180]; a.T(c, 'translate', t.flatMap(x=> [[x, '0px -230px', IN], [x + 300, '0px 0px'], [x + 960, '0px 0px', 'step-end']]).slice(0, -1)); a.T(c, 'scale', t.flatMap(x=> [[x + 300, '1 1'], [x + 350, '1.08 .93'], [x + 470, '1 1']]));
       t.forEach(x=>{ a.at(x + 300, ()=>{ kit('chestThud'); try{ V().cardArrival(c, slug(it), {}); }catch(e){} }); }); }}; },
@@ -3205,7 +3205,7 @@ function run(stage, sc, it, still, name){
   const last = setTimeout(end, sc.ms); if(document.hidden) end();
   return {finish(){ clearTimeout(last); const was = over; end(); return !was; }, stop(){ clearTimeout(last); end(); A.forEach(x=>{ try{ x.cancel(); }catch(e){} }); }, done};
 }
-const KICK = {drop: ['✨', 'ui.cos2-drop'], pack: ['🎁', 'ui.cos2-pack']};
+const KICK = {art: ['🖼️', 'ui.bb1-won'], drop: ['✨', 'ui.cos2-drop'], pack: ['🎁', 'ui.cos2-pack']};
 let cur = null;
 function show(list){
   if(cur) cur.close();

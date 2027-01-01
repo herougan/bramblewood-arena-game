@@ -5541,7 +5541,10 @@ function cd1BossLife(card, ms){
 }
 function bossForm(node){ const m = typeof matchState !== 'undefined' && matchState, k = ((m && m.conquestNode && m.conquestNode.mapId) || '') + ':' + (node.key || node.name); if(BOSS_MET.has(k)) return 'short'; BOSS_MET.add(k); return node.kind === 'miniboss' ? 'mini' : ''; }
 function bossWhenFree(node, lair, m, n, art){ if(!m || matchState !== m || m.over) return; if(storyWindowUp() || document.querySelector('.vs-opener, .vs-screen')){ if((n || 0) < 20) setTimeout(()=> bossWhenFree(node, lair, m, (n || 0) + 1, art), 300); return; }
-  if(!art && !bossArtNow(node) && bossFace(node)){ Promise.race([bossArt(node), new Promise(r=> setTimeout(r, 900))]).then(()=> bossWhenFree(node, lair, m, n, 1)); return; } bossEntrance(node, lair); }
+  const sp = bossSplashOf(node);
+  if(!art && (sp ? !sp.ready : !bossArtNow(node) && bossFace(node))){ Promise.race([sp ? bossSplashLoad(sp) : bossArt(node), new Promise(r=> setTimeout(r, 900))]).then(()=> bossWhenFree(node, lair, m, n, 1)); return; }
+  if(sp && bossSplashPlay(node, sp, {alive: ()=> matchState === m && !m.over, done: ()=>{ if(matchState === m && !m.over) try{ fxHook('bossArrive', node, lair); }catch(e){} }})) return;
+  bossEntrance(node, lair); }
 function lf2ListOf(ent, secKey){ return secKey === 'cards' ? ent.cards : secKey === 'special' ? ent.special : (ent.submaps[String(secKey).replace(/^sub:/, '')] || []); }
 function rv2Update(ov){
   ov.querySelectorAll('.pk1-mc-sec.has-rv1').forEach(sec=>{
@@ -7901,6 +7904,7 @@ function cos2HintText(s, it){
   switch(s.kind){
     case 'mapClear': return TX('ui.cos2-hint-map', {n});
     case 'bossFirst': return TX('ui.cos2-hint-boss', {n});
+    case 'bossNode': { const f = findConquestNode(...s.node.split(':')); return TX('ui.bb1-hint', {name: (f && f.node.name) || ''}); }
     case 'skirmish': return TX('ui.cos2-hint-skirmish', {n});
     case 'pack': return TX('ui.cos2-hint-pack', {n});
     case 'level': return TX('ui.cos2-hint-level', {n: s.level});
@@ -7972,9 +7976,9 @@ function cos2WardrobeChange(e){
 }
 function p3TileCls(id, where, pid, m){
   const mineL = COS.myLook(), L = where === 'board' ? p3LookOf(pid, m) : mineL, sk = L.skins[id], f = L === mineL && where !== 'detail' ? p3TileFinish(id) : '';
-  if(where === 'board') return (sk || f ? ' p3-rim' : '') + (sk ? ' p3-skin p3s-' + sk.fx : '') + (f ? ' p3f-' + f : '');
+  if(where === 'board') return (sk || f ? ' p3-rim' : '') + (sk ? ' p3-skin p3s-' + sk.fx + (sk.art ? ' p3a-' + p3Slug(sk) : '') : '') + (f ? ' p3f-' + f : '');
   const move = !!sk && where === 'detail' && sk.tier !== 'S1' && fxAtLeast('med') && !reducedMotion();
-  return (sk ? ' p3s p3s-' + sk.fx + (move ? ' p3s-move' : '') : '') + (f ? ' p3-sheen holo-' + f : ''); }
+  return (sk ? ' p3s p3s-' + sk.fx + (sk.art ? ' p3a-' + p3Slug(sk) : '') + (move ? ' p3s-move' : '') : '') + (f ? ' p3-sheen holo-' + f : ''); }
 function p3FxOpts(){ return {level: fxAtLeast('med') ? '' : 'low', speed: (matchState && matchState.speedMult) || 1}; }
 function p3Farewell(el){
   const f = el && fxAtLeast('low') && !reducedMotion() ? (p3SideLook(el) || {}).farewell : null; if(!f || !window.FX || !FX.V || !FX.V.cardFarewell) return -1;

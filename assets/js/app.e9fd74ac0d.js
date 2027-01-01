@@ -2709,6 +2709,8 @@ const SoundKit = (()=>{
       playBuf(c, bakedBuf(c, 'rallyHorn', hornBuf), 0.06 * sfxVolume, 0);
       return true;
     },
+    bb1Sand(){ fnoise(1.9, 0.055, {type:'bandpass', freq:2600, freqEnd:900, q:0.5, attack:0.35, crackle:0.12}); fnoise(1.4, 0.06, {type:'lowpass', freq:260, freqEnd:110, attack:0.3}); },
+    bb1Name(){ sweep(120, 42, 0.34, 'sine', 0.2); fnoise(0.16, 0.14, {type:'lowpass', freq:900, freqEnd:160, attack:0.002}); fnoise(0.3, 0.035, {type:'bandpass', freq:1500, freqEnd:600, q:0.7, crackle:0.1, attack:0.01, delay:0.05}); },
     earthquakeTone(){ fnoise(0.9, 0.14, {type:'lowpass', freq:220, freqEnd:60, attack:0.08}); sweep(58, 40, 0.7, 'sine', 0.14);
       [0, 0.14, 0.26, 0.36, 0.45].forEach((d, i)=> fnoise(0.07, 0.07 - i*0.008, {type:'lowpass', freq:300, attack:0.003, delay:d}));
       fnoise(0.4, 0.04, {type:'bandpass', freq:1200, freqEnd:500, q:0.8, crackle:0.05, attack:0.05, delay:0.1}); },
@@ -6647,6 +6649,11 @@ const BOSS_MET = new Set(), BOSS_FORM_MS = {mini:1100, short:600};;
 const BOSS_ART = new Map();;
 const BOSS_GROUND = {water:'water', reef:'water', swamp:'swamp', beach:'sand', desert:'sand', savanna:'sand', tundra:'snow', alpine:'snow', frostfire:'snow', ash:'lava', volcano:'lava', forge:'lava', forest:'leaves', meadow:'leaves', mist:'leaves', fungal:'leaves', night:'leaves', cave:'rock', crystal:'rock', castle:'rock', warfield:'rock', dungeon:'rock'};;
 const bossDropOpts = (node, form)=> ({ground: bossGroundOf(node), level: fxLevel(), speed: 1, size: form === 'mini' ? .8 : 1, ms: form === 'mini' ? 600 : 760});;
+const BOSS_SPLASH = {
+  'mpd:18-A-9': {look: 'sand', at: '40% 16%', art: 'assets/bossart/quicksand-queen.webp?v=0066b27de2', map: 'assets/bossart/quicksand-queen-map.webp?v=2531355f29'},
+  'm11:20-10': {look: 'snow', at: '40% 40%', art: 'assets/bossart/cave-warlord.webp?v=436039d245', map: 'assets/bossart/cave-warlord-map.webp?v=783e01221a'},
+  'mx:20-B-4': {look: 'ember', at: '25% 30%', art: 'assets/bossart/caldera-wyrm.webp?v=3a3229b702', map: 'assets/bossart/caldera-wyrm-map.webp?v=c050670e5b'}};;
+const BOSS_SPLASH_KEY = 'bramblewood_boss_splash_v1';;
 const RV2_SIDE_CLASS = {mp:'delve', mg:'delve', mz:'challenge', mj:'delve', mq:'challenge', ms:'challenge', mv:'challenge', mn:'delve', my:'delve', mpd:'delve', me:'challenge', mx:'boss', mo:'challenge', mi:'challenge', m9:'delve'};;
 const RV2_SIDE_UNIQUE = {delve: 3, challenge: 1, ask: 2, boss: 5};;
 const RV_FLIPS_KEY = 'bw_rv_flips_v2';; try{ localStorage.removeItem('bw_rv_flips_v1'); }catch(e){};
