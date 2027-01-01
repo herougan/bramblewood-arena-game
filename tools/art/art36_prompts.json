@@ -1,0 +1,19 @@
+{
+ "splash": {
+  "tool": "create_animated_pro",
+  "size": "64x64 (16 frames)",
+  "prompt": "Pixel art game effect on a plain flat white background, a round cartoon water splash, a ring of blue water like a crown with rounded drops, bright white highlights, thick dark blue outline, bold simple shapes, no creatures, no text - a small bump of water rises into a tall round crown of drops, the drops fly up and outward, then everything falls back down into a flat ripple",
+  "frames": [
+   0,
+   1,
+   2,
+   4,
+   6,
+   7,
+   8,
+   9,
+   11,
+   13
+  ]
+ }
+}
