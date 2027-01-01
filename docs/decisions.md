@@ -150,6 +150,12 @@ _Generated from `decisions.json` (2027-01-01). The hub has a searchable, filtera
 
 ## Decided
 
+**ZONES3-3. Zones on maps that were already full of new things** · Decide · Maps · asked 2027-01-01 · decided a
+- Each zone is one new thing, but Maps 8, 9 and 10 already held 11, 8 and 8 (skills, fields and places together). In the fights it is calm: at most two new skills in one, one in the first. They stay for this release. Next road measure: Wellspring goes from Map 8 to 12-15, and so does Disarm from Map 9. The Antlion shows Undermine on Map 19, one map early: that row is full, and moving the card breaks three PRO decks.
+  - a) Stay now, move with the next road measure
+  - b) Leave them where they are for good
+- **Default:** a
+
 **BOSSIN-1. Mini-bosses get an arrival of their own** · Decide · VFX · asked 2027-01-01 · decided a
 - Only every fifth map ends on a boss; the others end on a mini-boss, who appeared without any entrance. Now a mini-boss has a smaller arrival (1.1 s, no tremor) and a boss shows its picture (1.4 s). The second time in a visit only the name passes (0.6 s). Kinds, rules and rewards are as they were.
   - a) as done
@@ -188,20 +194,20 @@ _Generated from `decisions.json` (2027-01-01). The hub has a searchable, filtera
 - **Default:** a) As built
 
 **EXMODES-3. How hard the Wilds are** · Decide · Modes · asked 2027-01-01 · decided a
-- Measured with bots on fresh seeds: a beginner reaches act 2 in 63% of runs (wanted about half), a good player wins 26% (15-25), a strong one 40-44% (40-55); a won run takes about 30 minutes. The eight steps climb steeply: a strong player wins 12% at step 4 and 2% at step 8.
+- Measured with bots on two seed sets (EXMODES2): a beginner reaches act 2 in 49% of runs (wanted about half), a good player wins 24% (15-25), a strong one 41% (40-55); a won run takes about 31 minutes. The steps now cost about 5 points each second one: a strong player wins 30, 25, 19 and 15% at steps 2, 4, 6 and 8.
   - a) As measured
   - b) Easier
   - c) Harder
 - **Default:** a) As measured
 
 **EXMODES-4. A leader brings an artefact; two are never offered** · Decide · Modes · asked 2027-01-01 · decided a
-- In the Wilds each leader sets out with an artefact, a better one where the nine cards are weaker (Elder Whetstone, Wolfsbane Vine Whip, Yeti Oak Heart, Legate Purse, Mage Shell Necklace, Traveller Pebble). Frost Charm and Eclipse Stone are not offered there: each was worth over twice its tier's average. Rivals keep both.
+- In the Wilds each leader sets out with an artefact, a better one where the nine cards are weaker (Elder Whetstone, Wolfsbane Vine Whip, Yeti Oak Heart, Legate War Banner, Mage Shell Necklace, Traveller Pebble). Frost Charm and Eclipse Stone are not offered there: each was worth over twice its tier's average. Rivals keep both.
   - a) As built
   - b) No artefact at the start
 - **Default:** a) As built
 
 **EXMODES-5. Steps after a win are rules, never rewards** · Decide · Modes · asked 2027-01-01 · decided a
-- Eight steps, each adding one rule: stronger brambles, less rest, stronger elites, a dearer Peddler, and so on. A win opens the next. They pay nothing more, so nobody has to climb. Between runs only the open step, the Ledger and Expedition XP stay (ECON2B-1).
+- Eight steps, each adding one rule: bigger brambles, hardier elites, a dearer Peddler, and so on. A win opens the next. They pay nothing more, so nobody has to climb. Between runs only the open step, the Ledger and Expedition XP stay (ECON2B-1).
   - a) As built
   - b) A cosmetic for the last step
 - **Default:** a) As built

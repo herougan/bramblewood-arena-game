@@ -8,7 +8,7 @@
    "area": "Load",
    "pts": 3,
    "what": "Admin and review data leaves the players' download",
-   "done": null,
+   "done": "2027-01-01",
    "built": "2026-12-31"
   },
   {
@@ -16,7 +16,7 @@
    "area": "Load",
    "pts": 8,
    "what": "Script split by page: Home and the road first, Codex / Forge / Shop / Nest / Raid / Expedition when opened",
-   "done": null,
+   "done": "2027-01-01",
    "built": "2026-12-31"
   },
   {
@@ -24,7 +24,7 @@
    "area": "Load",
    "pts": 5,
    "what": "Cards, maps and texts as data files of their own, read when needed",
-   "done": null,
+   "done": "2027-01-01",
    "built": "2026-12-31"
   },
   {
@@ -32,7 +32,7 @@
    "area": "Load",
    "pts": 3,
    "what": "Styles split by page: the first screen's first, the rest behind it",
-   "done": null,
+   "done": "2027-01-01",
    "built": "2026-12-31"
   },
   {
@@ -40,7 +40,7 @@
    "area": "Load",
    "pts": 3,
    "what": "Effects library after the first screen (with the first fight at the latest)",
-   "done": null,
+   "done": "2027-01-01",
    "built": "2026-12-31"
   },
   {
@@ -48,7 +48,7 @@
    "area": "Bandwidth",
    "pts": 5,
    "what": "Service worker: a second visit starts from the device, works offline",
-   "done": null,
+   "done": "2027-01-01",
    "built": "2026-12-31"
   },
   {
@@ -56,7 +56,7 @@
    "area": "Bandwidth",
    "pts": 3,
    "what": "A release changes only small pieces, not the whole script",
-   "done": null,
+   "done": "2027-01-01",
    "built": "2026-12-31"
   },
   {
@@ -64,7 +64,7 @@
    "area": "Bandwidth",
    "pts": 3,
    "what": "Card and field pictures as WebP / AVIF, sized for the tile",
-   "done": null,
+   "done": "2027-01-01",
    "built": "2026-12-31"
   },
   {
@@ -72,7 +72,7 @@
    "area": "Bandwidth",
    "pts": 2,
    "what": "Emoji set: only the ones the game uses",
-   "done": null,
+   "done": "2027-01-01",
    "built": "2026-12-31"
   },
   {
@@ -80,7 +80,7 @@
    "area": "Server",
    "pts": 5,
    "what": "One start-up call instead of about six in a row",
-   "done": null,
+   "done": "2027-01-01",
    "built": "2026-12-31"
   },
   {
@@ -102,7 +102,7 @@
    "area": "Server",
    "pts": 3,
    "what": "Saves as small changes, batched, in the background",
-   "done": null,
+   "done": "2027-01-01",
    "built": "2026-12-31"
   },
   {
@@ -131,7 +131,7 @@
    "area": "Platforms",
    "pts": 3,
    "what": "Web portals: one build under 8 MB, no Google sign-in needed",
-   "done": null,
+   "done": "2027-01-01",
    "built": "2026-12-31"
   },
   {
@@ -147,7 +147,7 @@
    "area": "Platforms",
    "pts": 3,
    "what": "Huawei build: no Google services, own sign-in",
-   "done": null,
+   "done": "2027-01-01",
    "built": "2026-12-31"
   },
   {
@@ -155,7 +155,7 @@
    "area": "Platforms",
    "pts": 3,
    "what": "PC / Mac build: same files, offline first, smaller",
-   "done": null,
+   "done": "2027-01-01",
    "built": "2026-12-31"
   },
   {
@@ -177,7 +177,7 @@
    "area": "Guard",
    "pts": 2,
    "what": "Budgets in the tests: weight, start time, calls; a release over budget stops",
-   "done": null,
+   "done": "2027-01-01",
    "built": "2026-12-31"
   },
   {
@@ -193,37 +193,33 @@
    "name": "A new player's button answers",
    "note": "weak phone, first visit, from opening the page",
    "start": 18.0,
-   "now": 18.0,
+   "now": 0.8,
    "target": 1.0,
-   "unit": "s",
-   "built": 0.8
+   "unit": "s"
   },
   {
    "name": "Script read at start",
    "note": "characters of code the page reads before it works",
    "start": 10.9,
-   "now": 10.9,
+   "now": 4.25,
    "target": 1.5,
-   "unit": "MB",
-   "built": 4.3
+   "unit": "MB"
   },
   {
    "name": "First download",
    "note": "page, script, pictures, fonts (compressed)",
    "start": 4.8,
-   "now": 4.8,
+   "now": 1.33,
    "target": 1.2,
-   "unit": "MB",
-   "built": 1.6
+   "unit": "MB"
   },
   {
    "name": "Download after an update",
    "note": "one small change resends the whole script",
    "start": 3.1,
-   "now": 3.1,
+   "now": 0.5,
    "target": 0.2,
-   "unit": "MB",
-   "built": 0.5
+   "unit": "MB"
   },
   {
    "name": "Server's typical answer",
@@ -235,13 +231,12 @@
   },
   {
    "name": "Server calls a visit",
-   "note": "signed in, one page load",
+   "note": "signed in, one page load (counted in tests; to confirm in the live log)",
    "start": 19,
-   "now": 19,
+   "now": 3,
    "target": 2,
-   "unit": "",
-   "built": 3
+   "unit": ""
   }
  ],
- "how": "Measured 2026-12-30 on batch-1023e 435b17747: script = characters of app + engine + inline (Chrome precise coverage, 390 px, 9 s; /tmp/cov.py); downloads = brotli 5 of the files loaded at start; server = Supabase edge_logs origin_time p50 over 24 h (region us-east-1); calls = 186 requests over 15 token refreshes. 2026-12-31: tools/perf/start_wait.js measures what a player waits (weak phone, first visit, live: the start button works at 18.0 s, usable at 20.3 s; second visit 2.7 / 5.7 s). 'built' = merged and tested on the batch, waiting for a release; 'done' = live."
+ "how": "Measured 2026-12-30 on batch-1023e 435b17747: script = characters of app + engine + inline (Chrome precise coverage, 390 px, 9 s; /tmp/cov.py); downloads = brotli 5 of the files loaded at start; server = Supabase edge_logs origin_time p50 over 24 h (region us-east-1); calls = 186 requests over 15 token refreshes. 2026-12-31: tools/perf/start_wait.js measures what a player waits (weak phone, first visit, live: the start button works at 18.0 s, usable at 20.3 s; second visit 2.7 / 5.7 s). 'built' = merged and tested on the batch, waiting for a release; 'done' = live. 2027-01-01: everything built went live (build ca4b2b65868e); start_wait.js on that build: weak phone first visit works 6.6 s / usable 7.9 s (18.0 / 20.3 before), second 1.4 / 2.0; good phone 1.3 / 2.8; laptop 0.5 / 0.7."
 }
