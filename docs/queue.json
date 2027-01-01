@@ -4727,9 +4727,9 @@
    "agent": "ae039e5a552fa2345",
    "brief": "/tmp/briefs/common-0101b.md",
    "log": "docs/design/opt25-log-2027-01-01.md",
-   "status": "running",
+   "status": "done",
    "started": "2027-01-01T12:20:48",
-   "updated": "2027-01-01T12:20:48",
+   "updated": "2027-01-01T12:53:31",
    "last_log_line": "",
    "review": ""
   },
