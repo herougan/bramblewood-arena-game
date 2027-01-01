@@ -2759,5 +2759,9 @@ Reduced motion and Effects None: the numbers, the battle log and the sounds stay
 
 ## Castle emotes (MULTI1, 2027-01-02)
 - ✅ **A castle talks** (`castleEmoteShow`, 2.1 s, CSS transform and opacity only, one element a side): the castle nods, a cut-out creature hops out of the gate, acts the emote (wave, bow, jump, shake, tilt, droop) beside a speech bubble, and hops back. Sound `SoundKit.castleEmote` (latch, then the emote's phrase; the rival's a fourth lower). Runs on a tap, never on a hit. Reduced motion and Effects None: it stands there, still.
+## High five and the coin of two friends (MULTI2, 2027-01-02)
+- ✅ **High five** (`fiveTap`, `fiveClap`): a paw drawn in pixels in the creature's own fur goes up for 2 s; two up: both step together, a flash and 10 to 14 small stars, 0.6 s. Transform and opacity only; on a tap, never on a hit. Left hanging it sinks. Sounds `SoundKit.pawUp`, `SoundKit.highFive` (the slap, then a chord, one step higher for each clap in a row). Reduced motion and None: the paws and the stars stand still.
+- ✅ **The coin** (`duelCoin`, 2.3 s): the Expedition's coin (`.ex8-coin`) with a twist on each face, landing alike on both pages.
+- The blows on the second player's screen are the host's events through `renderVfxForEvent`: no new look.
 ## 2027-01-02 (package STORYFX1): twelve living pictures for the story [one canvas a scene]
 `bramblewood-storyfx.js` (`StoryFx.mount`, `StoryFx.card`): comet, algae, flies, sand, echo, fire, lantern (behind the speakers of a big talk), quake, build, bridge, dry, rain (a strip over a small one), six variants. One toy, one turn on a line, one sound each; canvas at twice the picture's pixels, 30 fps (20 on Low), still at None and reduced motion. Lab: `manifest/storyfx1.js`. Who plays where: `docs/design/storyfx1/plan.md`.
