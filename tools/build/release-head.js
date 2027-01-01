@@ -28,6 +28,7 @@ window.BW_TARGET = __TARGET__;
     PICS.forEach((ids, n)=> ids.forEach(id=> at[id] = n)); const EMPTY = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
     window.BwPics = o=>{ for(const id in o){ const b = atob(o[id]), u = new Uint8Array(b.length); for(let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
       url[id] = URL.createObjectURL(new Blob([u], {type: u[0] === 82 ? 'image/webp' : 'image/png'})); } };
+    window.BwPicUrl = rel=>{ const id = rel.replace('/', '-'); return at[id] === undefined ? '' : 'data:image/x-bw,' + id; }; // artUrl('wayside/well')
     const get = id=> url[id] ? Promise.resolve(url[id]) : (asked[at[id]] = asked[at[id]] || new Promise((ok, no)=>{ const s = D.createElement('script'); s.src = 'assets/pics/' + at[id] + '.js';
       s.onload = ok; s.onerror = ()=>{ s.remove(); delete asked[at[id]]; no(new Error('pictures ' + at[id])); }; D.head.appendChild(s); })).then(()=> url[id]);
     const put = (img, id)=>{ if(url[id]) return src.set.call(img, url[id]); src.set.call(img, EMPTY); get(id).then(u=> src.set.call(img, u), ()=> src.set.call(img, 'data:image/x-bw,' + id)); }; // the browser's own error event then runs bwArtFail, which tries again later

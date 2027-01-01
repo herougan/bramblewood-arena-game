@@ -17,7 +17,7 @@ PHONE = dict(APP, fullScreen=False)
 TARGETS = {
     "poki": {"flags": dict(PORTAL, signIn=False, server=False), "start": 8, "total": None, "files": None, "file": None, "sdk": "https://game-cdn.poki.com/scripts/v2/poki-sdk.js"},
     "crazygames": {"flags": dict(PORTAL, signIn=False), "start": 20, "total": 250, "files": 1500, "file": None, "bare": 50, "sdk": "https://sdk.crazygames.com/crazygames-sdk-v3.js"},
-    "itch": {"flags": PORTAL, "start": None, "total": 500, "files": 1000, "file": 200},
+    "itch": {"flags": PORTAL, "start": None, "total": 500, "files": 950, "file": 200},  # itch.io takes 1,000; 950 leaves room for the day it matters (2027-01-01, PLATFILES1: 1,013 had stopped the packing)
     "android": {"flags": PHONE, "start": None, "total": 200, "files": None, "file": None, "out": "mobile/www"},
     "ios": {"flags": PHONE, "start": None, "total": None, "files": None, "file": None, "out": "mobile/www"},
     "huawei": {"flags": PHONE, "start": None, "total": None, "files": None, "file": None, "out": "mobile/www"},
@@ -32,8 +32,8 @@ FILE = re.compile(r"(?:assets|art|fonts|licenses)/[\w./-]+\.(?:png|webp|jpe?g|sv
 RUNTIME = {"assets/snd/": "assets/snd/*.mp3", "assets/packs/": "assets/packs/*[!s].webp", "art/portraits/": "art/portraits/*.png", "art/expedition/": "art/expedition/*.webp", "fonts/script/": None, "art/fields/": None, "art/": None}  # fields: FIELD_ART's built names; art/: ART_V; packs: not the shelf sizes (<id>-s), a packed game shows the full picture there (packPic, PACKART1)
 
 # cards seen before and in the first fights whatever their map: the title, the two sides, the starting decks and the tutorial's rivals (measured 2026-12-31 on phone and desktop, both
-# sides; tests/platform1 fails when the first fight asks for a pack)
-EARLY = set("""otter-centurion dominion-nestguard otter-riverguard otter-shieldback anvilwhisker-otter clap-net-trapper helmeted-otter crimson-wing-duelist-cadet cobalt-talon-skirmisher daily-post
+# sides; "castle" is the first bramble; tests/platform1 fails when the first fight asks for a pack)
+EARLY = set("""castle otter-centurion dominion-nestguard otter-riverguard otter-shieldback anvilwhisker-otter clap-net-trapper helmeted-otter crimson-wing-duelist-cadet cobalt-talon-skirmisher daily-post
   hush-wing-spy duckling pond-duck cottontail pond-trout silver-minnow acorn-chipmunk chipmunk-forager earthworm harvest-mouse meadow-frog otter-kit river-carp fleetfootd violet-vane-fletcher
   crimson-wing-recruit honey-bee burrow-rabbit duck-paddler farm-dog sheep bee-drone bee-knight rabbit-kit river-warden otter-guard sunspire-envoy riverwing-envoy meerkat-wayfarer
   sunthroat-courier mosswing-laborer otter-paddler""".split())
@@ -111,21 +111,29 @@ def build(target, out, sdk=False):
     named = {f for f in need if not os.path.isfile(os.path.join(ROOT, f))}
     # `// comments` are stripped from the build, so a name without a file is a real hole; FIELD_ART's unbuilt rows (art/fields/x.png, drawn as an icon) never ask for theirs
     if named: die("named by the game, not on the disk: " + ", ".join(sorted(named)[:8]))
-    packs = []
+    packs, stem = [], lambda f: os.path.basename(f).rsplit(".", 1)[0]
+    pid = lambda f: ("" if f.startswith("assets/cards/") else f.split("/")[-2] + "-") + stem(f)  # a packed picture's name
     if portal:  # a sandboxed frame is refused every font file, so the first screen's letters are in the sheet
         texts["fonts/fonts.css"] = re.sub(r"url\(((?:nunito|baloo-2)-latin-var\.woff2|lilita-one-latin-400-normal\.woff2|medievalsharp-latin-400-normal\.woff2)\)", lambda m: "url(data:font/woff2;base64,%s)" % base64.b64encode(open(os.path.join(ROOT, "fonts", m.group(1)), "rb").read()).decode(), texts["fonts/fonts.css"])
         need -= {f for f in need if re.fullmatch(r"fonts/((nunito|baloo-2)-latin-var|(lilita-one|medievalsharp)-latin-400-normal)\.woff2", f)}
         rank = card_ranks(); pics = sorted((f for f in need if f.startswith("assets/cards/")), key=lambda f: (rank.get(os.path.basename(f).rsplit(".", 1)[0], 99), f))
-        late = [f for f in pics if rank.get(os.path.basename(f).rsplit(".", 1)[0], 99) > SINGLE_UP_TO]
-        packs = [late[i:i + 40] for i in range(0, len(late), 40)]; need -= set(late); c = name("cards")
-        for f in late:
-            texts[c], n = re.subn(re.escape(f) + r"(\?v=[0-9a-f]+)?", "data:image/x-bw," + os.path.basename(f).rsplit(".", 1)[0], texts[c])
-            if not n: die("%s is not named in the card table" % f)
+        late = [f for f in pics if rank.get(stem(f), 99) > SINGLE_UP_TO]
+        # 2027-01-01 (PLATFILES1): the brambles, the fields and the map stops' scenes too: the game shows them as <img> only. What a style sheet names (battlefields, grounds, frames) has to stay a file
+        kinds = [late] + [sorted(f for f in need if f.startswith(d) and stem(f) not in EARLY) for d in ("assets/castles/", "assets/fields/", "art/wayside/")]
+        packs = [k[i:i + 40] for k in kinds for i in range(0, len(k), 40)]; gone = {f for p in packs for f in p}; need -= gone; seen = set()
+        def packed(m):
+            if m.group(1) not in gone: return m.group(0)
+            seen.add(m.group(1)); return "data:image/x-bw," + pid(m.group(1))
+        for t in texts: texts[t] = re.sub(r"(assets/(?:cards|castles|fields)/[\w.-]+\.(?:png|webp))(?:\?v=[0-9a-f]+)?", packed, texts[t])
+        lost = sorted(f for f in gone - seen if f.startswith("assets/"))
+        if lost: die("packed, but no script names it: " + lost[0])
+        a = name("app"); texts[a], n = re.subn(r"(artUrl ?= ?rel ?=> ?)(?=['\"`]art/)", r"\1BwPicUrl(rel)||", texts[a])  # names put together at run time
+        if n != 1: die("artUrl is not where it was")
     # the page's head
-    flags = dict(on=target, packed=True, **T["flags"]); stem = lambda f: os.path.basename(f).rsplit(".", 1)[0]
+    flags = dict(on=target, packed=True, **T["flags"])
     bare = subprocess.run(["node", os.path.join(ROOT, "tools/build/strip_js.js")], input=rd("tools/build/release-head.js"), capture_output=True, text=True,
                           env=dict({"NODE_PATH": "/opt/npm-tools/node_modules"}, **os.environ))
-    head = (bare.stdout if bare.returncode == 0 else rd("tools/build/release-head.js")).replace("__TARGET__", json.dumps(flags), 1).replace("__PICS__", json.dumps([[stem(f) for f in p] for p in packs], separators=(",", ":")) if packs else "null", 1)
+    head = (bare.stdout if bare.returncode == 0 else rd("tools/build/release-head.js")).replace("__TARGET__", json.dumps(flags), 1).replace("__PICS__", json.dumps([[pid(f) for f in p] for p in packs], separators=(",", ":")) if packs else "null", 1)
     hide = [".splash-sub"] + ([] if flags.get("fullScreen", True) else ["#fsBtn"]) + ([] if flags.get("signIn", True) else ["#accountChip", "#entranceSignInBtn", "#shopSignInBtn", ".shop-guest-cta", ".entrance-login-note"])
     tags = ['<meta charset="utf-8">'] + (['<meta http-equiv="Content-Security-Policy" content="%s">' % CSP] if target in ("android", "ios", "huawei") else [])
     tags += (['<script src="%s"></script>' % T["sdk"]] if sdk and T.get("sdk") else []) + ["<script>" + head + "</script>"] + (["<style>%s{display:none !important}</style>" % ",".join(hide)] if hide else [])
@@ -141,7 +149,7 @@ def build(target, out, sdk=False):
     for f in sorted(need):
         put(f, texts[f].encode("utf-8") if f in texts else open(os.path.join(ROOT, f), "rb").read())
     for i, p in enumerate(packs):
-        put("assets/pics/%d.js" % i, ("BwPics(%s);\n" % json.dumps({stem(f): base64.b64encode(open(os.path.join(ROOT, f), "rb").read()).decode() for f in p}, separators=(",", ":"))).encode())
+        put("assets/pics/%d.js" % i, ("BwPics(%s);\n" % json.dumps({pid(f): base64.b64encode(open(os.path.join(ROOT, f), "rb").read()).decode() for f in p}, separators=(",", ":"))).encode())
     for f in sorted(os.listdir(os.path.join(ROOT, "electron/fonts"))):  # the Tamil, Chinese, Japanese and Korean letters (our site takes them from Google)
         if f.endswith((".css", ".woff2")): put("fonts/script/" + f, open(os.path.join(ROOT, "electron/fonts", f), "rb").read())
     return check(target, out)

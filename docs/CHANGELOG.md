@@ -1,3 +1,11 @@
+## 2027-01-01 Package PLATFILES1: the packed game fits itch.io again; a key press that got lost
+- **Players with a keyboard:** the old menu's Home draws itself again when a late file arrives (and up to 1.3 s after it opens). The button you stood on went with the old page, and Enter did nothing. It keeps your place now.
+- **Packed games (itch.io, Poki, CrazyGames):** 1,013 files had passed itch.io's 1,000 and stopped the packing; it is 817 now. The brambles, the fields and the map stops' pictures travel in packs, as the later cards do. The first fight still asks for no pack. The website is packed by another tool and loads as before.
+- **Check:** the tool stops above 950 files, and `platform1` looks at one picture of each new kind.
+- **Tests:** `fieldperf2` failed when the fight's seed drew rain, in which the frost's columns stay out on purpose; the test keeps it dry. `bossin` runs a timer of the same length beside the banner and takes off how late that one rings. `nav6` redraws Home under the button.
+- **Refers to:** (b) WCAG 2.4.3 focus order: a redraw never throws the reader back to the top.
+- **Code:** `renderHome` in `arena_app.js`; `tools/build/release.py`, `release-head.js` (`BwPicUrl`).
+
 ## 2027-01-01 Package FUN2: one theme card each for Rabbits, Pounce, Swarm and Whales (proposal, nothing in the game changes)
 - **Found:** a good plain card does nothing for an old theme; one that rewards staying on theme does. One Warren Scout with Kin Rally 2 takes a Rabbit deck from 4% to 11%.
 - **Proposed** (FUN2-1): Sperm Whale Elder on Map 25, Warren Scout 27, Lynx 28, Swarm Matriarch 29, all inside the budget. In a trial with the cards players really collect, decks built for fun win 9.8% on Maps 31-40 (now 7.7) and the Map reference's road stays the same on all 315 fights.

@@ -66636,6 +66636,7 @@ function renderHome(){
   const drLabel = nav3Layout() === 'A' ? '' /* 2026-12-31 (VILLAGE2): only the tiles of layouts B and C show it, and it lies in a late file */ : raidHome && dgHome ? TX('ui.nav1-dungeons-raids') : raidHome ? (()=>{ try{ return liveRaidDefs().length >= 2 ? 'Raids' : 'Raid'; }catch(e){ return 'Raid'; } })() : dungeonTabLabel();
   const rsnap = (!matchState && loadTutorialDone()) ? loadResumeSnapshot() : null;
   const rejoin = rsnap ? `${(rsnap.conquestNode && rsnap.conquestNode.name) || RESUME_MODE_LABEL[rsnap.mode] || 'Your fight'} · round ${rsnap.round||1}` : '';
+  const at = root.contains(document.activeElement) && document.activeElement, held = at && (at.id ? '#' + CSS.escape(at.id) : ['data-hometab', 'data-n5'].filter(k=> at.hasAttribute(k)).map(k=> `[${k}="${CSS.escape(at.getAttribute(k))}"]`)[0]);
   root.innerHTML = vl ? homeVillageHTML(rejoin) : `${homeSceneHTML()}
     <div class="home-menu is-hv2${nav3Layout() === 'A' ? ' is-n5' : ''}">
       <div class="home-menu-mark">🌰</div>
@@ -66666,6 +66667,7 @@ function renderHome(){
   try{ mountSceneShader(root.querySelector('.hs-back'), {scale: 0.5, intensity: 0.8}); }catch(e){}
   if(loadTutorialDone()) startTipTicker(document.getElementById('homeTipTicker')); } // 2026-12-31 (FIRSTHOUR2): "PvP tickets come back one an hour" was the first sentence a new player read
   setTimeout(()=>{ if((loadConquestProgress().completed || []).some(x=> !/^(m1|mtut):/.test(x))) whenLate(()=> pzCall('pzHome')); }, 1500); // 2026-12-25 (package PUZZLE2): a new player fetches nothing
+  if(held){ const b = root.querySelector(held); if(b) b.focus({preventScroll: true}); } // 2027-01-01 (PLATFILES1, nav6): Home draws itself again when a late file comes in; the button a keyboard player stood on went with the old page, and his Enter did nothing
 }
 // Home buttons go where they say (2026-10-15, user: "The home screen's buttons don't get you to where they point anymore. Instead,
 // it's the last visited feature page. Fix this. I pressed codex and it went to Forge"): every Home button opens its own page's

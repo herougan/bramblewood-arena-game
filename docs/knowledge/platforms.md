@@ -45,7 +45,7 @@ How it was read (2026-12-31): **[page]** = the coordinator read the page and sen
 1. The page must know where it runs. One value (`window.BW_TARGET`), written by the packing tool, read in one place of the app.
 2. **"localhost" may not mean "developer".** Our admin tools opened for anybody on localhost; the Android and iPhone apps run there. A packed game is never a developer's copy.
 3. Portals: guest play only on Poki and CrazyGames, no server on Poki, no Google anywhere, no link out. itch.io keeps e-mail sign-in.
-4. Under 1,000 files: card pictures (1,004 files) travel in packs; the first maps' stay single so the first fight loads little.
+4. Under 1,000 files: card pictures (1,004 files) travel in packs; the first maps' stay single so the first fight loads little. Since 2027-01-01 (PLATFILES1) the brambles, the fields and the map stops' pictures too: 1,013 -> 817 files, and the tool stops above 950. Next to pack when it fills again: pictures shown as `<img>` only (`art/portraits`, `assets/raids`, `assets/npc`); a picture a style sheet names has to stay a file.
 5. The save must work without storage, with a line that says so. On phones a copy of it lives outside the web view's storage and comes back when that is emptied.
 6. Google sign-in is hidden in every packed build, so 4.8 does not apply to the iPhone app and Huawei finds no dead button.
 7. Script fonts (Tamil, Chinese, Japanese, Korean) come from the package: Poki, Huawei and mainland China do not get Google Fonts.
