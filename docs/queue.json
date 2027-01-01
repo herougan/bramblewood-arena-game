@@ -4620,6 +4620,20 @@
    "updated": "2027-01-01T10:14:21",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "ZONEROAD",
+   "kind": "package",
+   "branch": "ZONEROAD-m",
+   "worktree": "/home/claude/wt-ZONEROAD-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T10:32:08",
+   "updated": "2027-01-01T10:32:08",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
