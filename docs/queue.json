@@ -5189,9 +5189,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/exanim1.md",
    "log": "docs/design/exanim1-log-2027-01-02.md",
-   "status": "running",
+   "status": "done",
    "started": "2027-01-02T03:40:46",
-   "updated": "2027-01-02T03:40:46",
+   "updated": "2027-01-02T04:51:32",
    "last_log_line": "",
    "review": ""
   },
