@@ -7804,5 +7804,14 @@
  "The Burrowing Owl waits in Ambush. Which wolves still stand after the round?": "El Mochuelo de madriguera espera en Emboscada. ¿Qué lobos siguen en pie tras la ronda?",
  "A Water Bolt flies before the swing: two hits a turn. The middle can be clear before they are ready.": "La Saeta de agua sale antes del golpe: dos impactos en un turno. El centro puede quedar libre antes de que estén listos.",
  "Bleed adds up with every bite and hurts the enemy on its own turn. Start in the first round.": "El Sangrado se acumula con cada mordisco y hiere al enemigo en su turno. Empieza en la primera ronda.",
- "Sleep Powder falls on those it reaches. Asleep, the archer misses its turn: that is the round you need.": "El Polvo de sueño cae sobre quien alcanza. Dormida, la arquera pierde su turno: es la ronda que necesitas."
+ "Sleep Powder falls on those it reaches. Asleep, the archer misses its turn: that is the round you need.": "El Polvo de sueño cae sobre quien alcanza. Dormida, la arquera pierde su turno: es la ronda que necesitas.",
+ "Same numbers at this level.": "Mismos números en este nivel.",
+ "Same numbers for now. They rise at Lv {n}.": "Mismos números por ahora. Suben en el nv. {n}.",
+ "A rescued baby": "Una cría rescatada",
+ "{name} is ready": "{name}: ya está",
+ "{name} is growing": "{name} está creciendo",
+ "An empty nest": "Un nido vacío",
+ "You can put in: 🥚 {e} · 🌱 {y}": "Puedes poner: 🥚 {e} · 🌱 {y}",
+ "Eggs come from the road, babies from fights.": "Los huevos salen del camino; las crías, de los combates.",
+ "Lv {n} and up to {rarity}": "nv. {n} y hasta {rarity}"
 }
