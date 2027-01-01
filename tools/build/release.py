@@ -53,7 +53,7 @@ def one(text, pattern, what):
 
 def card_ranks():
     """Card id -> the first map a player meets it on (its fights, its packs), so a portal keeps the first maps' pictures as files and packs the others by map."""
-    num = {m: int(n) for n, m in json.loads(one(rd("arena_app.js"), r'"mainOf":(\{[^}]*\})', "the map numbers").group(1)).items()}
+    num = {m: int(n) for n, m in json.load(open(os.path.join(ROOT, "canonical/ref-deck-sets.json"), encoding="utf-8"))["ladder"]["mainOf"].items()}  # 2027-01-01 (APPSIZE1): left arena_app.js
     rank = dict(json.load(open(os.path.join(ROOT, "canonical/card-obtain-maps.json")))["maps"])
     low = lambda cid, n: rank.__setitem__(cid, min(n, rank.get(cid, 99)))
     for mid, m in json.load(open(os.path.join(ROOT, "canonical/map-pools.json")))["maps"].items():
