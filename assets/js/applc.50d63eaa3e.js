@@ -562,7 +562,7 @@ const econ4Laurels = ()=> Math.max(0, Math.floor(Number(myCurrencies && myCurren
 const COS2_GRAD_PRESETS = [['#ffb347', '#ff5e62', '#c471f5'], ['#43e97b', '#38f9d7', '#4facfe'], ['#f093fb', '#f5576c', '#ffd56e'], ['#fff8dc', '#ffd56e', '#e08a1e']];;
 const VS_OPPONENT_NAMES = ['Thistle Tess','Mossback Mo','Pip Underbough','Captain Reedwhistle','Old Burr','Sable Quill','Juniper Fen','Bramble Raider','Hazel Thornwick','Wren Puddlefoot'];;
 const VS_DECK_STYLES = ['Rush','Wall','Swarm','Ambush','Bulwark','Gambit','Stampede','Hollow'];;
-const SETTLE_BLOW_TYPES = new Set(['hit', 'hitHQ', 'evaded', 'arrow', 'bolt', 'sweepWhiff', 'blindMiss', 'tipsySwing', 'pounce', 'ambush', 'boomerangReturn']);;
+const SETTLE_BLOW_TYPES = new Set(['curseBurst'  , 'hit', 'hitHQ', 'evaded', 'arrow', 'bolt', 'sweepWhiff', 'blindMiss', 'tipsySwing', 'pounce', 'ambush', 'boomerangReturn']);;
 const FORK_LINE_TYPES = new Set(['hit', 'hitHQ', 'evaded', 'blindMiss']);;
 const ANIM2_SWING_TYPES = new Set(['hit', 'hitHQ', 'evaded', 'blindMiss', 'sweepWhiff', 'tipsySwing']);;
 const DEFEAT_QUOTES = [

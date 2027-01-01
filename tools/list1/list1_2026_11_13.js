@@ -72,7 +72,7 @@ SIDES.forEach(s => console.log(`fit ${s}: ${FIT[s].length} cards; Carried sugges
 if (DRY) { console.log('dry run'); process.exit(0); }
 // write
 const put = (name, obj) => { const re = new RegExp('^const ' + name + ' = \\{.*?\\};$', 'm'); if (!re.test(src)) throw new Error(name + ' not found'); src = src.replace(re, () => 'const ' + name + ' = ' + JSON.stringify(obj).replace(/","/g, '", "').replace(/":\[/g, '": [').replace(/\],"/g, '], "').replace(/,"/g, ', "') + ';'); };
-put('LIST1_NEW_TARGETS', TARGETS); put('LIST1_SIDE_FIT', FIT);
+put('LIST1_NEW_TARGETS', TARGETS); fs.writeFileSync(path.join(__dirname, 'side-fit.json'), JSON.stringify(FIT) + '\n'); // 2027-01-01 (TESTDEBT18): out of arena_app.js, no code reads it since CARRY1
 fs.writeFileSync(APP + '.list1tmp', src); fs.renameSync(APP + '.list1tmp', APP);
 // claude-new-cards.json: the `list1` key is written as text at the end (JSON.stringify would move the skillrec map's number keys first)
 const CN = path.join(ROOT, 'canonical', 'claude-new-cards.json'), cn = {};

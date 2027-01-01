@@ -5,6 +5,28 @@
 - **Three first fights** (7-1, 12-1, 69-1) swap a few cards so each shows one new skill. The road is not measured yet.
 - **Prices** measured for all 24 zone skills and Disarm (`docs/balance/zones3`): x0.9 when a zone is spent once, x1.5 for the whole fight. Webbing, Slime, Bathe, Clearing, Gloom, Splash, Dynamo and Jinx measured as nothing or less and are on no card.
 - **Code:** `zoneLife` in `canonical/skill-costs.json` and `tools/skill_costs.js`; `tools/zones3_cards_2027_01_01.py`, `tools/zones3_prices_2027_01_01.py`. Test: `zones1` part 11. Decisions ZONES3-1, ZONES3-2.
+## 2027-01-01 Package TESTDEBT18: what the release candidate's failing tests found
+- **Players, messages:** a setting you change answers at once, also while a guide tip is up and in a fight's first seconds (a map's name held it back for up to 5 s). The road's hint ("Win 0-1 and 0-2 to open your Camp") no longer lies over your first fight; it waits for the road.
+- **Players, chests:** on a 360 px phone six long names were cut off under their card ("Rivergate Quartermaster"): whole now.
+- **Players, materials:** tap a material right after a swipe and its name stays up; the swipe's last scroll shut it as it opened.
+- **Phone app:** a save the system lost twice in one session comes back both times (it came back once only).
+- **Tests that follow the game** (package that changed it): `mapact1` waits for the last app files before it puts its stand-ins in (OPT21), `expasync5` takes the Twin Figurine's copies (EXLOOK2) and waits for the day's line (OPT21), `visui1` meets a card as the game does (FOLD11), `extour1` and `exlook2` clear the message already up before their own (FIRSTHOUR2), NAMES2-1 sits in the group game. The Effects Lab's speech bubbles have a translator again; the game always had one.
+- **Tests on a slow runner:** `uifix3` waits for the first crown to go, `chest4` counts what the chest asks to ring (two late timers fall inside the sound kit's 45 ms), `platform1` waits for the two pictures just drawn, `dopa2` for a free page, `uiux1e` for the settings panel. No bound changed.
+- **Size:** 236 old review pictures (`docs/screens`, `docs/release`, `docs/design`, `docs/ui-review` and others, each over 50 KB) stored at WebP quality 72: 18.5 MB less, same names and sizes, none dropped.
+- **Budgets:** the village's file 27.6 -> 40.4 kB (VILLAGE2's moments, every function in use), the engine 140.8 -> 149.6 kB (ZONES1 / 2, Injury), the board effects 318 -> 355 kB (VFXRUN1, FXGAPS1), the Expedition's file 80.6 -> 92.5 kB (EXFX1). `arena_app.js` was over 10 MB: a 23 kB table no code reads is now `tools/list1/side-fit.json`. Lag scan: the new findings read one by one, no leak (one click listener for the page's life; the search's timer ends in `gdFindStop`), baseline renewed.
+- `card-pool` and `eng34` also run by hand; `tests/run.js` always unpacked those files for them, so GitHub had nothing to say.
+- **Code:** `toastTurn`, `showToast` (`reply`), `matPop` in `arena_app.js`; one line each in `bramblewood-fx-v.js` and `tools/build/release-head.js`. New checks: `tests/firsthour2-2026-12-31.js`.
+
+## 2027-01-01 Package ZONEFX: the slot zones look and sound like something
+- **You see where a zone lies.** Each of the 19 zones has its own ground, a still pixel picture on the slot, also under a card. The outline says which way it goes before the colour does: **good** zones are round plots with a cream rim, **bad** ones have a torn, black edge, the rest a broken line.
+- **You see a zone work:** its picture comes up with its number and a sound, and is gone in 0.4 s. A new zone stands up out of a ring; one that ends breaks in four.
+- **Teleport:** both units sink into the ground and come up at each other's place.
+- **Curse:** a cursed unit bursts where it fell; every unit it strikes takes a purple blow, and those it kills fall after it (they used to fall before).
+- **Bounty:** the coins fly from the fallen unit to the killer's bramble; its +N comes as they land.
+- **Five sounds:** good, bad, moving, curse, bounty.
+- No round is longer. Effects None and reduced motion keep the grounds, the numbers and the sounds.
+- **Refers to:** (a) Into the Breach (a tile says what it does before anything moves), Balatro (the pay-out you can hear) · (b) shape before colour; cause before effect. Read first: `docs/knowledge/zones.md`, `docs/knowledge/combat-juice.md`.
+- **Code:** `bramblewood-fx-v.js` section 19 (`zoneGround`, `zoneFilm`, `zoneCoins`); `ZONE_FX`, `zoneTeleport`, `zoneGroundHTML`, `SETTLE_BLOW_TYPES` in `arena_app.js`. The engine is untouched. Test: `tests/zonefx-2027-01-01.js`. Log and pictures: `docs/design/zonefx-log-2027-01-01.md`, `docs/design/zonefx/`. Decision ZONEFX-1.
 ## 2027-01-01 Package EXFX1 + FXGAPS1: every Expedition activity has its own moment; no fight moment without a look and a sound
 - **Players, the Expedition:** the Laboratory dips your card in a vat and it comes up changed (Clone: two of them). The Forge strikes it three times. The Altar lifts it into a shaft of light, or burns what you give up. The Campfire's flames rise round it and the moon crosses while you rest. The Temple turns the ground under your army. In the Shop, Shells hop out of your purse, a paw stamps the shelf and the thing flies to your army. It was one curtain of rays for all, 2 seconds each; now 1.2, then 0.95, then 0.75, and a tap ends it.
 - **The day's boss walks in** in three steps before you see its face; **the run's end** counts your wins one by one and is stamped. By each host a small sign of life: bubbles, sparks, a candle, the fire, a ripple, a lantern.

@@ -802,9 +802,6 @@ if not INLINE:
             _tab.append(json.dumps(_n) + ":" + out[_m.end():_end])
             out = out[:_m.end()] + "bwDataInit('%s', '%s')" % (_file, _n) + out[_end:]
         _data_urls[_file] = _js_asset(_file, '(window.__BW_DATA=window.__BW_DATA||{})["%s"]={' % _file + ",".join(_tab) + "};\n")
-    # LIST1_SIDE_FIT is read by no code since CARRY1 (the source keeps it for tests/list1); not shipped
-    out, _k = _re.subn(r"^(const LIST1_SIDE_FIT = )\{.*\};$", r"\1{};", out, flags=_re.M)
-    if _k != 1: raise SystemExit("OPT1: LIST1_SIDE_FIT is no longer one line")
     _U0, _U1 = "/*BW-DATA-URLS*/", "/*BW-DATA-URLS-END*/"
     _a = out.index(_U0) + len(_U0); _b = out.index(_U1, _a)
     out = out[:_a] + json.dumps(_data_urls) + out[_b:]

@@ -2118,7 +2118,7 @@ function matPop(el){
   p.innerHTML = `<b>${escapeHtml(m.name)}</b><span>${escapeHtml(m.use)}</span>`; document.body.appendChild(p);
   const r = el.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight;
   p.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width/2 - w/2)) + 'px'; p.style.top = (r.top - h - 8 > 8 ? r.top - h - 8 : r.bottom + 8) + 'px';
-  addEventListener('scroll', matPopClose, {capture: true, once: true});
+  const off = ()=>{ if(p.isConnected && el.isConnected && Math.abs(el.getBoundingClientRect().top - r.top) + Math.abs(el.getBoundingClientRect().left - r.left) < 6) return; removeEventListener('scroll', off, true); p.remove(); }; addEventListener('scroll', off, true);
 }
 function homeReadyCount(){
   let q = 0, a = 0; try{ q = tabOpen('quests') ? claimableQuestCount() : 0; }catch(e){}
