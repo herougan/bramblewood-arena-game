@@ -1817,7 +1817,7 @@
     "14-2": {
      "theme": "hyenas feed on exposed prey",
      "leaders": [
-      "dust-hyena"
+      "war-panther"
      ],
      "show": "dust-hyena",
      "deck": {
@@ -1829,7 +1829,8 @@
       "crocodile-ambusher": 1
      },
      "mech": "Carnage (hyenas) on Exposed prey (cobras), Snipe",
-     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was grave-grin-hyena / dust-hyena): a card first obtainable after the map left the fight (docs/design/consist1/)"
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was grave-grin-hyena / dust-hyena): a card first obtainable after the map left the fight (docs/design/consist1/)",
+     "road4": "2027-01-02 (ROAD4-1): leader war-panther (was dust-hyena); the hyenas are in the deck"
     },
     "14-3": {
      "theme": "monkeys pelt you from the canopy",
