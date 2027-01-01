@@ -1146,37 +1146,43 @@ function trailPath(ids, links, depth, box, seed){
   const wide = W >= 700, L0 = Math.max(bw, Math.min(wide ? W / 4 : 190, Math.sqrt((x1 - x0) * (y1 - y0) / Math.max(1, n)) * 1.05));
   const swing = (rnd() < .5 ? -1 : 1) * (x1 - x0) * .5, sweep = d=> W / 2 + Math.sin((D - d) / (D + .5) * Math.PI * 1.5) * swing;
   const clamp = (v, a, b)=> v < a ? a : v > b ? b : v, boss = [W / 2, -30], at = (P, j)=> j < 0 ? boss : P[j];
-  const segD = (p, a, b)=>{ const dx = b[0] - a[0], dy = b[1] - a[1], t = clamp(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); };
+  const segD = (p, a, b)=>{ const dx = b[0] - a[0], dy = b[1] - a[1], t = clamp(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1), 0, 1), x = p[0] - a[0] - t * dx, y = p[1] - a[1] - t * dy; return x * x + y * y; };
+  const near = (bw * .55) ** 2;
   const side = (a, b, c)=> Math.sign((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]));
-  const cost = P=>{ let c = 0;
+  const cost = (P, lim)=>{ let c = 0;
     for(let i = 0; i < n; i++){
       for(let j = i + 1; j < n; j++){ const ox = 1 - Math.abs(P[i][0] - P[j][0]) / bw, oy = 1 - Math.abs(P[i][1] - P[j][1]) / bh; if(ox > 0 && oy > 0) c += 12 + 150 * ox * oy; }
       const ty = y1 - depth[ids[i]] / D * (y1 - y0); c += 7 * Math.pow((P[i][1] - ty) / (y1 - y0), 2);
       if(wide) c += 30 * Math.pow((P[i][0] - sweep(depth[ids[i]])) / (x1 - x0), 2);
     }
-    links.forEach(([a, b], k)=>{ const A = at(P, a), B = at(P, b), dx = B[0] - A[0], dy = B[1] - A[1];
-      if(b >= 0){ const L = Math.hypot(dx, dy), m = Math.abs(Math.atan2(dy, dx) * 180 / Math.PI) % 90, dev = Math.min(m, 90 - m);
+    if(c > lim) return c;
+    for(let k = 0; k < links.length; k++){ const [a, b] = links[k], A = at(P, a), B = at(P, b), dx = B[0] - A[0], dy = B[1] - A[1];
+      if(b >= 0){ const L = Math.sqrt(dx * dx + dy * dy), m = Math.abs(Math.atan2(dy, dx) * 180 / Math.PI) % 90, dev = Math.min(m, 90 - m);
         c += Math.pow((L - L0) / L0, 2) * 2 + (dev < 14 ? 1 + (14 - dev) / 5 : 0) + Math.max(0, dy) / H * 5; }
-      for(let i = 0; i < n; i++) if(i !== a && i !== b && segD(P[i], A, B) < bw * .55) c += 8;
+      for(let i = 0; i < n; i++) if(i !== a && i !== b && segD(P[i], A, B) < near) c += 8;
+      if(c > lim) return c;
       for(let q = k + 1; q < links.length; q++){ const [d, e] = links[q], C = at(P, d), E = at(P, e), hub = a === d || a === e ? a : b === d || b === e ? b : null;
         if(hub === null){ if(side(A, B, C) !== side(A, B, E) && side(C, E, A) !== side(C, E, B)) c += 10; continue; }
         const o = at(P, hub), u = at(P, a === hub ? b : a), v = at(P, d === hub ? e : d);
-        let f = Math.abs(Math.atan2(u[1] - o[1], u[0] - o[0]) - Math.atan2(v[1] - o[1], v[0] - o[0])) * 180 / Math.PI; if(f > 180) f = 360 - f;
+        const ux = u[0] - o[0], uy = u[1] - o[1], vx = v[0] - o[0], vy = v[1] - o[1], cs = (ux * vx + uy * vy) / (Math.sqrt((ux * ux + uy * uy) * (vx * vx + vy * vy)) || 1);
+        if(cs > -.94 && cs < .788 && Math.abs(cs) > .174) continue;
+        const f = Math.acos(clamp(cs, -1, 1)) * 180 / Math.PI;
         if(f > 160) c += 2 + (f - 160) / 5; else if(f < 38) c += 2 + (38 - f) / 8; else if(Math.abs(f - 90) < 10) c += 1.5; }
-    });
+      if(c > lim) return c;
+    }
     return c; };
   const parent = i=>{ const l = links.find(x=> x[1] === i && x[0] >= 0); return l ? l[0] : -1; };
   let best = null, bestC = Infinity;
-  for(let run = 0; run < 5; run++){
+  for(let run = 0; run < 4; run++){
     const ph = rnd() * 6.283, w = 1.1 + rnd() * 1.1, seen = {};
     let P = ids.map(i=>{ const d = depth[i], k = seen[d] = (seen[d] || 0) + 1; return [clamp((wide ? sweep(d) : W / 2 + Math.sin(ph + d * w) * (x1 - x0) * .38) + (k - 1) * bw * (rnd() < .5 ? -1 : 1), x0, x1), clamp(y1 - d / D * (y1 - y0) + (rnd() - .5) * 30, y0, y1)]; });
-    let c = cost(P);
+    let c = cost(P, Infinity);
     for(let it = 0; it < 1400 && n; it++){
       const i = rnd() * n | 0, old = P[i], kind = rnd(), p = parent(i);
       if(kind < .35 && p >= 0){ const a = -rnd() * Math.PI * 1.3 + Math.PI * .15, r = L0 * (.7 + rnd() * .8); P[i] = [clamp(P[p][0] + Math.cos(a) * r, x0, x1), clamp(P[p][1] + Math.sin(a) * r, y0, y1)]; }
       else if(kind < .45) P[i] = [x0 + rnd() * (x1 - x0), y0 + rnd() * (y1 - y0)];
       else { const r = 4 + 40 * (1 - it / 1400); P[i] = [clamp(old[0] + (rnd() - .5) * 2 * r, x0, x1), clamp(old[1] + (rnd() - .5) * 2 * r, y0, y1)]; }
-      const nc = cost(P); if(nc <= c) c = nc; else P[i] = old;
+      const nc = cost(P, c); if(nc <= c) c = nc; else P[i] = old;
     }
     if(c < bestC){ bestC = c; best = P; }
   }
