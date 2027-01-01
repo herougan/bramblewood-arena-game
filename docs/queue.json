@@ -5049,9 +5049,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/deity1.md",
    "log": "docs/design/deity1-log-2027-01-01.md",
-   "status": "running",
+   "status": "done",
    "started": "2027-01-01T21:28:21",
-   "updated": "2027-01-01T21:28:21",
+   "updated": "2027-01-01T21:43:39",
    "last_log_line": "",
    "review": ""
   }
