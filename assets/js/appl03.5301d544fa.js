@@ -1295,12 +1295,6 @@ function cardMapListsOf(c){
   return out.sort((a, b)=> a.n - b.n || (a.kind > b.kind ? 1 : -1));
 }
 function ceBindMapChips(box){ if(box && !box._ceBound){ box._ceBound = 1; box.addEventListener('click', e=>{ const b = e.target.closest('[data-ui52-map]'); if(b) pk1OpenMapCards(b.dataset.ui52Map); }); } }
-function ceRefreshMapChips(kind){
-  if(kind === 'status' || typeof editingCard === 'undefined' || !editingCard) return;
-  const box = document.getElementById('ceMapChips'); if(!box || !box.closest('#editorOverlay')) return;
-  const t = document.createElement('template'); let h = cardFirstMapHTML(editingCard).trim(); try{ h = EmojiStyle.htmlBlock(h); }catch(e){}   t.innerHTML = h; const nb = t.content.firstElementChild; if(!nb) return;
-  box.replaceWith(nb); ceBindMapChips(nb);
-}
 function cardOtherMapsHTML(list){
   return list.map(o=>{ const m = mpMapById(o.loc); if(!m) return '';
     return `<button type="button" class="btn small ghost ui52-first-map is-also" data-ui52-map="${escapeAttr(m.id)}" title="${escapeAttr(TX('ui.maplist1-also-tip'))}">${escapeHtml(TX('ui.pg-map-n', {n: o.n}))} · ${escapeHtml((m.icon ? m.icon + ' ' : '') + m.name)}${o.kind ? ' (' + escapeHtml(TX(o.kind === 'side' ? 'ui.maplist1-side' : 'ui.maplist1-special')) + ')' : ''}</button>`; }).join('');
