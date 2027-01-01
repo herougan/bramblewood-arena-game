@@ -4755,9 +4755,9 @@
    "agent": "a75de765dc2befa34",
    "brief": "/tmp/briefs/common-0101b.md",
    "log": "docs/design/subdrop1-log-2027-01-01.md",
-   "status": "running",
+   "status": "done",
    "started": "2027-01-01T13:40:44",
-   "updated": "2027-01-01T13:40:44",
+   "updated": "2027-01-01T13:42:47",
    "last_log_line": "",
    "review": "SHIP"
   },
