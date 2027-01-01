@@ -270,7 +270,8 @@ function counts(save){ const out = {solved: 0, total: LIST.length, finds: 0, kin
 
 // ---- the Codex "Puzzles" page: by map, what state each is in and what is left. No spoilers: never the answer, the content, the place
 // of a glint, or the reward card before it is paid (only its rarity rim).
-const codexFights = (save, completed, visited)=> codex(save, completed, visited, FIGHTS.concat(ROCKS));
+const codexFights = (save, completed, visited)=> codex(save, completed, visited, FIGHTS);
+const codexRocks = (save, completed, visited)=> codex(save, completed, visited, ROCKS);
 function codex(save, completed, visited, of){
   return (of || LIST).map(p=>{ const e = save.s[p.id], open = isOpen(p, completed, visited), state = e ? 'solved' : open ? 'open' : 'locked';
     const row = {id: p.id, map: p.map, mapId: p.mapId, side: !!p.side, kind: p.kind, state, stars: e ? e.stars : 0, title: state === 'locked' ? null : p.title, reward: null, rarity: p.rewardRarity || null};
@@ -279,7 +280,7 @@ function codex(save, completed, visited, of){
     return row; });
 }
 
-const api = {KEY, KINDS, rocks, rock: {board: rkBoard, move: rkMove, next: rkNext, done: rkDone, solve: rkSolve, play: rkPlay, key: rkKey}, fights, fight: {PZ, defs: fightDefs, start: fightNew, state: fightState, whole: fightWhole, play: fightPlay, search: fightSearch}, get DATA(){ return D; }, setData, list, byId, forMap, isOpen, openIds, lookFit, nextAnswer, score, newSave, parse, norm, merge, find, record, ofMap, keep, counts, codex, codexFights,
+const api = {KEY, KINDS, rocks, rock: {board: rkBoard, move: rkMove, next: rkNext, done: rkDone, solve: rkSolve, play: rkPlay, key: rkKey}, fights, fight: {PZ, defs: fightDefs, start: fightNew, state: fightState, whole: fightWhole, play: fightPlay, search: fightSearch}, get DATA(){ return D; }, setData, list, byId, forMap, isOpen, openIds, lookFit, nextAnswer, score, newSave, parse, norm, merge, find, record, ofMap, keep, counts, codex, codexFights, codexRocks,
   paths: {grid, startRots, channels, flow, solved: pathsSolved, tap, tapsTo, applyTurns, turnable, PERIOD}, mergeKeys: {[KEY]: merge}};
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodPuzzle = api;

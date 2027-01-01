@@ -3722,6 +3722,9 @@
    "kind": "rocks",
    "after": "2-A-4",
    "title": "ui.pz-mp-rocks",
+   "line": "ui.pz-mp-rocks-q",
+   "in": "ui.pz-mp-rocks-in",
+   "out": "ui.pz-mp-rocks-out",
    "content": {
     "look": 0,
     "hero": [0, 0],
@@ -3739,6 +3742,10 @@
    "kind": "rocks",
    "after": "8-5",
    "title": "ui.pz-m4-rocks",
+   "line": "ui.pz-m4-rocks-q",
+   "in": "ui.pz-m4-rocks-in",
+   "need": "ui.pz-m4-rocks-need",
+   "out": "ui.pz-m4-rocks-out",
    "content": {
     "look": 1,
     "hero": [2, 3],
@@ -3757,6 +3764,10 @@
    "kind": "rocks",
    "after": "15-4",
    "title": "ui.pz-ml-rocks",
+   "line": "ui.pz-ml-rocks-q",
+   "in": "ui.pz-ml-rocks-in",
+   "need": "ui.pz-ml-rocks-need",
+   "out": "ui.pz-ml-rocks-out",
    "content": {
     "look": 2,
     "hero": [4, 5],

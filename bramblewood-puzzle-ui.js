@@ -370,7 +370,7 @@ function pzHome(){
 function pzCodex(body){
   if(!body || !body.isConnected) return;
   pzStyle();
-  const done = pzDone(), rows = BramblewoodPuzzle.codex(pzLoad(), done).concat(BramblewoodPuzzle.codexFights(pzLoad(), done)).filter(r=> PZ_BUILT.includes(r.kind)).sort((a, b)=> a.map - b.map), defs = getCardDefs();
+  const done = pzDone(), rows = BramblewoodPuzzle.codex(pzLoad(), done).concat(BramblewoodPuzzle.codexFights(pzLoad(), done), BramblewoodPuzzle.codexRocks(pzLoad(), done)).filter(r=> PZ_BUILT.includes(r.kind)).sort((a, b)=> a.map - b.map), defs = getCardDefs();
   let last = null;
   const save = pzLoad(); if(BramblewoodPuzzle.keep(save, PZ_BUILT).length) pzStore(save);
   body.innerHTML = `<div class="pz-book"><p class="pz-count">${escapeHtml(TX('ui.pz-count', {n: rows.filter(r=> r.state === 'solved').length, m: rows.length}))}</p><div class="pz-shelf">${PZ_KEEP.map(id=> pzKeepHTML(id, save.kept.includes(id))).join('')}</div>${rows.map(r=>{

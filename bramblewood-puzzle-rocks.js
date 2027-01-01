@@ -46,7 +46,7 @@ function pkPaint(cv, L, look){ // ground, walls and ditches, once, in the sheet'
   im.src = wayArtUrl('pz-rocks'); }
 function pzRocks(p, onClose){
   pzStyle(); wayStyle(); pkStyle(); document.getElementById('pzScreen')?.remove();
-  const R = BramblewoodPuzzle.rock, c = p.content, L = R.board(p), N = 'URDL', kept = pkLoad()[p.id] || {}, back = document.activeElement, T = k=> TX(p.title + '-' + k);
+  const R = BramblewoodPuzzle.rock, c = p.content, L = R.board(p), N = 'URDL', kept = pkLoad()[p.id] || {}, back = document.activeElement, T = k=> TX(p[k]) /* in, need, out */;
   let moves = [...String(kept.m || '')].map(k=> N.indexOf(k)), ms = Math.max(0, +kept.ms || 0), s = R.play(L, moves), over = false, stuck = false, queue = [], timer = 0, left = false;
   if(!s || R.done(L, s)){ moves = []; s = L.start; } // an odd save starts again
   const scr = document.createElement('div'); scr.id = 'pzScreen'; scr.className = 'pz-screen pz-rocks'; scr.tabIndex = -1; scr.setAttribute('role', 'dialog'); scr.setAttribute('aria-modal', 'true'); scr.setAttribute('aria-label', TX(p.title));
@@ -127,5 +127,5 @@ async function pkFlood(bd, L, exit, hero){
 async function pkCall(p, canvas){
   const id = 'pzcall:' + p.id; if(loadDialogueFlags()[id] || storyScenesMode() !== 'full' || !loadTutorialDone()) return; await sleep(2600);
   const map = CONQUEST_MAPS.find(m=> m.id === p.mapId); if(!canvas.isConnected || !(await s1lWhenFree(map, storyTwoHold)) || !canvas.isConnected || loadDialogueFlags()[id] || document.getElementById('pzScreen')) return; // else the next visit
-  DIALOGUES[id] = {lines: [{who: p.content.who, text: TX(p.title + '-q')}]}; setDialogueFlag(id, true); playDialogue(id, {force: true});
+  DIALOGUES[id] = {lines: [{who: p.content.who, text: TX(p.line)}]}; setDialogueFlag(id, true); playDialogue(id, {force: true});
 }
