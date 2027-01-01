@@ -1803,7 +1803,7 @@ function forgeUpgradeHTML(){
     ${
 ''}
     <div class="fu-now" title="${escapeAttr(cur.name + ': tempers to Lv ' + cur.cap + ', cards up to ' + rarName(cur.upTo))}"><b>🏭 Forge</b> <small>Tier ${cur.tier}</small></div>
-    ${next ? `<div class="fu-next"><span>Next: <b>${escapeHtml(next.name)}</b>, ${escapeHtml(TX('ui.fg3-tier-gain', {n: next.cap, rarity: _t(rarName(next.upTo))}))}</span>
+    ${next ? `<div class="fu-next"><span>Next: <b>${escapeHtml(next.name)}</b>, <span>${escapeHtml(TX('ui.fg3-tier-gain', {n: next.cap, rarity: rarName(next.upTo)}))}</span></span>
       ${c.why === 'map' ? `<span class="fu-gate">🗺️ ${mapLockText(next.map, `Opens at Map ${next.map}`)  }</span>` : ''}
       <button type="button" class="btn small primary" id="forgeUpgradeBtn" ${c.ok ? '' : 'aria-disabled="true"'}>⬆️ Upgrade the Forge${btnCostHTML(Object.assign({}, next.cost, next.metal ? {metal: next.metal} : {})  , next.strange ? [{icon: matIconHTML('strange-materia', {size: 'sm', tap: false}), need:next.strange, have:ownedCount('strange-materia'), label:strangeMateriaSourceText()}] : [])}</button></div>` : `<div class="fu-next"><span>Fully upgraded. 🔥</span></div>`}
     ${adminModeEnabled ? `<button type="button" class="btn small ghost" id="forgeTierEditBtn">✏️ Edit tier prices</button>` : ''}
