@@ -52,7 +52,7 @@ setTimeout(()=>{ console.log('  x opt5c did not finish in 4 minutes, after check
     }
     await pg.goto(url, {waitUntil: 'domcontentloaded'}); return {ctx, pg, errs, seen, gate};
   }
-  const state = pg=> pg.evaluate(()=> ({sync: window.__bwLateSync.length, in: window.bwLateIn(), got: window.__got, missing: !!window.__bwMissing, note: !!document.getElementById('bwPartMissing')}));
+  const state = pg=> pg.evaluate(()=> ({sync: window.__bwLateSync.length, who: window.__bwLateSync.slice(0, 5), in: window.bwLateIn(), got: window.__got, missing: !!window.__bwMissing, note: !!document.getElementById('bwPartMissing')}));
   try{
     for(const [name, init] of [['new player', null], ['returning player', BACK]]){
       const o = await open('go', init); await o.pg.waitForFunction(()=> window.bwLateIn && window.bwLateIn() && window.FX && window.FX.H, null, {timeout: 60000}).catch(()=>{});
