@@ -20918,10 +20918,7 @@ function startDungeonFight(){
 //      opponent inspecting network traffic/devtools could read it anyway. Closing that gap for
 //      real needs a server-side authoritative engine (an Edge Function) that only ever sends
 //      each viewer their OWN redacted state — a real follow-up project, not a quick fix.
-//   2. The board camera is NOT mirrored per viewer — see renderMatchUI's isLiveRanked comment.
-//      Both clients render seat 1 in the bottom "mine" row / seat 2 in the top "enemy" row; the
-//      peer's own board ends up up top. Labels are correct either way ("You"/"Opponent" always
-//      names the row that's actually yours), just visually unconventional for the peer.
+//   2. (gone 2027-01-02, MULTI1: the peer's page turns every snapshot round, liveFlipSnapshot, so both players sit at the bottom)
 //   3. The peer never sees combat ANIMATED — applyLiveStateSnapshot() is an instant cut to
 //      whatever the host just broadcast, not a replayed, paced event log the way the host's own
 //      local resolveRound() plays out. The peer's screen effectively jumps straight to each
@@ -21038,7 +21035,7 @@ function liveQueueDeckOk(){
 // RANKDECK1:END
 function startLiveRankedMatch(cfg){
   { const bad = liveDeckErrors(cfg.oppDeck, cfg.oppLeader); if(bad.length) return liveRefuse(cfg, bad); } // RANKDECK1 (2026-12-16)
-  cfg = Object.assign({}, cfg, {myDeck: publicDeck(cfg.myDeck), oppDeck: liveKnownDeck(publicDeck(cfg.oppDeck))});
+  cfg = Object.assign({}, cfg, {myDeck: publicDeck(cfg.myDeck), oppDeck: liveKnownDeck(publicDeck(cfg.oppDeck)), netSeat: cfg.mySeat, mySeat: cfg.role === 'peer' ? 1 : cfg.mySeat}); // mySeat: on this page (MULTI1, liveFlipSnapshot)
   const engine = makeSimEngine(getCardDefs(), nextMatchRng(), {recordEvents:true, battleMode: cfg.battleMode || Registry.defaultBattleMode()});
   const sideOf = id=> id===1?'A':'B';
   const p1Deck = cfg.mySeat===1 ? cfg.myDeck : cfg.oppDeck;
@@ -21058,9 +21055,9 @@ function startLiveRankedMatch(cfg){
   storyBeforeFight(); // 2026-12-18 (STORYSAFE1): every way into a fight closes the stage (and the dock's lines) first
   matchState = {
     engine, players, sideOf, stats, over:false, winner:0, selectedUid:null, log:[], round:1, resolving:false,
-    mode:'liveRanked', active:liveFirstSeat(1), turnDone:{1:false,2:false}, awaitingPass:false, deckTotals, speedMult:1,
+    mode:'liveRanked', active: cfg.netSeat === cfg.mySeat ? liveFirstSeat(1) : 3 - liveFirstSeat(1), turnDone:{1:false,2:false}, awaitingPass:false, deckTotals, speedMult:1,
     leaderDefId:null, leaderUid:null, // leader-summon isn't wired up for a real 2-player match yet — see module header, limitation #4
-    liveMatchId: cfg.matchId, liveRole: cfg.role, liveMySeat: cfg.mySeat, liveOpponentId: cfg.oppId,
+    liveMatchId: cfg.matchId, liveRole: cfg.role, liveMySeat: cfg.mySeat, liveNetSeat: cfg.netSeat, liveOpponentId: cfg.oppId,
     liveOpponentRating: cfg.oppRating, liveOpponentName: cfg.oppName, liveReplaying: false,
     liveFriendly: !!cfg.friendly, duel: cfg.duel || null /* MULTI1: a fight by link, no row on the server */, battleMode: cfg.battleMode || Registry.defaultBattleMode(), standard: !!cfg.standard,
   };
@@ -21100,6 +21097,7 @@ function liveMatchChannel(matchId){
 
 function sendLiveIntent(intent){
   if(!liveMatchSub) return;
+  if(matchState && matchState.liveNetSeat === 2) intent = Object.assign({}, intent, {fromSeat: 2}); // MULTI1: the host's count
   liveMatchSub.send({type:'broadcast', event:'intent', payload: intent});
 }
 
@@ -21140,9 +21138,16 @@ function broadcastLiveState(){
 // Peer-only: applies a host-broadcast snapshot wholesale. Not a diff/merge — the peer has no
 // local engine state of its own to reconcile against (it never mutates locally at all), so
 // every field the host sends simply replaces this client's mirror.
+// 2027-01-02 (package MULTI1): the second player sat at the top of their own screen ("You" up there, their hand below, Defeat on a win: known limits 1-2 above). The
+// host still counts them as seat 2; on their own page they are seat 1, like everyone: every snapshot is turned round as it comes in, every intent as it goes out.
+function liveFlipSeats(v, k){
+  if(Array.isArray(v)) return v.map(x=> liveFlipSeats(x, k)); if(v && typeof v === 'object'){ const o = {}; Object.keys(v).forEach(q=>{ o[q] = liveFlipSeats(v[q], q); }); return o; }
+  if(/side$/i.test(k)) return v === 'A' ? 'B' : v === 'B' ? 'A' : v; return /(pid|owner|winner|active)$/i.test(k) && (v === 1 || v === 2) ? 3 - v : v; }
+function liveFlipSnapshot(s){ const o = liveFlipSeats(s, ''), turn = x=> x && {1: x[2], 2: x[1]}; ['players', 'turnDone', 'deckTotals'].forEach(k=>{ if(o[k]) o[k] = turn(o[k]); }); [1, 2].forEach(i=>{ if(o.players && o.players[i] && o.players[i].id) o.players[i].id = i; }); return o; }
 function applyLiveStateSnapshot(snapshot){
   const m = matchState;
   if(!m || m.mode!=='liveRanked' || m.liveRole!=='peer' || !snapshot) return;
+  if(m.liveNetSeat === 2) snapshot = liveFlipSnapshot(snapshot);
   const wasOver = m.over;
   m.players = snapshot.players; m.stats = snapshot.stats || {}; m.log = snapshot.log || [];
   m.round = snapshot.round || m.round; m.active = snapshot.active || m.active;
@@ -21199,7 +21204,7 @@ function liveReportAnswer(m, d, again){
     if(!again){ liveReportCancel(); liveReportTimer = setTimeout(()=>{ liveReportTimer = null; if(!matchState || matchState === m) liveReportResult(m, true); }, LIVE_REPORT_RETRY_MS); }
   } else {
     m.liveResultNote = d.note || null;
-    const mine = m.liveMySeat===1 ? d.player1_rating : d.player2_rating;
+    const mine = (m.liveNetSeat || m.liveMySeat)===1 ? d.player1_rating : d.player2_rating; // MULTI1: the server's count
     if(mine != null && isFinite(Number(mine))) liveTakeRating(m, Number(mine));
     // settled by the other player's report first ('already'): the answer carries no ratings, so read this player's own from the server
     else if(d.already && d.winner_id && sbClient && cloudUserId) return sbClient.from('profiles').select('rating').eq('id', cloudUserId).maybeSingle()
@@ -45393,7 +45398,6 @@ function renderMatchUI(){
   // 2026-10-29 (package UI3, S9; owner 23:01: "The winning menu is also interrupted by this. Just show the winning screen."): a group-dungeon floor ends on its own
   // panel (gdFloorEndHTML / gdEndHTML); the generic "Victory! Play again" card used to open first and sat under it, so it never shows for m.coop
   const showWinModal = m.over && !m.winModalDismissed && !m.coop;
-  const wonBy = isLiveRanked && m.liveMySeat === 2 && m.winner ? 3 - m.winner : m.winner; // 2027-01-02 (MULTI1): 1 = you won. In a live fight the second player read Defeat on a win and Victory on a loss
   try{ if(showWinModal && (coachOpen || coachShield)) hideCoachTip(); }catch(e){} // 2026-10-12: a tutorial step left open used to sit over the results (its shield ate clicks)
   try{ document.body.classList.toggle('match-ended', !!m.over && m.mode!=='sandbox'); document.body.classList.toggle('ex4-fight', m.mode === 'rogue' && !!(m.rogue && m.rogue.v4)); /* 2026-12-24 (EXPASYNC5L): no card level shown */ }catch(e){}
   try{ requestAnimationFrame(()=> syncFightBackdrop(m)); closeGravePeek(); }catch(e){}
@@ -45564,23 +45568,23 @@ function renderMatchUI(){
     ${m.over && m.winModalDismissed && !isTutorial ? `<div class="wl-reopen"><button type="button" class="btn primary" id="wlReopenBtn">🏆 Back to the results</button></div>` : ''}
     ${showWinModal ? `
     <div class="pass-overlay winloss-overlay" role="dialog" aria-modal="true">
-      <div class="pass-card winloss-card ${(!isPc && (wonBy===1 || m.raidFull)) ? 'is-glory' : (!isPc && !isTutorial && wonBy===2) ? 'is-fallen' : ''} ${isTutorial ? 'is-tutorial' : ''} ${m.raidFull ? 'is-raid' + (wonBy===1 ? ' is-absolute' : '') : ''}${!isPc && isBossResults(m) ? ' is-boss' : '' /* 2026-10-18 (package RW): crimson */}${!isPc && isTowerResults(m) ? ' is-tower' : '' /* 2026-10-18 (RW): a new Spire floor */}">
+      <div class="pass-card winloss-card ${(!isPc && (m.winner===1 || m.raidFull)) ? 'is-glory' : (!isPc && !isTutorial && m.winner===2) ? 'is-fallen' : ''} ${isTutorial ? 'is-tutorial' : ''} ${m.raidFull ? 'is-raid' + (m.winner===1 ? ' is-absolute' : '') : ''}${!isPc && isBossResults(m) ? ' is-boss' : '' /* 2026-10-18 (package RW): crimson */}${!isPc && isTowerResults(m) ? ' is-tower' : '' /* 2026-10-18 (RW): a new Spire floor */}">
         ${isTutorial ? '' : `<div class="wl-corner">
           <button class="wl-corner-btn" id="wlBackBtn" title="Close this and look at the final board" aria-label="See the board">👀</button>
           <button class="wl-corner-btn" id="wlQuitBtn" title="${m.mode==='conquest' ? 'Back to the map' : (m.mode==='raidOnline'||m.mode==='raidOffline') ? 'Back to the raid' : 'Leave'}" aria-label="${m.mode==='conquest' ? 'Back to the map' : (m.mode==='raidOnline'||m.mode==='raidOffline') ? 'Back to the raid' : 'Leave'}">✕</button>
         </div>`}
-        ${!isPc && isBossResults(m) ? bossEmbersHTML() : ''}${(!isPc && (wonBy===1 || m.raidFull)) ? '<div class="wl-rays-clip" aria-hidden="true"><div class="wl-rays"></div></div>' : (!isPc && !isTutorial && wonBy===2) ? `<div class="wl-dusk" aria-hidden="true">${Array.from({length:10}, (_, k)=> `<i style="left:${(k*29+7)%100}%; animation-delay:-${(k*0.9).toFixed(1)}s; animation-duration:${(7 + (k*1.7)%5).toFixed(1)}s"></i>`).join('')}</div>` : ''}
-        ${!isPc && !isTutorial ? rewardXpBarHTML(m) : '' /* 2026-10-18 (RW follow-up): the XP bar, filling */}<div class="pass-ico">${m.raidFull ? (wonBy===1 ? '👑' : '⚔️') : m.winner===0?'🤝':(isPc?'🏆':(wonBy===1?'🎉':'💀'))}</div>
-        <h2 class="wl-title">${m.raidFull ? (wonBy===1 ? 'Absolute Victory!' : 'Raid complete!') /* 2026-10-12 (user: "Even failure and draw is success. It's about how much you deal. However, if you win the match somehow, the colour is yellow and it says Absolute Victory") */ : m.winner===0?'Draw!':isPc?`Player ${m.winner} Wins!`:isTutorial?tutorialWinLossTitle(m):(wonBy===1?winTitle(m):lossTitle(m))}</h2>
+        ${!isPc && isBossResults(m) ? bossEmbersHTML() : ''}${(!isPc && (m.winner===1 || m.raidFull)) ? '<div class="wl-rays-clip" aria-hidden="true"><div class="wl-rays"></div></div>' : (!isPc && !isTutorial && m.winner===2) ? `<div class="wl-dusk" aria-hidden="true">${Array.from({length:10}, (_, k)=> `<i style="left:${(k*29+7)%100}%; animation-delay:-${(k*0.9).toFixed(1)}s; animation-duration:${(7 + (k*1.7)%5).toFixed(1)}s"></i>`).join('')}</div>` : ''}
+        ${!isPc && !isTutorial ? rewardXpBarHTML(m) : '' /* 2026-10-18 (RW follow-up): the XP bar, filling */}<div class="pass-ico">${m.raidFull ? (m.winner===1 ? '👑' : '⚔️') : m.winner===0?'🤝':(isPc?'🏆':(m.winner===1?'🎉':'💀'))}</div>
+        <h2 class="wl-title">${m.raidFull ? (m.winner===1 ? 'Absolute Victory!' : 'Raid complete!') /* 2026-10-12 (user: "Even failure and draw is success. It's about how much you deal. However, if you win the match somehow, the colour is yellow and it says Absolute Victory") */ : m.winner===0?'Draw!':isPc?`Player ${m.winner} Wins!`:isTutorial?tutorialWinLossTitle(m):(m.winner===1?winTitle(m):lossTitle(m))}</h2>
         ${gloryBadgesHTML(m)}${!isPc && isTowerResults(m) ? towerAscentHTML(m) : ''}${lossRankHeadlineHTML(m)}${rankLessonHTML(m)}
         ${isTutorial?tutorialWinLossSubtitleHTML(m):''}
         ${storyResultsHTML(m) /* 2026-12-17 (STORY1-LINES): the Thistle Baron's first win / loss lines */}
         ${m.endReason ? `<p class="winloss-reason">${({surrender:`🏳️ ${escapeHtml(m.opponentName || (m.conquestNode && m.conquestNode.name) || 'The enemy')} surrendered — out of moves.`, drawOffer:'🤝 You accepted the draw offer.', forfeit:'🏳️ You forfeited.', stalled:'Nobody had anything left to play and the board stopped changing.', cap:`Turn ${DRAW_ROUND_CAP} reached — the match is a draw.`, raidTime: m.coop ? `⏳ ${escapeHtml(TX('ui.ar3-floor-time'))}` : `⏳ Turn ${m.raidRoundCap}: the ${escapeHtml(m.opponentName||'boss')} sinks back into the deep.`})[m.endReason]||''}</p>` : ''}
         ${matchStatsHTML(m)}
         ${m.raidersTook ? raidersTookHTML(m) : '' /* the surprise challenge lost (2026-10-15) */}
-        ${m.proFight ? `<p class="wl-pro-note">🏆 ${escapeHtml(TX('ui.pro-result', {key: m.proFight}))}</p>` : m.refDeck ? `<p class="wl-pro-note">🎯 ${escapeHtml(TX('ui.pref-result', {name: m.refDeck.label || ''}))}</p>` : '' /* 2026-10-24 (package PRO); 2026-10-25 (PREF): a reference-set fight */}${m.towerRefunded ? `<p class="wl-raiders wl-tower-refund">${escapeHtml(TX('results.tower-refunded', {n: m.towerRefunded}))}</p>` : ''}${m.towerReplay && wonBy===1 ? `<p class="wl-tower-replay">${escapeHtml(TX('results.tower-replay'))}</p>` : '' /* 2026-10-18 (package Z) */}
+        ${m.proFight ? `<p class="wl-pro-note">🏆 ${escapeHtml(TX('ui.pro-result', {key: m.proFight}))}</p>` : m.refDeck ? `<p class="wl-pro-note">🎯 ${escapeHtml(TX('ui.pref-result', {name: m.refDeck.label || ''}))}</p>` : '' /* 2026-10-24 (package PRO); 2026-10-25 (PREF): a reference-set fight */}${m.towerRefunded ? `<p class="wl-raiders wl-tower-refund">${escapeHtml(TX('results.tower-refunded', {n: m.towerRefunded}))}</p>` : ''}${m.towerReplay && m.winner===1 ? `<p class="wl-tower-replay">${escapeHtml(TX('results.tower-replay'))}</p>` : '' /* 2026-10-18 (package Z) */}
         ${m.dungeonOutcome && m.dungeonOutcome.lost ? `<p class="wl-raiders wl-dkey-lost">${TX('results.dungeon-climb-resets', {floor: m.dungeonOutcome.floor, best: m.dungeonOutcome.best}) /* 2026-10-18 (package DK): the key was used at the start either way */}</p>` : '' /* 2026-10-16: the key is gone, back to floor 1 */}
-        ${m.mode==='rogue' ? expResultRunHTML(m) /* 2026-12-25 (EXSHELL1, CRIT1-5): a run's match says what it did to the run */ : (!isPc && !isTutorial && wonBy===2) ? lossTipHTML(m) + defeatQuoteHTML(m) : ''}
+        ${m.mode==='rogue' ? expResultRunHTML(m) /* 2026-12-25 (EXSHELL1, CRIT1-5): a run's match says what it did to the run */ : (!isPc && !isTutorial && m.winner===2) ? lossTipHTML(m) + defeatQuoteHTML(m) : ''}
         <div class="winloss-actions">
           ${nextBattleButtonHTML(m)}
           <button class="btn ${(m.nextBattle || m.openedMap) && m.winner===1 && !isTutorial ? '' : 'primary'} big" id="wlPrimaryBtn" ${playAgainEnergyAttrs(m)}>${isTutorial?(m.winner===1?((m.tutorialStage||1)>=2 ? 'Claim Rewards' : (m.tutorialReplay || m.adminTest) ? 'Part 2 ▶' : loadTutorialDone() ? 'Back to the map' : 'Claim Rewards'):'Try Again'):m.mode==='rogue'?escapeHtml(TX('ui.ui27-continue')) /* ROGUE4: back to the run, never the same fight again */:isDungeon?(m.dungeonRunComplete?'Claim Rewards':(m.dungeonRunFailed?'Return to Arena':'Next Fight')):((!isPc && m.winner===2)?'↻ Try again':'↻ Play again') + (m.mode==='pvp' ? ' <small class="wl-cost wl-ticket" title="Costs one PvP ticket">−1 🎟️</small>' : m.mode==='conquest' && m.winner!==1 && m.conquestNode && freeRetry(m.conquestNode.mapId, {key: m.conquestNode.nodeId}) ? ' <small class="wl-cost">Free</small>' /* FIRSTHOUR1 */ : '')}</button>
@@ -45711,7 +45715,7 @@ function renderMatchUI(){
     // always celebrates since "Player X Wins!" is a shared win for whoever's turn just ended.
     if(!m.winCelebrated){
       m.winCelebrated = true;
-      const worthCelebrating = m.winner!==0 && (isPc || wonBy===1);
+      const worthCelebrating = m.winner!==0 && (isPc || m.winner===1);
       try{ fxHook('resultsShown', document.querySelector('.winloss-card'), m); }catch(e){} // 2026-10-15 batch F: draw, rank lesson, scale, rating, egg...
       if(worthCelebrating && window.starFallVfx) starFallVfx.celebrate(null, 5);
       // Task #228 (Castle speech bubble presets, "on win/loss"): "mine" (side A, the bottom
@@ -45724,7 +45728,7 @@ function renderMatchUI(){
       // 2026-10-18 (package U, "Lags abit on victory"): the bubble measures itself (offsetWidth), which in the middle of this render
       // forced a layout of the whole freshly built match screen (~0.2 s on a slow machine) before the results could paint. It now
       // speaks once the results have painted (two frames on), when that measurement costs next to nothing.
-      if(!isPc && m.winner!==0){ const bank = wonBy===1 ? 'castleOnWin' : 'castleOnLoss'; requestAnimationFrame(()=> requestAnimationFrame(()=>{ if(matchState === m && !document.querySelector('.winloss-overlay') /* 2026-12-04 (TUT1204): the line sat over the Win window */) maybeSpeakHQ('A', bank, {force:true}); })); }
+      if(!isPc && m.winner!==0){ const bank = m.winner===1 ? 'castleOnWin' : 'castleOnLoss'; requestAnimationFrame(()=> requestAnimationFrame(()=>{ if(matchState === m && !document.querySelector('.winloss-overlay') /* 2026-12-04 (TUT1204): the line sat over the Win window */) maybeSpeakHQ('A', bank, {force:true}); })); }
     }
     const skipTut = document.getElementById('wlSkipTutBtn');
     if(skipTut) skipTut.addEventListener('click', ()=>{
@@ -72863,7 +72867,7 @@ function renderMarketInto(body){
 const TUTORIAL_FREE_TABS = new Set(['home','profile','admin']);
 function tutorialGateBlocks(tab){
   if(loadTutorialDone() || TUTORIAL_FREE_TABS.has(tab)) return false;
-  if(tab==='play' && matchState && matchState.mode==='tutorial') return false;
+  if(tab==='play' && matchState && (matchState.mode==='tutorial' || matchState.duel /* MULTI1 (2027-01-02): a friend's link comes before the tutorial */)) return false;
   if(adminModeEnabled || devModeEnabled) return false;
   return true;
 }
@@ -75043,7 +75047,7 @@ function duelMyCode(){ let o = null; try{ o = JSON.parse(localStorage.getItem(DU
 function duelName(){ return String((myProfile && myProfile.name) || TX('ui.multi1-guest')).slice(0, 24); }
 function duelUrl(code){ const u = new URL(/^https?:/.test(location.protocol) && !BW.packed ? location.origin + location.pathname : DUEL_LIVE_URL); u.searchParams.set('duel', code); if(myProfile && myProfile.name) u.searchParams.set('from', duelName()); return u.href; }
 function duelDeckOk(deck, leader){ return deckTotal(publicDeck(deck)) === DECK_SIZE && !liveDeckErrors(deck, leader).length; }
-function duelMe(){ const leader = matchLeaderId() || null, deck = publicDeck(myDeckCounts), own = duelDeckOk(deck, leader); return {name: duelName(), deck: own ? deck : {}, leader: own ? leader : null, character: myCharacterId, lent: !own}; }
+function duelMe(){ const leader = matchLeaderId() || null, deck = publicDeck(myDeckCounts), own = loadTutorialDone() && duelDeckOk(deck, leader); return {name: duelName(), deck: own ? deck : {}, leader: own ? leader : null, character: myCharacterId, lent: !own}; }
 function duelLentDeck(seed){ const defs = gdDefs(); for(let i = 0; i < 40; i++){ let d = null; try{ d = Ghosts.generateGhostDeck(defs, 1, (seed + i * 7919) >>> 0); }catch(e){} if(d && duelDeckOk(d, null)) return d; } return publicDeck(myDeckCounts); }
 function duelStop(){ const D = DUEL; if(!D) return; clearInterval(D.timer); if(D.net){ if(D.host && D.state === 'wait') try{ D.net.send({t:'gone', from: D.me}); }catch(e){} try{ D.net.close(); }catch(e){} } DUEL = null; document.querySelectorAll('.m1-duel').forEach(x=> x.remove()); }
 function duelOpen(o){ // {code, from} joins; nothing: asks
@@ -75081,17 +75085,17 @@ function duelStart(D, id, me, foe, lent){
     DUEL = null; document.querySelectorAll('.m1-duel').forEach(x=> x.remove());
     if(matchState) endMatch({keepResume: true}); const sp = document.getElementById('splashScreen'); if(sp && !sp.hidden){ sp.hidden = true; duelStart.splash = true; }
     try{ document.querySelectorAll('#factionScreen, .faction-screen').forEach(x=>{ x.hidden = true; }); }catch(e){}
-    standardMatchActive = true; _stdDefsCache = null; switchTab('play');
+    standardMatchActive = true; _stdDefsCache = null; duelStart.on = true;
     startLiveRankedMatch({standard: true, friendly: true, battleMode: Registry.defaultBattleMode(), matchId: id, role: D.host ? 'host' : 'peer', mySeat: D.host ? 1 : 2, oppId: null, oppRating: 1500, oppName: D.foe,
-      myDeck: me.deck, myCharacter: me.character, oppDeck: foe.deck || {}, oppCharacter: foe.character, oppLeader: foe.leader || null, duel: {code: D.code, host: D.host, from: D.foe}});
+      myDeck: me.deck, myCharacter: me.character, oppDeck: foe.deck || {}, oppCharacter: foe.character, oppLeader: foe.leader || null, duel: {code: D.code, host: D.host, from: D.foe}}); if(!matchState) return; switchTab('play'); // after the fight is there: the tutorial's gate lets a fight by link through
     if(lent) showToast(TX('ui.multi1-lent'), 'ok');
   }, 1100);
 }
 function duelAgain(d){ duelOpen(d.host ? {} : {code: d.code, from: d.from, go: true}); }
-function duelAfter(){ if(!duelStart.splash) return; duelStart.splash = false; if(!(myProfile && myProfile.name)) showLoginScreen(); } // a newcomer's front screen waits behind the fight
+function duelAfter(){ if(!duelStart.on) return; duelStart.on = false; if(!loadTutorialDone()) switchTab('home'); if(duelStart.splash && !DUEL){ duelStart.splash = false; if(!(myProfile && myProfile.name)) showLoginScreen(); } } // a newcomer's front screen waits behind the fight
 function duelRender(){
   const D = DUEL; if(!D) return; let w = document.querySelector('.m1-duel'); if(!w){ w = document.createElement('div'); w.className = 'm1-duel'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); document.body.appendChild(w); }
-  const castle = (who, name, cls)=> `<div class="m1-duel-side ${cls}"><span class="m1-duel-castle"><img src="${artUrl('castles/' + 'castle')}" alt=""></span>${who ? `<img class="m1-duel-who" src="${castleCastSrc(who)}" alt="">` : ''}<b translate="no">${escapeHtml(name)}</b></div>`;
+  const castle = (who, name, cls)=> `<div class="m1-duel-side ${cls}"><span class="m1-duel-castle"><img src="${(CHARACTER_DEFS[cls === 'is-me' ? myCharacterId : 'castle'] || CHARACTER_DEFS.castle).art}" alt=""></span>${who ? `<img class="m1-duel-who" src="${castleCastSrc(who)}" alt="">` : ''}<b translate="no">${escapeHtml(name)}</b></div>`;
   const says = {ask: '', wait: TX(D.host ? 'ui.multi1-waiting' : 'ui.multi1-joining'), slow: TX('ui.multi1-slow'), go: TX('ui.multi1-found'), taken: TX('ui.multi1-taken'), version: TX('ui.multi1-version'), offline: TX('ui.dq-offline'), noserver: TX('ui.dq-noserver')}[D.state];
   const title = D.host ? TX('ui.multi1-friend') : D.from ? TX('ui.multi1-asks', {name: D.from}) : TX('ui.multi1-asks-anon'), bad = ['taken', 'version', 'offline', 'noserver'].includes(D.state), foe = D.state === 'go' ? D.foe : D.from || '?';
   w.setAttribute('aria-label', title); w.dataset.state = D.state;
@@ -75103,6 +75107,7 @@ function duelRender(){
         <form class="m1-duel-join"><input class="gd-code-in" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${escapeAttr(TX('ui.multi1-have'))}" aria-label="${escapeAttr(TX('ui.multi1-have'))}"><button type="submit" class="btn">${escapeHtml(TX('ui.ar3-join'))}</button></form>`
       : bad ? `<button type="button" class="btn primary" data-duel="${D.state === 'version' ? 'reload' : 'retry'}">${escapeHtml(D.state === 'version' ? _t('Reload') : _t('Try again'))}</button>` : ''}
     ${D.state === 'go' ? '' : `<p class="m1-duel-fine">${escapeHtml(TX('ui.multi1-fine'))}</p>`}</div>`;
+  setTimeout(()=>{ const f = w.querySelector('.btn.primary'); if(f && w.isConnected) f.focus({preventScroll: true}); }, 60);
   const form = w.querySelector('form'); if(form) form.onsubmit = e=>{ e.preventDefault(); const c = gdCodeClean(form.querySelector('input').value); if(!gdCodeValid(c) || c === D.code){ showToast(TX('ui.up1-code-bad'), 'warn'); return; } duelOpen({code: c, go: true}); };
 }
 async function duelShare(){ const D = DUEL; if(!D) return; const url = duelUrl(D.code), text = TX('ui.multi1-share');
