@@ -7886,14 +7886,14 @@ function statPillPulse(uid, dir, which){
   pill.classList.remove('stat-pump', 'stat-drain'); void pill.offsetWidth; pill.classList.add(cls);
   setTimeout(()=> pill.classList.remove(cls), 900);
 }
-function statChangeVfx(uid, dAtk, dHp){
+function statChangeVfx(uid, dAtk, dHp, quiet){
   const rc = matchState && matchState.replayCards && matchState.replayCards[uid];
   if(rc){ if(dAtk) rc.atk = Math.max(0, (rc.atk||0) + dAtk); if(dHp > 0){ rc.hp += dHp; rc.maxHp += dHp; } else if(dHp < 0){ rc.maxHp = Math.max(1, rc.maxHp + dHp); rc.hp = Math.max(1, Math.min(rc.hp, rc.maxHp)); } }
   try{ updateCardAtkDisplay(uid); }catch(e){} try{ updateCardHpDisplay(uid); }catch(e){}
   const el = boardCardEl(uid); if(!el) return;
-  const up = (dAtk||0) + (dHp||0) >= 0, fmt = n=> (n > 0 ? '+' : '−') + Math.abs(n);
-  const txt = [dAtk ? fmt(dAtk) + '⚔' : '', dHp ? fmt(dHp) + '❤' : ''].filter(Boolean).join(' ');
-  if(txt) floatText(el, txt, up ? 'gold stat-up' : 'debuff stat-down');
+  const fmt = n=> (n > 0 ? '+' : '−') + Math.abs(n), say = (n, ic)=>{ if(n) floatText(el, fmt(n) + ic, n > 0 ? 'gold stat-up' : 'debuff stat-down'); };
+  if(dAtk === dHp) say(dAtk, '⚔❤'); else { say(dAtk, '⚔'); if(!dAtk) say(dHp, '❤'); else if(dHp) setTimeout(()=>{ if(el.isConnected) say(dHp, '❤'); }, 260); }
+  if(!quiet) vrLook('statUp', el, {atk: dAtk, hp: dHp});
   if(dAtk) statPillPulse(uid, dAtk > 0 ? 'up' : 'down', 'atk');
   if(dHp) statPillPulse(uid, dHp > 0 ? 'up' : 'down', 'hp');
 }

@@ -405,15 +405,16 @@ css('fx14', `.fxh-pj{width:0; height:0; will-change:transform, opacity;}
 .fxh-puff.venom{background:radial-gradient(circle, rgba(170,235,90,.7), rgba(110,190,50,.35) 50%, rgba(110,190,50,0) 72%);}
 .fxh-fork svg{display:block; overflow:visible;}
 .fxh-fork polyline{fill:none; stroke-linecap:round; stroke-linejoin:round;}
-.fxh-arrow{width:48px; height:14px; margin:-7px -24px; will-change:transform, opacity;}
-.fxh-arrow svg{display:block; width:100%; height:100%; overflow:visible;}
+.fxh-arrow{width:50px; height:17.5px; margin:-8.75px -25px; will-change:transform, opacity;}
+.fxh-arrow > canvas{display:block; width:100%; height:100%; image-rendering:pixelated !important;}
+.fxh-dot.streak.ar{width:12px; height:5px; margin:-2.5px -6px; border-radius:0; background:#fff6dc;}
 .fxh-arrow > i{position:absolute; display:block;}
 .fxh-arrow > .tipfx{left:38px; top:-4px; width:20px; height:22px; border-radius:50% 50% 45% 45%;}
 .fxh-arrow.fire > .tipfx{background:radial-gradient(ellipse at 45% 60%, #fff3b0 0 16%, #ffa22a 42%, rgba(255,80,20,0) 70%);}
 .fxh-arrow.ice > .tipfx{background:radial-gradient(circle, rgba(255,255,255,.9) 0 12%, rgba(180,228,255,.55) 40%, rgba(160,215,255,0) 70%);}
 .fxh-arrow.venom > .tipfx{left:41px; top:8px; width:5px; height:7px; border-radius:50% 50% 50% 50% / 62% 62% 38% 38%; background:#7ccf3a;}
 .fxh-bow{width:0; height:0;}
-.fxh-bow svg{position:absolute; left:-6px; top:-22px; width:16px; height:44px; overflow:visible;}
+.fxh-bow canvas{position:absolute; left:-6px; top:-26px; width:25px; height:52px; image-rendering:pixelated !important;}
 .fxh-slash{width:36px; height:10px; margin:-5px -18px; border-radius:50%; border-top:3px solid #e01a33; box-shadow:0 -2px 4px -2px rgba(255,80,90,.8);}
 .fxh-tw{width:18px; height:18px; margin:-9px; font:900 18px/1 system-ui; text-align:center; color:#fff; text-shadow:0 0 6px #ffe48a, 0 0 2px #fff;}
 .fxh-log{width:26px; height:11px; margin:-5.5px -13px; border-radius:6px; background:linear-gradient(#b07a44, #7a4a22); box-shadow:inset 0 -2px 0 rgba(60,30,10,.4);}
@@ -556,14 +557,15 @@ const ARROW14 = {
   bleed: {f:['#8a1020', '#d43046'], shaft:'#5a3420', head:['#c8cdd2', '#7a0f18'], serrated:true},
   venom: {f:['#5aa02a', '#b6e86a'], shaft:'#6a5a2a', head:['#9be04a', '#2f6a10']},
 };
-function arrowSvg(v, archer){
-  const A = ARROW14[v] || ARROW14.plain, f = archer && v === 'plain' ? ['#3a6ad8', '#f4efe2'] : A.f;
-  const head = A.serrated ? `<path d="M36 2 L40 4.2 L38.6 5 L48 7 L38.6 9 L40 9.8 L36 12 L38.4 7 Z" fill="${A.head[0]}" stroke="${A.head[1]}" stroke-width=".9" stroke-linejoin="round"/><circle cx="43" cy="7" r="1.1" fill="#c3122a"/>`
-    : `<path d="M37 2.5 L48 7 L37 11.5 L39.4 7 Z" fill="${A.head[0]}" stroke="${A.head[1]}" stroke-width=".9" stroke-linejoin="round"/>`;
-  return `<svg viewBox="0 0 48 14"><path d="M1 7 L3.5 1.2 L13 5.2 L12 7 Z" fill="${f[0]}" stroke="rgba(0,0,0,.35)" stroke-width=".6"/><path d="M1 7 L3.5 12.8 L13 8.8 L12 7 Z" fill="${f[1]}" stroke="rgba(0,0,0,.35)" stroke-width=".6"/>
-<rect x="3" y="6.1" width="36" height="1.8" rx=".9" fill="${A.shaft}"/>${head}</svg>`;
-}
-const BOW_SVG = `<svg viewBox="0 0 16 44"><path d="M3 2 Q19 22 3 42" fill="none" stroke="#6b3f1c" stroke-width="3" stroke-linecap="round"/><path d="M3 2 Q19 22 3 42" fill="none" stroke="#c08a4e" stroke-width="1.2" stroke-linecap="round"/><path d="M3 2 L3 42" stroke="#f1e8d4" stroke-width="1"/></svg>`;
+// 2027-01-02 (VFXRUN3): a pixel arrow and bow (the drawn ones were a line 2 px thick on a phone): small canvases painted once a kind, copied a shot. Letters: f F the feathers, s the shaft, h H the head, w string
+const ARROW_ART = ['ff............h...', '.fff..........hh..', 'ssssssssssssssHhhh', '.FFF..........hh..', 'FF............h...'], BARB_ART = ['ff..........h.h...', '.fff.........hhh..', 'ssssssssssssssHhhh', '.FFF.........hhh..', 'FF..........h.h...'],
+  BOW_ART = Array.from({length: 19}, (_, y)=>{ const x = Math.round(5*(1 - ((y - 9)/9)**2)), r = Array(8).fill('.'); r[0] = 'w'; r[x] = 'B'; r[x + 1] = y === 9 ? 'F' : 'b'; return r.join(''); });
+const PIX14 = new Map();
+function pix14(key, art, ink){ let c = PIX14.get(key); if(!c){ const H = art.length, W = art[0].length, at = (x, y)=> art[y] && art[y][x] && art[y][x] !== '.'; c = document.createElement('canvas'); c.width = W + 2; c.height = H + 2; const g = c.getContext('2d');
+    for(let y = -1; y <= H; y++) for(let x = -1; x <= W; x++){ const on = at(x, y); if(!on && !(at(x - 1, y) || at(x + 1, y) || at(x, y - 1) || at(x, y + 1))) continue; g.fillStyle = on ? ink[art[y][x]] : '#2a140c'; g.fillRect(x + 1, y + 1, 1, 1); } PIX14.set(key, c); }
+  const k = document.createElement('canvas'); k.width = c.width; k.height = c.height; k.getContext('2d').drawImage(c, 0, 0); return k; }
+function arrowPix(v, archer){ const A = ARROW14[v], f = archer && v === 'plain' ? ['#3a6ad8', '#f4efe2'] : A.f; return pix14(v + !!archer, A.serrated ? BARB_ART : ARROW_ART, {f: f[0], F: f[1], s: A.shaft, h: A.head[0], H: A.head[1]}); }
+const bowPix = ()=> pix14('bow', BOW_ART, {w: '#f1e8d4', b: '#c98f4e', B: '#7a4a20', F: '#ffe08a'}), SHOT_K = d=> d >= 8 ? 1.6 : d >= 4 ? 1.3 : 1; // a stronger shot is a bigger arrow
 // Which arrow this is: the event's flags first, then the card's tip (Arrow N – bleed / – poison, EN7).
 M.arrowVariant = function(pa, fx){ pa = pa || {}; fx = fx || {};
   if(pa.fire) return 'fire'; if(pa.ice) return 'ice';
@@ -578,7 +580,7 @@ M.arrowVariant = function(pa, fx){ pa = pa || {}; fx = fx || {};
 M.arrowShot = function(shooter, target, o){
   o = o || {}; const g = G(); if(!g || !shooter || !target || RM() || !target.isConnected) return false;
   const v = ARROW14[o.variant] ? o.variant : 'plain', draw = Math.max(60, o.draw == null ? 234 : o.draw), flight = Math.max(90, o.flight == null ? 380 : o.flight);
-  const S = centre(tileOf(shooter)), sz = Math.max(1, Math.min(1.5, S.w/80)), T = aimOf(target), aim = {x:T.x + T.c.w*rnd(-.14, .14), y:T.y + T.c.h*rnd(-.08, .14)};
+  const S = centre(tileOf(shooter)), sz = Math.max(1, Math.min(1.5, S.w/80))*SHOT_K(o.dmg), T = aimOf(target), aim = {x:T.x + T.c.w*rnd(-.14, .14), y:T.y + T.c.h*rnd(-.16, -.02)}; // above the numbers
   let ux = aim.x - S.x, uy = aim.y - S.y; { const L = Math.hypot(ux, uy) || 1; ux /= L; uy /= L; }
   let side = 0, held = false;
   if(o.twin){ const prev = FX14.twin.get(shooter); held = !!(prev && Date.now() - prev.t < 1600); side = held ? -prev.side : (Math.abs(ux) > .6 ? 0 : 1); FX14.twin.set(shooter, {t:Date.now(), side: side || 1}); }
@@ -589,14 +591,14 @@ M.arrowShot = function(shooter, target, o){
   const dist = Math.hypot(end.x - s1.x, end.y - s1.y), lift = o.plunge ? 14 : Math.max(12, Math.min(90, dist*((o.archer ? .08 : .06) + .16*Math.abs(ux))))*(o.twin ? 1.4 : 1); // a level shot arcs up; a near-vertical one only bows a little to the side (the swell gives it height)
   const c = arcCtl(s1, end, lift, side || (o.plunge ? (ux >= 0 ? -1 : 1) : 0)), bump = o.plunge ? -.15 : .2*(1 - Math.min(1, Math.abs(ux)*1.4)) + .05;
   const ang0 = qa(s1, c, end, 0), bits = [];
-  const ar = layer('fxh-arrow ' + v, arrowSvg(v, o.archer) + (v === 'fire' || v === 'ice' || v === 'venom' ? '<i class="tipfx"></i>' : '')); bits.push(ar);
+  const ar = layer('fxh-arrow ' + v, v === 'fire' || v === 'ice' || v === 'venom' ? '<i class="tipfx"></i>' : ''), shaft = arrowPix(v, o.archer); ar.prepend(shaft); bits.push(ar);
   const tip = ar.querySelector('.tipfx');
   if(tip && v === 'fire') g.to(tip, {scaleY:1.25, scaleX:.85, duration:.09, yoyo:true, repeat:Math.ceil((draw + flight + 500)/90), transformOrigin:'50% 80%'});
   if(tip && v === 'venom') g.fromTo(tip, {y:0, opacity:1}, {y:5, opacity:0, duration:.32, repeat:Math.ceil((draw + flight)/320), ease:'power1.in'});
   // 1) the draw
   if(o.plunge){ g.set(ar, {x:s0.x, y:s0.y, rotation:ang0, opacity:0, scale:.8*sz}); g.to(ar, {opacity:1, duration:.12, delay:Math.max(0, draw - 120)/1000}); }
   else {
-    const bw = layer('fxh-bow', BOW_SVG); bits.push(bw); const bs = (o.archer ? 1.3 : 1)*sz;
+    const bw = layer('fxh-bow', ''); bw.append(bowPix()); bits.push(bw); const bs = (o.archer ? 1.3 : 1)*sz;
     g.set(bw, {x:s0.x + ux*4, y:s0.y + uy*4, rotation:ang0, scale:held ? bs : .4*bs, opacity:held ? 1 : 0});
     g.set(ar, {x:s0.x + ux*8, y:s0.y + uy*8, rotation:ang0, opacity:0, scale:.85*sz});
     const tl = g.timeline();
@@ -610,11 +612,11 @@ M.arrowShot = function(shooter, target, o){
       g.to(r, {scale:1.6, opacity:0, duration:.28, ease:'power2.out', onComplete:()=> kill(r)}); }, draw);
   }
   // 2) the flight
-  const from = o.plunge ? s0 : s1, path = t=> qb(from, c, end, t), st = {t:0};
-  g.to(st, {t:1, duration:flight/1000, delay:draw/1000, ease:o.plunge ? 'power1.in' : 'none', onUpdate:()=>{ const q = path(st.t); g.set(ar, {x:q.x, y:q.y, rotation:qa(from, c, end, st.t), scale:sz*(1 + bump*4*st.t*(1 - st.t))}); }});
+  const from = o.plunge ? s0 : s1, path = t=> qb(from, c, end, t), K = 10; let fly = null; // 2027-01-02 (VFXRUN3): the whole arc as one set of steps, on the compositor (it was set by script every frame)
+  later(()=>{ if(!ar.isConnected || !ar.animate) return; fly = ar.animate(Array.from({length:K + 1}, (_, i)=>{ const u = i/K, t = o.plunge ? 1 - (1 - u)**.7 : u, q = path(t); return {offset:u, transform:`translate(${q.x.toFixed(1)}px, ${q.y.toFixed(1)}px) rotate(${qa(from, c, end, t).toFixed(1)}deg) scale(${(sz*(1 + bump*4*t*(1 - t))).toFixed(3)})`}; }), {duration:flight, fill:'forwards'}); }, draw);
   const tail = (q, t)=>{ const a = qa(from, c, end, t)*D2R; return {x:q.x - Math.cos(a)*22*sz, y:q.y - Math.sin(a)*22*sz, a:a/D2R}; };
   trail14(path, [.12, .24, .36, .48, .6, .72, .84, .94], t=> draw + flight*t, (q, t)=>{ const p = tail(q, t);
-    if(v === 'plain'){ const e = bit('fxh-dot streak', '', p.x, p.y, {rotation:p.a, opacity:.8}); g.to(e, {opacity:0, scaleX:.4, duration:.2, onComplete:()=> kill(e)}); }
+    if(v === 'plain'){ const e = bit('fxh-dot streak ar', '', p.x, p.y, {rotation:p.a, scale:sz}); g.to(e, {opacity:0, scaleX:.3, duration:.24, ease:'power2.in', onComplete:()=> kill(e)}); }
     else if(v === 'fire'){ for(let i = 0; i < 2; i++){ const e = bit('fxh-dot fire', '', p.x + rnd(-3, 3), p.y + rnd(-3, 3), {scale:rnd(.9, 1.5)}); g.to(e, {y:'-=' + rnd(10, 20), x:'+=' + rnd(-5, 5), scale:.2, opacity:0, duration:.42, onComplete:()=> kill(e)}); } }
     else if(v === 'ice'){ const e = bit('fxh-dot frost', '', p.x, p.y, {scale:rnd(.9, 1.4)}); g.to(e, {y:'+=' + rnd(6, 12), scale:.2, opacity:0, duration:.45, onComplete:()=> kill(e)});
       if(t > .3 && t < .8 && Math.round(t*100) % 24 === 0){ const f = bit('fxh-flake', '❄', p.x, p.y, {scale:.6}); g.to(f, {y:'+=16', rotation:rnd(-90, 90), opacity:0, duration:.55, onComplete:()=> kill(f)}); } }
@@ -622,11 +624,11 @@ M.arrowShot = function(shooter, target, o){
     else if(v === 'bleed'){ const e = bit('fxh-dot streak', '', p.x, p.y, {rotation:p.a, opacity:.7}); e.style.background = 'linear-gradient(90deg, rgba(220,30,50,0), rgba(230,40,60,.8))'; g.to(e, {opacity:0, scaleX:.4, duration:.22, onComplete:()=> kill(e)}); } });
   // 3) the impact (or the miss)
   const done = new Promise(res=> later(()=>{
-    const a = qa(from, c, end, 1);
-    if(o.miss || !target.isConnected){ g.to(ar, {x:'+=' + Math.cos(a*D2R)*14, y:'+=' + Math.sin(a*D2R)*14, rotation:a + 18, opacity:0, duration:.26, ease:'power1.out', onComplete:()=>{ kill(...bits); res(); }});
+    const a = qa(from, c, end, 1); if(fly) fly.cancel(); g.set(ar, {x:end.x, y:end.y, rotation:a, scale:sz}); shaft.style.clipPath = 'inset(0 32% 0 0)'; // its head is in the target, or in the ground behind it
+    if(o.miss || !target.isConnected){ g.timeline({onComplete:()=>{ kill(...bits); res(); }}).to(ar, {keyframes:[{rotation:a + 9, duration:.05}, {rotation:a - 7, duration:.06}, {rotation:a + 4, duration:.07}, {rotation:a, duration:.08}]}).to(ar, {opacity:0, duration:.14}, .3);
       const d = bit('fxh-dust', '', end.x, end.y, {scale:.5, opacity:.8}); g.to(d, {scale:1.8, opacity:0, duration:.35, onComplete:()=> kill(d)}); return; }
     g.timeline({onComplete:()=>{ kill(...bits); res(); }}).to(ar, {keyframes:[{rotation:a + 6, duration:.05}, {rotation:a - 4, duration:.06}, {rotation:a + 2, duration:.07}, {rotation:a, duration:.08}]})
-      .to(ar, {opacity:0, duration:.22, ease:'power1.in'}, .42);
+      .to(ar, {opacity:0, duration:.14, ease:'power1.in'}, .24); // gone before the number is read
     knock14(o.castle ? target : tileOf(target), Math.cos(a*D2R), Math.sin(a*D2R), v === 'fire' ? 1.2 : 1);
     ARROW_HIT[v](aim.x, aim.y, a);
   }, draw + flight));
@@ -651,9 +653,9 @@ const ARROW_HIT = {
 M.volleyLoose = function(shooter, o){
   o = o || {}; const g = G(); if(!g || !shooter || RM()) return Promise.resolve(); const draw = Math.max(60, o.draw == null ? 200 : o.draw);
   const S = centre(tileOf(shooter)), up = -1, s0 = {x:S.x, y:S.y + up*S.h*.3}, bits = [];
-  const bw = layer('fxh-bow', BOW_SVG); bits.push(bw); g.set(bw, {x:s0.x, y:s0.y, rotation:up < 0 ? -90 : 90, scale:.5, opacity:0});
+  const bw = layer('fxh-bow', ''); bw.append(bowPix()); bits.push(bw); g.set(bw, {x:s0.x, y:s0.y, rotation:up < 0 ? -90 : 90, scale:.5, opacity:0});
   g.timeline().to(bw, {opacity:1, scale:1.15, duration:.09, ease:'back.out(2)'}).to(bw, {scaleX:.9, duration:draw/1000*.8}).to(bw, {scaleX:1.15, duration:.2, ease:'elastic.out(1, .4)'}).to(bw, {opacity:0, duration:.16}, '-=.1');
-  for(let i = 0; i < 5; i++){ const ang = (up < 0 ? -90 : 90) + (i - 2)*14 + rnd(-4, 4), ar = layer('fxh-arrow plain', arrowSvg('plain')); bits.push(ar);
+  for(let i = 0; i < 5; i++){ const ang = (up < 0 ? -90 : 90) + (i - 2)*14 + rnd(-4, 4), ar = layer('fxh-arrow plain', ''); ar.append(arrowPix('plain')); bits.push(ar);
     const d = rnd(170, 230), ex = s0.x + Math.cos(ang*D2R)*d, ey = s0.y + Math.sin(ang*D2R)*d;
     g.set(ar, {x:s0.x, y:s0.y, rotation:ang, opacity:0, scale:.8});
     g.to(ar, {opacity:1, duration:.04, delay:(draw + i*30)/1000}); g.to(ar, {x:ex, y:ey, scale:.6, duration:.34, delay:(draw + i*30)/1000, ease:'power1.out'});

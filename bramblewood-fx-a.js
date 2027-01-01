@@ -1548,7 +1548,7 @@ M.onEvent = function(ev, env){
     case 'equip': { const t = el(ev.uid), d = defs[ev.equipDefId] || {}, ic = typeof d.icon === 'string' && d.icon.length <= 4 ? d.icon : '🗡️'; if(t) M.equipClank(t, {glyph:ic}); break; }
     case 'sacrifice': { const t = el(ev.uid); if(t) M.ritualSigil(t); break; }
     case 'shieldSoak': { const t = el(ev.uid); if(t && low){ if(ev.left) M.shieldFlare(t); else { M.shieldShatter(t); // 2026-11-19 (VFX2): + a burst as the panes fly, on the blow (vis4ShieldBreak's timing)
-      env.at((env.match && env.match.resolving ? A.windup + A.impactPad : 0) + 120, ()=>{ if(t.isConnected) M.shieldBurst(t, {speed:mSpeed(env)}); }); } } break; }
+      env.at((env.match && env.match.resolving ? A.windup + A.impactPad : 0) + 120, ()=>{ if(t.isConnected && !(FX.V && FX.V.shieldPix) /* VFXRUN3 */) M.shieldBurst(t, {speed:mSpeed(env)}); }); } } break; }
     case 'curse': { const t = el(ev.targetUid); if(t && low) M.cursedSigil(t); break; }
     case 'skipTurn': if(ev.reason === 'reload'){ const t = el(ev.uid); if(t && env.once('reloadwait' + ev.uid)) M.reloadDial(t, {part:true}); } break;
     case 'fieldTick':

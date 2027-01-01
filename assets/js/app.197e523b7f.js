@@ -7696,6 +7696,7 @@ const VFX7_LOOKS = {
   castleDust: [{s:'wisp', c:'#cdbb9a', n:5, z:[24, 40], x:[.1, .9], y:[.7, .92], dy:[-.5, -.3], g:1.8, ms:[1000, 1500], o:.6, st:120}, {s:'dot', c:'#a8957a', n:6, z:[3, 6], x:[.1, .9], y:[.6, .9], hop:30, dx:[-.2, .2], ms:[600, 900], o:.9, st:60}],
 };;
 const CD1_SLAM_DMG = 6, CD1_SLOW = {rate:0.5, ms:450, stop:240, push:1.035};;
+const v3Has = ()=> !!(window.FX && FX.V && FX.V.shieldPix);;
 const vfxcMid = r=> [r.left + r.width/2, r.top + r.height/2];;
 const vfxcRing = (x, y, c, big, ms, delay, flat)=>{ const e = vfxcN('fx1206-ring', x, y, [[0, 0, .4, 0], [0, 0, 1, 1], [0, 0, big, 0]], ms, delay, {c}); if(e && flat) e.style.scale = '1 .32'; return e; };;
 const VFXC_LOOKS = {
