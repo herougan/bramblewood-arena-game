@@ -300,7 +300,8 @@ function pzFightBrief(p, onClose){
 function pzFightStart(id){
   const p = BramblewoodPuzzle.byId(id), F = BramblewoodPuzzle.fight; if(!p || (matchState && matchState.resolving)) return;
   if(expeditionGuardStart(()=> pzFightStart(id))) return;
-  if(matchState) endMatch();
+  if(matchState && matchState.puzzle){ hideCoachTip(); battleNoticeClear(); SoundKit.stopAll(); pl1NoteXpForMap(matchState); document.body.classList.remove('match-ended'); syncFightTimeScale(null); matchState = null; }
+  else if(matchState) endMatch();
   forcedNextSeed = p.content.seed; matchDefsOverlay = F.defs(p, getCardDefs()); invalidateCardDefs(true);
   const engine = makeSimEngine(getCardDefs(), nextMatchRng(), {recordEvents: true, battleMode: 'open', rules: p.content.rules || {}}), stats = {}, players = F.start(p, engine, stats, []);
   storyBeforeFight();
