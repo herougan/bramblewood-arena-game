@@ -35,7 +35,8 @@ ok(/const GD_FULL_PAY_PER_DAY = 1, GD_REPEAT_PAY_MULT = 0\.2, GD_DUO_PAY_MULT = 
 // ---- 3. Live Ranked act order
 { const lfs = new Function(fnSrc('liveFirstSeat') + '\nreturn liveFirstSeat;')();
   ok([1, 2, 3, 4].map(lfs).join('') === '2121', '3 liveFirstSeat: seat 2 in odd rounds, seat 1 in even (the strike side, round%2===0 ? 1 : 2)');
-  ok(/mode:'liveRanked', active:liveFirstSeat\(1\),/.test(app), '3 a Live Ranked match starts with seat 2 to act (it strikes first in round 1)');
+  // 2027-01-02 (MULTI1): the second player is seat 1 on their own page (liveFlipSnapshot), so there the same rule reads the other way round; run, not only read
+  const act = (app.match(/mode:'liveRanked', active: ([^,]+),/) || [])[1] || '0', first = new Function('cfg', 'liveFirstSeat', 'return ' + act); ok(first({netSeat: 1, mySeat: 1}, lfs) === 2 && first({netSeat: 2, mySeat: 1}, lfs) === 1, '3 a Live Ranked match starts with seat 2 to act (it strikes first in round 1): the rival on the host\'s page, yourself on the second player\'s');
   const resets = app.match(/m\.active = m\.mode==='liveRanked' \? liveFirstSeat\(m\.round \+ 1\) : 1; \} \/\/ MP1-3\n\s*m\.round \+= 1;/g) || [];
   ok(resets.length === 2 && !/m\.mode==='liveRanked'\)\{ m\.turnDone = \{1:false, ?2:false\}; m\.active = 1; \}/.test(app), '3 both round ends hand the next round to its first striker (hot-seat pc keeps seat 1)'); }
 
