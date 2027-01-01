@@ -2,6 +2,7 @@
 - **Players:** after the first lesson the village's gold Fight offered Map 0's Pond Patrol, a fight on a road still shut. It is Tutorial II now, free, by its name. Back on the road the guide points at T-2 every time until you have played it (it spoke once, and not at all if you left before it opened).
 - **How it was found:** GitHub's slow runner walked a new player home before the guide opened; after that he wandered between the Trek, the village and the achievements.
 - **Tests:** `firsthour2b` (new) stands at that spot at 390 and 1366; the Sunfeather side's walk moved there from `firsthour2`, and each walk has up to 6.5 minutes (`tests/lib/firsthour-walk.js`). `console1` answers the deck swap window before its ten toasts: messages wait behind it (FIRSTHOUR2).
+- **Budget:** the Expedition's file 92.5 -> 101.8 kB (EXMODES), read when the Expedition opens. Lag scan: one more read of the lesson flag, when the village or the next fight is drawn, never per frame.
 - **Code:** `homeNextFight`, `homeVillageHTML`, `guideToTutorial2` in `arena_app.js`.
 
 ## 2027-01-01 Package ZONES3: the first cards that lay zones, and Injury from Map 10

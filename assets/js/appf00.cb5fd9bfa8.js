@@ -1372,7 +1372,6 @@ function roadMapOfFight(node){
   if(map.endless && !map.tower && node.floor > 1) no += (node.floor - 1) * ENDLESS_FLOOR_CURVE.floorMaps;
   return no;
 }
-function bossWhenFree(node, lair, m, n){ if(!m || matchState !== m || m.over) return; if(storyWindowUp() || document.querySelector('.vs-opener, .vs-screen')){ if((n || 0) < 20) setTimeout(()=> bossWhenFree(node, lair, m, (n || 0) + 1), 300); return; } bossEntrance(node, lair); }
 function bossEntrance(node, lair){
   if(!node || !fxAtLeast('low')) return;
   const form = bossForm(node), short = form === 'short'; if(!short) try{ SoundKit.bossRumble && SoundKit.bossRumble(); }catch(e){}
@@ -1970,7 +1969,6 @@ function cos2ShowSoon(tries){
     if(ready) cos2Reveal(cos2Pending.shift()); else cos2ShowSoon(tries + 1); }, tries ? 400 : 900);
 }
 function expCosSync(p){ p = p || expProgPeek(); if(!p) return; const owned = COS.load().owned; BramblewoodExProgress.itemsEarned(p).forEach(id=>{ if(!owned[id]) COS.grant(id, 'expedition'); }); }
-function vrGround(){ try{ const k = ShaderM.MAP_KIND[matchState.conquestNode.mapId]; return k === 5 ? 'snow' : k === 1 || k === 6 ? 'water' : 'dust'; }catch(e){ return 'dust'; } }
 function pl2BrambleMendFx(el){
   const tile = pl2BrambleTile(el); if(!tile || reducedMotion()) return;
   pl2BrambleChips(tile, {n: 5, dir: 'in'});
@@ -1992,7 +1990,6 @@ function applySkinClasses(root){
 }
 function eggKindLabel(d){ if(!d) return ''; if(d.hatchInto && d.hatchInto.defId){ const into = getCardDefs()[d.hatchInto.defId]; return into ? into.name : 'dragon'; } if(d.eggKind && EGG_HATCH_LABEL[d.eggKind]) return EGG_HATCH_LABEL[d.eggKind]; const h = d.hatchInto || {}; return h.any ? 'woodland' : [...(h.archetypes||[]), ...(h.species||[])].slice(0, 2).join(' or ') || 'beast'; }
 function vis3TrapRingHTML(){ let s = ''; for(let i = 0; i < 8; i++) s += `<i style="--a:${i * 45}deg; --d:${(i * 0.21).toFixed(2)}s"></i><b style="--a:${i * 45}deg; --d:${(i * 0.21 + 0.1).toFixed(2)}s"></b>`; return `<span class="vis3-trap-ring" aria-hidden="true">${s}</span>`; }
-function zoneSnd(kind){ const g = (ZONE_LOOK[kind] || {}).good, k = kind === 'curse' || kind === 'bounty' ? 'zoneBad' : g === 1 ? 'zoneGood' : g === 0 ? 'zoneMove' : 'zoneBad'; zoneCue(k); }
 function pl2SeatHpBars(root){ try{ (root || document).querySelectorAll('.board-card.is-flying, .board-card.is-floating').forEach(pl2SeatHpBar); }catch(e){} }
 function rebuildVfx(ev){
   if(!ev || ev.type !== 'rebuild' || !matchState) return;

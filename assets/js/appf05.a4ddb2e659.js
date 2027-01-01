@@ -34,6 +34,7 @@ function proLateSideLevel(mapId){
   const main = mainConquestMaps().find(x=> mapNumberOf(x.id) === open); if(!main) return null; const fights = roadCurveFights(main); if(!fights.length) return null;
   let t = 0; fights.forEach(n=>{ try{ t += roadEnemyLevelExact(n) || 0; }catch(e){} }); return Math.round(t / fights.length * 100) / 100; }
 function liegeOfApp(e){ const g = e && e.liegeGrant; return g && typeof g === 'object' && Object.keys(g).length ? g : LIEGE_DEFAULT_APP; } function skillDefaultGet(k){ return skillDefaultGets[k] || (skillDefaultGets[k] = e=> e[k]); }
+function roadNever(r){ return ROAD_NEVER.includes(ROAD_RARITY_STEPS[roadRarityStep(r)]); }
 function foilClass(d){ return (d && d.splashEffect==='foil') ? 'card-tile-foil' : ''; }
 function swarmSkillText(v, n){ return Array.isArray(v) && v.length && String(v[0]).startsWith('skill:') ? TX('ui.swarm-skill', {n: n || 1, skill: v.map(swarmWhat).join(' / ')}) : ''; }
 function syncLateSkillDefs(){ const have = new Set(SKILL_DEFS.map(s=> s.key));   PASSIVE_DEFS.forEach(p=>{ if(p && p.key && !have.has(p.key)){ have.add(p.key); SKILL_DEFS.push(passiveToSkillDef(p)); } }); }
@@ -1327,10 +1328,6 @@ function roadFightHardness(node){
   const pos = p < 0 ? 0 : line.length > 1 ? 0.85 * p / (line.length - 1) : 0.85;
   return ROAD_HARD_KINDS.includes(baseKind(kind)) ? Math.max(0.9, pos) : pos;
 }
-function expRunNote(run){ const R = BramblewoodRogue; return expIsV4(run) && !R.isWilds(run) ? TX('ui.ex4-note', {r: run.round, w: run.wins, max: R.EX.WIN})
-  : TX('ui.ex-note-run', {act: run.act, stop: Math.min(R.rowsOf(run), run.row + (!run.pending || run.pending.k === 'map' || !run.row ? 1 : 0)), hp: run.hp, max: run.maxHp}); }
-function bossFace(node){ try{ const defs = getCardDefs(), m = matchState, id = leadersShownFor(node, m && m.conquestNode && m.conquestNode.mapId)[0] || node.showcase; return (defs[id] && defs[id].art) || ''; }catch(e){ return ''; } }
-function bossKicker(node){ const s = (KIND_LABEL[node.kind] || 'Boss').replace(/^\S+\s/, ''); return typeof _t === 'function' ? _t(s) : s; }
 function ui47Css(){
   if(document.getElementById('ui47Css')) return;
   const st = document.createElement('style'); st.id = 'ui47Css';
