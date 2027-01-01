@@ -17,7 +17,7 @@ const A = ['terrier-pup', 'poison-dart-frog', 'ashbone-ghoul'], B = ['yeti', 'th
 (async()=>{
   let b, srv, port; try{ const s = await L.serve(); srv = s.srv; port = s.port; b = await L.launch(); }catch(e){ console.log('  (browser part skipped: ' + String(e).slice(0, 80) + ')'); console.log(fail ? `FAIL ${fail}/${n}` : `ok ${n} checks`); process.exit(fail ? 1 : 0); }
   const errs = [], open = async o=>{ const pg = await b.newPage({viewport: {width: o.w || 390, height: 844}, reducedMotion: o.calm ? 'reduce' : 'no-preference'}); pg.on('pageerror', e=> errs.push(String(e))); await pg.addInitScript(SKIP); if(o.saver) await pg.addInitScript("Object.defineProperty(navigator, 'connection', {value: {saveData: true, addEventListener(){}}, configurable: true})");
-    await pg.goto(`http://127.0.0.1:${port}/index.html`); await pg.waitForFunction(()=> typeof startConquestMatch === 'function' && typeof vfxdIdle === 'function', null, {timeout: 120000}); await pg.evaluate(OWNJS);
+    if(o.late) await pg.route(/boardfx\.[0-9a-f]+\.js/, async r=>{ await o.late; r.continue(); }); await pg.goto(`http://127.0.0.1:${port}/index.html`); await pg.waitForFunction(()=> typeof startConquestMatch === 'function' && typeof vfxdIdle === 'function', null, {timeout: 120000}); await pg.evaluate(OWNJS); if(!o.late) await pg.waitForFunction(()=>{ try{ bwFx(); }catch(e){} return window.FX && FX.V && FX.V.idleSync; }, null, {timeout: 120000}); // the effect files come after the page
     await pg.evaluate(async()=>{ vfxdTick = ()=>{}; switchTab('play'); startConquestMatch('m1', '0-2'); await new Promise(r=> setTimeout(r, 2600)); const v = document.querySelector('.vs-screen'); if(v) v.click(); await new Promise(r=> setTimeout(r, 700)); }); await pg.evaluate(PUT(A, B));
     await pg.evaluate(()=>{ window.I = id=> document.querySelector(`#rowMine .board-card[data-defid="${id}"] .card-tile > .ico, #rowEnemy .board-card[data-defid="${id}"] .card-tile > .ico`); window.N = i=> i ? i.getAnimations({subtree: true}).filter(a=> /^idl/.test(a.animationName || '')).map(a=> a.animationName) : null; }); return pg; };
   const all = pg=> pg.evaluate(()=> [...document.querySelectorAll('#rowMine .ico, #rowEnemy .ico')].flatMap(N).length);
@@ -42,6 +42,8 @@ const A = ['terrier-pup', 'poison-dart-frog', 'ashbone-ghoul'], B = ['yeti', 'th
         for(const l of ['low', 'none']){ await pg.evaluate(l=>{ localStorage.setItem('bramblewood_fx_level', l); applyFxLevel(); }, l); r = await all(pg); ok(!r, 'Effects ' + l + ': still (' + r + ')'); } }
       await pg.close(); }
     for(const o of [{calm: 1}, {saver: 1}]){ const pg = await open(o), r = await all(pg); ok(!r, (o.calm ? 'reduced motion' : 'data saver') + ': still (' + r + ')'); await pg.close(); }
+    // a slow line: the effect files arrive after the board was drawn
+    { let go; const pg = await open({late: new Promise(r=> go = r)}), was = await all(pg); go(); await pg.waitForFunction(()=> window.FX && FX.V && FX.V.idleSync, null, {timeout: 60000}); await pg.waitForTimeout(1500); const r = await all(pg); ok(!was && r >= 4, 'effects that arrive during a fight: the board comes alive without a redraw (' + was + ' -> ' + r + ')'); await pg.close(); }
     ok(!errs.length, 'no page errors: ' + errs.slice(0, 2).join(' | '));
   }catch(e){ ok(false, 'stopped: ' + String(e && e.stack || e).slice(0, 500)); } finally{ await b.close(); srv.close(); }
   console.log(fail ? `FAIL ${fail}/${n}` : `ok ${n} checks`); process.exit(fail ? 1 : 0);
