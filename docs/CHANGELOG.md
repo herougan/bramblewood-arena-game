@@ -22,6 +22,7 @@
 - **Three first fights** (7-1, 12-1, 69-1) swap a few cards so each shows one new skill. The road is not measured yet.
 - **Prices** measured for all 24 zone skills and Disarm (`docs/balance/zones3`): x0.9 when a zone is spent once, x1.5 for the whole fight. Webbing, Slime, Bathe, Clearing, Gloom, Splash, Dynamo, Wanted and Jinx measured as nothing sure or less and are on no card.
 - **Code:** `zoneLife` in `canonical/skill-costs.json` and `tools/skill_costs.js`; `tools/zones3_cards_2027_01_01.py`, `tools/zones3_prices_2027_01_01.py`. Test: `zones1` part 11. Decisions ZONES3-1, ZONES3-2.
+- **RELFIX4:** the Pale Desert's nine fights measured again on today's cards; Maps 8, 9, 10, 18 and 19 listed with one new thing more, and where Wellspring and Disarm go next. Decision ZONES3-3.
 ## 2027-01-01 Package BOSSIN: every boss arrives
 - **Mini-bosses arrive too.** Most maps end on one (the Alligator King, Old Snapjaw, the Stalactite Warden ...), and after the versus screen they came without a word. Now their picture drops dark onto a band with their name, and the light comes on. 1.1 s.
 - **Bosses show their face.** The same picture, bigger, lands in dust on the band they already had. 1.4 s, as before.
