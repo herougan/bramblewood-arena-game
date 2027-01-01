@@ -2245,6 +2245,18 @@ function rollBonusCopy(r, source){
 }
 function packJackpotIds(pack, defs){ const no = packNumberOf(pack); return no && no <= 3 ? []   : packCardPool(defs, pack.pool||1).filter(id=> RARITY_TIER_BANDS.indexOf(defs[id].rarity||'common') >= RARITY_TIER_BANDS.indexOf('legendary')); }
 function loadSubfactions(){ try{ return new Set(JSON.parse(localStorage.getItem(SUBFACTIONS_KEY) || '[]')); }catch(e){ return new Set(); } }
+function clanTokensOf(id){ return raidShardsOf('clan-' + id); }
+function clanShopHTML(){
+  const met = clansMet(); if(!met.length) return ''; const defs = getCardDefs();
+  return `<section class="panel sd1-shelf" id="clanShelf" aria-label="${escapeAttr(TX('ui.sd1-title'))}"><h3>${escapeHtml(TX('ui.sd1-title'))}</h3><p class="panel-sub">${escapeHtml(TX('ui.sd1-sub', {n: CLAN_COST, cards: CLAN_CARDS}))}</p><div class="sd1-rows">${met.map(id=>{
+    const c = CLAN_TOKENS[id], ids = clanCardIds(id), have = clanTokensOf(id), done = !clanPool(id).length, own = ids.filter(copiesOwned).length, where = c.maps.map(m=> mapUnlockNumberOf(m)).filter(n=> n != null && (adminModeEnabled || n <= playerMapReach()));
+    return `<div class="sd1-row${have >= CLAN_COST && !done ? ' is-ready' : ''}" data-clan="${id}">
+      <button type="button" class="sd1-pack" data-sd1look="${id}" title="${escapeAttr(TX('ui.pk-inside'))}" aria-label="${escapeAttr(c.pack() + ': ' + TX('ui.pk-inside'))}">${boosterHTML(clanPack(id))}</button>
+      <div class="sd1-info"><b>${escapeHtml(c.pack())}</b>
+        <span class="sd1-tok"><span aria-hidden="true">${c.icon}</span> <span>${escapeHtml(c.token())}</span> <b>${have} / ${CLAN_COST}</b></span>${done || !where.length ? '' : `<span class="sd1-where">${escapeHtml(TX('ui.sd1-maps', {maps: where.join(', ')}))}</span>`}
+        <span class="sd1-set" role="group" aria-label="${escapeAttr(own + ' / ' + ids.length)}">${ids.map(k=> `<span class="sd1-card${copiesOwned(k) ? ' is-own' : ''}"${isCardHiddenForPlayer(defs[k]) ? '' : ` data-zoom="${escapeAttr(k)}" tabindex="0"`}>${cardChipHTML(defs[k], isCardHiddenForPlayer(defs[k]) ? {mystery: true} : {noDefid: true, n: copiesOwned(k)})}</span>`).join('')}</span></div>
+      ${done ? `<span class="sd1-done">${escapeHtml(TX('ui.sd1-complete'))}</span>` : `<button type="button" class="btn primary" data-sd1open="${id}"${have >= CLAN_COST ? '' : ' disabled'}><span>${escapeHtml(TX('ui.sd1-open'))}</span> <span aria-hidden="true">${CLAN_COST} ${c.icon}</span></button>`}</div>`; }).join('')}</div></section>`;
+}
 function packRevealBusy(){ const ov = document.getElementById('packOpenOverlay'); return packRevealInFlight || !!(ov && !ov.hidden) || packRevealQueue.length > 0; }
 function rollFactionPackCards(fp, rnd){
   rnd = rnd || Math.random;

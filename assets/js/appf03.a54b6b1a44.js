@@ -1749,6 +1749,17 @@ function creditFactionPack(id){
   try{ bumpQuestCounter('packsOpened', 1); }catch(e){}
   return {pack, o:{results, leveledId:null, glow: rollPackGlow(results, getCardDefs()), jackpot:false, bonus:false}};
 }
+function clanPool(id){ return clanCardIds(id).filter(k=> clanRoomOf(k) > 0); }
+function rollClanToken(mapId, node, first, energy, rng){
+  const p = clanTokenChance(mapId, node, first); if(!(p > 0) || (!first && !(energy > 0))) return null;
+  const prog = first ? null : loadConquestProgress(), today = itemDay(), n = prog && prog.clanDay && prog.clanDay.d === today ? prog.clanDay.n : 0;
+  if(n >= CLAN_REPEATS_A_DAY || !((rng || Math.random)() < p)) return null;
+  const id = clanOfMap(mapId); grantRaidShards('clan-' + id, 1);
+  if(prog){ prog.clanDay = {d: today, n: n + 1}; saveConquestProgress(prog); }
+  return {id, have: clanTokensOf(id)};
+}
+function clanTokenChipHTML(t){ const c = CLAN_TOKENS[t.id], full = t.have >= CLAN_COST, tip = full ? TX('ui.sd1-tip-full', {pack: c.pack()}) : TX('ui.sd1-tip', {n: CLAN_COST, pack: c.pack()});
+  return `<span class="rw-act rw-clan${full ? ' is-full' : ''}" data-tip="${escapeAttr(tip)}"><span aria-hidden="true">${c.icon}</span> <span>${escapeHtml(c.token())}</span> <b>${Math.min(t.have, 99)} / ${CLAN_COST}</b></span>`; }
 function stashedPacks(){ return Object.values(loadFactionPacks()).some(k=> k > 0) || Object.values(loadFreePacks()).some(k=> (k|0) > 0); }
 function openStashedPacks(){
   const names = [], defs = getCardDefs(); let n = 0;

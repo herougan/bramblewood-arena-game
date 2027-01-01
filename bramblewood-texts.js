@@ -6115,7 +6115,25 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.zones2-n-puddle": "Splash",
   "ui.zones2-n-teleport": "Burrow",
   "ui.zones2-n-power": "Dynamo",
-  "ui.zones2-n-curse": "Jinx"
+  "ui.zones2-n-curse": "Jinx",
+  "ui.subfac-gnawed": "The Gnawed",
+  "ui.subfac-gnawed-blurb": "Rats and shrews who stopped caring what they eat.",
+  "ui.subfac-tidefolk": "The Tidefolk",
+  "ui.subfac-tidefolk-blurb": "Sea folk who never came ashore. They call the Legion the dry ones.",
+  "ui.sd1-token-gnawed": "Tainted Shard",
+  "ui.sd1-token-tidefolk": "Barnacle Charm",
+  "ui.sd1-token-dune-chorus": "Song Scale",
+  "ui.sd1-pack-gnawed": "Gnawed Booster",
+  "ui.sd1-pack-tidefolk": "Tidefolk Booster",
+  "ui.sd1-pack-dune-chorus": "Dune Chorus Booster",
+  "ui.sd1-title": "Clan boosters",
+  "ui.sd1-sub": "{n} tokens of a clan open its booster: {cards} cards found nowhere else.",
+  "ui.sd1-maps": "Maps {maps}",
+  "ui.sd1-open": "Open booster",
+  "ui.sd1-complete": "Set complete",
+  "ui.sd1-tip": "{n} of them open a {pack} in the Shop.",
+  "ui.sd1-tip-full": "Enough for a {pack}: open it in the Shop.",
+  "ui.sd1-where": "{pack}: trade {token} for it in the Shop"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 // 2026-12-31 (package OPT15): the built page starts with the texts a start names; the others come with the late files ("words", tools/build/pieces.py words). Asked for one before that, it is read there and then.

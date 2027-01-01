@@ -4756,10 +4756,10 @@
    "brief": "/tmp/briefs/common-0101b.md",
    "log": "docs/design/subdrop1-log-2027-01-01.md",
    "status": "running",
-   "started": "2027-01-01T12:20:48",
-   "updated": "2027-01-01T12:20:48",
+   "started": "2027-01-01T13:40:44",
+   "updated": "2027-01-01T13:40:44",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "VFXRUN2",

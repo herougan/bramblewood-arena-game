@@ -50,7 +50,7 @@ const current = new Set(m12.concat((cfg.match(/'[a-z0-9-]+'(?=\s*:)/g) || []).ma
 const isOther = (d, o) => d.faction === o || (o === 'otters' && d.basicSet === 'otters');
 const tutorial = {};
 Object.keys(TUT_FAC).forEach(f => { const T = TUT_FAC[f];
-  const rows = Object.values(D).filter(d => plain(d) && !current.has(d.id) && rar(d) <= 2 && (d.cost || 0) <= 3 && !isOther(d, T.other) && !['easteregg', 'raid', 'nest', 'smith', 'materia', 'secret', 'quest', 'starpath', 'map'].includes((d.source || {}).kind))
+  const rows = Object.values(D).filter(d => plain(d) && !current.has(d.id) && rar(d) <= 2 && (d.cost || 0) <= 3 && !isOther(d, T.other) && !['easteregg', 'raid', 'nest', 'smith', 'materia', 'secret', 'quest', 'starpath', 'clan', 'map'].includes((d.source || {}).kind))
     .map(d => { const u = units[d.id] || {}, ag = u.animalGroup || u.animal || d.animal, w = []; let s = 0;
       if (T.own(d)) { s += 8; w.push(f + ' card'); } else if (d.faction === 'base' || d.basicSet === 'shared') { s += 5; w.push('base card'); }
       if (T.animals.includes(ag)) { s += 4 - T.animals.indexOf(ag) * 0.1; w.push(ag + ' fits the ' + f); }

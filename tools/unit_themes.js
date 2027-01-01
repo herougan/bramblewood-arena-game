@@ -27,6 +27,7 @@ const SC = require('./skill_costs.js'), SCT = SC.make(JSON.parse(fs.readFileSync
 const RSTEPS = new Function(B.grab('ROAD_RARITY_STEPS') + '\nreturn ROAD_RARITY_STEPS;')(), RALIAS = new Function(B.grab('ROAD_RARITY_ALIAS') + '\nreturn ROAD_RARITY_ALIAS;')();
 const rarStep = r=>{ r = r || 'common'; const i = RSTEPS.indexOf(RALIAS[r] || r); return i < 0 ? 0 : i; };
 const RAW = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'cards.json'), 'utf8'));
+const CLAN_AT = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'card-obtain-maps.json'), 'utf8')).maps; // 2027-01-01 (SUBDROP1)
 // Animals (2026-10-19, package UT): each card's `animal` / `subtype` (python3 tools/animal_tags.py) and the animal's kind (its group)
 // from that tool's report, so the units can be grouped by animal as well as by theme.
 const ATAGS = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'animal-tags.json'), 'utf8'));
@@ -338,6 +339,7 @@ function tag(c){
   if(firstMap == null && src.kind === 'pack' && src.tier != null && src.tier < 99) firstMap = +src.tier;
   if(firstMap == null && (src.kind === 'base' || c.rarity === 'starter' || c.basic || c.faction)) firstMap = 0;
   if(src.kind === 'raid') firstMap = 24;
+  if(firstMap == null && src.kind === 'clan') firstMap = CLAN_AT[c.id] != null ? CLAN_AT[c.id] : null; // 2027-01-01 (SUBDROP1): a clan booster's card, its clan's first home map
   let stage = stageOf(firstMap);
   // biomes: home map, archetypes, name, then the maps it fights on
   const bio = [];

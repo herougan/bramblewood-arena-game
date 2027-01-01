@@ -1,3 +1,11 @@
+## 2027-01-01 Package SUBDROP1: clan tokens and clan boosters
+- **Players:** fights on three clans' home maps can drop a token: a **Tainted Shard** of the Gnawed (Maps 7, 11, 36), a **Barnacle Charm** of the Tidefolk (13, 15, 33), a **Song Scale** of the Dune Chorus (19, 20, 29). The first win over an elite or a boss there always does. The fight's drop line shows the chance, the results show the token and the count.
+- **Five tokens open a booster** in the Shop, under the packs: 3 cards of that clan, found nowhere else. Turn the wrapper over for the odds. No sign-in, no Leaves. A card you hold the deck's limit of is skipped; a full set closes the exchange.
+- **16 cards nobody could get** now have a home (Mire Rat, Bog Shrew, Colossal Squid, Sandfish, Gila Monster ...). Their numbers are unchanged and no enemy deck plays them because of this.
+- **Against farming:** replays give at most 3 tokens a day, a fight without Energy none.
+- **Numbers** (1,000 simulated players, Maps 0-20): a normal player finds 30 tokens, opens 4.8 boosters and gains 14.5 cards, 1.7% on top of today's 838 pack cards; no currency changes.
+- **Code:** `CLAN_TOKENS`, the SUBDROP1 block in `arena_app.js`; tokens live in the wallet's shard map (no SQL), the day's count in the map save. Knowledge `docs/knowledge/clan-tokens.md`, design `docs/design/subdrop1-2027-01-01.md`, simulation `tools/econ/clan_tokens_2027_01_01.js`, test `tests/subdrop1-2027-01-01.js`.
+- Refers to: (a) Hearthstone · (b) a pack skips a card you already hold the limit of, and prints its odds.
 ## 2027-01-01 Package FUN2: one theme card each for Rabbits, Pounce, Swarm and Whales (proposal, nothing in the game changes)
 - **Found:** a good plain card does nothing for an old theme; one that rewards staying on theme does. One Warren Scout with Kin Rally 2 takes a Rabbit deck from 4% to 11%.
 - **Proposed** (FUN2-1): Sperm Whale Elder on Map 25, Warren Scout 27, Lynx 28, Swarm Matriarch 29, all inside the budget. In a trial with the cards players really collect, decks built for fun win 9.8% on Maps 31-40 (now 7.7) and the Map reference's road stays the same on all 315 fights.

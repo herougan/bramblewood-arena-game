@@ -5150,10 +5150,21 @@ const FACTION2_TRACK = {
 const FACTION2_GENERIC = [[0, 'ferry-toll-frog'], [2, 'riverside-peddler'], [3, 'ford-dragonfly'], [6, 'ford-crayfish'], [14, 'truce-heron'], [21, 'ford-kingfisher'], [23, 'ford-polecat'], [26, 'ford-pond-turtle'], [29, 'ford-black-stork'], [33, 'ford-wels-catfish'], [41, 'truce-swan'], [44, 'ford-capybara'], [47, 'ford-crane'], [50, 'ford-giant-salamander'], [53, 'old-willow-of-the-ford']];
 const FACTION2_MAP = Object.fromEntries([].concat(FACTION2_TRACK.otters, FACTION2_TRACK.hummingbirds, FACTION2_GENERIC).map(([at, id])=> [id, typeof at === 'number' ? at : 0]));
 function faction2MapOf(id){ return FACTION2_MAP[id] != null ? FACTION2_MAP[id] : OBTAIN_MAP_OF.pack; } // a pool card on no list: the old pack map
+// 2026-12-23 / 2027-01-01 (package SUBDROP1, owner 12-23 10:52: a skirmish sometimes drops its clan's item, e.g. Tainted Shard; 5 of them give a booster of only
+// that clan's own cards; docs/design/subdrop1-2027-01-01.md): the clans with a token. maps: its home maps, the first one is its cards' obtain map; pic: a
+// painted wrapper (none: plain paper with the clan's icon). A clan's cards are the ones whose source is {kind:'clan', id}; to add a clan: a row here and its cards' sources.
+const CLAN_TOKENS = {
+  'gnawed': {icon: '🦷', maps: ['m8', 'mtg', 'mbk'], token: ()=> TX('ui.sd1-token-gnawed'), pack: ()=> TX('ui.sd1-pack-gnawed')},
+  'tidefolk': {icon: '🐚', maps: ['mk', 'm7', 'mkf'], token: ()=> TX('ui.sd1-token-tidefolk'), pack: ()=> TX('ui.sd1-pack-tidefolk'), pic: 'deep'},
+  'dune-chorus': {icon: '🦎', maps: ['md', 'mpd', 'mdv'], token: ()=> TX('ui.sd1-token-dune-chorus'), pack: ()=> TX('ui.sd1-pack-dune-chorus')},
+};
+function isClanOwn(d){ return !!d && cardSourceOf(d).kind === 'clan'; } // only its booster gives it: the Tavern, an S-rank find and the teaching card leave it out
+function clanFromMap(id){ const c = CLAN_TOKENS[id], n = c ? mapUnlockNumberOf(c.maps[0]) : null; return n == null ? 0 : n; }
 function cardObtainMap(d){
   if(!d || isEasterEgg(d)) return 0;
   const s = cardSourceOf(d);
   if(s.kind === 'map' || s.kind === 'secret'){ const n = s.id ? mapUnlockNumberOf(s.id) : null; return n == null ? 0 : n; }
+  if(s.kind === 'clan') return typeof clanFromMap === 'function' ? clanFromMap(s.id) : 0; // SUBDROP1
   if(s.kind === 'pack' && Number(s.tier) === 99) return OBTAIN_MAP_OF.mystery; if(s.kind === 'pack' && Number(s.tier) === 98) return OBTAIN_MAP_OF.hamper; if(s.kind === 'pack' && Number(s.tier) === 11) return faction2MapOf(d.id); if(s.kind === 'pack' && Number(s.tier) > 11 && Number(s.tier) < 100) return OBTAIN_MAP_OF.pack;
   // 2026-10-28 (package PACK1): a basic-pack card's pack and map come from the map lists (basicPackTierOf, cardFirstMapList), not from
   // source.tier / source.map. A basic-pack card in no map list and no pack extras is in no pack: not obtainable, Map 0 (as any unobtainable card).
@@ -5251,6 +5262,7 @@ function cardObtainableFrom(d){
   if(src.kind==='smith') return 'smith';
   if(src.kind==='secret') return 'secret';
   if(src.kind==='quest') return 'quest';
+  if(src.kind==='clan') return 'clan'; // SUBDROP1 (2027-01-01): a clan booster's own card
   if(src.kind==='starpath') return 'starpath'; // CONTENT18 (2026-11-08, owner 10:52 #14): a Starpath-only card, given by its Wildpaths mark only
   if(basicPackTierOf(d)) return 'pack'; // 2026-10-28 (package PACK1): a card the owner put in a pack's extras (canonical/pack-extras.json)
   return null; // unsorted, or an event (no event system live yet)
@@ -5284,6 +5296,7 @@ function cardWhereToGetText(d){
   if(src.kind==='event') return `Event: ${(src.name||src.theme||'coming soon')}`;
   if(src.kind==='smith') return 'The Blacksmith: craft it at the Forge'; // 2026-10-18: smith / secret / quest are obtainable now (cardObtainableFrom)
   if(src.kind==='secret') return 'A secret somewhere on the road';
+  if(src.kind==='clan' && CLAN_TOKENS[src.id]) return TX('ui.sd1-where', {pack: CLAN_TOKENS[src.id].pack(), token: CLAN_TOKENS[src.id].token()}); // SUBDROP1 (2027-01-01)
   if(src.kind==='starpath') return TX('ui.c18-where-starpath', {path: c18StarPathName(src.path)}); // CONTENT18 (2026-11-08)
   if(src.kind==='quest') return src.id === 'scale-trail' ? 'A hidden trail: follow the Dragon Scales' : 'A hidden quest on the road';
   if(src.kind==='raid'){ const r = (typeof allRaidDefs === 'function' ? allRaidDefs() : []).find(x=> x.id === src.id); return TX('ui.rc-source-raid', {name: r ? r.name : TX('ui.rc-a-raid'), shards: r ? raidShardName(r) : TX('ui.rc-trophy-shards')}); } // 2026-10-19 (package RC, owner 09:53): crafted in the Forge's Raid tab, not dropped
@@ -8829,6 +8842,8 @@ function cardSeriesLabel(k){ return k === 'factions' ? TX('ui.packs4c-factions')
 // (one id, cards.json) is separate from `faction`: faction packs, tracks (FACTION2_TRACK), map pools, rewards and the road never read it. Names and blurbs are TX keys (literal, keyify).
 // To drop one clan, delete its row (its cards keep the field and simply show no group).
 const SUBFACTIONS = {
+  'gnawed': {icon: '🐀', name: ()=> TX('ui.subfac-gnawed'), blurb: ()=> TX('ui.subfac-gnawed-blurb')}, // SUBDROP1 (2027-01-01): + the Gnawed and the Tidefolk (docs/lore-bible.md)
+  'tidefolk': {icon: '🌊', name: ()=> TX('ui.subfac-tidefolk'), blurb: ()=> TX('ui.subfac-tidefolk-blurb')},
   'thieves-guild': {icon: '🦝', name: ()=> TX('ui.subfac-thieves-guild'), blurb: ()=> TX('ui.subfac-thieves-guild-blurb')},
   'kindlers': {icon: '🔥', name: ()=> TX('ui.subfac-kindlers'), blurb: ()=> TX('ui.subfac-kindlers-blurb')},
   'lantern-athenaeum': {icon: '🏮', name: ()=> TX('ui.subfac-lantern-athenaeum'), blurb: ()=> TX('ui.subfac-lantern-athenaeum-blurb')},
@@ -13269,6 +13284,7 @@ function codexPlacementHTML(d){
         <option value="map" ${src.kind==='map'?'selected':''}>Skirmish reward</option>
         <option value="pack" ${src.kind==='pack'?'selected':''}>Pack (Shop)</option>
         <option value="event" ${src.kind==='event'?'selected':''}>Event</option>
+        ${src.kind==='clan' ? `<option value="clan" selected>Clan booster (${escapeHtml(src.id || '?')})</option>` : '' /* SUBDROP1 (2027-01-01): set in canonical/cards.json; kept on save */}
         ${src.kind==='starpath' ? `<option value="starpath" selected>Star path (${escapeHtml(c18StarPathName(src.path))}, mark ${escapeHtml(src.node || '?')})</option>` : '' /* CONTENT18 (2026-11-08): set in canonical/cards.json; kept on save */}
       </select>
       <select id="cdpMap" aria-label="Map" ${src.kind==='map'?'':'hidden'}>${maps}</select>
@@ -13308,6 +13324,7 @@ function wireCodexPlacement(defId){
       const was = raw.source || {}; raw.source = {kind:'map', id: document.getElementById('cdpMap').value, node};
       if(was.challenge === true && was.kind === 'map' && was.id === raw.source.id && was.node === node) raw.source.challenge = true; // 2026-10-22 (RW2): a challenge card stays one while it stays on its fight
     }
+    else if(k==='clan'){ if(!(raw.source && raw.source.kind === 'clan')) return; } // SUBDROP1 (2027-01-01)
     else if(k==='starpath'){ if(!(raw.source && raw.source.kind === 'starpath')) return; } // CONTENT18 (2026-11-08): a star path card keeps its mark
     else if(k==='pack') raw.source = {kind:'pack', tier: Math.max(1, parseInt(document.getElementById('cdpPackTier').value,10)||1)};
     else if(k==='event'){
@@ -17943,6 +17960,7 @@ function saveUnlockedCardIds(skipCloudPush){ try{ invalidateCardDefs(); }catch(e
 // happen" trigger gets built on top of it next; CARD_UNLOCK_SOURCES is deliberately a plain
 // label registry, not a trigger/condition system — no condition-checking is wired to it yet.
 const CARD_UNLOCK_SOURCES = {
+  clanBooster: 'Clan booster', // 2027-01-01 (package SUBDROP1)
   puzzle: 'Puzzle reward', // 2026-12-25 (package PUZZLE2): the unlock log's name for it
   shopPack: 'Shop pack',
   mysteryEgg: 'Mystery Booster', // 2026-10-23 (package RW3)
@@ -18532,7 +18550,7 @@ function copyTreatmentBonus(d, copy){
 // Was DISENCHANT_PCT of a Materia Unit (Common 2, Rare 8, Legendary 42 Dust).
 const DISENCHANT_DUST = Object.assign({}, UPGRADE_COSTS.disenchantDust); // 2026-10-23 (HUB2): canonical/upgrade-costs.json
 function disenchantValue(d, copy){ const base = DISENCHANT_DUST[cardRarityTier(d)] || DISENCHANT_DUST.common; return Math.max(1, Math.round(base * (1 + copyTreatmentBonus(d, copy)))); }
-function canDisenchantCard(d){ if(!d || d.token || d.hero || d.cardType === 'materia') return false; const r = d.rarity || 'common'; return !(cardSourceOf(d).kind === 'base' || isFactionPoolDef(d) /* FACTION2 (2026-12-01): never melted, levels included */ || r === 'starter' || r === 'quest' || r === 'questunique' || isEventCard(d) || (d.source && d.source.kind === 'quest')); }
+function canDisenchantCard(d){ if(!d || d.token || d.hero || d.cardType === 'materia') return false; const r = d.rarity || 'common'; return !(['base', 'clan' /* SUBDROP1 (2027-01-01): tokens never become Dust */].includes(cardSourceOf(d).kind) || isFactionPoolDef(d) /* FACTION2 (2026-12-01): never melted, levels included */ || r === 'starter' || r === 'quest' || r === 'questunique' || isEventCard(d) || (d.source && d.source.kind === 'quest')); }
 function disenchantableCopies(id, keepUid){
   const d = getCardDefs()[id], copies = myCardCopies[id] || [];
   if(!d || copies.length < 2 || !canDisenchantCard(d)) return [];
@@ -30292,8 +30310,10 @@ function fmtDropPct(p){ const v = p * 100; return (v >= 10 ? Math.round(v) : Mat
 function cnpDropsLineHTML(mapId, node, done){
   if(!node || node.kind === 'tutorial' || node.virtual || c13NodeIsAdminTest(mapId) /* 2026-11-07 (CONTENT13) */) return '';
   let egg = 0, card = 0; try{ egg = eggChanceFor(node, mapId, !done) || 0; }catch(e){} try{ card = nodeCardDropChance(mapId, node, {repeat: !!done}) || 0; }catch(e){}
-  if(!(egg > 0) && !(card > 0)) return '';
+  const clan = clanOfMap(mapId), clanP = clan ? clanTokenChance(mapId, node, !done) : 0; // SUBDROP1 (2027-01-01)
+  if(!(egg > 0) && !(card > 0) && !(clanP > 0)) return '';
   const parts = [];
+  if(clanP > 0) parts.push(`<span class="cnp-drop" role="img" title="${escapeAttr(CLAN_TOKENS[clan].token())}" aria-label="${escapeAttr(CLAN_TOKENS[clan].token() + ' ' + fmtDropPct(clanP))}"><span aria-hidden="true">${CLAN_TOKENS[clan].icon} ${fmtDropPct(clanP)}</span></span>`);
   if(egg > 0) parts.push(`<span class="cnp-drop" role="img" aria-label="${escapeAttr(TX('ui.rw-drop-egg', {p: fmtDropPct(egg)}))}"><span aria-hidden="true">🥚 ${fmtDropPct(egg)}</span></span>`);
   // 2026-10-22 (package GD, owner on RW2-1): a cleared skirmish with a reward card shows that card (a small tile, tap to zoom) with its own chance
   // a win and its rank emblem, then the pack card's share (🃏): together they make the 21%.
@@ -30334,7 +30354,7 @@ function rollSRankFind(mapId, rank, rng){
   if((rng || Math.random)() >= S_FIND_CHANCE) return null;
   const defs = getCardDefs(), owned = id=> myUnlockedCardIds.has(id) || ((myCardCopies[id]||[]).length > 0);
   const pool = [...new Set([root, ...CONQUEST_MAPS.filter(x=> x.sub && x.parent === root.id)].flatMap(mp=> mp.nodes.flatMap(n=> Object.keys(n.deck||{}))))]
-    .filter(id=> defs[id] && !defs[id].token && !defs[id].test && !isEquipmentDef(defs[id]) && !isUnattainable(defs[id]) && !owned(id));
+    .filter(id=> defs[id] && !defs[id].token && !defs[id].test && !isEquipmentDef(defs[id]) && !isUnattainable(defs[id]) && !isClanOwn(defs[id]) /* SUBDROP1 */ && !owned(id));
   if(!pool.length) return null;
   setDialogueFlag(flag, true);
   return pool[Math.floor((rng || Math.random)()*pool.length)];
@@ -32436,7 +32456,7 @@ function gdPayFloor(d){
   if(m && m.adminWin){ pay.gold = pay.dust = 0; pay.admin = true; }
   else { if(pay.gold > 0) grantCurrency('gold', pay.gold); if(pay.dust > 0) grantCurrency('dust', pay.dust);
     const band = run.won ? (run.cleared ? 1 : run.factor / (run.won / run.total)) : 0;
-    try{ const pool = CoopM.cardPool(T.typeId, getCardDefs());
+    try{ const pool = CoopM.cardPool(T.typeId, getCardDefs()).filter(id=> !isClanOwn(getCardDefs()[id]) /* SUBDROP1 */);
       (T.partLog || []).filter(r=> r.won).forEach(r=>{ if(pay.card || !pool.length) return; const chance = (RaidM && RaidM.raidFightDropChance ? RaidM.raidFightDropChance({killed: true, survived: true, rank: r.rank}) : 0) * band;
         if(Math.random() < chance){ const id = pool[Math.floor(Math.random() * pool.length)]; unlockCardForPlayer(id, 'groupDungeon'); pay.card = id; } }); }catch(e){}
     if(run.cleared) try{ const egg = rollEggDrop({kind: 'raidWin', deck: CoopM.floorDef(T.typeId, T.floorIdx).deck}, null, true); if(egg) pay.egg = egg; }catch(e){} }
@@ -33091,7 +33111,7 @@ function teachingCardPick(){
   for(const k of TEACH_KEYS){
     if(f['teach:' + k]) continue;
     if(skillHiddenNow(k)) continue; // 2026-10-15: a keyword still hidden as "?" (SKILL_REVEAL) is taught once it's revealed
-    const ok = id=>{ const d = defs[id]; return d && d.effects && d.effects[k] != null && !d.token && !d.test && !isEquipmentDef(d) && !d.hidden && !d.tutorial && !(d.cost > 0) && !isUnattainable(d) && ['common','starter','basic'].includes(d.rarity || 'common') && (d.attack||0) + (d.health||0) <= 9 && !(myDeckCounts[id] > 0); };
+    const ok = id=>{ const d = defs[id]; return d && d.effects && d.effects[k] != null && !d.token && !d.test && !isEquipmentDef(d) && !d.hidden && !d.tutorial && !(d.cost > 0) && !isUnattainable(d) && !isClanOwn(d) /* SUBDROP1 */ && ['common','starter','basic'].includes(d.rarity || 'common') && (d.attack||0) + (d.health||0) <= 9 && !(myDeckCounts[id] > 0); };
     const pool = Object.keys(defs).filter(ok); if(!pool.length) continue;
     const mine = arch ? pool.filter(id=> (defs[id].archetypes||[]).includes(arch)) : [];
     const from0 = mine.length ? mine : pool;
@@ -53161,6 +53181,7 @@ async function resolveRoundCore(opts){
       // you a card reward"): from the fifth map on, an S-or-better win has a 12% chance to turn up one card from this
       // map's enemy decks that you don't own yet. At most once per map.
       if(!opening) try{ const drop = rollSRankFind(m.conquestNode.mapId, rank); if(drop){ unlockCardForPlayer(drop, 'conquestRareFind'); m.conquestCardsEarned = (m.conquestCardsEarned||[]).concat(drop); m.conquestRareFind = drop; } }catch(e){}
+      try{ const ct = rollClanToken(m.conquestNode.mapId, (findConquestNode(m.conquestNode.mapId, m.conquestNode.nodeId)||{}).node || m.conquestNode, !!isFirstClear, m.energyPaid); if(ct) m.conquestClanToken = ct; }catch(e){} // SUBDROP1 (2027-01-01)
       // Card drops (2026-10-12, 11:39 list): any win can drop one of the enemy's cards. See rollCardDrop.
       if(!opening) try{ const cd = rollCardDrop((findConquestNode(m.conquestNode.mapId, m.conquestNode.nodeId)||{}).node || m.conquestNode, m.conquestNode.mapId, {rank, firstClear: !!isFirstClear}); /* 2026-10-22 (RW): the win's rank gates the drop; + firstClear (GD): a repeat win of a reward-card skirmish rolls 21% */ if(cd){ m.conquestCardsEarned = (m.conquestCardsEarned||[]).concat(cd); m.conquestCardDrop = cd; } }catch(e){}
       // Map table rewards (2026-10-12): free packs on a map's boss first clear, and Base cards grow from bosses.
@@ -56447,6 +56468,7 @@ function rewardsPanelHTML(m){
   // 2026-10-17: everything else that was its own block (Kibble, Spare castle, Dungeon key, Found) is a chip in the Rewards block.
   const acts = [];
   if(m.loot1 && m.loot1.paid && m.loot1.gold > 0) acts.push(`<span class="rw-act rw-loot1" role="img" aria-label="${escapeAttr(TX('results.loot1-tip') + ': ' + _t(CURRENCY_META.gold.label) + ' +' + m.loot1.gold)}" data-tip="${escapeAttr(TX('results.loot1-tip'))}"><span aria-hidden="true">🧲 ${CURRENCY_META.gold.glyph} +${m.loot1.gold}</span></span>`); // 2026-12-24 (package LOOT1): the drops the magnet gathered
+  if(m.conquestClanToken && CLAN_TOKENS[m.conquestClanToken.id]) acts.push(clanTokenChipHTML(m.conquestClanToken)); // SUBDROP1 (2027-01-01)
   if(m.conquestKibbleEarned) acts.push(`<span class="rw-act rw-kibble" data-tip="${escapeAttr(TX('results.res3-kibble-tip')) /* 2026-10-26 (package RES3, owner #8: "Kibble: 'For nuturing cards in the nest'") */}">${TX('results.kibble-2', {conquestKibbleEarned: m.conquestKibbleEarned})}</span>`);
   // 2026-10-17: a field-kit item found on the road. 2026-10-23 (package UI4, owner 01:57 #8: "Don't explain so much in SS#2. Just say what
   // the healing draught is."): its tip is the item's own line (ITEM_DEFS desc), no rule about where items come from (that rule changed, EB).
@@ -67337,7 +67359,7 @@ function tavernRecruitPool(){
   return Object.keys(defs).filter(id=>{ const d = defs[id]; const have = (myCardCopies[id]||[]).length; if(!d || !(seen.has(id) || have)) return false;
     if(have && have >= maxCopiesForRarity(d.rarity)) return false;
     if(d.token || d.hero || d.test || d.basic || d.cardType === 'materia' || d.cardType === 'item' || isHofVariant(d) || d.derivedFrom) return false;
-    try{ if(isUnattainable(d)) return false; }catch(e){}
+    try{ if(isUnattainable(d) || isClanOwn(d) /* SUBDROP1 */) return false; }catch(e){}
     return TAVERN_RECRUIT_RARITIES.includes(d.rarity || 'common'); });
 }
 function tavernWeek(){ const wk = weekKey(); let st = null; try{ st = JSON.parse(localStorage.getItem(TAVERN_WEEK_KEY) || 'null'); }catch(e){}
@@ -68131,7 +68153,7 @@ function refreshShopAfford(){
 const PACK_TINT = {bronze:'#5f8f3e', silver:'#2f6f73', mystery:'#6b3fa0', gold:'#b8862b', rimefire:'#4a6f9c', gloomroot:'#2f5a48', world1:'#2f6fa0', hamper:'#9a6a2e', otter:'#8a2f2f', hummingbird:'#1f7a55',
   road:'#b4602a', beast:'#4a3a2a', hive:'#c08a1e', deep:'#1f5f86', folk:'#76863a', plain:'#8d744f'};
 const PACK_V = '__PACK_V__';
-function packPicId(p){ const id = String((p && (p.baseId || p.id)) || '').replace(/^fp-/, ''); return PACK_TINT[id] ? id : 'plain'; }
+function packPicId(p){ const id = String((p && (p.pic /* SUBDROP1 */ || p.baseId || p.id)) || '').replace(/^fp-/, ''); return PACK_TINT[id] ? id : 'plain'; }
 function packTint(p){ return PACK_TINT[packPicId(p)]; }
 function packPic(id, k){ return `assets/packs/${id}${k && !FACTION_PACKS[id] && !BW.packed /* a packed game leaves the shelf sizes out: itch.io takes 1000 files (tools/build/release.py) */ ? k : ''}.webp?v=${PACK_V}`; }
 const SHELF_PROPS = ['🫙','🍯','🕯️','🥐','🧴','🍞','🧪','🪴','🥖','🫖','🧺','🍪'];
@@ -68677,6 +68699,7 @@ function renderShop(){
     </div>
     <div class="shop-pack-grid" id="shopPackGrid"></div>
     ${prem ? '' : wanderingMerchantShopHTML() /* 2026-12-07 (UXD): the wandering merchant card sits under the packs, not before them */}
+    ${prem ? '' : clanShopHTML() /* 2027-01-01 (SUBDROP1) */}
     <div class="panel shop-reveal-panel" id="shopRevealPanel" hidden>
       <div class="forge-preview-wrap" id="shopRevealMount"></div>
       <p id="shopRevealText"></p>
@@ -68688,7 +68711,7 @@ function renderShop(){
          rather than shown as a greyed-out promise. See receiveLockedCard()'s own comment for the
          "arrives locked" data model this would eventually feed into. -->
     `;
-  root.classList.toggle('is-premium-shop', prem);
+  root.classList.toggle('is-premium-shop', prem); wireClanShop(root);
   root.querySelectorAll('[data-nav1shop]').forEach(b=> b.onclick = ()=>{ if(shopMode === b.dataset.nav1shop) return; try{ SoundKit.woodKnock && SoundKit.woodKnock(); }catch(e){} placeSwap('shop', shopMode === 'premium' ? 'premium' : 'shop', ()=>{ shopMode = b.dataset.nav1shop; shopSelected = null; renderShop(); }, {repeat: true}); }); // 2026-11-17 (package NAV1); 2026-11-27 (UISWEEP3): the one shop building: close, swap behind the curtain, open
   if(prem){ // 2026-11-12 (package SHOP1): the Premium shop is its own shelf; no pack shelf, no merchant
     const g = document.getElementById('shopPackGrid'), has = shelfRows().length > 0;
@@ -69616,6 +69639,80 @@ function creditFactionPack(id){
   try{ bumpQuestCounter('packsOpened', 1); }catch(e){}
   return {pack, o:{results, leveledId:null, glow: rollPackGlow(results, getCardDefs()), jackpot:false, bonus:false}};
 }
+// SUBDROP1:BEGIN
+// 2027-01-01 (package SUBDROP1, docs/design/subdrop1-2027-01-01.md): clan tokens and clan boosters (CLAN_TOKENS). A fight won on a clan's home map can drop its token; 5 of them open a
+// booster of that clan's own cards in the Shop. Tokens sit in the wallet's shard map (raidShards, key clan-<id>: saved, synced and guarded like a raid's trophies); the day's replay
+// count in the map save (clanDay). Nothing is bought, so no sign-in.
+const CLAN_COST = 5, CLAN_CARDS = 3, CLAN_REPEATS_A_DAY = 3;
+const CLAN_SHARE = {common: 52, uncommon: 30, rare: 13, veryrare: 5}; // the chance a card, shared among the rarities that still have a card for you
+const CLAN_DROP = [[20, [.15, .30, .50]], [40, [.20, .35, .60]], [Infinity, [.20, .40, .75]]]; // up to this map: a skirmish, an elite, a mini-boss or boss
+function clanOfMap(mapId){ return Object.keys(CLAN_TOKENS).find(k=> CLAN_TOKENS[k].maps.includes(mapId)) || ''; }
+function clanTokensOf(id){ return raidShardsOf('clan-' + id); }
+function clanCardIds(id){ const defs = getCardDefs(), at = k=> RARITY_TIER_BANDS.indexOf(defs[k].rarity || 'common'); return Object.keys(defs).filter(k=>{ const d = defs[k]; if(d.derivedFrom || /@(lv|p)\d/.test(k) || d.token || d.test) return false; const s = cardSourceOf(d); return s.kind === 'clan' && s.id === id; }).sort((a, b)=> at(a) - at(b) || (a < b ? -1 : 1)); }
+function clanRoomOf(k){ return Math.max(0, maxCopiesForRarity((getCardDefs()[k] || {}).rarity || 'common') - copiesOwned(k)); } // a card at the deck's limit never comes again
+function clanPool(id){ return clanCardIds(id).filter(k=> clanRoomOf(k) > 0); }
+// the chance a win here brings a token: an elite's or a boss's first win always does; 0: no clan's home, or its set is complete
+function clanTokenChance(mapId, node, first){
+  const id = clanOfMap(mapId); if(!id || !node || node.kind === 'tutorial' || !clanPool(id).length) return 0;
+  const bk = baseKind(node.kind || 'skirmish'), k = /boss/.test(node.kind + bk) /* a mini-boss's base kind is elite */ ? 2 : bk === 'skirmish' ? 0 : 1; if(first && k) return 1;
+  return CLAN_DROP.find(x=> (mapNumberOf(mapId) || 0) <= x[0])[1][k];
+}
+function rollClanToken(mapId, node, first, energy, rng){
+  const p = clanTokenChance(mapId, node, first); if(!(p > 0) || (!first && !(energy > 0))) return null; // a replay that cost no Energy drops nothing
+  const prog = first ? null : loadConquestProgress(), today = itemDay(), n = prog && prog.clanDay && prog.clanDay.d === today ? prog.clanDay.n : 0;
+  if(n >= CLAN_REPEATS_A_DAY || !((rng || Math.random)() < p)) return null;
+  const id = clanOfMap(mapId); grantRaidShards('clan-' + id, 1);
+  if(prog){ prog.clanDay = {d: today, n: n + 1}; saveConquestProgress(prog); }
+  return {id, have: clanTokensOf(id)};
+}
+function clanTokenChipHTML(t){ const c = CLAN_TOKENS[t.id], full = t.have >= CLAN_COST, tip = full ? TX('ui.sd1-tip-full', {pack: c.pack()}) : TX('ui.sd1-tip', {n: CLAN_COST, pack: c.pack()});
+  return `<span class="rw-act rw-clan${full ? ' is-full' : ''}" data-tip="${escapeAttr(tip)}"><span aria-hidden="true">${c.icon}</span> <span>${escapeHtml(c.token())}</span> <b>${Math.min(t.have, 99)} / ${CLAN_COST}</b></span>`; }
+function clanPack(id){ const c = CLAN_TOKENS[id]; return {id: 'clan-' + id, clan: id, name: c.pack(), icon: c.icon, pic: c.pic, cards: CLAN_CARDS, foilChance: FACTION_PACK_FOIL, foilFinishes: PACK_FOIL_FINISHES_DEFAULT}; }
+// the rarities open to the next card: those of the ids, CLAN_SHARE scaled to them
+function clanShares(ids){ const defs = getCardDefs(), by = {}; ids.forEach(k=>{ const r = packRarityClass(defs[k].rarity); (by[r] = by[r] || []).push(k); }); const tot = Object.keys(by).reduce((t, r)=> t + (CLAN_SHARE[r] || 1), 0); return Object.keys(by).map(r=> ({r, ids: by[r], p: (CLAN_SHARE[r] || 1) / tot})); }
+// one booster: a rarity by its share, then one of its cards; no card twice while another can come
+function clanRoll(id, rng){
+  rng = rng || Math.random; const out = [], room = {}; clanPool(id).forEach(k=> room[k] = clanRoomOf(k));
+  for(let i = 0; i < CLAN_CARDS; i++){ let left = Object.keys(room).filter(k=> room[k] > 0); if(!left.length) break; const fresh = left.filter(k=> !out.includes(k)); if(fresh.length) left = fresh;
+    const sh = clanShares(left); let x = rng(), s = sh[sh.length - 1]; for(const q of sh){ x -= q.p; if(x < 0){ s = q; break; } }
+    const k = s.ids[Math.min(s.ids.length - 1, Math.floor(rng() * s.ids.length))]; out.push(k); room[k]--; }
+  return out;
+}
+// what the wrapper's back says: the mean chance a card over the booster's cards, by the same draw (a rarity runs out of cards inside a booster)
+function clanOddsRows(id){
+  const ids = clanPool(id), all = clanShares(ids.length ? ids : clanCardIds(id)), n = Math.min(CLAN_CARDS, ids.length || CLAN_CARDS), by = {};
+  const draw = (i, p, st)=>{ const on = st.filter(x=> x.n > 0), tot = on.reduce((t, x)=> t + x.p, 0); if(i >= n || !on.length) return; on.forEach(x=>{ const q = p * x.p / tot; by[x.r] = (by[x.r] || 0) + q / n; draw(i + 1, q, st.map(y=> y === x ? {r: y.r, p: y.p, n: y.n - 1} : y)); }); };
+  draw(0, 1, all.map(x=> ({r: x.r, p: x.p, n: x.ids.length})));
+  return Object.keys(by).sort((a, b)=> RARITY_TIER_BANDS.indexOf(a) - RARITY_TIER_BANDS.indexOf(b)).map(r=> [r, by[r]]);
+}
+// 5 tokens for a booster: the cards are yours at once, the opener only shows them (as creditFactionPack)
+function clanOpen(id){
+  if(!CLAN_TOKENS[id] || clanTokensOf(id) < CLAN_COST) return null;
+  const pulls = clanRoll(id); if(!pulls.length) return null;
+  myCurrencies.raidShards = Object.assign({}, myCurrencies.raidShards, {['clan-' + id]: clanTokensOf(id) - CLAN_COST}); saveCurrencies();
+  const pack = clanPack(id), foils = rollPackFoils(pack, pulls.length);
+  const results = pulls.map((k, i)=>{ const isNew = !copiesOwned(k), seenNew = !seenCardIds().has(k), finish = foils[i]; unlockCardForPlayer(k, 'clanBooster', finish ? {foil: true, finish} : null); return {id: k, isNew, seenNew, shiny: lastGrantWasShiny, foil: !!finish, finish: finish || null}; });
+  try{ queueMultiDeckSwap(pulls, 'clanBooster'); }catch(e){} try{ bumpQuestCounter('packsOpened', 1); }catch(e){}
+  const o = {results, leveledId: null, glow: rollPackGlow(results, getCardDefs()), jackpot: false, bonus: false}; queuePackReveal(pack, o); return {pack, o};
+}
+// the Shop's clan shelf: a clan shows from its first token on
+function clansMet(){ return Object.keys(CLAN_TOKENS).filter(id=> adminModeEnabled || clanTokensOf(id) > 0 || clanCardIds(id).some(copiesOwned)); }
+function clanShopHTML(){
+  const met = clansMet(); if(!met.length) return ''; const defs = getCardDefs();
+  return `<section class="panel sd1-shelf" id="clanShelf" aria-label="${escapeAttr(TX('ui.sd1-title'))}"><h3>${escapeHtml(TX('ui.sd1-title'))}</h3><p class="panel-sub">${escapeHtml(TX('ui.sd1-sub', {n: CLAN_COST, cards: CLAN_CARDS}))}</p><div class="sd1-rows">${met.map(id=>{
+    const c = CLAN_TOKENS[id], ids = clanCardIds(id), have = clanTokensOf(id), done = !clanPool(id).length, own = ids.filter(copiesOwned).length, where = c.maps.map(m=> mapUnlockNumberOf(m)).filter(n=> n != null && (adminModeEnabled || n <= playerMapReach()));
+    return `<div class="sd1-row${have >= CLAN_COST && !done ? ' is-ready' : ''}" data-clan="${id}">
+      <button type="button" class="sd1-pack" data-sd1look="${id}" title="${escapeAttr(TX('ui.pk-inside'))}" aria-label="${escapeAttr(c.pack() + ': ' + TX('ui.pk-inside'))}">${boosterHTML(clanPack(id))}</button>
+      <div class="sd1-info"><b>${escapeHtml(c.pack())}</b>
+        <span class="sd1-tok"><span aria-hidden="true">${c.icon}</span> <span>${escapeHtml(c.token())}</span> <b>${have} / ${CLAN_COST}</b></span>${done || !where.length ? '' : `<span class="sd1-where">${escapeHtml(TX('ui.sd1-maps', {maps: where.join(', ')}))}</span>`}
+        <span class="sd1-set" role="group" aria-label="${escapeAttr(own + ' / ' + ids.length)}">${ids.map(k=> `<span class="sd1-card${copiesOwned(k) ? ' is-own' : ''}"${isCardHiddenForPlayer(defs[k]) ? '' : ` data-zoom="${escapeAttr(k)}" tabindex="0"`}>${cardChipHTML(defs[k], isCardHiddenForPlayer(defs[k]) ? {mystery: true} : {noDefid: true, n: copiesOwned(k)})}</span>`).join('')}</span></div>
+      ${done ? `<span class="sd1-done">${escapeHtml(TX('ui.sd1-complete'))}</span>` : `<button type="button" class="btn primary" data-sd1open="${id}"${have >= CLAN_COST ? '' : ' disabled'}><span>${escapeHtml(TX('ui.sd1-open'))}</span> <span aria-hidden="true">${CLAN_COST} ${c.icon}</span></button>`}</div>`; }).join('')}</div></section>`;
+}
+function wireClanShop(root){
+  root.querySelectorAll('[data-sd1look]').forEach(b=> b.onclick = ()=> openPackView(clanPack(b.dataset.sd1look)));
+  root.querySelectorAll('[data-sd1open]').forEach(b=> b.onclick = ()=>{ if(packRevealBusy()) return; packPreload(clanPack(b.dataset.sd1open)); if(!clanOpen(b.dataset.sd1open)){ denyShake(b); return; } try{ SoundKit.shelfPick && SoundKit.shelfPick(); }catch(e){} renderShop(); });
+}
+// SUBDROP1:END
 // The reveal queue: what was credited, shown once no fight is on screen (a pack won in a fight opens when you leave the
 // results), one pack after another; several of the same pack go through the bundle table (Open all).
 const packRevealQueue = []; let packRevealTimer = null; let pl1PackSession = null; // PL1 (2026-10-24): see schedulePackReveals
@@ -70765,6 +70862,7 @@ function openPackAnimation(pack, opened, opts){
 // 2026-12-31 (package PACKART1): the pack in your hand (the Shop's counter): it leans to the pointer, a tap or a sideways drag turns it over, and its back says what can be inside.
 // packOddsRows: the chance per card of each rarity, from what the roll itself uses (shares, slots, the jackpot); rarities not met yet are one ??? row.
 function packOddsRows(pack){
+  if(pack.clan) return clanOddsRows(pack.clan); // SUBDROP1 (2027-01-01)
   const defs = getCardDefs(), by = {}, add = (k, v)=>{ k = packRarityClass(k); by[k] = (by[k] || 0) + v; };
   const slots = pack.slots || [[0, 1]], total = slots.reduce((t, x)=> t + x[1], 0), top = packJackpotIds(pack, defs), j = top.length ? PACK_JACKPOT_CHANCE : 0;
   slots.forEach(([pool, n])=>{ const q = pool ? packSlotPack(pack, pool, n) : pack, o = packOddsSummary(q), by = o.packNo ? o.by : packDrawOdds(o, defs, q.cards || PACK_DEFAULT_CARDS), tot = o.packNo ? o.tot || 1 : 1; Object.keys(by).forEach(k=> add(k, (1 - j) * n / total * by[k] / tot)); });
