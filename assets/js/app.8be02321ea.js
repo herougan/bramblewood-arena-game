@@ -5356,7 +5356,7 @@ renderConquestSubTab = bwGate(['ref-decks', 'pro-fights'], renderConquestSubTab,
 renderConquestSubTab = bwGate(['admin-data'], renderConquestSubTab, ()=> adminModeEnabled);;
 startConquestMatch = bwGate(['ref-decks'], startConquestMatch, (m, n, o)=> adminModeEnabled || !!(o && o.refSet));;
 bwAdminWarm();;
-const REF_DECK_SETS =  bwDataInit('ref-decks') ;;
+const REF_DECK_SETS = bwDataInit('ref-decks');;
 const skirmishCurveCache = {};;
 const SKIRMISH_CURVE_SIMS = 30;;
 const skirmishCurveSimCache = new Map();;

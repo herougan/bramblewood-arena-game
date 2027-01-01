@@ -91,7 +91,7 @@ function anchors(gm, map, e, pool) {
   return out;
 }
 function fingerprint(gm, map, e, fights, opts) {
-  const files = ['arena_app.js', 'bramblewood-engine.js', 'canonical/cards.json', 'bramblewood-budget.js'].map(f => sha(fs.readFileSync(path.join(ROOT, f), 'utf8')));
+  const files = ['arena_app.js', 'bramblewood-engine.js', 'canonical/cards.json', 'canonical/ref-deck-sets.json', 'bramblewood-budget.js'].map(f => sha(fs.readFileSync(path.join(ROOT, f), 'utf8')));
   return sha(JSON.stringify([VERSION, files, sha(fs.readFileSync(path.join(__dirname, 'lib_leader_2026_11_02.js'), 'utf8')), map.id, (e.pro || []).map(x => x.deck), fights.map(f => f.key), opts]));
 }
 function buildMap(gm, e, opts) {
