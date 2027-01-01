@@ -4742,12 +4742,12 @@
    "faction": "beasts",
    "size": "small",
    "stage": 1,
-   "firstMap": 1,
+   "firstMap": 4,
    "body": {
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 7,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -4761,8 +4761,12 @@
      2
     ],
     [
-     "pierce",
-     3
+     "swarm",
+     "skill:pounce"
+    ],
+    [
+     "swarmN",
+     2
     ]
    ],
    "types": [
@@ -7115,19 +7119,19 @@
    "faction": "supporting-folk",
    "size": "small",
    "stage": 1,
-   "firstMap": 2,
+   "firstMap": 4,
    "body": {
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 8,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "keenEye",
-     null
+     "kinRally",
+     1
     ]
    ],
    "types": [
@@ -11662,27 +11666,27 @@
    "faction": "wild",
    "size": "swarm",
    "stage": 1,
-   "firstMap": 2,
+   "firstMap": 4,
    "body": {
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 9,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "esprit",
-     1
-    ],
-    [
-     "offspring",
-     1
-    ],
-    [
      "flying",
      null
+    ],
+    [
+     "swarm",
+     "skill:swarm"
+    ],
+    [
+     "swarmN",
+     2
     ]
    ],
    "types": [
@@ -31560,12 +31564,12 @@
    "faction": "wild",
    "size": "large",
    "stage": 1,
-   "firstMap": 5,
+   "firstMap": 4,
    "body": {
     "cost": 1,
     "wait": 3,
-    "attack": 6,
-    "health": 18,
+    "attack": 5,
+    "health": 15,
     "dmg": "physical",
     "resist": []
    },
@@ -31573,10 +31577,6 @@
     [
      "tsunami",
      1
-    ],
-    [
-     "huge",
-     null
     ]
    ],
    "types": [
@@ -58515,38 +58515,36 @@
    }
   },
   {
-   "id": "elder-red-billed-chough",
-   "name": "Frozen Chough",
-   "internalName": "Elder Chough",
+   "id": "elder-eagle-diver",
+   "name": "Frozen Eagle Diver",
+   "internalName": "Elder Eagle Diver",
    "nameProposal": true,
-   "icon": "🐦‍⬛",
+   "icon": "🦅",
    "status": "proposed",
-   "rarity": "rare",
+   "rarity": "superrare",
    "biomes": [
     "mountain-sky"
    ],
    "family": "bird",
    "sub": "Bird",
-   "animal": "chough",
-   "animalGroup": "crow",
+   "animal": "eagle",
+   "animalGroup": "eagle",
    "subtype": null,
    "faction": "beasts",
    "size": "large",
    "stage": 4,
    "firstMap": 38,
    "body": {
-    "cost": 1,
+    "cost": 2,
     "wait": 2,
     "attack": 3,
-    "health": 13,
+    "health": 18,
     "dmg": "physical",
     "resist": []
    },
    "skills": [],
    "types": [
-    "Mountain",
-    "Bird",
-    "Raven",
+    "Eagle",
     "Bird"
    ],
    "maps": {
@@ -58558,7 +58556,7 @@
    "source": null,
    "variant": {
     "tier": "elder",
-    "of": "red-billed-chough",
+    "of": "eagle-diver",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
@@ -58567,12 +58565,12 @@
     "rarityStep": 2,
     "eff": {
      "attack": 1.5,
-     "health": 1.86
+     "health": 1.8
     },
-    "N": 27.91,
-    "N2": 135.89,
-    "x1": 22,
-    "x2": 39,
+    "N": 34.17,
+    "N2": 203.68,
+    "x1": 27,
+    "x2": 54,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -58580,10 +58578,10 @@
       "attack": 1.8,
       "health": 2
      },
-     "cost": 1,
+     "cost": 2,
      "wait": 2,
      "attack": 4,
-     "health": 14
+     "health": 19
     },
     "baseSkills": [
      [
@@ -58591,11 +58589,15 @@
       null
      ],
      [
-      "foraging",
+      "pounce",
       2
      ],
      [
-      "herbalist",
+      "swarm",
+      "skill:pounce"
+     ],
+     [
+      "swarmN",
       2
      ]
     ],
@@ -58604,9 +58606,9 @@
     "mapNo": 38
    },
    "why": {
-    "biome": "Chough's ground, later on The Frozen Crown (Map 38)",
-    "family": "from Chough",
-    "faction": "from Chough"
+    "biome": "Eagle Diver's ground, later on The Frozen Crown (Map 38)",
+    "family": "from Eagle Diver",
+    "faction": "from Eagle Diver"
    }
   },
   {

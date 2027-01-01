@@ -91,7 +91,7 @@
    "todayRule": "Pack 1: basic-pack cards whose first map list opens on Maps 0-6 (PACK_MAPS_PER_TIER 7), plus canonical/pack-extras.json \"1\" (empty)",
    "zone": "A",
    "current": {
-    "count": 63,
+    "count": 61,
     "cards": [
      "anhinga-spearbird",
      "anvil-thrush",
@@ -109,7 +109,6 @@
      "courier-pigeon",
      "cypress-root-lurker",
      "diving-bell-spider",
-     "eagle-diver",
      "echidna-quillshot",
      "farm-dog",
      "fiddler-crab-swarm",
@@ -154,7 +153,6 @@
      "swamp-alligator",
      "terrier-pup",
      "truffle-piglet",
-     "warren-scout",
      "water-vole"
     ]
    },
@@ -295,7 +293,7 @@
       "why": "Beaver (Rampart): \"beavers build for the Legion\"; a river builder",
       "budget": {
        "map": 1,
-       "use": 75,
+       "use": 89,
        "verdict": "ok"
       }
      },
@@ -372,7 +370,7 @@
    "todayRule": "Pack 2: first map list on Maps 7-13, plus pack-extras \"2\" (empty)",
    "zone": "B",
    "current": {
-    "count": 69,
+    "count": 68,
     "cards": [
      "alligator-gar",
      "baby-horned-capybara",
@@ -439,7 +437,6 @@
      "stalactite-golem",
      "star-nosed-mole",
      "swamp-rabbit",
-     "swarm-matriarch",
      "trident-caiman",
      "water-shrew",
      "weathervane-swift"
@@ -522,7 +519,7 @@
       "why": "Cave beetle (Carrion): lives off the bat roosts",
       "budget": {
        "map": 8,
-       "use": 73,
+       "use": 81,
        "verdict": "ok"
       }
      },
@@ -1400,7 +1397,7 @@
    "todayRule": "first map list on Maps 21-27; no shop pack sells pool 4, its cards come only from the card drop, the base reward track and raid claims (pool \"basic\"), from Map 21",
    "zone": "D",
    "current": {
-    "count": 94,
+    "count": 98,
     "cards": [
      "acorn-pelter-squirrel",
      "ammonite-fossil",
@@ -1428,6 +1425,7 @@
      "coral-reef-shark",
      "dam-keeper-beaver",
      "dire-wolf-fossil",
+     "eagle-diver",
      "field-mouse",
      "firetail-trickster",
      "fruit-bat-familiar",
@@ -1477,11 +1475,13 @@
      "smoke-raccoon",
      "snow-bunting-archer",
      "snowshoe-hare",
+     "sperm-whale-elder",
      "spitting-spider",
      "squires-mount",
      "static-bat",
      "subterraneaner",
      "sulfur-cinder-moth",
+     "swarm-matriarch",
      "talus-pika",
      "tarantula-hawk",
      "tasmanian-devil",
@@ -1492,6 +1492,7 @@
      "trebuchet-crew",
      "trilobite-fossil",
      "tundra-musk-ox",
+     "warren-scout",
      "whale-shark",
      "wolf-pack-runner",
      "woodpecker-sapper",
@@ -1499,7 +1500,7 @@
     ]
    },
    "inProposedZone": {
-    "count": 228,
+    "count": 232,
     "cards": [
      "acorn-pelter-squirrel",
      "alley-cat",
@@ -1559,6 +1560,7 @@
      "duckling-squadron",
      "dung-beetle",
      "dynamite-packrat",
+     "eagle-diver",
      "elephant",
      "ember-centipede",
      "ember-revenant",
@@ -1690,12 +1692,14 @@
      "snowcock",
      "snowshoe-hare",
      "spectral-tarsier",
+     "sperm-whale-elder",
      "spitting-spider",
      "squires-mount",
      "stag-beetle",
      "static-bat",
      "subterraneaner",
      "sulfur-cinder-moth",
+     "swarm-matriarch",
      "takin",
      "talus-pika",
      "tapir",
@@ -1720,6 +1724,7 @@
      "vampire-bat-nurse",
      "village-miller",
      "voltwing-bat",
+     "warren-scout",
      "webspire-sentinel",
      "whale-shark",
      "wolf-pack-runner",
@@ -1736,7 +1741,7 @@
     "remove": [],
     "note": "Maps 21-27: not tuned now (owner 11-06, BAL17-2: Maps 0-20 only)."
    },
-   "proposedCount": 228
+   "proposedCount": 232
   },
   "otters": {
    "kind": "faction",
@@ -2064,8 +2069,8 @@
    "why": "A rabbit scout (Keen Eye) for your first steps into the wilds",
    "budget": {
     "map": 5,
-    "use": 87,
-    "verdict": "ok"
+    "use": 113,
+    "verdict": "OVER"
    }
   },
   "wins_10": {
@@ -2129,8 +2134,8 @@
    "why": "An eagle (Flying, Pounce) that has seen a whole map",
    "budget": {
     "map": 5,
-    "use": 91,
-    "verdict": "ok"
+    "use": 120,
+    "verdict": "OVER"
    }
   },
   "conquest_maps_5": {
@@ -2269,21 +2274,21 @@
   "sourcesToday": {
    "faction": 85,
    "skirmish-unique": 154,
-   "pack": 396,
+   "pack": 397,
    "base": 24,
    "none": 218,
    "reward": 16,
-   "pack-unique": 26,
+   "pack-unique": 25,
    "starter": 18,
    "special": 29
   },
   "sourcesProposed": {
    "faction": 86,
    "skirmish-unique": 154,
-   "pack": 425,
+   "pack": 429,
    "base": 24,
-   "none": 190,
-   "achievement": 17,
+   "none": 188,
+   "achievement": 15,
    "pack-unique": 20,
    "starter": 18,
    "reward": 3,
@@ -2291,7 +2296,7 @@
   },
   "packCounts": {
    "bronze": {
-    "now": 63,
+    "now": 61,
     "inProposedZone": 62,
     "add": 11,
     "remove": 0,
@@ -2299,7 +2304,7 @@
     "proposed": 72
    },
    "silver": {
-    "now": 69,
+    "now": 68,
     "inProposedZone": 65,
     "add": 8,
     "remove": 4,
@@ -2329,12 +2334,12 @@
     "proposed": 414
    },
    "pack4": {
-    "now": 94,
-    "inProposedZone": 228,
+    "now": 98,
+    "inProposedZone": 232,
     "add": 0,
     "remove": 0,
     "movedIn": 0,
-    "proposed": 228
+    "proposed": 232
    },
    "otters": {
     "now": 35,
@@ -2436,7 +2441,7 @@
     "giant-otter"
    ],
    "onNoList": "161 cards (ids under sources, flag \"unobtainable: on no map list\")",
-   "afterProposal": 190
+   "afterProposal": 188
   },
   "skirmishUniqueInPack": {
    "today": [],
@@ -2535,11 +2540,13 @@
    "note": "starting-deck cards with no other source: the one starting copy is all a player can ever hold",
    "ids": []
   },
-  "unsoldPack4": 94,
+  "unsoldPack4": 98,
   "awaitingSourceInProposal": [],
   "budgetOverInProposal": [
    "gangrenous-leech (bronze, Map 1, 118%)",
-   "crimson-wing-drumcaller (hummingbirds, Map 5, 114%)"
+   "crimson-wing-drumcaller (hummingbirds, Map 5, 114%)",
+   "warren-scout (achievement, Map 5, 113%)",
+   "eagle-diver (achievement, Map 5, 120%)"
   ],
   "proposalNotOrphan": [
    "briarback-hedgehog (bronze: today pack)",
@@ -3301,13 +3308,16 @@
   "eagle-diver": {
    "source": "pack",
    "where": [
-    "pack:bronze",
-    "pack:world1"
+    "pack:pack4",
+    "pack:world1",
+    "list:mpc@28"
    ],
    "proposed": {
-    "source": "achievement",
+    "source": "pack",
     "where": [
-     "achievement:conquest_map"
+     "pack:pack4",
+     "achievement:conquest_map",
+     "list:mpc@28"
     ]
    }
   },
@@ -3874,13 +3884,16 @@
   "warren-scout": {
    "source": "pack",
    "where": [
-    "pack:bronze",
-    "pack:world1"
+    "pack:pack4",
+    "pack:world1",
+    "list:mbs@27"
    ],
    "proposed": {
-    "source": "achievement",
+    "source": "pack",
     "where": [
-     "achievement:conquest_5"
+     "pack:pack4",
+     "achievement:conquest_5",
+     "list:mbs@27"
     ]
    }
   },
@@ -4963,12 +4976,16 @@
   "swarm-matriarch": {
    "source": "pack",
    "where": [
-    "pack:silver",
-    "pack:world1"
+    "pack:pack4",
+    "pack:world1",
+    "list:mdv@29"
    ],
    "proposed": {
-    "source": "none",
-    "where": []
+    "source": "pack",
+    "where": [
+     "pack:pack4",
+     "list:mdv@29"
+    ]
    }
   },
   "feral-tuskboar": {
@@ -8985,13 +9002,18 @@
    ]
   },
   "sperm-whale-elder": {
-   "source": "pack-unique",
+   "source": "pack",
    "where": [
-    "pack:world1"
+    "pack:pack4",
+    "pack:world1",
+    "list:msr@25"
    ],
    "proposed": {
-    "source": "none",
-    "where": []
+    "source": "pack",
+    "where": [
+     "pack:pack4",
+     "list:msr@25"
+    ]
    }
   },
   "thunder-lizard": {
