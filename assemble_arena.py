@@ -844,9 +844,9 @@ if not INLINE:
     # 2027-01-01 (package SOUND3): the music's pieces and renderer, then the recorded sounds with their index: one group file, asked for after the first touch
     _ma, _mb = _app_text.index("// MUSIC2:BEGIN"), _app_text.index("// MUSIC2:END")
     _snd_bank = json.load(open(SCRATCH + "canonical/sound-bank.json", encoding="utf-8"))
-    for _sk in ("takes", "notes"):
+    for _sk in ("takes", "notes", "beds"): # beds: SOUND5, the places' loops
         _sf = ASSETS + "snd/" + _snd_bank[_sk]["file"]; _written.add(_sf)
-        if not os.path.exists(_sf): raise SystemExit("SOUND3: %s is not there (python3 tools/audio/build_bank.py)" % _sf)
+        if not os.path.exists(_sf): raise SystemExit("SOUND3: %s is not there (python3 tools/audio/build_bank.py, build_beds.py)" % _sf)
         _snd_bank[_sk]["file"] += "?v=" + _snd_bank[_sk]["file"].split(".")[1]; _snd_bank[_sk].pop("sources", None)
     _snd_bank.pop("_about", None)
     _snd_text = _app_text[_ma:_mb] + "\n" + open(SCRATCH + "bramblewood-sound3.js", encoding="utf-8").read().replace("/*SOUND-BANK*/{}/*SOUND-BANK-END*/", json.dumps(_snd_bank, separators=(",", ":")), 1)
