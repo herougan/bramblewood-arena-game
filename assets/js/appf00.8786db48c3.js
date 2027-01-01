@@ -1287,6 +1287,11 @@ function beginTutorialStage(stage, opts){
   saveTutorialStage(stage);
   startTutorialMatch(stage, null, opts);
 }
+function applyCloudTutorialCfg(r){
+  if(r.deleted || !r.data || !r.data.cfg) tutorialCfg = Object.assign({}, TUTORIAL_CFG_DEFAULT);
+  else tutorialCfg = Object.assign({}, TUTORIAL_CFG_DEFAULT, r.data.cfg);
+  saveTutorialCfg();
+}
 function tutorialHighlightId(st, pick){
   const cfg = tutorialCfg || {}, set = st >= 2 ? cfg.highlight2 : cfg.highlight1;
   if(set) return set;

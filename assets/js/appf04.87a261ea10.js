@@ -156,6 +156,7 @@ function setDbPill(live, text){
 }
 function dropOverrideRow(id){ delete ovrOnPage[id]; if(id.startsWith('__cfg:')){ applyCloudCfgRow({id, data: null, deleted: true}); return 'cfg'; } cloudOverrideIds.delete(id); delete liveCards[id]; delete liveDeletes[id]; delete liveTombstones[id]; return 'card'; }
 function mapLayoutOf(mapId){ return mapLayoutOverrides[mapId] || mapLayoutFileOf(mapId); }
+function persistMapLayouts(){ try{ localStorage.setItem(MAP_LAYOUT_KEY, JSON.stringify(mapLayoutOverrides)); }catch(e){} }
 async function refreshCloudCardAdmin(){
   const switched = cloudAdminUid !== cloudUserId; if(switched) cloudCardAdmin = false;
   if(!sbClient || !isSignedIn()){ cloudCardAdmin = false; return; }
@@ -746,6 +747,7 @@ function buildTower(){
     blurb:'A tower older than the Peak, built by every creature that ever wanted to be the strongest. Each floor is stronger than the last, and nobody has seen the top.', sequential:true, nodes};
 }
 function c13AdminOn(){ return typeof adminModeEnabled !== 'undefined' && !!adminModeEnabled; }
+function persistNodeEdits(){ try{ localStorage.setItem(NODE_EDITS_KEY, JSON.stringify(nodeEdits)); }catch(e){} }
 function ambushState(){ try{ return JSON.parse(localStorage.getItem(AMBUSH_KEY) || 'null') || {}; }catch(e){ return {}; } }
 function hiddenSkirmishShown(h, progress, st){
   const id = conquestNodeId(h.map, h.node.key), done = (progress.completed||[]).includes(id), r = h.reveal || {};
@@ -1630,6 +1632,12 @@ function expeditionOpen(){ return typeof BramblewoodRogue !== 'undefined' && (lo
 function eng35ExpandDef(d){ const L = eng35Lib(); return L && d ? L.expandDef(d) : d; }
 function pk1OpenMapCards(){ return ensureGroup("admin").then(()=> pk1OpenMapCards.apply(this, arguments)); }
 function ui37Arr(a){ return [...new Set((Array.isArray(a) ? a : []).filter(x=> typeof x === 'string' && x))]; }
+function applyCloudMapPicks(top, r){
+  const localAt = (ui37Picks[top] && ui37Picks[top].localAt) || 0, cloudAt = Date.parse(r.updated_at || '') || 0;
+  if(localAt && localAt > cloudAt){ setTimeout(()=>{ if(cloudCardAdmin) ui37Publish(top); }, 4000); return; }
+  if(r.deleted || !r.data){ const f = ui37FileEntry(top); if(f) ui37Picks[top] = f; else delete ui37Picks[top]; }   else ui37Picks[top] = {yes: ui37Arr(r.data.yes), no: ui37Arr(r.data.no), t: (r.data.targets && typeof r.data.targets === 'object') ? r.data.targets : {}, after: typeof r.data.after === 'string' ? r.data.after : '', localAt: 0};
+  ui37Save(); ui37Notify(); ceRefreshMapChips();
+}
 function sbSkillCost(effects, cfg){
   let t = 0; Object.entries(effects||{}).forEach(([k, v])=>{
     const BB = typeof BramblewoodBudget !== 'undefined' ? BramblewoodBudget : null;
@@ -2269,6 +2277,13 @@ function ui16PitchToGrave(m, tile, ev){
   a.onfinish = ()=>{ landOnce(); fin(); }; setTimeout(fin, T + 2000); };
   if(typeof requestAnimationFrame === 'function') requestAnimationFrame(fly); else setTimeout(fly, 0);
 }
+function dbgJ(kind, data){ try{
+  if(!dbgOn()) return; const m = typeof matchState !== 'undefined' ? matchState : null;
+  if(m && m.players && !m.fxLib && !m.testKit) dbgStart(m); if(!dbgCur) return;
+  const e = [Date.now() - dbgCur.t0, kind, m ? m.round || 0 : 0, dbgPhase(m)]; if(data !== undefined) e.push(data);
+  dbgCur.log.push(e); if(dbgCur.log.length > 4000) dbgCur.log.splice(100, 1000);
+  if(!dbgSaveT) dbgSaveT = setTimeout(dbgSave, 1500);
+}catch(e){} }
 function updateCardHpDisplay(uid){
   try{ const c0 = currentCardByUid(uid), e0 = boardCardEl(uid); if(c0 && e0) e0.classList.toggle('pl1-lethal', pl1PoisonLethal(c0)); }catch(e){}
   const c = currentCardByUid(uid); if(!c) return;

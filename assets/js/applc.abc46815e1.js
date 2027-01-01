@@ -83,7 +83,6 @@ const RAID_GROUND = {goliath:'mabyss', 'the-drowned-colossus':'mabyss', 'the-orc
 const sceneCls = id => SCENE_OF_MAP[id] ? ' scene-' + SCENE_OF_MAP[id] : '';;
 const ART19_REUSE = {mwg:'mp', mbb:'my', mjr:'mk', mif:'m6'};;
 const SPAWN_ONLY_TOOLTIP = "Nest-born — hatched into play by another card, never drafted or bought on its own";;
-const ARCHETYPE_NAMES = Object.values(CARD_ARCHETYPE_MARK).map(x=> x[0]);;
 const SHIELD_MARK = {up:'<path class="mk" d="M10 6.5v8M6 10.5h8"/>', down:'<path class="mk" d="M11.5 2 8 9.5l4 2.5-3 8.5"/>', magic:'<path class="mk fill" d="M10 5.5 14 10.5l-4 5-4-5z"/>'};;
 const PIPS2_ARRIVAL = new Set(['gash', 'prepare', 'excavate', 'unearth'  , 'earthquake', 'rainmaker', 'offspring', 'brood', 'mimic', 'tiny'  ,
   'dart', 'poisonDart', 'iceDart', 'fireDart', 'serratedDart', 'injured'  ]);;
@@ -109,7 +108,6 @@ const SKMAP_PAST = [
 ];;
 const MAP_SPECIAL_SKILL_NAMES = {1: ['Esprit'], 2: ['Loyal'], 5: ['Fencing'], 6: ['Bulwark'], 7: ['Smoke Bomb'], 8: ['Broodmother'], 10: ['Dynamite'], 12: ['Carnage'], 14: ['Trident', 'Octolash'], 16: ['Fortify'], 17: ['Siege'], 22: ['Frost-Bite']  , 46: ['Fletcher']};;
 const SKILL_DETAIL_CARDS = 12;;
-const BOOK_CHAPTERS = [{ch:'sk', icon:'📘', title:()=> TX('ui.book-skills')}, {ch:'st', icon:'🌀', title:()=> TX('ui.codex-statuses')}, {ch:'zn', icon:ZONE_LOOK.teleport.icon, title:()=> TX('ui.zones2-page')}  , {ch:'fx', icon:'🗺️', title:()=> TX('ui.book-field-effects')}, {ch:'pl', icon:'🧭', planned:true, title:()=> TX('ui.codexsk1-title'), sub:()=> TX('ui.codexsk1-sub')}];;
 const MCX_LAST_W1 = 40;;
 const CARD_STATS_FIELDS = [
   {k:'mt', label:'Matches', icon:'🗓️'},
@@ -155,8 +153,6 @@ const RARITY_RING_WORD = {rare:'blue', veryrare:'light blue', superrare:'teal', 
 const DISENCHANT_PCT = {starter:0.25, common:0.25, uncommon:0.55, rare:1.15, veryrare:1.75, superrare:2.4, epic:3.25, heroic:4.1, unique:5.0, legendary:6.2, mythic:7.3, ancient:8.5, divine:10};;
 const FINISH_BONUS = {rainbow:2, pearl:1, nacre:1, cosmos:3, prism:2, hex:2, etched:2, ice:2, reverse:1, gold:3, lattice:2, starlight:1, aurora:3, galaxy:3, molten:3, frost:2, oilslick:2, sakura:2, sparkle:2, scanline:2, old:3};;
 const BASE_CARD_LEVEL_CAP = 4;;
-const FORGE_STEP_DUST = UPGRADE_COSTS.forgeStepDust.slice();;
-const LIMIT_BREAK_COST_MULT = UPGRADE_COSTS.limitBreakCostMult;;
 const FORGE_TIER_KEY = 'bramblewood_forge_tier_v1';;
 const CASTLE_DROP_CHANCE = {skirmish:0.03, elite:0.06, boss:0.10, finalboss:0.10};;
 const BRAMBLE_ORIGINS = [
@@ -213,7 +209,6 @@ const UIP1_SKULL = '<svg viewBox="0 0 100 120" class="uip1-skull" aria-hidden="t
 const UIP1_JUNGLE_MAPS = new Set(['my']);;
 const WANDERER_DISCOUNT = 0.25;;
 const CPU_SMART_KINDS = new Set(['elite','champion','miniboss','subboss','boss','dungeon','worldboss','raidboss','megaraid','finalboss']);;
-const CPU_AI_MAX = typeof AI_LEVEL_MAX === 'number' ? AI_LEVEL_MAX : CPU_AI_KEYS.length - 1;;
 const MAP_CASTLE = {m1:'outskirts-watchtower', mf:'hedgerow-burrow', mb:'tidewall-fort', m2:'drowned-bellhouse', m3:'ashen-bastion', m4:'lantern-warren', m5:'acacia-kraal', m6:'wolfsbane-lodge', m7:'coral-spire', m8:'bog-stilt-house', my:'canopy-bower'  };;
 const CPU_BRAMBLE_PASSIVE = {my:'canopy-bower'};;
 const SHIELD_RULE_MULT = {skirmish:1, elite:1.5, champion:1.5, dungeon:1.5, miniboss:2, subboss:2, boss:3, finalboss:3, worldboss:3, raidboss:3, megaraid:3, tutorial:0};;
@@ -435,12 +430,6 @@ const FXL_ACTION_SETUPS = {
 };;
 const FXL_NUMBER_DEFAULTS = {chainLightning:2, rebuild:2,   vanguard:1, web:2, carrion:2, hoard:1, venomMaster:1, fletcher:1, herbalist:1, shatter:2, ambush:3, penance:3, bloodTithe:2, fireball:15, meteor:20, bloodlust:1, venomous:2, toxin:1, weaken:1, wilting:1, bulldoze:1, tangle:1, strangle:2, invincible:1, invisible:2, poisonGas:2, spitfire:2, slashBurn:3, trap:5, predator:2, nova:3, crystallise:5, cure:2, molting:1, sweep:1};;
 const FXL_LOG_SKIP = new Set(['uid', 'attUid', 'targetUid', 'uids', 'nearUid', 'dogUid', 'placements', 'slot', 'boardSide', 'side', 'targetSide', 'type', 'attDefId', 'targetDefId', 'defId', 'swapUid']);;
-const ADMIN_RESET_LOCAL_KEYS = [
-  'bramblewood_arena_stats', 'bramblewood_arena_rating', 'bramblewood_arena_currencies',
-  'bramblewood_arena_levels', 'bramblewood_arena_unlocked', 'bramblewood_arena_character',
-  'bramblewood_arena_leader', 'bramblewood_arena_deck', 'bramblewood_arena_decks',
-  'bramblewood_arena_active_deck', 'bramblewood_arena_profile', ASYNC_MATCH_KEY, CONQUEST_PROGRESS_KEY, ENERGY_KEY,
-];;
 const ADMINU1_COLS = [
   {k:'name', t:'ui.adminu1-c-name', v:r=> (r.display_name||'').toLowerCase(), h:r=> escapeHtml(r.display_name || TX('ui.adminu1-no-name')) + (r.is_admin ? ' 🛠️' : '')},
   {k:'level', t:'ui.adminu1-c-level', v:r=> adminu1Level(r), h:r=>{ const l = adminu1Level(r); return l == null ? '—' : String(l); }},
@@ -675,7 +664,6 @@ const vfxcLive = {a:[]};;
 const vfxcAt = {a:[]};;
 const vfxcK = n=> fxAtLeast('high') ? n : Math.max(1, Math.round(n*.6));;
 const vfxcDef = id=> (typeof liveCards !== 'undefined' && liveCards[id]) || CARD_DEFS_BASELINE[id] || null;;
-const VFXC_IDS = Object.keys(VFXC_LOOKS);;
 const VFXC_WORDS = [[/poison|envenom/i, '#7bd35a'], [/bleed/i, '#e0554f'], [/stun/i, '#e3a42a'], [/shield|bulwark|armou?r/i, '#6fb4ff'], [/burn|scorch|ablaze/i, '#ff8a3d'], [/freez|frozen|frost|chill/i, '#8fdcff'],
   [/evaded|dodge|\bmiss/i, '#d8dde6'], [/block/i, '#9aa7b8'], [/weaken|feeble|exposed|wither|curse/i, '#b98cff'], [/confus|tipsy|blind|dizz/i, '#e6a0e0']];;
 const vfxcLanes = new Map();;
@@ -686,7 +674,6 @@ const vfxdKinds = new Map();;
 const vfxdT = {t:0};;
 const VFXD_SEEN = new WeakSet();;
 const vfxfFams = new Map();;
-const VFXF_IDS = Object.keys(VFXF_LOOKS);;
 const AV1_CINE_SEEN_KEY = 'bramblewood_cine_seen_v1';;
 const AV1_CINE_FIELD = {hail:'blizzard', thunderstorm:'lightning', landslide:'earthquake', wildfireSweep:'wildfire', ashRain:'eruption', eruption:'eruption', eruptionReset:'eruption'};;
 const MATCH_LOG_PVP_MODES = new Set(['pvp', 'async', 'liveRanked', 'pc']);;

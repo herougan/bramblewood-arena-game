@@ -494,6 +494,12 @@ function isUnattainable(d){
 }
 function applyLevelStatsEditor(){ return ensureGroup("admin").then(()=> applyLevelStatsEditor.apply(this, arguments)); }
 function editorDraftFromForm(){ return ensureGroup("admin").then(()=> editorDraftFromForm.apply(this, arguments)); }
+function ceRefreshMapChips(kind){
+  if(kind === 'status' || typeof editingCard === 'undefined' || !editingCard) return;
+  const box = document.getElementById('ceMapChips'); if(!box || !box.closest('#editorOverlay')) return;
+  const t = document.createElement('template'); let h = cardFirstMapHTML(editingCard).trim(); try{ h = EmojiStyle.htmlBlock(h); }catch(e){}   t.innerHTML = h; const nb = t.content.firstElementChild; if(!nb) return;
+  box.replaceWith(nb); ceBindMapChips(nb);
+}
 function inferMechanicLine(c){
   if(c.mechanicLine) return c.mechanicLine;
   if(c.graceCost || c.prayerReq) return 'grace';
