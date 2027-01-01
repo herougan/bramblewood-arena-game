@@ -27,7 +27,7 @@ async function main(){
   for(const k of keys){ const r = await pg.evaluate(FIRE + "(" + JSON.stringify(list[k].ev) + ")").catch(e=> ({cues: [], looks: ['!' + String(e).slice(0, 80)]})); out[k] = {games: list[k].games, by: list[k].by, cues: r.cues, looks: r.looks}; if(Object.keys(out).length % 40 === 0) console.log(Object.keys(out).length + ' / ' + keys.length); }
   let had = null; if(arg('only')) try{ had = JSON.parse(rd('tests/out/fxgaps/raw.json')); }catch(e){} // --only adds its kinds to the last full run
   if(had) Object.keys(had.moments).forEach(k=>{ if(!out[k]) out[k] = had.moments[k]; });
-  const acts = arg('only') ? (had || {}).acts || {} : await activities(pg); await b.close(); S.srv.close();
+  const acts = arg('only') && !argv.includes('--acts') /* EXLUPUS1 (2027-01-01): --only '^$' --acts takes the activities anew on top of the last full run */ ? (had || {}).acts || {} : await activities(pg); await b.close(); S.srv.close();
   fs.mkdirSync(path.join(ROOT, 'tests/out/fxgaps'), {recursive: true}); fs.writeFileSync(path.join(ROOT, 'tests/out/fxgaps/raw.json'), JSON.stringify({fights: play.fights, games: play.games, cards: play.cards, moments: out, acts}));
   const J = judge({fights: play.fights, games: play.games, cards: play.cards, moments: out, acts}); write(J); print(J);
 }

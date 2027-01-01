@@ -576,7 +576,7 @@ function expFxOf(k){ return {
   forge: {still: 'forgeStrike', at: [[.2, 'forgeHit', 0, false], [.38, 'forgeHit', 1, false], [.56, 'forgeHit', 2, true]], p: [['#ffd36a', .2, 7, 'spark'], ['#ffb347', .38, 8, 'spark'], ['#fff0b0', .56, 13, 'spark']]},
   altar: {still: 'exLight', at: [[.04, 'exRise'], [.56, 'exLight']], gone: [.3, 'exBurn'], p: [['#fff3c4', .56, 12, 'fall']], ash: ['#ff9a3c', .28, 14, 'rise']},
   camp: {still: 'exFlare', at: [[.3, 'exFlare']], by: {rest: [.52, 'moonHowl'], cook: [.5, 'bubble'], drill: [.62, 'exDrum'], tales: [.5, 'pageTurn']}, p: [['#ffcf5a', .3, 14, 'rise'], ['#ff8a3c', .42, 8, 'rise']]},
-  moon: {still: 'exHowl', at: [[.04, 'exRise'], [.44, 'exHowl']], p: [['#8fa3c8', .5, 12, 'spark'], ['#4a5470', .54, 9, 'spark']]},
+  moon: {still: 'moonHowl', at: [[.04, 'exRise'], [.44].concat(typeof Sound3 !== 'undefined' && Sound3.takes.call_wolf && SoundKit.getVoiceVolume() > 0 ? ['creatureCall', 'wolf'] : ['moonHowl'])]  , p: [['#8fa3c8', .5, 12, 'spark'], ['#4a5470', .54, 9, 'spark']]},
   temple: {still: 'exWave', at: [[.1, 'exWave'], [.58, 'exSeat']], p: [['#d9f0e4', .58, 12, 'splash']]}}[k]; }
 function expCuesMake(){ const P = typeof SoundKit !== 'undefined' && SoundKit.prim; if(!P || SoundKit.exDip) return; const {tone, fnoise, sweep} = P;
   Object.entries({
@@ -587,7 +587,6 @@ function expCuesMake(){ const P = typeof SoundKit !== 'undefined' && SoundKit.pr
     exBurn(){ fnoise(.4, .06, {type: 'bandpass', freq: 900, freqEnd: 3200, q: .8, attack: .05, crackle: .12}); sweep(180, 70, .36, 'triangle', .04); },
     exLight(){ [[784, 0], [988, .04], [1319, .08], [1568, .14]].forEach(([f, d])=> tone(f, .36, 'sine', .03, d)); tone(196, .3, 'triangle', .035); },
     exFlare(){ fnoise(.34, .1, {type: 'lowpass', freq: 500, freqEnd: 2200, attack: .09, crackle: .05}); sweep(90, 160, .26, 'triangle', .05); [.14, .22, .31].forEach(d=> fnoise(.02, .06, {type: 'highpass', freq: 2600, attack: .001, delay: d})); },
-    exHowl(){ if(!(typeof barkCall === 'function' && barkCall(expWolfDef()))) SoundKit.moonHowl(); },
     exDrum(){ [0, .1, .2].forEach((d, i)=>{ sweep(150 - i * 6, 80, .1, 'sine', .09, d); fnoise(.03, .04, {type: 'lowpass', freq: 900, attack: .001, delay: d}); }); },
     exWave(){ [0, .13, .26].forEach((d, i)=>{ sweep(98 + i * 24, 70 + i * 18, .16, 'triangle', .07, d); tone(392 * [1, 1.25, 1.5][i], .24, 'sine', .028, d + .02); }); },
     exSeat(){ sweep(130, 58, .18, 'sine', .1); fnoise(.07, .07, {type: 'lowpass', freq: 700, attack: .002}); tone(1176, .3, 'sine', .025, .06); },

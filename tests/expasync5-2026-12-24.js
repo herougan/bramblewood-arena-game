@@ -173,6 +173,7 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
             else if(sc === 'camp') await click('#playSubBody [data-ex="takeopt"]');
             else await click('#playSubBody .btn.ghost[data-ex="choose"]'); }
           continue; }
+        if(sc === 'event'){ await look('event'); const l = pg.locator('#playSubBody .ex-line[data-ex="choose"]'); ok(await l.count() === 2, w + ' px: a meeting on the road: two answers'); await l.nth(1).click(); continue; } // EXLUPUS1 (2027-01-01)
         if(sc === 'ten'){ await look('ten'); await click('#playSubBody .btn.primary[data-ex="choose"]'); continue; }
         ok(false, w + ' px ' + tag + ': an unknown screen ' + sc); return;
       }

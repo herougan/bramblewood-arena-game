@@ -580,4 +580,7 @@
 {"k":"temple:supplyCache","look":"own","sound":"own"},
 {"k":"temple:ambushGround","look":"own","sound":"own"},
 {"k":"temple:warChest","look":"own","sound":"own"},
+{"k":"moon:lupusDebt","look":"own","sound":"own"},
+{"k":"moon:lupusGaunt","look":"own","sound":"own"},
+{"k":"moon:lupusPrey","look":"own","sound":"own"},
 {"k":"camp:rest","look":"own","sound":"own"}]}
