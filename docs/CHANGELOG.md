@@ -1,5 +1,5 @@
 ## 2027-01-01 Package FUN1: late maps a little kinder to decks built for fun
-- **Players, Maps 28, 32, 35, 37, 39, 40:** 27 enemy decks changed, same leaders, same sizes or more cards within the rule; 32-2 and 32-6 each swap one field bonus. Themed decks now win 10% on Map 39 (was 7), 9% on Map 40 (was 6) and 7% on Map 32 (was 3); Maps 35 and 37 gain 1 to 2 points, Map 28 half a point.
+- **Players, Maps 28, 32, 35, 37, 39, 40:** 27 enemy decks changed, same leaders, same sizes; 32-2 and 32-6 each swap one field bonus. Themed decks now win 10% on Map 39 (was 7), 9% on Map 40 (was 6) and 7% on Map 32 (was 3); Maps 35 and 37 gain 1 to 2 points, Map 28 half a point.
 - **Road** (400 fights, seed 730041): Maps 0-40 260 in band, 277 within 10, 0 beyond 20 of 281 (was 264 / 277 / 0).
 - **Tools:** `tools/balroad17/mapsolve.js --fun <weight> --funbase <rows>` solves a map for the reference and the themed decks together; the Fave comparison decks are rebuilt from today's cards.
 
