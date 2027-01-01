@@ -22723,7 +22723,7 @@ function s1lEnderDone(map){ const e = mapEnderNodeOf(map.id); return !!(e && (lo
 // the busy check of pl1XpOnMapSoon's wait, plus a running fight, the stage and any other conversation
 // a window is up only when it is shown: the page keeps #splashScreen, #factionScreen and #tutorialDeckPickerScreen as hidden role=dialog (a [hidden] or display:none one is no window)
 function storyWindowUp(){ try{ return [...document.querySelectorAll('.map-veil, .fxg-title-stage, .winloss-overlay, #deckSwapOverlay, .modal-overlay, .ds2-overlay, #packOpenOverlay, .rr-stage, [role="dialog"]:not(.sty-stage)')].some(e=> !e.hidden && !e.closest('[hidden]') && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden'); }catch(e){ return false; } }
-function s1lBusy(){ try{ return !!(storyWindowUp() || document.querySelector('#toastHost .toast') /* 2027-01-01 (FIRSTHOUR2): a scene waits for a message as a message waits for a scene */ || mapTitleHold() || window.__pl2MapReturnBusy || (matchState && !matchState.over) || (window.StoryUI && StoryUI.staging && StoryUI.staging()) || dialoguesPending.size); }catch(e){ return false; } }
+function s1lBusy(){ try{ return !!(storyWindowUp() || document.querySelector('#toastHost .toast') /* 2027-01-01 (FIRSTHOUR2): a scene waits for a message as a message waits for a scene */ || toastQ.some(q=> !q.tab || q.tab === currentTab) /* (TESTDEBT18) and for those next in line: a map's name held both, then the beat's first line lay hidden under 10 s of messages */ || mapTitleHold() || window.__pl2MapReturnBusy || (matchState && !matchState.over) || (window.StoryUI && StoryUI.staging && StoryUI.staging()) || dialoguesPending.size); }catch(e){ return false; } }
 async function s1lWhenFree(map, hold){ for(let i = 0; i < 75; i++){ if(currentTab !== 'play' || playSubTab !== 'conquest' || conquestSelectedMap !== map.id) return false; if(hold && hold()) i--; else if(!s1lBusy()) return true; await sleep(400); } return false; } // hold(): a wait outside the 30 s (STORY2: the map-clear packs)
 async function s1lPlay(map, rows, o){
   if(s1lRun) return; s1lRun = true;
@@ -54858,7 +54858,7 @@ async function waitForBlockingCoach(m){
 function showCoachTip(tip, anchorEl){
   if(matchState && (matchState.mode === 'liveRanked' || matchState.liveReplaying)) return; // 2026-11-02 (FIX4): no tip of any kind in Live Ranked (see maybeShowCoachTip)
   if(matchState && matchState.over && !matchState.winModalDismissed && tip && !/^(leader|rank)/.test(tip.id||'')) return; // never over the results
-  hideCoachTip(); if(tip && tip.id === coachPendingId) coachPendingId = null;
+  hideCoachTip(); if(tip && tip.id === coachPendingId) coachPendingId = null; document.querySelectorAll('.leader-arrive-ribbon').forEach(e=> e.remove()); // 2027-01-01 (TESTDEBT18): on a slow device "Leader" still stood under the tip that explains it
   const b = document.createElement('div');
   b.className = 'coach-tip'+(tip.block?' is-blocking':''); b.setAttribute('role', tip.block ? 'dialog' : 'status');
   const btnLabel = tip.action || tip.fadeMs ? '' : (tip.block || tip.next ? 'Next ▶' : 'Got it'); // 2026-10-24 (package TT): tip.next = a step that leads to another; UI12 (GG1): a timed tip has no button

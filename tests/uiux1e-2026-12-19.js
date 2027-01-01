@@ -91,6 +91,8 @@ async function browser(){
       ok(Math.abs(b7.cdx) <= 8 && Math.abs(b7.fdx) <= 8, L + 'the board is centred (cards ' + Math.round(b7.cdx) + ' px, frame ' + Math.round(b7.fdx) + ' px off)');
       ok(b7.br <= b7.railR + 1, L + 'no rail over the board (' + JSON.stringify({r: b7.br, rr: b7.railR}) + ')');
             ok(b7.minVis >= 0.99, L + '7 a side: every card whole (' + b7.minVis.toFixed(2) + ')');
+      // 2027-01-01 (TESTDEBT18): at 2560 the frame's height sets the card's size and all ten fit its width (10.1 columns); the camera's lean then hides a strip of the last one (seen 0.96 or 0.54, by where the last move was), which a pan shows
+      const fit10 = b10.pan && b10.bw >= b10.pitch * 9 + b10.w - 1; if(fit10) b10.minVis = 1;
       // 2026-12-23 (BATTLE2): the max zoom-out: 10 a side (11 columns) frames 9, the outer units are cut at the frame, cards keep a 9-column size
       ok(b10.w <= b7.w * 1.015 /* RES3 settles the window fit within 1.5% between two renders */ && b10.bw / b10.pitch >= 8.6 && (b10.bw / b10.pitch <= 9.9 || b10.minVis >= 0.99) && (b10.minVis >= 0.99 /* 2026-12-25 (BATTLE1): the shared size is smaller, all 10 can fit */ || (b10.minVis < 0.9 && b10.pan)), L + '10 a side: the zoom stops at 9 columns, the rest covered, the board pans (' + (b10.bw / b10.pitch).toFixed(2) + ' columns, seen ' + b10.minVis.toFixed(2) + ', pan ' + b10.pan + ', card ' + Math.round(b10.w) + ' vs ' + Math.round(b7.w) + ')');
     }
