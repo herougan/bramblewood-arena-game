@@ -7800,5 +7800,7 @@
  "Set complete": "コンプリート",
  "{n} of them open a {pack} in the Shop.": "{n}個でショップの{pack}を開けられる。",
  "Enough for a {pack}: open it in the Shop.": "{pack}に足りた：ショップで開けよう。",
- "{pack}: trade {token} for it in the Shop": "{pack}：ショップで{token}と交換"
+ "{pack}: trade {token} for it in the Shop": "{pack}：ショップで{token}と交換",
+ "{n} tokens of a clan open its booster: {cards} cards found in no other pack.": "同じ氏族のトークン{n}個でブースターを開封：ほかのパックにはないカード{cards}枚。",
+ "The Burrowing Owl waits in Ambush. Which wolves still stand after the round?": "アナホリフクロウが待ち伏せ。ラウンド後に立っているオオカミは？"
 }

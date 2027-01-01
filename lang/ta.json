@@ -7801,5 +7801,7 @@
  "Set complete": "தொகுப்பு முழுமை",
  "{n} of them open a {pack} in the Shop.": "இவற்றில் {n} கடையில் {pack} ஐத் திறக்கும்.",
  "Enough for a {pack}: open it in the Shop.": "ஒரு {pack} க்குப் போதும்: கடையில் திறக்கவும்.",
- "{pack}: trade {token} for it in the Shop": "{pack}: கடையில் {token} கொடுத்துப் பெறுக"
+ "{pack}: trade {token} for it in the Shop": "{pack}: கடையில் {token} கொடுத்துப் பெறுக",
+ "{n} tokens of a clan open its booster: {cards} cards found in no other pack.": "ஒரு குலத்தின் {n} டோக்கன்கள் அதன் பூஸ்டரைத் திறக்கும்: வேறு எந்தப் பொதியிலும் இல்லாத {cards} அட்டைகள்.",
+ "The Burrowing Owl waits in Ambush. Which wolves still stand after the round?": "வளை ஆந்தை பதுங்கிக் காத்திருக்கிறது. சுற்றுக்குப் பின் எந்த ஓநாய்கள் நிற்கும்?"
 }

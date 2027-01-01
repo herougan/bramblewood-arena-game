@@ -14,6 +14,14 @@
 - **Players:** a hammer strikes an anvil, with sparks, when the Forge is upgraded or a gem is fused. A star drops onto your rank on the results card. Temper looks as before.
 - **Code:** one sheet `art/fx/anim36.png`, CSS `steps()` (`.an36` in the template), `an36Hammer()`. Off at Effects None and with reduced motion; no long task while it plays (headless Chromium, 390). Splash (for the boss arrival), chest and pack frames in `docs/art/art36/`.
 - Refers to: (a) Hearthstone, Balatro · (b) the made thing is shown being made; a reward lands on the result it praises.
+## 2027-01-01 Package DATAFIX1: the new card data after ROAD2 and SUBDROP1
+- **Players:** Swarm shows its number on a card in the hand and the Codex (the Lynx and the Swarm Matriarch 3, the Tunnel Ant 2); the symbol stood alone.
+- **Map 21's puzzle "The wolves come in"** has the Burrowing Owl in Ambush. The Lynx there pounces since ROAD2 and no longer waits in Ambush. Same answer, same reward.
+- **Four booster cards grow a little less** so each level stays inside the budget of the map that gives them. At Level 10: Wound Reaver 3/13 (was 4/12), Colossal Squid 7/26 (8/27), Naked Mole-rat Digger 3/13 with Excavate 2 (2/10 with Excavate 4), Stonecracker Vulture with Arrow 4 (5). Level 1 is as it was.
+- **The Shop's clan shelf** says its cards are "found in no other pack": seven of them are also a puzzle's reward.
+- **Data:** the Lynx and the Swarm Matriarch in the one-key form (`tools/fold_skill_params_2026_11_07.py`); 360 boards before and after play the same. The Pack Editor's suggestions drawn again (no clan card, none of the four theme cards).
+- **Checks that a decision changed** name it in the test: FUN2-1 (vfxf, keywords c / e, eng1202, bal25, ui27, puzzle-core, name1), SUBDROP1-2 (content17, bal25, puzzle-core), ROAD2-1 (bal14). Trap 1's own measure waits for the next balance pass.
+- Refers to: (a) Hearthstone (from memory, not looked up) · (b) a symbol with a strength shows the strength.
 
 ## 2027-01-01 Package ROAD2: four theme cards, zones spread out, 13 fights nearer their target
 - **Players, four cards that reward a theme** (FUN2-1): Sperm Whale Elder 5/15 (Map 25, Tsunami, no longer Huge), Warren Scout 2/10 (27, Kin Rally 2), Lynx 3/10 (28, Pounce 3, +3 Attack for every ally with Pounce), Swarm Matriarch 2/11 (29, Flying, +3 Attack for every ally with Swarm). Decks built for fun win 10.0% on Maps 31-40 (was 7.7).

@@ -7801,5 +7801,7 @@
  "Set complete": "세트 완성",
  "{n} of them open a {pack} in the Shop.": "{n}개를 모으면 상점에서 {pack}를 엽니다.",
  "Enough for a {pack}: open it in the Shop.": "{pack}에 충분합니다: 상점에서 여세요.",
- "{pack}: trade {token} for it in the Shop": "{pack}: 상점에서 {token}(으)로 교환"
+ "{pack}: trade {token} for it in the Shop": "{pack}: 상점에서 {token}(으)로 교환",
+ "{n} tokens of a clan open its booster: {cards} cards found in no other pack.": "한 부족의 토큰 {n}개로 그 부스터를 엽니다: 다른 팩에 없는 카드 {cards}장.",
+ "The Burrowing Owl waits in Ambush. Which wolves still stand after the round?": "굴올빼미가 매복 중. 라운드 후 서 있는 늑대는?"
 }

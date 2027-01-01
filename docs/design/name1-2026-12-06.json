@@ -2795,13 +2795,13 @@
    "status": "kept-pending"
   },
   {
-   "map": 38,
-   "list": "m21/main",
+   "map": 28,
+   "list": "mpc/main",
    "creature": "lynx",
-   "id": "frost-thistle-lynx",
-   "old": "Frost Thistle Lynx",
-   "new": "Frost Thistle Lynx",
-   "status": "kept-pending"
+   "id": "bramblewood-lynx",
+   "old": "Bramblewood Lynx",
+   "new": "Lynx",
+   "status": "kept-real"
   },
   {
    "map": 38,
@@ -3214,6 +3214,15 @@
    "new": "Salp",
    "status": "kept-real",
    "why": "2026-12-10 (RDTEST): the redesign placed it on Map 15"
+  },
+  {
+   "map": 25,
+   "list": "msr/main",
+   "creature": "sperm whale",
+   "id": "sperm-whale-elder",
+   "old": "Sperm Whale Elder",
+   "new": "Sperm Whale Elder",
+   "status": "kept-pending"
   }
  ],
  "laterCards": [

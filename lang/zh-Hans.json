@@ -7800,5 +7800,7 @@
  "Set complete": "已集齐",
  "{n} of them open a {pack} in the Shop.": "集齐{n}枚可在商店开启{pack}。",
  "Enough for a {pack}: open it in the Shop.": "已够开启{pack}：去商店打开吧。",
- "{pack}: trade {token} for it in the Shop": "{pack}：在商店用{token}兑换"
+ "{pack}: trade {token} for it in the Shop": "{pack}：在商店用{token}兑换",
+ "{n} tokens of a clan open its booster: {cards} cards found in no other pack.": "同一氏族的{n}枚信物可开启其补充包：{cards}张其他卡包没有的卡牌。",
+ "The Burrowing Owl waits in Ambush. Which wolves still stand after the round?": "穴小鸮在伏击。回合结束后哪些狼还站着？"
 }
