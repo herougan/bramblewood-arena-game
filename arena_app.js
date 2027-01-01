@@ -2403,7 +2403,8 @@ Object.assign(SKILL_ICON, {skitter:'🐾'});
 ACTION_DEFS.push({key:'layTile', get label(){ return TX('ui.tiles1-act-lay'); }, fields:['tileKind', 'amount', 'tileLife', 'who'], whoOptions:['enemy', 'self'], get desc(){ return TX('ui.tiles1-act-lay-desc'); }}); // TILES1-CORE (2026-12-13): Lay Tile {kind} N
 // ZONES2 (2027-01-01): the zone skills and Disarm. ZONE_SK mirrors the engine's ZONE_SKILLS ([tile, where it is laid]; tests/zones1 compares them); a name, an icon
 // and a line come from the tile's kind, so one table names everything about a zone. ZONE_LOOK: icon, colour, and good (+) or bad (-) for who stands there.
-const ZONE_LOOK = {healing:{icon:'⛲', c:'#2f9e62', good:1}, cleansing:{icon:'🛁', c:'#2b9fc4', good:1}, armoured:{icon:'🛖', c:'#8a6a3c', good:1}, sharpening:{icon:'🪒', c:'#c2410c', good:1}, power:{icon:'💡', c:'#caa000', good:1}, mist:{icon:'🌁', c:'#7f93a8', good:1},
+// 2027-01-01 (TESTDEBT19): four icons swapped for ones the bundled emoji sets hold
+const ZONE_LOOK = {healing:{icon:'⛲', c:'#2f9e62', good:1}, cleansing:{icon:'🧼', c:'#2b9fc4', good:1}, armoured:{icon:'🛖', c:'#8a6a3c', good:1}, sharpening:{icon:'🔺', c:'#c2410c', good:1}, power:{icon:'💡', c:'#caa000', good:1}, mist:{icon:'🌁', c:'#7f93a8', good:1},
   fragile:{icon:'🫖', c:'#b08968'}, weak:{icon:'🥱', c:'#8d7aa8'}, spikes:{icon:'🧷', c:'#a31621'}, acidSlime:{icon:'🧴', c:'#7a9a01'}, web:{icon:'🕷️', c:'#6b6880'}, powder:{icon:'🧂', c:'#b59b00'}, putrid:{icon:'🪰', c:'#4d7c0f'}, bounty:{icon:'🪧', c:'#a16207'},
   curse:{icon:'🎃', c:'#6d28d9'}, sun:{icon:'🌤️', c:'#e0a100', good:0}, shade:{icon:'🌒', c:'#37487a', good:0}, puddle:{icon:'☔', c:'#3b82c4', good:0}, teleport:{icon:'🚪', c:'#0f8a8a', good:0}};
 const ZONE_SK = {zoneHealing:['healing', 'own'], zoneCleansing:['cleansing', 'own'], zoneArmoured:['armoured', 'own'], zoneSharpening:['sharpening', 'own'], zoneFragile:['fragile', 'foe'], zoneWeak:['weak', 'foe'],
@@ -2422,7 +2423,7 @@ Object.keys(ZONE_SK).forEach(k=>{ const kind = ZONE_SK[k][0];
     desc:(v, n, e)=> zoneLine(k, v, e), get:e=> e[k] ? [String(e[k + 'Life'] || 3), numOr(e[k], zoneN0(kind))] : undefined,
     apply:(e, vals)=>{ const l = String(Array.isArray(vals) ? vals[0] : 3), n = Math.round(Number(Array.isArray(vals) ? vals[1] : vals)) || 0; if(!(n > 0)) return; e[k] = n; if(l !== '3') e[k + 'Life'] = Number(l) || l; }}); });
 PASSIVE_DEFS.push({key:'defuse', category:'passive', label:TX('ui.zones1-disarm'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.zones2-disarm', {n: numOr(v, 1), s: numOr(v, 1) === 1 ? '' : 's'}), get:e=> e.defuse ? numOr(e.defuse, 1) : undefined});
-Object.keys(ZONE_SK).forEach(k=>{ const z = ZONE_LOOK[ZONE_SK[k][0]]; SKILL_ICON[k] = z ? z.icon : ({zonePoison:'🛢️', zoneFire:'🪔', zoneMud:'🐖', zoneSpores:'🪷', zoneWater:'🚿'})[k]; });
+Object.keys(ZONE_SK).forEach(k=>{ const z = ZONE_LOOK[ZONE_SK[k][0]]; SKILL_ICON[k] = z ? z.icon : ({zonePoison:'🛢️', zoneFire:'🪔', zoneMud:'🟫', zoneSpores:'🪷', zoneWater:'🛶'})[k]; });
 SKILL_ICON.defuse = '✂️';
 ACTION_DEFS.push({key:'defuse', get label(){ return TX('ui.zones1-disarm'); }, fields:['amount'], get desc(){ return TX('ui.zones1-disarm-desc'); }}); // ZONES1 (2027-01-01): Disarm N
 ACTION_DEFS.push({key:'grantFastForward', get label(){ return TX('ui.eng23-act-ff'); }, fields:['amount', 'who', 'sub'], subOptions:['adjacent', 'random', 'all'], get desc(){ return TX('ui.eng23-act-ff-desc'); }});
