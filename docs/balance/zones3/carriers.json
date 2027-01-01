@@ -118,7 +118,6 @@
  "pangolin-roller": {
   "effects": {
    "zoneTeleport": {
-    "v": true,
     "life": 3
    }
   },
@@ -129,7 +128,6 @@
   "health": -2,
   "effects": {
    "zoneTeleport": {
-    "v": true,
     "life": 3
    }
   },
