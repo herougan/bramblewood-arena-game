@@ -2966,6 +2966,8 @@ function showMapVeil(host, map, layer){
   setTimeout(lift, 1800);
 }
 function settingsOutsideTap(e){ const t = e.target; if(!SETTINGS_OPEN.size || (t && t.nodeType === 1 && (!t.isConnected || t.closest('.settings-wrap, [data-real="settingsBtnHud"]')))) return; if(performance.now() - settingsChangedAt < 800) return; closeAnyOpenSettingsPanel(); }
+function arriveCall(uid, d){ const m = matchState, now = Date.now(); if(!m || !d || voiceLinesMode() === 'off') return false; if(arriveCalls.match !== m){ arriveCalls.match = m; arriveCalls.seen = new Set(); }
+  if(arriveCalls.seen.has(d.id) || now - arriveCalls.at < 900 || now < barkBusyUntil) return false; const el = boardCardEl(uid); let ok = false; SoundKit.at(el, ()=>{ ok = barkCall(d); }); if(ok){ arriveCalls.seen.add(d.id); arriveCalls.at = now; } return ok; }
 function rankState(kind, s){
   s = s || rankLoad(); const RK = BramblewoodRank; if(s[kind]) return RK.ensureSeason(s[kind], rankMonth());
   const st = RK.newState(kind, rankMonth()); if(kind === 'collection' && myRating !== RANK_MEAN) st.placement.prior = {mu: Math.max(50, Math.min(600, rankFromRating(myRating))), sd: RK.config().placement.returnSd};

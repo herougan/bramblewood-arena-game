@@ -10752,7 +10752,7 @@ function barkIdleHover(el){
   const text = lines[Math.floor(Math.random()*lines.length)].slice(0, BARK_MAX_LEN);
   showSpeechBubble(el, text, 'is-bark' + (/^\s*\*/.test(text) ? ' is-sound' : ''), {hold:BARK_HOLD_S});
   barkBusyUntil = now + BARK_SHOW_MS;
-  try{ SoundKit.barkBabble(text, barkVoiceFor(d)); }catch(e){}
+  try{ barkSay(text, barkVoiceFor(d), d); }catch(e){}
   return true;
 }
 function mountDragGhost(ghost, srcEl){

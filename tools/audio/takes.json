@@ -1,5 +1,5 @@
 {
- "_about": "SOUND3 (2027-01-01): which recordings make each cue's takes (tools/audio/build_bank.py). A layer is [file, dB, {at: s, rate: >1 higher, dur: s, fade: s, hp / lp: Hz, in: fade-in s, from: s}]. for: the SoundKit cues that play the set; was: the made cue whose level it takes (docs/design/sound3-2027-01-01.md); gain: dB on top; syn: how much of the made sound stays under it (0 none); room: send to the shared room; spread: random pitch. hitS / hitM / hitL / hitHQ are hitAt by damage.",
+ "_about": "SOUND3 and SOUND5 (2027-01-01): which recordings make each cue's takes (tools/audio/build_bank.py). A layer is [file, dB, {at: s, rate: >1 higher, dur: s, fade: s, hp / lp: Hz, in: fade-in s, from: s}]. for: the SoundKit cues that play the set (call_<family>: a creature's voice, CALL_OF in bramblewood-sound3.js); was: the made cue whose level it takes (docs/design/sound3-2027-01-01.md); gain: dB on top; syn: how much of the made sound stays under it (0 none); room: send to the shared room; spread: random pitch. hitS / hitM / hitL / hitHQ are hitAt by damage. Files starting G:, S: or N: are in tools/audio/sources.json with their author, page and licence.",
  "alias": {
   "cas": "K:Casino Audio/Audio",
   "imp": "K:Impact Sounds/Audio",
@@ -101,7 +101,7 @@
   "trigger": {"was": "trigger", "syn": 0, "room": 0.22, "spread": 0.004, "for": ["trigger", "trigRise"], "takes": [
    [["chime/sus_A4_r01_main.wav", 0, {"rate": 1.0, "at": 0, "dur": 0.4, "fade": 0.30000000000000004}], ["chime/sus_E5_r01_main.wav", -5, {"rate": 1.0, "at": 0.06, "dur": 0.34, "fade": 0.255}]],
    [["chime/sus_F#4_r01_main.wav", 0, {"rate": 1.0595, "at": 0, "dur": 0.4, "fade": 0.30000000000000004}], ["chime/sus_D5_r01_main.wav", -5, {"rate": 1.0, "at": 0.06, "dur": 0.34, "fade": 0.255}]]]},
-  "gold": {"was": "gold", "syn": 0, "room": 0.15, "spread": 0.04, "takes": [
+  "gold": {"was": "gold", "syn": 0, "room": 0.15, "spread": 0.04, "for": ["gold", "coin", "zoneBounty"], "takes": [
    [["rpg/handleCoins2.ogg", 0], ["bells/HB_2.wav", -14, {"dur": 0.3, "fade": 0.2}]],
    [["rpg/handleCoins.ogg", 0, {"from": 0.13, "dur": 0.3, "fade": 0.12}], ["bells/HB_1.wav", -15, {"dur": 0.3, "fade": 0.2, "at": 0.03}]],
    [["rpg/handleCoins.ogg", 0, {"from": 0.38, "dur": 0.3, "fade": 0.12, "in": 0.01}], ["cas/chipsStack1.ogg", -8]]]},
@@ -122,11 +122,11 @@
    [["clave/Claves1_Hit_v3_rr1_Mid.wav", 0, {"dur": 0.05, "fade": 0.03}], ["clave/Claves1_Hit_v2_rr1_Mid.wav", -2, {"at": 0.06, "dur": 0.05, "fade": 0.03, "rate": 1.05}], ["clave/Claves1_Hit_v3_rr1_Mid.wav", -1, {"at": 0.118, "dur": 0.08, "fade": 0.06, "rate": 0.97}]],
    [["wood/wood_click_ff.wav", 0, {"dur": 0.05, "fade": 0.03, "rate": 1.3}], ["wood/wood_click_f_rr1.wav", -2, {"at": 0.055, "dur": 0.05, "fade": 0.03, "rate": 1.36}], ["wood/wood_click_f_rr2.wav", -1, {"at": 0.12, "dur": 0.08, "fade": 0.06, "rate": 1.26}]],
    [["clave/Claves2_Hit_v2_rr1_Mid.wav", -1, {"dur": 0.05, "fade": 0.03, "rate": 0.9}], ["clave/Claves2_Hit_v3_rr1_Mid.wav", 0, {"at": 0.065, "dur": 0.05, "fade": 0.03, "rate": 0.88}], ["clave/Claves1_Hit_v3_rr1_Mid.wav", -3, {"at": 0.12, "dur": 0.08, "fade": 0.06}]]]},
-  "swiftZip": {"was": "swiftZip", "syn": 0, "room": 0.08, "spread": 0.06, "takes": [
+  "swiftZip": {"was": "swiftZip", "syn": 0, "room": 0.08, "spread": 0.06, "for": ["swiftZip", "quick"], "takes": [
    [["woosh/woosh4.ogg", -3, {"rate": 1.5}], ["rpg/drawKnife1.ogg", 0, {"dur": 0.16, "rate": 1.1}]],
    [["woosh/woosh8.ogg", -3, {"rate": 1.45}], ["rpg/clothBelt2.ogg", -1, {"dur": 0.14}]],
    [["woosh/woosh5.ogg", -3, {"rate": 1.6}], ["cas/cardSlide7.ogg", 0, {"from": 0.1, "dur": 0.16, "hp": 1500, "in": 0.02}]]]},
-  "flySwoop": {"was": "flySwoop", "syn": 0, "room": 0.12, "spread": 0.06, "takes": [
+  "flySwoop": {"was": "flySwoop", "syn": 0, "room": 0.12, "spread": 0.06, "for": ["flySwoop", "pounceLeap"], "takes": [
    [["woosh/woosh3.ogg", 0], ["rpg/cloth2.ogg", -3, {"at": 0.02}], ["rpg/cloth4.ogg", -5, {"at": 0.13, "dur": 0.14}]],
    [["woosh/woosh6.ogg", 0], ["rpg/cloth1.ogg", -3, {"dur": 0.25}], ["rpg/cloth4.ogg", -6, {"at": 0.15, "dur": 0.12, "rate": 1.1}]],
    [["woosh/woosh3.ogg", 0, {"rate": 0.88}], ["rpg/cloth2.ogg", -4, {"rate": 1.12}], ["rpg/cloth3.ogg", -5, {"at": 0.12, "dur": 0.16}]]]},
@@ -206,6 +206,199 @@
    [["water/sinkWater4.ogg", 0, {"from": 0.2, "dur": 0.42, "fade": 0.3, "in": 0.02}], ["water/drip2.ogg", -13, {"at": 0.22}]]]},
   "tideLap": {"was": "splash", "syn": 0, "room": 0.12, "spread": 0.06, "takes": [
    [["water/sinkWater3.ogg", 0, {"from": 0.15, "dur": 0.5, "fade": 0.35, "in": 0.1, "lp": 2600, "hp": 180}]],
-   [["water/sinkWater2.ogg", 0, {"from": 0.5, "dur": 0.5, "fade": 0.35, "in": 0.1, "lp": 2600, "hp": 180}]]]}
+   [["water/sinkWater2.ogg", 0, {"from": 0.5, "dur": 0.5, "fade": 0.35, "in": 0.1, "lp": 2600, "hp": 180}]]]},
+  "call_bird": {"was": "play", "syn": 0, "room": 0.16, "spread": 0.05, "win": 1, "gain": 2, "takes": [
+   [["G:bird-chirping-sounds/birdchirping071414.wav", 0, {"from": 1.99, "dur": 0.54, "fade": 0.08, "in": 0.006, "hp": 900}]],
+   [["S:855901.mp3", 0, {"from": 2.05, "dur": 0.64, "fade": 0.08, "in": 0.006, "hp": 900}]],
+   [["S:85402.mp3", 0, {"from": 0.51, "dur": 0.72, "fade": 0.08, "in": 0.006, "hp": 900}]]]},
+  "call_hummer": {"was": "play", "syn": 0, "room": 0.16, "spread": 0.05, "win": 1, "gain": 1, "takes": [
+   [["G:baby-animals-sounds-pack/baby-animals_0/Peeps.ogg", 0, {"from": 0.05, "dur": 0.62, "fade": 0.08, "in": 0.006, "rate": 1.2, "hp": 1500}], ["rpg/cloth4.ogg", -10, {"dur": 0.25, "rate": 1.5}]],
+   [["G:birdcricketfrog-and-mosquito-sounds/birdsCrickets/birdsCrickets/bird.wav", 0, {"from": 0.05, "dur": 0.38, "fade": 0.08, "in": 0.006, "hp": 1800}], ["rpg/cloth2.ogg", -9, {"dur": 0.3, "rate": 1.5}]],
+   [["S:519105.mp3", 0, {"from": 0.21, "dur": 0.26, "fade": 0.08, "in": 0.006, "rate": 1.35, "hp": 1500}], ["rpg/cloth1.ogg", -10, {"dur": 0.3, "rate": 1.5}]]]},
+  "call_raptor": {"was": "play", "syn": 0, "room": 0.16, "spread": 0.05, "win": 1, "gain": 2, "takes": [
+   [["S:875513.mp3", 0, {"from": 3.47, "dur": 0.68, "fade": 0.08, "in": 0.006, "hp": 900}]],
+   [["S:683743.mp3", 0, {"from": 3.89, "dur": 0.56, "fade": 0.08, "in": 0.006, "hp": 900}]],
+   [["S:582183.mp3", 0, {"from": 3.67, "dur": 0.56, "fade": 0.08, "in": 0.006, "hp": 900}]]]},
+  "call_owl": {"was": "play", "syn": 0, "room": 0.16, "spread": 0.05, "win": 1, "gain": 2, "takes": [
+   [["S:558397.mp3", 0, {"from": 1.35, "dur": 1.22, "fade": 0.08, "in": 0.006, "lp": 2500}]],
+   [["S:593603.mp3", 0, {"from": 0.73, "dur": 0.42, "fade": 0.08, "in": 0.006, "lp": 2500}]],
+   [["S:465697.mp3", 0, {"from": 0.21, "dur": 1.02, "fade": 0.08, "in": 0.006, "lp": 3000}]]]},
+  "call_duck": {"was": "play", "syn": 0, "room": 0.16, "spread": 0.05, "win": 1, "gain": 2, "takes": [
+   [["S:547601.mp3", 0, {"from": 0.01, "dur": 0.44, "fade": 0.08, "in": 0.006}]],
+   [["S:805297.mp3", 0, {"from": 0.11, "dur": 0.44, "fade": 0.08, "in": 0.006}]],
+   [["S:456770.mp3", 0, {"from": 3.19, "dur": 0.32, "fade": 0.08, "in": 0.006, "hp": 300}]]]},
+  "call_gull": {"was": "play", "syn": 0, "room": 0.16, "spread": 0.05, "win": 1, "gain": 2, "takes": [
+   [["G:solo-seagull-sound-effects/Seagull Ambient 6.wav", 0, {"from": 0.27, "dur": 0.52, "fade": 0.08, "in": 0.006, "hp": 500}]],
+   [["G:solo-seagull-sound-effects/Seagull Ambient 4.wav", 0, {"from": 0.09, "dur": 0.72, "fade": 0.08, "in": 0.006, "hp": 500}]]]},
+  "call_frog": {"was": "play", "syn": 0, "room": 0.16, "spread": 0.05, "win": 1, "gain": 2, "takes": [
+   [["G:frog-croaks/croak_01_0.mp3", 0, {"from": 0.01, "dur": 0.4, "fade": 0.08, "in": 0.006}]],
+   [["G:ribbit-frog-sounds/ribbit_02.mp3", 0, {"from": 0.01, "dur": 0.42, "fade": 0.08, "in": 0.006}]],
+   [["G:frog-croaks/croak_04.mp3", 0, {"from": 0.01, "dur": 0.34, "fade": 0.08, "in": 0.006}]]]},
+  "call_insect": {"was": "play", "syn": 0, "room": 0.16, "spread": 0.05, "win": 1, "gain": 0, "takes": [
+   [["G:grasshopper/grasshopper/grasshopper.flac", 0, {"from": 1.09, "dur": 0.52, "fade": 0.08, "in": 0.006, "lp": 9000}]],
+   [["G:swamp-environment-audio/swamp_sounds/cricket_1.ogg", 0, {"from": 3.23, "dur": 0.54, "fade": 0.08, "in": 0.006}]],
+   [["G:80-cc0-creature-sfx/80-CC0-creature-SFX_0/bug_04.ogg", 0, {"from": 0.03, "dur": 0.32, "fade": 0.08, "in": 0.006}]]]},
+  "call_dog": {"was": "play", "syn": 0, "room": 0.16, "spread": 0.05, "win": 1, "gain": 2, "takes": [
+   [["G:dog-sounds/dog/Dog/Dog Bark.wav", 0, {"from": 0.05, "dur": 0.26, "fade": 0.08, "in": 0.006}]],
+   [["G:dog-sounds/dog/Dog/Dog Bark 3.wav", 0, {"from": 0.03, "dur": 0.22, "fade": 0.08, "in": 0.006}]],
+   [["G:dog-barking-mono/dog_barking_mono.wav", 0, {"from": 0, "dur": 0.8, "fade": 0.08, "in": 0.006}]]]},
+  "call_cat": {"was": "play", "syn": 0, "room": 0.16, "spread": 0.05, "win": 1, "gain": 2, "takes": [
+   [["S:110011.mp3", 0, {"from": 0.17, "dur": 0.97, "fade": 0.08, "in": 0.006}]],
+   [["S:682082.mp3", 0, {"from": 0.07, "dur": 0.78, "fade": 0.08, "in": 0.006}]],
+   [["S:146963.mp3", 0, {"from": 0.37, "dur": 0.72, "fade": 0.08, "in": 0.006, "hp": 300}]]]},
+  "call_bigcat": {"was": "play", "syn": 0, "room": 0.16, "spread": 0.05, "win": 1, "gain": 4, "takes": [
+   [["S:567803.mp3", 0, {"from": 0.85, "dur": 0.77, "fade": 0.08, "in": 0.006}]],
+   [["S:811790.mp3", 0, {"from": 0, "dur": 0.64, "fade": 0.08, "in": 0.006}]],
+   [["S:611721.mp3", 0, {"from": 0.07, "dur": 1.12, "fade": 0.08, "in": 0.006}]]]},
+  "call_bear": {"was": "play", "syn": 0, "room": 0.16, "spread": 0.05, "win": 1, "gain": 4, "for": ["call_bear", "growl", "rageRoar", "berserkTone", "glareGrowl"], "takes": [
+   [["G:bear-growls/bear/flac/bear_01.flac", 0, {"from": 0.05, "dur": 0.94, "fade": 0.08, "in": 0.006}]],
+   [["G:bear-growls/bear/flac/bear_02.flac", 0, {"from": 0.05, "dur": 1.02, "fade": 0.08, "in": 0.006}]]]},
+  "call_rodent": {"was": "play", "syn": 0, "room": 0.16, "spread": 0.05, "win": 1, "gain": 1, "takes": [
+   [["S:536753.mp3", 0, {"from": 0.09, "dur": 0.54, "fade": 0.08, "in": 0.006, "hp": 900}]],
+   [["S:463789.mp3", 0, {"from": 0.91, "dur": 0.52, "fade": 0.08, "in": 0.006, "hp": 900}]],
+   [["S:435708.mp3", 0, {"from": 1.63, "dur": 0.54, "fade": 0.08, "in": 0.006, "hp": 900}]]]},
+  "call_chitter": {"was": "play", "syn": 0, "room": 0.16, "spread": 0.05, "win": 1, "gain": 1, "takes": [
+   [["S:828793.mp3", 0, {"from": 3.57, "dur": 0.57, "fade": 0.08, "in": 0.006, "hp": 500}]],
+   [["S:717839.mp3", 0, {"from": 2.65, "dur": 0.52, "fade": 0.08, "in": 0.006, "hp": 500}]],
+   [["S:640994.mp3", 0, {"from": 1.09, "dur": 0.44, "fade": 0.08, "in": 0.006, "hp": 500}]]]},
+  "call_boar": {"was": "play", "syn": 0, "room": 0.16, "spread": 0.05, "win": 1, "gain": 2, "takes": [
+   [["S:442905.mp3", 0, {"from": 0.07, "dur": 0.52, "fade": 0.08, "in": 0.006}]],
+   [["S:442906.mp3", 0, {"from": 0.11, "dur": 0.56, "fade": 0.08, "in": 0.006}]],
+   [["S:233186.mp3", 0, {"from": 0.09, "dur": 0.32, "fade": 0.08, "in": 0.006}]]]},
+  "call_bovine": {"was": "play", "syn": 0, "room": 0.16, "spread": 0.05, "win": 1, "gain": 2, "takes": [
+   [["G:baby-animals-sounds-pack/baby-animals_0/Moo.ogg", 0, {"from": 0.23, "dur": 1.02, "fade": 0.08, "in": 0.006}]],
+   [["S:476850.mp3", 0, {"from": 0.05, "dur": 0.44, "fade": 0.08, "in": 0.006}]],
+   [["S:401636.mp3", 0, {"from": 0, "dur": 0.62, "fade": 0.08, "in": 0.006}]]]},
+  "call_horse": {"was": "play", "syn": 0, "room": 0.16, "spread": 0.05, "win": 1, "gain": 2, "takes": [
+   [["S:521246.mp3", 0, {"from": 0.41, "dur": 1.02, "fade": 0.08, "in": 0.006}]],
+   [["S:475483.mp3", 0, {"from": 0, "dur": 0.5, "fade": 0.08, "in": 0.006}]]]},
+  "call_bleat": {"was": "play", "syn": 0, "room": 0.16, "spread": 0.05, "win": 1, "gain": 2, "takes": [
+   [["G:sheep-baa/sheep_baa.flac", 0, {"from": 0.11, "dur": 0.57, "fade": 0.08, "in": 0.006}]],
+   [["S:691476.mp3", 0, {"from": 0.05, "dur": 0.66, "fade": 0.08, "in": 0.006}]]]},
+  "call_elephant": {"was": "play", "syn": 0, "room": 0.16, "spread": 0.05, "win": 1, "gain": 4, "takes": [
+   [["S:854137.mp3", 0, {"from": 0.05, "dur": 0.62, "fade": 0.08, "in": 0.006}]],
+   [["S:663855.mp3", 0, {"from": 1.57, "dur": 1.02, "fade": 0.08, "in": 0.006}]]]},
+  "call_bat": {"was": "play", "syn": 0, "room": 0.16, "spread": 0.05, "win": 1, "gain": 0, "takes": [
+   [["G:bat-screeches/bat/flac/bat_03.flac", 0, {"from": 0.03, "dur": 0.77, "fade": 0.08, "in": 0.006, "hp": 1200}]],
+   [["G:bat-screeches/bat/flac/bat_01.flac", 0, {"from": 0.09, "dur": 0.62, "fade": 0.08, "in": 0.006, "hp": 1200}]]]},
+  "call_snake": {"was": "play", "syn": 0, "room": 0.16, "spread": 0.05, "win": 1, "gain": 1, "takes": [
+   [["S:553374.mp3", 0, {"from": 0.65, "dur": 0.77, "fade": 0.08, "in": 0.006, "hp": 500}]],
+   [["S:343927.mp3", 0, {"from": 0.17, "dur": 0.42, "fade": 0.08, "in": 0.006, "hp": 500}]]]},
+  "call_fish": {"was": "play", "syn": 0, "room": 0.16, "spread": 0.05, "win": 1, "gain": 1, "takes": [
+   [["G:bubble-sound-effects/bubbles-single1.wav", 0, {"from": 0.01, "dur": 0.3, "fade": 0.08, "in": 0.006}], ["G:40-cc0-water-splash-slime-sfx/water-splash-slime-sfx/bubble_02.ogg", -3, {"at": 0.16}]],
+   [["G:bubble-sound-effects/bubbles-single3.wav", 0, {"from": 0.01, "dur": 0.38, "fade": 0.08, "in": 0.006}]],
+   [["G:40-cc0-water-splash-slime-sfx/water-splash-slime-sfx/splash_10.ogg", 0, {"from": 0.01, "dur": 0.22, "fade": 0.08, "in": 0.006}], ["G:bubble-sound-effects/bubbles-single2.wav", -5, {"at": 0.1}]]]},
+  "call_seal": {"was": "play", "syn": 0, "room": 0.16, "spread": 0.05, "win": 1, "gain": 2, "takes": [
+   [["S:499564.mp3", 0, {"from": 5.11, "dur": 0.92, "fade": 0.08, "in": 0.006}]],
+   [["S:499564.mp3", 0, {"from": 2.49, "dur": 0.46, "fade": 0.08, "in": 0.006}]]]},
+  "call_whale": {"was": "play", "syn": 0, "room": 0.16, "spread": 0.05, "win": 1, "gain": 2, "takes": [
+   [["S:161691.mp3", 0, {"from": 1.63, "dur": 0.72, "fade": 0.08, "in": 0.006, "hp": 400}]],
+   [["S:684188.mp3", 0, {"from": 0.29, "dur": 1.42, "fade": 0.08, "in": 0.006}]]]},
+  "call_monkey": {"was": "play", "syn": 0, "room": 0.16, "spread": 0.05, "win": 1, "gain": 2, "takes": [
+   [["S:397054.mp3", 0, {"from": 0.19, "dur": 0.6, "fade": 0.08, "in": 0.006}]],
+   [["S:59834.mp3", 0, {"from": 0, "dur": 0.52, "fade": 0.08, "in": 0.006}]]]},
+  "call_dragon": {"was": "play", "syn": 0, "room": 0.16, "spread": 0.05, "win": 1, "gain": 4, "takes": [
+   [["G:growl/growl_0.flac", 0, {"from": 0.04, "dur": 1.2, "fade": 0.2, "rate": 0.82}], ["G:monster-or-beast-sounds/monsters_or_beasts/Monsters or Beasts/Beast Growl 3.wav", -3, {"from": 0.02, "dur": 1.2, "fade": 0.3}]],
+   [["G:growl/growl_0.flac", 0, {"from": 0.03, "dur": 1.12, "fade": 0.08, "in": 0.006}]]]},
+  "ice": {"was": "iceShatter", "syn": 0, "room": 0.2, "spread": 0.04, "win": 1, "for": ["iceShatter", "iceCrack", "iceFall", "boltIce"], "takes": [
+   [["G:ice-breakingshattering/IceShatters_0/IceShatters/LedasLuzta4.ogg", 0, {"from": 0.04, "dur": 0.52, "fade": 0.08, "in": 0.006}]],
+   [["G:ice-breakingshattering/IceShatters_0/IceShatters/LedasLuzta5.ogg", 0, {"from": 0.09, "dur": 0.62, "fade": 0.08, "in": 0.006}]],
+   [["G:ice-breakingshattering/IceShatters_0/IceShatters/LedasLuzta33.ogg", 0, {"from": 0.05, "dur": 0.47, "fade": 0.08, "in": 0.006}]]]},
+  "freezeChime": {"was": "freezeChime", "syn": 0.5, "room": 0.25, "spread": 0.04, "win": 1, "for": ["freezeChime", "frostNip"], "takes": [
+   [["G:ice-spells/icespells/coldsnap.wav", 0, {"from": 0, "dur": 0.44, "fade": 0.08, "in": 0.006}]],
+   [["G:ice-spells/icespells/ice.wav", 0, {"from": 0.05, "dur": 0.48, "fade": 0.08, "in": 0.006}]],
+   [["G:75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_glass_falling_03.ogg", 0, {"from": 0.01, "dur": 0.47, "fade": 0.08, "in": 0.006, "rate": 1.1}]]]},
+  "wolfHowl": {"was": "play", "syn": 0, "room": 0.4, "spread": 0.03, "win": 1, "gain": 2, "for": ["wolfHowl", "moonHowl", "howlRing", "call_wolf"], "takes": [
+   [["S:399186.mp3", 0, {"from": 0.41, "dur": 1.92, "fade": 0.5, "in": 0.006}]],
+   [["S:369589.mp3", 0, {"from": 0.39, "dur": 2.02, "fade": 0.6, "in": 0.006}]],
+   [["N:freesound/wolf_howl-1.mp3", 0, {"from": 0.95, "dur": 1.82, "fade": 0.5, "in": 0.006}]]]},
+  "nightSwell": {"was": "nightSwell", "syn": 0.4, "room": 0.3, "spread": 0.04, "win": 1, "takes": [
+   [["G:cricket-sounds/cricketsounds090613.wav", -9, {"from": 2.0, "dur": 1.9, "in": 0.3, "fade": 0.6}], ["S:558397.mp3", -2, {"from": 2.1, "dur": 1.0, "at": 0.45, "fade": 0.1, "lp": 2500}]],
+   [["G:cricket-sounds/cricketsounds090613.wav", -9, {"from": 8.0, "dur": 1.9, "in": 0.3, "fade": 0.6}], ["S:593603.mp3", -2, {"from": 1.64, "dur": 1.0, "at": 0.5, "fade": 0.1, "lp": 2500}]]]},
+  "rainPatter": {"was": "rainPatter", "syn": 0, "room": 0.12, "spread": 0.04, "win": 1, "gain": 2, "takes": [
+   [["G:rain-loopable/Rain OGG/3.ogg", 0, {"from": 6, "dur": 0.8, "in": 0.15, "fade": 0.4}]],
+   [["G:rain-loopable/Rain OGG/3.ogg", 0, {"from": 19, "dur": 0.8, "in": 0.15, "fade": 0.4}]]]},
+  "swarmBuzz": {"was": "swarmBuzz", "syn": 0, "room": 0.12, "spread": 0.04, "win": 1, "for": ["swarmBuzz", "call_bee", "buzz"], "takes": [
+   [["G:swamp-environment-audio/swamp_sounds/fly_3.ogg", 0, {"from": 3.4, "dur": 0.5, "in": 0.06, "fade": 0.2}]],
+   [["S:481647.mp3", 0, {"from": 0.5, "dur": 0.55, "in": 0.06, "fade": 0.2, "hp": 150}]],
+   [["S:582683.mp3", 0, {"from": 2.33, "dur": 0.36, "fade": 0.08, "in": 0.006, "hp": 150}]]]},
+  "crab": {"was": "crabClack", "syn": 0, "room": 0.1, "spread": 0.04, "win": 1, "for": ["crabClack", "crabSnip", "call_crab"], "takes": [
+   [["G:bones-rattle/bones_rattle/2.ogg", 0], ["G:bones-rattle/bones_rattle/5.ogg", -2, {"at": 0.075}]],
+   [["G:bones-rattle/bones_rattle/3.ogg", 0], ["G:bones-rattle/bones_rattle/8.ogg", -2, {"at": 0.085}]],
+   [["G:bones-rattle/bones_rattle/1.ogg", 0], ["G:bones-rattle/bones_rattle/0.ogg", -1, {"at": 0.07}]]]},
+  "wetPlip": {"was": "waterPlop", "syn": 0, "room": 0.12, "spread": 0.07, "win": 1, "for": ["wetPlip", "waterPlop", "drip", "bubble"], "takes": [
+   [["G:object-dropping-into-water-0/water_drops_1.ogg", 0, {"from": 0.41, "dur": 0.28, "fade": 0.08, "in": 0.006}]],
+   [["G:object-dropping-into-water-0/water_drops_1.ogg", 0, {"from": 3.69, "dur": 0.28, "fade": 0.08, "in": 0.006}]],
+   [["G:object-dropping-into-water-0/water_drops_1.ogg", 0, {"from": 5.21, "dur": 0.28, "fade": 0.08, "in": 0.006}]]]},
+  "sea": {"was": "fieldWater", "syn": 0, "room": 0.12, "spread": 0.04, "win": 1, "gain": 1, "for": ["fieldWater", "seaSurge"], "takes": [
+   [["G:beach-ocean-waves/wave_03_cc0-18363__jasinski__alkaibeach.flac", 0, {"from": 0.06, "dur": 1.3, "fade": 0.6, "in": 0.1}]],
+   [["G:beach-ocean-waves/wave_02_cc0-18363__jasinski__alkaibeach.flac", 0, {"from": 0.04, "dur": 1.3, "fade": 0.6, "in": 0.1}]]]},
+  "fire": {"was": "fireIgnite", "syn": 0, "room": 0.12, "spread": 0.04, "win": 1, "gain": 3, "for": ["fireIgnite", "igniteWhoosh", "flameUp", "heatKindle", "boltFire"], "takes": [
+   [["N:freesound/matchstick-2.mp3", 0, {"from": 0.01, "dur": 0.52, "fade": 0.08, "in": 0.006, "hp": 300}], ["G:fireball-1/105016__julien-matthey__jm-fx-fireball-01.wav", -3, {"from": 0.3, "dur": 0.7, "fade": 0.4, "in": 0.05}]],
+   [["G:fireball-1/105016__julien-matthey__jm-fx-fireball-01.wav", 0, {"from": 0.3, "dur": 0.7, "fade": 0.35, "rate": 1.15}], ["G:fire-crackling/fire-1.wav", -4, {"from": 0.6, "dur": 0.6, "fade": 0.3, "hp": 500, "at": 0.1}]],
+   [["G:catching-fire/flame_0.ogg", 0, {"from": 0.08, "dur": 0.4, "fade": 0.2}], ["N:freesound/matchstick-3.mp3", -3, {"from": 0.66, "dur": 0.55, "fade": 0.3}]]]},
+  "crackle": {"was": "burn", "syn": 0, "room": 0.12, "spread": 0.04, "win": 1, "gain": 3, "for": ["burn", "emberPat", "burnCrackle", "fieldHeat", "burnAway", "burnAway2"], "takes": [
+   [["G:fire-crackling/fire-1.wav", 0, {"from": 0.1, "dur": 0.8, "hp": 500, "fade": 0.4, "in": 0.03}]],
+   [["G:fireplace-sound-loop/fire.wav", 0, {"from": 1.0, "dur": 0.8, "hp": 600, "fade": 0.4, "in": 0.03}]]]},
+  "wind": {"was": "windGust", "syn": 0, "room": 0.12, "spread": 0.04, "win": 1, "gain": 1, "for": ["windGust", "fieldWind", "crossPuff"], "takes": [
+   [["G:short-wind-sound/short wind sound.wav", 0, {"from": 0.1, "dur": 1.2, "fade": 0.6, "in": 0.15}]],
+   [["G:wind/wind/wind/Wind3.ogg", 0, {"from": 0.26, "dur": 1.1, "fade": 0.5, "in": 0.15}]]]},
+  "cold": {"was": "fieldCold", "syn": 0, "room": 0.12, "spread": 0.04, "win": 1, "gain": -1, "takes": [
+   [["G:storm-arwen-2022/storm_arwen_2022.flac", 0, {"from": 9.2, "dur": 1.2, "fade": 0.6, "in": 0.2, "hp": 150}], ["G:75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_glass_falling_02.ogg", -14, {"at": 0.3, "dur": 0.5, "rate": 1.2}]],
+   [["G:storm-arwen-2022/storm_arwen_2022.flac", 0, {"from": 20.4, "dur": 1.2, "fade": 0.6, "in": 0.2, "hp": 150}], ["G:75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_glass_falling_04.ogg", -15, {"at": 0.45, "dur": 0.5, "rate": 1.2}]]]},
+  "quake": {"was": "earthquakeTone", "syn": 0.3, "room": 0.2, "spread": 0.04, "win": 1, "gain": -3, "for": ["earthquakeTone", "fieldStone", "bulldozeRumble", "landslideRumble"], "takes": [
+   [["G:cave-in/cave_in_-_starninjas_0.ogg", 0, {"from": 1.0, "dur": 1.2, "fade": 0.5}], ["G:earthquake-and-open-sesame/shake.flac", -3, {"from": 0.2, "dur": 1.2, "fade": 0.6, "lp": 400}]],
+   [["G:80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/stones_03.ogg", 0, {"dur": 0.8}], ["G:earthquake-and-open-sesame/shake.flac", -1, {"from": 2.0, "dur": 1.2, "fade": 0.6, "lp": 400}], ["G:75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_rock_falling_03.ogg", -4, {"at": 0.3}]]]},
+  "chain": {"was": "cageSlam", "syn": 0, "room": 0.2, "spread": 0.04, "win": 1, "for": ["cageSlam", "chainBreak"], "takes": [
+   [["G:iron-door/iron_door_0.ogg", 0, {"dur": 0.55}], ["G:80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/chain_03.ogg", -5, {"at": 0.1, "lp": 9000}]],
+   [["G:100-cc0-sfx/100-CC0-SFX_0/metal_03.ogg", -2, {"dur": 0.5}], ["G:80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/chain_01.ogg", -4, {"at": 0.06, "lp": 9000}]],
+   [["G:chain-winch-sounds/winch/winch - Marker #7.wav", 0, {"from": 0.12, "dur": 0.6, "fade": 0.2}]]]},
+  "munch": {"was": "berryMunch", "syn": 0, "room": 0.12, "spread": 0.04, "win": 1, "for": ["berryMunch", "gorgeGulp"], "takes": [
+   [["G:7-eating-crunches/crunch_-_tito/crunch.4.ogg", 0, {"from": 0.11, "dur": 0.32, "fade": 0.08, "in": 0.006}]],
+   [["G:7-eating-crunches/crunch_-_tito/crunch.6.ogg", 0, {"from": 0.15, "dur": 0.48, "fade": 0.08, "in": 0.006}]],
+   [["G:crunch-sounds-cucumber/crunch_4_0.ogg", 0, {"from": 0.01, "dur": 0.48, "fade": 0.08, "in": 0.006}]]]},
+  "leaves": {"was": "bushRustle", "syn": 0, "room": 0.12, "spread": 0.04, "win": 1, "gain": 3, "for": ["bushRustle", "branchRustle", "leafSwirl", "climbScuff", "call_leaf"], "takes": [
+   [["G:20-rustles-dry-leaves/qubodup-rustle/rustle/rustle09.flac", 0, {"from": 0.01, "dur": 0.42, "fade": 0.08, "in": 0.006}]],
+   [["G:20-rustles-dry-leaves/qubodup-rustle/rustle/rustle20.flac", 0, {"from": 0.01, "dur": 0.52, "fade": 0.08, "in": 0.006}]],
+   [["G:20-rustles-dry-leaves/qubodup-rustle/rustle/rustle05.flac", 0, {"from": 0.05, "dur": 0.52, "fade": 0.08, "in": 0.006}]]]},
+  "slam": {"was": "leaderSlam", "syn": 0.3, "room": 0.2, "spread": 0.04, "win": 1, "gain": 2, "for": ["leaderSlam", "thud", "mightyThud", "stampRumble", "stoneThump"], "takes": [
+   [["G:100-cc0-sfx/100-CC0-SFX_0/slam_02.ogg", 0], ["bass/BDrumNew_hit_v5_rr1_Sum.wav", -3, {"dur": 0.6, "fade": 0.35}]],
+   [["G:100-cc0-sfx/100-CC0-SFX_0/slam_03.ogg", 0], ["bass/BDrumNew_hit_v5_rr2_Sum.wav", -3, {"dur": 0.6, "fade": 0.35}]],
+   [["G:5-break-crunch-impacts/independent_nu_ljudbank-break_crunch_impact/impcrunch/impactcrunch04.mp3.flac", 0, {"from": 0.1, "dur": 0.45}], ["bass/BDrumNew_hit_v5_rr1_Sum.wav", -3, {"dur": 0.6, "fade": 0.35, "rate": 0.93}]]]},
+  "mud": {"was": "mudSplat", "syn": 0, "room": 0.12, "spread": 0.04, "win": 1, "takes": [
+   [["G:25-cc0-mud-sfx/25-CC0-mud-sfx/mud_01.ogg", 0, {"from": 0.08}]],
+   [["G:25-cc0-mud-sfx/25-CC0-mud-sfx/mud_04.ogg", 0, {"dur": 0.5}]],
+   [["G:25-cc0-mud-sfx/25-CC0-mud-sfx/mud_08.ogg", 0]]]},
+  "thunder": {"was": "thunder", "syn": 0.25, "room": 0.2, "spread": 0.04, "win": 1, "gain": 3, "takes": [
+   [["G:100-cc0-sfx-2/sfx_100_v2/sfx100v2_thunder_01.ogg", 0, {"from": 0.72, "dur": 2.0, "fade": 1.0}]],
+   [["G:rain-long-thunder/rain-thunder.ogg", 0, {"from": 21.6, "dur": 2.2, "fade": 1.0, "in": 0.05, "lp": 3000}]]]},
+  "boss": {"was": "bossRumble", "syn": 0.35, "room": 0.3, "spread": 0.04, "win": 1, "gain": -1, "for": ["bossRumble", "bossSting", "suddenDeathSting"], "takes": [
+   [["S:347126.mp3", 0, {"dur": 0.5}], ["S:347126.mp3", -1, {"dur": 0.5, "at": 0.34, "rate": 0.94}], ["S:213096.mp3", -5, {"at": 0.34, "dur": 1.4, "fade": 0.9}], ["G:earthquake-and-open-sesame/shake.flac", -6, {"dur": 1.5, "fade": 0.8, "lp": 300}]],
+   [["S:577408.mp3", 0, {"dur": 0.5}], ["S:577408.mp3", 0, {"dur": 0.6, "at": 0.4, "rate": 0.9}], ["S:213096.mp3", -5, {"at": 0.4, "dur": 1.4, "fade": 0.9, "rate": 0.9}], ["G:cave-in/cave_in_-_starninjas_0.ogg", -10, {"from": 1.0, "dur": 1.3, "at": 0.3, "fade": 0.7}]]]},
+  "zoneGood": {"was": "zoneGood", "syn": 0, "room": 0.2, "spread": 0.02, "win": 1, "gain": 2, "takes": [
+   [["glock/glock_medium_G5.wav", 0, {"dur": 0.6, "fade": 0.4}], ["G:20-rustles-dry-leaves/qubodup-rustle/rustle/rustle10.flac", -8]],
+   [["glock/glock_medium_C6.wav", 0, {"dur": 0.6, "fade": 0.4}], ["G:20-rustles-dry-leaves/qubodup-rustle/rustle/rustle15.flac", -8, {"from": 0.17, "dur": 0.3}]]]},
+  "zoneBad": {"was": "zoneBad", "syn": 0, "room": 0.12, "spread": 0.04, "win": 1, "gain": 3, "takes": [
+   [["G:75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_wood_breaking_03.ogg", 0], ["G:25-cc0-mud-sfx/25-CC0-mud-sfx/mud_06.ogg", -4]],
+   [["G:75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_wood_breaking_04.ogg", 0], ["G:25-cc0-mud-sfx/25-CC0-mud-sfx/mud_03.ogg", -5, {"dur": 0.3}]]]},
+  "zoneMove": {"was": "zoneMove", "syn": 0, "room": 0.12, "spread": 0.04, "win": 1, "gain": 3, "takes": [
+   [["woosh/woosh3.ogg", 0, {"dur": 0.35}], ["G:40-cc0-water-splash-slime-sfx/water-splash-slime-sfx/splash_15.ogg", -7, {"at": 0.05, "dur": 0.35}]],
+   [["woosh/woosh4.ogg", 0, {"dur": 0.35}], ["G:20-rustles-dry-leaves/qubodup-rustle/rustle/rustle12.flac", -7, {"dur": 0.4}]]]},
+  "zoneCurse": {"was": "zoneCurse", "syn": 0.3, "room": 0.3, "spread": 0.04, "win": 1, "takes": [
+   [["G:100-cc0-sfx/100-CC0-SFX_0/gong_02.ogg", 0, {"dur": 0.9, "fade": 0.6, "rate": 0.8}], ["G:wind/wind/wind/Wind3.ogg", -5, {"from": 0.3, "dur": 0.8, "fade": 0.4, "in": 0.1}]],
+   [["G:100-cc0-sfx/100-CC0-SFX_0/gong_02.ogg", 0, {"dur": 0.9, "fade": 0.6, "rate": 0.68}], ["G:short-wind-sound/short wind sound.wav", -5, {"from": 0.5, "dur": 0.8, "fade": 0.4, "in": 0.1}]]]},
+  "victory": {"was": "victory", "syn": 1, "room": 0.2, "spread": 0.01, "win": 1, "gain": -7, "takes": [
+   [["G:cheers-0/cheers_1.ogg", 0, {"from": 0.26, "dur": 1.5, "fade": 0.6}], ["G:applause-in-a-large-hall-or-church/applause-clapping-church-crowd-immersive.wav", -3, {"from": 3.5, "dur": 2.0, "fade": 1.0, "in": 0.3}]],
+   [["G:cheers-0/cheers_1.ogg", 0, {"from": 0.26, "dur": 1.5, "fade": 0.6, "rate": 0.94}], ["G:applause-in-a-large-hall-or-church/applause-clapping-church-crowd-immersive.wav", -3, {"from": 7.5, "dur": 2.0, "fade": 1.0, "in": 0.3}]]]},
+  "unlock": {"was": "unlock", "syn": 0, "room": 0.12, "spread": 0.04, "win": 1, "for": ["unlock", "lockBreak"], "takes": [
+   [["G:100-cc0-sfx-2/sfx_100_v2/sfx100v2_lock_open_01.ogg", 0]],
+   [["G:100-cc0-sfx/100-CC0-SFX_0/key_open_01.ogg", 0], ["G:door-lock-sounds/DoorLockSounds/DoorLockSounds/DoorOpen.wav", -3, {"from": 0.2, "dur": 0.3, "at": 0.12}]]]},
+  "shellCrack": {"was": "shellCrackTone", "syn": 0, "room": 0.12, "spread": 0.04, "win": 1, "for": ["shellCrackTone", "shellCrack"], "takes": [
+   [["G:5-break-crunch-impacts/independent_nu_ljudbank-break_crunch_impact/impcrunch/impactcrunch01.mp3.flac", 0, {"from": 0.07, "dur": 0.47, "fade": 0.08, "in": 0.006}]],
+   [["G:5-break-crunch-impacts/independent_nu_ljudbank-break_crunch_impact/impcrunch/impactcrunch03.mp3.flac", 0, {"from": 0.09, "dur": 0.52, "fade": 0.08, "in": 0.006}]]]},
+  "crowCaw": {"was": "play", "syn": 0, "room": 0.2, "spread": 0.04, "win": 1, "gain": 2, "for": ["crowCaw", "carrionCaw", "call_crow"], "takes": [
+   [["S:741366.mp3", 0, {"from": 0.63, "dur": 0.32, "fade": 0.08, "in": 0.006}]],
+   [["S:75162.mp3", 0, {"from": 0.07, "dur": 0.72, "fade": 0.08, "in": 0.006}]],
+   [["G:crow-caw/crow_caw.wav", 0, {"from": 0.03, "dur": 0.34, "fade": 0.08, "in": 0.006}]]]}
  }
 }

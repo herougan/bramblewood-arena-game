@@ -3,7 +3,8 @@
   assets/snd/takes.<hash>.mp3   the cues' takes (tools/audio/takes.json says which recordings make each one)
   assets/snd/notes.<hash>.mp3   the instruments the music plays (NOTES below)
   canonical/sound-bank.json     where each take / note starts, how long it is, its root and loop: read by assemble_arena.py
-Sources, CC0 1.0 only (licenses/): VCSL and VSCO-2-CE (github.com/sgossner), Kenney's Casino, Impact, RPG and Foley packs. They are cloned to a folder outside the repository:
+Sources, CC0 1.0 only (licenses/, sources.json): VCSL and VSCO-2-CE (github.com/sgossner), Kenney's Casino, Impact, RPG and Foley packs, OpenGameArt and Freesound recordings (SOUND5). fetch_sources.py gets those of the takes:
+  python3 -I tools/audio/fetch_sources.py --src /tmp/s3 && node tools/audio/old_cues.js /tmp/s3/old
   python3 tools/audio/build_bank.py --src /tmp/s3 [--only takes|notes] [--out DIR]     (docs/design/sound3-2027-01-01.md has the clone commands)
 Both files start with a click at 50 ms: MP3 decoders add a lead-in that differs between browsers, so the page finds the click and counts every place from it."""
 import sys, os, json, subprocess, hashlib, math, glob
@@ -13,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 SRC, OUT, ONLY = arg('--src', '/tmp/s3'), arg('--out', ROOT + '/assets/snd'), arg('--only')
 OLD = arg('--old', SRC + '/old') # node tools/audio/old_cues.js <dir>
-LIB = {'V': SRC + '/VCSL/', 'O': SRC + '/VSCO-2-CE/', 'K': SRC + '/mir/TokenTale-The-Elemental-Saga/game_asset_s/Audio/'}
+LIB = {'V': SRC + '/VCSL/', 'O': SRC + '/VSCO-2-CE/', 'K': SRC + '/mir/TokenTale-The-Elemental-Saga/game_asset_s/Audio/', 'G': SRC + '/G/', 'S': SRC + '/S/', 'N': SRC + '/N/'} # G, S, N: 2027-01-01 (SOUND5), listed in sources.json
 CLICK_AT, HEAD, GAP = 0.05, 0.2, 0.05
 db = lambda x: 10 ** (x / 20)
 
@@ -31,6 +32,9 @@ def aweight(f):
     f2 = f * f; return 12194 ** 2 * f2 * f2 / ((f2 + 20.6 ** 2) * np.sqrt((f2 + 107.7 ** 2) * (f2 + 737.9 ** 2)) * (f2 + 12194 ** 2)) * 1.2589
 def loud(x, sr):  # A-weighted energy (a short sound's loudness follows its energy over the ear's 200 ms or so)
     X = np.abs(np.fft.rfft(x)) ** 2; f = np.fft.rfftfreq(len(x), 1 / sr); return math.sqrt((X * aweight(f) ** 2).sum() * 2 / len(x) / sr / .2)
+
+def loud_win(x, sr):  # 2027-01-01 (SOUND5): the loudest 200 ms; over its whole energy a two-second howl came out 10 dB under the short sound it stands for
+    w, h = int(.2 * sr), int(.05 * sr); return max(loud(np.pad(x[a:a + w], (0, max(0, w - len(x[a:a + w])))), sr) for a in range(0, max(1, len(x) - w + h), h))
 
 def write(name, items, sr, kbps, extra):
     """items: [(key, samples)] -> one mp3 with the sync click, and [[key, start s, length s]]"""
@@ -114,13 +118,13 @@ def notes():
 
 # ---- the cues' takes: takes.json, {cue: {"was": level to match, "gain": dB on top, "takes": [[layer, ...], ...]}}; a layer = [file, dB, {at, rate, dur, fade, hp, lp, from}]
 def takes():
-    sr, T, items, out, used = 44100, json.load(open(ROOT + '/tools/audio/takes.json')), [], {}, set()
+    sr, T, items, out, used = 32000, json.load(open(ROOT + '/tools/audio/takes.json')), [], {}, set() # 2027-01-01 (SOUND5): 32 kHz at 56 kbps (was 44.1 at 80): a third less to send and to keep in memory for twice as many takes
     for cue, c in T['cues'].items():
-        rows = []
+        rows, L = [], loud_win if c.get('win') else loud
         for layers in c['takes']:
             parts = []
             for l in layers:
-                f, g, o = l[0], l[1] if len(l) > 1 else 0, l[2] if len(l) > 2 else {}; f = T['alias'].get(f.split('/')[0], f.split('/')[0]) + '/' + f.split('/', 1)[1] if '/' in f else f
+                f, g, o = l[0], l[1] if len(l) > 1 else 0, l[2] if len(l) > 2 else {}; f = T['alias'][f.split('/')[0]] + '/' + f.split('/', 1)[1] if f.split('/')[0] in T['alias'] else f
                 x = load(LIB[f[0]] + f[2:], sr); used.add(f)
                 x = x[max(0, onset(x, o.get('on', .05)) - int(.0015 * sr)):] if 'from' not in o else x[int(o['from'] * sr):]
                 if 'rate' in o: x = resample(x, o['rate'])
@@ -133,15 +137,15 @@ def takes():
             for a, x in parts: y[a:a + len(x)] += x
             y = filt(y, sr, 'highpass', 30); pk = np.abs(y).max(); n = 16; y[:n] *= np.arange(n) / n
             w = int(.01 * sr); e = np.convolve(np.abs(y), np.ones(w) / w, 'same'); end = np.flatnonzero(e > e.max() * .012)[-1] + 1; y = fade_out(y[:end], sr, .03) # what is left of the room's noise after the sound goes
-            y *= .07 / loud(y, sr); t = .6; o_ = np.abs(y) > t; y[o_] = np.sign(y[o_]) * (t + .37 * np.tanh((np.abs(y[o_]) - t) / .37)) # its takes equally loud, the spikes rounded off instead of the whole take turned down
-            items.append((cue, y)); rows.append(loud(y, sr))
-        old = np.fromfile(OLD + '/' + c['was'] + '.f32', np.float32).astype(np.float64); L0 = loud(old, sr); pk = max(np.abs(y).max() for k, y in items if k == cue)
+            y *= .07 / L(y, sr); t = .6; o_ = np.abs(y) > t; y[o_] = np.sign(y[o_]) * (t + .37 * np.tanh((np.abs(y[o_]) - t) / .37)) # its takes equally loud, the spikes rounded off instead of the whole take turned down
+            items.append((cue, y)); rows.append(L(y, sr))
+        old = np.fromfile(OLD + '/' + c['was'] + '.f32', np.float32).astype(np.float64); L0 = L(old, 44100); pk = max(np.abs(y).max() for k, y in items if k == cue)
         want = L0 / float(np.mean(rows)) * db(c.get('gain', 0)); g = min(want, .5 / pk) # matched to the made cue's loudness, its peak kept under -6 dBFS
         out[cue] = {'gain': round(g, 4), 'syn': c.get('syn', 0), 'room': c.get('room', .1), 'spread': c.get('spread', .03)}
         for k in ('for', 'delay'):
             if k in c: out[cue][k] = c[k]
         print('  %-14s %d takes %.2f s  gain %.3f%s' % (cue, len(c['takes']), np.mean([len(y) for k, y in items if k == cue]) / sr, g, '  peak-capped by %.1f dB' % (20 * math.log10(want / g)) if g < want * .97 else ''))
-    meta, idx = write('takes', items, sr, int(arg('--tk', 80)), {}); cues = {}
+    meta, idx = write('takes', items, sr, int(arg('--tk', 56)), {}); cues = {}
     for key, s, d in idx: cues.setdefault(key, []).append([s, d])
     meta['cues'] = {k: dict(out[k], t=v) for k, v in cues.items()}; meta['sources'] = sorted(used); return meta
 
