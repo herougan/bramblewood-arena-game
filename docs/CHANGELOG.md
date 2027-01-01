@@ -1,6 +1,6 @@
 ## 2027-01-01 Package BPRO2: harder strongest decks on Maps 0-40
 - **Players, N-SK fights:** the map's strongest decks (BPRO) are searched in the fight itself now, against a player with a leader and levels; 96 of 120 searched decks changed. The Map reference wins 32% against a map's first BPRO deck (was 40%), the ladder players 31% against all of them (was 38%). Same rules: the map's own cards, 6 different, 4 copies, Level 1.
-- **Not solved:** the 15% cap holds on 8 of 31 maps, as before; the lists of Maps 4, 12, 24 and 20-B give no deck that holds the reference under 50%.
+- **Not solved:** the 15% cap holds on 8 of 31 maps, as before; on Maps 0, 4, 6, 8, 12, 24 and 20-B the reference still wins over half against the best of them.
 - **Tools:** `tools/opt/bpro_fight_2027_01_01.js` (make / run / take); `bpro2_2026_10_31.js apply` has no 50% line for runs scored in the fight. PRO marks renewed (`pro-ease-bpro2.json.gz`, 40 games a pairing).
 
 ## 2027-01-01 Package FUN1: late maps a little kinder to decks built for fun
