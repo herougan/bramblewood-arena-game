@@ -6616,6 +6616,9 @@ PROGRESS_KEYS.push(EXP_TUT_KEY);; PROGRESS_MERGE_KEYS[EXP_TUT_KEY] = (a, b)=>{ c
   return JSON.stringify({seen: Object.assign({}, x.seen, y.seen), off: x.off || y.off ? 1 : 0}); };;
 const CD1_BOSS_MS = 1400;;
 const BOSS_MET = new Set(), BOSS_FORM_MS = {mini:1100, short:600};;
+const BOSS_ART = new Map();;
+const BOSS_GROUND = {water:'water', reef:'water', beach:'sand', desert:'sand', savanna:'sand', swamp:'swamp', tundra:'snow', alpine:'snow', frostfire:'snow', volcano:'lava', forge:'lava', forest:'leaves', meadow:'leaves', mist:'leaves', fungal:'leaves', night:'leaves', cave:'rock', crystal:'rock', castle:'rock', dungeon:'rock'};;
+const bossDropOpts = (node, form)=> ({ground: bossGroundOf(node), level: fxLevel(), speed: 1, size: form === 'mini' ? .8 : 1, ms: form === 'mini' ? 600 : 760});;
 const RV2_SIDE_CLASS = {mp:'delve', mg:'delve', mz:'challenge', mj:'delve', mq:'challenge', ms:'challenge', mv:'challenge', mn:'delve', my:'delve', mpd:'delve', me:'challenge', mx:'boss', mo:'challenge', mi:'challenge', m9:'delve'};;
 const RV2_SIDE_UNIQUE = {delve: 3, challenge: 1, ask: 2, boss: 5};;
 const RV_FLIPS_KEY = 'bw_rv_flips_v2';; try{ localStorage.removeItem('bw_rv_flips_v1'); }catch(e){};

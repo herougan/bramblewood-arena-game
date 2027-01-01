@@ -5662,7 +5662,8 @@ function cd1BossLife(card, ms){
   return end;
 }
 function bossForm(node){ const m = typeof matchState !== 'undefined' && matchState, k = ((m && m.conquestNode && m.conquestNode.mapId) || '') + ':' + (node.key || node.name); if(BOSS_MET.has(k)) return 'short'; BOSS_MET.add(k); return node.kind === 'miniboss' ? 'mini' : ''; }
-function bossWhenFree(node, lair, m, n){ if(!m || matchState !== m || m.over) return; if(storyWindowUp() || document.querySelector('.vs-opener, .vs-screen')){ if((n || 0) < 20) setTimeout(()=> bossWhenFree(node, lair, m, (n || 0) + 1), 300); return; } bossEntrance(node, lair); }
+function bossWhenFree(node, lair, m, n, art){ if(!m || matchState !== m || m.over) return; if(storyWindowUp() || document.querySelector('.vs-opener, .vs-screen')){ if((n || 0) < 20) setTimeout(()=> bossWhenFree(node, lair, m, (n || 0) + 1, art), 300); return; }
+  if(!art && !bossArtNow(node) && bossFace(node)){ Promise.race([bossArt(node), new Promise(r=> setTimeout(r, 900))]).then(()=> bossWhenFree(node, lair, m, n, 1)); return; } bossEntrance(node, lair); }
 function lf2ListOf(ent, secKey){ return secKey === 'cards' ? ent.cards : secKey === 'special' ? ent.special : (ent.submaps[String(secKey).replace(/^sub:/, '')] || []); }
 function rv2Update(ov){
   ov.querySelectorAll('.pk1-mc-sec.has-rv1').forEach(sec=>{

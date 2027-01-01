@@ -1279,6 +1279,7 @@ function tutorialHatchlingIfAllZero(id){
 }
 function eggChoiceForNewCopy(id){ try{ const a = myCardCopies[id] || [], c = a[a.length - 1]; if(c && c.uid) queueEggChoice(id, c.uid); }catch(e){} }
 function fightPayRead(){ try{ const v = JSON.parse(localStorage.getItem(FIGHT_PAY_KEY) || 'null'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }catch(e){ return {}; } }
+function bossPrep(node){ bossArt(node); setTimeout(()=>{ try{ if(fxAtLeast('low') && !reducedMotion()) FX.V.bossPrep(bossDropOpts(node, node.kind === 'miniboss' ? 'mini' : '')); }catch(e){} }, 400); }
 function flairLairMap(map){ return !!(map && map.finalBoss === true); }
 function flairLairNode(map, node){ return flairLairMap(map) && !!(node && node.finalBoss === true); }
 function showVersusOpener(map, node, myChar, enemyChar){
@@ -1322,6 +1323,7 @@ function showVersusOpener(map, node, myChar, enemyChar){
   const repeat = ui14OpenerHold.repeat;
   let gone = false;
   const close = ()=>{ if(gone) return; gone = true; el.classList.add('is-leaving'); setTimeout(()=> el.remove(), 380); if(isBoss || node.kind === 'miniboss') setTimeout(()=> bossWhenFree(node, lair, matchState), 390)  ; else if(isElite) setTimeout(()=>{ try{ fxHook('eliteEntrance', node); }catch(e){} }, 360); };
+  if(isBoss || node.kind === 'miniboss') bossPrep(node);
   el.addEventListener('click', close);
   setTimeout(close, hold);
   try{ if(isBoss){ if(SoundKit.bossSting) SoundKit.bossSting(); else if(SoundKit.castleCollapse) SoundKit.castleCollapse(); } else if(SoundKit.pitchChime) SoundKit.pitchChime(); }catch(e){}
