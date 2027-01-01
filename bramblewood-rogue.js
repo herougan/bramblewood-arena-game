@@ -81,7 +81,7 @@ const modeOf = run=> run && run.mode === 'wilds' ? 'wilds' : 'rivals', isWilds =
 // after a boss; MORE options more at a power; MERGE a card's Merges;
 // LEAD a leader's Health more; GIFT the artefact a leader sets out with (the weaker the leader's nine cards, the better); FX what an artefact does here, ART_OUT those never offered (worth twice their tier's average, measured in 178 armies).
 const W = {ROWS: [['fight', 'fight', 'event'], ['elite', 'event', 'fight'], ['fight', 'fight', 'event'], ['elite', 'peddler', 'event'], ['camp', 'peddler', 'event']],
-  HP: {fight: [16, 26, 34], elite: [20, 32, 42], boss: [28, 42, 56]}, ROW: 1, UP: {fight: [[0, 0], [1, 1], [2, 3]], elite: [[0, 1], [1, 3], [2, 5]], boss: [[0, 1], [1, 3], [2, 7]]},
+  HP: {fight: [20, 31, 41], elite: [26, 38, 50], boss: [39, 50, 62]}, ROW: 1, UP: {fight: [[0, 0], [1, 1], [2, 3]], elite: [[0, 1], [1, 3], [2, 5]], boss: [[0, 1], [1, 3], [2, 7]]},
   START: -14, SHELLS: {fight: 6, elite: 9, boss: 12}, REST: 0.3, BOSS_HEAL: 0.4, MORE: 1, MERGE: 5,
   LEAD: {'gold-throat-elder': 6, 'legate-of-rivergate': 7, 'wolfsbane-alpha': 8, 'wandering-traveller': -7, 'wandering-mage': -4},
   GIFT: {'gold-throat-elder': 'whetstone', 'legate-of-rivergate': 'purse', 'wolfsbane-alpha': 'vineWhip', 'yeti-chieftain': 'oakHeart', 'wandering-mage': 'shellNecklace', 'wandering-traveller': 'pebble'},
