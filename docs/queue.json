@@ -4494,6 +4494,20 @@
    "updated": "2027-01-01T08:52:17",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "PIPSFIX",
+   "kind": "package",
+   "branch": "PIPSFIX-m",
+   "worktree": "/home/claude/wt-PIPSFIX-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T08:54:43",
+   "updated": "2027-01-01T08:54:43",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
