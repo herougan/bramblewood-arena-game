@@ -507,7 +507,7 @@ function stackSync(){ try{
   if(dock){ dock.classList.toggle('is-under', busy); if(!busy && !dock.classList.contains('is-tip')) stackPlace(dock, dock.querySelector('.dlg-lines')); }
   if(ban) ban.classList.toggle('is-under', busy || !!(dock && dock.querySelector('.dlg-line')) || !stackPlace(ban));
 }catch(e){} }
-function s1lBusy(){ try{ return !!(storyWindowUp() || document.querySelector('#toastHost .toast')   || mapTitleHold() || window.__pl2MapReturnBusy || (matchState && !matchState.over) || (window.StoryUI && StoryUI.staging && StoryUI.staging()) || dialoguesPending.size); }catch(e){ return false; } }
+function s1lBusy(){ try{ return !!(storyWindowUp() || document.querySelector('#toastHost .toast')   || toastQ.some(q=> !q.tab || q.tab === currentTab)   || mapTitleHold() || window.__pl2MapReturnBusy || (matchState && !matchState.over) || (window.StoryUI && StoryUI.staging && StoryUI.staging()) || dialoguesPending.size); }catch(e){ return false; } }
 function storyBaronBark(m){
   if(!m || !m.conquestNode || m.conquestNode.mapId !== 'mf' || m.conquestNode.nodeId !== '1-5') return;
   const g = bossGimmickDefOf('thistlePrick'), r = matchFieldRules(m) || {}, E = m.engine, side = r.bossSide === 'A' ? 'A' : 'B';

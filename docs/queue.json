@@ -4522,6 +4522,20 @@
    "updated": "2027-01-01T08:56:58",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "TESTDEBT18b",
+   "kind": "package",
+   "branch": "TESTDEBT18b-m",
+   "worktree": "/home/claude/wt-TESTDEBT18b-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T08:59:34",
+   "updated": "2027-01-01T08:59:34",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
