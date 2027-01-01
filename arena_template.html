@@ -16503,6 +16503,16 @@ html .fxb.fxb-dk > .fxb-spill{background:radial-gradient(ellipse at 50% 30%, var
 .winloss-card .btn, .winloss-card #uxgMapBtn{min-height:44px !important;}
 .winloss-card .wls-compact > span{display:inline-flex; align-items:center; gap:3px; min-height:44px; margin:-12px 0;}
 .winloss-card .rw-head, .winloss-card .cur-label, .winloss-card .res3-mb-kicker, .winloss-card .hud-pill:not(.rw-cur){font-size:12px !important;}
+/* 2027-01-02 (PAGES4), the Arena: one gold button (Collection PvP), the other quiet; what a win pays under them; 44 px and 12 px floors */
+.ar3-pvp-btn.is-collection{background:var(--gold) !important; color:var(--gold-ink) !important;}
+.ar3-pvp-btn.is-standard{background:var(--surface) !important; color:var(--ink) !important; border:2px solid var(--surface-border) !important; box-shadow:0 4px 10px rgba(0,0,0,.3) !important;}
+.ar3-pay{display:flex; justify-content:center; align-items:center; gap:12px; margin:0; font-size:15px; color:#fbecd6; text-shadow:0 1px 3px #000;}
+.ar3-chips > .ar3-chip-btn, .ar3-chips > .ar3-std-deck, #arenaAchvBtn{min-width:44px !important; min-height:44px; justify-content:center; flex-shrink:0;}
+.ar3-pvp-sub, .ar3-shelf .cos2-tile small{font-size:12px !important;}
+/* the Profile: who you are beside your face on a phone, so level and collection score start on the first screen; no text under 12 px */
+.pf-who .pf-score{display:block; font-size:13px; color:#fbecd6;} .pf-who .pf-score b{font-size:15px;}
+.pf .cos2-chip small, .pf-medals small, .pf .cur-label{font-size:12px !important;}
+@media (max-width:560px){ .pf-hero{grid-template-columns:auto minmax(0,1fr) !important; gap:8px 14px; padding:14px; text-align:left;} .pf-avatar-btn{grid-row:span 2;} .pf-who{align-self:end;} .pf-rank{grid-column:2 !important; align-self:start; justify-content:flex-start !important;} }
 /* the guest sign-in strip never covers a fight */
 body.bw-in-match .signin-banner{display:none;}
 /* NPC bubbles sit under the page header and the sub-tabs, not over them */

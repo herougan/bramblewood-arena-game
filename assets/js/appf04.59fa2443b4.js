@@ -2840,9 +2840,9 @@ function renderProfile(){
     ${profileHeroHTML()}
     ${res3LevelTrackHTML(rewardPackBoosterHTML)  }
     <div class="pf-sheet">
-      <div class="pf-wallet"><div class="pf-wallet-row">${['gold','gems','dust','metal'].concat(featureUnlockedSafe('tavern') || (myCurrencies.beer||0) > 0 ? ['beer'] : []).concat(blossomsShown() ? ['blossoms'] : []  ).map(k=> currencyPillHTML(k)).join('')}</div></div>
       ${profileCollectionCardHTML()  }
       ${profileAchievementsCardHTML()}
+      <div class="pf-wallet"><div class="pf-wallet-row">${['gold','gems','dust','metal'].concat(featureUnlockedSafe('tavern') || (myCurrencies.beer||0) > 0 ? ['beer'] : []).concat(blossomsShown() ? ['blossoms'] : []  ).map(k=> currencyPillHTML(k)).join('')}</div></div> ${''  }
       ${profileUpgradesHTML()  }
       ${profileMedalsHTML()  }
       ${loadRecentOpponents().length ? matchLogPanelHTML()   : ''}

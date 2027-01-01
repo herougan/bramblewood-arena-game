@@ -2478,6 +2478,7 @@ function profileHeroHTML(){
     <div class="pf-who">
       <h2 class="pf-name ui16-name">${ui16NameHTML(av, name)}</h2>
       ${cloudCardAdmin ? '<span class="admin-badge">🛡 Admin</span>' : ''}
+      <small class="pf-score">${escapeHtml(TX('ui.score-title'))}: <b>${collectionScoreInfo().score}</b></small>${''  }
     </div>
     <div class="pf-rank" title="${escapeAttr(_t('Ranking'))}">
       <span class="conquest-rank-badge">🏅 ${escapeHtml(rankLabel('collection'))}</span>

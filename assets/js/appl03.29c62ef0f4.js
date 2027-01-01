@@ -3205,6 +3205,8 @@ function arenaDataReady(){ try{ return typeof CARD_DEFS_BASELINE !== 'undefined'
 function arenaPvpPairHTML(){
   const left = pvpTicketsLeft(), nx = msUntilNextPvpTicket(), sd = loadStandardDeck(), sdN = deckTotal(sd);
   const tk = `<span class="ar3-tk" title="${escapeAttr(TX('ui.ar-tickets-tip', {cap: PVP_TICKETS_PER_DAY}))}"><b>${left}/${PVP_TICKETS_PER_DAY}</b> 🎟️${nx == null ? '' : ` <small>+1 ${clockText(nx)}</small>`}</span>`;
+  const paid = [['laurels', 3], ['gold', Math.floor(4 * econMult('arena', 'gold'))]];
+  const pay = `<p class="ar3-pay" role="img" aria-label="${escapeAttr('🏆 ' + paid.map(([k, n])=> '+' + n + ' ' + CURRENCY_META[k].label).join(', '))}">🏆 ${paid.map(([k, n])=> `<b>+${n} ${CURRENCY_META[k].glyph}</b>`).join(' ')}</p>`;
   return `<div class="ar3-pvp" role="group" aria-label="PvP">
     <div class="ar3-pvp-row">
       <button type="button" class="btn primary big ar3-pvp-btn is-collection" id="startPvpBtn" ${left ? '' : 'disabled'} title="${escapeAttr(TX('ui.ar-pvp-collection-tip'))}">
@@ -3212,6 +3214,7 @@ function arenaPvpPairHTML(){
       <button type="button" class="btn primary big ar3-pvp-btn is-standard" id="startPvpStdBtn" ${left ? '' : 'disabled'} title="${escapeAttr(TX('ui.ar-pvp-standard-tip'))}">
         <span class="ar3-pvp-ico" aria-hidden="true">🃏</span><span class="ar3-pvp-lbl">${escapeHtml(TX('ui.ar-pvp-standard'))}</span><span class="ar3-pvp-sub">${escapeHtml(TX('ui.ar-pvp-standard-sub'))}</span></button>
     </div>
+    ${pay}
     <div class="ar3-pvp-foot">${tk}<button type="button" class="ar3-chip ar3-chip-btn" data-uwr-go title="${escapeAttr(_t('Ranking'))}">🏅 <b>${escapeHtml(rankLabel('collection'))}</b></button>
       <button type="button" class="btn small ghost ar3-std-deck ${sdN === DECK_SIZE ? '' : 'is-short'}" id="stdDeckBtn" title="${escapeAttr(TX('ui.ar-std-deck-tip'))}">🃏 ${escapeHtml(TX('ui.ar-std-deck', {n: sdN, size: DECK_SIZE}))}</button></div>
   </div>`;
