@@ -113,7 +113,8 @@ async def test_pack(b, url):
     pg = await page(b, url, 1366, 768)
     g = await pg.evaluate(GRANT); print('   queued', g['q'])
     ok(sum(1 for x in g['q'] if x.startswith('fp-otter')) == 2 and len(g['q']) >= 3, 'the boss clear queues its packs, two Rivergate Packs among them')
-    await pg.wait_for_timeout(150)
+    try: await pg.wait_for_selector('#packOpenOverlay .ui2-popin', state='attached', timeout=15000)  # 2027-01-01 (TESTDEBT21): was 150 ms; the opener is drawn when it is read
+    except Exception: pass
     pop = await pg.evaluate("(()=>{ const w = document.querySelector('#packOpenOverlay .ui2-popin'); return w ? getComputedStyle(w).animationName : null; })()")
     ok(pop == 'ui2PackPop', f'the first pack pops in (.ui2-popin, {pop})')
     files = []

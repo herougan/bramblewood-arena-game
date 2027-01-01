@@ -26,7 +26,9 @@ const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.json': 'applica
       await pg.evaluate(()=> switchTab('home')); await pg.waitForTimeout(700); eq([await tip(), await pg.locator('.coach-tip, .coach-spotlight').count()], ['', 0], `${width}: it does not follow to the village`);
       await tap('#nav3Tabs [data-n3="road"]'); await road();
       await tap('.map-node[data-nodekey="tutorial2"]'); ok(await pg.waitForFunction(()=> coachOpen && coachOpen.tip.id === 'go-tutorial2b', null, {timeout: 8000}).then(()=> true, ()=> false), `${width}: then it points at Fight`); await tap('#cnpFightBtn'); eq(await fight(), ['tutorial', 2], `${width}: two taps there start the second lesson`);
-      await pg.evaluate(()=>{ hideCoachTip(); endMatch(); switchTab('home'); }); await pg.waitForTimeout(1500); await tap('#homeFightBtn'); eq(await fight(), ['tutorial', 2], `${width}: the village's Fight starts it too`);
+      // 2027-01-01 (TESTDEBT21): the joining leader speaks 1.1 s into the lesson; the words end with it, they stood over the village on a slow runner
+      await pg.waitForSelector('#npcPromptOverlay:not([hidden]) #npcPromptOk', {timeout: 20000}); await pg.evaluate(()=>{ hideCoachTip(); endMatch(); switchTab('home'); }); ok(await pg.locator('#npcPromptOverlay:not([hidden])').count() === 0, `${width}: the leader's words end with the lesson`);
+      await pg.waitForTimeout(1500); await tap('#homeFightBtn'); eq(await fight(), ['tutorial', 2], `${width}: the village's Fight starts it too`);
       await pg.evaluate(()=>{ hideCoachTip(); endMatch(); saveTutorial2Done(); }); eq(await pg.evaluate(()=>{ const f = homeNextFight(); return [f.map.id, f.node.key]; }), ['m1', '0-1'], `${width}: after both lessons the road's first fight`);
       eq(errs, [], `${width}: no page errors`); await ctx.close(); } }catch(e){ ok(false, 'stopped: ' + String(e && e.stack || e).slice(0, 500)); } finally{ await b.close(); srv.close(); }
   require('./lib/firsthour-walk.js')('hummingbirds', '1366x768', ok, eq);

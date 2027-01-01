@@ -24,7 +24,9 @@ const END = "({w: matchState.winner, r: matchState.round, a: matchState.players[
       await pg.waitForFunction("window.__rw || document.getElementById('wlPrimaryBtn')", null, {timeout: 120000}); const ms = Date.now() - t0;
       const after = await pg.evaluate("({fin: !!matchState.finishing, speed: matchState.speedMult, ts: gsap.globalTimeline.timeScale(), reveal: !!window.__rw})");
       await pg.waitForSelector('#wlPrimaryBtn', {timeout: 120000}); const end = await pg.evaluate(END);
-      await ctx.close(); return {ui, ms, end, after, errs}; };
+      // 2027-01-01 (TESTDEBT21): a bramble that falls in a hit-stop gives the clock back at 1 (it kept the stop's 0.06, and the results crawled)
+      const fall = finish ? null : await pg.evaluate(async ()=>{ const t0 = performance.now(), el = hqTileEl('B') || document.querySelector('.card-tile'); el.classList.remove('castle-fallen'); el.style.display = ''; hitStopUntil = 0; if(matchState) matchState.speedMult = 1; hitStop(90); const stop = gsap.globalTimeline.timeScale(); await castleCrumble(el); await new Promise(r=> setTimeout(r, 300)); return {stop, end: gsap.globalTimeline.timeScale(), ms: Math.round(performance.now() - t0)}; });
+      await ctx.close(); return {ui, ms, end, after, errs, fall}; };
     const f = await run(true), p = await run(false);
     ok(/Skip/.test(f.ui.label), // the emoji is drawn as a picture, so the text holds the word only
        'no card left on either side: Pass reads Skip (' + f.ui.label + ')');
@@ -33,6 +35,7 @@ const END = "({w: matchState.winner, r: matchState.round, a: matchState.players[
     ok(f.ms < 20000 && f.ms < p.ms / 3, 'Finish reaches the result far sooner than playing it out (3-12 s measured on a loaded 2-core box; ' + f.ms + ' ms; played out ' + p.ms + ' ms)');
     ok(JSON.stringify(f.end) === JSON.stringify(p.end), 'the same result as playing it out ' + JSON.stringify([f.end, p.end]));
     ok(!f.after.fin && f.after.speed < 20 && f.after.ts === 1, 'Finish is over before the results ' + JSON.stringify(f.after));
+    ok(p.fall.stop === 0.06 && p.fall.end === 1 && p.fall.ms > 500, 'a bramble that falls in a hit-stop gives the clock back ' + JSON.stringify(p.fall));
     ok(f.after.reveal, 'a first clear still reveals its card after Finish ' + JSON.stringify(f.after));
     ok(!f.errs.length && !p.errs.length, 'no page error ' + f.errs.concat(p.errs).join('; '));
     const src = require('fs').readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');
