@@ -14,7 +14,7 @@ const css = rd('bramblewood-expedition-ui.css'), block = css.slice(css.indexOf('
     await E(()=> homeGo('play', 'expedition')); await pg.waitForFunction("document.querySelector('#playSubBody .ex')", null, {timeout: 30000});
     await E(()=>{ window.cues = []; ['exDoor', 'exMerge', 'exCrack', 'exSeat', 'exTally', 'exStep', 'pawnStep', 'cardFlip', 'achievement', 'exStamp'].forEach(k=>{ const f = SoundKit[k]; Object.defineProperty(SoundKit, k, {value: (...a)=>{ cues.push(k); return f(...a); }, configurable: true, writable: true}); });
       window.q = s=> document.querySelector('#playSubBody ' + s); window.clean = ()=> document.querySelectorAll('.ex8-fade, .ex8-fan, .ex9-till').forEach(x=> x.remove()); window.scr = ()=> q('.ex').dataset.screen;
-      window.tap = s=>{ clean(); cues.length = 0; const e = typeof s === 'string' ? q(s) : s; e.click(); return 1; };
+      window.tap = s=>{ clean(); cues.length = 0; expTouch = false; const e = typeof s === 'string' ? q(s) : s; e.click(); return 1; };
       window.moving = re=> document.getAnimations().filter(a=> re.test(a.animationName || '')).map(a=> Math.round(a.effect.getComputedTiming().endTime)).sort((x, y)=> y - x); });
     // ---- 1. the boss, by a real click or two taps, in each act
     const stop = touch ? async ()=>{ const s = pg.locator('#playSubBody .ex8-n.boss'); await s.tap(); eq(await E(()=> scr()), 'way', w + ': the first tap tells'); await s.tap(); } : ()=> pg.locator('#playSubBody .ex8-n.boss').click();
