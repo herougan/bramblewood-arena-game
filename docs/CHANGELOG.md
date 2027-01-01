@@ -1,3 +1,11 @@
+## 2027-01-02 Package PAGES4: the Arena, the Profile and every end of a fight on a small phone
+- **Every end of a fight (360 x 740, 390 x 664):** a lost raid keeps Try again on screen (it lay below it); the raid's title no longer sits under the corner buttons; the tutorial's loss and the dungeon's stage line can be read; every control is 44 px and text 12 px or more.
+- **Arena:** one gold button (Collection PvP), Standard PvP quiet beside it; what a win pays stands under them (3 Laurels, 2 Maple Leaves); the shelf and chips are 12 px and 44 px.
+- **Profile:** your collection score is beside your face; on a phone face and name share a row, so Level is on the first screen; the wallet moved below the collection score and Achievements.
+- **Fixed:** a save from before the raids showed an empty Profile page.
+- **Refers to:** (a) Clash Royale (one Battle button, its reward in view) · (b) Fitts's law, Hick's law, visibility of system status (Nielsen).
+- **Tests:** `tests/pages4-2027-01-02.js`; `tools/ui/fight_ends.js` forces 19 kinds of fight end and measures their controls.
+
 ## 2027-01-02 Package TESTDEBT22: after a lost fight the way on is always in sight
 - **Players, a lost fight:** Try again and Back to the map stay at the foot of the Defeat screen, and the screen scrolls. On a 360 x 740 phone both buttons lay below the edge and could not be reached; at 390 x 844 Back to the map did, on a longer screen. In the live build since the Defeat screen of 10-10.
 - **Players, the swap offer:** a tap on the small card already chosen makes the big card nod; it did nothing before. Keep my deck, the arrows and the other small cards already answered the first tap.
