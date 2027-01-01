@@ -23,6 +23,8 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
     await pg.addInitScript(SKIP);
     await pg.goto('http://127.0.0.1:' + srv.address().port + '/index.html', {waitUntil: 'domcontentloaded', timeout: 180000});
     await pg.waitForFunction("typeof abilityBadges === 'function' && typeof makeSimEngine === 'function' && typeof getCardDefs === 'function'", null, {timeout: 180000}); await pg.waitForTimeout(1000);
+    // 2027-01-01 (TESTDEBT19): the pips' code is in the late files (app_late.json): wait for them before the stand-ins below, or a late read puts the real functions back over them
+    await pg.evaluate(()=> window.bwLateAll && window.bwLateAll());
     const st = await pg.evaluate(()=>{ const o = {};
       const eng = makeSimEngine(getCardDefs(), mulberry32(5), {rules: {}}); const m = {engine: eng, players: {1: eng.newPlayer(1, {}), 2: eng.newPlayer(2, {})}, speedMult: 1, over: false}; matchState = m;
       m.players[1].deck = []; m.players[2].deck = [];

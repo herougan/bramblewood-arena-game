@@ -2,7 +2,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http'), M = require('./music2kit.js'), ROOT = M.ROOT, rd = f=> fs.readFileSync(path.join(ROOT, f), 'utf8');
 const bank = ()=> JSON.parse(rd('canonical/sound-bank.json'));
-const source = app=> M.block(app) + '\n' + rd('bramblewood-sound3.js').replace('/*SOUND-BANK*/{}/*SOUND-BANK-END*/', JSON.stringify(bank())).replace(/\nSound3\.hold\(\);\s*$/, '\n') + '\n;window.Music2 = Music2; window.SONGBOOK = SONGBOOK; window.Sound3 = Sound3;';
+const source = app=> M.block(app) + '\n' + rd('bramblewood-sound3.js').replace('/*SOUND-BANK*/{}/*SOUND-BANK-END*/', JSON.stringify(bank())) + '\n;window.Music2 = Music2; window.SONGBOOK = SONGBOOK; window.Sound3 = Sound3;';
 async function open({app, plain} = {}){ const pw = M.playwright(), exe = M.chromium(); if(!pw || !exe) throw new Error(!pw ? 'no playwright' : 'no Chromium');
   const srv = http.createServer((q, r)=>{ const p = decodeURIComponent(q.url.split('?')[0]), f = path.join(ROOT, p); if(p === '/'){ r.writeHead(200, {'content-type': 'text/html'}); return r.end('<html><body></body></html>'); }
     if(!p.startsWith('/assets/snd/') || !fs.existsSync(f)){ r.writeHead(404); return r.end(); } r.writeHead(200, {'content-type': 'audio/mpeg'}); r.end(fs.readFileSync(f)); });

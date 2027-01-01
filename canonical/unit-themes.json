@@ -2679,7 +2679,7 @@
     "home": [],
     "fights": {
      "mbs": 4,
-     "mrf": 8
+     "mrf": 10
     }
    },
    "source": "pack",
@@ -3625,7 +3625,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m3": 9
+     "m3": 1
     }
    },
    "source": "pack",
@@ -4667,7 +4667,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mrf": 12
+     "mrf": 8
     }
    },
    "source": "pack",
@@ -4932,7 +4932,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m11": 12
+     "m11": 4
     }
    },
    "source": "pack",
@@ -5233,7 +5233,7 @@
     "cost": 2,
     "wait": 2,
     "attack": 5,
-    "health": 16,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
@@ -5241,6 +5241,10 @@
     [
      "siege",
      2
+    ],
+    [
+     "zoneFragile",
+     "v 1, life 3"
     ]
    ],
    "types": [
@@ -5572,7 +5576,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mh": 7,
+     "mh": 6,
      "mtg": 12
     }
    },
@@ -5660,7 +5664,7 @@
     "cost": 2,
     "wait": 2,
     "attack": 3,
-    "health": 12,
+    "health": 14,
     "dmg": "physical",
     "resist": []
    },
@@ -5668,6 +5672,10 @@
     [
      "twinStrike",
      null
+    ],
+    [
+     "injured",
+     2
     ]
    ],
    "types": [
@@ -6809,7 +6817,7 @@
     "home": [],
     "fights": {
      "mbs": 12,
-     "mrf": 11
+     "mrf": 8
     }
    },
    "source": "pack",
@@ -6918,7 +6926,7 @@
     "home": [],
     "fights": {
      "ml": 5,
-     "m11": 9,
+     "m11": 12,
      "mx": 1,
      "muc": 3
     }
@@ -7470,7 +7478,8 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "tundra-ice"
+    "tundra-ice",
+    "volcanic-ash"
    ],
    "family": "mammal",
    "sub": "Primate",
@@ -7479,8 +7488,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "huge",
-   "stage": 1,
-   "firstMap": 5,
+   "stage": 4,
+   "firstMap": 40,
    "body": {
     "cost": 4,
     "wait": 6,
@@ -7509,11 +7518,13 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "m11": 14
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "type Frost",
+    "biome": "type Frost; fights mostly on volcanic-ash",
     "family": "species Primate",
     "faction": "default"
    },
@@ -7625,6 +7636,7 @@
     "home": [],
     "fights": {
      "mjd": 3,
+     "mfj": 1,
      "m6": 3,
      "muc": 3
     }
@@ -7809,12 +7821,12 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 55,
+   "firstMap": 40,
    "body": {
     "cost": 2,
     "wait": 1,
     "attack": 4,
-    "health": 10,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
@@ -7822,6 +7834,10 @@
     [
      "twinStrike",
      null
+    ],
+    [
+     "injured",
+     2
     ]
    ],
    "types": [
@@ -7831,6 +7847,7 @@
    "maps": {
     "home": [],
     "fights": {
+     "m11": 8,
      "me": 20
     }
    },
@@ -9162,7 +9179,7 @@
      "mfj"
     ],
     "fights": {
-     "mfj": 5,
+     "mfj": 6,
      "m6": 3,
      "mi": 6
     }
@@ -9678,7 +9695,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpc": 13,
+     "mpc": 15,
      "m10": 12,
      "m9": 1,
      "mtut": 2,
@@ -9748,7 +9765,8 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "mountain-sky"
+    "mountain-sky",
+    "village-keep"
    ],
    "family": "mammal",
    "sub": "Bovine",
@@ -9785,13 +9803,13 @@
     "home": [],
     "fights": {
      "mbs": 19,
-     "m11": 17,
+     "m11": 15,
      "mtut": 4
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Mountain",
+    "biome": "type Mountain; fights mostly on village-keep",
     "family": "species Bovine",
     "faction": "default"
    }
@@ -10057,7 +10075,7 @@
     "home": [],
     "fights": {
      "mbk": 20,
-     "m3": 7,
+     "m3": 8,
      "mbb": 1
     }
    },
@@ -10114,7 +10132,7 @@
     "fights": {
      "mw": 13,
      "m8": 7,
-     "mu": 3,
+     "mu": 4,
      "ms": 4
     }
    },
@@ -10281,7 +10299,7 @@
     "fights": {
      "m4": 19,
      "mn": 8,
-     "m11": 9,
+     "m11": 6,
      "m9": 1,
      "me": 6
     }
@@ -10398,10 +10416,10 @@
    "maps": {
     "home": [],
     "fights": {
-     "m3": 1,
+     "m3": 7,
      "m11": 9,
      "me": 11,
-     "muc": 1
+     "muc": 6
     }
    },
    "source": "pack",
@@ -10507,7 +10525,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m11": 16,
+     "m11": 18,
      "me": 3,
      "mtut": 1
     }
@@ -10563,12 +10581,12 @@
    "maps": {
     "home": [],
     "fights": {
-     "m3": 12,
+     "m3": 16,
      "m11": 4,
      "m9": 8,
      "me": 2,
      "mx": 8,
-     "muc": 9
+     "muc": 7
     }
    },
    "source": "pack",
@@ -10840,7 +10858,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m3": 5
+     "m3": 4
     }
    },
    "source": "pack",
@@ -12402,7 +12420,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mfj": 13,
+     "mfj": 12,
      "m22": 11,
      "mlb": 250
     }
@@ -12437,7 +12455,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 6,
+    "health": 5,
     "dmg": "physical",
     "resist": []
    },
@@ -12445,6 +12463,10 @@
     [
      "dart",
      "v 3, type serrated"
+    ],
+    [
+     "zoneSpikes",
+     "v 1, life 3"
     ]
    ],
    "types": [
@@ -12505,8 +12527,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "m3": 1,
-     "muc": 2
+     "m3": 4,
+     "muc": 8
     }
    },
    "source": "pack",
@@ -13189,7 +13211,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mrf": 9
+     "mrf": 7
     }
    },
    "source": "base",
@@ -13667,7 +13689,7 @@
     ],
     "fights": {
      "mdv": 6,
-     "mbc": 6,
+     "mbc": 7,
      "m22": 3
     }
    },
@@ -13722,7 +13744,6 @@
    "maps": {
     "home": [],
     "fights": {
-     "m3": 1,
      "m9": 2,
      "me": 16,
      "mlb": 50
@@ -13834,12 +13855,11 @@
     "home": [],
     "fights": {
      "mtr": 9,
-     "m3": 15,
-     "m11": 20,
+     "m3": 11,
+     "m11": 15,
      "m9": 3,
      "me": 2,
-     "mx": 6,
-     "muc": 6
+     "mx": 6
     }
    },
    "source": "pack",
@@ -13954,7 +13974,6 @@
      "mh": 1,
      "mtr": 14,
      "mn": 5,
-     "m11": 1,
      "mx": 2
     }
    },
@@ -14231,10 +14250,10 @@
     "home": [],
     "fights": {
      "m21": 11,
-     "m3": 6,
+     "m3": 4,
      "m6": 4,
      "mi": 9,
-     "muc": 20
+     "muc": 16
     }
    },
    "source": "pack",
@@ -14293,8 +14312,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpc": 20,
-     "m11": 1,
+     "mpc": 19,
+     "m11": 4,
      "m10": 8,
      "muc": 4
     }
@@ -14417,10 +14436,9 @@
     "home": [],
     "fights": {
      "mbk": 12,
-     "m3": 6,
+     "m3": 11,
      "m9": 6,
-     "mx": 5,
-     "muc": 4
+     "mx": 5
     }
    },
    "source": "pack",
@@ -14822,7 +14840,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m11": 21
+     "m11": 19
     }
    },
    "source": "pack",
@@ -14923,7 +14941,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mfj": 18,
+     "mfj": 19,
      "m10": 22,
      "muc": 8
     }
@@ -22306,7 +22324,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mrf": 7,
+     "mrf": 8,
      "mtut": 3
     }
    },
@@ -23103,7 +23121,7 @@
     ],
     "fights": {
      "mtr": 13,
-     "m3": 4
+     "m3": 2
     }
    },
    "source": "map",
@@ -23417,7 +23435,7 @@
     "home": [],
     "fights": {
      "m5": 8,
-     "mpc": 2,
+     "mpc": 3,
      "mtr": 15,
      "mbc": 8
     }
@@ -23846,10 +23864,9 @@
    "maps": {
     "home": [],
     "fights": {
-     "m3": 4,
-     "m11": 1,
+     "m3": 3,
      "mx": 4,
-     "muc": 6
+     "muc": 2
     }
    },
    "source": "pack",
@@ -24053,7 +24070,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mrf": 17,
+     "mrf": 18,
      "m23": 9
     }
    },
@@ -26243,7 +26260,7 @@
      "mbk": 19,
      "m3": 1,
      "mtut": 3,
-     "muc": 2
+     "muc": 1
     }
    },
    "source": "pack",
@@ -26548,7 +26565,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 16,
+    "health": 14,
     "dmg": "physical",
     "resist": []
    },
@@ -26556,6 +26573,10 @@
     [
      "hibernate",
      null
+    ],
+    [
+     "zoneTeleport",
+     "life 3"
     ]
    ],
    "types": [
@@ -27011,7 +27032,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mrf": 16,
+     "mrf": 14,
      "m9": 26
     }
    },
@@ -27127,7 +27148,7 @@
      "m11"
     ],
     "fights": {
-     "m11": 2,
+     "m11": 4,
      "mx": 9
     }
    },
@@ -28417,6 +28438,10 @@
     [
      "inspiring",
      1
+    ],
+    [
+     "zoneHealing",
+     "v 2, life 3"
     ]
    ],
    "types": [
@@ -28426,7 +28451,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mu": 5
+     "mu": 4
     }
    },
    "source": "pack",
@@ -28857,7 +28882,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "msf": 4
+     "msf": 7
     }
    },
    "source": "pack",
@@ -29229,7 +29254,7 @@
      "m11"
     ],
     "fights": {
-     "m11": 2,
+     "m11": 1,
      "me": 1
     }
    },
@@ -29891,7 +29916,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 15,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
@@ -29899,6 +29924,10 @@
     [
      "pickpocket",
      null
+    ],
+    [
+     "zoneMist",
+     "v 1, life 3"
     ]
    ],
    "types": [
@@ -29910,7 +29939,7 @@
     "home": [],
     "fights": {
      "my": 1,
-     "msf": 10
+     "msf": 13
     }
    },
    "source": "pack",
@@ -29960,7 +29989,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "msf": 13
+     "msf": 15
     }
    },
    "source": "pack",
@@ -30484,7 +30513,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "msf": 11
+     "msf": 9
     }
    },
    "source": "pack",
@@ -30597,7 +30626,7 @@
      "msf"
     ],
     "fights": {
-     "msf": 5
+     "msf": 1
     }
    },
    "source": "map",
@@ -30638,6 +30667,10 @@
     [
      "excavate",
      1
+    ],
+    [
+     "zoneTeleport",
+     "life 3"
     ]
    ],
    "types": [
@@ -30650,7 +30683,7 @@
      "mbc"
     ],
     "fights": {
-     "mbc": 8,
+     "mbc": 5,
      "m23": 1
     }
    },
@@ -30863,7 +30896,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "msf": 12,
+     "msf": 15,
      "mjd": 8
     }
    },
@@ -31700,7 +31733,7 @@
    "faction": "wild",
    "size": "large",
    "stage": 4,
-   "firstMap": 40,
+   "firstMap": 55,
    "body": {
     "cost": 1,
     "wait": 3,
@@ -31723,7 +31756,6 @@
    "maps": {
     "home": [],
     "fights": {
-     "m11": 1,
      "me": 5
     }
    },
@@ -31824,7 +31856,8 @@
     "home": [],
     "fights": {
      "md": 6,
-     "m3": 1
+     "m3": 2,
+     "muc": 2
     }
    },
    "source": "pack",
@@ -31978,7 +32011,7 @@
     "home": [],
     "fights": {
      "mbk": 12,
-     "m3": 9
+     "m3": 7
     }
    },
    "source": "pack",
@@ -32221,7 +32254,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 10,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
@@ -32229,6 +32262,10 @@
     [
      "guardian",
      null
+    ],
+    [
+     "injured",
+     2
     ]
    ],
    "types": [
@@ -32718,7 +32755,7 @@
     "home": [],
     "fights": {
      "mpd": 9,
-     "mbc": 2
+     "mbc": 4
     }
    },
    "source": "pack",
@@ -32850,7 +32887,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 12,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -32858,6 +32895,10 @@
     [
      "exploit",
      2
+    ],
+    [
+     "zoneFragile",
+     "v 1, life 3"
     ]
    ],
    "types": [
@@ -33071,7 +33112,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m3": 7,
+     "m3": 1,
      "me": 15
     }
    },
@@ -33284,7 +33325,7 @@
     "fights": {
      "mpd": 24,
      "mcq": 3,
-     "mpc": 6
+     "mpc": 5
     }
    },
    "source": "pack",
@@ -33772,8 +33813,8 @@
    "subtype": "elemental",
    "faction": "spirits",
    "size": "huge",
-   "stage": 1,
-   "firstMap": 5,
+   "stage": 4,
+   "firstMap": 40,
    "body": {
     "cost": 3,
     "wait": 3,
@@ -33803,7 +33844,9 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "m11": 1
+    }
    },
    "source": "pack",
    "why": {
@@ -34022,7 +34065,7 @@
     "home": [],
     "fights": {
      "mbs": 9,
-     "mrf": 4
+     "mrf": 6
     }
    },
    "source": "pack",
@@ -34122,7 +34165,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mrf": 13
+     "mrf": 14
     }
    },
    "source": "pack",
@@ -35692,7 +35735,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mh": 17,
+     "mh": 18,
      "muc": 6
     }
    },
@@ -36909,7 +36952,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mfj": 4
+     "mfj": 7
     }
    },
    "source": "pack",
@@ -38207,6 +38250,7 @@
     "fights": {
      "m4": 3,
      "mjd": 8,
+     "m11": 3,
      "mz": 2,
      "mx": 5
     }
@@ -38361,13 +38405,17 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 5,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
      "delivery",
+     1
+    ],
+    [
+     "defuse",
      1
     ]
    ],
@@ -39408,7 +39456,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpc": 10,
+     "mpc": 9,
      "m21": 1,
      "m10": 15,
      "muc": 6
@@ -39469,7 +39517,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m11": 20,
+     "m11": 12,
      "m22": 2
     }
    },
@@ -39967,7 +40015,7 @@
      "mfs": 9,
      "mtp": 11,
      "mif": 12,
-     "mfj": 13
+     "mfj": 8
     }
    },
    "source": "pack",
@@ -40025,7 +40073,7 @@
     "fights": {
      "mfs": 10,
      "mif": 13,
-     "m11": 13,
+     "m11": 7,
      "m6": 15,
      "muc": 9
     }
@@ -41278,6 +41326,10 @@
     [
      "forestry",
      1
+    ],
+    [
+     "zoneHealing",
+     "v 2, life 3"
     ]
    ],
    "types": [
@@ -41341,7 +41393,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mrf": 8
+     "mrf": 10
     }
    },
    "source": "pack",
@@ -42446,7 +42498,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 13,
+    "health": 11,
     "dmg": "physical",
     "resist": []
    },
@@ -42454,6 +42506,10 @@
     [
      "quarrying",
      1
+    ],
+    [
+     "zoneArmoured",
+     "v 1, life 3"
     ]
    ],
    "types": [
@@ -42518,10 +42574,11 @@
    "maps": {
     "home": [],
     "fights": {
-     "m3": 4,
+     "m3": 12,
+     "m11": 2,
      "m22": 1,
      "m9": 14,
-     "muc": 4
+     "muc": 12
     }
    },
    "source": "pack",
@@ -43211,6 +43268,10 @@
     [
      "diurnal",
      1
+    ],
+    [
+     "zoneArmoured",
+     "v 1, life 3"
     ]
    ],
    "types": [
@@ -48199,7 +48260,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "msf": 9,
+     "msf": 10,
      "mbb": 2
     }
    },
@@ -48255,7 +48316,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "msf": 10,
+     "msf": 9,
      "mbb": 1
     }
    },
@@ -48422,7 +48483,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "msf": 13,
+     "msf": 8,
      "msn": 17
     }
    },
@@ -50502,7 +50563,7 @@
     "home": [],
     "fights": {
      "mbk": 8,
-     "m3": 7
+     "m3": 6
     }
    },
    "source": "pack",
@@ -50671,6 +50732,7 @@
      "mrf"
     ],
     "fights": {
+     "mrf": 2,
      "m9": 2
     }
    },
@@ -51109,7 +51171,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mfj": 20,
+     "mfj": 19,
      "mi": 4
     }
    },
@@ -52199,8 +52261,7 @@
    "status": "live",
    "rarity": "rare",
    "biomes": [
-    "mountain-sky",
-    "desert-glass"
+    "mountain-sky"
    ],
    "family": "arachnid",
    "sub": "Arachnid",
@@ -52237,14 +52298,14 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpc": 12,
+     "mpc": 11,
      "m21": 9,
      "m10": 3
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Mountain; fights mostly on desert-glass",
+    "biome": "type Mountain",
     "family": "species Arachnid",
     "faction": "hunter type / name"
    }
@@ -52806,7 +52867,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpc": 13
+     "mpc": 14
     }
    },
    "source": "pack",
@@ -53178,7 +53239,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mfj": 14
+     "mfj": 15
     }
    },
    "source": "pack",
@@ -57347,10 +57408,10 @@
    "stage": 4,
    "firstMap": 49,
    "body": {
-    "cost": 2,
+    "cost": 3,
     "wait": 1,
     "attack": 3,
-    "health": 11,
+    "health": 15,
     "dmg": "physical",
     "resist": []
    },
@@ -57373,17 +57434,17 @@
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
-    "lumber": 1,
+    "lumber": 2,
     "wait": 0,
     "rarityStep": 1,
     "eff": {
      "attack": 1,
-     "health": 1.1
+     "health": 1.25
     },
-    "N": 25.89,
-    "N2": 116.93,
-    "x1": 20,
-    "x2": 33,
+    "N": 30.18,
+    "N2": 158.89,
+    "x1": 24,
+    "x2": 45,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -57393,13 +57454,17 @@
      },
      "cost": 2,
      "wait": 1,
-     "attack": 4,
-     "health": 12
+     "attack": 3,
+     "health": 14
     },
     "baseSkills": [
      [
       "guardian",
       null
+     ],
+     [
+      "injured",
+      2
      ]
     ],
     "map": "mo",
@@ -58639,7 +58704,8 @@
    "status": "proposed",
    "rarity": "rare",
    "biomes": [
-    "mountain-sky"
+    "mountain-sky",
+    "village-keep"
    ],
    "family": "mammal",
    "sub": "Bovine",

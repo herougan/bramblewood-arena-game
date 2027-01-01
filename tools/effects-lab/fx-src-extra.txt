@@ -361,3 +361,8 @@ VR_FLASH
 vrWeight
 vrGround
 vrShakeFree
+bossForm
+bossFace
+BOSS_MET
+BOSS_FORM_MS
+bossKicker
