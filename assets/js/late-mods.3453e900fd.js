@@ -1766,7 +1766,7 @@ S.stage = function(lines, opts){
   ensureCss(); S.prefetch(lines);
   const g = G(), anim = !!g && at('low'), host = opts.host || null, kind = opts.kind === 'boss' ? 'boss' : 'story', mul = opts.mul || speedMul();
   const el = document.createElement('div');
-  el.className = 'sty-stage' + (host ? ' is-hosted' : '') + (anim ? '' : ' is-still') + (opts.scale ? ' is-x' + opts.scale : '');
+  el.className = 'sty-stage' + (host ? ' is-hosted' : '') + (anim ? '' : ' is-still') + (opts.scale ? ' is-x' + opts.scale : '') + (opts.fx ? ' sty-has-fx' : '');
   el.tabIndex = -1; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', opts.label || 'Story');
   el.innerHTML = `<div class="sty-scene sty-k-${kind}${host ? ' is-hosted' : ''}" aria-hidden="true">${opts.bg ? `<div class="sty-stg-bg" style="background-image:url('${esc(opts.bg)}')"></div>` : opts.fx ? '<div class="sty-stg-bg"></div>' : ''}<div class="sty-vig"></div><div class="sty-bar t"><i></i></div><div class="sty-bar b"><i></i></div></div>`
     + `<div class="sty-stg-foot"><div class="sty-stg-figs" aria-hidden="true"></div><div class="sty-stg-box"><div class="sty-stg-line"><b class="sty-stg-name"></b><div class="sty-stg-text" aria-live="polite"></div></div>`
