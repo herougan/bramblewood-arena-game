@@ -3169,7 +3169,7 @@ function idlKind(id, d){ if(IDL_KIND.has(id)) return IDL_KIND.get(id); const s =
   const k = !s.length || (d.archetypes || []).includes('Structure') ? null : [dead ? 'none' : plant ? 'idlSway' : 'idlBreath', IDL_PACE[(d.health || 1) <= 5 ? 0 : d.health <= 11 ? 1 : 2], dead ? 'creak' : IDL_BEAT[s[0]] || 'look']; IDL_KIND.set(id, k); return k; }
 const thrifty = ()=>{ try{ return !!(navigator.connection && navigator.connection.saveData); }catch(e){ return false; } };
 // M.idleSync(env): every living unit on the board gets its breath (units that have it keep it); starts the beat's timer. Returns the number that breathe
-M.idleSync = function(env){ if(!IDL.al) IDL.al = setTimeout(idlAlign, 400); if(!env.fxAtLeast('med') || RM() || thrifty()) return 0; const now = Math.round((document.timeline.currentTime || 0)/100); let n = document.querySelectorAll('.board-row .ico.idl.is-on').length;
+M.idleSync = function(env){ if(!document.timeline) return 0; /* an old browser: the board rests */ if(!IDL.al) IDL.al = setTimeout(idlAlign, 400); if(!env.fxAtLeast('med') || RM() || thrifty()) return 0; const now = Math.round(document.timeline.currentTime/100); let n = document.querySelectorAll('.board-row .ico.idl.is-on').length;
   [...rowCards(true), ...rowCards(false)].forEach(c=>{ const ico = c.querySelector('.card-tile > .ico'); if(!ico || ico.classList.contains('idl')) return; const id = c.getAttribute('data-defid'), k = idlKind(id, env.defs[id]); if(!k) return;
     const on = k[0] !== 'none' && n < IDL_CAP && !c.matches('.is-flying, .is-floating'), T = k[1]; if(on) n++; ico.classList.add('idl'); ico.classList.toggle('is-on', on);
     // the clock sets the phase: a card drawn again goes on where it was
