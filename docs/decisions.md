@@ -1,8 +1,27 @@
 # Bramblewood Arena — Decisions
 
-_Generated from `decisions.json` (2026-12-31). The hub has a searchable, filterable version: YET (waiting on you) and DONE._
+_Generated from `decisions.json` (2027-01-01). The hub has a searchable, filterable version: YET (waiting on you) and DONE._
 
 ## Waiting on you
+
+**MAPS50-1. Maps 41-45: a real dead valley?** · Design · Maps · asked 2027-01-01
+- You said Death Valley and pensive (12-23). Today 41-45 are a siege, a castle, tundra, ice and hot springs. Proposal: five quiet desert maps (Salt Flats, Sailing Stones, Bone Dunes, Glass Field, the Last Well). The cold maps move to 61-65, where thawing ice brings the fossils back. The siege moves to 46, so scrap starts there.
+  - a) Five new desert maps
+  - b) Only turn the order: an ash winter
+  - c) Two desert maps, three moved ones
+- **Default:** a
+
+**MAPS50-2. Every spell costs the river a cup** · Design · Maps · asked 2027-01-01
+- Your road story ends with the river running uphill to a light. Proposal: on Map 50 it climbs into the font and comes out as magic, so each spell uses up water. Towns grow on it in the 50s and by Map 60 the river is gone. That leads into your later beats: bones drink (60), Maleficia sells magic without water (66), the undead are its price (70), Ecclesia forbids it (77).
+  - a) Yes
+  - b) Magic stays free of the river
+- **Default:** a
+
+**MAPS50-3. The first spells are chores** · Design · Maps · asked 2027-01-01
+- "Very basic magic" on 50-60: each town does one household job by spell, at a cost of one: fill the jug (heal 2), dry the washing (push one slot), light the lamp (see the enemy's next card), mend the pot (Shield back). Funny and easy to read; bigger spells come later. Skill names are yours.
+  - a) Chores first
+  - b) Battle spells from the start
+- **Default:** a
 
 **OPT10X-1. Where the central database lives** · Decide · Tech · asked 2026-12-30
 - It is in Virginia (USA). From Singapore a typical answer takes about 0.85 s. One central store stays right; its place decides who waits. Moving means a new project and a copy of the data (5 player saves today, so now is the cheapest moment). The free plan allows two active projects, so it can cost nothing if you have a free slot; you create it and copy Google's sign-in keys, I do the rest.
@@ -131,6 +150,311 @@ _Generated from `decisions.json` (2026-12-31). The hub has a searchable, filtera
 
 ## Decided
 
+**BOSSIN-1. Mini-bosses get an arrival of their own** · Decide · VFX · asked 2027-01-01 · decided a
+- Only every fifth map ends on a boss; the others end on a mini-boss, who appeared without any entrance. Now a mini-boss has a smaller arrival (1.1 s, no tremor) and a boss shows its picture (1.4 s). The second time in a visit only the name passes (0.6 s). Kinds, rules and rewards are as they were.
+  - a) as done
+  - b) bosses only
+- **Default:** a) as done
+- **Outcome:** Applied (bossEntrance, bossForm).
+
+**ZONEROAD-1. Map 31's first fight shows two new skills** · Decide · Balance · asked 2027-01-01 · decided a
+- You asked for one new skill in a map's first fight where possible. On Map 31 the Pangolin Roller now brings two, Excavate and Burrow. Without it, 31-1 broke two of your other limits: one copy of a carried card (it held 3 Fire Hawks) and a quarter Rare. I found no deck of its list that keeps all three, so its Pangolins are back and this fight is a noted exception, as on Map 4. The fight reads about 70% (target 75).
+  - a) Two new skills in 31-1
+  - b) Move Burrow to a card that first shows later on Map 31
+- **Default:** a
+
+**ZONES3-1. The first cards that lay zones, and Injury from Map 10** · Decide · Cards · asked 2027-01-01 · decided a
+- Zones come one a map, the plain ones first: Wellspring (Map 8), Disarm (9), Palisade (12), Haze (18), Undermine (20), Caltrops (29), Burrow (31). Each lies 3 rounds; none lasts the whole fight yet. Injury starts on Map 10 (Bison), then Map 11 (Stag Champion) and Map 40 (Berserker Boar), each beside a healer of its map, with Health added for what it loses. None is one of your own cards.
+  - a) As placed
+  - b) Move one (say which)
+- **Default:** a
+
+**ZONES3-2. Nine zone skills stay off cards for now** · Decide · Cards · asked 2027-01-01 · decided a
+- Measured on six plain cards, these were worth nothing sure: Webbing, Slime, Bathe, Clearing, Gloom, Splash, Dynamo, Wanted (0.24 of a stat point; on Map 30 too few fights to tell). Jinx measured below nothing: the cursed enemy also hits harder. They stay in the card editor. Dynamo needs a map of electrical cards first, and Maps 36-40 have none. Jinx could be made to only take more damage.
+  - a) Keep them off cards
+  - b) Change Jinx: takes N more, deals no more
+- **Default:** a
+
+**EXMODES-1. Two modes, two names (suggestions)** · Decide · Modes · asked 2027-01-01 · decided a
+- The Expedition offers two ways on one set of rules. The async one as it was: Rivals. The new roguelite: The Wilds. Both names are suggestions; a new one changes one text each.
+  - a) Rivals and The Wilds
+  - b) Your own names
+- **Default:** a) Rivals and The Wilds
+
+**EXMODES-2. What a loss means** · Decide · Modes · asked 2027-01-01 · decided a
+- Rivals: a heart of three, as before. The Wilds: the bramble's Health is carried and any fight not won ends the run, a draw too. A Camp and a beaten boss give Health back.
+  - a) As built
+  - b) One second chance a run in the Wilds
+- **Default:** a) As built
+
+**EXMODES-3. How hard the Wilds are** · Decide · Modes · asked 2027-01-01 · decided a
+- Measured with bots on fresh seeds: a beginner reaches act 2 in 63% of runs (wanted about half), a good player wins 26% (15-25), a strong one 40-44% (40-55); a won run takes about 30 minutes. The eight steps climb steeply: a strong player wins 12% at step 4 and 2% at step 8.
+  - a) As measured
+  - b) Easier
+  - c) Harder
+- **Default:** a) As measured
+
+**EXMODES-4. A leader brings an artefact; two are never offered** · Decide · Modes · asked 2027-01-01 · decided a
+- In the Wilds each leader sets out with an artefact, a better one where the nine cards are weaker (Elder Whetstone, Wolfsbane Vine Whip, Yeti Oak Heart, Legate Purse, Mage Shell Necklace, Traveller Pebble). Frost Charm and Eclipse Stone are not offered there: each was worth over twice its tier's average. Rivals keep both.
+  - a) As built
+  - b) No artefact at the start
+- **Default:** a) As built
+
+**EXMODES-5. Steps after a win are rules, never rewards** · Decide · Modes · asked 2027-01-01 · decided a
+- Eight steps, each adding one rule: stronger brambles, less rest, stronger elites, a dearer Peddler, and so on. A win opens the next. They pay nothing more, so nobody has to climb. Between runs only the open step, the Ledger and Expedition XP stay (ECON2B-1).
+  - a) As built
+  - b) A cosmetic for the last step
+- **Default:** a) As built
+
+**EXMODES-6. How we see which mode is more fun** · Decide · Modes · asked 2027-01-01 · decided a
+- Your Expedition profile counts on the device, for each mode: runs begun, finished, won, begun again within a day of a finished one, and where they end. No server call, so each player sees only their own.
+  - a) On the device
+  - b) Also send totals to the server (needs your yes and SQL)
+- **Default:** a) On the device
+
+**ZONEFX-1. A zone's outline says good or bad** · Decide · VFX · asked 2027-01-01 · decided a
+- 19 zones cannot be told apart by colour alone. Good zones are round plots with a cream rim, bad ones have a torn black edge, the rest (Sun, Shade, Puddle, Teleport) a broken line. Each has its own picture. On a phone the small + or - under a card goes, because it ran into the unit's own badge; the edge says it.
+  - a) as done
+  - b) keep + and - on phones too
+- **Default:** a) as done
+- **Outcome:** Applied (FX.V.zoneGround). Picture: docs/design/zonefx/zones-390.webp
+
+**SOUND3-1. Real recordings for what you can touch** · Decide · Sound · asked 2027-01-01 · decided a
+- The 58 sounds you hear most now play recorded cards, wood, stone, cloth, armour, coins, water and bells, two to four takes each. The old sound plays until they are loaded, and stays softly under the blows.
+  - a) recorded, the old sound under blows
+  - b) recorded only
+  - c) the old sounds
+- **Default:** a
+- **Outcome:** Shipped on branch sound3.
+
+**SOUND3-2. Only free-for-anything sources** · Decide · Sound · asked 2027-01-01 · decided a
+- Every recording is CC0 (Kenney, VCSL, VSCO-2-CE): no fee, no credit owed, fine in a paid game. Left out: Sonniss, non-commercial packs, and AI music services.
+  - a) CC0 only
+  - b) also packs that ask for credit
+- **Default:** a
+- **Outcome:** Licence files in licenses/, named in CREDITS.md.
+
+**SOUND3-3. The music is played by recorded instruments** · Decide · Sound · asked 2027-01-01 · decided a
+- Same tunes; flute, oboe, violins, harp, horn and the rest are recordings. The village's piece runs 69 seconds before it repeats (was 34). A fight's music is 3 dB lower. Small phones and data savers keep the old voices.
+  - a) recorded instruments
+  - b) as before
+- **Default:** a
+- **Outcome:** All seven pieces; the village has two more sections.
+
+**FUN1-1. Decks built for fun: as far as the enemy decks can take them** · Decide · Balance · asked 2027-01-01 · decided a
+- Themed decks won 2 to 7% on Maps 28, 32, 35, 37, 39 and 40; the goal was 8 to 15%. New enemy decks on all six, chosen for both players at once. Maps 39 and 40 reach 10 and 9%, Map 32 7% (was 3), Maps 35 and 37 5 and 6%, Map 28 3%. The reference stays within 10 of target on all six. Enemy decks give no more: 1,845 decks and every pair of one-sided fields were tried. The older themes (Rabbits, Swarm, Pounce, Whales) get no new cards after about Map 25.
+  - a) Keep the new decks
+  - b) Back to the old ones
+  - c) Also give the older themes a strong card each between Maps 25 and 40
+- **Default:** a
+
+**FACTIONKIT2-1. An even start for the Hummingbirds: two cards change** · Decide · Balance · asked 2027-01-01 · decided a
+- With untouched starting decks the Hummingbirds won 19 points less than the Otters on Map 0. Flying is worth its price there; what they lacked was a third point of Attack early. Their two tutorial cards now mirror the Otters': Nectar Sipper 2/3 to 3/4 with Wait 1, Sunthroat Courier 2/5 Wait 1 to 2/4 without Wait. Gap by map, 0 to 4: 2, 4, 6, 5, 3 points. Fight by fight it still swings: 0-3 suits the Hummingbirds, 0-4 the Otters. The Thistle Baron (1-5) swaps Honey Bees for Meadow Rabbits: 34% to 39% (target 40).
+  - a) As written
+  - b) Old numbers
+- **Default:** a
+
+**BALROAD18-10. Ashen X (39-7): twice the Shield** · Decide · Balance · asked 2027-01-01 · decided a
+- The fight was 12-14 points too easy with the strongest deck its list allows, even at 20 cards. Its Shield goes from 20 to 39, just under the limit of twice the rule for Maps 21-40: 45% to 40% (target 32.5, two seeds). The other way round, The Walrus Icebreaker (43-8) stays too hard, 14% against 34.5: it has no Shield, its Health is its bramble's own, and none of 110 decks of 10 to 16 cards does better.
+  - a) As written
+  - b) Shield back to 20
+- **Default:** a
+
+**EDITOR2-1. The deck editor: one strip that stays** · Decide · UI · asked 2027-01-01 · decided a
+- On a phone the deck is one strip that stays while you scroll the cards. The Bramble and leader shrink to 44 px, Stats and Suggest swap become icons, and the 'Main deck' tag gives way to the star on the deck's tab.
+  - a) As built
+  - b) Keep the big Bramble and leader cards
+
+**EDITOR2-2. Deck tabs keep their own row** · Decide · UI · asked 2027-01-01 · decided a
+- The goal was one row of controls above the cards. Search with Filters is that row; the deck's tabs stay above the header, because switching decks is not a filter.
+  - a) As built
+  - b) Move deck switching into a sheet
+
+**OPT22-1. Slow buttons look pressed before they work** · Decide · UI · asked 2027-01-01 · decided a
+- On touch, buttons that open something heavy dim and shrink a little, then do the work one frame later.
+  - a) as done
+  - b) no pressed look
+- **Default:** a) as done
+- **Outcome:** Applied.
+
+**VFXRUN1-1. Every blow stops the picture, by its strength** · Decide · VFX · asked 2027-01-01 · decided a
+- Only blows of 6 or more stopped it. Now 1-3 damage 50 ms, 4-7 80 ms, from 8 on 110-150 ms, a kill 15 ms more, the last blow on a bramble 240 ms. The stops lie inside the old times, so no turn is longer. At 2x and above there are none, as before.
+  - a) as done
+  - b) only from 6 damage on
+- **Default:** a) as done
+- **Outcome:** Applied (cd1StopMs, CD1_SLOW).
+
+**VFXRUN1-2. One star for each kind of damage, no ring** · Decide · VFX · asked 2027-01-01 · decided a
+- A hit showed a random emoji, a heavy one a white card and a big soft ring over the neighbours. Now one pixel star touches the target, with a shape for each kind of damage and a size for its strength. The ring stays for Charge. The field kicks against the blow, one shake at a time.
+  - a) as done
+  - b) the ring back for 8 and more
+- **Default:** a) as done
+- **Outcome:** Applied (FX.V.contact, vrBlow, vrShakeFree).
+
+**VFXRUN1-3. A landing weighs what the unit's Health says** · Decide · VFX · asked 2027-01-01 · decided a
+- Every unit landed the same. Dust, squash, cracks, shove, stop and shake now follow Health in four steps: to 5, to 14, to 20, more. Health is what a player sees on the card; rarity keeps its own entrance.
+  - a) as done
+  - b) by Lumber cost
+- **Default:** a) as done
+- **Outcome:** Applied (vrWeight, playLandingImpact).
+
+**INJURY1-1. Injury N: the card takes N damage when you play it** · Decide · Rules · asked 2027-01-01 · decided a
+- A hit the card gives itself as it lands, before anything else happens. Armor and Shields don't stop it, it never kills its own card, and Rage, Shell, Riled and At Half Health answer it. Only from the hand: a spawned, mustered, revived or copied unit is whole, and so is a leader you summon. The name "Injury" is a suggestion; the saves keep the old key.
+  - a) As written
+  - b) It may kill its own card
+  - c) Mustered units are hurt too
+- **Default:** a
+
+**ZONES1-1. How long a zone lies: once, N rounds, or the whole fight** · Decide · Rules · asked 2027-01-01 · decided a
+- Any kind can be any of the three. A one-time zone that does something (heals, bleeds, a Trap) is spent the first time it does it, so a Healing zone waits for a wound. One that only counts while you stand there (Armor, Attack, Mist, Bounty ...) serves one unit and goes when that unit leaves or dies. A unit flying above it doesn't use it up.
+  - a) As written
+  - b) Always spent by the first unit that enters
+- **Default:** a
+
+**ZONES1-2. Mist on a slot works as Thick Fog, 1 in 3** · Decide · Rules · asked 2027-01-01 · decided a
+- Your Mist field only stops day and night; nothing misses in it. The design wanted misses, so the slot takes Thick Fog's rule: swings at the unit miss 1 in 3, and shots too. Flyers, High Ground, Keen Sense and True Strike see through it. The unit inside swings as ever.
+  - a) Thick Fog's rule
+  - b) Mist's own rule: no day or night for that unit
+- **Default:** a
+
+**ZONES1-3. Teleport: a pair on one row** · Decide · Rules · asked 2027-01-01 · decided a
+- The skill lays one end under its unit and the other two columns toward the centre. As each round ends the units on both ends swap; one alone goes over. If either can't be moved (Webbed, Pinned, Bound, Anchored, Huge, caged), both stay that round. Laying over, clearing or losing one end takes the other with it. Ambush and Sentry answer the arrival.
+  - a) As written
+  - b) You pick the other end
+- **Default:** a
+
+**ZONES1-4. Curse: N more dealt, N more taken, N to all at death** · Decide · Rules · asked 2027-01-01 · decided a
+- A Curse zone adds N Curse each round, and the Curse stays when the unit steps off. It adds to its swings, shots and skills, at brambles too, and to every hit it takes (not to Poison and the like). At death it strikes every other unit on both sides, past Armor; a Shield soaks it. An enemy it kills counts as its kill. A unit that returns has no Curse; Cleansing takes it off.
+  - a) As written
+  - b) Only enemies are struck
+- **Default:** a
+
+**ZONES1-5. Bounty zones pay the fight's Gold** · Decide · Rules · asked 2027-01-01 · decided a
+- Whoever strikes the killing blow on a unit standing there: that side gets N Gold. Poison, the weather and the unit's own side pay nobody. Gold in a fight buys something only beside a Barter card (Tithe Collector, Magpie Collector) or feeds Gilded, so on most maps it does nothing yet. The carriers should come with one of them.
+  - a) Gold
+  - b) Lumber, as the Bounty skill
+- **Default:** a
+
+**ZONES1-6. Disarm N clears tiles; its key is new** · Decide · Rules · asked 2027-01-01 · decided a
+- The old Disarm took weapons and lives on as Pickpocket; old saves still translate that key, so the new skill has its own (defuse) under the name Disarm. It clears the tile under the unit first, then the nearest the enemy laid. Your good and neutral tiles stay, and so do a field's tiles elsewhere. A pair counts as one.
+  - a) As written
+  - b) It clears any tile, yours too
+- **Default:** a
+
+**ZONES1-7. Zone skills: when each lays its tile** · Decide · Rules · asked 2027-01-01 · decided a
+- When played, on its own slot: Spring, Bathe, Palisade, Whetstone, Haze, Clearing, Shade, Puddle, Burrow, Dynamo. When played, on the enemy slot facing it: Undermine, Wearying, Caltrops, Webbing, Powder, Venom, Mudsling, Flood, Wanted, Hex. Under the unit it hits: Slime, Firebrand. As it dies, facing: Putrid, Spores. Three rounds unless the card says otherwise. Powder stuns on entering only: each round would lock a unit for good. All names are suggestions.
+  - a) As written
+  - b) Other moments (say which)
+- **Default:** a
+
+**ZONES1-8. Power, Sun, Shade and Puddle** · Decide · Rules · asked 2027-01-01 · decided a
+- Power: every electrical skill the unit already has is N higher (Electricity, Chain Lightning, Shock Bolt, Shock Blast, Lightning). Sun is day, Shade is night and a Puddle is rain, for the unit on it alone: Diurnal, Nocturnal, Crepuscular, Moonborn, Bloom, Rainrunner and Night-blind read it. A Puddle also wets; it doesn't heal as Spring Rain does.
+  - a) As written
+  - b) Puddle heals too
+- **Default:** a
+
+**ZONES2-1. The zone skills' names** · Decide · Rules · asked 2027-01-01 · decided a
+- One word each, and none that is already a skill, season or field: Spring became Wellspring, Shade Gloom, Venom Taint, Flood Drench, Hex Jinx, Powder Dusting, Puddle Splash, Wearying Weary. The rest as in the design: Bathe, Palisade, Whetstone, Undermine, Caltrops, Slime, Webbing, Putrid, Firebrand, Mudsling, Spores, Wanted, Haze, Clearing, Burrow, Dynamo, and Disarm.
+  - a) These names
+  - b) Your own (say which)
+- **Default:** a
+
+**ZONES2-2. A Bounty zone pays Lumber, or Gold where Gold has a use** · Decide · Rules · asked 2027-01-01 · decided a
+- Gold buys nothing on most maps. The killer's side gets N Lumber, as the Bounty skill pays, and N Gold instead when one of its cards uses Gold (Barter, Gilded). The skill's line says so. This replaces ZONES1-5's Gold everywhere.
+  - a) As written
+  - b) Always Gold
+- **Default:** a
+
+**EXFX1-1. Each Expedition activity does its own thing to your card** · Decide · Effects · asked 2027-01-01 · decided a
+- The Laboratory dips it in a vat, the Forge strikes it three times, the Altar lifts it into the light (or burns what you give up), the Campfire's flames rise round it, the Temple turns the ground under your army. It takes the place of the 2-second curtain with rays, plays on the activity's own painting and is over in 1.2 s; the second time 0.95, then 0.75. A tap ends it. The choice is saved before it starts.
+  - a) six gestures, no curtain
+  - b) the old curtain after each choice
+  - c) both
+- **Default:** a) six gestures, no curtain
+- **Outcome:** Applied.
+
+**EXFX1-2. No curtain over the Shop** · Decide · Effects · asked 2027-01-01 · decided a
+- Buying an artefact used to cover the shelf for 2 seconds. Now Shells hop out of your purse, the seller's paw stamps the shelf, the thing flies to your army; nothing blocks the next tap. The big fanfare stays for artefacts you win.
+  - a) ghosts that take no taps
+  - b) the fanfare for artefacts bought, too
+- **Default:** a) ghosts that take no taps
+- **Outcome:** Applied.
+
+**FXGAPS1-1. A moment with nothing to see or nothing to hear is a gap** · Decide · Tools · asked 2027-01-01 · decided a
+- Counted by playing 414 fights of Maps 0-40 twice and firing every kind of event in the page. A word that floats up does not count as a look. From now on a test fails when a new skill, tile, trigger or activity option comes without a look and a sound.
+  - a) the test guards it
+  - b) a list only
+- **Default:** a) the test guards it
+- **Outcome:** Applied.
+
+**HPBACK1-1. No more lowered brambles, except your own** · Decide · Balance · asked 2027-01-01 · decided a
+- You said on 11-04: "Don't lower bramble health anymore". 28 fights had been lowered since, mostly on Maps 14 and 17 (3 to 8 Health of 12 to 16). They have their own Health again and new decks carry the difficulty. Your own cuts stay: Toad Hollow, Cottonmouth Bog, Cetacean Pod (back to your 5), The Drowned Colossus, Rock Pool Raiders, Drip Tunnel. Snapping Reeds keeps its own Health since 12-16. Hyena Chorus needed a weaker card: the Springbok joins Map 17, in fights only.
+  - a) As written
+  - b) Your cuts back to their own Health too
+- **Default:** a
+
+**JOURNEY1-1. Both stories use six cards you already have** · Decide · Cards · asked 2027-01-01 · decided a
+- Kit, Ferryman, Consul; Greyplume, Courier, Choirmother. No card changes. Undo: remove the JOURNEY3 list and the strip goes.
+  - a) existing cards
+  - b) new cards drawn for the stories
+- **Default:** a) existing cards
+- **Outcome:** Applied.
+
+**JOURNEY1-2. A grey feather and a copper coin carry over** · Decide · Cards · asked 2027-01-01 · decided a
+- They swap keepsakes. Today only the words say so; six redraw prompts are written, nothing generated. Undo: drop the prompts.
+  - a) redraw when you like
+  - b) words only
+- **Default:** a) redraw when you like
+- **Outcome:** Applied.
+
+**JOURNEY1-3. The Otter speaks when both stories share a board** · Decide · Cards · asked 2027-01-01 · decided a
+- Once a fight, silenced by Voice lines Off. Undo: remove journeyBoard.
+  - a) once a fight
+  - b) no spoken line
+- **Default:** a) once a fight
+- **Outcome:** Applied.
+
+**NAMES2-1. 59 plain card names** · Decide · Cards · asked 2026-12-31 · decided a
+- Your rule: Rare and below, no special name. Eurasian Jay is Jay, Himalayan Jumping Spider is Jumping Spider, Western Honey Bee is Guard Bee (your Honey Bee is another card). List: tools/names2_2026_12_31.ren.txt.
+  - a) the plain names
+  - b) back to the long ones (or some of them)
+- **Default:** a) the plain names
+- **Outcome:** Applied.
+
+**LEADER2-1. Auto-play weighs your leader with your hand** · Decide · Battle · asked 2026-12-31 · decided a
+- You play one card a turn. Auto-play always spent the first turn it could on the leader, even with a better card in hand, so the free Wandering Traveller cost a deck 8 points (40 fights, 200 games, two seeds). Now the leader competes with the hand: Wandering Traveller -8.2 to +0.9, Thistle Baron +17 both ways, costly leaders the same or a little better. A strong leader still opens the fight; the Traveller comes out in about half the games. Enemy leaders keep their rule: changing it moved one road fight by 22 points.
+  - a) As written
+  - b) The leader always first, as before
+  - c) The enemy's leaders too, and re-tune the road
+- **Default:** a
+
+**LEADER2-2. The Wandering Traveller keeps its numbers** · Decide · Balance · asked 2026-12-31 · decided a
+- With the CPU fixed, your default leader (2/8, Wait 2, free) adds about 1 point to a deck. Other numbers, 40 fights at 200 games: Wait 1 +0.9, Wait 0 +1.9, 3/5 Wait 0 +1.7, 3/8 Wait 1 +2.3 (each give or take 1). None changes much, so it stays: the free guide helps a little, and the leaders you find are the reward (Thistle Baron +17).
+  - a) Keep 2/8 Wait 2
+  - b) 3/8 Wait 1: the most help on Maps 1-5 (+4.5)
+- **Default:** a
+
+**COLLECT1A-1. What the collection score counts** · Decide · UI · asked 2026-12-31 · decided a
+- 10 a card, 1 a level above the first, 5 a gem (+2 refined), 2 a chromatic look. Foil finishes add nothing. A removed gem takes its points back.
+  - a) as done
+  - b) +2 per foil finish step too
+- **Default:** a) as done
+- **Outcome:** Applied.
+
+**COLLECT1A-2. A collection level every 60 points** · Decide · UI · asked 2026-12-31 · decided a
+- Level 1 at 110. The road gives about 50 points of cards a map, plus card levels. Each level after the first: one free chromatic look.
+  - a) every 60
+  - b) another step
+- **Default:** a) every 60
+- **Outcome:** Applied.
+
+**COLLECT1A-3. Chromatic looks cost Magic Dust** · Decide · UI · asked 2026-12-31 · decided a
+- 8 for Common, 8 more per rank (Legendary 72). One unlock covers every copy. Cheap beside the Forge: your "8 units" read as 8 Dust.
+  - a) 8 Dust a rank
+  - b) a higher base
+- **Default:** a) 8 Dust a rank
+- **Outcome:** Applied.
+
 **DUNGEONQ1-1. Dungeon search matches strangers** · Decide · UI · asked 2026-12-31 · decided a
 - Friend rooms refuse strangers on the server. The search meets on an open channel instead: name, picture and deck are seen by the partner. No table, no SQL.
   - a) match anyone signed in
@@ -243,6 +567,19 @@ _Generated from `decisions.json` (2026-12-31). The hub has a searchable, filtera
   - a) as done
   - b) rename the pages too
   - c) signs say Codex and Shop
+- **Default:** a) as done
+
+**VILLAGE2-4. The energy cost on Fight stays plain text** · Decide · UI · asked 2026-12-31 · decided a
+- On 10-12 you asked: "don't wrap the lightning cost in a pill". The yellow sign was hard to read on the yellow Fight button, so it has a thin dark edge now; no pill, no coin.
+  - a) plain text, dark edge round the sign
+  - b) a small dark coin
+- **Default:** a) plain text, dark edge round the sign
+
+**VILLAGE2-5. The Notice Board is one window; More stays in the List only** · Decide · UI · asked 2027-01-01 · decided a
+- Tap the Board and you see the notices with Claim on them. Trail Mix Trek, Dungeons, the raid and Murgle Mayhem are signs at its foot. Before, a lit Board went straight to the Trek or the raid; now those signs carry the lantern (one tap more, never a surprise). The village has no More button; the old List keeps its own.
+  - a) as done
+  - b) a lit Board jumps to the page that lit it
+  - c) remove More from the List too
 - **Default:** a) as done
 
 **BALROAD18-1. 19 cards become Rare** · Decide · Balance · asked 2026-12-31 · decided a
