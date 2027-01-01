@@ -108,6 +108,8 @@ def new():
         C('PixelLab animations: hammer on the anvil, falling star', 'The hammer plays when the Forge is upgraded or a gem is fused. The star lands on your rank after a win.', row(P(fx('hammer'), 'Hammer'), P(fx('star'), 'Star')), P(os.path.join(A, 'art36/ingame-390.webp'), 'In the game: before, after', w=800)),
         C('PixelLab animations not used yet', 'A chest that opens, a pack that shimmers, a splash.', row(P(fx('chest'), 'Chest'), P(fx('pack'), 'Pack'), P(fx('splash'), 'Splash')), say='where you want them, or no'),
         C('Tarot frames and a splash from Gemini', 'Today\'s outside help: what Gemini drew when asked for the same things.', row(P(f'{REP}/gemini-tarot-frames.png', 'Tarot frames'), P(f'{REP}/gemini-splash.png', 'Splash, step by step'))),
+        C('The village speaks once', 'Only the next place to open has a gold sign; the others have small names. One gold ring on the road. Ready, not live yet.', row(P(f'{S}/village2d/before-after-390.webp', 'Before (top) and after, phone')), row(P(f'{S}/village2d/before-after-1366.webp', 'Computer'))),
+        C('Creatures breathe on the board', 'Pictures rise and fall while you think; now and then one flicks an ear, hops or flaps. Numbers stand still. Ready, not live yet.', row(d('idle1/idle-half-speed.webp', 'Moving, half speed')), row(d('idle1/beats-390.webp', 'The small actions, by animal family'))),
     ]: yield dict(c, late=True)
 
 PAGES = [('new', 'New tonight', new), ('screens', 'Screens', screens), ('battle', 'Battle effects', battle), ('activities', 'Activities', activities), ('art', 'Art', art), ('faces', 'Card faces', faces), ('ideas', 'Ideas not built', ideas)]
