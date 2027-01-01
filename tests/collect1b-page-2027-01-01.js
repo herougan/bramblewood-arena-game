@@ -21,9 +21,10 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
         if (!await pg.evaluate(() => !!matchState)) break; const mv = moves[r - 1];
         if (mv) await pg.evaluate(([m, n]) => { const pl = matchState.players[1], k = matchState.puzzle && (matchState._uids || (matchState._uids = pl.hand.map(h => h.uid))); playCardByUid(k[m], n); }, mv); else await pg.evaluate(() => { if (matchState && !matchState.resolving) skipTurn(); }); }
       await pg.waitForSelector('#pzScreen', { timeout: 60000 }); await pg.waitForTimeout(500); };
+    const noChip = () => pg.evaluate(() => !document.getElementById('dungeonChip'));
     const ledger = () => pg.evaluate(() => JSON.stringify([myCurrencies, Object.keys(myCardCopies).length, loadLifetimeStats(), localStorage.getItem('bramblewood_match_stats')])), xp = () => pg.evaluate(() => loadXp().xp);
     // the Codex first (the road stands on Map 8, Map 1's puzzle is solved), then the fights
-    await pg.evaluate(() => { const z = BramblewoodPuzzle.newSave(); BramblewoodPuzzle.record(z, 'w1-mf-fight', { won: true, plays: 2, whole: true }, 1); localStorage.setItem(BramblewoodPuzzle.KEY, JSON.stringify(z)); });
+    await pg.evaluate(async () => { await ensureGroup('puzzle'); const z = BramblewoodPuzzle.newSave(); BramblewoodPuzzle.record(z, 'w1-mf-fight', { won: true, plays: 2, whole: true }, 1); localStorage.setItem(BramblewoodPuzzle.KEY, JSON.stringify(z)); });
     await go(P.find(x => x.map === 8)); await pg.evaluate(() => { const u = loadUnlocks(); u.unlocked.codex = Date.now(); saveUnlocks(u); codexSubTab = 'puzzles'; switchTab('codex'); }); await pg.waitForSelector('.pz-row'); await pg.waitForTimeout(600); ok(await pg.locator('.pz-row[data-row$="-fight"]').count() === 10, `${w}: ten rows in the Codex`); await shot('list'); ok(await pg.locator('.pz-row.is-solved[data-row="w1-mf-fight"]').count() === 1, `${w}: a solved one shows its stars`);
     for (const n of w === 390 ? [2, 9] : [2, 10]) { const p = P.find(x => x.map === n); await go(p); await shot('map-' + n); await brief(p); await shot('brief-' + n); const b0 = await ledger(), x0 = await xp();
       await pg.click('#pzScreen .way-go'); await pg.waitForFunction(() => matchState && matchState.puzzle); await pg.mouse.move(2, 2); await pg.waitForTimeout(1800);
@@ -33,7 +34,7 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
       await play(p, p.content.solution); await shot('won-' + n); await pg.waitForTimeout(1200);
       const r = await pg.evaluate(id => ({ on: document.querySelectorAll('#pzScreen .pz-goals .on').length, s: BramblewoodPuzzle.parse(localStorage.getItem(BramblewoodPuzzle.KEY)).s[id], m: loadXp().milestones.filter(x => /^c1:/.test(x) && x.includes(id)), open: !!matchState }), p.id);
       ok(r.on === 3 && r.s && r.s.stars === 3 && !r.open, `${w} ${p.id}: the stored solution wins in the page, three stars (${JSON.stringify(r)})`); ok(r.m.length === 2 && await xp() === x0 + 75, `${w} ${p.id}: 75 XP (${await xp() - x0})`); ok(await ledger() === b0, `${w} ${p.id}: and nothing else`);
-      await pg.click('#pzScreen .way-go'); await pg.waitForTimeout(500);
+      await pg.click('#pzScreen .way-go'); await pg.waitForTimeout(700); ok(await noChip(), `${w} ${p.id}: the goal leaves with the fight`);
       if (n === 2) { await pg.evaluate(id => pzFightStart(id), p.id); await pg.waitForTimeout(900); await play(p, p.content.solution); await pg.waitForTimeout(1200); ok(await xp() === x0 + 75, `${w}: solved again, no XP`); await pg.keyboard.press('Escape'); await pg.waitForTimeout(300);
         await pg.evaluate(id => pzFightStart(id), p.id); await pg.waitForTimeout(900); await pg.evaluate(() => leaveMatchResumable()); await pg.waitForTimeout(500); ok(await pg.evaluate(() => !matchState && !loadResumeSnapshot()), `${w}: Quit leaves nothing to come back to`); } }
     ok(!errs.length, `${w}: no page errors (${errs.join(' | ')})`); await ctx.close(); }

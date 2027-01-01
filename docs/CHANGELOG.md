@@ -2,6 +2,14 @@
 - Live with this push: OPT1 to OPT22, VILLAGE2, FIRSTHOUR2, EDITOR2 / 3, VFXRUN1, ZONES1-3 with INJURY1 and ZONEFX, BOSSIN, EXFX1 + FXGAPS1, EXMODES / EXMODES2, SOUND3 / 4, MATERIA2, DUNGEONQ1, COLLECT1A, JOURNEY1, NAMES2, LEADER2, FOLD11, BALROAD18b, HPBACK1, FACTIONKIT2, FUN1, ZONEROAD, PLATFORM1, PACKART1, VISUI1, TRANSIT1, EDITMAP1, TESTDEBT12 to 19.
 - Whole suite on GitHub on the same build (run 53081294051): smoke and six of eight parts green; the two failing checks (vfx6, expasync5) were the tests' own, fixed since in the tests and passing. Road Maps 0-40, two seeds: 256 / 267 of 281 in band, 272 / 277 within 10, none beyond 20.
 
+## 2027-01-01 Package COLLECT1B: ten puzzle fights on Maps 1 to 10
+- **Players:** a new stop on each of Maps 1-10, after the fight that shows the map's new skill: a set board, three cards, one goal ("Break the bramble by round 2"). The enemy holds no cards. A lost try costs nothing and starts again at once; after two, a hint. 50 XP, and 25 more for a perfect solve, once. Also on the Codex's Puzzles page. 12 languages.
+- **Fair by check:** every line of every puzzle was played. 1 or 2 of 19 to 65 lines win, none by luck (40 seeds); the obvious try and Auto fail; without the skill nothing wins.
+- **Unchanged:** the engine, the road's fights, the card data. A puzzle pays no card or Leaves and writes no record.
+- Also: the dungeon's bramble counter no longer stays over the map after the fight.
+- Refers to: (a) Hearthstone's Puzzle Lab (titles only, `docs/knowledge/puzzle-fights.md`) · (b) one lesson at a time; a mistake costs nothing.
+- **Code:** `BramblewoodPuzzle.fight`, `pzFight*` in `bramblewood-puzzle-ui.js`, `canonical/puzzles.json` `fights`, `tools/puzzle/fights_2027_01_01.js`. Tests: `collect1b`, `collect1b-page`. Decisions COLLECT1B-1 to -3. Notes: `docs/design/collect1b-2027-01-01.md`.
+
 ## 2027-01-01 RELFIX8: a test that forgot the Deep Moat
 - Nothing changes for players. `expasync5` failed once on GitHub (53 Health where it expected 75): that rival held a Deep Moat ("enemy brambles start 30% weaker"), which the match and the HUD counted and the test did not. It counts it now, and a fixed case checks the match and the HUD with a Deep Moat on either side.
 ## 2027-01-01 Package RELFIX5: a guide you can leave

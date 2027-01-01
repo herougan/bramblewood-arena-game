@@ -6634,7 +6634,7 @@ function endMatch(opts){
   if(matchState && matchState.testKit) stopTestKit();
   if(matchState && matchState.mode==='async') clearAsyncMatchState();
   if(matchState && matchState.mode==='liveRanked') leaveLiveMatch();
-  matchState = null; renderPlay();
+  matchState = null; syncDungeonChip();   renderPlay();
   restoreMatchReturnSpot();
 }
 function raidClockPillHTML(m){ const off = m.coopRoundOffset | 0  , cap = (m.raidRoundCap|0) - off, n = Math.max(1, Math.min(cap, (m.round || 1) - off)), last = n >= cap;

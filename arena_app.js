@@ -44332,7 +44332,7 @@ function endMatch(opts){
   if(matchState && matchState.testKit) stopTestKit();
   if(matchState && matchState.mode==='async') clearAsyncMatchState();
   if(matchState && matchState.mode==='liveRanked') leaveLiveMatch(); // sends an abandon notice (if the match wasn't already over) and tears down the Realtime channel either way
-  matchState = null; renderPlay();
+  matchState = null; syncDungeonChip(); /* COLLECT1B: its loop runs only in a fight, so the goal stayed up over the map */ renderPlay();
   restoreMatchReturnSpot();
 }
 // Back where you left off (2026-10-17, user: "after the match concludes, dont leave me midway of the page. I should be at the bottom

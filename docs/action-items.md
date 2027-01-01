@@ -394,6 +394,7 @@ The greater items, in order (owner 12-30 17:40: "Continue the greater action ite
 - [ ] UIUX1 (after the card design step): the UI / UX revamp on Rail + Sheet (UILAYOUT1-1 d: a side rail on iPad / PC, a bottom sheet on phone), every screen on phone, iPad and PC, from the PAGE10 picks and UITOOLS1's tools.
 - [ ] CODEX3: the Codex as a book: collections unlock in order (Bestiary, Magus Spellbook, Hunter's Guide), a How-to chapter per map function, an items chapter.
 - [ ] COLLECT1: collectathon challenges and puzzles, build packages A-F (docs/design/collect1-2026-12-06.md).
+  - [x] B (2027-01-01): ten puzzle fights, docs/design/collect1b-2027-01-01.md. Package A (collect.json, the evaluator, the Field Journal) is still to build: COLLECT1A of 12-31 was the collection score.
 - [ ] VILLAGE5 (after Step 8 settles): the village as a game screen: the estate at Map 11, Koin (VILLAGE-1), the parallax scene and its 21 building spots, levels 2-3 redrawn as upgrades of level 1.
 - [ ] SKINS1 (later): card skins as earned cosmetics: an animated premium skin (the ART17 / ART18 trial on the Golden Eagle) and a cheaper static skin with an effect (ART18b).
 - [ ] CONQ2 (later, at Map 100+): the zig-zag map animates into a world map; nodes glide to their places, the string relaxes into natural paths.
