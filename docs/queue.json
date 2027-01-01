@@ -4728,10 +4728,10 @@
    "brief": "/tmp/briefs/common-0101b.md",
    "log": "docs/design/opt25-log-2027-01-01.md",
    "status": "running",
-   "started": "2027-01-01T12:20:48",
-   "updated": "2027-01-01T12:20:48",
+   "started": "2027-01-01T12:53:31",
+   "updated": "2027-01-01T12:53:31",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "PACKODDS1",
@@ -4800,6 +4800,34 @@
    "status": "running",
    "started": "2027-01-01T12:41:00",
    "updated": "2027-01-01T12:41:00",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "FUN2",
+   "kind": "package",
+   "branch": "FUN2-m",
+   "worktree": "/home/claude/wt-FUN2-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T13:20:21",
+   "updated": "2027-01-01T13:20:21",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "ROAD2",
+   "kind": "package",
+   "branch": "road2",
+   "worktree": "/home/claude/wt-balroad17",
+   "agent": "a1bae52ded3f74207",
+   "brief": "/tmp/briefs/common-0101b.md",
+   "log": "docs/design/road2-log-2027-01-01.md",
+   "status": "running",
+   "started": "2027-01-01T13:21:22",
+   "updated": "2027-01-01T13:21:22",
    "last_log_line": "",
    "review": ""
   }

@@ -3995,7 +3995,7 @@ function rollSRankFind(mapId, rank, rng){
   if((rng || Math.random)() >= S_FIND_CHANCE) return null;
   const defs = getCardDefs(), owned = id=> myUnlockedCardIds.has(id) || ((myCardCopies[id]||[]).length > 0);
   const pool = [...new Set([root, ...CONQUEST_MAPS.filter(x=> x.sub && x.parent === root.id)].flatMap(mp=> mp.nodes.flatMap(n=> Object.keys(n.deck||{}))))]
-    .filter(id=> defs[id] && !defs[id].token && !defs[id].test && !isEquipmentDef(defs[id]) && !isUnattainable(defs[id]) && !owned(id));
+    .filter(id=> defs[id] && !defs[id].token && !defs[id].test && !isEquipmentDef(defs[id]) && !isUnattainable(defs[id]) && !isClanOwn(defs[id])   && !owned(id));
   if(!pool.length) return null;
   setDialogueFlag(flag, true);
   return pool[Math.floor((rng || Math.random)()*pool.length)];
@@ -4478,7 +4478,7 @@ function gdPayFloor(d){
   if(m && m.adminWin){ pay.gold = pay.dust = 0; pay.admin = true; }
   else { if(pay.gold > 0) grantCurrency('gold', pay.gold); if(pay.dust > 0) grantCurrency('dust', pay.dust);
     const band = run.won ? (run.cleared ? 1 : run.factor / (run.won / run.total)) : 0;
-    try{ const pool = CoopM.cardPool(T.typeId, getCardDefs());
+    try{ const pool = CoopM.cardPool(T.typeId, getCardDefs()).filter(id=> !isClanOwn(getCardDefs()[id])  );
       (T.partLog || []).filter(r=> r.won).forEach(r=>{ if(pay.card || !pool.length) return; const chance = (RaidM && RaidM.raidFightDropChance ? RaidM.raidFightDropChance({killed: true, survived: true, rank: r.rank}) : 0) * band;
         if(Math.random() < chance){ const id = pool[Math.floor(Math.random() * pool.length)]; unlockCardForPlayer(id, 'groupDungeon'); pay.card = id; } }); }catch(e){}
     if(run.cleared) try{ const egg = rollEggDrop({kind: 'raidWin', deck: CoopM.floorDef(T.typeId, T.floorIdx).deck}, null, true); if(egg) pay.egg = egg; }catch(e){} }

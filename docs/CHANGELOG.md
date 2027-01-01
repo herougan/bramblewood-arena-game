@@ -6,6 +6,15 @@
 - **Numbers** (1,000 simulated players, Maps 0-20): a normal player finds 30 tokens, opens 4.8 boosters and gains 14.5 cards, 1.7% on top of today's 838 pack cards; no currency changes.
 - **Code:** `CLAN_TOKENS`, the SUBDROP1 block in `arena_app.js`; tokens live in the wallet's shard map (no SQL), the day's count in the map save. Knowledge `docs/knowledge/clan-tokens.md`, design `docs/design/subdrop1-2027-01-01.md`, simulation `tools/econ/clan_tokens_2027_01_01.js`, test `tests/subdrop1-2027-01-01.js`.
 - Refers to: (a) Hearthstone · (b) a pack skips a card you already hold the limit of, and prints its odds.
+## 2027-01-01 Package FUN2: one theme card each for Rabbits, Pounce, Swarm and Whales (proposal, nothing in the game changes)
+- **Found:** a good plain card does nothing for an old theme; one that rewards staying on theme does. One Warren Scout with Kin Rally 2 takes a Rabbit deck from 4% to 11%.
+- **Proposed** (FUN2-1): Sperm Whale Elder on Map 25, Warren Scout 27, Lynx 28, Swarm Matriarch 29, all inside the budget. In a trial with the cards players really collect, decks built for fun win 9.8% on Maps 31-40 (now 7.7) and the Map reference's road stays the same on all 315 fights.
+- **Tools:** `tools/fun2/theme_card_2027_01_01.js` (one card in a theme's deck, on GitHub), `tools/fun2/apply_2027_01_01.py` (the proposal; `--apply` writes it). Read first: `docs/knowledge/theme-support.md`.
+
+## 2027-01-01 Package OPT25: where a fight's style time goes (ledger C20)
+- **Players:** no change. No broad restyle was found that would save a third, so nothing was changed.
+- **Code:** `tools/perf/restyles.js` also gives the time by pass size and the longest passes; `tools/perf/redraw.js --css` tries a turn with extra rules.
+
 ## 2027-01-01 RELEASE0101 (owner 03:43: "release at 12pm", "12+pm, finish your tasks first")
 - Live with this push: OPT1 to OPT22, VILLAGE2, FIRSTHOUR2, EDITOR2 / 3, VFXRUN1, ZONES1-3 with INJURY1 and ZONEFX, BOSSIN, EXFX1 + FXGAPS1, EXMODES / EXMODES2, SOUND3 / 4, MATERIA2, DUNGEONQ1, COLLECT1A, JOURNEY1, NAMES2, LEADER2, FOLD11, BALROAD18b, HPBACK1, FACTIONKIT2, FUN1, ZONEROAD, PLATFORM1, PACKART1, VISUI1, TRANSIT1, EDITMAP1, TESTDEBT12 to 19.
 - Whole suite on GitHub on the same build (run 53081294051): smoke and six of eight parts green; the two failing checks (vfx6, expasync5) were the tests' own, fixed since in the tests and passing. Road Maps 0-40, two seeds: 256 / 267 of 281 in band, 272 / 277 within 10, none beyond 20.

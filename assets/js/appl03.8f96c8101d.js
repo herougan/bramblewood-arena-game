@@ -4364,7 +4364,7 @@ function teachingCardPick(){
   for(const k of TEACH_KEYS){
     if(f['teach:' + k]) continue;
     if(skillHiddenNow(k)) continue;
-    const ok = id=>{ const d = defs[id]; return d && d.effects && d.effects[k] != null && !d.token && !d.test && !isEquipmentDef(d) && !d.hidden && !d.tutorial && !(d.cost > 0) && !isUnattainable(d) && ['common','starter','basic'].includes(d.rarity || 'common') && (d.attack||0) + (d.health||0) <= 9 && !(myDeckCounts[id] > 0); };
+    const ok = id=>{ const d = defs[id]; return d && d.effects && d.effects[k] != null && !d.token && !d.test && !isEquipmentDef(d) && !d.hidden && !d.tutorial && !(d.cost > 0) && !isUnattainable(d) && !isClanOwn(d)   && ['common','starter','basic'].includes(d.rarity || 'common') && (d.attack||0) + (d.health||0) <= 9 && !(myDeckCounts[id] > 0); };
     const pool = Object.keys(defs).filter(ok); if(!pool.length) continue;
     const mine = arch ? pool.filter(id=> (defs[id].archetypes||[]).includes(arch)) : [];
     const from0 = mine.length ? mine : pool;
@@ -9711,7 +9711,7 @@ function tavernRecruitPool(){
   return Object.keys(defs).filter(id=>{ const d = defs[id]; const have = (myCardCopies[id]||[]).length; if(!d || !(seen.has(id) || have)) return false;
     if(have && have >= maxCopiesForRarity(d.rarity)) return false;
     if(d.token || d.hero || d.test || d.basic || d.cardType === 'materia' || d.cardType === 'item' || isHofVariant(d) || d.derivedFrom) return false;
-    try{ if(isUnattainable(d)) return false; }catch(e){}
+    try{ if(isUnattainable(d) || isClanOwn(d)  ) return false; }catch(e){}
     return TAVERN_RECRUIT_RARITIES.includes(d.rarity || 'common'); });
 }
 function tavernWeek(){ const wk = weekKey(); let st = null; try{ st = JSON.parse(localStorage.getItem(TAVERN_WEEK_KEY) || 'null'); }catch(e){}

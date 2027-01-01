@@ -21,6 +21,7 @@ const med = a=>{ const s = a.slice().sort((x, y)=> x - y); return s.length ? s[M
   const cdp = await ctx.newCDPSession(pg); await cdp.send('Emulation.setCPUThrottlingRate', {rate: CPU});
   // --stub (OPT24): the same turns with everything that reads the page to move things taken out (the glides, the hand's centring, the rect capture, the draw flip): the most any cheaper reading could save
   if(args.includes('--stub')) await pg.evaluate(()=>{ window.glideBoardCardsBatch = window.glideFromRect = window.handCentre = window.drawFlipNewHandCards = ()=>{}; window.captureBoardCardRects = ()=> null; });
+  if(opt('--css', '')) await pg.addStyleTag({content: opt('--css', '')}); // OPT25: an ablation, what a turn costs with some style rules on top
   await cdp.send('Performance.enable'); const MET = ['TaskDuration', 'LayoutDuration', 'RecalcStyleDuration'], metrics = async()=> Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(x=> [x.name, x.value]));
   const turns = []; const PROF = args.includes('--prof'); if(PROF){ await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', {interval: 300}); await cdp.send('Profiler.start'); }
   for(let k = 0; k < TURNS; k++){
