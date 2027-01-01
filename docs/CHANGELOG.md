@@ -5,7 +5,7 @@
 - **Players, the second lesson:** leaving it while the joining leader speaks no longer leaves the words over the village.
 - **Players, puzzles:** three hints are 20 words or fewer.
 - **Players, a rainy hour** (one in ten): the first tap on the road no longer waits for late files.
-- **Repository:** five design films as WebP instead of GIF (14.4 to 5.0 MB): tracked files were 8 MB over the 500 MB cap.
+- **Repository:** tracked files were 508 MB, cap 500: five design films as WebP instead of GIF, the two listening pages (sound3, sound5) in history only. 499 MB now.
 - **Checks:** `oldAccount`, `oldPlayer`, `oldGuest` in `tools/perf/app_cover.js` (`tests/lib/old-account.js`: old keys, every kind of published row); the tool now sees functions in files read in line. `loadfix1` reads every late file, last first, before the app and at three moments of its first run.
 - **Refers to:** (a) Stardew Valley's farm, which stands however you come home · (b) Visibility of system status (Nielsen 1).
 
