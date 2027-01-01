@@ -4788,6 +4788,20 @@
    "updated": "2027-01-01T12:20:49",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "ART34",
+   "kind": "package",
+   "branch": "art34",
+   "worktree": "/home/claude/wt-art33",
+   "agent": "ae651ee0bce8d21a1",
+   "brief": "/tmp/briefs/common-0101b.md",
+   "log": "docs/design/art34-log-2027-01-01.md",
+   "status": "running",
+   "started": "2027-01-01T12:41:00",
+   "updated": "2027-01-01T12:41:00",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
