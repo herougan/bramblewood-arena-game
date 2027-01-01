@@ -81,7 +81,7 @@ Benchmarks (sources at the end):
 | F3 | One name means one thing | glossary scan over texts | 0 clashes (Metal → Ore) | 1 | 12-19 | ORE1 |
 | F4 | A simple pack line-up | shop | Collector = normal; World 1 featured after Map 41 | in progress | 12-17 | PACKFAC1 |
 | F5 | Guests understand sign-in | guest shop names the sign-in reward | 100% of guest walls explained | Guest Shop line names their Leaves (ECON4) | 12-19 | GUESTHOOK |
-| F6 | Clan boosters are reachable and inflate nothing (SUBDROP1) | tools/econ/sim.js with clan tokens, free casual player, 30 days | first booster within 2 days of the first home map; ≥ 1 a week after; change in Leaves / Dust / Gold Leaves / Metal income: 0 | TBM (designed 12-23) | with the SUBDROP1 build | SUBDROP1 |
+| F6 | Clan boosters are reachable and inflate nothing (SUBDROP1) | tools/econ/clan_tokens_2027_01_01.js, 1,000 players, Maps 0-20 | first booster within 2 days of the first home map; ≥ 1 a week after; change in Leaves / Dust / Gold Leaves / Metal income: 0 | **met in the simulation**: 1 day; 4.8 boosters by Map 20 (about 2.5 a week from Map 7); 0 by design (no currency in or out, clan cards never melt) | 01-01 | SUBDROP1 |
 
 ## G. UI / UX
 | ID | Objective | Measure | Target (benchmark) | Now | By | Package |

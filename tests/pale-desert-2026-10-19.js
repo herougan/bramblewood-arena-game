@@ -32,7 +32,8 @@ const RP_MOVES = (()=>{ try{ return Object.fromEntries(JSON.parse(fs.readFileSyn
 const rpMoved = c=>{ const m = c && RP_MOVES[c.id]; if(!m) return false; if(m.to === 'awaitingSource') return !c.source && c.awaitingSource === true; if(m.to === 'base') return !c.source; return JSON.stringify(c.source) === JSON.stringify(m.to); };
 // 2026-11-16 (TESTFIX5): SKIR3 / LIST1 (11-12, 11-13) rebuilt every list from the owner's picks: a card is now placed by those lists (a pack card of a map that lists it) or cut (unattainable)
 const POOLS_TXT = Object.values(JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'map-pools.json'), 'utf8')).maps).map(e=> JSON.stringify(e));
-const ownerListed = c=> !!c && (c.unattainable === true || (!!c.source && POOLS_TXT.some(t=> t.includes('"' + c.id + '"'))));
+const inClan = c=> !!(c && c.source && c.source.kind === 'clan'); // 2027-01-01 (SUBDROP1): a clan booster's own card
+const ownerListed = c=> !!c && (c.unattainable === true || inClan(c) || (!!c.source && POOLS_TXT.some(t=> t.includes('"' + c.id + '"'))));
 // a held (awaitingSource) card keeps the obtain map it had for the budget's map term until it is placed again
 const rpBudgetCard = d=> d && RP_MOVES[d.id] && RP_MOVES[d.id].to === 'awaitingSource' ? Object.assign({}, d, {obtainMap: RP_MOVES[d.id].obtainBefore}) : d;
 const KEYS = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(i=> '18-A-' + i);
@@ -151,7 +152,7 @@ NEW.forEach(id=>{ const d = defs[id], b = d && T.budget(d);
   ok(d && d.locked && ((d.source && d.source.kind === 'map' && d.source.id === 'mpd' && KEYS.includes(d.source.node)) || rpMoved(d) || ownerListed(d)), `4. ${id} is a Pale Desert reward, or package RP or the owner's lists moved it on (${JSON.stringify(d && d.source)})`);
   ok(d && JSON.stringify(d.revealAfter) === JSON.stringify({map: 'md'}), `4. ${id}'s skills stay "?" until Map 18 is cleared`);
   ok(d && d.icon && d.flavor && (d.archetypes || []).includes('Desert') && /NightCafe/.test(d.creatorNote || ''), `4. ${id}: emoji, flavour, Desert, and the art brief in its note`);
-  ok(d && (d.unattainable === true || map.nodes.some(n=> n.deck[id])), `4. ${id} turns up in a Pale Desert fight (or is cut from the lists)`);
+  ok(d && (d.unattainable === true || inClan(d) || map.nodes.some(n=> n.deck[id])), `4. ${id} turns up in a Pale Desert fight (or is cut from the lists, or a clan's own)`);
 });
 { const a = src.indexOf('[SKILL_REVEAL_BEGIN]'), b = src.indexOf('/* [SKILL_REVEAL_END] */');
   const block = src.slice(src.lastIndexOf('/*', a), b), store = {}, cleared = new Set();

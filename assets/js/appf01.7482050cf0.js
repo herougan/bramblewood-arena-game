@@ -2755,6 +2755,18 @@ function bonusCopyChance(rarity){
   let i = BONUS_COPY_LADDER.indexOf(BONUS_COPY_ALIAS[rarity] || rarity || 'common'); if(i < 0) i = BONUS_COPY_LADDER.indexOf('legendary');
   return i <= 4 ? (5 - i) / 100 : 0.01 * Math.pow(0.5, i - 4);
 }
+function clanCardIds(id){ const defs = getCardDefs(), at = k=> RARITY_TIER_BANDS.indexOf(defs[k].rarity || 'common'); return Object.keys(defs).filter(k=>{ const d = defs[k]; if(d.derivedFrom || /@(lv|p)\d/.test(k) || d.token || d.test) return false; const s = cardSourceOf(d); return s.kind === 'clan' && s.id === id; }).sort((a, b)=> at(a) - at(b) || (a < b ? -1 : 1)); }
+function clanRoomOf(k){ return Math.max(0, maxCopiesForRarity((getCardDefs()[k] || {}).rarity || 'common') - copiesOwned(k)); }
+function clanShares(ids){ const defs = getCardDefs(), by = {}; ids.forEach(k=>{ const r = packRarityClass(defs[k].rarity); (by[r] = by[r] || []).push(k); }); const tot = Object.keys(by).reduce((t, r)=> t + (CLAN_SHARE[r] || 1), 0); return Object.keys(by).map(r=> ({r, ids: by[r], p: (CLAN_SHARE[r] || 1) / tot})); }
+function clanOpen(id){
+  if(!CLAN_TOKENS[id] || clanTokensOf(id) < CLAN_COST) return null;
+  const pulls = clanRoll(id); if(!pulls.length) return null;
+  myCurrencies.raidShards = Object.assign({}, myCurrencies.raidShards, {['clan-' + id]: clanTokensOf(id) - CLAN_COST}); saveCurrencies();
+  const pack = clanPack(id), foils = rollPackFoils(pack, pulls.length);
+  const results = pulls.map((k, i)=>{ const isNew = !copiesOwned(k), seenNew = !seenCardIds().has(k), finish = foils[i]; unlockCardForPlayer(k, 'clanBooster', finish ? {foil: true, finish} : null); return {id: k, isNew, seenNew, shiny: lastGrantWasShiny, foil: !!finish, finish: finish || null}; });
+  try{ queueMultiDeckSwap(pulls, 'clanBooster'); }catch(e){} try{ bumpQuestCounter('packsOpened', 1); }catch(e){}
+  const o = {results, leveledId: null, glow: rollPackGlow(results, getCardDefs()), jackpot: false, bonus: false}; queuePackReveal(pack, o); return {pack, o};
+}
 function copiesOwned(id){ return ((myCardCopies && myCardCopies[id]) || []).length; }
 function baseTrackPool(){ return packCardPool(getCardDefs(), 'basic', true, true); }
 function loadFactionPool(){

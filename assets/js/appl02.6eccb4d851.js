@@ -412,6 +412,7 @@ function cardWhereToGetText(d){
   if(src.kind==='event') return `Event: ${(src.name||src.theme||'coming soon')}`;
   if(src.kind==='smith') return 'The Blacksmith: craft it at the Forge';
   if(src.kind==='secret') return 'A secret somewhere on the road';
+  if(src.kind==='clan' && CLAN_TOKENS[src.id]) return TX('ui.sd1-where', {pack: CLAN_TOKENS[src.id].pack(), token: CLAN_TOKENS[src.id].token()});
   if(src.kind==='starpath') return TX('ui.c18-where-starpath', {path: c18StarPathName(src.path)});
   if(src.kind==='quest') return src.id === 'scale-trail' ? 'A hidden trail: follow the Dragon Scales' : 'A hidden quest on the road';
   if(src.kind==='raid'){ const r = (typeof allRaidDefs === 'function' ? allRaidDefs() : []).find(x=> x.id === src.id); return TX('ui.rc-source-raid', {name: r ? r.name : TX('ui.rc-a-raid'), shards: r ? raidShardName(r) : TX('ui.rc-trophy-shards')}); }
@@ -1787,6 +1788,7 @@ function codexPlacementHTML(d){
         <option value="map" ${src.kind==='map'?'selected':''}>Skirmish reward</option>
         <option value="pack" ${src.kind==='pack'?'selected':''}>Pack (Shop)</option>
         <option value="event" ${src.kind==='event'?'selected':''}>Event</option>
+        ${src.kind==='clan' ? `<option value="clan" selected>Clan booster (${escapeHtml(src.id || '?')})</option>` : ''  }
         ${src.kind==='starpath' ? `<option value="starpath" selected>Star path (${escapeHtml(c18StarPathName(src.path))}, mark ${escapeHtml(src.node || '?')})</option>` : ''  }
       </select>
       <select id="cdpMap" aria-label="Map" ${src.kind==='map'?'':'hidden'}>${maps}</select>
@@ -1826,6 +1828,7 @@ function wireCodexPlacement(defId){
       const was = raw.source || {}; raw.source = {kind:'map', id: document.getElementById('cdpMap').value, node};
       if(was.challenge === true && was.kind === 'map' && was.id === raw.source.id && was.node === node) raw.source.challenge = true;
     }
+    else if(k==='clan'){ if(!(raw.source && raw.source.kind === 'clan')) return; }
     else if(k==='starpath'){ if(!(raw.source && raw.source.kind === 'starpath')) return; }
     else if(k==='pack') raw.source = {kind:'pack', tier: Math.max(1, parseInt(document.getElementById('cdpPackTier').value,10)||1)};
     else if(k==='event'){
@@ -2315,7 +2318,7 @@ function bestCopyClass(id, d){
   const foil = copies.find(c=> c && c.foil && c.finish) || copies.find(c=> c && c.foil);
   return [ownsShiny(id) ? 'is-shiny' : '', copyFinishClass(d, foil)].filter(Boolean).join(' ');
 }
-function canDisenchantCard(d){ if(!d || d.token || d.hero || d.cardType === 'materia') return false; const r = d.rarity || 'common'; return !(cardSourceOf(d).kind === 'base' || isFactionPoolDef(d)   || r === 'starter' || r === 'quest' || r === 'questunique' || isEventCard(d) || (d.source && d.source.kind === 'quest')); }
+function canDisenchantCard(d){ if(!d || d.token || d.hero || d.cardType === 'materia') return false; const r = d.rarity || 'common'; return !(['base', 'clan'  ].includes(cardSourceOf(d).kind) || isFactionPoolDef(d)   || r === 'starter' || r === 'quest' || r === 'questunique' || isEventCard(d) || (d.source && d.source.kind === 'quest')); }
 function disenchantSummary(){
   const defs = getCardDefs(); let copies = 0, dust = 0; const per = [];
   Object.keys(myCardCopies).forEach(id=>{ const idx = disenchantableCopies(id); if(!idx.length) return; const d = defs[id]; const each = idx.reduce((t, i)=> t + disenchantValue(d, myCardCopies[id][i]), 0); copies += idx.length; dust += each; per.push({id, n:idx.length, dust:each}); });
@@ -3992,7 +3995,7 @@ function rollSRankFind(mapId, rank, rng){
   if((rng || Math.random)() >= S_FIND_CHANCE) return null;
   const defs = getCardDefs(), owned = id=> myUnlockedCardIds.has(id) || ((myCardCopies[id]||[]).length > 0);
   const pool = [...new Set([root, ...CONQUEST_MAPS.filter(x=> x.sub && x.parent === root.id)].flatMap(mp=> mp.nodes.flatMap(n=> Object.keys(n.deck||{}))))]
-    .filter(id=> defs[id] && !defs[id].token && !defs[id].test && !isEquipmentDef(defs[id]) && !isUnattainable(defs[id]) && !owned(id));
+    .filter(id=> defs[id] && !defs[id].token && !defs[id].test && !isEquipmentDef(defs[id]) && !isUnattainable(defs[id]) && !isClanOwn(defs[id])   && !owned(id));
   if(!pool.length) return null;
   setDialogueFlag(flag, true);
   return pool[Math.floor((rng || Math.random)()*pool.length)];
@@ -4475,7 +4478,7 @@ function gdPayFloor(d){
   if(m && m.adminWin){ pay.gold = pay.dust = 0; pay.admin = true; }
   else { if(pay.gold > 0) grantCurrency('gold', pay.gold); if(pay.dust > 0) grantCurrency('dust', pay.dust);
     const band = run.won ? (run.cleared ? 1 : run.factor / (run.won / run.total)) : 0;
-    try{ const pool = CoopM.cardPool(T.typeId, getCardDefs());
+    try{ const pool = CoopM.cardPool(T.typeId, getCardDefs()).filter(id=> !isClanOwn(getCardDefs()[id])  );
       (T.partLog || []).filter(r=> r.won).forEach(r=>{ if(pay.card || !pool.length) return; const chance = (RaidM && RaidM.raidFightDropChance ? RaidM.raidFightDropChance({killed: true, survived: true, rank: r.rank}) : 0) * band;
         if(Math.random() < chance){ const id = pool[Math.floor(Math.random() * pool.length)]; unlockCardForPlayer(id, 'groupDungeon'); pay.card = id; } }); }catch(e){}
     if(run.cleared) try{ const egg = rollEggDrop({kind: 'raidWin', deck: CoopM.floorDef(T.typeId, T.floorIdx).deck}, null, true); if(egg) pay.egg = egg; }catch(e){} }
@@ -9506,7 +9509,7 @@ function wireBlacksmith(root){
   root.querySelectorAll('[data-fuse]').forEach(b=> b.onclick = async ()=>{
     const id = b.dataset.fuse, defs = getCardDefs(), to = fuseTargetRarity(defs[id] && defs[id].rarity);
     if(!to || ownedCount(id) <= FUSE_COPIES || spendableCount(id) < FUSE_COPIES) return;
-    const pool = Object.keys(defs).filter(x=> defs[x].rarity === to && !defs[x].token && !defs[x].test && defs[x].cardType !== 'materia' && !isEasterEgg(defs[x])   && ['pack','map'].includes(cardSourceOf(defs[x]).kind));
+    const pool = fusePool(to);
     if(!pool.length){ showToast(TX('toast.nothing-to-fuse-into-yet'), 'warn'); return; }
     const ok = await bwConfirm({title:TX('dialog.fuse'), body:TX('dialog.melt-copies-of-into-one-random', {FUSE_COPIES, v2: defs[id].name, v3: rarityDef(to).label}), okLabel:TX('dialog.fuse-2')});
     if(!ok || !spendCopies(id, FUSE_COPIES)) return;
