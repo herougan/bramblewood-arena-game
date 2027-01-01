@@ -1322,7 +1322,7 @@
   "units": 972,
   "live": 968,
   "pool": 4,
-  "proposed": 116,
+  "proposed": 114,
   "manual": 42,
   "existingVariants": 39,
   "biomeFrom": {
@@ -3651,8 +3651,8 @@
    "subtype": "elemental",
    "faction": "wild",
    "size": "small",
-   "stage": 1,
-   "firstMap": 1,
+   "stage": 3,
+   "firstMap": 13,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -3679,8 +3679,7 @@
     "home": [],
     "fights": {}
    },
-   "source": "pack",
-   "enemyOnly": true,
+   "source": "clan",
    "why": {
     "biome": "name",
     "family": "species Fish",
@@ -11171,8 +11170,8 @@
    "subtype": "structure",
    "faction": "wild",
    "size": "small",
-   "stage": 1,
-   "firstMap": 3,
+   "stage": 3,
+   "firstMap": 13,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -11200,8 +11199,7 @@
     "home": [],
     "fights": {}
    },
-   "source": "pack",
-   "enemyOnly": true,
+   "source": "clan",
    "structure": true,
    "why": {
     "biome": "type Coastal",
@@ -11584,8 +11582,7 @@
      "m10": 2
     }
    },
-   "source": "pack",
-   "enemyOnly": true,
+   "source": "clan",
    "why": {
     "biome": "fights mostly on mountain-sky",
     "family": "species Reptile",
@@ -26179,8 +26176,8 @@
    "subtype": null,
    "faction": "beasts",
    "size": "medium",
-   "stage": 2,
-   "firstMap": 7,
+   "stage": 4,
+   "firstMap": 19,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -26208,8 +26205,7 @@
     "home": [],
     "fights": {}
    },
-   "source": "pack",
-   "enemyOnly": true,
+   "source": "clan",
    "why": {
     "biome": "type Savanna",
     "family": "species Reptile",
@@ -27339,8 +27335,8 @@
    "subtype": null,
    "faction": "beasts",
    "size": "tiny",
-   "stage": 1,
-   "firstMap": 3,
+   "stage": 2,
+   "firstMap": 7,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -27368,8 +27364,7 @@
     "home": [],
     "fights": {}
    },
-   "source": "pack",
-   "enemyOnly": true,
+   "source": "clan",
    "why": {
     "biome": "type Savanna",
     "family": "species Canid",
@@ -28257,8 +28252,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "large",
-   "stage": 1,
-   "firstMap": 1,
+   "stage": 3,
+   "firstMap": 13,
    "body": {
     "cost": 4,
     "wait": 3,
@@ -28285,8 +28280,7 @@
     "home": [],
     "fights": {}
    },
-   "source": "pack",
-   "enemyOnly": true,
+   "source": "clan",
    "why": {
     "biome": "type Cephalopod",
     "family": "species Cephalopod",
@@ -35213,8 +35207,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "medium",
-   "stage": 1,
-   "firstMap": 3,
+   "stage": 4,
+   "firstMap": 19,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -35238,8 +35232,7 @@
     "home": [],
     "fights": {}
    },
-   "source": "pack",
-   "enemyOnly": true,
+   "source": "clan",
    "why": {
     "biome": "type Desert",
     "family": "species Reptile",
@@ -36814,8 +36807,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 1,
-   "firstMap": 1,
+   "stage": 3,
+   "firstMap": 13,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -36842,8 +36835,7 @@
     "home": [],
     "fights": {}
    },
-   "source": "pack",
-   "enemyOnly": true,
+   "source": "clan",
    "why": {
     "biome": "type River",
     "family": "species Mammal",
@@ -38908,8 +38900,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 1,
-   "firstMap": 3,
+   "stage": 3,
+   "firstMap": 13,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -38937,8 +38929,7 @@
     "home": [],
     "fights": {}
    },
-   "source": "pack",
-   "enemyOnly": true,
+   "source": "clan",
    "why": {
     "biome": "type Coral Reef",
     "family": "species Fish",
@@ -42605,8 +42596,8 @@
    "subtype": null,
    "faction": "gnawed",
    "size": "small",
-   "stage": null,
-   "firstMap": null,
+   "stage": 2,
+   "firstMap": 7,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -42630,8 +42621,7 @@
     "home": [],
     "fights": {}
    },
-   "source": null,
-   "enemyOnly": true,
+   "source": "clan",
    "why": {
     "biome": "type Swamp; type Mouse",
     "family": "species Mammal",
@@ -42655,8 +42645,8 @@
    "subtype": null,
    "faction": "gnawed",
    "size": "small",
-   "stage": null,
-   "firstMap": null,
+   "stage": 2,
+   "firstMap": 7,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -42680,8 +42670,7 @@
     "home": [],
     "fights": {}
    },
-   "source": null,
-   "enemyOnly": true,
+   "source": "clan",
    "why": {
     "biome": "type Swamp; type Mouse",
     "family": "species Rodent",
@@ -45621,8 +45610,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "tiny",
-   "stage": null,
-   "firstMap": null,
+   "stage": 2,
+   "firstMap": 7,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -45650,8 +45639,7 @@
     "home": [],
     "fights": {}
    },
-   "source": null,
-   "enemyOnly": true,
+   "source": "clan",
    "why": {
     "biome": "type Mouse; type Coastal",
     "family": "species Rodent",
@@ -46096,8 +46084,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": null,
-   "firstMap": null,
+   "stage": 4,
+   "firstMap": 19,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -46125,8 +46113,7 @@
     "home": [],
     "fights": {}
    },
-   "source": null,
-   "enemyOnly": true,
+   "source": "clan",
    "why": {
     "biome": "type Desert",
     "family": "species Insect",
@@ -46149,8 +46136,8 @@
    "subtype": null,
    "faction": "beasts",
    "size": "small",
-   "stage": null,
-   "firstMap": null,
+   "stage": 4,
+   "firstMap": 19,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -46182,8 +46169,7 @@
     "home": [],
     "fights": {}
    },
-   "source": null,
-   "enemyOnly": true,
+   "source": "clan",
    "why": {
     "biome": "type Desert",
     "family": "species Bird",
@@ -47594,8 +47580,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "medium",
-   "stage": null,
-   "firstMap": null,
+   "stage": 3,
+   "firstMap": 13,
    "body": {
     "cost": 1,
     "wait": 3,
@@ -47623,8 +47609,7 @@
     "home": [],
     "fights": {}
    },
-   "source": null,
-   "enemyOnly": true,
+   "source": "clan",
    "why": {
     "biome": "type Coastal",
     "family": "species Fish",
@@ -48892,8 +48877,8 @@
    "subtype": null,
    "faction": "hollow-kin",
    "size": "small",
-   "stage": 1,
-   "firstMap": 5,
+   "stage": 2,
+   "firstMap": 7,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -48916,8 +48901,7 @@
     "home": [],
     "fights": {}
    },
-   "source": "pack",
-   "enemyOnly": true,
+   "source": "clan",
    "why": {
     "biome": "type Cave",
     "family": "species Rodent",
@@ -54955,96 +54939,6 @@
    }
   },
   {
-   "id": "dire-tide-spirit",
-   "name": "Current Spirit",
-   "internalName": "Dire Tide Seahorse",
-   "nameProposal": true,
-   "icon": "💧",
-   "status": "proposed",
-   "rarity": "rare",
-   "biomes": [
-    "coast",
-    "mangrove"
-   ],
-   "family": "fish",
-   "sub": "Fish",
-   "animal": "seahorse",
-   "animalGroup": "seahorse",
-   "subtype": "elemental",
-   "faction": "wild",
-   "size": "medium",
-   "stage": 3,
-   "firstMap": 13,
-   "body": {
-    "cost": 1,
-    "wait": 1,
-    "attack": 3,
-    "health": 9,
-    "dmg": "water",
-    "resist": []
-   },
-   "skills": [],
-   "types": [
-    "Elemental",
-    "Fish"
-   ],
-   "maps": {
-    "home": [
-     "mk"
-    ],
-    "fights": {}
-   },
-   "source": null,
-   "variant": {
-    "tier": "dire",
-    "of": "tide-spirit",
-    "kind": "proposed",
-    "audience": "player",
-    "statsFrom": "N",
-    "lumber": 1,
-    "wait": 0,
-    "rarityStep": 1,
-    "eff": {
-     "attack": 1,
-     "health": 1.13
-    },
-    "N": 23.32,
-    "N2": 94.87,
-    "x1": 18,
-    "x2": 27,
-    "budgetOk": true,
-    "fit": 0.8,
-    "multDraft": {
-     "mult": {
-      "attack": 1.4,
-      "health": 1.5
-     },
-     "cost": 1,
-     "wait": 1,
-     "attack": 4,
-     "health": 10
-    },
-    "baseSkills": [
-     [
-      "tide",
-      null
-     ],
-     [
-      "evasive",
-      null
-     ]
-    ],
-    "map": "mk",
-    "mapName": "Mangrove Shallows",
-    "mapNo": 13
-   },
-   "why": {
-    "biome": "Tide Seahorse's ground, later on Mangrove Shallows (Map 13)",
-    "family": "from Tide Seahorse",
-    "faction": "from Tide Seahorse"
-   }
-  },
-  {
    "id": "dire-grey-seal-bull",
    "name": "Breakwater Seal Bull",
    "internalName": "Dire Grey Seal",
@@ -55866,93 +55760,6 @@
     "biome": "Taipan's ground, later on The Pale Desert (Map 20)",
     "family": "from Taipan",
     "faction": "from Taipan"
-   }
-  },
-  {
-   "id": "elder-sandfish",
-   "name": "Pale Sandfish",
-   "internalName": "Elder Sandfish",
-   "nameProposal": true,
-   "icon": "🦎",
-   "status": "proposed",
-   "rarity": "rare",
-   "biomes": [
-    "desert-glass",
-    "pale-desert"
-   ],
-   "family": "reptile",
-   "sub": "Reptile",
-   "animal": "sandfish skink",
-   "animalGroup": "lizard",
-   "subtype": null,
-   "faction": "wild",
-   "size": "huge",
-   "stage": 4,
-   "firstMap": 20,
-   "body": {
-    "cost": 2,
-    "wait": 2,
-    "attack": 4,
-    "health": 13,
-    "dmg": "physical",
-    "resist": []
-   },
-   "skills": [],
-   "types": [
-    "Reptile",
-    "Desert",
-    "Reptile"
-   ],
-   "maps": {
-    "home": [
-     "mpd"
-    ],
-    "fights": {}
-   },
-   "source": null,
-   "variant": {
-    "tier": "elder",
-    "of": "sandfish",
-    "kind": "proposed",
-    "audience": "player",
-    "statsFrom": "N",
-    "lumber": 1,
-    "wait": 1,
-    "rarityStep": 2,
-    "eff": {
-     "attack": 1.33,
-     "health": 1.3
-    },
-    "N": 31.71,
-    "N2": 175.41,
-    "x1": 25,
-    "x2": 52,
-    "budgetOk": true,
-    "fit": 0.8,
-    "multDraft": {
-     "mult": {
-      "attack": 1.8,
-      "health": 2
-     },
-     "cost": 2,
-     "wait": 2,
-     "attack": 5,
-     "health": 15
-    },
-    "baseSkills": [
-     [
-      "invisible",
-      2
-     ]
-    ],
-    "map": "mpd",
-    "mapName": "The Pale Desert",
-    "mapNo": 20
-   },
-   "why": {
-    "biome": "Sandfish's ground, later on The Pale Desert (Map 20)",
-    "family": "from Sandfish",
-    "faction": "from Sandfish"
    }
   },
   {
