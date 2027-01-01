@@ -1318,6 +1318,7 @@ Object.assign(CUES, {
   chestRattle(P, j){ j = j | 0; [0, 0.06, 0.12].forEach((d, i)=> P.fnoise(0.03, 0.06, {type:'bandpass', freq:900 + i*250 + j*120, q:3, attack:0.001, delay:d})); P.tone(1200 + j*180, 0.04, 'square', 0.015, 0.15); },
   chestBurst(P, t){ t = t | 0; P.fnoise(0.4, 0.08, {type:'highpass', freq:900, freqEnd:5200, attack:0.01}); P.sweep(220, 660, 0.18, 'triangle', 0.05);
     [523, 659, 784, 1046].slice(0, 2 + Math.min(2, t)).forEach((f, i)=> P.tone(f*(1 + t*0.06), 0.42, 'sine', 0.035, 0.08 + i*0.05)); },
+  chestCrackle(P, t){ t = t | 0; [0, 0.035, 0.09].forEach((d, i)=> P.fnoise(0.035, 0.09, {type:'bandpass', freq:2600 - i*600, q:1.6, attack:0.001, delay:d})); P.sweep(180 - t*18, 90, 0.2 + t*.05, 'sawtooth', 0.03); },
   lootPop(P, i){ i = i | 0; P.sweep(420 + i*40, 980 + i*60, 0.07, 'sine', 0.05); P.fnoise(0.05, 0.05, {type:'bandpass', freq:1500, q:1.4, attack:0.002}); P.tone(1320 + i*90, 0.1, 'sine', 0.025, 0.06); },
 });
 css('chest', `.fxv-chest{position:fixed; inset:0; z-index:12000; display:flex; align-items:center; justify-content:center; overflow:hidden; outline:none; cursor:pointer;
@@ -1349,6 +1350,13 @@ css('chest', `.fxv-chest{position:fixed; inset:0; z-index:12000; display:flex; a
 .fxv-chest-bit{position:absolute; z-index:4; left:0; top:0; opacity:0; pointer-events:none;}
 .fxv-chest-foot{position:relative; z-index:3; height:56px; display:grid; place-items:center;}
 .fxv-chest-hint{grid-area:1/1; font-size:13px; font-weight:600; color:rgba(255,246,220,.82);}
+.fxv-chest-tap{grid-area:1/1; display:grid; justify-items:center; gap:5px; font:800 18px/1.1 'Baloo 2',system-ui,sans-serif; color:#fff6d0; text-align:center;}
+.fxv-chest-tap small{font:600 12px/1.2 'Nunito',system-ui,sans-serif; color:rgba(255,246,220,.82);}
+.fxv-chest-pips{display:flex; gap:7px;} .fxv-chest-pips i{width:11px; height:11px; border-radius:3px; rotate:45deg; background:#2b1709; box-shadow:0 0 0 2px #fff6d0;}
+.fxv-chest[data-beat="1"] .fxv-chest-pips i:nth-child(1), .fxv-chest[data-beat="2"] .fxv-chest-pips i:nth-child(-n+2), .fxv-chest[data-beat="3"] .fxv-chest-pips i{background:var(--c); box-shadow:0 0 0 2px #fff6d0, 0 0 10px 2px var(--c);}
+.fxv-hold{position:fixed; z-index:12050; left:50%; bottom:max(14px, env(safe-area-inset-bottom)); width:160px; height:6px; margin-left:-80px; border-radius:3px; background:rgba(255,246,220,.25); overflow:hidden; pointer-events:none;}
+.fxv-hold::after{content:''; position:absolute; inset:0; border-radius:3px; background:#ffd04a; transform-origin:0 50%; animation:fxvHold .65s linear both;} @keyframes fxvHold{0%, 22%{transform:scaleX(0);} 100%{transform:scaleX(1);}}
+.fxv-chest.is-handoff .fxv-chest-loot{visibility:hidden;}
 .fxv-chest-go{grid-area:1/1; opacity:0; pointer-events:none;}
 .fxv-chest.is-settled .fxv-chest-go{pointer-events:auto;}
 .fxv-chest-tok[data-card]{cursor:pointer;} .fxv-chest-tok[data-card]:focus-visible{outline:3px solid #fff; outline-offset:4px;}
@@ -1432,6 +1440,20 @@ Object.assign(CUES, {
     if(r >= C4_LEG) P.tone(f(1175), 0.45, 'sine', 0.02, 0.16); },
 });
 let chestCur = null;
+const HOLD = 650;
+M.holdAnywhere = function(root, held){
+  let t = 0, bar = null; const off = ()=>{ clearTimeout(t); t = 0; if(bar){ bar.remove(); bar = null; } };
+  const on = ()=>{ off(); bar = document.createElement('i'); bar.className = 'fxv-hold'; bar.setAttribute('aria-hidden', 'true'); root.appendChild(bar); t = setTimeout(()=>{ off(); held(); }, HOLD); };
+  const dn = e=>{ if(!e.button) on(); }, key = e=>{ if((e.key === 'Enter' || e.key === ' ') && !e.repeat) on(); }, menu = e=> e.preventDefault();
+  root.addEventListener('pointerdown', dn); document.addEventListener('keydown', key, true); root.addEventListener('contextmenu', menu);
+  ['pointerup', 'pointercancel', 'keyup', 'blur'].forEach(k=> window.addEventListener(k, off, true));
+  return ()=>{ off(); root.removeEventListener('pointerdown', dn); document.removeEventListener('keydown', key, true); root.removeEventListener('contextmenu', menu);
+    ['pointerup', 'pointercancel', 'keyup', 'blur'].forEach(k=> window.removeEventListener(k, off, true)); };
+};
+M.track = (el, prop, pts, total)=> chestTrack(el, prop, pts, total);
+const TAP_WAIT = [1700, 500, 500], TAP_WAIT_HAND = 2600;
+SPRITES.chestCrack = {pal:{c:'currentColor', w:'#ffffff'}, rows:['........................', '......c.................', '......cw.........c......', '.......c........cw......', '.......wc.......c.......', '........c......wc.......',
+  '........cw....cc........', '.......cc......c........', '......wc.......cw.......', '......c..........c......', '.....c...........c......']};
 M.chestOpen = function(items, o){
   o = o || {}; const level = CHEST_LEVELS.includes(o.level) ? o.level : (o.level === 'none' ? 'none' : (RM() ? 'reduced' : 'high')), slots = !!o.slots;
   items = (items || []).filter(it=> it && it.html != null).slice(0, slots ? 16 : 8);
@@ -1439,7 +1461,7 @@ M.chestOpen = function(items, o){
   if(chestCur) chestCur.close(true);
   items = slots ? items.map((it, i)=> ({it, i, r: c4Rank(it)})).sort((a, b)=> (b.r - a.r) || a.i - b.i).map(x=> Object.assign({}, x.it, {rank: x.r}))
     : items.map((it, i)=> ({it, i})).sort((a, b)=> ((a.it.tier | 0) - (b.it.tier | 0)) || a.i - b.i).map(x=> x.it);
-  const L = o.labels || {}, red = level === 'reduced', lo = level === 'low', hi = level === 'high', n = items.length, tiers = items.map(it=> Math.max(0, Math.min(3, it.tier | 0)));
+  const L = o.labels || {}, red = level === 'reduced', taps = !!o.taps && !red, lo = level === 'low', hi = level === 'high', n = items.length, tiers = items.map(it=> Math.max(0, Math.min(3, it.tier | 0)));
   const tier = Math.max(...tiers), top = slots ? items[0] : items[n - 1], rnd = c4Rng(o.seed);
   const ki = slots ? chestKindIx(o, n, tier) : -1, kind = CHEST_KINDS[ki] || null, heat = kind ? ki : tier, kname = kind && L.kinds ? L.kinds[kind.id] || '' : '';
   const col = kind ? kind.ink : top.color || '#ffd04a';
@@ -1447,16 +1469,17 @@ M.chestOpen = function(items, o){
   const px = fit ? fit.px : px0, ts = fit ? fit.ts : innerWidth >= 600 ? 64 : 52;
   const ladder = Array.isArray(L.ladder) && L.ladder.length >= 14 ? C4_LADDER.map((d, i)=> [(L.ladder[i] && L.ladder[i].name) || d[0], (L.ladder[i] && L.ladder[i].color) || d[1]]) : C4_LADDER;
   const ranks = items.map(c4Rank), wear = q=> c4Wear(ladder[Math.max(0, Math.min(13, q))][1]);
-  const wob = red ? 0 : kind ? (lo ? [1, 1, 1, 2] : [1, 1, 2, 3])[ki] : lo ? (tier >= 2 ? 2 : 1) : 1 + tier, dropMs = lo ? 320 : 380, land = 120 + dropMs, wob0 = land + (lo ? 260 : 380), wobMs = 300, wobGap = 90;
+  const wob = red ? 0 : taps ? 2 : kind ? (lo ? [1, 1, 1, 2] : [1, 1, 2, 3])[ki] : lo ? (tier >= 2 ? 2 : 1) : 1 + tier, dropMs = lo ? 320 : 380, land = 120 + dropMs, wob0 = land + (lo ? 260 : 380), wobMs = 300, wobGap = 90;
   const burst = red ? 0 : wob0 + wob*(wobMs + wobGap) + (lo ? 60 : 160), gap = lo ? 210 : 300, rise = lo ? 380 : 520, first = burst + (lo ? 160 : 260);
   const itemAt = i=> red ? 150 : first + i*gap;
   const C4 = kind ? c4Plan(ranks, {red, lo, burst, rnd}) : null;
-  const settle = kind ? C4.settle : red ? 450 : itemAt(n - 1) + rise + 140, total = settle + (red ? 250 : kind ? 300 : 650);
+  const gates = taps ? [wob0, wob0 + wobMs + wobGap, wob0 + 2*(wobMs + wobGap) - 30] : [];
+  const settle = o.handoff ? burst + 420 : kind ? C4.settle : red ? 450 : itemAt(n - 1) + rise + 140, total = settle + (red ? 250 : kind ? 300 : 650);
   const sparks = red ? 0 : lo ? 6 : hi ? Math.min(40, 22 + 6*heat) : 16;
-  const plan = {level, tier, wobbles: wob, land, burst, settle, total, sparks, color: col, items: n};
+  const plan = {level, tier, wobbles: wob, land, burst, settle, total, sparks, color: col, items: n, gates};
   if(kind) Object.assign(plan, {kind: kind.id, rows: kind.rows, cols: kind.cols, cells: kind.rows*kind.cols, tiers, ranks, start: C4.start, ins: C4.app, s: C4.s, lands: C4.land,
     climbs: C4.climbs.map(c=> ({pings: c.pings, len: c.len, tease: c.tease, hold: c.hold})), moved: C4.moved, sortAt: C4.sortAt, sortMs: C4.sortMs, flips: C4.rev, streak: C4.streak, pitch: C4.pitch, great: C4.great, hit: C4.hit});
-  const root = document.createElement('div'); root.className = 'fxv-chest' + (kind ? ' fxv-chest2 c3-' + kind.id : '') + ' is-' + level; root.tabIndex = -1;
+  const root = document.createElement('div'); root.className = 'fxv-chest' + (kind ? ' fxv-chest2 c3-' + kind.id : '') + (o.handoff ? ' is-handoff' : '') + ' is-' + level; root.tabIndex = -1;
   root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); if(kname || L.aria) root.setAttribute('aria-label', kname || L.aria);
   root.dataset.level = level; root.dataset.wobbles = String(wob); root.dataset.tier = String(tier); if(kind){ root.dataset.kind = kind.id; root.dataset.tiers = tiers.join(''); root.dataset.ranks = ranks.join(','); }
   root.style.setProperty('--px', px + 'px'); root.style.setProperty('--ts', ts + 'px'); root.style.setProperty('--cap', cap + 'px'); if(fit) root.style.setProperty('--cw', fit.cw + 'px'); root.style.setProperty('--c', col);
@@ -1465,6 +1488,7 @@ M.chestOpen = function(items, o){
   const sfx = kind ? '.' + kind.id : '';
   const spr = (name, cls, row)=>{ const s = sprite(name + sfx, px), e = document.createElement('i'); e.className = 'fxv-chest-spr ' + cls; e.setAttribute('aria-hidden', 'true');
     e.style.cssText = `left:${-px}px; top:${row*px - px}px; box-shadow:${s.sh}; transform-origin:${px + s.w/2}px ${px + s.h}px;`; return e; };
+  const spr0 = (name, cls, row)=>{ const s = sprite(name, px), e = document.createElement('i'); e.className = 'fxv-chest-spr ' + cls; e.setAttribute('aria-hidden', 'true'); e.style.cssText = `left:${-px}px; top:${row*px - px}px; box-shadow:${s.sh};`; return e; };
   const esc = s=> String(s == null ? '' : s).replace(/[&<>"]/g, c=> ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[c]);
   const badge = it=> it.n ? `<b class="fxv-chest-n" aria-hidden="true">${it.n > 0 ? '+' : ''}${esc(it.n)}</b>` : '';
   const NEW = typeof TX === 'function' ? TX('results.new') : 'NEW!';
@@ -1472,7 +1496,7 @@ M.chestOpen = function(items, o){
   const cardAttr = it=> it.card ? ` role="button" tabindex="0" data-card="${esc(it.card)}" aria-label="${esc(it.label + (it.isNew ? ', ' + NEW : ''))}"` : ` role="img" aria-label="${esc(it.label)}"`;
   const capHTML = (it, i)=> it.card ? `${it.isNew ? `<b class="fxv-chest-new">${esc(NEW)}</b>` : ''}<span class="fxv-chest-cap" style="--capbg:${wear(ranks[i])}; --capink:${capInk(wear(ranks[i]))}"><b>${esc(it.label)}</b></span>` : '';
   const boxHTML = `<div class="fxv-chest-box"><i class="fxv-chest-rays" aria-hidden="true"></i><div class="fxv-chest-rig"></div><i class="fxv-chest-flash" aria-hidden="true"></i></div>`;
-  const foot = `<div class="fxv-chest-foot"><span class="fxv-chest-hint">${esc(L.skip || '')}</span><button type="button" class="btn primary big fxv-chest-go">${esc(L.collect || 'OK')}</button></div>`;
+  const foot = `<div class="fxv-chest-foot"><span class="fxv-chest-hint">${esc(L.skip || '')}</span>${taps ? `<span class="fxv-chest-tap"><span class="fxv-chest-pips" aria-hidden="true"><i></i><i></i><i></i></span>${esc(L.tap || '')}<small>${esc(L.hold || '')}</small></span>` : ''}<button type="button" class="btn primary big fxv-chest-go">${esc(L.collect || 'OK')}</button></div>`;
   let body;
   if(kind){
     const g = Math.max(2, Math.round(ts/18)), gem = sprite('c4gem', g);
@@ -1518,7 +1542,9 @@ M.chestOpen = function(items, o){
     T(rig, 'rotate', rot);
     T(seam, 'opacity', sea.concat([[burst - 40, 1], [burst + 120, 0]]));
     beams.forEach(b=>{ b._pts.o.push([burst - 60, .9], [burst + 100, 0]); T(b, 'opacity', b._pts.o); T(b, 'scale', b._pts.s.concat([[burst - 60, '1 1.4'], [burst + 100, '1 1']])); });
-    T(lid, 'translate', [[burst, '0px 0px', 'cubic-bezier(.2,.9,.4,1)'], [burst + 110, `0px ${-px*5}px`]]);
+    const lid0 = taps ? [[gates[0], '0px 0px', 'ease-out'], [gates[0] + 90, `0px ${-px}px`, 'ease-in'], [gates[0] + 210, '0px 0px'], [gates[1], '0px 0px', 'ease-out'], [gates[1] + 90, `0px ${-px*2}px`, 'ease-in'], [gates[1] + 230, `0px ${-px*.7}px`]] : [];
+    if(taps){ const ck = spr0('chestCrack', 'fxv-chest-crack', 8); ck.style.color = col; rig.appendChild(ck); T(ck, 'opacity', [[gates[1] + 60, 0, 'step-end'], [gates[1] + 61, 1], [gates[1] + 200, .75], [burst, 1], [burst + 110, 0]]); }
+    T(lid, 'translate', [...lid0, [burst, lid0.length ? `0px ${-px*.7}px` : '0px 0px', 'cubic-bezier(.2,.9,.4,1)'], [burst + 110, `0px ${-px*5}px`]]);
     T(lid, 'rotate', [[burst, '0deg'], [burst + 110, '-9deg']]);
     T(lid, 'opacity', [[burst + 70, 1], [burst + 110, 0]]);
     T(lidOpen, 'opacity', [[burst + 90, 0], [burst + 100, 1]]);
@@ -1532,6 +1558,7 @@ M.chestOpen = function(items, o){
       T(rig, 'opacity', [[burst + 60, 1], [burst + 280, 0]]);
       T(frame, 'opacity', [[burst + 40, 0], [burst + 160, 1]]); T(frame, 'scale', [[burst + 40, s0.toFixed(3), 'cubic-bezier(.2,.9,.3,1.25)'], [burst + 340, '1']]); }
     if(hi){ const sh = [[land, '0px 0px'], [land + 40, `0px ${px}px`], [land + 90, `0px ${-px*.5}px`], [land + 150, '0px 0px']];
+      if(taps) [1, 2].forEach(k=>{ const g = gates[k], a = px*(k === 2 ? .6 : .25)*(1 + heat); sh.push([g, '0px 0px'], [g + 40, `${a.toFixed(1)}px 0px`], [g + 90, `${(-a*.7).toFixed(1)}px 0px`], [g + 150, '0px 0px']); });
       if(C4 && C4.great){ const t0 = C4.rev[0]; [[0, 9, 5], [35, -8, -4], [70, 6, 4], [105, -5, -2], [140, 3, 2], [175, -2, -1]].forEach(([d, x, y])=> sh.push([t0 + d, `${x}px ${y}px`])); sh.push([t0 + 215, '0px 0px']); }
       T(col0, 'translate', sh); }
     const bit = (x, y, sz, c, kf)=>{ const e = document.createElement('i'); e.className = 'fxv-chest-bit'; e.setAttribute('aria-hidden', 'true');
@@ -1539,6 +1566,9 @@ M.chestOpen = function(items, o){
     if(!lo) [-1, 1].forEach(sd=>{ for(let k = 0; k < 5; k++){ const dx = sd*px*(3 + k*1.6 + Math.random()*2), dy = -px*(.6 + Math.random()*2.2), d = 380 + k*40;
       bit(sd < 0 ? px*3 : px*21, px*19.5, Math.max(3, Math.round(px*(k % 2 ? .9 : 1.4))), k % 2 ? '#b8a888' : '#e8dcc0',
         [{offset:0, opacity:0, translate:'0px 0px'}, {offset:at(land), opacity:0, translate:'0px 0px'}, {offset:at(land + 20), opacity:.95, translate:'0px 0px', easing:'cubic-bezier(.2,.8,.4,1)'}, {offset:at(land + d), opacity:0, translate:`${dx.toFixed(1)}px ${dy.toFixed(1)}px`}, {offset:1, opacity:0, translate:`${dx.toFixed(1)}px ${dy.toFixed(1)}px`}]); } });
+    if(taps && !lo) [0, 1].forEach(j=>{ const nc = (j ? 5 : 2) + 2*heat; for(let k = 0; k < nc; k++){ const sd = k % 2 ? 1 : -1, t0 = gates[j] + 70 + k*8, dx = sd*px*(4 + Math.random()*7), up = -px*(3 + Math.random()*5), P = kind ? kind.pal : CHEST_PAL;
+      bit(px*12 + sd*px*(5 + Math.random()*5), px*(9 + Math.random()*4), Math.max(3, Math.round(px*(k % 3 ? .8 : 1.3))), j && k % 3 === 0 ? col : k % 2 ? P.W : P.d,
+        [{offset:0, opacity:0, translate:'0px 0px'}, {offset:at(t0), opacity:0, translate:'0px 0px'}, {offset:at(t0 + 16), opacity:1, translate:'0px 0px', easing:'cubic-bezier(.2,.8,.4,1)'}, {offset:at(t0 + 110), opacity:1, translate:`${(dx*.6).toFixed(1)}px ${up.toFixed(1)}px`, easing:'ease-in'}, {offset:at(t0 + 210), opacity:0, translate:`${dx.toFixed(1)}px ${(px*5).toFixed(1)}px`}, {offset:1, opacity:0, translate:`${dx.toFixed(1)}px ${(px*5).toFixed(1)}px`}]); } });
     const palette = [col, '#ffffff', col, '#ffd04a'];
     for(let k = 0; k < sparks; k++){ const t0 = burst + Math.random()*90, d = 650 + Math.random()*450, dx = (Math.random()*2 - 1)*px*16, dy = -px*(8 + Math.random()*12), fall = px*(4 + Math.random()*6);
       bit(px*12 + (Math.random()*2 - 1)*px*4, px*7, Math.max(3, Math.round(px*(k % 3 ? 1 : 1.6))), palette[k % 4],
@@ -1590,13 +1620,15 @@ M.chestOpen = function(items, o){
       wave.style.cssText += `left:${cx0.toFixed(0)}px; top:${cy0.toFixed(0)}px; width:${(r0.width*1.2).toFixed(0)}px; height:${(r0.width*1.2).toFixed(0)}px;`;
       T(wave, 'opacity', [[t0, 0, 'step-end'], [t0 + 1, 1], [t0 + 650, 0]]); T(wave, 'scale', [[t0, '.4', 'cubic-bezier(.1,.7,.3,1)'], [t0 + 650, '7']]); }
   }
-  T(hint, 'opacity', [[0, red ? 0 : 1], [Math.max(0, settle - 200), red ? 0 : 1], [settle, 0]]);
+  T(hint, 'opacity', taps ? [[0, 0], [burst + 200, 0], [burst + 300, 1], [Math.max(burst + 301, settle - 200), 1], [settle, 0]] : [[0, red ? 0 : 1], [Math.max(0, settle - 200), red ? 0 : 1], [settle, 0]]);
+  { const tp = root.querySelector('.fxv-chest-tap'); if(tp) T(tp, 'opacity', [[land, 0], [land + 160, 1], [burst - 100, 1], [burst + 60, 0]]); }
   T(go, 'opacity', [[settle, 0], [settle + 220, 1]]); if(!red) T(go, 'translate', [[settle, '0px 8px', 'ease-out'], [settle + 220, '0px 0px']]);
-  const timers = new Set(), timer = (ms, fn)=>{ const id = setTimeout(()=>{ timers.delete(id); try{ fn(); }catch(e){} }, ms); timers.add(id); return id; };
+  const timers = new Set(); let sched = taps ? [] : null;
+  const timer = (ms, fn)=>{ if(sched) return sched.push([ms, fn]); const id = setTimeout(()=>{ timers.delete(id); try{ fn(); }catch(e){} }, ms); timers.add(id); return id; };
   const S = (ms, name, ...a)=> timer(ms, ()=>{ const K = soundKit(); if(K && typeof K[name] === 'function') K[name](...a); });
   const kit = (ms, name, ...a)=> timer(ms, ()=>{ try{ const K = typeof SoundKit !== 'undefined' ? SoundKit : null; if(K && typeof K[name] === 'function') K[name](...a); }catch(e){} });
   if(red) S(80, 'chestBurst', heat);
-  else { S(land, 'chestThud'); for(let j = 0; j < wob; j++) S(wob0 + j*(wobMs + wobGap), 'chestRattle', j); if(heat >= 2 && !lo) kit(wob0, 'rareRise', heat >= 3);
+  else { S(land, 'chestThud'); for(let j = 0; j < wob; j++) S(wob0 + j*(wobMs + wobGap), 'chestRattle', j); if(taps){ S(gates[0] + 40, 'lootPop', 0); S(gates[1] + 60, 'chestCrackle', heat); } if(heat >= 2 && !lo) kit(taps ? gates[1] : wob0, 'rareRise', heat >= 3);
     S(burst, 'chestBurst', heat); if(!kind) items.forEach((it, i)=>{ if((it.tier | 0) >= 1) kit(itemAt(i) + rise*.5, 'unlockChime'); else S(itemAt(i) + rise*.5, 'lootPop', i % 8); }); }
   if(kind){
     let lastPing = -1e9, rise6 = Infinity; const leg = ranks[0] >= C4_LEG;
@@ -1613,6 +1645,7 @@ M.chestOpen = function(items, o){
   let settled = false, closing = false, skipped = false, idle = null, idle2 = null, settledAt = 0, resolve = null;
   const done = new Promise(r=> resolve = r);
   const onSettle = ()=>{ if(settled || closing) return; settled = true; settledAt = performance.now(); root.classList.add('is-settled');
+    if(o.handoff){ resolve({skipped, shown:true}); close(); return; }
     if(sr) sr.textContent = items.map(it=> it.label).filter(Boolean).join(', ');
     try{ go.focus({preventScroll:true}); }catch(e){}
     if(!red && !lo) try{ const a0 = (total - burst)*.015; idle = rays.animate([{rotate:a0 + 'deg'}, {rotate:(a0 + 360) + 'deg'}], {duration:24000, iterations:Infinity}); }catch(e){}
@@ -1628,23 +1661,33 @@ M.chestOpen = function(items, o){
     unPop = ()=>{ mo.disconnect(); ov.style.zIndex = ''; ov.inert = was; root.inert = false; unPop = null; };
     mo.observe(ov, {attributes:true, attributeFilter:['hidden']}); };
   const skip = ()=>{ if(settled || closing) return; const late = A.length && A[0].currentTime != null && A[0].currentTime >= settle; skipped = !late;
-    timers.forEach(clearTimeout); timers.clear(); A.forEach(a=>{ try{ a.finish(); }catch(e){} });
+    timers.forEach(clearTimeout); timers.clear(); calm(); gate = gates.length; A.forEach(a=>{ try{ a.finish(); }catch(e){} });
     if(skipped) snd('lootPop', 3); onSettle(); };
-  const end = ()=>{ if(unPop) unPop(); timers.forEach(clearTimeout); timers.clear(); document.removeEventListener('keydown', onKey, true);
+  let gate = taps ? -1 : gates.length, waiting = false, byHand = false, idleA = null, unHold = null, ev = [];
+  const calm = ()=>{ waiting = false; if(idleA){ idleA.cancel(); idleA = null; } };
+  const stretch = from=>{ const to = gate + 1 < gates.length ? gates[gate + 1] : Infinity; timers.forEach(clearTimeout); timers.clear(); A.forEach(a=>{ a.currentTime = from; a.play(); });
+    ev.forEach(([ms, fn])=>{ if(ms >= from && ms < to) timer(ms - from, fn); }); if(to < Infinity) timer(to - from, wait); };
+  const wait = ()=>{ if(closing || settled) return; waiting = true; const t = gates[gate + 1]; A.forEach(a=>{ a.pause(); a.currentTime = t; });
+    if(!lo) try{ idleA = box.animate([{scale:'1 1'}, {scale:'1.03 .97', offset:.5}, {scale:'1 1'}], {duration: 760 - 160*(gate + 1), iterations: Infinity, easing:'ease-in-out'}); }catch(e){}
+    timer(byHand ? TAP_WAIT_HAND : TAP_WAIT[gate + 1], strike); };
+  const strike = ()=>{ if(closing || settled) return; calm(); gate++; root.dataset.beat = String(gate + 1); try{ if(byHand && navigator.vibrate && !lo) navigator.vibrate(8 + 8*gate); }catch(e){} stretch(gates[gate]); };
+  const tap = ()=>{ byHand = true; if(gate + 1 < gates.length) strike(); else if(!(taps && A.length && A[0].currentTime < burst + 60)) skip(); };
+  const end = ()=>{ if(unHold) unHold(); calm(); if(unPop) unPop(); timers.forEach(clearTimeout); timers.clear(); document.removeEventListener('keydown', onKey, true);
     A.concat(idle ? [idle] : [], idle2 ? [idle2] : []).forEach(a=>{ try{ a.cancel(); }catch(e){} }); root.remove(); if(chestCur === api) chestCur = null; resolve({skipped, shown:true}); };
   const close = now=>{ if(closing) return; closing = true; timers.forEach(clearTimeout); timers.clear(); root.style.pointerEvents = 'none';
     if(now || red) return end(); let f = null; try{ f = root.animate([{opacity:1}, {opacity:0}], {duration:180, fill:'forwards'}); }catch(e){}
     let gone = false; const fin = ()=>{ if(gone) return; gone = true; try{ f && f.cancel(); }catch(e){} end(); };
     if(f) f.onfinish = fin; setTimeout(fin, 420); };
   const onKey = e=>{ if(closing || unPop) return; const k = e.key, onCard = k !== 'Escape' && settled && root.contains(document.activeElement) && document.activeElement.closest('[data-card]');
-    if(k === 'Enter' || k === ' ' || k === 'Escape'){ e.preventDefault(); e.stopPropagation(); if(onCard) openCard(onCard); else if(settled) close(); else skip(); }
+    if(k === 'Enter' || k === ' ' || k === 'Escape'){ e.preventDefault(); e.stopPropagation(); if(e.repeat) return; if(onCard) openCard(onCard); else if(settled) close(); else if(k === 'Escape') skip(); else tap(); }
     else if(k === 'Tab'){ e.preventDefault(); const f = [...root.querySelectorAll('[data-card]'), go];
       try{ (settled ? f[(f.indexOf(document.activeElement) + (e.shiftKey ? f.length - 1 : 1)) % f.length] || go : root).focus({preventScroll:true}); }catch(err){} } };
   root.addEventListener('click', e=>{ const t = e.target.closest('[data-card]'); if(t) openCard(t); });
-  root.addEventListener('pointerdown', e=>{ if(closing || e.target.closest('.fxv-chest-go') || (settled && e.target.closest('[data-card]'))) return; if(!settled) skip(); else if(performance.now() - settledAt > 250) close(); });
+  root.addEventListener('pointerdown', e=>{ if(closing || e.target.closest('.fxv-chest-go') || (settled && e.target.closest('[data-card]'))) return; if(!settled) tap(); else if(performance.now() - settledAt > 250) close(); });
   go.addEventListener('click', e=>{ e.stopPropagation(); close(); });
   document.addEventListener('keydown', onKey, true);
   timer(settle, onSettle);
+  if(taps){ ev = sched; sched = null; stretch(0); unHold = M.holdAnywhere(root, ()=>{ if(!settled) skip(); }); }
   try{ root.focus({preventScroll:true}); }catch(e){}
   const api = {root, plan, close, skip, timers, anims: A};
   chestCur = api;
@@ -3056,3 +3099,144 @@ M.arise = (el, o)=>{ o = o || {}; const sp = speedOf(o), ms = [50, 90, 50, 60, 6
   if(t.animate) t.animate([{translate: '0 0', scale: '1 1'}, {translate: '0 2px', scale: '1.05 .93', offset: .38, easing: 'cubic-bezier(.2,.8,.4,1)'}, {translate: `0 ${-lift}px`, scale: '.97 1.05', offset: .68, easing: 'cubic-bezier(.6,0,.9,.5)'}, {translate: '0 0', scale: '1.05 .95', offset: .88}, {translate: '0 0', scale: '1 1'}], {duration: 560/sp});
   if(!o.lands) later(()=>{ if(el.isConnected) M.land(el, {w: o.w, ground: o.ground, level: 'low', speed: o.speed}); }, 490/sp); return 1; };
 })(typeof window !== 'undefined' ? window : globalThis);
+window.BWArrive = (function(){
+'use strict';
+const ART = {"board-frame:wood":"boardframes/wood","board-frame:brick":"boardframes/brick","board-frame:sandy-beach":"boardframes/sandy-beach","board-frame:feather":"boardframes/feather","board-frame:thorn":"boardframes/thorn","board-frame:coral":"boardframes/coral","board-frame:bone":"boardframes/bone","board-frame:pine-bark":"boardframes/pine-bark","board-frame:ice":"boardframes/ice","board-frame:obsidian":"boardframes/obsidian","board-frame:glow-moss":"boardframes/glow-moss","board-frame:gold":"boardframes/gold","battlefield:outskirts-meadow":"battlefields/m1","battlefield:storm-clover":"battlefields/mq-2","battlefield:rock-pool":"battlefields/mb-2","battlefield:thorn-corridor":"battlefields/mh-2","battlefield:coral-shelf":"battlefields/m7-2","battlefield:glass-sand":"battlefields/md-2","battlefield:wolfsbane-snowfield":"battlefields/m6","battlefield:eyrie-ledge":"battlefields/m10","battlefield:eye-of-the-volcano":"battlefields/me","battlefield:the-deep-dark":"battlefields/mjd","battlefield:temple-steps":"battlefields/mj4"};
+const W = 320, H = 236, MANY = 3;
+const V = ()=> window.FX && window.FX.V, slug = it=> it.id.split(':')[1];
+const kit = (name, ...a)=>{ try{ if(typeof SoundKit[name] === 'function') SoundKit[name](...a); }catch(e){} };
+const glyph = it=> cos2GlyphHTML(it), big = (it, cls, st)=> `<span class="arv-big ${cls || ''}" style="${st || ''}">${glyph(it)}</span>`;
+const IN = 'cubic-bezier(.55,0,1,.5)', OUT = 'cubic-bezier(.2,.8,.4,1)', POP = 'cubic-bezier(.3,1.5,.5,1)';
+function avWith(it){ const c = JSON.parse(JSON.stringify(COS.load())); c.owned[it.id] = c.owned[it.id] || {at: 1}; c.worn[cos2SlotFor(it, cos2Ctx())] = it.id; return Object.assign({}, loadAvatar(), COS.avatarPatch(c)); }
+const myName = ()=> (typeof myProfile !== 'undefined' && myProfile && myProfile.name) || 'Guest';
+const pcard = (av, cls, o)=> `<div class="arv-pc ${cls || ''}">${ui16PlayerCardHTML(av, myName(), Object.assign({size: 64}, o))}</div>`;
+function favourite(){ const D = getCardDefs(), own = ownedCardIds(D); return [COS.topOf(COS.stats().cardUse), COS.profile().showcaseCard, myLeaderId, ...Object.keys(myDeckCounts || {}), ...own].find(id=> id && D[id] && D[id].name) || Object.keys(D)[0]; }
+const tile = (id, cls)=> `<div class="arv-cd ${cls || ''}">${cardTileHTML(getCardDefs()[id], {size: 'full', inPlay: true})}</div>`;
+function board(img, inner){ const D = getCardDefs(), ids = [...new Set([favourite(), ...Object.keys(myDeckCounts || {}), ...ownedCardIds(D), ...Object.keys(D)])].filter(id=> D[id] && D[id].art).slice(0, 6);
+  const row = a=> `<div class="arv-row">${a.map(id=> `<i style="background-image:url(${escapeAttr(D[id].art)})"></i>`).join('')}</div>`;
+  return `<div class="arv-bd"><div class="arv-bg" style="background-image:url(${img})"></div>${inner || ''}${row(ids.slice(0, 3))}<div class="arv-mid"></div>${row(ids.slice(3, 6))}</div>`; }
+const MEADOW = ()=> artUrl('battlefields/m1');
+const lookUp = (a, el, t0, t1, deg)=>{ a.T(el, 'rotate', [[t0, '0deg', OUT], [t0 + 130, (deg || -16) + 'deg'], [t1, (deg || -16) + 'deg', 'ease-in-out'], [t1 + 160, '0deg']]); };
+const SCENES = {
+  decor(it){ const av = avWith(it), n = COS2_DECOR.indexOf(cos2SlotFor(it, cos2Ctx())) + 1;
+    return {html: pcard(av) + big(it, 'is-tok'), ms: 1750, play(a){ const head = a.$('.ui16-pcard-av > *'), own = a.$('.cos2-deco.is-d' + n), b = a.$('.is-tok'), p = a.box(head), q = own ? a.box(own) : p, y = p.y - p.h*.72;
+      b.style.left = p.x + 'px'; b.style.top = y + 'px';
+      a.T(b, 'translate', [[0, `0px ${-y - 70}px`, IN], [400, '0px 0px', OUT], [520, '0px -20px', IN], [640, '0px 0px'], [1150, '0px 0px', OUT], [1330, `${((q.x - p.x)*.5).toFixed(1)}px ${Math.min(-26, q.y - y - 26).toFixed(1)}px`, IN], [1520, `${(q.x - p.x).toFixed(1)}px ${(q.y - y).toFixed(1)}px`]]);
+      a.T(b, 'rotate', [[0, '-40deg'], [400, '0deg'], [520, '10deg'], [640, '0deg'], [1150, '0deg'], [1520, '360deg']]); a.T(b, 'scale', [[1150, '1'], [1520, (Math.max(.25, Math.min(1, q.h/56))).toFixed(2)]]); a.T(b, 'opacity', [[1519, 1, 'step-end'], [1520, own ? 0 : 1]]);
+      if(own){ a.T(own, 'opacity', [[0, 0, 'step-end'], [1520, 1]]); a.T(own, 'scale', [[1520, '1.5', OUT], [1700, '1']]); }
+      a.T(head, 'scale', [[390, '1 1'], [440, '1.18 .78', OUT], [560, '.95 1.06'], [660, '1 1']]); lookUp(a, head, 700, 1180); a.bits(p.x, p.y - p.h*.4, 7, 400, '#fff6d0'); if(own) a.bits(q.x, q.y, 9, 1520);
+      a.S(400, 'chestThud'); a.S(1160, 'lootPop', 2); a.S(1520, 'lootPop', 5); }}; },
+  pet(it){ return {html: pcard(avWith(it)) + big(it, 'is-tok'), ms: 1900, play(a){ const own = a.$('.cos2-deco.is-pet'), b = a.$('.is-tok'), q = own ? a.box(own) : {x: W*.8, y: H*.7, h: 28}, head = a.$('.ui16-pcard-av > *'), tr = [], sc = [];
+      b.style.left = q.x + 'px'; b.style.top = (q.y - 14) + 'px'; const X = [150, 96, 46, 0];
+      X.forEach((x, k)=>{ const t = 80 + k*330, x0 = k ? X[k - 1] : 210; tr.push([t, `${x0}px 0px`, OUT], [t + 140, `${(x0 + x)/2}px -32px`, IN], [t + 280, `${x}px 0px`]); sc.push([t, '1 1'], [t + 140, '.94 1.08'], [t + 280, '1 1'], [t + 300, '1.12 .86'], [t + 329, '1 1']); a.S(t + 280, 'tokenTock'); });
+      a.T(b, 'translate', tr); a.T(b, 'scale', sc.concat([[1420, '1 1'], [1560, (q.h/56).toFixed(2)]])); a.T(b, 'opacity', [[1559, 1, 'step-end'], [1560, own ? 0 : 1]]);
+      if(own){ a.T(own, 'opacity', [[0, 0, 'step-end'], [1560, 1]]); a.T(own, 'scale', [[1560, '1.35', OUT], [1740, '1']]); }
+      lookUp(a, head, 420, 1500, 14); const h = a.$('.arv-heart'); h.style.left = q.x + 'px'; h.style.top = (q.y - 20) + 'px'; a.T(h, 'opacity', [[1560, 0], [1640, 1], [1899, 0]]); a.T(h, 'translate', [[1560, '0px 0px', OUT], [1900, '0px -26px']]); a.S(1560, 'lootPop', 6); }, extra: '<span class="arv-heart">❤</span>'}; },
+  avatar(it){ return {html: `<div class="arv-coin"><span>${avatarHTML(loadAvatar(), 132)}</span><span>${avatarHTML(avWith(it), 132)}</span></div>`, ms: 1350, play(a){ const c = a.$('.arv-coin');
+      a.T(c, 'rotate', [[150, 'y 0deg', 'cubic-bezier(.3,0,.2,1)'], [1050, 'y 900deg']]); a.T(c, 'translate', [[150, '0px 0px', OUT], [560, '0px -34px', IN], [1050, '0px 0px']]); a.T(c, 'scale', [[1050, '1 1'], [1110, '1.12 .9'], [1260, '1 1']]);
+      a.bits(W/2, H/2, 14, 1050); a.S(150, 'swiftZip'); a.S(1050, 'lootPop', 5); }}; },
+  banner(it){ const av = avWith(it); return {html: pcard(loadAvatar(), 'is-old') + pcard(av, 'is-new') + '<i class="arv-roll"></i>', ms: 1350, play(a){ const n = a.$('.is-new'), r = a.$('.arv-roll'), p = a.box(a.$('.is-new .ui16-pcard')); r.style.height = (p.h + 14) + 'px'; r.style.top = p.y + 'px'; r.style.left = (p.x - p.w/2) + 'px';
+      const L = (p.x - p.w/2 + 0)/W*100, R = 100 - (p.x + p.w/2)/W*100; a.T(n, 'clipPath', [[250, `inset(0 ${(100 - L).toFixed(1)}% 0 0)`, 'cubic-bezier(.5,0,.3,1)'], [1050, `inset(0 ${R.toFixed(1)}% 0 0)`], [1051, 'inset(0 0% 0 0)']]);
+      a.T(r, 'translate', [[0, '-8px -130px', IN], [220, '-8px 0px'], [250, '-8px 0px', 'cubic-bezier(.5,0,.3,1)'], [1050, `${p.w - 8}px 0px`]]); a.T(r, 'scale', [[250, '1.5 1'], [1050, '.6 1']]); a.T(r, 'opacity', [[1050, 1], [1200, 0]]); a.S(220, 'chestThud'); a.S(300, 'swiftZip'); a.S(1050, 'lootPop', 4); a.bits(p.x + p.w/2, p.y, 8, 1050); }}; },
+  border(it){ return {html: pcard(loadAvatar(), 'is-old') + pcard(avWith(it), 'is-new is-sweep'), ms: 1450, play(a){ const n = a.$('.is-new'), p = a.box(a.$('.is-new .ui16-pcard')), c = [[1, -1, 380], [1, 1, 620], [-1, 1, 900], [-1, -1, 1140]];
+      a.T(n, '--arvp', [[200, 0, 'ease-in-out'], [1150, 1]]); c.forEach(([x, y, t], k)=>{ a.bits(p.x + x*p.w/2, p.y + y*p.h/2, 5, t); a.S(t, 'chestPing', 2 + k*2); }); a.T(n, 'scale', [[1150, '1'], [1220, '1.05'], [1380, '1']]); a.S(1160, 'lootPop', 5); }}; },
+  title(it){ const av = avWith(it); return {html: pcard(av, '', {noTitle: true}), ms: 700 + Math.min(900, 70*_t(it.name).length), pen: true, play(a){ const head = a.$('.ui16-pcard-av > *'); lookUp(a, head, a.ms - 260, a.ms, -10); a.T(a.$('.ui16-pcard'), 'scale', [[a.ms - 200, '1', OUT], [a.ms - 120, '1.05'], [a.ms, '1']]); }}; },
+  'name-effect'(it){ const av = avWith(it), nm = myName(); return {html: `<div class="arv-nm is-old">${[...nm].map(c=> `<b>${escapeHtml(c === ' ' ? '\u00a0' : c)}</b>`).join('')}</div><div class="arv-nm is-new">${cos2NameFxHTML(av, nm)}</div><i class="arv-glint"></i>`, ms: 1400, play(a){
+      const L = a.$$('.is-old b'), st = Math.min(70, 600/Math.max(1, L.length)); L.forEach((b, k)=> a.T(b, 'translate', [[200 + k*st, '0px 0px', OUT], [290 + k*st, '0px -16px', IN], [400 + k*st, '0px 0px']]));
+      const end = 300 + L.length*st; a.T(a.$('.is-new'), 'clipPath', [[260, 'inset(-20% 100% -20% 0)'], [end, 'inset(-20% 0% -20% 0)']]); a.T(a.$('.is-old'), 'clipPath', [[260, 'inset(-30% 0 -20% 0%)'], [end, 'inset(-30% 0 -20% 100%)']]);
+      a.T(a.$('.arv-glint'), 'translate', [[200, '0px 0px'], [end, W - 26 + 'px 0px']]); a.T(a.$('.arv-glint'), 'opacity', [[200, 0], [300, 1], [end - 80, 1], [end, 0]]); L.forEach((b, k)=>{ if(k < 9) a.S(260 + k*st, 'chestPing', k); }); a.bits(W/2, H/2, 14, end); }}; },
+  foil(it){ const id = favourite(); return {html: tile(id, 'is-old') + tile(id, 'is-new') + '<i class="arv-sweep"></i>', ms: 1500, mount(st){ const t = st.querySelector('.is-new .card-tile'); [...t.classList].filter(c=> /^(is-holo|holo-|p3-sheen)/.test(c)).forEach(c=> t.classList.remove(c)); t.querySelectorAll('.p3-sheen-layer').forEach(e=> e.remove()); t.classList.add('is-holo', 'holo-tilt', 'holo-' + it.finish); try{ decorateHolo(st); }catch(e){} },
+      play(a){ const p = a.box(a.$('.is-new .card-tile')), x = d=> ((p.x - p.w/2 + d*p.w)/W*100).toFixed(1); a.T(a.$('.is-new'), 'clipPath', [[250, `polygon(0 0, ${x(-.1)}% 0, ${x(-.45)}% 100%, 0 100%)`, 'ease-in-out'], [1050, `polygon(0 0, ${x(1.45)}% 0, ${x(1.1)}% 100%, 0 100%)`]]);
+      const w = a.$('.arv-sweep'); w.style.height = (p.h + 30) + 'px'; a.T(w, 'translate', [[250, `${p.x - p.w*.78}px 0px`, 'ease-in-out'], [1050, `${p.x + p.w*.78}px 0px`]]); a.T(w, 'opacity', [[200, 0], [330, 1], [950, 1], [1080, 0]]); [0, .35, .7].forEach((f, k)=> a.bits(p.x - p.w*.3 + f*p.w, p.y - p.h*.3 + k*p.h*.25, 5, 420 + k*230));
+      a.T(a.$('.is-new .card-tile'), 'scale', [[1050, '1', OUT], [1150, '1.06'], [1400, '1']]); a.S(250, 'rareRise'); a.S(1050, 'chestReveal', 5, 1.1); }}; },
+  'card-skin'(it){ const id = getCardDefs()[it.card] ? it.card : favourite(); return {html: tile(id, 'is-old') + tile(id, 'is-new'), ms: 1350, mount(st){ const t = st.querySelector('.is-new .card-tile'); if(!t.querySelector('.p3s-fx')) t.insertAdjacentHTML('beforeend', P3_FX_HTML); t.classList.add('p3s', 'p3s-' + it.fx); if(it.tier !== 'S1' && fxAtLeast('med')) t.classList.add('p3s-move'); },
+      play(a){ a.T(a.$('.is-new'), 'clipPath', [[300, 'circle(0% at 50% 50%)', OUT], [950, 'circle(75% at 50% 50%)']]); a.$$('.card-tile').forEach(t=> a.T(t, 'scale', [[120, '1'], [300, '.92', POP], [560, '1.06'], [900, '1']])); a.bits(W/2, H/2, 16, 320); a.S(300, 'chestReveal', 4, 1); }}; },
+  arrival(it){ return {html: tile(favourite(), 'is-new'), ms: 2300, play(a){ const c = a.$('.card-tile'), t = [60, 1180]; a.T(c, 'translate', t.flatMap(x=> [[x, '0px -230px', IN], [x + 300, '0px 0px'], [x + 960, '0px 0px', 'step-end']]).slice(0, -1)); a.T(c, 'scale', t.flatMap(x=> [[x + 300, '1 1'], [x + 350, '1.08 .93'], [x + 470, '1 1']]));
+      t.forEach(x=>{ a.at(x + 300, ()=>{ kit('chestThud'); try{ V().cardArrival(c, slug(it), {}); }catch(e){} }); }); }}; },
+  farewell(it){ return {html: tile(favourite(), 'is-new'), ms: 2100, play(a){ const c = a.$('.card-tile'); a.T(c, 'opacity', [[420, 1], [900, 0], [1600, 0], [1850, 1]]); a.T(c, 'scale', [[420, '1'], [900, '.86'], [1600, '.86', POP], [1850, '1']]); a.T(c, 'translate', [[300, '0px 0px'], [420, '-4px 0px'], [480, '4px 0px'], [540, '0px 0px']]);
+      a.at(420, ()=>{ kit('lootPop', 1); try{ V().cardFarewell(c, slug(it), {}); }catch(e){} }); a.S(1620, 'lootPop', 5); }}; },
+  'card-back'(it){ const b = `<i class="bw-back bk-unit${p3BackCls({back: it})}"></i>`; return {html: `<div class="arv-fan is-l">${b}</div><div class="arv-fan is-r">${b}</div><div class="arv-flip"><span>${tile(favourite())}</span><span>${b}</span></div>`, ms: 1500, play(a){
+      a.T(a.$('.arv-flip'), 'rotate', [[200, 'y 0deg', 'cubic-bezier(.5,0,.3,1)'], [760, 'y 180deg']]); a.T(a.$('.arv-flip'), 'translate', [[200, '0px 0px', OUT], [480, '0px -18px', IN], [760, '0px 0px']]);
+      [['.is-l', -1], ['.is-r', 1]].forEach(([s, d])=>{ a.T(a.$(s), 'opacity', [[780, 0, 'step-end'], [781, 1]]); a.T(a.$(s), 'rotate', [[800, '0deg', POP], [1150, 14*d + 'deg']]); a.T(a.$(s), 'translate', [[800, '0px 0px', POP], [1150, 44*d + 'px 10px']]); });
+      a.S(220, 'swiftZip'); a.S(800, 'lootPop', 3); a.S(900, 'lootPop', 5); a.bits(W/2, H/2, 12, 800); }}; },
+  'board-frame'(it){ const img = ART[it.id] ? artUrl(ART[it.id]) : ''; return {html: board(MEADOW(), ['t', 'r', 'b', 'l'].map(s=> `<i class="arv-fr is-${s}${img ? '' : ' is-plain'}" style="${img ? `background-image:url(${img})` : ''}"></i>`).join('')) + (img ? '' : big(it, 'is-crest')), ms: 1600, play(a){ const bd = a.$('.arv-bd'), sh = [];
+      [['.is-t', 0, -150, 50, 6], ['.is-r', 190, 0, 94, 50], ['.is-b', 0, 150, 50, 94], ['.is-l', -190, 0, 6, 50]].forEach(([s, x, y, bx, by], k)=>{ const t = 120 + k*290, e = a.$('.arv-fr' + s); a.T(e, 'translate', [[t, `${x}px ${y}px`, IN], [t + 230, '0px 0px']]); a.T(e, 'opacity', [[t, 0], [t + 60, 1]]); sh.push([t + 230, '0px 0px'], [t + 262, `${-Math.sign(x)*4}px ${-Math.sign(y)*4}px`], [t + 300, '0px 0px']);
+        const p = a.box(bd); a.bits(p.x - p.w/2 + bx/100*p.w, p.y - p.h/2 + by/100*p.h, 6, t + 230, '#e8dcc0'); a.S(t + 230, 'chestThud'); });
+      a.T(bd, 'translate', sh); a.T(bd, 'scale', [[1290, '1', OUT], [1370, '1.05'], [1540, '1']]); a.S(1300, 'lootPop', 6); const c = a.$('.is-crest'); if(c) a.T(c, 'scale', [[1200, '0', POP], [1450, '1']]); }}; },
+  battlefield(it){ return {html: board(MEADOW(), ART[it.id] ? `<div class="arv-bg is-new" style="background-image:url(${artUrl(ART[it.id])})"></div>` : `<div class="arv-bg is-new is-plain">${glyph(it)}</div>`), ms: 1350, play(a){ a.T(a.$('.arv-bg.is-new'), 'clipPath', [[250, 'circle(0% at 50% 50%)', 'ease-in-out'], [1000, 'circle(75% at 50% 50%)']]);
+      a.$$('.arv-row i').forEach((e, k)=>{ const t = 400 + (k % 3)*70 + (k > 2 ? 40 : 0); a.T(e, 'translate', [[t, '0px 0px', OUT], [t + 120, '0px -9px', IN], [t + 250, '0px 0px']]); }); a.S(250, 'swiftZip'); a.S(1000, 'lootPop', 4); }}; },
+  'lane-pip'(it){ return {html: board(MEADOW(), [22, 50, 78].map(x=> big(it, 'is-pip', `left:${x}%;top:50%`)).join('')), ms: 1250, play(a){ a.$$('.is-pip').forEach((e, k)=>{ const t = 150 + k*240; a.T(e, 'translate', [[t, '0px -170px', IN], [t + 260, '0px 0px', OUT], [t + 340, '0px -12px', IN], [t + 430, '0px 0px']]); a.S(t + 260, 'lootPop', 2 + k*2); }); }}; },
+  'bramble-look'(it){ const P = [[4, 92], [3, 66], [5, 38], [4, 12], [30, 4], [96, 92], [97, 64], [95, 36], [96, 10], [70, 4]]; return {html: board(MEADOW(), P.map(([x, y])=> big(it, 'is-vine', `left:${x}%;top:${y}%`)).join('')), ms: 1350, play(a){ a.$$('.is-vine').forEach((e, k)=>{ const t = 150 + (k % 5)*170; a.T(e, 'scale', [[t, '0', POP], [t + 330, '1']]); a.T(e, 'rotate', [[t, '-50deg'], [t + 330, `${(k % 3 - 1)*14}deg`]]); if(k < 5) a.S(t, 'lootPop', k); }); }}; },
+  'trigger-plate'(it){ return {html: board(MEADOW(), big(it, 'is-plate', 'left:50%;top:74%')), ms: 1250, play(a){ const e = a.$('.is-plate'); a.T(e, 'scale', [[200, '3', IN], [520, '1'], [570, '1.2 .8'], [700, '1 1']]); a.T(e, 'opacity', [[200, 0], [280, 1]]); a.T(e, 'rotate', [[200, 'y 0deg'], [520, 'y 360deg']]); a.bits(W/2, H*.68, 10, 520); a.S(520, 'chestThud'); a.S(560, 'lootPop', 4); }}; },
+  'tribe-flourish'(it){ return {html: board(MEADOW(), [0, 1, 2, 3, 4, 5].map(()=> big(it, 'is-orb', 'left:50%;top:76%')).join('')), ms: 1700, play(a){ a.$$('.is-orb').forEach((e, k)=>{ const pts = []; for(let j = 0; j <= 12; j++){ const g = k/6*Math.PI*2 + j/12*Math.PI*3; pts.push([150 + j*115, `${(Math.cos(g)*92).toFixed(1)}px ${(Math.sin(g)*34).toFixed(1)}px`]); } a.T(e, 'translate', pts); a.T(e, 'opacity', [[150, 0], [300, 1], [1400, 1], [1600, k ? 0 : 1]]); });
+      a.$$('.arv-row:last-child i').forEach((e, k)=> a.T(e, 'translate', [[500 + k*90, '0px 0px', OUT], [620 + k*90, '0px -14px', IN], [760 + k*90, '0px 0px']])); a.S(150, 'swiftZip'); a.S(600, 'lootPop', 3); a.S(900, 'lootPop', 5); }}; },
+  emote(it){ return {html: `<div class="arv-me">${avatarHTML(loadAvatar(), 92)}</div><div class="arv-say">${big(it)}</div>`, ms: 1800, play(a){ const s = a.$('.arv-say'), g = a.$('.arv-say .arv-big'), m = a.$('.arv-me'); a.T(s, 'scale', [[250, '0', POP], [560, '1']]); a.T(m, 'translate', [[120, '0px 0px', OUT], [230, '0px -18px', IN], [340, '0px 0px']]); a.T(m, 'scale', [[340, '1 1'], [390, '1.1 .88'], [480, '1 1']]);
+      const tr = [], ro = []; [620, 1140].forEach(t=>{ tr.push([t, '0px 0px', OUT], [t + 130, '0px -16px', IN], [t + 260, '0px 0px']); ro.push([t, '0deg'], [t + 90, '-14deg'], [t + 230, '14deg'], [t + 380, '0deg']); a.S(t, 'lootPop', t > 1000 ? 6 : 3); }); a.T(g, 'translate', tr); a.T(g, 'rotate', ro); a.S(260, 'swiftZip'); }}; },
+  'map-marker'(it){ return {html: road(it, [[72, 34]], 'is-pin'), ms: 1200, play(a){ const e = a.$('.is-pin'), r = a.$('.arv-ring'), p = a.box(e); a.T(e, 'translate', [[120, '0px -190px', IN], [440, '0px 0px', OUT], [550, '0px -22px', IN], [680, '0px 0px']]); r.style.left = '72%'; r.style.top = '40%'; a.T(r, 'opacity', [[440, 0, 'step-end'], [441, 1], [1000, 0]]); a.T(r, 'scale', [[440, '.3', OUT], [1000, '2.6']]); a.bits(p.x, p.y + 14, 8, 440, '#e8dcc0'); a.S(440, 'chestThud'); a.S(680, 'lootPop', 4); }}; },
+  trail(it){ return {html: road(it, ROAD, 'is-step') + `<span class="arv-walker">${avatarHTML(loadAvatar(), 46)}</span>`, ms: 1800, play(a){ const w = a.$('.arv-walker'), n = ROAD.length, pos = ([x, y])=> `${(x/100*300).toFixed(1)}px ${(y/100*190 - 26).toFixed(1)}px`; a.T(w, 'translate', ROAD.flatMap((p, k)=>{ const t = 120 + k*230, q = ROAD[k + 1]; return q ? [[t, pos(p), OUT], [t + 110, pos([(p[0] + q[0])/2, (p[1] + q[1])/2 - 6]), IN]] : [[t, pos(p)]]; }));
+      a.$$('.is-step').forEach((e, k)=>{ const t = 120 + k*230 + 120; if(k === n - 1){ a.T(e, 'opacity', [[0, 0]]); return; } a.T(e, 'scale', [[t, '0', POP], [t + 220, '1']]); a.S(t, 'tokenTock'); }); }}; },
+  'victory-sting'(it){ return {html: `<div class="arv-horn">${big(it)}</div>` + [0, 1, 2, 3, 4, 5].map(k=> `<span class="arv-note">${k % 2 ? '♪' : '♫'}</span>`).join(''), ms: 1700, play(a){ const h = a.$('.arv-horn'); a.T(h, 'rotate', [[150, '0deg'], [350, '-16deg'], [1200, '-16deg'], [1400, '0deg']]); const sc = [[200, '1']]; [300, 520, 740, 960].forEach((t, k)=>{ sc.push([t, '1'], [t + 60, k === 3 ? '1.3' : '1.14'], [t + 180, '1']); a.S(t, 'chestReveal', k === 3 ? 5 : 0, [1, 1.26, 1.5, 2][k]); }); a.T(h, 'scale', sc);
+      a.$$('.arv-note').forEach((e, k)=>{ const t = 300 + k*130, g = -1.35 + k*.42; a.T(e, 'translate', [[t, '0px 0px', OUT], [t + 620, `${(Math.cos(g - .6)*120).toFixed(0)}px ${(-58 - (k % 3)*22)}px`]]); a.T(e, 'opacity', [[t, 0], [t + 80, 1], [t + 420, 1], [t + 620, 0]]); }); }}; },
+  'codex-cover'(it){ return {html: `<div class="arv-book"><i class="arv-page"></i><div class="arv-cover"><span>${glyph(it)}</span></div></div>`, ms: 1250, play(a){ const c = a.$('.arv-cover'), b = a.$('.arv-book'); a.T(c, 'rotate', [[200, 'y -168deg', IN], [760, 'y 0deg']]); a.T(b, 'translate', [[200, '55px 0px', IN], [760, '0px 0px']]); a.T(b, 'scale', [[760, '1 1'], [820, '1.07 .95'], [960, '1 1']]); a.bits(W/2, H/2 + 60, 10, 760, '#e8dcc0'); a.S(260, 'swiftZip'); a.S(760, 'chestThud'); }}; },
+  'ex-heart'(it){ return {html: `<div class="arv-line">${big(it).repeat(3)}</div>`, ms: 1400, play(a){ a.$$('.arv-big').forEach((e, k)=>{ const t = 150 + k*220; a.T(e, 'scale', [[t, '0', POP], [t + 260, '1'], [960, '1', OUT], [1040, '1.25'], [1120, '1'], [1180, '1.16'], [1300, '1']]); a.S(t, 'lootPop', 2 + k); }); a.S(960, 'heartbeat', false); }}; },
+  'ex-tally'(it){ return {html: `<div class="arv-line is-small">${big(it).repeat(5)}</div>`, ms: 1400, play(a){ a.$$('.arv-big').forEach((e, k)=>{ const t = 150 + k*190; a.T(e, 'translate', [[t, '0px -130px', IN], [t + 220, '0px 0px', OUT], [t + 290, '0px -9px', IN], [t + 360, '0px 0px']]); a.T(e, 'opacity', [[t, 0], [t + 60, 1]]); a.S(t + 220, 'chestPing', k*2); }); }}; },
+  'ex-stamp'(it){ return {html: `<div class="arv-paper"><i></i><i></i><i></i>${big(it)}</div>`, ms: 1200, play(a){ const e = a.$('.arv-big'), p = a.$('.arv-paper'); a.T(e, 'scale', [[250, '3.4', IN], [520, '1']]); a.T(e, 'opacity', [[250, 0], [400, 1]]); a.T(p, 'translate', [[520, '0px 0px'], [550, '0px 7px'], [600, '0px -4px'], [680, '0px 0px']]); a.bits(W/2, H/2, 12, 520, '#e8dcc0'); a.S(520, 'chestThud'); }}; },
+  'ex-badge-frame'(it){ return {html: `<div class="arv-badge is-sweep">${glyph(it)}</div>`, ms: 1300, play(a){ const b = a.$('.arv-badge'); a.T(b, '--arvp', [[200, 0, 'ease-in-out'], [950, 1]]); a.T(b, 'scale', [[950, '1', OUT], [1040, '1.12'], [1200, '1']]); [2, 5, 8].forEach((r, k)=> a.S(260 + k*240, 'chestPing', r)); a.bits(W/2, H/2, 14, 950); }}; },
+};
+const ROAD = [[8, 86], [24, 66], [42, 74], [58, 50], [74, 58], [90, 30]];
+function road(it, pts, cls){ return `<div class="arv-map"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M8 86 L24 66 L42 74 L58 50 L74 58 L90 30"/></svg><i class="arv-ring"></i>${pts.map(([x, y])=> big(it, cls, `left:${x}%;top:${y}%`)).join('')}</div>`; }
+const plain = it=> ({html: big(it, 'is-solo'), ms: 900, play(a){ a.T(a.$('.is-solo'), 'scale', [[100, '.2', POP], [480, '1']]); a.bits(W/2, H/2, 12, 380); a.S(300, 'lootPop', 4); }});
+const sceneOf = it=>{ try{ return (SCENES[it.category] || plain)(it); }catch(e){ console.warn('arrive', it.id, e); return plain(it); } };
+function run(stage, sc, it, still, name){
+  const A = [], timers = new Set(), Z = stage.offsetWidth ? stage.getBoundingClientRect().width/W : 1, col = cos2RarColor(it.rarity), tier = chest1Tier(it.rarity); let over = false;
+  stage.innerHTML = sc.html + (sc.extra || ''); stage.dataset.scene = it.category; if(sc.mount) try{ sc.mount(stage); }catch(e){}
+  stage.querySelectorAll('.arv-cd').forEach(e=>{ const t = e.firstElementChild, r = t && t.getBoundingClientRect(); if(r && r.height) t.style.zoom = String(Math.min(1.4, 214/(r.height/Z))); });
+  if(still) return {finish(){}, stop(){}, done: Promise.resolve()};
+  const a = {ms: sc.ms, $: s=> stage.querySelector(s), $$: s=> [...stage.querySelectorAll(s)], T(el, prop, pts){ if(!el) return; const x = V().track(el, prop, pts, sc.ms); if(x) A.push(x); },
+    at(ms, fn){ const id = setTimeout(()=>{ timers.delete(id); fn(); }, ms); timers.add(id); }, S(ms, ...s){ a.at(ms, ()=> kit(...s)); },
+    box(el){ const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect(); return {x: (r.left - s.left + r.width/2)/Z, y: (r.top - s.top + r.height/2)/Z, w: r.width/Z, h: r.height/Z}; },
+    bits(x, y, n, ms, c){ if(!fxAtLeast('med')) n = Math.ceil(n/3); n = Math.round(n*(1 + tier*.25)); for(let k = 0; k < n; k++){ const e = document.createElement('i'), g = k/n*Math.PI*2 + Math.random()*.7, d = 20 + Math.random()*(26 + tier*10), z = k % 3 ? 4 : 6; e.className = 'arv-bit'; e.style.cssText = `left:${x - z/2}px;top:${y - z/2}px;width:${z}px;height:${z}px;background:${c || (k % 2 ? col : '#fff6d0')}`; stage.appendChild(e);
+      a.T(e, 'translate', [[ms, '0px 0px', OUT], [Math.min(sc.ms, ms + 420), `${(Math.cos(g)*d).toFixed(1)}px ${(Math.sin(g)*d).toFixed(1)}px`]]); a.T(e, 'opacity', [[ms, 0, 'step-end'], [ms + 1, 1], [Math.min(sc.ms, ms + 420), 0]]); } }};
+  sc.play(a);
+  const t0 = sc.pen ? 120 : Math.max(0, sc.ms - 480), txt = name.querySelector('b'), pen = name.querySelector('.arv-pen'); a.T(name, 'clipPath', [[t0, 'inset(-30px 50% -10px 50%)', OUT], [t0 + 260, 'inset(-30px -20px -10px -20px)']]);
+  if(sc.pen && pen){ const w = txt.getBoundingClientRect().width/Z, e0 = t0 + 260, e1 = sc.ms - 280; a.T(txt, 'clipPath', [[e0, 'inset(0 100% 0 0)'], [e1, 'inset(0 0% 0 0)']]); const pts = []; for(let k = 0; k <= 12; k++) pts.push([e0 + (e1 - e0)*k/12, `${(w*k/12).toFixed(1)}px ${k % 2 ? -5 : 2}px`]); a.T(pen, 'translate', pts); a.T(pen, 'opacity', [[e0 - 60, 0], [e0, 1], [e1, 1], [e1 + 160, 0]]); for(let t = e0; t < e1; t += 130) a.S(t, 'tokenTock'); a.S(e1, 'lootPop', 5); }
+  if(tier >= 2) a.S(sc.ms - 120, 'packReveal', tier >= 3 ? 11 : 7);
+  let ok; const done = new Promise(r=> ok = r); const end = ()=>{ if(over) return; over = true; timers.forEach(clearTimeout); timers.clear(); A.forEach(x=>{ try{ x.finish(); }catch(e){} }); stage.querySelectorAll('.arv-bit').forEach(e=> e.remove()); ok(); };
+  const last = setTimeout(end, sc.ms); if(document.hidden) end();
+  return {finish(){ clearTimeout(last); const was = over; end(); return !was; }, stop(){ clearTimeout(last); end(); A.forEach(x=>{ try{ x.cancel(); }catch(e){} }); }, done};
+}
+const KICK = {drop: ['✨', 'ui.cos2-drop'], pack: ['🎁', 'ui.cos2-pack']};
+let cur = null;
+function show(list){
+  if(cur) cur.close();
+  const rank = it=> (COS2_DRAWN.has(it.category) ? 100 : 0) + COS.rank(it.rarity);
+  const all = list.filter(x=> x && x.it).sort((a, b)=> rank(a.it) - rank(b.it)); if(!all.length) return Promise.resolve();
+  const packs = all.filter(x=> x.kind === 'pack'), rest = all.filter(x=> x.kind !== 'pack'), many = all.length > MANY, turn = many ? (packs.length ? packs : rest.slice(-1)) : packs.concat(rest), still = !fxAtLeast('low') || reducedMotion() || !V() || !V().track, back = document.activeElement;
+  const ov = document.createElement('div'); ov.className = 'modal-overlay cos2-reveal arv' + (still ? ' is-still' : ''); ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); document.body.appendChild(ov);
+  const unInert = bwInertOthers(ov); let i = -1, shelved = false, scene = null, unHold = null, gone = false, tm = 0, resolve; const done = new Promise(r=> resolve = r);
+  const close = ()=>{ if(gone) return; gone = true; clearTimeout(tm); if(scene) scene.stop(); if(unHold) unHold(); document.removeEventListener('keydown', onKey, true); unInert(); ov.remove(); if(cur === api) cur = null; try{ if(back && back.isConnected && back !== document.body) back.focus({preventScroll: true}); }catch(e){} resolve(); };
+  const onKey = e=>{ if(e.key !== 'Escape') return; e.preventDefault(); e.stopPropagation(); close(); };
+  const focus = s=> setTimeout(()=>{ const b = !gone && ov.querySelector(s); if(b) b.focus({preventScroll: true}); }, 30);
+  const next = ()=>{ clearTimeout(tm); if(shelved) close(); else if(i + 1 < turn.length) step(); else if(many) shelf(); else close(); };
+  function step(){ if(scene) scene.stop(); const x = turn[++i], it = x.it, k = KICK[x.kind] || ['🎨', COS2_CAT_TX[it.category]], more = i + 1 < turn.length || many, tier = chest1Tier(it.rarity), later = !COS2_DRAWN.has(it.category);
+    ov.style.setProperty('--cos-r', cos2RarColor(it.rarity)); ov.dataset.tier = tier; ov.setAttribute('aria-label', TX(k[1]) + ': ' + _t(it.name));
+    ov.innerHTML = `<i class="arv-rays" aria-hidden="true"></i><div class="modal arv-col"><div class="cos2-reveal-kick">${k[0]} ${escapeHtml(TX(k[1]))}${turn.length > 1 ? ` <span class="arv-of">${i + 1}/${turn.length}</span>` : ''}</div>
+      <div class="arv-view"><div class="arv-stage" aria-hidden="true"></div></div>
+      <div class="arv-txt"><div class="arv-name${_t(it.name).length > 20 ? ' is-long' : ''}"><b>${escapeHtml(_t(it.name))}</b><i class="arv-pen" aria-hidden="true">🪶</i></div><small>${escapeHtml(rarityLabelOf(it.rarity))} · ${escapeHtml(TX(COS2_CAT_TX[it.category]))}</small>${later ? `<small class="arv-later">${escapeHtml(TX('ui.cos2-later'))}</small>` : ''}
+      <div class="cos2-reveal-btns"><button type="button" class="btn primary" data-act="wear">${escapeHtml(TX('ui.cos2-wear-it'))}</button><button type="button" class="btn" data-act="ok">${escapeHtml(more ? TX('ui.deck2-next') : _t('Continue'))}</button></div>${all.length > 1 ? `<small class="arv-hint">${escapeHtml(TX('ui.open1-hold', {n: all.length}))}</small>` : ''}</div></div>`;
+    scene = run(ov.querySelector('.arv-stage'), sceneOf(it), it, still, ov.querySelector('.arv-name')); if(still) kit('lootPop', 4); focus('[data-act="wear"]'); }
+  function shelf(){ if(gone) return; clearTimeout(tm); if(scene){ scene.stop(); scene = null; } if(unHold){ unHold(); unHold = null; } shelved = true; const top = all[all.length - 1].it; ov.style.setProperty('--cos-r', cos2RarColor(top.rarity)); const t = TX('ui.cos2-toast-new-n', {n: all.length}); ov.setAttribute('aria-label', t);
+    ov.innerHTML = `<i class="arv-rays" aria-hidden="true"></i><div class="modal arv-col is-shelf"><div class="cos2-reveal-kick">${escapeHtml(t)}</div><div class="cos2-grid">${all.slice().reverse().map(({it}, k)=> `<button type="button" class="cos2-tile" data-arv-id="${escapeAttr(it.id)}" style="--cos-r:${cos2RarColor(it.rarity)};--k:${k}"><span class="cos2-glyph" aria-hidden="true">${glyph(it)}</span><span class="cos2-nm">${escapeHtml(_t(it.name))}</span><small></small></button>`).join('')}</div>
+      <div class="cos2-reveal-btns"><button type="button" class="btn primary" data-act="ok">${escapeHtml(_t('Continue'))}</button></div></div>`; paint(); if(!still) all.slice(0, 8).forEach((x, k)=> setTimeout(()=>{ if(!gone) kit('lootPop', k); }, 60*k)); focus('[data-act="ok"]'); }
+  const paint = ()=>{ const c = COS.load(); ov.querySelectorAll('[data-arv-id]').forEach(b=>{ const it = COS.item(b.dataset.arvId), on = Object.values(c.worn).includes(it.id); b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); b.querySelector('small').textContent = on ? '✓ ' + TX('ui.cos2-worn') : TX('ui.cos2-wear-it'); }); };
+  ov.addEventListener('click', e=>{ const b = e.target.closest('button'); if(!b){ if(scene) scene.finish(); return; }
+    if(b.dataset.arvId){ cos2WearNow(COS.item(b.dataset.arvId)); kit('lootPop', 5); paint(); return; }
+    if(b.dataset.act === 'wear'){ if(b.classList.contains('is-on')) return next(); cos2WearNow(turn[i].it); if(scene) scene.finish(); b.classList.add('is-on'); b.textContent = '✓ ' + TX('ui.cos2-worn'); kit('chestReveal', 3, 1.2); if(!still) try{ ov.querySelector('.arv-stage').animate([{translate: '0px 0px'}, {translate: '0px -12px', offset: .35, easing: 'ease-in'}, {translate: '0px 0px'}], {duration: 320, easing: 'ease-out'}); }catch(x){} tm = setTimeout(next, still ? 300 : 620); return; }
+    next(); });
+  document.addEventListener('keydown', onKey, true);
+  const api = {ov, close, get i(){ return i; }, get scene(){ return scene; }}; cur = api;
+  if(all.length > 1 && V() && V().holdAnywhere) unHold = V().holdAnywhere(ov, shelf);
+  step(); return done;
+}
+return {show, stop(){ if(cur) cur.close(); }, state: ()=> cur, scenes: ()=> Object.keys(SCENES)};
+})();

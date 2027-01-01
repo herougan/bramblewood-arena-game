@@ -7329,6 +7329,8 @@ const COS2_CAT_TX = {profile: 'ui.cos2-cat-profile', avatar: 'ui.cos2-cat-avatar
   'card-skin': 'ui.cos2-cat-card-skin', foil: 'ui.cos2-cat-foil', arrival: 'ui.cos2-cat-arrival', farewell: 'ui.cos2-cat-farewell', 'card-back': 'ui.cos2-cat-card-back', 'board-frame': 'ui.cos2-cat-board-frame', battlefield: 'ui.cos2-cat-battlefield',
   'bramble-look': 'ui.cos2-cat-bramble-look', 'lane-pip': 'ui.cos2-cat-lane-pip', 'trigger-plate': 'ui.cos2-cat-trigger-plate', 'tribe-flourish': 'ui.cos2-cat-tribe-flourish', emote: 'ui.cos2-cat-emote', 'map-marker': 'ui.cos2-cat-map-marker',
   trail: 'ui.cos2-cat-trail', 'victory-sting': 'ui.cos2-cat-victory-sting', 'codex-cover': 'ui.cos2-cat-codex-cover', 'ex-heart': 'ui.cos2-cat-ex-heart', 'ex-tally': 'ui.cos2-cat-ex-tally', 'ex-stamp': 'ui.cos2-cat-ex-stamp', 'ex-badge-frame': 'ui.cos2-cat-ex-badge-frame'};;
+const COS2_DRAWN = new Set(['avatar', 'title', 'name-effect', 'banner', 'border', 'decor', 'pet', 'card-skin', 'foil', 'arrival', 'farewell', 'card-back', 'ex-heart', 'ex-tally', 'ex-stamp', 'ex-badge-frame']);;
+const COS2_DECOR = ['decor1', 'decor2', 'decor3'];;
 COS.items().forEach(it=>{ if(it.legacy == null) return;
   if(it.category === 'avatar' && !AVATAR_CHARACTERS.some(c=> c.id === it.legacy)) AVATAR_CHARACTERS.push({id: it.legacy, name: it.name, emoji: it.glyph});
   if(it.category === 'title' && !AVATAR_TITLES.some(t=> t.id === it.legacy)) AVATAR_TITLES.push({id: it.legacy, label: it.name, hint: ''});

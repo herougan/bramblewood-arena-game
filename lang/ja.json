@@ -7876,5 +7876,8 @@
  "{word} unlocked": "{word}解放",
  "Big boss ahead. From round 2, Mirage hands each side a fresh 1/1 Illusion every round.": "この先は大ボス。ラウンド2から、蜃気楼が毎ラウンド両陣営に新しい1/1の幻影を与える。",
  "A big boss under Ash Rain! From round 2 both brambles take 1 a round; day bonuses halve.": "灰の雨の下の大ボス！ラウンド2から両方のイバラが毎ラウンド1を受け、昼のボーナスは半減する。",
- "Big boss": "大ボス"
+ "Big boss": "大ボス",
+ "Tap the chest!": "宝箱をタップ！",
+ "Hold to skip": "長押しでスキップ",
+ "Hold to see all {n}": "長押しで{n}個すべて見る"
 }

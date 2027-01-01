@@ -7875,5 +7875,8 @@
  "{word} unlocked": "{word} desbloqueado",
  "Big boss ahead. From round 2, Mirage hands each side a fresh 1/1 Illusion every round.": "Se acerca un gran jefe. Desde la ronda 2, Espejismo da a cada bando una Ilusión 1/1 nueva cada ronda.",
  "A big boss under Ash Rain! From round 2 both brambles take 1 a round; day bonuses halve.": "¡Un gran jefe bajo Lluvia de ceniza! Desde la ronda 2 ambas zarzas reciben 1 por ronda; los bonos de día se reducen a la mitad.",
- "Big boss": "Gran jefe"
+ "Big boss": "Gran jefe",
+ "Tap the chest!": "¡Toca el cofre!",
+ "Hold to skip": "Mantén para saltar",
+ "Hold to see all {n}": "Mantén para ver los {n}"
 }

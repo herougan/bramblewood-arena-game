@@ -1313,6 +1313,7 @@ R({id:'chest-open', stage:'screen', note:'CHEST1: thud and dust, wobbles (1 + th
   {key:'C1M', label:'CHEST1 · Effects Medium: no shake or leak beams, 16 sparks', play:()=> open('epic', 'med')},
   {key:'C1W', label:'CHEST1 · Effects Low: one or two wobbles, still rays, 6 sparks', play:()=> open('legendary', 'low')},
   {key:'C1R', label:'CHEST1 · Reduced motion: opened, the loot fades in', play:()=> open('epic', 'reduced')},
+  {key:'C1T', label:'OPEN1 · Three taps: strain, crack, burst (tap it, or leave it)', play:()=> open('epic', 'high', {taps:true, labels:Object.assign({}, LABELS, {tap:'Tap the chest!', hold:'Hold to skip'})})},
   {key:'C1S', label:'CHEST1 · A tap at 0.8 s skips to the end', play:ctx=>{ const p = open('legendary', 'high'); return ctx.wait(800).then(()=>{ const r = document.querySelector('.fxv-chest'); if(r) r.dispatchEvent(new PointerEvent('pointerdown', {bubbles:true})); return p; }); }},
 ]});
 })();

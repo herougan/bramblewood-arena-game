@@ -1,0 +1,5 @@
+{"tx": {
+"ui.open1-tap": {"en": "Tap the chest!", "fr": "Touche le coffre !", "de": "Tippe auf die Truhe!", "es": "¡Toca el cofre!", "it": "Tocca il forziere!", "pt": "Toque no baú!", "tl": "I-tap ang baul!", "ta": "பெட்டியைத் தட்டு!", "id": "Ketuk petinya!", "zh-Hans": "点击宝箱！", "zh-Hant": "點擊寶箱！", "ja": "宝箱をタップ！", "ko": "상자를 탭하세요!"},
+"ui.open1-skip": {"en": "Hold to skip", "fr": "Maintiens pour passer", "de": "Halten: überspringen", "es": "Mantén para saltar", "it": "Tieni premuto: salta", "pt": "Segure para pular", "tl": "Diinan para laktawan", "ta": "தவிர்க்க அழுத்திப் பிடி", "id": "Tahan untuk lewati", "zh-Hans": "长按跳过", "zh-Hant": "長按跳過", "ja": "長押しでスキップ", "ko": "길게 눌러 건너뛰기"},
+"ui.open1-hold": {"en": "Hold to see all {n}", "fr": "Maintiens pour voir les {n}", "de": "Halten: alle {n} zeigen", "es": "Mantén para ver los {n}", "it": "Tieni premuto: vedi tutti e {n}", "pt": "Segure para ver os {n}", "tl": "Diinan para makita ang {n}", "ta": "{n} அனைத்தையும் காண அழுத்திப் பிடி", "id": "Tahan untuk lihat semua {n}", "zh-Hans": "长按查看全部 {n} 个", "zh-Hant": "長按查看全部 {n} 個", "ja": "長押しで{n}個すべて見る", "ko": "길게 눌러 {n}개 모두 보기"}
+}}
