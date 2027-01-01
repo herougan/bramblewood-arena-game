@@ -34,6 +34,7 @@ function proLateSideLevel(mapId){
   const main = mainConquestMaps().find(x=> mapNumberOf(x.id) === open); if(!main) return null; const fights = roadCurveFights(main); if(!fights.length) return null;
   let t = 0; fights.forEach(n=>{ try{ t += roadEnemyLevelExact(n) || 0; }catch(e){} }); return Math.round(t / fights.length * 100) / 100; }
 function liegeOfApp(e){ const g = e && e.liegeGrant; return g && typeof g === 'object' && Object.keys(g).length ? g : LIEGE_DEFAULT_APP; } function skillDefaultGet(k){ return skillDefaultGets[k] || (skillDefaultGets[k] = e=> e[k]); }
+function roadNever(r){ return ROAD_NEVER.includes(ROAD_RARITY_STEPS[roadRarityStep(r)]); }
 function foilClass(d){ return (d && d.splashEffect==='foil') ? 'card-tile-foil' : ''; }
 function swarmSkillText(v, n){ return Array.isArray(v) && v.length && String(v[0]).startsWith('skill:') ? TX('ui.swarm-skill', {n: n || 1, skill: v.map(swarmWhat).join(' / ')}) : ''; }
 function syncLateSkillDefs(){ const have = new Set(SKILL_DEFS.map(s=> s.key));   PASSIVE_DEFS.forEach(p=>{ if(p && p.key && !have.has(p.key)){ have.add(p.key); SKILL_DEFS.push(passiveToSkillDef(p)); } }); }

@@ -13,9 +13,6 @@ const TAG_SUGGESTIONS = [
   'Insect','Mammal','Bird','Reptile','Amphibian','Fish','Arachnid','Crustacean','Mollusk','Mythical','Undead',
   'Deep Sea','Forest','Mountain','Desert','Arctic','Plains','Swamp','Cave','Sky','Ruins','River',
 ];;
-const ROAD_NEVER = ['ancient', 'divine', 'void', 'daemonic'];;
-const SIDE_RARITY_INTRO = {me:'epic', mx:'heroic'};;
-const ROAD_EPIC_HEROIC_FROM = ROAD_MAIN_FROM.epic;;
 const BAL2_FIRST_RARE_MAP = 5;;
 const SKILL_COUNTERS = {
   changeling: ['keenEye'],

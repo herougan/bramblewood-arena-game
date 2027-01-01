@@ -1388,7 +1388,10 @@ const RARITY_MAX_COPIES = {
 const ROAD_RARITY_STEPS = ['common', 'uncommon', 'rare', 'veryrare', 'superrare', 'epic', 'heroic', 'unique', 'legendary', 'mythic', 'ancient', 'divine', 'void', 'daemonic'];;
 const ROAD_RARITY_ALIAS = {starter:'common', quest:'uncommon', questunique:'unique', special:'rare', eventrare:'rare', devlegendary:'legendary', eventlegendary:'legendary', devancient:'ancient'};;
 const RARITY_INTRO = {common:0, uncommon:1, rare:5, veryrare:10, superrare:20, epic:21, heroic:21, unique:30, legendary:40, mythic:60};;
+const ROAD_NEVER = ['ancient', 'divine', 'void', 'daemonic'];;
+const SIDE_RARITY_INTRO = {me:'epic', mx:'heroic'};;
 const ROAD_MAIN_FROM = {epic:22, heroic:25};;
+const ROAD_EPIC_HEROIC_FROM = ROAD_MAIN_FROM.epic;;
 const SPLASH_EFFECT_DEFS = [
   {key:'none', label:'None'},
   {key:'foil', label:'✨ Foil', gradient:['#f72585','#4cc9f0']},

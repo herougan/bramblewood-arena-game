@@ -30,6 +30,14 @@ function sk1MigrateSiege(c){
   return Object.assign({}, c, {effects: ne});
 }
 function rarityIntroMap(r){ const k = ROAD_RARITY_STEPS[roadRarityStep(r)]; return ROAD_MAIN_FROM[k] != null ? ROAD_MAIN_FROM[k] : RARITY_INTRO[k] != null ? RARITY_INTRO[k] : 0; }
+function rarityRevealedForPlayer(r, reach){
+  const k = ROAD_RARITY_STEPS[roadRarityStep(r)], at = RARITY_INTRO[k] || 0;
+  if(reach == null){ try{ reach = trackMapReached(); }catch(e){ reach = 0; } }
+  const side = Object.keys(SIDE_RARITY_INTRO).find(id=> SIDE_RARITY_INTRO[id] === k);
+  if(roadNever(r)) return false;
+  if(side){ if(reach >= (ROAD_MAIN_FROM[k] || ROAD_EPIC_HEROIC_FROM)) return true; try{ return typeof conquestMapCleared === 'function' && conquestMapCleared(side); }catch(e){ return false; } }
+  return reach >= at;
+}
 function isStructure(d){ return archetypesOf(d).includes('Structure') || d.type==='Structure'; }
 function cardBackingKind(d){
   if(typeof d === 'string'){ try{ d = getCardDefs()[d] || null; }catch(e){ d = null; } }
