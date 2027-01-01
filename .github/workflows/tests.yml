@@ -52,10 +52,11 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: tests-smoke
+          name: tests-smoke # 2027-01-01 (RELFIX6): and the pictures a failing test saves
           path: |
             tests/out/ci.log
             tests/out/failures.txt
+            tests/out/*.png
           if-no-files-found: ignore
   unit:
     needs: smoke
@@ -92,6 +93,7 @@ jobs:
           path: |
             tests/out/ci.log
             tests/out/failures.txt
+            tests/out/*.png
           if-no-files-found: ignore
   summary:
     needs: [smoke, unit]
