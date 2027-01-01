@@ -4802,6 +4802,20 @@
    "updated": "2027-01-01T12:41:00",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "FUN2",
+   "kind": "package",
+   "branch": "FUN2-m",
+   "worktree": "/home/claude/wt-FUN2-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T13:20:21",
+   "updated": "2027-01-01T13:20:21",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
