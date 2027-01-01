@@ -1374,10 +1374,14 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 8,
+    "health": 12,
     "flavor": "Tufted ears, silent paws, and absolutely no patience for a slow fight.",
     "effects": {
-      "ambush": 5
+      "pounce": 3,
+      "swarm": [
+        "skill:pounce"
+      ],
+      "swarmN": 3
     },
     "locked": true,
     "archetypes": [
@@ -1393,10 +1397,10 @@
     "animal": "lynx",
     "source": {
       "kind": "pack",
-      "tier": 2,
-      "map": "mr"
+      "tier": 4,
+      "map": "mpc"
     },
-    "creatorNote": "2026-10-19 (card pass, package CB): 6/9 -> 6/6 (above its rare band (52-75%); 90.8% -> 60% at 400 games, band 52-75%). 2026-10-19 retune (v5 L/10): was 6/6 (well under: 2A+H+S 48.9% -> 72.7% of N 37.82). 2026-10-19 halve (BF5): was 9/9. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 4/4. 2026-10-21 human pass I (owner's hub skill costs): 6/7 -> 5/6. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 5/6 -> 5/7. 2026-10-22 BF8 (Bounty off, Tide light bonus off, Blinding priced, Purblind x0.7): 5/7 -> 6/8. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 6/8 -> 6/9. 2026-10-28 BAL7 M1 re-balance (contribution 9.8, +8.3 vs its band): 6/9 -> 5/7. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Lone Wolf, Ambush 5; by L10 Twin Strike (was {\"twinStrike\":true}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 4/4 -> 3/7 (Level 10 4/6 -> 3/9); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 109%! L3 102%! L10 123%!. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 3/7 -> 3/7 (Level 10 3/9 -> 3/9); ambush 5, L4 6, L7 7 -> 5 (range 1-5); use L1 109%! L3 102%! L10 123%! -> L1 109%! L3 102%! L10 115%!. 2026-12-06 (NAME1): first sighting of lynx; was Bramblewood Lynx. 2026-12-10 (RD34, owner 12-10 00:23: \"can you redesign, rebalance, reassign ALL the cards\"; Maps 21-40, SKDIST3 premieres): Lone Wolf is a Formation kind from Map 30 (card on 25): dropped; the lynx's ambush stays its core and Twin Strike is learnt early instead of at Level 10; 3/7 loneWolf, ambush 5, twinStrike (L10) -> 3/8 ambush 5, twinStrike (L3).",
+    "creatorNote": "2026-10-19 (card pass, package CB): 6/9 -> 6/6 (above its rare band (52-75%); 90.8% -> 60% at 400 games, band 52-75%). 2026-10-19 retune (v5 L/10): was 6/6 (well under: 2A+H+S 48.9% -> 72.7% of N 37.82). 2026-10-19 halve (BF5): was 9/9. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 4/4. 2026-10-21 human pass I (owner's hub skill costs): 6/7 -> 5/6. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 5/6 -> 5/7. 2026-10-22 BF8 (Bounty off, Tide light bonus off, Blinding priced, Purblind x0.7): 5/7 -> 6/8. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 6/8 -> 6/9. 2026-10-28 BAL7 M1 re-balance (contribution 9.8, +8.3 vs its band): 6/9 -> 5/7. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Lone Wolf, Ambush 5; by L10 Twin Strike (was {\"twinStrike\":true}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 4/4 -> 3/7 (Level 10 4/6 -> 3/9); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 109%! L3 102%! L10 123%!. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 3/7 -> 3/7 (Level 10 3/9 -> 3/9); ambush 5, L4 6, L7 7 -> 5 (range 1-5); use L1 109%! L3 102%! L10 123%! -> L1 109%! L3 102%! L10 115%!. 2026-12-06 (NAME1): first sighting of lynx; was Bramblewood Lynx. 2026-12-10 (RD34, owner 12-10 00:23: \"can you redesign, rebalance, reassign ALL the cards\"; Maps 21-40, SKDIST3 premieres): Lone Wolf is a Formation kind from Map 30 (card on 25): dropped; the lynx's ambush stays its core and Twin Strike is learnt early instead of at Level 10; 3/7 loneWolf, ambush 5, twinStrike (L10) -> 3/8 ambush 5, twinStrike (L3). 2027-01-01 (FUN2): 3/8 Wait 1 {\"ambush\": 5} -> 3/12 Wait 1 {\"pounce\": 3, \"swarm\": [\"skill:pounce\"], \"swarmN\": 3}, on mpc's list. Pounce: Ambush off, Pounce 3, Swarm 3 (Pounce): +3 Attack for each other ally with Pounce.",
     "levelBonus": {
       "4": {
         "health": 1
@@ -1404,14 +1408,8 @@
       "7": {
         "attack": 1
       },
-      "8": {
-        "health": 1
-      }
-    },
-    "unattainable": true,
-    "levelSkills": {
-      "3": {
-        "twinStrike": true
+      "10": {
+        "health": 2
       }
     }
   },
@@ -3192,14 +3190,11 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 10,
+    "health": 7,
     "effects": {
       "flying": true,
       "pounce": 2,
-      "swarm": [
-        "skill:pounce"
-      ],
-      "swarmN": 2
+      "pierce": 3
     },
     "flavor": "Announces itself with a strike, and only then with a screech.",
     "locked": true,
@@ -3215,20 +3210,31 @@
     "animal": "eagle",
     "source": {
       "kind": "pack",
-      "tier": 4,
-      "map": "mpc"
+      "tier": 1,
+      "map": "mc"
     },
     "art": "art/cards/eagle-diver.png",
-    "creatorNote": "2026-10-17 (balance pass): 3/6 -> 3/5 (win-rate: above its band (52-75%)). 2026-10-18 (balance pass 2): 3/5 -> 2/5 (above its band (52-75%); 90% -> 77.5% at 40 games). 2026-10-21 (BF5, two skills at most): cut bounty, diurnal; keeps flying + pounce. 2026-10-19 halve (BF5): was 2/5. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/2. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): diurnal back (BF5 cut it only because one of these counted). 2026-10-21 TR (re-fit by formula): was 1/4 (flag: its skills leave no room; at the floor of its shape, skills kept). 2026-10-21 human pass I (owner's hub skill costs): 1/1 -> 2/2. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 2/2 -> 3/3. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Flying, Diurnal, Pounce 2, Pierce 1 (was {\"flying\":true,\"pounce\":2,\"diurnal\":true}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/3 -> 2/6 (Level 10 3/6 -> 2/8); pierce 1 -> 1, L7 2; use L1 82% L3 76% L10 80%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/6 -> 2/8 (Level 10 2/8 -> 3/9); pierce 1, L7 2 -> 3, L7 4 (range 3-6); use L1 82% L3 76% L10 80% -> L1 93% L3 91% L10 96%. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map): 2/8 -> 2/7 by the refit rule (cap-1 use 0.92 before, 1.04 with the new prices, now within the band). 2026-12-18 (CARDFIXB): third skill off (two-skill rule): diurnal. 2027-01-01 (FUN2): 2/7 Wait 1 {\"flying\": true, \"pounce\": 2, \"pierce\": 3} -> 2/10 Wait 1 {\"flying\": true, \"pounce\": 2, \"swarm\": [\"skill:pounce\"], \"swarmN\": 2}, on mpc's list. Pounce: Pierce off, Swarm 2 (Pounce): +2 Attack for each other ally with Pounce.",
+    "creatorNote": "2026-10-17 (balance pass): 3/6 -> 3/5 (win-rate: above its band (52-75%)). 2026-10-18 (balance pass 2): 3/5 -> 2/5 (above its band (52-75%); 90% -> 77.5% at 40 games). 2026-10-21 (BF5, two skills at most): cut bounty, diurnal; keeps flying + pounce. 2026-10-19 halve (BF5): was 2/5. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/2. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): diurnal back (BF5 cut it only because one of these counted). 2026-10-21 TR (re-fit by formula): was 1/4 (flag: its skills leave no room; at the floor of its shape, skills kept). 2026-10-21 human pass I (owner's hub skill costs): 1/1 -> 2/2. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 2/2 -> 3/3. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Flying, Diurnal, Pounce 2, Pierce 1 (was {\"flying\":true,\"pounce\":2,\"diurnal\":true}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/3 -> 2/6 (Level 10 3/6 -> 2/8); pierce 1 -> 1, L7 2; use L1 82% L3 76% L10 80%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/6 -> 2/8 (Level 10 2/8 -> 3/9); pierce 1, L7 2 -> 3, L7 4 (range 3-6); use L1 82% L3 76% L10 80% -> L1 93% L3 91% L10 96%. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map): 2/8 -> 2/7 by the refit rule (cap-1 use 0.92 before, 1.04 with the new prices, now within the band). 2026-12-18 (CARDFIXB): third skill off (two-skill rule): diurnal.",
     "levelBonus": {
-      "4": {
+      "3": {
         "health": 1
       },
+      "4": {
+        "skills": {
+          "pounce": 3
+        }
+      },
       "7": {
-        "attack": 1
+        "skills": {
+          "pounce": 4,
+          "pierce": 4
+        }
       },
       "10": {
-        "health": 2
+        "attack": 1,
+        "skills": {
+          "pounce": 5
+        }
       }
     }
   },
@@ -5379,10 +5385,10 @@
     ],
     "animal": "rabbit",
     "effects": {
-      "kinRally": 1
+      "kinRally": 2
     },
     "art": "art/cards/warren-scout.png",
-    "creatorNote": "2026-10-16: rarity rare -> uncommon (placement and rarity). 2026-10-19 (card pass, package CB): rarity uncommon -> rare (an Uncommon performing like a Rare (78% at 100 games, Uncommon band 45-68%, Rare 52-75%); it is the yardstick filler, so its stats stay); source: 12-3 Warren Run (skirmish, The Briar Maze) (it fights there (its namesake fight); 2 fight(s) field it). 2026-10-19 retune (v5 L/10): was 3/4 (well under: 2A+H+S 38% -> 72.1% of N 26.35). 2026-10-19 halve (BF5): was 6/7. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 3/3. 2026-10-21 human pass I (owner's hub skill costs): 4/6 -> 4/5. 2026-10-28 BAL7 M1 re-balance (contribution 10.3, +8.9 vs its band): 4/5 -> 3/4. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/4 -> 2/7 (Level 10 3/9 -> 3/9); use L1 81% L3 76% L10 83%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/7 -> 2/8 (Level 10 3/9 -> 3/11); use L1 81% L3 76% L10 83% -> L1 87% L3 98% L10 92%. 2027-01-01 (FUN2): 2/8 Wait 0 {\"keenEye\": true} -> 2/10 Wait 0 {\"kinRally\": 1}, on mbs's list. Rabbits: Keen Eye off, Kin Rally 1: each Rabbit you play after it gets +1/+1.",
+    "creatorNote": "2026-10-16: rarity rare -> uncommon (placement and rarity). 2026-10-19 (card pass, package CB): rarity uncommon -> rare (an Uncommon performing like a Rare (78% at 100 games, Uncommon band 45-68%, Rare 52-75%); it is the yardstick filler, so its stats stay); source: 12-3 Warren Run (skirmish, The Briar Maze) (it fights there (its namesake fight); 2 fight(s) field it). 2026-10-19 retune (v5 L/10): was 3/4 (well under: 2A+H+S 38% -> 72.1% of N 26.35). 2026-10-19 halve (BF5): was 6/7. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 3/3. 2026-10-21 human pass I (owner's hub skill costs): 4/6 -> 4/5. 2026-10-28 BAL7 M1 re-balance (contribution 10.3, +8.9 vs its band): 4/5 -> 3/4. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/4 -> 2/7 (Level 10 3/9 -> 3/9); use L1 81% L3 76% L10 83%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/7 -> 2/8 (Level 10 3/9 -> 3/11); use L1 81% L3 76% L10 83% -> L1 87% L3 98% L10 92%. 2027-01-01 (FUN2): 2/8 Wait 0 {\"keenEye\": true} -> 2/10 Wait 0 {\"kinRally\": 2}, on mbs's list. Rabbits: Keen Eye off, Kin Rally 2: each Rabbit you play after it gets +2/+2.",
     "source": {
       "kind": "pack",
       "tier": 4,
@@ -5393,7 +5399,9 @@
         "health": 1
       },
       "7": {
-        "attack": 1
+        "skills": {
+          "kinRally": 3
+        }
       },
       "10": {
         "health": 2
@@ -9558,7 +9566,7 @@
       "swarm": [
         "skill:swarm"
       ],
-      "swarmN": 2
+      "swarmN": 3
     },
     "locked": true,
     "flavor": "Esprit 1: every fresh Insect that joins the swarm makes the Matriarch hit that much harder.",
@@ -9570,7 +9578,7 @@
     ],
     "animal": "bee",
     "art": "art/cards/swarm-matriarch.png",
-    "creatorNote": "2026-10-17 (balance pass): 2/15 -> 1/13 (win-rate: above its band (52-75%)). 2026-10-18 (balance pass 2): 1/13 -> 1/10 (above its band (52-75%); 87.5% -> 82.5% at 40 games). 2026-10-19 (card pass, package CB): 1/10 -> 1/7 (above its rare band (52-75%); the nearest budget-legal step, toward the band; 89.5% -> 75.3% at 400 games, band 52-75%); source: 7-A-4 The Rot Heart (elite, The Mycelium Deep) (it fights there; 1 fight(s) field it). 2026-10-19 retune (v5 L/10): was 1/7 (well under: 2A+H+S 50.1% -> 74.7% of N 36.58). 2026-10-21 (BF5): the owner's live edit of 2026-10-19 folded in (2/11; the file had 2/11 before the halving). 2026-10-21 (BF5, two skills at most): cut flying; keeps esprit + brood. 2026-10-19 halve (BF5): was 2/11. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/8. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/9. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): flying back (BF5 cut it only because one of these counted). 2026-10-21 TR (re-fit by formula): was 2/8. 2026-10-21 human pass I (owner's hub skill costs): 1/7 -> 1/6. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 1/6 -> 1/7. 2026-12-01 (MAPORDER1-D): PACKS2: a Pack 2 pack-only extra (was {}). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): under L1 60% L3 56% L10 64% -> L1 60% L3 61% L10 64%; 1/7 -> 1/7; levelBonus 4:0/1 7:0/2 10:0/1 -> 2:0/1 7:0/2 10:0/1 (skills and their levels kept). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/7 -> 2/5 (Level 10 1/11 -> 2/8); use L1 66% L3 61% L10 64%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/5 -> 3/8 (Level 10 2/8 -> 3/12); use L1 66% L3 61% L10 64% -> L1 96% L3 90% L10 91%. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38 and Offspring 0.02 -> 0.03 a copy, measured on its home map): 3/8 -> 2/9 by the refit rule's nearest fit that keeps the card's body shape (its proposal 3/6 was flagged) (cap-1 use 0.97 before, 1.11 with the new prices, now within the band). 2027-01-01 (FUN2): 2/9 Wait 1 {\"esprit\": 1, \"offspring\": 1, \"flying\": true} -> 2/12 Wait 1 {\"flying\": true, \"swarm\": [\"skill:swarm\"], \"swarmN\": 2}, on mdv's list. Swarm: Esprit and Offspring off, Swarm 2 (Swarm): +2 Attack for each other ally with Swarm.",
+    "creatorNote": "2026-10-17 (balance pass): 2/15 -> 1/13 (win-rate: above its band (52-75%)). 2026-10-18 (balance pass 2): 1/13 -> 1/10 (above its band (52-75%); 87.5% -> 82.5% at 40 games). 2026-10-19 (card pass, package CB): 1/10 -> 1/7 (above its rare band (52-75%); the nearest budget-legal step, toward the band; 89.5% -> 75.3% at 400 games, band 52-75%); source: 7-A-4 The Rot Heart (elite, The Mycelium Deep) (it fights there; 1 fight(s) field it). 2026-10-19 retune (v5 L/10): was 1/7 (well under: 2A+H+S 50.1% -> 74.7% of N 36.58). 2026-10-21 (BF5): the owner's live edit of 2026-10-19 folded in (2/11; the file had 2/11 before the halving). 2026-10-21 (BF5, two skills at most): cut flying; keeps esprit + brood. 2026-10-19 halve (BF5): was 2/11. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/8. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/9. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): flying back (BF5 cut it only because one of these counted). 2026-10-21 TR (re-fit by formula): was 2/8. 2026-10-21 human pass I (owner's hub skill costs): 1/7 -> 1/6. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 1/6 -> 1/7. 2026-12-01 (MAPORDER1-D): PACKS2: a Pack 2 pack-only extra (was {}). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): under L1 60% L3 56% L10 64% -> L1 60% L3 61% L10 64%; 1/7 -> 1/7; levelBonus 4:0/1 7:0/2 10:0/1 -> 2:0/1 7:0/2 10:0/1 (skills and their levels kept). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/7 -> 2/5 (Level 10 1/11 -> 2/8); use L1 66% L3 61% L10 64%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/5 -> 3/8 (Level 10 2/8 -> 3/12); use L1 66% L3 61% L10 64% -> L1 96% L3 90% L10 91%. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38 and Offspring 0.02 -> 0.03 a copy, measured on its home map): 3/8 -> 2/9 by the refit rule's nearest fit that keeps the card's body shape (its proposal 3/6 was flagged) (cap-1 use 0.97 before, 1.11 with the new prices, now within the band). 2027-01-01 (FUN2): 2/9 Wait 1 {\"esprit\": 1, \"offspring\": 1, \"flying\": true} -> 2/12 Wait 1 {\"flying\": true, \"swarm\": [\"skill:swarm\"], \"swarmN\": 3}, on mdv's list. Swarm: Esprit and Offspring off, Swarm 3 (Swarm): +3 Attack for each other ally with Swarm.",
     "levelBonus": {
       "4": {
         "health": 1

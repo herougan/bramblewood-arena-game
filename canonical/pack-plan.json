@@ -91,7 +91,7 @@
    "todayRule": "Pack 1: basic-pack cards whose first map list opens on Maps 0-6 (PACK_MAPS_PER_TIER 7), plus canonical/pack-extras.json \"1\" (empty)",
    "zone": "A",
    "current": {
-    "count": 61,
+    "count": 62,
     "cards": [
      "anhinga-spearbird",
      "anvil-thrush",
@@ -109,6 +109,7 @@
      "courier-pigeon",
      "cypress-root-lurker",
      "diving-bell-spider",
+     "eagle-diver",
      "echidna-quillshot",
      "farm-dog",
      "fiddler-crab-swarm",
@@ -966,7 +967,7 @@
    "todayRule": "PACKFAC1 (2026-12-16): pool 97 = every card of Packs 1-5 plus the 8 Hamper cards (pool 98); 5 cards, 135 Maple Leaves, Pack 6 odds; sold and shown first once Map 41 is cleared",
    "zone": null,
    "current": {
-    "count": 414,
+    "count": 415,
     "cards": [
      "acacia-giraffe",
      "acorn-pelter-squirrel",
@@ -1014,6 +1015,7 @@
      "bombardier-beetle",
      "boreal-elk",
      "bramble-sprout",
+     "bramblewood-lynx",
      "bramblewood-macaque",
      "briarback-hedgehog",
      "buck-brawler",
@@ -1388,7 +1390,7 @@
     "add": [],
     "remove": []
    },
-   "proposedCount": 414
+   "proposedCount": 415
   },
   "pack4": {
    "kind": "unsold",
@@ -1414,6 +1416,7 @@
      "beluga",
      "bloodscent-shark",
      "boreal-elk",
+     "bramblewood-lynx",
      "bramblewood-macaque",
      "cape-buffalo-bulwark",
      "carrion-crow",
@@ -1425,7 +1428,6 @@
      "coral-reef-shark",
      "dam-keeper-beaver",
      "dire-wolf-fossil",
-     "eagle-diver",
      "field-mouse",
      "firetail-trickster",
      "fruit-bat-familiar",
@@ -1534,6 +1536,7 @@
      "bloodscent-shark",
      "bogfire-newt",
      "boreal-elk",
+     "bramblewood-lynx",
      "bramblewood-macaque",
      "bullet-ant-sentry",
      "caddisfly-casemaker",
@@ -1560,7 +1563,6 @@
      "duckling-squadron",
      "dung-beetle",
      "dynamite-packrat",
-     "eagle-diver",
      "elephant",
      "ember-centipede",
      "ember-revenant",
@@ -2069,7 +2071,7 @@
    "why": "A rabbit scout (Keen Eye) for your first steps into the wilds",
    "budget": {
     "map": 5,
-    "use": 113,
+    "use": 129,
     "verdict": "OVER"
    }
   },
@@ -2134,8 +2136,8 @@
    "why": "An eagle (Flying, Pounce) that has seen a whole map",
    "budget": {
     "map": 5,
-    "use": 120,
-    "verdict": "OVER"
+    "use": 91,
+    "verdict": "ok"
    }
   },
   "conquest_maps_5": {
@@ -2274,9 +2276,9 @@
   "sourcesToday": {
    "faction": 85,
    "skirmish-unique": 154,
-   "pack": 397,
+   "pack": 398,
    "base": 24,
-   "none": 218,
+   "none": 217,
    "reward": 16,
    "pack-unique": 25,
    "starter": 18,
@@ -2287,8 +2289,8 @@
    "skirmish-unique": 154,
    "pack": 429,
    "base": 24,
-   "none": 188,
-   "achievement": 15,
+   "none": 187,
+   "achievement": 16,
    "pack-unique": 20,
    "starter": 18,
    "reward": 3,
@@ -2296,7 +2298,7 @@
   },
   "packCounts": {
    "bronze": {
-    "now": 61,
+    "now": 62,
     "inProposedZone": 62,
     "add": 11,
     "remove": 0,
@@ -2327,11 +2329,11 @@
     "proposed": 10
    },
    "world1": {
-    "now": 414,
+    "now": 415,
     "add": 0,
     "remove": 0,
     "movedIn": 0,
-    "proposed": 414
+    "proposed": 415
    },
    "pack4": {
     "now": 98,
@@ -2384,7 +2386,6 @@
    "onAList": [
     "yeti",
     "ant-warrior",
-    "bramblewood-lynx",
     "tusked-vanguard",
     "snapstick-turtle",
     "woodland-brawler",
@@ -2441,7 +2442,7 @@
     "giant-otter"
    ],
    "onNoList": "161 cards (ids under sources, flag \"unobtainable: on no map list\")",
-   "afterProposal": 188
+   "afterProposal": 187
   },
   "skirmishUniqueInPack": {
    "today": [],
@@ -2545,8 +2546,7 @@
   "budgetOverInProposal": [
    "gangrenous-leech (bronze, Map 1, 118%)",
    "crimson-wing-drumcaller (hummingbirds, Map 5, 114%)",
-   "warren-scout (achievement, Map 5, 113%)",
-   "eagle-diver (achievement, Map 5, 120%)"
+   "warren-scout (achievement, Map 5, 129%)"
   ],
   "proposalNotOrphan": [
    "briarback-hedgehog (bronze: today pack)",
@@ -2833,11 +2833,21 @@
    }
   },
   "bramblewood-lynx": {
-   "source": "none",
+   "source": "pack",
    "where": [
-    "list:muc@46"
+    "pack:pack4",
+    "pack:world1",
+    "list:muc@46",
+    "list:mpc@28"
    ],
-   "flag": "unobtainable: on a map list (an enemy card only)"
+   "proposed": {
+    "source": "pack",
+    "where": [
+     "pack:pack4",
+     "list:muc@46",
+     "list:mpc@28"
+    ]
+   }
   },
   "war-panther": {
    "source": "pack",
@@ -3308,16 +3318,13 @@
   "eagle-diver": {
    "source": "pack",
    "where": [
-    "pack:pack4",
-    "pack:world1",
-    "list:mpc@28"
+    "pack:bronze",
+    "pack:world1"
    ],
    "proposed": {
-    "source": "pack",
+    "source": "achievement",
     "where": [
-     "pack:pack4",
-     "achievement:conquest_map",
-     "list:mpc@28"
+     "achievement:conquest_map"
     ]
    }
   },

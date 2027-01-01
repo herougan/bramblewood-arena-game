@@ -2757,21 +2757,29 @@
    "animalGroup": "cat",
    "subtype": null,
    "faction": "beasts",
-   "size": "small",
+   "size": "medium",
    "stage": 1,
-   "firstMap": 2,
+   "firstMap": 4,
    "body": {
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 8,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "ambush",
-     5
+     "pounce",
+     3
+    ],
+    [
+     "swarm",
+     "skill:pounce"
+    ],
+    [
+     "swarmN",
+     3
     ]
    ],
    "types": [
@@ -2783,7 +2791,6 @@
     "fights": {}
    },
    "source": "pack",
-   "enemyOnly": true,
    "why": {
     "biome": "name",
     "family": "species Felid",
@@ -4742,12 +4749,12 @@
    "faction": "beasts",
    "size": "small",
    "stage": 1,
-   "firstMap": 4,
+   "firstMap": 1,
    "body": {
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 10,
+    "health": 7,
     "dmg": "physical",
     "resist": []
    },
@@ -4761,12 +4768,8 @@
      2
     ],
     [
-     "swarm",
-     "skill:pounce"
-    ],
-    [
-     "swarmN",
-     2
+     "pierce",
+     3
     ]
    ],
    "types": [
@@ -7131,7 +7134,7 @@
    "skills": [
     [
      "kinRally",
-     1
+     2
     ]
    ],
    "types": [
@@ -11686,7 +11689,7 @@
     ],
     [
      "swarmN",
-     2
+     3
     ]
    ],
    "types": [
@@ -58515,36 +58518,38 @@
    }
   },
   {
-   "id": "elder-eagle-diver",
-   "name": "Frozen Eagle Diver",
-   "internalName": "Elder Eagle Diver",
+   "id": "elder-red-billed-chough",
+   "name": "Frozen Chough",
+   "internalName": "Elder Chough",
    "nameProposal": true,
-   "icon": "🦅",
+   "icon": "🐦‍⬛",
    "status": "proposed",
-   "rarity": "superrare",
+   "rarity": "rare",
    "biomes": [
     "mountain-sky"
    ],
    "family": "bird",
    "sub": "Bird",
-   "animal": "eagle",
-   "animalGroup": "eagle",
+   "animal": "chough",
+   "animalGroup": "crow",
    "subtype": null,
    "faction": "beasts",
    "size": "large",
    "stage": 4,
    "firstMap": 38,
    "body": {
-    "cost": 2,
+    "cost": 1,
     "wait": 2,
     "attack": 3,
-    "health": 18,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
    "skills": [],
    "types": [
-    "Eagle",
+    "Mountain",
+    "Bird",
+    "Raven",
     "Bird"
    ],
    "maps": {
@@ -58556,7 +58561,7 @@
    "source": null,
    "variant": {
     "tier": "elder",
-    "of": "eagle-diver",
+    "of": "red-billed-chough",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
@@ -58565,12 +58570,12 @@
     "rarityStep": 2,
     "eff": {
      "attack": 1.5,
-     "health": 1.8
+     "health": 1.86
     },
-    "N": 34.17,
-    "N2": 203.68,
-    "x1": 27,
-    "x2": 54,
+    "N": 27.91,
+    "N2": 135.89,
+    "x1": 22,
+    "x2": 39,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -58578,10 +58583,10 @@
       "attack": 1.8,
       "health": 2
      },
-     "cost": 2,
+     "cost": 1,
      "wait": 2,
      "attack": 4,
-     "health": 19
+     "health": 14
     },
     "baseSkills": [
      [
@@ -58589,15 +58594,11 @@
       null
      ],
      [
-      "pounce",
+      "foraging",
       2
      ],
      [
-      "swarm",
-      "skill:pounce"
-     ],
-     [
-      "swarmN",
+      "herbalist",
       2
      ]
     ],
@@ -58606,9 +58607,9 @@
     "mapNo": 38
    },
    "why": {
-    "biome": "Eagle Diver's ground, later on The Frozen Crown (Map 38)",
-    "family": "from Eagle Diver",
-    "faction": "from Eagle Diver"
+    "biome": "Chough's ground, later on The Frozen Crown (Map 38)",
+    "family": "from Chough",
+    "faction": "from Chough"
    }
   },
   {
@@ -62725,38 +62726,38 @@
    }
   },
   {
-   "id": "elder-pack-wolf-reaver",
-   "name": "Wolfsbane Pack Wolf Reaver",
-   "internalName": "Elder Pack Wolf Reaver",
+   "id": "elder-bramblewood-lynx",
+   "name": "Wolfsbane Lynx",
+   "internalName": "Elder Lynx",
    "nameProposal": true,
-   "icon": "🐺",
+   "icon": "🐈‍⬛",
    "status": "proposed",
-   "rarity": "rare",
+   "rarity": "superrare",
    "biomes": [
     "taiga",
     "tundra-ice"
    ],
    "family": "mammal",
-   "sub": "Canid",
-   "animal": "wolf",
-   "animalGroup": "wolf",
+   "sub": "Felid",
+   "animal": "lynx",
+   "animalGroup": "cat",
    "subtype": null,
    "faction": "beasts",
-   "size": "swarm",
+   "size": "huge",
    "stage": 4,
    "firstMap": 43,
    "body": {
-    "cost": 3,
-    "wait": 3,
-    "attack": 5,
-    "health": 17,
+    "cost": 2,
+    "wait": 2,
+    "attack": 3,
+    "health": 18,
     "dmg": "physical",
     "resist": []
    },
    "skills": [],
    "types": [
-    "Wolf",
-    "Canid"
+    "Cat",
+    "Felid"
    ],
    "maps": {
     "home": [
@@ -62767,7 +62768,7 @@
    "source": null,
    "variant": {
     "tier": "elder",
-    "of": "pack-wolf-reaver",
+    "of": "bramblewood-lynx",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
@@ -62775,13 +62776,13 @@
     "wait": 1,
     "rarityStep": 2,
     "eff": {
-     "attack": 1.25,
-     "health": 1.7
+     "attack": 1,
+     "health": 1.5
     },
-    "N": 41.21,
-    "N2": 296.25,
-    "x1": 32,
-    "x2": 85,
+    "N": 34.17,
+    "N2": 203.68,
+    "x1": 27,
+    "x2": 54,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -62789,19 +62790,23 @@
       "attack": 1.8,
       "health": 2
      },
-     "cost": 3,
-     "wait": 3,
-     "attack": 7,
-     "health": 18
+     "cost": 2,
+     "wait": 2,
+     "attack": 5,
+     "health": 17
     },
     "baseSkills": [
      [
-      "pack",
-      1
+      "pounce",
+      3
      ],
      [
-      "wound",
-      1
+      "swarm",
+      "skill:pounce"
+     ],
+     [
+      "swarmN",
+      3
      ]
     ],
     "map": "m6",
@@ -62809,9 +62814,9 @@
     "mapNo": 43
    },
    "why": {
-    "biome": "Pack Wolf Reaver's ground, later on Wolfsbane Tundra (Map 43)",
-    "family": "from Pack Wolf Reaver",
-    "faction": "from Pack Wolf Reaver"
+    "biome": "Lynx's ground, later on Wolfsbane Tundra (Map 43)",
+    "family": "from Lynx",
+    "faction": "from Lynx"
    }
   },
   {

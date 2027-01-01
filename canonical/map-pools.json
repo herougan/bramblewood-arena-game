@@ -422,9 +422,9 @@
   "2026-12-31 (FOLD11) add hawthorn-shieldbug on mtg: the orchard's defender (JJ28), since the owner took Guardian off the Lucky Hopper; its skills already met (Maps 3, 2)",
   "2027-01-01 (HPBACK1) add springbok-pronker on m5 (special, skirmish-only): Hyena Chorus (17-2) needs a weaker card with its bramble back at its own Health; no map used it",
   "2027-01-01 FUN2 add sperm-whale-elder to msr: Whales: Huge off (the premiere of Map 40), a smaller body; Tsunami stays",
-  "2027-01-01 FUN2 add warren-scout to mbs: Rabbits: Keen Eye off, Kin Rally 1: each Rabbit you play after it gets +1/+1",
-  "2027-01-01 FUN2 add eagle-diver to mpc: Pounce: Pierce off, Swarm 2 (Pounce): +2 Attack for each other ally with Pounce",
-  "2027-01-01 FUN2 add swarm-matriarch to mdv: Swarm: Esprit and Offspring off, Swarm 2 (Swarm): +2 Attack for each other ally with Swarm"
+  "2027-01-01 FUN2 add warren-scout to mbs: Rabbits: Keen Eye off, Kin Rally 2: each Rabbit you play after it gets +2/+2",
+  "2027-01-01 FUN2 add bramblewood-lynx to mpc: Pounce: Ambush off, Pounce 3, Swarm 3 (Pounce): +3 Attack for each other ally with Pounce",
+  "2027-01-01 FUN2 add swarm-matriarch to mdv: Swarm: Esprit and Offspring off, Swarm 3 (Swarm): +3 Attack for each other ally with Swarm"
  ],
  "maps": {
   "m1": {
@@ -1914,7 +1914,7 @@
     "horned-lizard",
     "chamois-leaper",
     "skull-vulture",
-    "eagle-diver"
+    "bramblewood-lynx"
    ],
    "submaps": {},
    "special": []
