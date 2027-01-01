@@ -101,7 +101,7 @@ def new():
     fx = lambda n: os.path.join(A, f'art36/{n}/{n}.gif')
     for c in [
         C('A boss arrives: the picture drops and splashes', 'It falls stretched, the frame bends as it lands, water rises round it. Replaces the "tear" you disliked.', row(d('bossin2/octopus-390.webp', 'Before, then the three versions, phone')), row(d('bossin2/octopus-1366.webp', 'Computer'))),
-        C('Which splash: A smooth, B pixel, C pixel with smooth motion', 'A is in the game. All three are in the Effects Lab.', row(d('bossin2/splash-smooth.gif', 'A, half speed'), d('bossin2/splash-pixel.gif', 'B, half speed'), d('bossin2/splash-mix.gif', 'C, half speed')), say='A, B or C'),
+        C('Which splash: A smooth, B pixel, C pixel with smooth motion', 'A is in the game. All three are in the Effects Lab.', row(d('bossin2/splash-smooth.webp', 'A, half speed'), d('bossin2/splash-pixel.webp', 'B, half speed'), d('bossin2/splash-mix.webp', 'C, half speed')), say='A, B or C'),
         C('Other grounds have their own splash', 'Lava, snow, leaves, sand, swamp and rock, by the map.', row(d('bossin2/biomes-390.webp', 'Phone')), row(d('bossin2/biomes-1366.webp', 'Computer'))),
         C('Your crossed swords and heart are back, number on top', 'You liked the first symbols better, with the number laid over them.', row(d('cardface2/before-after-390.webp', 'Phone: before 30 Dec, live, new, and another treatment')), row(d('cardface2/before-after-1366.webp', 'Computer')), say='yes, or the last column'),
         C('Tarot card frames: three pictures', 'Pictures only. Nothing is built until you pick.', row(d('cardface2/tarot-sun.webp', 'A: green and sun'), d('cardface2/tarot-moon.webp', 'B: parchment and moon'), d('cardface2/tarot-wood.webp', 'C: carved wood')), say='A, B, C, or keep today\'s'),
@@ -132,7 +132,9 @@ def put(name, it):
                     frames[0].save(out, save_all=True, append_images=frames[1:], duration=dur, loop=0, optimize=True)
                     if os.path.getsize(out) <= 3e6: break
         w, h = Image.open(out).size; return name + '.gif', w, h
-    im = Image.open(it['path']).convert('RGB')
+    im = Image.open(it['path'])
+    if getattr(im, 'n_frames', 1) > 1: shutil.copy(it['path'], os.path.join(IMG, name + '.webp')); return name + '.webp', *im.size  # a film (WebP) goes in as it is
+    im = im.convert('RGB')
     if it['box']: im = im.crop(it['box'])
     if im.width > 1616: im = im.resize((1616, round(im.height * 1616 / im.width)), Image.LANCZOS)
     out = os.path.join(IMG, name + '.webp')
