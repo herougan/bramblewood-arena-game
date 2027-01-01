@@ -380,6 +380,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(def.effects && def.effects.chained){ board.chained = true; board.chains = chainsOfCond(def.effects.chained); }
     if(chargeOf(def) && !(board.wait > 0)) board.chargeLeft = chargeOf(def).n;
     board.bound = 0; board._boundJustSet = false; board.boundDmg = 0; board.tangled = 0; board._tangledJustSet = false;   board.toxin = 0; board.gpoison = 0;
+    if(def.effects && def.effects.nursingBerries) board.sk2Berries = numN(def.effects.nursingBerries, N1.berries);
     if(def.effects && def.effects.invincible) board.invincible = w2N(def, 'invincible');
     if(def.effects && def.effects.invisible) board.invisible = w2N(def, 'invisible');
     if(def.effects && def.effects.hibernate) board.hibernateLeft = SKNEW1.hibernateRounds;
@@ -2931,6 +2932,53 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(recordEvents && events) events.push({type:'statusFx', kind:'spite', side:sideOf(victimOwnerId), attDefId:victim.defId, attUid:victim.uid, targetSide:sideOf(otherId(victimOwnerId)), targetDefId:src.defId, targetUid:src.uid, amount:d});
     if(src.hp <= 0 && killCredit){ killCredit[src.uid] = killCredit[src.uid] || new Set(); killCredit[src.uid].add(statKey(sideOf(victimOwnerId), victim.defId)); }
   }
+  const N1 = {struckCap: 2, berries: 3, berryBoost: 2};
+  function revengeStrike(players, sideOf, pid, card, killer, stats, events, killCredit){
+    const amt = effAtk(card), fid = otherId(pid); if(!effectsOf(card).revenge || !(amt > 0) || !players[fid]) return;
+    let t = killer && killer.hp > 0 && !killer.gap && !killer.cageOf && !inRitual(killer) && rowsUnitsOf(players[fid]).includes(killer) ? killer : null;
+    if(!t){ const o = opposingCardOf(players, pid, card); t = o && o.card && !o.card.cageOf && o.card.hp > 0 ? o.card : null; }
+    if(!t) return;
+    const cd = CARD_DEFS[card.defId], type = cd.dmgType || 'physical', r = damageCard(t, amt, type, card);
+    ensureStat(stats, sideOf(pid), card.defId).dealt += r.dmg; ensureStat(stats, sideOf(fid), t.defId).taken += r.dmg;
+    if(recordEvents && events) events.push({type:'revenge', side:sideOf(pid), attDefId:card.defId, attUid:card.uid, targetSide:sideOf(fid), targetDefId:t.defId, targetUid:t.uid, dmg:r.dmg, dmgType:type, mods:dnModsFor(t.uid)});
+    eng34MeleeHit(players, sideOf, pid, card, t, r.dmg, events, killCredit, 'revenge', null, {stats, elemental: r.elementalAmount > 0, noReact: true});
+    if(t.hp <= 0 && killCredit) (killCredit[t.uid] = killCredit[t.uid] || new Set()).add(statKey(sideOf(pid), card.defId));
+  }
+  function n1AllyStruck(players, sideOf, pid, hit, stats, events){
+    if(!hit || hit.kind === 'hq' || !(hit.hp > 0) || !players[pid]) return;
+    upkeepUnitsOf(players[pid]).forEach(c=>{ if(c && c !== hit && !c.gap && c.hp > 0 && !c.cageOf && s2Has(c, 'onAllyStruck')) runCustomTriggers(players, sideOf, pid, c, CARD_DEFS[c.defId], 'onAllyStruck', stats, events, {subjectCard: hit}); });
+  }
+  const n1Hurt = (pl, self)=> upkeepUnitsOf(pl).filter(o=> o && !o.gap && o.hp > 0 && !o.cageOf && o !== self && o.hp < o.maxHp && !isStructureCard(o));
+  function n1Nurse(players, sideOf, pl, c, n, stats, events){
+    const e = effectsOf(c), list = e.nursingWho === 'all' ? n1Hurt(pl, c) : [nurseTargetOf(pl, c)].filter(Boolean); if(!list.length) return;
+    if(e.nursingBerries && c.sk2Berries > 0){ c.sk2Berries--; n += N1.berryBoost;
+      if(recordEvents && events) events.push({type:'statusFx', kind:'n1Berry', side:sideOf(pl.id), attDefId:c.defId, attUid:c.uid, targetSide:sideOf(pl.id), targetDefId:list[0].defId, targetUid:list[0].uid, amount:1, total:c.sk2Berries}); }
+    list.forEach(t=>{ if(!(t.hp > 0)) return; const h = applyHeal(t, n, sideOf(pl.id), events); if(h > 0) fireHealTriggers(players, sideOf, pl.id, c, t, h, stats, events, 'nursing'); });
+  }
+  function n1HandBerries(players, sideOf, pl, c, stats, events){
+    const n = c.sk2Berries || 0, side = sideOf(pl.id); if(!(n > 0)){ c.n1Parcel = false; return; }
+    const t = eng38Best(n1Hurt(pl, c), (x, y)=> (y.maxHp - y.hp) - (x.maxHp - x.hp)); if(!t) return;
+    c.sk2Berries = 0; c.n1Parcel = false;
+    if(recordEvents && events) events.push({type:'statusFx', kind:'n1Parcel', side, attDefId:c.defId, attUid:c.uid, targetSide:side, targetDefId:t.defId, targetUid:t.uid, amount:n, total:0});
+    const h = applyHeal(t, n, side, events); if(h > 0) fireHealTriggers(players, sideOf, pl.id, c, t, h, stats, events, 'forage');
+  }
+  const n1DiesOnPlay = d=> !!(d && d.effects && d.effects.injuredDeadly && injuryOf(d, Number(d.health) || 0, true) >= (Number(d.health) || 0) && !d.effects.endurance && !d.effects.thanatosis);
+  function n1HitWorth(c, n){ return !c ? 0 : Math.min(n, c.hp) * 0.45 + (n >= c.hp ? (c.atk || 0) + 1 : 0); }
+  function n1DeathWorth(players, aiId, d){ const e = d.effects || {}, ai = players[aiId], foes = aiFoes(allLive(players[otherId(aiId)])), sum = n=> foes.reduce((t, c)=> t + n1HitWorth(c, n), 0), top = n=> Math.max(0, ...foes.map(c=> n1HitWorth(c, n)));
+    let v = (e.nova ? sum(w2N(d, 'nova')) : 0) + (e.revenge ? top(Number(d.attack) || 0) : 0);
+    if(e.onDeathSpawn){ const k = CARD_DEFS[e.onDeathSpawn.defId] || {}; v += (e.onDeathSpawn.count || 1) * ((k.attack || 0) + (k.health || 0) * 0.45); }
+    trigsOf(d).forEach(t=>{ if(t.on !== 'onDeath') return; const n = Number(t.amount) || 1;
+      v += t.do === 'damage' ? (t.sub === 'all' ? sum(n) : top(n)) : t.do === 'heal' ? Math.min(n, Math.max(0, ...n1Hurt(ai, null).map(c=> c.maxHp - c.hp))) * 0.45 : t.do === 'drawCard' ? 1.5 * (t.count || 1) : t.do === 'gain' ? n : t.who === 'killer' ? 0 : 0.75; });
+    return v; }
+  function n1Worth(players, aiId, id, body){ const d = CARD_DEFS[id] || {}, e = d.effects || {}, ai = players[aiId]; let v = 0;
+    if(n1DiesOnPlay(d)){ const w = n1DeathWorth(players, aiId, d); return w < 1.5 ? -99 : w - body; }
+    const others = allLive(ai).length, hurt = n1Hurt(ai, null).length;
+    if(e.revenge) v += Math.min(3, (Number(d.attack) || 0) * 0.4);
+    if(e.nursingWho === 'all') v += Math.min(4, Math.max(hurt, others * 0.5)) * numN(e.nursing, 2) * 0.5;
+    if(e.nursingBerries) v += others ? 1 : 0;
+    if(e.deliveryRes === 'berry') v += hurt ? numN(e.delivery, 1) * 0.4 : -0.5;
+    if(trigsOf(d).some(t=> t.on === 'onAllyStruck')) v += Math.min(3, others) * 0.6;
+    return v; }
   function counterStrike(players, sideOf, ownerId, card, stats, events, killCredit, attacker){
     const cd = CARD_DEFS[card.defId];
     if(!cd || !cd.effects || !cd.effects.counterattack || card.hp <= 0 || card.wait > 0 || card.stunned || card.frozen > 0 || dozing(card)) return;
@@ -3111,11 +3159,11 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(fdef && fdef.effects && fdef.effects.leader) eng26ApplyLeaderBoon(pl, boardCard);
     return boardCard;
   }
-  function injuryOf(d, hp){ const v = d && d.effects && d.effects.injured; return !v ? 0 : Math.max(0, Math.min(v === true ? 1 : Math.floor(Number(v) || 0), hp - 1)); }
-  function injurySelf(sideOf, pid, c, stats, events){
-    const n = injuryOf(CARD_DEFS[c.defId], c.hp); if(!(n > 0)) return;
+  function injuryOf(d, hp, mayDie){ const v = d && d.effects && d.effects.injured; return !v ? 0 : Math.max(0, Math.min(v === true ? 1 : Math.floor(Number(v) || 0), mayDie && d.effects.injuredDeadly ? hp : hp - 1)); }
+  function injurySelf(sideOf, pid, c, stats, events, mayDie){
+    const n = injuryOf(CARD_DEFS[c.defId], c.hp, mayDie); if(!(n > 0)) return;
     const dmg = applyDamage(c, n, {dmgType:'true', raw:true, noteHit:true, shell:true}).dmg; ensureStat(stats, sideOf(pid), c.defId).taken += dmg;
-    if(recordEvents && events) events.push({type:'injury', side:sideOf(pid), uid:c.uid, defId:c.defId, dmg, hp:c.hp}); }
+    if(recordEvents && events) events.push({type:'injury', side:sideOf(pid), uid:c.uid, defId:c.defId, dmg, hp:c.hp, deadly: !(c.hp > 0) || undefined}); }
   function previewPlayStats(players, playerId, handUid){
     const pl0 = players && players[playerId]; const hc0 = pl0 && (pl0.hand || []).find(h=> h.uid === handUid); if(!hc0) return null;
     const fdef = CARD_DEFS[hc0.defId];
@@ -3133,7 +3181,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       syncPhaseStats(clone, sideOf, null);
       let atk = Math.max(0, effAtk(c) + swarmBonus(c) + defianceBonus(c) + phaseBonus(c) + (c.inspired||0) + tideAtk(c) - chokeOf(c));
       if(isRaging(c) && !quietOn()) atk *= 2;
-      return {atk: Math.round(atk), hp: c.hp - injuryOf(fdef, c.hp), maxHp: c.maxHp, wait: c.wait};
+      return {atk: Math.round(atk), hp: c.hp - injuryOf(fdef, c.hp, true), maxHp: c.maxHp, wait: c.wait};
     }catch(e){ return null; }
     finally{
       uidCounter = u0; curPlayers = cur0; fullMoonWas = fm0;
@@ -3215,7 +3263,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       boardCard.slot = side; pl.reserve[resRow-1][side] = boardCard;
       ensureStat(stats, sideOf(playerId), hc.defId).played++;
       if(recordEvents && events) events.push({type:'play', side:sideOf(playerId), defId:hc.defId, uid:boardCard.uid, reserve:resRow, slot:side}); eng26LeaderBoonEvent(boardCard, sideOf(playerId), events);
-      injurySelf(sideOf, playerId, boardCard, stats, events);
+      injurySelf(sideOf, playerId, boardCard, stats, events, true);
+      if(!(boardCard.hp > 0)) settleFalls(players, sideOf, stats, events);
       return true;
     }
     let actualSide;
@@ -3225,7 +3274,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(recordEvents && events) events.push({type:'play', side:sideOf(playerId), defId:hc.defId, uid:boardCard.uid, boardSide:actualSide, slot:boardCard.slot, consterned: boardCard.consterned || undefined}); eng26LeaderBoonEvent(boardCard, sideOf(playerId), events);
     if(boardCard.vanguardUp && recordEvents && events) events.push({type:'statusFx', kind:'vanguard', side:sideOf(playerId), attDefId:boardCard.defId, attUid:boardCard.uid, targetSide:sideOf(playerId), targetDefId:boardCard.defId, targetUid:boardCard.uid, amount:boardCard.vanguardUp});
     { const f = slotMode && floorAt(playerId, boardCard.slot); if(f && f.zone && tileStands(f)) syncPhaseStats(players, sideOf, events); }
-    injurySelf(sideOf, playerId, boardCard, stats, events);
+    injurySelf(sideOf, playerId, boardCard, stats, events, true);
     boardCard._readyAtPlay = true;
     arriveWithCoin(players, sideOf, playerId, boardCard, stats, events);
     const opponent = players[otherId(playerId)];
@@ -4121,6 +4170,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function s2Skips(boardCard, hook, t, i, extra){ const x = extra || {};
     if(hook === 'perTurn') return !!x.notReady && !t.whileWaiting;
     if(hook === 'onBramble') return (t.whose === 'own' ? 'own' : 'enemy') !== x.whose;
+    if(hook === 'onAllyStruck') return t.do === 'heal' && !(x.subjectCard && x.subjectCard.hp < x.subjectCard.maxHp);
     if(hook === 'onLow'){ const at = Number(t.at) || S2_LOW_AT; return !(x.low && x.low[0] <= at && x.low[1] > at); }
     if(hook === 'onAfflict'){ if(t.status && !(x.afflicted || []).includes(t.status)) return true; const v = x.subjectCard, m = v._affBy && v._affBy.r === turnNo ? v._affBy : (v._affBy = {r: turnNo}), k = boardCard.uid + ':' + i; if(m[k]) return true; m[k] = 1; }
     return false; }
@@ -4513,7 +4563,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(e.delivery) out.push({on:'onReady', do:'gain', resource:deliveryResOf(e), amount:N('delivery', 1), keyword:'delivery'});
     en8TrigMemo.set(e, {src:list, key, out}); return out;
   }
-  const DELIVERY_RES = ['lumber', 'stone', 'metal', 'uranium', 'pearl', 'grace', 'gold'];
+  const DELIVERY_RES = ['lumber', 'stone', 'metal', 'uranium', 'pearl', 'grace', 'gold', 'berry'  ];
   function deliveryResOf(e){ const r = e && typeof e.deliveryRes === 'string' ? e.deliveryRes.toLowerCase().replace(/s$/, '') : 'lumber'; return DELIVERY_RES.includes(r) ? r : 'lumber'; }
   const ECON_EVERY = [['forestry', 'lumber'], ['quarrying', 'stone'], ['mining', 'metal'], ['prospecting', 'gold']];
   function deliveryEveryTick(pl, c, def, stats, sideOf, events){
@@ -4594,7 +4644,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function sk3TrigGate(c, hook, t, i, side, events){
     if(!c || c.kind === 'hq') return false;
     if(c.petrified && !ALWAYS_ON_HOOKS.has(hook) && !t.whileWaiting) return true;
-    if(t.capPerRound > 0){ const m = c._sk3Cap || (c._sk3Cap = {}), k = hook + ':' + i; if(!m[k] || m[k].r !== turnNo) m[k] = {r: turnNo, n: 0}; if(m[k].n >= t.capPerRound) return true; m[k].n++; }
+    const cap = t.capPerRound > 0 ? t.capPerRound : hook === 'onAllyStruck' ? N1.struckCap : 0;
+    if(cap > 0){ const m = c._sk3Cap || (c._sk3Cap = {}), k = hook + ':' + i; if(!m[k] || m[k].r !== turnNo) m[k] = {r: turnNo, n: 0}; if(m[k].n >= cap) return true; m[k].n++; }
     if(sk3ExhaustSpends(c, side, events, t.do || hook)) return true;
     return false;
   }
@@ -5750,7 +5801,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(c.wait > 0 || c.stunned || c.frozen > 0 || dozing(c)) return;
       c.atk += n; if(recordEvents && events) events.push({type:'namedBuff', side:sideOf(a.attId), attDefId:a.att.defId, attUid:a.att.uid, targetDefId:c.defId, targetUid:c.uid, amount:n, amount2:0, keyword:'onslaught'}); }); }
   function runCustomTriggers(players, sideOf, playerId, boardCard, def, hook, stats, events, extra){
-    if(hook === 'onAttacked') en4ShoreUp(players, sideOf, boardCard, events);
+    if(hook === 'onAttacked'){ en4ShoreUp(players, sideOf, boardCard, events);   n1AllyStruck(players, sideOf, playerId, boardCard, stats, events);   }
     const trigs = trigsOf(def); if(!trigs.length) return;
     if(trigLayer >= TRIGGER_LAYER_CAP){
       if(recordEvents && events && trigs.some(t=> t.on === hook)) events.push({type:'triggerCapped', side:sideOf(playerId), defId:boardCard ? boardCard.defId : null, uid:boardCard ? boardCard.uid : null, hook, layer:trigLayer + 1});
@@ -5804,6 +5855,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           else if(t.resource==='metal' || t.resource==='uranium'){ const got = t.resource==='metal' ? addOre(pl, 'metal', amt) : (pl.uranium = (pl.uranium||0) + amt, amt); if(recordEvents&&events) events.push({type:t.resource, side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:got, bonus:(got - amt) || undefined}); }
           else if(t.resource==='stone'){ const got = addOre(pl, 'stone', amt); if(recordEvents&&events) events.push({type:'stone', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:amt, bonus:(got - amt) || undefined}); }
           else if(t.resource==='pearl'){ pl.pearls = (pl.pearls||0) + amt; if(recordEvents&&events) events.push({type:'pearl', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:amt}); }
+          else if(t.resource==='berry'){ boardCard.sk2Berries = (boardCard.sk2Berries || 0) + amt; boardCard.n1Parcel = true; n1HandBerries(players, sideOf, pl, boardCard, stats, events); }
           else if(t.resource==='gold'){ const g = addGold(pl, amt); if(g && recordEvents&&events) events.push({type:'gold', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:g, why:'delivery'}); }
           else if(t.resource==='devilry'){ pl.devilry += amt; ensureStat(stats,mySide,boardCard.defId).devilryGenerated += amt; if(recordEvents&&events) events.push({type:'devilry', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:amt}); }
           else if(t.keyword === 'milling'){
@@ -5895,7 +5947,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           rebuildCastle(players, sideOf, playerId, boardCard, n, stats, events, 'trigger'); break; }
         case 'heal': {
           const healAmount = (t.amount==='attack') ? boardCard.atk : (t.amount==='health') ? boardCard.hp : (t.amount||0);
-          const tgt = nurseTargetOf(players[playerId], boardCard);
+          const tgt = hook === 'onAllyStruck' ? trigSubject : nurseTargetOf(players[playerId], boardCard);
           if(!tgt) break;
           const healed = applyHeal(tgt, healAmount, mySide, events);
           if(healed>0) fireHealTriggers(players, sideOf, playerId, boardCard, tgt, healed, stats, events, 'nurse');
@@ -6252,6 +6304,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const myTide = isTideDef(d), tideOn = tideEvadeOn() && getTide() !== null, quick = !!((d.effects||{}).quick);
     const myHq = ai.hq ? ai.hq.hp / Math.max(1, ai.hq.maxHp) : 1, blockW = myHq < 0.5 ? 0.6 : 0.3;
     const score = sl=>{ const f = aiFront(foe, sl);
+      if(n1DiesOnPlay(d)) return (d.effects || {}).revenge && f ? n1HitWorth(f, atk) * 0.5 : 0;
       if(!f) return ready ? 0.8 + Math.min(atk, 8) * 0.1 : 0.4;
       let hit = 1 - aiSightMissAt(defId, aiId, f); if(tideOn && isTide(f) && !myTide && (!(d.effects||{}).trueStrike || legendaryDodge('tide'))) hit *= 0.5;
       const kills = atk + aiBonusVs(d, f) >= (f.hp || 0) && atk > 0 && hit > 0.5, killNow = kills && ready;
@@ -6290,7 +6343,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function aiWinEnds(players, aiId, defId, legal){
     const d = CARD_DEFS[defId] || {}, ai = players[aiId], foe = players[otherId(aiId)]; if(!foe.hq) return null;
     const open = legal.filter(sl=> !aiFront(foe, sl)); if(!open.length) return null;
-    const atk = Number(d.attack) || 0, ready = !(Number(d.wait) > 0);
+    const atk = Number(d.attack) || 0, ready = !(Number(d.wait) > 0) && !n1DiesOnPlay(d);
     const already = allLive(ai).filter(c=> !(c.wait > 0) && !c.stunned && !aiFront(foe, c.slot)).reduce((t, c)=> t + Math.max(0, c.atk || 0), 0);
     if((ready ? atk : 0) + already < Math.max(1, (foe.hq.hp || 0) + (foe.hq.shield || 0))) return null;
     const far = Math.max(...open.map(Math.abs)); return open.filter(sl=> Math.abs(sl) === far);
@@ -6484,6 +6537,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(d.field || d.darkSummon) return false;
     if(d.cardType === 'spell' && !isHazardDef(d)) return aiSpellGainNow(players, aiId, d) > 0;
     if(isEvoluteDef(hc.defId)) return !!aiEvoluteBase(ai, hc.defId);
+    if(n1DiesOnPlay(d)) return n1Worth(players, aiId, hc.defId, 0) > 0;
     return true;
   }
   function aiResourceGap(pl, defId){
@@ -6504,7 +6558,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(!slotMode) return null; const ai = players[aiId], foe = players[otherId(aiId)]; if(!ai || !foe || !ai.hq || !foe.hq) return null;
     const hpLeft = Math.max(0, ai.hq.hp||0) + Math.max(0, ai.hq.shield||0), incoming = aiIncomingOnBramble(players, aiId, null);
     if(!(incoming >= hpLeft) || !(hpLeft > 0)) return null;
-    const units = (playable||[]).filter(hc=>{ const d = CARD_DEFS[hc.defId]; return d && !d.cardType && !d.field && !d.darkSummon && !isEvoluteDef(hc.defId) && canPlay(ai, hc.defId, hc.uid); });
+    const units = (playable||[]).filter(hc=>{ const d = CARD_DEFS[hc.defId]; return d && !d.cardType && !d.field && !d.darkSummon && !n1DiesOnPlay(d)   && !isEvoluteDef(hc.defId) && canPlay(ai, hc.defId, hc.uid); });
     if(!units.length) return null;
     const legal = legalSlots(ai);
     {
@@ -6652,6 +6706,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(isEquipDef(d)) v = aiEquipWorth(ai, id); else if(isHazardDef(d)) v = aiHazardWorth(players, aiId, id);
         if(isEvoluteDef(id)){ const pick = aiEvoluteBase(ai, id); v = pick ? v + pick.value * 0.6 : -99; }
         if(aiSmartest() && !d.cardType && !planOn){ const kv = aiBestKillNow(players, aiId, id); if(kv > 0) v += 1.5 + kv * 0.1; }
+        if(!d.cardType) v += n1Worth(players, aiId, id, v);
         return v + rnd()*(aiSmartest() ? 0.5 : 1.5);
       };
       const scored = playable.map(hc=> [hc, situational(hc.defId)]);
@@ -6777,8 +6832,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         { const nv = def.effects && (def.effects.nursing || def.effects.healing || def.effects.heal);
           if(c.hp>0 && nv && !c.stunned){
             const n = (nv === true ? 2 : typeof nv === 'object' ? (Number(nv.v)||1)   : (Number(nv)||0)) + ((pl.perks && pl.perks.pollen) || 0);
-            const tgt = n > 0 ? nurseTargetOf(pl, c) : null;
-            if(tgt){ const h = applyHeal(tgt, n, sideOf(pl.id), events); if(h>0) fireHealTriggers(players, sideOf, pl.id, c, tgt, h, stats, events, 'nursing'); } } }
+            if(n > 0) n1Nurse(players, sideOf, pl, c, n, stats, events); } }
         if(c.hp>0 && def.effects && def.effects.cure && !c.stunned){
           const sick = [eng38Best(upkeepUnitsOf(pl).filter(o=> o && !o.gap && o.hp>0 && ((o.poison||0) + (o.gpoison||0)) > 0), (a,b)=> ((b.poison||0) + (b.gpoison||0)) - ((a.poison||0) + (a.gpoison||0)))].filter(Boolean);
           const cn = Math.min(1, w2N(def, 'cure'));
@@ -6961,9 +7015,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   }
   function sk2BerryGather(players, sideOf, pl, c, n, stats, events){
     if(!c || !pl || !(n > 0)) return; const side = sideOf(pl.id), need = Math.max(1, Math.round(SK2.foragingBerries)), b0 = c.sk2Berries || 0;
-    c.sk2Berries = Math.min(need, b0 + Math.max(0, Math.round(n)));
+    c.sk2Berries = Math.max(b0, Math.min(need, b0 + Math.max(0, Math.round(n))));
     if(c.sk2Berries > b0 && recordEvents && events) events.push({type:'statusFx', kind:'sk2Berry', side, attDefId:c.defId, attUid:c.uid, targetSide:side, targetDefId:c.defId, targetUid:c.uid, amount:c.sk2Berries - b0, total:c.sk2Berries});
-    if(c.sk2Berries < need) return;
+    if(c.sk2Berries < need || effectsOf(c).nursingBerries  ) return;
     const hurt = rowsUnitsOf(pl).filter(o=> o && o !== c && !o.gap && o.hp > 0 && !o.cageOf && (o.hp < o.maxHp || o.bleed > 0)); if(!hurt.length) return;
     const t = eng38Best(hurt, (x, y)=> (y.maxHp - y.hp) - (x.maxHp - x.hp)); c.sk2Berries -= need;
     if(recordEvents && events) events.push({type:'statusFx', kind:'sk2BerryEat', side, attDefId:c.defId, attUid:c.uid, targetSide:side, targetDefId:t.defId, targetUid:t.uid, amount:need, total:c.sk2Berries});
@@ -7036,6 +7090,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     return tok;
   }
   function sk2ReadyUpkeep(players, sideOf, pl, c, stats, events){
+    if(c && c.n1Parcel && !(c.wait > 0) && c.hp > 0 && !c.cageOf && !c.stunned && !(c.frozen > 0) && !dozing(c)) n1HandBerries(players, sideOf, pl, c, stats, events);
     const e = effectsOf(c); if(!(e.repair || e.foraging || e.glean   || (e.fortification && SK2.fortifyEvery > 0))) return;
     if(!c || c.gap || !(c.hp > 0) || c.cageOf || c.wait > 0 || c.stunned || c.frozen > 0 || dozing(c)) return;
     const side = sideOf(pl.id);
@@ -7493,6 +7548,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(cdef.effects && cdef.effects.relic && !nulled && !card.cageOf && !card.sacrificed && !rv) relics.push({pl, side, res, src:card, slot:card.slot, fromUid:card.uid, defId:relicDefOf(card.defId)});
       const killerCard = card.killedBy != null ? [p1, p2].map(p=> rowsUnitsOf(p).find(x=> x.uid === card.killedBy && x.hp > 0)).find(Boolean) || null : null;
       if(!nulled) runCustomTriggers(players, sideOf, pl.id, card, cdef, 'onDeath', stats, events, {killerCard});
+      if(!nulled) revengeStrike(players, sideOf, pl.id, card, killerCard, stats, events, killCredit);
       if(!nulled && meiosisOf(cdef) > 0 && !card.cageOf && !rv) splits.push({pl, side, slot:card.slot, card, res});
       if(!nulled && !card.cageOf && !rv && !card.sacrificed && cdef.effects){ const bid = card._condBase || card.defId;
         if(cdef.effects.immortal && card.immortalRound !== turnNo) eng25Deaths.push({kind:'immortal', pl, side, slot:card.slot, card, res, defId: bid});

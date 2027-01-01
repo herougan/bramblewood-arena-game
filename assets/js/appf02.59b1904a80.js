@@ -338,7 +338,7 @@ function triggerPreviewText(t){
     case 'positionBeam': doText = TX('ui.act-position-beam-desc', {n: amt}); break;
     case 'exile': doText = who==='self' ? `exile itself instead of going to the graveyard` : `instantly exile ${whoTarget} to the Removal Zone`; break;
     case 'swapPositions': doText = `swap two random enemy units' positions`; break;
-    case 'heal': doText = TX('ui.eng52-act-nurse-text', {n: amt}); break;
+    case 'heal': doText = t.on === 'onAllyStruck' ? TX('ui.n1-nurse-struck', {n: amt, k: t.capPerRound || 2}) : TX('ui.eng52-act-nurse-text', {n: amt}); break;
     case 'shield': doText = giveOf(TX('ui.act-what-shield-n', {n: amt})); break;
     case 'mindControl': doText = `take control of a ${t.sub||'random'} enemy unit`; break;
     case 'stunPlayer': doText = `make the enemy player skip ${t.count>1 ? t.count + ' turns' : 'their turn'}`; break;

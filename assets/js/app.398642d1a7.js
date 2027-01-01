@@ -860,6 +860,7 @@ TRIGGER_DEFS.push(
   {key:'onBramble', label:TX('ui.trg-bramble'), desc:TX('ui.trg-bramble-desc')},
   {key:'onAfflict', label:TX('ui.trg-afflict'), desc:TX('ui.trg-afflict-desc')},
   {key:'onLow', label:TX('ui.trg-low'), desc:TX('ui.trg-low-desc')},
+  {key:'onAllyStruck', label:TX('ui.trg-ally-struck'), desc:TX('ui.trg-ally-struck-desc', {n: 2})},
 );;
 ACTION_DEFS.push(
   {key:'exploit', label:TX('ui.act-exploit'), fields:['amount','who','sub','targets'], subOptions:['adjacent','random','furthest','all'], desc:TX('ui.act-exploit-desc')},
@@ -964,6 +965,13 @@ ACTION_DEFS.push({key:'revive', label:TX('ui.eng9-revive-name'), fields:['count'
 Object.assign(SKILL_ICON, {archer:'🏹'});;
 sk1Patch(PASSIVE_DEFS, 'injured', {category:'passive', label:TX('ui.skn-injured'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-injured', {n: numOr(v, 1)}), get:e=> e.injured ? numOr(e.injured, 1) : undefined});;
 Object.assign(SKILL_ICON, {injured:'🩹'});;
+const N1_UI = {boost: 2};;
+PASSIVE_DEFS.push(
+  {key:'revenge', category:'passive', label:TX('ui.skn-revenge'), kind:'boolean', desc:()=> TX('ui.sk-revenge'), codexNote:TX('ui.sk-revenge-codex')},
+  {key:'nursingWho', category:'passive', label:TX('ui.n1-nursing-all-name'), kind:'select', selectOptions:()=> [{value:'all', label:TX('ui.n1-nursing-all-name')}], desc:()=> TX('ui.n1-nursing-all-tip')},
+  {key:'nursingBerries', category:'passive', label:TX('ui.n1-nursing-berries-name'), kind:'number', min:1, defaultValue:3, desc:v=> TX('ui.sk-nursing-berries', {b: numOr(v, 3), m: N1_UI.boost})},
+  {key:'injuredDeadly', category:'passive', label:TX('ui.n1-deadly-name'), kind:'boolean', desc:()=> TX('ui.n1-deadly-tip')});;
+Object.assign(SKILL_ICON, {revenge:'⚰️', nursingWho:'🍼', nursingBerries:'🫐', injuredDeadly:'🩹'});;
 sk1Patch(PASSIVE_DEFS, 'mimic', {category:'passive', label:TX('ui.skn-mimic'), kind:'boolean', desc:()=> TX('ui.sk-mimic')});;
 Object.assign(SKILL_ICON, {mimic:'🪞'});;
 sk1Patch(PASSIVE_DEFS, 'evolute', {category:'passive', label:TX('ui.skn-evolute'), kind:'boolean', mechLineGate:'evolution', desc:()=> TX('ui.sk-evolute')});;
@@ -1052,7 +1060,7 @@ Object.keys(THR_APP).forEach(k=>{ EN5_STATE_KEYS[k] = {tx: 'e10-' + k, ico: THR_
     get:e=> e[k + 'Grant'] && typeof e[k + 'Grant'] === 'object' ? grantToText(e[k + 'Grant']) : undefined, apply:(e, v)=>{ const g = parseGrantText(v); if(Object.keys(g).length){ e[k + 'Grant'] = g; if(!e[k]) e[k] = THR_APP[k].n; } }}); });;
 Object.assign(SKILL_ICON, {sunder:'🪓💥', dismantle:'🔧💥'});;
 const E22_FP = ['health', 'thorns', 'regen', 'bolt', 'shield', 'armor'  ];;
-const E22_RES = ['lumber', 'stone', 'metal', 'gold', 'pearl', 'uranium', 'grace'];;
+const E22_RES = ['lumber', 'stone', 'metal', 'gold', 'pearl', 'uranium', 'grace', 'berry'  ];;
 PASSIVE_DEFS.push(
   {key:'fortify', category:'passive', label:TX('ui.e22-fortify-name'), kind:'text', placeholder:'Thorns 1, +1 Health', desc:v=> TX('ui.e22-fortify', {x: e22FortifyText(v)}), codexNote:TX('ui.e22-fortify-codex'),
     get:e=> e.fortify ? e22FortifyText(e.fortify) : undefined, apply:(e, v)=>{ const p = e22FortifyParts(v); if(Object.keys(p).length) e.fortify = p; }},
@@ -1068,7 +1076,7 @@ PASSIVE_DEFS.push(
     get:e=> e.grantSkill ? grantToText(e.grantSkill.skills || {}) + ', ' + eng27GrantN(e.grantSkill) : undefined, apply:(e, v)=>{ const g = eng27GrantOf(v); if(g) e.grantSkill = g; }},
   {key:'hype', category:'passive', label:TX('ui.eng27-hype-name'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.eng27-hype', {n: numOr(v, 1)})},
   {key:'delivery', category:'passive', label:TX('ui.e22-delivery-name'), kind:'selectNumber', numberWhen:E22_RES, numberTitle:'Delivery N: how many', selectOptions:()=> E22_RES.map(r=> ({value:r, label:e22ResName(r)})),
-    desc:(v, n, e)=> TX('ui.e22-delivery', {n: numOr(Array.isArray(v) ? v[1] : v, 1), res: e22ResName(e22ResOf(Array.isArray(v) ? {deliveryRes: v[0]} : e))}), codexNote:TX('ui.e22-delivery-codex'),
+    desc:(v, n, e)=>{ const r = e22ResOf(Array.isArray(v) ? {deliveryRes: v[0]} : e); return TX(r === 'berry' ? 'ui.n1-delivery-berry' : 'ui.e22-delivery', {n: numOr(Array.isArray(v) ? v[1] : v, 1), res: e22ResName(r)}); }, codexNote:TX('ui.e22-delivery-codex'),
     get:e=> e.delivery ? [e22ResOf(e), numOr(e.delivery, 1)] : undefined, apply:(e, vals)=>{ const r = e22ResOf({deliveryRes: Array.isArray(vals) ? vals[0] : 'lumber'}), n = Math.round(Number(Array.isArray(vals) ? vals[1] : vals)) || 0; if(n > 0){ e.delivery = n; if(r !== 'lumber') e.deliveryRes = r; } }},
   {key:'deliveryEvery', category:'passive', label:TX('ui.e22-delivery-every-name'), kind:'number', min:1, defaultValue:1, desc:(v, n, e)=> TX('ui.e22-delivery-every', {n: numOr(v, 1), res: e22ResName(e22ResOf(e))}), codexNote:TX('ui.e22-delivery-codex')},
   {key:'deliveryRes', category:'passive', hidden:true  , label:TX('ui.e22-delivery-res-name'), kind:'select', selectOptions:()=> E22_RES.map(r=> ({value:r, label:e22ResName(r)})), desc:v=> e22ResName(e22ResOf({deliveryRes:v}))});;
@@ -1868,7 +1876,7 @@ Object.assign(SKILL_TEXT, {evolute: ()=> TX('ui.sk-evolute'), evoluteAlpha: ()=>
   stemGrant: v=> TX('ui.sk-stem-grant', {skills: grantText(typeof v === 'string' ? parseGrantText(v) : (v || {})) || TX('ui.cx-nothing')}),
   chrysalis: (v, n, e)=> e && e.stemGrant && typeof e.stemGrant === 'object' ? TX('ui.sk-chrysalis-grant', {skills: grantText(e.stemGrant) || TX('ui.cx-nothing')}) : TX('ui.sk-chrysalis')});;
 Object.assign(SKILL_TEXT, {hatchling: ()=> TX('ui.sk-hatchling')});;
-Object.assign(SKILL_TEXT, {injured: v=> TX('ui.sk-injured', {n: numOr(v, 1)}), rally: v=> TX('ui.sk-rally', {n: numOr(v, 1)})});;
+Object.assign(SKILL_TEXT, {injured: (v, _n, e)=> n1Line('injured', v, e)  , rally: v=> TX('ui.sk-rally', {n: numOr(v, 1)})});;
 Object.assign(SKILL_TEXT, {king: (v, n, e)=> TX('ui.sk-king', {skills: grantText(kinglyOfApp(e))}), kinglyGrant: v=> TX('ui.sk-king', {skills: grantText(typeof v === 'string' ? parseGrantText(v) : (v || {})) || TX('ui.cx-nothing')}),
   tribute: v=> TX('ui.sk-tribute', {n: numOr(v, 1)}), kingSlayer: v=> TX('ui.sk-king-slayer', {n: numOr(v, 1)})});;
 { const u0 = SKILL_TEXT.usurper; if(u0) SKILL_TEXT.usurper = (v, n, e)=> u0(v, n, e) + ' ' + TX('ui.sk-usurper-crown'); };
@@ -3240,7 +3248,7 @@ Object.assign(SKILL_TEXT, {
   venomPulse: v=> numOr(v, 1) === 1 ? TX('ui.sk-venom-pulse') : TX('ui.sk-venom-pulse-n', {n: numOr(v, 1)}),
   punish: v=> TX('ui.sk-punish', {n: numOr(v, SK1_DEFAULTS.punish)}),
   cure: ()=> TX('ui.sk-cure', {n: 1}),
-  nursing: v=> TX('ui.sk-nursing', {n: numOr(v, 2)}),
+  nursing: (v, _n, e)=> n1Line('nursing', v, e),
   healing: v=> TX('ui.sk-nursing', {n: numOr(v, 1)}),
 });;
 const ENG27_FORT_PIPS = [['thorns', '🌵', 'ui.e22-fp-thorns'], ['regen', '💚', 'ui.e22-fp-regen'], ['bolt', '🏹', 'ui.e22-fp-bolt'], ['vulnerable', '💔', 'ui.eng27-fp-vulnerable']];;
@@ -3650,7 +3658,7 @@ let skillBookPage = Math.max(0, Number(uiSticky('skills').page) || 0);;
 let codexBookState = null;;
 let skillBookMemo = null, skillKeysMemo = null;;
 let skillMapsShown = false, skillFirstMapMemo = null;;
-const MAP_FOCUS_SKILLS = {0: ['swarm', 'foraging'], 1: ['thorns', 'inspiring', 'diurnal'], 2: ['tide', 'armor', 'crabClaws'], 3: ['guardian', 'swift', 'nursing'], 4: ['delivery', 'waterBolt', 'wet'], 5: ['arrow', 'flying'], 6: ['poison', 'ambush', 'strangle', 'cure'], 7: ['parasite', 'bleed', 'sap', 'nocturnal'], 8: ['poisonPowder', 'sleepPowder', 'bloomCopy'], 9: ['illuminate', 'sonar', 'keenSense'], 10: ['plunder', 'paralysisPowder', 'stealth', 'injured'], 11: ['twinStrike', 'pounce', 'offspring'], 12: ['taunt', 'shield', 'zoneArmoured', 'defuse'], 13: ['shockBolt', 'pierce', 'sweep', 'sweepWide'], 14: ['wave', 'ink', 'stunOnHit', 'poisonBarbs'], 15: ['evasive', 'poisonArrow', 'spawner', 'zoneHealing'], 16: ['mighty', 'dart', 'fork', 'recoil'], 17: ['bulldoze', 'carnage', 'overwhelm'], 18: ['intimidate', 'pickpocket', 'zoneMist'], 19: ['fireBolt', 'desperado', 'exploit', 'dry'], 20: ['rage', 'fireArrow', 'poisonBolt', 'zoneFragile'], 21: ['forestry', 'pack', 'iceArrow'], 22: ['iceBolt', 'hibernate', 'expose', 'prepare'], 23: ['regen', 'weaken', 'slow'], 24: ['twinShot', 'serratedArrow', 'smokeBomb', 'bounty'], 25: ['shockBlast', 'momentum', 'devour'], 26: ['mining', 'quarrying', 'prospecting', 'barter'], 27: ['haste', 'puncture', 'embolden', 'bludgeon'], 28: ['mountainClimber', 'enfeeble', 'masonry'], 29: ['fireDart', 'serratedDart', 'injured', 'wither', 'zoneSpikes'], 30: ['scavenge', 'corrode'], 31: ['excavate', 'harbinger', 'carrion', 'zoneTeleport'], 32: ['bulwark', 'fortify', 'sharpen', 'counterattack'], 33: ['mimic', 'waterBlast', 'tangle'], 34: ['poisonDart', 'web', 'gorge'], 35: ['tiny', 'blind', 'chained', 'inherentDarkness'], 36: ['salvage', 'dynamite', 'poisonBlast', 'acidBolt'], 37: ['iceDart', 'brittle', 'brittleHit'], 38: ['blast', 'endurance', 'dogfighter'], 39: ['pulverise', 'petrify', 'harden', 'immolation'], 40: ['huge', 'fireBlast', 'refining'], 41: ['pitchfork'], 42: ['hoard', 'stem', 'armourer'], 43: ['packHowl', 'bola'], 44: ['electricity'], 45: ['heat'], 46: ['decay', 'backstab'], 47: ['rainmaker'], 48: ['usurper', 'coffee'], 49: ['assault', 'thanatosis'], 51: ['acidBolt', 'masonry', 'waterBlast'], 52: ['devour', 'weaken'], 53: ['shockBlast', 'momentum'], 54: ['harden', 'temper', 'sharpen', 'mining'], 55: ['pulverise', 'petrify', 'fireBlast', 'refining']};;
+const MAP_FOCUS_SKILLS = {0: ['swarm', 'foraging'], 1: ['thorns', 'inspiring', 'diurnal'], 2: ['tide', 'armor', 'crabClaws'], 3: ['guardian', 'swift', 'nursing'], 4: ['delivery', 'waterBolt', 'wet'], 5: ['arrow', 'flying'], 6: ['poison', 'ambush', 'strangle', 'cure'], 7: ['parasite', 'bleed', 'sap', 'nocturnal'], 8: ['poisonPowder', 'sleepPowder', 'bloomCopy'], 9: ['illuminate', 'sonar', 'keenSense'], 10: ['plunder', 'paralysisPowder', 'stealth', 'injured'], 11: ['twinStrike', 'pounce', 'offspring'], 12: ['taunt', 'shield', 'zoneArmoured', 'defuse'], 13: ['shockBolt', 'pierce', 'sweep', 'sweepWide'], 14: ['wave', 'ink', 'stunOnHit', 'poisonBarbs'], 15: ['evasive', 'poisonArrow', 'spawner', 'zoneHealing'], 16: ['mighty', 'dart', 'fork', 'recoil'], 17: ['bulldoze', 'carnage', 'overwhelm', 'revenge'], 18: ['intimidate', 'pickpocket', 'zoneMist'], 19: ['fireBolt', 'desperado', 'exploit', 'dry'], 20: ['rage', 'fireArrow', 'poisonBolt', 'zoneFragile'], 21: ['forestry', 'pack', 'iceArrow'], 22: ['iceBolt', 'hibernate', 'expose', 'prepare'], 23: ['regen', 'weaken', 'slow'], 24: ['twinShot', 'serratedArrow', 'smokeBomb', 'bounty'], 25: ['shockBlast', 'momentum', 'devour'], 26: ['mining', 'quarrying', 'prospecting', 'barter'], 27: ['haste', 'puncture', 'embolden', 'bludgeon'], 28: ['mountainClimber', 'enfeeble', 'masonry'], 29: ['fireDart', 'serratedDart', 'injured', 'wither', 'zoneSpikes'], 30: ['scavenge', 'corrode'], 31: ['excavate', 'harbinger', 'carrion', 'zoneTeleport'], 32: ['bulwark', 'fortify', 'sharpen', 'counterattack'], 33: ['mimic', 'waterBlast', 'tangle'], 34: ['poisonDart', 'web', 'gorge'], 35: ['tiny', 'blind', 'chained', 'inherentDarkness'], 36: ['salvage', 'dynamite', 'poisonBlast', 'acidBolt'], 37: ['iceDart', 'brittle', 'brittleHit'], 38: ['blast', 'endurance', 'dogfighter'], 39: ['pulverise', 'petrify', 'harden', 'immolation'], 40: ['huge', 'fireBlast', 'refining'], 41: ['pitchfork'], 42: ['hoard', 'stem', 'armourer'], 43: ['packHowl', 'bola'], 44: ['electricity'], 45: ['heat'], 46: ['decay', 'backstab'], 47: ['rainmaker'], 48: ['usurper', 'coffee'], 49: ['assault', 'thanatosis'], 51: ['acidBolt', 'masonry', 'waterBlast'], 52: ['devour', 'weaken'], 53: ['shockBlast', 'momentum'], 54: ['harden', 'temper', 'sharpen', 'mining'], 55: ['pulverise', 'petrify', 'fireBlast', 'refining']};;
 let mapFocusCfg = null;;
 let cxSide = null;;
 const cxSideWide = ()=> window.matchMedia('(min-width:900px)').matches;;

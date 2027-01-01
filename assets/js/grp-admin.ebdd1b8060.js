@@ -4006,6 +4006,7 @@ const FXL_SKILL_SETUPS = {
   predator: {foeDef:{attack:1}, note:'The dummy in front has less Attack: the Predator hits it harder.'},
   prey: {foeFx:{predator:1}, steps:['round', 'round', 'round'], note:'The dummies are Predators: it dodges half of their attacks.'},
   nova: {status:{subject:{hp:1}}, steps:['round'], note:'It falls to the first hit and bursts.'},
+  revenge: {status:{subject:{hp:1}}, steps:['round'], note:'It falls to the first hit and strikes back once.'},
   crystallise: {status:{subject:{hp:1}}, steps:['round', 'round'], note:'It falls to the first hit and leaves a crystal in its slot.'},
   cure: {status:{ally:{poison:4}}, steps:['round'], note:'The ally beside it is Envenomed.'},
   mountainClimber: {rules:{field:'heatwave', heatLevel:3}, steps:['round', 'round'], note:'Scorching: the heat burns every unit but the climber.'},

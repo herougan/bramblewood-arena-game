@@ -36,6 +36,9 @@ function triggerName(t){ const d = TRIGGER_DEFS.find(x=> x.key === (t && t.on));
 function whoOfAction(t){ return t.who || ({buff:'self', shield:'self', grantFastForward:'self', exile:'self', harden:'ally', embolden:'ally', grant:'ally'})[t.do] || 'enemy'; }
 function sk1Patch(list, key, patch){ const p = list.find(x=> x.key === key); if(p) Object.assign(p, patch); else if(patch && typeof patch.label === 'string') list.push(Object.assign({key}, patch)); else console.warn('sk1Patch: no skill ' + key); }
 function en5StateOfApp(k, e){ const g = e && e[k + 'Grant']; return g && typeof g === 'object' && Object.keys(g).length ? g : EN5_STATE_DEFAULT_APP[k]; }
+function n1Line(k, v, e){ const n = k === 'nursing' ? numOr(v, 2) : numOr(v, 1);
+  return k === 'injured' ? TX(e && e.injuredDeadly ? 'ui.sk-injured-deadly' : 'ui.sk-injured', {n})
+    : TX(e && e.nursingWho === 'all' ? 'ui.sk-nursing-all' : 'ui.sk-nursing', {n}) + (e && e.nursingBerries ? ' ' + TX('ui.sk-nursing-berries', {b: numOr(e.nursingBerries, 3), m: N1_UI.boost}) : ''); }
 function thrGrantApp(k, e){ const g = e && e[k + 'Grant']; return g && typeof g === 'object' && Object.keys(g).length ? g : {attack: 2, health: 2}; }
 function e22FortifyText(v){ const p = e22FortifyParts(v), w = {health:n=> TX('ui.e22-fp-health', {n}), thorns:n=> TX('ui.e22-fp-thorns', {n}), regen:n=> TX('ui.e22-fp-regen', {n}), bolt:n=> TX('ui.e22-fp-bolt', {n}), shield:n=> TX('ui.e22-fp-shield', {n}), armor:n=> TX('ui.eng27-fp-armor', {n})};
   return E22_FP.filter(k=> p[k]).map(k=> w[k](p[k])).join(', '); }
@@ -2516,6 +2519,10 @@ function eqHeldHazardUid(){
   const el = document.querySelector('#handStrip .card-tile.dragging') || (bwPressedCard && bwPressedCard.isConnected ? bwPressedCard : null);
   const fromEl = el ? pick(Number(el.getAttribute('data-handuid'))) : null; return fromEl != null ? fromEl : pick(m.selectedUid);
 }
+function n1RevengeVfx(ev){ const to = boardCardEl(ev.targetUid), r = zoneFellAt(ev.attUid); try{ SoundKit.lastBlow && SoundKit.lastBlow(); }catch(e){} if(!to) return;
+  const ms = r ? vrLook('lastBlow', to, {from: r}) || 0 : 0, m = matchState, c = currentCardByUid(ev.targetUid);
+  const land = ()=>{ if(matchState !== m) return; const el = boardCardEl(ev.targetUid); if(el){ const kill = !!(c && !(c.hp - ev.dmg > 0)); if(vrLook('contact', el, {dmg:ev.dmg, type:ev.dmgType, stop:60, kill}) && vfx7Draws()) cd1Flash(el, kill, ev.dmgType, ev.dmg); dnFloat(el, ev.dmg, {type:ev.dmgType, mods:ev.mods}); } zoneHp(ev.targetUid, -(ev.dmg || 0)); };
+  if(ms > 0) setTimeout(land, ms); else land(); }
 function fxEnv(){
   return {
     el: uid=> uid == null ? null : boardCardEl(uid),

@@ -21,6 +21,9 @@ function migrateNodeIdsDeep(v){
 function icoParts(s){ s = String(s || ''); if(s.length < 2 || typeof Intl === 'undefined' || !Intl.Segmenter || /^\p{Extended_Pictographic}\uFE0F?$/u.test(s)) return [s]; const g = [...(icoSeg || (icoSeg = new Intl.Segmenter(undefined, {granularity:'grapheme'}))).segment(s)].map(x=> x.segment);
   return g.length > 1 && g.every(x=> /\p{Extended_Pictographic}/u.test(x)) ? g : [s]; }
 function transformGainOfApp(tf){ const g = tf && tf.gain; return (g && typeof g === 'object' && Object.keys(g).length) ? g : ((tf && TRANSFORM_GAIN_APP[tf.name]) || {}); }
+function n1Head(k, v, e){ const n = k === 'nursing' ? numOr(v, 2) : numOr(v, 1);
+  if(k === 'nursing' && e && (e.nursingWho === 'all' || e.nursingBerries)) return [`${TX('ui.skn-nursing')} ${n}`, e.nursingWho === 'all' ? TX('ui.n1-all') : '', e.nursingBerries ? TX('ui.n1-berries', {n: numOr(e.nursingBerries, 3)}) : ''].filter(Boolean).join(' – ');
+  return k === 'injured' && e && e.injuredDeadly ? `${TX('ui.skn-injured')} ${n} – ${TX('ui.n1-deadly')}` : null; }
 function eng17MigrateHatchling(c, baseline){
   if(!c) return c; const baby = c.kind === 'baby' || (!('kind' in c) && baseline && baseline.kind === 'baby');
   const e = c.effects || {}, ls = c.levelSkills || null, l1 = ls && (ls[1] || ls['1']), l0 = ls && (ls[0] || ls['0']);

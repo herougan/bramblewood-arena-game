@@ -1754,6 +1754,7 @@ function delayForEvent(ev, prevKind){
   else if(ev.type==='death') base = 900;
   else if(ev.type==='render') base = 780;
   else if(ev.type==='pounce') base = 340;
+  else if(ev.type==='revenge') base = 620; else if(ev.type==='injury' && ev.deadly) base = 700;
   else if(ev.type==='positionBeam' && ev._pbMs) base = ev._pbMs;
   else if(ev.type==='triggerFired') base = 300;
   else if(ev.type==='wave') base = ev.blocked ? 640 : 820;
@@ -3625,7 +3626,7 @@ function sk2Val(c, k){ if(!c) return 0; if(k in c) return Number(c[k]) || 0; con
 function sk2StatusBadges(c, badges){
   const e = ((getCardDefs()[c.defId] || {}).effects) || {};
   const b = sk2Val(c, 'sk2Berries'), sc = sk2Val(c, 'sk2Scavenge'), sv = sk2Val(c, 'sk2Salvage');
-  if(b > 0) badges.push(`<span class="abadge sk2-berries" title="${escapeAttr(TX('ui.sk2-berries-tip', {n: b, b: SK2_UI.foragingBerries}))}">🫐${b}</span>`);
+  if(b > 0) badges.push(`<span class="abadge sk2-berries" title="${escapeAttr(n1BerryTip(c, b))}">🫐${b}</span>`);
   if(sc > 0) badges.push(`<span class="abadge sk2-scavenge" title="${escapeAttr(TX('ui.sk2-scavenge-tip', {n: sc, m: sk2ScavengeEvery(e)}))}">🦝${sc}</span>`);
   if(sv > 0) badges.push(`<span class="abadge sk2-salvage" title="${escapeAttr(TX('ui.sk2-salvage-tip', {n: sv, m: sk2SalvageEvery(e)}))}">🏚️${sv}</span>`);
 }
@@ -3661,7 +3662,8 @@ function sk2LogText(ev, nm){
   if(ev.type === 'gold' && ev.why === 'bounty') return {cls:'gold', text:`🪙 ${EQ_KIND_NAME.bounty()}: ${nm(ev.fromDefId)} → ${sideLabel(ev.side)} +${ev.amount} 🪙`};
   if(ev.type === 'gold') return ev.why === 'tribute' ? {cls:'gold', text:TX('ui.log-tribute', {name: nm(ev.defId), n: ev.amount})} : ev.defId ? {cls:'gold', text:TX('ui.log-econ-gold', {name: nm(ev.defId), n: ev.amount})} : null;
   if(ev.type === 'statusFx' && ev.kind === 'sk2Berry') return {cls:'', text:TX('ui.sk2-log-berry', {name: nm(ev.attDefId), total: ev.total})};
-  if(ev.type === 'statusFx' && ev.kind === 'sk2BerryEat') return {cls:'', text:''};
+  if(ev.type === 'statusFx' && (ev.kind === 'sk2BerryEat' || ev.kind === 'n1Berry' || ev.kind === 'n1Parcel')) return {cls:'', text:''};
+  if(ev.type === 'revenge') return {cls:'', text:TX('ui.n1-log-revenge', {name: nm(ev.attDefId), target: nm(ev.targetDefId), n: ev.dmg})};
   if(ev.type === 'heal' && ev.cause === 'repair') return {cls:'heal', text:TX('ui.sk2-log-repair', {name: nm(ev.attDefId), target: nm(ev.targetDefId), n: ev.amount})};
   if(ev.type === 'heal' && ev.cause === 'forage') return {cls:'heal', text:TX('ui.sk2-log-forage', {name: nm(ev.attDefId), target: nm(ev.targetDefId), n: ev.amount})};
   if(ev.type === 'rebuild' && ev.repair) return {cls:'heal', text:TX('ui.sk2-log-repair-bramble', {name: nm(ev.defId), n: ev.amount})};
@@ -3669,6 +3671,8 @@ function sk2LogText(ev, nm){
   return null;
 }
 function sk2Vfx(ev){
+  if(ev && ev.type === 'revenge' && matchState) return n1RevengeVfx(ev);
+  if(ev && ev.type === 'statusFx' && (ev.kind === 'n1Berry' || ev.kind === 'n1Parcel') && matchState){ const rc = matchState.replayCards && matchState.replayCards[ev.attUid]; if(rc) rc.sk2Berries = ev.total || 0; try{ updateCardStatusDisplay(ev.attUid); }catch(e){} return; }
   if(!ev || !matchState) return; const m = matchState;
   const fl = (el, txt, cls)=>{ if(el) try{ floatText(el, txt, cls); }catch(e){} };
   const snd = k=>{ try{ SoundKit[k] && SoundKit[k](); }catch(e){} };
@@ -3758,7 +3762,7 @@ function devilPayLogText(ev, nm){
   const who = mode ? (ev.side === 'A' ? "Player 1's" : "Player 2's") : yours;
   if(ev.type === 'penance') return {cls:'', text:`⛧ Penance: ${nm(ev.defId)} is paid for with ${who} bramble (−${ev.dmg}${ev.dmg < ev.amount ? ` of ${ev.amount}: a bramble never pays below 1` : ''}).`};
   if(ev.type === 'bloodTithe') return {cls:'', text: ev.castle ? `⛧ Blood Tithe: no ally to pay for ${nm(ev.defId)}, so ${who} bramble pays (−${ev.dmg}).` : `⛧ Blood Tithe: ${nm(ev.targetDefId)} pays for ${nm(ev.defId)} in blood (−${ev.dmg}).`};
-  if(ev.type === 'injury') return {cls:'', text: TX('ui.injury1-log', {unit: nm(ev.defId), n: ev.dmg})};
+  if(ev.type === 'injury') return {cls:'', text: TX(ev.deadly ? 'ui.n1-log-deadly' : 'ui.injury1-log', {unit: nm(ev.defId), n: ev.dmg})};
   if(ev.type === 'ambush') return {cls:'', text:`👀 ${nm(ev.defId)} ambushes ${nm(ev.targetDefId)} as it ${ev.moved ? 'moves in' : 'arrives'} (${ev.amount}).`};
   if(ev.type === 'amore') return {cls:'heal', text:`💕 ${nm(ev.defId)} and ${nm(ev.mateDefId)} fall in love: +0/+${ev.hp} and Regenerate ${ev.regen} each.`};
   if(ev.type === 'amoreBroken') return {cls:'', text:`🤎 ${nm(ev.defId)} is heartbroken: ${nm(ev.deadDefId)} is gone. It keeps +0/+3, but loses Regenerate 3.`};

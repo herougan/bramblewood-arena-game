@@ -319,7 +319,8 @@ function abilityBadges(d, bopts){
   if(e.darksight) put('darksight', `<span title="Darksight: it can see in darkness">${iconHTML('darksight', '👁️')}</span>`);
   if(e.castDarkness) put('castDarkness', `<span title="${escapeAttr(TX('ui.sk-cast-darkness'))}">${iconHTML('cast-darkness', '🌘')}</span>`); if(e.trueStrike) put('trueStrike', `<span title="${escapeAttr(TX('ui.sk-true-strike'))}">${iconHTML('true-strike', '💯')}</span>`);
   if(e.illuminate || e.lantern) put('illuminate', `<span title="Illuminate: lights up the dark">${iconHTML('illuminate', '🏮')}</span>`);
-  if(e.nursing) put('nursing', `<span title="${escapeAttr(TX('ui.eng52-chip-nursing'))}">${iconHTML('nursing', '🍼')}${n1(e.nursing === true ? 2 : e.nursing)}</span>`);
+  if(e.nursing) put('nursing', `<span title="${escapeAttr(n1Line('nursing', e.nursing, e))}">${iconHTML('nursing', '🍼')}${n1(e.nursing === true ? 2 : e.nursing)}${e.nursingWho === 'all' ? '<small>×</small>' : ''}</span>`);
+  if(e.injured){ const dies = n1Dies(d); put('injured', `<span class="ab-sk${dies ? ' n1-dies' : ''}" data-sk="injured" title="${escapeAttr(dies ? TX('ui.n1-dies') : n1Line('injured', e.injured, e))}">${iconHTML('injured', '🩹')}${n1(e.injured)}${dies ? '💀' : ''}</span>`); }
   if(e.landslide) put('landslide', `<span title="Landslide">${iconHTML('landslide', '🪨')}${n1(e.landslide)}</span>`);
   if(e.inspiring) put('inspiring', `${iconHTML('inspiring', '📯')}${n1(e.inspiring)}`);
   if(e.friction) put('friction', `<span class="ab-friction" title="Friction: hurts its adjacent allies when it attacks">${iconHTML('friction', '⚙️')}${n1(e.friction)}</span>`);

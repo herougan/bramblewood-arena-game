@@ -24,6 +24,7 @@ function bloom2Value(v){ const b = parseBloomCopyText(v) || {}, w = (Array.isArr
 function grantBraceText(g){ g = g || {}; const st = (g.attack || g.health) ? [`+${Number(g.attack)||0}/+${Number(g.health)||0}`] : [];
   return '{' + st.concat(Object.entries(g).filter(([k])=> k !== 'attack' && k !== 'health').map(([k, v])=>{ const pd = PASSIVE_DEFS.find(p=> p.key===k); return `${pd ? pd.label : k}${v === true ? '' : ' ' + v}`; })).join(', ') + '}'; }
 function grantToText(g){ g = g || {}; const st = (g.attack || g.health) ? [`+${Number(g.attack)||0}/+${Number(g.health)||0}`] : []; return st.concat(Object.entries(g).filter(([k])=> k !== 'attack' && k !== 'health').map(([k, v])=> v === true ? k : `${k} ${v}`)).join(', '); }
+function n1Dies(def){ const e = (def && def.effects) || {}; return !!(e.injuredDeadly && numOr(e.injured, 1) >= (Number(def.health) || 0)); }
 function eng50GrantText(t){ const k = t && t.skill; if(!k) return ''; const p = PASSIVE_DEFS.find(x=> x.key === k), v = t[k];
   return ((p && p.label) || k) + (typeof v === 'number' && v > 0 && !(p && p.kind === 'boolean') ? ' ' + v : ''); }
 function zoneSignHTML(k){ const z = ZONE_LOOK[k]; if(!z) return ''; let on = 0; try{ on = window.FX && FX.V && FX.V.zoneSign && FX.V.zoneSign(k, z.c, z.good); }catch(e){} return `<i class="zn-sg zs-${k}${on ? ' on' : ''}" aria-hidden="true">${on ? '' : z.icon}</i>`; }
@@ -1590,6 +1591,7 @@ function eq2SyncHolding(){ if(eq2HoldQueued) return; eq2HoldQueued = true; reque
   document.body.classList.toggle('eq2-para-holding', on);
   if(on){ const m = matchState, ok = new Set((m.engine.parasiteTargets(m.players, viewerHandPid(m)) || []).map(c=> String(c.uid)));
     document.querySelectorAll('.eq2-para-drop').forEach(x=> x.classList.toggle('is-ok', ok.has(String(x.getAttribute('data-parauid'))))); } }); }
+function n1BerryTip(c, n){ const e = ((getCardDefs()[c && c.defId] || {}).effects) || {}; return e.nursingBerries || e.deliveryRes === 'berry' ? TX('ui.n1-berries-tip', {n}) : TX('ui.sk2-berries-tip', {n, b: SK2_UI.foragingBerries}); }
 function s17SkillVfx(ev){
   if(!ev || !matchState) return; const m = matchState, F = window.SkillFX;
   const rcOf = u=> m.replayCards && u != null ? m.replayCards[u] : null;

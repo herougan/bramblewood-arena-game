@@ -8,6 +8,7 @@ const IB_SVG = {
 const TRANSFORM_ICON = {lycanthropy: '🐺', gilded: '🪙', championed: '🏆', veteran: '⭐', enraged: '💢', matured: '🌾'};;
 const GI_HUNTER_WORD = {weaker: ()=> TX('ui.hunter-vs-weaker'), wounded: ()=> TX('ui.hunter-vs-wounded'), frozen: ()=> TX('ui.hunter-vs-frozen'), weak: ()=> TX('ui.hunter-vs-weak'), poison: ()=> TX('ui.hunter-vs-poison'), bleed: ()=> TX('ui.hunter-vs-bleed'), wet: ()=> TX('ui.hunter-vs-wet'), exposed: ()=> TX('ui.hunter-vs-exposed')};;
 const EN7_TIP_ACTS = ['arrow', 'missile', 'damage'];;
+const N1_PARAM_KEYS = new Set(['nursingWho', 'nursingBerries', 'injuredDeadly']);;
 const CUSTOM_SPEECH_CHANCE = 1/3;;
 const TAG_SUGGESTIONS = [
   'Insect','Mammal','Bird','Reptile','Amphibian','Fish','Arachnid','Crustacean','Mollusk','Mythical','Undead',
@@ -381,6 +382,7 @@ const FXL_TRIGGER_SETUPS = {
   onKill: {steps:[{attack:'subject'}], foeDef:{health:3, name:'Frail Dummy'}, note:'The dummy in front has 3 Health.'},
   perTurn: {},
   onBramble: {foes:[], steps:[{attack:'subject'}], note:'Nothing stands in front, so the swing reaches the bramble.'},
+  onAllyStruck: {steps:[{dmg:'ally', n:6}], note:'The ally beside it is hit; it answers at once.'},
   onLow: {status:{subject:{hp:12}}, steps:[{dmg:'subject', n:8}], note:'The Specimen falls below half its Health.'},
   onAfflict: {fire:true, why:'It needs a status source beside it.'},
   onAllySpawn: {fire:true, why:'It needs another ability to spawn an ally.'},
@@ -541,7 +543,7 @@ const econ4Laurels = ()=> Math.max(0, Math.floor(Number(myCurrencies && myCurren
 const COS2_GRAD_PRESETS = [['#ffb347', '#ff5e62', '#c471f5'], ['#43e97b', '#38f9d7', '#4facfe'], ['#f093fb', '#f5576c', '#ffd56e'], ['#fff8dc', '#ffd56e', '#e08a1e']];;
 const VS_OPPONENT_NAMES = ['Thistle Tess','Mossback Mo','Pip Underbough','Captain Reedwhistle','Old Burr','Sable Quill','Juniper Fen','Bramble Raider','Hazel Thornwick','Wren Puddlefoot'];;
 const VS_DECK_STYLES = ['Rush','Wall','Swarm','Ambush','Bulwark','Gambit','Stampede','Hollow'];;
-const SETTLE_BLOW_TYPES = new Set(['curseBurst'  , 'hit', 'hitHQ', 'evaded', 'arrow', 'bolt', 'sweepWhiff', 'blindMiss', 'tipsySwing', 'pounce', 'ambush', 'boomerangReturn']);;
+const SETTLE_BLOW_TYPES = new Set(['curseBurst'  , 'revenge'  , 'injury'  , 'hit', 'hitHQ', 'evaded', 'arrow', 'bolt', 'sweepWhiff', 'blindMiss', 'tipsySwing', 'pounce', 'ambush', 'boomerangReturn']);;
 const FORK_LINE_TYPES = new Set(['hit', 'hitHQ', 'evaded', 'blindMiss']);;
 const ANIM2_SWING_TYPES = new Set(['hit', 'hitHQ', 'evaded', 'blindMiss', 'sweepWhiff', 'tipsySwing']);;
 const DEFEAT_QUOTES = [
@@ -624,7 +626,7 @@ const DN_MARK_CUE = {immune:'markImmune', blocked:'markBlocked', fragile:'markFr
 const DN_MARK_REDUCED_ORDER = ['armor', 'shield', 'shell', 'sturdy', 'stone', 'resist', 'rage', 'scare', 'feeble'];;
 const dnMarkLast = {};;
 const TRIGGER_GLYPH = {onDeath:'💀', onSpawn:'⬆️'  , onAttack:'⚔️', onAttacked:'🛡️', onKill:'🗡️', perTurn:'🕐',   onReady:'⚡', onExile:'🌀',
-  onEnemyPlayed:'👁️', onEnemySpawn:'👁️', onEnemyReady:'👁️', onAllyPlayed:'🤝', onAllySpawn:'🤝', onAllyReady:'🤝', onAllyDie:'🕯️', onColumnSpawn:'👁️', onHeal:'💚', onHealed:'💚', onAllyHealed:'💚', onDiscard:'🍂', onMove:'↔️', onSacrifice:'🦷', onCharge:'⏲️', onPitch:'🃏'  , onBramble:'💢', onAfflict:'🧪', onLow:'💔'  , onPlay:'🐾'  };;
+  onEnemyPlayed:'👁️', onEnemySpawn:'👁️', onEnemyReady:'👁️', onAllyPlayed:'🤝', onAllySpawn:'🤝', onAllyReady:'🤝', onAllyDie:'🕯️', onColumnSpawn:'👁️', onHeal:'💚', onHealed:'💚', onAllyHealed:'💚', onDiscard:'🍂', onMove:'↔️', onSacrifice:'🦷', onCharge:'⏲️', onPitch:'🃏'  , onBramble:'💢', onAfflict:'🧪', onLow:'💔'  , onAllyStruck:'🤕'  , onPlay:'🐾'  };;
 const killMarks = new Map();;
 const skillFxSeen = new Set();;
 const castleShotKinds = new Map();;
