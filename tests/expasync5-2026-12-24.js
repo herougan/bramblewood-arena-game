@@ -186,7 +186,7 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
     ok(p && p.hist.length === 1 && p.xp > 0 && p.hist[0].fresh === 1 && s.run.prog.fresh && s.run.prog.leaders.includes('gold-throat-elder'), w + ' px: XP with the first-play x2, the history, the Gold-throat Elder unlocked (' + JSON.stringify(s.run.prog) + ')');
     const end = await pg.locator('#playSubBody').innerText();
     ok(/XP/.test(end) && /First run ×2/.test(end) && /Gold-throat Elder/.test(end) && /Out of hearts/.test(end), w + ' px: the end screen: wins, XP, the x2 tag, the new leader');
-    await look('end');
+    await look('end'); await require('./lib/won.js')(pg); // what the run won (OPEN1)
     console.log('  Fight to match on screen: ' + (flow.n ? Math.round(flow.ms / flow.n) : '-') + ' ms over ' + flow.n + ' (reduced motion)');
     ['leader', 'start', 'fight', 'boss', 'steps', 'shop', 'end'].forEach(x=> ok(seen.has(x), w + ' px: run 1 went through the ' + x + ' screen'));
     ok(seen.has('camp') || seen.has('act'), w + ' px: run 1 met activities (' + [...seen].join(' ') + ')');
@@ -212,7 +212,7 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
     s = await save(); p = await prog();
     ok(s.run.over === 'cleared' && s.run.wins === 10 && s.run.draws === 1 && seen.has('ten'), w + ' px: 10 wins, Rest here: the run is won (' + s.run.over + ' ' + s.run.wins + '-' + s.run.losses + '-' + s.run.draws + ')');
     ok(p.hist.length === 2 && p.n.clears === 1 && p.hist[0].fresh === 0 && p.hist[1].fresh === 1 && /Expedition cleared/.test(await pg.locator('#playSubBody').innerText()), w + ' px: the clear is counted; no second x2 today (' + JSON.stringify(p.hist.map(r=> [r.over, r.fresh, r.xp])) + ' ' + JSON.stringify(p.n) + ')');
-    await look('end-won');
+    await look('end-won'); await require('./lib/won.js')(pg); // what the run won (OPEN1)
     ok(await pg.locator('#playSubBody [data-ex="claimpick"]').count() > 0, w + ' px: a won run\'s end offers the week\'s card pick');
     await click('#playSubBody [data-ex="front"]'); ok(await pg.locator('#playSubBody [data-ex="claimpick"]').count() === 0, w + ' px: the home shows no card pick (only Start a run)');
     await click('#playSubBody [data-ex="menu"]'); await pg.waitForTimeout(400); ok(await pg.evaluate(()=> currentTab) === 'home', w + ' px: the title logo leads to the Main Menu');
