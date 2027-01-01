@@ -16493,6 +16493,16 @@ html .fxb.fxb-dk > .fxb-spill{background:radial-gradient(ellipse at 50% 30%, var
 @media (max-width:560px){ .winloss-card.is-fallen .winloss-actions{display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:8px; align-items:stretch;} .winloss-card.is-fallen .winloss-actions > .btn{margin:0 !important; width:100%;} }
 /* 2026-12-31 (RESULTS2): the two buttons share one row on a phone and nothing shows through them */
 @media (max-width:560px){ .winloss-card:has(#wlNextMapBtn) .winloss-actions{display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:8px; align-items:stretch; padding-top:8px; background:var(--wl-band, #181034); box-shadow:-30px 0 0 var(--wl-band, #181034), 30px 0 0 var(--wl-band, #181034);} .winloss-card:has(#wlNextMapBtn) .winloss-actions > .btn{margin:0 !important; width:100%;} }
+/* 2027-01-02 (PAGES4): every fight's results on a 360 x 740 phone: a lost raid's Try again lay below the screen, the corner buttons sat on the raid's title, the tutorial's loss and a dungeon stage's pill were unreadable, controls under 44 px and text under 12 px */
+.winloss-card.is-raid{padding-top:58px !important;}
+.winloss-card.is-glory.is-raid .winloss-actions{position:sticky; bottom:0; z-index:5; padding:8px 0 10px; box-shadow:0 28px 0 var(--wl-band, #181034); background:linear-gradient(to top, var(--wl-band, #181034) 80%, transparent);}
+.winloss-card.is-tutorial h2, .winloss-card.is-tutorial .rw-head, .winloss-card.is-tutorial .wls-compact, .winloss-card.is-tutorial .wls-compact b{color:#fff !important;}
+.winloss-card.is-tutorial #wlSkipTutBtn{color:#fff; border-color:rgba(255,255,255,.45); opacity:1;}
+.winloss-card.is-glory .winloss-conquest-rewards > .hud-pill:not(.rw-cur){color:var(--ink) !important; background:var(--surface) !important; border-color:var(--surface-border) !important;}
+.winloss-card .wl-corner-btn{width:44px; height:44px;}
+.winloss-card .btn, .winloss-card #uxgMapBtn{min-height:44px !important;}
+.winloss-card .wls-compact > span{display:inline-flex; align-items:center; gap:3px; min-height:44px; margin:-12px 0;}
+.winloss-card .rw-head, .winloss-card .cur-label, .winloss-card .res3-mb-kicker, .winloss-card .hud-pill:not(.rw-cur){font-size:12px !important;}
 /* the guest sign-in strip never covers a fight */
 body.bw-in-match .signin-banner{display:none;}
 /* NPC bubbles sit under the page header and the sub-tabs, not over them */
