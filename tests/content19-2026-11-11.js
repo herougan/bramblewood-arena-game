@@ -70,7 +70,7 @@ ok(!Object.values(extras).some(v=> Array.isArray(v) && v.includes('sea-bass')), 
 { const e = J('canonical/map-review.json').maps.m7.chosen.find(x=> x.id === 'sea-bass'); ok(OUT || (e && e.by === 'owner' && /CONTENT19/.test(e.why)), '3 Map 10\'s review (canonical/map-review.json m7 chosen) has it as the owner\'s ask (content4 / content10 want a review row for every list card)'); }{ const f = G.cardFirstMapList(def); ok(OUT ? !f : MOVED ? (f && f.loc === 'mkf' && f.n === G.mapNumberOf('mkf')) : (f && f.n === 10 && f.loc === 'm7'), `3 its first map list is ${OUT ? 'none (out of play)' : 'Map 10'} (${JSON.stringify(f)})`); ok(OUT || MOVED || G.basicPackTierOf(def) === 2, `3 a Pack 2 card (${G.basicPackTierOf(def)})`); }
 // 2026-11-11 (SKIR1): the later package came: SKIR1 rebuilt the skirmishes from the new lists, so the Sea Bass may sit in Map 10's (m7) decks
 // (lines SKIR1 rebuilt) and Map 10's PRO decks, nowhere else
-{ const lines = rd('arena_app.js').split('\n').filter(l=> l.includes('"sea-bass"'));
+{ const lines = rd('arena_app.js').split('\n').concat('const REF_DECK_SETS = ' + rd('canonical/ref-deck-sets.json') /* 2027-01-01 (APPSIZE1): its own file */).filter(l=> l.includes('"sea-bass"'));
   // out of play: no fight deck literal and no baked reference deck (REF_DECK_SETS) may hold it (the 'was {...}' comments SKIR1 / SKIR3 left do not count)
   const live = lines.filter(l=> /deck:\{[^}]*"sea-bass"/.test(l) || (/REF_DECK_SETS =/.test(l) && /"sea-bass":\d/.test(l)));
   // 2026-12-18 (TESTDEBT4): moved (SKMAP2-CARDS), its decks are The Kelp Forest's: every deck line holding it is an mkf fight (that map's lists are the deck source, BALROAD13-1)

@@ -501,6 +501,9 @@ app_src = sub_once(app_src, "__STORY2_SIZES__", json.dumps({n: z for n, z in _re
 # 2026-12-07 (package AUDIT2): the shipped build keeps this table (426 KB) and REF_DECK_SETS (346 KB) out of the app script; see the data files below
 _skill_costs_json = json.dumps(json.load(open(SCRATCH + "canonical/skill-costs.json", encoding="utf-8")), ensure_ascii=False, separators=(",", ":"))
 app_src = sub_once(app_src, "__SKILL_COSTS__", _skill_costs_json if os.environ.get("BW_INLINE") == "1" else "bwDataInit('skill-costs')")
+# 2027-01-01 (APPSIZE1): the reference decks are their own file (arena_app.js is near 10 MB), read as written by tools/opt/ref_decks.js
+_ref_sets_json = open(SCRATCH + "canonical/ref-deck-sets.json", encoding="utf-8").read().strip()
+app_src = sub_once(app_src, "__REF_DECK_SETS__", _ref_sets_json if os.environ.get("BW_INLINE") == "1" else "bwDataInit('ref-decks')")
 # 2026-10-23 (package HUB2): card upgrade and Forge costs (canonical/upgrade-costs.json); the hub Costs tab edits it, tools/fold_upgrade_costs.js folds the edits back
 app_src = sub_once(app_src, "__UPGRADE_COSTS__", json.dumps(json.load(open(SCRATCH + "canonical/upgrade-costs.json", encoding="utf-8")), ensure_ascii=False, separators=(",", ":")))
 # 2026-10-22 (package MP): which cards belong to which map (canonical/map-pools.json); the admin's live edits (card_overrides __cfg:map-pools:<id>) win over it at load, tools/fold_map_pools.js folds them back
@@ -787,14 +790,10 @@ def _js_asset(name, text):
     return "assets/" + rel
 if not INLINE:
     import sys as _syspc; _syspc.path.insert(0, SCRATCH + "tools/build"); import pieces
-    # 2026-12-07 (package AUDIT2): the two big tables as hashed data files fetched on first use (bwData in arena_app.js); the source keeps REF_DECK_SETS
-    # between its markers (the balance tools bake and read it there), so it is cut out here, not moved
-    _RS, _RE = "/*REF-DECK-SETS-START*/", "/*REF-DECK-SETS-END*/"
-    _a = out.index(_RS) + len(_RS); _b = out.index(_RE, _a)
-    _data_urls = {"ref-decks": _js_asset("ref-decks", '(window.__BW_DATA=window.__BW_DATA||{})["ref-decks"]=' + out[_a:_b] + ";\n"),
+    # 2026-12-07 (package AUDIT2): the two big tables as hashed data files fetched on first use (bwData in arena_app.js)
+    _data_urls = {"ref-decks": _js_asset("ref-decks", '(window.__BW_DATA=window.__BW_DATA||{})["ref-decks"]=' + _ref_sets_json + ";\n"),
                   "skill-costs": _js_asset("skill-costs", '(window.__BW_DATA=window.__BW_DATA||{})["skill-costs"]=' + _skill_costs_json + ";\n"),
                   "card-notes": _js_asset("card-notes", '(window.__BW_DATA=window.__BW_DATA||{})["card-notes"]=' + json.dumps(card_notes_obj, ensure_ascii=False, separators=(",", ":")) + ";\n")}  # 2026-12-25 (CLEANUP1-P1)
-    out = out[:_a] + "bwDataInit('ref-decks')" + out[_b:]
     # 2026-12-30 (package OPT1): what only an admin (or a PRO fight link) reads leaves the players' script: each table's baked JSON goes to a data file
     # and `const NAME = bwDataInit(file, NAME)` stands in for it (arena_app.js bwDataApply fills it). tests/opt1-2026-12-30.js keeps the list honest.
     _OPT1 = {"admin-data": ["CARD_POWER", "MAP_REVIEW", "UI38_PROS", "CLAUDE_NEW", "PACK_PLAN", "PACKSET_SUG", "MAP_PICKS_BASE", "MAP_SWAPS", "UI44_SIDE", "POOL_CARD_DEFS",

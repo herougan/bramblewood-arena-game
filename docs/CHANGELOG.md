@@ -3,6 +3,14 @@
 - **Fixed:** an empty green village on an old account when Home was redrawn during a village moment; an old account's start read 6-7 late files in line (now 0); the results page at 6% speed after a falling bramble.
 - Live data: no change.
 
+## 2027-01-01 Package APPSIZE1: room in arena_app.js (9,996,110 to 9,317,650 bytes; limit 10,000,000)
+- **Players:** no change. The shipped `ref-decks` data file and every other asset are byte-identical; the app script differs by two spaces and its build id.
+- **Moved:** `REF_DECK_SETS` (333 kB) to `canonical/ref-deck-sets.json`. `tools/opt/ref_decks.js --apply` writes it; tools read it through `tools/lib/ref-sets.js`. Players already fetched it only on first use (AUDIT2).
+- **Removed:** 2,735 `deck (was {...})` records in the fight notes (346 kB, comments). Git has the older decks; `skirmish_pass.js apply` writes no new ones.
+- **Docs:** `docs/workflows/balance.md` names the new file.
+- **Not moved:** `WINRATE_REF_DECKS` (12 kB, the game reads it, several tools write it).
+- **Refers to:** (a) no player-facing change · (b) one source of truth per kind of information.
+
 ## 2027-01-01 Package CARDFACE2: the crossed swords and the heart are back, with the number on top
 - **Players:** every card shows big crossed swords for Attack and a big red heart for Health, drawn in the game's pixel style, and the number lies over them: white with a dark edge. On a phone's board the digits are about 14 px high, one to three of them (were 9 before CARDFACE1); with six or more cards in a row they are 12. (CARDFACE2-1.)
 - **Damage types** show their own symbol in place of the swords: flame, snowflake, wand, green skull and six more. (CARDFACE2-2.) A Shield turns the heart blue, lethal Poison green, low Health dark red, the Undead grey.

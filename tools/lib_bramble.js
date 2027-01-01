@@ -33,6 +33,7 @@ function declEnd(s, i, isFn){
   return j;
 }
 function grab(name){
+  if(name === 'REF_DECK_SETS') return 'const REF_DECK_SETS = ' + require('./lib/ref-sets.js').text() + ';'; // 2027-01-01 (APPSIZE1): its own file
   let m = new RegExp(`^(?:async )?function ${name}\\(`, 'm').exec(src); // + async (2026-10-19, W2: checkSkirmishCurve)
   if(m) return src.slice(m.index, declEnd(src, m.index, true));
   m = new RegExp(`^(const|let|var) ${name} = `, 'm').exec(src);
