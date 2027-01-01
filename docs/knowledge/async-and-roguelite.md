@@ -35,4 +35,4 @@
 Page text for any row, so no quoted run length, win rate or complaint. **To read (coordinator):** Mega Crit's GDC talk (win rate a step, how paths were weighed); Super Auto Pets' and The Bazaar's Steam reviews (top three complaints); Kaycee's Mod basics (its challenge list).
 
 ## What we learned (after the build)
-See the numbers in `docs/design/exmodes-2027-01-01.md`, section 5.
+In our fights the army decides and carried Health matters little: a won fight costs 3-7 of about 50, a lost one ends the run. So healing is a weak pick, and the Peddler and the elites you pass by are where a strong player gains. Numbers: `docs/design/exmodes-2027-01-01.md`, section 5.

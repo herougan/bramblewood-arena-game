@@ -5,7 +5,7 @@
 - **Which is more fun:** your Expedition profile counts, on the device, runs begun, finished, won, begun again within a day, and where they end, for each mode.
 - **Also:** an Expedition fight's field cards now say what they do from the start (they read "?" for good, since a run marks nothing in the Codex).
 - Runs in progress go on; a Rivals run plays step for step as before (96 bot runs compared with the old model, all identical).
-- **Numbers:** NUMBERS
+- **Numbers** (bots, 240 fresh runs each, `tools/rogue/wilds.js`): a beginner reaches act 2 in 63% of runs (wanted about half), a good player wins 26% (wanted 15-25), a strong one 40-44% (wanted 40-55); a won run takes about 30 minutes. The steps climb steeply: a strong player wins 12% at step 4, 2% at step 8.
 - **Refers to:** (a) Slay the Spire, Inscryption (from memory: the search showed titles only) · (b) recognition over recall, visibility of system status (Nielsen). Read first: `docs/knowledge/async-and-roguelite.md`.
 - **Code:** `bramblewood-rogue.js` (`MODES`, `WILDS`, `STEPS`, `FOE_ROWS`, `wildFight`, `wildDone`), `bramblewood-expedition-ui.js` (EXMODES block, `expPathHTML`), `tools/rogue/wilds.js`. Test: `tests/exmodes-2027-01-01.js`. Design: `docs/design/exmodes-2027-01-01.md`; pictures: `docs/design/exmodes/`. Decisions EXMODES-1 to -6.
 ## 2027-01-01 Package TESTDEBT18: what the release candidate's failing tests found
