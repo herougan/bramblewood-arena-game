@@ -1422,7 +1422,7 @@
     "cost": 2,
     "wait": 3,
     "attack": 5,
-    "health": 17,
+    "health": 18,
     "flavor": "Camouflage stripes that were never really necessary \u2014 it\u2019s simply faster than being seen.",
     "effects": {
       "revenge": true
@@ -57811,8 +57811,8 @@
     "icon": "\ud83e\udd8e",
     "cost": 1,
     "wait": 1,
-    "attack": 2,
-    "health": 5,
+    "attack": 1,
+    "health": 6,
     "rarity": "common",
     "species": [
       "Reptile"
