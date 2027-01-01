@@ -90,7 +90,7 @@ function pzSolve(p, result){
   try{ livePushProgress(false); }catch(e){}
   if(p.kind === 'look'){ if(out.reward) try{ unlockCardForPlayer(out.reward, 'puzzle'); }catch(e){ console.error('[puzzle]', e); } // paid first: closing the scene never loses the card
     return wayFinds(p, out.stars).then(()=> out.reward ? playRewardReveal({rewardCardIds: [out.reward]}) : null).then(()=> out); }
-  if(!out.reward){ if(p.kind !== 'who') showToast(TX('ui.pz-solved'), 'ok'); return Promise.resolve(out); }
+  if(!out.reward){ if(!['who', 'fight'].includes(p.kind)) showToast(TX('ui.pz-solved'), 'ok'); return Promise.resolve(out); }
   try{ unlockCardForPlayer(out.reward, 'puzzle'); }catch(e){ console.error('[puzzle]', e); }
   return Promise.resolve(playRewardReveal({rewardCardIds: [out.reward]})).then(()=>{ if(p.kind !== 'who') showToast(TX('ui.pz-got', {name: _t((getCardDefs()[out.reward] || {}).name || out.reward)}), 'ok'); /* the riddle says it on its own page */ return out; });
 }
@@ -123,7 +123,8 @@ function pzStop(p, canvas, save, body){
 function pzClear(canvas){
   const C = canvas.getBoundingClientRect(); if(!C.width) return;
   const layout = canvas.closest('#conquestLayout') || document;
-  const rect = e=> e.getBoundingClientRect();
+  // a stop counts with its name under it (COLLECT1B: two stops on one map wrote over each other)
+  const rect = e=>{ const r = e.getBoundingClientRect(), n = e.classList.contains('pz-stop') && e.querySelector('.map-spot-name'); if(!n) return r; const q = n.getBoundingClientRect(), left = Math.min(r.left, q.left), right = Math.max(r.right, q.right), bottom = Math.max(r.bottom, q.bottom); return {left, right, top: r.top, bottom, width: right - left, height: bottom - r.top}; };
   const taken = [...canvas.querySelectorAll('.map-node, .map-node-code, .map-spot:not(.pz-stop):not(.ui6-map-hidden), .map-subcave, .map-fog-tag'), ...layout.querySelectorAll('.map-dock, .cq-pill, .cq-note, .pz-chip'), ...document.querySelectorAll('.topbar-wrap, #dialogueDock .dlg-line, #signInBanner, .tabbar')]
     .filter(e=> e.offsetParent || getComputedStyle(e).position === 'fixed').map(rect).filter(r=> r.width);
   const bottom = Math.min(C.bottom, innerHeight);
@@ -261,7 +262,7 @@ function pzFightStart(id){
   forcedNextSeed = p.content.seed; matchDefsOverlay = F.defs(p, getCardDefs()); invalidateCardDefs(true);
   const engine = makeSimEngine(getCardDefs(), nextMatchRng(), {recordEvents: true, battleMode: 'open', rules: p.content.rules || {}}), stats = {}, players = F.start(p, engine, stats, []);
   storyBeforeFight();
-  matchState = {engine, players, sideOf: x=> x === 1 ? 'A' : 'B', stats, over: false, winner: 0, selectedUid: null, log: [], round: 1, resolving: false, mode: 'puzzle', puzzle: p.id, battleMode: 'open', opponentName: TX(p.title),
+  matchState = {engine, players, sideOf: x=> x === 1 ? 'A' : 'B', stats, over: false, winner: 0, selectedUid: null, log: [], round: 1, resolving: false, mode: 'puzzle', puzzle: p.id, bfMapId: p.mapId /* the board's ground */, battleMode: 'open', opponentName: TX(p.title),
     active: 1, turnDone: {1: false, 2: false}, awaitingPass: false, deckTotals: {1: p.content.hand.length, 2: 0}, speedMult: 1, leaderDefId: null, leaderUid: null, puzzleHand: p.content.hand.length};
   lastBoardSig = {1: null, 2: null}; knownBoardUids = new Set(); switchTab('play');
 }
