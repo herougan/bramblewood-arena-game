@@ -1073,6 +1073,7 @@ function loadDungeonTickets(){
   return s;
 }
 function fightEnergyCost(mapOrId, node){ if(towerFloorCleared(node) || freeRetry(mapOrId, node)) return 0; return nodeEnergyCost(mapOrId, node) || 1; }
+function ds2Here(ov, side){ const c = ov.querySelector(side === 'out' ? '.ds2-old' : '.ds2-new'); if(c && !reducedMotion()) c.animate([{scale: 1}, {scale: 1.06}, {scale: 1}], {duration: 220, easing: 'ease-out'}); }
 function mapNextNode(map, visibleFlags, fogShown){
   const ok = n=> n && mapUsesSheet(map, n) && visibleFlags[map.nodes.indexOf(n)], boss = mapBossNode(map);
   return fogShown.map(o=> o.n).find(ok) || (ok(boss) ? boss : null);

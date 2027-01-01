@@ -1,3 +1,10 @@
+## 2027-01-02 Package TESTDEBT22: after a lost fight the way on is always in sight
+- **Players, a lost fight:** Try again and Back to the map stay at the foot of the Defeat screen, and the screen scrolls. On a 360 x 740 phone both buttons lay below the edge and could not be reached; at 390 x 844 Back to the map did, on a longer screen. In the live build since the Defeat screen of 10-10.
+- **Players, the swap offer:** a tap on the small card already chosen makes the big card nod; it did nothing before. Keep my deck, the arrows and the other small cards already answered the first tap.
+- **Zebra Stampede (17-1)** has two Plains Zebras for the Cunning Vixen (another fight's reward) and the last archer: six kinds of card, as the rule asks; won 87.5% (target 90).
+- **Refers to:** (a) Hearthstone (the end screen always offers the next step) · (b) visibility of system status, user control and freedom (Nielsen).
+- **Tests:** `tests/testdebt22-2027-01-02.js` forces the loss; the first-hour walker can lose a fight (`--lose N`) and counts taps, not looks.
+
 ## 2027-01-01 Package NOTES1: last words, Berries for the hurt, and a card that dies for you (the owner's skill notes of 21:25)
 - **Revenge.** When it dies, it strikes its killer one last time (no killer: the enemy facing it). Its blade rises where it stood and comes down once. War Panther, Map 17.
 - **On Ally Struck.** A new trigger: when another of your creatures is hit, it answers, 2 times a round. The Ringed Seal heals the one that was hit (Map 22).
@@ -9,7 +16,7 @@
 - **Numbers:** War Panther 5/18 to 5/17, Bear Cub 2/8 to 2/5, Nectar Vintner 1/4 to 1/2, Ringed Seal 4/11 to 3/9, Woodland Caribou 3/15 to 3/12, Chuckwalla Waterbearer 2/6 to 1/5, Supernova Jelly 2/8 to 1/4. Prices measured (200 to 400 fights each): Revenge 1.05 (2.9 while the CPU still overrated it), On Ally Struck with Nurse 2 5.5, Nursing for all +3.2, a nurse's Berry 1.3, Delivery {Berries x4} 4.0. The deadly Injury's price (8) is an estimate.
 - **Card matrix:** 0 failures. With the old cards on the new rules nothing changes at all; with the new cards 369 results move, all through these seven (golden file updated).
 - **Card editor:** one skill is one row. A Delivery had a second row for its resource, and changing a Pearl Delivery to Lumber was undone at Save. "all", Berries and "deadly" are boxes on the Nursing and Injury rows.
-- **Zebra Stampede (17-1)** has a softer list: four War Panthers with Revenge had made it too hard. Its four vultures and one of the archers leave for two giraffes, a crocodile, a vixen and a grizzly, so Map 17 opens with one new skill, not two. Same reward. (NOTES1-7.)
+- **Zebra Stampede (17-1)** has a softer list: four War Panthers with Revenge had made it too hard. Its four vultures and both archers leave for two giraffes, two zebras, a crocodile and a grizzly, so Map 17 opens with one new skill, not two. Same reward. (NOTES1-7.)
 - **Refers to:** (a) Hearthstone (a last word goes off from the place of the dead) · (b) Anticipation (Disney's twelve principles); error prevention (Nielsen): the card says it will die before you play it.
 - **Code:** the NOTES1 block in `bramblewood-engine.js`; `FX.V.lastBlow`; `tools/notes1_cards_2027_01_01.py`. Test: `tests/notes1-2027-01-01.js`. Design: `docs/design/notes1-2027-01-01.md`. Pictures: `docs/screens/notes1/`.
 ## 2027-01-01 Package EXLUPUS1: the Curse of Lupus, and more luck in the Expedition (owner 21:25: "Randomness is key", "creature turns into 5/10 wolf on death")

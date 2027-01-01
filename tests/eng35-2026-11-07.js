@@ -148,7 +148,7 @@ ok(keys.every(k=> TEXT[k]), 'the 12 TX keys exist');
 for(const code of ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko']){ const pack = J('lang/' + code + '.json'); ok(keys.every(k=> pack[TEXT[k]] !== undefined), code + ' has every row'); }
 // ---- owner 23:26: "Just Fire Arrow and Fire Bolt is enough": the nine shot riders are parameters, not skills in the lists
 { const tail = app.slice(app.indexOf('const ENG35_RIDER_KEYS'));
-  ok(/ENG35_RIDER_KEYS = new Set\(Object\.keys\(EN6_BRAMBLE_APP\)\.concat\(Object\.keys\(EN7_TIP_APP\)\)\)/.test(tail) && /d\.hidden = true; d\.eng35Rider = true; d\.get = \(\)=> undefined;/.test(tail), 'the nine riders are hidden from "+ Add Skill", have no editor row (get undefined)');
+  ok(/ENG35_RIDER_KEYS = new Set\(Object\.keys\(EN6_BRAMBLE_APP\)\.concat\(Object\.keys\(EN7_TIP_APP\)[,)]/.test(tail) /* 2027-01-02 (TESTDEBT22): NOTES1 hides more parameters (a Delivery's resource, the boxes) through the same set */ && /d\.hidden = true; d\.eng35Rider = true; d\.get = \(\)=> undefined;/.test(tail), 'the nine riders are hidden from "+ Add Skill", have no editor row (get undefined)');
   ok(/!p\.eng35Rider/.test(grab('skillBookEntriesNow')), 'the Codex skill list leaves them out');
   const riders = ['arrow', 'fireArrow', 'fireBolt'].flatMap(b=> ['Bramble', 'Poison', 'Bleed'].map(x=> b + x));
   ok(riders.every(k=> SPL.aliasOf(k) && ['arrow', 'fireArrow', 'fireBolt'].includes(SPL.aliasOf(k)[0])), 'each rider is a parameter of its shot in the params file');

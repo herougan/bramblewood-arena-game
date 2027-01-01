@@ -12,7 +12,7 @@ if(j){
   const S = j.profiles && j.profiles.desktop; ok(!!S, 'desktop profile');
   if(S){
     ['lcp', 'cls', 'homeInteractive', 'fcp', 'tbt'].forEach(k=> ok(S.cold[k] && 'median' in S.cold[k] && 'p75' in S.cold[k], 'cold.' + k));
-    ['open-play', 'open-map', 'start-fight', 'play-card', 'pass', 'pitch', 'open-deck', 'open-codex', 'open-shop', 'open-pack', 'return-home'].forEach(n=>{ const o = S.steps[n]; ok(!!o, 'step ' + n); if(o) ok(o.failed === 0, 'step ran: ' + n); });
+    ['open-play', 'open-map', 'start-fight', 'play-card', 'pass', 'pitch', 'open-deck', 'open-codex', 'open-shop', 'open-pack', 'return-home'].forEach(n=>{ const o = S.steps[n]; ok(!!o, 'step ' + n); if(o) ok(o.failed === 0, 'step ran: ' + n + (o.failed ? ' (' + (S.errors || []).find(e=> e.startsWith(n + ':')) + ')' : '')); /* 2027-01-02 (TESTDEBT22): and why not */ });
     const pk = S.steps['open-pack']; if(pk) ['firstFeedback', 'firstCardUp', 'allCards'].forEach(k=> ok(pk[k] && pk[k].median != null, 'pack.' + k));
     ok(Array.isArray(S.verdicts) && S.verdicts.length > 10, 'verdicts');
   }
