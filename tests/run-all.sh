@@ -831,5 +831,6 @@ run node tests/collect1a-2026-12-31.js  # 2026-12-31 (package COLLECT1A; playwri
 run node tests/journey1-2027-01-01.js  # 2027-01-01 (package JOURNEY1; playwright): the two three-card stories: the strip on the card page, the line on the board
 run node tests/exfx1-2027-01-01.js  # 2027-01-01 (package EXFX1 + FXGAPS1; playwright): the Expedition activities' own scenes, the Shop, the boss and the run's end; no moment of Maps 0-40 without a look and a sound, the list does not grow
 run node tests/exlupus1-2027-01-01.js  # 2027-01-01 (package EXLUPUS1; playwright): the Curse of Lupus (a 5/10 wolf once, three prices, both modes) and Rivals' chance before the choice (skies, road, wild good); old runs keep their rules
+run node tests/exanim1-2027-01-02.js  # 2027-01-02 (package EXANIM1; playwright): the Wilds' boss is entered from the map; ten moments of both Expedition modes play, sound, leave nothing behind and are off without motion; the run's end shows the army and the nearest leader
 run node tests/opt22-2027-01-01.js  # 2027-01-01 (package OPT22; playwright): a tap on a heavy button shows it pressed before the work
 run node tests/idle1-2027-01-01.js  # 2027-01-01 (package IDLE1; playwright): the creatures breathe, one idle beat at a time; numbers still; a round, Low, None, reduced motion, data saver
