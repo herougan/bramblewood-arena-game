@@ -165,7 +165,7 @@
 "ja": "壁の向こう、聞こえる？何か大きいのが走ってる。ぼくじゃないよ。",
 "ko": "벽 뒤에서 들려요? 커다란 게 달리고 있어요. 저는 아니에요."
 },
-"ui.pz-ml-rocks": {
+"ui.pz-m5-rocks": {
 "en": "The dry spring",
 "fr": "La source à sec",
 "de": "Die trockene Quelle",
@@ -180,7 +180,7 @@
 "ja": "枯れた泉",
 "ko": "마른 샘"
 },
-"ui.pz-ml-rocks-q": {
+"ui.pz-m5-rocks-q": {
 "en": "Psst. Over here. I found something, and I can't get to it.",
 "fr": "Psst. Par ici. J'ai trouvé quelque chose, et je ne peux pas y aller.",
 "de": "Psst. Hier drüben. Ich hab was gefunden und komm nicht hin.",
@@ -195,7 +195,7 @@
 "ja": "しーっ、こっちだ。見つけたものがあるのに、たどり着けない。",
 "ko": "쉿, 이쪽이야. 뭔가 찾았는데 갈 수가 없어."
 },
-"ui.pz-ml-rocks-in": {
+"ui.pz-m5-rocks-in": {
 "en": "There's a spring down there. I can smell it. I'm not going without my mat.",
 "fr": "Il y a une source, là-bas. Je la sens. Je n'y vais pas sans ma natte.",
 "de": "Da unten ist eine Quelle. Ich rieche sie. Ohne meine Matte geh ich nicht.",
@@ -210,7 +210,7 @@
 "ja": "あの下に泉がある。においで分かる。だが敷物なしでは行かないぞ。",
 "ko": "저 아래에 샘이 있어. 냄새가 나. 내 돗자리 없이는 안 가."
 },
-"ui.pz-ml-rocks-need": {
+"ui.pz-m5-rocks-need": {
 "en": "My mat first!",
 "fr": "Ma natte d'abord !",
 "de": "Erst meine Matte!",
@@ -225,7 +225,7 @@
 "ja": "先に敷物だ！",
 "ko": "내 돗자리 먼저!"
 },
-"ui.pz-ml-rocks-out": {
+"ui.pz-m5-rocks-out": {
 "en": "It's a lily pad again! Oh. There it goes. It turned round, as if somebody had called it.",
 "fr": "C'est de nouveau un nénuphar ! Oh. La voilà partie. Elle a fait demi-tour, comme si on l'appelait.",
 "de": "Es ist wieder ein Seerosenblatt! Oh. Weg ist es. Es kehrte um, als hätte es jemand gerufen.",

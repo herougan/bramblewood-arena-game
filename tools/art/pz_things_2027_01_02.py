@@ -99,7 +99,7 @@ def sheet():
 # 2027-01-02: what a full map leaves on the shelf: 'k:' from the village kit, 'w:' from art/wayside, 'a:' from art/areas
 KEEP = [('mf', 'w:scarecrow'), ('mb', 'w:shell'), ('mq', 'w:beehive'), ('mp', 'k:boat-row'), ('mc', 'k:lighthouse'), ('mw', 'w:lantern'), ('m8', 'k:lamp-lit'), ('mu', 'k:tree-a'), ('m4', 'w:echo'), ('mh', 'k:flowers-b'),
         ('mr', 'k:pine-b'), ('mk', 'k:nets'), ('m5', 'w:baobab'), ('my', 'a:nest'), ('mpd', 'k:rock-c'), ('mn', 'w:glassrose'), ('mfs', 'w:icefish'), ('mv', 'k:notice-1'), ('mpc', 'k:circle'), ('mtr', 'k:campfire-1'),
-        ('mbc', 'w:ammonite-fossil'), ('mkf', 'w:crab'), ('mbk', 'w:wreck'), ('m3', 'k:shrine'), ('m11', 'k:watchtower'), ('ml', 'k:well')]
+        ('mbc', 'w:ammonite-fossil'), ('mkf', 'w:crab'), ('mbk', 'w:wreck'), ('m3', 'k:shrine'), ('m11', 'k:watchtower')]
 def keeps():
     S = 48; o = Image.new('RGBA', (S * len(KEEP), S), (0, 0, 0, 0))
     for i, (m, src) in enumerate(KEEP):

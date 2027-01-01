@@ -11,7 +11,7 @@ var PZ_TRY = {}; // Who goes there?: clues shown and wrong names this visit, so 
 var PZ_THINGS = ['glint', 'hollow', 'stone', 'lantern', 'pool', 'cave', 'rocks'];
 var PZ_GROUND = {mf: 'stone', mb: 'pool', mq: 'glint', mp: 'pool', mc: 'cave', mw: 'lantern', m8: 'stone', mu: 'glint', m4: 'cave', mh: 'lantern'};
 // what a full map leaves on the Codex shelf: one 48 px picture a map in art/wayside/pz-keep.png, in this order
-var PZ_KEEP = ['mf', 'mb', 'mq', 'mp', 'mc', 'mw', 'm8', 'mu', 'm4', 'mh', 'mr', 'mk', 'm5', 'my', 'mpd', 'mn', 'mfs', 'mv', 'mpc', 'mtr', 'mbc', 'mkf', 'mbk', 'm3', 'm11', 'ml'];
+var PZ_KEEP = ['mf', 'mb', 'mq', 'mp', 'mc', 'mw', 'm8', 'mu', 'm4', 'mh', 'mr', 'mk', 'm5', 'my', 'mpd', 'mn', 'mfs', 'mv', 'mpc', 'mtr', 'mbc', 'mkf', 'mbk', 'm3', 'm11'];
 function pzThing(p){ return p.kind === 'who' ? 'hollow' : p.kind === 'rocks' ? 'rocks' : p.content.thing || PZ_GROUND[p.mapId] || 'glint'; }
 function pzThingHTML(kind, cls){ return `<span class="pz-th is-${kind} ${cls || ''}" style="--k:${PZ_THINGS.indexOf(kind)}; --art:url('${escapeAttr(wayArtUrl('pz-things'))}')" aria-hidden="true"><i></i><i></i></span>`; }
 function pzKeepHTML(mapId, have){ const i = PZ_KEEP.indexOf(mapId); return i < 0 ? '' : `<i class="pz-keep${have ? ' on' : ''}" role="img" aria-label="${escapeAttr(have ? TX('ui.pz-keep', {map: pzMapName(mapId)}) : TX('ui.pz-locked'))}" style="background-image:url('${escapeAttr(wayArtUrl('pz-keep'))}'); background-position:${-i * 48}px 0"></i>`; }
@@ -57,7 +57,7 @@ function pzStyle(){
 .pz-rw .pz-goals{text-align:left; width:max-content; max-width:100%; margin:0 auto 10px; text-shadow:none;} .pz-rw .way-finds{padding:0 0 6px; gap:10px; flex-wrap:wrap;} .pz-rw .way-finds img{width:58px; height:58px; box-shadow:0 0 0 3px #f0b93f;} .pz-rw .way-finds span{width:auto; font-size:40px; line-height:1.2;}
 .pz-rw .winloss-card .winloss-reason{color:#f3e6ff; opacity:.9;} .pz-rw .winloss-card .pz-line{color:#fff4dc; margin:0 auto 10px; max-width:34ch; font-size:15px; line-height:1.4;}
 .pz-got-keep{display:flex; align-items:center; justify-content:center; gap:12px; margin:0 auto 12px; text-align:left; font-weight:800;} .pz-got-keep small{display:block; font-weight:600; opacity:.85;}
-.pz-keep{display:inline-block; flex:none; width:48px; height:48px; background-size:1248px 48px; image-rendering:pixelated; filter:brightness(0); opacity:.22;} .pz-keep.on{filter:none; opacity:1;}
+.pz-keep{display:inline-block; flex:none; width:48px; height:48px; background-size:1200px 48px; image-rendering:pixelated; filter:brightness(0); opacity:.22;} .pz-keep.on{filter:none; opacity:1;}
 #nav3FightBar:has(#n3fAgain:not([hidden])) #n3fLog{display:none;} /* seven buttons do not fit a phone: a puzzle needs Try again more than the log */
 .pz-shelf{display:flex; flex-wrap:wrap; justify-content:center; gap:6px 10px; margin:2px 0 6px; padding:8px; border-radius:14px; background:var(--surface); border:1px solid var(--surface-border);}
 .pz-shelf .pz-keep{zoom:.75;}
