@@ -2775,11 +2775,7 @@
     ],
     [
      "swarm",
-     "skill:pounce"
-    ],
-    [
-     "swarmN",
-     3
+     "v [\"skill:pounce\"], n 3"
     ]
    ],
    "types": [
@@ -11685,11 +11681,7 @@
     ],
     [
      "swarm",
-     "skill:swarm"
-    ],
-    [
-     "swarmN",
-     3
+     "v [\"skill:swarm\"], n 3"
     ]
    ],
    "types": [

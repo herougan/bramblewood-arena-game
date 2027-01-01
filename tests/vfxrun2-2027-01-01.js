@@ -3,7 +3,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..'), rd = f=> fs.readFileSync(path.join(ROOT, f), 'utf8'), L = require('../tools/audit/lib.js');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } else if(process.env.FX_VERBOSE) console.log('  ok', m); };
-const F = rd('bramblewood-fx-v.js'), S = F.slice(F.indexOf('// ===== 20. VFXRUN2')), ex = rd('tools/effects-lab/fx-src-extra.txt');
+const F = rd('bramblewood-fx-v.js'), S = F.slice(F.indexOf('// ===== 20. VFXRUN2'), (F.indexOf('\n// ===== 21.') + 1) || undefined), ex = rd('tools/effects-lab/fx-src-extra.txt');
 ok(S.length > 4000 && !/mix-blend-mode|infinite|iterations|setInterval|requestAnimationFrame/.test(S.replace(/\/\/[^\n]*/g, '')), 'no blend mode, loop or frame callback');
 ok(/package VFXRUN2/.test(rd('docs/effects-catalogue.md')) && /Package VFXRUN2/.test(rd('docs/CHANGELOG.md')) && /tests\/vfxrun2-2027-01-01\.js/.test(rd('tests/run-all.sh')) && /^leaderBow$/m.test(ex) && [...rd('tools/effects-lab/manifest/vfxrun2.js').matchAll(/'(V2[A-Z0-9]*)'/g)].every(m=> m[1].length <= 4), 'catalogue, CHANGELOG, run-all.sh, Lab');
 const src = rd('tests/cd1-2026-12-14.js'), lit = k=>{ const i = src.indexOf('const ' + k + ' = ') + k.length + 9, q = src[i]; let e = i + 1; while(src[e] !== q || src[e - 1] === '\\') e++; let s = src.slice(i, e + 1); if(k === 'SKIP' || k === 'OWNJS') s = src.slice(i, src.indexOf(';\n', e)); return (0, eval)(s); };
