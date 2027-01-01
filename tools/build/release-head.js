@@ -60,6 +60,6 @@ window.BW_TARGET = __TARGET__;
       const mine = S.getItem(MARK); if(back && c.n > (mine === null ? -1 : +mine)){ if(sessionStorage.getItem('safecopy_back')) return; // came back once and did not stick: the copy stays as it is
         sessionStorage.setItem('safecopy_back', '1'); if(had) await safe.set({key: 'save-before', value: all()}); // played on while the copy could not be read: kept beside it
         clear.call(S); for(const k in back) setItem.call(S, k, back[k]); setItem.call(S, MARK, String(c.n)); location.reload(); return; }
-      open = true; copy(); })().catch(()=>{}); // no answer: nothing is copied over what is there
+      sessionStorage.removeItem('safecopy_back'); open = true; copy(); })().catch(()=>{}); // no answer: nothing is copied over what is there
   }
 })();

@@ -1186,6 +1186,7 @@ css('chest', `.fxv-chest{position:fixed; inset:0; z-index:12000; display:flex; a
 .fxv-chest-new{position:absolute; z-index:3; left:50%; bottom:-3px; translate:-50% 0; padding:0 4px; border-radius:4px; background:#c22b1f; box-shadow:0 0 0 1px #fff6d0; color:#fff; font:800 10px/13px system-ui,sans-serif; white-space:nowrap;}
 .fxv-chest-loot.has-cap{gap:40px 40px; padding-bottom:var(--cap); --capw:calc(var(--ts) + 38px);}
 .fxv-chest2 .c3-grid.has-cap{grid-template-columns:repeat(var(--cols), var(--cw)); column-gap:6px; padding-bottom:10px; --capw:calc(var(--cw) + 4px);}
+@media (max-width:420px){.fxv-chest2 .c3-grid.has-cap .fxv-chest-cap b{letter-spacing:-.4px;}} /* 2027-01-01 (TESTDEBT18): six card names ("Rivergate Quartermaster") were cut off on a 360 px phone */
 .c3-grid.has-cap .c3-cell{width:var(--cw); height:calc(var(--ts) + var(--cap));} .c3-grid.has-cap .c4-slot{margin:0 auto;}`);
 // one track: an element's property through [ms, value, easing of the segment after it] points over the whole sequence (held before and after)
 function chestTrack(el, prop, pts, total){

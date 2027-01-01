@@ -6641,7 +6641,6 @@ const ui37Picks = (()=>{ let o = {}; try{ const v = JSON.parse(localStorage.getI
 let mc3TutMemo = null;;
 const UI47_TUT = -1;;
 const LIST1_NEW_TARGETS = {"mf":11, "mb":11, "mc":11, "mz":4};;
-const LIST1_SIDE_FIT = {};;
 let ui37Status = null, ui37Live = null;;
 const UI37_SRC_TX = {tut: ()=> TX('tutorial.tutorial'), list: ()=> TX('ui.ui37-src-list'), maybe: ()=> TX('ui.ui37-src-maybe'), claude: ()=> TX('ui.ui37-src-claude'), newcard: ()=> TX('ui.ui37-src-newcard'), flag: ()=> TX('ui.ui37-src-flag'), earlier: ()=> TX('ui.ui37-src-earlier'), fit: ()=> TX('ui.ui38-src-fit'), concept: ()=> TX('ui.ui38-src-concept'), list1: ()=> TX('ui.ui37-src-claude')};;
 let mc3OffOpen = false;;

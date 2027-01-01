@@ -43,7 +43,8 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
       if(shot) await pg.screenshot({path: path.join(shot, name + '-' + w + '.png')}); };
     const wallet = await pg.evaluate(()=> JSON.stringify(myCurrencies));
     // ---- the main menu's box opens the Expedition home
-    const box = await pg.evaluate(()=>{ renderHome(); const a = document.querySelector('#homeAscendBtn'); return a ? a.innerText : null; });
+    await pg.evaluate(()=> renderHome()); await pg.waitForFunction(()=>{ const a = document.querySelector('#homeAscendBtn'); return !a || /Changes in/.test(a.innerText); }, null, {timeout: 20000}).catch(()=>{}); /* 2027-01-01 (TESTDEBT18): the day's line follows the Expedition's rules, which come after the first screen (OPT21) */
+    const box = await pg.evaluate(()=>{ const a = document.querySelector('#homeAscendBtn'); return a ? a.innerText : null; });
     if(box != null){ ok(/Expedition/.test(box) && !/Ascend/.test(box) && /Changes in/.test(box), w + ' px: the menu box is the Expedition with the day\'s line (' + box.replace(/\n/g, ' / ') + ')'); await click('#homeAscendBtn'); await pg.waitForTimeout(500); }
     else await pg.evaluate(()=>{ expView = 'front'; homeGo('play', 'expedition'); });
     await pg.waitForTimeout(400);
@@ -138,6 +139,7 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
       for(let g = 0; g < 300; g++){
         const sc = await scr(); seen.add(sc); s = await save(); const run = s.run;
         if(sc === 'end' || (until && until(run))) return;
+        if(run.twin){ await look('twin'); await click('#playSubBody [data-ex="twin"]'); ok(((await save()).run.twin | 0) < run.twin, w + ' px: an artefact\'s copy chosen'); continue; } // 2027-01-01 (TESTDEBT18): the Twin Figurine and the Mirror Shard owe copies (EXLOOK2), chosen before the waiting offer; a run that drew one stuck here
         if(sc === 'start'){ for(let i = 0; i < 3; i++) await pg.locator('[data-ex="spick"]').nth(i).click(); await click('[data-ex="setout"]'); continue; }
         if(sc === 'way'){ const sys = await pg.evaluate(()=> expeditionLoad().run.pending.path[0]); await click('#playSubBody .ex8-n.go'); ok((await save()).run.sys === sys && await scr() === 'fight', w + ' px: the stop chosen, its fight waits'); continue; }
         if(sc === 'fight'){ const boss = run.pending.kind === 'boss'; if(boss){ seen.add('boss'); await look('boss'); } const res = plan(run); const r = await play(res, first || boss); first = false;

@@ -40,7 +40,7 @@ const srv = http.createServer((q, r)=>{ const f = path.join(ROOT, decodeURICompo
       const far = read(), reached = new Set(mainConquestMaps().filter(m=> isMapUnlocked(m, loadConquestProgress())).map(m=> 'vs1-m-' + m.id));
       // a filter: no pockets, the ribbons stay in their places
       const lastMap = far.secs.filter(k=> k.startsWith('vs1-m-')).pop();
-      const some = far.pockets.length && far.pockets[0].slice(1); seenCardIds().add(some); codexFilter.q = defs[some].name.toLowerCase(); renderCodexGrid();
+      const some = far.pockets.length && far.pockets[0].slice(1); noteSighted([some]); /* 2027-01-01 (TESTDEBT18): met as the game meets it: the shelf's first pocket is the Honey Bee now (FOLD11), which the seen list alone does not show (every sight also discovers) */ codexFilter.q = defs[some].name.toLowerCase(); renderCodexGrid();
       const filtered = read(); codexFilter.q = ''; codexFilter.rarity = 'common'; renderCodexGrid(); const byRarity = read().pockets.length; codexFilter.rarity = '';
       adminModeEnabled = true; renderCodexGrid(); const admin = S().pages.flatMap(p=> p.ids).filter(i=> i[0] === '?').length; adminModeEnabled = false;
       codexFilter.shelf = 'pack'; renderCodexGrid(); const packs = [...new Set(S().pages.flatMap(p=> p.parts.map(q=> q.sec.key)))].filter(k=> k.startsWith('vs1-p-')).map(k=> packMapRange(+k.slice(6))[0]), reach = playerMapReach();

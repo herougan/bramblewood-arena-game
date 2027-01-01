@@ -342,7 +342,7 @@ function refreshAccountUI(){
   }
 }
 function showToast(message, kind, o){
-  const host = document.getElementById('toastHost'), up = host && host.firstElementChild, q = {message, kind, at: Date.now(), road: !matchState, scene: !!document.querySelector('.way-scene')  , tab: o && o.tab};
+  const host = document.getElementById('toastHost'), up = host && host.firstElementChild, q = {message, kind, at: Date.now(), road: !matchState, scene: !!document.querySelector('.way-scene')  , reply: /^(click|change|input|keydown)$/.test((window.event || {}).type), tab: o && o.tab};
   if(up && !up._out && up._q.message === message){ up._at = Date.now(); toastTurn(); return; }
   if(toastQ.some(x=> x.message === message)) return; if(up && toastUrgent(kind) && !toastUrgent(up._q.kind)) toastCut(up);
   if(toastUrgent(kind)) toastQ.unshift(q); else toastQ.push(q); toastTurn();
