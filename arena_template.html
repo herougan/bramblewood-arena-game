@@ -16724,6 +16724,50 @@ body.play-full #appWrap.tab-play:not(.in-match) #playSubBody{padding-top:calc(va
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{order:9 !important; flex:1 1 0 !important; min-width:0;}
 }
 /* NAV2:END */
+/* MULTI1:BEGIN 2027-01-02 (package MULTI1): castle emotes and the fight by link */
+.m1-btn{position:absolute; left:2px; bottom:2px; z-index:8; width:30px; height:30px; padding:0; border:2px solid #5b3a1c; border-radius:50%; background:#fff6df; color:#3a2413; font-size:15px; line-height:1; display:grid; place-items:center; cursor:pointer; box-shadow:0 2px 0 rgba(0,0,0,.4);}
+.m1-btn::before{content:""; position:absolute; inset:-9px;} .m1-btn:focus-visible, .m1-slot:focus-visible, .m1-hub:focus-visible{outline:3px solid var(--focus); outline-offset:2px;}
+.m1-btn.is-cool{opacity:.5; cursor:default;} .m1-btn.is-mute[aria-pressed="true"]{background:#d8cfc0;}
+@media (min-width:900px){ .m1-btn{width:38px; height:38px; font-size:19px; left:4px; bottom:4px;} .m1-btn::before{inset:-5px;} }
+.m1-wheel{position:fixed; z-index:560; width:0; height:0;}
+.m1-wheel::before{content:""; position:absolute; left:-118px; top:-118px; width:236px; height:236px; border-radius:50%; background:radial-gradient(circle, rgba(24,16,10,.9) 0 62%, rgba(24,16,10,.72) 74%, rgba(24,16,10,0) 100%); animation:m1Hub .16s ease-out;}
+.m1-slot{position:absolute; left:-33px; top:-33px; width:66px; height:66px; padding:0 2px; border:2px solid #5b3a1c; border-radius:50%; background:#fff6df; color:#3a2413; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; cursor:pointer; font:800 12px/1 var(--font-ui, inherit); transform:translate(var(--x), var(--y)); animation:m1Slot .2s cubic-bezier(.2,1.5,.5,1) calc(var(--i) * 18ms) backwards; box-shadow:0 3px 0 rgba(0,0,0,.45);}
+.m1-slot:hover{background:#ffe7a8;} .m1-slot:active{transform:translate(var(--x), var(--y)) scale(.92);} .m1-slot-ico{font-size:26px; line-height:1;} .m1-slot-ico .cos2-art{width:34px; height:34px;} .m1-slot-t{max-width:62px; font-size:12px; line-height:1.02; text-align:center; overflow-wrap:anywhere; max-height:25px; overflow:hidden;}
+.m1-hub{position:absolute; left:-27px; top:-27px; width:54px; height:54px; padding:0; border:2px solid #c99a3b; border-radius:50%; background:#33503a; cursor:pointer; overflow:hidden;} .m1-hub img{width:100%; height:100%; object-fit:contain; image-rendering:pixelated;}
+.m1-em{position:fixed; z-index:555; pointer-events:none; width:var(--s); height:var(--s);}
+.m1-em-fig{position:absolute; inset:0; animation:m1Hop 2.1s linear both;} .m1-em-fig img{width:100%; height:100%; object-fit:contain; object-position:50% 100%; image-rendering:pixelated; transform-origin:50% 92%; animation:m1Act .7s ease-in-out .42s 2 both;}
+.m1-em-sh{position:absolute; left:14%; right:14%; bottom:-3px; height:12%; border-radius:50%; background:rgba(0,0,0,.38); animation:m1Sh 2.1s linear both;}
+.m1-em-say{position:absolute; left:calc(100% - 4px); top:4%; display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap; width:max-content; max-width:min(210px, 52vw); padding:6px 12px 6px 9px; border:2px solid #5b3a1c; border-radius:14px; background:#fff6df; color:#2c1b0e; font-size:16px; line-height:1.15; transform-origin:0 70%; animation:m1Say 2.1s linear both; box-shadow:0 3px 0 rgba(0,0,0,.35);}
+.m1-em-say::before{content:""; position:absolute; left:-9px; bottom:9px; border:6px solid transparent; border-right-color:#5b3a1c; border-left:0;} .m1-em-say small{flex:1 0 100%; font-size:12px; font-weight:700; color:#6b4a2a;} .m1-em-ico{font-size:26px; line-height:1;} .m1-em-ico .cos2-art{width:38px; height:38px;}
+.m1-em.is-oops .m1-em-fig img{animation-name:m1Droop;} .m1-em.is-wow .m1-em-fig img{animation-name:m1Jump;} .m1-em.is-laugh .m1-em-fig img{animation-name:m1Shake; animation-duration:.24s; animation-iteration-count:6;} .m1-em.is-think .m1-em-fig img{animation-name:m1Tilt; animation-duration:1.4s; animation-iteration-count:1;} .m1-em.is-gg .m1-em-fig img{animation-name:m1Bow;}
+.m1-em.is-still .m1-em-fig, .m1-em.is-still .m1-em-fig img, .m1-em.is-still .m1-em-say, .m1-em.is-still .m1-em-sh{animation:none;}
+.match-castle-tile.m1-nod{animation:m1Nod .34s ease-out;}
+@keyframes m1Hop{0%{transform:translate(var(--gx), var(--gy)) scale(.2); opacity:0;} 3%{opacity:1;} 9%{transform:translate(calc(var(--gx) * .4), calc(var(--gy) * .4 - 34px)) scale(.8);} 16%{transform:none;} 19%{transform:scale(1.1, .86);} 23%, 84%{transform:none; opacity:1;} 91%{transform:translate(calc(var(--gx) * .45), calc(var(--gy) * .45 - 26px)) scale(.75);} 99%{opacity:1;} 100%{transform:translate(var(--gx), var(--gy)) scale(.2); opacity:0;}}
+@keyframes m1Sh{0%, 12%{opacity:0;} 18%, 84%{opacity:1;} 90%, 100%{opacity:0;}}
+@keyframes m1Say{0%, 15%{transform:scale(.2); opacity:0;} 21%{transform:scale(1.1); opacity:1;} 25%, 82%{transform:none; opacity:1;} 87%, 100%{transform:scale(.4); opacity:0;}}
+@keyframes m1Act{0%, 100%{transform:none;} 30%{transform:rotate(-9deg);} 70%{transform:rotate(9deg);}}
+@keyframes m1Jump{0%, 100%{transform:none;} 45%{transform:translateY(-16%) scale(.96, 1.06);}}
+@keyframes m1Shake{0%, 100%{transform:none;} 50%{transform:translateY(-4%) scale(1.03, .97);}}
+@keyframes m1Droop{0%, 100%{transform:none;} 50%{transform:translateX(-4%) scale(1.06, .86);}}
+@keyframes m1Tilt{0%, 100%{transform:none;} 25%, 75%{transform:rotate(-11deg);}}
+@keyframes m1Bow{0%, 100%{transform:none;} 45%{transform:rotate(14deg) scaleY(.92);}}
+@keyframes m1Nod{0%, 100%{scale:1;} 40%{scale:1.05 .95;}}
+@keyframes m1Hub{from{transform:scale(.3); opacity:0;}} @keyframes m1Slot{from{transform:translate(0, 0) scale(.3); opacity:0;}}
+@media (prefers-reduced-motion: reduce){ .m1-wheel::before, .m1-slot, .match-castle-tile.m1-nod, .m1-duel *{animation:none !important;} }
+.m1-duel{position:fixed; inset:0; z-index:9700; display:flex; align-items:center; justify-content:center; padding:12px;} .m1-duel-back{position:absolute; inset:0; background:rgba(8,6,4,.72);}
+.m1-duel-box{position:relative; width:min(400px, 100%); max-height:100%; overflow:auto; padding:18px 16px 14px; text-align:center; display:flex; flex-direction:column; gap:12px; animation:coachIn .22s ease-out;} .m1-duel-box h3{margin:0 32px; font-size:20px; line-height:1.2; overflow-wrap:anywhere;} .m1-duel-box .btn.big{width:100%; min-height:52px; font-size:18px;}
+.m1-duel-field{display:grid; grid-template-columns:1fr auto 1fr; align-items:end; gap:6px; padding:14px 8px 8px; border-radius:12px; background:linear-gradient(#8fc5e8 0 52%, #6fae57 52% 100%); border:2px solid #5b3a1c;}
+.m1-duel-side{position:relative; min-width:0;} .m1-duel-side b{display:block; margin-top:4px; padding:2px 6px; border-radius:8px; background:rgba(24,16,10,.82); color:#fff6df; font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.m1-duel-castle img{display:block; width:86px; height:86px; margin:0 auto; object-fit:contain; image-rendering:pixelated; border-radius:10px;} .is-away .m1-duel-castle img{opacity:.35;} .is-here .m1-duel-castle img{animation:m1Pop .5s cubic-bezier(.2,1.6,.5,1);}
+.m1-duel-who{position:absolute; right:2px; bottom:24px; width:46px; height:46px; object-fit:contain; object-position:50% 100%; image-rendering:pixelated;} .is-here .m1-duel-who{right:auto; left:2px; animation:m1Pop .5s .2s backwards cubic-bezier(.2,1.6,.5,1);}
+.m1-duel-mid{display:flex; gap:5px; align-self:center; font-size:30px;} .m1-duel-mid i{width:9px; height:9px; border-radius:50%; background:#fff6df; border:2px solid #5b3a1c; box-sizing:border-box; animation:m1Dot 1.2s infinite;} .m1-duel-mid i:nth-child(2){animation-delay:.2s;} .m1-duel-mid i:nth-child(3){animation-delay:.4s;}
+.m1-duel[data-state="ask"] .m1-duel-mid i{animation:none;} @keyframes m1Dot{0%, 60%, 100%{transform:none;} 30%{transform:translateY(-7px);}} @keyframes m1Pop{from{transform:scale(.2); opacity:0;}}
+.m1-duel-say{margin:0; font-size:15px; font-weight:700;} .m1-duel-say.is-bad{color:var(--danger, #a02c1c);} .m1-duel-fine{margin:0; font-size:13px; color:var(--ink-muted);}
+.m1-duel-code{display:flex; justify-content:center; gap:6px;} .m1-duel-code span{width:42px; height:48px; display:grid; place-items:center; border:2px solid #5b3a1c; border-radius:8px; background:#fff6df; color:#2c1b0e; font:800 24px/1 ui-monospace, monospace;}
+.m1-duel-join{display:flex; gap:8px;} .m1-duel-join input{flex:1; min-width:0; min-height:44px;} .m1-duel-join .btn{min-height:44px;}
+.m1-duel-how{margin:0; padding:0 0 0 22px; text-align:left; font-size:14px; line-height:1.45;}
+.m1-queue{grid-template-columns:1fr;} .m1-queue-acts{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:6px 0;} .m1-queue-acts .btn{min-height:44px;} .m1-fr-duel{display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin:8px 0 12px;} .m1-fr-duel small{font-size:13px; color:var(--ink-muted);}
+/* MULTI1:END */
 /* NAV3:BEGIN 2026-12-04 (package NAV3, owner NAV3-1 "all 3"): three switchable frames. html[data-layout] A bottom tabs, B top bar, C home tiles. All share one fixed bar; !important because it overrides the per-page bar rules above. */
 html{--n3-rail:0px;}
 #nav3Tabs, #nav3Menu, #nav3FightBar, #nav3Sheet, #nav3Back, #nav3Coins, #nav3Avatar{display:none;}
@@ -17862,6 +17906,11 @@ body:not(.bw-in-match) :is(.btn.small, .ib-btn, .dlg-hide, .modal-close-btn, .pg
               <div class="settings-row-label"><span>🗨️ Voice lines</span></div>
               <select id="voiceLinesSelect" aria-label="Voice lines"></select>
               <div class="settings-row-note">Short lines over the cards, read out in each animal's babble.</div>
+            </div>
+            <!-- 2027-01-02 (MULTI1) -->
+            <div class="settings-row">
+              <div class="settings-row-label"><span>💬 Castle emotes</span></div>
+              <select id="castleEmoteSelect" aria-label="Castle emotes"></select>
             </div>
             <!-- 2026-10-17 (user: "Have a setting for NPC dialogue speed. The current is Medium. There is slow and fast."). See dialogueSpeed in arena_app.js. -->
             <div class="settings-row">
