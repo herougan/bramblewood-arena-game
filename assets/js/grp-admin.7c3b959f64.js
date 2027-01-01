@@ -1107,7 +1107,7 @@ function openShowcasePicker(){
       const pick = (id, txt, on, title)=> `<button type="button" class="scp-pick ${on ? 'is-on' : ''}" data-scp-node="${escapeAttr(n.key)}" data-scp-id="${escapeAttr(id)}" aria-pressed="${on}" title="${escapeAttr(title)}">${txt}</button>`;
       return `<div class="scp-row" data-scp-row="${escapeAttr(n.key)}">
         <div class="scp-now">${cur && defs[cur] ? cardTileHTML(defs[cur], {extraClass:'scp-tile', inPlay:true}) : '<div class="scp-none">No cards</div>'}</div>
-        <div class="scp-main"><div class="scp-head"><b>${escapeHtml(n.icon || '⚔️')} ${escapeHtml(n.name)}</b><small>${escapeHtml(n.code || n.key)} · ${escapeHtml(KIND_LABEL[n.kind] || n.kind)} · ${chosen ? 'chosen' : 'auto'}</small></div>
+        <div class="scp-main"><div class="scp-head"><b>${escapeHtml(n.icon || '⚔️')} ${escapeHtml(n.name)}</b><small>${escapeHtml(n.code || n.key)} · ${escapeHtml(kindLabelOf(n))} · ${chosen ? 'chosen' : 'auto'}</small></div>
           <div class="scp-picks">${pick('', `✨ Auto${autoId && defs[autoId] ? ': ' + escapeHtml(defs[autoId].name) : ''}`, !chosen, 'Auto: the deck\'s strongest card')}${ids.map(id=> pick(id, `${escapeHtml(defs[id].icon || '')} ${escapeHtml(defs[id].name)}${n.deck[id] > 1 ? ` <small>×${n.deck[id]}</small>` : ''}`, id === chosen, defs[id].name)).join('')}</div></div></div>`; }).join('');
     ov.innerHTML = `<div class="modal showcase-picker" role="dialog" aria-label="Showcase cards">
       <div class="modal-head-row"><h2>🃏 Showcase cards</h2><button class="modal-close-btn" data-scp-close aria-label="Close">✕</button></div>

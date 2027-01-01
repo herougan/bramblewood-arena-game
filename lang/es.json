@@ -6235,7 +6235,6 @@
  "Poison Gland": "Glándula de veneno",
  "Exploration": "Exploración",
  "New look: {name}": "Nuevo aspecto: {name}",
- "Boss unlocked": "Jefe desbloqueado",
  "Delivery units drop off Lumber the round they come Ready, once. Spend it before the beavers do.": "Las unidades con Entrega dejan Madera la ronda en que quedan Listas, una vez. Gástala antes que los castores.",
  "Wings everywhere, and plenty of them shoot. Arrows fly at Speed 0, after the swings.": "Alas por todas partes, y muchas disparan. Las flechas salen a Velocidad 0, tras los golpes.",
  "Weaknesses": "Debilidades",
@@ -7872,5 +7871,9 @@
  "As it dies, {name} strikes {target} for {n}.": "Al morir, {name} golpea a {target}: {n}.",
  "{unit} dies of its Injury ({n}).": "{unit} muere de su Herida ({n}).",
  "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "Un golpe con su propio Ataque; cuentan sus efectos al golpear, como Veneno. Nada devuelve el golpe. Nunca da a la zarza.",
- "Its Injury may kill it as you play it.": "Su Herida puede matarla al jugarla."
+ "Its Injury may kill it as you play it.": "Su Herida puede matarla al jugarla.",
+ "{word} unlocked": "{word} desbloqueado",
+ "Big boss ahead. From round 2, Mirage hands each side a fresh 1/1 Illusion every round.": "Se acerca un gran jefe. Desde la ronda 2, Espejismo da a cada bando una Ilusión 1/1 nueva cada ronda.",
+ "A big boss under Ash Rain! From round 2 both brambles take 1 a round; day bonuses halve.": "¡Un gran jefe bajo Lluvia de ceniza! Desde la ronda 2 ambas zarzas reciben 1 por ronda; los bonos de día se reducen a la mitad.",
+ "Big boss": "Gran jefe"
 }

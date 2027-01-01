@@ -6236,7 +6236,6 @@
  "Poison Gland": "毒腺",
  "Exploration": "探検",
  "New look: {name}": "新しい見た目：{name}",
- "Boss unlocked": "ボス解放",
  "Delivery units drop off Lumber the round they come Ready, once. Spend it before the beavers do.": "配達を持つユニットは準備OKになったラウンドに木材を届ける（1回）。ビーバーより先に使おう。",
  "Wings everywhere, and plenty of them shoot. Arrows fly at Speed 0, after the swings.": "どこもかしこも翼だらけ、しかも多くは矢を射る。矢はスピード0で、他の攻撃の後に飛ぶ。",
  "Weaknesses": "弱点",
@@ -7873,5 +7872,9 @@
  "As it dies, {name} strikes {target} for {n}.": "{name}が倒れ際に{target}へ{n}ダメージ。",
  "{unit} dies of its Injury ({n}).": "{unit}は手負いで倒れた（{n}）。",
  "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "自分の攻撃力で1回。毒など自分の命中時スキルも効く。反撃は受けない。イバラには当たらない。",
- "Its Injury may kill it as you play it.": "プレイした時、自分の手負いで倒れることがある。"
+ "Its Injury may kill it as you play it.": "プレイした時、自分の手負いで倒れることがある。",
+ "{word} unlocked": "{word}解放",
+ "Big boss ahead. From round 2, Mirage hands each side a fresh 1/1 Illusion every round.": "この先は大ボス。ラウンド2から、蜃気楼が毎ラウンド両陣営に新しい1/1の幻影を与える。",
+ "A big boss under Ash Rain! From round 2 both brambles take 1 a round; day bonuses halve.": "灰の雨の下の大ボス！ラウンド2から両方のイバラが毎ラウンド1を受け、昼のボーナスは半減する。",
+ "Big boss": "大ボス"
 }

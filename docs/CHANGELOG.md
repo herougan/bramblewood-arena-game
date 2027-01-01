@@ -6,6 +6,13 @@
 - **Decks built for fun, Maps 31-40:** Bee Drone and Eastern Newt, three copies each, take them from 6 to 36%. A finding, nothing built. (ROAD4-4.)
 - **Tools:** `tools/road4/funlift.js` (what a card adds to the fun decks), `tools/road4/hand.js` (trials written by hand, leader and Shield too). Measures in `docs/balance/road4/`. No card or engine number changed.
 - **Refers to:** (a) Slay the Spire (one knob at a time, then measure again) · (b) a fight is moved only when a fresh seed agrees.
+## 2027-01-02 Package MAPLOOK1: the road map, four points (owner 02:48)
+- **Names by the map's number:** a map's last fight reads Mini-boss, Boss (every 5th map), Big boss (every 20th) or World boss (every 100th): top of the map, versus screen, arrival band, fight sheet, tooltip, results, Codex. Maps 1-4 say Mini-boss; Map 0 stays a skirmish. Pay, Energy and rules are unchanged. Maps 20 and 40 show their Big boss at the top.
+- **The boss's word and name** stand in front of the dark fade at the top; the fade stays.
+- **A winding road:** each stop sits an angle and a distance from the one before (seeded by the map, the same every visit), the links bend, no rows. Admin Mode shows the players' road, with fight codes under the stops; the layout and link editors keep the authored layout.
+- **Labels:** the next map's name was dark ink on a dark chip wherever the road is not drawn (Admin Mode): cream now. Places on the map got the same dark chip (cream on sand read 1.1:1, now 8:1), and a locked stop's name no longer fades (3.7:1, now 8:1).
+- **Refers to:** (a) Slay the Spire, a run map whose paths read at a glance and do not cross · (b) WCAG contrast 4.5:1; Gestalt proximity (a name sits with its stop).
+- **Tests:** `tests/maplook1-2027-01-02.js`. Knowledge: `docs/knowledge/road-map.md` (titles only).
 
 ## 2027-01-02 Package TESTDEBT22: after a lost fight the way on is always in sight
 - **Players, a lost fight:** Try again and Back to the map stay at the foot of the Defeat screen, and the screen scrolls. On a 360 x 740 phone both buttons lay below the edge and could not be reached; at 390 x 844 Back to the map did, on a longer screen. In the live build since the Defeat screen of 10-10.
