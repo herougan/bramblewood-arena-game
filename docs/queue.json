@@ -4578,6 +4578,20 @@
    "updated": "2027-01-01T09:24:46",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "EXMODESb",
+   "kind": "package",
+   "branch": "EXMODESb-m",
+   "worktree": "/home/claude/wt-EXMODESb-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T09:38:47",
+   "updated": "2027-01-01T09:38:47",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
