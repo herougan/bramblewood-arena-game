@@ -7732,7 +7732,7 @@
  "Your bramble starts with {n} Health less": "Deine Dornenhecke beginnt mit {n} Leben weniger",
  "Bosses' units have +1/+1": "Boss-Einheiten haben +1/+1",
  "Bosses carry an artefact": "Bosse tragen ein Artefakt",
- "Seed: {s}": "Seed: {s}",
+ "Seed: {seed}": "Seed: {seed}",
  "The same seed deals the same road. Leave it empty for a new one.": "Derselbe Seed ergibt denselben Weg. Leer lassen für einen neuen.",
  "Runs begun": "Begonnene Läufe",
  "Finished": "Beendet",

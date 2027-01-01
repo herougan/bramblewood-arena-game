@@ -7733,7 +7733,7 @@
  "Your bramble starts with {n} Health less": "Il tuo rovo inizia con {n} Salute in meno",
  "Bosses' units have +1/+1": "Le unità dei boss hanno +1/+1",
  "Bosses carry an artefact": "I boss portano un artefatto",
- "Seed: {s}": "Seme: {s}",
+ "Seed: {seed}": "Seme: {seed}",
  "The same seed deals the same road. Leave it empty for a new one.": "Lo stesso seme dà la stessa strada. Lascia vuoto per una nuova.",
  "Runs begun": "Corse iniziate",
  "Finished": "Finite",
