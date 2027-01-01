@@ -75031,7 +75031,7 @@ function castleEmoteSend(id){
 function castleEmoteIn(side, p, name){
   const m = matchState, now = Date.now(); if(!m || !p || !castleEmotesOn() || castleEmoteMuted() || !castleEmoteOf(p.e) || ((m.over || m.resultDecided) && p.e === 'laugh')) return false;
   const k = name || side, at = m._m1In || (m._m1In = {}); if(now - (at[k] || 0) < CASTLE_EMOTE_GAP_MS - 400) return false; at[k] = now;
-  if(side !== castleEmoteSide(m) && !m._m1Heard){ m._m1Heard = true; castleEmotePaint(side); }
+  if((side !== castleEmoteSide(m) || name) && !m._m1Heard){ m._m1Heard = true; castleEmotePaint(castleEmoteSide(m) === 'A' ? 'B' : 'A'); } // the bell stands on the rival's castle, for an ally's emotes too
   return castleEmoteShow(side, {e: p.e, who: Object.prototype.hasOwnProperty.call(CASTLE_CAST, p.who) ? p.who : 'courier', skin: CASTLE_EMOTE_SKIN[p.skin] === p.e ? p.skin : '', name});
 }
 function castleEmoteNet(msg){ // a shared dungeon's room channel: an ally's, out of the castle you hold together
@@ -75066,7 +75066,7 @@ document.addEventListener('click', e=>{
   const t = e.target && e.target.closest ? e.target : null; if(!t) return; const say = t.closest('[data-m1-say]'), b = t.closest('[data-m1]');
   if(say){ e.preventDefault(); e.stopPropagation(); castleWheelClose(); castleEmoteSend(say.dataset.m1Say); return; }
   if(b){ e.preventDefault(); e.stopPropagation(); if(b.dataset.m1 === 'open') return castleWheelOpen(); if(b.dataset.m1 === 'close') return castleWheelClose(true);
-    const mu = !castleEmoteMuted(); try{ mu ? localStorage.setItem(CASTLE_MUTE_KEY, '1') : localStorage.removeItem(CASTLE_MUTE_KEY); }catch(er){} const m = matchState; if(m){ m._m1Heard = true; const s = castleEmoteSide(m) === 'A' ? 'B' : 'A'; document.querySelectorAll(`.m1-em[data-side="${s}"]`).forEach(x=> x.remove()); castleEmotePaint(s); }
+    const mu = !castleEmoteMuted(); try{ mu ? localStorage.setItem(CASTLE_MUTE_KEY, '1') : localStorage.removeItem(CASTLE_MUTE_KEY); }catch(er){} const m = matchState; if(m){ m._m1Heard = true; const s = castleEmoteSide(m) === 'A' ? 'B' : 'A'; document.querySelectorAll('.m1-em').forEach(x=> x.remove()); castleEmotePaint(s); }
     showToast(TX(mu ? 'ui.multi1-muted' : 'ui.multi1-unmuted'), 'ok'); return; }
   if(!t.closest('.m1-wheel')) castleWheelClose();
 }, true);
@@ -75091,7 +75091,7 @@ function duelLentDeck(seed){ const defs = gdDefs(); for(let i = 0; i < 40; i++){
 function duelStop(){ const D = DUEL; if(!D) return; clearInterval(D.timer); if(D.net){ if(D.host && D.state === 'wait') try{ D.net.send({t:'gone', from: D.me}); }catch(e){} try{ D.net.close(); }catch(e){} } DUEL = null; document.querySelectorAll('.m1-duel').forEach(x=> x.remove()); }
 function duelOpen(o){ // {code, from} joins; nothing: asks
   o = o || {}; if(!CoopM) return; if(matchState && !matchState.over){ showToast(TX('ui.multi1-in-fight'), 'warn'); return; } duelStop();
-  DUEL = {host: !o.code, code: o.code || duelMyCode(), from: o.from || '', net: null, state: o.code && !o.go ? 'ask' : 'wait', t0: Date.now(), me: 'd' + gdLocalPeerId(), peer: null, timer: null};
+  DUEL = {host: !o.code, code: o.code || duelMyCode(), from: o.from || '', net: null, state: o.code && !o.go ? 'ask' : 'wait', t0: Date.now(), me: 'd' + Math.random().toString(36).slice(2, 12) /* new each time: the last fight's channel still answers its own friend for 20 s, and a quick Play again got the old fight back */, peer: null, timer: null};
   if(DUEL.state === 'wait') duelListen(); duelRender(); }
 async function duelListen(){
   const D = DUEL; if(!D) return; D.state = 'wait'; D.t0 = Date.now(); gdDefs();
