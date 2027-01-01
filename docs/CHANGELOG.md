@@ -4,6 +4,7 @@
 - **Check:** the tool stops above 950 files, and `platform1` looks at one picture of each new kind.
 - **Tests:** `fieldperf2` failed when the fight's seed drew rain, in which the frost's columns stay out on purpose; the test keeps it dry. `bossin` runs a timer of the same length beside the banner and takes off how late that one rings. `nav6` redraws Home under the button.
 - **Refers to:** (b) WCAG 2.4.3 focus order: a redraw never throws the reader back to the top.
+- **Size:** `arena_app.js` was over 10 MB once more: four long comments from September shortened (the built scripts are the same).
 - **Code:** `renderHome` in `arena_app.js`; `tools/build/release.py`, `release-head.js` (`BwPicUrl`).
 
 ## 2027-01-01 FUSEFIX1: a fuse always gives its card

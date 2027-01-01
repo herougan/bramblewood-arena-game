@@ -46491,38 +46491,11 @@ function renderBoard(opts){
     gsap.set(stillFlying, {clearProps:'transform,position,left,top,width,height'});
     flippingEls.clear();
   }
-  // Row self-centering (2026-09-17, superseding the 2026-09-14 note below — per explicit,
-  // repeated user request: "units are not still centered... 2 units w/ no center should sit
-  // 1.5 left/1.5 right of center; 3 units -1,0,1, regardless of prior state"): each row now
-  // centers ONLY around its own occupied cards, full stop. The 2026-09-14 fix padded both
-  // rows out to the SAME left/right slot counts with invisible spacer cards so a difference
-  // in flank size on one side never shifted that row's card GROUP off the shared centerline —
-  // exactly the "still not centered" symptom in the user's screenshots (their own row of 5
-  // read as balanced only by coincidence; the thinner enemy row visibly drifted, padded out
-  // by invisible slots matching the OTHER player's longer flank). That padding traded a
-  // real per-row centering bug for a "P1 col i lines up under P2 col i" nicety HQ tiles don't
-  // even participate in (the castle/deck widgets render outside #rowMine/#rowEnemy entirely,
-  // as their own side panel), so nothing outside this row's own layout depended on it.
-  // #rowMine/#rowEnemy already carry `justify-content:center` in CSS — dropping the spacer
-  // padding here is the entire fix: with only real cards emitted, the row's own flex layout
-  // centers the live group around the row's middle every time, independent of the opposing
-  // row's card count, matching the -1/0/1 (and 1.5-either-side) example exactly. The combat
-  // engine's own column numbering (combatColumnsOf in bramblewood-engine.js) is unrelated and
-  // untouched — it's an index-based logical grid for lane targeting, not a screen position.
-  // Live mid-round reflow rendering (2026-09-17, per explicit request: "collapse should
-  // happen immediately as the fight goes on"). The engine already resolves an ENTIRE round
-  // synchronously before any of this runs — resolveCombat mutates m.players[...].row all the
-  // way to the round's final state up front, then hands back an event LOG that gets replayed
-  // with per-event delays purely for pacing. That's fine for hp/status ticks (already replayed
-  // incrementally via m.replayCards, built before resolveCombat runs), but board POSITION was
-  // always read straight from the already-final live row arrays — so calling renderBoard()
-  // mid-round used to jump straight to the end state instead of showing the reflow as it
-  // actually happened. m.replayRows (set up in resolveRound, alongside replayCards) tracks
-  // just the row membership (uid arrays) progressively, starting from the pre-round layout and
-  // mutated in lockstep as 'death'/'collapseIn' events are replayed — rowsFor() below reads
-  // from it when present, and falls back to the live pl.row the rest of the time (normal
-  // renders outside of mid-round playback, and the guaranteed final renderBoard() call once
-  // the whole event log has finished).
+  // Each row centres round its own cards (2026-09-17, explicit request: "3 units -1,0,1, regardless of prior state"): no invisible spacers for the other row's longer
+  // flank; the rows' CSS justify-content does it. The engine's columns (combatColumnsOf) are a grid for aiming, not places on the screen.
+  // Live reflow (2026-09-17, explicit request: "collapse should happen immediately as the fight goes on"): the engine has resolved the whole round before its log is
+  // replayed, so m.replayRows (set in resolveRound beside replayCards) holds who stands where at this point of the replay, changed by 'death' / 'collapseIn' events;
+  // rowsFor() below reads it when it is there, the live rows otherwise.
   function replayCardLike(uid){
     const rc = m.replayCards && m.replayCards[uid];
     if(!rc) return null;
@@ -46801,40 +46774,10 @@ function renderBoard(opts){
     row.querySelectorAll('.board-card[data-uid]').forEach(el=> prevUidSet.add(el.getAttribute('data-uid')));
   });
   if(gsapFlip){
-    // Bug fix (2026-09-17, per explicit reports: "cards pop up and off... an ant in the middle
-    // attacking the middle unit, then teleporting to the rightmost point", and later "cards
-    // still teleport all over the place regularly... this function should be the same function
-    // ANYTIME there's a field position disturbance"). This is the ONE place that reconciles the
-    // board for every kind of disturbance (a card added, removed, or moved) — every caller just
-    // mutates state and calls renderBoard(); everything below is what makes that safe to call
-    // as often as the live-reflow features need to, without stepping on any animation that's
-    // still mid-flight from a PREVIOUS call landing so soon before this one.
-    //
-    // Two DIFFERENT kinds of "still animating" element can be sitting on the board when this
-    // runs, and they need OPPOSITE treatment:
-    //  - An ATTACK lunge (animateAttacker) is a temporary round-trip displacement that's always
-    //    supposed to return to neutral on its own — if we let Flip measure a card mid-lunge as
-    //    its "true" position, Flip would animate FROM that arbitrary transient offset, and then
-    //    the lunge's own leftover tween finishing later (with its own end-of-timeline
-    //    `clearProps:'transform'`) would yank the card back out of wherever Flip just put it —
-    //    that fight is exactly the teleport. So attacking elements get forced back to neutral
-    //    (tween killed, transform cleared) BEFORE Flip ever measures anything.
-    //  - An ENTRANCE fall-in (the newEls timeline further below) is NOT a round-trip — it's
-    //    still on its way TO the resting position when interrupted. Forcing it to neutral here
-    //    would just make it "pop" instead of finishing its drop, which is exactly why spawns
-    //    were reported as "not look[ing] animated" when another event's re-render landed only
-    //    a few frames after one started. So an entering element is deliberately NOT reset: its
-    //    CURRENT mid-drop rect/opacity is captured as Flip's legitimate "before" state, and
-    //    Flip.from() below smoothly carries it the rest of the way to its resting spot — Flip
-    //    itself becomes the thing that finishes an interrupted entrance, rather than the
-    //    original one-shot timeline needing to survive uninterrupted (it can't: the next
-    //    innerHTML rebuild throws its DOM node away regardless of what we do here).
-    // 2026-09-19 note: animateAttacker's lunge now runs on the INNER .card-tile, never on these
-    // outer FLIP_SEL (.board-card) elements themselves — see its own comment for why (it used to
-    // share this exact element/these exact properties with Flip, which is the conflict this block
-    // was defending against). Left in place as a harmless no-op safety net (there's nothing left
-    // on these outer elements for it to clear), rather than deleting a defense whose full blast
-    // radius across every caller hasn't been re-audited.
+    // The one place that redraws the board for every disturbance (2026-09-17, explicit reports: "cards still teleport all over the place"); callers change state and call
+    // renderBoard(). Two kinds of element can still be moving when it runs. An attack lunge is a round trip: it is put back to neutral before Flip measures, or Flip
+    // starts from a passing offset and the lunge's own clean-up then pulls the card away. An entrance is on its way to its place: it is left alone, its rect of this
+    // moment is Flip's start, and Flip carries it home. Since 2026-09-19 lunges move the inner .card-tile, so the first rule is only a safety net.
     const attackingEls = [...document.querySelectorAll(FLIP_SEL)].filter(el => attackingUids.has(el.getAttribute('data-uid')));
     if(attackingEls.length){
       gsap.killTweensOf(attackingEls);
@@ -47032,34 +46975,9 @@ function renderBoard(opts){
   // the same uid as new again.
   const newBoardEls = [...document.querySelectorAll(FLIP_SEL)].filter(el => !knownBoardUids.has(el.getAttribute('data-uid')));
   newBoardEls.forEach(el=> knownBoardUids.add(el.getAttribute('data-uid')));
-  // Bugfix (2026-09-17, root cause of the RESIDUAL teleport a live diagnostic still caught
-  // after the fitBattlefieldZoom rewrite — a card snapping up to 657px in one frame with
-  // `battlefield transform` confirmed `none` throughout, so it wasn't the zoom fix's own bug
-  // recurring). A brand-new card is deliberately excluded from Flip's targets (see the
-  // flipTargets comment below) and stays in NORMAL DOCUMENT FLOW the whole time, governed
-  // purely by its own opacity/scale/y/rotate entrance tween. But Flip's OTHER targets — every
-  // already-existing card on this same side — go `position:absolute` for the whole `dur` of
-  // their own tween (that's what `absolute:true` does below), which pulls them OUT of this
-  // row's flex layout for that entire window. With them gone from the flow, `justify-content:
-  // center` has only the still-in-flow new card(s) (plus invisible empty-slot spacers) left to
-  // lay out — so the new card visibly settles, mid-tween, at a DIFFERENT position than its true
-  // final one. The instant Flip's tween finishes and reverts its targets back to static flow,
-  // the layout recomputes with everyone present again, and the new card — which has no tween
-  // of its own still running by then — SNAPS instantly to its real position with zero easing.
-  // That snap is the teleport.
-  // Fix: give brand-new cards the exact same `position:absolute` treatment for the same window,
-  // pinned (via offsetLeft/Top/Width/Height — the same box model Flip's own absolute mode
-  // measures against this row's `position:relative`) to the position they ALREADY sit at right
-  // now. This MUST run before Flip.from() below ever touches anything — GSAP applies a tween's
-  // "from" state (including flipping targets to position:absolute) synchronously the moment the
-  // tween is created, not lazily once the animation frame ticks — so measuring after that call
-  // would capture the ALREADY-CORRUPTED mid-transition layout instead of the true, still-
-  // everyone-in-flow final one, which is worse than not pinning at all. Pinning costs nothing
-  // visually (the new card is already exactly there) but stops the live flex algorithm from
-  // moving it out from under its own entrance tween while existing siblings come and go from
-  // the flow around it. Both groups are put back into normal flow together once both this row's
-  // entrance tween AND Flip's own tween have finished (see the settle delayedCall further
-  // below), so no card is ever left "alone in flow" while a sibling is still absent from it.
+  // A new card is pinned (position:absolute at the place it has now) for as long as Flip holds its row (2026-09-17: a card snapped up to 657 px in one frame). Flip takes the
+  // old cards out of the flow, so the row's centring had only the new one left and put it elsewhere until they came back. It must run before Flip.from(): a tween applies its
+  // start at once, and a measurement after it reads the broken layout. Both go back into the flow together (the settle delayedCall below).
   let newElRects = null, entranceTotalDur = 0;
   if(gsapFlip && !skipFlip){ // (no Flip, no pins: the cards stay in flow, see skipFlip)
     if(newBoardEls.length){
@@ -50197,35 +50115,9 @@ function discardZoneTitle(defId){
   const generic = pitchYieldOf(null); // no card def -> falls through to the flat default (Lumber)
   return `Drag a card here to discard it for +${generic.amount} ${RESOURCE_LABEL[generic.resource]||generic.resource}. Discarded cards pile up here as your Graveyard.` + (pitchAllowedIn(matchState) ? ' ' + TX('ui.ui2-pitch-shift') : ''); // 2026-10-29 (UI2, R7): the Shift+click shortcut
 }
-// 2026-09-19 bugfix found while wiring the tooltip above: tap-to-arm (click a hand card instead
-// of dragging it) sets matchState.selectedUid but never actually refreshed the discard zone's
-// own content — renderHand()'s click handler only called renderHand()/updateControlsDisabled(),
-// neither of which touches #dropDiscard. So the "Discard / +1 🪵" preview (and now its tooltip)
-// only ever worked for a real native drag, never for tap-to-arm — the exact interaction touch/
-// mobile users rely on (there's a whole separate touch shim elsewhere in this file specifically
-// because native HTML5 drag doesn't fire on touch). Small, self-contained fix: recompute the
-// zone from scratch off current selectedUid state, called from renderHand's arm/un-arm handler.
-// Shared by refreshDiscardZone (tap-arm) and wireDropZones' discard-zone drag handlers (native
-// drag-hover) — 2026-09-20, per explicit request: the floating "+1 [resource]" preview now
-// always anchors above whichever CARD is involved (armed or actively dragged), icon-only, rather
-// than above the discard zone with a text label. See refreshDiscardZone's own comment for why the
-// zone itself no longer changes its label on a plain tap-arm.
-// 2026-09-26 fix ("The +1 Lumber should be floating above the card you are dragging and dropping,
-// not the original slot"): this used to always anchor off `targetEl.getBoundingClientRect()` —
-// correct for the tap-arm path (there's no cursor to speak of, the armed card really is sitting
-// still), but wrong for a genuine native HTML5 drag: the browser leaves the ORIGINAL hand-tile DOM
-// node exactly where it was (just dimmed via .dragging) and instead renders a separate drag-image
-// that follows the cursor, so reading the original element's rect anchored the tip to the empty
-// spot the card was picked up FROM, not to the card image actually following the pointer. Now
-// takes an optional live cursor point (cx, cy — passed by the dragover handler below) and prefers
-// that over the element's static rect whenever it's given.
-// 2026-09-26 follow-up (explicit request: "The +1 X from hovering over the graveyard should be
-// layered OVER the card"): this used to deliberately float ABOVE the card/cursor (a card-height
-// clear of it for the drag case, a few px clear of it for the tap-arm case) so it never covered
-// the art — moved to sit centered directly ON TOP of that same point instead (paired with
-// .card-resource-tip's own transform changing from translate(-50%,-100%) — lift fully above — to
-// translate(-50%,-50%) — center on the point), per the request to layer it over the card rather
-// than hover near it.
+// The Graveyard's content from the armed card (2026-09-19): a tap that arms a hand card never redrew it, only a real drag did, and phones have no real drag.
+// The "+1 resource" chip (2026-09-20 and 09-26, explicit requests): icon only, shared by refreshDiscardZone (armed) and the zone's drag handlers; it lies on the middle
+// of the armed card, or on the pointer (cx, cy) while dragging: the browser leaves the original tile where it was and moves a picture of it.
 function positionResourceTipAbove(targetEl, cx, cy){
   const tip = document.getElementById('graveyardDragTip');
   if(!tip) return;
