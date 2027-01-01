@@ -15,5 +15,37 @@
    11,
    13
   ]
+ },
+ "star": {
+  "tool": "create_animated_pro",
+  "size": "64x64 (16 frames)",
+  "prompt": "Pixel art game icon on a plain flat white background, one golden five pointed star, glossy painted shading, thick dark warm outline, bright highlight on the upper left, bold simple shape readable at tiny size, no creatures, no text - the star falls from the top, lands with a small squash and bounce, then a white glint flashes across it",
+  "frames": [
+   0,
+   2,
+   3,
+   5,
+   6,
+   7,
+   9,
+   12,
+   13,
+   15
+  ]
+ },
+ "hammer": {
+  "tool": "create_animated_pro",
+  "size": "64x64 (16 frames)",
+  "prompt": "Pixel art game icon on a plain flat white background, a blacksmith hammer raised above a dark grey iron anvil, a small glowing orange bar of metal on the anvil, glossy painted shading, thick dark outline, bold simple shapes, soft light from the upper left, no creatures, no hands, no text - the hammer swings down and strikes the glowing metal, a burst of bright yellow sparks flies out, then the hammer lifts back up",
+  "frames": [
+   0,
+   2,
+   5,
+   6,
+   7,
+   8,
+   9,
+   12
+  ]
  }
 }
