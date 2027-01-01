@@ -5013,6 +5013,7 @@ const S1L = [
   ['f51a','wandering-mage','arr',51], ['f52a','wandering-mage','arr',52], ['f54a','wandering-mage','arr',54], ['f55a','wandering-mage','arr',55], ['f56a','wandering-mage','arr',56],
   ['fclr','wandering-mage','clr','far'],
 ];;
+const S1L_FAR = [43, 44, 45, 46, 47, 48, 49, 51, 52, 53, 54, 55, 56];;
 let s1lRun = false;;
 const STORY2_SIZES = {"3": "small", "6": "small", "7": "big", "9": "small", "12": "small", "14": "big", "15": "small", "18": "small", "21": "big", "24": "small", "27": "small", "28": "big", "30": "small", "33": "small", "35": "big", "36": "small", "39": "small", "42": "big", "45": "small", "48": "small", "49": "big"};;
 let storyTwoDown = false;;
@@ -6282,6 +6283,7 @@ const MAP_BIOMES = {
   castle:  {trees:['🏰','🗼','🏰'], small:['🪨','🛡️','⚔️','🪙','🌿','🚩'], mover:{emoji:'🕊️', kind:'bird', n:2}},
 };;
 const MAP_BIOME_OF = {mfs:'tundra', mtp:'beach', msr:'reef', mcq:'cave', mbs:'warfield', mpc:'desert', mdv:'desert', mtr:'swamp', mbc:'desert', mkf:'reef', mbk:'castle', mfj:'tundra'  , mtg:'meadow', mcm:'savanna', mrf:'warfield', mdd:'forest', msf:'forest', msn:'forest'  , mwg:'water', mbb:'forest', mjr:'swamp', mif:'tundra'  , mm:'swamp', mj:'reef', mjd:'reef'  , mx:'ash', me:'ash', ms:'swamp', mn:'cave', mv:'alpine', mi:'tundra', mo:'forest', mq:'meadow', mf:'forest', mb:'beach', mg:'cave', mu:'forest', mp:'water', mc:'alpine', mw:'swamp', mk:'reef', mh:'meadow', mr:'forest', ml:'meadow', mt:'tundra', md:'desert'  , my:'forest', m1:'meadow', m2:'water', m3:'ash', m4:'cave', m5:'savanna', m6:'tundra', m7:'reef', m8:'swamp', m9:'forge', m10:'alpine', m11:'ash', m21:'alpine', m22:'frostfire', m23:'warfield', m24:'castle', mpd:'paledesert'  , mtut:'meadow', m12:'forest', m13:'savanna', m14:'ash'};;
+const EMOJI_FACES_RIGHT = new Set(['🦖','🦕','🐎','🏇','🦄','🐉']);;
 let mapMoverToken = 0;;
 const mapMoverPos = {};;
 const MAP_FX_SPOTS = {"marena":{},"mtut":{"w":[[3.1,78.5,8.6,5.6],[16.4,76.7,8.6,5.6],[29.7,76.0,8.6,5.6],[43.0,76.4,8.6,5.6],[56.2,78.1,8.6,5.6],[69.5,81.2,8.6,5.6],[82.8,83.3,8.6,5.6],[96.1,86.1,8.6,5.6]],"b":[[73.4,32.3],[32.0,30.2],[47.3,9.4],[81.6,21.2],[39.8,30.2],[10.2,91.3],[10.9,94.8],[91.0,30.9],[27.0,21.9],[43.0,69.1],[46.1,64.2],[89.8,92.7],[80.1,35.1],[81.2,67.0],[24.6,69.1],[43.0,88.5],[72.7,9.4],[38.7,23.3],[74.2,86.5],[64.1,65.6],[15.2,80.9],[31.2,78.8],[93.0,8.7],[43.0,19.8],[80.9,8.0],[16.4,78.1],[90.2,28.8],[7.8,78.1],[65.6,31.6],[23.8,33.0],[37.1,90.6],[46.1,63.5],[43.8,75.3],[72.3,19.8],[44.9,29.5],[46.5,17.0],[6.6,92.7],[10.9,72.6]],"t":[[23.6,71.2],[95.5,85.1],[17.0,35.1],[38.9,15.6],[12.7,74.0],[39.6,11.5],[42.0,17.0],[9.6,22.6],[67.8,19.8],[33.8,84.4]]}};;
@@ -6427,6 +6429,7 @@ let pendingDeckSwap = null;;
 const TEACH_SAY = {flying:'It flies: ground units miss it half the time.', swimmer:'It swims: in the river\'s Flood rounds it gets stronger.', diurnal:'It loves the day: it gets stronger in sunlight.'};;
 const SWAP_DECLINES_KEY = 'bramblewood_swap_declines_v1';;
 const SWAP_OFFERS_KEY = 'bramblewood_swap_offers_v1', SWAP_OFFERS_MAX = 10, SWAP_TUTORIAL_FLAG = 'swap:tutorialDone';;
+const SWAP_CLEAR_MARGIN = 0.1;;
 const SWAP_MUCH_BETTER_MARGIN = 0.35, SWAP_MUCH_BETTER_MIN_GAIN = 2, SWAP_MUCH_BETTER_FROM_MAP = 2;;
 const SWAP_SKIP_SOURCES = new Set(['admin', 'adminGrant', 'test', 'sandbox', 'devGrant', 'tutorialReward', 'tutorialBonus', 'baseGrowth', 'starterDeck', 'materia']);;
 let mapTitleHoldUntil = 0, mapTitleHoldSince = 0;;
@@ -7980,6 +7983,7 @@ let stompLoadTries = 0;;
 let bwSheetCur = null;;
 const PACK_MATERIA_PCT = {bronze:1.5, mystery:2, silver:3, gold:4.5, rimefire:6, gloomroot:7.5, hamper:10, world1:9  };;
 const PACK_NUMBER_OF = {bronze:1, silver:2, gold:3, rimefire:4, gloomroot:5, world1:6  };;
+const PACK_COMMON_SHARE = [null, 50, 46, 42, 40, 38, 36, 35, 34, 33, 32, 31, 30];;
 const PACK_UPPER_SHARE = {uncommon:60, rare:32, veryrare:5, superrare:2, epic:1, heroic:0.5, unique:0.3, legendary:0.2, mythic:0.1, ancient:0.05};;
 var PACK_DEFAULT_CARDS = 5;;
 const WORLD1_POOL = 97;;

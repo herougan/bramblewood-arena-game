@@ -82,6 +82,7 @@ function revealTut12(){
   try{ if(typeof matchState !== 'undefined' && matchState && matchState.mode === 'tutorial' && !matchState.fxLib) return true; }catch(e){}
   try{ if(typeof document !== 'undefined' && document && document.getElementById){ const f = document.getElementById('factionScreen'); if(f && !f.hidden) return true; } }catch(e){}
   return false; }
+function skillRevealSave(st){ try{ localStorage.setItem(SKILL_REVEAL_KEY, JSON.stringify(st)); }catch(e){} skillRevealMemo = null; }
 function furthestMapReached(){ let n = skillRevealState().maxMap; try{ (loadConquestProgress().completed||[]).forEach(id=>{ const mid = String(id).split(':')[0]; const em = typeof CONQUEST_MAPS !== 'undefined' ? CONQUEST_MAPS.find(x=> x.id === mid) : null; if(em && em.endless && !em.sub) return;   const k = mapNumberOf(mid); if(k != null && k > n) n = k; }); }catch(e){} return n; }
 function hiddenSkillSet(){
   if(typeof adminModeEnabled !== 'undefined' && adminModeEnabled) return new Set();
@@ -771,6 +772,7 @@ function subMapExitHTML(map, positions){
     <button type="button" class="map-cave map-subexit ${isCaveSubMap(map) ? 'is-cave' : 'is-open'}" id="mapSubExit" data-lkey="~exit" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}">
       ${isCaveSubMap(map) ? `<span class="mse-rays" aria-hidden="true"></span><span class="mc-rock" aria-hidden="true"></span><span class="mc-mouth mse-mouth" aria-hidden="true"></span><span class="mse-lamp" aria-hidden="true"></span>` : `<span class="mse-home" aria-hidden="true">${parent.icon || '🗺️'}</span>`}<span class="msc-name">${tut ? escapeHtml(TX('map.tu2-exit'))   : '↑ Way out'}</span></button>`;
 }
+function curioArt(c){ const f = loadDialogueFlags(); return c.paint && c.paint[f['cur:' + c.key]] || f['seen:' + c.dialogue] && c.then || c.key; }
 function freePackCourierHTML(map, positions){
   const idx = mainConquestMaps().findIndex(m=> m.id === map.id); if(idx < 0) return '';
   const pid = MAP_FREE_PACKS[idx]; if(!pid) return '';
@@ -823,6 +825,14 @@ function bwGroupScript(name, retry){
     s.onerror = ()=>{ delete BW_GROUP_PENDING[name]; s.remove(); if(retry === 0) rej(new Error('script group did not load: ' + name)); else setTimeout(()=> bwGroupScript(name, 0).then(res, rej), 700); };
     if(/^(fx-|boardfx|village$)/.test(name)   || typeof bwLateAll !== 'function') document.head.appendChild(s); else bwLateAll('applc').then(()=> document.head.appendChild(s), s.onerror); }));
 }
+function refSetIds(){ const sets = REF_DECK_SETS || {}, multi = Object.keys(sets).filter(id=> sets[id].perMap), one = Object.keys(sets).filter(id=> !sets[id].perMap);
+  return [].concat(...multi.map(id=> [id].concat(Array.from({length: sets[id].n || 0}, (_, i)=> id + '-' + (i + 1))))).concat(['map'], one); }
+function refMultiOf(setId){ const sets = REF_DECK_SETS || {}; if(sets[setId] && sets[setId].perMap) return {set: sets[setId], id: setId, pick: null};
+  const m = /^(.+)-(\d+)$/.exec(String(setId || '')); if(m && sets[m[1]] && sets[m[1]].perMap && +m[2] >= 1 && +m[2] <= (sets[m[1]].n || 0)) return {set: sets[m[1]], id: m[1], pick: +m[2]}; return null; }
+function refDeckName(name){ if(!name || !name.lead) return '';
+  let lead = name.lead; try{ const d = getCardDefs()[name.lead]; if(d && d.name) lead = d.name; }catch(e){}
+  const word = typeof TX === 'function' ? TX('ui.bal13-tactic-' + name.tactic) : name.tactic, roman = ['', ' II', ' III', ' IV', ' V', ' VI', ' VII', ' VIII', ' IX', ' X'][(name.n || 1) - 1] || '';
+  return (typeof TX === 'function' ? TX('ui.bal13-deck-name', {lead, tactic: word}) : lead + ' ' + word) + roman; }
 async function checkSkirmishCurve(mapId, nodes, o){
   o = o || {};
   const games = o.games || SKIRMISH_CURVE_SIMS, now = o.now || (()=> Date.now()), pause = o.pause || (()=> sleep(0));
@@ -855,6 +865,7 @@ async function checkSkirmishCurve(mapId, nodes, o){
   }
   return out;
 }
+function persistMapPools(){ try{ localStorage.setItem(MAP_POOLS_KEY, JSON.stringify(mapPoolEdits)); }catch(e){} }
 function mapPoolAdd(){ return ensureGroup("admin").then(()=> mapPoolAdd.apply(this, arguments)); }
 function openSkirmishEditor(){ return ensureGroup("admin").then(()=> openSkirmishEditor.apply(this, arguments)); }
 function saveXp(x){ try{ localStorage.setItem(XP_KEY, JSON.stringify(x)); }catch(e){} }
@@ -947,6 +958,7 @@ function loadErrands(){
   if(e.offerDay !== today){ e.offers = []; e.offerDay = today; }
   return e;
 }
+function errandsOpen(){ return featureUnlocked('questboard') || (typeof adminModeEnabled !== 'undefined' && adminModeEnabled); }
 function nightOnClock(d){ const h = (d || new Date()).getHours(); return h >= 20 || h < 6; }
 function refreshHiddenSkirmishes(){
   const progress = loadConquestProgress(), st = hiddenState(), fresh = [];
@@ -1034,6 +1046,42 @@ function startMapAdornments(canvas, map){
     setTimeout(glint, 3500 + Math.random()*4000);
   }
 }
+async function moverLoop(el, spots, kind, token, cur, posStore, idx, resumed){
+  const alive = ()=> token===mapMoverToken && el.isConnected;
+  const track = ()=>{ if(posStore) posStore[idx] = {x: cur.x, y: cur.y}; };
+  await sleep(resumed ? 200 + Math.random()*600 : Math.random()*1500);
+  while(alive()){
+    const idle = Math.random()<0.35 || !spots.length;
+    const tgt = idle ? {x: Math.max(3, Math.min(97, cur.x + (Math.random()*16-8))), y: Math.max(5, Math.min(95, cur.y + (Math.random()*12-6)))} : spots[Math.floor(Math.random()*spots.length)];
+    const dist = Math.hypot(tgt.x-cur.x, tgt.y-cur.y);
+    const speed = kind==='fish' ? 5 : kind==='bird' ? 14 : kind==='bat' ? 12 : kind==='firefly' ? 3 : 7;
+    const dur = Math.max(1.2, dist/speed);
+    gsap.set(el, {scaleX: emojiFacing(el.textContent, tgt.x < cur.x)});
+    const wob = kind==='fish' ? 4 : kind==='firefly' ? 10 : 14;
+    const cv = el.parentElement, cw = (cv && cv.clientWidth) || 0, ch = (cv && cv.clientHeight) || 0, dx = (tgt.x - cur.x)/100*cw, dy = (tgt.y - cur.y)/100*ch, from = cur, prog = {p:0};
+    el.style.left = from.x+'%'; el.style.top = from.y+'%';
+    const leg = gsap.to(prog, {p:1, duration: dur, ease:'sine.inOut', onUpdate: ()=>{ el.style.translate = (dx*prog.p).toFixed(1)+'px '+(dy*prog.p).toFixed(1)+'px'; if(posStore) posStore[idx] = {x: from.x + (tgt.x-from.x)*prog.p, y: from.y + (tgt.y-from.y)*prog.p}; }, onComplete: ()=>{ if(!alive()) return; el.style.left = tgt.x+'%'; el.style.top = tgt.y+'%'; el.style.translate = ''; }});
+    gsap.to(el, {y: -wob, duration: .28, repeat: Math.max(1, Math.round(dur/.28)), yoyo:true, ease:'sine.inOut'});
+    if(kind==='firefly') gsap.to(el, {opacity:.25, duration:.6, repeat: Math.round(dur/.6), yoyo:true});
+    await leg;
+    if(!alive()) return;
+    gsap.to(el, {y:0, opacity:1, duration:.15});
+    cur = tgt; track();
+    if(kind==='butterfly') gsap.to(el, {scaleY:.7, duration:.18, repeat:5, yoyo:true});
+    const rest = 1200 + Math.random()*3200;
+    if((kind==='butterfly' || kind==='firefly') && fxAtLeast('low')){
+      await sleep(950); if(!alive()) return;
+      const loopMs = Math.max(600, rest - 950), dir = Math.random() < .5 ? -1 : 1, R = kind==='firefly' ? 7 : 11, a = R*0.32, k = 5, turns = Math.max(1, loopMs/2600);
+      const o = {t:0};
+      gsap.to(o, {t:1, duration: loopMs/1000, ease:'none', onUpdate: ()=>{
+        if(!alive()) return;
+        const th = dir * o.t * turns * Math.PI*2, env = Math.sin(Math.PI*o.t), r = env*(R + a*Math.sin(k*th));
+        gsap.set(el, {x: r*Math.cos(th), y: r*Math.sin(th)*0.65 - env*6, scaleX: emojiFacing(el.textContent, Math.cos(th + dir*Math.PI/2) < 0)});
+      }, onComplete: ()=>{ if(alive()) gsap.set(el, {x:0, y:0}); }});
+      await sleep(loopMs);
+    } else await sleep(rest);
+  }
+}
 function healMapProgress(){
   try{
     const p = loadConquestProgress(); let changed = false;
@@ -1069,6 +1117,7 @@ function findConquestNode(mapId, nodeKey){
   return {map, node};
 }
 function proMapEntries(){ return (PRO_SKIRMISHES && PRO_SKIRMISHES.maps) || {}; }
+function refPlayPrefs(){ let o = null; try{ o = JSON.parse(localStorage.getItem(REF_PLAY_KEY) || 'null'); }catch(e){} o = o || {}; const set = o.v === 2 ? o.set : null; return {on: !!o.on, set: refSetIds().includes(set) ? set : refDefaultSet()}; }
 function proMapNodesHTML(map, positions){
   if(!adminModeEnabled || !map || (map.sub && !proMapEntries()[map.id]) || map.endless || conquestLayoutEdit) return '';
   const ent = proMapEntries()[map.id]; if(!ent || !proEntriesOf(ent).length) return '';
@@ -1186,6 +1235,13 @@ function grantClearedBossLeaders(){
       if(done.has(conquestNodeId(src.id, src.node)) && !myUnlockedCardIds.has(d.id) && !(myCardCopies[d.id]||[]).length){ if(loadDialogueFlags()['leaderGrant:' + d.id]) return; setDialogueFlag('leaderGrant:' + d.id, true);
         unlockCardForPlayer(d.id, 'conquestReward'); if(myUnlockedCardIds.has(d.id) || (myCardCopies[d.id]||[]).length) try{ showToast(TX('toast.joins-you-for-beating-that-map', {name: d.name}), 'ok'); }catch(e){} } });
   }catch(e){}
+}
+function swapOutAllowed(outId, newId, chosen){
+  const defs = getCardDefs(), o = defs[outId], d = defs[newId]; if(!o || !d || outId === newId || o.isLeader || o.hero) return false;
+  if(swapRarityIndex(o.rarity) > swapRarityIndex(d.rarity)) return false;
+  { const after = Object.assign({}, myDeckCounts); after[outId] = (after[outId]||0) - 1; if(deckRankBlockFor(after, newId, defs, deckLeaderIds())) return false; }
+  if((myDeckCounts[newId]||0) >= deckCopyLimit(newId, defs)) return false;
+  return !!chosen || starterDeckCardIds().has(outId) || (o.attack||0) + (o.health||0) <= 3 || o.rarity === 'starter' || o.rarity === 'basic' || !!o.tutorial;
 }
 function swapOffersShown(){ try{ return +localStorage.getItem(SWAP_OFFERS_KEY) || 0; }catch(e){ return SWAP_OFFERS_MAX; } }
 function swapTutorialDone(){ try{ return !!loadDialogueFlags()[SWAP_TUTORIAL_FLAG] || (featureUnlocked('deck') && (loadConquestProgress().completed||[]).some(id=> !/^mtut:/.test(id))); }catch(e){ return false; } }
@@ -1354,6 +1410,7 @@ function factionCopyLevel0(id){
     c.level = 0; c.lv0 = 1; if(cardBaseLevel(d) > 0) c.hatch = 1;
     tutorialHatchlingIfAllZero(id); saveCardCopies(); }catch(e){}
 }
+function isEggChoiceDef(d){ return !!(isBabyLevelDef(d) && d.hatchInto); }
 function fightPayTake(id){ const v = fightPayRead(); if(!v[id]) return false; delete v[id]; fightPayPut(v); return !fightPayRead()[id]; }
 async function fightPayResume(){
   const uid = cloudUserId;
@@ -1409,6 +1466,14 @@ function bossEntrance(node, lair){
   try{ if(battleWeather && battleWeather.wave){ const b = bf.getBoundingClientRect(), c = castle && castle.getBoundingClientRect(); if(c) battleWeather.wave((c.left + c.width/2 - b.left)/b.width, Math.max(0.05, (c.bottom - b.top)/b.height), [1, 0.7, 0.45], 1, 900); } }catch(e){}
 }
 function skaud1RetireDef(d){ const L = eng35Lib(); return L && L.retireDef && d ? L.retireDef(d) : d; }
+function applyCloudReward3(r){
+  const localAt = rw3State.localAt || 0, cloudAt = Date.parse(r.updated_at || '') || 0;
+  if(localAt && localAt > cloudAt){ setTimeout(()=>{ if(cloudCardAdmin) rw3Publish(); }, 4000); return; }
+  const d = (!r.deleted && r.data) || {}, o = x=> (x && typeof x === 'object' && !Array.isArray(x)) ? x : {}, lists = x=>{ const out = {}; Object.entries(o(x)).forEach(([k, l])=>{ if(Array.isArray(l)) out[k] = l.filter(i=> typeof i === 'string' && i); }); return out; };
+  rw3State = {r: lists(d.r), f: lists(d.f), node: o(d.node), n: o(d.n), localAt: 0};
+  try{ localStorage.setItem(RW3_KEY, JSON.stringify(rw3State)); }catch(e){} rw3Refresh();
+}
+function ar1Save(){ try{ localStorage.setItem(AR1_KEY, JSON.stringify(ar1Local)); }catch(e){} }
 function flairLairMatch(m){ try{ const cn = m && m.mode === 'conquest' && m.conquestNode; if(!cn) return false; const map = CONQUEST_MAPS.find(x=> x.id === cn.mapId); return flairLairNode(map, map && map.nodes.find(n=> n.key === cn.nodeId)); }catch(e){ return false; } }
 function vis3NodeFrameHTML(node){
   const b = baseKind(node && node.kind || '');
@@ -2221,6 +2286,17 @@ function rollPackFoils(pack, n){
   const out = Array.from({length:n}, ()=> Math.random() < (+pack.foilChance||0) ? pickFoilFinish(pack) : null);
   if(pack.foilGuaranteed && n && !out.some(Boolean)) out[Math.floor(Math.random()*n)] = pickFoilFinish(pack);
   return out;
+}
+function packOddsSummary(pack){
+  const defs = getCardDefs(), pool = packCardPool(defs, pack.pool||1);
+  const weights = Object.assign({}, PACK_RARITY_WEIGHT, pack.rarityWeights||{});
+  const by = {}; let tot = 0;
+  { const sh = packRarityShares(pack, defs); if(sh){ const n = pack.cards||PACK_DEFAULT_CARDS, fc = +pack.foilChance||0; Object.keys(sh).forEach(k=>{ by[k] = sh[k]; tot += sh[k]; });
+    return {pool, tot, by, foils: pack.foilGuaranteed ? n*fc + Math.pow(1-fc, n) : n*fc, packNo: packNumberOf(pack), commonShare: packCommonShare(packNumberOf(pack))}; } }
+  pool.forEach(id=>{ const r = defs[id].rarity||'common'; const v = Math.max(0, +(weights[r] ?? 4)||0); by[r] = (by[r]||0) + v; tot += v; });
+  const n = pack.cards||PACK_DEFAULT_CARDS, fc = +pack.foilChance||0;
+  const foils = pack.foilGuaranteed ? n*fc + Math.pow(1-fc, n) : n*fc;
+  return {pool, tot, by, foils};
 }
 function packGlint(){ return ensureGroup("pack").then(()=> packGlint.apply(this, arguments)); }
 function rollPackGlow(results, defs){

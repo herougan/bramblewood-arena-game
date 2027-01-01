@@ -771,6 +771,7 @@ function materiaStore(){
   if(!myMateria){ myMateria = {}; try{ if(typeof myHero!=='undefined' && myHero && myHero.materia) Object.assign(myMateria, myHero.materia); }catch(e){} saveMateria(); }
   return myMateria;
 }
+function socketRankOf(d){ const r = (d && d.rarity) || 'common'; let rank = r; try{ rank = rarityPartsOf(r).rank || r; }catch(e){} return rank; }
 function socketGemOfCopy(id, c){ return c && c.uid ? copySocketGem(id, c.uid) : null; }
 function clearMyProfile(){ try{ localStorage.removeItem('bramblewood_arena_profile'); }catch(e){} myProfile = null; }
 function loadGauntletStreak(){ try{ return Number(localStorage.getItem(GAUNTLET_STREAK_KEY))||0; }catch(e){ return 0; } }
@@ -846,6 +847,24 @@ function rel3CloseOnTabChange(){
   const sw = document.getElementById('deckSwapOverlay'); if(sw && sw.querySelector('#dsKeep')) sw.remove();
 }
 function saveNodeShowcase(){ return ensureGroup("admin").then(()=> saveNodeShowcase.apply(this, arguments)); }
+async function s1lPlay(map, rows, o){
+  if(s1lRun) return; s1lRun = true;
+  try{ for(const grp of [rows.filter(r=> r[4]), rows.filter(r=> !r[4])]){ if(!grp.length) continue;
+      if(!(o && o.now) && !(await s1lWhenFree(map))) return;
+      const ok = grp.filter(r=>{ const t = s1lTx(r[0]); return t && t.indexOf('ui.s1l-') !== 0; });
+      if(!ok.length) continue;
+      const id = 's1l:' + ok.map(r=> r[0]).join(','); DIALOGUES[id] = {lines: ok.map(r=> ({who: s1lWho(r[1]), text: s1lTx(r[0])}))};
+      const res = await playDialogue(id, {force:true, stage: !!grp[0][4]});
+      if(res && !res.interrupted) ok.forEach(r=> setDialogueFlag('s1l:' + r[0], true)); else return; } }
+  finally{ s1lRun = false; }
+}
+function storyTwoArrive(map){
+  const n = storyTwoDown ? 0 : storyTwoDue(); if(!n) return false; s1lRun = true;
+  const ok = ()=> currentTab === 'play' && playSubTab === 'conquest' && conquestSelectedMap === map.id && !s1lBusy() && !storyTwoHold();
+  (async ()=>{ try{ await ensureGroup('story2').catch(()=>{ storyTwoDown = true; }); if(storyTwoDown) return; await sleep(1200);
+      if(await s1lWhenFree(map, storyTwoHold) && await BramblewoodStory2.play(n, ok)) setDialogueFlag('s2:' + n, true); }catch(e){} finally{ s1lRun = false; if(storyTwoDown) storyGuideArrive(map); } })();
+  return true;
+}
 function spotAfterKeys(spot){ const a = spotAfterRaw(spot); return (Array.isArray(a) ? a : [a]).filter(Boolean); }
 function pl2SpotHidden(sp){ return !!(sp && sp.adminOnly && !(typeof adminModeEnabled !== 'undefined' && adminModeEnabled)); }
 function spreadMapSpots(canvas){
@@ -869,6 +888,12 @@ function wanderingMerchantToday(){
   const r = seededRng(hashStr('wanderer:' + localDayKey()));
   const map = maps[Math.floor(r()*maps.length)], who = WANDERERS[Math.floor(r()*WANDERERS.length)];
   return Object.assign({mapId: map.id, mapName: map.name, seed: Math.floor(r()*1e9)}, who);
+}
+function leadersShownFor(node, mapId){
+  if(!node || node.virtual || node.kind === 'tutorial') return [];
+  const own = Array.isArray(node.leaders) || node.leaderId;
+  if(!own && !LEADER_KINDS.includes(baseKind(node.kind || 'skirmish'))) return [];
+  try{ const defs = getCardDefs(); return skirmishLeadersOf(node, mapId).filter(id=> defs[id]); }catch(e){ return []; }
 }
 function mapDayNight(mid){ return MAP_DAYNIGHT[mid] || (mid ? 'cycle' : 'day'); }
 function terrainTierFor(map, node){
@@ -955,6 +980,9 @@ function res3FieldNewHTML(key, alias){
   return `<b class="res3-fnew" aria-hidden="true" style="animation-delay:-${Math.max(0, age)}ms">${escapeHtml(TX('results.new'))}</b>`;
 }
 function bwDataReady(name){ return !BW_DATA_URLS[name] || !!BW_DATA_LOADED[name]; }
+function refMultiLabel(i, n, name){
+  const nm = refDeckName(name); if(nm) return typeof TX === 'function' ? TX('ui.bal13-ref-deck', {i, n, name: nm}) : 'Reference ' + i + ' of ' + n + ': ' + nm;
+  return typeof TX === 'function' ? TX('ui.ref5-deck', {i, n}) : 'Reference ' + i + ' of ' + n; }
 async function runSkirmishCurveCheck(mapId, draft){
   const map = CONQUEST_MAPS.find(m=> m.id===mapId); if(!map) return;
   const id = ++skirmishCurveRunId, list = map.nodes.filter(n=> n.deck && n.kind!=='tutorial').map(n=> n.key === draft.key ? draft : n);
@@ -1087,6 +1115,11 @@ function towerDeckBR(deck, levels, defs){
 }
 function ambushLocksNode(map, node){ return false; }
 function secretCurrentLinks(mapId, key){ const p = cleanSecretPatch(((nodeEdits[mapId]||{}).patches||{})[key]); return Array.isArray(p.requires) ? p.requires.slice() : secretDesignedLinks(mapId, key); }
+function rankAtLeast(have, need){
+  if(!need) return true;
+  if(!have) return false;
+  return RANK_ORDER.indexOf(have) >= RANK_ORDER.indexOf(need);
+}
 function generatedMapDecor(map, positions){
   const biome = MAP_BIOMES[MAP_BIOME_OF[map.id]] || MAP_BIOMES.forest;
   const rnd = seededRng(hashStr('decor:'+map.id));
@@ -1175,6 +1208,7 @@ function cardRewardRankFor(mapId, node, cardId){
   if(node && node.cardRank && /^(B|A|S+)$/.test(node.cardRank)) i = Math.max(i, RANK_ORDER.indexOf(node.cardRank));
   return RANK_ORDER[Math.min(i, RANK_ORDER.indexOf(CARD_RANK_CAP))];
 }
+function swapRarityIndex(r){ const i = RARITY_TIER_BANDS.indexOf(r === 'basic' ? 'starter' : (r || 'common')); return i < 0 ? 1 : i; }
 function swapStrength(d){
   if(!d) return 0; const cfg = {skills: SB_DEFAULT_SKILLS, halfMiss: SB_HALF_MISS, missMult: 1.5};
   const A = +d.attack || 0, H = +d.health || 0, S = sbSkillCost(d.effects, cfg), m = sbMissMult(d, cfg), BB = typeof BramblewoodBudget !== 'undefined' ? BramblewoodBudget : null;
@@ -1405,6 +1439,18 @@ async function fxlPlay(){
       const p = fxLib.pending; fxLib.pending = null; if(p) p(); }
   }
 }
+function adminManageCardsGridHTML(){
+  const defs = getCardDefs();
+  const q = adminCardSearch.trim().toLowerCase();
+  if(adminPoolOnly) return adminPoolGridHTML();
+  if(adminArtRejectedOnly) return adminArtRejectedGridHTML();
+  if(!q) return '<p class="panel-sub">Type a card name above to find it, or use Create a Card.</p>';
+  const matches = Object.keys(defs).filter(id=>defs[id].name.toLowerCase().includes(q)).sort((a,b)=>defs[a].name.localeCompare(defs[b].name)).slice(0,60);
+  if(!matches.length) return '<p class="panel-sub">No cards match that search.</p>';
+  return `<div class="grid-view admin-manage-grid">${matches.map(id=>cardTileHTML(defs[id],{extraClass:'admin-manage-tile'})).join('')}</div>`;
+}
+function packsetArr(a){ return [...new Set((Array.isArray(a) ? a : []).filter(x=> typeof x === 'string' && x))]; }
+function packsetSave(){ try{ localStorage.setItem(PACKSET_KEY, JSON.stringify(packsetState)); }catch(e){} }
 function raidAttemptRowHTML(a){
   const who = a.profile_id ? 'a player' : 'a placeholder deck';
   const resultCls = a.result==='win' ? 'raid-attempt-win' : 'raid-attempt-loss';

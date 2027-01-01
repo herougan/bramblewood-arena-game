@@ -44346,7 +44346,7 @@ function endMatch(opts){
   // 2026-10-12 (user: "Tutorial disappears when a mission ends. If I didn't click next, it is silenced once"): a tip you
   // never acknowledged comes back first thing next match, instead of skipping a match.
   if(coachOpen && coachOpen.tip && !coachSeen.has(coachOpen.tip.id)) coachPendingId = coachOpen.tip.id;
-  hideCoachTip();
+  hideCoachTip(); { const np = document.getElementById('npcPromptOverlay'); if(np && !np.hidden && np.querySelector('#npcPromptOk')){ np.hidden = true; np.innerHTML = ''; } } // 2027-01-01 (TESTDEBT21): the joining leader's words end with the lesson, not over the village
   if(!(opts && opts.keepResume)){ const sn = loadResumeSnapshot(); if(!(sn && ['rogue', 'raidOffline', 'coop' /* RAIDPOLISH1 */].includes(sn.mode) && matchState && sn.matchUid !== matchState.matchUid)) clearResumeSnapshot(); } // ROGUE5 review (2026-12-16): another fight ending leaves a paused Expedition fight's save alone
   try{ pl1NoteXpForMap(matchState); }catch(e){} // 2026-10-24 (package PL1, P24-3): the fight's XP fills on the map
   if(matchState && matchState.testKit) stopTestKit();
@@ -46342,7 +46342,8 @@ function speedLockedHints(){
 // itself came last with nothing left to hit (just the squash). The speed is now applied once, through the durations, so GSAP stays at 1.
 // GSAP's lag smoothing is also off while a round plays, so a long frame (a phone, a heavy shader) can't leave the lunges behind the
 // timer-driven numbers and deaths either.
-function syncFightTimeScale(m){ try{ if(hasGsap()){ gsap.globalTimeline.timeScale(m && m.finishing ? 20 : 1); gsap.ticker.lagSmoothing(m && m.resolving ? 0 : 500, 33); } }catch(e){} }
+function fightClock(m){ return m && m.finishing ? 20 : 1; } // 2027-01-01 (TESTDEBT21): the clock a fight runs at, hit-stop and slow motion aside
+function syncFightTimeScale(m){ try{ if(hasGsap()){ gsap.globalTimeline.timeScale(fightClock(m)); gsap.ticker.lagSmoothing(m && m.resolving ? 0 : 500, 33); } }catch(e){} }
 function speedKeeps(){ if(SPEED_KEEP_ALWAYS) return true; /* RW5 */ try{ const mains = mainConquestMaps(); return adminModeEnabled || !!(mains[5] && conquestMapCleared(mains[5].id)); }catch(e){ return false; } }
 function speedFallback(keep, steps){ return steps.includes(keep) ? keep : Math.max(1, ...steps.filter(x=> x <= keep)); } // 2026-12-19 (UIUX1-E): a kept speed that left the cycle (4x once 5x opens) falls back to the nearest slower one; unit-tested
 function keptSpeed(){ if(!speedKeeps()) return 0; try{ return +localStorage.getItem(SPEED_KEEP_KEY) || 0; }catch(e){ return 0; } }
@@ -52304,10 +52305,10 @@ async function castleCrumble(el){
   // crumble it plays at 1x whatever the fight speed, and the Victory sign waits for it. Low effects / reduced motion: it is simply gone.
   if(reducedMotion() || !fxAtLeast('med')){ el.classList.add('castle-fallen'); noteCastleGone(el.getAttribute('data-hq')); return; }
   if(window.FX && FX.C && FX.C.castleSink && hasGsap()){
-    const gtl = gsap.globalTimeline, ts0 = gtl.timeScale(); gtl.timeScale(1);
+    const gtl = gsap.globalTimeline; gtl.timeScale(1); // 2027-01-01 (TESTDEBT21): it kept the clock from here for after the fall: a hit-stop's 0.06, or Finish's 20, over the results
     try{ SoundKit.castleCollapse ? SoundKit.castleCollapse() : (SoundKit.thud && SoundKit.thud()); }catch(e){}
     await Promise.race([FX.C.castleSink(el, {host: document.querySelector('.battlefield')}), sleep(3200)]).catch(()=>{});
-    if(gtl.timeScale() === 1) gtl.timeScale(ts0);
+    if(gtl.timeScale() === 1) gtl.timeScale(fightClock(matchState));
     el.classList.add('castle-fallen'); noteCastleGone(el.getAttribute('data-hq') || (el.closest('[data-hq]') || {getAttribute:()=>null}).getAttribute('data-hq')); await sleep(250); return; }
   // 2026-10-14: the cellular-automaton crumble eats the castle along its own cracks, chips falling as rubble.
   if(window.ProcFX && ProcFX.crumble){ const tile = el.classList.contains('card-tile') ? el : el.querySelector('.card-tile');
@@ -52315,12 +52316,12 @@ async function castleCrumble(el){
       // 2026-10-14 (user: "While the enemy Bramble HP = 0 triggers crumbling, it also queues the post-battle in 0.5s"): the crumble
       // rides GSAP's global clock, which the fight speed (1.5×–3×) and hit-stop scale, so at speed it was over in a blink and the
       // Victory sign and results came straight after. It now always plays at 1×, runs at least its full length, then holds a beat.
-      const gtl = window.gsap && gsap.globalTimeline, ts0 = gtl ? gtl.timeScale() : 1, t0 = performance.now();
+      const gtl = window.gsap && gsap.globalTimeline, t0 = performance.now();
       if(gtl) gtl.timeScale(1);
       await new Promise(res=>{ let done = false; const fin = ()=>{ if(!done){ done = true; res(); } };
         try{ ProcFX.crumble(tile, {seed: tile.dataset.pfxSeed || 'castle', duration: 1.8, onDone: fin}); }catch(e){ fin(); } setTimeout(fin, 3200); });
       const left = 2400 - (performance.now() - t0); if(left > 0) await sleep(left);
-      if(gtl && gtl.timeScale() === 1) gtl.timeScale(ts0);
+      if(gtl && gtl.timeScale() === 1) gtl.timeScale(fightClock(matchState));
       el.classList.add('is-crumbled'); await sleep(450); return; } }
   const r = el.getBoundingClientRect(); if(!r.width) return;
   const layer = document.createElement('div'); layer.className = 'crumble-layer'; layer.setAttribute('aria-hidden', 'true');
