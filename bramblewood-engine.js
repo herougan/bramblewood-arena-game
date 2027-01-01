@@ -11907,7 +11907,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       card.shellArmor = 0; card.shellSkip = false; card.shellNext = 0; card.tempHp = 0; card.shellUntil = null; card.shellQuiet = null;
       if(slotMode && Number.isInteger(rv.slot)) card.slot = rv.slot;
       if(card.boon === 'restlessDead'){ card.hp = Math.max(1, card.maxHp); boonFire(card, 'revive', events); } // Restless Dead, a selfish boon (2026-10-24, DF3): back at full Health
-      if(recordEvents && events) events.push({type:'revive', side:mySide, defId:card.defId, uid:card.uid, undead:true, token:true}); }
+      if(recordEvents && events) events.push({type:'revive', side:mySide, defId:card.defId, uid:card.uid, undead:true, token:true, ...(card.hp > 1 ? {hp: card.hp} : {}) /* 2027-01-02: Restless Dead's full Health, for the board */}); }
     const spawns = [], freed = [], retributions = [], splits = [], relics = [], revives = []; // revives: 2026-10-19 (package RV)
     const eng25Deaths = []; // ENG25 (2026-11-05): Immortal and Hydra
     deadEntries.forEach(({pl, side, card, res})=>{

@@ -63913,7 +63913,7 @@ function renderVfxForEvent(ev){
   if(ev.type==='revive'){
     const el = boardCardEl(ev.uid);
     const rc = matchState && matchState.replayCards && matchState.replayCards[ev.uid], v3 = v3Arise(el, rc); v3 ? SoundKit.growthSwell() : SoundKit.buffUp(); // VFXRUN3: eyes in the dark, light from its foot, a jump
-    if(rc){ rc.hp = 1; rc.poison = 0; rc.stunned = false; rc.revivedOnce = true; } // 2026-10-17: its Revive is spent (the mark goes, the line reads used)
+    if(rc){ rc.hp = ev.hp || 1; rc.poison = 0; rc.stunned = false; rc.revivedOnce = true; } // 2026-10-17: its Revive is spent (the mark goes, the line reads used)
     if(el){ if(!v3) floatText(el, '✨ Revived!', 'gold'); el.classList.remove('has-wings', 'has-revive'); el.querySelectorAll('.angel-wings, .revive-mark').forEach(x=> x.classList.add('is-spending')); el.querySelectorAll('.ab-revive').forEach(x=> x.classList.add('is-used')); }
     updateCardHpDisplay(ev.uid); updateCardStatusDisplay(ev.uid);
   }

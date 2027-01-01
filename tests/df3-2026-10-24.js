@@ -119,7 +119,8 @@ D0[SWINGER] = Object.assign({}, D0['beaver-builder'], {id: SWINGER, effects: {}}
 // Restless Dead: Revive at full Health
 { const mk = rules=> scene({rules, deckB: {'cinder-skeleton': 10}, B: [{id: 'cinder-skeleton', hp: 1, wait: 0, attack: 0}], A: [{id: SWINGER, attack: 3, wait: 0}]}); // 2026-12-16 (TESTDEBT2): the plain swinger (above); Beaver Builder's bolt plus its swing killed the skeleton twice
   const on = mk({boon: 'restlessDead'}), off = mk({}); const c1 = H.boardCards(on.players[2])[0], c0 = H.boardCards(off.players[2])[0];
-  ok(c1 && c0 && c0.hp === 1 && c1.hp === c1.maxHp && c1.maxHp > 1 && fired(on, 'restlessDead'), `2. Restless Dead: Revive brings it back at full Health (${c0 && c0.hp} -> ${c1 && c1.hp})`); }
+  ok(c1 && c0 && c0.hp === 1 && c1.hp === c1.maxHp && c1.maxHp > 1 && fired(on, 'restlessDead'), `2. Restless Dead: Revive brings it back at full Health (${c0 && c0.hp} -> ${c1 && c1.hp})`);
+  const rv = s=> s.events.find(e=> e.type === 'revive'); ok(rv(on) && rv(on).hp === c1.maxHp && rv(off) && !('hp' in rv(off)), '2. ... and the event says so, so the board shows it at once (2027-01-02)'); }
 // Ember-born: a Volcanic unit is immune to heat (a Lava Spout column)
 { const mk = rules=> scene({rules, deckB: {'cinder-stoker': 10}, B: [{id: 'cinder-stoker', attack: 0}], A: [{id: 'beaver-builder', attack: 0}], rounds: 3});
   const taken = s=> s.events.filter(e=> e.type === 'fieldTick' && e.side === 'B' && e.dmg != null).reduce((a, e)=> a + e.dmg, 0);
