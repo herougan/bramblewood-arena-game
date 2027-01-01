@@ -929,7 +929,7 @@ function skillBookEntriesNow(){
     const ans = (SKILL_COUNTERS[p.key]||[]).map(k=>{ const pd = PASSIVE_DEFS.find(x=> x.key===k); return pd ? `${ic(k)}${escapeHtml(pd.label)}` : escapeHtml(SKILL_COUNTER_EXTRA[k] || k); });
     if(p.codexNote) txt += ' ' + p.codexNote;
     { const cx = typeof SKILL_CODEX_NOTE !== 'undefined' && SKILL_CODEX_NOTE[p.key]; if(cx) txt += ' ' + cx(); }
-    return {ch:'sk', key:p.key, icon:SKILL_ICON[p.key] || '✨', name:p.label, legendary:!!p.legendary  , html:keywordizeHTML(escapeHtml(txt)), ans:ans.join(', '),
+    return {ch:'sk', key:p.key, icon:(ZONE_SK[p.key] && zoneSignHTML(ZONE_SK[p.key][0])) || SKILL_ICON[p.key] || '✨', name:p.label, legendary:!!p.legendary  , html:keywordizeHTML(escapeHtml(txt)), ans:ans.join(', '),
       find:(p.label + ' ' + p.key + ' ' + (p.legendary ? TX('ui.legendary-ability') + ' ' : '') + txt + ' ' + ans.join(' ')).replace(/<[^>]*>/g, ' ').toLowerCase()}; });
   { const seenNm = new Map(), kept = [];
     out.forEach(e=>{ const f = seenNm.get(e.name);
@@ -956,7 +956,7 @@ function skillBookEntriesNow(){
   { const zn = Object.keys(EQ_KIND_NAME).filter(k=> k !== 'scorch').map(k=>{ const sk = Object.keys(ZONE_SK).find(x=> ZONE_SK[x][0] === k), n = zoneN0(k); if(!(adminModeEnabled || coachSeen.has('zone-' + k) || (sk && met.has(sk)))) return null;
       const full = ZONE_LOOK[k] || sk ? zoneRule(k, n) : EQ_FLOOR_RULE[k]({n}), p = sk && PASSIVE_DEFS.find(x=> x.key === sk);
       const txt = full + (['fragile', 'spikes', 'acidSlime', 'web', 'puddle', 'poison', 'lava', 'mud', 'deepWater'].includes(k) ? ' ' + TX('ui.zones2-flyers') : '') + (p ? ' ' + TX('ui.zones2-from', {skill: p.label}) : '') + (k === 'curse' ? ' ' + TX('ui.zones2-curse') + ': ' + TX('ui.zones2-curse-what') : '');
-      return {ch:'zn', key:'zone-' + k, icon:EQ_FLOOR_ICON[k], name:EQ_KIND_NAME[k](), html:keywordizeHTML(escapeHtml(txt)), ans:'', find:(EQ_KIND_NAME[k]() + ' ' + txt).toLowerCase()}; }).filter(Boolean).sort((a, b)=> a.name.localeCompare(b.name));
+      return {ch:'zn', key:'zone-' + k, icon:zoneSignHTML(k) || EQ_FLOOR_ICON[k], name:EQ_KIND_NAME[k](), html:keywordizeHTML(escapeHtml(txt)), ans:'', find:(EQ_KIND_NAME[k]() + ' ' + txt).toLowerCase()}; }).filter(Boolean).sort((a, b)=> a.name.localeCompare(b.name));
     if(zn.length) out.push({ch:'zn', key:'zone-life', icon:'⏳', name:TX('ui.zones2-life'), html:escapeHtml(TX('ui.zones2-about')), ans:'', find:(TX('ui.zones2-life') + ' ' + TX('ui.zones2-about')).toLowerCase()}, ...zn); }
   const pr = loadConquestProgress(), rows = new Map();
   CONQUEST_MAPS.filter(m=> !m.reserved && !m.endless && (adminModeEnabled || isMapUnlocked(m, pr))).forEach(m=> m.nodes.forEach(n=>{ if(n.kind === 'tutorial') return;
@@ -9448,15 +9448,15 @@ function eqLiveUnit(m, uid){ if(!m || uid == null) return null; for(const pid of
 function eqVfx(ev){
   if(ev.type === 'floorTick' && (ev.off || ev.curse || ev.bleed || ev.status)) zoneReplay(ev);
   if(ev.type === 'equipReady'){ const el = boardCardEl(ev.uid); if(el) floatText(el, `⚒️ +${ev.attack}/+${ev.health}`, 'buff'); }
-  else if(ev.type === 'floorTick' && ev.dmg > 0){ const el = boardCardEl(ev.uid); if(el) dnFloat(el, ev.dmg, {type: ev.dmgType, mods: ev.mods}); }
+  else if(ev.type === 'floorTick' && ev.dmg > 0){ const el = boardCardEl(ev.uid); if(el) dnFloat(el, ev.dmg, {type: ev.dmgType, mods: ev.mods}); if(ZONE_LOOK[ev.kind]){ zoneFilm(el, ev.kind, 'act'); zoneSnd(ev.kind); } }
   else if(ev.type === 'floorTick' && ZONE_LOOK[ev.kind] && !ev.dmg && !ev.poison) zoneFx('act', ev.kind, boardCardEl(ev.uid), ev);
-  else if(ev.type === 'teleport') ev.moves.forEach(x=> zoneFx('swap', 'teleport', boardCardEl(x.uid), ev));
-  else if(ev.type === 'curseBurst') ev.hits.forEach(x=> zoneFx('burst', 'curse', boardCardEl(x.uid), x));
+  else if(ev.type === 'teleport') zoneTeleport(ev);
+  else if(ev.type === 'curseBurst'){ zoneFilm(null, 'curse', 'burst', zoneFellAt(ev.uid)); zoneCue('zoneCurse'); ev.hits.forEach(x=> zoneFx('burst', 'curse', boardCardEl(x.uid), x)); }
   else if(ev.type === 'floorTick' && ev.poison > 0){ const el = boardCardEl(ev.uid); if(el) floatText(el, `${EQ_FLOOR_ICON[ev.kind] || ''} ☠${ev.poison}`, 'poison'); }
   else if(ev.type === 'floorSlide'){ const el = boardCardEl(ev.uid); if(el) floatText(el, '⛸️', 'buff'); }
   else if(ev.type === 'floorTick' && (ev.action === 'status' || ev.action === 'wait')){ const el = boardCardEl(ev.uid); if(el) floatText(el, `${EQ_FLOOR_ICON[ev.kind] || ''} ${ev.status === 'wet' ? '💧' : ev.status === 'confused' ? '😵‍💫' : '⏳+' + (ev.wait || 1)}`, 'debuff');
     if(el && ev.kind === 'mud' && ev.action === 'wait'){ cd1MudSplat(el); try{ SoundKit.at(el, ()=> SoundKit.mudSplat()); }catch(e){} } }
-  else if(ev.type === 'floorSet' && !(ev.hidden && tiles1Hidden(ev.side === 'B' ? 2 : 1))){ const el = w2CellEl(ev.pid, ev.slot) || boardCardEl((tiles1UnitAt(ev.pid, ev.slot) || {}).uid); if(el && fxAtLeast('low')) floatText(el, EQ_FLOOR_ICON[ev.kind] || '⚠️', 'buff'); zoneFx('lay', ev.kind, el, ev); try{ if(!coachSeen.has('zone-' + ev.kind)) markCoachSeen('zone-' + ev.kind); }catch(e){} }
+  else if(ev.type === 'floorSet' && !(ev.hidden && tiles1Hidden(ev.side === 'B' ? 2 : 1))){ const el = w2CellEl(ev.pid, ev.slot) || boardCardEl((tiles1UnitAt(ev.pid, ev.slot) || {}).uid) || boardCardEl(ev.uid); if(el && fxAtLeast('low') && !ZONE_LOOK[ev.kind]) floatText(el, EQ_FLOOR_ICON[ev.kind] || '⚠️', 'buff'); zoneFx('lay', ev.kind, el, ev); try{ if(!coachSeen.has('zone-' + ev.kind)) markCoachSeen('zone-' + ev.kind); }catch(e){} }
   else if(ev.type === 'floorEnd' && ZONE_LOOK[ev.kind] && ev.why !== 'wind') zoneFx('end', ev.kind, w2CellEl(ev.pid, ev.slot) || boardCardEl((tiles1UnitAt(ev.pid, ev.slot) || {}).uid), ev);
   else if(ev.type === 'floorEnd' && ev.why === 'wind'){ const el = w2CellEl(ev.pid, ev.slot) || boardCardEl((tiles1UnitAt(ev.pid, ev.slot) || {}).uid); if(el && fxAtLeast('low')) floatText(el, '🌬️', 'buff'); try{ SoundKit.swipeTone(); }catch(e){} }
 }

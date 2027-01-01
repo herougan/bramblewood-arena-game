@@ -28,6 +28,8 @@ fx=open(f'{ROOT}/.fxcat/fx-src.js').read()
 # text table, so give it a stand-in that returns the English text from bramblewood-texts.js, or the key.
 _texts_js = open(f'{ROOT}/bramblewood-texts.js', encoding='utf-8').read().replace('</script', '<\\/script')
 fx = "if(typeof TX === 'undefined'){ var TX = (function(){ var module; " + _texts_js + "\n; return TX; })(); }\n" + fx
+# 2027-01-01 (TESTDEBT18): the speech bubble asks the translator (_t, FIRSTHOUR2); the lab speaks English: the words as they are, {names} filled in
+fx = "if(typeof _t === 'undefined'){ var _t = (en, vars)=> String(en).replace(/\\{(\\w+)\\}/g, (m, k)=> vars && vars[k] != null ? vars[k] : m); }\n" + fx
 shaders=open(f'{ROOT}/bramblewood-shaders.js').read()
 skillfx=open(f'{ROOT}/bramblewood-skillfx.js').read()
 # 2026-10-14: procedural damage, Cards of old and the GSAP experiments (ProcFX), loaded like SkillFX

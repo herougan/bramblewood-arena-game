@@ -5,6 +5,7 @@
 // melee skill hits (Cleave, prongs, Pounce, Ambush, Counterattack, a Parasite's feed), Thorns answering a melee skill hit, Fletcher on every
 // ranged shot (a Cinder, not only arrows), ranged swings (Reach) under Canopy Cover, texts and translations, docs.
 'use strict';
+require('./lib/built-page.js'); // 2027-01-01 (TESTDEBT18): run by hand it also reads the scripts index.html names (tests/run.js loads this itself)
 const H = require('./lib/harness.js');
 const E = H.Engine;
 const fs = require('fs'), path = require('path');
