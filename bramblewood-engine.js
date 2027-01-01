@@ -8297,6 +8297,16 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(!CARD_DEFS[id]) CARD_DEFS[id] = derivedDefs[id] = Object.assign({}, base, {id, name: (CARD_DEFS[root] || base).name + ' Crystal', attack:0, health:n, wait:0, cost:0,
       derivedFrom: root, crystalOf: root, token:true, archetypes:['Structure'], species:[], effects:{}});
     return id; }
+  // Curse of Lupus (EXLUPUS1, 2027-01-01, owner 01-01 21:25 "creature turns into 5/10 wolf on death"): the cursed unit's death turns its body into the wolf, in its own slot, none of its
+  // skills kept. It turned, so it leaves no card in the graveyard and nothing else returns in its place (no Revive, Immortal, Hydra, Meiosis, Relic, crystal), and the wolf carries no curse: once.
+  // effects.lupus: true, or N, a blood debt: when that wolf dies, its owner's bramble pays N (as Penance: never below 1, never in place of a blow).
+  const LUPUS = {atk:5, hp:10, look:'lone-grey-wolf'};
+  function lupusDefOf(v){ const debt = v === true ? 0 : Math.max(0, Number(v) || 0), id = 'lupus-wolf' + (debt ? '~' + debt : '');
+    if(!CARD_DEFS[id]) CARD_DEFS[id] = Object.assign({}, CARD_DEFS[LUPUS.look] || {}, {id, name:'Lupus', attack:LUPUS.atk, health:LUPUS.hp, wait:0, cost:0, stoneCost:0, metalCost:0, uraniumCost:0, graceCost:0, devilryCost:0, rarity:'rare',
+      levelStats:undefined, levelBonus:undefined, levelSkills:undefined, derivedFrom:undefined, token:true, lupusOf:true, lupusDebt:debt, effects:{}});
+    derivedDefs[id] = CARD_DEFS[id]; return id; }
+  function lupusDebtPaid(pl, side, card, cdef, stats, events){ const n = cdef.lupusDebt, paid = n > 0 ? payFromCastle(pl, n) : 0;
+    if(n > 0 && recordEvents && events) events.push({type:'penance', lupus:true, side, uid:card.uid, defId:card.defId, amount:n, dmg:paid}); }
   // Nova N: a burst of magic as it dies: every enemy unit takes N.
   function novaBurst(players, sideOf, pid, card, n, stats, events){
     const foes = liveFoesOf(players[otherId(pid)]).filter(c=> !relictOf(c)); // ENG24: a field-wide burst passes a Relict by
@@ -11964,6 +11974,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         });
       }
       const nulled = !!card.nullified; // Nullify (2026-10-14): its own death effects don't happen
+      const turned = !!(cdef.effects && cdef.effects.lupus && !nulled && !rv && !card.cageOf); // Curse of Lupus (EXLUPUS1); an Undead unit turns at its last death
+      if(turned){ spawns.push({pl, side, res, slot:card.slot, near:card.slot, fromUid:card.uid, defId:lupusDefOf(cdef.effects.lupus), count:1, kind:'lupus'}); ensureStat(stats, mySide, card.defId).spawnedTokens += 1; }
+      if(cdef.lupusDebt && !nulled) lupusDebtPaid(pl, mySide, card, cdef, stats, events);
       // Bounty tile (ZONES1): the side whose unit struck the killing blow gets N Gold. Poison, the weather and its own side pay nobody; a Relic is worth nothing.
       { const f = res ? null : floorAt(pl.id, card.slot), fs = sideOf(otherId(pl.id)); if(f && f.kind === 'bounty' && credit && !cdef.relicOf && [...credit].some(k=> k.split('|')[0] === fs)){
           const kp = players[otherId(pl.id)], gold = resourceInFight(players, kp.id, 'gold').use, n = gold ? addGold(kp, f.n) : addLumber(kp, f.n); // ZONES2 (2027-01-01): Lumber, as Bounty N pays, unless that side has a use for Gold (Barter, Gilded ...)
@@ -11993,7 +12006,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       // above — a live removal tagged to land in the Removal Zone instead of the graveyard, same
       // decision this card's own On-Death-exile would make, just triggered by someone else's turn.
       const zoneEntry = {defId: card.evoStack ? evoStackId(card.defId) : card.defId}; if(card.rememberSpent) zoneEntry.rememberSpent = true; /* ENG20-1 */ if(rv) rv.entry = zoneEntry; /* + an evolute goes as its printed card (EV, 2026-10-21) */ // Revive (2026-10-19): the entry it is taken back out of
-      if(card.undeadToken && !rv){ deathEv.token = true; } // ENG9 (2026-10-26): an Undead unit back as a token leaves no card behind
+      if(turned || (card.undeadToken && !rv)){ deathEv.token = true; if(turned) deathEv.turned = true; } // ENG9 (2026-10-26): an Undead unit back as a token leaves no card behind
       else if(hasExileOnDeath || card.hasRemovalCounter || card.forceExileZone){
         pl.exile.push(zoneEntry); pl.echoes = (pl.echoes||0) + 1;
         if(!rv) deathEv.exiled = true; // 2026-10-15 (log only): it goes to the Removal Zone, not the graveyard
@@ -12008,25 +12021,25 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           const zi = pl.graveyard.lastIndexOf(zoneEntry); if(zi >= 0) pl.graveyard.splice(zi, 1);
           pl.hand.push({uid:uidCounter++, defId: (CARD_DEFS[zoneEntry.defId] && CARD_DEFS[zoneEntry.defId].derivedFrom) || zoneEntry.defId, boonBack:true}); deathEv.burrowed = true; boonFire(card, 'burrow', events); }
       }
-      if(card.evoStack && !rv && !card.undeadToken) evoStackToZone(pl, card, (hasExileOnDeath || card.hasRemovalCounter || card.forceExileZone) ? pl.exile : pl.graveyard); // Package EV (2026-10-21): the whole stack goes with it (a reviving one keeps it)
+      if(card.evoStack && !rv && !card.undeadToken && !turned) evoStackToZone(pl, card, (hasExileOnDeath || card.hasRemovalCounter || card.forceExileZone) ? pl.exile : pl.graveyard); // Package EV (2026-10-21): the whole stack goes with it (a reviving one keeps it)
       if(card.parasite && !rv){ eq2DropQ.push({nc: card.parasite, slot: card.slot, hostUid: card.uid}); card.parasite = null; } // EQ2 (2026-10-24): its parasite lets go
       if(card.equipment && !rv) eqDrop(pl, card, sideOf, events); // its equipment stays in the slot (EQ, 2026-10-19; was: falls with it, 2026-10-11); a reviving unit keeps it (2026-10-19)
       if(cdef.effects && cdef.effects.landslide && !nulled) fireLandslide(players, sideOf, pl.id, card, Number(cdef.effects.landslide === true ? 1 : cdef.effects.landslide)||1, stats, events);
       // Nova N and Crystallise N (2026-10-16): a burst of magic at every enemy unit; a 0/N crystal left in its slot.
       if(cdef.effects && cdef.effects.nova && !nulled) novaBurst(players, sideOf, pl.id, card, w2N(cdef, 'nova'), stats, events);
-      if(cdef.effects && cdef.effects.crystallise && !nulled && !card.cageOf && !rv){ const cn = w2N(cdef, 'crystallise'); if(cn > 0) spawns.push({pl, side, res, src:card, slot:card.slot, near:card.slot, fromUid:card.uid, defId:crystalDefOf(card.defId, cn), count:1, kind:'crystal'}); } // + a middle / back row (2026-10-19, RR) // not on a Revive death (2026-10-19)
+      if(cdef.effects && cdef.effects.crystallise && !nulled && !card.cageOf && !rv && !turned){ const cn = w2N(cdef, 'crystallise'); if(cn > 0) spawns.push({pl, side, res, src:card, slot:card.slot, near:card.slot, fromUid:card.uid, defId:crystalDefOf(card.defId, cn), count:1, kind:'crystal'}); } // + a middle / back row (2026-10-19, RR) // not on a Revive death (2026-10-19)
       if(card.curse > 0 && !nulled) curseBurst(players, sideOf, pl.id, card, stats, events); // ZONES1
       // Relic (2026-10-19, package E): an Ecclesia card leaves its 1/1 ghost in its slot (relicDefOf). Its Prayer tokens are not passed on.
-      if(cdef.effects && cdef.effects.relic && !nulled && !card.cageOf && !card.sacrificed && !rv) relics.push({pl, side, res, src:card, slot:card.slot, fromUid:card.uid, defId:relicDefOf(card.defId)}); // + a middle / back row (2026-10-19, RR)
+      if(cdef.effects && cdef.effects.relic && !nulled && !card.cageOf && !card.sacrificed && !rv && !turned) relics.push({pl, side, res, src:card, slot:card.slot, fromUid:card.uid, defId:relicDefOf(card.defId)}); // + a middle / back row (2026-10-19, RR)
       // who:'killer' (2026-10-14, user: "On Death: Attacking unit gets 5 Poison. - it's as if it got ingested!"): the unit whose hit
       // killed it, if it still stands; nothing when it died some other way (poison, bleed, the weather...).
       const killerCard = card.killedBy != null ? [p1, p2].map(p=> rowsUnitsOf(p).find(x=> x.uid === card.killedBy && x.hp > 0)).find(Boolean) || null : null; // + the middle / back rows (2026-10-19, TS)
       if(!nulled) runCustomTriggers(players, sideOf, pl.id, card, cdef, 'onDeath', stats, events, {killerCard});
       if(!nulled) revengeStrike(players, sideOf, pl.id, card, killerCard, stats, events, killCredit); // NOTES1 (2027-01-01)
       // Meiosis N (2026-10-14): it splits in two once the board has cleared its dead (see the splits pass below)
-      if(!nulled && meiosisOf(cdef) > 0 && !card.cageOf && !rv) splits.push({pl, side, slot:card.slot, card, res}); // + a middle / back row (2026-10-19, RR)
+      if(!nulled && meiosisOf(cdef) > 0 && !card.cageOf && !rv && !turned) splits.push({pl, side, slot:card.slot, card, res}); // + a middle / back row (2026-10-19, RR)
       // Immortal / Hydra (ENG25, 2026-11-05): their copies come once the board has cleared its dead (the passes below)
-      if(!nulled && !card.cageOf && !rv && !card.sacrificed && cdef.effects){ const bid = card._condBase || card.defId;
+      if(!nulled && !card.cageOf && !rv && !turned && !card.sacrificed && cdef.effects){ const bid = card._condBase || card.defId;
         if(cdef.effects.immortal && card.immortalRound !== turnNo) eng25Deaths.push({kind:'immortal', pl, side, slot:card.slot, card, res, defId: bid});
         if(cdef.effects.hydra && (Number((CARD_DEFS[bid] || cdef).health) || 0) > 1) eng25Deaths.push({kind:'hydra', pl, side, slot:card.slot, card, res, defId: bid}); }
       // On Ally Die (2026-09-16): distinct from On Death (self-only) — fires on every OTHER

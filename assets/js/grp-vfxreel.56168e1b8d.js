@@ -3922,6 +3922,8 @@ R({id:'sk-nova', stage:'board', inGameHook:HOOK + 'nova (on death) → SkillFX.n
   {key:'A', label:'A violet ring bursts; orbs strike every enemy unit', play:ctx=>{ const fs = foe(ctx); S().nova(mine(ctx)[1], fs, {onEachImpact:el=> ctx.float(el, '-3', '')}); return ctx.wait(1200); }}]});
 R({id:'sk-crystallise', stage:'board', inGameHook:HOOK + 'spawn {kind crystal} → SkillFX.crystalForm; the crystal keeps the .is-crystal tint', variants:[
   {key:'A', label:'Shards gather and the crystal forms', play:ctx=>{ const t = mine(ctx)[1]; css(); bc(t).classList.add('is-crystal'); S().crystalForm(t); return ctx.wait(1500).then(()=> bc(t).classList.remove('is-crystal')); }}]});
+R({id:'sk-lupus', stage:'board', inGameHook:HOOK + 'spawn {kind lupus} (the Expedition\'s Curse of Lupus, EXLUPUS1 2027-01-01) → SkillFX.lupusTurn; the recorded wolf howls', variants:[
+  {key:'A', label:'A full moon climbs, three claws, fur, the wolf lands', play:ctx=>{ const t = mine(ctx)[1]; css(); ctx.sound('moonHowl'); S().lupusTurn(t); return ctx.wait(1400); }}]});
 R({id:'sk-cure', stage:'board', inGameHook:HOOK + 'statusFx cure → SkillFX.cure', variants:[
   {key:'A', label:'A 💊 pops, sparkles lift the sickness', play:ctx=>{ const t = mine(ctx)[0]; ctx.float(t, '💊 Cured 2', 'heal'); ctx.sound('cleanseTone'); S().cure(t); return ctx.wait(1000); }}]});
 R({id:'sk-taunt', stage:'board', inGameHook:HOOK + 'statusFx taunted → SkillFX.tauntCall', variants:[

@@ -10,6 +10,18 @@
 - **Card matrix:** 0 failures. With the old cards on the new rules nothing changes at all; with the new cards 369 results move, all through these seven (golden file updated).
 - **Refers to:** (a) Hearthstone (a last word goes off from the place of the dead) · (b) Anticipation (Disney's twelve principles); error prevention (Nielsen): the card says it will die before you play it.
 - **Code:** the NOTES1 block in `bramblewood-engine.js`; `FX.V.lastBlow`; `tools/notes1_cards_2027_01_01.py`. Test: `tests/notes1-2027-01-01.js`. Design: `docs/design/notes1-2027-01-01.md`. Pictures: `docs/screens/notes1/`.
+## 2027-01-01 Package EXLUPUS1: the Curse of Lupus, and more luck in the Expedition (owner 21:25: "Randomness is key", "creature turns into 5/10 wolf on death")
+- **The Curse of Lupus, a new power in Rivals and the Wilds.** Pick a creature. When it dies, a 5/10 wolf stands in its place, once a match. You choose the price: your bramble pays 8 Health when the wolf falls, or the creature gets thinner, or another card feeds the pack. A full moon climbs, three claws tear it open, and the wolf howls (a real one).
+- **Who is cursed shows** on the card, in the army and on the board. Nothing brings the body back twice: no Revive, no second wolf.
+- **Every match in Rivals has its own sky:** rain that heals, hail, frost, a full moon and more, the same for both sides. A wheel turns to it on the map, and the map shows the next ones, so you can buy for it.
+- **Something waits on the road** in one round of three: a packman, bees, an old oak, a toll otter, a spring, or a stray that trots after you. Both answers say exactly what they give.
+- **A wild find in every Rivals Shop,** in green: a card or an artefact you should not see yet, or a bargain for 1 Shell.
+- **All luck comes before your choice.** No roll decides a fight. A run already begun goes on by its old rules.
+- **Fixed:** the bots' tries inside a power could lower the real Shop's prices (theirs only).
+- **Balance:** matches won stay within 1 point for plain, good and strong bots in Rivals; the Wilds' wins within 2. The spread of results did not grow (bigger luck did not do it either; the design says why).
+- **Refers to:** (a) Slay the Spire (events with both answers named), Backpack Battles (the good you should not have yet), Inscryption (a card that turns before your eyes) · (b) input randomness before output randomness; visibility of system status (Nielsen); anticipation and follow-through (Disney).
+- **Code:** `effects.lupus` in `bramblewood-engine.js`; `SKIES`, `ROAD`, `wildGood`, the `moon` power in `bramblewood-rogue.js`; `SkillFX.lupusTurn`. Test: `tests/exlupus1-2027-01-01.js`. Design: `docs/design/exlupus1-2027-01-01.md`. Knowledge: `docs/knowledge/chance.md`. 38 texts in 12 languages (Tagalog, Tamil, Japanese, Korean: drafts). Decisions EXLUPUS1-1 to -4. Pictures: `docs/design/exlupus1/`.
+
 ## 2027-01-01 Package FORGE3: the anvil lights when a card is chosen; the Nest says what is growing
 - **Players, Forge:** with no card the anvil is dark and asks "Pick a card". Choose one and it glows, with the card lying on it, the level ("Lv 1 → 2"), Attack and Health before and after, and one gold button with the price, above the fold at 390 and 360. A level that changes no number says when the next one does. Copies, level pips and the level table sit below the button.
 - **Players, Forge page:** the locked tab is readable, German and Tamil tab names no longer overlap, the Forge's own upgrade is one light line, and the time-of-day tint stays outdoors.

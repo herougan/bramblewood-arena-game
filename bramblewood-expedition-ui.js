@@ -3,8 +3,8 @@
 // ROGUE2_UI:BEGIN (2026-12-16, package ROGUE5): the Expedition's screens on the run model; every change goes through expeditionUpdate, so the save is written after each stop.
 // The screen follows the saved run (a reload or a cloud merge lands on the same one); expView only holds the pages that are not the run's own.
 function expKindText(k){ return k === 'fight' ? TX('ui.ex-k-fight') : k === 'elite' ? TX('ui.ex-k-elite') : k === 'event' ? TX('ui.ex-k-event') : k === 'peddler' ? TX('ui.ex-k-peddler') : k === 'camp' ? TX('ui.ex-k-camp') : k === 'rival' ? TX('ui.ex-rival')
-  : k === 'lab' ? TX('ui.ex-k-lab') : k === 'forge' ? TX('ui.ex-k-forge') : k === 'altar' ? TX('ui.ex-k-altar') : k === 'temple' ? TX('ui.ex-k-temple') : TX('ui.ex-k-boss'); }
-const EXP_ICON = {fight:'⚔️', elite:'💀', event:'❓', peddler:'🛒', camp:'🔥', boss:'👑', rival:'⚔️', lab:'🧪', forge:'⚒️', altar:'🕯️', temple:'🏛️'}; // ROGUE7 (2026-12-23): + the activities
+  : k === 'lab' ? TX('ui.ex-k-lab') : k === 'forge' ? TX('ui.ex-k-forge') : k === 'altar' ? TX('ui.ex-k-altar') : k === 'temple' ? TX('ui.ex-k-temple') : k === 'moon' ? TX('ui.ex-k-moon') : TX('ui.ex-k-boss'); }
+const EXP_ICON = {fight:'⚔️', elite:'💀', event:'❓', peddler:'🛒', camp:'🔥', boss:'👑', rival:'⚔️', lab:'🧪', forge:'⚒️', altar:'🕯️', temple:'🏛️', moon:'🐺'}; // ROGUE7 (2026-12-23): + the activities
 function expBoonText(b){ return b === 'hearty' ? TX('ui.ex-b-hearty') : b === 'armor' ? TX('ui.ex-b-armor') : b === 'thorns' ? TX('ui.ex-b-thorns') : b === 'flying' ? TX('ui.ex-b-flying') : TX('ui.ex-b-poison'); }
 function expShapeText(k){ return k === 'lean' ? [TX('ui.ex-s-lean'), TX('ui.ex-s-lean-d')] : k === 'trim' ? [TX('ui.ex-s-trim'), TX('ui.ex-s-trim-d')] : k === 'twin' ? [TX('ui.ex-s-twin'), TX('ui.ex-s-twin-d')] : [TX('ui.ex-s-prime'), TX('ui.ex-s-prime-d')]; }
 // ROGUE7 (2026-12-23, OWNER1223-ROGUE2): an artefact's look: icon, name, its effect lines (one TX text each, so each translates), rarity and tier.
@@ -44,13 +44,13 @@ function expArtLine(id, attrs, extra){ const a = expRelicInfo(id);
   return `<button type="button" class="ex-line ex-art" ${expRarityStyle(a.r)} ${attrs || ''}>${expSeal(a)}<span><b>${escapeHtml(a.name)}</b><span class="ex-s ex-rar">${escapeHtml(rarityLabelOf(a.r))} · ${escapeHtml(TX('ui.ex-tier', {n: a.t}))}</span>${expArtLines(a.lines)}${extra || ''}</span></button>`; }
 // FIELDKINDS1 rows for the run's fields in a fight (icon and card colour; words: TX ui.fk-ex<Kind>-name / ui.fk-ex<Kind>)
 try{ Object.assign(FIELD_KIND_LOOK, {exMend:['💚', 'forest'], exHardy:['🌱', 'meadow'], exArmour:['🛡️', 'alpine'], exTithe:['💰', 'forest'], exGuards:['🛡️', 'alpine'], exRaptors:['🦅', 'alpine'],
-  exChill:['🥶', 'tundra'], exSting:['🌿', 'swamp'], exWetFoe:['💧', 'water']}); }catch(e){}
-function expThumb(id, defs, o){ const d = defs[id] || {}; o = o || {}; // o.pop: the id the card pop reads (EXPASYNC5L: a v 4 card's Level 10 copy)
-  return `<${o.tag || 'span'} class="ex-th${o.sel ? ' sel' : ''}" ${o.attrs || ''}${o.pop ? ` data-defid="${escapeAttr(o.pop)}"` : ''} aria-label="${escapeAttr((d.name || id) + (o.n > 1 ? ' ×' + o.n : '') + (o.lv ? ' ' + TX('ui.ex-lv', {n: o.lv}) : ''))}"><i style="background-image:url('${escapeAttr(d.art || '')}')"></i>${o.n > 1 ? `<b>×${o.n}</b>` : ''}${o.lv ? `<em>${o.lv}</em>` : ''}<u>${escapeHtml(d.name || id)}</u></${o.tag || 'span'}>`; }
+  skyRain:['🌧️', 'water'], skyHail:['🌨️', 'tundra'], skySpring:['🌱', 'meadow'], skyFrost:['❄️', 'tundra'], exChill:['🥶', 'tundra'], exSting:['🌿', 'swamp'], exWetFoe:['💧', 'water']}); }catch(e){}
+function expThumb(id, defs, o){ const d = defs[id] || {}; o = o || {}; const wolf = o.pop && ((getCardDefs()[o.pop] || {}).effects || {}).lupus; /* EXLUPUS1: a cursed creature shows it in every army */ // o.pop: the id the card pop reads (EXPASYNC5L: a v 4 card's Level 10 copy)
+  return `<${o.tag || 'span'} class="ex-th${o.sel ? ' sel' : ''}" ${o.attrs || ''}${o.pop ? ` data-defid="${escapeAttr(o.pop)}"` : ''} aria-label="${escapeAttr((d.name || id) + (o.n > 1 ? ' ×' + o.n : '') + (o.lv ? ' ' + TX('ui.ex-lv', {n: o.lv}) : ''))}"><i style="background-image:url('${escapeAttr(d.art || '')}')"></i>${o.n > 1 ? `<b>×${o.n}</b>` : ''}${o.lv ? `<em>${o.lv}</em>` : ''}${wolf ? '<s class="ex-wolf" aria-hidden="true">🐺</s>' : ''}<u>${escapeHtml(d.name || id)}</u></${o.tag || 'span'}>`; }
 function expArmyHTML(run, defs, sel){ return `<div class="ex-thumbs">${Object.keys(run.army).sort().map(id=> expThumb(id, defs, {n: run.army[id], lv: run.levels[id], tag: sel ? 'button' : 'span', attrs: sel ? `type="button" data-ex="selcard" data-v="${escapeAttr(id)}"` : '', sel: sel && expSelect.ids.includes(id)})).join('')}</div>`; }
 // 2026-12-25 (package EXSHELL1): the Expedition's shell: its own header (back, the way to the main game, your profile), a painting behind every screen and a host on the activities.
-const EXP_SCENE = {front: 'marena', leader: 'mdg', start: 'mtg', fight: 'marena', boss: 'm11', steps: 'm1', camp: 'cards/fire-salamander', shop: 'cards/riverside-peddler', way: 'mh', lab: 'mz', altar: 'fields/leylines', temple: 'm2-2' /* EXLOOK2 (2026-12-30): the pictures LABDOD1-ART-1 settled */, event: 'm1', map: 'mh', ten: 'm21', won: 'm21', end: 'mbs', history: 'mc', tree: 'mu', unlocks: 'mv', profile: 'my-2', card: 'my-2'};
-const EXP_HOST = {lab: 'newt-doctor', forge: 'ore-smelter-mole', altar: 'mire-witch-heron', camp: 'fire-salamander', shop: 'riverside-peddler', temple: 'ford-giant-salamander'};
+const EXP_SCENE = {front: 'marena', leader: 'mdg', start: 'mtg', fight: 'marena', boss: 'm11', steps: 'm1', camp: 'cards/fire-salamander', shop: 'cards/riverside-peddler', way: 'mh', lab: 'mz', altar: 'fields/leylines', moon: 'cards/full-moon', temple: 'm2-2' /* EXLOOK2 (2026-12-30): the pictures LABDOD1-ART-1 settled */, event: 'm1', map: 'mh', ten: 'm21', won: 'm21', end: 'mbs', history: 'mc', tree: 'mu', unlocks: 'mv', profile: 'my-2', card: 'my-2'};
+const EXP_HOST = {lab: 'newt-doctor', forge: 'ore-smelter-mole', altar: 'mire-witch-heron', camp: 'fire-salamander', shop: 'riverside-peddler', temple: 'ford-giant-salamander', moon: 'alpha-howler'};
 const expSceneUrl = k=>{ const f = EXP_SCENE[k] || 'marena'; return k === 'forge' ? 'var(--forge-art)' : `url(${artUrl(f.includes('/') ? f : 'battlefields/' + f)})`; };
 function expSceneSet(k){ document.body.style.setProperty('--ex-dim', ['tree', 'unlocks', 'profile', 'card', 'history', 'end', 'won', 'ten'].includes(k) ? '.6' : '0'); // pages of words need a quieter painting (EXLOOK2: the run's end too, its cream words stood on pale sky)
   document.body.style.setProperty('--ex-art', expSceneUrl(k)); }
@@ -93,15 +93,15 @@ function expGoodHTML(run, it){
   if(it.t === 'card') body = `<button ${attrs} class="ex-offer" aria-label="${escapeAttr(((defs[it.id] || {}).name || it.id) + ', ' + it.price)}">${cardTileHTML(expV4Def(it.id, run), {inPlay: true})}</button>`;
   else if(it.t === 'relic'){ const r = expRelicInfo(it.id); body = `<button ${attrs} class="ex-offer ex-text ex-art" ${expRarityStyle(r.r)}>${expSeal(r)}<span class="ex-s ex-boon">${escapeHtml(r.name)}</span>${expArtLines(r.lines)}</button>`; }
   else body = `<button ${attrs} class="ex-offer ex-text">${expThumb(it.o.card, defs, {pop: expV4Id(it.o.card, run)})}<span class="ex-s ex-boon">✨ ${escapeHtml(expBoonText(it.o.b))}</span></button>`;
-  return `<div class="ex7-good${it.t === 'card' ? '' : ' wide'}${it.sold ? ' sold' : ''}">${body}<div class="ex7-under">${price}${it.sold ? '' : `<button type="button" class="ex7-hold" data-ex="hold" data-v="${it.i}" aria-pressed="${!!it.held}" aria-label="${escapeAttr(TX(it.held ? 'ui.exs-held' : 'ui.exs-hold'))}" title="${escapeAttr(TX(it.held ? 'ui.exs-held' : 'ui.exs-hold'))}">📌</button>`}</div>${why ? `<span class="ex-s ex7-why">${escapeHtml(why)}</span>` : ''}</div>`;
+  return `<div class="ex7-good${it.t === 'card' ? '' : ' wide'}${it.wild ? ' wild' : ''}${it.sold ? ' sold' : ''}">${it.wild ? `<b class="ex-wildtag">${escapeHtml(TX('ui.exr-wild'))}</b>` : ''}${body}<div class="ex7-under">${price}${it.sold ? '' : `<button type="button" class="ex7-hold" data-ex="hold" data-v="${it.i}" aria-pressed="${!!it.held}" aria-label="${escapeAttr(TX(it.held ? 'ui.exs-held' : 'ui.exs-hold'))}" title="${escapeAttr(TX(it.held ? 'ui.exs-held' : 'ui.exs-hold'))}">📌</button>`}</div>${why ? `<span class="ex-s ex7-why">${escapeHtml(why)}</span>` : ''}</div>`;
 }
 function expShopViewHTML(run){
   const R = BramblewoodRogue, v = R.shopView(expeditionCtx(), run); if(!v) return '';
   const key = [run.id, run.round, run.wins, run.losses, run.draws, run.boss ? 1 : 0].join(':'), drop = key !== expShopSeen && expMoves(); expShopSeen = key;
   const sys = v.sys ? expKindText(v.sys) : '', trim = v.items.find(x=> x.t === 'trim');
   const banner = v.sys && !v.used ? `<button type="button" class="ex7-sys" data-ex="entersys" style="--ex7-art:${escapeAttr(expSceneUrl(v.sys))}">${expHostIcon(v.sys)}<b>${escapeHtml(sys)}</b><span>${escapeHtml(TX('ui.exs-enter'))}</span></button>` : ''; // a run saved in the Shop before EXLOOK2: its system is still to enter
-  return `<div class="ex7-shop${drop ? ' drop' : ''}">${banner || `<h2 class="ex8-h">${escapeHtml(TX('ui.ex-peddler'))} ${expIdle('shop')}</h2>`}
-    <div class="ex7-goods">${v.items.filter(x=> x.t !== 'trim').map(it=> expGoodHTML(run, it)).join('')}</div>
+  return `<div class="ex7-shop${drop ? ' drop' : ''}">${banner || `<h2 class="ex8-h">${escapeHtml(TX('ui.ex-peddler'))} ${expIdle('shop')}</h2>`}${run.pending.next ? '' : expSkyHTML(R.skyAt(run, run.round + 1), true)}
+    <div class="ex7-goods${v.items.some(x=> x.wild) ? ' six' : ''}">${v.items.filter(x=> x.t !== 'trim').map(it=> expGoodHTML(run, it)).join('')}</div>
     <div class="ex-row ex7-tools"><button type="button" class="btn" data-ex="reroll" ${v.reroll.ok ? '' : 'disabled'}><span aria-hidden="true">🔄</span> ${escapeHtml(TX('ui.exs-reroll'))} 🐚 ${v.reroll.price}</button>
       ${trim && !trim.sold ? `<button type="button" class="btn" data-ex="trim" data-v="${trim.i}" ${trim.ok ? '' : 'disabled'}><span aria-hidden="true">✂️</span> ${escapeHtml(TX('ui.ex-s-trim'))} 🐚 ${trim.price}</button>` : ''}</div>
     <button type="button" class="btn primary big ex8-foot" ${R.isWilds(run) ? `data-ex="choose" ${expC({leave: true})}` : 'data-ex="tomap"'}>${escapeHtml(TX('ui.exl-tomap'))}</button></div>`;
@@ -175,19 +175,19 @@ function expStepHTML(run, defs){
   if(s.t === 'relic') return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-art'))}</h2><div class="ex-list">${s.o.map((id, i)=> expArtLine(id, `data-ex="choose" ${expC({pick: i})}`)).join('')}</div></div>`;
   return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-shape'))}</h2><div class="ex-list">${s.o.map((k, i)=>{ const t = expShapeText(k); return `<button type="button" class="ex-line" data-ex="${k === 'lean' ? 'choose' : 'shape'}" data-v="${i}" ${expC({pick: i})} data-k="${k}"><i aria-hidden="true">${({lean: '🪶', trim: '✂️', twin: '👯', prime: '⭐'})[k]}</i><span><b>${escapeHtml(t[0])}</b><span class="ex-s">${escapeHtml(t[1])}</span></span></button>`; }).join('')}</div></div>`;
 }
-function expOutcomeText(o, run){ const out = []; if(o.maxHp) out.push(TX('ui.ex-fx-hp', {n: o.maxHp}));
+function expOutcomeText(o, run){ const out = []; if(o.maxHp) out.push(TX(o.maxHp < 0 ? 'ui.exr-maxless' : 'ui.ex-fx-hp', {n: Math.abs(o.maxHp)})); if(o.rest) out.push(TX(o.rest < 0 ? 'ui.exr-less' : 'ui.ex4-rest-d', {n: Math.abs(o.rest)})); if(o.card) out.push(TX('ui.exr-join', {name: (referenceBaseDefs()[o.card] || {}).name || o.card}));
   if(o.fight) out.push(TX('ui.ex-o-fight')); if(o.shells) out.push(o.shells < 0 ? TX('ui.ex-o-pay', {n: -o.shells}) : TX('ui.ex-o-gain', {n: o.shells})); if(o.hp) out.push(o.hp < 0 ? TX('ui.ex-o-lose', {n: -o.hp}) : TX('ui.ex-o-heal', {n: o.hp}));
   if(o.art){ const id = BramblewoodRogue.eventArt(run); if(id) out.push(TX('ui.ex-op-blessing-d', {name: expRelicInfo(id).name})); } // EXMODES: the one it gives
   return out.length ? out : [TX('ui.ex-o-walk')]; }
 function expEventHTML(run){
-  const R = BramblewoodRogue, id = run.pending.id, e = (R.isWilds(run) ? R.WILD_EVENTS : R.EVENTS).find(x=> x.id === id) || R.EVENTS[0];
-  const story = ['bees', 'oak', 'packman'].includes(id) ? TX('ui.exm-ev-' + id) : id === 'toll' ? TX('ui.ex-ev-toll') : id === 'rival' ? TX('ui.ex-ev-rival') : TX('ui.ex-ev-spring');
-  return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">❓</div><p class="ex-story">${escapeHtml(story)}</p><div class="ex-list">${[e.a, e.b].map((o, i)=> `<button type="button" class="ex-line" data-ex="choose" ${expC({pick: i})} ${run.shells + (o.shells || 0) < 0 ? 'disabled' : ''}><span><b class="exm-bits">${expSpans(expOutcomeText(o, run))}</b></span></button>`).join('')}</div></div>`;
+  const R = BramblewoodRogue, id = run.pending.id, e = R.eventOf(run) || R.EVENTS[0], stray = e.a.card;
+  const story = id === 'stray' ? TX('ui.exr-stray') : ['bees', 'oak', 'packman'].includes(id) ? TX('ui.exm-ev-' + id) : id === 'toll' ? TX('ui.ex-ev-toll') : id === 'rival' ? TX('ui.ex-ev-rival') : TX('ui.ex-ev-spring');
+  return `<div class="panel ex-center${e.next ? ' exr-card' : ''}">${stray ? `<div class="ex-offers">${expTileOf(run, stray, '~ex')}</div>` : `<div class="ex-big" aria-hidden="true">${({bees: '🐝', oak: '🌳', packman: '🎒', toll: '🦦', spring: '💧'})[id] || '❓'}</div>`}<p class="ex-story">${escapeHtml(story)}</p><div class="ex-list">${[e.a, e.b].map((o, i)=> `<button type="button" class="ex-line" data-ex="choose" ${expC({pick: i})} ${R.eventOk(run, o) ? '' : 'disabled'}><span><b class="exm-bits">${expSpans(expOutcomeText(o, run))}</b></span></button>`).join('')}</div></div>`;
 }
 // ROGUE7 (2026-12-23): an activity option as a line: icon, name, what it does (the Altar's way or the Temple's group beside the name); closed when it can't be done now
 const EXP_OPT_ICON = {mutate:'🧬', transmute:'🔄', clone:'👯', splice:'🧷', distil:'⚗️', catalyst:'✨', stimulant:'💉', compress:'🗜️', culture:'🧫', reagent:'🧪', stabilise:'⚓',
   temper:'🔥', hone:'🪨', reinforce:'🧱', sharpen:'📐', tech:'⚙️', refit:'🔧', strip:'🪛', enhance:'💎', anneal:'⭐', plating:'🛡️', fletch:'🏹', whet:'🔷',
-  blessing:'🌟', anoint:'💠', vigil:'🕯️', grace:'💚', bloodPrice:'🩸', offering:'🎁', tithe:'🐚', vow:'📜', devour:'🍖', drain:'🥀', essence:'🌫️', meltdown:'🫕', cook:'🍲', kindle:'🪵', drill:'🎖️', tales:'📖'}; // EXRULES1 (2026-12-25): + the v 4 Campfire's Drill and Tales
+  blessing:'🌟', anoint:'💠', vigil:'🕯️', grace:'💚', bloodPrice:'🩸', offering:'🎁', tithe:'🐚', vow:'📜', devour:'🍖', drain:'🥀', essence:'🌫️', meltdown:'🫕', cook:'🍲', kindle:'🪵', drill:'🎖️', tales:'📖', lupusDebt:'🩸', lupusGaunt:'🦴', lupusPrey:'🍖'}; // EXRULES1 (2026-12-25): + the v 4 Campfire's Drill and Tales
 function expOptText(run, o){
   if(o.id === 'rest') return {name: TX('ui.ex-rest'), lines: [BramblewoodRogue.isWilds(run) ? TX('ui.ex-heal', {n: Math.min(run.maxHp - run.hp, BramblewoodRogue.restHeal(run))}) : expIsV4(run) ? TX('ui.ex4-rest-d', {n: BramblewoodRogue.restFor(run)}) : TX('ui.ex-heal', {n: Math.min(run.maxHp - run.hp, Math.round(run.maxHp * BramblewoodRogue.EX.REST) + BramblewoodRogue.fxSum(run, 'rest'))})], tag: ''};
   if(o.id === 'train') return {name: TX('ui.ex-train'), lines: [TX('ui.ex-train-d', {n: expNeed(run, o)})], tag: ''};
@@ -196,12 +196,12 @@ function expOptText(run, o){
   const gains = {mutate: [o.k, o.v], enhance: [o.k, o.v], stabilise: ['endurance', true], fletch: ['reach', true], anoint: ['shield', X('anoint')]}[id];
   const techSkill = t=> { const m = R.TECH[t] || {}, k = Object.keys(m)[0]; return k ? expSkillText(k, m[k]) : ''; };
   const line = gains ? TX('ui.ex-op-gains-d', {skill: expSkillText(gains[0], gains[1])})
-    : id === 'compress' ? TX('ui.ex-s-lean-d') : id === 'catalyst' ? TX('ui.ex-fx-lvRand', {n: X('catalyst')}) : id === 'plating' ? TX('ui.ex-fx-hp', {n: X('plating')}) : id === 'cook' ? TX('ui.ex-fx-hp', {n: X('cook')})
+    : id === 'lupusDebt' ? TX('ui.sk-lupus-debt', {n: X(id)}) : id === 'compress' ? TX('ui.ex-s-lean-d') : id === 'catalyst' ? TX('ui.ex-fx-lvRand', {n: X('catalyst')}) : id === 'plating' ? TX('ui.ex-fx-hp', {n: X('plating')}) : id === 'cook' ? TX('ui.ex-fx-hp', {n: X('cook')})
     : id === 'grace' ? TX('ui.ex-fx-heal', {n: Math.min(run.maxHp - run.hp, Math.round(run.maxHp * X('grace')))}) : id === 'whet' ? TX('ui.ex-fx-army-a', {who: expWhoText('cheap'), n: 1})
     : id === 'tech' || id === 'refit' ? TX('ui.ex-op-' + id + '-d', {tech: TX('ui.ex-tech-' + o.t), skill: techSkill(o.t)})
     : id === 'culture' ? TX('ui.ex-op-culture-d', {name: (defs[o.card] || {}).name || o.card || ''}) : id === 'meltdown' ? TX('ui.ex-op-meltdown-d', {old: art(o.lose), name: art(o.art)})
     : ['reagent', 'blessing', 'bloodPrice', 'offering'].includes(id) ? TX('ui.ex-op-' + id + '-d', {name: art(o.art), n: X(id) || 0})
-    : ['distil', 'strip', 'tithe', 'drain', 'essence', 'drill', 'reinforce'].includes(id) ? TX('ui.ex-op-' + id + '-d', {n: X(id)}) : TX('ui.ex-op-' + id + '-d'); // EXRULES1: + Drill's +n/+n
+    : ['distil', 'strip', 'tithe', 'drain', 'essence', 'drill', 'reinforce', 'lupusGaunt'].includes(id) ? TX('ui.ex-op-' + id + '-d', {n: X(id)}) : TX('ui.ex-op-' + id + '-d'); // EXRULES1: + Drill's +n/+n
   const lines = [line]; if(id === 'tales' && X('tales')) lines.push(TX('ui.ex-fx-shells', {n: X('tales')})); if(o.art) lines.push(...expRelicInfo(o.art).lines); // the artefact it gives, what that does
   return {name, lines, tag: R.OPT[id] && R.OPT[id].c ? TX('ui.ex-c-' + R.OPT[id].c) : ''};
 }
@@ -231,7 +231,7 @@ function expPowerHTML(run){
     const hp = done && x.o.id !== 'temper' && c.pending ? [expBramble(run), expBramble(c)] : [0, 0];
     stage = `<div class="ex8-stage">${need && ids.length ? `<div class="ex8-cards">${ids.map(id=> expChange(run, done ? c : run, id)).join('<span class="ex8-gap"></span>')}</div>` : `<div class="ex8-big">${icon(x.o)}</div>`}
       <p class="ex8-say">${t.lines.map(l=> `<span>${escapeHtml(l)}</span>`).join('')}${x.o.id === 'drill' ? `<span class="ex-sub">${escapeHtml(TX('ui.exs-next'))}</span>` : ''}${hp[0] !== hp[1] ? `<span class="ex8-hp">🌿 ${hp[0]} → <b>${hp[1]}</b></span>` : ''}</p>
-      ${need ? `${x.o.id === 'devour' ? `<p class="ex-sub">${escapeHtml(TX('ui.ex-devour-hint'))}</p>` : ''}<div class="ex-thumbs">${expTargets(run, x, ids).map(id=> expThumb(id, defs, {n: run.army[id], tag: 'button', sel: ids.includes(id), attrs: `type="button" data-ex="markcard" data-v="${escapeAttr(id)}" aria-pressed="${ids.includes(id)}"`, pop: expIsV4(run) ? expV4Id(id, run) : null})).join('')}</div>` : ''}
+      ${need ? `${x.o.id === 'devour' || x.o.id === 'lupusPrey' ? `<p class="ex-sub">${escapeHtml(TX(x.o.id === 'devour' ? 'ui.ex-devour-hint' : 'ui.exr-prey-hint'))}</p>` : ''}<div class="ex-thumbs">${expTargets(run, x, ids).map(id=> expThumb(id, defs, {n: run.army[id], tag: 'button', sel: ids.includes(id), attrs: `type="button" data-ex="markcard" data-v="${escapeAttr(id)}" aria-pressed="${ids.includes(id)}"`, pop: expIsV4(run) ? expV4Id(id, run) : null})).join('')}</div>` : ''}
       <button type="button" class="btn primary big ex8-foot" data-ex="takeopt" ${full ? '' : 'disabled'}>${escapeHtml(full ? t.name : TX('ui.ex-choose-n', {n: need - ids.length}))}</button></div>`; }
   return `<div class="panel ex-center ex8-power">${expHeroHTML(kind, expKindText(kind), TX('ui.ex-' + kind + '-d') + (camp || kind === 'temple' ? '' : ' ' + TX('ui.exs-run') + '.'))}<div class="ex-list">${opts.map(row).join('')}</div>${stage}
     ${camp ? '' : `<button type="button" class="btn ghost" data-ex="choose" ${expC({leave: true})}>${escapeHtml(TX('ui.ex-walk'))}</button>`}</div>`;
@@ -476,7 +476,7 @@ function expV4FightHTML(run){
   const ids = Object.keys(f.army || {}).sort(), lead = f.leader && defs[f.leader];
   return `<div class="panel ex-center"><div class="ex-hero tall"><h2>${escapeHtml(expFoeName(f))}</h2></div>
     <div class="ex4-vs">${lead ? expThumb(f.leader, defs, {pop: expV4Id(f.leader, expV4Side(f, p.r), '~exf')}) : ''}<span>${escapeHtml(TX('ui.ex4-their-record', {w: f.wins | 0, l: f.losses | 0}))}${Number.isFinite(f.hearts) ? ' · ' : ''}</span>${Number.isFinite(f.hearts) ? expHearts(f.hearts) : ''}</div>
-    ${prize}${ids.length ? `<div class="ex-thumbs ex4-foe">${ids.map(id=> expThumb(id, defs, {n: f.army[id], pop: expV4Id(id, expV4Side(f, p.r), '~exf')})).join('')}</div>` : ''}
+    ${expSkyHTML(p.sky)}${prize}${ids.length ? `<div class="ex-thumbs ex4-foe">${ids.map(id=> expThumb(id, defs, {n: f.army[id], pop: expV4Id(id, expV4Side(f, p.r), '~exf')})).join('')}</div>` : ''}
     ${R.healsNext(run) ? `<p class="ex-sub">${escapeHtml(TX('ui.exs-heart-next'))}</p>` : ''}${btn}</div>`;
 }
 function expV4LastHTML(run){ const e = [...run.log].reverse().find(x=> typeof x === 'string' || (x && x.fight)), c = typeof e === 'string' ? e : e && e.fight; if(!c) return '';
@@ -561,6 +561,13 @@ function expTutMoment4(run, scr){
   const seen = expTutLoad().seen, k = {front: seen['7'] ? 'tree' : '1', leader: '2', start: '3', way: 'way', fight: run && run.pending && run.pending.kind === 'boss' ? '4' : '5', steps: run && run.pending && run.pending.steps && run.pending.steps[0].t === 'card' ? '6' : null, end: '7', camp: 'camp', shop: 'shop', act: seen.event && run && run.pending ? run.pending.a : 'event'}[scr], wk = run && !run.over && BramblewoodRogue.isWilds(run) ? {way: 'wmap', fight: 'wfight', camp: null, event: null}[scr] : undefined; // EXRULES1 (2026-12-25): after the Merge line, each activity's own tip on its first visit; after a first run, the Trail Tree tip on the home
   const say = wk !== undefined ? wk : k; if(say) expTutPlay(say, {hl: say === '5' || say === 'wfight'}); // EXMODES: the Wilds' own two lines in place of the hearts' ones
 }
+// EXLUPUS1 (2027-01-01): a match's sky, one line: its sign, its name, what it does to both sides. On the map a wheel turns to it once a match; the map's rows show the skies ahead.
+const EXP_SKY = {clear: '☁️', rain: '🌧️', hail: '🌨️', sun: '☀️', moon: '🌕', tide: '🌊', spring: '🌱', frost: '❄️'};
+const expSkyText = (k, name)=> TX('ui.fk-sky' + k[0].toUpperCase() + k.slice(1) + (name ? '-name' : '')); // the words the match's own field card uses
+const expSkyHTML = (k, head)=> !EXP_SKY[k] ? '' : `<p class="ex-sky"><i aria-hidden="true">${EXP_SKY[k]}</i><span>${head ? `<small>${escapeHtml(TX('ui.sky-next'))}</small> ` : ''}<b>${escapeHtml(expSkyText(k, 1))}</b> <span>${escapeHtml(expSkyText(k))}</span></span></p>`;
+let expWheelSeen = '';
+function expWheelHTML(run, k){ if(!EXP_SKY[k]) return ''; const ks = Object.keys(EXP_SKY), at = [run.id, BramblewoodRogue.fightRound(run)].join(':'), turn = at !== expWheelSeen && expMoves(); expWheelSeen = at; if(turn) [0, 90, 180, 280, 400, 560, 760].forEach((ms, i)=> setTimeout(()=> expCue('exTally', i), ms));
+  return `<span class="ex-wheelbox"><div class="ex-wheel${turn ? ' turn' : ''}" style="--to:${-45 * ks.indexOf(k)}deg" aria-hidden="true">${ks.map((x, i)=> `<i style="--a:${45 * i}deg">${EXP_SKY[x]}</i>`).join('')}</div></span>`; }
 // EXLOOK2:BEGIN (2026-12-30, owner 12-27 21:45 A7, A10, A11, A12; docs/design/exlook2-2026-12-30.md): the path map, the coin flip, the fanfare, the fades, the settings, the day's quests.
 let expMapOpen = false, expTouch = false, expLastScr = '', expTell = null, expLegendT = 0;
 const expCue = (n, ...a)=>{ try{ if(SoundKit[n]) SoundKit[n](...a); }catch(e){} };
@@ -575,12 +582,13 @@ function expPathHTML(run){
   const high = lv.length * H + 1, Y = i=> high - (i * H + 7.5); let lines = '', nodes = '';
   lv.forEach((b, i)=>{ const a = lv[i - 1]; if(i) a.x.forEach((x1, k1)=> b.x.forEach((x2, k2)=>{ if(b.x.length === 3 && a.x.length === 3 && b.near && Math.abs(k1 - k2) > 1 && !(a.at === k1 && b.go.includes(k2))) return; // EXMODES: on the Wilds a stop leads to its neighbours
         const y1 = Y(i - 1) - 3.9, y2 = Y(i) + (wild ? 5.9 : 5.3), m = (y1 + y2) / 2, on = b.near ? a.at === k1 && (b.at === k2 || (b.go || []).includes(k2)) : b.now; lines += `<path class="${on ? 'now' : ''}" d="M${x1} ${y1}C${x1} ${m} ${x2} ${m} ${x2} ${y2}"/>`; }));
+    if(b.sky) nodes += `<i class="ex-skyrow" style="--y:${Y(i)}" title="${escapeAttr(expSkyText(b.sky, 1) + ': ' + expSkyText(b.sky))}" aria-hidden="true">${EXP_SKY[b.sky]}</i>`;
     b.x.forEach((x, k)=>{ const kind = b.you ? '' : b.ways[k], boss = kind === 'boss', here = b.you || (b.here && b.at === k), who = boss && b.boss && b.boss.lead, name = here ? TX('ui.nv-vs-you') : who ? expFoeName({wild: who}) : expKindText(kind), say = b.you ? '' : who ? TX('ui.c11-' + b.boss.rule) : expStopSay(kind), go = !!b.go && b.go.includes(k), at = `left:${x}%;--y:${Y(i)}`, bare = !here && !who && (boss || !EXP_HOST[kind === 'peddler' ? 'shop' : kind]);
       const pic = `<i style="background-image:${escapeAttr(here ? expPortrait(run.leader) : bare ? 'none' : who ? expPortrait(who) : expStopPic(kind === 'peddler' ? 'shop' : kind))}" aria-hidden="true">${bare ? EXP_ICON[kind] : ''}</i><b>${escapeHtml(name)}</b>`;
       nodes += here ? `<span class="ex8-n you" style="${at}">${pic}</span>` : `<button type="button" class="ex8-n${boss ? ' boss' : ''}${go ? ' go' : ''}${b.near && b.at === k ? ' went' : ''}${x < 40 ? ' l' : x > 60 ? ' r' : ''}" style="${at}" data-ex="stop" data-v="${go ? k : ''}" ${go ? '' : 'aria-disabled="true"'} aria-label="${escapeAttr(name + ': ' + say + (go ? '' : ' (' + TX('ui.exl-ahead') + ')'))}">${pic}<span class="ex8-tip" aria-hidden="true">${escapeHtml(say)}${go ? `<em>${escapeHtml(TX(wild ? 'ui.exm-again' : 'ui.exl-again'))}</em>` : ''}</span></button>`; }); });
-  const top = wild ? R.wildBoss(run) : null;
-  return `<div class="ex8-mapwrap${wild ? ' wild' : ''}"><div class="ex8-maph"><h2>${escapeHtml(wild ? TX('ui.ex-act', {n: run.act}) : TX('ui.exl-choose'))}</h2><p class="ex-sub">${wild ? `👑 <b>${escapeHtml(expFoeName({wild: top.lead}))}</b> · ${escapeHtml(TX('ui.c11-' + top.rule))}` : escapeHtml(TX('ui.exl-choose-d'))}</p></div>
-    <div class="ex8-map" style="--h:${high}"><svg viewBox="0 0 100 ${high}" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>${nodes}${expLegendHTML((wild ? ['fight', 'elite', 'event', 'peddler'] : []).concat(['lab', 'forge', 'altar', 'temple', 'camp', 'boss']), wild)}</div>
+  const top = wild ? R.wildBoss(run) : null, sky = wild ? null : (lv.find(b=> b.b) || {}).sky;
+  return `<div class="ex8-mapwrap${wild ? ' wild' : sky ? ' sky' : ''}"><div class="ex8-maph"><h2>${escapeHtml(wild ? TX('ui.ex-act', {n: run.act}) : TX('ui.exl-choose'))}</h2><p class="ex-sub">${wild ? `👑 <b>${escapeHtml(expFoeName({wild: top.lead}))}</b> · ${escapeHtml(TX('ui.c11-' + top.rule))}` : escapeHtml(TX('ui.exl-choose-d'))}</p>${sky ? `<div class="ex-skyhead">${expWheelHTML(run, sky)}${expSkyHTML(sky, true)}</div>` : ''}</div>
+    <div class="ex8-map" style="--h:${high}"><svg viewBox="0 0 100 ${high}" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>${nodes}${expLegendHTML((wild ? ['fight', 'elite', 'event', 'peddler'] : []).concat(R.sysOf(run), ['boss']), wild)}</div>
     ${run.pending.k === 'shop' ? `<button type="button" class="btn" data-ex="toshop">${escapeHtml(TX('ui.exs-back-shop'))}</button>` : ''}</div>`;
 }
 // EXMODES:BEGIN (2027-01-01, owner 01-01 03:43; docs/design/exmodes-2027-01-01.md): the Wilds on the same pages: its map's rows, its foes' page, its start, the choice of mode, the tallies.
@@ -689,6 +697,7 @@ function expFxOf(k){ return { // functions, not tables: they come with the Exped
   forge: {still: 'forgeStrike', at: [[.2, 'forgeHit', 0, false], [.38, 'forgeHit', 1, false], [.56, 'forgeHit', 2, true]], p: [['#ffd36a', .2, 7, 'spark'], ['#ffb347', .38, 8, 'spark'], ['#fff0b0', .56, 13, 'spark']]},
   altar: {still: 'exLight', at: [[.04, 'exRise'], [.56, 'exLight']], gone: [.3, 'exBurn'], p: [['#fff3c4', .56, 12, 'fall']], ash: ['#ff9a3c', .28, 14, 'rise']},
   camp: {still: 'exFlare', at: [[.3, 'exFlare']], by: {rest: [.52, 'moonHowl'], cook: [.5, 'bubble'], drill: [.62, 'exDrum'], tales: [.5, 'pageTurn']}, p: [['#ffcf5a', .3, 14, 'rise'], ['#ff8a3c', .42, 8, 'rise']]},
+  moon: {still: 'moonHowl', at: [[.04, 'exRise'], [.44].concat(typeof Sound3 !== 'undefined' && Sound3.takes.call_wolf && SoundKit.getVoiceVolume() > 0 ? ['creatureCall', 'wolf'] : ['moonHowl'])] /* the recorded wolf (SOUND5), else the kit's own howl */, p: [['#8fa3c8', .5, 12, 'spark'], ['#4a5470', .54, 9, 'spark']]}, // EXLUPUS1: the full moon climbs behind your card, it shakes, and the wolf it hides looks out
   temple: {still: 'exWave', at: [[.1, 'exWave'], [.58, 'exSeat']], p: [['#d9f0e4', .58, 12, 'splash']]}}[k]; } // EXFX1-FX-END
 function expCuesMake(){ const P = typeof SoundKit !== 'undefined' && SoundKit.prim; if(!P || SoundKit.exDip) return; const {tone, fnoise, sweep} = P; // built from the kit's own parts, behind its gates
   Object.entries({
@@ -714,15 +723,17 @@ function expIdle(k){ return `<span class="ex9life ${k}" aria-hidden="true">${k =
 function expRnd(lo, hi){ return Math.round(lo + Math.random() * (hi - lo)); }
 function expBits(list){ return list.map(([c, at, n, how])=> Array.from({length: n}, (_, i)=>{ const side = i % 2 ? 1 : -1, [x, y, l] = how === 'spark' ? [side * expRnd(50, 150), expRnd(-110, 30), 0] : how === 'rise' ? [expRnd(-24, 24), -expRnd(110, 260), expRnd(-70, 70)] : how === 'fall' ? [expRnd(-10, 10), expRnd(60, 150), expRnd(-80, 80)] : [side * expRnd(24, 110), -expRnd(20, 130), side * 30];
   return `<b class="ex9-p ${how}" style="--c:${c};--dx:${x}px;--dy:${y}px;--l:${l}px;--at:${(at + Math.random() * .06).toFixed(3)};--s:${expRnd(1, 2) * 4}px"></b>`; }).join('')).join(''); }
+const expWolfDef = ()=>{ const b = referenceBaseDefs()['lone-grey-wolf'] || {}; return Object.assign({}, b, {id: 'lupus-wolf', name: 'Lupus', attack: 5, health: 10, wait: 0, cost: 0, effects: {}, levelSkills: undefined, levelStats: undefined, token: true}); }; // as the engine makes it (LUPUS)
 let expSceneEnd = null, expMet = ''; const expPlayed = {};
 function expScene(t, done){ const s = t && t.s, F = s && expFxOf(s.k); if(!F || !expMoves()) return false; if(expSceneEnd) expSceneEnd();
   const {k, o, ids, a, b} = s, own = (r, id)=> r.army[id] | 0, emo = i=> `<i class="ex8-emo">${i}</i>`, joined = Object.keys(b.army).filter(id=> own(b, id) > own(a, id)), n = expPlayed[k] = (expPlayed[k] | 0) + 1, ms = n === 1 ? 1200 : n === 2 ? 950 : 750;
   const stay = ids.filter(id=> own(b, id)), gone = ids.length > stay.length, face = k === 'camp' && a.leader, icon = k === 'temple' && s.fld ? BramblewoodRogue.TEMPLE[s.fld].i : t.icon, tile = (r, id, tag)=> ()=> expTileOf(r, id, tag), me = [face ? tile(a, a.leader) : ()=> emo(icon)];
-  const go = ids.length ? ids.map(id=> tile(a, id, '~exw')) : o.id === 'culture' ? [] : me; // drawn a card at a time after the tap has answered: a weak phone draws one in 20-40 ms
+  const go = k === 'moon' ? [tile(a, ids[ids.length - 1], '~exw')] : ids.length ? ids.map(id=> tile(a, id, '~exw')) : o.id === 'culture' ? [] : me; // drawn a card at a time after the tap has answered: a weak phone draws one in 20-40 ms
   const out = s.art ? [()=> t.pic] : stay.concat(joined.flatMap(id=> Array(own(b, id) - own(a, id)).fill(id))).map(id=> tile(b, id, '~ex'));
   if(!out.length && o.id !== 'kindle') out.push(...(b.shells > a.shells ? [()=> `<span class="ex9-shell">🐚 +${b.shells - a.shells}</span>`] : gone ? [()=> emo(EXP_OPT_ICON[o.id] || '✨')] : me));
+  if(k === 'moon'){ out.length = 0; out.push(()=> cardTileHTML(expWolfDef(), {inPlay: true})); }
   const cards = (l, cls)=> `<div class="${cls} n${l.length}">${l.map((h, i)=> `<span class="ex9-c" style="--i:${l.length > 1 ? i * 2 - 1 : 0}"></span>`).join('')}</div>`;
-  const set = {lab: expProp(6, 'back') + expProp(7, 'front'), forge: expProp(0, 'back') + expProp(8, 'hammer'), altar: expProp(4, 'back') + '<i class="ex9-shaft"></i>', camp: [1, 2, 3].map(c=> expProp(c, 'fire f' + c)).join('') + (o.id === 'rest' ? '<i class="ex9-moon"></i>' : ''), temple: ''}[k];
+  const set = {lab: expProp(6, 'back') + expProp(7, 'front'), forge: expProp(0, 'back') + expProp(8, 'hammer'), altar: expProp(4, 'back') + '<i class="ex9-shaft"></i>', camp: [1, 2, 3].map(c=> expProp(c, 'fire f' + c)).join('') + (o.id === 'rest' ? '<i class="ex9-crescent"></i>' : ''), moon: '<i class="ex9-full"></i>', temple: ''}[k];
   const army = k === 'temple' ? [b.leader].concat(Object.keys(b.army)).filter(Boolean).slice(0, 3) : [];
   const say = ids.length && !s.art && o.id !== 'transmute' ? [t.lines.filter((l, i)=> i < ids.length).join(' + '), ...expOptText(a, o).lines.slice(0, 1), ...t.lines.slice(ids.length)] : t.lines; // the cards, what they got, the bramble
   const ov = document.createElement('div'); ov.className = `ex9 ex9-${k}${gone ? ' gone' : ''} o-${o.id}`; ov.setAttribute('aria-hidden', 'true'); // the next page's line (role status) says it to a reader

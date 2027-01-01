@@ -53,7 +53,7 @@ function setup(ctx, run, opts){
       Bd = {deck: deckOf(sideOf({army: node.deck || {}}), '~boss', ov).deck, leader: null, reserve: (s[2].reserveLeaders || []).map(lead), openingExtra: s[2].openingExtra}; }
     rules = rulesOf(G.fightRules(m.id, node), me, null); if(node.battleMode && node.battleMode !== 'gladiator') mode = node.battleMode; }
   else { foe = sideOf(p.foe, run.round); fmB = R.fightMods(foe); const d = deckOf(foe, '~fo', ov); Bd = {deck: d.deck, leader: d.leader, reserve: d.leader ? [d.leader] : null};
-    const m = roadMap(p.map); rules = rulesOf(m ? G.fightRules(m.id, {key: 'expedition', kind: 'skirmish'}) : {}, me, foe); if(p.foe.rule) rules.bossGimmick = p.foe.rule; }
+    const m = roadMap(p.map); rules = R.skyRules(rulesOf(m ? G.fightRules(m.id, {key: 'expedition', kind: 'skirmish'}) : {}, me, foe), p.sky); /* EXLUPUS1 */ if(p.foe.rule) rules.bossGimmick = p.foe.rule; }
   const hpOf = (fm, other)=> Math.max(1, Math.round((p.hp + (fm.hp || 0)) * (1 - Math.min(R.EX.FOE_HP_CAP, other.foeHp || 0) / 100)));
   const castle = hp=> Object.assign({}, B.CHARACTER_DEFS.castle || {id: 'castle', name: 'Bramble'}, {health: hp, effects: {}});
   return {A, B: Bd, fmA, fmB, me, foe, rules, mode, hqB, node, boss, cpuA: opts.aiA == null ? 2 : opts.aiA, cpuB, hpA: wild ? run.maxHp : hpOf(fmA, fmB), hpNow: wild ? run.hp : null, hpB: wild ? hpOf({}, fmA) : boss ? hpOf(fmB, fmA) : R.aidIn(p.foe, opts.aid, hpOf(fmB, fmA), ov[Bd.leader]), castle,

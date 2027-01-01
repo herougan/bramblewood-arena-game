@@ -2725,3 +2725,7 @@ Owner 2026-12-24 15:49 ("my favourite type of box opening is gilded chest. Excep
 | 💀 A Deadly Injury | the red shard and the number, held for 0.7 s, then the fall | the Injury's thud | `delayForEvent` |
 
 Reduced motion and Effects None: the numbers, the battle log and the sounds stay, nothing flies. Refers to: (a) Hearthstone (a last word goes off from the place of the dead) · (b) Anticipation (Disney's twelve principles).
+## 2027-01-01 EXLUPUS1: the Curse of Lupus ✅
+- **In a match** (`SkillFX.lupusTurn`, event `spawn {kind:'lupus'}`): a full moon climbs out of the slot where the creature fell, three claws tear it from inside, fur flies, the wolf lands with its weight; 0.9 s, 12 elements, all gone after. Sound: the recorded wolf (`creatureCall('wolf')`), else `moonHowl`.
+- **On the power's page** (`expFxOf('moon')`, `.ex9-moon`): the moon climbs behind your card, the card shakes, the wolf it hides looks out. 1.2 s, then 0.95, then 0.75; a tap ends it.
+- **The sky's wheel** (`.ex-wheel`, 0.9 s, once a match) and **the road's card** (`.exr-card`, 0.5 s). Reduced motion and Effects None: still.
