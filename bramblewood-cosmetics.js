@@ -57,6 +57,7 @@
     var match = ITEMS.filter(function(it){ var s = it.source;
       if(ev.kind === 'mapClear' || ev.kind === 'bossFirst' || ev.kind === 'skirmish') return s.kind === ev.kind && it.map === ev.map;
       if(ev.kind === 'achievement') return s.kind === 'achievement' && !!s.achievement && s.achievement === ev.id;
+      if(ev.kind === 'bossNode') return s.kind === 'bossNode' && s.node === ev.node; // 2027-01-02 (BIGBOSS1): one fight, by its id (a side map shares its parent's number)
       if(ev.kind === 'level') return s.kind === 'level' && num(ev.level) >= (s.level || 1e9);
       return false; }).filter(function(it){ return !c.owned[it.id]; });
     if(ev.kind === 'skirmish') match = match.slice(0, 1);
@@ -164,6 +165,7 @@
       if(ctx.bossBeaten && ctx.bossBeaten(n)) got = got.concat(grantEvent({kind: 'bossFirst', map: n}));
       var k = ctx.skirmishWins ? num(ctx.skirmishWins(n)) : 0; for(var i = 0; i < k; i++){ var g = grantEvent({kind: 'skirmish', map: n}); if(!g.length) break; got = got.concat(g); } });
     ITEMS.forEach(function(it){ var a = it.source.achievement; if(it.source.kind === 'achievement' && a && ctx.achievementClaimed && ctx.achievementClaimed(a)) got = got.concat(grantEvent({kind: 'achievement', id: a})); });
+    if(ctx.nodeBeaten) ITEMS.forEach(function(it){ if(it.source.kind === 'bossNode' && ctx.nodeBeaten(it.source.node)) got = got.concat(grantEvent({kind: 'bossNode', node: it.source.node})); }); // BIGBOSS1: older winners
     if(ctx.level) got = got.concat(grantEvent({kind: 'level', level: ctx.level}));
     packMaps().forEach(function(m){ if(ctx.mapCleared && ctx.mapCleared(m)){ var r = openPack(m, rng); if(r && r.fresh) packs.push(r.id); } });
     return {granted: got, packs: packs}; }

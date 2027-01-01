@@ -2254,6 +2254,9 @@ Owner 2026-12-02 21:41 ("do a good chest opening animation. maybe for dungeons r
 | Dungeon reward chest (`chestOpen`) | ✅ | a daily dungeon floor won (in place of the card reveal, before the results); the group dungeon's run (before its rewards window); the cosmetic pack (before the item's card) | the chest drops with a thud, a shake (High) and dust; wobbles 1 + the top item's tier (Common 1 ... Legendary+ 4), the seam glowing brighter in that rarity's colour each time, three leak beams (High); a crouch, then the lid bursts: a flash, turning conic rays, up to 40 pixel sparks; the loot rises out of the mouth one by one (rarest last, bigger pop), a glint, Collect. One keyframe track per element and property over one timeline (translate / rotate / scale / opacity); a tap or Enter skips (finish), a second tap, Esc, Collect or a 2.6 s dwell closes; the page under it is inert. chestThud, chestRattle, chestBurst, lootPop; rareRise (Epic+), unlockChime (Rare+ items) | 1-2 wobbles, still rays, 6 sparks; reduced motion: opened from the start, the loot fades in (opacity only); Effects None: no chest |
 | Chest card names (CHESTNAME1, 2026-12-25) | ✅ | every chest that gives a card (`chestOpen` and `chestSlots`) | under each card: its name on the rarity colour (10 px, 2 lines, black or white ink), a NEW! chip on a first copy; a tap or Tab + Enter opens the card detail over the chest, which then waits for Collect; in slot mode the caption shows with the item's reveal and the grid's columns widen to fit it | captions stay at Low and reduced motion; None: no chest |
 
+| Three taps (OPEN1, 2027-01-02) | ✅ | every chest the game opens (`chest1Play`; `chestOpen({taps: true})`) | the landed chest waits and breathes; tap 1 strains (the lid lifts a notch), tap 2 cracks (light in the wood), tap 3 bursts; wood chips, shake and glow by its tier; left alone it goes on by itself (1.7 s, then 0.5 s a beat); held 0.65 s it opens at once (`holdAnywhere`) | no chips or shake; reduced motion: no taps, opened as before |
+| Cosmetic arrivals (OPEN1, 2027-01-02) | ✅ | every cosmetic won, claimed or bought (`bramblewood-arrive.js`, `BWArrive.show`) | 27 scenes of 1.2 to 2.3 s, one a kind: a decoration drops on your portrait's head, a frame is nailed round a small board, a foil sweeps your favourite card, an emote plays, a title is written on its ribbon; rays and sparks by rarity; transform, opacity, clip-path only, once, no loop | a third of the sparks; None and reduced motion: the finished picture |
+
 ## 2026-12-02 additions (package PERSONAL3): worn card looks (skins, finishes, arrival, farewell, card backs)
 Design: `docs/design/personal1-2026-12-02.md` (PERSONAL3), SKINS1 sections 1-5 (SKINS1-2 a: board tiles flat, a rim pulse on play). Code: `arena_app.js` PERSONAL3 block (`p3TileCls`, `p3WornFinish`, `p3Landed`, `p3Farewell`, `p3Rival`, the live match's `look` message), `bramblewood-fx-v.js` section 11 (`FX.V.cardArrival`, `cardFarewell`), CSS `.p3s-*` / `.p3-rim` / `.p3-sheen` / `.p3b-*` in `arena_template.html`. Lab: `tools/effects-lab/manifest/personal3.js` (key P3); GIF `docs/screens/personal3/`; test `tests/personal3-2026-12-02.js`.
 
@@ -2708,6 +2711,13 @@ Owner 2026-12-24 15:49 ("my favourite type of box opening is gilded chest. Excep
 - ✅ **A leader** (`leaderRing`, 0.35 s; `crownHTML`; `leaderBow` on his row): replaces the soft rings, the flash and the ring in the middle of the field.
 - ✅ **Next turn** (`.vr2-sign`; `handWake`, 45 ms a card): the sign's 0.9 s are as before; a tap ends them.
 
+## 2027-01-02 (package BIGBOSS1): a big boss's painting [one WebGL canvas, one pass, 1.5 or 3.5 s, once a fight]
+`bramblewood-bosssplash.js` (data file `boss-splash`, fetched when his map opens); rows in `BOSS_SPLASH` (`arena_app.js`). Not in the lab (the paintings are too big for it): `docs/design/bigboss1/look.js` draws any moment.
+- ✅ **Depth:** painting + a 6 KB map (`tools/art/boss_splash.py`): near spots move and grow more than far ones. No cut-out layers.
+- ✅ **His own thing** (`look`): `sand`, `snow` (cracks in four steps, then the eyes), `ember` (the lid, lava, embers). Cues bb1Sand, earthquakeTone, bb1Name, tapeRip.
+- ✅ **The tear:** two stiff halves open from the left, then part; the name leaves with the lower one.
+- Low, reduced motion, no WebGL: the painting as a picture. None, or not loaded: BOSSIN2's band, or nothing.
+
 ## 2027-01-01 (package BOSSIN2): the boss's picture drops in, the ground answers [WAAPI transform / opacity; the frame's bend: clip-path on three layers for 0.72 s]
 `bramblewood-fx-v.js` section 21 (`FX.V`). Lab: `manifest/bossin2.js`. Replaces BOSSIN's dark start and its dust film.
 - ✅ **Drop** (`bossDrop`): stretched from 90 ms, lands at 300 ms (`bossLands`), flat, up, down, still at 810 ms; outline, trim and art are cut by one bent path. The band (`translate`) and the name (`scale`) jolt for 0.42 s.
@@ -2744,3 +2754,6 @@ Reduced motion and Effects None: the numbers, the battle log and the sounds stay
 - ✅ **Back from the dead** (`arise`, 0.5 s, its landing by Health): replaces `SkillFX.reviveRise`, and the portal for `spawn {kind:'revive'}`.
 - ✅ **Arrow** (`FX.H.arrowShot`): pixel arrow and bow, size by damage, the flight as one animation on the compositor.
 - Low: every other frame. Reduced motion and None: the numbers, the words and the sounds.
+
+## Castle emotes (MULTI1, 2027-01-02)
+- ✅ **A castle talks** (`castleEmoteShow`, 2.1 s, CSS transform and opacity only, one element a side): the castle nods, a cut-out creature hops out of the gate, acts the emote (wave, bow, jump, shake, tilt, droop) beside a speech bubble, and hops back. Sound `SoundKit.castleEmote` (latch, then the emote's phrase; the rival's a fourth lower). Runs on a tap, never on a hit. Reduced motion and Effects None: it stands there, still.

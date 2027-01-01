@@ -16,8 +16,8 @@ const CARDS = (()=>{ const c = JSON.parse(rd('canonical/cards.json')), a = Array
 const css = rd('arena_template.html'), app = rd('arena_app.js'), fxv = rd('bramblewood-fx-v.js'), cat = id=> C.items().filter(i=> i.category === id);
 
 // ---- the catalogue's card looks have their card, CSS and FX
-ok(cat('card-skin').length === 12 && cat('card-skin').every(i=> CARDS.has(i.card)), 'every skin names a real card: ' + cat('card-skin').filter(i=> !CARDS.has(i.card)).map(i=> i.id).join(', '));
-ok(new Set(cat('card-skin').map(i=> i.card)).size === 12, 'one skin a card (12 cards)');
+ok(cat('card-skin').length === 15 /* 12 + BIGBOSS1's three pictures (2027-01-02) */ && cat('card-skin').every(i=> CARDS.has(i.card)), 'every skin names a real card: ' + cat('card-skin').filter(i=> !CARDS.has(i.card)).map(i=> i.id).join(', '));
+ok(new Set(cat('card-skin').filter(i=> !i.art).map(i=> i.card)).size === 12 && new Set(cat('card-skin').filter(i=> i.art).map(i=> i.card)).size === 3, 'one effect skin a card (12 cards), one picture a big boss (3)');
 ok(cat('card-skin').every(i=> css.includes('.p3s-' + i.fx + ' .p3s-fx')), 'every skin look has its CSS: ' + cat('card-skin').filter(i=> !css.includes('.p3s-' + i.fx + ' .p3s-fx')).map(i=> i.fx).join(', '));
 ok(cat('card-skin').filter(i=> i.tier !== 'S1').every(i=> css.includes('.p3s-move.p3s-' + i.fx)), 'every S2 / S3 look has its loop');
 ok(cat('foil').every(i=> new RegExp('\\.card-tile\\.holo-' + i.finish + ' \\.holo-layer|\\.holo-layer\\{').test(css) && css.includes('.p3f-' + i.finish)), 'every finish has its holo layer and its board rim colour');

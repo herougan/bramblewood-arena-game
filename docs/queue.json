@@ -5217,10 +5217,10 @@
    "agent": "",
    "brief": "/home/claude/briefs/open1.md",
    "log": "docs/design/open1-log-2027-01-02.md",
-   "status": "running",
+   "status": "done",
    "started": "2027-01-02T04:14:37",
-   "updated": "2027-01-02T04:14:37",
-   "last_log_line": "",
+   "updated": "2027-01-02T05:05:52",
+   "last_log_line": "- Plan: bramblewood-arrive.js (rides with FX.V, read after the first screen): one scene per kind of cosmetic, one window (.cos2-reveal kept), a queue, a shelf of everything on a hold.",
    "review": ""
   }
  ]

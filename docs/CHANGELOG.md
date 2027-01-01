@@ -6,11 +6,34 @@
 - **A rival stomps in** from the side with the army behind it. A card you take flies to your army; the one it replaces drops away.
 - **A run begins** with the mode's painting opening over the screen; leaders and starting cards answer your tap; ten wins are counted one by one and stamped.
 - **The run's end** shows the army and artefacts that got you there, and the leader you are nearest to unlocking, with how far.
-- **A quest done in a match** is said on the run's next page; its note lay over Continue.
 - 0.2 to 0.9 s each, a tap goes on at once, off with reduced motion or Effects None. No rule, number or reward changed.
 - **Refers to:** (a) Super Auto Pets (two of a kind become one), Slay the Spire (the walk on the map), Balatro (a number that lands) · (b) anticipation and follow-through (Disney), visibility of system status (Nielsen), goal gradient, peak-end rule.
 - **Code:** the EXANIM1 block in `bramblewood-expedition-ui.js` / `.css`; `tools/rogue/exfilm.js` plays both modes by taps and lists every cut. Test: `tests/exanim1-2027-01-02.js`. Design and the table against six games: `docs/design/exanim1-2027-01-02.md`. Decisions EXANIM1-1, -2.
 
+## 2027-01-02 Package OPEN1: you open the chest, and the prize shows what it is (owner 02:53 "Hows pack opening animations for cosmetics? Chest openings?")
+- **Players, chests:** a chest lands and waits for you. Tap once and it strains, twice and it cracks with light in the wood, a third time and it bursts; a better chest shakes harder. Left alone it opens by itself. Hold anywhere to open it at once. All chests: dungeons, map chests, cosmetic packs.
+- **Players, cosmetics:** each of the 27 kinds arrives its own way: a decoration drops on your portrait's head and he looks up, a board frame is nailed round a small board, a foil sweeps over your favourite card, an emote plays itself, a title is written on a ribbon. **Wear it** puts it on at once.
+- **Everywhere:** first clears, achievements, lucky finds, packs, the Laurel shelf, raid titles and Expedition looks. Most were a line of text, two were nothing at all. More than three at once: one arrives, then a shelf of all (OPEN1-2).
+- Odds, prices and loot are unchanged. Reduced motion and Effects None show the finished picture; a tap ends a scene, a hold shows everything.
+- **Code:** `bramblewood-arrive.js` (read after the first screen, no picture files), `FX.V.chestOpen({taps, handoff})`, `FX.V.holdAnywhere`, `cos2WearNow`. Test `tests/open1-2027-01-02.js`; films and sheets `docs/screens/open1/`.
+- **Refers to:** (a) Clash Royale (the chest you tap) and Pokemon TCG Pocket (the pack in the hand) · (b) the hand does the opening; a reward is shown in use, not as an icon.
+## 2027-01-02 Package BIGBOSS1: the big bosses arrive in a painting (owner 02:42)
+- **The Quicksand Queen (Map 20), the Cave Warlord (Map 40) and the Caldera Wyrm (the Volcano Lair):** as the fight begins, a painting fills the screen. Near and far drift apart, and one thing of its own moves: sand pours off her back; the gold cracks light up outwards from his paw with a low shake, his eyes last, in falling snow; the Wyrm opens an eye, and blinks. The name lands, then the picture tears in two over the board. 3.5 s the first time, 1.5 s after; a tap tears it open at once.
+- **On a phone held upright** the boss and the small otter both stay in sight, the name stands below them.
+- **The same painting** crowns the fight's sheet, stands behind the docked sheet, over the win, and on the map's page in the Codex once the boss is beaten. A tap there plays the arrival again.
+- **A second picture for the boss's card,** won by beating that boss once. Who has beaten him already gets it at the next visit. Worn in the Wardrobe (Skins) or with the button as it is won; rivals see it too. Nothing to buy. Names: The Pit Wakes, Gold Underfoot, Red Moon (suggestions).
+- **Download:** nothing at the start. A map's own painting (154 to 164 KB with its small map) and the script (6 KB sent) come when that map opens. Not there in time, or Effects None: as before.
+- **Calm:** reduced motion shows the painting still; Effects Low pushes in slowly and fades. Under 28 frames a second the picture is drawn with fewer pixels.
+- **Refers to:** (a) Shadow of the Colossus, a small traveller before something huge; Cuphead, the name card before the fight · (b) Disney's staging and anticipation; peak-end rule; "the second time is shorter" (`docs/knowledge/fanfare.md`).
+- **Tests:** `tests/bigboss1-2027-01-02.js`. Films: `docs/screens/bigboss1/`. Knowledge: `docs/knowledge/boss-arrival.md` (titles only).
+## 2027-01-02 Package MULTI1: fight a friend by link, and castles that talk (owner 02:53)
+- **Play a friend:** Arena or Friends, one button, send the link. Your friend taps it, taps Fight, and you are in the same fight. No account, no friend list, no install, also for somebody who has never seen the game (the tutorial waits). In the same room a 6-letter code does it. Cards at Level 1, no rating, no rewards. A newcomer borrows a deck, and then you do too, so it is even. Play again starts the next one.
+- **Castle emotes:** the button on your castle opens a wheel of six: Hello, Well played, Wow, Ha ha, Hmm, Oops. Your leader (or a small creature) hops out of the gate and says it, on both screens, each in their own language. Works in live fights and shared dungeons. Against the computer its castle answers now and then, in its own temper: bosses are proud, others warm, sly or shy.
+- **Manners:** one emote in 3 s (checked on both ends), no laugh after the last blow, no free text. One tap on the bell on the rival's castle mutes it, and that is remembered. Castle emotes Off is in Settings. A worn Wardrobe emote takes its place in the wheel.
+- **Ranked Live speaks:** after 17 s with nobody there it says so, keeps looking and offers a fight now.
+- **Fixed in live fights:** the second player sat at the top of their own screen with their hand below, read Defeat on a win, and often started with an empty hand. Play again after a live fight opened a fight against the computer.
+- **Refers to:** (a) Jackbox (a link or a short code is enough to join), Clash Royale (emotes in a fight, and the mute it first refused) · (b) Tesler's law (the game carries the hard part: deck, name, seat), visibility of system status (Nielsen). Read first: `docs/knowledge/multiplayer.md` (titles only).
+- **Code:** block MULTI1 in `arena_app.js`; `liveFlipSnapshot`. Engine, rewards and database untouched; one SQL proposal, not run. Test: `tests/multi1-2027-01-02.js`. Film, ideas, tap counts: `docs/design/multi1/`. Decisions MULTI1-1 to MULTI1-4.
 ## 2027-01-02 Package ROAD4: Hyena Chorus is a pack of hyenas again
 - **Players, Hyena Chorus (17-2):** four Spotted Hyenas come at you behind a War Panther. The hyena led before and no other stood in the deck. Won 85 to 87% by the Map reference deck on three seeds (was 72 to 78, target 85). Same reward. (ROAD4-1.)
 - **Players, Zebra Stampede (17-1):** two Springboks run with the zebra that leads, in place of two more zebras, so the fight shows one new skill, Revenge. Won 91 to 93% (target 90).

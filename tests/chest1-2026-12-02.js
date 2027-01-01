@@ -132,7 +132,7 @@ const NODES = `(()=>{ const r = document.querySelector('.fxv-chest'); return {op
     const cos = await pg.evaluate(async()=>{ const it = BramblewoodCosmetics.items().find(x=> x.category === 'avatar' && x.rarity === 'rare') || BramblewoodCosmetics.items()[0];
       cos2Reveal({id: it.id, kind:'pack'}); await new Promise(r=> setTimeout(r, 100)); const r = document.querySelector('.fxv-chest');
       const first = {chest: !!r, card: !!document.querySelector('.cos2-reveal'), c: r && r.style.getPropertyValue('--c'), want: rarityStops(it.rarity)[0]};
-      r.dispatchEvent(new PointerEvent('pointerdown', {bubbles:true})); await new Promise(r=> setTimeout(r, 350)); r.dispatchEvent(new PointerEvent('pointerdown', {bubbles:true}));
+      for(let k = 0; k < 3; k++){ r.dispatchEvent(new PointerEvent('pointerdown', {bubbles:true})); window.dispatchEvent(new PointerEvent('pointerup')); await new Promise(r=> setTimeout(r, 60)); } // 2027-01-02 (OPEN1): three taps
       let card = false; for(let i = 0; i < 20 && !card; i++){ await new Promise(r=> setTimeout(r, 100)); card = !!document.querySelector('.cos2-reveal'); }
       const name = card && document.querySelector('.cos2-reveal').textContent.includes(it.name); const ok2 = document.querySelector('.cos2-reveal [data-act="ok"]'); if(ok2) ok2.click();
       return {first, card, name, closed: !document.querySelector('.cos2-reveal')}; });

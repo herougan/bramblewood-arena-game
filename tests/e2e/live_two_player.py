@@ -29,7 +29,9 @@ def check(cond, msg):
 
 STATE_JS = """()=>{ const m=matchState; if(!m) return null;
   const board = pid=> ['left','center','right'].map(s=> m.players[pid].row[s].map(c=> c.defId+':'+c.hp).join(',')).join('|');
-  return {round:m.round, over:!!m.over, winner:m.winner||0, hp:[m.players[1].hq.hp, m.players[2].hq.hp], b1:board(1), b2:board(2), active:m.active, role:m.liveRole, seat:m.liveMySeat}; }"""
+  // 2027-01-02 (MULTI1): the second player is seat 1 on their own page (liveFlipSnapshot); read here in the host's count, so the two compare
+  const q = m.liveNetSeat === 2 ? x=> x ? 3 - x : 0 : x=> x || 0, h = i=> m.players[q(i)].hq.hp;
+  return {round:m.round, over:!!m.over, winner:q(m.winner), hp:[h(1), h(2)], b1:board(q(1)), b2:board(q(2)), active:q(m.active), role:m.liveRole, seat:m.liveNetSeat, here:m.liveMySeat}; }"""
 
 async def setup_page(browser, me, pages, other_key):
     ctx = await browser.new_context(viewport={'width':1280, 'height':820})
@@ -70,7 +72,7 @@ async def run_match(browser, abandon=False):
     await host.evaluate("(row)=> enterLiveMatch(row)", row); await host.wait_for_timeout(1200)
     hs, ps = await host.evaluate(STATE_JS), await peer.evaluate(STATE_JS)
     check(hs and hs['role']=='host' and hs['seat']==1, f'host entered as host/seat 1: {hs and (hs["role"], hs["seat"])}')
-    check(ps and ps['role']=='peer' and ps['seat']==2, f'peer entered as peer/seat 2: {ps and (ps["role"], ps["seat"])}')
+    check(ps and ps['role']=='peer' and ps['seat']==2 and ps['here']==1, f'peer entered as peer/seat 2, at the bottom of its own page: {ps and (ps["role"], ps["seat"])}')
     check(ps and hs and ps['b1']==hs['b1'] and ps['round']==hs['round'], 'peer received the opening snapshot')
     # Short castles so the match finishes in a handful of rounds; host is authoritative, so set it there and re-broadcast.
     await host.evaluate("matchState.players[1].hq.hp = matchState.players[1].hq.maxHp = 8; matchState.players[2].hq.hp = matchState.players[2].hq.maxHp = 8; matchState.speedMult = 3; broadcastLiveState()")

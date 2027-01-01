@@ -3,7 +3,7 @@
 //   1. the Wilds' boss is entered from the map in every act (its tap was refused from EXMODES to EXANIM1: no act could be finished by hand)
 //   2. each of the ten moments plays once, 200 to 900 ms, on its own cue, leaves nothing behind and takes no tap meant for the page; the walk ends at a tap and is shorter each time
 //   3. reduced motion and Effects None: none of them, and every page still opens at once
-//   4. the run's end shows the army that got there and the nearest leader; a quest met in a match is said on the run's page, not over Continue
+//   4. the run's end shows the army that got there and the nearest leader
 'use strict';
 const fs = require('fs'), path = require('path'), L = require('../tools/audit/lib.js'), rd = f=> fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 let pass = 0, fail = 0; const ok = (c, m)=>{ if(c) pass++; else { fail++; console.log('FAIL', m); } return !!c; }, eq = (a, b, m)=> ok(JSON.stringify(a) === JSON.stringify(b), m + ': ' + JSON.stringify(a) + ' vs ' + JSON.stringify(b));
@@ -41,7 +41,6 @@ const css = rd('bramblewood-expedition-ui.css'), block = css.slice(css.indexOf('
     // ---- 4. the end
     const end = await E(()=>{ const r = exSeek(r=> r.over === 'fell' && r.wins > 1); expMet = ''; exPut(r); const near = BramblewoodExProgress.leaderRoster(expProgressLoad(null)).filter(x=> !x.unlocked && x.need); const e = q('.ex4-near'); return {thumbs: document.querySelectorAll('.ex4-endarmy .ex-th').length, want: Object.keys(r.army).length + 1, near: near.length, row: e && e.innerText, wide: document.documentElement.scrollWidth <= innerWidth}; });
     eq([end.thumbs, !!end.row, end.wide], [end.want, end.near > 0, true], w + ': the end shows the army and the nearest leader ' + JSON.stringify(end)); ok(!end.row || /\d+\/\d+/.test(end.row), w + ': with how far');
-    eq(await E(()=>{ document.querySelectorAll('.toast').forEach(x=> x.remove()); const old = matchState, said = []; const t = window.showToast; window.showToast = m=> said.push(m); expQuestMet.push(BramblewoodExProgress.questsView(expProgressLoad(null), dungeonDayIndex())[0]); matchState = {over: true}; expQuestSay(); const during = said.length; matchState = old; expQuestSay(); window.showToast = t; return [during, said.length]; }), [0, 1], w + ': a quest met waits for the result to close');
     // ---- 3. without motion
     for(const how of ['reduce', 'none']){ if(how === 'reduce') await pg.emulateMedia({reducedMotion: 'reduce'}); else { await pg.emulateMedia({reducedMotion: 'no-preference'}); await E(()=> setFxLevel('none')); } const names = [];
       for(const [, f] of M){ await E(f); names.push(...await E(()=> document.getAnimations().map(a=> a.animationName).filter(n=> /^ex(Door|Said|March|Hop|Led|Join|Leave|Twin|One|Walk|Unroll|Dot|Loom|Come|Half|Hung|Plus|Bump|Shake|Unfold|Pin)/.test(n || '')))); names.push(...await E(()=> [...document.querySelectorAll('.ex9-till, .ex9-walk')].map(x=> x.className))); }
