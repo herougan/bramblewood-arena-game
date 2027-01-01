@@ -452,9 +452,9 @@ const ARROW14 = {
 const ARROW_ART = ['ff............h...', '.fff..........hh..', 'ssssssssssssssHhhh', '.FFF..........hh..', 'FF............h...'], BARB_ART = ['ff..........h.h...', '.fff.........hhh..', 'ssssssssssssssHhhh', '.FFF.........hhh..', 'FF..........h.h...'],
   BOW_ART = Array.from({length: 19}, (_, y)=>{ const x = Math.round(5*(1 - ((y - 9)/9)**2)), r = Array(8).fill('.'); r[0] = 'w'; r[x] = 'B'; r[x + 1] = y === 9 ? 'F' : 'b'; return r.join(''); });
 const PIX14 = new Map();
-function pix14(key, art, ink){ let c = PIX14.get(key); if(!c){ const H = art.length, W = art[0].length, at = (x, y)=> art[y] && art[y][x] && art[y][x] !== '.'; c = document.createElement('canvas'); c.width = W + 2; c.height = H + 2; const g = c.getContext('2d');
-    for(let y = -1; y <= H; y++) for(let x = -1; x <= W; x++){ const on = at(x, y); if(!on && !(at(x - 1, y) || at(x + 1, y) || at(x, y - 1) || at(x, y + 1))) continue; g.fillStyle = on ? ink[art[y][x]] : '#2a140c'; g.fillRect(x + 1, y + 1, 1, 1); } PIX14.set(key, c); }
-  const k = document.createElement('canvas'); k.width = c.width; k.height = c.height; k.getContext('2d').drawImage(c, 0, 0); return k; }
+function pix14(key, art, ink){ let L = PIX14.get(key); if(!L) PIX14.set(key, L = []); let c = L.find(x=> !x.isConnected); if(c){ c.style.clipPath = ''; return c; }
+  const H = art.length, W = art[0].length, at = (x, y)=> art[y] && art[y][x] && art[y][x] !== '.'; c = document.createElement('canvas'); c.width = W + 2; c.height = H + 2; const g = c.getContext('2d', {willReadFrequently: true});
+  for(let y = -1; y <= H; y++) for(let x = -1; x <= W; x++){ const on = at(x, y); if(!on && !(at(x - 1, y) || at(x + 1, y) || at(x, y - 1) || at(x, y + 1))) continue; g.fillStyle = on ? ink[art[y][x]] : '#2a140c'; g.fillRect(x + 1, y + 1, 1, 1); } L.push(c); return c; }
 function arrowPix(v, archer){ const A = ARROW14[v], f = archer && v === 'plain' ? ['#3a6ad8', '#f4efe2'] : A.f; return pix14(v + !!archer, A.serrated ? BARB_ART : ARROW_ART, {f: f[0], F: f[1], s: A.shaft, h: A.head[0], H: A.head[1]}); }
 const bowPix = ()=> pix14('bow', BOW_ART, {w: '#f1e8d4', b: '#c98f4e', B: '#7a4a20', F: '#ffe08a'}), SHOT_K = d=> d >= 8 ? 1.6 : d >= 4 ? 1.3 : 1;
 M.arrowVariant = function(pa, fx){ pa = pa || {}; fx = fx || {};
