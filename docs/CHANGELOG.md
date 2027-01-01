@@ -1,7 +1,7 @@
 ## 2027-01-01 Package ROAD3: The Grotto Keeper and The Savanna Warlord can be beaten as planned
-- **Players, The Grotto Keeper (2-A-4):** won 67% by the strongest expected deck (was 53 to 57, target 67.5). Two Common Vampire Bats and a third Pincushion Urchin stand where three hermit crabs did. Same Octopus, same reward, same number of cards. (ROAD3-1.)
-- **Players, The Savanna Warlord (17-8):** won 41 to 42% (was 26 to 33, target 40). One Pride Queen of two is a second Howdah Langurs. (ROAD3-2.)
-- **Real or noise:** of eleven fights that looked off, six were in band at 800 games on a third seed (8-5, 10-5, 14-3, 16-3, 39-1, 39-7) and stay. 17-1 (82 of 90), 17-2 (76 of 85) and 31-7 (37 of 27) are real and stay: no legal swap helps. (ROAD3-3.)
+- **Players, The Grotto Keeper (2-A-4):** won 62 to 68% by the Map reference deck on three fresh seeds (was 53 to 58, target 67.5). Two Common Vampire Bats and a third Pincushion Urchin stand where three hermit crabs did. Same Octopus, same reward, same number of cards. (ROAD3-1.)
+- **Players, The Savanna Warlord (17-8):** won 36 to 42% on three fresh seeds (was 26 to 33, target 40). One Pride Queen of two is a second Howdah Langurs. (ROAD3-2.)
+- **Real or noise:** of eleven fights that looked off, six were in band at 800 games on a third seed (8-5, 10-5, 14-3, 16-3, 39-1, 39-7) and stay. 17-1 (82 of 90), 17-2 (76 of 85) and 31-7 (37 of 27) are real and stay: no legal deck found for them is nearer. (ROAD3-3.)
 - **Price:** Trap 1 measured at last: worth 0.23 (0.02 to 0.69), price 0.4, unchanged. (ROAD3-4.)
 - **Data:** `canonical/map-pools.json` (the bat on the Smugglers' Grotto's list), two decks in `arena_app.js`, measures in `docs/balance/road3/`. No card or engine number changed.
 - **Refers to:** (a) Slay the Spire (one knob at a time, then measure again) · (b) a fight is moved only when a fresh seed agrees.
