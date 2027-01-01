@@ -41,7 +41,7 @@ def block_end(src, i):
             if not stack:
                 e = k + 1
                 if src.startswith('const', i):
-                    m = re.match(r'\)\(\)\s*;?|;', src[e:])
+                    m = re.match(r'\)+(?:\(\))?\s*;?|;', src[e:])  # 2027-01-01: + `});` (const bossDropOpts = ()=> ({...}); was cut before its bracket)
                     if m: e += m.end()
                 return e
         k += 1

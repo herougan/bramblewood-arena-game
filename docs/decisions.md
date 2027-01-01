@@ -150,11 +150,122 @@ _Generated from `decisions.json` (2027-01-01). The hub has a searchable, filtera
 
 ## Decided
 
-**ZONES3-3. Zones on maps that were already full of new things** · Decide · Maps · asked 2027-01-01 · decided a
-- Each zone is one new thing, but Maps 8, 9 and 10 already held 11, 8 and 8 (skills, fields and places together). In the fights it is calm: at most two new skills in one, one in the first. They stay for this release. Next road measure: Wellspring goes from Map 8 to 12-15, and so does Disarm from Map 9. The Antlion shows Undermine on Map 19, one map early: that row is full, and moving the card breaks three PRO decks.
-  - a) Stay now, move with the next road measure
-  - b) Leave them where they are for good
+**CARDFACE2-1. The original symbols, with the number on top** · Choose · UI · asked 2027-01-01 · decided a
+- The crossed swords and the red heart are back, twice as big, and the number lies over them. The digits are white with a dark edge: the symbol says what the number is, white reads best on any symbol. A Shield, lethal Poison, low Health and the Undead change the heart's own colour. Reversible: one block of styles.
+  - a) Pixel symbols, white digits (built)
+  - b) The smooth emoji, coral and green digits (picture)
 - **Default:** a
+
+**CARDFACE2-2. A damage type replaces the swords** · Decide · UI · asked 2027-01-01 · decided a
+- Fire, frost, magic and the other damage types show their own big symbol where the swords stand, as they did before the sword and heart shapes. The place (lower left) still says Attack. The small mark on the blade's tip is gone: it was 8 px on a phone. The poison skull is green, so white digits read on it.
+  - a) The type's symbol (built)
+  - b) Swords always, with a small type mark
+- **Default:** a
+
+**DATAFIX1-1. Eight puzzle rewards have a second way in** · Decide · Content · asked 2027-01-01 · decided a
+- Seven puzzle rewards are now also in a clan booster, and the Lynx (Map 21's puzzle) is in Map 28's packs. The puzzles keep their rewards: one early copy. The Shop said clan cards are found nowhere else; it now says in no other pack.
+  - a) Keep the rewards, correct the Shop's line
+  - b) New rewards for eight puzzles
+- **Default:** a) Keep the rewards, correct the Shop's line
+
+**ROAD2-1. Swarm costs more with a bigger number** · Decide · Balance · asked 2027-01-01 · decided a
+- Swarm 1 and Swarm 3 cost the same in the budget. Measured in a Swarm deck, Swarm 1, 2 and 3 are worth about 3, 5 and 6 points of Attack. So Swarm 2 now costs 1.5 times and Swarm 3 1.9 times the price of Swarm 1. Kin Rally stays: it already costs its number. Your Tunnel Ant (Swarm 2) now reads 1% over at Level 1; its numbers do not change.
+  - a) Price by the number
+  - b) One price for all
+- **Default:** a
+
+**ROAD2-2. Two fights stay too hard: 17-2 and 2-A-4** · Decide · Balance · asked 2027-01-01 · decided a
+- 17-2 is won 76% (target 85) and the side fight 2-A-4 55% (target 67). Hundreds of decks were measured for 17-2 and 80 for 2-A-4. Smaller cards were tried too: on Map 17 they move 17-2 by 4 points at most and make 17-1 harder; on 2-A they turn the fights beside it far too easy. What is left is the map's card list or the bramble's own numbers, so both stay.
+  - a) Leave both
+  - b) New cards on the two lists
+- **Default:** a
+
+**ART36-1. Where your PixelLab animations play** · Decide · Art · asked 2027-01-01 · decided a
+- Hammer on anvil plays when the Forge is upgraded or a gem fused; temper keeps its own, which hammers the card. A star drops onto the rank emblem. Chest and pack shimmer are drawn but not used yet.
+  - a) as done
+  - b) the anvil on every temper too
+- **Default:** a) as done
+
+**ART35-1. Painted menu symbols, discovery pictures, three slot grounds** · Decide · Art · asked 2027-01-01 · decided a
+- Every bottom-bar symbol is painted. Seven discovery scenes now show what their words say. Wellspring, Palisade and Undermine slots got painted ground; Haze, Caltrops and Burrow keep theirs, which read better.
+  - a) as done
+  - b) revert any part
+- **Default:** a) as done
+
+**COLLECT1B-1. Puzzle fights: ten, on Maps 1 to 10** · Decide · Content · asked 2027-01-01 · decided a
+- Each is a set board and three cards, about the skill its map has just taught. Map 0 has none: it is the tutorial. The enemy holds no cards, so everything is in sight, and nothing depends on luck. A lost try costs nothing and starts again at once. Names, one line and one hint each are suggestions.
+  - a) As built
+  - b) Fewer, or harder
+- **Default:** a
+
+**COLLECT1B-2. Where a puzzle fight sits, and what it pays** · Decide · Content · asked 2027-01-01 · decided a
+- A stop on its map after the fight that shows the skill, and a row on the Codex's Puzzles page. The Field Journal of the collectathon design does not exist yet, so nothing waits for it. It pays 50 XP, and 25 more for a perfect solve, once. No card and no Leaves.
+  - a) As built
+  - b) Also a card for all ten perfect (package E of the design)
+- **Default:** a
+
+**COLLECT1B-3. A puzzle keeps its own copy of each card** · Decide · Content · asked 2027-01-01 · decided a
+- A card that is made weaker on the road would break a puzzle built on it. So a puzzle stores the card's numbers of today. A card may then show slightly other numbers in a puzzle than in your deck.
+  - a) Keep the copies
+  - b) Follow the road's cards and rebuild the puzzles each time
+- **Default:** a
+
+**ART34-1. New map art and painted symbols are in; story redraws wait** · Decide · Art · asked 
+- 13 maps above 40 wear new stand-in art. Twelve common symbols are painted everywhere the Fluent style draws them. Your six story cards are not changed: pick from docs/art/art34/journey-redraws.webp.
+- **Outcome:** Shipped in branch art34; any map or symbol can be reverted.
+
+**OPT25-1. Fight decorations keep moving** · Decide · UI · asked 2027-01-01 · decided a
+- Stopping the endless fight decorations might save a tenth of style time, inside the measuring noise, and you would see it. They stay.
+  - a) keep them moving
+  - b) pause them while a round plays
+- **Default:** a) keep them moving
+- **Outcome:** Nothing changed.
+
+**FUN2-1. One theme card each for Rabbits, Pounce, Swarm and Whales** · Decide · Cards · asked 2027-01-01 · decided a
+- These themes get almost no new cards after Map 25. Four existing cards, none of them yours, now reward playing the theme. Map 27 Warren Scout 2/10: Kin Rally 2 (Rabbits). Map 28 Lynx 3/10: Pounce 3, +3 Attack for every ally with Pounce. Map 29 Swarm Matriarch 2/11: Flying, +3 Attack for every ally with Swarm. Map 25 Sperm Whale Elder 5/15: Tsunami 1, no longer Huge. All four sit 1 to 9% over the budget on purpose. No fight of the strongest player's road moves with them.
+  - a) Add all four
+  - b) Add some (say which)
+  - c) Leave the themes as they are
+- **Default:** a
+
+**SUBDROP1-2. Clan boosters start with three clans** · Decide · Economy · asked 2027-01-01 · decided a
+- The Gnawed, the Tidefolk and the Dune Chorus get tokens and boosters now. 198 cards nobody can get already have a picture; 16 of them fit these clans and their maps, so no new art was needed. Cards already earned in a fight stay there.
+  - a) As built
+  - b) Wait until all seven clans are ready
+- **Default:** a) As built
+
+**SUBDROP1-3. The exchange is in the Shop, not the Forge** · Decide · Economy · asked 2027-01-01 · decided a
+- The December plan had a Clans tab in the Forge. Players look for packs in the Shop, so the clan shelf sits under the packs, from the first token on, without a sign-in.
+  - a) The Shop
+  - b) The Forge
+- **Default:** a) The Shop
+
+**SUBDROP1-4. What a replay drops** · Decide · Economy · asked 2027-01-01 · decided a
+- A replay has the same chance as a first win over a skirmish (15 to 50% by fight), at most 3 tokens a day, and nothing when the fight cost no Energy. An elite or boss gives a sure token on the first win only.
+  - a) As built
+  - b) First wins only
+  - c) No daily limit
+- **Default:** a) As built
+
+**SUBDROP1-5. The booster's odds and limits** · Decide · Economy · asked 2027-01-01 · decided a
+- 3 cards: Common 52%, Uncommon 30%, Rare 13%, Very Rare 5%, printed on the back. A card at the deck's limit never comes again, and a full set closes the exchange. Clan cards never turn into Dust.
+  - a) As built
+  - b) One sure Rare after some boosters
+- **Default:** a) As built
+
+**ZONES3-3. Zones on maps that were already full of new things: moved** · Decide · Maps · asked 2027-01-01 · decided a
+- Maps 8, 9 and 10 held 11, 8 and 8 new things before the zones. Moved with the road measure of 2027-01-01 (ROAD2): Wellspring from Map 8 to Map 15 (Clownfish, in place of Evade), Disarm from Map 9 to Map 12 (Redwood Woodpecker); both maps had the most room. Undermine no longer shows on Map 19: the Dune Jackal Scout, which only Map 20 has, carries it in place of Armor. The Capybara, the Guano Beetle and the Antlion are what they were before.
+  - a) As moved
+  - b) Back where they were
+- **Default:** a
+
+**BOSSIN2-1. Which splash for a boss on water** · Decide · VFX · asked 2027-01-01 · decided a
+- You asked for a cute, cartoony splash, pixel art or not. Three are built. A: smooth round shapes with the game's dark outline, tweened. B: pixel art in 12 frames. C: pixel sprites that move smoothly. A plays in the game: it matches the smooth frame that bends and the name band, and its drops read best on a phone. All three are in the Effects Lab under Boss arrival.
+  - a) smooth (in the game now)
+  - b) pixel art
+  - c) pixel sprites, smooth motion
+- **Default:** a) smooth (in the game now)
+- **Outcome:** Applied (FX.V.splashStyle = 'smooth').
 
 **BOSSIN-1. Mini-bosses get an arrival of their own** · Decide · VFX · asked 2027-01-01 · decided a
 - Only every fifth map ends on a boss; the others end on a mini-boss, who appeared without any entrance. Now a mini-boss has a smaller arrival (1.1 s, no tremor) and a boss shows its picture (1.4 s). The second time in a visit only the name passes (0.6 s). Kinds, rules and rewards are as they were.
@@ -162,6 +273,13 @@ _Generated from `decisions.json` (2027-01-01). The hub has a searchable, filtera
   - b) bosses only
 - **Default:** a) as done
 - **Outcome:** Applied (bossEntrance, bossForm).
+
+**VFXRUN2-1. Poison and healing stay inside the card** · Decide · VFX · asked 2027-01-01 · decided a
+- A poison tick spread green fog over the next cards and their numbers for over a second. Now poison and healing play inside the unit's own picture, under its numbers. A played field runs across the ground under the cards and leaves patches while it lasts. The Next Turn sign keeps your dark blue letters, now on a cream sign.
+  - a) as done
+  - b) the poison fog back
+- **Default:** a) as done
+- **Outcome:** Applied (FX.V section 20).
 
 **ZONEROAD-1. Map 31's first fight shows two new skills** · Decide · Balance · asked 2027-01-01 · decided a
 - You asked for one new skill in a map's first fight where possible. On Map 31 the Pangolin Roller now brings two, Excavate and Burrow. Without it, 31-1 broke two of your other limits: one copy of a carried card (it held 3 Fire Hawks) and a quarter Rare. I found no deck of its list that keeps all three, so its Pangolins are back and this fight is a noted exception, as on Map 4. The fight reads about 70% (target 75).
@@ -246,6 +364,30 @@ _Generated from `decisions.json` (2027-01-01). The hub has a searchable, filtera
   - b) as before
 - **Default:** a
 - **Outcome:** All seven pieces; the village has two more sections.
+
+**SOUND5-1. An animal family calls once a fight** · Decide · Sound · asked 2027-01-01 · decided a
+- Recorded calls for 31 animal families. Each calls once a fight, quietly, when the first of it lands. Your babble stays: a line opens with the call, then the babble reads it. "Voice lines: Off" silences both.
+  - a) once a family and fight
+  - b) only leaders
+  - c) every time one lands
+  - d) no calls, babble only
+- **Default:** a
+- **Outcome:** On branch sound5.
+
+**SOUND5-2. Places play recorded loops** · Decide · Sound · asked 2027-01-01 · decided a
+- Forest, shore, river, cave, desert, mountains, swamp and rain play a real recording instead of made noise, as quiet as before, on the Ambience slider. Each is fetched when you get there (up to 157 KB), never on a data saver or a small phone. The Pale Desert stays still, as you asked on 10-19.
+  - a) as built
+  - b) loops on the map only, not in fights
+  - c) the made noise
+- **Default:** a
+- **Outcome:** On branch sound5.
+
+**SOUND5-3. Which free recordings we trust** · Decide · Sound · asked 2027-01-01 · decided a
+- Only CC0, each with its author and page in CREDITS.md. They come from copies on GitHub whose lists state the licence; the original pages cannot be opened here. No Freesound upload after number 720,000, to keep computer-made sounds out as far as we can tell.
+  - a) as done
+  - b) only packs whose own licence file we hold (fewer animals)
+- **Default:** a
+- **Outcome:** On branch sound5.
 
 **FUN1-1. Decks built for fun: as far as the enemy decks can take them** · Decide · Balance · asked 2027-01-01 · decided a
 - Themed decks won 2 to 7% on Maps 28, 32, 35, 37, 39 and 40; the goal was 8 to 15%. New enemy decks on all six, chosen for both players at once. Maps 39 and 40 reach 10 and 9%, Map 32 7% (was 3), Maps 35 and 37 5 and 6%, Map 28 3%. The reference stays within 10 of target on all six. Enemy decks give no more: 1,845 decks and every pair of one-sided fields were tried. The older themes (Rabbits, Swarm, Pounce, Whales) get no new cards after about Map 25.
