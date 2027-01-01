@@ -7726,11 +7726,9 @@
  "The Wilds as they are. Win to open Step 1.": "Ang Ilang kung ano ito. Manalo para buksan ang Antas 1.",
  "Foes' brambles have {n}% more Health": "{n}% dagdag na Buhay ng dawag ng kalaban",
  "A camp's rest heals less": "Mas kaunti ang galing ng pahinga sa kampo",
- "Elites' units have +1/+1": "+1/+1 ang mga unit ng Elite",
  "The Peddler asks {n} Shell more": "{n} Kabibe pa ang hinihingi ng Manlalako",
  "All foes' units have +1 Health": "+1 Buhay ang lahat ng unit ng kalaban",
  "Your bramble starts with {n} Health less": "Bawas {n} Buhay ang dawag mo sa simula",
- "Bosses' units have +1/+1": "+1/+1 ang mga unit ng boss",
  "Bosses carry an artefact": "May dalang artifact ang mga boss",
  "Seed: {seed}": "Seed: {seed}",
  "The same seed deals the same road. Leave it empty for a new one.": "Parehong seed, parehong daan. Iwanang blangko para sa bago.",
@@ -7740,5 +7738,7 @@
  "Again within a day": "Inulit sa loob ng isang araw",
  "Where runs end": "Kung saan natatapos",
  "The whole act is in sight. Choose where your path leads.": "Tanaw ang buong yugto. Piliin kung saan patungo ang daan mo.",
- "Health lost here stays lost until you rest. One defeat ends the run.": "Hindi babalik ang nawalang Buhay hangga't di nagpapahinga. Isang talo, tapos ang takbo."
+ "Health lost here stays lost until you rest. One defeat ends the run.": "Hindi babalik ang nawalang Buhay hangga't di nagpapahinga. Isang talo, tapos ang takbo.",
+ "Elites' units have +{n} Health": "+{n} Buhay ang mga unit ng Elite",
+ "Bosses' units have +{n} Health": "+{n} Buhay ang mga unit ng boss"
 }

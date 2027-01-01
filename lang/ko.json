@@ -7728,11 +7728,9 @@
  "The Wilds as they are. Win to open Step 1.": "야생 그대로. 이기면 1단계가 열린다.",
  "Foes' brambles have {n}% more Health": "적 덤불 체력 +{n}%",
  "A camp's rest heals less": "야영지 휴식 회복 감소",
- "Elites' units have +1/+1": "정예 유닛 +1/+1",
  "The Peddler asks {n} Shell more": "행상인 가격 조개껍데기 +{n}",
  "All foes' units have +1 Health": "모든 적 유닛 체력 +1",
  "Your bramble starts with {n} Health less": "내 덤불 시작 체력 -{n}",
- "Bosses' units have +1/+1": "보스 유닛 +1/+1",
  "Bosses carry an artefact": "보스가 아티팩트를 지닌다",
  "Seed: {seed}": "시드: {seed}",
  "The same seed deals the same road. Leave it empty for a new one.": "같은 시드는 같은 길. 비우면 새 길.",
@@ -7742,5 +7740,7 @@
  "Again within a day": "하루 안에 다시",
  "Where runs end": "끝난 곳",
  "The whole act is in sight. Choose where your path leads.": "이번 막이 모두 보여요. 어느 길로 갈지 골라요.",
- "Health lost here stays lost until you rest. One defeat ends the run.": "잃은 체력은 쉬기 전까지 돌아오지 않아요. 한 번 지면 도전이 끝나요."
+ "Health lost here stays lost until you rest. One defeat ends the run.": "잃은 체력은 쉬기 전까지 돌아오지 않아요. 한 번 지면 도전이 끝나요.",
+ "Elites' units have +{n} Health": "정예 유닛 체력 +{n}",
+ "Bosses' units have +{n} Health": "보스 유닛 체력 +{n}"
 }

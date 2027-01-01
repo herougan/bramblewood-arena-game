@@ -7727,11 +7727,9 @@
  "The Wilds as they are. Win to open Step 1.": "ありのままの荒野。勝つと段階1が開く。",
  "Foes' brambles have {n}% more Health": "敵のいばらの体力+{n}%",
  "A camp's rest heals less": "野営地の休息の回復が減る",
- "Elites' units have +1/+1": "エリートのユニット+1/+1",
  "The Peddler asks {n} Shell more": "行商人の値段が貝がら+{n}",
  "All foes' units have +1 Health": "敵の全ユニットの体力+1",
  "Your bramble starts with {n} Health less": "自分のいばらの開始体力-{n}",
- "Bosses' units have +1/+1": "ボスのユニット+1/+1",
  "Bosses carry an artefact": "ボスがアーティファクトを持つ",
  "Seed: {seed}": "シード：{seed}",
  "The same seed deals the same road. Leave it empty for a new one.": "同じシードなら同じ道。空なら新しい道。",
@@ -7741,5 +7739,7 @@
  "Again within a day": "1日以内にもう一度",
  "Where runs end": "終わった場所",
  "The whole act is in sight. Choose where your path leads.": "この幕の道がすべて見える。どこへ進むか選ぼう。",
- "Health lost here stays lost until you rest. One defeat ends the run.": "失った体力は休むまで戻らない。1度負けると挑戦は終わる。"
+ "Health lost here stays lost until you rest. One defeat ends the run.": "失った体力は休むまで戻らない。1度負けると挑戦は終わる。",
+ "Elites' units have +{n} Health": "エリートのユニットの体力+{n}",
+ "Bosses' units have +{n} Health": "ボスのユニットの体力+{n}"
 }

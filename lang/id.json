@@ -7727,11 +7727,9 @@
  "The Wilds as they are. Win to open Step 1.": "Alam Liar apa adanya. Menang untuk membuka Tingkat 1.",
  "Foes' brambles have {n}% more Health": "Semak musuh punya {n}% lebih banyak Nyawa",
  "A camp's rest heals less": "Istirahat di kemah memulihkan lebih sedikit",
- "Elites' units have +1/+1": "Unit elit mendapat +1/+1",
  "The Peddler asks {n} Shell more": "Pedagang meminta {n} kerang lebih",
  "All foes' units have +1 Health": "Semua unit musuh +1 Nyawa",
  "Your bramble starts with {n} Health less": "Semakmu mulai dengan {n} Nyawa lebih sedikit",
- "Bosses' units have +1/+1": "Unit bos mendapat +1/+1",
  "Bosses carry an artefact": "Bos membawa artefak",
  "Seed: {seed}": "Seed: {seed}",
  "The same seed deals the same road. Leave it empty for a new one.": "Seed yang sama memberi jalan yang sama. Kosongkan untuk yang baru.",
@@ -7741,5 +7739,7 @@
  "Again within a day": "Lagi dalam sehari",
  "Where runs end": "Tempat berakhir",
  "The whole act is in sight. Choose where your path leads.": "Seluruh babak terlihat. Pilih ke mana jalanmu menuju.",
- "Health lost here stays lost until you rest. One defeat ends the run.": "Nyawa yang hilang baru kembali saat istirahat. Sekali kalah, perjalanan berakhir."
+ "Health lost here stays lost until you rest. One defeat ends the run.": "Nyawa yang hilang baru kembali saat istirahat. Sekali kalah, perjalanan berakhir.",
+ "Elites' units have +{n} Health": "Unit elit +{n} Nyawa",
+ "Bosses' units have +{n} Health": "Unit bos +{n} Nyawa"
 }

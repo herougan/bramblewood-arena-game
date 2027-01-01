@@ -81,13 +81,15 @@ const modeOf = run=> run && run.mode === 'wilds' ? 'wilds' : 'rivals', isWilds =
 // after a boss; MORE options more at a power; MERGE a card's Merges;
 // LEAD a leader's Health more; GIFT the artefact a leader sets out with (the weaker the leader's nine cards, the better); FX what an artefact does here, ART_OUT those never offered (worth twice their tier's average, measured in 178 armies).
 const W = {ROWS: [['fight', 'fight', 'event'], ['elite', 'event', 'fight'], ['fight', 'fight', 'event'], ['elite', 'peddler', 'event'], ['camp', 'peddler', 'event']],
-  HP: {fight: [20, 31, 41], elite: [26, 38, 50], boss: [39, 50, 62]}, ROW: 1, UP: {fight: [[0, 0], [1, 1], [2, 3]], elite: [[0, 1], [1, 3], [2, 5]], boss: [[0, 1], [1, 3], [2, 7]]},
+  HP: {fight: [20, 31, 41], elite: [26, 38, 50], boss: [39, 50, 62]}, ROW: 1, UP: {fight: [[0, 1], [1, 1], [2, 3]], elite: [[0, 2], [1, 3], [2, 5]], boss: [[0, 4], [1, 3], [2, 7]]},
   START: -14, SHELLS: {fight: 6, elite: 9, boss: 12}, REST: 0.3, BOSS_HEAL: 0.4, MORE: 1, MERGE: 5,
   LEAD: {'gold-throat-elder': 6, 'legate-of-rivergate': 7, 'wolfsbane-alpha': 8, 'wandering-traveller': -7, 'wandering-mage': -4},
-  GIFT: {'gold-throat-elder': 'whetstone', 'legate-of-rivergate': 'purse', 'wolfsbane-alpha': 'vineWhip', 'yeti-chieftain': 'oakHeart', 'wandering-mage': 'shellNecklace', 'wandering-traveller': 'pebble'},
+  GIFT: {'gold-throat-elder': 'whetstone', 'legate-of-rivergate': 'warBanner', 'wolfsbane-alpha': 'vineWhip', 'yeti-chieftain': 'oakHeart', 'wandering-mage': 'shellNecklace', 'wandering-traveller': 'pebble'},
   FX: {twinFigurine: {hp: 0}, worldSeed: {hp: 12, winHeal: 3}}, ART_OUT: ['frostCharm', 'eclipseStone']};
 // The steps after a win, each a rule more (a run of step n plays with the first n): what a foe, a stop or you get. Never a reward: only the harder walk.
-const STEPS = [{foeHp: 10}, {rest: -0.1}, {elite: [1, 1]}, {price: 1}, {foe: [0, 1]}, {hp: -8}, {boss: [1, 1]}, {bossArt: 1}];
+// EXMODES2 (2027-01-01): each rule alone was measured (240 strong runs): a foe unit's extra Attack halves the wins (elites +1/+1: 43% to 19%), its Health costs 7-10 points, the other rules next to
+// nothing; so every second step bites, by Health alone.
+const STEPS = [{foeHp: 10}, {elite: [0, 2]}, {price: 1}, {boss: [0, 2]}, {rest: -0.1}, {foe: [0, 1]}, {hp: -8}, {bossArt: 1}];
 const stepSum = (run, k)=> STEPS.slice(0, run.step | 0).reduce((t, s)=> t + (Number(s[k]) || 0), 0), stepUp = (run, k)=> STEPS.slice(0, run.step | 0).reduce((t, s)=> s[k] ? [t[0] + s[k][0], t[1] + s[k][1]] : t, [0, 0]);
 // ROGUE4-1 (2026-12-16): HP 50 and FOE (a foe's share of its road strength, by kind, a number or one per act) give a first run Act 1 66%, a full clear 26% (tools/rogue/sim.js).
 // ROGUE7-2 (2026-12-23): the artefacts and activities made Acts 2-3 easy (1,350 runs: Act 1 67%, clear 33%; the Act 3 boss won 90%); FOE above: 900 runs on fresh seeds, Act 1 67%, clear 26%.

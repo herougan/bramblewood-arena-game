@@ -7728,11 +7728,9 @@
  "The Wilds as they are. Win to open Step 1.": "காட்டுவெளி உள்ளபடியே. வென்றால் படி 1 திறக்கும்.",
  "Foes' brambles have {n}% more Health": "எதிரி முட்புதர்களுக்கு {n}% கூடுதல் உயிர்",
  "A camp's rest heals less": "முகாம் ஓய்வு குறைவாகக் குணப்படுத்தும்",
- "Elites' units have +1/+1": "சிறப்புப் படை வீரர்களுக்கு +1/+1",
  "The Peddler asks {n} Shell more": "வியாபாரி {n} சிப்பி கூடுதலாகக் கேட்பார்",
  "All foes' units have +1 Health": "எல்லா எதிரி வீரர்களுக்கும் +1 உயிர்",
  "Your bramble starts with {n} Health less": "உன் முட்புதர் {n} உயிர் குறைவாகத் தொடங்கும்",
- "Bosses' units have +1/+1": "தலைவர்களின் வீரர்களுக்கு +1/+1",
  "Bosses carry an artefact": "தலைவர்கள் கலைப்பொருள் வைத்திருப்பர்",
  "Seed: {seed}": "விதை: {seed}",
  "The same seed deals the same road. Leave it empty for a new one.": "ஒரே விதை ஒரே பாதையைத் தரும். புதியதற்கு காலியாக விடு.",
@@ -7742,5 +7740,7 @@
  "Again within a day": "ஒரு நாளுக்குள் மீண்டும்",
  "Where runs end": "எங்கே முடிகின்றன",
  "The whole act is in sight. Choose where your path leads.": "முழு அங்கமும் தெரிகிறது. உன் பாதை எங்கே செல்லும் என்று தேர்ந்தெடு.",
- "Health lost here stays lost until you rest. One defeat ends the run.": "இங்கே இழக்கும் உயிர் ஓய்வு வரை திரும்பாது. ஒரு தோல்வி பயணத்தை முடிக்கும்."
+ "Health lost here stays lost until you rest. One defeat ends the run.": "இங்கே இழக்கும் உயிர் ஓய்வு வரை திரும்பாது. ஒரு தோல்வி பயணத்தை முடிக்கும்.",
+ "Elites' units have +{n} Health": "சிறப்புப் படை வீரர்களுக்கு +{n} உயிர்",
+ "Bosses' units have +{n} Health": "தலைவர்களின் வீரர்களுக்கு +{n} உயிர்"
 }
