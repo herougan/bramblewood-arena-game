@@ -29514,9 +29514,9 @@ function roadEnderKind(i){ if(i === 0) return 'skirmish'; if(i < 5) return 'elit
 // 2027-01-02 (package MAPLOOK1, owner 02:48 #1): a map's boss is named by the map's number wherever a player reads the kind. The node's kind (pay, energy, rules) stays. '' = the fight keeps its own kind's word.
 const BOSS_WORD_ICON = {'Mini-boss':'💢', 'Boss':'💀', 'Big boss':'👑', 'World Boss':'🌍'};
 function bossWordOf(node, mapId){
-  if(!node || !(node.ender || /^(boss|worldboss|finalboss)$/.test(node.kind || ''))) return '';
+  if(!node || !(node.ender || node.kind === 'worldboss')) return ''; // a fight before a map's last one keeps its own word
   const m = CONQUEST_MAPS.find(x=> mapId ? x.id === mapId : x.nodes && x.nodes.includes(node)) || (node.mapId && CONQUEST_MAPS.find(x=> x.id === node.mapId));
-  const n = m && (!m.sub || node.kind === 'worldboss') ? mapNumberOf(m.id) : 0; // a side map's own fights keep their kind; Map 0 ends on an ordinary fight
+  const n = m && !m.endless && (!m.sub || node.kind === 'worldboss') ? mapNumberOf(m.id) : 0; // a side map's own fights keep their kind; Map 0 ends on an ordinary fight
   return !n ? '' : n % 100 === 0 ? 'World Boss' : n % 20 === 0 ? 'Big boss' : n % 5 === 0 ? 'Boss' : 'Mini-boss';
 }
 function kindLabelOf(node, mapId){ const w = bossWordOf(node, mapId); return w ? BOSS_WORD_ICON[w] + ' ' + _t(w) : KIND_LABEL[node.kind] || node.kind || ''; }
@@ -30848,7 +30848,7 @@ function proFightsAdminHTML(){
 // 2026-10-24 (package RW6, owner 12:02: "How do I access the Pro matches? If its not ez, make it ez, e.g. on the map once i select admin mode"):
 // with Admin Mode on, a main map with PRO fights shows each as a small gold trophy node beside its boss (label N-PRO-k); a tap starts the fight
 // through the same data-pro-start click handler as Admin's list. Not a .map-node (no progress, no layout, no unlock logic), absent for players.
-function proMapNodesHTML(map, positions){
+function proMapNodesHTML(map, positions, gate){
   if(!adminModeEnabled || !map || (map.sub && !proMapEntries()[map.id]) || map.endless || conquestLayoutEdit) return ''; // PRO3: a side map with its own PRO fights too
   const ent = proMapEntries()[map.id]; if(!ent || !proEntriesOf(ent).length) return '';
   const key = mapRewardNodeKey(map), ni = map.nodes.findIndex(n=> n.key === key), base = (positions && positions[ni]) || {x:50, y:50};
@@ -30857,7 +30857,7 @@ function proMapNodesHTML(map, positions){
   // 2026-10-25 (package FIX3, found by e2e/rw6 at 390): with the BPRO and X-REF nodes a map has up to 9 of them; in one line they ran past the
   // map's edge and piled up on the clamp. They wrap onto a second line (and a third) when the first is full, inside 8-92% of the map.
   const room = dir > 0 ? 92 - (base.x + 9) : (base.x - 9) - 8, perRow = Math.max(3, Math.floor(Math.max(0, room) / 8) + 1), up = base.y > 70 ? -1 : 1;
-  const free = ui14ProSpots(map, positions, base, all.length); // UI14 (JJ6): off every road, so no skirmish node looks linked
+  const free = ui14ProSpots(map, positions, base, all.length, gate); // 2027-01-02 (MAPLOOK1): + off the next map's stop // UI14 (JJ6): off every road, so no skirmish node looks linked
   return all.map((e, i)=>{ const col = i % perRow, row = Math.floor(i / perRow);
     const x = free[i] ? free[i].x : Math.max(8, Math.min(92, base.x + dir * (9 + col * 8))), y = free[i] ? free[i].y : Math.max(8, Math.min(90, base.y + up * (11 + row * 10)));
     return `<button type="button" class="map-pro" data-pro-start="${escapeAttr(e.id)}" data-lkey="~pro:${escapeAttr(e.id)}" style="left:${x}%; top:${y}%;" title="${escapeAttr(e.tip)}" aria-label="${escapeAttr(e.tip)}"><span class="mpr-ico" aria-hidden="true">${e.ico}</span><span class="mpr-code" aria-hidden="true">${escapeHtml(e.id)}</span>${bal24PillHTML(e.id) /* BAL24 (2026-11-07): TOO WEAK / TOO STRONG */}</button>`; }).join('');
@@ -30873,10 +30873,10 @@ function mapSpread(pos, w, h){
     const m = (56 - d) / 2 / d; a.x -= dx * m; a.y -= dy * m; b.x += dx * m; b.y += dy * m; [a, b].forEach(q=>{ q.x = Math.min(w * .93, Math.max(w * .07, q.x)); q.y = Math.min(h * .92, Math.max(h * .08, q.y)); }); }); });
   return out.map(p=> p && {...p, x: p.x * 100 / w, y: p.y * 100 / h});
 }
-function ui14ProSpots(map, positions, base, n){
+function ui14ProSpots(map, positions, base, n, gate){
   const out = []; if(!map || !positions || !n) return out;
   const idx = {}; map.nodes.forEach((nd, i)=> idx[nd.key] = i);
-  const segs = [], pts = [];
+  const segs = [], pts = gate ? [gate] : [];
   map.nodes.forEach((nd, i)=>{ const P = positions[i]; if(!P) return; pts.push(P); if(nd.ambush) return;
     const reqs = Array.isArray(nd.requires) ? nd.requires : (i > 0 ? [map.nodes[i-1].key] : []);
     reqs.forEach(k=>{ const j = idx[k]; if(j === undefined || map.nodes[j].ambush || !positions[j]) return; segs.push([positions[j], P]); }); });
@@ -31265,25 +31265,73 @@ function ambushRoadSpot(map, positions){
 function ambushOnRoad(map, pos){ const sp = ambushRoadSpot(map, pos); if(sp) pos[sp.index] = {x: sp.x, y: sp.y}; return pos; }
 // 2026-12-24 (package NAV6, owner 02:25, design board b): a player's map fits one screen: the boss's big portrait on top, the trail winding below it in rows that snake
 // up from the start (bottom left) to the last stop (nearest the boss); branches stand above / below each other. Links are the authored ones. Admin Mode and the layout editor keep the authored layout.
-function mapTrailOn(map){ return !conquestLayoutEdit && !adminModeEnabled && !(map.id === 'm1' && !loadTutorial2Done()) && !map.endless && !map.tower && !map.sub && map.id !== 'mtut' && !isDailyDungeonMap(map) && !!map.sequential; }
+function mapTrailOn(map){ return !conquestLayoutEdit && !conquestLinkEdit && !(map.id === 'm1' && !loadTutorial2Done()) && !map.endless && !map.tower && !map.sub && map.id !== 'mtut' && !isDailyDungeonMap(map) && !!map.sequential; }
 function mapTrailDepths(map){
   const idx = {}; map.nodes.forEach((n,i)=>{ idx[n.key] = i; }); const memo = {};
   const dep = i=>{ if(memo[i] != null) return memo[i]; memo[i] = 0; const n = map.nodes[i], rq = (Array.isArray(n.requires) ? n.requires : (i > 0 ? [map.nodes[i-1].key] : [])).map(k=> idx[k]).filter(j=> j != null && j !== i && !map.nodes[j].secret);
     return memo[i] = rq.length ? 1 + Math.max(...rq.map(dep)) : 0; };
   return map.nodes.map((n,i)=> (n.secret || n.jumper || n.ambush || n.kind === 'tutorial' || n.chance > 0) ? -1 : dep(i));
 }
+// 2027-01-02 (package MAPLOOK1, owner 02:48 #3: "more polar coordinate-y"): no rows. Each stop sits an angle and a distance from the one before it, so the road bends like a path.
+// The shape is searched in pixels of the expected canvas (seeded by the map and that size: the same every visit) and scored: no overlap, no crossing, no link flat, upright or
+// continuing the one before in a straight line, deeper stops higher, the boss (a fixed point above the canvas) last.
+let trailBox = [354, 520];
+const TRAIL_CACHE = new Map();
+function mapTrailBox(boss){ const narrow = innerWidth < 768, k = n=> Math.round(n / 20) * 20;
+  return [k(narrow ? innerWidth - 36 : Math.max(420, Math.min(920, innerWidth - 750))), k(Math.max(320, innerHeight - (narrow ? 300 : 100) - (boss ? (narrow ? 140 : 236) : 0)))]; }
+function trailPath(ids, links, depth, box, seed){
+  const [W, H] = box, narrow = W < 500, bw = narrow ? 84 : 112, bh = narrow ? 82 : 100, rnd = seededRng(seed), n = ids.length;
+  const x0 = narrow ? 44 : 60, x1 = W - x0, y0 = 36, y1 = H - 50, D = Math.max(1, ...ids.map(i=> depth[i]));
+  const L0 = Math.max(bw, Math.min(190, Math.sqrt((x1 - x0) * (y1 - y0) / Math.max(1, n)) * 1.05));
+  const clamp = (v, a, b)=> v < a ? a : v > b ? b : v, boss = [W / 2, -30], at = (P, j)=> j < 0 ? boss : P[j];
+  const segD = (p, a, b)=>{ const dx = b[0] - a[0], dy = b[1] - a[1], t = clamp(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); };
+  const side = (a, b, c)=> Math.sign((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]));
+  const cost = P=>{ let c = 0;
+    for(let i = 0; i < n; i++){
+      for(let j = i + 1; j < n; j++){ const ox = 1 - Math.abs(P[i][0] - P[j][0]) / bw, oy = 1 - Math.abs(P[i][1] - P[j][1]) / bh; if(ox > 0 && oy > 0) c += 12 + 150 * ox * oy; }
+      const ty = y1 - depth[ids[i]] / D * (y1 - y0); c += 7 * Math.pow((P[i][1] - ty) / (y1 - y0), 2);
+    }
+    links.forEach(([a, b], k)=>{ const A = at(P, a), B = at(P, b), dx = B[0] - A[0], dy = B[1] - A[1];
+      if(b >= 0){ const L = Math.hypot(dx, dy), m = Math.abs(Math.atan2(dy, dx) * 180 / Math.PI) % 90, dev = Math.min(m, 90 - m);
+        c += Math.pow((L - L0) / L0, 2) * 2 + (dev < 14 ? 1 + (14 - dev) / 5 : 0) + Math.max(0, dy) / H * 5; }
+      for(let i = 0; i < n; i++) if(i !== a && i !== b && segD(P[i], A, B) < bw * .55) c += 8;
+      for(let q = k + 1; q < links.length; q++){ const [d, e] = links[q], C = at(P, d), E = at(P, e), hub = a === d || a === e ? a : b === d || b === e ? b : null;
+        if(hub === null){ if(side(A, B, C) !== side(A, B, E) && side(C, E, A) !== side(C, E, B)) c += 10; continue; }
+        const o = at(P, hub), u = at(P, a === hub ? b : a), v = at(P, d === hub ? e : d);
+        let f = Math.abs(Math.atan2(u[1] - o[1], u[0] - o[0]) - Math.atan2(v[1] - o[1], v[0] - o[0])) * 180 / Math.PI; if(f > 180) f = 360 - f;
+        if(f > 160) c += 2 + (f - 160) / 5; else if(f < 38) c += 2 + (38 - f) / 8; else if(Math.abs(f - 90) < 10) c += 1.5; }
+    });
+    return c; };
+  const parent = i=>{ const l = links.find(x=> x[1] === i && x[0] >= 0); return l ? l[0] : -1; };
+  let best = null, bestC = Infinity;
+  for(let run = 0; run < 5; run++){
+    const ph = rnd() * 6.283, w = 1.1 + rnd() * 1.1, seen = {};
+    let P = ids.map(i=>{ const d = depth[i], k = seen[d] = (seen[d] || 0) + 1; return [clamp(W / 2 + Math.sin(ph + d * w) * (x1 - x0) * .38 + (k - 1) * bw * (rnd() < .5 ? -1 : 1), x0, x1), clamp(y1 - d / D * (y1 - y0) + (rnd() - .5) * 30, y0, y1)]; });
+    let c = cost(P);
+    for(let it = 0; it < 1400 && n; it++){
+      const i = rnd() * n | 0, old = P[i], kind = rnd(), p = parent(i);
+      if(kind < .35 && p >= 0){ const a = -rnd() * Math.PI * 1.3 + Math.PI * .15, r = L0 * (.7 + rnd() * .8); P[i] = [clamp(P[p][0] + Math.cos(a) * r, x0, x1), clamp(P[p][1] + Math.sin(a) * r, y0, y1)]; } // an angle and a distance from the stop before
+      else if(kind < .45) P[i] = [x0 + rnd() * (x1 - x0), y0 + rnd() * (y1 - y0)];
+      else { const r = 4 + 40 * (1 - it / 1400); P[i] = [clamp(old[0] + (rnd() - .5) * 2 * r, x0, x1), clamp(old[1] + (rnd() - .5) * 2 * r, y0, y1)]; }
+      const nc = cost(P); if(nc <= c) c = nc; else P[i] = old;
+    }
+    if(c < bestC){ bestC = c; best = P; }
+  }
+  return best.map(p=> ({x: p[0] / W * 100, y: p[1] / H * 100}));
+}
+// a road bends a little to one side between two stops (viewBox 0-100, stretched to the canvas: the bend is worked out in pixels)
+function trailCurve(A, B, key){
+  const [W, H] = trailBox, dx = (B.x - A.x) * W / 100, dy = (B.y - A.y) * H / 100, k = (hashStr('bend:' + key) % 2 ? .13 : -.13);
+  return `M ${A.x} ${A.y} Q ${((A.x + B.x) / 2 - dy * k / W * 100).toFixed(2)} ${((A.y + B.y) / 2 + dx * k / H * 100).toFixed(2)} ${B.x} ${B.y}`;
+}
 function mapTrailPositions(map, raw){
-  const dp = mapTrailDepths(map), bi = map.nodes.indexOf(mapBossNode(map)), by = {}; dp.forEach((d,i)=>{ if(d >= 0 && i !== bi) (by[d] = by[d] || []).push(i); });
-  const ds = Object.keys(by).map(Number).sort((a, b)=> a - b), per = innerWidth < 768 ? 4 : 6, rows = Math.max(1, Math.ceil(ds.length / per)), cols = Math.min(per, ds.length);
-  const out = raw.slice();
-  ds.forEach((d, r)=>{
-    const row = Math.floor(r / per), c = r % per, col = row % 2 ? cols - 1 - c : c, ids = by[d];
-    const up = i=>{ const ys = (map.nodes[i].requires || []).map(k=> map.nodes.findIndex(n=> n.key === k)).filter(j=> j >= 0 && out[j]).map(j=> out[j].y); return ys.length ? ys.reduce((a, b)=> a + b, 0) / ys.length : 50; };
-    ids.sort((a, b)=> up(a) - up(b)); // a branch stands on its parent's side, so links cross less
-    const x = cols === 1 ? 50 : 11 + col * 78 / (cols - 1), y = 100 * (rows - row - .5) / rows + (c % 2 ? -1 : 1) * (rows === 1 ? 7 : 9 / rows);
-    const gap = rows === 1 ? 72 / Math.max(2, ids.length) : Math.min(64 / rows, 80 / rows / Math.max(1, ids.length - 1)); // a branch stays in its row
-    ids.forEach((i, j)=>{ out[i] = Object.assign({}, raw[i], {x: x + (ids.length > 2 && j % 2 ? 6 : 0), y: Math.min(88, Math.max(8, y + (j - (ids.length - 1) / 2) * gap))}); });
-  });
+  const dp = mapTrailDepths(map), bi = map.nodes.indexOf(mapBossNode(map)), out = raw.slice();
+  const ids = dp.map((d, i)=> d >= 0 && i !== bi ? i : -1).filter(i=> i >= 0), at = {}; ids.forEach((i, k)=>{ at[i] = k; }); if(bi >= 0) at[bi] = -1;
+  const links = []; map.nodes.forEach((nd, i)=>{ (Array.isArray(nd.requires) ? nd.requires : i > 0 ? [map.nodes[i-1].key] : []).forEach(k=>{ const j = map.nodes.findIndex(x=> x.key === k); if(at[i] != null && at[j] != null) links.push([at[j], at[i]]); }); });
+  trailBox = mapTrailBox(bi >= 0);
+  const key = [map.id, trailBox, bi, links].join('|');
+  if(!TRAIL_CACHE.has(key)) TRAIL_CACHE.set(key, trailPath(ids, links, dp, trailBox, hashStr('road:' + map.id)));
+  TRAIL_CACHE.get(key).forEach((p, k)=>{ out[ids[k]] = Object.assign({}, raw[ids[k]], p); });
   if(bi >= 0) out[bi] = Object.assign({}, raw[bi], {x: 50, y: 0}); // the boss stop is the big portrait above the canvas; its links end at the top, under it
   const taken = out.filter((p, i)=> dp[i] >= 0 && i !== bi), far = p=> Math.min(100, ...taken.map(q=> Math.hypot(p.x - q.x, (p.y - q.y) * .8)));
   map.nodes.forEach((n, i)=>{ if(dp[i] >= 0 || n.ambush || n.kind === 'tutorial') return; // the side stops (secret, chance) keep their spot when it is free
@@ -31291,6 +31339,7 @@ function mapTrailPositions(map, raw){
     out[i] = Object.assign({}, raw[i], {x: at.x, y: at.y}); taken.push(out[i]); });
   return ambushOnRoad(map, out);
 }
+function stopTag(map, node){ return adminModeEnabled ? skirmishCode(map.id, node.key) : node.name || ''; } // 2027-01-02 (MAPLOOK1): admins keep the codes under their stops
 function mapNodePositions(map){
   const pos = ambushOnRoad(map, mapNodePositionsRaw(map));
   // 2026-12-17 (package MAPUI1): the canvas sits between the bands, so keep every node a node-radius inside its edge (the layout editor shows the real spots)
@@ -33593,7 +33642,8 @@ function mapStopFaceHTML(map, node, progress, done){
 function mapBossNode(map){
   if(map.endless || map.tower || map.sub || map.id === 'mtut') return null;
   const fb = map.nodes.filter(n=> baseKind(n.kind || '') === 'finalboss'), bs = map.nodes.filter(n=> baseKind(n.kind || '') === 'boss');
-  return fb[fb.length - 1] || bs[bs.length - 1] || null;
+  const en = map.nodes.find(n=> n.ender && /^(boss|worldboss|finalboss)$/.test(n.kind || '')); // 2027-01-02 (MAPLOOK1): the map's last fight stands on top when it is a Boss or a Big boss (Maps 20 and 40 had none / the fight before)
+  return en || fb[fb.length - 1] || bs[bs.length - 1] || null;
 }
 function mapBossHTML(map, progress, visibleFlags){
   const bn = mapBossNode(map); if(!bn) return '';
@@ -33635,8 +33685,8 @@ function dockKicker(map, node){ const stops = map.nodes.filter(n=> n.kind !== 't
 function mapDockMount(map, body, mainEl, trailOn, fogShown, visibleFlags){
   const lay = mainEl.parentElement; if(!lay) return; lay.querySelectorAll(':scope > .map-dock').forEach(d=> d.remove());
   if(!trailOn || matchState) return;
-  const cv = document.getElementById('conquestCanvas'), nx = mapNextNode(map, visibleFlags, fogShown), stop = cv && cv.querySelector(nx ? `.map-node[data-lkey="${CSS.escape(nx.key)}"]` : '.map-gate:not(.is-shut, .is-opening)'); if(stop) stop.classList.add('is-next'); // 2027-01-01 (VILLAGE2D): the gold ring is the next fight's only
-  const node = mapDockNode(map, visibleFlags, fogShown); if(!node) return;
+  const cv = document.getElementById('conquestCanvas'), nx = mapNextNode(map, visibleFlags, fogShown) || (adminModeEnabled && fogShown[0] && fogShown[0].n), stop = cv && cv.querySelector(nx ? `.map-node[data-lkey="${CSS.escape(nx.key)}"]` : '.map-gate:not(.is-shut, .is-opening)'); if(stop) stop.classList.add('is-next'); // 2027-01-01 (VILLAGE2D): the gold ring is the next fight's only
+  const node = mapDockNode(map, visibleFlags, fogShown); if(!node){ mainEl.style.setProperty('--dock-h', '0px'); return; } // admins have no sheet: their panel opens on a tap
   const key = node.key; lay.insertAdjacentHTML('beforeend', `<div class="map-dock" id="mapDock">${fightSheetHTML(map, node, {id: 'mapDockFight', one: true, kicker: dockKicker(map, node)})}<button type="button" class="btn ghost map-dock-details" id="mapDockDetails">${escapeHtml(_t('Details'))}</button></div>`);
   const fb = lay.querySelector('#mapDockFight'); if(fb) fb.addEventListener('click', ()=> startConquestMatch(map.id, key, {stage: true}));
   const db = lay.querySelector('#mapDockDetails'); if(db) db.addEventListener('click', ()=>{ conquestDetailsKey = key; conquestSelectedNodeKey = key; renderConquestSubTab(body); });
@@ -33831,13 +33881,13 @@ function renderConquestSubTab(body){
         st = ` style="stroke:url(#${gid})"`; cls += ' is-half'; }
       if(hiddenPopNow.has(n.key) || hiddenPopNow.has(map.nodes[j].key)) cls += ' trail-pop'; // 2026-10-17: a hidden skirmish's trail draws in as it pops onto the map
       cls = cls.trim();
-      if(trailOn){ const my = ((A.y + B.y) / 2).toFixed(2); edgeLines.push(`<path ${cls ? `class="${cls}" ` : ''}${st} data-a="${map.nodes[j].key}" data-b="${n.key}" d="M ${A.x} ${A.y} C ${A.x} ${my}, ${B.x} ${my}, ${B.x} ${B.y}" />`); }
+      if(trailOn){ const d = n === fogBoss || skirmishCode(map.id, n.key) === AMBUSH_AT ? `M ${A.x} ${A.y} L ${B.x} ${B.y}` : trailCurve(A, B, map.id + n.key + map.nodes[j].key); edgeLines.push(`<path ${cls ? `class="${cls}" ` : ''}${st} data-a="${map.nodes[j].key}" data-b="${n.key}" d="${d}" />`); }
       else if(blocked){ const cx = geo.cx, cy = geo.cy;
         edgeLines.push(`<path class="${cls} is-curve"${st} data-a="${map.nodes[j].key}" data-b="${n.key}" d="M ${A.x} ${A.y} Q ${cx.toFixed(2)} ${cy.toFixed(2)} ${B.x} ${B.y}" />`); }
       else edgeLines.push(`<line ${cls ? `class="${cls}" ` : ''}${st} data-a="${map.nodes[j].key}" data-b="${n.key}" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" />`);
     });
   });
-  if(gateTo){ const A = positions[gateFrom], my = ((A.y + gateAt.y) / 2).toFixed(2); edgeLines.push(`<path${gateOpen ? '' : ' class="is-dark"'} data-b="gate" d="M ${A.x} ${A.y} C ${A.x} ${my}, ${gateAt.x} ${my}, ${gateAt.x} ${gateAt.y}" />`); }
+  if(gateTo) edgeLines.push(`<path${gateOpen ? '' : ' class="is-dark"'} data-b="gate" d="${trailCurve(positions[gateFrom], gateAt, map.id + 'gate')}" />`);
   // Item #5 (2026-09-18, "the green background represents the map... make it encompass the
   // whole of the lower window, including encompassing the tab pane"): the map-theme-* gradient
   // now lives on .conquest-main itself (this whole scrollable pane — see the CSS) rather than
@@ -33866,7 +33916,7 @@ function renderConquestSubTab(body){
       <svg class="map-trail-svg" viewBox="0 0 100 100" preserveAspectRatio="none">${trailGrads.length ? `<defs>${trailGrads.join('')}</defs>` : ''}${edgeLines.join('')}</svg>
       ${mapDecorHTML(map.id)}
       ${tutPhase ? '' : mapSpotsHTML(map, positions, progress)}
-      ${(map.id==='m1' && !loadTutorial2Done()) ? '' : `${map.id==='m1' ? mapWellHTML() : ''}${map.id==='m2' ? mapCaveHTML() : ''}${map.id==='mn' ? mapCampfireHTML() : ''}${map.id==='md' ? mapSkullHTML() : ''}${mapCuriositiesHTML(map)}`}${tutPhase ? '' : proMapNodesHTML(map, positions)}${tutPhase ? '' : `${freePackCourierHTML(map, positions)}${subMapEntrancesHTML(map, progress)}${subMapExitHTML(map, positions)}${wandererMapHTML(map, positions)}`}
+      ${(map.id==='m1' && !loadTutorial2Done()) ? '' : `${map.id==='m1' ? mapWellHTML() : ''}${map.id==='m2' ? mapCaveHTML() : ''}${map.id==='mn' ? mapCampfireHTML() : ''}${map.id==='md' ? mapSkullHTML() : ''}${mapCuriositiesHTML(map)}`}${tutPhase ? '' : proMapNodesHTML(map, positions, gateAt)}${tutPhase ? '' : `${freePackCourierHTML(map, positions)}${subMapEntrancesHTML(map, progress)}${subMapExitHTML(map, positions)}${wandererMapHTML(map, positions)}`}
       ${genDecor.map(d=> `<span class="map-decor map-decor-emoji ${d.cls}" style="left:${d.x.toFixed(1)}%; top:${d.y.toFixed(1)}%; font-size:${d.size}px;${d.rot?` transform:translate(-50%,-50%) rotate(${d.rot}deg);`:''}">${d.emoji}</span>`).join('')}
       ${map.nodes.map((node,i)=>{
         const id = conquestNodeId(map.id, node.key);
@@ -33903,7 +33953,7 @@ function renderConquestSubTab(body){
           const gate = ambLock ? AMBUSH_AT : tutSideNodeGated(map, node) ? tutSideGateFightCode(node) : '', gateTxt = ambLock ? TX('ui.map-ambush-blocks') : gate ? `Defeat ${gate} to unlock this` : '';
           return `<div class="map-node map-node-hidden${ambLock ? ' is-ambush-locked' : ''}${node.secret ? ' is-secret' + (hiddenPopNow.has(node.key) ? ' secret-pop' : '') : ''}${gate ? ' is-gated' : ''}" data-lkey="${node.key}" role="img" aria-label="${escapeAttr(gateTxt || 'Locked skirmish')}" style="${style}" title="${escapeAttr(gateTxt || 'Locked — clear the previous skirmish on this trail first')}">
             <span class="map-node-ico map-node-ico-locked">${node.icon}</span><span class="map-node-lock">🔒</span>${gate ? `<span class="map-node-code" aria-hidden="true">${skirmishCode(map.id, node.key)}</span><span class="map-node-gate" aria-hidden="true">${escapeHtml(gateTxt)}</span>` : ''}
-            ${trailOn ? `<span class="map-node-tag" aria-hidden="true">${escapeHtml(node.name || '')}</span>` : ''}
+            ${trailOn ? `<span class="map-node-tag" aria-hidden="true">${escapeHtml(stopTag(map, node))}</span>` : ''}
           </div>`;
         }
         // Bugfix 2026-09-30 (same repeat report as the tutorial-node fix above — a cleared real
@@ -33914,7 +33964,7 @@ function renderConquestSubTab(body){
         // same spot/treatment as the locked 🔒 badge just above.
         return `<button type="button" data-lkey="${node.key}" aria-label="${escapeAttr(node.name+' — '+kindLabelOf(node, map.id)+(done?', cleared':''))}" class="map-node kind-${node.kind} kind-base-${baseKind(node.kind)} ${node.secret ? 'is-secret' + (hiddenPopNow.has(node.key) ? ' secret-pop' : '') : ''} ${node.ambush ? 'is-ambush is-floating foe-' + (node.faction === 'hummingbirds' ? 'humming' : 'otter') + (ambushState().justPopped ? ' ambush-pop' : '') : ''} ${node.jumper ? 'is-jumper jumper-' + (node.entrance || 'meteor') : ''} ${flairLairNode(map, node) ? 'is-lair-final' : ''} ${done?'done':''}${done && node.tower ? ' is-free-replay' : '' /* 2026-10-18 (package Z): a cleared Spire floor, blue-grey */} ${node.key===conquestSelectedNodeKey?'selected':''}" style="${style}" data-nodekey="${node.key}">
           ${mapStopFaceHTML(map, node, progress, done) /* 2026-12-18 (UIUX1-D) */}${vis3NodeFrameHTML(node) /* VIS3 (2026-10-26, V5): a boss's skull frame, an elite's mark */}${flairLairNode(map, node) ? flairLairNodeHTML() /* FLAIR1 (2026-10-28): the lair's last fight: a molten ring and a crown of flame */ : ''}${(()=>{ const sn = scaleNodeAt(map.id, node.key); if(!sn) return ''; const f = loadDialogueFlags(); if(f[scaleFlagKey(sn)]) return '<span class="map-node-scale is-found" title="You found the Dragon Scale here" aria-hidden="true">🐉</span>'; return scalesFound().length ? '<span class="map-node-scale" title="' + escapeAttr(TX('ui.rw-glint')) + '" aria-hidden="true"></span>' : ''; })()}${KIND_GLYPH[node.kind] ? `<span class="map-node-kind" title="${escapeAttr(KIND_LABEL[node.kind]||'')}" aria-hidden="true">${KIND_GLYPH[node.kind]}</span>` : ''}<span class="map-node-code" aria-hidden="true">${skirmishCode(map.id, node.key)}</span>${done && node.tower ? `<span class="map-node-free">${escapeHtml(TX('ui.tower-free-tag'))}</span>` : ''}${(()=>{ /* 2026-11-05 (package UI21, IDEA-EARLY-4): the fight's best rank (saved per fight in progress.ranks). 2026-11-05 22:24 (owner: "Do not put the rank beside the skirmish icon. ... make the background green the emblem instead ... but without the letters"): the cleared node's green fill takes the rank emblem's colours, no letter */ const br = done && !node.tower && progress.ranks && progress.ranks[conquestNodeId(map.id, node.key)]; return br ? `<span class="map-node-rankbg rank-${escapeAttr(br)}" title="${escapeAttr(br)}" aria-hidden="true"></span>` : ''; })()}
-          ${trailOn ? `<span class="map-node-tag" aria-hidden="true">${escapeHtml(node.name || '')}</span>` : ''}
+          ${trailOn ? `<span class="map-node-tag" aria-hidden="true">${escapeHtml(stopTag(map, node))}</span>` : ''}
         </button>`;
       }).join('')}${gateTo ? mapGateHTML(gateTo, gateAt, gateOpen, gateFresh) : ''}
 ${fogHTML}

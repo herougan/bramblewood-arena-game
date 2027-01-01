@@ -993,9 +993,9 @@ function secretDesignedLinks(mapId, key){
   return (Array.isArray(s.e.requires) ? s.e.requires : (s.e.near ? [s.e.near] : [])).slice();
 }
 function bossWordOf(node, mapId){
-  if(!node || !(node.ender || /^(boss|worldboss|finalboss)$/.test(node.kind || ''))) return '';
+  if(!node || !(node.ender || node.kind === 'worldboss')) return '';
   const m = CONQUEST_MAPS.find(x=> mapId ? x.id === mapId : x.nodes && x.nodes.includes(node)) || (node.mapId && CONQUEST_MAPS.find(x=> x.id === node.mapId));
-  const n = m && (!m.sub || node.kind === 'worldboss') ? mapNumberOf(m.id) : 0;
+  const n = m && !m.endless && (!m.sub || node.kind === 'worldboss') ? mapNumberOf(m.id) : 0;
   return !n ? '' : n % 100 === 0 ? 'World Boss' : n % 20 === 0 ? 'Big boss' : n % 5 === 0 ? 'Boss' : 'Mini-boss';
 }
 function mapsk3PayOwed(){ const p = loadConquestProgress(), o = p.mapsk3Owed; if(!o || !o.length) return 0;
@@ -1041,17 +1041,13 @@ function mapTrailDepths(map){
   return map.nodes.map((n,i)=> (n.secret || n.jumper || n.ambush || n.kind === 'tutorial' || n.chance > 0) ? -1 : dep(i));
 }
 function mapTrailPositions(map, raw){
-  const dp = mapTrailDepths(map), bi = map.nodes.indexOf(mapBossNode(map)), by = {}; dp.forEach((d,i)=>{ if(d >= 0 && i !== bi) (by[d] = by[d] || []).push(i); });
-  const ds = Object.keys(by).map(Number).sort((a, b)=> a - b), per = innerWidth < 768 ? 4 : 6, rows = Math.max(1, Math.ceil(ds.length / per)), cols = Math.min(per, ds.length);
-  const out = raw.slice();
-  ds.forEach((d, r)=>{
-    const row = Math.floor(r / per), c = r % per, col = row % 2 ? cols - 1 - c : c, ids = by[d];
-    const up = i=>{ const ys = (map.nodes[i].requires || []).map(k=> map.nodes.findIndex(n=> n.key === k)).filter(j=> j >= 0 && out[j]).map(j=> out[j].y); return ys.length ? ys.reduce((a, b)=> a + b, 0) / ys.length : 50; };
-    ids.sort((a, b)=> up(a) - up(b));
-    const x = cols === 1 ? 50 : 11 + col * 78 / (cols - 1), y = 100 * (rows - row - .5) / rows + (c % 2 ? -1 : 1) * (rows === 1 ? 7 : 9 / rows);
-    const gap = rows === 1 ? 72 / Math.max(2, ids.length) : Math.min(64 / rows, 80 / rows / Math.max(1, ids.length - 1));
-    ids.forEach((i, j)=>{ out[i] = Object.assign({}, raw[i], {x: x + (ids.length > 2 && j % 2 ? 6 : 0), y: Math.min(88, Math.max(8, y + (j - (ids.length - 1) / 2) * gap))}); });
-  });
+  const dp = mapTrailDepths(map), bi = map.nodes.indexOf(mapBossNode(map)), out = raw.slice();
+  const ids = dp.map((d, i)=> d >= 0 && i !== bi ? i : -1).filter(i=> i >= 0), at = {}; ids.forEach((i, k)=>{ at[i] = k; }); if(bi >= 0) at[bi] = -1;
+  const links = []; map.nodes.forEach((nd, i)=>{ (Array.isArray(nd.requires) ? nd.requires : i > 0 ? [map.nodes[i-1].key] : []).forEach(k=>{ const j = map.nodes.findIndex(x=> x.key === k); if(at[i] != null && at[j] != null) links.push([at[j], at[i]]); }); });
+  trailBox = mapTrailBox(bi >= 0);
+  const key = [map.id, trailBox, bi, links].join('|');
+  if(!TRAIL_CACHE.has(key)) TRAIL_CACHE.set(key, trailPath(ids, links, dp, trailBox, hashStr('road:' + map.id)));
+  TRAIL_CACHE.get(key).forEach((p, k)=>{ out[ids[k]] = Object.assign({}, raw[ids[k]], p); });
   if(bi >= 0) out[bi] = Object.assign({}, raw[bi], {x: 50, y: 0});
   const taken = out.filter((p, i)=> dp[i] >= 0 && i !== bi), far = p=> Math.min(100, ...taken.map(q=> Math.hypot(p.x - q.x, (p.y - q.y) * .8)));
   map.nodes.forEach((n, i)=>{ if(dp[i] >= 0 || n.ambush || n.kind === 'tutorial') return;
@@ -1059,6 +1055,7 @@ function mapTrailPositions(map, raw){
     out[i] = Object.assign({}, raw[i], {x: at.x, y: at.y}); taken.push(out[i]); });
   return ambushOnRoad(map, out);
 }
+function stopTag(map, node){ return adminModeEnabled ? skirmishCode(map.id, node.key) : node.name || ''; }
 function mapNodePositions(map){
   const pos = ambushOnRoad(map, mapNodePositionsRaw(map));
   if(map.endless || (typeof conquestLayoutEdit !== 'undefined' && conquestLayoutEdit)) return pos;
@@ -1185,8 +1182,8 @@ function mapBossHTML(map, progress, visibleFlags){
 function mapDockMount(map, body, mainEl, trailOn, fogShown, visibleFlags){
   const lay = mainEl.parentElement; if(!lay) return; lay.querySelectorAll(':scope > .map-dock').forEach(d=> d.remove());
   if(!trailOn || matchState) return;
-  const cv = document.getElementById('conquestCanvas'), nx = mapNextNode(map, visibleFlags, fogShown), stop = cv && cv.querySelector(nx ? `.map-node[data-lkey="${CSS.escape(nx.key)}"]` : '.map-gate:not(.is-shut, .is-opening)'); if(stop) stop.classList.add('is-next');
-  const node = mapDockNode(map, visibleFlags, fogShown); if(!node) return;
+  const cv = document.getElementById('conquestCanvas'), nx = mapNextNode(map, visibleFlags, fogShown) || (adminModeEnabled && fogShown[0] && fogShown[0].n), stop = cv && cv.querySelector(nx ? `.map-node[data-lkey="${CSS.escape(nx.key)}"]` : '.map-gate:not(.is-shut, .is-opening)'); if(stop) stop.classList.add('is-next');
+  const node = mapDockNode(map, visibleFlags, fogShown); if(!node){ mainEl.style.setProperty('--dock-h', '0px'); return; }
   const key = node.key; lay.insertAdjacentHTML('beforeend', `<div class="map-dock" id="mapDock">${fightSheetHTML(map, node, {id: 'mapDockFight', one: true, kicker: dockKicker(map, node)})}<button type="button" class="btn ghost map-dock-details" id="mapDockDetails">${escapeHtml(_t('Details'))}</button></div>`);
   const fb = lay.querySelector('#mapDockFight'); if(fb) fb.addEventListener('click', ()=> startConquestMatch(map.id, key, {stage: true}));
   const db = lay.querySelector('#mapDockDetails'); if(db) db.addEventListener('click', ()=>{ conquestDetailsKey = key; conquestSelectedNodeKey = key; renderConquestSubTab(body); });

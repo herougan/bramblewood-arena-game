@@ -6353,6 +6353,8 @@ let mapLayoutSnapshot = null;;
 let mapLayoutSnapshotMap = null;;
 let conquestLinkEdit = false, conquestLinkFrom = null;;
 const SE_FIELD_LABEL = {armour:'Skirmish Armour', armourLayers:'bonus health layers', cardLevels:'card levels', leaders:'leaders', name:'name', icon:'icon', kind:'kind', hqHp:'bramble Health', flavor:'flavour', deck:'enemy deck', requires:'requirements', characterId:'bramble', battleMode:'battle mode', enemyBehaviour:'out-of-moves behaviour', ai:'CPU difficulty', revealDeck:'deck reveal', dialogue:'dialogue', rewards:'rewards'};;
+let trailBox = [354, 520];;
+const TRAIL_CACHE = new Map();;
 let conquestSelectedMap = CONQUEST_MAPS[0].id;;
 let conquestSelectedNodeKey = null;;
 (function closeNodePanelOnOutsideClick(){
