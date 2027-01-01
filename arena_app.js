@@ -27954,6 +27954,9 @@ function wireArenaFieldShowcase(root){
 function arenaPvpPairHTML(){
   const left = pvpTicketsLeft(), nx = msUntilNextPvpTicket(), sd = loadStandardDeck(), sdN = deckTotal(sd);
   const tk = `<span class="ar3-tk" title="${escapeAttr(TX('ui.ar-tickets-tip', {cap: PVP_TICKETS_PER_DAY}))}"><b>${left}/${PVP_TICKETS_PER_DAY}</b> 🎟️${nx == null ? '' : ` <small>+1 ${clockText(nx)}</small>`}</span>`;
+  // 2027-01-02 (PAGES4): what a win pays, before the fight, one line of icons (settlePvpAfterMatch's 3 Laurels and 4 Maple Leaves at the Arena's rate; the odd Dust is left out)
+  const paid = [['laurels', 3], ['gold', Math.floor(4 * econMult('arena', 'gold'))]];
+  const pay = `<p class="ar3-pay" role="img" aria-label="${escapeAttr('🏆 ' + paid.map(([k, n])=> '+' + n + ' ' + CURRENCY_META[k].label).join(', '))}">🏆 ${paid.map(([k, n])=> `<b>+${n} ${CURRENCY_META[k].glyph}</b>`).join(' ')}</p>`;
   return `<div class="ar3-pvp" role="group" aria-label="PvP">
     <div class="ar3-pvp-row">
       <button type="button" class="btn primary big ar3-pvp-btn is-collection" id="startPvpBtn" ${left ? '' : 'disabled'} title="${escapeAttr(TX('ui.ar-pvp-collection-tip'))}">
@@ -27961,6 +27964,7 @@ function arenaPvpPairHTML(){
       <button type="button" class="btn primary big ar3-pvp-btn is-standard" id="startPvpStdBtn" ${left ? '' : 'disabled'} title="${escapeAttr(TX('ui.ar-pvp-standard-tip'))}">
         <span class="ar3-pvp-ico" aria-hidden="true">🃏</span><span class="ar3-pvp-lbl">${escapeHtml(TX('ui.ar-pvp-standard'))}</span><span class="ar3-pvp-sub">${escapeHtml(TX('ui.ar-pvp-standard-sub'))}</span></button>
     </div>
+    ${pay}
     <div class="ar3-pvp-foot">${tk}<button type="button" class="ar3-chip ar3-chip-btn" data-uwr-go title="${escapeAttr(_t('Ranking'))}">🏅 <b>${escapeHtml(rankLabel('collection'))}</b></button>
       <button type="button" class="btn small ghost ar3-std-deck ${sdN === DECK_SIZE ? '' : 'is-short'}" id="stdDeckBtn" title="${escapeAttr(TX('ui.ar-std-deck-tip'))}">🃏 ${escapeHtml(TX('ui.ar-std-deck', {n: sdN, size: DECK_SIZE}))}</button></div>
   </div>`;
@@ -29589,7 +29593,7 @@ function mo1OldOpen(p, chain, oldKeys, base){ // 2026-12-12 (MAPS2): base = maps
   return Object.keys(chain).filter(open);
 }
 function loadConquestProgress(){
-  try{ const raw = localStorage.getItem(CONQUEST_PROGRESS_KEY); if(raw){ const p = JSON.parse(raw); if(!p.ranks) p.ranks = {};
+  try{ const raw = localStorage.getItem(CONQUEST_PROGRESS_KEY); if(raw){ const p = JSON.parse(raw); if(!p.ranks) p.ranks = {}; if(!p.completed) p.completed = []; if(!p.raidUnlocked) p.raidUnlocked = []; /* 2027-01-02 (PAGES4): a save from before the raids left the Profile blank */
     if(!p.mo1130){ try{ p.keepOpen = [...new Set((p.keepOpen || []).concat(mo1OldOpen(p)))]; p.mo1130 = 1; localStorage.setItem(CONQUEST_PROGRESS_KEY, JSON.stringify(p)); try{ localStorage.removeItem('bramblewood_last_map_v1' /* LAST_MAP_KEY, declared further down */); }catch(e){} }catch(e){} } // MAPORDER1-B: once; then the road resumes at the first open, uncleared map (healMapProgress)
     if(!p.mo1205){ try{ p.keepOpen = [...new Set((p.keepOpen || []).concat(mo1OldOpen(p, MO3_OLD_CHAIN)))]; p.mo1205 = 1; localStorage.setItem(CONQUEST_PROGRESS_KEY, JSON.stringify(p)); try{ localStorage.removeItem('bramblewood_last_map_v1'); }catch(e){} }catch(e){} } // MAPORDER3: once, after the MAPORDER1-B step above
     if(!p.bio1205){ try{ p.keepOpen = [...new Set((p.keepOpen || []).concat(mo1OldOpen(p, MO3_OLD_CHAIN, {mi: ['17-A-1', '17-A-2', '17-A-3', '17-A-4']})))]; p.bio1205 = 1; localStorage.setItem(CONQUEST_PROGRESS_KEY, JSON.stringify(p)); try{ localStorage.removeItem('bramblewood_last_map_v1'); }catch(e){} }catch(e){} } // BIOME2-B: once; Maps 34-36 changed and the Ice Hollow grew, every map open before stays open
@@ -71919,6 +71923,7 @@ function profileHeroHTML(){
     <div class="pf-who">
       <h2 class="pf-name ui16-name">${ui16NameHTML(av, name)}</h2>
       ${cloudCardAdmin ? '<span class="admin-badge">🛡 Admin</span>' : ''}
+      <small class="pf-score">${escapeHtml(TX('ui.score-title'))}: <b>${collectionScoreInfo().score}</b></small>${'' /* 2027-01-02 (PAGES4): the score beside your face, on the first screen */}
     </div>
     <div class="pf-rank" title="${escapeAttr(_t('Ranking'))}">
       <span class="conquest-rank-badge">🏅 ${escapeHtml(rankLabel('collection'))}</span>
@@ -72129,9 +72134,9 @@ function renderProfile(){
     ${profileHeroHTML()}
     ${res3LevelTrackHTML(rewardPackBoosterHTML) /* RES3 (2026-10-26, R9, B1) */}
     <div class="pf-sheet">
-      <div class="pf-wallet"><div class="pf-wallet-row">${['gold','gems','dust','metal'].concat(featureUnlockedSafe('tavern') || (myCurrencies.beer||0) > 0 ? ['beer'] : []).concat(blossomsShown() ? ['blossoms'] : [] /* 2026-10-30 (ECON1) */).map(k=> currencyPillHTML(k)).join('')}</div></div>
       ${profileCollectionCardHTML() /* 2026-10-18 (package C): the collection score, beside the achievements */}
       ${profileAchievementsCardHTML()}
+      <div class="pf-wallet"><div class="pf-wallet-row">${['gold','gems','dust','metal'].concat(featureUnlockedSafe('tavern') || (myCurrencies.beer||0) > 0 ? ['beer'] : []).concat(blossomsShown() ? ['blossoms'] : [] /* 2026-10-30 (ECON1) */).map(k=> currencyPillHTML(k)).join('')}</div></div> ${'' /* 2027-01-02 (PAGES4): the wallet below what you are and what is next */}
       ${profileUpgradesHTML() /* 2026-10-18 (package DK, owner 00:08): one row per place; each opens that place's ⬆️ Upgrades tab */}
       ${profileMedalsHTML() /* 2026-10-15: Medals moved here from the Notices */}
       ${loadRecentOpponents().length ? matchLogPanelHTML() /* 2026-10-21 (package AR): the match log, moved here from the Arena */ : ''}
