@@ -6021,7 +6021,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.exm-s6": "Your bramble starts with {n} Health less",
   "ui.exm-s7": "Bosses' units have +1/+1",
   "ui.exm-s8": "Bosses carry an artefact",
-  "ui.exm-seed": "Seed: {s}",
+  "ui.exm-seed": "Seed: {seed}",
   "ui.exm-seed-d": "The same seed deals the same road. Leave it empty for a new one.",
   "ui.exm-m-begun": "Runs begun",
   "ui.exm-m-ended": "Finished",

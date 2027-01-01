@@ -7730,7 +7730,7 @@
  "Your bramble starts with {n} Health less": "내 덤불 시작 체력 -{n}",
  "Bosses' units have +1/+1": "보스 유닛 +1/+1",
  "Bosses carry an artefact": "보스가 아티팩트를 지닌다",
- "Seed: {s}": "시드: {s}",
+ "Seed: {seed}": "시드: {seed}",
  "The same seed deals the same road. Leave it empty for a new one.": "같은 시드는 같은 길. 비우면 새 길.",
  "Runs begun": "시작한 도전",
  "Finished": "완료",

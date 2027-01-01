@@ -7729,7 +7729,7 @@
  "Your bramble starts with {n} Health less": "自分のいばらの開始体力-{n}",
  "Bosses' units have +1/+1": "ボスのユニット+1/+1",
  "Bosses carry an artefact": "ボスがアーティファクトを持つ",
- "Seed: {s}": "シード：{s}",
+ "Seed: {seed}": "シード：{seed}",
  "The same seed deals the same road. Leave it empty for a new one.": "同じシードなら同じ道。空なら新しい道。",
  "Runs begun": "始めた回数",
  "Finished": "終えた回数",

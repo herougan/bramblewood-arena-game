@@ -7730,7 +7730,7 @@
  "Your bramble starts with {n} Health less": "உன் முட்புதர் {n} உயிர் குறைவாகத் தொடங்கும்",
  "Bosses' units have +1/+1": "தலைவர்களின் வீரர்களுக்கு +1/+1",
  "Bosses carry an artefact": "தலைவர்கள் கலைப்பொருள் வைத்திருப்பர்",
- "Seed: {s}": "விதை: {s}",
+ "Seed: {seed}": "விதை: {seed}",
  "The same seed deals the same road. Leave it empty for a new one.": "ஒரே விதை ஒரே பாதையைத் தரும். புதியதற்கு காலியாக விடு.",
  "Runs begun": "தொடங்கிய பயணங்கள்",
  "Finished": "முடித்தவை",

@@ -7728,7 +7728,7 @@
  "Your bramble starts with {n} Health less": "Tu zarzal empieza con {n} de Salud menos",
  "Bosses' units have +1/+1": "Las unidades de los jefes tienen +1/+1",
  "Bosses carry an artefact": "Los jefes llevan un artefacto",
- "Seed: {s}": "Semilla: {s}",
+ "Seed: {seed}": "Semilla: {seed}",
  "The same seed deals the same road. Leave it empty for a new one.": "La misma semilla da el mismo camino. Déjalo vacío para uno nuevo.",
  "Runs begun": "Partidas empezadas",
  "Finished": "Terminadas",
