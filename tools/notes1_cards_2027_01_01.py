@@ -6,7 +6,7 @@ P = 'canonical/cards.json'
 CARDS = {
  'war-panther': ({'health': 17, 'effects': {'revenge': True}}, "Revenge: a big plain cat that goes down fighting"),
  'bear-cub': ({'health': 5, 'effects': {'delivery': {'v': 3, 'res': 'berry'}}}, "Delivery {Berries}: the cub was plain; bears bring berries"),
- 'chuckwalla-waterbearer': ({'effects': {'dry': True, 'nursing': {'v': 1, 'who': 'all'}}}, "Nursing for every hurt ally: its gourd goes round the whole tribe"),
+ 'chuckwalla-waterbearer': ({'attack': 1, 'health': 5, 'effects': {'dry': True, 'nursing': {'v': 1, 'who': 'all'}}}, "Nursing for every hurt ally: its gourd goes round the whole tribe"),
  'nectar-vintner': ({'health': 2, 'effects': {'flying': True, 'nursing': {'v': 1, 'berries': 2}}}, "Nursing with Berries: it pours two strong rounds, then plain nectar"),
  'ringed-seal': ({'attack': 3, 'health': 9, 'effects': {'tide': True, 'triggers': [{'on': 'onAllyStruck', 'do': 'heal', 'amount': 2}]}}, "On Ally Struck: it nurses whoever was hit"),
  'woodland-caribou': ({'health': 12, 'effects': {'guardian': True, 'nursing': 1}, 'levelBonus': {'3': {'attack': 1}, '7': {'health': 1, 'skills': {'nursing': 2}}, '10': {'health': 3}}}, "the tanky nurse: Guardian and Nursing on one wall"),

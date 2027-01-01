@@ -5335,6 +5335,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   }
   // The CPU (every level). A unit its Deadly Injury kills as it lands is worth what its death does now, and is held when that is next to nothing.
   const n1DiesOnPlay = d=> !!(d && d.effects && d.effects.injuredDeadly && injuryOf(d, Number(d.health) || 0, true) >= (Number(d.health) || 0) && !d.effects.endurance && !d.effects.thanatosis);
+  // What the CPU counts as a card's skills (1.5 points each in its rough card values). Not Revenge: counting it made the CPU save for a Wait 3 War Panther
+  // over better plays (17-5 Giraffe Vanguard went from 71.5 to 84 for the player; the strike itself moves nothing there).
+  function n1SkillCount(d){ const e = d.effects || {}; return Object.keys(e).length - (e.revenge ? 1 : 0); }
   function n1HitWorth(c, n){ return !c ? 0 : Math.min(n, c.hp) * 0.45 + (n >= c.hp ? (c.atk || 0) + 1 : 0); }
   function n1DeathWorth(players, aiId, d){ const e = d.effects || {}, ai = players[aiId], foes = aiFoes(allLive(players[otherId(aiId)])), sum = n=> foes.reduce((t, c)=> t + n1HitWorth(c, n), 0), top = n=> Math.max(0, ...foes.map(c=> n1HitWorth(c, n)));
     let v = (e.nova ? sum(w2N(d, 'nova')) : 0) + (e.revenge ? top(Number(d.attack) || 0) : 0);
@@ -5346,7 +5349,6 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function n1Worth(players, aiId, id, body){ const d = CARD_DEFS[id] || {}, e = d.effects || {}, ai = players[aiId]; let v = 0;
     if(n1DiesOnPlay(d)){ const w = n1DeathWorth(players, aiId, d); return w < 1.5 ? -99 : w - body; }
     const others = allLive(ai).length, hurt = n1Hurt(ai, null).length;
-    if(e.revenge) v -= 1.5;
     if(e.nursingWho === 'all') v += Math.min(4, Math.max(hurt, others * 0.5)) * numN(e.nursing, 2) * 0.5;
     if(e.nursingBerries) v += others ? 1 : 0;
     if(e.deliveryRes === 'berry') v += hurt ? numN(e.delivery, 1) * 0.4 : -0.5;
@@ -10630,7 +10632,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // threats) were almost never played. Now, holding a card it can't afford yet, it pitches its
     // weakest other card to the Graveyard first (+1 Lumber, once a turn, same as a player), and once
     // a saved-for card is affordable it usually plays that instead of a random free one.
-    const cardValue = id=>{ const d = CARD_DEFS[id] || {}; return (d.attack||0) + (d.health||0)*0.45 + Object.keys(d.effects||{}).length*1.5 + costOfCard(id)*2; };
+    const cardValue = id=>{ const d = CARD_DEFS[id] || {}; return (d.attack||0) + (d.health||0)*0.45 + n1SkillCount(d)*1.5 + costOfCard(id)*2; };
     // The pitch (2026-10-18, CPU difficulty): the basic and smart CPUs pitch their weakest card (cardValue); the smartest pitches the
     // one least useful to it on this battlefield: a field card is kept for its moment (more so when it would help now), a unit that
     // would swing blind here is worth less, a Tide unit with the tide in or a flyer in the wind more. No dice.
@@ -12243,7 +12245,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // bramble is down by the repair or more), with the least valuable card that it cannot play now.
   function eng23AiBramble(players, sideOf, aiId, stats, events){
     const ai = players[aiId], foe = players[otherId(aiId)]; if(!ai || !foe) return;
-    const value = id=>{ const d = CARD_DEFS[id] || {}; return (d.attack||0) + (d.health||0)*0.45 + Object.keys(d.effects||{}).length*1.5 + costOfCard(id)*2; }; // aiTakeTurnOnce's cardValue
+    const value = id=>{ const d = CARD_DEFS[id] || {}; return (d.attack||0) + (d.health||0)*0.45 + n1SkillCount(d)*1.5 + costOfCard(id)*2; }; // aiTakeTurnOnce's cardValue
     if(eng23CanAim(ai)){ const n = ai.aimedBolt, foes = aiFoes(allLive(foe)), byAtk = (a, b)=> (b.atk||0) - (a.atk||0) || (a.uid - b.uid);
       const kill = foes.filter(c=> c.hp <= n).sort(byAtk)[0];
       if(kill) aimedBolt(players, sideOf, aiId, kill.slot, stats, events);

@@ -52727,14 +52727,14 @@
    "animalGroup": "lizard",
    "subtype": null,
    "faction": "supporting-folk",
-   "size": "small",
+   "size": "tiny",
    "stage": 4,
    "firstMap": 19,
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 2,
-    "health": 6,
+    "attack": 1,
+    "health": 5,
     "dmg": "physical",
     "resist": []
    },
