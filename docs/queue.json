@@ -5063,9 +5063,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/forge3.md",
    "log": "docs/design/forge3-log-2027-01-01.md",
-   "status": "running",
+   "status": "done",
    "started": "2027-01-01T21:45:42",
-   "updated": "2027-01-01T21:45:42",
+   "updated": "2027-01-01T23:05:12",
    "last_log_line": "",
    "review": ""
   }
