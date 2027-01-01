@@ -74,14 +74,14 @@ const Sound3 = (()=>{
       p.setValueAtTime(pk, t); if(ring < len - 0.02){ p.setValueAtTime(pk, Math.max(t, stop - rel)); p.setTargetAtTime(0, Math.max(t, stop - rel), rel/4); } s.start(t, 0); s.stop(stop); return stop; }; }
 
   async function cues(){ const T = SOUND_BANK.takes; if(!T || stat.takes) return; const row = Object.values(T.cues).flatMap(q=> q.t); stat.takes = await open(T, row);
-    for(const [set, q] of Object.entries(T.cues)) (q.for || [set]).forEach(n=>{ TAKES[n] = Object.assign({last: -1}, q); }); SoundKit.recorded = recorded; try{ Ambience.refresh(); }catch(e){} } // the place's loop can come now
+    for(const [set, q] of Object.entries(T.cues)) (q.for || [set]).forEach(n=>{ TAKES[n] = Object.assign({last: -1}, q); }); SoundKit.recorded = recorded; }
   let bandP = null; const band = ()=> bandP || (bandP = notes()); // the music and the first touch both ask
   async function notes(){ const N = SOUND_BANK.notes; if(!N) return; stat.notes = await open(N, Object.values(N.zones).flat());
     Music2.setBank(()=> Object.fromEntries(Object.entries(N.zones).map(([k, z])=> [k, voice(k, z)]))); try{ Songbook.renew(); }catch(e){} }
   const wantsMusic = ()=>{ try{ return menuMusicVolume() > 0 || battleMusicVolume() > 0; }catch(e){ return false; } };
   function music(){ return thrifty() || small() ? Promise.resolve() : band(); }
   return {stat, sizeOf, callOf, far, place, bed, cues, band, voice, VOICE, takes: TAKES,
-    async start(){ if(stat.asked++) return; if(thrifty()) return; await cues().catch(e=>{ stat.takesErr = String(e); }); if(wantsMusic()) await music().catch(e=>{ stat.notesErr = String(e); }); },
+    async start(){ if(stat.asked++) return; if(thrifty()) return; await cues().catch(e=>{ stat.takesErr = String(e); }); try{ Ambience.refresh(); }catch(e){} /* the place's loop can come now */ if(wantsMusic()) await music().catch(e=>{ stat.notesErr = String(e); }); },
     // a piece waits for its instruments, at most WAIT_MS for the first (then it is played with the made voices)
     hold(){ const WAIT_MS = 7000; if(stat.notes || stat.held || !wantsMusic() || thrifty() || small() || !SOUND_BANK.notes) return Promise.resolve(); stat.held = true;
       return Promise.race([band().catch(e=>{ stat.notesErr = String(e); }), new Promise(ok=> setTimeout(ok, WAIT_MS))]); }};

@@ -7570,6 +7570,7 @@ const Ambience = (()=>{
     refresh(){ if(!allowed()){ retire(cur); cur = null; } else apply(); }, // 2026-12-07 (SFX1207): the mixer changed
     info(){ return cur ? {kind: cur.kind, flavor: cur.flavor, layers: Object.keys(cur.layers)} : null; }, // 2026-12-03 (AMB2): for the test
     current(){ return cur ? cur.kind : null; },
+    scene(){ return cur; }, // SOUND5: for the test and the listening page
     setVolume(v){ vol = v; const c = C(); if(master && c) master.gain.setTargetAtTime(vol*LEVEL, c.currentTime, 0.1); if(vol <= 0){ retire(cur); cur = null; } else apply(); },
     // Ducking (2026-10-05): dip under a big moment, then breathe back. depth 0..1 of the level kept.
     duck(keep, holdMs){
@@ -7957,8 +7958,7 @@ function ambienceKindForMatch(m){
 // The layers a place adds to its scene (AMB2): o = {rain, sandstorm, fog}. Sand on desert biomes or in a Sandstorm (not in rain); rumble on
 // volcano, lava and ash kinds (2, 8, 10) and the ice volcano; fog on MISTY_MAPS or when o.fog.
 // 2027-01-01 (SOUND5): the recorded loop of a place, by biome. Ash and forge keep their made rumble; the Pale Desert is still, hot air (owner 10-19), so it has none
-const BED_OF = {forest: 'forest', meadow: 'forest', beach: 'shore', reef: 'shore', water: 'river', cave: 'cave', desert: 'desert', warfield: 'desert', castle: 'desert', savanna: 'jungle', swamp: 'jungle', alpine: 'peaks', tundra: 'peaks', frostfire: 'peaks'};
-const AMB_SAND_BIOMES = new Set(['desert', 'paledesert']), AMB_RUMBLE_KINDS = new Set([2, 8, 10]);
+const AMB_SAND_BIOMES = new Set(['desert', 'paledesert']), AMB_RUMBLE_KINDS = new Set([2, 8, 10]), BED_OF = {forest: 'forest', meadow: 'forest', beach: 'shore', reef: 'shore', water: 'river', cave: 'cave', desert: 'desert', warfield: 'desert', castle: 'desert', savanna: 'jungle', swamp: 'jungle', alpine: 'peaks', tundra: 'peaks', frostfire: 'peaks'};
 function ambienceFx(mapId, o){
   o = o || {}; const k = (typeof BramblewoodShaders!=='undefined' && BramblewoodShaders.MAP_KIND) ? BramblewoodShaders.MAP_KIND[mapId] : null;
   return {bed: BED_OF[MAP_BIOME_OF[mapId]] || null, rain: !!o.rain, storm: !!o.sandstorm, glass: !!o.glass, sand: !o.rain && (AMB_SAND_BIOMES.has(MAP_BIOME_OF[mapId]) || !!o.sandstorm),

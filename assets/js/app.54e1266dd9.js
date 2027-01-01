@@ -3093,6 +3093,7 @@ const Ambience = (()=>{
     refresh(){ if(!allowed()){ retire(cur); cur = null; } else apply(); },
     info(){ return cur ? {kind: cur.kind, flavor: cur.flavor, layers: Object.keys(cur.layers)} : null; },
     current(){ return cur ? cur.kind : null; },
+    scene(){ return cur; },
     setVolume(v){ vol = v; const c = C(); if(master && c) master.gain.setTargetAtTime(vol*LEVEL, c.currentTime, 0.1); if(vol <= 0){ retire(cur); cur = null; } else apply(); },
     duck(keep, holdMs){
       try{ Songbook.duck(keep, holdMs); }catch(e){}
@@ -3186,8 +3187,7 @@ const bwSoundFile = ()=> typeof Sound3 === 'undefined' ? ensureGroup('sound3') :
 if(typeof window !== 'undefined'){ ['pointerup', 'touchend', 'click', 'keydown'].forEach(t=> window.addEventListener(t, bwAudioWake, {capture: true, passive: true}));
   ['pageshow', 'focus'].forEach(t=> window.addEventListener(t, bwAudioWake)); document.addEventListener('visibilitychange', bwAudioWake); };
 const MATCH_AMBIENCE_FLAVOR = new Set(['mpd']);;
-const BED_OF = {forest: 'forest', meadow: 'forest', beach: 'shore', reef: 'shore', water: 'river', cave: 'cave', desert: 'desert', warfield: 'desert', castle: 'desert', savanna: 'jungle', swamp: 'jungle', alpine: 'peaks', tundra: 'peaks', frostfire: 'peaks'};;
-const AMB_SAND_BIOMES = new Set(['desert', 'paledesert']), AMB_RUMBLE_KINDS = new Set([2, 8, 10]);;
+const AMB_SAND_BIOMES = new Set(['desert', 'paledesert']), AMB_RUMBLE_KINDS = new Set([2, 8, 10]), BED_OF = {forest: 'forest', meadow: 'forest', beach: 'shore', reef: 'shore', water: 'river', cave: 'cave', desert: 'desert', warfield: 'desert', castle: 'desert', savanna: 'jungle', swamp: 'jungle', alpine: 'peaks', tundra: 'peaks', frostfire: 'peaks'};;
 const LIVE_STATUS_ROWS = [
   ['poison', 'poison', 'Poison', n=> `takes ${n} damage at upkeep, then loses 1 stack. Heals don’t touch it; Cure does.`, true],
   ['toxin', 'toxin', 'Toxin', n=> `takes ${n} damage every round. It never wears off and can’t be cured.`, true],

@@ -810,6 +810,7 @@ run node tests/opt14-2026-12-31.js   # 2026-12-31 (package OPT14): the card tabl
 run node tests/deckfit1-2026-12-31.js   # 2026-12-31 (package DECKFIT1): a deck over a copy limit fits itself when a fight is asked for, and says what changed
 run node tests/soundw1-2026-12-31.js   # 2026-12-31 (package SOUNDW1): sounds are worked out in a worker: same samples, quick first call, heard, stopped ones stay silent, no worker allowed
 run node tests/sound3-2027-01-01.js   # 2027-01-01 (package SOUND3): recorded takes and instruments: files and licences, never the same take twice, sized blows, phrasing, nothing before the first touch, data saver and small phones
+run node tests/sound5-2027-01-01.js   # 2027-01-01 (package SOUND5): creature voices, weather, arrivals and the places' loops: every recording with author and licence, a voice once a kind and fight, one loop's bytes at a time, nothing before the first touch, data saver and small phones
 run node tests/editmap1-2026-12-31.js   # 2026-12-31 (package EDITMAP1; playwright): Swarm (skill), every Type in the editor's lists, the skill lists by map (tick box, New / Suggested carry / Carried / Not suggested), the map window's red border
 run node tests/opt6-2026-12-31.js   # 2026-12-31 (package OPT6; playwright, HTTPS): the service worker: second visit from the device, offline, a slow line, a new release, the Update button, an old tab's pieces, the off switch
 run node tests/opt5a-2026-12-31.js  # 2026-12-31 (package OPT5; playwright): the loading and front screens draw before the big style sheet
