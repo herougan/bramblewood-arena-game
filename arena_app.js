@@ -65431,6 +65431,7 @@ function fuseCandidates(){
 }
 const FUSE_LADDER = ['common','uncommon','rare','veryrare','superrare','epic'];
 function fuseTargetRarity(r){ const i = FUSE_LADDER.indexOf(r || 'common'); return i >= 0 && i < FUSE_LADDER.length - 1 ? FUSE_LADDER[i + 1] : null; }
+function fusePool(to){ const defs = getCardDefs(); return Object.keys(defs).filter(x=> defs[x].rarity === to && !defs[x].token && !defs[x].test && defs[x].cardType !== 'materia' && !isEasterEgg(defs[x]) /* 2026-10-19 (package EE) */ && ['pack','map'].includes(cardSourceOf(defs[x]).kind) && !isUnattainable(defs[x]) && !isClanOwn(defs[x]) /* 2027-01-01 (FUSEFIX1): such a card is refused, the copies were gone */); }
 function blacksmithHTML(){
   const vis = visibleSmithIdx(); if(vis.length && !vis.includes(smithSel)) smithSel = vis[0];
   const defs = getCardDefs(), r = SMITH_RECIPES[Math.min(smithSel, SMITH_RECIPES.length - 1)], out = vis.length ? defs[r.out] : null;
@@ -65483,7 +65484,7 @@ function wireBlacksmith(root){
   root.querySelectorAll('[data-fuse]').forEach(b=> b.onclick = async ()=>{
     const id = b.dataset.fuse, defs = getCardDefs(), to = fuseTargetRarity(defs[id] && defs[id].rarity);
     if(!to || ownedCount(id) <= FUSE_COPIES || spendableCount(id) < FUSE_COPIES) return;
-    const pool = Object.keys(defs).filter(x=> defs[x].rarity === to && !defs[x].token && !defs[x].test && defs[x].cardType !== 'materia' && !isEasterEgg(defs[x]) /* 2026-10-19 (package EE) */ && ['pack','map'].includes(cardSourceOf(defs[x]).kind));
+    const pool = fusePool(to);
     if(!pool.length){ showToast(TX('toast.nothing-to-fuse-into-yet'), 'warn'); return; }
     const ok = await bwConfirm({title:TX('dialog.fuse'), body:TX('dialog.melt-copies-of-into-one-random', {FUSE_COPIES, v2: defs[id].name, v3: rarityDef(to).label}), okLabel:TX('dialog.fuse-2')});
     if(!ok || !spendCopies(id, FUSE_COPIES)) return; // 2026-12-15 (package FREELV1): copies changed while the dialog was open: no card

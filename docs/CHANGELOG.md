@@ -1,3 +1,6 @@
+## 2027-01-01 FUSEFIX1: a fuse always gives its card
+- **Players:** the Blacksmith's Fuse could draw a card nobody can get yet. It said "Fused into ...", took the copies and gave nothing. Such cards are out of its pool now, and so are the clans' own cards.
+- **Code:** `fusePool` in `arena_app.js`; check in `tests/subdrop1-2027-01-01.js`.
 ## 2027-01-01 Package SUBDROP1: clan tokens and clan boosters
 - **Players:** fights on three clans' home maps can drop a token: a **Tainted Shard** of the Gnawed (Maps 7, 11, 36), a **Barnacle Charm** of the Tidefolk (13, 15, 33), a **Song Scale** of the Dune Chorus (19, 20, 29). The first win over an elite or a boss there always does. The fight's drop line shows the chance, the results show the token and the count.
 - **Five tokens open a booster** in the Shop, under the packs: 3 cards of that clan, found nowhere else. Turn the wrapper over for the odds. No sign-in, no Leaves. A card you hold the deck's limit of is skipped; a full set closes the exchange.

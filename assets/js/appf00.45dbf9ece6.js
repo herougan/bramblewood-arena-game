@@ -2052,6 +2052,7 @@ function av1CineOmenSync(m){
 }
 function scaleFlagKey(n){ return 'scale:' + n.map + ':' + n.key; }
 function scaleTrailComplete(){ return scalesFound().length >= DRAGON_SCALE_NODES.length; }
+function fusePool(to){ const defs = getCardDefs(); return Object.keys(defs).filter(x=> defs[x].rarity === to && !defs[x].token && !defs[x].test && defs[x].cardType !== 'materia' && !isEasterEgg(defs[x])   && ['pack','map'].includes(cardSourceOf(defs[x]).kind) && !isUnattainable(defs[x]) && !isClanOwn(defs[x])  ); }
 function res3ForgeTabOpen(k, mapOverride){
   if((typeof adminModeEnabled !== 'undefined' && adminModeEnabled) || (typeof devModeEnabled !== 'undefined' && devModeEnabled)) return true;
   const need = mapOverride != null ? mapOverride : RES3_FORGE_TAB_MAP[k]; if(need == null) return true;
