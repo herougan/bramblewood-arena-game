@@ -10,6 +10,16 @@
 - `card-pool` and `eng34` also run by hand; `tests/run.js` always unpacked those files for them, so GitHub had nothing to say.
 - **Code:** `toastTurn`, `showToast` (`reply`), `matPop` in `arena_app.js`; one line each in `bramblewood-fx-v.js` and `tools/build/release-head.js`. New checks: `tests/firsthour2-2026-12-31.js`.
 
+## 2027-01-01 Package ZONEFX: the slot zones look and sound like something
+- **You see where a zone lies.** Each of the 19 zones has its own ground, a still pixel picture on the slot, also under a card. The outline says which way it goes before the colour does: **good** zones are round plots with a cream rim, **bad** ones have a torn, black edge, the rest a broken line.
+- **You see a zone work:** its picture comes up with its number and a sound, and is gone in 0.4 s. A new zone stands up out of a ring; one that ends breaks in four.
+- **Teleport:** both units sink into the ground and come up at each other's place.
+- **Curse:** a cursed unit bursts where it fell; every unit it strikes takes a purple blow, and those it kills fall after it (they used to fall before).
+- **Bounty:** the coins fly from the fallen unit to the killer's bramble; its +N comes as they land.
+- **Five sounds:** good, bad, moving, curse, bounty.
+- No round is longer. Effects None and reduced motion keep the grounds, the numbers and the sounds.
+- **Refers to:** (a) Into the Breach (a tile says what it does before anything moves), Balatro (the pay-out you can hear) · (b) shape before colour; cause before effect. Read first: `docs/knowledge/zones.md`, `docs/knowledge/combat-juice.md`.
+- **Code:** `bramblewood-fx-v.js` section 19 (`zoneGround`, `zoneFilm`, `zoneCoins`); `ZONE_FX`, `zoneTeleport`, `zoneGroundHTML`, `SETTLE_BLOW_TYPES` in `arena_app.js`. The engine is untouched. Test: `tests/zonefx-2027-01-01.js`. Log and pictures: `docs/design/zonefx-log-2027-01-01.md`, `docs/design/zonefx/`. Decision ZONEFX-1.
 ## 2027-01-01 Package EXFX1 + FXGAPS1: every Expedition activity has its own moment; no fight moment without a look and a sound
 - **Players, the Expedition:** the Laboratory dips your card in a vat and it comes up changed (Clone: two of them). The Forge strikes it three times. The Altar lifts it into a shaft of light, or burns what you give up. The Campfire's flames rise round it and the moon crosses while you rest. The Temple turns the ground under your army. In the Shop, Shells hop out of your purse, a paw stamps the shelf and the thing flies to your army. It was one curtain of rays for all, 2 seconds each; now 1.2, then 0.95, then 0.75, and a tap ends it.
 - **The day's boss walks in** in three steps before you see its face; **the run's end** counts your wins one by one and is stamped. By each host a small sign of life: bubbles, sparks, a candle, the fire, a ripple, a lantern.

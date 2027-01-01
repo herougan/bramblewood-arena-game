@@ -4357,6 +4357,18 @@ R({id:'sk-shock-bolt', stage:'board', inGameHook:'bolt {element:shock} → no gl
     if(S().lightning) S().lightning(a, [t], {onEachImpact:()=> zapNum(ctx, t, 2)}); return ctx.wait(1100); }}]});
 })();
 })(); }catch(e){ (window.BWREEL_BAD=window.BWREEL_BAD||[]).push("x17.js"+": "+e.message); }
+try{ (function(){
+(function(){
+const R = FXLAB.register, V = ()=> window.FX.V, foe = (ctx, i)=> ctx.board.foe[i == null ? 1 : i], mine = (ctx, i)=> ctx.board.mine[i == null ? 1 : i], snd = k=>{ try{ SoundKit[k](); }catch(e){} };
+const Z = [['healing', '#2f9e62', 1], ['sharpening', '#c2410c', 1], ['curse', '#6d28d9'], ['spikes', '#a31621'], ['web', '#6b6880'], ['sun', '#e0a100', 0], ['teleport', '#0f8a8a', 0]];
+R({id:'fun-zonefx-moments', name:'Zones: laid, at work, over', area:'board', trigger:'a zone is laid, acts on the unit there, ends', stage:'board', inGameHook:'zoneFx: ZONE_FX.lay / act / end -> FX.V.zoneFilm; sounds zoneGood, zoneBad, zoneMove',
+  variants: Z.map(([k, c, good])=> ({key:'ZF' + k.slice(0, 3).toUpperCase(), label:k + (good === 1 ? ': good, bits rise' : good === 0 ? ': neither' : ': bad, comes down'), play:async ctx=>{ for(const m of ['lay', 'act', 'end']){ V().zoneFilm(mine(ctx), {kind:k, c, good, m, level:'high'}); if(m !== 'end') snd(good === 1 ? 'zoneGood' : good === 0 ? 'zoneMove' : 'zoneBad'); await ctx.wait(650); } }}))});
+R({id:'fun-zonefx-curse', name:'Curse zone: a cursed unit falls', area:'board', trigger:'curseBurst', stage:'board', inGameHook:'eqVfx curseBurst: FX.V.zoneFilm burst where it fell, FX.V.contact (type curse) on every other unit, zoneCurse',
+  variants:[{key:'ZFB', label:'burst', play:ctx=>{ V().zoneFilm(foe(ctx), {kind:'curse', c:'#6d28d9', m:'burst', level:'high'}); snd('zoneCurse'); [0, 1, 2].forEach(i=>{ const e = mine(ctx, i); if(e) V().contact(e, {dmg:3, type:'curse', stop:50, level:'high'}); }); return ctx.wait(800); }}]});
+R({id:'fun-zonefx-bounty', name:'Bounty zone: the coins fly to the killer', area:'board', trigger:'bounty (zone), gold (why: bounty)', stage:'board', inGameHook:'ZONE_FX.pay -> FX.V.zoneCoins; sound zoneBounty',
+  variants:[{key:'ZFC', label:'3 coins and two more', play:ctx=>{ const a = foe(ctx), b = ctx.board.castleMine || mine(ctx, 0); if(!a || !b) return; V().zoneCoins(a.getBoundingClientRect(), b.getBoundingClientRect(), {n:3, level:'high'}); snd('zoneBounty'); return ctx.wait(800); }}]});
+})();
+})(); }catch(e){ (window.BWREEL_BAD=window.BWREEL_BAD||[]).push("zonefx.js"+": "+e.message); }
 })({getItem:function(){return null;}, setItem:function(){}, removeItem:function(){}}, {gold:1200, dust:300});
 (function(W){
 'use strict';
