@@ -9473,6 +9473,9 @@ try{ addEventListener('keydown', e=>{ if(e.key !== 'Shift' || e.repeat || !docum
   addEventListener('keyup', e=>{ if(e.key === 'Shift'){ clearTimeout(expLegendT); expLegend(false); } }); }catch(e){};
 const expWolfDef = ()=>{ const b = referenceBaseDefs()['lone-grey-wolf'] || {}; return Object.assign({}, b, {id: 'lupus-wolf', name: 'Lupus', attack: 5, health: 10, wait: 0, cost: 0, effects: {}, levelSkills: undefined, levelStats: undefined, token: true}); };;
 let expSceneEnd = null, expMet = '';; const expPlayed = {};;
+const expQ = s=> document.querySelector('#playSubBody ' + s);;
+const expPut = (r, to)=> `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;` + (to ? `--dx:${to.left + to.width / 2 - r.left - r.width / 2}px;--dy:${to.top + to.height / 2 - r.top - r.height / 2}px;` : '');;
+const expMet2 = {};; let expHudWas = null;;
 ;;
 ;;
 ;
