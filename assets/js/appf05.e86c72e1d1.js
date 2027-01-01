@@ -1329,6 +1329,8 @@ function roadFightHardness(node){
 }
 function expRunNote(run){ const R = BramblewoodRogue; return expIsV4(run) && !R.isWilds(run) ? TX('ui.ex4-note', {r: run.round, w: run.wins, max: R.EX.WIN})
   : TX('ui.ex-note-run', {act: run.act, stop: Math.min(R.rowsOf(run), run.row + (!run.pending || run.pending.k === 'map' || !run.row ? 1 : 0)), hp: run.hp, max: run.maxHp}); }
+function bossFace(node){ try{ const defs = getCardDefs(), m = matchState, id = leadersShownFor(node, m && m.conquestNode && m.conquestNode.mapId)[0] || node.showcase; return (defs[id] && defs[id].art) || ''; }catch(e){ return ''; } }
+function bossKicker(node){ const s = (KIND_LABEL[node.kind] || 'Boss').replace(/^\S+\s/, ''); return typeof _t === 'function' ? _t(s) : s; }
 function ui47Css(){
   if(document.getElementById('ui47Css')) return;
   const st = document.createElement('style'); st.id = 'ui47Css';

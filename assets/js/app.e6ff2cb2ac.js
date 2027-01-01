@@ -6599,6 +6599,7 @@ const EXP_TUT_KEY = 'bramblewood_ex_tut_v1', EXP_TUT_LINES = ['1', '2', '3', 'wa
 PROGRESS_KEYS.push(EXP_TUT_KEY);; PROGRESS_MERGE_KEYS[EXP_TUT_KEY] = (a, b)=>{ const x = (()=>{ try{ return JSON.parse(a) || {}; }catch(e){ return {}; } })(), y = (()=>{ try{ return JSON.parse(b) || {}; }catch(e){ return {}; } })();
   return JSON.stringify({seen: Object.assign({}, x.seen, y.seen), off: x.off || y.off ? 1 : 0}); };;
 const CD1_BOSS_MS = 1400;;
+const BOSS_MET = new Set(), BOSS_FORM_MS = {mini:1100, short:600};;
 const RV2_SIDE_CLASS = {mp:'delve', mg:'delve', mz:'challenge', mj:'delve', mq:'challenge', ms:'challenge', mv:'challenge', mn:'delve', my:'delve', mpd:'delve', me:'challenge', mx:'boss', mo:'challenge', mi:'challenge', m9:'delve'};;
 const RV2_SIDE_UNIQUE = {delve: 3, challenge: 1, ask: 2, boss: 5};;
 const RV_FLIPS_KEY = 'bw_rv_flips_v2';; try{ localStorage.removeItem('bw_rv_flips_v1'); }catch(e){};

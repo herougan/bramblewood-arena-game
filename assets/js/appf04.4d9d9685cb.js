@@ -1609,6 +1609,7 @@ function startExpeditionFight(){
   return 'started';
 }
 function expeditionOpen(){ return typeof BramblewoodRogue !== 'undefined' && (loadTutorialDone() || adminModeEnabled || devModeEnabled); }
+function bossForm(node){ const m = typeof matchState !== 'undefined' && matchState, k = ((m && m.conquestNode && m.conquestNode.mapId) || '') + ':' + (node.key || node.name); if(BOSS_MET.has(k)) return 'short'; BOSS_MET.add(k); return node.kind === 'miniboss' ? 'mini' : ''; }
 function eng35ExpandDef(d){ const L = eng35Lib(); return L && d ? L.expandDef(d) : d; }
 function pk1OpenMapCards(){ return ensureGroup("admin").then(()=> pk1OpenMapCards.apply(this, arguments)); }
 function ui37Arr(a){ return [...new Set((Array.isArray(a) ? a : []).filter(x=> typeof x === 'string' && x))]; }

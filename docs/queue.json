@@ -4564,6 +4564,20 @@
    "updated": "2027-01-01T09:23:57",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "BOSSIN",
+   "kind": "package",
+   "branch": "BOSSIN-m",
+   "worktree": "/home/claude/wt-BOSSIN-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T09:24:46",
+   "updated": "2027-01-01T09:24:46",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

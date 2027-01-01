@@ -38679,7 +38679,7 @@ function cd1BossTheme(node){
 function cd1BossLife(card, ms){
   let gone = false; const skip = ()=> end(true);
   const end = fast=>{ if(gone) return; gone = true; document.removeEventListener('pointerdown', skip, true);
-    if(fast && card.animate && !reducedMotion()){ const a = card.animate([{opacity:0, transform:'translateX(10%)'}], {duration:180, easing:'ease-in', fill:'forwards'}); a.onfinish = a.oncancel = ()=> card.remove(); setTimeout(()=> card.remove(), 800); }
+    if(fast && card.animate && !reducedMotion()){ const a = card.animate([{opacity:0, transform:'translateX(10%)'}], {duration:180, easing:'ease-in', fill:'forwards'}); a.onfinish = a.oncancel = ()=> card.remove(); setTimeout(()=> card.remove(), 220); } // 2027-01-01 (BOSSIN): was 800: on a slow phone the slide's end comes late, the banner went with it
     else card.remove(); };
   document.addEventListener('pointerdown', skip, true); setTimeout(()=> end(false), ms);
   return end;
@@ -38687,20 +38687,32 @@ function cd1BossLife(card, ms){
 // CD1_BOSS:END
 // Boss entrance (2026-10-07, effects list two): as a boss's versus opener closes, the ground
 // quakes, dust rings the enemy castle and a title card with the boss's name sweeps across.
+// 2027-01-01 (BOSSIN): three sizes. '' a boss; 'mini' a mini-boss (most maps end on one, roadEnderKind): a smaller band, no tremor; 'short' the second time in a visit: the name alone, 0.6 s, no sound
+const BOSS_MET = new Set(), BOSS_FORM_MS = {mini:1100, short:600};
+function bossForm(node){ const m = typeof matchState !== 'undefined' && matchState, k = ((m && m.conquestNode && m.conquestNode.mapId) || '') + ':' + (node.key || node.name); if(BOSS_MET.has(k)) return 'short'; BOSS_MET.add(k); return node.kind === 'miniboss' ? 'mini' : ''; }
+// the face of the fight: its leader's picture, else its showcase card's; '' when there is none
+function bossFace(node){ try{ const defs = getCardDefs(), m = matchState, id = leadersShownFor(node, m && m.conquestNode && m.conquestNode.mapId)[0] || node.showcase; return (defs[id] && defs[id].art) || ''; }catch(e){ return ''; } }
+function bossKicker(node){ const s = (KIND_LABEL[node.kind] || 'Boss').replace(/^\S+\s/, ''); return typeof _t === 'function' ? _t(s) : s; }
+// it waits behind a versus screen or a story scene (6 s at most, then the fight has begun without it)
+function bossWhenFree(node, lair, m, n){ if(!m || matchState !== m || m.over) return; if(storyWindowUp() || document.querySelector('.vs-opener, .vs-screen')){ if((n || 0) < 20) setTimeout(()=> bossWhenFree(node, lair, m, (n || 0) + 1), 300); return; } bossEntrance(node, lair); }
 function bossEntrance(node, lair){
   if(!node || !fxAtLeast('low')) return;
-  try{ SoundKit.bossRumble && SoundKit.bossRumble(); }catch(e){}
+  const form = bossForm(node), short = form === 'short'; if(!short) try{ SoundKit.bossRumble && SoundKit.bossRumble(); }catch(e){}
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const bf = document.getElementById('battlefieldEl');
   const card = document.createElement('div'); card.className = 'boss-title' + (lair ? ' is-lair' : ' cd1-bt'); card.setAttribute('role', 'status');
   if(!lair) card.style.cssText = cd1BossTheme(node); // CD1: the map's colours
   const fxName = k=> typeof textFxHTML === 'function' ? textFxHTML(node.name, k) : escapeHtml(node.name); // TEXTFX1 (typeof: the Effects Lab copies this function alone)
   card.innerHTML = lair ? `<span class="bt-kicker">${escapeHtml(TX('ui.fl1-title'))}</span><span class="bt-name">${escapeHtml(node.icon||'')} ${fxName('flicker')}</span><span class="bt-sub">${escapeHtml(TX('ui.fl1-sub'))}</span>`
-    : `<span class="bt-kicker">${escapeHtml((KIND_LABEL[node.kind]||'Boss').replace(/^\S+\s/, ''))}</span><span class="bt-name">${escapeHtml(node.icon||'')} ${fxName('jiggle')}</span>`;
-  (bf || document.body).appendChild(card); cd1BossLife(card, lair ? 3500 : CD1_BOSS_MS); // FLAIR1 (2026-10-28): the lair's card stays up longer; CD1: 1.4 s, a tap clears it
+    : `<span class="bt-kicker">${escapeHtml(bossKicker(node))}</span><span class="bt-name">${escapeHtml(node.icon||'')} ${fxName('jiggle')}</span>`;
+  if(form){ card.classList.add('is-' + form); if(lair) card.classList.replace('is-lair', 'cd1-bt'); }
+  const face = lair || short ? '' : bossFace(node); if(face){ card.insertAdjacentHTML('afterbegin', `<span class="bt-pic" aria-hidden="true"><i style="background-image:url('${escapeAttr(face)}')"></i></span>`); card.classList.add('has-pic'); } // BOSSIN: it falls dark onto the band, then the light is on it
+  (bf || document.body).appendChild(card); if(form) cd1BossLife(card, BOSS_FORM_MS[form]); else cd1BossLife(card, lair ? 3500 : CD1_BOSS_MS); // FLAIR1 (2026-10-28): the lair's card stays up longer; CD1: 1.4 s, a tap clears it
+  if(short) return;
+  if(face && !reduce && fxAtLeast('med')) setTimeout(()=>{ const p = card.querySelector('.bt-pic'); if(p && card.isConnected) try{ vrLook('fell', p, {ground:vrGround()}); }catch(e){} }, 300); // it lands in dust
   try{ fxHook('bossEntrance', node, lair); }catch(e){} /* 2026-11-27 (VFX1): a sea, mage or skeleton boss's own look (FX.V.hooks.bossEntrance) */
   try{ fxHook('bossArrive', node, lair); }catch(e){} // 2026-11-29 (VFX4): every boss's crown (FX.V.hooks.bossArrive)
-  if(reduce || !hasGsap() || !fxAtLeast('med')) return;
+  if(form || reduce || !hasGsap() || !fxAtLeast('med')) return;
   if(bf){ gsap.fromTo(bf, {x:0, y:0}, {keyframes:[{x:-9, y:4}, {x:8, y:-3}, {x:-5, y:2}, {x:3, y:-1}, {x:0, y:0}], duration:.6, delay:.16, ease:'none', clearProps:'x,y'}); } // CD1: the tremor lands with the banner
   const castle = hqTileEl('B'); if(castle){
     const r = castle.getBoundingClientRect();
@@ -40821,7 +40833,7 @@ function showVersusOpener(map, node, myChar, enemyChar){
   // a quick retry of the same rival gets a shorter beat
   const repeat = ui14OpenerHold.repeat; // UI14: ui14OpenerHold (above) keeps the quick-retry memory and the hold
   let gone = false;
-  const close = ()=>{ if(gone) return; gone = true; el.classList.add('is-leaving'); setTimeout(()=> el.remove(), 380); if(isBoss) setTimeout(()=> bossEntrance(node, lair), 360); else if(isElite) setTimeout(()=>{ try{ fxHook('eliteEntrance', node); }catch(e){} }, 360); }; // 2026-11-29 (VFX4): an elite's family look
+  const close = ()=>{ if(gone) return; gone = true; el.classList.add('is-leaving'); setTimeout(()=> el.remove(), 380); if(isBoss || node.kind === 'miniboss') setTimeout(()=> bossWhenFree(node, lair, matchState), 390) /* BOSSIN (2027-01-01): + the mini-boss at the end of a map, who came without a word */; else if(isElite) setTimeout(()=>{ try{ fxHook('eliteEntrance', node); }catch(e){} }, 360); }; // 2026-11-29 (VFX4): an elite's family look
   el.addEventListener('click', close);
   setTimeout(close, hold);
   try{ if(isBoss){ if(SoundKit.bossSting) SoundKit.bossSting(); else if(SoundKit.castleCollapse) SoundKit.castleCollapse(); } else if(SoundKit.pitchChime) SoundKit.pitchChime(); }catch(e){} // VIS3 (2026-10-26, V5): a boss opens on its sting

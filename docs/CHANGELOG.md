@@ -5,6 +5,13 @@
 - **Three first fights** (7-1, 12-1, 69-1) swap a few cards so each shows one new skill. The road is not measured yet.
 - **Prices** measured for all 24 zone skills and Disarm (`docs/balance/zones3`): x0.9 when a zone is spent once, x1.5 for the whole fight. Webbing, Slime, Bathe, Clearing, Gloom, Splash, Dynamo, Wanted and Jinx measured as nothing sure or less and are on no card.
 - **Code:** `zoneLife` in `canonical/skill-costs.json` and `tools/skill_costs.js`; `tools/zones3_cards_2027_01_01.py`, `tools/zones3_prices_2027_01_01.py`. Test: `zones1` part 11. Decisions ZONES3-1, ZONES3-2.
+## 2027-01-01 Package BOSSIN: every boss arrives
+- **Mini-bosses arrive too.** Most maps end on one (the Alligator King, Old Snapjaw, the Stalactite Warden ...), and after the versus screen they came without a word. Now their picture drops dark onto a band with their name, and the light comes on. 1.1 s.
+- **Bosses show their face.** The same picture, bigger, lands in dust on the band they already had. 1.4 s, as before.
+- **The second time in a visit it is the name alone,** 0.6 s. A tap clears it at any time, and the tap still does its job.
+- It waits behind the versus screen and story scenes. Reduced motion: it stands still; Effects None: nothing. "Mini-boss", "World Boss" and the like are now translated.
+- **Refers to:** (a) Hearthstone (a big minion's landing), the boss banners of action games · (b) Disney's anticipation and staging; the signal matches the size of the fight. Read first: `docs/knowledge/boss-arrival.md`, `fanfare.md`.
+- **Code:** `bossEntrance`, `bossForm`, `bossFace`, `bossWhenFree` in `arena_app.js`, `.bt-pic` in the template. No fight's kind, rule or reward changed. Test: `tests/bossin-2027-01-01.js`. Pictures: `docs/design/bossin/`. Decision BOSSIN-1.
 ## 2027-01-01 Package FUN1: late maps a little kinder to decks built for fun
 - **Players, Maps 28, 32, 35, 37, 39, 40:** 27 enemy decks changed, same leaders, same sizes; 32-2 and 32-6 each swap one field bonus. Themed decks now win 10% on Map 39 (was 7), 9% on Map 40 (was 6) and 7% on Map 32 (was 3); Maps 35 and 37 gain 1 to 2 points, Map 28 half a point.
 - **Road** (400 fights, seed 730041): Maps 0-40 260 in band, 277 within 10, 0 beyond 20 of 281 (was 264 / 277 / 0).

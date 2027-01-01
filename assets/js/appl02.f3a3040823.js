@@ -5847,7 +5847,7 @@ function cd1BossMap(node){ try{ const all = typeof CONQUEST_MAPS !== 'undefined'
 function cd1BossLife(card, ms){
   let gone = false; const skip = ()=> end(true);
   const end = fast=>{ if(gone) return; gone = true; document.removeEventListener('pointerdown', skip, true);
-    if(fast && card.animate && !reducedMotion()){ const a = card.animate([{opacity:0, transform:'translateX(10%)'}], {duration:180, easing:'ease-in', fill:'forwards'}); a.onfinish = a.oncancel = ()=> card.remove(); setTimeout(()=> card.remove(), 800); }
+    if(fast && card.animate && !reducedMotion()){ const a = card.animate([{opacity:0, transform:'translateX(10%)'}], {duration:180, easing:'ease-in', fill:'forwards'}); a.onfinish = a.oncancel = ()=> card.remove(); setTimeout(()=> card.remove(), 220); }
     else card.remove(); };
   document.addEventListener('pointerdown', skip, true); setTimeout(()=> end(false), ms);
   return end;
