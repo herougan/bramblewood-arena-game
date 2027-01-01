@@ -7327,6 +7327,7 @@ document.addEventListener('keydown', e=>{
   if(e.key !== 'Escape') return;
   if(document.getElementById('energyPanel')){ closeEnergyPanel(); return; }
   const ok = document.querySelector('.coach-tip:not(.is-blocking) .coach-ok'); if(ok && !(window.BWA11y && BWA11y.stack().length)) ok.click();
+  else if(!ok && !matchState && coachOpen && !coachOpen.tip.block && !(window.BWA11y && BWA11y.stack().length)) hideCoachTip();
 });;
 document.addEventListener('click', e=>{ const t = e.target.closest && e.target.closest('.wls-compact > span'); if(t && t.title) showToast(t.title); });;
 const LOOT1 = {chance: 0.3, max: 6, shard: 0.005, shardId: 'iron-shard'};;
