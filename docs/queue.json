@@ -4825,9 +4825,9 @@
    "agent": "a1bae52ded3f74207",
    "brief": "/tmp/briefs/common-0101b.md",
    "log": "docs/design/road2-log-2027-01-01.md",
-   "status": "running",
+   "status": "done",
    "started": "2027-01-01T13:21:22",
-   "updated": "2027-01-01T13:21:22",
+   "updated": "2027-01-01T15:55:09",
    "last_log_line": "",
    "review": ""
   },
