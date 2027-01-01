@@ -85,7 +85,7 @@ const RUNS = [ // [name, js, selector that must appear, selector that must not]
   ['Refining', `(()=>{ getCardDefs()['fire-salamander'].effects.refining = 1; ${ev(`{type:'metal', side:'A', uid:${U('1:1')}, defId:'fire-salamander', amount:1}`)}; delete getCardDefs()['fire-salamander'].effects.refining; })()`, '.fxh-nug'],
   ['Pearls', ev(`{type:'pearl', side:'A', uid:${U('1:0')}, defId:'spitting-cobra', amount:1}`), '.fxh-pearl'],
   ['Quarrying', ev(`{type:'stone', side:'A', uid:${U('1:0')}, defId:'spitting-cobra', amount:1, cause:'quarrying'}`), '.fxh-nug'],
-  ['Barter paying', `(async()=>{ getCardDefs()['spitting-cobra'].effects.barter = true; renderMatchUI(); await new Promise(r=> setTimeout(r, 200)); matchState.players[1].gold -= 2; renderMatchUI(); setTimeout(()=>{ delete getCardDefs()['spitting-cobra'].effects.barter; }, 400); })()`, '.fxh-coin'],
+  ['Barter paying', `(async()=>{ getCardDefs()['spitting-cobra'].effects.barter = true; renderMatchUI(); await new Promise(r=> setTimeout(r, 200)); matchState.players[1].gold -= 2; renderMatchUI(); setTimeout(()=>{ delete getCardDefs()['spitting-cobra'].effects.barter; }, 2000); })()`, '.fxh-coin'], // 2027-01-02 (VFXRUN3): 2 s, was 0.4: the coin reads the skill a frame and 30 ms later, and on a busy machine that frame came after the skill was gone
   ['Pearls paying', `(async()=>{ await new Promise(r=> setTimeout(r, 1700)); matchState.players[1].pearls = 1; renderMatchUI(); })()`, '.fxh-pearl'],
 ];
 (async()=>{
