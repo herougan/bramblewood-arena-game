@@ -35,3 +35,7 @@
 - A road tuned to one optimised deck gets harder for decks built for fun: 19 -> 13% on Maps 21-30, 11 -> 7% on Maps 31-40. Read both.
 - A stale reference deck misreads a whole map: Map 9 read 13 points too hard, and one fight 18 points too easy, until the carried-in deck replaced it (BALROAD18).
 - The strongest lever on an early fight was tempo, not card power: slow 2-Lumber bodies moved 17-1 from 72 to 90 where 130 other decks could not pass 80.
+
+## What we learned (01-01, ROAD3)
+- Picking the worst fights of one run finds noise: of eleven picked from three runs, six were in band at 800 games on a fresh seed.
+- Ask first what a fight's strength is made of. The Grotto Keeper without its leader is won 99%, and 14 Bramble Sprouts under that leader are won 38%: its cards hardly matter one by one. What eased it was cards that cost Lumber in place of free ones, the same lever as on Map 17.
