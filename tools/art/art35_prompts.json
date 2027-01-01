@@ -52,5 +52,11 @@
   "rb": true,
   "prompt": "Pixel art game sprite on a plain flat white background, one small scene, a tall wooden throwing machine on small wheels with its long arm pulled down and a round grey stone resting in the rope sling, thick dark warm outline, soft painted shading, soft light from the upper left, bold simple shapes readable at small size, large and centred, no people, no text",
   "pick": false
+ },
+ "curio-beavers": {
+  "size": "128x128",
+  "rb": true,
+  "prompt": "Pixel art game sprite on a plain flat white background, one small scene, a tall wooden throwing machine on small wheels with its long arm pulled down and a round grey stone resting in the rope sling, two small brown beavers on four legs standing beside it, thick dark warm outline, soft painted shading, soft light from the upper left, bold simple shapes readable at small size, large and centred, no people, no text",
+  "pick": false
  }
 }

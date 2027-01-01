@@ -39,6 +39,8 @@ T = {
  # errand givers without a cut-out in art/portraits
  'mole': ('art/npc/mole.png', 'u', None, 'fill'), 'heron': ('art/npc/heron.png', 'g', (30, 14, 104, 122), 'big'),
 }
+# 2027-01-01 (ART35): redrawn by art35_curios_2027_01_01.py; a run without names leaves them alone
+REDRAWN = {'garden-tiger-moth', 'electric-ray', 'horned-lizard', 'carrion-beetle', 'trebuchet-crew', 'snow-ermine'}
 _S = {}
 def net(im, how, d):
     import onnxruntime as ort
@@ -88,7 +90,7 @@ def cut(name, d):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('names', nargs='*'); ap.add_argument('--sheet'); ap.add_argument('--models', default=os.path.expanduser('~/.u2net')); a = ap.parse_args(); os.makedirs(OUT, exist_ok=True)
     done = []
-    for n in a.names or T:
+    for n in a.names or [n for n in T if n not in REDRAWN]:
         o = cut(n, a.models); o.quantize(200, method=Image.Quantize.FASTOCTREE).save(os.path.join(OUT, n + '.png'), optimize=True); done.append((n, o))
     if a.sheet:
         w = 150; S = Image.new('RGB', (9 * w, (len(done) + 8) // 9 * (w + 12)), (96, 140, 80))
