@@ -126,7 +126,7 @@ ok(J('tools/emoji/used.json').some(x=> x.key === '1f47a'), '3. 👺 is in the bu
 ok(/e\.intimidate && d === 0/.test(eng) && /DAUNT2/.test(eng), '3. the engine: majestyCut at reach 0 for Intimidate');
 
 // ================= 4. poison colour =================
-{ const r = /\.card-tile \.stats \.atk\.atk-poison\{([^}]*)\}/.exec(tpl); ok(r && !/dcaaff|52,24,76|190,130,240/i.test(r[1]) && /--cf-el:#6ed764/.test(r[1]), '4. the poison attack plate is green, not purple (CARDFACE1: the plate is a drawn shape, its element colour --cf-el)');
+{ const r = /\.card-tile \.stats \.atk\.atk-poison\{([^}]*)\}/.exec(tpl); const c = r && (r[1].match(/%23[0-9a-f]{6}/g) || []).filter(x=> x !== '%2315100a').map(x=> [1, 3, 5].map(i=> parseInt(x.slice(i + 2, i + 4), 16))); ok(c && c.length > 1 && c.every(([R, G, B])=> G > R && G > B), '4. the poison attack is green, not purple (CARDFACE2, 2027-01-01: the skull itself, every colour of it)');
   /* 2026-12-31 (CARDFACE1): the old plates went, and the reserved purple one with them */
   ok(/\.ico-poisonpowder > \*[^{]*\{[^}]*hue-rotate/.test(tpl) && /data-ui19-skill="poisonPowder"\][^{]*\{|data-ui19-skill="poisonPowder"\] \.ui19-sk-ico/.test(tpl) && /\.bk-ico\[data-sk="poisonPowder"\]/.test(tpl), '4. Poison Powder\'s 🍄 is tinted in pips, skill tiles and the Codex');
   ok(/class="bk-ico" data-sk=/.test(app), '4. the Codex icon names its skill'); }

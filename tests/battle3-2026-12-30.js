@@ -29,8 +29,8 @@ const done = ()=>{ console.log(`battle3: ${n - fail}/${n} passed`); process.exit
       hp: col('.board-card .stats .hp'), up: up && [getComputedStyle(up).color, mark.backgroundColor], prem: [premiereMapOf('diurnal'), premiereMapOf('flying'), premiereMapOf('triggers')]}; })()`);
   ok(!got.strip && got.myL && got.foeL === 'visible' && got.count, 'numbers on the piles, none in the middle ' + JSON.stringify(got));
   ok(got.zero === 0 && !got.free, 'a free card has no cost pip ' + JSON.stringify([got.zero, got.free]));
-  // 2026-12-30 (CARDFACE1-1): a changed number keeps its own colour (coral Attack); a green arrow says it was raised (was: a green chip)
-  ok(got.hp === 'rgb(141, 230, 109)' && String(got.up) === 'rgb(255, 122, 94),rgb(47, 138, 42)', 'Health green, a raised Attack stays coral with the green arrow ' + JSON.stringify([got.hp, got.up]));
+  // 2027-01-01 (CARDFACE2-1): the digits are white over the sword and the heart, a changed one too; a green arrow says it was raised (was: coral and green digits)
+  ok(got.hp === 'rgb(255, 255, 255)' && String(got.up) === 'rgb(255, 255, 255),rgb(47, 138, 42)', 'white digits, a raised Attack keeps its colour with the green arrow ' + JSON.stringify([got.hp, got.up]));
   ok(JSON.stringify(got.prem) === '[1,5,2]', 'premiere maps come from the table; triggers Map 2 ' + JSON.stringify(got.prem));
   ok(got.foe.pips === 0 && got.foe.shields === 0 && got.mine.pips > 0 && got.mine.shields === 1, 'Map 0: the enemy shows no pip or shield, your own card does ' + JSON.stringify([got.mine, got.foe]));
   ok(!/Diurnal|Armor|Spawn/.test(got.foeText) && /skill-q-line/.test(got.foeText) && /Diurnal/.test(got.own), 'the enemy\'s text reads "?" ' + got.foeText.slice(0, 200));
