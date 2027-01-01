@@ -5203,9 +5203,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/multi1.md",
    "log": "docs/design/multi1-log-2027-01-02.md",
-   "status": "queued",
-   "started": "",
-   "updated": "2027-01-02T02:58:41",
+   "status": "running",
+   "started": "2027-01-02T04:14:37",
+   "updated": "2027-01-02T04:14:37",
    "last_log_line": "",
    "review": ""
   },
@@ -5217,9 +5217,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/open1.md",
    "log": "docs/design/open1-log-2027-01-02.md",
-   "status": "queued",
-   "started": "",
-   "updated": "2027-01-02T02:58:41",
+   "status": "running",
+   "started": "2027-01-02T04:14:37",
+   "updated": "2027-01-02T04:14:37",
    "last_log_line": "",
    "review": ""
   }
