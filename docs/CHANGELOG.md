@@ -1,5 +1,5 @@
 ## 2027-01-01 Package CARDFACE2: the crossed swords and the heart are back, with the number on top
-- **Players:** every card shows big crossed swords for Attack and a big red heart for Health, drawn in the game's pixel style, and the number lies over them: white with a dark edge. On a phone's board the digits are about 14 px high, one to three of them (were 9 before CARDFACE1). (CARDFACE2-1.)
+- **Players:** every card shows big crossed swords for Attack and a big red heart for Health, drawn in the game's pixel style, and the number lies over them: white with a dark edge. On a phone's board the digits are about 14 px high, one to three of them (were 9 before CARDFACE1); with six or more cards in a row they are 12. (CARDFACE2-1.)
 - **Damage types** show their own symbol in place of the swords: flame, snowflake, wand, green skull and six more. (CARDFACE2-2.) A Shield turns the heart blue, lethal Poison green, low Health dark red, the Undead grey.
 - **Kept:** the small green or red arrow on a changed number, a building's grey 0, Armor between the two, a hidden enemy's "?".
 - **Refers to:** (a) Hearthstone (the number lies on a picture of what it counts) · (b) never colour alone: shape, place, then colour; contrast from the digit's own edge.

@@ -220,10 +220,10 @@ def main():
         for i, c in enumerate(C): s.alpha_composite(card_small(kind, c, True), (376 + i * 170, 50)); s.alpha_composite(card_small(kind, c, False), (380 + i * 170, 282))
         words(s, (450, 492), 'the sign at the top says the rarity: star Common, moon Rare, sun Legendary', 20, '#ffffff', EDGE)
         for i, (m, cid) in enumerate((('wood', 'bee-knight'), ('moon', 'ent'), ('sun', 'dolphin-knight'))): x = card_close(kind, CARDS[cid], m); s.alpha_composite(x.crop((0, 0, 320, 250)).resize((288, 225), Image.LANCZOS), (9 + i * 297, 520))
-        s.convert('RGB').save(os.path.join(OUT, f'tarot-{kind}.webp'), quality=92, method=6)
+        s.convert('RGB').save(os.path.join(OUT, f'tarot-{kind}.webp'), quality=80, method=6)
     a = Image.new('RGB', (1040, 440), '#2a2119')
     for i, kind in enumerate(PAL): im = card_close(kind, C[0]); a.paste(im.convert('RGB'), (20 + i * 340, 20), im)
-    a.save(os.path.join(OUT, 'tarot-three.webp'), quality=92, method=6)
+    a.save(os.path.join(OUT, 'tarot-three.webp'), quality=80, method=6)
 
 
 if __name__ == '__main__':

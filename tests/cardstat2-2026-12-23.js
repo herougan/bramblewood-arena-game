@@ -46,7 +46,7 @@ const SHOTS = process.env.CARDSTAT2_SHOTS;
       const hq = document.querySelector('[data-hq="' + (me === 1 ? 'A' : 'B') + '"]');
       const out = {mine: mine.map(read), theirs: theirs.map(read), hq: {green: hq.querySelectorAll('.ar-run svg.amend-up').length, hp: !!hq.querySelector('.stats .hp .amend-down')}, own: D['${aid}'].effects.armor,
         colour: (document.querySelector('.battlefield .stats .hp .amend-down') && getComputedStyle(document.querySelector('.battlefield .stats .hp .amend-down'), '::after').backgroundColor)};
-      mine[1].hp = mine[1].maxHp; updateCardHpDisplay(mine[1].uid); await new Promise(z=> setTimeout(z, 900)); out.healed = read(mine[1]).hp;
+      mine[1].hp = mine[1].maxHp; updateCardHpDisplay(mine[1].uid); { const sp = document.querySelector('.battlefield .board-card[data-uid="' + mine[1].uid + '"] .stats .hp'), t = performance.now(); await new Promise(z=> setTimeout(z, 900)); while(PL2_BOUNCE.has(sp) && performance.now() - t < 15000) await new Promise(z=> setTimeout(z, 50)); } /* 2027-01-01 (CARDFACE2): on a busy machine (3 frames a second) the bounce had not swapped the number after 900 ms, before this package too */ out.healed = read(mine[1]).hp;
       window.__cs2 = mine; return out; })()`);
     const [buff, hurt, corr] = got.mine, [shell, both] = got.theirs;
     ok(buff.atk === 'up' && buff.hp === '', 'Attack buff green ' + JSON.stringify(buff));

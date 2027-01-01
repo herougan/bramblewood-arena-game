@@ -45,5 +45,5 @@ Digit height today [measured on the build of 12-30]: 22 px on a 240 px card, 11 
 ## 2027-01-01, package CARDFACE2: number on top of the symbol [measured on our build]
 - White on the digits' dark edge `#15100a` is 18.9:1, coral 7.4, green 12.3. White straight on the heart's red is 4.2 and on the blades' steel 1.6, so the edge carries it: eight hard shadows, about a fourteenth of the digit size, no blur.
 - With the symbol behind, the digits no longer need a colour of their own; the heart can take the state's colour (Shield, Poison, low, Undead).
-- A phone's board card is 75 px wide: symbols half the card each (37 px), digits 14 px high. Six or more in a row leave 45 px: one and two digits stay 13 px, three go down to about 9.
+- A phone's board card is 75 px wide: symbols half the card each (37 px), digits 14 px high. Six or more in a row leave 45 px: one and two digits stand 12 px (at 13 "0" and "40" touched and read 040), three about 9.
 - A white symbol (skull) under white digits fails; ours is green. A thin one (bolt) vanishes behind the digit; ours is drawn a third wider.
