@@ -1448,7 +1448,7 @@ function bossEntrance(node, lair){
   card.innerHTML = lair ? `<span class="bt-kicker">${escapeHtml(TX('ui.fl1-title'))}</span><span class="bt-name">${escapeHtml(node.icon||'')} ${fxName('flicker')}</span><span class="bt-sub">${escapeHtml(TX('ui.fl1-sub'))}</span>`
     : `<span class="bt-kicker">${escapeHtml(bossKicker(node))}</span><span class="bt-name">${escapeHtml(node.icon||'')} ${fxName('jiggle')}</span>`;
   if(form){ card.classList.add('is-' + form); if(lair) card.classList.replace('is-lair', 'cd1-bt'); }
-  const face = lair || short ? null : bossArtNow(node); if(face){ card.insertAdjacentHTML('afterbegin', '<span class="bt-pic" aria-hidden="true"><i class="bt-o"></i><i class="bt-t"></i></span>'); const im = face.cloneNode(); im.className = 'bt-a'; im.decoding = 'sync'; im.draggable = false; card.firstChild.append(im); card.classList.add('has-pic'); }
+  const face = lair || short ? null : bossArtNow(node); if(face){ card.insertAdjacentHTML('afterbegin', '<span class="bt-pic" aria-hidden="true"><i class="bt-o"></i><i class="bt-t"></i></span>'); const im = face;   im.className = 'bt-a'; im.decoding = 'sync'; im.draggable = false; card.firstChild.append(im); card.classList.add('has-pic'); }
   (bf || document.body).appendChild(card); if(form) cd1BossLife(card, BOSS_FORM_MS[form]); else cd1BossLife(card, lair ? 3500 : CD1_BOSS_MS);
   if(short) return;
   if(face) try{ const o = bossDropOpts(node, form); if(reduce) FX.V.bossPic(card.querySelector('.bt-pic')); else FX.V.bossDrop(card, o); if(!reduce && /water|swamp/.test(o.ground)) setTimeout(()=>{ if(card.isConnected) try{ SoundKit.splash(); }catch(e){} }, FX.V.bossLands); }catch(e){}

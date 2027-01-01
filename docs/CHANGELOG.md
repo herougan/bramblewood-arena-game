@@ -1,3 +1,17 @@
+## 2027-01-01 Package FORGE3: the anvil lights when a card is chosen; the Nest says what is growing
+- **Players, Forge:** with no card the anvil is dark and asks "Pick a card". Choose one and it glows, with the card lying on it, the level ("Lv 1 → 2"), Attack and Health before and after, and one gold button with the price, above the fold at 390 and 360. A level that changes no number says when the next one does. Copies, level pips and the level table sit below the button.
+- **Players, Forge page:** the locked tab is readable, German and Tamil tab names no longer overlap, the Forge's own upgrade is one light line, and the time-of-day tint stays outdoors.
+- **Players, Nest:** a line under the big nest says what is in it (empty, growing, ready) and, while a nest stands free, how many eggs and young cards could go in. A ready egg glows gold.
+- **Refers to:** (a) Hearthstone crafting (one card up, its price on one button), Slay the Spire's smith (before and after, then pay) and Pokemon GO's incubator (the egg shows its own state) · (b) visibility of system status (Nielsen) and the Von Restorff effect (`docs/knowledge/forge-and-nest.md`; other games read as titles only, their details from memory).
+- **Pictures:** `docs/screens/forge3/`.
+
+## 2027-01-01 Package DEITY1: Bramblewood's gods, spirits and angels are animals (owner 21:25)
+- **Players:** nothing changes in the game yet. Lore and art for the owner to design cards from.
+- **Lore:** one rule, "a holy one is an animal, and keeps to that animal's height" (`docs/lore-bible.md`, DEITY1-1).
+- **Ideas:** eight cards, the Frog Angel first with his line as flavour (`docs/design/deity1/cards.md`).
+- **Art:** six portraits, plus a feathered Monkey Angel (DEITY1-2): `docs/design/deity1/art/`, sheet `contact-sheet.webp`. Nothing in `canonical/cards.json`.
+- **Refers to:** (a) Hollow Knight (small, quiet holy things found at a creature's scale; from memory) · (b) a pantheon with one shared rule reads as one family; invented holy ones only (`docs/knowledge/animal-gods.md`).
+
 ## 2027-01-01 Package ROAD3: The Grotto Keeper and The Savanna Warlord can be beaten as planned
 - **Players, The Grotto Keeper (2-A-4):** won 62 to 68% by the Map reference deck on three fresh seeds (was 53 to 58, target 67.5). Two Common Vampire Bats and a third Pincushion Urchin stand where three hermit crabs did. Same Octopus, same reward, same number of cards. (ROAD3-1.)
 - **Players, The Savanna Warlord (17-8):** won 36 to 42% on three fresh seeds (was 26 to 33, target 40). One Pride Queen of two is a second Howdah Langurs. (ROAD3-2.)
