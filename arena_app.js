@@ -17970,7 +17970,7 @@ function pitchingUnlocked(){
   if(open){ try{ localStorage.setItem(PITCH_OPEN_KEY, '1'); }catch(e){} }
   return open;
 }
-function pitchAllowedIn(m){ return !m || m.mode==='sandbox' || m.adminTest || adminModeEnabled || pitchingUnlocked(); }
+function pitchAllowedIn(m){ return m && m.puzzle ? false /* COLLECT1B: its Lumber is what the puzzle gives */ : !m || m.mode==='sandbox' || m.adminTest || adminModeEnabled || pitchingUnlocked(); }
 function loadPitchHeld(){ try{ return JSON.parse(localStorage.getItem(PITCH_HELD_KEY) || '[]'); }catch(e){ return []; } }
 function maybeOpenPitching(){
   const held = loadPitchHeld(); if(!pitchingUnlocked()) return;
@@ -26364,6 +26364,8 @@ function xpMilestones(){
   const st = loadLifetimeStats();
   STAT_MEDALS.forEach(m=>{ const t = medalTier(m.counter, st[m.counter]||0); for(let i=0;i<=t;i++) out.push({id:`medal:${m.counter}:${i}`, xp:[100,300,800,2000][i], label:`${MEDAL_NAMES[i]} medal`}); });
   if((st.abBestWins||0) >= 10) out.push({id:'ab:10', xp:500, label:'10 Autobattler wins in a run'});
+  // 2027-01-01 (COLLECT1B, design section 3): a puzzle fight solved 50, perfect 25 more; once each by its id
+  try{ const z = BramblewoodPuzzle.parse(localStorage.getItem(BramblewoodPuzzle.KEY)); BramblewoodPuzzle.fights().forEach(p=>{ const e = z.s[p.id]; if(!e) return; out.push({id:'c1:'+p.id, xp:50, label:'Puzzle solved'}); if(e.stars >= 3) out.push({id:'c1:'+p.id+':perfect', xp:25, label:'Perfect puzzle'}); }); }catch(e){}
   [15,20,30].forEach(n=>{ if((st.abBestWins||0) >= n) out.push({id:'ab:'+n, xp:250, label:`${n} Autobattler wins in a run`}); });
   return out;
 }
@@ -37869,10 +37871,10 @@ function advanceDungeonWave(m, carry){
   d.justSpawned = fresh.map(c=> c.uid);
   d.lastCarry = carry || 0;
 }
-function dungeonChipHTML(m){ const d = m && m.dungeon; if(!d) return ''; return `🗝️ ${_t('Bramble')} ${d.wave + 1}/${d.waves.length}${d.wave < d.waves.length - 1 ? ` · ${Math.max(0, d.cfg.roundLimit - (m.round - d.startRound))} ${_t('rounds left')}` : ''}`; }
+function dungeonChipHTML(m){ if(m && m.puzzle) return window.pzFightChip ? pzFightChip(m) : ''; /* COLLECT1B: the goal and the round */ const d = m && m.dungeon; if(!d) return ''; return `🗝️ ${_t('Bramble')} ${d.wave + 1}/${d.waves.length}${d.wave < d.waves.length - 1 ? ` · ${Math.max(0, d.cfg.roundLimit - (m.round - d.startRound))} ${_t('rounds left')}` : ''}`; }
 function syncDungeonChip(){
   const m = typeof matchState !== 'undefined' ? matchState : null; let chip = document.getElementById('dungeonChip');
-  if(!m || m.over || !m.dungeon){ if(chip) chip.remove(); return; }
+  if(!m || m.over || !(m.dungeon || m.puzzle)){ if(chip) chip.remove(); return; }
   if(!chip){ chip = document.createElement('div'); chip.id = 'dungeonChip'; chip.className = 'dungeon-chip'; chip.setAttribute('role', 'status'); document.body.appendChild(chip); }
   chip.textContent = dungeonChipHTML(m);
 }
@@ -44296,6 +44298,7 @@ function startMatchInner(mode, opts, standardDeck){
 // ▶ Rejoin until you go back in, or start something else. Forfeit and finishing still clear it.
 function leaveMatchResumable(){
   const m = matchState;
+  if(m && m.puzzle) return endMatch(); // COLLECT1B: a puzzle starts over from its stop, nothing to save
   if(m && m.coop && !m.over && !m.resultDecided && GD.kind !== 'solo') return gdLeaveAsk(); // RAIDPOLISH1 (2026-12-25): the others play on, so it can't wait for you
   // 2026-10-21 (package ED, owner #9): once the result is decided there is nothing to come back to: Quit waits for the rewards, then leaves
   if(m && m.resultDecided){ if(matchResultPending(m)){ showToast(TX('toast.ed-result-saving')); return; } endMatch(); return; }
@@ -44310,7 +44313,7 @@ function leaveMatchResumable(){
 function endMatch(opts){
   if(matchState && matchState.fxLib){ closeEffectsLibrary(); return; } // 🔬 the Effects library has no result to record (2026-10-14)
   if(matchState && matchState.coop && !(opts && opts.coopKeep)){ try{ gdClose(true); }catch(e){} return; } // 2026-10-28 (package COOP2): leaving a group-dungeon fight leaves its room (gdClose ends the match)
-  if(matchState) villageLost = matchState.winner === 1 ? 0 : -1; // 2026-12-31 (VILLAGE2)
+  if(matchState && !matchState.puzzle) villageLost = matchState.winner === 1 ? 0 : -1; // 2026-12-31 (VILLAGE2)
   try{ packHoldForReplay = 0; }catch(e){} // 2026-10-17: leaving a fight lets held packs open (a Play again sets the hold again)
   standardMatchActive = false;
   if(matchState && matchState.openedMap) mapPaidNote(matchState); // 2026-12-30 (NAVMAP2)
@@ -45316,7 +45319,7 @@ function renderMatchUI(){
         <button class="btn small" id="battleLogHudBtn" title="Battle log" aria-label="Battle log">📜</button>
         <button class="btn small" id="fsBtn" title="${document.fullscreenElement?'Exit full screen':'Play full screen'}" aria-label="${document.fullscreenElement?'Exit full screen':'Play full screen'}">${document.fullscreenElement?'⤡':'⤢'}</button>
         ${hudSettingsWidgetHTML()}
-        ${FORFEIT_MODES.has(m.mode) && !m.over ? `<button class="btn small" id="forfeitMatchBtn" title="Give up this match — it counts as a loss" aria-label="Forfeit">🏳️<span class="trc-lbl"> Forfeit</span></button>` : ''}${adminModeEnabled && !m.over && m.mode!=='sandbox' ? `<button class="btn small admin-win-btn" id="adminWinBtn" title="Admin: win this battle now" aria-label="Auto-win">👑<span class="trc-lbl"> Auto-win</span></button>` : ''}${adminModeEnabled && !m.fxLib && m.mode!=='sandbox' ? `<button type="button" class="btn small admin-edit-btn${m._editMode ? ' is-on' : ''}" id="adminEditModeBtn" role="switch" aria-checked="${!!m._editMode}" title="${escapeAttr(TX('ui.ui3-edit-mode-tip'))}">✏️<span class="trc-lbl"> ${escapeHtml(TX('ui.ui3-edit-mode'))}</span></button>` : ''}${autoplayAllowed(m) && !m.over ? `<button class="btn small autoplay-btn${m.autoplay ? ' is-on' : ''}" id="autoplayBtn" aria-pressed="${!!m.autoplay}" title="${m.autoplay ? 'Stop auto-play and take over' : TX('ui.rw-autoplay-tip') /* 2026-10-22 (RW): no rank letter in words */}" aria-label="${m.autoplay ? 'Auto-play on' : 'Auto-play'}">${autoplayBtnInner(m.autoplay)}</button>` : ''}
+        ${m.puzzle ? `<button class="btn small" id="pzRetryBtn" onclick="pzFightStart(matchState.puzzle)">↻<span class="trc-lbl"> ${escapeHtml(TX('ui.pz-f-retry'))}</span></button>` : '' /* COLLECT1B */}${FORFEIT_MODES.has(m.mode) && !m.over ? `<button class="btn small" id="forfeitMatchBtn" title="Give up this match — it counts as a loss" aria-label="Forfeit">🏳️<span class="trc-lbl"> Forfeit</span></button>` : ''}${adminModeEnabled && !m.over && m.mode!=='sandbox' ? `<button class="btn small admin-win-btn" id="adminWinBtn" title="Admin: win this battle now" aria-label="Auto-win">👑<span class="trc-lbl"> Auto-win</span></button>` : ''}${adminModeEnabled && !m.fxLib && m.mode!=='sandbox' ? `<button type="button" class="btn small admin-edit-btn${m._editMode ? ' is-on' : ''}" id="adminEditModeBtn" role="switch" aria-checked="${!!m._editMode}" title="${escapeAttr(TX('ui.ui3-edit-mode-tip'))}">✏️<span class="trc-lbl"> ${escapeHtml(TX('ui.ui3-edit-mode'))}</span></button>` : ''}${autoplayAllowed(m) && !m.over ? `<button class="btn small autoplay-btn${m.autoplay ? ' is-on' : ''}" id="autoplayBtn" aria-pressed="${!!m.autoplay}" title="${m.autoplay ? 'Stop auto-play and take over' : TX('ui.rw-autoplay-tip') /* 2026-10-22 (RW): no rank letter in words */}" aria-label="${m.autoplay ? 'Auto-play on' : 'Auto-play'}">${autoplayBtnInner(m.autoplay)}</button>` : ''}
         <button class="btn small" id="quitMatchBtn" aria-label="${isAsync?'Save & Exit':'Quit'}" ${isTutorial?'title="Leave the tutorial for now — continue it any time from Home"':`title="${isAsync?'Save & Exit':'Quit'}"`}><span class="trc-ico" aria-hidden="true">${isAsync?'💾':'🚪'}</span><span class="trc-lbl">${isAsync?'Save & Exit':'Quit'}</span></button>
       </div>
       ${'' /* 2026-10-15 (user: "On the opposite side of the field in the same position, I should see the enemy's currencies."): the
@@ -50849,7 +50852,7 @@ window.addEventListener('resize', ()=>{ centreFieldInFs._fitN = 0; centreFieldIn
 // 2026-12-25 (CRIT3-4): neither side has a card left, so the rest is only the replay: Finish passes on with no waits or effects (same rounds, same result)
 // finishing runs the rest at 20x with no waits or effects; it ends before the drops and rewards (and if a card turns up), and never reaches the resume save
 function battle1Finishing(m, on){ if(!!m.finishing === on) return; if(on){ m._finishSpeed = m.speedMult; m.speedMult = 20; } else m.speedMult = m._finishSpeed; m.finishing = on; syncFightTimeScale(m); }
-function battle1CanFinish(m){ return !!(m && !m.over && !m.coop && !m.testKit && !m.fxLib && !['liveRanked', 'pc', 'sandbox', 'tutorial'].includes(m.mode) && !(m.leaderDefId && m.leaderUid == null && !m.caged)
+function battle1CanFinish(m){ return !!(m && !m.over && !m.coop && !m.testKit && !m.fxLib && !['liveRanked', 'pc', 'sandbox', 'tutorial', 'puzzle'].includes(m.mode) && !(m.leaderDefId && m.leaderUid == null && !m.caged)
   && [1, 2].every(p=> m.players[p] && !m.players[p].hand.length && !m.players[p].deck.length)); }
 async function skipTurn(){
   const m = matchState; if(!m) return;
@@ -52520,6 +52523,7 @@ async function resolveRoundCore(opts){
   const eng19HandPid = viewerHandPid(m), eng19Before = new Set(((m.players[eng19HandPid] || {}).hand || []).map(h=> h.uid));
   m._coinRound = m.engine.coinHolder ? m.engine.coinHolder() : null; // COIN1: the coin shown while this round replays
   let over = (m.forcedWinner!=null) ? true : (opts && opts.run) ? !!opts.run(events) : m.engine.resolveCombat(m.players, m.sideOf, m.stats, events, firstPidOf(m)); // 2026-11-23 (package MP1, decision MP1-3 a): PvP vs a stranger alternates too (was: the stranger, side 2, every round; you scored 36% in mirrors, now 50%)
+  if(m.puzzle){ m.puzzleEnd = BramblewoodPuzzle.fight.state(m.puzzle, m.players, m.round); over = !!m.puzzleEnd; } // 2027-01-01 (COLLECT1B): won, lost by the round limit, or play on
   if(over && m.mode === 'rogue') expeditionDecideNow(m); // ROGUE4 review (2026-12-16): the run's result before the replay
   m._eng19HandHold = new Set(((m.players[eng19HandPid] || {}).hand || []).map(h=> h.uid).filter(u=> !eng19Before.has(u))); // ENG19 (#12)
   m._rrCombatDone = true; m._needsCommit = false; m._rrFails = 0; // 2026-10-16: the round is fought (see resolveRound's recovery)
@@ -52922,6 +52926,7 @@ async function resolveRoundCore(opts){
     if(!over && m.raidRoundCap && m.round >= m.raidRoundCap){ m.forcedWinner = 0; m.endReason = 'raidTime'; over = true; }
   }
   if(!over && m.coop && m.raidRoundCap && m.round >= m.raidRoundCap){ m.forcedWinner = 0; m.endReason = 'raidTime'; over = true; } // COOP2: the vault's 20-turn clock (CoopM.headlessRound's)
+  if(over && m.puzzle){ await pzCall('pzFightEnd', m); return; } // COLLECT1B: its own result; nothing below pays, counts or records a puzzle
   if(over){
     noteMatchResultDecided(m); // 2026-10-21 (package ED, owner #9): written down at once; its resume save goes; a stale copy pays nothing (m.rewardDuplicate)
     const p1dead = m.players[1].hq.hp<=0, p2dead = m.players[2].hq.hp<=0;

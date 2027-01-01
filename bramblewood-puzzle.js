@@ -8,7 +8,7 @@ let D = typeof __PUZZLES__ !== 'undefined' ? __PUZZLES__ // eslint-disable-line 
   : (()=>{ try{ return typeof require === 'function' ? require(require('path').join(__dirname, 'canonical', 'puzzles.json')) : null; }catch(e){ return null; } })(); // no file yet: an empty registry (its first writer, tools/puzzle/build_2026_12_25.js, loads this for the Paths flow)
 
 const KEY = 'bramblewood_puzzles_v1', KINDS = ['look', 'who', 'paths', 'next', 'drill'];
-const ID = /^w1-[a-z0-9]{1,8}-(look|who|paths|next|drill)$/; // a puzzle id: never a prototype name, so a save's keys are safe to index
+const ID = /^w1-[a-z0-9]{1,8}-(look|who|paths|next|drill|fight)$/; // a puzzle id: never a prototype name, so a save's keys are safe to index
 const isObj = o=> !!o && typeof o === 'object' && !Array.isArray(o);
 const own = (o, k)=> isObj(o) && Object.prototype.hasOwnProperty.call(o, k);
 const num = x=> Math.max(0, Math.floor(Number(x) || 0));
@@ -16,13 +16,15 @@ const uniqSorted = a=> [...new Set(a)].sort((x, y)=> x < y ? -1 : x > y ? 1 : 0)
 
 // ---- the registry: the road's order (map number, then the side map), then the kind's order. setData(d) takes the data later (a page that loads
 // canonical/puzzles.json on first use instead of inline __PUZZLES__)
-let LIST = [], BY = new Map();
+let LIST = [], BY = new Map(), FIGHTS = []; // FIGHTS (2027-01-01, COLLECT1B): the puzzle fights (d.fights), a list of their own: the 43 keep their counts and places
 function setData(d){ D = d; LIST = (d && Array.isArray(d.puzzles) ? d.puzzles : []).slice().sort((a, b)=> a.map - b.map || (a.side ? 1 : 0) - (b.side ? 1 : 0) || KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind));
-  BY = new Map(LIST.map(p=> [p.id, p])); return LIST.length; }
+  FIGHTS = (d && Array.isArray(d.fights) ? d.fights : []).slice().sort((a, b)=> a.map - b.map);
+  BY = new Map(LIST.concat(FIGHTS).map(p=> [p.id, p])); return LIST.length; }
 setData(D);
 const byId = id=> BY.get(id) || null;
 const list = ()=> LIST.slice();
-const forMap = mapId=> LIST.filter(p=> p.mapId === mapId);
+const fights = ()=> FIGHTS.slice();
+const forMap = mapId=> LIST.concat(FIGHTS).filter(p=> p.mapId === mapId);
 const pz = x=> typeof x === 'string' ? byId(x) : x;
 
 // ---- open: a puzzle opens on its after-fight's first clear (`after`, a fight key of its map; null: with the map's first visit).
@@ -124,11 +126,50 @@ function nextAnswer(p, makeEngine){
   return {answer: ans[0], same: key.every(k=> k === key[0]), setup: outs[0].setup, seeds};
 }
 
+// ---- Puzzle fights (2027-01-01, package COLLECT1B, design docs/design/collect1-2026-12-06.md B; owner 2026-12-06 03:04 "Collectathon challenges, puzzles etc.").
+// content: {board: {A: [{id, slot, hp?, wait?}], B: [...]}, hq: {A, B: bramble Health}, hand: [card id], lumber, rules, seed, goal: {type: 'win' | 'survive', round},
+//   keep?: the Health of the third star,
+//   cards: {id: {attack, health, wait, cost, effects}}, solution: [a round's play: [hand place, slot] or null], par: its plays, lines, trap: the obvious first try}
+// The cards are frozen copies ('<id>~pz'), so a retune on the road never changes a puzzle. The enemy holds nothing and plays nothing: what you see is all there is.
+const PZ = '~pz';
+function fightDefs(p, defs){ const out = {}, c = (pz(p) || {}).content || {}; Object.keys(c.cards || {}).forEach(id=>{ const d = defs[id] || {}; // '~' keeps the card's name, art and records findable
+  out[id + PZ] = Object.assign({}, d, {levelBonus: undefined, levelSkills: undefined}, c.cards[id], {id: id + PZ, derivedFrom: id, locked: false}); }); return out; }
+function fightNew(p, eng, stats, events){
+  p = pz(p); const c = p.content, sideOf = id=> id === 1 ? 'A' : 'B', hq = c.hq, P = {1: eng.newPlayer(1, {}, {id: 'castle', health: hq.A}), 2: eng.newPlayer(2, {}, {id: 'castle', health: hq.B})};
+  [1, 2].forEach(pid=>{ P[pid].loopCards = []; const s = sideOf(pid); // no free bees when the cards run out
+    (c.board[s] || []).slice().sort((x, y)=> Math.abs(x.slot) - Math.abs(y.slot) || x.slot - y.slot).forEach(u=>{
+      if(!eng.debugSpawnCard(P, sideOf, pid, u.id + PZ, u.slot, stats, events)) throw new Error('no room for ' + u.id + ' at ' + s + ':' + u.slot);
+      const b = unitsOf(P[pid]).find(x=> x.slot === u.slot); if(u.hp != null) b.hp = u.hp; if(u.wait != null) b.wait = u.wait; }); });
+  P[1].hand = []; P[1].deck = c.hand.slice().reverse().map(id=> id + PZ); eng.draw(P[1], c.hand.length, 'A', stats, events); P[1].lumber = c.lumber || 0;
+  return P; }
+// after a round's fight: 'won', 'lost' or null (play on)
+function fightState(p, P, round){ const g = pz(p).content.goal, mine = P[1].hq.hp > 0, foe = P[2].hq.hp > 0;
+  if(!mine) return 'lost'; if(!foe) return 'won'; return round < g.round ? null : g.type === 'survive' ? 'won' : 'lost'; }
+const fightWhole = (p, P)=>{ const c = pz(p).content; return P[1].hq.hp >= (c.keep != null ? c.keep : c.hq.A); }; // the third star: no damage, or for a 'survive' the most Health the best line keeps
+// plays a line: moves[round - 1] = [hand place at the start, slot] or null. o: {seed, auto: the CPU plays your seat}
+function fightPlay(p, makeEngine, moves, o){
+  p = pz(p); o = o || {}; const c = p.content, eng = makeEngine(o.seed || c.seed, c.rules || {}), st = {}, ev = [], sideOf = id=> id === 1 ? 'A' : 'B', P = fightNew(p, eng, st, ev), uids = P[1].hand.map(h=> h.uid);
+  const setup = ev.filter(e=> !['play', 'ready', 'draw'].includes(e.type)).map(e=> e.type); ev.length = 0; let plays = 0, bad = false, state = null, round = 0, options = null;
+  while(!state){ round++; [1, 2].forEach(x=>{ P[x].playedThisTurn = false; P[x].discardUsedThisTurn = false; });
+    eng.setSuddenDeath(false, 1); if(round > 1) eng.roundStart(P, round, sideOf, st, ev);
+    if(!o.auto && round === moves.length + 1){ const seen = new Set(); options = [null]; P[1].hand.forEach(h=>{ if(seen.has(h.defId) || !eng.canPlay(P[1], h.defId, h.uid)) return; seen.add(h.defId); // what this round allows (fightSearch)
+      eng.legalSlots(P[1], h.defId).forEach(sl=> options.push([uids.indexOf(h.uid), sl])); }); return {state: 'open', round, options, plays, bad, setup}; }
+    if(o.auto){ const n = P[1].hand.length; eng.aiTakeTurn(P, sideOf, 1, st, ev); plays += Math.max(0, n - P[1].hand.length); }
+    else if(moves[round - 1]){ if(eng.placeCard(P, sideOf, 1, uids[moves[round - 1][0]], moves[round - 1][1], st, ev)) plays++; else bad = true; }
+    eng.aiTakeTurn(P, sideOf, 2, st, ev); eng.resolveCombat(P, sideOf, st, ev, round % 2 === 0 ? 1 : 2); state = fightState(p, P, round); }
+  return {state, round, plays, bad, setup, whole: fightWhole(p, P), hp: {A: P[1].hq.hp, B: P[2].hq.hp}}; }
+// every line there is (a round is one card into one slot, or a pass): {lines: played to the end, wins: [[move, ...]], par: the fewest plays that win}
+function fightSearch(p, makeEngine, o){ const wins = []; let lines = 0, par = Infinity; const max = (o && o.max) || 20000;
+  const go = moves=>{ if(lines >= max) return; const r = fightPlay(p, makeEngine, moves, o); if(r.state !== 'open'){ lines++; if(r.state === 'won'){ wins.push({moves, plays: r.plays, whole: r.whole, round: r.round}); par = Math.min(par, r.plays); } return; }
+    r.options.forEach(m=> go(moves.concat([m]))); };
+  go([]); return {lines, wins, par: wins.length ? par : 0, full: lines < max}; }
+
 // ---- the solve and the stars of each kind (1-3 when solved, 0 when not). Stars are pride only: the card pays on the first solve.
 //   look  {found: [glint index], decoys: taps on a decoy}: every find; 3 stars, one less a decoy tapped (1 at least)
 //   who   {answer: card id, clues: clues shown 1-3, wrong: wrong names}: the right name; 4 - clues - wrong (1 at least)
 //   paths {rots: rotations, taps}: the flow reaches every goal; 3 at par or under, 2 within twice par, else 1
 //   next  {picks: [ref], answer: [ref] (the engine's, PUZZLE4 re-derives it), tries}: the same set; 3 on the first try, 2 on the second, else 1
+//   fight {won, plays: cards played, whole: your bramble not hurt}: the goal met; one star, one at par plays, one with a whole bramble (3 = perfect)
 //   drill {won, round, alive: [card id]}: a win; one star, one for a win by `content.byRound`, one with `content.keep` alive
 function score(p, res){
   p = pz(p); res = isObj(res) ? res : {}; if(!p) return {solved: false, stars: 0};
@@ -139,6 +180,7 @@ function score(p, res){
   if(p.kind === 'paths'){ const ok = Array.isArray(res.rots) && pathsSolved(c, res.rots), t = num(res.taps), par = num(c.par) || 1; return out(ok, t <= par ? 3 : t <= 2 * par ? 2 : 1); }
   if(p.kind === 'next'){ const a = new Set((res.answer || []).map(String)), b = new Set((res.picks || []).map(String));
     return out(a.size > 0 && a.size === b.size && [...a].every(x=> b.has(x)), 4 - Math.max(1, num(res.tries))); }
+  if(p.kind === 'fight') return out(!!res.won, 1 + (num(res.plays) > 0 && num(res.plays) <= num(c.par) ? 1 : 0) + (res.whole ? 1 : 0)); // COLLECT1B: won; with the fewest plays; with your bramble whole
   if(p.kind === 'drill'){ const alive = Array.isArray(res.alive) ? res.alive : [];
     return out(!!res.won, 1 + (num(res.round) > 0 && num(res.round) <= num(c.byRound) ? 1 : 0) + (c.keep && alive.includes(c.keep) ? 1 : 0)); }
   return {solved: false, stars: 0};
@@ -192,15 +234,16 @@ function counts(save){ const out = {solved: 0, total: LIST.length, finds: 0, kin
 
 // ---- the Codex "Puzzles" page: by map, what state each is in and what is left. No spoilers: never the answer, the content, the place
 // of a glint, or the reward card before it is paid (only its rarity rim).
-function codex(save, completed, visited){
-  return LIST.map(p=>{ const e = save.s[p.id], open = isOpen(p, completed, visited), state = e ? 'solved' : open ? 'open' : 'locked';
+const codexFights = (save, completed, visited)=> codex(save, completed, visited, FIGHTS);
+function codex(save, completed, visited, of){
+  return (of || LIST).map(p=>{ const e = save.s[p.id], open = isOpen(p, completed, visited), state = e ? 'solved' : open ? 'open' : 'locked';
     const row = {id: p.id, map: p.map, mapId: p.mapId, side: !!p.side, kind: p.kind, state, stars: e ? e.stars : 0, title: state === 'locked' ? null : p.title, reward: null, rarity: p.rewardRarity || null};
     if(p.kind === 'look'){ const n = p.content.glints.filter(g=> !g.decoy).length, f = (save.found[p.id] || []).filter(i=> !(p.content.glints[i] || {}).decoy).length; row.left = {found: f, of: n}; }
     if(p.reward && save.paid.includes(p.id)) row.reward = p.reward;
     return row; });
 }
 
-const api = {KEY, KINDS, get DATA(){ return D; }, setData, list, byId, forMap, isOpen, openIds, lookFit, nextAnswer, score, newSave, parse, norm, merge, find, record, counts, codex,
+const api = {KEY, KINDS, fights, fight: {PZ, defs: fightDefs, start: fightNew, state: fightState, whole: fightWhole, play: fightPlay, search: fightSearch}, get DATA(){ return D; }, setData, list, byId, forMap, isOpen, openIds, lookFit, nextAnswer, score, newSave, parse, norm, merge, find, record, counts, codex, codexFights,
   paths: {grid, startRots, channels, flow, solved: pathsSolved, tap, tapsTo, applyTurns, turnable, PERIOD}, mergeKeys: {[KEY]: merge}};
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodPuzzle = api;
