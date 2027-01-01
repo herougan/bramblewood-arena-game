@@ -1328,22 +1328,22 @@
   "biomeFrom": {
    "type": 630,
    "home map": 157,
-   "fights": 66,
+   "fights": 67,
    "name": 23,
    "manual": 22,
-   "fallback": 65,
+   "fallback": 64,
    "other": 9
   },
   "biome": {
    "river": 104,
-   "desert-glass": 51,
+   "desert-glass": 52,
    "reef-ocean": 67,
-   "meadow-forest": 168,
+   "meadow-forest": 167,
    "mountain-sky": 56,
    "tundra-ice": 43,
    "village-keep": 47,
    "taiga": 18,
-   "savanna": 29,
+   "caves": 54,
    "jungle": 43,
    "redwood": 13,
    "maze-briar": 15,
@@ -1351,9 +1351,9 @@
    "volcanic-ash": 69,
    "coast": 40,
    "swamp": 70,
-   "caves": 53,
    "long-grass": 14,
    "cliffs": 46,
+   "savanna": 28,
    "mangrove": 14,
    "pale-desert": 3
   },
@@ -2679,7 +2679,7 @@
     "home": [],
     "fights": {
      "mbs": 4,
-     "mrf": 10
+     "mrf": 9
     }
    },
    "source": "pack",
@@ -2800,7 +2800,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "savanna"
+    "caves"
    ],
    "family": "mammal",
    "sub": "Felid",
@@ -2832,13 +2832,13 @@
    "maps": {
     "home": [],
     "fights": {
-     "m5": 24,
+     "m5": 23,
      "muc": 24
     }
    },
    "source": "pack",
    "why": {
-    "biome": "fights mostly on savanna",
+    "biome": "fights mostly on caves",
     "family": "species Felid",
     "faction": "hunter type / name"
    }
@@ -6829,7 +6829,7 @@
     "home": [],
     "fights": {
      "mbs": 12,
-     "mrf": 8
+     "mrf": 9
     }
    },
    "source": "pack",
@@ -8912,7 +8912,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m5": 1,
+     "m5": 5,
      "m22": 1
     }
    },
@@ -9024,7 +9024,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m5": 3
+     "m5": 1
     }
    },
    "source": "pack",
@@ -11665,7 +11665,7 @@
    "status": "live",
    "rarity": "rare",
    "biomes": [
-    "meadow-forest"
+    "desert-glass"
    ],
    "family": "insect",
    "sub": "Insect",
@@ -11674,8 +11674,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "swarm",
-   "stage": 1,
-   "firstMap": 4,
+   "stage": 4,
+   "firstMap": 29,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -11700,11 +11700,13 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "mdv": 2
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "usual ground of Insect",
+    "biome": "fights mostly on desert-glass",
     "family": "species Insect",
     "faction": "default"
    },
@@ -33005,7 +33007,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m5": 4
+     "m5": 3
     }
    },
    "source": null,
@@ -33720,7 +33722,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mdv": 15,
+     "mdv": 13,
      "m6": 2,
      "m22": 3
     }
