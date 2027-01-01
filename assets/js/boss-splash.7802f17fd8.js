@@ -17,11 +17,11 @@ vec2 rim(vec2 o){ return .03 * (1. - exp(-o / .03)); } // past the edge: a slive
 vec3 paint(vec2 q){ vec2 u = q / S, lo = max(-u, 0.), hi = max(u - 1., 0.), m = clamp(u, 0., 1.) + rim(lo) - rim(hi); vec3 c = texture2D(A, m).rgb; c = mix(c, TOP, smoothstep(0., .2, lo.y)); return mix(c, BOT, smoothstep(0., .11, hi.y)); }
 vec3 scene(vec2 fc){
   vec2 p = F.xy + fc * F.z + J, q = p; float d = .5;
-  for(int i = 0; i < 4; i++){ d = dep(q); q = C + (p - C) / (1. + P * (.015 + .05 * d) + E * (.2 + .03 * d)) - vec2((d - .5) * (P - .35) * 50., 0.); }
+  for(int i = 0; i < 5; i++){ d = dep(q); vec2 to = C + (p - C) / (1. + P * (.015 + .05 * d) + E * (.2 + .03 * d)) - vec2((d - .5) * (P - .35) * 46., 0.); q = i == 0 ? to : mix(q, to, .7); }
   float e = eff(q); vec3 c; vec2 s = q;
   if(K < .5) s.y -= e * 5. * n2(vec2(q.x * .2, q.y * .03 - T * 5.)) * W;
   if(K > 1.5){ vec2 w = (q - vec2(518., 354.)) / vec2(18., 15.); float r = dot(w, w); // the eye: its own lids, slid over it
-    if(r < 1.){ float slit = O * 1.15 * (1. - w.x * w.x) + .02; if(abs(w.y + .25 * w.x) > slit) s.y += w.y + .25 * w.x < 0. ? -19. : 17.; } }
+    if(r < 1. && O < .97){ float slit = O * 1.15 * (1. - w.x * w.x) + .02; if(abs(w.y + .25 * w.x) > slit) s.y += w.y + .25 * w.x < 0. ? -19. : 17.; } }
   c = paint(s);
   if(K < .5){ // sand pours off her back, the pit smokes
     float f = n2(vec2(q.x * .32, q.y * .028 - T * 6.)); c += e * (f * f * 1.3 - .22) * vec3(.62, .5, .28) * W;
