@@ -7125,6 +7125,14 @@
   .winloss-card:has(.rw-panel) .winloss-stats{display:block !important;}
   .winloss-card .winloss-stats{background:transparent !important; border:0 !important; padding:0 !important; text-align:center !important;}
   .winloss-card .winloss-stats > .rw-panel{margin:0 auto !important;}
+  /* 2027-01-01 (ART36, owner 14:14: PixelLab's animations): strips from one sheet (10 cells a row; hammer, star, splash), one background step a frame. Not at Effects None or with reduced motion. */
+  .an36{display:block; width:var(--an); height:var(--an); background:url(__ANIM36__) 0 0 / calc(var(--an)*10) calc(var(--an)*3) no-repeat; image-rendering:pixelated; pointer-events:none;}
+  .an36-hammer{--an:192px; position:fixed; left:calc(50% - 96px); top:calc(45% - 96px); z-index:9000; border-radius:28px; box-shadow:0 0 0 100vmax rgba(14,9,5,.66); animation:an36h .64s steps(8) 2;}
+  .an36-perch{position:relative; display:inline-block;}
+  .an36-star{--an:56px; position:absolute; left:calc(50% - 28px); bottom:calc(100% - 6px); z-index:2; animation:an36s .8s steps(10, jump-none) .6s both;}
+  @keyframes an36h{from{background-position:0 0;} to{background-position:calc(var(--an)*-8) 0;}}
+  @keyframes an36s{from{background-position:0 calc(var(--an)*-1);} to{background-position:calc(var(--an)*-9) calc(var(--an)*-1);}}
+  html[data-fx="none"] .an36{display:none;} @media (prefers-reduced-motion: reduce){ .an36{display:none;} }
   .wl-glory{display:flex; align-items:center; justify-content:center; gap:22px; margin:6px 0 16px; flex-wrap:wrap;}
   .rank-hex.wl-rank{position:relative !important; top:auto !important; right:auto !important; transform:scale(1.35); margin:0 8px;}
   .winloss-card.is-glory .rw-cur{background:rgba(255,255,255,.14) !important; color:#fff !important; border-color:rgba(255,220,150,.35) !important; font-size:18px;}
