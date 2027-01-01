@@ -2071,7 +2071,7 @@
    "why": "A rabbit scout (Keen Eye) for your first steps into the wilds",
    "budget": {
     "map": 5,
-    "use": 129,
+    "use": 117,
     "verdict": "OVER"
    }
   },
@@ -2546,7 +2546,7 @@
   "budgetOverInProposal": [
    "gangrenous-leech (bronze, Map 1, 118%)",
    "crimson-wing-drumcaller (hummingbirds, Map 5, 114%)",
-   "warren-scout (achievement, Map 5, 129%)"
+   "warren-scout (achievement, Map 5, 117%)"
   ],
   "proposalNotOrphan": [
    "briarback-hedgehog (bronze: today pack)",

@@ -2764,7 +2764,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 12,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -7127,7 +7127,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 10,
+    "health": 8,
     "dmg": "physical",
     "resist": []
    },
@@ -11674,7 +11674,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 12,
+    "health": 11,
     "dmg": "physical",
     "resist": []
    },
@@ -31572,7 +31572,7 @@
     "cost": 1,
     "wait": 3,
     "attack": 5,
-    "health": 15,
+    "health": 14,
     "dmg": "physical",
     "resist": []
    },
@@ -62726,38 +62726,38 @@
    }
   },
   {
-   "id": "elder-bramblewood-lynx",
-   "name": "Wolfsbane Lynx",
-   "internalName": "Elder Lynx",
+   "id": "elder-pack-wolf-reaver",
+   "name": "Wolfsbane Pack Wolf Reaver",
+   "internalName": "Elder Pack Wolf Reaver",
    "nameProposal": true,
-   "icon": "🐈‍⬛",
+   "icon": "🐺",
    "status": "proposed",
-   "rarity": "superrare",
+   "rarity": "rare",
    "biomes": [
     "taiga",
     "tundra-ice"
    ],
    "family": "mammal",
-   "sub": "Felid",
-   "animal": "lynx",
-   "animalGroup": "cat",
+   "sub": "Canid",
+   "animal": "wolf",
+   "animalGroup": "wolf",
    "subtype": null,
    "faction": "beasts",
-   "size": "huge",
+   "size": "swarm",
    "stage": 4,
    "firstMap": 43,
    "body": {
-    "cost": 2,
-    "wait": 2,
-    "attack": 3,
-    "health": 18,
+    "cost": 3,
+    "wait": 3,
+    "attack": 5,
+    "health": 17,
     "dmg": "physical",
     "resist": []
    },
    "skills": [],
    "types": [
-    "Cat",
-    "Felid"
+    "Wolf",
+    "Canid"
    ],
    "maps": {
     "home": [
@@ -62768,7 +62768,7 @@
    "source": null,
    "variant": {
     "tier": "elder",
-    "of": "bramblewood-lynx",
+    "of": "pack-wolf-reaver",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
@@ -62776,13 +62776,13 @@
     "wait": 1,
     "rarityStep": 2,
     "eff": {
-     "attack": 1,
-     "health": 1.5
+     "attack": 1.25,
+     "health": 1.7
     },
-    "N": 34.17,
-    "N2": 203.68,
-    "x1": 27,
-    "x2": 54,
+    "N": 41.21,
+    "N2": 296.25,
+    "x1": 32,
+    "x2": 85,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -62790,23 +62790,19 @@
       "attack": 1.8,
       "health": 2
      },
-     "cost": 2,
-     "wait": 2,
-     "attack": 5,
-     "health": 17
+     "cost": 3,
+     "wait": 3,
+     "attack": 7,
+     "health": 18
     },
     "baseSkills": [
      [
-      "pounce",
-      3
+      "pack",
+      1
      ],
      [
-      "swarm",
-      "skill:pounce"
-     ],
-     [
-      "swarmN",
-      3
+      "wound",
+      1
      ]
     ],
     "map": "m6",
@@ -62814,9 +62810,9 @@
     "mapNo": 43
    },
    "why": {
-    "biome": "Lynx's ground, later on Wolfsbane Tundra (Map 43)",
-    "family": "from Lynx",
-    "faction": "from Lynx"
+    "biome": "Pack Wolf Reaver's ground, later on Wolfsbane Tundra (Map 43)",
+    "family": "from Pack Wolf Reaver",
+    "faction": "from Pack Wolf Reaver"
    }
   },
   {
