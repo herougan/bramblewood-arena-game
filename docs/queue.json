@@ -5091,9 +5091,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/road4.md",
    "log": "docs/design/road4-log-2027-01-02.md",
-   "status": "running",
+   "status": "done",
    "started": "2027-01-02T02:42:05",
-   "updated": "2027-01-02T02:42:05",
+   "updated": "2027-01-02T03:35:20",
    "last_log_line": "",
    "review": ""
   },
