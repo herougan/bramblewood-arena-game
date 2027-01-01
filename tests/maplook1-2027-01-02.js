@@ -43,6 +43,12 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
         const again = await pg.evaluate(async ([num, admin])=>{ switchTab('home'); await showMap(num, admin); return [...document.querySelectorAll('#conquestCanvas .map-node')].map(e=> e.dataset.lkey + ':' + e.style.left + e.style.top).join(); }, [num, admin]);
         ok(again === r.pos, tag + 'the same road every visit');
       }
+      // wide screens: the road wanders across the picture; the admin's trophies stand on no stop
+      const wd = await pg.evaluate(async ()=>{ await showMap(10, true); await new Promise(r=> setTimeout(r, 2000)); const q = s=> [...document.querySelectorAll('#conquestCanvas ' + s)].filter(e=> e.offsetParent).map(e=> e.getBoundingClientRect());
+        const xs = q('.map-node').map(r=> r.left + r.width / 2), on = q('.map-pro').filter(a=> q('.map-node').some(b=> a.left < b.right - 4 && b.left < a.right - 4 && a.top < b.bottom - 4 && b.top < a.bottom - 4)).length;
+        return {span: (Math.max(...xs) - Math.min(...xs)) / innerWidth, pro: q('.map-pro').length, on}; });
+      ok(wd.pro > 0 && !wd.on, `[${w}] the trophies are on no stop ` + JSON.stringify(wd));
+      if(w > 1200) ok(wd.span > .45 && wd.span < .7, `[${w}] a wide road ` + wd.span.toFixed(2));
       const gate = await pg.evaluate(async ()=>{ await showMap(10, true); conquestLayoutEdit = false; const t = document.querySelector('.map-gate .map-node-tag'); document.getElementById('conquestCanvas').classList.remove('trail-b1'); const c = t && getComputedStyle(t).color; return c; });
       ok(gate && !/rgb\(0, 0, 0\)|rgb\(4\d, 5\d, 3\d\)/.test(gate), `[${w}] the next map's name is light with or without the road (${gate})`);
       await ctx.close();

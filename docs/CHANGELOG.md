@@ -10,6 +10,7 @@
 - **Names by the map's number:** a map's last fight reads Mini-boss, Boss (every 5th map), Big boss (every 20th) or World boss (every 100th): top of the map, versus screen, arrival band, fight sheet, tooltip, results, Codex. Maps 1-4 say Mini-boss; Map 0 stays a skirmish. Pay, Energy and rules are unchanged. Maps 20 and 40 show their Big boss at the top.
 - **The boss's word and name** stand in front of the dark fade at the top; the fade stays.
 - **A winding road:** each stop sits an angle and a distance from the one before (seeded by the map, the same every visit), the links bend, no rows. Admin Mode shows the players' road, with fight codes under the stops; the layout and link editors keep the authored layout.
+- **Wide screens:** from about 1200 px the road swings across some 55-65% of the window (a short road of six stops less); phones are unchanged. Admin Mode's two trophies stand beside the road, off every stop. Before / after: `docs/screens/maplook1/`.
 - **Labels:** the next map's name was dark ink on a dark chip wherever the road is not drawn (Admin Mode): cream now. Places on the map got the same dark chip (cream on sand read 1.1:1, now 8:1), and a locked stop's name no longer fades (3.7:1, now 8:1).
 - **Refers to:** (a) Slay the Spire, a run map whose paths read at a glance and do not cross · (b) WCAG contrast 4.5:1; Gestalt proximity (a name sits with its stop).
 - **Tests:** `tests/maplook1-2027-01-02.js`. Knowledge: `docs/knowledge/road-map.md` (titles only).
