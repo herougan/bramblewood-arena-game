@@ -24,7 +24,9 @@ ok(P.every(p => p.reward || p.note), 'a puzzle without a reward card says why');
 // hold what is known. SPREAD1_APP is cleared by SPREAD1-APP's move (Stomping Grounds 23, Test Lab 28): an entry that no longer reproduces fails, so
 // the package has to empty it. CLUMPS_2026_12_25 is the card and field clumps a place move cannot clear (SPREAD1-2 / -3 YET): a cap per map.
 const SPREAD1_APP = { places: { 21: 6 }, gaps: ['22-30'] };
-const CLUMPS_2026_12_25 = { 1: 10 /* 2026-12-31 (FOLD11): the owner's own list */, 3: 7, 4: 6, 6: 7, 7: 8, 8: 11, 9: 8, 10: 8, 11: 9, 13: 6, 16: 6, 17: 6, 21: 12, 32: 6, 35: 6, 40: 7 };
+// 2027-01-01 (decision ZONES3-3): Maps 8 / 9 / 10 / 18 / 19 each gain one new skill (Wellspring, Disarm, Injury, Haze, Undermine; a zone counts once, as its skill). Real, not a double
+// count: no fight there shows more than 2 and a first fight shows 1, so they stay for this release. Wellspring and Disarm move to Maps 12-15 with the next road measure: lower 8 and 9 then.
+const CLUMPS_2026_12_25 = { 1: 10 /* 2026-12-31 (FOLD11): the owner's own list */, 3: 7, 4: 6, 6: 7, 7: 8, 8: 12, 9: 9, 10: 9, 11: 9, 13: 6, 16: 6, 17: 6, 18: 6, 19: 6, 21: 12, 32: 6, 35: 6, 40: 7 };
 const log = console.log; console.log = () => {}; let S; try { S = require(path.join(ROOT, 'tools/spread1/spread_2026_12_25.js')); } finally { console.log = log; }
 const over = S.newAt.filter(r => r.n && r.total >= 6 && r.total > (CLUMPS_2026_12_25[r.n] || 0)).map(r => 'Map ' + r.n + ': ' + r.total);
 ok(!over.length, 'no new or larger clump of 6+ new things' + (over.length ? ': ' + over.join(', ') : ''));

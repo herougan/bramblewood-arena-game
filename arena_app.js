@@ -37144,17 +37144,17 @@ function startTutorialMatch(stage, arrangedIds, opts){
 function guideToTutorial2(){
   if(guideToTutorial2.on) return; guideToTutorial2.on = true; let tries = 0; // 2027-01-01 (RELFIX2): asked at every look at the tutorial map (renderConquest), once at a time; it waits for a window
   const go = ()=>{
-    const el = document.querySelector('.map-node[data-nodekey="tutorial2"]'), off = matchState || currentTab !== 'play' || loadTutorial2Done() || conquestSelectedNodeKey === 'tutorial2' || (coachOpen && coachOpen.tip.id === 'go-tutorial2');
+    const el = document.querySelector('.map-node[data-nodekey="tutorial2"]'), off = matchState || currentTab !== 'play' || loadTutorial2Done() || conquestSelectedNodeKey === 'tutorial2' || guideToTutorial2.at === tabSwitchSeq; // (RELFIX5) once a visit: closed (Escape, Okay), it comes with the next visit, not with the next tap
     if(!off && (!el || storyWindowUp()) && ++tries < 60){ setTimeout(go, 300); return; }
-    guideToTutorial2.on = false; if(off || !el || storyWindowUp()) return;
+    guideToTutorial2.on = false; if(off || !el || storyWindowUp()) return; guideToTutorial2.at = tabSwitchSeq;
     try{ showCoachTip({id:'go-tutorial2', action:true, gate:true, ring:true, text:TX('coach.tap-t-2-then-press-fight') /* 2026-10-23 (TU2): Tutorial II reads T-2 */, anchor:()=> document.querySelector('.map-node[data-nodekey="tutorial2"]')}, el); }catch(e){}
     // 2026-10-12 (10:57, user: "it should ask you to click twice. The play button should also be highlighted, out of the
     // darkness"): once Part 2 is selected, the second tap is the Fight button, lit in the spotlight.
-    let n = 0; const watch = setInterval(()=>{ n++;
-      if(matchState || currentTab !== 'play' || n > 300){ clearInterval(watch); return; }
+    let n = 0, second = false; const watch = setInterval(()=>{ n++;
+      if(matchState || currentTab !== 'play' || (n > 300 && !coachOpen)){ clearInterval(watch); if(coachOpen && /^go-tutorial2/.test(coachOpen.tip.id)) hideCoachTip(); /* 2027-01-01 (RELFIX5): it stayed over the village and over another fight, where nothing closed it */ return; }
       const fb = document.getElementById('cnpFightBtn'), panel = document.getElementById('conquestNodePanel');
-      if(fb && panel && !panel.hidden && conquestSelectedNodeKey === 'tutorial2' && !fb.classList.contains('coach-anchor')){
-        clearInterval(watch); try{ hideCoachTip(); showCoachTip({id:'go-tutorial2b', action:true, gate:true, text:TX('coach.press-fight'), anchor:()=> document.getElementById('cnpFightBtn')}, fb); }catch(e){} }
+      if(fb && panel && !panel.hidden && conquestSelectedNodeKey === 'tutorial2' && !second){
+        second = true; try{ hideCoachTip(); showCoachTip({id:'go-tutorial2b', action:true, gate:true, text:TX('coach.press-fight'), anchor:()=> document.getElementById('cnpFightBtn')}, fb); }catch(e){} }
     }, 200);
   };
   setTimeout(go, 900);
@@ -56683,6 +56683,7 @@ document.addEventListener('keydown', e=>{
   if(e.key !== 'Escape') return;
   if(document.getElementById('energyPanel')){ closeEnergyPanel(); return; }
   const ok = document.querySelector('.coach-tip:not(.is-blocking) .coach-ok'); if(ok && !(window.BWA11y && BWA11y.stack().length)) ok.click();
+  else if(!ok && !matchState && coachOpen && !coachOpen.tip.block && !(window.BWA11y && BWA11y.stack().length)) hideCoachTip(); // 2027-01-01 (RELFIX5): a guide on the map ("Tap T-2") has no button for its first 12 s; Escape leaves it too
 });
 function uxgLegendHTML(){ if(uxgSeen('legend', 3)) return ''; uxgBump('legend'); return `<p class="uxg-legend">${escapeHtml(TX('ui.uxg-stats-legend'))}</p>`; }
 document.addEventListener('click', e=>{ const t = e.target.closest && e.target.closest('.wls-compact > span'); if(t && t.title) showToast(t.title); });
