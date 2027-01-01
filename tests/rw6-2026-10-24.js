@@ -20,8 +20,8 @@ ok(/const baseCopyIds = \(\(m\.conquestBaseGrowth && m\.conquestBaseGrowth\.copi
 ok(/baseCopyIds\.forEach\(id=> (?:tiles\.push\(|add\(id, defs\[id\], )`<div class="rw-card is-unlock rw-base-copy"[^`]*cardTileHTML\(defs\[id\], \{inPlay:true(, size:'full')?\}\)/.test(app) /* 2026-11-04 (TESTFIX1): CS-A (2026-10-30) passes the Full size */, '2. each is a card tile in Cards won (2026-10-25, PL2: one of the stack\'s tiles; 2026-10-26, RES3: grouped by card)');
 ok(!/results\.a-spare-copy-of-a-base/.test(app), '2. the "spare copy ... feed it in the Forge" chip is gone from the results');
 // ---- 3
-ok(/function proMapNodesHTML\(map, positions\)\{\n  if\(!adminModeEnabled /.test(app), '3. the nodes are drawn only in Admin Mode');
-ok(/\$\{tutPhase \? '' : proMapNodesHTML\(map, positions\)\}/.test(app), '3. the map canvas draws them');
+ok(/function proMapNodesHTML\(map, positions(?:, gate)?\)\{\n  if\(!adminModeEnabled /.test(app), '3. the nodes are drawn only in Admin Mode');
+ok(/\$\{tutPhase \? '' : proMapNodesHTML\(map, positions(?:, \w+)?\)\}/.test(app), '3. the map canvas draws them');
 ok(/class="map-pro" data-pro-start=/.test(app) && /\.map-pro\{/.test(tpl) && /\.map-pro \.mpr-code\{/.test(tpl), '3. a .map-pro button with data-pro-start (the PRO click handler), its own style');
 ok(!/class="map-pro[^"]*map-node/.test(app), '3. not a .map-node (no progress, layout or unlock logic)');
 // ---- 4
