@@ -1422,7 +1422,7 @@
     "cost": 2,
     "wait": 3,
     "attack": 5,
-    "health": 18,
+    "health": 17,
     "flavor": "Camouflage stripes that were never really necessary \u2014 it\u2019s simply faster than being seen.",
     "effects": {
       "revenge": true
@@ -20641,7 +20641,7 @@
     "name": "Nectar Vintner",
     "icon": "\ud83d\udc26",
     "attack": 1,
-    "health": 4,
+    "health": 3,
     "rarity": "common",
     "species": [
       "Bird"

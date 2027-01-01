@@ -1,3 +1,16 @@
+## 2027-01-01 Package NOTES1: last words, Berries for the hurt, and a card that dies for you (the owner's skill notes of 21:25)
+- **Revenge.** When it dies, it strikes its killer one last time (no killer: the enemy facing it). Its blade rises where it stood and comes down once. War Panther, Map 17.
+- **On Ally Struck.** A new trigger: when another of your creatures is hit, it answers, 2 times a round. The Ringed Seal heals the one that was hit (Map 22).
+- **Berries for nurses and couriers.** Nursing with Berries uses one each time to heal 2 more (Nectar Vintner, Map 11). A Delivery of Berries feeds your most hurt ally (Bear Cub, Map 12).
+- **Nursing 1 - all:** heals every hurt ally (Chuckwalla Waterbearer, Map 19). **The tanky nurse:** the Woodland Caribou has Guardian and Nursing (Map 21).
+- **Injury - deadly.** A card that dies as you play it, for what it does when it dies. It says "deadly", wears a skull and shows 0 Health in your hand. Supernova Jelly, a booster card of Pack 3: 4 magic damage to every enemy.
+- **Fixed:** a card could misstate a skill you already knew. A Delivery of Pearls read "Lumber" until the Pearl was met too. A skill's details now show with the skill.
+- **The CPU** keeps a deadly card until its death is worth something, never blocks with it, and values the new nurses.
+- **Numbers:** War Panther 5/18 to 5/17, Bear Cub 2/8 to 2/7, Nectar Vintner 1/4 to 1/3, Ringed Seal 4/11 to 3/11, Woodland Caribou 3/15 to 3/12, Supernova Jelly 2/8 to 1/4; Chuckwalla stays 2/6. Prices of the new skills are estimates; they wait for the measure (`docs/balance/notes1/items.json`).
+- **Card matrix:** 0 failures. The changed duels are those of the seven cards.
+- **Refers to:** (a) Hearthstone (a last word goes off from the place of the dead) · (b) Anticipation (Disney's twelve principles); error prevention (Nielsen): the card says it will die before you play it.
+- **Code:** the NOTES1 block in `bramblewood-engine.js`; `FX.V.lastBlow`; `tools/notes1_cards_2027_01_01.py`. Test: `tests/notes1-2027-01-01.js`. Design: `docs/design/notes1-2027-01-01.md`. Pictures: `docs/screens/notes1/`.
+
 ## 2027-01-01 Package ROAD3: The Grotto Keeper and The Savanna Warlord can be beaten as planned
 - **Players, The Grotto Keeper (2-A-4):** won 62 to 68% by the Map reference deck on three fresh seeds (was 53 to 58, target 67.5). Two Common Vampire Bats and a third Pincushion Urchin stand where three hermit crabs did. Same Octopus, same reward, same number of cards. (ROAD3-1.)
 - **Players, The Savanna Warlord (17-8):** won 36 to 42% on three fresh seeds (was 26 to 33, target 40). One Pride Queen of two is a second Howdah Langurs. (ROAD3-2.)
