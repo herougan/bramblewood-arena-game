@@ -26487,7 +26487,7 @@ function checkXpMilestones(){
 // (FX.V.rankUp / achvPop / itemGet, docs/design/dopa1-audit-2026-12-23.md), one at a time, never over a chest, the pack opener, a reward reveal, a
 // story or the first-deck window. A fight's rank-up plays over its results once they have shown for a moment; achievements a fight completes stay
 // with its results chip (newAchievementsChipHTML), the ones completed elsewhere pop where you are. Effects None: the old toast.
-const DOPA_BUSY = '.fxv-chest, #packOpenOverlay, #deckSwapOverlay, .rr-stage, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen, #bwLoader, .name-prompt-overlay'; // shown ones only (dopaFree). 2026-12-23 (DOPA1 review): the boot loader / name prompt count too
+const DOPA_BUSY = '.fxv-chest, .cos2-reveal, #packOpenOverlay, #deckSwapOverlay, .rr-stage, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen, #bwLoader, .name-prompt-overlay'; // shown ones only (dopaFree). 2026-12-23 (DOPA1 review): the boot loader / name prompt count too
 const DOPA_SOFT = '.rr-ico, .qf-ribbon'; // a claim's reward rush and ribbon: the moments wait for them; a claim (DOPA2) does not
 const DOPA_AFTER_LEVEL = '.fxf-lvlh, .pl1-xp-float'; // 2026-12-24 (DOPA2): a level's gifts also wait for its "Level N!" star and the map's XP bar
 const DOPA_AGAIN = new Set(['rank', 'achv', 'level']); // 2026-12-24 (DOPA2): a moment a claim cut short plays again after it (the item moment's list is spent)
@@ -33558,7 +33558,7 @@ function pl1NoteSwappedOut(id){ try{ const s0 = pl1SwappedOut(); s0.add(id); loc
 function pl1SwapNeverOffer(k, defs){ const d = (defs || getCardDefs())[k]; if(!d) return true;
   return pl1SwappedOut().has(k) || starterDeckCardIds().has(k) || d.rarity === 'starter' || d.rarity === 'basic' || !!d.basic || !!d.tutorial || (d.attack||0) + (d.health||0) <= 3; }
 function maybeOfferDeckSwap(){
-  if(pendingDeckSwap && pendingDeckSwap.length && !(typeof matchState !== 'undefined' && matchState) && (mapTitleHold() || document.querySelector('.way-scene, .pz-screen') /* 2026-12-25 (MAPACT1): never over a stop's scene */)){ setTimeout(maybeOfferDeckSwap, 400); return; }
+  if(pendingDeckSwap && pendingDeckSwap.length && !(typeof matchState !== 'undefined' && matchState) && (mapTitleHold() || document.querySelector('.way-scene, .pz-screen, .cos2-reveal, .fxv-chest' /* OPEN1 (2027-01-02) */) /* 2026-12-25 (MAPACT1): never over a stop's scene */)){ setTimeout(maybeOfferDeckSwap, 400); return; }
   if(!pendingDeckSwap || !pendingDeckSwap.length || (typeof matchState !== 'undefined' && matchState) || document.getElementById('deckSwapOverlay') || document.querySelector('.starter-step') || tutorialRewardPopPending) return;
   // not over a pack being opened, nor with one still waiting to be shown (2026-10-15); the opener calls back when it closes
   // 2026-10-18: ...nor while a won pack is floating up into the opener (packRevealBusy covers the queue, the flight and the opener)
@@ -55306,8 +55306,8 @@ const cos2Pending = [];
 function cos2ShowSoon(tries){
   tries = tries || 0; if(!cos2Pending.length || tries > 300) return; clearTimeout(cos2ShowSoon._t);
   cos2ShowSoon._t = setTimeout(()=>{ let ready = false;
-    try{ const po = document.getElementById('packOpenOverlay');
-      ready = res3XpScreenReady() && !pl1XpPending && !(po && !po.hidden) && !document.querySelector('.map-veil, .fxg-title-stage, .winloss-overlay, #deckSwapOverlay, .modal-overlay:not([hidden]) .modal, .rr-stage, .pass-overlay:not([hidden]), .cos2-reveal, .fxv-chest' /* + CHEST1 (2026-12-02) */); }catch(e){}
+    // after the won packs, the deck swaps and any window or scene that is up (it waits for the swaps 24 s at most: one may itself wait on a lesson)
+    try{ ready = res3XpScreenReady() && !pl1XpPending && !packRevealBusy() && !storyWindowUp() && (tries > 60 || !(pendingDeckSwap && pendingDeckSwap.length)) && !document.querySelector('.fxf-rcs, .starter-step, .way-scene, .pz-screen, .rr-stage, .pass-overlay:not([hidden]), .cos2-reveal, .fxv-chest' /* + CHEST1 (2026-12-02) */); }catch(e){}
     if(ready){ const b = cos2Pending.splice(0), k = Math.max(0, b.findIndex(x=> x.kind === 'pack')); cos2Reveal(b.splice(k, 1)[0], b); } else cos2ShowSoon(tries + 1); }, tries ? 400 : 900);
 }
 function cos2SlotFor(it, ctx){
@@ -69817,7 +69817,7 @@ function packPreload(pack){ new Image().src = packPic(packPicId(pack)); }
 function queuePackReveal(pack, o){ packRevealQueue.push({pack, o}); schedulePackReveals(); }
 function packRevealReady(){
   const ov = document.getElementById('packOpenOverlay'); if(ov && !ov.hidden) return false;
-  { const ag = document.getElementById('authGateOverlay'); if((ag && !ag.hidden) || document.querySelector('.bw-sheet-ov')) return false; } // 2026-12-24 (E2E-RPG-4): a won pack waits while a window is open (the sign-in window, a sheet); it opened over the guest's "Sign in to buy" window and covered its close
+  { const ag = document.getElementById('authGateOverlay'); if((ag && !ag.hidden) || document.querySelector('.bw-sheet-ov, .cos2-reveal' /* OPEN1 */)) return false; } // 2026-12-24 (E2E-RPG-4): a won pack waits while a window is open (the sign-in window, a sheet); it opened over the guest's "Sign in to buy" window and covered its close
   // 2026-10-15: a won pack waits until you LEAVE the results (the match is closed), so it can rise out of them into the opener;
   // before, it could open during the castle-crumble pause before the results appeared, on top of them.
   if(typeof matchState !== 'undefined' && matchState) return false;
