@@ -4466,6 +4466,20 @@
    "updated": "2027-01-01T08:08:28",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "FUN1",
+   "kind": "package",
+   "branch": "FUN1-m",
+   "worktree": "/home/claude/wt-FUN1-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T08:48:55",
+   "updated": "2027-01-01T08:48:55",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
