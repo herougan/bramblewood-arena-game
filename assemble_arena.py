@@ -72,7 +72,7 @@ app_src += "\n(function(root){ root.__EXPROGRESS__ = " + json.dumps(_exp, ensure
 # 2026-12-25 (package PUZZLE2): the module stays in the app script (the save merge runs at boot); the data and the screens (bramblewood-puzzle-ui.js)
 # are cut out below into the lazy group `puzzle`
 app_src += "\n" + open(SCRATCH + "bramblewood-puzzle.js", encoding="utf-8").read()
-app_src += "\n/*BW-PUZZLE-START*/\nBramblewoodPuzzle.setData(" + _page_json("canonical/puzzles.json", ("_about", "rewardNote", "stars")) + ");\n" + open(SCRATCH + "bramblewood-puzzle-ui.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-wayside-ui.js", encoding="utf-8").read() + "\n/*BW-PUZZLE-END*/\n"
+app_src += "\n/*BW-PUZZLE-START*/\nBramblewoodPuzzle.setData(" + _page_json("canonical/puzzles.json", ("_about", "rewardNote", "stars")) + ");\n" + open(SCRATCH + "bramblewood-puzzle-ui.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-puzzle-rocks.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-wayside-ui.js", encoding="utf-8").read() + "\n/*BW-PUZZLE-END*/\n"
 # 2026-12-18 (package UIUX1-G): the deck checks and Suggest swap (BramblewoodDeckCheck, DOM-free), here for the same two reasons (engine ceiling,
 # debug bar first); the deck editor reads window.BramblewoodDeckCheck when Suggest is pressed, never at load.
 # 2026-12-25 (package RANK2): the rank rules (BramblewoodRank, canonical/ranks.json without its note) and their page

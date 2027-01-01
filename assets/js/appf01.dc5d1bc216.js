@@ -2928,7 +2928,8 @@ function openRivalsView(){
 }
 function collScore(ids, s){
   let gems = 0; try{ Object.values(myCardSockets || {}).forEach(o=> Object.values(o || {}).forEach(k=> String(k).split('+').forEach(g=>{ if(g) gems += /2$/.test(g) ? 7 : 5; }))); }catch(e){}
-  return ids.reduce((t, id)=> t + cardPoints(id), 0) + gems + s.on.length * 2;
+  let keeps = 0; try{ keeps = BramblewoodPuzzle.parse(localStorage.getItem(BramblewoodPuzzle.KEY)).kept.length; }catch(e){}
+  return ids.reduce((t, id)=> t + cardPoints(id), 0) + gems + s.on.length * 2 + keeps * 5;
 }
 function res3GrantLevelReward(k, L, quiet){
   if(k === 'leaves'){ Object.entries(RES4_LEVEL_LEAVES).forEach(([c, v])=> grantCurrency(c, v)); if(!quiet) try{ showToast('⭐ ' + TX('ui.res4-lt-leaves-toast', {n: L, gold: RES4_LEVEL_LEAVES.gold, dust: RES4_LEVEL_LEAVES.dust}), 'ok'); }catch(e){} return; }

@@ -66,6 +66,22 @@
 - No word plates over the next card for Frozen, Thawed, Shield breaks and Revived while the looks play; with Effects None and reduced motion the words are there as before. No round is longer.
 - **Refers to:** (a) Hearthstone (a shield is a thing on the card), Slay the Spire (a status stays on its owner) · (b) nothing over a number while it is read; the response matches the feat. Read first: `docs/knowledge/combat-juice.md`.
 - **Code:** `bramblewood-fx-v.js` section 23; `arrowShot` in `bramblewood-fx-h.js`; `v3Arise`, `statChangeVfx` in `arena_app.js`. Engine untouched. Test: `tests/vfxrun3-2027-01-02.js`. Scores, log, pictures: `docs/design/vfxrun3-log-2027-01-02.md`, `docs/design/vfxrun3/`. Decision VFXRUN3-1.
+## 2027-01-02 Package PUZZLE3, step B: move the stones (owner 02:48)
+- **Three small boards in the story,** each a beat of "Where did the river go?". Map 4: an otter kit behind the stones, and its mother just over there. Map 9: Pip wants his lantern before he leaves the cave. Map 17: Croaker fetches his mat and takes it to a dry spring, and the spring wakes for a moment.
+- **How it plays:** swipe, tap or arrow keys; walk into a stone to push it. First the thing, then the way out. On Map 17 a stone fills a ditch. 2, 4 and 7 pushes at best; stars for few pushes; 50 XP, 25 more for three stars, once.
+- **You can't get stuck without knowing:** the moment a push shuts the way, the board says so and Undo lights up; one tap takes it back. Pointers the first time, a hint after two minutes.
+- **The story never stops:** Skip goes on with the next line, and the stones wait on the map. Close it, reload or lose the connection: you go on where you were.
+- **Refers to:** (a) Sokoban, with Zelda's errands (fetch it, then leave) · (b) error recovery (Nielsen: undo); one new idea a board; story and puzzle as one thing.
+- **Code:** `bramblewood-puzzle-rocks.js` (lazy group `puzzle`), rules and solver `BramblewoodPuzzle.rock`, boards `canonical/puzzles.json` `rocks`, search and proof `tools/puzzle/rocks_2027_01_02.js`, art `tools/art/pz_rocks_2027_01_02.py`. Test: `tests/puzzle3-rocks-2027-01-02.js`.
+
+## 2027-01-02 Package PUZZLE3, step A: puzzles worth finding (owner 02:48)
+- **On the map, a puzzle is a thing, not an icon.** A cave with a light in it, a stone that hums, a lantern nobody lit, a pool that glows, a glint in the leaves, eyes in a hollow tree (every "Who goes there?"). No word on them; the light comes and goes. Solved, it stays lit and shows its name. The hidden critters are only lights until you touch them, and the count comes with the first find.
+- **Every puzzle ends like a won fight:** Victory!, three stars that land one by one, the First Clear ribbon, what you won, one Next. A lost try: Defeat!, Try again first. The board stays behind the card.
+- **The first puzzle fight teaches itself:** three pointers on the board (the goal, one card a round, start over), each gone when you do it, Skip on them, once.
+- **A keepsake for a full map.** Find everything a map hides and a small souvenir goes on a shelf in the Codex (25 places, shadows until then), with "1 of 2 found" beside each map. It counts 5 towards the Collection score, whose rewards are looks only.
+- **Fixed:** in a puzzle fight the phone and the desktop rail had no Try again button (it was drawn off the screen). It is in the bar now.
+- **Refers to:** (a) Zelda: Breath of the Wild, A Short Hike (something small in the picture that looks worth a detour) and our own skirmish results · (b) Signifiers (Norman); consistency and standards (Nielsen); learning by doing.
+- **Code:** `pzThing`, `pzEnd`, `pzTips` in `bramblewood-puzzle-ui.js`; `ofMap`, `keep` in `bramblewood-puzzle.js`; art `tools/art/pz_things_2027_01_02.py` (the village kit's own pieces). Test: `tests/puzzle3-2027-01-02.js`. Knowledge: `docs/knowledge/puzzles-in-the-world.md`. Log: `docs/design/puzzle3-log-2027-01-02.md`.
 
 ## 2027-01-02 Package TESTDEBT22: after a lost fight the way on is always in sight
 - **Players, a lost fight:** Try again and Back to the map stay at the foot of the Defeat screen, and the screen scrolls. On a 360 x 740 phone both buttons lay below the edge and could not be reached; at 390 x 844 Back to the map did, on a longer screen. In the live build since the Defeat screen of 10-10.

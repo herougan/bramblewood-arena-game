@@ -3713,5 +3713,71 @@
     ]
    }
   }
+ ],
+ "rocks": [
+  {
+   "id": "w1-mp-rocks",
+   "map": 4,
+   "mapId": "mp",
+   "kind": "rocks",
+   "after": "2-A-4",
+   "title": "ui.pz-mp-rocks",
+   "line": "ui.pz-mp-rocks-q",
+   "in": "ui.pz-mp-rocks-in",
+   "out": "ui.pz-mp-rocks-out",
+   "content": {
+    "look": 0,
+    "hero": [0, 0],
+    "exit": "mother",
+    "who": "traveller",
+    "art": "kelpknot",
+    "rows": ["#B####", "#...##", "##..##", "##o..#", "#.o.##", "#@.###"],
+    "par": 2
+   }
+  },
+  {
+   "id": "w1-m4-rocks",
+   "map": 9,
+   "mapId": "m4",
+   "kind": "rocks",
+   "after": "8-5",
+   "title": "ui.pz-m4-rocks",
+   "line": "ui.pz-m4-rocks-q",
+   "in": "ui.pz-m4-rocks-in",
+   "need": "ui.pz-m4-rocks-need",
+   "out": "ui.pz-m4-rocks-out",
+   "content": {
+    "look": 1,
+    "hero": [2, 3],
+    "item": 3,
+    "exit": "door",
+    "who": "mole",
+    "art": "mole",
+    "rows": ["#####B#", "####...", "###.#.#", "#A....#", "#..#.##", "#..oo##", "###.o.@"],
+    "par": 4
+   }
+  },
+  {
+   "id": "w1-m5-rocks",
+   "map": 17,
+   "mapId": "m5",
+   "kind": "rocks",
+   "after": "14-4",
+   "title": "ui.pz-m5-rocks",
+   "line": "ui.pz-m5-rocks-q",
+   "in": "ui.pz-m5-rocks-in",
+   "need": "ui.pz-m5-rocks-need",
+   "out": "ui.pz-m5-rocks-out",
+   "content": {
+    "look": 2,
+    "hero": [4, 5],
+    "item": 4,
+    "exit": "spring",
+    "who": "frog",
+    "art": "kettle",
+    "rows": ["A....#@", "...oo#o", ".##....", "~~~~~~~", "#...###", "###..##", "###....", "#####B#"],
+    "par": 7
+   }
+  }
  ]
 }
