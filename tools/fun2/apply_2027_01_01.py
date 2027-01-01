@@ -6,9 +6,9 @@ import json, sys
 LB = {"4": {"health": 1}, "7": {"attack": 1}, "10": {"health": 2}}
 CARDS = {
   'sperm-whale-elder': ('msr', dict(attack=5, health=15, wait=3, cost=1, effects={'tsunami': 1}, levelBonus={"2": {"health": 1}, "4": {"attack": 1}, "7": {"skills": {"tsunami": 2}}, "10": {"health": 4}}), 'Whales: Huge off (the premiere of Map 40), a smaller body; Tsunami stays'),
-  'warren-scout': ('mbs', dict(attack=2, health=10, wait=0, effects={'kinRally': 1}, levelBonus=LB), 'Rabbits: Keen Eye off, Kin Rally 1: each Rabbit you play after it gets +1/+1'),
-  'eagle-diver': ('mpc', dict(attack=2, health=10, wait=1, effects={'flying': True, 'pounce': 2, 'swarm': ['skill:pounce'], 'swarmN': 2}, levelBonus=LB), 'Pounce: Pierce off, Swarm 2 (Pounce): +2 Attack for each other ally with Pounce'),
-  'swarm-matriarch': ('mdv', dict(attack=2, health=12, wait=1, effects={'flying': True, 'swarm': ['skill:swarm'], 'swarmN': 2}, levelBonus=LB), 'Swarm: Esprit and Offspring off, Swarm 2 (Swarm): +2 Attack for each other ally with Swarm'),
+  'warren-scout': ('mbs', dict(attack=2, health=10, wait=0, effects={'kinRally': 2}, levelBonus={"4": {"health": 1}, "7": {"skills": {"kinRally": 3}}, "10": {"health": 2}}), 'Rabbits: Keen Eye off, Kin Rally 2: each Rabbit you play after it gets +2/+2'),
+  'bramblewood-lynx': ('mpc', dict(attack=3, health=12, wait=1, cost=1, effects={'pounce': 3, 'swarm': ['skill:pounce'], 'swarmN': 3}, levelBonus=LB), 'Pounce: Ambush off, Pounce 3, Swarm 3 (Pounce): +3 Attack for each other ally with Pounce'),
+  'swarm-matriarch': ('mdv', dict(attack=2, health=12, wait=1, effects={'flying': True, 'swarm': ['skill:swarm'], 'swarmN': 3}, levelBonus=LB), 'Swarm: Esprit and Offspring off, Swarm 3 (Swarm): +3 Attack for each other ally with Swarm'),
 }
 cp, pp = 'canonical/cards.json', 'canonical/map-pools.json'; cards = json.load(open(cp, encoding='utf-8')); raw = open(pp, encoding='utf-8').read(); pools = json.loads(raw); by = {c['id']: c for c in cards}
 for cid, (m, new, why) in CARDS.items():
