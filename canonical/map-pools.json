@@ -424,7 +424,8 @@
   "2027-01-01 FUN2 add sperm-whale-elder to msr: Whales: Huge off (the premiere of Map 40), a smaller body; Tsunami stays",
   "2027-01-01 FUN2 add warren-scout to mbs: Rabbits: Keen Eye off, Kin Rally 2: each Rabbit you play after it gets +2/+2",
   "2027-01-01 FUN2 add bramblewood-lynx to mpc: Pounce: Ambush off, Pounce 3, Swarm 3 (Pounce): +3 Attack for each other ally with Pounce",
-  "2027-01-01 FUN2 add swarm-matriarch to mdv: Swarm: Esprit and Offspring off, Swarm 3 (Swarm): +3 Attack for each other ally with Swarm"
+  "2027-01-01 FUN2 add swarm-matriarch to mdv: Swarm: Esprit and Offspring off, Swarm 3 (Swarm): +3 Attack for each other ally with Swarm",
+  "2027-01-01 ROAD3 add barrow-leech-bat to mg: The Grotto Keeper (2-A-4) was 11-15 too hard with every deck of its list; the bat is met from Map 7"
  ],
  "maps": {
   "m1": {
@@ -575,7 +576,8 @@
      "limpet-clinger",
      "open-ocean-hermit-crab",
      "driftwood-crab",
-     "oystercatcher"
+     "oystercatcher",
+     "barrow-leech-bat"
     ]
    },
    "special": [
