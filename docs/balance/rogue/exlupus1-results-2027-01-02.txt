@@ -1,0 +1,24 @@
+EXLUPUS1 (2027-01-01/02). Rivals: tools/rogue/loop5.js, variants-exlupus1-2027-01-01.json, 60 days x 6 runs a skill, seed lupA, stage bots, the same seeds in each setting.
+off: today's rules; on: curse (debt 6), sky, a meeting in 3 rounds, wild find; on2: a meeting in 2 rounds, more artefacts on the shelf, 3 Shells off, debt 8 (not adopted). Shipped: on, with debt 8.
+strong off 360 match 69.9 wins 6.79 ten 25 0-3 11 sd 2.56 vs off 0.00 (se 0.00) arts 8.0
+strong on 360 match 70.7 wins 6.87 ten 29 0-3 12 sd 2.70 vs off 0.07 (se 0.17) arts 10.5
+strong on2 360 match 71.3 wins 7.10 ten 30 0-3 10 sd 2.60 vs off 0.30 (se 0.18) arts 14.8
+good off 360 match 67.7 wins 6.33 ten 23 0-3 17 sd 2.78 vs off 0.00 (se 0.00) arts 8.2
+good on 360 match 67.3 wins 6.22 ten 19 0-3 16 sd 2.66 vs off -0.11 (se 0.17) arts 9.4
+good on2 360 match 66.9 wins 6.17 ten 18 0-3 18 sd 2.64 vs off -0.15 (se 0.18) arts 12.2
+plain off 360 match 50.8 wins 3.48 ten 0 0-3 50 sd 1.74 vs off 0.00 (se 0.00) arts 5.6
+plain on 360 match 50.2 wins 3.34 ten 0 0-3 55 sd 1.64 vs off -0.14 (se 0.10) arts 5.7
+
+Price probe (one gift on the bot's card, 700 pairs, seed lupQ, debt 8, gaunt 1/1):
+base won 42%/700
+lupusDebt            +8.4 points (se 1.3, n 700), the bot thinks +5.8
+lupusGaunt           +4.9 points (se 1.4, n 700), the bot thinks +4.4
+First probe (398 pairs, seed lupP, debt 6, gaunt 2/2): debt +7.0 (se 1.8), gaunt +0.9 (1.3), clone +10.6 (2.4), hone +6.8 (1.7)
+
+The Wilds: tools/rogue/wilds.js, 300 runs a skill, seed lupW, step 0 (after: the curse at debt 6).
+base step 0 plain: runs 300, act 2 45%, act 3 9%, won 0% (se 0.3); fights 4.2 (won runs 7.0), minutes 17 (won 34); army 14.5, artefacts 3.0, Shells left 17, log 2028
+base step 0 good: runs 300, act 2 73%, act 3 48%, won 25% (se 2.5); fights 6.4 (won runs 9.4), minutes 24 (won 34); army 10.8, artefacts 6.3, Shells left 43, log 2336
+base step 0 strong: runs 300, act 2 79%, act 3 62%, won 40% (se 2.8); fights 6.1 (won runs 8.1), minutes 25 (won 31); army 10.0, artefacts 8.2, Shells left 23, log 2833
+after step 0 plain: runs 300, act 2 43%, act 3 9%, won 0% (se 0.3); fights 4.1 (won runs 10.0), minutes 16 (won 44); army 14.3, artefacts 2.8, Shells left 17, log 2061
+after step 0 good: runs 300, act 2 73%, act 3 49%, won 26% (se 2.5); fights 6.4 (won runs 9.6), minutes 24 (won 34); army 10.6, artefacts 6.4, Shells left 43, log 2385
+after step 0 strong: runs 300, act 2 76%, act 3 64%, won 41% (se 2.8); fights 5.9 (won runs 7.5), minutes 24 (won 30); army 10.0, artefacts 8.0, Shells left 20, log 2775

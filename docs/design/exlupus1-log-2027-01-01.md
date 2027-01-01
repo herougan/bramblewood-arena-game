@@ -13,5 +13,8 @@ The moment a player would tell a friend about: **"They killed my snail, and it s
 3. Two faults found on the way: a bot that tried a price cut in a power lowered the real Shop's prices (`lite` shared the Shop behind it); a pending meeting could have owed copies just before a match.
 4. Measures: frozen copies in /home/claude/exlupus-base (today's build) and /home/claude/exlupus-new, `measure1.sh`, results beside them.
 
-## Next
-Screens, scene, battle effect, texts (12), tests, pictures, balance.
+5. Screens, scene, board effect, 38 texts, test, pictures (`docs/design/exlupus1/`).
+6. Measured twice, debt 6 to 8, bigger luck not adopted; origin/batch-1023e merged.
+
+## Left
+- Fed to the Pack was not probed alone. A shop that leans one way, a peek at the next foe's faction, a three-species bounty: not built.

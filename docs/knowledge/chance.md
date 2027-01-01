@@ -31,5 +31,8 @@ Hidden odds: players stop believing them, even honest ones (the two RNG titles a
 4. A curse is a gift with a price you can read. Roll the price, not the result.
 5. Measure the spread of results, not only the mean.
 
+## What we learned (after the build)
+Rolls before a choice change what a run meets, not how far it goes: with foes matched to your record, the spread of wins stayed put (2.56 to 2.70 strong, 2.78 to 2.66 good, se 0.1), even with twice the luck.
+
 ## Not found
 Page text for any row: no quoted rule, rate or complaint. **To read (coordinator):** the arXiv study's result (which kind satisfied players more); the events rework at PCGamesN.
