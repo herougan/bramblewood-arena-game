@@ -22,6 +22,9 @@ const Sound3 = (()=>{
       if(performance.now() - s0 > 4){ lap(); await new Promise(r=> setTimeout(r, 0)); s0 = performance.now(); } }
     lap(); return {bytes: m.bytes, fetch: Math.round(t1 - t0), decode: Math.round(t2 - t1), page: Math.round(busy), worst: Math.round(worst), laps, pieces: row.length}; }
 
+  // 2027-01-02 (STORYFX1): the story scenes' own file, asked for when a scene opens: {name: [buffer, ...]}
+  async function openPieces(m, cues){ if(thrifty()) throw new Error('no sound files here'); const row = Object.values(cues).flatMap(z=> z.map(q=> q.slice())), out = {}; let i = 0; stat.story = await open(m, row); for(const [n, z] of Object.entries(cues)) out[n] = z.map(()=> row[i++].buf); return out; }
+
   // ---- the cues
   const sizeOf = (dmg, heavy, castle)=> castle ? 'hitHQ' : heavy || dmg >= 8 ? 'hitL' : dmg >= 4 ? 'hitM' : 'hitS';
   // a swarm sounds like its tribe (SWARM_OF: the families FX.V names), a creature like its family
@@ -81,7 +84,7 @@ const Sound3 = (()=>{
     Music2.setBank(()=> Object.fromEntries(Object.entries(N.zones).map(([k, z])=> [k, voice(k, z)]))); try{ Songbook.renew(); }catch(e){} }
   const wantsMusic = ()=>{ try{ return menuMusicVolume() > 0 || battleMusicVolume() > 0; }catch(e){ return false; } };
   function music(){ return thrifty() || small() ? Promise.resolve() : band(); }
-  return {stat, sizeOf, callOf, far, place, bed, cues, band, voice, VOICE, takes: TAKES,
+  return {stat, openPieces, sizeOf, callOf, far, place, bed, cues, band, voice, VOICE, takes: TAKES,
     async start(){ if(stat.asked++) return; if(thrifty()) return; await cues().catch(e=>{ stat.takesErr = String(e); }); try{ Ambience.refresh(); }catch(e){} /* the place's loop can come now */ if(wantsMusic()) await music().catch(e=>{ stat.notesErr = String(e); }); },
     // a piece waits for its instruments, at most WAIT_MS for the first (then it is played with the made voices)
     hold(){ const WAIT_MS = 7000; if(stat.notes || stat.held || !wantsMusic() || thrifty() || small() || !SOUND_BANK.notes) return Promise.resolve(); stat.held = true;

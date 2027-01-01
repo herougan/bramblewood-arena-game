@@ -22561,6 +22561,7 @@ function playDialogue(id, opts){
       // 2026-11-13 (package UIFX3): the story staging (bramblewood-ui-story.js) owns the entrance, the typing, the mood and the scene
       const st = window.StoryUI ? StoryUI.line(b, line, {id, sp, script}) : null;
       if(!st && hasGsap()) gsap.from(b, {x: -40, opacity: 0, duration: .35, ease: 'power3.out'});
+      if(opts.onLine) try{ opts.onLine(i, document.getElementById('dialogueDock')); }catch(e){} // 2027-01-02 (STORYFX1): a small story beat's picture over its line
       if(!st) try{ fxHook('dialogueLine', b, line, id); }catch(e){} // 2026-10-15 batch F: portrait mood, speaker change, faction warning
       let next = i+1;
       if(line.options){
@@ -22640,7 +22641,7 @@ function setStoryScenesMode(v){ try{ localStorage.setItem(STORY_SCENES_KEY, STOR
 // the lines a stage can take: the opening run before any question, act or jump (a question keeps the dock and its 30 s rule)
 function storyStageRun(script){ const out = []; for(const l of (script && script.lines) || []){ if(l.options || l.act || l.goto || l.label) break; out.push(l); } return out; }
 function storyStageLines(lines){ const defs = getCardDefs(); return lines.map(l=>{ const sp = speakerFor(l.who), d = sp.card && defs[sp.card];
-  return {who: DIALOGUE_SPEAKERS[l.who] ? l.who : (sp.card || String(l.who || '')), card: sp.card, name: sp.name, text: l.text, mood: l.mood, src: sp.art || (d && d.art) || ''}; }); }
+  return {who: DIALOGUE_SPEAKERS[l.who] ? l.who : (sp.card || String(l.who || '')), card: sp.card, name: sp.name, text: l.text, mood: l.mood, n: l.n /* STORYFX1: its place in the whole talk */, src: sp.art || (d && d.art) || ''}; }); }
 // resolves to how many of the script's lines the stage took (0: no stage, the dock plays them all)
 async function storyStagePlay(script, id){
   const mode = storyScenesMode(), run = storyStageRun(script);
