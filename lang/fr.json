@@ -7661,7 +7661,7 @@
  "Stench {n} on entering and each round.": "Puanteur {n} en entrant et à chaque round.",
  "Poison {n} on entering and each round.": "Poison {n} en entrant et à chaque round.",
  "{n} fire damage each round.": "{n} dégâts de feu à chaque round.",
- "Wait +{n} on entering; no Swift or Pounce.": "Attente +{n} en entrant ; ni Rapide, ni Bond.",
+ "Wait +{n} on entering; no Speed 2, Swift or Pounce.": "Attente +{n} en entrant ; ni Vitesse 2, ni Rapide, ni Bond.",
  "Confused on entering and each round.": "Confuse en entrant et à chaque round.",
  "Wet; {n} damage each round, not to Tide units.": "Mouillée ; {n} dégâts par round, sauf aux unités de Marée.",
  "Kills on it pay {n} Lumber (Gold with Barter).": "Y tuer rapporte {n} Bois (Or avec Troc).",

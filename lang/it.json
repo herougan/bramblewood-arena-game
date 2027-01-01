@@ -7661,7 +7661,7 @@
  "Stench {n} on entering and each round.": "Fetore {n} all'ingresso e ogni round.",
  "Poison {n} on entering and each round.": "Veleno {n} all'ingresso e ogni round.",
  "{n} fire damage each round.": "{n} danni da fuoco ogni round.",
- "Wait +{n} on entering; no Swift or Pounce.": "Attesa +{n} all'ingresso; niente Rapido né Balzo.",
+ "Wait +{n} on entering; no Speed 2, Swift or Pounce.": "Attesa +{n} all'ingresso; niente Velocità 2, Veloce o Balzo.",
  "Confused on entering and each round.": "Confusa all'ingresso e ogni round.",
  "Wet; {n} damage each round, not to Tide units.": "Bagnata; {n} danni a round, non alle unità di Marea.",
  "Kills on it pay {n} Lumber (Gold with Barter).": "Uccidere lì dà {n} Legname (Oro con Baratto).",

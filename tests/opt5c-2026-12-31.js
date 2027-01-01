@@ -13,6 +13,7 @@ const csp = JSON.parse(fs.readFileSync(path.join(L.ROOT, 'vercel.json'), 'utf8')
 const sleep = ms=> new Promise(r=> setTimeout(r, ms));
 const BACK = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); localStorage.setItem('bramblewood_name_chosen_v1','1'); localStorage.setItem('bramblewood_arena_profile','{\"name\":\"Test Otter\"}');";
 // the page's own handlers for the net: a click, a timer and a save that each need a late part
+// 2027-01-01 (EXFX2): the timer starts at DOMContentLoaded: where the page's load is slower than its loading screen, a late file's held <script> is already in the page and the load event never comes, so nobody asked
 const PROBE = `window.__got = {}; window.__ask = {
   engine: ()=> Object.keys(makeSimEngine(getCardDefs(), seededRng(5), {recordEvents:false})).length > 3 ? 'function' : 'empty',
   fx: ()=> typeof SkillFX.burst, hash: ()=> String(BramblewoodAutobattle.hashStr('otter')),
@@ -20,7 +21,7 @@ const PROBE = `window.__got = {}; window.__ask = {
   app: ()=> abHeartsHTML({hp: 2}), err: ()=> { try{ abHeartsHTML(null); return 'no throw'; }catch(x){ return x.constructor.name + ' ' + x.message; } },
   hero: ()=>{ const before = localStorage.getItem(HERO_KEY); heroGainXp(100, 'test', 'materia'); return JSON.stringify([before, localStorage.getItem(HERO_KEY)]); } };
 addEventListener('click', e=>{ if(e.isTrusted && window.__clickAsk){ const k = window.__clickAsk; window.__clickAsk = null; try{ __got.click = __ask[k](); }catch(x){ __got.click = 'threw ' + x.message; } } });
-addEventListener('load', ()=> setTimeout(()=>{ if(!window.__timerAsk) return; try{ __got.timer = __ask.fx(); }catch(x){ __got.timer = 'threw ' + x.message; }
+addEventListener('DOMContentLoaded', ()=> setTimeout(()=>{ if(!window.__timerAsk) return; try{ __got.timer = __ask.fx(); }catch(x){ __got.timer = 'threw ' + x.message; }
   try{ localStorage.setItem('opt5c_save', __ask.hash()); __got.save = localStorage.getItem('opt5c_save'); }catch(x){ __got.save = 'threw ' + x.message; } }, 1500));`;
 // 2026-12-31: seen hanging for half an hour on a loaded machine (evaluate and click have no time limit of their own): the whole file gets one
 setTimeout(()=>{ console.log('  x opt5c did not finish in 4 minutes, after check ' + n + '\nopt5c: timed out'); process.exit(1); }, 240000).unref();

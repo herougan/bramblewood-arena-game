@@ -74,6 +74,16 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
   await pg.addInitScript(SKIP);
   await pg.goto('http://127.0.0.1:' + srv.address().port + '/index.html', {waitUntil: 'domcontentloaded', timeout: 180000});
   await pg.waitForFunction("typeof abilityBadges === 'function' && typeof makeSimEngine === 'function' && typeof getCardDefs === 'function'", null, {timeout: 180000}); await pg.waitForTimeout(1000);
+  // 2027-01-01 (TESTDEBT19): first, as a player meets it: a real board card, nothing waited for. The pip's code sits in the late files (app_late.json,
+  // re-measured for this release) and is read on demand.
+  const early = await pg.evaluate(()=>{ const eng = makeSimEngine(getCardDefs(), mulberry32(5), {rules: {}}), m = {engine: eng, players: {1: eng.newPlayer(1, {}), 2: eng.newPlayer(2, {})}, speedMult: 1, over: false, _hasTide: false};
+    m.players[1].deck = []; m.players[2].deck = []; matchState = m; window.hiddenSkillsOf = ()=> [];
+    eng.debugSpawnCard(m.players, id=> id === 1 ? 'A' : 'B', 1, 'pond-trout', 'left', {}, []); const r = m.players[1].row, c = [...r.left, ...(r.center || []), ...r.right].find(x=> x && x.defId === 'pond-trout'); if(!c) return 'not placed'; c.momentumKills = 2;
+    const t = document.createElement('div'); t.innerHTML = abilityBadges({id: 'x', name: 'X', attack: 1, health: 5, wait: 0, cost: 1, effects: {momentum: true}}, {live: {uid: c.uid, pid: 1, wait: 0}});
+    const p = t.querySelector('[data-p2="momentum"]'); matchState = null; return p && p.getAttribute('data-p2n'); });
+  ok(early === '2', `on the board the count shows as soon as it is asked for, late files read on demand (${early})`);
+  // the checks below put a stand-in card in the game's place, so the late files are waited for: one read later would put the real finder back over it
+  await pg.evaluate(()=> window.bwLateAll && window.bwLateAll());
   const st = await pg.evaluate(()=>{ const o = {};
     const mk = ()=>{ const eng = makeSimEngine(getCardDefs(), mulberry32(5), {rules: {}}); const m = {engine: eng, players: {1: eng.newPlayer(1, {}), 2: eng.newPlayer(2, {})}, speedMult: 1, over: false, _hasTide: false};
       m.players[1].deck = []; m.players[2].deck = []; matchState = m; return m; };

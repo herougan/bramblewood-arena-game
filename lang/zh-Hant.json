@@ -7661,7 +7661,7 @@
  "Stench {n} on entering and each round.": "進入時和每回合惡臭 {n}。",
  "Poison {n} on entering and each round.": "進入時和每回合中毒 {n}。",
  "{n} fire damage each round.": "每回合 {n} 點火焰傷害。",
- "Wait +{n} on entering; no Swift or Pounce.": "進入時等待 +{n}；沒有迅捷和撲擊。",
+ "Wait +{n} on entering; no Speed 2, Swift or Pounce.": "進入時等待 +{n}；沒有速度 2、疾速和撲擊。",
  "Confused on entering and each round.": "進入時和每回合混亂。",
  "Wet; {n} damage each round, not to Tide units.": "潮溼；每回合 {n} 點傷害，潮汐單位除外。",
  "Kills on it pay {n} Lumber (Gold with Barter).": "在上面擊殺獲得 {n} 木材（有以物易物則為金幣）。",
