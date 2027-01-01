@@ -2702,6 +2702,13 @@ Owner 2026-12-24 15:49 ("my favourite type of box opening is gilded chest. Excep
 - ✅ **A leader** (`leaderRing`, 0.35 s; `crownHTML`; `leaderBow` on his row): replaces the soft rings, the flash and the ring in the middle of the field.
 - ✅ **Next turn** (`.vr2-sign`; `handWake`, 45 ms a card): the sign's 0.9 s are as before; a tap ends them.
 
+## 2027-01-02 (package BIGBOSS1): a big boss's painting [one WebGL canvas, one pass, 1.5 or 3.5 s, once a fight]
+`bramblewood-bosssplash.js` (data file `boss-splash`, fetched when his map opens); rows in `BOSS_SPLASH` (`arena_app.js`). Not in the lab (the paintings are too big for it): `docs/design/bigboss1/look.js` draws any moment.
+- ✅ **Depth:** painting + a 6 KB map (`tools/art/boss_splash.py`): near spots move and grow more than far ones. No cut-out layers.
+- ✅ **His own thing** (`look`): `sand`, `snow` (cracks in four steps, then the eyes), `ember` (the lid, lava, embers). Cues bb1Sand, earthquakeTone, bb1Name, tapeRip.
+- ✅ **The tear:** two stiff halves open from the left, then part; the name leaves with the lower one.
+- Low, reduced motion, no WebGL: the painting as a picture. None, or not loaded: BOSSIN2's band, or nothing.
+
 ## 2027-01-01 (package BOSSIN2): the boss's picture drops in, the ground answers [WAAPI transform / opacity; the frame's bend: clip-path on three layers for 0.72 s]
 `bramblewood-fx-v.js` section 21 (`FX.V`). Lab: `manifest/bossin2.js`. Replaces BOSSIN's dark start and its dust film.
 - ✅ **Drop** (`bossDrop`): stretched from 90 ms, lands at 300 ms (`bossLands`), flat, up, down, still at 810 ms; outline, trim and art are cut by one bent path. The band (`translate`) and the name (`scale`) jolt for 0.42 s.

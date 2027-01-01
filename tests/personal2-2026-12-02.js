@@ -19,7 +19,7 @@ const seeded = s=> ()=>{ s = (s * 1103515245 + 12345) % 2147483648; return s / 2
 
 // ---- catalogue
 ok(Object.keys(CAT.categories).length === 27, '27 categories (' + Object.keys(CAT.categories).length + ')');
-ok(items.length === 425, '425 items (259 + the 6 Laurel shelf items, ECON4, + the 159 Expedition ones, EXPASYNC5L-2, + the raid title, RAIDPOLISH1) (' + items.length + ')');
+ok(items.length === 428, '428 items (259 + the 6 Laurel shelf items, ECON4, + the 159 Expedition ones, EXPASYNC5L-2, + the raid title, RAIDPOLISH1, + the three big bosses\' card pictures, BIGBOSS1) (' + items.length + ')');
 ok(new Set(items.map(i=> i.id)).size === items.length, 'item ids are unique');
 const KINDS = Object.keys(CAT.sourceKinds);
 ok(items.every(i=> i.source && typeof i.source.kind === 'string' && KINDS.includes(i.source.kind)), 'every item has exactly one source of a known kind');

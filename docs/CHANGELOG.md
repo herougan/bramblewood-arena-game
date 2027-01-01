@@ -1,3 +1,12 @@
+## 2027-01-02 Package BIGBOSS1: the big bosses arrive in a painting (owner 02:42)
+- **The Quicksand Queen (Map 20), the Cave Warlord (Map 40) and the Caldera Wyrm (the Volcano Lair):** as the fight begins, a painting fills the screen. Near and far drift apart, and one thing of its own moves: sand pours off her back; the gold cracks light up outwards from his paw with a low shake, his eyes last, in falling snow; the Wyrm opens an eye, and blinks. The name lands, then the picture tears in two over the board. 3.5 s the first time, 1.5 s after; a tap tears it open at once.
+- **On a phone held upright** the boss and the small otter both stay in sight, the name stands below them.
+- **The same painting** crowns the fight's sheet, stands behind the docked sheet, over the win, and on the map's page in the Codex once the boss is beaten. A tap there plays the arrival again.
+- **A second picture for the boss's card,** won by beating that boss once. Who has beaten him already gets it at the next visit. Worn in the Wardrobe (Skins) or with the button as it is won; rivals see it too. Nothing to buy. Names: The Pit Wakes, Gold Underfoot, Red Moon (suggestions).
+- **Download:** nothing at the start. A map's own painting (154 to 164 KB with its small map) and the script (5 KB sent) come when that map opens. Not there in time, or Effects None: as before.
+- **Calm:** reduced motion shows the painting still; Effects Low pushes in slowly and fades. Under 28 frames a second the picture is drawn with fewer pixels.
+- **Refers to:** (a) Shadow of the Colossus, a small traveller before something huge; Cuphead, the name card before the fight · (b) Disney's staging and anticipation; peak-end rule; "the second time is shorter" (`docs/knowledge/fanfare.md`).
+- **Tests:** `tests/bigboss1-2027-01-02.js`. Films: `docs/screens/bigboss1/`. Knowledge: `docs/knowledge/boss-arrival.md` (titles only).
 ## 2027-01-02 Package ROAD4: Hyena Chorus is a pack of hyenas again
 - **Players, Hyena Chorus (17-2):** four Spotted Hyenas come at you behind a War Panther. The hyena led before and no other stood in the deck. Won 85 to 87% by the Map reference deck on three seeds (was 72 to 78, target 85). Same reward. (ROAD4-1.)
 - **Players, Zebra Stampede (17-1):** two Springboks run with the zebra that leads, in place of two more zebras, so the fight shows one new skill, Revenge. Won 91 to 93% (target 90).
