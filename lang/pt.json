@@ -7986,5 +7986,11 @@
  "{name} has left.": "{name} saiu.",
  "You both picked it!": "Vocês dois escolheram isso!",
  "The coin has spoken.": "A moeda decidiu.",
- "High five!": "Toca aqui!"
+ "High five!": "Toca aqui!",
+ "{a} and {b} are fighting already.": "{a} e {b} já estão lutando.",
+ "You are watching": "Você está assistindo",
+ "Watching: {n}": "Assistindo: {n}",
+ "Stay here: their next fight shows by itself.": "Fique aqui: a próxima luta aparece sozinha.",
+ "{name} wins!": "{name} venceu!",
+ "Their fight has ended.": "A luta deles terminou."
 }

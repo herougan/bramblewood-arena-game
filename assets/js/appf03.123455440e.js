@@ -72,7 +72,7 @@ function getCardDefs(){
   return res;
 }
 function noteSighted(defIds){
-  if(!defIds || (matchState && (matchState.fxLib || matchState.mode === 'rogue'))) return;
+  if(!defIds || (matchState && (matchState.fxLib || matchState.watch   || matchState.mode === 'rogue'))) return;
   const defs = getCardDefs();
   defIds = defIds.map(id=> (defs[id] && defs[id].derivedFrom) || id);
   let changed = false;
@@ -661,6 +661,15 @@ function startDungeonFight(){
   showVsScreen({name: (myProfile && myProfile.name) || 'You', deck: `Dungeon run · fight ${run.stage}/${DUNGEON_STAGE_COUNT}`, avatar: loadAvatar(), level: lv},
     {name: enemyCharacter.name, deck: `🗝️ bramble ${hqHp}`, avatar: randomOpponentAvatar(seededRng(run.stage * 977))}).then(()=> renderPlay());
 }
+function liveRoundHost(m){ return m.mode === 'liveRanked' && m.liveRole === 'host' && !!liveMatchSub && m.forcedWinner == null; }
+function liveRoundSend(m, before, events, over){
+  let s = ''; try{ s = JSON.stringify({n: m.round, events, over: !!over, after: {players: m.players, coinPid: null}}); }catch(e){ return; } if(s.length + before.length > LIVE_ROUND_MAX) return;
+  const p = JSON.parse(s); p.before = JSON.parse(before); try{ liveMatchSub.send({type:'broadcast', event:'round', payload: p}); }catch(e){} standsSend(m, 'blows', p); }
+function liveBound(v, k, d, list, num){
+  if(typeof v === 'number'){ const M = /uid|^(hp|maxHp|dmg|amount|total|atk|attack|health|round|left|until|shellUntil)$/i.test(k) ? 1e7 : num; return Number.isFinite(v) ? Math.max(-M, Math.min(M, v)) : 0; }
+  if(typeof v === 'string') return v.slice(0, 120); if(!v || typeof v !== 'object') return v; if(d > 8) return null;
+  if(Array.isArray(v)) return v.slice(0, list).map(x=> liveBound(x, k, d + 1, list, num));
+  const o = {}; Object.keys(v).slice(0, 400).forEach(q=>{ o[q] = liveBound(v[q], q, d + 1, list, num); }); return o; }
 function pzRegisterSave(){ const Z = typeof BramblewoodPuzzle !== 'undefined' ? BramblewoodPuzzle : null; if(Z && !PROGRESS_KEYS.includes(Z.KEY)){ PROGRESS_KEYS.push(Z.KEY); PROGRESS_MERGE_KEYS[Z.KEY] = Z.merge; } }
 function expeditionSaveChanged(k){ try{ const f = typeof SYNC3_RELOAD !== 'undefined' && SYNC3_RELOAD[k]; if(f) f(); }catch(e){}   try{ if(k === EXP_SAVE_KEY && typeof expeditionOnSaveChanged === 'function') expeditionOnSaveChanged(); }catch(e){} }
 function progressPullDecision(o){
@@ -2125,7 +2134,16 @@ function wireSettingsButton(idSuffix){
 function castleCastOfCard(id){ const d = id && getCardDefs()[id], g = d && d.animal ? animalGroupOf(d.animal) : ''; return CASTLE_CAST_OF[id] || (id in CASTLE_CAST ? id : '') || CASTLE_CAST_OF[d && d.animal] || CASTLE_CAST_OF[g] || ''; }
 function castleEmotePaint(side){ const t = hqTileEl(side); if(!t) return; const b = t.querySelector('.m1-btn'); if(b) b.remove(); t.insertAdjacentHTML('beforeend', castleEmoteBtnHTML(side)); }
 function duelLentDeck(seed){ const defs = gdDefs(); for(let i = 0; i < 40; i++){ let d = null; try{ d = Ghosts.generateGhostDeck(defs, 1, (seed + i * 7919) >>> 0); }catch(e){} if(d && duelDeckOk(d, null)) return d; } return publicDeck(myDeckCounts); }
-function duelAfter(){ if(!duelStart.on) return; duelStart.on = false; if(!loadTutorialDone()) switchTab('home'); if(duelStart.splash && !DUEL){ duelStart.splash = false; if(!(myProfile && myProfile.name)) showLoginScreen(); } }
+function duelAfter(){ if(!matchState && !DUEL) duelDropOld(); standsLeave(); if(!duelStart.on) return; duelStart.on = false; if(!loadTutorialDone()) switchTab('home'); if(duelStart.splash && !DUEL){ duelStart.splash = false; if(!(myProfile && myProfile.name)) showLoginScreen(); } }
+function duelNextPick(k){
+  const m = matchState, N = m && m.duel && m.over && duelNextOf(m); if(!N || N.mine || N.done || N.gone || !duelTwistOf(k)) return;
+  N.mine = {k, n: Math.floor(Math.random() * 1e6)}; duelNextSend(m); try{ SoundKit.cardFlip ? SoundKit.cardFlip() : SoundKit.woodKnock(); }catch(e){} duelNextPaint(m);
+  const t = setInterval(()=>{ if(matchState !== m || N.done || N.gone) return clearInterval(t); duelNextSend(m); }, 2500); duelNextTry(m); }
+function duelNextTry(m){
+  const N = duelNextOf(m); if(N.done || !N.mine || !N.foe || !m.over) return; N.done = true; duelNextSend(m);
+  const a = m.duel.host ? N.mine : N.foe, b = m.duel.host ? N.foe : N.mine, plain = N.foe.k === 'again', same = a.k === b.k, k = plain ? '' : same ? a.k : ((a.n + b.n) % 2 ? b : a).k, go = ()=>{ if(matchState !== m) return; const d = m.duel; m._nextGo = true; endMatch(); duelAgain(d, k); };
+  if(plain) return go(); duelCoin(N.mine.k, N.foe.k, k, same, go); }
+function standsBlind(p){ const o = Object.assign({}, p); ['deckCounts', 'character'].forEach(k=> delete o[k]); o.hand = (p.hand || []).map((c, i)=> ({uid: 'h' + i})); o.deck = (p.deck || []).map(()=> 0); return o; }
 function barkCall(d){ const f = typeof Sound3 !== 'undefined' && Sound3.callOf(d); if(!f || !Sound3.takes['call_' + f] || SoundKit.getVoiceVolume() <= 0) return false; SoundKit.creatureCall(f); return true; }
 async function rankFlush(kind){
   if(!rankOnline()) return; const s0 = rankLoad(), o = s0.open[kind];

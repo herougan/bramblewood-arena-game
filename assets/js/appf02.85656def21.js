@@ -1615,7 +1615,7 @@ function renderHand(){
   try{ window.snapGuardWake && window.snapGuardWake(); }catch(e){}
   const m = matchState; if(!m) return;
   const defs = getCardDefs(), me = m.players[viewerHandPid(m)];
-  const strip = document.getElementById('handStrip'); if(!strip) return;
+  const strip = document.getElementById('handStrip'); if(!strip) return; if(m.watch){ strip.innerHTML = ''; return; }
   ui23SnapCollection(matchState); noteSighted(me.hand.map(hc=>hc.defId));
   const prevHandRects = new Map([...strip.querySelectorAll('[data-handuid]')].map(el=> [el.getAttribute('data-handuid'), el.getBoundingClientRect()]));
   if(m.tutorialHighlight && !m._tutHlDone){
@@ -2479,4 +2479,18 @@ function castleFoeSay(m, id, ms){
 function duelTransport(code){ return CoopM && sbClient && navigator.onLine !== false ? CoopM.supabaseTransport(sbClient, 'duel-' + code, {clean: netClean}) : null; }
 function duelName(){ return String((myProfile && myProfile.name) || TX('ui.multi1-guest')).slice(0, 24); }
 function duelUrl(code){ const u = new URL(/^https?:/.test(location.protocol) && !BW.packed ? location.origin + location.pathname : DUEL_LIVE_URL); u.searchParams.set('duel', code); if(myProfile && myProfile.name) u.searchParams.set('from', duelName()); return u.href; }
+function duelTwistBoard(k, engine, players, sideOf, stats){
+  if(k === 'tiny') [1, 2].forEach(i=>{ const h = players[i].hq; h.hp = h.maxHp = Math.max(1, Math.ceil(h.maxHp / 2)); });
+  if(k === 'bee') [1, 2].forEach(i=> engine.debugSpawnCard(players, sideOf, i, DUEL_BEE, 'center', stats, [])); }
+function fiveCoop(){ const S = GD.s, r = S && S.room; if(!r || !S.me) return null; const all = r.seats.map((x, i)=> ({x, i})).filter(q=> q.x && q.x.peerId !== S.me.peerId && (q.x.cpu || q.x.connected !== false)), q = all.find(a=> !a.x.cpu) || all[0];
+  return q && {key: S, who: castleCastOfCard(q.x.leader) || (q.x.cpu ? 'smoke-raccoon' : 'courier'), name: String(gdSeatName(q.i)).slice(0, 24), cpu: !!q.x.cpu, send: o=> GD.net && GD.net.send(Object.assign({t:'five', from: S.me.peerId}, o))}; }
+function fiveUp(side){ const F = FIVE, k = side === 'is-me' ? 'up' : 'foeUp', at = F[k] = Date.now(); fiveSet(side, 'is-up'); try{ SoundKit.pawUp(side === 'is-foe'); }catch(e){} setTimeout(()=>{ if(FIVE !== F || F[k] !== at || F.clap >= at) return; fiveSet(side, 'is-hang'); if(k === 'up') try{ SoundKit.castleEmote('oops'); }catch(e){} }, FIVE_MS); }
+function fiveTap(){ const F = FIVE, now = Date.now(); if(!F || now - F.up < 350 || now - F.clap < 700) return; const met = now - F.foeUp <= FIVE_MS && F.foeUp > F.clap; fiveUp('is-me'); try{ F.send(Object.assign({who: castleMyCast()}, met ? {clap: true} : {})); }catch(e){} if(met) return fiveClap();
+  if(F.cpu) setTimeout(()=>{ if(FIVE === F && F.up === now){ fiveUp('is-foe'); setTimeout(()=>{ if(FIVE === F) fiveClap(); }, 220); } }, 350 + Math.random() * 500); }
+function fiveIn(p, from){
+  const F = FIVE, now = Date.now(); if(!F || !p || !fiveEls().length || castleEmoteMuted() || !castleEmotesOn() || now - (F.inAt || 0) < 300 || (p.clap && now - F.clap < 1500)) return; F.inAt = now;
+  if(from !== 'foe'){ const r = GD.s && GD.s.room, i = r ? r.seats.findIndex(x=> x && x.peerId === from) : -1; if(i < 0 || F.key !== GD.s) return; F.name = String(gdSeatName(i)).slice(0, 24); F.cpu = false; F.met = true; }
+  if(Object.prototype.hasOwnProperty.call(CASTLE_CAST, p.who) && (p.who !== F.who || from !== 'foe')){ F.who = p.who; fiveEls().forEach(e=>{ const f = e.querySelector('.is-foe'); f.querySelector('.m2-paw').innerHTML = fivePaw(F.who); f.querySelector('img').src = castleCastSrc(F.who); f.querySelector('b').textContent = F.name || ''; }); }
+  const mine = F.up > F.clap && now - F.up <= (p.clap ? 6000 : FIVE_MS); fiveUp('is-foe'); if(mine){ if(!p.clap) try{ F.send({who: castleMyCast(), clap: true}); }catch(e){} fiveClap(); } }
+function standsN(){ const now = Date.now(); STANDS.forEach((at, id)=>{ if(now - at > STANDS_BEAT_MS * 3) STANDS.delete(id); }); return STANDS.size; }
 function barkSay(text, voice, d){ const c = barkCall(d); if(!c) SoundKit.barkBabble(text, voice); else if(!/^\s*\*/.test(text)) SoundKit.barkBabble(text, Object.assign({}, voice, {delay: 0.35})); }

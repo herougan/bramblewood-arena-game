@@ -7987,5 +7987,11 @@
  "{name} has left.": "{name}님이 나갔어요.",
  "You both picked it!": "둘 다 골랐어요!",
  "The coin has spoken.": "동전이 정했어요.",
- "High five!": "하이파이브!"
+ "High five!": "하이파이브!",
+ "{a} and {b} are fighting already.": "{a}님과 {b}님이 벌써 싸우고 있어요.",
+ "You are watching": "관전 중",
+ "Watching: {n}": "관전자: {n}",
+ "Stay here: their next fight shows by itself.": "기다리면 다음 판이 저절로 나와요.",
+ "{name} wins!": "{name}님 승리!",
+ "Their fight has ended.": "두 사람의 싸움이 끝났어요."
 }

@@ -5063,7 +5063,7 @@ function ui23CardTagsHTML(seenNew, got, cls){ return (seenNew ? `<span class="${
 function ui23NoNumbers(a, b){ const A = String(a || '').split(/(\d+)/), B = String(b || '').split(/(\d+)/); if(A.length !== B.length) return String(a || '').replace(/\d+/g, 'N');
   return A.map((t, i)=> i % 2 && t !== B[i] ? 'N' : t).join(''); }
 function noteSighted(defIds){
-  if(!defIds || (matchState && (matchState.fxLib || matchState.mode === 'rogue'))) return; // the Effects library's stand-ins aren't sightings (2026-10-14); ROGUE4 (spec 12): a run writes nothing to the Codex
+  if(!defIds || (matchState && (matchState.fxLib || matchState.watch /* MULTI2 */ || matchState.mode === 'rogue'))) return; // the Effects library's stand-ins aren't sightings (2026-10-14); ROGUE4 (spec 12): a run writes nothing to the Codex
   const defs = getCardDefs();
   defIds = defIds.map(id=> (defs[id] && defs[id].derivedFrom) || id); // a tutorial/levelled copy counts as its card
   let changed = false;
@@ -21042,7 +21042,7 @@ function liveQueueDeckOk(){
 }
 // RANKDECK1:END
 function startLiveRankedMatch(cfg){
-  { const bad = liveDeckErrors(cfg.oppDeck, cfg.oppLeader); if(bad.length) return liveRefuse(cfg, bad); } // RANKDECK1 (2026-12-16)
+  if(!cfg.watch){ const bad = liveDeckErrors(cfg.oppDeck, cfg.oppLeader); if(bad.length) return liveRefuse(cfg, bad); } // RANKDECK1 (2026-12-16)
   cfg = Object.assign({}, cfg, {myDeck: liveKnownDeck(publicDeck(cfg.myDeck)) /* a link's host sends this one too */, oppDeck: liveKnownDeck(publicDeck(cfg.oppDeck)), netSeat: cfg.mySeat, mySeat: cfg.role === 'peer' ? 1 : cfg.mySeat}); // mySeat: on this page (MULTI1, liveFlipSnapshot)
   const engine = makeSimEngine(getCardDefs(), nextMatchRng(), {recordEvents:true, battleMode: cfg.battleMode || Registry.defaultBattleMode()});
   const sideOf = id=> id===1?'A':'B';
@@ -21068,12 +21068,12 @@ function startLiveRankedMatch(cfg){
     leaderDefId:null, leaderUid:null, // leader-summon isn't wired up for a real 2-player match yet — see module header, limitation #4
     liveMatchId: cfg.matchId, liveRole: cfg.role, liveMySeat: cfg.mySeat, liveNetSeat: cfg.netSeat, liveOpponentId: cfg.oppId,
     liveOpponentRating: cfg.oppRating, liveOpponentName: cfg.oppName, liveReplaying: false,
-    liveFriendly: !!cfg.friendly, duel: cfg.duel || null /* MULTI1: a fight by link, no row on the server */, twist: cfg.twist || '', battleMode: cfg.battleMode || Registry.defaultBattleMode(), standard: !!cfg.standard,
+    liveFriendly: !!cfg.friendly, duel: cfg.duel || null /* MULTI1: a fight by link, no row on the server */, twist: cfg.twist || '', watch: cfg.watch || null /* MULTI2: in the stands */, battleMode: cfg.battleMode || Registry.defaultBattleMode(), standard: !!cfg.standard,
   };
   liveReportCancel(); // 2026-12-09 (package SECDB1-CLIENT): a new match drops the last one's pending result retry
   lastBoardSig = {1:null, 2:null};
   knownBoardUids = new Set();
-  liveMatchSub = liveMatchChannel(cfg.matchId);
+  liveMatchSub = cfg.watch ? null : liveMatchChannel(cfg.matchId);
   if(!cfg.friendly) liveDisputeWatch(matchState); // SECREV3 (2026-12-16): a result reported while this board still runs is disputed
   renderPlay();
   if(cfg.role==='host') broadcastLiveState(); // gives the peer its first real snapshot (opening hands, etc.)
@@ -21141,12 +21141,13 @@ async function replayLiveIntent(intent){
 function broadcastLiveState(){
   const m = matchState;
   if(!m || m.mode!=='liveRanked' || m.liveRole!=='host' || !liveMatchSub) return;
-  liveMatchSub.send({type:'broadcast', event:'state', payload: liveStateOf(m)});
+  const st = liveStateOf(m); liveMatchSub.send({type:'broadcast', event:'state', payload: st}); standsSend(m, 'board', st);
 }
 function liveStateOf(m, noLog){ return {
     players: m.players, stats: m.stats, log: noLog ? [] : m.log, round: m.round,
     active: m.active, turnDone: m.turnDone, over: m.over, winner: m.winner, deckTotals: m.deckTotals,
     coinPid: m.engine.coinHolder ? (m.resolving && m._coinRound) || m.engine.coinHolder() : null, // MULTI1 (2027-01-02): the second player's own engine never plays, so its coin never moved
+    eyes: m.duel ? standsN() : 0, // MULTI2: how many are watching
   }; }
 
 // Peer-only: applies a host-broadcast snapshot wholesale. Not a diff/merge — the peer has no
@@ -21173,8 +21174,8 @@ function liveBoardTake(m, snapshot){
   [1, 2].forEach(i=>{ snapshot.players[i] = liveBound(snapshot.players[i], '', 0, 400, 999); snapshot.players[i].character = m.players[i].character; }); return true; }
 function liveTakeState(m, snapshot){
   m.liveCoinPid = snapshot.coinPid === 1 || snapshot.coinPid === 2 ? snapshot.coinPid : null;
-  const wasOver = m.over;
-  m.players = snapshot.players; m.stats = liveBound(snapshot.stats, '', 0, 400, 1e7) || {}; m.log = Array.isArray(snapshot.log) ? snapshot.log.slice(-200) : [];
+  const wasOver = m.over; m.eyes = Math.max(0, Math.min(STANDS_MAX, snapshot.eyes | 0));
+  m.players = snapshot.players; m.stats = liveBound(snapshot.stats, '', 0, 400, 1e7) || {}; if(!m.watch){ m.log = Array.isArray(snapshot.log) ? snapshot.log.slice(-200) : []; m.statTally = null; } // the totals read the host's log
   m.round = Number.isInteger(snapshot.round) && snapshot.round > 0 && snapshot.round < 1000 ? snapshot.round : m.round; m.active = snapshot.active === 1 || snapshot.active === 2 ? snapshot.active : m.active;
   m.turnDone = snapshot.turnDone || m.turnDone; m.over = !!snapshot.over; m.winner = snapshot.winner || 0;
   m.deckTotals = snapshot.deckTotals || m.deckTotals;
@@ -21191,7 +21192,7 @@ const LIVE_ROUND_MAX = 180000, LIVE_ROUND_EVENTS = 300; // characters of a messa
 function liveRoundHost(m){ return m.mode === 'liveRanked' && m.liveRole === 'host' && !!liveMatchSub && m.forcedWinner == null; }
 function liveRoundSend(m, before, events, over){
   let s = ''; try{ s = JSON.stringify({n: m.round, events, over: !!over, after: {players: m.players, coinPid: null}}); }catch(e){ return; } if(s.length + before.length > LIVE_ROUND_MAX) return;
-  const p = JSON.parse(s); p.before = JSON.parse(before); try{ liveMatchSub.send({type:'broadcast', event:'round', payload: p}); }catch(e){} }
+  const p = JSON.parse(s); p.before = JSON.parse(before); try{ liveMatchSub.send({type:'broadcast', event:'round', payload: p}); }catch(e){} standsSend(m, 'blows', p); }
 // Somebody else's value, kept small: lists of at most `list`, numbers of at most `num` (a unit's id, Health, damage and totals may be larger), texts of 120 letters, 8 deep
 function liveBound(v, k, d, list, num){
   if(typeof v === 'number'){ const M = /uid|^(hp|maxHp|dmg|amount|total|atk|attack|health|round|left|until|shellUntil)$/i.test(k) ? 1e7 : num; return Number.isFinite(v) ? Math.max(-M, Math.min(M, v)) : 0; }
@@ -21219,7 +21220,7 @@ async function liveRoundIn(p){
 // The replay is over (or was cut short): the host's board if it is here, else the page waits for it and asks again (the host answers a look with its board)
 function livePeerDone(m){
   const r = m && m._peerRound; if(!r || matchState !== m) return; clearTimeout(r.t);
-  if(!r.state && (r.asked | 0) < 6){ r.held = true; if(r.asked) p3SendLook(liveMatchSub, false); r.asked = (r.asked | 0) + 1; r.t = setTimeout(()=> livePeerDone(m), 3000); return; }
+  if(!r.state && (r.asked | 0) < 6){ r.held = true; if(r.asked) m.watch ? m.watch.ask() : p3SendLook(liveMatchSub, false); r.asked = (r.asked | 0) + 1; r.t = setTimeout(()=> livePeerDone(m), 3000); return; }
   m._peerRound = null; m._rrGen = (m._rrGen || 0) + 1; m.replayRows = null; m._replayEvents = null; m.ending = false; m._cl = null; m.resolving = false; document.documentElement.classList.remove('bw-resolving'); syncFightTimeScale(m);
   if(r.state) liveTakeState(m, r.state); else renderPlay(); }
 // MULTI2_ROUND:END
@@ -45444,7 +45445,7 @@ function renderMatchUI(){
   exitConquestImmersive();
   const m = matchState, defs = getCardDefs();
   if(!m) return; // e.g. Quit clicked while a round was still replaying — resolveRound's tail render lands after the match is gone
-  const isPc = m.mode==='pc';
+  const isPc = m.mode==='pc' || !!m.watch; // MULTI2: from the stands a win is somebody's, as on one phone
   const isAsync = m.mode==='async';
   // Sandbox (2026-09-22, Test Suite feature): no hand/deck/turn concept at all -- see
   // renderSandboxSubTab's own comment above. activePlayerId(m) falls back to 1 for any non-'pc'
@@ -45481,7 +45482,7 @@ function renderMatchUI(){
   const activePid = viewerHandPid(m);
   const me = m.players[activePid]; // this client's own seat — whoever's *actual* turn it is is m.active, not this
   const p1 = m.players[1], p2 = m.players[2];
-  const topLabel = isLiveRanked ? (m.liveMySeat===2 ? 'You' : 'Opponent')
+  const topLabel = m.watch ? m.watch.names[1] : isLiveRanked ? (m.liveMySeat===2 ? 'You' : 'Opponent')
     : isPc ? 'Player 2' : (isSandbox ? (m.testKit || m.fxLib ? 'Enemies' : 'Enemy (spawn freely)') : 'Enemy');
   // 2026-09-26 (#4, "add the name of the enemy in the right side of the top nav bar... where do we
   // show the enemy's name (player's name OR skirmish's name)"): one small helper picking the best
@@ -45490,12 +45491,12 @@ function renderMatchUI(){
   // seat label every other mode already falls back to. Kept separate from topLabel above (which
   // still does its own, differently-scoped job labeling the board row itself) since this is
   // specifically "who is this match against," not "which row is whose."
-  const hudOpponentName = isLiveRanked ? (m.liveOpponentName || 'Opponent')
+  const hudOpponentName = m.watch ? m.watch.names.join(' ⚔️ ') : isLiveRanked ? (m.liveOpponentName || 'Opponent')
     : (m.raidBoss && m.raidBoss.name) ? m.raidBoss.name
     : (m.conquestNode && m.conquestNode.name) ? m.conquestNode.name
     : m.opponentName ? m.opponentName
     : isPc ? 'Player 2' : 'Enemy';
-  const bottomLabel = isLiveRanked ? (m.liveMySeat===1 ? 'You' : 'Opponent')
+  const bottomLabel = m.watch ? m.watch.names[0] : isLiveRanked ? (m.liveMySeat===1 ? 'You' : 'Opponent')
     : isPc ? 'Player 1' : (isSandbox ? (m.testKit || m.fxLib ? 'Your side' : 'Mine (spawn freely)') : 'You');
   const showPassOverlay = isPc && m.awaitingPass && !m.over;
   // 2026-10-29 (package UI3, S9; owner 23:01: "The winning menu is also interrupted by this. Just show the winning screen."): a group-dungeon floor ends on its own
@@ -45527,7 +45528,7 @@ function renderMatchUI(){
   // and unconditional for lumber) — a resource you haven't touched yet no longer clutters the
   // bar with a bare "0".
   const resourcePillsHTML = `
-      ${isPc?`<span class="turn-banner">🎮 ${activePid===1?'Player 1':'Player 2'}'s turn to plan</span>`:''}
+      ${isPc && !m.watch?`<span class="turn-banner">🎮 ${activePid===1?'Player 1':'Player 2'}'s turn to plan</span>`:''}
       ${isLiveRanked?`<span class="turn-banner live-turn-banner ${m.active===m.liveMySeat?'my-turn':'their-turn'}">${m.active===m.liveMySeat?'🎮 Your turn':'⏳ Opponent’s turn'}</span>`:''}
       ${isLiveRanked && m.liveOpponentName ? `<span class="live-opponent-tag" title="Rating ${Math.round(m.liveOpponentRating||1500)}">vs ${escapeAttr(m.liveOpponentName)}</span>` : ''}
       <!-- 2026-09-22 ("don't use gold anymore. the current symbol that represents gold looks
@@ -45577,7 +45578,7 @@ function renderMatchUI(){
       ${fieldCondCardHTML(m)}${fieldEffectCardHTML(m)}
       <div class="top-right-stack">
       <div class="top-row-controls">
-        <span class="hud-opponent-tag" title="Who you're facing this match">🎯 vs ${escapeHtml(hudOpponentName)}</span>${m.refDeck ? `<span class="hud-ref-tag" style="font-size:10.5px; font-weight:800; letter-spacing:.04em; padding:1px 6px; border-radius:6px; border:1.5px solid currentColor; color:var(--gold, #b8860b); white-space:nowrap; align-self:center;" title="${escapeAttr(m.refDeck.multi || m.refDeck.pick ? TX('ui.ref5-dealt', {name: m.refDeck.label || ''}) : TX('ui.pref-ref-tag-tip', {name: m.refDeck.label || ''}))}">${escapeHtml(TX('ui.pref-ref-tag'))}</span>` : '' /* 2026-10-25 (package PREF): playing a reference set */}
+        ${standsTagHTML(m) /* MULTI2 */}<span class="hud-opponent-tag" title="Who you're facing this match">${m.watch ? '' : '🎯 vs '}${escapeHtml(hudOpponentName)}</span>${m.refDeck ? `<span class="hud-ref-tag" style="font-size:10.5px; font-weight:800; letter-spacing:.04em; padding:1px 6px; border-radius:6px; border:1.5px solid currentColor; color:var(--gold, #b8860b); white-space:nowrap; align-self:center;" title="${escapeAttr(m.refDeck.multi || m.refDeck.pick ? TX('ui.ref5-dealt', {name: m.refDeck.label || ''}) : TX('ui.pref-ref-tag-tip', {name: m.refDeck.label || ''}))}">${escapeHtml(TX('ui.pref-ref-tag'))}</span>` : '' /* 2026-10-25 (package PREF): playing a reference set */}
         <button class="btn small" id="ffBtn" title="${ffBtnTitle(m.speedMult)}" aria-label="Playback speed">${ffBtnLabel(m.speedMult)}</button>
         <button class="btn small" id="battleLogHudBtn" title="Battle log" aria-label="Battle log">📜</button>
         <button class="btn small" id="fsBtn" title="${document.fullscreenElement?'Exit full screen':'Play full screen'}" aria-label="${document.fullscreenElement?'Exit full screen':'Play full screen'}">${document.fullscreenElement?'⤡':'⤢'}</button>
@@ -45619,7 +45620,7 @@ function renderMatchUI(){
       <div class="discardzone graveyard-pile hq-tile ${holdingCard && pitchAllowedIn(m)?'is-holding':''}" id="dropDiscard" title="${escapeAttr(pitchAllowedIn(m) ? discardZoneTitle(holdingCard ? (me.hand.find(c=>c.uid===m.selectedUid)||{}).defId : null) : 'Your Graveyard: units that fall end up here.')}">${holdingCard && pitchAllowedIn(m) /* 2026-10-12 (user: "During the periods where I cannot Pitch for lumber, do not put the +1 lumber in the Graveyard and just call it graveyard") */
         ? `<span class="dz-ico">🗑</span><span>Discard</span><span class="dz-sub">${(()=>{ const hc = me.hand.find(c=>c.uid===m.selectedUid); return hc ? pitchYieldPreviewHTML(hc.defId) : ''; })()}</span>`
         : `<span class="dz-ico">💀</span><span>Graveyard</span><span class="dz-sub">${me.graveyard.length}</span>`}</div>
-      ${!showPassOverlay && !isSandbox && !m.over ? `<!-- 2026-10-17 (user: "Pass on the right of Discard."): now after the Graveyard/Discard pile, at the row's right end.
+      ${!showPassOverlay && !isSandbox && !m.over && !m.watch ? `<!-- 2026-10-17 (user: "Pass on the right of Discard."): now after the Graveyard/Discard pile, at the row's right end.
            2026-10-17 (user: "Remove the pass button when i do post-battle analysis. since i already won."): gone once the match is
            over (won or lost), on the results and while you look over the board after; the next match renders it again.
            2026-10-16 (user: "Move the pass turn button to the same row as the deck, centered, then simplify to just "Pass". Then
@@ -45678,7 +45679,7 @@ function renderMatchUI(){
         </div>`}
         ${!isPc && m.winner === 1 ? bossWinArtHTML(m) : ''}${!isPc && isBossResults(m) ? bossEmbersHTML() : ''}${(!isPc && (m.winner===1 || m.raidFull)) ? '<div class="wl-rays-clip" aria-hidden="true"><div class="wl-rays"></div></div>' : (!isPc && !isTutorial && m.winner===2) ? `<div class="wl-dusk" aria-hidden="true">${Array.from({length:10}, (_, k)=> `<i style="left:${(k*29+7)%100}%; animation-delay:-${(k*0.9).toFixed(1)}s; animation-duration:${(7 + (k*1.7)%5).toFixed(1)}s"></i>`).join('')}</div>` : ''}
         ${!isPc && !isTutorial ? rewardXpBarHTML(m) : '' /* 2026-10-18 (RW follow-up): the XP bar, filling */}<div class="pass-ico">${m.raidFull ? (m.winner===1 ? '👑' : '⚔️') : m.winner===0?'🤝':(isPc?'🏆':(m.winner===1?'🎉':'💀'))}</div>
-        <h2 class="wl-title">${m.raidFull ? (m.winner===1 ? 'Absolute Victory!' : 'Raid complete!') /* 2026-10-12 (user: "Even failure and draw is success. It's about how much you deal. However, if you win the match somehow, the colour is yellow and it says Absolute Victory") */ : m.winner===0?'Draw!':isPc?`Player ${m.winner} Wins!`:isTutorial?tutorialWinLossTitle(m):(m.winner===1?winTitle(m):lossTitle(m))}</h2>
+        <h2 class="wl-title">${m.raidFull ? (m.winner===1 ? 'Absolute Victory!' : 'Raid complete!') /* 2026-10-12 (user: "Even failure and draw is success. It's about how much you deal. However, if you win the match somehow, the colour is yellow and it says Absolute Victory") */ : m.winner===0?'Draw!':m.watch?escapeHtml(TX('ui.multi2-wins', {name: m.watch.names[m.winner - 1]})):isPc?`Player ${m.winner} Wins!`:isTutorial?tutorialWinLossTitle(m):(m.winner===1?winTitle(m):lossTitle(m))}</h2>
         ${gloryBadgesHTML(m)}${!isPc && isTowerResults(m) ? towerAscentHTML(m) : ''}${lossRankHeadlineHTML(m)}${rankLessonHTML(m)}
         ${isTutorial?tutorialWinLossSubtitleHTML(m):''}
         ${storyResultsHTML(m) /* 2026-12-17 (STORY1-LINES): the Thistle Baron's first win / loss lines */}
@@ -45688,9 +45689,9 @@ function renderMatchUI(){
         ${m.proFight ? `<p class="wl-pro-note">🏆 ${escapeHtml(TX('ui.pro-result', {key: m.proFight}))}</p>` : m.refDeck ? `<p class="wl-pro-note">🎯 ${escapeHtml(TX('ui.pref-result', {name: m.refDeck.label || ''}))}</p>` : '' /* 2026-10-24 (package PRO); 2026-10-25 (PREF): a reference-set fight */}${m.towerRefunded ? `<p class="wl-raiders wl-tower-refund">${escapeHtml(TX('results.tower-refunded', {n: m.towerRefunded}))}</p>` : ''}${m.towerReplay && m.winner===1 ? `<p class="wl-tower-replay">${escapeHtml(TX('results.tower-replay'))}</p>` : '' /* 2026-10-18 (package Z) */}
         ${m.dungeonOutcome && m.dungeonOutcome.lost ? `<p class="wl-raiders wl-dkey-lost">${TX('results.dungeon-climb-resets', {floor: m.dungeonOutcome.floor, best: m.dungeonOutcome.best}) /* 2026-10-18 (package DK): the key was used at the start either way */}</p>` : '' /* 2026-10-16: the key is gone, back to floor 1 */}
         ${m.mode==='rogue' ? expResultRunHTML(m) /* 2026-12-25 (EXSHELL1, CRIT1-5): a run's match says what it did to the run */ : (!isPc && !isTutorial && m.winner===2) ? lossTipHTML(m) + defeatQuoteHTML(m) : ''}
-        ${m.duel ? duelNextHTML(m) : '' /* MULTI2 */}<div class="winloss-actions">
+        ${m.watch ? `<p class="m2-next-say">👀 ${escapeHtml(TX('ui.multi2-stay'))}</p>` : m.duel ? duelNextHTML(m) : '' /* MULTI2 */}<div class="winloss-actions">
           ${nextBattleButtonHTML(m)}
-          <button class="btn ${(m.nextBattle || m.openedMap) && m.winner===1 && !isTutorial ? '' : 'primary'} big" id="wlPrimaryBtn" ${playAgainEnergyAttrs(m)}>${isTutorial?(m.winner===1?((m.tutorialStage||1)>=2 ? 'Claim Rewards' : (m.tutorialReplay || m.adminTest) ? 'Part 2 ▶' : loadTutorialDone() ? 'Back to the map' : 'Claim Rewards'):'Try Again'):m.mode==='rogue'?escapeHtml(TX('ui.ui27-continue')) /* ROGUE4: back to the run, never the same fight again */:isDungeon?(m.dungeonRunComplete?'Claim Rewards':(m.dungeonRunFailed?'Return to Arena':'Next Fight')):((!isPc && m.winner===2)?'↻ Try again':'↻ Play again') + (m.mode==='pvp' ? ' <small class="wl-cost wl-ticket" title="Costs one PvP ticket">−1 🎟️</small>' : m.mode==='conquest' && m.winner!==1 && m.conquestNode && freeRetry(m.conquestNode.mapId, {key: m.conquestNode.nodeId}) ? ' <small class="wl-cost">Free</small>' /* FIRSTHOUR1 */ : '')}</button>
+          <button class="btn ${(m.nextBattle || m.openedMap) && m.winner===1 && !isTutorial ? '' : 'primary'} big" id="wlPrimaryBtn" ${playAgainEnergyAttrs(m)}>${m.watch ? escapeHtml(TX('ui.ar3-leave')) : isTutorial?(m.winner===1?((m.tutorialStage||1)>=2 ? 'Claim Rewards' : (m.tutorialReplay || m.adminTest) ? 'Part 2 ▶' : loadTutorialDone() ? 'Back to the map' : 'Claim Rewards'):'Try Again'):m.mode==='rogue'?escapeHtml(TX('ui.ui27-continue')) /* ROGUE4: back to the run, never the same fight again */:isDungeon?(m.dungeonRunComplete?'Claim Rewards':(m.dungeonRunFailed?'Return to Arena':'Next Fight')):((!isPc && m.winner===2)?'↻ Try again':'↻ Play again') + (m.mode==='pvp' ? ' <small class="wl-cost wl-ticket" title="Costs one PvP ticket">−1 🎟️</small>' : m.mode==='conquest' && m.winner!==1 && m.conquestNode && freeRetry(m.conquestNode.mapId, {key: m.conquestNode.nodeId}) ? ' <small class="wl-cost">Free</small>' /* FIRSTHOUR1 */ : '')}</button>
           ${m.mode==='conquest' && !isTutorial && !(m.openedMap && m.winner===1) /* 2026-12-30 (NAVMAP2): Next is that button then */ ? `<button class="btn ghost" id="uxgMapBtn">${escapeHtml(_t('Back to the map'))}</button>` /* 2026-12-08 (UXG): the only way back was the corner ✕ */ : ''}
           ${isTutorial && m.winner===1 && (m.tutorialStage||1) < 2 && (m.tutorialReplay || m.adminTest) ? `<button class="btn big" id="wlTutMapBtn" title="Back to the map (your rewards are kept)">🗺️ Back to the map</button>` : ''}
           ${isTutorial && m.winner!==1 && !m.adminTest ? `<div class="winloss-secondary"><button class="btn ghost" id="wlSkipTutBtn" title="Finish the tutorial now with the starter deck">Skip the tutorial</button></div>` : ''}
@@ -45923,7 +45924,7 @@ function renderMatchUI(){
       // plain Quick Battle against the default deck. It now builds a fresh fight on the same raid part (raidReplayPart: the raid's current
       // def and state, new allies, its tickets / Energy paid as the part's own button pays them); an Online Raid boss goes back to its tab.
       if(mode==='raidOffline'){ const again = raidReplayPart(m); playSubTab = 'raid'; endMatch(); if(again){ holdPacksForReplay(); again(); } return; }
-      if(mode==='liveRanked'){ const d = m.duel, fr = m.liveFriendly; if(d) return duelNextPlain(m); endMatch(); if(fr) switchTab('friends'); else findLiveRankedMatch(); return; } // MULTI1 (2027-01-02): it began a fight against the computer under the live mode's name
+      if(m.watch) return endMatch(); if(mode==='liveRanked'){ const d = m.duel, fr = m.liveFriendly; if(d) return duelNextPlain(m); endMatch(); if(fr) switchTab('friends'); else findLiveRankedMatch(); return; } // MULTI1 (2027-01-02): it began a fight against the computer under the live mode's name
       endMatch(); holdPacksForReplay(); if(mode==='sandbox') startSandboxMatch(); else startMatch(mode);
     });
     const wlBackBtn = document.getElementById('wlBackBtn'); if(wlBackBtn) wlBackBtn.addEventListener('click', ()=>{ m.winModalDismissed = true; renderMatchUI(); });
@@ -49722,7 +49723,7 @@ function renderHand(){
   try{ window.snapGuardWake && window.snapGuardWake(); }catch(e){}
   const m = matchState; if(!m) return;
   const defs = getCardDefs(), me = m.players[viewerHandPid(m)];
-  const strip = document.getElementById('handStrip'); if(!strip) return;
+  const strip = document.getElementById('handStrip'); if(!strip) return; if(m.watch){ strip.innerHTML = ''; return; } // MULTI2: no hand is shown in the stands
   ui23SnapCollection(matchState); noteSighted(me.hand.map(hc=>hc.defId)); // Discovery (2026-10-02): cards in your hand count as sighted
   // Hand collapse (2026-10-08, user: "When you play a card, your hand collapses with the same
   // animations"): remember where each card sat, then slide the survivors into their new places.
@@ -55923,9 +55924,10 @@ function ui27FlashContext(m, kind){
 async function showEndSign(m){
   const battlefield = document.querySelector('.battlefield'); if(!battlefield) return;
   const mySeat = m.mode==='liveRanked' ? m.liveMySeat : 1;
-  const kind = m.winner===0 ? 'draw' : (m.mode==='pc' ? 'victory' : (m.winner===mySeat ? 'victory' : 'defeat'));
+  const kind = m.winner===0 ? 'draw' : (m.mode==='pc' || m.watch ? 'victory' : (m.winner===mySeat ? 'victory' : 'defeat'));
   try{ ui27FlashContext(m, kind); }catch(e){} // 2026-11-07 (package UI27 #4): the end light's tint
   let text = m.mode==='pc' && m.winner!==0 ? `PLAYER ${m.winner} WINS!` : ({victory:'VICTORY!', defeat:'DEFEAT', draw:'DRAW'})[kind];
+  if(m.watch && m.winner) text = TX('ui.multi2-wins', {name: m.watch.names[m.winner - 1]}).toUpperCase(); // MULTI2
   if(m.endReason === 'raidTime') text = 'THE TIDE TURNS'; // 2026-10-18: a raid that ran out of turns says so (it read "DRAW")
   // Castle falls (effects catalogue "burn / dissolve", 2026-10-04): a destroyed castle shudders,
   // throws up dust and burns away under the Victory/Defeat sign.
@@ -75055,7 +75057,7 @@ const CASTLE_CAST_OF = {'wandering-traveller':'traveller', rat:'traveller', badg
 const CASTLE_EMOTE_GAP_MS = 3000, CASTLE_EMOTE_SHOW_MS = 2100, CASTLE_EMOTE_KEY = 'bw_castle_emotes_v1', CASTLE_MUTE_KEY = 'bw_castle_emotes_mute_v1'; // 'off' / '1'
 function castleEmotesOn(){ try{ return localStorage.getItem(CASTLE_EMOTE_KEY) !== 'off'; }catch(e){ return true; } }
 function castleEmoteMuted(){ try{ return localStorage.getItem(CASTLE_MUTE_KEY) === '1'; }catch(e){ return false; } }
-function castleEmoteMode(m){ return !!m && !m.over && !m.testKit && !m.fxLib && !m.puzzle && !m.replay && !['tutorial', 'sandbox', 'pc'].includes(m.mode) && castleEmotesOn(); }
+function castleEmoteMode(m){ return !!m && !m.over && !m.watch && !m.testKit && !m.fxLib && !m.puzzle && !m.replay && !['tutorial', 'sandbox', 'pc'].includes(m.mode) && castleEmotesOn(); }
 function castleEmoteSide(m){ return localPid(m) === 2 ? 'B' : 'A'; }
 function castleCastOfCard(id){ const d = id && getCardDefs()[id], g = d && d.animal ? animalGroupOf(d.animal) : ''; return CASTLE_CAST_OF[id] || (id in CASTLE_CAST ? id : '') || CASTLE_CAST_OF[d && d.animal] || CASTLE_CAST_OF[g] || ''; }
 function castleMyCast(){ let L = null; try{ L = matchLeaderId(); }catch(e){} return !loadTutorialDone() ? 'frog' : castleCastOfCard(L) || 'courier'; } // the Traveller is everyone's first leader: a newcomer invited by link is the frog, so two friends are two creatures
@@ -75149,8 +75151,8 @@ const DUEL_KEY = 'bw_duel_code_v1', DUEL_HI_MS = 1500, DUEL_SLOW_MS = 12000, DUE
 const duelAsked = (()=>{ try{ const q = new URLSearchParams(location.search); if(!q.has('duel')) return null; // the start calls nothing that comes in a late file (gdCodeClean does)
   const code = String(q.get('duel')).toUpperCase(), from = String(q.get('from') || '').replace(/[<>"`&]/g, '').slice(0, 24);
   const u = new URL(location.href); u.searchParams.delete('duel'); u.searchParams.delete('from'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); return /^[A-Z0-9]{4,6}$/.test(code) ? {code, from} : {bad: true}; }catch(e){ return null; } })();
-let duelOld = null; // {net, timer}: the last fight's link channel, open 20 s more for a friend who missed the answer
-function duelDropOld(){ if(!duelOld) return; clearTimeout(duelOld.timer); try{ duelOld.net.close(); }catch(e){} duelOld = null; }
+let duelOld = null; // {net, D}: this fight's link channel: repeats the answer for a friend who missed it, and lets others watch (MULTI2)
+function duelDropOld(){ if(!duelOld) return; if(standsN()) try{ duelOld.net.send({t:'gone', from: duelOld.D.me}); }catch(e){} STANDS.clear(); try{ duelOld.net.close(); }catch(e){} duelOld = null; }
 let DUEL = null; // {host, code, from, net, state, t0, timer, me, peer}
 function duelTransport(code){ return CoopM && sbClient && navigator.onLine !== false ? CoopM.supabaseTransport(sbClient, 'duel-' + code, {clean: netClean}) : null; }
 // your code, the same one for a day: a link sent this morning still finds you
@@ -75160,7 +75162,7 @@ function duelUrl(code){ const u = new URL(/^https?:/.test(location.protocol) && 
 function duelDeckOk(deck, leader){ return deckTotal(publicDeck(deck)) === DECK_SIZE && !liveDeckErrors(deck, leader).length; }
 function duelMe(){ const leader = matchLeaderId() || null, deck = publicDeck(myDeckCounts), own = loadTutorialDone() && duelDeckOk(deck, leader); return {name: duelName(), deck: own ? deck : {}, leader: own ? leader : null, character: myCharacterId, lent: !own, who: castleMyCast()}; }
 function duelLentDeck(seed){ const defs = gdDefs(); for(let i = 0; i < 40; i++){ let d = null; try{ d = Ghosts.generateGhostDeck(defs, 1, (seed + i * 7919) >>> 0); }catch(e){} if(d && duelDeckOk(d, null)) return d; } return publicDeck(myDeckCounts); }
-function duelStop(){ const D = DUEL; if(!D) return; clearInterval(D.timer); if(D.net){ if(D.host && D.state === 'wait') try{ D.net.send({t:'gone', from: D.me}); }catch(e){} try{ D.net.close(); }catch(e){} } DUEL = null; document.querySelectorAll('.m1-duel').forEach(x=> x.remove()); }
+function duelStop(){ const D = DUEL; if(!D) return; clearInterval(D.timer); if(STAND && STAND.net === D.net){ clearInterval(STAND.timer); STAND = null; } if(D.net){ if(D.host && D.state === 'wait') try{ D.net.send({t:'gone', from: D.me}); }catch(e){} try{ D.net.close(); }catch(e){} } DUEL = null; document.querySelectorAll('.m1-duel').forEach(x=> x.remove()); }
 function duelOpen(o){ // {code, from} joins; nothing: asks
   o = o || {}; if(!CoopM) return; if(matchState && !matchState.over){ showToast(TX('ui.multi1-in-fight'), 'warn'); return; } duelStop();
   DUEL = {host: !o.code, code: o.code || duelMyCode(), from: o.from || '', twist: duelTwistOf(o.twist), last: o.last || null, net: null, state: o.code && !o.go ? 'ask' : 'wait', t0: Date.now(), me: 'd' + Math.random().toString(36).slice(2, 12) /* new each time: the last fight's channel still answers its own friend for 20 s, and a quick Play again got the old fight back */, peer: null, timer: null};
@@ -75177,9 +75179,9 @@ async function duelListen(){
   beat(); clearInterval(D.timer); D.timer = setInterval(beat, DUEL_HI_MS); duelRender();
 }
 function duelMsg(msg){
-  const D = DUEL; if(!D || !msg || !msg.from || msg.from === D.me) return;
+  const D = DUEL; if(!D || !msg || !msg.from || msg.from === D.me) return; if(D.state === 'watch') return standsIn(msg);
   if(D.host && msg.t === 'hi'){
-    if(D.peer){ D.net.send(msg.from === D.peer ? D.answer : {t:'no', from: D.me, to: msg.from, why:'taken'}); return; }
+    if(D.peer){ D.net.send(msg.from === D.peer ? D.answer : standsNo(D, msg.from)); return; }
     if(msg.hash !== GD.defsHash){ D.net.send({t:'no', from: D.me, to: msg.from, why:'version'}); D.state = 'version'; return duelRender(); }
     const p = msg.peer && typeof msg.peer === 'object' ? msg.peer : {}, me = duelMe(), lent = !!(p.lent || me.lent || !duelDeckOk(p.deck || {}, p.leader || null)), seed = (Math.random() * 1e9) >>> 0;
     const you = {who: p.who, name: String(p.name || TX('ui.multi1-guest')).slice(0, 24), deck: lent ? duelLentDeck(seed) : p.deck, leader: lent ? null : p.leader || null, character: Object.prototype.hasOwnProperty.call(CHARACTER_DEFS, p.character) ? p.character : 'castle'};
@@ -75188,18 +75190,18 @@ function duelMsg(msg){
     D.peer = msg.from; D.answer = {t:'go', from: D.me, to: msg.from, id: 'link-' + D.code + '-' + seed.toString(36), hash: GD.defsHash, lent: lent && !swap, twist: D.twist, host: mine, you};
     D.net.send(D.answer); return duelStart(D, D.answer.id, mine, you, D.answer.lent); }
   if(!D.host && msg.to === D.me){
-    if(msg.t === 'no'){ D.state = msg.why === 'version' ? 'version' : 'taken'; return duelRender(); }
+    if(msg.t === 'no'){ D.names = Array.isArray(msg.names) ? msg.names.slice(0, 2).map(x=> String(x || '').slice(0, 24) || TX('ui.multi1-guest')) : null; D.state = msg.why === 'version' ? 'version' : D.names && D.names.length === 2 ? 'stands' : 'taken'; return duelRender(); }
     if(msg.t === 'go' && msg.host && msg.you && /^link-[A-Z0-9]{4,6}-[a-z0-9]{1,9}$/.test(msg.id) && D.state !== 'go'){ D.twist = duelTwistOf(msg.twist); return duelStart(D, msg.id, msg.you, msg.host, !!msg.lent); } }
   if(!D.host && msg.t === 'gone' && D.state !== 'go'){ D.state = 'slow'; duelRender(); }
 }
 // both are here: a beat to see it, then the live match. The host's channel stays open a little longer and repeats its answer if the friend missed it.
 function duelStart(D, id, me, foe, lent){
   D.state = 'go'; D.foe = String(foe.name || '').slice(0, 24) || TX('ui.multi1-guest'); D.lent = lent; D.who = Object.prototype.hasOwnProperty.call(CASTLE_CAST, foe.who) ? foe.who : 'courier'; duelRender(); try{ SoundKit.unlockChime ? SoundKit.unlockChime() : SoundKit.buffUp(); }catch(e){}
-  setTimeout(()=>{ if(DUEL !== D) return; clearInterval(D.timer); const net = D.net; if(D.host) duelOld = {net, timer: setTimeout(duelDropOld, 20000)}; else try{ net.close(); }catch(e){}
-    if(D.host) net.onMessage(msg=>{ if(DUEL !== D && msg && msg.t === 'hi' && msg.from === D.peer) net.send(D.answer); });
+  setTimeout(()=>{ if(DUEL !== D) return; clearInterval(D.timer); const net = D.net; if(!D.host) try{ net.close(); }catch(e){}
     DUEL = null; document.querySelectorAll('.m1-duel').forEach(x=> x.remove());
     if(matchState) endMatch({keepResume: true}); const sp = document.getElementById('splashScreen'); if(sp && !sp.hidden){ sp.hidden = true; duelStart.splash = true; }
     try{ document.querySelectorAll('#factionScreen, .faction-screen').forEach(x=>{ x.hidden = true; }); }catch(e){}
+    if(D.host){ STANDS.clear(); duelOld = {net, D}; net.onMessage(msg=>{ if(DUEL !== D && duelOld && duelOld.net === net) standsHost(D, net, msg); }); }
     standardMatchActive = true; _stdDefsCache = null; duelStart.on = true;
     startLiveRankedMatch({standard: true, friendly: true, battleMode: Registry.defaultBattleMode(), matchId: id, role: D.host ? 'host' : 'peer', mySeat: D.host ? 1 : 2, oppId: null, oppRating: 1500, oppName: D.foe,
       myDeck: me.deck, myCharacter: me.character, oppDeck: foe.deck || {}, oppCharacter: foe.character, oppLeader: foe.leader || null, twist: D.twist, duel: {code: D.code, host: D.host, from: D.foe, who: D.who, last: D.host ? {name: D.foe, me: {deck: me.deck, leader: me.leader || null}, foe: {deck: foe.deck, leader: foe.leader || null}} : null}}); if(!matchState) return; duelWatch(matchState); switchTab('play'); // after the fight is there: the tutorial's gate lets a fight by link through
@@ -75217,11 +75219,11 @@ function duelWatch(m){
     box = [...document.querySelectorAll('.bw-text-dialog')].pop();
   }, 5000); }
 function duelAgain(d, twist){ duelOpen(d.host ? {twist, last: d.last} : {code: d.code, from: d.from, go: true}); }
-function duelAfter(){ if(!duelStart.on) return; duelStart.on = false; if(!loadTutorialDone()) switchTab('home'); if(duelStart.splash && !DUEL){ duelStart.splash = false; if(!(myProfile && myProfile.name)) showLoginScreen(); } } // a newcomer's front screen waits behind the fight
+function duelAfter(){ if(!matchState && !DUEL) duelDropOld(); standsLeave(); if(!duelStart.on) return; duelStart.on = false; if(!loadTutorialDone()) switchTab('home'); if(duelStart.splash && !DUEL){ duelStart.splash = false; if(!(myProfile && myProfile.name)) showLoginScreen(); } } // a newcomer's front screen waits behind the fight
 function duelRender(){
   const D = DUEL; if(!D) return; let w = document.querySelector('.m1-duel'); if(!w){ w = document.createElement('div'); w.className = 'm1-duel'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); document.body.appendChild(w); }
   const castle = (who, name, cls)=> `<div class="m1-duel-side ${cls}"><span class="m1-duel-castle"><img src="${(CHARACTER_DEFS[cls === 'is-me' ? myCharacterId : 'castle'] || CHARACTER_DEFS.castle).art}" alt=""></span>${who ? `<img class="m1-duel-who" src="${castleCastSrc(who)}" alt="">` : ''}<b translate="no">${escapeHtml(name)}</b></div>`;
-  const says = {ask: '', wait: TX(D.host ? 'ui.multi1-waiting' : 'ui.multi1-joining'), slow: TX('ui.multi1-slow'), go: D.twist ? TX('ui.multi2-' + D.twist) : TX('ui.multi1-found'), taken: TX('ui.multi1-taken'), version: TX('ui.multi1-version'), offline: TX('ui.dq-offline'), noserver: TX('ui.dq-noserver')}[D.state];
+  const says = {ask: '', wait: TX(D.host ? 'ui.multi1-waiting' : 'ui.multi1-joining'), slow: TX('ui.multi1-slow'), go: D.twist ? TX('ui.multi2-' + D.twist) : TX('ui.multi1-found'), taken: TX('ui.multi1-taken'), stands: TX('ui.multi2-stands', {a: (D.names || [])[0], b: (D.names || [])[1]}), watch: TX('ui.multi2-stay'), version: TX('ui.multi1-version'), offline: TX('ui.dq-offline'), noserver: TX('ui.dq-noserver')}[D.state];
   const title = D.host ? TX('ui.multi1-friend') : D.from ? TX('ui.multi1-asks', {name: D.from}) : TX('ui.multi1-asks-anon'), bad = ['taken', 'version', 'offline', 'noserver'].includes(D.state), foe = D.state === 'go' ? D.foe : D.from || '?';
   w.setAttribute('aria-label', title); w.dataset.state = D.state;
   w.innerHTML = `<div class="m1-duel-back" data-duel="x"></div><div class="panel m1-duel-box"><button type="button" class="pl2-coop-x" data-duel="x" aria-label="${escapeAttr(_t('Close'))}">✕</button><h3>${escapeHtml(title)}</h3>
@@ -75230,7 +75232,7 @@ function duelRender(){
     ${D.state === 'ask' ? `<button type="button" class="btn primary big" data-duel="fight">⚔️ ${escapeHtml(_t('Fight'))}</button>${hasPlayedBefore() ? '' : `<ol class="m1-duel-how"><li>${escapeHtml(TX('ui.multi1-how-1'))}</li><li>${escapeHtml(TX('ui.multi1-how-2'))}</li><li>${escapeHtml(TX('ui.multi1-how-3'))}</li></ol>`}`
       : D.host && !bad && D.state !== 'go' ? `<button type="button" class="btn primary big" data-duel="send">🔗 ${escapeHtml(TX('ui.multi1-send'))}</button><div class="m1-duel-code" aria-label="${escapeAttr(TX('ui.multi1-code', {code: D.code}))}" translate="no">${[...D.code].map(c=> `<span>${c}</span>`).join('')}</div>
         <form class="m1-duel-join"><input class="gd-code-in" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${escapeAttr(TX('ui.multi1-have'))}" aria-label="${escapeAttr(TX('ui.multi1-have'))}"><button type="submit" class="btn">${escapeHtml(TX('ui.ar3-join'))}</button></form>`
-      : bad ? `<button type="button" class="btn primary" data-duel="${D.state === 'version' ? 'reload' : 'retry'}">${escapeHtml(D.state === 'version' ? _t('Reload') : _t('Try again'))}</button>` : ''}
+      : D.state === 'stands' ? `<button type="button" class="btn primary big" data-duel="watch">👀 ${escapeHtml(TX('ui.multi2-watch'))}</button>` : bad ? `<button type="button" class="btn primary" data-duel="${D.state === 'version' ? 'reload' : 'retry'}">${escapeHtml(D.state === 'version' ? _t('Reload') : _t('Try again'))}</button>` : ''}
     ${D.state === 'go' ? '' : `<p class="m1-duel-fine">${escapeHtml(TX('ui.multi1-fine'))}</p>`}</div>`;
   setTimeout(()=>{ const f = w.querySelector('.btn.primary'); if(f && w.isConnected) f.focus({preventScroll: true}); }, 60);
   const form = w.querySelector('form'); if(form) form.onsubmit = e=>{ e.preventDefault(); const c = gdCodeClean(form.querySelector('input').value); if(!gdCodeValid(c) || c === D.code){ showToast(TX('ui.up1-code-bad'), 'warn'); return; } duelOpen({code: c, go: true}); };
@@ -75240,9 +75242,9 @@ async function duelShare(){ const D = DUEL; if(!D) return; const url = duelUrl(D
   bwCopy(url, TX('ui.multi1-copied')); }
 document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('[data-duel]'); if(!b) return; const k = b.dataset.duel;
   if(k === 'open') return duelOpen(); if(!DUEL) return; if(k === 'x') return duelStop(); if(k === 'send') return duelShare(); if(k === 'reload') return bwCleanReload();
-  if(k === 'fight' || k === 'retry'){ duelListen(); duelRender(); } });
+  if(k === 'watch') return standsAsk(); if(k === 'fight' || k === 'retry'){ duelListen(); duelRender(); } });
 window.addEventListener('pagehide', ()=>{ const m = matchState; if(m && m.duel && !m.over) try{ liveMatchSub.send({type:'broadcast', event:'abandon', payload:{}}); }catch(e){} duelNextBye(m); }); // a closed page tells the friend
-document.addEventListener('visibilitychange', ()=>{ const m = matchState; if(document.hidden && m && m._peerRound) m._peerRound.asked = 9, livePeerDone(m); /* MULTI2: nobody is looking: the board alone */ if(document.hidden || !m || m.mode !== 'liveRanked' || m.over) return; duelSeen = Date.now(); if(m.liveRole === 'peer') p3SendLook(liveMatchSub, false); }); // back from another app: the host sends the board again
+document.addEventListener('visibilitychange', ()=>{ const m = matchState; if(document.hidden && m && m._peerRound) m._peerRound.asked = 9, livePeerDone(m); /* MULTI2: nobody is looking: the board alone */ if(document.hidden || !m || m.mode !== 'liveRanked' || m.over) return; duelSeen = Date.now(); if(m.watch) m.watch.ask(); else if(m.liveRole === 'peer') p3SendLook(liveMatchSub, false); }); // back from another app: the host sends the board again
 if(duelAsked) setTimeout(()=>{ if(duelAsked.bad) showToast(TX('ui.multi1-badlink'), 'warn'); else duelOpen(duelAsked); }, 0);
 // MULTI1:END
 // MULTI2:BEGIN (tests/multi2-2027-01-02.js)
@@ -75314,6 +75316,37 @@ function fiveClap(){
     const b = document.createElement('span'); b.className = 'm2-burst'; b.setAttribute('aria-hidden', 'true'); b.innerHTML = Array.from({length: 8 + big * 2}, (_, i, n = 8 + big * 2)=> `<i style="--a:${Math.round(i * 360 / n)}deg;--d:${(i % 2 ? 46 : 66) + big * 8}px">${['⭐', '✨', '🍂'][i % 3]}</i>`).join(''); e.appendChild(b); setTimeout(()=>{ b.remove(); if(FIVE === F && F.clap === now) e.classList.remove('is-clap'); }, 950); });
   try{ SoundKit.highFive(F.n - 1); }catch(e){} try{ navigator.vibrate && navigator.vibrate(22); }catch(e){} }
 document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('[data-m2]'); if(!b) return; e.preventDefault(); e.stopPropagation(); b.dataset.m2 === 'five' ? fiveTap() : duelNextPick(b.dataset.m2); }, true);
+
+// Part 3, the stands: the link of a fight that has begun offers a seat (it said "Someone else was faster"). The watcher hears the link's channel only, never the match's: the
+// host sends the same boards and blows there, with no card of any hand or deck in them, and only while somebody watches. Both players see how many do. The next fight by the
+// same link comes up by itself. A watcher's page sends nothing but "I am here".
+const STANDS_MAX = 8, STANDS_BEAT_MS = 6000, STANDS = new Map(); let STAND = null; // the host's watchers {id: last heard}; my seat {net, me, timer, heard}
+function standsN(){ const now = Date.now(); STANDS.forEach((at, id)=>{ if(now - at > STANDS_BEAT_MS * 3) STANDS.delete(id); }); return STANDS.size; }
+function standsNo(D, to){ return {t:'no', from: D.me, to, why:'taken', names: [D.answer.host.name, D.foe || D.answer.you.name]}; }
+function standsHost(D, net, msg){
+  const m = matchState; if(!msg || typeof msg.from !== 'string' || msg.from.length > 24) return; if(msg.t === 'hi') return void net.send(msg.from === D.peer ? D.answer : standsNo(D, msg.from));
+  if(msg.t !== 'watch' || !m || !m.duel || !m.duel.host || (!STANDS.has(msg.from) && standsN() >= STANDS_MAX)) return; const was = standsN(), ask = !STANDS.has(msg.from) || !!msg.ask; STANDS.set(msg.from, Date.now());
+  if(ask && !m.resolving && Date.now() - (standsHost.at || 0) > 700){ standsHost.at = Date.now(); standsSend(m, 'board', liveStateOf(m)); } if(standsN() !== was) standsPaint(m); }
+// what the stands may see: how many cards a hand and a deck hold, never which
+function standsBlind(p){ const o = Object.assign({}, p); ['deckCounts', 'character'].forEach(k=> delete o[k]); o.hand = (p.hand || []).map((c, i)=> ({uid: 'h' + i})); o.deck = (p.deck || []).map(()=> 0); return o; }
+function standsSend(m, t, x){
+  if(!m.duel || !m.duel.host || !duelOld || !standsN()) return; const blind = b=> Object.assign({}, b, {log: [], stats: {}, players: {1: standsBlind(b.players[1]), 2: standsBlind(b.players[2])}}), A = duelOld.D.answer;
+  const o = {t, from: duelOld.D.me, id: m.liveMatchId, names: [A.host.name, A.you.name], chars: [A.host.character, A.you.character], twist: m.twist}; if(t === 'board') o.s = blind(x); else o.p = {n: x.n, over: x.over, before: blind(x.before), after: blind(x.after), events: x.events.filter(e=> e.type !== 'draw').map(e=>{ const o = Object.assign({}, e); delete o.drewDefId; return o; })};
+  try{ duelOld.net.send(JSON.parse(JSON.stringify(o))); }catch(e){} }
+function standsTagHTML(m){ const n = m.watch ? 0 : m.liveRole === 'host' ? (m.duel ? standsN() : 0) : m.eyes | 0; return m.watch ? `<span class="m2-eyes">👀 ${escapeHtml(TX('ui.multi2-watching'))}</span>` : n ? `<span class="m2-eyes" role="img" aria-label="${escapeAttr(TX('ui.multi2-eyes', {n}))}" title="${escapeAttr(TX('ui.multi2-eyes', {n}))}">👀 ${n}</span>` : ''; }
+function standsPaint(m){ const c = document.querySelector('.top-row-controls'), old = document.querySelector('.m2-eyes'); if(old) old.remove(); if(c && matchState === m) c.insertAdjacentHTML('afterbegin', standsTagHTML(m)); }
+function standsAsk(){ const D = DUEL; if(!D || !D.net) return; clearInterval(D.timer); D.state = 'watch'; duelRender(); STAND = {net: D.net, me: D.me, heard: Date.now(), timer: 0}; const beat = ask=>{ if(STAND && STAND.net === D.net) try{ D.net.send({t:'watch', from: D.me, ask: !!ask}); }catch(e){} }; STAND.ask = ()=> beat(true); beat(true); STAND.timer = setInterval(beat, STANDS_BEAT_MS); }
+function standsIn(msg){
+  const S = STAND; if(!S || !msg || (msg.t !== 'board' && msg.t !== 'blows' && msg.t !== 'gone')) return; const m = matchState, mine = m && m.watch && m.watch.seat === S; S.heard = Date.now(); if(m && !mine) return;
+  if(msg.t === 'gone'){ if(mine && !m.over){ showToast(TX('ui.multi2-ended'), 'warn'); endMatch(); } return; }
+  if(!/^link-[A-Z0-9]{4,6}-[a-z0-9]{1,9}$/.test(msg.id)) return; if(!mine || m.liveMatchId !== msg.id){ if(msg.t !== 'board' || !msg.s || msg.s.over || (mine && !m.over)) return; standsOpen(S, msg); }
+  if(msg.t === 'board') applyLiveStateSnapshot(msg.s); else liveRoundIn(msg.p); }
+function standsOpen(S, msg){
+  const names = [0, 1].map(i=> String((msg.names || [])[i] || '').slice(0, 24) || TX('ui.multi1-guest')), ch = i=> Object.prototype.hasOwnProperty.call(CHARACTER_DEFS, (msg.chars || [])[i]) ? msg.chars[i] : 'castle';
+  if(matchState){ STAND = null; endMatch(); } STAND = S; DUEL = null; document.querySelectorAll('.m1-duel').forEach(x=> x.remove()); const sp = document.getElementById('splashScreen'); if(sp && !sp.hidden){ sp.hidden = true; duelStart.splash = true; } try{ document.querySelectorAll('#factionScreen, .faction-screen').forEach(x=>{ x.hidden = true; }); }catch(e){}
+  standardMatchActive = true; _stdDefsCache = null; duelStart.on = true; if(!S.wired){ S.wired = true; S.net.onMessage(x=>{ if(!DUEL) standsIn(x); }); }
+  startLiveRankedMatch({watch: {names, seat: S, ask: S.ask}, standard: true, friendly: true, battleMode: Registry.defaultBattleMode(), matchId: msg.id, role: 'peer', mySeat: 1, oppId: null, oppRating: 1500, oppName: names[1], myDeck: {}, oppDeck: {}, myCharacter: ch(0), oppCharacter: ch(1), twist: duelTwistOf(msg.twist), duel: {watch: true}}); switchTab('play'); }
+function standsLeave(){ const S = STAND; if(!S || matchState) return; STAND = null; clearInterval(S.timer); try{ S.net.close(); }catch(e){} }
 // MULTI2:END
 
 /* ---- Voice barks (2026-10-16, user: "Okay to samples. Add more samples to our heroic and above cards." and "I like the animal

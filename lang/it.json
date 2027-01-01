@@ -7986,5 +7986,11 @@
  "{name} has left.": "{name} è andato via.",
  "You both picked it!": "L'avete scelto entrambi!",
  "The coin has spoken.": "La moneta ha deciso.",
- "High five!": "Batti cinque!"
+ "High five!": "Batti cinque!",
+ "{a} and {b} are fighting already.": "{a} e {b} stanno già combattendo.",
+ "You are watching": "Stai guardando",
+ "Watching: {n}": "Spettatori: {n}",
+ "Stay here: their next fight shows by itself.": "Resta qui: la prossima sfida appare da sola.",
+ "{name} wins!": "Vince {name}!",
+ "Their fight has ended.": "La loro sfida è finita."
 }

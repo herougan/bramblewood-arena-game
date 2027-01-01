@@ -2725,6 +2725,8 @@ const SoundKit = (()=>{
       if(id === 'hello'){ n(523, 0.09, 0.2); n(784, 0.14, 0.31); } else if(id === 'gg'){ n(523, 0.08, 0.2); n(659, 0.08, 0.3); n(784, 0.18, 0.4); }
       else if(id === 'wow') sweep(420 * k, 1050 * k, 0.26, 'triangle', v, 0.2); else if(id === 'laugh') [0, 1, 2, 3].forEach(i=> n(i % 2 ? 620 : 740, 0.05, 0.2 + i * 0.09));
       else if(id === 'think'){ n(392, 0.14, 0.2); n(440, 0.22, 0.42, v * 0.8); } else sweep(520 * k, 250 * k, 0.28, 'triangle', v, 0.2); },
+    pawUp(rival){ sweep(rival ? 300 : 380, rival ? 560 : 720, 0.12, 'triangle', 0.05); },
+    highFive(n){ const k = Math.pow(1.122, Math.min(4, n || 0)); noise(0.018, 0.16); fnoise(0.09, 0.14, {type:'bandpass', freq:1700, freqEnd:700, q:0.9, attack:0.001}); tone(150, 0.08, 'sine', 0.12); [659, 831, 988, 1319].forEach((f, i)=> tone(f * k, 0.24, 'triangle', 0.045, 0.05 + i * 0.05)); },
     woodKnock(){ noise(0.03,0.09); tone(260,0.05,'sine',0.09); tone(180,0.08,'sine',0.06,0.035); },
     shieldDrop(){ sweep(160, 60, 0.18, 'sine', 0.12); fnoise(0.14, 0.07, {type:'lowpass', freq:700, freqEnd:200, attack:0.003}); [880, 1320, 1980].forEach((f, i)=> tone(f, 0.5 - i*0.12, 'sine', 0.04 - i*0.01, 0.05)); },
     backstabSlice(){ fnoise(0.16, 0.05, {type:'bandpass', freq:900, freqEnd:3200, q:1.2, attack:0.05}); fnoise(0.07, 0.08, {type:'highpass', freq:6000, freqEnd:2500, q:1.4, attack:0.002, delay:0.15}); tone(2600, 0.05, 'triangle', 0.04, 0.16); },
@@ -4360,6 +4362,7 @@ let liveQueueing = false;;
 const LIVE_QUEUE_ASK_MS = 17000;;
 let liveQueuePollTimer = null;;
 let liveMatchSub = null;;
+const LIVE_ROUND_MAX = 180000, LIVE_ROUND_EVENTS = 300;;
 let liveReportTimer = null;;
 try{ window.addEventListener('pagehide', liveReportCancel); }catch(e){};
 const LIVE_DISPUTE_POLL_MS = 25000, LIVE_DISPUTE_GRACE_MS = 15000;;
@@ -8786,10 +8789,18 @@ let DUEL = null;;
 const DUEL_QUIET_MS = 30000;; let duelSeen = 0, duelQuietTimer = null;;
 document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('[data-duel]'); if(!b) return; const k = b.dataset.duel;
   if(k === 'open') return duelOpen(); if(!DUEL) return; if(k === 'x') return duelStop(); if(k === 'send') return duelShare(); if(k === 'reload') return bwCleanReload();
-  if(k === 'fight' || k === 'retry'){ duelListen(); duelRender(); } });;
-window.addEventListener('pagehide', ()=>{ const m = matchState; if(m && m.duel && !m.over) try{ liveMatchSub.send({type:'broadcast', event:'abandon', payload:{}}); }catch(e){} });;
-document.addEventListener('visibilitychange', ()=>{ const m = matchState; if(document.hidden || !m || m.mode !== 'liveRanked' || m.over) return; duelSeen = Date.now(); if(m.liveRole === 'peer') p3SendLook(liveMatchSub, false); });;
+  if(k === 'watch') return standsAsk(); if(k === 'fight' || k === 'retry'){ duelListen(); duelRender(); } });;
+window.addEventListener('pagehide', ()=>{ const m = matchState; if(m && m.duel && !m.over) try{ liveMatchSub.send({type:'broadcast', event:'abandon', payload:{}}); }catch(e){} duelNextBye(m); });;
+document.addEventListener('visibilitychange', ()=>{ const m = matchState; if(document.hidden && m && m._peerRound) m._peerRound.asked = 9, livePeerDone(m);   if(document.hidden || !m || m.mode !== 'liveRanked' || m.over) return; duelSeen = Date.now(); if(m.watch) m.watch.ask(); else if(m.liveRole === 'peer') p3SendLook(liveMatchSub, false); });;
 if(duelAsked) setTimeout(()=>{ if(duelAsked.bad) showToast(TX('ui.multi1-badlink'), 'warn'); else duelOpen(duelAsked); }, 0);;
+const DUEL_TWISTS = {swap: '🔄', tiny: '🏰', bee: '🐝'}, DUEL_BEE = 'bee-drone';;
+const FIVE_MS = 2000, FIVE_FUR = {frog:['#79b341','#dfeaa6'], beetle:['#46557a','#a9bbe0'], hedgehog:['#b98a5a','#f3d5b5'], traveller:['#8d6c4a','#e6c39c'], 'thistle-baron':['#6a6674','#d9c3c8'], otternarian:['#8b5e3c','#e8c19a'], shieldback:['#7f8f4c','#dbe0a4'], vesper:['#7c5cae','#dcc6f2'], 'raider-otter':['#8b5e3c','#e8c19a'], 'smoke-raccoon':['#71757f','#d3c6c4'],
+  'harp-seal-pup':['#e9e7e1','#a79a92'], 'snow-ermine':['#f4f1e8','#e0aba4'], 'prospector-mole':['#55495a','#e6aaa6'], 'salvager-hermit-crab':['#cf5632','#f5bb95'], 'courier-pigeon':['#8f9aac','#e19a84'], courier:['#b88d60','#f2d3ae']};;
+const FIVE_PAW = ['....##.##....', '....##.##....', '##..##.##..##', '##..##.##..##', '##.#######.##', '.###########.', '.###ooooo###.', '.##ooooooo##.', '.###ooooo###.', '..#########..', '...#######...', '...#######...', '...#######...'];;
+let FIVE = null;;
+const fiveEls = ()=> [...document.querySelectorAll('.m2-five')], fiveSet = (side, c)=> fiveEls().forEach(e=>{ const f = e.querySelector('.m2-f.' + side); if(f){ f.classList.remove('is-up', 'is-hang'); if(c){ void f.offsetWidth; f.classList.add(c); } } e.classList.toggle('is-busy', !!e.querySelector('.is-up')); });;
+document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('[data-m2]'); if(!b) return; e.preventDefault(); e.stopPropagation(); b.dataset.m2 === 'five' ? fiveTap() : duelNextPick(b.dataset.m2); }, true);;
+const STANDS_MAX = 8, STANDS_BEAT_MS = 6000, STANDS = new Map();; let STAND = null;;
 var VOICE_LINES_KEY = 'bramblewood_voice_lines', barkBusyUntil = 0;;
 const BARK_KINDS = [
   {key:'play', label:'On Emerge', hint:'About 1 in 3 plays (a leader or boss always speaks on arrival).'},

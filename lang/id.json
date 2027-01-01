@@ -7986,5 +7986,11 @@
  "{name} has left.": "{name} sudah pergi.",
  "You both picked it!": "Kalian berdua memilihnya!",
  "The coin has spoken.": "Koin sudah memutuskan.",
- "High five!": "Tos!"
+ "High five!": "Tos!",
+ "{a} and {b} are fighting already.": "{a} dan {b} sudah bertarung.",
+ "You are watching": "Kamu menonton",
+ "Watching: {n}": "Penonton: {n}",
+ "Stay here: their next fight shows by itself.": "Tetap di sini: laga berikutnya muncul sendiri.",
+ "{name} wins!": "{name} menang!",
+ "Their fight has ended.": "Laga mereka sudah selesai."
 }

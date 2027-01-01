@@ -7986,5 +7986,11 @@
  "{name} has left.": "{name}离开了。",
  "You both picked it!": "你们选了一样的！",
  "The coin has spoken.": "硬币说了算。",
- "High five!": "击个掌！"
+ "High five!": "击个掌！",
+ "{a} and {b} are fighting already.": "{a}和{b}已经开打了。",
+ "You are watching": "观战中",
+ "Watching: {n}": "观战人数：{n}",
+ "Stay here: their next fight shows by itself.": "别走开：下一局会自动出现。",
+ "{name} wins!": "{name}获胜！",
+ "Their fight has ended.": "他们的对局结束了。"
 }

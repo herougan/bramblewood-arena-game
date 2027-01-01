@@ -7986,5 +7986,11 @@
  "{name} has left.": "{name}は帰りました。",
  "You both picked it!": "ふたりとも同じ！",
  "The coin has spoken.": "コインが決めた！",
- "High five!": "ハイタッチ！"
+ "High five!": "ハイタッチ！",
+ "{a} and {b} are fighting already.": "{a}と{b}はもう対戦中。",
+ "You are watching": "観戦中",
+ "Watching: {n}": "観戦者：{n}",
+ "Stay here: their next fight shows by itself.": "このまま待てば次の対戦が始まります。",
+ "{name} wins!": "{name}の勝ち！",
+ "Their fight has ended.": "対戦は終わりました。"
 }
