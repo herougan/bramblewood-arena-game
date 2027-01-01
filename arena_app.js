@@ -24962,6 +24962,7 @@ function bwFx(){
     if(!BW_GROUP_URLS['fx-a']) return; // a source / inline build has them from the start
     [fx9PatchFx, en2PatchInFlight, vis4PatchShieldFx, ui23InstallSkyFx, ui4PatchCastleShieldFx, installFxStylePicks, en3PatchGuardPull, res3InstallRankFlight, fix3WrapSproutPop].forEach(f=>{ try{ f(); }catch(e){} });
     try{ const cv = document.getElementById('conquestCanvas'), map = CONQUEST_MAPS.find(m=> m.id === conquestSelectedMap); if(currentTab === 'play' && playSubTab === 'conquest' && !matchState && cv && cv.offsetParent && map) fxHook('mapShown', conquestShaderHost(), map, cv, loadConquestProgress()); }catch(e){}
+    try{ if(matchState && !matchState.over) fxHook('boardRendered', matchState); }catch(e){} // IDLE1: a board drawn before the effects were in stood still, without its weather, until the next card
     if(typeof bwLateAll === 'function') bwLateAll().catch(()=>{}); // the app's last parts, after the effects
   }).catch(()=>{ setTimeout(()=>{ bwFxP = null; }, 30000); })); // not there: the game goes on without them, the next effect after half a minute asks again
 }

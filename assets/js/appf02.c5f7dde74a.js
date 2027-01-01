@@ -819,6 +819,7 @@ function bwFx(){
     if(!BW_GROUP_URLS['fx-a']) return;
     [fx9PatchFx, en2PatchInFlight, vis4PatchShieldFx, ui23InstallSkyFx, ui4PatchCastleShieldFx, installFxStylePicks, en3PatchGuardPull, res3InstallRankFlight, fix3WrapSproutPop].forEach(f=>{ try{ f(); }catch(e){} });
     try{ const cv = document.getElementById('conquestCanvas'), map = CONQUEST_MAPS.find(m=> m.id === conquestSelectedMap); if(currentTab === 'play' && playSubTab === 'conquest' && !matchState && cv && cv.offsetParent && map) fxHook('mapShown', conquestShaderHost(), map, cv, loadConquestProgress()); }catch(e){}
+    try{ if(matchState && !matchState.over) fxHook('boardRendered', matchState); }catch(e){}
     if(typeof bwLateAll === 'function') bwLateAll().catch(()=>{});
   }).catch(()=>{ setTimeout(()=>{ bwFxP = null; }, 30000); }));
 }
