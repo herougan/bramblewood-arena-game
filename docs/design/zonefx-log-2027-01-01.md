@@ -19,6 +19,12 @@ Refers to: (a) Into the Breach (a tile says what it does before anything moves),
 - A teleported unit came up at its old end and slid across. The board's record of who stands where is told first, so there is no glide.
 - A struck or healed unit kept its old Health on the card until the round's last redraw.
 - On a phone the pill ran into the unit's own badge: the + or - goes there (the outline says it).
+- The gap list showed it: no zone sounded when it was the first effect of a fight (its cues were not registered yet), and the older tiles played a second sound. Both fixed.
+
+## Measured
+- Beats are as before: Teleport 150 ms (own test). A before / after of whole rounds was not filmed.
+- Gap list (`tools/fx/gaps.js --only ...`): laying and working of all 19 zones, Teleport, the burst and the bounty each have a look and a sound; none is silent or invisible. `tools/fx/gaps.json` itself was not written anew.
+- Nothing runs at rest: a ground is a background picture without an animation (own test).
 
 ## With EXFX1
 Its first bits and cues for these 19 zones, Teleport and the curse's burst are gone (`TILE_BIT`, `TILE_CUE`, `ZONE_SIGN`): one look, one sound a moment. The older tiles (Mud, Hot Coal, Deep Water ...) keep theirs.
