@@ -70,7 +70,7 @@ const RUNS = [
   await pg.route(/^https?:\/\/(?!127\.0\.0\.1)/, r=> r.abort()); // offline: no Supabase or font calls
   await pg.addInitScript(SKIP);
   await pg.goto('http://127.0.0.1:' + srv.address().port + '/index.html', {waitUntil: 'domcontentloaded', timeout: 180000});
-  await pg.waitForFunction("typeof startConquestMatch === 'function'", null, {timeout: 180000}); await pg.waitForTimeout(1300);
+  await pg.waitForFunction("typeof startConquestMatch === 'function'", null, {timeout: 180000}); await pg.evaluate(()=> bwFx().then(()=> 1)); /* TESTDEBT19: the effect files come after the page, a busy machine needs more than 1.3 s */ await pg.waitForTimeout(1300);
   await pg.evaluate('(()=>{ ' + OWN + ' })()'); await pg.evaluate(BOARD);
   ok(await pg.evaluate(()=> !!(window.FX && FX.H && FX.H.crabSnap && FX.H.irrAtmos && FX.H.onEvent)), 'the built page has FX.H');
   ok(await pg.evaluate(()=> ['crabClack', 'geigerSoft', 'mendChime', 'hymnBell', 'gorgeGulp'].every(k=> typeof SoundKit[k] === 'function')), 'the five FX11 cues are SoundKit methods');
