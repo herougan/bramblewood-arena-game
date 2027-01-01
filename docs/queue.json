@@ -4480,6 +4480,20 @@
    "updated": "2027-01-01T08:48:55",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "SOUND4",
+   "kind": "package",
+   "branch": "SOUND4-m",
+   "worktree": "/home/claude/wt-SOUND4-m",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2027-01-01T08:52:17",
+   "updated": "2027-01-01T08:52:17",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }

@@ -3120,8 +3120,8 @@ const Songbook = (()=>{
     lp.connect(dl); dl.connect(master); master.connect((SoundKit.dest && SoundKit.dest('music', c)) || c.destination); return master; }
   const bytes = ()=>{ let n = 0; cache.forEach(r=> n += r.buf.length*r.buf.numberOfChannels*4); return n; };
   function keep(id, r){ cache.delete(id); cache.set(id, r); for(const k of Array.from(cache.keys())){ if(bytes() <= CACHE_MAX) break; if(k !== id && !(cur && cur.id === k)) cache.delete(k); } }
-  function fetch(id){ if(cache.has(id) || busy || failed[id]) return false; const [key, lite] = id.split('|'); busy = id;
-    const go = ()=> Music2.render(key, {lite: !!lite}), ready = typeof Music2 !== 'undefined' && !Music2.wait ? go() : ensureGroup('sound3').then(()=> Music2.wait).then(go);
+  function fetch(id){ const late = typeof Music2 === 'undefined' || typeof Sound3 !== 'undefined';   if(cache.has(id) || busy || failed[id] || late && !bwTouched) return false; const [key, lite] = id.split('|'); busy = id;
+    const go = ()=> Music2.render(key, {lite: !!lite}), ready = late ? bwBand().then(go) : go();
     ready.then(r=>{ busy = null; if(r) keep(id, r); else failed[id] = true; tick(); }, ()=>{ busy = null; failed[id] = true; }); return true; }
   function glide(p, to, secs, t){ const g = p.g.gain, a = Math.max(0, g.value || 0); g.cancelScheduledValues(t); g.setValueAtTime(a, t);
     for(let k = 1; k <= STEPS; k++){ const s = Math.sin(k/STEPS*Math.PI/2); g.linearRampToValueAtTime(k === STEPS ? to : Math.sqrt(a*a + (to*to - a*a)*s*s), t + secs*k/STEPS); } }
@@ -3169,7 +3169,8 @@ const Songbook = (()=>{
     info(){ return {playing: cur ? cur.id : null, busy, cached: Array.from(cache.keys()), bytes: bytes(), voices: live.size}; },
   };
 })();;
-let bwTakesP = null;;
+let bwTakesP = null, bwTouched = false;;
+const bwSoundFile = ()=> typeof Sound3 === 'undefined' ? ensureGroup('sound3') : Promise.resolve();;
 if(typeof window !== 'undefined'){ ['pointerup', 'touchend', 'click', 'keydown'].forEach(t=> window.addEventListener(t, bwAudioWake, {capture: true, passive: true}));
   ['pageshow', 'focus'].forEach(t=> window.addEventListener(t, bwAudioWake)); document.addEventListener('visibilitychange', bwAudioWake); };
 const MATCH_AMBIENCE_FLAVOR = new Set(['mpd']);;
