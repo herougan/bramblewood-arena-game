@@ -186,8 +186,9 @@ function score(p, res){
   return {solved: false, stars: 0};
 }
 
-// ---- the save (KEY): {v, s: {id: {stars 1-3, at: first solve ms}}, found: {id: [glint index]} (Look closer finds so far), paid: [ids]}
-function newSave(){ return {v: 1, s: {}, found: {}, paid: []}; }
+// ---- the save (KEY): {v, s: {id: {stars 1-3, at: first solve ms}}, found: {id: [glint index]} (Look closer finds so far), paid: [ids],
+// kept: [map id] (2027-01-02, PUZZLE3: a map whose puzzles were all found; it stays when a later package adds a puzzle there)}
+function newSave(){ return {v: 1, s: {}, found: {}, paid: [], kept: []}; }
 function norm(o){
   const z = newSave(); if(!isObj(o)) return z;
   if(isObj(o.s)) Object.keys(o.s).sort().forEach(id=>{ const e = o.s[id]; if(!ID.test(id) || !own(o.s, id) || !isObj(e)) return; const st = Math.min(3, num(e.stars)); if(st > 0) z.s[id] = {stars: st, at: num(e.at)}; });
@@ -195,6 +196,7 @@ function norm(o){
     const p = byId(id), n = p && p.content && Array.isArray(p.content.glints) ? p.content.glints.length : 12;
     const f = uniqSorted(o.found[id].filter(i=> Number.isInteger(i) && i >= 0 && i < n)).sort((a, b)=> a - b); if(f.length) z.found[id] = f; });
   z.paid = uniqSorted((Array.isArray(o.paid) ? o.paid : []).filter(id=> typeof id === 'string' && ID.test(id)));
+  z.kept = uniqSorted((Array.isArray(o.kept) ? o.kept : []).filter(id=> typeof id === 'string' && /^m[a-z0-9]{1,6}$/.test(id)));
   return z;
 }
 function parse(x){ let o = null; try{ o = typeof x === 'string' ? JSON.parse(x) : x; }catch(e){ o = null; } return norm(o); }
@@ -205,7 +207,7 @@ function mergeObj(A, B){ const z = newSave();
   uniqSorted(Object.keys(A.s).concat(Object.keys(B.s))).forEach(id=>{ const a = A.s[id], b = B.s[id];
     z.s[id] = !a ? b : !b ? a : {stars: Math.max(a.stars, b.stars), at: a.at && b.at ? Math.min(a.at, b.at) : a.at || b.at}; });
   uniqSorted(Object.keys(A.found).concat(Object.keys(B.found))).forEach(id=>{ z.found[id] = uniqSorted((A.found[id] || []).concat(B.found[id] || [])).sort((x, y)=> x - y); });
-  z.paid = uniqSorted(A.paid.concat(B.paid)); return z; }
+  z.paid = uniqSorted(A.paid.concat(B.paid)); z.kept = uniqSorted(A.kept.concat(B.kept)); return z; }
 function merge(a, b){
   if(!readable(b)) return a != null ? a : b;
   if(!readable(a)) return b;
@@ -225,6 +227,11 @@ function record(save, id, res, at){
   return Object.assign({first, better: !first && sc.stars > was.stars, reward}, sc);
 }
 
+// ---- 2027-01-02 (PUZZLE3): the collection. A map's puzzles of the built kinds: found and how many; keep() marks the maps now full and returns the new ones.
+function ofMap(save, mapId, kinds){ const all = forMap(mapId).filter(p=> kinds.includes(p.kind)); return {found: all.filter(p=> save.s[p.id]).length, of: all.length}; }
+function keep(save, kinds){ const fresh = uniqSorted(LIST.concat(FIGHTS).map(p=> p.mapId)).filter(id=>{ const c = ofMap(save, id, kinds); return c.of && c.found === c.of && !save.kept.includes(id); });
+  if(fresh.length) save.kept = uniqSorted(save.kept.concat(fresh)); return fresh; }
+
 // ---- counts for the junior achievements (JUNIOR1): solved and three-star by kind, finds, the World 1 total
 function counts(save){ const out = {solved: 0, total: LIST.length, finds: 0, kinds: {}};
   KINDS.forEach(k=> out.kinds[k] = {solved: 0, three: 0, total: LIST.filter(p=> p.kind === k).length});
@@ -243,7 +250,7 @@ function codex(save, completed, visited, of){
     return row; });
 }
 
-const api = {KEY, KINDS, fights, fight: {PZ, defs: fightDefs, start: fightNew, state: fightState, whole: fightWhole, play: fightPlay, search: fightSearch}, get DATA(){ return D; }, setData, list, byId, forMap, isOpen, openIds, lookFit, nextAnswer, score, newSave, parse, norm, merge, find, record, counts, codex, codexFights,
+const api = {KEY, KINDS, fights, fight: {PZ, defs: fightDefs, start: fightNew, state: fightState, whole: fightWhole, play: fightPlay, search: fightSearch}, get DATA(){ return D; }, setData, list, byId, forMap, isOpen, openIds, lookFit, nextAnswer, score, newSave, parse, norm, merge, find, record, ofMap, keep, counts, codex, codexFights,
   paths: {grid, startRots, channels, flow, solved: pathsSolved, tap, tapsTo, applyTurns, turnable, PERIOD}, mergeKeys: {[KEY]: merge}};
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodPuzzle = api;

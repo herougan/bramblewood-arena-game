@@ -1,3 +1,12 @@
+## 2027-01-02 Package PUZZLE3, step A: puzzles worth finding (owner 02:48)
+- **On the map, a puzzle is a thing, not an icon.** A cave with a light in it, a stone that hums, a lantern nobody lit, a pool that glows, a glint in the leaves, eyes in a hollow tree (every "Who goes there?"). No word on them; the light comes and goes. Solved, it stays lit and shows its name. The hidden critters are only lights until you touch them, and the count comes with the first find.
+- **Every puzzle ends like a won fight:** Victory!, three stars that land one by one, the First Clear ribbon, what you won, one Next. A lost try: Defeat!, Try again first. The board stays behind the card.
+- **The first puzzle fight teaches itself:** three pointers on the board (the goal, one card a round, start over), each gone when you do it, Skip on them, once.
+- **A keepsake for a full map.** Find everything a map hides and a small souvenir goes on a shelf in the Codex (25 places, shadows until then), with "1 of 2 found" beside each map. It counts 5 towards the Collection score, whose rewards are looks only.
+- **Fixed:** in a puzzle fight the phone and the desktop rail had no Try again button (it was drawn off the screen). It is in the bar now.
+- **Refers to:** (a) Zelda: Breath of the Wild, A Short Hike (something small in the picture that looks worth a detour) and our own skirmish results · (b) Signifiers (Norman); consistency and standards (Nielsen); learning by doing.
+- **Code:** `pzThing`, `pzEnd`, `pzTips` in `bramblewood-puzzle-ui.js`; `ofMap`, `keep` in `bramblewood-puzzle.js`; art `tools/art/pz_things_2027_01_02.py` (the village kit's own pieces). Test: `tests/puzzle3-2027-01-02.js`. Knowledge: `docs/knowledge/puzzles-in-the-world.md`. Log: `docs/design/puzzle3-log-2027-01-02.md`.
+
 ## 2027-01-02 Package TESTDEBT22: after a lost fight the way on is always in sight
 - **Players, a lost fight:** Try again and Back to the map stay at the foot of the Defeat screen, and the screen scrolls. On a 360 x 740 phone both buttons lay below the edge and could not be reached; at 390 x 844 Back to the map did, on a longer screen. In the live build since the Defeat screen of 10-10.
 - **Players, the swap offer:** a tap on the small card already chosen makes the big card nod; it did nothing before. Keep my deck, the arrows and the other small cards already answered the first tap.

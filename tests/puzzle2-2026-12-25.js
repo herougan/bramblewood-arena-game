@@ -69,7 +69,7 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     ok(await pg.locator('.pz-glint').count() === 3, tag + ': three glints on Map 1');
     const fit = await pg.evaluate(()=> [...document.querySelectorAll('.pz-glint')].map(e=>{ const r = e.getBoundingClientRect(), t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return {w: r.width, hit: !!(t && t.closest('.pz-glint') === e), top: t && t.className}; }));
     ok(fit.every(f=> f.w >= 43 && f.hit), tag + ': each glint is a 44 px target nothing covers ' + JSON.stringify(fit));
-    ok(/0\/3/.test(await pg.locator('.pz-chip').textContent()), tag + ': the chip reads 0/3');
+    ok(await pg.locator('.pz-chip').isHidden() && await pg.locator('.pz-glint img').count() === 0, tag + ': no count and no picture before the first find, only lights'); // 2027-01-02 (PUZZLE3)
     await shot('look-map');
     // while somebody talks in the dock, a glint does not take the tap (the map's own rule)
     await pg.evaluate(()=>{ document.body.classList.add('pz-test-dock'); playDialogue('unlock_codex', {force: true, expand: true}); });
@@ -81,14 +81,15 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     await goMap(pg, 'm1'); await pg.waitForTimeout(1500); await goMap(pg, 'mf'); await pg.waitForSelector('.pz-glint.is-found'); await pg.waitForTimeout(1500);
     ok(/1\/3/.test(await pg.locator('.pz-chip').textContent()), tag + ': the find is kept between visits');
     await tap('.pz-glint:not(.is-found)', 'the second glint'); await tap('.pz-glint:not(.is-found)', 'the third glint'); await pg.waitForTimeout(800);
-    ok(!!(await save(pg)).s['w1-mf-look'], tag + ': Map 1 Look closer solved'); await pg.locator('.way-scene .way-go').click(); // 2026-12-25 (MAPACT1): the finds are shown in the wayside scene
+    ok(!!(await save(pg)).s['w1-mf-look'], tag + ': Map 1 Look closer solved'); await pg.locator('.pz-rw').waitFor(); // 2027-01-02 (PUZZLE3): the won fight's own card
+    ok(await pg.locator('.pz-rw .wl-title').count() === 1 && await pg.locator('.pz-rw .wl-firstclear').count() === 1 && await pg.locator('.pz-rw .pz-big .on').count() === 3 && await pg.locator('.pz-rw .way-finds > *').count() === 3 && await pg.locator('.pz-rw .winloss-actions button').count() === 1, tag + ': Victory, the ribbon, three stars, the three finds, one button');
+    await shot('look-won'); await pg.locator('.pz-rw [data-pz=leave]').click(); ok(await pg.locator('.pz-glint, .pz-chip').count() === 0, tag + ': the lights and the count leave the map');
     // Map 5: the eggs pay their card (2026-12-31, FOLD11: read from the puzzle; it was the Pigeon Peon until the owner put that on Map 0)
     ok(!(await has(pg, EGGS)), tag + ': no egg reward yet');
     await open(pg, ['mc:3-1']); await goMap(pg, 'mc'); await pg.waitForSelector('.pz-glint'); await pg.waitForTimeout(2000);
     for(let i = 0; i < 3; i++) await tap('.pz-glint:not(.is-found)', 'egg ' + i);
-    await pg.locator('.way-scene .way-go').click(); // 2026-12-25 (MAPACT1): the finds first, then the card
     await pg.locator('.rr-stage').waitFor({timeout: 20000}).catch(()=>{}); await pg.waitForTimeout(1500); await shot('look-reward');
-    await pg.mouse.click(5, 300); await pg.locator('.rr-stage').waitFor({state: 'detached'}); await pg.waitForTimeout(1000); // 2026-12-25 (BATCHFIX1): a slow runner's reveal was still up over the riddle stop
+    await pg.mouse.click(5, 300); await pg.locator('.rr-stage').waitFor({state: 'detached'}); await pg.locator('.pz-rw .rw-card').waitFor(); await shot('look-card'); await pg.locator('.pz-rw [data-pz=leave]').click(); await pg.waitForTimeout(1000); // 2026-12-25 (BATCHFIX1): a slow runner's reveal was still up over the riddle stop
     ok(await has(pg, EGGS) && await copies(pg, EGGS) === 1, tag + ': one copy of the eggs\' reward');
     // Map 3: the riddle
     await open(pg, ['mq:1-A-2']); await goMap(pg, 'mq'); await pg.waitForSelector('.pz-stop'); await pg.waitForTimeout(2000);
@@ -108,11 +109,11 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     await pg.evaluate(()=>{ window.__gooseToast = 0; new MutationObserver(()=>{ if([...document.querySelectorAll('.toast')].some(x=> /Abbey Goose/.test(x.textContent))) window.__gooseToast++; }).observe(document.body, {childList: true, subtree: true, characterData: true}); });
     await pg.locator('.pz-name[data-name="abbey-goose"]').click(); await pg.locator('.rr-stage').waitFor({timeout: 20000}).catch(()=>{}); await pg.waitForTimeout(2000); await shot('who-reveal'); await pg.mouse.click(5, 300);
     await pg.waitForFunction(()=> !document.querySelector('.rr-stage') && /joins/.test((document.querySelector('.pz-won') || {}).textContent || ''), null, {timeout: 20000}).catch(()=>{}); // 2026-12-25 (MAPACT1): the page is redrawn once the reveal has gone, about 1 s later on a slow machine
-    await shot('who-solved');
+    await pg.locator('.pz-rw .rw-card').waitFor(); await pg.waitForTimeout(1200); await shot('who-solved');
     ok(/Abbey Goose joins/.test(await pg.locator('.pz-won').textContent()) && await pg.evaluate(()=> window.__gooseToast) === 0, tag + ': the riddle says what it paid on its own page, no toast over it'); // 2026-12-25 (MAPACT1)
     ok(await has(pg, 'abbey-goose') && await copies(pg, 'abbey-goose') === 1 && (await save(pg)).s['w1-mq-who'].stars === 1, tag + ': Abbey Goose once, one star after a wrong name and three clues');
-    await pg.locator('.pz-x').click(); await pg.waitForTimeout(1500);
-    ok(await pg.locator('.pz-stop.is-solved').count() === 1, tag + ': the stop stays, ticked');
+    await pg.locator('.pz-rw [data-pz=leave]').click(); await pg.waitForTimeout(1500);
+    ok(await pg.locator('.pz-stop.is-solved').count() === 1 && await pg.evaluate(()=> !document.getElementById('pzScreen') && /clover/i.test(document.querySelector('.pz-stop.is-solved').textContent)), tag + ': Next goes back to the map; the tree stays, lit, with its name');
     // the Codex page
     await open(pg, ['mu:7-1']);
     await pg.evaluate(()=>{ codexSubTab = 'puzzles'; switchTab('codex'); }); await pg.waitForSelector('.pz-row'); await pg.waitForTimeout(800);
