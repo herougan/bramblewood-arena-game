@@ -78,7 +78,7 @@ const SHOTS = process.env.DQ_SHOTS; // a folder: keep the pictures of the search
       ok(s.ask && /connection was lost/.test(s.msg) && s.keep, 'a channel error says lost, once, with both ways on: ' + JSON.stringify(s));
       await tap(pg, 'keep'); await tap(pg, 'leave'); s = await state(pg); ok(!s.shown && !s.find, 'closing our own channel is not a loss'); await ctx.close(); }
     // 5. offline at Play: straight to the question; Leave spends nothing
-    { const {ctx, pg} = await fresh({lang: 'de', vp: {width: 360, height: 740}}); await ctx.setOffline(true); const e0 = await pg.evaluate(()=> currentEnergy()); await play(pg); await pg.waitForTimeout(700);
+    { const {ctx, pg} = await fresh({lang: 'de', vp: {width: 360, height: 740}}); await pg.waitForFunction(()=> _t('You are offline.') !== 'You are offline.' && _t('CPU ally') !== 'CPU ally', null, {timeout: 30000}).catch(()=>{}); /* 2027-01-01 (RELFIX5): the German pack's second half comes after the first screen (OPT19, OPT21); cut off before it, the page cannot fetch it */ await ctx.setOffline(true); const e0 = await pg.evaluate(()=> currentEnergy()); await play(pg); await pg.waitForTimeout(700);
       const s = await state(pg); ok(s.ask && s.msg.length > 5 && !/You are offline/.test(s.msg) && s.wide <= 360, 'offline: straight to the question, in German, at 360: ' + JSON.stringify(s));
       await tap(pg, 'leave'); ok((await state(pg)).energy === e0, 'leaving spends no Energy'); await ctx.close(); }
     ok(!errs.length, 'no page errors: ' + errs.slice(0, 3).join(' | '));

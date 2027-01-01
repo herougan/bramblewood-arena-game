@@ -1,3 +1,8 @@
+## 2027-01-01 Package RELFIX5: a guide you can leave
+- **Players:** Escape closes the road's "Tap T-2" guide at once (it had no button for 12 s and Escape did nothing). It comes back with the next visit to the road, not with the next tap, and no longer stays on the screen over the village or another fight.
+- **Tests:** `firsthour2b` checks all three. `a11y1208` had met that guide in its fight. `dungeonq1` waits for the second half of the German words before it goes offline (OPT19, OPT21).
+- **Code:** `guideToTutorial2` and the A11Y1208 Escape handler in `arena_app.js`.
+
 ## 2027-01-01 Package EXMODES2: the Wilds tuned (simulations only)
 - **Players:** the first act of the Wilds is a little harder, its later steps much less steep, and the Legate sets out with the War Banner (was the Purse). Steps come in a new order and make elites and bosses hardier, no longer stronger.
 - **Numbers** (bots, two seed sets): a beginner reaches act 2 in 49% of runs (was 63), a good player wins 24%, a strong one 41%; at steps 2 / 4 / 6 / 8 a strong one wins 30 / 25 / 19 / 15% (was 12% at step 4, 2% at step 8). The Legate wins 40% (was 23). Rivals are untouched.

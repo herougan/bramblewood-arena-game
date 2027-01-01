@@ -1564,15 +1564,15 @@ function tutorialPlainDeck(deck, st){ const out = {};
 function guideToTutorial2(){
   if(guideToTutorial2.on) return; guideToTutorial2.on = true; let tries = 0;
   const go = ()=>{
-    const el = document.querySelector('.map-node[data-nodekey="tutorial2"]'), off = matchState || currentTab !== 'play' || loadTutorial2Done() || conquestSelectedNodeKey === 'tutorial2' || (coachOpen && coachOpen.tip.id === 'go-tutorial2');
+    const el = document.querySelector('.map-node[data-nodekey="tutorial2"]'), off = matchState || currentTab !== 'play' || loadTutorial2Done() || conquestSelectedNodeKey === 'tutorial2' || guideToTutorial2.at === tabSwitchSeq;
     if(!off && (!el || storyWindowUp()) && ++tries < 60){ setTimeout(go, 300); return; }
-    guideToTutorial2.on = false; if(off || !el || storyWindowUp()) return;
+    guideToTutorial2.on = false; if(off || !el || storyWindowUp()) return; guideToTutorial2.at = tabSwitchSeq;
     try{ showCoachTip({id:'go-tutorial2', action:true, gate:true, ring:true, text:TX('coach.tap-t-2-then-press-fight')  , anchor:()=> document.querySelector('.map-node[data-nodekey="tutorial2"]')}, el); }catch(e){}
-    let n = 0; const watch = setInterval(()=>{ n++;
-      if(matchState || currentTab !== 'play' || n > 300){ clearInterval(watch); return; }
+    let n = 0, second = false; const watch = setInterval(()=>{ n++;
+      if(matchState || currentTab !== 'play' || (n > 300 && !coachOpen)){ clearInterval(watch); if(coachOpen && /^go-tutorial2/.test(coachOpen.tip.id)) hideCoachTip();   return; }
       const fb = document.getElementById('cnpFightBtn'), panel = document.getElementById('conquestNodePanel');
-      if(fb && panel && !panel.hidden && conquestSelectedNodeKey === 'tutorial2' && !fb.classList.contains('coach-anchor')){
-        clearInterval(watch); try{ hideCoachTip(); showCoachTip({id:'go-tutorial2b', action:true, gate:true, text:TX('coach.press-fight'), anchor:()=> document.getElementById('cnpFightBtn')}, fb); }catch(e){} }
+      if(fb && panel && !panel.hidden && conquestSelectedNodeKey === 'tutorial2' && !second){
+        second = true; try{ hideCoachTip(); showCoachTip({id:'go-tutorial2b', action:true, gate:true, text:TX('coach.press-fight'), anchor:()=> document.getElementById('cnpFightBtn')}, fb); }catch(e){} }
     }, 200);
   };
   setTimeout(go, 900);

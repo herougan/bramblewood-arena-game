@@ -262,7 +262,7 @@
   "html-list-render|arena_app.js|showTable|overlay.innerHTML = topBar() + `<div class=\"po#-stage po#-table-stage\"|1",
   "interval-fast|arena_app.js|ui12WhenCloudSettles|setInterval(()=>{ if(!ui#CloudLoading() || Date.now() - t# > #){ clear|1",
   "interval|arena_app.js|gdSearch|setInterval(gdFindTick, #)|1",
-  "interval|arena_app.js|go|setInterval(()=>{ n++; if(matchState || currentTab !== 'play' || n > #|1",
+  "interval|arena_app.js|go|setInterval(()=>{ n++; if(matchState || currentTab !== 'play' || (n > |1",
   "interval|arena_app.js|mountCaveDark|setInterval(()=>{ if(!el.isConnected){ clearInterval(window.__bwCaveTi|1",
   "interval|arena_app.js|questNoteFall|setInterval(()=>{ if(!g.isConnected){ clearInterval(iv); return; } con|1",
   "interval|arena_app.js|run0 > anon|setInterval(()=>{ const now = Date.now(), paused = hover || row.contai|1",
