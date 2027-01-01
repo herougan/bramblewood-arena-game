@@ -390,6 +390,7 @@ const CSS = `.sfx-cv{position:absolute; left:0; top:0; image-rendering:pixelated
 .sfx-toy::before, .sfx-toy::after{content:''; position:absolute; inset:9px; border-radius:50%; border:2px solid #fff4c9; box-shadow:0 0 0 1px rgba(20,12,4,.55), inset 0 0 0 1px rgba(20,12,4,.35); opacity:0;}
 .sfx-toy.is-new::before{animation:sfxRing 1.9s ease-out infinite;} .sfx-toy.is-new::after{animation:sfxRing 1.9s ease-out .55s infinite;}
 .sfx-toy.is-off{visibility:hidden;}
+.sty-has-fx .sty-stg-foot{pointer-events:none;} .sty-has-fx .sty-stg-box{pointer-events:auto;} /* the picture beside the speakers takes the drag too */
 .sfx-toy:focus-visible{outline:3px solid #fff4c9; outline-offset:-6px; border-radius:50%;}
 .sfx-toy b{position:absolute; left:50%; top:calc(100% - 6px); transform:translateX(-50%); padding:2px 9px; border-radius:9px; background:rgba(20,13,6,.78); color:#fff4c9; font:700 12px/1.4 'Baloo 2',system-ui,sans-serif; white-space:nowrap; transition:opacity .4s ease; pointer-events:none;}
 .sfx-toy:not(.is-new) b, .sfx-card .sfx-toy b{opacity:0;}
@@ -429,7 +430,8 @@ function mount(host, kind, o){
   toy.addEventListener('click', e=>{ e.stopPropagation(); hit(); });
   if(pad){ let down = null, moved = 0; pad.addEventListener('pointerdown', e=>{ down = [e.clientX, e.clientY]; moved = 0; try{ pad.setPointerCapture(e.pointerId); }catch(x){} hit(...at(e), 'down'); });
     pad.addEventListener('pointermove', e=>{ if(!down) return; moved = Math.max(moved, Math.hypot(e.clientX - down[0], e.clientY - down[1])); if(moved > 4) hit(...at(e), 'move'); });
-    ['pointerup', 'pointercancel'].forEach(n=> pad.addEventListener(n, ()=>{ down = null; })); pad.addEventListener('click', e=>{ if(moved > 8 || small) e.stopPropagation(); moved = 0; }); }
+    ['pointerup', 'pointercancel'].forEach(n=> pad.addEventListener(n, ()=>{ down = null; })); toy.style.pointerEvents = 'none';
+    pad.addEventListener('click', e=>{ const r = toy.getBoundingClientRect(), on = !toy.classList.contains('is-off') && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; if(moved > 8 || small || on) e.stopPropagation(); if(on && moved <= 8) hit(); moved = 0; }); }
   const gap = 1000/(level() === 'low' ? 20 : 30) - 3; let raf = 0, last = 0, t = 0, n = 0;
   function put(){ const q = call(sc.toy), v = k.vis; if(!q){ toy.classList.add('is-off'); return; } const W = host.clientWidth, x = clamp((q.x - v.x)*k.s, 30, W - 30), y = clamp((q.y - v.y)*k.s, 30, v.h*k.s - 20); toy.classList.toggle('is-off', x !== (q.x - v.x)*k.s && !!q.free); toy.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; }
   function draw(dt){ const v = k.vis; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, cv.width, cv.height); g.setTransform(Q, 0, 0, Q, -v.x*Q, -v.y*Q); call(sc.draw, g, t, dt); if(n++ % 2 === 0) put(); }
