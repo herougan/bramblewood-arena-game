@@ -82,7 +82,7 @@ const modeOf = run=> run && run.mode === 'wilds' ? 'wilds' : 'rivals', isWilds =
 // LEAD a leader's Health more; GIFT the artefact a leader sets out with (the weaker the leader's nine cards, the better); FX what an artefact does here, ART_OUT those never offered (worth twice their tier's average, measured in 178 armies).
 const W = {ROWS: [['fight', 'fight', 'event'], ['elite', 'event', 'fight'], ['fight', 'fight', 'event'], ['elite', 'peddler', 'event'], ['camp', 'peddler', 'event']],
   HP: {fight: [16, 26, 34], elite: [20, 32, 42], boss: [28, 42, 56]}, ROW: 1, UP: {fight: [[0, 0], [1, 1], [2, 3]], elite: [[0, 1], [1, 3], [2, 5]], boss: [[0, 1], [1, 3], [2, 7]]},
-  START: -14, SHELLS: {fight: 4, elite: 6, boss: 8}, REST: 0.3, BOSS_HEAL: 0.4, MORE: 1, MERGE: 5,
+  START: -14, SHELLS: {fight: 6, elite: 9, boss: 12}, REST: 0.3, BOSS_HEAL: 0.4, MORE: 1, MERGE: 5,
   LEAD: {'gold-throat-elder': 6, 'legate-of-rivergate': 7, 'wolfsbane-alpha': 8, 'wandering-traveller': -7, 'wandering-mage': -4},
   GIFT: {'gold-throat-elder': 'whetstone', 'legate-of-rivergate': 'purse', 'wolfsbane-alpha': 'vineWhip', 'yeti-chieftain': 'oakHeart', 'wandering-mage': 'shellNecklace', 'wandering-traveller': 'pebble'},
   FX: {twinFigurine: {hp: 0}, worldSeed: {hp: 12, winHeal: 3}}, ART_OUT: ['frostCharm', 'eclipseStone']};
@@ -708,7 +708,7 @@ const FOE_ROWS = [
   [2, 'fight', 'puffball-bombardier', 8, -5, {'puffball-bombardier':3, 'fungus-gnat-cloud':2, 'phoenix-mushrooms':1, 'leopard-slug':2, 'banana-slug':2, 'corpse-flower-beetle':2}],
   [2, 'fight', 'stag-knight', 12, -6, {'stag-knight':2, 'antler-skirmisher':2, 'roosevelt-elk':1, 'roe-deer':2, 'badger-lumberjack':2, 'dormouse':2, 'bear-cub':2}],
   [2, 'elite', 'ironclaw-fiddler', 13, 18, {'ironclaw-fiddler':2, 'ghost-crayfish':2, 'horseshoe-crab':2, 'mangrove-manatee':1, 'alligator-gar':2, 'otter-netmender':3}, 'ironShell'],
-  [2, 'elite', 'talon-archer', 11, -13, {'talon-archer':1, 'mangrove-kingfisher':2, 'raven-scout':3, 'monarch-wingblade':1, 'robin-redbreast':3, 'owl-nightwatch':2}, 'falconHood'],
+  [2, 'elite', 'talon-archer', 11, -13, {'talon-archer':1, 'mangrove-kingfisher':1, 'raven-scout':2, 'monarch-wingblade':1, 'robin-redbreast':2, 'owl-nightwatch':2, 'hedgehog-scout':3}, 'falconHood'],
   [2, 'elite', 'echo-matriarch', 9, -8, {'echo-matriarch':1, 'cave-olm':2, 'glowworm-cluster':2, 'fire-salamander':2, 'cave-cricket':4, 'gallery-orb-weaver':2}, 'drumskin'],
   [2, 'boss', 'yeti-chieftain', 12, 6, {'bear-cub':3, 'grizzly-vanguard':2, 'bison-bulldozer':2, 'stalactite-golem':1, 'badger-lumberjack':2, 'sleepless-shrew':2}, 'coldSnap'],
   [2, 'boss', 'wolfsbane-alpha', 7, -6, {'giant-cave-huntsman':2, 'wolf-spider-mother':2, 'cunning-vixen':2, 'fishing-cat':2, 'barrow-leech-bat':2, 'sleepless-shrew':2, 'fawn-scout':2}, 'rootGrip'],
@@ -722,7 +722,7 @@ const FOE_ROWS = [
   [3, 'elite', 'reef-admiral', 15, -4, {'reef-admiral':2, 'drowned-matriarch':2, 'coral-current-eel':2, 'riptide-eel':2, 'collector-urchin':2, 'krill-swarm':2}, 'thornMail'],
   [3, 'elite', 'quicksand-queen', 19, 0, {'quicksand-queen':2, 'fennec-fox':2, 'sand-widow':1, 'pale-oryx':2, 'armadillo-guard':2, 'feral-tomcat':2, 'grass-viper':2}, 'serpentFang'],
   [3, 'boss', 'imperator-of-rivergate', 17, 11, {'dhole-matriarch':2, 'border-collie':2, 'armadillo-guard':2, 'hoopoe-herald':3, 'howdah-archers':2, 'stoat-cutthroat':2}, 'snapBack'],
-  [3, 'boss', 'sunfeather-matriarch', 19, -18, {'dust-devil-kestrel':2, 'fire-hawk':1, 'roadrunner-courier':1, 'tsetse-drainer':1, 'burrowing-owl':2, 'gale-swift':3, 'mallard-marauder':2, 'skull-vulture':1}, 'gannetDive'],
+  [3, 'boss', 'sunfeather-matriarch', 19, -14, {'dust-devil-kestrel':1, 'burrowing-owl':2, 'gale-swift':2, 'mallard-marauder':2, 'skull-vulture':1, 'roadrunner-courier':2, 'sand-cat':2}, 'gannetDive'],
 ];
 const BOSS_ART = ['brambleBark', 'whetstone', 'dragonScale']; // the artefact a boss carries by act (the last step)
 // Two choices each. a / b: shells, hp (never the run's end), maxHp, floor, art (an artefact of the act, eventArt), fight.
@@ -1027,7 +1027,7 @@ function loopAnswer(ctx, run, skill){
   // what it cannot pay for yet: the good it would gain most from, held (one Shop's income away) and saved for
   const x0 = lite(run), g = p.stock.map((it, i)=>{ if(it.t === 'trim' || p.sold.includes(i)) return null; x0.shells = 99; const w0 = worth(ctx, x0), vs = (it.t === 'card' ? answersOf(ctx, x0).filter(c=> c.buy === i) : [{buy: i}]).map(c=> gainOf(ctx, x0, c, w0)).filter(v=> v != null); const v = vs.length ? Math.max(...vs) : null; return v == null ? null : {i, v: v + BOT.SH2 * priceNow(p, it) - BOT.SH * priceNow(p, it)}; }).filter(Boolean).sort((a, z)=> z.v - a.v || a.i - z.i)[0];
   if(g && g.v > BOT.HOLD && p.held !== g.i && ch({hold: g.i})) return true;
-  if(p.rolls < BOT.ROLL && run.shells >= BOT.KEEP + EX.L5.REROLL && !(g && g.v > BOT.HOLD) && ch({reroll: true})) return true;
+  if(p.rolls < (isWilds(run) ? WAY.ROLL : BOT.ROLL) && run.shells >= BOT.KEEP + EX.L5.REROLL && (isWilds(run) || !(g && g.v > BOT.HOLD)) && ch({reroll: true})) return true; // EXMODES: a Peddler is rare there, so the Shells go now
   return ch({leave: true, path: bestWay(ctx, run, p)});
 }
 // The way out: LOOK visits imagined of each system (rolls of its own, never the run's), the better one on average
@@ -1036,9 +1036,9 @@ function bestWay(ctx, run, p){ if(!p.path.length) return 0; // EXMODES: the Wild
       const l = bestOf(ctx, y, answersOf(ctx, y), worth(ctx, y)); t += l ? Math.max(0, l.v) : 0; } return [t, i]; }).sort((a, z)=> z[0] - a[0] || a[1] - z[1])[0][1]; }
 // EXMODES: a bot on the Wilds' map. Random: any way; plain: the Campfire when hurt, no elite when hurt; good: the best next stop by STOP_W, warier when hurt; strong walks every way to
 // the boss in its head: what each stop adds to its army's worth (GAIN) and Health, the chance to live through each fight (NEED: the worth at which one is won half the time;
-// both measured, tools/rogue/wilds.js), PUSH how much a point of worth is worth beyond this act, HEAL a point of Health back after each win, and takes the first step of the best.
+// both measured, tools/rogue/wilds.js), PUSH how much a point of worth is worth beyond this act, HEAL a point of Health back after each win, ROLL its rerolls at a Peddler, and takes the first step of the best.
 const STOP_W = {fight: 0.35, elite: 0.95, peddler: 0.3, lab: 0.35, forge: 0.5, altar: 0.4, temple: 0.45, event: 0.3, camp: 0.25, boss: 0}, HIT = {fight: 0.12, elite: 0.18, boss: 0.2};
-const WAY = {PUSH: 0.15, HEAL: 0.03, GAIN: {fight: 0.3, elite: 0.9, peddler: 0, lab: 0.4, forge: 0.4, altar: 0.42, temple: 0.53, event: 0.2, camp: 0.15, boss: 0}, NEED: {fight: [2, 5.6, 9], elite: [3.3, 7.9, 10.7], boss: [5, 8.4, 12.6]}};
+const WAY = {PUSH: 0.15, HEAL: 0.03, ROLL: 8, GAIN: {fight: 0.3, elite: 0.9, peddler: 0, lab: 0.4, forge: 0.4, altar: 0.42, temple: 0.53, event: 0.2, camp: 0.15, boss: 0}, NEED: {fight: [2, 5.6, 9], elite: [3.3, 7.9, 10.7], boss: [5, 8.4, 12.6]}};
 const stopWorth = (run, k, h)=> k === 'camp' ? Math.max(STOP_W.camp, 3 * Math.min(1 - h, W.REST)) : k === 'peddler' ? 0.05 * Math.min(12, run.shells) : (STOP_W[k] || 0) - (HIT[k] ? 2.4 * Math.max(0, 0.75 - h) : 0);
 function wildWay(ctx, run, skill, r){ const o = reachable(run), h = run.hp / run.maxHp, any = ()=> o[Math.floor(r() * o.length)].lane; if(o.length < 2) return o[0].lane;
   if(skill < 1) return any(); if(skill < 2){ const c = h < 0.5 && o.find(x=> x.kind === 'camp'), safe = o.filter(x=> h > 0.6 || x.kind !== 'elite'); return c ? c.lane : safe.length ? safe[Math.floor(r() * safe.length)].lane : any(); }
