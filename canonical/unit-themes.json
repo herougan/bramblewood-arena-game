@@ -11986,7 +11986,7 @@
    "rarity": "common",
    "biomes": [
     "reef-ocean",
-    "caves"
+    "coast"
    ],
    "family": "crustacean",
    "sub": "Crustacean",
@@ -12027,12 +12027,12 @@
     "home": [],
     "fights": {
      "mb": 5,
-     "mg": 8
+     "mg": 5
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Ocean; fights mostly on caves",
+    "biome": "type Ocean; fights mostly on coast",
     "family": "species Crustacean",
     "faction": "default"
    }
@@ -13972,6 +13972,7 @@
      "mh": 1,
      "mtr": 14,
      "mn": 5,
+     "mg": 2,
      "mx": 2
     }
    },
@@ -20827,7 +20828,7 @@
      "m5"
     ],
     "fights": {
-     "m5": 2
+     "m5": 1
     }
    },
    "source": "map",
@@ -33936,7 +33937,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m5": 3,
+     "m5": 4,
      "m23": 9,
      "m24": 2,
      "mcm": 1
@@ -36041,7 +36042,7 @@
      "mtp": 1,
      "mjd": 3,
      "mi": 1,
-     "mg": 17
+     "mg": 18
     }
    },
    "source": "pack",
@@ -58850,7 +58851,7 @@
    "rarity": "uncommon",
    "biomes": [
     "reef-ocean",
-    "caves"
+    "coast"
    ],
    "family": "crustacean",
    "sub": "Crustacean",

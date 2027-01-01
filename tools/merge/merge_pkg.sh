@@ -59,6 +59,7 @@ fi
 # 2026-12-18 (SHRINK4): a branch cut before the flip can bring a data-URI art back; this turns it into art/cards/<id>.png (a no-op when none)
 python3 tools/card_art.py --migrate || { echo "card_art --migrate FAILED"; exit 4; }
 node tools/merge/prune_ui_lang.js
+node tools/unit_themes.js >/dev/null # 2027-01-01: canonical/unit-themes.json follows the cards (stale after two merges today)
 python3 assemble_arena.py >/dev/null && mv bramblewood-arena.html index.html || { echo "BUILD FAILED"; exit 3; }
 for f in lang/*.json lang/ui/*.json canonical/*.json; do python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$f" || { echo "BAD JSON $f"; exit 4; }; done
 node -e "const c=require('./canonical/cards.json');const seen={},dup=[];for(const x of c){for(const k of ['id','numericId']){if(x[k]==null)continue;const key=k+':'+x[k];if(seen[key])dup.push(key);seen[key]=1}}if(dup.length){console.log('DUPLICATE card ids: '+dup.join(', '));process.exit(5)}" || exit 5
