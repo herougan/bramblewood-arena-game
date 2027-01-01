@@ -666,7 +666,7 @@ function liveRoundSend(m, before, events, over){
   let s = ''; try{ s = JSON.stringify({n: m.round, events, over: !!over, after: {players: m.players, coinPid: null}}); }catch(e){ return; } if(s.length + before.length > LIVE_ROUND_MAX) return;
   const p = JSON.parse(s); p.before = JSON.parse(before); try{ liveMatchSub.send({type:'broadcast', event:'round', payload: p}); }catch(e){} standsSend(m, 'blows', p); }
 function liveBound(v, k, d, list, num){
-  if(typeof v === 'number'){ const M = /uid|^(hp|maxHp|dmg|amount|total|atk|attack|health|round|left|until|shellUntil)$/i.test(k) ? 1e7 : num; return Number.isFinite(v) ? Math.max(-M, Math.min(M, v)) : 0; }
+  if(typeof v === 'number'){ const M = /uid|^(hp|maxHp|dmg|amount|total|atk|attack|health|round|left|until|shellUntil)$/i.test(k) ? 1e7 : /^(count|n|tokens|times|stack|cols|copies)$/.test(k) ? Math.min(99, num) : num; return Number.isFinite(v) ? Math.max(-M, Math.min(M, v)) : 0; }
   if(typeof v === 'string') return v.slice(0, 120); if(!v || typeof v !== 'object') return v; if(d > 8) return null;
   if(Array.isArray(v)) return v.slice(0, list).map(x=> liveBound(x, k, d + 1, list, num));
   const o = {}; Object.keys(v).slice(0, 400).forEach(q=>{ o[q] = liveBound(v[q], q, d + 1, list, num); }); return o; }

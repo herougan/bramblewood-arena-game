@@ -22,4 +22,4 @@ Taps counted from the code and the pages, from the village to the fight. Seconds
 - **Shared dungeon for guests:** the search asks for an account, though its channel needs none. Opening it is one condition (`gdFindTransport`), but it puts strangers without an account together: the owner's word first.
 - **"Add friend" after a fight by link**, for two players with accounts: needs no SQL (`send_friend_request` exists), needs the friend's code in the handshake.
 - **A friend who is away:** a push message would need an account and the phone's permission.
-- **Watching combat:** the second player of a live fight sees each round's result at once, not the blows (an old limit). The host could send the round's events with its board; the largest step left for live fights.
+- ~~Watching combat: the second player saw each round's result at once.~~ Done in MULTI2: the host sends the round's events, both screens play them.

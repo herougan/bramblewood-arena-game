@@ -21193,9 +21193,10 @@ function liveRoundHost(m){ return m.mode === 'liveRanked' && m.liveRole === 'hos
 function liveRoundSend(m, before, events, over){
   let s = ''; try{ s = JSON.stringify({n: m.round, events, over: !!over, after: {players: m.players, coinPid: null}}); }catch(e){ return; } if(s.length + before.length > LIVE_ROUND_MAX) return;
   const p = JSON.parse(s); p.before = JSON.parse(before); try{ liveMatchSub.send({type:'broadcast', event:'round', payload: p}); }catch(e){} standsSend(m, 'blows', p); }
-// Somebody else's value, kept small: lists of at most `list`, numbers of at most `num` (a unit's id, Health, damage and totals may be larger), texts of 120 letters, 8 deep
+// Somebody else's value, kept small: lists of at most `list`, numbers of at most `num` (a unit's id, Health, damage and totals may be larger, a count that effects draw one by one
+// is 99 at most), texts of 120 letters, 8 deep
 function liveBound(v, k, d, list, num){
-  if(typeof v === 'number'){ const M = /uid|^(hp|maxHp|dmg|amount|total|atk|attack|health|round|left|until|shellUntil)$/i.test(k) ? 1e7 : num; return Number.isFinite(v) ? Math.max(-M, Math.min(M, v)) : 0; }
+  if(typeof v === 'number'){ const M = /uid|^(hp|maxHp|dmg|amount|total|atk|attack|health|round|left|until|shellUntil)$/i.test(k) ? 1e7 : /^(count|n|tokens|times|stack|cols|copies)$/.test(k) ? Math.min(99, num) : num; return Number.isFinite(v) ? Math.max(-M, Math.min(M, v)) : 0; }
   if(typeof v === 'string') return v.slice(0, 120); if(!v || typeof v !== 'object') return v; if(d > 8) return null;
   if(Array.isArray(v)) return v.slice(0, list).map(x=> liveBound(x, k, d + 1, list, num));
   const o = {}; Object.keys(v).slice(0, 400).forEach(q=>{ o[q] = liveBound(v[q], q, d + 1, list, num); }); return o; }
@@ -21203,7 +21204,7 @@ function liveBound(v, k, d, list, num){
 function liveRoundEvents(list){
   const defs = getCardDefs(); if(!Array.isArray(list)) return [];
   return list.slice(0, LIVE_ROUND_EVENTS).map(ev=>{ if(!ev || typeof ev !== 'object' || Array.isArray(ev) || !/^[a-zA-Z0-9]{2,32}$/.test(ev.type) || ev.type === 'matchResult') return null;
-    const e = liveBound(ev, '', 0, 24, 99); Object.keys(e).forEach(k=>{ if(k[0] === '_') delete e[k]; });
+    const e = liveBound(ev, '', 0, 24, 9999); Object.keys(e).forEach(k=>{ if(k[0] === '_') delete e[k]; });
     return Object.keys(e).some(k=> /defId$/i.test(k) && e[k] != null && !Object.prototype.hasOwnProperty.call(defs, e[k])) ? null : e; }).filter(Boolean); }
 async function liveRoundIn(p){
   const m = matchState; if(!m || m.mode !== 'liveRanked' || m.liveRole !== 'peer' || m.over || m.resolving || m._peerRound || document.hidden || !p || !p.before || !p.after || !Number.isInteger(p.n) || p.n < (m.round || 1) || p.n > 999 || p.n <= (m._peerRoundN || 0)) return;

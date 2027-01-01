@@ -510,7 +510,7 @@ function liveBoardTake(m, snapshot){
 function liveRoundEvents(list){
   const defs = getCardDefs(); if(!Array.isArray(list)) return [];
   return list.slice(0, LIVE_ROUND_EVENTS).map(ev=>{ if(!ev || typeof ev !== 'object' || Array.isArray(ev) || !/^[a-zA-Z0-9]{2,32}$/.test(ev.type) || ev.type === 'matchResult') return null;
-    const e = liveBound(ev, '', 0, 24, 99); Object.keys(e).forEach(k=>{ if(k[0] === '_') delete e[k]; });
+    const e = liveBound(ev, '', 0, 24, 9999); Object.keys(e).forEach(k=>{ if(k[0] === '_') delete e[k]; });
     return Object.keys(e).some(k=> /defId$/i.test(k) && e[k] != null && !Object.prototype.hasOwnProperty.call(defs, e[k])) ? null : e; }).filter(Boolean); }
 function liveCanWrite(){ return !!(sbClient && cloudUserId && LiveData.available!==false); }
 function bwWhenLate(f, parts){ if(typeof bwLateIn !== 'function' || bwLateIn(parts)){ try{ f(); }catch(e){} } else setTimeout(()=> bwWhenLate(f, parts), 700); }
