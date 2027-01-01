@@ -2753,6 +2753,8 @@ Reduced motion and Effects None: the numbers, the battle log and the sounds stay
 - ✅ **Buff** (`statUp`, 0.45 s, by amount): replaces `SkillFX.espritAura` for a named buff, Esprit and Grit.
 - ✅ **Back from the dead** (`arise`, 0.5 s, its landing by Health): replaces `SkillFX.reviveRise`, and the portal for `spawn {kind:'revive'}`.
 - ✅ **Arrow** (`FX.H.arrowShot`): pixel arrow and bow, size by damage, the flight as one animation on the compositor.
+- ✅ **Stunned** (`stunPix`, 0.6 s, VFXRUN3b): the star of ART36's sheet (`.an36`), then three to five small ones; replaces `SkillFX.stunStars` for a stun (Stagger, Tipsy and Bludgeon keep it).
+- ✅ **Dodge** (`sidestep`, 0.47 s, VFXRUN3b): the step and the outline it leaves; `SkillFX.evasiveDodge` adds only its word (`word: true`).
 - Low: every other frame. Reduced motion and None: the numbers, the words and the sounds.
 
 ## Castle emotes (MULTI1, 2027-01-02)
