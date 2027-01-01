@@ -59948,7 +59948,7 @@ function labSkillFx(ev){
     // the blow lands (evadeImpactMs), not when the attacker begins its wind-up; the game's own "Miss" hop/float is skipped for it.
     case 'evaded': if((ev.reason === 'evasive' || ev.reason === 'swift' || ev.reason === 'canopy' /* + High Canopy's dodge (2026-10-16) */ || ev.reason === 'canopyCover' /* + Canopy Cover (EN5, 2026-10-24) */) && F.evasiveDodge){ const t = el(ev.targetUid); if(t){ t.dataset.sfxDodge = '1';
       const a = el(ev.attUid), fromLeft = a ? a.getBoundingClientRect().left < t.getBoundingClientRect().left : Math.random() < .5;
-      setTimeout(()=>{ const t2 = el(ev.targetUid) || t; F.evasiveDodge(t2, {fromLeft}); }, Math.max(0, evadeImpactMs(ev) - 90)); } }
+      setTimeout(()=>{ const t2 = el(ev.targetUid) || t, v3 = vrLook('sidestep', t2, {fromLeft}); F.evasiveDodge(t2, {fromLeft, word: !!v3}); }, Math.max(0, evadeImpactMs(ev) - 90)); } }
       // 2026-10-17 (user: "Quick effect should always play, even if the unit misses."): the Quick dash at the unit that dodged it
       { const a = el(ev.attUid), t = el(ev.targetUid); if(a && t && fxOf(ev.attDefId).quick && F.quickStrike && quickImpactMs(ev) != null) F.quickStrike(a, t); }
       break;
@@ -60341,7 +60341,7 @@ function eighthPassVfx(ev){
   if(ev.type === 'namedBuff' && !(ev.broodkeeper && window.FX && FX.V && FX.V.broodTend) && !v3Has() /* VFXRUN3: statChangeVfx */ /* 2026-12-09 (package VFXH): Broodmother's web replaces the shared aura */ && (ev.amount||0) + (ev.amount2||0) > 0 && (ev.amount > 0 || fxAtLeast('med'))){ const t = el(ev.targetUid); if(t) F.espritAura(t); } // 2026-11-18 (package FXAUD2): an HP-only buff (Armourer) skips the 29 ms aura at Effects Low
   if(ev.type === 'statusFx'){
     const t = el(ev.targetUid), self = el(ev.attUid), k = ev.kind;
-    if(STATUS_ORBIT[k] && t) F.stunStars(t, {glyph: STATUS_ORBIT[k]});
+    if(STATUS_ORBIT[k] && t && !((k === 'stun' || k === 'stunOnHit') && v3Has()) /* VFXRUN3: v3Stun */) F.stunStars(t, {glyph: STATUS_ORBIT[k]});
     else if(k === 'freeze' && t){ if(!ui31WasFrozen(ev, matchState && matchState.replayCards && matchState.replayCards[ev.targetUid], t) && !v3Has()) F.freezeEncase(t); } // UI31 (2026-11-07): a unit frozen again gets only the blue fade (the status handler)
     else if((k === 'sleep' || k === 'coffeeCrash') && t) F.sleepZzz(t);
     else if(k === 'paralyze' && t) F.paralyzeSpark(t);
@@ -62529,6 +62529,8 @@ function cd1StopMs(dmg, kill){ const d = dmg || 0; return (d >= 8 ? Math.min(150
 // VFXRUN1: one of FX.V's section 18 looks, or 0 (Effects None, reduced motion, a hidden tab, the late file not in yet): the caller then keeps the plain look
 function vrLook(k, el, o){ try{ const V = window.FX && FX.V; return el && V && V[k] && !document.hidden && fxAtLeast('low') && !reducedMotion() ? V[k](el, Object.assign({level: fxLevel(), speed: vfx7Speed()}, o)) : 0; }catch(e){ return 0; } }
 const v3Has = ()=> !!(window.FX && FX.V && FX.V.shieldPix); // VFXRUN3: its looks are in, the older soft ones step aside (they stay for the moment before the effect files have loaded)
+// stunned: the star and the card's own chip say it (the word plate lay over the wheeling stars and the next card)
+function v3Stun(ev, el){ SoundKit.stunTone(); if(!el || vrLook('stunPix', el, {n: ev.amount})) return; shakeEl(el); floatText(el, '💫 Stunned!', 'debuff'); }
 function v3Arise(el, c, lands){ return vrLook('arise', el, {lands, w: vrWeight(c && (c.maxHp || c.hp) || 0), ground: vrGround()}); }
 // 1 when the blow is a slam: a bigger number and the field's kick (the stop and the flash are every blow's: vrBlow)
 function cd1Slam(ev, el, kill){
@@ -63554,7 +63556,7 @@ function renderVfxForEvent(ev){
     // 2026-10-17 (user: "When there are no units on the opposing side, the other side's expose counters are removed - effect fades off."):
     // the badge goes, and FX.D.statusLook fades the crosshair out (it never just blinks off now).
     else if(ev.kind==='exposeFade'){ if(rc){ rc.exposed = 0; try{ updateCardStatusDisplay(ev.targetUid); }catch(e){} } }
-    else if(ev.kind==='stun'){ SoundKit.stunTone(); if(el){ shakeEl(el); floatText(el, '💫 Stunned!', 'debuff'); } if(rc) rc.stunned = true; }
+    else if(ev.kind==='stun'){ v3Stun(ev, el); if(rc) rc.stunned = true; }
     else if(ev.kind==='debuffAttack'){ SoundKit.curse(); statChangeVfx(ev.targetUid, -(ev.amount||0), -(ev.amount2||0)); }
     // addWait (2026-09-26, new basic action — the debuff-side counterpart to Reduce Wait):
     // reuses curse's tone (same "you've been afflicted" register as debuffAttack/stun above)
@@ -63581,7 +63583,7 @@ function renderVfxForEvent(ev){
       if(rc) rc.frozen = (rc.frozen||0) + 1; }
     else if(ev.kind==='sleep'){ SoundKit.sleepTone(); if(el) floatText(el, '💤 Asleep', 'debuff'); if(rc) rc.asleep = ev.left != null ? ev.left : (rc.asleep||0) + 1; } // ev.left: the capped Sleep stack (2026-10-18)
     else if(ev.kind==='paralyze'){ SoundKit.paralyzeBuzz(); if(el){ shakeEl(el); floatText(el, '⚡ Paralyzed', 'debuff'); } if(rc) rc.paralyzed = (rc.paralyzed||0) + 1; }
-    else if(ev.kind==='stunOnHit'){ SoundKit.stunTone(); if(el){ shakeEl(el); floatText(el, '💫 Stunned!', 'debuff'); } if(rc) rc.stunned = true; }
+    else if(ev.kind==='stunOnHit'){ v3Stun(ev, el); if(rc) rc.stunned = true; }
     // 10 more skills + 3 more statuses (2026-09-17 batch): Blind and Shock are duration-gated
     // like Frozen/Asleep/Paralyzed above (their own status-overlay+badge, ticked via rc);
     // Corrode is a passive stacking Attack drain, same envelope as Scar just above. Berserk and

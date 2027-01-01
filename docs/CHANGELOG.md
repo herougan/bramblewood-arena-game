@@ -20,6 +20,13 @@
 - **Refers to:** (a) Super Auto Pets (two of a kind become one), Slay the Spire (the walk on the map), Balatro (a number that lands) · (b) anticipation and follow-through (Disney), visibility of system status (Nielsen), goal gradient, peak-end rule.
 - **Code:** the EXANIM1 block in `bramblewood-expedition-ui.js` / `.css`; `tools/rogue/exfilm.js` plays both modes by taps and lists every cut. Test: `tests/exanim1-2027-01-02.js`. Design and the table against six games: `docs/design/exanim1-2027-01-02.md`. Decisions EXANIM1-1, -2.
 
+## 2027-01-02 Package VFXRUN3b: stunned, a dodge, and Health that was wrong
+- **Stunned:** a gold star drops on its head, flattens and hops off; small stars wheel over the picture, more for a longer stun. The word plate that hid the stars and lay on the next card is gone; Effects None and reduced motion keep it.
+- **A dodge reads as a miss.** The card ducks and is gone to the side; its dashed outline stays where the blow lands, with streaks and pixel leaves, and it hops back. "Evaded!" stays.
+- **Fixed:** a unit that comes back by Restless Dead (a rival's boon) showed 1 Health until the next redraw. It shows its full Health at once.
+- **Refers to:** (a) Hearthstone (things are solid: they drop, flatten, hop), Slay the Spire (a status stays on its owner) · (b) anticipation and staging (Disney's 12 principles): the empty place tells the miss; silhouette first. Read first: `docs/knowledge/combat-juice.md`.
+- **Code:** `stunPix`, `sidestep` in `bramblewood-fx-v.js` section 23; `v3Stun` in `arena_app.js`; `hp` on the engine's `revive` event. The star is PixelLab's (ART36), already owned. Tests: `tests/vfxrun3-2027-01-02.js`, `tests/df3-2026-10-24.js`. Pictures and costs: `docs/design/vfxrun3-log-2027-01-02.md`.
+
 ## 2027-01-02 Package OPEN1: you open the chest, and the prize shows what it is (owner 02:53 "Hows pack opening animations for cosmetics? Chest openings?")
 - **Players, chests:** a chest lands and waits for you. Tap once and it strains, twice and it cracks with light in the wood, a third time and it bursts; a better chest shakes harder. Left alone it opens by itself. Hold anywhere to open it at once. All chests: dungeons, map chests, cosmetic packs.
 - **Players, cosmetics:** each of the 27 kinds arrives its own way: a decoration drops on your portrait's head and he looks up, a board frame is nailed round a small board, a foil sweeps over your favourite card, an emote plays itself, a title is written on a ribbon. **Wear it** puts it on at once.
