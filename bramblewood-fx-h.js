@@ -580,13 +580,13 @@ M.arrowVariant = function(pa, fx){ pa = pa || {}; fx = fx || {};
 M.arrowShot = function(shooter, target, o){
   o = o || {}; const g = G(); if(!g || !shooter || !target || RM() || !target.isConnected) return false;
   const v = ARROW14[o.variant] ? o.variant : 'plain', draw = Math.max(60, o.draw == null ? 234 : o.draw), flight = Math.max(90, o.flight == null ? 380 : o.flight);
-  const S = centre(tileOf(shooter)), sz = Math.max(1, Math.min(1.5, S.w/80))*SHOT_K(o.dmg), T = aimOf(target), aim = {x:T.x + T.c.w*rnd(-.14, .14), y:T.y + T.c.h*rnd(-.16, -.02)}; // above the numbers
+  const S = centre(tileOf(shooter)), sz = Math.max(1, Math.min(1.5, S.w/80))*SHOT_K(o.dmg), T = aimOf(target), aim = {x:T.x + T.c.w*rnd(-.14, .14), y:T.y + T.c.h*(S.y > T.y ? rnd(-.2, -.1) : rnd(-.04, .06))}; // where its tail hides no number
   let ux = aim.x - S.x, uy = aim.y - S.y; { const L = Math.hypot(ux, uy) || 1; ux /= L; uy /= L; }
   let side = 0, held = false;
   if(o.twin){ const prev = FX14.twin.get(shooter); held = !!(prev && Date.now() - prev.t < 1600); side = held ? -prev.side : (Math.abs(ux) > .6 ? 0 : 1); FX14.twin.set(shooter, {t:Date.now(), side: side || 1}); }
   const s0 = o.plunge ? {x:aim.x + rnd(-36, 36) - ux*30, y:T.c.r.top - rnd(170, 230)} : {x:S.x + ux*Math.min(S.w, S.h)*.3, y:S.y + uy*Math.min(S.w, S.h)*.3};
   const pull = o.plunge ? 0 : 10, s1 = {x:s0.x - ux*pull, y:s0.y - uy*pull};
-  let end = {x:aim.x - ux*15*sz, y:aim.y - uy*15*sz};
+  let end = {x:aim.x - ux*6*sz, y:aim.y - uy*6*sz};
   if(o.miss){ end = {x:aim.x + ux*T.c.h*.7 + uy*T.c.w*.4, y:aim.y + uy*T.c.h*.7 - ux*T.c.w*.4}; }
   const dist = Math.hypot(end.x - s1.x, end.y - s1.y), lift = o.plunge ? 14 : Math.max(12, Math.min(90, dist*((o.archer ? .08 : .06) + .16*Math.abs(ux))))*(o.twin ? 1.4 : 1); // a level shot arcs up; a near-vertical one only bows a little to the side (the swell gives it height)
   const c = arcCtl(s1, end, lift, side || (o.plunge ? (ux >= 0 ? -1 : 1) : 0)), bump = o.plunge ? -.15 : .2*(1 - Math.min(1, Math.abs(ux)*1.4)) + .05;
@@ -624,7 +624,7 @@ M.arrowShot = function(shooter, target, o){
     else if(v === 'bleed'){ const e = bit('fxh-dot streak', '', p.x, p.y, {rotation:p.a, opacity:.7}); e.style.background = 'linear-gradient(90deg, rgba(220,30,50,0), rgba(230,40,60,.8))'; g.to(e, {opacity:0, scaleX:.4, duration:.22, onComplete:()=> kill(e)}); } });
   // 3) the impact (or the miss)
   const done = new Promise(res=> later(()=>{
-    const a = qa(from, c, end, 1); if(fly) fly.cancel(); g.set(ar, {x:end.x, y:end.y, rotation:a, scale:sz}); shaft.style.clipPath = 'inset(0 32% 0 0)'; // its head is in the target, or in the ground behind it
+    const a = qa(from, c, end, 1); if(fly) fly.cancel(); g.set(ar, {x:end.x, y:end.y, rotation:a, scale:sz}); shaft.style.clipPath = 'inset(0 44% 0 0)'; // its head is in the target, or in the ground behind it
     if(o.miss || !target.isConnected){ g.timeline({onComplete:()=>{ kill(...bits); res(); }}).to(ar, {keyframes:[{rotation:a + 9, duration:.05}, {rotation:a - 7, duration:.06}, {rotation:a + 4, duration:.07}, {rotation:a, duration:.08}]}).to(ar, {opacity:0, duration:.14}, .3);
       const d = bit('fxh-dust', '', end.x, end.y, {scale:.5, opacity:.8}); g.to(d, {scale:1.8, opacity:0, duration:.35, onComplete:()=> kill(d)}); return; }
     g.timeline({onComplete:()=>{ kill(...bits); res(); }}).to(ar, {keyframes:[{rotation:a + 6, duration:.05}, {rotation:a - 4, duration:.06}, {rotation:a + 2, duration:.07}, {rotation:a, duration:.08}]})

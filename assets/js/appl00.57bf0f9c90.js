@@ -3137,13 +3137,13 @@ function sixthPassVfx(ev){
   }
   if(ev.type==='statusFx' && ev.kind==='unitShield'){
     const rc = rcs[ev.targetUid]; if(rc) rc.shield = ev.total; try{ updateCardStatusDisplay(ev.targetUid); }catch(e){} try{ SoundKit.shieldTone(); }catch(e){}
-    const el = boardCardEl(ev.targetUid); if(el){ try{ floatText(el, '💠 +' + ev.amount, 'buff'); }catch(e){} if(!vrLook('shieldPix', el, {n: ev.amount})   && F && F.shieldUp) try{ F.shieldUp(el, {}); }catch(e){} }
+    const el = boardCardEl(ev.targetUid); if(el){ const v3 = vrLook('shieldPix', el, {n: ev.amount});   try{ v3 ? floatText(el, '+' + ev.amount, 'v3sh', {noIcon: true}) : floatText(el, '💠 +' + ev.amount, 'buff'); }catch(e){} if(!v3 && F && F.shieldUp) try{ F.shieldUp(el, {}); }catch(e){} }
   }
   if(ev.type==='shieldSoak'){
     vis4PatchShieldFx(); const am = animMs(), at = matchState.resolving ? am.windup + am.impactPad : 0;
     const rc = rcs[ev.uid]; if(rc) rc.shield = ev.left;
     setTimeout(()=>{ try{ updateCardStatusDisplay(ev.uid); }catch(e){}
-      const el = boardCardEl(ev.uid), v3 = vrLook('shieldPix', el, {how: ev.left ? 'hit' : 'break', n: ev.soaked}); if(el) try{ floatText(el, ev.left || v3 ? '💠 -' + ev.soaked : '💠 Shield breaks', 'debuff'); }catch(e){}
+      const el = boardCardEl(ev.uid), v3 = vrLook('shieldPix', el, {how: ev.left ? 'hit' : 'break', n: ev.soaked}); if(el) try{ if(v3) floatText(el, '-' + ev.soaked, 'v3sh', {noIcon: true}); else floatText(el, ev.left ? '💠 -' + ev.soaked : '💠 Shield breaks', 'debuff'); }catch(e){}
       try{ ev.left ? SoundKit.shield() : SoundKit.iceShatter(); }catch(e){} }, at);
   }
   if(ev.type==='electricity'){

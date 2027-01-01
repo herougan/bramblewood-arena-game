@@ -7891,9 +7891,9 @@ function statChangeVfx(uid, dAtk, dHp, quiet){
   if(rc){ if(dAtk) rc.atk = Math.max(0, (rc.atk||0) + dAtk); if(dHp > 0){ rc.hp += dHp; rc.maxHp += dHp; } else if(dHp < 0){ rc.maxHp = Math.max(1, rc.maxHp + dHp); rc.hp = Math.max(1, Math.min(rc.hp, rc.maxHp)); } }
   try{ updateCardAtkDisplay(uid); }catch(e){} try{ updateCardHpDisplay(uid); }catch(e){}
   const el = boardCardEl(uid); if(!el) return;
-  const fmt = n=> (n > 0 ? '+' : '−') + Math.abs(n), say = (n, ic)=>{ if(n) floatText(el, fmt(n) + ic, n > 0 ? 'gold stat-up' : 'debuff stat-down'); };
-  if(dAtk === dHp) say(dAtk, '⚔❤'); else { say(dAtk, '⚔'); if(!dAtk) say(dHp, '❤'); else if(dHp) setTimeout(()=>{ if(el.isConnected) say(dHp, '❤'); }, 260); }
-  if(!quiet) vrLook('statUp', el, {atk: dAtk, hp: dHp});
+  const v3 = quiet ? 0 : vrLook('statUp', el, {atk: dAtk, hp: dHp}), one = !dAtk || !dHp || dAtk === dHp;
+  const say = (n, ic)=>{ if(n && el.isConnected) floatText(el, (n > 0 ? '+' : '−') + Math.abs(n) + (v3 && one && n > 0 ? '' : ic), n > 0 ? 'gold stat-up' + (v3 ? ' v3up' : '') : 'debuff stat-down'); };
+  if(one) say(dAtk || dHp, dAtk === dHp ? '⚔❤' : dAtk ? '⚔' : '❤'); else { say(dAtk, '⚔'); setTimeout(()=> say(dHp, '❤'), 260); }
   if(dAtk) statPillPulse(uid, dAtk > 0 ? 'up' : 'down', 'atk');
   if(dHp) statPillPulse(uid, dHp > 0 ? 'up' : 'down', 'hp');
 }

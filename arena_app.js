@@ -59354,9 +59354,9 @@ function statChangeVfx(uid, dAtk, dHp, quiet){
   if(rc){ if(dAtk) rc.atk = Math.max(0, (rc.atk||0) + dAtk); if(dHp > 0){ rc.hp += dHp; rc.maxHp += dHp; } else if(dHp < 0){ rc.maxHp = Math.max(1, rc.maxHp + dHp); rc.hp = Math.max(1, Math.min(rc.hp, rc.maxHp)); } }
   try{ updateCardAtkDisplay(uid); }catch(e){} try{ updateCardHpDisplay(uid); }catch(e){}
   const el = boardCardEl(uid); if(!el) return;
-  const fmt = n=> (n > 0 ? '+' : '−') + Math.abs(n), say = (n, ic)=>{ if(n) floatText(el, fmt(n) + ic, n > 0 ? 'gold stat-up' : 'debuff stat-down'); };
-  if(dAtk === dHp) say(dAtk, '⚔❤'); else { say(dAtk, '⚔'); if(!dAtk) say(dHp, '❤'); else if(dHp) setTimeout(()=>{ if(el.isConnected) say(dHp, '❤'); }, 260); } // VFXRUN3: one number with its own sign ("⚔❤ +1 +1" ran under the next card)
-  if(!quiet) vrLook('statUp', el, {atk: dAtk, hp: dHp}); // a blade and a heart climb the picture; quiet: another look has the card
+  const v3 = quiet ? 0 : vrLook('statUp', el, {atk: dAtk, hp: dHp}), one = !dAtk || !dHp || dAtk === dHp; // 2027-01-02 (VFXRUN3): gold and red chevrons climb the picture; quiet: another look has the card
+  const say = (n, ic)=>{ if(n && el.isConnected) floatText(el, (n > 0 ? '+' : '−') + Math.abs(n) + (v3 && one && n > 0 ? '' : ic), n > 0 ? 'gold stat-up' + (v3 ? ' v3up' : '') : 'debuff stat-down'); }; // one number at a time ("⚔❤ +1 +1" ran under the next card)
+  if(one) say(dAtk || dHp, dAtk === dHp ? '⚔❤' : dAtk ? '⚔' : '❤'); else { say(dAtk, '⚔'); setTimeout(()=> say(dHp, '❤'), 260); }
   if(dAtk) statPillPulse(uid, dAtk > 0 ? 'up' : 'down', 'atk');
   if(dHp) statPillPulse(uid, dHp > 0 ? 'up' : 'down', 'hp');
 }
@@ -60031,14 +60031,14 @@ function sixthPassVfx(ev){
   }
   if(ev.type==='statusFx' && ev.kind==='unitShield'){
     const rc = rcs[ev.targetUid]; if(rc) rc.shield = ev.total; try{ updateCardStatusDisplay(ev.targetUid); }catch(e){} try{ SoundKit.shieldTone(); }catch(e){} // 2026-11-18 (FXAUD2): was silent
-    const el = boardCardEl(ev.targetUid); if(el){ try{ floatText(el, '💠 +' + ev.amount, 'buff'); }catch(e){} if(!vrLook('shieldPix', el, {n: ev.amount}) /* 2027-01-02 (VFXRUN3): a crest and plates inside the picture */ && F && F.shieldUp) try{ F.shieldUp(el, {}); }catch(e){} }
+    const el = boardCardEl(ev.targetUid); if(el){ const v3 = vrLook('shieldPix', el, {n: ev.amount}); /* 2027-01-02 (VFXRUN3): a crest and plates inside the picture, the number on the crest */ try{ v3 ? floatText(el, '+' + ev.amount, 'v3sh', {noIcon: true}) : floatText(el, '💠 +' + ev.amount, 'buff'); }catch(e){} if(!v3 && F && F.shieldUp) try{ F.shieldUp(el, {}); }catch(e){} }
   }
   if(ev.type==='shieldSoak'){
     // 2026-10-27 (package VIS4, K7): the number and the float wait for the blow (vis4PatchShieldFx above has the look wait too)
     vis4PatchShieldFx(); const am = animMs(), at = matchState.resolving ? am.windup + am.impactPad : 0;
     const rc = rcs[ev.uid]; if(rc) rc.shield = ev.left;
     setTimeout(()=>{ try{ updateCardStatusDisplay(ev.uid); }catch(e){}
-      const el = boardCardEl(ev.uid), v3 = vrLook('shieldPix', el, {how: ev.left ? 'hit' : 'break', n: ev.soaked}); if(el) try{ floatText(el, ev.left || v3 ? '💠 -' + ev.soaked : '💠 Shield breaks', 'debuff'); }catch(e){} // VFXRUN3: a break that is seen needs no words (they lay on the next card)
+      const el = boardCardEl(ev.uid), v3 = vrLook('shieldPix', el, {how: ev.left ? 'hit' : 'break', n: ev.soaked}); if(el) try{ if(v3) floatText(el, '-' + ev.soaked, 'v3sh', {noIcon: true}); else floatText(el, ev.left ? '💠 -' + ev.soaked : '💠 Shield breaks', 'debuff'); }catch(e){} // VFXRUN3: a break that is seen needs no words (they lay on the next card)
       try{ ev.left ? SoundKit.shield() : SoundKit.iceShatter(); }catch(e){} }, at); // 2026-11-19 (package VFX2): a unit's soak and break were silent (the castle's had these two)
   }
   // 2026-10-16 (user: "The chain lightning & electricity arced damage should come from that itself! And the damage should be lightning damage, not physical damage."): the 'electricity' event only notes the chain (attacker, the struck unit); the bolt is drawn by the arc's own hit (and the
