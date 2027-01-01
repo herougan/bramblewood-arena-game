@@ -1413,7 +1413,11 @@ M.onEvent = function(ev, env){
     const from = isMineSide(m, ev.from) ? 'mine' : 'theirs';
     if(mo.windFrom && mo.windFrom !== from && med){   } else if(med) M.windGust(bf, {from});
     mo.windFrom = from; break; }
-  case 'fieldSet': if(med) M.fieldSet(bf, {field:ev.field}); env.at(700, ()=> M.fieldLayer(document.getElementById('battlefieldEl'), ev.field)); break;
+  case 'fieldSet': { const V = root.FX && root.FX.V, calm = typeof reducedMotion === 'function' && reducedMotion();
+    { const S = root.SoundKit || (typeof SoundKit !== 'undefined' ? SoundKit : null), q = {frozen:'freezeChime', heatwave:'fireIgnite', rain:'rainPatter', fog:'puff'}[ev.field]; if(q) env.at(90, ()=>{ if(q === 'puff' && V && V.zoneCue) V.zoneCue(q); else if(S && typeof S[q] === 'function') S[q](); }); }
+    if(bf && V && V.fieldFront) env.at(70, ()=>{ const h = document.getElementById('battlefieldEl');   if(h && env.fxAtLeast('low') && !calm) V.fieldFront(h, {field:ev.field, up: !ev.side || isMineSide(m, ev.side), level: med ? 'high' : 'low'}); });
+    else if(med) M.fieldSet(bf, {field:ev.field}); }
+    env.at(700, ()=> M.fieldLayer(document.getElementById('battlefieldEl'), ev.field)); break;
   case 'fieldEnd': {
     if(med) M.fieldEnd(bf, {field:ev.field}); M.fieldLayer(bf, null);
     if(ev.back) env.at(900, ()=>{ if(med) M.baseReturns(document.getElementById('fieldCondCard')); M.fieldLayer(document.getElementById('battlefieldEl'), ev.back); });

@@ -2693,3 +2693,11 @@ Owner 2026-12-24 15:49 ("my favourite type of box opening is gilded chest. Excep
 - ✅ **Mini-boss** (`.is-mini`, 1.1 s): a smaller band and picture, the crown alone, its family's look at Low; no tremor.
 - ✅ **Met before in this visit** (`.is-short`, 0.6 s): the name, no sound. The Dragon Lair keeps its own card (3.5 s) the first time.
 - Low: no dust, no tremor. Reduced motion: the band and the lit picture stand still. None: nothing.
+
+## 2027-01-01 (package VFXRUN2): five more moments [small canvases stepped by transform]
+`bramblewood-fx-v.js` section 20 (`FX.V`). Lab: `manifest/vfxrun2.js`.
+- ✅ **Poison** (`poisonBite`, 0.44 s, in the card's `.ico` box): replaces `SkillFX.poisonCloud` and the bubble emojis in a fight.
+- ✅ **Healing** (`healWell`, 0.41 s, same box; three sizes): `SkillFX.healPlus` calls it; `SkillFX.heal` stands aside (`{plain:true}` plays the old ones).
+- ✅ **A field** (`fieldFront`, 0.56 s, behind the rows; `fieldGround`, a still picture while the field lasts): replaces `FX.B.fieldSet`'s washes; cues freezeChime, fireIgnite, rainPatter, puff.
+- ✅ **A leader** (`leaderRing`, 0.35 s; `crownHTML`; `leaderBow` on his row): replaces the soft rings, the flash and the ring in the middle of the field.
+- ✅ **Next turn** (`.vr2-sign`; `handWake`, 45 ms a card): the sign's 0.9 s are as before; a tap ends them.

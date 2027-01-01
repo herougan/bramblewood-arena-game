@@ -366,3 +366,4 @@ bossFace
 BOSS_MET
 BOSS_FORM_MS
 bossKicker
+leaderBow

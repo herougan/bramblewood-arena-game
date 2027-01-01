@@ -4770,10 +4770,10 @@
    "brief": "/tmp/briefs/common-0101b.md",
    "log": "docs/design/vfxrun2-log-2027-01-01.md",
    "status": "running",
-   "started": "2027-01-01T12:20:48",
-   "updated": "2027-01-01T12:20:48",
-   "last_log_line": "",
-   "review": ""
+   "started": "2027-01-01T14:57:49",
+   "updated": "2027-01-01T14:57:49",
+   "last_log_line": "- Seen, not built: Shield's words over the next card.",
+   "review": "SHIP"
   },
   {
    "id": "COLLECT1B",
@@ -4840,10 +4840,10 @@
    "brief": "/tmp/briefs/common-0101b.md",
    "log": "docs/art/art35-2027-01-01.md",
    "status": "running",
-   "started": "2027-01-01T13:33:35",
-   "updated": "2027-01-01T13:33:35",
-   "last_log_line": "",
-   "review": ""
+   "started": "2027-01-01T14:57:47",
+   "updated": "2027-01-01T14:57:47",
+   "last_log_line": "qa.py: prompts linted; `--type icon` is made for area tiles (see ART34 note). The wayside sprites and grounds have no qa type.",
+   "review": "SHIP"
   },
   {
    "id": "PLATFILES1",
