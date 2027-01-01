@@ -5021,9 +5021,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/notes1.md",
    "log": "docs/design/notes1-log-2027-01-01.md",
-   "status": "running",
+   "status": "done",
    "started": "2027-01-01T21:28:20",
-   "updated": "2027-01-01T21:28:20",
+   "updated": "2027-01-02T00:14:31",
    "last_log_line": "",
    "review": ""
   },
