@@ -5175,9 +5175,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/storyfx1.md",
    "log": "docs/design/storyfx1-log-2027-01-02.md",
-   "status": "queued",
-   "started": "",
-   "updated": "2027-01-02T02:51:04",
+   "status": "running",
+   "started": "2027-01-02T04:55:46",
+   "updated": "2027-01-02T04:55:46",
    "last_log_line": "",
    "review": ""
   },
