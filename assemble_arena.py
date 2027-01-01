@@ -55,7 +55,8 @@ ghosts_src += "\n" + open(SCRATCH + "bramblewood-ui-world.js", encoding="utf-8")
 # Its "#!" line is dropped; its command-line part only runs under node.
 _sc_src = open(SCRATCH + "tools/skill_costs.js", encoding="utf-8").read()
 ghosts_src += "\n" + (_sc_src.split("\n", 1)[1] if _sc_src.startswith("#!") else _sc_src)
-_story2_src = open(SCRATCH + "bramblewood-story2.js", encoding="utf-8").read()  # 2026-12-25 (package STORY2): the road's story beats, a file of their own fetched when one is due (ensureGroup('story2'))
+_story2_src = open(SCRATCH + "bramblewood-story2.js", encoding="utf-8").read() + "\n" + open(SCRATCH + "bramblewood-storyfx.js", encoding="utf-8").read()  # 2027-01-02 (STORYFX1): its living pictures come in the same file
+#  # 2026-12-25 (package STORY2): the road's story beats, a file of their own fetched when one is due (ensureGroup('story2'))
 app_src = open(SCRATCH + "arena_app.js", encoding="utf-8").read()
 # 2026-12-16 (package ROGUE3): the Expedition's run model (BramblewoodRogue, DOM-free) rides at the end of the app script: only the app's screens
 # call it, and the engine script sits at its 3.4 MB ceiling (tests/perf1205d). At the end, so the debug account bar stays the first statement.
@@ -850,7 +851,7 @@ if not INLINE:
     # 2027-01-01 (package SOUND3): the music's pieces and renderer, then the recorded sounds with their index: one group file, asked for after the first touch
     _ma, _mb = _app_text.index("// MUSIC2:BEGIN"), _app_text.index("// MUSIC2:END")
     _snd_bank = json.load(open(SCRATCH + "canonical/sound-bank.json", encoding="utf-8"))
-    for _sk in ("takes", "notes", "beds"): # beds: SOUND5, the places' loops
+    for _sk in ("takes", "notes", "beds", "story"): # story: STORYFX1 (tools/audio/build_story.py); beds: SOUND5, the places' loops
         _sf = ASSETS + "snd/" + _snd_bank[_sk]["file"]; _written.add(_sf)
         if not os.path.exists(_sf): raise SystemExit("SOUND3: %s is not there (python3 tools/audio/build_bank.py, build_beds.py)" % _sf)
         _snd_bank[_sk]["file"] += "?v=" + _snd_bank[_sk]["file"].split(".")[1]; _snd_bank[_sk].pop("sources", None)

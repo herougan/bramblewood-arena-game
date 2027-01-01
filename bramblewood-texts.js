@@ -6326,7 +6326,20 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.pk-again-b": "Start over",
   "ui.pk-hint-b": "Hint",
   "ui.pk-skip": "Skip: on with the story",
-  "ui.pk-aria": "The board. Arrow keys walk and push, Z takes a push back."
+  "ui.pk-aria": "The board. Arrow keys walk and push, Z takes a push back.",
+  "ui.sfx-comet": "Make a wish",
+  "ui.sfx-algae": "Stir the water",
+  "ui.sfx-flies": "Call the fireflies",
+  "ui.sfx-sand": "Wipe the dust away",
+  "ui.sfx-echo": "Call into the cave",
+  "ui.sfx-fire": "Feed the fire",
+  "ui.sfx-soup": "Stir the soup",
+  "ui.sfx-lantern": "Swing the lantern",
+  "ui.sfx-quake": "Stamp your foot",
+  "ui.sfx-build": "Let the beam go",
+  "ui.sfx-bridge": "Lay a plank",
+  "ui.sfx-dry": "Squeeze the cloud",
+  "ui.sfx-rain": "Tip the leaf"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 // 2026-12-31 (package OPT15): the built page starts with the texts a start names; the others come with the late files ("words", tools/build/pieces.py words). Asked for one before that, it is read there and then.

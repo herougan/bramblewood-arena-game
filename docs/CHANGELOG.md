@@ -1,3 +1,13 @@
+## 2027-01-02 Package STORYFX1: the story has pictures you can touch (owner 02:43: "if deserved, I want a good nice effect ... to make our story from 0-40+ interactive and entertaining")
+- **Eighteen of the story's 21 talks (Maps 3 to 49) play in a living picture**, each with its sound and one thing to touch. It turns on the line that is about it.
+- **Big talks, behind the speakers:** fireflies that come to your finger, then fly off in a line, the way the river went (7); a night sea whose waves light up, and you draw in them (14); a lantern in the snow, and the wind sweeps the river's dry bed bare (21); a sandstorm you wipe off the old painting (28); a call that goes round the cave until old bones answer (35); the lie both sides paid for, fed to the fire, and both banners fall (42); a comet to wish on, over a river that climbs its hill (49).
+- **Small talks, in a strip over the line:** a cloud to squeeze over a dry river, a bridge that two camps lay toward each other, a wall that gets its beams, rain that stops, an earthquake when you stamp, a pot that boils over.
+- **Never in the way:** a tap anywhere else turns the page, a drag never does, Skip and Esc as before. On a phone the whole picture stands above the speakers. Effects None or reduced motion: a still picture; its toy still answers. Settings, Story scenes still shortens or stops the talks.
+- **Again:** Codex, Maps, "Story so far" plays each one with its picture.
+- **Sound:** 34 short recordings (hammers, a saw, ropes, a fire, crickets, surf, a quake), 496 KB, fetched when the first picture opens. All CC0, in CREDITS.md.
+- **Refers to:** (a) Night in the Woods, things in a small scene answer a poke · (b) juice (Jonasson and Purho), staging (Disney).
+- **Code:** `bramblewood-storyfx.js` (in the story's own lazy file), `fx:` on each beat of `bramblewood-story2.js`, `opts.fx` of `StoryUI.stage`, `tools/audio/story.json` + `build_story.py`. Test: `tests/storyfx1-2027-01-02.js`. The table of every beat: `docs/design/storyfx1/plan.md`. Decisions STORYFX1-1, -2. No line, rule, number or reward changed.
+
 ## 2027-01-02 Package EXANIM1: both Expedition modes move, and the Wilds can be finished (owner 02:53: "We need anims for those modes as well!")
 - **Fixed, the Wilds:** the boss at the end of an act could not be entered from the map, so no run could pass Act 1. Live since 01-01 (EXMODES). It opens now, by mouse and by touch, in all three acts.
 - **Two cards merge:** they run into each other and one comes out, with its new numbers.

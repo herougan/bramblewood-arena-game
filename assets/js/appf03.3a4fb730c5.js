@@ -717,6 +717,7 @@ function playDialogue(id, opts){
       while(dock.children.length > dialogueMaxLines()) dock.firstElementChild.remove();
       const st = window.StoryUI ? StoryUI.line(b, line, {id, sp, script}) : null;
       if(!st && hasGsap()) gsap.from(b, {x: -40, opacity: 0, duration: .35, ease: 'power3.out'});
+      if(opts.onLine) try{ opts.onLine(i, document.getElementById('dialogueDock')); }catch(e){}
       if(!st) try{ fxHook('dialogueLine', b, line, id); }catch(e){}
       let next = i+1;
       if(line.options){

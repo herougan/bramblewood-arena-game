@@ -61,6 +61,7 @@ fxbatches += '\n' + open(f'{ROOT}/bramblewood-ui-places.js', encoding='utf-8').r
 # 2026-11-13 (package UIFX3): + bramblewood-ui-story.js (window.StoryUI, the dialogue scene staging and the bubble pop), as the game bundles it;
 # manifest/story.js plays its scenes ("Story (UIFX3)").
 fxbatches += '\n' + open(f'{ROOT}/bramblewood-ui-story.js', encoding='utf-8').read()
+fxbatches += '\n' + open(f'{ROOT}/bramblewood-storyfx.js', encoding='utf-8').read()  # 2027-01-02 (STORYFX1): the story's living pictures; manifest/storyfx1.js
 # 2026-11-12 (package FX8): + bramblewood-cinematic.js (window.BramblewoodCinematic), the "Cinematic (FX8)" group (manifest/cine.js).
 fxbatches += '\n' + open(f'{ROOT}/bramblewood-cinematic.js', encoding='utf-8').read()
 fxideas2 = open(f'{LAB}/fxlab-ideas2.js', encoding='utf-8').read()
@@ -86,6 +87,8 @@ import base64 as _b64
 _uri = lambda rel: 'data:image/png;base64,' + _b64.b64encode(open(f'{ROOT}/{rel}', 'rb').read()).decode()
 _stage_art = {k: {'cut': True, 'src': _uri(f'art/portraits/{k}.png'), 'dim': _uri(f'art/portraits/{k}-dim.png')} for k in ('shieldback', 'traveller')}
 _stage_art['heron'] = {'cut': False, 'src': _uri('art/npc/heron.png')}
+_sfbg = {k: _uri(f'art/{p}.png') for k, p in dict({x: 'tentative/bg-' + x for x in 'm8 msf mt m3 mbk mbs my mb m4 mkf md'.split()}, m24='battlefields/m24').items()}  # 2027-01-02 (STORYFX1): the scenes' pictures inline, 340 KB
+manifests = '<script>window.STORYFX_BG = ' + json.dumps(_sfbg) + ';</script>\n' + manifests
 manifests = '<script>window.STORY_STAGE_ART = ' + json.dumps(_stage_art) + ';</script>\n' + manifests
 inventory_js, sk40_js, fixtures_js, fxcore, fxcatalogue, fxbatches, unitfx, fxwar, raidjs, fxlab2, fxbuilt, fxideas, fxideas2 = map(_scr, [inventory_js, sk40_js, fixtures_js, fxcore, fxcatalogue, fxbatches, unitfx, fxwar, raidjs, fxlab2, fxbuilt, fxideas, fxideas2])
 C=lambda k,v='plain': cards[k][v]
