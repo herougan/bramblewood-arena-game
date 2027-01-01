@@ -996,24 +996,33 @@
     ],
     "27-7": [
      "homeArmor"
+    ],
+    "27-2": [
+     "homeArmor",
+     "homeTithe"
+    ],
+    "27-6": [
+     "homeArmor",
+     "homeMend"
     ]
    },
    "palette": [
     "awayChill",
     "homeTithe",
     "homeNightRaid",
-    "homeArmor"
+    "homeArmor",
+    "homeMend"
    ],
    "from": {
     "27-5": "fk2m-t-r4",
-    "27-6": "fk2m-t-r4",
+    "27-6": "fun1",
     "27-1": "balroad17",
-    "27-2": "fk2m-t-r4",
+    "27-2": "fun1",
     "27-3": "balroad17",
     "27-4": "fk2m-t-r5",
     "27-7": "balroad17"
    },
-   "reason": "Too easy (+25.6): awayChill + homeTithe on 32-2 / 32-5 / 32-6 (the fights over 90%), homeTithe on 32-1, homeNightRaid on 32-4; none on 32-3 / 32-7 (the proposal pair crushed 32-3, 63 -> 27). Gap -> +10.6; 32-5 / 32-6 stay above band (66 / 81). 2026-12-31 (BALROAD17): re-placed against the rebuilt reference decks (docs/balance/balroad17/p2-picks.json)."
+   "reason": "Too easy (+25.6): awayChill + homeTithe on 32-2 / 32-5 / 32-6 (the fights over 90%), homeTithe on 32-1, homeNightRaid on 32-4; none on 32-3 / 32-7 (the proposal pair crushed 32-3, 63 -> 27). Gap -> +10.6; 32-5 / 32-6 stay above band (66 / 81). 2026-12-31 (BALROAD17): re-placed against the rebuilt reference decks (docs/balance/balroad17/p2-picks.json). 2027-01-01 (FUN1): 32-2 and 32-6 swap kinds so the decks built for fun win more at the same reference rate (docs/balance/fun1/kinds1, kinds2)."
   },
   {
    "map": 33,
