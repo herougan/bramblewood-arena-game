@@ -38670,7 +38670,7 @@ function cd1BossTheme(node){
 function cd1BossLife(card, ms){
   let gone = false; const skip = ()=> end(true);
   const end = fast=>{ if(gone) return; gone = true; document.removeEventListener('pointerdown', skip, true);
-    if(fast && card.animate && !reducedMotion()){ const a = card.animate([{opacity:0, transform:'translateX(10%)'}], {duration:180, easing:'ease-in', fill:'forwards'}); a.onfinish = a.oncancel = ()=> card.remove(); setTimeout(()=> card.remove(), 800); }
+    if(fast && card.animate && !reducedMotion()){ const a = card.animate([{opacity:0, transform:'translateX(10%)'}], {duration:180, easing:'ease-in', fill:'forwards'}); a.onfinish = a.oncancel = ()=> card.remove(); setTimeout(()=> card.remove(), 220); } // 2027-01-01 (BOSSIN): was 800: on a slow phone the slide's end comes late, the banner went with it
     else card.remove(); };
   document.addEventListener('pointerdown', skip, true); setTimeout(()=> end(false), ms);
   return end;
