@@ -150,6 +150,71 @@ _Generated from `decisions.json` (2027-01-01). The hub has a searchable, filtera
 
 ## Decided
 
+**FORGE3-1. The Forge is not tinted by time of day** · Decide · UI · asked 2027-01-01 · decided a
+- The evening and night tint lay over the Forge and muddied the anvil's glow and the buttons. The Forge is indoors, so it keeps its own light. Other pages, the Nest too, are tinted as before.
+  - a) no tint in the Forge
+  - b) tint it like the others
+- **Default:** a) no tint in the Forge
+- **Outcome:** Applied.
+
+**FORGE3-2. One gold button, before the extras** · Decide · UI · asked 2027-01-01 · decided a
+- Card chosen: the card, the numbers before and after, the gold button. Copies, level pips and the level table moved under it. 'Show the cards I can temper' stays, no longer gold.
+  - a) as built
+  - b) copies above the button, as before
+- **Default:** a) as built
+- **Outcome:** Applied.
+
+**DEITY1-1. One rule for the holy ones** · Decide · Lore · asked 2027-01-01 · decided a
+- A holy one is an animal and keeps to that animal's height. Spirits keep a place, angels carry word (wings), gods keep a kind. Each has one thin gold ring. No real deity's name or emblem. The Ecclesia builds upward and mostly misses them.
+  - a) as written
+  - b) another rule
+- **Default:** a) as written
+- **Outcome:** Applied (--best).
+
+**DEITY1-2. The Monkey Angel has leaf wings** · Decide · Lore · asked 2027-01-01 · decided a
+- Leaf wings, as in the Gemini mood picture, sit apart from the other angels. A feathered, leaping picture is kept as the other choice.
+  - a) leaf wings
+  - b) feathered
+- **Default:** a) leaf wings
+- **Outcome:** Applied (--best).
+
+**NOTES1-1. Revenge** · Decide · Rules · asked 2027-01-01 · decided a
+- When it dies, it strikes its killer once with its own Attack. No killer (Poison, the weather): the enemy facing it. Its own Poison or Pierce counts, nothing strikes back, and it never hits the bramble. On the War Panther, a plain card until now (Map 17).
+  - a) as done
+  - b) it also hits the bramble when nobody faces it
+- **Default:** a
+
+**NOTES1-2. On Ally Struck: nurse the one that was hit** · Decide · Rules · asked 2027-01-01 · decided a
+- A new trigger: another of your creatures is hit and lives. With Nurse it heals that creature, not a random one. At most 2 times a round, so a row of nurses cannot make a wall. On the Ringed Seal (Map 22).
+  - a) 2 times a round
+  - b) once a round
+  - c) no limit
+- **Default:** a
+
+**NOTES1-3. Nursing with Berries** · Decide · Rules · asked 2027-01-01 · decided a
+- The nurse brings Berries. Each heal uses one and heals 2 more; then it nurses as usual. Spending is easier to see than 'heals more while it holds some'. Foraging refills it. On the Nectar Vintner (Map 11).
+  - a) spends one a heal
+  - b) heals more while it holds any
+- **Default:** a
+
+**NOTES1-4. Delivery of Berries** · Decide · Rules · asked 2027-01-01 · decided a
+- When it is Ready, your most hurt creature eats the Berries: 1 Health each, so 3 Berries heal 3 as everywhere. Nobody hurt: it holds them until somebody is. On the Bear Cub (Map 12), which had no skill.
+  - a) as done
+  - b) the Berries go to a creature that gathers them
+- **Default:** a
+
+**NOTES1-5. Group nurse: 'Nursing 1 - all'** · Decide · Rules · asked 2027-01-01 · decided a
+- Not a new skill: Nursing with 'all' heals every hurt ally, with a small number. On the Chuckwalla Waterbearer (Map 19), whose gourd goes round the tribe. The tanky nurse is a card too: the Woodland Caribou has Guardian and Nursing (Map 21).
+  - a) as done
+  - b) a name of its own
+- **Default:** a
+
+**NOTES1-6. An Injury that may kill its own card** · Decide · Rules · asked 2027-01-01 · decided a
+- 'Injury 4 - deadly': it takes the damage even if it dies of it. Its skills on arrival are lost, its skills on death go off. The card says deadly, shows a skull, and 0 Health in the hand. On the Supernova Jelly, a booster card: you play it for its Nova.
+  - a) as done
+  - b) a name of its own, such as Sacrifice
+- **Default:** a
+
 **VILLAGE2D-1. Which village sign speaks** · Decide · UI · asked 2027-01-01 · decided a
 - Only the first place waiting to open says 'Open the ...' (or, if none waits, the next plot says what it needs). A second waiting place shows just its name and opens on a tap.
   - a) as done
@@ -13431,9 +13496,3 @@ Package SK2b (owner 23:43: "I want to make resources really a strategic move. No
 - **Three tiers, each paid with the one below** (all On Turn Start × Gain, while Ready): Milling N gives N Lumber free; Quarry N pays 1 Lumber for N Stone; Smelter N pays 2 Lumber + 2 Stone for 1 Metal, up to N times. The ratios are parameters (SK2_DEFAULTS). The Petrified Tree stays the expensive no-input Stone source.
 - **A trigger can have a price** (t.pay, Lumber / Stone / Metal / Uranium): it goes off only if its player holds all of it, and pays after every other gate, so a fizzle costs nothing. A conversion is paid whole or not at all; can't pay, nothing happens. Units pay in the upkeep's order, so a Quarry acting first can feed a Smelter the same turn.
 - **Smelter, not Forge-works** (Claude's call): the Forge is already the card-upgrade screen.
-
-## Stated rules · 
-
-
-## Stated rules · 
-

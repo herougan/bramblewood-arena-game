@@ -1422,9 +1422,11 @@
     "cost": 2,
     "wait": 3,
     "attack": 5,
-    "health": 18,
+    "health": 17,
     "flavor": "Camouflage stripes that were never really necessary \u2014 it\u2019s simply faster than being seen.",
-    "effects": {},
+    "effects": {
+      "revenge": true
+    },
     "locked": true,
     "archetypes": [
       "Cat"
@@ -1442,7 +1444,7 @@
       "tier": 2,
       "map": "mr"
     },
-    "creatorNote": "2026-10-19 (card pass, package CB): source: 13-3 Antler Grove (skirmish, The Redwood Deep) (it fights there; 4 fight(s) field it). 2026-10-19 retune (v5 L/10): was 7/20 (well under: 2A+H+S 59.8% -> 66.8% of N 57.66). 2026-10-19 halve (BF5): was 8/22. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 4/10. 2026-10-21 human pass I (owner's hub skill costs): 5/18 -> 5/16. 2026-10-22 BF8 (Bounty off, Tide light bonus off, Blinding priced, Purblind x0.7): 5/16 -> 5/17. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 5/17 -> 5/19. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 5/19 (cap-1 use 0.99 of N under 2A + H, 1.02 under 3A + H, now 0.99). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 5/18 -> 5/18 (Level 10 7/22 -> 7/22); use L1 96% L3 92% L10 95%. 2026-12-31 (BALROAD18): placed on Map 17 (Savanna Reaches)'s list (BALROAD18-3).",
+    "creatorNote": "2026-10-19 (card pass, package CB): source: 13-3 Antler Grove (skirmish, The Redwood Deep) (it fights there; 4 fight(s) field it). 2026-10-19 retune (v5 L/10): was 7/20 (well under: 2A+H+S 59.8% -> 66.8% of N 57.66). 2026-10-19 halve (BF5): was 8/22. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 4/10. 2026-10-21 human pass I (owner's hub skill costs): 5/18 -> 5/16. 2026-10-22 BF8 (Bounty off, Tide light bonus off, Blinding priced, Purblind x0.7): 5/16 -> 5/17. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 5/17 -> 5/19. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 5/19 (cap-1 use 0.99 of N under 2A + H, 1.02 under 3A + H, now 0.99). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 5/18 -> 5/18 (Level 10 7/22 -> 7/22); use L1 96% L3 92% L10 95%. 2026-12-31 (BALROAD18): placed on Map 17 (Savanna Reaches)'s list (BALROAD18-3). 2027-01-01 (NOTES1, owner 21:25): Revenge: a big plain cat that goes down fighting; was 5/18 {}.",
     "levelBonus": {
       "2": {
         "health": 1
@@ -3783,7 +3785,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 8,
+    "health": 5,
     "flavor": "All paws and no plan. The plan arrives in a year or two.",
     "locked": true,
     "archetypes": [
@@ -3797,7 +3799,7 @@
     ],
     "animal": "bear",
     "art": "art/cards/bear-cub.png",
-    "creatorNote": "2026-10-16: rarity rare -> uncommon (placement and rarity). 2026-10-19 (card pass, package CB): source: 20-7 The Blessed Avatar (elite, The Sundered Peak) (it fights there; 9 fight(s) field it). 2026-10-19 retune (v5 L/10): was 2/8 (well under: 2A+H+S 44.5% -> 66.7% of N 26.97). 2026-10-19 halve (BF5): was 3/12. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/6. 2026-10-23 (package EN, owner EV-6: \"They will be the only NOT-evomax cards with Fodder. Treat all baby-like cards like this. Oh, and they only gain this at lvl1.\"): Stem (Fodder) from Level 1 (levelSkills 1). 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/11 -> 2/12. 2026-10-24 (package EN8) (owner 21:20 #7: \"since evomax is only in play in 20-40, don't introduce stem first\"): Fodder (Stem from Level 1) removed; first obtainable on Map 14. 2026-10-28 BAL7 M1 re-balance (contribution 8.0, +9.0 vs its band): 2/12 -> 2/9. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 2/9 (cap-1 use 0.99 of N under 2A + H, 1.01 under 3A + H, now 0.95). 2026-11-02 BAL9 rewards: the skirmish-exclusive reward of mr:13-1 (was fawn-scout: first listed on mh (Map 12), not mr); a new card of that map, picked at random (seeded) inside the fight's rare cap 2026-11-18 (DATAFIX): source pack m11 tier 3 -> map mr 13-1 (reward slots moved to cards new on their map, rarities at the list's cap; rewards-pass, bal9 JJ12). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/8 -> 2/8 (Level 10 2/13 -> 3/10); use L0 80% L1 80% L3 75% L10 81%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/8 -> 3/8 (Level 10 3/10 -> 4/10); use L0 80% L1 80% L3 75% L10 81% -> L0 97% L1 97% L3 91% L10 94%. 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): undefined",
+    "creatorNote": "2026-10-16: rarity rare -> uncommon (placement and rarity). 2026-10-19 (card pass, package CB): source: 20-7 The Blessed Avatar (elite, The Sundered Peak) (it fights there; 9 fight(s) field it). 2026-10-19 retune (v5 L/10): was 2/8 (well under: 2A+H+S 44.5% -> 66.7% of N 26.97). 2026-10-19 halve (BF5): was 3/12. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/6. 2026-10-23 (package EN, owner EV-6: \"They will be the only NOT-evomax cards with Fodder. Treat all baby-like cards like this. Oh, and they only gain this at lvl1.\"): Stem (Fodder) from Level 1 (levelSkills 1). 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/11 -> 2/12. 2026-10-24 (package EN8) (owner 21:20 #7: \"since evomax is only in play in 20-40, don't introduce stem first\"): Fodder (Stem from Level 1) removed; first obtainable on Map 14. 2026-10-28 BAL7 M1 re-balance (contribution 8.0, +9.0 vs its band): 2/12 -> 2/9. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 2/9 (cap-1 use 0.99 of N under 2A + H, 1.01 under 3A + H, now 0.95). 2026-11-02 BAL9 rewards: the skirmish-exclusive reward of mr:13-1 (was fawn-scout: first listed on mh (Map 12), not mr); a new card of that map, picked at random (seeded) inside the fight's rare cap 2026-11-18 (DATAFIX): source pack m11 tier 3 -> map mr 13-1 (reward slots moved to cards new on their map, rarities at the list's cap; rewards-pass, bal9 JJ12). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/8 -> 2/8 (Level 10 2/13 -> 3/10); use L0 80% L1 80% L3 75% L10 81%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/8 -> 3/8 (Level 10 3/10 -> 4/10); use L0 80% L1 80% L3 75% L10 81% -> L0 97% L1 97% L3 91% L10 94%. 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): undefined 2027-01-01 (NOTES1, owner 21:25): Delivery {Berries}: the cub was plain; bears bring berries; was 2/8 {}.",
     "source": {
       "kind": "map",
       "id": "mr",
@@ -3816,6 +3818,12 @@
       "10": {
         "attack": 1,
         "health": 1
+      }
+    },
+    "effects": {
+      "delivery": {
+        "v": 3,
+        "res": "berry"
       }
     }
   },
@@ -20620,7 +20628,10 @@
     "wait": 0,
     "effects": {
       "flying": true,
-      "nursing": 1
+      "nursing": {
+        "v": 1,
+        "berries": 2
+      }
     },
     "dmgType": "physical",
     "resist": [],
@@ -20630,7 +20641,7 @@
     "name": "Nectar Vintner",
     "icon": "\ud83d\udc26",
     "attack": 1,
-    "health": 4,
+    "health": 2,
     "rarity": "common",
     "species": [
       "Bird"
@@ -20649,7 +20660,7 @@
     "numericId": 398,
     "uuid": "bff591a8-720a-42e2-bef3-3fc1d36f6aa3",
     "art": "art/cards/nectar-vintner.png",
-    "creatorNote": "2026-10-19 halve (BF5): was 1/3. 2026-10-23 (package BL): Healing 1 replaces the old Bloom 1 heal (owner 11:23: \"Nectar Vincter - change to Heal.\"). 2026-10-31 SKILL2 re-fit: 2/1 -> 1/2, the skill re-pricing (BUDGET2-1) pushed it over (cap-1 use 0.83 of N before SKILL2, 1.05 with the new skill prices, now 0.83). 2026-12-01 (package FACTION2-build, owner 12-01 00:23; FACTION2-3 a): Map 2 of the faction track; Level 1 1/2 -> 1/5. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/5 -> 1/4 (Level 10 1/5 -> 1/4); use L1 84% L3 78% L10 71%. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): twin of clover-butterfly after the reshape (content12 CONTENT11-1: no identical lines): 1/4 -> 1/3, the Level 10 form kept; use L1 75% L3 70% L10 71%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 1/3 -> 1/4 (Level 10 1/4 -> 2/5); use L1 75% L3 70% L10 71% -> L1 84% L3 78% L10 97% (not the same line as clover-butterfly: printed Health -1, given back at Level 4). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 94% L3 87% L10 109%! -> L1 94% L3 87% L10 86%; 1/4 -> 1/4; levelBonus 4:0/1 7:0/0 10:1/0 -> 4:0/1 7:0/0 (skills and their levels kept).",
+    "creatorNote": "2026-10-19 halve (BF5): was 1/3. 2026-10-23 (package BL): Healing 1 replaces the old Bloom 1 heal (owner 11:23: \"Nectar Vincter - change to Heal.\"). 2026-10-31 SKILL2 re-fit: 2/1 -> 1/2, the skill re-pricing (BUDGET2-1) pushed it over (cap-1 use 0.83 of N before SKILL2, 1.05 with the new skill prices, now 0.83). 2026-12-01 (package FACTION2-build, owner 12-01 00:23; FACTION2-3 a): Map 2 of the faction track; Level 1 1/2 -> 1/5. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/5 -> 1/4 (Level 10 1/5 -> 1/4); use L1 84% L3 78% L10 71%. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): twin of clover-butterfly after the reshape (content12 CONTENT11-1: no identical lines): 1/4 -> 1/3, the Level 10 form kept; use L1 75% L3 70% L10 71%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 1/3 -> 1/4 (Level 10 1/4 -> 2/5); use L1 75% L3 70% L10 71% -> L1 84% L3 78% L10 97% (not the same line as clover-butterfly: printed Health -1, given back at Level 4). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 94% L3 87% L10 109%! -> L1 94% L3 87% L10 86%; 1/4 -> 1/4; levelBonus 4:0/1 7:0/0 10:1/0 -> 4:0/1 7:0/0 (skills and their levels kept). 2027-01-01 (NOTES1, owner 21:25): Nursing with Berries: it pours two strong rounds, then plain nectar; was 1/4 {\"flying\":true,\"nursing\":1}.",
     "levelBonus": {
       "4": {
         "health": 1
@@ -35967,15 +35978,19 @@
     "test": false,
     "uuid": "66be33bf-115f-5593-8243-07825bd8a14e",
     "wait": 1,
-    "attack": 2,
+    "attack": 1,
     "flavor": "It glows brighter and brighter, and then everything else glows too.",
-    "health": 8,
+    "health": 4,
     "locked": true,
     "rarity": "rare",
     "resist": [],
     "dmgType": "physical",
     "effects": {
-      "nova": 3
+      "injured": {
+        "v": 4,
+        "deadly": true
+      },
+      "nova": 5
     },
     "species": [
       "Cnidaria"
@@ -35990,7 +36005,7 @@
       "Ocean",
       "Elemental"
     ],
-    "creatorNote": "2026-10-16: one card for Nova, a skill that was on no card (\"Add 1 card for all our no-card skills\"). Art to come; not placed on any map (suggested: Map 45). 2026-10-18 (balance pass 2): 4/9 -> 3/8, Lumber 2 -> 1 (below its band (52-75%) at 2 Lumber whatever its stats; owner 2026-10-18: high Lumber shouldn't be normal; then 3/8 to land in its band; 32.5% -> 62.5% at 40 games). 2026-10-19 retune (v5 L/10): was 3/8 (well under: 2A+H+S 45.5% -> 68.3% of N 35.13). 2026-10-19 halve (BF5): was 5/12. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/6. 2026-10-21 human pass I (owner's hub skill costs): 4/9 -> 2/6. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 2/6 -> 2/7. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 2/7 -> 2/9. 2026-11-02 (package CONTENT8, owner 21:12, CONTENT7-1 / KK17): placed on the m7 list (Map 10); awaitingSource / unattainable cleared; source pack 2. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/9 -> 2/8 (Level 10 2/14 -> 3/11); use L1 80% L3 75% L10 85%.",
+    "creatorNote": "2026-10-16: one card for Nova, a skill that was on no card (\"Add 1 card for all our no-card skills\"). Art to come; not placed on any map (suggested: Map 45). 2026-10-18 (balance pass 2): 4/9 -> 3/8, Lumber 2 -> 1 (below its band (52-75%) at 2 Lumber whatever its stats; owner 2026-10-18: high Lumber shouldn't be normal; then 3/8 to land in its band; 32.5% -> 62.5% at 40 games). 2026-10-19 retune (v5 L/10): was 3/8 (well under: 2A+H+S 45.5% -> 68.3% of N 35.13). 2026-10-19 halve (BF5): was 5/12. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/6. 2026-10-21 human pass I (owner's hub skill costs): 4/9 -> 2/6. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 2/6 -> 2/7. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 2/7 -> 2/9. 2026-11-02 (package CONTENT8, owner 21:12, CONTENT7-1 / KK17): placed on the m7 list (Map 10); awaitingSource / unattainable cleared; source pack 2. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/9 -> 2/8 (Level 10 2/14 -> 3/11); use L1 80% L3 75% L10 85%. 2027-01-01 (NOTES1, owner 21:25): a Deadly Injury: played for its Nova; a booster card of Maps 14 to 20; was 2/8 {\"nova\":3}.",
     "devilryCost": 0,
     "mechanicLine": "none",
     "splashEffect": "none",
@@ -36006,13 +36021,14 @@
         "attack": 1
       },
       "7": {
-        "health": 1,
         "skills": {
-          "nova": 4
+          "nova": 6
         }
       },
       "10": {
-        "health": 2
+        "skills": {
+          "nova": 7
+        }
       }
     }
   },
@@ -43324,8 +43340,8 @@
     "icon": "\ud83e\uddad",
     "cost": 1,
     "wait": 1,
-    "attack": 4,
-    "health": 11,
+    "attack": 3,
+    "health": 9,
     "rarity": "common",
     "species": [
       "Pinniped"
@@ -43336,7 +43352,14 @@
       "Frost"
     ],
     "effects": {
-      "tide": true
+      "tide": true,
+      "triggers": [
+        {
+          "on": "onAllyStruck",
+          "do": "heal",
+          "amount": 2
+        }
+      ]
     },
     "flavor": "It scratches a breathing hole through the ice with its claws, and keeps it open all winter.",
     "dmgType": "physical",
@@ -43346,7 +43369,7 @@
     "test": false,
     "numericId": 1330,
     "uuid": "91c92a65-17e8-5d57-a3df-7fccf06db9a0",
-    "creatorNote": "2026-10-19 (package AN, owner 23:04: \"More thematic animals ... I'll pick and choose when balancing for a map\"): POOL candidate for mi (a pack card), not live until placed from Admin's Pool cards filter. The polar bear's seal, hidden in its snow lair: Tide, Invisible 2. Budget v3 at Level 1, Common, Wait 1, Lumber 1: N = 20 + 2 + 1 + 6 + 0.5 + 4 + 0.4 = 33.9; S = 3 (tide 1, invisible 2); 2A+H+S = 6 + 10 + 3 = 19 < 33.9 and A*H+S = 30 + 3 = 33 < (N/3)^2 = 127.69. Measured 56.7% over 120 games (tools/card_balance.js yardstick; Common band 35-60%). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9088) as the basic packs (pack pool 1: Hedgerow Pouch, Tidemire Chest, Highcrest Case). 2026-10-19 halve (BF5): was 3/10. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/3. 2026-10-21 human pass I (owner's hub skill costs): 1/6 -> 1/9. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 1/9 -> 1/11. 2026-11-18 (CARDPOW2, owner 11-17 23:41 overnight plan): 1/11 -> 1/12; budget fill 82% -> 87.7% at its level, power -34 (docs/balance/cardpow2-2026-11-18.md). 2026-11-24 (CARDS1, owner 2026-11-23 23:39 #11): resist [\"cold\"] removed (default none; not super relevant to the animal). 2026-12-02 (BIOAUDIT1): BIOAUDIT1 skill spread (owner 12-02 00:27 standing order): +harden 1, -offspring (was {\"tide\":true,\"offspring\":1}): Offspring has 4 in Run G, over the niche max of 3; levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/12 -> 2/8 (Level 10 2/17 -> 4/11); harden 1, L4 2 -> 2, L7 3; use L1 67% L3 63% L10 86%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/8 -> 3/11 (Level 10 4/11 -> 4/14); tide 1, L5 2, L7 5, L10 7 -> 1, L5 2, L7 3, L10 4 (range 1-4); use L1 67% L3 63% L10 86% -> L1 91% L3 89% L10 91%. 2026-12-12 (SKNEW1, TOKSK1, owner 12-12 01:24): Harden written as its On Hit kind ({when: hit}, every level), the rule it always had; a plain Harden gives its tokens every turn now. No change in play or price. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Harden premieres on Map 38 (effects {\"harden\": {\"v\": 2, \"when\": \"hit\"}, \"tide\": true} -> {\"tide\": true}). 2026-12-17 (BALROAD12, BALROAD11-4 a: a Maps 21-40 list card under 85% of N lifted by BUFF1's rule): 3/11 -> 4/11 (Level 10 4/14 -> 4/16); use L1 83% L3 81% L10 84% -> L1 95% L3 92% L10 91%.",
+    "creatorNote": "2026-10-19 (package AN, owner 23:04: \"More thematic animals ... I'll pick and choose when balancing for a map\"): POOL candidate for mi (a pack card), not live until placed from Admin's Pool cards filter. The polar bear's seal, hidden in its snow lair: Tide, Invisible 2. Budget v3 at Level 1, Common, Wait 1, Lumber 1: N = 20 + 2 + 1 + 6 + 0.5 + 4 + 0.4 = 33.9; S = 3 (tide 1, invisible 2); 2A+H+S = 6 + 10 + 3 = 19 < 33.9 and A*H+S = 30 + 3 = 33 < (N/3)^2 = 127.69. Measured 56.7% over 120 games (tools/card_balance.js yardstick; Common band 35-60%). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9088) as the basic packs (pack pool 1: Hedgerow Pouch, Tidemire Chest, Highcrest Case). 2026-10-19 halve (BF5): was 3/10. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/3. 2026-10-21 human pass I (owner's hub skill costs): 1/6 -> 1/9. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 1/9 -> 1/11. 2026-11-18 (CARDPOW2, owner 11-17 23:41 overnight plan): 1/11 -> 1/12; budget fill 82% -> 87.7% at its level, power -34 (docs/balance/cardpow2-2026-11-18.md). 2026-11-24 (CARDS1, owner 2026-11-23 23:39 #11): resist [\"cold\"] removed (default none; not super relevant to the animal). 2026-12-02 (BIOAUDIT1): BIOAUDIT1 skill spread (owner 12-02 00:27 standing order): +harden 1, -offspring (was {\"tide\":true,\"offspring\":1}): Offspring has 4 in Run G, over the niche max of 3; levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/12 -> 2/8 (Level 10 2/17 -> 4/11); harden 1, L4 2 -> 2, L7 3; use L1 67% L3 63% L10 86%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/8 -> 3/11 (Level 10 4/11 -> 4/14); tide 1, L5 2, L7 5, L10 7 -> 1, L5 2, L7 3, L10 4 (range 1-4); use L1 67% L3 63% L10 86% -> L1 91% L3 89% L10 91%. 2026-12-12 (SKNEW1, TOKSK1, owner 12-12 01:24): Harden written as its On Hit kind ({when: hit}, every level), the rule it always had; a plain Harden gives its tokens every turn now. No change in play or price. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Harden premieres on Map 38 (effects {\"harden\": {\"v\": 2, \"when\": \"hit\"}, \"tide\": true} -> {\"tide\": true}). 2026-12-17 (BALROAD12, BALROAD11-4 a: a Maps 21-40 list card under 85% of N lifted by BUFF1's rule): 3/11 -> 4/11 (Level 10 4/14 -> 4/16); use L1 83% L3 81% L10 84% -> L1 95% L3 92% L10 91%. 2027-01-01 (NOTES1, owner 21:25): On Ally Struck: it nurses whoever was hit; was 4/11 {\"tide\":true}.",
     "art": "art/cards/ringed-seal.png",
     "source": {
       "kind": "pack",
@@ -43385,7 +43408,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 15,
+    "health": 12,
     "rarity": "uncommon",
     "species": [
       "Cervid"
@@ -43396,7 +43419,8 @@
       "Deer"
     ],
     "effects": {
-      "guardian": true
+      "guardian": true,
+      "nursing": 1
     },
     "flavor": "Wide hooves for snow, a nose for lichen, and a herd that never stops walking.",
     "dmgType": "physical",
@@ -43406,7 +43430,7 @@
     "test": false,
     "numericId": 1321,
     "uuid": "77fb31a3-e01a-5f8c-9341-07a15fd15ad0",
-    "creatorNote": "2026-10-19 (package AN, owner 23:04: \"More thematic animals ... I'll pick and choose when balancing for a map\"): POOL candidate for mt (a skirmish-only reward), not live until placed from Admin's Pool cards filter. Snowshoe hooves and a herd that never stops: Mountain Climber, Frostbite 1. Budget v3 at Level 1, Uncommon, Wait 1, Lumber 1: N = 20 + 2 + 2 + 6 + 0.5 + 4 + 0.4 = 34.9; S = 2 (mountainClimber 1, frostbite 1); 2A+H+S = 8 + 9 + 2 = 19 < 34.9 and A*H+S = 36 + 2 = 38 < (N/3)^2 = 135.33. Measured 60.8% over 120 games (tools/card_balance.js yardstick; Uncommon band 45-68%). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9089) as the 16-3 reward: crosses with the elk. 2026-10-19 retune (v5 L/10): was 4/9 (well under: 2A+H+S 48.1% -> 66.8% of N 37.41). 2026-10-19 halve (BF5): was 6/12. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 3/5. 2026-10-21 human pass I (owner's hub skill costs): 4/10 -> 3/7. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 3/7 -> 3/8. 2026-11-24 (CARDS1, owner 2026-11-23 23:39 #11): resist [\"cold\"] removed (default none; not super relevant to the animal). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Sturdy, Momentum (was {\"sturdy\":true}); levelBonus re-fit (LVL10 generator). 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 3/8 -> 3/10 (Level 10 4/13 -> 4/15); use L1 82% L3 77% L10 85% -> L1 90% L3 95% L10 91%. 2026-12-05 (SKDIST3): Momentum (Map 22) leaves; Prepare (Map 21 premiere) beside Sturdy: the herd gets ready before the snow. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Sturdy and Prepare are on no list: Guardian instead (a herd rings its calves) (effects {\"prepare\": 1, \"sturdy\": true} -> {\"guardian\": true}). 2026-12-12 (SKMAP1-CARDS, card power): 3/10 -> 3/14 (into its rarity band (card power) inside the budget band). 2026-12-12 (SKMAP1-CARDS, card power): 3/14 -> 3/15 (into its rarity band (card power) inside the budget band).",
+    "creatorNote": "2026-10-19 (package AN, owner 23:04: \"More thematic animals ... I'll pick and choose when balancing for a map\"): POOL candidate for mt (a skirmish-only reward), not live until placed from Admin's Pool cards filter. Snowshoe hooves and a herd that never stops: Mountain Climber, Frostbite 1. Budget v3 at Level 1, Uncommon, Wait 1, Lumber 1: N = 20 + 2 + 2 + 6 + 0.5 + 4 + 0.4 = 34.9; S = 2 (mountainClimber 1, frostbite 1); 2A+H+S = 8 + 9 + 2 = 19 < 34.9 and A*H+S = 36 + 2 = 38 < (N/3)^2 = 135.33. Measured 60.8% over 120 games (tools/card_balance.js yardstick; Uncommon band 45-68%). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9089) as the 16-3 reward: crosses with the elk. 2026-10-19 retune (v5 L/10): was 4/9 (well under: 2A+H+S 48.1% -> 66.8% of N 37.41). 2026-10-19 halve (BF5): was 6/12. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 3/5. 2026-10-21 human pass I (owner's hub skill costs): 4/10 -> 3/7. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 3/7 -> 3/8. 2026-11-24 (CARDS1, owner 2026-11-23 23:39 #11): resist [\"cold\"] removed (default none; not super relevant to the animal). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Sturdy, Momentum (was {\"sturdy\":true}); levelBonus re-fit (LVL10 generator). 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 3/8 -> 3/10 (Level 10 4/13 -> 4/15); use L1 82% L3 77% L10 85% -> L1 90% L3 95% L10 91%. 2026-12-05 (SKDIST3): Momentum (Map 22) leaves; Prepare (Map 21 premiere) beside Sturdy: the herd gets ready before the snow. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Sturdy and Prepare are on no list: Guardian instead (a herd rings its calves) (effects {\"prepare\": 1, \"sturdy\": true} -> {\"guardian\": true}). 2026-12-12 (SKMAP1-CARDS, card power): 3/10 -> 3/14 (into its rarity band (card power) inside the budget band). 2026-12-12 (SKMAP1-CARDS, card power): 3/14 -> 3/15 (into its rarity band (card power) inside the budget band). 2027-01-01 (NOTES1, owner 21:25): the tanky nurse: Guardian and Nursing on one wall; was 3/15 {\"guardian\":true}.",
     "art": "art/cards/woodland-caribou.png",
     "source": {
       "kind": "map",
@@ -43418,10 +43442,13 @@
         "attack": 1
       },
       "7": {
-        "health": 3
+        "health": 1,
+        "skills": {
+          "nursing": 2
+        }
       },
       "10": {
-        "health": 2
+        "health": 3
       }
     }
   },
@@ -57784,8 +57811,8 @@
     "icon": "\ud83e\udd8e",
     "cost": 1,
     "wait": 1,
-    "attack": 2,
-    "health": 6,
+    "attack": 1,
+    "health": 5,
     "rarity": "common",
     "species": [
       "Reptile"
@@ -57798,7 +57825,10 @@
     ],
     "effects": {
       "dry": true,
-      "nursing": 1
+      "nursing": {
+        "v": 1,
+        "who": "all"
+      }
     },
     "levelBonus": {
       "3": {
@@ -57827,7 +57857,7 @@
       "tier": 3,
       "map": "md"
     },
-    "creatorNote": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): new card, the Singing Dunes' lizard tribe (owner 12-13 17:11); Dry carrier; level table from sand-cat. 2026-12-13 (SKMAP2-CARDS, card power): Dry + Nursing 1 2/8 read 39-44 (Uncommon band 45-68) at 99% of the budget: Dry + Guardian 2/9 (90%). Then Dry + Guardian read 32: Common, Dry + Nursing 1, 2/6 (95% of the budget; Dry is priced on its home map, idle in the card test).",
+    "creatorNote": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): new card, the Singing Dunes' lizard tribe (owner 12-13 17:11); Dry carrier; level table from sand-cat. 2026-12-13 (SKMAP2-CARDS, card power): Dry + Nursing 1 2/8 read 39-44 (Uncommon band 45-68) at 99% of the budget: Dry + Guardian 2/9 (90%). Then Dry + Guardian read 32: Common, Dry + Nursing 1, 2/6 (95% of the budget; Dry is priced on its home map, idle in the card test). 2027-01-01 (NOTES1, owner 21:25): Nursing for every hurt ally: its gourd goes round the whole tribe; was 2/6 {\"dry\":true,\"nursing\":1}.",
     "subfaction": "dune-chorus",
     "art": "art/cards/chuckwalla-waterbearer.png"
   },

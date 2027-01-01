@@ -2715,3 +2715,13 @@ Owner 2026-12-24 15:49 ("my favourite type of box opening is gilded chest. Excep
 - ✅ **Beat** (`idleBeat`, on the art inside `.ico`, 0.7 to 1.8 s): flick, hop, sniff, scuttle, slither, rustle, swell, creak, flap, look. One unit every 8 to 15 s.
 - ✅ **Clock** (`idlAlign`): breath in 10 steps a second (its keyframes), `.fly-body` and `.fly-shadow` in 30 (the effect's easing; Chromium 141 drops it and flies smoothly at 60), all on the same tenths.
 - Held while a round plays out or a card is held. Low, None, reduced motion, data saver: nothing.
+
+## 2027-01-01 (package NOTES1): last words and Berries [pixel sprites, stepped by transform]
+| Moment | Look | Sound | Code |
+|---|---|---|---|
+| ⚰️ Revenge | where the unit stood its blade rises, hangs for a breath, then comes down on the target in one stroke with two after-images; then the star, the flash and the number of any blow. 0.38 s to the hit | `lastBlow`: an inward breath, a blade, a low thump | `FX.V.lastBlow`, `n1RevengeVfx` (`arena_app.js`) |
+| 🫐 Nursing with Berries, Delivery {Berries} | the Berries fly from the helper to the hurt ally (one, or as many as the parcel holds, 5 at most), a heart rises | `berryMunch`, then the heal's own cue | `FX.V.berryEat` |
+| 🤕 On Ally Struck | the trigger's badge lights under the card, then the heal on the ally that was hit | `allyCall` | `EXFX_TRIG` |
+| 💀 A Deadly Injury | the red shard and the number, held for 0.7 s, then the fall | the Injury's thud | `delayForEvent` |
+
+Reduced motion and Effects None: the numbers, the battle log and the sounds stay, nothing flies. Refers to: (a) Hearthstone (a last word goes off from the place of the dead) · (b) Anticipation (Disney's twelve principles).

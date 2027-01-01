@@ -1,3 +1,15 @@
+## 2027-01-01 Package NOTES1: last words, Berries for the hurt, and a card that dies for you (the owner's skill notes of 21:25)
+- **Revenge.** When it dies, it strikes its killer one last time (no killer: the enemy facing it). Its blade rises where it stood and comes down once. War Panther, Map 17.
+- **On Ally Struck.** A new trigger: when another of your creatures is hit, it answers, 2 times a round. The Ringed Seal heals the one that was hit (Map 22).
+- **Berries for nurses and couriers.** Nursing with Berries uses one each time to heal 2 more (Nectar Vintner, Map 11). A Delivery of Berries feeds your most hurt ally (Bear Cub, Map 12).
+- **Nursing 1 - all:** heals every hurt ally (Chuckwalla Waterbearer, Map 19). **The tanky nurse:** the Woodland Caribou has Guardian and Nursing (Map 21).
+- **Injury - deadly.** A card that dies as you play it, for what it does when it dies. It says "deadly", wears a skull and shows 0 Health in your hand. Supernova Jelly, a booster card of Pack 3: 5 magic damage to every enemy.
+- **Fixed:** a card could misstate a skill you already knew. A Delivery of Pearls read "Lumber" until the Pearl was met too. A skill's details now show with the skill.
+- **The CPU** keeps a deadly card until its death is worth something, never blocks with it, and values the new nurses. It does not count Revenge as a reason to save for a slow card: that had made 17-5 Giraffe Vanguard 12 points easier.
+- **Numbers:** War Panther 5/18 to 5/17, Bear Cub 2/8 to 2/5, Nectar Vintner 1/4 to 1/2, Ringed Seal 4/11 to 3/9, Woodland Caribou 3/15 to 3/12, Chuckwalla Waterbearer 2/6 to 1/5, Supernova Jelly 2/8 to 1/4. Prices measured (200 fights each): Revenge 2.9, On Ally Struck with Nurse 2 5.5, Nursing for all +3.2, a nurse's Berry 1.3, Delivery {Berries x4} 4.0. The deadly Injury's price (8) is an estimate.
+- **Card matrix:** 0 failures. With the old cards on the new rules nothing changes at all; with the new cards 369 results move, all through these seven (golden file updated).
+- **Refers to:** (a) Hearthstone (a last word goes off from the place of the dead) · (b) Anticipation (Disney's twelve principles); error prevention (Nielsen): the card says it will die before you play it.
+- **Code:** the NOTES1 block in `bramblewood-engine.js`; `FX.V.lastBlow`; `tools/notes1_cards_2027_01_01.py`. Test: `tests/notes1-2027-01-01.js`. Design: `docs/design/notes1-2027-01-01.md`. Pictures: `docs/screens/notes1/`.
 ## 2027-01-01 Package FORGE3: the anvil lights when a card is chosen; the Nest says what is growing
 - **Players, Forge:** with no card the anvil is dark and asks "Pick a card". Choose one and it glows, with the card lying on it, the level ("Lv 1 → 2"), Attack and Health before and after, and one gold button with the price, above the fold at 390 and 360. A level that changes no number says when the next one does. Copies, level pips and the level table sit below the button.
 - **Players, Forge page:** the locked tab is readable, German and Tamil tab names no longer overlap, the Forge's own upgrade is one light line, and the time-of-day tint stays outdoors.

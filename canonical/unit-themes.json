@@ -2808,18 +2808,23 @@
    "animalGroup": "big cat",
    "subtype": null,
    "faction": "beasts",
-   "size": "large",
+   "size": "medium",
    "stage": 3,
    "firstMap": 17,
    "body": {
     "cost": 2,
     "wait": 3,
     "attack": 5,
-    "health": 18,
+    "health": 17,
     "dmg": "physical",
     "resist": []
    },
-   "skills": [],
+   "skills": [
+    [
+     "revenge",
+     null
+    ]
+   ],
    "types": [
     "Cat",
     "Felid"
@@ -5346,11 +5351,16 @@
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 8,
+    "health": 5,
     "dmg": "physical",
     "resist": []
    },
-   "skills": [],
+   "skills": [
+    [
+     "delivery",
+     "v 3, res berry"
+    ]
+   ],
    "types": [
     "Bear",
     "Ursid"
@@ -19785,7 +19795,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 1,
-    "health": 4,
+    "health": 2,
     "dmg": "physical",
     "resist": []
    },
@@ -19796,7 +19806,7 @@
     ],
     [
      "nursing",
-     1
+     "v 1, berries 2"
     ]
    ],
    "types": [
@@ -33021,21 +33031,25 @@
    "animalGroup": "jellyfish",
    "subtype": null,
    "faction": "wild",
-   "size": "small",
+   "size": "tiny",
    "stage": 1,
    "firstMap": 3,
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 2,
-    "health": 8,
+    "attack": 1,
+    "health": 4,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
+     "injured",
+     "v 4, deadly true"
+    ],
+    [
      "nova",
-     3
+     5
     ]
    ],
    "types": [
@@ -40248,14 +40262,14 @@
    "animalGroup": "seal",
    "subtype": null,
    "faction": "wild",
-   "size": "medium",
+   "size": "small",
    "stage": 4,
    "firstMap": 22,
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 4,
-    "health": 11,
+    "attack": 3,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
@@ -40263,6 +40277,10 @@
     [
      "tide",
      null
+    ],
+    [
+     "trigger",
+     "onAllyStruck→heal 2"
     ]
    ],
    "types": [
@@ -40309,7 +40327,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 15,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
@@ -40317,6 +40335,10 @@
     [
      "guardian",
      null
+    ],
+    [
+     "nursing",
+     1
     ]
    ],
    "types": [
@@ -52705,14 +52727,14 @@
    "animalGroup": "lizard",
    "subtype": null,
    "faction": "supporting-folk",
-   "size": "small",
+   "size": "tiny",
    "stage": 4,
    "firstMap": 19,
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 2,
-    "health": 6,
+    "attack": 1,
+    "health": 5,
     "dmg": "physical",
     "resist": []
    },
@@ -52723,7 +52745,7 @@
     ],
     [
      "nursing",
-     1
+     "v 1, who all"
     ]
    ],
    "types": [
@@ -59490,7 +59512,7 @@
    "animalGroup": "jellyfish",
    "subtype": null,
    "faction": "wild",
-   "size": "large",
+   "size": "medium",
    "stage": 4,
    "firstMap": 56,
    "body": {
@@ -59524,8 +59546,8 @@
     "wait": 1,
     "rarityStep": 2,
     "eff": {
-     "attack": 1.5,
-     "health": 2.25
+     "attack": 3,
+     "health": 4.5
     },
     "N": 34.17,
     "N2": 203.68,
@@ -59540,13 +59562,17 @@
      },
      "cost": 2,
      "wait": 2,
-     "attack": 4,
-     "health": 16
+     "attack": 2,
+     "health": 8
     },
     "baseSkills": [
      [
+      "injured",
+      "v 4, deadly true"
+     ],
+     [
       "nova",
-      3
+      5
      ]
     ],
     "map": "mj",
