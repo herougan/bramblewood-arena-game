@@ -12272,7 +12272,7 @@ function mcxMapBody(m, S){
   // the boss (? until beaten) and what opens the map
   const bn = m.nodes.slice().reverse().find(n=> /boss/.test(n.kind || '')), beaten = bn && pr.completed.includes(conquestNodeId(m.id, bn.key));
   const un = m.sub ? (mpMapById(m.parent) || {}).name : (m.unlockAfter ? (mpMapById(m.unlockAfter) || {}).name : (num ? (mainConquestMaps()[num - 1] || {}).name : ''));
-  const facts = (bn ? `<li><span>${escapeHtml(TX('ui.ui54-boss'))}</span><b>${beaten || adminModeEnabled ? `${bn.icon || '👑'} ${escapeHtml(bn.name || '')}` : '?'}</b></li>` : '') + (un ? `<li><span>${escapeHtml(TX('ui.ui54-opens', {name: un}))}</span></li>` : '');
+  const facts = (bn ? `<li><span>${escapeHtml(_t(bossWordOf(bn, m.id) || 'Boss'))}</span><b>${beaten || adminModeEnabled ? `${bn.icon || '👑'} ${escapeHtml(bn.name || '')}` : '?'}</b></li>` : '') + (un ? `<li><span>${escapeHtml(TX('ui.ui54-opens', {name: un}))}</span></li>` : '');
   if(facts) out.push(`<ul class="mx-facts">${facts}</ul>`);
   const subs = S.subs[m.id] || [];
   if(subs.length) out.push(`<h4 class="mx-h">${escapeHtml(TX('ui.ui54-sides'))}</h4><div class="mx-subs">${subs.map(s=> mcxScrollHTML(s, S, mcxOpen.has('m:' + s.id))).join('')}</div>`);
@@ -22457,7 +22457,7 @@ function openShowcasePicker(){
       const pick = (id, txt, on, title)=> `<button type="button" class="scp-pick ${on ? 'is-on' : ''}" data-scp-node="${escapeAttr(n.key)}" data-scp-id="${escapeAttr(id)}" aria-pressed="${on}" title="${escapeAttr(title)}">${txt}</button>`;
       return `<div class="scp-row" data-scp-row="${escapeAttr(n.key)}">
         <div class="scp-now">${cur && defs[cur] ? cardTileHTML(defs[cur], {extraClass:'scp-tile', inPlay:true}) : '<div class="scp-none">No cards</div>'}</div>
-        <div class="scp-main"><div class="scp-head"><b>${escapeHtml(n.icon || '⚔️')} ${escapeHtml(n.name)}</b><small>${escapeHtml(n.code || n.key)} · ${escapeHtml(KIND_LABEL[n.kind] || n.kind)} · ${chosen ? 'chosen' : 'auto'}</small></div>
+        <div class="scp-main"><div class="scp-head"><b>${escapeHtml(n.icon || '⚔️')} ${escapeHtml(n.name)}</b><small>${escapeHtml(n.code || n.key)} · ${escapeHtml(kindLabelOf(n))} · ${chosen ? 'chosen' : 'auto'}</small></div>
           <div class="scp-picks">${pick('', `✨ Auto${autoId && defs[autoId] ? ': ' + escapeHtml(defs[autoId].name) : ''}`, !chosen, 'Auto: the deck\'s strongest card')}${ids.map(id=> pick(id, `${escapeHtml(defs[id].icon || '')} ${escapeHtml(defs[id].name)}${n.deck[id] > 1 ? ` <small>×${n.deck[id]}</small>` : ''}`, id === chosen, defs[id].name)).join('')}</div></div></div>`; }).join('');
     ov.innerHTML = `<div class="modal showcase-picker" role="dialog" aria-label="Showcase cards">
       <div class="modal-head-row"><h2>🃏 Showcase cards</h2><button class="modal-close-btn" data-scp-close aria-label="Close">✕</button></div>
@@ -29511,6 +29511,15 @@ function runAmbush(map, nodeKey){
     .to(body, {scale:1.25, duration:.18, yoyo:true, repeat:1}, '+=0.05');
 }
 function roadEnderKind(i){ if(i === 0) return 'skirmish'; if(i < 5) return 'elite'; if(i % 20 === 0) return 'worldboss'; if(i >= 50 && i % 10 === 0) return 'finalboss'; if(i % 5 === 0) return 'boss'; return 'miniboss'; }
+// 2027-01-02 (package MAPLOOK1, owner 02:48 #1): a map's boss is named by the map's number wherever a player reads the kind. The node's kind (pay, energy, rules) stays. '' = the fight keeps its own kind's word.
+const BOSS_WORD_ICON = {'Mini-boss':'💢', 'Boss':'💀', 'Big boss':'👑', 'World Boss':'🌍'};
+function bossWordOf(node, mapId){
+  if(!node || !(node.ender || /^(boss|worldboss|finalboss)$/.test(node.kind || ''))) return '';
+  const m = CONQUEST_MAPS.find(x=> mapId ? x.id === mapId : x.nodes && x.nodes.includes(node)) || (node.mapId && CONQUEST_MAPS.find(x=> x.id === node.mapId));
+  const n = m && (!m.sub || node.kind === 'worldboss') ? mapNumberOf(m.id) : 0; // a side map's own fights keep their kind; Map 0 ends on an ordinary fight
+  return !n ? '' : n % 100 === 0 ? 'World Boss' : n % 20 === 0 ? 'Big boss' : n % 5 === 0 ? 'Boss' : 'Mini-boss';
+}
+function kindLabelOf(node, mapId){ const w = bossWordOf(node, mapId); return w ? BOSS_WORD_ICON[w] + ' ' + _t(w) : KIND_LABEL[node.kind] || node.kind || ''; }
 function applyRoadKinds(){
   const mains = CONQUEST_MAPS.filter(m=> !m.sub);
   mains.forEach((m, i)=>{ if(m.endless) return; /* 2026-11-30 (MAPORDER1-B): the endless maps in main slots keep their floors' kinds */ const nodes = (m.nodes||[]).filter(n=> n.ender || (n.kind !== 'tutorial' && !/raidboss|worldboss|megaraid|dungeon/.test(n.kind||''))); if(!nodes.length) return;
@@ -33591,9 +33600,9 @@ function mapBossHTML(map, progress, visibleFlags){
   const idx = map.nodes.indexOf(bn), ready = !!visibleFlags[idx], won = progress.completed.includes(conquestNodeId(map.id, bn.key));
   const lead = (()=>{ try{ return leadersShownFor(bn, map.id)[0] || null; }catch(e){ return null; } })(), d = lead && getCardDefs()[lead];
   const face = d && d.art ? cardIcoHTML(d, true) : `<span class="mb-emoji">${bn.icon || '👑'}</span>`;
-  const name = escapeHtml(bn.name || '');
+  const name = escapeHtml(bn.name || ''), word = bossWordOf(bn, map.id) || 'Boss';
   return `<section class="map-boss ${ready ? 'is-ready' : 'is-locked'}${won ? ' is-won' : ''}" id="mapBoss" data-boss="${escapeAttr(bn.key)}"${ready ? ` role="button" tabindex="0" aria-label="${escapeAttr(TX('ui.uiux1d-ready', {name: bn.name || ''}))}"` : ` role="img" aria-label="${escapeAttr(TX('ui.uiux1d-locked'))}"`}>
-    ${ready ? `<p class="mb-kicker">${escapeHtml(won ? TX('ui.nv-vs-boss') : TX('ui.nav6-boss'))}</p><b class="mb-name">${name}</b>` : ''}
+    ${ready ? `<p class="mb-kicker">${escapeHtml(won ? _t(word) : TX('ui.ml1-unlocked', {word: _t(word)}))}</p><b class="mb-name">${name}</b>` : ''}
     <div class="mb-face">${face}<span class="mb-eyes" aria-hidden="true"><i></i><i></i></span><span class="mb-mist" aria-hidden="true"><b class="ml"></b><b class="mr"></b></span></div>
     ${ready ? '' : `<p class="mb-sub">${escapeHtml(TX('ui.uiux1d-locked'))}</p>`}</section>`;
 }
@@ -33903,7 +33912,7 @@ function renderConquestSubTab(body){
         // through trail of nodes reads as a row of identical blank dots instead of still showing
         // which skirmish was which). Icon always shows now; ✓ layers on top as its own badge,
         // same spot/treatment as the locked 🔒 badge just above.
-        return `<button type="button" data-lkey="${node.key}" aria-label="${escapeAttr(node.name+' — '+KIND_LABEL[node.kind]+(done?', cleared':''))}" class="map-node kind-${node.kind} kind-base-${baseKind(node.kind)} ${node.secret ? 'is-secret' + (hiddenPopNow.has(node.key) ? ' secret-pop' : '') : ''} ${node.ambush ? 'is-ambush is-floating foe-' + (node.faction === 'hummingbirds' ? 'humming' : 'otter') + (ambushState().justPopped ? ' ambush-pop' : '') : ''} ${node.jumper ? 'is-jumper jumper-' + (node.entrance || 'meteor') : ''} ${flairLairNode(map, node) ? 'is-lair-final' : ''} ${done?'done':''}${done && node.tower ? ' is-free-replay' : '' /* 2026-10-18 (package Z): a cleared Spire floor, blue-grey */} ${node.key===conquestSelectedNodeKey?'selected':''}" style="${style}" data-nodekey="${node.key}">
+        return `<button type="button" data-lkey="${node.key}" aria-label="${escapeAttr(node.name+' — '+kindLabelOf(node, map.id)+(done?', cleared':''))}" class="map-node kind-${node.kind} kind-base-${baseKind(node.kind)} ${node.secret ? 'is-secret' + (hiddenPopNow.has(node.key) ? ' secret-pop' : '') : ''} ${node.ambush ? 'is-ambush is-floating foe-' + (node.faction === 'hummingbirds' ? 'humming' : 'otter') + (ambushState().justPopped ? ' ambush-pop' : '') : ''} ${node.jumper ? 'is-jumper jumper-' + (node.entrance || 'meteor') : ''} ${flairLairNode(map, node) ? 'is-lair-final' : ''} ${done?'done':''}${done && node.tower ? ' is-free-replay' : '' /* 2026-10-18 (package Z): a cleared Spire floor, blue-grey */} ${node.key===conquestSelectedNodeKey?'selected':''}" style="${style}" data-nodekey="${node.key}">
           ${mapStopFaceHTML(map, node, progress, done) /* 2026-12-18 (UIUX1-D) */}${vis3NodeFrameHTML(node) /* VIS3 (2026-10-26, V5): a boss's skull frame, an elite's mark */}${flairLairNode(map, node) ? flairLairNodeHTML() /* FLAIR1 (2026-10-28): the lair's last fight: a molten ring and a crown of flame */ : ''}${(()=>{ const sn = scaleNodeAt(map.id, node.key); if(!sn) return ''; const f = loadDialogueFlags(); if(f[scaleFlagKey(sn)]) return '<span class="map-node-scale is-found" title="You found the Dragon Scale here" aria-hidden="true">🐉</span>'; return scalesFound().length ? '<span class="map-node-scale" title="' + escapeAttr(TX('ui.rw-glint')) + '" aria-hidden="true"></span>' : ''; })()}${KIND_GLYPH[node.kind] ? `<span class="map-node-kind" title="${escapeAttr(KIND_LABEL[node.kind]||'')}" aria-hidden="true">${KIND_GLYPH[node.kind]}</span>` : ''}<span class="map-node-code" aria-hidden="true">${skirmishCode(map.id, node.key)}</span>${done && node.tower ? `<span class="map-node-free">${escapeHtml(TX('ui.tower-free-tag'))}</span>` : ''}${(()=>{ /* 2026-11-05 (package UI21, IDEA-EARLY-4): the fight's best rank (saved per fight in progress.ranks). 2026-11-05 22:24 (owner: "Do not put the rank beside the skirmish icon. ... make the background green the emblem instead ... but without the letters"): the cleared node's green fill takes the rank emblem's colours, no letter */ const br = done && !node.tower && progress.ranks && progress.ranks[conquestNodeId(map.id, node.key)]; return br ? `<span class="map-node-rankbg rank-${escapeAttr(br)}" title="${escapeAttr(br)}" aria-hidden="true"></span>` : ''; })()}
           ${trailOn ? `<span class="map-node-tag" aria-hidden="true">${escapeHtml(node.name || '')}</span>` : ''}
         </button>`;
@@ -34090,7 +34099,7 @@ pzCall('wayCourier', b.dataset.courier, map.id, b); }));
     // not fightable nodes and cost nothing.
     const towerFree = towerFloorCleared(node, progress), energyCost = towerFree || node.kind === 'tutorial' ? 0 : fightEnergyCost(map, node); // 2026-10-18 (package Z): a cleared Spire floor is free
     return `<div class="ctt-title"><span class="sk-code">${skirmishCode(map.id, node.key)}</span> ${node.icon} ${node.name}</div>
-      <div class="ctt-kind">${KIND_LABEL[node.kind]} · ${castleLineText(node.kind === 'tutorial' ? tutorialSummaryNode(node) : node)}${energyCost?` · ${energyCost}⚡`:''}${towerFree ? ` · ${escapeHtml(TX('ui.tower-free-tag'))}` : ''}</div>
+      <div class="ctt-kind">${kindLabelOf(node, map.id)} · ${castleLineText(node.kind === 'tutorial' ? tutorialSummaryNode(node) : node)}${energyCost?` · ${energyCost}⚡`:''}${towerFree ? ` · ${escapeHtml(TX('ui.tower-free-tag'))}` : ''}</div>
       ${node.flavor?`<div class="ctt-flavor">${node.flavor}</div>`:''}
       <div class="ctt-squad">${squad}</div>`;
   }
@@ -38672,7 +38681,7 @@ const BOSS_MET = new Set(), BOSS_FORM_MS = {mini:1100, short:600};
 function bossForm(node){ const m = typeof matchState !== 'undefined' && matchState, k = ((m && m.conquestNode && m.conquestNode.mapId) || '') + ':' + (node.key || node.name); if(BOSS_MET.has(k)) return 'short'; BOSS_MET.add(k); return node.kind === 'miniboss' ? 'mini' : ''; }
 // the face of the fight: its leader's picture, else its showcase card's; '' when there is none
 function bossFace(node){ try{ const defs = getCardDefs(), m = matchState, id = leadersShownFor(node, m && m.conquestNode && m.conquestNode.mapId)[0] || node.showcase; return (defs[id] && defs[id].art) || ''; }catch(e){ return ''; } }
-function bossKicker(node){ const s = (KIND_LABEL[node.kind] || 'Boss').replace(/^\S+\s/, ''); return typeof _t === 'function' ? _t(s) : s; }
+function bossKicker(node){ const m = typeof matchState !== 'undefined' && matchState, w = typeof bossWordOf === 'function' ? bossWordOf(node, m && m.conquestNode && m.conquestNode.mapId) : ''; const s = w || (KIND_LABEL[node.kind] || 'Boss').replace(/^\S+\s/, ''); return typeof _t === 'function' ? _t(s) : s; }
 // 2027-01-01 (BOSSIN2, owner 01-01 14:11): the art is fetched and decoded while the versus screen stands, and the picture is made only from a decoded one: never an empty black frame. Not in after 0.9 s more: the band comes without a picture
 const BOSS_ART = new Map();
 function bossArt(node){ const u = bossFace(node); if(!u) return Promise.resolve(null); let p = BOSS_ART.get(u); if(!p){ const im = new Image(); im.src = u; im.alt = ''; p = (im.decode ? im.decode() : new Promise((a, b)=>{ im.onload = a; im.onerror = b; })).then(()=>{ im._ready = true; return im; }, ()=>{ BOSS_ART.delete(u); return null; }); p.im = im; BOSS_ART.set(u, p); } return p; }
@@ -40776,7 +40785,7 @@ function showVersusOpener(map, node, myChar, enemyChar){
   const host = document.getElementById('view-play'); if(!host || !node) return;
   host.querySelectorAll('.vs-opener').forEach(e=> e.remove());
   const isBoss = /boss/.test(baseKind(node.kind||'')) || node.kind==='dungeon', isElite = baseKind(node.kind)==='elite';
-  const kindLabel = _t(isBoss ? 'Boss' : isElite ? 'Elite' : 'Skirmish');
+  const kindLabel = _t(bossWordOf(node, map && map.id) || (isBoss ? 'Boss' : isElite ? 'Elite' : 'Skirmish'));
   const deck = myDecks.find(d=> d.id===activeDeckId);
   const tauntLine = rivalTauntFor(map, node);
   const rivalPeople = node.people || peopleOfDeck(node.deck) || 'folk';
@@ -56365,7 +56374,7 @@ function rewardsPanelHTML(m){
   const mapBanners = newMaps.map(id=> res3MapBannerHTML(id, (m.unlockedFights||[]).filter(f=> f.mapId === id).length)).join('');
   const fightsShown = (m.unlockedFights||[]).filter(f=> !newMaps.includes(f.mapId));
   const fightRow = fightsShown.length && m.mode!=='tutorial' ? fightsShown.map(f=>{ const n = f.node; const e = n.kind === 'tutorial' ? 0 : fightEnergyCost(f.mapId, n);
-      return `<span class="rw-node kind-${n.kind}" tabindex="0" data-tip="${escapeAttr(TX('results.hp', {name: n.name, v2: KIND_LABEL[n.kind]||n.kind, hqHp: skirmishCastle(n).total, v4: e?` · ${e}⚡`:'', v5: n.flavor?'. '+n.flavor:''}))}"><span>${n.icon}</span></span>`; }).join('') : '';
+      return `<span class="rw-node kind-${n.kind}" tabindex="0" data-tip="${escapeAttr(TX('results.hp', {name: n.name, v2: kindLabelOf(n, f.mapId), hqHp: skirmishCastle(n).total, v4: e?` · ${e}⚡`:'', v5: n.flavor?'. '+n.flavor:''}))}"><span>${n.icon}</span></span>`; }).join('') : '';
   if(seen.length){
     const defs = getCardDefs(), tiles = seen.filter(id=> defs[id]).map(id=> ({key:id, name:defs[id].name, copy:'', html:`<div class="rw-card is-seen" data-tip="${escapeAttr(TX('results.now-in-your-codex', {v1: escapeAttr(defs[id].name)}))}">${cardTileHTML(defs[id], {inPlay:true, size:'compact' /* 2026-10-30 (CS-B) */})}<span class="rw-new" aria-hidden="true">${TX('results.new')}</span></div>`}));
     if(tiles.length) secs.push(`<div class="rw-sec rw-seen-cards"><div class="rw-head">${TX('results.new-cards-seen')}</div>${res3FanHTML(tiles, 'seen')}</div>`);
@@ -66426,7 +66435,7 @@ function fightSheetHTML(map, node, opts){
   const lead1 = opts.one ? (()=>{ const L = skirmishLeadersOf(node, map.id)[0]; return (L && sum.deck && sum.deck[L] && defs[L]) ? L : ids[0]; })() : null; // 2026-12-19 (UIUX1-D2): the docked sheet shows the one enemy card
   const cards = shown ? (opts.one ? [lead1].filter(Boolean) : ids).map(id=> `<span class="hv2-card" data-defid="${escapeAttr(id)}" data-shown-level="${edShownLevel(sum, id)}" aria-label="${escapeAttr(defs[id].name)}">${cardTileHTML(edEnemyShownDef(sum, id), {inPlay: true, size: 'compact'})}</span>`).join('') : '<span class="hv2-card hv2-back" aria-hidden="true">?</span>'.repeat(3) /* 2026-12-18 (UIUX1-C fix): hidden enemies are three face-down cards, not a padlock (Fight is open) */;
   const cost = (node.virtual || node.pro) ? 0 : fightEnergyCost(map, node), can = currentEnergy() >= cost;
-  return `<section class="hv2-sheet" aria-label="${escapeAttr(node.name || '')}"><p class="hv2-kicker">${escapeHtml(opts.kicker || TX(done ? 'ui.uiux1d-replay' : 'ui.uiux1c-next'))} · <b>${escapeHtml(node.icon || '')} ${escapeHtml(node.name || '')}</b></p>
+  return `<section class="hv2-sheet" aria-label="${escapeAttr(node.name || '')}"><p class="hv2-kicker">${escapeHtml(opts.kicker || TX(done ? 'ui.uiux1d-replay' : 'ui.uiux1c-next'))}${bossWordOf(node, map.id) ? ' · ' + escapeHtml(kindLabelOf(node, map.id)) : ''} · <b>${escapeHtml(node.icon || '')} ${escapeHtml(node.name || '')}</b></p>
     <div class="hv2-cards">${cards}</div>${node.flavor ? `<p class="hv2-flavor">${escapeHtml(node.flavor)}</p>` : ''}
     <div class="hv2-reward">${cnpRewardStripHTML(map.id, node, done, null)}</div>
     <button type="button" class="btn primary hv2-fight home-play home-tile" id="${escapeAttr(opts.id || 'homeFightBtn')}" data-energy-cost="${cost}"${can || opts.label ? '' : ' aria-disabled="true"'} aria-label="${escapeAttr((opts.label || _t(done ? 'Fight again' : 'Fight')) + ' · ' + (opts.sub || cost + '⚡'))}"><span>${escapeHtml(opts.label || _t(done ? 'Fight again' : 'Fight'))} ${opts.label ? '▶️' : '⚔️'}</span>${opts.sub ? `<small>${escapeHtml(opts.sub)}</small>` : ''}</button></section>`;

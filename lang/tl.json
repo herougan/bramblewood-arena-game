@@ -6235,7 +6235,6 @@
  "Poison Gland": "Glandula ng Lason",
  "Exploration": "Paggalugad",
  "New look: {name}": "Bagong itsura: {name}",
- "Boss unlocked": "Bukas na ang boss",
  "Delivery units drop off Lumber the round they come Ready, once. Spend it before the beavers do.": "Nag-iiwan ng Kahoy ang mga unit na may Padala sa round na naging Handa sila, minsan. Gastusin mo bago maunahan ng mga beaver.",
  "Wings everywhere, and plenty of them shoot. Arrows fly at Speed 0, after the swings.": "Pakpak kahit saan, at marami sa kanila ang pumapana. Lumilipad ang mga palaso sa Speed 0, pagkatapos ng mga atake.",
  "Weaknesses": "Mga kahinaan",
@@ -7872,5 +7871,9 @@
  "As it dies, {name} strikes {target} for {n}.": "Habang namamatay, hinampas ni {name} si {target}: {n}.",
  "{unit} dies of its Injury ({n}).": "Namatay si {unit} sa Sugat nito ({n}).",
  "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "Isang hampas gamit ang sariling Atake; bilang ang mga epekto nito sa tama, tulad ng Lason. Walang gaganti. Hindi nito tinatamaan ang bramble.",
- "Its Injury may kill it as you play it.": "Maaari itong mamatay sa sarili nitong Sugat kapag nilaro mo."
+ "Its Injury may kill it as you play it.": "Maaari itong mamatay sa sarili nitong Sugat kapag nilaro mo.",
+ "{word} unlocked": "Bukas na ang {word}",
+ "Big boss ahead. From round 2, Mirage hands each side a fresh 1/1 Illusion every round.": "May malaking boss sa unahan. Mula round 2, bibigyan ng Mirahe ang bawat panig ng bagong 1/1 na Ilusyon kada round.",
+ "A big boss under Ash Rain! From round 2 both brambles take 1 a round; day bonuses halve.": "Malaking boss sa ilalim ng Ulan ng Abo! Mula round 2, 1 ang tinatanggap ng parehong bramble kada round; nahahati ang bonus sa araw.",
+ "Big boss": "Malaking boss"
 }

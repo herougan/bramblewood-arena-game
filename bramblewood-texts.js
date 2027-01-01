@@ -4584,7 +4584,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.s1l-m19a": "The dunes sing, then swallow. From round 2, Quicksand takes units that end a round low.",
   "ui.s1l-m19e": "Pack Dry for the Widow Queen. Half fire damage, no Scorching, and its aim beats Sandstorm.",
   "ui.s1l-m20a": "Don't half-kill a camel. Below half Health, Rage doubles Attack, and it takes half damage.",
-  "ui.s1l-m20e": "World boss ahead. From round 2, Mirage hands each side a fresh 1/1 Illusion every round.",
+  "ui.s1l-m20e": "Big boss ahead. From round 2, Mirage hands each side a fresh 1/1 Illusion every round.",
   "ui.s1l-h1": "That's my road's end. My pack's too light for snow, and my boots know it.",
   "ui.s1l-h2": "Ahead, a cat in a starry hat. Won't haggle, but the directions are free.",
   "ui.s1l-h3": "Hello, walker! Starlight on the frost tonight. I walk the far roads, and you look ready.",
@@ -4628,7 +4628,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.s1l-m39a": "Malachite golems, geode scorpions! Petrify's attacks turn the target to stone for a round.",
   "ui.s1l-m39e": "Scorching II at the Yak King's: by day, 3 a side take 1 fire. [fire spirit: Ooh, cosy.]",
   "ui.s1l-m40a": "Apes the size of hills! Huge takes 2 slots, and your next turn's play too.",
-  "ui.s1l-m40e": "A world boss under Ash Rain! From round 2 both brambles take 1 a round; day bonuses halve.",
+  "ui.s1l-m40e": "A big boss under Ash Rain! From round 2 both brambles take 1 a round; day bonuses halve.",
   "ui.s1l-sgd": "Static bats in the depths. Electricity's hits arc to a unit beside the target. Spread out.",
   "ui.s1l-sdd": "Darkness is the coin down here. Inherent Darkness earns you some every upkeep while Ready.",
   "ui.s1l-smd": "Beetles spit Cinder here: fire at the foe facing it, every upkeep while Ready. Mind your fur.",
@@ -5052,7 +5052,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.ex-a-genesisSpark": "Genesis Spark",
   "ui.nav5-explore": "Exploration",
   "ui.dopa2-look": "New look: {name}",
-  "ui.nav6-boss": "Boss unlocked",
   "ui.sklong-emboldenHit": "Each hit it lands makes a random ally beside it Mighty for {n} round{s}: that ally deals double damage. More hits add rounds, up to 3.",
   "ui.sklong-enfeebleHit": "Each hit it lands makes the target Feeble for {n} round{s}: it deals half damage. More hits add rounds, up to 3. Cleanse removes it.",
   "ui.sklong-hardenHit": "Each hit it lands makes a random ally beside it Sturdy for {n} round{s}: that ally takes half damage. More hits add rounds, up to 3.",
@@ -6246,7 +6245,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.fg3-empty": "An empty nest",
   "ui.fg3-can": "You can put in: 🥚 {e} · 🌱 {y}",
   "ui.fg3-none": "Eggs come from the road, babies from fights.",
-  "ui.fg3-tier-gain": "Lv {n} and up to {rarity}"
+  "ui.fg3-tier-gain": "Lv {n} and up to {rarity}",
+  "ui.ml1-unlocked": "{word} unlocked"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 // 2026-12-31 (package OPT15): the built page starts with the texts a start names; the others come with the late files ("words", tools/build/pieces.py words). Asked for one before that, it is read there and then.

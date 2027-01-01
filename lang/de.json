@@ -6235,7 +6235,6 @@
  "Poison Gland": "Giftdrüse",
  "Exploration": "Erkundung",
  "New look: {name}": "Neuer Look: {name}",
- "Boss unlocked": "Boss freigeschaltet",
  "Delivery units drop off Lumber the round they come Ready, once. Spend it before the beavers do.": "Einheiten mit Lieferung bringen Holz in der Runde, in der sie bereit werden, einmal. Gib es aus, bevor die Biber es tun.",
  "Wings everywhere, and plenty of them shoot. Arrows fly at Speed 0, after the swings.": "Überall Flügel, und viele davon schießen. Pfeile fliegen mit Tempo 0, nach den Hieben.",
  "Weaknesses": "Schwächen",
@@ -7872,5 +7871,9 @@
  "As it dies, {name} strikes {target} for {n}.": "Sterbend schlägt {name} {target} für {n}.",
  "{unit} dies of its Injury ({n}).": "{unit} stirbt an ihrer Verletzung ({n}).",
  "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "Ein Schlag mit dem eigenen Angriff; eigene Treffer-Fähigkeiten wie Gift zählen. Nichts schlägt zurück. Den Dornbusch trifft sie nie.",
- "Its Injury may kill it as you play it.": "Ihre Verletzung kann sie beim Ausspielen töten."
+ "Its Injury may kill it as you play it.": "Ihre Verletzung kann sie beim Ausspielen töten.",
+ "{word} unlocked": "{word} freigeschaltet",
+ "Big boss ahead. From round 2, Mirage hands each side a fresh 1/1 Illusion every round.": "Ein großer Boss voraus. Ab Runde 2 gibt das Trugbild jeder Seite jede Runde eine frische 1/1-Illusion.",
+ "A big boss under Ash Rain! From round 2 both brambles take 1 a round; day bonuses halve.": "Ein großer Boss unter Ascheregen! Ab Runde 2 nehmen beide Dornbüsche pro Runde 1; Tagesboni halbieren sich.",
+ "Big boss": "Großer Boss"
 }

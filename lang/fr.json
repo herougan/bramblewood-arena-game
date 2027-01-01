@@ -6236,7 +6236,6 @@
  "Poison Gland": "Glande à poison",
  "Exploration": "Exploration",
  "New look: {name}": "Nouveau style : {name}",
- "Boss unlocked": "Boss débloqué",
  "Delivery units drop off Lumber the round they come Ready, once. Spend it before the beavers do.": "Les unités à Livraison déposent du Bois le tour où elles deviennent Prêtes, une fois. Dépensez-le avant les castors.",
  "Wings everywhere, and plenty of them shoot. Arrows fly at Speed 0, after the swings.": "Des ailes partout, et beaucoup tirent. Les flèches partent à Vitesse 0, après les frappes.",
  "Weaknesses": "Faiblesses",
@@ -7873,5 +7872,9 @@
  "As it dies, {name} strikes {target} for {n}.": "En mourant, {name} frappe {target} de {n}.",
  "{unit} dies of its Injury ({n}).": "{unit} meurt de sa Blessure ({n}).",
  "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "Un seul coup avec sa propre Attaque ; ses effets de frappe, comme Poison, comptent. Rien ne riposte. Elle ne touche jamais la ronce.",
- "Its Injury may kill it as you play it.": "Sa Blessure peut la tuer quand vous la jouez."
+ "Its Injury may kill it as you play it.": "Sa Blessure peut la tuer quand vous la jouez.",
+ "{word} unlocked": "{word} débloqué",
+ "Big boss ahead. From round 2, Mirage hands each side a fresh 1/1 Illusion every round.": "Un grand boss approche. Dès le tour 2, Mirage donne à chaque camp une nouvelle Illusion 1/1 à chaque tour.",
+ "A big boss under Ash Rain! From round 2 both brambles take 1 a round; day bonuses halve.": "Un grand boss sous la Pluie de cendres ! Dès le tour 2, les deux ronces subissent 1 par tour ; les bonus de jour sont divisés par deux.",
+ "Big boss": "Grand boss"
 }

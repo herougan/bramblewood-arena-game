@@ -6236,7 +6236,6 @@
  "Poison Gland": "Ghiandola velenifera",
  "Exploration": "Esplorazione",
  "New look: {name}": "Nuovo look: {name}",
- "Boss unlocked": "Boss sbloccato",
  "Delivery units drop off Lumber the round they come Ready, once. Spend it before the beavers do.": "Le unità con Consegna portano Legname nel turno in cui diventano Pronte, una volta. Spendilo prima dei castori.",
  "Wings everywhere, and plenty of them shoot. Arrows fly at Speed 0, after the swings.": "Ali ovunque, e molte tirano. Le frecce partono a Velocità 0, dopo i colpi.",
  "Weaknesses": "Debolezze",
@@ -7873,5 +7872,9 @@
  "As it dies, {name} strikes {target} for {n}.": "Morendo, {name} colpisce {target}: {n}.",
  "{unit} dies of its Injury ({n}).": "{unit} muore per la sua Ferita ({n}).",
  "One blow with its own Attack; its own skills on a hit, such as Poison, count. Nothing strikes back. It never hits the bramble.": "Un colpo con il proprio Attacco; contano i suoi effetti quando colpisce, come Veleno. Nulla risponde. Non colpisce mai il rovo.",
- "Its Injury may kill it as you play it.": "La sua Ferita può ucciderla quando la giochi."
+ "Its Injury may kill it as you play it.": "La sua Ferita può ucciderla quando la giochi.",
+ "{word} unlocked": "{word} sbloccato",
+ "Big boss ahead. From round 2, Mirage hands each side a fresh 1/1 Illusion every round.": "Un grande boss più avanti. Dal round 2, Miraggio dà a ogni lato una nuova Illusione 1/1 a ogni round.",
+ "A big boss under Ash Rain! From round 2 both brambles take 1 a round; day bonuses halve.": "Un grande boss sotto Pioggia di cenere! Dal round 2 entrambi i rovi subiscono 1 a round; i bonus diurni si dimezzano.",
+ "Big boss": "Grande boss"
 }

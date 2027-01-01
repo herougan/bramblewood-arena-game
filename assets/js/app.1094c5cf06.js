@@ -6256,6 +6256,7 @@ const JUMPER_SKIRMISHES = [
       deck:{'magma-titan':2, 'ember-revenant':1, 'magma-salamander':2, 'basalt-boar':2, 'ember-jackal':2, 'obsidian-lich':1, 'cinder-hornet':2}}},
 ];;
 const JUMPER_KEY = 'bramblewood_jumpers_v1';;
+const BOSS_WORD_ICON = {'Mini-boss':'💢', 'Boss':'💀', 'Big boss':'👑', 'World Boss':'🌍'};;
 applyNodeEdits();;
 const RAID_PREVIEWS = [
   { id:'preview-tideclaw', icon:'🏖️', name:'Tideclaw, the Low-Tide King', blurb:'Something enormous drags itself up the sand at low tide. Nobody has stayed long enough to sketch it properly.' },
