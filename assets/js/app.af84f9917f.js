@@ -9418,7 +9418,7 @@ if(typeof window !== 'undefined') setTimeout(()=> RANK_KINDS.forEach(k=> rankFlu
 const EXP_ICON = {fight:'⚔️', elite:'💀', event:'❓', peddler:'🛒', camp:'🔥', boss:'👑', rival:'⚔️', lab:'🧪', forge:'⚒️', altar:'🕯️', temple:'🏛️', moon:'🐺'};;
 const expSeal = (a, cls)=> `<i class="ex-seal t${a.t}${cls ? ' ' + cls : ''}" aria-hidden="true"><b>${a.icon}</b><s>${'●'.repeat(a.t)}</s></i>`;;
 try{ Object.assign(FIELD_KIND_LOOK, {exMend:['💚', 'forest'], exHardy:['🌱', 'meadow'], exArmour:['🛡️', 'alpine'], exTithe:['💰', 'forest'], exGuards:['🛡️', 'alpine'], exRaptors:['🦅', 'alpine'],
-  exChill:['🥶', 'tundra'], exSting:['🌿', 'swamp'], exWetFoe:['💧', 'water']}); }catch(e){};
+  skyRain:['🌧️', 'water'], skyHail:['🌨️', 'tundra'], skySpring:['🌱', 'meadow'], skyFrost:['❄️', 'tundra'], exChill:['🥶', 'tundra'], exSting:['🌿', 'swamp'], exWetFoe:['💧', 'water']}); }catch(e){};
 const EXP_SCENE = {front: 'marena', leader: 'mdg', start: 'mtg', fight: 'marena', boss: 'm11', steps: 'm1', camp: 'cards/fire-salamander', shop: 'cards/riverside-peddler', way: 'mh', lab: 'mz', altar: 'fields/leylines', moon: 'cards/full-moon', temple: 'm2-2'  , event: 'm1', map: 'mh', ten: 'm21', won: 'm21', end: 'mbs', history: 'mc', tree: 'mu', unlocks: 'mv', profile: 'my-2', card: 'my-2'};;
 const EXP_HOST = {lab: 'newt-doctor', forge: 'ore-smelter-mole', altar: 'mire-witch-heron', camp: 'fire-salamander', shop: 'riverside-peddler', temple: 'ford-giant-salamander', moon: 'alpha-howler'};;
 const expSceneUrl = k=>{ const f = EXP_SCENE[k] || 'marena'; return k === 'forge' ? 'var(--forge-art)' : `url(${artUrl(f.includes('/') ? f : 'battlefields/' + f)})`; };;
@@ -9443,7 +9443,8 @@ const expMissionN = M=> M.n != null ? M.n : M.fight ? (M.fight.max != null ? M.f
 const expBossNode = p=>{ const m = p.foe && CONQUEST_MAPS.find(x=> x.id === p.foe.id); return (m && (m.nodes || []).find(x=> x.key === p.foe.node)) || null; };;
 const expBarHTML = (have, need)=> `<span class="ex4-bar" role="img" aria-label="${have}/${need}"><i style="width:${Math.min(100, Math.round(100 * have / Math.max(1, need)))}%"></i></span>`;;
 const EXP_SKY = {clear: '☁️', rain: '🌧️', hail: '🌨️', sun: '☀️', moon: '🌕', tide: '🌊', spring: '🌱', frost: '❄️'};;
-const expSkyHTML = (k, head)=> !EXP_SKY[k] ? '' : `<p class="ex-sky"><i aria-hidden="true">${EXP_SKY[k]}</i><span>${head ? `<small>${escapeHtml(TX('ui.sky-next'))}</small> ` : ''}<b>${escapeHtml(TX('ui.sky-' + k))}</b> <span>${escapeHtml(TX('ui.sky-' + k + '-d'))}</span></span></p>`;;
+const expSkyText = (k, name)=> TX('ui.fk-sky' + k[0].toUpperCase() + k.slice(1) + (name ? '-name' : ''));;
+const expSkyHTML = (k, head)=> !EXP_SKY[k] ? '' : `<p class="ex-sky"><i aria-hidden="true">${EXP_SKY[k]}</i><span>${head ? `<small>${escapeHtml(TX('ui.sky-next'))}</small> ` : ''}<b>${escapeHtml(expSkyText(k, 1))}</b> <span>${escapeHtml(expSkyText(k))}</span></span></p>`;;
 let expWheelSeen = '';;
 let expMapOpen = false, expTouch = false, expLastScr = '', expTell = null, expLegendT = 0;;
 const expCue = (n, ...a)=>{ try{ if(SoundKit[n]) SoundKit[n](...a); }catch(e){} };;

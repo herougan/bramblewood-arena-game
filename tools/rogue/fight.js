@@ -42,7 +42,7 @@ const roadMap = n=> B.MAPS.filter(x=> !x.sub)[n]; // ctx.road's numbering (tools
 // One fight of run's waiting match. opts: {aiA, aiB (2), seed (0), boss: {level: LEVEL | 'road'}}.
 function setup(ctx, run, opts){
   opts = opts || {}; const p = run.pending; if(!p || p.k !== 'fight' || !p.foe) throw new Error('no foe waits');
-  G.resetOverlay(); const ov = G.overlay(), me = Object.assign(sideOf(run, run.round), {sky: p.sky}) /* EXLUPUS1: the match's sky, on both sides */, fmA = R.fightMods(me);
+  G.resetOverlay(); const ov = G.overlay(), me = sideOf(run, run.round), fmA = R.fightMods(me);
   const A = deckOf(me, '', ov), boss = p.kind === 'boss' && !p.foe.army, wild = R.isWilds(run); // EXMODES (2027-01-01): a Wilds foe, its bosses too, is a side like a rival's
   let foe = null, Bd, fmB = {arm: 0, sh: 0, lumber: 0, draw: 0, foeHp: 0, foeHand: 0, hp: 0}, rules, mode = MODE, hqB = {}, node = null, cpuB = opts.aiB == null ? 2 : opts.aiB;
   if(boss){ const m = G.CONQUEST_MAPS.find(x=> x.id === p.foe.id); node = m && m.nodes.find(n=> n.key === p.foe.node); if(!node) throw new Error('no boss node ' + JSON.stringify(p.foe));
@@ -52,8 +52,8 @@ function setup(ctx, run, opts){
     else { const lead = id=> deckOf(sideOf({leader: (G.getCardDefs()[id] || {}).derivedFrom || id}), '~boss', ov).leader || id; // its leaders at Level 10 too
       Bd = {deck: deckOf(sideOf({army: node.deck || {}}), '~boss', ov).deck, leader: null, reserve: (s[2].reserveLeaders || []).map(lead), openingExtra: s[2].openingExtra}; }
     rules = rulesOf(G.fightRules(m.id, node), me, null); if(node.battleMode && node.battleMode !== 'gladiator') mode = node.battleMode; }
-  else { foe = Object.assign(sideOf(p.foe, run.round), {sky: p.sky}); fmB = R.fightMods(foe); const d = deckOf(foe, '~fo', ov); Bd = {deck: d.deck, leader: d.leader, reserve: d.leader ? [d.leader] : null};
-    const m = roadMap(p.map); rules = rulesOf(m ? G.fightRules(m.id, {key: 'expedition', kind: 'skirmish'}) : {}, me, foe); if(p.foe.rule) rules.bossGimmick = p.foe.rule; }
+  else { foe = sideOf(p.foe, run.round); fmB = R.fightMods(foe); const d = deckOf(foe, '~fo', ov); Bd = {deck: d.deck, leader: d.leader, reserve: d.leader ? [d.leader] : null};
+    const m = roadMap(p.map); rules = R.skyRules(rulesOf(m ? G.fightRules(m.id, {key: 'expedition', kind: 'skirmish'}) : {}, me, foe), p.sky); /* EXLUPUS1 */ if(p.foe.rule) rules.bossGimmick = p.foe.rule; }
   const hpOf = (fm, other)=> Math.max(1, Math.round((p.hp + (fm.hp || 0)) * (1 - Math.min(R.EX.FOE_HP_CAP, other.foeHp || 0) / 100)));
   const castle = hp=> Object.assign({}, B.CHARACTER_DEFS.castle || {id: 'castle', name: 'Bramble'}, {health: hp, effects: {}});
   return {A, B: Bd, fmA, fmB, me, foe, rules, mode, hqB, node, boss, cpuA: opts.aiA == null ? 2 : opts.aiA, cpuB, hpA: wild ? run.maxHp : hpOf(fmA, fmB), hpNow: wild ? run.hp : null, hpB: wild ? hpOf({}, fmA) : boss ? hpOf(fmB, fmA) : R.aidIn(p.foe, opts.aid, hpOf(fmB, fmA), ov[Bd.leader]), castle,

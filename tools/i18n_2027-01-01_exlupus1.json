@@ -240,7 +240,7 @@
    "次の対戦",
    "다음 대전"
   ],
-  "ui.sky-clear": [
+  "ui.fk-skyClear-name": [
    "Mild sky",
    "Ciel doux",
    "Milder Himmel",
@@ -255,7 +255,7 @@
    "おだやかな空",
    "온화한 하늘"
   ],
-  "ui.sky-clear-d": [
+  "ui.fk-skyClear": [
    "Nothing changes.",
    "Rien ne change.",
    "Nichts ändert sich.",
@@ -270,7 +270,7 @@
    "変化なし。",
    "변화 없음."
   ],
-  "ui.sky-rain": [
+  "ui.fk-skyRain-name": [
    "Healing rain",
    "Pluie guérisseuse",
    "Heilender Regen",
@@ -285,7 +285,7 @@
    "癒やしの雨",
    "치유의 비"
   ],
-  "ui.sky-rain-d": [
+  "ui.fk-skyRain": [
    "All units heal 1 each round, both sides.",
    "Toutes les unités soignent 1 par manche, des deux côtés.",
    "Alle Einheiten heilen jede Runde 1, auf beiden Seiten.",
@@ -300,7 +300,7 @@
    "両陣営の全ユニットが毎ラウンド1回復。",
    "양쪽 모든 유닛이 라운드마다 1 회복해요."
   ],
-  "ui.sky-hail": [
+  "ui.fk-skyHail-name": [
    "Hail",
    "Grêle",
    "Hagel",
@@ -315,7 +315,7 @@
    "ひょう",
    "우박"
   ],
-  "ui.sky-hail-d": [
+  "ui.fk-skyHail": [
    "All units take 1 damage every 2nd round, both sides.",
    "Une manche sur deux, toutes les unités subissent 1 dégât, des deux côtés.",
    "Alle Einheiten erleiden jede 2. Runde 1 Schaden, auf beiden Seiten.",
@@ -330,7 +330,7 @@
    "2ラウンドごとに両陣営の全ユニットへ1ダメージ。",
    "2라운드마다 양쪽 모든 유닛이 피해 1을 받아요."
   ],
-  "ui.sky-sun": [
+  "ui.fk-skySun-name": [
    "Bright sun",
    "Grand soleil",
    "Strahlende Sonne",
@@ -345,7 +345,7 @@
    "まぶしい太陽",
    "쨍한 햇살"
   ],
-  "ui.sky-sun-d": [
+  "ui.fk-skySun": [
    "It is Day for both sides.",
    "Il fait Jour pour les deux camps.",
    "Für beide Seiten ist es Tag.",
@@ -360,7 +360,7 @@
    "両陣営とも昼。",
    "양쪽 모두 낮이에요."
   ],
-  "ui.sky-moon": [
+  "ui.fk-skyMoon-name": [
    "Full moon",
    "Pleine lune",
    "Vollmond",
@@ -375,7 +375,7 @@
    "満月",
    "보름달"
   ],
-  "ui.sky-moon-d": [
+  "ui.fk-skyMoon": [
    "It is Night for both sides.",
    "Il fait Nuit pour les deux camps.",
    "Für beide Seiten ist es Nacht.",
@@ -390,7 +390,7 @@
    "両陣営とも夜。",
    "양쪽 모두 밤이에요."
   ],
-  "ui.sky-tide": [
+  "ui.fk-skyTide-name": [
    "Spring tide",
    "Grande marée",
    "Springflut",
@@ -405,7 +405,7 @@
    "大潮",
    "한사리"
   ],
-  "ui.sky-tide-d": [
+  "ui.fk-skyTide": [
    "The Tide stays in, for both sides.",
    "La Marée reste haute pour les deux camps.",
    "Die Flut bleibt, für beide Seiten.",
@@ -420,7 +420,7 @@
    "潮は満ちたまま、両陣営とも。",
    "양쪽 모두 물결이 계속 차올라요."
   ],
-  "ui.sky-spring": [
+  "ui.fk-skySpring-name": [
    "Growing weather",
    "Temps de pousse",
    "Wachswetter",
@@ -435,7 +435,7 @@
    "芽吹きの陽気",
    "새싹 돋는 날"
   ],
-  "ui.sky-spring-d": [
+  "ui.fk-skySpring": [
    "All units arrive with +1 Health, both sides.",
    "Toutes les unités arrivent avec +1 Santé, des deux côtés.",
    "Alle Einheiten kommen mit +1 Leben, auf beiden Seiten.",
@@ -450,22 +450,22 @@
    "両陣営の全ユニットが体力+1で登場。",
    "양쪽 모든 유닛이 체력 +1로 등장해요."
   ],
-  "ui.sky-frost": [
+  "ui.fk-skyFrost-name": [
    "Frost",
-   "Gel",
+   "Givre",
    "Frost",
-   "Helada",
+   "Escarcha",
    "Gelo",
    "Geada",
-   "Hamog na yelo",
+   "Hamog na Yelo",
    "உறைபனி",
-   "Embun beku",
-   "霜冻",
-   "霜凍",
+   "Beku",
+   "霜寒",
+   "霜寒",
    "霜",
    "서리"
   ],
-  "ui.sky-frost-d": [
+  "ui.fk-skyFrost": [
    "All units arrive with +1 Wait, both sides.",
    "Toutes les unités arrivent avec +1 Attente, des deux côtés.",
    "Alle Einheiten kommen mit +1 Warten, auf beiden Seiten.",

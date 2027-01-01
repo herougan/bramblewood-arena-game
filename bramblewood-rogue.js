@@ -277,7 +277,6 @@ function fxList(run){ const out = [];
   (Array.isArray(run.field) ? run.field : []).forEach(id=>{ if(own(TEMPLE, id)) out.push(TEMPLE[id].fx); });
   (Array.isArray(run.fx) ? run.fx : []).forEach(f=>{ if(isObj(f)) out.push(f); });
   if(own(TWISTS, run.twist)) out.push(TWISTS[run.twist]); // EXPASYNC2B: the day's twist
-  if(own(SKIES, run.sky)) out.push(SKIES[run.sky]); // EXLUPUS1: the match's sky, on both sides alike (the fight's two sides carry it, a run never does)
   return isLoop(run) ? out.map(f=> fxOf(run, f)) : out; }
 // EXLOOP1 (2026-12-25): an fx as this run counts it: a loop 5 run's Shell amounts are small whole numbers, and a price cut is Shells off at every Shop (off).
 const ART_OF = new Map(RELICS.map(id=> [ARTS[id].fx, id]));
@@ -596,6 +595,9 @@ const TWISTS = {sunlit:{phase:'day'}, moonlit:{phase:'night'}, highWater:{tide:1
 // meets the same. Round 1 is clear; never the same twice in a row.
 const SKIES = {clear:{}, rain:{fk:'mend'}, hail:{fk:'sting'}, sun:{phase:'day'}, moon:{phase:'night'}, tide:{tide:1}, spring:{fk:'hardy'}, frost:{fk:'chill'}};
 function skyOf(day, r){ const ks = Object.keys(SKIES); let out = 'clear'; for(let k = 2; k <= r; k++) out = pickOf(ks.filter(x=> x !== out), rngFor('expedition-day', day, 'sky', k)); return out; }
+// its rule on the match, once for the whole field (the engine's own side 'both')
+function skyRules(r, k){ const f = own(SKIES, k) ? SKIES[k] : {}; if(f.phase && !r.crushingDepths) r.phase = f.phase; if(f.tide) r.permaTide = true;
+  if(f.fk){ const e = Object.assign({id: 'sky' + k[0].toUpperCase() + k.slice(1)}, FK[f.fk]); delete e.me; r.fieldKinds = [].concat(r.fieldKinds || [], e); } return r; }
 const skyAt = (run, r)=> isLoop(run) && !isWilds(run) && run.ch && EX.L5.CH.sky ? skyOf(run.day, r) : null;
 // A fight check: the fight's fact k (fightFacts) within [min, max], and won when win. The boss's goals (EX.BOSS.GOALS of these a day):
 const GOALS = {keep3:{k:'alive', min:3}, noLoss:{k:'lost', max:0}, firstBlood:{k:'firstKill', min:1, max:2}, slayer:{k:'kills', min:5}, wall:{k:'hqLost', max:10},
@@ -1336,7 +1338,7 @@ Object.assign(api, {LEADER_BASE, LEADER_HP}); // EXPLEAD1 (2026-12-24): the lead
 Object.assign(api, {V4_ONLY, shown}); // EXRULES1 (2026-12-25): the v 4 Campfire's own options, a card as its v 4 tile shows it
 Object.assign(api, {mapView, coinOf, aidIn, onDay, twinIds, fightRound, LOOP_V, isLoop, SYSTEMS, systemsFor, pathFor, shopView, fxOf, actNum, shellsFor, cashOut, restFor, LOOP_OUT, missionOf, swapTargets, BOT, feats, worth, answersOf, gainOf, form10, rvOf}); // EXLOOP1 (2026-12-25)
 Object.assign(api, {bossFight, meets, healsNext, foeSkills}); // EXBAL2 (2026-12-25): tools/rogue/loop5.js's boss probe
-Object.assign(api, {SKIES, skyOf, skyAt, ROAD, SLOTS6, sysOf, eventOf, eventOk, wildGood}); // EXLUPUS1 (2027-01-01)
+Object.assign(api, {SKIES, skyRules, skyOf, skyAt, ROAD, SLOTS6, sysOf, eventOf, eventOk, wildGood}); // EXLUPUS1 (2027-01-01)
 Object.assign(api, {MODES, WAY, WILDS: W, STEPS, FOE_ROWS, WILD_EVENTS, BOSS_ART, modeOf, isWilds, mapOf, rowsOf, wildFight, wildBoss, restHeal, eventArt, mergeMax, modeBegin, stopKey, askPrice}); // EXMODES (2027-01-01)
 Object.assign(api, {openStop, bagFor, V4_OUT}); // LABDOD1-SIM (2026-12-25): a stop's offers made at any state (tools/rogue/labdod.js opens a Shop there), the activity bag
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));

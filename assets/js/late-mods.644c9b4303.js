@@ -182,7 +182,6 @@ function fxList(run){ const out = [];
   (Array.isArray(run.field) ? run.field : []).forEach(id=>{ if(own(TEMPLE, id)) out.push(TEMPLE[id].fx); });
   (Array.isArray(run.fx) ? run.fx : []).forEach(f=>{ if(isObj(f)) out.push(f); });
   if(own(TWISTS, run.twist)) out.push(TWISTS[run.twist]);
-  if(own(SKIES, run.sky)) out.push(SKIES[run.sky]);
   return isLoop(run) ? out.map(f=> fxOf(run, f)) : out; }
 const ART_OF = new Map(RELICS.map(id=> [ARTS[id].fx, id]));
 function fxOf(run, f){ const f0 = f, o5 = isLoop(run) && own(EX.L5.FX, ART_OF.get(f)) ? EX.L5.FX[ART_OF.get(f)] : null;
@@ -445,6 +444,8 @@ const TWISTS = {sunlit:{phase:'day'}, moonlit:{phase:'night'}, highWater:{tide:1
   bounty:{winShells:8}, plenty:{picks:1}, bargains:{price:20}, vanguard:{draw:1}};
 const SKIES = {clear:{}, rain:{fk:'mend'}, hail:{fk:'sting'}, sun:{phase:'day'}, moon:{phase:'night'}, tide:{tide:1}, spring:{fk:'hardy'}, frost:{fk:'chill'}};
 function skyOf(day, r){ const ks = Object.keys(SKIES); let out = 'clear'; for(let k = 2; k <= r; k++) out = pickOf(ks.filter(x=> x !== out), rngFor('expedition-day', day, 'sky', k)); return out; }
+function skyRules(r, k){ const f = own(SKIES, k) ? SKIES[k] : {}; if(f.phase && !r.crushingDepths) r.phase = f.phase; if(f.tide) r.permaTide = true;
+  if(f.fk){ const e = Object.assign({id: 'sky' + k[0].toUpperCase() + k.slice(1)}, FK[f.fk]); delete e.me; r.fieldKinds = [].concat(r.fieldKinds || [], e); } return r; }
 const skyAt = (run, r)=> isLoop(run) && !isWilds(run) && run.ch && EX.L5.CH.sky ? skyOf(run.day, r) : null;
 const GOALS = {keep3:{k:'alive', min:3}, noLoss:{k:'lost', max:0}, firstBlood:{k:'firstKill', min:1, max:2}, slayer:{k:'kills', min:5}, wall:{k:'hqLost', max:10},
   hold:{k:'turns', min:8}, swift:{k:'turns', max:8, win:true}};
@@ -1063,7 +1064,7 @@ Object.assign(api, {LEADER_BASE, LEADER_HP});
 Object.assign(api, {V4_ONLY, shown});
 Object.assign(api, {mapView, coinOf, aidIn, onDay, twinIds, fightRound, LOOP_V, isLoop, SYSTEMS, systemsFor, pathFor, shopView, fxOf, actNum, shellsFor, cashOut, restFor, LOOP_OUT, missionOf, swapTargets, BOT, feats, worth, answersOf, gainOf, form10, rvOf});
 Object.assign(api, {bossFight, meets, healsNext, foeSkills});
-Object.assign(api, {SKIES, skyOf, skyAt, ROAD, SLOTS6, sysOf, eventOf, eventOk, wildGood});
+Object.assign(api, {SKIES, skyRules, skyOf, skyAt, ROAD, SLOTS6, sysOf, eventOf, eventOk, wildGood});
 Object.assign(api, {MODES, WAY, WILDS: W, STEPS, FOE_ROWS, WILD_EVENTS, BOSS_ART, modeOf, isWilds, mapOf, rowsOf, wildFight, wildBoss, restHeal, eventArt, mergeMax, modeBegin, stopKey, askPrice});
 Object.assign(api, {openStop, bagFor, V4_OUT});
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));

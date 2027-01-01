@@ -827,5 +827,6 @@ run node tests/dungeonq1-2026-12-31.js  # 2026-12-31 (package DUNGEONQ1; playwri
 run node tests/collect1a-2026-12-31.js  # 2026-12-31 (package COLLECT1A; playwright): the collection score's sum, its levels, chromatic looks, the won-card line, the level told once
 run node tests/journey1-2027-01-01.js  # 2027-01-01 (package JOURNEY1; playwright): the two three-card stories: the strip on the card page, the line on the board
 run node tests/exfx1-2027-01-01.js  # 2027-01-01 (package EXFX1 + FXGAPS1; playwright): the Expedition activities' own scenes, the Shop, the boss and the run's end; no moment of Maps 0-40 without a look and a sound, the list does not grow
+run node tests/exlupus1-2027-01-01.js  # 2027-01-01 (package EXLUPUS1; playwright): the Curse of Lupus (a 5/10 wolf once, three prices, both modes) and Rivals' chance before the choice (skies, road, wild good); old runs keep their rules
 run node tests/opt22-2027-01-01.js  # 2027-01-01 (package OPT22; playwright): a tap on a heavy button shows it pressed before the work
 run node tests/idle1-2027-01-01.js  # 2027-01-01 (package IDLE1; playwright): the creatures breathe, one idle beat at a time; numbers still; a round, Low, None, reduced motion, data saver
