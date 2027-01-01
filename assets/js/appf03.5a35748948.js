@@ -26,6 +26,7 @@ function grantBraceText(g){ g = g || {}; const st = (g.attack || g.health) ? [`+
 function grantToText(g){ g = g || {}; const st = (g.attack || g.health) ? [`+${Number(g.attack)||0}/+${Number(g.health)||0}`] : []; return st.concat(Object.entries(g).filter(([k])=> k !== 'attack' && k !== 'health').map(([k, v])=> v === true ? k : `${k} ${v}`)).join(', '); }
 function eng50GrantText(t){ const k = t && t.skill; if(!k) return ''; const p = PASSIVE_DEFS.find(x=> x.key === k), v = t[k];
   return ((p && p.label) || k) + (typeof v === 'number' && v > 0 && !(p && p.kind === 'boolean') ? ' ' + v : ''); }
+function zoneSignHTML(k){ const z = ZONE_LOOK[k]; if(!z) return ''; let on = 0; try{ on = window.FX && FX.V && FX.V.zoneSign && FX.V.zoneSign(k, z.c, z.good); }catch(e){} return `<i class="zn-sg zs-${k}${on ? ' on' : ''}" aria-hidden="true">${on ? '' : z.icon}</i>`; }
 function zoneParts(k, v, e){ const own = e && e[k] ? e : null; return {n: numOr(own ? own[k] : Array.isArray(v) ? v[1] : v, zoneN0(ZONE_SK[k][0])), life: (own ? own[k + 'Life'] : Array.isArray(v) ? v[0] : 0) || 3}; }
 function zoneLine(k, v, e){ const [kind, where] = ZONE_SK[k], z = zoneParts(k, v, e); return TX('ui.zones2-' + where, {zone: EQ_KIND_NAME[kind](), life: zoneLifeText(z.life), rule: zoneRule(kind, z.n)}); }
 function kinglyOfApp(e){ const g = e && e.kinglyGrant; return g && typeof g === 'object' && Object.keys(g).length ? g : KINGLY_DEFAULT_APP; }
@@ -1544,6 +1545,8 @@ function raidTideCrests(events, m){
     setTimeout(()=> el.remove(), Math.round(RAID_TIDE_WAVE_MS * 1.5 / mult) + 120); }, Math.round(w * RAID_TIDE_WAVE_MS / mult)));
 }
 function zonePeekOff(){ if(zonePeekEl){ zonePeekEl.remove(); zonePeekEl = null; } }
+function zoneHp(uid, d){ const m = matchState, c = m && m.replayRows && m.replayCards && m.replayCards[uid]; if(c) c.hp = Math.max(0, d > 0 ? Math.min(Math.max(c.maxHp || 0, c.hp), c.hp + d) : c.hp + d); try{ updateCardHpDisplay(uid); }catch(e){} }
+function zoneFxPay(ev){ const u = ev.uid != null ? ev.uid : ev.fromUid; try{ return ZONE_FX.pay(zoneFellAt(u), ev); }catch(e){ return false; } }
 function zoneFx(moment, kind, el, ev){ const fn = ZONE_FX[kind + '.' + moment] || ZONE_FX[moment]; if(fn && el) try{ fn(el, ev); }catch(e){} }
 function eq2HeldParasiteUid(){
   const m = matchState; if(!m || m.over || m.resolving || !m.engine || !m.engine.isParasiteDef) return null; const pl = m.players && m.players[viewerHandPid(m)]; if(!pl) return null; const defs = getCardDefs();

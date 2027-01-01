@@ -2678,3 +2678,12 @@ Owner 2026-12-24 15:49 ("my favourite type of box opening is gilded chest. Excep
 - ✅ **Death** (`fell`): the topple as before, then its own dust and seven leaves, gone in 0.55 s.
 - ✅ **The last blow** (`shatter`): a 240 ms stop, 450 ms at half speed (690 in all, as before), a star on the bramble and on its ribbon, cracks that stay until it sinks, a letterbox bar on the far side only.
 - Low: flash and star, no bits. Reduced motion and None: none of it; number and sound stay.
+
+## 2027-01-01 (package ZONEFX): the slot zones [a still background each; one small canvas a moment]
+`bramblewood-fx-v.js` section 19 (`FX.V`), called through `ZONE_FX` in `arena_app.js`. Lab: `manifest/zonefx.js`. All 19: `docs/design/zonefx/zones-390.webp`.
+- ✅ **Ground** (`zoneGround`): 26 x 41 cells, painted once a kind, behind the card. Good: round corners, a cream rim. Bad: saw teeth, a black rim. Neither: a broken line. A picture in the middle, a row of small ones along the foot. At every Effects level.
+- ✅ **Laid, at work, over** (`zoneFilm` lay / act / end, 0.38 s): the same picture out of a ring, up (good) or down on the unit (bad), in four pieces. With its number and its family's sound.
+- ✅ **Teleport** (`zoneTeleport`): 0.11 s down, 0.24 s up at the other end; the event's beat stays 150 ms.
+- ✅ **Curse** (`zoneFilm` burst, `contact` type curse): rings where it fell, inside its slot; a purple star on every unit it strikes.
+- ✅ **Bounty** (`zoneCoins`): 3 to 6 coins in 0.42 to 0.54 s to the killer's bramble (Low: one).
+- Low: four frames instead of six. Reduced motion and None: ground, number and sound.
