@@ -420,7 +420,11 @@
   "2026-12-31 (FOLD11) add mole-cricket-megaphone on mu: off Thistlewood by the owner's picks; a burrowing insect of the Hollow, its Inspire already met (Map 1)",
   "2026-12-31 (FOLD11) drop field-vole off ml: first met on Map 0 now",
   "2026-12-31 (FOLD11) add hawthorn-shieldbug on mtg: the orchard's defender (JJ28), since the owner took Guardian off the Lucky Hopper; its skills already met (Maps 3, 2)",
-  "2027-01-01 (HPBACK1) add springbok-pronker on m5 (special, skirmish-only): Hyena Chorus (17-2) needs a weaker card with its bramble back at its own Health; no map used it"
+  "2027-01-01 (HPBACK1) add springbok-pronker on m5 (special, skirmish-only): Hyena Chorus (17-2) needs a weaker card with its bramble back at its own Health; no map used it",
+  "2027-01-01 FUN2 add sperm-whale-elder to msr: Whales: Huge off (the premiere of Map 40), a smaller body; Tsunami stays",
+  "2027-01-01 FUN2 add warren-scout to mbs: Rabbits: Keen Eye off, Kin Rally 2: each Rabbit you play after it gets +2/+2",
+  "2027-01-01 FUN2 add bramblewood-lynx to mpc: Pounce: Ambush off, Pounce 3, Swarm 3 (Pounce): +3 Attack for each other ally with Pounce",
+  "2027-01-01 FUN2 add swarm-matriarch to mdv: Swarm: Esprit and Offspring off, Swarm 3 (Swarm): +3 Attack for each other ally with Swarm"
  ],
  "maps": {
   "m1": {
@@ -1854,7 +1858,8 @@
     "electric-ray",
     "reef-shark",
     "leopard-seal",
-    "narwhal-lancer"
+    "narwhal-lancer",
+    "sperm-whale-elder"
    ],
    "submaps": {},
    "special": []
@@ -1890,7 +1895,8 @@
     "rockslide-ram",
     "war-hound",
     "armored-mastiff",
-    "ur-elk"
+    "ur-elk",
+    "warren-scout"
    ],
    "submaps": {},
    "special": []
@@ -1907,7 +1913,8 @@
     "golden-eagle-diver",
     "horned-lizard",
     "chamois-leaper",
-    "skull-vulture"
+    "skull-vulture",
+    "bramblewood-lynx"
    ],
    "submaps": {},
    "special": []
@@ -1926,7 +1933,8 @@
     "pale-oryx",
     "caustic-scorpion",
     "dromedary",
-    "fennec-fox"
+    "fennec-fox",
+    "swarm-matriarch"
    ],
    "submaps": {},
    "special": []

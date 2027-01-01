@@ -493,24 +493,7 @@
    "newHere": 12,
    "target": 8,
    "add": [],
-   "remove": [
-    {
-     "key": "zoneFragile",
-     "skill": "Undermine",
-     "card": "antlion-pit",
-     "cardName": "Antlion",
-     "kind": "keep",
-     "to": null,
-     "also": null,
-     "text": "keep Antlion on Map 19",
-     "why": "2027-01-01 (ZONES3-3): Map 19's row already holds four premieres; one copy in 18-3. Moving it off the list breaks three PRO decks (19-PRO-1, 19-PRO-2, 19-BPRO-1) and leaves Map 19 one Exploit card",
-     "yes": [],
-     "no": [],
-     "keys": [
-      "zoneFragile"
-     ]
-    }
-   ]
+   "remove": []
   },
   {
    "n": 20,

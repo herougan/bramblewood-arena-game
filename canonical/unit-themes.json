@@ -2757,21 +2757,29 @@
    "animalGroup": "cat",
    "subtype": null,
    "faction": "beasts",
-   "size": "small",
+   "size": "medium",
    "stage": 1,
-   "firstMap": 2,
+   "firstMap": 4,
    "body": {
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 8,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "ambush",
-     5
+     "pounce",
+     3
+    ],
+    [
+     "swarm",
+     "skill:pounce"
+    ],
+    [
+     "swarmN",
+     3
     ]
    ],
    "types": [
@@ -2783,7 +2791,6 @@
     "fights": {}
    },
    "source": "pack",
-   "enemyOnly": true,
    "why": {
     "biome": "name",
     "family": "species Felid",
@@ -7115,7 +7122,7 @@
    "faction": "supporting-folk",
    "size": "small",
    "stage": 1,
-   "firstMap": 2,
+   "firstMap": 4,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -7126,8 +7133,8 @@
    },
    "skills": [
     [
-     "keenEye",
-     null
+     "kinRally",
+     2
     ]
    ],
    "types": [
@@ -9313,14 +9320,14 @@
    "animalGroup": "fish",
    "subtype": null,
    "faction": "wild",
-   "size": "tiny",
+   "size": "small",
    "stage": 3,
    "firstMap": 15,
    "body": {
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 3,
+    "health": 4,
     "dmg": "physical",
     "resist": []
    },
@@ -9330,8 +9337,8 @@
      null
     ],
     [
-     "evasive",
-     null
+     "zoneHealing",
+     "v 2, life 3"
     ]
    ],
    "types": [
@@ -11662,27 +11669,27 @@
    "faction": "wild",
    "size": "swarm",
    "stage": 1,
-   "firstMap": 2,
+   "firstMap": 4,
    "body": {
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 9,
+    "health": 11,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "esprit",
-     1
-    ],
-    [
-     "offspring",
-     1
-    ],
-    [
      "flying",
      null
+    ],
+    [
+     "swarm",
+     "skill:swarm"
+    ],
+    [
+     "swarmN",
+     3
     ]
    ],
    "types": [
@@ -14119,7 +14126,7 @@
     "cost": 1,
     "wait": 0,
     "attack": 2,
-    "health": 5,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
@@ -14129,8 +14136,8 @@
      null
     ],
     [
-     "armor",
-     2
+     "zoneFragile",
+     "v 1, life 3"
     ]
    ],
    "types": [
@@ -28437,10 +28444,6 @@
     [
      "inspiring",
      1
-    ],
-    [
-     "zoneHealing",
-     "v 2, life 3"
     ]
    ],
    "types": [
@@ -31560,12 +31563,12 @@
    "faction": "wild",
    "size": "large",
    "stage": 1,
-   "firstMap": 5,
+   "firstMap": 4,
    "body": {
     "cost": 1,
     "wait": 3,
-    "attack": 6,
-    "health": 18,
+    "attack": 5,
+    "health": 14,
     "dmg": "physical",
     "resist": []
    },
@@ -31573,10 +31576,6 @@
     [
      "tsunami",
      1
-    ],
-    [
-     "huge",
-     null
     ]
    ],
    "types": [
@@ -32886,7 +32885,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 10,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
@@ -32894,10 +32893,6 @@
     [
      "exploit",
      2
-    ],
-    [
-     "zoneFragile",
-     "v 1, life 3"
     ]
    ],
    "types": [
@@ -38405,17 +38400,13 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 6,
+    "health": 5,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
      "delivery",
-     1
-    ],
-    [
-     "defuse",
      1
     ]
    ],
@@ -42175,7 +42166,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 13,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
@@ -42183,6 +42174,10 @@
     [
      "keenSense",
      null
+    ],
+    [
+     "defuse",
+     1
     ]
    ],
    "types": [

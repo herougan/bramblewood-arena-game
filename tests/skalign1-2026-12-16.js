@@ -9,8 +9,8 @@ ok(res.length === 41, 'Maps 0-40 read (' + res.length + ')');
 // the Sanderling); the skill's own lesson stays where the sheet has it (Flying on Map 5). A card that is not his still fails.
 const HIS = new Set(require('./lib/known-out-of-band.js').FOLD11.concat('bee-drone', 'beachcomber-sanderling', 'forager-ant'));
 res.forEach(r => { if (r.n <= 2) r.before = r.before.filter(b => { const his = /\[(.*)\]$/.exec(b)[1].split(',').every(id => HIS.has(id)); if (his) console.log('  the owner\'s pick: Map ' + r.n + ' ' + b); return !his; }); });
-// 2027-01-01 (decision ZONES3-3): Undermine premieres on Map 20; the Antlion carries it on Map 19 (one copy, 18-3), whose row is full (four premieres). Named, so any other card fails.
-const LIGHT = { 19: 'zoneFragile@20 [antlion-pit]' };
+// 2027-01-01 (ROAD2): none left; the Antlion's Undermine on Map 19 went to a card of Map 20 alone
+const LIGHT = {};
 res.forEach(r => { const l = LIGHT[r.n]; if (!l) return; ok(r.before.includes(l), `Map ${r.n}: the named light ${l} is still there (else delete its entry)`); r.before = r.before.filter(b => b !== l); console.log('  known exception, not a pass: Map ' + r.n + ' ' + l); });
 res.forEach(r => { ok(!r.miss.length, `Map ${r.n} ${r.id}: sheet skills with no carrier: ${r.miss}`); ok(!r.before.length, `Map ${r.n} ${r.id}: carried before premier: ${r.before}`); });
 // the panel lists the premier sheet only: Map 20 has no Suggest New / Suggested tile and its legend names only the categories shown
