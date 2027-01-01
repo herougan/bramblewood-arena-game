@@ -4937,9 +4937,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/common-0101b.md",
    "log": "docs/design/datafix1-log-2027-01-01.md",
-   "status": "running",
+   "status": "done",
    "started": "2027-01-01T16:28:30",
-   "updated": "2027-01-01T16:28:30",
+   "updated": "2027-01-01T17:32:11",
    "last_log_line": "",
    "review": ""
   },
