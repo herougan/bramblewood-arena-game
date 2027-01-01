@@ -150,6 +150,38 @@ _Generated from `decisions.json` (2027-01-01). The hub has a searchable, filtera
 
 ## Decided
 
+**NOTES1-7. Zebra Stampede (17-1) gets a softer list** · Decide · Balance · asked 2027-01-02 · decided a
+- Revenge on its four War Panthers made the first fight of Map 17 harder: won 74% where 90 is planned (82 before). The four Skull Vultures and one Howdah Archers leave; two Acacia Giraffes, a Crocodile, a Cunning Vixen and a Grizzly come in, all from Map 17's list. So it shows one new skill, Revenge, not two. Same reward.
+  - a) as done
+  - b) fewer War Panthers (tested: it gets harder, not easier)
+- **Default:** a
+
+**EXLUPUS1-1. The Curse of Lupus has a price** · Decide · Modes · asked 2027-01-01 · decided a
+- You pick a creature. When it dies, a 5/10 wolf takes its place, once a match. The gift never changes; you choose how to pay: your bramble loses 8 Health when the wolf dies, or the creature loses 1 Attack and 1 Health, or another card leaves your army. Two of the three are offered a visit, three in the Wilds.
+  - a) Two prices a visit, rolled
+  - b) Always all three
+  - c) One price only
+- **Default:** a) Two prices a visit, rolled
+
+**EXLUPUS1-2. The wolf comes once** · Decide · Modes · asked 2027-01-01 · decided a
+- A cursed creature that turns leaves no card behind, so Revive cannot fetch it, and nothing else (Immortal, Hydra, Meiosis, Relic) also returns in its place. An Undead one gets up first and turns at its last death. The wolf has no skills and no curse.
+  - a) Once a match a copy
+  - b) The wolf may be cursed again
+- **Default:** a) Once a match a copy
+
+**EXLUPUS1-3. Chance in Rivals, always before you choose** · Decide · Modes · asked 2027-01-01 · decided a
+- Three new rolls: the sky of each match (the same for both sides, shown three matches ahead), a meeting on the road in one of every three rounds, and one wild find on the Shop's shelf. Every number is shown before you answer. No roll decides a fight.
+  - a) Sky, road and wild find
+  - b) Only the sky and the wild find
+  - c) Also rolls inside the fight
+- **Default:** a) Sky, road and wild find
+
+**EXLUPUS1-4. Names (suggestions)** · Decide · Modes · asked 2027-01-01 · decided a
+- The place is called Curse of Lupus, as you wrote it. The prices: Blood Debt, Gaunt, Fed to the Pack. The skies: Healing rain, Hail, Bright sun, Full moon, Spring tide, Growing weather, Frost. The Shop's green item: Wild find. Each is one text to change.
+  - a) These names
+  - b) Your own names
+- **Default:** a) These names
+
 **FORGE3-1. The Forge is not tinted by time of day** · Decide · UI · asked 2027-01-01 · decided a
 - The evening and night tint lay over the Forge and muddied the anvil's glow and the buttons. The Forge is indoors, so it keeps its own light. Other pages, the Nest too, are tinted as before.
   - a) no tint in the Forge
