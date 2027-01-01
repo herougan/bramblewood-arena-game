@@ -4537,7 +4537,6 @@
  "Nurse N: heal a random hurt ally (below its max Health, not this card) for N. With no ally hurt, nothing happens.": "護理N：為一個隨機受傷的友軍（生命低於上限，不含此牌）恢復N點生命。沒有受傷的友軍時什麼也不會發生。",
  "nurse a random hurt ally for {n}": "為一個隨機受傷的友軍護理{n}點",
  "{name} nursed {target} for {n} HP. 💚": "{name}護理了{target}，恢復{n}點生命。💚",
- "Nursing: heals a random hurt ally every upkeep": "護理：每次維持階段治療一個隨機受傷的友軍",
  "Nursing heals 1 more.": "護理多恢復1點。",
  "This card is also on this map's list. Opens that map's cards.": "此卡也在這張地圖的列表中。開啟該地圖的卡牌。",
  "side map": "支線地圖",

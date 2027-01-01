@@ -4538,7 +4538,6 @@
  "Nurse N: heal a random hurt ally (below its max Health, not this card) for N. With no ally hurt, nothing happens.": "Rawat N: pulihkan N satu sekutu terluka secara acak (di bawah Nyawa maksimum, bukan kartu ini). Tanpa sekutu terluka, tidak terjadi apa-apa.",
  "nurse a random hurt ally for {n}": "rawat {n} satu sekutu terluka secara acak",
  "{name} nursed {target} for {n} HP. 💚": "{name} merawat {target} sebanyak {n} HP. 💚",
- "Nursing: heals a random hurt ally every upkeep": "Perawatan: memulihkan satu sekutu terluka secara acak tiap pemeliharaan",
  "Nursing heals 1 more.": "Perawatan memulihkan 1 lebih banyak.",
  "This card is also on this map's list. Opens that map's cards.": "Kartu ini juga ada di daftar peta ini. Membuka kartu peta itu.",
  "side map": "peta samping",

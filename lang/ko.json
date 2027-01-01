@@ -4539,7 +4539,6 @@
  "Nurse N: heal a random hurt ally (below its max Health, not this card) for N. With no ally hurt, nothing happens.": "간호 N: 다친 아군 하나(최대 체력 미만, 이 카드 제외)를 무작위로 N 회복해요. 다친 아군이 없으면 아무 일도 없어요.",
  "nurse a random hurt ally for {n}": "다친 아군 하나를 무작위로 {n} 간호",
  "{name} nursed {target} for {n} HP. 💚": "{name}이(가) {target}을(를) {n} 간호했어요. 💚",
- "Nursing: heals a random hurt ally every upkeep": "간호: 매 유지 단계마다 다친 아군 하나를 무작위로 회복",
  "Nursing heals 1 more.": "간호가 1 더 회복해요.",
  "This card is also on this map's list. Opens that map's cards.": "이 카드는 이 맵의 목록에도 있습니다. 그 맵의 카드를 엽니다.",
  "side map": "사이드 맵",

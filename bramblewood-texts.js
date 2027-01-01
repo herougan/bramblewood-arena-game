@@ -3752,7 +3752,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.eng52-act-nurse-desc": "Nurse N: heal a random hurt ally (below its max Health, not this card) for N. With no ally hurt, nothing happens.",
   "ui.eng52-act-nurse-text": "nurse a random hurt ally for {n}",
   "ui.eng52-log-nurse": "{name} nursed {target} for {n} HP. 💚",
-  "ui.eng52-chip-nursing": "Nursing: heals a random hurt ally every upkeep",
   "ui.rel2-murgle-open": "Murgle Mayhem is open! Look for the 🐸 on Sable Swampmire (Map {m}). Keys today: {n}.",
   "ui.rel2-tap-tip": "👁️ Touch and hold a card on the board to see where it will strike.",
   "ui.rel2-charts": "Charts",

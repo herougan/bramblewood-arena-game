@@ -27,7 +27,8 @@ const SPREAD1_APP = { places: { 21: 6 }, gaps: ['22-30'] };
 // 2027-01-01 (decision ZONES3-3): Maps 8 / 9 / 10 / 18 / 19 each gain one new skill (Wellspring, Disarm, Injury, Haze, Undermine; a zone counts once, as its skill). Real, not a double
 // count: no fight there shows more than 2 and a first fight shows 1, so they stay for this release. 2027-01-01 (ROAD2): Wellspring and Disarm moved to Maps 15 and 12 (4 new things each before), Undermine off Map 19: 8 and 9 one lower, 19 off the list.
 // 27: 6 (ROAD2, FUN2-1): Kin Rally with the Warren Scout; Map 26 before it has no room either.
-const CLUMPS_2026_12_25 = { 1: 10 /* 2026-12-31 (FOLD11): the owner's own list */, 3: 7, 4: 6, 6: 7, 7: 8, 8: 11, 9: 8, 10: 9, 11: 9, 13: 6, 16: 6, 17: 6, 18: 6, 21: 12, 27: 6, 32: 6, 35: 6, 40: 7 };
+// 17: 7 (2027-01-01, NOTES1-1): Revenge on the War Panther, the map's one card with no skill; it meets the player only in its own fights.
+const CLUMPS_2026_12_25 = { 1: 10 /* 2026-12-31 (FOLD11): the owner's own list */, 3: 7, 4: 6, 6: 7, 7: 8, 8: 11, 9: 8, 10: 9, 11: 9, 13: 6, 16: 6, 17: 7, 18: 6, 21: 12, 27: 6, 32: 6, 35: 6, 40: 7 };
 const log = console.log; console.log = () => {}; let S; try { S = require(path.join(ROOT, 'tools/spread1/spread_2026_12_25.js')); } finally { console.log = log; }
 const over = S.newAt.filter(r => r.n && r.total >= 6 && r.total > (CLUMPS_2026_12_25[r.n] || 0)).map(r => 'Map ' + r.n + ': ' + r.total);
 ok(!over.length, 'no new or larger clump of 6+ new things' + (over.length ? ': ' + over.join(', ') : ''));

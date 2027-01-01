@@ -4536,7 +4536,6 @@
  "Nurse N: heal a random hurt ally (below its max Health, not this card) for N. With no ally hurt, nothing happens.": "Cuidar N: cura N a un aliado herido al azar (bajo su Salud máxima, no esta carta). Sin aliados heridos, no pasa nada.",
  "nurse a random hurt ally for {n}": "cuidar {n} a un aliado herido al azar",
  "{name} nursed {target} for {n} HP. 💚": "{name} cuidó a {target} por {n} PV. 💚",
- "Nursing: heals a random hurt ally every upkeep": "Cuidados: cura a un aliado herido al azar en cada mantenimiento",
  "Nursing heals 1 more.": "Cuidados cura 1 más.",
  "This card is also on this map's list. Opens that map's cards.": "Esta carta también está en la lista de este mapa. Abre sus cartas.",
  "side map": "mapa secundario",

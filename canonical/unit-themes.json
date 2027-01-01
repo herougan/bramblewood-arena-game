@@ -2808,18 +2808,23 @@
    "animalGroup": "big cat",
    "subtype": null,
    "faction": "beasts",
-   "size": "large",
+   "size": "medium",
    "stage": 3,
    "firstMap": 17,
    "body": {
     "cost": 2,
     "wait": 3,
     "attack": 5,
-    "health": 18,
+    "health": 17,
     "dmg": "physical",
     "resist": []
    },
-   "skills": [],
+   "skills": [
+    [
+     "revenge",
+     null
+    ]
+   ],
    "types": [
     "Cat",
     "Felid"
@@ -5346,11 +5351,16 @@
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 8,
+    "health": 7,
     "dmg": "physical",
     "resist": []
    },
-   "skills": [],
+   "skills": [
+    [
+     "delivery",
+     "v 3, res berry"
+    ]
+   ],
    "types": [
     "Bear",
     "Ursid"
@@ -11986,7 +11996,7 @@
    "rarity": "common",
    "biomes": [
     "reef-ocean",
-    "caves"
+    "coast"
    ],
    "family": "crustacean",
    "sub": "Crustacean",
@@ -12027,12 +12037,12 @@
     "home": [],
     "fights": {
      "mb": 5,
-     "mg": 8
+     "mg": 5
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Ocean; fights mostly on caves",
+    "biome": "type Ocean; fights mostly on coast",
     "family": "species Crustacean",
     "faction": "default"
    }
@@ -13972,6 +13982,7 @@
      "mh": 1,
      "mtr": 14,
      "mn": 5,
+     "mg": 2,
      "mx": 2
     }
    },
@@ -19784,7 +19795,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 1,
-    "health": 4,
+    "health": 3,
     "dmg": "physical",
     "resist": []
    },
@@ -19795,7 +19806,7 @@
     ],
     [
      "nursing",
-     1
+     "v 1, berries 2"
     ]
    ],
    "types": [
@@ -20827,7 +20838,7 @@
      "m5"
     ],
     "fights": {
-     "m5": 2
+     "m5": 1
     }
    },
    "source": "map",
@@ -33020,21 +33031,25 @@
    "animalGroup": "jellyfish",
    "subtype": null,
    "faction": "wild",
-   "size": "small",
+   "size": "tiny",
    "stage": 1,
    "firstMap": 3,
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 2,
-    "health": 8,
+    "attack": 1,
+    "health": 4,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
+     "injured",
+     "v 4, deadly true"
+    ],
+    [
      "nova",
-     3
+     4
     ]
    ],
    "types": [
@@ -33936,7 +33951,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m5": 3,
+     "m5": 4,
      "m23": 9,
      "m24": 2,
      "mcm": 1
@@ -36041,7 +36056,7 @@
      "mtp": 1,
      "mjd": 3,
      "mi": 1,
-     "mg": 17
+     "mg": 18
     }
    },
    "source": "pack",
@@ -40253,7 +40268,7 @@
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 4,
+    "attack": 3,
     "health": 11,
     "dmg": "physical",
     "resist": []
@@ -40262,6 +40277,10 @@
     [
      "tide",
      null
+    ],
+    [
+     "trigger",
+     "onAllyStruck→heal 2"
     ]
    ],
    "types": [
@@ -40308,7 +40327,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 15,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
@@ -40316,6 +40335,10 @@
     [
      "guardian",
      null
+    ],
+    [
+     "nursing",
+     1
     ]
    ],
    "types": [
@@ -52722,7 +52745,7 @@
     ],
     [
      "nursing",
-     1
+     "v 1, who all"
     ]
    ],
    "types": [
@@ -58850,7 +58873,7 @@
    "rarity": "uncommon",
    "biomes": [
     "reef-ocean",
-    "caves"
+    "coast"
    ],
    "family": "crustacean",
    "sub": "Crustacean",
@@ -59489,7 +59512,7 @@
    "animalGroup": "jellyfish",
    "subtype": null,
    "faction": "wild",
-   "size": "large",
+   "size": "medium",
    "stage": 4,
    "firstMap": 56,
    "body": {
@@ -59523,8 +59546,8 @@
     "wait": 1,
     "rarityStep": 2,
     "eff": {
-     "attack": 1.5,
-     "health": 2.25
+     "attack": 3,
+     "health": 4.5
     },
     "N": 34.17,
     "N2": 203.68,
@@ -59539,13 +59562,17 @@
      },
      "cost": 2,
      "wait": 2,
-     "attack": 4,
-     "health": 16
+     "attack": 2,
+     "health": 8
     },
     "baseSkills": [
      [
+      "injured",
+      "v 4, deadly true"
+     ],
+     [
       "nova",
-      3
+      4
      ]
     ],
     "map": "mj",
