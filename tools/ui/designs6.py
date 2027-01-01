@@ -86,10 +86,6 @@ def faces():
     yield C('Where the shield sits: A or B', 'A is in the game.', P(f'{S}/cardface1/1-armor-two-ways.webp', 'A (built) and B'), say='A or B')
     yield C('For colour-blind players', 'Shape and place say which number is which.', P(f'{S}/cardface1/1-colour-blind.webp', 'As seen with colour blindness', w=1100))
     yield C('Poison behind the numbers', 'The goo and bubbles no longer cover Attack and Health.', P(f'{S}/cardface1/3-goo-390.webp', 'Before and after', w=900))
-    # 2027-01-01: CARDFACE2's pictures, once they are here: git checkout origin/cardface2 -- docs/design/cardface2. Numbered after everything else, so no number moves.
-    extra = os.path.join(D, 'cardface2')
-    for i, f in enumerate(sorted(os.listdir(extra)) if os.path.isdir(extra) else []):
-        if f.endswith(('.webp', '.png', '.gif')): yield dict(C(f'Card face, round two: {os.path.splitext(f)[0].replace("-", " ")}', 'From the second card-face round.', P(os.path.join(extra, f), 'Picture')), late=True)
 
 def ideas():
     yield C('Maps 41 to 60 as one walk', 'A proposal: every spell costs the river a cup. Nothing is built.', P(f'{REP}/maps50.png', 'The walk', w=1200), say='yes, no, or what to change')
@@ -100,7 +96,21 @@ def ideas():
         ('Results: each reward names its reason', 'One gold Next, the rest quiet links.', 'label-reward'), ('The Traveller speaks above the road', 'Never over the fight sheet; a gift hangs on the next card stop.', 'label-map')]:
         yield C(title, line + ' Proposed in round 5; I found no entry saying it was built.', P(f'{R5}/{pic}.webp', 'The page as it was then'), say='build it, or no')
 
-PAGES = [('screens', 'Screens', screens), ('battle', 'Battle effects', battle), ('activities', 'Activities', activities), ('art', 'Art', art), ('faces', 'Card faces', faces), ('ideas', 'Ideas not built', ideas)]
+def new():
+    """2027-01-01 evening: what came after the first 84, so numbered after them (no number moves)"""
+    fx = lambda n: os.path.join(A, f'art36/{n}/{n}.gif')
+    for c in [
+        C('A boss arrives: the picture drops and splashes', 'It falls stretched, the frame bends as it lands, water rises round it. Replaces the "tear" you disliked.', row(d('bossin2/octopus-390.webp', 'Before, then the three versions, phone')), row(d('bossin2/octopus-1366.webp', 'Computer'))),
+        C('Which splash: A smooth, B pixel, C pixel with smooth motion', 'A is in the game. All three are in the Effects Lab.', row(d('bossin2/splash-smooth.gif', 'A, half speed'), d('bossin2/splash-pixel.gif', 'B, half speed'), d('bossin2/splash-mix.gif', 'C, half speed')), say='A, B or C'),
+        C('Other grounds have their own splash', 'Lava, snow, leaves, sand, swamp and rock, by the map.', row(d('bossin2/biomes-390.webp', 'Phone')), row(d('bossin2/biomes-1366.webp', 'Computer'))),
+        C('Your crossed swords and heart are back, number on top', 'You liked the first symbols better, with the number laid over them.', P(f'{S}/cardface2/before-after.webp', 'Before and after')),
+        C('Tarot card frames: three pictures', 'Pictures only. Nothing is built until you pick.', row(d('cardface2/tarot-sun.webp', 'A: green and sun'), d('cardface2/tarot-moon.webp', 'B: parchment and moon'), d('cardface2/tarot-wood.webp', 'C: carved wood')), say='A, B, C, or keep today\'s'),
+        C('PixelLab animations: hammer on the anvil, falling star', 'The hammer plays when the Forge is upgraded or a gem is fused. The star lands on your rank after a win.', row(P(fx('hammer'), 'Hammer'), P(fx('star'), 'Star')), P(os.path.join(A, 'art36/ingame-390.webp'), 'In the game: before, after', w=800)),
+        C('PixelLab animations not used yet', 'A chest that opens, a pack that shimmers, a splash.', row(P(fx('chest'), 'Chest'), P(fx('pack'), 'Pack'), P(fx('splash'), 'Splash')), say='where you want them, or no'),
+        C('Tarot frames and a splash from Gemini', 'Today\'s outside help: what Gemini drew when asked for the same things.', row(P(f'{REP}/gemini-tarot-frames.png', 'Tarot frames'), P(f'{REP}/gemini-splash.png', 'Splash, step by step'))),
+    ]: yield dict(c, late=True)
+
+PAGES = [('new', 'New tonight', new), ('screens', 'Screens', screens), ('battle', 'Battle effects', battle), ('activities', 'Activities', activities), ('art', 'Art', art), ('faces', 'Card faces', faces), ('ideas', 'Ideas not built', ideas)]
 
 # ---- pictures
 def load(it):

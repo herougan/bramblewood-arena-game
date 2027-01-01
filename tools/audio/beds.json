@@ -1,0 +1,13 @@
+{
+ "_about": "SOUND5 (2027-01-01): the loops a place plays under its events (tools/audio/build_beds.py). A layer is [file (sources.json), dB, {from: s, rate, hp / lp: Hz, twice: seconds of a short recording laid twice, the second time a little slower}]; secs: the loop's length; gain: its level in the ambience's mix. Which place plays which: BED_OF in arena_app.js.",
+ "beds": {
+  "forest": {"secs": 40, "layers": [["G:park-ambiences/park_ambience_birds.wav", 0, {"from": 96, "hp": 120}]]},
+  "shore": {"secs": 40, "layers": [["G:sea-and-river-wave-sounds/VistulaShort_0.mp3", 0, {"from": 104, "hp": 60}]]},
+  "river": {"secs": 32, "layers": [["G:park-ambiences/park_ambience_river.wav", 0, {"from": 204, "hp": 80}]]},
+  "cave": {"secs": 36, "gain": 0.7, "layers": [["G:dripping-water-loop/atmosbasement.mp3_.flac", 0, {"twice": 19, "hp": 60}]]},
+  "desert": {"secs": 40, "gain": 1.2, "layers": [["G:wind1/wind1.wav", 0, {"from": 14, "hp": 90}]]},
+  "peaks": {"secs": 40, "gain": 1.4, "layers": [["G:storm-arwen-2022/storm_arwen_2022.flac", 0, {"from": 100, "hp": 130}]]},
+  "jungle": {"secs": 30, "layers": [["G:cicada-sounds/082526-cicadasounds2_0.ogg", 0, {"from": 1.5, "hp": 150, "lp": 7000}], ["G:ambient-bird-sounds/birds-isaiah658_0.ogg", -7, {"hp": 300}]]},
+  "rain": {"secs": 40, "gain": 2.5, "layers": [["G:rain-loopable/Rain OGG/3.ogg", 0, {"from": 1}]]}
+ }
+}

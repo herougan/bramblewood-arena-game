@@ -135,6 +135,7 @@ for(const k of ['e12-swipe', 'e12-sweep']){ const {e, P} = mk(5); const h = spaw
   /* 2026-12-12 (SKMAP1-CARDS): Prepare is on no map list: the plan took it off the Frostmoon Howler, the Woodland Caribou and the Beluga's Level 5 (dated plan lines); the owner's Owl Sentinel and ENG1202's Bumblebee Queen keep it */ const RDp = require('./lib/redesign.js');
   ok(withK('prepare').sort().join() === 'bumblebee-queen,owl-sentinel' && ['frostmoon-howler', 'woodland-caribou'].every(id=> RDp.skmap1Swapped(id, 'prepare')) && !JSON.stringify((cards.find(c=> c.id === 'beluga') || {}).levelSkills || {}).includes('prepare'), `4. Prepare on ENG1202's two cards and SKDIST2-1's Owl Sentinel and Woodland Caribou, Beluga at Level 5 (${withK('prepare').join(', ')})`);
   /* 2026-12-12 (SKMAP1-CARDS): Huge is featured on The Sundered Peak (Map 40, canonical/map-skills.json): its two carriers beside the Sperm Whale Elder */
-  ok(withK('huge').sort().join() === 'glacial-ape-king,rimeheart-colossus,sperm-whale-elder', `4. Huge on the Sperm Whale Elder and the Sundered Peak's two carriers (${withK('huge').join(', ')})`); }
+  // 2027-01-01 (DATAFIX1): FUN2-1 moved the Sperm Whale Elder to Map 25 and took Huge off it (Huge premieres on Map 40)
+  ok(withK('huge').sort().join() === 'glacial-ape-king,rimeheart-colossus', `4. Huge on the Sundered Peak's two carriers (${withK('huge').join(', ')})`); }
 
 console.log(`eng1202: ${n - fail}/${n} passed`); if(fail) process.exit(1);

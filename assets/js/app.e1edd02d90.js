@@ -2243,7 +2243,7 @@ const SoundKit = (()=>{
     const rate = v.rate || 12, maxSyl = Math.max(2, Math.min(wild ? 4 : 14, Math.round(rate * (wild ? .35 : .95))));
     const n = Math.max(2, Math.min(maxSyl, Math.ceil(letters.length / 2))), step = 1 / rate;
     const base = v.base || 320, spread = v.spread != null ? v.spread : .18, form = v.formant || 2.4;
-    const t0 = c.currentTime + .02, out = outNode(c);
+    const t0 = c.currentTime + .02 + (v.delay || 0), out = outNode(c);
     const mouth = c.createBiquadFilter(); mouth.type = 'peaking'; mouth.Q.value = v.q || 2.2; mouth.gain.value = 9;
     const soft = c.createBiquadFilter(); soft.type = 'lowpass'; soft.frequency.value = Math.min(9000, base * form * 2.6); soft.Q.value = .7;
     const WAVE_GAIN = {sine:1, triangle:1, square:.75, sawtooth:.8};
@@ -2537,6 +2537,7 @@ const SoundKit = (()=>{
     fireBreath(ms){ const d = Math.max(0.35, (ms||520)/1000); fnoise(d, 0.11, {type:'lowpass', freq:380, freqEnd:1600, q:0.8, attack:0.06}); fnoise(d*0.9, 0.05, {type:'bandpass', freq:2200, freqEnd:900, q:0.6, crackle:0.12, attack:0.05, delay:0.05}); sweep(110, 60, d, 'sawtooth', 0.03); },
     roar(){ fnoise(0.6, 0.09, {type:'lowpass', freq:600, freqEnd:200, q:1.2, attack:0.05}); sweep(160, 70, 0.55, 'sawtooth', 0.05); },
     growl(){ tone(80,0.35,'sawtooth',0.09); },
+    creatureCall(fam){ if(voiceVolume > 0) ac(); },
     play(){   fnoise(0.05, 0.09, {type:'bandpass', freq:2200, freqEnd:900, q:0.9, attack:0.002});
       fnoise(0.09, 0.08, {type:'lowpass', freq:700, freqEnd:180, attack:0.003, delay:0.01}); sweep(190, 110, 0.09, 'sine', 0.08, 0.01); tone(440, 0.07, 'triangle', 0.025, 0.02); },
     exile(){ tone(300,0.2,'sine',0.07); tone(200,0.22,'sine',0.05,0.08); },
@@ -2872,7 +2873,7 @@ const Ambience = (()=>{
     src.playbackRate.value = 0.9 + Math.random()*0.2;
     const f = c.createBiquadFilter(); f.type = o.type || 'lowpass'; f.frequency.value = o.freq || 500; f.Q.value = o.q || 0.7;
     const g = c.createGain(); g.gain.value = o.gain || 0.04;
-    src.connect(f); f.connect(g); g.connect(scene.bedBus || scene.bus);
+    src.connect(f); f.connect(g); g.connect(scene.madeBus || scene.bedBus || scene.bus);
     if(o.lfo){ const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = o.lfo; lg.gain.value = (o.gain||0.04)*(o.depth||0.5); l.connect(lg); lg.connect(g.gain); l.start(); scene.nodes.push(l); }
     if(o.sweep){ const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = o.sweep; lg.gain.value = o.sweepDepth || (o.freq||500)*0.5; l.connect(lg); lg.connect(f.frequency); l.start(); scene.nodes.push(l); }
     if(o.am){ const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = o.am; lg.gain.value = (o.gain||0.04)*0.9; l.connect(lg); lg.connect(g.gain); l.start(); scene.nodes.push(l); }
@@ -2896,16 +2897,17 @@ const Ambience = (()=>{
     src.connect(f); f.connect(g); g.connect(scene.bus); src.start(t, Math.random()*2); src.stop(t + dur + 0.05);
   }
   const rnd = (a,b)=> a + Math.random()*(b-a);
-  const bird = sc=>{ const n = 2 + Math.floor(Math.random()*4), base = rnd(2300, 3600); for(let i=0;i<n;i++) blip(sc, base*rnd(0.9,1.15), base*rnd(1.1,1.4), rnd(0.05,0.11), 'sine', 0.035, i*rnd(0.09,0.15)); };
-  const frog = sc=>{ const n = 2 + Math.floor(Math.random()*3), f = rnd(120, 200); for(let i=0;i<n;i++) blip(sc, f*1.4, f, 0.09, 'square', 0.018, i*0.16); };
-  const drip = sc=>{ const f = rnd(900, 1500); blip(sc, f, f*0.6, 0.06, 'sine', 0.05); blip(sc, f*0.95, f*0.58, 0.06, 'sine', 0.02, 0.26); blip(sc, f*0.9, f*0.56, 0.06, 'sine', 0.008, 0.52); };
+  const real = (name, gain, made)=> sc=>{ if(typeof Sound3 === 'undefined' || !Sound3.far(name, sc, gain)) made(sc); };
+  const bird = real('bird', 0.035, sc=>{ const n = 2 + Math.floor(Math.random()*4), base = rnd(2300, 3600); for(let i=0;i<n;i++) blip(sc, base*rnd(0.9,1.15), base*rnd(1.1,1.4), rnd(0.05,0.11), 'sine', 0.035, i*rnd(0.09,0.15)); });
+  const frog = real('frog', 0.03, sc=>{ const n = 2 + Math.floor(Math.random()*3), f = rnd(120, 200); for(let i=0;i<n;i++) blip(sc, f*1.4, f, 0.09, 'square', 0.018, i*0.16); });
+  const drip = real('wetPlip', 0.05, sc=>{ const f = rnd(900, 1500); blip(sc, f, f*0.6, 0.06, 'sine', 0.05); blip(sc, f*0.95, f*0.58, 0.06, 'sine', 0.02, 0.26); blip(sc, f*0.9, f*0.56, 0.06, 'sine', 0.008, 0.52); });
   const crackle = sc=>{ for(let i=0;i<3;i++) puff(sc, 0.03, 0.05, 'highpass', 3000, 0.7, i*rnd(0.02,0.08)); };
   const bubble = sc=>{ const n = 2 + Math.floor(Math.random()*4); for(let i=0;i<n;i++){ const f = rnd(250, 500); blip(sc, f, f*2.4, 0.06, 'sine', 0.03, i*rnd(0.05,0.12)); } };
-  const gust = sc=> puff(sc, rnd(2.5, 4.5), 0.06, 'bandpass', rnd(350, 600), 2, 0, rnd(800, 1300));
+  const gust = real('gust', 0, sc=> puff(sc, rnd(2.5, 4.5), 0.06, 'bandpass', rnd(350, 600), 2, 0, rnd(800, 1300)));
   const clank = sc=>{ const f = rnd(500, 900); blip(sc, f, f*0.98, 0.5, 'triangle', 0.02); blip(sc, f*2.76, f*2.7, 0.3, 'sine', 0.008); };
-  const thunder = (sc, delay)=> puff(sc, 3.2, 0.12, 'lowpass', 300, 0.6, delay||0, 60);
+  const thunder = (sc, delay)=>{ const go = real('thunder', 0.16, x=> puff(x, 3.2, 0.12, 'lowpass', 300, 0.6, 0, 60)); if(delay) sc.timers.push(setTimeout(()=>{ if(sc.alive) go(sc); }, delay*1000)); else go(sc); };
   const autoThunder = sc=>{ if(typeof matchState !== 'undefined' && matchState && !matchState.over) return; thunder(sc); };
-  const cry = sc=> blip(sc, rnd(1700, 2100), rnd(1100, 1300), 0.55, 'sine', 0.025);
+  const cry = sc=> (sc.kind === 12 || sc.flavor === 'mc' ? gullCry : hawkCry)(sc), cry0 = sc=> blip(sc, rnd(1700, 2100), rnd(1100, 1300), 0.55, 'sine', 0.025), gullCry = real('gull', 0.03, cry0), hawkCry = real('raptor', 0.022, cry0);
   const lavaPop = sc=>{ const f = rnd(70, 110);
     blip(sc, f, f*1.9, 0.22, 'sine', 0.05); blip(sc, f*2.2, f*0.8, 0.09, 'triangle', 0.035, 0.2);
     puff(sc, 0.05, 0.05, 'bandpass', 900, 1.2, 0.2);
@@ -2919,9 +2921,9 @@ const Ambience = (()=>{
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.012, t + 1.1); g.gain.exponentialRampToValueAtTime(0.0001, t + 2.5); o.connect(f); f.connect(g); g.connect(sc.bus); o.start(t); o.stop(t + 2.6); };
   const plop = sc=>{ const f = rnd(500, 800); blip(sc, f*0.6, f*1.6, 0.08, 'sine', 0.035); puff(sc, 0.25, 0.012, 'highpass', 3000, 0.7, 0.05); };
   const splash = sc=>{ puff(sc, 0.5, 0.05, 'bandpass', 1300, 0.8, 0, 600); puff(sc, 0.9, 0.02, 'lowpass', 400, 0.7, 0.08, 150); };
-  const howlFar = sc=>{ blip(sc, 330, 520, 0.6, 'triangle', 0.008); blip(sc, 520, 500, 1.2, 'triangle', 0.007, 0.55); blip(sc, 500, 300, 0.7, 'triangle', 0.005, 1.7); };
+  const howlFar = real('wolf', 0.02, sc=>{ blip(sc, 330, 520, 0.6, 'triangle', 0.008); blip(sc, 520, 500, 1.2, 'triangle', 0.007, 0.55); blip(sc, 500, 300, 0.7, 'triangle', 0.005, 1.7); });
   const drumFar = sc=>{ const n = 4 + Math.floor(Math.random()*4); for(let i=0;i<n;i++) blip(sc, 110, 55, 0.22, 'sine', i%2 ? 0.02 : 0.03, i*0.38); };
-  const hoot = sc=>{ blip(sc, 420, 380, 0.28, 'sine', 0.02); blip(sc, 400, 360, 0.42, 'sine', 0.018, 0.45); };
+  const hoot = real('owl', 0.03, sc=>{ blip(sc, 420, 380, 0.28, 'sine', 0.02); blip(sc, 400, 360, 0.42, 'sine', 0.018, 0.45); });
   const chime = sc=>{ [2093, 2637, 3136, 2349].slice(0, 2 + Math.floor(Math.random()*3)).forEach((f, i)=> blip(sc, f, f, 0.6, 'sine', 0.008, i*0.13)); };
   const clink = sc=>{ blip(sc, 3200, 3150, 0.25, 'triangle', 0.01); blip(sc, 4100, 4050, 0.2, 'sine', 0.006, 0.12); };
   const flutter = sc=>{ for(let i=0;i<10;i++) puff(sc, 0.03, 0.012, 'bandpass', 1800, 2, i*0.045); };
@@ -2929,7 +2931,7 @@ const Ambience = (()=>{
   const crab = sc=>{ const n = 3 + Math.floor(Math.random()*4); for(let i=0;i<n;i++) puff(sc, 0.015, 0.02, 'highpass', 4200, 1, i*rnd(0.06, 0.14)); };
   const twig = sc=>{ puff(sc, 0.04, 0.04, 'highpass', 2000, 1, 0); puff(sc, 0.03, 0.02, 'bandpass', 1200, 2, 0.05); };
   const chirps = sc=>{ const n = 6 + Math.floor(Math.random()*6), f = rnd(4200, 5200); for(let i=0;i<n;i++) blip(sc, f, f*1.02, 0.03, 'square', 0.004, i*0.07); };
-  const growl = sc=> blip(sc, rnd(55, 70), rnd(45, 55), 1.4, 'sawtooth', 0.012);
+  const growl = real('bear', 0.02, sc=> blip(sc, rnd(55, 70), rnd(45, 55), 1.4, 'sawtooth', 0.012));
   const whirr = sc=>{ for(let i=0;i<14;i++) puff(sc, 0.02, 0.006, 'bandpass', 2600, 4, i*0.03); };
   const rumble = sc=> puff(sc, 2.4, 0.08, 'lowpass', 160, 0.6, 0, 50);
   const hiss = sc=> puff(sc, 2.2, 0.03, 'highpass', 4000, 0.6, 0, 1800);
@@ -3000,8 +3002,8 @@ const Ambience = (()=>{
     const r = fl ? Object.assign({}, r0, {events: (r0.events||[]).concat(fl.events||[]), beds: fl.beds && (fl.bedsKind == null || fl.bedsKind === kind) ? fl.beds : r0.beds}) : r0;
     const fade = c.createGain(); fade.gain.setValueAtTime(0.0001, c.currentTime); fade.gain.exponentialRampToValueAtTime(1, c.currentTime + 1.8); fade.connect(o);
     const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 18000; lp.connect(fade);
-    const bus = c.createGain(); bus.connect(lp); const bedBus = c.createGain(); bedBus.connect(bus);
-    const sc = {kind, flavor: flavor || null, bus, bedBus, lp, out: fade, nodes:[], timers:[], alive:true, layers:{}};
+    const bus = c.createGain(); bus.connect(lp); const bedBus = c.createGain(); bedBus.connect(bus); const madeBus = c.createGain(); madeBus.connect(bedBus);
+    const sc = {kind, flavor: flavor || null, bus, bedBus, madeBus, lp, out: fade, nodes:[], timers:[], alive:true, layers:{}};
     r.beds.forEach(b=> bed(sc, b));
     if(r.drone) drone(sc, r.drone[0], r.drone[1]);
     (r.events||[]).forEach(([fn, lo, hi])=> runEvent(sc, fn, lo, hi));
@@ -3043,10 +3045,12 @@ const Ambience = (()=>{
     const want = {sand: !!fx.sand && !fx.rain, rumble: !!fx.rumble, fog: !!fx.fog, rain: !!fx.rain, wind: !!fx.wind, embers: !!fx.embers, insects: !!fx.insects, surf: !!fx.surf};
     Object.keys(LAYERS).forEach(n=>{ const L = LAYERS[n], has = sc.layers[n];
       if(want[n] && !has){ const lg = c.createGain(); lg.gain.setValueAtTime(0.0001, c.currentTime); lg.gain.linearRampToValueAtTime(1, c.currentTime + 2); lg.connect(L.dest === 'out' ? sc.out : sc.bus);
-        const ls = sc.layers[n] = {bus:lg, nodes:[], timers:[], alive:true, kind:sc.kind, flavor:sc.flavor}; L.start(ls); if(L.on) L.on(sc, true); }
+        const mb = c.createGain(); mb.connect(lg); const ls = sc.layers[n] = {bus:lg, bedBus:lg, madeBus:mb, nodes:[], timers:[], alive:true, kind:sc.kind, flavor:sc.flavor}; L.start(ls); if(L.on) L.on(sc, true); }
       else if(!want[n] && has){ delete sc.layers[n]; killLayer(has); if(L.on) L.on(sc, false); } });
+    if(typeof Sound3 !== 'undefined'){ Sound3.place(sc, fx.bed || BED_KIND[sc.kind]); if(sc.layers.rain) Sound3.place(sc.layers.rain, 'rain'); }
     if(sc.layers.sand){ sc.layers.sand.storm = !!fx.storm; sc.layers.sand.glass = !!fx.glass; }
   }
+  const BED_KIND = {home: 'forest', nest: 'forest', 3: 'cave', 11: 'rain', 12: 'shore'};
   function retire(sc){
     if(!sc) return; sc.alive = false; sc.timers.forEach(clearTimeout);
     Object.keys(sc.layers || {}).forEach(n=> killLayer(sc.layers[n])); sc.layers = {};
@@ -3089,6 +3093,7 @@ const Ambience = (()=>{
     refresh(){ if(!allowed()){ retire(cur); cur = null; } else apply(); },
     info(){ return cur ? {kind: cur.kind, flavor: cur.flavor, layers: Object.keys(cur.layers)} : null; },
     current(){ return cur ? cur.kind : null; },
+    scene(){ return cur; },
     setVolume(v){ vol = v; const c = C(); if(master && c) master.gain.setTargetAtTime(vol*LEVEL, c.currentTime, 0.1); if(vol <= 0){ retire(cur); cur = null; } else apply(); },
     duck(keep, holdMs){
       try{ Songbook.duck(keep, holdMs); }catch(e){}
@@ -3182,7 +3187,7 @@ const bwSoundFile = ()=> typeof Sound3 === 'undefined' ? ensureGroup('sound3') :
 if(typeof window !== 'undefined'){ ['pointerup', 'touchend', 'click', 'keydown'].forEach(t=> window.addEventListener(t, bwAudioWake, {capture: true, passive: true}));
   ['pageshow', 'focus'].forEach(t=> window.addEventListener(t, bwAudioWake)); document.addEventListener('visibilitychange', bwAudioWake); };
 const MATCH_AMBIENCE_FLAVOR = new Set(['mpd']);;
-const AMB_SAND_BIOMES = new Set(['desert', 'paledesert']), AMB_RUMBLE_KINDS = new Set([2, 8, 10]);;
+const AMB_SAND_BIOMES = new Set(['desert', 'paledesert']), AMB_RUMBLE_KINDS = new Set([2, 8, 10]), BED_OF = {forest: 'forest', meadow: 'forest', beach: 'shore', reef: 'shore', water: 'river', cave: 'cave', desert: 'desert', warfield: 'desert', castle: 'desert', savanna: 'jungle', swamp: 'jungle', alpine: 'peaks', tundra: 'peaks', frostfire: 'peaks'};;
 const LIVE_STATUS_ROWS = [
   ['poison', 'poison', 'Poison', n=> `takes ${n} damage at upkeep, then loses 1 stack. Heals don’t touch it; Cure does.`, true],
   ['toxin', 'toxin', 'Toxin', n=> `takes ${n} damage every round. It never wears off and can’t be cured.`, true],
@@ -8750,6 +8755,7 @@ const BARK_KINDS = [
 ];;
 const BARK_MAX_LEN = 48, BARK_HOLD_S = 1.08, BARK_SHOW_MS = 1650;;
 let barkCurrent = null;;
+const arriveCalls = {match: null, seen: new Set(), at: 0};;
 const HandDrag = (function(){
   const MAX_TILT = 30;
   function tiltAt(x){

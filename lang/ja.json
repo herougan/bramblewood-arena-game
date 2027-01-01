@@ -7801,8 +7801,9 @@
  "{n} of them open a {pack} in the Shop.": "{n}個でショップの{pack}を開けられる。",
  "Enough for a {pack}: open it in the Shop.": "{pack}に足りた：ショップで開けよう。",
  "{pack}: trade {token} for it in the Shop": "{pack}：ショップで{token}と交換",
+ "{n} tokens of a clan open its booster: {cards} cards found in no other pack.": "同じ氏族のトークン{n}個でブースターを開封：ほかのパックにはないカード{cards}枚。",
+ "The Burrowing Owl waits in Ambush. Which wolves still stand after the round?": "アナホリフクロウが待ち伏せ。ラウンド後に立っているオオカミは？",
  "A Water Bolt flies before the swing: two hits a turn. The middle can be clear before they are ready.": "ウォーターボルトは攻撃の前に飛ぶ。1ターンに2回当たる。敵の準備が整う前に中央を空けられる。",
  "Bleed adds up with every bite and hurts the enemy on its own turn. Start in the first round.": "出血は噛むたびにたまり、敵の番に敵を傷つける。1ラウンド目から始めよう。",
- "Sleep Powder falls on those it reaches. Asleep, the archer misses its turn: that is the round you need.": "眠り粉は届く相手に降る。眠った射手は番を失う。必要なのはその1ラウンドだ。",
- "The Crocodile waits in Ambush. Which wolves still stand after the round?": "ワニが待ち伏せ。ラウンド後に立っているオオカミは？"
+ "Sleep Powder falls on those it reaches. Asleep, the archer misses its turn: that is the round you need.": "眠り粉は届く相手に降る。眠った射手は番を失う。必要なのはその1ラウンドだ。"
 }

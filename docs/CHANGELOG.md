@@ -3,7 +3,7 @@
 - **Players, a quicker start with an old account:** old saves and published card or map changes made the start stop and read up to seven late files in line. 121 functions moved to the files read first; now none is read that way.
 - **Players, the results after a win:** a bramble that fell during a hit-stop left every animation at 6% of its speed, on the results page too. The clock goes back to normal.
 - **Players, the second lesson:** leaving it while the joining leader speaks no longer leaves the words over the village.
-- **Players, puzzles:** the Map 21 puzzle has a Crocodile in Ambush (the Lynx pounces now); three hints are 20 words or fewer.
+- **Players, puzzles:** three hints are 20 words or fewer.
 - **Players, a rainy hour** (one in ten): the first tap on the road no longer waits for late files.
 - **Repository:** five design films as WebP instead of GIF (14.4 to 5.0 MB): tracked files were 8 MB over the 500 MB cap.
 - **Checks:** `oldAccount`, `oldPlayer`, `oldGuest` in `tools/perf/app_cover.js` (`tests/lib/old-account.js`: old keys, every kind of published row); the tool now sees functions in files read in line. `loadfix1` reads every late file, last first, before the app and at three moments of its first run.
@@ -25,6 +25,22 @@
 - **Players:** a hammer strikes an anvil, with sparks, when the Forge is upgraded or a gem is fused. A star drops onto your rank on the results card. Temper looks as before.
 - **Code:** one sheet `art/fx/anim36.png`, CSS `steps()` (`.an36` in the template), `an36Hammer()`. Off at Effects None and with reduced motion; no long task while it plays (headless Chromium, 390). Splash (for the boss arrival), chest and pack frames in `docs/art/art36/`.
 - Refers to: (a) Hearthstone, Balatro · (b) the made thing is shown being made; a reward lands on the result it praises.
+## 2027-01-01 Package DATAFIX1: the new card data after ROAD2 and SUBDROP1
+- **Players:** Swarm shows its number on a card in the hand and the Codex (the Lynx and the Swarm Matriarch 3, the Tunnel Ant 2); the symbol stood alone.
+- **Map 21's puzzle "The wolves come in"** has the Burrowing Owl in Ambush. The Lynx there pounces since ROAD2 and no longer waits in Ambush. Same answer, same reward.
+- **Four booster cards grow a little less** so each level stays inside the budget of the map that gives them. At Level 10: Wound Reaver 3/13 (was 4/12), Colossal Squid 7/26 (8/27), Naked Mole-rat Digger 3/13 with Excavate 2 (2/10 with Excavate 4), Stonecracker Vulture with Arrow 4 (5). Level 1 is as it was.
+- **The Shop's clan shelf** says its cards are "found in no other pack": seven of them are also a puzzle's reward.
+- **Data:** the Lynx and the Swarm Matriarch in the one-key form (`tools/fold_skill_params_2026_11_07.py`); 360 boards before and after play the same. The Pack Editor's suggestions drawn again (no clan card, none of the four theme cards).
+- **Checks that a decision changed** name it in the test: FUN2-1 (vfxf, keywords c / e, eng1202, bal25, ui27, puzzle-core, name1), SUBDROP1-2 (content17, bal25, puzzle-core), ROAD2-1 (bal14). Trap 1's own measure waits for the next balance pass.
+- Refers to: (a) Hearthstone (from memory, not looked up) · (b) a symbol with a strength shows the strength.
+## 2027-01-01 Package SOUND5: animals, weather and places sound like themselves (owner 01-01 14:14: "SFX imporvements using a better bigger open sourcel library of soudns")
+- **Players, voices:** wolves howl, bees buzz, otters chitter, bears growl: 31 animal families have recorded calls. Each family calls once a fight, when the first of it lands; a leader's line opens with its call, then the babble reads it. On the Voice slider, silent with "Voice lines: Off".
+- **Players, in a fight:** ice, fire, water, rain, wind, thunder, mud, leaves, chains, locks, eating and heavy landings are recordings, two or three takes each. So are the arrivals: a boss (drums and a gong), nightfall (crickets and an owl), the fields, the five zone signs. A win has a small crowd. 96% of the sounds of ten fights are recordings now (was 88%); magic stays made.
+- **Players, places:** forest, shore, river, cave, desert, mountains, swamp and rain have a recorded loop of 30 to 40 s in place of the made noise, as quiet as before, on the Ambience slider. The Pale Desert stays still.
+- **Weight:** the sounds grow by 564 KB, a place's loop is 118 to 157 KB and only the one you are in is fetched. Nothing before the first touch; no loop on a data saver or a small phone.
+- **Listen:** `docs/design/sound5/listen.html`, 68 numbered pairs, before and after.
+- **Refers to:** (a) Hearthstone, a voice for every minion; Hollow Knight, an air for every region · (b) recognition over recall (Nielsen). Read first: `docs/knowledge/game-audio.md` (now with the free libraries GitHub holds, and a shopping list for the owner's computer).
+- **Code:** `CALL_OF`, `far`, `bed`, `place` in `bramblewood-sound3.js`; `creatureCall`, `arriveCall`, `barkSay`, `BED_OF`, `madeBus` in `arena_app.js`. Tools: `fetch_sources.py`, `sources.json` (every file's address, author, licence), `build_beds.py`, `credits_sounds.py`, `sound5_page.js`. 154 CC0 recordings (`CREDITS.md`). Test: `tests/sound5-2027-01-01.js`. Design: `docs/design/sound5-2027-01-01.md`. Decisions SOUND5-1 to -3.
 
 ## 2027-01-01 Package ROAD2: four theme cards, zones spread out, 13 fights nearer their target
 - **Players, four cards that reward a theme** (FUN2-1): Sperm Whale Elder 5/15 (Map 25, Tsunami, no longer Huge), Warren Scout 2/10 (27, Kin Rally 2), Lynx 3/10 (28, Pounce 3, +3 Attack for every ally with Pounce), Swarm Matriarch 2/11 (29, Flying, +3 Attack for every ally with Swarm). Decks built for fun win 10.0% on Maps 31-40 (was 7.7).

@@ -4818,7 +4818,7 @@ function renderVfxForEvent(ev){
   if((ev.type==='play'||ev.type==='discard') && ev.side==='B') SoundKit.play();
   if(ev.type==='discard') try{ enemyPitchVfx(ev); }catch(e){}
   if(ev.type==='play' && ev.leader && !ev.gladiator && ev.side !== (viewerHandPid(matchState)===1 ? 'A' : 'B')){ const at = enemyLeaderLandMs(); noteMatchFx(at + LEADER_THRONE_WAIT_MS); setTimeout(()=> leaderThroneVfx(ev.uid, {enemy:true, defId:ev.defId, landed:true}), at); }
-  if(ev.type==='play' && !ev.reserve && ev.uid != null){ const u = ev.uid, dId = ev.defId, lead = !!ev.leader; setTimeout(()=>{ try{ maybeBark(u, 'play', {defId:dId, leader:lead}); }catch(e){} }, lead ? 380 + LEADER_THRONE_FX_MS + 200 : 650); }
+  if(ev.type==='play' && !ev.reserve && ev.uid != null){ const u = ev.uid, dId = ev.defId, lead = !!ev.leader; setTimeout(()=>{ try{ if(!maybeBark(u, 'play', {defId:dId, leader:lead})) arriveCall(u, getCardDefs()[dId]); }catch(e){} }, lead ? 380 + LEADER_THRONE_FX_MS + 200 : 650); }
 }
 function collGainHTML(ids){ let n = 0; [...new Set(ids)].forEach(id=>{ n += cardPoints(id); }); return n ? `<p class="coll-gain">${escapeHtml(TX('ui.col-gain', {n}))}</p>` : ''; }
 function battleLightAt(el, dmgType, big){
@@ -4950,6 +4950,6 @@ function maybeBark(uid, kind, opts){
   }
   barkState.roundBy.set(key, round);
   const text = lines[Math.floor(Math.random()*lines.length)].slice(0, BARK_MAX_LEN);
-  return barkShow({uid:key, text, voice:barkVoiceFor(d), forced, kind, at:Date.now(), tries:0});
+  return barkShow({uid:key, text, def:d, voice:barkVoiceFor(d), forced, kind, at:Date.now(), tries:0});
 }
 __bwLateIn.appl00=1;

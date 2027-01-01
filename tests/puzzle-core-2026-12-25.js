@@ -59,9 +59,9 @@ const KP = JSON.parse(execFileSync('python3', ['-I', '-c', py, JSON.stringify(re
 const LIGHT = new Set(['flying', 'tide', 'diurnal', 'nocturnal', 'crepuscular', 'dry', 'heat', 'frostbite', 'mountainClimber', 'keenSense', 'darksight', 'purblind', 'slow', 'recoil', 'fragile', 'feeble', 'heavyMetal', 'hatchling']); // as tools/spread1/spread_2026_12_25.js
 const NOT_ANIMAL = new Set(['Elemental', 'Undead', 'Plant', 'Fungi', 'Dragon']);
 ok(new Set(rewards).size === rewards.length, 'no reward card twice (' + rewards.length + ' cards)');
-// 2027-01-01 (TESTDEBT21): SUBDROP1 gave 16 of these pool cards a clan booster (7 are puzzle rewards too: one copy here, more there); FUN2 put the Bramblewood Lynx on Map 28's list, seven maps after its puzzle
-const SINCE = new Set(['bramblewood-lynx']);
-const notPool = rewards.filter(id=>{ const d = BYC[id]; return !d || d.pool || !(G.isUnattainable(d) || (d.source && ['puzzle', 'clan'].includes(d.source.kind)) || SINCE.has(id)); });
+// 2027-01-01 (DATAFIX1): eight rewards got a second way in: seven are in a clan's booster (SUBDROP1-2), the Lynx is in Map 28's packs (FUN2-1). The puzzle still gives its copy
+const ALSO = d=> !!d.source && (d.source.kind === 'clan' || d.id === 'bramblewood-lynx');
+const notPool = rewards.filter(id=>{ const d = BYC[id]; return !d || d.pool || !(G.isUnattainable(d) || (d.source && d.source.kind === 'puzzle') || ALSO(d)); });
 ok(!notPool.length, 'every reward is a pool card: no fight, pack or other source gives it (or the puzzle itself)' + (notPool.length ? ': ' + notPool.join(', ') : ''));
 // a Dragon-tagged card whose animal is a real one counts (PUZZLE1-3 kept the Tunnel Wyrm: a giant worm, animal "worm", species tag Dragon)
 const realAnimal = d=> !NOT_ANIMAL.has((d.species || ['Elemental'])[0]) || ((d.species || [])[0] === 'Dragon' && /^[a-z -]+$/.test(d.animal || '') && !/dragon|wyvern|drake/.test(d.animal));
