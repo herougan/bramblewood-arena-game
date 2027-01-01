@@ -1,3 +1,7 @@
+## 2027-01-01 Package OPT24: the forced reads of a fight's redraw are not the cost (ledger C5)
+- **Players:** no change. Nothing built: taking the reading features out altogether saved under 6% of the redraws.
+- **Code:** `tools/perf/redraw.js --stub`, and the turn's whole main thread, layout and style time.
+
 ## 2027-01-01 Package OPT23: keeping fight tiles over a redraw does not pay (ledger C5)
 - **Players:** no change. Keeping the tiles that did not change was built and measured; a turn's redraw was no faster, so it was left out.
 - **Code:** `tools/perf/redraw.js` (what a fight's redraws cost, tiles kept). Numbers: `docs/perf/ledger.md` row C5.
