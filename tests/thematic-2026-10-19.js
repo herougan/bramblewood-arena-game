@@ -61,7 +61,7 @@ REC.forEach(p=>{ const c = defs[p.id];
   else if(dataFixMoved(c)) ok(true, `1. ${p.id}: moved on by DATAFIX (${JSON.stringify(s)})`);
   else if(laterMoved(c)) ok(true, `1. ${p.id}: moved on by MAPORDER1-D / BIOAUDIT1 / REWFIX1 (${JSON.stringify(s)})`);
   else if(ownerListed(c) && !(p.poolSlot === 'pack' && s && s.kind === 'pack' && s.tier === 1)) ok(true, `1. ${p.id}: placed by the owner's lists (${JSON.stringify(s)}${c.unattainable ? ', cut' : ''})`);
-  else if(p.poolSlot === 'pack') ok(s && s.kind === 'pack' && s.tier === 1, `1. ${p.id}: made for a pack, in the basic pack pool (tier 1)`);
+  else if(p.poolSlot === 'pack') ok(s && (s.kind === 'pack' && s.tier === 1 || s.kind === 'clan') /* SUBDROP1: a clan's own card comes from its booster */, `1. ${p.id}: made for a pack, in the basic pack pool (tier 1)`);
   else { const fam = family(p.poolMap), host = s && fam.find(m=> m.id === s.id), node = host && host.nodes.find(x=> x.key === s.node);
     ok(s && s.kind === 'map' && node, `1. ${p.id}: a skirmish-only reward on a fight of its map (${p.poolMap}): ${s && s.id}/${s && s.node}`);
     ok(node && RR.roadRarityOk(c.rarity, numOf(host), node.kind), `1. ${p.id}: ${c && c.rarity} within the ${s && s.node} (${node && node.kind}) cap`); }

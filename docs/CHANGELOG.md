@@ -5,6 +5,9 @@
 - **Refers to:** (a) Hearthstone (the number lies on a picture of what it counts) · (b) never colour alone: shape, place, then colour; contrast from the digit's own edge.
 - **Not in the game, for the owner:** three tarot-like frames (gold sun on green, moon on parchment, star on carved wood) on real cards at close-up, hand and board size: `docs/design/cardface2/`.
 - **Code:** one CARDFACE2 block in `arena_template.html`; `tools/ui/card_symbols.py` draws the 17 symbols, `tools/ui/tarot_frames.py` the frames. Tests: `cardface1` has the digits' height and the eleven Attack pictures; `battle3`, `daunt2`, `pl1`, `ui23` read the new look.
+## 2027-01-01 Package DESIGNS6: review pages for everything since 30 December (design only, nothing in the game)
+- **Owner:** one numbered board per change (before and after, frames or versions), on pages Start here, Screens, Battle effects, Activities, Art, Card faces, Ideas not built. Answer by number. Built by `tools/ui/designs6.py` into `/home/claude/r6canvas/project` for the coordinator to publish.
+- **Refers to:** (a) the review boards of DESIGNS5 · (b) Recognition rather than recall (Nielsen 6).
 
 ## 2027-01-01 Package ROAD2: four theme cards, zones spread out, 13 fights nearer their target
 - **Players, four cards that reward a theme** (FUN2-1): Sperm Whale Elder 5/15 (Map 25, Tsunami, no longer Huge), Warren Scout 2/10 (27, Kin Rally 2), Lynx 3/10 (28, Pounce 3, +3 Attack for every ally with Pounce), Swarm Matriarch 2/11 (29, Flying, +3 Attack for every ally with Swarm). Decks built for fun win 10.0% on Maps 31-40 (was 7.7).
