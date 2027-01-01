@@ -117,7 +117,7 @@ const save = pg=> pg.evaluate(()=> BramblewoodPuzzle.parse(localStorage.getItem(
     await open(pg, ['mu:7-1']);
     await pg.evaluate(()=>{ codexSubTab = 'puzzles'; switchTab('codex'); }); await pg.waitForSelector('.pz-row'); await pg.waitForTimeout(800);
     const text = await pg.locator('.pz-book').textContent();
-    ok(await pg.locator('.pz-row').count() === 20 && /3 \S+ 20|3 of 20/.test(text), tag + ': 20 rows, 3 solved');
+    ok(await pg.locator('.pz-row').count() === 30 && /3 \S+ 30|3 of 30/.test(text), tag + ': 30 rows, 3 solved'); // 2027-01-01 (COLLECT1B): + the ten puzzle fights
     ok(!/Bloodworm|Hedgerow Shrew|Pill Bug/.test(text) && /Abbey Goose/.test(text), tag + ': only paid cards are named');
     ok(await pg.evaluate(()=>{ const d = document.documentElement; return d.scrollWidth <= d.clientWidth + 1; }), tag + ': no sideways scroll');
     // the card offers a deck swap after a solve: close it for the picture and the Go tap
