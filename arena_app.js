@@ -18972,7 +18972,7 @@ function forgeUpgradeHTML(){
     ${/* 2026-10-15 (user: "Village Forge should just say its tier. No need for the extra text. e.g. <Forge> <Tier 1> is sufficient.
        The Tier 1 can keep its current font."): what it tempers moved into the tooltip. */''}
     <div class="fu-now" title="${escapeAttr(cur.name + ': tempers to Lv ' + cur.cap + ', cards up to ' + rarName(cur.upTo))}"><b>🏭 Forge</b> <small>Tier ${cur.tier}</small></div>
-    ${next ? `<div class="fu-next"><span>Next: <b>${escapeHtml(next.name)}</b>, Lv ${next.cap} and up to ${escapeHtml(rarName(next.upTo))}</span>
+    ${next ? `<div class="fu-next"><span>Next: <b>${escapeHtml(next.name)}</b>, ${escapeHtml(TX('ui.fg3-tier-gain', {n: next.cap, rarity: _t(rarName(next.upTo))}))}</span>
       ${c.why === 'map' ? `<span class="fu-gate">🗺️ ${mapLockText(next.map, `Opens at Map ${next.map}`) /* 2026-10-18: Maps 26 and 31 aren't charted yet */}</span>` : ''}
       <button type="button" class="btn small primary" id="forgeUpgradeBtn" ${c.ok ? '' : 'aria-disabled="true"'}>⬆️ Upgrade the Forge${btnCostHTML(Object.assign({}, next.cost, next.metal ? {metal: next.metal} : {}) /* 2026-11-03 (ECON3, ECON2-8): its Metal */, next.strange ? [{icon: matIconHTML('strange-materia', {size: 'sm', tap: false}), need:next.strange, have:ownedCount('strange-materia'), label:strangeMateriaSourceText()}] : [])}</button></div>` : `<div class="fu-next"><span>Fully upgraded. 🔥</span></div>`}
     ${adminModeEnabled ? `<button type="button" class="btn small ghost" id="forgeTierEditBtn">✏️ Edit tier prices</button>` : ''}

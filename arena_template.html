@@ -9466,6 +9466,7 @@
   @media (max-width:560px){ .forge-anvil-empty{display:grid; grid-template-columns:104px minmax(0,1fr); align-items:center; justify-items:center; column-gap:10px; padding:0;} .forge-anvil-empty .anvil-art{grid-row:1 / 3; width:104px; height:84px;} #view-forge .forge-anvil-empty .fg3-ask{margin:0 0 4px;} }
   .anvil-stage .anvil-art{filter:drop-shadow(0 0 10px rgba(255,150,40,.95)) drop-shadow(0 0 26px rgba(255,100,20,.7));}
   .anvil-stage .forge-preview-wrap{margin-bottom:-22px;}
+  .forge-curve > summary{min-height:44px; line-height:44px;}
   .anvil-stage .forge-glow{opacity:1; width:300px; height:200px; bottom:-10px; background:radial-gradient(ellipse at 50% 55%, rgba(255,190,80,.75), rgba(255,110,30,.35) 45%, transparent 70%); animation:fg3Heat .6s ease-out;}
   @keyframes fg3Heat{from{opacity:0;}}
   @media (prefers-reduced-motion: reduce){ .anvil-stage .forge-glow{animation:none;} }
@@ -12018,7 +12019,7 @@ body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs):not(.in-match) #view-play{pa
 .community-tabs .community-title{color:#ffe9b0; text-shadow:0 1px 2px rgba(0,0,0,.6);}
 @media (max-width:560px){ .community-tabs{flex-wrap:wrap; justify-content:center; row-gap:6px;} }
 #view-codex .section-divider > .st-sub{color:#e9dcc0;}
-@media (max-width:560px){ .forge-modes{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:2px; width:auto; border-radius:14px;} .forge-mode{display:flex; flex-direction:column; align-items:center; gap:0; padding:5px 2px; min-height:48px; font-size:12px; border-radius:10px; overflow-wrap:anywhere;} .forge-mode .fg-mi{font-size:19px;} .forge-mode{font-size:11.5px;} #view-forge .forge-toolbar .fg-wide{display:none;} #view-forge .forge-toolbar .ib-btn{width:40px;} #view-forge .forge-toolbar :is(.forge-chip, #forgeFuseAllBtn){padding-left:8px; padding-right:8px;} }
+@media (max-width:560px){ .forge-modes{display:flex; flex-wrap:wrap; justify-content:center; gap:2px; width:auto; border-radius:14px;} .forge-mode{display:flex; flex-direction:column; align-items:center; gap:0; padding:5px 4px; min-height:48px; flex:1 0 76px; max-width:100%; font-size:12px; border-radius:10px; overflow-wrap:anywhere;} .forge-mode .fg-mi{font-size:19px;} .forge-mode{font-size:11.5px;} #view-forge .forge-toolbar .fg-wide{display:none;} #view-forge .forge-toolbar .ib-btn{width:40px;} #view-forge .forge-toolbar :is(.forge-chip, #forgeFuseAllBtn){padding-left:8px; padding-right:8px;} }
 /* 2026-10-13 UI audit: on small cards the skill badges sat on top of the Attack and Health numbers; they lift above the
    stat row instead and shrink a little. */
 @container (max-width: 96px){
@@ -13373,7 +13374,7 @@ body.pg-has-ds2 #cardPop{z-index:9100 !important;} /* 2026-11-12 (package PERF3)
   .hay-nest .nest-plus{position:absolute; display:grid; place-items:center; width:46%; aspect-ratio:1; max-width:110px; border-radius:50%; background:rgba(30,20,10,.92); font-size:22px;}
   .hay-nest.is-hero .nest-plus{font-size:52px;}
   /* 2027-01-01 (package FORGE3): what is growing and what can go in; a ready one is the loudest thing on the page */
-  .nest-say{order:-1; flex:0 0 100%; display:flex; flex-direction:column; align-items:center; gap:2px; margin:-14px 0 0; padding:6px 12px; border-radius:12px; background:rgba(40,28,14,.92); color:#fff3d6; text-align:center; font-size:13px;}
+  .nest-say{order:-1; flex:0 0 100%; display:flex; flex-direction:column; align-items:center; gap:2px; flex-basis:min(420px, 100%); margin:-14px calc((100% - min(420px, 100%)) / 2) 0; padding:6px 12px; border-radius:12px; background:rgba(40,28,14,.92); color:#fff3d6; text-align:center; font-size:13px;}
   .nest-say b{font:800 16px 'Baloo 2',system-ui,sans-serif;}
   .hay-nest.is-hero.is-ready .nest-thing{border-radius:50%; box-shadow:0 0 0 5px #ffd76a, 0 0 44px 20px rgba(255,205,80,.9);}
   .hay-nest.is-hero.is-ready .nest-time{font-size:24px; box-shadow:0 0 22px 6px rgba(255,205,80,.8);}

@@ -7814,5 +7814,6 @@
  "{name} is growing": "{name} வளர்கிறது",
  "An empty nest": "காலியான கூடு",
  "You can put in: 🥚 {e} · 🌱 {y}": "வைக்கலாம்: 🥚 {e} · 🌱 {y}",
- "Eggs come from the road, babies from fights.": "முட்டைகள் பாதையிலும் குட்டிகள் சண்டையிலும் கிடைக்கும்."
+ "Eggs come from the road, babies from fights.": "முட்டைகள் பாதையிலும் குட்டிகள் சண்டையிலும் கிடைக்கும்.",
+ "Lv {n} and up to {rarity}": "நிலை {n}, {rarity} வரை"
 }

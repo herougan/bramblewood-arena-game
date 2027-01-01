@@ -7814,5 +7814,6 @@
  "{name} is growing": "{name} 자라는 중",
  "An empty nest": "빈 둥지",
  "You can put in: 🥚 {e} · 🌱 {y}": "넣을 수 있음: 🥚 {e} · 🌱 {y}",
- "Eggs come from the road, babies from fights.": "알은 길에서, 새끼는 전투에서 얻어요."
+ "Eggs come from the road, babies from fights.": "알은 길에서, 새끼는 전투에서 얻어요.",
+ "Lv {n} and up to {rarity}": "Lv {n}, {rarity}까지"
 }

@@ -7813,5 +7813,6 @@
  "{name} is growing": "{name} grandit",
  "An empty nest": "Un nid vide",
  "You can put in: 🥚 {e} · 🌱 {y}": "À installer : 🥚 {e} · 🌱 {y}",
- "Eggs come from the road, babies from fights.": "Les œufs viennent de la route, les petits des combats."
+ "Eggs come from the road, babies from fights.": "Les œufs viennent de la route, les petits des combats.",
+ "Lv {n} and up to {rarity}": "niv. {n}, jusqu'à {rarity}"
 }

@@ -7812,5 +7812,6 @@
  "{name} is growing": "{name} wächst",
  "An empty nest": "Ein leeres Nest",
  "You can put in: 🥚 {e} · 🌱 {y}": "Zum Einsetzen: 🥚 {e} · 🌱 {y}",
- "Eggs come from the road, babies from fights.": "Eier findest du unterwegs, Junge nach Kämpfen."
+ "Eggs come from the road, babies from fights.": "Eier findest du unterwegs, Junge nach Kämpfen.",
+ "Lv {n} and up to {rarity}": "Stufe {n}, bis {rarity}"
 }
