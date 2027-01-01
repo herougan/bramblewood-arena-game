@@ -2426,5 +2426,1292 @@
     ]
    }
   }
+ ],
+ "fights": [
+  {
+   "id": "w1-mf-fight",
+   "map": 1,
+   "mapId": "mf",
+   "side": false,
+   "kind": "fight",
+   "after": "1-2",
+   "premiere": "thorns",
+   "teaches": [
+    "thorns"
+   ],
+   "reward": null,
+   "title": "ui.pz-mf-fight",
+   "line": "ui.pz-mf-fight-q",
+   "tip": "ui.pz-mf-fight-tip",
+   "content": {
+    "board": {
+     "A": [],
+     "B": [
+      {
+       "id": "hedgerow-shrew",
+       "slot": 0,
+       "hp": 2,
+       "wait": 0
+      }
+     ]
+    },
+    "hq": {
+     "A": 5,
+     "B": 4
+    },
+    "hand": [
+     "soldier-ant",
+     "bramble-sprout",
+     "crossed-eyes"
+    ],
+    "lumber": 0,
+    "rules": {},
+    "seed": 7,
+    "goal": {
+     "type": "win",
+     "round": 2
+    },
+    "cards": {
+     "soldier-ant": {
+      "attack": 3,
+      "health": 7,
+      "wait": 1,
+      "cost": 0,
+      "effects": {}
+     },
+     "bramble-sprout": {
+      "attack": 1,
+      "health": 4,
+      "wait": 0,
+      "cost": 0,
+      "effects": {
+       "thorns": 2
+      }
+     },
+     "crossed-eyes": {
+      "attack": 2,
+      "health": 4,
+      "wait": 0,
+      "cost": 0,
+      "effects": {}
+     },
+     "hedgerow-shrew": {
+      "attack": 2,
+      "health": 5,
+      "wait": 0,
+      "cost": 0,
+      "effects": {
+       "foraging": 1
+      }
+     }
+    },
+    "solution": [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      -1
+     ]
+    ],
+    "par": 2,
+    "lines": 19,
+    "wins": 2,
+    "trap": [
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      -1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "w1-mb-fight",
+   "map": 2,
+   "mapId": "mb",
+   "side": false,
+   "kind": "fight",
+   "after": "2-1",
+   "premiere": "crabClaws",
+   "teaches": [
+    "crabClaws"
+   ],
+   "reward": null,
+   "title": "ui.pz-mb-fight",
+   "line": "ui.pz-mb-fight-q",
+   "tip": "ui.pz-mb-fight-tip",
+   "content": {
+    "board": {
+     "A": [],
+     "B": [
+      {
+       "id": "conch-crawler",
+       "slot": 0,
+       "hp": 2,
+       "wait": 1
+      }
+     ]
+    },
+    "hq": {
+     "A": 5,
+     "B": 5
+    },
+    "hand": [
+     "cricket-drummer",
+     "opossum-faker",
+     "open-ocean-hermit-crab"
+    ],
+    "lumber": 1,
+    "rules": {},
+    "seed": 7,
+    "goal": {
+     "type": "win",
+     "round": 2
+    },
+    "cards": {
+     "cricket-drummer": {
+      "attack": 1,
+      "health": 3,
+      "wait": 0,
+      "cost": 0,
+      "effects": {
+       "inspiring": 1,
+       "diurnal": 1
+      }
+     },
+     "opossum-faker": {
+      "attack": 2,
+      "health": 11,
+      "wait": 1,
+      "cost": 1,
+      "effects": {
+       "foraging": 1
+      }
+     },
+     "open-ocean-hermit-crab": {
+      "attack": 1,
+      "health": 5,
+      "wait": 0,
+      "cost": 0,
+      "effects": {
+       "tide": true,
+       "armor": 1,
+       "crabClaws": true
+      }
+     },
+     "conch-crawler": {
+      "attack": 2,
+      "health": 5,
+      "wait": 1,
+      "cost": 0,
+      "effects": {
+       "tide": true,
+       "armor": 1
+      }
+     }
+    },
+    "solution": [
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      -1
+     ]
+    ],
+    "par": 2,
+    "lines": 19,
+    "wins": 1,
+    "trap": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      -1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "w1-mq-fight",
+   "map": 3,
+   "mapId": "mq",
+   "side": false,
+   "kind": "fight",
+   "after": "1-A-2",
+   "premiere": "guardian",
+   "teaches": [
+    "guardian"
+   ],
+   "reward": null,
+   "title": "ui.pz-mq-fight",
+   "line": "ui.pz-mq-fight-q",
+   "tip": "ui.pz-mq-fight-tip",
+   "content": {
+    "board": {
+     "A": [
+      {
+       "id": "red-backed-salamander",
+       "slot": 0,
+       "hp": 2,
+       "wait": 0
+      }
+     ],
+     "B": [
+      {
+       "id": "puddle-skimmer",
+       "slot": -1,
+       "hp": 7,
+       "wait": 0
+      },
+      {
+       "id": "soldier-ant",
+       "slot": 0,
+       "hp": 4,
+       "wait": 1
+      },
+      {
+       "id": "chipmunk-cavalry",
+       "slot": 1,
+       "hp": 4,
+       "wait": 1
+      }
+     ]
+    },
+    "hq": {
+     "A": 5,
+     "B": 4
+    },
+    "hand": [
+     "rodent-king",
+     "jay-pilferer",
+     "terrier-pup"
+    ],
+    "lumber": 2,
+    "rules": {},
+    "seed": 7,
+    "goal": {
+     "type": "win",
+     "round": 2
+    },
+    "cards": {
+     "rodent-king": {
+      "attack": 3,
+      "health": 15,
+      "wait": 2,
+      "cost": 2,
+      "effects": {
+       "foraging": 1,
+       "guardian": true
+      }
+     },
+     "jay-pilferer": {
+      "attack": 2,
+      "health": 8,
+      "wait": 0,
+      "cost": 1,
+      "effects": {
+       "foraging": 1
+      }
+     },
+     "terrier-pup": {
+      "attack": 2,
+      "health": 6,
+      "wait": 0,
+      "cost": 0,
+      "effects": {
+       "guardian": true
+      }
+     },
+     "red-backed-salamander": {
+      "attack": 2,
+      "health": 4,
+      "wait": 1,
+      "cost": 0,
+      "effects": {
+       "nursing": 2
+      }
+     },
+     "puddle-skimmer": {
+      "attack": 2,
+      "health": 8,
+      "wait": 1,
+      "cost": 0,
+      "effects": {
+       "speed": {
+        "kind": "swift"
+       }
+      }
+     },
+     "soldier-ant": {
+      "attack": 3,
+      "health": 7,
+      "wait": 1,
+      "cost": 0,
+      "effects": {}
+     },
+     "chipmunk-cavalry": {
+      "attack": 2,
+      "health": 6,
+      "wait": 0,
+      "cost": 1,
+      "effects": {
+       "guardian": true
+      }
+     }
+    },
+    "keep": 1,
+    "solution": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "par": 2,
+    "lines": 29,
+    "wins": 2,
+    "trap": [
+     [
+      0,
+      -1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "w1-mp-fight",
+   "map": 4,
+   "mapId": "mp",
+   "side": false,
+   "kind": "fight",
+   "after": "2-A-1",
+   "premiere": "waterBolt",
+   "teaches": [
+    "arrow"
+   ],
+   "reward": null,
+   "title": "ui.pz-mp-fight",
+   "line": "ui.pz-mp-fight-q",
+   "tip": "ui.pz-mp-fight-tip",
+   "content": {
+    "board": {
+     "A": [],
+     "B": [
+      {
+       "id": "beaver-builder",
+       "slot": -1,
+       "hp": 4,
+       "wait": 1
+      },
+      {
+       "id": "red-backed-salamander",
+       "slot": 0,
+       "hp": 2,
+       "wait": 1
+      }
+     ]
+    },
+    "hq": {
+     "A": 5,
+     "B": 2
+    },
+    "hand": [
+     "soldier-ant",
+     "beaver-builder",
+     "beachcomber-sanderling"
+    ],
+    "lumber": 0,
+    "rules": {},
+    "seed": 7,
+    "goal": {
+     "type": "win",
+     "round": 2
+    },
+    "cards": {
+     "soldier-ant": {
+      "attack": 3,
+      "health": 7,
+      "wait": 1,
+      "cost": 0,
+      "effects": {}
+     },
+     "beaver-builder": {
+      "attack": 1,
+      "health": 4,
+      "wait": 0,
+      "cost": 0,
+      "effects": {
+       "guardian": true,
+       "arrow": {
+        "v": 1,
+        "type": "water",
+        "form": "bolt"
+       }
+      }
+     },
+     "beachcomber-sanderling": {
+      "attack": 1,
+      "health": 5,
+      "wait": 0,
+      "cost": 0,
+      "effects": {
+       "foraging": 1,
+       "delivery": 1
+      }
+     },
+     "red-backed-salamander": {
+      "attack": 2,
+      "health": 4,
+      "wait": 1,
+      "cost": 0,
+      "effects": {
+       "nursing": 2
+      }
+     }
+    },
+    "keep": 4,
+    "solution": [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "par": 2,
+    "lines": 19,
+    "wins": 1,
+    "trap": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      -1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "w1-mc-fight",
+   "map": 5,
+   "mapId": "mc",
+   "side": false,
+   "kind": "fight",
+   "after": "3-1",
+   "premiere": "arrow",
+   "teaches": [
+    "arrow"
+   ],
+   "reward": null,
+   "title": "ui.pz-mc-fight",
+   "line": "ui.pz-mc-fight-q",
+   "tip": "ui.pz-mc-fight-tip",
+   "content": {
+    "hand": [
+     "eagle-sharpshooter",
+     "driftwood-crab",
+     "muskrat-reedgatherer"
+    ],
+    "board": {
+     "A": [],
+     "B": [
+      {
+       "id": "red-backed-salamander",
+       "slot": 0,
+       "hp": 3,
+       "wait": 1
+      }
+     ]
+    },
+    "hq": {
+     "A": 5,
+     "B": 5
+    },
+    "lumber": 1,
+    "goal": {
+     "type": "win",
+     "round": 3
+    },
+    "rules": {},
+    "seed": 7,
+    "cards": {
+     "eagle-sharpshooter": {
+      "attack": 2,
+      "health": 6,
+      "wait": 1,
+      "cost": 2,
+      "effects": {
+       "flying": true,
+       "arrow": 3
+      }
+     },
+     "driftwood-crab": {
+      "attack": 2,
+      "health": 8,
+      "wait": 1,
+      "cost": 1,
+      "effects": {
+       "armor": 1,
+       "triggers": [
+        {
+         "on": "onAttacked",
+         "do": "gain",
+         "amount": 1,
+         "resource": "lumber"
+        }
+       ]
+      }
+     },
+     "muskrat-reedgatherer": {
+      "attack": 2,
+      "health": 6,
+      "wait": 1,
+      "cost": 0,
+      "effects": {
+       "delivery": 1
+      }
+     },
+     "red-backed-salamander": {
+      "attack": 2,
+      "health": 4,
+      "wait": 1,
+      "cost": 0,
+      "effects": {
+       "nursing": 2
+      }
+     }
+    },
+    "solution": [
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      -1
+     ],
+     null
+    ],
+    "par": 2,
+    "lines": 29,
+    "wins": 2,
+    "trap": [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      -1
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "w1-mw-fight",
+   "map": 6,
+   "mapId": "mw",
+   "side": false,
+   "kind": "fight",
+   "after": "5-1",
+   "premiere": "poison",
+   "teaches": [
+    "poison"
+   ],
+   "reward": null,
+   "title": "ui.pz-mw-fight",
+   "line": "ui.pz-mw-fight-q",
+   "tip": "ui.pz-mw-fight-tip",
+   "content": {
+    "board": {
+     "A": [],
+     "B": [
+      {
+       "id": "planarian-splitter",
+       "slot": 0,
+       "hp": 3,
+       "wait": 0
+      },
+      {
+       "id": "swamp-alligator",
+       "slot": 1,
+       "hp": 6,
+       "wait": 1
+      }
+     ]
+    },
+    "hq": {
+     "A": 9,
+     "B": 4
+    },
+    "hand": [
+     "opossum-faker",
+     "kittiwake-flock",
+     "fire-ant-raft"
+    ],
+    "lumber": 1,
+    "rules": {},
+    "seed": 7,
+    "goal": {
+     "type": "win",
+     "round": 3
+    },
+    "cards": {
+     "opossum-faker": {
+      "attack": 2,
+      "health": 11,
+      "wait": 1,
+      "cost": 1,
+      "effects": {
+       "foraging": 1
+      }
+     },
+     "kittiwake-flock": {
+      "attack": 1,
+      "health": 4,
+      "wait": 0,
+      "cost": 0,
+      "effects": {
+       "flying": true,
+       "guardian": true,
+       "swarm": true
+      }
+     },
+     "fire-ant-raft": {
+      "attack": 2,
+      "health": 8,
+      "wait": 1,
+      "cost": 1,
+      "effects": {
+       "tide": true,
+       "swarm": [
+        "Ants"
+       ],
+       "poison": 1
+      }
+     },
+     "planarian-splitter": {
+      "attack": 3,
+      "health": 9,
+      "wait": 1,
+      "cost": 1,
+      "effects": {
+       "foraging": 1
+      }
+     },
+     "swamp-alligator": {
+      "attack": 3,
+      "health": 9,
+      "wait": 2,
+      "cost": 2,
+      "effects": {
+       "armor": 2,
+       "ambush": 2
+      }
+     }
+    },
+    "keep": 6,
+    "solution": [
+     [
+      2,
+      0
+     ],
+     [
+      1,
+      -1
+     ],
+     null
+    ],
+    "par": 2,
+    "lines": 31,
+    "wins": 1,
+    "trap": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     null
+    ]
+   }
+  },
+  {
+   "id": "w1-m8-fight",
+   "map": 7,
+   "mapId": "m8",
+   "side": false,
+   "kind": "fight",
+   "after": "6-2",
+   "premiere": "bleed",
+   "teaches": [
+    "bleed"
+   ],
+   "reward": null,
+   "title": "ui.pz-m8-fight",
+   "line": "ui.pz-m8-fight-q",
+   "tip": "ui.pz-m8-fight-tip",
+   "content": {
+    "board": {
+     "A": [],
+     "B": [
+      {
+       "id": "earthworm",
+       "slot": -1,
+       "hp": 3,
+       "wait": 1
+      },
+      {
+       "id": "beaver-builder",
+       "slot": 0,
+       "hp": 4,
+       "wait": 0
+      }
+     ]
+    },
+    "hq": {
+     "A": 5,
+     "B": 5
+    },
+    "hand": [
+     "alligator-gar",
+     "lamprey",
+     "mosquito-cloud"
+    ],
+    "lumber": 1,
+    "rules": {},
+    "seed": 7,
+    "goal": {
+     "type": "win",
+     "round": 3
+    },
+    "cards": {
+     "alligator-gar": {
+      "attack": 3,
+      "health": 10,
+      "wait": 2,
+      "cost": 1,
+      "effects": {
+       "tide": true,
+       "bleed": 3
+      }
+     },
+     "lamprey": {
+      "attack": 2,
+      "health": 6,
+      "wait": 0,
+      "cost": 1,
+      "effects": {
+       "sap": true
+      }
+     },
+     "mosquito-cloud": {
+      "attack": 1,
+      "health": 5,
+      "wait": 0,
+      "cost": 0,
+      "effects": {
+       "flying": true,
+       "bleed": 1
+      }
+     },
+     "earthworm": {
+      "attack": 0,
+      "health": 7,
+      "wait": 0,
+      "cost": 0,
+      "effects": {
+       "regen": 1
+      }
+     },
+     "beaver-builder": {
+      "attack": 1,
+      "health": 4,
+      "wait": 0,
+      "cost": 0,
+      "effects": {
+       "guardian": true,
+       "arrow": {
+        "v": 1,
+        "type": "water",
+        "form": "bolt"
+       }
+      }
+     }
+    },
+    "solution": [
+     [
+      2,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     null
+    ],
+    "par": 2,
+    "lines": 34,
+    "wins": 1,
+    "trap": [
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      -1
+     ],
+     null
+    ]
+   }
+  },
+  {
+   "id": "w1-mu-fight",
+   "map": 8,
+   "mapId": "mu",
+   "side": false,
+   "kind": "fight",
+   "after": "7-2",
+   "premiere": "sleepPowder",
+   "teaches": [
+    "sleepPowder"
+   ],
+   "reward": null,
+   "title": "ui.pz-mu-fight",
+   "line": "ui.pz-mu-fight-q",
+   "tip": "ui.pz-mu-fight-tip",
+   "content": {
+    "board": {
+     "A": [],
+     "B": [
+      {
+       "id": "shell-drop-gull",
+       "slot": -1,
+       "hp": 3,
+       "wait": 0
+      },
+      {
+       "id": "beaver-builder",
+       "slot": 0,
+       "hp": 2,
+       "wait": 1
+      }
+     ]
+    },
+    "hq": {
+     "A": 5,
+     "B": 4
+    },
+    "hand": [
+     "razorbill",
+     "phoenix-mushrooms",
+     "grey-seal-bull"
+    ],
+    "lumber": 3,
+    "rules": {},
+    "seed": 7,
+    "goal": {
+     "type": "win",
+     "round": 3
+    },
+    "cards": {
+     "razorbill": {
+      "attack": 2,
+      "health": 6,
+      "wait": 1,
+      "cost": 1,
+      "effects": {
+       "flying": true,
+       "speed": {
+        "kind": "swift"
+       }
+      }
+     },
+     "phoenix-mushrooms": {
+      "attack": 2,
+      "health": 5,
+      "wait": 1,
+      "cost": 2,
+      "effects": {
+       "sleepPowder": 1,
+       "bloomCopy": {
+        "mode": "and",
+        "when": [
+         "wet",
+         "sunny"
+        ]
+       }
+      }
+     },
+     "grey-seal-bull": {
+      "attack": 3,
+      "health": 11,
+      "wait": 2,
+      "cost": 1,
+      "effects": {
+       "tide": true,
+       "guardian": true,
+       "armor": 1
+      }
+     },
+     "shell-drop-gull": {
+      "attack": 2,
+      "health": 3,
+      "wait": 1,
+      "cost": 0,
+      "effects": {
+       "flying": true,
+       "arrow": 1
+      }
+     },
+     "beaver-builder": {
+      "attack": 1,
+      "health": 4,
+      "wait": 0,
+      "cost": 0,
+      "effects": {
+       "guardian": true,
+       "arrow": {
+        "v": 1,
+        "type": "water",
+        "form": "bolt"
+       }
+      }
+     }
+    },
+    "keep": 1,
+    "solution": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     null
+    ],
+    "par": 2,
+    "lines": 31,
+    "wins": 1,
+    "trap": [
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      -1
+     ],
+     null
+    ]
+   }
+  },
+  {
+   "id": "w1-m4-fight",
+   "map": 9,
+   "mapId": "m4",
+   "side": false,
+   "kind": "fight",
+   "after": "8-4",
+   "premiere": "sonar",
+   "teaches": [
+    "sonar"
+   ],
+   "reward": null,
+   "title": "ui.pz-m4-fight",
+   "line": "ui.pz-m4-fight-q",
+   "tip": "ui.pz-m4-fight-tip",
+   "content": {
+    "hand": [
+     "cave-pseudoscorpion",
+     "echo-screecher",
+     "cave-flitter"
+    ],
+    "board": {
+     "A": [
+      {
+       "id": "jay-pilferer",
+       "slot": 0,
+       "hp": 6,
+       "wait": 1
+      }
+     ],
+     "B": [
+      {
+       "id": "limpet-clinger",
+       "slot": 0,
+       "hp": 7,
+       "wait": 1
+      },
+      {
+       "id": "star-nosed-mole",
+       "slot": 1,
+       "hp": 2,
+       "wait": 0
+      }
+     ]
+    },
+    "hq": {
+     "A": 5,
+     "B": 6
+    },
+    "lumber": 1,
+    "goal": {
+     "type": "win",
+     "round": 2
+    },
+    "rules": {
+     "dark": "absolute"
+    },
+    "seed": 7,
+    "cards": {
+     "cave-pseudoscorpion": {
+      "attack": 3,
+      "health": 9,
+      "wait": 0,
+      "cost": 0,
+      "effects": {
+       "poison": 2,
+       "parasite": true
+      }
+     },
+     "echo-screecher": {
+      "attack": 3,
+      "health": 6,
+      "wait": 1,
+      "cost": 1,
+      "effects": {
+       "flying": true,
+       "nocturnal": true,
+       "sonar": true
+      }
+     },
+     "cave-flitter": {
+      "attack": 2,
+      "health": 2,
+      "wait": 0,
+      "cost": 0,
+      "effects": {
+       "flying": true,
+       "sap": true,
+       "sonar": true
+      }
+     },
+     "jay-pilferer": {
+      "attack": 2,
+      "health": 8,
+      "wait": 0,
+      "cost": 1,
+      "effects": {
+       "foraging": 1
+      }
+     },
+     "limpet-clinger": {
+      "attack": 0,
+      "health": 8,
+      "wait": 0,
+      "cost": 0,
+      "effects": {
+       "tide": true,
+       "armor": 2
+      }
+     },
+     "star-nosed-mole": {
+      "attack": 1,
+      "health": 3,
+      "wait": 0,
+      "cost": 0,
+      "effects": {
+       "speed": {
+        "kind": "swift"
+       },
+       "foraging": 1
+      }
+     }
+    },
+    "solution": [
+     [
+      1,
+      -1
+     ],
+     [
+      2,
+      -2
+     ]
+    ],
+    "par": 2,
+    "lines": 37,
+    "wins": 1,
+    "trap": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      -1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "w1-mh-fight",
+   "map": 10,
+   "mapId": "mh",
+   "side": false,
+   "kind": "fight",
+   "after": "12-2",
+   "premiere": "stealth",
+   "teaches": [
+    "stealth"
+   ],
+   "reward": null,
+   "title": "ui.pz-mh-fight",
+   "line": "ui.pz-mh-fight-q",
+   "tip": "ui.pz-mh-fight-tip",
+   "content": {
+    "board": {
+     "A": [],
+     "B": [
+      {
+       "id": "land-tiller",
+       "slot": -1,
+       "hp": 3,
+       "wait": 1
+      },
+      {
+       "id": "planarian-splitter",
+       "slot": 0,
+       "hp": 7,
+       "wait": 0
+      }
+     ]
+    },
+    "hq": {
+     "A": 5,
+     "B": 8
+    },
+    "hand": [
+     "bison-bulldozer",
+     "roe-deer",
+     "fawn-scout"
+    ],
+    "lumber": 2,
+    "rules": {},
+    "seed": 7,
+    "goal": {
+     "type": "win",
+     "round": 3
+    },
+    "cards": {
+     "bison-bulldozer": {
+      "attack": 3,
+      "health": 12,
+      "wait": 1,
+      "cost": 1,
+      "effects": {
+       "guardian": true,
+       "injured": 2
+      }
+     },
+     "roe-deer": {
+      "attack": 2,
+      "health": 7,
+      "wait": 1,
+      "cost": 1,
+      "effects": {
+       "stealth": true
+      }
+     },
+     "fawn-scout": {
+      "attack": 1,
+      "health": 5,
+      "wait": 0,
+      "cost": 0,
+      "effects": {
+       "stealth": true
+      }
+     },
+     "land-tiller": {
+      "attack": 1,
+      "health": 5,
+      "wait": 0,
+      "cost": 0,
+      "effects": {
+       "foraging": 1
+      }
+     },
+     "planarian-splitter": {
+      "attack": 3,
+      "health": 9,
+      "wait": 1,
+      "cost": 1,
+      "effects": {
+       "foraging": 1
+      }
+     }
+    },
+    "keep": 4,
+    "solution": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      -1
+     ]
+    ],
+    "par": 3,
+    "lines": 65,
+    "wins": 2,
+    "trap": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      -1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
  ]
 }

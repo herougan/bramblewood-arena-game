@@ -6579,6 +6579,7 @@ function envCardHTML(row, i, artKey){
 }
 function leaveMatchResumable(){
   const m = matchState;
+  if(m && m.puzzle) return endMatch();
   if(m && m.coop && !m.over && !m.resultDecided && GD.kind !== 'solo') return gdLeaveAsk();
   if(m && m.resultDecided){ if(matchResultPending(m)){ showToast(TX('toast.ed-result-saving')); return; } endMatch(); return; }
   if(m && !m.over && !m.resolving) saveResumeSnapshot();
@@ -6590,7 +6591,7 @@ function leaveMatchResumable(){
 function endMatch(opts){
   if(matchState && matchState.fxLib){ closeEffectsLibrary(); return; }
   if(matchState && matchState.coop && !(opts && opts.coopKeep)){ try{ gdClose(true); }catch(e){} return; }
-  if(matchState) villageLost = matchState.winner === 1 ? 0 : -1;
+  if(matchState && !matchState.puzzle) villageLost = matchState.winner === 1 ? 0 : -1;
   try{ packHoldForReplay = 0; }catch(e){}
   standardMatchActive = false;
   if(matchState && matchState.openedMap) mapPaidNote(matchState);
@@ -6607,7 +6608,7 @@ function endMatch(opts){
   if(matchState && matchState.testKit) stopTestKit();
   if(matchState && matchState.mode==='async') clearAsyncMatchState();
   if(matchState && matchState.mode==='liveRanked') leaveLiveMatch();
-  matchState = null; renderPlay();
+  matchState = null; syncDungeonChip();   renderPlay();
   restoreMatchReturnSpot();
 }
 function raidClockPillHTML(m){ const off = m.coopRoundOffset | 0  , cap = (m.raidRoundCap|0) - off, n = Math.max(1, Math.min(cap, (m.round || 1) - off)), last = n >= cap;

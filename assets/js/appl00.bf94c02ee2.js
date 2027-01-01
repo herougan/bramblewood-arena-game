@@ -944,6 +944,7 @@ async function resolveRoundCore(opts){
   const eng19HandPid = viewerHandPid(m), eng19Before = new Set(((m.players[eng19HandPid] || {}).hand || []).map(h=> h.uid));
   m._coinRound = m.engine.coinHolder ? m.engine.coinHolder() : null;
   let over = (m.forcedWinner!=null) ? true : (opts && opts.run) ? !!opts.run(events) : m.engine.resolveCombat(m.players, m.sideOf, m.stats, events, firstPidOf(m));
+  if(m.puzzle){ m.puzzleEnd = BramblewoodPuzzle.fight.state(m.puzzle, m.players, m.round); over = !!m.puzzleEnd; }
   if(over && m.mode === 'rogue') expeditionDecideNow(m);
   m._eng19HandHold = new Set(((m.players[eng19HandPid] || {}).hand || []).map(h=> h.uid).filter(u=> !eng19Before.has(u)));
   m._rrCombatDone = true; m._needsCommit = false; m._rrFails = 0;
@@ -1183,6 +1184,7 @@ async function resolveRoundCore(opts){
     if(!over && m.raidRoundCap && m.round >= m.raidRoundCap){ m.forcedWinner = 0; m.endReason = 'raidTime'; over = true; }
   }
   if(!over && m.coop && m.raidRoundCap && m.round >= m.raidRoundCap){ m.forcedWinner = 0; m.endReason = 'raidTime'; over = true; }
+  if(over && m.puzzle){ await pzCall('pzFightEnd', m); return; }
   if(over){
     noteMatchResultDecided(m);
     const p1dead = m.players[1].hq.hp<=0, p2dead = m.players[2].hq.hp<=0;

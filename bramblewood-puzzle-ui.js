@@ -2,8 +2,8 @@
 // NOT part of the app script: assemble_arena.py ships this file with canonical/puzzles.json as the lazy group `puzzle`
 // (assets/js/grp-puzzle.<hash>.js), loaded by ensureGroup on the first map, Home or Codex visit. Entry points: pzMapMount, pzHome, pzCodex.
 // The rules, scores, save and reward-once are bramblewood-puzzle.js (BramblewoodPuzzle); this file only draws.
-var PZ_BUILT = ['look', 'who']; // Paths, Next round and Drill stay hidden until PUZZLE3 / PUZZLE4 build their screens
-var PZ_ICON = {look: '🔍', who: '🦉', paths: '🧩', next: '🔮', drill: '🎖️'};
+var PZ_BUILT = ['look', 'who', 'fight' /* 2027-01-01 (COLLECT1B) */]; // Paths, Next round and Drill stay hidden until PUZZLE3 / PUZZLE4 build their screens
+var PZ_ICON = {look: '🔍', who: '🦉', paths: '🧩', next: '🔮', drill: '🎖️', fight: '⚔️'};
 var PZ_TRY = {}; // Who goes there?: clues shown and wrong names this visit, so closing and reopening does not give the stars back
 
 function pzLoad(){ try{ return BramblewoodPuzzle.parse(localStorage.getItem(BramblewoodPuzzle.KEY)); }catch(e){ return BramblewoodPuzzle.newSave(); } }
@@ -73,6 +73,8 @@ function pzStyle(){
 .pz-row > span{flex:1; min-width:0;} .pz-row b{display:block;} .pz-row small{color:var(--ink-muted);}
 .pz-row.is-locked{opacity:.6;}
 .pz-more{min-height:44px;}
+.pz-hand{display:flex; justify-content:center; gap:8px; flex-wrap:wrap;}
+.pz-goals{margin:0; padding:0; list-style:none; display:grid; gap:4px; justify-content:center; font-size:15px; text-shadow:0 1px 3px rgba(0,0,0,.8);} .pz-goals i{font-style:normal; color:rgba(255,244,220,.28);} .pz-goals .on i{color:#ffd56e;}
 body.pz-open .toast-host{z-index:1210;}
 @media (prefers-reduced-motion: reduce){ .pz-glint::before, .pz-glint.is-pop, .pz-glint.is-shake{animation:none;} .pz-lens.is-out{transition:none;} }
 html[data-fx="none"] .pz-glint::before, html[data-fx="none"] .pz-glint.is-pop, html[data-fx="none"] .pz-glint.is-shake{animation:none;} html[data-fx="none"] .pz-lens.is-out{transition:none;}
@@ -88,7 +90,7 @@ function pzSolve(p, result){
   try{ livePushProgress(false); }catch(e){}
   if(p.kind === 'look'){ if(out.reward) try{ unlockCardForPlayer(out.reward, 'puzzle'); }catch(e){ console.error('[puzzle]', e); } // paid first: closing the scene never loses the card
     return wayFinds(p, out.stars).then(()=> out.reward ? playRewardReveal({rewardCardIds: [out.reward]}) : null).then(()=> out); }
-  if(!out.reward){ if(p.kind !== 'who') showToast(TX('ui.pz-solved'), 'ok'); return Promise.resolve(out); }
+  if(!out.reward){ if(!['who', 'fight'].includes(p.kind)) showToast(TX('ui.pz-solved'), 'ok'); return Promise.resolve(out); }
   try{ unlockCardForPlayer(out.reward, 'puzzle'); }catch(e){ console.error('[puzzle]', e); }
   return Promise.resolve(playRewardReveal({rewardCardIds: [out.reward]})).then(()=>{ if(p.kind !== 'who') showToast(TX('ui.pz-got', {name: _t((getCardDefs()[out.reward] || {}).name || out.reward)}), 'ok'); /* the riddle says it on its own page */ return out; });
 }
@@ -110,17 +112,19 @@ function pzStop(p, canvas, save, body){
   const x0 = at ? parseFloat(at.style.left) || 50 : 50, y0 = at ? parseFloat(at.style.top) || 50 : 50;
   const solved = !!save.s[p.id], b = document.createElement('button');
   b.type = 'button'; b.className = 'map-spot pz-stop ' + (solved ? 'is-open is-solved' : 'is-new');
-  b.style.left = Math.max(8, Math.min(92, x0 + (x0 > 50 ? -14 : 14))) + '%'; b.style.top = Math.max(10, Math.min(90, y0 - 12)) + '%';
+  const f = p.kind === 'fight' ? -1 : 1; // COLLECT1B: on the fight's other side, so two stops that one fight opens stand apart
+  b.style.left = Math.max(8, Math.min(92, x0 + f * (x0 > 50 ? -14 : 14))) + '%'; b.style.top = Math.max(10, Math.min(90, y0 - f * 12)) + '%';
   b.dataset.pz = p.id; b.setAttribute('aria-label', TX(p.title) + ' · ' + TX('ui.pz-kind-' + p.kind));
-  b.innerHTML = `<span class="map-spot-ico">${waySpriteHTML('owl', PZ_ICON[p.kind])}</span>${solved ? '<i class="map-node-tick" aria-hidden="true">✓</i>' : '<span class="map-spot-new">!</span>'}<span class="map-spot-name">${escapeHtml(TX('ui.pz-kind-' + p.kind))}</span>`;
-  b.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(b)) return; pzRiddle(p, ()=> pzMapMount(CONQUEST_MAPS.find(m=> m.id === p.mapId), canvas, body)); });
+  b.innerHTML = `<span class="map-spot-ico">${p.kind === 'fight' ? PZ_ICON.fight : waySpriteHTML('owl', PZ_ICON[p.kind])}</span>${solved ? '<i class="map-node-tick" aria-hidden="true">✓</i>' : '<span class="map-spot-new">!</span>'}<span class="map-spot-name">${escapeHtml(TX('ui.pz-kind-' + p.kind))}</span>`;
+  b.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(b)) return; (p.kind === 'fight' ? pzFightBrief : pzRiddle)(p, ()=> pzMapMount(CONQUEST_MAPS.find(m=> m.id === p.mapId), canvas, body)); });
   canvas.appendChild(b);
 }
 // a glint or stop never lies under a fight, another stop, the map pill or the fight sheet: it moves to the nearest free place
 function pzClear(canvas){
   const C = canvas.getBoundingClientRect(); if(!C.width) return;
   const layout = canvas.closest('#conquestLayout') || document;
-  const rect = e=> e.getBoundingClientRect();
+  // a stop counts with its name under it (COLLECT1B: two stops on one map wrote over each other)
+  const rect = e=>{ const r = e.getBoundingClientRect(), n = e.classList.contains('pz-stop') && e.querySelector('.map-spot-name'); if(!n) return r; const q = n.getBoundingClientRect(), left = Math.min(r.left, q.left), right = Math.max(r.right, q.right), bottom = Math.max(r.bottom, q.bottom); return {left, right, top: r.top, bottom, width: right - left, height: bottom - r.top}; };
   const taken = [...canvas.querySelectorAll('.map-node, .map-node-code, .map-spot:not(.pz-stop):not(.ui6-map-hidden), .map-subcave, .map-fog-tag'), ...layout.querySelectorAll('.map-dock, .cq-pill, .cq-note, .pz-chip'), ...document.querySelectorAll('.topbar-wrap, #dialogueDock .dlg-line, #signInBanner, .tabbar')]
     .filter(e=> e.offsetParent || getComputedStyle(e).position === 'fixed').map(rect).filter(r=> r.width);
   const bottom = Math.min(C.bottom, innerHeight);
@@ -227,12 +231,61 @@ function pzRiddle(p, onClose){
   draw(); document.body.appendChild(scr); document.body.classList.add('pz-open'); focusNext();
 }
 
+// ---- Puzzle fights (2027-01-01, package COLLECT1B): a set board, a set hand, one goal. The rules, the stars and the solver are BramblewoodPuzzle.fight;
+// the page plays the same round on the same engine, seed and frozen cards, so the stored solution wins here as it does in the test.
+function pzFightGoal(p){ const g = p.content.goal; return TX('ui.pz-f-goal-' + g.type, {n: g.round}); }
+function pzFightChip(m){ const p = BramblewoodPuzzle.byId(m.puzzle); return p ? pzFightGoal(p) + ' · ' + TX('ui.pz-f-round', {r: m.round, n: p.content.goal.round}) : ''; }
+function pzFightFrame(p, html, acts){ // the briefing and the result share one frame; acts: [[text, fn, second?]], the last is also Escape and the ✕
+  pzStyle(); wayStyle(); document.getElementById('pzScreen')?.remove();
+  const scr = document.createElement('div'); scr.id = 'pzScreen'; scr.className = 'pz-screen pz-fight'; scr.tabIndex = -1; scr.setAttribute('role', 'dialog'); scr.setAttribute('aria-modal', 'true'); scr.setAttribute('aria-label', TX(p.title));
+  scr.innerHTML = `${wayBackHTML(p.mapId)}<button type="button" class="pz-x" aria-label="${escapeAttr(TX('ui.pz-close'))}">✕</button>${html}` + acts.map((a, i)=> `<button type="button" class="${a[2] ? 'way-alt' : 'way-go'}" data-act="${i}">${escapeHtml(a[0])}</button>`).join('');
+  const shut = fn=>{ scr.remove(); document.body.classList.remove('pz-open'); document.removeEventListener('keydown', key, true); if(fn) fn(); }, last = acts[acts.length - 1][1];
+  const key = e=>{ if(e.key === 'Escape'){ e.stopPropagation(); shut(last); } };
+  document.addEventListener('keydown', key, true);
+  scr.querySelector('.pz-x').onclick = ()=> shut(last); scr.querySelectorAll('[data-act]').forEach(b=> b.onclick = ()=> shut(acts[b.dataset.act][1]));
+  document.body.appendChild(scr); document.body.classList.add('pz-open'); scr.querySelector('.way-go').focus({preventScroll: true}); return scr;
+}
+function pzFightStarsHTML(p, got){ const c = p.content; // got: null on the briefing, {plays, whole} after a win
+  const rows = [[TX('ui.pz-solved').replace(/!$/, ''), got], [TX('ui.pz-f-star-par', {n: c.par}), got && got.plays <= c.par], [c.keep != null ? TX('ui.pz-f-star-keep', {n: c.keep}) : TX('ui.pz-f-star-whole'), got && got.whole]];
+  return `<ul class="pz-goals">${rows.map(r=> `<li class="${r[1] ? 'on' : ''}"><i aria-hidden="true">★</i> ${escapeHtml(r[0])}</li>`).join('')}</ul>`; }
+function pzFightBrief(p, onClose){
+  const c = p.content, defs = Object.assign({}, getCardDefs(), BramblewoodPuzzle.fight.defs(p, getCardDefs())), e = pzLoad().s[p.id];
+  pzFightFrame(p, `<h2>${escapeHtml(TX(p.title))}</h2><p class="pz-text">${escapeHtml(TX(p.line))}</p><p class="pz-won">${escapeHtml(pzFightGoal(p))}</p>
+    <div class="pz-hand">${c.hand.map(id=> cardChipHTML(defs[id + BramblewoodPuzzle.fight.PZ])).join('')}</div>
+    <p class="pz-text">${escapeHtml(TX('ui.pz-f-rule') + (c.lumber ? ' ' + TX('ui.pz-f-lumber', {n: c.lumber}) : ''))}</p>${pzFightStarsHTML(p, e ? {plays: e.stars >= 2 ? c.par : 99, whole: e.stars >= 3} : null)}`,
+    [[TX('ui.pz-f-start'), ()=> pzFightStart(p.id)], [TX('ui.way-back'), onClose, true]]);
+}
+function pzFightStart(id){
+  const p = BramblewoodPuzzle.byId(id), F = BramblewoodPuzzle.fight; if(!p || (matchState && matchState.resolving)) return;
+  if(expeditionGuardStart(()=> pzFightStart(id))) return;
+  if(matchState) endMatch();
+  forcedNextSeed = p.content.seed; matchDefsOverlay = F.defs(p, getCardDefs()); invalidateCardDefs(true);
+  const engine = makeSimEngine(getCardDefs(), nextMatchRng(), {recordEvents: true, battleMode: 'open', rules: p.content.rules || {}}), stats = {}, players = F.start(p, engine, stats, []);
+  storyBeforeFight();
+  matchState = {engine, players, sideOf: x=> x === 1 ? 'A' : 'B', stats, over: false, winner: 0, selectedUid: null, log: [], round: 1, resolving: false, mode: 'puzzle', puzzle: p.id, bfMapId: p.mapId /* the board's ground */, battleMode: 'open', opponentName: TX(p.title),
+    active: 1, turnDone: {1: false, 2: false}, awaitingPass: false, deckTotals: {1: p.content.hand.length, 2: 0}, speedMult: 1, leaderDefId: null, leaderUid: null, puzzleHand: p.content.hand.length};
+  lastBoardSig = {1: null, 2: null}; knownBoardUids = new Set(); switchTab('play');
+}
+async function pzFightEnd(m){
+  if(matchState !== m) return; const p = BramblewoodPuzzle.byId(m.puzzle), won = m.puzzleEnd === 'won', F = BramblewoodPuzzle.fight, got = {won, plays: m.puzzleHand - m.players[1].hand.length, whole: F.whole(p, m.players)};
+  const fell = won ? 'B' : 'A'; if(m.players[won ? 2 : 1].hq.hp <= 0 && won && !pzCalm()) await Promise.race([castleCrumble(hqTileEl(fell)).catch(()=>{}), sleep(900)]); else await sleep(pzCalm() ? 100 : 500);
+  if(matchState !== m) return;
+  const t = PZ_TRY[p.id] || (PZ_TRY[p.id] = {}), before = pzLoad().s[p.id]; let html;
+  if(won){ await pzSolve(p, got); const now = pzLoad().s[p.id], xp = (before ? 0 : 50) + (now.stars >= 3 && !(before && before.stars >= 3) ? 25 : 0); soonCheckMilestones();
+    html = `<h2>${escapeHtml(TX('ui.pz-solved'))}</h2>${pzFightStarsHTML(p, got)}${xp ? `<p class="pz-won" role="status">${escapeHtml(TX('ui.pz-f-xp', {n: xp}))}</p>` : ''}<p class="pz-text">${escapeHtml(TX(p.tip))}</p>`; }
+  else{ t.lost = (t.lost || 0) + 1; // the hint after two tries
+    html = `<h2>${escapeHtml(TX('ui.pz-f-lost'))}</h2><p class="pz-won" role="status">${escapeHtml(pzFightGoal(p))}</p>${t.lost >= 2 ? `<p class="pz-text">${escapeHtml(TX(p.tip))}</p>` : ''}`; }
+  const perfect = won && got.plays <= p.content.par && got.whole, again = [TX('ui.pz-f-retry'), ()=> pzFightStart(p.id)], back = [TX('ui.way-back'), ()=>{}];
+  pzFightFrame(p, html, perfect ? [back] : won ? [again.concat(true), back] : [again, back.concat(true)]);
+  endMatch();
+}
+
 // ---- Home: one note for each newly opened puzzle, once
 function pzHome(){
   if(!loadTutorialDone() || currentTab !== 'home') return;
   const done = pzDone(), save = pzLoad();
   const seen = loadDialogueFlags(); // the synced dialogue flags: once on any device
-  const fresh = BramblewoodPuzzle.list().filter(p=> PZ_BUILT.includes(p.kind) && !save.s[p.id] && !seen['pz:' + p.id] && BramblewoodPuzzle.isOpen(p, done));
+  const fresh = BramblewoodPuzzle.list().concat(BramblewoodPuzzle.fights()).filter(p=> PZ_BUILT.includes(p.kind) && !save.s[p.id] && !seen['pz:' + p.id] && BramblewoodPuzzle.isOpen(p, done));
   if(!fresh.length) return;
   fresh.forEach(p=> setDialogueFlag('pz:' + p.id, true));
   showToast(TX('ui.pz-home', {map: pzMapName(fresh[fresh.length - 1].mapId)}), 'info');
@@ -242,7 +295,7 @@ function pzHome(){
 function pzCodex(body){
   if(!body || !body.isConnected) return;
   pzStyle();
-  const done = pzDone(), rows = BramblewoodPuzzle.codex(pzLoad(), done).filter(r=> PZ_BUILT.includes(r.kind)), defs = getCardDefs();
+  const done = pzDone(), rows = BramblewoodPuzzle.codex(pzLoad(), done).concat(BramblewoodPuzzle.codexFights(pzLoad(), done)).filter(r=> PZ_BUILT.includes(r.kind)).sort((a, b)=> a.map - b.map), defs = getCardDefs();
   let last = null;
   body.innerHTML = `<div class="pz-book"><p class="pz-count">${escapeHtml(TX('ui.pz-count', {n: rows.filter(r=> r.state === 'solved').length, m: rows.length}))}</p>${rows.map(r=>{
     const head = r.mapId !== last ? `<h3>${escapeHtml(TX('ui.pz-map-head', {n: r.map, name: pzMapName(r.mapId)}))}</h3>` : ''; last = r.mapId;

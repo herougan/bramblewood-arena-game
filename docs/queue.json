@@ -4784,10 +4784,10 @@
    "brief": "/tmp/briefs/common-0101b.md",
    "log": "docs/design/collect1b-log-2027-01-01.md",
    "status": "running",
-   "started": "2027-01-01T12:20:49",
-   "updated": "2027-01-01T12:20:49",
+   "started": "2027-01-01T14:58:44",
+   "updated": "2027-01-01T14:58:44",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "ART34",
@@ -4840,8 +4840,8 @@
    "brief": "/tmp/briefs/common-0101b.md",
    "log": "docs/art/art35-2027-01-01.md",
    "status": "running",
-   "started": "2027-01-01T14:57:47",
-   "updated": "2027-01-01T14:57:47",
+   "started": "2027-01-01T14:58:42",
+   "updated": "2027-01-01T14:58:42",
    "last_log_line": "qa.py: prompts linted; `--type icon` is made for area tiles (see ART34 note). The wayside sprites and grounds have no qa type.",
    "review": "SHIP"
   },

@@ -1,0 +1,516 @@
+[
+ {
+  "id": "w1-mf-fight",
+  "map": 1,
+  "mapId": "mf",
+  "side": false,
+  "kind": "fight",
+  "after": "1-2",
+  "premiere": "thorns",
+  "teaches": [
+   "thorns"
+  ],
+  "reward": null,
+  "title": "ui.pz-mf-fight",
+  "line": "ui.pz-mf-fight-q",
+  "tip": "ui.pz-mf-fight-tip",
+  "content": {
+   "board": {
+    "A": [],
+    "B": [
+     {
+      "id": "hedgerow-shrew",
+      "slot": 0,
+      "hp": 2,
+      "wait": 0
+     }
+    ]
+   },
+   "hq": {
+    "A": 5,
+    "B": 4
+   },
+   "hand": [
+    "soldier-ant",
+    "bramble-sprout",
+    "crossed-eyes"
+   ],
+   "lumber": 0,
+   "rules": {},
+   "seed": 7,
+   "goal": {
+    "type": "win",
+    "round": 2
+   }
+  }
+ },
+ {
+  "id": "w1-mb-fight",
+  "map": 2,
+  "mapId": "mb",
+  "side": false,
+  "kind": "fight",
+  "after": "2-1",
+  "premiere": "crabClaws",
+  "teaches": [
+   "crabClaws"
+  ],
+  "reward": null,
+  "title": "ui.pz-mb-fight",
+  "line": "ui.pz-mb-fight-q",
+  "tip": "ui.pz-mb-fight-tip",
+  "content": {
+   "board": {
+    "A": [],
+    "B": [
+     {
+      "id": "conch-crawler",
+      "slot": 0,
+      "hp": 2,
+      "wait": 1
+     }
+    ]
+   },
+   "hq": {
+    "A": 5,
+    "B": 5
+   },
+   "hand": [
+    "cricket-drummer",
+    "opossum-faker",
+    "open-ocean-hermit-crab"
+   ],
+   "lumber": 1,
+   "rules": {},
+   "seed": 7,
+   "goal": {
+    "type": "win",
+    "round": 2
+   }
+  }
+ },
+ {
+  "id": "w1-mq-fight",
+  "map": 3,
+  "mapId": "mq",
+  "side": false,
+  "kind": "fight",
+  "after": "1-A-2",
+  "premiere": "guardian",
+  "teaches": [
+   "guardian"
+  ],
+  "reward": null,
+  "title": "ui.pz-mq-fight",
+  "line": "ui.pz-mq-fight-q",
+  "tip": "ui.pz-mq-fight-tip",
+  "content": {
+   "board": {
+    "A": [
+     {
+      "id": "red-backed-salamander",
+      "slot": 0,
+      "hp": 2,
+      "wait": 0
+     }
+    ],
+    "B": [
+     {
+      "id": "puddle-skimmer",
+      "slot": -1,
+      "hp": 7,
+      "wait": 0
+     },
+     {
+      "id": "soldier-ant",
+      "slot": 0,
+      "hp": 4,
+      "wait": 1
+     },
+     {
+      "id": "chipmunk-cavalry",
+      "slot": 1,
+      "hp": 4,
+      "wait": 1
+     }
+    ]
+   },
+   "hq": {
+    "A": 5,
+    "B": 4
+   },
+   "hand": [
+    "rodent-king",
+    "jay-pilferer",
+    "terrier-pup"
+   ],
+   "lumber": 2,
+   "rules": {},
+   "seed": 7,
+   "goal": {
+    "type": "win",
+    "round": 2
+   }
+  }
+ },
+ {
+  "id": "w1-mp-fight",
+  "map": 4,
+  "mapId": "mp",
+  "side": false,
+  "kind": "fight",
+  "after": "2-A-1",
+  "premiere": "waterBolt",
+  "teaches": [
+   "arrow"
+  ],
+  "reward": null,
+  "title": "ui.pz-mp-fight",
+  "line": "ui.pz-mp-fight-q",
+  "tip": "ui.pz-mp-fight-tip",
+  "content": {
+   "board": {
+    "A": [],
+    "B": [
+     {
+      "id": "beaver-builder",
+      "slot": -1,
+      "hp": 4,
+      "wait": 1
+     },
+     {
+      "id": "red-backed-salamander",
+      "slot": 0,
+      "hp": 2,
+      "wait": 1
+     }
+    ]
+   },
+   "hq": {
+    "A": 5,
+    "B": 2
+   },
+   "hand": [
+    "soldier-ant",
+    "beaver-builder",
+    "beachcomber-sanderling"
+   ],
+   "lumber": 0,
+   "rules": {},
+   "seed": 7,
+   "goal": {
+    "type": "win",
+    "round": 2
+   }
+  }
+ },
+ {
+  "id": "w1-mc-fight",
+  "map": 5,
+  "mapId": "mc",
+  "side": false,
+  "kind": "fight",
+  "after": "3-1",
+  "premiere": "arrow",
+  "teaches": [
+   "arrow"
+  ],
+  "reward": null,
+  "title": "ui.pz-mc-fight",
+  "line": "ui.pz-mc-fight-q",
+  "tip": "ui.pz-mc-fight-tip",
+  "content": {
+   "hand": [
+    "eagle-sharpshooter",
+    "driftwood-crab",
+    "muskrat-reedgatherer"
+   ],
+   "board": {
+    "A": [],
+    "B": [
+     {
+      "id": "red-backed-salamander",
+      "slot": 0,
+      "hp": 3,
+      "wait": 1
+     }
+    ]
+   },
+   "hq": {
+    "A": 5,
+    "B": 5
+   },
+   "lumber": 1,
+   "goal": {
+    "type": "win",
+    "round": 3
+   },
+   "rules": {},
+   "seed": 7
+  }
+ },
+ {
+  "id": "w1-mw-fight",
+  "map": 6,
+  "mapId": "mw",
+  "side": false,
+  "kind": "fight",
+  "after": "5-1",
+  "premiere": "poison",
+  "teaches": [
+   "poison"
+  ],
+  "reward": null,
+  "title": "ui.pz-mw-fight",
+  "line": "ui.pz-mw-fight-q",
+  "tip": "ui.pz-mw-fight-tip",
+  "content": {
+   "board": {
+    "A": [],
+    "B": [
+     {
+      "id": "planarian-splitter",
+      "slot": 0,
+      "hp": 3,
+      "wait": 0
+     },
+     {
+      "id": "swamp-alligator",
+      "slot": 1,
+      "hp": 6,
+      "wait": 1
+     }
+    ]
+   },
+   "hq": {
+    "A": 9,
+    "B": 4
+   },
+   "hand": [
+    "opossum-faker",
+    "kittiwake-flock",
+    "fire-ant-raft"
+   ],
+   "lumber": 1,
+   "rules": {},
+   "seed": 7,
+   "goal": {
+    "type": "win",
+    "round": 3
+   }
+  }
+ },
+ {
+  "id": "w1-m8-fight",
+  "map": 7,
+  "mapId": "m8",
+  "side": false,
+  "kind": "fight",
+  "after": "6-2",
+  "premiere": "bleed",
+  "teaches": [
+   "bleed"
+  ],
+  "reward": null,
+  "title": "ui.pz-m8-fight",
+  "line": "ui.pz-m8-fight-q",
+  "tip": "ui.pz-m8-fight-tip",
+  "content": {
+   "board": {
+    "A": [],
+    "B": [
+     {
+      "id": "earthworm",
+      "slot": -1,
+      "hp": 3,
+      "wait": 1
+     },
+     {
+      "id": "beaver-builder",
+      "slot": 0,
+      "hp": 4,
+      "wait": 0
+     }
+    ]
+   },
+   "hq": {
+    "A": 5,
+    "B": 5
+   },
+   "hand": [
+    "alligator-gar",
+    "lamprey",
+    "mosquito-cloud"
+   ],
+   "lumber": 1,
+   "rules": {},
+   "seed": 7,
+   "goal": {
+    "type": "win",
+    "round": 3
+   }
+  }
+ },
+ {
+  "id": "w1-mu-fight",
+  "map": 8,
+  "mapId": "mu",
+  "side": false,
+  "kind": "fight",
+  "after": "7-2",
+  "premiere": "sleepPowder",
+  "teaches": [
+   "sleepPowder"
+  ],
+  "reward": null,
+  "title": "ui.pz-mu-fight",
+  "line": "ui.pz-mu-fight-q",
+  "tip": "ui.pz-mu-fight-tip",
+  "content": {
+   "board": {
+    "A": [],
+    "B": [
+     {
+      "id": "shell-drop-gull",
+      "slot": -1,
+      "hp": 3,
+      "wait": 0
+     },
+     {
+      "id": "beaver-builder",
+      "slot": 0,
+      "hp": 2,
+      "wait": 1
+     }
+    ]
+   },
+   "hq": {
+    "A": 5,
+    "B": 4
+   },
+   "hand": [
+    "razorbill",
+    "phoenix-mushrooms",
+    "grey-seal-bull"
+   ],
+   "lumber": 3,
+   "rules": {},
+   "seed": 7,
+   "goal": {
+    "type": "win",
+    "round": 3
+   }
+  }
+ },
+ {
+  "id": "w1-m4-fight",
+  "map": 9,
+  "mapId": "m4",
+  "side": false,
+  "kind": "fight",
+  "after": "8-4",
+  "premiere": "sonar",
+  "teaches": [
+   "sonar"
+  ],
+  "reward": null,
+  "title": "ui.pz-m4-fight",
+  "line": "ui.pz-m4-fight-q",
+  "tip": "ui.pz-m4-fight-tip",
+  "content": {
+   "hand": [
+    "cave-pseudoscorpion",
+    "echo-screecher",
+    "cave-flitter"
+   ],
+   "board": {
+    "A": [
+     {
+      "id": "jay-pilferer",
+      "slot": 0,
+      "hp": 6,
+      "wait": 1
+     }
+    ],
+    "B": [
+     {
+      "id": "limpet-clinger",
+      "slot": 0,
+      "hp": 7,
+      "wait": 1
+     },
+     {
+      "id": "star-nosed-mole",
+      "slot": 1,
+      "hp": 2,
+      "wait": 0
+     }
+    ]
+   },
+   "hq": {
+    "A": 5,
+    "B": 6
+   },
+   "lumber": 1,
+   "goal": {
+    "type": "win",
+    "round": 2
+   },
+   "rules": {
+    "dark": "absolute"
+   },
+   "seed": 7
+  }
+ },
+ {
+  "id": "w1-mh-fight",
+  "map": 10,
+  "mapId": "mh",
+  "side": false,
+  "kind": "fight",
+  "after": "12-2",
+  "premiere": "stealth",
+  "teaches": [
+   "stealth"
+  ],
+  "reward": null,
+  "title": "ui.pz-mh-fight",
+  "line": "ui.pz-mh-fight-q",
+  "tip": "ui.pz-mh-fight-tip",
+  "content": {
+   "board": {
+    "A": [],
+    "B": [
+     {
+      "id": "land-tiller",
+      "slot": -1,
+      "hp": 3,
+      "wait": 1
+     },
+     {
+      "id": "planarian-splitter",
+      "slot": 0,
+      "hp": 7,
+      "wait": 0
+     }
+    ]
+   },
+   "hq": {
+    "A": 5,
+    "B": 8
+   },
+   "hand": [
+    "bison-bulldozer",
+    "roe-deer",
+    "fawn-scout"
+   ],
+   "lumber": 2,
+   "rules": {},
+   "seed": 7,
+   "goal": {
+    "type": "win",
+    "round": 3
+   }
+  }
+ }
+]
