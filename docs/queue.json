@@ -4993,10 +4993,10 @@
    "agent": "",
    "brief": "/home/claude/briefs/idle1.md",
    "log": "docs/design/idle1-log-2027-01-01.md",
-   "status": "running",
+   "status": "done",
    "started": "2027-01-01T18:21:45",
-   "updated": "2027-01-01T18:21:45",
-   "last_log_line": "",
+   "updated": "2027-01-01T20:02:38",
+   "last_log_line": "A software-drawn browser on a shared two-core machine: compare the columns, not the numbers with a phone.",
    "review": ""
   }
  ]
