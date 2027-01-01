@@ -1,3 +1,16 @@
+## 2027-01-02 Package EXANIM1: both Expedition modes move, and the Wilds can be finished (owner 02:53: "We need anims for those modes as well!")
+- **Fixed, the Wilds:** the boss at the end of an act could not be entered from the map, so no run could pass Act 1. Live since 01-01 (EXMODES). It opens now, by mouse and by touch, in all three acts.
+- **Two cards merge:** they run into each other and one comes out, with its new numbers.
+- **A lost heart breaks** in the middle of the screen; a won match hangs a cup on the count, one note higher each time.
+- **Your token walks** the map to the stop you choose. A new act unrolls from your feet to the boss, who comes out of the dark last.
+- **A rival stomps in** from the side with the army behind it. A card you take flies to your army; the one it replaces drops away.
+- **A run begins** with the mode's painting opening over the screen; leaders and starting cards answer your tap; ten wins are counted one by one and stamped.
+- **The run's end** shows the army and artefacts that got you there, and the leader you are nearest to unlocking, with how far.
+- **A quest done in a match** is said on the run's next page; its note lay over Continue.
+- 0.2 to 0.9 s each, a tap goes on at once, off with reduced motion or Effects None. No rule, number or reward changed.
+- **Refers to:** (a) Super Auto Pets (two of a kind become one), Slay the Spire (the walk on the map), Balatro (a number that lands) · (b) anticipation and follow-through (Disney), visibility of system status (Nielsen), goal gradient, peak-end rule.
+- **Code:** the EXANIM1 block in `bramblewood-expedition-ui.js` / `.css`; `tools/rogue/exfilm.js` plays both modes by taps and lists every cut. Test: `tests/exanim1-2027-01-02.js`. Design and the table against six games: `docs/design/exanim1-2027-01-02.md`. Decisions EXANIM1-1, -2.
+
 ## 2027-01-02 Package ROAD4: Hyena Chorus is a pack of hyenas again
 - **Players, Hyena Chorus (17-2):** four Spotted Hyenas come at you behind a War Panther. The hyena led before and no other stood in the deck. Won 85 to 87% by the Map reference deck on three seeds (was 72 to 78, target 85). Same reward. (ROAD4-1.)
 - **Players, Zebra Stampede (17-1):** two Springboks run with the zebra that leads, in place of two more zebras, so the fight shows one new skill, Revenge. Won 91 to 93% (target 90).

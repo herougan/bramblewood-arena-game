@@ -2663,6 +2663,12 @@ Owner 2026-12-24 15:49 ("my favourite type of box opening is gilded chest. Excep
 - ✅ **Signs of life** (`expIdle`, `.ex9life`): bubbles, sparks, a candle, the fire, a ripple, a swinging lantern by the host; about 20 s after each draw, then still.
 - Not in the Effects Lab: they need a run; `tools/fx/exfx_strip.js` shows them frame by frame.
 
+## 2027-01-02 additions (package EXANIM1): the Expedition between its activities [CSS]
+`expWas` (what the page looked like at the tap), `expAfter`, `expWalk`, `expArrive2`, `expHudFx` in `bramblewood-expedition-ui.js`; styles in the EXANIM1 block. Transform, opacity, clip-path; no loop. Strips: `tools/fx/exfx_strip.js --only '^x-'`.
+- ✅ **Merge** (`exTwinL`, `exTwinR`, `exOne`; `exMerge`) · **a card joins, one leaves** (`exJoin`, `exLeave`) · **a heart breaks** (`exHalfL`, `exHalfR`; `exCrack`) · **a win is hung up** (`exHung`; `exTally`, a note higher each).
+- ✅ **The walk** (`exWalk`; `pawnStep`), the only one that holds the next page: 0.52 / 0.43 / 0.34 s · **an act unrolls** (`exUnroll`, `exDot`, `exLoom`) · **a rival comes in** (`exCome`, `exMarch`) · **a mode opens** (`exDoor`) · **a leader leads** (`exLed`) · **ten wins** (`ex9Tally`, `ex9Seal`).
+- ✅ Small: `exHop`, `exPin`, `exUnfold`, and a number that changed floats off its pill (`data-plus`, `exPlus`).
+
 ## 2027-01-01 additions (package FXGAPS1): fights, the moments with nothing to see or hear [px sprites, FX.V section 16]
 `exfxEvent` in `bramblewood-fx-v.js` (tables `EXFX_STATUS`, `EXFX_HIT`, `EXFX_AIR`, `EXFX_DRIFT`, `EXFX_TRIG`). Each under 460 ms (a field's drift 760), once a round a unit; reduced motion: the sound. A new kind gets a row here, then `tools/fx/gaps.js`.
 - ✅ Leech drinks / lets go (`leechSip`, `leechDrop`) · Wet drips, dries (`wetDrip`, `dryPuff`) · Tide washes over the middle (`tideWash`) · Haunted's ghosts (`hauntDrift`) · Magnet (`magnetTug`) · Crosswind, Haste (`crossGust`) · Enfeeble's drooping blade (`droop`) · slipping (`slipSkid`) · can't pay (`noPay`) · ink (`inkCloud`).
