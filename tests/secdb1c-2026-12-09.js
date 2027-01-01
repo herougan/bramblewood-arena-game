@@ -19,7 +19,7 @@ const hostBranch = between("} else if(m.mode==='liveRanked' && m.liveRole==='hos
 const friendly = between("} else if(m.mode==='liveRanked' && m.liveRole==='host' && m.liveFriendly){", "} else if(m.mode==='liveRanked' && m.liveRole==='host'){\n");
 ok(/liveReportResult\(m\);/.test(hostBranch) && !/updateRatingForRaid|cloudPushRating\(\)|myRating\s*=/.test(hostBranch), 'host (resolveRoundCore): ranked reports through liveReportResult, no local Elo, no cloudPushRating');
 ok(/'report_live_match_result'/.test(friendly) && /p_player1_new_rating: null, p_player2_new_rating: null/.test(friendly), 'friendly: the host still closes it through v1, no ratings (unchanged)');
-const snap = fnSrc('applyLiveStateSnapshot');
+const snap = fnSrc('liveTakeState'); // 2027-01-02 (MULTI2): the part of applyLiveStateSnapshot that puts the board in place
 ok(/const wasOver = m\.over;/.test(snap) && /if\(m\.over && !wasOver && !m\.liveFriendly\) liveReportResult\(m\);/.test(snap) && snap.indexOf('liveReportResult') > snap.indexOf('m.winner = snapshot.winner'), 'peer (applyLiveStateSnapshot): reports once when a ranked snapshot first says over, after the winner is read');
 const block = between('// SECDB1C_LIVE:BEGIN', '// SECDB1C_LIVE:END');
 ok(/'report_live_match_result_v2'/.test(block) && /LIVE_REPORT_RETRY_MS = 125000/.test(block) && !/updateRatingForRaid/.test(block), 'the block calls v2, retries at 125 s and has no client Elo');

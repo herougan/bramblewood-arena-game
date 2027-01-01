@@ -5063,7 +5063,8 @@ function ui23CardTagsHTML(seenNew, got, cls){ return (seenNew ? `<span class="${
 function ui23NoNumbers(a, b){ const A = String(a || '').split(/(\d+)/), B = String(b || '').split(/(\d+)/); if(A.length !== B.length) return String(a || '').replace(/\d+/g, 'N');
   return A.map((t, i)=> i % 2 && t !== B[i] ? 'N' : t).join(''); }
 function noteSighted(defIds){
-  if(!defIds || (matchState && (matchState.fxLib || matchState.watch /* MULTI2 */ || matchState.mode === 'rogue'))) return; // the Effects library's stand-ins aren't sightings (2026-10-14); ROGUE4 (spec 12): a run writes nothing to the Codex
+  if(!defIds || (matchState && (matchState.fxLib || matchState.mode === 'rogue'))) return; // the Effects library's stand-ins aren't sightings (2026-10-14); ROGUE4 (spec 12): a run writes nothing to the Codex
+  if(matchState && matchState.watch) return; // MULTI2: somebody else's fight
   const defs = getCardDefs();
   defIds = defIds.map(id=> (defs[id] && defs[id].derivedFrom) || id); // a tutorial/levelled copy counts as its card
   let changed = false;
@@ -52699,9 +52700,9 @@ async function resolveRoundCore(opts){
   m._coinRound = m.engine.coinHolder ? m.engine.coinHolder() : null; // COIN1: the coin shown while this round replays
   const peer = !!(opts && opts.settle), before = liveRoundHost(m) ? JSON.stringify(liveStateOf(m, true)) : ''; // MULTI2 (2027-01-02): the second player's page plays this round too; it counts nothing
   let over = (m.forcedWinner!=null) ? true : (opts && opts.run) ? !!opts.run(events) : m.engine.resolveCombat(m.players, m.sideOf, m.stats, events, firstPidOf(m)); // 2026-11-23 (package MP1, decision MP1-3 a): PvP vs a stranger alternates too (was: the stranger, side 2, every round; you scored 36% in mirrors, now 50%)
-  if(before) liveRoundSend(m, before, events, over);
   if(m.puzzle){ m.puzzleEnd = BramblewoodPuzzle.fight.state(m.puzzle, m.players, m.round); over = !!m.puzzleEnd; } // 2027-01-01 (COLLECT1B): won, lost by the round limit, or play on
   if(over && m.mode === 'rogue') expeditionDecideNow(m); // ROGUE4 review (2026-12-16): the run's result before the replay
+  if(before) liveRoundSend(m, before, events, over); // MULTI2
   m._eng19HandHold = new Set(((m.players[eng19HandPid] || {}).hand || []).map(h=> h.uid).filter(u=> !eng19Before.has(u))); // ENG19 (#12)
   m._rrCombatDone = true; m._needsCommit = false; m._rrFails = 0; // 2026-10-16: the round is fought (see resolveRound's recovery)
   // Wait-timer rework (2026-09-20, per explicit request: "decrement at start of turn (not end of

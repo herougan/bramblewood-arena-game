@@ -72,7 +72,8 @@ function getCardDefs(){
   return res;
 }
 function noteSighted(defIds){
-  if(!defIds || (matchState && (matchState.fxLib || matchState.watch   || matchState.mode === 'rogue'))) return;
+  if(!defIds || (matchState && (matchState.fxLib || matchState.mode === 'rogue'))) return;
+  if(matchState && matchState.watch) return;
   const defs = getCardDefs();
   defIds = defIds.map(id=> (defs[id] && defs[id].derivedFrom) || id);
   let changed = false;

@@ -944,9 +944,9 @@ async function resolveRoundCore(opts){
   m._coinRound = m.engine.coinHolder ? m.engine.coinHolder() : null;
   const peer = !!(opts && opts.settle), before = liveRoundHost(m) ? JSON.stringify(liveStateOf(m, true)) : '';
   let over = (m.forcedWinner!=null) ? true : (opts && opts.run) ? !!opts.run(events) : m.engine.resolveCombat(m.players, m.sideOf, m.stats, events, firstPidOf(m));
-  if(before) liveRoundSend(m, before, events, over);
   if(m.puzzle){ m.puzzleEnd = BramblewoodPuzzle.fight.state(m.puzzle, m.players, m.round); over = !!m.puzzleEnd; }
   if(over && m.mode === 'rogue') expeditionDecideNow(m);
+  if(before) liveRoundSend(m, before, events, over);
   m._eng19HandHold = new Set(((m.players[eng19HandPid] || {}).hand || []).map(h=> h.uid).filter(u=> !eng19Before.has(u)));
   m._rrCombatDone = true; m._needsCommit = false; m._rrFails = 0;
   if(QUEST_COUNTING_MODES.has(m.mode) && !m.duel && !peer) bumpQuestCounter('unitsDefeated', events.filter(ev=> ev.type==='death' && ev.side==='B').length);
