@@ -2,7 +2,7 @@
 // 2026-12-31 (package FIRSTHOUR2): a new player's way through the built page. (1) One message at a time on every screen size, the next when the first is gone, an error at once; none over a map's name, a story
 // scene or a lesson. (2) The walk (docs/design/firsthour2/walk.js, real taps from a fresh save): name, side, both lessons, the first own fight, the first pack, the village, no dead end, both sides, 390 and 1366.
 'use strict';
-const fs = require('fs'), path = require('path'), {spawnSync} = require('child_process'), ROOT = path.join(__dirname, '..'), V = require('../docs/design/village2/shoot.js');
+const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..'), V = require('../docs/design/village2/shoot.js');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } }, eq = (a, b, m)=> ok(JSON.stringify(a) === JSON.stringify(b), m + ' ' + JSON.stringify(a));
 const app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8'), tpl = fs.readFileSync(path.join(ROOT, 'arena_template.html'), 'utf8');
 ok(/if\(loadTutorialDone\(\)\) startTipTicker\(document\.getElementById\('homeTipTicker'\)\)/.test(app), 'no tips about closed places before the lessons');
@@ -25,6 +25,7 @@ ok(/\.vl-night \.vl-sg\.is-won > span\{background:#e8c15c; color:#2a1c08;/.test(
       // the road's news waits for the end of a fight, a hint for the page it points at
       await gone(); await pg.evaluate(()=>{ switchTab('home'); showToast('on the road', 'ok', {tab: 'play'}); }); await pg.waitForTimeout(900); eq(await up(), [], w + ': a hint about the road waits on Home');
       await pg.evaluate(()=>{ matchState = {over: false}; toastQ[0].tab = undefined; }); await pg.waitForTimeout(900); eq(await up(), [], w + ': the road\'s news waits for the end of a fight'); await pg.evaluate(()=>{ matchState = null; }); ok(await next('on the road'), w + ': and comes then');
+      await gone(); eq(await pg.evaluate(()=>{ const free = s1lBusy(); toastQ.push({message: 'next', kind: 'ok', at: Date.now()}); const held = s1lBusy(); toastQ[0].tab = 'nest'; const other = s1lBusy(); toastQ.length = 0; return [held, other === free]; }), [true, true], w + ': a scene also waits for the message next in line, not for one meant for another page');
       // 2027-01-01 (TESTDEBT18): in a fight a hint about the road waits though the Play page is the current tab under it, a map's name holds nothing back, and the answer to the player's own tap or setting waits for no guide tip
       await gone(); eq(await pg.evaluate(()=>{ switchTab('play'); matchState = {over: false}; showToast('road hint', 'ok', {tab: 'play'}); const a = document.querySelectorAll('.toast').length; mapTitleDue = true; mapTitleHoldUntil = Date.now() + 9000; showToast('in the fight', 'ok'); const b = [...document.querySelectorAll('.toast')].map(t=> t._q.message); matchState = null; mapTitleDue = false; mapTitleHoldUntil = 0; return [a, b]; }), [0, ['in the fight']], w + ': a fight: no hint about the road, no wait for a map\'s name');
       await gone(); eq(await pg.evaluate(()=>{ const e = document.createElement('div'); e.className = 'coach-tip'; document.body.append(e); showToast('news', 'ok'); const a = document.querySelectorAll('.toast').length; const s = document.createElement('select'); s.addEventListener('change', ()=> showToast('Effects: Low')); s.dispatchEvent(new Event('change')); const b = [...document.querySelectorAll('.toast')].map(t=> t._q.message); e.remove(); return [a, b]; }), [0, ['Effects: Low']], w + ': a guide tip holds the news, not the answer to a setting just changed');
@@ -42,14 +43,7 @@ ok(/\.vl-night \.vl-sg\.is-won > span\{background:#e8c15c; color:#2a1c08;/.test(
     eq(await pg.evaluate(()=>{ const e = document.createElement('div'); document.body.append(e); e.style.cssText = 'position:fixed;left:100px;top:200px;width:60px;height:60px'; showSpeechBubble(e, 'Pack\'s full. Boots on. Onward!'); showSpeechBubble(document.body, 'No pack knows this line of a Pack.'); const b = [...document.querySelectorAll('.speech-bubble')]; return [b[0].textContent, b[1].textContent, b[1].translate]; }), ['Rucksack voll. Stiefel an. Weiter!', 'No pack knows this line of a Pack.', false], 'German: the leader speaks it, and an unknown line stays whole');
     await ctx.close(); await b2.close(); }catch(e){ ok(false, 'German: ' + String(e && e.stack || e).slice(0, 400)); }
   eq(errs, [], 'no page errors');
-  // ---- the walk, both sides, both sizes: to the first own fight, the first pack and the village
-  const out = path.join(__dirname, 'out', 'firsthour2');
-  for(const [side, size] of [['otters', '390x844'], ['hummingbirds', '1366x768']]){ const name = side + '-' + size.split('x')[0], r = spawnSync('node', [path.join(ROOT, 'docs/design/firsthour2/walk.js'), '--name', name, '--side', side, '--size', size, '--out', out, '--wins', '2', '--until', 'village', '--fast', '8', '--quick', '--max', '4'], {encoding: 'utf8', timeout: 280000, maxBuffer: 1e8});
-    let L = null; try{ L = JSON.parse(fs.readFileSync(path.join(out, name, 'log.json'), 'utf8')); }catch(e){} if(!L){ ok(false, `${name}: the walk ended without a result: ${(r.stdout + r.stderr).slice(-400)}`); continue; }
-    for(const k of ['side', 'lesson 1', 'lesson 2', 'first own fight', 'first pack', 'village free']) ok(!!L.marks[k], `${name}: reaches ${k} (${Object.keys(L.marks).join(', ')})`);
-    ok(!L.msgs.some(m=> m.k === 'coll' && m.s0 < (L.marks['lesson 2'] || {s: 1e9}).s), name + ': no collection level before the second lesson');
-    eq(L.walls.filter(x=> /way on out of sight/.test(x.what)), [], name + ': the way on is in view on every results screen');
-    eq(L.walls.filter(x=> !/no answer to a tap/.test(x.what)), [], name + ': no dead end'); eq(L.errors, [], name + ': no page errors'); eq(Object.entries(L.together).filter(([k])=> !/bubble|xp|veil/.test(k)) /* a card's bark, the XP bar and the map's loading screen are no messages */, [], name + ': never two messages together');
-    ok(!L.msgs.some(m=> m.k === 'line' && m.s0 > L.marks['first own fight'].s && m.s0 < L.marks['fight Thicket Swarm'].s && /quiet road|Training is over/.test(m.text)), name + ': no farewell in the first own fight'); }
+  // ---- the walk, one side a test (2027-01-01, RELFIX2): a slow runner needs up to 7 minutes for one; the Sunfeather side is tests/firsthour2b-2027-01-01.js
+  require('./lib/firsthour-walk.js')('otters', '390x844', ok, eq);
   console.log(fail ? `FAIL ${fail}/${n}` : `ok ${n} checks`); process.exit(fail ? 1 : 0);
 })();

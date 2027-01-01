@@ -1,0 +1,60 @@
+{
+ "pack": {
+  "Mini-boss": [
+   "Mini-boss",
+   "Mini-Boss",
+   "Minijefe",
+   "Mini-boss",
+   "Minichefe",
+   "Mini-boss",
+   "சிறு தலைவன்",
+   "Mini-boss",
+   "小首领",
+   "小頭目",
+   "中ボス",
+   "미니 보스"
+  ],
+  "Sub-boss": [
+   "Sous-boss",
+   "Unterboss",
+   "Subjefe",
+   "Vice boss",
+   "Subchefe",
+   "Sub-boss",
+   "துணைத் தலைவன்",
+   "Sub-boss",
+   "副首领",
+   "副頭目",
+   "副ボス",
+   "부보스"
+  ],
+  "World Boss": [
+   "Boss mondial",
+   "Weltboss",
+   "Jefe mundial",
+   "Boss mondiale",
+   "Chefe mundial",
+   "World Boss",
+   "உலகத் தலைவன்",
+   "Boss Dunia",
+   "世界首领",
+   "世界頭目",
+   "ワールドボス",
+   "월드 보스"
+  ],
+  "Campaign Boss": [
+   "Boss de campagne",
+   "Kampagnenboss",
+   "Jefe de campaña",
+   "Boss della campagna",
+   "Chefe de campanha",
+   "Campaign Boss",
+   "பயணத்தின் தலைவன்",
+   "Boss Kampanye",
+   "战役首领",
+   "戰役頭目",
+   "キャンペーンボス",
+   "캠페인 보스"
+  ]
+ }
+}

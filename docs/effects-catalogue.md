@@ -2664,7 +2664,7 @@ Owner 2026-12-24 15:49 ("my favourite type of box opening is gilded chest. Excep
 - Not in the Effects Lab: they need a run; `tools/fx/exfx_strip.js` shows them frame by frame.
 
 ## 2027-01-01 additions (package FXGAPS1): fights, the moments with nothing to see or hear [px sprites, FX.V section 16]
-`exfxEvent` in `bramblewood-fx-v.js` (tables `EXFX_STATUS`, `EXFX_HIT`, `EXFX_FIELD`, `EXFX_DRIFT`, `EXFX_TRIG`). Each under 460 ms (a field's drift 760), once a round a unit; reduced motion: the sound. A new kind gets a row here, then `tools/fx/gaps.js`.
+`exfxEvent` in `bramblewood-fx-v.js` (tables `EXFX_STATUS`, `EXFX_HIT`, `EXFX_AIR`, `EXFX_DRIFT`, `EXFX_TRIG`). Each under 460 ms (a field's drift 760), once a round a unit; reduced motion: the sound. A new kind gets a row here, then `tools/fx/gaps.js`.
 - ✅ Leech drinks / lets go (`leechSip`, `leechDrop`) · Wet drips, dries (`wetDrip`, `dryPuff`) · Tide washes over the middle (`tideWash`) · Haunted's ghosts (`hauntDrift`) · Magnet (`magnetTug`) · Crosswind, Haste (`crossGust`) · Enfeeble's drooping blade (`droop`) · slipping (`slipSkid`) · can't pay (`noPay`) · ink (`inkCloud`).
 - ✅ Tiles: laid stone by stone in their own stuff, crumble at the end (`tileLay`, `tileCrumble`). Field hits fall on the unit (`fallOn`). A field's grains drift (`fieldDrift`: sand, spores, water, vines, stone, flame, leaves). Small states: a sign pops (`stamp`).
 - ✅ Sounds only: crab claws, Fortify, dusk (`phaseSigh`), a fuse, a fizzle, a scab closing, rain, boss gimmicks, boons; triggers: per turn `turnTick`, On Hit `hitAnswer`, On Healed `healAnswer`, an ally arriving `allyCall`.
@@ -2687,3 +2687,9 @@ Owner 2026-12-24 15:49 ("my favourite type of box opening is gilded chest. Excep
 - ✅ **Curse** (`zoneFilm` burst, `contact` type curse): rings where it fell, inside its slot; a purple star on every unit it strikes.
 - ✅ **Bounty** (`zoneCoins`): 3 to 6 coins in 0.42 to 0.54 s to the killer's bramble (Low: one).
 - Low: four frames instead of six. Reduced motion and None: ground, number and sound.
+
+## 2027-01-01 (package BOSSIN): a boss's arrival in three sizes [the band of CD1 + one picture, transform / opacity]
+- ✅ **Boss** (`bossEntrance`, 1.4 s): the band in its map's colours, its leader's picture (`bossFace`) falls dark onto it at 0.14 s, lands in dust, the light comes on in two hard steps at 0.34 s; then as before the tremor, the crown, a family's look 0.75 s on.
+- ✅ **Mini-boss** (`.is-mini`, 1.1 s): a smaller band and picture, the crown alone, its family's look at Low; no tremor.
+- ✅ **Met before in this visit** (`.is-short`, 0.6 s): the name, no sound. The Dragon Lair keeps its own card (3.5 s) the first time.
+- Low: no dust, no tremor. Reduced motion: the band and the lit picture stand still. None: nothing.

@@ -67,8 +67,9 @@ async function browser(){
     const pg = await ctx.newPage(), shot = k=> pg.screenshot({path: path.join(ROOT, 'tests/out', `story2-${k}-${width}.png`)}); pg.on('pageerror', e=> errs.push(String(e)));
     await pg.addInitScript("localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); sessionStorage.setItem('bramblewood_seen_splash','1');");
     await pg.goto('file://' + path.join(ROOT, 'index.html'), {waitUntil: 'domcontentloaded', timeout: 180000}); await pg.waitForTimeout(2500);
-    // the made-up save skips 28 maps of rewards at once: their packs, level-ups and milestones stay out of the pictures (the wait for an open window is story1lines' check)
-    await pg.evaluate("mapsk3PayOwed = releaseHeldPacks = soonCheckMilestones = openPackAnimation = ()=>{}; 1");
+    // the made-up save skips 28 maps of rewards at once: their packs, level-ups, milestones and messages (one after the other since FIRSTHOUR2, 5 s each) stay out of the pictures (the wait for an open window is story1lines' check)
+    await pg.waitForFunction('!window.bwLateIn || bwLateIn()', null, {timeout: 60000}); // 2027-01-01 (TESTDEBT18): the last app files (OPT21) put the game's own functions back over the stand-ins
+    await pg.evaluate("showToast = mapsk3PayOwed = releaseHeldPacks = soonCheckMilestones = openPackAnimation = ()=>{}; 1");
     // the map with its fights up to k won, everything else on it already said; the real map render brings the beat
     const at = (m, k)=> pg.evaluate(([m, k])=>{ FEATURE_SPOTS.forEach(s=> unlockFeature(s.key)); const id = mapIdAt(m), p = loadConquestProgress(); p.completed = [];
       for(let i = 0; i <= m; i++){ const mp = CONQUEST_MAPS.find(x=> x.id === mapIdAt(i)); mp.nodes.forEach((x, j)=>{ if(i < m || j < k) p.completed.push(conquestNodeId(mp.id, x.key)); }); }

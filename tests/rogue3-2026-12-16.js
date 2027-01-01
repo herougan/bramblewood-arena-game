@@ -249,8 +249,8 @@ eq(f1.pending, f2.pending, 'the wall clock changes no fight');
   const fell = R.newRun('econ4', 'bogland', 1); R.abandon(fell, 2); const before = meta.pick; R.finishRun(meta, fell, day + 8); ok(meta.pick === before, 'no card without a full clear');
   eq(R.milestones(R.newMeta()), [], 'no milestone at first');
   ok(R.milestones(meta).includes('clear1') && R.MILESTONES.every(m=> ['title', 'card-back', 'board-frame'].includes(m.kind)), 'milestones are cosmetics; the first full clear a title');
-  eq(Object.keys(meta).sort(), ['best', 'daily', 'leaders', 'ledger', 'n', 'pick', 'unlocks', 'v'], 'the save holds no currency for the main game'); // 2026-12-24 (EXPASYNC2B): + leaders, each leader's runs and medals (its mastery)
-  ok(!/trek|leaves|dust|coins|gems/i.test(modSrc.replace(/\/\/.*$/gm, '')), 'the model pays no main-game currency');
+  eq(Object.keys(meta).sort(), ['best', 'daily', 'leaders', 'ledger', 'modes', 'n', 'pick', 'unlocks', 'v'], 'the save holds no currency for the main game'); // 2026-12-24 (EXPASYNC2B): + leaders, each leader's runs and medals (its mastery); 2027-01-01 (EXMODES): + modes, each mode's tallies
+  ok(!/trek|leaves|dust|coins|gems/i.test(modSrc.replace(/\/\/.*$/gm, '').replace(/'[a-z]+(-[a-z]+)+'/g, '') /* EXMODES: card ids (dust-hyena) are no currency */), 'the model pays no main-game currency');
 }
 
 // ---- 1,000 random paths: median 6-7 battles; every stop, foe and offer well-formed; every save under 4 KB

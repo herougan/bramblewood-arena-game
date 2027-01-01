@@ -3,6 +3,37 @@
 - **Not solved:** the 15% cap holds on 8 of 31 maps, as before; on Maps 0, 4, 6, 8, 12, 24 and 20-B the reference still wins over half against the best of them.
 - **Tools:** `tools/opt/bpro_fight_2027_01_01.js` (make / run / take); `bpro2_2026_10_31.js apply` has no 50% line for runs scored in the fight. PRO marks renewed (`pro-ease-bpro2.json.gz`, 40 games a pairing).
 
+## 2027-01-01 Package EXMODES2: the Wilds tuned (simulations only)
+- **Players:** the first act of the Wilds is a little harder, its later steps much less steep, and the Legate sets out with the War Banner (was the Purse). Steps come in a new order and make elites and bosses hardier, no longer stronger.
+- **Numbers** (bots, two seed sets): a beginner reaches act 2 in 49% of runs (was 63), a good player wins 24%, a strong one 41%; at steps 2 / 4 / 6 / 8 a strong one wins 30 / 25 / 19 / 15% (was 12% at step 4, 2% at step 8). The Legate wins 40% (was 23). Rivals are untouched.
+- **Code:** `WILDS.UP`, `WILDS.GIFT`, `STEPS` in `bramblewood-rogue.js`; `tools/rogue/wilds.js` takes `--steps` and `--lead`. Results: `docs/balance/rogue/exmodes2-results-2027-01-01.txt`.
+## 2027-01-01 Package ZONEROAD: the road after the first zone cards
+- **Players:** 14 enemy decks follow the cards ZONES3 changed. Map 21 (Dam-Keeper Beaver's Wellspring) had grown too hard: 21-5 43% back to 62% (target 65), 21-4 57 to 68, 21-1 79 to 88. Map 29: 29-2 58 to 72, 29-7 21 to 26. Map 26 was too easy: three fights 5 to 10 points harder. Same leaders and sizes, no card number touched.
+- **Two first fights ZONES3 had swapped** broke the limit of one copy of a carried card: 8-1 (two Root Lurkers) and 31-1 (three Fire Hawks, 87%). 8-1 takes cards of its own map; 31-1 has its Pangolins back (72%, target 75) and shows two new skills, a noted exception (ZONEROAD-1).
+- **Road, Maps 0-40** (400 fights, two seeds): 256 / 267 in band, 272 / 277 within 10, 0 beyond 20 of 281. Before the repair 248 / 260, 266 / 272, 1 beyond 20.
+- **Card matrix golden rebuilt:** 253 of 39,920 fights changed. Checked: today's engine with the old card values gives the old golden exactly, so every change comes from the 14 cards.
+## 2027-01-01 Package RELFIX2: a new player who goes home between the two lessons
+- **Players:** after the first lesson the village's gold Fight offered Map 0's Pond Patrol, a fight on a road still shut. It is Tutorial II now, free, by its name. Back on the road the guide points at T-2 every time until you have played it (it spoke once, and not at all if you left before it opened).
+- **How it was found:** GitHub's slow runner walked a new player home before the guide opened; after that he wandered between the Trek, the village and the achievements.
+- **Tests:** `firsthour2b` (new) stands at that spot at 390 and 1366; the Sunfeather side's walk moved there from `firsthour2`, and each walk has up to 6.5 minutes (`tests/lib/firsthour-walk.js`). `console1` answers the deck swap window before its ten toasts: messages wait behind it (FIRSTHOUR2).
+- **Budget:** the Expedition's file 92.5 -> 101.8 kB (EXMODES), read when the Expedition opens. Lag scan: one more read of the lesson flag, when the village or the next fight is drawn, never per frame.
+- **Size:** `arena_app.js` passed 10 MB again; three long comments from September say the same in a few lines (-9 kB, the build is unchanged).
+- **Code:** `homeNextFight`, `homeVillageHTML`, `guideToTutorial2` in `arena_app.js`.
+
+## 2027-01-01 Package ZONES3: the first cards that lay zones, and Injury from Map 10
+- **New skills on the road,** one a map: Wellspring (Map 8, Capybara), Disarm (9, Guano Beetle), Injury (10, Bison), Palisade (12, Hazel Coppice), Haze (18, Gloom Gibbon), Undermine (20, Antlion), Caltrops (29, Porcupine Roller), Burrow (31, Pangolin Roller). Again on the Dam-Keeper Beaver (21), Badger Stonemason and Badger Sapper (26), Alpine Marmot (38). Every zone lies 3 rounds.
+- **Injury** also on the Stag Champion (11) and Berserker Boar (40): each beside a healer of its map, with the Health it loses added.
+- **14 cards changed,** none the owner's own; old and new in each card's note. The Capybara's Thorns made room for Wellspring.
+- **Three first fights** (7-1, 12-1, 69-1) swap a few cards so each shows one new skill. The road is not measured yet.
+- **Prices** measured for all 24 zone skills and Disarm (`docs/balance/zones3`): x0.9 when a zone is spent once, x1.5 for the whole fight. Webbing, Slime, Bathe, Clearing, Gloom, Splash, Dynamo, Wanted and Jinx measured as nothing sure or less and are on no card.
+- **Code:** `zoneLife` in `canonical/skill-costs.json` and `tools/skill_costs.js`; `tools/zones3_cards_2027_01_01.py`, `tools/zones3_prices_2027_01_01.py`. Test: `zones1` part 11. Decisions ZONES3-1, ZONES3-2.
+## 2027-01-01 Package BOSSIN: every boss arrives
+- **Mini-bosses arrive too.** Most maps end on one (the Alligator King, Old Snapjaw, the Stalactite Warden ...), and after the versus screen they came without a word. Now their picture drops dark onto a band with their name, and the light comes on. 1.1 s.
+- **Bosses show their face.** The same picture, bigger, lands in dust on the band they already had. 1.4 s, as before.
+- **The second time in a visit it is the name alone,** 0.6 s. A tap clears it at any time, and the tap still does its job.
+- It waits behind the versus screen and story scenes. Reduced motion: it stands still; Effects None: nothing. "Mini-boss", "World Boss" and the like are now translated.
+- **Refers to:** (a) Hearthstone (a big minion's landing), the boss banners of action games · (b) Disney's anticipation and staging; the signal matches the size of the fight. Read first: `docs/knowledge/boss-arrival.md`, `fanfare.md`.
+- **Code:** `bossEntrance`, `bossForm`, `bossFace`, `bossWhenFree` in `arena_app.js`, `.bt-pic` in the template. No fight's kind, rule or reward changed. Test: `tests/bossin-2027-01-01.js`. Pictures: `docs/design/bossin/`. Decision BOSSIN-1.
 ## 2027-01-01 Package FUN1: late maps a little kinder to decks built for fun
 - **Players, Maps 28, 32, 35, 37, 39, 40:** 27 enemy decks changed, same leaders, same sizes; 32-2 and 32-6 each swap one field bonus. Themed decks now win 10% on Map 39 (was 7), 9% on Map 40 (was 6) and 7% on Map 32 (was 3); Maps 35 and 37 gain 1 to 2 points, Map 28 half a point.
 - **Road** (400 fights, seed 730041): Maps 0-40 260 in band, 277 within 10, 0 beyond 20 of 281 (was 264 / 277 / 0).
@@ -15,17 +46,29 @@
 ## 2027-01-01 Package TESTDEBT19, part C
 - Four zone icons the emoji sets lacked are swapped (cleansing, sharpening, mud, deep water); the mud line says Speed 2, not the benched Quick (12 languages); the 24 zone skills and Disarm are in the counter table; pips4 / pips5 wait for the late files (the board symbols are read on demand in play: no loss).
 
+## 2027-01-01 Package EXMODES: the Expedition is two modes on one set of rules (owner 01-01 03:43)
+- **Players:** the Expedition's home offers two ways, one line each. **Rivals** is the Expedition as it was: other walkers' armies, ten wins, three hearts. **The Wilds** is new: a map of three acts with every stop in sight, foes written for it, a bramble whose Health is carried from fight to fight, and one defeat ends the run. (Both names are suggestions.)
+- **In the Wilds** elites carry an artefact you see before the fight and may win; each act has one of two bosses, named on the map with its own rule from the first stop; six events; each leader sets out with an artefact. A win opens the next of 8 steps, each a rule harder, never a reward. Runs have a seed you can read, share and type.
+- **Nothing is power:** between runs only the open step, the Ledger and Expedition XP stay; the week's card pick as before. The Wilds move no rank and no day's best.
+- **Which is more fun:** your Expedition profile counts, on the device, runs begun, finished, won, begun again within a day, and where they end, for each mode.
+- **Also:** an Expedition fight's field cards now say what they do from the start (they read "?" for good, since a run marks nothing in the Codex).
+- Runs in progress go on; a Rivals run plays step for step as before (96 bot runs compared with the old model, all identical).
+- **Numbers** (bots, 240 fresh runs each, `tools/rogue/wilds.js`): a beginner reaches act 2 in 63% of runs (wanted about half), a good player wins 26% (wanted 15-25), a strong one 40-44% (wanted 40-55); a won run takes about 30 minutes. The steps climb steeply: a strong player wins 12% at step 4, 2% at step 8.
+- **Refers to:** (a) Slay the Spire, Inscryption (from memory: the search showed titles only) · (b) recognition over recall, visibility of system status (Nielsen). Read first: `docs/knowledge/async-and-roguelite.md`.
+- **Code:** `bramblewood-rogue.js` (`MODES`, `WILDS`, `STEPS`, `FOE_ROWS`, `wildFight`, `wildDone`), `bramblewood-expedition-ui.js` (EXMODES block, `expPathHTML`), `tools/rogue/wilds.js`. Test: `tests/exmodes-2027-01-01.js`. Design: `docs/design/exmodes-2027-01-01.md`; pictures: `docs/design/exmodes/`. Decisions EXMODES-1 to -6.
 ## 2027-01-01 Package TESTDEBT18: what the release candidate's failing tests found
 - **Players, messages:** a setting you change answers at once, also while a guide tip is up and in a fight's first seconds (a map's name held it back for up to 5 s). The road's hint ("Win 0-1 and 0-2 to open your Camp") no longer lies over your first fight; it waits for the road.
+- **Players, story:** a story beat in the corner waits until the messages in line are told. Its first line used to slip in between two of them and then lay hidden for up to 10 s (three of four tries). The "Leader" ribbon goes when the tip that explains it opens; on a slow device they stood over each other.
 - **Players, chests:** on a 360 px phone six long names were cut off under their card ("Rivergate Quartermaster"): whole now.
 - **Players, materials:** tap a material right after a swipe and its name stays up; the swipe's last scroll shut it as it opened.
 - **Phone app:** a save the system lost twice in one session comes back both times (it came back once only).
-- **Tests that follow the game** (package that changed it): `mapact1` waits for the last app files before it puts its stand-ins in (OPT21), `expasync5` takes the Twin Figurine's copies (EXLOOK2) and waits for the day's line (OPT21), `visui1` meets a card as the game does (FOLD11), `extour1` and `exlook2` clear the message already up before their own (FIRSTHOUR2), NAMES2-1 sits in the group game. The Effects Lab's speech bubbles have a translator again; the game always had one.
-- **Tests on a slow runner:** `uifix3` waits for the first crown to go, `chest4` counts what the chest asks to ring (two late timers fall inside the sound kit's 45 ms), `platform1` waits for the two pictures just drawn, `dopa2` for a free page, `uiux1e` for the settings panel. No bound changed.
+- **Store packages:** none could be packed since SOUND3 (the tool did not know the recorded sounds' folder); they carry the sounds now. itch.io stands at 998 of its 1,000 files.
+- **Tests that follow the game** (package that changed it): `mapact1` waits for the last app files before it puts its stand-ins in (OPT21), `expasync5` takes the Twin Figurine's copies (EXLOOK2) and waits for the day's line (OPT21), `visui1` meets a card as the game does (FOLD11), `story2` keeps the made-up save's messages out, `console1` asks for its ten toasts once the map's name is gone (FIRSTHOUR2), `uiux1e` counts ten columns that fit at 2560 as seen when only the camera leans, `extour1` and `exlook2` clear the message already up before their own (FIRSTHOUR2), NAMES2-1 sits in the group game. The Effects Lab's speech bubbles have a translator again; the game always had one.
+- **Tests on a slow runner:** `uifix3` waits for the first crown to go, `chest4` counts what the chest asks to ring (two late timers fall inside the sound kit's 45 ms), `platform1` waits for the two pictures just drawn, `dopa2` for a free page, `uiux1e` for the settings panel and the tools' rail. No bound changed.
 - **Size:** 236 old review pictures (`docs/screens`, `docs/release`, `docs/design`, `docs/ui-review` and others, each over 50 KB) stored at WebP quality 72: 18.5 MB less, same names and sizes, none dropped.
 - **Budgets:** the village's file 27.6 -> 40.4 kB (VILLAGE2's moments, every function in use), the engine 140.8 -> 149.6 kB (ZONES1 / 2, Injury), the board effects 318 -> 355 kB (VFXRUN1, FXGAPS1), the Expedition's file 80.6 -> 92.5 kB (EXFX1). `arena_app.js` was over 10 MB: a 23 kB table no code reads is now `tools/list1/side-fit.json`. Lag scan: the new findings read one by one, no leak (one click listener for the page's life; the search's timer ends in `gdFindStop`), baseline renewed.
 - `card-pool` and `eng34` also run by hand; `tests/run.js` always unpacked those files for them, so GitHub had nothing to say.
-- **Code:** `toastTurn`, `showToast` (`reply`), `matPop` in `arena_app.js`; one line each in `bramblewood-fx-v.js` and `tools/build/release-head.js`. New checks: `tests/firsthour2-2026-12-31.js`.
+- **Code:** `toastTurn`, `showToast` (`reply`), `s1lBusy`, `showCoachTip`, `matPop` in `arena_app.js`; one line each in `bramblewood-fx-v.js` and `tools/build/release-head.js`. New checks: `tests/firsthour2-2026-12-31.js`.
 
 ## 2027-01-01 Package ZONEFX: the slot zones look and sound like something
 - **You see where a zone lies.** Each of the 19 zones has its own ground, a still pixel picture on the slot, also under a card. The outline says which way it goes before the colour does: **good** zones are round plots with a cream rim, **bad** ones have a torn, black edge, the rest a broken line.
