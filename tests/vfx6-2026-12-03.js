@@ -84,7 +84,9 @@ const EVENTS = [
   const b = await pw().chromium.launch({executablePath: EXE}); const errs = [];
   const open = async(reduce)=>{ const pg = await b.newPage({viewport: {width: 1366, height: 768}, reducedMotion: reduce ? 'reduce' : 'no-preference'});
     pg.on('pageerror', e=> errs.push(String(e))); await pg.addInitScript(SKIP); await pg.goto(`http://127.0.0.1:${port}/`);
-    await pg.waitForFunction(()=> typeof startConquestMatch === 'function' && window.FX && FX.V, null, {timeout: 120000}); await pg.evaluate(OWNJS); await pg.evaluate(BOARD); return pg; };
+    await pg.waitForFunction(()=> typeof startConquestMatch === 'function' && window.FX && FX.V, null, {timeout: 120000}); await pg.evaluate(OWNJS); await pg.evaluate(BOARD);
+    // 2027-01-01 (RELFIX7): 17-8 is a boss's fight, and since BOSSIN he comes only when the versus screen is gone (looked for every 0.3 s): his crown landed inside the first count (4 nodes, then the 3 that are the clock, its hand and the z). Wait until he has come and his banner has left
+    await pg.waitForFunction("BOSS_MET.size > 0 && !document.querySelector('.vs-opener, .vs-screen, .boss-title')", null, {timeout: 15000}).catch(()=> ok(false, 'the boss of 17-8 came and his banner left within 15 s')); await pg.evaluate(SETTLE, 0); return pg; };
   const level = (pg, l)=> pg.evaluate(l=>{ localStorage.setItem('bramblewood_fx_level', l); applyFxLevel(); }, l);
   const count = async(pg, js, ms, want)=>{ await pg.evaluate(()=>{ document.querySelectorAll('.fxv:not(style)').forEach(e=> e.remove()); window.__cnt = 0; matchState.round = (matchState.round || 1) + 1; }); await pg.evaluate(js); await pg.waitForTimeout(ms); return pg.evaluate(SETTLE, want || 0); };
   try{
