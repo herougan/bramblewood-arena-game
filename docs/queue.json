@@ -4923,9 +4923,9 @@
    "agent": "a8b9988398bdfd374",
    "brief": "/home/claude/briefs/common-0101b.md",
    "log": "docs/design/testdebt21-log-2027-01-01.md",
-   "status": "running",
+   "status": "done",
    "started": "2027-01-01T16:01:02",
-   "updated": "2027-01-01T16:01:02",
+   "updated": "2027-01-01T17:46:52",
    "last_log_line": "",
    "review": ""
   },
