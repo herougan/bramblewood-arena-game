@@ -3981,7 +3981,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.cos2-pack": "Cosmetic Pack",
   "ui.cos2-drop": "Lucky find!",
   "ui.cos2-wear-it": "Wear it",
-  "ui.cos2-toast-new": "🎨 New in your Wardrobe: {name}",
   "ui.cos2-toast-new-n": "🎨 {n} new items in your Wardrobe",
   "ui.cos2-toast-catchup": "🎁 Your Wardrobe is open: {n} items from your progress so far.",
   "ui.cos2-stat-wins": "Wins",

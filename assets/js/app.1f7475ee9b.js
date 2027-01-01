@@ -5408,7 +5408,7 @@ let pl1XpPending = (()=>{ try{ const v = JSON.parse(localStorage.getItem(PL2_XP_
 const PL2_MOMENTS_KEY = 'bramblewood_pl2_map_moments_v1';;
 setTimeout(()=>{ try{ if(pl1XpPending) pl1XpOnMapSoon(); }catch(e){} }, 2500);;
 var milestoneCheckTimer = null;;
-const DOPA_BUSY = '.fxv-chest, #packOpenOverlay, #deckSwapOverlay, .rr-stage, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen, #bwLoader, .name-prompt-overlay';;
+const DOPA_BUSY = '.fxv-chest, .cos2-reveal, #packOpenOverlay, #deckSwapOverlay, .rr-stage, .fxf-rcs, .sty-scene, .sty-stage, .map-veil, .fxg-title-stage, #splashScreen, #factionScreen, #tutorialDeckPickerScreen, #bwLoader, .name-prompt-overlay';;
 const DOPA_SOFT = '.rr-ico, .qf-ribbon';;
 const DOPA_AFTER_LEVEL = '.fxf-lvlh, .pl1-xp-float';;
 const DOPA_AGAIN = new Set(['rank', 'achv', 'level']);;
