@@ -2272,7 +2272,7 @@ function maybeShowCoachTip(){
 function showCoachTip(tip, anchorEl){
   if(matchState && (matchState.mode === 'liveRanked' || matchState.liveReplaying)) return;
   if(matchState && matchState.over && !matchState.winModalDismissed && tip && !/^(leader|rank)/.test(tip.id||'')) return;
-  hideCoachTip(); if(tip && tip.id === coachPendingId) coachPendingId = null;
+  hideCoachTip(); if(tip && tip.id === coachPendingId) coachPendingId = null; document.querySelectorAll('.leader-arrive-ribbon').forEach(e=> e.remove());
   const b = document.createElement('div');
   b.className = 'coach-tip'+(tip.block?' is-blocking':''); b.setAttribute('role', tip.block ? 'dialog' : 'status');
   const btnLabel = tip.action || tip.fadeMs ? '' : (tip.block || tip.next ? 'Next ▶' : 'Got it');
