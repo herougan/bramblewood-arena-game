@@ -7802,5 +7802,8 @@
  "Enough for a {pack}: open it in the Shop.": "Abbastanza per: {pack}. Aprila al negozio.",
  "{pack}: trade {token} for it in the Shop": "{pack}: scambiala con {token} al negozio",
  "{n} tokens of a clan open its booster: {cards} cards found in no other pack.": "{n} gettoni di un clan aprono la sua busta: {cards} carte assenti dalle altre bustine.",
- "The Burrowing Owl waits in Ambush. Which wolves still stand after the round?": "La Civetta delle tane attende in agguato. Quali lupi restano in piedi dopo il turno?"
+ "The Burrowing Owl waits in Ambush. Which wolves still stand after the round?": "La Civetta delle tane attende in agguato. Quali lupi restano in piedi dopo il turno?",
+ "A Water Bolt flies before the swing: two hits a turn. The middle can be clear before they are ready.": "Il Dardo d’acqua parte prima del colpo: due colpi in un turno. Il centro può liberarsi prima che siano pronti.",
+ "Bleed adds up with every bite and hurts the enemy on its own turn. Start in the first round.": "Il Sanguinamento si accumula a ogni morso e ferisce il nemico nel suo turno. Comincia dal primo round.",
+ "Sleep Powder falls on those it reaches. Asleep, the archer misses its turn: that is the round you need.": "La Polvere del sonno cade su chi raggiunge. Addormentata, l’arciera perde il turno: è il round che ti serve."
 }

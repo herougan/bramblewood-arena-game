@@ -75,8 +75,11 @@ const SHOTS = process.env.COLL_SHOTS;
       await pg.evaluate(()=>{ localStorage.setItem('bramblewood_arena_tutorial_done', '1'); localStorage.setItem('bramblewood_tutorial2_done_v1', '1'); matchState = {over: false}; });
       ok((await up()).length === 0, 'never over a fight');
       await pg.evaluate(()=>{ matchState = null; }); await pg.waitForFunction(()=> !s1lBusy(), null, {timeout: 12000}).catch(async()=> console.log('  busy:', await pg.evaluate(()=> JSON.stringify([storyWindowUp(), [...document.querySelectorAll('.toast, .modal-overlay, [role="dialog"]')].filter(e=> e.getClientRects().length).map(e=> (e.id || e.className) + ' ' + e.textContent.slice(0, 50)), mapTitleHold(), dialoguesPending.size])))); // 2027-01-01 (FIRSTHOUR2): told when nothing else speaks
-      let m = await up(); ok(m.length === 1 && /Collection level/.test(m[0]), 'then told, one window: ' + m);
-      ok((await up()).length === 1, 'not twice'); await shot(pg, 'level-up');
+      // 2027-01-01 (TESTDEBT21): the next page tells it if this one cannot (switchTab asks), so ask until it can; what stands in the way is named; both looks in one go (it leaves after 3.5 s)
+      let m = await pg.evaluate(async()=>{ const q = ()=> [...document.querySelectorAll('.coll-up')].map(x=> x.textContent); for(let i = 0; i < 60; i++){ collCheck(); const a = q(); if(a.length){ collCheck(); return [a, q().length]; } await new Promise(r=> setTimeout(r, 250)); }
+        return [[], 0, [bwLateIn(), s1lBusy(), loadTutorialDone(), loadTutorial2Done(), !!(matchState && !matchState.over), [...document.querySelectorAll('.pass-overlay,.rr-stage,#cardDetailOverlay:not([hidden]),#packOpenOverlay:not([hidden]),.starter-modal,.coach-tip')].map(e=> e.id || e.className)]]; });
+      ok(m[0].length === 1 && /Collection level/.test(m[0][0]), 'then told, one window: ' + JSON.stringify(m));
+      ok(m[1] === 1, 'not twice'); await shot(pg, 'level-up');
       await pg.evaluate(()=>{ const x = document.querySelector('.coll-up'); if(x) x.click(); }); ok((await up()).length === 0, 'a tap skips it and it stays gone');
       // the Traveller and the free picks
       const t = await pg.evaluate(()=>{ const s = collLoad(), c = collectionStats(); return {gift: s.on.includes('wandering-traveller'), owns: c.ids.includes('wandering-traveller'), picks: collPicks(s, collectionScoreInfo().level), top: s.top}; });

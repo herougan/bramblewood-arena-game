@@ -771,6 +771,7 @@ function materiaStore(){
   if(!myMateria){ myMateria = {}; try{ if(typeof myHero!=='undefined' && myHero && myHero.materia) Object.assign(myMateria, myHero.materia); }catch(e){} saveMateria(); }
   return myMateria;
 }
+function socketRankOf(d){ const r = (d && d.rarity) || 'common'; let rank = r; try{ rank = rarityPartsOf(r).rank || r; }catch(e){} return rank; }
 function socketGemOfCopy(id, c){ return c && c.uid ? copySocketGem(id, c.uid) : null; }
 function clearMyProfile(){ try{ localStorage.removeItem('bramblewood_arena_profile'); }catch(e){} myProfile = null; }
 function loadGauntletStreak(){ try{ return Number(localStorage.getItem(GAUNTLET_STREAK_KEY))||0; }catch(e){ return 0; } }
@@ -846,6 +847,24 @@ function rel3CloseOnTabChange(){
   const sw = document.getElementById('deckSwapOverlay'); if(sw && sw.querySelector('#dsKeep')) sw.remove();
 }
 function saveNodeShowcase(){ return ensureGroup("admin").then(()=> saveNodeShowcase.apply(this, arguments)); }
+async function s1lPlay(map, rows, o){
+  if(s1lRun) return; s1lRun = true;
+  try{ for(const grp of [rows.filter(r=> r[4]), rows.filter(r=> !r[4])]){ if(!grp.length) continue;
+      if(!(o && o.now) && !(await s1lWhenFree(map))) return;
+      const ok = grp.filter(r=>{ const t = s1lTx(r[0]); return t && t.indexOf('ui.s1l-') !== 0; });
+      if(!ok.length) continue;
+      const id = 's1l:' + ok.map(r=> r[0]).join(','); DIALOGUES[id] = {lines: ok.map(r=> ({who: s1lWho(r[1]), text: s1lTx(r[0])}))};
+      const res = await playDialogue(id, {force:true, stage: !!grp[0][4]});
+      if(res && !res.interrupted) ok.forEach(r=> setDialogueFlag('s1l:' + r[0], true)); else return; } }
+  finally{ s1lRun = false; }
+}
+function storyTwoArrive(map){
+  const n = storyTwoDown ? 0 : storyTwoDue(); if(!n) return false; s1lRun = true;
+  const ok = ()=> currentTab === 'play' && playSubTab === 'conquest' && conquestSelectedMap === map.id && !s1lBusy() && !storyTwoHold();
+  (async ()=>{ try{ await ensureGroup('story2').catch(()=>{ storyTwoDown = true; }); if(storyTwoDown) return; await sleep(1200);
+      if(await s1lWhenFree(map, storyTwoHold) && await BramblewoodStory2.play(n, ok)) setDialogueFlag('s2:' + n, true); }catch(e){} finally{ s1lRun = false; if(storyTwoDown) storyGuideArrive(map); } })();
+  return true;
+}
 function spotAfterKeys(spot){ const a = spotAfterRaw(spot); return (Array.isArray(a) ? a : [a]).filter(Boolean); }
 function pl2SpotHidden(sp){ return !!(sp && sp.adminOnly && !(typeof adminModeEnabled !== 'undefined' && adminModeEnabled)); }
 function spreadMapSpots(canvas){
@@ -869,6 +888,19 @@ function wanderingMerchantToday(){
   const r = seededRng(hashStr('wanderer:' + localDayKey()));
   const map = maps[Math.floor(r()*maps.length)], who = WANDERERS[Math.floor(r()*WANDERERS.length)];
   return Object.assign({mapId: map.id, mapName: map.name, seed: Math.floor(r()*1e9)}, who);
+}
+function ruleShieldOf(node){ return Math.max(0, Math.round(shieldMapOf(node) * shieldRuleMult(node && node.kind))); }
+function baseBrambleHp(node){
+  const m = mapOfNode(node); if(!m || m.sub || mapNumberOf(m.id) !== 0 || !node) return null;
+  const k = baseKind(node.kind || 'skirmish'); if(k === 'tutorial') return null;
+  if(k === 'skirmish'){ const sk = m.nodes.filter(n=> baseKind(n.kind || 'skirmish') === 'skirmish'), i = Math.max(0, sk.findIndex(n=> n === node || n.key === node.key)); return BASE_BRAMBLE_HP.skirmish[Math.min(i, BASE_BRAMBLE_HP.skirmish.length - 1)]; }
+  return k === 'elite' ? BASE_BRAMBLE_HP.elite : BASE_BRAMBLE_HP.boss;
+}
+function leadersShownFor(node, mapId){
+  if(!node || node.virtual || node.kind === 'tutorial') return [];
+  const own = Array.isArray(node.leaders) || node.leaderId;
+  if(!own && !LEADER_KINDS.includes(baseKind(node.kind || 'skirmish'))) return [];
+  try{ const defs = getCardDefs(); return skirmishLeadersOf(node, mapId).filter(id=> defs[id]); }catch(e){ return []; }
 }
 function mapDayNight(mid){ return MAP_DAYNIGHT[mid] || (mid ? 'cycle' : 'day'); }
 function terrainTierFor(map, node){
@@ -955,6 +987,9 @@ function res3FieldNewHTML(key, alias){
   return `<b class="res3-fnew" aria-hidden="true" style="animation-delay:-${Math.max(0, age)}ms">${escapeHtml(TX('results.new'))}</b>`;
 }
 function bwDataReady(name){ return !BW_DATA_URLS[name] || !!BW_DATA_LOADED[name]; }
+function refMultiLabel(i, n, name){
+  const nm = refDeckName(name); if(nm) return typeof TX === 'function' ? TX('ui.bal13-ref-deck', {i, n, name: nm}) : 'Reference ' + i + ' of ' + n + ': ' + nm;
+  return typeof TX === 'function' ? TX('ui.ref5-deck', {i, n}) : 'Reference ' + i + ' of ' + n; }
 async function runSkirmishCurveCheck(mapId, draft){
   const map = CONQUEST_MAPS.find(m=> m.id===mapId); if(!map) return;
   const id = ++skirmishCurveRunId, list = map.nodes.filter(n=> n.deck && n.kind!=='tutorial').map(n=> n.key === draft.key ? draft : n);
@@ -1087,6 +1122,11 @@ function towerDeckBR(deck, levels, defs){
 }
 function ambushLocksNode(map, node){ return false; }
 function secretCurrentLinks(mapId, key){ const p = cleanSecretPatch(((nodeEdits[mapId]||{}).patches||{})[key]); return Array.isArray(p.requires) ? p.requires.slice() : secretDesignedLinks(mapId, key); }
+function rankAtLeast(have, need){
+  if(!need) return true;
+  if(!have) return false;
+  return RANK_ORDER.indexOf(have) >= RANK_ORDER.indexOf(need);
+}
 function generatedMapDecor(map, positions){
   const biome = MAP_BIOMES[MAP_BIOME_OF[map.id]] || MAP_BIOMES.forest;
   const rnd = seededRng(hashStr('decor:'+map.id));
@@ -1125,6 +1165,134 @@ function worldRevealed(){
   try{ if(localStorage.getItem('bramblewood_world_open_v1') === '1') return true; }catch(e){}
   try{ const p = loadConquestProgress(); if(conquestMapCleared('m1')) return true;
     return p.completed.some(id=> !['m1','mq','mf','mtut'].includes(String(id).split(':')[0])); }catch(e){ return true; }
+}
+function mapLayoutToolbarHTML(map){
+  const custom = !!mapLayoutOverrides[map.id];
+  if(conquestLinkEdit) return `<div class="map-layout-bar conquest-scrim editing"><span class="ml-note"><b>🔗 Editing links.</b> Click a skirmish, then the one it should unlock (or a map tile it should reveal). Click a linked pair again to unlink.</span>
+    <span class="ml-group"><button type="button" class="btn small primary" id="mlLinksDone">Done</button></span></div>`;
+  if(!conquestLayoutEdit){
+    const nEdits = mapEditList(map).length;
+    return `<div class="map-layout-bar conquest-scrim"><button type="button" class="btn small" id="mlEdit" title="Move the skirmishes">📐 Layout</button><button type="button" class="btn small" id="mlLinks" title="Choose which skirmish unlocks which">🔗 Links</button><button type="button" class="btn small" id="mlNewSkirmish" title="Add a skirmish">➕ Skirmishes</button><button type="button" class="btn small" id="mlMapCards" title="${escapeAttr(TX('ui.mp-btn-tip'))}">🃏 ${escapeHtml(TX('ui.mp-title'))}</button>${typeof ui29OpenPackEditor === 'function' ? `<button type="button" class="btn small" id="mlPacks" title="${escapeAttr(TX('ui.ui29-btn-tip'))}">${escapeHtml(TX('ui.ui29-btn'))}</button>` : ''  }<button type="button" class="btn small" id="mlClearMap" title="Count every fight on this map as cleared (S rank), with its card rewards">✅ Clear map</button><button type="button" class="btn small ghost" id="mlUnclearMap" title="Set every fight on this map back to not cleared">↩ Unclear map</button><button type="button" class="btn small" id="mlPlayers" title="${escapeAttr(TX('ui.adminu1-sub'))}">👥 ${escapeHtml(TX('ui.adminu1-title'))}</button><!-- 2026-10-29 (package UI3, S8): the player list from the map's admin bar too -->
+      ${nEdits ? `<button type="button" class="btn small" id="mlEdits" title="Every change to this map, with Revert">📝 Edits (${nEdits})</button>` : ''}
+      <span class="ml-note">${custom ? 'Custom layout' : 'Auto layout'} · Admin</span></div>`;
+  }
+  const g = (v,l)=> `<button type="button" class="btn small ${mapLayoutGrid===v?'primary':'ghost'}" data-mlgrid="${v}">${l}</button>`;
+  return `<div class="map-layout-bar conquest-scrim editing">
+    <span class="ml-note"><b>Editing layout.</b> Drag skirmishes to move them. Arrow keys nudge the focused one.</span>
+    <span class="ml-group">Grid ${g(0,'Off')}${g(2.5,'Fine')}${g(5,'Medium')}${g(10,'Coarse')}</span>
+    <span class="ml-group"><button type="button" class="btn small ghost" id="mlReset" title="Drop the custom positions and go back to the generated trail">↺ Auto layout</button>
+    <button type="button" class="btn small ghost" id="mlCancel">Cancel</button>
+    <button type="button" class="btn small primary" id="mlSave">💾 Save${cloudCardAdmin?' & publish':''}</button></span>
+  </div>`;
+}
+function mapEditList(map){
+  const e = nodeEdits[map.id] || {}, out = [];
+  const nodeName = k=> { const n = map.nodes.find(x=> x.key===k); return n ? `${n.icon||''} ${n.name}`.trim() : k; };
+  (e.added||[]).forEach(n=> out.push({type:'added', key:n.key, label:`${n.icon||''} ${n.name}`.trim(), detail:'Added skirmish'}));
+  Object.keys(e.patches||{}).filter(k=> !isAddedNode(map.id, k)).forEach(k=> out.push({type:'patch', key:k, label:nodeName(k), detail:'Changed: ' + Object.keys(e.patches[k]).map(f=> SE_FIELD_LABEL[f]||f).join(', ')}));
+  if(mapLayoutOverrides[map.id]) out.push({type:'layout', key:'', label:'📐 Layout', detail:'Skirmishes moved by hand'});
+  return out;
+}
+function wireMapLayoutEditor(map, body){
+  const rerender = ()=> renderConquestSubTab(body);
+  const on = (id, fn)=>{ const el = document.getElementById(id); if(el) el.addEventListener('click', fn); };
+  on('mlNewSkirmish', ()=> addSkirmishToMap(map.id));
+  on('mlMapCards', ()=> openMapCardsEditor(map.id));
+  on('mlPacks', ()=>{ if(typeof ui29OpenPackEditor === 'function') ui29OpenPackEditor(ui29KeyForMap(map.id)); });
+  on('mlClearMap', ()=>{ adminCompleteNodes(map.id, map.nodes.filter(n=> n.kind!=='tutorial').map(n=> n.key), {allRewards:true}); rerender(); });
+  on('mlUnclearMap', ()=>{ adminUnclearMap(map.id); rerender(); });
+  on('mlEdits', ()=> openMapEditsList(map.id));
+  on('mlPlayers', ()=> openAdminUserList());
+  on('mlLinks', ()=>{ conquestLinkEdit = true; conquestLinkFrom = null; rerender(); });
+  on('mlLinksDone', ()=>{ conquestLinkEdit = false; conquestLinkFrom = null; rerender(); });
+  if(conquestLinkEdit){
+    const cv = document.getElementById('conquestCanvas');
+    if(cv && !cv.dataset.linkWired){ cv.dataset.linkWired = '1';
+      cv.classList.add('link-editing');
+      if(conquestLinkFrom){ const f = cv.querySelector(`[data-lkey="${conquestLinkFrom}"]`); if(f) f.classList.add('link-from'); }
+      cv.addEventListener('click', async ev=>{
+        if(!conquestLinkEdit) return;
+        const t = ev.target.closest('[data-lkey]'); if(!t) return;
+        ev.stopPropagation(); ev.preventDefault();
+        const key = t.getAttribute('data-lkey');
+        if(t.classList.contains('is-ambush')) return;
+        if(key.startsWith('~')){
+          if(!conquestLinkFrom || conquestLinkFrom.startsWith('~')){ showToast('Click a skirmish first, then the map tile it should reveal.', 'warn'); return; }
+          const from = conquestLinkFrom; conquestLinkFrom = null;
+          await setDecorGate(map, key, from); rerender(); return;
+        }
+        if(!conquestLinkFrom || conquestLinkFrom === key){ conquestLinkFrom = conquestLinkFrom === key ? null : key; cv.querySelectorAll('.link-from').forEach(x=> x.classList.remove('link-from')); if(conquestLinkFrom) t.classList.add('link-from'); return; }
+        const from = conquestLinkFrom; conquestLinkFrom = null;
+        await toggleNodeLink(map, from, key); rerender();
+      }, true);
+    }
+  }
+  on('mlEdit', ()=>{
+    conquestLayoutEdit = true;
+    mapLayoutSnapshotMap = map.id;
+    mapLayoutSnapshot = mapLayoutOverrides[map.id] ? JSON.parse(JSON.stringify(mapLayoutOverrides[map.id])) : null;
+    rerender();
+  });
+  if(!conquestLayoutEdit) return;
+  const exit = ()=>{ conquestLayoutEdit = false; mapLayoutSnapshot = null; mapLayoutSnapshotMap = null; rerender(); };
+  on('mlCancel', ()=>{ abandonMapLayoutEdit(); rerender(); });
+  on('mlReset', ()=>{ delete mapLayoutOverrides[map.id]; rerender(); });
+  on('mlSave', async ()=>{
+    const published = await publishMapLayout(map.id);
+    showToast(published ? `☁️ ${map.name} layout published — live for every player.` : `📐 ${map.name} layout saved in this browser.`, 'ok');
+    exit();
+  });
+  document.querySelectorAll('[data-mlgrid]').forEach(b=> b.addEventListener('click', ()=>{ mapLayoutGrid = +b.getAttribute('data-mlgrid'); rerender(); }));
+  const canvas = document.getElementById('conquestCanvas');
+  if(!canvas) return;
+  const snap = v=> mapLayoutGrid ? Math.round(v/mapLayoutGrid)*mapLayoutGrid : Math.round(v*10)/10;
+  const clamp = v=> Math.max(3, Math.min(97, v));
+  const ensureLayout = ()=>{
+    if(mapLayoutOverrides[map.id]) return mapLayoutOverrides[map.id];
+    const pos = mapNodePositions(map), lay = JSON.parse(JSON.stringify(mapLayoutFileOf(map.id) || {}));
+    map.nodes.forEach((n,i)=>{ if(n.ambush || lay[n.key]) return;   lay[n.key] = {x:+pos[i].x.toFixed(1), y:+pos[i].y.toFixed(1)}; });
+    return (mapLayoutOverrides[map.id] = lay);
+  };
+  const place = (el, key, x, y)=>{
+    x = clamp(snap(x)); y = clamp(snap(y));
+    { const L = ensureLayout(); L[key] = Object.assign({}, L[key], {x, y}); }
+    el.style.left = x+'%'; el.style.top = y+'%';
+    { const am = canvas.querySelector('.map-node.is-ambush'); if(am){ const sp = ambushRoadSpot(map, mapNodePositionsRaw(map)); if(sp){ am.style.left = sp.x + '%'; am.style.top = sp.y + '%'; } } }
+    canvas.querySelectorAll(`line[data-a="${key}"]`).forEach(l=>{ l.setAttribute('x1', x); l.setAttribute('y1', y); });
+    canvas.querySelectorAll(`line[data-b="${key}"]`).forEach(l=>{ l.setAttribute('x2', x); l.setAttribute('y2', y); });
+    canvas.querySelectorAll(`path[data-a="${key}"], path[data-b="${key}"]`).forEach(pa=>{ const m = (pa.getAttribute('d') || '').match(/M\s*([-\d.]+)\s+([-\d.]+)\s*Q\s*([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)/); if(!m) return;
+      const a = pa.dataset.a === key ? [x, y] : [m[1], m[2]], b = pa.dataset.b === key ? [x, y] : [m[5], m[6]];
+      pa.setAttribute('d', `M ${a[0]} ${a[1]} Q ${m[3]} ${m[4]} ${b[0]} ${b[1]}`); });
+  };
+  canvas.querySelectorAll('[data-lkey]').forEach(el=>{
+    const key = el.getAttribute('data-lkey');
+    if(el.classList.contains('is-ambush')){ el.title = TX('ui.rv2-ambush-fixed'); return; }
+    el.setAttribute('tabindex', '0');
+    el.removeAttribute('aria-hidden');
+    el.title = 'Drag to move';
+    el.addEventListener('pointerdown', ev=>{
+      ev.preventDefault();
+      el.focus({preventScroll:true});
+      el.setPointerCapture(ev.pointerId);
+      el.classList.add('ml-dragging');
+      const move = e=>{
+        const r = canvas.getBoundingClientRect();
+        place(el, key, (e.clientX - r.left)/r.width*100, (e.clientY - r.top)/r.height*100);
+      };
+      const up = ()=>{ el.classList.remove('ml-dragging'); el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); };
+      el.addEventListener('pointermove', move);
+      el.addEventListener('pointerup', up);
+      el.addEventListener('pointercancel', up);
+    });
+    el.addEventListener('keydown', ev=>{
+      const d = {ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1]}[ev.key];
+      if(!d) return;
+      ev.preventDefault();
+      const step = mapLayoutGrid || (ev.shiftKey ? 2 : 0.5);
+      const cur = ensureLayout()[key];
+      place(el, key, cur.x + d[0]*step, cur.y + d[1]*step);
+    });
+  });
 }
 function currentSeason(){
   try{ const q = new URLSearchParams(location.search).get('season'); if(['spring','summer','autumn','winter'].includes(q)) return q; }catch(e){}
@@ -1175,6 +1343,7 @@ function cardRewardRankFor(mapId, node, cardId){
   if(node && node.cardRank && /^(B|A|S+)$/.test(node.cardRank)) i = Math.max(i, RANK_ORDER.indexOf(node.cardRank));
   return RANK_ORDER[Math.min(i, RANK_ORDER.indexOf(CARD_RANK_CAP))];
 }
+function swapRarityIndex(r){ const i = RARITY_TIER_BANDS.indexOf(r === 'basic' ? 'starter' : (r || 'common')); return i < 0 ? 1 : i; }
 function swapStrength(d){
   if(!d) return 0; const cfg = {skills: SB_DEFAULT_SKILLS, halfMiss: SB_HALF_MISS, missMult: 1.5};
   const A = +d.attack || 0, H = +d.health || 0, S = sbSkillCost(d.effects, cfg), m = sbMissMult(d, cfg), BB = typeof BramblewoodBudget !== 'undefined' ? BramblewoodBudget : null;
@@ -1407,6 +1576,18 @@ async function fxlPlay(){
       const p = fxLib.pending; fxLib.pending = null; if(p) p(); }
   }
 }
+function adminManageCardsGridHTML(){
+  const defs = getCardDefs();
+  const q = adminCardSearch.trim().toLowerCase();
+  if(adminPoolOnly) return adminPoolGridHTML();
+  if(adminArtRejectedOnly) return adminArtRejectedGridHTML();
+  if(!q) return '<p class="panel-sub">Type a card name above to find it, or use Create a Card.</p>';
+  const matches = Object.keys(defs).filter(id=>defs[id].name.toLowerCase().includes(q)).sort((a,b)=>defs[a].name.localeCompare(defs[b].name)).slice(0,60);
+  if(!matches.length) return '<p class="panel-sub">No cards match that search.</p>';
+  return `<div class="grid-view admin-manage-grid">${matches.map(id=>cardTileHTML(defs[id],{extraClass:'admin-manage-tile'})).join('')}</div>`;
+}
+function packsetArr(a){ return [...new Set((Array.isArray(a) ? a : []).filter(x=> typeof x === 'string' && x))]; }
+function packsetSave(){ try{ localStorage.setItem(PACKSET_KEY, JSON.stringify(packsetState)); }catch(e){} }
 function raidAttemptRowHTML(a){
   const who = a.profile_id ? 'a player' : 'a placeholder deck';
   const resultCls = a.result==='win' ? 'raid-attempt-win' : 'raid-attempt-loss';

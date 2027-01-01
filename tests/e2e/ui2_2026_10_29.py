@@ -113,7 +113,8 @@ async def test_pack(b, url):
     pg = await page(b, url, 1366, 768)
     g = await pg.evaluate(GRANT); print('   queued', g['q'])
     ok(sum(1 for x in g['q'] if x.startswith('fp-otter')) == 2 and len(g['q']) >= 3, 'the boss clear queues its packs, two Rivergate Packs among them')
-    await pg.wait_for_timeout(150)
+    try: await pg.wait_for_selector('#packOpenOverlay .ui2-popin', state='attached', timeout=15000)  # 2027-01-01 (TESTDEBT21): was 150 ms; the opener is drawn when it is read
+    except Exception: pass
     pop = await pg.evaluate("(()=>{ const w = document.querySelector('#packOpenOverlay .ui2-popin'); return w ? getComputedStyle(w).animationName : null; })()")
     ok(pop == 'ui2PackPop', f'the first pack pops in (.ui2-popin, {pop})')
     files = []
@@ -209,8 +210,9 @@ async def test_zoom(b, url):
 
 # 2026-11-19 (TESTFIX7): Cottontail (3/1) is played into the Ambush; FOLD8 folded the owner's Meadow Rabbit 3 health, which the Ambush's 2 no longer kills
 # 2026-12-03 (TESTFIX25): SHAPE1 (owner 12-03 08:25) reshaped Cottontail 3/1 -> 2/4, which the Tunnel Ant's Ambush 2 no longer kills; the Bramblewood Lynx's Ambush 5 does
+# 2027-01-01 (TESTDEBT21): the Lynx pounces in a swarm now (ROAD2), it has no Ambush; the Crocodile Ambusher's Ambush 4 kills the Cottontail
 AMB = """(async()=>{ const m = matchState, e = m.engine; for(const pid of [1,2]){ const pl = m.players[pid]; pl.row.left = []; pl.row.center = []; pl.row.right = []; }
-  const a = e.makeBoardCard('bramblewood-lynx'); a.slot = 0; a._seenAt = 0; a.hp = a.maxHp = 20; m.players[2].row.center.push(a); e.syncSlots(m.players[2]);
+  const a = e.makeBoardCard('crocodile-ambusher'); a.slot = 0; a._seenAt = 0; a.hp = a.maxHp = 20; m.players[2].row.center.push(a); e.syncSlots(m.players[2]);
   const b = e.makeBoardCard('otter-kit'); b.slot = 1; b._seenAt = 1; b.hp = b.maxHp = 20; m.players[1].row.right.push(b); e.syncSlots(m.players[1]);
   m.players[1].lumber = 9; m.players[1].hand = [{uid: 880001, defId: 'cottontail'}]; m.resolving = false; m.replayCards = null; m.speedMult = 0.5; renderMatchUI(); await new Promise(r=> setTimeout(r, 1200));
   window.__amb = {ev: [], seen: false, moved: 0, uid: a.uid}; const o = renderVfxForEvent;

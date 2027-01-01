@@ -7803,5 +7803,8 @@
  "Enough for a {pack}: open it in the Shop.": "{pack}에 충분합니다: 상점에서 여세요.",
  "{pack}: trade {token} for it in the Shop": "{pack}: 상점에서 {token}(으)로 교환",
  "{n} tokens of a clan open its booster: {cards} cards found in no other pack.": "한 부족의 토큰 {n}개로 그 부스터를 엽니다: 다른 팩에 없는 카드 {cards}장.",
- "The Burrowing Owl waits in Ambush. Which wolves still stand after the round?": "굴올빼미가 매복 중. 라운드 후 서 있는 늑대는?"
+ "The Burrowing Owl waits in Ambush. Which wolves still stand after the round?": "굴올빼미가 매복 중. 라운드 후 서 있는 늑대는?",
+ "A Water Bolt flies before the swing: two hits a turn. The middle can be clear before they are ready.": "물 볼트는 공격 전에 날아간다. 한 턴에 두 번 맞힌다. 적이 준비되기 전에 가운데를 비울 수 있다.",
+ "Bleed adds up with every bite and hurts the enemy on its own turn. Start in the first round.": "출혈은 물 때마다 쌓이고, 적의 차례에 적을 다치게 한다. 첫 라운드부터 시작하자.",
+ "Sleep Powder falls on those it reaches. Asleep, the archer misses its turn: that is the round you need.": "수면 가루는 닿는 적에게 내린다. 잠든 궁수는 차례를 놓친다. 바로 그 한 라운드가 필요하다."
 }

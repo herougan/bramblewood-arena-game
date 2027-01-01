@@ -114,7 +114,7 @@ ok(/if\(mode==='rogue'\)\{ expView = 'play'; playSubTab = 'expedition'; endMatch
   ok(save(ls).run.over === 'fell' && save(ls).meta.n.runs === 1, 'the stop counts lost before the replay ends');
   const R2 = page(ls, {loadResumeSnapshot: ()=> snap}); ok(R2.startExpeditionFight() === false && R2.spy.rendered === 0 && R2.spy.resumed === 0, 'a refresh mid-replay: nothing to resume, no fight again');
   ok(P.expeditionDecideNow(m) === false && P.settleExpeditionFight(m) === null && save(ls).meta.n.runs === 1, 'the end of the replay decides nothing twice'); }
-{ const i = app.indexOf("  let over = (m.forcedWinner!=null) ? true : (opts && opts.run)"), line = app.slice(app.indexOf('\n', i) + 1, app.indexOf('\n', app.indexOf('\n', i) + 1));
+{ const i = app.indexOf("  let over = (m.forcedWinner!=null) ? true : (opts && opts.run)"), line = app.slice(i).split('\n').slice(1, 3).filter(l=> !/^  if\(m\.puzzle\)/.test(l))[0]; // 2027-01-01 (TESTDEBT21): a puzzle's own verdict (COLLECT1B) stands between
   ok(/^  if\(over && m\.mode === 'rogue'\) expeditionDecideNow\(m(, events)?\);/.test(line), 'resolveRoundCore decides a run fight right after the combat, before the replay'); }
 // ---- 2c. (review) a refresh deals the same round: the run's rng restarts each round from (seed, round) and the snapshot keeps its draws
 { const P = page(store()), rg = {seed: 4242}, live = P.expeditionRng(rg); live.round(3); for(let i = 0; i < 7; i++) live();

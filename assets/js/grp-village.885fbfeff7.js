@@ -81,7 +81,7 @@ function vlCurve(p){ const q = [p[0], ...p, p.at(-1)], out = []; for(let i = 1; 
 function vlRun(){ return vlRun.s || (vlRun.s = {}); }
 function vlSkip(){ if(vlRun().end) vlRun().end(); }
 function vlOnce(e, c){ if(!e) return; e.classList.remove(c); void e.offsetWidth; e.classList.add(c); }
-function vlPlay(steps, end){ vlSkip(); const timers = [], fin = ()=>{ timers.forEach(clearTimeout); vlRun().end = null; end(false); }, cue = n=>{ try{ if(n && SoundKit[n] && !document.hidden) SoundKit[n](); }catch(e){} };
+function vlPlay(steps, end){ vlSkip(); const timers = [], fin = ()=>{ timers.forEach(clearTimeout); vlRun().end = null; end(false); const v = document.querySelector('#view-home .vl'); if(v && !v.vl) vlAgain();   }, cue = n=>{ try{ if(n && SoundKit[n] && !document.hidden) SoundKit[n](); }catch(e){} };
   if(reducedMotion() || !fxAtLeast('low') || document.hidden){ steps.forEach(([ms, , c])=>{ if(c) setTimeout(()=> cue(c), ms); }); end(true); return; }
   vlRun().end = fin; steps.forEach(([ms, f, c])=> timers.push(setTimeout(()=>{ cue(c); if(f) f(); }, ms))); timers.push(setTimeout(fin, steps.at(-1)[0])); }
 function vlArrive(el, S){

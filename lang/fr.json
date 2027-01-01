@@ -7802,5 +7802,8 @@
  "Enough for a {pack}: open it in the Shop.": "Assez pour un {pack} : ouvre-le à la boutique.",
  "{pack}: trade {token} for it in the Shop": "{pack} : à échanger contre {token} à la boutique",
  "{n} tokens of a clan open its booster: {cards} cards found in no other pack.": "{n} jetons d'un clan ouvrent son booster : {cards} cartes absentes des autres paquets.",
- "The Burrowing Owl waits in Ambush. Which wolves still stand after the round?": "La Chevêche des terriers attend en Embuscade. Quels loups tiennent encore après la manche ?"
+ "The Burrowing Owl waits in Ambush. Which wolves still stand after the round?": "La Chevêche des terriers attend en Embuscade. Quels loups tiennent encore après la manche ?",
+ "A Water Bolt flies before the swing: two hits a turn. The middle can be clear before they are ready.": "Le Carreau d’eau part avant le coup : deux touches en un tour. Le centre peut être libre avant qu’ils soient prêts.",
+ "Bleed adds up with every bite and hurts the enemy on its own turn. Start in the first round.": "Le Saignement s’accumule à chaque morsure et blesse l’ennemi à son tour. Commencez dès la première manche.",
+ "Sleep Powder falls on those it reaches. Asleep, the archer misses its turn: that is the round you need.": "La Poudre de sommeil tombe sur ceux qu’elle atteint. Endormie, l’archère perd son tour : c’est la manche qu’il vous faut."
 }

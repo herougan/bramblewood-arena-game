@@ -305,7 +305,6 @@ function raidReplayReserveEnd(m){
   if(!m) return; m.replayReserve = null;
   (m._replayResUids || []).forEach(u=>{ if(m.replayCards) delete m.replayCards[u]; }); m._replayResUids = [];
 }
-function isEggChoiceDef(d){ return !!(isBabyLevelDef(d) && d.hatchInto); }
 function tutorialWinLossTitle(m){
   const stage = m.tutorialStage || 1;
   if(m.winner!==1) return TX('tutorial.not-this-time-try-again');
@@ -414,7 +413,7 @@ function pl2RibbonNum(n, side, prevHp, hp, max){
 }
 function allCardsOnBoard(pl){ return [...pl.row.left, ...pl.row.center, ...pl.row.right]; }
 function noteCastleGone(side){ try{ const m = matchState; if(!m) return; (m._castleGone = m._castleGone || {})[side] = true; const t = hqTileEl(side); if(t) t.classList.add('castle-fallen'); }catch(e){} }
-function syncFightTimeScale(m){ try{ if(hasGsap()){ gsap.globalTimeline.timeScale(m && m.finishing ? 20 : 1); gsap.ticker.lagSmoothing(m && m.resolving ? 0 : 500, 33); } }catch(e){} }
+function syncFightTimeScale(m){ try{ if(hasGsap()){ gsap.globalTimeline.timeScale(fightClock(m)); gsap.ticker.lagSmoothing(m && m.resolving ? 0 : 500, 33); } }catch(e){} }
 function ritualChipHTML(c, pid){
   try{ const m = matchState; if(!m || !m.engine.ritualProgress || c.ritualDone) return '';
     const pr = m.engine.ritualProgress(m.players[pid || 1], c); if(!pr) return '';

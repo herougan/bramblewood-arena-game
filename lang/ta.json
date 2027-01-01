@@ -7803,5 +7803,8 @@
  "Enough for a {pack}: open it in the Shop.": "ஒரு {pack} க்குப் போதும்: கடையில் திறக்கவும்.",
  "{pack}: trade {token} for it in the Shop": "{pack}: கடையில் {token} கொடுத்துப் பெறுக",
  "{n} tokens of a clan open its booster: {cards} cards found in no other pack.": "ஒரு குலத்தின் {n} டோக்கன்கள் அதன் பூஸ்டரைத் திறக்கும்: வேறு எந்தப் பொதியிலும் இல்லாத {cards} அட்டைகள்.",
- "The Burrowing Owl waits in Ambush. Which wolves still stand after the round?": "வளை ஆந்தை பதுங்கிக் காத்திருக்கிறது. சுற்றுக்குப் பின் எந்த ஓநாய்கள் நிற்கும்?"
+ "The Burrowing Owl waits in Ambush. Which wolves still stand after the round?": "வளை ஆந்தை பதுங்கிக் காத்திருக்கிறது. சுற்றுக்குப் பின் எந்த ஓநாய்கள் நிற்கும்?",
+ "A Water Bolt flies before the swing: two hits a turn. The middle can be clear before they are ready.": "நீர் போல்ட் அடிக்கு முன் பாயும்: ஒரே முறையில் இரண்டு அடிகள். அவர்கள் தயாராகும் முன் நடு காலியாகலாம்.",
+ "Bleed adds up with every bite and hurts the enemy on its own turn. Start in the first round.": "ஒவ்வொரு கடியிலும் இரத்தப்போக்கு கூடும்; எதிரியின் முறையிலேயே அதைக் காயப்படுத்தும். முதல் சுற்றில் தொடங்கு.",
+ "Sleep Powder falls on those it reaches. Asleep, the archer misses its turn: that is the round you need.": "தூக்கப் பொடி எட்டுபவர்கள் மீது விழும். தூங்கும் வில்லாளி தன் முறையை இழக்கும்; அதுவே உனக்குத் தேவையான சுற்று."
 }

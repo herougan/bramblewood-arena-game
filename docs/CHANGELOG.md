@@ -5,6 +5,17 @@
 - **Refers to:** (a) Hearthstone (the number lies on a picture of what it counts) · (b) never colour alone: shape, place, then colour; contrast from the digit's own edge.
 - **Not in the game, for the owner:** three tarot-like frames (gold sun on green, moon on parchment, star on carved wood) on real cards at close-up, hand and board size: `docs/design/cardface2/`.
 - **Code:** one CARDFACE2 block in `arena_template.html`; `tools/ui/card_symbols.py` draws the 17 symbols, `tools/ui/tarot_frames.py` the frames. Tests: `cardface1` has the digits' height and the eleven Attack pictures; `battle3`, `daunt2`, `pl1`, `ui23` read the new look.
+## 2027-01-01 Package TESTDEBT21: a start with an old save, and the checks of the slow runner
+- **Players, a village that came up empty:** when Home was drawn again while a village moment ran (the first welcome, a place growing), the scene stayed a green field without places until the next visit. It draws itself again when the moment ends. Found with an old admin account at 1366.
+- **Players, a quicker start with an old account:** old saves and published card or map changes made the start stop and read up to seven late files in line. 121 functions moved to the files read first; now none is read that way.
+- **Players, the results after a win:** a bramble that fell during a hit-stop left every animation at 6% of its speed, on the results page too. The clock goes back to normal.
+- **Players, the second lesson:** leaving it while the joining leader speaks no longer leaves the words over the village.
+- **Players, puzzles:** three hints are 20 words or fewer.
+- **Players, a rainy hour** (one in ten): the first tap on the road no longer waits for late files.
+- **Repository:** five design films as WebP instead of GIF (14.4 to 5.0 MB): tracked files were 8 MB over the 500 MB cap.
+- **Checks:** `oldAccount`, `oldPlayer`, `oldGuest` in `tools/perf/app_cover.js` (`tests/lib/old-account.js`: old keys, every kind of published row); the tool now sees functions in files read in line. `loadfix1` reads every late file, last first, before the app and at three moments of its first run.
+- **Refers to:** (a) Stardew Valley's farm, which stands however you come home · (b) Visibility of system status (Nielsen 1).
+
 ## 2027-01-01 Package DESIGNS6: review pages for everything since 30 December (design only, nothing in the game)
 - **Owner:** one numbered board per change (before and after, frames or versions), on pages Start here, Screens, Battle effects, Activities, Art, Card faces, Ideas not built. Answer by number. Built by `tools/ui/designs6.py` into `/home/claude/r6canvas/project` for the coordinator to publish.
 - **Refers to:** (a) the review boards of DESIGNS5 · (b) Recognition rather than recall (Nielsen 6).

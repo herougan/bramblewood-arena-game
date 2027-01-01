@@ -1,0 +1,49 @@
+{
+ "tx": {
+  "ui.pz-mp-fight-tip": [
+   "A Water Bolt flies before the swing: two hits a turn. The middle can be clear before they are ready.",
+   "Le Carreau d’eau part avant le coup : deux touches en un tour. Le centre peut être libre avant qu’ils soient prêts.",
+   "Ein Wasserbolzen fliegt vor dem Schlag: zwei Treffer in einem Zug. Die Mitte kann frei sein, bevor sie bereit sind.",
+   "La Saeta de agua sale antes del golpe: dos impactos en un turno. El centro puede quedar libre antes de que estén listos.",
+   "Il Dardo d’acqua parte prima del colpo: due colpi in un turno. Il centro può liberarsi prima che siano pronti.",
+   "O Virote de água sai antes do golpe: dois acertos num turno. O meio pode ficar livre antes de eles estarem prontos.",
+   "Nauuna ang Water Bolt bago ang hampas: dalawang tama sa isang turno. Maaaring malinis ang gitna bago sila maging handa.",
+   "நீர் போல்ட் அடிக்கு முன் பாயும்: ஒரே முறையில் இரண்டு அடிகள். அவர்கள் தயாராகும் முன் நடு காலியாகலாம்.",
+   "Bolt Air melesat sebelum pukulan: dua kali kena dalam satu giliran. Bagian tengah bisa kosong sebelum mereka siap.",
+   "水弹在挥击之前飞出：一回合打中两次。在它们准备好之前，中间就能清空。",
+   "水彈在揮擊之前飛出：一回合打中兩次。在它們準備好之前，中間就能清空。",
+   "ウォーターボルトは攻撃の前に飛ぶ。1ターンに2回当たる。敵の準備が整う前に中央を空けられる。",
+   "물 볼트는 공격 전에 날아간다. 한 턴에 두 번 맞힌다. 적이 준비되기 전에 가운데를 비울 수 있다."
+  ],
+  "ui.pz-m8-fight-tip": [
+   "Bleed adds up with every bite and hurts the enemy on its own turn. Start in the first round.",
+   "Le Saignement s’accumule à chaque morsure et blesse l’ennemi à son tour. Commencez dès la première manche.",
+   "Blutung sammelt sich mit jedem Biss und schmerzt den Gegner in seinem Zug. Beginne in der ersten Runde.",
+   "El Sangrado se acumula con cada mordisco y hiere al enemigo en su turno. Empieza en la primera ronda.",
+   "Il Sanguinamento si accumula a ogni morso e ferisce il nemico nel suo turno. Comincia dal primo round.",
+   "O Sangramento se acumula a cada mordida e fere o inimigo no turno dele. Comece na primeira rodada.",
+   "Naiipon ang Pagdurugo sa bawat kagat, at nasasaktan ang kalaban sa sarili nitong turno. Simulan sa unang round.",
+   "ஒவ்வொரு கடியிலும் இரத்தப்போக்கு கூடும்; எதிரியின் முறையிலேயே அதைக் காயப்படுத்தும். முதல் சுற்றில் தொடங்கு.",
+   "Pendarahan menumpuk tiap gigitan dan melukai musuh pada gilirannya sendiri. Mulai di ronde pertama.",
+   "流血随每次叮咬叠加，并在敌人自己的回合伤到它。第一回合就开始。",
+   "流血隨每次叮咬疊加，並在敵人自己的回合傷到它。第一回合就開始。",
+   "出血は噛むたびにたまり、敵の番に敵を傷つける。1ラウンド目から始めよう。",
+   "출혈은 물 때마다 쌓이고, 적의 차례에 적을 다치게 한다. 첫 라운드부터 시작하자."
+  ],
+  "ui.pz-mu-fight-tip": [
+   "Sleep Powder falls on those it reaches. Asleep, the archer misses its turn: that is the round you need.",
+   "La Poudre de sommeil tombe sur ceux qu’elle atteint. Endormie, l’archère perd son tour : c’est la manche qu’il vous faut.",
+   "Schlafpulver rieselt auf alle in Reichweite. Im Schlaf verliert die Schützin ihren Zug: genau die Runde, die du brauchst.",
+   "El Polvo de sueño cae sobre quien alcanza. Dormida, la arquera pierde su turno: es la ronda que necesitas.",
+   "La Polvere del sonno cade su chi raggiunge. Addormentata, l’arciera perde il turno: è il round che ti serve.",
+   "O Pó do sono cai sobre quem alcança. Dormindo, a arqueira perde o turno: é a rodada de que você precisa.",
+   "Bumabagsak ang Pulbos ng Tulog sa abot nito. Kapag tulog, lalaktaw ang mamamana: iyon ang round na kailangan mo.",
+   "தூக்கப் பொடி எட்டுபவர்கள் மீது விழும். தூங்கும் வில்லாளி தன் முறையை இழக்கும்; அதுவே உனக்குத் தேவையான சுற்று.",
+   "Serbuk Tidur jatuh pada yang terjangkau. Saat tidur, pemanah kehilangan giliran: itulah ronde yang kamu butuhkan.",
+   "催眠粉会落在够得着的敌人身上。射手睡着就错过它的回合，这正是你需要的一回合。",
+   "催眠粉會落在夠得著的敵人身上。射手睡著就錯過它的回合，這正是你需要的一回合。",
+   "眠り粉は届く相手に降る。眠った射手は番を失う。必要なのはその1ラウンドだ。",
+   "수면 가루는 닿는 적에게 내린다. 잠든 궁수는 차례를 놓친다. 바로 그 한 라운드가 필요하다."
+  ]
+ }
+}
