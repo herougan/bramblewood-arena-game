@@ -1,3 +1,10 @@
+## 2027-01-02 Package TESTDEBT22: after a lost fight the way on is always in sight
+- **Players, a lost fight:** Try again and Back to the map stay at the foot of the Defeat screen, and the screen scrolls. On a 360 x 740 phone both buttons lay below the edge and could not be reached; at 390 x 844 Back to the map did, on a longer screen. In the live build since the Defeat screen of 10-10.
+- **Players, the swap offer:** a tap on the small card already chosen makes the big card nod; it did nothing before. Keep my deck, the arrows and the other small cards already answered the first tap.
+- **Zebra Stampede (17-1)** has two Plains Zebras for the Cunning Vixen (another fight's reward) and the last archer: six kinds of card, as the rule asks; won 87.5% (target 90).
+- **Refers to:** (a) Hearthstone (the end screen always offers the next step) · (b) visibility of system status, user control and freedom (Nielsen).
+- **Tests:** `tests/testdebt22-2027-01-02.js` forces the loss; the first-hour walker can lose a fight (`--lose N`) and counts taps, not looks.
+
 ## 2027-01-01 Package NOTES1: last words, Berries for the hurt, and a card that dies for you (the owner's skill notes of 21:25)
 - **Revenge.** When it dies, it strikes its killer one last time (no killer: the enemy facing it). Its blade rises where it stood and comes down once. War Panther, Map 17.
 - **On Ally Struck.** A new trigger: when another of your creatures is hit, it answers, 2 times a round. The Ringed Seal heals the one that was hit (Map 22).
