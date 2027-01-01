@@ -45,5 +45,10 @@
 **From our own pages (looked at, 2027-01-01):** the Board opened two different windows, a list or the cork board, depending on its lantern. A finished favour lit the lantern but opened the wrong tab. The list put Claim one tap further than it was before the village.
 **What it means for us:** one place, one window: the Board always opens the cork board, on the tab that has something. Ways that lead elsewhere are signs at its foot, always in view, in the order they open. No "Claim all" for now: a day has five notices, the first two or three are green at the top, and each claim is its own small moment; ask again if telemetry shows people leaving claims.
 
+## Quiet signs and marker size (VILLAGE2D, searched 2027-01-01: titles and links only, not read)
+- To read: progressive disclosure on mobile https://babich.biz/blog/design-patterns-progressive-disclosure-for-mobile-apps · Apple, onboarding for games https://developer.apple.com/app-store/onboarding-for-games/
+- To read: smallest touch target https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html · visual noise https://www.nngroup.com/articles/aesthetic-minimalist-design/
+**What we learned (our own measure):** one gold sign is found at once in the squint test; road markers were 37 px at their smallest on a phone and are floored at 40. A picture sent to an outside critic can be scaled down: measure the page before acting on a size it names.
+
 ## To read (found by search 2026-12-30, titles only, the text did not load: not findings yet)
 - Do towns that hide closed places keep new players better? https://developer.apple.com/app-store/onboarding-for-games/ · https://create.roblox.com/docs/en-us/production/game-design/onboarding · https://80.lv/articles/how-to-solve-player-drop-off-in-modern-mobile-game-design

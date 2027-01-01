@@ -6,6 +6,13 @@
 - **Lighter than before** (12 units, phone width, 2 to 4 runs each): at a quarter of the speed 59 pictures a second, was 23 to 34; no long task, was 4 to 30 in ten seconds. At rest the browser uses 13.1% of a core with flyers (was 15.5%), 6.9% without (was 16.7%). Flyers and swimmers keep their flight, drawn 30 times a second instead of 60.
 - **Refers to:** (a) Hearthstone (the board is a physical, living thing while you think) · (b) Disney's 12 principles: secondary action, timing by weight; WCAG 2.2.2 (motion you can switch off).
 - **Code:** `bramblewood-fx-v.js` section 22; `IdleGlance` and `idleBreathe` are gone (`arena_app.js` 2 kB smaller). `tools/perf/idle1_ab.js` measures a resting board. Test: `tests/idle1-2027-01-01.js`; `visuals` reads the glance in its new place, `bossin2` its own section only. Film (its beats follow each other faster than in the game): `docs/design/idle1/`.
+## 2027-01-01 Package VILLAGE2D: the village and the road say one thing at a time
+- **Players, village:** only the next place to open speaks ("Open the Market"). Every other place has a small, quiet name. A locked plot shows its name when touched (it was a toast). Nothing moved or went away.
+- **Players, road:** the gold ring and gold name are on the next fight only (or on the next map's stop when no fight is left). A stop you choose has a cream outline; secrets glow lilac. On crowded maps the smallest fight marker is 40 px on a phone (was 37) and 47 px on a computer (was 43).
+- **Players, computer menu:** on the village page the left menu has one divider above Profile, not a board seam under every row.
+- **Measured:** on the current build the road's markers were already 43 to 64 px on a computer, not the 22 of the outside critique. Maps 0-40 at 390 and 1366: no two markers overlap, before or after.
+- **Refers to:** (a) Clash Royale (one loud thing on the home screen) · (b) Von Restorff effect (the one that differs is the one to do) and Gestalt common region (the divider now marks a group).
+- **Pictures:** `docs/screens/village2d/`.
 
 ## 2027-01-01 RELEASE0101C: the evening release (owner 14:09: "release asap, once the changes are in")
 - **In it:** FUN2, ROAD2, DATAFIX1 (cards, road, puzzles), ART34, ART35, ART36 (map art, symbols, PixelLab animations), SUBDROP1 (clan tokens and boosters), COLLECT1B (ten puzzle fights), VFXRUN2, BOSSIN2 (boss splash), CARDFACE2 (crossed swords and heart, number on top), SOUND5 (recorded voices, elements and places), PLATFILES1, OPT24, OPT25, TESTDEBT21 (start with an old save).

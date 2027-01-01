@@ -1072,6 +1072,10 @@ function loadDungeonTickets(){
   return s;
 }
 function fightEnergyCost(mapOrId, node){ if(towerFloorCleared(node) || freeRetry(mapOrId, node)) return 0; return nodeEnergyCost(mapOrId, node) || 1; }
+function mapNextNode(map, visibleFlags, fogShown){
+  const ok = n=> n && mapUsesSheet(map, n) && visibleFlags[map.nodes.indexOf(n)], boss = mapBossNode(map);
+  return fogShown.map(o=> o.n).find(ok) || (ok(boss) ? boss : null);
+}
 function loadRaidPartAttempts(){ try{ return JSON.parse(localStorage.getItem(RAID_PART_ATTEMPTS_KEY)||'[]') || []; }catch(e){ return []; } }
 function raidRestartsFor(def, cycle, inst){
   const live = (liveRaidRestarts[def.id + ':' + cycle] || {}).rows || [], local = loadRaidLocalRestarts().filter(r=> r.raidId === def.id && r.cycle === cycle);

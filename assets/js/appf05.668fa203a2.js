@@ -2155,7 +2155,8 @@ function villageGo(k, el){
   if(matchState && !matchState.over) return; const S = villageState(); try{ SoundKit.woodKnock(); }catch(e){}
   if(S.at[k] !== 1){ (S.lit[k] || VL[k].go)(); return; }
   if(S.won.includes(k)){ if(!el && featureUnlocked(VL[k].spot)) VL[k].go(); else villageSheet('open:' + k); }
-  else{ if(el) denyShake(el); showToast(TX('toast.that-opens-up-later-keep-pushing')); }
+  else if(el){ el.classList.add('is-shown'); setTimeout(()=> el.classList.remove('is-shown'), 2500); denyShake(el); }
+  else showToast(TX('toast.that-opens-up-later-keep-pushing'));
 }
 function villageLevel(){
   const av = document.getElementById('nav3Avatar'); if(!av || !villageOn()) return; const L = playerLevelInfo(), was = villageLevel.was; villageLevel.was = L;
