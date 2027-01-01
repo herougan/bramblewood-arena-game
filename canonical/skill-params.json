@@ -3,6 +3,8 @@
  "version": 1,
  "fields": {
   "v": "the plain value",
+  "deadly": "true = an Injury that may kill its own card (NOTES1)",
+  "berries": "the Berries a nurse arrives with (NOTES1)",
   "gives": "the braces: skills and/or stats it has (Name - {...})",
   "hp": "Health beside the Attack number",
   "day": "[Attack, Health] by day",
@@ -881,7 +883,7 @@
     "res": "stone"
    },
    "ability": null,
-   "about": "v = how many; res = the resource (lumber by default; stone, metal, gold (ECONSK1), uranium, pearl, grace). ENG39: kind stockpile = Stockpile (Lumber once, its own price); kind pearl = Pearl (a Pearl once). ENG39: kind stockpile = Stockpile (Lumber once, its own price); kind pearl = Pearl (a Pearl once); every round = Delivery every round (owner 23:05 on ENG35-2; its res as before). SKFIN (2026-11-19, owner 11-18 23:55: \"Delivery is sufficient. The {Resource} is a parameter.\"): the card editor has one Delivery row, res picked beside N; the separate Delivery resource entry is gone from + Add Skill (deliveryRes still reads).",
+   "about": "v = how many; res = the resource (lumber by default; stone, metal, gold (ECONSK1), uranium, pearl, grace; berry = the most hurt ally eats them, 1 Health each, NOTES1). ENG39: kind stockpile = Stockpile (Lumber once, its own price); kind pearl = Pearl (a Pearl once). ENG39: kind stockpile = Stockpile (Lumber once, its own price); kind pearl = Pearl (a Pearl once); every round = Delivery every round (owner 23:05 on ENG35-2; its res as before). SKFIN (2026-11-19, owner 11-18 23:55: \"Delivery is sufficient. The {Resource} is a parameter.\"): the card editor has one Delivery row, res picked beside N; the separate Delivery resource entry is gone from + Add Skill (deliveryRes still reads).",
    "kinds": {
     "kind": {
      "stockpile": "stockpile",
@@ -1355,6 +1357,27 @@
    "stat": null,
    "ability": null,
    "about": "Enfeeble N (On Hit). SKILLS3-10 (2026-11-27): when play = ⬆️ the enemy facing it gets N Feeble (enfeeblePlay); when death = 💀 its killer does (enfeebleDeath). SKNEW1 (2026-12-12, TOKSK1, owner 12-12 01:24: \"Embrittle Harden Enfeeble Embolden Hasten: Default: Applies <1> token to <Ally> <Every Turn>\"): the plain key gives N tokens every turn (each round start while Ready) to who (ally = one ally beside it, beside, self, allies, foe = the enemy facing it, foes, random); when hit = the old On Hit rule (the cards that had it carry it explicitly)."
+  },
+  "nursing": {
+   "params": {
+    "who": "nursingWho",
+    "berries": "nursingBerries"
+   },
+   "default": "Nursing 2: every turn a random hurt ally heals 2",
+   "number": 1,
+   "stat": null,
+   "ability": null,
+   "about": "NOTES1 (2027-01-01, owner 21:25: \"Group nurse\", \"Nurse + Berries\"): v = the heal; who all = every hurt ally, not one; berries K = it arrives with K Berries, and each turn it heals it uses one to heal 2 more (Foraging brings more, and such a nurse never eats them itself)."
+  },
+  "injured": {
+   "params": {
+    "deadly": "injuredDeadly"
+   },
+   "default": "Injury 1: it takes 1 as you play it, never below 1 Health",
+   "number": 2,
+   "stat": null,
+   "ability": null,
+   "about": "NOTES1 (2027-01-01, owner 21:25: \"Injured card that kills itself on spawn\"): v = the damage; deadly true = no 1 Health floor, it may die as it lands: its play skills are lost, its On Death skills go off."
   },
   "harden": {
    "params": {

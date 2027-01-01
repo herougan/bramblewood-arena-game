@@ -417,6 +417,8 @@ TRIGGER_KEYS.push('onBramble', 'onAfflict', 'onLow'); ALWAYS_ON_HOOKS.add('onLow
 // SKILLS3 (2026-12-30, owner 11:47 "Unleash - for spawn from hand", 17:40 "Yes."): onPlay (Unleash) fires only for a card played from the hand. On Emerge fires when it is
 // played, mustered, hatched from an egg or summoned as a leader (not when an ability spawns or revives it). Muster (the action) never fires Unleash: docs/knowledge/muster-unleash.md.
 TRIGGER_KEYS.push('onPlay'); ALWAYS_ON_HOOKS.add('onPlay');
+// NOTES1 (2027-01-01, owner 21:25 "Injured triggering on ally struck cards"): On Ally Struck, another unit of yours was hit and lived (rules: the NOTES1 block).
+TRIGGER_KEYS.push('onAllyStruck');
 ALWAYS_ON_HOOKS.add('onHit'); ALWAYS_ON_HOOKS.add('onKillCreature'); // SK1 (2026-10-19)
 // Package BX (2026-10-21, owner: Stonedrop Vulture "instead has Archer N (Cannot attack, instead Arrow N every action)"): On Action fires
 // each time the unit takes its turn in the combat order (an Archer's instead of a swing; anyone else's just before On Attack). It only
@@ -1066,6 +1068,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(chargeOf(def) && !(board.wait > 0)) board.chargeLeft = chargeOf(def).n; // Charge N (2026-10-14): Ready on arrival, so the clock starts now
     // W2 (2026-10-16): Bound (Tangleweed / Strangle), Toxin, and the arrival shields Invincible N / Invisible N (see the W2 block).
     board.bound = 0; board._boundJustSet = false; board.boundDmg = 0; board.tangled = 0; board._tangledJustSet = false; /* ENG9 (2026-10-26): Tangled */ board.toxin = 0; board.gpoison = 0; /* EN4 (2026-10-23): Greater Poison */
+    if(def.effects && def.effects.nursingBerries) board.sk2Berries = numN(def.effects.nursingBerries, N1.berries); // NOTES1 (2027-01-01): a nurse with Berries brings them
     if(def.effects && def.effects.invincible) board.invincible = w2N(def, 'invincible');
     if(def.effects && def.effects.invisible) board.invisible = w2N(def, 'invisible');
     if(def.effects && def.effects.hibernate) board.hibernateLeft = SKNEW1.hibernateRounds; // SKNEW1 (2026-12-12): Hibernate, asleep its first rounds (en6HibernateSync)
@@ -5290,6 +5293,66 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(recordEvents && events) events.push({type:'statusFx', kind:'spite', side:sideOf(victimOwnerId), attDefId:victim.defId, attUid:victim.uid, targetSide:sideOf(otherId(victimOwnerId)), targetDefId:src.defId, targetUid:src.uid, amount:d});
     if(src.hp <= 0 && killCredit){ killCredit[src.uid] = killCredit[src.uid] || new Set(); killCredit[src.uid].add(statKey(sideOf(victimOwnerId), victim.defId)); }
   }
+  // ==== Package NOTES1 (2027-01-01, the owner's skill notes of 21:25; docs/design/notes1-2027-01-01.md) ====
+  //   Revenge             as it dies it strikes once with the Attack it fell with: the enemy unit that killed it, else the enemy unit facing it, else
+  //                       nobody (never the bramble). A melee hit like a Counterattack's: its own skills on a hit count; nothing answers it, nobody steps in.
+  //   On Ally Struck      another unit of yours was hit and lives (wherever On Struck fires); that unit is the subject, and Nurse heals it, not a random
+  //                       ally. N1.struckCap times a round for each such line (capPerRound sets another number). Silent while Waiting, as On Struck.
+  //   Nursing {all}       heals every hurt ally. Nursing {berries: K}: it arrives with K Berries; each heal uses one and heals N1.berryBoost more.
+  //   Delivery {Berries}  when Ready its most hurt ally eats them, 1 Health a Berry (Berries heal 3 for 3); nobody hurt: it holds them until one is.
+  //   Injury {deadly}     injuryOf, above placeCard.
+  const N1 = {struckCap: 2, berries: 3, berryBoost: 2};
+  function revengeStrike(players, sideOf, pid, card, killer, stats, events, killCredit){
+    const amt = effAtk(card), fid = otherId(pid); if(!effectsOf(card).revenge || !(amt > 0) || !players[fid]) return;
+    let t = killer && killer.hp > 0 && !killer.gap && !killer.cageOf && !inRitual(killer) && rowsUnitsOf(players[fid]).includes(killer) ? killer : null;
+    if(!t){ const o = opposingCardOf(players, pid, card); t = o && o.card && !o.card.cageOf && o.card.hp > 0 ? o.card : null; }
+    if(!t) return;
+    const cd = CARD_DEFS[card.defId], type = cd.dmgType || 'physical', r = damageCard(t, amt, type, card);
+    ensureStat(stats, sideOf(pid), card.defId).dealt += r.dmg; ensureStat(stats, sideOf(fid), t.defId).taken += r.dmg;
+    if(recordEvents && events) events.push({type:'revenge', side:sideOf(pid), attDefId:card.defId, attUid:card.uid, targetSide:sideOf(fid), targetDefId:t.defId, targetUid:t.uid, dmg:r.dmg, dmgType:type, mods:dnModsFor(t.uid)});
+    eng34MeleeHit(players, sideOf, pid, card, t, r.dmg, events, killCredit, 'revenge', null, {stats, elemental: r.elementalAmount > 0, noReact: true});
+    if(t.hp <= 0 && killCredit) (killCredit[t.uid] = killCredit[t.uid] || new Set()).add(statKey(sideOf(pid), card.defId));
+  }
+  function n1AllyStruck(players, sideOf, pid, hit, stats, events){
+    if(!hit || hit.kind === 'hq' || !(hit.hp > 0) || !players[pid]) return;
+    upkeepUnitsOf(players[pid]).forEach(c=>{ if(c && c !== hit && !c.gap && c.hp > 0 && !c.cageOf && s2Has(c, 'onAllyStruck')) runCustomTriggers(players, sideOf, pid, c, CARD_DEFS[c.defId], 'onAllyStruck', stats, events, {subjectCard: hit}); });
+  }
+  const n1Hurt = (pl, self)=> upkeepUnitsOf(pl).filter(o=> o && !o.gap && o.hp > 0 && !o.cageOf && o !== self && o.hp < o.maxHp && !isStructureCard(o));
+  // Nursing's heals in one turn (endOfRoundUpkeep); the plain nurse draws its ally as it always did
+  function n1Nurse(players, sideOf, pl, c, n, stats, events){
+    const e = effectsOf(c), list = e.nursingWho === 'all' ? n1Hurt(pl, c) : [nurseTargetOf(pl, c)].filter(Boolean); if(!list.length) return;
+    if(e.nursingBerries && c.sk2Berries > 0){ c.sk2Berries--; n += N1.berryBoost;
+      if(recordEvents && events) events.push({type:'statusFx', kind:'n1Berry', side:sideOf(pl.id), attDefId:c.defId, attUid:c.uid, targetSide:sideOf(pl.id), targetDefId:list[0].defId, targetUid:list[0].uid, amount:1, total:c.sk2Berries}); }
+    list.forEach(t=>{ if(!(t.hp > 0)) return; const h = applyHeal(t, n, sideOf(pl.id), events); if(h > 0) fireHealTriggers(players, sideOf, pl.id, c, t, h, stats, events, 'nursing'); });
+  }
+  // Delivery {Berries}: the parcel (c.n1Parcel marks Berries meant for an ally), handed over at once or, with nobody hurt, at a later upkeep
+  function n1HandBerries(players, sideOf, pl, c, stats, events){
+    const n = c.sk2Berries || 0, side = sideOf(pl.id); if(!(n > 0)){ c.n1Parcel = false; return; }
+    const t = eng38Best(n1Hurt(pl, c), (x, y)=> (y.maxHp - y.hp) - (x.maxHp - x.hp)); if(!t) return;
+    c.sk2Berries = 0; c.n1Parcel = false;
+    if(recordEvents && events) events.push({type:'statusFx', kind:'n1Parcel', side, attDefId:c.defId, attUid:c.uid, targetSide:side, targetDefId:t.defId, targetUid:t.uid, amount:n, total:0});
+    const h = applyHeal(t, n, side, events); if(h > 0) fireHealTriggers(players, sideOf, pl.id, c, t, h, stats, events, 'forage');
+  }
+  // The CPU (every level). A unit its Deadly Injury kills as it lands is worth what its death does now, and is held when that is next to nothing.
+  const n1DiesOnPlay = d=> !!(d && d.effects && d.effects.injuredDeadly && injuryOf(d, Number(d.health) || 0, true) >= (Number(d.health) || 0) && !d.effects.endurance && !d.effects.thanatosis);
+  function n1HitWorth(c, n){ return !c ? 0 : Math.min(n, c.hp) * 0.45 + (n >= c.hp ? (c.atk || 0) + 1 : 0); }
+  function n1DeathWorth(players, aiId, d){ const e = d.effects || {}, ai = players[aiId], foes = aiFoes(allLive(players[otherId(aiId)])), sum = n=> foes.reduce((t, c)=> t + n1HitWorth(c, n), 0), top = n=> Math.max(0, ...foes.map(c=> n1HitWorth(c, n)));
+    let v = (e.nova ? sum(w2N(d, 'nova')) : 0) + (e.revenge ? top(Number(d.attack) || 0) : 0);
+    if(e.onDeathSpawn){ const k = CARD_DEFS[e.onDeathSpawn.defId] || {}; v += (e.onDeathSpawn.count || 1) * ((k.attack || 0) + (k.health || 0) * 0.45); }
+    trigsOf(d).forEach(t=>{ if(t.on !== 'onDeath') return; const n = Number(t.amount) || 1;
+      v += t.do === 'damage' ? (t.sub === 'all' ? sum(n) : top(n)) : t.do === 'heal' ? Math.min(n, Math.max(0, ...n1Hurt(ai, null).map(c=> c.maxHp - c.hp))) * 0.45 : t.do === 'drawCard' ? 1.5 * (t.count || 1) : t.do === 'gain' ? n : t.who === 'killer' ? 0 : 0.75; });
+    return v; }
+  // What the new skills are worth on this board beyond cardValue's 1.5 a skill (0 for every other card); -99: hold the card
+  function n1Worth(players, aiId, id, body){ const d = CARD_DEFS[id] || {}, e = d.effects || {}, ai = players[aiId]; let v = 0;
+    if(n1DiesOnPlay(d)){ const w = n1DeathWorth(players, aiId, d); return w < 1.5 ? -99 : w - body; }
+    const others = allLive(ai).length, hurt = n1Hurt(ai, null).length;
+    if(e.revenge) v += Math.min(3, (Number(d.attack) || 0) * 0.4);
+    if(e.nursingWho === 'all') v += Math.min(4, Math.max(hurt, others * 0.5)) * numN(e.nursing, 2) * 0.5;
+    if(e.nursingBerries) v += others ? 1 : 0;
+    if(e.deliveryRes === 'berry') v += hurt ? numN(e.delivery, 1) * 0.4 : -0.5;
+    if(trigsOf(d).some(t=> t.on === 'onAllyStruck')) v += Math.min(3, others) * 0.6;
+    return v; }
+  // ==== NOTES1 end ====
   // Counterattack: when a ready Counterattack unit is hit by an enemy unit's melee swing and survives, it strikes the attacker back once (its
   // Attack, through the normal damage pipeline), once a round. A counterattack never sets off another counterattack.
   // SKNEW2 (2026-12-13, decision SKMAP2-1 a: "the first time each round it is hit by a melee swing, it strikes the attacker back"): once a round
@@ -5539,11 +5602,13 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // Injury N (INJURY1, 2027-01-01, owner 03:41: "it inflicts dmg to the card on play"; key injured): a card played from the hand (an evolute and a
   // Parasite too) takes N as it lands, before anything else happens to it. A real hit: Shell, Rage, Riled and At Half Health answer it. It is the
   // card's price, so Armor and Shields don't stop it and it never drops the card below 1. A spawned, mustered, revived or copied unit is not hurt.
-  function injuryOf(d, hp){ const v = d && d.effects && d.effects.injured; return !v ? 0 : Math.max(0, Math.min(v === true ? 1 : Math.floor(Number(v) || 0), hp - 1)); }
-  function injurySelf(sideOf, pid, c, stats, events){
-    const n = injuryOf(CARD_DEFS[c.defId], c.hp); if(!(n > 0)) return;
+  // NOTES1 (2027-01-01, owner 21:25 "Injured card that kills itself on spawn"): a Deadly Injury (injuredDeadly) has no such floor: a unit played into a slot may
+  // die of it. Its play skills don't go off then (it is dead as it lands), its On Death skills do. An evolute and a Parasite keep their 1 Health.
+  function injuryOf(d, hp, mayDie){ const v = d && d.effects && d.effects.injured; return !v ? 0 : Math.max(0, Math.min(v === true ? 1 : Math.floor(Number(v) || 0), mayDie && d.effects.injuredDeadly ? hp : hp - 1)); }
+  function injurySelf(sideOf, pid, c, stats, events, mayDie){
+    const n = injuryOf(CARD_DEFS[c.defId], c.hp, mayDie); if(!(n > 0)) return;
     const dmg = applyDamage(c, n, {dmgType:'true', raw:true, noteHit:true, shell:true}).dmg; ensureStat(stats, sideOf(pid), c.defId).taken += dmg;
-    if(recordEvents && events) events.push({type:'injury', side:sideOf(pid), uid:c.uid, defId:c.defId, dmg, hp:c.hp}); }
+    if(recordEvents && events) events.push({type:'injury', side:sideOf(pid), uid:c.uid, defId:c.defId, dmg, hp:c.hp, deadly: !(c.hp > 0) || undefined}); }
   // PLAY_PREVIEW (2026-10-23, package UI4, owner 01:57 #11: "You cards in hand can show blue numbers for their simulated numbers if you WOULD
   // play them. E.g. if Swarm - your ant scout would show 5 let's say, if there were 3 ants on the board"): the Attack and Health a hand card
   // would have on the board if it were played now, by the engine's own rules: it enters a copy of the board (arrivalBoardCard, the slot a
@@ -5569,7 +5634,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       syncPhaseStats(clone, sideOf, null);
       let atk = Math.max(0, effAtk(c) + swarmBonus(c) + defianceBonus(c) + phaseBonus(c) + (c.inspired||0) + tideAtk(c) - chokeOf(c));
       if(isRaging(c) && !quietOn()) atk *= 2;
-      return {atk: Math.round(atk), hp: c.hp - injuryOf(fdef, c.hp), maxHp: c.maxHp, wait: c.wait};
+      return {atk: Math.round(atk), hp: c.hp - injuryOf(fdef, c.hp, true), maxHp: c.maxHp, wait: c.wait};
     }catch(e){ return null; }
     finally{
       uidCounter = u0; curPlayers = cur0; fullMoonWas = fm0;
@@ -5664,7 +5729,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       boardCard.slot = side; pl.reserve[resRow-1][side] = boardCard;
       ensureStat(stats, sideOf(playerId), hc.defId).played++;
       if(recordEvents && events) events.push({type:'play', side:sideOf(playerId), defId:hc.defId, uid:boardCard.uid, reserve:resRow, slot:side}); eng26LeaderBoonEvent(boardCard, sideOf(playerId), events); /* ENG26 */
-      injurySelf(sideOf, playerId, boardCard, stats, events);
+      injurySelf(sideOf, playerId, boardCard, stats, events, true);
+      if(!(boardCard.hp > 0)) settleFalls(players, sideOf, stats, events); // NOTES1
       return true;
     }
     let actualSide;
@@ -5674,7 +5740,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(recordEvents && events) events.push({type:'play', side:sideOf(playerId), defId:hc.defId, uid:boardCard.uid, boardSide:actualSide, slot:boardCard.slot, consterned: boardCard.consterned || undefined}); eng26LeaderBoonEvent(boardCard, sideOf(playerId), events); /* ENG26 */ // + Consternation (2026-10-16)
     if(boardCard.vanguardUp && recordEvents && events) events.push({type:'statusFx', kind:'vanguard', side:sideOf(playerId), attDefId:boardCard.defId, attUid:boardCard.uid, targetSide:sideOf(playerId), targetDefId:boardCard.defId, targetUid:boardCard.uid, amount:boardCard.vanguardUp}); // Vanguard (2026-10-17)
     { const f = slotMode && floorAt(playerId, boardCard.slot); if(f && f.zone && tileStands(f)) syncPhaseStats(players, sideOf, events); } // ZONES1: played onto a zone, it has its Armor, Attack or Power as it arrives
-    injurySelf(sideOf, playerId, boardCard, stats, events);
+    injurySelf(sideOf, playerId, boardCard, stats, events, true);
     boardCard._readyAtPlay = true; // ENG10 (2026-10-26, ENG9-7): its Wait-0 Ready comes from readyOnArrival below, not from applyOnSpawnEffects
     arriveWithCoin(players, sideOf, playerId, boardCard, stats, events);
     // Chained (Devilry, 2026-09-17, per explicit request: "other ways like when opponent unit
@@ -6990,6 +7056,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function s2Skips(boardCard, hook, t, i, extra){ const x = extra || {};
     if(hook === 'perTurn') return !!x.notReady && !t.whileWaiting;
     if(hook === 'onBramble') return (t.whose === 'own' ? 'own' : 'enemy') !== x.whose;
+    if(hook === 'onAllyStruck') return t.do === 'heal' && !(x.subjectCard && x.subjectCard.hp < x.subjectCard.maxHp); // NOTES1: a blow that hurt nothing leaves nothing to nurse
     if(hook === 'onLow'){ const at = Number(t.at) || S2_LOW_AT; return !(x.low && x.low[0] <= at && x.low[1] > at); }
     if(hook === 'onAfflict'){ if(t.status && !(x.afflicted || []).includes(t.status)) return true; const v = x.subjectCard, m = v._affBy && v._affBy.r === turnNo ? v._affBy : (v._affBy = {r: turnNo}), k = boardCard.uid + ':' + i; if(m[k]) return true; m[k] = 1; }
     return false; }
@@ -7609,7 +7676,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(e.delivery) out.push({on:'onReady', do:'gain', resource:deliveryResOf(e), amount:N('delivery', 1), keyword:'delivery'});
     en8TrigMemo.set(e, {src:list, key, out}); return out;
   }
-  const DELIVERY_RES = ['lumber', 'stone', 'metal', 'uranium', 'pearl', 'grace', 'gold']; // + Gold (ECONSK1, 2026-11-16)
+  const DELIVERY_RES = ['lumber', 'stone', 'metal', 'uranium', 'pearl', 'grace', 'gold', 'berry' /* NOTES1 */]; // + Gold (ECONSK1, 2026-11-16)
   function deliveryResOf(e){ const r = e && typeof e.deliveryRes === 'string' ? e.deliveryRes.toLowerCase().replace(/s$/, '') : 'lumber'; return DELIVERY_RES.includes(r) ? r : 'lumber'; }
   // 2026-11-16 (ECONSK1, owner 23:28): the every-upkeep gatherers, while Ready (onReadyGold's pass): Forestry / Quarrying / Mining / Prospecting N
   // = +N Lumber / Stone / Metal / Gold. deliveryEvery (old saves) pays its deliveryRes the same way.
@@ -7748,7 +7815,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function sk3TrigGate(c, hook, t, i, side, events){
     if(!c || c.kind === 'hq') return false;
     if(c.petrified && !ALWAYS_ON_HOOKS.has(hook) && !t.whileWaiting) return true;
-    if(t.capPerRound > 0){ const m = c._sk3Cap || (c._sk3Cap = {}), k = hook + ':' + i; if(!m[k] || m[k].r !== turnNo) m[k] = {r: turnNo, n: 0}; if(m[k].n >= t.capPerRound) return true; m[k].n++; }
+    const cap = t.capPerRound > 0 ? t.capPerRound : hook === 'onAllyStruck' ? N1.struckCap : 0; // NOTES1
+    if(cap > 0){ const m = c._sk3Cap || (c._sk3Cap = {}), k = hook + ':' + i; if(!m[k] || m[k].r !== turnNo) m[k] = {r: turnNo, n: 0}; if(m[k].n >= cap) return true; m[k].n++; }
     if(sk3ExhaustSpends(c, side, events, t.do || hook)) return true;
     return false;
   }
@@ -9348,7 +9416,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(c.wait > 0 || c.stunned || c.frozen > 0 || dozing(c)) return;
       c.atk += n; if(recordEvents && events) events.push({type:'namedBuff', side:sideOf(a.attId), attDefId:a.att.defId, attUid:a.att.uid, targetDefId:c.defId, targetUid:c.uid, amount:n, amount2:0, keyword:'onslaught'}); }); }
   function runCustomTriggers(players, sideOf, playerId, boardCard, def, hook, stats, events, extra){
-    if(hook === 'onAttacked') en4ShoreUp(players, sideOf, boardCard, events); // EN4 (2026-10-23): Shore Up
+    if(hook === 'onAttacked'){ en4ShoreUp(players, sideOf, boardCard, events); /* EN4 (2026-10-23): Shore Up */ n1AllyStruck(players, sideOf, playerId, boardCard, stats, events); /* NOTES1 (2027-01-01) */ }
     const trigs = trigsOf(def); if(!trigs.length) return; // 2026-10-19 (package GI): + the Kin Rally / Pack Howl keywords' own triggers
     if(trigLayer >= TRIGGER_LAYER_CAP){
       if(recordEvents && events && trigs.some(t=> t.on === hook)) events.push({type:'triggerCapped', side:sideOf(playerId), defId:boardCard ? boardCard.defId : null, uid:boardCard ? boardCard.uid : null, hook, layer:trigLayer + 1});
@@ -9434,6 +9502,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           else if(t.resource==='metal' || t.resource==='uranium'){ const got = t.resource==='metal' ? addOre(pl, 'metal', amt) : (pl.uranium = (pl.uranium||0) + amt, amt); if(recordEvents&&events) events.push({type:t.resource, side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:got, bonus:(got - amt) || undefined}); }
           else if(t.resource==='stone'){ const got = addOre(pl, 'stone', amt); if(recordEvents&&events) events.push({type:'stone', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:amt, bonus:(got - amt) || undefined}); }
           else if(t.resource==='pearl'){ pl.pearls = (pl.pearls||0) + amt; if(recordEvents&&events) events.push({type:'pearl', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:amt}); } // EN8 (2026-10-24): Pearl Bed
+          else if(t.resource==='berry'){ boardCard.sk2Berries = (boardCard.sk2Berries || 0) + amt; boardCard.n1Parcel = true; n1HandBerries(players, sideOf, pl, boardCard, stats, events); } // NOTES1: Delivery {Berries}
           else if(t.resource==='gold'){ const g = addGold(pl, amt); if(g && recordEvents&&events) events.push({type:'gold', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:g, why:'delivery'}); } // ECONSK1 (2026-11-16): Delivery {Gold}
           else if(t.resource==='devilry'){ pl.devilry += amt; ensureStat(stats,mySide,boardCard.defId).devilryGenerated += amt; if(recordEvents&&events) events.push({type:'devilry', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:amt}); }
           else if(t.keyword === 'milling'){ // ENG16 (2026-11-02, JJ17, owner: "Milling: turns 1 of your Lumber into 2 Lumber"): N of your Lumber become 2N (net +N); with no Lumber nothing is milled
@@ -9586,7 +9655,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           // Nurse N (ENG52, 2026-11-18, owner 21:06: "The action will be called Nurse, not Heal. E.g. On Ally Spawn - Nurse 1. Nurse heals a random
           // *hurt* ally"): the key stays 'heal' (saves); it heals one random hurt ally (Health below max, not itself; nurseTargetOf), nothing when
           // none is hurt. Was Heal (2026-10-12): who/sub/targets, itself by default; an old trigger's who/sub/targets are ignored now.
-          const tgt = nurseTargetOf(players[playerId], boardCard);
+          const tgt = hook === 'onAllyStruck' ? trigSubject : nurseTargetOf(players[playerId], boardCard); // NOTES1: On Ally Struck nurses the ally that was hit
           if(!tgt) break;
           const healed = applyHeal(tgt, healAmount, mySide, events);
           if(healed>0) fireHealTriggers(players, sideOf, playerId, boardCard, tgt, healed, stats, events, 'nurse');
@@ -10130,6 +10199,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const myTide = isTideDef(d), tideOn = tideEvadeOn() && getTide() !== null, quick = !!((d.effects||{}).quick);
     const myHq = ai.hq ? ai.hq.hp / Math.max(1, ai.hq.maxHp) : 1, blockW = myHq < 0.5 ? 0.6 : 0.3;
     const score = sl=>{ const f = aiFront(foe, sl); // FOG1 (EN): a fogged unit reads as an open column
+      if(n1DiesOnPlay(d)) return (d.effects || {}).revenge && f ? n1HitWorth(f, atk) * 0.5 : 0; // NOTES1: gone as it lands; a Revenge card lands facing what it can hurt
       if(!f) return ready ? 0.8 + Math.min(atk, 8) * 0.1 : 0.4;
       let hit = 1 - aiSightMissAt(defId, aiId, f); if(tideOn && isTide(f) && !myTide && (!(d.effects||{}).trueStrike || legendaryDodge('tide'))) hit *= 0.5; /* True Strike (2026-10-18): no Tide dodge, unless Legendary (2026-10-18, owner 23:05) */
       const kills = atk + aiBonusVs(d, f) >= (f.hp || 0) && atk > 0 && hit > 0.5, killNow = kills && ready; // + its bonus damage on that unit (2026-10-19, GI)
@@ -10178,7 +10248,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function aiWinEnds(players, aiId, defId, legal){
     const d = CARD_DEFS[defId] || {}, ai = players[aiId], foe = players[otherId(aiId)]; if(!foe.hq) return null;
     const open = legal.filter(sl=> !aiFront(foe, sl)); if(!open.length) return null;
-    const atk = Number(d.attack) || 0, ready = !(Number(d.wait) > 0);
+    const atk = Number(d.attack) || 0, ready = !(Number(d.wait) > 0) && !n1DiesOnPlay(d);
     const already = allLive(ai).filter(c=> !(c.wait > 0) && !c.stunned && !aiFront(foe, c.slot)).reduce((t, c)=> t + Math.max(0, c.atk || 0), 0);
     if((ready ? atk : 0) + already < Math.max(1, (foe.hq.hp || 0) + (foe.hq.shield || 0))) return null;
     const far = Math.max(...open.map(Math.abs)); return open.filter(sl=> Math.abs(sl) === far);
@@ -10441,6 +10511,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(d.field || d.darkSummon) return false;
     if(d.cardType === 'spell' && !isHazardDef(d)) return aiSpellGainNow(players, aiId, d) > 0;
     if(isEvoluteDef(hc.defId)) return !!aiEvoluteBase(ai, hc.defId);
+    if(n1DiesOnPlay(d)) return n1Worth(players, aiId, hc.defId, 0) > 0; // NOTES1: nothing to burst for, it waits in the hand
     return true;
   }
   // How much Lumber / Stone / Metal the card still needs (Pearls fill in for Lumber or Stone: pearlCover), 0 when it is payable.
@@ -10467,7 +10538,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(!slotMode) return null; const ai = players[aiId], foe = players[otherId(aiId)]; if(!ai || !foe || !ai.hq || !foe.hq) return null;
     const hpLeft = Math.max(0, ai.hq.hp||0) + Math.max(0, ai.hq.shield||0), incoming = aiIncomingOnBramble(players, aiId, null);
     if(!(incoming >= hpLeft) || !(hpLeft > 0)) return null;
-    const units = (playable||[]).filter(hc=>{ const d = CARD_DEFS[hc.defId]; return d && !d.cardType && !d.field && !d.darkSummon && !isEvoluteDef(hc.defId) && canPlay(ai, hc.defId, hc.uid); });
+    const units = (playable||[]).filter(hc=>{ const d = CARD_DEFS[hc.defId]; return d && !d.cardType && !d.field && !d.darkSummon && !n1DiesOnPlay(d) /* NOTES1: it blocks nothing */ && !isEvoluteDef(hc.defId) && canPlay(ai, hc.defId, hc.uid); });
     if(!units.length) return null;
     const legal = legalSlots(ai);
     { // its own win comes first: the open columns' swings, plus the strongest Ready unit it could add in an open legal slot
@@ -10700,6 +10771,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         // Focus (2026-10-18, the smartest CPU): a Ready unit that can kill one of your units this round from a slot it may take is
         // worth more (the better the victim, the more), and its pick is steadier (less noise).
         if(aiSmartest() && !d.cardType && !planOn){ const kv = aiBestKillNow(players, aiId, id); if(kv > 0) v += 1.5 + kv * 0.1; } // (the planner's slot score has the kill itself)
+        if(!d.cardType) v += n1Worth(players, aiId, id, v); // NOTES1 (2027-01-01)
         return v + rnd()*(aiSmartest() ? 0.5 : 1.5);
       };
       // AI3 (2026-10-26, A1, owner #26): the turn planner (the smart and smartest CPUs in the game's own fights). It no longer picks the
@@ -10900,8 +10972,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         { const nv = def.effects && (def.effects.nursing || def.effects.healing || def.effects.heal);
           if(c.hp>0 && nv && !c.stunned){
             const n = (nv === true ? 2 : typeof nv === 'object' ? (Number(nv.v)||1) /* an old fused Heal {v, who} */ : (Number(nv)||0)) + ((pl.perks && pl.perks.pollen) || 0);
-            const tgt = n > 0 ? nurseTargetOf(pl, c) : null;
-            if(tgt){ const h = applyHeal(tgt, n, sideOf(pl.id), events); if(h>0) fireHealTriggers(players, sideOf, pl.id, c, tgt, h, stats, events, 'nursing'); } } }
+            if(n > 0) n1Nurse(players, sideOf, pl, c, n, stats, events); } } // NOTES1 (2027-01-01): + every hurt ally, + Berries
         // Cure (2026-10-16): every upkeep it cures your most poisoned unit (itself included) of 1 Poison (SKN1, 2026-11-16).
         // 2026-10-18 (user: "Cure doesn't heal bleed."): Poison only now; heals stanch Bleed. Toxin can't be cured.
         if(c.hp>0 && def.effects && def.effects.cure && !c.stunned){
@@ -11175,9 +11246,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // Foraging N the heal). Forage N is the trigger action (case 'forage'): the unit gathers N Berries, on whatever trigger carries it.
   function sk2BerryGather(players, sideOf, pl, c, n, stats, events){
     if(!c || !pl || !(n > 0)) return; const side = sideOf(pl.id), need = Math.max(1, Math.round(SK2.foragingBerries)), b0 = c.sk2Berries || 0;
-    c.sk2Berries = Math.min(need, b0 + Math.max(0, Math.round(n)));
+    c.sk2Berries = Math.max(b0, Math.min(need, b0 + Math.max(0, Math.round(n))));
     if(c.sk2Berries > b0 && recordEvents && events) events.push({type:'statusFx', kind:'sk2Berry', side, attDefId:c.defId, attUid:c.uid, targetSide:side, targetDefId:c.defId, targetUid:c.uid, amount:c.sk2Berries - b0, total:c.sk2Berries});
-    if(c.sk2Berries < need) return;
+    if(c.sk2Berries < need || effectsOf(c).nursingBerries /* NOTES1: a nurse keeps them for its Nursing */) return;
     const hurt = rowsUnitsOf(pl).filter(o=> o && o !== c && !o.gap && o.hp > 0 && !o.cageOf && (o.hp < o.maxHp || o.bleed > 0)); if(!hurt.length) return;
     const t = eng38Best(hurt, (x, y)=> (y.maxHp - y.hp) - (x.maxHp - x.hp)); c.sk2Berries -= need; // ENG38 (2026-11-09): the most hurt, a tie at random (was: the lower share of Health, then the oldest)
     if(recordEvents && events) events.push({type:'statusFx', kind:'sk2BerryEat', side, attDefId:c.defId, attUid:c.uid, targetSide:side, targetDefId:t.defId, targetUid:t.uid, amount:need, total:c.sk2Berries});
@@ -11277,6 +11348,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   }
   // The upkeep actions, every turn while Ready (endOfRoundUpkeep's Ready pass, beside onReadyGold and Rebuild). Milling is a trigger (trigsOf).
   function sk2ReadyUpkeep(players, sideOf, pl, c, stats, events){
+    if(c && c.n1Parcel && !(c.wait > 0) && c.hp > 0 && !c.cageOf && !c.stunned && !(c.frozen > 0) && !dozing(c)) n1HandBerries(players, sideOf, pl, c, stats, events); // NOTES1
     const e = effectsOf(c); if(!(e.repair || e.foraging || e.glean /* ENG20 */ || (e.fortification && SK2.fortifyEvery > 0))) return;
     if(!c || c.gap || !(c.hp > 0) || c.cageOf || c.wait > 0 || c.stunned || c.frozen > 0 || dozing(c)) return;
     const side = sideOf(pl.id);
@@ -11948,6 +12020,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       // killed it, if it still stands; nothing when it died some other way (poison, bleed, the weather...).
       const killerCard = card.killedBy != null ? [p1, p2].map(p=> rowsUnitsOf(p).find(x=> x.uid === card.killedBy && x.hp > 0)).find(Boolean) || null : null; // + the middle / back rows (2026-10-19, TS)
       if(!nulled) runCustomTriggers(players, sideOf, pl.id, card, cdef, 'onDeath', stats, events, {killerCard});
+      if(!nulled) revengeStrike(players, sideOf, pl.id, card, killerCard, stats, events, killCredit); // NOTES1 (2027-01-01)
       // Meiosis N (2026-10-14): it splits in two once the board has cleared its dead (see the splits pass below)
       if(!nulled && meiosisOf(cdef) > 0 && !card.cageOf && !rv) splits.push({pl, side, slot:card.slot, card, res}); // + a middle / back row (2026-10-19, RR)
       // Immortal / Hydra (ENG25, 2026-11-05): their copies come once the board has cleared its dead (the passes below)
