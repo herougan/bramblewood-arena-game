@@ -7661,7 +7661,7 @@
  "Stench {n} on entering and each round.": "入った時と毎ラウンド悪臭 {n}。",
  "Poison {n} on entering and each round.": "入った時と毎ラウンド毒 {n}。",
  "{n} fire damage each round.": "毎ラウンド炎ダメージ {n}。",
- "Wait +{n} on entering; no Quick, Swift or Pounce.": "入った時に待機 +{n}。クイック・俊足・飛びかかりなし。",
+ "Wait +{n} on entering; no Speed 2, Swift or Pounce.": "入った時に待機 +{n}。速度2・俊足・飛びかかりなし。",
  "Confused on entering and each round.": "入った時と毎ラウンド混乱。",
  "Wet; {n} damage each round, not to Tide units.": "濡れる。毎ラウンド {n} ダメージ（潮ユニットは除く）。",
  "Kills on it pay {n} Lumber (Gold with Barter).": "上で倒すと木材 {n}（物々交換があればゴールド）。",

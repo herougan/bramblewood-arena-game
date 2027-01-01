@@ -4586,7 +4586,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "awayChill",
+       "homeArmor",
        "homeTithe"
       ]
      }
@@ -4663,8 +4663,8 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "awayChill",
-       "homeTithe"
+       "homeArmor",
+       "homeMend"
       ]
      }
     },

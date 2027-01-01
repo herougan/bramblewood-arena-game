@@ -10,7 +10,7 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c) fail++; console.log((c ? '
   try{
     const pg = await b.newPage({viewport: {width: 390, height: 844}}), errs = []; pg.on('pageerror', e=> errs.push(String(e).slice(0, 160))); await pg.addInitScript(L.INIT);
     await pg.goto('http://127.0.0.1:' + S.port + '/index.html'); await pg.waitForFunction("typeof startConquestMatch === 'function' && typeof bwLateAll === 'function'", null, {timeout: 120000}); await pg.evaluate(()=> bwLateAll().then(()=> 1));
-    const r = await pg.evaluate(async()=>{ await ensureGroup('sound3'); await Music2.wait;
+    const r = await pg.evaluate(async()=>{ await ensureGroup('sound3');
       const key = Object.keys(SONGBOOK).find(k=> Music2.arrange(k, true).sting) || Object.keys(SONGBOOK)[0], turns = {n: 0}, st = window.setTimeout; window.setTimeout = function(f, ms){ if(ms === 4) turns.n++; return st.apply(window, arguments); };
       const go = async whole=>{ if(whole) Object.defineProperty(document, 'hidden', {configurable: true, get: ()=> true}); const x = await Music2.render(key, {lite: true, sr: 16000}); if(whole) delete document.hidden; return x; };
       const a = await go(false), sliced = turns.n, c = await go(true); window.setTimeout = st; let diff = 0; for(let ch = 0; ch < 2; ch++){ const p = a.buf.getChannelData(ch), q = c.buf.getChannelData(ch); if(p.length !== q.length) diff = 9; for(let k = 0; k < p.length; k++) diff = Math.max(diff, Math.abs(p[k] - q[k])); }
