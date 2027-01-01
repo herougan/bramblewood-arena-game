@@ -6202,7 +6202,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.n1-deadly-short": "Its Injury may kill it as you play it.",
   "ui.ex-k-moon": "Curse of Lupus",
   "ui.ex-moon-d": "A cursed creature dies, a 5/10 wolf takes its place, once a match. Pick the price.",
-  "ui.exl-d-moon": "Hide a wolf in one of your creatures.",
+  "ui.exl-d-moon": "Hide a wolf in a creature.",
   "ui.ex-tut-moon": "A cursed one that falls gets up once, as a wolf. Lupus never bites for free.",
   "ui.ex-op-lupusDebt": "Blood Debt",
   "ui.ex-op-lupusGaunt": "Gaunt",
