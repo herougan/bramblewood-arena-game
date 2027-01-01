@@ -3715,7 +3715,7 @@
     "cost": 2,
     "wait": 3,
     "attack": 5,
-    "health": 15,
+    "health": 17,
     "dmg": "stone",
     "resist": [
      "acid",
@@ -7126,7 +7126,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 8,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -9978,7 +9978,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 16,
+     "mw": 17,
      "m8": 4,
      "m10": 4,
      "mm": 10
@@ -30196,7 +30196,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 15,
+     "mw": 16,
      "mu": 10,
      "m2": 2,
      "mz": 4,
@@ -31565,7 +31565,7 @@
     "cost": 1,
     "wait": 3,
     "attack": 5,
-    "health": 14,
+    "health": 15,
     "dmg": "physical",
     "resist": []
    },
@@ -36139,7 +36139,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 10,
+    "health": 11,
     "dmg": "physical",
     "resist": []
    },
@@ -37226,7 +37226,7 @@
      "mw"
     ],
     "fights": {
-     "mw": 5
+     "mw": 3
     }
    },
    "source": "map",

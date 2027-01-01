@@ -520,7 +520,7 @@
       "why": "Cave beetle (Carrion): lives off the bat roosts",
       "budget": {
        "map": 8,
-       "use": 81,
+       "use": 73,
        "verdict": "ok"
       }
      },
@@ -2278,30 +2278,18 @@
    "skirmish-unique": 154,
    "pack": 398,
    "base": 24,
-<<<<<<< HEAD
-   "none": 217,
+   "none": 201,
    "reward": 16,
    "pack-unique": 25,
-   "starter": 18,
-   "special": 29
-=======
-   "none": 202,
-   "reward": 16,
-   "pack-unique": 26,
    "special": 45,
    "starter": 18
->>>>>>> origin/batch-1023e
   },
   "sourcesProposed": {
    "faction": 86,
    "skirmish-unique": 154,
    "pack": 429,
    "base": 24,
-<<<<<<< HEAD
-   "none": 186,
-=======
-   "none": 177,
->>>>>>> origin/batch-1023e
+   "none": 173,
    "achievement": 17,
    "pack-unique": 20,
    "special": 42,
@@ -2451,13 +2439,8 @@
     "takin",
     "giant-otter"
    ],
-<<<<<<< HEAD
-   "onNoList": "161 cards (ids under sources, flag \"unobtainable: on no map list\")",
-   "afterProposal": 186
-=======
    "onNoList": "147 cards (ids under sources, flag \"unobtainable: on no map list\")",
-   "afterProposal": 177
->>>>>>> origin/batch-1023e
+   "afterProposal": 173
   },
   "skirmishUniqueInPack": {
    "today": [],
@@ -2589,13 +2572,8 @@
    "pale-oryx (gold: today pack)",
    "scree-goat (gold: today pack)",
    "crimson-wing-drumcaller (hummingbirds: today faction)",
-<<<<<<< HEAD
-   "eagle-diver (achievement: today pack)"
-=======
-   "warren-scout (achievement: today pack)",
    "eagle-diver (achievement: today pack)",
    "naked-mole-rat-digger (achievement: today special)"
->>>>>>> origin/batch-1023e
   ]
  },
  "sources": {
