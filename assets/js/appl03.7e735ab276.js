@@ -2251,12 +2251,14 @@ function liveMatchChannel(matchId){
   ch.on('broadcast', {event:'intent'}, ({payload})=>{ replayLiveIntent(netClean(payload)); });
   ch.on('broadcast', {event:'state'}, ({payload})=>{ applyLiveStateSnapshot(netClean(payload)); });
   ch.on('broadcast', {event:'abandon'}, ()=>{ handlePeerAbandoned(); });
+  ch.on('broadcast', {event:'emote'}, ({payload})=>{ const m = matchState; if(m && m.mode === 'liveRanked') castleEmoteIn(m.liveMySeat === 1 ? 'B' : 'A', netClean(payload)); });
   ch.on('broadcast', {event:'look'}, ({payload})=>{ p3RivalLookIn(payload); });
   ch.subscribe(st=>{ if(st === 'SUBSCRIBED') p3SendLook(ch, false); });
   return ch;
 }
 function sendLiveIntent(intent){
   if(!liveMatchSub) return;
+  if(matchState && matchState.liveNetSeat === 2) intent = Object.assign({}, intent, {fromSeat: 2});
   liveMatchSub.send({type:'broadcast', event:'intent', payload: intent});
 }
 function broadcastLiveState(){
@@ -2273,13 +2275,13 @@ function handlePeerAbandoned(){
   showToast(TX('dialog.your-opponent-left-the-match'), 'warn');
   cleanupLiveMatch();
   matchState = null;
-  renderPlay();
+  renderPlay(); duelAfter();
 }
 function leaveLiveMatch(){
   const m = matchState;
   if(m && m.mode==='liveRanked' && !m.over){
     if(liveMatchSub) liveMatchSub.send({type:'broadcast', event:'abandon', payload:{}});
-    if(sbClient && m.liveMatchId) (m.liveDisputeAt && !m.liveReported ? liveDisputeSend(m) : sbClient.rpc('abandon_live_match', {p_match_id: m.liveMatchId})).then(()=>{}, ()=>{});
+    if(sbClient && m.liveMatchId && !m.duel) (m.liveDisputeAt && !m.liveReported ? liveDisputeSend(m) : sbClient.rpc('abandon_live_match', {p_match_id: m.liveMatchId})).then(()=>{}, ()=>{});
   }
   cleanupLiveMatch();
 }
@@ -2289,7 +2291,7 @@ function liveReportAnswer(m, d, again){
     if(!again){ liveReportCancel(); liveReportTimer = setTimeout(()=>{ liveReportTimer = null; if(!matchState || matchState === m) liveReportResult(m, true); }, LIVE_REPORT_RETRY_MS); }
   } else {
     m.liveResultNote = d.note || null;
-    const mine = m.liveMySeat===1 ? d.player1_rating : d.player2_rating;
+    const mine = (m.liveNetSeat || m.liveMySeat)===1 ? d.player1_rating : d.player2_rating;
     if(mine != null && isFinite(Number(mine))) liveTakeRating(m, Number(mine));
     else if(d.already && d.winner_id && sbClient && cloudUserId) return sbClient.from('profiles').select('rating').eq('id', cloudUserId).maybeSingle()
       .then(({data})=>{ if(data && data.rating != null && isFinite(Number(data.rating))) liveTakeRating(m, Number(data.rating)); liveResultRefresh(m); }, ()=>{});
@@ -3239,46 +3241,6 @@ function renderArenaSubTab(body){
     const rb = document.getElementById('arenaRetryBtn'); if(rb) rb.onclick = ()=> renderArenaSubTab(body);
   }
 }
-function renderArenaSubTabInner(body, title){
-  const resumable = !!loadAsyncMatchState();
-  const rs = todaysArenaRuleset();
-  const msDay = 86400000 - ((Date.now() - new Date().getTimezoneOffset()*60000) % 86400000), hrsLeft = Math.max(1, Math.round(msDay / 3600000));
-  let tomorrow = null; try{ tomorrow = dailyPortent(arenaDayNumber() + 1); }catch(e){}
-  const std = standardFormatOn();
-  const head = rs.portent && rs.portent.holiday ? rs.portent.holidayIcon + ' ' + rs.portent.holiday : rs.portent && rs.portent.strange ? '✷ ' + TX('ui.ar-strange-day') : TX('ui.ar-today');
-  const pane = sw2ArenaPane(), coop = pane === 'coop';
-  const live = liveQueueing ? `<div class="ar3-modes"><div class="ar3-mode live-queue-status" id="liveQueueStatus"><span class="ar3-mode-ico" aria-hidden="true">🔎</span><span class="ar3-mode-lbl">Searching…</span><span class="ar3-mode-line">Matching by rating</span><button type="button" class="btn small ghost" id="cancelLiveQueueBtn">Cancel</button></div></div>`
-    : `<div class="ar3-modes">${arenaModeTile('startLiveRankedBtn', '⚡', 'Ranked Live', 'Real players, real time · classic rules')}</div>`;
-  const tent = coop ? '' : `<section class="ar3-panel ar3-tent" aria-label="${escapeAttr(title)}">
-        <div class="ar3-chips">
-          <span class="ar3-chip" title="${escapeAttr(CURRENCY_META.laurels.label + ': the Arena’s own reward')}"><span aria-hidden="true">${CURRENCY_META.laurels.glyph}</span> <b>${Number((myCurrencies && myCurrencies.laurels) || 0)}</b></span>
-          <span class="ar3-chip ar3-deckchip">${deckSizeBadgeHTML(myDeckCounts)}</span>
-          <button type="button" class="ar3-chip ar3-chip-btn" id="arenaAchvBtn" title="Achievements" aria-label="Achievements">🏆</button>
-        </div>
-        ${resumable ? `<button type="button" class="btn primary ar3-continue" id="continueAsyncBtn"><span aria-hidden="true">▶️</span> Continue <small>Your saved match</small></button>` : ''}
-        ${pane === 'casual' ? arenaFormatToggleHTML(std) + `<div class="ar3-modes">${arenaModeTile('startVsPcBtn', '👥', 'Pass &amp; Play', 'Two players, one device')}${arenaModeTile('startCagedPcBtn', '⛓️', 'Caged Fight', 'Both leaders are caged on the enemy board, 4 slots to the right. Break the cage to free yours.')}</div>`
-          : arenaPvpPairHTML() + (loadDialogueFlags()['rel2_pvp_seen'] ? '' : `<p class="ar3-pvp-note">${escapeHtml(TX('ui.rel2-pvp-note'))}</p>`)   + live}
-      </section>`;
-  body.innerHTML = `
-    <div class="ar3-scene map-theme-marena uwr-arena" data-sign="${escapeAttr('🏟️ ' + (window.i18 ? i18(title) : title))}">
-      <i class="ar2-bunting" aria-hidden="true"></i>
-      <div class="ar3-motes" aria-hidden="true">${Array.from({length:10}, (_, k)=> `<i style="left:${(k*41)%92 + 4}%; animation-delay:${-((k*1.7)%8).toFixed(1)}s; animation-duration:${8 + (k*0.7)%5}s"></i>`).join('')}</div>
-      <h2 class="sr-only">🏟️ ${escapeHtml(title)}</h2>
-      ${pl2ArenaTabsHTML()  }${tent}
-      <section class="ar3-panel ar3-today" aria-label="${escapeAttr(head)}">
-        <div class="ar3-today-head"><h3>${escapeHtml(head)}</h3>
-          <span class="ar3-today-when" title="${escapeAttr(TX('ui.ar-rules-tip'))}">⏳ ${escapeHtml(TX('ui.ar-new-in', {h: hrsLeft}))}${tomorrow ? ` <span class="ar3-next" title="${escapeAttr('Tomorrow: ' + tomorrow.effects.map(f=> f.name).join(', '))}">→ ${tomorrow.effects.map(f=> f.icon).join('')}</span>` : ''}</span></div>
-        <div class="ar3-fields">${arenaFieldShowcaseHTML(rs)}</div>
-      </section>
-      ${coop ? '' : econ4ShelfHTML()  }
-    </div>`;
-  { const f = body.querySelector('.ar3-pvp-foot'), c = body.querySelector('.ar3-chips'); if(f && c){ c.append(...f.children); f.remove(); } }
-  arenaWireModes(body, ()=> renderArenaSubTab(body));
-  body.querySelector('[data-uwr-go]')?.addEventListener('click', ()=> switchTab('ranking'));
-  body.querySelectorAll('[data-pl2-arena]').forEach(b=> b.addEventListener('click', ()=>{ pl2ArenaPane = b.dataset.pl2Arena; renderArenaSubTab(body); }));
-  wireArenaFieldShowcase(body);
-  econ4WireShelf(body, ()=> renderArenaSubTab(body));
-}
 function arenaModeTile(id, ico, lbl, tip, extra, cls){ return `<button type="button" class="ar3-mode ${cls || ''}" id="${id}" title="${escapeAttr(tip)}"><span class="ar3-mode-ico" aria-hidden="true">${ico}</span><span class="ar3-mode-lbl">${lbl}</span>${extra || ''}</button>`; }
 function arenaWireModes(body, redraw){
   const $ = id=> document.getElementById(id), on = (id, fn)=>{ const b = $(id); if(b) b.addEventListener('click', fn); };
@@ -3296,6 +3258,8 @@ function arenaWireModes(body, redraw){
   on('continueAsyncBtn', resumeAsyncMatch);
   on('startLiveRankedBtn', findLiveRankedMatch);
   on('cancelLiveQueueBtn', cancelLiveRankedQueue);
+  on('duelOpenBtn', ()=>{ if(liveQueueing) cancelLiveRankedQueue(); duelOpen(); });
+  on('liveQueueNowBtn', ()=>{ cancelLiveRankedQueue(); if(pvpTicketsLeft()) startMatch('pvp', {standard:false}); else startMatch('ai'); });
 }
 function renderPracticeSubTab(body){
   if(!body) return;
@@ -3744,6 +3708,7 @@ function gdBegin(kind, code, host, opts){
   if(!transport){ if(!host){ gdNote(TX('ui.ar3-not-found')); return; } GD.hub = CoopM.createHub(); kind = 'solo'; }
   const peerId = opts.peerId || (kind === 'live' ? cloudUserId : gdLocalPeerId());
   if(!transport) transport = GD.hub.connect(peerId);
+  GD.net = transport; transport.onMessage(castleEmoteNet);
   Object.assign(GD, {kind, code, paid: [], energyPaid: 0, floorEnd: null, endInfo: null, leaveArm: 0, note: ''});
   const maxHumans = opts.maxHumans   || (kind === 'live' ? (GD.server4p ? 4 : GD_LIVE_MAX_BEFORE_SQL) : kind === 'solo' ? 1 : 4);
   gdDefs();
@@ -6354,7 +6319,7 @@ function endMatch(opts){
   if(matchState && matchState.openedMap) mapPaidNote(matchState);
   try{ battleNoticeClear(); document.body.classList.remove('ex4-fight'); }catch(e){}
   if(!(opts && opts.keepResume) && matchState && matchState.mode !== 'tutorial') bumpFightSerial();
-  try{ EMOTE_LAST_HIT.clear(); }catch(e){}
+  try{ EMOTE_LAST_HIT.clear(); castleEmoteClear(); }catch(e){}
   try{ document.querySelectorAll('body > .speech-bubble').forEach(b=> b.remove()); barkCurrent = null; }catch(e){}
   SoundKit.stopAll();
   document.documentElement.classList.remove('bw-resolving'); document.body.classList.remove('match-ended'); syncFightTimeScale(null);
@@ -6366,7 +6331,7 @@ function endMatch(opts){
   if(matchState && matchState.mode==='async') clearAsyncMatchState();
   if(matchState && matchState.mode==='liveRanked') leaveLiveMatch();
   matchState = null; syncDungeonChip();   renderPlay();
-  restoreMatchReturnSpot();
+  restoreMatchReturnSpot(); duelAfter();
 }
 function raidClockPillHTML(m){ const off = m.coopRoundOffset | 0  , cap = (m.raidRoundCap|0) - off, n = Math.max(1, Math.min(cap, (m.round || 1) - off)), last = n >= cap;
   return `<span class="bf-turn-pill raid-clock${last ? ' is-last' : ''}" aria-hidden="true">${escapeHtml(TX('ui.u3-turn', {n: m.coop ? n + '/' + cap : n  }))}</span>`; }

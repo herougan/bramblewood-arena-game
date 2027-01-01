@@ -2922,6 +2922,7 @@ async function replayLiveIntent(intent){
 function applyLiveStateSnapshot(snapshot){
   const m = matchState;
   if(!m || m.mode!=='liveRanked' || m.liveRole!=='peer' || !snapshot) return;
+  if(m.liveNetSeat === 2) snapshot = liveFlipSnapshot(snapshot);
   const wasOver = m.over;
   m.players = snapshot.players; m.stats = snapshot.stats || {}; m.log = snapshot.log || [];
   m.round = snapshot.round || m.round; m.active = snapshot.active || m.active;
@@ -7987,7 +7988,7 @@ function p3Farewell(el){
   FX.V.later(()=> FX.V.cardFarewell(c, p3Slug(f), p3FxOpts()), wait); return wait; }
 function p3RivalLookIn(p){
   const m = matchState; if(!m || m.mode !== 'liveRanked' || !p || typeof p !== 'object') return;
-  m.rivalLook = p; m._p3Rival = null; if(!p.reply) p3SendLook(liveMatchSub, true);
+  m.rivalLook = p; m._p3Rival = null; if(!p.reply){ p3SendLook(liveMatchSub, true); if(!m.resolving) broadcastLiveState();   }
   try{ if(!m.resolving && !m.over) renderMatchUI(); }catch(e){} }
 function p3Preview(el, it){ if(!el || !it || !fxAtLeast('low') || reducedMotion() || !window.FX || !FX.V || !FX.V.cardArrival) return;
   if(it.category === 'arrival') FX.V.cardArrival(el, p3Slug(it)); else if(it.category === 'farewell') FX.V.cardFarewell(el, p3Slug(it)); }

@@ -7081,6 +7081,11 @@ const SoundKit = (()=>{
     // noise burst gives the percussive "knock" attack transient, then two low sine tones give it
     // a hollow, wooden resonance (higher pitch than boom()/siegeTone() — this is a small tap, not
     // an impact) so it reads as a distinct, playful little "boop" rather than a combat cue.
+    // 2027-01-02 (MULTI1): a castle emote: the gate's latch, then a small phrase in the emote's own shape; the rival's sits a fourth lower and quieter
+    castleEmote(id, rival){ const k = rival ? 0.75 : 1, v = rival ? 0.055 : 0.07, n = (f, d, t, g)=> tone(f * k, d, 'triangle', g || v, t); noise(0.03, 0.06); tone(190 * k, 0.06, 'sine', 0.07);
+      if(id === 'hello'){ n(523, 0.09, 0.2); n(784, 0.14, 0.31); } else if(id === 'gg'){ n(523, 0.08, 0.2); n(659, 0.08, 0.3); n(784, 0.18, 0.4); }
+      else if(id === 'wow') sweep(420 * k, 1050 * k, 0.26, 'triangle', v, 0.2); else if(id === 'laugh') [0, 1, 2, 3].forEach(i=> n(i % 2 ? 620 : 740, 0.05, 0.2 + i * 0.09));
+      else if(id === 'think'){ n(392, 0.14, 0.2); n(440, 0.22, 0.42, v * 0.8); } else sweep(520 * k, 250 * k, 0.28, 'triangle', v, 0.2); },
     woodKnock(){ noise(0.03,0.09); tone(260,0.05,'sine',0.09); tone(180,0.08,'sine',0.06,0.035); },
     // ---- 2026-10-10 SFX batch (user: "Continue building our sfx ... library") ----
     // Shield Call: a heavy shield thuds into the mud, then rings.
@@ -20921,10 +20926,7 @@ function startDungeonFight(){
 //      opponent inspecting network traffic/devtools could read it anyway. Closing that gap for
 //      real needs a server-side authoritative engine (an Edge Function) that only ever sends
 //      each viewer their OWN redacted state — a real follow-up project, not a quick fix.
-//   2. The board camera is NOT mirrored per viewer — see renderMatchUI's isLiveRanked comment.
-//      Both clients render seat 1 in the bottom "mine" row / seat 2 in the top "enemy" row; the
-//      peer's own board ends up up top. Labels are correct either way ("You"/"Opponent" always
-//      names the row that's actually yours), just visually unconventional for the peer.
+//   2. (gone 2027-01-02, MULTI1: the peer's page turns every snapshot round, liveFlipSnapshot, so both players sit at the bottom)
 //   3. The peer never sees combat ANIMATED — applyLiveStateSnapshot() is an instant cut to
 //      whatever the host just broadcast, not a replayed, paced event log the way the host's own
 //      local resolveRound() plays out. The peer's screen effectively jumps straight to each
@@ -20940,6 +20942,7 @@ function startDungeonFight(){
 // once deployed" rather than block on that.
 // ============================================================================================
 let liveQueueing = false;
+const LIVE_QUEUE_ASK_MS = 17000; // MULTI1 (2027-01-02): as the shared dungeon's search (GD_FIND_ASK_MS)
 let liveQueuePollTimer = null;
 let liveMatchSub = null; // the active match's Realtime channel object, once matched
 
@@ -21019,6 +21022,7 @@ function liveDeckErrors(deck, leader){ return Ghosts ? Ghosts.validateDeck(getCa
 function liveRefuse(cfg, errs){
   console.warn('[RANKDECK1] live match ' + cfg.matchId + ' refused, the opponent deck is not legal: ' + errs.join('; '));
   standardMatchActive = false; _stdDefsCache = null;
+  if(cfg.duel){ showToast(TX('toast.rankdeck1-refused'), 'error'); renderPlay(); return; } // MULTI1: a link's fight has no row to abandon
   // SECREV3 (2026-12-16): ranked goes back into the queue, once in 2 minutes (a refused rival matched again cannot loop it), and only once the
   // abandon has landed: find_ranked_match hands back your own match while it is still active
   const requeue = !cfg.friendly && Date.now() - (liveRefuse.requeuedAt || 0) > 120000; if(requeue) liveRefuse.requeuedAt = Date.now();
@@ -21039,7 +21043,7 @@ function liveQueueDeckOk(){
 // RANKDECK1:END
 function startLiveRankedMatch(cfg){
   { const bad = liveDeckErrors(cfg.oppDeck, cfg.oppLeader); if(bad.length) return liveRefuse(cfg, bad); } // RANKDECK1 (2026-12-16)
-  cfg = Object.assign({}, cfg, {myDeck: publicDeck(cfg.myDeck), oppDeck: liveKnownDeck(publicDeck(cfg.oppDeck))});
+  cfg = Object.assign({}, cfg, {myDeck: publicDeck(cfg.myDeck), oppDeck: liveKnownDeck(publicDeck(cfg.oppDeck)), netSeat: cfg.mySeat, mySeat: cfg.role === 'peer' ? 1 : cfg.mySeat}); // mySeat: on this page (MULTI1, liveFlipSnapshot)
   const engine = makeSimEngine(getCardDefs(), nextMatchRng(), {recordEvents:true, battleMode: cfg.battleMode || Registry.defaultBattleMode()});
   const sideOf = id=> id===1?'A':'B';
   const p1Deck = cfg.mySeat===1 ? cfg.myDeck : cfg.oppDeck;
@@ -21059,11 +21063,11 @@ function startLiveRankedMatch(cfg){
   storyBeforeFight(); // 2026-12-18 (STORYSAFE1): every way into a fight closes the stage (and the dock's lines) first
   matchState = {
     engine, players, sideOf, stats, over:false, winner:0, selectedUid:null, log:[], round:1, resolving:false,
-    mode:'liveRanked', active:liveFirstSeat(1), turnDone:{1:false,2:false}, awaitingPass:false, deckTotals, speedMult:1,
+    mode:'liveRanked', active: cfg.netSeat === cfg.mySeat ? liveFirstSeat(1) : 3 - liveFirstSeat(1), turnDone:{1:false,2:false}, awaitingPass:false, deckTotals, speedMult:1,
     leaderDefId:null, leaderUid:null, // leader-summon isn't wired up for a real 2-player match yet — see module header, limitation #4
-    liveMatchId: cfg.matchId, liveRole: cfg.role, liveMySeat: cfg.mySeat, liveOpponentId: cfg.oppId,
+    liveMatchId: cfg.matchId, liveRole: cfg.role, liveMySeat: cfg.mySeat, liveNetSeat: cfg.netSeat, liveOpponentId: cfg.oppId,
     liveOpponentRating: cfg.oppRating, liveOpponentName: cfg.oppName, liveReplaying: false,
-    liveFriendly: !!cfg.friendly, battleMode: cfg.battleMode || Registry.defaultBattleMode(), standard: !!cfg.standard,
+    liveFriendly: !!cfg.friendly, duel: cfg.duel || null /* MULTI1: a fight by link, no row on the server */, battleMode: cfg.battleMode || Registry.defaultBattleMode(), standard: !!cfg.standard,
   };
   liveReportCancel(); // 2026-12-09 (package SECDB1-CLIENT): a new match drops the last one's pending result retry
   lastBoardSig = {1:null, 2:null};
@@ -21093,6 +21097,7 @@ function liveMatchChannel(matchId){
   ch.on('broadcast', {event:'intent'}, ({payload})=>{ replayLiveIntent(netClean(payload)); }); // SECREV2 (2026-12-16): cleaned, see netClean
   ch.on('broadcast', {event:'state'}, ({payload})=>{ applyLiveStateSnapshot(netClean(payload)); });
   ch.on('broadcast', {event:'abandon'}, ()=>{ handlePeerAbandoned(); });
+  ch.on('broadcast', {event:'emote'}, ({payload})=>{ const m = matchState; if(m && m.mode === 'liveRanked') castleEmoteIn(m.liveMySeat === 1 ? 'B' : 'A', netClean(payload)); }); // MULTI1 (2027-01-02)
   ch.on('broadcast', {event:'look'}, ({payload})=>{ p3RivalLookIn(payload); }); // 2026-12-02 (package PERSONAL3): the rival's card back, skins, arrival, farewell
   ch.subscribe(st=>{ if(st === 'SUBSCRIBED') p3SendLook(ch, false); });
   return ch;
@@ -21100,6 +21105,7 @@ function liveMatchChannel(matchId){
 
 function sendLiveIntent(intent){
   if(!liveMatchSub) return;
+  if(matchState && matchState.liveNetSeat === 2) intent = Object.assign({}, intent, {fromSeat: 2}); // MULTI1: the host's count
   liveMatchSub.send({type:'broadcast', event:'intent', payload: intent});
 }
 
@@ -21140,9 +21146,16 @@ function broadcastLiveState(){
 // Peer-only: applies a host-broadcast snapshot wholesale. Not a diff/merge — the peer has no
 // local engine state of its own to reconcile against (it never mutates locally at all), so
 // every field the host sends simply replaces this client's mirror.
+// 2027-01-02 (package MULTI1): the second player sat at the top of their own screen ("You" up there, their hand below, Defeat on a win: known limits 1-2 above). The
+// host still counts them as seat 2; on their own page they are seat 1, like everyone: every snapshot is turned round as it comes in, every intent as it goes out.
+function liveFlipSeats(v, k){
+  if(Array.isArray(v)) return v.map(x=> liveFlipSeats(x, k)); if(v && typeof v === 'object'){ const o = {}; Object.keys(v).forEach(q=>{ o[q] = liveFlipSeats(v[q], q); }); return o; }
+  if(/side$/i.test(k)) return v === 'A' ? 'B' : v === 'B' ? 'A' : v; return /(pid|owner|winner|active)$/i.test(k) && (v === 1 || v === 2) ? 3 - v : v; }
+function liveFlipSnapshot(s){ const o = liveFlipSeats(s, ''), turn = x=> x && {1: x[2], 2: x[1]}; ['players', 'turnDone', 'deckTotals'].forEach(k=>{ if(o[k]) o[k] = turn(o[k]); }); [1, 2].forEach(i=>{ if(o.players && o.players[i] && o.players[i].id) o.players[i].id = i; }); return o; }
 function applyLiveStateSnapshot(snapshot){
   const m = matchState;
   if(!m || m.mode!=='liveRanked' || m.liveRole!=='peer' || !snapshot) return;
+  if(m.liveNetSeat === 2) snapshot = liveFlipSnapshot(snapshot);
   const wasOver = m.over;
   m.players = snapshot.players; m.stats = snapshot.stats || {}; m.log = snapshot.log || [];
   m.round = snapshot.round || m.round; m.active = snapshot.active || m.active;
@@ -21159,14 +21172,14 @@ function handlePeerAbandoned(){
   showToast(TX('dialog.your-opponent-left-the-match'), 'warn'); // 2026-12-16 (MODESWEEP1): a toast; the browser's own dialog froze the page
   cleanupLiveMatch();
   matchState = null;
-  renderPlay();
+  renderPlay(); duelAfter(); // MULTI1
 }
 function leaveLiveMatch(){
   const m = matchState;
   if(m && m.mode==='liveRanked' && !m.over){
     if(liveMatchSub) liveMatchSub.send({type:'broadcast', event:'abandon', payload:{}});
     // SECREV3 (2026-12-16): leaving after the other side reported a result this board never reached disputes it (abandoning gave them the win)
-    if(sbClient && m.liveMatchId) (m.liveDisputeAt && !m.liveReported ? liveDisputeSend(m) : sbClient.rpc('abandon_live_match', {p_match_id: m.liveMatchId})).then(()=>{}, ()=>{});
+    if(sbClient && m.liveMatchId && !m.duel) (m.liveDisputeAt && !m.liveReported ? liveDisputeSend(m) : sbClient.rpc('abandon_live_match', {p_match_id: m.liveMatchId})).then(()=>{}, ()=>{});
   }
   cleanupLiveMatch();
 }
@@ -21199,7 +21212,7 @@ function liveReportAnswer(m, d, again){
     if(!again){ liveReportCancel(); liveReportTimer = setTimeout(()=>{ liveReportTimer = null; if(!matchState || matchState === m) liveReportResult(m, true); }, LIVE_REPORT_RETRY_MS); }
   } else {
     m.liveResultNote = d.note || null;
-    const mine = m.liveMySeat===1 ? d.player1_rating : d.player2_rating;
+    const mine = (m.liveNetSeat || m.liveMySeat)===1 ? d.player1_rating : d.player2_rating; // MULTI1: the server's count
     if(mine != null && isFinite(Number(mine))) liveTakeRating(m, Number(mine));
     // settled by the other player's report first ('already'): the answer carries no ratings, so read this player's own from the server
     else if(d.already && d.winner_id && sbClient && cloudUserId) return sbClient.from('profiles').select('rating').eq('id', cloudUserId).maybeSingle()
@@ -28006,8 +28019,12 @@ function renderArenaSubTabInner(body, title){
   const head = rs.portent && rs.portent.holiday ? rs.portent.holidayIcon + ' ' + rs.portent.holiday : rs.portent && rs.portent.strange ? '✷ ' + TX('ui.ar-strange-day') : TX('ui.ar-today');
   // 2026-11-26 (UISWEEP2, owner 11-24 22:29 #14): a simple nav (Ranked | Casual | Multiplayer) under the sign, and every control inside one tent panel; the computer modes live on the Practice page (Conquest's second tab)
   const pane = sw2ArenaPane(), coop = pane === 'coop';
-  const live = liveQueueing ? `<div class="ar3-modes"><div class="ar3-mode live-queue-status" id="liveQueueStatus"><span class="ar3-mode-ico" aria-hidden="true">🔎</span><span class="ar3-mode-lbl">Searching…</span><span class="ar3-mode-line">Matching by rating</span><button type="button" class="btn small ghost" id="cancelLiveQueueBtn">Cancel</button></div></div>`
-    : `<div class="ar3-modes">${arenaModeTile('startLiveRankedBtn', '⚡', 'Ranked Live', 'Real players, real time · classic rules')}</div>`;
+  // 2027-01-02 (MULTI1): a search that finds nobody says so after LIVE_QUEUE_ASK_MS and offers a fight now (it went on without a word); it keeps looking until you choose
+  const asking = liveQueueing && Date.now() - (pollLiveQueue.startedAt || 0) >= LIVE_QUEUE_ASK_MS;
+  clearTimeout(renderArenaSubTabInner.ask); if(liveQueueing && !asking) renderArenaSubTabInner.ask = setTimeout(()=>{ if(liveQueueing) renderArenaSubTabIfOpen(); }, Math.max(50, LIVE_QUEUE_ASK_MS - (Date.now() - (pollLiveQueue.startedAt || 0)) + 50));
+  const friendTile = sbClient || (BW.server && !BW.packed) ? arenaModeTile('duelOpenBtn', '🤝', escapeHtml(TX('ui.multi1-friend')), TX('ui.multi1-fine')) : '';
+  const live = liveQueueing ? `<div class="ar3-modes m1-queue"><div class="ar3-mode live-queue-status" id="liveQueueStatus"><span class="ar3-mode-ico" aria-hidden="true">🔎</span><span class="ar3-mode-lbl">${asking ? escapeHtml(TX('ui.multi1-nobody')) : 'Searching…'}</span><span class="ar3-mode-line">${asking ? escapeHtml(TX('ui.multi1-still')) : 'Matching by rating'}</span>${asking ? `<span class="m1-queue-acts"><button type="button" class="btn primary" id="liveQueueNowBtn">⚔️ ${escapeHtml(TX(pvpTicketsLeft() ? 'ui.multi1-team' : 'ui.multi1-cpu'))}</button><button type="button" class="btn" id="duelOpenBtn">🤝 ${escapeHtml(TX('ui.multi1-friend'))}</button></span>` : ''}<button type="button" class="btn small ghost" id="cancelLiveQueueBtn">Cancel</button></div></div>`
+    : `<div class="ar3-modes">${arenaModeTile('startLiveRankedBtn', '⚡', 'Ranked Live', 'Real players, real time · classic rules')}${friendTile}</div>`;
   const tent = coop ? '' : `<section class="ar3-panel ar3-tent" aria-label="${escapeAttr(title)}">
         <div class="ar3-chips">
           <span class="ar3-chip" title="${escapeAttr(CURRENCY_META.laurels.label + ': the Arena’s own reward')}"><span aria-hidden="true">${CURRENCY_META.laurels.glyph}</span> <b>${Number((myCurrencies && myCurrencies.laurels) || 0)}</b></span>
@@ -28015,7 +28032,7 @@ function renderArenaSubTabInner(body, title){
           <button type="button" class="ar3-chip ar3-chip-btn" id="arenaAchvBtn" title="Achievements" aria-label="Achievements">🏆</button>
         </div>
         ${resumable ? `<button type="button" class="btn primary ar3-continue" id="continueAsyncBtn"><span aria-hidden="true">▶️</span> Continue <small>Your saved match</small></button>` : ''}
-        ${pane === 'casual' ? arenaFormatToggleHTML(std) + `<div class="ar3-modes">${arenaModeTile('startVsPcBtn', '👥', 'Pass &amp; Play', 'Two players, one device')}${arenaModeTile('startCagedPcBtn', '⛓️', 'Caged Fight', 'Both leaders are caged on the enemy board, 4 slots to the right. Break the cage to free yours.')}</div>`
+        ${pane === 'casual' ? arenaFormatToggleHTML(std) + `<div class="ar3-modes">${friendTile}${arenaModeTile('startVsPcBtn', '👥', 'Pass &amp; Play', 'Two players, one device')}${arenaModeTile('startCagedPcBtn', '⛓️', 'Caged Fight', 'Both leaders are caged on the enemy board, 4 slots to the right. Break the cage to free yours.')}</div>`
           : arenaPvpPairHTML() + (loadDialogueFlags()['rel2_pvp_seen'] ? '' : `<p class="ar3-pvp-note">${escapeHtml(TX('ui.rel2-pvp-note'))}</p>`) /* 2026-11-19 (package REL2): the first-visit PvP line, until a first match */ + live}
       </section>`;
   body.innerHTML = `
@@ -28062,6 +28079,8 @@ function arenaWireModes(body, redraw){
   on('continueAsyncBtn', resumeAsyncMatch);
   on('startLiveRankedBtn', findLiveRankedMatch);
   on('cancelLiveQueueBtn', cancelLiveRankedQueue);
+  on('duelOpenBtn', ()=>{ if(liveQueueing) cancelLiveRankedQueue(); duelOpen(); }); // MULTI1 (2027-01-02)
+  on('liveQueueNowBtn', ()=>{ cancelLiveRankedQueue(); if(pvpTicketsLeft()) startMatch('pvp', {standard:false}); else startMatch('ai'); });
 }
 // 2026-11-26 (UISWEEP2, owner 11-24 22:29 #14: "PvE modes live elsewhere, not in the Arena"): the Practice page, Conquest's second tab: the games against the computer, in one tent panel on the Arena's sand.
 function renderPracticeSubTab(body){
@@ -32309,6 +32328,7 @@ function gdBegin(kind, code, host, opts){
   if(!transport){ if(!host){ gdNote(TX('ui.ar3-not-found')); return; } GD.hub = CoopM.createHub(); kind = 'solo'; }
   const peerId = opts.peerId || (kind === 'live' ? cloudUserId : gdLocalPeerId());
   if(!transport) transport = GD.hub.connect(peerId);
+  GD.net = transport; transport.onMessage(castleEmoteNet); // MULTI1 (2027-01-02): the castle's emotes ride the room's channel
   Object.assign(GD, {kind, code, paid: [], energyPaid: 0, floorEnd: null, endInfo: null, leaveArm: 0, note: ''});
   const maxHumans = opts.maxHumans /* DUNGEONQ1 */ || (kind === 'live' ? (GD.server4p ? 4 : GD_LIVE_MAX_BEFORE_SQL) : kind === 'solo' ? 1 : 4);
   gdDefs();
@@ -44497,7 +44517,7 @@ function endMatch(opts){
   if(matchState && matchState.openedMap) mapPaidNote(matchState); // 2026-12-30 (NAVMAP2)
   try{ battleNoticeClear(); document.body.classList.remove('ex4-fight'); }catch(e){} // 2026-11-16 (package UX6): no battle notice outlives its fight; 2026-12-24 (EXPASYNC5L): nor the Expedition's hidden levels
   if(!(opts && opts.keepResume) && matchState && matchState.mode !== 'tutorial') bumpFightSerial(); // D53: a row's "New!" lasts the fight it first happened in
-  try{ EMOTE_LAST_HIT.clear(); }catch(e){}
+  try{ EMOTE_LAST_HIT.clear(); castleEmoteClear(); }catch(e){}
   try{ document.querySelectorAll('body > .speech-bubble').forEach(b=> b.remove()); barkCurrent = null; }catch(e){} // 2026-11-03 (package FIX8, QA2 minor 3): the fight's last speech bubble ("Victory is ours!") stayed on the map
   SoundKit.stopAll();
   document.documentElement.classList.remove('bw-resolving'); document.body.classList.remove('match-ended'); syncFightTimeScale(null);
@@ -44511,7 +44531,7 @@ function endMatch(opts){
   if(matchState && matchState.mode==='async') clearAsyncMatchState();
   if(matchState && matchState.mode==='liveRanked') leaveLiveMatch(); // sends an abandon notice (if the match wasn't already over) and tears down the Realtime channel either way
   matchState = null; syncDungeonChip(); /* COLLECT1B: its loop runs only in a fight, so the goal stayed up over the map */ renderPlay();
-  restoreMatchReturnSpot();
+  restoreMatchReturnSpot(); duelAfter(); // MULTI1
 }
 // Back where you left off (2026-10-17, user: "after the match concludes, dont leave me midway of the page. I should be at the bottom
 // or where i left off (scroll-wise)."): the page's scroll and the map pane's scroll are noted the moment a fight takes over the page
@@ -44899,6 +44919,7 @@ function hudSettingsWidgetHTML(){
       <div class="settings-row"><div class="settings-row-label"><span>🔉 ${escapeHtml(TX('ui.sfx1207-reduced'))}</span></div><select id="soundReducedSelectHud" aria-label="${escapeAttr(TX('ui.sfx1207-reduced'))}"></select></div>
       <div class="settings-row"><div class="settings-row-label"><span>🎆 ${escapeHtml(TX('ui.ui23-effects'))}</span></div><select id="fxSelectHud" aria-label="${escapeAttr(TX('ui.ui23-effects'))}"></select></div>${'' /* 2026-11-06 (package UI23 #17): the Effects level in a fight too (it scales particles, shakes and the extra effects) */}
       <div class="settings-row"><div class="settings-row-label"><span>🗨️ Voice lines</span></div><select id="voiceLinesSelectHud" aria-label="Voice lines"></select></div>
+      <div class="settings-row"><div class="settings-row-label"><span>💬 ${escapeHtml(TX('ui.multi1-setting'))}</span></div><select id="castleEmoteSelectHud" aria-label="${escapeAttr(TX('ui.multi1-setting'))}"></select></div>
       <div class="settings-row"><div class="settings-row-label"><span>💬 NPC dialogue speed</span></div><select id="dialogueSpeedSelectHud" aria-label="NPC dialogue speed"></select></div>
       <div class="settings-row">
         <div class="settings-row-label"><span>🖼️ Battlefield</span></div>
@@ -45255,7 +45276,7 @@ function matchCastleTileHTML(charDef, hp, maxHp, hqSide, sideLabel){
     // popover every other card gets; stacking a plain browser title tooltip on top of it is
     // exactly the double-tooltip bug already fixed once this session for the leader widget.
     extraAttrs: `data-hq="${hqSide}"`,
-  }).replace(/<\/div>\s*$/, `${eng27FortPipsHTML(hqSide)}${coin1TokenHTML(hqSide)}</div>`); // ENG27 (2026-11-06, item 10): the Fortify pips; + the coin (COIN1)
+  }).replace(/<\/div>\s*$/, `${eng27FortPipsHTML(hqSide)}${coin1TokenHTML(hqSide)}${castleEmoteBtnHTML(hqSide)}</div>`); // ENG27 (2026-11-06, item 10): the Fortify pips; + the coin (COIN1); + the emote button (MULTI1)
 }
 // COIN1 (2026-12-02): the engine's coin on its holder's bramble; while a round replays, the coin that round started with (m._coinRound)
 function coin1TokenHTML(side){ const m = matchState; if(!m || m.over || !m.engine || !m.engine.coinHolder) return ''; const pid = (m.resolving && m._coinRound) || m.engine.coinHolder();
@@ -45635,6 +45656,7 @@ function renderMatchUI(){
   try{ syncSceneFx(document.getElementById('battlefieldEl')); }catch(e){} // 2026-10-17: the Abyss / the Arena's own layers
   try{ syncSlotInk(document.getElementById('battlefieldEl')); }catch(e){} // 2026-10-22 (package FX): the middle slot's ink against the ground
   try{ syncDarkVeil(m); }catch(e){}
+  try{ if(!m.over && (m.round || 1) <= 1) castleFoeMoment('start'); }catch(e){} // MULTI1 (2027-01-02)
   wireHudChrome();
   // Deck hover reveal (2026-09-30, queued backlog item): tier 1 (plain hover) replaces the old
   // native `title="..."` tooltip on the deck pile with a themed one showing the same X/Y count;
@@ -45836,6 +45858,7 @@ function renderMatchUI(){
       // plain Quick Battle against the default deck. It now builds a fresh fight on the same raid part (raidReplayPart: the raid's current
       // def and state, new allies, its tickets / Energy paid as the part's own button pays them); an Online Raid boss goes back to its tab.
       if(mode==='raidOffline'){ const again = raidReplayPart(m); playSubTab = 'raid'; endMatch(); if(again){ holdPacksForReplay(); again(); } return; }
+      if(mode==='liveRanked'){ const d = m.duel, fr = m.liveFriendly; endMatch(); if(d) duelAgain(d); else if(fr) switchTab('friends'); else findLiveRankedMatch(); return; } // MULTI1 (2027-01-02): it began a fight against the computer under the live mode's name
       endMatch(); holdPacksForReplay(); if(mode==='sandbox') startSandboxMatch(); else startMatch(mode);
     });
     const wlBackBtn = document.getElementById('wlBackBtn'); if(wlBackBtn) wlBackBtn.addEventListener('click', ()=>{ m.winModalDismissed = true; renderMatchUI(); });
@@ -53367,7 +53390,7 @@ async function resolveRoundCore(opts){
       }
     } else if(m.mode==='liveRanked' && m.liveRole==='host' && m.liveFriendly){
       // Friendly match (private invite): no rating change — just close the match out.
-      if(sbClient && m.liveMatchId) sbClient.rpc('report_live_match_result', {p_match_id: m.liveMatchId, p_winner_id: m.winner===0 ? null : (m.winner===m.liveMySeat ? cloudUserId : m.liveOpponentId), p_player1_new_rating: null, p_player2_new_rating: null}).then(()=>{}, ()=>{});
+      if(sbClient && m.liveMatchId && !m.duel) sbClient.rpc('report_live_match_result', {p_match_id: m.liveMatchId, p_winner_id: m.winner===0 ? null : (m.winner===m.liveMySeat ? cloudUserId : m.liveOpponentId), p_player1_new_rating: null, p_player2_new_rating: null}).then(()=>{}, ()=>{});
     } else if(m.mode==='liveRanked' && m.liveRole==='host'){
       // Ranked 1v1 Live (#277): the host's engine reaches here (afterPlayerAction's comment); the peer reports from applyLiveStateSnapshot.
       // 2026-12-09 (package SECDB1-CLIENT): both report through report_live_match_result_v2 and the server computes both ratings (SECDB1 #9);
@@ -55562,7 +55585,7 @@ function p3Farewell(el){
 function p3SendLook(ch, reply){ try{ if(ch) ch.send({type: 'broadcast', event: 'look', payload: Object.assign({reply: !!reply}, COS.publicLook())}); }catch(e){} }
 function p3RivalLookIn(p){
   const m = matchState; if(!m || m.mode !== 'liveRanked' || !p || typeof p !== 'object') return;
-  m.rivalLook = p; m._p3Rival = null; if(!p.reply) p3SendLook(liveMatchSub, true);
+  m.rivalLook = p; m._p3Rival = null; if(!p.reply){ p3SendLook(liveMatchSub, true); if(!m.resolving) broadcastLiveState(); /* MULTI1 (2027-01-02): a side that joins after the first board was sent had an empty hand until the other moved, and it is the side that starts */ }
   try{ if(!m.resolving && !m.over) renderMatchUI(); }catch(e){} }
 // the Wardrobe plays an arrival / farewell on its tile when it is worn
 function p3Preview(el, it){ if(!el || !it || !fxAtLeast('low') || reducedMotion() || !window.FX || !FX.V || !FX.V.cardArrival) return;
@@ -63285,7 +63308,7 @@ function renderVfxForEvent(ev){
         displayHqDamage(mm, ev.targetSide, ev.dmg);
         // Task #228 (Castle speech bubble presets): same intermittent-chatter treatment a
         // regular card's onAttack line gets, just anchored on the HQ tile instead of a board card.
-        if(typeof maybeSpeakHQ==='function' && (ev.dmg||0) >= 8) maybeSpeakHQ(ev.targetSide, 'castleOnHit'); // UIFIX3: only a big blow
+        if((ev.dmg||0) >= 6) castleFoeMoment(ev.targetSide === 'B' ? 'theirs' : 'yours'); /* MULTI1 */ if(typeof maybeSpeakHQ==='function' && (ev.dmg||0) >= 8) maybeSpeakHQ(ev.targetSide, 'castleOnHit'); // UIFIX3: only a big blow
       }
       else {
         { const bon = ev.type === 'hit' ? fightSafe(()=> ui14HitBonus(ev), 'ui14HitBonus') : null; // UI14 (JJ3): Cull and the like show their bonus as a second hit
@@ -72445,7 +72468,7 @@ function wireFriendsExtras(root){
 function renderFriends(){
   const root = document.getElementById('view-friends'); if(!root) return;
   if(!isSignedIn()){
-    root.innerHTML = `<div class="panel fr-panel"><h2>👥 Friends</h2><p class="panel-sub">Add friends, see who’s online, and invite them to private matches.</p><button type="button" class="btn primary" id="frSignInBtn">Sign in to use Friends</button>
+    root.innerHTML = `<div class="panel fr-panel"><h2>👥 Friends</h2><p class="panel-sub">Add friends, see who’s online, and invite them to private matches.</p><button type="button" class="btn primary" data-duel="open">🤝 ${escapeHtml(TX('ui.multi1-friend'))}</button> <button type="button" class="btn" id="frSignInBtn">Sign in to use Friends</button>
       <div id="frExtras">${friendsExtrasHTML(0)}</div></div>`;
     document.getElementById('frSignInBtn').onclick = ()=> requireSignIn('to use Friends', ()=>{ switchTab('friends'); });
     wireFriendsExtras(root);
@@ -72466,6 +72489,7 @@ function renderFriends(){
   root.innerHTML = `<div class="panel fr-panel">
       <div class="fr-head"><h2>👥 Friends</h2>
         <div class="fr-code" title="Share this so friends can add you">Your code <b id="frMyCode">${escapeHtml(Social.myCode||'——')}</b> <button type="button" class="btn small ghost" id="frCopyCode">Copy</button></div></div>
+      <p class="m1-fr-duel"><button type="button" class="btn primary" data-duel="open">🤝 ${escapeHtml(TX('ui.multi1-friend'))}</button> <small>${escapeHtml(TX('ui.multi1-fine'))}</small></p>
       <form class="fr-search" id="frSearchForm" role="search">
         <input data-text-filter autocomplete="off" type="search" id="frSearchInput" placeholder="Friend code or player name" value="${escapeAttr(Social.searchTerm)}" aria-label="Friend code or player name">
         <button type="submit" class="btn primary">Search</button>
@@ -72874,7 +72898,7 @@ function renderMarketInto(body){
 const TUTORIAL_FREE_TABS = new Set(['home','profile','admin']);
 function tutorialGateBlocks(tab){
   if(loadTutorialDone() || TUTORIAL_FREE_TABS.has(tab)) return false;
-  if(tab==='play' && matchState && matchState.mode==='tutorial') return false;
+  if(tab==='play' && matchState && (matchState.mode==='tutorial' || matchState.duel /* MULTI1 (2027-01-02): a friend's link comes before the tutorial */)) return false;
   if(adminModeEnabled || devModeEnabled) return false;
   return true;
 }
@@ -74253,6 +74277,9 @@ function wireSettingsButton(idSuffix){
     vlSel.value = voiceLinesMode();
     vlSel.addEventListener('change', ()=>{ setVoiceLinesMode(vlSel.value); document.querySelectorAll('select[id^="voiceLinesSelect"]').forEach(x=>{ x.value = voiceLinesMode(); }); showToast((TX('toast.voice-lines') + ' ') + vlSel.options[vlSel.selectedIndex].text); });
   }
+  const ceSel = document.getElementById('castleEmoteSelect'+idSuffix); // 2027-01-02 (MULTI1): castle emotes On / Off; Off shows and sends none
+  if(ceSel){ ceSel.innerHTML = `<option value="on">On</option><option value="off">Off</option>`; ceSel.value = castleEmotesOn() ? 'on' : 'off';
+    ceSel.addEventListener('change', ()=>{ try{ localStorage.setItem(CASTLE_EMOTE_KEY, ceSel.value); }catch(e){} document.querySelectorAll('select[id^="castleEmoteSelect"]').forEach(x=>{ x.value = ceSel.value; }); castleEmoteClear(); if(matchState) ['A', 'B'].forEach(castleEmotePaint); }); }
   // NPC dialogue speed (2026-10-17): Slow / Medium (default) / Fast (see dialogueSpeed). Every open copy follows the change.
   const dsSel = document.getElementById('dialogueSpeedSelect'+idSuffix);
   if(dsSel){
@@ -74935,6 +74962,195 @@ function maybeSpeakHQ(side, bank, opts){
   { const h = {handled:false}; fxHook('castleSpeech', el, line, h); if(!h.handled) showSpeechBubble(el, line); } // 2026-10-15: the castle's own bubble (FX.C)
   SoundKit.voiceTone(side==='A' ? 1000 : 2000); // seeds distinct from any real card uid range
 }
+
+// MULTI1:BEGIN (tests/multi1-2027-01-02.js)
+// 2027-01-02 (package MULTI1, owner 02:53: "how to make multiplayer more engaging ... more accessible, less friction ... maybe emotes that pop up from their castle?").
+// Part 1, castle emotes: a wheel of six round your castle; your leader (or a small creature) hops out of the gate, says it and goes back in. Live fights send the
+// emote's name on the match's own channel, shared dungeons on the room's: nothing is stored, and each player reads it in their own language. The computer's castle
+// answers now and then, in its own temper. A look and nothing else: no rule, no wait and no engine draw depends on it. Knowledge: docs/knowledge/multiplayer.md.
+const CASTLE_EMOTES = [['hello', '👋', 'ui.multi1-hello'], ['gg', '👏', 'ui.multi1-gg'], ['wow', '🤩', 'ui.multi1-wow'], ['laugh', '😄', 'ui.multi1-laugh'], ['think', '🤔', 'ui.multi1-think'], ['oops', '😅', 'ui.multi1-oops']];
+const castleEmoteOf = id=> CASTLE_EMOTES.find(e=> e[0] === id) || null;
+// the Wardrobe's emotes are skins of the wheel: the worn one takes the place of the emote it says
+const CASTLE_EMOTE_SKIN = {wave:'hello', 'tip-of-the-hat':'hello', ribbit:'hello', nice:'gg', 'good-game':'gg', 'hat-toss':'gg', wow:'wow', cheer:'wow', zoom:'wow', 'seal-laugh':'laugh', howl:'laugh', 'tiny-roar':'laugh', 'campfire-song':'laugh', thinking:'think', 'upside-down-map':'think', sleepy:'think', oops:'oops', phew:'oops'};
+// who can come out of the gate: cut-outs the game already has (art/portraits, art/wayside), by the leader, then by the leader's kind of animal
+const CASTLE_CAST = {traveller:1, 'thistle-baron':1, frog:1, beetle:1, hedgehog:1, otternarian:1, shieldback:1, vesper:1, 'raider-otter':0, 'smoke-raccoon':0, 'harp-seal-pup':0, 'snow-ermine':0, 'prospector-mole':0, 'salvager-hermit-crab':0, 'courier-pigeon':0, courier:0};
+const CASTLE_CAST_OF = {'wandering-traveller':'traveller', rat:'traveller', badger:'thistle-baron', otter:'raider-otter', hummingbird:'vesper', frog:'frog', toad:'frog', beetle:'beetle', hedgehog:'hedgehog', raccoon:'smoke-raccoon', seal:'harp-seal-pup', stoat:'snow-ermine', weasel:'snow-ermine', mole:'prospector-mole', crab:'salvager-hermit-crab', pigeon:'courier-pigeon', bird:'courier-pigeon', mouse:'courier'};
+const CASTLE_EMOTE_GAP_MS = 3000, CASTLE_EMOTE_SHOW_MS = 2100, CASTLE_EMOTE_KEY = 'bw_castle_emotes_v1', CASTLE_MUTE_KEY = 'bw_castle_emotes_mute_v1'; // 'off' / '1'
+function castleEmotesOn(){ try{ return localStorage.getItem(CASTLE_EMOTE_KEY) !== 'off'; }catch(e){ return true; } }
+function castleEmoteMuted(){ try{ return localStorage.getItem(CASTLE_MUTE_KEY) === '1'; }catch(e){ return false; } }
+function castleEmoteMode(m){ return !!m && !m.over && !m.testKit && !m.fxLib && !m.puzzle && !m.replay && !['tutorial', 'sandbox', 'pc'].includes(m.mode) && castleEmotesOn(); }
+function castleEmoteSide(m){ return localPid(m) === 2 ? 'B' : 'A'; }
+function castleCastOfCard(id){ const d = id && getCardDefs()[id], g = d && d.animal ? animalGroupOf(d.animal) : ''; return CASTLE_CAST_OF[id] || (id in CASTLE_CAST ? id : '') || CASTLE_CAST_OF[d && d.animal] || CASTLE_CAST_OF[g] || ''; }
+function castleMyCast(){ let L = null; try{ L = matchLeaderId(); }catch(e){} return !loadTutorialDone() ? 'frog' : castleCastOfCard(L) || 'courier'; } // the Traveller is everyone's first leader: a newcomer invited by link is the frog, so two friends are two creatures
+// the computer's creature: its leader's or the fight's own animal, else one of the small folk, the same one each time you meet that rival
+function castleFoeCast(m){ if(m._m1Cast) return m._m1Cast; const nd = m.conquestNode || {}, full = (()=>{ try{ const f = nd.mapId && findConquestNode(nd.mapId, nd.nodeId); return (f && f.node) || nd; }catch(e){ return nd; } })();
+  const any = ['frog', 'beetle', 'hedgehog', 'smoke-raccoon', 'prospector-mole', 'snow-ermine', 'salvager-hermit-crab', 'courier-pigeon'];
+  return m._m1Cast = castleCastOfCard(full.showcase) || any[hashStr('m1:' + castleFoeName(m)) % any.length]; }
+function castleFoeName(m){ return (m.raidBoss && m.raidBoss.name) || (m.conquestNode && m.conquestNode.name) || m.opponentName || 'rival'; }
+function castleEmoteSkin(){ try{ const id = COS.worn('emote'), slug = id && id.split(':')[1]; return slug && COS.isOwned(id) && CASTLE_EMOTE_SKIN[slug] ? slug : ''; }catch(e){ return ''; } }
+function castleEmotePic(e, skin){ const it = skin && CASTLE_EMOTE_SKIN[skin] === e[0] ? COS.item('emote:' + skin) : null; return it ? cos2GlyphHTML(it) : e[1]; }
+// what stands on a castle: yours the button that opens the wheel, the rival's the bell that quiets it (from its first emote on)
+function castleEmoteBtnHTML(side){
+  const m = matchState; if(!castleEmoteMode(m)) return '';
+  if(side === castleEmoteSide(m)) return `<button type="button" class="m1-btn${Date.now() - (castleEmoteBtnHTML.at || 0) < CASTLE_EMOTE_GAP_MS ? ' is-cool' : ''}" data-m1="open" aria-haspopup="menu" aria-label="${escapeAttr(TX('ui.multi1-open'))}" title="${escapeAttr(TX('ui.multi1-open'))}">💬</button>`;
+  const mu = castleEmoteMuted(), t = TX(mu ? 'ui.multi1-unmute' : 'ui.multi1-mute'); if(!mu && !m._m1Heard) return '';
+  return `<button type="button" class="m1-btn is-mute" data-m1="mute" aria-pressed="${mu}" aria-label="${escapeAttr(t)}" title="${escapeAttr(t)}">${mu ? '🔕' : '🔔'}</button>`;
+}
+function castleEmotePaint(side){ const t = hqTileEl(side); if(!t) return; const b = t.querySelector('.m1-btn'); if(b) b.remove(); t.insertAdjacentHTML('beforeend', castleEmoteBtnHTML(side)); }
+function castleEmoteClear(){ document.querySelectorAll('.m1-wheel, .m1-em').forEach(x=> x.remove()); clearTimeout(castleFoeSay.t); }
+function castleWheelClose(focus){ const w = document.querySelector('.m1-wheel'); if(!w) return; w.remove(); if(focus){ const b = document.querySelector('[data-m1="open"]'); if(b) b.focus(); } }
+function castleWheelOpen(){
+  const m = matchState, side = m && castleEmoteSide(m), tile = m && hqTileEl(side); if(document.querySelector('.m1-wheel')) return castleWheelClose(true); if(!tile || !castleEmoteMode(m)) return;
+  const r = tile.getBoundingClientRect(), R = 84, pad = R + 34, cx = Math.max(pad, Math.min(innerWidth - pad, r.left + r.width / 2)), cy = Math.max(pad, Math.min(innerHeight - pad, r.top + r.height / 2)), skin = castleEmoteSkin();
+  const w = document.createElement('div'); w.className = 'm1-wheel'; w.setAttribute('role', 'menu'); w.setAttribute('aria-label', TX('ui.multi1-open')); w.style.cssText = `left:${Math.round(cx)}px;top:${Math.round(cy)}px`;
+  w.innerHTML = CASTLE_EMOTES.map((e, i)=>{ const a = (i * 60 - 90) * Math.PI / 180, t = TX(e[2]);
+    return `<button type="button" role="menuitem" class="m1-slot" data-m1-say="${e[0]}" style="--x:${Math.round(Math.cos(a) * R)}px;--y:${Math.round(Math.sin(a) * R)}px;--i:${i}"><span class="m1-slot-ico" aria-hidden="true">${castleEmotePic(e, skin)}</span><span class="m1-slot-t">${escapeHtml(t)}</span></button>`; }).join('')
+    + `<button type="button" class="m1-hub" data-m1="close" aria-label="${escapeAttr(_t('Close'))}"><img src="${castleCastSrc(castleMyCast())}" alt=""></button>`;
+  document.body.appendChild(w); try{ SoundKit.pageTurn && SoundKit.pageTurn(); }catch(e){}
+  const f = w.querySelector('.m1-slot'); if(f) f.focus({preventScroll:true});
+}
+function castleCastSrc(who){ return `art/${CASTLE_CAST[who] ? 'portraits' : 'wayside'}/${who}.png`; }
+// your tap: shown here at once, sent to whoever shares the fight; the computer may answer
+function castleEmoteSend(id){
+  const m = matchState, now = Date.now(); if(!castleEmoteMode(m) || !castleEmoteOf(id) || now - (castleEmoteBtnHTML.at || 0) < CASTLE_EMOTE_GAP_MS) return false;
+  castleEmoteBtnHTML.at = now; const side = castleEmoteSide(m), who = castleMyCast(), worn = castleEmoteSkin(), skin = CASTLE_EMOTE_SKIN[worn] === id ? worn : '', msg = {e: id, who, skin};
+  castleEmoteShow(side, msg); castleEmotePaint(side); setTimeout(()=>{ if(matchState === m) castleEmotePaint(side); }, CASTLE_EMOTE_GAP_MS + 20);
+  if(m.mode === 'liveRanked'){ if(liveMatchSub) try{ liveMatchSub.send({type:'broadcast', event:'emote', payload: msg}); }catch(e){} return true; }
+  if(m.coop && GD.net) try{ GD.net.send(Object.assign({t:'emote', from: GD.s && GD.s.me.peerId}, msg)); }catch(e){}
+  castleFoeAnswer(m, id); return true;
+}
+// somebody else's: checked here too (a changed page cannot flood), and nobody laughs at you once the fight is decided
+function castleEmoteIn(side, p, name){
+  const m = matchState, now = Date.now(); if(!m || !p || !castleEmotesOn() || castleEmoteMuted() || !castleEmoteOf(p.e) || ((m.over || m.resultDecided) && p.e === 'laugh')) return false;
+  const k = name || side, at = m._m1In || (m._m1In = {}); if(now - (at[k] || 0) < CASTLE_EMOTE_GAP_MS - 400) return false; at[k] = now;
+  if(side !== castleEmoteSide(m) && !m._m1Heard){ m._m1Heard = true; castleEmotePaint(side); }
+  return castleEmoteShow(side, {e: p.e, who: Object.prototype.hasOwnProperty.call(CASTLE_CAST, p.who) ? p.who : 'courier', skin: CASTLE_EMOTE_SKIN[p.skin] === p.e ? p.skin : '', name});
+}
+function castleEmoteNet(msg){ // a shared dungeon's room channel: an ally's, out of the castle you hold together
+  const m = matchState; if(!msg || msg.t !== 'emote' || !m || !m.coop) return; castleEmoteIn('A', msg, String(gdNameOfPeer(msg.from)).slice(0, 24)); }
+function castleEmoteShow(side, o){
+  const tile = hqTileEl(side), e = castleEmoteOf(o.e); if(!tile || !e || document.hidden) return false;
+  const r = tile.getBoundingClientRect(); if(!r.width || r.bottom < 0 || r.top > innerHeight) return false;
+  document.querySelectorAll(`.m1-em[data-side="${side}"]`).forEach(x=> x.remove());
+  const s = Math.round(Math.max(60, Math.min(112, r.height * .74))), x = Math.round(r.right - s * .12), y = Math.round(r.bottom - s - r.height * .06), still = reducedMotion() || !fxAtLeast('low');
+  const el = document.createElement('div'); el.className = `m1-em is-${o.e}${still ? ' is-still' : ''}`; el.dataset.side = side; el.setAttribute('role', 'status');
+  el.style.cssText = `left:${x}px;top:${y}px;--s:${s}px;--gx:${Math.round(r.left + r.width / 2 - x - s / 2)}px;--gy:${Math.round(r.top + r.height * .6 - y - s / 2)}px`;
+  let drop = 0; try{ drop = CASTLE_CAST[o.who] && window.StoryUI ? StoryUI.portrait(o.who).drop / 128 : 0; }catch(e2){}
+  el.innerHTML = `<i class="m1-em-sh" aria-hidden="true"></i><span class="m1-em-fig" aria-hidden="true"><img src="${castleCastSrc(o.who)}" alt="" style="margin-top:${Math.round(drop * s)}px"></span><span class="m1-em-say">${o.name ? `<small translate="no">${escapeHtml(o.name)}</small>` : ''}<span class="m1-em-ico" aria-hidden="true">${castleEmotePic(e, o.skin)}</span><b>${escapeHtml(TX(e[2]))}</b></span>`;
+  document.body.appendChild(el); if(!still){ tile.classList.remove('m1-nod'); void tile.offsetWidth; tile.classList.add('m1-nod'); }
+  try{ SoundKit.at(tile, ()=> SoundKit.castleEmote(o.e, side !== (matchState && castleEmoteSide(matchState)))); }catch(e2){}
+  setTimeout(()=>{ el.remove(); tile.classList.remove('m1-nod'); }, CASTLE_EMOTE_SHOW_MS); return true;
+}
+// The computer's castle: four tempers (the same for the same rival), what each says to what you said, and a few lines of its own. At most four a fight.
+const CASTLE_TEMPERS = {warm:{hello:'hello', gg:'gg', wow:'laugh', laugh:'laugh', think:'think', oops:'gg'}, proud:{hello:'think', gg:'laugh', wow:'gg', laugh:'think', think:'laugh', oops:'laugh'},
+  sly:{hello:'laugh', gg:'oops', wow:'laugh', laugh:'think', think:'hello', oops:'wow'}, shy:{hello:'hello', gg:'oops', wow:'oops', laugh:'oops', think:'think', oops:'oops'}};
+function castleTemper(m){ const k = String((m.conquestNode && m.conquestNode.kind) || ''); return m.raidBoss || /boss/.test(k) ? 'proud' : ['warm', 'sly', 'shy', 'warm'][hashStr('temper:' + castleFoeName(m)) % 4]; }
+function castleFoeSay(m, id, ms){
+  if(!m || m.mode === 'liveRanked' || !castleEmoteMode(m) || castleEmoteMuted() || (m._m1Foe || 0) >= 4) return false; m._m1Foe = (m._m1Foe || 0) + 1;
+  clearTimeout(castleFoeSay.t); castleFoeSay.t = setTimeout(()=>{ if(matchState === m && !m.over) castleEmoteIn('B', {e: id, who: castleFoeCast(m)}); }, ms); return true; }
+function castleFoeAnswer(m, id){ const n = m._m1Asked = (m._m1Asked || 0) + 1; if(n > 1 && Math.random() > .55) return false; return castleFoeSay(m, CASTLE_TEMPERS[castleTemper(m)][id], 1100 + Math.random() * 900); } // the first word of a fight is always answered
+function castleFoeMoment(what){ // 'start', or a big blow on a castle ('theirs', 'yours')
+  const m = matchState; if(!m || m.autoplay || m.mode === 'liveRanked') return; const t = castleTemper(m), p = Math.random();
+  if(what === 'start'){ if(!m._m1Hi){ m._m1Hi = true; if(p < (t === 'proud' ? .6 : .3)) castleFoeSay(m, t === 'proud' ? 'think' : 'hello', 2600); } }
+  else if(what === 'theirs'){ if(p < .35) castleFoeSay(m, t === 'proud' ? 'think' : t === 'warm' ? 'wow' : 'oops', 900); }
+  else if(p < .2 && (t === 'proud' || t === 'sly')) castleFoeSay(m, 'laugh', 900); }
+document.addEventListener('click', e=>{
+  const t = e.target && e.target.closest ? e.target : null; if(!t) return; const say = t.closest('[data-m1-say]'), b = t.closest('[data-m1]');
+  if(say){ e.preventDefault(); e.stopPropagation(); castleWheelClose(); castleEmoteSend(say.dataset.m1Say); return; }
+  if(b){ e.preventDefault(); e.stopPropagation(); if(b.dataset.m1 === 'open') return castleWheelOpen(); if(b.dataset.m1 === 'close') return castleWheelClose(true);
+    const mu = !castleEmoteMuted(); try{ mu ? localStorage.setItem(CASTLE_MUTE_KEY, '1') : localStorage.removeItem(CASTLE_MUTE_KEY); }catch(er){} const m = matchState; if(m){ m._m1Heard = true; const s = castleEmoteSide(m) === 'A' ? 'B' : 'A'; document.querySelectorAll(`.m1-em[data-side="${s}"]`).forEach(x=> x.remove()); castleEmotePaint(s); }
+    showToast(TX(mu ? 'ui.multi1-muted' : 'ui.multi1-unmuted'), 'ok'); return; }
+  if(!t.closest('.m1-wheel')) castleWheelClose();
+}, true);
+document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && document.querySelector('.m1-wheel')){ e.stopPropagation(); castleWheelClose(true); } }, true);
+window.addEventListener('resize', ()=> castleWheelClose());
+
+// Part 2, a fight by link: no account, no friend list, no table. The one who asks opens a code and waits on an open Realtime channel (the shared dungeon's own kind);
+// the friend opens ?duel=CODE (or types the code), both swap names and decks there, and the normal live match starts under friendly rules: cards at Level 1, no rating,
+// nothing paid. Somebody who has no deck yet borrows one, and then both do, so a first fight is even.
+const DUEL_KEY = 'bw_duel_code_v1', DUEL_HI_MS = 1500, DUEL_SLOW_MS = 12000, DUEL_LIVE_URL = 'https://bramblewood-arena.vercel.app/';
+const duelAsked = (()=>{ try{ const q = new URLSearchParams(location.search), code = gdCodeClean(q.get('duel')), from = String(q.get('from') || '').replace(/[<>"`&]/g, '').slice(0, 24); if(!q.has('duel')) return null;
+  const u = new URL(location.href); u.searchParams.delete('duel'); u.searchParams.delete('from'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); return gdCodeValid(code) ? {code, from} : {bad: true}; }catch(e){ return null; } })();
+let DUEL = null; // {host, code, from, net, state, t0, timer, me, peer}
+function duelTransport(code){ return CoopM && sbClient && navigator.onLine !== false ? CoopM.supabaseTransport(sbClient, 'duel-' + code, {clean: netClean}) : null; }
+// your code, the same one for a day: a link sent this morning still finds you
+function duelMyCode(){ let o = null; try{ o = JSON.parse(localStorage.getItem(DUEL_KEY) || 'null'); }catch(e){} if(!(o && gdCodeValid(o.code) && Date.now() - o.at < 864e5)){ o = {code: CoopM.newRoomCode(), at: Date.now()}; try{ localStorage.setItem(DUEL_KEY, JSON.stringify(o)); }catch(e){} } return o.code; }
+function duelName(){ return String((myProfile && myProfile.name) || TX('ui.multi1-guest')).slice(0, 24); }
+function duelUrl(code){ const u = new URL(/^https?:/.test(location.protocol) && !BW.packed ? location.origin + location.pathname : DUEL_LIVE_URL); u.searchParams.set('duel', code); if(myProfile && myProfile.name) u.searchParams.set('from', duelName()); return u.href; }
+function duelDeckOk(deck, leader){ return deckTotal(publicDeck(deck)) === DECK_SIZE && !liveDeckErrors(deck, leader).length; }
+function duelMe(){ const leader = matchLeaderId() || null, deck = publicDeck(myDeckCounts), own = loadTutorialDone() && duelDeckOk(deck, leader); return {name: duelName(), deck: own ? deck : {}, leader: own ? leader : null, character: myCharacterId, lent: !own, who: castleMyCast()}; }
+function duelLentDeck(seed){ const defs = gdDefs(); for(let i = 0; i < 40; i++){ let d = null; try{ d = Ghosts.generateGhostDeck(defs, 1, (seed + i * 7919) >>> 0); }catch(e){} if(d && duelDeckOk(d, null)) return d; } return publicDeck(myDeckCounts); }
+function duelStop(){ const D = DUEL; if(!D) return; clearInterval(D.timer); if(D.net){ if(D.host && D.state === 'wait') try{ D.net.send({t:'gone', from: D.me}); }catch(e){} try{ D.net.close(); }catch(e){} } DUEL = null; document.querySelectorAll('.m1-duel').forEach(x=> x.remove()); }
+function duelOpen(o){ // {code, from} joins; nothing: asks
+  o = o || {}; if(!CoopM) return; if(matchState && !matchState.over){ showToast(TX('ui.multi1-in-fight'), 'warn'); return; } duelStop();
+  DUEL = {host: !o.code, code: o.code || duelMyCode(), from: o.from || '', net: null, state: o.code && !o.go ? 'ask' : 'wait', t0: Date.now(), me: 'd' + gdLocalPeerId(), peer: null, timer: null};
+  if(DUEL.state === 'wait') duelListen(); duelRender(); }
+async function duelListen(){
+  const D = DUEL; if(!D) return; D.state = 'wait'; D.t0 = Date.now(); gdDefs();
+  for(let i = 0; i < 75 && !sbClient && !BW.packed && BW.server; i++){ await new Promise(r=> setTimeout(r, 200)); if(DUEL !== D) return; } // a guest's database library comes after the first screen (OPT18)
+  D.net = duelTransport(D.code); if(!D.net){ D.state = navigator.onLine === false ? 'offline' : 'noserver'; return duelRender(); }
+  D.net.onMessage(msg=>{ if(DUEL === D) duelMsg(msg); }); if(D.net.onStatus) D.net.onStatus(()=>{ if(DUEL === D && D.state !== 'go'){ D.state = 'offline'; duelRender(); } });
+  const beat = ()=>{ if(DUEL !== D) return; if(D.state === 'wait' || D.state === 'slow'){ if(!D.host) D.net.send({t:'hi', from: D.me, peer: duelMe(), hash: GD.defsHash}); if(!D.host && D.state === 'wait' && Date.now() - D.t0 > DUEL_SLOW_MS){ D.state = 'slow'; duelRender(); } } };
+  beat(); clearInterval(D.timer); D.timer = setInterval(beat, DUEL_HI_MS); duelRender();
+}
+function duelMsg(msg){
+  const D = DUEL; if(!D || !msg || !msg.from || msg.from === D.me) return;
+  if(D.host && msg.t === 'hi'){
+    if(D.peer){ D.net.send(msg.from === D.peer ? D.answer : {t:'no', from: D.me, to: msg.from, why:'taken'}); return; }
+    if(msg.hash !== GD.defsHash){ D.net.send({t:'no', from: D.me, to: msg.from, why:'version'}); D.state = 'version'; return duelRender(); }
+    const p = msg.peer && typeof msg.peer === 'object' ? msg.peer : {}, me = duelMe(), lent = !!(p.lent || me.lent || !duelDeckOk(p.deck || {}, p.leader || null)), seed = (Math.random() * 1e9) >>> 0;
+    const you = {who: p.who, name: String(p.name || TX('ui.multi1-guest')).slice(0, 24), deck: lent ? duelLentDeck(seed) : p.deck, leader: lent ? null : p.leader || null, character: Object.prototype.hasOwnProperty.call(CHARACTER_DEFS, p.character) ? p.character : 'castle'};
+    const mine = {who: me.who, name: me.name, deck: lent ? duelLentDeck(seed + 1e6) : me.deck, leader: lent ? null : me.leader, character: me.character};
+    D.peer = msg.from; D.answer = {t:'go', from: D.me, to: msg.from, id: 'link-' + D.code + '-' + seed.toString(36), hash: GD.defsHash, lent, host: mine, you};
+    D.net.send(D.answer); return duelStart(D, D.answer.id, mine, you, lent); }
+  if(!D.host && msg.to === D.me){
+    if(msg.t === 'no'){ D.state = msg.why === 'version' ? 'version' : 'taken'; return duelRender(); }
+    if(msg.t === 'go' && msg.host && msg.you && /^link-[A-Z0-9]{4,6}-[a-z0-9]{1,9}$/.test(msg.id) && D.state !== 'go') return duelStart(D, msg.id, msg.you, msg.host, !!msg.lent); }
+  if(!D.host && msg.t === 'gone' && D.state !== 'go'){ D.state = 'slow'; duelRender(); }
+}
+// both are here: a beat to see it, then the live match. The host's channel stays open a little longer and repeats its answer if the friend missed it.
+function duelStart(D, id, me, foe, lent){
+  D.state = 'go'; D.foe = String(foe.name || '').slice(0, 24) || TX('ui.multi1-guest'); D.lent = lent; D.who = Object.prototype.hasOwnProperty.call(CASTLE_CAST, foe.who) ? foe.who : 'courier'; duelRender(); try{ SoundKit.unlockChime ? SoundKit.unlockChime() : SoundKit.buffUp(); }catch(e){}
+  setTimeout(()=>{ if(DUEL !== D) return; clearInterval(D.timer); const net = D.net; if(D.host) setTimeout(()=>{ try{ net.close(); }catch(e){} }, 20000); else try{ net.close(); }catch(e){}
+    if(D.host) net.onMessage(msg=>{ if(DUEL !== D && msg && msg.t === 'hi' && msg.from === D.peer) net.send(D.answer); });
+    DUEL = null; document.querySelectorAll('.m1-duel').forEach(x=> x.remove());
+    if(matchState) endMatch({keepResume: true}); const sp = document.getElementById('splashScreen'); if(sp && !sp.hidden){ sp.hidden = true; duelStart.splash = true; }
+    try{ document.querySelectorAll('#factionScreen, .faction-screen').forEach(x=>{ x.hidden = true; }); }catch(e){}
+    standardMatchActive = true; _stdDefsCache = null; duelStart.on = true;
+    startLiveRankedMatch({standard: true, friendly: true, battleMode: Registry.defaultBattleMode(), matchId: id, role: D.host ? 'host' : 'peer', mySeat: D.host ? 1 : 2, oppId: null, oppRating: 1500, oppName: D.foe,
+      myDeck: me.deck, myCharacter: me.character, oppDeck: foe.deck || {}, oppCharacter: foe.character, oppLeader: foe.leader || null, duel: {code: D.code, host: D.host, from: D.foe}}); if(!matchState) return; switchTab('play'); // after the fight is there: the tutorial's gate lets a fight by link through
+    if(lent) showToast(TX('ui.multi1-lent'), 'ok');
+  }, 1100);
+}
+function duelAgain(d){ duelOpen(d.host ? {} : {code: d.code, from: d.from, go: true}); }
+function duelAfter(){ if(!duelStart.on) return; duelStart.on = false; if(!loadTutorialDone()) switchTab('home'); if(duelStart.splash && !DUEL){ duelStart.splash = false; if(!(myProfile && myProfile.name)) showLoginScreen(); } } // a newcomer's front screen waits behind the fight
+function duelRender(){
+  const D = DUEL; if(!D) return; let w = document.querySelector('.m1-duel'); if(!w){ w = document.createElement('div'); w.className = 'm1-duel'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); document.body.appendChild(w); }
+  const castle = (who, name, cls)=> `<div class="m1-duel-side ${cls}"><span class="m1-duel-castle"><img src="${(CHARACTER_DEFS[cls === 'is-me' ? myCharacterId : 'castle'] || CHARACTER_DEFS.castle).art}" alt=""></span>${who ? `<img class="m1-duel-who" src="${castleCastSrc(who)}" alt="">` : ''}<b translate="no">${escapeHtml(name)}</b></div>`;
+  const says = {ask: '', wait: TX(D.host ? 'ui.multi1-waiting' : 'ui.multi1-joining'), slow: TX('ui.multi1-slow'), go: TX('ui.multi1-found'), taken: TX('ui.multi1-taken'), version: TX('ui.multi1-version'), offline: TX('ui.dq-offline'), noserver: TX('ui.dq-noserver')}[D.state];
+  const title = D.host ? TX('ui.multi1-friend') : D.from ? TX('ui.multi1-asks', {name: D.from}) : TX('ui.multi1-asks-anon'), bad = ['taken', 'version', 'offline', 'noserver'].includes(D.state), foe = D.state === 'go' ? D.foe : D.from || '?';
+  w.setAttribute('aria-label', title); w.dataset.state = D.state;
+  w.innerHTML = `<div class="m1-duel-back" data-duel="x"></div><div class="panel m1-duel-box"><button type="button" class="pl2-coop-x" data-duel="x" aria-label="${escapeAttr(_t('Close'))}">✕</button><h3>${escapeHtml(title)}</h3>
+    <div class="m1-duel-field">${castle(castleMyCast(), duelName(), 'is-me')}<span class="m1-duel-mid" aria-hidden="true">${D.state === 'go' ? '⚔️' : '<i></i><i></i><i></i>'}</span>${castle(D.state === 'go' ? D.who : '', foe, D.state === 'go' ? 'is-here' : 'is-away')}</div>
+    ${says ? `<p class="m1-duel-say${bad ? ' is-bad' : ''}" role="status">${escapeHtml(says)}</p>` : ''}
+    ${D.state === 'ask' ? `<button type="button" class="btn primary big" data-duel="fight">⚔️ ${escapeHtml(_t('Fight'))}</button>${hasPlayedBefore() ? '' : `<ol class="m1-duel-how"><li>${escapeHtml(TX('ui.multi1-how-1'))}</li><li>${escapeHtml(TX('ui.multi1-how-2'))}</li><li>${escapeHtml(TX('ui.multi1-how-3'))}</li></ol>`}`
+      : D.host && !bad && D.state !== 'go' ? `<button type="button" class="btn primary big" data-duel="send">🔗 ${escapeHtml(TX('ui.multi1-send'))}</button><div class="m1-duel-code" aria-label="${escapeAttr(TX('ui.multi1-code', {code: D.code}))}" translate="no">${[...D.code].map(c=> `<span>${c}</span>`).join('')}</div>
+        <form class="m1-duel-join"><input class="gd-code-in" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${escapeAttr(TX('ui.multi1-have'))}" aria-label="${escapeAttr(TX('ui.multi1-have'))}"><button type="submit" class="btn">${escapeHtml(TX('ui.ar3-join'))}</button></form>`
+      : bad ? `<button type="button" class="btn primary" data-duel="${D.state === 'version' ? 'reload' : 'retry'}">${escapeHtml(D.state === 'version' ? _t('Reload') : _t('Try again'))}</button>` : ''}
+    ${D.state === 'go' ? '' : `<p class="m1-duel-fine">${escapeHtml(TX('ui.multi1-fine'))}</p>`}</div>`;
+  setTimeout(()=>{ const f = w.querySelector('.btn.primary'); if(f && w.isConnected) f.focus({preventScroll: true}); }, 60);
+  const form = w.querySelector('form'); if(form) form.onsubmit = e=>{ e.preventDefault(); const c = gdCodeClean(form.querySelector('input').value); if(!gdCodeValid(c) || c === D.code){ showToast(TX('ui.up1-code-bad'), 'warn'); return; } duelOpen({code: c, go: true}); };
+}
+async function duelShare(){ const D = DUEL; if(!D) return; const url = duelUrl(D.code), text = TX('ui.multi1-share');
+  if(navigator.share && matchMedia('(pointer: coarse)').matches){ try{ await navigator.share({title: 'Bramblewood Arena', text, url}); return; }catch(e){ if(e && e.name === 'AbortError') return; } }
+  bwCopy(url, TX('ui.multi1-copied')); }
+document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('[data-duel]'); if(!b) return; const k = b.dataset.duel;
+  if(k === 'open') return duelOpen(); if(!DUEL) return; if(k === 'x') return duelStop(); if(k === 'send') return duelShare(); if(k === 'reload') return location.reload();
+  if(k === 'fight' || k === 'retry'){ duelListen(); duelRender(); } });
+window.addEventListener('pagehide', ()=>{ const m = matchState; if(m && m.duel && !m.over) try{ liveMatchSub.send({type:'broadcast', event:'abandon', payload:{}}); }catch(e){} }); // a closed page tells the friend
+document.addEventListener('visibilitychange', ()=>{ const m = matchState; if(!document.hidden && m && m.mode === 'liveRanked' && m.liveRole === 'peer' && !m.over) p3SendLook(liveMatchSub, false); }); // back from another app: the host sends the board again
+if(duelAsked) setTimeout(()=>{ if(duelAsked.bad) showToast(TX('ui.multi1-badlink'), 'warn'); else duelOpen(duelAsked); }, 0);
+// MULTI1:END
 
 /* ---- Voice barks (2026-10-16, user: "Okay to samples. Add more samples to our heroic and above cards." and "I like the animal
    crossing style babble."; the proposal in docs/field-effects-and-map-gaps-2026-10-15.md §5) ----
