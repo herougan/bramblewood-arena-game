@@ -1,0 +1,426 @@
+{
+ "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+ "generated": "2027-01-02T10:23:45.621Z",
+ "fingerprint": "2e572d09c010",
+ "map": {
+  "id": "mdv",
+  "num": 29,
+  "name": "Death Valley"
+ },
+ "level": 1,
+ "pool": [
+  "ashwing-ptarmigan",
+  "bramblewood-macaque",
+  "caustic-scorpion",
+  "dromedary",
+  "ember-jackal",
+  "fennec-fox",
+  "moonlit-assassin-bug",
+  "pale-oryx",
+  "porcupine-roller",
+  "quill-volley",
+  "ravenous-wolverine",
+  "swarm-matriarch",
+  "tarantula-hawk",
+  "thorny-devil"
+ ],
+ "poolNames": [
+  "Rock Ptarmigan",
+  "Bramblewood Macaque",
+  "Scorpion",
+  "Dromedary",
+  "Ember Jackal",
+  "Fennec Fox",
+  "Moonlit Assassin Bug",
+  "Oryx",
+  "Porcupine Roller",
+  "Quill Volley",
+  "Wolverine",
+  "Swarm Matriarch",
+  "Tarantula Hawk",
+  "Thorny Devil"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "anchor": null,
+  "anchorMin": 0
+ },
+ "settings": {
+  "seed": "bpro2",
+  "budget": 6000,
+  "finalGames": 24,
+  "roadWeight": 0,
+  "mode": "map-true"
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:67-1",
+   "label": "vs 67-1 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:67-2",
+   "label": "vs 67-2 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:67-3",
+   "label": "vs 67-3 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:67-4",
+   "label": "vs 67-4 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:67-5",
+   "label": "vs 67-5 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:67-6",
+   "label": "vs 67-6 miniboss's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:67-7",
+   "label": "vs 67-7 miniboss's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 67-1's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:road29",
+   "label": "vs reference deck (Map 29) under 67-2's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 67-3's field",
+   "weight": 0.1
+  }
+ ],
+ "focuses": [
+  {
+   "id": "big",
+   "label": "big (1+ Lumber cards)",
+   "cards": [
+    "ashwing-ptarmigan",
+    "caustic-scorpion",
+    "dromedary",
+    "ember-jackal",
+    "fennec-fox",
+    "moonlit-assassin-bug",
+    "pale-oryx",
+    "quill-volley",
+    "ravenous-wolverine",
+    "swarm-matriarch",
+    "tarantula-hawk",
+    "thorny-devil"
+   ],
+   "need": 8
+  },
+  {
+   "id": "open",
+   "label": "open (the strongest deck)",
+   "cards": null,
+   "need": 0
+  }
+ ],
+ "searches": [
+  {
+   "focus": "big",
+   "steps": 11,
+   "moves": 4,
+   "games": 3060,
+   "apartFromEarlier": null
+  },
+  {
+   "focus": "open",
+   "steps": 11,
+   "moves": 4,
+   "games": 3140,
+   "apartFromEarlier": 10
+  }
+ ],
+ "apart": 6,
+ "seconds": 223,
+ "games": 6520,
+ "decks": [
+  {
+   "focus": "big",
+   "labels": [
+    "big (13 copies at 1 Lumber, average 0.7)"
+   ],
+   "deck": {
+    "bramblewood-macaque": 3,
+    "ember-jackal": 3,
+    "fennec-fox": 4,
+    "moonlit-assassin-bug": 3,
+    "porcupine-roller": 4,
+    "swarm-matriarch": 3
+   },
+   "cards": [
+    {
+     "id": "fennec-fox",
+     "name": "Fennec Fox",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "porcupine-roller",
+     "name": "Porcupine Roller",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "bramblewood-macaque",
+     "name": "Bramblewood Macaque",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "ember-jackal",
+     "name": "Ember Jackal",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "moonlit-assassin-bug",
+     "name": "Moonlit Assassin Bug",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "swarm-matriarch",
+     "name": "Swarm Matriarch",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.6875,
+   "ci": [
+    0.6367,
+    0.7383
+   ],
+   "avgLumber": 0.65,
+   "avgWait": 0.65,
+   "curve": {
+    "0": 7,
+    "1": 13
+   },
+   "resourceMakers": 0,
+   "families": [],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:67-1",
+     "label": "vs 67-1 skirmish's deck",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:67-2",
+     "label": "vs 67-2 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:67-3",
+     "label": "vs 67-3 elite's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:67-4",
+     "label": "vs 67-4 elite's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:67-5",
+     "label": "vs 67-5 elite's deck",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:67-6",
+     "label": "vs 67-6 miniboss's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:67-7",
+     "label": "vs 67-7 miniboss's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 67-1's field",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road29",
+     "label": "vs reference deck (Map 29) under 67-2's field",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 67-3's field",
+     "p": 0.7917,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 10
+  },
+  {
+   "focus": "open",
+   "labels": [
+    "big (13 copies at 1 Lumber, average 0.7)"
+   ],
+   "deck": {
+    "ashwing-ptarmigan": 3,
+    "bramblewood-macaque": 3,
+    "moonlit-assassin-bug": 3,
+    "porcupine-roller": 4,
+    "ravenous-wolverine": 3,
+    "tarantula-hawk": 4
+   },
+   "cards": [
+    {
+     "id": "porcupine-roller",
+     "name": "Porcupine Roller",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "tarantula-hawk",
+     "name": "Tarantula Hawk",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "ashwing-ptarmigan",
+     "name": "Rock Ptarmigan",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "bramblewood-macaque",
+     "name": "Bramblewood Macaque",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "moonlit-assassin-bug",
+     "name": "Moonlit Assassin Bug",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "ravenous-wolverine",
+     "name": "Wolverine",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.6375,
+   "ci": [
+    0.5858,
+    0.6892
+   ],
+   "avgLumber": 0.65,
+   "avgWait": 0.5,
+   "curve": {
+    "0": 7,
+    "1": 13
+   },
+   "resourceMakers": 0,
+   "families": [],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:67-1",
+     "label": "vs 67-1 skirmish's deck",
+     "p": 0.3333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:67-2",
+     "label": "vs 67-2 skirmish's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:67-3",
+     "label": "vs 67-3 elite's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:67-4",
+     "label": "vs 67-4 elite's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:67-5",
+     "label": "vs 67-5 elite's deck",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:67-6",
+     "label": "vs 67-6 miniboss's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:67-7",
+     "label": "vs 67-7 miniboss's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 67-1's field",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road29",
+     "label": "vs reference deck (Map 29) under 67-2's field",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 67-3's field",
+     "p": 0.9167,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 0
+  }
+ ],
+ "reproduce": "node tools/bench/bench.js deck --map mdv --pool ashwing-ptarmigan,bramblewood-macaque,caustic-scorpion,dromedary,ember-jackal,fennec-fox,moonlit-assassin-bug,pale-oryx,porcupine-roller,quill-volley,ravenous-wolverine,swarm-matriarch,tarantula-hawk,thorny-devil --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,open --level 1 --mode map-true"
+}
