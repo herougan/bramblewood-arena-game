@@ -1,0 +1,231 @@
+{
+ "tool": "tools/opt/wpro_2026_11_02.js",
+ "generated": "2027-01-02T11:44:52.710Z",
+ "map": {
+  "id": "mbs",
+  "num": 27,
+  "name": "The Border Skirmish"
+ },
+ "level": 1,
+ "pool": [
+  "armored-mastiff",
+  "beetle-battering-ram",
+  "cape-buffalo-bulwark",
+  "dhole-runner",
+  "golden-pheasant",
+  "goose-sentry",
+  "rockslide-ram",
+  "squires-mount",
+  "trebuchet-crew",
+  "ur-elk",
+  "war-hound",
+  "warren-scout",
+  "woodpecker-sapper"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "noBaby": true
+ },
+ "settings": {
+  "seed": "wpro|mbs",
+  "budget": 1600,
+  "finalGames": 24,
+  "apart": 6
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:65-1",
+   "label": "vs 65-1 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:65-2",
+   "label": "vs 65-2 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:65-3",
+   "label": "vs 65-3 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:65-4",
+   "label": "vs 65-4 elite's deck"
+  },
+  {
+   "key": "mirror|fight:65-5",
+   "label": "vs 65-5 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:65-6",
+   "label": "vs 65-6 elite's deck"
+  },
+  {
+   "key": "mirror|fight:65-7",
+   "label": "vs 65-7 miniboss's deck"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 65-1's field"
+  },
+  {
+   "key": "mirror|ref:road27",
+   "label": "vs reference deck (Map 27) under 65-2's field"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 65-3's field"
+  }
+ ],
+ "steps": 4,
+ "moves": 2,
+ "games": 2000,
+ "seconds": 81,
+ "weak": [
+  {
+   "deck": {
+    "armored-mastiff": 4,
+    "beetle-battering-ram": 1,
+    "cape-buffalo-bulwark": 3,
+    "dhole-runner": 4,
+    "rockslide-ram": 4,
+    "trebuchet-crew": 4
+   },
+   "score": 0.125,
+   "ci": [
+    0.0853,
+    0.1647
+   ],
+   "vsRef": 0,
+   "refWins": 1,
+   "labels": [
+    "big (20 copies at 1+ Lumber, average 1.8)"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:65-1",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:65-2",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:65-3",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:65-4",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:65-5",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:65-6",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:65-7",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road27",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0,
+     "n": 24
+    }
+   ]
+  }
+ ],
+ "strong": {
+  "id": "27-BPRO-1",
+  "deck": {
+   "beetle-battering-ram": 2,
+   "dhole-runner": 4,
+   "golden-pheasant": 3,
+   "rockslide-ram": 4,
+   "warren-scout": 3,
+   "woodpecker-sapper": 4
+  },
+  "score": 0.6292,
+  "ci": [
+   0.5735,
+   0.6849
+  ],
+  "vsRef": 0.4167,
+  "refWins": 0.5833,
+  "labels": [
+   "big (17 copies at 1+ Lumber, average 1.1)",
+   "bleed x6"
+  ],
+  "perOpponent": [
+   {
+    "entry": "mirror|fight:65-1",
+    "p": 0.7083,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:65-2",
+    "p": 0.875,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:65-3",
+    "p": 0.7083,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:65-4",
+    "p": 0.75,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:65-5",
+    "p": 0.5833,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:65-6",
+    "p": 0.8333,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:65-7",
+    "p": 0.5833,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:starter",
+    "p": 0.6667,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:road27",
+    "p": 0.1667,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:expected",
+    "p": 0.4167,
+    "n": 24
+   }
+  ]
+ }
+}

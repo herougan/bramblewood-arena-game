@@ -1,0 +1,312 @@
+{
+ "tool": "tools/opt/wpro_2026_11_02.js",
+ "generated": "2027-01-02T11:41:57.900Z",
+ "map": {
+  "id": "msr",
+  "num": 25,
+  "name": "Storm Reef"
+ },
+ "level": 1,
+ "pool": [
+  "bloodscent-shark",
+  "coral-current-eel",
+  "coral-reef-shark",
+  "electric-ray",
+  "goblin-shark",
+  "great-barracuda",
+  "hammerhead-shark",
+  "humpback-elder",
+  "leopard-seal",
+  "narwhal-lancer",
+  "reef-manta-glider",
+  "reef-shark",
+  "sea-turtle-elder",
+  "sperm-whale-elder",
+  "voltaic-eel",
+  "whale-shark"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "noBaby": true
+ },
+ "settings": {
+  "seed": "wpro|msr",
+  "budget": 1600,
+  "finalGames": 24,
+  "apart": 6
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:63-1",
+   "label": "vs 63-1 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:63-2",
+   "label": "vs 63-2 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:63-3",
+   "label": "vs 63-3 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:63-4",
+   "label": "vs 63-4 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:63-5",
+   "label": "vs 63-5 elite's deck"
+  },
+  {
+   "key": "mirror|fight:63-6",
+   "label": "vs 63-6 elite's deck"
+  },
+  {
+   "key": "mirror|fight:63-7",
+   "label": "vs 63-7 boss's deck"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 63-1's field"
+  },
+  {
+   "key": "mirror|ref:road25",
+   "label": "vs reference deck (Map 25) under 63-2's field"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 63-3's field"
+  }
+ ],
+ "steps": 5,
+ "moves": 2,
+ "games": 2440,
+ "seconds": 66,
+ "weak": [
+  {
+   "deck": {
+    "bloodscent-shark": 3,
+    "coral-reef-shark": 2,
+    "electric-ray": 4,
+    "humpback-elder": 4,
+    "sea-turtle-elder": 4,
+    "whale-shark": 3
+   },
+   "score": 0.1083,
+   "ci": [
+    0.07,
+    0.1467
+   ],
+   "vsRef": 0.0833,
+   "refWins": 0.9167,
+   "labels": [
+    "big (13 copies at 2+ Lumber, average 1.9)",
+    "tide x17",
+    "rally x8"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:63-1",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-2",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-3",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-4",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-5",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-6",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-7",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road25",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.2083,
+     "n": 24
+    }
+   ]
+  },
+  {
+   "deck": {
+    "bloodscent-shark": 4,
+    "coral-current-eel": 2,
+    "electric-ray": 4,
+    "goblin-shark": 3,
+    "sea-turtle-elder": 4,
+    "whale-shark": 3
+   },
+   "score": 0.175,
+   "ci": [
+    0.1294,
+    0.2206
+   ],
+   "vsRef": 0.0556,
+   "refWins": 0.9444,
+   "labels": [
+    "big (11 copies at 2+ Lumber, average 1.6)",
+    "tide x13",
+    "armor x7"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:63-1",
+     "p": 0.25,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-2",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-3",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-4",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-5",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-6",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-7",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road25",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.1667,
+     "n": 24
+    }
+   ]
+  }
+ ],
+ "strong": {
+  "id": "25-BPRO-1",
+  "deck": {
+   "coral-current-eel": 3,
+   "electric-ray": 4,
+   "great-barracuda": 3,
+   "hammerhead-shark": 4,
+   "leopard-seal": 3,
+   "whale-shark": 3
+  },
+  "score": 0.5583,
+  "ci": [
+   0.4984,
+   0.6183
+  ],
+  "vsRef": 0.4028,
+  "refWins": 0.5972,
+  "labels": [
+   "big (4 copies at 2+ Lumber, average 1.2)",
+   "swarm (16 copies at 1 Lumber)",
+   "tide x17",
+   "ranged x7"
+  ],
+  "perOpponent": [
+   {
+    "entry": "mirror|fight:63-1",
+    "p": 0.5833,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:63-2",
+    "p": 0.7083,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:63-3",
+    "p": 0.6667,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:63-4",
+    "p": 0.7083,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:63-5",
+    "p": 0.4583,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:63-6",
+    "p": 0.7083,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:63-7",
+    "p": 0.5417,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:starter",
+    "p": 0.5,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:road25",
+    "p": 0.2083,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:expected",
+    "p": 0.5,
+    "n": 24
+   }
+  ]
+ }
+}

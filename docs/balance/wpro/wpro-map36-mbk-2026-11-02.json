@@ -1,0 +1,307 @@
+{
+ "tool": "tools/opt/wpro_2026_11_02.js",
+ "generated": "2027-01-02T11:58:26.738Z",
+ "map": {
+  "id": "mbk",
+  "num": 36,
+  "name": "The Broken Siege"
+ },
+ "level": 1,
+ "pool": [
+  "anvilwhisker-otter",
+  "badger-sapper",
+  "beetle-battering-ram",
+  "chilli-parrot",
+  "cinder-hornet",
+  "dynamite-packrat",
+  "hollow-belly-rat",
+  "marsh-gas-toad",
+  "mouse-sapper",
+  "stag-beetle",
+  "termite-mound",
+  "whip-spider",
+  "woodpecker-finch"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "noBaby": true
+ },
+ "settings": {
+  "seed": "wpro|mbk",
+  "budget": 1600,
+  "finalGames": 24,
+  "apart": 6
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:71-1",
+   "label": "vs 71-1 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:71-2",
+   "label": "vs 71-2 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:71-3",
+   "label": "vs 71-3 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:71-4",
+   "label": "vs 71-4 elite's deck"
+  },
+  {
+   "key": "mirror|fight:71-5",
+   "label": "vs 71-5 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:71-6",
+   "label": "vs 71-6 elite's deck"
+  },
+  {
+   "key": "mirror|fight:71-7",
+   "label": "vs 71-7 miniboss's deck"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 71-1's field"
+  },
+  {
+   "key": "mirror|ref:road36",
+   "label": "vs reference deck (Map 36) under 71-2's field"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 71-3's field"
+  }
+ ],
+ "steps": 5,
+ "moves": 4,
+ "games": 2400,
+ "seconds": 89,
+ "weak": [
+  {
+   "deck": {
+    "anvilwhisker-otter": 4,
+    "badger-sapper": 4,
+    "cinder-hornet": 4,
+    "dynamite-packrat": 2,
+    "hollow-belly-rat": 3,
+    "stag-beetle": 3
+   },
+   "score": 0.1542,
+   "ci": [
+    0.1102,
+    0.1981
+   ],
+   "vsRef": 0.125,
+   "refWins": 0.875,
+   "labels": [
+    "big (18 copies at 1+ Lumber, average 1.5)",
+    "economy (4 resource makers)",
+    "siege x9"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:71-1",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-2",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-3",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-4",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-5",
+     "p": 0.25,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-6",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-7",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road36",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.125,
+     "n": 24
+    }
+   ]
+  },
+  {
+   "deck": {
+    "anvilwhisker-otter": 4,
+    "badger-sapper": 4,
+    "beetle-battering-ram": 2,
+    "cinder-hornet": 4,
+    "stag-beetle": 2,
+    "termite-mound": 4
+   },
+   "score": 0.2708,
+   "ci": [
+    0.2179,
+    0.3238
+   ],
+   "vsRef": 0.2083,
+   "refWins": 0.7917,
+   "labels": [
+    "big (20 copies at 1+ Lumber, average 1.6)",
+    "economy (4 resource makers)",
+    "armor x6"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:71-1",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-2",
+     "p": 0.25,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-3",
+     "p": 0.4583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-4",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-5",
+     "p": 0.4583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-6",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-7",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.3333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road36",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.2917,
+     "n": 24
+    }
+   ]
+  }
+ ],
+ "strong": {
+  "id": "36-BPRO-1",
+  "deck": {
+   "cinder-hornet": 2,
+   "hollow-belly-rat": 4,
+   "marsh-gas-toad": 4,
+   "mouse-sapper": 3,
+   "whip-spider": 4,
+   "woodpecker-finch": 3
+  },
+  "score": 0.5708,
+  "ci": [
+   0.513,
+   0.6286
+  ],
+  "vsRef": 0.6389,
+  "refWins": 0.3611,
+  "labels": [
+   "big (20 copies at 1+ Lumber, average 1.1)",
+   "siege x11"
+  ],
+  "perOpponent": [
+   {
+    "entry": "mirror|fight:71-1",
+    "p": 0.4583,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:71-2",
+    "p": 0.625,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:71-3",
+    "p": 0.5833,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:71-4",
+    "p": 0.8333,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:71-5",
+    "p": 0.5,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:71-6",
+    "p": 0.375,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:71-7",
+    "p": 0.4167,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:starter",
+    "p": 1,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:road36",
+    "p": 0.4167,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:expected",
+    "p": 0.5,
+    "n": 24
+   }
+  ]
+ }
+}

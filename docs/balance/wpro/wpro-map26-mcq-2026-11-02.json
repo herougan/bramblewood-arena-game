@@ -1,0 +1,300 @@
+{
+ "tool": "tools/opt/wpro_2026_11_02.js",
+ "generated": "2027-01-02T11:43:31.852Z",
+ "map": {
+  "id": "mcq",
+  "num": 26,
+  "name": "Copper Quarry"
+ },
+ "level": 1,
+ "pool": [
+  "badger-sapper",
+  "badger-stonemason",
+  "gravel-mole",
+  "honey-badger-fury",
+  "horned-lizard",
+  "magpie-collector",
+  "marmot-stonecutter",
+  "ore-smelter-mole",
+  "pika-hoarder",
+  "prospector-mole",
+  "quarry-troll",
+  "tithe-collector"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "noBaby": true
+ },
+ "settings": {
+  "seed": "wpro|mcq",
+  "budget": 1600,
+  "finalGames": 24,
+  "apart": 6
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:64-1",
+   "label": "vs 64-1 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:64-2",
+   "label": "vs 64-2 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:64-3",
+   "label": "vs 64-3 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:64-4",
+   "label": "vs 64-4 elite's deck"
+  },
+  {
+   "key": "mirror|fight:64-5",
+   "label": "vs 64-5 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:64-6",
+   "label": "vs 64-6 elite's deck"
+  },
+  {
+   "key": "mirror|fight:64-7",
+   "label": "vs 64-7 miniboss's deck"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 64-1's field"
+  },
+  {
+   "key": "mirror|ref:road26",
+   "label": "vs reference deck (Map 26) under 64-2's field"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 64-3's field"
+  }
+ ],
+ "steps": 5,
+ "moves": 3,
+ "games": 2440,
+ "seconds": 94,
+ "weak": [
+  {
+   "deck": {
+    "badger-sapper": 3,
+    "horned-lizard": 4,
+    "magpie-collector": 4,
+    "ore-smelter-mole": 4,
+    "quarry-troll": 1,
+    "tithe-collector": 4
+   },
+   "score": 0.1083,
+   "ci": [
+    0.0727,
+    0.144
+   ],
+   "vsRef": 0.1389,
+   "refWins": 0.8611,
+   "labels": [
+    "big (16 copies at 1+ Lumber, average 0.9)"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:64-1",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-2",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-3",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-4",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-5",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-6",
+     "p": 0.25,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-7",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road26",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0,
+     "n": 24
+    }
+   ]
+  },
+  {
+   "deck": {
+    "honey-badger-fury": 4,
+    "horned-lizard": 4,
+    "ore-smelter-mole": 4,
+    "quarry-troll": 4,
+    "tithe-collector": 4
+   },
+   "score": 0.15,
+   "ci": [
+    0.1087,
+    0.1913
+   ],
+   "vsRef": 0.1667,
+   "refWins": 0.8333,
+   "labels": [
+    "big (16 copies at 1+ Lumber, average 0.8)"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:64-1",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-2",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-3",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-4",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-5",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-6",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-7",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road26",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.0833,
+     "n": 24
+    }
+   ]
+  }
+ ],
+ "strong": {
+  "id": "26-BPRO-1",
+  "deck": {
+   "gravel-mole": 3,
+   "honey-badger-fury": 4,
+   "horned-lizard": 4,
+   "magpie-collector": 4,
+   "marmot-stonecutter": 1,
+   "prospector-mole": 4
+  },
+  "score": 0.675,
+  "ci": [
+   0.6217,
+   0.7283
+  ],
+  "vsRef": 0.5833,
+  "refWins": 0.4167,
+  "labels": [
+   "big (16 copies at 1+ Lumber, average 0.8)"
+  ],
+  "perOpponent": [
+   {
+    "entry": "mirror|fight:64-1",
+    "p": 0.625,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:64-2",
+    "p": 0.7083,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:64-3",
+    "p": 0.75,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:64-4",
+    "p": 0.5,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:64-5",
+    "p": 0.875,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:64-6",
+    "p": 0.75,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:64-7",
+    "p": 0.7917,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:starter",
+    "p": 0.9167,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:road26",
+    "p": 0.1667,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:expected",
+    "p": 0.6667,
+    "n": 24
+   }
+  ]
+ }
+}

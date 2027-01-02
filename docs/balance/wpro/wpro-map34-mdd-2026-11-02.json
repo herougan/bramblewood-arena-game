@@ -1,0 +1,231 @@
+{
+ "tool": "tools/opt/wpro_2026_11_02.js",
+ "generated": "2027-01-02T11:54:51.001Z",
+ "map": {
+  "id": "mdd",
+  "num": 34,
+  "name": "The Jungle"
+ },
+ "level": 1,
+ "pool": [
+  "boar-rampager",
+  "goliath-birdeater",
+  "inkcoat-jaguar",
+  "kakapo",
+  "leaf-chameleon",
+  "mirrorhide-mutant",
+  "nightgrazer-tapir",
+  "poison-dart-frog",
+  "spectral-tarsier",
+  "tapir",
+  "trapdoor-spider",
+  "webspire-sentinel"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "noBaby": true
+ },
+ "settings": {
+  "seed": "wpro|mdd",
+  "budget": 1600,
+  "finalGames": 24,
+  "apart": 6
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:28-1",
+   "label": "vs 28-1 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:28-2",
+   "label": "vs 28-2 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:28-3",
+   "label": "vs 28-3 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:28-4",
+   "label": "vs 28-4 elite's deck"
+  },
+  {
+   "key": "mirror|fight:28-5",
+   "label": "vs 28-5 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:28-6",
+   "label": "vs 28-6 elite's deck"
+  },
+  {
+   "key": "mirror|fight:28-7",
+   "label": "vs 28-7 miniboss's deck"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 28-1's field"
+  },
+  {
+   "key": "mirror|ref:road34",
+   "label": "vs reference deck (Map 34) under 28-2's field"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 28-3's field"
+  }
+ ],
+ "steps": 5,
+ "moves": 2,
+ "games": 2120,
+ "seconds": 122,
+ "weak": [
+  {
+   "deck": {
+    "goliath-birdeater": 3,
+    "kakapo": 3,
+    "leaf-chameleon": 3,
+    "poison-dart-frog": 3,
+    "spectral-tarsier": 4,
+    "webspire-sentinel": 4
+   },
+   "score": 0.1375,
+   "ci": [
+    0.0969,
+    0.1781
+   ],
+   "vsRef": 0.1389,
+   "refWins": 0.8611,
+   "labels": [
+    "big (20 copies at 1+ Lumber, average 1.2)",
+    "night x10",
+    "evasion x7"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:28-1",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-2",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-3",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-4",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-5",
+     "p": 0.3333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-6",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-7",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road34",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.125,
+     "n": 24
+    }
+   ]
+  }
+ ],
+ "strong": {
+  "id": "34-BPRO-1",
+  "deck": {
+   "boar-rampager": 3,
+   "goliath-birdeater": 3,
+   "leaf-chameleon": 4,
+   "mirrorhide-mutant": 3,
+   "nightgrazer-tapir": 4,
+   "poison-dart-frog": 3
+  },
+  "score": 0.7667,
+  "ci": [
+   0.719,
+   0.8143
+  ],
+  "vsRef": 0.7361,
+  "refWins": 0.2639,
+  "labels": [
+   "big (17 copies at 1+ Lumber, average 0.8)"
+  ],
+  "perOpponent": [
+   {
+    "entry": "mirror|fight:28-1",
+    "p": 0.8333,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:28-2",
+    "p": 0.875,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:28-3",
+    "p": 0.8333,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:28-4",
+    "p": 0.75,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:28-5",
+    "p": 0.875,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:28-6",
+    "p": 0.5833,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:28-7",
+    "p": 0.7083,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:starter",
+    "p": 1,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:road34",
+    "p": 0.2917,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:expected",
+    "p": 0.9167,
+    "n": 24
+   }
+  ]
+ }
+}

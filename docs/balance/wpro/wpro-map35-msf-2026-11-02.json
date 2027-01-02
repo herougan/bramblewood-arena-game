@@ -1,0 +1,306 @@
+{
+ "tool": "tools/opt/wpro_2026_11_02.js",
+ "generated": "2027-01-02T11:56:57.260Z",
+ "map": {
+  "id": "msf",
+  "num": 35,
+  "name": "The Cenote"
+ },
+ "level": 1,
+ "pool": [
+  "aye-aye-prowler",
+  "bullet-ant-sentry",
+  "cave-swiftlet",
+  "chained-binturong",
+  "fruit-bat",
+  "fruit-bat-familiar",
+  "gloom-gibbon",
+  "hooded-pitohui",
+  "kinkajou-lurker",
+  "margay",
+  "mayfly-dancer",
+  "night-monkey-lookout",
+  "paper-wasp",
+  "slow-loris",
+  "strangler-fig-sapling"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "noBaby": true
+ },
+ "settings": {
+  "seed": "wpro|msf",
+  "budget": 1600,
+  "finalGames": 24,
+  "apart": 6
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:29-1",
+   "label": "vs 29-1 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:29-2",
+   "label": "vs 29-2 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:29-3",
+   "label": "vs 29-3 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:29-4",
+   "label": "vs 29-4 elite's deck"
+  },
+  {
+   "key": "mirror|fight:29-5",
+   "label": "vs 29-5 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:29-6",
+   "label": "vs 29-6 elite's deck"
+  },
+  {
+   "key": "mirror|fight:29-7",
+   "label": "vs 29-7 boss's deck"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 29-1's field"
+  },
+  {
+   "key": "mirror|ref:road35",
+   "label": "vs reference deck (Map 35) under 29-2's field"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 29-3's field"
+  }
+ ],
+ "steps": 5,
+ "moves": 3,
+ "games": 2320,
+ "seconds": 126,
+ "weak": [
+  {
+   "deck": {
+    "bullet-ant-sentry": 3,
+    "fruit-bat": 4,
+    "fruit-bat-familiar": 4,
+    "margay": 3,
+    "mayfly-dancer": 4,
+    "paper-wasp": 2
+   },
+   "score": 0.1375,
+   "ci": [
+    0.097,
+    0.178
+   ],
+   "vsRef": 0.1806,
+   "refWins": 0.8194,
+   "labels": [
+    "big (16 copies at 1+ Lumber, average 0.9)"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:29-1",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-2",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-3",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-4",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-5",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-6",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-7",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.4583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road35",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.0833,
+     "n": 24
+    }
+   ]
+  },
+  {
+   "deck": {
+    "aye-aye-prowler": 3,
+    "fruit-bat-familiar": 4,
+    "kinkajou-lurker": 4,
+    "margay": 3,
+    "mayfly-dancer": 4,
+    "paper-wasp": 2
+   },
+   "score": 0.2542,
+   "ci": [
+    0.205,
+    0.3034
+   ],
+   "vsRef": 0.2917,
+   "refWins": 0.7083,
+   "labels": [
+    "big (20 copies at 1+ Lumber, average 1.1)"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:29-1",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-2",
+     "p": 0.25,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-3",
+     "p": 0.25,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-4",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-5",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-6",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-7",
+     "p": 0.25,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road35",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.0833,
+     "n": 24
+    }
+   ]
+  }
+ ],
+ "strong": {
+  "id": "35-BPRO-1",
+  "deck": {
+   "cave-swiftlet": 4,
+   "hooded-pitohui": 3,
+   "mayfly-dancer": 1,
+   "night-monkey-lookout": 4,
+   "paper-wasp": 4,
+   "strangler-fig-sapling": 4
+  },
+  "score": 0.85,
+  "ci": [
+   0.8083,
+   0.8917
+  ],
+  "vsRef": 0.8472,
+  "refWins": 0.1528,
+  "labels": [
+   "big (9 copies at 1+ Lumber, average 0.5)",
+   "economy (4 resource makers)",
+   "flying x8"
+  ],
+  "perOpponent": [
+   {
+    "entry": "mirror|fight:29-1",
+    "p": 0.7917,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:29-2",
+    "p": 0.9167,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:29-3",
+    "p": 0.9583,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:29-4",
+    "p": 0.8333,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:29-5",
+    "p": 0.7917,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:29-6",
+    "p": 0.9583,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:29-7",
+    "p": 0.7083,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:starter",
+    "p": 1,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:road35",
+    "p": 0.5417,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:expected",
+    "p": 1,
+    "n": 24
+   }
+  ]
+ }
+}

@@ -59019,7 +59019,42 @@
     "DECK1: 4 focused decks (22-PRO-1 swarm, 22-PRO-2 open, 22-PRO-3 big, 22-PRO-4 family:tide); the previous PRO decks are under history",
     "SKILL2 BPRO: 3 focused decks from the map's list (22-BPRO-1 big, 22-BPRO-2 open, 22-BPRO-3 family:tide); the previous BPRO decks are under history"
    ],
-   "history": []
+   "history": [],
+   "wpro": [
+    {
+     "id": "22-WPRO-1",
+     "name": "22-WPRO-1",
+     "focus": "weak",
+     "labels": [
+      "big (17 copies at 1+ Lumber, average 1.1)",
+      "tide x11"
+     ],
+     "level": 1,
+     "leaders": [],
+     "deck": {
+      "arctic-tern": 3,
+      "cave-warlord": 4,
+      "grey-seal-bull": 4,
+      "ice-petrel": 2,
+      "puffin-diver": 3,
+      "ringed-seal": 4
+     },
+     "source": {
+      "file": "docs/balance/wpro/wpro-map22-mfs-2026-11-02.json",
+      "mode": "wpro",
+      "tool": "tools/opt/wpro_2026_11_02.js",
+      "score": 0.1042,
+      "ci": [
+       0.0669,
+       0.1414
+      ],
+      "refWins": 0.9028,
+      "generated": "2027-01-02T11:38:41.175Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ]
   },
   "mtp": {
    "map": 23,
@@ -59355,7 +59390,43 @@
     "DECK1: 4 focused decks (23-PRO-1 big, 23-PRO-2 swarm, 23-PRO-3 family:tide, 23-PRO-4 open); the previous PRO decks are under history",
     "SKILL2 BPRO: 4 focused decks from the map's list (23-BPRO-1 big, 23-BPRO-2 open, 23-BPRO-3 swarm, 23-BPRO-4 family:tide); the previous BPRO decks are under history"
    ],
-   "history": []
+   "history": [],
+   "wpro": [
+    {
+     "id": "23-WPRO-1",
+     "name": "23-WPRO-1",
+     "focus": "weak",
+     "labels": [
+      "big (10 copies at 1 Lumber, average 0.5)",
+      "tide x10",
+      "heal x7"
+     ],
+     "level": 1,
+     "leaders": [],
+     "deck": {
+      "cleaner-wrasse": 3,
+      "pincushion-urchin": 3,
+      "sea-cucumber": 4,
+      "sea-hare": 4,
+      "shingle-urchin": 3,
+      "tidepool-trapper-crab": 3
+     },
+     "source": {
+      "file": "docs/balance/wpro/wpro-map23-mtp-2026-11-02.json",
+      "mode": "wpro",
+      "tool": "tools/opt/wpro_2026_11_02.js",
+      "score": 0.2375,
+      "ci": [
+       0.1932,
+       0.2818
+      ],
+      "refWins": 0.625,
+      "generated": "2027-01-02T11:40:51.822Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ]
   },
   "mv": {
    "map": 24,
@@ -62365,7 +62436,77 @@
     "DECK1: 4 focused decks (25-PRO-1 economy, 25-PRO-2 open, 25-PRO-3 family:tide, 25-PRO-4 big); the previous PRO decks are under history",
     "SKILL2 BPRO: 4 focused decks from the map's list (25-BPRO-1 swarm, 25-BPRO-2 big, 25-BPRO-3 family:tide, 25-BPRO-4 open); the previous BPRO decks are under history"
    ],
-   "history": []
+   "history": [],
+   "wpro": [
+    {
+     "id": "25-WPRO-1",
+     "name": "25-WPRO-1",
+     "focus": "weak",
+     "labels": [
+      "big (13 copies at 2+ Lumber, average 1.9)",
+      "tide x17",
+      "rally x8"
+     ],
+     "level": 1,
+     "leaders": [],
+     "deck": {
+      "bloodscent-shark": 3,
+      "coral-reef-shark": 2,
+      "electric-ray": 4,
+      "humpback-elder": 4,
+      "sea-turtle-elder": 4,
+      "whale-shark": 3
+     },
+     "source": {
+      "file": "docs/balance/wpro/wpro-map25-msr-2026-11-02.json",
+      "mode": "wpro",
+      "tool": "tools/opt/wpro_2026_11_02.js",
+      "score": 0.1083,
+      "ci": [
+       0.07,
+       0.1467
+      ],
+      "refWins": 0.9167,
+      "generated": "2027-01-02T11:41:57.900Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "25-WPRO-2",
+     "name": "25-WPRO-2",
+     "focus": "weak",
+     "labels": [
+      "big (11 copies at 2+ Lumber, average 1.6)",
+      "tide x13",
+      "armor x7"
+     ],
+     "level": 1,
+     "leaders": [],
+     "deck": {
+      "bloodscent-shark": 4,
+      "coral-current-eel": 2,
+      "electric-ray": 4,
+      "goblin-shark": 3,
+      "sea-turtle-elder": 4,
+      "whale-shark": 3
+     },
+     "source": {
+      "file": "docs/balance/wpro/wpro-map25-msr-2026-11-02.json",
+      "mode": "wpro",
+      "tool": "tools/opt/wpro_2026_11_02.js",
+      "score": 0.175,
+      "ci": [
+       0.1294,
+       0.2206
+      ],
+      "refWins": 0.9444,
+      "generated": "2027-01-02T11:41:57.900Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ]
   },
   "mcq": {
    "map": 26,
@@ -62549,7 +62690,72 @@
     "DECK1: 2 focused decks (26-PRO-1 big, 26-PRO-2 swarm); the previous PRO decks are under history",
     "SKILL2 BPRO: 2 focused decks from the map's list (26-BPRO-1 big, 26-BPRO-2 open); the previous BPRO decks are under history"
    ],
-   "history": []
+   "history": [],
+   "wpro": [
+    {
+     "id": "26-WPRO-1",
+     "name": "26-WPRO-1",
+     "focus": "weak",
+     "labels": [
+      "big (16 copies at 1+ Lumber, average 0.9)"
+     ],
+     "level": 1,
+     "leaders": [],
+     "deck": {
+      "badger-sapper": 3,
+      "horned-lizard": 4,
+      "magpie-collector": 4,
+      "ore-smelter-mole": 4,
+      "quarry-troll": 1,
+      "tithe-collector": 4
+     },
+     "source": {
+      "file": "docs/balance/wpro/wpro-map26-mcq-2026-11-02.json",
+      "mode": "wpro",
+      "tool": "tools/opt/wpro_2026_11_02.js",
+      "score": 0.1083,
+      "ci": [
+       0.0727,
+       0.144
+      ],
+      "refWins": 0.8611,
+      "generated": "2027-01-02T11:43:31.852Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "26-WPRO-2",
+     "name": "26-WPRO-2",
+     "focus": "weak",
+     "labels": [
+      "big (16 copies at 1+ Lumber, average 0.8)"
+     ],
+     "level": 1,
+     "leaders": [],
+     "deck": {
+      "honey-badger-fury": 4,
+      "horned-lizard": 4,
+      "ore-smelter-mole": 4,
+      "quarry-troll": 4,
+      "tithe-collector": 4
+     },
+     "source": {
+      "file": "docs/balance/wpro/wpro-map26-mcq-2026-11-02.json",
+      "mode": "wpro",
+      "tool": "tools/opt/wpro_2026_11_02.js",
+      "score": 0.15,
+      "ci": [
+       0.1087,
+       0.1913
+      ],
+      "refWins": 0.8333,
+      "generated": "2027-01-02T11:43:31.852Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ]
   },
   "mbs": {
    "map": 27,
@@ -62766,7 +62972,41 @@
     "DECK1: 3 focused decks (27-PRO-1 open, 27-PRO-2 big, 27-PRO-3 family:bleed); the previous PRO decks are under history",
     "SKILL2 BPRO: 2 focused decks from the map's list (27-BPRO-1 open, 27-BPRO-2 big); the previous BPRO decks are under history"
    ],
-   "history": []
+   "history": [],
+   "wpro": [
+    {
+     "id": "27-WPRO-1",
+     "name": "27-WPRO-1",
+     "focus": "weak",
+     "labels": [
+      "big (20 copies at 1+ Lumber, average 1.8)"
+     ],
+     "level": 1,
+     "leaders": [],
+     "deck": {
+      "armored-mastiff": 4,
+      "beetle-battering-ram": 1,
+      "cape-buffalo-bulwark": 3,
+      "dhole-runner": 4,
+      "rockslide-ram": 4,
+      "trebuchet-crew": 4
+     },
+     "source": {
+      "file": "docs/balance/wpro/wpro-map27-mbs-2026-11-02.json",
+      "mode": "wpro",
+      "tool": "tools/opt/wpro_2026_11_02.js",
+      "score": 0.125,
+      "ci": [
+       0.0853,
+       0.1647
+      ],
+      "refWins": 1,
+      "generated": "2027-01-02T11:44:52.710Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ]
   },
   "mpc": {
    "map": 28,
@@ -63104,7 +63344,77 @@
     "DECK1: 4 focused decks (28-PRO-1 big, 28-PRO-2 open, 28-PRO-3 family:flying, 28-PRO-4 family:strike-first); the previous PRO decks are under history",
     "SKILL2 BPRO: 4 focused decks from the map's list (28-BPRO-1 family:strike-first, 28-BPRO-2 family:flying, 28-BPRO-3 open, 28-BPRO-4 big); the previous BPRO decks are under history"
    ],
-   "history": []
+   "history": [],
+   "wpro": [
+    {
+     "id": "28-WPRO-1",
+     "name": "28-WPRO-1",
+     "focus": "weak",
+     "labels": [
+      "big (20 copies at 1+ Lumber, average 1.2)",
+      "flying x13",
+      "strike-first x6"
+     ],
+     "level": 1,
+     "leaders": [],
+     "deck": {
+      "chamois-leaper": 3,
+      "cliff-swallow": 4,
+      "golden-eagle-diver": 3,
+      "mud-dauber-wasp": 4,
+      "nightshade-moth": 4,
+      "skull-vulture": 2
+     },
+     "source": {
+      "file": "docs/balance/wpro/wpro-map28-mpc-2026-11-02.json",
+      "mode": "wpro",
+      "tool": "tools/opt/wpro_2026_11_02.js",
+      "score": 0.2333,
+      "ci": [
+       0.1841,
+       0.2825
+      ],
+      "refWins": 0.6806,
+      "generated": "2027-01-02T11:45:59.200Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "28-WPRO-2",
+     "name": "28-WPRO-2",
+     "focus": "weak",
+     "labels": [
+      "big (20 copies at 1+ Lumber, average 1.2)",
+      "flying x13",
+      "strike-first x6"
+     ],
+     "level": 1,
+     "leaders": [],
+     "deck": {
+      "cliff-swallow": 4,
+      "golden-eagle-diver": 3,
+      "horned-lizard": 4,
+      "nightshade-moth": 4,
+      "scree-goat": 3,
+      "skull-vulture": 2
+     },
+     "source": {
+      "file": "docs/balance/wpro/wpro-map28-mpc-2026-11-02.json",
+      "mode": "wpro",
+      "tool": "tools/opt/wpro_2026_11_02.js",
+      "score": 0.3,
+      "ci": [
+       0.2483,
+       0.3517
+      ],
+      "refWins": 0.6667,
+      "generated": "2027-01-02T11:45:59.200Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ]
   },
   "mdv": {
    "map": 29,
@@ -63322,7 +63632,42 @@
     "DECK1: 3 focused decks (29-PRO-1 big, 29-PRO-2 open, 29-PRO-3 family:flying); the previous PRO decks are under history",
     "SKILL2 BPRO: 2 focused decks from the map's list (29-BPRO-1 big, 29-BPRO-2 open); the previous BPRO decks are under history"
    ],
-   "history": []
+   "history": [],
+   "wpro": [
+    {
+     "id": "29-WPRO-1",
+     "name": "29-WPRO-1",
+     "focus": "weak",
+     "labels": [
+      "big (19 copies at 1 Lumber, average 0.9)",
+      "rally x8"
+     ],
+     "level": 1,
+     "leaders": [],
+     "deck": {
+      "caustic-scorpion": 4,
+      "dromedary": 4,
+      "fennec-fox": 4,
+      "pale-oryx": 4,
+      "porcupine-roller": 1,
+      "swarm-matriarch": 3
+     },
+     "source": {
+      "file": "docs/balance/wpro/wpro-map29-mdv-2026-11-02.json",
+      "mode": "wpro",
+      "tool": "tools/opt/wpro_2026_11_02.js",
+      "score": 0.2875,
+      "ci": [
+       0.235,
+       0.34
+      ],
+      "refWins": 0.625,
+      "generated": "2027-01-02T11:48:11.338Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ]
   },
   "mtr": {
    "map": 30,
@@ -63661,7 +64006,72 @@
     "DECK1: 4 focused decks (30-PRO-1 open, 30-PRO-2 swarm, 30-PRO-3 big, 30-PRO-4 economy); the previous PRO decks are under history",
     "SKILL2 BPRO: 4 focused decks from the map's list (30-BPRO-1 family:flying, 30-BPRO-2 big, 30-BPRO-3 open, 30-BPRO-4 economy); the previous BPRO decks are under history"
    ],
-   "history": []
+   "history": [],
+   "wpro": [
+    {
+     "id": "30-WPRO-1",
+     "name": "30-WPRO-1",
+     "focus": "weak",
+     "labels": [
+      "big (20 copies at 1+ Lumber, average 1.2)"
+     ],
+     "level": 1,
+     "leaders": [],
+     "deck": {
+      "barrow-leech-bat": 4,
+      "bison-bulldozer": 4,
+      "dire-wolf-fossil": 4,
+      "sabretooth-fossil": 4,
+      "sandstorm-roc": 4
+     },
+     "source": {
+      "file": "docs/balance/wpro/wpro-map30-mtr-2026-11-02.json",
+      "mode": "wpro",
+      "tool": "tools/opt/wpro_2026_11_02.js",
+      "score": 0.0667,
+      "ci": [
+       0.0363,
+       0.097
+      ],
+      "refWins": 0.9444,
+      "generated": "2027-01-02T11:49:22.103Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "30-WPRO-2",
+     "name": "30-WPRO-2",
+     "focus": "weak",
+     "labels": [
+      "big (20 copies at 1+ Lumber, average 1.2)",
+      "economy (4 resource makers)"
+     ],
+     "level": 1,
+     "leaders": [],
+     "deck": {
+      "bison-bulldozer": 4,
+      "dire-wolf-fossil": 4,
+      "flagellant-vulture": 4,
+      "sandstorm-roc": 4,
+      "skull-vulture": 4
+     },
+     "source": {
+      "file": "docs/balance/wpro/wpro-map30-mtr-2026-11-02.json",
+      "mode": "wpro",
+      "tool": "tools/opt/wpro_2026_11_02.js",
+      "score": 0.1917,
+      "ci": [
+       0.1445,
+       0.2388
+      ],
+      "refWins": 0.8889,
+      "generated": "2027-01-02T11:49:22.103Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ]
   },
   "mbc": {
    "map": 31,
@@ -63889,7 +64299,72 @@
     "DECK1: 2 focused decks (31-PRO-1 open, 31-PRO-2 big); the previous PRO decks are under history",
     "SKILL2 BPRO: 3 focused decks from the map's list (31-BPRO-1 big, 31-BPRO-2 open, 31-BPRO-3 family:flying); the previous BPRO decks are under history"
    ],
-   "history": []
+   "history": [],
+   "wpro": [
+    {
+     "id": "31-WPRO-1",
+     "name": "31-WPRO-1",
+     "focus": "weak",
+     "labels": [
+      "big (20 copies at 1+ Lumber, average 1.0)"
+     ],
+     "level": 1,
+     "leaders": [],
+     "deck": {
+      "ammonite-fossil": 4,
+      "dire-wolf-fossil": 4,
+      "raptor-fossil": 4,
+      "sabretooth-fossil": 4,
+      "trilobite-fossil": 4
+     },
+     "source": {
+      "file": "docs/balance/wpro/wpro-map31-mbc-2026-11-02.json",
+      "mode": "wpro",
+      "tool": "tools/opt/wpro_2026_11_02.js",
+      "score": 0.0167,
+      "ci": [
+       0.0002,
+       0.0332
+      ],
+      "refWins": 1,
+      "generated": "2027-01-02T11:50:13.512Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "31-WPRO-2",
+     "name": "31-WPRO-2",
+     "focus": "weak",
+     "labels": [
+      "big (20 copies at 1+ Lumber, average 1.2)"
+     ],
+     "level": 1,
+     "leaders": [],
+     "deck": {
+      "badger-trench-digger": 4,
+      "ember-jackal": 1,
+      "raptor-fossil": 4,
+      "sabretooth-fossil": 4,
+      "tasmanian-devil": 3,
+      "trilobite-fossil": 4
+     },
+     "source": {
+      "file": "docs/balance/wpro/wpro-map31-mbc-2026-11-02.json",
+      "mode": "wpro",
+      "tool": "tools/opt/wpro_2026_11_02.js",
+      "score": 0.1917,
+      "ci": [
+       0.1454,
+       0.238
+      ],
+      "refWins": 0.8611,
+      "generated": "2027-01-02T11:50:13.512Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ]
   },
   "mrf": {
    "map": 32,
@@ -64187,7 +64662,74 @@
     "DECK1: 4 focused decks (32-PRO-1 swarm, 32-PRO-2 open, 32-PRO-3 family:guard, 32-PRO-4 big); the previous PRO decks are under history",
     "SKILL2 BPRO: 3 focused decks from the map's list (32-BPRO-1 big, 32-BPRO-2 family:guard, 32-BPRO-3 open); the previous BPRO decks are under history"
    ],
-   "history": []
+   "history": [],
+   "wpro": [
+    {
+     "id": "32-WPRO-1",
+     "name": "32-WPRO-1",
+     "focus": "weak",
+     "labels": [
+      "big (20 copies at 1+ Lumber, average 1.8)",
+      "spite x7"
+     ],
+     "level": 1,
+     "leaders": [],
+     "deck": {
+      "armored-mastiff": 4,
+      "great-gate": 4,
+      "moat-snapper": 4,
+      "muskrat-lodgekeeper": 1,
+      "thornwood-palisade": 3,
+      "trebuchet-crew": 4
+     },
+     "source": {
+      "file": "docs/balance/wpro/wpro-map32-mrf-2026-11-02.json",
+      "mode": "wpro",
+      "tool": "tools/opt/wpro_2026_11_02.js",
+      "score": 0.0208,
+      "ci": [
+       0.0024,
+       0.0392
+      ],
+      "refWins": 0.9861,
+      "generated": "2027-01-02T11:51:27.967Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "32-WPRO-2",
+     "name": "32-WPRO-2",
+     "focus": "weak",
+     "labels": [
+      "big (20 copies at 1+ Lumber, average 1.9)"
+     ],
+     "level": 1,
+     "leaders": [],
+     "deck": {
+      "armored-mastiff": 4,
+      "great-gate": 4,
+      "muskrat-lodgekeeper": 1,
+      "otter-riverguard": 3,
+      "trebuchet-crew": 4,
+      "turtle-bastion": 4
+     },
+     "source": {
+      "file": "docs/balance/wpro/wpro-map32-mrf-2026-11-02.json",
+      "mode": "wpro",
+      "tool": "tools/opt/wpro_2026_11_02.js",
+      "score": 0.1083,
+      "ci": [
+       0.072,
+       0.1447
+      ],
+      "refWins": 0.9722,
+      "generated": "2027-01-02T11:51:27.967Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ]
   },
   "mkf": {
    "map": 33,
@@ -64520,7 +65062,42 @@
     "DECK1: 4 focused decks (33-PRO-1 big, 33-PRO-2 family:evasion, 33-PRO-3 family:tide, 33-PRO-4 open); the previous PRO decks are under history",
     "SKILL2 BPRO: 4 focused decks from the map's list (33-BPRO-1 open, 33-BPRO-2 big, 33-BPRO-3 family:tide, 33-BPRO-4 family:evasion); the previous BPRO decks are under history"
    ],
-   "history": []
+   "history": [],
+   "wpro": [
+    {
+     "id": "33-WPRO-1",
+     "name": "33-WPRO-1",
+     "focus": "weak",
+     "labels": [
+      "big (20 copies at 1+ Lumber, average 1.2)",
+      "tide x13"
+     ],
+     "level": 1,
+     "leaders": [],
+     "deck": {
+      "cuttlefish-illusionist": 1,
+      "megalodon-fossil": 4,
+      "moray-ambusher": 4,
+      "nautiloid": 3,
+      "octopus-tactician": 4,
+      "river-mink": 4
+     },
+     "source": {
+      "file": "docs/balance/wpro/wpro-map33-mkf-2026-11-02.json",
+      "mode": "wpro",
+      "tool": "tools/opt/wpro_2026_11_02.js",
+      "score": 0.1958,
+      "ci": [
+       0.148,
+       0.2436
+      ],
+      "refWins": 0.8194,
+      "generated": "2027-01-02T11:52:48.938Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ]
   },
   "mdd": {
    "map": 34,
@@ -64851,7 +65428,43 @@
     "DECK1: 4 focused decks (34-PRO-1 open, 34-PRO-2 big, 34-PRO-3 family:night, 34-PRO-4 family:evasion); the previous PRO decks are under history",
     "SKILL2 BPRO: 4 focused decks from the map's list (34-BPRO-1 big, 34-BPRO-2 open, 34-BPRO-3 family:night, 34-BPRO-4 family:evasion); the previous BPRO decks are under history"
    ],
-   "history": []
+   "history": [],
+   "wpro": [
+    {
+     "id": "34-WPRO-1",
+     "name": "34-WPRO-1",
+     "focus": "weak",
+     "labels": [
+      "big (20 copies at 1+ Lumber, average 1.2)",
+      "night x10",
+      "evasion x7"
+     ],
+     "level": 1,
+     "leaders": [],
+     "deck": {
+      "goliath-birdeater": 3,
+      "kakapo": 3,
+      "leaf-chameleon": 3,
+      "poison-dart-frog": 3,
+      "spectral-tarsier": 4,
+      "webspire-sentinel": 4
+     },
+     "source": {
+      "file": "docs/balance/wpro/wpro-map34-mdd-2026-11-02.json",
+      "mode": "wpro",
+      "tool": "tools/opt/wpro_2026_11_02.js",
+      "score": 0.1375,
+      "ci": [
+       0.0969,
+       0.1781
+      ],
+      "refWins": 0.8611,
+      "generated": "2027-01-02T11:54:51.001Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ]
   },
   "msf": {
    "map": 35,
@@ -65190,7 +65803,73 @@
     "DECK1: 4 focused decks (35-PRO-1 big, 35-PRO-2 swarm, 35-PRO-3 open, 35-PRO-4 economy); the previous PRO decks are under history",
     "SKILL2 BPRO: 4 focused decks from the map's list (35-BPRO-1 open, 35-BPRO-2 swarm, 35-BPRO-3 big, 35-BPRO-4 family:flying); the previous BPRO decks are under history"
    ],
-   "history": []
+   "history": [],
+   "wpro": [
+    {
+     "id": "35-WPRO-1",
+     "name": "35-WPRO-1",
+     "focus": "weak",
+     "labels": [
+      "big (16 copies at 1+ Lumber, average 0.9)"
+     ],
+     "level": 1,
+     "leaders": [],
+     "deck": {
+      "bullet-ant-sentry": 3,
+      "fruit-bat": 4,
+      "fruit-bat-familiar": 4,
+      "margay": 3,
+      "mayfly-dancer": 4,
+      "paper-wasp": 2
+     },
+     "source": {
+      "file": "docs/balance/wpro/wpro-map35-msf-2026-11-02.json",
+      "mode": "wpro",
+      "tool": "tools/opt/wpro_2026_11_02.js",
+      "score": 0.1375,
+      "ci": [
+       0.097,
+       0.178
+      ],
+      "refWins": 0.8194,
+      "generated": "2027-01-02T11:56:57.260Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "35-WPRO-2",
+     "name": "35-WPRO-2",
+     "focus": "weak",
+     "labels": [
+      "big (20 copies at 1+ Lumber, average 1.1)"
+     ],
+     "level": 1,
+     "leaders": [],
+     "deck": {
+      "aye-aye-prowler": 3,
+      "fruit-bat-familiar": 4,
+      "kinkajou-lurker": 4,
+      "margay": 3,
+      "mayfly-dancer": 4,
+      "paper-wasp": 2
+     },
+     "source": {
+      "file": "docs/balance/wpro/wpro-map35-msf-2026-11-02.json",
+      "mode": "wpro",
+      "tool": "tools/opt/wpro_2026_11_02.js",
+      "score": 0.2542,
+      "ci": [
+       0.205,
+       0.3034
+      ],
+      "refWins": 0.7083,
+      "generated": "2027-01-02T11:56:57.260Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ]
   },
   "mbk": {
    "map": 36,
@@ -65489,7 +66168,77 @@
     "DECK1: 3 focused decks (36-PRO-1 open, 36-PRO-2 big, 36-PRO-3 family:ranged); the previous PRO decks are under history",
     "SKILL2 BPRO: 4 focused decks from the map's list (36-BPRO-1 family:siege, 36-BPRO-2 big, 36-BPRO-3 economy, 36-BPRO-4 open); the previous BPRO decks are under history"
    ],
-   "history": []
+   "history": [],
+   "wpro": [
+    {
+     "id": "36-WPRO-1",
+     "name": "36-WPRO-1",
+     "focus": "weak",
+     "labels": [
+      "big (18 copies at 1+ Lumber, average 1.5)",
+      "economy (4 resource makers)",
+      "siege x9"
+     ],
+     "level": 1,
+     "leaders": [],
+     "deck": {
+      "anvilwhisker-otter": 4,
+      "badger-sapper": 4,
+      "cinder-hornet": 4,
+      "dynamite-packrat": 2,
+      "hollow-belly-rat": 3,
+      "stag-beetle": 3
+     },
+     "source": {
+      "file": "docs/balance/wpro/wpro-map36-mbk-2026-11-02.json",
+      "mode": "wpro",
+      "tool": "tools/opt/wpro_2026_11_02.js",
+      "score": 0.1542,
+      "ci": [
+       0.1102,
+       0.1981
+      ],
+      "refWins": 0.875,
+      "generated": "2027-01-02T11:58:26.738Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "36-WPRO-2",
+     "name": "36-WPRO-2",
+     "focus": "weak",
+     "labels": [
+      "big (20 copies at 1+ Lumber, average 1.6)",
+      "economy (4 resource makers)",
+      "armor x6"
+     ],
+     "level": 1,
+     "leaders": [],
+     "deck": {
+      "anvilwhisker-otter": 4,
+      "badger-sapper": 4,
+      "beetle-battering-ram": 2,
+      "cinder-hornet": 4,
+      "stag-beetle": 2,
+      "termite-mound": 4
+     },
+     "source": {
+      "file": "docs/balance/wpro/wpro-map36-mbk-2026-11-02.json",
+      "mode": "wpro",
+      "tool": "tools/opt/wpro_2026_11_02.js",
+      "score": 0.2708,
+      "ci": [
+       0.2179,
+       0.3238
+      ],
+      "refWins": 0.7917,
+      "generated": "2027-01-02T11:58:26.738Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ]
   },
   "mfj": {
    "map": 37,
@@ -65756,7 +66505,75 @@
     "DECK1: 4 focused decks (37-PRO-1 swarm, 37-PRO-2 open, 37-PRO-3 family:tide, 37-PRO-4 economy); the previous PRO decks are under history",
     "SKILL2 BPRO: 2 focused decks from the map's list (37-BPRO-1 swarm, 37-BPRO-2 open); the previous BPRO decks are under history"
    ],
-   "history": []
+   "history": [],
+   "wpro": [
+    {
+     "id": "37-WPRO-1",
+     "name": "37-WPRO-1",
+     "focus": "weak",
+     "labels": [
+      "big (6 copies at 2+ Lumber, average 1.4)"
+     ],
+     "level": 1,
+     "leaders": [],
+     "deck": {
+      "arctic-fox-raider": 3,
+      "bowhead-whale": 2,
+      "frostbitten-wolverine": 4,
+      "glacier-wolf-pack": 4,
+      "greenland-shark": 3,
+      "mammoth-fossil": 4
+     },
+     "source": {
+      "file": "docs/balance/wpro/wpro-map37-mfj-2026-11-02.json",
+      "mode": "wpro",
+      "tool": "tools/opt/wpro_2026_11_02.js",
+      "score": 0.0125,
+      "ci": [
+       -0.0023,
+       0.0273
+      ],
+      "refWins": 1,
+      "generated": "2027-01-02T12:00:38.003Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "37-WPRO-2",
+     "name": "37-WPRO-2",
+     "focus": "weak",
+     "labels": [
+      "big (6 copies at 2+ Lumber, average 1.4)",
+      "tide x12",
+      "cleave x7"
+     ],
+     "level": 1,
+     "leaders": [],
+     "deck": {
+      "bowhead-whale": 2,
+      "frostbitten-wolverine": 4,
+      "glacier-wolf-pack": 4,
+      "greenland-shark": 3,
+      "old-sturgeon": 3,
+      "ringed-seal": 4
+     },
+     "source": {
+      "file": "docs/balance/wpro/wpro-map37-mfj-2026-11-02.json",
+      "mode": "wpro",
+      "tool": "tools/opt/wpro_2026_11_02.js",
+      "score": 0.025,
+      "ci": [
+       0.0055,
+       0.0445
+      ],
+      "refWins": 0.9861,
+      "generated": "2027-01-02T12:00:38.003Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ]
   },
   "m21": {
    "map": 38,

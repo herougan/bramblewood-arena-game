@@ -1,0 +1,306 @@
+{
+ "tool": "tools/opt/wpro_2026_11_02.js",
+ "generated": "2027-01-02T11:50:13.512Z",
+ "map": {
+  "id": "mbc",
+  "num": 31,
+  "name": "Bone Canyon"
+ },
+ "level": 1,
+ "pool": [
+  "ammonite-fossil",
+  "badger-trench-digger",
+  "dire-wolf-fossil",
+  "ember-jackal",
+  "ent",
+  "fire-hawk",
+  "flagellant-vulture",
+  "night-watchman",
+  "ossuary-lammergeier",
+  "pangolin-roller",
+  "raptor-fossil",
+  "ravenous-wolverine",
+  "sabretooth-fossil",
+  "skull-vulture",
+  "tasmanian-devil",
+  "trilobite-fossil"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "noBaby": true
+ },
+ "settings": {
+  "seed": "wpro|mbc",
+  "budget": 1600,
+  "finalGames": 24,
+  "apart": 6
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:69-1",
+   "label": "vs 69-1 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:69-2",
+   "label": "vs 69-2 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:69-3",
+   "label": "vs 69-3 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:69-4",
+   "label": "vs 69-4 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:69-5",
+   "label": "vs 69-5 elite's deck"
+  },
+  {
+   "key": "mirror|fight:69-6",
+   "label": "vs 69-6 elite's deck"
+  },
+  {
+   "key": "mirror|fight:69-7",
+   "label": "vs 69-7 miniboss's deck"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 69-1's field"
+  },
+  {
+   "key": "mirror|ref:road31",
+   "label": "vs reference deck (Map 31) under 69-2's field"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 69-3's field"
+  }
+ ],
+ "steps": 4,
+ "moves": 0,
+ "games": 2160,
+ "seconds": 51,
+ "weak": [
+  {
+   "deck": {
+    "ammonite-fossil": 4,
+    "dire-wolf-fossil": 4,
+    "raptor-fossil": 4,
+    "sabretooth-fossil": 4,
+    "trilobite-fossil": 4
+   },
+   "score": 0.0167,
+   "ci": [
+    0.0002,
+    0.0332
+   ],
+   "vsRef": 0,
+   "refWins": 1,
+   "labels": [
+    "big (20 copies at 1+ Lumber, average 1.0)"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:69-1",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-2",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-3",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-4",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-5",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-6",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-7",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road31",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0,
+     "n": 24
+    }
+   ]
+  },
+  {
+   "deck": {
+    "badger-trench-digger": 4,
+    "ember-jackal": 1,
+    "raptor-fossil": 4,
+    "sabretooth-fossil": 4,
+    "tasmanian-devil": 3,
+    "trilobite-fossil": 4
+   },
+   "score": 0.1917,
+   "ci": [
+    0.1454,
+    0.238
+   ],
+   "vsRef": 0.1389,
+   "refWins": 0.8611,
+   "labels": [
+    "big (20 copies at 1+ Lumber, average 1.2)"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:69-1",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-2",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-3",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-4",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-5",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-6",
+     "p": 0.25,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-7",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road31",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0,
+     "n": 24
+    }
+   ]
+  }
+ ],
+ "strong": {
+  "id": "31-BPRO-1",
+  "deck": {
+   "ember-jackal": 3,
+   "fire-hawk": 3,
+   "flagellant-vulture": 4,
+   "night-watchman": 3,
+   "pangolin-roller": 3,
+   "skull-vulture": 4
+  },
+  "score": 0.7208,
+  "ci": [
+   0.6712,
+   0.7704
+  ],
+  "vsRef": 0.625,
+  "refWins": 0.375,
+  "labels": [
+   "big (17 copies at 1+ Lumber, average 0.8)",
+   "economy (4 resource makers)",
+   "flying x7"
+  ],
+  "perOpponent": [
+   {
+    "entry": "mirror|fight:69-1",
+    "p": 0.7083,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:69-2",
+    "p": 0.6667,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:69-3",
+    "p": 0.875,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:69-4",
+    "p": 0.6667,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:69-5",
+    "p": 0.875,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:69-6",
+    "p": 0.7917,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:69-7",
+    "p": 0.75,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:starter",
+    "p": 0.9583,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:road31",
+    "p": 0.125,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:expected",
+    "p": 0.7917,
+    "n": 24
+   }
+  ]
+ }
+}

@@ -1,0 +1,232 @@
+{
+ "tool": "tools/opt/wpro_2026_11_02.js",
+ "generated": "2027-01-02T11:48:11.338Z",
+ "map": {
+  "id": "mdv",
+  "num": 29,
+  "name": "Death Valley"
+ },
+ "level": 1,
+ "pool": [
+  "ashwing-ptarmigan",
+  "bramblewood-macaque",
+  "caustic-scorpion",
+  "dromedary",
+  "ember-jackal",
+  "fennec-fox",
+  "moonlit-assassin-bug",
+  "pale-oryx",
+  "porcupine-roller",
+  "quill-volley",
+  "ravenous-wolverine",
+  "swarm-matriarch",
+  "tarantula-hawk",
+  "thorny-devil"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "noBaby": true
+ },
+ "settings": {
+  "seed": "wpro|mdv",
+  "budget": 1600,
+  "finalGames": 24,
+  "apart": 6
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:67-1",
+   "label": "vs 67-1 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:67-2",
+   "label": "vs 67-2 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:67-3",
+   "label": "vs 67-3 elite's deck"
+  },
+  {
+   "key": "mirror|fight:67-4",
+   "label": "vs 67-4 elite's deck"
+  },
+  {
+   "key": "mirror|fight:67-5",
+   "label": "vs 67-5 elite's deck"
+  },
+  {
+   "key": "mirror|fight:67-6",
+   "label": "vs 67-6 miniboss's deck"
+  },
+  {
+   "key": "mirror|fight:67-7",
+   "label": "vs 67-7 miniboss's deck"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 67-1's field"
+  },
+  {
+   "key": "mirror|ref:road29",
+   "label": "vs reference deck (Map 29) under 67-2's field"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 67-3's field"
+  }
+ ],
+ "steps": 5,
+ "moves": 1,
+ "games": 2160,
+ "seconds": 132,
+ "weak": [
+  {
+   "deck": {
+    "caustic-scorpion": 4,
+    "dromedary": 4,
+    "fennec-fox": 4,
+    "pale-oryx": 4,
+    "porcupine-roller": 1,
+    "swarm-matriarch": 3
+   },
+   "score": 0.2875,
+   "ci": [
+    0.235,
+    0.34
+   ],
+   "vsRef": 0.375,
+   "refWins": 0.625,
+   "labels": [
+    "big (19 copies at 1 Lumber, average 0.9)",
+    "rally x8"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:67-1",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:67-2",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:67-3",
+     "p": 0.3333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:67-4",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:67-5",
+     "p": 0.25,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:67-6",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:67-7",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road29",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.25,
+     "n": 24
+    }
+   ]
+  }
+ ],
+ "strong": {
+  "id": "29-BPRO-1",
+  "deck": {
+   "bramblewood-macaque": 3,
+   "ember-jackal": 3,
+   "fennec-fox": 4,
+   "moonlit-assassin-bug": 3,
+   "porcupine-roller": 4,
+   "swarm-matriarch": 3
+  },
+  "score": 0.65,
+  "ci": [
+   0.5984,
+   0.7016
+  ],
+  "vsRef": 0.6667,
+  "refWins": 0.3333,
+  "labels": [
+   "big (13 copies at 1 Lumber, average 0.7)"
+  ],
+  "perOpponent": [
+   {
+    "entry": "mirror|fight:67-1",
+    "p": 0.375,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:67-2",
+    "p": 0.5833,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:67-3",
+    "p": 0.7917,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:67-4",
+    "p": 0.5833,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:67-5",
+    "p": 0.5417,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:67-6",
+    "p": 0.8333,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:67-7",
+    "p": 0.7917,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:starter",
+    "p": 0.9167,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:road29",
+    "p": 0.125,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:expected",
+    "p": 0.9583,
+    "n": 24
+   }
+  ]
+ }
+}

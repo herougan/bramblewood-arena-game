@@ -1,0 +1,232 @@
+{
+ "tool": "tools/opt/wpro_2026_11_02.js",
+ "generated": "2027-01-02T11:52:48.938Z",
+ "map": {
+  "id": "mkf",
+  "num": 33,
+  "name": "Kelp Forest"
+ },
+ "level": 1,
+ "pool": [
+  "cuttlefish-illusionist",
+  "glass-octopus",
+  "harbor-seal",
+  "kelpborn-otter",
+  "leopard-seal",
+  "megalodon-fossil",
+  "moray-ambusher",
+  "nautiloid",
+  "octopus-tactician",
+  "purple-sea-urchin",
+  "river-mink",
+  "sea-bass",
+  "selkie-wavebinder"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "noBaby": true
+ },
+ "settings": {
+  "seed": "wpro|mkf",
+  "budget": 1600,
+  "finalGames": 24,
+  "apart": 6
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:70-1",
+   "label": "vs 70-1 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:70-2",
+   "label": "vs 70-2 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:70-3",
+   "label": "vs 70-3 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:70-4",
+   "label": "vs 70-4 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:70-5",
+   "label": "vs 70-5 elite's deck"
+  },
+  {
+   "key": "mirror|fight:70-6",
+   "label": "vs 70-6 elite's deck"
+  },
+  {
+   "key": "mirror|fight:70-7",
+   "label": "vs 70-7 miniboss's deck"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 70-1's field"
+  },
+  {
+   "key": "mirror|ref:road33",
+   "label": "vs reference deck (Map 33) under 70-2's field"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 70-3's field"
+  }
+ ],
+ "steps": 5,
+ "moves": 2,
+ "games": 2120,
+ "seconds": 81,
+ "weak": [
+  {
+   "deck": {
+    "cuttlefish-illusionist": 1,
+    "megalodon-fossil": 4,
+    "moray-ambusher": 4,
+    "nautiloid": 3,
+    "octopus-tactician": 4,
+    "river-mink": 4
+   },
+   "score": 0.1958,
+   "ci": [
+    0.148,
+    0.2436
+   ],
+   "vsRef": 0.1806,
+   "refWins": 0.8194,
+   "labels": [
+    "big (20 copies at 1+ Lumber, average 1.2)",
+    "tide x13"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:70-1",
+     "p": 0.25,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-2",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-3",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-4",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-5",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-6",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-7",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.3333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road33",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.2083,
+     "n": 24
+    }
+   ]
+  }
+ ],
+ "strong": {
+  "id": "33-BPRO-1",
+  "deck": {
+   "cuttlefish-illusionist": 4,
+   "kelpborn-otter": 3,
+   "leopard-seal": 3,
+   "nautiloid": 3,
+   "octopus-tactician": 3,
+   "purple-sea-urchin": 4
+  },
+  "score": 0.6333,
+  "ci": [
+   0.5772,
+   0.6895
+  ],
+  "vsRef": 0.5833,
+  "refWins": 0.4167,
+  "labels": [
+   "big (13 copies at 1+ Lumber, average 0.8)",
+   "tide x14"
+  ],
+  "perOpponent": [
+   {
+    "entry": "mirror|fight:70-1",
+    "p": 0.6667,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:70-2",
+    "p": 0.7083,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:70-3",
+    "p": 0.625,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:70-4",
+    "p": 0.4167,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:70-5",
+    "p": 0.625,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:70-6",
+    "p": 0.6667,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:70-7",
+    "p": 0.875,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:starter",
+    "p": 0.9583,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:road33",
+    "p": 0.2917,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:expected",
+    "p": 0.5,
+    "n": 24
+   }
+  ]
+ }
+}

@@ -1,0 +1,304 @@
+{
+ "tool": "tools/opt/wpro_2026_11_02.js",
+ "generated": "2027-01-02T11:49:22.103Z",
+ "map": {
+  "id": "mtr",
+  "num": 30,
+  "name": "The Tar Pits"
+ },
+ "level": 1,
+ "pool": [
+  "barrow-leech-bat",
+  "basalt-boar",
+  "bison-bulldozer",
+  "carrion-crow",
+  "corpse-flower-beetle",
+  "dire-wolf-fossil",
+  "dune-packrat",
+  "flagellant-vulture",
+  "grindstone-boar",
+  "raven-scout",
+  "sabretooth-fossil",
+  "sandstorm-roc",
+  "skull-vulture",
+  "timber-wolf-pack"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "noBaby": true
+ },
+ "settings": {
+  "seed": "wpro|mtr",
+  "budget": 1600,
+  "finalGames": 24,
+  "apart": 6
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:68-1",
+   "label": "vs 68-1 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:68-2",
+   "label": "vs 68-2 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:68-3",
+   "label": "vs 68-3 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:68-4",
+   "label": "vs 68-4 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:68-5",
+   "label": "vs 68-5 elite's deck"
+  },
+  {
+   "key": "mirror|fight:68-6",
+   "label": "vs 68-6 elite's deck"
+  },
+  {
+   "key": "mirror|fight:68-7",
+   "label": "vs 68-7 boss's deck"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 68-1's field"
+  },
+  {
+   "key": "mirror|ref:road30",
+   "label": "vs reference deck (Map 30) under 68-2's field"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 68-3's field"
+  }
+ ],
+ "steps": 5,
+ "moves": 4,
+ "games": 2460,
+ "seconds": 71,
+ "weak": [
+  {
+   "deck": {
+    "barrow-leech-bat": 4,
+    "bison-bulldozer": 4,
+    "dire-wolf-fossil": 4,
+    "sabretooth-fossil": 4,
+    "sandstorm-roc": 4
+   },
+   "score": 0.0667,
+   "ci": [
+    0.0363,
+    0.097
+   ],
+   "vsRef": 0.0556,
+   "refWins": 0.9444,
+   "labels": [
+    "big (20 copies at 1+ Lumber, average 1.2)"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:68-1",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-2",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-3",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-4",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-5",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-6",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-7",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road30",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0,
+     "n": 24
+    }
+   ]
+  },
+  {
+   "deck": {
+    "bison-bulldozer": 4,
+    "dire-wolf-fossil": 4,
+    "flagellant-vulture": 4,
+    "sandstorm-roc": 4,
+    "skull-vulture": 4
+   },
+   "score": 0.1917,
+   "ci": [
+    0.1445,
+    0.2388
+   ],
+   "vsRef": 0.1111,
+   "refWins": 0.8889,
+   "labels": [
+    "big (20 copies at 1+ Lumber, average 1.2)",
+    "economy (4 resource makers)"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:68-1",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-2",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-3",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-4",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-5",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-6",
+     "p": 0.25,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-7",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.25,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road30",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.0833,
+     "n": 24
+    }
+   ]
+  }
+ ],
+ "strong": {
+  "id": "30-BPRO-1",
+  "deck": {
+   "basalt-boar": 3,
+   "carrion-crow": 3,
+   "flagellant-vulture": 4,
+   "grindstone-boar": 4,
+   "raven-scout": 3,
+   "skull-vulture": 3
+  },
+  "score": 0.6167,
+  "ci": [
+   0.5601,
+   0.6732
+  ],
+  "vsRef": 0.4861,
+  "refWins": 0.5139,
+  "labels": [
+   "big (14 copies at 1+ Lumber, average 0.7)",
+   "economy (7 resource makers)",
+   "flying x9"
+  ],
+  "perOpponent": [
+   {
+    "entry": "mirror|fight:68-1",
+    "p": 0.7083,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:68-2",
+    "p": 0.5833,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:68-3",
+    "p": 0.9167,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:68-4",
+    "p": 0.5,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:68-5",
+    "p": 0.75,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:68-6",
+    "p": 0.7083,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:68-7",
+    "p": 0.5417,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:starter",
+    "p": 0.7917,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:road30",
+    "p": 0.2083,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:expected",
+    "p": 0.4583,
+    "n": 24
+   }
+  ]
+ }
+}

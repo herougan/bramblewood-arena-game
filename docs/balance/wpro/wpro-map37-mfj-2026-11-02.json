@@ -1,0 +1,306 @@
+{
+ "tool": "tools/opt/wpro_2026_11_02.js",
+ "generated": "2027-01-02T12:00:38.003Z",
+ "map": {
+  "id": "mfj",
+  "num": 37,
+  "name": "The Frozen Fjord"
+ },
+ "level": 1,
+ "pool": [
+  "arctic-fox-raider",
+  "beluga",
+  "bowhead-whale",
+  "frostbitten-wolverine",
+  "gannet-nestweaver",
+  "glacier-wolf-pack",
+  "glasswing-moth",
+  "greenland-shark",
+  "ice-crawler",
+  "ice-worm",
+  "mammoth-fossil",
+  "old-sturgeon",
+  "ringed-seal",
+  "snow-ermine",
+  "walrus-icebreaker"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "noBaby": true
+ },
+ "settings": {
+  "seed": "wpro|mfj",
+  "budget": 1600,
+  "finalGames": 24,
+  "apart": 6
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:72-1",
+   "label": "vs 72-1 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:72-2",
+   "label": "vs 72-2 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:72-3",
+   "label": "vs 72-3 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:72-4",
+   "label": "vs 72-4 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:72-5",
+   "label": "vs 72-5 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:72-6",
+   "label": "vs 72-6 elite's deck"
+  },
+  {
+   "key": "mirror|fight:72-7",
+   "label": "vs 72-7 miniboss's deck"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 72-1's field"
+  },
+  {
+   "key": "mirror|ref:road37",
+   "label": "vs reference deck (Map 37) under 72-2's field"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 72-3's field"
+  }
+ ],
+ "steps": 5,
+ "moves": 2,
+ "games": 2180,
+ "seconds": 131,
+ "weak": [
+  {
+   "deck": {
+    "arctic-fox-raider": 3,
+    "bowhead-whale": 2,
+    "frostbitten-wolverine": 4,
+    "glacier-wolf-pack": 4,
+    "greenland-shark": 3,
+    "mammoth-fossil": 4
+   },
+   "score": 0.0125,
+   "ci": [
+    -0.0023,
+    0.0273
+   ],
+   "vsRef": 0,
+   "refWins": 1,
+   "labels": [
+    "big (6 copies at 2+ Lumber, average 1.4)"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:72-1",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-2",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-3",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-4",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-5",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-6",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-7",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road37",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0,
+     "n": 24
+    }
+   ]
+  },
+  {
+   "deck": {
+    "bowhead-whale": 2,
+    "frostbitten-wolverine": 4,
+    "glacier-wolf-pack": 4,
+    "greenland-shark": 3,
+    "old-sturgeon": 3,
+    "ringed-seal": 4
+   },
+   "score": 0.025,
+   "ci": [
+    0.0055,
+    0.0445
+   ],
+   "vsRef": 0.0139,
+   "refWins": 0.9861,
+   "labels": [
+    "big (6 copies at 2+ Lumber, average 1.4)",
+    "tide x12",
+    "cleave x7"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:72-1",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-2",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-3",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-4",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-5",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-6",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-7",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road37",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0,
+     "n": 24
+    }
+   ]
+  }
+ ],
+ "strong": {
+  "id": "37-BPRO-1",
+  "deck": {
+   "beluga": 3,
+   "glasswing-moth": 4,
+   "ice-crawler": 4,
+   "ice-worm": 4,
+   "snow-ermine": 3,
+   "walrus-icebreaker": 2
+  },
+  "score": 0.775,
+  "ci": [
+   0.7249,
+   0.8251
+  ],
+  "vsRef": 0.8889,
+  "refWins": 0.1111,
+  "labels": [
+   "swarm (15 copies at 0 Lumber)"
+  ],
+  "perOpponent": [
+   {
+    "entry": "mirror|fight:72-1",
+    "p": 0.6667,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:72-2",
+    "p": 0.75,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:72-3",
+    "p": 0.9167,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:72-4",
+    "p": 0.7083,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:72-5",
+    "p": 0.6667,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:72-6",
+    "p": 0.5,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:72-7",
+    "p": 0.875,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:starter",
+    "p": 0.9167,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:road37",
+    "p": 0.8333,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:expected",
+    "p": 0.9167,
+    "n": 24
+   }
+  ]
+ }
+}

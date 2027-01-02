@@ -1,0 +1,307 @@
+{
+ "tool": "tools/opt/wpro_2026_11_02.js",
+ "generated": "2027-01-02T11:45:59.200Z",
+ "map": {
+  "id": "mpc",
+  "num": 28,
+  "name": "Painted Canyon"
+ },
+ "level": 1,
+ "pool": [
+  "apollo-butterfly",
+  "bramblewood-lynx",
+  "chamois-leaper",
+  "cliff-swallow",
+  "fumarole-ibex",
+  "golden-eagle-diver",
+  "himalayan-jumping-spider",
+  "horned-lizard",
+  "mud-dauber-wasp",
+  "nightshade-moth",
+  "scree-goat",
+  "skull-vulture"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "noBaby": true
+ },
+ "settings": {
+  "seed": "wpro|mpc",
+  "budget": 1600,
+  "finalGames": 24,
+  "apart": 6
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:66-1",
+   "label": "vs 66-1 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:66-2",
+   "label": "vs 66-2 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:66-3",
+   "label": "vs 66-3 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:66-4",
+   "label": "vs 66-4 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:66-5",
+   "label": "vs 66-5 elite's deck"
+  },
+  {
+   "key": "mirror|fight:66-6",
+   "label": "vs 66-6 elite's deck"
+  },
+  {
+   "key": "mirror|fight:66-7",
+   "label": "vs 66-7 miniboss's deck"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 66-1's field"
+  },
+  {
+   "key": "mirror|ref:road28",
+   "label": "vs reference deck (Map 28) under 66-2's field"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 66-3's field"
+  }
+ ],
+ "steps": 5,
+ "moves": 2,
+ "games": 2340,
+ "seconds": 66,
+ "weak": [
+  {
+   "deck": {
+    "chamois-leaper": 3,
+    "cliff-swallow": 4,
+    "golden-eagle-diver": 3,
+    "mud-dauber-wasp": 4,
+    "nightshade-moth": 4,
+    "skull-vulture": 2
+   },
+   "score": 0.2333,
+   "ci": [
+    0.1841,
+    0.2825
+   ],
+   "vsRef": 0.3194,
+   "refWins": 0.6806,
+   "labels": [
+    "big (20 copies at 1+ Lumber, average 1.2)",
+    "flying x13",
+    "strike-first x6"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:66-1",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-2",
+     "p": 0.3333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-3",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-4",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-5",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-6",
+     "p": 0.3333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-7",
+     "p": 0.25,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road28",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.2917,
+     "n": 24
+    }
+   ]
+  },
+  {
+   "deck": {
+    "cliff-swallow": 4,
+    "golden-eagle-diver": 3,
+    "horned-lizard": 4,
+    "nightshade-moth": 4,
+    "scree-goat": 3,
+    "skull-vulture": 2
+   },
+   "score": 0.3,
+   "ci": [
+    0.2483,
+    0.3517
+   ],
+   "vsRef": 0.3333,
+   "refWins": 0.6667,
+   "labels": [
+    "big (20 copies at 1+ Lumber, average 1.2)",
+    "flying x13",
+    "strike-first x6"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:66-1",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-2",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-3",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-4",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-5",
+     "p": 0.25,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-6",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-7",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road28",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.2917,
+     "n": 24
+    }
+   ]
+  }
+ ],
+ "strong": {
+  "id": "28-BPRO-1",
+  "deck": {
+   "apollo-butterfly": 3,
+   "bramblewood-lynx": 3,
+   "chamois-leaper": 4,
+   "cliff-swallow": 4,
+   "fumarole-ibex": 3,
+   "himalayan-jumping-spider": 3
+  },
+  "score": 0.7958,
+  "ci": [
+   0.7488,
+   0.8428
+  ],
+  "vsRef": 0.8056,
+  "refWins": 0.1944,
+  "labels": [
+   "big (14 copies at 1+ Lumber, average 0.7)",
+   "strike-first x13",
+   "climb x10"
+  ],
+  "perOpponent": [
+   {
+    "entry": "mirror|fight:66-1",
+    "p": 0.9167,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:66-2",
+    "p": 0.7917,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:66-3",
+    "p": 0.7917,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:66-4",
+    "p": 0.7083,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:66-5",
+    "p": 0.7917,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:66-6",
+    "p": 0.625,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:66-7",
+    "p": 0.9167,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:starter",
+    "p": 1,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:road28",
+    "p": 0.4583,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:expected",
+    "p": 0.9583,
+    "n": 24
+   }
+  ]
+ }
+}
