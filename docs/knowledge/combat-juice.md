@@ -35,6 +35,15 @@ Search gave titles only again; nothing below the links was read by us, so they a
 
 **Our own films** (docs/design/vfxrun3-log-2027-01-02.md) say: a look drawn on the page spills over the next card on a full phone board (a card is 70 px wide, its gap 8); a word plate is wider than the card it names, so it lies on the neighbour; two symbols in front of two numbers ("sword heart +1 +1") cannot be told apart.
 
+## Costs, causes of death, a low base, a drawn card (VFXRUN4, 2027-01-02)
+Search gave titles only; nothing below the links was read by us, so they are places to look, not findings.
+- Paying and earning: https://dev.to/patilrb/the-reward-moment-is-the-product-43h6 · https://gamedeveloper.com/design/clicking-and-rewards-in-empires-and-allies · https://itch.io/blog/1059831/making-a-game-feel-juicy-with-simple-effects
+- Low health: https://giantbomb.com/wiki/Concepts/Low_Health_Warning · a UX analysis of shooters' damage indicators: https://medium.com/@jasper.stephenson/a-ux-analysis-of-first-person-shooter-damage-indicators-59ac9d41caf8
+- Drawing: "Card draw animation should be faster" (Hearthstone's forum): https://us.forums.blizzard.com/en/hearthstone/t/card-draw-animation-should-be-faster-among-others/153878 · https://80.lv/articles/poker-deckbuilder-with-practical-effects-instead-of-generic-vfx
+- Deaths: https://opengameart.org/content/lpc-monster-death-animations (nothing found on deaths by kind of damage)
+
+**Our own films** (docs/design/vfxrun4-log-2027-01-02.md) say: paying a cost had no answer at all; a unit killed by Burn fell like any other; the red warning pulsed before the blow that caused it had landed.
+
 ## Not found
 - No measured study of stop lengths, and nothing about the exact stops of the big card battlers. gamejuice.pages.dev is an empty page. Still unread: the Dead Cells articles (80.lv), arxiv.org/pdf/2011.09201.
 
