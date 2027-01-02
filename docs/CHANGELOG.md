@@ -1,3 +1,8 @@
+## 2027-01-02 Package VFXHUB1: the effects have a hub of their own (owner 18:24 "Let's have a VFX hub")
+- A new page (`python3 tools/hub/build_vfx.py` -> `.vfxhub/`): 1,855 effects with moving tiles (only those in view play), search by name, skill or number, filters by kind, status and date in one row, new this week first. One tap opens an effect big with replay, half speed and its variants. "Before and after" holds 49 films. A note on any effect copies as "Say: 41 ...".
+- The Master Hub lost its VFX tab, the Effects Lab and the Playground; one link stands where the tab was (`VFX_HUB_URL`).
+- Refers to: (a) Marvel Snap (a collection you look through on a phone, the card opens big on a tap) · (b) Recognition rather than recall (Nielsen 6): a moving picture instead of a name in a list. Research: `docs/knowledge/vfx-gallery.md`.
+
 ## 2027-01-02 SETZ1: Settings above the hand, smaller swords and hearts
 - **Players (owner 18:24):** in a fight the cards of your hand no longer lie over Settings. The swords and the heart on a card are a quarter smaller; the numbers keep their size.
 - Code: `body.settings-open` lifts the HUD row; `--cf-w` .4 -> .3, on small cards .5 -> .38 (`arena_template.html`). Test: `tests/setz1-2027-01-02.js`.

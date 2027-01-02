@@ -5,6 +5,8 @@
   document.documentElement.classList.add('vx-solo'); document.body.appendChild(d); d.classList.add('is-open'); L.setFrame(document.getElementById('fxlFrame'));
   addEventListener('message', e=>{ const m = e.data; if(e.source !== parent || !m || !m.vx) return;
     L.stop(); if(m.vx !== 'play') return;
-    d.classList.add('is-open'); L.setSpeed(m.speed || 1); L.play(m.id, m.key).then(()=> parent.postMessage({vx:'end', id:m.id}, '*')); });
+    d.classList.add('is-open'); L.setSpeed(m.speed || 1); const run = L.play(m.id, m.key); tall(); setTimeout(tall, 500); run.then(()=>{ tall(); parent.postMessage({vx:'end', id:m.id}, '*'); }); });
+  // the hub scales this page down to fit, and cuts it to the stage's own height
+  const tall = ()=> parent.postMessage({vx:'size', h:d.offsetHeight}, '*');
   parent.postMessage({vx:'ready'}, '*');
 })();

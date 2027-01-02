@@ -3,6 +3,7 @@
 2026-12-06 (package HUB5X; owner 12-06 02:53: "condense the master hub by 1) dropping things irrelevant now. 2) fusing things into one tab.
 I expect 5-7 tabs only. / Hub page rebuild ok"; 12-05 21:17: "action items, card design, biome design are the core things i want to see ...
 then one page for art related and one for vfx related"): six tabs, no More menu.
+(2027-01-02, VFXHUB1: five tabs; VFX is a link to its own hub.)
   🎯 Actions   open decisions (the decision cards), the balancing line, the open backlog, the last 10 changelog entries (+ every action-item section, lazy)
   🎴 Cards     one filterable list; a row opens the card: art, stats and skill text per level, budget use at L1 / L10, map and pack, art flag, card wants,
                and an Edit mode (HUB5Xb: Attack, Health, Wait, skill numbers per level, a creatorNote note -> db cardEdits)
@@ -12,7 +13,7 @@ then one page for art related and one for vfx related"): six tabs, no More menu.
   🗺️ Biomes    Maps 0-40 and side maps: zone, light, day and night, fields, first-time skills, signature animals, road balance per map, card wants
                view 2 (HUB5Xb): Special monsters (raid, boss and Tower monsters' Attack and Health -> monsterEdits)
   🎨 Art       Art queue (flags, redo list, prompts, open art work, map art, cards without art) · Battlefields (picks in the db, unchanged) · Visual Library
-  ✨ VFX       Effects Lab · VFX Playground · Skill animations (skill_anims + the Effects 0-20 docs) · Chips & FX (marks in the db, unchanged)
+  ✨ VFX       a link to the VFX hub (tools/hub/build_vfx.py)
   📖 Docs      the canonical docs and the newest design / balance docs, each readable here (lazy) or on GitHub
 Dropped from the hub (they stay in the repo): Home's tiles, Review, Deck optimizer, Resources, Dialogues, Claude's guide, the Library and its dated
 history, the full changelog, Balance / Upgrade costs / Units / Progression / Curves / Difficulty / Decks / Card table / Map cards tabs (HUB5Xb brought back
@@ -53,25 +54,10 @@ def doc(h):
     if 'name="viewport"' not in h[:3000]: head += '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
     return '<!doctype html>\n' + head + h
 
-# 1) Effects Lab: the built page and its assets at the hub root. 2026-12-06 (HUB5X): + the VFX Playground (tools/effects-lab/build_playground.py writes
-# .fxcat/playground.html; built here when the cache has none, so the ✨ VFX tab's Playground view is never a dead frame).
-lab_files = []
-for dp, _, fs in os.walk(FX):
-    for f in fs:
-        rel = os.path.relpath(os.path.join(dp, f), FX)
-        if rel in ('build.py', 'cards.json', 'fx-src.js', 'effects-test.html'): continue
-        os.makedirs(os.path.dirname(os.path.join(OUT, rel)) or OUT, exist_ok=True)
-        shutil.copy(os.path.join(FX, rel), os.path.join(OUT, rel)); lab_files.append(rel)
-def _redoc(name):  # read first, then write (open(..., 'w') would empty the file before it is read)
-    p = os.path.join(OUT, name); h = open(p, encoding='utf-8').read(); open(p, 'w', encoding='utf-8').write(doc(h))
-_redoc('effects.html')
-if not os.path.exists(os.path.join(OUT, 'playground.html')):
-    r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'effects-lab', 'build_playground.py')], cwd=ROOT, capture_output=True, text=True)
-    pg = os.path.join(ROOT, '.fxcat', 'playground.html')
-    if os.path.exists(pg): shutil.copy(pg, os.path.join(OUT, 'playground.html')); lab_files.append('playground.html')
-    else: print('WARNING: VFX Playground not built: ' + (r.stderr or r.stdout).strip()[-200:])
-if os.path.exists(os.path.join(OUT, 'playground.html')):
-    _redoc('playground.html')
+# 1) 2027-01-02 (VFXHUB1, owner 18:24 "Let's have a VFX hub"): the Effects Lab, the Playground and the effects list are their own hub
+# (tools/hub/build_vfx.py). Only the fonts the Lab build caches still come from .fxcat.
+if os.path.isdir(os.path.join(FX, 'fonts')): shutil.copytree(os.path.join(FX, 'fonts'), os.path.join(OUT, 'fonts'))
+VFX_HUB_URL = 'VFXHUB_URL'  # the coordinator fills in the published address
 
 # 2) 2026-12-06 (HUB6): the Visual Library left the hub (Art keeps the queue and the Battlefields picks); library.html and img/ are no longer built.
 # 3) Markdown: links to other .md docs become plain names; links to the hub itself become tab links. Escaped by Python-Markdown; no raw tags added.
@@ -321,21 +307,6 @@ _ag = AGD.build(ROOT, OUT, [{'id': c['id'], 'n': c['n'], 'om': c['om']} for c in
 open(os.path.join(OUT, 'lazy', 'artgal.json'), 'w', encoding='utf-8').write(json.dumps(_ag, ensure_ascii=False, separators=(',', ':')))
 print('art gallery:', ', '.join(f"{t['id']} {len(t['items'])}" for t in _ag['tabs']))
 
-# 11) ✨ VFX (2026-12-06, HUB6): one page, one list of every effect with three tags (status, type, date added); the rows are lazy/vfx.json (tools/hub/vfx_data.py).
-# The Effects Lab and the VFX Playground stay as framed pages opened from the page's buttons.
-import vfx_data as VFXD
-_vfx_rows, _vfx_cnt = VFXD.build(ROOT)
-os.makedirs(os.path.join(OUT, 'lazy'), exist_ok=True)
-open(os.path.join(OUT, 'lazy', 'vfx.json'), 'w', encoding='utf-8').write(json.dumps(_vfx_rows, ensure_ascii=False, separators=(',', ':')))
-_vfx_sum = ' · '.join(f'<b>{sum(_vfx_cnt.get(s, {}).values())}</b> {s}' for s in VFXD.STATUS_ORDER)
-VFX_INLINE = _hubdir('vfx_tab.js')
-VFX_HTML = ('<div class="vxs" data-nofold><div class="dec-head"><h2>✨ Effects</h2><p>Every visual effect in one list: ' + _vfx_sum + '. '
-  '<b>existing</b> = in the game now, <b>proposed</b> = designed or built in the Lab only (or a moment with no look yet), <b>previous</b> = retired or replaced. Sources: the effects inventory, chips and statuses, the Lab idea tabs, FX45 and the 2026-12-06 proposals.</p>'
-  '<p class="vx-frames"><button type="button" class="btn sm" data-view="lab">🔬 Open the Effects Lab</button><button type="button" class="btn sm" data-view="playground">🧪 Open the VFX Playground</button></p></div>'
-  '<div class="cd-bar"><input type="search" id="vxQ" placeholder="Search name, id or note" aria-label="Search effects" autocomplete="off"><select id="vxS" aria-label="Status"></select><select id="vxT" aria-label="Type"></select><select id="vxD" aria-label="Date added"></select></div>'
-  '<p class="cd-count" id="vxN" role="status" aria-live="polite"></p><ul class="vx-list" id="vxList"></ul><p><button type="button" class="btn" id="vxMore" hidden>Show more</button></p></div>')
-VFX_BACK = '<p class="vx-back"><button type="button" class="btn sm" data-view="vfx">← All effects</button></p>'
-
 # 12) 📖 Docs: the index, and each rendered doc as a sub-pane (lazy).
 DOCS_HTML, _doc_bodies, _doc_search = HX.docs(ROOT, md_html, anchor, _txt, HX.skill_names(CD), _ar_docs); SEARCH.extend(_doc_search)
 _slugs = {slug for slug, _, _ in _doc_bodies}  # 2026-12-14 (HUBACT1): a doc path in an Actions row opens its rendered page when the hub has one, else GitHub
@@ -343,19 +314,21 @@ actions_html = re.sub(r'<a class="rv-doc" href="#docs" data-docref="([^"]+)">', 
 DOCS_PANES = ''.join(f'<div class="subpane" data-group="docs" id="doc-{slug}" hidden>' + lazy(f'<article class="doc"><p class="note">{E(f)} · <a href="{HX.GH}{E(f)}" target="_blank" rel="noopener">GitHub ↗</a> · <a href="#docs" data-doc-top>↑ back to the list</a></p>{h}</article>') + '</div>' for slug, f, h in _doc_bodies)
 
 # 13) The page. Six tab buttons; each tab is one or more views (a .panel each, the old ids kept), switched by the view bar show() adds.
-HUB_CSS = _hubdir('hub_app.css') + HX.el_tokens(ROOT); BF_CSS = _hubdir('battlefields_tab.css'); CH_CSS = _hubdir('vfx_tab.css'); SL_CSS = _hubdir('skill_list_tab.css')
+HUB_CSS = _hubdir('hub_app.css') + HX.el_tokens(ROOT); BF_CSS = _hubdir('battlefields_tab.css'); SL_CSS = _hubdir('skill_list_tab.css')
 AG_CSS = _hubdir('artgal_tab.css'); LV_CSS = _hubdir('live_tab.css'); HB_CSS = _hubdir('balance_edit_tab.css')  # 2026-12-06 (HUB5Xb): the editors' styles (cost editor, budget constants, special monsters, the card Edit mode)
 SKV_BTNS = ''.join(f'<button type="button" data-show="{i}" aria-pressed="{"true" if k == 0 else "false"}">{l}</button>' for k, (i, l) in enumerate([('skv-list', '📖 Skill list'), ('skv-costs', '🧮 Costs and budget')]))
 HUB_JS = _hubdir('hub_app.js'); AG_JS = _hubdir('artgal_tab.js')
 _fonts = os.path.exists(os.path.join(OUT, 'fonts', 'fonts.css'))
 FONT_LINK = '<link rel="stylesheet" href="fonts/fonts.css">' if _fonts else '<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">'
-TABS6 = [('actions', '🎯', 'Actions'), ('premier', '✨', 'Premier skills'), ('cards', '🎴', 'Cards'), ('gallery', '🎨', 'Art'), ('vfx', '✨', 'VFX'), ('docs', '📖', 'Docs')]
+TABS6 = [('actions', '🎯', 'Actions'), ('premier', '✨', 'Premier skills'), ('cards', '🎴', 'Cards'), ('gallery', '🎨', 'Art'), ('docs', '📖', 'Docs')]
 _tabbar = ''.join(f'<button role="tab" id="g-{g}" data-grp="{g}" aria-controls="p-{g}" aria-label="{l}"><span class="tb-i" aria-hidden="true">{i}</span><span class="tb-l">{l.replace(" skills", "<span class=tb-x> skills</span>")}</span></button>' for g, i, l in TABS6)
+_vfx = f'<a href="{VFX_HUB_URL}" target="_blank" rel="noopener" aria-label="VFX hub (opens its own page)"><span class="tb-i" aria-hidden="true">✨</span><span class="tb-l">VFX ↗</span></a>'
+_tabbar = _tabbar.replace('<button role="tab" id="g-docs"', _vfx + '<button role="tab" id="g-docs"')  # where the VFX tab was
 index = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bramblewood Master Hub</title>
 {FONT_LINK}
 <script>/* 2026-10-15: theme choice (auto/light/dark) applied before paint */ try{{ const t = localStorage.getItem('hub.theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme = t; }}catch(e){{}}</script>
-<style>{HUB_CSS}</style><style>{SL_CSS}</style><style>{BF_CSS}</style><style>{CH_CSS}</style><style>{HB_CSS}</style><style>{AG_CSS}</style><style>{LV_CSS}</style></head><body>
+<style>{HUB_CSS}</style><style>{SL_CSS}</style><style>{BF_CSS}</style><style>{HB_CSS}</style><style>{AG_CSS}</style><style>{LV_CSS}</style></head><body>
 <header><h1>🌿 <span class="h1-l">Bramblewood</span></h1>
 <div class="hs" role="search"><input type="search" id="hubQ" placeholder="Search cards, maps, decisions, docs…  ( / )" aria-label="Search the hub" autocomplete="off" aria-controls="hubRes" aria-expanded="false"><div class="hs-res" id="hubRes" role="listbox" hidden></div></div>
 <button type="button" class="thm" id="hubTheme" aria-label="Colour theme: auto" title="Colour theme: auto / light / dark">🌓</button></header>
@@ -381,9 +354,6 @@ index = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 <section class="panel" id="p-art" role="tabpanel" aria-labelledby="g-docs" hidden>{lazy(ART_HTML)}</section>
 <section class="panel" id="p-battlefields" role="tabpanel" aria-labelledby="g-docs" hidden><div class="bf" id="bfHost"><p class="dec-empty">Loading the battlefields…</p></div></section>
 <section class="panel" id="p-gallery" role="tabpanel" aria-labelledby="g-gallery" hidden><div class="ag" id="agHost" data-nofold><p class="dec-empty">Loading the art…</p></div></section>
-<section class="panel" id="p-vfx" role="tabpanel" aria-labelledby="g-vfx" hidden>{VFX_HTML}</section>
-<section class="panel fr" id="p-lab" role="tabpanel" aria-labelledby="g-vfx" hidden>{VFX_BACK}<iframe title="Effects Lab" data-src="effects.html"></iframe></section>
-<section class="panel fr" id="p-playground" role="tabpanel" aria-labelledby="g-vfx" hidden>{VFX_BACK}<iframe title="VFX Playground" data-src="playground.html"></iframe></section>
 <section class="panel" id="p-live" role="tabpanel" aria-label="Live data" data-nofold hidden><p class="lv-empty">Loading live data…</p></section>
 <section class="panel" id="p-docs" role="tabpanel" aria-labelledby="g-docs" hidden>{DOCS_HTML}{DOCS_PANES}</section>
 </main>
@@ -391,7 +361,6 @@ index = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 {HUB_JS}
 {BF_INLINE}
 {AG_JS}
-{VFX_INLINE}
 </script>
 <script>/* 2026-12-06 (HUB5Xb): the editors (seeds, budget helper, cost model, the cost editor and the budget / card / monster editor) */
 {EDIT_INLINE}

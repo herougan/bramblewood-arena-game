@@ -83,6 +83,7 @@ async def main(a):
         await pg.close()
         json.dump(reg, open(os.path.join(CACHE, 'registry.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
         ids = [r['id'] for r in reg if r['id'] not in meta or (meta[r['id']] and not os.path.exists(thumb(r['id'])))]
+        ids.sort(key=lambda i: not i.startswith('fun-'))  # the newest packages' effects first: they stand on the front page
         done = []
         async def saver():
             while True:

@@ -20,7 +20,7 @@ rd = lambda *p: open(os.path.join(ROOT, *p), encoding='utf-8').read()
 KINDS = [('Story scene', r'story|dialog|cutscene|\bscene\b|bubble'), ('Emote', r'emote'), ('Chest and packs', r'chest|\bpack|loot'),
          ('Expedition', r'expedition|rogue|exfx|exanim|\brw[-_]|wilds|rivals?\b|artefact|campfire'), ('Boss and raid', r'boss|raid|dungeon'),
          ('Death', r'death|\bdie[sd]?\b|dying|\bfell\b|shatter|grave|destroy'), ('Spawn', r'spawn|summon|\bland|arriv|deploy|revive|arise|\bdraw'),
-         ('Hit', r'attack / hit|\batk|\bhits?\b|strike|blow|arrow|damage|\bdmg'), ('Field and weather', r'field|\bfld|weather|zone|\btile|rain|snow|storm|night|\bday\b'),
+         ('Hit', r'attack / hit|\batk|\bhits?\b|dodge|evade|strike|blow|arrow|damage|\bdmg'), ('Field and weather', r'field|\bfld|weather|zone|\btile|rain|snow|storm|night|\bday\b'),
          ('Status', r'status'), ('Skill', r'skill effect|\bsk-|sk40'), ('Map and world', r'\bmap|world|conquest|village|battlefield|castle|bramble'),
          ('Card look', r'card look|foil|rarity|card-'), ('Atmosphere', r'atmosphere|ambien'), ('Screens and words', r'.')]
 def kind(i, name, typ):
@@ -162,7 +162,9 @@ def main(a):
         for s in ('build.py', 'build_playground.py'):
             r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'effects-lab', s)], cwd=ROOT, capture_output=True, text=True)
             if r.returncode: print('WARNING: effects-lab/' + s + ' failed, the cached page is used:', (r.stderr or r.stdout).strip()[-300:])
-    if '--no-capture' not in a: subprocess.run([sys.executable, os.path.join(HERE, 'vfx_capture.py')], cwd=ROOT, check=True)
+    # --no-capture still needs the Lab's list of players (registry.json): --minutes 0 writes it and plays nothing
+    quick = ['--minutes', '0'] if '--no-capture' in a else []
+    if not quick or not os.path.exists(os.path.join(C.CACHE, 'registry.json')): subprocess.run([sys.executable, os.path.join(HERE, 'vfx_capture.py')] + quick, cwd=ROOT, check=True)
     eff, old = build()
     return 0 if check(eff, old) else 1
 

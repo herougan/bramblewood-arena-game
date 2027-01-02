@@ -5,8 +5,7 @@
     python3 tools/hub/build.py --check-only    only check the existing .hub/
     python3 tools/hub/build.py --no-shots      skip the browser check (size and file count are still checked)
 
-Steps: (0) tools/effects-lab/build.py rebuilds the Effects Lab page (.fxcat/effects.html, 2026-11-11);
-(1) tools/hub/build_hub.py writes .hub/ (HUB_URL defaults to the published hub so links to the hub become tab links);
+Steps: (1) tools/hub/build_hub.py writes .hub/ (HUB_URL defaults to the published hub so links to the hub become tab links);
 (2) the check. 2026-12-06 (package HUB5X, six tabs): index.html under 1.5 MB (was 15 MB; the owner asked for a small hub), the file count under
     the artifact cap, the whole .hub reported by size; in Chromium at 1366 px and 390 px: every view of the six tabs renders text, the three framed
     pages (Effects Lab, VFX Playground, Visual Library) load with text, a card's detail opens with its level table, the search finds results, the six
@@ -14,6 +13,7 @@ Steps: (0) tools/effects-lab/build.py rebuilds the Effects Lab page (.fxcat/effe
     2026-12-06 (HUB6): the VFX tab is one page (tags + filters, checked), Art keeps two views, the Visual Library frame is gone.
     2026-12-06 (HUB5Xb): + the Special monsters view renders, a card's Edit mode opens with its three stat inputs, the budget constants show their tiles and
     the cost editor its rows and Apply buttons.
+2027-01-02 (VFXHUB1): the VFX tab, the Lab and the Playground left for their own hub (tools/hub/build_vfx.py); a link stands in the tab bar.
 Publishing is not done here: the coordinator publishes .hub/ with the Artifact tool (docs/workflows/release.md, hub section)."""
 import functools, glob, http.server, json, os, re, socketserver, subprocess, sys, tempfile, threading
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
@@ -23,12 +23,11 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, '.hub'); INDEX = os.path.join(OUT, 'index.html')
 HUB_URL = 'https://claude.ai/artifact/45sGJuWwy9T6ocC1D4K99J'
 # 2026-11-07 (HUB4): the publisher refuses a page over 16 MiB. 2026-12-06 (HUB5X): the hub is six tabs and index.html must stay under 1.5 MB (decimal);
-# the whole .hub is printed (the Effects Lab page and its assets are most of it).
+# the whole .hub is printed.
 LIMIT = 1_500_000; MAX_FILES = 495
-TABS = ['actions', 'cards', 'skills', 'premier', 'symm', 'biomes', 'fields', 'monsters', 'art', 'battlefields', 'gallery', 'vfx', 'docs', 'live']   # views whose panel text is counted (monsters: HUB5Xb)
+TABS = ['actions', 'cards', 'skills', 'premier', 'symm', 'biomes', 'fields', 'monsters', 'art', 'battlefields', 'gallery', 'docs', 'live']   # views whose panel text is counted (monsters: HUB5Xb)
 SKP_JS = "(()=>{ const P = document.getElementById('p-VIEW'), sk = CARDS.skills || {}; const names = [...P.querySelectorAll('.bm-chip, .sl-p b, .pr-sk[data-k] b')].map(x=> x.childNodes[0].textContent.trim()); const bad = names.filter(t=> sk[t] && sk[t][0] !== t); return {rows: P.querySelectorAll('tbody tr').length, chips: names.length, bad: bad.length}; })()"
-FRAMES = ['lab', 'playground']                                                         # views that are a framed page
-SIX = ['actions', 'premier', 'cards', 'gallery', 'vfx', 'docs']   # 2026-12-24 (HUBPREM1): the main tabs; Biomes (with the Art views) is a page under Docs
+SIX = ['actions', 'premier', 'cards', 'gallery', 'docs']   # 2026-12-24 (HUBPREM1): the main tabs; Biomes (with the Art views) is a page under Docs
 
 # 2026-11-29 (HUB8, owner 17:31: "on the "every combo used" section - can we make it dynamic - reacting to our updates?"): the two generated effects docs
 # (the 🧩 Effects tab) are remade from the built game whenever index.html is newer than a doc or a doc's stamp "(build <id>)" is not version.json's build id.
@@ -63,15 +62,7 @@ def refresh_effects_docs(root=ROOT):
         print('WARNING: effects docs not regenerated, the last ones stay (' + why[0] + '): ' + ((err[0] or ['?'])[-1])[:200]); return 'kept'
     print('effects docs: regenerated (' + why[0] + ')'); return 'regenerated'
 
-LAB_BUILD = os.path.join(ROOT, 'tools', 'effects-lab', 'build.py')
-def build_lab():
-    """2026-11-11 (package LAB3): the ✨ Effects Lab tab is .fxcat/effects.html. Rebuild it first, so the hub shows the current Lab (its
-    "Ideas 11-11" tab, bramblewood-fx-ideas2.js) and not a cache built weeks ago. A failed Lab build keeps the cached page; check() says so."""
-    r = subprocess.run([sys.executable, LAB_BUILD], cwd=ROOT, capture_output=True, text=True)
-    print('effects lab:', 'built' if r.returncode == 0 else 'build FAILED, the cached page is used: ' + (r.stderr or r.stdout).strip()[-300:])
-
 CHECK_JS = '''(tab)=>{ const p = document.querySelector('#p-' + tab); return p ? p.innerText.length : -1; }'''
-FRAME_JS = '''(tab)=>{ const f = document.querySelector('#p-' + tab + ' iframe'); try{ return f && f.contentDocument && f.contentDocument.body ? f.contentDocument.body.innerText.length : -1; }catch(e){ return -2; } }'''
 ROW_JS = '''()=>{ const b = [...document.querySelectorAll('nav.tabs6 [role=tab]')], n = document.querySelector('nav.tabs6');
   return {n: b.length, rows: new Set(b.map(x=> Math.round(x.getBoundingClientRect().top))).size, over: n.scrollWidth - n.clientWidth}; }'''
 class _Quiet(http.server.SimpleHTTPRequestHandler):
@@ -88,10 +79,7 @@ def check(shots=True):
     print(f'check: index.html {size / 1e6:.2f} MB (limit {LIMIT / 1e6:.1f} MB), {nfiles} files (cap {MAX_FILES}), whole .hub {total / 1e6:.1f} MB; largest: ' + ', '.join(f'{n} {b / 1e6:.1f} MB' for b, n in big))
     if size >= LIMIT: print(f'FAIL: index.html is over {LIMIT / 1e6:.1f} MB: move a block into a lazy file (build_hub.py LAZY_MIN) or cut it'); ok = False
     if nfiles > MAX_FILES: print('FAIL: too many files'); ok = False
-    lab = os.path.join(OUT, 'effects.html'); labtxt = open(lab, encoding='utf-8').read() if os.path.exists(lab) else ''
-    if 'id="ideas2"' not in labtxt or 'IdeasFX2' not in labtxt:  # 2026-11-11 (LAB3): the Lab tab has the "Ideas 11-11" candidates
-        print('FAIL: effects.html has no "Ideas 11-11" tab (IdeasFX2): python3 tools/effects-lab/build.py, then build the hub again'); ok = False
-    for f in ('playground.html', 'cards-thumbs.webp', 'search-index.json', 'lazy/cards-detail.json', 'lazy/vfx.json', 'lazy/artgal.json'):
+    for f in ('cards-thumbs.webp', 'search-index.json', 'lazy/cards-detail.json', 'lazy/artgal.json'):
         if not os.path.exists(os.path.join(OUT, f)): print('FAIL: .hub/' + f + ' is missing'); ok = False
     if shots:
         from playwright.sync_api import sync_playwright
@@ -99,16 +87,10 @@ def check(shots=True):
         with sync_playwright() as p:
             b = p.chromium.launch(); errs = []
             for w, h in ((1366, 900), (390, 844)):
-                for tab in TABS + FRAMES:
+                for tab in TABS:
                     pg = b.new_page(viewport={'width': w, 'height': h}); pg.on('pageerror', lambda e, t=tab, w=w: errs.append(f'{t} @{w}: {e}'))
                     pg.goto(base + 'index.html#' + tab); pg.wait_for_timeout(1200)
-                    if tab in FRAMES:
-                        n = -1
-                        for _ in range(30):
-                            n = pg.evaluate(FRAME_JS, tab)
-                            if n > 0: break
-                            pg.wait_for_timeout(500)
-                    else: n = pg.evaluate(CHECK_JS, tab)
+                    n = pg.evaluate(CHECK_JS, tab)
                     if w == 1366: print(f'  view {tab}: {n} chars')
                     if n <= 0: print(f'FAIL: view {tab} @{w}px shows no text ({n})'); ok = False
                     pg.close()
@@ -136,13 +118,6 @@ def check(shots=True):
                 cost = pg.evaluate("document.querySelectorAll('#scRows .sc-row').length + '/' + document.querySelectorAll('#scRows .sc-apply').length")
                 if w == 1366: print(f'  editors: card Edit {ed} inputs; budget tiles / constants {tiles}; cost rows / Apply buttons {cost}')
                 if ed != 3 or tiles.startswith('0') or cost.startswith('0') or cost.endswith('/0'): print(f'FAIL: @{w}px an editor did not render (card {ed}, budget {tiles}, costs {cost})'); ok = False
-                # 2026-12-06 (HUB6): the one VFX page lists every effect with the three tags, and its filters narrow the list
-                pg.evaluate("location.hash = 'vfx'"); pg.wait_for_timeout(600)
-                vx = pg.evaluate("document.querySelectorAll('#vxList .vx').length + '/' + document.getElementById('vxN').textContent")
-                pg.select_option('#vxS', 'previous'); pg.wait_for_timeout(200)
-                vp = pg.evaluate("[...document.querySelectorAll('#vxList .vx .vx-existing, #vxList .vx .vx-proposed')].length + '/' + document.querySelectorAll('#vxList .vx .vx-previous').length")
-                if w == 1366: print(f'  vfx page: {vx}; previous filter (other tags / previous): {vp}')
-                if vx.startswith('0') or not vp.startswith('0/') or vp.endswith('/0'): print(f'FAIL: @{w}px the VFX page or its status filter did not work ({vx}, {vp})'); ok = False
                 # 2026-12-06 (HUB7): no skill is named by its data key where the game has a label (Stampede, not overwhelm); 2026-12-24 (HUBPREM1): on the Premier
                 # skills tab (a row per map, element styles) and Biomes, which is reached from the Docs index
                 sp = []
@@ -255,7 +230,6 @@ def run_build_hub():
 
 def main(a):
     if '--check-only' in a: return 0 if check('--no-shots' not in a) else 1
-    build_lab()
     r = run_build_hub()
     if r: return r
     return 0 if check('--no-shots' not in a) else 1

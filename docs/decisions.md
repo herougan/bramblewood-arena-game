@@ -4,13 +4,6 @@ _Generated from `decisions.json` (2027-01-01). The hub has a searchable, filtera
 
 ## Waiting on you
 
-**ROAD5-4. How a player finds the cheap cards he already owns** · Decide · Balance · asked 2027-01-02
-- Two ways, neither built. (a) A hint: after a second loss to the same fight with a deck over 0.5 Lumber a card, the result screen says "Your deck waits for Lumber. You own 18 Bee Drones; they cost 0" and offers to swap three in, with undo. (b) A lesson fight on Map 31 with a given deck of Drones and Newts; the first win pays one Eastern Newt, the third copy most lack. A shop shelf would sell them cards they have.
-  - a) the hint
-  - b) the lesson fight
-  - c) both
-- **Default:** a) the hint
-
 **MAPS50-1. Maps 41-45: a real dead valley?** · Design · Maps · asked 2027-01-01
 - You said Death Valley and pensive (12-23). Today 41-45 are a siege, a castle, tundra, ice and hot springs. Proposal: five quiet desert maps (Salt Flats, Sailing Stones, Bone Dunes, Glass Field, the Last Well). The cold maps move to 61-65, where thawing ice brings the fossils back. The siege moves to 46, so scrap starts there.
   - a) Five new desert maps
@@ -157,6 +150,44 @@ _Generated from `decisions.json` (2027-01-01). The hub has a searchable, filtera
 
 ## Decided
 
+**VFXHUB1-1. VFX hub: tiles are pre-played pictures; the Lab opens on a tap** · Decide · Tools · asked 2027-01-02 · decided a
+- 1,432 live players cannot run in a grid. Each tile is 5 small frames cut to where the effect changes the stage (cached, not in git); a tap plays the real thing in the Lab. His notes stay in the browser and copy as text. Numbers never move (tools/hub/vfx_numbers.json).
+- **Outcome:** Built.
+
+**PLAYFIX1-1. A skill tip says the card's number** · Decide · UI · asked 2027-01-02 · decided a
+- The tip points at one card, so it says that card's number. It replaces "N" (UI23 #31: no numbers, since they differ per card).
+
+**PLAYFIX1-2. One "Keep my deck" answers all** · Decide · UI · asked 2027-01-02 · decided a
+- After a pack, Keep closes the swap offers still waiting. The cards stay in the collection. Swap still shows the next offer.
+
+**PLAYFIX1-3. A stale talk is dropped, not delayed** · Decide · UI · asked 2027-01-02 · decided a
+- A fight's line ends with the fight and a map's line with the map. An unfinished story line plays on the next visit.
+
+**DRAW1-1. Draw a card first is a quiet fourth twist** · Decide · Multiplayer · asked 2027-01-02 · decided a
+- It stands as one line in the Play a friend window and under the three twists after a fight, never in a fight against the computer. Both draw at once for 40 seconds, so nobody waits for a turn. A wrong guess costs nothing: the card fights as drawn, tilted a little, and a castle jokes about it. The numbers on the card stay the same.
+  - a) as done
+  - b) a big button like the other three
+  - c) a wrong guess brings the painted card back
+- **Default:** a
+
+**DRAW1-2. The mute hides a friend's drawing too** · Decide · Multiplayer · asked 2027-01-02 · decided a
+- A drawing can be rude. The bell that quiets a friend's castle now hides his drawing as well, at once, and in later fights until you tap it again. It is on the guessing page, not only in the fight. Castle emotes Off in Settings hides it too. Strangers cannot send you one: it exists only in a fight by link.
+  - a) as done
+  - b) a switch of its own in Settings
+- **Default:** a
+
+**HIDE1-1. The link is the whole game** · Decide · Multiplayer · asked 2027-01-02 · decided a
+- The link names the painting, the place, the creature and your name. Nothing is stored, no server is asked, nothing is paid or counted. So you are not told when your friend finds him: he sends one back instead. A curious friend could read the place in the link; that spoils nobody's game but his own.
+  - a) as done
+  - b) tell the sender (needs a table on the server)
+- **Default:** a
+
+**HIDE1-2. Places are marked by us, not chosen freely** · Decide · Multiplayer · asked 2027-01-02 · decided a
+- You choose among 4 to 6 places a painting, not any point. So he is always partly covered by the painting, always partly in sight, and at the same place on every screen. A phone shows the middle part of a painting, a computer all of it; all places lie in the part both show.
+  - a) as done
+  - b) anywhere, uncovered
+- **Default:** a
+
 **ACT10-1. Ten new activities: which three first** · Decide · Modes · asked 2027-01-02 · decided a
 - Ten ideas as pictures, nothing built. First: Hide one for a friend (tuck a creature into a painting, send the link), The boast (a rival says what is in his first hand; believe him or call the lie, then leave your own), Draw it, then fight with it (your friend guesses your drawing, and it fights as drawn). They scored best on fun, clarity and cost, by my own judgement. None pays, counts or repeats daily. Names are suggestions.
   - a) these three, in this order
@@ -183,6 +214,40 @@ _Generated from `decisions.json` (2027-01-01). The hub has a searchable, filtera
   - a) no card changes
 - **Default:** a) no card changes
 - **Outcome:** Applied.
+
+**ROAD5-4. How a player finds the cheap cards he already owns** · Decide · Balance · asked 2027-01-02 · decided a
+- Two ways, neither built. (a) A hint: after a second loss to the same fight with a deck over 0.5 Lumber a card, the result screen says "Your deck waits for Lumber. You own 18 Bee Drones; they cost 0" and offers to swap three in, with undo. (b) A lesson fight on Map 31 with a given deck of Drones and Newts; the first win pays one Eastern Newt, the third copy most lack. A shop shelf would sell them cards they have.
+  - a) the hint
+  - b) the lesson fight
+  - c) both
+- **Default:** a) the hint
+- **Outcome:** Spec: docs/design/road6-cheap-card-hint-2027-01-02.md (ROAD6-3); not built.
+
+**ROAD6-1. Four more fights moved to their target** · Decide · Balance · asked 2027-01-02 · decided a
+- Won by the Map reference deck on two fresh seeds. 40-9 The Ancient Sloth Titan 38 / 34 to 28 / 22% (target 27): four Gaur for four Glacial Ape-Kings. 33-7 The Octopus Matron 33 / 30 to 29 / 27% (25): one and a half times its Shield. 33-5 Current Tangle 54 / 54 to 50 / 44% (47): a Moon Jelly leads; the deck stays. 14-3 Cetacean Pod was too hard, 67 / 70 to 72 / 77% (75): its 2 Shield are gone. One change per fight; no card number, no Health.
+  - a) as done
+  - b) back to the old fights
+- **Default:** a) as done
+- **Outcome:** Applied.
+
+**ROAD6-2. 6-6 stays; 40-9 changes cards, not its Shield** · Decide · Balance · asked 2027-01-02 · decided a
+- 6-6 Cottonmouth Bog read 0 and 5 too easy on two fresh seeds, in band, so it was not touched. On 40-9 both trials passed: a Shield of 180 (31 / 25%) and the Gaur (26 / 25%, target 27). The Shield was first on the list written before the run; the Gaur was taken because road fights change cards before Shields.
+  - a) as done
+  - b) 40-9 with its Ape-Kings and a Shield of 180
+- **Default:** a) as done
+- **Outcome:** Applied.
+
+**HINT1-1. The hint's card order, and when it stays quiet** · Decide · Balance · asked 2027-01-02 · decided a
+- The card a player swaps in has never been to the Forge. At its own level the first order gave three test decks +11, +5.5 and +2 points. Putting Pseudoscorpion, Pike Lancer, Newt Doctor, Snail Mail and Cone-cutter Squirrel first gives +11, +8 and +6; four other decks gain +16, +9, +8 and +4. The hint shows once a fight. "Not now" also keeps it away from every fight for a day.
+  - a) as built
+- **Default:** a) as built
+- **Outcome:** Built, package HINT1.
+
+**ROAD6-3. The cheap-card hint's exact rule** · Decide · Balance · asked 2027-01-02 · decided a
+- Maps 21 and up, second loss in a row to a fight, a deck over 0.5 Lumber a card: the results screen names the first card, of a measured list of 11 free ones, that the player holds three spare copies of. Three in, the dearest three out, one copy of each card stays, undo. Three fun decks go from 17 to 31%, 7 to 33% and 5 to 16% of their map's fights. Picking by the game's card score gave one of them 5 points, not 26. Spec: docs/design/road6-cheap-card-hint-2027-01-02.md.
+  - a) as written
+- **Default:** a) as written
+- **Outcome:** Spec written, not built.
 
 **STORYFX1-1. Twelve story scenes you can touch, on 18 of 21 beats** · Decide · Story · asked 2027-01-02 · decided a
 - Each picture has one thing to touch: wish on a comet, wipe dust off the old painting, feed the lie to the fire. Small talks show theirs in a strip over the line. Maps 12, 27 and 30 stay plain: their joke is the line. No line of the story changed.
@@ -221,6 +286,27 @@ _Generated from `decisions.json` (2027-01-01). The hub has a searchable, filtera
 - Every puzzle of a map found: a small souvenir on a shelf in the Codex, and 5 points of the Collection score (like a gem). That score pays looks only, so nothing changes in fights or Leaves. A keepsake is never taken back when a map gets another puzzle later.
   - a) as done
   - b) no points, the shelf only
+- **Default:** a
+
+**MULTI2-1. The three twists after a fight with a friend** · Decide · Multiplayer · asked 2027-01-02 · decided a
+- Swap decks ends the talk about whose deck was better. Tiny brambles (half Health) makes a short fight for one more go. Bees! starts each side with a Bee Drone, so the field fills with bees. All three are the same for both players, use cards and rules that exist, and only count for that one fight.
+  - a) as done
+  - b) other twists (name them)
+  - c) no twists
+- **Default:** a
+
+**MULTI2-2. Different picks: a coin; Play again beats a pick** · Decide · Multiplayer · asked 2027-01-02 · decided a
+- If you pick different twists, a coin decides and both see it fall. Each phone adds the two numbers the players drew, so neither can choose the result. If one of you taps Play again, a plain fight starts at once for both: one tap must stay one tap.
+  - a) as done
+  - b) the loser's pick wins
+  - c) both must agree
+- **Default:** a
+
+**MULTI2-3. Who may watch a fight by link** · Decide · Multiplayer · asked 2027-01-02 · decided a
+- Anybody with the link, up to eight. They see the board, the blows and how many cards each holds, never which. Both players see how many watch. Ranked Live cannot be watched.
+  - a) as done
+  - b) each player must agree first
+  - c) nobody
 - **Default:** a
 
 **MULTI1-1. A fight by link needs no account and pays nothing** · Decide · Multiplayer · asked 2027-01-02 · decided a
@@ -340,6 +426,20 @@ _Generated from `decisions.json` (2027-01-01). The hub has a searchable, filtera
   - a) as done
   - b) fewer War Panthers (tested: it gets harder, not easier)
 - **Default:** a
+
+**BOAST1-1. The boast is played for 6 Shield** · Decide · Modes · asked 2027-01-02 · decided a
+- Before one match in three the rival names a card of his first hand. Believe him or call the lie. Whoever guessed better starts with 6 Shield on the bramble, and one card of his hand lies open.
+  - a) 6 Shield to the better guess
+  - b) You only see the card, no Shield
+  - c) 10 Shield
+- **Default:** a) 6 Shield to the better guess
+
+**BOAST1-2. A rival's temper is his Leader's** · Decide · Modes · asked 2027-01-02 · decided a
+- Three tempers: honest (Legate, Yeti and every boss), hard to read (Traveller, Wolfsbane Alpha), trickster (Mage, Gold-throat Elder). Each has its own way of talking. How often they lie is written nowhere in the game.
+  - a) The Leader decides the temper
+  - b) A new temper each match
+  - c) The temper is written on the page
+- **Default:** a) The Leader decides the temper
 
 **EXANIM1-1. The walk on the map holds the next page for a moment** · Decide · Modes · asked 2027-01-02 · decided a
 - Ten moments of the Expedition now move. Only one makes you wait: your token walks to the stop you chose, half a second the first time, a third of a second from the third. A tap skips it. Everything else plays over the next page, which already works.
@@ -632,6 +732,14 @@ _Generated from `decisions.json` (2027-01-01). The hub has a searchable, filtera
   - b) bosses only
 - **Default:** a) as done
 - **Outcome:** Applied (bossEntrance, bossForm).
+
+**VFXRUN4-1. A low castle burns, and the red glow steps aside** · Decide · VFX · asked 2027-01-02 · decided a
+- From a third of its Health a castle burns, yours and the enemy's. The soft red glow over the whole page is now a hard red edge down the two sides, and it waits until the blow has landed. The emoji skull over a poisoned unit is gone: it melts, and a small skull rises from the puddle. Looks only.
+  - a) as done
+  - b) only your own castle burns
+  - c) the red glow back
+- **Default:** a) as done
+- **Outcome:** Applied (FX.V section 24).
 
 **VFXRUN3-1. Five word plates leave the board** · Decide · VFX · asked 2027-01-02 · decided a
 - "Frozen", "Thawed", "Shield breaks", "Stunned!" and "Revived!" were wider than a card on a phone and lay on the next one. Each now has a picture of its own: icicles, falling ice, a crest that splits, a star on the head, eyes that open in the dark. So the words are gone while the picture plays. With Effects None or reduced motion they are still there, and the log has them always.
@@ -13615,6 +13723,24 @@ _Generated from `decisions.json` (2027-01-01). The hub has a searchable, filtera
   - b) the tear uses the halo's colour too
 - **Default:** a) as done
 - **Outcome:** Applied (--best).
+
+**CODEX5-1. The album opens by map** · Decide · Codex · asked 2027-01-02 · decided a
+- Each map is a set with its own count. Held cards stand first, met ones are quiet silhouettes with the fight or pack, unmet ones empty places. All stays one tap away and is remembered.
+  - a) By map by default
+  - b) All by default, as before
+- **Default:** a
+
+**CODEX5-2. One line on top, and no rail** · Decide · Codex · asked 2027-01-02 · decided a
+- The filter column becomes one line above the book, with words on the buttons on a computer. The line also says the new cards left to the next Collection level (a free look) and where the next missing card waits. No new prize was added.
+  - a) One line
+  - b) The column at the left, as before
+- **Default:** a
+
+**APPSIZE2-1. Screens are read after the loading screen** · Decide · Load · asked 2027-01-02 · decided a
+- Screens such as the Codex, deck and shop leave the start, and the app's functions are in eight files instead of six. First download 1.404 to 1.348 MB, a one-line fix 360 to 324 KB. Tapped in the first seconds, a screen may pause briefly.
+  - a) Smaller start
+  - b) Keep the screens in the start
+- **Default:** a
 
 ## Stated rules · 2026-10-21
 

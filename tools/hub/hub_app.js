@@ -1,6 +1,6 @@
 // hub_app.js — the Master Hub's page script, inlined into .hub/index.html by tools/hub/build_hub.py after the CARDS constant.
 // 2026-12-06 (package HUB5X; owner 12-06 02:53: "condense the master hub ... I expect 5-7 tabs only"): six tabs (🎯 Actions, 🎴 Cards, 🗺️ Biomes, 🎨 Art,
-// ✨ VFX, 📖 Docs). A tab is one or more views; each view is a .panel with its old id (p-cards, p-battlefields, p-effects ...), so deep links and the
+// 📖 Docs). A tab is one or more views; each view is a .panel with its old id (p-cards, p-battlefields, p-effects ...), so deep links and the
 // db-backed scripts (battlefields_tab.js, chips_tab.js) work unchanged. Old tab ids open their new home (ALIAS). Kept from before: lazy panels
 // (2026-10-15 / HUB4), the auto-fold of doc sections (HUB5), the card detail sheet opened by any [data-card-open] (HUB8), the global search and the theme.
 (function(){
@@ -15,10 +15,10 @@
   const GRP = {actions: [['actions', '🎯 Actions']], premier: [['premier', '✨ Premier skills'], ['symm', '🔀 Symmetries']], cards: [['cards', '🎴 Cards'], ['skills', '🧮 Skills and costs']], biomes: [['docs', '← 📖 Docs'], ['biomes', '🗺️ Biomes'], ['fields', '🌦️ Field premieres'], ['monsters', '👹 Special monsters'], ['art', '🎨 Art queue'], ['battlefields', '🏞️ Battlefields']],  // 2026-12-06 (HUB6b, owner 12:27: "Art page and biomes page can be fused"): Art is a part of Biomes
     gallery: [['gallery', '🎨 Art']],  // 2026-12-12 (HUBART1): every kind of art in art/, sub-tabs inside (artgal_tab.js)
     live: [['live', '📡 Live']],  // 2026-12-16 (LIVEHUB1): the second top-level mode; its code is lazy/live.js
-    vfx: [['vfx', '✨ Effects'], ['lab', '🔬 Effects Lab', 1], ['playground', '🧪 VFX Playground', 1]], docs: [['docs', '📖 Docs']]};  // 2026-12-06 (HUB6): a third item = a framed page opened from the Effects page, not in the view bar
+    docs: [['docs', '📖 Docs']]};  // 2026-12-06 (HUB6): a third item = a framed pageew bar
   const ALIAS = {skillprem: 'premier', master: 'actions', home: 'actions', review: 'actions', decisions: 'actions', changelog: 'actions', ctable: 'cards', mapcards: 'cards', budget: 'skills',
     units: 'cards', costs: 'skills', ucosts: 'skills', decks: 'biomes', design: 'biomes', progress: 'biomes', curves: 'biomes', curve: 'biomes', difficulty: 'biomes',
-    balance: 'biomes', deckopt: 'biomes', library: 'art', effects: 'vfx', chips: 'vfx', feelings: 'docs', doclib: 'docs', guide: 'docs', resources: 'docs', dialogues: 'docs'};
+    balance: 'biomes', deckopt: 'biomes', library: 'art', feelings: 'docs', doclib: 'docs', guide: 'docs', resources: 'docs', dialogues: 'docs'};
   const SUBOF = {budget: 'skv-costs', costs: 'skv-costs', ucosts: 'skv-costs'};  // 2026-12-06 (HUB5Xb): old editor tab ids open their editor inside Skills and costs
   const grpOf = id=> GRP[id] && !PARENT[id] ? id : Object.keys(GRP).find(g=> GRP[g].some(m=> m[0] === id));
   const grpLast = {}; let lastThink = 'actions';

@@ -78,7 +78,12 @@ document.querySelector('.views').onclick = e=>{ const b = e.target.closest('[dat
 const big = $('big'), solo = $('solo');
 let ready = false, half = false, key = null;
 function send(){ if(!cur || cur.film || !cur.v.length || !ready) return; solo.contentWindow.postMessage({vx:'play', id:cur.id, key, speed:half ? .5 : 1}, '*'); }
-addEventListener('message', e=>{ if(e.source === solo.contentWindow && e.data && e.data.vx === 'ready'){ ready = true; send(); } });
+// the Lab draws the board by the window's size, so the stage is drawn at one fixed size and scaled to the room there is
+let soloH = 0;
+function fit(){ if(solo.hidden || !big.open) return; const room = $('stage').clientWidth, w = room < 600 ? 480 : 940, z = Math.min(1, room / w), h = soloH || 560;
+  solo.style.width = w + 'px'; solo.style.height = '700px'; solo.style.transform = `scale(${z})`; solo.style.marginBottom = (Math.min(h, 700) * z - 700) + 'px'; }
+addEventListener('resize', fit);
+addEventListener('message', e=>{ if(e.source !== solo.contentWindow || !e.data) return; if(e.data.vx === 'ready'){ ready = true; send(); } if(e.data.vx === 'size' && e.data.h > 60){ soloH = e.data.h; fit(); } });
 function showFilm(f){ const img = $('bigFilm'); solo.hidden = true; if(ready) solo.contentWindow.postMessage({vx:'stop'}, '*'); $('noPlay').hidden = true;
   img.hidden = false; img.alt = f.name; img.classList.toggle('wide', f.wh[0] > f.wh[1] * 2.5); img.src = f.file; }
 function open(e, from){
@@ -97,6 +102,7 @@ function open(e, from){
   }
   $('sayText').value = ''; $('sayOut').textContent = '';
   if(!big.open) big.showModal();
+  soloH = 0; fit();
   if(play){ if(!solo.getAttribute('src')) solo.src = 'effects.html'; else send(); }
 }
 function close(){ if(ready) solo.contentWindow.postMessage({vx:'stop'}, '*'); cur = null; }

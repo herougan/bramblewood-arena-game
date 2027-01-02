@@ -40,7 +40,7 @@ dialog{width:min(900px, 100vw - 16px); max-height:calc(100dvh - 16px); padding:1
 dialog::backdrop{background:rgba(0,0,0,.65);}
 .big-h{display:flex; gap:8px; align-items:center;} .big-h h2{flex:1; margin:0; font:800 18px/1.2 'Baloo 2',system-ui,sans-serif; min-width:0;}
 .stage{margin:8px 0; background:var(--surface-2); border-radius:12px; overflow:auto; max-height:56dvh;}
-.stage iframe{display:block; width:100%; height:min(52dvh,440px); border:0;}
+.stage{overflow:hidden auto;} .stage iframe{display:block; border:0; transform-origin:0 0;}
 .stage img{display:block; max-width:100%; height:auto; margin:0 auto;} .stage img.wide{max-width:none; height:52dvh;}
 .stage p{padding:24px 16px; margin:0; text-align:center; color:var(--ink-muted);}
 .acts{display:flex; flex-wrap:wrap; gap:8px;} #variants{display:contents;}

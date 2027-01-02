@@ -852,3 +852,4 @@ run node tests/playfix1-2027-01-02.js # 2027-01-02 (package PLAYFIX1; playwright
 run node tests/hint1-2027-01-02.js # 2027-01-02 (package HINT1; playwright): the cheap card you already own after a second loss: the rule, Put 3 in, Undo, once a fight, in view on a phone
 run node tests/gull1-2027-01-02.js # 2027-01-02 (package GULL1; playwright): the village's gull looks where it flies, edge to edge, lands and leaves, a redraw leaves it alone
 run node tests/setz1-2027-01-02.js # 2027-01-02 (SETZ1; playwright): nothing of the hand over the open Settings; the swords and the heart leave the card's picture room
+run node tests/vfxhub1-2027-01-02.js # 2027-01-02 (package VFXHUB1; playwright): the VFX hub builds, holds every effect of the former Master Hub tab, moves only what is in view; the Master Hub keeps one link
