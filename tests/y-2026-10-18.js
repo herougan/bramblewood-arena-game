@@ -20,7 +20,7 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  âœ
 const fnSrc = name=>{ const i = src.indexOf(`\nfunction ${name}(`); if(i < 0) return ''; let d = 0, j = src.indexOf('{', i); for(let k = j; k < src.length; k++){ const ch = src[k]; if(ch === '{') d++; else if(ch === '}'){ d--; if(!d) return src.slice(i, k + 1); } } return ''; };
 
 // ---- 1. Codex tile cache key
-ok(/sig = tileEnv \+ \(owned \? 'o' : '-'\) \+ \(liveCards\[id\] \? 'e' : '-'\) \+ \(ra \? \(revealAfterMet\(ra\) \? 'R' : 'r'\) : '-'\)/.test(src) && /const ra = cardRevealAfter\(d\); sig = /.test(src), '1. the tile key has the revealAfter state');
+ok(/sig = tileEnv \+ \(owned \? 'o' : ghost \? 'g' \+ where : '-'\) \+ \(liveCards\[id\] \? 'e' : '-'\) \+ \(ra \? \(revealAfterMet\(ra\) \? 'R' : 'r'\) : '-'\)/.test(src) && /const ra = cardRevealAfter\(d\); sig = /.test(src), '1. the tile key has the revealAfter state');
 
 // ---- 2. texts
 { const m = src.match(/\{key:'cure', category:'evergreen'[^\n]*desc:v=>`([^`]*)`/); const t = m ? m[1] : '';
