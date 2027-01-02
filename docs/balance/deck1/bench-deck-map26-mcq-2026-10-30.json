@@ -1,0 +1,777 @@
+{
+ "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+ "generated": "2027-01-02T09:55:11.839Z",
+ "fingerprint": "2e572d09c010",
+ "map": {
+  "id": "mcq",
+  "num": 26,
+  "name": "Copper Quarry"
+ },
+ "level": 1,
+ "pool": [
+  "badger-sapper",
+  "badger-stonemason",
+  "blue-ringed-octopus",
+  "cave-olm",
+  "dust-hyena",
+  "ghost-crayfish",
+  "gravel-mole",
+  "grotto-lobster",
+  "honey-badger-fury",
+  "horned-lizard",
+  "magpie-collector",
+  "marmot-stonecutter",
+  "ore-smelter-mole",
+  "pika-hoarder",
+  "prospector-mole",
+  "quarry-mole",
+  "quarry-troll",
+  "siege-rhino",
+  "star-nosed-mole",
+  "stoat-cutthroat",
+  "subterraneaner",
+  "tithe-collector",
+  "walrus-icebreaker",
+  "wolf-spider-mother"
+ ],
+ "poolNames": [
+  "Badger Sapper",
+  "Badger Stonemason",
+  "Blue-ringed Octopus",
+  "Cave Olm",
+  "Spotted Hyena",
+  "Cave Crayfish",
+  "Gravel Mole",
+  "Lobster",
+  "Honey Badger",
+  "Horned Lizard",
+  "Magpie Collector",
+  "Marmot Stonecutter",
+  "Ore-Smelter Mole",
+  "Pika",
+  "Prospector Mole",
+  "Mole",
+  "Quarry Troll",
+  "Armoured Rhino",
+  "Star-nosed Mole",
+  "Stoat",
+  "Subterraneaner",
+  "Tithe Collector",
+  "Walrus",
+  "Wolf Spider"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "anchor": [
+   "badger-sapper",
+   "badger-stonemason",
+   "gravel-mole",
+   "honey-badger-fury",
+   "horned-lizard",
+   "magpie-collector",
+   "marmot-stonecutter",
+   "ore-smelter-mole",
+   "pika-hoarder",
+   "prospector-mole",
+   "quarry-troll",
+   "tithe-collector"
+  ],
+  "anchorMin": 10
+ },
+ "settings": {
+  "seed": "deck1",
+  "budget": 6000,
+  "finalGames": 24,
+  "roadWeight": 0,
+  "mode": "map-true"
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:64-1",
+   "label": "vs 64-1 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:64-2",
+   "label": "vs 64-2 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:64-3",
+   "label": "vs 64-3 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:64-4",
+   "label": "vs 64-4 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:64-5",
+   "label": "vs 64-5 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:64-6",
+   "label": "vs 64-6 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:64-7",
+   "label": "vs 64-7 miniboss's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 64-1's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:road26",
+   "label": "vs reference deck (Map 26) under 64-2's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 64-3's field",
+   "weight": 0.1
+  }
+ ],
+ "focuses": [
+  {
+   "id": "big",
+   "label": "big (1+ Lumber cards)",
+   "cards": [
+    "badger-sapper",
+    "badger-stonemason",
+    "blue-ringed-octopus",
+    "ghost-crayfish",
+    "grotto-lobster",
+    "honey-badger-fury",
+    "horned-lizard",
+    "magpie-collector",
+    "ore-smelter-mole",
+    "prospector-mole",
+    "quarry-mole",
+    "quarry-troll",
+    "siege-rhino",
+    "stoat-cutthroat",
+    "subterraneaner",
+    "walrus-icebreaker",
+    "wolf-spider-mother"
+   ],
+   "need": 8
+  },
+  {
+   "id": "swarm",
+   "label": "swarm (0-Lumber cards)",
+   "cards": [
+    "cave-olm",
+    "dust-hyena",
+    "gravel-mole",
+    "marmot-stonecutter",
+    "pika-hoarder",
+    "star-nosed-mole",
+    "tithe-collector"
+   ],
+   "need": 14
+  },
+  {
+   "id": "family:armor",
+   "label": "armor (skill family)",
+   "cards": [
+    "ghost-crayfish",
+    "gravel-mole",
+    "grotto-lobster",
+    "ore-smelter-mole"
+   ],
+   "need": 8
+  },
+  {
+   "id": "open",
+   "label": "open (the strongest deck)",
+   "cards": null,
+   "need": 0
+  }
+ ],
+ "searches": [
+  {
+   "focus": "big",
+   "steps": 5,
+   "moves": 4,
+   "games": 1800,
+   "apartFromEarlier": null
+  },
+  {
+   "focus": "swarm",
+   "steps": 4,
+   "moves": 3,
+   "games": 1540,
+   "apartFromEarlier": 15
+  },
+  {
+   "focus": "family:armor",
+   "steps": 4,
+   "moves": 4,
+   "games": 1500,
+   "apartFromEarlier": 9
+  },
+  {
+   "focus": "open",
+   "steps": 5,
+   "moves": 3,
+   "games": 1720,
+   "apartFromEarlier": 7
+  }
+ ],
+ "apart": 6,
+ "seconds": 417,
+ "games": 7200,
+ "decks": [
+  {
+   "focus": "big",
+   "labels": [
+    "big (14 copies at 1+ Lumber, average 0.7)"
+   ],
+   "deck": {
+    "cave-olm": 3,
+    "gravel-mole": 3,
+    "magpie-collector": 4,
+    "prospector-mole": 3,
+    "subterraneaner": 4,
+    "wolf-spider-mother": 3
+   },
+   "cards": [
+    {
+     "id": "magpie-collector",
+     "name": "Magpie Collector",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "subterraneaner",
+     "name": "Subterraneaner",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "cave-olm",
+     "name": "Cave Olm",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "gravel-mole",
+     "name": "Gravel Mole",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "prospector-mole",
+     "name": "Prospector Mole",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.8292,
+   "ci": [
+    0.7832,
+    0.8752
+   ],
+   "avgLumber": 0.7,
+   "avgWait": 1,
+   "curve": {
+    "0": 6,
+    "1": 14
+   },
+   "resourceMakers": 0,
+   "families": [],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:64-1",
+     "label": "vs 64-1 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-2",
+     "label": "vs 64-2 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-3",
+     "label": "vs 64-3 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-4",
+     "label": "vs 64-4 elite's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-5",
+     "label": "vs 64-5 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-6",
+     "label": "vs 64-6 elite's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-7",
+     "label": "vs 64-7 miniboss's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 64-1's field",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road26",
+     "label": "vs reference deck (Map 26) under 64-2's field",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 64-3's field",
+     "p": 0.9583,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 7
+  },
+  {
+   "focus": "swarm",
+   "labels": [
+    "swarm (15 copies at 0 Lumber)"
+   ],
+   "deck": {
+    "marmot-stonecutter": 3,
+    "pika-hoarder": 4,
+    "star-nosed-mole": 4,
+    "subterraneaner": 4,
+    "tithe-collector": 4,
+    "wolf-spider-mother": 1
+   },
+   "cards": [
+    {
+     "id": "pika-hoarder",
+     "name": "Pika",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "star-nosed-mole",
+     "name": "Star-nosed Mole",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "subterraneaner",
+     "name": "Subterraneaner",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "tithe-collector",
+     "name": "Tithe Collector",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "marmot-stonecutter",
+     "name": "Marmot Stonecutter",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "copies": 1,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.6833,
+   "ci": [
+    0.6264,
+    0.7403
+   ],
+   "avgLumber": 0.25,
+   "avgWait": 0.6,
+   "curve": {
+    "0": 15,
+    "1": 5
+   },
+   "resourceMakers": 0,
+   "families": [],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:64-1",
+     "label": "vs 64-1 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-2",
+     "label": "vs 64-2 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-3",
+     "label": "vs 64-3 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-4",
+     "label": "vs 64-4 elite's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-5",
+     "label": "vs 64-5 skirmish's deck",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-6",
+     "label": "vs 64-6 elite's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-7",
+     "label": "vs 64-7 miniboss's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 64-1's field",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road26",
+     "label": "vs reference deck (Map 26) under 64-2's field",
+     "p": 0.4583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 64-3's field",
+     "p": 0.8333,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 11
+  },
+  {
+   "focus": "family:armor",
+   "labels": [
+    "big (14 copies at 1+ Lumber, average 0.7)",
+    "armor x9"
+   ],
+   "deck": {
+    "ghost-crayfish": 3,
+    "gravel-mole": 3,
+    "grotto-lobster": 3,
+    "magpie-collector": 4,
+    "marmot-stonecutter": 3,
+    "subterraneaner": 4
+   },
+   "cards": [
+    {
+     "id": "magpie-collector",
+     "name": "Magpie Collector",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "subterraneaner",
+     "name": "Subterraneaner",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "ghost-crayfish",
+     "name": "Cave Crayfish",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "gravel-mole",
+     "name": "Gravel Mole",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "grotto-lobster",
+     "name": "Lobster",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "marmot-stonecutter",
+     "name": "Marmot Stonecutter",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.6333,
+   "ci": [
+    0.5741,
+    0.6926
+   ],
+   "avgLumber": 0.7,
+   "avgWait": 1.3,
+   "curve": {
+    "0": 6,
+    "1": 14
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "armor",
+     "n": 9
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:64-1",
+     "label": "vs 64-1 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-2",
+     "label": "vs 64-2 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-3",
+     "label": "vs 64-3 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-4",
+     "label": "vs 64-4 elite's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-5",
+     "label": "vs 64-5 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-6",
+     "label": "vs 64-6 elite's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-7",
+     "label": "vs 64-7 miniboss's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 64-1's field",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road26",
+     "label": "vs reference deck (Map 26) under 64-2's field",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 64-3's field",
+     "p": 0.5,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 13
+  },
+  {
+   "focus": "open",
+   "labels": [
+    "big (10 copies at 1+ Lumber, average 0.5)"
+   ],
+   "deck": {
+    "cave-olm": 3,
+    "gravel-mole": 3,
+    "quarry-troll": 3,
+    "subterraneaner": 4,
+    "tithe-collector": 4,
+    "wolf-spider-mother": 3
+   },
+   "cards": [
+    {
+     "id": "subterraneaner",
+     "name": "Subterraneaner",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "tithe-collector",
+     "name": "Tithe Collector",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "cave-olm",
+     "name": "Cave Olm",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "gravel-mole",
+     "name": "Gravel Mole",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "quarry-troll",
+     "name": "Quarry Troll",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.6208,
+   "ci": [
+    0.5605,
+    0.6811
+   ],
+   "avgLumber": 0.5,
+   "avgWait": 1.15,
+   "curve": {
+    "0": 10,
+    "1": 10
+   },
+   "resourceMakers": 0,
+   "families": [],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:64-1",
+     "label": "vs 64-1 skirmish's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-2",
+     "label": "vs 64-2 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-3",
+     "label": "vs 64-3 skirmish's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-4",
+     "label": "vs 64-4 elite's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-5",
+     "label": "vs 64-5 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-6",
+     "label": "vs 64-6 elite's deck",
+     "p": 0.4583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-7",
+     "label": "vs 64-7 miniboss's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 64-1's field",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road26",
+     "label": "vs reference deck (Map 26) under 64-2's field",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 64-3's field",
+     "p": 0.7083,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 0
+  }
+ ],
+ "reproduce": "node tools/bench/bench.js deck --map mcq --pool badger-sapper,badger-stonemason,blue-ringed-octopus,cave-olm,dust-hyena,ghost-crayfish,gravel-mole,grotto-lobster,honey-badger-fury,horned-lizard,magpie-collector,marmot-stonecutter,ore-smelter-mole,pika-hoarder,prospector-mole,quarry-mole,quarry-troll,siege-rhino,star-nosed-mole,stoat-cutthroat,subterraneaner,tithe-collector,walrus-icebreaker,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,swarm,family:armor,open --anchor badger-sapper,badger-stonemason,gravel-mole,honey-badger-fury,horned-lizard,magpie-collector,marmot-stonecutter,ore-smelter-mole,pika-hoarder,prospector-mole,quarry-troll,tithe-collector --anchor-min 10 --level 1 --mode map-true"
+}

@@ -1,0 +1,787 @@
+{
+ "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+ "generated": "2027-01-02T09:48:10.968Z",
+ "fingerprint": "2e572d09c010",
+ "map": {
+  "id": "msr",
+  "num": 25,
+  "name": "Storm Reef"
+ },
+ "level": 1,
+ "pool": [
+  "bloodscent-shark",
+  "coral-current-eel",
+  "coral-reef-shark",
+  "electric-ray",
+  "goblin-shark",
+  "great-barracuda",
+  "hammerhead-shark",
+  "humpback-elder",
+  "leopard-seal",
+  "narwhal-lancer",
+  "reef-manta-glider",
+  "reef-shark",
+  "sea-turtle-elder",
+  "sperm-whale-elder",
+  "voltaic-eel",
+  "whale-shark"
+ ],
+ "poolNames": [
+  "Bloodscent Shark",
+  "Coral Current Eel",
+  "Coral Reef Shark",
+  "Electric Ray",
+  "Sling-jaw Goblin Shark",
+  "Barracuda",
+  "Hammerhead Shark",
+  "Humpback Whale",
+  "Leopard Seal",
+  "Narwhal",
+  "Manta Ray",
+  "Reef Shark",
+  "Green Sea Turtle",
+  "Sperm Whale Elder",
+  "Electric Eel",
+  "Whale Shark"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "anchor": null,
+  "anchorMin": 0
+ },
+ "settings": {
+  "seed": "bpro2",
+  "budget": 6000,
+  "finalGames": 24,
+  "roadWeight": 0,
+  "mode": "map-true"
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:63-1",
+   "label": "vs 63-1 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:63-2",
+   "label": "vs 63-2 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:63-3",
+   "label": "vs 63-3 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:63-4",
+   "label": "vs 63-4 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:63-5",
+   "label": "vs 63-5 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:63-6",
+   "label": "vs 63-6 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:63-7",
+   "label": "vs 63-7 boss's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 63-1's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:road25",
+   "label": "vs reference deck (Map 25) under 63-2's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 63-3's field",
+   "weight": 0.1
+  }
+ ],
+ "focuses": [
+  {
+   "id": "big",
+   "label": "big (2+ Lumber cards)",
+   "cards": [
+    "bloodscent-shark",
+    "coral-reef-shark",
+    "goblin-shark",
+    "hammerhead-shark",
+    "humpback-elder",
+    "narwhal-lancer",
+    "reef-manta-glider",
+    "reef-shark",
+    "sea-turtle-elder",
+    "voltaic-eel"
+   ],
+   "need": 8
+  },
+  {
+   "id": "swarm",
+   "label": "swarm (1-Lumber cards)",
+   "cards": [
+    "coral-current-eel",
+    "electric-ray",
+    "great-barracuda",
+    "leopard-seal",
+    "sperm-whale-elder",
+    "whale-shark"
+   ],
+   "need": 14
+  },
+  {
+   "id": "family:tide",
+   "label": "tide (skill family)",
+   "cards": [
+    "coral-current-eel",
+    "coral-reef-shark",
+    "electric-ray",
+    "great-barracuda",
+    "hammerhead-shark",
+    "humpback-elder",
+    "narwhal-lancer",
+    "reef-manta-glider",
+    "reef-shark",
+    "sea-turtle-elder",
+    "sperm-whale-elder",
+    "voltaic-eel",
+    "whale-shark"
+   ],
+   "need": 8
+  },
+  {
+   "id": "open",
+   "label": "open (the strongest deck)",
+   "cards": null,
+   "need": 0
+  }
+ ],
+ "searches": [
+  {
+   "focus": "big",
+   "steps": 4,
+   "moves": 3,
+   "games": 1500,
+   "apartFromEarlier": null
+  },
+  {
+   "focus": "swarm",
+   "steps": 62,
+   "moves": 15,
+   "games": 640,
+   "apartFromEarlier": 11
+  },
+  {
+   "focus": "family:tide",
+   "steps": 5,
+   "moves": 2,
+   "games": 1620,
+   "apartFromEarlier": 6
+  },
+  {
+   "focus": "open",
+   "steps": 6,
+   "moves": 2,
+   "games": 1620,
+   "apartFromEarlier": 7
+  }
+ ],
+ "apart": 6,
+ "seconds": 138,
+ "games": 6020,
+ "decks": [
+  {
+   "focus": "swarm",
+   "labels": [
+    "big (4 copies at 2+ Lumber, average 1.2)",
+    "swarm (16 copies at 1 Lumber)",
+    "tide x17",
+    "ranged x7"
+   ],
+   "deck": {
+    "coral-current-eel": 3,
+    "electric-ray": 4,
+    "great-barracuda": 3,
+    "hammerhead-shark": 4,
+    "leopard-seal": 3,
+    "whale-shark": 3
+   },
+   "cards": [
+    {
+     "id": "electric-ray",
+     "name": "Electric Ray",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "hammerhead-shark",
+     "name": "Hammerhead Shark",
+     "copies": 4,
+     "cost": 2,
+     "rarity": "common"
+    },
+    {
+     "id": "coral-current-eel",
+     "name": "Coral Current Eel",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "great-barracuda",
+     "name": "Barracuda",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "leopard-seal",
+     "name": "Leopard Seal",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "whale-shark",
+     "name": "Whale Shark",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.5708,
+   "ci": [
+    0.5118,
+    0.6298
+   ],
+   "avgLumber": 1.2,
+   "avgWait": 1.5,
+   "curve": {
+    "1": 16,
+    "2": 4
+   },
+   "resourceMakers": 3,
+   "families": [
+    {
+     "f": "tide",
+     "n": 17
+    },
+    {
+     "f": "ranged",
+     "n": 7
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:63-1",
+     "label": "vs 63-1 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-2",
+     "label": "vs 63-2 skirmish's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-3",
+     "label": "vs 63-3 skirmish's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-4",
+     "label": "vs 63-4 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-5",
+     "label": "vs 63-5 elite's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-6",
+     "label": "vs 63-6 elite's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-7",
+     "label": "vs 63-7 boss's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 63-1's field",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road25",
+     "label": "vs reference deck (Map 25) under 63-2's field",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 63-3's field",
+     "p": 0.5,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 10
+  },
+  {
+   "focus": "big",
+   "labels": [
+    "big (11 copies at 2+ Lumber, average 1.6)",
+    "tide x13"
+   ],
+   "deck": {
+    "bloodscent-shark": 4,
+    "coral-current-eel": 3,
+    "coral-reef-shark": 4,
+    "great-barracuda": 3,
+    "leopard-seal": 3,
+    "voltaic-eel": 3
+   },
+   "cards": [
+    {
+     "id": "bloodscent-shark",
+     "name": "Bloodscent Shark",
+     "copies": 4,
+     "cost": 2,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "coral-reef-shark",
+     "name": "Coral Reef Shark",
+     "copies": 4,
+     "cost": 2,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "coral-current-eel",
+     "name": "Coral Current Eel",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "great-barracuda",
+     "name": "Barracuda",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "leopard-seal",
+     "name": "Leopard Seal",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "voltaic-eel",
+     "name": "Electric Eel",
+     "copies": 3,
+     "cost": 2,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.5542,
+   "ci": [
+    0.4969,
+    0.6115
+   ],
+   "avgLumber": 1.55,
+   "avgWait": 1.05,
+   "curve": {
+    "1": 9,
+    "2": 11
+   },
+   "resourceMakers": 3,
+   "families": [
+    {
+     "f": "tide",
+     "n": 13
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:63-1",
+     "label": "vs 63-1 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-2",
+     "label": "vs 63-2 skirmish's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-3",
+     "label": "vs 63-3 skirmish's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-4",
+     "label": "vs 63-4 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-5",
+     "label": "vs 63-5 elite's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-6",
+     "label": "vs 63-6 elite's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-7",
+     "label": "vs 63-7 boss's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 63-1's field",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road25",
+     "label": "vs reference deck (Map 25) under 63-2's field",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 63-3's field",
+     "p": 0.5417,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 11
+  },
+  {
+   "focus": "family:tide",
+   "labels": [
+    "big (10 copies at 2+ Lumber, average 1.5)",
+    "tide x17",
+    "strike-first x7"
+   ],
+   "deck": {
+    "coral-reef-shark": 3,
+    "electric-ray": 4,
+    "great-barracuda": 3,
+    "hammerhead-shark": 4,
+    "leopard-seal": 3,
+    "voltaic-eel": 3
+   },
+   "cards": [
+    {
+     "id": "electric-ray",
+     "name": "Electric Ray",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "hammerhead-shark",
+     "name": "Hammerhead Shark",
+     "copies": 4,
+     "cost": 2,
+     "rarity": "common"
+    },
+    {
+     "id": "coral-reef-shark",
+     "name": "Coral Reef Shark",
+     "copies": 3,
+     "cost": 2,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "great-barracuda",
+     "name": "Barracuda",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "leopard-seal",
+     "name": "Leopard Seal",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "voltaic-eel",
+     "name": "Electric Eel",
+     "copies": 3,
+     "cost": 2,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.525,
+   "ci": [
+    0.466,
+    0.584
+   ],
+   "avgLumber": 1.5,
+   "avgWait": 1.2,
+   "curve": {
+    "1": 10,
+    "2": 10
+   },
+   "resourceMakers": 3,
+   "families": [
+    {
+     "f": "tide",
+     "n": 17
+    },
+    {
+     "f": "strike-first",
+     "n": 7
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:63-1",
+     "label": "vs 63-1 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-2",
+     "label": "vs 63-2 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-3",
+     "label": "vs 63-3 skirmish's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-4",
+     "label": "vs 63-4 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-5",
+     "label": "vs 63-5 elite's deck",
+     "p": 0.4583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-6",
+     "label": "vs 63-6 elite's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-7",
+     "label": "vs 63-7 boss's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 63-1's field",
+     "p": 0.4583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road25",
+     "label": "vs reference deck (Map 25) under 63-2's field",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 63-3's field",
+     "p": 0.5,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 7
+  },
+  {
+   "focus": "open",
+   "labels": [
+    "big (14 copies at 2+ Lumber, average 1.7)",
+    "tide x14",
+    "evasion x7"
+   ],
+   "deck": {
+    "goblin-shark": 3,
+    "great-barracuda": 3,
+    "hammerhead-shark": 4,
+    "leopard-seal": 3,
+    "reef-manta-glider": 4,
+    "voltaic-eel": 3
+   },
+   "cards": [
+    {
+     "id": "hammerhead-shark",
+     "name": "Hammerhead Shark",
+     "copies": 4,
+     "cost": 2,
+     "rarity": "common"
+    },
+    {
+     "id": "reef-manta-glider",
+     "name": "Manta Ray",
+     "copies": 4,
+     "cost": 2,
+     "rarity": "common"
+    },
+    {
+     "id": "goblin-shark",
+     "name": "Sling-jaw Goblin Shark",
+     "copies": 3,
+     "cost": 2,
+     "rarity": "rare"
+    },
+    {
+     "id": "great-barracuda",
+     "name": "Barracuda",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "leopard-seal",
+     "name": "Leopard Seal",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "voltaic-eel",
+     "name": "Electric Eel",
+     "copies": 3,
+     "cost": 2,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.525,
+   "ci": [
+    0.4672,
+    0.5828
+   ],
+   "avgLumber": 1.7,
+   "avgWait": 1.5,
+   "curve": {
+    "1": 6,
+    "2": 14
+   },
+   "resourceMakers": 3,
+   "families": [
+    {
+     "f": "tide",
+     "n": 14
+    },
+    {
+     "f": "evasion",
+     "n": 7
+    },
+    {
+     "f": "strike-first",
+     "n": 7
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:63-1",
+     "label": "vs 63-1 skirmish's deck",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-2",
+     "label": "vs 63-2 skirmish's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-3",
+     "label": "vs 63-3 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-4",
+     "label": "vs 63-4 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-5",
+     "label": "vs 63-5 elite's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-6",
+     "label": "vs 63-6 elite's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-7",
+     "label": "vs 63-7 boss's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 63-1's field",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road25",
+     "label": "vs reference deck (Map 25) under 63-2's field",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 63-3's field",
+     "p": 0.5833,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 0
+  }
+ ],
+ "reproduce": "node tools/bench/bench.js deck --map msr --pool bloodscent-shark,coral-current-eel,coral-reef-shark,electric-ray,goblin-shark,great-barracuda,hammerhead-shark,humpback-elder,leopard-seal,narwhal-lancer,reef-manta-glider,reef-shark,sea-turtle-elder,sperm-whale-elder,voltaic-eel,whale-shark --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,family:tide,open --level 1 --mode map-true"
+}

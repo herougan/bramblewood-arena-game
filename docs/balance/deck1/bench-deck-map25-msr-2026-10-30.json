@@ -1,0 +1,837 @@
+{
+ "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+ "generated": "2027-01-02T09:45:48.791Z",
+ "fingerprint": "2e572d09c010",
+ "map": {
+  "id": "msr",
+  "num": 25,
+  "name": "Storm Reef"
+ },
+ "level": 1,
+ "pool": [
+  "bloodscent-shark",
+  "blue-ringed-octopus",
+  "coral-current-eel",
+  "coral-reef-shark",
+  "crown-of-thorns-star",
+  "dust-hyena",
+  "electric-ray",
+  "goblin-shark",
+  "great-barracuda",
+  "grey-seal-bull",
+  "hammerhead-shark",
+  "humpback-elder",
+  "leopard-seal",
+  "lionfish",
+  "narwhal-lancer",
+  "parrotfish",
+  "reef-manta-glider",
+  "reef-shark",
+  "sea-turtle-elder",
+  "siege-rhino",
+  "sperm-whale-elder",
+  "stoat-cutthroat",
+  "swordfish-spearman",
+  "voltaic-eel",
+  "walrus-icebreaker",
+  "whale-shark",
+  "wolf-spider-mother",
+  "yellow-bellied-sea-snake"
+ ],
+ "poolNames": [
+  "Bloodscent Shark",
+  "Blue-ringed Octopus",
+  "Coral Current Eel",
+  "Coral Reef Shark",
+  "Crown-of-thorns Star",
+  "Spotted Hyena",
+  "Electric Ray",
+  "Sling-jaw Goblin Shark",
+  "Barracuda",
+  "Grey Seal",
+  "Hammerhead Shark",
+  "Humpback Whale",
+  "Leopard Seal",
+  "Lionfish",
+  "Narwhal",
+  "Parrotfish",
+  "Manta Ray",
+  "Reef Shark",
+  "Green Sea Turtle",
+  "Armoured Rhino",
+  "Sperm Whale Elder",
+  "Stoat",
+  "Swordfish",
+  "Electric Eel",
+  "Walrus",
+  "Whale Shark",
+  "Wolf Spider",
+  "Sea Snake"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "anchor": [
+   "bloodscent-shark",
+   "coral-current-eel",
+   "coral-reef-shark",
+   "electric-ray",
+   "goblin-shark",
+   "great-barracuda",
+   "hammerhead-shark",
+   "humpback-elder",
+   "leopard-seal",
+   "narwhal-lancer",
+   "reef-manta-glider",
+   "reef-shark",
+   "sea-turtle-elder",
+   "sperm-whale-elder",
+   "voltaic-eel",
+   "whale-shark"
+  ],
+  "anchorMin": 10
+ },
+ "settings": {
+  "seed": "deck1",
+  "budget": 6000,
+  "finalGames": 24,
+  "roadWeight": 0,
+  "mode": "map-true"
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:63-1",
+   "label": "vs 63-1 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:63-2",
+   "label": "vs 63-2 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:63-3",
+   "label": "vs 63-3 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:63-4",
+   "label": "vs 63-4 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:63-5",
+   "label": "vs 63-5 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:63-6",
+   "label": "vs 63-6 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:63-7",
+   "label": "vs 63-7 boss's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 63-1's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:road25",
+   "label": "vs reference deck (Map 25) under 63-2's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 63-3's field",
+   "weight": 0.1
+  }
+ ],
+ "focuses": [
+  {
+   "id": "economy",
+   "label": "economy (resource makers)",
+   "cards": [
+    "dust-hyena",
+    "great-barracuda"
+   ],
+   "need": 6
+  },
+  {
+   "id": "big",
+   "label": "big (2+ Lumber cards)",
+   "cards": [
+    "bloodscent-shark",
+    "coral-reef-shark",
+    "goblin-shark",
+    "hammerhead-shark",
+    "humpback-elder",
+    "narwhal-lancer",
+    "reef-manta-glider",
+    "reef-shark",
+    "sea-turtle-elder",
+    "voltaic-eel"
+   ],
+   "need": 8
+  },
+  {
+   "id": "family:tide",
+   "label": "tide (skill family)",
+   "cards": [
+    "coral-current-eel",
+    "coral-reef-shark",
+    "crown-of-thorns-star",
+    "electric-ray",
+    "great-barracuda",
+    "grey-seal-bull",
+    "hammerhead-shark",
+    "humpback-elder",
+    "lionfish",
+    "narwhal-lancer",
+    "parrotfish",
+    "reef-manta-glider",
+    "reef-shark",
+    "sea-turtle-elder",
+    "sperm-whale-elder",
+    "swordfish-spearman",
+    "voltaic-eel",
+    "whale-shark",
+    "yellow-bellied-sea-snake"
+   ],
+   "need": 8
+  },
+  {
+   "id": "open",
+   "label": "open (the strongest deck)",
+   "cards": null,
+   "need": 0
+  }
+ ],
+ "searches": [
+  {
+   "focus": "economy",
+   "steps": 5,
+   "moves": 4,
+   "games": 1560,
+   "apartFromEarlier": null
+  },
+  {
+   "focus": "big",
+   "steps": 5,
+   "moves": 1,
+   "games": 1800,
+   "apartFromEarlier": 13
+  },
+  {
+   "focus": "family:tide",
+   "steps": 6,
+   "moves": 1,
+   "games": 1720,
+   "apartFromEarlier": 6
+  },
+  {
+   "focus": "open",
+   "steps": 5,
+   "moves": 4,
+   "games": 1780,
+   "apartFromEarlier": 10
+  }
+ ],
+ "apart": 6,
+ "seconds": 252,
+ "games": 7500,
+ "decks": [
+  {
+   "focus": "economy",
+   "labels": [
+    "economy (7 resource makers)",
+    "tide x10"
+   ],
+   "deck": {
+    "bloodscent-shark": 4,
+    "coral-current-eel": 3,
+    "dust-hyena": 4,
+    "great-barracuda": 3,
+    "parrotfish": 4,
+    "walrus-icebreaker": 2
+   },
+   "cards": [
+    {
+     "id": "bloodscent-shark",
+     "name": "Bloodscent Shark",
+     "copies": 4,
+     "cost": 2,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "dust-hyena",
+     "name": "Spotted Hyena",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "parrotfish",
+     "name": "Parrotfish",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "coral-current-eel",
+     "name": "Coral Current Eel",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "great-barracuda",
+     "name": "Barracuda",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "walrus-icebreaker",
+     "name": "Walrus",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "veryrare"
+    }
+   ],
+   "score": 0.7042,
+   "ci": [
+    0.6511,
+    0.7573
+   ],
+   "avgLumber": 0.8,
+   "avgWait": 0.95,
+   "curve": {
+    "0": 8,
+    "1": 8,
+    "2": 4
+   },
+   "resourceMakers": 7,
+   "families": [
+    {
+     "f": "tide",
+     "n": 10
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:63-1",
+     "label": "vs 63-1 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-2",
+     "label": "vs 63-2 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-3",
+     "label": "vs 63-3 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-4",
+     "label": "vs 63-4 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-5",
+     "label": "vs 63-5 elite's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-6",
+     "label": "vs 63-6 elite's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-7",
+     "label": "vs 63-7 boss's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 63-1's field",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road25",
+     "label": "vs reference deck (Map 25) under 63-2's field",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 63-3's field",
+     "p": 0.5,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 10
+  },
+  {
+   "focus": "open",
+   "labels": [
+    "tide x10",
+    "poison x7"
+   ],
+   "deck": {
+    "bloodscent-shark": 4,
+    "coral-current-eel": 3,
+    "dust-hyena": 3,
+    "leopard-seal": 3,
+    "lionfish": 4,
+    "yellow-bellied-sea-snake": 3
+   },
+   "cards": [
+    {
+     "id": "bloodscent-shark",
+     "name": "Bloodscent Shark",
+     "copies": 4,
+     "cost": 2,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "lionfish",
+     "name": "Lionfish",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "coral-current-eel",
+     "name": "Coral Current Eel",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "dust-hyena",
+     "name": "Spotted Hyena",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "leopard-seal",
+     "name": "Leopard Seal",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "yellow-bellied-sea-snake",
+     "name": "Sea Snake",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.6417,
+   "ci": [
+    0.5868,
+    0.6966
+   ],
+   "avgLumber": 1.05,
+   "avgWait": 1.05,
+   "curve": {
+    "0": 3,
+    "1": 13,
+    "2": 4
+   },
+   "resourceMakers": 3,
+   "families": [
+    {
+     "f": "tide",
+     "n": 10
+    },
+    {
+     "f": "poison",
+     "n": 7
+    },
+    {
+     "f": "evasion",
+     "n": 6
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:63-1",
+     "label": "vs 63-1 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-2",
+     "label": "vs 63-2 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-3",
+     "label": "vs 63-3 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-4",
+     "label": "vs 63-4 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-5",
+     "label": "vs 63-5 elite's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-6",
+     "label": "vs 63-6 elite's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-7",
+     "label": "vs 63-7 boss's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 63-1's field",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road25",
+     "label": "vs reference deck (Map 25) under 63-2's field",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 63-3's field",
+     "p": 0.5,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 0
+  },
+  {
+   "focus": "family:tide",
+   "labels": [
+    "economy (7 resource makers)",
+    "tide x14",
+    "cleave x8"
+   ],
+   "deck": {
+    "coral-reef-shark": 3,
+    "dust-hyena": 4,
+    "great-barracuda": 3,
+    "hammerhead-shark": 4,
+    "parrotfish": 4,
+    "siege-rhino": 2
+   },
+   "cards": [
+    {
+     "id": "dust-hyena",
+     "name": "Spotted Hyena",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "hammerhead-shark",
+     "name": "Hammerhead Shark",
+     "copies": 4,
+     "cost": 2,
+     "rarity": "common"
+    },
+    {
+     "id": "parrotfish",
+     "name": "Parrotfish",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "coral-reef-shark",
+     "name": "Coral Reef Shark",
+     "copies": 3,
+     "cost": 2,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "great-barracuda",
+     "name": "Barracuda",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "siege-rhino",
+     "name": "Armoured Rhino",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "veryrare"
+    }
+   ],
+   "score": 0.6375,
+   "ci": [
+    0.5809,
+    0.6941
+   ],
+   "avgLumber": 0.95,
+   "avgWait": 1.2,
+   "curve": {
+    "0": 8,
+    "1": 5,
+    "2": 7
+   },
+   "resourceMakers": 7,
+   "families": [
+    {
+     "f": "tide",
+     "n": 14
+    },
+    {
+     "f": "cleave",
+     "n": 8
+    },
+    {
+     "f": "strike-first",
+     "n": 6
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:63-1",
+     "label": "vs 63-1 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-2",
+     "label": "vs 63-2 skirmish's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-3",
+     "label": "vs 63-3 skirmish's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-4",
+     "label": "vs 63-4 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-5",
+     "label": "vs 63-5 elite's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-6",
+     "label": "vs 63-6 elite's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-7",
+     "label": "vs 63-7 boss's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 63-1's field",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road25",
+     "label": "vs reference deck (Map 25) under 63-2's field",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 63-3's field",
+     "p": 0.5833,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 17
+  },
+  {
+   "focus": "big",
+   "labels": [
+    "big (8 copies at 2+ Lumber, average 1.2)",
+    "economy (7 resource makers)",
+    "tide x11",
+    "cleave x6"
+   ],
+   "deck": {
+    "coral-reef-shark": 4,
+    "dust-hyena": 4,
+    "great-barracuda": 3,
+    "hammerhead-shark": 4,
+    "leopard-seal": 3,
+    "stoat-cutthroat": 2
+   },
+   "cards": [
+    {
+     "id": "coral-reef-shark",
+     "name": "Coral Reef Shark",
+     "copies": 4,
+     "cost": 2,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "dust-hyena",
+     "name": "Spotted Hyena",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "hammerhead-shark",
+     "name": "Hammerhead Shark",
+     "copies": 4,
+     "cost": 2,
+     "rarity": "common"
+    },
+    {
+     "id": "great-barracuda",
+     "name": "Barracuda",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "leopard-seal",
+     "name": "Leopard Seal",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "stoat-cutthroat",
+     "name": "Stoat",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.6083,
+   "ci": [
+    0.5518,
+    0.6649
+   ],
+   "avgLumber": 1.2,
+   "avgWait": 1.15,
+   "curve": {
+    "0": 4,
+    "1": 8,
+    "2": 8
+   },
+   "resourceMakers": 7,
+   "families": [
+    {
+     "f": "tide",
+     "n": 11
+    },
+    {
+     "f": "cleave",
+     "n": 6
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:63-1",
+     "label": "vs 63-1 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-2",
+     "label": "vs 63-2 skirmish's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-3",
+     "label": "vs 63-3 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-4",
+     "label": "vs 63-4 skirmish's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-5",
+     "label": "vs 63-5 elite's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-6",
+     "label": "vs 63-6 elite's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:63-7",
+     "label": "vs 63-7 boss's deck",
+     "p": 0.4583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 63-1's field",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road25",
+     "label": "vs reference deck (Map 25) under 63-2's field",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 63-3's field",
+     "p": 0.5,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 14
+  }
+ ],
+ "reproduce": "node tools/bench/bench.js deck --map msr --pool bloodscent-shark,blue-ringed-octopus,coral-current-eel,coral-reef-shark,crown-of-thorns-star,dust-hyena,electric-ray,goblin-shark,great-barracuda,grey-seal-bull,hammerhead-shark,humpback-elder,leopard-seal,lionfish,narwhal-lancer,parrotfish,reef-manta-glider,reef-shark,sea-turtle-elder,siege-rhino,sperm-whale-elder,stoat-cutthroat,swordfish-spearman,voltaic-eel,walrus-icebreaker,whale-shark,wolf-spider-mother,yellow-bellied-sea-snake --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus economy,big,family:tide,open --anchor bloodscent-shark,coral-current-eel,coral-reef-shark,electric-ray,goblin-shark,great-barracuda,hammerhead-shark,humpback-elder,leopard-seal,narwhal-lancer,reef-manta-glider,reef-shark,sea-turtle-elder,sperm-whale-elder,voltaic-eel,whale-shark --anchor-min 10 --level 1 --mode map-true"
+}
