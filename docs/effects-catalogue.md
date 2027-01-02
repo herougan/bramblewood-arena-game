@@ -2666,6 +2666,10 @@ Owner 2026-12-24 15:49 ("my favourite type of box opening is gilded chest. Excep
 - ✅ **Signs of life** (`expIdle`, `.ex9life`): bubbles, sparks, a candle, the fire, a ripple, a swinging lantern by the host; about 20 s after each draw, then still.
 - Not in the Effects Lab: they need a run; `tools/fx/exfx_strip.js` shows them frame by frame.
 
+## 2027-01-02 additions (package BOAST1): what the rival says about his first hand [CSS]
+`expBoastHTML`, `expBoastTold` in `bramblewood-expedition-ui.js`; styles in the BOAST1 block. Strips: `tools/fx/exfx_strip.js --only '^b-'`.
+- ✅ **He says it** (`exbSay`, `exbDeal`): after the rival has come in, the bubble pops and three backs are dealt. **The answer** (`exbBack`, `exbFace`): the middle card turns over in 0.46 s (`cardFlip`), he speaks (`castleEmote`: a laugh, or a surprise when you caught him), the Shield flies to your bramble or to him (`exHung`, `shieldDrop`). Fight is on the page from the first frame.
+
 ## 2027-01-02 additions (package EXANIM1): the Expedition between its activities [CSS]
 `expWas` (what the page looked like at the tap), `expAfter`, `expWalk`, `expArrive2`, `expHudFx` in `bramblewood-expedition-ui.js`; styles in the EXANIM1 block. Transform, opacity, clip-path; no loop. Strips: `tools/fx/exfx_strip.js --only '^x-'`.
 - ✅ **Merge** (`exTwinL`, `exTwinR`, `exOne`; `exMerge`) · **a card joins, one leaves** (`exJoin`, `exLeave`) · **a heart breaks** (`exHalfL`, `exHalfR`; `exCrack`) · **a win is hung up** (`exHung`; `exTally`, a note higher each).
