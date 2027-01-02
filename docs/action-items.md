@@ -21,7 +21,7 @@ Open items only: one short line each, with its package id, under the roadmap mil
   - [ ] PLAT-7: the desktop's Asian letters miss 96 to 342 characters of newer texts (system font instead): `electron/fonts/build_fonts.py`.
 ### 01-02 state (release at 12:00, owner 02:52)
 - [ ] Next batch, started: MULTI2 (the second player sees the blows, rematch with a twist, high five, watching), BOAST1 (a rival's boast in Rivals, built), HIDE1 (hide one for a friend).
-- [ ] MULTI1: one link fight on the live page between two phones without accounts (the guest's realtime channel could not be tested from here).
+- [x] MULTI1: a link fight on the live page, 01-02 12:31: the owner's account against a new guest in another browser: link, both boards, the guest's Hello, the guest leaving, back on the map. No console errors.
 - [ ] STORYPERF: earthquake (268 ms) and comet (289 ms) over the 250 ms aimed for.
 - [ ] Village: a locked place's name sign blinks out for a moment when touched (in HIDE1).
 - [ ] ROAD5-4: how a player finds the cheap cards he owns (hint after a second loss, or a lesson fight on Map 31).
