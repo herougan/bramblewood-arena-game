@@ -520,6 +520,7 @@ M.deathIrradiation_B = function(el, opts){
   });
 };
 M.deathWater = function(el, opts){
+  { const V = FX.V, o = opts || {}; if(V && V.deathBy && !o.plain && V.deathBy(el, {how:'water', speed:o.speed})){ snd('splash'); return Promise.resolve(); } }
   const D = dying(el); if(!D) return Promise.resolve(); const {t, x, y, w, h, left, bot} = D, s = Math.random() < .5 ? 1 : -1;
   return run(opts, (tl, mk, bag)=>{
     const W = w*1.7, H = h*1.15, sv = svgOver(bag, 0, 0, W, H, 1247), gid = 'fxcw' + (++WAVE_ID);

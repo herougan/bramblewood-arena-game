@@ -1435,7 +1435,7 @@ M.onEvent = function(ev, env){
     else if(ev.field === 'tideSpout'){ mo.spout = {col:ev.col, at:Date.now()}; env.at(450, ()=>{ if(mo.spout && mo.spout.col === ev.col){ mo.spout = null; if(med) M.tideSpout(document.getElementById('battlefieldEl')); } }); }
     break; }
   case 'wash': if(ev.spout && mo.spout && mo.spout.col === ev.col){ mo.spout = null; const t = el(ev.targetUid); if(med) M.tideSpout(bf, {el:t}); } break;
-  case 'lumber': if(ev.rule){ const c = castleOf(isMineSide(m, ev.side)); if(c) M.lumberEvery(c, {to:document.getElementById('hudLumberPill')}); } break;
+  case 'lumber': if(ev.rule && !(root.FX.V && root.FX.V.lumberGained)  ){ const c = castleOf(isMineSide(m, ev.side)); if(c) M.lumberEvery(c, {to:document.getElementById('hudLumberPill')}); } break;
   case 'roundStart': if((ev.round|0) >= 2 && rulesOf(m).enemyOre && med){ const c = castleOf(false); if(c) env.at(200, ()=> M.deepMines(c)); } break;
   }
 };

@@ -49675,12 +49675,16 @@ function drawFlipVfx(cards, deck, baseDelay){
   cards.forEach(el=>{ try{ gsap.getProperty(el, 'x'); }catch(e){} });
   cards.forEach((el, i)=>{ const back = backs[i], r = rects[i]; if(!back) return;
     const delay = (baseDelay||0) + i*0.09;
-    gsap.timeline({delay, onComplete:()=>{ back.remove(); }})
+    const arc = vrLook('drawLeaves', deck, {look: 1}); // 2027-01-02 (VFXRUN4): the pile hops, the card comes on an arc; its frame lights up in its rarity's colour as it turns over
+    const tl = gsap.timeline({delay, onComplete:()=>{ back.remove(); ['transform', 'translate', 'rotate', 'scale'].forEach(k=> el.style.removeProperty(k)); /* GSAP left the hand's own tilt baked in: the card stood at twice its angle */ }})
       .fromTo(el, {x:(d.left + d.width/2) - (r.left + r.width/2), y:(d.top + d.height/2) - (r.top + r.height/2), scaleX:1, scale:.8, rotation:-6},
         {x:0, y:0, scale:1, rotation:0, duration:.42, ease:'power2.out'})
       .to(el, {scaleX:0, duration:.11, ease:'power1.in'}, .3)
       .add(()=>{ back.remove(); })
-      .to(el, {scaleX:1, duration:.13, ease:'back.out(2)', clearProps:'transform'});
+      .to(el, {scaleX:1, duration:.13, ease:'back.out(2)', clearProps:'transform'})
+      .add(()=> vrLook('drawLeaves', deck), 0)
+      .add(()=>{ const c = getCardDefs()[el.getAttribute('data-defid')] || {}, q = RARITY_DEFS.find(x=> x.key === c.rarity) || {}, i = ROAD_RARITY_STEPS.indexOf(q.as || q.key); if(el.isConnected) vrLook('drawGlint', el, {step: i >= 8 ? 3 : i >= 5 ? 2 : i >= 2 ? 1 : 0, col: q.color}); }, .43);
+    if(arc) tl.to(el, {yPercent:-28, duration:.19, ease:'power2.out'}, 0).to(el, {yPercent:0, duration:.22, ease:'power2.in'}, .19);
   });
 }
 function syncLeaderAfford(){ try{ const m = matchState, el = document.getElementById('leaderWidget'); if(!m || !el || !el.classList.contains('summonable')) return; el.classList.toggle('is-unaffordable', !m.engine.canPlay(m.players[myPidInMatch(m)], m.leaderDefId, null)); }catch(e){} }
@@ -51297,7 +51301,7 @@ function updateHqHpDisplay(side, hpOverride){
   const hpText = el.querySelector('.hp');
   const own = (castleCharOf(m, pid) || {}).health; // 2026-12-31 (package CARDFACE1): as cardTileHTML writes it (arrow, three digits)
   if(hpText) hpText.innerHTML = `<i class="sg">❤</i>${hpStatHTML(Math.max(0,hp), hp, hq.maxHp, own != null ? own : hq.maxHp)}`;
-  updateCastleCracks(el, hp, hq.maxHp);
+  updateCastleCracks(el, hp, hq.maxHp); vrLook('brambleFire', el, {f: hq.maxHp > 0 ? hp/hq.maxHp : 1}); // VFXRUN4
   updateHpRibbon(side, hp);
   castleShieldSync(side, hpOverride!==undefined && m.displayHqShield ? m.displayHqShield[side] : undefined);
 }
@@ -52247,6 +52251,8 @@ function deathVfx(uid){
   try{ if(el.querySelector('.guard-plates')){ if(window.UnitFX && UnitFX.guardBreak && fxAtLeast('low') && !el.classList.contains('guard-down') /* FX9 #5: no plates shown, none to break */){ UnitFX.guardBreak(el, {speed:(matchState && matchState.speedMult) || 1}); SoundKit.clang(); } else el.querySelector('.guard-plates').classList.add('is-broken'); } }catch(e){}
   try{ p3Farewell(el); }catch(e){} // 2026-12-02 (package PERSONAL3): the side's farewell look, beside whatever death plays
   { const fxd = {uid, style:deathStyleFor(uid), handled:false}; fxHook('deathLook', el, fxd); if(fxd.handled) return; } // 2026-10-15: a death per cause (FX.C.hooks.deathLook)
+  { const how = {burn:'burn', poison:'poison'}[deathStyleFor(uid)]; // 2027-01-02 (VFXRUN4): eaten by fire, melted by poison (the drowned: FX.C.deathWater)
+    if(how && !(flippingEls.has(String(uid))) && vrLook('deathBy', el, {how})){ if(hasGsap()) gsap.killTweensOf(el, 'opacity,scale,y'); try{ how === 'burn' ? SoundKit.burnAway() : SoundKit.bleedOut('poison'); if(how === 'poison') SoundKit.bubble(); }catch(e){} return; } }
   const skull = document.createElement('div');
   skull.className = 'death-skull';
   skull.textContent = '💀';
@@ -52466,7 +52472,7 @@ function settleStrayBoardCards(waited){
   document.querySelectorAll('.board-card.burning, .board-card.bleeding, .board-card.falling').forEach(el=>{
     if(!alive.has(String(el.dataset.uid))) return;
     el.classList.remove('burning', 'bleeding', 'bleed-bleed', 'bleed-poison', 'bleed-cold'); el.querySelectorAll(':scope > .burn-glow, :scope > .bleed-wash').forEach(g=> g.remove());
-    el.classList.remove('falling'); const ft = el.querySelector('.card-tile');
+    el.classList.remove('falling', 'v4-dying'); const ft = el.querySelector('.card-tile'); if(ft && ft.getAnimations) ft.getAnimations().forEach(a=>{ if(a.id === 'v4die') a.cancel(); }); // VFXRUN4
     if(hasGsap()){ gsap.set(el, {clearProps:'scale,y,opacity'}); if(ft) gsap.set(ft, {clearProps:'transform,filter,opacity'}); }
   });
   // 2026-10-06 (snaps flake): a row where some card is still pinned AND moving (a Flip or entrance
@@ -52792,6 +52798,7 @@ async function resolveRoundCore(opts){
     if(ev.type==='hit' && ev.targetUid!=null) m.lastHurtBy[ev.targetUid] = ev.dmgType || ((getCardDefs()[ev.attDefId]||{}).dmgType) || 'physical';
     else if(ev.type==='poisonTick') m.lastHurtBy[ev.uid] = 'poison';
     else if(ev.type==='bleedTick') m.lastHurtBy[ev.uid] = 'bleed';
+    else if(ev.type==='burnTick') m.lastHurtBy[ev.uid] = 'heat'; // VFXRUN4: killed by Burn it fell like any other
     // 2026-10-15 (user: "I spotted an animation error where the card died before my unit attacked"): a death waits for the
     // blow that caused it to land on screen first (its damage number), then a short beat, so the order is attack, number, death.
     if(ev.type==='death' && ev.uid!=null && m._pendingImpacts && m._pendingImpacts[String(ev.uid)]){
@@ -58087,6 +58094,7 @@ function hqHitBigVfx(el, dmg, ev, fells){
   if(!el) return;
   // 2027-01-01 (VFXRUN1): the contact's star on the bramble's own tile (its emoji burst only where that is not drawn); the blow that fells it cracks its picture, and it stays cracked until it sinks
   const hk = pl2BrambleTile(el).offsetWidth/24 || 3, drawn = vrLook('contact', el, {dmg: Math.max(4, dmg || 0), type: ev && ev.dmgType, crit: ev && ev.crit, kill: !!fells, stop: 80, up: true, px: Math.max(1.5, hk), y: '40%'}); if(fells) vrLook('shatter', el);
+  else { const m = matchState, s = ev && ev.targetSide, mx = m && m.players && s ? m.players[s === 'A' ? 1 : 2].hq.maxHp : 0, left = m && m.displayHqHp && mx > 0 ? (m.displayHqHp[s] - (dmg || 0))/mx : 1; if(left > 0 && left <= .33) vrLook('brambleCrumble', el, {dmg}); } // 2027-01-02 (VFXRUN4): a low bramble loses blocks
   const tier = hqHitTier(dmg), amp = [0, 5, 9, 14, 20][tier], sc = [1, 1.02, 1.035, 1.05, 1.07][tier];
   if(hasGsap()){
     gsap.killTweensOf(el, 'x,scale');
@@ -59042,6 +59050,7 @@ function resourceGainVfx(fromRect, gains){
     setTimeout(()=>{
       const pillEl = document.getElementById(g.pillId);
       if(pillEl){
+        if(g.glyph === '🪵' && matchState){ const pid = viewerHandPid(matchState); if(v4Logs(fromRect, matchState.sideOf(/Enemy$/.test(g.pillId) ? 3 - pid : pid), g.amount)) return; } // VFXRUN4
         pillEl.classList.remove('bing'); void pillEl.offsetWidth; // restart if already mid-bing
         pillEl.classList.add('bing');
         setTimeout(()=> pillEl.classList.remove('bing'), 400);
@@ -59305,7 +59314,7 @@ const DangerPulse = (()=>{
     const m = typeof matchState !== 'undefined' ? matchState : null;
     if(!m || m.over || !m.players || !m.players[1] || !m.players[1].hq) return 0;
     const hq = m.players[1].hq; if(!(hq.maxHp > 0) || hq.hp <= 0) return 0;
-    const f = hq.hp / hq.maxHp; return f < 0.10 ? 2 : f < 0.25 ? 1 : 0;
+    const f = (m.resolving && m.displayHqHp && m.displayHqHp.A != null ? m.displayHqHp.A : hq.hp) / hq.maxHp; return f < 0.10 ? 2 : f < 0.25 ? 1 : 0; // 2027-01-02 (VFXRUN4): the number on screen; the round's end was known before its blows were seen
   }
   function tick(){
     timer = null;
@@ -60477,7 +60486,7 @@ function eighthPassVfx(ev){
     const m5 = matchState, popped = m5 ? (m5._fix3Popped || (m5._fix3Popped = new Set())) : new Set(), fresh = uids.filter(u=> !popped.has(u));
     fresh.forEach(u=> popped.add(u));
     at(140, ()=> fresh.forEach((u, i)=> at(i*60, ()=>{ const t = el(u); if(t) fix3PortalOver(F, t); }))); }
-  if(ev.type === 'lumber' && ev.uid != null && (ev.amount||0) > 0 && !(ev.cause === 'forestry' && window.FX && FX.H && FX.H.forestryLog) /* FX14: Forestry's log */ && skillFxOnce('loot' + ev.uid)){
+  if(ev.type === 'lumber' && ev.uid != null && (ev.amount||0) > 0 && !(window.FX && FX.V && FX.V.lumberGained) /* VFXRUN4: v4Logs */ && !(ev.cause === 'forestry' && window.FX && FX.H && FX.H.forestryLog) /* FX14: Forestry's log */ && skillFxOnce('loot' + ev.uid)){
     const src = el(ev.uid), dest = ev.side === 'A' ? myPill('hudLumberPill') : hqTileEl(ev.side);
     const arc = ()=> F.lootArc(src, dest, {glyph:'🪵', n: Math.min(4, ev.amount)}); if(src && dest){ if(ev.cause === 'delivery') at(Math.round(380 / Math.min(3, matchState.speedMult || 1)), arc); else arc(); } } // 2026-11-13 (FX10): a Delivery's logs leave its crate
   if(ev.type === 'play' && !ev.reserve && (Number(fxOf(ev.defId).prayer) > 0)) at(500, ()=>{ const t = el(ev.uid); if(t) F.prayerLight(t); }); // a Prayer card arrives
@@ -62346,7 +62355,7 @@ function fx10Vfx(ev){
   const t = ev.type, k = ev.kind;
   if(t === 'statusFx' && k === 'avalancheWait') go('snowBury', ev.targetUid, skillFxOnce('fx10snow' + ev.attUid) ? 'snowThump' : null); // one thump an avalanche
   else if(t === 'statusFx' && k === 'en20Ignite') go('igniteFlare', ev.targetUid, 'igniteWhoosh');
-  else if(t === 'burnTick') setTimeout(()=> go('burnLick', ev.uid, 'burnCrackle'), 60); // an upkeep tick: the board redraws first (as afterSettle)
+  else if(t === 'burnTick') setTimeout(()=>{ const rc = matchState && matchState.replayCards && matchState.replayCards[ev.uid]; if(rc && !(rc.hp > 0) && window.FX && FX.V && FX.V.deathBy) return; /* VFXRUN4: the tick that kills: the fire that eats it comes next */ go('burnLick', ev.uid, 'burnCrackle'); }, 60); // an upkeep tick: the board redraws first (as afterSettle)
   else if(t === 'skillSpent'){ const sel = (ev.keys || []).map(s=> /^triggers/.test(s) ? '.ab-trig' : /^\w+$/.test(s) ? `[data-sk="${s}"], .ab-${s}` : '').filter(Boolean).join(', ');
     go('spentPuff', ev.uid, 'spentPuff', e=>{ let c = null; try{ c = (sel && e.querySelector(sel)) || e.querySelector('.badges'); }catch(err){} return {chipRect: c ? c.getBoundingClientRect() : null}; }); }
   else if(t === 'spawn' && k === 'brood') (ev.uids || []).slice(0, 3).forEach((u, i)=>{ if(skillFxOnce('fx10brood' + u)) setTimeout(()=> go('broodDrop', u, null, ()=> ({fromRect: box(ev.nearUid)})), 140 + i*60); }); // the token has landed
@@ -62678,6 +62687,11 @@ function vrLook(k, el, o){ try{ const V = window.FX && FX.V; return el && V && V
 const v3Has = ()=> !!(window.FX && FX.V && FX.V.shieldPix); // VFXRUN3: its looks are in, the older soft ones step aside (they stay for the moment before the effect files have loaded)
 // stunned: the star and the card's own chip say it (the word plate lay over the wheeling stars and the next card)
 function v3Stun(ev, el){ SoundKit.stunTone(); if(!el || vrLook('stunPix', el, {n: ev.amount})) return; shakeEl(el); floatText(el, '💫 Stunned!', 'debuff'); }
+// 2027-01-02 (VFXRUN4): gained Lumber flies to that side's own pile as pixel logs; its number steps up as each one lands. 0: not drawn, the caller keeps the plain look
+function v4Logs(from, side, n, wait){
+  const m = matchState, V = window.FX && FX.V; if(!m || !V || !V.pileOf || !(n > 0)) return 0; const pid = side === 'A' ? 1 : 2, mine = pid === viewerHandPid(m), id = 'hudLumberPill' + (mine ? '' : 'Enemy');
+  return vrLook('lumberGained', V.pileOf(mine), {from, n, wait, land: (i, k)=>{ if(matchState !== m) return; if(!document.getElementById(id)) renderFieldResources(m); const pill = document.getElementById(id); if(!pill) return;
+    const t = [...pill.childNodes].find(x=> x.nodeType === 3 && /\d/.test(x.data)), cur = t ? parseInt(t.data, 10) : NaN, /* a number may still float over it */ max = m.players[pid].lumber | 0; if(cur < max) t.data = ' ' + Math.min(max, cur + (i < k - 1 ? 1 : n - k + 1)); if(i === k - 1) floatText(pill, '+' + n, 'v4sp', {noIcon: true}); }}); }
 function v3Arise(el, c, lands){ return vrLook('arise', el, {lands, w: vrWeight(c && (c.maxHp || c.hp) || 0), ground: vrGround()}); }
 // 1 when the blow is a slam: a bigger number and the field's kick (the stop and the flash are every blow's: vrBlow)
 function cd1Slam(ev, el, kill){
@@ -64099,6 +64113,8 @@ function renderVfxForEvent(ev){
   // — see ACTION_DEFS/runCustomTriggers).
   const RESOURCE_FLOAT_CLASS = {hudPearlPill:'pearl' /* EN8 */, hudGracePill:'grace', hudDevilryPill:'devilry', hudStonePill:'stone', hudLumberPill:'lumber', hudElementalEnergyPill:'elementalenergy'};
   function floatResourceGain(ev, glyph, pillId, sound){
+    const from = ev.uid != null ? boardCardEl(ev.uid) : ev.rule ? hqTileEl(ev.side) : null;
+    if(pillId === 'hudLumberPill' && !['forestry', 'midas'].includes(ev.cause) && !ev.castle && !ev.perk && v4Logs(from, ev.side, ev.amount, ev.cause === 'delivery' ? 380 /* they leave its crate (FX10) */ : 0)) return; // VFXRUN4: each log sounds as it lands (those causes have a look of their own)
     sound();
     const flavorCls = RESOURCE_FLOAT_CLASS[pillId] || 'lumber';
     // a death that pays the OTHER side (the old Worthy cause, 2026-10-12): float it on their Lumber pill, not over the falling card

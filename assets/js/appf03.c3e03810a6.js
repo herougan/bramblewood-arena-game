@@ -1428,7 +1428,7 @@ function updateHqHpDisplay(side, hpOverride){
   const hpText = el.querySelector('.hp');
   const own = (castleCharOf(m, pid) || {}).health;
   if(hpText) hpText.innerHTML = `<i class="sg">❤</i>${hpStatHTML(Math.max(0,hp), hp, hq.maxHp, own != null ? own : hq.maxHp)}`;
-  updateCastleCracks(el, hp, hq.maxHp);
+  updateCastleCracks(el, hp, hq.maxHp); vrLook('brambleFire', el, {f: hq.maxHp > 0 ? hp/hq.maxHp : 1});
   updateHpRibbon(side, hp);
   castleShieldSync(side, hpOverride!==undefined && m.displayHqShield ? m.displayHqShield[side] : undefined);
 }
@@ -1555,6 +1555,7 @@ function hqTileEl(side){ return document.querySelector(`[data-hq="${side}"]`); }
 function hqHitBigVfx(el, dmg, ev, fells){
   if(!el) return;
   const hk = pl2BrambleTile(el).offsetWidth/24 || 3, drawn = vrLook('contact', el, {dmg: Math.max(4, dmg || 0), type: ev && ev.dmgType, crit: ev && ev.crit, kill: !!fells, stop: 80, up: true, px: Math.max(1.5, hk), y: '40%'}); if(fells) vrLook('shatter', el);
+  else { const m = matchState, s = ev && ev.targetSide, mx = m && m.players && s ? m.players[s === 'A' ? 1 : 2].hq.maxHp : 0, left = m && m.displayHqHp && mx > 0 ? (m.displayHqHp[s] - (dmg || 0))/mx : 1; if(left > 0 && left <= .33) vrLook('brambleCrumble', el, {dmg}); }
   const tier = hqHitTier(dmg), amp = [0, 5, 9, 14, 20][tier], sc = [1, 1.02, 1.035, 1.05, 1.07][tier];
   if(hasGsap()){
     gsap.killTweensOf(el, 'x,scale');

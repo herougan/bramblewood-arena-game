@@ -2761,6 +2761,15 @@ Reduced motion and Effects None: the numbers, the battle log and the sounds stay
 - ✅ **Dodge** (`sidestep`, 0.47 s, VFXRUN3b): the step and the outline it leaves; `SkillFX.evasiveDodge` adds only its word (`word: true`).
 - Low: every other frame. Reduced motion and None: the numbers, the words and the sounds.
 
+## 2027-01-02 (package VFXRUN4): five more moments [small canvases stepped by transform]
+`bramblewood-fx-v.js` section 24 (`FX.V`). Lab: `manifest/vfxrun4.js`.
+- ✅ **Lumber paid** (`lumberPaid`, 0.43 s, one to three logs) [logChop]: on your deck pile, called when your Lumber goes down while you plan. New: there was nothing.
+- ✅ **Lumber gained** (`lumberGained`, a log every 75 ms, 0.34 s in the air) [logLand]: replaces `SkillFX.lootArc` for Lumber, `FX.B.lumberEvery`, and the emoji of a pitch. Forestry, Midas and a castle's own gain keep theirs.
+- ✅ **A death by what killed it** (`deathBy`, `how: poison | burn | water`, 0.6 s): replaces `bleedOutVfx('poison')`, `burnAwayVfx` and `FX.C.deathWater` in a fight. Water uses the splash of ART36's sheet (`.an36`).
+- ✅ **A low bramble** (`brambleFire`: a small loop from a third of its Health down, larger from 15%; `brambleCrumble`, 0.54 s, when it is struck) [brickFall], beside the cracks it had. `body.castle-danger`: three hard steps down the two sides.
+- ✅ **A drawn card** (`drawLeaves`, `drawGlint`, 0.28 to 0.46 s, four steps by rarity) [drawGlint].
+- Low: fewer frames, no splash, no stack of logs (a drawn card is as before, from Medium up). Reduced motion and None: as before.
+
 ## Castle emotes (MULTI1, 2027-01-02)
 - ✅ **A castle talks** (`castleEmoteShow`, 2.1 s, CSS transform and opacity only, one element a side): the castle nods, a cut-out creature hops out of the gate, acts the emote (wave, bow, jump, shake, tilt, droop) beside a speech bubble, and hops back. Sound `SoundKit.castleEmote` (latch, then the emote's phrase; the rival's a fourth lower). Runs on a tap, never on a hit. Reduced motion and Effects None: it stands there, still.
 ## High five and the coin of two friends (MULTI2, 2027-01-02)
