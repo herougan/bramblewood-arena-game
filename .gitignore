@@ -35,3 +35,5 @@ tools/agent/tmp-manifest.json.lock
 
 # the listening pages (2027-01-01, TESTDEBT21): megabytes of sound in one file, in history
 docs/design/sound*/listen.html
+.vfxhub/
+.vfxthumbs/
