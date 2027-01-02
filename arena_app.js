@@ -54745,10 +54745,11 @@ function passiveTipCandidates(){
   // "Natural Leader does not need a tutorial. this just might confuse the player").
   // 2026-10-15: a skill still hidden as "?" (SKILL_REVEAL) gets no tip yet; it comes once the skill is revealed. Retired skills none.
   Registry.skills().filter(sd=> sd.key !== 'leader' && !sd.retired && !skillHiddenNow(sd.key)).forEach(sd=>{
-    const desc = ()=>{ const p = PASSIVE_DEFS.find(x=> x.key === sd.key), at = v=>{ try{ return p ? skillText(p, v, {}) : sd.desc(v); }catch(e){ try{ return sd.desc(v); }catch(_){ return ''; } } }; return ui23NoNumbers(_t(at(1)), _t(at(2))); }; // UI23 (#31); 2026-12-31 (FIRSTHOUR2): in the player's language, and only for the tip that shows (it was made for every skill at every look)
+    let shown = null; // 2027-01-02 (PLAYFIX1): the card the tip points at; its own numbers, never a bare "N"
+    const desc = ()=>{ const p = PASSIVE_DEFS.find(x=> x.key === sd.key), at = (v, e)=>{ try{ return p ? skillText(p, v, e || {}) : sd.desc(v); }catch(_e){ try{ return sd.desc(v); }catch(_){ return ''; } } }; return shown ? _t(at(sd.get(shown), shown)) : ui23NoNumbers(_t(at(1)), _t(at(2))); }; // UI23 (#31); 2026-12-31 (FIRSTHOUR2): in the player's language, and only for the tip that shows (it was made for every skill at every look)
     // 2026-11-16 (package COACH2, owner 23:38): Diurnal / Nocturnal / Crepuscular are taught only while the phase pill shows (a day/night cycle runs); skipped, it stays unseen for a later fight
     const dayNightLesson = /^(diurnal|nocturnal|crepuscular)/.test(sd.key);
-    out.push({id:'skill-'+sd.key, get text(){ return `✨ ${_t(sd.label)}: ${desc()}`; }, anchor:()=> (dayNightLesson && !phasePillShows(m)) ? null : coachBoardEl(d=> d.effects && sd.get(d.effects)!==undefined)});
+    out.push({id:'skill-'+sd.key, get text(){ return `✨ ${_t(sd.label)}: ${desc()}`; }, anchor:()=> (dayNightLesson && !phasePillShows(m)) ? null : coachBoardEl(d=> !!(d.effects && sd.get(d.effects)!==undefined && (shown = d.effects)))});
   });
   // statuses, the first time one shows up on any card
   STATUS_TIPS.forEach(t=> out.push({id:t.id, get text(){ return typeof t.text === 'function' ? t.text() : t.text; }, anchor:()=>{
