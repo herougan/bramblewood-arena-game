@@ -80,6 +80,15 @@ SCREENS.update({f'way-{k}': S(f"pzCall('wayCurio', MAP_CURIOSITIES.find(c=> c.ke
 
 SCREENS['hide'] = S("hideCall('hdOpen', {map: 'mp'})", 'bramblewood-hide.js', r'\.hd-', 'hide', '.hd')  # 2027-01-02 (HIDE1)
 SCREENS['hide-seek'] = S("hideCall('hdOpen', {map: 'mp', spot: 1, who: 'frog', from: 'Hazel'})", 'bramblewood-hide.js', r'\.hd-', 'seek', '.hd')
+# 2027-01-02 (DRAW1): the page before a fight by link, with a friend who says nothing; stages by name
+def draw_page(then):
+    return ("(async()=>{ await ensureGroup('draw'); const d = duelLentDeck(7); standardMatchActive = true; _stdDefsCache = null; startLiveRankedMatch({standard: true, friendly: true, battleMode: Registry.defaultBattleMode(), matchId: 'link-x', role: 'peer', mySeat: 2, oppName: 'Hazel', "
+            "myDeck: d, oppDeck: d, myCharacter: 'castle', oppCharacter: 'castle', duel: {code: 'x', host: false, who: 'frog'}}); liveMatchSub = {send(){}}; const m = matchState; m.drawing = true; m.duelDecks = [['box-turtle', 'house-cat', 'fox-kit'], ['garden-snail']]; switchTab('play'); Object.keys(DR1_MS).forEach(k=>{ DR1_MS[k] = 9e6; }); drawOpen(m); const D = DR1; D.met0 = new Set(); dr1Step(D); " + then + " })()")
+DRAW_LINES = "D.foe.id = 'garden-snail'; D.foe.ids = [1, 2]; D.foe.got = new Map([[1, [1, 1, [90, 200, 150, 140, 210, 200, 150, 250, 120, 210]]], [2, [2, 4, [60, 270, 230, 270]]]]); D.foe.done = true; D.foe.doneAt = Date.now(); D.my.id = 'box-turtle'; "
+SCREENS['draw-pick'] = S(draw_page(''), 'bramblewood-draw.js', r'\.dr1-', 'draw-pick', '.dr1-page')
+SCREENS['draw'] = S(draw_page("dr1Pick(D, 'box-turtle');"), 'bramblewood-draw.js', r'\.dr1-', 'draw', '.dr1-page')
+SCREENS['draw-guess'] = S(draw_page(DRAW_LINES + "dr1Go(D, 'guess');"), 'bramblewood-draw.js', r'\.dr1-', 'draw-guess', '.dr1-page')
+SCREENS['draw-show'] = S(draw_page(DRAW_LINES + "D.my.got = D.foe.got; D.my.ids = [1, 2]; D.my.done = true; D.g = 'fox-kit'; D.foe.g = 'box-turtle'; await dr1Settle(D); dr1Go(D, 'show');"), 'bramblewood-draw.js', r'\.dr1-', 'draw-show', '.dr1-page')
 # (screen or '*', rule, regex on the element's name, why it stays). Keep it short; every row needs a reason.
 EXCEPT = [
     ('*', 'small', r'(card-tile|board-card|hq-tile|div\.nm|div\.stats)', 'card-face text is drawn at card scale (style guide section 2)'),
