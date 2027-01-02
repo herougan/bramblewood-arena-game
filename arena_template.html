@@ -1216,7 +1216,7 @@
   .cx-tag{position:absolute; left:4px; bottom:4px; z-index:6; font-size:10px; font-weight:800; padding:1px 6px; border-radius:999px; background:var(--surface); color:var(--ink); border:1px solid var(--surface-border); pointer-events:none;}
   .cx-tag-hidden{background:var(--ink); color:var(--surface);}
   /* 2026-11-03 (package UI18, owner 22:08): the Codex tile's "Swarm [Lvl 1]" flags, for a skill the shown copy only gets at a later level */
-  .cx-lvlsk{display:flex; flex-wrap:wrap; align-items:flex-start; gap:2px; margin-top:11px; /* 2026-12-16 (package UISWEEP4): the card's skill pips hang ~9 px below it; the label pills start under them */ min-width:0;}
+  .cx-lvlsk{display:flex; flex-wrap:wrap; align-items:flex-start; gap:2px; margin-top:18px; /* 2027-01-02 (PLAYFIX1): the card's skill pips hang up to 16 px below it (were half over the first plate) */ min-width:0;}
   .cx-lvlsk i{font-style:normal; font-size:10px; font-weight:800; line-height:14px; padding:0 6px; border-radius:999px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; background:var(--ink); color:var(--surface); opacity:1;}
   .cx-sk-chip.is-mystery{border-style:dashed;}
   .cx-tag-event{left:auto; right:4px; top:4px; bottom:auto; max-width:90%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
@@ -12794,6 +12794,8 @@ html[data-fx="none"] .card-tile > .ui3-tint{display:none;}
 .al-sleeve{position:relative; padding:6px 6px 16px; border-radius:8px; background:linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,.05) 40%, rgba(255,255,255,.12));
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.35), 0 2px 5px rgba(0,0,0,.18);}
 .al-sleeve::after{content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:7; background:linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.16) 42%, rgba(255,255,255,0) 54%);}
+/* 2027-01-02 (PLAYFIX1): two pages side by side have narrow sleeves (57 px cards at 1366, names broke inside a word); the spacing goes to the card */
+.al-two .al-page{padding-left:6px; padding-right:6px;} .al-two .al-grid{--al-sleeve-x:2px; gap:10px 4px;} .al-two .al-sleeve{padding-left:2px; padding-right:2px;}
 .al-slot{min-height:1px; aspect-ratio:var(--al-sar, .66); /* 2026-10-28 (VIS5, L12): an empty slot is a sleeve's height, so the book keeps its full height with few cards */}
 #codexGrid.al-host .al-sleeve .cx-tile-wrap{content-visibility:visible; contain-intrinsic-size:none; padding:0; margin:0;}
 #codexGrid.al-host .card-tile{width:100%;}
