@@ -152,7 +152,7 @@ function skillLongText(p, v, e){
 }
 function skillNewKey(){ try{ const st = skillRevealState(); const f = (st.fresh || [])[0]; return f && !SKILL_NEW_SKIP.has(f.k) && !hiddenSkillSet().has(f.k) ? f.k : ''; }catch(e){ return ''; } }
 function skillNewTagHTML(key){ const k = skillNewKey(); if(!k || k !== key) return '';
-  try{ const st = skillRevealState(), f = (st.fresh || []).find(x=> x.k === k); if(f && !f.seen){ f.seen = true; skillRevealSave(st); } }catch(e){}
+  try{ const st = skillRevealState(), f = (st.fresh || []).find(x=> x.k === k); if(f && !f.seen && !(typeof matchState !== 'undefined' && matchState && matchState.duel)  ){ f.seen = true; skillRevealSave(st); } }catch(e){}
   return ` <span class="sk-new">${escapeHtml(TX('results.new'))}</span>`; }
 function skillNameOnlyNow(key){ const r = SKILL_REVEAL_MAP[key]; if(!r || r.nameFrom == null) return false; if(typeof adminModeEnabled !== 'undefined' && adminModeEnabled) return false;
   try{ if(skillRevealState().keys.includes(key) || ui27Ungated(key)) return false;   const far = furthestMapReached(); return far >= r.nameFrom && far < r.from; }catch(e){ return false; } }
