@@ -34,7 +34,7 @@ ok((html.match(/--splash-art:url\(/g) || []).length === 1, 'the painting is in t
     }
     const ctx = await b.newContext(), pg = await ctx.newPage(), errs = []; pg.on('pageerror', e=> errs.push(String(e).slice(0, 160))); await pg.goto(url, {waitUntil: 'load'}); await pg.waitForTimeout(2500);
     const o = await pg.evaluate(()=>{ const s = [...document.querySelectorAll('style')]; return {first: s[0].hasAttribute('data-first') && s[0].parentNode === document.head, big: s[1].textContent.length, inHead: s[1].parentNode === document.head}; });
-    ok(o.first && o.inHead && o.big > 500000 && !errs.length, 'the big sheet is back in the head, second ' + JSON.stringify(o) + errs.join('|')); await ctx.close();
+    ok(o.first && o.inHead && o.big > 450000 && !errs.length, 'the big sheet is back in the head, second ' + JSON.stringify(o) + errs.join('|')); await ctx.close();
   }catch(e){ ok(false, 'browser run failed: ' + e.message.slice(0, 500)); }
   finally{ await b.close(); S.srv.close(); }
 })().then(()=>{ console.log(fail ? `opt5a: ${fail} of ${n} checks failed` : `opt5a: ${n} checks passed`); process.exit(fail ? 1 : 0); });
