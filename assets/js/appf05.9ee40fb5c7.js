@@ -197,6 +197,7 @@ function cx5Line(defs, visible){
   const bar = document.querySelector('#codexBody > .nav2-rail .ib-bar'); if(!bar) return;
   let b = bar.querySelector('.cx-goal');
   if(!b){ b = document.createElement('button'); b.type = 'button'; b.className = 'cx-goal'; bar.insertBefore(b, bar.firstChild); }
+  const lad = bar.querySelector('.cx-ladder'); if(lad) lad.dataset.word = TX('ui.cx5-owned');
   const up = document.querySelector('body > .coll-up'); if(up){ up.classList.add('in-line'); bar.insertBefore(up, b); }
   clearTimeout(cx5T); cx5T = setTimeout(()=>{ try{ if(!b.isConnected) return;
     const c = collectionScoreInfo(), nx = adminModeEnabled ? null : cx5Next(defs, visible);

@@ -10223,6 +10223,7 @@ function cx5Line(defs, visible){
   const bar = document.querySelector('#codexBody > .nav2-rail .ib-bar'); if(!bar) return;
   let b = bar.querySelector('.cx-goal');
   if(!b){ b = document.createElement('button'); b.type = 'button'; b.className = 'cx-goal'; bar.insertBefore(b, bar.firstChild); }
+  const lad = bar.querySelector('.cx-ladder'); if(lad) lad.dataset.word = TX('ui.cx5-owned'); // what the two numbers count
   const up = document.querySelector('body > .coll-up'); if(up){ up.classList.add('in-line'); bar.insertBefore(up, b); } // a level told on the way here leaves the cards
   clearTimeout(cx5T); cx5T = setTimeout(()=>{ try{ if(!b.isConnected) return; // after the open's first frame
     const c = collectionScoreInfo(), nx = adminModeEnabled ? null : cx5Next(defs, visible);
@@ -10231,6 +10232,17 @@ function cx5Line(defs, visible){
     b.setAttribute('aria-label', lv + (to ? ' · ' + to : ''));
     b.onclick = nx ? ()=>{ codexFilter.shelf = 'map'; codexFilter.q = ''; const q = document.getElementById('cxSearch'); if(q) q.value = ''; codexClearFilters(); const S = codexAlbumState; if(!S) return; const i = S.pages.findIndex(p=> p.parts.some(q=> q.sec.key === nx.key && (q.ids.includes('?' + nx.id) || q.ids.includes(nx.id)))); if(i >= 0) albumGo(i); } : null;
   }catch(e){ console.warn(e); } }, 60);
+}
+// a map's own painting, faint in the room its cards leave at the foot of its page
+function cx5Plates(gridEl){
+  const put = [];
+  gridEl.querySelectorAll(':scope > .al-album > .al-page').forEach(pg=>{
+    const S = codexAlbumState, i = codexPage + (pg.classList.contains('pg-right') ? 1 : 0), p = S && S.pages[i], q = p && p.parts[p.parts.length - 1], id = q && q.sec.key.startsWith('vs1-m-') ? q.sec.key.slice(6) : '';
+    if(!id || !ART_V['maps/' + id]) return;
+    const grid = [...pg.querySelectorAll('.al-grid')].pop(), foot = pg.querySelector('.al-foot'), full = grid && [...grid.children].filter(e=> !e.matches('.al-slot')).pop(); if(!full || !foot) return;
+    const box = pg.getBoundingClientRect(), room = foot.getBoundingClientRect().top - full.getBoundingClientRect().bottom - 16;
+    if(room >= 60) put.push({pg, id, h: Math.min(room, Math.round(box.width * 9 / 16)), b: box.bottom - foot.getBoundingClientRect().top + 6}); });
+  put.forEach(o=>{ const e = document.createElement('i'); e.className = 'al-plate'; e.setAttribute('aria-hidden', 'true'); e.style.cssText = `height:${o.h}px; bottom:${Math.round(o.b)}px; background-image:url(${artUrl('maps/' + o.id)})`; o.pg.appendChild(e); });
 }
 // CODEX5:END
 // groups [{sec, ids (sorted), all}] -> album pages [{sec, ids, all, cont}]: a section starts a page; a long one runs on (cont).
@@ -10299,6 +10311,7 @@ function albumDraw(){
   gridEl.innerHTML = `<div class="al-album pg-book al-${sides.length === 2 ? 'two' : 'one'}">${sides.map((sd, k)=> albumPageHTML(pages[codexPage + k], codexPage + k, sd)).join(sides.length === 2 ? '<div class="al-spine" aria-hidden="true"></div>' : '')}${codexEdgeTabsHTML(codexPage, L.pages, pages.length)}${ribbons ? vs1RibbonsHTML(S.slots, sections, pages.slice(codexPage, codexPage + L.pages).flatMap(p=> (p.parts || [p]).map(q=> q.sec.key))) : ''}</div>`;
   gridEl.querySelectorAll('[data-ribbon]').forEach(b=> b.addEventListener('click', ()=> albumGo(+b.dataset.ribbon)));
   vs1SealCue(gridEl);
+  if(S.plated) cx5Plates(gridEl); else setTimeout(()=>{ if(codexAlbumState === S && gridEl.isConnected){ S.plated = true; cx5Plates(gridEl); } }, 80); // 2027-01-02 (CODEX5): the painting is asked for after the album has opened
   // 2026-12-09 (package PERFCODEX2): the sleeve's proportions are read after this frame's layout (a forced layout in the middle of the open cost about 200 ms on a slow phone) unless an empty slot is waiting for them
   const measureAR = ()=>{
   try{ const sl = gridEl.querySelector('.al-sleeve'); if(sl){ const q = sl.getBoundingClientRect(); if(q.width > 20 && q.height > 20){ const ar = Math.round(q.width / q.height * 1000) / 1000; if(Math.abs((codexSleeveAR[L.key] || 0) - ar) > .004){ codexSleeveAR[L.key] = ar; try{ localStorage.setItem('bramblewood_sleeve_ar_v1', JSON.stringify(codexSleeveAR)); }catch(e){} gridEl.querySelectorAll('.al-grid').forEach(g=> g.style.setProperty('--al-sar', String(ar))); } } } }catch(e){} // VIS5 (L12): the empty slots' proportions

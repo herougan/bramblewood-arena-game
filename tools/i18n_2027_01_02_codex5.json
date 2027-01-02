@@ -44,6 +44,21 @@
    "zh-Hant": "地圖 {n} · {where}",
    "ja": "マップ{n} · {where}",
    "ko": "지도 {n} · {where}"
+  },
+  "ui.cx5-owned": {
+   "en": "Owned",
+   "fr": "Possédées",
+   "de": "Besitz",
+   "es": "Tienes",
+   "it": "Tue",
+   "pt": "Suas",
+   "tl": "Hawak",
+   "ta": "உங்களது",
+   "id": "Dimiliki",
+   "zh-Hans": "拥有",
+   "zh-Hant": "擁有",
+   "ja": "所持",
+   "ko": "보유"
   }
  }
 }
