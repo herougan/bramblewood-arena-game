@@ -33655,7 +33655,7 @@ document.addEventListener('keydown', e=>{
   const k = conquestKeyNav; if(!k || typeof currentTab === 'undefined' || currentTab !== 'play' || playSubTab !== 'conquest') return;
   if((typeof matchState !== 'undefined' && matchState && !matchState.over) || conquestLayoutEdit || conquestLinkEdit) return;
   const t = e.target; if(t && (t.closest && t.closest('input, textarea, select, [contenteditable="true"]'))) return;
-  if(!document.getElementById('conquestCanvas') || document.querySelector('.modal-overlay:not([hidden]) .modal, .ds2-overlay, .po2-stage, .winloss-overlay')) return;
+  if(!document.getElementById('conquestCanvas') || document.querySelector('.modal-overlay:not([hidden]) .modal, .ds2-overlay, .po2-stage, .winloss-overlay, .hd' /* HIDE1: its arrows move the ring in the painting */)) return;
   const go = e.key === 'ArrowUp' ? k.prev : k.next; if(!go || !isMapUnlocked(go, loadConquestProgress())) return; // 2026-10-15: ↑ lower, ↓ higher
   e.preventDefault();
   if(k.map.sub) leaveSubMap(k.map, k.body); else conquestPanTo(go.id, k.body, k.progress);
@@ -73469,7 +73469,7 @@ function triggerEntranceAnimation(instant){
         const fp = !loadFactionChoice() && !loadResumeSnapshot(), tr = !!loadFactionChoice() && !loadResumeSnapshot();
         try{ if(fp) showFactionScreen(); else if(tr) beginTutorialStage(loadTutorialStage()); }catch(e){ inner(); } });
     }
-    if(!splash){ if(needsFactionPick || needsTutorialResume) enterTutorialFlow(); else if(!tryResumeAbandonedMatch()){ switchTab('home'); maybeRemindSignIn(); } clearWatchdog(); return; }
+    if(!splash){ if(needsFactionPick || needsTutorialResume) hideFirst(()=> enterTutorialFlow()); else if(!tryResumeAbandonedMatch()){ switchTab('home'); maybeRemindSignIn(); } clearWatchdog(); return; }
     // Render Home UNDERNEATH the still-visible overlay first, so the peel-off/fade genuinely
     // reveals a real page rather than a blank wrap for however long the animation takes.
     switchTab('home');
@@ -73479,7 +73479,7 @@ function triggerEntranceAnimation(instant){
     setTimeout(()=>{
       try{
         splash.hidden = true; splash.classList.remove('leaving');
-        enterTutorialFlow();
+        hideFirst(()=> enterTutorialFlow());
         if(!needsFactionPick && !needsTutorialResume && !tryResumeAbandonedMatch()) maybeRemindSignIn();
       }catch(eInner){
         console.error('[Bramblewood] entrance animation callback failed:', eInner);
@@ -75197,10 +75197,13 @@ if(duelAsked) setTimeout(()=>{ if(duelAsked.bad) showToast(TX('ui.multi1-badlink
 // its check of the link are a late file (bramblewood-hide.js, canonical/hide.json); here are its doors: the link, the map's menu (cqMapMenu), the Play a friend window.
 const HIDE_MAPS = ['mf', 'mb', 'mq', 'mp', 'mc', 'mw', 'm4', 'mh', 'mr', 'm7', 'my', 'mt']; // the maps with places, as in canonical/hide.json (tests/hide1-2027-01-02.js compares them)
 function hideUrl(s){ return duelUrl(s, 'hide'); }
-function hideCall(f, ...a){ return ensureGroup('hide').then(()=> window[f](...a)).catch(e=>{ console.error('[hide]', e); showToast(TX('net.something-went-wrong'), 'warn'); }); }
-const hideAsked = (()=>{ try{ const u = new URL(location.href), q = u.searchParams; if(!q.has('hide')) return null; const o = {s: String(q.get('hide')).slice(0, 40), from: String(q.get('from') || '').replace(/[<>"`&]/g, '').trim().slice(0, 24)};
-  q.delete('hide'); q.delete('from'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); return o; }catch(e){ return null; } })();
-if(hideAsked && !duelAsked) setTimeout(()=> hideCall('hdLink', hideAsked.s, hideAsked.from), 0);
+function hideCall(f, ...a){ return ensureGroup('hide').then(()=> window[f](...a)).catch(e=>{ console.error('[hide]', e); hideLinkDone(); showToast(TX('net.something-went-wrong'), 'warn'); }); }
+const hideAsked = (()=>{ try{ const u = new URL(location.href), q = u.searchParams; if(!q.has('hide')) return null; const o = {s: String(q.get('hide')).slice(0, 40), from: String(q.get('from') || '').replace(/[<>"`&]/g, '').trim().slice(0, 24)}; return o; }catch(e){ return null; } })();
+// the link stays in the address until its painting is open or it proves bad: until then, and while a painting is open, the tutorial waits with its own start (triggerEntranceAnimation)
+function hideLinkDone(){ try{ const u = new URL(location.href); if(!u.searchParams.has('hide')) return; u.searchParams.delete('hide'); u.searchParams.delete('from'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }catch(e){} }
+function hideFirst(f){ const busy = ()=> /[?&]hide=/.test(location.search) || !!document.querySelector('.hd'); if(!busy()) return f();
+  const t = setInterval(()=>{ if(matchState) return clearInterval(t) /* a fight the player began himself */; if(!busy()){ clearInterval(t); f(); } }, 300); }
+if(hideAsked){ if(duelAsked) hideLinkDone(); else setTimeout(()=> hideCall('hdLink', hideAsked.s, hideAsked.from), 0); }
 // HIDE1:END
 
 /* ---- Voice barks (2026-10-16, user: "Okay to samples. Add more samples to our heroic and above cards." and "I like the animal
