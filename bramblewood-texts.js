@@ -6342,7 +6342,22 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.sfx-rain": "Tip the leaf",
   "ui.multi1-quiet": "{name} has gone quiet",
   "ui.multi1-quiet-2": "Their phone may be asleep. The fight goes on when they are back.",
-  "ui.multi1-wait": "Keep waiting"
+  "ui.multi1-wait": "Keep waiting",
+  "ui.bst-h1": "My {name} is in my first hand. You have my word.",
+  "ui.bst-h2": "Fair warning: my {name} is in my first hand.",
+  "ui.bst-s1": "My {name} is in my first hand. Probably. Yes.",
+  "ui.bst-s2": "Hm. My {name} is in my first hand, I think.",
+  "ui.bst-t1": "Ha! My {name} is in my first hand. Tremble!",
+  "ui.bst-t2": "My {name}, in my first hand! Would I lie?",
+  "ui.bst-yes": "I believe you",
+  "ui.bst-no": "That's a lie",
+  "ui.bst-rule": "Right: your bramble starts with {n} Shield. Wrong: theirs does.",
+  "ui.bst-a-got": "Ha! You got me.",
+  "ui.bst-a-fool": "You believed that?",
+  "ui.bst-a-true": "As I said. Here it is.",
+  "ui.bst-a-here": "A lie? Look here.",
+  "ui.bst-won": "Right! +{n} Shield for your bramble",
+  "ui.bst-lost": "Wrong. +{n} Shield for their bramble"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 // 2026-12-31 (package OPT15): the built page starts with the texts a start names; the others come with the late files ("words", tools/build/pieces.py words). Asked for one before that, it is read there and then.

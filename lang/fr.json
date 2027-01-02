@@ -7972,5 +7972,20 @@
  "Hold to see all {n}": "Maintiens pour voir les {n}",
  "{name} has gone quiet": "{name} ne répond plus",
  "Their phone may be asleep. The fight goes on when they are back.": "Son téléphone est peut-être en veille. Le combat reprend à son retour.",
- "Keep waiting": "Continuer d'attendre"
+ "Keep waiting": "Continuer d'attendre",
+ "My {name} is in my first hand. You have my word.": "{name} est dans ma main de départ. Parole d'honneur.",
+ "Fair warning: my {name} is in my first hand.": "Je te préviens : {name} est dans ma main de départ.",
+ "My {name} is in my first hand. Probably. Yes.": "{name} est dans ma main de départ. Sans doute. Oui.",
+ "Hm. My {name} is in my first hand, I think.": "Hm. {name} est dans ma main de départ, je crois.",
+ "Ha! My {name} is in my first hand. Tremble!": "Ha ! {name} est dans ma main de départ. Tremble !",
+ "My {name}, in my first hand! Would I lie?": "{name}, dans ma main de départ ! Moi, mentir ?",
+ "I believe you": "Je te crois",
+ "That's a lie": "C'est faux",
+ "Right: your bramble starts with {n} Shield. Wrong: theirs does.": "Juste : ton roncier commence avec {n} de bouclier. Faux : le leur.",
+ "Ha! You got me.": "Ha ! Bien vu.",
+ "You believed that?": "Tu as cru ça ?",
+ "As I said. Here it is.": "Je l'avais dit. Le voici.",
+ "A lie? Look here.": "Faux ? Regarde.",
+ "Right! +{n} Shield for your bramble": "Juste ! +{n} de bouclier pour ton roncier",
+ "Wrong. +{n} Shield for their bramble": "Raté. +{n} de bouclier pour leur roncier"
 }

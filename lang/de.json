@@ -7971,5 +7971,20 @@
  "Hold to see all {n}": "Halten: alle {n} zeigen",
  "{name} has gone quiet": "{name} meldet sich nicht",
  "Their phone may be asleep. The fight goes on when they are back.": "Das Handy schläft vielleicht. Der Kampf geht weiter, wenn er zurück ist.",
- "Keep waiting": "Weiter warten"
+ "Keep waiting": "Weiter warten",
+ "My {name} is in my first hand. You have my word.": "{name} ist in meiner Starthand. Ehrenwort.",
+ "Fair warning: my {name} is in my first hand.": "Nur zur Warnung: {name} ist in meiner Starthand.",
+ "My {name} is in my first hand. Probably. Yes.": "{name} ist in meiner Starthand. Wahrscheinlich. Ja.",
+ "Hm. My {name} is in my first hand, I think.": "Hm. {name} ist in meiner Starthand, glaube ich.",
+ "Ha! My {name} is in my first hand. Tremble!": "Ha! {name} ist in meiner Starthand. Zittere!",
+ "My {name}, in my first hand! Would I lie?": "{name}, in meiner Starthand! Würde ich lügen?",
+ "I believe you": "Ich glaube dir",
+ "That's a lie": "Gelogen!",
+ "Right: your bramble starts with {n} Shield. Wrong: theirs does.": "Richtig: Deine Dornenhecke beginnt mit {n} Schild. Falsch: ihre.",
+ "Ha! You got me.": "Ha! Erwischt.",
+ "You believed that?": "Das hast du geglaubt?",
+ "As I said. Here it is.": "Wie gesagt. Hier, bitte.",
+ "A lie? Look here.": "Gelogen? Sieh her.",
+ "Right! +{n} Shield for your bramble": "Richtig! +{n} Schild für deine Dornenhecke",
+ "Wrong. +{n} Shield for their bramble": "Falsch. +{n} Schild für ihre Dornenhecke"
 }

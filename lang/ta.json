@@ -7973,5 +7973,20 @@
  "Hold to see all {n}": "{n} அனைத்தையும் காண அழுத்திப் பிடி",
  "{name} has gone quiet": "{name} பதிலளிக்கவில்லை",
  "Their phone may be asleep. The fight goes on when they are back.": "அவரது ஃபோன் உறக்கத்தில் இருக்கலாம். திரும்பியதும் சண்டை தொடரும்.",
- "Keep waiting": "தொடர்ந்து காத்திரு"
+ "Keep waiting": "தொடர்ந்து காத்திரு",
+ "My {name} is in my first hand. You have my word.": "{name} என் முதல் கையில் உள்ளது. சத்தியம்.",
+ "Fair warning: my {name} is in my first hand.": "எச்சரிக்கை: {name} என் முதல் கையில் உள்ளது.",
+ "My {name} is in my first hand. Probably. Yes.": "{name} என் முதல் கையில் உள்ளது. அநேகமாக. ஆம்.",
+ "Hm. My {name} is in my first hand, I think.": "ம்ம். {name} என் முதல் கையில் உள்ளது, என்று நினைக்கிறேன்.",
+ "Ha! My {name} is in my first hand. Tremble!": "ஹா! {name} என் முதல் கையில் உள்ளது. நடுங்கு!",
+ "My {name}, in my first hand! Would I lie?": "{name}, என் முதல் கையில்! நான் பொய் சொல்வேனா?",
+ "I believe you": "நம்புகிறேன்",
+ "That's a lie": "அது பொய்",
+ "Right: your bramble starts with {n} Shield. Wrong: theirs does.": "சரி: உன் முட்புதர் {n} கேடயத்துடன் தொடங்கும். தவறு: அவர்களுடையது.",
+ "Ha! You got me.": "ஹா! பிடித்துவிட்டாய்.",
+ "You believed that?": "அதை நம்பினாயா?",
+ "As I said. Here it is.": "சொன்னேன் அல்லவா. இதோ.",
+ "A lie? Look here.": "பொய்யா? இங்கே பார்.",
+ "Right! +{n} Shield for your bramble": "சரி! உன் முட்புதருக்கு +{n} கேடயம்",
+ "Wrong. +{n} Shield for their bramble": "தவறு. அவர்கள் முட்புதருக்கு +{n} கேடயம்"
 }

@@ -7973,5 +7973,20 @@
  "Hold to see all {n}": "길게 눌러 {n}개 모두 보기",
  "{name} has gone quiet": "{name}님이 응답이 없어요",
  "Their phone may be asleep. The fight goes on when they are back.": "휴대폰이 잠들었을 수 있어요. 돌아오면 이어져요.",
- "Keep waiting": "계속 기다리기"
+ "Keep waiting": "계속 기다리기",
+ "My {name} is in my first hand. You have my word.": "{name}, 내 첫 손패에 있다. 맹세하지.",
+ "Fair warning: my {name} is in my first hand.": "미리 경고하지. {name}, 내 첫 손패에 있어.",
+ "My {name} is in my first hand. Probably. Yes.": "{name}, 내 첫 손패에 있어. 아마도. 응, 있어.",
+ "Hm. My {name} is in my first hand, I think.": "흠. {name}, 내 첫 손패에 있는 것 같아.",
+ "Ha! My {name} is in my first hand. Tremble!": "하! {name}, 내 첫 손패에 있다. 떨어라!",
+ "My {name}, in my first hand! Would I lie?": "{name}, 내 첫 손패에 있지! 내가 거짓말하겠어?",
+ "I believe you": "믿을게",
+ "That's a lie": "거짓말이야",
+ "Right: your bramble starts with {n} Shield. Wrong: theirs does.": "맞히면 내 덤불이 보호막 {n}으로 시작. 틀리면 상대 덤불.",
+ "Ha! You got me.": "하! 들켰네.",
+ "You believed that?": "그걸 믿었어?",
+ "As I said. Here it is.": "말했잖아. 여기 있지.",
+ "A lie? Look here.": "거짓말? 여길 봐.",
+ "Right! +{n} Shield for your bramble": "정답! 내 덤불 보호막 +{n}",
+ "Wrong. +{n} Shield for their bramble": "오답. 상대 덤불 보호막 +{n}"
 }

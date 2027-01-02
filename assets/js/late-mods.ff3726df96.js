@@ -25,7 +25,7 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
     FX:{mossyStone:{winHeal:0, hp:5}, herbPouch:{winHeal:0, hp:8}, hearthstone:{winHeal:0, hp:13, rest:10}, barkCup:{heal:0, hp:5, rest:5}, dewdrop:{heal:0, winHeal:0, hp:5, rest:5}, kettle:{hp:3, rest:10}, everspring:{winHeal:0, hp:35},
       worldSeed:{winHeal:0}, acorn:{shells:20, hp:4}, seedPouch:{hp:10}, glowJar:{hp:5}, windVane:{hp:5}, moonstone:{hp:8}, sunstone:{hp:8}, waxSeal:{hp:4}, scoutsCompass:{hp:5}, royalCharter:{shells:30}, twinFigurine:{hp:9}, oldMap:{hp:2}, oakHeart:{hp:8}, pinecone:{hp:3}, copperBell:{hp:3}, antlerCrown:{hp:9}, cartographerSet:{hp:9}, hornbeam:{hp:4}, riverPearl:{hp:5}, twine:{hp:5}, sling:{hp:4}, bleedingMoss:{hp:6}, venomGland:{hp:4}, pricklyBur:{hp:4}, tortoiseComb:{hp:7}, mirrorShard:{hp:12}, heraldHorn:{hp:9}, briarMoat:{hp:5}, amberHeart:{hp:15}, elderBark:{hp:12}},
     POWER:'any', WON:0, AID:{on:null, hp:10, atk:6},
-    CH:{sky:1, road:3, wild:{card:4, relic:3, sale:3}, off:1, moon:1},
+    CH:{sky:1, road:3, wild:{card:4, relic:3, sale:3}, off:1, moon:1, boast:3, guess:6  },
     ACT_N:{lab:3, altar:3}, ART_OUT:['t2', 't5', 't6', 'b4', 'b5', 'b6', 'r3', 'r5', 't3', 'r2'],
     BANDS:[[[0, 2], [0, 2], [1, 3]], [[0, 2], [2, 3], [2, 4]], [[2, 3], [2, 4], [3, 5]], [[2, 4], [3, 5], [3, 6]]]}};
 const ROUND_V = 4, LOOP_V = 5;
@@ -394,7 +394,7 @@ function newRun(seed, starter, now, v, day, opts){
   const run = {v: round ? ROUND_V : 2, id: String(seed) + '@' + (Number(now) || 0), seed: String(seed), starter: round ? null : starter, army, floor: loop ? EX.L5.FLOOR[0] : round ? EX.MIN_FLOOR : EX.FLOOR, levels, patches:{}, boons:[], leader:null, relics:[], field:[], fx:[], br:{arm:0, sh:0, mend:0}, shells:0, hp: EX.HP, maxHp: EX.HP,
     act:1, row:0, lane:-1, path:'', bosses:0, done:0, pending:null, over:null, daily:null, counted:false, updatedAt: Number(now) || 0};
   if(round){ day = Number(day) || 0; const d = dayOf(wild ? 'wilds:' + seed : day), U = unlockedOf(opts && opts.unlocked), lead = U && U.leaders ? d.order.filter(id=> U.leaders.includes(id)).slice(0, EX.START.CHARS) : d.leaders;
-    Object.assign(run, {day, twist: d.twist, unlocked: U, ranked: !!(opts && opts.ranked), opps: [], round: 1, wins: 0, losses: 0, draws: 0, hearts: EX.HEARTS, fights: 0, missions: [], given: 0, mdone: 0, owed: 0, rest: 0, boss: null, log: []}, loop ? {loop: LOOP_V, nums: NUMS, ch: 1, sys: wild ? SYSTEMS[0]   : systemsFor(day, 1, EX.L5.CH.moon ? SYSTEMS : SYSTEMS.slice(0, 5))[0], held: null, mode: wild ? 'wilds' : 'rivals'} : {});
+    Object.assign(run, {day, twist: d.twist, unlocked: U, ranked: !!(opts && opts.ranked), opps: [], round: 1, wins: 0, losses: 0, draws: 0, hearts: EX.HEARTS, fights: 0, missions: [], given: 0, mdone: 0, owed: 0, rest: 0, boss: null, log: []}, loop ? {loop: LOOP_V, nums: NUMS, ch: 2  , sys: wild ? SYSTEMS[0]   : systemsFor(day, 1, EX.L5.CH.moon ? SYSTEMS : SYSTEMS.slice(0, 5))[0], held: null, mode: wild ? 'wilds' : 'rivals'} : {});
     if(wild) Object.assign(run, {step: Math.max(0, Math.min(STEPS.length, Number(opts.step) | 0)), hearts: MODES.wilds.hearts, ranked: false}); else { giveMission(run, true); giveMission(run, false); } run.pending = {k:'leader', o: lead.length ? lead : d.leaders}; }
   return run;
 }
@@ -686,6 +686,15 @@ function nextRound(run, ctx){
   if(run.round >= EX.RD.STOP){ run.over = run.wins >= EX.WIN ? 'cleared' : 'left'; return; }
   run.round++; run.act = actOf(run.round); run.pending = roadStop(ctx, run) || roundFight(run);
 }
+const LIES = {honest: 0.15, sly: 0.5, trick: 0.8}, TEMPER = {'legate-of-rivergate': 'honest', 'yeti-chieftain': 'honest', 'wandering-traveller': 'sly', 'wolfsbane-alpha': 'sly', 'wandering-mage': 'trick', 'gold-throat-elder': 'trick'};
+const temperOf = p=> p.kind === 'boss' ? 'honest' : p.foe && own(TEMPER, p.foe.leader) ? TEMPER[p.foe.leader] : null;
+function boastDue(run){ const N = EX.L5.CH.boast, p = run && run.pending; return !!(N && run.ch > 1 && isLoop(run) && !isWilds(run) && !run.over && p && p.k === 'fight' && p.foe && !p.live && !own(p, 'boast') && run.hearts > 1 && run.fights % N === Math.floor(rngFor(run.seed, 'boast')() * N) && temperOf(p)); }
+function setBoast(run, hand, deck){ if(!boastDue(run)) return false; const p = run.pending, r = rngFor(run.seed, 'boast', run.fights), lie = r() < LIES[temperOf(p)], held = (hand || []).slice().sort(), rest = Object.keys(deck || {}).sort().filter(id=> !held.includes(id)).flatMap(id=> Array(deck[id] | 0).fill(id));
+  const from = (lie ? rest : held).length ? (lie ? rest : held) : held.length ? held : rest; if(!from.length){ p.boast = null; return true; }
+  const id = pickOf(from, r); p.boast = {id, t: held.includes(id) ? 1 : 0, say: Math.floor(r() * 2), a: null}; p.boast.show = p.boast.t || !held.length ? id : pickOf(held, r)  ; return true; }
+function answerBoast(run, believe){ const p = run && run.pending, b = p && p.k === 'fight' && !p.live && p.boast; if(!b || b.a != null) return false; b.a = believe ? 1 : 0; return true; }
+const boastSide = p=> p && p.boast && p.boast.a != null ? p.boast.a === p.boast.t ? 1 : 2 : 0;
+const boastShield = (p, side)=> boastSide(p) === side ? EX.L5.CH.guess : 0;
 function chooseEnd(ctx, run, p, c){
   if(c.pick === 'rest'){ run.pending = null; run.over = 'cleared'; return true; }
   if(c.pick !== 'endless' || !isObj(p.after) || !Array.isArray(p.after.steps)) return false;
@@ -1064,6 +1073,7 @@ Object.assign(api, {LEADER_BASE, LEADER_HP});
 Object.assign(api, {V4_ONLY, shown});
 Object.assign(api, {mapView, coinOf, aidIn, onDay, twinIds, fightRound, LOOP_V, isLoop, SYSTEMS, systemsFor, pathFor, shopView, fxOf, actNum, shellsFor, cashOut, restFor, LOOP_OUT, missionOf, swapTargets, BOT, feats, worth, answersOf, gainOf, form10, rvOf});
 Object.assign(api, {bossFight, meets, healsNext, foeSkills});
+Object.assign(api, {LIES, TEMPER, temperOf, boastDue, setBoast, answerBoast, boastSide, boastShield});
 Object.assign(api, {SKIES, skyRules, skyOf, skyAt, ROAD, SLOTS6, sysOf, eventOf, eventOk, wildGood});
 Object.assign(api, {MODES, WAY, WILDS: W, STEPS, FOE_ROWS, WILD_EVENTS, BOSS_ART, modeOf, isWilds, mapOf, rowsOf, wildFight, wildBoss, restHeal, eventArt, mergeMax, modeBegin, stopKey, askPrice});
 Object.assign(api, {openStop, bagFor, V4_OUT});

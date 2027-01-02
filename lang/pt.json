@@ -7972,5 +7972,20 @@
  "Hold to see all {n}": "Segure para ver os {n}",
  "{name} has gone quiet": "{name} não responde",
  "Their phone may be asleep. The fight goes on when they are back.": "O celular pode estar em repouso. A luta continua quando voltar.",
- "Keep waiting": "Continuar esperando"
+ "Keep waiting": "Continuar esperando",
+ "My {name} is in my first hand. You have my word.": "{name} está na minha mão inicial. Palavra de honra.",
+ "Fair warning: my {name} is in my first hand.": "Estou avisando: {name} está na minha mão inicial.",
+ "My {name} is in my first hand. Probably. Yes.": "{name} está na minha mão inicial. Acho. Sim.",
+ "Hm. My {name} is in my first hand, I think.": "Hum. {name} está na minha mão inicial, acho.",
+ "Ha! My {name} is in my first hand. Tremble!": "Ha! {name} está na minha mão inicial. Trema!",
+ "My {name}, in my first hand! Would I lie?": "{name}, na minha mão inicial! Eu, mentir?",
+ "I believe you": "Acredito",
+ "That's a lie": "É mentira",
+ "Right: your bramble starts with {n} Shield. Wrong: theirs does.": "Acertou: seu silvado começa com {n} de escudo. Errou: o deles.",
+ "Ha! You got me.": "Ha! Me pegou.",
+ "You believed that?": "Você acreditou?",
+ "As I said. Here it is.": "Eu disse. Está aqui.",
+ "A lie? Look here.": "Mentira? Olhe aqui.",
+ "Right! +{n} Shield for your bramble": "Certo! +{n} de escudo para seu silvado",
+ "Wrong. +{n} Shield for their bramble": "Errou. +{n} de escudo para o silvado deles"
 }

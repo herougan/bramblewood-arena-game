@@ -286,6 +286,7 @@ function expeditionAct(a, b){
   else if(a === 'stop'){ document.querySelectorAll('#playSubBody .ex8-n.sel').forEach(x=>{ if(x !== b) x.classList.remove('sel'); }); const first = expTouch && !b.classList.contains('sel'); if(v === '' || first){ b.classList.toggle('sel', first || !b.classList.contains('sel')); return; } // a first tap tells, the second goes
     if(!expeditionDo((R2, ctx, r)=> R2.choose(ctx, r, R2.isWilds(r) ? {go: Number(v)} : {leave: true, path: Number(v)}, Date.now()))) return draw(); expMapOpen = false; return expWalk(b, draw); }
   else if(a === 'tomap' || a === 'toshop'){ expMapOpen = a === 'tomap'; }
+  else if(a === 'boast'){ if(!expeditionUpdate(s=> !!s.run && R.answerBoast(s.run, v === '1'))) return draw(); }
   else if(a === 'legend'){ expLegend(); return; }
   else if(a === 'settings'){ expSettings(draw); return; }
   else if(a === 'twin'){ if(!expeditionDo((R2, ctx, r)=> R2.choose(ctx, r, {twin: v}, Date.now()), {copy: v})) return draw(); }
@@ -469,15 +470,15 @@ function expBossName(p){ const n = expBossNode(p); return n ? n.name : TX('ui.ex
 function expBossFace(p){ let id = null; try{ id = leadersShownFor(expBossNode(p), p.foe.id)[0]; }catch(e){} const d = id && getCardDefs()[id]; return `<i class="ex8-boss" aria-hidden="true"${d && d.art ? ` style="background-image:url('${escapeAttr(d.art)}')"` : ''}>${d && d.art ? '' : '👑'}</i>`; }
 function expV4FightHTML(run){
   const R = BramblewoodRogue, p = run.pending, boss = p.kind === 'boss', rule = expeditionFightRule(run, loadResumeSnapshot()), defs = referenceBaseDefs(), f = p.foe || {};
-  const wild = R.isWilds(run), btn = `<button type="button" class="btn primary big ex8-foot" data-ex="fight">${escapeHtml(rule === 'resume' ? TX('ui.ex-resume') : rule === 'lost' ? TX('ui.ex-continue') : TX('ui.pro-fight'))}</button>${rule === 'lost' ? `<p class="ex-sub">${escapeHtml(TX(wild ? 'ui.ex-cutshort' : 'ui.ex4-cutshort'))}</p>` : ''}`;
+  const wild = R.isWilds(run), fightBtn = `<button type="button" class="btn primary big ex8-foot" data-ex="fight">${escapeHtml(rule === 'resume' ? TX('ui.ex-resume') : rule === 'lost' ? TX('ui.ex-continue') : TX('ui.pro-fight'))}</button>${rule === 'lost' ? `<p class="ex-sub">${escapeHtml(TX(wild ? 'ui.ex-cutshort' : 'ui.ex4-cutshort'))}</p>` : ''}`, btn = rule === 'start' ? expBoastFootHTML(run, fightBtn) : fightBtn, boast = rule === 'start' ? expBoastHTML(run) : '', named = boast && p.boast.a == null ? p.boast.id : null; // BOAST1 (2027-01-02)
   if(wild) return expWildFightHTML(run, btn);
   const prize = R.isLoop(run) ? `<div class="ex8-prize"><i style="background-image:${escapeAttr(expStopPic(run.sys))}" aria-hidden="true"></i><span>${escapeHtml(TX('ui.exl-claim', {name: expKindText(run.sys)}))}<small>${escapeHtml(TX('ui.exl-d-' + run.sys))}</small></span></div>` : ''; // EXLOOK2: the power this fight is for
-  if(boss) return `<div class="panel ex-center"><div class="ex-hero">${expBossFace(p)}<h2><span aria-hidden="true">👑</span> ${escapeHtml(expBossName(p))}</h2></div><p class="ex-sub">${escapeHtml(R.EX.BOSS.COUNTS ? TX('ui.ex4-boss-counts') : TX('ui.ex4-boss-free'))}</p>
+  if(boss) return `<div class="panel ex-center"><div class="ex-hero">${expBossFace(p)}<h2><span aria-hidden="true">👑</span> ${escapeHtml(expBossName(p))}</h2></div>${boast}<p class="ex-sub">${escapeHtml(R.EX.BOSS.COUNTS ? TX('ui.ex4-boss-counts') : TX('ui.ex4-boss-free'))}</p>
     <div class="ex-list ex4-goals"><p class="ex-kit-h">${escapeHtml(TX('ui.ex4-goals'))}</p>${(p.goals || []).map(g=>{ const G = R.GOALS[g] || {}; return `<div class="ex-line"><i aria-hidden="true">🎯</i><span><b>${escapeHtml(TX('ui.ex4-g-' + g, {min: G.min, max: G.max}))}</b><span class="ex-s">${escapeHtml(TX('ui.ex4-g-pays'))}</span></span></div>`; }).join('')}</div>${prize}${btn}</div>`;
   const ids = Object.keys(f.army || {}).sort(), lead = f.leader && defs[f.leader];
   return `<div class="panel ex-center"><div class="ex-hero tall"><h2>${escapeHtml(expFoeName(f))}</h2></div>
-    <div class="ex4-vs">${lead ? expThumb(f.leader, defs, {pop: expV4Id(f.leader, expV4Side(f, p.r), '~exf')}) : ''}<span>${escapeHtml(TX('ui.ex4-their-record', {w: f.wins | 0, l: f.losses | 0}))}${Number.isFinite(f.hearts) ? ' · ' : ''}</span>${Number.isFinite(f.hearts) ? expHearts(f.hearts) : ''}</div>
-    ${expSkyHTML(p.sky)}${prize}${ids.length ? `<div class="ex-thumbs ex4-foe">${ids.map(id=> expThumb(id, defs, {n: f.army[id], pop: expV4Id(id, expV4Side(f, p.r), '~exf')})).join('')}</div>` : ''}
+    <div class="ex4-vs">${lead ? expThumb(f.leader, defs, {pop: expV4Id(f.leader, expV4Side(f, p.r), '~exf')}) : ''}<span>${escapeHtml(TX('ui.ex4-their-record', {w: f.wins | 0, l: f.losses | 0}))}${Number.isFinite(f.hearts) ? ' · ' : ''}</span>${Number.isFinite(f.hearts) ? expHearts(f.hearts) : ''}</div>${boast}
+    ${expSkyHTML(p.sky)}${prize}${ids.length ? `<div class="ex-thumbs ex4-foe">${ids.map(id=> expThumb(id, defs, {n: f.army[id], sel: id === named, pop: expV4Id(id, expV4Side(f, p.r), '~exf')})).join('')}</div>` : ''}
     ${R.healsNext(run) ? `<p class="ex-sub">${escapeHtml(TX('ui.exs-heart-next'))}</p>` : ''}${btn}</div>`;
 }
 function expV4LastHTML(run){ const e = [...run.log].reverse().find(x=> typeof x === 'string' || (x && x.fight)), c = typeof e === 'string' ? e : e && e.fight; if(!c) return '';
@@ -545,6 +546,7 @@ function renderExpedition4(body, st){
   else if(expView === 'play' && v4 && run.over){ html = expV4EndHTML(run, st); scr = 'end'; }
   else if(expView === 'play' && live){ const p = run.pending; scr = p.k === 'end' ? 'ten' : p.k;
     if(p.k === 'fight' && p.kind === 'fight' && !p.foe && expeditionV4Foe(run.id)) return renderExpedition4(body, expeditionLoad());
+    if(R.boastDue(run) && expBoastAsk(run)) return renderExpedition4(body, expeditionLoad());
     const map = p.k === 'way' || p.k === 'map' || (p.k === 'shop' && expMapOpen && !run.twin); if(map) scr = 'way'; if(p.k !== 'leader' && p.k !== 'start') hud = expV4HudHTML(run);
     html = run.twin ? expTwinHTML(run) : map ? expPathHTML(run) : expSelect ? expSelectHTML(run, referenceBaseDefs()) : p.k === 'leader' ? expV4LeaderHTML(run, st) : p.k === 'start' ? expV4StartHTML(run) : p.k === 'fight' ? expV4FightHTML(run)
       : p.k === 'event' ? expEventHTML(run) : p.k === 'end' ? expV4EndOfferHTML(run) : expSwap ? expSwapHTML(run) : p.k === 'shop' && R.isLoop(run) ? expShopViewHTML(run) : (p.k === 'steps' ? expV4LastHTML(run) + (R.isLoop(run) && p.steps[0].t === 'card' ? expRewardHTML(run) : expStepHTML(run, referenceBaseDefs())) : p.k === 'camp' ? expPowerHTML(run) : p.k === 'shop' ? expShopHTML(run, referenceBaseDefs()) : expPowerHTML(run)); }
@@ -783,6 +785,7 @@ function expAfter(a, was, v, had){ if(!was || !expMoves()) return; const hop = (
   if(a === 'spick'){ const n = expStartSel.length; if(expStartSel.includes(v)){ of('spick'); expCue('exTally', n * 4); } else expCue('cardFlip'); return; }
   if(a === 'hold'){ if(of('hold')) expCue('pawnStep'); return; }
   if(a === 'army'){ if(hop('.ex-army', 'open')) expCue('cardFlip'); return; }
+  if(a === 'boast') return expBoastTold();
   if(a === 'merge' && had){ const now = expeditionLoad().run, tile = (r, t)=> expTileOf(r, v, t); if(!now || now.army[v] === had.army[v]) return; // the two as they were, the one as it is
     expGhost('ex9-merge', `<div><span class="ex9-c l">${tile(had, '~exw')}</span><span class="ex9-c r">${tile(had, '~exw')}</span><span class="ex9-c m">${tile(now, '~ex')}<b>+1/+1</b></span>${expBits([['#ffd36a', .4, 12, 'spark'], ['#fff3c4', .42, 8, 'spark']])}</div>`, 860, '--t:850ms'); of('merge', 'done');
     setTimeout(()=> expCue('exMerge'), 330); return expCue('cardFlip'); }
@@ -812,6 +815,26 @@ function expEndArmyHTML(run){ const defs = referenceBaseDefs(), ids = Object.key
 function expNextLeaderHTML(st){ const x = BramblewoodExProgress.leaderRoster(expProgressLoad(st.meta)).filter(x=> !x.unlocked && x.need).sort((a, b)=> b.have / b.need - a.have / a.need)[0]; if(!x) return '';
   const have = Math.min(x.have, x.need), say = TX('ui.ex4-task-' + x.task.n, {n: x.need, s: expS(x.need)}); // who it is stays a secret, as on the leader page
   return `<button type="button" class="ex4-near" data-ex="unlocks" aria-label="${escapeAttr(TX('ui.ex5-leaders') + ', ' + TX('ui.ex4-locked') + ': ' + say + ' ' + have + '/' + x.need)}"><i aria-hidden="true">🔒</i><span><small>${escapeHtml(TX('ui.ex5-leaders'))}</small><b>${escapeHtml(say)}</b><span class="ex4-bar" aria-hidden="true"><i style="width:${Math.round(100 * have / x.need)}%"></i></span></span><em>${have}/${x.need}</em></button>`; }
+// BOAST1:BEGIN (2027-01-02, docs/design/boast1-2027-01-02.md): before one match in three the rival names a card of his first hand; believe him or call the lie. One card of the hand then lies open and the
+// better guesser's bramble starts with a little Shield. His temper (BramblewoodRogue.TEMPER) is heard in how he says it, and nowhere written.
+// Refers to: (a) Liar's Dice, Red Dead Redemption (call him a liar or let it stand) · (b) Hick's law (two answers, nothing else), recognition over recall (the named card is ringed in his army)
+let expBoastAt = '';
+const expBoastDeal = run=>{ const keep = matchDefsOverlay, grants = matchLeaderGrantMap; try{ const f = expeditionV4Setup(run); if(!f) return null; // the very deal the match will make: same setup, same seed
+    const engine = makeSimEngine(getCardDefs(), expeditionRng({seed: f.seed}), {recordEvents: true, battleMode: f.mode, rules: f.rules, aiLevel: f.cpu}), base = id=> (getCardDefs()[id] || {}).derivedFrom || id, deck = {};
+    Object.keys(f.B.deck).forEach(id=>{ const k = base(id); deck[k] = (deck[k] || 0) + f.B.deck[id]; }); return {hand: expeditionV4Deal(engine, f, {}, [])[2].hand.map(c=> base(c.defId || c.id || c)), deck}; }
+  catch(e){ return null; } finally{ matchDefsOverlay = keep; matchLeaderGrantMap = grants; invalidateCardDefs(true); } };
+function expBoastAsk(run){ const at = [run.id, run.fights].join(':'); if(expBoastAt === at) return false; expBoastAt = at; const h = expBoastDeal(run); return expeditionUpdate(s=> !!s.run && s.run.id === run.id && (h ? BramblewoodRogue.setBoast(s.run, h.hand, h.deck) : (s.run.pending.boast = null, true))); } // once a match, whatever the save says
+const expBoastName = id=> (getCardDefs()[id] || {}).name || id;
+function expBoastSaid(b, m){ const o = {name: expBoastName(b.id)}; if(b.a != null) return b.t ? b.a ? TX('ui.bst-a-true') : TX('ui.bst-a-here') : b.a ? TX('ui.bst-a-fool') : TX('ui.bst-a-got');
+  return m === 'honest' ? b.say ? TX('ui.bst-h2', o) : TX('ui.bst-h1', o) : m === 'trick' ? b.say ? TX('ui.bst-t2', o) : TX('ui.bst-t1', o) : b.say ? TX('ui.bst-s2', o) : TX('ui.bst-s1', o); }
+function expBoastHTML(run){ const p = run.pending, b = p.boast; if(!b) return ''; const open = b.a != null, d = open && getCardDefs()[expV4Id(b.show, p.kind === 'boss' ? undefined : expV4Side(p.foe, p.r), '~exf')];
+  return `<div class="exb"><p class="exb-say" role="status">${escapeHtml(expBoastSaid(b, BramblewoodRogue.temperOf(p)))}</p><div class="exb-hand"${open ? '' : ' aria-hidden="true"'}>${[0, 1, 2].map(i=> `<span class="exb-c${open && i === 1 ? ' open' : ''}" style="--i:${i - 1}"><i class="bw-back bk-unit"></i>${open && i === 1 && d ? `<span class="exb-face">${cardTileHTML(d, {inPlay: true})}</span>` : ''}</span>`).join('')}</div></div>`; }
+function expBoastFootHTML(run, btn){ const b = run.pending.boast, R = BramblewoodRogue, n = R.EX.L5.CH.guess; if(!b) return btn; if(b.a != null){ const won = R.boastSide(run.pending) === 1; return `<p class="exb-out ${won ? 'won' : 'lost'}">🛡️ ${escapeHtml(won ? TX('ui.bst-won', {n}) : TX('ui.bst-lost', {n}))}</p>${btn}`; }
+  return `<div class="exb-foot"><p class="ex-sub">${escapeHtml(TX('ui.bst-rule', {n}))}</p><div><button type="button" class="btn primary big" data-ex="boast" data-v="1">${escapeHtml(TX('ui.bst-yes'))}</button><button type="button" class="btn primary big" data-ex="boast" data-v="0">${escapeHtml(TX('ui.bst-no'))}</button></div></div>`; }
+// The answer: the middle card turns over, he says his piece, the Shield flies to whoever guessed better. Over the page that already holds Fight, so nobody waits.
+function expBoastTold(){ const run = expeditionLoad().run, p = run && run.pending, page = expQ('.ex'), card = expQ('.exb-c.open'); if(!p || !p.boast || !page || !card) return; const won = BramblewoodRogue.boastSide(p) === 1, to = expQ(won ? '.ex-hud [data-k="hp"]' : '.ex4-vs .ex-th') || expQ('.ex-hero'); page.classList.add('told'); expCue('cardFlip');
+  setTimeout(()=>{ if(!page.isConnected) return; expCue('castleEmote', won ? 'wow' : 'laugh', true); if(to) expGhost('ex9-hung late', `<span style="${expPut(card.getBoundingClientRect(), to.getBoundingClientRect())}"><i>🛡️</i><b>${BramblewoodRogue.EX.L5.CH.guess}</b></span>`, 760); }, 340); setTimeout(()=>{ if(page.isConnected) expCue('shieldDrop'); }, 980); }
+// BOAST1:END
 // EXANIM1:END
 // EXFX1:END
 // EXPASYNC5L:END

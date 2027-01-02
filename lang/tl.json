@@ -7971,5 +7971,20 @@
  "Hold to see all {n}": "Diinan para makita ang {n}",
  "{name} has gone quiet": "Tahimik na si {name}",
  "Their phone may be asleep. The fight goes on when they are back.": "Baka naka-sleep ang phone niya. Tuloy ang laban pagbalik niya.",
- "Keep waiting": "Maghintay pa"
+ "Keep waiting": "Maghintay pa",
+ "My {name} is in my first hand. You have my word.": "Nasa unang kamay ko si {name}. Pangako.",
+ "Fair warning: my {name} is in my first hand.": "Babala lang: nasa unang kamay ko si {name}.",
+ "My {name} is in my first hand. Probably. Yes.": "Nasa unang kamay ko si {name}. Siguro. Oo.",
+ "Hm. My {name} is in my first hand, I think.": "Hm. Nasa unang kamay ko yata si {name}.",
+ "Ha! My {name} is in my first hand. Tremble!": "Ha! Nasa unang kamay ko si {name}. Manginig ka!",
+ "My {name}, in my first hand! Would I lie?": "Si {name}, nasa unang kamay ko! Magsisinungaling ba ako?",
+ "I believe you": "Naniniwala ako",
+ "That's a lie": "Kasinungalingan",
+ "Right: your bramble starts with {n} Shield. Wrong: theirs does.": "Tama: may {n} Kalasag ang dawag mo sa simula. Mali: ang sa kanila.",
+ "Ha! You got me.": "Ha! Nahuli mo ako.",
+ "You believed that?": "Naniwala ka roon?",
+ "As I said. Here it is.": "Sabi ko na. Heto.",
+ "A lie? Look here.": "Sinungaling? Tingnan mo.",
+ "Right! +{n} Shield for your bramble": "Tama! +{n} Kalasag sa dawag mo",
+ "Wrong. +{n} Shield for their bramble": "Mali. +{n} Kalasag sa dawag nila"
 }

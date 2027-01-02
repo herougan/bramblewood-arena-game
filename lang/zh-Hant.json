@@ -7972,5 +7972,20 @@
  "Hold to see all {n}": "長按查看全部 {n} 個",
  "{name} has gone quiet": "{name}沒有回應",
  "Their phone may be asleep. The fight goes on when they are back.": "對方手機可能休眠了。回來後繼續戰鬥。",
- "Keep waiting": "繼續等待"
+ "Keep waiting": "繼續等待",
+ "My {name} is in my first hand. You have my word.": "{name}就在我的起手牌裡。我保證。",
+ "Fair warning: my {name} is in my first hand.": "先提醒你：{name}在我的起手牌裡。",
+ "My {name} is in my first hand. Probably. Yes.": "{name}在我的起手牌裡。大概。嗯，在。",
+ "Hm. My {name} is in my first hand, I think.": "嗯……{name}應該在我的起手牌裡。",
+ "Ha! My {name} is in my first hand. Tremble!": "哈！{name}在我的起手牌裡。發抖吧！",
+ "My {name}, in my first hand! Would I lie?": "{name}，就在我的起手牌裡！我會騙你嗎？",
+ "I believe you": "我相信你",
+ "That's a lie": "你在撒謊",
+ "Right: your bramble starts with {n} Shield. Wrong: theirs does.": "猜對：你的荊棘叢開局有 {n} 護盾。猜錯：對方有。",
+ "Ha! You got me.": "哈！被你看穿了。",
+ "You believed that?": "你真信了？",
+ "As I said. Here it is.": "我說過的。就在這裡。",
+ "A lie? Look here.": "撒謊？你看。",
+ "Right! +{n} Shield for your bramble": "猜對了！你的荊棘叢 +{n} 護盾",
+ "Wrong. +{n} Shield for their bramble": "猜錯了。對方荊棘叢 +{n} 護盾"
 }

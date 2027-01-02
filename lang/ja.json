@@ -7972,5 +7972,20 @@
  "Hold to see all {n}": "長押しで{n}個すべて見る",
  "{name} has gone quiet": "{name}の応答がありません",
  "Their phone may be asleep. The fight goes on when they are back.": "スマホが眠っているのかも。戻れば続きから。",
- "Keep waiting": "待ち続ける"
+ "Keep waiting": "待ち続ける",
+ "My {name} is in my first hand. You have my word.": "{name}は私の最初の手札にある。誓って本当だ。",
+ "Fair warning: my {name} is in my first hand.": "先に言っておく。{name}は最初の手札にある。",
+ "My {name} is in my first hand. Probably. Yes.": "{name}は最初の手札にある。たぶん。うん、ある。",
+ "Hm. My {name} is in my first hand, I think.": "ふむ。{name}は最初の手札にある、と思う。",
+ "Ha! My {name} is in my first hand. Tremble!": "はっ！{name}は最初の手札にあるぞ。震えろ！",
+ "My {name}, in my first hand! Would I lie?": "{name}が最初の手札に！この私が嘘をつくとでも？",
+ "I believe you": "信じる",
+ "That's a lie": "嘘だ",
+ "Right: your bramble starts with {n} Shield. Wrong: theirs does.": "当たり：自分のいばらがシールド{n}で始まる。外れ：相手のいばら。",
+ "Ha! You got me.": "はは！ばれたか。",
+ "You believed that?": "信じたのか？",
+ "As I said. Here it is.": "言ったとおりだ。ほら。",
+ "A lie? Look here.": "嘘？これを見ろ。",
+ "Right! +{n} Shield for your bramble": "当たり！自分のいばらにシールド+{n}",
+ "Wrong. +{n} Shield for their bramble": "外れ。相手のいばらにシールド+{n}"
 }
