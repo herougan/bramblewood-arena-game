@@ -217,6 +217,7 @@ return {{}};
 </body>
 </html>
 """
+OLDER = (119, 238)  # 2027-01-02 (UIFUSE1): these numbers belong to designs6_older.py, so the next late board is 239; run that script after join.py, it also writes the start page
 MISSING = []
 SIZES = os.path.join(os.path.dirname(CANVAS), 'heights.json')
 
@@ -233,7 +234,7 @@ def build():
     for pid, pname, cs in made:
         x = y = rowh = col = 0; listed = []
         for c in cs:
-            if c.get('late'): late += 1; num = late
+            if c.get('late'): late += 1; late += OLDER[1] - OLDER[0] + 1 if late == OLDER[0] else 0; num = late
             else: n += 1; num = n
             key = f'{pid}-{num:03d}'
             body, hh = layout(key, c['rows'])

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """2027-01-02 (package UIFUSE1, owner 18:24 "All your UI suggestions so far, please fuse into one artefact"): the older design files as numbered boards of the master canvas.
-Numbers run from FIRST in the order of BOARDS below and never change: add new rows at the end only. designs6.py's late boards skip this block (OLDER there).
+The numbers 119 to 238 follow the order of BOARDS below and never change: never add, move or drop a row; a new design is a late board in designs6.py (239 on).
     python3 tools/ui/designs6.py build && python3 /home/claude/d/join.py    # the boards 1-118 and newer, pictures inside the files
     python3 tools/ui/designs6_older.py                                      # then this: older boards, start page, canvas.json
 Pictures: $UIFUSE/shots/<file>/<board>.webp (rendered from the old canvases by $UIFUSE/render.py). Output: /home/claude/d/p. Nothing here publishes."""
@@ -16,8 +16,15 @@ FILES = dict(r3='round 3 (23 and 24 December)', r4='round 4 (25 December)', ever
              lay='UI layouts (9 December)', nav='navigation mockups (3 December)', yv='Your village (11 to 13 December)', bv='Bramblewood village (30 December)')
 
 def cap(k, n):
+    if k == 'bv': return {'phone': 'Phone', 'pc': 'Computer'}[n]
     t = C[k][n + '.dc.html'].get('title') or n if k in C and n + '.dc.html' in C[k] else n
-    return re.sub(r'^D3 ', '', re.sub(r'\s*\((phone|PC|phone, both kinds)\)$', '', t))
+    return re.sub(r'^D3 (· )?', '', re.sub(r'\s*\((phone|PC|phone, both kinds)\)$', '', t))
+def short(t, tw):
+    "two caption lines: cut a long title at its last natural break"
+    n = tw // 5 + 6
+    if len(t) <= n: return t
+    cuts = [m.start() for m in re.finditer(r'[:;,(·]| and ', t) if 18 < m.start() <= n]
+    return t[:cuts[-1]].strip() if cuts else t[:n].rsplit(' ', 1)[0] + ' …'
 def g(k, *names, w=None):
     """names: 'x-1..6-m' spans numbers, with the padding of the first one"""
     out = []
@@ -39,7 +46,7 @@ BOARDS = [
   B('Whole look 3: Field Journal', 'The game as a naturalist\'s book.', SOME, 'The Codex became a book (boards 5 and 116); the other pages did not.', g('lay', 'journal-map', 'journal-battle', 'journal-codex', 'journal-deck', w=392), g('lay', 'journal-pc')),
   B('Whole look 4: Rail and Sheet', 'A thin rail of places and a sheet that slides up.', SOME, 'The rail is in the game on wide screens.', g('lay', 'rail-map', 'rail-battle', 'rail-codex', 'rail-deck', w=392), g('lay', 'rail-ipad')),
   B('Whole look 5: Camp Hub', 'Your camp is the menu; each thing in it is a page.', GONE, V1 + ' The same idea, as a village.', g('lay', 'camp-home', 'camp-battle', 'camp-codex', 'camp-deck', w=392), g('lay', 'camp-pc')),
-  B('Whole look 6: Card Table', 'Everything lies on one wooden table.', OPEN, 'Not picked, not built.', g('lay', 'table-map', 'table-battle', 'table-codex', 'table-deck', w=392), g('lay', 'table-pc')),
+  B('Whole look 6: Card Table', 'Everything lies on one wooden table.', GONE, V1 + ' Not picked, not built.', g('lay', 'table-map', 'table-battle', 'table-codex', 'table-deck', w=392), g('lay', 'table-pc')),
   B('A style test: as rich as it gets', 'Stone, wood, wax and gold on twelve screens.', GONE, 'From this test you picked only the pixel shop (board %(px)s).', g('every', *['d-%s-mx' % x for x in 'home map battle decks editor detail cards shop forge nest profile exmap'.split()])),
   B('A style test: neon', 'The same twelve screens in neon.', GONE, 'From this test you picked only the pixel shop (board %(px)s).', g('every', *['d-%s-cy' % x for x in 'home map battle decks editor detail cards shop forge nest profile exmap'.split()])),
   B('A style test: old pixel role-playing game', 'The same twelve screens as an old console game.', SOME, 'You liked its shop: a big picture of the stall leads the Shop since 25 December.', g('every', *['d-%s-px' % x for x in 'home map battle decks editor detail cards shop forge nest profile exmap'.split()])),
@@ -244,7 +251,7 @@ def main():
                     f'<p class="say">From {esc(src)}. Say: <b>"{b["n"]} …"</b> ({esc(say)})</p>')
             h = PAD * 2 + 48 + 3 * 31 + 14
             for r in rows:
-                body += '<div class="row">' + ''.join(f'<figure style="width:{tw}px"><figcaption class="two">{esc(t)}</figcaption><img src="data:image/webp;base64,{d}" width="{tw}" height="{th}" alt="{esc(t)}"></figure>' for t, tw, th, d in r) + '</div>'
+                body += '<div class="row">' + ''.join(f'<figure style="width:{tw}px"><figcaption class="two">{esc(short(t, tw))}</figcaption><img src="data:image/webp;base64,{d}" width="{tw}" height="{th}" alt="{esc(t)}"></figure>' for t, tw, th, d in r) + '</div>'
                 h += 20 + 44 + max(q[2] for q in r)
             fn = f'{pid}-{b["n"]}.dc.html'; s = page_html(f'{b["n"]}. {b["title"]}', body, h); open(f'{OUT}/{fn}', 'w').write(s); total.append((len(s), fn, len(figs)))
             i = tall.index(min(tall)); c['boards'][fn] = dict(x=i * (W + 80), y=tall[i], w=W, h=h, title=f'{b["n"]}. {b["title"]}', page=pid); tall[i] += h + 120; c['order'].append(fn)
@@ -279,13 +286,13 @@ def start(c, nums, last):
         if m and int(m[1]) in PICK: said[int(m[1])] = re.search(r'</b> \((.*?)\)</p>', open(f'{OUT}/{fn}').read())[1]
     story = [n for n in PICK if 66 <= n <= 71]
     picks = ''.join(f'<div><b>{n}</b>{esc(titles[n])} <span class="say">({said[n]})</span></div>' for n in PICK if n not in story)
-    picks += f'<div><b>66-71</b>Six story pictures <span class="say">(today\'s, A or B for each)</span></div>' + ''.join(f'<div><b>{n}</b>{esc(t)} <span class="say">({esc(s)})</span></div>' for n, (t, s) in sorted(opens.items()))
+    picks = f'<div><b>66 to 71</b> Six story pictures <span class="say">(today\'s, A or B for each)</span></div>' + picks + ''.join(f'<div><b>{n}</b>{esc(t)} <span class="say">({esc(s)})</span></div>' for n, (t, s) in sorted(opens.items()))
     full = ''.join(f'<h2>{esc(p["name"])}</h2>' + ''.join(f'<div><b>{n}</b><span>{esc(titles[n])}</span></div>' for n in ns) for p in c['pages'] if (ns := [int(m[1]) for fn in c['order'] if c['boards'][fn].get('page') == p['id'] and (m := re.match(r'(\d+)\. ', c['boards'][fn].get('title', '')))]))
     links = ' · '.join(f'<a href="https://claude.ai/artifact/{i}">{esc(t)}</a>' for t, i, _ in LINKS)
     body = ('<h1>Start here: every design in one place, numbered</h1><p>Each board has a number that never changes. <b>Answer by number:</b> "14 yes, 15 no, 16 version B". Anything you do not mention stays as it is.</p>'
             f'<p class="say">{FIRST} to {last} are our older ideas (3 to 30 December), gathered from nine older files. Each says whether it was built, replaced or is still open.</p>'
             f'<h2>Find it by subject</h2><div class="toc">{toc}</div><h2>Still open: your pick</h2><div class="pick">{picks}</div>'
-            f'<h2>Everything, page by page</h2><div class="cols">{full}</div><h2>The older files</h2><p class="say">They stay as they are, with every picture at full size: {links}.</p>')
+            f'<h2>Everything, page by page</h2><div class="cols">{full}</div><h2>The older files</h2><p class="say">They stay as they are, with every picture at full size: {links}. Not gathered here: the <a href="https://claude.ai/artifact/606d6508-9c9e-4220-aa53-28087bb4b814">October review</a>, pictures of the game as it was then.</p>')
     lines = len(titles) / 3 + 14
     sz = f'{U}/start-h.json'; h = json.load(open(sz)) if os.path.exists(sz) else int(900 + lines * 34)
     open(f'{OUT}/start.dc.html', 'w').write(page_html('Start here', body, h)); c['boards']['start.dc.html']['h'] = h
