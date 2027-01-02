@@ -3646,7 +3646,7 @@ function procSkillText(verb){ return v=>{ const c = Array.isArray(v) ? Number(v[
 // Sleep N stacks up to N+1 (2026-10-18, package D; owner: "never exceeds the applied sleep + 1"): its line says so, tersely.
 // Swarm (skill) (EDITMAP1, 2026-12-31): the skill's name for a 'skill:<key>' entry of effects.swarm, and the line it gives the card; '' = a list of Types
 function swarmWhat(t){ const k = String(t).startsWith('skill:') ? String(t).slice(6) : '', d = k && skillDefOf(k); return k ? (d && d.label) || k : String(t); }
-function swarmSkillText(v, n){ return Array.isArray(v) && v.length && String(v[0]).startsWith('skill:') ? TX('ui.swarm-skill', {n: n || 1, skill: v.map(swarmWhat).join(' / ')}) : ''; }
+function swarmSkillText(v, n){ return Array.isArray(v) && v.length && String(v[0]).startsWith('skill:') ? TX('ui.swarm-skill', {n: n || 1, skill: v.map(t=>{ const k = String(t).replace(/^skill:/, ''), d = skillDefOf(k); return (d && d.label) || k; /* 2027-01-02: not swarmWhat, which comes in a late file; a Swarm card among the front screen's five made the start wait for it */ }).join(' / ')}) : ''; }
 function sleepSkillText(v){ const c = Array.isArray(v) ? Number(v[0])||0 : 0, d = Array.isArray(v) ? Math.max(1, Number(v[1])||1) : 1, s = d === 1 ? '' : 's';
   return !c ? procSkillText('put the target to Sleep')(v) : c >= 100 ? TX('ui.sk-sleep-sure', {n: d, s, m: d + 1}) : TX('ui.sk-sleep-chance', {c, n: d, s, m: d + 1}); }
 const SKILL_DEFS_ONLY_LINES = ['freeze', 'sleep', 'paralyze', 'blind', 'tipsy', 'confuse', 'shock', 'stagger', 'chained', 'undead' /* ENG9: was revive */, 'thanatosis' /* ENG33 */];
