@@ -30,7 +30,9 @@
 - **Your token walks** the map to the stop you choose. A new act unrolls from your feet to the boss, who comes out of the dark last.
 - **A rival stomps in** from the side with the army behind it. A card you take flies to your army; the one it replaces drops away.
 - **A run begins** with the mode's painting opening over the screen; leaders and starting cards answer your tap; ten wins are counted one by one and stamped.
-- **The run's end** shows the army and artefacts that got you there, and the leader you are nearest to unlocking, with how far.
+- **The run's end** shows the army and artefacts that got you there, and how far you are from the next leader (who it is stays a secret).
+- **Taps without an answer** in a whole run: Rivals 52 to 34 of about 140, the Wilds 31 to 16 of about 100.
+- **Start a run** stays in sight at the run's end, also at 360 x 740. **"Quest done"** is read at the top, never on Continue.
 - 0.2 to 0.9 s each, a tap goes on at once, off with reduced motion or Effects None. No rule, number or reward changed.
 - **Refers to:** (a) Super Auto Pets (two of a kind become one), Slay the Spire (the walk on the map), Balatro (a number that lands) · (b) anticipation and follow-through (Disney), visibility of system status (Nielsen), goal gradient, peak-end rule.
 - **Code:** the EXANIM1 block in `bramblewood-expedition-ui.js` / `.css`; `tools/rogue/exfilm.js` plays both modes by taps and lists every cut. Test: `tests/exanim1-2027-01-02.js`. Design and the table against six games: `docs/design/exanim1-2027-01-02.md`. Decisions EXANIM1-1, -2.
